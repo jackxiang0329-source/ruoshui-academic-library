@@ -57,7 +57,7 @@ assert '英文原书页码' in idx and '非按汉语拼音排序' in idx
 assert '三角不等式&26' in idx and '微积分基本定理（形式二）&210' in idx
 
 err=(chap/'errata_final6.tex').read_text(encoding='utf-8')
-assert '612' in err and '1/4' in err
+assert '校勘记' in err and '1/4' in err
 b12=(chap/'ch12_integrals.tex').read_text(encoding='utf-8')
 assert "F'(x)=f(x)=x^3" in b12 and r'\boxed{(0,-1/4)}' in b12
 b10=(chap/'ch10_linear_approximation.tex').read_text(encoding='utf-8')
