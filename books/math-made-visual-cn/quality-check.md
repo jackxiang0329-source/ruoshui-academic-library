@@ -97,3 +97,13 @@
 - 题 19.7：原著只列菱形十二面体棱长 √3/2。中文版新增空间坐标核验，由相邻两棱锥公共菱形的对角线互相平分确定锥高 1/2，再计算棱长。
 - 参考文献《Shaping Space》条目经外部馆藏和 MAA 资料对照，校订为 Shaping Space: A Polyhedral Approach，作者角色改为主编（eds.），并修复 Birkhäuser 出版社拼写。该校订有外部依据，而非严格照录原 PDF 的“Polyheral”拼写。核验：https://old.maa.org/node/128967 和 https://ci.nii.ac.jp/author/DA01754415 。
 - 本轮仍未完成每一幅矢量图的视觉逐笔审校；构建状态应以云端 Actions 为准。
+
+
+## 第 20.7 题原著不等号错误、几何证明及外文参考文献质检（2026-10-21）
+
+- 原著印刷第 116 页挑战题 20.7 的条件是 h ≥ √3 r，但其书后第 160 页的答案称圆锥展开扇形“至少为半圆”。侧面扇形角 Θ=2πr/√(r²+h²)，故“至少半圆”恰等价于 h ≤ √3r；原著的不等号方向确实与答案不相容。
+- 译稿已将 20.7 校订为 h ≤ √3r 并保留清楚的原著笔误说明。第三部分增补独立核验：当 Θ≥π 时，避开圆锥顶点的绕行曲线长度总严格大于 2ρ，却能通过近顶点的 ε-圆弧构造任意逼近 2ρ；故不存在取得下确界的最短曲线。当 h>√3r、Θ<π 时，展开扇形内部两端点的直线段给出真实的最短绕行路径，直接驳斥原书题干的反向断言。外部几何背景：https://www.tau.ac.il/~kantor/QUIZ/00/A01.00.html 与 https://www.mathwords.com/c/cone_angle.htm 。
+- 第 20.3 题保留原著的图形证明，并由 sin(α+β+γ)=0 及 cosα cosβ cosγ≠0 独立验证三角恒等式；注明锐角假设用于确保正切定义及非零除数。
+- 外文书目经独立核对修订：Gheverghese Joseph 的西班牙语书名与 Pirámide 出版信息（https://search.worldcat.org/es/title/La-cresta-del-pavo-real-%3A-las-matematicas-y-sus-raices-no-europeas/oclc/36294087）；Bosch 的西语博士论文题名与校名（https://www.mat.ucm.es/cosasmdg/cdsmdg/05edumat/geometriahoy/rinconcap0/07biblio.htm）；Philippe R. Richard 论文/专著的法文标题及 Peter Lang 出版商（https://www.peterlang.com/catalog/educ?page=110）。
+- Bosch 论文在原书参考文献中列 1994 年，校订时保留原年份；另有馆藏著录答辩年份 1995 年，未在未澄清“写作/答辩/出版”差异前混改年号。
+- 本轮编译通过（若实际成功）仅表示 LaTeX 工程可构建，数学推导之外的插图逐笔审查、全部文献精准性和其他习题依然需要继续质检。
