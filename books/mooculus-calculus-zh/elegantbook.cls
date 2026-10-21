@@ -202,13 +202,7 @@
   \RequirePackage[scaled=.90]{helvet}
 \else
   \RequirePackage[no-math]{fontspec}
-  \setmainfont{TeXGyreTermesX}[
-    UprightFont = *-Regular ,
-    BoldFont = *-Bold ,
-    ItalicFont = *-Italic ,
-    BoldItalicFont = *-BoldItalic ,
-    Extension = .otf ,
-    Scale = 1.0]
+  \setmainfont{Liberation Serif}[Scale = 1.0]
     
   \setsansfont{Liberation Sans}[Scale = 0.9]
 \fi

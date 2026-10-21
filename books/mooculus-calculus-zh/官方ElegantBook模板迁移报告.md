@@ -18,3 +18,7 @@
 
 ## 审校边界
 迁移检查只证明本版能编译与基本章节存在，不代表逐页、逐图、逐式完成出版级校对。正文数学内容保持此前数学校订版，仍有独立阅读校对的必要。
+
+## GitHub Actions 字体适配更新（严格质检第3轮）
+原 CI 在编译时缺少官方类中的 `TeXGyreTermesX-*.otf`（属于额外字体依赖）。为避免 CI 安装超大字体合集，字体适配版 `elegantbook.cls` 继续使用 Liberation Sans 作为无衬线字体，并将西文正文字体从 `TeXGyreTermesX` 改为发行版提供的 `Liberation Serif`。
+**官方 `elegantbook_upstream_original.cls` 保持不变**，数学、章节、结构和颜色定义均未改动。此项变动在临时 XeLaTeX 两轮复编时保持 **144 页 A4**，无溢出警告；远程 CI 仍须以实际运行结论为准。

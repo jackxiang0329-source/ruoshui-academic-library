@@ -42,3 +42,6 @@ GitHub Actions 每次改动源码自动编译，生成 PDF 作为可下载的 **
 - 删除第 8 章图 8.1—8.4 在 PDF 中重复出现的“图 8.x”标题前缀。
 - 临时验证工程独立运行 81 项检查、前三轮历史检查回归通过，XeLaTeX 两遍产出稳定 144 页 A4；GitHub Actions 负责远程成品 PDF Artifact。
 - 第 3 轮记录见 `第3轮严格质检报告.md`，可运行 `python3 qa_math_round3.py` 检验核心公式子集；下轮继续原版第 73—96 页。
+
+### CI 字体兼容（第3轮）
+GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 fontspec 字体找不到的错误；已把字体适配版 `elegantbook.cls` 的西文主字体设置为 `Liberation Serif`，无衬线字体为 `Liberation Sans`。CI 预装步骤安装 `fonts-liberation`；官方未改动类文件继续保留。本地临时复编 144 页 A4，等待 Actions 重新确认。
