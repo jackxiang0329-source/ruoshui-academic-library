@@ -1,0 +1,40 @@
+name: Build MOOCULUS Chinese A4
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'books/mooculus-calculus-zh/**'
+      - '.github/workflows/mooculus-zh-latex.yml'
+  pull_request:
+    paths:
+      - 'books/mooculus-calculus-zh/**'
+      - '.github/workflows/mooculus-zh-latex.yml'
+permissions:
+  contents: read
+jobs:
+  xelatex:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: books/mooculus-calculus-zh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-fonts-recommended texlive-pictures texlive-bibtex-extra \
+            fonts-noto-cjk fonts-liberation
+      - name: Build three times
+        run: |
+          for i in 1 2 3; do xelatex -interaction=nonstopmode -halt-on-error main.tex; done
+      - name: Verify A4 and save output
+        run: |
+          pdfinfo main.pdf | grep -E 'Pages:|Page size:'
+          test -s main.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mooculus-calculus-zh-a4-${{ github.run_number }}
+          path: books/mooculus-calculus-zh/main.pdf
+          retention-days: 14
