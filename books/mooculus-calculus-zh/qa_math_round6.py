@@ -59,7 +59,6 @@ assert '三角不等式&26' in idx and '微积分基本定理（形式二）&210
 err=(chap/'errata_final6.tex').read_text(encoding='utf-8')
 assert '612' in err and '1/4' in err
 b12=(chap/'ch12_integrals.tex').read_text(encoding='utf-8')
-assert r'F'(0) if False else True
 assert "F'(x)=f(x)=x^3" in b12 and r'\boxed{(0,-1/4)}' in b12
 b10=(chap/'ch10_linear_approximation.tex').read_text(encoding='utf-8')
 b11=(chap/'ch11_antiderivatives.tex').read_text(encoding='utf-8')
@@ -109,7 +108,6 @@ equal('15.1 shells',2*s.pi*s.integrate(x*(3*x-x*x),(x,0,3)),s.Rational(27,2)*s.p
 equal('15.2 #1',s.integrate(s.sqrt(1+s.Rational(9,4)*x),(x,0,2)),(22*s.sqrt(22)-8)/27)
 equal('15.2 #2',s.integrate(x/4+1/x,(x,1,2)),s.log(2)+s.Rational(3,8))
 equal('9.2 max cone ratio',((23-s.sqrt(17))/16)**2*(2-(23-s.sqrt(17))/16)/4,(1033+33*s.sqrt(17))/4096)
-equal('8.1 limit left',s.limit((x**3-6*x-2)/(x**3-4*x),x,2,dir='-'),s.oo) if False else None
 assert s.limit((x**3-6*x-2)/(x**3-4*x),x,2,dir='-')==s.oo;n+=1
 assert s.limit((x**3-6*x-2)/(x**3-4*x),x,2,dir='+')==-s.oo;n+=1
 y=Decimal('3.80')
