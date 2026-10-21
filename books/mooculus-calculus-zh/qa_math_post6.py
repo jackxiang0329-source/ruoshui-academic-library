@@ -29,8 +29,8 @@ for marker in (
     assert marker in ch8, ("missing related-rate problem", marker)
 assert "总表面积" in ch9 and "两个异号电荷" in ch9
 for marker in (
-    r"\frac{380}{\sqrt3}-150", r"\frac{500}{\sqrt3}-200",
-    r"\frac{136\sqrt{475}}{19}", r"-\frac{4000}{49}"
+    r"\dfrac{380}{\sqrt3}-150", r"\dfrac{500}{\sqrt3}-200",
+    r"\dfrac{136\sqrt{475}}{19}", r"-\dfrac{4000}{49}"
 ):
     assert marker in a68, ("answer drift", marker)
 for marker in (r"\frac{1033+33\sqrt{17}}{4096}", r"\sqrt[3]a"):
