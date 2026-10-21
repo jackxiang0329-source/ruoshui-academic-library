@@ -19,4 +19,5 @@ if [[ "$count" -ne 250 ]]; then
   echo "Expected 250 extracted vector illustrations; found $count" >&2
   exit 1
 fi
-echo "Restored and verified 250 original vector illustrations."
+python3 validate_sources.py
+echo "Restored and verified 250 original vector illustrations; source checks passed."
