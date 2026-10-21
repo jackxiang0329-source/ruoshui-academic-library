@@ -1,0 +1,67 @@
+name: Build changed math books
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/**'
+      - 'scripts/**'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      books: ${{ steps.detect.outputs.books }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: detect
+        shell: bash
+        run: python3 scripts/select_changed_books.py
+
+  build:
+    needs: discover
+    if: ${{ needs.discover.outputs.books != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book: ${{ fromJSON(needs.discover.outputs.books) }}
+    concurrency:
+      group: build-${{ matrix.book }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: XeLaTeX (ElegantBook, A4)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/${{ matrix.book }}
+          latexmk_use_xelatex: true
+          os: debian
+      - name: Upload compiled PDF to workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ matrix.book }}
+          path: books/${{ matrix.book }}/main.pdf
+          if-no-files-found: error
+      - name: Publish fixed-name PDF to book release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOK_ID: ${{ matrix.book }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "books/${BOOK_ID}/main.pdf" "${BOOK_ID}.pdf"
+          tag="book-${BOOK_ID}-latest"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${BOOK_ID}.pdf" --clobber
+          else
+            gh release create "$tag" "${BOOK_ID}.pdf" --title "$BOOK_ID (latest)" --notes "Latest successful XeLaTeX build for $BOOK_ID"
+          fi
