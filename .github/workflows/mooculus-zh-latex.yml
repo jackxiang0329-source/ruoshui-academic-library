@@ -25,14 +25,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             texlive-xetex texlive-lang-chinese texlive-latex-extra \
             texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra \
-            fonts-noto-cjk fonts-liberation
+            fonts-noto-cjk fonts-liberation poppler-utils
       - name: Build three times
         run: |
           for i in 1 2 3; do xelatex -interaction=nonstopmode -halt-on-error main.tex; done
       - name: Verify A4 and save output
         run: |
-          pdfinfo main.pdf | grep -E 'Pages:|Page size:'
           test -s main.pdf
+          pdfinfo main.pdf | grep -E '^Pages:|^Page size:'
+          test "$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')" -eq 144
+          pdfinfo main.pdf | grep -q 'A4'
       - uses: actions/upload-artifact@v4
         with:
           name: mooculus-calculus-zh-a4-${{ github.run_number }}
