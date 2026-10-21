@@ -45,3 +45,6 @@ GitHub Actions 每次改动源码自动编译，生成 PDF 作为可下载的 **
 
 ### CI 字体兼容（第3轮）
 GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 fontspec 字体找不到的错误；已把字体适配版 `elegantbook.cls` 的西文主字体设置为 `Liberation Serif`，无衬线字体为 `Liberation Sans`。CI 预装步骤安装 `fonts-liberation`；官方未改动类文件继续保留。本地临时复编 144 页 A4，等待 Actions 重新确认。
+
+### 完整官方模板字体符号依赖（第3轮 CI 修订）
+远程 XeLaTeX 在字体适配后继续检测到 `bbding.sty` 缺失；官方 ElegantBook 还引用 `adforn`。GitHub workflow 已增加 `texlive-fonts-extra`，提供这类字体与装饰宏包；官方未改动类文件和数学源码仍保持原状。CI 通过状态应以 GitHub Actions 日志为准。
