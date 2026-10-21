@@ -1,24 +1,24 @@
-# Math Made Visual · 数学可视化（中文译稿）
+# 《数学可视化：用图像理解数学》第 7/8 轮
 
-原著 Claudi Alsina、Roger B. Nelsen，*Math Made Visual*（MAA，2006）。本书已完成 **8/8 轮翻译初稿**，采用 A4 / XeLaTeX / ElegantBook 风格的项目内兼容文类（并非官方 ElegantBook）。
+原书：Claudi Alsina、Roger B. Nelsen, *Math Made Visual: Creating Images for Understanding Mathematics*, Mathematical Association of America, 2006。
 
-**截至目前 GitHub 仅部分同步，并非全套源码。** 已提交项目目录、管理文档、排版类文件及脚本；完整的 26 个章节文件和 250 个矢量插图保存在本轮的本地完整源码 ZIP 中，尚未全部上传到 GitHub，当前不能直接在线编译。
+## 文件结构
 
-## 目录规范
+- `main.tex`：前七轮累计源码（原书引言、第一部分第 1—20 章、第二部分和第三部分）。
+- `main_round7_only.tex`：第七轮独立册源码，原书第三部分《挑战题的提示与解答》，印刷页码 143—160。
+- `chapters/partIII.tex`：第七轮可编辑、逐章对应题号的中文译稿。
+- `chapters/intro.tex`、`chapters/ch01.tex`—`ch20.tex`、`chapters/partII.tex`：前六轮章节源码。
+- `figures/sol-*.pdf`：第七轮新提取的 41 组原版答案附图。`figures/fig-*.pdf` 是前六轮的 209 幅插图。
+- `elegantbook.cls`：自包含的 ElegantBook **风格实现**，基于 `ctexbook`，并非 ElegantLaTeX 官方类文件。
+- `compile.sh` 和 `compile_round7_only.sh`：三轮 XeLaTeX 编译脚本。
+- `compile_windows.bat`：Windows 平台两册编译脚本。
+- `ROUND7_QA.md`：质检记录。
+- `extract_round7_figures.py`：仅为重做裁切时使用的辅助脚本，不是编译必需品。它需要额外提供原书 PDF，已提取的图片则不需要原书即可复编。
 
-`books/math-made-visual-cn/` 对应本书。最终工程本地具有：
-- `main.tex`：累计 180 页中文译稿；
-- `main_round8_only.tex`：第八轮书后资料；
-- `chapters/`：引言、20 章、第二部分、第三部分及书后资料；
-- `figures/`：正文 209 幅插图和挑战题答案 41 组附图；
-- `elegantbook.cls`、`compile*.sh`、`compile_windows.bat` 和 QA 文件。
+## 编译方法
 
-## 增量管理和构建
+在源码目录运行 `./compile_round7_only.sh` 和 `./compile.sh`（Linux/macOS），或双击 `compile_windows.bat`（Windows）。需要安装 XeLaTeX、ctex、TikZ、tcolorbox、amsmath、graphicx、fontspec 和 Noto CJK / Liberation 字体。
 
-遵循仓库原有约定：不提交原书 PDF、整书 PDF、历次 ZIP、LaTeX 临时文件。需要从最终源码包导入时，先运行：
-```bash
-python books/math-made-visual-cn/sync_from_archive.py /path/to/round8-source.zip --include-figures
-```
-导入功能以防误覆盖为默认，不覆盖已存在文件，若需更新同名文件应添加 `--force` 并检查差异。需要有权使用原著插图，不代表获得公开再版授权。
+第七轮独立册预计为 23 页 A4，累计册预计为 169 页 A4。原书第三部分的图形答案和文字解答相互配合；一部分题目仅有图示、简短提示，译稿尊重原著，不将其假定为完整详证。
 
-⚠️ 仓库通用 `.gitignore` 会过滤 `*.pdf`，因此需要单独约定插图资产管理，否则 GitHub Actions 无法成功编译。请勿以“已提交脚本”代替“源码与插图均已同步”的验收。
+原书仍受版权保护，本文件供用户对照阅读、校订与个人使用，不代表取得商业传播、再版或公开发行授权。
