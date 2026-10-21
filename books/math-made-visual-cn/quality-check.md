@@ -107,3 +107,13 @@
 - 外文书目经独立核对修订：Gheverghese Joseph 的西班牙语书名与 Pirámide 出版信息（https://search.worldcat.org/es/title/La-cresta-del-pavo-real-%3A-las-matematicas-y-sus-raices-no-europeas/oclc/36294087）；Bosch 的西语博士论文题名与校名（https://www.mat.ucm.es/cosasmdg/cdsmdg/05edumat/geometriahoy/rinconcap0/07biblio.htm）；Philippe R. Richard 论文/专著的法文标题及 Peter Lang 出版商（https://www.peterlang.com/catalog/educ?page=110）。
 - Bosch 论文在原书参考文献中列 1994 年，校订时保留原年份；另有馆藏著录答辩年份 1995 年，未在未澄清“写作/答辩/出版”差异前混改年号。
 - 本轮编译通过（若实际成功）仅表示 LaTeX 工程可构建，数学推导之外的插图逐笔审查、全部文献精准性和其他习题依然需要继续质检。
+
+
+## 三维图示与第 20 章构造解答、第 161—168 页参考文献质检（2026-10-22）
+
+- 对照原书 PDF 第 106、110、118、120—123、127—128 页，抽样检视原著图 18.4、18.5、18.12、18.13、19.8、19.9、19.11—19.14、20.2—20.4 的位置、主物体轮廓、图号及文字所述的数学关系；本轮未发现这些原著图画本身需要重画的明确错误。由于本次只对照了原著页面，不声称已逐张比对 GitHub 生成中文版 PDF 内的每一个矢量细节。
+- 图 19.13(b) 的菱形面新增独立几何核验：短、长对角线比为 1:√2，由垂直平分求得锐角 2 arctan(1/√2)≈70.53°、钝角 2 arctan(√2)≈109.47°，与原图标注对应。
+- 第 20.5 题原著只给逆向平行四边形提示。新增严格向量尺规构造：给定可成三角形的三条中线长度 a,b,c，先作边长 2a/3、2b/3、2c/3 的辅助三角形，将顺向边向量平移到共同起点 G，得到以 G 为重心、三条中线长度恰为 a,b,c 的目标三角形。
+- 第 20.6 题补全“定位高 h_b 垂足”这一原著省略的操作：以 B 为圆心、h_b 为半径的圆和以 BC=a 为直径的圆交点即垂足 D（在 0<h_b<a 时）；直线 CD 和距 BC 为 h_a 的平行线交点是目标 A。边界条件 h_b=a 需另作 C 处垂线；h_b>a 则无非退化解。
+- 对照原著原有参考文献次序，借助已发表书评、图书馆书目和作者单位出版列表，修正 Enseñar matemáticas 的五位作者、出版社拼写和西语重音、Miguel de Guzmán 的 Para pensar mejor 与 El rincón de la pizarra，以及 Grünbaum、Pólya、Santaló、Veloso 等名字或书名中的字符提取错误。原著标注的 1996、1991、1996、1986、1954、1993、2000 年份保留不变。参考核验：https://www.revista-educacion-matematica.org.mx/descargas/Vol9/2/12Valiente.pdf ; https://www.casadellibro.com.co/libro-para-pensar-mejor/9788433551467/289045 ; https://dialnet.unirioja.es/servlet/libro?codigo=70640 ; https://blogs.mat.ucm.es/catedramdeguzman/relacion-de-obras-publicadas-por-miguel-de-guzman/ 。
+- 仍需针对中文版云端 PDF 与原书对比插图内部字符及比例，并系统核对剩余文献、习题的数学细节；成功编译并不代表视觉或数学终审全部通过。
