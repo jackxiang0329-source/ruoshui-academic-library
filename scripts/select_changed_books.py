@@ -7,7 +7,14 @@ import re
 import subprocess
 
 root = Path(__file__).resolve().parent.parent
-all_books = sorted(p.name for p in (root / "books").glob("*") if p.is_dir() and (p / "main.tex").is_file())
+# MOOCULUS is built by its dedicated six-round mathematics QA workflow.
+# Exclude it even when a push changes this selector or the shared workflow.
+dedicated_workflow_books = {"mooculus-calculus-zh"}
+all_books = sorted(
+    p.name
+    for p in (root / "books").glob("*")
+    if p.is_dir() and (p / "main.tex").is_file() and p.name not in dedicated_workflow_books
+)
 for book in all_books:
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", book):
         raise SystemExit("Invalid book-id: " + book)

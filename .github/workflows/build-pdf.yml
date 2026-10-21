@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'books/**'
+      - '!books/mooculus-calculus-zh/**'  # Dedicated strict-QA workflow builds this book
       - 'scripts/**'
       - '.github/workflows/build-pdf.yml'
   workflow_dispatch:
@@ -20,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0  # Compare all commits in fast successive pushes accurately
       - id: detect
         shell: bash
         run: python3 scripts/select_changed_books.py
@@ -50,12 +51,26 @@ jobs:
               bash restore_figures.sh
             fi
           os: debian
+      - name: Select temporary artifact retention
+        id: artifact_retention
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOK_ID: ${{ matrix.book }}
+        shell: bash
+        run: |
+          tag="book-${BOOK_ID}-latest"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "days=3" >> "$GITHUB_OUTPUT"
+          else
+            echo "days=14" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload compiled PDF to workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: pdf-${{ matrix.book }}
           path: books/${{ matrix.book }}/main.pdf
           if-no-files-found: error
+          retention-days: ${{ steps.artifact_retention.outputs.days }}
       - name: Publish fixed-name PDF to book release
         env:
           GH_TOKEN: ${{ github.token }}
