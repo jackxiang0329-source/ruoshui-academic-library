@@ -13,7 +13,18 @@ for book in all_books:
         raise SystemExit("Invalid book-id: " + book)
 
 event = os.getenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+# GitHub does not populate GITHUB_EVENT_BEFORE automatically. Read the
+# push payload from GITHUB_EVENT_PATH so unrelated books are not rebuilt.
 before = os.getenv("GITHUB_EVENT_BEFORE") or ""
+if event == "push" and not before:
+    event_path = os.getenv("GITHUB_EVENT_PATH")
+    if event_path:
+        try:
+            payload = json.loads(Path(event_path).read_text(encoding="utf-8"))
+            candidate = payload.get("before", "")
+            before = candidate if isinstance(candidate, str) else ""
+        except (OSError, ValueError, TypeError):
+            pass
 after = os.getenv("GITHUB_SHA") or "HEAD"
 if event == "push" and re.fullmatch("[0-9a-f]{40}", before) and before != "0" * 40:
     try:
