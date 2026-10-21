@@ -28,6 +28,8 @@ for marker in (
 ):
     assert marker in ch8, ("missing related-rate problem", marker)
 assert "总表面积" in ch9 and "两个异号电荷" in ch9
+assert r"北偏西 $30^\circ$" in ch8, "bearing must agree with explicit 120-degree angle"
+assert r"汽车 A 位于 $P$ 西北 10 千米处" not in ch8, "ambiguous 135-degree northwest bearing"
 for marker in (
     r"\dfrac{380}{\sqrt3}-150", r"\dfrac{500}{\sqrt3}-200",
     r"\dfrac{136\sqrt{475}}{19}", r"-\dfrac{4000}{49}"
@@ -62,6 +64,10 @@ same("helicopter #14, ground car speed", 250*2/s.sqrt(4-1)-200,
      500/s.sqrt(3)-200)
 same("120-degree roads", (10*80+15*100-s.cos(2*pi/3)*(80*15+10*100))/s.sqrt(475),
      136*s.sqrt(475)/19)
+# A true north-west heading makes 135 degrees from east, changing the result.
+northwest_rate = (10*80+15*100-s.cos(3*pi/4)*(80*15+10*100)) / s.sqrt(325-300*s.cos(3*pi/4))
+assert abs(float(northwest_rate - 136*s.sqrt(475)/19)) > 5, "bearings accidentally equivalent"
+n += 1
 same("two cars approaching crossing", (300*(-30)+400*(-40))/500, -50)
 same("eight-second northbound car and two-second eastbound car",
      (160*40+120*60)/200, 68)
