@@ -117,3 +117,11 @@
 - 第 20.6 题补全“定位高 h_b 垂足”这一原著省略的操作：以 B 为圆心、h_b 为半径的圆和以 BC=a 为直径的圆交点即垂足 D（在 0<h_b<a 时）；直线 CD 和距 BC 为 h_a 的平行线交点是目标 A。边界条件 h_b=a 需另作 C 处垂线；h_b>a 则无非退化解。
 - 对照原著原有参考文献次序，借助已发表书评、图书馆书目和作者单位出版列表，修正 Enseñar matemáticas 的五位作者、出版社拼写和西语重音、Miguel de Guzmán 的 Para pensar mejor 与 El rincón de la pizarra，以及 Grünbaum、Pólya、Santaló、Veloso 等名字或书名中的字符提取错误。原著标注的 1996、1991、1996、1986、1954、1993、2000 年份保留不变。参考核验：https://www.revista-educacion-matematica.org.mx/descargas/Vol9/2/12Valiente.pdf ; https://www.casadellibro.com.co/libro-para-pensar-mejor/9788433551467/289045 ; https://dialnet.unirioja.es/servlet/libro?codigo=70640 ; https://blogs.mat.ucm.es/catedramdeguzman/relacion-de-obras-publicadas-por-miguel-de-guzman/ 。
 - 仍需针对中文版云端 PDF 与原书对比插图内部字符及比例，并系统核对剩余文献、习题的数学细节；成功编译并不代表视觉或数学终审全部通过。
+
+
+## 第 19.5 题正多面体截面及两条期刊原始书目核验（2026-10-22）
+
+- 第 19.5 题沿用原书第 159 页列出的立方体（正三角形、正方形、正六边形）、正四面体（正三角形、正方形）、正八面体（正方形、正六边形）答案，补充三个具体坐标模型及切平面方程。注意正八面体若连与一个三角面完全重合的支撑平面也计作“截面”，则另有正三角形；这不是切平面穿过实体内部的截面。中文解答将此边界定义与原著惯例加以区分。
+- 原书/旧版书目将 S. W. Golomb 一条参考资料误作 “Tiling with trominoes”，American Mathematical Monthly 81(10), December 1959, pp. 675–682。期刊出版社 Taylor & Francis 与 JSTOR 的同期目录一致表明，实际文章是 “Checker Boards and Polyominoes”，The American Mathematical Monthly 61(10), December 1954, pp. 675–682；DOI 10.1080/00029890.1954.11988548。现以期刊原始著录为准修正书目；对应正文中“Golomb，1954”原已正确，无需修改。核验：https://www.tandfonline.com/doi/abs/10.1080/00029890.1954.11988548 与 https://www.jstor.org/stable/i314851 。
+- 原书/旧版书目将 C. D. Gallant 1991 年论文标题中的两处上标丢失为“BA and BA”，并多出条件 0<A<B。经数学协会合作期刊原始目录核实，正式题名为 “Proof without Words: Comparing B^A and A^B for A < B”，刊于 Mathematics Magazine 64(1), February 1991, p. 31；DOI 10.2307/2690451。已按期刊正式题名恢复幂次和标点；核验：https://www.tandfonline.com/toc/umma20/64/1 与 https://www.jstor.org/stable/i326762 。
+- 本轮仅补充经过坐标核验的数学解释及出版社直接验证的书目信息，保留原著论述与校订的区别。未声称已完成中文版 PDF 每张插图的逐像素对比，云端编译仍须以 Actions 日志为准。
