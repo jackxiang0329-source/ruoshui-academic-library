@@ -1,7 +1,15 @@
-# 编译说明及版本管理
+# GitHub 云端编译说明
 
-1. 推荐安装 TeX Live（含 `xelatex`、`ctex`、`tikz`、`tcolorbox`、`hyperref` 等）及 `Noto Serif CJK SC`、`Noto Sans CJK SC`、Liberation 字体。
-2. 当前压缩包已含 `figures/*.pdf`，不需要将原书 PDF 放入编译目录。
-3. 执行 `./compile.sh`，将连续进行 3 次 XeLaTeX；生成 `main.pdf`。
-4. 仅构建书后资料：`./compile_round8_only.sh`，生成 `main_round8_only.pdf`。
-5. GitHub `math_tran` 按单书目录维护；不要把 `main.pdf`、历轮累计 PDF、ZIP 或原版 PDF 提交到 Git。若源码引用的矢量插图需要在线编译，需另行同步/授权这些必要资产；不可声称缺图工程能在线成功编译。
+本书无需在用户电脑安装 TeX，也无需在电脑保存中间 PDF、ZIP 或原书图片文件。
+
+1. 在私有仓库中编辑 `books/math-made-visual-cn/chapters/*.tex` 或 `main.tex` 并提交到 `main`。
+2. GitHub Actions 的 `build-pdf.yml` 为本书运行 `restore_figures.sh`，拼接 `figure-assets/figures.tar.gz.part001` 至 `part017`，核验 SHA-256，还原 250 组矢量 PDF。
+3. 工作流安装 Noto CJK、Liberation 及 DejaVu 字体，以 XeLaTeX/latexmk 排版 A4 文档。
+4. 编译成功后自动将全书 PDF 上传到 Actions artifact，并更新 `book-math-made-visual-cn-latest` Release 中的 `math-made-visual-cn.pdf`。
+5. 见本书 README 中的固定 Release 链接。
+
+本书主构建经 GitHub Actions run `39597177625` 验证成功（XeLaTeX、artifact、Release 均成功）。同一次工作流中其他图书的失败不影响本书的构建结论。
+
+可选：在自己已安装 XeLaTeX 和所需字体的环境，执行 `bash compile.sh`；它会在缺图时自动还原图形文件后编译。**无需向 Git 提交恢复生成的 `figures/*.pdf`。**
+
+请勿上传原书完整 PDF、任何 API 凭证、生成的 PDF 或 ZIP 包。

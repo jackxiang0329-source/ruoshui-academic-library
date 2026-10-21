@@ -7,10 +7,16 @@ if (( ${#parts[@]} != 17 )); then
   echo "Expected 17 original illustration archive segments; found ${#parts[@]}" >&2
   exit 1
 fi
+actual=$(cat "${parts[@]}" | sha256sum | cut -d' ' -f1)
+expected=0329d9e076cca26e56a270eb033c9a3f63e22ebc3b35432b1bb8757dc3d9cb18
+if [[ "$actual" != "$expected" ]]; then
+  echo "Figure archive checksum mismatch: $actual" >&2
+  exit 1
+fi
 cat "${parts[@]}" | tar -xz -C .
 count=$(find figures -maxdepth 1 -type f -name '*.pdf' | wc -l)
 if [[ "$count" -ne 250 ]]; then
   echo "Expected 250 extracted vector illustrations; found $count" >&2
   exit 1
 fi
-echo "Restored 250 original vector illustrations."
+echo "Restored and verified 250 original vector illustrations."
