@@ -29,3 +29,9 @@ GitHub Actions 每次改动源码自动编译，生成 PDF 作为可下载的 **
 ## 许可
 
 原教材源码：https://github.com/ASCTech/mooculus/tree/master/public/textbook；许可：https://creativecommons.org/licenses/by-nc-sa/3.0/ 。
+
+## 严格质检第 2/6 轮（原版 PDF 第 25—48 页）
+- 第 2.3 节：介值定理与振荡函数插图改为可编辑 TikZ，避免图形裁切。
+- 第 3.2 节：幂函数求导的定义域与 n=0 特殊情形；第 4 章：费马定理内点条件及端点检查。
+- 82 项专项数学检查通过，上一轮检查持续保留。
+- 代码化图形：figures/fig2_8_oscillate.tikz.tex、figures/fig2_9_ivt.tikz.tex。直接用 XeLaTeX 即可构建，无需额外生成图片。
