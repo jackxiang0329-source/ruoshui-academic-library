@@ -266,3 +266,33 @@
 | relation intersection / union | 关系交集 / 并集 | 交保留等价关系；并不一定保留传递性 |
 | source theorem correction | 原著定理校勘 | 9.5 严格表述须加入 a∈[a] 条件 |
 | mathematician Évariste Galois | 埃瓦里斯特·伽罗瓦 | 作者介绍群论史时提及 |
+
+
+## 群论导论（第 10 轮）术语
+
+| English | 中文标准译法 | 用法与条件 |
+|---|---|---|
+| group | 群 | 集合配二元运算，满足封闭、单位元、逆元、结合律 |
+| binary operation | 二元运算 | 从 G×G 到 G 的运算 |
+| closure | 封闭性 | a,b∈G 则 a*b∈G |
+| identity element | 单位元 | 双侧单位元，原著命题 9.18 证明其唯一 |
+| inverse element | 逆元 | a*b=b*a=e |
+| associativity | 结合律 | (a*b)*c=a*(b*c) |
+| commutativity | 交换律 | 并非一般群的公理 |
+| abelian group | 阿贝尔群 | 额外满足交换律 |
+| integers under addition | 整数加法群 | Z 与加法 |
+| nonzero reals under multiplication | 非零实数乘法群 | R 去掉零与乘法 |
+| integers modulo six | 模 6 加法群 | Z_6，元素 1 可以生成全群 |
+| invertible 2×2 matrices | 可逆实 2×2 矩阵群 | GL_2(R)，行列式不为零 |
+| dihedral group | 二面体群 | 原著以 D_6 表示六阶正三角形对称群；部分教材采用 D_3 |
+| rigid motion | 刚性变换 | 三角形旋转与翻转 |
+| symmetric group | 对称群 | S_3 是三个元素的六种置换 |
+| permutation | 置换 | 自身集合上的双射 |
+| composition | 函数复合 | 必须明确先后施加顺序 |
+| isomorphism | 同构 | 存在保持运算的双射 |
+| cyclic group / generator | 循环群 / 生成元 | 某个元素反复组合生成全部元素 |
+| order of a group | 群的阶 | 群的元素总数；区别单个群元的阶 |
+| identity matrix | 单位矩阵 | I_2 |
+| determinant | 行列式 | det(AB)=det(A)det(B) |
+
+本节属于原著第九章附录；结果编号为 **9.17—9.18**，不新开第十章。保留作者的 D_6 命名，说明另一种 D_3 记法。
