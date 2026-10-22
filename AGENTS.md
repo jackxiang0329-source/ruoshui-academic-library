@@ -13,11 +13,14 @@
 7. **构建与发布**：一般书籍由 `.github/workflows/build-pdf.yml` 按源码/图片改动触发；纯进度/报告 Markdown 改动不重编。MOOCULUS 由其独立严格质检 workflow 管理，不绕过已有检查。Actions 成功后才视为编译成功；历史失败、取消或排队状态应如实告知。正式 PDF 通过仓库授权的 Artifact/Release 获取，不假设 private Release 是公开文件。
 8. **每轮交接**：把完成的章节/页码、数学或插图问题、剩余任务、分支+commit、Actions 链接或状态及时写回各书 `progress.md` 或 `quality-check.md`。若推送、编译、发布失败，准确记录未完成项并从下一轮继续，不编造成功结果。
 
+9. **新增书籍必须登记中英双语总目录（强制）**：只要新建 `books/<book-id>/` 翻译工程，必须在**同一次提交/PR**中更新 `books/catalog.json`，填写经核实的中文书名、英文原名、原著作者、学科、图书大意、翻译进度、质检现状及项目文件路径；没有依据的信息明确标注“待核实”，绝不编造。运行 `python3 scripts/update_book_catalog.py` 重建根目录 `CATALOG.md`，并以 `python3 scripts/update_book_catalog.py --check` 校验。新增项目必须保留 `README.md`、`main.tex` 以及可追溯的进度和质检记录；存量书保留已使用的专项报告格式。每次进度、质量状态、PR 或 PDF Release 有实质变化时，人工核实后同步更新索引字段；程序不可能代替人工判断数学审校结果。英文 `book-id` 与既有源码路径保持稳定，不因中文目录建设批量更名。
+10. **目录 CI 是提交质检的一部分**：`.github/workflows/book-catalog.yml` 在任何 `books/**` 改动以及目录规则、数据、脚本改动的 push/PR 上自动运行，发现遗漏书籍、重复 ID、缺失书目信息、失效工程内链接或生成目录不同步时应失败。新书或书目更新的任务在目录检查未通过前不得宣称完成；未合并 PR 不能算主分支已经收录。仓库维护者应在仓库保护规则中将 `catalog` 检查设为必需项，才能阻止绕过失败检查直接合并；仅有 Actions 失败提示本身不会自动阻止所有写入。
+
 ## 重新启动的最短路径
 
 - 读取 `README.md` → 本文件 → `docs/translation-workflow.md` → 目标书籍 `progress.md`、`quality-check.md`、`main.tex`。
 - 确认当前 `main`/工作分支以及开放 PR，避免覆盖正在进行的章节修订。
-- 依据记录按页/章节继续，提交最小变更并核查 Actions；向用户报告可核验的 commit / PR。
+- 依据记录按页/章节继续，提交最小变更并核查 Actions；**新书先更新 `books/catalog.json` 和 `CATALOG.md` 并运行目录检查**；向用户报告可核验的 commit / PR。
 - 若原书文件缺失或不可读取，说明受限范围，不能编造译文、证明或插图。
 
 本文件只约束本仓库中的实际工作。**删除 ChatGPT 会话并不会自动执行仓库任务，也不能保证新对话自动读取这些规则**；新对话打开本仓库并读取本文件后即可复用，不依赖被删除的聊天内容。
