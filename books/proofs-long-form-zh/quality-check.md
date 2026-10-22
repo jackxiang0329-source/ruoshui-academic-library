@@ -358,3 +358,8 @@
 - 本地使用 TeX Live `ctexart`、TikZ 和 A4 页面，抽取本轮习题 8.1 的四幅有向映射图、函数图像竖线检验，运行 `xelatex -interaction=nonstopmode -halt-on-error figure_smoke.tex`，退出状态为 0。
 - `pdfinfo` 实测 1 页，页面尺寸 595.28×841.89 pt（A4）；经 `pdftoppm` 渲染并人工查看，四幅图的箭头终点、遗漏出箭头、陪域未覆盖点、函数与圆形关系的竖线交点关系均正确，未发现截断。
 - 这是**局部数学图形烟测**，既不证明六份 TeX 已与全书其他章节成功联合编译，也不证明最终 PDF 排版已全部通过。全书三遍 XeLaTeX、所有图表逐页比较、干净目录复编仍待做。
+
+### 第八轮 GitHub 合并结果和最终验收边界
+- PR #14 已合并 main；合并 commit `b88572d13a69a8b7f3569302bb21e9d0b2d3b9bb`（2026-10-22）。
+- 从 main 逐个重新读取六份第八章/基数 TeX、数学检查脚本、主 TeX、术语表和进度/质检台账，确认文件已实际提交；本次分支合并成功，无丢失。
+- GitHub commit statuses 和 workflow run 查询均返回空列表，无法证实正式主文件 XeLaTeX 执行。用户要求的完整 330 页原书中文翻译最终数学严检、逐句对应复核、全书 PDF 三轮 XeLaTeX、逐页图形/目录/溢出检查、ZIP 干净目录独立复编仍列为未完成验收项。
