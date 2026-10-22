@@ -50,8 +50,8 @@ def verify():
             assert left == right, ("exercise5.22", i, p, q, r)
         assert implies(p, q) == implies(not q, not p)
         assert (not implies(p, q)) == (p and (not q))
-        assert not(p and q) == ((not p) or (not q))
-        assert not(p or q) == ((not p) and (not q))
+        assert (not (p and q)) == ((not p) or (not q))
+        assert (not (p or q)) == ((not p) and (not q))
 
     # Truth table in Example 5.15:
     actual = [equiv(not p, q or r)
