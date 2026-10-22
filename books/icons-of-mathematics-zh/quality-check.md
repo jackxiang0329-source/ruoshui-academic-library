@@ -268,3 +268,8 @@
 
 ### 下轮
 第19章《直角双曲线》，原书印刷243页、PDF物理262页。
+
+
+### GitHub Actions 检查记录（第9/10轮）
+- [目录检查39769777064](https://github.com/jackxiang0329-source/math_tran/actions/runs/39769777064) 结果为 `success`，中英文图书目录与JSON索引一致。
+- [本书构建39769303044](https://github.com/jackxiang0329-source/math_tran/actions/runs/39769303044) 的 `build (icons-of-mathematics-zh)` 失败于 `Verify all sourced diagrams for Icons of Mathematics`；`XeLaTeX` 与 `Publish fixed-name PDF to book release` 均被跳过。仍因远端缺少PNG源图，不能宣称最新18章的图文完整PDF已完成编译或Release发布。
