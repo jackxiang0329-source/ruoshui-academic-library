@@ -108,3 +108,29 @@
 | radical axis | 根轴 | 9.5 |
 | Monge circle / director circle | 蒙日圆 / 准圆 | 9.6 |
 | orthoptic curve | 正交视曲线 | 9.6 |
+
+
+## 第10—11章新增术语（2026-10-22）
+
+| 原文 | 统一中文译名 | 章节 |
+|---|---|---|
+| cyclic quadrilateral | 圆内接四边形 | 10.1 |
+| Ptolemy's theorem / inequality | 托勒密定理 / 托勒密不等式 | 10.1 |
+| bimedian / anticenter | 双中线 / 反心 | 10.1 |
+| Brahmagupta's formula | 婆罗摩笈多公式 | 10.1 |
+| sangaku / Japanese theorem | 算额 / 日本定理 | 10.2 |
+| Carnot's theorem | 卡诺定理 | 10.2 |
+| tangential quadrilateral | 圆外切四边形 | 10.3 |
+| bicentric quadrilateral | 双心四边形 | 10.3 |
+| Fuss's theorem | 富斯定理 | 10.4 |
+| butterfly theorem | 蝴蝶定理 | 10.5 |
+| lune / crescent | 弓月形 / 新月形 | 11.0、11.6 |
+| lens | 透镜形 | 11.0 |
+| vesica piscis | 鱼鳔形 | 11.4 |
+| annulus | 圆环 | 11.9 |
+| eyeball theorem | 眼球定理 | 11.1 |
+| common chord | 公弦 | 11.3 |
+| golden ellipse | 黄金椭圆 | 11.9 |
+| Mrs. Miniver's problem | 米尼弗夫人的问题 | 11.8 |
+| Bertrand's paradox | 伯特兰悖论 | 11.9 |
+| circular segment | 圆弓形 | 11.8 |
