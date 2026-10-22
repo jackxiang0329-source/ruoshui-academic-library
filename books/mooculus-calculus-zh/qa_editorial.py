@@ -32,6 +32,10 @@ prohibited=[
     '未经逐题独立证明','出版级终校','本部分完整覆盖原书',
     '修订后已单独注明',r'\textbf{核验：}',
     '罗必达','图象','欧拉方法','乘积求导法则','商的求导法则',
+    '一一函数','一一对应（单射）','驻点／临界点',
+    '垫片法','圆环法','微积分基本定理（形式一）',
+    '微积分基本定理（形式二）','原著证明采用',
+    '按原书记号约定','本译稿','本次修订说明',
 ]
 checked=0
 for name,text in targets.items():
@@ -68,6 +72,11 @@ for file in groups:
 assert r'\setlength{\parindent}{2em}' in style
 assert '定义域' in glossary and '驻点' in glossary and '最值定理' in glossary
 assert '临界点' in glossary and '原函数' in glossary and '不定积分' in glossary
+assert '单射' in glossary and '垫圈法' in glossary and '不定式' in glossary
+assert r'\chapter*{版权与译本说明}' in main
+assert r'\chapter*{校勘记}' in (chapters/'errata_final6.tex').read_text(encoding='utf-8')
+assert '微积分基本定理（第二种形式）' in (chapters/'index_zh.tex').read_text(encoding='utf-8')
+assert '线性法则' in main  # front-matter theorem register matches Chapter 11
 
 # Chapter numbers 0–15 must occur in original order in the compilation entry.
 chapter_inputs=re.findall(r'(?m)^\s*\\input\{chapters/(ch\d\d_[^}]*)\}',main)
