@@ -80,3 +80,58 @@
  \node[right] at (C){$C$};\node[above] at (D){$D$};
  \node[below left] at (E){$E$};\node[above right] at (P){$P$};
 \end{tikzpicture}}
+
+% 对照原著物理96页图3.6.2：每只筝形由相互垂直的等长对角线
+% 分为两块大直角三角形、两块小直角三角形；两只筝形共八块。
+% 面域精确坐标：交点(0,0), 顶点(0,1-sqrt(3)/2),(±1/2,0),(0,-sqrt(3)/2)。
+% 正方形中心分割点在从底边起1-sqrt(3)/2的高度，而非中心点。
+\newcommand{\quadMidsquareKiteDissectionDiagram}{%
+\begin{tikzpicture}[scale=1.50, line join=round, line cap=round]
+ \pgfmathsetmacro{\hf}{sqrt(3)/2}
+ \pgfmathsetmacro{\hs}{1-sqrt(3)/2}
+ % (a) 两条对角线同长、垂直，且两条较长边均长1。
+ \begin{scope}[shift={(-3.65,0)}]
+  \fill[gray!24] (0,\hs)--(-.5,0)--(0,-\hf)--(.5,0)--cycle;
+  \fill[gray!12] (0,\hs)--(-.5,0)--(0,0)--cycle;
+  \fill[gray!12] (0,\hs)--(.5,0)--(0,0)--cycle;
+  \draw[thick] (0,\hs)--(-.5,0)--(0,-\hf)--(.5,0)--cycle;
+  \draw[thin] (0,\hs)--(0,-\hf) (-.5,0)--(.5,0);
+  \draw (0,.085)--(.085,.085)--(.085,0);
+  \node[left] at (-.34,-.50) {$1$};
+  \node[right] at (.34,-.50) {$1$};
+  \node[right] at (.03,-.31) {$1$};
+  \node[below] at (0,-\hf-.16) {(a)};
+ \end{scope}
+ % (b) 两个原筝形均沿两条对角线剖开，共得到八块三角形。
+ \foreach \cx/\flipped in {-1.75/0,-.25/1}{
+  \begin{scope}[shift={(\cx,0)},rotate={180*\flipped}]
+   \fill[gray!50] (0,0)--(-.5,0)--(0,-\hf)--cycle;
+   \fill[gray!35] (0,0)--(.5,0)--(0,-\hf)--cycle;
+   \fill[gray!20] (0,0)--(-.5,0)--(0,\hs)--cycle;
+   \fill[gray!12] (0,0)--(.5,0)--(0,\hs)--cycle;
+   \draw[thick] (0,\hs)--(-.5,0)--(0,-\hf)--(.5,0)--cycle;
+   \draw[thin] (0,\hs)--(0,-\hf) (-.5,0)--(.5,0);
+  \end{scope}
+ }
+ \node at (-1.0,-.42) {$\cup$};
+ \node at (.69,-.42) {$=$};
+ % 单位正方形：上下各有两块大三角形或小三角形的精准拼合。
+ \begin{scope}[shift={(1.35,-\hf)}]
+  \coordinate (M) at (.5,\hs);
+  % 大三角形，四块各面积sqrt(3)/8
+  \fill[gray!50] (0,1)--(.5,1)--(M)--cycle;
+  \fill[gray!35] (.5,1)--(1,1)--(M)--cycle;
+  \fill[gray!35] (0,1)--(0,\hs)--(M)--cycle;
+  \fill[gray!50] (1,1)--(1,\hs)--(M)--cycle;
+  % 小三角形，四块各面积(1-sqrt(3)/2)/4
+  \fill[gray!20] (0,0)--(0,\hs)--(M)--cycle;
+  \fill[gray!12] (1,0)--(1,\hs)--(M)--cycle;
+  \fill[gray!20] (0,0)--(.5,0)--(M)--cycle;
+  \fill[gray!12] (.5,0)--(1,0)--(M)--cycle;
+  \draw[thick] (0,0) rectangle (1,1);
+  \draw[thin] (.5,0)--(.5,1) (0,\hs)--(1,\hs)
+   (0,0)--(M) (1,0)--(M) (0,1)--(M) (1,1)--(M);
+ \end{scope}
+ \node[below] at (.05,-\hf-.16) {(b)};
+\end{tikzpicture}}
+
