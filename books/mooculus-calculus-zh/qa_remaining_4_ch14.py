@@ -13,7 +13,7 @@ def source(sec,nxt=None):
     return items(p.split(r"\section{"+nxt+"}")[0] if nxt else p)
 def answers(sec,nxt):
     return items(ans.split(r"\section*{第 "+sec+" 节}")[1].split(r"\section*{第 "+nxt+" 节}")[0])
-q1=source("14.1","三角函数的积分");q2=source("14.2","分部积分法");q3=source("14.3")
+q1=source("14.1","正弦与余弦的整数次幂");q2=source("14.2","分部积分法");q3=source("14.3")
 a1=answers("14.1","14.2");a2=answers("14.2","14.3");a3=answers("14.3","15.1")
 assert list(map(len,(q1,q2,q3,a1,a2,a3)))==[20,10,14,20,10,14]
 def derivative(label,f,F,at=Q(1,2)):
