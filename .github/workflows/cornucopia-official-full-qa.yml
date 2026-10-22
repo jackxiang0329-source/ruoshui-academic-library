@@ -37,6 +37,12 @@ jobs:
           working_directory: books/cornucopia-quadrilaterals-zh
           latexmk_use_xelatex: true
           extra_system_packages: "fonts-noto-cjk fonts-liberation fonts-dejavu-core poppler-utils"
+          pre_compile: |
+            if [ -f tools/repage_index.py ]; then
+              python3 tools/repage_index.py
+            else
+              python3 books/cornucopia-quadrilaterals-zh/tools/repage_index.py
+            fi
           os: debian
       - name: Inspect entire PDF and collect build diagnostics
         if: success()
@@ -63,5 +69,6 @@ jobs:
             books/cornucopia-quadrilaterals-zh/main.log
             books/cornucopia-quadrilaterals-zh/qa-pdfinfo.txt
             books/cornucopia-quadrilaterals-zh/qa-extracted.txt
+            books/cornucopia-quadrilaterals-zh/qa-translated-index.json
           if-no-files-found: error
           retention-days: 14
