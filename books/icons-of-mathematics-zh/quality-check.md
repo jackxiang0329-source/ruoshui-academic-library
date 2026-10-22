@@ -192,3 +192,9 @@
 
 ### 下一起点
 第15章《折线》，原著印刷第183页、PDF物理第202页。
+
+
+### 本轮GitHub Actions核实（2026-10-22）
+- [catalog 检查39760537647](https://github.com/jackxiang0329-source/math_tran/actions/runs/39760537647)：`success`，表明最新第13—14章图书目录与JSON索引一致。
+- [本书构建39760060963](https://github.com/jackxiang0329-source/math_tran/actions/runs/39760060963)：`build (icons-of-mathematics-zh)` 失败，失败环节为 `Verify all sourced diagrams for Icons of Mathematics`；后续 `XeLaTeX` 和 `Publish fixed-name PDF to book release` 均被跳过。
+- 这说明最新远端**尚未完成**包含270张图片的完整PDF编译，不能从普通工作流整体成功（若某个build被跳过）推断本书已发布完整PDF。
