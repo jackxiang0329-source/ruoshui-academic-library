@@ -65,9 +65,14 @@ for i,p in enumerate(index_parts):
     p.write_text(pat.sub(repl,pieces[i]),encoding="utf8")
 index=CH/"index.tex"
 s=index.read_text(encoding="utf8")
-old=r"\noindent\textit{索引中的数字均为原书印刷页码；"+"\n"+r"每条按英文原词字母顺序排列，同时给出中文术语。"+"\n"+r"最终译本定稿后，需要重新生成适用于中文新页码的索引。}"
-new=r"\noindent\textit{数字为中文译本首次匹配的自动页码；标为“原书页”的条目暂无法定位，仍须进行出版级人工索引终审。}"
-if old not in s:sys.exit("index.tex baseline changed: header not replaced")
-index.write_text(s.replace(old,new,1),encoding="utf8")
+# Locate the one reader-facing intro paragraph structurally, rather than
+# requiring old draft wording; it may already have been professionally edited.
+header=re.compile(r"\\noindent\\textit\{[^{}]*\}\\par\\medskip",re.S)
+new=(r"\noindent\textit{本索引按英文原词字母顺序排列，附有中文术语。"
+     r"未标“原书页”的数字为中文译本的首次定位页码；"
+     r"标注“原书页”的条目则采用原著印刷页码。}\par\medskip")
+s,n=header.subn(lambda m:new,s,count=1)
+if n!=1: sys.exit(f"index.tex: expected one intro paragraph, found {n}")
+index.write_text(s,encoding="utf8")
 ROOT.joinpath("qa-translated-index.json").write_text(json.dumps(dict(total=361,matched=sum("ref" in e for e in report),unmatched=sum("ref" not in e for e in report),terms=report),ensure_ascii=False,indent=2),encoding="utf8")
 print(f"Repaginated index references: {sum('ref' in e for e in report)}/361 exact Chinese literal matches. The remainder are explicitly source-page-marked.")
