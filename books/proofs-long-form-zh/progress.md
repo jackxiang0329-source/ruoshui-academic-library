@@ -2,14 +2,14 @@
 
 - 原著：Jay Cummings, *Proofs: A Long-Form Mathematics Textbook*；所附英文 PDF 共 **330 页**。
 - 工程：`books/proofs-long-form-zh/`，A4 · XeLaTeX · ElegantBook 风格类（基于 ctexbook 的本仓库兼容类，非官方 ElegantLaTeX 发行类）。
-- 起始分支：`main`；本轮分支：`translate-proofs-zh-round01`；每轮以远端实际 commit 为准。
+- 起始分支：`main`；第 1 轮工作分支：`translate-proofs-zh-round01`；已由 PR #6 合并到 `main`（合并 commit `a0b3526e7ab5c3503bf0ba476afdd6ba7638b84e`），其后继续追加数学公式和插图修订。每轮以远端实际 commit 为准。
 - 原书不提交到 Git，私人译稿仅在 Private 仓库存放。PDF 与 ZIP 不纳入 Git 源码。
 
 ## 计划的 10 轮
 
 | 轮次 | 对应原著内容 | 原著正文页（起始） | 进度 |
 |---|---|---|---|
-| 1 | 原封面/目录；第 1 章《直观的证明》，1.1—1.4、建议和习题 1.1—1.28 | 1—34；PDF 1—38 | **章节译文已提交，初步静态检查；云端编译待确认** |
+| 1 | 原封面/目录；第 1 章《直观的证明》，1.1—1.4、建议和习题 1.1—1.28 | 1—34；PDF 1—38 | **译文已合并至 main（PR #6）；首轮静态与数学抽查完成，云端 PDF 尚未验收** |
 | 2 | 第 2 章《直接证明》 | 35—72 | 未开始 |
 | 3 | 第 3 章《集合》 | 73—106 | 未开始 |
 | 4 | 第 4 章《数学归纳法》 | 107—154 | 未开始 |
