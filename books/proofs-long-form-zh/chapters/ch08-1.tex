@@ -1,0 +1,221 @@
+\chapter{函数}
+
+\section{重新认识函数}
+
+作者用一张层层递进的示意图回顾我们在不同学习阶段对函数的认识：小学时，函数看起来像 $x^2$ 这样的算式；中学时，它可能是“通过竖线检验的曲线”；高中阶段，我们知道每一个输入必须只有一个输出；在本章，函数是将定义域中的每个 $x$ 送往陪域中的\emph{唯一}元素的规则。下一章还将以笛卡尔积的特殊子集——\textbf{关系}——来定义函数，而更深入的抽象数学甚至把函数看成集合范畴中的态射。
+
+集合在数学中无处不在，一方面是因为集合的定义足够简单，另一方面是因为函数以集合为基础，而函数又\emph{几乎遍布数学的每个角落}。你从最初求平面图形的面积，到后来的代数、三角学、微积分，都不断遇到函数。本章则把第三章静态的集合理论与函数的动态对应联系起来。
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{p{.23\linewidth}p{.66\linewidth}}
+\toprule
+\textbf{学习阶段} & \textbf{对函数的进一步认识}\\\midrule
+小学 & 函数像 $x^2$ 这样的公式，按输入算出输出。\\
+初中 & 函数图像可以通过竖线检验。\\
+高中 & 每一个合法输入必须对应唯一的输出。\\
+本章 & 定义域 $A$ 中每个 $x$ 映到陪域 $B$ 的唯一 $f(x)$。\\
+第九章初步 & 函数可以表示为笛卡尔积 $A\times B$ 的特殊子集。\\
+第九章进一步 & 它是满足 $\forall a\in A,\ \exists! b\in B$ 且 $(a,b)$ 属于关系的对应。\\
+更高层次数学 & 从范畴论角度把函数视为集合范畴中的态射。\\
+\bottomrule
+\end{tabular}
+\caption{原书第八章开篇的七级函数观念图，改用可编辑中文表格重排。}
+\end{table}
+
+\begin{definition}[函数、定义域、陪域和值域]\label{def:ch08-function}
+给定两个集合 $A,B$，若一种规则把每个 $x\in A$ 都对应到 $B$ 中\textbf{唯一的}一个元素 $f(x)$，则称 $f$ 为从 $A$ 到 $B$ 的\textbf{函数}，记作
+\[
+f:A\longrightarrow B.
+\]
+集合 $A$ 称为 $f$ 的\textbf{定义域}（domain），$B$ 称为\textbf{陪域}（codomain），而
+\[
+f(A)=\{f(x):x\in A\}
+\]
+称为 $f$ 的\textbf{值域}（range）。
+\end{definition}
+
+直观地说，定义域是全部合法输入，值域是实际上能得到的输出，陪域则是允许输出所在的集合。三者都是集合，但作用不同。若 $f:\mathbb R\to\mathbb R$，$f(x)=2x$，则值域是 $\mathbb R$；若 $f(x)=x^2$，则值域仅为 $[0,\infty)$。例如 $4=f(2)$，$9=f(-3)$，而 $-1$ 不可能是实数平方的输出。
+
+\paragraph{反复出现的主题：存在性与唯一性。}
+定义~\ref{def:ch08-function} 要求定义域内每个输入的输出\emph{存在}，而且该输出\emph{唯一}。容许两个不同输入映到相同输出，却不容许输入没有输出，也不容许一个输入有两个不同输出。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.82]
+\draw[elegantdeep] (0,0) ellipse (.9 and 1.85);
+\draw[elegantdeep] (4,0) ellipse (.9 and 1.85);
+\foreach \t/\y in {a/1.1,b/.4,c/-.4,d/-1.1}{\node (L\t) at (0,\y) {$\t$};}
+\foreach \t/\y in {u/.95,v/0,w/-.95}{\node (R\t) at (4,\y) {$\t$};}
+\draw[->,elegantblue] (La)--(Ru); \draw[->,elegantblue] (Lb)--(Rv);
+\draw[->,elegantblue] (Lc)--(Rv);\draw[->,elegantblue] (Ld)--(Rw);
+\node[below] at (0,-2) {定义域 $A$};\node[below] at (4,-2) {陪域 $B$};
+\end{tikzpicture}
+\caption{一个合法函数：每个左侧元素恰有一支出箭头，右侧可以接收多支箭头。}
+\end{figure}
+
+竖线检验之所以常用，是因为对以横轴全部实数为定义域的平面曲线，每条竖线应与图像恰好交于一点。不过若定义域不是全部实数，或函数输出是有序对而非实数，就不能机械地使用同一种平面竖线检验。例如
+\[
+f:\mathbb R\to\mathbb R^2,\qquad f(t)=(5\cos t,5\sin t)
+\]
+是一个合法函数，其图像的平面投影为圆，若把圆误当作 $x$ 到 $y$ 的实函数图像就会不通过竖线检验。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.68,>=Stealth]
+\begin{scope}
+\draw[->] (-2.3,0)--(2.3,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,2.3) node[above] {$y$};
+\draw[elegantblue,thick,domain=-1.45:1.45,samples=50] plot (\x,{\x*\x});
+\draw[elegantgold,thick,dashed] (.75,0)--(.75,2.2);
+\node[below,font=\small] at (0,-.6) {通过：$y=x^2$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[->] (-2.3,0)--(2.3,0) node[right] {$x$};
+\draw[->] (0,-1.8)--(0,1.8) node[above] {$y$};
+\draw[elegantblue,thick] (0,0) circle (1.36);
+\draw[elegantgold,thick,dashed] (.65,-1.65)--(.65,1.65);
+\node[below,font=\small] at (0,-2.15) {不通过：圆形关系};
+\end{scope}
+\end{tikzpicture}
+\caption{竖线检验的直观含义：竖线与曲线有两个不同交点时，不能将它看成一个给定 $x$ 有唯一 $y$ 的实函数图像。}
+\end{figure}
+
+\begin{example}\label{ex:ch08-functions}
+以下是一些函数。
+\begin{enumerate}
+\item 下取整函数 $f:\mathbb R\to\mathbb Z$，$f(x)=\lfloor x\rfloor$，例如 $\lfloor3.2\rfloor=3$、$\lfloor-3.2\rfloor=-4$。
+\item $g:\{1,2,3,4,5\}\to\{1,4,9,16,25,36,49\}$，$g(x)=x^2$。只能代入定义域中的数；值域是 $\{1,4,9,16,25\}$。
+\item 设 $\mathcal F$ 是整数集 $\mathbb Z$ 的所有\emph{有限}子集组成的集合，则 $|\cdot|:\mathcal F\to\mathbb N_0$ 把集合映为其元素个数，例如 $|\{-1,5,12\}|=3$。记号中的点是输入的占位符。
+\item 设 $S$ 是某证明入门课程的全部学生，$G:S\to\{A,B,C,D,F\}$ 把学生对应到最近一次作业得到的字母等级。
+\end{enumerate}
+\end{example}
+
+\section{单射、满射与双射}
+
+\begin{definition}[单射]\label{def:ch08-injective}
+函数 $f:A\to B$ 称为\textbf{单射}（injection，也称一一映射），如果对所有 $a_1,a_2\in A$，
+\[
+f(a_1)=f(a_2)\quad\Longrightarrow\quad a_1=a_2.
+\]
+\end{definition}
+
+\begin{example}\label{ex:ch08-inj-diagram}
+从 $\{x,y,z\}$ 到 $\{1,2,3,4\}$ 的规则
+\[
+x\mapsto1,\qquad y\mapsto2,\qquad z\mapsto3
+\]
+是单射。若改成 $x\mapsto2,y\mapsto2,z\mapsto4$，则 $f(x)=f(y)$，但 $x\ne y$，不是单射。
+\end{example}
+
+采用逆否命题，定义~\ref{def:ch08-injective} 可以等价表述为：
+\[
+a_1\ne a_2\ \Longrightarrow\ f(a_1)\ne f(a_2).
+\]
+所以单射把不同输入送往不同输出；在箭头图中，陪域的任何一点至多接收一支箭头。
+
+\begin{definition}[满射]\label{def:ch08-surjective}
+函数 $f:A\to B$ 称为\textbf{满射}（surjection，也称映上），如果对于\emph{每个} $b\in B$，都存在\emph{至少一个} $a\in A$ 满足
+\[
+f(a)=b.
+\]
+\end{definition}
+
+\begin{example}\label{ex:ch08-surj-diagram}
+从 $\{w,x,y,z\}$ 到 $\{1,2,3\}$ 的函数
+\[
+w\mapsto1,\ x\mapsto1,\ y\mapsto2,\ z\mapsto3
+\]
+是满射，因为 $1,2,3$ 都被命中。若所有输入只映到 $1,2$，而无人映到 $3$，该函数就不是满射。
+\end{example}
+
+满射的等价说法是\emph{不存在}一个 $b\in B$，使得每个 $a\in A$ 都满足 $f(a)\ne b$。在这里，存在性从函数定义中对\emph{输入}的要求，扩展到了对\emph{陪域每个元素}的要求；单射则保证陪域元素至多有一个原像。
+
+\begin{definition}[双射]\label{def:ch08-bijective}
+函数 $f:A\to B$ 称为\textbf{双射}（bijection），若它同时是单射和满射。
+\end{definition}
+
+双射的箭头图中，定义域每一点恰有一支出箭头，陪域每一点也恰有一支入箭头；这样就使 $A,B$ 的元素\emph{一一配对}。作者拿社交关系作比喻：函数的定义保证每个 $A$ 中的人都有对应对象；满射使 $B$ 中的每个人都被某人对应；单射不允许多个 $A$ 中的人对应同一个 $B$ 中的人。两者兼具就是完全配对。
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lll}
+\toprule
+函数行为 & 对定义域的要求 & 对陪域的要求\\\midrule
+一般函数 & 每个输入恰好一个输出 & 可以完全未命中某些元素\\
+单射 & 每个输入恰好一个输出 & 每点最多一个原像\\
+满射 & 每个输入恰好一个输出 & 每点至少一个原像\\
+双射 & 每个输入恰好一个输出 & 每点恰好一个原像\\
+\bottomrule
+\end{tabular}
+\caption{单射、满射与双射的存在性—唯一性条件。}
+\end{table}
+
+\subsection*{怎样证明单射、满射与双射}
+
+证明单射通常任取 $a_1,a_2\in A$，假定 $f(a_1)=f(a_2)$，通过代数与逻辑推理得到 $a_1=a_2$。另一条路径是使用逆否法：从 $a_1\ne a_2$ 推出 $f(a_1)\ne f(a_2)$。
+
+证明满射通常先取\emph{任意} $b\in B$，再构造 $a\in A$ 并验证 $f(a)=b$。不可以为了方便而悄悄限定 $b$ 是正数、负数或非零数，除非所有情况都被分别讨论并穷尽。若要证明双射，可分别完成上述两个证明；后面也会介绍通过逆函数判断双射的方法。
+
+\begin{example}\label{ex:ch08-square}
+令 $\mathbb R_+=[0,\infty)$，比较以下四个函数：
+\[
+\begin{array}{c|l}
+f:\mathbb R\to\mathbb R & f(x)=x^2\\
+g:\mathbb R_+\to\mathbb R & g(x)=x^2\\
+h:\mathbb R\to\mathbb R_+ & h(x)=x^2\\
+k:\mathbb R_+\to\mathbb R_+ & k(x)=x^2
+\end{array}
+\]
+尽管都使用同一个公式，定义域和陪域的差异使它们具有不同性质：
+\begin{enumerate}[label=(\alph*)]
+\item $f$ 既非单射也非满射。因为 $f(2)=f(-2)=4$，而陪域中的 $-4$ 永远不会命中。
+\item $g$ 是单射但非满射。若 $x,y\ge0$ 且 $x^2=y^2$，取非负平方根得 $x=y$；但负数不在其值域内。
+\item $h$ 是满射但非单射。对任意 $b\ge0$，取 $x=\sqrt b$ 得 $h(x)=b$；但 $h(2)=h(-2)$。
+\item $k$ 同时是单射和满射，因此是双射。上述 $g$ 的单射论证与 $h$ 的满射论证均适用。
+\end{enumerate}
+\end{example}
+
+例如 $f:\mathbb R\to\mathbb R$、$f(x)=\sin x$ 不是单射，因为 $\sin0=\sin\pi$；也不是满射，因为其全部输出位于 $[-1,1]$，无法等于 $17$。证明一个函数\emph{不是}单射或满射，往往只需分别找一对碰撞输入或一个永远未命中的陪域元素。
+
+\begin{example}\label{ex:ch08-ZZ-bij}
+函数
+\[
+f:\mathbb Z^2\longrightarrow\mathbb Z^2,\qquad
+f(x,y)=(x+2y,2x+3y)
+\]
+是双射。
+
+\textbf{单射：} 若 $f(x_1,y_1)=f(x_2,y_2)$，则
+\[
+x_1+2y_1=x_2+2y_2,\qquad
+2x_1+3y_1=2x_2+3y_2.
+\]
+将第一式乘 $2$ 再减去第二式，得到 $y_1=y_2$；代回第一式得 $x_1=x_2$。
+
+\textbf{满射：} 任取 $(a,b)\in\mathbb Z^2$，解
+\[
+x+2y=a,\qquad2x+3y=b
+\]
+得到
+\[
+y=2a-b,\qquad x=-3a+2b.
+\]
+这两个数都是整数，而且
+\[
+f(-3a+2b,\ 2a-b)=(a,b).
+\]
+因此 $f$ 是满射，也是双射。
+\end{example}
+
+\begin{theorem}[函数形式的抽屉原理]\label{thm:ch08-func-pigeonhole}
+设 $A,B$ 为有限集合，$f:A\to B$ 为函数。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $|A|>|B|$，则 $f$ 不是单射。
+\item 若 $|A|<|B|$，则 $f$ 不是满射。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) 将 $A$ 的每个元素视为一个物件，$B$ 的每个元素视为一个盒子，把 $a$ 放进 $f(a)$ 所对应的盒子中。物件比盒子多，由抽屉原理至少有两个不同物件进入同一个盒子，因此存在 $a_1\ne a_2$ 而 $f(a_1)=f(a_2)$。
+
+(b) $A$ 中的每个元素只能产生一个输出，因此值域元素至多 $|A|$ 个。若 $|A|<|B|$，必有至少一个 $b\in B$ 未被命中，所以不是满射。
+\end{proof}
+
+其逆否形式分别为：如果 $f$ 是单射，则 $|A|\le|B|$；如果 $f$ 是满射，则 $|A|\ge|B|$。因此两个有限集之间若存在双射，就必须有 $|A|=|B|$。类似结论也适用于无穷集合，不过需要更谨慎地定义无限集合的大小；本章后的基数导论将详细讨论这一点。

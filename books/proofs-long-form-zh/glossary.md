@@ -201,3 +201,37 @@
 | nonconstructive proof | 非构造性证明 | 证明策略存在但不一定给出具体做法 |
 | pairwise coprime | 两两互素 | 严格区分“所有项共同互素” |
 | magic square | 幻方 | 习题 7.15 按 PDF 原图复原 |
+
+
+## 第八章《函数》与《基数导论》术语
+
+| English | 统一中文 | 严格用法 |
+|---|---|---|
+| function / map | 函数 / 映射 | 每个定义域元素恰有一个陪域输出 |
+| domain | 定义域 | 有效输入的集合 |
+| codomain | 陪域 | 函数定义中明确声明的目标集合 |
+| range / image | 值域 / 像 | 实际命中的输出集合；集合的像 f(X) 更一般 |
+| existence and uniqueness | 存在性与唯一性 | 区分输入端与输出端条件 |
+| floor function | 下取整函数 | 记作 ⌊x⌋ |
+| injective / injection / one-to-one | 单射 / 单射函数 / 一一映射 | 不同输入不同输出；不能简写为双射 |
+| surjective / surjection / onto | 满射 / 满射函数 / 映上 | 陪域每一元素都有原像 |
+| bijective / bijection | 双射 / 双射函数 | 同时单射、满射；集合元素一一配对 |
+| Cartesian product | 笛卡尔积 | A×B |
+| functional pigeonhole principle | 函数形式的抽屉原理 | 8.10，原著俏皮称 func-y |
+| composition | 复合函数 | (f∘g)(x)=f(g(x))，先 g 后 f |
+| corollary | 推论 | 本章 8.15 与定理共享编号 |
+| identity function | 恒等函数 | i_A(x)=x |
+| inverse function | 逆函数 | 必须满足两方向复合均为恒等函数 |
+| invertibility | 可逆性 | 可逆当且仅当双射 |
+| arctangent | 反正切函数 | arctan |
+| natural logarithm | 自然对数函数 | ln |
+| lossless compression | 无损压缩 | 恢复原文件且不产生歧义 |
+| cardinality | 基数 | 用集合等势讨论无限规模 |
+| bijection principle | 双射原理 | 两集合等势当且仅当存在双射 |
+| countably infinite / uncountable | 可数无限 / 不可数 | 一般“可数”也可能包括有限集 |
+| Hilbert's Hotel | 希尔伯特旅馆 | 无限集合的经典思想实验 |
+| Cantor's diagonal argument | 康托尔对角线论证 | 逐位构造列表之外的实数 |
+| permutation | 置换 | 必须是 A→A 的双射；原稿遗漏双射条件 |
+| image of subset | 子集的像 | f(X) |
+| preimage / inverse image | 原像 / 逆像 | f^{-1}(Y) 不要求逆函数存在 |
+| type mismatch / ill-posed expression | 类型不匹配 / 表达式不适定 | 习题 8.9、8.30(d) |
