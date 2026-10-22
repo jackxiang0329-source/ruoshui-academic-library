@@ -24,6 +24,7 @@ python3 validate_part1_figures.py
 python3 validate_parts2_3_figures.py
 python3 validate_bibliography_index.py
 python3 validate_final_book.py
+python3 validate_strict_final_crosscheck.py
 python3 validate_strict_math_1_4.py
 python3 validate_strict_math_5_8.py
 python3 validate_strict_math_9_12.py

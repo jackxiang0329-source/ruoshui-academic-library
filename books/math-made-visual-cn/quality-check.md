@@ -291,3 +291,12 @@
 
 - [39727098219](https://github.com/jackxiang0329-source/math_tran/actions/runs/39727098219) 已完成，最终工作流状态为 success，运行所对应源码为 742edb8bcb91d9f5063ecf5f9e6752c340493a0d。日志实际出现“Strict math QA 5/6 OK: 35 free hexominoes, 11 cube nets, exact Heron”，并通过250组矢量图素材还原和已有全部源码完整性检查。
 - XeLaTeX执行三轮并成功；PDF Artifact上传成功，固定 Release 的 math-made-visual-cn.pdf 已更新（UTC 2026-10-22 05:19:48，文件18,413,656字节）。这核实了可复编与发布，不等同于所有 PDF 页面逐页人工目检，也不声称全书数学已由形式化证明器认证。
+
+
+## 新一组严格质检 · 第6/6轮：全书终审交叉检查（2026-10-22）
+
+- 与此前五轮已核对的20章、102道挑战题、101个合并规则下的答案标题、184+25+41=250组图源及156条参考文献/主题索引进行新的交叉检查，而不是再重复按章节逐题修订。核查第一部分20章、第二部分、第三部分、编排说明及附录所有被main.tex实际引用的源文件。
+- 阅读上一轮已确认成功的XeLaTeX三轮日志，定位到第9章（chapters/ch09.tex第17—18行）的一处7.8503pt Overfull hbox：将较长的“独立核验（补充证明）”段落标题与正文分行排版，保留原文字和图号。调整解答目录的书签宏，使TeX间距命令\quad不直接进入PDF书签文本，减少hyperref的PDF string警告，同时增加目录链接的phantomsection锚点。其余Underfull vbox多数与固定位置插图、分页有关，本次不靠删除数学图片来消除。
+- 新增validate_strict_final_crosscheck.py：检查整书TeX源中显式花括号平衡与替换字符、不可接受草稿标记、20章102题和101个解答标题及10.5—10.6合并规则、184/25/41图调用、156条文献与索引唯一词目，并回归关键旧勘误（包括第20.7题方向修正、第18章纸张尺寸假设）。脚本接入restore_figures.sh，与过去五轮的数学验证在XeLaTeX前执行。
+- 新增validate_final_pdf.py：在GitHub XeLaTeX实际产出之后检查PDF头、是否加密、A4页面大小、150—300页的合理页数、可提取文字及关键章节。仅报告正文极少的可疑页供视觉复核，不把其当成已经过人工观察或判定是空白页。该PDF预检在上传Artifact和覆盖Release之前运行，失败时阻止错误成品发布。
+- 仍须在实际Actions构建完成后再确认完整数学与结构检查、3轮XeLaTeX以及Artifact/Release的成功状态。二进制PDF页面视觉逐页检查尚未通过本次Connector自动取回并渲染，所以不能宣称全部197页已经人工逐页审阅、全部插图逐像素相同或每条数学论证已获形式化验证。
