@@ -306,3 +306,8 @@
 
 ### 下轮起点
 原书书末《挑战题解答》（Solutions to the Challenges），印刷第261页 / PDF物理第280页开始。应先分批逐题翻译这些解答，随后再处理参考文献、索引和正式排版终校。
+
+
+### GitHub Actions（第10/10轮）核验状态
+- [最新双语图书目录检查39771849346](https://github.com/jackxiang0329-source/math_tran/actions/runs/39771849346)：完成、结果`success`，表明最新书目状态已正确同步。
+- [图书构建检查39771306500](https://github.com/jackxiang0329-source/math_tran/actions/runs/39771306500)：本书`build (icons-of-mathematics-zh)`在`Verify all sourced diagrams`失败，`XeLaTeX`与`Publish fixed-name PDF to book release`均未运行（`skipped`）。当前GitHub无387张PNG，未形成图文完整PDF，更不能标记Release、三轮编译或最终质检通过。
