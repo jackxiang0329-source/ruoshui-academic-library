@@ -161,6 +161,25 @@ $n$ & 1&2&3&4&5\\\hline
 \end{tabular}
 \end{center}
 
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.78]
+\foreach \n/\dx in {1/0,2/2.15,3/4.30,4/6.45,5/8.60}{
+\begin{scope}[xshift=\dx cm]
+\draw[elegantdeep] (0,0) circle (.82);
+\foreach \i in {1,...,\n}{
+\pgfmathsetmacro{\ang}{12+360*(\i-1)/\n+4*sin(\i*27)}
+\coordinate (v\n-\i) at (\ang:.82);
+}
+\foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{\ifnum\i<\j
+\draw[black!55,thin] (v\n-\i)--(v\n-\j);
+\fi}}
+\foreach \i in {1,...,\n}{\fill[elegantblue] (v\n-\i) circle (1.4pt);}
+\node[font=\scriptsize] at (0,-1.12) {$n=\n$};
+\end{scope}}
+\end{tikzpicture}
+\caption{按原书前五个例子重绘：圆周点两两连接后的区域划分。}
+\end{figure}
+
 看到这个规律，很容易猜想 $n=6$ 时有 $32$ 个区域：区域数似乎每增加一个点就翻一倍。进一步猜想，一般情况下区域数就是 $2^{n-1}$；例如 $n=4$ 时确实有 $2^3=8$ 个。
 
 如果看到这样的猜想，我也很容易相信。但令人惊讶的是：\textbf{这个猜想是错的。} 推翻猜想的一种办法，是给出\textbf{反例}。这里 $n=6$ 就是反例：适当排列六个点后，圆被分成的最大区域数是 \textbf{$31$}，而不是 $32$。
