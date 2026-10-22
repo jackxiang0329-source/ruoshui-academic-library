@@ -392,3 +392,11 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 - [x] 正式源码`figures/ch03-diagrams-round9.tex`追加精确可编辑TikZ图3.6.2，`chapters/ch03-s6.tex`正式置图及补全顶点坐标、面积证明；GitHub commits `40be7b8`、`dba1364`。
 - [x] SymPy独立验证原筝形两长边/对角线各1、面积1/2、大小两类三角形面积；Shapely验八片覆盖1x1、两两零重叠。A4 ctexart两轮XeLaTeX成功、1页PDF已渲染，日志无Overfull/Underfull。
 - [ ] 物理93—94页历史照片3.5.3不复制，原图3.5.4的两种菱形十二面体还需授权/可编辑三维精准重绘。全书新版ElegantBook Actions受无runner步骤阻塞，361项真实新中文索引与全部出版质量仍未通过。详`quality-check-round32.md`第六节。
+
+## 第34轮：封面/中文编辑/插图3.5.4(c)（2026-10-22）
+
+- [x] 实际审原PDF物理93—94页，精绘并正式引用图3.5.4(c)两种菱形面比例；SymPy证明菱形等边和比例正确，A4 ctexart两轮XeLaTeX及1页渲染通过。
+- [x] 原创纯TikZ新封面真实接入main.tex，A4 ctexart两轮XeLaTeX及1页PDF渲染通过。没有未经许可的原版照片或商标。
+- [x] 旧整书PDF可见生产阶段残留（物理79页）、Brahmagupta译名混用（114及索引页）已修源；删除11.12重复尾句以处理旧PDF145页孤句，并改善第二章证明/第三章拼布汉语。
+- [x] 官方索引工具修复合法行内数学/注释假命中；独立13项规则通过，文字质量闸门新增生产残留及异名检查。
+- [ ] **旧PDF与局部测试不构成新HEAD正式整书ElegantBook通过**。仍缺3.5.4(a)(b)准确立体图、其它复杂图、全书数学/中文、全部361条真正译本索引页码、译著与照片授权、正式多轮编译及全PDF逐页终验；具体证据见quality-check-round34.md。
