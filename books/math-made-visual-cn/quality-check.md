@@ -125,3 +125,13 @@
 - 原书/旧版书目将 S. W. Golomb 一条参考资料误作 “Tiling with trominoes”，American Mathematical Monthly 81(10), December 1959, pp. 675–682。期刊出版社 Taylor & Francis 与 JSTOR 的同期目录一致表明，实际文章是 “Checker Boards and Polyominoes”，The American Mathematical Monthly 61(10), December 1954, pp. 675–682；DOI 10.1080/00029890.1954.11988548。现以期刊原始著录为准修正书目；对应正文中“Golomb，1954”原已正确，无需修改。核验：https://www.tandfonline.com/doi/abs/10.1080/00029890.1954.11988548 与 https://www.jstor.org/stable/i314851 。
 - 原书/旧版书目将 C. D. Gallant 1991 年论文标题中的两处上标丢失为“BA and BA”，并多出条件 0<A<B。经数学协会合作期刊原始目录核实，正式题名为 “Proof without Words: Comparing B^A and A^B for A < B”，刊于 Mathematics Magazine 64(1), February 1991, p. 31；DOI 10.2307/2690451。已按期刊正式题名恢复幂次和标点；核验：https://www.tandfonline.com/toc/umma20/64/1 与 https://www.jstor.org/stable/i326762 。
 - 本轮仅补充经过坐标核验的数学解释及出版社直接验证的书目信息，保留原著论述与校订的区别。未声称已完成中文版 PDF 每张插图的逐像素对比，云端编译仍须以 Actions 日志为准。
+
+
+## 第三部分骰子构造、索引层级与期刊题名精校（2026-10-22）
+
+- 第 19.3 题：原著只提示棱锥、双棱锥与棱柱。中文版新增适用于任意正整数 n 的明确构造：n=1 全部面标数字 1；n=2 取正四面体并各在两面标 1、2；n≥3 取上下关于正 n 边形底面对称的双棱锥，共 2n 个全等三角面，每个数字出现两次。假定各面等概率时得到 P(k)=2/(2n)=1/n；区分几何对称模型与实物公平性。
+- 对照原书印刷索引第 169—172 页，再改正 9 个由英文主词目缩进子目机械拆散成的短词：多米诺骨牌铺砌、平行四边形法则、四边形法则、四边形铺砌、正弦定理、方底棱锥、对称群、三角不等式、正方形与平行四边形铺砌。另将「方锥体体积」统一为「方底棱锥体积」。上述 10 个条目的原著索引页码完整保留。
+- 原书/旧译文把 Fouad Nakhli 1986 年题名的 Behold! 漏掉，且角度单位错误提取为 dotless i。期刊官方目录 College Mathematics Journal 17(4), 338 明示正式题名「Behold! The Vertex Angles of a Star Sum to 180°」；现按目录校正。https://www.tandfonline.com/toc/ucmj20/17/4
+- 原书/旧译文将 Gau 1991 年第 339 页的几何图解内容描述用作论文题名，且括号/分号被乱码污染。Mathematics Magazine 64(5) 官方目录作者 Yihnan David Gau 的正式题名为「Proof without Words」，已按正式题名校正，原著内容性描述不再冒充题名。https://www.tandfonline.com/toc/umma20/64/5 ，https://www.jstor.org/stable/i326766
+- 参考文献「Qu´ebec」纠正为「Québec」，保留原著出版年份和页码。
+- 六连方 35 种及其中立方体展开图 11 种的独立枚举、其余图形与中文 PDF 图中文字仍需后续严格核验。云端编译是否成功另以 GitHub Actions 日志为准。
