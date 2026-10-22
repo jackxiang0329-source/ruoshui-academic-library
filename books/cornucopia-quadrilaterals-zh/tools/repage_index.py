@@ -52,13 +52,16 @@ def suitable(line):
     # on the same physical source line.  Display math, alignment rows and
     # unclosed inline math must never receive page anchors here.
     if any(x in s for x in ("&",r"\\",r"\[",r"\]")):return False
-    if s.count("$") % 2 or "$" in s:return False
+    # Escaped dollar signs are not TeX math delimiters; closed $...$ is safe.
+    if "$" in s or len(re.findall(r"(?<!\\)\$", s)) % 2:return False
     return s.count("{")==s.count("}")
 for n,(group,chinese,english,oldpages) in enumerate(entries,1):
     hit=None
     for src,lines in contents.items():
         for pos,line in enumerate(lines):
-            if chinese in line and suitable(line):
+            # A word appearing in a TeX comment is not printed.
+            visible=re.split(r"(?<!\\)%", line, maxsplit=1)[0]
+            if chinese in visible and suitable(visible):
                 hit=(src,pos);break
         if hit:break
     rec=dict(n=n,chinese=chinese,english=english,original_pages=oldpages)
