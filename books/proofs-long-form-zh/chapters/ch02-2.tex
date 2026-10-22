@@ -1,0 +1,127 @@
+\section{最大公因数}
+
+\begin{definition}[公因数与最大公因数]\label{def:gcd}
+设 $a,b$ 为整数。如果整数 $c$ 同时满足 $c\mid a$ 和 $c\mid b$，就称 $c$ 为 $a,b$ 的一个\textbf{公因数}。
+
+如果有最大的正公因数 $d$，则把它称为 $a,b$ 的\textbf{最大公因数}，记作
+\[
+\gcd(a,b)=d.
+\]
+\end{definition}
+
+因为 $1$ 整除任意整数，所以除 $(0,0)$ 之外的任意整数对都至少有一个正公因数。以下是几个例子：
+\[
+\begin{array}{lll}
+\gcd(6,8)=2,&\gcd(6,-8)=2,&\gcd(-5,-20)=5,\\
+\gcd(12,8)=4,&\gcd(7,15)=1,&\gcd(9,9)=9.
+\end{array}
+\]
+有一个特殊例外：当 $a=b=0$ 时，\emph{每个正整数}都是两者的公因数，因而不存在\emph{最大的}一个。按照本书的定义，$\gcd(0,0)$ 不存在。\footnote{有些现代教材约定 $\gcd(0,0)=0$，但这与本书“最大的正公因数”这一约定不同。本译稿遵循原著，在需要时明确排除 $(0,0)$。}
+
+现在来证明一个颇为巧妙的定理。它的证明比较困难，却非常值得学习。
+
+\begin{theorem}[贝祖等式（Bézout's identity）]\label{thm:bezout}
+若 $a,b$ 是正整数，则存在整数 $k,\ell$，使
+\[
+\gcd(a,b)=ak+b\ell.
+\]
+\end{theorem}
+
+\scratch 先看例子。设 $a=12,b=20$，那么 $\gcd(12,20)=4$。定理说，存在整数 $k,\ell$ 使
+\[
+4=12k+20\ell.
+\]
+试一试就能找到
+\[
+4=12\cdot2+20\cdot(-1),
+\qquad
+4=12\cdot(-3)+20\cdot2.
+\]
+这样的整数解事实上有无穷多组，但定理只要求至少存在一组。
+
+那么怎样证明呢？我们可以先把任务分成几步：
+\begin{enumerate}
+\item 固定两个任意的正整数 $a,b$。它们的具体值未知，但不随证明过程改变；我们可以选择的则是整数 $k,\ell$。
+\item 想办法选出合适的 $k,\ell$，令 $d=ak+b\ell$。此时还不能直接认定 $d=\gcd(a,b)$，而是必须证明它。
+\item 要证 $d$ 为最大公因数，先证明 $d$ 是公因数，再证明它大于或等于任何其他正公因数。
+\end{enumerate}
+
+关键是怎样找到这一组系数。我们将利用\textbf{正整数的良序性}：任意非空的正整数集合都有最小元素。
+
+\begin{proof}
+固定正整数 $a,b$。当 $x,y$ 取遍整数时，$ax+by$ 可以是正数、负数，也可以是零。不过，这些值中必有正数，例如取 $x=1,y=0$ 就得到 $a>0$。
+
+因此，集合
+\[
+S=\{ax+by:x,y\in\mathbb Z,\ ax+by>0\}
+\]
+非空。由良序性，$S$ 有最小元素，记为 $d$。选取使这个最小值成立的整数 $k,\ell$，于是
+\begin{equation}\label{eq:bezout-selected}
+d=ak+b\ell.
+\end{equation}
+目标是证明 $d=\gcd(a,b)$，分两步进行。
+
+\textbf{第一步：证明 $d$ 同时整除 $a$ 与 $b$。}
+
+由带余除法定理，存在整数 $q,r$，满足
+\[
+a=dq+r,\qquad 0\le r<d.
+\]
+将 $d=ak+b\ell$ 代入，得到
+\[
+\begin{aligned}
+r&=a-dq\\
+ &=a-(ak+b\ell)q\\
+ &=a(1-kq)+b(-\ell q).
+\end{aligned}
+\]
+由于 $1-kq$ 和 $-\ell q$ 都是整数，$r$ 也是形如 $ax+by$ 的整数线性组合。
+
+但 $d$ 被定义为所有\emph{正的}整数线性组合中最小的一个，而 $0\le r<d$。如果 $r>0$，就与 $d$ 的最小性矛盾。因此 $r=0$，于是 $a=dq$，即 $d\mid a$。
+
+同样，为证明 $d\mid b$，可对 $b$ 除以 $d$ 作带余除法：
+\[
+b=dq'+r',\qquad0\le r'<d.
+\]
+整理得
+\[
+r'=b-(ak+b\ell)q'=a(-kq')+b(1-\ell q'),
+\]
+它也具有 $ax+by$ 的形式。由同样的最小性论证，$r'=0$，故 $d\mid b$。
+
+至此，$d$ 是 $a,b$ 的公因数。
+
+\textbf{第二步：证明 $d$ 不小于任何其他正公因数。}
+
+设 $d'$ 为 $a,b$ 的任意正公因数，则存在整数 $m,n$，使
+\[
+a=d'm,\qquad b=d'n.
+\]
+利用式~\eqref{eq:bezout-selected}，
+\[
+d=ak+b\ell=d'(mk+n\ell).
+\]
+因 $d,d'$ 都是正整数，$mk+n\ell$ 是正整数，所以它至少为 $1$。因此 $d\ge d'$。
+
+这说明 $d$ 是 $a,b$ 的最大正公因数，即
+\[
+\boxed{\gcd(a,b)=d=ak+b\ell}.
+\]
+\end{proof}
+
+这一证明确实不容易！我们经常做较短的证明，是为了专注于推理方法而不被复杂技巧分散注意力；不过偶尔研究难一些的证明，也有助于看清今后的目标。随着你逐渐熟悉以证明为核心的课程，这类论证就会更容易理解。
+
+贝祖等式还有许多应用。例如，对正整数 $a,b,m$，
+\begin{equation}\label{eq:gcd-scale}
+\gcd(ma,mb)=m\,\gcd(a,b).
+\end{equation}
+我们已经知道，$\gcd(ma,mb)$ 是 $max+mby$ 在整数 $x,y$ 取值时能达到的最小正值。由于 $m>0$，
+\[
+\begin{aligned}
+\gcd(ma,mb)
+&=\min_{\substack{x,y\in\mathbb Z\\max+mby>0}}(max+mby)\\
+&=m\min_{\substack{x,y\in\mathbb Z\\ax+by>0}}(ax+by)\\
+&=m\,\gcd(a,b).
+\end{aligned}
+\]
+这里恰好展示了：一个深刻的结果常常成为证明更多结论的工具。\footnote{Bézout 是法语姓氏，英文中常近似读作“bay-zoo”。}

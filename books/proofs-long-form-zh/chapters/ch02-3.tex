@@ -1,0 +1,347 @@
+\section{模运算}
+
+将整数 $a$ 除以一个正整数 $m$ 时，$a$ 与余数之间的关系十分重要。我们称一个整数与它除以 $m$ 所得的余数\textbf{模 $m$ 同余}。
+
+\begin{definition}[同余]\label{def:congruence}
+对于整数 $a,r,m$，如果
+\[
+m\mid(a-r),
+\]
+就说 $a$ 与 $r$ \textbf{模 $m$ 同余}，记作
+\[
+a\equiv r\pmod m.
+\]
+\end{definition}
+
+把带余除法定理中的几个例子写成同余关系：
+\[
+\begin{array}{lll}
+18\equiv4\pmod7,&3\equiv3\pmod{13},&-3\equiv2\pmod5,\\
+13\equiv1\pmod3,&35\equiv0\pmod5,&-15\equiv1\pmod2.
+\end{array}
+\]
+对应的带余除法分别为
+\[
+\begin{array}{lll}
+18=7\cdot2+4,&3=13\cdot0+3,&-3=5(-1)+2,\\
+13=3\cdot4+1,&35=5\cdot7+0,&-15=2(-8)+1.
+\end{array}
+\]
+也可以直接检验定义：
+\[
+\begin{array}{lll}
+7\mid(18-4),&13\mid(3-3),&5\mid(-3-2),\\
+3\mid(13-1),&5\mid(35-0),&2\mid(-15-1).
+\end{array}
+\]
+
+如果整数 $a$ 除以正整数 $m$ 的余数为 $r$，自然有 $a\equiv r\pmod m$；但同余并不要求右边那个数\emph{本身}就是标准余数，只要求它与左边的数除以 $m$ 后余数相同。例如
+\[
+\begin{array}{lll}
+18\equiv11\pmod7,&2\equiv2\pmod{13},&-3\equiv7\pmod5,\\
+1\equiv13\pmod3,&32\equiv42\pmod5,&-15\equiv-13\pmod2.
+\end{array}
+\]
+
+以 $18\equiv11\pmod7$ 为例，两数除以 $7$ 的余数都是 $4$。按定义判断也一样：$18-11=7$，因而 $7\mid(18-11)$。\footnote{原稿这一段举了 $18,11$ 的例子，随后却误写成 $16\equiv9\pmod7$，并出现 $7\mid(16-7)$ 的不一致算式。译稿恢复同一例子的自洽写法，数学更正记在质量检查记录中。}
+
+\subsection*{盒子的比喻}
+
+把同余想象成盒子也很有帮助。例如考虑模 $6$ 运算：盒子里装着许多小球，每次允许拿走 $6$ 个。如果开始有 $14$ 个球，拿走 $6$ 个以后还剩 $8$ 个，再拿走 $6$ 个以后还剩 $2$ 个。此时无法继续拿走 $6$ 个，所以
+\[
+14\equiv2\pmod6.
+\]
+一般地，两个装有 $m$ 与 $n$ 个球的盒子，若每次拿走 $6$ 个，最终剩余球数相同，则 $m\equiv n\pmod6$。例如：
+\[
+9=4\cdot2+1,\qquad13=4\cdot3+1,
+\]
+因此 $9\equiv13\pmod4$。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.68,>=Stealth]
+\foreach \x/\cnt/\lab in {0/14/14,3.4/8/8,6.8/2/2}{
+\begin{scope}[xshift=\x cm]
+\draw[elegantdeep,thick,rounded corners=2pt] (0,0) rectangle (2.4,1.15);
+\foreach \i in {1,...,\cnt}{
+\pgfmathtruncatemacro{\col}{mod(\i-1,7)}
+\pgfmathtruncatemacro{\line}{floor((\i-1)/7)}
+\fill[elegantblue!75] (.25+.31*\col,.29+.50*\line) circle (.085);
+}
+\node[below,font=\scriptsize] at (1.2,0) {\lab\ 个};
+\end{scope}}
+\draw[->,thick] (2.48,.65)--(3.25,.65) node[midway,above,font=\tiny] {$-6$};
+\draw[->,thick] (5.88,.65)--(6.65,.65) node[midway,above,font=\tiny] {$-6$};
+\end{tikzpicture}
+\caption{模 $6$ 的盒子比喻：每次取走六个球。}
+\end{figure}
+
+\subsection*{时钟的比喻}
+
+讨论模 $12$ 的运算时，可以使用时钟。若现在是十点钟，四小时后指针指向两点，而不是十四点，因为
+\[
+14\equiv2\pmod{12}.
+\]
+从两点再过 $27$ 小时，指针将指向五点，因为
+\[
+2+27=29\equiv5\pmod{12}.
+\]
+类似地，我们可以想象一个只有五个刻度的钟。它在第二格，再过六个时间单位就到第三格：
+\[
+2+6=8\equiv3\pmod5.
+\]
+从第三格再过九个单位又回到第二格，因为
+\[
+3+9=12\equiv2\pmod5.
+\]
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.81]
+\draw[elegantdeep,thick] (0,0) circle (1.22);
+\foreach \digit/\ang in {5/90,1/18,2/-54,3/-126,4/-198}{
+ \node[font=\small] at (\ang:1.04) {\digit};
+}
+\draw[elegantblue,very thick,-{Stealth[length=2mm]}] (0,0)--(18:0.68);
+\draw[elegantblue,very thick,-{Stealth[length=2mm]}] (0,0)--(90:0.75);
+\fill[elegantblue] (0,0) circle (1.8pt);
+\node[below=1.42cm,font=\small] at (0,0) {五刻度模数时钟};
+\end{tikzpicture}
+\caption{以时钟位置理解模 $5$ 运算。}
+\end{figure}
+
+如果愿意想象盒子里有“负数个球”，或者在时钟上向过去倒数，也能理解负数的同余关系，例如 $-2\equiv3\pmod5$。\footnote{这里的时钟比喻可在任何正模数下使用；模数为零时，形式定义仍可给出 $a\equiv b\pmod0\iff a=b$，但不能再用通常的余数时钟解释。}
+
+\subsection*{同余的运算法则}
+
+这些比喻揭示了模运算的加法性质。事实上，同余还与减法、乘法相容。
+
+\begin{proposition}[模运算的性质]\label{prop:congruence-arith}
+设 $a,b,c,d,m$ 为整数，并假设
+\[
+a\equiv b\pmod m,\qquad c\equiv d\pmod m.
+\]
+则
+\begin{enumerate}[label=(\roman*)]
+\item $a+c\equiv b+d\pmod m$；
+\item $a-c\equiv b-d\pmod m$；
+\item $ac\equiv bd\pmod m$。
+\end{enumerate}
+\end{proposition}
+
+\scratch 先不要急着阅读证明，试着自己推导第一条。如果你觉得费力，那是正常的：主动探索的作用就像体育锻炼，练习时的困难正是训练发挥作用的一部分。
+
+我们要从 $a\equiv b\pmod m$、$c\equiv d\pmod m$ 出发，最终得到 $a+c\equiv b+d\pmod m$。由同余的定义，已知条件说明
+\[
+m\mid(a-b),\qquad m\mid(c-d).
+\]
+再由整除定义，这等价于
+\[
+a-b=mk,\qquad c-d=m\ell
+\]
+（$k,\ell$ 为整数）。于是应当设法把两式相加，得到
+\[
+(a+c)-(b+d)=m(k+\ell).
+\]
+现在证明的路线已经清楚了。
+
+\begin{proof}
+这里只证明第 (i) 条；第 (ii)、(iii) 条留作习题 2.16，正如原书所安排的那样。
+
+由定义~\ref{def:congruence}，
+\[
+m\mid(a-b),\qquad m\mid(c-d).
+\]
+故存在整数 $k,\ell$，使
+\[
+a-b=mk,\qquad c-d=m\ell.
+\]
+两式相加并整理，有
+\[
+(a+c)-(b+d)=m(k+\ell).
+\]
+由于 $k+\ell$ 是整数，$m$ 整除左端，因而
+\[
+a+c\equiv b+d\pmod m.
+\]
+\end{proof}
+
+模运算的加、减、乘法性质很好。那么除法呢？遗憾的是，\emph{一般不能}直接约去共同因子。
+
+比如
+\[
+2\cdot1\equiv2\cdot4\pmod6,
+\]
+因为 $2\equiv8\pmod6$。但是如果把两边的 $2$ 约掉，得到 $1\equiv4\pmod6$，就错了。\footnote{原稿要求读者独立寻找反例，之后在脚注中给出 $20\equiv8\pmod6$，错误地约去 $4$ 就会得到 $5\not\equiv2\pmod6$ 的例子。}
+
+当乘数 $k$ 和模数 $m$ 有大于 $1$ 的公因数时，约去 $k$ 并不总是合法的；但如果 $\gcd(k,m)=1$，则可以约去。例如
+\[
+7\cdot3=21\equiv6=2\cdot3\pmod5,
+\]
+由于 $\gcd(3,5)=1$，约去 $3$ 以后得到 $7\equiv2\pmod5$，确实成立。
+
+要严格证明这条\textbf{模同余消去律}，我们需要一个辅助引理。引理又要用到素数的定义。
+
+\begin{definition}[素数与合数]\label{def:prime}
+整数 $p\ge2$ 称为\textbf{素数}（prime），如果它的正因子只有 $1$ 和 $p$。
+
+整数 $n\ge2$ 若不是素数，则称为\textbf{合数}（composite）。等价地，若存在整数 $s,t$ 使
+\[
+n=st,\qquad1<s<n,\quad1<t<n,
+\]
+则 $n$ 是合数。
+\end{definition}
+
+因此每个不小于 $2$ 的整数不是素数就是合数。在习题 2.30 中，你将证明定义中两个合数表述确实等价。\footnote{$1$ 和负整数均不属于本书的素数定义。这一约定有助于保持正整数素因数分解的唯一性；如果把 $1$ 或负整数也称作素数，许多表述就必须重新添加条件。}
+
+\begin{lemma}\label{lem:euclid}
+设 $a,b,c$ 是整数，$p$ 是素数，则
+\begin{enumerate}[label=(\roman*)]
+\item 若 $p\nmid a$，则 $\gcd(p,a)=1$；
+\item 若 $a\mid bc$ 且 $\gcd(a,b)=1$，则 $a\mid c$；
+\item 若 $p\mid bc$，则 $p\mid b$ 或 $p\mid c$（也可能同时成立）。
+\end{enumerate}
+\end{lemma}
+
+\proofidea 对第 (i) 条，由素数的定义，$p$ 的正因子只有 $1,p$。如果 $p\nmid a$，那么 $p$ 就不是 $a$ 与 $p$ 的公因数，只剩下 $1$。
+
+第 (ii) 条需要把“最大公因数为 $1$”这一条件转换为可操作的整数等式；贝祖等式正好能做到。
+
+第 (iii) 条只需把前两条结论配合分类证明使用。\footnote{数学中的“或”通常是\emph{包含式或}：$p\mid b$ 或 $p\mid c$ 允许两个命题同时为真。例如 $5\mid10$、$5\mid15$。}
+
+\begin{proof}
+\textbf{证明 (i)。} 假设 $p\nmid a$。$p$ 是素数，因此它的正因子只有 $1,p$。由于 $p$ 不整除 $a$，它不可能是 $p,a$ 的公因数；而 $1$ 整除任何整数，所以两者的最大正公因数只能为 $1$。
+
+\textbf{证明 (ii)。} 设 $a\mid bc$ 且 $\gcd(a,b)=1$。由贝祖等式，存在整数 $k,\ell$ 使
+\[
+1=ak+b\ell.
+\]
+将两边乘以 $c$，得到
+\[
+c=ack+bc\ell.
+\]
+因为 $a\mid bc$，存在整数 $m$ 使 $bc=am$。代入可得
+\[
+c=ack+am\ell=a(ck+m\ell).
+\]
+括号内是整数，所以 $a\mid c$。\footnote{定理~\ref{thm:bezout} 先对正整数陈述贝祖等式。此处 $a,b$ 可能为负或为零；对不同时为零的整数，只要将正整数情形应用于 $|a|,|b|$，再吸收符号进系数，即得到相同等式。$\gcd(a,b)=1$ 已排除两者同时为零。原稿此处省略了符号推广。}
+
+\textbf{证明 (iii)。} 设 $p\mid bc$，分两类讨论。
+
+若 $p\mid b$，目标结论“$p\mid b$ 或 $p\mid c$”已经成立。
+
+若 $p\nmid b$，由 (i) 得 $\gcd(p,b)=1$。再把 $a=p$ 代入 (ii)，由 $p\mid bc$ 得 $p\mid c$。
+
+两种情形都可推出结论，故 (iii) 成立。
+\end{proof}
+
+这些结果在大约两千五百年前已由欧几里得相关的数学传统予以研究，是数论中最早得到严谨讨论的结论之一。它们既然被称为“引理”，当然马上就要用来证明另一个命题了。
+
+\begin{proposition}[模同余消去律]\label{prop:cancel}
+设 $a,b,k,m$ 是整数。如果
+\[
+ak\equiv bk\pmod m,\qquad \gcd(k,m)=1,
+\]
+则 $a\equiv b\pmod m$。
+\end{proposition}
+
+\proofidea 与模运算加法性质的证明类似，可以把已知同余先换成整除，再换成整数倍数。接下来就需要引理~\ref{lem:euclid} 的帮助。请先自行试着完成。
+
+\begin{proof}
+由 $ak\equiv bk\pmod m$，有
+\[
+m\mid(ak-bk).
+\]
+因此存在整数 $\ell$ 使
+\begin{equation}\label{eq:cancel-key}
+k(a-b)=m\ell.
+\end{equation}
+这还说明 $k\mid m\ell$。已知 $\gcd(k,m)=1$，由引理~\ref{lem:euclid} 的第 (ii) 条（取其中的 $a=k,b=m,c=\ell$），可知 $k\mid\ell$。
+
+于是存在整数 $t$ 使 $\ell=kt$。将其代入式~\eqref{eq:cancel-key}：
+\[
+k(a-b)=mkt.
+\]
+由于 $\gcd(k,m)=1$，必有 $k\ne0$，因此普通整数等式两边可以除以 $k$，得到
+\[
+a-b=mt.
+\]
+故 $m\mid(a-b)$，即 $a\equiv b\pmod m$。
+\end{proof}
+
+这个结果也可以从另一个角度来理解：如果 $a\not\equiv b\pmod m$，在什么条件下乘上一个 $k$ 后，却可能使 $ak\equiv bk\pmod m$？
+
+例如模 $6$ 时，将 $0,1,2,3,4,5$ 分别乘以 $2$，得到的余数是
+\[
+\begin{array}{c|cccccc}
+a&0&1&2&3&4&5\\\hline
+2a\bmod6&0&2&4&0&2&4
+\end{array}
+\]
+因此 $0$ 与 $3$、$1$ 与 $4$、$2$ 与 $5$ 在乘 $2$ 后分别落入同一个余数类。如果错误地直接约去 $2$，就会得到错误结论。问题恰在于 $\gcd(2,6)=2\ne1$。
+
+现在用引理~\ref{lem:euclid} 证明数论中的一条重要定理。假如这是我这样一位数学家首先证明的，它大概会被叫作“卡明斯超级重要定理”；可对于皮埃尔·德·费马（Pierre de Fermat），这只是著名的\textbf{费马小定理}。\footnote{Fermat 是法国姓氏，法语读音近似“费尔马”。}
+
+\begin{theorem}[费马小定理]\label{thm:fermat}
+设 $a$ 为整数，$p$ 为不整除 $a$ 的素数，则
+\[
+a^{p-1}\equiv1\pmod p.
+\]
+\end{theorem}
+
+\proofidea 最关键的观察可以通过 $a=4,p=7$ 说明。考虑
+\[
+\{a,2a,3a,4a,5a,6a\}
+\quad\text{与}\quad
+\{1,2,3,4,5,6\}.
+\]
+当 $a=4$ 时，第一个集合是 $\{4,8,12,16,20,24\}$。模 $7$ 后，它变成
+\[
+\{4,1,5,2,6,3\},
+\]
+恰好与 $\{1,2,3,4,5,6\}$ 是同一个集合，只是顺序不同。
+
+既然乘法不受因子排列顺序影响，就可以得到
+\[
+a(2a)(3a)(4a)(5a)(6a)
+\equiv1\cdot2\cdot3\cdot4\cdot5\cdot6\pmod7.
+\]
+再利用消去律，我们就可以把两边的 $2,3,\ldots,6$ 依次约去，留下 $a^6\equiv1\pmod7$。
+
+下面对任意 $a,p$ 严格说明这一想法。
+
+\begin{proof}
+设 $a$ 是整数，$p$ 是素数，且 $p\nmid a$。由引理~\ref{lem:euclid}(i)，$\gcd(p,a)=1$。
+
+考虑整数
+\[
+a,2a,3a,\ldots,(p-1)a
+\]
+在模 $p$ 下的余数。我们先证明：这些余数恰好是 $1,2,\ldots,p-1$ 的某种排列。这需要两步。
+
+\textbf{第一步：没有一个余数等于零。} 若对某个 $1\le i\le p-1$ 有 $ia\equiv0\pmod p$，则
+\[
+ia\equiv0\cdot a\pmod p.
+\]
+由于 $\gcd(p,a)=1$，由消去律可得 $i\equiv0\pmod p$。但 $1\le i\le p-1$，这是不可能的。故这些余数全非零。
+
+\textbf{第二步：这些余数互不相同。} 若某两个 $i,j\in\{1,\ldots,p-1\}$ 满足
+\[
+ia\equiv ja\pmod p,
+\]
+则由消去律得 $i\equiv j\pmod p$。又因为 $i,j$ 都在 $1$ 至 $p-1$ 之间，所以只能 $i=j$。这表明不同下标对应不同余数。
+
+一共有 $p-1$ 个数，它们的余数全在 $\{1,2,\ldots,p-1\}$ 中且两两不同，所以确为该集合的一个排列。于是
+\[
+a(2a)(3a)\cdots((p-1)a)
+\equiv1\cdot2\cdot3\cdots(p-1)\pmod p.
+\]
+整理为
+\[
+a^{p-1}(p-1)!\equiv(p-1)!\pmod p.
+\]
+对 $j=1,\ldots,p-1$，素数 $p$ 不整除 $j$，因此 $\gcd(j,p)=1$。由消去律，可依次约去两边的 $2,3,\ldots,p-1$（以及 $1$），最终得到
+\[
+\boxed{a^{p-1}\equiv1\pmod p}.
+\]
+\end{proof}
+
+费马小定理不仅是重要的数学结论，还与信息安全、密码学密切相关。作者表示将在本章之后的数论导论中讨论这种联系；不过当前所附 PDF 的章间内容并未在此处出现，需要以后以可核验的原页为准处理，不能凭空补入。

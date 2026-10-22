@@ -21,3 +21,29 @@
 | great circle | 大圆 | 球面与过球心平面相交所得圆 |
 | relatively prime / coprime | 互素 | 习题 1.15 |
 | magic square / antimagic square | 幻方 / 反幻方 | 习题 1.28 |
+
+
+## 第二章新增术语
+
+| 英文术语 | 标准中文译法 | 备注 |
+|---|---|---|
+| direct proof | 直接证明 | 从前提逐步推出结论 |
+| proof by cases | 分类证明 | 分情形逐个覆盖全部可能 |
+| proof by exhaustion | 穷尽证明（穷举证明） | 有限种情况逐一查验 |
+| integer | 整数 | 包括零和负整数 |
+| even / odd | 偶数 / 奇数 | 明确包含零、负数 |
+| implies | 蕴涵 | $P\\Rightarrow Q$ |
+| divisibility | 整除 | $a\\mid b$；不能当作数值除法 |
+| quotient / remainder | 商 / 余数 | 对负除数需额外约定 |
+| division algorithm | 带余除法定理 | 有时原文称“除法算法” |
+| common divisor | 公因数 | 正、负因数均可 |
+| greatest common divisor (gcd) | 最大公因数 | 按原书，$\\gcd(0,0)$ 未定义 |
+| Bézout's identity | 贝祖等式 | $\\gcd(a,b)=ak+b\\ell$ |
+| congruent modulo $m$ | 模 $m$ 同余 | $a\\equiv b\\pmod m$ |
+| prime / composite | 素数 / 合数 | 均要求整数不小于 $2$ |
+| cancellation law | 消去律 | 需要互素条件 |
+| Fermat's little theorem | 费马小定理 | $p\\nmid a$ 时 $a^{p-1}\\equiv1\\pmod p$ |
+| arithmetic mean / geometric mean | 算术平均数 / 几何平均数 | AM--GM |
+| necessary and sufficient condition | 充要条件 | “当且仅当” |
+| without loss of generality | 不失一般性 | 仅在情形具有对称性时合法 |
+| irreducible element / prime element | 不可约元 / 素元 | 环论中不同概念 |
