@@ -4,7 +4,7 @@
 
 用法：
     python3 tools/extract_figures.py "/path/to/Icons of Mathematics.pdf"
-需 pip install pymupdf；输出路径 figures/fig-1.1.png ... figures/fig-11.34.png。
+需 pip install pymupdf；输出路径 figures/fig-1.1.png ... figures/fig-12.19.png。
 矩形坐标系：PDF 页左上角为原点，单位 point。
 """
 from pathlib import Path
