@@ -508,3 +508,8 @@
 - **仍待处理原书书末部分**：参考文献（印刷309—319页、PDF物理328—338）、索引（印刷321—326页、PDF物理340—345）、作者简介（印刷327页、PDF物理346）。原书印刷320页对应PDF物理339页为空白。
 - **用户此前指定的官方ElegantBook 4.7尚未替换现用的兼容类**；GitHub仍缺481幅PNG二进制，所以严格图片预检阻止正式XeLaTeX/PDF/Release。图像逐幅验收、三轮XeLaTeX、全书版面复查与独立源码ZIP复编都未完成。
 - 下轮优先开展书末参考文献、索引与作者介绍处理，并进入跨章节数学、语言与排版质量审查。
+
+
+### 本轮GitHub Actions结果（2026-10-22）
+- [本轮双语书目检查39800144929](https://github.com/jackxiang0329-source/math_tran/actions/runs/39800144929)：结果\`failure\`，**未确认根因**。已尝试拉取该作业日志，但GitHub下载端返回BlobNotFound/404；不得声称书目检查成功或已经修复。相关书目字段已按\`books/catalog.json\`同步更新\`CATALOG.md\`。
+- [此前本书构建39799889319](https://github.com/jackxiang0329-source/math_tran/actions/runs/39799889319)结果\`failure\`，本项目仍缺481幅PNG二进制源图，无法满足\`tools/verify_figures.py\`的严格预检；在未取得实际成功日志前，不得声称XeLaTeX三轮、完整PDF和Release已通过。
