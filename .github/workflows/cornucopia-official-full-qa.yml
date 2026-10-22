@@ -61,9 +61,14 @@ jobs:
           grep -q '^Page size:.*A4' qa-pdfinfo.txt
           grep -q '四边形的宝库' qa-extracted.txt
           grep -q '第 11 章' qa-extracted.txt || true
-          if grep -q 'Overfull \\hbox' main.log; then echo 'WARN overfull boxes'; grep 'Overfull \\hbox' main.log | head -20; fi
-          if grep -q -E 'There were undefined references|Reference .* undefined' main.log; then echo 'WARN unresolved refs'; fi
-          echo "Actual full-volume ElegantBook compilation succeeded."
+          pdffonts main.pdf > qa-fonts.txt
+          if grep -q -E 'Overfull \\hbox|Underfull \\hbox' main.log; then
+            echo "::error::Overfull/Underfull hbox found in the complete book"; grep -E 'Overfull \\hbox|Underfull \\hbox' main.log | head -25; exit 1
+          fi
+          if grep -q -E 'There were undefined references|Reference .* undefined|Citation .* undefined|Missing character:' main.log; then
+            echo "::error::Unresolved references, citations or missing glyphs found"; exit 1
+          fi
+          echo "Actual full-volume ElegantBook compilation and strict layout checks succeeded."
       - name: Upload real full-book PDF and source log
         if: success()
         uses: actions/upload-artifact@v4
@@ -73,6 +78,7 @@ jobs:
             books/cornucopia-quadrilaterals-zh/main.pdf
             books/cornucopia-quadrilaterals-zh/main.log
             books/cornucopia-quadrilaterals-zh/qa-pdfinfo.txt
+            books/cornucopia-quadrilaterals-zh/qa-fonts.txt
             books/cornucopia-quadrilaterals-zh/qa-extracted.txt
             books/cornucopia-quadrilaterals-zh/qa-translated-index.json
             books/cornucopia-quadrilaterals-zh/qa-publication-lint.json
