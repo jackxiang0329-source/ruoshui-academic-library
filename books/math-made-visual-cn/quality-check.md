@@ -183,3 +183,15 @@
 - 原著II.24展示了高迪工作室两张历史照片，而旧译文及图题为单数，现改成明确的“两张历史照片”。
 - 原书PDF该项目各页大小均为504×720pt。新增validate_parts2_3_figures.py，由Python标准库静态读取两份现存矢量图裁切脚本中的原著PDF页号与裁切框，检验25+41个文件编号、页码范围、裁切矩形和题号归属，以及素材PDF文件头；并对原有validate_sources.py和validate_part1_figures.py扩展可选局部修边参数解析，将新检查接入restore_figures.sh。解答图重建脚本支持外部传入原书路径，不将原书上传到GitHub。
 - 以上包括图号、原图对应关系、裁切清单和已发现的局部文本残留，但并非逐像素比对GitHub最新PDF与原始PDF所有66幅图的每条线、每个像素；任何编译成功均不能替代这种视觉终审。
+
+
+## 六轮最终质检 · 第 5/6 轮：参考文献、术语及原著索引（2026-10-22）
+
+- 对照原著印刷第161—168页参考文献、第169—172页主题索引，逐项核对现有156条参考文献及297个旧索引词目；索引保留原著页码而非中文版页码。修订后在中文版索引中实现词目名唯一，不将“原著检索词的英文重复”误作两条完全同义的中文词。
+- 参考文献中作者Claudi Alsina的「Less Chalk, Less Words, Less Symbols ... More Objects, More Context, More Actions」原书仍称2006年待出版；Springer正式出版为2007年，收录于《Modelling and Applications in Mathematics Education: The 14th ICMI Study》，页35—44。参考：https://link.springer.com/book/10.1007/978-0-387-29822-1 。
+- 核实B. Bolt《Mathematics Meets Technology》出版社为Cambridge University Press（1991），修复原有误置逗号。参考：https://books.google.com/books/about/Mathematics_Meets_Technology.html?id=m1ntVvPWRtoC 。
+- 核实Joaquín Giménez 2001年研习会题名为「100 imágenes < 1000 problemas... pero ayudan a resolverlos」，而非旧稿误作感叹号「¡」。参考阿根廷数学奥林匹克网站：https://oma.org.ar/old_oma/actividades/seminario_internacional01.htm 。
+- 核实G. C. Rota《The Phenomenology of Mathematical Proof》刊于Synthese 111(2) (1997), 183—196；原著错误写作3(2), 183—197，现据JSTOR及dblp正式目录校订。参考：https://www.jstor.org/stable/i20117620 。
+- 修复文献网页URL被误断开的空格、期号「n. 2」、1993年著作外语版说明的句读、作者名间距、题名多余空格；将原来正文承诺“后续复核”的草稿语句改成已执行的书目说明。
+- 原著索引同时存在「Angle bisectors/Bisector」「Composition of functions/Functional composition」「Dissection/Geometric dissection」「Domino/Dominoes」「Folding paper/Origami」等语义重合的检索词，中文重复时合并，并保留较全的原著页码。原著「Cone」与「Conic」不同：分别译为“圆锥”和“圆锥曲线”，避免两个不同词目同名。原著「Helix」与「Spiral」分别使用“螺旋线”与“平面螺线”。「Tangent」在10—12页为三角函数，在110页为几何切线，拆为“正切”和“切线”；数学字母e、n改用数学排版。
+- 原书关于作者简介的页面在用户PDF中缺失：删除“待获得原页后再补”的草稿式语句，保留清晰的资料来源限制。上述词目合并与不同概念拆分均明确留有原著可追溯依据；没有声称纠正了尚未获得外部来源支持的每一条原书书目资料。
