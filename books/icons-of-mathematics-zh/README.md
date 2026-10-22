@@ -1,8 +1,11 @@
 # 《数学图标：二十个关键图像的探索》中文译稿
 
-- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011）。
-- 底本：用户提供的 347 页英文 PDF，封面、前置页和正文共计 347 个物理页。
-- 方式：依照此前数学译著工作流，分 **10 轮**严格逐段翻译、图文核对，A4、XeLaTeX、ElegantBook 风格。
-- 当前状态：已建档并完成前言（英文原书印刷页 ix—x，PDF 物理第 10—11 页）与二十图标名称的文字译对；尚未声称第一轮或全部正文完成。原书第 xi 页的 20 个组合插图尚待完整重绘。
-- 主文件：`main.tex`；源文件：`chapters/`；术语对照：`terminology.md`；审校记录：`quality-check.md`。
-- 原始 PDF 不上传仓库，译稿与构建成品仅供有权限的私人研读、编辑和审校使用。原著版权属于原权利人，公开发行另需获得授权。
+- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011；Dolciani Mathematical Expositions #45）。
+- 底本：用户提供的 347 页英文 PDF，正文从 PDF 物理第20页开始。
+- 工作规范：计划10轮逐段严格翻译；保留完整数学公式、挑战题与解答，并按图号做逐图数学/排版质检；A4、XeLaTeX、ElegantBook风格。
+- **当前进度：前言、献辞、20图标名称与原书第1—3章正文/23道挑战题已完成初译，覆盖原书正文第1—28页（PDF物理第20—47页）。** 第4—20章与所有挑战题解答未翻译。
+- 章节源码：`main.tex` + `chapters/ch01.tex`—`ch03.tex`及各章 `*-challenges.tex`。
+- 图片恢复：`tools/extract_figures.py` 可从用户本地原著 PDF 提取已翻译部分的图1.1—3.9共40组，输出 `figures/fig-1.1.png` 等。
+- **重要：GitHub里尚无这40张源图PNG，因此从仓库单独编译会缺失插图。图文完整版本须先运行图片提取，并将图片添加到工程后编译。** 以质检记录核查情况为准。
+- 编译：在工程根目录将 `main.tex` 用 XeLaTeX 编译，建议 `latexmk -xelatex -interaction=nonstopmode main.tex`，至少编译三遍校核目录与引用。构建后仍须人工检查缺图、图题、版面和公式。
+- 版权与使用：仓库为 Private，不上传原著整书 PDF，未经授权不作公开传播或商业发行。
