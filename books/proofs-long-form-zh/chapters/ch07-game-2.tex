@@ -7,7 +7,7 @@
 \item 玩家一先手，然后双方轮流进行。每回合玩家选择\textbf{一个仍然存在的}方格，把它以及位于它\textbf{下方和右侧}的所有剩余方格一并吃掉。
 \end{itemize}
 
-例如，原书给出一块已经吃掉部分格子的巧克力；玩家选中右半部分一格，结果把它右下方的剩余格子全部吃掉。下面以 $4\times7$ 的棋盘来示意同样规则。
+例如，原书给出一块已经吃掉部分格子的巧克力；玩家选中右半部分一格，结果把它右下方的剩余格子全部吃掉。下面以 $4\times7$ 的棋盘来示意同样规则。行数从上往下、列数从左往右，均从 $1$ 开始编号。
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[scale=.50]
@@ -18,7 +18,7 @@
 \node[font=\scriptsize] at (.5,3.5) {$\dagger$};
 \fill[elegantblue!45] (4,1) rectangle (5,2);
 \draw[elegantdeep,thick] (4,1) rectangle (5,2);
-\node[below,font=\small] at (3.5,-.28) {选择 $(5,2)$ 格，吃掉其右下部分};
+\node[below,font=\small] at (3.5,-.28) {选第 $3$ 行第 $5$ 列，吃掉右下方};
 \begin{scope}[shift={(9,0)}]
 \foreach \x in {0,...,6}{\foreach \y in {0,...,3}{
  \ifnum\x<4
@@ -39,7 +39,50 @@
 \caption{Chomp 的一次合法行动：$\dagger$ 标记左上角毒块，阴影格为选中的起始格。}
 \end{figure}
 
-原著还绘制了一局 $4\times7$ 巧克力的六步完整对局，最后第二位玩家被迫吃下毒块，因此第一位玩家获胜。读者不妨找同学亲自玩几盘，试着自己发现策略。
+原著以一块 $4\times7$ 巧克力画出了从初始局面到结束的\textbf{六次行动}。下面给出按原书六次行动叙述绘制的一组\textbf{合法六步示例}；数字 $(a,b,c,d)$ 表示从\emph{上到下}四行各剩余的格数，方便读者逐次验证。由于原书示例图没有附数值坐标，本次仅独立认证每步规则合法及终局一致，\textbf{尚不以此宣称每一步与原图的选择位置完全相同}。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.87,>=Stealth]
+\newcommand{\boardstate}[7]{%
+ \begin{scope}[shift={(#1,#2)}]
+  \foreach \ri/\cnt in {0/#3,1/#4,2/#5,3/#6}{%
+    \ifnum\cnt>0
+      \pgfmathtruncatemacro{\last}{\cnt-1}
+      \foreach \ci in {0,...,\last}{%
+        \fill[elegantgold!23] ({.36*\ci},{.36*(3-\ri)})
+          rectangle ++(.36,.36);
+        \draw[elegantdeep!70,thin] ({.36*\ci},{.36*(3-\ri)})
+          rectangle ++(.36,.36);
+      }%
+    \fi
+  }%
+  \ifnum#3>0
+    \node[font=\scriptsize] at (.18,1.26) {$\dagger$};
+  \fi
+  \node[below,font=\scriptsize] at (1.25,-.12) {#7};
+ \end{scope}%
+}
+% 依原著第245印刷页／PDF第249页六步故事绘制的一条合法示例；各步是否与原图逐格相同仍需可视核对。
+% 六轮依次选择行列 (2,7), (3,3), (1,4), (1,2), (2,1), (1,1)
+% 这里行列从 1 开始，左上格为有毒格。
+\boardstate{0}{4.0}{7}{7}{7}{7}{初始}
+\boardstate{3.35}{4.0}{7}{6}{6}{6}{第1步}
+\boardstate{6.70}{4.0}{7}{6}{2}{2}{第2步}
+\boardstate{10.05}{4.0}{3}{3}{2}{2}{第3步}
+\draw[->,elegantblue,thick] (2.65,4.81)--(3.16,4.81);
+\draw[->,elegantblue,thick] (6.00,4.81)--(6.51,4.81);
+\draw[->,elegantblue,thick] (9.35,4.81)--(9.86,4.81);
+\boardstate{0}{0}{1}{1}{1}{1}{第4步}
+\boardstate{3.35}{0}{1}{0}{0}{0}{第5步}
+\boardstate{6.70}{0}{0}{0}{0}{0}{第6步：毒块}
+\draw[->,elegantblue,thick] (2.65,.83)--(3.16,.83);
+\draw[->,elegantblue,thick] (6.00,.83)--(6.51,.83);
+\node[font=\scriptsize,align=left] at (11.18,.8) {最后玩家二\\被迫吃下毒块};
+\end{tikzpicture}
+\caption{Chomp 六次合法行动的可复核状态序列（参考原著示例重绘）。$\dagger$ 表示左上角毒块；上排依次为初始、第 1—3 步，下排依次为第 4—6 步。最终玩家二吃下毒块，玩家一获胜。}
+\end{figure}
+
+读者可沿着这份具体对局图核对：前五步没有人吃下毒块，而第六步已无其他合法选择。此例说明一局游戏如何结束，并非对所有棋盘的必胜策略作出了构造；一般存在性还需要下面的策略窃取论证。
 
 对于这种\textbf{有限且不允许平局}的完全信息双人轮流博弈，双方必有一方具有必胜策略。但是，究竟是先手有必胜策略，还是后手有？即使知道先手必胜，能否把具体的全部应对步骤写出来？
 
@@ -106,4 +149,4 @@
 
 最后值得强调：本附录讨论了纳什均衡、极小极大定理及策略窃取。它们之间存在联系，但需要不同的模型假设。Chomp 是轮流行动的有限完全信息游戏，不应直接套用前面同时行动收益矩阵的全部结论。
 
-\noindent\textbf{本轮结束。} 下一章将转向\textbf{函数}，从定义域、陪域和值域开始，逐渐学习单射、满射和双射。
+\noindent 下一章将转向\textbf{函数}，从定义域、陪域和值域开始，逐渐学习单射、满射和双射。

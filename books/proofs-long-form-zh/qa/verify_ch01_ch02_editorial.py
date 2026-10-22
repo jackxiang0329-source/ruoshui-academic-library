@@ -56,6 +56,14 @@ def first_chapter():
             totals += [sum(a[i*(n+1)] for i in range(n)),
                        sum(a[(i+1)*(n-1)] for i in range(n))]
             assert len(set(totals)) < 2*n+2
+    # Original PDF pp. 15-16: hair-count pigeonhole example.
+    # A qualitative "essentially everyone" is not a quantified population bound.
+    hair_bins = 199999-50000+1
+    assert hair_bins == 150000
+    assert (300000-1)//hair_bins+1 == 2  # 300,000 do not force a triple.
+    assert (300001-1)//hair_bins+1 == 3  # Sharp minimum.
+    assert (380000-1)//hair_bins+1 == 3
+    assert 380000-300001 == 79999  # Maximum exceptions permitted.
     # Ex 1.17 is literally false for 19 collinear interior points.
     pts=[(.1+.28*i,1) for i in range(19)]
     assert all(0<x<6 and 0<y<4 for x,y in pts)
@@ -91,6 +99,10 @@ def source_checks():
     for phrase in ("原题严密性问题","四点的","拉姆齐理论导论","书名和作者后均有问号"):
         assert phrase in a,phrase
     assert r"换用\textbf{模 $4$}" in c
+    hair=(BOOK/"chapters/ch01-2.tex").read_text()
+    assert "严格计数所需的附加假设" in hair
+    assert r"$300\,001$" in hair and r"$79\,999$" in hair
+    assert "真实城市中的人数" in hair
     print("Ch1/Ch2 source fidelity annotations and exercise counts: PASS")
 
 if __name__=="__main__":

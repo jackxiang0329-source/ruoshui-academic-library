@@ -70,6 +70,98 @@ def truth_tables():
     assert 41**2-41+41==41**2
     print("Logic: 5.22 (14 equivalences x 8 rows), 5.18(h), 5.19(b), quantifiers: PASS")
 
+
+def chapter5_quantifier_and_murder_puzzle_audit():
+    """Reproduce 5.2 with inclusive OR and explicit location uniqueness."""
+    s5="\n".join(C5)
+    assert "至少有一个有罪" in s5
+    assert "不能排除教授也有罪" in s5
+    assert "同时推出两人有罪" in s5
+    assert "定义域" in s5 and r"f(x)=1/x" in s5
+    assert "非零首项几何级数" in s5
+
+    # Variables: Mustard=M, Plum=P, library=L, billiard=B,
+    # wrench=W, midnight=T.  Five source assertions:
+    # (not M)=>L; W or B; T=>M; (not P)<=>(not W); P or M.
+    places=("library","billiards","kitchen","other")
+    weapons=("wrench","knife","other")
+    times=("midnight","noon","other")
+    worlds=[]
+    for place,weapon,time,M,P in product(places,weapons,times,(False,True),(False,True)):
+        L=place=="library"; B=place=="billiards"
+        W=weapon=="wrench"; T=time=="midnight"
+        if all((implies(not M,L), W or B,
+                implies(T,M), iff(not P,not W), P or M)):
+            worlds.append((place,weapon,time,M,P))
+    def conclusions(predicate):
+        choices=[(M,P) for place,weapon,time,M,P in worlds
+                 if predicate(place,weapon,time)]
+        assert choices
+        return set(choices)
+    assert conclusions(lambda loc,w,t:loc=="billiards")=={(True,False),(True,True)}
+    assert conclusions(lambda loc,w,t:loc!="billiards")=={(False,True),(True,True)}
+    assert conclusions(lambda loc,w,t:t=="noon" and w=="knife")=={(True,False)}
+    assert conclusions(lambda loc,w,t:t=="midnight" and loc=="kitchen")=={(True,True)}
+    # A function is odd on a symmetric domain without necessarily being
+    # defined at zero.  f(x)=1/x on R\{0} is the counterexample.
+    for x in (Fraction(1,3),Fraction(-2,5),Fraction(7,1)):
+        assert Fraction(1,-x)==-Fraction(1,x)
+    # A zero-leading-term geometric series stays zero regardless of |r|.
+    assert all(0*(r**k)==0 for r in (-3,-1,1,2) for k in range(9))
+    print("Ch5: 5.2 five-premise worlds, 5.7(h) and 5.8(a) hidden conditions PASS")
+
+
+def chapter5_additional_truth_tables():
+    """Exercises 5.18 (nine columns) and 5.26 (six tautology tests)."""
+    flags=[True]*6
+    table=[]
+    for p,q,r in product((False,True),repeat=3):
+        # Source exercise 5.18, in order (a)--(i)
+        exprs=[
+            (not p or not q) and q,
+            not ((not p) and q),
+            not(p or q) or (not p),
+            not((not p) or (not q)),
+            (p or q) or ((not p) and (not q)),
+            (p and q) or (not r),
+            (p and q) or (p and r),
+            not implies(p,q),
+            p or implies(q,r),
+        ]
+        assert len(exprs)==9
+        table.append(tuple(exprs))
+        assert exprs[7]==(p and not q)
+        assert exprs[6]==(p and (q or r))
+        # Source exercise 5.26; tautology flags must be exactly:
+        # (a),(c),(d),(f) true; (b),(e) false.
+        formulas=[
+            not(p and not p),
+            (p and q) or ((not p) and (not q)),
+            (p and q) or ((not p) or (not q)),
+            (p or q) or ((not p) and (not q)),
+            ((not p) and q) and not(p and r),
+            implies(p,p or q),
+        ]
+        for i,v in enumerate(formulas):
+            if not v:flags[i]=False
+    # Independent reference columns for (P,Q,R) ordered FFF,FFT,FTF,FTT,
+    # TFF,TFT,TTF,TTT.  Catch an accidental sign or operator substitution.
+    expected_columns=[
+        (False,False,True,True,False,False,False,False),
+        (True,True,False,False,True,True,True,True),
+        (True,True,True,True,False,False,False,False),
+        (False,False,False,False,False,False,True,True),
+        (True,True,True,True,True,True,True,True),
+        (True,False,True,False,True,False,True,True),
+        (False,False,False,False,False,True,True,True),
+        (False,False,False,False,True,True,False,False),
+        (True,True,False,True,True,True,True,True),
+    ]
+    assert all(tuple(row[i] for row in table)==expected_columns[i]
+               for i in range(9))
+    assert flags==[True,False,True,True,False,True],flags
+    print("Ch5: all 9 exercise 5.18 truth tables and 6 exercise 5.26 tautology decisions PASS")
+
 def limits_and_original_source_math():
     seq=[Fraction(1)+Fraction(1,10**k) for k in range(1,15)]
     assert all(a>b for a,b in zip(seq,seq[1:]))
@@ -135,5 +227,7 @@ def contraposition_exercises():
 if __name__=="__main__":
     source_completeness()
     truth_tables()
+    chapter5_quantifier_and_murder_puzzle_audit()
+    chapter5_additional_truth_tables()
     limits_and_original_source_math()
     contraposition_exercises()

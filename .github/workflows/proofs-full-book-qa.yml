@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           cd books/proofs-long-form-zh
-          zip -q -r "$GITHUB_WORKSPACE/source-debug.zip" . -x '*.pdf' '*.aux' '*.log' '*.toc' '*.out' '*.fls' '*.fdb_latexmk' '*.synctex.gz'
+          zip -q -r "$GITHUB_WORKSPACE/source-debug.zip" . -x '*.pdf' '*.aux' '*.log' '*.toc' '*.out' '*.fls' '*.fdb_latexmk' '*.synctex.gz' '*.xdv' '*.bcf' '*.run.xml' '*.bbl' '*.blg' '*.lof' '*.lot' '*__pycache__*' '*.pyc' '.DS_Store'
       - name: Upload source snapshot even if a subsequent TeX build fails
         uses: actions/upload-artifact@v4
         with:
@@ -38,6 +38,9 @@ jobs:
           python3 books/proofs-long-form-zh/qa/verify_ch01_ch02_editorial.py
           python3 books/proofs-long-form-zh/qa/verify_ch03_ch04_editorial.py
           python3 books/proofs-long-form-zh/qa/verify_ch05_ch06_editorial.py
+          python3 books/proofs-long-form-zh/qa/verify_ch07_ch08_editorial.py
+          python3 books/proofs-long-form-zh/qa/verify_ch09_editorial.py
+          python3 books/proofs-long-form-zh/qa/verify_final_release.py
           for chapter in 03 04 05 06 07 08 09; do
             python3 books/proofs-long-form-zh/qa/verify_ch$chapter.py
           done
@@ -62,9 +65,19 @@ jobs:
           pdfinfo books/proofs-long-form-zh/main.pdf
           pdfinfo books/proofs-long-form-zh/main.pdf | grep -q '(A4)'
           PAGES="$(pdfinfo books/proofs-long-form-zh/main.pdf | awk '/^Pages:/ {print $2}')"
-          test "$PAGES" -ge 100
+          test "$PAGES" -ge 150
+          test -s books/proofs-long-form-zh/main.log
+          if grep -Eq 'LaTeX Warning: There were undefined references|LaTeX Warning: Label\(s\) may have changed|Reference .+ undefined' books/proofs-long-form-zh/main.log; then
+            echo "ERROR: unresolved references or unstable LaTeX labels in final log" >&2
+            exit 1
+          fi
+          if grep -Fq 'Overfull \hbox' books/proofs-long-form-zh/main.log; then
+            echo "ERROR: overfull horizontal boxes in final book; inspect the TeX log" >&2
+            grep -F 'Overfull \hbox' books/proofs-long-form-zh/main.log | head -30 >&2
+            exit 1
+          fi
           cd books/proofs-long-form-zh
-          zip -q -r "$GITHUB_WORKSPACE/source.zip" . -x '*.pdf' '*.aux' '*.log' '*.toc' '*.out' '*.fls' '*.fdb_latexmk' '*.synctex.gz'
+          zip -q -r "$GITHUB_WORKSPACE/source.zip" . -x '*.pdf' '*.aux' '*.log' '*.toc' '*.out' '*.fls' '*.fdb_latexmk' '*.synctex.gz' '*.xdv' '*.bcf' '*.run.xml' '*.bbl' '*.blg' '*.lof' '*.lot' '*__pycache__*' '*.pyc' '.DS_Store'
           unzip -t "$GITHUB_WORKSPACE/source.zip" | tail -2
       - name: Upload verified PDF and editable LaTeX ZIP
         uses: actions/upload-artifact@v4
@@ -93,6 +106,7 @@ jobs:
           test -s independent/main.tex
           test -s independent/elegantbook.cls
           test -s independent/figures/ch09-group-triangles.tex
+          ! find independent -type f \( -name '*.aux' -o -name '*.log' -o -name '*.pdf' -o -name '*.pyc' -o -name '*.xdv' \) | grep -q .
       - name: Independent XeLaTeX build from ZIP only
         uses: xu-cheng/latex-action@v4
         with:
@@ -111,4 +125,5 @@ jobs:
             sudo apt-get install -y -qq poppler-utils
           fi
           pdfinfo independent/main.pdf | grep -q '(A4)'
-          test "$(pdfinfo independent/main.pdf | awk '/^Pages:/ {print $2}')" -ge 100
+          test "$(pdfinfo independent/main.pdf | awk '/^Pages:/ {print $2}')" -ge 150
+          test -s independent/main.log

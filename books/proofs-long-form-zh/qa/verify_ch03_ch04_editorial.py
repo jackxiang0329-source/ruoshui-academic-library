@@ -78,6 +78,43 @@ def induction_formulas():
         assert n==sum((n>>i&1)*(2**i) for i in range(n.bit_length()))
     print("Ch4: induction identities, Fermat-number index and binary existence PASS")
 
+def harmonic_and_tree_conditions():
+    # Exercise 4.5(c), original PDF physical page 153:
+    # H_{2^n} >= 1+n/2, not the false geometric sum
+    # 1+1/2+...+1/2^n >= 1+n/2.
+    harmonic=Fraction(0,1)
+    for k in range(1,2**9+1):
+        harmonic+=Fraction(1,k)
+        if k&(k-1)==0 and k>1:
+            n=k.bit_length()-1
+            assert harmonic>=1+Fraction(n,2),(n,harmonic)
+    assert (Fraction(1,1)+Fraction(1,2)+Fraction(1,4)) < 1+Fraction(2,2)
+    assert r"\frac13+\cdots+\frac1{2^n-1}" in C4
+    assert r"1+\frac12+\cdots+\frac1{2^n}" not in C4
+    # Ex. 4.30: graph-theoretic tree = connected and acyclic.
+    # Exhaust all simple graphs of order 1..5 and test E = V-1.
+    for n in range(1,6):
+        pairs=list(combinations(range(n),2))
+        for mask in range(1<<len(pairs)):
+            parent=list(range(n))
+            def root(x):
+                while parent[x]!=x:
+                    x=parent[x]
+                return x
+            acyclic=True
+            edges=0
+            for i,(u,v) in enumerate(pairs):
+                if mask>>i&1:
+                    edges+=1
+                    ru,rv=root(u),root(v)
+                    if ru==rv:acyclic=False
+                    else:parent[ru]=rv
+            connected=len({root(i) for i in range(n)})==1
+            if acyclic and connected:
+                assert edges==n-1
+    assert "连通且无圈的简单无向图" in C4
+    print("Ch4: original harmonic inequality and precise tree conditions PASS")
+
 def fibonacci():
     f=[0,1]
     for _ in range(90):f.append(f[-1]+f[-2])
@@ -140,5 +177,6 @@ if __name__=="__main__":
     source()
     set_laws()
     induction_formulas()
+    harmonic_and_tree_conditions()
     fibonacci()
     small_triangular_tiling()
