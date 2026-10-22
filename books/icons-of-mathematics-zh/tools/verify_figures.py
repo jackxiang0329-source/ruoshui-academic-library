@@ -7,6 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = sorted((ROOT / "chapters").glob("ch*.tex"))
+SOLUTIONS = sorted((ROOT / "solutions").glob("sol*.tex"))
 EXPECTED = [f"1.{n}" for n in range(1,25)]
 EXPECTED += [f"2.{n}" for n in range(1,8)]
 EXPECTED += [f"3.{n}" for n in range(1,10)]
@@ -27,9 +28,14 @@ EXPECTED += [f"17.{n}" for n in range(1,23)]
 EXPECTED += [f"18.{n}" for n in range(1,17)]
 EXPECTED += [f"19.{n}" for n in range(1,13)]
 EXPECTED += [f"20.{n}" for n in range(1,14)]
+EXPECTED += [f"S1.{n}" for n in range(1,3)]
+EXPECTED += ["S2.1"]
+EXPECTED += [f"S3.{n}" for n in range(1,9)]
+EXPECTED += [f"S4.{n}" for n in range(1,7)]
 refs = []
-for path in CHAPTERS:
-    refs.extend(re.findall(r"\\figfromsource\{([1-9]\d*\.\d+)\}", path.read_text(encoding="utf-8")))
+for path in CHAPTERS + SOLUTIONS:
+    source = path.read_text(encoding="utf-8")
+    refs.extend(re.findall(r"\\(?:figfromsource|solfigfromsource)\{((?:[1-9]\d*|S[1-9]\d*)\.\d+)\}", source))
 if len(refs) != len(set(refs)):
     raise SystemExit("Duplicate figure references detected")
 if sorted(refs) != sorted(EXPECTED):
