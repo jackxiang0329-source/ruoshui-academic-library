@@ -27,3 +27,10 @@
 | Challenges | 挑战题 | 每章章末题 |
 | Vecten configuration | 韦克滕构型 | 待结合第 1 章人名通行译法进一步核验 |
 | Pythagorean theorem | 勾股定理 | 中文标准术语 |
+| Hsuan-thu / string diagram | 弦图 | 《周髀算经》勾股图 |
+| Arithmetic mean–geometric mean inequality | 算术平均数—几何平均数不等式 | AM–GM |
+| Cauchy–Schwarz inequality | 柯西—施瓦茨不等式 | 保留人名连字符 |
+| Root mean square | 均方根 | 又称二次平均数 |
+| Garfield's trapezoid | 加菲尔德梯形 | 美国总统与勾股定理证明 |
+| Finsler–Hadwiger theorem | 芬斯勒—哈德维格定理 | 平面几何 |
+| Euler's arctangent identity | 欧拉的反正切恒等式 | 原著第3章 |
