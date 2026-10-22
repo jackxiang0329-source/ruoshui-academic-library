@@ -104,7 +104,7 @@ def chapter8_original_arrows_and_cantor():
     # A fixed positive integer n has 2^n length-n words, but only
     # 2^n-1 strictly shorter words, including the empty string.
     for n in range(1,24):
-        assert 2**n==1+sum(2**j for j in range(n))
+        assert sum(2**j for j in range(n))==2**n-1 < 2**n
     print("Ch8 arrow-map source fidelity, Cantor diagonal and strict compression counts: OK")
 
 if __name__=="__main__":
