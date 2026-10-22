@@ -26,3 +26,8 @@
 - `tools/extract_figures.py` 已加入前5章91组图的裁剪坐标。可用本地持有的原版PDF导出 `figures/fig-<章>.<序号>.png`。
 - `tools/verify_figures.py` 对所有91组引用及PNG头和像素尺寸做完整性检查。GitHub Actions 现已增加严格预检；由于远端仓库尚缺PNG，**会拒绝发布不含完整插图的PDF**。
 - 译稿本轮未完成GitHub云端三次XeLaTeX构建、逐页PDF验收或独立数学全面终校；不得宣称正式成品已通过。
+
+## 本轮GitHub Actions记录
+
+- [插图严格预检运行](https://github.com/jackxiang0329-source/math_tran/actions/runs/39744937096)：本书build因PNG尚未入库而失败，未进入XeLaTeX及Release发布；这是预期的缺图阻断，不等于已编译成功。
+- [书目检查](https://github.com/jackxiang0329-source/math_tran/actions/runs/39745189035)：成功。
