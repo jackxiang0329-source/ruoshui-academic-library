@@ -398,3 +398,8 @@
 ### 本地 A4 TikZ 图形最小编译（实际已执行）
 - 本轮从习题 9.35 的原始图编码中抽取三个关键整数点阵条件进行独立烟测：整数对 x≡y (mod 3)、xy≤0、y≤x。用相同的 TikZ `\foreach`、`\pgfmathtruncatemacro`、`\ifnum` 表达在本地 `ctexart` 的 A4 最小文档中运行 `xelatex -interaction=nonstopmode -halt-on-error fig9_smoke.tex`；实际退出码 **0**，生成 1 页 PDF。
 - `pdfinfo` 记录页面尺寸 **595.28×841.89 pt**，经 `pdftoppm` 渲染后目视确认深色点与浅色点的位置按同余与不等式规则分布。单页测试使用与仓库相同的核心绘图循环，但不是整份六图文件在完整主文件里的原位编译；连续区域三图、图题位置及跨章节正文 PDF 仍须验证。
+
+### 第九轮 GitHub 实际合并与远端构建核对
+- PR #15 已于 2026-10-22 合并至 main，SHA `ed992015331f5da045afb18497efce5a5328bb3c`。
+- 已通过 GitHub 主分支逐一回读主 TeX、五份第九章 TeX、六图 TikZ、数学 QA 脚本、术语与两份台账，确认全部文件均在。局部 A4 关系图烟测和独立 Python 数学反例核验是实际完成的检查。
+- 此次合并 SHA 的 GitHub statuses 与 workflow runs 接口均返回空列表。空列表既不证明编译成功，也不构成编译失败证据；整书三遍 XeLaTeX、逐页视觉核查、最终 PDF/ZIP 独立复编仍明确标记为未通过的验收关卡。
