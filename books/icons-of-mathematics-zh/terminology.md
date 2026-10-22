@@ -85,3 +85,26 @@
 | Pythagorean triple / primitive | 毕达哥拉斯三元组 / 本原三元组 | 7.4 |
 | subadditive | 次可加的 | 7.1 |
 | Aczél's inequality | 阿切尔不等式 | 7.6 |
+
+## 第 8—9 章新增术语（2026-10-22）
+
+| 原文 | 统一中文译名 | 章 |
+|---|---|---|
+| Napoleon's theorem / outer Napoleon triangle | 拿破仑定理 / 外拿破仑三角形 | 8.1 |
+| parahexagon | 平行六边形 | 8.1 |
+| Fermat point / Torricelli configuration | 费马点 / 托里拆利构型 | 8.2 |
+| Kiepert's theorem | 基佩特定理 | 8.2 |
+| Weitzenböck's inequality | 魏岑伯克不等式 | 8.3 |
+| Hadwiger–Finsler inequality | 哈德维格—芬斯勒不等式 | 8.3 |
+| Escher's theorem | 埃舍尔定理 | 8.4 |
+| angle / vertex / central angle | 角 / 顶点 / 圆心角 | 9.1—9.2 |
+| inscribed angle / semi-inscribed angle | 圆周角 / 弦切角 | 9.2 |
+| interior angle / exterior angle | 内交角 / 外交角 | 9.2 |
+| radian / gradian | 弧度 / 百分度 | 9.1 |
+| power of a point | 点的幂 | 9.3 |
+| cyclic quadrilateral | 圆内接四边形 | 9.2—9.3 |
+| Euler's triangle theorem | 欧拉三角形定理 | 9.4 |
+| Taylor circle | 泰勒圆 | 9.5 |
+| radical axis | 根轴 | 9.5 |
+| Monge circle / director circle | 蒙日圆 / 准圆 | 9.6 |
+| orthoptic curve | 正交视曲线 | 9.6 |
