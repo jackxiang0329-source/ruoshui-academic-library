@@ -67,7 +67,7 @@ class CatalogValidationTests(unittest.TestCase):
 
     def test_progress_path_must_be_inside_own_book(self):
         self.entry["progress_path"] = "books/other/progress.md"
-        with self.assertRaisesRegex(ValueError, "Invalid project link"):
+        with self.assertRaisesRegex(ValueError, "invalid project link"):
             catalog.validate(self.data)
 
 
