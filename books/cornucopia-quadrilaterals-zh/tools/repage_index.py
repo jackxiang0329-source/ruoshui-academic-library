@@ -53,7 +53,7 @@ def suitable(line):
     # unclosed inline math must never receive page anchors here.
     if any(x in s for x in ("&",r"\\",r"\[",r"\]")):return False
     # Escaped dollar signs are not TeX math delimiters; closed $...$ is safe.
-    if "$" in s or len(re.findall(r"(?<!\\)\$", s)) % 2:return False
+    if "$$" in s or len(re.findall(r"(?<!\\)\$", s)) % 2:return False
     return s.count("{")==s.count("}")
 for n,(group,chinese,english,oldpages) in enumerate(entries,1):
     hit=None
