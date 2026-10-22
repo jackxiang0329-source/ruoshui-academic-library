@@ -23,5 +23,6 @@ python3 validate_sources.py
 python3 validate_part1_figures.py
 python3 validate_parts2_3_figures.py
 python3 validate_bibliography_index.py
+python3 validate_final_book.py
 python3 validate_hexominoes.py
 echo "Restored 250 vector illustrations; source, catalog and hexomino checks passed."

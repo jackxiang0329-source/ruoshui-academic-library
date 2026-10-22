@@ -2,7 +2,7 @@
 
 原著：Claudi Alsina、Roger B. Nelsen，*Math Made Visual: Creating Images for Understanding Mathematics*（MAA, 2006）。
 
-**状态：8/8 轮翻译与排版初稿已完成；GitHub 云端源码已同步并通过 XeLaTeX 构建。** 尚未完成全书逐题严格数学终审，也不代表已取得公开发行授权。
+**状态：8/8 轮翻译编排与最终6轮专项质检均已完成源码核对，GitHub持续编译维护。** 已完成挑战题对应、插图目录、参考文献、索引、主要数学更正及自动化完整性检查；但未进行250组插图在中文版PDF上的逐像素对照，也不等于每题所有可能的独立数学证明都已穷尽验证。无公开发行授权。
 
 - `main.tex`：引言、第一部分第 1—20 章、第二部分课堂可视化、第三部分挑战题提示与解答、参考文献、主题索引及作者说明。
 - `chapters/`：各章可直接编辑的中文 LaTeX 正文。
@@ -10,7 +10,7 @@
 - `figure-assets/`：250 组原书矢量插图的 17 个归档分段，已直接保存在 GitHub；不是原书的整本 PDF。
 - `restore_figures.sh`：自动验算 SHA-256、还原 `figures/*.pdf` 并核对数量；GitHub Actions 已自动执行。
 - `compile.sh`：从仓库克隆后也可自动恢复插图、三轮 XeLaTeX 编译。
-- `ROUND8_QA.md`、`quality-check.md`：质检状态及保留的问题。
+- `ROUND8_QA.md`：第八轮翻译阶段的历史记录；`quality-check.md`、`progress.md`：六轮专项质检、已验证的修订与明确的审核边界。
 
 ## 云端使用（推荐，不占用你的电脑存储）
 
@@ -28,4 +28,4 @@
 
 ## GitHub 自动源码质检
 
-`restore_figures.sh` 在还原、校验 250 组插图后，自动运行 `validate_sources.py`：检查 20 章及书后各部分是否缺失、插图文件引用、LaTeX 重复标签和未定义引用，以及书后索引是否出现纯数字伪词条。该检查在 GitHub Actions 编译前进行；它不能代替人工核对数学证明、译文与图像内容。
+`restore_figures.sh` 在还原、校验250组插图后，依次运行 `validate_sources.py`、`validate_part1_figures.py`、`validate_parts2_3_figures.py`、`validate_bibliography_index.py`、`validate_hexominoes.py` 与 `validate_final_book.py`。这些程序检查全书章节、102道挑战题和101个解答标题（含10.5—10.6合并题）、图号与文件、图形裁切清单、156条参考文献及293个中文索引词目，并独立枚举35种六连方及11种立方体展开图。通过静态检查和XeLaTeX编译并不等于完成PDF页面逐页视觉质检。

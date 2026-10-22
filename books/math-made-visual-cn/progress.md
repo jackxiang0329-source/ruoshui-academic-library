@@ -13,9 +13,7 @@
 
 **远端同步：完成。** 全书 LaTeX 章节、排版文类、编译脚本及 250 组矢量图源素材已写入 `main` 分支。图源素材以 17 个 Git blob 分段储存，Actions 自动还原；不会把原始整书 PDF 或生成的 PDF 纳入 Git 历史。
 
-**远端构建：成功。** Actions run [39597177625](https://github.com/jackxiang0329-source/math_tran/actions/runs/39597177625) 的本书 build job 成功，并已生成 [PDF Release](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)。
-
-下一阶段应当进行全书逐题数学严格质检、图像内容校验、英文文献及重音字母终审。原始 PDF 未提供原著目录中列出的作者简介页，中文版作了缺页说明。
+**远端构建：持续成功。** 本书 GitHub Actions 会在修改后自动执行源文件与数学完整性检查、XeLaTeX编译并更新 [最新PDF Release](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)。最新状态请查看 Actions；源码版本、翻译修订和编译结果仍以实际运行记录为准。原始PDF缺少原著目录所列作者简介页，本版保留资料来源说明。
 
 
 ## 遗留质检最终六轮（2026-10-22 开始）
@@ -26,7 +24,7 @@
 | 2/6 | 第 11—20 章数学与挑战题遗留项 | 已完成，Actions 39705640451 成功 |
 | 3/6 | 第一部分插图的内容、图号、文字对应 | 已完成，Actions 39707130409 成功 |
 | 4/6 | 第二、三部分插图及内部数学标记 | 已完成，Actions 39709817869 成功 |
-| 5/6 | 全部参考文献、术语、原著索引页码 | 文献及索引校订完成；待本轮 Actions 验收 |
-| 6/6 | 全书交叉校验、排版残留与云端复编终审 | 未开始 |
+| 5/6 | 全部参考文献、术语、原著索引页码 | 已完成，Actions 39715718767 成功 |
+| 6/6 | 全书交叉校验、排版残留与云端复编终审 | 源码交叉质检完成；最终云端构建见 Actions 实际结果 |
 
 每轮将检查依据、修订内容及构建结果写入 quality-check.md；仅对实际完成并可追溯的项目标记通过。
