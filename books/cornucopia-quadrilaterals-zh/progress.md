@@ -230,3 +230,13 @@ PR：https://github.com/jackxiang0329-source/math_tran/pull/5
 - SymPy符号检验S6.1斜边长度和直角条件、S6.2正交与两条投影恒等式、S6.3正切和角恒等式，差皆为零。S6.2首轮图把横向`cos(x-y)`错标成`sin(x-y)`，最终已按原图与数学严格修正。
 - 新图本地A4 `ctexart`子集XeLaTeX初次两轮、修订后再两轮编译成功，得到**1页PDF**并渲染核对，**不是**整书ElegantBook通过；本地仍缺`elegantbook.cls`且git远端DNS无法连接，整书PDF/361项中文索引新页码/出版逐页验收尚未完成。
 - 详细记录`quality-check-round21.md`。**下一准确断点：原PDF物理267页S6.4（已看未绘）**，然后书后S7—S11和正文复杂插图、逐题校审、版权、整书多轮编译；每小时任务保持启用。
+
+
+## 第22轮：S6.4、S7.1—S7.3终校（2026-10-22）
+
+- 逐页核原PDF**物理第267—271页**；新绘可编辑TikZ **S6.4、S7.1、S7.2、S7.3共4幅**，统一保存`figures/solutions-s6-s7-figures-round22.tex`，共4613个Unicode字符含14个汉字，已从正式`chapters/solutions.tex`入口加载，并在6.7/7.3/7.9/7.10题解处实际置图。
+- **数学证明**：6.7精确坐标与直角验证`arctan(1/2)+arctan(1/3)=π/4`；7.3用平行四边形面积与两矩形面积核对`cos(x-y)=cosx cosy+sinx siny`；7.9验证非中心点确实在平行四边形内部；7.10反射构造经精确有理坐标核对`AB=DE=5`、`cos∠B=cos∠E=4/5`，并以斜率证非平行。
+- S7.1绘图首轮面积比例尺不一致（2.4对2.5），最终两组统一2.5并复编，不能把初稿算为终验版本；四构型的本地SymPy数学核验全部PASS。
+- 插图局部A4 ctexart工程XeLaTeX **累计6轮成功**，最终2页PDF`round22/figure-test.pdf`已渲染检查，附带真实可复编源和测试脚本`round22-figures-sources-and-pdf.zip`；**整书ElegantBook仍没有真实成功编译**，中文索引361条新页码与出版PDF逐页验收未完成。
+- 只修改本书工作分支，不重复翻译原PDF272—306页。真实细节见`quality-check-round22.md`。
+- **下一准确断点：原PDF物理第271页S8.1(b)缺少的第二面板**，再推进272页后S8—S11插图、正文复杂图及出版验收。每小时任务继续启用。
