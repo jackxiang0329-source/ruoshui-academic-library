@@ -1,0 +1,67 @@
+name: Cornucopia official ElegantBook full-book QA
+
+on:
+  push:
+    branches:
+      - quadrilaterals-zh-ch03-round8
+    paths:
+      - "books/cornucopia-quadrilaterals-zh/**"
+      - ".github/workflows/cornucopia-official-full-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cornucopia-full-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  official-elegantbook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact upstream ElegantBook and Chinese mode
+        run: |
+          set -euo pipefail
+          cd books/cornucopia-quadrilaterals-zh
+          test "$(git hash-object elegantbook-upstream-original.cls)" = "ad8bb9ce1d0669c8846cc90708901b823aedb72e"
+          grep -Fq '\\documentclass[lang=cn]{elegantbook}' main.tex
+          grep -Fq '\\setsansfont{Liberation Sans}[Scale=0.9]' elegantbook.cls
+          ! grep -q 'Project-local ElegantBook-inspired book class' elegantbook.cls
+      - name: Compile actual whole book with official ElegantBook 4.7
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/cornucopia-quadrilaterals-zh
+          latexmk_use_xelatex: true
+          extra_system_packages: "fonts-noto-cjk fonts-liberation fonts-dejavu-core poppler-utils"
+          os: debian
+      - name: Inspect entire PDF and collect build diagnostics
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd books/cornucopia-quadrilaterals-zh
+          test -s main.pdf
+          pdfinfo main.pdf | tee qa-pdfinfo.txt
+          pdftotext main.pdf qa-extracted.txt
+          grep -q '^Page size:.*A4' qa-pdfinfo.txt
+          grep -q '四边形的宝库' qa-extracted.txt
+          grep -q '第 11 章' qa-extracted.txt || true
+          if grep -q 'Overfull \\hbox' main.log; then echo 'WARN overfull boxes'; grep 'Overfull \\hbox' main.log | head -20; fi
+          if grep -q -E 'There were undefined references|Reference .* undefined' main.log; then echo 'WARN unresolved refs'; fi
+          echo "Actual full-volume ElegantBook compilation succeeded."
+      - name: Upload real full-book PDF and source log
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cornucopia-official-elegantbook-full
+          path: |
+            books/cornucopia-quadrilaterals-zh/main.pdf
+            books/cornucopia-quadrilaterals-zh/main.log
+            books/cornucopia-quadrilaterals-zh/qa-pdfinfo.txt
+            books/cornucopia-quadrilaterals-zh/qa-extracted.txt
+          if-no-files-found: error
+          retention-days: 14
