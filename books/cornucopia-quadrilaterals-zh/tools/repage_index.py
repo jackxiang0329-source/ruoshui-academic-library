@@ -7,7 +7,22 @@ import json, pathlib, re, sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CH=ROOT/"chapters"
 pat=re.compile(r"\\qidx\{([^{}]+)\}\{([^{}]+)\}\{([^{}]*)\}")
-files=sorted(CH.glob("ch*.tex"))
+# Only attach labels to files genuinely reachable from main.tex.
+# The historical repository also retains unused per-page fragments; references
+# anchored in those orphan files would be undefined in the compiled PDF.
+reachable=set()
+def walk(f):
+    f=f.resolve()
+    if f in reachable or not f.is_file():return
+    reachable.add(f)
+    text=f.read_text(encoding="utf8")
+    for m in re.finditer(r"\\(?:input|include)\{([^}]+)\}",text):
+        name=m.group(1)
+        if not name.endswith(".tex"):name+=".tex"
+        q=ROOT/name
+        if q.is_file():walk(q)
+walk(ROOT/"main.tex")
+files=sorted(f for f in CH.glob("ch*.tex") if f.resolve() in reachable)
 index_parts=[CH/f"index-part{i}.tex" for i in range(1,5)]
 pieces=[p.read_text(encoding="utf8") for p in index_parts]
 entries=[(i,m.group(1),m.group(2),m.group(3)) for i,s in enumerate(pieces) for m in pat.finditer(s)]
