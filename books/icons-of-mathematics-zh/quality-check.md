@@ -124,3 +124,8 @@
 
 ### 下一起点
 第12章《韦恩图》（Venn Diagrams），印刷第149页，PDF物理第168页。原书第148页为空白。
+
+### GitHub Actions 真实构建核实（2026-10-22）
+- 在 [第10—11章正文源码构建运行 39754590956](https://github.com/jackxiang0329-source/math_tran/actions/runs/39754590956) 中，`build (icons-of-mathematics-zh)` 的插图完整性检查失败；XeLaTeX和Release发布被跳过。这是因为图片只在提供给用户的ZIP中，GitHub没有222张对应PNG。
+- [后续工作流39754912530](https://github.com/jackxiang0329-source/math_tran/actions/runs/39754912530) 与 [39755002066](https://github.com/jackxiang0329-source/math_tran/actions/runs/39755002066) 显示工作流整体success，但其build任务为skipped（仅discover成功），**不代表本书PDF编译成功**。
+- [最新书目检查39755010436](https://github.com/jackxiang0329-source/math_tran/actions/runs/39755010436) 已通过，但该结果只证明目录索引一致，不能代替数学、图像或XeLaTeX质量验收。
