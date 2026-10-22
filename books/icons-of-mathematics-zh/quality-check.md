@@ -91,3 +91,8 @@
 10. 尚未完成三遍XeLaTeX、PDF成品逐页检查、完整数学终校及独立复编。仍不能将源稿标记为终版。
 
 **下轮起点**：第10章《多边形与圆》，印刷第117页、PDF物理第136页。
+
+### 本轮 GitHub Actions 实际检查（2026-10-22）
+- [书目检查 39751683334](https://github.com/jackxiang0329-source/math_tran/actions/runs/39751683334) 已完成且结果为 success。
+- [本书构建 39751087106](https://github.com/jackxiang0329-source/math_tran/actions/runs/39751087106) 的 `build (icons-of-mathematics-zh)` 状态为 failure；具体原因是 `Verify all sourced diagrams for Icons of Mathematics` 步骤失败（166 张原书PNG尚未纳入Git树）。因此后续 XeLaTeX、上传 Artifact 及 Release 发布均为 skipped。
+- 构建失败不能当作 LaTeX 文字错误的证据，也不能当作已完成PDF编译的证据。当前交付为源码与用户侧图片ZIP，待远端素材可用后再做成品验收。
