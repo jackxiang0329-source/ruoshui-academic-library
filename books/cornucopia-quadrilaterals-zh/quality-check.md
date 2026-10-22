@@ -110,3 +110,14 @@
 TikZ 源文件 3,002 字符。已更新章节入口和 progress.md。
 仅提交至 quadrilaterals-zh-ch03-round8，未完成 main 合并；
 GitHub Actions 全书 XeLaTeX 成功状态尚无本轮可核实记录。
+
+
+### 新增插图的独立编译补测（非整书验收）
+
+- [x] 使用本轮正十二边形铺砌和挑战题 3.8 菱形图的 TikZ 几何代码，
+  在临时 A4 ctexart 工程中连续运行两次 XeLaTeX，均无致命错误。
+- [x] 实际打开新生成的 A4 测试 PDF 核对，发现挑战题 3.8 图的字母 F 与边长 b
+  标注靠得过近，已在 figures/ch03-diagrams-round9.tex 移动边长 b 标签以规避重叠。
+  修订后临时测试又连续两次 XeLaTeX 成功。
+- [ ] 这只是两组插图的独立子集烟雾测试，未证明其余宏、整章及完整 ElegantBook 工程编译成功；
+  GitHub Actions 主工程仍需独立构建验收。
