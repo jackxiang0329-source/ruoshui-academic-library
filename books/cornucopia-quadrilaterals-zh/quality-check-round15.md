@@ -55,3 +55,14 @@
 下一轮应**不再重复翻译272—306页**，而应优先进行剩余图S1—S11逐线重绘、定理/题解严格终审、全书ElegantBook真实编译、PDF逐页审校、中文索引新页码及无引用稿清理。此前用户要求只有全部质检完成才停用每小时任务，因此任务必须保持启用。
 
 工作分支 quadrilaterals-zh-ch03-round8；PR#5：https://github.com/jackxiang0329-source/math_tran/pull/5。
+
+
+## GitHub Actions 独立核对更新：不要将目录质检误认为完整PDF编译
+
+第六批工作分支提交后，GitHub 出现一项成功运行：
+https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
+该次工作流仅包含名为**catalog**的任务，步骤为仓库目录注册与双语目录校验；结论 success，**没有XeLaTeX编译步骤，也没有上传PDF artifact**。因此它不能证明本书ElegantBook编译成功。
+
+本项目真实的完整 PDF 构建工作流为 .github/workflows/build-pdf.yml（Build changed math books），根据已读取的工作流定义，仅在 **main 分支的books目录推送**或人工 workflow_dispatch 时启动；成功时方应提供 pdf-cornucopia-quadrilaterals-zh artifact 与对应Release。当前工作分支提交并不触发该完整PDF工作流。
+
+对本次检查时 PR#5 的状态：未合并 main；main 与工作分支有双向独立提交，不能在未合并前假称工作流发布。后续需要合并/妥善协调分支差异或由具备权限者人工触发指定本书的完整构建，并核查日志和输出PDF。严禁只看绿色的catalog状态就写“编译通过”。
