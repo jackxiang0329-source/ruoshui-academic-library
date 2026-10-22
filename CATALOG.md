@@ -11,7 +11,7 @@
 | [《数学可视化：用图像理解数学》](books/math-made-visual-cn/) | *Math Made Visual: Creating Images for Understanding Mathematics* | Claudi Alsina、Roger B. Nelsen | 数学可视化与几何 | 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。 |
 | [《通俗易懂的高等数学》](books/mooculus-calculus-zh/) | *MOOCULUS: Calculus* | Jim Fowler、Bart Snapp | 微积分 | 第0—15章和参考答案已入主分支；六轮144页基线成品质检已记录完成，仍持续校订。 |
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
-| [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
+| [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 九章及群论导论的中文初译已录入main，共248道编号习题；六轮严格质检增量已汇集于开放PR #28，尚未合并。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文及158道原题已首轮初译；书末解答已完成第1—12章共103道（印刷261—293页），第13—20章55道解答及参考文献、索引待译。 |
 
 ## 二、逐书介绍与资源
@@ -73,13 +73,14 @@
 
 **内容简介：** 循序讲解数学证明的直观、直接证明、集合、归纳法、逻辑、逆否命题、反证法、函数、关系与群论初步，并配有练习。
 
-**翻译进度：** 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。
+**翻译进度：** 九章及群论导论的中文初译已录入main，共248道编号习题；六轮严格质检增量已汇集于开放PR #28，尚未合并。
 
-**质检说明：** 首轮源码与部分数学内容已检查；整书XeLaTeX成品PDF尚未验收。
+**质检说明：** 第1—5轮数学、术语及插图增量校勘完成；第6/6轮已增加全书静态与累积回归门槛。最终XeLaTeX、A4排版与ZIP干净复编必须等待PR #28的真实Actions成功日志。
 
 **源文件：** [本书工程](books/proofs-long-form-zh/) · [进度台账](books/proofs-long-form-zh/progress.md) · [质检记录](books/proofs-long-form-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 当前没有经核实的该书Release；成品PDF须待Actions实际构建通过后提供。
+**尚未合并的续译：** [工作 PR](https://github.com/jackxiang0329-source/math_tran/pull/28)
+**说明：** PR #28 汇总先前 #23—#27 及独立PR #21/#22的有效修订；CI曾出现零步骤失败，无法认定编译成功。未核实新的正式Release或对外出版授权。
 
 ### 5. 《数学图标：二十个关键图像的探索》
 
