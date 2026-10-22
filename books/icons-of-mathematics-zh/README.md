@@ -1,11 +1,11 @@
 # 《数学图标：二十个关键图像的探索》中文译稿
 
-- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011），用户提供原版PDF共347页。
-- 工作计划：约10轮中文初译，原书章节、数学公式、证明、图号及挑战题完整录入；A4、XeLaTeX、ElegantBook风格排版。
-- **当前已完成第1—16章正文与132道挑战题的初译**，覆盖原书印刷1—219页（第44、76、102、116、148、162、200页空白）。第17—20章、全部书末解答、参考文献和索引尚未翻译。
-- 主源文件 `main.tex`；分章 `chapters/ch01.tex`—`ch16.tex` 与各章的 `chXX-challenges.tex`。进度台账 `progress.md`，数学与图像质检 `quality-check.md`，统一术语表 `terminology.md`。
-- **图1.1—16.34共324组引用**，`tools/extract_figures.py` 含原版PDF完整裁切坐标，`tools/verify_figures.py` 检查全部 `ch*.tex` 图号及图片完整性。
-- **GitHub中尚没有这些324张PNG二进制素材**。用户获取的 `icons-mathematics-ch01-ch16-324-figures.zip` 可解压到工程根目录（使图片位于 `figures/fig-N.N.png`）；远端缺图时自动构建预检会拒绝发布不完整PDF。
-- 本地若已有原版PDF、完整插图、XeLaTeX与中文字体，可运行 `latexmk -xelatex -interaction=nonstopmode main.tex` 编译。正式终版仍须独立数学全面终校、三遍XeLaTeX、图文逐页核对及源码ZIP干净目录复编。
-- **重要排版差异：** `elegantbook.cls` 目前是自制的ElegantBook风格兼容类，不是用户指定的**官方ElegantBook 4.7**。必须在正式排版验收前替换并单独验证官方示例兼容性，不得冒充官方模板成品。
-- 原著PDF、照片及插图的对外公开发行、改作、转载及商业利用版权尚需核实，当前仅用于有权限的私有研读和校勘。
+- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011），原版PDF共347页。
+- 翻译原则：按原书逐章逐段翻译，保留图号、数学公式、证明、参考文献线索与挑战题，A4、XeLaTeX、ElegantBook风格。
+- **已完成第1—18章全部正文与146道挑战题的阶段性初译**，覆盖原书印刷第1—242页。第19—20章、全部书末挑战题解答、参考文献与索引仍未翻译。
+- 主入口 `main.tex`；正文 `chapters/ch01.tex`—`ch18.tex`，挑战题分别保存在 `chapters/chXX-challenges.tex`。进度台账、数学质检及术语表见 `progress.md`、`quality-check.md`、`terminology.md`。
+- **图1.1—18.16共362组原版图引用**，原版PDF提图坐标在 `tools/extract_figures.py`，`tools/verify_figures.py` 对全部 `ch*.tex` 的图片引用及必备图片进行严格预检。
+- **GitHub尚未包含362张PNG的二进制素材。** 本轮聊天提供 `icons-mathematics-ch01-ch18-362-figures.zip` 作为完整图片资源；将其中的 `figures/` 解压到项目根目录即可在本地恢复图片。云端缺图时必须拦截残缺PDF发布。
+- 已核对第17—18章无穷级数、折纸长度、斐波那契恒等式、卡西尼恒等式、均值不等式和数学图片；**这一阶段的数值及结构核验不代表独立全面数学终校**。
+- **官方ElegantBook模板差异**：本工程的 `elegantbook.cls` 当前仍是自制的ElegantBook风格兼容类，尚未替换为用户指定的官方ElegantBook 4.7。正式成品需在官方类下进行XeLaTeX三轮编译、整书逐页检查和源码ZIP干净目录独立复编。
+- 当前为私人授权研读、校对和排版工作稿。原著与图像公开发行、转载、改作和商业利用的许可需要另行核实。
