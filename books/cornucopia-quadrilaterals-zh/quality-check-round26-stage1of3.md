@@ -48,3 +48,14 @@
 - **第2/3次**：优先完成原S9.3多块严谨拼合、S9.6精确铺砌、S10.2圆内变量和S11未绘TikZ、旧S5.3铺砌；再做第1—11章数学、语言、定义域、交叉引用与图形遗漏集中的回归核验。不能把尚未补齐的图形写作“完成”。
 - **第3/3次**：使用真正的官方ElegantBook 4.7类源及字体适配，组装GitHub工作分支全书树，执行XeLaTeX多轮构建、全书页码/书签/图号/361项索引真实性、出版级PDF逐页质量与授权/许可审查。若上述验收中某项真实失败，明确列出阻塞，不能因次数用完而虚报完成。
 - 全部提交只在`jackxiang0329-source/math_tran`的`quadrilaterals-zh-ch03-round8`分支，路径仅`books/cornucopia-quadrilaterals-zh/`，PR #5保持开放直到真实满足合并条件。
+
+
+## 6. 本轮后半段正式解决类文件的仿制版问题（已实改主工程）
+
+本轮继续从GitHub上游`ElegantLaTeX/ElegantBook`的`master:elegantbook.cls`取得源文件，其Git blob SHA **`ad8bb9ce1d0669c8846cc90708901b823aedb72e`**，与用户所上传ZIP中同名类文件用`git hash-object`计算的哈希完全一致。并已在本书GitHub工作分支真正做以下三项提交：
+
+1. 新增完整未经修改的`elegantbook-upstream-original.cls`，保留官方4.7权威版本用于字节核验，原件字节数50,671（字符49,908）。
+2. 原`elegantbook.cls`实际是**2106字符的仿制兼容类**（顶部注释明确`NOT the official ElegantLaTeX distribution`）；现用官方4.7原始源码替换，仅将原来依赖`texgyreheros-*.otf`的`setsansfont`字体段改为`Liberation Sans`，无其他模板代码删改。运行文件大小为约49,763个Unicode字符。此方案属于“官方类的字体环境适配版”，不能称为逐字未改官方原件。
+3. `main.tex`设`\documentclass[lang=cn]{elegantbook}`，并显式定义封面既有`elegantdeep/elegantblue/elegantgold`三色，以免误依赖原仿制类的色名。**真正按主工程完整导言**（字体、几何、caption、`\numberwithin`和四个定理环境）在隔离的A4 XeLaTeX单页试验中成功编译，无未定义命令。这比基础类文件单页探针检查更严格。
+
+但本轮仍未取齐全部章节并执行**整本**XeLaTeX，因此必须在第3/3次完成全工程编译和重排质量核查，不能提前声称完成。
