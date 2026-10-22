@@ -77,6 +77,23 @@ assert "约为 $0.0767$" in source and r"$f(5.22)\approx0.1430$" in source
 assert abs(float(values[4])-5.2159056) < 1e-5
 checks += 4
 
+# Counterexample in the warning: a genuine Newton two-cycle, not a
+# temporarily oscillating sequence that eventually converges.
+cycle_f = x**3-2*x+2
+z = s.Integer(0)
+cycle=[z]
+for _ in range(4):
+    assert s.diff(cycle_f,x).subs(x,z)!=0
+    z=s.cancel(z-cycle_f.subs(x,z)/s.diff(cycle_f,x).subs(x,z))
+    cycle.append(z)
+assert cycle == [0,1,0,1,0], cycle
+assert "在 $0$ 和 $1$ 之间反复循环" in source
+assert r"$f(x)=x^3-2x+2$" in source
+assert "x^3-3x^2-x-4" not in source
+root=s.nsolve(cycle_f,-2,prec=30)
+assert abs(float(root)+1.76929235423863)<1e-11
+checks+=5
+
 # 10.2 #1-4: solve roots in stated intervals, and independently round to cents.
 polynomials = [
     x*x - 2*x - 5,
