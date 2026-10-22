@@ -1,11 +1,11 @@
 # 《数学图标：二十个关键图像的探索》中文译稿
 
-- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011）；原版PDF共347页。
-- 译排规范：分10轮严格中文初译，按原书章节、公式、证明、挑战题及图号完整录入，A4、XeLaTeX；**现用项目自制ElegantBook风格兼容类，尚未替换为官方ElegantBook 4.7**。
-- **已完成阶段性初译：第1—14章，115道挑战题**，覆盖印刷第1—182页（第44、76、102、116、148、162页为空白）。第15—20章、全部书末解答、参考文献、索引尚未翻译完毕。
-- 主入口：`main.tex`；章节：`chapters/ch01.tex`—`ch14.tex`，每章挑战题另见 `chapters/chXX-challenges.tex`。
-- 进度台账：`progress.md`；数学/图像质量台账：`quality-check.md`；术语表：`terminology.md`。
-- **图1.1—14.14共270组图像引用**，原版PDF裁切坐标在 `tools/extract_figures.py`，`tools/verify_figures.py` 对所有 `ch*.tex` 执行图号、缺失PNG及文件基本规格预检。
-- **GitHub仓库没有270张PNG二进制。** 用户收到的 `icons-mathematics-ch01-ch14-270-figures.zip` 请解压到本工程的 `figures/` 目录；缺图时GitHub Actions必须拒绝发布图文不全的PDF。
-- 本地具备全部资源、XeLaTeX和中文字体时，运行 `latexmk -xelatex -interaction=nonstopmode main.tex`；最终还应切换到官方ElegantBook 4.7，进行三遍XeLaTeX、逐页排版检查、数学终校与干净目录独立复编。
-- 项目为私有学术研读/校订译稿，原著与图像公开出版、再利用或商业发行的权限尚需另行核实。
+- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011），用户提供原版PDF共347页。
+- 工作计划：约10轮中文初译，原书章节、数学公式、证明、图号及挑战题完整录入；A4、XeLaTeX、ElegantBook风格排版。
+- **当前已完成第1—16章正文与132道挑战题的初译**，覆盖原书印刷1—219页（第44、76、102、116、148、162、200页空白）。第17—20章、全部书末解答、参考文献和索引尚未翻译。
+- 主源文件 `main.tex`；分章 `chapters/ch01.tex`—`ch16.tex` 与各章的 `chXX-challenges.tex`。进度台账 `progress.md`，数学与图像质检 `quality-check.md`，统一术语表 `terminology.md`。
+- **图1.1—16.34共324组引用**，`tools/extract_figures.py` 含原版PDF完整裁切坐标，`tools/verify_figures.py` 检查全部 `ch*.tex` 图号及图片完整性。
+- **GitHub中尚没有这些324张PNG二进制素材**。用户获取的 `icons-mathematics-ch01-ch16-324-figures.zip` 可解压到工程根目录（使图片位于 `figures/fig-N.N.png`）；远端缺图时自动构建预检会拒绝发布不完整PDF。
+- 本地若已有原版PDF、完整插图、XeLaTeX与中文字体，可运行 `latexmk -xelatex -interaction=nonstopmode main.tex` 编译。正式终版仍须独立数学全面终校、三遍XeLaTeX、图文逐页核对及源码ZIP干净目录复编。
+- **重要排版差异：** `elegantbook.cls` 目前是自制的ElegantBook风格兼容类，不是用户指定的**官方ElegantBook 4.7**。必须在正式排版验收前替换并单独验证官方示例兼容性，不得冒充官方模板成品。
+- 原著PDF、照片及插图的对外公开发行、改作、转载及商业利用版权尚需核实，当前仅用于有权限的私有研读和校勘。
