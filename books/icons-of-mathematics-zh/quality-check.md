@@ -157,3 +157,8 @@
 
 ### 下一起点
 第13章《重叠图形》（Overlapping Figures），印刷第163页、PDF物理第182页。
+
+
+### GitHub Actions 实际状态（2026-10-22）
+- [目录一致性检查 39757708801](https://github.com/jackxiang0329-source/math_tran/actions/runs/39757708801) 已通过。
+- [第12章源码触发的图书构建 39757367515](https://github.com/jackxiang0329-source/math_tran/actions/runs/39757367515) 在“Verify all sourced diagrams”步骤失败，日志确认引用清单为241组，缺少241张PNG；因此XeLaTeX与Release发布被跳过。该日志证明图号/预期清单阶段通过后进入缺图检查，但**不能**视为已编译PDF。
