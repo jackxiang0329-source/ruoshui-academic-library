@@ -232,3 +232,8 @@
 
 ### 下一轮起点
 第17章《自相似图形》（Self-similar Figures），原书印刷221页、PDF物理240页。
+
+
+### GitHub Actions与目录核实（第8/10轮）
+- 在[第15—16章图片完整性检查运行39767139702](https://github.com/jackxiang0329-source/math_tran/actions/runs/39767139702)中，本书矩阵任务`build (icons-of-mathematics-zh)`失败在`Verify all sourced diagrams`环节，`XeLaTeX`及`Publish fixed-name PDF to book release`均为`skipped`。原因是GitHub尚缺324张源图片PNG；此失败是预期的完整性保护，而非新的成品PDF通过验收。
+- [最新图书目录检查39767696339](https://github.com/jackxiang0329-source/math_tran/actions/runs/39767696339)为`success`，说明JSON与目录同步正常；其结果不能替代数学终校。
