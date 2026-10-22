@@ -1,0 +1,300 @@
+\chapter{数学归纳法}
+\section{多米诺骨牌、梯子与薯片}
+
+设想一长排排列整齐、只等着被推倒的多米诺骨牌。它们满足两条性质：
+\begin{enumerate}
+\item 轻推第一张骨牌，它就会倒下，并撞倒第二张；
+\item 任意一张骨牌倒下后，都会碰倒紧随其后的那张。
+\end{enumerate}
+由此，第一张倒下会引发第二张、第三张乃至以后每张骨牌倒下。第一条性质使过程开始，第二条性质则使过程不断延续。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.75]
+\foreach \i in {0,...,3}{\draw[fill=elegantpale,line width=.8pt,elegantdeep] (1.05*\i,0) rectangle ++(.25,1.2);}
+\node at (4.6,.6) {$\cdots$};
+\foreach \i in {0,...,3}{\draw[fill=elegantpale,line width=.8pt,elegantdeep] (5.2+1.05*\i,0) rectangle ++(.25,1.2);}
+\node[below] at (1.65,0) {\small 起始骨牌};
+\draw[-{Stealth[length=2mm]},elegantblue,thick] (.35,1.5)--(.21,1.18);
+\end{tikzpicture}
+\caption{归纳法的多米诺骨牌模型：从第一张开始，依次推动后继骨牌。}
+\end{figure}
+
+数学中也有类似的情形。例如观察
+\[
+\begin{aligned}
+1&=1=1^2,\\
+1+3&=4=2^2,\\
+1+3+5&=9=3^2,\\
+1+3+5+7&=16=4^2,\\
+1+3+5+7+9&=25=5^2,\\
+1+3+5+7+9+11&=36=6^2.
+\end{aligned}
+\]
+看起来，前 $n$ 个奇数之和总是 $n^2$。这个结论十分漂亮，但我们不能逐一验证无穷多个 $n$。解决办法是为每一个等式设置一张“骨牌”：证明第一张成立，再证明第 $k$ 张成立必定推出第 $k+1$ 张成立，便能同时证明全部等式。这就是\textbf{数学归纳法}，简称\textbf{归纳法}。
+
+\begin{principle}[数学归纳法]\label{pr:induction}
+设有数学陈述序列 $S_1,S_2,S_3,\ldots$。若
+\begin{enumerate}
+\item $S_1$ 为真；
+\item 对每个 $k\in\mathbb N$，只要 $S_k$ 为真，便能推出 $S_{k+1}$ 为真，
+\end{enumerate}
+则对每个 $n\in\mathbb N$，$S_n$ 都为真。
+\end{principle}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,node distance=12mm]
+\foreach \i in {1,...,4}{
+ \node[draw=elegantblue,rounded corners=1pt,minimum width=8mm,minimum height=7mm] (s\i) at (1.25*\i,0) {$S_{\i}$};
+}
+\node at (6.55,0) {$\cdots$};
+\node[draw=elegantblue,rounded corners=1pt,minimum width=9mm,minimum height=7mm] (sk) at (8.1,0) {$S_k$};
+\node[draw=elegantblue,rounded corners=1pt,minimum width=10mm,minimum height=7mm] (skp) at (9.9,0) {$S_{k+1}$};
+\foreach \i in {1,...,3}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->,elegantdeep] (s\i)--(s\j);}
+\draw[->,elegantdeep] (sk)--(skp);
+\end{tikzpicture}
+\caption{“已知 $S_k$ 为真，推出 $S_{k+1}$ 为真”的归纳链。}
+\end{figure}
+
+归纳证明通常遵循四个步骤：
+\begin{enumerate}
+\item \textbf{基础情形（base case）}：证明 $S_1$ 成立；
+\item \textbf{归纳假设（inductive hypothesis）}：取一个任意但固定的 $k$，假设 $S_k$ 成立；
+\item \textbf{归纳步骤（induction step）}：利用归纳假设证明 $S_{k+1}$ 成立；
+\item \textbf{结论}：根据数学归纳法，所有 $S_n$ 都成立。
+\end{enumerate}
+本书把归纳原理视为基础原则，不在这里另行证明。\footnote{类似地，第一章把抽屉原理作为已知原则。原著另用小方格图说明 $5^2=1+3+5+7+9$，它可看成正方形逐次增加一个 L 形边框；本译稿保留该数学含义。}
+
+为何本节标题还提到\emph{梯子}和\emph{薯片}？梯子的比喻是：设想一架没有尽头的梯子，你能踏上第一阶，并且从任何一阶都能再上升一阶，那么便能不断往上爬。薯片的比喻则是作者自己的玩笑：你有一袋无限多的薯片，只要吃了第一片，而且每吃完一片都想接着吃下一片，那么你就会一直想吃下去。两种比喻的逻辑结构都与多米诺骨牌相同。
+
+\section{实例}
+\subsection*{三角数之和}
+
+把前 $n$ 个自然数之和记为
+\[
+S_n=1+2+\cdots+n.
+\]
+前几个和分别是 $1,3,6,10,15$，恰好等于可以排列成三角形的小球数量，因此称为\textbf{三角数}。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.5]
+\foreach \n/\x in {1/0,2/2.5,3/5.6,4/9.5,5/14.2}{
+ \begin{scope}[xshift=\x cm]
+  \foreach \r in {1,...,\n}{
+    \foreach \j in {1,...,\r}{
+      \fill[elegantblue] ({(\j-1)*.40-(\r-1)*.20},{-.43*(\r-1)}) circle (.12);
+    }
+  }
+  \pgfmathtruncatemacro{\nn}{\n*(\n+1)/2}
+  \node[below,font=\scriptsize] at (0,{-0.43*(\n-1)-.17}) {\nn};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{前五个三角数：$1,3,6,10,15$。}
+\end{figure}
+
+\begin{proposition}\label{prop:triangular}
+对任意 $n\in\mathbb N$，
+\[
+1+2+3+\cdots+n=\frac{n(n+1)}2.
+\]
+\end{proposition}
+
+\proofidea 我们希望证明这个公式对所有自然数成立，于是使用归纳法。当 $n=1$ 时，左右两边都是 $1$。设前 $k$ 项之和为 $k(k+1)/2$，则前 $k+1$ 项之和等于\emph{前 $k$ 项之和再加上 $k+1$}。这样，归纳假设正好派上用场。
+
+\begin{proof}
+使用数学归纳法。
+
+\textbf{基础情形：} 当 $n=1$ 时，
+\[
+1=\frac{1(1+1)}2,
+\]
+结论成立。
+
+\textbf{归纳假设：} 任取 $k\in\mathbb N$，假设
+\[
+1+2+\cdots+k=\frac{k(k+1)}2.
+\]
+
+\textbf{归纳步骤：} 考虑前 $k+1$ 项之和。由归纳假设，
+\[
+\begin{aligned}
+1+2+\cdots+k+(k+1)
+ &=\frac{k(k+1)}2+(k+1)\\
+ &=\frac{(k+1)(k+2)}2.
+\end{aligned}
+\]
+这正是以 $k+1$ 替换命题中的 $n$ 所得的公式。
+
+\textbf{结论：} 由数学归纳法，公式对所有 $n\in\mathbb N$ 成立。
+\end{proof}
+
+为什么归纳假设是关于一个\emph{固定但任意}的 $k$？因为在归纳步骤中，我们只需证明“若第 $k$ 项成立，则第 $k+1$ 项也成立”。$k$ 可以是 $1$、$2$ 或 $174$，但论证过程中须把它当作固定的一个数。由它的任意性，才可以将这个推导适用于每一个阶段。\footnote{这与第二章中取任意但固定的奇整数 $n=2a+1$，证明其平方也为奇数的方式相同。}
+
+请特别注意：归纳步骤必须说明\emph{怎样使用归纳假设}。如果只把要证的等式再抄一遍，并不构成证明。写出 $S_{k+1}=S_k+(k+1)$，才抓住了前后两阶段的联系。
+
+这个公式还有一种不依赖归纳法的经典推导。据说，年幼的高斯面对计算 $1+2+\cdots+100$ 的任务时，发现将数列从首尾配对：
+\[
+1+100=2+99=\cdots=50+51=101.
+\]
+于是和为 $50\cdot101=5050$。一般地，
+\[
+\underbrace{(1+2+\cdots+n)}_{S_n}
++
+\underbrace{(n+(n-1)+\cdots+1)}_{S_n}
+=n(n+1).
+\]
+因此 $2S_n=n(n+1)$，得到与命题相同的结果。这也说明：数学结论往往有不止一种证明方式。
+
+\begin{proposition}\label{prop:triangular-neighbors}
+设 $S_n=1+2+\cdots+n$。对任意 $n\in\mathbb N$，
+\[
+S_n+S_{n+1}=(n+1)^2.
+\]
+\end{proposition}
+
+我们给出两种证明，第一种直接使用已证明的公式，第二种使用归纳法。
+
+\begin{proof}[第一种证明：直接证明]
+由命题~\ref{prop:triangular}，
+\[
+\begin{aligned}
+S_n+S_{n+1}
+ &=\frac{n(n+1)}2+\frac{(n+1)(n+2)}2\\
+ &=\frac{(n+1)(2n+2)}2\\
+ &=(n+1)^2.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{proof}[第二种证明：归纳证明]
+当 $n=1$ 时，
+\[
+S_1+S_2=1+3=4=(1+1)^2.
+\]
+假设对任意固定的 $k\in\mathbb N$ 已知
+\[
+S_k+S_{k+1}=(k+1)^2.
+\]
+则由 $S_{k+1}=S_k+(k+1)$ 及 $S_{k+2}=S_{k+1}+(k+2)$，
+\[
+\begin{aligned}
+S_{k+1}+S_{k+2}
+ &=S_k+(k+1)+S_{k+1}+(k+2)\\
+ &=(k+1)^2+2k+3\\
+ &=(k+2)^2.
+\end{aligned}
+\]
+归纳步骤成立，由归纳法得证。
+\end{proof}
+
+在归纳证明的末尾，明确写出“由归纳法”尤其重要。基础情形和递推步骤本身只是两项前提，而\emph{使我们得以断言全部陈述成立}的，是归纳原理。
+
+\subsection*{一个连乘积公式}
+
+前面讨论了求和，现在考虑连乘积。对正整数 $n$，定义阶乘
+\[
+n!=n(n-1)\cdots 3\cdot2\cdot1.
+\]
+例如 $4!=24$。
+
+\begin{proposition}\label{prop:odd-product}
+对所有 $n\in\mathbb N$，
+\[
+1\cdot3\cdot5\cdots(2n-1)=\frac{(2n)!}{2^n n!}.
+\]
+\end{proposition}
+
+\scratch 检验 $n=1,2,3$：
+\[
+1=\frac{2!}{2\cdot1!},\qquad
+1\cdot3=\frac{4!}{2^2\cdot2!}=3,\qquad
+1\cdot3\cdot5=\frac{6!}{2^3\cdot3!}=15.
+\]
+归纳法的关键，是把第 $k+1$ 项连乘积写成
+\[
+1\cdot3\cdots(2k-1)(2k+1).
+\]
+同时利用
+\[
+(k+1)!=k!(k+1),\quad
+(2k+2)!=(2k)!(2k+1)(2k+2),\quad
+2^{k+1}=2^k\cdot2.
+\]
+
+\begin{proof}
+当 $n=1$ 时等式成立。假设对某个 $k\in\mathbb N$ 有
+\[
+1\cdot3\cdots(2k-1)=\frac{(2k)!}{2^k k!}.
+\]
+则
+\[
+\begin{aligned}
+1\cdot3\cdots(2k-1)(2k+1)
+ &=\frac{(2k)!}{2^k k!}(2k+1)\\
+ &=\frac{(2k+2)!}{2^k k!\,(2k+2)}\\
+ &=\frac{(2k+2)!}{2^{k+1}(k+1)!}.
+\end{aligned}
+\]
+这正是 $n=k+1$ 的式子。因此由数学归纳法，命题对所有正整数成立。
+\end{proof}
+
+\subsection*{L 形三连方铺砌问题}
+
+回到本书开头的棋盘问题。这次不用长方形骨牌，而是使用由三个单位正方形沿边拼成的\textbf{L 形三连方}。研究的棋盘是边长为 $2^n$ 的正方形，即 $2^n\times2^n$，例如 $2\times2$、$4\times4$、$8\times8$。
+
+整个棋盘有 $4^n$ 个方格，但一块 L 形三连方覆盖三个方格。由于 $3\nmid4^n$，完整棋盘不可能被这种三连方完美覆盖。不过，先删去一个方格后，方格数变为 $4^n-1$；由第二章的结果，$3\mid(4^n-1)$。仅凭可整除并不能保证一定能铺砌，令人惊讶的是：\emph{删去任何一个方格，都会存在完美覆盖}。
+
+\begin{proposition}\label{prop:tromino}
+对于每个 $n\in\mathbb N$，从 $2^n\times2^n$ 棋盘中任意删去一个方格后，剩余方格都可以用 L 形三连方完美覆盖。
+\end{proposition}
+
+\proofidea 对 $n=1$，$2\times2$ 棋盘删去一个方格后，恰好是一个可旋转的 L 形三连方。归纳步骤要用到大小为 $2^k\times2^k$ 的棋盘，因此把边长 $2^{k+1}$ 的大棋盘横向、纵向各平分一次，就得到四块这样的子棋盘。
+
+原先删去的方格必在其中一块子棋盘内。剩余三块子棋盘都没有缺口，但可以\emph{人为地把它们靠近大棋盘中心的一个方格暂时留出来}。这三个中心方格恰好组成一块 L 形三连方；每块子棋盘则都有且仅有一个“缺口”，可以使用归纳假设。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.56]
+\draw[step=1,thin,black!50] (0,0) grid (8,8);
+\draw[very thick,elegantdeep] (4,0)--(4,8) (0,4)--(8,4);
+\fill[elegantblue!50] (3,3) rectangle (4,4);
+\fill[elegantblue!50] (4,3) rectangle (5,4);
+\fill[elegantblue!50] (4,4) rectangle (5,5);
+\fill[elegantgold] (1,6) rectangle (2,7);
+\node[font=\scriptsize,anchor=west] at (8.5,6.4) {原始缺口};
+\fill[elegantgold] (8.1,6.2) rectangle ++(.25,.25);
+\node[font=\scriptsize,anchor=west] at (8.5,4) {中心三连方};
+\fill[elegantblue!50] (8.1,3.8) rectangle ++(.25,.25);
+\end{tikzpicture}
+\caption{归纳步骤：将大棋盘分成四个子棋盘，并在中心放置一块 L 形三连方。}
+\end{figure}
+
+\begin{proof}
+对 $n$ 使用数学归纳法。
+
+\textbf{基础情形：} $n=1$ 时，棋盘为 $2\times2$。删去四个方格中的任意一个，余下三个格组成一个 L 形三连方，因此可由一块同形骨牌覆盖。
+
+\textbf{归纳假设：} 设对某个 $k\in\mathbb N$，$2^k\times2^k$ 棋盘删去任意一个方格后都能完美覆盖。
+
+\textbf{归纳步骤：} 取边长为 $2^{k+1}$ 的棋盘，任意删去一个方格。沿两条中线将它分成四块 $2^k\times2^k$ 子棋盘，其中一块包含原始缺口。
+
+对其他三块子棋盘，各选一个紧邻大棋盘中心的方格，把这三个格用\emph{一块} L 形三连方盖住。于是四块子棋盘分别有且仅有一个方格需要排除：一块是原始缺口，其余三块各是被中心三连方占用的格子。
+
+由归纳假设，每块子棋盘剩余部分均可由 L 形三连方完美覆盖。再加上中心那块 L 形三连方，便得到整个大棋盘删去任意一格后的完美覆盖。
+
+\textbf{结论：} 由数学归纳法，命题对所有正整数 $n$ 成立。
+\end{proof}
+
+\paragraph{起点不必总是 $n=1$。}
+到目前为止，归纳证明都从自然数 $1$ 开始。事实上，若命题要求对所有 $n\ge m$ 成立，我们便可以从 $n=m$ 开始。例如在讨论 $p$-级数时，若指数为整数 $n\ge2$，结论是
+\[
+\sum_{i=1}^{\infty}\frac1{i^n}\quad\text{收敛};
+\]
+如果采用归纳证明思路，基础情形就应取 $n=2$。另一方面，组合数学中的公式
+\[
+\sum_{i=0}^{n}\binom ni=2^n
+\]
+适用于所有非负整数 $n$，基础情形应取 $n=0$。\footnote{原稿在这一处把二项式系数求和下标印为 $i=1$，却保留右端 $2^n$。若从 $1$ 开始求和，正确的右端应是 $2^n-1$。中文版采用从 $0$ 开始的正确公式，并记录这一修订。}
+
+\begin{note}[改变起点的归纳法]\label{pr:induction-offset}
+设 $m$ 是整数，$S_m,S_{m+1},\ldots$ 为数学陈述。若 $S_m$ 为真，且对每个 $k\ge m$，$S_k$ 为真蕴涵 $S_{k+1}$ 为真，则 $S_n$ 对一切整数 $n\ge m$ 为真。
+\end{note}

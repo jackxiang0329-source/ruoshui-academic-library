@@ -73,3 +73,35 @@
 | indexed family of sets | 带指标的集合族 | $\bigcup_{i}A_i,\bigcap_{i}A_i$ |
 | symmetric difference | 对称差 | $A\triangle B=(A\cup B)\setminus(A\cap B)$ |
 | set equality | 集合相等 | 常用双向包含法 |
+
+
+## 第四章《数学归纳法》术语
+
+| 英文术语 | 统一中文译名 | 使用说明 |
+|---|---|---|
+| mathematical induction / induction | 数学归纳法 / 归纳法 | 严格的演绎证明方法 |
+| base case | 基础情形 | 起点可为 0、1 或其他整数 |
+| inductive hypothesis | 归纳假设 | 固定但任意的先前情形 |
+| induction step | 归纳步骤 | 推出后继情形 |
+| strong induction | 强归纳法 | 可假设此前全部情形成立 |
+| multiple base cases | 多个基础情形 | 适于多项递推 |
+| triangular number | 三角数 | 前 n 个正整数之和 |
+| factorial | 阶乘 | n!，并规定 0!=1 |
+| tromino / L-tromino | 三连方 / L 形三连方 | 三个单位方格组成 |
+| tiling / perfect covering | 铺砌 / 完美覆盖 | 延续前三章译法 |
+| fundamental theorem of arithmetic | 算术基本定理 | 本章先证分解存在性 |
+| prime factorization | 素因数分解 | 唯一性见习题 4.23 |
+| recursive sequence | 递归数列 | 由前几项定义 |
+| fake proof | 伪证明 | 包含逻辑漏洞的教学反例 |
+| harmonic series | 调和级数 | 与有限调和和区别 |
+| binary representation | 二进制表示 | 互异二的幂之和 |
+| binomial theorem | 二项式定理 | 及其归纳证明提要 |
+| binomial coefficient | 二项式系数 | 与选取方法数对应 |
+| Pascal's triangle | 帕斯卡三角形 | 二项式系数三角表 |
+| complete bipartite graph | 完全二部图 | K_{n,n} |
+| Mantel's theorem | 曼特尔定理 | 三角形存在性的边数阈值 |
+| vacuously true | 空真 | 无满足前提对象时 |
+| transfinite induction | 超限归纳法 | 扩展阅读 |
+| backwards induction | 反向归纳法 | 从大指标向下推进 |
+| double induction | 双重归纳法 | 分别对两个变量归纳 |
+| strengthened induction hypothesis | 加强归纳假设 | 用更强命题完成归纳步骤 |
