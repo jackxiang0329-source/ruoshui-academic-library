@@ -356,3 +356,15 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 详`quality-check-round26-stage1of3.md`。下轮为**第2/3次**，避免重复译录272—306页。
 
 - **模板新增实际成果：官方4.7原件已直接存档**为`elegantbook-upstream-original.cls`，与用户上传ZIP逐Git blob SHA相符（`ad8bb9ce...`）。正式`elegantbook.cls`不再是2106字符仿制类，已换成唯一一段Liberation Sans字体替换的官方4.7类；`main.tex`也切换`lang=cn`并保留原封面配色定义。**本地按正式完整导言的A4 XeLaTeX单页编译成功**，但**不是整本书**。详见`quality-check-round26-stage1of3.md`第6节；后续须保留官方原件可溯源。
+
+
+## 三次收尾严谨质检第2/3次（第27轮，2026-10-22）
+
+- [x] 原PDF物理265、277、278、280—285页原图核看；正式新增S10.2、S11.1/S11.2/S11.3/S11.5共5组纯TikZ，完成对应数学标注及第11章N>1定义域纠错。
+- [x] S5.3**两幅四等面积**从原扫描精确重建：面积总计6/21/2、子块各3/2与21/8，Shapely并集=梯形、两两零重叠，订正旧结构示意。
+- [x] S10.2准确圆内交点及倒数等式；S11整数方格、面积和五边形数、11.7勾股数组六组SymPy检查PASS；本地A4 ctexart累计四轮XeLaTeX成功生成2页并渲染。
+- [x] GitHub树208文件；16个主入口共134项一级包含均存在；index-part1..4的\qidx条目80+94+108+79=361。新建`build-official-full.sh`防降级整书构建脚本。
+- [ ] S9.3原书完整多翼全等图、S9.6所有拼板无缝铺砌还未严格复原；S11.2/S11.5的演示数据精确但视觉连通非原图逐线复刻。
+- [ ] **第3/3次未做**：官方ElegantBook本书`main.tex`真实三次XeLaTeX整书构建、全A4页PDF逐页验收、361条中文译本新页码、所有图号/公式交叉引用、完整全文数学中文草稿残留及原著照片/传播许可合规核验。不得把子图PDF或目录检查算作上述任务通过。
+
+详`quality-check-round27-stage2of3.md`。最后阶段第3/3次；按质量要求做完而不是轮次数字达标。
