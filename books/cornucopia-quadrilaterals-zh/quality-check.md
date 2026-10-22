@@ -226,3 +226,14 @@ GitHub Actions 全书 XeLaTeX 成功状态尚无本轮可核实记录。
 **关键状态：** 六批计划仅完成原书内容的中文**初译覆盖**，不等于完整插图逐线质检、所有证明出版级数学终审、原书照片许可核查、正式ElegantBook整本XeLaTeX编译、真实中文版索引页码或最终PDF发行版已完成。当前没有可确认的全书GitHub Actions成功构建，PR#5未合并main。
 
 **接下来精确工作断点不再是原书第307页（原PDF只有306页），而是全书S1—S11遗留插图的严格逐图质检与可编辑TikZ补绘、所有题解公式校验、完整编译及出版级中文排版质检。定时任务仍应保持启用，直到这些实际问题彻底解决。**
+
+
+## GitHub Actions 独立核对更新：不要将目录质检误认为完整PDF编译
+
+第六批工作分支提交后，GitHub 出现一项成功运行：
+https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
+该次工作流仅包含名为**catalog**的任务，步骤为仓库目录注册与双语目录校验；结论 success，**没有XeLaTeX编译步骤，也没有上传PDF artifact**。因此它不能证明本书ElegantBook编译成功。
+
+本项目真实的完整 PDF 构建工作流为 .github/workflows/build-pdf.yml（Build changed math books），根据已读取的工作流定义，仅在 **main 分支的books目录推送**或人工 workflow_dispatch 时启动；成功时方应提供 pdf-cornucopia-quadrilaterals-zh artifact 与对应Release。当前工作分支提交并不触发该完整PDF工作流。
+
+对本次检查时 PR#5 的状态：未合并 main；main 与工作分支有双向独立提交，不能在未合并前假称工作流发布。后续需要合并/妥善协调分支差异或由具备权限者人工触发指定本书的完整构建，并核查日志和输出PDF。严禁只看绿色的catalog状态就写“编译通过”。
