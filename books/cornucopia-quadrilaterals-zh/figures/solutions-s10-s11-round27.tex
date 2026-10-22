@@ -1,0 +1,98 @@
+% Round 27 (stage 2/3). Hand-built exact mathematical TikZ, no bitmap assets.
+% S10.2 uses a cyclic quadrilateral with diameter PQ, O an interior chord
+% intersection, X=AD∩PQ and Y=BC∩PQ. The circle is x²+y²=25.
+\newcommand{\quadSolutionSTenTwo}{%
+\begin{tikzpicture}[scale=.60,line join=round,line cap=round]
+\coordinate (P) at (-5,0); \coordinate (Q) at (5,0);
+\coordinate (O) at (-1,0);
+\coordinate (A) at (-3,4); \coordinate (B) at ({7/5},{-24/5});
+\coordinate (C) at (4,3); \coordinate (D) at ({-77/17},{-36/17});
+\coordinate (X) at (-4,0); \coordinate (Y) at (3,0);
+\fill[gray!40] (A)--(X)--(O)--cycle;
+\fill[gray!20] (C)--(Y)--(O)--cycle;
+\fill[gray!55] (D)--(X)--(O)--cycle;
+\fill[gray!30] (B)--(Y)--(O)--cycle;
+\draw[thick] (0,0) circle (5);
+\draw[thick] (P)--(Q) (A)--(B) (C)--(D);
+\draw (A)--(D) (C)--(B);
+\foreach \p in {A,B,C,D,O,X,Y}{\fill (\p) circle(1.4pt);}
+\node[left] at (P){$P$}; \node[right] at (Q){$Q$};
+\node[above left] at (A){$A$}; \node[below right] at (B){$B$};
+\node[above right] at (C){$C$}; \node[below left] at (D){$D$};
+\node[below,font=\small] at (O){$O$};
+\node[above,font=\small] at (X){$X$}; \node[above,font=\small] at (Y){$Y$};
+\node at (-2.65,1.2){$K_1$}; \node at (1.3,1.15){$K_2$};
+\node at (-3,-.75){$K_3$}; \node at (1.5,-1.2){$K_4$};
+\end{tikzpicture}}
+% S11.1 for n=3: (2n+1)^2=49, T10-T3=55-6=49.
+\newcommand{\quadSolutionSElevenOne}{%
+\begin{tikzpicture}[x=.30cm,y=.30cm]
+\begin{scope}
+\foreach \i in {0,...,6}{\foreach \j in {0,...,6}{
+ \fill[gray!42] (\i,\j) circle(.10cm);}}
+\draw[gray!60,thin] (-.3,-.3) rectangle (6.3,6.3);
+\node[below,font=\small] at (3,-.7){$7^2=49$};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\foreach \i in {1,...,10}{\foreach \j in {1,...,\i}{
+ \ifnum\i<4
+   \draw[gray] (\j,{10-\i}) circle (.10cm);
+ \else
+   \fill[gray!44] (\j,{10-\i}) circle (.10cm);
+ \fi}}
+\node[below,font=\small] at (5,-.7){$T_{10}-T_3=55-6=49$};
+\end{scope}
+\end{tikzpicture}}
+% S11.2 exact area numerics a=2,b=3,c=4: 29²-3²=16²+24².
+\newcommand{\quadSolutionSElevenTwo}{%
+\begin{tikzpicture}[x=.125cm,y=.125cm]
+\fill[gray!20] (0,0) rectangle (29,29);
+\fill[white] (13,13) rectangle (16,16);
+\draw[thick] (0,0) rectangle (29,29);
+\draw[thick] (13,13) rectangle (16,16);
+\node[font=\small] at (14.5,34){$29^2-3^2$};
+\node[font=\scriptsize] at (14.5,14.5){$3$};
+\begin{scope}[xshift=5cm]
+\fill[gray!50] (0,0) rectangle (16,16);
+\draw[thick] (0,0) rectangle (16,16);
+\node[font=\scriptsize] at (8,8){$16^2$};
+\fill[gray!22] (19,0) rectangle (43,24);
+\draw[thick] (19,0) rectangle (43,24);
+\node[font=\small] at (31,12){$24^2$};
+\node[font=\small] at (23,34){$16^2+24^2$};
+\end{scope}
+\end{tikzpicture}}
+% S11.3 n=3; central 1 point plus square rings with 8,16,24 points.
+\newcommand{\quadSolutionSElevenThree}{%
+\begin{tikzpicture}[x=.46cm,y=.46cm]
+\foreach \i in {-3,...,3}{\foreach \j in {-3,...,3}{
+ \pgfmathtruncatemacro{\rr}{max(abs(\i),abs(\j))}
+ \ifnum\rr=0
+  \fill[black] (\i,\j) circle(.12cm);
+ \else
+  \ifodd\rr \fill[gray!65] (\i,\j) circle(.12cm);
+  \else \fill[gray!30] (\i,\j) circle(.12cm);\fi
+ \fi}}
+\draw[thin,gray] (-1.45,-1.45) rectangle (1.45,1.45);
+\draw[thin,gray] (-2.45,-2.45) rectangle (2.45,2.45);
+\draw[thin,gray] (-3.45,-3.45) rectangle (3.45,3.45);
+\node[below,font=\small] at (0,-4.1){$1+8(1+2+3)=49=7^2$};
+\end{tikzpicture}}
+% S11.5: n=3; black points count 12/36 and 15/45 respectively.
+\newcommand{\quadSolutionSElevenFive}{%
+\begin{tikzpicture}[x=.33cm,y=.34cm]
+\begin{scope}
+\foreach \i in {1,...,8}{\foreach \j in {1,...,\i}{
+  \pgfmathtruncatemacro{\idx}{(\i-1)*\i/2+\j}
+  \ifnum\idx<13 \fill[black] (\j,{-\i}) circle(.10cm);
+  \else \draw[gray!65] (\j,{-\i}) circle(.10cm);\fi}}
+\node[below,font=\small] at (4.5,-9){$P_3=12=T_8/3$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\foreach \i in {1,...,9}{\foreach \j in {1,...,\i}{
+  \pgfmathtruncatemacro{\idx}{(\i-1)*\i/2+\j}
+  \ifnum\idx<16 \fill[black] (\j,{-\i}) circle(.10cm);
+  \else \draw[gray!65] (\j,{-\i}) circle(.10cm);\fi}}
+\node[below,font=\small] at (5,-10){$P_{-3}=15=T_9/3$};
+\end{scope}
+\end{tikzpicture}}
