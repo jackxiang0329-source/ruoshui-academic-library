@@ -142,3 +142,26 @@
 | sequence / convergence | 数列 / 收敛 | 统一极限符号 a_n→a |
 | limit | 极限 | 采用 ε–N 量词定义 |
 | epsilon–N proof | ε–N 证明 | 先任取 ε，再选取合适 N |
+
+
+## 第六章《逆否命题》新增和复核术语
+
+| 英文 | 统一中文译名 | 与前五章的一致性要求 |
+|---|---|---|
+| the contrapositive | 逆否命题 | P⇒Q 的逆否为 ¬Q⇒¬P |
+| proof by contraposition | 逆否证明法 | 区分“逆否命题”的陈述和证明技巧 |
+| converse | 逆命题 | Q⇒P，不能误认为逆否 |
+| inverse (of implication) | 否命题 | ¬P⇒¬Q，不一定与原命题逻辑等价 |
+| logically equivalent | 逻辑等价 | 逆否命题与原蕴涵同真同假 |
+| Wason selection task | 沃森选择任务 | 卡片 3、8、T、H |
+| without loss of generality (WLOG) | 不失一般性 | 只有真正对称的情形才能略去 |
+| symmetry | 对称性 | 为省略完全相同的第二情形提供依据 |
+| prime / divisibility | 素数 / 整除 | p∤a 为“不整除”，不是 p/a 的除法 |
+| proof sketch / proof idea | 证明提要 / 证明思路 | 统一前三章已有译法 |
+| quadratic formula | 一元二次方程求根公式 | 可作为探索思路，不必硬塞入证明 |
+| mathematical statement | 数学命题 | 可真可假，区别结果环境“命题” |
+| pigeonhole principle | 抽屉原理 | 与第 1 章一致 |
+| corollary | 推论 | 定理直接推得的新结果 |
+| named theorem | 有专门名称的定理 | 保留原著定理名称对照 |
+| proof by contradiction | 反证法 | 第 7 章主题，不与逆否证明法混淆 |
+| proof self-review | 证明自我审查 | 数学检查用语，非数学结构术语 |
