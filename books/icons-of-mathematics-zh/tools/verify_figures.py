@@ -37,6 +37,9 @@ EXPECTED += [f"S6.{n}" for n in range(1,9)]
 EXPECTED += [f"S7.{n}" for n in range(1,9)]
 EXPECTED += [f"S8.{n}" for n in range(1,7)]
 EXPECTED += [f"S9.{n}" for n in range(1,3)]
+EXPECTED += [f"S10.{n}" for n in range(1,6)]
+EXPECTED += [f"S11.{n}" for n in range(1,8)]
+EXPECTED += [f"S12.{n}" for n in range(1,6)]
 refs = []
 for path in CHAPTERS + SOLUTIONS:
     source = path.read_text(encoding="utf-8")
