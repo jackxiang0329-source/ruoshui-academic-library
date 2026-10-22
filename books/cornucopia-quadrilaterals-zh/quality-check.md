@@ -374,3 +374,13 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 - [x] Actual 159-page official ElegantBook A4 PDF from Actions run 39773009913 inspected mechanically; sampled 26 pages. This proves a real whole-book build for that SHA, not full publication acceptance.
 - [ ] 161 of 361 index entries still point to original printed pages; new Chinese PDF locations must be manually verified for all entries.
 - [ ] Full 159-page visual proof, all mathematical proofs/figures, and translation/photo publication permissions remain unverified. Keep hourly QA active.
+
+
+## 第32轮：图号/文献必要修复入库及Actions真实阻塞（2026-10-22）
+
+- [x] 已提交正式题解图号S5.2、S8.1、S8.2、S9.4、S11.4修复（5个正式TeX文件），以及Heo(2017)文献局部raggedright（第6份文件）；详`quality-check-round32.md`列出真实commit SHA。
+- [x] `tools/repage_index.py`保守放行成对行内数学的文字行，并保留展示公式/未闭合公式拒绝规则，已提交代码。
+- [x] 本地A4 ctexart独立两轮XeLaTeX、2页测试PDF验证五组图号、交叉引用与Heo段落，无Overfull/Underfull；**只是局部回归**。
+- [x] 实时核PR#5仍open未合并；本书Actions曾触发但最新被查实例runner_id=0且steps=[]，短时failure/无日志，属于执行启动前阻塞，**不能称整书编译通过**。
+- [ ] 更新后正式完整ElegantBook多轮XeLaTeX及PDF图号/文献行溢出复检；361条中文页码索引终校（最后已确认230匹配、131未匹配，改进脚本未真实复编）；剩余复杂原图、逐题数学和中文、授权与逐页出版验收。
+- [ ] 本轮未重新打开原著扫描、未新增汉字或插图，不计入逐页扫描进度。每小时质检任务仍为启用状态，不得提前停用。
