@@ -1,0 +1,30 @@
+name: Validate Icons of Mathematics source backmatter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/icons-of-mathematics-zh/backmatter/**'
+      - 'books/icons-of-mathematics-zh/solutions/**'
+      - 'books/icons-of-mathematics-zh/main.tex'
+      - 'books/icons-of-mathematics-zh/tools/verify_backmatter.py'
+      - '.github/workflows/check-icons-backmatter.yml'
+  pull_request:
+    paths:
+      - 'books/icons-of-mathematics-zh/backmatter/**'
+      - 'books/icons-of-mathematics-zh/solutions/**'
+      - 'books/icons-of-mathematics-zh/main.tex'
+      - 'books/icons-of-mathematics-zh/tools/verify_backmatter.py'
+      - '.github/workflows/check-icons-backmatter.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-backmatter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check 160 references, 354 bilingual index records, 158 solution IDs
+        run: python3 books/icons-of-mathematics-zh/tools/verify_backmatter.py
