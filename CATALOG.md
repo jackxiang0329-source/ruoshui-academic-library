@@ -12,7 +12,7 @@
 | [《通俗易懂的高等数学》](books/mooculus-calculus-zh/) | *MOOCULUS: Calculus* | Jim Fowler、Bart Snapp | 微积分 | 第0—15章和参考答案已入主分支；六轮144页基线成品质检已记录完成，仍持续校订。 |
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
-| [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 计划10轮；前言及第1—18章（印刷1—242页）、共146道挑战题已完成阶段性中文初译；第19—20章及书末解答未译。 |
+| [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 计划10轮；第1—20章正文及158道章末挑战题已完成第一轮中文初译（原书印刷1—260页）；书末挑战题解答、参考文献与索引尚未翻译。 |
 
 ## 二、逐书介绍与资源
 
@@ -89,13 +89,13 @@
 
 **内容简介：** 通过二十个具有代表性的平面几何图标探索几何定理、整数、均值不等式、三角恒等式、微积分与趣味数学，含挑战题、解答、参考文献和索引。
 
-**翻译进度：** 计划10轮；前言及第1—18章（印刷1—242页）、共146道挑战题已完成阶段性中文初译；第19—20章及书末解答未译。
+**翻译进度：** 计划10轮；第1—20章正文及158道章末挑战题已完成第一轮中文初译（原书印刷1—260页）；书末挑战题解答、参考文献与索引尚未翻译。
 
-**质检说明：** 前18章共362组原版插图已有图号引用、裁切坐标及完整ZIP；GitHub仍缺PNG，官方ElegantBook 4.7迁移、XeLaTeX完整构建、数学及图形终校尚未完成。
+**质检说明：** 20章387组原书插图已建立图号、源PDF裁切坐标和完整ZIP；GitHub尚缺PNG二进制，官方ElegantBook 4.7迁移、三轮XeLaTeX及全书数学图形终校尚未完成。
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 第9/10轮阶段译稿已入main；362图ZIP在聊天交付，远端严格缺图预检仍会阻止发布不完整PDF。
+**说明：** 第10/10轮章节初译入main；全387图ZIP通过文件唯一性、PNG文件头和CRC检查。全书尚未完成后记资料、书末解答或终版PDF构建。
 
 ## 三、后续新增图书的维护方法
 
