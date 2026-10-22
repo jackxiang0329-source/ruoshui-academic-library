@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Fail a release build when referenced original diagrams are absent or invalid."""
+from pathlib import Path
+import re
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+CHAPTERS = sorted((ROOT / "chapters").glob("ch0*.tex"))
+EXPECTED = [f"1.{n}" for n in range(1,25)]
+EXPECTED += [f"2.{n}" for n in range(1,8)]
+EXPECTED += [f"3.{n}" for n in range(1,10)]
+EXPECTED += [f"4.{n}" for n in range(1,24)]
+EXPECTED += [f"5.{n}" for n in range(1,29)]
+refs = []
+for path in CHAPTERS:
+    refs.extend(re.findall(r"\\figfromsource\{([1-9]\d*\.\d+)\}", path.read_text(encoding="utf-8")))
+if len(refs) != len(set(refs)):
+    raise SystemExit("Duplicate figure references detected")
+if sorted(refs) != sorted(EXPECTED):
+    missing = sorted(set(EXPECTED) - set(refs))
+    extra = sorted(set(refs) - set(EXPECTED))
+    raise SystemExit(f"Unexpected figure references: missing={missing}, extra={extra}")
+missing = []
+bad = []
+for ref in EXPECTED:
+    path = ROOT / "figures" / f"fig-{ref}.png"
+    if not path.is_file():
+        missing.append(ref)
+        continue
+    with path.open("rb") as f:
+        header = f.read(24)
+    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+        bad.append(ref)
+        continue
+    width, height = struct.unpack(">II", header[16:24])
+    if width < 150 or height < 40:
+        bad.append(ref)
+if missing or bad:
+    print(f"Referenced figures: {len(EXPECTED)}, missing={len(missing)}, invalid={len(bad)}", file=sys.stderr)
+    print(f"Missing IDs: {missing}", file=sys.stderr)
+    print(f"Invalid IDs: {bad}", file=sys.stderr)
+    print("Please populate the private project's figures/ folder from the original-PDF extracts.", file=sys.stderr)
+    raise SystemExit(1)
+print(f"Figure preflight OK: {len(EXPECTED)} sourced PNG figures")
