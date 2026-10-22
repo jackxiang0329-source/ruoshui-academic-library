@@ -22,7 +22,14 @@ def walk(f):
         q=ROOT/name
         if q.is_file():walk(q)
 walk(ROOT/"main.tex")
-files=sorted(f for f in CH.glob("ch*.tex") if f.resolve() in reachable)
+# Prefer explanations in the main chapters; if no substantive body hit
+# exists, use the answer section, then the printed terminology glossary.
+# All anchors are attached to typeset, reachable content and obtain page
+# numbers from the final LaTeX run -- never a guessed page offset.
+body=sorted(f for f in CH.glob("ch*.tex") if f.resolve() in reachable)
+answers=sorted(f for f in CH.glob("solutions-ch*.tex") if f.resolve() in reachable)
+glossary=CH/"appendix-glossary.tex"
+files=body+answers+([glossary] if glossary.resolve() in reachable else [])
 index_parts=[CH/f"index-part{i}.tex" for i in range(1,5)]
 pieces=[p.read_text(encoding="utf8") for p in index_parts]
 entries=[(i,m.group(1),m.group(2),m.group(3)) for i,s in enumerate(pieces) for m in pat.finditer(s)]
