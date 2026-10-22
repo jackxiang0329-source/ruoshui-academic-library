@@ -20,5 +20,6 @@ if [[ "$count" -ne 250 ]]; then
   exit 1
 fi
 python3 validate_sources.py
+python3 validate_part1_figures.py
 python3 validate_hexominoes.py
-echo "Restored and verified 250 original vector illustrations; source and hexomino checks passed."
+echo "Restored 250 vector illustrations; source, catalog and hexomino checks passed."
