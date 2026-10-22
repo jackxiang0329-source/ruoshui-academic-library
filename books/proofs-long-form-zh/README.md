@@ -15,3 +15,8 @@
 ### 逐章出版前校勘进度
 
 前两章增量校勘参见 [第一、二章报告](qa/editorial_ch01_ch02_report.md)，第三、四章参见 [第三、四章报告](qa/editorial_ch03_ch04_report.md)。本轮增加独立数学回归 `python3 qa/verify_ch03_ch04_editorial.py`，并修复归纳法章原书三角形骨牌及凹多边形剖分的图义缺漏。数学有限验证、完整 PDF 编译与原文逐句人工终审是不同的验收层次。
+
+
+### 逐章严格数学与原著对照（第三批）
+
+第五、六章（PDF 159—215页）的来源数学错误与中文误译，现已专门登记在 [第五、六章校勘报告](qa/editorial_ch05_ch06_report.md)，可复验数学及真值表检查入口为 `python3 qa/verify_ch05_ch06_editorial.py`。此次只在 GitHub 维护 LaTeX、源码质检及 CI，不在用户本地生成 PDF/ZIP。
