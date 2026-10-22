@@ -114,6 +114,7 @@ def chapter5_quantifier_and_murder_puzzle_audit():
 def chapter5_additional_truth_tables():
     """Exercises 5.18 (nine columns) and 5.26 (six tautology tests)."""
     flags=[True]*6
+    table=[]
     for p,q,r in product((False,True),repeat=3):
         # Source exercise 5.18, in order (a)--(i)
         exprs=[
@@ -128,6 +129,7 @@ def chapter5_additional_truth_tables():
             p or implies(q,r),
         ]
         assert len(exprs)==9
+        table.append(tuple(exprs))
         assert exprs[7]==(p and not q)
         assert exprs[6]==(p and (q or r))
         # Source exercise 5.26; tautology flags must be exactly:
@@ -142,8 +144,23 @@ def chapter5_additional_truth_tables():
         ]
         for i,v in enumerate(formulas):
             if not v:flags[i]=False
+    # Independent reference columns for (P,Q,R) ordered FFF,FFT,FTF,FTT,
+    # TFF,TFT,TTF,TTT.  Catch an accidental sign or operator substitution.
+    expected_columns=[
+        (False,False,True,True,False,False,False,False),
+        (True,True,False,False,True,True,True,True),
+        (True,True,True,True,False,False,False,False),
+        (False,False,False,False,False,False,True,True),
+        (True,True,True,True,True,True,True,True),
+        (True,False,True,False,True,False,True,True),
+        (False,False,False,False,False,True,True,True),
+        (False,False,False,False,True,True,False,False),
+        (True,True,False,True,True,True,True,True),
+    ]
+    assert all(tuple(row[i] for row in table)==expected_columns[i]
+               for i in range(9))
     assert flags==[True,False,True,True,False,True],flags
-    print("Ch5: all 9 exercise 5.18 expressions and 6 exercise 5.26 tautology decisions PASS")
+    print("Ch5: all 9 exercise 5.18 truth tables and 6 exercise 5.26 tautology decisions PASS")
 
 def limits_and_original_source_math():
     seq=[Fraction(1)+Fraction(1,10**k) for k in range(1,15)]
