@@ -1,0 +1,27 @@
+name: Check book catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/catalog.json'
+      - 'CATALOG.md'
+      - 'scripts/update_book_catalog.py'
+      - '.github/workflows/book-catalog.yml'
+  pull_request:
+    paths:
+      - 'books/catalog.json'
+      - 'CATALOG.md'
+      - 'scripts/update_book_catalog.py'
+      - '.github/workflows/book-catalog.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify bilingual catalog and book directory coverage
+        run: python3 scripts/update_book_catalog.py --check
