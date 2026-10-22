@@ -6,7 +6,7 @@ import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTERS = sorted((ROOT / "chapters").glob("ch0*.tex"))
+CHAPTERS = sorted((ROOT / "chapters").glob("ch*.tex"))
 EXPECTED = [f"1.{n}" for n in range(1,25)]
 EXPECTED += [f"2.{n}" for n in range(1,8)]
 EXPECTED += [f"3.{n}" for n in range(1,10)]
@@ -18,6 +18,7 @@ EXPECTED += [f"8.{n}" for n in range(1,17)]
 EXPECTED += [f"9.{n}" for n in range(1,23)]
 EXPECTED += [f"10.{n}" for n in range(1,23)]
 EXPECTED += [f"11.{n}" for n in range(1,35)]
+EXPECTED += [f"12.{n}" for n in range(1,20)]
 refs = []
 for path in CHAPTERS:
     refs.extend(re.findall(r"\\figfromsource\{([1-9]\d*\.\d+)\}", path.read_text(encoding="utf-8")))
