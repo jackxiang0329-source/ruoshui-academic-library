@@ -20,3 +20,8 @@
 ### 逐章严格数学与原著对照（第三批）
 
 第五、六章（PDF 159—215页）的来源数学错误与中文误译，现已专门登记在 [第五、六章校勘报告](qa/editorial_ch05_ch06_report.md)，可复验数学及真值表检查入口为 `python3 qa/verify_ch05_ch06_editorial.py`。此次只在 GitHub 维护 LaTeX、源码质检及 CI，不在用户本地生成 PDF/ZIP。
+
+
+### 原著逐章数学与插图校勘：第四批
+
+第七、八章（用户英文原稿 PDF 217—294页）的严格数学及部分插图核验详见 [第七、八章校勘报告](qa/editorial_ch07_ch08_report.md)。本轮新增 `python3 qa/verify_ch07_ch08_editorial.py`，并恢复习题8.1原书四幅箭头图的两行两列排布。剩余的完整 Chomp 六步对局原图与全部脚注仍需后续核对。本轮遵照用户要求，不在本地生成PDF或ZIP。
