@@ -178,3 +178,29 @@
 | Putnam Mathematical Competition | 普特南数学竞赛 | 14.3 |
 | recreational mathematics | 趣味数学 | 14.4 |
 | Daisy game | 雏菊游戏 | 14.4 |
+
+
+## 第15—16章术语（2026-10-22）
+
+| 英文原文 | 中文统一译名 | 章节 |
+|---|---|---|
+| polygonal line / linkage | 折线 / 连杆机构 | 15.0—15.1 |
+| Peaucellier–Lipkin linkage | 波塞利耶—利普金连杆机构 | 15.1 |
+| figurate number / polygonal number | 形数 / 多边形数 | 15.2 |
+| pentagonal / hexagonal / octagonal numbers | 五边形数 / 六边形数 / 八边形数 | 15.2 |
+| trapezoidal rule / arc length | 梯形法则 / 弧长 | 15.3 |
+| convex polygon / triangulation | 凸多边形 / 三角剖分 | 15.4 |
+| Catalan number | 卡特兰数 | 15.4 |
+| cycloid / cyclogon / polygonal cycloid | 摆线 / 多边形滚迹 / 多边形摆线 | 15.5 |
+| cardioid / cusp | 心形线 / 尖点 | 15.6 |
+| regular star polygon / polygram | 正星形多边形 | 16.1 |
+| stellation / stellated polygon | 星化 / 星化多边形 | 16.1 |
+| unicursal | 一笔画的 | 16.1、16.3 |
+| pentagram / hexagram / octagram | 五芒星 / 六芒星 / 八芒星 | 16.1—16.4 |
+| Star of David | 大卫之星 | 16.3 |
+| star of Lakshmi | 吉祥天女之星 | 16.4 |
+| Córdoba proportion / silver ratio | 科尔多瓦比例 / 白银比例 | 16.4 |
+| Varignon / Wittenbauer parallelogram | 瓦里尼翁 / 维滕鲍尔平行四边形 | 16.4 |
+| compass rose | 罗盘玫瑰图 | 16.4 |
+| magic star / magic constant | 幻星 / 幻和 | 16.5 |
+| orchard planting problem | 果园植树问题 | 16.5 |
