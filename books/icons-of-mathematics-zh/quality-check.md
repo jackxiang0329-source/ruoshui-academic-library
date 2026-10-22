@@ -33,3 +33,8 @@
 ## 下轮起点
 
 第6章《塞瓦线》（Cevians），原书印刷第61页、PDF物理第80页；后续继续处理挑战题6.1起，并逐项核对图6.1开始的插图。
+
+## 最新GitHub Actions实际状态
+
+- 2026-10-22 检查了 [构建运行记录](https://github.com/jackxiang0329-source/math_tran/actions/runs/39744937096)：`build (icons-of-mathematics-zh)` 的 `Verify all sourced diagrams` 步骤因图像缺失而失败，XeLaTeX与发布步骤被跳过。因此，**此次没有成功生成本书图文完整的新PDF**。
+- [书目检查工作流](https://github.com/jackxiang0329-source/math_tran/actions/runs/39745189035) 在本次更新后完成且成功；书目通过不代表数学审校或本书PDF构建成功。
