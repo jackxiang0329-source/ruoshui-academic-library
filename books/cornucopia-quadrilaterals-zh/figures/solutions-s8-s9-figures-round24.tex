@@ -1,0 +1,61 @@
+% 第24轮：S8.3(b)精确五块立体剖分；S9.2精确5x4坐标网格。
+% 所有坐标为可编辑TikZ；原书扫描图片及受保护照片不入库。
+\newcommand{\quadSolutionSEightThreeB}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.46cm,.32cm)},z={(0cm,1cm)},line join=round,line cap=round]
+  \pgfmathsetmacro{\qphi}{(1+sqrt(5))/2}
+  \pgfmathsetmacro{\qt}{1/\qphi}
+  % 宏参数：左下后角x,y,z；沿三个坐标轴的真实边长a,b,c。
+  \newcommand{\quadBlock}[6]{%
+    \pgfmathsetmacro{\xx}{##1}\pgfmathsetmacro{\yy}{##2}\pgfmathsetmacro{\zz}{##3}%
+    \pgfmathsetmacro{\aa}{##4}\pgfmathsetmacro{\bb}{##5}\pgfmathsetmacro{\cc}{##6}%
+    \filldraw[fill=gray!13,draw=black!75,thin]
+      (\xx,\yy,\zz)--({\xx+\aa},\yy,\zz)
+      --({\xx+\aa},\yy,{\zz+\cc})--(\xx,\yy,{\zz+\cc})--cycle;
+    \filldraw[fill=gray!32,draw=black!75,thin]
+      ({\xx+\aa},\yy,\zz)--({\xx+\aa},{\yy+\bb},\zz)
+      --({\xx+\aa},{\yy+\bb},{\zz+\cc})--({\xx+\aa},\yy,{\zz+\cc})--cycle;
+    \filldraw[fill=gray!5,draw=black!75,thin]
+      (\xx,\yy,{\zz+\cc})--({\xx+\aa},\yy,{\zz+\cc})
+      --({\xx+\aa},{\yy+\bb},{\zz+\cc})--(\xx,{\yy+\bb},{\zz+\cc})--cycle;
+  }
+  \begin{scope}[shift={(1.8cm,3.0cm)},scale=1.10]
+    \quadBlock{0}{0}{0}{\qphi}{\qphi}{\qphi}
+    % 仅画实际块边界：前面z=1；下部x=1；右面z=1及上部y=1；顶面y=1及后部x=1。
+    \draw[thick] (0,0,1)--(\qphi,0,1) (1,0,0)--(1,0,1);
+    \draw[thick] (\qphi,0,1)--(\qphi,\qphi,1)
+      (\qphi,1,1)--(\qphi,1,\qphi);
+    \draw[thick] (0,1,\qphi)--(\qphi,1,\qphi)
+      (1,1,\qphi)--(1,\qphi,\qphi);
+    \node[below,font=\small] at (.8,0,-.35){拼合：边长 $\varphi$};
+  \end{scope}
+  \begin{scope}[shift={(0cm,-.25cm)},scale=.93]
+    \quadBlock{0}{0}{0}{1}{1}{1}
+    \node[below,font=\scriptsize,align=center] at (.6,0,-.30){$1\times1\times1$};
+    \quadBlock{2.2}{0}{0}{\qt}{\qphi}{1}
+    \node[below,font=\scriptsize] at (2.6,0,-.30){$\varphi^{-1}\times\varphi\times1$};
+    \quadBlock{4.7}{0}{0}{1}{\qt}{\qphi}
+    \node[below,font=\scriptsize] at (5.2,0,-.30){$1\times\varphi^{-1}\times\varphi$};
+    \quadBlock{7.3}{0}{0}{\qphi}{1}{\qt}
+    \node[below,font=\scriptsize] at (8.2,0,-.30){$\varphi\times1\times\varphi^{-1}$};
+    \quadBlock{10.5}{0}{0}{\qt}{\qt}{\qt}
+    \node[below,font=\scriptsize] at (10.9,0,-.30){$\varphi^{-3}$};
+  \end{scope}
+\end{tikzpicture}}
+
+\newcommand{\quadSolutionSNineTwo}{%
+\begin{tikzpicture}[scale=.67,line join=round]
+  % 精确顶点：(0,3),(5,4),(3,0)；三边平方26、20、18，面积9。
+  \fill[gray!30] (0,0) rectangle (5,4);
+  \fill[white] (0,3)--(5,4)--(3,0)--cycle;
+  \draw[step=1,thin,gray!55] (0,0) grid (5,4);
+  \draw[thick] (0,0) rectangle (5,4);
+  \draw[very thick] (0,3)--(5,4)--(3,0)--cycle;
+  \fill (0,3) circle(2pt) (5,4) circle(2pt) (3,0) circle(2pt);
+  \node[left,font=\scriptsize] at (0,3){$A$};
+  \node[above,font=\scriptsize] at (5,4){$B$};
+  \node[below,font=\scriptsize] at (3,0){$C$};
+  \node[above left,font=\scriptsize] at (2.2,3.7){$\sqrt{26}$};
+  \node[right,font=\scriptsize] at (4.2,1.9){$\sqrt{20}$};
+  \node[below left,font=\scriptsize] at (1.5,1.6){$\sqrt{18}$};
+  \node[below,font=\small] at (2.5,-.55){$5\times4$};
+\end{tikzpicture}}
