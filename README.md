@@ -1,5 +1,9 @@
 # 三千弱水 · 数学翻译与排版仓库
 
+📚 **[数学译著中英双语目录（按中文书名、作者、学科查找）](CATALOG.md)**｜[图书元数据](books/catalog.json)
+
+书目索引含现有译著的中英文书名、原著作者、内容简介、翻译与质检进度、源码和 PDF/PR 链接。新书录入 `books/catalog.json` 后运行 `python3 scripts/update_book_catalog.py` 更新目录；独立 CI 检查索引与图书文件夹的一致性。
+
 这是一个用于长期维护数学书籍中文翻译、ElegantBook / LaTeX 排版、插图校对和数学质检的**私有仓库**。
 
 ## 目录
