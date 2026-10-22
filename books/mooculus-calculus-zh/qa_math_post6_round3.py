@@ -73,7 +73,7 @@ for _ in range(4):
     values.append(a)
 assert abs(float(f.subs(x,values[3]))-0.07666485163254) < 1e-10
 assert abs(float(f.subs(x,Q(522,100)))-0.143048) < 1e-10
-assert "约为 $0.0767$" in source and r"$f(5.22)\approx0.1430$" in source
+assert "约为 $2.9674$、$0.0767$" in source and r"$f(5.22)\approx0.1430$" in source
 assert abs(float(values[4])-5.2159056) < 1e-5
 checks += 4
 
