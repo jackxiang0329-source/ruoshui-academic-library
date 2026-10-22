@@ -299,3 +299,12 @@ PR：https://github.com/jackxiang0329-source/math_tran/pull/5
 - Inspected original physical pages 277 (S9.3) and 280 (S9.6). S9.6 now has an exact 80-face editable TikZ construction: 48 right-isosceles triangles and 32 unit-side rhombi; independent exact math and planar coverage tests passed. Solution chapter 9 gained 250 Han characters, TikZ 1786 source characters; no retranslating original pages 272-306.
 - Downloaded and checked official full-book ElegantBook Actions artifact 12423865897 from run 39773009913: 159-page A4 PDF. Automated bounding-box audit covered all 159 pages; 26 sampled pages rendered. Index has only 200/361 Chinese-source references; 161 entries still use original printed pages. This is NOT publication-level completion.
 - Appendix figure numbering corrected to A.1-A.3, index heading corrected. See quality-check-round29.md. Continue hourly work until all checks pass.
+
+
+## 第32轮：六项正式补丁与GitHub Actions阻塞（2026-10-22）
+
+- 实际将上一轮尚未入库的**五处书后S图号和Heo(2017)文献8.90495pt溢出**六项修复提交到指定工作分支；修复的正式TeX文件共6份，提交链及SHA详见`quality-check-round32.md`。
+- `tools/repage_index.py`已作保守优化，允许含**成对闭合行内数学**的普通中文行建定位锚，保留展示公式/对齐行拒绝规则；尚无新整书PDF证实新版匹配数，最后已验证索引仍是**230/361，131项待核**。
+- 本地A4 ctexart对五个caption/label与Heo文献进行了**两轮XeLaTeX**，2页PDF与交叉引用测试通过；这不是正式整书ElegantBook构建。
+- 推送触发的本书GitHub Actions（如39786802444）失败且`runner_id=0`、`steps=[]`，没有进入XeLaTeX实际步骤；同仓库catalog亦类似，根因待核。不能声称本轮已获得更新后的正式PDF。PR#5依旧open、main未合并。
+- **本轮新增译文汉字0、插图0、原著重新核对页0**；持续每小时自动质检任务仍为enabled。后续需修复整书runner并真实复编，再审全361页码、全部插图、数学、中文与授权。
