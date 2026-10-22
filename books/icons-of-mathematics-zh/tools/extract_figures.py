@@ -393,7 +393,7 @@ def main():
     for num,(page,left,top,right,bottom) in CLIPS.items():
         area=fitz.Rect(left,top,right,bottom)
         pix=original[page-1].get_pixmap(clip=area,matrix=fitz.Matrix(opts.dpi/72,opts.dpi/72),
-                                        colorspace=fitz.csGRAY,alpha=False)
+                                        colorspace=fitz.csRGB,alpha=False)
         dst=out/f"fig-{num}.png"
         pix.save(str(dst))
         print(f"{dst.relative_to(ROOT)}: {pix.width}x{pix.height}")
