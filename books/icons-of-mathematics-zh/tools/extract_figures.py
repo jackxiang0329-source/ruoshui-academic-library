@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从用户持有的原著 PDF 提取第 1--20 章的 387 组插图及已译解答的 17 组附图，不保存或上传整本原著。
+"""从用户持有的原著 PDF 提取第 1--20 章的 387 组插图及已译解答的 30 组附图，不保存或上传整本原著。
 
 用法：
     python3 tools/extract_figures.py "/path/to/Icons of Mathematics.pdf"
-需 pip install pymupdf；输出路径 figures/fig-1.1.png ... figures/fig-20.13.png，以及 figures/fig-S1.1.png ... figures/fig-S4.6.png。
+需 pip install pymupdf；输出路径 figures/fig-1.1.png ... figures/fig-20.13.png，以及 figures/fig-S1.1.png ... figures/fig-S6.8.png。
 矩形坐标系：PDF 页左上角为原点，单位 point。
 """
 from pathlib import Path
@@ -419,6 +419,20 @@ CLIPS = {
     "S4.4": (288, 69, 299, 365, 387),
     "S4.5": (289, 85, 98, 346, 174),
     "S4.6": (289, 85, 366, 349, 487),
+    # 书末解答第5—6章的原书附图，PDF物理290—295页
+    "S5.1": (290, 78, 135, 359, 252),
+    "S5.2": (290, 85, 301, 355, 434),
+    "S5.3": (290, 85, 490, 354, 584),
+    "S5.4": (291, 90, 155, 352, 248),
+    "S5.5": (291, 65, 286, 370, 391),
+    "S6.1": (292, 68, 72, 368, 179),
+    "S6.2": (292, 65, 257, 368, 398),
+    "S6.3": (292, 68, 455, 366, 550),
+    "S6.4": (293, 75, 133, 359, 244),
+    "S6.5": (293, 93, 470, 350, 560),
+    "S6.6": (294, 87, 160, 352, 259),
+    "S6.7": (294, 81, 318, 351, 401),
+    "S6.8": (295, 84, 180, 355, 280),
 }
 
 def main():
@@ -440,7 +454,7 @@ def main():
         dst=out/f"fig-{num}.png"
         pix.save(str(dst))
         print(f"{dst.relative_to(ROOT)}: {pix.width}x{pix.height}")
-    print("已从本地原著导出404组插图（含17组解答附图）；须人工与底本逐图核对。")
+    print("已从本地原著导出417组插图（含30组解答附图）；须人工与底本逐图核对。")
 
 if __name__ == "__main__":
     main()
