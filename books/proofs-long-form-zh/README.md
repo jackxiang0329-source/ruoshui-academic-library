@@ -10,7 +10,7 @@
 
 ### 翻译原著对照与数学审读
 
-本书虽已按官方 ElegantBook 4.7 编译并通过全书静态检查，原著逐句逐图终审仍分批推进。第一、二章的增量校勘见 [校勘报告](qa/editorial_ch01_ch02_report.md)，相应数学检查运行 `python3 qa/verify_ch01_ch02_editorial.py`。
+本书此前的 main 基线已有官方 ElegantBook 4.7 云端编译与静态核验记录；本次六轮新增修订汇集在尚未合并的 PR #28，不能沿用历史成功状态视作最新源码已验收。第一、二章的增量校勘见 [校勘报告](qa/editorial_ch01_ch02_report.md)，相应数学检查运行 `python3 qa/verify_ch01_ch02_editorial.py`。
 
 ### 逐章出版前校勘进度
 
@@ -30,3 +30,7 @@
 ### 《证明》六轮出版前终审：第 5/6 轮
 
 第九章与群论导论核对原著PDF第295—330页，继承PR #22的六幅关系图及群图纠错；新增标准右向左群复合顺序的具体错误勘误、模6加法零元的正确解释、完整S3置换运算回归。报告见 [第九章和群论终审核验](qa/editorial_ch09_report.md)，QA入口为 qa/verify_ch09_editorial.py。源码仅维护在私有GitHub上；整书XeLaTeX与独立源码ZIP需实际CI成功记录。
+
+### 六轮终审第 6/6 轮全书总报告
+
+第六轮全书质检源码、整合PR#28与真实Actions无步骤失败说明详见 [六轮全书总报告](qa/final_review_round06.md)。重要：源码和QA脚本已提交，整书XeLaTeX/A4/ZIP独立复编的当前CI成功日志尚未取得，且本地不生成PDF、ZIP。
