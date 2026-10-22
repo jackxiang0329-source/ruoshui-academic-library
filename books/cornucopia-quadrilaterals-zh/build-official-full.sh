@@ -19,10 +19,12 @@ if command -v git >/dev/null; then
     echo "ERROR: official upstream class hash mismatch: $actual" >&2; exit 2
   fi
 fi
-for program in xelatex pdfinfo pdftotext; do
+for program in xelatex pdfinfo pdftotext python3; do
   command -v "$program" >/dev/null || { echo "Missing tool: $program" >&2; exit 2; }
 done
 mkdir -p build
+# From a clean checkout, build the same honest first-occurrence translated index as CI.
+python3 tools/repage_index.py
 for pass in 1 2 3; do
   echo "XeLaTeX entire book pass $pass / 3..."
   if ! xelatex -interaction=nonstopmode -file-line-error -halt-on-error -output-directory=build main.tex >"build/xelatex-pass-$pass.stdout" 2>&1; then
