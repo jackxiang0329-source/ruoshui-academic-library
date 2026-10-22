@@ -113,7 +113,7 @@ def chapter5_quantifier_and_murder_puzzle_audit():
 
 def chapter5_additional_truth_tables():
     """Exercises 5.18 (nine columns) and 5.26 (six tautology tests)."""
-    flags=[True,False,True,True,False,True]
+    flags=[True]*6
     for p,q,r in product((False,True),repeat=3):
         # Source exercise 5.18, in order (a)--(i)
         exprs=[
