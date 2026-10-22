@@ -43,3 +43,13 @@
 - **减少无效构建**：普通书籍的 `progress.md`、质检 Markdown 报告更新不触发重编；修改 TeX / 图形 / 构建脚本才重编。Actions 手动触发时可指定 `book`（留空或 `all` 为全部普通书）。
 - **分书管控**：`mooculus-calculus-zh` 使用独立严格质检工作流，不被普通增量编译绕过。
 - 即使删掉此聊天，仓库中的规则与进度依然保留；新对话应先读取以上文件，不能假定自动继承旧聊天记忆。
+
+
+## 官方 ElegantBook 4.7 中文新书模板
+
+- [中文数学教材模板（官方 4.7）](templates/elegantbook/README.md)：中文正文、官方章节与定理环境、A4 / XeLaTeX。
+- [TikZ 原创数学封面](templates/elegantbook/cover-design.tex)：星轨、晶格、波纹、星图四类；书籍专属随机种子保证每本书有所不同且可复编。
+- [一键初始化新书](scripts/create_book_from_elegant.py)：`python3 scripts/create_book_from_elegant.py my-book '数学新书'`。
+- [Actions 四套封面构建检查](.github/workflows/elegantbook-template.yml)，构建通过后在 Actions 下载 PDF。
+
+> 部分已有书籍仍使用旧的自制同名兼容类，需逐书迁移测试。本次不直接覆盖这些书籍的排版类，以免破坏既有内容。
