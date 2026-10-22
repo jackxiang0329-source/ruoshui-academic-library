@@ -33,7 +33,14 @@ report=[]
 def suitable(line):
     s=line.strip()
     if not s or s.startswith("%"): return False
-    if s.startswith("\\") and not re.match(r"\\(?:chapter|section|subsection|subsubsection)\*?\{",s):return False
+    # The term can also occur in a normal caption, emphasized heading, or
+    # list label. These are real visible typeset text, not draft comments.
+    # Do not attach labels inside mathematics, row terminators, or unbalanced
+    # LaTeX macro arguments.
+    if s.startswith("\\") and not re.match(
+        r"\\(?:chapter|section|subsection|subsubsection|"
+        r"caption|textbf|emph|noindent|item|paragraph)\b", s
+    ):return False
     if any(x in s for x in ("&","$",r"\\",r"\[",r"\]")):return False
     return s.count("{")==s.count("}")
 for n,(group,chinese,english,oldpages) in enumerate(entries,1):
@@ -73,6 +80,11 @@ new=(r"\noindent\textit{本索引按英文原词字母顺序排列，附有中�
      r"标注“原书页”的条目则采用原著印刷页码。}\par\medskip")
 s,n=header.subn(lambda m:new,s,count=1)
 if n!=1: sys.exit(f"index.tex: expected one intro paragraph, found {n}")
+# This generated PDF mixes anchored translation pages and separately
+# labeled source-reference pages; a title claiming all are source pages
+# would therefore be misleading.
+s=s.replace(r"\chapter*{主题索引（原著页码）}",r"\chapter*{主题索引}",1)
+s=s.replace(r"\addcontentsline{toc}{chapter}{主题索引（原著页码）}",r"\addcontentsline{toc}{chapter}{主题索引}",1)
 index.write_text(s,encoding="utf8")
 ROOT.joinpath("qa-translated-index.json").write_text(json.dumps(dict(total=361,matched=sum("ref" in e for e in report),unmatched=sum("ref" not in e for e in report),terms=report),ensure_ascii=False,indent=2),encoding="utf8")
 print(f"Repaginated index references: {sum('ref' in e for e in report)}/361 exact Chinese literal matches. The remainder are explicitly source-page-marked.")
