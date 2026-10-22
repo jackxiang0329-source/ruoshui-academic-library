@@ -1,32 +1,22 @@
 # 《数学图标：二十个关键图像的探索》中文译稿
 
-原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（Mathematical Association of America，2011）。翻译底本为用户提供的347页原版英文PDF。本项目保存在私有仓库，公开出版、转载和商业使用须另行确认原著及图像的授权。
+原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（Mathematical Association of America，2011）。唯一译本底本为用户提供的347页英文原版PDF。仓库为私人审校用途；未确认获原著及配图公开传播、出版或商业使用授权。
 
-## 已完成的第一轮翻译
+## 已完成的首轮源稿录入
 
-- **二十章正文**：`chapters/ch01.tex`—`chapters/ch20.tex`，连同二十个`chXX-challenges.tex`文件，覆盖原书印刷第1—260页（PDF物理第20—279页）。
-- **158道原书挑战题及其158道书末解答**：`solutions/sol01.tex`—`solutions/sol20.tex`，覆盖原书印刷第261—308页（PDF物理第280—327页）。书末解答还有孤立编号1.8，但第1章实际挑战题止于1.7；译稿独立保留该段，不将其计入158道题。
-- **原书插图共481组有图号映射**：二十章正文387组，书末解答94组（S1.1—S20.5）。原版PDF物理页与初步裁切区域登记在`tools/extract_figures.py`，`tools/verify_figures.py`会核对图号与必备PNG文件。
+- **20章正文及158道章末挑战题**：原著印刷1—260页；文件在`chapters/`下。
+- **158道书末解答**：原著印刷261—308页；文件为`solutions/sol01.tex`—`sol20.tex`。原著解答另有孤立编号1.8，而原书第1章原题止于1.7，该段单列、不计入158道。
+- **参考文献160条**：原著印刷309—319页。按照原书字母顺序保留学术著作及论文正式题名、作者、期刊、卷期、年份、出版商及原始网址，源稿见`backmatter/refs-01-a-e.tex`、`refs-02-f-n.tex`、`refs-03-o-y.tex`，汇总于`backmatter/references.tex`。
+- **原书主题索引352个词目与子词目行**：原著印刷321—326页，文件`backmatter/source-index-a-m.tex`与`source-index-m-z.tex`。这是**英文版原书页码索引**，已在书中显著标明，不是中文版的实际页码。需要在正式排版后使用统一中文术语重新制作正式中文版索引。
+- **作者简介**：原著印刷327页（PDF物理346页），两位作者的中文简介已录入`backmatter/about-authors.tex`。
+- **481组原版图像建立了引用和PDF裁切映射**：正文387组、解答附图94组；图号清单及严格预检分别见`tools/extract_figures.py`和`tools/verify_figures.py`。图像建档不表示PNG已生成或图上原文标注已中文化。
 
-**上述“已完成”仅指首轮中文录入，并不是出版级最终验收。** 原有公式、推导、定义域、图中标注及中文术语仍需逐式严格审校；所述插图裁切坐标并不代表全部图像已经实际提取或完成视觉检查。
+主文件`main.tex`依照正文、挑战题、解答、参考文献、原书索引、作者简介的顺序引用。进度见`progress.md`；原书数学及编辑勘误、审校边界见`quality-check.md`；专业术语见`terminology.md`。
 
-## 尚未完成的书末材料
+## 仍未通过的终版门槛
 
-- 参考文献：原书印刷第309—319页（PDF物理328—338页）。
-- 索引：原书印刷第321—326页（PDF物理340—345页）。
-- 作者简介：原书印刷第327页（PDF物理346页）。
+**首轮录入完成不代表出版级终稿完成。** 仍需对数学证明和定义域、图文对应关系、全文中文术语进行独立终校，将索引改为准确的中文版页码，核查所有英文图像上的文字，并完成封面、目录和页眉页脚的正式版式验收。
 
-上述材料尚未收入完整中文译稿。原书印刷第320页（PDF物理339页）为空白。
+GitHub项目现仍缺全部481张PNG二进制图源，严格图像预检将阻止缺图PDF发布；用户指定的**官方 ElegantBook 4.7**尚未替换现有自制风格兼容类。三轮XeLaTeX、逐页PDF验收及干净目录独立复编没有成功证据。
 
-## 源码结构与构建条件
-
-主文件为`main.tex`，使用A4、XeLaTeX与ElegantBook风格。全部二十章正文、挑战题和二十个解答文件均已在主文件中按顺序输入。
-
-- 进度：`progress.md`
-- 数学质检、原书勘误及图形问题：`quality-check.md`
-- 数学术语译名：`terminology.md`
-- 原版插图裁切与严格预检：`tools/extract_figures.py`、`tools/verify_figures.py`
-
-**关键限制：** GitHub的本书工程尚未包含全部481张PNG二进制源图，缺图预检会阻止发布不完整的PDF。现有`elegantbook.cls`仍是自制的ElegantBook风格兼容类，**不是用户指定的官方ElegantBook 4.7**；官方类迁移、三轮XeLaTeX、图文逐页验收与源码独立复编均未完成。
-
-本轮及后续按用户要求，优先直接修改私有GitHub源码，**不在本地生成PNG、PDF、ZIP或其他交付文件**。下一工作阶段为书末参考文献、索引和作者简介的整理与翻译，随后进行全书数学、中文与排版终校。
+按用户本次要求，本轮所有源码、索引、书目和文档变动均直接推送到私有GitHub，**不在本地生成PNG、PDF、ZIP或其他交付文件**。
