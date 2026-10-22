@@ -24,7 +24,7 @@ STAGING = [
 TERMS = [
     (re.compile(r"三等边梯形"), "三边等长梯形"),
     (re.compile(r"风筝形四边形|风筝形图形"), "筝形"),
-    (re.compile(r"矩形数"), "长方形数（figurate numbers；不要误改普通矩形）"),
+    (re.compile(r"(?<!长)矩形数(?!学)"), "长方形数（只用于 oblong numbers，不涉及普通矩形）"),
 ]
 files, seen = [], set()
 def walk(p: pathlib.Path):
