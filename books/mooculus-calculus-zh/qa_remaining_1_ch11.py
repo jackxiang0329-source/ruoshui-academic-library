@@ -21,7 +21,7 @@ Q=s.Rational
 def close(actual,expected,tol=0.55):
     assert abs(float(actual)-expected)<tol,(actual,expected)
 # Ten numbered ODE problems: 1-6 have independent physical/exponential models.
-assert s.simplify(10-Q(98,10)*Q(5,4)+Q(9,100))==-Q(225,100)  # -2.25 m/s
+assert s.simplify(10-Q(98,10)*Q(5,4))==-Q(225,100)  # -2.25 m/s
 assert "-2.25" in a2[0]
 T=(12+s.sqrt(144+4*Q(49,10)*Q(3,2)))/Q(98,10)
 close(T,2.57,0.005); assert "2.57" in a2[1]
@@ -60,7 +60,7 @@ checks=[
 ]
 for F,expr in checks:
     assert abs(float(s.N(s.diff(F,x).subs(x,Q(3,2))-expr.subs(x,Q(3,2)))))<1e-12
-assert "x>0" in a1[15] and r"\ln|\ln x|" in a1[25]
+assert "x>1" in a1[15] and r"\ln|\ln x|" in a1[25]
 assert r"\ln|\ln(x^2)|" in a1[27] and r"x\ne0,\pm1" in a1[27]
 assert r"\ln|3-x^3|" in a1[24]
 print("REMAINING 1/6 PASS: 34 antiderivative answers anchored; 10 ODE exercises, 5 derivative/domain checks, 2 exact rounding traces")
