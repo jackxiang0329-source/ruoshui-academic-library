@@ -1,0 +1,63 @@
+% 第一章全部图形均为 TikZ 矢量源文件，未调用原书整页位图。
+\newcommand{\chessboard}[1]{%
+\begin{tikzpicture}[scale=.43,line join=round]
+\foreach \x in {0,...,7}{%
+ \foreach \y in {0,...,7}{%
+  \pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}
+  \ifnum\shadeflag=0\fill[black!34] (\x,\y) rectangle ++(1,1);\else\fill[white] (\x,\y) rectangle ++(1,1);\fi
+ }}
+\draw[step=1,line width=.24pt] (0,0) grid (8,8);
+\foreach \x/\lab in {0/a,1/b,2/c,3/d,4/e,5/f,6/g,7/h}{
+\node[font=\scriptsize] at (\x+.5,-.34) {\lab};
+}
+\foreach \y in {1,...,8}{\node[font=\scriptsize] at (-.34,\y-.5){\y};}
+#1
+\draw[line width=.95pt] (0,0) rectangle (8,8);
+\end{tikzpicture}}
+\newcommand{\verticaldominoes}{%
+\foreach \x in {0,...,7}{\foreach \y in {0,2,4,6}{%
+\draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(1,2);}}}
+\newcommand{\horizontaldominoes}{%
+\foreach \y in {0,...,7}{\foreach \x in {0,2,4,6}{%
+\draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(2,1);}}}
+\newcommand{\clearsquare}[2]{%
+\fill[elegantpale] (#1,#2) rectangle ++(1,1);
+\draw[elegantblue,line width=1.2pt] (#1+.16,#2+.16)--(#1+.84,#2+.84) (#1+.16,#2+.84)--(#1+.84,#2+.16);}
+\newcommand{\showchess}[2]{%
+\begin{figure}[htbp]\centering\chessboard{#1}\caption{#2}\end{figure}}
+\newcommand{\fourboard}{\begin{tikzpicture}[scale=.58]
+\draw[step=1,line width=.4pt] (0,0) grid (4,4);
+\foreach \i/\letter in {0/a,1/b,2/c,3/d}{\node[font=\scriptsize] at (\i+.5,-.34){\letter};}
+\foreach \i in {1,...,4}{\node[font=\scriptsize] at (-.33,\i-.5){\i};}
+\end{tikzpicture}}
+\newcommand{\numberboxes}[1]{%
+\begin{tikzpicture}[baseline=-.4ex]
+\foreach \x/\t in {0/1,1/2,2/3,3/4}{
+\draw[fill=elegantpale] (1.4*\x,0) rectangle ++(1.15,.66);
+\node[font=\small] at (1.4*\x+.575,.33){\t};
+}
+#1
+\end{tikzpicture}}
+\newcommand{\pointsquare}[1]{\begin{tikzpicture}[scale=.65]
+\draw[fill=white] (0,0) rectangle (3,3);
+\draw[step=1,thin,elegantblue!75] (0,0) grid (3,3);
+#1
+\end{tikzpicture}}
+\newcommand{\graphfig}{\begin{tikzpicture}[scale=.93]
+% 9 个顶点，度序列 2,1,2,3,1,1,0,2,2，与原书示意图一致。
+\coordinate (a) at (1,2); \coordinate (b) at (3,2); \coordinate (c) at (5,2);
+\coordinate (d) at (2,1); \coordinate (e) at (4,1); \coordinate (f) at (6,1);
+\coordinate (g) at (0,0); \coordinate (h) at (1,0); \coordinate (i) at (3,0);
+\draw[elegantdeep,semithick] (a)--(d) (a)--(h) (b)--(d) (c)--(e) (c)--(f) (d)--(i) (h)--(i);
+\foreach \p/\deg in {a/2,b/1,c/2,d/3,e/1,f/1,g/0,h/2,i/2}{
+\fill[elegantblue] (\p) circle (2pt);
+\node[font=\scriptsize,above=3pt] at (\p) {\deg};
+}
+\end{tikzpicture}}
+\newcommand{\orangecircle}{\begin{tikzpicture}[scale=.82]
+\shade[ball color=orange!65] (0,0) circle (1.22);
+\draw[elegantdeep,very thin] (0,0) circle (1.22);
+\draw[elegantdeep,dashed] (-1.22,0) arc[start angle=180,end angle=360,x radius=1.22,y radius=.43];
+\draw[elegantdeep] (1.22,0) arc[start angle=0,end angle=180,x radius=1.22,y radius=.43];
+\fill[black] (-.8,.45) circle (.045) (.4,.66) circle (.045);
+\end{tikzpicture}}
