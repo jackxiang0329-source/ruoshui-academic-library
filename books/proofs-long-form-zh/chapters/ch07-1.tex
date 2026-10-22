@@ -1,0 +1,122 @@
+\chapter{反证法}
+
+假设昨晚八点有人当街抢走了费格太太的钱包，卡门是嫌疑人之一。不过，侦探已经获得确凿证据，表明她当时身在城市另一端。那么卡门不可能同时又在抢夺钱包。为了看清推理的数学形式，我们不妨\emph{暂且假定卡门就是窃贼}：如此一来，她必须在同一时刻出现在两个地方，这显然不可能。因此她不可能作案。
+
+这种推理称为\textbf{归谬法}（\emph{reductio ad absurdum}，即“归结为荒谬”），在日常交流中相当常见。例如母亲问你“你最近是否在与人约会”，你不耐烦地回答“没有；如果有，我一定早就告诉你了”。这段话隐含的推理是：若正在约会，那么母亲应当知道；而她并不知道，所以你没有约会。暂时假定自己确在约会，再与现实中“母亲不知道”的信息相矛盾，就能排除这一假设。
+
+数学中也有类似说法：“不存在最大的整数；若存在最大的整数 $N$，那么 $N+1$ 就是比它更大的整数。”这里\emph{先假定}存在最大的整数，再证明这个假定产生不可能的结果。我们接下来要学习的技巧就是\textbf{反证法}（proof by contradiction）。
+
+回忆第五章的否定真值表：
+\[
+\begin{array}{c|c}
+Q&\neg Q\\\hline
+\mathrm T&\mathrm F\\
+\mathrm F&\mathrm T
+\end{array}
+\qquad
+\begin{array}{cc|c}
+Q&\neg Q&Q\land\neg Q\\\hline
+\mathrm T&\mathrm F&\mathrm F\\
+\mathrm F&\mathrm T&\mathrm F
+\end{array}.
+\]
+$Q$ 与 $\neg Q$ 不可能同时为真，也不可能同时为假。所以，如果一组假设通过\emph{有效推理}最终迫使我们断言 $Q\land\neg Q$，那组假设里一定存在错误。
+
+假设我们要证明 $P\Rightarrow Q$，而 $P$ 是问题的前提。只有两种关于 $Q$ 的可能性：$P\land Q$，或 $P\land\neg Q$。若第二种情形会推导出矛盾，就只能接受第一种，也就证明了 $P\Rightarrow Q$。
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm,>=Stealth,
+every node/.style={align=center}]
+\node[draw=elegantdeep,rounded corners,minimum width=60mm] (a)
+ {目标：证明 $P\Rightarrow Q$};
+\node[below=of a,draw=elegantblue,rounded corners,minimum width=65mm] (b)
+ {反设：$P$ 成立而 $Q$ 不成立};
+\node[below=of b,draw=elegantdeep,rounded corners,minimum width=65mm] (c)
+ {利用定义、运算和已知定理进行推导};
+\node[below=of c,draw=elegantblue,rounded corners,minimum width=65mm] (d)
+ {出现矛盾，例如 $R\land\neg R$};
+\node[below=of d,draw=elegantdeep,rounded corners,minimum width=65mm] (e)
+ {排除 $P\land\neg Q$，故 $P\Rightarrow Q$};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[->,thick,elegantblue] (\x)--(\y);}
+\end{tikzpicture}
+\end{center}
+
+另一种解释来自蕴涵的真值表。$P\Rightarrow Q$ 只有在 $P$ 为真、$Q$ 为假时才是假命题。所以反证法只需要排除这一种失败情形：先假设 $P\land\neg Q$，再导出矛盾。排除后，原蕴涵就必为真。\footnote{反证法与逆否证明法紧密相关，但写作形式不同：逆否证明法直接证明 $\neg Q\Rightarrow\neg P$；反证法假设 $P\land\neg Q$ 后，以任意有效矛盾收束。}
+
+\section{两个热身例子}
+
+\begin{proposition}\label{prop:ch07-no-largest}
+不存在最大的自然数。
+\end{proposition}
+
+\proofidea 这条命题没有直接写成“若 $P$，则 $Q$”，但当然可以重新表述为“若 $N$ 是自然数，则还存在比 $N$ 更大的自然数”。若采用反证法，就假设自然数集中有最大的元素，然后尝试用 $N+1$ 破坏它的最大性。我们还可以把这种破坏写成荒谬的不等式 $0\ge1$。
+
+\begin{proof}
+反设自然数集 $\mathbb N$ 存在最大的元素，记为 $N$。那么对每个 $m\in\mathbb N$，都有 $N\ge m$。
+
+但 $N\in\mathbb N$，因此 $N+1\in\mathbb N$。根据 $N$ 最大的假设，
+\[
+N\ge N+1.
+\]
+两边减去 $N$，得到
+\[
+0\ge1,
+\]
+与已知事实 $0<1$ 相矛盾。故不存在最大的自然数。
+\end{proof}
+
+\begin{proposition}\label{prop:ch07-no-least-pos-rational}
+不存在最小的正有理数。
+\end{proposition}
+
+\scratch 假设存在最小的正有理数 $q$，那么 $q=a/b$，其中 $a,b$ 是正整数。能否利用 $a,b$ 构造一个\emph{更小但仍为正的有理数}？例如 $a/(2b)$。要验证它更小，只需确认
+\[
+\frac{a}{2b}<\frac ab
+\quad\Longleftrightarrow\quad a<2a
+\quad\Longleftrightarrow\quad0<a,
+\]
+而 $a>0$ 正是已知条件。正式证明应把这些探索推导按正向排列。
+
+\begin{proof}
+反设存在最小的正有理数 $q$。依照有理数定义，存在正整数 $a,b$ 使
+\[
+q=\frac ab.
+\]
+由 $0<a$，得 $a<2a$。因为 $2b>0$，所以
+\[
+0<\frac{a}{2b}<\frac ab=q.
+\]
+然而 $\frac{a}{2b}$ 仍是正有理数，并且严格小于所谓“最小的”正有理数 $q$，这与 $q$ 的最小性相矛盾。故不存在最小的正有理数。
+\end{proof}
+
+这两段证明稍有差别：第一段与已知事实 $0<1$ 发生矛盾，第二段则与反设对象的\emph{最小性}发生矛盾。可以尝试交换策略：通过寻找更大的 $N+1$ 推翻命题~\ref{prop:ch07-no-largest}中的“最大”；或把命题~\ref{prop:ch07-no-least-pos-rational}转化成 $0\ge1$ 一类的数值矛盾。
+
+反证法的典型写作框架可以概括为：
+\[
+\boxed{\begin{gathered}
+\text{目标：$P\Rightarrow Q$}\\
+\text{反设 $P$ 为真，$\neg Q$ 为真}\\
+\Downarrow\\
+\text{运用定义、代数及已知结论}\\
+\Downarrow\\
+\text{得到一个已知为假的结论，或同时得到 $R$ 与 $\neg R$}\\
+\Downarrow\\
+\text{反设不成立，所以 $P\Rightarrow Q$}
+\end{gathered}}
+\]
+
+反证法乍看古怪：明知某种陈述会是假的，却要暂时认真假设它是真的。作者甚至为这种“进入虚构世界寻找逻辑冲突”的方法写了一首幽默短诗：
+
+\begin{quote}
+奇妙的证明方法，名字叫反证；\\
+明知虚构，却先佯作它为真。\\
+一路寻找推理中隐藏的纷争，\\
+一旦矛盾出现，便宣告否定成立。
+
+仿佛设局请窃贼踏入陷阱，\\
+期待他的举动暴露旧日罪行；\\
+在数学法庭上建立自己的案情，\\
+等判决有了着落，这番工作便告完成。
+\end{quote}
+
+\noindent 这首译诗旨在保留原作者对反证法的戏谑语气，不应当作数学证明的一部分。

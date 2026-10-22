@@ -165,3 +165,39 @@
 | named theorem | 有专门名称的定理 | 保留原著定理名称对照 |
 | proof by contradiction | 反证法 | 第 7 章主题，不与逆否证明法混淆 |
 | proof self-review | 证明自我审查 | 数学检查用语，非数学结构术语 |
+
+
+## 第七章《反证法》与博弈论专题统一术语
+
+| 英文 | 中文统一译名 | 用法与边界 |
+|---|---|---|
+| contradiction / proof by contradiction | 矛盾 / 反证法 | 反设前提与结论的否定，推出无法成立的事实 |
+| reductio ad absurdum | 归谬法 | 拉丁语“归结为荒谬” |
+| minimal counterexample | 最小反例 | 与第四章强归纳法有密切关系 |
+| well-ordering principle | 良序原理 | 非空自然数子集存在最小元素 |
+| direct proof | 直接证明法 | 区分逆否证明法及反证法 |
+| proof by contrapositive | 逆否证明法 | 直接证明 ¬Q⇒¬P |
+| infinite primes | 素数有无穷多个 | 欧几里得的经典证明 |
+| Pythagorean theorem | 勾股定理 | 又称毕达哥拉斯定理 |
+| irrational / algebraic / transcendental | 无理数 / 代数数 / 超越数 | Liouville 常数译“刘维尔常数” |
+| halting problem | 停机问题 | 程序对给定输入是否终止 |
+| undecidability | 不可判定性 | 不存在对全部输入都正确并停机的判定算法 |
+| diagonal argument | 对角线论证 | 本章 T(T) 的核心自指结构 |
+| division algorithm | 除法算法 | 存在唯一 q,r，0≤r<m |
+| game theory | 博弈论 | 与数学证明技巧衔接的专题 |
+| rational actor | 理性行为人 | 按所给偏好排序选择策略 |
+| payoff matrix / normal form | 收益矩阵 / 策略式博弈 | 本章修复了原稿非对角的收益错误 |
+| cooperative / non-cooperative | 合作博弈 / 非合作博弈 | 非合作不一定禁止沟通，重在策略及约束模型 |
+| extensive form | 扩展式博弈 | 常用博弈树 |
+| sequential / simultaneous | 序贯博弈 / 同时博弈 | 决策顺序、信息结构不同 |
+| zero-sum / non-zero-sum | 零和 / 非零和 | 零和指玩家收益总和为零 |
+| symmetric game | 对称博弈 | 交换玩家身份后收益结构一致 |
+| Nash equilibrium | 纳什均衡 | 无人可单方改变策略来严格提高自己的收益 |
+| pure / mixed strategy | 纯策略 / 混合策略 | 有限博弈的存在定理一般需允许混合策略 |
+| minimax theorem | 极小极大定理 | 有限双人零和博弈、允许混合策略 |
+| game value | 博弈的值 | 均衡期望收益的特征值 |
+| prisoner's dilemma | 囚徒困境 | 理性个体策略与整体更优结果的冲突 |
+| Chomp / strategy-stealing argument | 吃巧克力（Chomp）/ 策略窃取论证 | 毒块在左上角、非毒块行列删除 |
+| nonconstructive proof | 非构造性证明 | 证明策略存在但不一定给出具体做法 |
+| pairwise coprime | 两两互素 | 严格区分“所有项共同互素” |
+| magic square | 幻方 | 习题 7.15 按 PDF 原图复原 |

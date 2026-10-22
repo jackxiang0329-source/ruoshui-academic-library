@@ -1,0 +1,109 @@
+\subsection*{策略窃取论证}
+
+一个既有趣又“好吃”的博弈叫作\textbf{吃巧克力}（Chomp）。桌上有一块被分成 $m\times n$ 个方格的长方形巧克力。两个人轮流选择方格并吃掉它们，规则如下：
+
+\begin{itemize}
+\item 左上角的方格叫作\textbf{毒块}；谁吃掉这一格，谁就输。
+\item 玩家一先手，然后双方轮流进行。每回合玩家选择\textbf{一个仍然存在的}方格，把它以及位于它\textbf{下方和右侧}的所有剩余方格一并吃掉。
+\end{itemize}
+
+例如，原书给出一块已经吃掉部分格子的巧克力；玩家选中右半部分一格，结果把它右下方的剩余格子全部吃掉。下面以 $4\times7$ 的棋盘来示意同样规则。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.50]
+\foreach \x in {0,...,6}{\foreach \y in {0,...,3}{
+  \fill[elegantgold!25] (\x,\y) rectangle ++(1,1);
+  \draw[elegantdeep!65] (\x,\y) rectangle ++(1,1);
+}}
+\node[font=\scriptsize] at (.5,3.5) {$\dagger$};
+\fill[elegantblue!45] (4,1) rectangle (5,2);
+\draw[elegantdeep,thick] (4,1) rectangle (5,2);
+\node[below,font=\small] at (3.5,-.28) {选择 $(5,2)$ 格，吃掉其右下部分};
+\begin{scope}[shift={(9,0)}]
+\foreach \x in {0,...,6}{\foreach \y in {0,...,3}{
+ \ifnum\x<4
+  \fill[elegantgold!25] (\x,\y) rectangle ++(1,1);
+  \draw[elegantdeep!65] (\x,\y) rectangle ++(1,1);
+ \else
+  \ifnum\y>1
+   \fill[elegantgold!25] (\x,\y) rectangle ++(1,1);
+   \draw[elegantdeep!65] (\x,\y) rectangle ++(1,1);
+  \fi
+ \fi
+}}
+\node[font=\scriptsize] at (.5,3.5) {$\dagger$};
+\node[below,font=\small] at (3.5,-.28) {吃掉之后};
+\end{scope}
+\draw[->,elegantblue,thick] (7.4,2)--(8.6,2);
+\end{tikzpicture}
+\caption{Chomp 的一次合法行动：$\dagger$ 标记左上角毒块，阴影格为选中的起始格。}
+\end{figure}
+
+原著还绘制了一局 $4\times7$ 巧克力的六步完整对局，最后第二位玩家被迫吃下毒块，因此第一位玩家获胜。读者不妨找同学亲自玩几盘，试着自己发现策略。
+
+对于这种\textbf{有限且不允许平局}的完全信息双人轮流博弈，双方必有一方具有必胜策略。但是，究竟是先手有必胜策略，还是后手有？即使知道先手必胜，能否把具体的全部应对步骤写出来？
+
+下一条命题展示\textbf{策略窃取论证}（strategy-stealing argument）的力量：它可能证明策略\emph{必然存在}，却不告诉我们这个策略\emph{具体是什么}。
+
+\begin{proposition}\label{prop:ch07-chomp}
+两位玩家进行 Chomp 游戏。
+\begin{enumerate}[label=(\roman*)]
+\item 若巧克力只有 $1\times1$ 格，则\textbf{玩家二获胜}。
+\item 若巧克力为其他任意 $m\times n$ 的长方形（$m,n\in\mathbb N$，且 $mn>1$），则\textbf{玩家一存在必胜策略}。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+若巧克力只有一格，那么它就是毒块。玩家一首次行动被迫吃下毒块，故玩家二获胜。
+
+现在假设 $mn>1$。因为游戏总会结束且没有平局，必有一方拥有必胜策略。反设玩家二拥有必胜策略。
+
+让玩家一的第一步先吃掉\textbf{右下角}的方格。这一步合法，而且由于棋盘不止一个方格，右下角并不是左上角毒块；故不会立即输掉。
+
+在反设下，玩家二此时必有一个能够确保获胜的回应，设这个回应是选择方格 $s$。由于右下角已经吃掉，$s$ 必不是右下角，也不能是毒块（否则玩家二立即输）。
+
+关键观察：\textbf{选择任何尚存的非毒块方格 $s$，都会同时吃掉整个长方形的右下角方格}。所以，若玩家一\emph{第一步就选择 $s$}，那么吃完后的棋盘，与先吃右下角、再由玩家二选择 $s$ 之后的棋盘\textbf{完全相同}。
+
+而在后一局面中，由反设的玩家二必胜策略，玩家二选择了 $s$ 后，就能确保在之后的行动中获胜。将这套后续策略\emph{窃取}给原本的玩家一：他最初直接选择 $s$ 后，便可在相同棋盘上以相同的角色顺序执行玩家二的获胜后续策略。
+
+这样玩家一也拥有必胜策略，与反设“玩家二拥有必胜策略”不相容——在无平局的完全信息确定性博弈中，不可能双方同时都拥有保证自己获胜的策略。
+
+故玩家二没有必胜策略，而玩家一必有必胜策略。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.58]
+\begin{scope}[shift={(0,0)}]
+\foreach \x in {0,...,4}{\foreach \y in {0,...,2}{
+\fill[elegantgold!20] (\x,\y) rectangle ++(1,1);
+\draw[elegantdeep!60] (\x,\y) rectangle ++(1,1);
+}}
+\node at (.5,2.5) {$\dagger$};
+\fill[elegantblue!45] (4,0) rectangle (5,1);
+\node[font=\scriptsize,below] at (2.5,-.25) {先吃右下角};
+\end{scope}
+\begin{scope}[shift={(7.2,0)}]
+\foreach \x in {0,...,4}{\foreach \y in {0,...,2}{
+\ifnum\x<2
+\fill[elegantgold!20] (\x,\y) rectangle ++(1,1);
+\draw[elegantdeep!60] (\x,\y) rectangle ++(1,1);
+\else
+ \ifnum\y>1
+  \fill[elegantgold!20] (\x,\y) rectangle ++(1,1);
+  \draw[elegantdeep!60] (\x,\y) rectangle ++(1,1);
+ \fi
+\fi
+}}
+\node at (.5,2.5) {$\dagger$};
+\node[font=\scriptsize,below] at (2.5,-.25) {再选择 $s$};
+\end{scope}
+\draw[->,thick,elegantblue] (5.5,1.5)--(6.6,1.5);
+\end{tikzpicture}
+\caption{策略窃取：直接选择 $s$ 与“先吃右下角再选择 $s$”会留下同样的局面。}
+\end{figure}
+
+\noindent 证明给出了先手必胜策略的\emph{存在性}，并没有找出对每个 $m,n$ 都适用的具体首步或完整策略。这恰是非构造性证明的一个经典例子。
+
+最后值得强调：本附录讨论了纳什均衡、极小极大定理及策略窃取。它们之间存在联系，但需要不同的模型假设。Chomp 是轮流行动的有限完全信息游戏，不应直接套用前面同时行动收益矩阵的全部结论。
+
+\noindent\textbf{本轮结束。} 下一章将转向\textbf{函数}，从定义域、陪域和值域开始，逐渐学习单射、满射和双射。
