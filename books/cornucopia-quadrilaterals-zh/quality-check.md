@@ -237,3 +237,14 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 本项目真实的完整 PDF 构建工作流为 .github/workflows/build-pdf.yml（Build changed math books），根据已读取的工作流定义，仅在 **main 分支的books目录推送**或人工 workflow_dispatch 时启动；成功时方应提供 pdf-cornucopia-quadrilaterals-zh artifact 与对应Release。当前工作分支提交并不触发该完整PDF工作流。
 
 对本次检查时 PR#5 的状态：未合并 main；main 与工作分支有双向独立提交，不能在未合并前假称工作流发布。后续需要合并/妥善协调分支差异或由具备权限者人工触发指定本书的完整构建，并核查日志和输出PDF。严禁只看绿色的catalog状态就写“编译通过”。
+
+
+## 第17轮书后 S1 图形终校补充（2026-10-22）
+
+- [x] 原PDF物理42—43页的题面与物理252—253页的书后图相互对照；确认挑战题1.12应按四边循环延长原长50%。
+- [x] 纯TikZ绘制S1.4—S1.6，注册宏到书后入口；S1.5修订后外四边形的四条边中点精确对应内瓦里尼翁平行四边形的四顶点。
+- [x] 题解1.7明确同底等高，题解1.11注明外部直线和高度差，题解1.12补充可独立验算的叉积推导，面积严格为K'=5K/2。
+- [x] 精确代数检算S1.4等面积、S1.5垂距差和S1.6面积比；三图子集A4 ctexart四轮XeLaTeX成功并实际渲染查看。
+- [ ] S2—S11插图逐图补绘、所有正文复杂图、整书数学逐题终审、照片授权、未引用重复稿清理、完整A4 ElegantBook XeLaTeX、中文索引新页码、逐页出版验收仍待完成；局部测试不等于整书成功。
+
+详情：`quality-check-round17.md`。下一轮从原PDF物理第254页继续，不再从272页重译。
