@@ -101,7 +101,7 @@ def source_checks():
     assert r"换用\textbf{模 $4$}" in c
     hair=(BOOK/"chapters/ch01-2.tex").read_text()
     assert "严格计数所需的附加假设" in hair
-    assert r"$300\\,001$" in hair and r"$79\\,999$" in hair
+    assert r"$300\,001$" in hair and r"$79\,999$" in hair
     assert "真实城市中的人数" in hair
     print("Ch1/Ch2 source fidelity annotations and exercise counts: PASS")
 
