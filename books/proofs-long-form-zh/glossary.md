@@ -105,3 +105,40 @@
 | backwards induction | 反向归纳法 | 从大指标向下推进 |
 | double induction | 双重归纳法 | 分别对两个变量归纳 |
 | strengthened induction hypothesis | 加强归纳假设 | 用更强命题完成归纳步骤 |
+
+
+## 第五章《逻辑》统一术语
+
+| 英文 | 中文标准译名 | 使用约定 |
+|---|---|---|
+| logic | 逻辑 | 区分有效推理与真实陈述 |
+| statement / proposition (logic) | 命题 | 明确真或假；数学结果的“命题”依语境区别 |
+| truth value | 真值 | 真（T）、假（F） |
+| open sentence | 开放语句 | 指含有待指定对象而无确定真值的陈述 |
+| conjunction | 合取 | P 且 Q；符号 ∧ |
+| disjunction / inclusive or | 析取 / 包含式或 | 符号 ∨，允许两项都真 |
+| exclusive or | 排他式或 | 恰好一个为真 |
+| negation | 否定 | 统一使用 ¬P，原书也用 ~P |
+| implication | 蕴涵 | P ⇒ Q；有条件命题性质 |
+| biconditional | 双条件 | P ⇔ Q；当且仅当 |
+| sufficient / necessary condition | 充分条件 / 必要条件 | P⇒Q：P充分、Q必要 |
+| converse | 逆命题 | Q ⇒ P，不一定与原命题等价 |
+| contrapositive | 逆否命题 | ¬Q ⇒ ¬P；与原蕴涵等价 |
+| logically equivalent | 逻辑等价 | 两表达式真值表最后一列相同 |
+| truth table | 真值表 | 穷举各种真假组合 |
+| tautology | 重言式 | 在全部赋值中为真 |
+| universal quantifier | 全称量词 | ∀；对所有/每一个 |
+| existential quantifier | 存在量词 | ∃；存在至少一个 |
+| vacuously true | 空真 | 与第三章译法一致 |
+| De Morgan's laws for logic | 逻辑德摩根律 | 否定合取、析取的对应公式 |
+| existential / universal proof | 存在性证明 / 全称性证明 | 全称证明任取对象 |
+| constructive proof | 构造性证明 | 明确构造满足条件的实例 |
+| non-constructive proof | 非构造性证明 | 证明存在性但未给出具体构造 |
+| intermediate value theorem | 介值定理 | 连续函数变号则存在零点 |
+| paradox | 悖论 | 与仅仅反直觉的现象区分 |
+| Russell's paradox | 罗素悖论 | 关于无约束集合描述的矛盾 |
+| Simpson's paradox | 辛普森悖论 | 分组合并导致的统计反转 |
+| Grelling–Nelson paradox | 格雷林—纳尔逊悖论 | 词语自指悖论 |
+| sequence / convergence | 数列 / 收敛 | 统一极限符号 a_n→a |
+| limit | 极限 | 采用 ε–N 量词定义 |
+| epsilon–N proof | ε–N 证明 | 先任取 ε，再选取合适 N |

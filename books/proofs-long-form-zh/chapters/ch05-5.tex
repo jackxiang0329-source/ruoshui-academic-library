@@ -1,0 +1,176 @@
+\section{补充例题}
+
+\subsection*{三个及更多命题的真值表}
+
+真值表不仅能处理 $P,Q$ 两个命题，还能处理任意多个命题。三个命题 $P,Q,R$ 各有两个可能的真值，因此共有
+\[
+2^3=8
+\]
+种真值组合：
+\[
+\begin{array}{ccc|c}
+P&Q&R&\text{组合序号}\\\hline
+\mathrm T&\mathrm T&\mathrm T&1\\
+\mathrm T&\mathrm T&\mathrm F&2\\
+\mathrm T&\mathrm F&\mathrm T&3\\
+\mathrm T&\mathrm F&\mathrm F&4\\
+\mathrm F&\mathrm T&\mathrm T&5\\
+\mathrm F&\mathrm T&\mathrm F&6\\
+\mathrm F&\mathrm F&\mathrm T&7\\
+\mathrm F&\mathrm F&\mathrm F&8
+\end{array}
+\]
+
+\begin{example}\label{ex:three-truth}
+下表是复合命题 $(\neg P)\Leftrightarrow(Q\lor R)$ 的真值表：
+\[
+\begin{array}{ccc|cc|c}
+P&Q&R&\neg P&Q\lor R&(\neg P)\Leftrightarrow(Q\lor R)\\\hline
+\mathrm T&\mathrm T&\mathrm T&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm T&\mathrm T&\mathrm F&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm F&\mathrm F&\mathrm F&\mathrm T\\
+\mathrm F&\mathrm T&\mathrm T&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm T&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm F&\mathrm T&\mathrm F&\mathrm F
+\end{array}
+\]
+\end{example}
+
+如果使用四个命题 $P,Q,R,S$，表格就需要 $2^4=16$ 行。一般地，$m$ 个不同命题的完整真值表有 $2^m$ 行，必须涵盖真与假的所有组合，不能漏掉其中的情况。
+
+\subsection*{证明数列收敛}
+
+本节通过数列收敛来练习全称量词与存在量词的嵌套使用。数列可以看成一个无穷数字列表，例如
+\[
+1,\frac12,\frac13,\frac14,\frac15,\ldots.
+\]
+这些项越来越接近零，因此说数列\textbf{收敛到}零。
+
+但是，“越来越接近”还不够严格。例如
+\[
+1.1,\ 1.01,\ 1.001,\ 1.0001,\ 1.00001,\ldots
+\]
+每项都比前一项更接近 $0$ 吗？不是；更准确地说，它们越来越接近 $1$，与 $0$ 的距离始终大于 $1$。这说明一个序列可以具有“相邻项差异减小”的表面特征，却并不趋于我们指定的极限。真正需要的是：数列的项最终能够无限接近极限。
+
+设一般数列为 $a_1,a_2,a_3,\ldots$。如果它收敛到实数 $a$，那么从某项起，所有后续项都应落在 $a$ 的 $0.5$ 邻域内；再往后，应该落在 $0.1$ 邻域内；对于更小的 $0.0001$ 也一样。事实上，\emph{任何}正的容许误差都必须可以满足，而且一旦进入该误差带，后续各项要始终在其中。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.78,>=Stealth]
+\draw[->] (0,0)--(11.1,0) node[right] {$n$};
+\draw[thin,black!40] (0,1.6)--(10.7,1.6) node[right,font=\small] {$a+\varepsilon$};
+\draw[thin,black!40] (0,.9)--(10.7,.9) node[right,font=\small] {$a$};
+\draw[thin,black!40] (0,.2)--(10.7,.2) node[right,font=\small] {$a-\varepsilon$};
+\draw[dashed,elegantblue] (4.9,0)--(4.9,2.35);
+\node[below] at (4.9,0) {$N$};
+\foreach \x/\y in {.7/2.2,1.65/-.1,2.5/1.84,3.45/.06,4.3/1.62,5.2/.55,6.1/1.17,7/.74,7.9/1.0,8.8/.86,9.7/.95}{
+\fill[elegantblue] (\x,\y) circle (2pt);
+}
+\end{tikzpicture}
+\caption{数列最终进入并保持在 $a-\varepsilon$ 与 $a+\varepsilon$ 之间。}
+\end{figure}
+
+当误差 $\varepsilon$ 缩小时，可能需要取更大的 $N$，才能保证此后所有项都落入更窄的范围。这就是收敛的量词结构。
+
+\begin{definition}[数列与收敛]\label{def:sequence-limit}
+\begin{enumerate}
+\item 数列 $a_1,a_2,a_3,\ldots$ 记作 $(a_n)$。
+\item 若对\textbf{任意} $\varepsilon>0$，都\textbf{存在}某个 $N\in\mathbb R$，使每个满足 $n>N$ 的自然数下标 $n$ 都有
+\[
+|a_n-a|<\varepsilon,
+\]
+则称数列 $(a_n)$ \textbf{收敛到} $a\in\mathbb R$。
+\item 此时记作 $a_n\to a$，并称 $a$ 为数列的\textbf{极限}。
+\end{enumerate}
+\end{definition}
+
+这里的 $N$ 可以依赖于 $\varepsilon$，并不要求存在一个同时适合所有正 $\varepsilon$ 的 $N$。我们只需要：\emph{给定一个任意正误差后，能够找到一处足够靠后的界限，使其后所有项都在误差带内。}
+
+\begin{outline}[证明数列收敛的步骤]\label{outline:epsilon-N}
+为了证明 $a_n\to a$，建议先做探索计算：
+
+\textbf{第 0 步：} 从希望得到的 $|a_n-a|<\varepsilon$ 开始，倒推解出对 $n$ 的条件，从而确定一个合适的 $N$。
+
+正式证明则按相反方向进行：
+
+\textbf{第 1 步：} 任取 $\varepsilon>0$。
+
+\textbf{第 2 步：} 根据探索计算选择 $N$，并任取 $n>N$。
+
+\textbf{第 3 步：} 从 $n>N$ 正向推导 $|a_n-a|<\varepsilon$，最后引用定义得出极限。
+\end{outline}
+
+探索的核心是从\emph{结论}倒推，寻找能够保证结论的起点；正式证明却必须从这个起点出发，逐步推出结论。这是解证明题的重要技巧。
+
+\begin{proposition}\label{prop:one-over-n}
+令 $a_n=1/n$，则 $a_n\to0$。
+\end{proposition}
+
+\scratch 给定 $\varepsilon>0$，想让
+\[
+|a_n-0|=\frac1n<\varepsilon,
+\]
+等价于要求
+\[
+n>\frac1\varepsilon.
+\]
+因此可选 $N=1/\varepsilon$。
+
+\begin{proof}
+任取 $\varepsilon>0$，令 $N=1/\varepsilon$。对于每个自然数 $n>N$，
+\[
+|a_n-0|=\frac1n<\frac1N=\varepsilon.
+\]
+根据定义~\ref{def:sequence-limit}，$a_n\to0$。
+\end{proof}
+
+\begin{proposition}\label{prop:two-minus}
+令 $a_n=2-\frac1{n^2}$，则 $a_n\to2$。
+\end{proposition}
+
+\scratch 从目标出发，
+\[
+\left|\left(2-\frac1{n^2}\right)-2\right|
+=\frac1{n^2}<\varepsilon
+\quad\Longleftrightarrow\quad
+n>\frac1{\sqrt\varepsilon}.
+\]
+只需取 $N=1/\sqrt\varepsilon$。
+
+\begin{proof}
+任取 $\varepsilon>0$，令 $N=1/\sqrt\varepsilon$。任意 $n>N$ 均满足
+\[
+\left|a_n-2\right|=\frac1{n^2}
+<\frac1{N^2}=\varepsilon.
+\]
+因此由收敛定义，$a_n\to2$。
+\end{proof}
+
+\begin{proposition}\label{prop:three-ratio}
+令 $a_n=\frac{3n+1}{n+2}$，则 $a_n\to3$。
+\end{proposition}
+
+\scratch 从所需的误差估计出发：
+\[
+\begin{aligned}
+\left|\frac{3n+1}{n+2}-3\right|
+&=\left|\frac{3n+1-3n-6}{n+2}\right|\\
+&=\frac5{n+2}<\varepsilon
+\quad\Longleftrightarrow\quad
+n>\frac5\varepsilon-2.
+\end{aligned}
+\]
+因此取 $N=5/\varepsilon-2$ 即可。即使这个 $N$ 为负数，原书允许 $N\in\mathbb R$，定义仍然有效；这里自然数下标 $n$ 始终大于 $0$，分母正。
+
+\begin{proof}
+任取 $\varepsilon>0$，令 $N=5/\varepsilon-2$。对任意自然数 $n>N$，由于 $n+2>5/\varepsilon$，
+\[
+\left|a_n-3\right|
+=\left|\frac{3n+1}{n+2}-3\right|
+=\frac5{n+2}<\varepsilon.
+\]
+因此 $a_n\to3$。
+\end{proof}
+
+原稿在命题~\ref{prop:three-ratio}的探索末尾有一处把 $3n+1$ 误写成 $3n-1$，又在正式证明中出现带缺失分数线的表达；本译稿根据同一命题的正确代数运算统一为 $(3n+1)/(n+2)$。上述三个证明还共同说明：不同数列需要不同的 $N(\varepsilon)$，但全都遵循量词次序“任取 $\varepsilon$，再选择 $N$”。
