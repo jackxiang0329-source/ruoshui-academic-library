@@ -48,7 +48,11 @@ def suitable(line):
         r"\\(?:chapter|section|subsection|subsubsection|"
         r"caption|textbf|emph|noindent|item|paragraph)\b", s
     ):return False
-    if any(x in s for x in ("&","$",r"\\",r"\[",r"\]")):return False
+    # Inline mathematics inside prose is safe when both $ delimiters close
+    # on the same physical source line.  Display math, alignment rows and
+    # unclosed inline math must never receive page anchors here.
+    if any(x in s for x in ("&",r"\\",r"\[",r"\]")):return False
+    if s.count("$") % 2 or "$" in s:return False
     return s.count("{")==s.count("}")
 for n,(group,chinese,english,oldpages) in enumerate(entries,1):
     hit=None
