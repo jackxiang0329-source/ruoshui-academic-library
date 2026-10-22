@@ -79,7 +79,7 @@ manifest3 = literal("extract_round7_figures.py", "CLIPS")
 keys3 = [ident for ident, _, _ in manifest3]
 if len(keys3) != 41 or len(set(keys3)) != 41 or set(keys3) != set(ids3):
     errors.append("Part III crop source IDs differ from LaTeX answer illustration IDs")
-solutions = [(m.start(), m.group(1)) for m in re.finditer(r"\\sol\{(\d+\.\d+)\}", part3)]
+solutions = [(m.start(), m.group(1)) for m in re.finditer(r"\\sol\{(\d+\.\d+(?:—\d+\.\d+)?)\}", part3)]
 for ident, width, offset in part3_calls:
     if not .1 <= float(width) <= 1:
         errors.append(f"Bad Part III width for {ident}")
@@ -88,7 +88,8 @@ for ident, width, offset in part3_calls:
     if not relevant:
         errors.append(f"{ident}: solution diagram has no preceding numbered solution")
     else:
-        active = relevant[-1].replace(".", "-", 1)
+        active = ("10-5-6" if relevant[-1] == "10.5—10.6"
+                  else relevant[-1].replace(".", "-", 1))
         if ident != active and not ident.startswith(active + "-") and not (
             ident == "10-5-6" and active == "10-5"
         ):
