@@ -257,3 +257,8 @@
 ### 本轮可核验的局部 A4 PDF 编译证据
 - 在本地 TeX Live 使用 `ctexbook + tikz` 提取同样的两组沃森卡片图，执行 `xelatex -interaction=nonstopmode -halt-on-error` 返回退出码 0。`pdfinfo` 检查得到 A4 595.28×841.89 pt，1 页；另已实际渲染为 PNG 目视检查，卡片顺序 3、8、T、H 与 25、16、Pepsi、Beer 正确、无截断。
 - 该证据**只适用于卡片图的局部烟测**；非全书主文件、非三轮 XeLaTeX，也不说明所有 TeX 章节与环境均编译无错误。完整 PDF 仍保留验收待办。
+
+### 第六轮 GitHub 合并与回读确认
+- PR #11 已于 2026-10-22 合并 main，合并 commit `39eef902c153cd247925f192d31a145c4a154d23`。
+- 实际从 GitHub main 重新读取确认：五份第六章 TeX、`main.tex`、`qa/verify_ch06.py`、术语与质检台账都存在。主文件共引入 35 份 TeX 路径，其中第六章新增五条。
+- 该合并提交的 GitHub commit statuses 和 workflow runs 查询均返回空列表，因此**不能宣布主工程 PDF 已完成编译，也不能认为编译失败**。已成功完成的本地编译证据仅是两组卡片的 A4 TikZ 最小文档，不应扩大结论。
