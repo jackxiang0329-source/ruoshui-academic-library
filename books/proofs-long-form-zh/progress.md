@@ -194,3 +194,5 @@
 - 数学检查：新增 **qa/verify_ch05_ch06_editorial.py**，枚举习题5.22的14组逻辑等价式×8真值，核验5.18、5.19关键真值表、数列三个极限证明所需N(ε)条件，及第六章6.3—6.10的主要奇偶性、整除和实数不等式。原著6.4第二情形的符号错误等此前已修的事实继续保留原文勘误。
 - 具体英文页码、数学反例及剩余开放问题详见 **qa/editorial_ch05_ch06_report.md**。使用 GitHub Actions 运行源码检查及 XeLaTeX，而非在用户本地制作PDF/ZIP交付文件。
 - 下一批：第七、八章英文 PDF 第 **217—294 页**。仍需逐章核查全部图文、数学术语及原稿错漏。
+
+- **本轮第三批校勘 GitHub 验收已闭环**：PR [#20](https://github.com/jackxiang0329-source/math_tran/pull/20) 已于 2026-10-22 squash merge 至 main（b1a240eb72d4fbab9bb3885b044de11342fec13a）。GitHub Actions run **39776358635** 中 `build-verify` 与 `clean-source-recompile` 两作业均实测 **success**：数学源代码回归、整书 XeLaTeX、A4 检查、远端源码 ZIP 干净目录独立复编均已完成；源码和两份 QA 报告已从远端 main 回读确认。**本轮按用户要求没有在本地生成或下载 PDF/ZIP 文件。** 此构建验收不意味着原著 330 页的逐句逐图人工出版级核对已结束。
