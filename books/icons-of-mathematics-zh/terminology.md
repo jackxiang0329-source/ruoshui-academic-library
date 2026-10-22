@@ -230,3 +230,28 @@
 | arithmetic / geometric / harmonic mean | 算术 / 几何 / 调和平均数 | 18.4 |
 | generalized tatami mats | 广义榻榻米 | 18.5 |
 | Cassini's identity | 卡西尼恒等式 | 18.6 |
+
+
+## 第19—20章新增术语（2026-10-22）
+
+| 原文 | 中文统一译名 | 章节 |
+|---|---|---|
+| rectangular / equilateral hyperbola | 直角双曲线 / 等轴双曲线 | 19 |
+| conic section | 圆锥曲线 | 19.1 |
+| asymptote | 渐近线 | 19.1 |
+| tangent line | 切线 | 19.2 |
+| Napier's inequality | 纳皮尔不等式 | 19.3 |
+| natural logarithm / logarithmic mean | 自然对数 / 对数平均数 | 19.3 |
+| hyperbolic sine / cosine | 双曲正弦 / 双曲余弦 | 19.4 |
+| hyperbolic sector / signed area | 双曲扇形 / 有向面积 | 19.4 |
+| triangular number reciprocal series | 三角形数倒数级数 | 19.5 |
+| tiling / tessellation | 平面铺砌 / 平面镶嵌 | 20 |
+| lattice / gelosia multiplication | 格子乘法 / 百叶窗乘法 | 20.1 |
+| Napier's bones / rods | 纳皮尔算筹 / 纳皮尔计算棒 | 20.1 |
+| parallelogram | 平行四边形 | 20.2 |
+| de Bruijn's rectangle theorem | 德布鲁因长方形铺砖定理 | 20.3 |
+| Pythagorean tiling | 毕达哥拉斯铺砌 | 20.4 |
+| hypotenuse grid | 斜边网格 | 20.4 |
+| dissection proof | 图形拼割证明 | 20.4 |
+| Vecten configuration | 韦克滕构型 | 20.5 |
+| Cauchy–Schwarz inequality | 柯西—施瓦茨不等式 | 20.5 |
