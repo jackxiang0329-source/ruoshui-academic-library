@@ -19,10 +19,12 @@ STAGING = [
         (r"草稿|初译|旧译|旧中文稿|旧稿|本轮|下一轮|待核对|待核验|待补绘|待绘制", "production-stage text"),
         (r"出版前须|后续必须补|仍待授权|待授权与|版式终校|编译失败", "unfinished production note"),
         (r"XeLaTeX|本译稿|本批译文|校订工作分支", "technical project note"),
+        (r"将在.{0,18}翻译|另行翻译|图形按原书图号重新绘制", "reader-facing future-work language"),
     ]
 ]
 TERMS = [
     (re.compile(r"三等边梯形"), "三边等长梯形"),
+    (re.compile(r"布拉马古普塔"), "婆罗摩笈多（Brahmagupta标准译名）"),
     (re.compile(r"风筝形四边形|风筝形图形"), "筝形"),
     (re.compile(r"(?<!长)矩形数(?!学)"), "长方形数（只用于 oblong numbers，不涉及普通矩形）"),
 ]
