@@ -354,3 +354,5 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 - [ ] 第3次需有完整书籍源码树、官方ElegantBook编译成功、A4正式全书PDF全页验收、361项中文索引新页码/交叉引用、图形原照片与译书授权审查的真实证据；**现在未完成**。
 
 详`quality-check-round26-stage1of3.md`。下轮为**第2/3次**，避免重复译录272—306页。
+
+- **模板新增实际成果：官方4.7原件已直接存档**为`elegantbook-upstream-original.cls`，与用户上传ZIP逐Git blob SHA相符（`ad8bb9ce...`）。正式`elegantbook.cls`不再是2106字符仿制类，已换成唯一一段Liberation Sans字体替换的官方4.7类；`main.tex`也切换`lang=cn`并保留原封面配色定义。**本地按正式完整导言的A4 XeLaTeX单页编译成功**，但**不是整本书**。详见`quality-check-round26-stage1of3.md`第6节；后续须保留官方原件可溯源。
