@@ -292,3 +292,10 @@ PR：https://github.com/jackxiang0329-source/math_tran/pull/5
 - 本地初编2轮+S5.3订正后2轮，A4 `ctexart`图形测试**共4轮XeLaTeX成功**，最终**2页真实A4 PDF**并逐页渲染看图，附`round27-stage2-of-3-math-qc.zip`与两种验证脚本。**不是完整ElegantBook书籍构建**。
 - GitHub树检查本书**208文件、142章节文件、39图形文件**；读取16个主入口及一级章节，**134项直接\input目标都存在**；4份index-part源码`\qidx`合计`80+94+108+79=361`项，**目前仍指向原书印刷页码**。已提交`build-official-full.sh`，用于最后阶段官方4.7类的真实整书XeLaTeX三轮预检，**只是脚本准备，尚未运行整书构建**。
 - 详细报告`quality-check-round27-stage2of3.md`。**第3/3次必须优先真实整书XeLaTeX和A4全书PDF构建、中文索引361项页码、交叉引用/图形/许可/残留；原S9.3多翼严格全等与原S9.6无缝铺砌仍未通过**。不能因轮数用完宣称出版级通过。
+
+
+## Round 29 (2026-10-22)
+
+- Inspected original physical pages 277 (S9.3) and 280 (S9.6). S9.6 now has an exact 80-face editable TikZ construction: 48 right-isosceles triangles and 32 unit-side rhombi; independent exact math and planar coverage tests passed. Solution chapter 9 gained 250 Han characters, TikZ 1786 source characters; no retranslating original pages 272-306.
+- Downloaded and checked official full-book ElegantBook Actions artifact 12423865897 from run 39773009913: 159-page A4 PDF. Automated bounding-box audit covered all 159 pages; 26 sampled pages rendered. Index has only 200/361 Chinese-source references; 161 entries still use original printed pages. This is NOT publication-level completion.
+- Appendix figure numbering corrected to A.1-A.3, index heading corrected. See quality-check-round29.md. Continue hourly work until all checks pass.

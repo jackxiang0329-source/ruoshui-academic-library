@@ -368,3 +368,9 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 - [ ] **第3/3次未做**：官方ElegantBook本书`main.tex`真实三次XeLaTeX整书构建、全A4页PDF逐页验收、361条中文译本新页码、所有图号/公式交叉引用、完整全文数学中文草稿残留及原著照片/传播许可合规核验。不得把子图PDF或目录检查算作上述任务通过。
 
 详`quality-check-round27-stage2of3.md`。最后阶段第3/3次；按质量要求做完而不是轮次数字达标。
+
+
+- [x] Round 29: original PDF p.280 S9.6 mathematical 80-piece tiling (48 right triangles + 32 rhombi) has exact coordinates, non-overlap and full-cover verification; see quality-check-round29.md.
+- [x] Actual 159-page official ElegantBook A4 PDF from Actions run 39773009913 inspected mechanically; sampled 26 pages. This proves a real whole-book build for that SHA, not full publication acceptance.
+- [ ] 161 of 361 index entries still point to original printed pages; new Chinese PDF locations must be manually verified for all entries.
+- [ ] Full 159-page visual proof, all mathematical proofs/figures, and translation/photo publication permissions remain unverified. Keep hourly QA active.
