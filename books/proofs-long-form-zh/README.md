@@ -11,3 +11,7 @@
 ### 翻译原著对照与数学审读
 
 本书虽已按官方 ElegantBook 4.7 编译并通过全书静态检查，原著逐句逐图终审仍分批推进。第一、二章的增量校勘见 [校勘报告](qa/editorial_ch01_ch02_report.md)，相应数学检查运行 `python3 qa/verify_ch01_ch02_editorial.py`。
+
+### 逐章出版前校勘进度
+
+前两章增量校勘参见 [第一、二章报告](qa/editorial_ch01_ch02_report.md)，第三、四章参见 [第三、四章报告](qa/editorial_ch03_ch04_report.md)。本轮增加独立数学回归 `python3 qa/verify_ch03_ch04_editorial.py`，并修复归纳法章原书三角形骨牌及凹多边形剖分的图义缺漏。数学有限验证、完整 PDF 编译与原文逐句人工终审是不同的验收层次。

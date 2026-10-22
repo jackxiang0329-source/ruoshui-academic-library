@@ -229,12 +229,44 @@ a_n=a_{n-1}+2a_{n-2}.
 设 $n\in\mathbb N$。把一个等边三角形分割成 $4^n$ 个全等等边小三角形，并删去最顶端的一个小三角形。证明剩余 $4^n-1$ 个小三角形能够用恰好由三个同样大小的小三角形组成的下图骨牌完美覆盖；骨牌可以旋转、翻面。
 
 \begin{center}
-\begin{tikzpicture}[scale=.7]
-\coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (1,1.732);
-\draw[elegantdeep,thick] (A)--(B)--(C)--cycle;
-\draw[elegantblue,thick] (.5,.866)--(1.5,.866)--(1,0)--cycle;
-\fill[elegantpale] (0,0)--(2,0)--(1.5,.866)--(.5,.866)--cycle;
-\node[above,font=\scriptsize] at (1,1.88) {删去的顶部小三角形};
+\begin{tikzpicture}[scale=.73,line join=round]
+% 完整按原版 PDF 第 156 页恢复 n=1、n=2 两幅小三角网格。
+\newcommand{\smalltriangulargrid}[1]{%
+  \pgfmathtruncatemacro{\lastrow}{#1-1}
+  \foreach \j in {0,...,\lastrow}{%
+    \pgfmathtruncatemacro{\lastcol}{#1-\j-1}
+    \foreach \i in {0,...,\lastcol}{%
+      \draw[black!65,thin]
+        ({\i+\j/2},{\j*0.8660254})--
+        ({\i+1+\j/2},{\j*0.8660254})--
+        ({\i+.5+\j/2},{(\j+1)*0.8660254})--cycle;
+    }%
+  }%
+  % 仅上方单位小三角形被移去，原著以灰色标记。
+  \fill[black!23]
+    ({(#1-1)/2},{(#1-1)*0.8660254})--
+    ({(#1+1)/2},{(#1-1)*0.8660254})--
+    ({#1/2},{#1*0.8660254})--cycle;
+  \draw[elegantdeep,semithick] (0,0)--(#1,0)--
+    ({#1/2},{#1*0.8660254})--cycle;
+}
+\begin{scope}[shift={(0,0)}]
+\smalltriangulargrid{2}
+\node[below,font=\small] at (1,-.23) {$n=1$};
+\end{scope}
+\begin{scope}[shift={(3.4,0)}]
+\smalltriangulargrid{4}
+\node[below,font=\small] at (2,-.23) {$n=2$};
+\end{scope}
+% 原稿所用的三连三角形骨牌：两块正立、一块倒立。
+\begin{scope}[shift={(9.2,.15)}]
+\fill[elegantblue!22] (0,0)--(2,0)--(1.5,.8660254)--
+  (.5,.8660254)--cycle;
+\draw[elegantdeep,semithick] (0,0)--(2,0)--(1.5,.8660254)--
+  (.5,.8660254)--cycle;
+\draw[elegantdeep,thin] (.5,.8660254)--(1,0)--(1.5,.8660254);
+\node[below,font=\small] at (1,-.38) {三角形骨牌};
+\end{scope}
 \end{tikzpicture}
 \end{center}
 说明：每块骨牌覆盖三个小三角形，因而 $n=1$ 时只需一块，$n=2$ 时需要五块。
@@ -244,15 +276,32 @@ a_n=a_{n-1}+2a_{n-2}.
 设 $P$ 是平面上的一个多边形，证明可将 $P$ 分割为若干三角形，且所有三角形的顶点都来自 $P$ 原有的顶点。例如，将五边形分成三个三角形。这里“多边形”按通常约定指\textbf{简单多边形}；对于自交图形应另行定义其内部。
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=.72]
-\coordinate (a) at (0,0); \coordinate (b) at (3.6,0);
-\coordinate (c) at (4.4,2); \coordinate (d) at (2.0,3.6);
-\coordinate (e) at (-.6,2.2);
-\draw[elegantdeep,very thick] (a)--(b)--(c)--(d)--(e)--cycle;
-\draw[elegantblue,thick] (a)--(c) (a)--(d);
-\foreach \p in {a,b,c,d,e}{\fill[elegantblue] (\p) circle (2pt);}
+\begin{tikzpicture}[scale=.67]
+% 原书 PDF 第 156 页：凹六边形由 3 条内部对角线分成 4 个三角形。
+\begin{scope}[shift={(0,0)}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (.55,2.3);
+\coordinate (c) at (1.65,1.80);
+\coordinate (d) at (3.05,2.45);
+\coordinate (e) at (2.70,.18);
+\coordinate (f) at (1.10,-.82);
+\draw[elegantdeep,very thick] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+\foreach \v in {a,b,c,d,e,f}{\fill[elegantblue] (\v) circle (2pt);}
+\end{scope}
+\draw[->,elegantgold,thick] (3.55,.8)--(4.2,.8);
+\begin{scope}[shift={(4.75,0)}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (.55,2.3);
+\coordinate (c) at (1.65,1.80);
+\coordinate (d) at (3.05,2.45);
+\coordinate (e) at (2.70,.18);
+\coordinate (f) at (1.10,-.82);
+\draw[elegantdeep,very thick] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+\draw[elegantblue,semithick] (b)--(f) (c)--(f) (c)--(e);
+\foreach \v in {a,b,c,d,e,f}{\fill[elegantblue] (\v) circle (2pt);}
+\end{scope}
 \end{tikzpicture}
-\caption{五边形可以分割为三个顶点均来自原多边形的三角形。}
+\caption{按原书重绘：一个具有六个顶点的凹多边形，可用三条不交叉的内部对角线分成四个三角形。}
 \end{figure}
 \end{qexercise}
 
@@ -308,7 +357,7 @@ a_n=a_{n-1}+2a_{n-2}.
 \end{qexercise}
 
 \begin{qexercise}
-阅读原著安排在本章之后的“数列导论”，然后对每个 $n\in\mathbb N$，证明以下斐波那契数列的性质：
+阅读原著提及的“数列导论”，然后对每个 $n\in\mathbb N$，证明以下斐波那契数列的性质：\footnote{\textbf{底本缺失的辅助材料：}原书习题 4.31 要求阅读本章之后的 Introduction to Sequences，但本次所附 PDF 第 158 页之后直接进入第 159 页《逻辑》（Chapter 5），没有该导论。现有题目没有给出 $F_1,F_2$ 及递推定义；如采用标准斐波那契数列，应明确另行约定 $F_1=F_2=1$，$F_{n+2}=F_{n+1}+F_n$。译稿保留原式，注明必要背景而不假装原书提供了缺失附件。}
 \begin{enumerate}[label=(\alph*)]
 \item $F_1+F_2+\cdots+F_n=F_{n+2}-1$；
 \item $F_1+F_3+F_5+\cdots+F_{2n-1}=F_{2n}$；
