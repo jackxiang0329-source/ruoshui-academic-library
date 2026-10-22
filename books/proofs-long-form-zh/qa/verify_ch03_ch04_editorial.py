@@ -89,8 +89,8 @@ def harmonic_and_tree_conditions():
             n=k.bit_length()-1
             assert harmonic>=1+Fraction(n,2),(n,harmonic)
     assert (Fraction(1,1)+Fraction(1,2)+Fraction(1,4)) < 1+Fraction(2,2)
-    assert r"\\frac13+\\cdots+\\frac1{2^n-1}" in C4
-    assert r"1+\\frac12+\\cdots+\\frac1{2^n}" not in C4
+    assert r"\frac13+\cdots+\frac1{2^n-1}" in C4
+    assert r"1+\frac12+\cdots+\frac1{2^n}" not in C4
     # Ex. 4.30: graph-theoretic tree = connected and acyclic.
     # Exhaust all simple graphs of order 1..5 and test E = V-1.
     for n in range(1,6):
