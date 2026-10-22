@@ -235,3 +235,34 @@
 | image of subset | 子集的像 | f(X) |
 | preimage / inverse image | 原像 / 逆像 | f^{-1}(Y) 不要求逆函数存在 |
 | type mismatch / ill-posed expression | 类型不匹配 / 表达式不适定 | 习题 8.9、8.30(d) |
+
+
+## 第九章《关系》术语（2026-10-22）
+
+| 英文 | 标准中文 | 说明 |
+|---|---|---|
+| relation | 关系、二元关系 | 集合 A×B 的任意子集；一般不要求输出存在或唯一 |
+| ordered pair | 有序对 | (a,b) 与 (b,a) 一般不同 |
+| partition | 划分 | 非空子集覆盖全集且两两不交 |
+| equivalence relation | 等价关系 | 自反、对称、传递 |
+| reflexive | 自反性 | 对所有 a，有 a∼a |
+| symmetric | 对称性 | a∼b 蕴涵 b∼a |
+| transitive | 传递性 | a∼b、b∼c 蕴涵 a∼c |
+| equivalence class | 等价类 | [a]={b:a∼b} |
+| class (general relation) | 类 | 不一定为等价类，不必包含代表元 |
+| well-defined | 良定义 | 相关规则须有严格类型与输入条件 |
+| modulo-5 equivalence | 模5同余 | 5 个类恰好划分整数 |
+| floor function | 下取整函数 | [n,n+1) 是相应等价类 |
+| abstraction and generalization | 抽象与一般化 | 忽略非本质细节，保留结构公理 |
+| function graph | 函数图像、有序对图像 | {(a,f(a)):a∈A} |
+| relation from A to B | 从 A 到 B 的关系 | 允许任意子集 R⊆A×B |
+| partial order / poset | 偏序关系 / 偏序集 | 自反、反对称、传递 |
+| antisymmetric | 反对称性 | a≲b 且 b≲a 推出 a=b；不同于“不对称” |
+| incomparable | 不可比较 | a≲b 与 b≲a 均不成立 |
+| Hasse diagram | 哈斯图 | 表示有限偏序的覆盖关系 |
+| cover relation | 覆盖关系 | 无严格中间元素的偏序比较 |
+| empty truth / vacuous truth | 空真 | 条件句前提失败时仍可真 |
+| congruence class | 同余类 | 等价类的整除特例 |
+| relation intersection / union | 关系交集 / 并集 | 交保留等价关系；并不一定保留传递性 |
+| source theorem correction | 原著定理校勘 | 9.5 严格表述须加入 a∈[a] 条件 |
+| mathematician Évariste Galois | 埃瓦里斯特·伽罗瓦 | 作者介绍群论史时提及 |
