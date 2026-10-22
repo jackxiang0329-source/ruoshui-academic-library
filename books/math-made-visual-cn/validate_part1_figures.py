@@ -70,7 +70,7 @@ if len(ids)!=184:
 ii = (root/"chapters/partII.tex").read_text(encoding="utf-8")
 iii = (root/"chapters/partIII.tex").read_text(encoding="utf-8")
 ii_ids = re.findall(r"\\parttwofig(?:large)?\{([^{}]+)\}",ii)
-iii_ids = re.findall(r"\\solfig\{([^{}]+)\}",iii)
+iii_ids = re.findall(r"\\solfig(?:\[[^\]]*\])?\{([^{}]+)\}",iii)
 if ii_ids != [str(x) for x in range(1,26)]:
     errors.append("Part II needs 25 consecutively numbered figures")
 if len(iii_ids)!=41 or len(set(iii_ids))!=41:

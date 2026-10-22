@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """Vector crops of Part III solution sketches from the supplied original PDF. Coordinates in PDF points."""
 from pathlib import Path
+import sys
 import fitz
-S=fitz.open('/mnt/data/数学可视化：用图像理解数学.pdf')
+# The copyrighted original PDF is intentionally not stored in this repository.
+# Regenerate crops using: python3 extract_round7_figures.py /path/to/original.pdf
+ROOT = Path(__file__).resolve().parent
+source_path = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else ROOT / "source.pdf"
+if not source_path.is_file():
+    raise SystemExit("Original source PDF not found; supply its path as argument 1.")
+S = fitz.open(source_path)
 O=Path(__file__).resolve().parent/'figures';O.mkdir(exist_ok=True)
 # (diagram id, pdf page number, source-coordinate rectangle (x0,y0,x1,y1))
 CLIPS=[

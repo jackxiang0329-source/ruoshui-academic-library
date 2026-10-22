@@ -43,7 +43,8 @@ figure_lookup = {
 figure_uses: set[str] = set()
 for source, content in sections[1:]:
     for cmd, prefix in figure_lookup.items():
-        for key in re.findall(r"\\" + cmd + r"\{([^{}]+)\}", content):
+        pattern = r"\\" + cmd + (r"(?:\[[^\]]*\])?" if cmd == "solfig" else "") + r"\{([^{}]+)\}"
+        for key in re.findall(pattern, content):
             fname = prefix + key + ".pdf"
             figure_uses.add(fname)
             if not (root / "figures" / fname).is_file():
