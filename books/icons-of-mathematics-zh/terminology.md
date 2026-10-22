@@ -59,3 +59,29 @@
 | homothetic / self-homothetic | 位似 / 自位似 | 5.4 |
 | pantograph | 比例绘图仪 | 5.1 |
 | reduction compass | 缩放圆规 | 5.1 |
+
+
+## 第6—7章新增术语（2026-10-22）
+
+| 原文术语 | 中文统一译名 | 涉及章节 |
+| --- | --- | --- |
+| cevian / Ceva's theorem | 塞瓦线 / 塞瓦定理 | 6.1 |
+| Stewart's theorem | 斯图尔特定理 | 6.1 |
+| median / centroid | 中线 / 重心 | 6.2 |
+| median triangle / medial triangle | 中线三角形 / 中点三角形 | 6.2 / 6.8 |
+| orthocenter / orthic triangle | 垂心 / 垂足三角形 | 6.3 |
+| Fagnano's problem | 法尼亚诺问题 | 6.3 |
+| angle-bisector theorem | 角平分线定理 | 6.4 |
+| incenter / inradius | 内心 / 内切圆半径 | 6.4 |
+| Gergonne point | 热尔冈点 | 6.4 |
+| circumcenter / circumradius | 外心 / 外接圆半径 | 6.5 |
+| Euler line | 欧拉线 | 6.5 |
+| aliquot triangle | 等分余量三角形（暂定） | 6.6 |
+| Ceva's theorem for circles | 圆的塞瓦定理 | 6.7 |
+| hypotenuse / legs | 斜边 / 直角边 | 7 |
+| excircle / excenter / exradius | 旁切圆 / 旁心 / 旁切圆半径 | 7.2 |
+| root mean square | 均方根（亦称二次平均数） | 7.1 |
+| contraharmonic mean | 反调和平均数 | 7.1 |
+| Pythagorean triple / primitive | 毕达哥拉斯三元组 / 本原三元组 | 7.4 |
+| subadditive | 次可加的 | 7.1 |
+| Aczél's inequality | 阿切尔不等式 | 7.6 |
