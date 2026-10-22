@@ -1,19 +1,27 @@
 name: Check book catalog
 
+# Every new or changed book triggers catalog verification, even if catalog files were untouched.
 on:
   push:
     branches: [main]
     paths:
-      - 'books/catalog.json'
+      - 'books/**'
       - 'CATALOG.md'
+      - 'AGENTS.md'
+      - 'docs/translation-workflow.md'
       - 'scripts/update_book_catalog.py'
+      - 'scripts/test_book_catalog.py'
       - '.github/workflows/book-catalog.yml'
   pull_request:
     paths:
-      - 'books/catalog.json'
+      - 'books/**'
       - 'CATALOG.md'
+      - 'AGENTS.md'
+      - 'docs/translation-workflow.md'
       - 'scripts/update_book_catalog.py'
+      - 'scripts/test_book_catalog.py'
       - '.github/workflows/book-catalog.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,5 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test catalog validation and new-book registration guard
+        run: python3 -m unittest discover -s scripts -p 'test_book_catalog.py'
       - name: Verify bilingual catalog and book directory coverage
         run: python3 scripts/update_book_catalog.py --check
