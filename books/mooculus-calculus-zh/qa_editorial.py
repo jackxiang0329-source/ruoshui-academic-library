@@ -52,6 +52,7 @@ assert r'\begin{titlepage}' in cover and r'\end{titlepage}' in cover
 assert r'\begin{tikzpicture}' in cover and r'\end{tikzpicture}' in cover
 assert '通俗易懂的' in cover and '高等数学' in cover
 assert 'Jim Fowler' in cover and 'Bart Snapp' in cover
+assert '从函数与极限到积分及其应用' in cover
 assert 'CC BY-NC-SA 3.0' in main
 assert r'\begin{document}' in main and r'\end{document}' in main
 
