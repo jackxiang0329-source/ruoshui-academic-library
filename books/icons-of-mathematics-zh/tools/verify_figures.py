@@ -19,6 +19,8 @@ EXPECTED += [f"9.{n}" for n in range(1,23)]
 EXPECTED += [f"10.{n}" for n in range(1,23)]
 EXPECTED += [f"11.{n}" for n in range(1,35)]
 EXPECTED += [f"12.{n}" for n in range(1,20)]
+EXPECTED += [f"13.{n}" for n in range(1,16)]
+EXPECTED += [f"14.{n}" for n in range(1,15)]
 refs = []
 for path in CHAPTERS:
     refs.extend(re.findall(r"\\figfromsource\{([1-9]\d*\.\d+)\}", path.read_text(encoding="utf-8")))
