@@ -308,3 +308,10 @@ PR：https://github.com/jackxiang0329-source/math_tran/pull/5
 - 本地A4 ctexart对五个caption/label与Heo文献进行了**两轮XeLaTeX**，2页PDF与交叉引用测试通过；这不是正式整书ElegantBook构建。
 - 推送触发的本书GitHub Actions（如39786802444）失败且`runner_id=0`、`steps=[]`，没有进入XeLaTeX实际步骤；同仓库catalog亦类似，根因待核。不能声称本轮已获得更新后的正式PDF。PR#5依旧open、main未合并。
 - **本轮新增译文汉字0、插图0、原著重新核对页0**；持续每小时自动质检任务仍为enabled。后续需修复整书runner并真实复编，再审全361页码、全部插图、数学、中文与授权。
+
+### 第32轮同轮增补：原图3.6.2精确数学重绘
+
+- 用户原PDF已从文件库恢复并**实际审视物理93—96页**，图3.6.2原拼合为**两份筝形各四块直角三角形、合计八块**，不是简单地把两份只分四块。每份2大2小，拼合正方形4大4小，独立SymPy+Shapely验证面积、边长、无重叠全PASS。
+- 正式已引用`figures/ch03-diagrams-round9.tex`新增纯TikZ宏、`chapters/ch03-s6.tex`新增完整坐标论证与正式图3.6.2。提交`40be7b8`、`dba1364`。正文净增**208汉字**，图源净增2106源码字符（其中161汉字主要在注释）；新绘**1组**。
+- A4 ctexart新插图**两轮XeLaTeX**、1页PDF渲染和日志核对成功；不当作完整ElegantBook。既有历史照片不入库。详见`quality-check-round32.md`第六节。
+- 完整GitHub Actions仍有启动前无runner/无步骤失败，不能宣称图号修复后全书重新编译成功。下一步先排除此阻塞，再推进3.5.4两种十二面体和361项译本页码终验。每小时任务维持启用。
