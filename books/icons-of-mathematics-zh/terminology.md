@@ -34,3 +34,28 @@
 | Garfield's trapezoid | 加菲尔德梯形 | 美国总统与勾股定理证明 |
 | Finsler–Hadwiger theorem | 芬斯勒—哈德维格定理 | 平面几何 |
 | Euler's arctangent identity | 欧拉的反正切恒等式 | 原著第3章 |
+
+## 第4—5章新增术语（2026-10-22）
+
+| 英文 | 中文译名 | 适用位置 |
+| --- | --- | --- |
+| Thales' triangle theorem | 泰勒斯三角形定理 | 4.1 |
+| Thales' proportionality theorem | 泰勒斯比例定理 | 5.1 |
+| right triangle altitude theorem | 直角三角形的斜边高定理 | 4.2 |
+| geometric mean / arithmetic mean / harmonic mean | 几何平均数 / 算术平均数 / 调和平均数 | 4.2、4.5 |
+| isoperimetric problem | 等周问题 | 4.3 |
+| Dido's theorem | 狄多定理 | 4.3 |
+| arbelos | 鞋匠刀形 | 4.4 |
+| salinon | 盐碟形 | 4.4 |
+| lune | 弓月形 | 4.9 |
+| Platonic solids | 柏拉图立体（正多面体） | 4.8 |
+| regular n-gon | 正 n 边形 | 4.7 |
+| Menelaus' theorem | 梅涅劳斯定理 | 5.2 |
+| reptile / replicating tile | 自复制拼块 | 5.3 |
+| rep-n | rep-n 拼块 | 5.3 |
+| polyomino / polyiamond | 多格骨牌 / 多三角骨牌 | 5.3 |
+| perfect tiling | 完美铺砌 | 5.3 |
+| golden bee | 黄金蜜蜂 | 5.3 |
+| homothetic / self-homothetic | 位似 / 自位似 | 5.4 |
+| pantograph | 比例绘图仪 | 5.1 |
+| reduction compass | 缩放圆规 | 5.1 |
