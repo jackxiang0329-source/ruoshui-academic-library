@@ -204,3 +204,29 @@
 | compass rose | 罗盘玫瑰图 | 16.4 |
 | magic star / magic constant | 幻星 / 幻和 | 16.5 |
 | orchard planting problem | 果园植树问题 | 16.5 |
+
+
+## 第17—18章新增术语（2026-10-22）
+
+| 原文 | 统一中文译名 | 章节 |
+|---|---|---|
+| self-similar figures | 自相似图形 | 17 |
+| iteration / fractal | 迭代 / 分形 | 17 |
+| Pythagoras tree | 毕达哥拉斯树 | 17引言 |
+| geometric series | 几何级数 | 17.1 |
+| triangular numbers | 三角形数 | 17.2 |
+| paper folding | 纸张连续对折 | 17.3 |
+| spira mirabilis / logarithmic spiral | 奇妙螺线 / 对数螺线 | 17.4 |
+| equiangular spiral | 等角螺线 | 17.4 |
+| golden spiral / Fibonacci spiral | 黄金螺线 / 斐波那契螺线 | 17.4 |
+| Archimedean spiral | 阿基米德螺线 | 17.4 |
+| Menger sponge | 门格海绵 | 17.5 |
+| Sierpiński carpet / triangle | 谢尔宾斯基地毯 / 谢尔宾斯基三角形 | 17.5—17.6 |
+| maximal non-attacking queens | 极大的互不攻击皇后布局 | 17.6 |
+| tatami mats | 榻榻米（铺席） | 18 |
+| Bhāskara's proof | 婆什迦罗的证明 | 18.1 |
+| Fibonacci numbers | 斐波那契数 | 18.2 |
+| domino tilings | 多米诺铺砖 | 18.2 |
+| arithmetic / geometric / harmonic mean | 算术 / 几何 / 调和平均数 | 18.4 |
+| generalized tatami mats | 广义榻榻米 | 18.5 |
+| Cassini's identity | 卡西尼恒等式 | 18.6 |
