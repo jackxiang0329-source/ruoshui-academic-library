@@ -54,7 +54,7 @@ for sec,page,original,cn in rows:
 idx=(chap/'index_zh.tex').read_text(encoding='utf-8')
 assert idx.count('竖直渐近线&37')==1
 assert '英文原书页码' in idx and '非按汉语拼音排序' in idx
-assert '三角不等式&26' in idx and '微积分基本定理（形式二）&210' in idx
+assert '三角不等式&26' in idx and '微积分基本定理（第二种形式）&210' in idx
 
 err=(chap/'errata_final6.tex').read_text(encoding='utf-8')
 assert '校勘记' in err and '1/4' in err
