@@ -231,4 +231,4 @@
 - 当前使用的仍是自制ElegantBook风格兼容类，**并非用户提供的官方ElegantBook 4.7**。最终排版必须按官方包迁移并复编。
 
 ### 下一轮起点
-第17章《折纸》（Paper Folding），原书印刷221页、PDF物理240页。
+第17章《自相似图形》（Self-similar Figures），原书印刷221页、PDF物理240页。
