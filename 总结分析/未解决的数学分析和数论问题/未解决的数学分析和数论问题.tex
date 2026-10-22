@@ -1,0 +1,139 @@
+% !TeX program = xelatex
+% ============================================================
+% 《未解决的数学分析和数论问题》翻译稿
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 未解决的数学分析和数论问题.tex
+%   xelatex 未解决的数学分析和数论问题.tex
+% 原著: （待补充，如 Unsolved Problems in Mathematical Analysis and Number Theory）
+% 模板来源: 《分析学中的若干问题及其历史》翻译项目
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{三千弱水}
+\date{\today}
+\zhtitle{未解决的数学分析和数论问题}
+\zhend{翻译稿}
+\entitle{Unsolved Problems in Mathematical Analysis and Number Theory}
+\enend{Translation}
+\email{1511246666@qq.com}
+\version{1.0}
+\myquote{数学是科学的皇后，数论是数学的皇后。}
+
+% -------- 问题环境（主体内容用） --------
+% 兼容源码 \begin{problem}[可选标题] 形式，按 section 编号
+\newtheorem{problem}{问题}[section]
+
+% -------- 源码所需常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\capop}{\operatorname{cap}}
+\newcommand{\supp}{\operatorname{supp}}
+\renewcommand{\div}{\operatorname{div}}
+
+% -------- 额外宏包 --------
+% elegantbook 已加载 newtxmath/newtxtext（含 amsmath），无需重复
+% 全文水印（eso-pic 直接绘制，颜色混合实现透明）
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \put(0,0){%
+    \parbox[b][\paperheight][c]{\paperwidth}{%
+      \centering
+      \rotatebox{45}{%
+        \color{gray!18}\fontsize{30}{36}\selectfont 公众号：学习资料杂货铺}}}}
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}  % \resizebox 缩放超宽公式
+% physics 包与 newtxmath 的 \Bbbk 冲突，仅手定义几个常用宏
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 修复页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+% 去掉 \em 避免 CJK 斜体问题
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+% 使用原生目录（自动带页码）
+\setcounter{tocdepth}{0}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+% -------- Part（部分）样式，与模板 green 配色一致 --------
+\titleformat{\part}[display]
+  {\bfseries\Huge}
+  {\filcenter\color{main}\Large 第\chinese{part}部分}
+  {1ex}
+  {\color{main}\bfseries\Huge\filcenter}
+\titlespacing*{\part}{0pt}{2\baselineskip}{2\baselineskip}
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 译者序
+% ============================================================
+\chapter*{译者序}
+\markboth{译者序}{}
+
+\begingroup\footnotesize
+
+\setlength{\parskip}{0.25em}
+
+数学中未解决的问题，历来是这门学科最富魅力的部分。它们像一座座尚未登顶的山峰，既标示着人类认识的边界，也指引着后来者前行的方向。本书汇集了分析学与数论两大领域中一批具有代表性的未解决问题，既有当代数学家的最新提问，也有流传百年的经典猜想，读者可以从中一窥数学前沿的概貌，感受数学研究的脉动。
+
+本书的主体由两部分构成。第一部分是著名数学家 Vladimir~G.~Maz'ya 在 2018 年发表的一篇论文中所收集的七十五个问题，涉及函数论、泛函分析、线性与非线性偏微分方程、积分算子、表面波理论等众多分支。Maz'ya 是当代最杰出的分析学家之一，他的贡献横跨容度理论、非线性位势理论、椭圆方程的正则性与渐近理论等多个方向，解决了诸如 Arnold 的斜导数问题、Fritz John 的浸没体振荡问题等一系列著名难题。因此，他提出的这七十五个问题，本身就是一个分量极重的问题清单：每一个问题的背后，都凝聚着深刻的数学洞察，都指向某个尚未被人类完全理解的结构。这些问题大多难度极高，需要研究者具备扎实的分析功底与敏锐的直觉，但它们同时也是一份难得的“研究地图”，为有志于分析学研究的读者提供了丰富的选题资源。
+
+第二部分选自 Klee 与 Wagon 的著作《平面几何与数论中的新旧未解决问题》，聚焦数论中的若干经典未解之谜。从哥德巴赫猜想、孪生素数猜想，到完美长方体问题、奇完全数问题，再到 Collatz 猜想与黎曼假设，这些问题大多有着悠久的历史与通俗的表述，却历经数百年而未获解决。它们以极简的形式承载着极深的困难，是数论这门“最古老也最年轻”的学科最生动的注脚。把这些经典问题与 Maz'ya 的分析学问题并列呈现，恰好体现了数学的统一性：分析学与数论看似分属不同领域，其核心难题却常常互相交织、互相启发——例如黎曼 zeta 函数的零点分布，既是解析数论的核心对象，又与谱理论、调和分析乃至物理中的量子混沌现象有着千丝万缕的联系。
+
+翻译本书的初衷，源于我长期以来的一个心愿：把分散于论文、讲义与各类文献中的未解决问题加以整理，形成一份结构清晰、便于检索的中文资料。未解决的问题不同于已经定论的定理，它们没有一个“标准答案”，其表述也往往随研究进展而不断修正。因此，在整理过程中，我特别注重保留问题的原始出处与当前研究状态：对于已经取得进展甚至得到解决的问题，尽量注明解决者与时间，使读者能够追踪问题的来龙去脉；对于仍然完全开放的问题，则忠实呈现其原始表述，并附上必要的数学背景说明，帮助读者理解问题为何困难、难在何处。
+
+在排版与翻译上，我沿用了此前翻译工作的成熟流程：以 XeLaTeX 配合 elegantbook 模板进行排版，保证中文与公式的协调美观；以“人机协作”的方式完成翻译与校对——先由大语言模型对英文材料进行初译，再由我逐句核对、修正术语、润色文字。数学翻译的难点在于术语的统一与表述的精确，一个细微的措辞差异，有时就会改变问题的含义，因此对每一处术语我都反复推敲，力求既符合中文数学界的通行译法，又保持原文的严谨。公式方面，则严格按照数学排版的规范处理，所有独立公式居中排版，关键结论以方框突出，以方便读者阅读与引用。
+
+本书的读者对象，是已经具备一定数学基础、希望了解数学前沿问题或寻找研究方向的本科生、研究生及数学爱好者。对于初学者，建议先阅读问题所处的章节引言与基本记号部分，了解相关背景后再进入具体问题；对于专业研究者，则可直接查阅自己关心的问题条目，书末附有的参考文献与状态标注，可以作为进一步研究的起点。当然，由于未解决问题本身的开放性，书中对问题状态的描述必然有其时效性：随着研究的推进，一些今天看来仍然开放的问题，可能在不久的将来就被攻克。这恰恰是数学的生命力所在——本书所记录的，正是数学正在生长的部分。
+
+由于本人学识有限，书中翻译与整理难免存在疏漏与不妥之处，恳请读者批评指正。若您对书中任何问题的表述、出处或研究状态有更准确的信息，或对数学分析、数论中的其他未解决问题有独到的见解，都欢迎与我交流探讨。
+
+最后，谨向各位读者致以诚挚的感谢。数学的传承，正是通过一代代人对着这些未解决问题皓首穷经、前赴后继而实现的。愿这本小书能够成为您数学旅途中的一份参考，也愿您在探索这些未解之谜的过程中，体会到数学那种“知其不可而为之”的独特美感。
+
+\begin{flushright}
+译者：三千弱水\\[0.3em]
+邮箱：1511246666@qq.com\\[0.3em]
+2026年8月
+\end{flushright}
+
+\endgroup
+
+% ============================================================
+% 正文：主体内容（由 content.tex 录入）
+% ============================================================
+\input{content.tex}
+
+% ============================================================
+% 附录：涟水中专第三次月考修订版试卷（放文档最后）
+% ============================================================
+\input{content_exam.tex}
+
+% ============================================================
+% 参考文献（按需）
+% ============================================================
+
+\end{document}
