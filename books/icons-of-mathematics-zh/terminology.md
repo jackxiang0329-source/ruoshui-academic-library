@@ -153,3 +153,28 @@
 | Blaschke–Lebesgue theorem | 布拉施克—勒贝格定理 | 12.3 |
 | Borromean rings | 博罗米安环 | 12.3 |
 | Fermat point | 费马点 | 12.4 |
+
+
+## 第13—14章新增术语（2026-10-22）
+
+| 英文原文 | 统一中文译名 | 章节 |
+|---|---|---|
+| overlapping figures | 重叠图形 | 13 |
+| carpets theorem | 地毯定理 | 13.1 |
+| knot theory | 纽结理论 | 13引言 |
+| irrationality | 无理性 | 13.2 |
+| Pythagorean triples | 毕达哥拉斯三元组 | 13.3 |
+| primitive triple | 本原三元组 | 13.3 |
+| arithmetic mean / geometric mean | 算术平均数 / 几何平均数 | 13.4 |
+| root mean square / harmonic mean | 均方根 / 调和平均数 | 13.4 |
+| Chebyshev's inequality | 切比雪夫不等式 | 13.5 |
+| sums of cubes | 立方和 | 13.6 |
+| yin and yang / taijitu | 阴与阳 / 太极图 | 14 |
+| the great monad | 大单子 | 14.1 |
+| piecewise circular curve | 分段圆弧曲线 | 14.1 |
+| triangular number | 三角形数 | 14.2 |
+| arithmetic progression | 等差数列 | 14.2 |
+| point symmetry | 中心对称 | 14.3 |
+| Putnam Mathematical Competition | 普特南数学竞赛 | 14.3 |
+| recreational mathematics | 趣味数学 | 14.4 |
+| Daisy game | 雏菊游戏 | 14.4 |
