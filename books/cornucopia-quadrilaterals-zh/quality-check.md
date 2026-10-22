@@ -384,3 +384,11 @@ https://github.com/jackxiang0329-source/math_tran/actions/runs/39728026930
 - [x] 实时核PR#5仍open未合并；本书Actions曾触发但最新被查实例runner_id=0且steps=[]，短时failure/无日志，属于执行启动前阻塞，**不能称整书编译通过**。
 - [ ] 更新后正式完整ElegantBook多轮XeLaTeX及PDF图号/文献行溢出复检；361条中文页码索引终校（最后已确认230匹配、131未匹配，改进脚本未真实复编）；剩余复杂原图、逐题数学和中文、授权与逐页出版验收。
 - [ ] 本轮未重新打开原著扫描、未新增汉字或插图，不计入逐页扫描进度。每小时质检任务仍为启用状态，不得提前停用。
+
+
+### 第32轮同轮续检：原著物理93—96页图3.6.2
+
+- [x] 从用户文件库恢复306页原扫描版，真实查看物理93—96页；查明3.6.2(a)(b)中筝形对角线相等且垂直，两只筝形按两条对角线切成八片重组单位正方形。
+- [x] 正式源码`figures/ch03-diagrams-round9.tex`追加精确可编辑TikZ图3.6.2，`chapters/ch03-s6.tex`正式置图及补全顶点坐标、面积证明；GitHub commits `40be7b8`、`dba1364`。
+- [x] SymPy独立验证原筝形两长边/对角线各1、面积1/2、大小两类三角形面积；Shapely验八片覆盖1x1、两两零重叠。A4 ctexart两轮XeLaTeX成功、1页PDF已渲染，日志无Overfull/Underfull。
+- [ ] 物理93—94页历史照片3.5.3不复制，原图3.5.4的两种菱形十二面体还需授权/可编辑三维精准重绘。全书新版ElegantBook Actions受无runner步骤阻塞，361项真实新中文索引与全部出版质量仍未通过。详`quality-check-round32.md`第六节。
