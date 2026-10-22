@@ -25,6 +25,17 @@ def source_and_diagrams():
         "0}{4.45}{a","6.25}{4.45}{c","0}{0}{b","6.25}{0}{d"))
     assert "第 280 页" in diagram
     assert "本轮结束" not in a, "Draft-like editorial language must be removed"
+    # All original Chomp example boards must be shown, not only the rules diagram.
+    chomp=C7["game-2"]
+    assert chomp.count(r"\boardstate{")==7
+    assert all(r"\boardstate{"+pos+"}" in chomp for pos in (
+        "0}{4.0}{7}{7}{7}{7}{初始",
+        "3.35}{4.0}{7}{6}{6}{6}{第1步",
+        "6.70}{4.0}{7}{6}{2}{2}{第2步",
+        "10.05}{4.0}{3}{3}{2}{2}{第3步",
+        "0}{0}{1}{1}{1}{1}{第4步",
+        "3.35}{0}{1}{0}{0}{0}{第5步",
+        "6.70}{0}{0}{0}{0}{0}{第6步：毒块"))
     assert "恒等映射" in C8["exercises-2"] and "不能证明" in C8["exercises-2"]
     assert "即使允许任意实数" in C7["exercises"]
     print("Source structure: 16 Ch7 exercises, 30 Ch8 exercises, 9/26 results, four faithfully grouped arrow diagrams: OK")
@@ -41,6 +52,20 @@ def magic_square_exact_certificate():
         assert a+6+d+10==S+10!=S
     # This is a symbolic contradiction independent of S, not only a finite test.
     print("Ch7 Exercise 7.15 exact row/column contradiction: S+10 != S")
+
+def chomp_exact_six_moves():
+    # Chomp from upper-left (row,col), both indexed from zero.
+    boards=((7,7,7,7),(7,6,6,6),(7,6,2,2),(3,3,2,2),
+            (1,1,1,1),(1,0,0,0),(0,0,0,0))
+    moves=((1,6),(2,2),(0,3),(0,1),(1,0),(0,0))
+    for j,(row,col) in enumerate(moves):
+        current=boards[j]
+        assert col <current[row] and (row,col)!=(0,0) if j<5 else (row,col)==(0,0)
+        result=tuple(size if i<row else min(size,col)
+                     for i,size in enumerate(current))
+        assert result==boards[j+1],(j,current,result,boards[j+1])
+    assert boards[-1]==(0,0,0,0)
+    print("Ch7 original PDF page 249 six Chomp moves: exact state transition check OK")
 
 def chapter7_math():
     for k in range(2,17):
@@ -110,6 +135,7 @@ def chapter8_original_arrows_and_cantor():
 if __name__=="__main__":
     source_and_diagrams()
     magic_square_exact_certificate()
+    chomp_exact_six_moves()
     chapter7_math()
     chapter8_images_preimages()
     chapter8_original_arrows_and_cantor()
