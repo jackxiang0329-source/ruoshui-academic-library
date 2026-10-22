@@ -224,3 +224,9 @@
 - 第4.3题补齐两侧各自的连续整数求和，给出第n组左侧n+1项、右侧n项，总和均为n(n+1)(2n+1)/2。
 - 新增validate_strict_math_1_4.py，使用Python标准库的精确整数/Fraction运算作为数学回归测试，覆盖第一章六个三角形数恒等式、九的幂和、斐波那契平方/立方恒等式、四个连续整数的乘积、第四章连续整数分组及二重和，以及第三章指数积分结果的代数等价。抽样或有穷枚举并不是全称命题的形式证明，正确性依据上述源码中的独立推导。
 - 本轮未宣称每张图的原始PDF裁切都逐像素通过，也不把云端成功编译等同于所有数学证明均已通过形式化验证。
+
+
+### 新六轮严格质检第1/6次：云端构建验收
+
+- GitHub源码提交4d2f9e931c983364955f8b7ce35601c8e819aff4对应本书Actions运行[39720590433](https://github.com/jackxiang0329-source/math_tran/actions/runs/39720590433)，成功完成精确算术检查、XeLaTeX编译、PDF Artifact上传与固定Release更新。
+- 最新PDF仍发布在私有仓库的固定Release：https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest 。严格新六轮中其余五轮尚未开始，不能提前计入完成。
