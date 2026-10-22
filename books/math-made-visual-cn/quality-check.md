@@ -274,4 +274,4 @@
 
 ### 第4/6轮云端验收状态
 
-- 修订已推送GitHub；验收结果须核实实际运行的图书构建、XeLaTeX、Artifact及Release步骤，未在其完成前标为成功。
+- GitHub Actions [39725536607](https://github.com/jackxiang0329-source/math_tran/actions/runs/39725536607) 的 build (math-made-visual-cn) 作业已实际 success；日志明确出现 Strict math QA 4/6 OK 与恢复250组矢量图的完整性检查信息。XeLaTeX 自动运行三轮，PDF Artifact 上传与固定 Release 覆盖更新均为 success（Release PDF 约18.4MB，上传时间2026-10-22 05:04:24 UTC）。工作流的其他图书作业不属于本次质检验收范围。
