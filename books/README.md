@@ -1,5 +1,7 @@
 # 每本书的目录
 
+**先查看 [📚 数学译著总目录](../CATALOG.md)**：提供中文书名、英文原名、作者、内容概览、当前进度与各书链接。新建书籍后必须同时注册到 [`catalog.json`](catalog.json)，运行 `python3 scripts/update_book_catalog.py` 生成索引。
+
 将 `templates/elegantbook/` 整个复制到 `books/<book-id>/`。
 
 每本书必须有自己的 `main.tex`。建议保存：
