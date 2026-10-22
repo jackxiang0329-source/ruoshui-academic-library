@@ -12,7 +12,7 @@ import sys
 
 root = Path(__file__).resolve().parent
 paths = (
-    ["main.tex","chapters/intro.tex"]
+    ["main.tex","chapters/cover.tex","chapters/intro.tex"]
     + [f"chapters/ch{n:02}.tex" for n in range(1,21)]
     + ["chapters/partII.tex","chapters/partIII.tex",
        "chapters/references.tex","chapters/index_original.tex","chapters/authors.tex"]
