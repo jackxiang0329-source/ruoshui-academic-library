@@ -10,7 +10,7 @@ on:
       - 'books/mooculus-calculus-zh/**'
       - '.github/workflows/mooculus-zh-latex.yml'
 permissions:
-  contents: read
+  contents: write
 # Keep only the newest run for each branch or pull request; all six QA rounds remain intact.
 concurrency:
   group: mooculus-zh-latex-${{ github.ref }}
@@ -69,3 +69,24 @@ jobs:
           name: mooculus-calculus-zh-a4-${{ github.run_number }}
           path: books/mooculus-calculus-zh/main.pdf
           retention-days: 14
+      # The repository is private. This release is accessible to people
+      # with repository access, and its fixed PDF URL does not expire.
+      - name: Publish checked PDF to permanent GitHub Release
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="book-mooculus-calculus-zh-latest"
+          pdf="mooculus-calculus-zh.pdf"
+          cp main.pdf "$pdf"
+          notes="《通俗易懂的高等数学》（MOOCULUS: Calculus）中文 A4 校订版。基于 ElegantBook，经全部自动质检与三轮 XeLaTeX 编译。对应提交：${GITHUB_SHA}。原著及译本遵循 CC BY-NC-SA 3.0。"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$pdf" --clobber
+            gh release edit "$tag" --notes "$notes"
+          else
+            gh release create "$tag" "$pdf" --target "$GITHUB_SHA" --title "通俗易懂的高等数学（最新编译版）" --notes "$notes" --latest=false
+          fi
+          gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx "$pdf"
