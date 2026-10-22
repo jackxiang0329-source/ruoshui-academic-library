@@ -9,6 +9,12 @@ on:
       - 'scripts/**'
       - '.github/workflows/build-pdf.yml'
   workflow_dispatch:
+    inputs:
+      book:
+        description: "Book ID to build; all builds every general book"
+        required: false
+        default: all
+        type: string
 
 permissions:
   contents: write
@@ -22,8 +28,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Compare all commits in fast successive pushes accurately
+      - name: Validate changed-book selector
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - id: detect
         shell: bash
+        env:
+          BUILD_BOOK: ${{ inputs.book || 'all' }}
         run: python3 scripts/select_changed_books.py
 
   build:
