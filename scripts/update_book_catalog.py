@@ -15,26 +15,45 @@ REQUIRED = ("id", "title_zh", "title_en", "authors", "subject", "summary",
 def validate(data):
     if data.get("schema_version") != 1 or not isinstance(data.get("books"), list):
         raise ValueError("catalog.json must have schema_version=1 and a books array")
+    if not isinstance(data.get("last_checked"), str) or not data["last_checked"].strip():
+        raise ValueError("last_checked must be a nonempty ISO date string")
+    book_root = ROOT / "books"
     ids = set()
+    required_text = ("title_zh", "title_en", "subject", "summary", "status", "qa", "notes")
     for b in data["books"]:
+        if not isinstance(b, dict):
+            raise ValueError("Each book entry must be an object")
         missing = [k for k in REQUIRED if k not in b]
         if missing:
             raise ValueError(f"Missing {missing} in book entry {b.get('id')}")
         book_id = b["id"]
-        if not book_id or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-_" for c in book_id):
+        if (not isinstance(book_id, str) or not book_id
+                or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-_" for c in book_id)):
             raise ValueError(f"Invalid stable book-id: {book_id}")
         if book_id in ids:
             raise ValueError(f"Duplicate book-id: {book_id}")
         ids.add(book_id)
-        if not isinstance(b["authors"], list) or not b["authors"]:
+        project = book_root / book_id
+        if not (project / "main.tex").is_file():
+            raise ValueError(f"Book project/main.tex missing: {book_id}")
+        if not isinstance(b["authors"], list) or not b["authors"] or any(
+            not isinstance(author, str) or not author.strip() for author in b["authors"]
+        ):
             raise ValueError(f"Authors missing for {book_id}")
+        for field in required_text:
+            if not isinstance(b[field], str) or not b[field].strip():
+                raise ValueError(f"Missing/empty {field} for {book_id}")
         for path in (f"books/{book_id}/README.md", b["progress_path"], b["qa_path"]):
-            p = ROOT / path
-            if not p.is_file() or not p.resolve().is_relative_to(ROOT.resolve()):
+            if not isinstance(path, str) or not path:
+                raise ValueError(f"Invalid path for {book_id}: {path}")
+            full_path = (ROOT / path).resolve()
+            if not full_path.is_relative_to(project.resolve()) or not full_path.is_file():
                 raise ValueError(f"Missing/invalid project link: {path}")
+    # Check ALL immediate book directories, not only those already containing main.tex.
+    # This catches newly created projects before their TeX entrypoint is added.
     unlisted = sorted(
-        p.name for p in (ROOT / "books").iterdir()
-        if p.is_dir() and (p / "main.tex").is_file() and p.name not in ids
+        p.name for p in book_root.iterdir()
+        if p.is_dir() and not p.name.startswith(".") and p.name not in ids
     )
     if unlisted:
         raise ValueError(f"Book projects missing from index: {', '.join(unlisted)}")
