@@ -300,3 +300,12 @@
 - 新增validate_strict_final_crosscheck.py：检查整书TeX源中显式花括号平衡与替换字符、不可接受草稿标记、20章102题和101个解答标题及10.5—10.6合并规则、184/25/41图调用、156条文献与索引唯一词目，并回归关键旧勘误（包括第20.7题方向修正、第18章纸张尺寸假设）。脚本接入restore_figures.sh，与过去五轮的数学验证在XeLaTeX前执行。
 - 新增validate_final_pdf.py：在GitHub XeLaTeX实际产出之后检查PDF头、是否加密、A4页面大小、150—300页的合理页数、可提取文字及关键章节。仅报告正文极少的可疑页供视觉复核，不把其当成已经过人工观察或判定是空白页。该PDF预检在上传Artifact和覆盖Release之前运行，失败时阻止错误成品发布。
 - 仍须在实际Actions构建完成后再确认完整数学与结构检查、3轮XeLaTeX以及Artifact/Release的成功状态。二进制PDF页面视觉逐页检查尚未通过本次Connector自动取回并渲染，所以不能宣称全部197页已经人工逐页审阅、全部插图逐像素相同或每条数学论证已获形式化验证。
+
+
+### 新六轮严格数学质检第6/6次：最终云端验收（2026-10-22）
+
+- 完整源码编译基线 commit：b428c4e9dba38ebe078d50607dd9d1631c0ca2b6；GitHub Actions [39729333021](https://github.com/jackxiang0329-source/math_tran/actions/runs/39729333021) 的最终 workflow conclusion=success，并且唯一图书构建作业 build (math-made-visual-cn) 全部成功。
+- 日志有明确的 Full-book QA 6/6 source OK: 102 challenges / 101 answers / 20 answer sections; 184+25+41 figure calls; 156 references / 293 index terms，且以前全部数学脚本、250组图源恢复与完整性检查均通过。
+- XeLaTeX完成3轮；最终日志过宽警告（Overfull hbox）为0；PDF书签Token not allowed与The anchor of a bookmark...重复锚点警告均为0。第9章原7.8503pt过宽段落与第二部分章节书签锚点问题均已修订。
+- 成品PDF preflight日志：Final PDF QA 6/6 OK: 197 A4 pages, 18414368 bytes, 263905 extractable nonspace characters. PDF Artifact pdf-math-made-visual-cn 上传成功，固定Release math-made-visual-cn.pdf 已于2026-10-22 05:43:12 UTC成功更新。下载链接：https://github.com/jackxiang0329-source/math_tran/releases/download/book-math-made-visual-cn-latest/math-made-visual-cn.pdf 。
+- **完成范围与限制**：六轮新一组严格质检已完成逐章原文/公式/挑战题的数学源文本核对、独立精确算术与组合枚举回归、插图调用/裁切源坐标/原图档案SHA-256验证、可编译TeX与后编PDF结构及文字可提取性检测、三轮XeLaTeX和发布。**没有完成最新私有Release PDF全部197页逐页人工图像审阅或250组矢量图逐笔像素对照**；上述工作流并非形式化证明器。这个未执行事项继续以范围限制公开记录，不得被“已完成6/6”掩盖。
