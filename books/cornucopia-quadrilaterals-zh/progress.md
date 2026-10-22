@@ -279,3 +279,5 @@ PR：https://github.com/jackxiang0329-source/math_tran/pull/5
 - **数学六组SymPy PASS**：S9.7一般因式分解；S10.1(a)共线及两条三角不等式；S10.1(b)相交线段坐标及不等式；S10.3等腰四面体对边与两条垂线；10.4代数消元；S9.6铺砌面积总量。A4 `ctexart`局部插图经历初版两轮与订正后两轮**共四轮XeLaTeX成功**，最终真实1页PDF，已渲染审查。
 - 从用户先前上传的`elegantbook.zip`取回**真正ElegantBook 4.7类文件**；官方原件SHA256 `d2cdb802b3de46b1d659d1a8eb36979aecd761402d3e95296936f433f97549eb`，原件编译因缺texgyreheros字体失败，仅在隔离本地副本将其替为Liberation Sans后，官方中文A4单页预检通过。**不是整书ElegantBook成功**，仍缺完整工程树、全书PDF和361项真实新页码索引。
 - 本地实件`round26/figure-test.pdf`、`round26/round26-stage1-of-3-math-qc.zip`；GitHub报告`quality-check-round26-stage1of3.md`。**第2/3次优先S9.3/S9.6/S10.2/S11/早期缺图；第3/3次整书真实A4 ElegantBook多轮构建、索引、数学/排版与授权出版验收**。如发现未通过项须真实说明，不能用三次次数代替质量标准。
+
+- **模板新增实际成果：官方4.7原件已直接存档**为`elegantbook-upstream-original.cls`，与用户上传ZIP逐Git blob SHA相符（`ad8bb9ce...`）。正式`elegantbook.cls`不再是2106字符仿制类，已换成唯一一段Liberation Sans字体替换的官方4.7类；`main.tex`也切换`lang=cn`并保留原封面配色定义。**本地按正式完整导言的A4 XeLaTeX单页编译成功**，但**不是整本书**。详见`quality-check-round26-stage1of3.md`第6节；后续须保留官方原件可溯源。
