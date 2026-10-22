@@ -27,7 +27,7 @@ assert s.simplify(s.integrate(4*s.exp(x)-3*x*x,(x,-1,1))-(4*s.E-4/s.E-2))==0
 assert s.simplify(s.integrate(6*x*x-2*s.log(x)+pi*s.sin(pi*x),(x,1,2))-(14-2*s.log(4)))==0
 assert r"4e-\frac4e-2" in a1[8] and r"14-2\ln4" in a1[9]
 # sin(t)/t extended at zero: derivative sign alternates at ±π.
-for interval,sign in [((-pi,-pi/2),-1),((-pi/2,pi/2),1),((pi/2,pi),1),((pi,3*pi/2),-1)]:
+for interval,sign in [((-pi,-pi/2),1),((-pi/2,pi/2),1),((pi/2,pi),1),((pi,3*pi/2),-1)]:
     midpoint=sum(interval)/2
     assert s.sign(s.N(s.sin(midpoint)/midpoint))==sign
 assert r"(-\pi,\pi)" in a1[10] and r"(-2\pi,-\pi)\cup(\pi,2\pi)" in a1[11]
