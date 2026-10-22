@@ -3,6 +3,7 @@
 Only finite regressions; they do not substitute for universal proofs or source collation.
 """
 from itertools import combinations, permutations, product
+from fractions import Fraction
 from math import factorial, gcd
 from pathlib import Path
 import re
@@ -65,7 +66,7 @@ def chomp_exact_six_moves():
                      for i,size in enumerate(current))
         assert result==boards[j+1],(j,current,result,boards[j+1])
     assert boards[-1]==(0,0,0,0)
-    print("Ch7 original PDF page 249 six Chomp moves: exact state transition check OK")
+    print("Ch7 six-move Chomp redrawing: exact transition check OK (visual identity to source remains open)")
 
 def chapter7_math():
     for k in range(2,17):
@@ -120,7 +121,8 @@ def chapter8_original_fifth_power_and_chomp_coordinates():
     for n in range(-12,13):
         y=n**5+2
         assert y-2==n**5
-        assert n**5+2 != n/5+2 if abs(n)>1 else True
+        if n!=0:
+            assert n**5+2 != Fraction(n,5)+2
     # The first Chomp example selected TikZ square (x,y)=(4,1) in a
     # 7-column/4-row grid; top-left row = 1, hence row 3, column 5.
     chomp=C7["game-2"]
