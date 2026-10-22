@@ -134,3 +134,22 @@
 | Mrs. Miniver's problem | 米尼弗夫人的问题 | 11.8 |
 | Bertrand's paradox | 伯特兰悖论 | 11.9 |
 | circular segment | 圆弓形 | 11.8 |
+
+## 第12章新增术语（2026-10-22）
+
+| 原文 | 统一中文译名 | 章节 |
+|---|---|---|
+| Venn diagram | 韦恩图 | 12 |
+| common chord / radical axis | 公弦 / 根轴 | 12.1 |
+| radical center | 根心 | 12.1 |
+| Haruki's theorem | 春木定理 | 12.1 |
+| Johnson's theorem | 约翰逊定理 | 12.1 |
+| Monge's theorem | 蒙日定理 | 12.1 |
+| Miquel's theorem / Miquel point | 米克尔定理 / 米克尔点 | 12.2 |
+| arbelos | 阿贝洛斯 | 12.2 |
+| Reuleaux triangle / polygon | 勒洛三角形 / 勒洛多边形 | 12.3 |
+| curve of constant width | 等宽曲线 | 12.3 |
+| Barbier's theorem | 巴比耶定理 | 12.3 |
+| Blaschke–Lebesgue theorem | 布拉施克—勒贝格定理 | 12.3 |
+| Borromean rings | 博罗米安环 | 12.3 |
+| Fermat point | 费马点 | 12.4 |
