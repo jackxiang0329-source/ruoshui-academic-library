@@ -1,15 +1,15 @@
 # 《数学图标：二十个关键图像的探索》中文译稿
 
-- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011）；用户提供原版PDF共347页。
-- **20个数学图标章节及其158道章末挑战题已完成第一轮中文初译**。原书印刷第1—260页（PDF物理第20—279页）已处理，书末从印刷第261页（PDF物理第280页）起的《挑战题解答》、参考文献及索引尚未翻译。
-- 译稿遵守原章节、定理、公式、证明及原图号，采用A4、XeLaTeX、ElegantBook风格排版；对源书可核实的数学/图号错误在正文和 `quality-check.md` 明确注明。
-- 主文件 `main.tex` 已输入 `chapters/ch01.tex`—`ch20.tex` 及各章 `chXX-challenges.tex`；进度 `progress.md`，质检 `quality-check.md`，术语 `terminology.md`。
-- **图1.1—20.13共387组原书插图引用**，`tools/extract_figures.py` 载有其原版PDF裁切坐标，`tools/verify_figures.py` 严格检查全部源文件的图号、图片存在性及基本有效性。完整图片ZIP在本轮聊天附件 `icons-mathematics-ch01-ch20-387-figures.zip`。
-- **GitHub目前尚缺387张PNG二进制图像文件**。用户可在本地将ZIP的 `figures/` 放入工程目录；缺图时远端Actions将主动阻止发布没有原图的残缺PDF。
-- **正式验收尚未完成**：所有题的独立数学严格质检、整书图片中文标记/必要的TikZ重绘、三轮XeLaTeX、PDF逐页视觉检查、全量源码ZIP独立复编和Release核验仍待实施。
-- `elegantbook.cls` 目前是自制的ElegantBook风格兼容类，不是用户所指定的**官方ElegantBook 4.7**；终版必须迁移并用官方样张核验。
-- 本稿仅用于有权限的私有研读与审校，原著及插图对外公开出版、改作、转载和商业使用的许可须另行确认。
+- 原著：Claudi Alsina、Roger B. Nelsen，*Icons of Mathematics: An Exploration of Twenty Key Images*（美国数学协会，2011）；用户提供原版 PDF 共347页。
+- **20章正文及158道章末挑战题已完成首轮中文初译**，覆盖原书印刷第1—260页（PDF物理第20—279页）。该状态不是整书最终翻译完成，也不表示数学/排版终校通过。
+- **书末《挑战题解答》已完成第1—6章的49道原题解答初译**：对应原书印刷第261—276页、PDF物理280—295页，放在 `solutions/sol01.tex` 至 `sol06.tex`。原著解答还列有孤立编号1.8，但原题第1章实际只有1.1—1.7；该段已保留，不计入实际原题总数。
+- **书末其余第7—20章解答、参考文献、索引与作者简介仍待处理**；全书158道题中目前49道解答初译、109道尚待初译。
+- XeLaTeX主文件 `main.tex` 已输入 `chapters/ch01.tex`—`ch20.tex`、20章题目文件，以及已完成的6个解答文件；进度详见 `progress.md`，数学/图形质检及原著勘误详见 `quality-check.md`，术语表见 `terminology.md`。
+- **原书图片现共建档417组**：正文图1.1—20.13有387组，解答附图S1.1—S6.8有30组。`tools/extract_figures.py` 保留原PDF页面和裁切坐标，`tools/verify_figures.py` 检查全部正文与解答的图号、缺图及PNG基本有效性。
+- **重要素材状态：** GitHub没有417张PNG二进制资源；既往聊天提供的387张正文图ZIP**不包含**本轮30张解答附图。本轮遵照用户指示，**不在本地生成PNG、PDF、ZIP或其他交付文件**，只直接推送GitHub UTF-8 源码和裁切映射。
+- 本项目 `elegantbook.cls` 当前仍为自制ElegantBook风格兼容类，**未迁移到指定官方 ElegantBook 4.7**。最终成品仍须全书独立数学审核、必要插图中文化/TikZ重绘、三轮XeLaTeX、PDF逐页核对与源码ZIP干净目录复编。
+- 本稿用于获许可的私人研究与校订；公开出版、传播、转载及商业使用原著和图片，需另行确认版权许可。
 
-## 接下来的翻译工作
+## 下一轮
 
-从原书印刷第261页、PDF物理第280页起逐题翻译《挑战题解答》（Solutions to the Challenges），随后处理参考文献、索引，并进行全书严格数学与排版终校。
+继续原书第7章挑战题解答，从印刷第277页、PDF物理第296页的正文开始，逐题翻译、核验公式，并直接增量推送GitHub。继续保持“不在本地生成交付文件”的做法。
