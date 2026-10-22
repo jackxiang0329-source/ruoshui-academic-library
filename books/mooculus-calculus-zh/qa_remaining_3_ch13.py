@@ -30,15 +30,17 @@ given=[
 for i,(f,l,r,w) in enumerate(given,1):eq("13.1 integral "+str(i),s.integrate(f,(x,l,r)),w)
 # The six FTC/chain-rule exercise derivatives.
 F=[
- (x*x-3*x, x*x-3*x),
- (x*x-3*x, 2*x*(x**4-3*x*x)),
- (s.exp(x*x), s.exp(x*x)),
- (s.exp(x*x), 2*x*s.exp(x**4)),
- (s.tan(x*x),s.tan(x*x)),
- (s.tan(x*x),2*x*s.tan(x**4)),
+ (x,x*x-3*x, x*x-3*x),
+ (x*x,x*x-3*x, 2*x*(x**4-3*x*x)),
+ (x,s.exp(x*x), s.exp(x*x)),
+ (x*x,s.exp(x*x), 2*x*s.exp(x**4)),
+ (x,s.tan(x*x),s.tan(x*x)),
+ (x*x,s.tan(x*x),2*x*s.tan(x**4)),
 ]
-# The first/third/fifth are direct derivatives of integral with upper x.
-for idx,(actual,expected) in enumerate(F,15):eq("13.1 FTC "+str(idx),actual,expected)
+# By FTC and the chain rule: derivative of integral_1^{upper} f(t) dt.
+for idx,(upper,integrand,expected) in enumerate(F,15):
+    actual=s.diff(upper,x)*integrand.subs(x,upper)
+    eq("13.1 FTC "+str(idx),actual,expected)
 assert r"\tan(x^2)" in a1[18] and r"2x\tan(x^4)" in a1[19]
 assert r"-\sqrt{\pi/2}<x<\sqrt{\pi/2}" in a1[18]
 assert r"|x|<(\pi/2)^{1/4}" in a1[19]
