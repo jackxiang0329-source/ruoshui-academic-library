@@ -226,3 +226,14 @@
 - **六批原书图片定位/裁切专项计划全部覆盖：481/481组，6/6批**（正文387组+解答94组）。各批91、75、90、68、63、94组，共**248组裁切坐标曾调整**（7+24+40+62+22+93）。本口径只表示英文原版图片定位、裁切层及原图完整性检查，不等于所有数学图证均已独立证明，更不等于中文版出版级图像终验。
 - **仍需作为阻断保留**：GitHub当前未入库481组PNG，缺图预检无法通过；用户指定官方ElegantBook 4.7未真正迁移，三轮XeLaTeX、A4成品PDF逐页图文比对及中文图中文字/历史照片版权、数学全图终审、ZIP独立复编没有成功证据。不得将“6/6源裁切质检已覆盖”表述成“正式中文版PDF全部插图已经验收或出版”。本次不上传英文原著/图片到GitHub，不生成用户本地交付PNG/PDF/ZIP。
 - **下一阶段不是第7批重复裁切**：先解决合法持有的原图PNG导入与TeX嵌入，替换为官方ElegantBook 4.7，再执行真实XeLaTeX三遍和逐页中文排版/全图印前验收。
+
+
+## 2026-10-23：从481组原书裁切专项转入私有GitHub完整成书（源码实际改造）
+
+- **权威书籍模板真正迁移**：在用户文件库找到2026-10-22上传的`elegantbook.zip`，取官方`elegantbook.cls`与ElegantLaTeX/ElegantBook官方仓库逐字节比对，Git blob均为`ad8bb9ce1d0669c8846cc90708901b823aedb72e`。本书原先的自制兼容类已由官方2026-05-01 **ElegantBook v4.7**替换，保留上游LPPL授权文件；主文件改为`lang=cn,chinesefont=nofont,scheme=chinese`，设Noto CJK及原封面TikZ颜色。
+- **防止缺图假成功**：`main.tex`的`\figfromsource`和`\solfigfromsource`均改为缺PNG时触发`\PackageError`，不再静默跳过。原书`tools/verify_figures.py`的481图硬阻断保留。
+- **原书私有来源校验**：本会话中对用户22MB、347页英文原PDF实际计算SHA-256`ad4b1c374a8e47676c1e4c73338dea076d72761c21b4003c5bb4f544119a2473`；以此作为唯一图片提取工作流的哈希基线。
+- **新增`tools/prepare_private_figures.py`**：以六批481个原页坐标私有生成PNG和`source_manifest.json`，拒绝覆盖已有图源；`tools/verify_private_manifest.py`按已校验的原PDF哈希、481图号、裁切坐标、像素尺寸、每图SHA-256二次验收。`figures/`已被当前项目`.gitignore`排除Git提交。
+- **新增手动触发的私有流水线**：`.github/workflows/build-icons-private.yml`，使用本私有库标签`icons-original-private`的Release附件`icons-original.pdf`或加密Secret`ICONS_SOURCE_PDF_URL`作输入，核对权威PDF哈希后依序执行图像提取、两种校验、安装官方类的TeX Gyre/Noto字体、XeLaTeX三轮、实际PDF中的481组图像数量和A4尺寸检查。仅生成七日`unreviewed`私有Artifacts，不自动作为正式版Release。通常源码检验工作流还增加官方4.7类字节指纹与Python语法检查。
+- **真实验证与局限**：用户源PDF已在本轮实际确认物理347页与SHA-256，六张关键图区域以PyMuPDF逐项试取成功。当前本地测试容器虽然有XeLaTeX，但缺少官方类调用的TeX Gyre Heros OTF，**一次官方4.7最小文档试编因系统缺字体未通过**；已在GitHub私有流水线添加`fonts-texgyre`安装。**没有成功运行过完整481图三轮XeLaTeX工作流，也没有完成最终A4逐页图文质量验收**；目前还没有在GitHub私有Release附上原书PDF，因此流水线尚缺可由GitHub runner下载的原书输入。详细步骤见`qa/private-build-handoff.md`。
+- 与本轮相关的唯一GitHub实质改动为主TeX、官方`elegantbook.cls`及许可证、两个新增私有图像工具、工作流、gitignore、书籍README/质量台账。没有覆盖现有章节、解答与用户原题库；没有向Git树上传受版权限制的整书或481张PNG。
