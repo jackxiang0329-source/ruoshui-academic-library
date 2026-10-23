@@ -26,6 +26,9 @@ FIGURES=[
  "ch08-euler-greatcircles.tex",
  "ch08-rotated-cone.tex",
  "ch08-insanity-code.tex",
+ "ch08-cube-v.tex",
+ "ch08-cylinder-area.tex",
+ "ch08-villarceau-section.tex",
 ]
 def near(a,b): return isclose(a,b,rel_tol=2e-10,abs_tol=2e-9)
 def verify_math():

@@ -126,7 +126,7 @@
 
 **翻译进度：** 十轮计划第8/10轮：前言及第1—8章全文初译（第八章9道挑战题已录入）；第9—10章未译。
 
-**质检说明：** 第八章塑性数、圆锥旋转方程、Padovan数列和Instant Insanity编码表完成独立代数抽核；新增7组TikZ示意，原图逐一复绘和整书XeLaTeX/PDF终审尚未完成。
+**质检说明：** 第八章塑性数、圆锥旋转方程、Padovan数列和Instant Insanity编码表完成独立代数抽核；新增10组TikZ示意，原图逐一复绘和整书XeLaTeX/PDF终审尚未完成。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
