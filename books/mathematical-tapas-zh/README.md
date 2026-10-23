@@ -35,3 +35,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 六轮逐页逐行严格质检
 
 九轮编号题目初译结束后，另分六轮校核数学与原书逐行完整性。第1/6轮的证实错误、实际修订、核查范围以及待验收项记录在 [`strict-quality-rounds.md`](strict-quality-rounds.md)。编号563/563并不意味着每题原书长答案均已完整译出或数学、插图、XeLaTeX已通过终审。
+
+
+六轮严格质检继续推进至**第2/6轮**（第一卷57—111、第二卷40—78）；第二轮证实错误、补译遗漏及独立数学证明见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。当前仍不是全部原书提示与答案逐行译完、563题数学终审或XeLaTeX排版验收通过的正式版本。
