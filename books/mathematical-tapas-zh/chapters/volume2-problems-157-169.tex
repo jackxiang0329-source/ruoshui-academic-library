@@ -24,6 +24,27 @@ $-LI_n\preceq\nabla^2 f(u)\preceq LI_n$，
 此类二次上、下界可用于数值最优化算法的下降步设计，
 原书还指向第二卷第219题。
 
+\tapasanswer
+\emph{译者补充的积分形式证明。}
+令 $\psi(t)=f(x+td)$。
+由链式法则和微积分基本定理，
+\[
+ f(x+d)-f(x)-\nabla f(x)^{\mathsf T}d
+ =\int_0^1
+    [\nabla f(x+td)-\nabla f(x)]^{\mathsf T}d\,\mathrm dt.
+\]
+由 Cauchy--Schwarz 不等式及 Lipschitz 条件，
+\[
+ \left|
+ f(x+d)-f(x)-\nabla f(x)^{\mathsf T}d
+ \right|
+ \le\int_0^1Lt\|d\|^2\,\mathrm dt
+ =\frac L2\|d\|^2.
+\]
+移项即得题设的二次上界和下界。
+不需要预先假定 Hessian 存在。
+
+
 \tapaproblem{158（$\star\star$）}{具有 Lipschitz 梯度的凸函数的刻画}
 设 $f:\mathbb R^n\to\mathbb R$ 是可微凸函数，$L>0$。
 证明以下条件等价：
@@ -46,6 +67,41 @@ $-LI_n\preceq\nabla^2 f(u)\preceq LI_n$，
 $y\mapsto f(y)-f(x)-\nabla f(x)^{\mathsf T}(y-x)$；
 其梯度依旧具有 Lipschitz 常数 $L$，
 且在 $y=x$ 处达到最小值。
+
+\tapasanswer
+\emph{译者补充的等价性证明。}
+为证 (i)$\Rightarrow$(ii)，
+固定 $x$，定义
+\[
+ g(y)=f(y)-f(x)-\nabla f(x)^{\mathsf T}(y-x).
+\]
+因 $f$ 凸，$g\ge0$，且 $g(x)=0$。
+在 (i) 下，$\nabla g$ 也具有
+Lipschitz 常数 $L$。
+对 $y$ 应用上一题的二次上界，
+并取 $d=-\nabla g(y)/L$，得
+\[
+ 0\le g\left(y-\frac1L\nabla g(y)\right)
+ \le g(y)-\frac1{2L}\|\nabla g(y)\|^2.
+\]
+令 $y=x'$，就得到条件 (ii)。
+
+若条件 (ii) 成立，
+分别对 $(x,x')$ 和 $(x',x)$ 应用并相加，
+左侧正好为
+$\langle\nabla f(x')-\nabla f(x),x'-x\rangle$，
+右侧为 $\|\nabla f(x')-\nabla f(x)\|^2/L$，
+即 (iii)。
+
+若 (iii) 成立，由 Cauchy--Schwarz
+\[
+ \frac1L\|\nabla f(x')-\nabla f(x)\|^2
+ \le\|\nabla f(x')-\nabla f(x)\|\,\|x'-x\|.
+\]
+当梯度差非零时约去其范数；
+为零时 (i) 自动成立。
+故 (iii)$\Rightarrow$(i)，三者等价。
+
 
 \tapaproblem{159（$\star\star$）}{确定和分类一个函数的临界点}
 设 $H$ 为 Hilbert 空间，$a\in H\setminus\{0\}$，
@@ -74,6 +130,26 @@ $u$ 为严格局部（亦为全局）极大点，
 $v$ 为严格局部（亦为全局）极小点。
 \tapascomment 利用 $f(-x)=-f(x)$ 可将两个临界点的类型相互对应。
 
+\tapasanswer
+\emph{译者补充的全局极值论证。}
+由 Cauchy--Schwarz 不等式，
+\[
+ |f(x)|=|\langle a,x\rangle|e^{-\|x\|^2}
+ \le\|a\|\,r e^{-r^2},\qquad r=\|x\|.
+\]
+实函数 $r\mapsto r e^{-r^2}$
+在 $r=1/\sqrt2$ 达到唯一正最大值，
+因为其导数是
+$(1-2r^2)e^{-r^2}$。
+在 $x=u=a/(\sqrt2\|a\|)$
+两次不等式均取等号，
+在 $x=v=-u$ 取得全局最小值；
+除了这两个方向及半径，
+等号无法成立。因此 $u$、$v$
+分别为唯一的严格全局最大点和最小点，
+也从全局层面核验了 Hessian 给出的分类。
+
+
 \tapaproblem{160（$\star\star$）}{$-\log\det$ 函数的凸性和微分}
 设 $\Omega\subset S_n(\mathbb R)$ 为对称正定矩阵的开凸锥，
 定义
@@ -100,6 +176,32 @@ $v$ 为严格局部（亦为全局）极小点。
  D^3f(A)(H,H,H)=-2\operatorname{tr}(T^3),
 \]
 故 $\alpha=2$ 可行。
+\par\noindent\textbf{译者补充的严格凸性与自协调常数证明。}
+对 $A\succ0$、$H\in S_n(\mathbb R)$，
+记 $T=A^{-1/2}HA^{-1/2}$。
+由二阶微分公式
+\[
+ D^2f(A)(H,H)=\operatorname{tr}(T^2)
+             =\sum_{j=1}^n\lambda_j(T)^2.
+\]
+当 $H\ne0$ 时，$T\ne0$，上式严格为正；
+故在正定锥的每条非退化线段上
+$f=-\log\det$ 严格凸。
+对三阶微分，
+\[
+ |D^3f(A)(H,H,H)|
+ =2|\operatorname{tr}(T^3)|
+ \le2\sum_j|\lambda_j(T)|^3
+ \le2\left(\sum_j\lambda_j(T)^2\right)^{3/2}.
+\]
+最后一步是有限维序列的
+$\ell^3$ 范数不大于 $\ell^2$ 范数，
+故自协调不等式可取精确的
+统一常数 $\alpha=2$。
+当 $n=1$、$T\ne0$ 时取等号，
+所以对所有维数与矩阵都通用的
+系数 $2$ 不能进一步降低。
+
 \tapascomment 对 $A\ne B$ 正定、$0<\lambda<1$，有
 \[
  \det(\lambda A+(1-\lambda)B)>
@@ -130,10 +232,18 @@ $\log(1+t)=t-\frac12t^2+o(t^2)$，得
  +o(\|H\|_F^2).
 \]
 这里的符号与 $\frac12$ 系数都经过独立推导。
-\emph{校勘说明：}源书答案切换到 $\log\det$
-的 Taylor 展开；不可把它与 $-\log\det$ 的公式混用。
-原版PDF文字提取层的分母不清晰时，
-以此推导为数学核验依据；未声称已经取得作者勘误。
+\emph{原书印式核验（PDF物理第167页）：}
+原印从 $f=-\log\det$ 的二阶微分
+转而给出 $\log\det(A+H)$ 的 Taylor 式；
+该印式二次项系数写为
+$-\operatorname{tr}(A^{-1}HA^{-1}H)$，
+\textbf{确实缺少因子 $1/2$}，
+不是PDF提取层的歧义。
+本译稿上方已按二阶Taylor公式写成
+$-\frac12\operatorname{tr}(A^{-1}HA^{-1}H)$，
+另明确列出了 $f=-\log\det$ 对应的正二次项。
+这属于对原印公式的独立数学勘误，
+不能冒称已由出版社或作者正式确认。
 
 \tapaproblem{161（$\star\star$）}{利用凸优化求负定矩阵的逆}
 在 $S_n(\mathbb R)$ 中以
