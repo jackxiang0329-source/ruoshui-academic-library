@@ -35,7 +35,7 @@ FORBIDDEN_TERMS = (
 
 
 def is_escaped(source, i):
-    return len(source[:i]) - len(source[:i].rstrip("\\")) % 2 == 1
+    return (len(source[:i]) - len(source[:i].rstrip("\\"))) % 2 == 1
 
 
 def split_tex_comment(line):
