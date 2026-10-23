@@ -95,3 +95,10 @@
 第一卷第2章原书提示168条已录入。第3章答案/评注截至第3/6轮累计160个不同编号，本轮第240—276题新增31个真正存在的原书编号，现总数为**191个**。新增volume1-original-answers-240-257.tex与volume1-original-answers-258-276.tex均已直接推送GitHub并由main.tex引用，源PDF编号对照无漏号。
 
 原书第242、261、262、266题的数学及印式问题，另有第248、258、268题的独立核验，均登记于[answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下轮第5/6轮继续第277—319题。XeLaTeX成品PDF和图形视觉终审仍未完成。
+
+
+## 原书答案与评注专项：六轮第5轮
+
+原书第一卷第2章实际168条提示已译入。第3章答案/评注从第1题至第276题范围此前累计191个不同原印题号，第5/6轮在第277—319题范围再补30个真实编号，现累计**221个**，新增chapters/volume1-original-answers-277-294.tex与chapters/volume1-original-answers-296-319.tex均已接入main.tex，源PDF编号完全对应。
+
+本轮第300题特征向量零化、第303题矩阵序中的无最大下界反例、第314题带权平方和闭性及第278/284/294题重要数学条件均已核对。详细台账：[answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下一轮6/6：第一卷第320—333题及原书第3章结尾。成品PDF XeLaTeX、原图/TikZ、第二卷补全仍未完成。
