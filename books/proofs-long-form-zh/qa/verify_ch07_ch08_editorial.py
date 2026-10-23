@@ -123,10 +123,9 @@ def chapter8_original_fifth_power_and_chomp_coordinates():
         assert y-2==n**5
         if n!=0:
             assert n**5+2 != Fraction(n,5)+2
-    # The first Chomp example selected TikZ square (x,y)=(4,1) in a
-    # 7-column/4-row grid; top-left row = 1, hence row 3, column 5.
+    # Original first Chomp example: row lengths 5,5,5,3; choose row 2 column 3.
     chomp=C7["game-2"]
-    assert "选第 $3$ 行第 $5$ 列" in chomp
+    assert "选第 $2$ 行第 $3$ 列" in chomp
     assert "选择 $(5,2)$ 格" not in chomp
     print("Ch8: original fifth-power inverse exercise and corrected Chomp row labels OK")
 
