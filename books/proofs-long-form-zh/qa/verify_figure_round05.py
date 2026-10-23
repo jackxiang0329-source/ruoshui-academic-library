@@ -49,7 +49,7 @@ def function_definition_and_original_examples():
 
 def four_squared_graphs():
     assert CH1.count(r"\eightFourParabolas")==1
-    assert FIG.count(r"\eightParabolaPanel{")==5  # macro declaration + 4 panels
+    assert FIG.count(r"\eightParabolaPanel{")==4  # exactly four distinct plot calls
     for signature in (r"{$f:\mathbb R\to\mathbb R",r"{$g:\mathbb R_+\to\mathbb R",
                       r"{$h:\mathbb R\to\mathbb R_+",r"{$k:\mathbb R_+\to\mathbb R_+"):
         assert signature in FIG,signature
