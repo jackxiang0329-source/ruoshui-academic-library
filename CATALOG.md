@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-23。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：6 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：7 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -13,7 +13,8 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。 | 九轮翻译第4/9轮：第一卷第1—148题、第二卷第1—104题，累计252/563个编号条目完成中文初译（44.76%）；原书相应提示、答案、评注已随题译录，独立数学终审及完整前言尚未完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。 |
+| [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十轮计划已启动：前言及第1章§1.1十个例子完成中文初译，§1.2起未译。 |
 
 ## 二、逐书介绍与资源
 
@@ -113,6 +114,22 @@
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 原书翻译权仍由权利人保留，本稿为私有研究校订用途；仅在GitHub更新源码和台账，不在本地生成PDF或ZIP。第9/9轮将完成第一卷297—333题、第二卷209—230题。
+
+### 7. 《数学太空漫游：21世纪的立体几何》
+
+**英文原名：** *A Mathematical Space Odyssey: Solid Geometry in the 21st Century*（2015）  
+**原著作者：** Claudi Alsina、Roger B. Nelsen  
+**学科方向：** 立体几何与数学可视化
+
+**内容简介：** 以计数、表示、剖分、平面截面、相交、迭代、运动、投影及折叠与展开为主线，研究多面体、棱柱、棱锥、圆柱、圆锥和球的几何性质，附挑战题、解答、文献及索引。
+
+**翻译进度：** 十轮计划已启动：前言及第1章§1.1十个例子完成中文初译，§1.2起未译。
+
+**质检说明：** 首批代数公式已抽样核验；原书图1.1.1—1.1.11尚未正式复原，三遍XeLaTeX与完整PDF质检待执行。
+
+**源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 源码存于私有仓库，保留原始来源；当前无核实的正式PDF Release，未表示取得公开出版授权。
 
 ## 三、后续新增图书的维护方法
 

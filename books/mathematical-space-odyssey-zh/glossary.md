@@ -1,0 +1,23 @@
+# 全书术语表（持续维护）
+
+| English | 中文统一术语 |
+|---|---|
+| solid geometry | 立体几何 |
+| convex polyhedron | 凸多面体 |
+| Platonic solid | 柏拉图立体／正多面体 |
+| prism | 棱柱 |
+| pyramid | 棱锥 |
+| dissection | 剖分 |
+| plane section / cross-section | 平面截面／截面 |
+| intersection | 相交、交集（随上下文） |
+| enumeration | 计数 |
+| iteration | 迭代 |
+| projection | 投影 |
+| folding / unfolding | 折叠／展开 |
+| cylinder | 圆柱 |
+| cone | 圆锥 |
+| sphere | 球（体）／球面（视语境） |
+| bicylinder / tricylinder | 双圆柱体／三圆柱体 |
+| groin vault | 交叉拱顶 |
+| Euler brick / perfect box | 欧拉砖／完美长方体 |
+| arithmetic–geometric mean inequality | 算术—几何平均值不等式（AM–GM） |
