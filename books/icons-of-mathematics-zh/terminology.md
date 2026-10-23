@@ -76,7 +76,7 @@
 | Gergonne point | 热尔冈点 | 6.4 |
 | circumcenter / circumradius | 外心 / 外接圆半径 | 6.5 |
 | Euler line | 欧拉线 | 6.5 |
-| aliquot triangle | 等分余量三角形（暂定） | 6.6 |
+| aliquot triangle | 定比分割三角形 | 第6.6节按三边定比分点作塞瓦线形成的中央小三角形；属说明性译名，原词同时保留 |
 | Ceva's theorem for circles | 圆的塞瓦定理 | 6.7 |
 | hypotenuse / legs | 斜边 / 直角边 | 7 |
 | excircle / excenter / exradius | 旁切圆 / 旁心 / 旁切圆半径 | 7.2 |
