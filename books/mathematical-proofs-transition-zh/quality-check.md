@@ -99,3 +99,10 @@
 - 第11章11.30题中仅列出八个 \(A_a,\ldots,A_h\) 但设 \(A=\{a,b,c\}\) 且未指定 \(g:A\to\mathcal P(A)\) 的对应关系，题目形式存在可能的逻辑缺口；该题应独立复核，不能擅自填答案。
 - 定理11.21原文举例 \(f(0.1234)=\{1,20,300,4000\}\) 略去了所有后续零数字会引入的集合元素0；中文按实际定义记为包含0，属原书例子细节勘误，须严审决定注记方式。
 - 本轮定理的跨章引用、每道证明的数学充分性、19份源码字符与源PDF逐题逐项一致性、TikZ图形忠实度、XeLaTeX三轮及干净复编、生成PDF的分页溢出都**尚未验收**。不得以静态结果替代这些检查。
+
+## 第5/10轮远端CI状态（2026-10-23）
+
+- 第5轮台账提交：`f1abf6561d24b6bfcb3b554a2af79fc1ad9e91db`，在GitHub main，源码提交在该提交祖先之中。
+- [Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/39937727509)：`failure`；任务`discover`失败、`build`跳过，**没有生成可验收PDF**。
+- [Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39937727495)：`failure`。两任务的Job日志接口均返回404 BlobNotFound，暂不能确定失败来自GitHub服务/runner、目录检查还是本书源码本身，需后续独立排查。
+- 无三轮XeLaTeX、独立复编、PDF排版/逐图数学终审合格声明；不要将GitHub已推源码写成已发行成品。

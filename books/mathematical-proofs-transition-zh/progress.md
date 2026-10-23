@@ -96,3 +96,10 @@
 - 第12章局部校勘：12.85原PDF为 \(M<p_{n+1}^2\)，不是 \(M<p_{2n+1}\)；第12.76为故意待补的原著习题，第12.72题为“评析错误证明”，两者的原始性质均保留。
 - **当前只完成中文初译、编号完整性与局部公式核验，不代表各题严格逐行准确、数学正确性终审通过。** GitHub Actions 编译、三轮XeLaTeX、A4版面与图形验收尚待独立确认。
 - 下一轮第6/10轮从第13章《组合数学中的证明》（原书327页、PDF物理344页）开始，随后第14章《微积分中的证明》。
+
+## 第5/10轮远端CI状态（2026-10-23）
+
+- 第5轮台账提交：`f1abf6561d24b6bfcb3b554a2af79fc1ad9e91db`，在GitHub main，源码提交在该提交祖先之中。
+- [Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/39937727509)：`failure`；任务`discover`失败、`build`跳过，**没有生成可验收PDF**。
+- [Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39937727495)：`failure`。两任务的Job日志接口均返回404 BlobNotFound，暂不能确定失败来自GitHub服务/runner、目录检查还是本书源码本身，需后续独立排查。
+- 无三轮XeLaTeX、独立复编、PDF排版/逐图数学终审合格声明；不要将GitHub已推源码写成已发行成品。
