@@ -1,0 +1,118 @@
+% 第12章第12.4节 欧几里得算法（原著312—315页）
+\section{欧几里得算法}\label{sec:euclidean-algorithm}
+前一节给出最大公因数的定义和两种刻画，但这些结论并不直接告诉我们怎样高效计算。下面介绍归功于欧几里得的\emph{辗转相除法}，又称\emph{欧几里得算法}。
+
+首先，$\gcd(a,0)=|a|$（$a\ne0$），而
+\[
+\gcd(a,b)=\gcd(a,-b)=\gcd(-a,b)=\gcd(-a,-b).
+\]
+因此只需考虑 $0<a\le b$ 的正整数。
+
+\noindent\textbf{引理 12.9}\quad 设 $a,b$ 是正整数，且
+\[
+b=aq+r,\qquad0\le r<a.
+\]
+则
+\[
+\gcd(a,b)=\gcd(r,a).
+\]
+\begin{proof}
+若整数 $c$ 同时整除 $a,b$，则 $c\mid(b-aq)=r$，所以 $c$ 也是 $r,a$ 的公因子。反过来，若 $c$ 同时整除 $r,a$，则 $c\mid(aq+r)=b$，也就是 $a,b$ 的公因子。因此这两对整数具有完全相同的正公因子，最大公因数相等。
+\end{proof}
+
+由带余除法定理，依次进行
+\[
+\begin{aligned}
+b&=aq_1+r_1,&0&\le r_1<a,\\
+a&=r_1q_2+r_2,&0&\le r_2<r_1,\\
+r_1&=r_2q_3+r_3,&0&\le r_3<r_2,\\
+&\vdots&&\\
+r_{n-2}&=r_{n-1}q_n+0.&
+\end{aligned}
+\]
+若第一次的余数已为 $0$，则 $\gcd(a,b)=a$。否则不断重复，余数构成严格递减的非负整数列，故必在有限步内出现余数 $0$。引理~12.9 表明
+\[
+\gcd(a,b)=\gcd(a,r_1)=\gcd(r_1,r_2)=\cdots
+=\gcd(r_{n-1},0)=r_{n-1}.
+\]
+也就是说，\emph{最后一个非零余数就是原来两个数的最大公因数}。
+
+\noindent\textbf{例 12.10}\quad 用欧几里得算法求 $\gcd(374,946)$。
+
+\noindent\textbf{解}\quad 依次计算：
+\[
+\begin{aligned}
+946&=374\cdot2+198,\\
+374&=198\cdot1+176,\\
+198&=176\cdot1+22,\\
+176&=22\cdot8+0.
+\end{aligned}
+\]
+最后的非零余数为 $22$，故 $\gcd(374,946)=22$。\hfill$\diamond$
+
+由定理~12.7，最大公因数总可以表示为两个整数的整数线性组合：
+\[
+\gcd(a,b)=as+bt
+\]
+（$s,t\in\mathbb Z$）。欧几里得算法不仅能求最大公因数，还能通过\emph{逆向代入}找到这样的 $s,t$。
+
+设最后一个非零余数为 $r_{n-1}$。把倒数第二个除法式改写为
+\[
+r_{n-1}=r_{n-3}-r_{n-2}q_{n-1}.
+\]
+再由前一步关系写出 $r_{n-2}$ 并代入。如此逐次消去各个余数，最终得到 $r_{n-1}=as+bt$。
+
+\noindent\textbf{例 12.11}\quad 对 $a=374,b=946$，求整数 $s,t$，使
+\[
+374s+946t=\gcd(374,946).
+\]
+
+\noindent\textbf{解}\quad 沿用例~12.10 的计算，向后回代：
+\begin{align*}
+22&=198-176\\
+&=198-(374-198)\\
+&=2\cdot198-374\\
+&=2(946-2\cdot374)-374\\
+&=2\cdot946-5\cdot374.
+\end{align*}
+故可取 $s=-5,t=2$。\hfill$\diamond$
+
+系数 $s,t$ 一般并不唯一。例如如果 $d=as+bt$，那么
+\[
+d=a(s+b)+b(t-a)
+\]
+同样成立。
+
+\subsection*{第 12.4 节习题}
+\begin{enumerate}
+\item[\textbf{12.37}] 用欧几里得算法计算以下每一对整数的最大公因数：
+（a）$51,288$；（b）$357,629$；（c）$180,252$。
+\item[\textbf{12.38}] 对习题~12.37 的每一对数，求整数 $x,y$ 使
+\[
+\begin{array}{ll}
+\text{（a） }\gcd(51,288)=51x+288y,&
+\text{（b） }\gcd(357,629)=357x+629y,\\
+\text{（c） }\gcd(180,252)=180x+252y.&
+\end{array}
+\]
+\item[\textbf{12.39}] 若整数 $a,b$ 不全为零，证明存在无穷多组整数 $(s,t)$ 满足
+\[
+\gcd(a,b)=as+bt.
+\]
+\item[\textbf{12.40}] 若 $a,b$ 不全为零，$d=\gcd(a,b)$，证明整数 $n$ 是 $a,b$ 的线性组合当且仅当 $d\mid n$。
+\item[\textbf{12.41}] 已知某个整数 $m$ 与整数 $n>1$ 满足
+\[
+n\mid(35m+26),\qquad n\mid(7m+3).
+\]
+求 $n$。
+\item[\textbf{12.42}] 若 $a,b$ 不全为零，设 $d=\gcd(a,b)$、$a=a_1d$、$b=b_1d$，证明
+\[
+\gcd(a_1,b_1)=1.
+\]
+\item[\textbf{12.43}] 若 $a,b,c,m,n\in\mathbb Z$，$m,n\ge2$，且 $a\equiv b\pmod m$、$a\equiv c\pmod n$，$d=\gcd(m,n)$，证明 $b\equiv c\pmod d$。
+\item[\textbf{12.44}] 习题~12.36 证明了对正整数 $a,b,c$，$\gcd(a,b,c)=\gcd(\gcd(a,b),c)$。证明存在整数 $x,y,z$，使
+\[
+\gcd(a,b,c)=ax+by+cz.
+\]
+\item[\textbf{12.45}] 用欧几里得算法求正整数 $a,b$ 的最大公因数时，如果某一步得到的余数 $r_i$ 为素数，关于 $\gcd(a,b)$ 能得出什么结论？
+\end{enumerate}
