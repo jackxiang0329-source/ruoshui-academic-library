@@ -41,3 +41,21 @@
 | n-admissible number | n 维可容许数 |
 | stella octangula | 八角星形体 |
 | exhaustion method | 穷竭法 |
+
+| plane section / cross-section | 平面截面／截面 |
+| prismatoid | 棱台体 |
+| prismoid | 广义棱台 |
+| midsection | 中截面 |
+| prismoidal formula | 棱台公式 |
+| Cavalieri's principle | 卡瓦列里原理 |
+| Zu Geng's principle | 祖暅原理 |
+| right tetrahedron | 直四面体／三直角四面体 |
+| de Gua's theorem | 德瓜定理 |
+| Commandino's theorem | 科曼迪诺定理 |
+| conic section | 圆锥曲线 |
+| focus / directrix | 焦点／准线 |
+| eccentricity | 离心率 |
+| great circle | 大圆 |
+| circumsphere | 外接球 |
+| parallelepiped law | 平行六面体定律 |
+| spherical cap / spherical segment | 球冠／球带体 |
