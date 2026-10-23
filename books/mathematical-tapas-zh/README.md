@@ -57,3 +57,12 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 已依据第一卷原书第2章（PDF物理第110—114页），核对并补译第1—110题范围内原书全部53条真实存在的提示；三个独立LaTeX文件已经接入主文件“原书提示”章节。提示编号、原印数学疑误与后续待补内容见 [source-completeness-progress.md](source-completeness-progress.md)。
 
 这不代表第一卷剩余提示、原书解答、第二卷长评注、TikZ原图及完整XeLaTeX成品PDF均已通过验收。
+
+
+## 第一卷原书提示全章补译完成
+
+第一卷原版PDF物理第110—129页的原书第2章《Hint(s)》共有**168个实际存在的提示条目**，现已按照原著稀疏题号完整译为八份中文LaTeX章节，并接入main.tex。源PDF题号与GitHub八份源码逐项对照一致。详细台账见 [source-completeness-progress.md](source-completeness-progress.md)。
+
+**特别纠错**：第一卷第117题最高阶矩的原印右端是1，此前旧中文稿误录成0而错误否定原书结论；现已查阅PDF页图修复题目、证明和旧勘误记录。不能继续引用旧零函数反例。
+
+当前“提示168/168条”仅代表原书独立提示章节的中文录入与编号核对完成，**不代表第一卷第3章答案、二卷长评论、TikZ原图或XeLaTeX PDF终审通过**。
