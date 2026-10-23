@@ -34,7 +34,8 @@ def audit_complete_includes_and_count():
     assert main.count(r"\tableofcontents") == 1
     assert r"\documentclass[cn,simple]{elegantbook}" in main
     assert r"\geometry{a4paper," in main
-    assert r"\begin{tikzpicture}[remember picture,overlay]" in main
+    assert r"\input{cover/proof-cover.tex}" in main
+    assert source("cover/proof-cover.tex")
     cls = source("elegantbook.cls")
     assert r"\ProvidesClass{elegantbook}[2026/05/01 v4.7 ElegantBook document class]" in cls
     assert r"\LoadClass[a4paper,oneside]{book}" in cls
