@@ -107,6 +107,7 @@ def source_three_set_venn_masks():
 def source_cartesian_plots():
     assert r"原书第 86 页的对应表格如下" in ch32
     assert r"\foreach \col in {1,2,3}" in ch32
+    assert r"(1.65*\col-.73,.66)--(1.65*\col+.73,.66)" in ch32
     assert r"\foreach \x in {-5,...,5}" in ch32
     assert r"\foreach \y in {-4,...,4}" in ch32
     assert len([(i,j) for i in range(-5,6) for j in range(-4,5)])==99
