@@ -81,3 +81,10 @@
 第一卷第2章原书提示共168条已录入。第一卷第3章答案与评注，既有1—98范围57条、99—148范围41条，本轮149—201范围32条，现累计**130个原书稀疏编号**。新文件chapters/volume1-original-answers-149-178.tex与chapters/volume1-original-answers-179-201.tex已写入GitHub并由main.tex引用。
 
 第160、174题新发现的原印数学问题和第161题旧误判正式撤销已同步质检台账；详细原书编号清单在 [answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下一轮检查第202—239题。本记录不代表PDF已成功编译，亦不代表长答案及配图完全终审。
+
+
+## 原书答案与评注专项：六轮第3轮
+
+第一卷独立原书提示已完成168/168条。原书第3章答案与评注前两轮累计130个题号，第3/6轮新增第202—239题范围内原书真实30个答案/评注编号，累计**160个不同编号**，均已接入main.tex。第238题错误转录遗漏平方根已修复；第208、234题原印问题已单独勘误。
+
+六轮内容与数学证明见[answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下一轮第240—276题的实际答案与评注。TikZ、XeLaTeX成品PDF验收均未完成。
