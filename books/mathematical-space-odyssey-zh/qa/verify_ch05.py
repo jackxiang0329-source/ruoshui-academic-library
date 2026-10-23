@@ -74,7 +74,7 @@ def verify_math()->None:
     di=ds/sqrt(2+phi)
     vol_d=dd**3*(15+7*sqrt(5))/4
     vol_i=di**3*5*(3+sqrt(5))/12
-    assert vol_i>vol_d>0
+    assert vol_d>vol_i>0
 
 def verify_source()->None:
     chapters=[ROOT/"chapters"/p for p in CHAPTER_FILES]
