@@ -27,11 +27,11 @@
 
 **翻译进度：** 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。
 
-**质检说明：** 已完成上一组六轮专项检查；新一组第1—3轮完成，第4—6轮尚未开始。250组图形的中文版PDF逐像素核对尚未全部完成。
+**质检说明：** 数学解答6批累计40道实质补强、原书插图6批481/481组裁切审校完成（共248组坐标调整）。本轮成书阶段已安装与用户权威ZIP逐字节一致的官方ElegantBook 4.7，修复缺PNG时静默丢图问题；新增私有PDF→481幅PNG及SHA-256来源清单→三轮XeLaTeX→实际PDF A4及图像数量检查的手动GitHub Actions流水线。源书347页PDF SHA-256已实际核验；仓库仍缺481幅PNG及私有Release原书资产，云端真实三轮编译未执行成功，图中文字中文化/版权/成品PDF逐页终检尚未完成。
 
 **源文件：** [本书工程](books/math-made-visual-cn/) · [进度台账](books/math-made-visual-cn/progress.md) · [质检记录](books/math-made-visual-cn/quality-check.md)
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)
-**说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
+**说明：** 2026-10-23直接推送官方ElegantBook4.7（Git blob ad8bb9ce1d0669c8846cc90708901b823aedb72e）、两个显式缺图错误宏、私有提图与逐PNG哈希验证工具、手动build-icons-private.yml及qa/private-build-handoff.md。实际私有GitHub构建需先在标签icons-original-private的私有Release附上icons-original.pdf（或配置ICONS_SOURCE_PDF_URL Secret），本轮未将原书PDF/PNG入Git；不得视为正式出版完成。
 
 ### 2. 《通俗易懂的高等数学》
 
