@@ -20,7 +20,7 @@
 \emergencystretch=1.5em
 \setlist[enumerate]{leftmargin=2.5em,itemsep=3pt,topsep=5pt}
 \renewcommand{\proofname}{证明}
-% 有原著用户本地 PDF 时执行 tools/extract_figures.py 导出图像。
+% 严格模式：所有原书图必须在编译前由私有流水线合法提取，不允许缺图时静默省略。
 % 书籍图像来源与未核验范围记录在 quality-check.md；Private CI 不存储原始书籍。
 \newcommand{\figfromsource}[1]{%
   \IfFileExists{figures/fig-#1.png}{%
@@ -29,7 +29,9 @@
       \includegraphics[width=.94\linewidth,height=.40\textheight,keepaspectratio]{figures/fig-#1.png}
       \caption{}\label{fig:#1}
     \end{figure}%
-  }{}%
+  }{%
+    \PackageError{icons-of-mathematics}{Missing source image figures/fig-#1.png}{Extract and verify all 481 figures from the authorized original PDF before compiling.}%
+  }%
 }
 % 原书书末《挑战题解答》专用插图，按S章号.图号保持原书编号。
 \newcommand{\solfigfromsource}[1]{%
@@ -39,7 +41,9 @@
       \includegraphics[width=.94\linewidth,height=.38\textheight,keepaspectratio]{figures/fig-#1.png}
       \caption*{图 #1}\label{fig:#1}
     \end{figure}%
-  }{}%
+  }{%
+    \PackageError{icons-of-mathematics}{Missing source image figures/fig-#1.png}{Extract and verify all 481 figures from the authorized original PDF before compiling.}%
+  }%
 }
 \begin{document}
 \frontmatter
