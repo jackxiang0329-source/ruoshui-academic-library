@@ -34,7 +34,7 @@ def diagrams_and_full_book_sources():
     tex_refs=re.findall(r"\\input\{([^}]+)\}",MAIN)
     assert len([x for x in tex_refs if x.startswith("chapters/")])==55
     assert len([x for x in tex_refs if x.startswith("figures/")])==3
-    all_sources={ROOT/ (x+".tex") for x in tex_refs}
+    all_sources={ROOT/(x if x.endswith(".tex") else x+".tex") for x in tex_refs}
     extra=[Path("figures/ch09-ex35.tex"),Path("figures/ch09-group-triangles.tex"),
            Path("figures/ch09-symmetry-process.tex"),
            Path("figures/ch07-platonic-five.tex")]
@@ -80,7 +80,7 @@ def six_original_relation_panels():
     assert r"ifthenelse(\x*\y<=0,1,0)" in REL # f xy<=0
     for x,y in product(range(-6,7),repeat=2):
         a=y>=x;b=y!=x;c=y!=-x;d=y<=x;e=(x-y)%3==0;f=x*y<=0
-        assert a==d
+        assert a==(not (y<x)) and d==(not (y>x))
         assert not (b and x==y)
         assert not (c and x==-y)
         assert (e == ((x-y)%3==0))
@@ -98,7 +98,7 @@ def exact_triangular_symmetries():
         assert a in TRI,a
     for name in ("chNineProcessInitial","chNineProcessRotations",
                  "chNineProcessReflections","chNineProcessComposition"):
-        assert r"\newcommand{\\".replace("\\\\","\\")+name in PROCESS
+        assert "\\newcommand{\\"+name+"}" in PROCESS
         assert "\\"+name in GROUP
     assert GROUP.count(r"\begin{figure}")>=5
     # Full S3 table and dihedral group r^3=f^2=e, rf=fr^2.
