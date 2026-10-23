@@ -26,11 +26,11 @@
 
 **翻译进度：** 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。
 
-**质检说明：** 已完成上一组六轮专项检查；新一组第1—3轮完成，第4—6轮尚未开始。250组图形的中文版PDF逐像素核对尚未全部完成。
+**质检说明：** 第二轮数学专项6/6批完成，40道题实质补强。全481组原书图片六批严检当前第4/6批：已审324组源PDF图号与裁切，累计修正133组；本批第14—16章68组修订62组（第14章8、第15章20、第16章34）。剩余157组（第17—20章63、书末解答附图94）待审。书末4组S14.4、S15.1、S16.3、S16.8坐标越过648pt原书页界待处理；GitHub仍缺481组PNG，官方ElegantBook 4.7、XeLaTeX三轮及中文版PDF印前终验尚未通过。
 
 **源文件：** [本书工程](books/math-made-visual-cn/) · [进度台账](books/math-made-visual-cn/progress.md) · [质检记录](books/math-made-visual-cn/quality-check.md)
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)
-**说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
+**说明：** 本批私有GitHub修复62处第14—16章源图裁切、生成qa/figure-audit-round04.md中68组全部逐图检查记录，并将第4批加入CI静态检查。下批5/6审核第17—20章63组。原著图号/裁切检查不等同完整版中文图片PDF出版质检。
 
 ### 2. 《通俗易懂的高等数学》
 
