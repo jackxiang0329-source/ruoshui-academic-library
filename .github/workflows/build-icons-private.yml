@@ -85,22 +85,17 @@ jobs:
           done
           test -s main.pdf
           pdfinfo main.pdf | head -n 18
-      - name: Verify actual embedded raster figures in output PDF
+      - name: Enforce translated Chinese editorial and terminology preflight
+        shell: bash
+        run: python3 books/icons-of-mathematics-zh/tools/verify_editorial.py
+      - name: Check real PDF A4, TikZ cover, 481 images, Chinese fonts and all 3 XeLaTeX logs
         shell: bash
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import fitz
-          book = Path('books/icons-of-mathematics-zh/main.pdf')
-          doc = fitz.open(book)
-          count = sum(len(page.get_images(full=True)) for page in doc)
-          print(f'A4 candidate PDF: pages={len(doc)}, raster instances={count}')
-          if count < 481:
-              raise SystemExit(f'Missing figures in actual PDF: {count} < 481')
-          if any(abs(page.rect.width - 595.28)>3 or abs(page.rect.height - 841.89)>3 for page in doc):
-              raise SystemExit('Non-A4 PDF page size detected')
-          print('A4 and embedded-image count preflight passed; manual visual inspection remains required.')
-          PY
+          python3 books/icons-of-mathematics-zh/tools/verify_pdf_layout.py \
+            books/icons-of-mathematics-zh/main.pdf --logs \
+            books/icons-of-mathematics-zh/pass-1.log \
+            books/icons-of-mathematics-zh/pass-2.log \
+            books/icons-of-mathematics-zh/pass-3.log
       - name: Upload private DRAFT artifact only (not a Release)
         uses: actions/upload-artifact@v4
         with:
