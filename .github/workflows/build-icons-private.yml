@@ -56,8 +56,21 @@ jobs:
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures \
-            texlive-science texlive-fonts-recommended fonts-noto-cjk fonts-liberation \
+            texlive-science texlive-fonts-recommended fonts-texgyre fonts-noto-cjk fonts-liberation \
             fonts-dejavu-core poppler-utils
+      - name: Verify exact official ElegantBook 4.7 class from user baseline
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          cls = Path('books/icons-of-mathematics-zh/elegantbook.cls').read_bytes()
+          sha = hashlib.sha1(b'blob ' + str(len(cls)).encode() + b'\0' + cls).hexdigest()
+          expected = 'ad8bb9ce1d0669c8846cc90708901b823aedb72e'
+          print('ElegantBook class Git blob:', sha)
+          if sha != expected:
+              raise SystemExit('Official ElegantBook 4.7 differs from the user-provided authoritative ZIP')
+          PY
       - name: XeLaTeX three independent passes (do not publish automatically)
         working-directory: books/icons-of-mathematics-zh
         shell: bash
