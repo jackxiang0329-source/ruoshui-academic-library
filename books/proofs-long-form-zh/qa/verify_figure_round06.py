@@ -117,6 +117,13 @@ def exact_triangular_symmetries():
 
 def five_exact_platonic_and_four_pending():
     assert r"\input{figures/ch07-platonic-five.tex}" in CH7
+    png=ROOT/"figures/kepler-poinsot-source-thumbnails.png"
+    assert r"\includegraphics[width=.62\linewidth,keepaspectratio]{figures/kepler-poinsot-source-thumbnails.png}" in CH7
+    assert png.exists() and png.stat().st_size>1000
+    data=png.read_bytes()
+    assert data[:8]==bytes([137,80,78,71,13,10,26,10])
+    assert (int.from_bytes(data[16:20],"big"),int.from_bytes(data[20:24],"big"))==(195,56)
+    assert "非可编辑的原图参考" in CH7
     assert "四种非凸正星形体" in PLAT
     assert "尚需" in PLAT
     sections=re.findall(r"\\begin\{scope\}(.*?)\\end\{scope\}",PLAT,re.S)
@@ -129,7 +136,7 @@ def five_exact_platonic_and_four_pending():
     verts=(4,8,6,20,12);edges=(6,12,12,30,30);faces=(4,6,8,12,20)
     assert all(v-e+f==2 for v,e,f in zip(verts,edges,faces))
     assert "小星形十二面体" in CH7 and "大星形十二面体" in CH7
-    print("Original p232: 5 exact convex meshes with Euler V-E+F=2, NOT falsely certifying 4 nonconvex stars")
+    print("Original p232: 5 exact editable convex meshes + all 4 author-original star PNG thumbnails; nonconvex TikZ meshes still pending")
 
 if __name__=="__main__":
     diagrams_and_full_book_sources()
