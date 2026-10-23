@@ -66,3 +66,11 @@
 第一卷原书第2章的168条提示已录入。第3章原书PDF物理第130—137页已补入**第1—98题范围内的57个真实答案／评注编号**，分为001-037、038-069、070-098三份LaTeX章节并接入主文件。详情见 [source-completeness-progress.md](source-completeness-progress.md)。
 
 第99—333题范围内原书实际有内容的解答/评论尚需继续译录。此进度不代表全部原书证明、插图或XeLaTeX PDF已完成出版级审校。
+
+
+## 原书答案与评注专项：六轮第1轮
+
+第一卷第2章原书提示：168/168真实条目已译入。
+第一卷第3章答案与评注：前次1—98题范围57条，当前第1/6轮99—148题范围41条，**共98个真实编号条目**，不把同一题同时有答案/评注的双标题重复计数。
+
+本轮新增原书答案文件：chapters/volume1-original-answers-099-124.tex（19条）和chapters/volume1-original-answers-125-148.tex（22条），已直接提交GitHub并由main.tex引用。完整六轮范围与原书错式的证据见 [answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下一轮149—201，之后继续至333。PDF成功编译与全书出版级审查仍待完成。
