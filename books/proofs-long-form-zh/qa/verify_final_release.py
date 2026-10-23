@@ -86,7 +86,7 @@ def audit_six_rounds_mathematical_corrections():
     assert r"\textbf{唯一确定}" in c5
     assert r"f(x)=1/x" in c5 and "非零首项" in c5
     assert c7.count(r"\boardstate{") == 7
-    assert "选第 $3$ 行第 $5$ 列" in c7
+    assert "选第 $2$ 行第 $3$ 列" in c7
     assert r"k(x)=x^5+2" in c8 and r"k(x)=x/5+2" not in c8
     assert c8.count(r"\pairsets{") == 4
     assert "先右后左" in c9 and r"g_4\circ g_2" in c9
