@@ -7,39 +7,39 @@
 \item 玩家一先手，然后双方轮流进行。每回合玩家选择\textbf{一个仍然存在的}方格，把它以及位于它\textbf{下方和右侧}的所有剩余方格一并吃掉。
 \end{itemize}
 
-例如，原书给出一块已经吃掉部分格子的巧克力；玩家选中右半部分一格，结果把它右下方的剩余格子全部吃掉。下面以 $4\times7$ 的棋盘来示意同样规则。行数从上往下、列数从左往右，均从 $1$ 开始编号。
+例如，原书首先给出一块已经吃掉右下角部分格子的巧克力：从上到下四行分别剩余 $5,5,5,3$ 格；选择第 $2$ 行第 $3$ 列后，四行变为 $5,2,2,2$ 格。下面严格按照原著 PDF 第 249 页的这两个局面复原。行数从上往下、列数从左往右，均从 $1$ 开始编号。
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=.50]
-\foreach \x in {0,...,6}{\foreach \y in {0,...,3}{
-  \fill[elegantgold!25] (\x,\y) rectangle ++(1,1);
-  \draw[elegantdeep!65] (\x,\y) rectangle ++(1,1);
-}}
-\node[font=\scriptsize] at (.5,3.5) {$\dagger$};
-\fill[elegantblue!45] (4,1) rectangle (5,2);
-\draw[elegantdeep,thick] (4,1) rectangle (5,2);
-\node[below,font=\small] at (3.5,-.28) {选第 $3$ 行第 $5$ 列，吃掉右下方};
-\begin{scope}[shift={(9,0)}]
-\foreach \x in {0,...,6}{\foreach \y in {0,...,3}{
- \ifnum\x<4
-  \fill[elegantgold!25] (\x,\y) rectangle ++(1,1);
-  \draw[elegantdeep!65] (\x,\y) rectangle ++(1,1);
- \else
-  \ifnum\y>1
-   \fill[elegantgold!25] (\x,\y) rectangle ++(1,1);
-   \draw[elegantdeep!65] (\x,\y) rectangle ++(1,1);
-  \fi
- \fi
-}}
-\node[font=\scriptsize] at (.5,3.5) {$\dagger$};
-\node[below,font=\small] at (3.5,-.28) {吃掉之后};
-\end{scope}
-\draw[->,elegantblue,thick] (7.4,2)--(8.6,2);
+\begin{tikzpicture}[scale=.68,>=Stealth]
+% 作者英文PDF第249页：非矩形原始局面 (5,5,5,3)。
+% 选中第二行第三列，剩余 (5,2,2,2)，并非旧译的4x7矩形。
+\foreach \xx/\counts in {0/{5,5,5,3},7/{5,2,2,2}}{
+ \begin{scope}[xshift=\xx cm]
+  \foreach \ri/\ct in {0/5,1/5,2/5,3/3}{
+   \ifnum\xx=0
+    \pgfmathtruncatemacro{\len}{\ct}
+   \else
+    \ifnum\ri=0\def\len{5}\else\def\len{2}\fi
+   \fi
+   \pgfmathtruncatemacro{\last}{\len-1}
+   \foreach \ci in {0,...,\last}{
+    \fill[elegantgold!33] (\ci,{3-\ri}) rectangle ++(1,1);
+    \draw[elegantdeep!70,line width=.45pt] (\ci,{3-\ri}) rectangle ++(1,1);
+   }
+  }
+  \node[font=\scriptsize] at (.5,3.5) {$\dagger$};
+ \end{scope}
+}
+\fill[elegantblue!55] (2,2) rectangle (3,3);
+\draw[elegantdeep,thick] (2,2) rectangle (3,3);
+\draw[->,elegantblue,thick] (5.3,2.2)--(6.6,2.2);
+\node[font=\scriptsize,below] at (2.5,0) {选第 $2$ 行第 $3$ 列};
+\node[font=\scriptsize,below] at (9.5,0) {只保留 $(5,2,2,2)$};
 \end{tikzpicture}
-\caption{Chomp 的一次合法行动：$\dagger$ 标记左上角毒块，阴影格为选中的起始格。}
+\caption{严格对照原著 PDF 第 249 页的单步 Chomp：在原局面 $(5,5,5,3)$ 中选第二行第三格，余下 $(5,2,2,2)$。}
 \end{figure}
 
-原著以一块 $4\times7$ 巧克力画出了从初始局面到结束的\textbf{六次行动}。下面给出按原书六次行动叙述绘制的一组\textbf{合法六步示例}；数字 $(a,b,c,d)$ 表示从\emph{上到下}四行各剩余的格数，方便读者逐次验证。由于原书示例图没有附数值坐标，本次仅独立认证每步规则合法及终局一致，\textbf{尚不以此宣称每一步与原图的选择位置完全相同}。
+原著以一块 $4\times7$ 巧克力画出了从初始局面到结束的\textbf{六次行动}。下面把原著 PDF 第 249 页六步原图的每行格数逐格读出，给出\textbf{与原图一致的七个局面}（初始加六次行动）。数字 $(a,b,c,d)$ 表示从\emph{上到下}四行各剩余的格数；每一步的选择位置也可由相邻局面唯一推算。这项复核仅确认\textbf{棋盘形状、格数及步骤顺序}，不表示 TikZ 巧克力的材质、阴影与原始图片像素完全相同。
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[scale=.87,>=Stealth]
@@ -62,7 +62,7 @@
   \node[below,font=\scriptsize] at (1.25,-.12) {#7};
  \end{scope}%
 }
-% 依原著第245印刷页／PDF第249页六步故事绘制的一条合法示例；各步是否与原图逐格相同仍需可视核对。
+% 已经直接对照原著PDF第249页逐行点数：全部七个棋盘状态与原版一致。
 % 六轮依次选择行列 (2,7), (3,3), (1,4), (1,2), (2,1), (1,1)
 % 这里行列从 1 开始，左上格为有毒格。
 \boardstate{0}{4.0}{7}{7}{7}{7}{初始}
@@ -79,7 +79,7 @@
 \draw[->,elegantblue,thick] (6.00,.83)--(6.51,.83);
 \node[font=\scriptsize,align=left] at (11.18,.8) {最后玩家二\\被迫吃下毒块};
 \end{tikzpicture}
-\caption{Chomp 六次合法行动的可复核状态序列（参考原著示例重绘）。$\dagger$ 表示左上角毒块；上排依次为初始、第 1—3 步，下排依次为第 4—6 步。最终玩家二吃下毒块，玩家一获胜。}
+\caption{按原著第 249 页逐格复原的 Chomp 六次行动。$\dagger$ 表示左上角毒块；上排依次为初始、第 1—3 步，下排依次为第 4—6 步。最终玩家二吃下毒块，玩家一获胜。}
 \end{figure}
 
 读者可沿着这份具体对局图核对：前五步没有人吃下毒块，而第六步已无其他合法选择。此例说明一局游戏如何结束，并非对所有棋盘的必胜策略作出了构造；一般存在性还需要下面的策略窃取论证。
@@ -115,34 +115,31 @@
 \end{proof}
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=.58]
-\begin{scope}[shift={(0,0)}]
-\foreach \x in {0,...,4}{\foreach \y in {0,...,2}{
-\fill[elegantgold!20] (\x,\y) rectangle ++(1,1);
-\draw[elegantdeep!60] (\x,\y) rectangle ++(1,1);
-}}
-\node at (.5,2.5) {$\dagger$};
-\fill[elegantblue!45] (4,0) rectangle (5,1);
-\node[font=\scriptsize,below] at (2.5,-.25) {先吃右下角};
-\end{scope}
-\begin{scope}[shift={(7.2,0)}]
-\foreach \x in {0,...,4}{\foreach \y in {0,...,2}{
-\ifnum\x<2
-\fill[elegantgold!20] (\x,\y) rectangle ++(1,1);
-\draw[elegantdeep!60] (\x,\y) rectangle ++(1,1);
-\else
- \ifnum\y>1
-  \fill[elegantgold!20] (\x,\y) rectangle ++(1,1);
-  \draw[elegantdeep!60] (\x,\y) rectangle ++(1,1);
- \fi
-\fi
-}}
-\node at (.5,2.5) {$\dagger$};
-\node[font=\scriptsize,below] at (2.5,-.25) {再选择 $s$};
-\end{scope}
-\draw[->,thick,elegantblue] (5.5,1.5)--(6.6,1.5);
+% 英文PDF第250页: 4行7列，初始(7,7,7,7)；先吃右下角
+% 得(7,7,7,6)，玩家2示范选择第3行第4列，变(7,7,3,3)。
+\begin{tikzpicture}[scale=.52,>=Stealth]
+\newcommand{\stealboard}[7]{%
+ \begin{scope}[shift={(#1,#2)}]
+  \foreach \ri/\ct in {0/#3,1/#4,2/#5,3/#6}{
+   \ifnum\ct>0
+    \pgfmathtruncatemacro{\last}{\ct-1}
+    \foreach \ci in {0,...,\last}{
+     \fill[elegantgold!23] (\ci,{3-\ri}) rectangle ++(1,1);
+     \draw[elegantdeep!65,line width=.5pt] (\ci,{3-\ri}) rectangle ++(1,1);
+    }
+   \fi
+  }
+  \node[font=\scriptsize] at (.5,3.5) {$\dagger$};
+  \node[below,font=\scriptsize] at (3.5,-.15) {#7};
+ \end{scope}}
+\stealboard{0}{6}{7}{7}{7}{7}{初始}
+\stealboard{9}{6}{7}{7}{7}{6}{先吃右下角}
+\draw[elegantblue,thick,->] (7.3,8)--(8.7,8);
+\stealboard{0}{0}{7}{7}{7}{6}{已吃右下角}
+\stealboard{9}{0}{7}{7}{3}{3}{再选第3行第4列}
+\draw[elegantblue,thick,->] (7.3,2)--(8.7,2);
 \end{tikzpicture}
-\caption{策略窃取：直接选择 $s$ 与“先吃右下角再选择 $s$”会留下同样的局面。}
+\caption{严格恢复原著 PDF 第 250 页两对策略窃取棋盘：先手删除右下角 $(7,7,7,6)$，再选择第 3 行第 4 列便留下 $(7,7,3,3)$；先手也能直接选择同一格得到后者。}
 \end{figure}
 
 \noindent 证明给出了先手必胜策略的\emph{存在性}，并没有找出对每个 $m,n$ 都适用的具体首步或完整策略。这恰是非构造性证明的一个经典例子。
