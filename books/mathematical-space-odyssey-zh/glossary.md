@@ -91,3 +91,19 @@
 | Schwarz lantern | 施瓦茨灯笼 |
 | Hausdorff dimension | 豪斯多夫维数 |
 | Cantor dust | 康托尘埃 |
+
+| motion | 运动 |
+| isometry | 等距变换 |
+| bisection / bisecting plane | 平分／平分平面 |
+| Viviani's theorem | 维维亚尼定理 |
+| plastic number | 塑性数 |
+| plastic box | 塑性长方体 |
+| Padovan sequence | 帕多万数列 |
+| Padovan brick | 帕多万砖块 |
+| hinged dissection | 铰接剖分 |
+| Euler's rotation theorem | 欧拉旋转定理 |
+| conic section | 圆锥曲线 |
+| Instant Insanity | “瞬间疯狂”立方体谜题 |
+| Rubik's cube | 鲁比克魔方 |
+| God's number | 上帝之数 |
+| God's algorithm | 上帝算法 |
