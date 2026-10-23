@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第1/9轮：第一卷第1—37题、第二卷第1—26题及相应原书提示/答案/评注已录入初译；全书563个编号条目，尚需持续数学复核和完整前言翻译。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第2/9轮：第一卷第1—74题、第二卷第1—52题（含原书相应提示、答案与评注）已有中文初译；累计126/563个编号条目，严格数学质检及完整前言仍待完成。 |
 
 ## 二、逐书介绍与资源
 
@@ -27,11 +27,11 @@
 
 **翻译进度：** 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。
 
-**质检说明：** 第二轮数学解答专项6/6批完成，共40道题实质补强。全部481组原著图片**六批源PDF图号与裁切专项6/6已全部覆盖**：正文387组、书末解答94组，累计248组裁切坐标经修正（7+24+40+62+22+93）；最终第6批94组改框93组，S14.4、S15.1、S16.3、S16.8四处原页越界与主体错位已修复。481组图号唯一、页内边界合法。**但GitHub仍缺481组PNG，图内中文化、版权、官方ElegantBook 4.7、XeLaTeX三轮及中文版PDF逐页印前视觉验收均未完成，不能作为正式出版稿。**
+**质检说明：** 已完成上一组六轮专项检查；新一组第1—3轮完成，第4—6轮尚未开始。250组图形的中文版PDF逐像素核对尚未全部完成。
 
 **源文件：** [本书工程](books/math-made-visual-cn/) · [进度台账](books/math-made-visual-cn/progress.md) · [质检记录](books/math-made-visual-cn/quality-check.md)
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)
-**说明：** 2026-10-23直接推送第6/6批解答94组源图复核、93组裁切修订及qa/figure-audit-round06.md，已在CI接入全部6批映射的静态检查；完整六批原书图像裁切层已结束。下一阶段须合规导入PNG、官方模板编译、对成品PDF进行逐页图片与图中文字终检。
+**说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
 
 ### 2. 《通俗易懂的高等数学》
 
@@ -92,11 +92,11 @@
 
 **翻译进度：** 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。
 
-**质检说明：** 第二轮数学解答专项6/6批完成、40道题有实质补强。全部481组图片六批专项现到第5/6批：第1—20章正文387组原书图号与裁切层检查完毕，5批累计修订155组，其中第5批第17—20章63组确认更正22组（4+4+3+11）。剩余第6批书末94组解答附图；已知S14.4、S15.1、S16.3、S16.8四组旧框超出原PDF页界。仓库仍缺481幅PNG，官方ElegantBook 4.7、XeLaTeX和完整中文版A4 PDF视觉验收未成功。
+**质检说明：** 第二轮数学解答专项6/6批完成，共40道题实质补强。全部481组原著图片**六批源PDF图号与裁切专项6/6已全部覆盖**：正文387组、书末解答94组，累计248组裁切坐标经修正（7+24+40+62+22+93）；最终第6批94组改框93组，S14.4、S15.1、S16.3、S16.8四处原页越界与主体错位已修复。481组图号唯一、页内边界合法。**但GitHub仍缺481组PNG，图内中文化、版权、官方ElegantBook 4.7、XeLaTeX三轮及中文版PDF逐页印前视觉验收均未完成，不能作为正式出版稿。**
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 第5批已在私有GitHub修复第17—20章22个裁切参数，完整63项见qa/figure-audit-round05.md并接入第5批CI静态检查。当前完成的是原著图号与裁切层复核，不是中文PDF出版级全部图像验收。第6批继续全部94组书末解答附图。
+**说明：** 2026-10-23直接推送第6/6批解答94组源图复核、93组裁切修订及qa/figure-audit-round06.md，已在CI接入全部6批映射的静态检查；完整六批原书图像裁切层已结束。下一阶段须合规导入PNG、官方模板编译、对成品PDF进行逐页图片与图中文字终检。
 
 ### 6. 《数学小品（第一卷、第二卷合订本）》
 
@@ -106,13 +106,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 九轮翻译第1/9轮：第一卷第1—37题、第二卷第1—26题及相应原书提示/答案/评注已录入初译；全书563个编号条目，尚需持续数学复核和完整前言翻译。
+**翻译进度：** 九轮翻译第2/9轮：第一卷第1—74题、第二卷第1—52题（含原书相应提示、答案与评注）已有中文初译；累计126/563个编号条目，严格数学质检及完整前言仍待完成。
 
-**质检说明：** 本轮63个条目已入稿，数学独立质检尚未全部完成；已记录第一卷第12题及第二卷第13、14、15、20、21、22题的原印疑误或反例，校勘记录详见项目quality-check.md。
+**质检说明：** 第2轮原文与公式初录完成；已记录第一卷12、60、67、73题及第二卷13、14、15、20、21、22、36、38、46、50、51题的原书疑误；尚待全部题目数学独立复核与A4 PDF云端编译验收。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 2016和2017两卷的版权声明均保留翻译权；译稿仅供私人学习校订，未获公开出版许可。不上传原书PDF。
+**说明：** 2016年与2017年两卷的原书版权均保留翻译权；私有译稿仅供研究校订，不上传原书PDF。本轮新增源码直接推送GitHub，不在本地生成PDF或ZIP。
 
 ## 三、后续新增图书的维护方法
 
