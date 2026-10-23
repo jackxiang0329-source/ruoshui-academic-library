@@ -34,6 +34,14 @@
 - **可执行构建入口**：[专用私有GitHub Actions](../../.github/workflows/build-icons-private.yml)；选择`Build Icons of Mathematics from private original`后手动运行，生成7天保存的**未终验PDF Artifact**，不自动发布Release。需要先在本私有仓库附加原著PDF到标签`icons-original-private`的私有Release（资产名`icons-original.pdf`），或设置私密HTTPS授权链接Secret `ICONS_SOURCE_PDF_URL`。
 - **完整操作、真实阻断与核对方法**：[私有编译与终验交接说明](qa/private-build-handoff.md)。目前尚未通过真实三轮XeLaTeX与成品PDF图文检查，不能宣布已出版。
 
+## 2026-10-23：TikZ封面与中文出版行文专项修订
+
+已更新[纯TikZ矢量封面源码](frontmatter/cover-tikz.tex)，保留大标题、英文原名和作者署名，以蓝金几何、二十章星点刻度和黄金螺线构图，**不用位图封面**。已经扫描正文20章、挑战题20份、解答20章中的明确草稿占位词，清理第1章和第6章残留的“文字初译”注释；将第5章“等轴双曲线”统一为“直角双曲线”，首次定义处允许注明同义词。
+
+新增[中文出版源码一致性检查](tools/audit_chinese_publication.py)，覆盖主文件、前后附文、全部章节、挑战题与解答，检查显式草稿语、禁用译名、A4、官方ElegantBook 4.7、纯TikZ封面及缺图时报错等条件，并接入GitHub Actions。详见[本轮出版规范质检报告](qa/publication-polish-2026-10-23.md)。
+
+**本轮已提交源码修订，不代表已完成出版级终稿**：中文逐字校样、全部数学图证独立验算、481组真实PNG成品嵌图、三轮XeLaTeX成功、目录索引重分页、最终PDF逐页验收及图片版权审核仍未完成。
+
 ## 仍未通过的终版门槛
 
 **首轮录入完成不代表出版级终稿完成。** 仍需对数学证明和定义域、图文对应关系、全部术语的人工作最终核验，完成中文词目二次核校并将索引改为准确的中文版页码，检查全部英文图像上的文字，并在真实全书PDF中验证新TikZ封面、目录、图题和页眉页脚。
