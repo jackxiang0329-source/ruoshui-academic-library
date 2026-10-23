@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 九轮翻译计划第9/9轮已完成编号题目中文初译：第一卷1—333题、第二卷1—230题，合计563/563个编号条目（100%题号覆盖）；原书非编号材料、插图和全部数学严审尚未完成。 | 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十轮计划第1/10轮：前言及第1章§1.1—1.3全文、11道挑战题完成文字初译；第2—10章未译。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 十轮计划第1/10轮：第四版前言、第0章和第1章（含习题1.1—1.95）已录入中文初译；第2—19章及书末材料待处理。 |
 
@@ -108,13 +108,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。
+**翻译进度：** 九轮翻译计划第9/9轮已完成编号题目中文初译：第一卷1—333题、第二卷1—230题，合计563/563个编号条目（100%题号覆盖）；原书非编号材料、插图和全部数学严审尚未完成。
 
-**质检说明：** 第8轮新增63题；第一卷第267/271题和第二卷第183题按PDF原页复核重要公式，第275/277/283、184/188/195/198/202/205/206题记有原书疑误；504题独立数学严审、在线XeLaTeX编译和排版成品验收未通过确认。
+**质检说明：** 第9轮新增59题；第一卷第300/304/305/308题源页公式复核，第二卷第209/212/214/217/219/220/221/222题留有重点质检记录；第二卷第223—230题为原书出版时标注的开放问题，当前研究状态未核验。全部563题逐题独立数学证明、云端XeLaTeX成功构建和成品排版尚未验收。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 原书翻译权仍由权利人保留，本稿为私有研究校订用途；仅在GitHub更新源码和台账，不在本地生成PDF或ZIP。第9/9轮将完成第一卷297—333题、第二卷209—230题。
+**说明：** 全部九轮题号录入已完成。用户要求仅将LaTeX源码和台账直接推送GitHub，不生成本地PDF/ZIP。后续应开展原著逐页完整复核、插图TikZ重绘、前言附录索引翻译、双卷术语统一和GitHub Actions构建修复；原书翻译权仍属权利人。
 
 ### 7. 《数学太空漫游：21世纪的立体几何》
 
