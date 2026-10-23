@@ -139,3 +139,9 @@
 - 用六个置换的具体像列表独立复合计算，确认 `ch15-permutation-groups.tex` 中六阶对称群运算表每个条目与实际复合一致。
 - 数学高风险待再查：所有非线性运算表/原版图片的行列顺序、习题的上标下标与括号（特别是15.57、15.59、16.24、16.25、17.22、17.32）、在线第16—17章的文字、各构造中封闭性与非零条件及所有原著错题。
 - 尚未完成：全文原书逐页逐行校勘；独立数学逐题终审；原图、几何向量图及群表的全部精确复刻；出版用完整XeLaTeX三轮编译、交叉引用与超宽/A4页面检查；独立压缩包复编。不得标记为最终版。
+
+## 第7/10轮远端构建状态复核（2026-10-23）
+
+- 完成后 `main` 书目索引提交 `e20853cf9039d89f0b9d7f243629b5f937d33319`，但其 [Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39949415398) 工作流已返回 `failure`。
+- 书目数据更新提交 `3d53c33a402cd13916c132fc266fb033920b7129` 的 [Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/39949383135) 与 [Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39949383125) 均返回 `failure`。
+- 上述远端工作流不可据此认定源码已通过三轮XeLaTeX或书目检查；需之后在CI正常运行的环境中重新执行完整构建，并进一步对译文数学内容与原PDF图形进行独立审核。
