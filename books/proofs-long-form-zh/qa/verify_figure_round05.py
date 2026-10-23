@@ -43,6 +43,9 @@ def function_definition_and_original_examples():
                    r"z/2,y/3,x/2,w/1",r"z/2,y/2,x/2,w/1",
                    r"z/4,y/1,x/3,w/2"):
         assert script in FIG,script
+    assert r"\eightClassesVenn" in CH1 and r"\eightNeitherMapping" in CH1
+    assert r"\newcommand{\eightClassesVenn}" in FIG
+    assert r"\newcommand{\eightNeitherMapping}" in FIG
     assert r"\pairsets{0}{4.45}{a}" in EX
     assert r"\pairsets{6.25}{0}{d}" in EX
     print("Original PDF pp253,255–258,280: map diagrams existence/uniqueness, injections, surjections, bijection and Exercise 8.1 OK")
