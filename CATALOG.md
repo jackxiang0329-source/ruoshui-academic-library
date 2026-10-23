@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-23。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：7 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：8 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -15,6 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十轮计划第1/10轮：前言及第1章§1.1—1.3全文、11道挑战题完成文字初译；第2—10章未译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 十轮计划第1/10轮：第四版前言、第0章和第1章（含习题1.1—1.95）已录入中文初译；第2—19章及书末材料待处理。 |
 
 ## 二、逐书介绍与资源
 
@@ -130,6 +131,22 @@
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 源码存于私有仓库，保留原始来源；当前无核实的正式PDF Release，未表示取得公开出版授权。
+
+### 8. 《数学证明：向高等数学过渡》
+
+**英文原名：** *Mathematical Proofs: A Transition to Advanced Mathematics*（2018）  
+**原著作者：** Gary Chartrand、Albert D. Polimeni、Ping Zhang  
+**学科方向：** 数学逻辑、集合论与证明方法
+
+**内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
+
+**翻译进度：** 十轮计划第1/10轮：第四版前言、第0章和第1章（含习题1.1—1.95）已录入中文初译；第2—19章及书末材料待处理。
+
+**质检说明：** 完成第一轮章节结构与基本数学记号检查；逐式数学严格终审、图形着色及远端XeLaTeX/A4版面验收仍待完成。
+
+**源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 基于用户上传的622页第四版PDF；原著译稿仅存放私有仓库，不上传原书PDF；第16—19章为本PDF所附在线章节。
 
 ## 三、后续新增图书的维护方法
 
