@@ -42,7 +42,7 @@ def source_integrity():
         assert rf"\ref{{{match[0]}}}" in parent,name
     assert len(labels)==len(set(labels))
     assert "非原图照片复刻" in src["sol-s8-3.tex"]
-    assert "逐线" in src["sol-s7-1.tex"]
+    assert "逐像素" in src["sol-s7-1.tex"]
     assert "TODO" not in "\n".join(src.values())
     return src
 
