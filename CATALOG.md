@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-23。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：5 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：6 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -13,6 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 按九轮计划推进；第1/9轮进行中。第一卷第1—37题和第二卷第1—10题已有中文题干初译，第二卷该范围附有原书提示和答案；尚未完成第1轮全部范围。 |
 
 ## 二、逐书介绍与资源
 
@@ -26,11 +27,11 @@
 
 **翻译进度：** 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。
 
-**质检说明：** 第二轮数学解答专项6/6批完成、40道题有实质补强。全部481组图片六批专项现到第5/6批：第1—20章正文387组原书图号与裁切层检查完毕，5批累计修订155组，其中第5批第17—20章63组确认更正22组（4+4+3+11）。剩余第6批书末94组解答附图；已知S14.4、S15.1、S16.3、S16.8四组旧框超出原PDF页界。仓库仍缺481幅PNG，官方ElegantBook 4.7、XeLaTeX和完整中文版A4 PDF视觉验收未成功。
+**质检说明：** 已完成上一组六轮专项检查；新一组第1—3轮完成，第4—6轮尚未开始。250组图形的中文版PDF逐像素核对尚未全部完成。
 
 **源文件：** [本书工程](books/math-made-visual-cn/) · [进度台账](books/math-made-visual-cn/progress.md) · [质检记录](books/math-made-visual-cn/quality-check.md)
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)
-**说明：** 第5批已在私有GitHub修复第17—20章22个裁切参数，完整63项见qa/figure-audit-round05.md并接入第5批CI静态检查。当前完成的是原著图号与裁切层复核，不是中文PDF出版级全部图像验收。第6批继续全部94组书末解答附图。
+**说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
 
 ### 2. 《通俗易懂的高等数学》
 
@@ -91,11 +92,27 @@
 
 **翻译进度：** 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。
 
-**质检说明：** 第二轮数学专项6/6批已覆盖，累计40道题有实质补强。481组原书图片独立专项现到第3/6批：第1—3批共审256组原版PDF图号和裁切，第3批第10—13章90组确认并修正40组（第10章3、第11章11、第12章19、第13章7）；三批合计71组裁切修正。剩225组待核验，书末S14.4、S15.1、S16.3、S16.8四组旧坐标越过PDF页界。GitHub仍缺481幅PNG，官方ElegantBook 4.7、XeLaTeX及中文版A4图文PDF终验尚未完成。
+**质检说明：** 第二轮数学解答专项6/6批完成、40道题有实质补强。全部481组图片六批专项现到第5/6批：第1—20章正文387组原书图号与裁切层检查完毕，5批累计修订155组，其中第5批第17—20章63组确认更正22组（4+4+3+11）。剩余第6批书末94组解答附图；已知S14.4、S15.1、S16.3、S16.8四组旧框超出原PDF页界。仓库仍缺481幅PNG，官方ElegantBook 4.7、XeLaTeX和完整中文版A4 PDF视觉验收未成功。
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 本轮GitHub直接推送第10—13章40处裁切修正、qa/figure-audit-round03.md中全部90组逐图台账，新增第3批CI静态核查；第4批应继续正文第14—16章68组。只代表原书裁切层质检，不代表出版级完整中文图片PDF已通过。
+**说明：** 第5批已在私有GitHub修复第17—20章22个裁切参数，完整63项见qa/figure-audit-round05.md并接入第5批CI静态检查。当前完成的是原著图号与裁切层复核，不是中文PDF出版级全部图像验收。第6批继续全部94组书末解答附图。
+
+### 6. 《数学小品（第一卷、第二卷合订本）》
+
+**英文原名：** *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)*  
+**原著作者：** Jean-Baptiste Hiriart-Urruty  
+**学科方向：** 数学分析、线性代数、凸分析与最优化
+
+**内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
+
+**翻译进度：** 按九轮计划推进；第1/9轮进行中。第一卷第1—37题和第二卷第1—10题已有中文题干初译，第二卷该范围附有原书提示和答案；尚未完成第1轮全部范围。
+
+**质检说明：** 两卷共563个编号条目；已录入47个题干，尚未全部完成数学独立核验。第一卷第12题原书构造公式存在反例并已登记疑误；两卷前言、符号表和其他内容仍需继续忠实译校。
+
+**源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 2016和2017两卷的版权声明均保留翻译权；译稿仅供私人学习校订，未获公开出版许可。不上传原书PDF。
 
 ## 三、后续新增图书的维护方法
 
