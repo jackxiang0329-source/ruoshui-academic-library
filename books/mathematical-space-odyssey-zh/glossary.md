@@ -107,3 +107,28 @@
 | Rubik's cube | 鲁比克魔方 |
 | God's number | 上帝之数 |
 | God's algorithm | 上帝算法 |
+
+| projection | 投影 |
+| central projection / gnomonic projection | 中心投影／心射投影 |
+| orthographic projection | 正射投影 |
+| stereographic projection | 球极投影 |
+| azimuthal projection | 方位投影 |
+| azimuthal equidistant projection | 等距方位投影 |
+| conformal projection | 保角投影 |
+| equal-area projection | 等面积投影 |
+| Lambert projection | 朗伯投影 |
+| equirectangular projection | 等距圆柱投影 |
+| Mercator projection | 墨卡托投影 |
+| cartography | 地图学 |
+| developable surface | 可展曲面 |
+| perspective / vanishing point | 透视／灭点 |
+| camera obscura | 暗箱 |
+| Euler's polyhedral formula | 欧拉多面体公式 |
+| spherical law of cosines | 球面余弦定理 |
+| spherical Pythagorean theorem | 球面勾股定理 |
+| Loomis-Whitney inequality | Loomis–Whitney不等式 |
+| Johnson's theorem | 约翰逊三圆定理 |
+| Hamiltonian cycle | 哈密顿回路 |
+| skeleton of a polyhedron | 多面体骨架 |
+| degree of a vertex | 顶点的度 |
+| impossible object | 不可能物体 |
