@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Source-driven visual/math regression for figure audit pass 1/6 (Chapter 1).
+Original evidence: author's PDF physical pp.5–38, especially 10, 14,
+26–29 and 34–35. TeX checks are NOT rendered-PDF visual certification.
+"""
+import itertools
+import math
+import re
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+SRC={name:(ROOT/name).read_text(encoding="utf-8") for name in (
+    "figures/ch01-figures.tex", "chapters/ch01-1.tex",
+    "chapters/ch01-2.tex", "chapters/ch01-3.tex",
+    "chapters/ch01-exercises.tex", "main.tex")}
+F=SRC["figures/ch01-figures.tex"]
+A=SRC["chapters/ch01-1.tex"]
+EX=SRC["chapters/ch01-exercises.tex"]
+TH=SRC["chapters/ch01-3.tex"]
+
+def figure_preservation():
+    assert r"\input{figures/ch01-figures.tex}" in SRC["main.tex"]
+    assert r"\foreach \x/\y in {0/3,3/0}" in F, \
+        "Author PDF p.10 crosses (a,4) and (d,1), not blank 4x4 board"
+    assert r"\pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}" in F
+    assert r"\chessboard{\verticaldominoes}" in A
+    assert r"\chessboard{\horizontaldominoes}" in A
+    assert r"\graphfirstembedding" in TH
+    assert r"\graphsecondembedding" in TH
+    assert r"\graphfig" in TH
+    assert TH.index(r"\graphfirstembedding") < TH.index(r"\graphsecondembedding") < TH.index(r"\graphfig")
+    assert "未标点的线段交叉处不是顶点" in TH
+    assert r"\chonedegreeboxes" in TH
+    assert r"\newcommand{\onebox}[3]" in F and "##1" in F and "##3" in F
+    assert r"\chonegreatcircles" in TH
+    assert r"\chonegreatcirclethroughpoints" in TH
+    assert r"\foreach \xx/\tilt in {0/0,2.45/55,4.9/-40}" in F
+    assert r"\foreach \xx in {0,4.2}" in F
+    assert "顺序与原书一致：I、O、T、S、L" in EX
+    assert all(r"\includegraphics" not in s for s in SRC.values())
+    print("Chapter 1: crossed corners, original three graph views, degree diagrams, five sphere states OK")
+
+def tetrominoes():
+    exercise=EX[EX.index("俄罗斯方块游戏中的五种基本形状"):]
+    image=exercise[:exercise.index(r"\end{tikzpicture}")]
+    scopes=re.findall(r"\\begin\{scope\}\[shift=\{\((\d+),0\)\}\](.*?)\\end\{scope\}",image,re.S)
+    assert len(scopes)==5
+    shapes=[{(int(x),int(y)) for x,y in re.findall(r"\\sq\{(\d+)\}\{(\d+)\}",part)}
+            for _,part in scopes]
+    expected=[
+        {(0,0),(1,0),(2,0),(3,0)},
+        {(0,0),(1,0),(0,1),(1,1)},
+        {(0,0),(1,0),(2,0),(1,1)},
+        {(0,0),(1,0),(1,1),(2,1)},
+        {(0,0),(0,1),(0,2),(1,0)},
+    ]
+    assert shapes==expected,(shapes,expected)
+    # All tetrominoes are edge-connected and no two are equivalent
+    # up to any 90° rotation and mirror reflection.
+    def normalize(shape):
+        xs=[x for x,y in shape]; ys=[y for x,y in shape]
+        return tuple(sorted((x-min(xs),y-min(ys)) for x,y in shape))
+    def key(shape):
+        variants=[]
+        for sign in (-1,1):
+            for k in range(4):
+                pts=[(sign*x,y) for x,y in shape]
+                for _ in range(k):pts=[(-y,x) for x,y in pts]
+                variants.append(normalize(pts))
+        return min(variants)
+    assert len({key(x) for x in shapes})==5
+    for x in shapes:
+        seen={next(iter(x))}; frontier=set(seen)
+        while frontier:
+            nxt=set()
+            for px,py in frontier:
+                nxt.update((px+dx,py+dy) for dx,dy in
+                           ((1,0),(-1,0),(0,1),(0,-1)) if (px+dx,py+dy) in x)
+            nxt-=seen;seen|=nxt;frontier=nxt
+        assert len(seen)==4
+    print("Exercise 1.7: exact I/O/T/S/L source sequence; five distinct connected free tetrominoes OK")
+
+def circular_regions():
+    # A full chord cuts the disk in two; sign patterns of all chords
+    # uniquely index its convex cells. Test all labels in distinct cells.
+    angles=[8,59,137,187,261,319]
+    rad=1.65
+    vertices=[(rad*math.cos(math.radians(a)),rad*math.sin(math.radians(a)))
+              for a in angles]
+    edges=list(itertools.combinations(vertices,2))
+    matches=re.findall(
+        r"\\node\[font=\\tiny,inner sep=0pt\] at \(([-.0-9]+),([-.0-9]+)\) \{(\d+)\}",
+        A)
+    assert len(matches)==31,len(matches)
+    labels=[int(n) for x,y,n in matches]
+    assert sorted(labels)==list(range(1,32))
+    signatures=set()
+    for x,y,label in matches:
+        x=float(x); y=float(y)
+        assert x*x+y*y < rad*rad,("Number placed outside circle",label)
+        signs=[]
+        for (ax,ay),(bx,by) in edges:
+            v=(bx-ax)*(y-ay)-(by-ay)*(x-ax)
+            assert abs(v)>.001,("Number overlaps a chord",label)
+            signs.append(v>0)
+        tup=tuple(signs)
+        assert tup not in signatures,("Two numbers label same sector",label)
+        signatures.add(tup)
+    assert len(signatures)==31
+    for n in range(1,6):
+        # in general position, C(n,2) chords and C(n,4) crossings
+        assert 1+math.comb(n,2)+(math.comb(n,4) if n>=4 else 0)==2**(n-1)
+    print("Chapter 1: n=1..5 circular regions 1/2/4/8/16, n=6 all 31 numbered sectors unique and in-disk OK")
+
+if __name__=="__main__":
+    figure_preservation()
+    tetrominoes()
+    circular_regions()
