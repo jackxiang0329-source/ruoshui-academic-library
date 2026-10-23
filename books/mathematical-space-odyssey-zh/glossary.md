@@ -132,3 +132,27 @@
 | skeleton of a polyhedron | 多面体骨架 |
 | degree of a vertex | 顶点的度 |
 | impossible object | 不可能物体 |
+
+| folding / unfolding | 折叠／展开 |
+| polyhedral net | 多面体展开图 |
+| edge unfolding | 沿棱展开 |
+| deltahedron / deltahedra | 等边三角面多面体 |
+| triangular bipyramid | 三角双棱锥 |
+| gyroelongated square bipyramid | 旋长方双棱锥 |
+| snub disphenoid | 扭棱双楔体 |
+| triaugmented triangular prism | 三增广三角柱 |
+| folding a regular pentagon | 折出正五边形 |
+| Delian problem / duplication of the cube | 德洛斯问题／倍立方 |
+| developable surface | 可展曲面 |
+| ruled surface | 直纹曲面 |
+| frustum of a cone | 圆锥台 |
+| spherical zone | 球带面 |
+| circular helix | 圆柱螺旋线 |
+| helicoid | 螺旋面 |
+| Archimedes' screw | 阿基米德螺旋提水器 |
+| Möbius strip | 莫比乌斯带 |
+| Szilassi heptahedron | 西拉西七面体 |
+| Császár polyhedron | 恰萨尔多面体 |
+| Steffen's flexible polyhedron | 施特芬柔性多面体 |
+| Miura fold | 三浦折叠 |
+| surface area / volume | 表面积／体积 |
