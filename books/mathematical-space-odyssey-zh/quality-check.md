@@ -192,3 +192,6 @@
 - 作者简介PDF第288页包括Claudi Alsina出生日期、巴塞罗那大学学历与数学教育经历，以及Roger B. Nelsen的两所高校学位、工作与退休年份，2006—2015年图书名单完整译录；不擅自按2026年现状改写2015年作者简介。
 - 新增qa/verify_backmatter.py，核验88条文献、390索引记录、11份backmatter的main.tex输入、2篇作者简介、双栏LaTeX环境。GitHub远端逐文件回读确认11文件全都存在、引用次序正确、环境配对正常。
 - 本批完成是可编辑文本源码及结构静态检验，**不等于全书完成XeLaTeX编译或PDF逐页审校**。仍待专轮修复原著S系列解答图、完整数学终审及出版级封面/页眉页脚/索引重排。
+
+- 书后参考文献／索引宏的XeLaTeX独立烟测：从GitHub源文件中采用同一\BackRef、\Idx、\IdxSub宏定义，在A4+xeCJK+multicol+url最小样稿上编译包含英文书目、中文题名、数学公式、长URL、中文双栏索引、无页码分类行及子条目的完整样例。使用主文件优先的Noto Serif CJK SC后执行xelatex -halt-on-error成功（退出码0、生成1页PDF）。首次试验使用不在环境中的FandolSong-Regular失败，已改为本书实际优先字体；此结果不代表全书ElegantBook成功构建。
+- 参考文献排印差异复核：原著Eves 1983年《An Introduction to the History of Mathematics》第五版出版社在所供PDF印作“Sanders College Publishing”（按源保留），与常见出版机构拼写是否一致须独立检索后再决定是否订正。本轮不擅自用外部书目覆盖原始出版页。
