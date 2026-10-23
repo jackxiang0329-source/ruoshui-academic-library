@@ -73,7 +73,7 @@ def main():
             continue
         page, left, top, right, bottom = v
         if not (isinstance(page, int) and 1 <= page <= 347 and
-                0 <= left < right <= 432.1 and 0 <= top < bottom):
+                0 <= left < right <= 432.1 and 0 <= top < bottom <= 648.1):
             problems.append(f"{key}: 页码或坐标非法 {v}")
         if right - left < 20 or bottom - top < 20:
             problems.append(f"{key}: 裁切区域过小 {v}")
