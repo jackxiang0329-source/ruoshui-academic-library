@@ -92,18 +92,43 @@ A-B=A\cap\overline B.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=.78]
-\foreach \dx/\captext in {0/{A\cup B},4.2/{A\cap B},8.4/{A-B},12.6/{\overline A}} {
-\begin{scope}[xshift=\dx cm]
+\begin{tikzpicture}[scale=.83]
+\foreach \xx/\yy/\op in {0/0/1,5/0/2,0/-3.6/3,5/-3.6/4}{%
+\begin{scope}[shift={(\xx,\yy)}]
+\ifnum\op=1
+  \fill[blue!16] (1.2,.1) circle (.88);
+  \fill[blue!16] (2.05,.1) circle (.88);
+\fi
+\ifnum\op=2
+  \begin{scope}
+  \clip (1.2,.1) circle (.88);
+  \fill[blue!25] (2.05,.1) circle (.88);
+  \end{scope}
+\fi
+\ifnum\op=3
+  \fill[blue!16] (1.2,.1) circle (.88);
+  \begin{scope}
+  \clip (2.05,.1) circle (.88);
+  \fill[white] (1.2,.1) circle (.88);
+  \end{scope}
+\fi
+\ifnum\op=4
+  \fill[blue!16] (-.2,-1.1) rectangle (3.5,1.35);
+  \fill[white] (1.2,.1) circle (.88);
+\fi
 \draw[rounded corners] (-.2,-1.1) rectangle (3.5,1.35);
 \draw (1.2,.1) circle (.88);
 \draw (2.05,.1) circle (.88);
-\node at (.55,.9) {\scriptsize $A$};\node at (2.83,.9) {\scriptsize $B$};
-\node at (1.65,-1.45) {$\captext$};
+\node at (.6,.88) {\scriptsize $A$};
+\node at (2.83,.88) {\scriptsize $B$};
+\ifnum\op=1\node at (1.65,-1.45) {$A\cup B$};\fi
+\ifnum\op=2\node at (1.65,-1.45) {$A\cap B$};\fi
+\ifnum\op=3\node at (1.65,-1.45) {$A-B$};\fi
+\ifnum\op=4\node at (1.65,-1.45) {$\overline A$};\fi
 \end{scope}
 }
 \end{tikzpicture}
-\caption{两集合并、交、差及补的文氏图轮廓（对应原书图 1.2—1.5）；具体运算区域由相应定义确定}
+\caption{集合的并、交、差与补的文氏图（对应原书图 1.2—1.5）。淡蓝色表示运算结果。}
 \label{fig:basic-set-operations}
 \end{figure}
 
