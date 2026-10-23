@@ -156,3 +156,9 @@
   - **19.26**（PDF物理546页）原书宣称若 \(X\) 为平凡拓扑，则每个连续自映射必为常值。原命题为假：令 \(X=\{a,b\}\)，平凡拓扑 \(\tau=\{\varnothing,X\}\)，恒等映射 \(i_X:X\to X\) 非常值却连续。原题在译稿中保留为待辨错命题。
   - **19.29(b)** 原文将 `(X,d)` 称为topological space，使用了通常表示度量的 `d`。译文暂保留这一记号，将来逐页符号统一时核定是否可在不改变题意下标准化为 \((X,\tau)\)。
 - **尚未通过**：所有例题、定理与习题数学终审，原著图18.1—18.4、19.1—19.3全部完整精准TikZ重绘，实际三轮XeLaTeX编译与A4溢出版面、目录/引用完整检查，生成PDF或ZIP的独立复编。不可称已完成正式出版成品。
+
+## 第8/10轮增补核验：LaTeX花括号与远端Actions（2026-10-23）
+
+- 对 `main` 中第18、19章全部15份TeX再进行语法静态扫描：除了已查过的环境起止数量，另按嵌套顺序检查 `\\begin{…}`/`\\end{…}`、忽略转义花括号后检查每份文件花括号深度，结果均未发现未闭合或反序错误。这仍不是XeLaTeX完整编译。
+- 19.4节术语将Hausdorff的「可分离的T2空间」勘正为「T2分离空间」，以免与拓扑学另一个专门概念「可分空间（separable space）」混淆。
+- 远端 [Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39952746015) （目录提交\`ae20714af200a4c37a9de6a6e3032b52537b74cd\`）结论 `failure`；此前 [Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/39952714808) 亦返回 `failure`。现有证据不足以确认LaTeX已成功编译，也不可称目录CI验收通过。
