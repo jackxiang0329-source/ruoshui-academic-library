@@ -1,0 +1,343 @@
+% 第二卷157—169题；原版PDF物理页164—177；第七轮中文初译。
+\tapaproblem{157（$\star\star$）}{用两个二次函数夹住具有 Lipschitz 梯度的函数}
+设 $f:\mathbb R^n\to\mathbb R$ 可微，
+其梯度满足全局 Lipschitz 条件
+\[
+ \|\nabla f(x)-\nabla f(y)\|\le L\|x-y\|,\quad L>0.
+\]
+证明对所有 $x,d\in\mathbb R^n$，
+\[
+ f(x)+\nabla f(x)^{\mathsf T}d-\frac L2\|d\|^2
+ \le f(x+d)
+ \le f(x)+\nabla f(x)^{\mathsf T}d+\frac L2\|d\|^2.
+\]
+\tapashint 用一阶 Taylor 公式的积分形式：
+\[
+ f(x+d)=f(x)+\int_0^1\nabla f(x+td)^{\mathsf T}d\,\mathrm dt,
+ \quad
+ \nabla f(x)^{\mathsf T}d=
+ \int_0^1\nabla f(x)^{\mathsf T}d\,\mathrm dt.
+\]
+\tapascomment 若 $f\in C^2$ 且 Hessian 处处满足
+$-LI_n\preceq\nabla^2 f(u)\preceq LI_n$，
+便自动具有上述 Lipschitz 梯度性质。
+此类二次上、下界可用于数值最优化算法的下降步设计，
+原书还指向第二卷第219题。
+
+\tapaproblem{158（$\star\star$）}{具有 Lipschitz 梯度的凸函数的刻画}
+设 $f:\mathbb R^n\to\mathbb R$ 是可微凸函数，$L>0$。
+证明以下条件等价：
+\[
+ \begin{array}{ll}
+ \text{(i)}&
+ \|\nabla f(x')-\nabla f(x)\|\le L\|x'-x\|,\\[2pt]
+ \text{(ii)}&
+ f(x')-f(x)-\nabla f(x)^{\mathsf T}(x'-x)
+ \ge\frac1{2L}\|\nabla f(x')-\nabla f(x)\|^2,\\[2pt]
+ \text{(iii)}&
+ [\nabla f(x')-\nabla f(x)]^{\mathsf T}(x'-x)
+ \ge\frac1L\|\nabla f(x')-\nabla f(x)\|^2,
+ \end{array}
+\]
+其中各条件都要求对所有 $x,x'\in\mathbb R^n$ 成立。
+\tapashint 由 (ii) 推 (iii)、由 (iii) 推 (i) 较直接。
+对 (i)$\Rightarrow$(ii)，固定 $x$，
+考虑凸函数
+$y\mapsto f(y)-f(x)-\nabla f(x)^{\mathsf T}(y-x)$；
+其梯度依旧具有 Lipschitz 常数 $L$，
+且在 $y=x$ 处达到最小值。
+
+\tapaproblem{159（$\star\star$）}{确定和分类一个函数的临界点}
+设 $H$ 为 Hilbert 空间，$a\in H\setminus\{0\}$，
+\[
+ f(x)=\langle a,x\rangle e^{-\|x\|^2}.
+\]
+(1) (a) 求 $\nabla f(x)$；
+(b) 求全部临界点。
+(2) (a) 求二阶微分 $D^2f(x)(h,k)$；
+(b) 将临界点判定为局部极大、局部极小或鞍点。
+\tapasanswer
+\[
+ \nabla f(x)=\bigl(a-2\langle a,x\rangle x\bigr)e^{-\|x\|^2},
+ \quad
+ u=\frac{a}{\sqrt2\|a\|},\quad v=-u.
+\]
+对于 $h,k\in H$，
+\[
+ D^2f(x)(h,k)=e^{-\|x\|^2}
+ \left[4\langle a,x\rangle\langle x,h\rangle\langle x,k\rangle
+ -2\langle a,k\rangle\langle x,h\rangle
+ -2\langle a,h\rangle\langle x,k\rangle
+ -2\langle a,x\rangle\langle h,k\rangle\right].
+\]
+$u$ 为严格局部（亦为全局）极大点，
+$v$ 为严格局部（亦为全局）极小点。
+\tapascomment 利用 $f(-x)=-f(x)$ 可将两个临界点的类型相互对应。
+
+\tapaproblem{160（$\star\star$）}{$-\log\det$ 函数的凸性和微分}
+设 $\Omega\subset S_n(\mathbb R)$ 为对称正定矩阵的开凸锥，
+定义
+\[
+ f(A)=\log\det(A^{-1})=-\log\det A,\quad A\in\Omega.
+\]
+(1) 证明 $f$ 严格凸。
+(2) 求 $Df(A)$ 和 $D^2f(A)$。
+(3) (a) 求 $D^3f(A)(H,H,H)$；
+(b) 证明存在 $\alpha>0$，使
+\[
+ |D^3f(A)(H,H,H)|
+ \le\alpha[D^2f(A)(H,H)]^{3/2}
+ \quad(A\in\Omega,\ H\in S_n(\mathbb R)).
+\]
+\tapasanswer
+\[
+ Df(A)H=-\operatorname{tr}(A^{-1}H),\quad
+ D^2f(A)(H,K)=\operatorname{tr}(A^{-1}HA^{-1}K).
+\]
+设 $T=A^{-1/2}HA^{-1/2}$，则
+\[
+ D^2f(A)(H,H)=\operatorname{tr}(T^2),\quad
+ D^3f(A)(H,H,H)=-2\operatorname{tr}(T^3),
+\]
+故 $\alpha=2$ 可行。
+\tapascomment 对 $A\ne B$ 正定、$0<\lambda<1$，有
+\[
+ \det(\lambda A+(1-\lambda)B)>
+ (\det A)^\lambda(\det B)^{1-\lambda}.
+\]
+因此 $\{A\succ0:\det A\ge1\}$ 为凸集。
+在迹内积下 $\nabla f(A)=-A^{-1}$；
+该函数是正定锥的对数屏障，
+第(3)问称为自协调（self-concordance）不等式。
+\emph{编校说明：}原印的 $\log\det$ 二阶 Taylor 式
+二次项系数在提取层似乎缺少 $1/2$，
+原书答案与题设符号还需要逐式印本校核。
+
+\tapaproblem{161（$\star\star$）}{利用凸优化求负定矩阵的逆}
+在 $S_n(\mathbb R)$ 中以
+$\langle\!\langle U,V\rangle\!\rangle=\operatorname{tr}(UV)$ 为内积。
+设 $B$ 为给定实对称负定矩阵，$\Omega$ 为正定锥，
+\[
+ f_B(A)=\operatorname{tr}(AB)+\log\det A,\quad A\in\Omega.
+\]
+求 $\sup_{A\in\Omega}f_B(A)$ 及唯一极大点 $A^*$。
+\tapasanswer
+$\nabla f_B(A)=B+A^{-1}$，
+由严格凹性，唯一极大点满足
+\[
+ A^*=-B^{-1},\qquad
+ \sup_{A\in\Omega} f_B(A)=-\log\det(-B)-n.
+\]
+\tapascomment 对函数
+$A\mapsto-\log\det A-n/2$ 的 Legendre--Fenchel 变换
+在负定锥上有
+$f^*(B)=-\log\det(-B)-n/2$；
+原书比较其与原函数的相似形式，并参见第13、73题。
+
+\tapaproblem{162（$\star\star$）}{行列式函数的高阶 Taylor--Young 展开}
+在 $E=M_n(\mathbb R)$ 上用 Frobenius 内积
+$\langle U,V\rangle=\operatorname{tr}(U^{\mathsf T}V)$，
+令 $f(M)=\det M$。
+(1) (a) 证明对任意 $M,N$，
+\[
+ f(M+N)=f(M)+\sum_{k=1}^n\frac1{k!}
+ D^kf(M)(\underbrace{N,\ldots,N}_{k\text{ 次}}).
+\]
+(b) 若 $A,B\in E$，$1\le p\le n-1$，证明
+\[
+ \frac1{(n-p)!}D^{n-p}f(B)(A,\ldots,A)
+ =\frac1{p!}D^pf(A)(B,\ldots,B),
+\]
+且
+$\det A=D^nf(B)(A,\ldots,A)/n!$。
+推出 $\det A/\|A\|^{n-1}\to0$（$A\to0$）。
+(2) 记 $\operatorname{cof}A$ 为余子式矩阵。
+(a) 对二阶矩阵 $A,B$ 证明
+\[
+ \langle\operatorname{cof}A,B\rangle
+ =\langle\operatorname{cof}B,A\rangle,\quad
+ \det(A+B)=\det A+\langle\operatorname{cof}A,B\rangle+\det B.
+\]
+(b) 对三阶矩阵证明
+\[
+ \det(A+B)=\det A+
+ \langle\operatorname{cof}A,B\rangle+
+ \langle\operatorname{cof}B,A\rangle+\det B.
+\]
+(c) 对 $n=2,3$ 求全部 $k\ge1$ 的微分 $D^kf$。
+\tapashint 行列式关于矩阵列向量多重线性，故
+$D^{n+1}f=0$；$D^kf$ 关于基点齐次，次数为 $n-k$。
+\tapasanswer 当 $n=2$，
+\[
+ Df(A)H=\langle\operatorname{cof}A,H\rangle,\quad
+ D^2f(A)(H,K)=\det(H+K)-\det H-\det K.
+\]
+当 $n=3$，
+\[
+ Df(A)H=\langle\operatorname{cof}A,H\rangle,\quad
+ D^2f(A)(H,K)=
+ \langle\operatorname{cof}(H+K)-\operatorname{cof}H-\operatorname{cof}K,A\rangle.
+\]
+三阶微分由行列式的三重极化恒等式得到。
+\tapascomment 二、三阶矩阵中
+$\det(A+B)$ 的精确展开尤其简洁；
+还可求 $\det(A+B)+\det(A-B)$ 的简化表达式。
+
+\tapaproblem{163（$\star\star$）}{熵型函数的凸性}
+设 $\varphi:(0,\infty)\to\mathbb R$ 凸，
+$p,q\in(0,\infty)^n$，定义
+\[
+ I_\varphi(p,q)=\sum_{i=1}^n q_i
+ \varphi\left(\frac{p_i}{q_i}\right).
+\]
+(1) (a) 证明 $I_\varphi$ 对 $(p,q)$ 联合凸；
+(b) 推出
+\[
+ I_\varphi(p,q)\ge
+ \left(\sum_iq_i\right)
+ \varphi\left(\frac{\sum_i p_i}{\sum_iq_i}\right).
+\]
+(2) 定义
+$\varphi^\diamond(u)=u\varphi(1/u)$：
+(a) 证明它凸；(b) 比较 $I_{\varphi^\diamond}(p,q)$
+与 $I_\varphi(q,p)$。
+(3) 分别考虑
+$\varphi(t)=t\log t,\ (1-\sqrt t)^2,\
+t^\alpha\ (\alpha>1),\ (t-1)^2,\ |t-1|$；
+计算对应的 $\varphi^\diamond$ 与 $I_\varphi$。
+\tapashint 联合凸性的关键是透视函数
+$(x,y)\mapsto y\varphi(x/y)$ 在 $x,y>0$ 上凸。
+\tapasanswer (2)(b)
+$I_{\varphi^\diamond}(p,q)=I_\varphi(q,p)$。
+例如 $\varphi(t)=(1-\sqrt t)^2$ 时
+$\varphi^\diamond=\varphi$，且
+$I_\varphi(p,q)=\sum_i(\sqrt{p_i}-\sqrt{q_i})^2$。
+\tapascomment 多元函数 $f$ 的透视变换为
+$\widetilde f(x,u)=uf(x/u)$（$u>0$），
+它凸当且仅当 $f$ 凸，且具有正一次齐次性。
+
+\tapaproblem{164（$\star\star$）}{矩阵单位球上行列式的最大化}
+在 $M_n(\mathbb R)$ 中取任意范数 $N$，定义
+\[
+ S=\{M:N(M)=1\},\quad
+ B=\{M:N(M)\le1\},\quad
+ N^*(A)=\max_{M\in S}\operatorname{tr}(A^{\mathsf T}M).
+\]
+(1) 证明 $\max_S\det M=\max_B\det M$。
+(2) 令 $X\in S$ 为最大点：
+(a) 证明 $X$ 可逆，且
+$N^*(X^{-\mathsf T})\ge n$；
+(b) 由 $X$ 在 $B$ 上最大化行列式推出
+\[
+ \langle X^{-\mathsf T},M-X\rangle\le0
+ \quad(\forall M\in B);
+\]
+(c) 进而证明 $N^*(X^{-\mathsf T})=n$。
+\tapashint 第(2)问用
+$\nabla\det(X)=(\det X)X^{-\mathsf T}$，
+配合球面最大点的一阶必要条件。
+
+\tapaproblem{165（$\star\star$）}{有界秩矩阵集合的闭性}
+在 $M_{m,n}(\mathbb R)$ 中定义
+$S_r=\{M:\operatorname{rank}M\le r\}$。
+(1) 证明 $S_r$ 闭（即
+$\{M:\operatorname{rank}M>r\}$ 开）。
+(2) 讨论秩函数的连续性、半连续性。
+\tapashint 非零的 $(r+1)$ 阶子式在小扰动下仍非零，
+可用行列式连续性论证补集开。
+\tapasanswer 若 $M_k\to M$，则
+\[
+ \liminf_{k\to\infty}\operatorname{rank}M_k
+ \ge\operatorname{rank}M,
+\]
+所以秩函数下半连续。
+\tapascomment 设 $p=\min(m,n)$，
+满秩矩阵集合 $S_p\setminus S_{p-1}$
+开且稠密。对 $k<p$，秩恰为 $k$ 的集合内部为空，
+闭包为 $S_k$。
+\emph{编校说明：}原印提示似乎把“非零子式在邻域仍非零”
+错排为“$\Delta_r(M_k)=0$”，应为不等于零。
+
+\tapaproblem{166（$\star\star$）}{使用椭球平均的凸性判据}
+设 $f\in C^2(\mathbb R^n)$，
+$A\in S_n(\mathbb R)$ 正定，
+$x\in\mathbb R^n$、$r>0$，令
+\[
+ E(A,x,r)=\{y:(y-x)^{\mathsf T}A(y-x)\le r\}.
+\]
+记 $\lambda(E)$ 为体积，定义平均值
+\[
+ \mu_{E(A,x,r)}(f)=
+ \frac1{\lambda(E(A,x,r))}
+ \int_{E(A,x,r)}f(y)\,\mathrm dy.
+\]
+证明 $f$ 凸当且仅当对所有 $A\succ0,x,r>0$，
+\[
+ f(x)\le\mu_{E(A,x,r)}(f).
+\]
+\tapashint 用 $C^2$ 凸性的 Hessian 半正定判据，
+并对不同椭球应用带积分余项的二阶 Taylor 公式。
+
+\tapaproblem{167（$\star\star$）}{对数凸函数}
+设 $\Omega\subset\mathbb R^n$ 是开凸集，
+$f:\Omega\to(0,\infty)$。
+若 $\log f$ 凸，则称 $f$ 对数凸。
+(1) 证明对数凸函数必凸。
+(2) 设 $f$ 二次可微，证明以下三条件等价：
+(a) $f$ 对数凸；
+(b) 对所有 $x\in\Omega$，
+\[
+ f(x)\nabla^2 f(x)\succeq
+ \nabla f(x)\nabla f(x)^{\mathsf T};
+\]
+(c) 对任意 $a\in\mathbb R^n$，
+$g_a(x)=e^{a^{\mathsf T}x}f(x)$ 为凸函数。
+(3) 证明两个对数凸函数之和仍对数凸。
+\tapashint 求 $\nabla^2 g_a$，并使用
+二阶可微函数通过 Hessian 半正定判断凸性。
+\tapascomment (2)(a)$\Leftrightarrow$(c)
+即使没有可微假设也成立。
+
+\tapaproblem{168（$\star\star$）}{凸函数与拟凸函数}
+称 $f:\mathbb R^n\to\mathbb R$ 拟凸，如果
+\[
+ f(tx+(1-t)y)\le\max\{f(x),f(y)\}
+ \quad(x,y\in\mathbb R^n,\ 0<t<1).
+\]
+这等价于全部下水平集
+$\{x:f(x)\le r\}$ 凸。
+拟凸函数未必连续，其和也未必拟凸。
+证明 $f$ 凸当且仅当对每个 $s\in\mathbb R^n$，
+函数 $x\mapsto f(x)+s^{\mathsf T}x$ 均拟凸。
+\tapashint 必要性显然。
+对于充分性，取 $x\ne y$ 和 $0<t<1$，
+选择 $s$ 满足
+$f(y)-f(x)=s^{\mathsf T}(x-y)$，
+使两个端点的倾斜函数值相等，再应用拟凸性。
+\tapasanswer 令 $z=(1-t)x+ty$，则
+\[
+ f(z)+s^{\mathsf T}z
+ \le\max\{f(x)+s^{\mathsf T}x,f(y)+s^{\mathsf T}y\},
+\]
+简化后即得所需凸性不等式。
+\tapascomment 此刻画出自 J.-P. Crouzeix（1977）。
+原书还讨论：拟凸函数在凸集上的严格局部极小点是全局极小点，
+严格局部极大点是该集合的极点。
+
+\tapaproblem{169（$\star\star$）}{由凸函数构造 $C^1$ 微分同胚}
+设 $f:\mathbb R^n\to\mathbb R$ 为 $C^2$ 凸函数。
+证明
+\[
+ F(p)=p+\nabla f(p)
+\]
+是 $\mathbb R^n$ 到自身的 $C^1$ 微分同胚。
+\tapashint 对给定 $x$，考虑
+\[
+ g_x(u)=f(u)+\frac12\|u-x\|^2.
+\]
+它存在唯一极小点 $p_f(x)$，并满足
+$\nabla f(p_f(x))+p_f(x)-x=0$。
+由此构造 $F^{-1}$，再利用逆函数定理证明其 $C^1$ 正则性。
+\tapascomment 对二次凸函数
+$f(x)=\frac12x^{\mathsf T}Ax$（$A\succeq0$），
+有 $p_f(x)=(I_n+A)^{-1}x$。
