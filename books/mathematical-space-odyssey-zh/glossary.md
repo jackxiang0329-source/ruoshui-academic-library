@@ -59,3 +59,19 @@
 | circumsphere | 外接球 |
 | parallelepiped law | 平行六面体定律 |
 | spherical cap / spherical segment | 球冠／球带体 |
+
+| intersection | 相交／交集／交体（依语境） |
+| skew lines | 异面直线 |
+| concurrent lines | 共点直线 |
+| tricylinder | 三圆柱体 |
+| Villarceau circles | 维拉尔索圆 |
+| spherical triangle | 球面三角形 |
+| spherical lune | 球面二角形 |
+| Girard's theorem | 吉拉尔定理 |
+| dihedral angle | 二面角 |
+| trihedral angle / solid angle | 三面角／立体角 |
+| steradian | 球面度 |
+| circumsphere | 外接球 |
+| spherometer | 球径仪 |
+| locus of points | 点的轨迹 |
+| Prince Rupert's cube | 鲁珀特亲王立方体 |
