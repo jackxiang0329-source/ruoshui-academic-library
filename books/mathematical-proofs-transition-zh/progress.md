@@ -69,3 +69,10 @@
 - 本章源码：`chapters/ch08-conjectures-quantifiers.tex`, `chapters/ch08-testing-quantifier-exercises.tex`, `chapters/ch08-testing-exercises.tex`, `chapters/ch08-supplemental-exercises.tex`, `chapters/ch08-quiz-solutions.tex`，已输入主文件。
 - 习题8.58、8.98及测验11、12的数学表达式经原PDF渲染局部核对，避免遗失分母、指数、补集上划线。
 - **第4/10轮进行中**：下一章第9章《等价关系》，原著第224页、PDF物理241页起。此前第7—8章仅为忠于原著的中文初译和局部静态检查，仍需逐题严格核验、三轮XeLaTeX和A4成品验收。
+
+## 第4/10轮阶段3：第9章9.1—9.3节已推送（2026-10-23）
+
+- 已将9.1「关系」、9.2「关系的性质」、9.3「等价关系」从原书PDF物理241—252页录入初译，习题9.1—9.29连续编号，并通过 `main.tex` 输入；对应提交 `74cad018f973f985ed8a8e27fc40c08947aaf694`。
+- 源码文件：`chapters/ch09-relations-properties.tex` 和 `chapters/ch09-equivalence.tex`。已完成关系的定义域、值域、逆关系，八个关系的自反/对称/传递比较及结论9.4—9.7的初译。
+- 原书第9.3节习题9.30—9.35位于PDF物理252页，在此仍**未译**；第9.4节「等价类的性质」从同页开始，仍未译。第9章全章、第四轮整体均未完成。
+- 数学逐式终审、原书图9.1复刻、三轮XeLaTeX及A4成品验收尚未通过。
