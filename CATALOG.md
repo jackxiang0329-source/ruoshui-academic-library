@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第2/9轮：第一卷第1—74题、第二卷第1—52题（含原书相应提示、答案与评注）已有中文初译；累计126/563个编号条目，严格数学质检及完整前言仍待完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第3/9轮：第一卷第1—111题、第二卷第1—78题，累计189/563个编号条目已有中文初译（33.57%）；原书相应提示/答案/评注一并录入，完整前言与逐题数学质检尚未完成。 |
 
 ## 二、逐书介绍与资源
 
@@ -106,13 +106,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 九轮翻译第2/9轮：第一卷第1—74题、第二卷第1—52题（含原书相应提示、答案与评注）已有中文初译；累计126/563个编号条目，严格数学质检及完整前言仍待完成。
+**翻译进度：** 九轮翻译第3/9轮：第一卷第1—111题、第二卷第1—78题，累计189/563个编号条目已有中文初译（33.57%）；原书相应提示/答案/评注一并录入，完整前言与逐题数学质检尚未完成。
 
-**质检说明：** 第2轮原文与公式初录完成；已记录第一卷12、60、67、73题及第二卷13、14、15、20、21、22、36、38、46、50、51题的原书疑误；尚待全部题目数学独立复核与A4 PDF云端编译验收。
+**质检说明：** 第3轮已完成新增63题题号覆盖、关键公式原页核查及疑点记录；第一卷第77、83、86、98、103、106题和第二卷第57、63、67、68题另记源书勘误。全部189题独立复核及GitHub XeLaTeX成品验收尚未完成。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 2016年与2017年两卷的原书版权均保留翻译权；私有译稿仅供研究校订，不上传原书PDF。本轮新增源码直接推送GitHub，不在本地生成PDF或ZIP。
+**说明：** 两卷原书版权均保留翻译权，仅作私有研究校订。第3/9轮新增37+26题，仅向GitHub提交LaTeX与Markdown，不在本地生成PDF或ZIP；下轮接第一卷112题、第二卷79题。
 
 ## 三、后续新增图书的维护方法
 
