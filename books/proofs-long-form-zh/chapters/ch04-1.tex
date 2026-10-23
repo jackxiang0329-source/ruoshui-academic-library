@@ -42,17 +42,20 @@
 \end{principle}
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth,node distance=12mm]
-\foreach \i in {1,...,4}{
- \node[draw=elegantblue,rounded corners=1pt,minimum width=8mm,minimum height=7mm] (s\i) at (1.25*\i,0) {$S_{\i}$};
+% 原著物理第112—113页用直立骨牌而非横向箭头框表示每个归纳命题。
+\begin{tikzpicture}[scale=.83]
+\foreach \x/\text in {
+0/{1=1^2},.9/{1+3=2^2},1.8/{1+3+5=3^2},
+2.7/{1+3+5+7=4^2},5.2/{S_k},
+6.1/{S_{k+1}},7.0/{S_{k+2}},7.9/{S_{k+3}}}{
+ \draw[elegantdeep,thick] (\x,0) rectangle ++(.67,2.35);
+ \node[font=\scriptsize,rotate=90] at (\x+.34,1.17) {$\text$};
 }
-\node at (6.55,0) {$\cdots$};
-\node[draw=elegantblue,rounded corners=1pt,minimum width=9mm,minimum height=7mm] (sk) at (8.1,0) {$S_k$};
-\node[draw=elegantblue,rounded corners=1pt,minimum width=10mm,minimum height=7mm] (skp) at (9.9,0) {$S_{k+1}$};
-\foreach \i in {1,...,3}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->,elegantdeep] (s\i)--(s\j);}
-\draw[->,elegantdeep] (sk)--(skp);
+\node at (4.25,1.10) {$\cdots$};
+\node at (8.95,1.10) {$\cdots$};
+\draw[elegantdeep] (-.25,0)--(9.4,0);
 \end{tikzpicture}
-\caption{“已知 $S_k$ 为真，推出 $S_{k+1}$ 为真”的归纳链。}
+\caption{按原书第 108—109 页的竖立骨牌逐项书写陈述，再以归纳步骤连接所有后继命题。}
 \end{figure}
 
 归纳证明通常遵循四个步骤：
@@ -62,7 +65,31 @@
 \item \textbf{归纳步骤（induction step）}：利用归纳假设证明 $S_{k+1}$ 成立；
 \item \textbf{结论}：根据数学归纳法，所有 $S_n$ 都成立。
 \end{enumerate}
-本书把归纳原理视为基础原则，不在这里另行证明。\footnote{类似地，第一章把抽屉原理作为已知原则。原著另用小方格图说明 $5^2=1+3+5+7+9$，它可看成正方形逐次增加一个 L 形边框；本译稿保留该数学含义。}
+本书把归纳原理视为基础原则，不在这里另行证明。
+
+\begin{figure}[htbp]\centering
+% 原书PDF第112页脚注：5×5点阵划成1、3、5、7、9个点的逐层L形角框。
+\begin{tikzpicture}[scale=.83]
+\foreach \x in {0,...,4}{
+ \foreach \y in {0,...,4}{
+  \fill[elegantdeep] ({.42*\x},{.42*\y}) circle (1.85pt);
+  \pgfmathtruncatemacro{\layer}{max(\x,\y)}
+  \fill[elegantblue!\the\numexpr15+15*\layer\relax]
+     ({3.05+.42*\x},{.42*\y}) circle (2.05pt);
+ }}
+\foreach \k in {0,...,4}{
+ \pgfmathsetmacro{\a}{3.05-.16+.42*\k}
+ \draw[elegantdeep,thin]
+   ({3.05-.16},{-.16+.42*\k})--({3.05+.16+.42*\k},{-.16+.42*\k})--
+   ({3.05+.16+.42*\k},{.16+.42*\k});
+}
+\node[font=\large] at (2.43,.85) {$=$};
+\node[font=\large] at (5.83,.85) {$=1+3+5+7+9$};
+\node[font=\scriptsize,below] at (.84,-.20) {$5^2=25$};
+\end{tikzpicture}
+\caption{原书第 108 页脚注的图形说明：25个点按新增的L形边框依次分成$1,3,5,7,9$个点，和为$5^2$。}
+\end{figure}
+\footnote{类似地，第一章把抽屉原理作为已知原则。原著第 108 页脚注的 $5^2=1+3+5+7+9$ 点阵图已在下方补作可编辑的 TikZ 分层图。}
 
 为何本节标题还提到\emph{梯子}和\emph{薯片}？梯子的比喻是：设想一架没有尽头的梯子，你能踏上第一阶，并且从任何一阶都能再上升一阶，那么便能不断往上爬。薯片的比喻则是作者自己的玩笑：你有一袋无限多的薯片，只要吃了第一片，而且每吃完一片都想接着吃下一片，那么你就会一直想吃下去。两种比喻的逻辑结构都与多米诺骨牌相同。
 
