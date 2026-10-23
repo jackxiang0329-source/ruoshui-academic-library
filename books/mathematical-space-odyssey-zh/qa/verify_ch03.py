@@ -45,7 +45,7 @@ def check_math():
         ]
         assert all(u<=v+1e-9 for u,v in zip(means,means[1:]))
         assert (a*b)**2+(b*c)**2+(a*c)**2 <= d**4/3+1e-7
-        assert 2*a**3+1>=3*a*a-1e-8 if near(a,1) else True
+        assert 2*a**3+1 >= 3*a*a-1e-8
     assert 36**3//4==11664
     assert 22**3==10648 and 22*5==110
     assert 14*10*4==560
