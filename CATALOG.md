@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第3/9轮：第一卷第1—111题、第二卷第1—78题，累计189/563个编号条目已有中文初译（33.57%）；原书相应提示/答案/评注一并录入，完整前言与逐题数学质检尚未完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第4/9轮：第一卷第1—148题、第二卷第1—104题，累计252/563个编号条目完成中文初译（44.76%）；原书相应提示、答案、评注已随题译录，独立数学终审及完整前言尚未完成。 |
 
 ## 二、逐书介绍与资源
 
@@ -27,11 +27,11 @@
 
 **翻译进度：** 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。
 
-**质检说明：** 数学解答6批累计40道实质补强、原书插图6批481/481组裁切审校完成（共248组坐标调整）。本轮成书阶段已安装与用户权威ZIP逐字节一致的官方ElegantBook 4.7，修复缺PNG时静默丢图问题；新增私有PDF→481幅PNG及SHA-256来源清单→三轮XeLaTeX→实际PDF A4及图像数量检查的手动GitHub Actions流水线。源书347页PDF SHA-256已实际核验；仓库仍缺481幅PNG及私有Release原书资产，云端真实三轮编译未执行成功，图中文字中文化/版权/成品PDF逐页终检尚未完成。
+**质检说明：** 已完成上一组六轮专项检查；新一组第1—3轮完成，第4—6轮尚未开始。250组图形的中文版PDF逐像素核对尚未全部完成。
 
 **源文件：** [本书工程](books/math-made-visual-cn/) · [进度台账](books/math-made-visual-cn/progress.md) · [质检记录](books/math-made-visual-cn/quality-check.md)
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)
-**说明：** 2026-10-23直接推送官方ElegantBook4.7（Git blob ad8bb9ce1d0669c8846cc90708901b823aedb72e）、两个显式缺图错误宏、私有提图与逐PNG哈希验证工具、手动build-icons-private.yml及qa/private-build-handoff.md。实际私有GitHub构建需先在标签icons-original-private的私有Release附上icons-original.pdf（或配置ICONS_SOURCE_PDF_URL Secret），本轮未将原书PDF/PNG入Git；不得视为正式出版完成。
+**说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
 
 ### 2. 《通俗易懂的高等数学》
 
@@ -92,11 +92,11 @@
 
 **翻译进度：** 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。
 
-**质检说明：** 第二轮数学解答专项6/6批完成，共40道题实质补强。全部481组原著图片**六批源PDF图号与裁切专项6/6已全部覆盖**：正文387组、书末解答94组，累计248组裁切坐标经修正（7+24+40+62+22+93）；最终第6批94组改框93组，S14.4、S15.1、S16.3、S16.8四处原页越界与主体错位已修复。481组图号唯一、页内边界合法。**但GitHub仍缺481组PNG，图内中文化、版权、官方ElegantBook 4.7、XeLaTeX三轮及中文版PDF逐页印前视觉验收均未完成，不能作为正式出版稿。**
+**质检说明：** 数学解答6批累计40道实质补强、原书插图6批481/481组裁切审校完成（共248组坐标调整）。本轮成书阶段已安装与用户权威ZIP逐字节一致的官方ElegantBook 4.7，修复缺PNG时静默丢图问题；新增私有PDF→481幅PNG及SHA-256来源清单→三轮XeLaTeX→实际PDF A4及图像数量检查的手动GitHub Actions流水线。源书347页PDF SHA-256已实际核验；仓库仍缺481幅PNG及私有Release原书资产，云端真实三轮编译未执行成功，图中文字中文化/版权/成品PDF逐页终检尚未完成。
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 2026-10-23直接推送第6/6批解答94组源图复核、93组裁切修订及qa/figure-audit-round06.md，已在CI接入全部6批映射的静态检查；完整六批原书图像裁切层已结束。下一阶段须合规导入PNG、官方模板编译、对成品PDF进行逐页图片与图中文字终检。
+**说明：** 2026-10-23直接推送官方ElegantBook4.7（Git blob ad8bb9ce1d0669c8846cc90708901b823aedb72e）、两个显式缺图错误宏、私有提图与逐PNG哈希验证工具、手动build-icons-private.yml及qa/private-build-handoff.md。实际私有GitHub构建需先在标签icons-original-private的私有Release附上icons-original.pdf（或配置ICONS_SOURCE_PDF_URL Secret），本轮未将原书PDF/PNG入Git；不得视为正式出版完成。
 
 ### 6. 《数学小品（第一卷、第二卷合订本）》
 
@@ -106,13 +106,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 九轮翻译第3/9轮：第一卷第1—111题、第二卷第1—78题，累计189/563个编号条目已有中文初译（33.57%）；原书相应提示/答案/评注一并录入，完整前言与逐题数学质检尚未完成。
+**翻译进度：** 九轮翻译第4/9轮：第一卷第1—148题、第二卷第1—104题，累计252/563个编号条目完成中文初译（44.76%）；原书相应提示、答案、评注已随题译录，独立数学终审及完整前言尚未完成。
 
-**质检说明：** 第3轮已完成新增63题题号覆盖、关键公式原页核查及疑点记录；第一卷第77、83、86、98、103、106题和第二卷第57、63、67、68题另记源书勘误。全部189题独立复核及GitHub XeLaTeX成品验收尚未完成。
+**质检说明：** 第4轮新增63题初译；特别记录第一卷第117题原印命题存在零函数反例、第130题符号疑点，以及第二卷第85、94、98题的原印/条件问题；全部252题的独立数学质检、TikZ成品验收与GitHub XeLaTeX构建尚未通过确认。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 两卷原书版权均保留翻译权，仅作私有研究校订。第3/9轮新增37+26题，仅向GitHub提交LaTeX与Markdown，不在本地生成PDF或ZIP；下轮接第一卷112题、第二卷79题。
+**说明：** 两卷原书翻译权仍由权利人保留，仅供私有研究校订；仅在GitHub更新源码，不在本地生成PDF或ZIP。下一轮从第一卷149题、第二卷105题开始。
 
 ## 三、后续新增图书的维护方法
 
