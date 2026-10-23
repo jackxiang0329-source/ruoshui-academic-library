@@ -41,3 +41,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 六轮严格质检已推进至 **第3/6轮**（第一卷112—167、第二卷79—117，共95题）。本轮纠正原印疑误并补回部分缺失证明，记录见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。这不代表全部提示、长答案、插图或成功XeLaTeX构建已完成终审。
+
+
+六轮严格质检已推进至 **第4/6轮**，本轮核对第一卷168—222、第二卷118—156题，共94题；已直接修订七个题号。完整核查范围、反例、已证实数学修订与未完成的长答案回补记录在 strict-quality-rounds.md。当前仍不能称原书逐行出版级精校或成品XeLaTeX排版全部通过。
