@@ -50,3 +50,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 **六轮题号质检已推进到第6/6轮（范围覆盖563/563）**，本轮第一卷279—333与第二卷196—230共90题，已有12个题号的实际数学修订。完整分项证据见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。**这不是出版级逐页逐行终审通过**：第一卷原著独立提示/解答、第二卷长答案、图形与成功XeLaTeX视觉验收尚未完成。
+
+
+## 原书遗漏内容专项补译（首批）
+
+已依据第一卷原书第2章（PDF物理第110—114页），核对并补译第1—110题范围内原书全部53条真实存在的提示；三个独立LaTeX文件已经接入主文件“原书提示”章节。提示编号、原印数学疑误与后续待补内容见 [source-completeness-progress.md](source-completeness-progress.md)。
+
+这不代表第一卷剩余提示、原书解答、第二卷长评注、TikZ原图及完整XeLaTeX成品PDF均已通过验收。
