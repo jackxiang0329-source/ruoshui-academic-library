@@ -24,6 +24,11 @@ def figure_preservation():
         "Author PDF p.10 crosses (a,4) and (d,1), not blank 4x4 board"
     assert r"\pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}" in F
     assert r"\chessboard{\verticaldominoes}" in A
+    assert r"\showchess{\firsttwodominoes}" in A
+    assert r"\newcommand{\firsttwodominoes}" in F
+    assert r"(2,2) rectangle ++(1,2)" in F
+    assert r"(5,6) rectangle ++(2,1)" in F
+    assert r"\pgfmathtruncatemacro{\dominoshade}{mod(\x+\y/2,2)}" in F
     assert r"\showchess{\spiraldominoes}" in A
     assert r"\graphfirstembedding" in TH
     assert r"\graphsecondembedding" in TH
