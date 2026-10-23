@@ -26,7 +26,7 @@ def function_definition_and_original_examples():
     assert all(k in CH1 for k in (r"\eightInjectionExamples",
                                 r"\eightSurjectionExamples",
                                 r"\eightBijectiveChart"))
-    assert r"a/u,b/u,c/w" in FIG
+    assert r"a/w,b/u,c/u,d/w" in FIG  # four source vertices and arrows
     assert r"a/u,c/w" in FIG     # b has no outgoing arrow
     assert r"a/u,a/v,b/v,c/w" in FIG  # a has two arrows
     inj={"z":1,"y":3,"x":2}
