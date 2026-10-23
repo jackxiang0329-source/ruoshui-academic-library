@@ -22,7 +22,7 @@
 | Star Polygons | 星形多边形 | 多边形家族 |
 | Self-similar Figures | 自相似图形 | 自相似性 |
 | Tatami | 榻榻米 | 铺砌与组合数学 |
-| Rectangular Hyperbola | 等轴双曲线 | 渐近线相互垂直 |
+| Rectangular Hyperbola | 直角双曲线 | 亦称等轴双曲线，全文首选直角双曲线 |
 | Tiling | 铺砌 | 平面拼铺 |
 | Challenges | 挑战题 | 每章章末题 |
 | Vecten configuration | 韦克滕构型 | 待结合第 1 章人名通行译法进一步核验 |
@@ -146,7 +146,7 @@
 | Johnson's theorem | 约翰逊定理 | 12.1 |
 | Monge's theorem | 蒙日定理 | 12.1 |
 | Miquel's theorem / Miquel point | 米克尔定理 / 米克尔点 | 12.2 |
-| arbelos | 阿贝洛斯 | 12.2 |
+| arbelos | 鞋匠刀形（阿贝洛斯） | 12.2 |
 | Reuleaux triangle / polygon | 勒洛三角形 / 勒洛多边形 | 12.3 |
 | curve of constant width | 等宽曲线 | 12.3 |
 | Barbier's theorem | 巴比耶定理 | 12.3 |
