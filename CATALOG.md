@@ -126,7 +126,7 @@
 
 **翻译进度：** 十轮计划第3/10轮：前言及第1—3章全文、第三章全部13道挑战题完成中文文字初译；第4—10章未译。
 
-**质检说明：** 第3章公式(3.1)—(3.15)与主要优化例题已整理并新增数学回归脚本；新增3组TikZ图，前三章尚有大量原书图及摄影待复原，整书XeLaTeX终审未通过。
+**质检说明：** 第3章公式(3.1)—(3.15)与四道最优化例题已整理并完成抽样数学核验；新增6组TikZ示意，前三章大量原书图及摄影待复原，整书XeLaTeX终审未通过。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
