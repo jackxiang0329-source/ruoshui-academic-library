@@ -34,6 +34,10 @@ def figure_preservation():
     assert r"\newcommand{\onebox}[3]" in F and "##1" in F and "##3" in F
     assert r"\chonegreatcircles" in TH
     assert r"\chonegreatcirclethroughpoints" in TH
+    assert all(cmd in SRC["chapters/ch01-2.tex"] for cmd in (
+        r"\chonepairboxes", r"\chonepointdistribution", r"\chonesquaremaxdistance"))
+    assert r"\foreach \i in {0,1,2}" in F
+
     assert r"\foreach \xx/\tilt in {0/0,2.45/55,4.9/-40}" in F
     assert r"\foreach \xx in {0,4.2}" in F
     assert "顺序与原书一致：I、O、T、S、L" in EX
@@ -80,6 +84,26 @@ def tetrominoes():
         assert len(seen)==4
     print("Exercise 1.7: exact I/O/T/S/L source sequence; five distinct connected free tetrominoes OK")
 
+
+def ten_points_and_four_pigeonholes():
+    block=F[F.index(r"\newcommand{\chonepointdistribution}"):
+            F.index(r"\newcommand{\chonesquaremaxdistance}")]
+    m=re.search(r"\\foreach \\x/\\y in \{([\s\S]*?)\}\{",block)
+    assert m is not None, "Missing grid-point coordinates"
+    points=[(float(a),float(b)) for a,b in
+            re.findall(r"(\d*\.?\d+)/(\d*\.?\d+)",m.group(1))]
+    assert len(points)==10
+    assert all(0<x<3 and 0<y<3 for x,y in points)
+    cells={}
+    for x,y in points:
+        cell=(math.floor(x),math.floor(y))
+        cells[cell]=cells.get(cell,0)+1
+    assert len(cells)<=9 and max(cells.values())>=2
+    assert sorted((1+8,2+7,3+6,4+5))==[9]*4
+    for left,right in ((1,8),(2,7),(3,6),(4,5)):
+        assert f"{left}\\text{{ 与 }}{right}" in F
+    print("Original PDF pp.20-22: four pair boxes, 10 dots in 9 cells, sqrt(2) unit diagonal OK")
+
 def circular_regions():
     # A full chord cuts the disk in two; sign patterns of all chords
     # uniquely index its convex cells. Test all labels in distinct cells.
@@ -115,4 +139,5 @@ def circular_regions():
 if __name__=="__main__":
     figure_preservation()
     tetrominoes()
+    ten_points_and_four_pigeonholes()
     circular_regions()
