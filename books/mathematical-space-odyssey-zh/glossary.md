@@ -30,3 +30,14 @@
 | Guba's inequality | 古巴不等式 |
 | Voicu's inequality | 沃伊库不等式 |
 | Cauchy–Schwarz inequality | 柯西—施瓦茨不等式 |
+
+| dissection | 剖分 |
+| parallelepiped | 平行六面体 |
+| rectangular parallelepiped | 长方体 |
+| frustum of a pyramid | 棱锥台 |
+| Heronian mean | 希罗平均数 |
+| rhombic dodecahedron | 菱形十二面体 |
+| isosceles tetrahedron | 等腰四面体 |
+| n-admissible number | n 维可容许数 |
+| stella octangula | 八角星形体 |
+| exhaustion method | 穷竭法 |
