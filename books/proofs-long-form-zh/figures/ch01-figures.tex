@@ -25,10 +25,18 @@
 \draw[elegantblue,line width=1.2pt] (#1+.16,#2+.16)--(#1+.84,#2+.84) (#1+.16,#2+.84)--(#1+.84,#2+.16);}
 \newcommand{\showchess}[2]{%
 \begin{figure}[htbp]\centering\chessboard{#1}\caption{#2}\end{figure}}
+% Original PDF p.10: checkerboard 4x4 with opposite corner squares crossed,
+% specifically (a,4) and (d,1). Labels count upward from the bottom.
 \newcommand{\fourboard}{\begin{tikzpicture}[scale=.58]
+\foreach \x in {0,...,3}{\foreach \y in {0,...,3}{
+\pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}
+\ifnum\shadeflag=0\fill[black!26] (\x,\y) rectangle ++(1,1);\fi}}
 \draw[step=1,line width=.4pt] (0,0) grid (4,4);
 \foreach \i/\letter in {0/a,1/b,2/c,3/d}{\node[font=\scriptsize] at (\i+.5,-.34){\letter};}
 \foreach \i in {1,...,4}{\node[font=\scriptsize] at (-.33,\i-.5){\i};}
+\foreach \x/\y in {0/3,3/0}{
+\draw[black,line width=.9pt] (\x+.16,\y+.16)--(\x+.84,\y+.84)
+(\x+.16,\y+.84)--(\x+.84,\y+.16);}
 \end{tikzpicture}}
 \newcommand{\numberboxes}[1]{%
 \begin{tikzpicture}[baseline=-.4ex]
@@ -60,4 +68,63 @@
 \draw[elegantdeep,dashed] (-1.22,0) arc[start angle=180,end angle=360,x radius=1.22,y radius=.43];
 \draw[elegantdeep] (1.22,0) arc[start angle=0,end angle=180,x radius=1.22,y radius=.43];
 \fill[black] (-.8,.45) circle (.045) (.4,.66) circle (.045);
+\end{tikzpicture}}
+
+
+% Original PDF p.26: two different embeddings of the SAME 9-vertex graph.
+% Components: sizes 1 (isolated), 5 (degree 2,2,3,1,2),
+% and 3 (degree 1,2,1). Black intersections lacking a dot are NOT vertices.
+\newcommand{\graphfirstembedding}{%
+\begin{tikzpicture}[scale=.73,line cap=round]
+\coordinate (a) at (1.3,2.0); \coordinate (b) at (1.3,0);
+\coordinate (c) at (2.55,1); \coordinate (d) at (3.8,2); \coordinate (e) at (3.8,0);
+\coordinate (f) at (5.55,0); \coordinate (g) at (6.45,1.65);
+\coordinate (h) at (7.4,.35);
+\draw[elegantdeep,thick] (a)--(b) (a)--(c) (b)--(e) (c)--(d) (c)--(e)
+(f)--(g)--(h);
+\foreach \u in {a,b,c,d,e,f,g,h}{\fill[elegantdeep] (\u) circle (2.4pt);}
+\fill[elegantdeep] (0,.35) circle (2.4pt);
+\end{tikzpicture}}
+\newcommand{\graphsecondembedding}{%
+\begin{tikzpicture}[scale=.73,line cap=round]
+% Three-vertex path drawn first (different from the first embedding).
+\coordinate (f) at (0,0); \coordinate (g) at (.3,1.25);
+\coordinate (h) at (1.6,-.3);
+\draw[elegantdeep,thick] (f)--(g)--(h);
+% The drawing deliberately has one edge crossing WITHOUT a new vertex.
+\coordinate (a) at (3.0,2); \coordinate (b) at (3,0);
+\coordinate (c) at (5,-.62); \coordinate (d) at (6,2);
+\coordinate (e) at (6,0);
+\draw[elegantdeep,thick] (a)--(b) (a)--(c) (b)--(e) (c)--(d) (c)--(e);
+\foreach \u in {a,b,c,d,e,f,g,h}{\fill[elegantdeep] (\u) circle (2.4pt);}
+\fill[elegantdeep] (7,.7) circle (2.4pt);
+\end{tikzpicture}}
+% Original PDF p.29: three possible great circles, then the construction
+% of a great circle through two selected marked points on a sphere.
+\newcommand{\chonegreatcircles}{%
+\begin{tikzpicture}[scale=.85]
+\foreach \xx/\tilt in {0/0,2.45/55,4.9/-40}{
+\begin{scope}[shift={(\xx,0)}]
+\shade[ball color=orange!48] (0,0) circle (.94);
+\draw[elegantdeep,thin] (0,0) circle (.94);
+\begin{scope}[rotate=\tilt]
+\draw[elegantdeep,densely dashed] (-.94,0) arc[start angle=180,end angle=0,x radius=.94,y radius=.33];
+\draw[elegantdeep,semithick] (-.94,0) arc[start angle=180,end angle=360,x radius=.94,y radius=.33];
+\end{scope}
+\end{scope}}
+\end{tikzpicture}}
+\newcommand{\chonegreatcirclethroughpoints}{%
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\foreach \xx in {0,4.2}{
+\begin{scope}[shift={(\xx,0)}]
+\shade[ball color=orange!48] (0,0) circle (.94);
+\draw[elegantdeep,thin] (0,0) circle (.94);
+\foreach \sx in {-.58,.58}{\fill[elegantdeep] (\sx,-.26) circle (2.8pt);}
+\end{scope}}
+\draw[elegantblue,->,thick] (1.4,0)--(2.8,0);
+\begin{scope}[shift={(4.2,0)}]
+\draw[elegantdeep,densely dashed] (-.94,0) arc[start angle=180,end angle=0,x radius=.94,y radius=.33];
+\draw[elegantdeep,semithick] (-.94,0) arc[start angle=180,end angle=360,x radius=.94,y radius=.33];
+\foreach \sx in {-.58,.58}{\fill[elegantdeep] (\sx,-.26) circle (2.8pt);}
+\end{scope}
 \end{tikzpicture}}
