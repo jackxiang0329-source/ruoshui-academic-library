@@ -24,7 +24,7 @@ def figure_preservation():
         "Author PDF p.10 crosses (a,4) and (d,1), not blank 4x4 board"
     assert r"\pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}" in F
     assert r"\chessboard{\verticaldominoes}" in A
-    assert r"\chessboard{\horizontaldominoes}" in A
+    assert r"\showchess{\spiraldominoes}" in A
     assert r"\graphfirstembedding" in TH
     assert r"\graphsecondembedding" in TH
     assert r"\graphfig" in TH
@@ -85,6 +85,30 @@ def tetrominoes():
     print("Exercise 1.7: exact I/O/T/S/L source sequence; five distinct connected free tetrominoes OK")
 
 
+
+def original_spiral_tiling():
+    # Each rectangle (x,y,w,h,shade) is read directly from the original
+    # physical PDF p.6; generic horizontal tilings are not faithful.
+    block=F[F.index(r"\newcommand{\spiraldominoes}"):]
+    m=re.search(r"\\foreach \\x/\\y/\\ww/\\hh/\\shade in \{([\s\S]*?)\}\{",block)
+    assert m is not None, "Missing original printed 32-domino tiling"
+    data=[tuple(map(int,row)) for row in
+          re.findall(r"(\d+)/(\d+)/(\d+)/(\d+)/(\d+)",m.group(1))]
+    assert len(data)==32,len(data)
+    used=set()
+    for x,y,w,h,shade in data:
+        assert (w,h) in ((1,2),(2,1))
+        assert shade in (10,25,40,55)
+        for a in range(x,x+w):
+            for b in range(y,y+h):
+                assert 0<=a<8 and 0<=b<8,(a,b)
+                assert (a,b) not in used,(x,y,w,h,"overlap")
+                used.add((a,b))
+    assert used==set(itertools.product(range(8),repeat=2))
+    assert sum(w==2 for x,y,w,h,c in data)==20
+    assert sum(h==2 for x,y,w,h,c in data)==12
+    print("Original PDF p.6: 32 exact spiral dominoes, 20 horizontal/12 vertical, 64 cells exactly once OK")
+
 def ten_points_and_four_pigeonholes():
     block=F[F.index(r"\newcommand{\chonepointdistribution}"):
             F.index(r"\newcommand{\chonesquaremaxdistance}")]
@@ -138,6 +162,7 @@ def circular_regions():
 
 if __name__=="__main__":
     figure_preservation()
+    original_spiral_tiling()
     tetrominoes()
     ten_points_and_four_pigeonholes()
     circular_regions()
