@@ -74,7 +74,7 @@ def source_count(source=None):
                 x=round(((rect.x0+rect.x1)/2-162.129)/9)
                 y=round(((rect.y0+rect.y1)/2-381.312)/4.5)
                 c="black" if d["fill"] and d["fill"][0]<.3 else "gray!43" if d["fill"] else "white"
-                circles.append((c,f"{x*.37:.2f}",f"{-y*.185:.3f}"))
+                circles.append((c,f"{x*.37:.2f}",f"{(-y*.185) if y else 0.0:.3f}"))
         assert len(circles)==61
         assert set(circles)==set(dots),"PDF矢量圆心与TikZ复绘不相同"
         print("PASS: compared all 61 original PDF vector circles and fill colors")
