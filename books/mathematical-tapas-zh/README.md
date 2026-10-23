@@ -96,3 +96,12 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 本轮修复**第238题中文初译漏掉湖泊深度公式的平方根**，并发现作者第208题顶点重复、第234题精确体积与小数值矛盾。完整数学核验见[answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)，后续第4/6轮继续第240—276题。
 
 原书图形、后续答案、第二卷完整长评注和成功XeLaTeX成品PDF尚未全部通过。
+
+
+## 原书答案与评注六轮质检（第4/6轮）
+
+第一卷原著第3章PDF物理第153—159页，第240—276题范围中作者实际给出的**31个独立答案／评注编号**，已译入两份中文LaTeX章节并接入main.tex。第一卷第3章累计已恢复**191个不同原书编号条目**，第一卷第2章168条提示先前已经完成。
+
+第242题弧长误写的小数、第261题电报员方程答案的多余参数、第262题Ramanujan公式印刷负号、第266题高维投影指数均已保留原印、单列严算结果；第268题近似整数相等问题以任意精度整数复核。
+
+完整证据见[answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下一轮第5/6轮检查第277—319题原书实际答案／评注；PDF编译和原图/TikZ视觉验收尚未通过。
