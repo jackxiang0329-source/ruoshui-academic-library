@@ -47,3 +47,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 六轮严格质检现已推进至**第5/6轮**（第一卷223—278、第二卷157—195，共95题）。本轮11题的实际数学修订、原书遗漏答案回补以及尚未通过的插图、长评注、XeLaTeX和出版级验收，详见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。初译题号覆盖率并不等于整册源文逐行终审已完成。
+
+
+**六轮题号质检已推进到第6/6轮（范围覆盖563/563）**，本轮第一卷279—333与第二卷196—230共90题，已有12个题号的实际数学修订。完整分项证据见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。**这不是出版级逐页逐行终审通过**：第一卷原著独立提示/解答、第二卷长答案、图形与成功XeLaTeX视觉验收尚未完成。
