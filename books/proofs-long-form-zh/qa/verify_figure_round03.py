@@ -102,7 +102,7 @@ def chapter5_logic_diagrams():
     for x in range(-100,101):
         assert (x%2==0 and x%3==0)==(x%6==0)
     assert r"\clip (-.88,0) circle (1.30)" in C5
-    assert "x=2.90" in IVT and r"(2.90,0) {$c$}" in IVT
+    assert r"\fill[elegantdeep] (2.90,0)" in IVT and r"(2.90,0) {$c$}" in IVT
     # An endpoint has negative value, the other positive; IVT root is interior.
     assert -0.45<0<0.25 and 2.45<2.90<3.15
     print("Ch5 original PDF p165: two logic-set Venn drawings; x2∩x3=x6 and IVT c marker checked")
