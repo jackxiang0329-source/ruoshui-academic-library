@@ -14,7 +14,7 @@
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 九轮翻译计划第9/9轮已完成编号题目中文初译：第一卷1—333题、第二卷1—230题，合计563/563个编号条目（100%题号覆盖）；原书非编号材料、插图和全部数学严审尚未完成。 | 九轮翻译第8/9轮：第一卷第1—296题、第二卷第1—208题，累计504/563个编号条目完成中文初译（89.52%）；原书对应提示、答案和评注随题处理，完整数学终审及前言仍待完成。 |
-| [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十轮计划第1/10轮：前言及第1章§1.1—1.3全文、11道挑战题完成文字初译；第2—10章未译。 |
+| [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十轮计划第2/10轮：前言及第1—2章（含第2章13道挑战题）完成中文文字初译；第3—10章未译。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 十轮计划第1/10轮：第四版前言、第0章和第1章（含习题1.1—1.95）已录入中文初译；第2—19章及书末材料待处理。 |
 
 ## 二、逐书介绍与资源
@@ -124,9 +124,9 @@
 
 **内容简介：** 以计数、表示、剖分、平面截面、相交、迭代、运动、投影及折叠与展开为主线，研究多面体、棱柱、棱锥、圆柱、圆锥和球的几何性质，附挑战题、解答、文献及索引。
 
-**翻译进度：** 十轮计划第1/10轮：前言及第1章§1.1—1.3全文、11道挑战题完成文字初译；第2—10章未译。
+**翻译进度：** 十轮计划第2/10轮：前言及第1—2章（含第2章13道挑战题）完成中文文字初译；第3—10章未译。
 
-**质检说明：** 第一章公式、表格和部分数学事实初步核验；第1章全部原图尚待复原，完整XeLaTeX/PDF及逐页严格终审未通过。
+**质检说明：** 前两章关键恒等式和例题已抽样核验；第2章仅2组TikZ插图重绘，其他图像及原著摄影待复原，完整编译及全书终审待完成。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
