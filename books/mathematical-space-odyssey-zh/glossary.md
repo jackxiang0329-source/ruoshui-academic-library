@@ -75,3 +75,19 @@
 | spherometer | 球径仪 |
 | locus of points | 点的轨迹 |
 | Prince Rupert's cube | 鲁珀特亲王立方体 |
+
+| iteration | 迭代 |
+| four-color theorem | 四色定理 |
+| polycube | 多立方体 |
+| chromatic number | 色数 |
+| squared square / rectangle | 平方分割正方形／长方形 |
+| perfect cubed box | 完美立方分割长方体 |
+| completely incongruent | 尺寸完全互异 |
+| perfect decomposition | 完美分解 |
+| Menger sponge | 门格尔海绵 |
+| fractal | 分形 |
+| Sierpiński tetrahedron / octahedron | 谢尔宾斯基四面体／八面体 |
+| self-similarity | 自相似性 |
+| Schwarz lantern | 施瓦茨灯笼 |
+| Hausdorff dimension | 豪斯多夫维数 |
+| Cantor dust | 康托尘埃 |
