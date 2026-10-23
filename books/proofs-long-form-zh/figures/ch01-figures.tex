@@ -14,9 +14,25 @@
 #1
 \draw[line width=.95pt] (0,0) rectangle (8,8);
 \end{tikzpicture}}
+% Original PDF p.5 uses uniformly shaded 2x1 dominoes, not checker
+% coloring INSIDE each domino; alternate both column and domino row.
 \newcommand{\verticaldominoes}{%
 \foreach \x in {0,...,7}{\foreach \y in {0,2,4,6}{%
-\draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(1,2);}}}
+\pgfmathtruncatemacro{\dominoshade}{mod(\x+\y/2,2)}
+\ifnum\dominoshade=0
+\fill[black!30] (\x,\y) rectangle ++(1,2);
+\else
+\fill[white] (\x,\y) rectangle ++(1,2);
+\fi
+\draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(1,2);
+}}}
+% In the initial p.5 diagram the author places TWO sample pieces:
+% one vertical piece c3–c4 and one horizontal piece f7–g7.
+\newcommand{\firsttwodominoes}{%
+\fill[black!40] (2,2) rectangle ++(1,2);
+\draw[elegantdeep,line width=1.05pt] (2,2) rectangle ++(1,2);
+\fill[black!40] (5,6) rectangle ++(2,1);
+\draw[elegantdeep,line width=1.05pt] (5,6) rectangle ++(2,1);}
 \newcommand{\horizontaldominoes}{%
 \foreach \y in {0,...,7}{\foreach \x in {0,2,4,6}{%
 \draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(2,1);}}}
