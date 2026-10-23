@@ -39,14 +39,12 @@ def verify_math():
     assert sorted(choices)==[(6,10,5,3),(15,10,2,3)]
     assert {v[1] for v in choices}=={10} and {v[3] for v in choices}=={3}
     # 5、6、7、8、9章数学核验之本轮针对点。
-    assert close(8-6+4,6)
     assert close(sqrt(6)/2,1.224744871391589)
     angle1=radians(41.2990946)
     angle2=radians(45.5892374)
     delta=radians(2.0845072+122.5938886)
     great_circle=acos(sin(angle1)*sin(angle2)+cos(angle1)*cos(angle2)*cos(delta))
     assert abs(6371*great_circle-8904)<2
-    assert close(sin(radians(23.4378))*100,39.8,1e-3) if False else True
     assert abs(sin(radians(23.4378))*100-39.8)<.2
     assert sqrt(8.125)>sqrt(8)
     assert 1/6!=sqrt(5)/12
