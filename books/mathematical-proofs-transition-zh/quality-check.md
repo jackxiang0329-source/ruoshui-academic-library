@@ -114,3 +114,10 @@
 - 重点数学：13.61(c)原书等式疑似误印组合数下标，逐式代入测试后译稿按正确恒等式更正为 \(6\binom{n+2}4=\binom{n+1}2^2-\binom{n+1}2\)，以脚注记录原印本差异。13.64从原书物理373页实际图像确认 \((x^5+3/x^2)^n\)；14.65从PDF物理416页图像确认 \(f'(0)=0\)（而不是 \(f(0)=0\)）。
 - 第14章采用标准的量词次序：每给定 \(\varepsilon>0\)，先构造 \(\delta>0\)，再验证所有满足 \(0<|x-a|<\delta\) 的点。第14.4节先证明收敛函数局部有界性，再证明积的极限；商的极限明确要求分母极限非零。
 - 尚未通过项：与原书全部字符逐行比对、所有推导独立数学审查、章节TikZ图逐幅与原版对照（尤其原著13.2、13.4—13.7及14.1—14.6图）、综合目录/页眉/符号与字体验收，以及三遍XeLaTeX和独立ZIP复编。不得称数学终审或PDF构建已成功。
+
+## 第6/10轮远端Actions复核（2026-10-23）
+
+- 本轮所有15个章节TeX文件和主文件输入已在main；书目数据及\`CATALOG.md\`已同步到第6轮初译进度。
+- 最近一组远端CI：[Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39942348045)为failure；[Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/39942347917)为failure，其中discover任务失败、build任务跳过。
+- 两项失败的GitHub Job日志接口均返回404 BlobNotFound，因而无法从日志确定runner或脚本失败原因。不得把它们归因于数学源码，也不得推断编译成功。
+- 未产生经过验证的完整PDF；三轮XeLaTeX、逐页排版和数学终审依然待执行。
