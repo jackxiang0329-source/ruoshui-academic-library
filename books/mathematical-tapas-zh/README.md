@@ -73,3 +73,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 已开始翻译第一卷原著第3章：PDF物理第130—137页中，**第1—98题范围内原书真实存在的57个答案／评注编号条目**已译为3个单独的中文LaTeX章节，接入main.tex。源书稀疏题号对照、跨页第69题评注与本轮数学疑误见 [source-completeness-progress.md](source-completeness-progress.md)。
 
 重大勘误区分：第一卷第117题此前是中文转录错误（最高阶矩原印是1），已经撤销错判；第一卷第67题的原书题干要求正数，但原书答案确含负数，是真实的原印冲突。当前答案只补译到第98题，余下内容尚未完成，也没有成功XeLaTeX PDF终审。
+
+
+## 原书答案与评注六轮质检（第1/6轮）
+
+第一卷原著第3章后续按六轮推进，本轮已从源PDF物理第137—142页恢复第99—148题范围内**41个真正存在的答案／评注编号**，新增两份独立章节并接入main.tex。累计恢复原书第3章**98个**不同编号条目；第2章168条提示此前已全部译入。第99、130、140、146题的原印错式或作者答案不一致已严格分开记录。
+
+后续六轮计划、原书对照、实际修订与未完成的LaTeX/XeLaTeX验收见 [answers-strict-qa-six-rounds.md](answers-strict-qa-six-rounds.md)。下一轮为第149—201题原书实际有答案/评注的条目。仅GitHub远端更新，不生成本地PDF或ZIP。
