@@ -780,3 +780,13 @@
 - 六批原PDF定位/裁切专审共**481/481组、6/6批**，累计有**248组裁切调整**（7+24+40+62+22+93）；这既不代表248处数学错误，也**不代表中文版最终PDF图像出版级合格**。
 - **尚未解决的发行禁令**：GitHub仓库仍无481组实在PNG，tools/verify_figures.py必须保持缺图失败；尚未做全部图中文字中文化与图片历史版权核验，官方ElegantBook 4.7、三轮XeLaTeX和实际A4成品PDF逐页与原图核查、索引重分页和ZIP独立复编均没有可靠成功结果。GitHub Actions此前持续出现无执行步骤的failed作业，不能描述成构建成功。
 - 本轮只经私有GitHub提交源图裁切、质量记录和自动检查变更，不上传原版PDF、原书481幅图片或任何假成品。下一阶段为合规导入原图、正式编译、逐页出版级验收。
+
+
+## 2026-10-23：六批原图裁切之后的真实成书质量门槛整改
+
+- **已确认关闭的旧模板缺陷**：过去的`elegantbook.cls`只有2106字符的自制兼容类；已替换为用户上传的**官方ElegantBook 4.7，2026-05-01**，Git blob SHA-1`ad8bb9ce1d0669c8846cc90708901b823aedb72e`与用户权威ZIP中类文件完全一致。LPPL许可证随工程保存。主文件增加`lang=cn,chinesefont=nofont,scheme=chinese`和原封面配色的显式定义；仍需实际编译和逐页确认官方定理环境及版面。
+- **已确认关闭的假成书风险**：主TeX过去会对丢失的PNG静默`\IfFileExists{}{}`跳过绘图；现正文和解答缺图一律PackageError，防止假PDF。以前`tools/verify_figures.py`硬阻断也未取消。
+- **已建立但仍需运行的私有构建**：`tools/prepare_private_figures.py`取用户SHA-256匹配的347页原书和全部481个改正坐标，生成图与哈希清单；`tools/verify_private_manifest.py`核对实际PNG文件、源书哈希、裁切参数和尺寸。`build-icons-private.yml`只在本私有仓库手动运行，以私有Release资产或GitHub Secret源URL获取原PDF，执行三次XeLaTeX、A4页尺寸与481个实际嵌入图像实例检查，不发布未经目视审校的最终Release。
+- **已做真实性核验**：源书22MB PDF共347页，SHA-256`ad4b1c374a8e47676c1e4c73338dea076d72761c21b4003c5bb4f544119a2473`；1.1、S14.4、S15.1、S16.3、S16.8、S20.5六幅用当前原页坐标抽样实际渲染成功。官方4.7最小XeLaTeX试编因当前系统缺`texgyreheros-regular.otf`失败，已加入GitHub runner的`fonts-texgyre`依赖；不能宣称编译成功。
+- **必须保留的阻断**：GitHub仍未接收481组PNG；本轮也未把原版PDF上传至私有Release，不存在可直接成功运行的真实云端成品构建。全481组数学图证/标注中文化、引用与浮动布局、正式A4 PDF逐页视觉和历史材料授权及中文版索引页码、干净ZIP独立复编仍无完成证据；`6/6源裁切核验`和`正式出版通过`是两回事。
+- 私有源书准备、手动工作流、未终审临时Artifacts说明见`qa/private-build-handoff.md`。本轮只直接提交GitHub纯文本和官方类，没有上传原PDF/PNG/正式PDF。
