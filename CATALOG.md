@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译计划第9/9轮已完成编号题目中文初译：第一卷1—333题、第二卷1—230题，合计563/563个编号条目（100%题号覆盖）；原书非编号材料、插图和全部数学严审尚未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十轮计划第6/10轮：前言及第1—6章全文、第六章10道挑战题已完成中文文字初译；第7—10章未译。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 十轮计划第3/10轮完成中文初译：第四版前言、第0—6章已入库；本轮第4—6章合计253道编号习题连续录入；第7—19章及书末资料待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第4/10轮进行中：前言、第0—7章中文初译已入库，第7章50道练习已录入；第8—19章及书末材料待译。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 十轮计划第3/10轮完成中文初译：第四版前言、第0—6章已入库；本轮第4—6章合计253道编号习题连续录入；第7—19章及书末资料待译。
+**翻译进度：** 第4/10轮进行中：前言、第0—7章中文初译已入库，第7章50道练习已录入；第8—19章及书末材料待译。
 
-**质检说明：** 第4—6章完成初译与习题/环境静态检查，记录4.92原著不等式错误并局部核对公式；数学逐题终审、TikZ图形逐幅校验、三遍XeLaTeX与A4成品验收均未通过。
+**质检说明：** 第7章四节、50题完成结构初核，按递推数值校正习题7.22的指数；第0—7章尚未完成逐题数学终审及XeLaTeX/A4成品验收。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
