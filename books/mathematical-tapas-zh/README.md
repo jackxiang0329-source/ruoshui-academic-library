@@ -38,3 +38,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 六轮严格质检继续推进至**第2/6轮**（第一卷57—111、第二卷40—78）；第二轮证实错误、补译遗漏及独立数学证明见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。当前仍不是全部原书提示与答案逐行译完、563题数学终审或XeLaTeX排版验收通过的正式版本。
+
+
+六轮严格质检已推进至 **第3/6轮**（第一卷112—167、第二卷79—117，共95题）。本轮纠正原印疑误并补回部分缺失证明，记录见 [`strict-quality-rounds.md`](strict-quality-rounds.md)。这不代表全部提示、长答案、插图或成功XeLaTeX构建已完成终审。
