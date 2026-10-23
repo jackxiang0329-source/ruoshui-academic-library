@@ -23,7 +23,7 @@
 | Self-similar Figures | 自相似图形 | 自相似性 |
 | Tatami | 榻榻米 | 铺砌与组合数学 |
 | Rectangular Hyperbola | 直角双曲线 | 亦称等轴双曲线，全文首选直角双曲线 |
-| Tiling | 铺砌 | 平面拼铺 |
+| Tiling | 平面铺砌 | 本书第20章章名，亦称平面镶嵌 |
 | Challenges | 挑战题 | 每章章末题 |
 | Vecten configuration | 韦克滕构型 | 待结合第 1 章人名通行译法进一步核验 |
 | Pythagorean theorem | 勾股定理 | 中文标准术语 |
