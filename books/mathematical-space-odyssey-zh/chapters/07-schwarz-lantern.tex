@@ -1,0 +1,72 @@
+\section{施瓦茨灯笼与圆柱表面积悖论}
+
+古希腊几何学最伟大的成就之一，是阿基米德借助圆内接、外切正多边形求得圆周率 $\pi$ 的逼近值。不过，一般而言，即使两条曲线彼此“非常接近”，它们的弧长也未必接近。
+
+举个简单例子：试图用原书图7.5.1中的折线来逼近单位正方形的对角线。对角线的长度为 $\sqrt2$，但所有那些沿水平和竖直方向交替前进的锯齿折线，长度都等于 $2$。尽管折线越来越贴近对角线，其长度却始终不会趋于 $\sqrt2$。
+
+\input{figures/ch07-staircase.tex}
+
+用多面体的表面积逼近曲面面积时，会出现另一种现象。经典的例子是用一种称为\emph{施瓦茨灯笼}（Schwarz lantern）的多面体侧面积，逼近底面半径为 $r$、高为 $h$ 的直圆柱的侧面积 $2\pi rh$。它以德国数学家卡尔·赫尔曼·阿曼杜斯·施瓦茨（Karl Hermann Amandus Schwarz，1843—1921）命名；施瓦茨于1890年首次发表这一例子（Zames，1977）。
+
+将圆柱侧面分成 $m\ge2$ 条等高的环带，每条环带高为 $h/m$。在每条环带内接一个\emph{直反棱柱}，其两个底面为正 $n$ 边形（$n\ge3$），侧面由 $2n$ 个全等的等腰三角形组成。原书图7.5.2画的是 $m=6$、$n=6$ 的情形。
+
+\input{figures/ch07-schwarz-lantern.tex}
+
+施瓦茨灯笼共有 $2mn$ 个等腰三角形侧面。每个三角形的三个顶点都位于圆柱面上，因此可以用这些三角形的总面积来近似圆柱侧面积。单个等腰三角形的面积为
+\[
+\begin{aligned}
+&\frac12\left(2r\sin\frac{\pi}{n}\right)
+\sqrt{\left(\frac hm\right)^2
+     +r^2\left(1-\cos\frac{\pi}{n}\right)^2}\\
+&\hspace{4em}
+=r\sin\frac{\pi}{n}
+\sqrt{\left(\frac hm\right)^2
+     +4r^2\sin^4\frac{\pi}{2n}}.
+\end{aligned}
+\]
+所以施瓦茨灯笼的面积 $A(m,n)$ 为
+\begin{equation}\label{eq:ch07-schwarz}
+\begin{aligned}
+A(m,n)
+&=2mnr\sin\frac{\pi}{n}
+   \sqrt{\left(\frac hm\right)^2+
+         4r^2\sin^4\frac{\pi}{2n}}\\
+&=2r\left(n\sin\frac{\pi}{n}\right)
+  \sqrt{h^2+4(mr)^2\sin^4\frac{\pi}{2n}}.
+\end{aligned}
+\tag{7.1}
+\end{equation}
+
+随着 $m,n$ 同时不断增大，灯笼在形状上越来越接近圆柱。然而，$A(m,n)$ 的\emph{极限值}，取决于 $m,n$ 究竟怎样趋于无穷大。下面分别研究三种情形。
+
+\paragraph{情形一：先令 $n\to\infty$，固定 $m$；再令 $m\to\infty$。}
+
+半径为 $r$ 的圆内接正 $n$ 边形周长为 $2nr\sin(\pi/n)$；当 $n\to\infty$ 时，它趋于圆周长 $2\pi r$。等价地，
+\[
+n\sin\frac{\pi}{n}\longrightarrow\pi.
+\]
+又因为 $\sin^4(\pi/(2n))\to0$，所以在固定 $m$ 时，$A(m,n)\to2\pi rh$。随后令 $m\to\infty$，仍然得到正确的圆柱侧面积。几何上，这相当于保持环带数目不变而增加每个环带中三角形的数量，灯笼侧面积便逐渐逼近圆柱侧面积。
+
+\paragraph{情形二：先令 $m\to\infty$，固定 $n$；再令 $n\to\infty$。}
+
+在这种情况下，由式~\eqref{eq:ch07-schwarz} 可见，固定 $n$ 后，根号中的量随 $m$ 增大而无界增长。因而 $A(m,n)\to+\infty$，此后即使令 $n\to\infty$，面积仍然趋于无穷大。几何上，环带越来越密而每条环带的三角形数保持不变，使每个三角形几乎垂直于圆柱轴线，因此灯笼表面积发散。
+
+\paragraph{情形三：取 $m=cn^2$，其中 $c>0$ 为常数。}
+
+令 $m,n$ 按这一关系同时增大，式~\eqref{eq:ch07-schwarz} 变为
+\[
+\begin{aligned}
+A(m,n)=A(cn^2,n)
+&=2r\left(n\sin\frac{\pi}{n}\right)\\
+&\quad{}\times\sqrt{h^2+\frac14(cr)^2
+                \left(2n\sin\frac{\pi}{2n}\right)^4}.
+\end{aligned}
+\]
+当 $n\to\infty$ 时，
+\[
+\boxed{\lim_{n\to\infty}A(cn^2,n)
+ =2\pi r\sqrt{h^2+\frac{c^2r^2\pi^4}{4}}.}
+\]
+由于 $c>0$，该极限可以是\emph{任何一个严格大于 $2\pi rh$ 的数}！
+
+本节标题中所谓的“悖论”，正是指：虽然 $m,n$ 都趋于无穷大，但施瓦茨灯笼的表面积 $A(m,n)$ 并没有唯一的极限。
