@@ -41,7 +41,6 @@ def scan():
         assert text.count(r"\begin{") == text.count(r"\end{"),filename
     refs="\n".join(ref_text)
     assert "Loomis" in refs and "Whitney" in refs
-    assert "Schwarz" not in refs or True  # Schwarz lantern is indexed in body, not a reference
     assert "Loyd" in refs and "Tuckerman" in refs and "Shephard" in refs
 
     idx="\n".join(idx_text)
