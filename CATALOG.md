@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译计划第9/9轮已完成编号题目中文初译：第一卷1—333题、第二卷1—230题，合计563/563个编号条目（100%题号覆盖）；原书非编号材料、插图和全部数学严审尚未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、全部挑战题和129道挑战题解答均已完成中文文字初译；部分原版解答插图待补，参考文献、索引和作者简介尚未翻译。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第7/10轮完成中文初译：前言及第0—17章已入库；本轮第15—17章20节、134道习题已录入；第18—19章、奇数题答案和书末资料待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第8/10轮完成中文初译：前言及第0—19章已入库；本轮第18—19章11节、135道习题已录入；第9轮原著奇数题答案、第10轮书目索引与严格整书质检待处理。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第7/10轮完成中文初译：前言及第0—17章已入库；本轮第15—17章20节、134道习题已录入；第18—19章、奇数题答案和书末资料待译。
+**翻译进度：** 第8/10轮完成中文初译：前言及第0—19章已入库；本轮第18—19章11节、135道习题已录入；第9轮原著奇数题答案、第10轮书目索引与严格整书质检待处理。
 
-**质检说明：** 第15—17章17份源码、134道习题通过编号连续性及LaTeX环境配对静态检查；对照原版修正图15.5、15.6及第17.3节矩阵B，独立校验S3群表；数学逐题终审、插图精确复刻、XeLaTeX/A4 PDF验收仍未通过。
+**质检说明：** 第18—19章15份TeX、135道习题通过编号连续性及LaTeX环境配对静态检查；对原版扫描图核对复数共轭、分式、区间，登记原著19.12与19.26数学错误；全书逐页终校、插图精绘、XeLaTeX/A4 PDF验收未通过。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
