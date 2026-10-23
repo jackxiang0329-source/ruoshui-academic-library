@@ -121,3 +121,10 @@
 - 最近一组远端CI：[Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/39942348045)为failure；[Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/39942347917)为failure，其中discover任务失败、build任务跳过。
 - 两项失败的GitHub Job日志接口均返回404 BlobNotFound，因而无法从日志确定runner或脚本失败原因。不得把它们归因于数学源码，也不得推断编译成功。
 - 未产生经过验证的完整PDF；三轮XeLaTeX、逐页排版和数学终审依然待执行。
+
+## 第6轮追加原页公式核对（2026-10-23）
+
+- 重新放大检查源PDF物理第389页原书习题14.1—14.11，发现初译受PDF文本抽取影响的两处数学偏差，现已在 `chapters/ch14-sequence-limits.tex` 修正：
+  - 14.3：原书为 \(\{1/(2n)\}\)，而非 \(\{1/2^n\}\)；该题证明数列趋于0。
+  - 14.9：原书为 \(\{(n^5+2n)/n^2\}\)，而非 \(\{n^5/(n+2n^2)\}\)；该题证明发散至正无穷。
+- 这一发现说明初译虽覆盖全部习题编号，但尚不能直接声称逐题与原文百分之百一致；后续严格校勘应继续优先检查复杂上下标、根号和括号所在的每一页原书图像。
