@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 按九轮计划推进；第1/9轮进行中。第一卷第1—37题和第二卷第1—10题已有中文题干初译，第二卷该范围附有原书提示和答案；尚未完成第1轮全部范围。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 九轮翻译第1/9轮：第一卷第1—37题、第二卷第1—26题及相应原书提示/答案/评注已录入初译；全书563个编号条目，尚需持续数学复核和完整前言翻译。 |
 
 ## 二、逐书介绍与资源
 
@@ -106,9 +106,9 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 按九轮计划推进；第1/9轮进行中。第一卷第1—37题和第二卷第1—10题已有中文题干初译，第二卷该范围附有原书提示和答案；尚未完成第1轮全部范围。
+**翻译进度：** 九轮翻译第1/9轮：第一卷第1—37题、第二卷第1—26题及相应原书提示/答案/评注已录入初译；全书563个编号条目，尚需持续数学复核和完整前言翻译。
 
-**质检说明：** 两卷共563个编号条目；已录入47个题干，尚未全部完成数学独立核验。第一卷第12题原书构造公式存在反例并已登记疑误；两卷前言、符号表和其他内容仍需继续忠实译校。
+**质检说明：** 本轮63个条目已入稿，数学独立质检尚未全部完成；已记录第一卷第12题及第二卷第13、14、15、20、21、22题的原印疑误或反例，校勘记录详见项目quality-check.md。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
