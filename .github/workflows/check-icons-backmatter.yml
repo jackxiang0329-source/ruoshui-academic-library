@@ -9,6 +9,9 @@ on:
       - 'books/icons-of-mathematics-zh/main.tex'
       - 'books/icons-of-mathematics-zh/tools/verify_backmatter.py'
       - 'books/icons-of-mathematics-zh/tools/extract_figures.py'
+      - 'books/icons-of-mathematics-zh/tools/prepare_private_figures.py'
+      - 'books/icons-of-mathematics-zh/tools/verify_private_manifest.py'
+      - 'books/icons-of-mathematics-zh/elegantbook.cls'
       - 'books/icons-of-mathematics-zh/tools/audit_figure_clips.py'
       - '.github/workflows/check-icons-backmatter.yml'
   pull_request:
@@ -18,6 +21,9 @@ on:
       - 'books/icons-of-mathematics-zh/main.tex'
       - 'books/icons-of-mathematics-zh/tools/verify_backmatter.py'
       - 'books/icons-of-mathematics-zh/tools/extract_figures.py'
+      - 'books/icons-of-mathematics-zh/tools/prepare_private_figures.py'
+      - 'books/icons-of-mathematics-zh/tools/verify_private_manifest.py'
+      - 'books/icons-of-mathematics-zh/elegantbook.cls'
       - 'books/icons-of-mathematics-zh/tools/audit_figure_clips.py'
       - '.github/workflows/check-icons-backmatter.yml'
   workflow_dispatch:
@@ -30,6 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Syntax-check private source extraction pipeline
+        run: python3 -m py_compile books/icons-of-mathematics-zh/tools/prepare_private_figures.py books/icons-of-mathematics-zh/tools/verify_private_manifest.py
+      - name: Enforce official ElegantBook 4.7 from user-provided ZIP
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          data = Path('books/icons-of-mathematics-zh/elegantbook.cls').read_bytes()
+          oid = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+          assert oid == 'ad8bb9ce1d0669c8846cc90708901b823aedb72e', oid
+          print('Official ElegantBook 4.7 bytes verified')
+          PY
       - name: Check 160 references, 354 bilingual index records, 158 solution IDs
         run: python3 books/icons-of-mathematics-zh/tools/verify_backmatter.py
       - name: Verify reviewed body figure rounds 1 and 2 (91 + 75 maps)
