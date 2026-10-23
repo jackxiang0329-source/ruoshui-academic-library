@@ -92,11 +92,11 @@
 
 **翻译进度：** 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。
 
-**质检说明：** 数学解答6批累计40道实质补强、原书插图6批481/481组裁切审校完成（共248组坐标调整）。本轮成书阶段已安装与用户权威ZIP逐字节一致的官方ElegantBook 4.7，修复缺PNG时静默丢图问题；新增私有PDF→481幅PNG及SHA-256来源清单→三轮XeLaTeX→实际PDF A4及图像数量检查的手动GitHub Actions流水线。源书347页PDF SHA-256已实际核验；仓库仍缺481幅PNG及私有Release原书资产，云端真实三轮编译未执行成功，图中文字中文化/版权/成品PDF逐页终检尚未完成。
+**质检说明：** 原著481组图片六批裁切审核覆盖完成，数学挑战题专项已有40道实质补强。本次按出版要求增强纯LaTeX/TikZ蓝金几何封面，扫描20章正文+20份挑战题+20章解答明确草稿残留，清理第1、6章初译类注释；第5章“等轴双曲线”统一为“直角双曲线”，在定义处保留同义词。新增全项目中文出版静态一致性脚本并接入GitHub CI，沿用官方ElegantBook4.7/A4/缺图硬阻断。**未完成完整481图PDF三遍真实编译及逐页出版级视觉/术语/版权终验，不得视为正式可发行版本。**
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 2026-10-23直接推送官方ElegantBook4.7（Git blob ad8bb9ce1d0669c8846cc90708901b823aedb72e）、两个显式缺图错误宏、私有提图与逐PNG哈希验证工具、手动build-icons-private.yml及qa/private-build-handoff.md。实际私有GitHub构建需先在标签icons-original-private的私有Release附上icons-original.pdf（或配置ICONS_SOURCE_PDF_URL Secret），本轮未将原书PDF/PNG入Git；不得视为正式出版完成。
+**说明：** 2026-10-23私有GitHub main已更新frontmatter/cover-tikz.tex、ch01/ch05/ch06.tex、tools/audit_chinese_publication.py、check-icons-backmatter.yml及出版规范报告qa/publication-polish-2026-10-23.md；只把有证据的过程性文字清除，保留原作者引文和数学题目中的正常表述。仍须解决481原图接入与实际XeLaTeX、索引及全书人工逐页审读。
 
 ### 6. 《数学小品（第一卷、第二卷合订本）》
 
