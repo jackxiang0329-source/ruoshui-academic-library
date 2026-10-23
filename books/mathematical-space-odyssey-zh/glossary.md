@@ -21,3 +21,12 @@
 | groin vault | 交叉拱顶 |
 | Euler brick / perfect box | 欧拉砖／完美长方体 |
 | arithmetic–geometric mean inequality | 算术—几何平均值不等式（AM–GM） |
+
+| representation | 表示（几何表示） |
+| inclusion principle | 包含原理 |
+| harmonic mean | 调和平均数 |
+| root mean square | 均方根 |
+| cubic power mean | 三次幂平均数 |
+| Guba's inequality | 古巴不等式 |
+| Voicu's inequality | 沃伊库不等式 |
+| Cauchy–Schwarz inequality | 柯西—施瓦茨不等式 |
