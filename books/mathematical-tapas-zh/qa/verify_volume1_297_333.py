@@ -8,8 +8,24 @@ from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
 import math
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
+
+# Whole-Volume-I structure guard: the 17 chapters referenced by main.tex
+# must cover the ordered consecutive problem IDs 1..333 without duplicates.
+main=(ROOT/"main.tex").read_text(encoding="utf8")
+problem_chapters=re.findall(
+    r"\\input\{chapters/(volume1-problems-[^}]+\.tex)\}",main)
+assert len(problem_chapters)==17,(len(problem_chapters),problem_chapters)
+ids=[]
+for name in problem_chapters:
+    source=(ROOT/"chapters"/name).read_text(encoding="utf8")
+    ids.extend(int(n) for n in
+               re.findall(r"\\tapaproblem\{(\d+)（",source))
+assert ids==list(range(1,334)),(len(ids),len(set(ids)),
+    [n for n in range(1,334) if n not in ids])
+
 Q=(ROOT/"chapters/volume1-problems-297-314.tex").read_text(encoding="utf8")
 A=(ROOT/"chapters/volume1-original-answers-320-327.tex").read_text(encoding="utf8")
 C=(ROOT/"chapters/volume1-original-answers-328-333.tex").read_text(encoding="utf8")
@@ -95,4 +111,5 @@ g=lambda x:x*x-4*x**3/(3*L)
 assert abs(g(0))<1e-14 and abs(g(L)+L*L/3)<1e-12
 
 print("PASS: Tapas 308,311,326,327,330,332 exact/source regressions")
+print("PASS: 17 referenced Vol-I question chapters, exactly IDs 1..333")
 print("Focused check only; not all 37 proofs nor a PDF build.")
