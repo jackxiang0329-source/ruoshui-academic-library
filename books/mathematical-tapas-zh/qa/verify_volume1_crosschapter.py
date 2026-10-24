@@ -14,6 +14,19 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def check_math():
+    # Tapa83: original n^(-3) denominator 5140; the correct
+    # exponentiated Stirling-log coefficient is exactly -139/51840.
+    stirling=F(1,6*12**3)-F(1,360)
+    assert stirling==-F(139,51840)
+    assert stirling!=-F(139,5140)
+
+    # Tapa95: original asymptotic 3/n² is false. Exact ratio
+    # (6/[n(n+1)(2n+1)]) / (3/n³) -> 1.
+    for n in (100,1000,10000):
+        u=F(6,n*(n+1)*(2*n+1))
+        assert u/(F(3,n**3))==F(2*n*n,(n+1)*(2*n+1))
+        assert abs(float(u/F(3,n**3))-1)<2/n
+
     a=[(-1)**n*n for n in range(1,10001)]
     assert len(set(a))==len(a)
     partial=sum(a[n-1]/n**2 for n in range(1,10001))
@@ -115,12 +128,19 @@ def check_sources(root):
     q308=(root/"chapters/volume1-problems-297-314.tex").read_text(encoding="utf8")
     q275=(root/"chapters/volume1-problems-260-278.tex").read_text(encoding="utf8")
     a326=(root/"chapters/volume1-original-answers-320-327.tex").read_text(encoding="utf8")
+    a083=(root/"chapters/volume1-original-answers-070-098.tex").read_text(encoding="utf8")
+    assert "确实印作" in a083 and r"$-139/(5140n^3)$" in a083
+    assert r"$-139/(51840n^3)$" in a083
+    assert "第95题原印渐近式错误" in a083
+    assert r"u_n\sim\frac3{n^2}" in a083
+    assert r"\sim\frac3{n^3}" in a083
     assert r"\frac{(\operatorname{tr}A)^2}{2}" in q308
     assert "正式撤销历史质检误判" in q308
     assert r"f(x)=\frac x2" in q275
     assert "本轮新确认的原印整数边界错误" in a326
     assert "原版物理第165页式(1)的确定数学错误" in a326
     print("PASS: 333 problems, 168 hints, 234 authored question IDs / 273 answer-comment blocks")
+    print("PASS: original 83/95 author misprints and corrected mathematical formulas")
     print("PASS: source-original corrections and three stale-errata regressions")
 
 if __name__=="__main__":
