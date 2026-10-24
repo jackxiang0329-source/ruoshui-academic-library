@@ -1,0 +1,180 @@
+% 原著正文印刷 248—251页；PDF 259—262
+\subsection{Fitingof 压缩码：编码}
+
+当内存空间不足时，需要将文件压缩，以便更有效地使用存储空间。计算机文件已经是二元字符串，因此本节考虑
+\[
+\psi:\mathbb Z_2^n\longrightarrow W(\mathbb Z_2),
+\]
+把固定长度为 $n$ 的二元词编码成长度可变的二元串。
+
+Fitingof 压缩的思想来自例 8.2.3：在 $\mathbb Z_2^n$ 中，汉明重量很小或很大的向量，相对于其重量分划类的信息量通常远小于 $n$。如果使码字长度接近这种信息量，就有可能显著压缩这两类词，例如某些图片数据。
+
+本节使用\textbf{字典序}对长度相同的二元词排序，并规定
+$0\prec1$。
+
+\statement{定义 8.2.4} 对长度相同的二元词
+$y=y_1\cdots y_n$、
+$z=z_1\cdots z_n$，若存在 $k\ge0$，满足
+\[
+y_1=z_1,\ldots,y_k=z_k,\qquad
+y_{k+1}=0,\ z_{k+1}=1,
+\]
+则称 $y$ 在字典序上先于 $z$，记为 $y\prec z$。
+
+这一顺序与词典排序相同：例如英语词
+\texttt{abash} 先于 \texttt{abate}，因为共同前三字母后，$s$ 在字母表中先于 $t$。
+
+例如长度为 $6$、重量为 $4$ 的全部 $15$ 个二元词依字典序为
+\begin{equation}
+\begin{gathered}
+001111\prec010111\prec011011\prec011101\prec011110\\
+\prec100111\prec101011\prec101101\prec101110\\
+\prec110011\prec110101\prec110110\prec111001\\
+\prec111010\prec111100.
+\end{gathered}
+\tag{8.13}
+\end{equation}
+
+约定第一个词的\textbf{序号}为 $0$。也就是说，一个词的序号等于在其之前出现的词的个数。例如 $101011$ 的序号为 $6$。
+
+\statement{引理 8.2.1} 设
+$X=\mathbb Z_2^n$，
+$X_d=\{x\in X:\operatorname{wt}(x)=d\}$ 按字典序排列。
+若 $x\in X_d$ 的 $d$ 个 $1$ 出现在从左向右的位置
+$n_1<n_2<\cdots<n_d$，
+则它在 $X_d$ 中的序号为
+\begin{equation}
+N(x)=\binom{n-n_d}{1}
++\binom{n-n_{d-1}}2+\cdots+
+\binom{n-n_2}{d-1}
++\binom{n-n_1}{d}.
+\tag{8.14}
+\end{equation}
+
+\proofzh 首先考虑所有前 $n_1-1$ 位与 $x$ 相同（均为 $0$），但第 $n_1$ 位也为 $0$ 的重量 $d$ 的词。它们都排在 $x$ 前面。需要在后面的
+$n-n_1$ 个位置分配 $d$ 个 $1$，共有
+$\binom{n-n_1}d$ 个。
+
+其次，考虑前 $n_2-1$ 位与 $x$ 相同，却在第 $n_2$ 位取 $0$ 的词。此时还有 $d-1$ 个 $1$ 要分配到后面的
+$n-n_2$ 个位置，共
+$\binom{n-n_2}{d-1}$ 个。照此进行，最后在第 $n_d$ 位取 $0$ 的词共有
+$\binom{n-n_d}{1}$ 个。各组互不重复，且覆盖了所有在字典序上早于 $x$ 的重量 $d$ 的词，因此把这些组合数相加即得。\qedzh
+
+\statement{例 8.2.4} 考虑
+$X=\mathbb Z_2^6$、$X_4$ 中的词
+$x=101011$。其四个 $1$ 的位置为
+$n_1=1,n_2=3,n_3=5,n_4=6$，所以
+\[
+N(x)=\binom01+\binom12+\binom33+\binom54
+=0+0+1+5=6,
+\]
+与式 (8.13) 一致。
+
+现在描述 Fitingof 压缩码
+$\psi:\mathbb Z_2^n\to W(\mathbb Z_2)$。核心是用两个参数表示一个词
+$x$：其汉明重量 $d$ 和它在重量类 $X_d$ 中的序号 $N(x)$。分划为
+\[
+\mathbb Z_2^n=X_0\cup X_1\cup\cdots\cup X_n,
+\qquad X_d=\{x:\operatorname{wt}(x)=d\}.
+\]
+
+对 $x\in X_d$，定义编码结果为两段的连接
+\[
+\psi(x)=\mu(x)\nu(x).
+\]
+其中前缀 $\mu(x)$ 是\emph{长度固定}的 $d$ 的二进制表示，长度取为
+\[
+L_1=\left\lceil\log_2(n+1)\right\rceil;
+\]
+后缀 $\nu(x)$ 是序号 $N(x)$ 的二进制表示，其长度为
+\[
+L_2(d)=\left\lceil\log_2|X_d|\right\rceil
+=\left\lceil\log_2\binom nd\right\rceil.
+\]
+两段都用前导零补足至规定长度。\tnote{对 $d=0$、$d=n$ 有
+$|X_d|=1$，此时 $L_2(d)=0$，采用空后缀。}
+
+因此完整码字的长度为
+\[
+\ell(\psi(x))
+=\left\lceil\log_2(n+1)\right\rceil+
+\left\lceil\log_2\binom nd\right\rceil
+=I_\pi(x)+O(\log n),
+\]
+即
+\[
+\ell(\psi(x))=I_\pi(x)+o(n)
+\quad (n\to\infty),\qquad \frac{o(n)}n\to0.
+\]
+\tnote{原书把 $\log(n+1)$、$\log\binom nd$ 直接作为位数，未显式取上整；但码字长度必须为整数。译文固定使用向上取整，并且把“渐近相等”理解为\emph{相差 $o(n)$}，而不是对 $I_\pi(x)=0$ 的极端情形声称相对误差趋于零。}
+
+\statement{定理 8.2.1（Fitingof 定理）} 存在前缀码
+$\psi:\mathbb Z_2^n\to W(\mathbb Z_2)$，
+使码字 $\psi(x)$ 的长度与 $x$ 相对于重量分划的信息量之差为 $o(n)$；并且该码存在多项式复杂度的解码算法。
+
+\proofzh 已经证明长度性质。下面先证明 $\psi$ 是前缀码。若
+$\psi(x_1)=\mu(x_1)\nu(x_1)$
+是
+$\psi(x_2)=\mu(x_2)\nu(x_2)$
+的前缀，由于两段中的 $\mu$ 都具有固定长度
+$L_1$，必有 $\mu(x_1)=\mu(x_2)$，故 $x_1,x_2$ 的重量相同。它们的后缀长度也相同，因而两条完整码字长度相同。若一条还是另一条的前缀，便只能完全相等，意味着两词的重量及序号相同，进而
+$x_1=x_2$。所以不同词的码字不可能互为前缀。
+
+多项式时间解码部分将在下一节给出。\qedzh
+
+\statement{例 8.2.5} 考虑
+$\psi:\mathbb Z_2^{31}\to W(\mathbb Z_2)$，
+取
+\[
+x=\texttt{0000000100000101000100000000000}.
+\]
+其重量为 $4$，前缀长度为
+$\lceil\log_2(32)\rceil=5$，故
+$\mu(x)=\texttt{00100}$。
+后缀长度为
+\[
+\left\lceil\log_2\binom{31}{4}\right\rceil=15.
+\]
+词中 $1$ 的位置为
+$n_1=8,n_2=14,n_3=16,n_4=20$，由式 (8.14)
+\[
+\begin{aligned}
+N(x)&=\binom{11}{1}+\binom{15}{2}
++\binom{17}{3}+\binom{23}{4}\\
+&=9651
+=(10010110110011)_2.
+\end{aligned}
+\]
+在前面补 $0$ 至 $15$ 位，
+$\nu(x)=\texttt{010010110110011}$，于是
+\[
+\psi(x)=\texttt{00100010010110110011},
+\]
+总长度为 $20$ 位。
+
+\subsubsection*{习题（第 8.2.3 节）}
+\begin{enumerate}
+\item 将以下三个 $\mathbb Z_2^7$ 中的词按字典序从小到大排列：
+\[
+a=0110111,\qquad b=0111101,\qquad c=0111011.
+\]
+\item $\mathbb Z_2^{10}$ 中重量至少为 $4$、至多为 $5$ 的词有多少个？
+\item 求 $X_4\subseteq\mathbb Z_2^7$ 中
+$w=0011011$ 的序号。
+\item 设
+$\psi:\mathbb Z_2^{15}\to W(\mathbb Z_2)$ 为 Fitingof 码，令
+$x=\texttt{000010100000100}$。
+\begin{enumerate}[label=(\alph*)]
+\item 表示汉明重量的前缀是什么？
+\item 码字后缀应有多少位？
+\item 求码字后缀；
+\item 写出完整编码 $\psi(x)$。
+\end{enumerate}
+\item[$5^\circ$.]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $X_5\subseteq\mathbb Z_2^{15}$ 的元素数；
+\item 求 $x=\texttt{100011000100100}$ 在 $X_5$ 中的序号；
+\item 求此词在
+$\psi:\mathbb Z_2^{15}\to W(\mathbb Z_2)$ 下的编码。
+\end{enumerate}
+\end{enumerate}
