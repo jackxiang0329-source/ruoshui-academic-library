@@ -60,8 +60,19 @@ Z_independent=simpson(lambda z:z*area(z),
 assert abs(V_independent-V)<1e-11
 assert abs(X_independent-xG)<1e-10
 assert abs(Z_independent-zG)<1e-10
-# Any z in [z1,z2] becomes negative after a half turn about Oy.
-assert float(z1)>0 and -float(z1)<float(z1)
+# Tapa243: an ACTUAL witness lies in the solid, but its
+# image under a 180-degree rotation around Oy fails the defining
+# inequalities. A mere comparison -z1<z1 would be vacuous.
+inside=lambda x,y,z: z1<=z<=z2 and z*(x*x+y*y)<=r*r*x
+witness=(r*r/(2*z1),Q(0),z1)
+assert inside(*witness)
+rotated=(-witness[0],witness[1],-witness[2])
+assert not inside(*rotated)
+# Reflection in xOz really preserves the entire defining predicate.
+for x,y,z in ((witness[0],Q(0),z1),
+              (witness[0],r*r/(4*z1),z1),
+              (Q(0),Q(0),z2)):
+    assert inside(x,y,z)==inside(x,-y,z)
 
 # 242: independently integrate all four parametrized arc lengths.
 lengths=(math.pi/2, math.sqrt(2),1.5,
