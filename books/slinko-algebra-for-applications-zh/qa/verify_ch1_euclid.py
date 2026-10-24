@@ -31,7 +31,26 @@ def main() -> None:
     assert 246 == 2 * 3 * 41
     assert 247 == 13 * 19
     assert (246 + 1) ** 3 == 247**3
-    assert 4 * 4 == 16  # tau(247^3) = (3+1)^2.
+
+    def divisor_count(n: int) -> int:
+        if n < 1:
+            raise ValueError("Positive integer required.")
+        result = 1
+        factor = 2
+        while factor * factor <= n:
+            exp = 0
+            while n % factor == 0:
+                n //= factor
+                exp += 1
+            if exp:
+                result *= exp + 1
+            factor += 1
+        if n > 1:
+            result *= 2
+        return result
+
+    assert divisor_count(246**246) == 247**3
+    assert divisor_count(divisor_count(246**246)) == 16
 
     # The Euclidean invariants also hold for pairs with a zero remainder.
     for a in range(1, 80):
