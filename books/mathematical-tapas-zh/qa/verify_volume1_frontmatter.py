@@ -53,7 +53,7 @@ assert "第1—75题" in classification
 assert "第76—265题" in classification
 assert "第266—333题" in classification
 pattern_item=re.compile(
-    r"\\item\s+\\textbf\{[^}]*\}:\s*(.*?)(?=\\item\s+\\textbf\{|\\end\{itemize\})",
+    r"\\item\s+\\textbf\{[^}]*\}\s*(.*?)(?=\\item\s+\\textbf\{|\\end\{itemize\})",
     re.DOTALL
 )
 groups=pattern_item.findall(classification)
