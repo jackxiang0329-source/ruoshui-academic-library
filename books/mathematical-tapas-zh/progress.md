@@ -366,3 +366,15 @@
 依据原版英文PDF物理199—201页，完整核查两题的原书题设/提示/答案/评注。194补回积分式(1)、原答(2)、Gaussian型评论(3)编号及遗漏的Gaussian提示；新增章节 volume2-supplement-194.tex 严格给出Steiner、Tonelli证明及退化线段边界。195保留原书式(1)—(3)、提示与反例答案，另新增 volume2-supplement-195.tex 证明支撑函数消去、Carathéodory精确恒等式、k<n严格包含点，并且指出原书按固定B,C写的式(3)等价陈述不成立。两份补证已接入唯一主稿且清晰标为译者独立证明。
 
 新增纯标准库数学回归 qa/verify_194_195.py，实际本地运行通过，并进入build-pdf.yml数学预检；新增 qa/smoke_194_195.tex，实际连续两遍XeLaTeX成功并检查A4单页PNG。GitHub远端与本地真实执行文件字节哈希匹配。以上均为特定内容验收，整书ElegantBook完整多轮编译及独立复编未取得成功，不可标Q5/Q6通过。下一断点继续源PDF物理第201页开始的196题及随后长解答。
+
+## 本轮继续：第二卷196—198题原著恢复及严格补证（2026-10-24）
+
+本次据用户提供的英文第二卷PDF，读取物理201—204页并复核印刷原文，直接在GitHub main恢复第196—198题原文及数学证明：
+
+1. 第196题新增 chapters/volume2-supplement-196.tex，严格证明两个一维例子的凸包函数，建立一维可微性的接触点/非接触点分情况证明，并验证光滑二维例子的凸包等于|x|。旧译未提供证明；原书只列答案，因此这份证明标注译者独立补证。
+2. 第197题恢复作者原式(1)(2)、作者对全局极小条件的评论、1986年论文来源和原版第203物理页的具体三段非光滑反例；新增 chapters/volume2-supplement-197.tex，以次梯度和凸函数支持不等式严格证明“梯度零且co f=f”充要于全局极小。
+3. 第198题恢复原版第204页此前未译出的两条闭凸集距离函数评论、Bunt--Motzkin定理的历史说明与Pommellet(1993)、Hiriart-Urruty(1998)文献；原版内点(0,0)误答边界点的问题已保留译校证据并新增 chapters/volume2-supplement-198.tex 补齐距离函数/平方距离/最近点唯一双向证明。有限维Chebyshev集合的凸性以Bunt–Motzkin定理明确作为引用而非译者自证。
+4. 三份supplement由原来的唯一章节 chapters/volume2-problems-196-208.tex 按第196、197、198题直接接入；新增qa/verify_196_198.py，标准库数学检查已在本地成功执行且远端blob字节一致，并加入GitHub数学预检。
+5. 新增qa/smoke_196_198.tex与本地实际A4两遍XeLaTeX中文公式烟雾测试字节一致，得到一页A4 PDF，实际PNG渲染检查通过。
+
+已更新errata.md、original-coverage.md、qa-six-dimensions.md。**尚未通过完整两卷ElegantBook正文XeLaTeX多轮、PDF全书视觉与GitHub Actions整书构建；本轮只对这三题新增源内容与证明进行局部Q1/Q2/Q4及局部Q5。** 下一断点继续第二卷199—218题的源书长篇答案与原版提示/评注完整核查，和CI实际启动故障。
