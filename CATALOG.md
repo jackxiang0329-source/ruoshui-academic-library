@@ -126,7 +126,7 @@
 
 **翻译进度：** 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。
 
-**质检说明：** 正文图形质检推进至第10轮：第1章补入棱锥五块剖分、双圆柱截面、平面K4与空间K5分区、方锥和正四面体拼合、长方体五面展开等5幅TikZ，全部接入正文；独立核对棱锥1/3体积关系、双圆柱正方形截面、K4/K5邻接、正四面体六棱等长与长方体展开不等式。仍有复杂透视为结构示意，尚未进行整书XeLaTeX/PDF终审。
+**质检说明：** 八轮后续源码质检已覆盖第1—10章、129道挑战题与解答，以及参考文献和原著索引；修订10处例题环境与1处原著年代误记。原著插图逐幅、中文版页码索引和整书XeLaTeX/PDF终审仍未完成，不能宣告出版级合格。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
