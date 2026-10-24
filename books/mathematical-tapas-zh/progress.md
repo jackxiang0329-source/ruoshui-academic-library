@@ -245,3 +245,21 @@
 下一阶段应集中解决CI构建阻塞，
 随后严格复核未完成的原书长评注、
 开放问题历史信息及整册版式。
+
+
+## Q1源文完整性专项：第二卷非编号原著恢复（2026-10-24）
+
+在第二卷题号1—230的六段重点专项后，重新阅读用户提供的原著第二卷266物理页PDF书签，并直接查阅第6—12、266页，**发现此前唯一主稿未真正录入作者原版完整前言、记号清单、两页难度/主题索引及最后跋语、期刊/书目来源**。已有`preface-zh.tex`仅是译者自写的合订本导读，不能冒称源书前言逐页翻译。
+
+本轮真实执行并直接推送 `main`：
+- `chapters/volume2-original-foreword.tex`：完整恢复第6—8物理页作者前言，含两条原书脚注、问题来源、难度等级、提示/答案安排及八道开放问题和落款；提交`68cff7cb701e958e1a30fbc3f15ab8d44972bb3f`。
+- `chapters/volume2-original-notations.tex`：译入物理第9—10页记号，包括正数/非负、递增、区间、对数、二项式、向量偏序、半正定、Frobenius内积、凸包/闭凸包、示性函数、Riemann/Lebesgue积分；提交`9c32a84cafc1ef79022f072205883c9a738bdc78`。
+- `chapters/volume2-original-classification.tex`：完整录入第11—12页一星/二星/三星/开放问题及逐条主题—题号索引。另指出原版“极小化算法220”“Cauchy列224”与题意不符，保留原印号并加译校注；提交`7593f07ed9b79cb24c72139b35a1481279d1cc2c`与`28f35e79e19d399de1bdd1d2a0197ec7126fb2cd`。
+- `chapters/volume2-epilogue-references.tex`：物理第266页Gromov跋语引语、3份期刊/栏目和4部书的作者、书名、出版社及年份完整译录；长网址采用可断行`\url`；提交`1b9d66853e5fd43832ec00bba3a32561d7eae7e0`、`6aaa1083c105c7252c890c2c26f34536750ff84a`。
+- `main.tex`：在第二卷开头/末尾接入上述4份源书原始材料，源码提交`e243edd8957b16bf4250e887dada260ad1753cff`。并在原题104、190、223所在文件前恢复二星/三星/开放问题章节分界，提交`98d8b813bda947efe5e6bf91d90f169f740b16f8`、`d67f21954b8b78de32d85a744ea87c3fdd702394`、`99b14d32145fb66edbd2e9f8fe8ba1902b0e47f5`。
+- `chapters/preface-zh.tex`：移除读者正文过时“九轮分批译稿”过程语，并把第二卷对称矩阵记号统一为`S_n(R)`；提交`80c4d7f3b693b888be50210ea0affe97954a05b5`。
+- 新增五份可审计台账：[terminology.md](terminology.md)、[original-coverage.md](original-coverage.md)、[figure-audit.md](figure-audit.md)、[errata.md](errata.md)、[qa-six-dimensions.md](qa-six-dimensions.md)。原文翻译、术语、插图、勘误、六类全书质量门槛相互独立，项目README已接入索引。
+
+**本轮结构检查**：主稿`\input{chapters/...}`共65处对应文件均存在，4份新增源材料的花括号、数学显示定界符及LaTeX环境开闭静态检查均匹配。此为源代码可读取与结构匹配，**不是PDF构建验收**。GitHub Actions失败的`catalog`、`discover`作业返回`steps: []`且日志下载404 `BlobNotFound`；8本目录与`books/catalog.json`的8个登记项一一吻合，且必要入口文件存在。故尚不能将故障归咎于漏登记、也没有证据确定具体CI根因。
+
+**下一断点**：优先打通Actions步骤/日志与实际XeLaTeX整书构建；按`original-coverage.md`再逐页检查第一卷扉页/前言/记号/目录/参考文献，和第二卷未做出版级段落及图表全覆盖，逐项关闭Q1—Q6。不得将本轮4份源材料译入解释为两卷作者所有段落、脚注和图表已100%完成终核。
