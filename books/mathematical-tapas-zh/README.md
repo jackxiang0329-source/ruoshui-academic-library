@@ -344,3 +344,12 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - **持续集成**：[构建工作流](../../.github/workflows/build-pdf.yml)现于数学回归前进行Python QA目录compileall语法预检查；但工作流尚无已验证的本轮成功运行结果，且第一卷333题逐式数学、插图与成品XeLaTeX/PDF终验仍未完成。
 
 详见[原印勘误](errata.md)、[数学质量台账](quality-check.md)和[六维验收](qa-six-dimensions.md)。
+
+
+## 全卷综合质检续轮：第60题完整归纳与GitHub Actions失败定位（2026-10-24）
+
+- **第60题历史数学待办已关闭**：原书$x^n\log x$的第$k$阶导数公式未写$k\le n$，但其谐和和式只对该范围有定义。现在题目章含严格归纳证明、$k>n$时的导数独立公式，以及第(2)问$H_n-\log n\to\gamma$，不再只有一条范围脚注。
+- **可复算的数学检查**：新增[qa/verify_volume1_060.py](qa/verify_volume1_060.py)，通过正式有理数系数求导核验$n=1,\dots,20$每个阶次及高于$n$的五阶。容器实际以 --math-only 运行通过，另通过Python语法编译；工作流现已登记该脚本。
+- **构建故障定位增强**：已确认书籍选择器会识别本书QA的.py改动；Actions数学回归步骤增加严格bash错误退出与包含失败命令的GitHub错误注解，方便在下一次真实运行失败时定位第一条故障命令。本地已用故意失败命令验证注解与非零退出码有效，但尚未取得新提交在GitHub Actions上完整成功/失败的官方日志或XeLaTeX/PDF验收证据。
+
+源文件及状态见[质量台账](quality-check.md)、[进度](progress.md)和[六维记录](qa-six-dimensions.md)。这是一项原书范围问题的数学补证，而非重复登记一个新的独立原著数学错误。
