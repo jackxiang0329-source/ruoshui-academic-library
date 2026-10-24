@@ -74,3 +74,64 @@ gap> QuotientMod(1,17179,20400);
 gap> PowerMod(353,19,20687);
 8419
 \end{verbatim}
+
+\item
+\begin{enumerate}[label=(\alph*)]
+\item Bob 的公钥为 $(n,e)=(24613,1003)$，明文
+$m=183$。原书先将指数写成二进制
+$1003=(1111101011)_2$，用平方—乘法计算：
+\[
+\begin{array}{c|r}
+i&183^{2^i}\pmod{24613}\\\hline
+0&183\\
+1&8876\\
+2&21776\\
+3&118\\
+4&13924\\
+5&1175\\
+6&2297\\
+7&9027\\
+8&17699\\
+9&4950
+\end{array}
+\]
+因此
+\[
+\begin{aligned}
+c&\equiv183^{1003}\pmod{24613}\\
+&\equiv
+m_9m_8m_7m_6m_5m_3m_1m_0
+\equiv20719\pmod{24613}.
+\end{aligned}
+\]
+GAP 的核验输出为
+\begin{verbatim}
+gap> n:=24613;; e:=1003;; m:=183;;
+gap> PowerMod(m,e,n);
+20719
+\end{verbatim}
+\item 已知 $\varphi(n)=24300$。公钥指数与私钥指数满足
+$ed\equiv1\pmod{\varphi(n)}$。扩展欧几里得算法给出
+$d'\equiv-533\pmod{24300}$，所以取正代表元
+\[
+d=24300-533=23767.
+\]
+原书的 GAP 命令为
+\begin{verbatim}
+gap> QuotientMod(1,e,24300);
+23767
+\end{verbatim}
+\item Bob 收到密文 $c=16935$，只需计算
+\[
+m\equiv c^d
+\equiv16935^{23767}
+\equiv135\pmod{24613}.
+\]
+GAP 验证为
+\begin{verbatim}
+gap> PowerMod(16935,23767,n);
+135
+\end{verbatim}
+\end{enumerate}
+\end{enumerate}
+\tnote{原书第 2.4.1 节集中答案没有列第 4 题“自行建立 RSA 系统”的解答，也没有给星号第 $7^\circ$ 题的答案；因而这里维持原书 1—3、5—6 的实际编号，而不把编写的新答案冒充原印答案。}
