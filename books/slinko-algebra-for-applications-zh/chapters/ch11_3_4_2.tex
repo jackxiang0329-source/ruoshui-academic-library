@@ -1,0 +1,64 @@
+% 原著印刷第 324—326 页，PDF 物理第 333—335 页。
+\subsubsection*{第 3.4.2 节习题解答}
+\begin{enumerate}
+\item 原书先展示如何加密一条消息，然后再演示解密。
+它提醒读者：题目要求的工作顺序恰好相反，应先解密已收到的密文，再自行选取消息并加密。
+
+先读取椭圆曲线程序，并构造模 $95701$ 的曲线
+\[
+E:\quad Y^2=X^3+12345\pmod{95701}.
+\]
+原书开头的计算记录为
+\begin{verbatim}
+gap> Read("elliptic.gd");
+gap> Read("elliptic.gi");
+gap> # Defining the curve:
+EllipticCurveGroup(0,12345,95701)
+gap> P:=Random(G);
+( 91478, 65942 )
+\end{verbatim}
+\tnote{原书在“定义曲线”的注释之后只打印
+\texttt{EllipticCurveGroup(0,12345,95701)}，没有显示把曲线赋给变量
+\texttt{G} 的输入命令；但随后立刻使用 \texttt{Random(G)}。
+若独立复现，须补上
+\texttt{G:=EllipticCurveGroup(0,12345,95701);}，且应确认原版附录中的
+\texttt{elliptic.gd}、\texttt{elliptic.gi} 文件可用。此补充属于复现说明，而非原作者已展示的命令。}
+
+把消息 \texttt{I'm nobody. Who are you?}
+进行数字化和椭圆曲线点编码。
+原书把数据分为 $12$ 组，得到 $M[1],\ldots,M[12]$：
+\begin{verbatim}
+gap> # Encoding the message "I'm nobody. Who are you?"
+gap> M:=[0,0,0,0,0,0,0,0,0,0,0,0];
+[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
+gap> M[1]:=EllipticCurvePoint(FamilyObj(P),[1942,37617]);
+( 1942, 37617 )
+gap> M[2]:=EllipticCurvePoint(FamilyObj(P),[2341,44089]);
+( 2341, 44089 )
+gap> M[3]:=EllipticCurvePoint(FamilyObj(P),[2425,89535]);
+( 2425, 89535 )
+gap> M[4]:=EllipticCurvePoint(FamilyObj(P),[1225,46279]);
+( 1225, 46279 )
+gap> M[5]:=EllipticCurvePoint(FamilyObj(P),[1435,60563]);
+( 1435, 60563 )
+gap> M[6]:=EllipticCurvePoint(FamilyObj(P),[43410,66195]);
+( 43410, 66195 )
+gap> M[7]:=EllipticCurvePoint(FamilyObj(P),[3318,58656]);
+( 3318, 58656 )
+gap> M[8]:=EllipticCurvePoint(FamilyObj(P),[25413,63045]);
+( 25413, 63045 )
+gap> M[9]:=EllipticCurvePoint(FamilyObj(P),[1128,14737]);
+( 1128, 14737 )
+gap> M[10]:=EllipticCurvePoint(FamilyObj(P),[1541,72018]);
+( 1541, 72018 )
+gap> M[11]:=EllipticCurvePoint(FamilyObj(P),[3525,29201]);
+( 3525, 29201 )
+gap> M[12]:=EllipticCurvePoint(FamilyObj(P),[3145,46983]);
+( 3145, 46983 )
+gap> M;
+[ ( 1942, 37617 ), ( 2341, 44089 ), ( 2425, 89535 ), ( 1225, 46279 ),
+  ( 1435, 60563 ), ( 43410, 66195 ), ( 3318, 58656 ), ( 25413, 63045 ),
+  ( 1128, 14737 ), ( 1541, 72018 ), ( 3525, 29201 ), ( 3145, 46983 ) ]
+\end{verbatim}
+在第 $6$、第 $8$ 组中，原书为找到曲线上的点，不得不在
+$x$ 坐标的原有十进制编码后多添一个数字；解密读码时必须忽略这个额外的末位数字。
