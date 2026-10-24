@@ -1,0 +1,253 @@
+% Slinko 2020 Second Edition, pp.23--29 (physical PDF pp.37--43)
+\section{费马小定理及其推广}
+\subsection{同余与费马小定理}
+
+\statement{定义 1.3.1} 设 $a,b$ 为整数，$m$ 为正整数。若 $a$ 与 $b$ 除以 $m$ 的余数相同，即 $a\bmod m=b\bmod m$，则称 $a$ 与 $b$ \textbf{模 $m$ 同余}，记作
+\[
+a\equiv b\pmod m.
+\]
+例如，$41\equiv80\pmod{13}$，因为二者除以 $13$ 的余数都是 $2$。此外，$41\equiv-37\pmod{13}$。若不同余，则记为 $a\not\equiv b\pmod m$。例如，$41\not\equiv7\pmod{13}$，因为二者余数分别是 $2$ 和 $7$。
+
+\statement{引理 1.3.1（同余判别法）} 设 $a,b$ 为整数，$m$ 为正整数。则 $a\equiv b\pmod m$ 当且仅当 $m\mid(a-b)$。
+
+\proofzh 根据带余除法，
+\[
+a=q_1m+r_1,\quad0\le r_1<m;\qquad
+b=q_2m+r_2,\quad0\le r_2<m.
+\]
+于是
+\[
+a-b=(q_1-q_2)m+(r_1-r_2),\qquad -m<r_1-r_2<m.
+\]
+故 $m\mid(a-b)$ 当且仅当 $m\mid(r_1-r_2)$；由后者的取值范围，这等价于 $r_1-r_2=0$，即 $r_1=r_2$，亦即 $a\equiv b\pmod m$。\qedzh
+
+\statement{引理 1.3.2} 设 $a,b$ 为整数，$m$ 为正整数，则：
+\begin{enumerate}[label=(\alph*)]
+\item 若 $a\equiv b\pmod m$ 且 $c\equiv d\pmod m$，则 $a+c\equiv b+d\pmod m$；
+\item 在相同假设下，$ac\equiv bd\pmod m$；
+\item 若 $a\equiv b\pmod m$，且 $n$ 为正整数，则 $a^n\equiv b^n\pmod m$；
+\item 若 $ac\equiv bc\pmod m$ 且 $\gcd(c,m)=1$，则 $a\equiv b\pmod m$。
+\end{enumerate}
+
+\proofzh (a) 留作习题。(b) 由假设可写 $a-b=im$、$c-d=jm$，其中 $i,j$ 是整数。于是
+\[
+ac-bd=(a-b)c+b(c-d)=icm+jbm=(ic+jb)m,
+\]
+故 $ac\equiv bd\pmod m$。(c) 由 (b) 反复应用立即得到。(d) 设 $ac\equiv bc\pmod m$ 且 $\gcd(c,m)=1$，则由判别法，$m\mid(a-b)c$。利用引理 1.2.1(c)，得 $m\mid(a-b)$；再由判别法即有 $a\equiv b\pmod m$。\qedzh
+
+\statement{定理 1.3.1（费马小定理）} 设 $p$ 为素数。若整数 $a$ 不被 $p$ 整除，则
+\[
+a^{p-1}\equiv1\pmod p.
+\]
+此外，对任意整数 $a$，都有 $a^p\equiv a\pmod p$。
+
+\proofzh 设 $\gcd(a,p)=1$。考虑
+\[
+a,2a,\ldots,(p-1)a.
+\]
+这些数除以 $p$ 所得的余数两两不同。事实上，若对某些 $1\le i<j\le p-1$ 有 $ia\equiv ja\pmod p$，则由引理 1.3.2(d) 可约去 $a$，得到 $i\equiv j\pmod p$，矛盾。因此，这些余数恰好是 $1,2,\ldots,p-1$。反复应用引理 1.3.2(b)，可得
+\[
+a\cdot2a\cdots(p-1)a\equiv(p-1)!\pmod p,
+\]
+即
+\[
+(p-1)!\,a^{p-1}\equiv(p-1)!\pmod p.
+\]
+由于 $\gcd((p-1)!,p)=1$，利用引理 1.3.2(d) 约去 $(p-1)!$，得到 $a^{p-1}\equiv1\pmod p$。当 $\gcd(a,p)=1$ 时，乘以 $a$ 便得第二个结论；若 $p\mid a$，第二个结论显然也成立。\qedzh
+
+\statement{例 1.3.1} 求 $328^{2013}\bmod7$。
+
+首先，$328\bmod7=6$。利用引理 1.3.2(c)，有
+\[
+328^{2013}\bmod7=6^{2013}\bmod7.
+\]
+接下来可用费马小定理约化指数：由于所有与 $7$ 互素的整数 $a$ 均满足 $a^6\equiv1\pmod7$，又有 $2013\bmod6=3$，因此
+\[
+328^{2013}\bmod7=6^{2013}\bmod7=6^3\bmod7=6.
+\]
+最后一步也可从 $6^3=6^2\cdot6\equiv1\cdot6\pmod7$ 得到。
+
+费马小定理是检验素数的有力工具，不过并非完美无缺。设下面的 $100$ 位整数 $p$ 为一个随机选取的素数：
+\begin{verbatim}
+p:=20747222467734852078216952221076085874809964747211172927529925899121966847
+   50549658310084416732550077;
+\end{verbatim}
+以下 \GAP{} 计算
+\begin{verbatim}
+gap> PowerMod(3,p-1,p);
+1
+gap> q:=p^2;;
+gap> PowerMod(3,q-1,q)=1;
+false
+\end{verbatim}
+说明 $3^{p-1}\equiv1\pmod p$，而对 $q=p^2$，有 $3^{q-1}\not\equiv1\pmod q$，从而揭示 $q$ 是合数。第 2.4.3 节将进一步讨论素性检验。
+
+尽管费马小定理十分有用，其适用范围仍受限制，因为模数 $p$ 必须是素数。下一节将证明欧拉定理，它把费马小定理推广到任意正整数模数 $n$，对密码学应用非常重要。
+
+\subsubsection*{习题（第 1.3.1 节）}
+\begin{enumerate}
+\item 求 $2^{\,2^{2013}}$ 除以 $5$ 的余数。
+\item 利用费马小定理，求 $333^{555}+555^{333}$ 除以 $7$ 的余数。
+\item 设 $n=1234567890987654321$，$a=111111111$。计算 $a^{n-1}\bmod n$。所得结果与 $n$ 为素数的假设相符吗？
+\item 设 $p>2$ 为素数，证明 $2^p-1$ 的每个素因子都具有 $2kp+1$ 的形式。
+\item[$5^\circ$.] 证明：对每个正整数 $n$，
+$2^{n+4}+3^{3n+2}\equiv0\pmod{25}$。
+\item[$6^\circ$.] 设 $A_n=\underbrace{11\cdots11}_{n\text{ 个 }1}$。证明：对每个素数 $p>5$，(a) $p\nmid A_p$；(b) $p\mid A_{p-1}$。
+\item[$7^\circ$.] 设 $p,q$ 是不同的素数，并且 $a^p\equiv a\pmod q$、$a^q\equiv a\pmod p$。证明 $a^{pq}\equiv a\pmod{pq}$。
+\end{enumerate}
+
+\subsection{欧拉 $\varphi$ 函数与欧拉定理}
+
+\statement{定义 1.3.2} 设 $n$ 为正整数。不超过 $n$ 且与 $n$ 互素的正整数的个数记为 $\varphi(n)$。该函数称为\textbf{欧拉 $\varphi$ 函数}，又称\textbf{欧拉函数}。
+
+记 $\mathbb Z_n=\{0,1,\ldots,n-1\}$，并用 $\mathbb Z_n^*$ 表示其中所有与 $n$ 互素的正整数构成的集合，则 $\varphi(n)$ 是 $\mathbb Z_n^*$ 的元素个数，即 $\varphi(n)=|\mathbb Z_n^*|$。\tnote{原书这里把 $\mathbb Z_n^*$ 限定为 $0,\ldots,n-1$ 中的正整数，因而当 $n=1$ 时它是空集；但按前面的欧拉函数定义应有 $\varphi(1)=1$。本段的集合计数关系需要假设 $n>1$；若希望对 $n=1$ 也成立，应把 $\mathbb Z_1$ 唯一的剩余类 $[0]=[1]$ 计入单位群。}
+
+\statement{例 1.3.2} 对 $n=20$，有
+\[
+\mathbb Z_{20}^*=\{1,3,7,9,11,13,17,19\},\qquad \varphi(20)=8.
+\]
+
+\statement{引理 1.3.3} 如果 $n=p^k$，其中 $p$ 为素数，则
+\[
+\varphi(n)=p^k-p^{k-1}=p^k\left(1-\frac1p\right).
+\]
+
+\proofzh 所有不超过 $p^k$ 而与 $p^k$ 不互素的正整数，都能被 $p$ 整除。在 $\mathbb Z_n$ 中，它们是
+\[
+p,2p,\ldots,(p^{k-1}-1)p,
+\]
+共有 $p^{k-1}-1$ 个。要得到 $\mathbb Z_n^*$，需从 $\mathbb Z_n$ 中去掉这 $p^{k-1}-1$ 个数和 $0$。因此其元素个数为
+\[
+p^k-(p^{k-1}-1)-1=p^k-p^{k-1}.
+\]
+\qedzh
+
+中国剩余定理的一个重要推论是：$\varphi$ 函数具有下面的乘法性质。
+
+\statement{定理 1.3.2} 如果 $m,n$ 为任意两个互素的正整数，则
+\[
+\varphi(mn)=\varphi(m)\varphi(n).
+\]
+
+\proofzh 设
+\[
+\mathbb Z_m^*=\{r_1,\ldots,r_{\varphi(m)}\},\quad
+\mathbb Z_n^*=\{s_1,\ldots,s_{\varphi(n)}\}.
+\]
+任取一对 $(r_i,s_j)$。由中国剩余定理，存在唯一的 $N_{ij}$，满足 $0\le N_{ij}<mn$，并且
+\[
+r_i=N_{ij}\bmod m,\qquad s_j=N_{ij}\bmod n,
+\]
+也就是说，$N_{ij}$ 除以 $m$ 的余数是 $r_i$，除以 $n$ 的余数是 $s_j$，因此
+\begin{equation}
+N_{ij}=u m+r_i,\qquad N_{ij}=v n+s_j.
+\tag{1.17}
+\end{equation}
+于是
+\[
+\gcd(N_{ij},m)=\gcd(m,r_i)=1,\quad
+\gcd(N_{ij},n)=\gcd(n,s_j)=1.
+\]
+由 $m,n$ 互素可知 $\gcd(N_{ij},mn)=1$，即 $N_{ij}\in\mathbb Z_{mn}^*$。不同的指标对 $(i,j)\ne(k,\ell)$ 给出不同的数 $N_{ij}\ne N_{k\ell}$。这样的数恰好有 $\varphi(m)\varphi(n)$ 个，故
+\[
+\varphi(m)\varphi(n)\le\varphi(mn).
+\]
+
+反过来，若 $N\in\mathbb Z_{mn}$ 与所有 $N_{ij}$ 都不相同，设
+\[
+r=N\bmod m,\qquad s=N\bmod n,
+\]
+则 $r\notin\mathbb Z_m^*$ 或 $s\notin\mathbb Z_n^*$。不妨设前者成立，于是 $\gcd(r,m)>1$，故
+$\gcd(N,m)=\gcd(m,r)>1$，从而 $\gcd(N,mn)>1$，即 $N\notin\mathbb Z_{mn}^*$。因此 $\mathbb Z_{mn}^*$ 恰好由全部 $N_{ij}$ 组成，结论成立。\qedzh
+\tnote{上面的证明沿用原书集合记号，直接推导需要 $m,n>1$。当 $m=1$ 或 $n=1$ 时，乘法等式由 $\varphi(1)=1$ 单独成立。}
+
+\statement{定理 1.3.3} 设正整数 $n$ 的素因子分解为
+\[
+n=p_1^{\alpha_1}p_2^{\alpha_2}\cdots p_r^{\alpha_r},
+\]
+其中 $p_i$ 为素数，$\alpha_i$ 为正整数，则
+\[
+\varphi(n)
+=n\left(1-\frac1{p_1}\right)\left(1-\frac1{p_2}\right)
+\cdots\left(1-\frac1{p_r}\right).
+\]
+
+\proofzh 重复应用定理 1.3.2，再由引理 1.3.3，
+\[
+\begin{aligned}
+\varphi(n)
+&=\varphi(p_1^{\alpha_1})\cdots\varphi(p_r^{\alpha_r})\\
+&=p_1^{\alpha_1}\left(1-\frac1{p_1}\right)
+\cdots p_r^{\alpha_r}\left(1-\frac1{p_r}\right)\\
+&=n\left(1-\frac1{p_1}\right)\cdots
+\left(1-\frac1{p_r}\right),
+\end{aligned}
+\]
+这就是所需结论。\qedzh
+
+\statement{例 1.3.3} 由 $264=2^3\cdot3\cdot11$，
+\[
+\varphi(264)=264\cdot\frac12\cdot\frac23\cdot\frac{10}{11}=80.
+\]
+另外，$269$ 是素数，所以 $\varphi(269)=268$。
+
+下面的推论将在密码学一章中起重要作用。
+
+\statement{推论 1.3.1} 若 $n=pq$，其中 $p,q$ 为素数，则
+\[
+\varphi(n)=(p-1)(q-1)=pq-p-q+1.
+\]
+\tnote{原书未要求 $p\ne q$。该公式应限定 $p,q$ 为\emph{互不相同的}素数；当 $p=q$ 时，
+$\varphi(p^2)=p(p-1)$，与 $(p-1)^2$ 不同。}
+
+在尚未掌握 $n$ 的素因子分解时，目前没有已知的计算 $\varphi(n)$ 的方法。如果 $n$ 大到现代计算机无法将其分解，你可以公开 $n$，同时将 $\varphi(n)$ 保密。\tnote{这是原书对密码学背景的概括性表述，不应理解为“计算 $\varphi(n)$ 一定必须先显式分解 $n$”这一已证明的算法复杂性结论。}
+
+欧拉定理是费马小定理的推广。
+
+\statement{定理 1.3.4（欧拉定理）} 设 $n$ 为正整数，若 $\gcd(a,n)=1$，则
+\[
+a^{\varphi(n)}\equiv1\pmod n.
+\]
+
+\proofzh 设 $\mathbb Z_n^*=\{z_1,z_2,\ldots,z_{\varphi(n)}\}$。考虑
+$z_1a,z_2a,\ldots,z_{\varphi(n)}a$。因为 $z_i$ 和 $a$ 都与 $n$ 互素，它们的乘积也与 $n$ 互素。令
+$r_i=z_ia\bmod n$，则
+$\gcd(z_ia,n)=\gcd(r_i,n)$，从而 $r_i\in\mathbb Z_n^*$。
+
+这些余数两两不同：否则对某个 $1\le i<j\le\varphi(n)$，有
+$z_ia\equiv z_ja\pmod n$；因 $\gcd(a,n)=1$，约去 $a$ 后得
+$z_i\equiv z_j\pmod n$，与 $z_i,z_j$ 不同矛盾。因此
+$r_1,\ldots,r_{\varphi(n)}$ 恰是 $z_1,\ldots,z_{\varphi(n)}$ 的重新排列。于是
+\[
+z_1a\cdots z_{\varphi(n)}a
+\equiv r_1\cdots r_{\varphi(n)}
+\equiv z_1\cdots z_{\varphi(n)}\pmod n.
+\]
+记 $Z=z_1\cdots z_{\varphi(n)}$，则
+\[
+Z a^{\varphi(n)}\equiv Z\pmod n.
+\]
+由于 $\gcd(Z,n)=1$，可约去 $Z$，得到 $a^{\varphi(n)}\equiv1\pmod n$。\qedzh
+\tnote{如上面的集合定义约定，排列证明默认 $n>1$；对 $n=1$，模 $1$ 同余式恒成立，可独立处理。}
+
+\statement{例 1.3.4} 利用欧拉定理求 $3^{2007}$ 的十进制个位数字。
+
+所求个位数字即 $3^{2007}\bmod10$。由于 $\gcd(3,10)=1$ 且 $\varphi(10)=4$，有 $3^4\equiv1\pmod{10}$。又因 $2007\bmod4=3$，所以
+\[
+3^{2007}\equiv3^3\equiv7\pmod{10}.
+\]
+故个位数字是 $7$。
+
+\subsubsection*{习题（第 1.3.2 节）}
+\begin{enumerate}
+\item 证明以下命题：(a) 若同余式两端及模数有公共正约数，则可以同时约去这个约数；(b) 若模 $m$ 的同余式成立，则对 $m$ 的任意正约数 $d$，该式模 $d$ 也成立；(c) 若同余式分别模 $m_1,m_2$ 成立，则它模 $\operatorname{lcm}(m_1,m_2)$ 也成立。
+\item 不使用数学归纳法，证明对每个 $n\ge1$，$7^{2^{2n+2}}-4^{7^{2n}}+28^{2n-1}$ 能被 $25$ 整除。\tnote{本题指数层级依原书 PDF 第 28 页的版面核对。}
+\item 计算 $\varphi(125)$、$\varphi(180)$ 和 $\varphi(1001)$。
+\item 已知 $n=4386607$ 是两个素数的乘积，且 $\varphi(n)=4382136$，求 $n$ 的素因子分解。
+\item 已知 $p,q$ 是素数，$m=p^2q^2$ 且 $\varphi(m)=11424$，求 $m$。
+\item 求方程 $\varphi(3^x5^y)=600$ 的所有正整数解 $x,y$。
+\item 列出全部满足 $0\le a\le242$、并且同余方程 $x^{162}\equiv a\pmod{243}$ 有解的整数 $a$。
+\item 不使用 \GAP{} 分解一个已知为两个素数乘积的整数 $n$，其中 $\varphi(n)=3308580$。\tnote{本题未给出 $n$ 本身，仅给 $\varphi(n)$，按字面一般不足以唯一决定 $n$；译文忠实保留原题并记录待核验。}
+\item[$9^\circ$.] 用 \GAP{} 求方程 $\varphi(x)=24$ 的全部解，并论证算法的正确性。
+\item[$10^\circ$.] 证明不存在正整数 $n$ 使 $\varphi(n)=14$。
+\end{enumerate}
