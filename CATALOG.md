@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563个编号题已纳入中文初译；第一卷168条提示与234条答案评注按题号录入。第二卷1—230题曾做六次重点分段修订；本轮依据原著PDF补译物理1—5页扉页、出版/版权声明，继续按Q1—Q6逐页复核。全书数学逐式、原图及成品PDF仍未全面通过。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；第1—15章及在线第16—17章实际列出的奇数题答案/提示共501条已按章输入唯一主文件；在线第18—19章精选答案及书末索引待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—15章及在线第16—18章奇数题答案/提示共553条已唯一接入主文件；在线第19章答案及书末索引待译。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；第1—15章及在线第16—17章实际列出的奇数题答案/提示共501条已按章输入唯一主文件；在线第18—19章精选答案及书末索引待译。
+**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—15章及在线第16—18章奇数题答案/提示共553条已唯一接入主文件；在线第19章答案及书末索引待译。
 
-**质检说明：** 在线第17章原著PDF物理602—604页提供16条精选奇数题答案/提示，原书不含17.13、17.31答案且部分小问仅提示/部分解答。17.9(c)原书W1/W3笔误、17.33(c)ker(T)/ker(D)笔误已订正；17.17向量等式及17.23线性无关例证独立核验；累计501条。全书数学终审、原图验收与三轮XeLaTeX/A4 PDF质量检查尚未完成。
+**质检说明：** 在线第18章原书PDF物理604—612页的18.1—18.103共52条奇数题答案已分四份录入；18.17修复有限单元集合论证缺口，18.53给出严格开覆盖，18.63(b)改正端点次序，18.67修正紧性判别逆向证明；重点复数公式核验通过，累计553条。静态源码结构与指定公式通过，整书数学终审、插图与三轮XeLaTeX/A4 PDF验收未完成。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
