@@ -1286,3 +1286,11 @@ build可能因前置discover失败而跳过，
 - `qa/smoke_192_193.tex`：本地/远端blob SHA均为`5a184bcaf8393798d4de60c908f5cbfb2022f4cc`。本地对这一完全相同的源文件连续2次XeLaTeX编译成功，输出1页A4 PDF、无Overfull/Underfull/Missing character日志，已转换PNG人工核验布局。
 
 上述双向哈希确认避免了“本地测试源与远端提交源不是同一版本”的复现缺陷。**注意：这仍然仅证明两份独立检查文件实际通过，未运行完整两卷书稿、三轮ElegantBook编译和完整PDF视觉质检；Q5/Q6不得标绿。**
+
+## 第二卷194—195题局部出版审校（2026-10-24）
+
+源PDF第199—201物理页已查看印刷页图像：194全部三个原式、Gaussian提示及评论恢复；195原式(1)—(3)及唯一原作者反例答案恢复，两道题作者原文均没有独立的长篇证明。所有外加严密论证分别标“译者独立证明”。
+
+数学结果：194非退化多边形的Steiner/Tonelli证明成立；允许退化线段时须用双倍线段长为广义周长。195原式(3)按固定B,C为假，B=C非凸为反例；Carathéodory证明 n co(B)+B=(n+1)co(B)，附k<n的显式反例，正确充要条件为B=C或凸包不等。细节见errata.md及两份supplement TeX。
+
+实际执行的 qa/verify_194_195.py 成功，Git blob为 f3e5032a1eb85f225d4a747b9bcef7007fec49d3；实际双遍编译并目视审查的 qa/smoke_194_195.tex Git blob为 4b04f4f4251e39b31bebb54c06954c20d348ecab。这是数学有限回归和局部A4 XeLaTeX测试，而非完整双卷XeLaTeX构建，完整PDF与Q5/Q6仍未通过。
