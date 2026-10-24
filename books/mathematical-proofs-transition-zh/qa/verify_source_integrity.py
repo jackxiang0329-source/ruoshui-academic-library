@@ -275,6 +275,20 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn(r"z_1=1+i,\qquad z_2=-1-3i.", source)
 
+    def test_17_25_derivative_of_constant_polynomial(self):
+        # A degree-zero polynomial lacks c_1 and must differentiate to zero.
+        coefficients = (Fraction(7, 3),)
+        derived = tuple(
+            power * coefficients[power]
+            for power in range(1, len(coefficients))
+        )
+        self.assertEqual(derived, ())
+        source = (
+            BOOK / "chapters/ch17-linear-transformations.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"译校注（零次多项式）", source)
+        self.assertIn(r"$D(c_0)=0$", source)
+
     def test_18_27_heine_borel_empty_compact_set(self):
         # Empty has a finite subcover (the empty subfamily) for every
         # open cover, but taking max(J) is undefined when J is empty.
