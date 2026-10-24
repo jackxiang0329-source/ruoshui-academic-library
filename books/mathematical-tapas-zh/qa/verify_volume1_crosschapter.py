@@ -14,6 +14,19 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def check_math():
+    # Tapa79: independently verify the missing factor two through
+    # convergent harmonic/zeta partial sums. The LaTeX contains
+    # the exact generating-function + logarithmic-integral proof.
+    harmonic=0.0
+    euler_sum=0.0
+    zeta3_sum=0.0
+    for n in range(1,40001):
+        harmonic+=1/n
+        euler_sum+=harmonic/(n*n)
+        zeta3_sum+=1/(n*n*n)
+    assert euler_sum>zeta3_sum
+    assert 0<2*zeta3_sum-euler_sum<0.0004
+
     # Tapa83: original n^(-3) denominator 5140; the correct
     # exponentiated Stirling-log coefficient is exactly -139/51840.
     stirling=F(1,6*12**3)-F(1,360)
@@ -129,6 +142,9 @@ def check_sources(root):
     q275=(root/"chapters/volume1-problems-260-278.tex").read_text(encoding="utf8")
     a326=(root/"chapters/volume1-original-answers-320-327.tex").read_text(encoding="utf8")
     a083=(root/"chapters/volume1-original-answers-070-098.tex").read_text(encoding="utf8")
+    assert "原书实印错误（原PDF物理第136页图像确认）" in a083
+    assert r"\sum_{n=1}^{\infty}\frac{H_n}{n^2}" in a083
+    assert "2\zeta(3)" in a083
     assert "确实印作" in a083 and r"$-139/(5140n^3)$" in a083
     assert r"$-139/(51840n^3)$" in a083
     assert "第95题原印渐近式错误" in a083
