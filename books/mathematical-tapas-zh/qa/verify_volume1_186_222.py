@@ -41,19 +41,33 @@ for x,y,z in product(samples, repeat=3):
     assert abs(math.atanh(float(t))-
         sum(math.atanh(float(k)) for k in (x,y,z)))<2e-14
 
-# Tapa222: the old 2D example yields a circle K and IS NOT convex.
-# The English source explicitly ASSUMES K convex; the old accusation is false.
-for j in range(100):
-    t=2*math.pi*j/100
-    q=(math.cos(2*t), math.sin(2*t))
-    assert abs(q[0]**2+q[1]**2-1)<1e-14
-# Its A+iB=[[1,i],[i,-1]] squares to zero, eigenvalue 0.
+# Tapa222: check the ACTUAL quadratic image, not just two chosen
+# boundary points. A=diag(1,-1), B=[[0,1],[1,0]] and any nonzero
+# real v=(a,b) give qA=(a²-b²)/(a²+b²), qB=2ab/(a²+b²).
+# The polynomial identity (a²-b²)²+(2ab)²=(a²+b²)² proves
+# EVERY point of K has squared Euclidean radius exactly one.
+# This gives 0 not-in K without relying on a sample of circle points.
+for a,b in product((F(-5,3),F(-1),F(0),F(1,4),F(2)),repeat=2):
+    if a==b==0:
+        continue
+    n=a*a+b*b
+    qA=(a*a-b*b)/n
+    qB=2*a*b/n
+    assert qA*qA+qB*qB==1,(a,b,qA,qB)
+    assert (qA,qB)!=(0,0)
+assert ((F(1)**2-F(0)**2)/(F(1)**2+F(0)**2),F(0))==(F(1),F(0))
+assert ((F(0)**2-F(1)**2)/(F(0)**2+F(1)**2),F(0))==(F(-1),F(0))
+# Both (1,0) and (-1,0) occur (choose v=e1 and v=e2),
+# while their midpoint 0 is not in K by the universal identity.
+# Hence K is not convex, and this example VIOLATES the hypothesis
+# explicitly assumed by the author: it does not refute the theorem.
+# A+iB=[[1,i],[i,-1]] is nonzero nilpotent, with eigenvalue 0.
 X=[[1+0j,1j],[1j,-1+0j]]
 XX=[[sum(X[i][k]*X[k][j] for k in range(2)) for j in range(2)]
     for i in range(2)]
 assert XX==[[0j,0j],[0j,0j]]
-# Center of unit circle (convex combination of antipodal points) not in K:
-assert (0,0)!=(1,0) and (0,0)!=(-1,0)
+assert X!=[[0j,0j],[0j,0j]]
+assert "K=S^1" in p205 and "不满足原题假设" in p205
 
 # Tapa205: original Cayley parametrization matches exact matrix arithmetic.
 def matmul(A,B):
