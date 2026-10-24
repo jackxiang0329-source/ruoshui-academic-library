@@ -166,3 +166,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - 两份答案均已由原题章节[`volume2-problems-220-230.tex`](chapters/volume2-problems-220-230.tex)直接接入唯一主稿；原印误号和证明边界见[勘误台账](errata.md)。
 - 新增[可重复数学检查](qa/verify_221_222.py)，从仓库根目录执行`python3 books/mathematical-tapas-zh/qa/verify_221_222.py`。本地执行已通过；已接入对应书籍CI流程的数学预检步骤，但Actions尚未成功启动有效运行。
 - 本轮本地仅完成双遍XeLaTeX的A4中文/公式单页烟雾测试。**完整双卷ElegantBook成品PDF、三轮可复现编译及视觉终验收仍未通过。**
+
+
+## CI启动阶段异常诊断及真实复测（2026-10-24）
+
+2026-10-24 已通过GitHub接口**实际重试一次**失败的`Check book catalog`作业：run `40061557438` 第二次仍失败，新job `120776094948`没有可执行步骤，日志显示`404 BlobNotFound`。详见[独立CI故障台账](ci-diagnostics.md)。必须检查GitHub-hosted runner分配及仓库Actions/账户用量状态；目前未取得平台内部确诊信息，禁止把重试API接受误报成书目或完整PDF编译通过。
