@@ -48,6 +48,26 @@ def check_219():
                 assert sub(g,e)==tuple((c[k]-a[k])/5 for k in (0,1))
                 assert sub(h,f)==tuple((d[k]-b[k])/5 for k in (0,1))
             verified+=1
+        # Source-author comment to Tapa 219 mistakenly calls the neighboring
+        # bilinear-grid cells parallelograms. Check the *true* area-average
+        # statement and the exact diagonal-sum defect, independently.
+        h=F(1,5)
+        def cell(u,v):
+            return tuple(bilinear(a,b,c,d,uu,vv) for uu,vv in
+                         ((u,v),(u+h,v),(u+h,v+h),(u,v+h)))
+        middle=cell(F(2,5),F(2,5))
+        west,east=cell(F(1,5),F(2,5)),cell(F(3,5),F(2,5))
+        south,north=cell(F(2,5),F(1,5)),cell(F(2,5),F(3,5))
+        assert shoelace(middle)==(shoelace(west)+shoelace(east))/2
+        assert shoelace(middle)==(shoelace(south)+shoelace(north))/2
+        for vertices in (middle,west,east,south,north):
+            diagonal_defect=tuple(vertices[0][k]+vertices[2][k]-
+                                  vertices[1][k]-vertices[3][k]
+                                  for k in (0,1))
+            expected=tuple(h*h*(a[k]-b[k]+c[k]-d[k]) for k in (0,1))
+            assert diagonal_defect==expected
+            if any(expected):  # A generic convex quadrilateral, not a parallelogram.
+                assert diagonal_defect!=(0,0)
         # Original eq. (7) printed an undefined t and noncomplementary
         # outer weights. Check the corrected map from the Chinese erratum.
         for u,v in ((F(1,5),F(3,5)),(F(1,2),F(1,2)),
