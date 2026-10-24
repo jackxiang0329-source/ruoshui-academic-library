@@ -37,3 +37,14 @@
 4. 平台侧恢复后，只重跑书目检查及**定向`mathematical-tapas-zh`**构建，执行两个数学回归、三轮XeLaTeX、页面图文视觉检查和独立复编。未有真实产物前，Q5/Q6继续标“阻塞”。
 
 **禁止的权宜手段：**修改CI显示`continue-on-error`、禁用数学测试、捏造成功日志、跳过数据覆盖检查；这些操作并不能修复作业启动前失败。
+
+## 2026-10-24 本轮新增源码后的最新 Actions 故障证据
+
+本轮确实更改了 .github/workflows/build-pdf.yml：加入210—212题标准库数学检查、修复205题脚本被重复调用，并为mathematical-tapas-zh新增Noto CJK字体安装条件。但更新后GitHub仍然未启动工作流任何实际步骤：
+
+- 书目检查 run 40081006522（https://github.com/jackxiang0329-source/math_tran/actions/runs/40081006522），失败job catalog ID 120834384887，获取步骤的服务器响应是 steps=[]。
+- 书籍构建 run 40081001514（https://github.com/jackxiang0329-source/math_tran/actions/runs/40081001514），失败job discover ID 120834370520，服务器同样返回 steps=[]；下游build因前置作业失败而 skipped。
+
+因此数学Python测试、新安装的字体、XeLaTeX源码甚至actions/checkout都尚未被服务器运行。这是**明确的作业启动前阻塞**，不能据此推断某份LaTeX或QA Python实际运行失败。排障建议仍是检查GitHub私有仓库Actions权限、账单用量和GitHub-hosted runner初始化日志；若继续无步骤失败，向GitHub支持提供上述run和job ID。用户目前无需重复执行同样失败的普通CI重试。
+
+**本地可复验的替代证据**：本轮 qa/verify_210_212.py 通过、SymPy符号求导完成、qa/smoke_210_212.tex双遍XeLaTeX生成1页A4；都仅是局部数学/排版检查，不替代整书 ElegantBook 终验收。
