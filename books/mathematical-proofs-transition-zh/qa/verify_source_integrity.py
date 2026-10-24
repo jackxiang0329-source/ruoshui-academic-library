@@ -222,6 +222,18 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertEqual(combine(1, 1, -1), (0, 1, 0))
         self.assertEqual(combine(-1, 0, 1), (0, 0, 1))
 
+        span_source = (
+            BOOK / "chapters/ch17-subspaces-spans.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            r"\boldsymbol i=-\boldsymbol w_2+\boldsymbol w_3",
+            span_source,
+        )
+        self.assertIn(
+            r"\boldsymbol j=\boldsymbol w_1+\boldsymbol w_2-\boldsymbol w_3",
+            span_source,
+        )
+
         def first(a, b, c):
             return (a + 2 * b - c, 3 * b + 2 * c)
 
@@ -233,6 +245,13 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 second(*first(a, b, c)),
                 (3 * b + 2 * c, 2 * a + 4 * b - 2 * c, a + 5 * b + c),
             )
+        composition_source = (
+            BOOK / "chapters/ch17-linear-transformations.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            r"=(3b+2c,2a+4b-2c,a+5b+c).",
+            composition_source,
+        )
 
     def test_19_13_finite_topology_axioms_exhaustive(self):
         # All subsets of {a,b,c,d} are represented as 4-bit masks.
@@ -317,6 +336,82 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertIn(r"若 $S=\varnothing$", source)
         self.assertIn(r"$V=\mathbb R$", source)
         self.assertIn(r"以下设 $S\ne\varnothing$", source)
+
+    def test_19_7_minimum_coordinate_distance_fails_M2_and_M4(self):
+        # The original answer shows only failure of M2. Independently,
+        # a three-point example also disproves the triangle axiom M4.
+        def distance(p, q):
+            return min(abs(p[0] - q[0]), abs(p[1] - q[1]))
+
+        P, Q, R = (0, 0), (0, 1), (1, 1)
+        self.assertEqual(distance(P, Q), 0)
+        self.assertNotEqual(P, Q)
+        self.assertEqual(distance(P, R), 1)
+        self.assertEqual(distance(Q, R), 0)
+        self.assertGreater(
+            distance(P, R), distance(P, Q) + distance(Q, R)
+        )
+        grid = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
+        for p in grid:
+            for q in grid:
+                self.assertGreaterEqual(distance(p, q), 0)  # M1
+                self.assertEqual(distance(p, q), distance(q, p))  # M3
+        exercise = (
+            BOOK / "chapters/ch19-exercises-a.tex"
+        ).read_text(encoding="utf-8")
+        answer = (
+            BOOK / "chapters/answers-odd-ch19-a.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            r"\min\{|x_1-x_2|,|y_1-y_2|\}", exercise
+        )
+        self.assertIn("译校补充（非原书答案）", answer)
+        self.assertIn("恰有 M1、M3 成立", answer)
+
+    def test_19_6_bounded_transform_metric_finite_samples(self):
+        # Finite rational grid spot-check for both proposed transforms.
+        # This is NOT a universal proof of either metric theorem.
+        points = tuple(range(-3, 4))
+
+        def transform_fraction(x, y):
+            d = abs(x - y)
+            return Fraction(d, d + 1)
+
+        def transform_cutoff(x, y):
+            return min(1, abs(x - y))
+
+        for distance in (transform_fraction, transform_cutoff):
+            for x in points:
+                for y in points:
+                    self.assertGreaterEqual(distance(x, y), 0)
+                    self.assertEqual(distance(x, y) == 0, x == y)
+                    self.assertEqual(distance(x, y), distance(y, x))
+                    for z in points:
+                        self.assertLessEqual(
+                            distance(x, z), distance(x, y) + distance(y, z)
+                        )
+        source = (
+            BOOK / "chapters/ch19-exercises-a.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\frac{d(x,y)}{1+d(x,y)}", source)
+        self.assertIn(r"\min\{1,d(x,y)\}", source)
+
+    def test_18_52_no_finite_subcover(self):
+        # For a finite nonempty set of cover indices, the union of
+        # intervals (1/n, 2) is (1/N, 2), N the largest index.
+        # It misses 1/(2*N), which belongs to S=(0,2).
+        for indices in ([1], [1, 2], [1, 2, 7], [5, 8, 21]):
+            N = max(indices)
+            missed = Fraction(1, 2 * N)
+            self.assertLess(0, missed)
+            self.assertLess(missed, 2)
+            self.assertFalse(any(missed > Fraction(1, n)
+                                 for n in indices))
+        source = (
+            BOOK / "chapters/ch18-exercises-b.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\item[\textbf{18.52}]", source)
+        self.assertIn(r"S_n=(1/n,2)", source)
 
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
