@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563个编号题已纳入中文初译；第一卷168条提示与234条答案评注按题号录入。第二卷1—230题曾做六次重点分段修订；本轮依据原著PDF补译物理1—5页扉页、出版/版权声明，继续按Q1—Q6逐页复核。全书数学逐式、原图及成品PDF仍未全面通过。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷共563个编号题已经录入中文初译，第一卷168条提示、234条答案评注按编号收录。第二卷曾做六次按题号的重点修订，现又据物理第244—247页完整补回第219题作者原版长答案、全部Green定理积分、向量参数化及末尾鞋带图；其他长解答、全书逐页与成品PDF尚未完成终审。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9轮原著答案录入完成：前言及第0—19章正文已完成中文初译，原著第1—15章及在线第16—19章实际提供的奇数编号答案/提示共567条已唯一接入主文件；第10轮参考文献、图表、索引及严格终审待推进。 |
 
@@ -108,13 +108,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 两卷563个编号题已纳入中文初译；第一卷168条提示与234条答案评注按题号录入。第二卷1—230题曾做六次重点分段修订；本轮依据原著PDF补译物理1—5页扉页、出版/版权声明，继续按Q1—Q6逐页复核。全书数学逐式、原图及成品PDF仍未全面通过。
+**翻译进度：** 两卷共563个编号题已经录入中文初译，第一卷168条提示、234条答案评注按编号收录。第二卷曾做六次按题号的重点修订，现又据物理第244—247页完整补回第219题作者原版长答案、全部Green定理积分、向量参数化及末尾鞋带图；其他长解答、全书逐页与成品PDF尚未完成终审。
 
-**质检说明：** 2026-10-24新核验：第188题按原印A1≠0和约束函数双侧取值，引用2016年已证明的等式型S-引理补全一般全局极小判据，并以A1=0反例纠正原书“无损”措辞；第124题补两张极坐标子图及原始积分前提；第219题补漏记的原版Figure 3，连同原两图共3幅；两处新图独立XeLaTeX编译和渲染核验通过。Q1—Q4仍在进行，整书PDF Q5/Q6及GitHub Actions仍阻塞。
+**质检说明：** 2026-10-24：本轮完整补译第二卷第219题原版物理244—247页答案/评论，并恢复原式(1)—(8)；经原版页图和SymPy独立核验，确认原印两处公式错误（第245页重复EG应为FH；第246页式(7)含未定义t和错配系数），注明译校注。Figure2补A1/B1/C1/D1，另绘并局部XeLaTeX验证书中非编号鞋带箭头示意；第124题恢复(1)(2)编号与完整答案。新增纯Python标准库数学回归并接入本书CI构建；Q5/Q6完整PDF及Actions仍未通过。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 新源文件：chapters/volume2-original-imprint.tex、chapters/volume2-figure-124-1.tex、chapters/volume2-figure-219-3.tex；在main.tex及对应第124、219题中已接入。原文覆盖见original-coverage.md，图号/校核见figure-audit.md，188数学反例和已发表定理出处见errata.md，六类进度见qa-six-dimensions.md。CI catalog/discover持续无执行步骤、日志404，未完成完整ElegantBook XeLaTeX和逐页视觉验收，不发布未经核验的PDF。
+**说明：** 新增chapters/volume2-original-answer-219.tex、chapters/volume2-figure-219-shoelace.tex、qa/verify_124_188_219.py；长答案源码由第219题\tapasanswer直接接入，原Figure2分点标签已补。出处、原版勘误与独立数学证明见errata.md、original-coverage.md、figure-audit.md、qa-six-dimensions.md；GitHub Actions前置catalog/discover仍失败且没有正常步骤/日志，不能宣称整书XeLaTeX或出版终验收成功。
 
 ### 7. 《数学太空漫游：21世纪的立体几何》
 
