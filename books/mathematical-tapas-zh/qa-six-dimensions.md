@@ -281,5 +281,5 @@ Q5/Q6：新增qa/verify_volume1_frontmatter.py并入build-pdf.yml，程序核查
 - Q2数学：证明$f^{(k)}=(n)_k x^{n-k}(\log x+H_n-H_{n-k})$（$0\le k\le n$），以及$n+m$阶闭式、$H_n-\log n\to\gamma$。新脚本以正式有理数系数求导独立核算，容器真实执行和语法检查均PASS。
 - Q3图形：本轮没有对全书PDF图表作新增视觉验收。
 - Q4中文/勘误：原质量台账第11条已在原位置从“归纳待核”更新为已核，不新增或重复登记作者书错。
-- Q5源码：已推送题章修订和qa/verify_volume1_060.py，工作流已执行该脚本并增设失败命令报错注解；本地单独验证报错机制可给出非零状态，不等于GitHub Actions新构建实际成功。
+- Q5源码：已推送题章修订和qa/verify_volume1_060.py，工作流已配置执行该脚本并增设失败命令报错注解；本地单独验证报错机制可给出非零状态，不等于GitHub Actions新构建实际成功。
 - Q6成品：缺最新完整Actions日志、三轮XeLaTeX与全书PDF逐页检查，仍为未验收。
