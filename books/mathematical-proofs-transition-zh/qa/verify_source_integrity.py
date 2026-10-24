@@ -466,6 +466,84 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertIn("不含零的非空开子区间", source)
         self.assertIn(r"则 $r\ne0$", source)
 
+    def test_cover_is_vector_only_deterministic_and_has_no_draft_metadata(self):
+        main = (BOOK / "main.tex").read_text(encoding="utf-8")
+        cover = (BOOK / "cover-design.tex").read_text(encoding="utf-8")
+        self.assertIn(r"\input{cover-design.tex}", main)
+        self.assertIn(r"\begin{titlepage}", cover)
+        self.assertIn(r"\begin{tikzpicture}", cover)
+        self.assertIn(r"\BookTitle", cover)
+        self.assertIn(r"\BookSubtitle", cover)
+        self.assertIn("原著第四版", cover)
+        self.assertNotIn(r"\includegraphics", cover)
+        self.assertNotIn(r"\pgfmathrandom", cover)
+        self.assertNotIn(r"\CoverSeed", main)
+        self.assertNotIn("中文研读译稿", main)
+        self.assertTrue(balanced_tex(cover)[0])
+
+    def test_no_editorial_draft_status_in_typeset_sources(self):
+        # Do not ban "草稿" when the author discusses draft proofs as
+        # actual mathematics-writing content (chapter 0), or blank
+        # original exercises. Only ban editorial production markers.
+        forbidden = re.compile(
+            r"初译|待校勘|本译稿|中文研读译稿|"
+            r"待补结论|待补证明|TODO|FIXME|TBD|"
+            r"草稿版|待完善|待核验|译者待"
+        )
+        paths = [
+            *sorted((BOOK / "chapters").rglob("*.tex")),
+            *sorted((BOOK / "answers").rglob("*.tex")),
+            BOOK / "main.tex",
+            BOOK / "cover-design.tex",
+        ]
+        self.assertGreaterEqual(len(paths), 140)
+        for source in paths:
+            with self.subTest(file=str(source.relative_to(BOOK))):
+                rendered_text = source_lines(source.read_text(encoding="utf-8"))
+                self.assertIsNone(
+                    forbidden.search(rendered_text),
+                    f"editorial status remains in {source.name}",
+                )
+
+    def test_vacuous_proof_and_ch8_original_erratum_consistency(self):
+        terminology = (BOOK / "terminology.md").read_text(encoding="utf-8")
+        early = (
+            BOOK / "chapters/ch03-direct-proof-a.tex"
+        ).read_text(encoding="utf-8")
+        later = (
+            BOOK / "chapters/ch08-testing-quantifier-exercises.tex"
+        ).read_text(encoding="utf-8")
+        answer = (
+            BOOK / "chapters/answers-odd-ch08.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn("| vacuous proof | 空真证明 |", terminology)
+        self.assertIn(r"\section{平凡证明与空真证明}", early)
+        self.assertNotIn("空泛证明", early)
+        self.assertNotIn("空泛证明", later)
+        self.assertIn("译校注（原书答案笔误）", answer)
+        self.assertIn("a=(a-2)+1+1", answer)
+        for number in range(-11, 12, 2):
+            self.assertEqual((number - 2) + 1 + 1, number)
+            self.assertEqual((number - 2) % 2, 1)
+
+    def test_original_fill_in_exercise_and_index_page_notices(self):
+        source = (
+            BOOK / "chapters/ch12-supplemental-exercises.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\textbf{结论（填空）}", source)
+        self.assertIn(r"\textbf{证明（填空）}", source)
+        self.assertIn(r"\underline{\hspace{4cm}}", source)
+        for name in (
+            "back-credits.tex",
+            "back-symbol-index.tex",
+            "back-topic-index.tex",
+        ):
+            content = (
+                BOOK / "chapters" / name
+            ).read_text(encoding="utf-8")
+            self.assertIn("本书中文版", content)
+            self.assertNotIn("本中文译稿", content)
+
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
             encoding="utf-8"
