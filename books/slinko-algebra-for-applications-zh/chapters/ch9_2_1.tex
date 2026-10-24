@@ -1,0 +1,142 @@
+% 原著印刷页 260—262，PDF 物理页 270—272。
+\section{数论}
+\subsection{基本数论算法}
+
+GAP 的大多数数论命令都可以顾名思义，有一些在前面的章节已经使用过。
+
+最重要的命令之一是 \texttt{FactorsInt(n);}，它输出整数 $n$ 的素因子分解，确切地说，是分解中每个素数按照重数重复出现的列表。命令 \texttt{PrintFactorsInt(n);} 以更紧凑、美观的方式显示素因子分解，但其输出不能像 \texttt{FactorsInt} 的结果那样作为列表继续使用。命令 \texttt{DivisorsInt(n);} 列出 $n$ 的全部约数，而 \texttt{PrimeDivisorsInt(n);} 给出不重复的素因子集合。例如：
+\begin{verbatim}
+gap> FactorsInt(571428568);
+[ 2, 2, 2, 71428571 ]
+gap> PrintFactorsInt(571428568);
+2^3*71428571
+gap> DivisorsInt(571428568);
+[ 1, 2, 4, 8, 71428571, 142857142, 285714284, 571428568 ]
+gap> PrimeDivisors(571428568);
+[ 2, 71428571 ]
+\end{verbatim}
+\tnote{原书正文写 \texttt{PrimeDivisorsInt(n)}，所列实际执行命令却是 \texttt{PrimeDivisors(n)}。两种名称的版本支持情况需要对照 GAP 当前参考手册核实；译稿保留原书演示。}
+
+\texttt{IsPrime(n);} 判断 $n$ 是否为素数。
+\texttt{NextPrimeInt(n);} 给出严格大于 $n$ 的最小素数，
+\texttt{PrevPrimeInt(n);} 则给出严格小于 $n$ 的最大素数。例如：
+\begin{verbatim}
+gap> IsPrime(571428568);
+false
+gap> NextPrimeInt(571428568);
+571428569
+gap> PrevPrimeInt(571428568);
+571428527
+\end{verbatim}
+
+内置的 \texttt{Primes} 列表只包含小于 $1000$ 的 $168$ 个素数。可以利用上面的命令构建一个包含前 $5000$ 个素数的列表：
+\begin{verbatim}
+gap> biggerPrimes := [];
+[ ]
+gap> counter := 1;
+1
+gap> currentPrime := 2;
+2
+gap> while counter < 5000 do;
+> biggerPrimes[counter] := currentPrime;
+> counter := counter + 1;
+> currentPrime := NextPrimeInt(currentPrime);
+> od;
+\end{verbatim}
+\tnote{此段是忠实保留原书程序，但原印循环条件 \texttt{counter < 5000} 仅会写入前 $4999$ 个素数，并不是声称的 $5000$ 个。要取得前 $5000$ 个应改为 \texttt{counter <= 5000}。另 \texttt{while ... do;} 中的分号是否被当前 GAP 解释器接受须实测；按通常语法应为 \texttt{while ... do}。}
+
+\texttt{RemInt(n,m);} 与 \texttt{QuoInt(n,m);} 分别给出 $n$ 除以 $m$ 的余数与商。例如：
+\begin{verbatim}
+gap> RemInt(9786354,383);
+321
+gap> QuoInt(9786354,383);
+25551
+gap> 9786354 mod 383;
+321
+\end{verbatim}
+第三种写法与 \texttt{RemInt} 在这个例子中得到相同结果。
+
+\texttt{GcdInt(a,b);} 求最大公因数：
+\begin{verbatim}
+gap> GcdInt(123456789,987654321);
+9
+\end{verbatim}
+
+若要求整数 $m,n$，使 $ma+nb=\gcd(a,b)$，可以使用
+\texttt{Gcdex(a,b);}。例如：
+\begin{verbatim}
+gap> Gcdex(108,801);
+rec( gcd := 9, coeff1 := -37, coeff2 := 5,
+     coeff3 := 89, coeff4 := -12 )
+gap> Gcdex(123456789,987654321);
+rec( gcd := 9, coeff1 := -8, coeff2 := 1,
+     coeff3 := 109739369, coeff4 := -13717421 )
+\end{verbatim}
+其中可以取 $m=\texttt{coeff1}$、$n=\texttt{coeff2}$；另一组
+$\texttt{coeff3},\texttt{coeff4}$ 同样满足贝祖等式。
+
+最小公倍数通过 \texttt{LcmInt(m,n);} 计算：
+\begin{verbatim}
+gap> LcmInt(123456789,987654321);
+13548070123626141
+\end{verbatim}
+
+欧拉函数 $\varphi(n)$ 由命令 \texttt{Phi(n);} 给出：
+\begin{verbatim}
+gap> Phi(2^15-1); Phi(2^17-1);
+27000
+131070
+\end{verbatim}
+
+中国剩余定理保证，对于相应的模数与同余条件，存在一个最小的非负解
+\[
+N\equiv a_1\pmod{n_1},\quad
+N\equiv a_2\pmod{n_2},\quad\ldots,\quad
+N\equiv a_k\pmod{n_k}.
+\]
+可用 \texttt{ChineseRem([n1,n2,...,nk],[a1,a2,...,ak]);} 求解。例：
+\begin{verbatim}
+gap> ChineseRem([5,7],[1,2]);
+16
+\end{verbatim}
+\tnote{任意模数下的同余方程组不一定相容；通常需模数两两互素，或者余数满足各模数最大公因数的相容条件。原书“存在”的叙述隐含了这些条件。}
+
+GAP 不会自动完成任意进制之间的转换。可以使用 $p$ 进数包，也可以编写小程序。例如，把 $120789$ 转换为二进制：
+\begin{verbatim}
+gap> n := 120789;
+120789
+gap> base := 2;
+2
+gap> rems := [];
+[ ]
+gap> pos := 1;
+1
+gap> while n > 0 do;
+> rems[pos] := RemInt(n,base);
+> n := QuoInt(n,base);
+> pos := pos + 1;
+> od;
+gap> n;
+0
+gap> rems;
+[ 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1 ]
+\end{verbatim}
+因此
+\[
+120789=(11101011111010101)_2.
+\]
+列表 \texttt{rems} 必须逆序读取，原因见第 1 章的进制转换算法。反过来由其他进制转换为十进制，读者现在应该能自行编程。请编写一个把二进制整数
+\texttt{100011100001111100000} 转成十进制的程序。
+
+\texttt{RootInt(n,k);} 返回 $n$ 的正实数 $k$ 次根的整数部分，
+\texttt{LogInt(n,b);} 返回以 $b$ 为底的 $n$ 的对数的整数部分，即
+\[
+\lfloor\sqrt[k]{n}\rfloor,\qquad \lfloor\log_b n\rfloor.
+\]
+GAP 的整数计算中应使用这些函数，而不是直接求实数的根或对数。
+
+原书还指出，虽然 GAP 不以普通实数作为基本算术对象，却能把复杂分数显示为浮点近似值：
+\begin{verbatim}
+gap> Float(254638754321/387498765398);
+0.657134
+\end{verbatim}
