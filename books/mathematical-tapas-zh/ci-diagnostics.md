@@ -1,0 +1,39 @@
+# 《数学小品》GitHub Actions 构建阻塞：可复现诊断
+
+日期：2026-10-24。仓库：`jackxiang0329-source/math_tran`，默认分支 `main`。本文件只记录**服务器真实反馈**，不把未运行的单测或XeLaTeX任务称为失败于内容错误。
+
+## 目前可独立确认的异常
+
+仓库的两条工作流：
+
+- `.github/workflows/book-catalog.yml`：`Check book catalog`，第一作业名 `catalog`；
+- `.github/workflows/build-pdf.yml`：`Build changed math books`，第一作业名 `discover`，后续 `build` 因依赖失败而跳过。
+
+近期多次作业即使是两种不同的工作流，也都在**尚未执行第一个GitHub Actions步骤**时直接结束为 `failure`。Github作业详情返回空步骤，下载日志立即出现 `404 BlobNotFound`。这与`actions/checkout`失败后产生可读日志、Python单测断言失败、编译错误等普通工作流错误不同。
+
+### 实际操作复测（不可把“重试API成功”写成“工作流通过”）
+
+1. 原始书目工作流：[run 40061557438](https://github.com/jackxiang0329-source/math_tran/actions/runs/40061557438)，首次作业 `catalog` ID：`120775973109`，报告 `failure`，缺失正常步骤。
+2. **实际请求了针对该失败作业的单作业重试**；GitHub 返回 `success: true`，这仅表示GitHub接受重试操作，不表示任何脚本已执行成功。
+3. 查询同一工作流，`run_attempt=2`，重试后仍报告 `completed/failure`。
+4. 第二次作业 `catalog` ID：`120776094948`；获取作业步骤返回 `steps: []`。从日志端点下载得到 HTTP 404、Azure Blob 代码 `BlobNotFound`，服务端时间为 `2026-10-24T04:15:19Z`。
+5. 其他 `Build changed math books` 的 `discover` 作业也有同样的`steps: []`现象，`build` 未能进入编译。
+
+**严格结论：** 证据支持“作业在仓库代码检出/单元测试之前就失败”。因此本次不能凭CI红色标记断言`books/catalog.json`错了、数学回归不通过或XeLaTeX代码存在致命错误。**准确的运行器调度、账户配额或平台内部日志故障根因尚未得到GitHub后台证实。**
+
+## 本书侧已经可以真实运行的本地检查
+
+- `qa/verify_124_188_219.py`：先前已做局部数学回归。
+- `qa/verify_221_222.py`：2026-10-24在本地Python标准库环境运行通过，核查梯度下降与一致有界原理的关键数值/有理数恒等式。
+- 本轮临时片段于本地实跑两轮XeLaTeX，Noto Serif CJK SC＋DejaVu Serif，PDF为A4 1页，无Overfull/Underfull/缺字日志。**这不是使用全部66份实际章节文件、官方ElegantBook工程进行的整书复编。**
+- 远端 `main.tex` 中的所有直接章节 `\input` 所指目标经GitHub读取存在；本轮新增221与222两份完整原解答均已由对应题号输入；主要公式编号与TeX环境静态检查正常。
+- `books/catalog.json` 和 `CATALOG.md` 同步修改后需要最终生成器实际校验；CI因前置无步骤失败并未执行这项验证。
+
+## 需要仓库维护者/账户权限的下一步
+
+1. 在 GitHub 仓库 **Actions** 界面打开上面失败的 run，检查页面是否有与runner分配、订阅、使用量、账户验证相关的警告或注释。
+2. 检查仓库 **Settings → Actions → General**，确认 Actions 被允许、GitHub-hosted runners可用；再检查账户/组织 **Billing and licensing / Actions usage and spending**，确认私有仓库可用额度和支出限额并未阻止新runner。上述账户信息不能从目前的仓库内容API确认，不应自行认定已耗尽。
+3. 若条件均正常，向 **GitHub Support** 提供 run ID `40061557438`、重试job ID `120776094948`、`steps: []` 和日志端点 `404 BlobNotFound`，请求查看作业调度/运行器分配阶段后台记录。
+4. 平台侧恢复后，只重跑书目检查及**定向`mathematical-tapas-zh`**构建，执行两个数学回归、三轮XeLaTeX、页面图文视觉检查和独立复编。未有真实产物前，Q5/Q6继续标“阻塞”。
+
+**禁止的权宜手段：**修改CI显示`continue-on-error`、禁用数学测试、捏造成功日志、跳过数据覆盖检查；这些操作并不能修复作业启动前失败。
