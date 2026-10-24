@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563个编号题已纳入中文初译；第一卷168条提示、234条答案评注按题号录入。第二卷230题的六次编号段重点质检已执行，本轮另据原著PDF补译前言（6—8页）、记号（9—10页）、完整分类索引（11—12页）和跋语、期刊与参考书目（266页）。全书逐页终审与成品PDF仍未验收。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—14章奇数题答案/提示443条已单套按章输入主文件；第15—19章答案及书末索引待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—15章奇数题答案/提示473条已单套按章输入主文件；在线第16—19章精选奇数题答案及书末索引待译。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—14章奇数题答案/提示443条已单套按章输入主文件；第15—19章答案及书末索引待译。
+**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—15章奇数题答案/提示473条已单套按章输入主文件；在线第16—19章精选奇数题答案及书末索引待译。
 
-**质检说明：** 第14章新增22条14.1—14.43奇数题答案（PDF物理593—596页），修复原题14.17部分和误写、14.27有界函数应用的定义域问题；累计443条原著答案或提示。题号、花括号、环境配对及指定数列/级数公式的局部数学核验通过；全书数学逐题终审、插图质检、三轮XeLaTeX和完整A4 PDF验收尚未完成。
+**质检说明：** 第15章新增30条15.1—15.59奇数题答案（PDF物理596—600页）；15.9四元群表和15.19六阶置换群复合表已独立验证，15.13原著笔误、15.35逆元分母条件及15.57函数定义域已修正/补严谨论证，累计473条。题号、环境结构及指定群论证明局部检查通过；全书数学终审、插图核验与三轮XeLaTeX/A4 PDF验收未完成。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
