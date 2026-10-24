@@ -37,3 +37,44 @@ p_i     0 17  4 24 14 20 17  4 13  4 12  8  4 18
 \begin{center}
 \texttt{YOUR POSSESSIONS ARE YOUR ENEMIES}.
 \end{center}
+
+\item 把随机密钥保存在名为 \texttt{random} 的列表中，长度为 $20$：
+\begin{verbatim}
+gap> random:=[1..20];;
+gap> for i in [1..20] do
+> random[i]:=Random([0..25]);
+> od;
+gap> random;
+[ 24, 19, 16, 9, 1, 9, 24, 24, 15, 3, 12, 3,
+  10, 11, 21, 23, 19, 6, 19, 24 ]
+\end{verbatim}
+\tnote{这里展示的是原书某次执行的随机输出；重新运行程序并不要求产生相同的序列。}
+
+\item 消息先编码为
+\[
+[8,7,0,21,4,13,14,19,8,12,4,19,14,7,0,19,4].
+\]
+使用前题生成的密钥加密，并再次解密以验证：
+\begin{verbatim}
+gap> # Entering the key:
+gap> k:=random;;
+gap> # Entering the message:
+gap> p:=[8,7,0,21,4,13,14,19,8,12,4,19,14,7,0,19,4];;
+gap> c:=[1..Length(p)];
+[ 1 .. 17 ]
+gap> for i in [1..Length(p)] do
+> c[i]:=(p[i]+k[i]) mod 26;
+> od;
+gap> c;
+[ 6, 0, 16, 4, 5, 22, 12, 17, 23, 15, 16, 22,
+  24, 18, 21, 16, 23 ]
+gap> # Which in letters will be GAQEFWMRXPQWYSVQX
+gap> # Decoding back:
+gap> q:=[1..Length(p)];;
+gap> for i in [1..Length(p)] do
+> q[i]:=(c[i]-k[i]) mod 26;
+> od;
+gap> p=q;
+true
+\end{verbatim}
+\end{enumerate}
