@@ -1,0 +1,195 @@
+% 原著印刷 207—211 页，PDF 218—222。
+\subsection{校验矩阵}
+
+生成矩阵使发送方可以通过一次矩阵乘法完成编码；发送方只须保存生成矩阵，就有了编码函数的全部信息。但在接收端，生成矩阵不太方便；我们需要另一类矩阵——\textbf{校验矩阵}。
+
+\statement{定义 7.1.11} 设 $C$ 为线性 $(m,n)$ 码。如果一个
+$(n-m)\times n$ 矩阵 $H$ 满足：对所有
+$\mathbf x\in\mathbb Z_2^n$，
+\[
+\mathbf x\in C
+\quad\Longleftrightarrow\quad
+H\mathbf x^{\mathsf T}=0,
+\]
+便称 $H$ 为 $C$ 的\textbf{校验矩阵}（parity-check matrix）。
+
+由零空间定义
+\[
+\operatorname{Null}(H)
+=\{\mathbf x:H\mathbf x^{\mathsf T}=0\},
+\]
+也可说校验矩阵满足
+$C=\operatorname{Null}(H)$。
+
+接收方可快速计算收到的向量 $\mathbf y$ 的\textbf{伴随式}（syndrome）
+\[
+S(\mathbf y)=H\mathbf y^{\mathsf T}.
+\]
+那么 $\mathbf y$ 为合法码字当且仅当
+$S(\mathbf y)=0$。伴随式为零时，解码器通常假定没有错误；若不为零，则可确认有错误。稍后会看到，非零伴随式还可用来纠错。
+
+先研究怎样从生成矩阵构造校验矩阵。设码为系统码，生成矩阵有形式
+\[
+G=[\,I_m\mid A\,],
+\]
+其中 $A$ 是 $m\times(n-m)$ 矩阵。
+
+假设存在 $(n-m)\times n$ 校验矩阵 $H$。由于 $G$ 的每一行 $\mathbf g_i$ 都是码字，
+$H\mathbf g_i^{\mathsf T}=0$，因而
+\[
+HG^{\mathsf T}=0,\qquad GH^{\mathsf T}=0.
+\]
+这意味着 $H$ 的各行（转置后）都是方程
+$G\mathbf x^{\mathsf T}=0$ 的解。由于 $G$ 已是简化行阶梯形，可将主变量表示为自由变量：
+\[
+\begin{aligned}
+x_1&=-a_{11}x_{m+1}-\cdots-a_{1,n-m}x_n,\\
+x_2&=-a_{21}x_{m+1}-\cdots-a_{2,n-m}x_n,\\
+&\ \vdots\\
+x_m&=-a_{m1}x_{m+1}-\cdots-a_{m,n-m}x_n.
+\end{aligned}
+\]
+（在 $\mathbb Z_2$ 中，$-a_{ij}=a_{ij}$；这里仍保留负号，以便推广到非二元域。）
+
+依次把自由变量向量取为标准基向量，就得到零空间的一组基。把对应的行向量排成矩阵，
+\[
+H=[\,-A^{\mathsf T}\mid I_{n-m}\,].
+\]
+
+验证其确实是校验矩阵：由上述构造有 $HG^{\mathsf T}=0$，故所有码字都在
+$\operatorname{Null}(H)$ 中。而 $H$ 的秩为 $n-m$，故
+\[
+\dim\operatorname{Null}(H)=n-(n-m)=m=\dim C.
+\]
+两个子空间包含且维数相同，因而相等。
+
+\statement{定理 7.1.8} 若线性 $(m,n)$ 码 $C$ 的生成矩阵为
+$G=[I_m\mid A]$，则
+\[
+H=[-A^{\mathsf T}\mid I_{n-m}]
+\]
+是 $C$ 的校验矩阵。
+
+反过来，给定 $(n-m)\times n$ 矩阵
+$H=[A\mid I_{n-m}]$，其中 $A$ 为 $(n-m)\times m$ 矩阵，可以构造生成矩阵
+$G=[I_m\mid-A^{\mathsf T}]$，此时 $H$ 就是所构造线性码的校验矩阵。
+
+\statement{例 7.1.15} 设二元 $(4,7)$ 码的生成矩阵为
+\[
+G=\begin{pmatrix}
+1&0&0&0&1&0&1\\
+0&1&0&0&0&1&1\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&0
+\end{pmatrix}
+=[I_4\mid A].
+\]
+那么
+\[
+H=\begin{pmatrix}
+1&0&1&0&1&0&0\\
+0&1&1&1&0&1&0\\
+1&1&0&0&0&0&1
+\end{pmatrix}
+=[A^{\mathsf T}\mid I_3].
+\]
+编码消息
+$\mathbf a=(1\,0\,1\,0)$，得到
+\[
+\mathbf b=\mathbf aG=(1\,0\,1\,0\,0\,1\,1),
+\qquad S(\mathbf b)=0.
+\]
+但若第 $2$ 位翻转，收到
+$\mathbf c=\mathbf b+\mathbf e_2=(1\,1\,1\,0\,0\,1\,1)$，则
+\[
+S(\mathbf c)=(0\,1\,1)^{\mathsf T}\ne0,
+\]
+说明出现了至少一个错误。\tnote{原书本例第二次显示 $G$ 时，末行与前述生成矩阵不一致。译稿使用初次定义、并由 $HG^{\mathsf T}=0$ 验证的矩阵；消息只调用第一、第三行，所以示例编码结果不受末行的印刷不一致影响。}
+
+令 $\mathbf h_i$ 为校验矩阵 $H$ 的第 $i$ 列，即
+$H=(\mathbf h_1\ \cdots\ \mathbf h_n)$。
+设发送码字 $\mathbf a$，而接收到
+$\mathbf b=\mathbf a+\mathbf e$。下面将看到，伴随式 $S(\mathbf b)$ 只依赖错误向量 $\mathbf e$，与具体码字 $\mathbf a$ 无关。
+
+\statement{引理 7.1.2} 设 $\mathbf a$ 为码字，
+$\mathbf b=\mathbf a+\mathbf e$，且错误向量 $\mathbf e$ 的重量为 $s$，其值为 $1$ 的位置是
+$i_1,\ldots,i_s$。则
+\begin{equation}
+S(\mathbf b)
+=\mathbf h_{i_1}+\cdots+\mathbf h_{i_s}.
+\tag{7.4}
+\end{equation}
+
+\proofzh 由命题 7.1.1，
+$\mathbf e=\mathbf e_{i_1}+\cdots+\mathbf e_{i_s}$，于是
+\[
+\begin{aligned}
+S(\mathbf b)
+&=H(\mathbf a+\mathbf e)^{\mathsf T}
+=0+H\mathbf e^{\mathsf T}\\
+&=\sum_{j=1}^{s}H\mathbf e_{i_j}^{\mathsf T}
+=\sum_{j=1}^{s}\mathbf h_{i_j}.
+\end{aligned}
+\]
+\qedzh
+
+\statement{定理 7.1.9} 设
+$H=(\mathbf h_1,\ldots,\mathbf h_n)$ 是一个
+$(n-m)\times n$ 二元矩阵，\emph{任何两列都不相同}。如果线性 $(m,n)$ 码 $C$ 的校验矩阵是 $H$，那么 $C$ 能纠正全部单个位置错误。若第 $i$ 位出错，收到向量的伴随式就是 $\mathbf h_i$。
+
+\proofzh 若发出码字 $\mathbf a$，收到
+$\mathbf b=\mathbf a+\mathbf e_i$，由式 (7.4) 得
+$S(\mathbf b)=\mathbf h_i$。如果各非零列互不相同，且没有零列，那么该伴随式便能唯一标识出错位置 $i$；将该位翻转即可纠正错误。\qedzh
+
+\tnote{原书定理缺少“各列均非零”这一\emph{必要}条件。即使两列互不相同，只要某列为零，该位置的一次错误就有伴随式 $0$，与无错不可区分。严格的充分且必要条件是：$H$ 的每一列非零，而且任意两列不同。上述证明已显式标明这一约束。}
+
+\subsubsection*{习题（第 7.1.5 节）}
+\begin{enumerate}
+\item 对 $\mathbb Z_3$ 上的矩阵
+\[
+A=\begin{pmatrix}
+1&2&1&2&1\\
+1&2&1&0&2\\
+2&1&0&1&0
+\end{pmatrix}
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求零空间 $\operatorname{Null}(A)$ 的一组基；
+\item 列出零空间的全部向量；
+\item 在非零向量中找出重量最小者。
+\end{enumerate}
+\item 二元码 $C$ 的校验矩阵为
+\[
+H=\begin{pmatrix}
+0&0&1&1&1&0&1\\
+0&1&0&1&0&1&1\\
+1&0&0&0&1&1&1\\
+1&1&1&1&1&1&0
+\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $C$ 的生成矩阵。该码有多少个信息符号？
+\item 该码能纠正全部单个错误吗？
+\item 能纠正全部两个错误吗？
+\item 能检测全部两个错误吗？
+\item 编码各坐标全为 $1$ 的消息。
+\item 解码
+$\mathbf y_1=(1\,1\,0\,1\,0\,0\,1)$、
+$\mathbf y_2=(1\,1\,0\,1\,1\,0\,0)$。
+\item 说明单次错误不会导致收到
+$\mathbf z=(0\,1\,0\,1\,1\,1\,1)$，但两次错误有可能导致这一结果。
+\end{enumerate}
+\item[$3^\circ$.] 二元线性 $(3,6)$ 码由校验矩阵
+\[
+H=\begin{pmatrix}
+1&0&0&0&1&1\\
+0&1&0&1&0&1\\
+0&0&1&1&1&0
+\end{pmatrix}
+\]
+定义。
+\begin{enumerate}[label=(\alph*)]
+\item 求 $C$ 的生成矩阵。
+\item 解释为什么 $H$ 保证除零码字外，没有重量为 $1$ 或 $2$ 的码字。
+\end{enumerate}
+\end{enumerate}
