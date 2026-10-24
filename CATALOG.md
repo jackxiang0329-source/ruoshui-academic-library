@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道编号题已完成中文初译。第一卷1—333题现已跨章节确认17个题目章节333个连续题号、8个提示章节168条Hint、15个答案评注章节234个不同原书题号（答案163+评注110=273个宏，39题两类并存）。本轮解决第88、152、308题旧质检台账自相矛盾，维护第275、311题已撤销误判。结构编号通过不等于所有数学公式、插图、XeLaTeX及PDF终审通过。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563个编号题已完成中文初译。第一卷17份题目章节333题、8份提示168条、15份答案评注共234个不同题号／273个实际宏，结构已核实。本轮全卷综合质检第二次源图复查新确认第83题Stirling分母原印5140应51840、第95题原印u_n∼3/n²应3/n³，已在作者评注/答案及旧疑点台账纠正。仍未完成全部数学推导、插图和XeLaTeX/PDF出版级终验。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮持续续译：卷首及第1—10章正文已初译，第11章已译11.1和11.2中的2.1.1—2.1.3题解（原印至301页，PDF第310页前半）；其余答案及后置材料待续。 |
@@ -109,13 +109,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 两卷563道编号题已完成中文初译。第一卷1—333题现已跨章节确认17个题目章节333个连续题号、8个提示章节168条Hint、15个答案评注章节234个不同原书题号（答案163+评注110=273个宏，39题两类并存）。本轮解决第88、152、308题旧质检台账自相矛盾，维护第275、311题已撤销误判。结构编号通过不等于所有数学公式、插图、XeLaTeX及PDF终审通过。
+**翻译进度：** 两卷563个编号题已完成中文初译。第一卷17份题目章节333题、8份提示168条、15份答案评注共234个不同题号／273个实际宏，结构已核实。本轮全卷综合质检第二次源图复查新确认第83题Stirling分母原印5140应51840、第95题原印u_n∼3/n²应3/n³，已在作者评注/答案及旧疑点台账纠正。仍未完成全部数学推导、插图和XeLaTeX/PDF出版级终验。
 
-**质检说明：** 2026-10-24第一卷全篇跨章节第一轮：逐份通过GitHub connector访问40个相关TeX章节，独立核查17/333题目、8/168提示及15份原书答案/评注（234个独立题号、273个不同宏；同题Answer+Comment合法39组）。新增qa/verify_volume1_crosschapter.py，校验编号、原书栏目唯一性、作者原印校正及88/152/275/308/311历史错误质检防回退；容器实际运行独立数学分支，对88/152/308/311/326/327部分有限算例PASS。GitHub Actions的最新提交运行成功未能证实，整书XeLaTeX、PDF视觉和333题逐式数学验收仍未完成。
+**质检说明：** 2026-10-24第一卷跨章综合质检第二轮：直接放大检查原著PDF物理第136—137页，确认83原印−139/(5140n³)而正确−139/(51840n³)，95原印u_n∼3/n²而根据u_n=6/[n(n+1)(2n+1)]应为3/n³。用SymPy形式级数、精确Fraction和极限独立复核。已修订chapters/volume1-original-answers-070-098.tex，撤销quality-check.md及source-completeness-progress.md中第83题“可能OCR误读”状态，并扩充qa/verify_volume1_crosschapter.py源印/数学防回退。GitHub源码回读与工作流入口可核查；Actions实际通过、完整XeLaTeX/PDF视觉终验无证据。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 新增qa/verify_volume1_crosschapter.py并在.github/workflows/build-pdf.yml挂接。统一quality-check.md滞后88、152、308三条，source-completeness-progress.md明确234个不同题号与273个实际答案/评注宏的口径；同步progress.md、qa-six-dimensions.md和README.md。下一阶段继续核对跨章公式、范围和勘误事实、处理XeLaTeX构建失败与全卷成品视觉校验，不再将题号完整当作出版级终验收。
+**说明：** 本轮改动第83题Comment、第95题Answer原文校勘、数学勘误errata.md、完整性、quality-check.md、progress.md、qa-six-dimensions.md、README及全卷QA。此前提示168题号与答案234不同题号/273宏的结构统计保持。下一步优先解决余下原印/译稿公式差异和实际GitHub Actions失败原因，再针对整书PDF逐页审校；无须本地交付额外PDF/ZIP。
 
 ### 7. 《数学太空漫游：21世纪的立体几何》
 
