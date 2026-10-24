@@ -150,3 +150,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [原版勘误与译校注](errata.md)区分第245页重复EG（应为FH）和第246页参数化(7)未定义t及系数混乱，完整独立符号验证说明见质检记录。
 - 新增[数学自动回归脚本](qa/verify_124_188_219.py)，运行`python3 books/mathematical-tapas-zh/qa/verify_124_188_219.py`（命令从仓库根目录执行）。本地已经通过；相应Step已接入`.github/workflows/build-pdf.yml`中属于本书的构建矩阵，若CI恢复正常可作为XeLaTeX前置质量门。
 - 继续保留Q5/Q6阻塞：没有成功的最新两卷A4完整PDF及多轮XeLaTeX验证，不能因脚本或局部图形通过就认定正式出版。
+
+## 第二卷第220题原著完整答案（2026-10-24）
+
+- 第220题原书物理第248—250页的完整解答及评论见[独立LaTeX源码](chapters/volume2-original-answer-220.tex)，从原题`\\tapasanswer`接入唯一主稿。
+- 按作者原编号恢复Glaeser不等式（1）（1′）、Taylor差商（2）、局部二阶展开（3）（4）。补齐三个多项式例子、函数幂可微性、Boman和Joris来源及低指数限制。
+- 对原书使用局部Taylor上界后直接宣称辅助二次多项式`P(h)`全实轴非负的附带捷径，保留正确的顶点区间证明并作译校注；详见[勘误台账](errata.md)。
+- 新文数学与A4公式标签已分别做局部审核，但整书XeLaTeX编译与PDF最终视觉验收仍未通过。
