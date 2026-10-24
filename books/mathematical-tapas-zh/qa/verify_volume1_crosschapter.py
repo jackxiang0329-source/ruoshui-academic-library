@@ -103,6 +103,7 @@ def check_sources(root):
     assert all_ids["problems"]==list(range(1,334))
     assert len(all_ids["hints"])==168
     assert len(all_ids["answers"])==273
+    assert len(set(all_ids["answers"]))==234  # 39 numbered problems carry both an answer and a comment
     assert all(1<=n<=333 for n in all_ids["hints"]+all_ids["answers"])
 
     qa=(root/"quality-check.md").read_text(encoding="utf8")
@@ -119,7 +120,7 @@ def check_sources(root):
     assert r"f(x)=\frac x2" in q275
     assert "本轮新确认的原印整数边界错误" in a326
     assert "原版物理第165页式(1)的确定数学错误" in a326
-    print("PASS: 333 numbered problems, 168 source hints, 273 answer/comment entries")
+    print("PASS: 333 problems, 168 hints, 234 authored question IDs / 273 answer-comment blocks")
     print("PASS: source-original corrections and three stale-errata regressions")
 
 if __name__=="__main__":
