@@ -130,3 +130,15 @@ Q1：据原PDF物理205—206页恢复199原式(1)(2)、200原式(1)(2)、两条
 **Q5真实局部测试**：qa/smoke_205.tex从书工程根目录直接input chapters/volume2-supplement-205-part5.tex，在本地xelatex连续2遍成功，得A4单页PDF 595.28×841.89pt，无Overfull/Underfull/Missing character；PNG人工目视审查，通过。实际同字节输入的远端Git blob为62d3ec74750d290c32646fa58158ea01477ba05a，补证blob为210db6f303a4d5cc198c6d71c3f84b13a385d7c5。**未对205—208四题原章节及完整两卷工程完成整体XeLaTeX、目录、索引和插图最终视觉验收；Q5/Q6继续阻塞。**
 
 **Q6 CI**：新增205、208数学回归已接入该书GitHub Actions前置运行脚本，但之前所有运行持续在无实际作业步骤时失败。不能以workflow里的新代码存在宣称Actions成功，也不得跳过其他内容检查。
+
+## 2026-10-24专项 Q1/Q2/Q4 与局部 Q5：201—204、207题
+
+Q1：上述原书物理206—210、214—215页已对照，恢复各原公式号；203题 alpha/L 笔误如实注明；202严格命题原书有题设但无此前译者证明；207原作者四条部分答案与新独立证明区分。
+
+Q2：202严格版本由球面紧性取得 δ>0，对 A−δI/2、B−δI/2 用半正定Yuan结论推出正定凸组合；207令 T=P2P1P2 在 V2 上，证明对整数 r≥1 有 <v,T^r v>≥||T^r v||²，进而偶数子列满足 ||x2n−x2m||²≤||x2n||²−||x2m||²，依完备性及奇偶差趋零证明强收敛到交集正交投影。
+
+数学测试：本地运行 qa/verify_202_207.py 通过，125组有理数初值、每组120对 Cauchy 比较共15000个精确Fraction校验，以及Yuan严格裕量示例。已接CI数学检查。脚本Git blob 4067adca970582cf55adeeed5646280b693ac322，与本地实跑源码一致；有限算例不替代全称数学证明。
+
+局部Q5：直接以同Git blob的 volume2-supplement-202-strict.tex 和 volume2-supplement-207-cauchy.tex 从本书工程根目录双遍XeLaTeX编译 qa/smoke_202_207.tex，成功生成2页A4 PDF（595.28×841.89pt），两页PNG目视检查，日志无overfull/underfull/缺字，但有CJK italic字形替代警告。补证远端Git blob分别为 a21125eaa0993ca9dedf704d9aae47d7ffb36ac2、f0be277eef313a64c5ec0eb2804bebbeba453cd7，smoke源码为 2fd98865e61d347e20efbee3357518b99b588c01，均与编译源匹配。完整两卷ElegantBook PDF和独立全书复编Q5/Q6依旧未通过。
+
+构建条件：container尝试直接git读取仓库时无法解析github.com域名，无法形成完整仓库本地镜像；GitHub Actions此前亦在作业正式步骤开始前失败，不能宣称远端成功构建。
