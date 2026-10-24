@@ -8,6 +8,7 @@ It is not a substitute for full mathematical review or XeLaTeX.
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 from pathlib import Path
 import re
 import unittest
@@ -166,12 +167,13 @@ class MathematicalProofsSourceQA(unittest.TestCase):
     def test_18_10_density_bound_allows_exact_integer_endpoint(self):
         # If nb is an integer, the intermediate lower bound is an equality:
         # a < b - 1/n <= (ceil(nb)-1)/n < b.
-        a, b, n = 0.5, 1.0, 3
-        self.assertLess(1 / n, b - a)
+        a, b, n = Fraction(1, 2), Fraction(1, 1), 3
+        self.assertLess(Fraction(1, n), b - a)
         m0 = math.ceil(n * b)
-        self.assertEqual(b - 1 / n, (m0 - 1) / n)
-        self.assertLess(a, (m0 - 1) / n)
-        self.assertLess((m0 - 1) / n, b)
+        r = Fraction(m0 - 1, n)
+        self.assertEqual(b - Fraction(1, n), r)
+        self.assertLess(a, r)
+        self.assertLess(r, b)
         content = (
             BOOK / "chapters/ch18-ordered-completeness.tex"
         ).read_text(encoding="utf-8")
