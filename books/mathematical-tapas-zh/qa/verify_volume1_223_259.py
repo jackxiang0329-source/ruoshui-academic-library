@@ -21,6 +21,8 @@ assert "Check the symmetries" in P2
 assert "不把该提问直接列为已证实的原书定理错误" in P2
 assert r"\left(x-\frac{r^2}{2z}\right)^2+y^2" in P2
 assert "1.623225" in A2
+assert "两端都印负号" in A2
+assert r"-\frac{\sqrt2}{2}\le X\le\frac{\sqrt2}{2}" in A2
 assert r"g\in C^2((0,\infty),\mathbb R)" in A3
 assert r"g(t)=|t-1|^{3/2}" in A3
 
