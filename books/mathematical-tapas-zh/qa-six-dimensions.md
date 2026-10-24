@@ -66,3 +66,10 @@ Q4：补齐第220题所有原著说明和评论，删除旧稿把数学审校证
 - **Q4（中文与术语）**：原文“uniform boundedness principle”“operator norm”“pointwise bounded”“Banach”“Cauchy sequence”“critical point”“strong convexity”等统一采用术语表译法；所有与原书差异的校勘均用有出处的译校注，不把过程性TODO写入读者正文。
 - **数学回归**：`qa/verify_221_222.py`在本地运行通过，使用标准库`fractions.Fraction`检验221精确二次例子（3-1）—（9）和222的指数、几何级数尾界及两种算子闭球估计；脚本已接入本书构建前的CI数学关卡。数值算例只是补充验证，不替代一般定理证明。
 - **XeLaTeX（真实局部）**：在本地以Noto Serif CJK SC/DejaVu Serif及amsmath对本轮主要公式编号和中文做了两遍A4 XeLaTeX编译，得到1页PDF、尺寸595.28×841.89pt，未见Overfull/Underfull/缺字警告；首次默认英文字体未安装，换成系统实际存在的DejaVu Serif后编译通过。仅是**A4公式与中文片段烟雾测试**，不是完整合订本ElegantBook 4.7的源码复编或整书视觉验收，Q5/Q6继续阻塞。
+
+
+## Q6构建阻塞重试的可检索证明（2026-10-24）
+
+本轮已把仓库CI`Check book catalog`失败job `120775973109` 通过GitHub重新运行API**实际重试一次**（对应run ID `40061557438`）。API的`success:true`仅说明接受了重试，远端第二次尝试（`run_attempt:2`）结束仍为`failure`。重试job ID `120776094948` 实际`steps:[]`，新生成的日志下载仍报`404 BlobNotFound`（2026-10-24T04:15:19Z）。两条CI工作流在检出步骤前失败的事实得到进一步复现，无法据此指责目录脚本、回归程序或LaTeX源文件本身。
+
+诊断与账号/Actions设置检查步骤见[ci-diagnostics.md](ci-diagnostics.md)。目前无法读取GitHub计费、配额、运行器派发的内部日志，所以根因仍为“作业执行前故障，具体待GitHub后台确认”。本轮本地已成功的标准库数学回归和双遍A4公式XeLaTeX**不是**整书Q5/Q6通过；保持阻塞，严禁通过改为`continue-on-error`伪装解决。
