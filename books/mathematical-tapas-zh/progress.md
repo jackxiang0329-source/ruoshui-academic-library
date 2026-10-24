@@ -404,3 +404,11 @@ qa/verify_199_200.py已在本地用标准库实跑成功，并接入build-pdf.ym
 本地qa/verify_202_207.py标准库Fraction已运行成功，验证15000组Cauchy差估计；新增qa/smoke_202_207.tex以正式两份supplement直接input并真实编译2轮，2页A4已PNG目视，除一条CJK斜体字形回退外无溢出/缺字。两份证明、脚本及smoke源码与远端blob哈希一致；数学脚本已加入构建workflow前置步骤。
 
 无法取得最新双卷主书PDF：本地克隆时github.com DNS无法解析、远端Actions未执行正式步骤，故全书Q5/Q6仍阻塞。下一断点为201—218未完的作者非编号附注/图形及第一卷逐页审核，并继续排查CI问题。
+
+## 2026-10-24本轮续校：第二卷210—212题原著完整性
+
+从用户原版第二卷PDF物理220—225页恢复210全部作者Answers 4(a)(b)、5，新增独立源 chapters/volume2-original-answer-210.tex 并接入章节；逐条公开修订作者原印三处数学不一致：Gaussian换元上限、高阶导数漏Gaussian因子、一阶热核时间导数少√2。第211题恢复原版(1)及Banach完备性级数提示、原作者跨第一卷29/30题引用，补严r超出[min,max]的双截断论证；第212题补回原式(S)(P)(1)(P')、两种原作者存在性路径、2016年论文评论并校正原作者把A的行误作列。
+
+新数学脚本 qa/verify_210_212.py 本地实际执行通过，源码blob与GitHub一致；此外独立运行SymPy符号求导确认热核正确常数。新增qa/smoke_210_212.tex局部A4中文公式测试连续2遍XeLaTeX成功、PDF1页，无溢出与缺字。工作流加入210—212测试、删除重复205测试并为本书安装Noto CJK字体。
+
+全书ElegantBook主稿仍未获得三轮XeLaTeX、原图全页复核与独立从仓库复编。下一断点：213—218作者尚未逐页复核的Hints/Answers/Comments，及GitHub Actions运行器初始化故障；不得虚报Q5/Q6通过。
