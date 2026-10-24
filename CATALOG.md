@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷共563个编号题已有中文初译；第一卷最新推进至第223—259题专项审校。本轮新确认第242题原版抛物线旋转坐标区间两端都印负号；修复第234题中文将单个上锥面误写成双锥面的转录错误；第243题证明轴不对称但英文提问不必然算作者书错；第258题把原作者C¹解族修正为符合题设的C²解集。全部出版级数学、插图与PDF终验仍未完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道编号题已完成中文初译，第一卷本轮专项推进到260—296题。新增确认第262题原印椭圆周长偏心率积分漏因子a；第275题旧中文将原版Fejér例x/2误录为x²而错误批评作者，已正式撤销；第277题原版f(1)=1旧笔误补确切反例；第285题kπ谐波旧疑虑经严格延拓证明排除。全书出版级数学及PDF终验尚未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 六轮续译完成第5/6轮：卷首及第1—8章已初译入main（正文至255页）；本轮新增21份章节源码，下轮从第9章《附录A：GAP》开始。 |
@@ -109,13 +109,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 两卷共563个编号题已有中文初译；第一卷最新推进至第223—259题专项审校。本轮新确认第242题原版抛物线旋转坐标区间两端都印负号；修复第234题中文将单个上锥面误写成双锥面的转录错误；第243题证明轴不对称但英文提问不必然算作者书错；第258题把原作者C¹解族修正为符合题设的C²解集。全部出版级数学、插图与PDF终验仍未完成。
+**翻译进度：** 两卷563道编号题已完成中文初译，第一卷本轮专项推进到260—296题。新增确认第262题原印椭圆周长偏心率积分漏因子a；第275题旧中文将原版Fejér例x/2误录为x²而错误批评作者，已正式撤销；第277题原版f(1)=1旧笔误补确切反例；第285题kπ谐波旧疑虑经严格延拓证明排除。全书出版级数学及PDF终验尚未完成。
 
-**质检说明：** 第一卷223—259的Q1/Q2：英文原版PDF第73、78、153、156页图像对照；新原印错误第242题X∈[−√2/2,−√2/2]应为[−√2/2,+√2/2]；第234题旧中文z²=x²+y²应恢复原书z=√(x²+y²)并完整复算体积9π(2−√2)；第243题正确的平面对称性与质心验证不冒充原作者断言错误；第258题原印C¹解参数应收紧到C²。容器独立SymPy/SciPy计算7个相关题号PASS，qa/verify_volume1_223_259.py已纳入Actions配置。尚未确认新QA脚本在Actions实际成功、整书XeLaTeX及PDF视觉审定。
+**质检说明：** 2026-10-24第一卷260—296：源PDF90、91、157、125页对照，证实原版262式(4)漏a（a=b=2得2π而正确4π），275正确例f=x/2遭旧译OCR误判，277旧作者f(1)=1错误已有高斯函数严格反例，285 kπ频率无需替换且用零均值2周期延拓证明[0,1]一致逼近可行。独立SymPy/SciPy/Fraction计算三组椭圆、Fejér迭代、函数方程、Bell数及积分通过。新增qa/verify_volume1_260_296.py并加入Actions配置，远端脚本成功及整册XeLaTeX/PDF视觉终审尚未确认。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 已更新题章chapters/volume1-problems-223-241.tex、volume1-problems-242-259.tex及原书答案volume1-original-answers-240-257.tex、volume1-original-answers-258-276.tex。新增qa/verify_volume1_223_259.py，相关源图/勘误/证明见errata.md、quality-check.md、progress.md、qa-six-dimensions.md。第242题旧数值近似勘误未重复计数，第234题属于译者转录错误。下一断点第一卷260—296题。
+**说明：** 本轮直接更改chapters/volume1-problems-260-278.tex、chapters/volume1-original-hints-261-306.tex、chapters/volume1-original-answers-258-276.tex、chapters/volume1-original-answers-277-294.tex、质量/勘误/进度/六维台账，新增qa/verify_volume1_260_296.py。第262题Ramanujan近似式旧负号错误不重复计数，第275题作为译者误判撤销。下一断点第一卷297—333题。
 
 ### 7. 《数学太空漫游：21世纪的立体几何》
 
