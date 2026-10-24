@@ -67,16 +67,52 @@ pattern_item=re.compile(
     re.DOTALL
 )
 groups=pattern_item.findall(classification)
-expected_counts=[20,4,4,22,33,5,17,6,9,26,10,17,5,4,
-                 13,9,16,7,48,19,15,14,11,6,24,8,8]
-actual=[]
+# Original Volume I PDF physical pp. 9-10, independently extracted
+# item-by-item after Unicode ligature normalization; not copied from the
+# translated index. Counts alone could miss substitutions with equal length.
+source_index = """
+208,209,210,211,212,233,234,235,236,238,239,240,241,243,244,249,250,257,266,327
+72,178,304,305
+65,66,99,103
+57,128,133,134,135,136,137,196,207,208,223,226,265,288,298,313,320,321,322,325,330,333
+43,44,45,46,47,50,51,53,54,55,56,59,60,119,121,123,124,125,126,127,130,131,132,140,141,142,165,214,215,245,287,293,294
+237,241,242,262,263
+61,62,63,110,149,258,259,260,261,273,278,279,280,284,317,318,319
+14,22,52,67,84,85
+30,106,107,108,138,139,276,277,289
+6,23,25,26,28,29,33,34,35,39,40,41,42,43,81,89,102,104,105,111,112,119,225,282,283,290
+74,147,206,213,216,225,227,232,245,324
+75,152,153,154,155,231,237,246,247,248,249,250,262,263,315,328,329
+64,150,151,157,295
+77,78,79,80
+1,2,3,4,5,7,16,36,76,83,84,86,209
+8,9,10,11,15,17,19,268,269
+31,34,49,113,114,116,117,122,128,144,146,245,285,291,292,326
+68,143,158,159,161,224,302
+69,70,71,73,148,157,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,189,190,191,192,199,200,201,202,203,204,205,206,207,222,295,296,297,298,299,300,301,302,307,309,310,313,323
+48,58,74,145,153,197,198,217,218,219,220,228,229,230,247,248,312,332,333
+33,52,67,115,118,129,156,163,213,214,215,281,286,314,316
+73,173,179,180,181,182,184,185,186,187,188,303,308,311
+175,176,177,182,183,197,198,199,200,306,320
+12,13,14,27,267,270
+18,20,21,24,32,87,88,90,91,92,93,94,95,96,97,98,100,101,202,271,272,273,274,275
+251,252,253,254,255,256,264,331
+37,38,41,109,120,121,124,221
+""".strip().splitlines()
+expected_numbers=[[int(v) for v in line.split(",")] for line in source_index]
+assert len(expected_numbers)==27
+actual_numbers=[]
 for group in groups:
     numbers=[int(x) for x in re.findall(r"\b\d+\b",group)]
     assert len(numbers)==len(set(numbers)), numbers
     assert all(1<=n<=333 for n in numbers)
-    actual.append(len(numbers))
-assert actual==expected_counts,(actual,expected_counts)
-assert sum(actual)==380
+    actual_numbers.append(numbers)
+assert actual_numbers == expected_numbers, [
+    (i+1,actual,expected)
+    for i,(actual,expected) in enumerate(zip(actual_numbers,expected_numbers))
+    if actual!=expected
+]
+assert sum(len(x) for x in actual_numbers)==380
 print("PASS: Vol I original pages 1-10, imprint, foreword, notation and 27 topics")
 print("PASS: 380 in-range original topic references and three difficulty bands")
 print("Source content and full PDF mathematical review remain separate.")
