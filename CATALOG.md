@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-24。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：8 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：9 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -16,6 +16,7 @@
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道题目已有中文初译，第一卷168条提示及234条答案评注按号收录。2026-10-24继续原PDF物理220—225页：第210题恢复全部作者热核换元、受控收敛与热方程长答案并发现三处原印公式错误；第211题补完备性级数提示及p/q顺序条件；第212题恢复完整最小二乘提示、答案、文献并校正矩阵行列误植。两卷逐页终审及正式PDF仍未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
+| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 已译卷首及第1.1.1—1.1.3节（原书正文第1—14页），第1.2节起未译；仍为阶段性译本。 |
 
 ## 二、逐书介绍与资源
 
@@ -147,6 +148,22 @@
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 基于用户上传的622页第四版PDF；原著译稿仅存放私有仓库，不上传原书PDF；第16—19章为本PDF所附在线章节。
+
+### 9. 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》
+
+**英文原名：** *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression*（2020）  
+**原著作者：** Arkadii Slinko  
+**学科方向：** 应用代数、数论与信息安全
+
+**内容简介：** 以整数与素数、密码学、群、有限域和多项式为数学基础，介绍秘密共享、纠错码、数字指纹与信息压缩；第二版含 GAP 计算实例、附录和习题解答。
+
+**翻译进度：** 已译卷首及第1.1.1—1.1.3节（原书正文第1—14页），第1.2节起未译；仍为阶段性译本。
+
+**质检说明：** 局部数学审校和三遍XeLaTeX编译已完成；贝特朗公设条件与GAP计数程序等原书问题有可追溯译校注。六类全书终审均未完成。
+
+**源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 原著Springer 2020年第二版、376页PDF；源文件位于私有仓库，未提交受版权保护的原版PDF。PDF以远端Actions实际结果为准。
 
 ## 三、后续新增图书的维护方法
 
