@@ -171,3 +171,12 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## CI启动阶段异常诊断及真实复测（2026-10-24）
 
 2026-10-24 已通过GitHub接口**实际重试一次**失败的`Check book catalog`作业：run `40061557438` 第二次仍失败，新job `120776094948`没有可执行步骤，日志显示`404 BlobNotFound`。详见[独立CI故障台账](ci-diagnostics.md)。必须检查GitHub-hosted runner分配及仓库Actions/账户用量状态；目前未取得平台内部确诊信息，禁止把重试API接受误报成书目或完整PDF编译通过。
+
+## 第二卷223—230题：完整历史译文与2026研究状态分册审校
+
+- [原书八道开放问题完整译文](chapters/volume2-original-open-problems-223-230.tex)：根据原PDF第259—265物理页，保留Atiyah题辞、全部原作者文字、公式、历史成果和参考文献。
+- [2026年后续研究译校附记](chapters/volume2-modern-status-223-230.tex)：放在第二卷原书跋语和参考来源之后。尤其第229题 Crouzeix 猜想已有2026年证明预印本与大学公告，第225题Hadamard个别旧未知阶数有经过新预印本验证的构造；不能把原书2017年状态当成今天的事实。
+- [原书数学符号勘误](errata.md)：第229题原印复矩阵谱范数误写实向量域；第230题Dirichlet ζ级数的初始收敛域应为Re(s)>1；第223题原版≤1与现今常见严格<1版本明确区分。
+- [原著逐页、2026研究文献与证据清单](open-problems-2026-review.md)：明确每题原版物理页、历史原文/当前状态与文献出处。
+- [有限算术回归脚本](qa/verify_open_problems_223_230.py)：本地运行通过，已接入GitHub构建前数学检查；**有限测试不构成开放猜想证明**。
+- 局部A4中文及公式XeLaTeX双遍编译成功；**完整两卷ElegantBook合订本仍未成功复编、未做全部PDF页面视觉验收**，Q5/Q6继续阻塞。
