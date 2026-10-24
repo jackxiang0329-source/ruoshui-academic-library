@@ -134,3 +134,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 **严格验收界限**：第一卷《提示》《答案与评注》的源书\emph{题号覆盖与主要数学内容}已完成，不等于整卷每句每式的出版级独立终审，更不等于第二卷长解答、原书全部示意/TikZ、历史文献核验、三轮XeLaTeX成功编译及成品PDF逐页视觉验收已经完成。
 
 本项目持续只向GitHub推送源码与勘误记录，本轮没有生成本地文件。
+
+## 第188题数学判据及第124、219题原图补审（2026-10-24）
+
+- **第188题：**源PDF第193页确有`A_1≠0`条件；根据2016年正式发表的等式型S-引理完成全局极小判据双向证明，并用`h(x)=x_1, f(x)=x_1x_2`证实该条件不能“无损省略”。参见[`errata.md`](errata.md)和[`chapters/volume2-problems-183-195.tex`](chapters/volume2-problems-183-195.tex)。
+- **第124题：**从PDF物理第130—131页恢复原始极坐标面积式及一幅原版图的两张子图；新建并接入[`chapters/volume2-figure-124-1.tex`](chapters/volume2-figure-124-1.tex)。局部XeLaTeX编译通过，OP/OQ垂直性和边界点数值验算通过。
+- **第219题：**补回此前漏记的原书物理第244页 Figure 3（一般凸多边形、边段Gamma和正向取向），新建并接入[`chapters/volume2-figure-219-3.tex`](chapters/volume2-figure-219-3.tex)；本题现有3幅原版图对应TikZ源码，图3局部XeLaTeX编译成功。详见[`figure-audit.md`](figure-audit.md)。
+- **第二卷扉页：**依据原版PDF物理第1—5页完整补译丛书委员会、作者资料、ISBN/ISSN、DOI及出版版权声明，见[`chapters/volume2-original-imprint.tex`](chapters/volume2-original-imprint.tex)。
+- **验收边界：**仅局部图形XeLaTeX和相关源码、数学检查成功；GitHub Actions仍失败，**最新整书PDF未成功编译，Q5/Q6不可标为通过**。
