@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural regression for Volume I source pages 6--10; not full PDF QA."""
+"""Structural regression for Volume I source pages 1--10; not full PDF QA."""
 from pathlib import Path
 import re
 
@@ -46,7 +46,7 @@ assert all(s in imprint for s in [
     "15-XX", "52Axx", "90Cxx",
     "Springer International Publishing", "2016",
 ])
-assert imprint.count(r"\\item ") == 7
+assert imprint.count(r"\item ") == 7
 foreword=sources["volume1-original-foreword.tex"]
 assert "2014—2015" in foreword and "333" in foreword
 assert "The American Mathematical Monthly" in foreword
