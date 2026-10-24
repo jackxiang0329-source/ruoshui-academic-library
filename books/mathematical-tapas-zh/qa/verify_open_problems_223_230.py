@@ -30,6 +30,23 @@ def hadamard4():
     )
 
 
+def hadamard12_nonsylvester():
+    """Paley's q=11 construction: a non-power-of-two Hadamard order."""
+    q=11
+    residues={i*i%q for i in range(1,q)}
+    def chi(x):
+        x%=q
+        return 0 if x==0 else (1 if x in residues else -1)
+    H=[[1]*(q+1)]
+    H.extend([[1]+[chi(j-i)-(i==j) for j in range(q)]
+              for i in range(q)])
+    assert len(H)==12 and all(len(row)==12 for row in H)
+    assert all(abs(x)==1 for row in H for x in row)
+    assert all(sum(H[i][k]*H[j][k] for k in range(12))
+               ==(12 if i==j else 0) for i in range(12) for j in range(12))
+    assert 12&(12-1)!=0  # Not an iterated Sylvester 2^m order.
+
+
 def omc_commuting_case():
     a=[F(4),F(-2),F(3)]
     b=[F(1),F(5),F(-1)]
@@ -65,10 +82,11 @@ def lagarias_finite():
 if __name__=="__main__":
     checked=andrica_finite()
     hadamard4()
+    hadamard12_nonsylvester()
     omc_commuting_case()
     crouzeix_factor_is_sharp()
     lagarias_finite()
     print("PASS: finite prime-gap tests:",checked,"pairs")
-    print("PASS: order-4 Hadamard, commuting OMC, sharp factor 2 example")
+    print("PASS: Hadamard order 4 and nonsylvester order 12, commuting OMC, sharp factor 2")
     print("PASS: Lagarias finite n=2..1000")
     print("No general mathematical conjecture is proved by finite testing.")
