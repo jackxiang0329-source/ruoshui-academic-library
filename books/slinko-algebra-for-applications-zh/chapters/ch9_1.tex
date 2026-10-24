@@ -1,0 +1,112 @@
+% 原书印刷 257—259 页，PDF 第 267—269 页。附录 A 的 GAP 操作。
+\chapter{附录 A：GAP}
+\section{使用 GAP 进行计算}
+\subsection{开始使用 GAP}
+GAP 是计算代数系统。其开发与维护依靠许多人的国际合作，也接受用户贡献。该软件免费，可以按照 \url{https://www.gap-system.org} 所给说明安装到计算机上。网站同时提供参考手册、教程；互联网上还有大量 GAP 资料。
+
+\subsection{GAP 交互界面}
+启动 GAP 后即可直接输入命令。简单命令（如 \texttt{quit}）后输入分号，GAP 就立即执行。如果按回车时没有输入分号，GAP 会给出下一行让你继续输入。写入较复杂的命令或简单程序时，这一点很有用。若本意是执行刚才的简单命令，只需在新的一行键入分号并再按回车。
+
+连续两个分号会执行命令但不显示输出。GAP 忽略多余空白，因此在下一行输入分号与在前一行末尾输入分号的效果相同。不过分号并非在所有情况下都会触发立即执行：GAP 能判断一个完整指令集是否输入完毕，还是仍处于程序输入过程中。
+
+另一种交互方式尤其适合反复使用的命令：先在文本文件中准备命令与程序，再输入
+\texttt{Read("MyGAPprog.txt");}。GAP 将执行这个文件中的全部指令。如果文件不在启动 GAP 时的当前目录，必须提供相对路径，例如 \texttt{Read("../../GAPprogs/Example1.txt");}。
+
+\subsection{GAP 编程：变量、列表、集合与循环}
+在 GAP 中使用运算符 \texttt{:=} 为变量赋值。例如令变量 $n$ 等于 $2000$，可输入 \texttt{n:=2000;}；若令 $n=pq$，可输入 \texttt{n:=p*q;}。同一运算符还用于创建列表，如
+\texttt{zeros:=[0,0,0];}。
+
+\texttt{list:=[m..n];} 定义整数
+$m,m+1,\ldots,n$ 所成的列表。列表可以包含重复元素。\texttt{Length(listName);} 返回列表长度，\texttt{listName[index];} 访问指定元素。特别注意，GAP 的索引从 $1$ 开始。
+
+GAP 内置了小于 $1000$ 的素数列表 \texttt{Primes}。原书打印了完整的 $168$ 个素数，这里仍完整列出：
+\begin{verbatim}
+gap> Primes;
+[ 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67,
+73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149,
+151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227,
+229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307,
+311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389,
+397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467,
+479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571,
+577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653,
+659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751,
+757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853,
+857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947,
+953, 967, 971, 977, 983, 991, 997 ]
+gap> Length(Primes);
+168
+gap> Primes[100];
+541
+gap> Position(Primes,953);
+162
+\end{verbatim}
+
+\textbf{集合}不允许重复元素，也不在乎顺序。GAP 基本上用排序、去重后的列表表示集合。命令 \texttt{Set(list);} 将列表转化为集合：
+\begin{verbatim}
+gap> list:=[2,5,8,3,5];
+[ 2, 5, 8, 3, 5 ]
+gap> Add(list,2);
+gap> list;
+[ 2, 5, 8, 3, 5, 2 ]
+gap> set:=Set(list);
+[ 2, 3, 5, 8 ]
+gap> RemoveSet(set,2);
+gap> set;
+[ 3, 5, 8 ]
+\end{verbatim}
+
+GAP 支持 \texttt{for} 循环和 \texttt{while} 循环，它们分别具有如下格式：
+\begin{verbatim}
+for [condition] do [statements] od;
+while [condition] do [statements] od;
+\end{verbatim}
+例如，用 \texttt{for} 循环计算 \texttt{boringList} 中各项的平方，并置于
+\texttt{squaredList} 的对应位置：
+\begin{verbatim}
+gap> boringList:=[2..13];
+[ 2 .. 13 ]
+gap> squaredList:=[1..Length(boringList)];
+[ 1 .. 12 ]
+gap> for i in [1..Length(boringList)] do
+> squaredList[i]:=boringList[i]^2;
+> od;
+gap> squaredList;
+[ 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169 ]
+\end{verbatim}
+若只把前五项平方，可使用 \texttt{while}：
+\begin{verbatim}
+gap> boringList:=[2..13];;
+gap> i:=1;;
+gap> while i<6 do
+> boringList[i]:=boringList[i]^2;
+> i:=i+1;
+> od;
+gap> boringList;
+[ 4, 9, 16, 25, 36, 7, 8, 9, 10, 11, 12, 13 ]
+\end{verbatim}
+
+列表还可包含列表。请分析下面列出不超过 $1000$ 的全部\textbf{孪生素数对}的程序。它也说明 \texttt{if} 条件语句的使用，基本格式为：
+\begin{verbatim}
+if [condition] then [statements] fi;
+\end{verbatim}
+程序及原书输出如下：
+\begin{verbatim}
+gap> twinpairs:=[];
+[ ]
+gap> numbers:=[1..Length(Primes)-1];
+[ 1 .. 167 ]
+gap> for i in numbers do
+> if Primes[i]=Primes[i+1]-2 then
+> Add(twinpairs,[Primes[i],Primes[i+1]]);
+> fi;
+> od;
+gap> twinpairs;
+[ [ 3, 5 ], [ 5, 7 ], [ 11, 13 ], [ 17, 19 ], [ 29, 31 ], [ 41, 43 ],
+  [ 59, 61 ], [ 71, 73 ], [ 101, 103 ], [ 107, 109 ], [ 137, 139 ],
+  [ 149, 151 ], [ 179, 181 ], [ 191, 193 ], [ 197, 199 ], [ 227, 229 ],
+  [ 239, 241 ], [ 269, 271 ], [ 281, 283 ], [ 311, 313 ], [ 347, 349 ],
+  [ 419, 421 ], [ 431, 433 ], [ 461, 463 ], [ 521, 523 ], [ 569, 571 ],
+  [ 599, 601 ], [ 617, 619 ], [ 641, 643 ], [ 659, 661 ], [ 809, 811 ],
+  [ 821, 823 ], [ 827, 829 ], [ 857, 859 ], [ 881, 883 ] ]
+\end{verbatim}
