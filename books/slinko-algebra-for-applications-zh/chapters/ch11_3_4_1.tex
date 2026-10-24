@@ -1,0 +1,118 @@
+% 原著印刷第 322—324 页，PDF 物理第 331—333 页。
+\subsubsection*{第 3.4.1 节习题解答}
+\begin{enumerate}
+\item 对大素数
+\[
+p=359334085968622831041960188598043661065388726959079837,
+\]
+原著使用欧拉判别法随机找出二次非剩余 $n$ 和二次剩余 $r$：
+\begin{verbatim}
+gap> a:=Random([1..2^28]);
+153521494
+gap> PowerMod(a,(p-1)/2,p);
+359334085968622831041960188598043661065388726959079836
+# This is p-1, so 153521494 is a non-residue.
+gap> a:=Random([1..2^28]);
+199280309
+gap> PowerMod(a,(p-1)/2,p);
+1
+# Thus 199280309 is a quadratic residue.
+gap> b:=RootMod(a,p);
+286534778672701806664621728123564904392266164296221884
+gap> a=b^2 mod p;
+true
+\end{verbatim}
+因此可以取
+\[
+\begin{aligned}
+n&=153521494,\\
+r&=199280309,\\
+s&=286534778672701806664621728123564904392266164296221884,
+\end{aligned}
+\]
+并有 $s^2\equiv r\pmod p$。
+\tnote{原书本题再次使用了第 3.3.2 节解答中的两次随机试验结果。这是原著运行记录，不是每次运行 GAP 都固定产生的数。已独立用精确整数模幂核验 $n^{(p-1)/2}\equiv-1$、$r^{(p-1)/2}\equiv1$；平方根数值另在专项回归中核验。}
+
+\item 先把消息 \texttt{CHRISTMAS} 分为三个三字母分组，
+再按照 $A=11,B=12,\ldots,Z=36$ 编码：
+\[
+\texttt{CHRISTMAS}
+\longmapsto
+[\texttt{CHR},\texttt{IST},\texttt{MAS}]
+\longmapsto
+[131828,192930,231129].
+\]
+对于
+\[
+E:\quad Y^2=X^3+123X+456\pmod{17487707},
+\]
+把每个编码数后添上数字 $0,1,\ldots$，逐个寻找可产生曲线上点的横坐标。得到
+\[
+\boxed{
+\begin{aligned}
+131828&\longmapsto(1318281,15879309),\\
+192930&\longmapsto(1929301,3765260),\\
+231129&\longmapsto(2311294,6775980).
+\end{aligned}}
+\]
+原书完整 GAP 过程如下：
+\begin{verbatim}
+gap> p:=17487707;;
+gap> m:=[ 131828, 192930, 231129 ];;
+gap> x1:=m[1]*10;
+1318280
+gap> f1:=(x1^3+123*x1+456) mod p;
+7287640
+gap> RootMod(f1,p);
+fail
+gap> x1:=x1+1;
+1318281
+gap> f1:=(x1^3+123*x1+456) mod p;
+5117601
+gap> RootMod(f1,p);
+15879309
+gap> x2:=m[2]*10;
+1929300
+gap> f2:=(x2^3+123*x2+456) mod p;
+2898698
+gap> RootMod(f2,p);
+fail
+gap> x2:=x2+1;
+1929301
+gap> f2:=(x2^3+123*x2+456) mod p;
+3728942
+gap> RootMod(f2,p);
+3765260
+gap> x3:=m[3]*10;
+2311290
+gap> f3:=(x3^3+123*x3+456) mod p;
+14098022
+gap> RootMod(f3,p);
+fail
+gap> x3:=x3+1;
+2311291
+gap> f3:=(x3^3+123*x3+456) mod p;
+16049134
+gap> RootMod(f3,p);
+fail
+gap> x3:=x3+1;
+2311292
+gap> f3:=(x3^3+123*x3+456) mod p;
+14380285
+gap> RootMod(f3,p);
+fail
+gap> x3:=x3+1;
+2311293
+gap> f3:=(x3^3+123*x3+456) mod p;
+9091481
+gap> RootMod(f3,p);
+fail
+gap> x3:=x3+1;
+2311294
+gap> f3:=(x3^3+123*x3+456) mod p;
+182728
+gap> RootMod(f3,p);
+6775980
+\end{verbatim}
+\end{enumerate}
+\tnote{原著第 3.4.1 节的集中答案只列第 1、2 题，没有给星号第 $3^\circ$ 题的答案。}
