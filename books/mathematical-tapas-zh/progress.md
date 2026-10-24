@@ -412,3 +412,9 @@ qa/verify_199_200.py已在本地用标准库实跑成功，并接入build-pdf.ym
 新数学脚本 qa/verify_210_212.py 本地实际执行通过，源码blob与GitHub一致；此外独立运行SymPy符号求导确认热核正确常数。新增qa/smoke_210_212.tex局部A4中文公式测试连续2遍XeLaTeX成功、PDF1页，无溢出与缺字。工作流加入210—212测试、删除重复205测试并为本书安装Noto CJK字体。
 
 全书ElegantBook主稿仍未获得三轮XeLaTeX、原图全页复核与独立从仓库复编。下一断点：213—218作者尚未逐页复核的Hints/Answers/Comments，及GitHub Actions运行器初始化故障；不得虚报Q5/Q6通过。
+
+## 2026-10-24继续：213—218题源文和数学校勘
+
+将原著物理225—241页逐题与GitHub main对照，恢复213—217所有重要作者Comments和源公式编号；214补Danskin与单值最优点(6)及原印(2)问题；215恢复Rademacher/RNP背景；216补完整SDP、秩一限制、Max-Cut来源和alpha平移目标值的澄清；217补原作者Steele参考及sqrt8的历史等号问题，与译者锐常数sqrt(2pi)明确区分；218高清印刷页直接证明作者把Legendre三平方定理漏掉否定词，已写明正确的禁止形式4^a(8b+7)，补Zagier文献和作者评注。
+
+qa/verify_213_218.py本地通过，qa/smoke_213_218.tex实际双遍XeLaTeX生成单页A4并渲染审阅；远端Git blob均与本地执行源完全相同。新增数学脚本已加入build-pdf.yml。完整全书Q5/Q6仍阻塞，218全部原作者B部分长答案需要下一次集中逐句核对。
