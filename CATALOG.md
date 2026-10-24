@@ -16,7 +16,7 @@
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道编号题已完成中文初译。第一卷本轮复审149—185题：第149题矩阵乘法次序反例、152题海伦公式多余1/4、160题复可逆矩阵群连通性、174题三维旋转迹遗漏因子2均已依原版印刷页加严修订；159、162题疑似符号问题已图像核验排除。上述均为旧勘误再核，不重复计数。全书出版级数学、插图、PDF终审未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
-| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 六轮续译完成第3/6轮：卷首、第1—4章及第5.1节已初译入main（正文至159页）；本轮新增75道习题，下轮从5.2节开始。 |
+| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 六轮续译完成第4/6轮：卷首及第1—6章已初译入main（正文至190页）；本轮新增41道习题，下轮从第7章《纠错码》开始。 |
 
 ## 二、逐书介绍与资源
 
@@ -157,9 +157,9 @@
 
 **内容简介：** 以整数与素数、密码学、群、有限域和多项式为数学基础，介绍秘密共享、纠错码、数字指纹与信息压缩；第二版含 GAP 计算实例、附录和习题解答。
 
-**翻译进度：** 六轮续译完成第3/6轮：卷首、第1—4章及第5.1节已初译入main（正文至159页）；本轮新增75道习题，下轮从5.2节开始。
+**翻译进度：** 六轮续译完成第4/6轮：卷首及第1—6章已初译入main（正文至190页）；本轮新增41道习题，下轮从第7章《纠错码》开始。
 
-**质检说明：** 第3/6轮复核椭圆曲线点加法、有限域与多项式算术，纠正原书最小公倍式错误，附PGFPlots插图和专项QA；远端XeLaTeX、PDF视觉及整书六维终审仍未验收。
+**质检说明：** 第4/6轮核对GF(16)、置换多项式与秘密共享算例，记录M074—M087源书条件和公式问题；新增QA脚本写入被拦截，远端XeLaTeX、PDF视觉及整书六维终审均未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
