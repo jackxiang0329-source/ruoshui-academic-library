@@ -48,3 +48,12 @@
 因此数学Python测试、新安装的字体、XeLaTeX源码甚至actions/checkout都尚未被服务器运行。这是**明确的作业启动前阻塞**，不能据此推断某份LaTeX或QA Python实际运行失败。排障建议仍是检查GitHub私有仓库Actions权限、账单用量和GitHub-hosted runner初始化日志；若继续无步骤失败，向GitHub支持提供上述run和job ID。用户目前无需重复执行同样失败的普通CI重试。
 
 **本地可复验的替代证据**：本轮 qa/verify_210_212.py 通过、SymPy符号求导完成、qa/smoke_210_212.tex双遍XeLaTeX生成1页A4；都仅是局部数学/排版检查，不替代整书 ElegantBook 终验收。
+
+
+## 2026-10-24 213—218题更新后的动作运行器仍未启动
+
+在本轮213—218题源文、数学回归与目录更新后，仓库还有其他书籍的并发提交。取当前最新完成的两次Actions运行检查：
+- Check book catalog：run 40082906520，失败job ID 120839935258。通过GitHub接口读取作业步骤得到空数组（0步）；状态failure。
+- Build changed math books：run 40082906493，失败job discover ID 120839935065，步骤也为0；build因上游失败而跳过。
+
+两次运行都**尚未执行actions/checkout**，因此无法认定新增213—218或218分段对合Python脚本已在远端成功或失败，更无法认定主稿XeLaTeX出错。下一步排障应集中于该私有仓库Actions runner启动、权限和账单配额；若持续无步骤失败，可带run/job ID联系GitHub支持。本地两份数学脚本、关键公式单页A4排版确实运行通过，但完整书籍Q5/Q6仍未验收。
