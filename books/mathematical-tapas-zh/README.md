@@ -187,3 +187,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [第192题完整独立证明](chapters/volume2-supplement-192.tex)：补证双随机矩阵的相对内部、维数、Frobenius正交补及仿射投影；指出原印“J_n在V_n的相对内部”应实际指向Σ_n相对V_n的内点。
 - [第193题完整独立证明](chapters/volume2-supplement-193.tex)：通过正支撑二部图证明Birkhoff顶点定理，并补证原书非负整数逆矩阵的评论。原书没有提供这两题的作者长答案，补证均明示“译者独立证明”。
 - [精确数学回归](qa/verify_192_193.py)已在本地运行通过并接入该书CI；[中文数学A4局部编译测试源](qa/smoke_192_193.tex)实际完成双遍XeLaTeX，PDF渲染可见、无溢出或缺字日志。**此为局部验证，完整两卷ElegantBook PDF尚未编译验收。**
+
+## 第二卷第194—195题：源文完整性与严密数学证明（2026-10-24）
+
+原著物理199—201页已逐页核对。第194题补回原版积分（1）—（3）、Gaussian提示和独立Steiner/Tonelli证明，明确退化线段需使用广义周长（见chapters/volume2-supplement-194.tex）。第195题恢复原作者的数学题设、全部编号、原答与提示，新增Carathéodory严格证明和原书错误式（3）的确切量词反例（见chapters/volume2-supplement-195.tex）。两个证明均标记为译者补证而非作者已有答案。
+
+数学脚本qa/verify_194_195.py已本地运行成功并加入CI；A4中文公式片段qa/smoke_194_195.tex已经两遍XeLaTeX编译及PDF目视核验，两个Git blob与本地实际文件一致。整书PDF、ElegantBook全页可视检查、独立三轮XeLaTeX复编仍未通过，Q5/Q6保持阻塞。
