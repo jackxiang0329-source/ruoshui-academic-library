@@ -9,7 +9,7 @@
 ## 当前权威工作状态（2026-10-24）
 
 - **唯一主稿：** `main.tex`，以GitHub `main` 的真实远端提交为准。两卷共有第一卷333题、第二卷230题，题号已录入；这不表示原著每页、每个长答案/评注、插图和版式已经全部完成出版终核。
-- **本轮真实新增：**按原书PDF第二卷第6—12及266物理页，新译并接入[作者完整前言](chapters/volume2-original-foreword.tex)、[原书记号](chapters/volume2-original-notations.tex)、[难度与主题索引](chapters/volume2-original-classification.tex)、[跋语与参考来源](chapters/volume2-epilogue-references.tex)。分别在第104、190、223题恢复二星、三星、开放问题章节分界。
+- **最新源页修订（2026-10-24）：**第一卷原PDF物理1—10页的[扉页与出版信息](chapters/volume1-original-imprint.tex)、[作者前言](chapters/volume1-original-foreword.tex)、[记号](chapters/volume1-original-notations.tex)及[27类主题索引](chapters/volume1-original-classification.tex)已接入唯一主稿；原书第14题英里单位旧译误植、第26题作者Rolle辅助函数证明缺口与第31题等价式替代原印已修正，见[Q1源页台账](original-coverage.md)。第二卷原著前言/记号/分类及跋语也已依原版核查并接入；完整数学/插图/整册XeLaTeX和成品PDF终审未完成。
 - **六类独立验收：**[Q1—Q6状态与构建阻塞](qa-six-dimensions.md)；[原著逐页完整性](original-coverage.md)；[跨卷统一术语](terminology.md)；[原图/表格台账](figure-audit.md)；[原印、OCR与译录勘误](errata.md)。
 - **GitHub Actions：**历史 `Check book catalog`、`Build changed math books` 持续失败；失败作业的执行步骤信息为空，日志下载曾返回`404 BlobNotFound`。尚无最新的整书XeLaTeX成功编译、三轮复编与A4逐页目视验收，**不能宣称可正式出版或已有最新PDF**。
 - **下一真实断点：**首先查明Actions作业启动/日志的故障并完成全书可复现编译；并行推进第一卷非编号原著材料及第二卷全部长答案、图表的Q1/Q2/Q3严格逐页终核。用户仅说“继续”时直接依此台账推进。
@@ -231,3 +231,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 第218题原版对合长证明进一步恢复（2026-10-24）
 
 在完成第213—218题作者评注后，再逐步翻译第218题B(1)—B(2)及C的主要作者论证，保留原书式(1)(2)。原印把a(4b+a)提前写成a(4b+1)，又把G的固定点误称为F的固定点；均在译校注明。新增qa/verify_218_involution.py，250以内24个相关素数与全部E(p)轨道精确检验通过并加入CI，脚本与GitHub字节一致。整书PDF出版Q5/Q6仍未通过。
+
+
+## 第一卷原文前置材料与专项回归（2026-10-24）
+
+- 第一卷物理第1—5页原著书目、七名丛书顾问、两版ISBN、ISSN、DOI、MSC七项及原版出版版权声明已补；1—10页源文入口与合订本译者概述分开。
+- 第14题旧译“30米/小时”实际为30英里/小时；第26题原书提示的F函数与题设结论之间缺关键步骤，译者另取G函数经Rolle严格证明；第31题恢复原版右侧积分上限π/2。详见[质量台账](quality-check.md)及[第一卷提示](chapters/volume1-original-hints-001-037.tex)。
+- 源页文字/公式回归：[前置材料](qa/verify_volume1_frontmatter.py) · [14、26、31题](qa/verify_volume1_early_14_26_31.py)。已列入GitHub Actions配置；远端CI尚无成功运行证据，不能据此宣称全书PDF质检通过。
