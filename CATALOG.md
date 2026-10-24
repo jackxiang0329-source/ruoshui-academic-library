@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563/563道编号题完成中文初译，第一卷168条原书提示、234条答案评注按编号录入。第二卷第1—230题六轮重点专项质检已执行完毕，六轮新增86道不重复题目的实质修订；原著全文逐行终审、所有引文与完整PDF排版验收仍未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—11章奇数题答案/提示339条已去重并按章输入主文件；第12—19章答案与书末索引待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—12章奇数题答案/提示375条已去重并按章输入主文件；第13—19章答案及书末索引待译。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,7 +140,7 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—11章奇数题答案/提示339条已去重并按章输入主文件；第12—19章答案与书末索引待译。
+**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—12章奇数题答案/提示375条已去重并按章输入主文件；第13—19章答案及书末索引待译。
 
 **质检说明：** 前十章320条原著奇数答案已单套接入主文件，第11章新增19条11.1—11.37答案（PDF物理581—583页），补全11.3交错枚举的去重论证；题号和新增文件的环境配对通过初检；全书数学逐题终审、原图与三轮XeLaTeX/A4 PDF验收未完成。
 
