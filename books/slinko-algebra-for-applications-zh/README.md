@@ -1,27 +1,18 @@
-# 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》中文译本
+# 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》中文翻译工程
 
-- 原著：Arkadii Slinko，*Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression*，第二版，Springer，2020，ISBN 978-3-030-44074-9（电子版）。
-- **现有译文**：卷首（原 PDF 第 1—14 页）、第 1 章第 1.1.1—1.2.3 节（原书正文第 1—23 页，PDF 第 15—37 页的对应部分）。其中第 1.2 节包含全部三小节及两组共 20 道习题。
-- **下个断点**：第 1.3.1 节《同余与费马小定理》，源书正文第 23 页、PDF 第 37 页，从定义 1.3.1 开始。
-- 本书原书 PDF 共 376 页；仓库当前内容仍是阶段性译稿，**不是完整译本**。
+原著 Arkadii Slinko，Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression，第二版，Springer，2020；ISBN 978-3-030-44074-9（电子版）；原 PDF 376 页。
 
-## 文件组织
+**当前中文稿覆盖：** 卷首与完整第1章，以及第2章导言及第2.1.1—2.1.3节。原书印刷正文第1—51页相应内容；第2.2节以后均待续译。属于阶段性译稿，不是完整译本。
 
-- `main.tex`：XeLaTeX 主入口，A4 版面。
-- `chapters/prelims.tex`：卷首、题献、两版前言及原书目录。
-- `chapters/ch1.tex`：第 1 章已翻译部分及相应习题。
-- `TERMS.csv`：中英术语映射。
-- `progress.md`：已覆盖范围、真实断点及其余待译范围。
-- `quality-check.md` 和 `QUALITY_CONTROL.md`：六维质量记录及具体勘误。
-- `qa/verify_ch1_euclid.py`：部分算术结果的独立可复验检查。
-- `build.sh`：三轮 XeLaTeX 构建脚本。
+**六轮续译进度：第1/6轮完成。下一断点为第2.2节，原书正文第51页（PDF物理第64页）。**
 
-## 构建与交付
+## 工程目录
 
-在授权的构建环境运行 `bash build.sh`，或运行三遍
-`xelatex -interaction=nonstopmode -halt-on-error main.tex`。
-需 TeX Live、`ctexbook`、`manyfoot` 与可用的中英文字体；字体有配置好的 Noto / Fandol 回退。
+- main.tex：A4 XeLaTeX主入口，按顺序引用 chapters/prelims.tex、ch1.tex、ch1_3.tex、ch1_4.tex、ch1_5.tex、ch2_1.tex 和 ch2_1_hill.tex。
+- TERMS.csv：术语对照表。
+- progress.md：逐页覆盖、精确断点和六轮任务分配。
+- quality-check.md：六维质量状态；QUALITY_CONTROL.md：勘误与算术证据。
+- qa/verify_ch1_euclid.py 和 qa/verify_round1_6.py：数值回归脚本。
+- build.sh：XeLaTeX 编译脚本；GitHub Actions 按仓库构建规则构建 PDF。
 
-依照项目约定，**只向 GitHub 私有仓库提交源码、术语表、脚本和审校台账**，不提交原著受版权保护的 Springer PDF、译稿 PDF、ZIP 或编译产生的辅助文件。PDF 如实际构建成功，应通过 GitHub Actions 的授权产物获取；不以提交成功推定远端编译或数学终审成功。
-
-数学数值复验命令：`python3 qa/verify_ch1_euclid.py`。
+用户要求 GitHub 私有仓库为唯一交付地址，因此不在工作电脑保存额外成品 PDF / ZIP，不将原版受版权保护的电子书提交 Git。仅成功推送 LaTeX 源码不等于远端 PDF 编译成功；以 Actions 实际状态和质检记录为准。
