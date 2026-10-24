@@ -396,3 +396,11 @@ qa/verify_199_200.py已在本地用标准库实跑成功，并接入build-pdf.ym
 可重复证据：新增标准库qa/verify_205.py，本地625组Fraction单调锥正交分解/离散置换检查全通过；qa/verify_208.py精确H6和Hermite正交阶数≤6、数值Fourier n≤3全通过。两文件字节与GitHub远端blob匹配；已加入该书CI数学前置步骤。局部qa/smoke_205.tex从书目录根运行两次XeLaTeX成功，1页A4 PDF、图片人工审查，无字形遗漏或溢出；远端路径已更正为直接input已提交的章节，无需本地复制补证副本，相关sha亦匹配。
 
 **未达标：**完整两卷ElegantBook主稿未得到可复现三遍XeLaTeX/PDF视觉验收；GitHub Actions仍需解决作业起跑前失败，不能把本轮205局部单页成功写成Q5/Q6整书通过。下一处继续核对第201—204、207题未覆盖的作者评论与数学编号，及全书插图及CI。
+
+## 继续任务：第二卷201—204、207题（2026-10-24）
+
+本轮以用户原版266物理页第二卷PDF以及GitHub main为基线，针对物理206—210、214—215页恢复201/202原式（1）—（5）、203/204原式（1）（2）、207迭代原式（1）。第203题α/L不一致有译校注。新增独立源 chapters/volume2-supplement-202-strict.tex：由球面紧性和半正定版本得严格正定Yuan结论。新增 chapters/volume2-supplement-207-cauchy.tex：建立T=P2P1P2的范数差不等式，完整恢复交替投影四条原作者提示所需的Cauchy论证；旧谱积分法作为另外一种证明保留。
+
+本地qa/verify_202_207.py标准库Fraction已运行成功，验证15000组Cauchy差估计；新增qa/smoke_202_207.tex以正式两份supplement直接input并真实编译2轮，2页A4已PNG目视，除一条CJK斜体字形回退外无溢出/缺字。两份证明、脚本及smoke源码与远端blob哈希一致；数学脚本已加入构建workflow前置步骤。
+
+无法取得最新双卷主书PDF：本地克隆时github.com DNS无法解析、远端Actions未执行正式步骤，故全书Q5/Q6仍阻塞。下一断点为201—218未完的作者非编号附注/图形及第一卷逐页审核，并继续排查CI问题。
