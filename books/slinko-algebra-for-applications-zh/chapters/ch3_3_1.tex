@@ -1,0 +1,254 @@
+% 原书印刷正文 112--119 页，物理 PDF 页 124--131。
+\section{椭圆曲线的阿贝尔群}
+
+近二十年来，有限域上的椭圆曲线理论已被发现对密码学具有极大的价值。随着整数分解方法的改进和计算机性能的提高，为了保持同样的安全等级，RSA 所用素数 $p,q$ 必须选得越来越大，这使运算速度降低。1985 年，Neal Koblitz（文献 [11]）与 Victor Miller（文献 [16]）分别独立提出了基于椭圆曲线点群的密码系统。到本书出版时，此类系统的安全性已经经历广泛研究。美国国家安全局在 2009 年曾表示：“椭圆曲线密码学提供的安全性更高、运行效率也优于当时所用的第一代公钥技术（RSA 和 Diffie--Hellman）。”一些研究者还把椭圆曲线视为下一代密码系统的来源。Certicom（\url{https://www.certicom.com}）是较早将椭圆曲线密码产品商业化的公司之一。\tnote{以上属于原书对出版时技术发展与机构表态的历史叙述，不意味着所有椭圆曲线实现都优于所有 RSA 配置，或可以略去曲线参数及实现安全检查。}
+
+\subsection{椭圆曲线及其点群}
+
+椭圆曲线并不是椭圆，外形也不像椭圆。名称源于它们与计算椭圆弧长时出现的椭圆积分分母之间的联系。
+
+\statement{定义 3.3.1} 设 $F$ 为域，$a,b\in F$，且三次多项式 $X^3+aX+b$ 没有重根。域 $F$ 上的一条\textbf{椭圆曲线} $E$ 是满足
+\begin{equation}
+Y^2=X^3+aX+b
+\tag{3.12}
+\end{equation}
+的点 $(X,Y)\in F^2$ 的集合，再添上一个称为\textbf{无穷远点}、记为 $\infty$ 的特殊点。
+
+当 $F=\mathbb R$ 时，三次多项式无重根的条件可以用 $a,b$ 表示。设 $r_1,r_2,r_3$ 是 $X^3+aX+b$ 的全部根（可以是复根，按重数计），满足
+\begin{equation}
+X^3+aX+b=(X-r_1)(X-r_2)(X-r_3).
+\tag{3.13}
+\end{equation}
+可以验证
+\begin{equation}
+d=(r_1-r_2)^2(r_1-r_3)^2(r_2-r_3)^2=-(4a^3+27b^2).
+\tag{3.14}
+\end{equation}
+实数 $d$ 称为该三次多项式的\textbf{判别式}。三次多项式无重根当且仅当判别式非零，即
+\begin{equation}
+d=-(4a^3+27b^2)\ne0.
+\tag{3.15}
+\end{equation}
+原书进一步指出，此条件在任意域 $F$ 上也保证无重根。\tnote{此处的三次式无重根与后面椭圆曲线群运算的公式适用性必须区别。在特征 $2$ 的域中，点倍加公式含有分母 $2y$，不能由条件 (3.15) 直接推出公式有效；常见的短 Weierstrass 曲线群公式需要域的特征不等于 $2$（短式一般还要求不等于 $3$，或另行处理特征 $3$ 的细节）。本译稿后续使用含 $2y$ 分母的规则时，仅对这些公式有意义的域断言。}
+
+\statement{例 3.3.1} 方程
+\[
+Y^2=X^3+3X+4
+\]
+在 $\mathbb Z_7$ 上定义一条椭圆曲线，因为
+$d=-(4a^3+27b^2)\equiv6\not\equiv0\pmod7$。
+点 $(5,2)\in\mathbb Z_7^2$ 在曲线上，因为
+\[
+2^2\equiv5^3+3\cdot5+4\equiv4\pmod7.
+\]
+
+当 $F=\mathbb R$ 时，根据式 (3.12) 右侧三次多项式有一个还是三个实根，椭圆曲线的实图形有两种类型（见图 3.1）。
+
+\input{figures/elliptic_types.tex}
+
+Jacobi\footnote{原书注：Carl Gustav Jacob Jacobi（1804—1851）是德国数学家，在椭圆函数、动力学、微分方程和数论方面作出了奠基性贡献。}在 1835 年首先提出在三次曲线上利用群运算。本节将为式 (3.12) 的曲线上的点引入加法，使这些点构成阿贝尔群。我们先研究容易画出图像的实椭圆曲线。
+
+\statement{定义 3.3.2} 设 $E$ 是 $\mathbb R$ 上的椭圆曲线，$P=(x,y)\in E$。定义
+\[
+-P=(x,-y).
+\]
+也就是说，$-P$ 是 $P$ 关于 $x$ 轴的对称点。显然，只要 $(x,y)\in E$，便有 $(x,-y)\in E$。
+
+\statement{定义 3.3.3} 设 $E$ 是 $\mathbb R$ 上的椭圆曲线，$P,Q\in E$。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $P\ne Q$ 且直线 $PQ$ 不平行于 $y$ 轴，则直线 $PQ$ 与曲线 $E$ 有第三个交点 $R$（稍后证明）。定义 $P+Q=-R$，见下图。
+\item 若 $P=Q$，且曲线在 $P$ 点的切线不平行于 $y$ 轴，并且该切线与曲线相交于第三点 $R$，则定义 $2P=P+P=-R$。当 $P$ 是拐点，切线在 $P$ 处重切时，取 $R=P$。
+\item 若 $P\ne Q$ 且 $PQ$ 平行于 $y$ 轴，则定义 $P+Q=\infty$。
+\item 若 $P=Q$ 且曲线在 $P$ 处的切线平行于 $y$ 轴，则定义 $2P=P+P=\infty$。
+\item 对每个 $P\in E$（包括 $\infty$），定义 $P+\infty=P$。
+\end{enumerate}
+\input{figures/elliptic_addition.tex}
+
+\statement{定理 3.3.1} 实椭圆曲线 $E$ 在上述加法下构成一个（无限）阿贝尔群。设 $P=(x_1,y_1)$、$Q=(x_2,y_2)$ 为 $E$ 上的两个点，且 $P+Q=(x_3,y_3)$，则：
+\begin{enumerate}
+\item 对情形 (a)，
+\begin{equation}
+x_3=\left(\frac{y_2-y_1}{x_2-x_1}\right)^2-x_1-x_2,
+\tag{3.16}
+\end{equation}
+\begin{equation}
+y_3=-y_1+\frac{y_2-y_1}{x_2-x_1}(x_1-x_3).
+\tag{3.17}
+\end{equation}
+\item 对情形 (b)，
+\begin{equation}
+x_3=\left(\frac{3x_1^2+a}{2y_1}\right)^2-2x_1,
+\tag{3.18}
+\end{equation}
+\begin{equation}
+y_3=-y_1+\frac{3x_1^2+a}{2y_1}(x_1-x_3).
+\tag{3.19}
+\end{equation}
+\end{enumerate}
+
+\proofzh 首先要证明对曲线上任意两点（可以重合），加法都有定义。考虑情形 (a)，即 $x_1\ne x_2$。我们证明直线 $PQ$ 上存在第三个交点 $R$。
+
+这条直线的方程为 $y=mx+c$，其中
+\[
+m=\frac{y_2-y_1}{x_2-x_1},\qquad c=y_1-mx_1.
+\]
+直线上的点 $(x,mx+c)$ 位于曲线上，当且仅当
+$(mx+c)^2=x^3+ax+b$，也就是
+\begin{equation}
+x^3-m^2x^2+(a-2mc)x-(c^2-b)=0.
+\tag{3.20}
+\end{equation}
+此三次多项式已有实根 $x_1,x_2$，第三个根必为实数。将其左端分解可写成
+\[
+x^3-m^2x^2+(a-2mc)x-(c^2-b)
+=(x-x_1)(x-x_2)(x-x_R).
+\]
+由韦达定理，$x_1+x_2+x_R=m^2$，所以
+$x_R=m^2-x_1-x_2$，这正是式 (3.16) 中的 $x_3$。因为
+$(x_3,y_3)=-R$，得到
+\[
+y_3=-(mx_3+c)=-mx_3-(y_1-mx_1)
+=-y_1+m(x_1-x_3),
+\]
+即式 (3.17)。
+
+情形 (b) 类似，只不过斜率 $m$ 由曲线在 $P$ 处的导数求得。对 (3.12) 隐式求导：
+\[
+2y\,\frac{dy}{dx}=3x^2+a,
+\]
+故 $m=(3x_1^2+a)/(2y_1)$。这里假设切线不竖直，所以 $y_1\ne0$。于是推出式 (3.18)、(3.19)。\qedzh
+
+把无穷远点 $\infty$ 想象成位于 $y$ 轴遥远上方的点，有助于理解：所有竖直直线都可以视为还与曲线在该点相交，于是定义中的 (c)、(d)、(e) 也能用统一的几何图景说明。
+
+上面在实数域推导了公式 (3.16)—(3.19)，但公式本身也适用于其他能够进行相应除法的域。只需不再提及平行直线，而改用坐标直接定义加法。
+
+\statement{定义 3.3.4} 设 $F$ 为域，$E$ 是满足式 (3.12) 的点 $(x,y)\in F^2$ 与特殊符号 $\infty$ 所组成的集合。对 $(x_1,y_1),(x_2,y_2)\in E$，规定：
+\begin{enumerate}[label=(\alph*)]
+\item 若 $x_1\ne x_2$，则按式 (3.16)、(3.17) 定义其和 $(x_3,y_3)$。
+\item 若 $y_1\ne0$，则按式 (3.18)、(3.19) 定义 $(x_1,y_1)+(x_1,y_1)$。
+\item 对任意 $(x,y)\in E$，$(x,y)+(x,-y)=\infty$（包括 $y=0$）。
+\item $(x,y)+\infty=\infty+(x,y)=(x,y)$。
+\item $\infty+\infty=\infty$。
+\end{enumerate}
+
+\statement{定理 3.3.2} 对任意域 $F$ 和定义在其上的任意椭圆曲线
+\[
+Y^2=X^3+aX+b,\qquad a,b\in F,
+\]
+按定义 3.3.4 定义的加法使点集 $E$ 成为一个阿贝尔群。
+
+\proofzh 容易验证加法单位元为 $\infty$，点 $P=(x,y)$ 的逆元为
+$-P=(x,-y)$，从而群公理中的两条显然成立。验证所定义的加法满足结合律则不容易，这涉及烦琐的计算，原书在此略去证明。\qedzh
+\tnote{原书将这一定理表述为“任意域”是不准确的。例如在特征 $2$ 的域上 $2y=0$ 对所有 $y$ 成立，而倍点公式 (3.18)、(3.19) 需除以 $2y$，因此定义 3.3.4 并非处处有意义。本书后续计算所用的素数域均取奇特征；这一限制应写入定理的实际应用前提。原书略去结合律的证明，译稿未擅自把略证写成已完整证明。}
+
+\statement{例 3.3.2} 设 $F=\mathbb Z_{11}$，曲线方程为
+$Y^2=X^3+7$，则 $P=(5,0)$、$Q=(3,10)$ 都在曲线上，并且
+\[
+P+Q=(6,5),\qquad 2Q=(3,1),\qquad 2P=\infty.
+\]
+确实，对 $P+Q=(x_3,y_3)$，斜率为
+\[
+m=\frac{10-0}{3-5}=\frac{10}{-2}\equiv6\pmod{11}.
+\]
+于是
+\[
+x_3=6^2-5-3\equiv6,\qquad
+y_3=-0+6(5-6)\equiv5\pmod{11}.
+\]
+对 $2Q=(x_4,y_4)$，切线斜率
+\[
+m=\frac{3\cdot3^2+0}{2\cdot10}
+\equiv\frac{27}{20}\equiv3\pmod{11},
+\]
+所以
+\[
+x_4=3^2-2\cdot3=3,\qquad
+y_4=-10+3(3-3)\equiv1\pmod{11}.
+\]
+最后，由定义 3.3.4(c) 可知 $2P=\infty$。
+
+上一例的计算可以用 \GAP{} 完成。需先读取附录中的 \texttt{elliptic.gd} 与 \texttt{elliptic.gi}：
+\begin{verbatim}
+Read("/.../elliptic.gd");
+Read("/.../elliptic.gi");
+gap> G:=EllipticCurveGroup(0,7,11);
+EllipticCurveGroup(0,7,11)
+gap> points:=AsList(G);
+[ ( 2, 2 ), ( 2, 9 ), ( 3, 1 ), ( 3, 10 ), ( 4, 4 ),
+  ( 4, 7 ), ( 5, 0 ), ( 6, 5 ), ( 6, 6 ), ( 7, 3 ),
+  ( 7, 8 ), infinity ]
+gap> P:=points[7];
+( 5, 0 )
+gap> Q:=points[4];
+( 3, 10 )
+gap> P*Q;
+( 6, 5 )
+gap> Q^2;
+( 3, 1 )
+gap> P^2;
+infinity
+\end{verbatim}
+可见，\GAP{} 对椭圆曲线点加法使用乘法记号；程序
+\texttt{EllipticCurveGroup(a,b,p)} 用于生成
+$Y^2=X^3+aX+b\pmod p$ 的点群。\tnote{原书说明这条 GAP 指令是“$Y^2=aX+b$”，显然漏掉 $X^3$；根据第 3.3.1 节的曲线定义及调用 \texttt{EllipticCurveGroup(0,7,11)} 的结果，应为 $Y^2=X^3+aX+b$。本处按正确公式展示，并记录勘误。}
+
+\subsubsection*{习题（第 3.3.1 节）}
+\begin{enumerate}
+\item 下列方程中，哪些在 $\mathbb Z_{13}$ 上定义椭圆曲线？
+\[
+Y^2=X^3+4X+11,\qquad Y^2=X^3+6X+11.
+\]
+\item 从式 (3.13) 推出
+\begin{equation}
+r_1+r_2+r_3=0,\quad
+r_1r_2+r_1r_3+r_2r_3=a,\quad
+r_1r_2r_3=-b.
+\tag{3.21}
+\end{equation}
+\item 利用式 (3.21) 证明式 (3.14)。
+\item 考虑 $\mathbb Z_7$ 上曲线
+$E:Y^2=X^3+X-1$。
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $(1,1),(2,3),(3,1),(4,2),(6,2)$ 都在 $E$ 上。
+\item 找出曲线上另外六个点。
+\item 计算 $-(2,3)$、$2(4,2)$、$(1,1)+(3,1)$。
+\item 利用 \GAP{} 证明 $E$ 共有 $11$ 个点。
+\end{enumerate}
+\item 设 $F=\mathbb Z_{13}$，$E:Y^2=X^3+5X+1$。
+\begin{enumerate}[label=(\alph*)]
+\item 使用 \GAP{} 列出椭圆曲线阿贝尔群 $E$ 的全部元素，求群阶。
+\item 手算 $P=(0,1)$ 在 $E$ 中的阶。群 $E$ 是循环群吗？
+\end{enumerate}
+\item 用 \GAP{} 生成 $\mathbb Z_{46301}$ 上的椭圆曲线
+$Y^2=X^3+7X+11$，求其点群的阶并检查它是否为循环群。
+\item[$7^\circ$.] 设 $E$ 为 $\mathbb Z_{346111}$ 上
+$Y^2=X^3+1234X+17$ 的点群。（使用 \GAP{} 的 \texttt{EllipticCurveGroup} 命令生成该群可能需要约一分钟。不要试图把它的全部点显示在屏幕上。）
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $Q=(283468,291812)$ 在曲线上。
+\item 从 $E$ 中随机选一点 $P$（使用 \texttt{Random(G)}）。
+\item 以 $P$ 为参考点，按照第 9.4.2 节的方法把 $Q$ 输入为 $E$ 中的点。
+\item 求 $Q$ 在 $E$ 中的阶。
+\item 求 $G$ 的阶，并判断 $Q$ 是否为生成元。
+\end{enumerate}
+\item[$8^\circ$.] 设 $\mathbb Z_{11}$ 上
+$E:Y^2=X^3+X+4$ 的点群为 $G$。
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $P=(0,9)$、$Q=(2,5)$ 在曲线上。
+\item 计算 $P+Q$。
+\item Bob 想把消息 $8$ 和 $9$ 编成曲线上某个点的 $x$ 坐标，哪个消息可以成功？
+\end{enumerate}
+\item[$9^\circ$.] 根据如下 GAP 计算
+\begin{verbatim}
+gap> G:=EllipticCurveGroup(11,2,17);
+EllipticCurveGroup(11,2,17)
+gap> Size(G);
+13
+\end{verbatim}
+证明 $\mathbb Z_{17}$ 上曲线
+$Y^2=X^3+11X+2$ 的点群是循环群。
+\item[$10^\circ$.] 用试探法找出最小整数 $x\ge2010$，使得存在正整数 $y$，满足
+\[
+y^2\equiv x^3+111x+328\pmod{3001}.
+\]
+可用 \texttt{RootMod(x,p)} 求模 $p$ 平方根（返回其中一个根）。
+\end{enumerate}
