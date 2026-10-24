@@ -25,6 +25,38 @@ assert "两端都印负号" in A2
 assert r"-\frac{\sqrt2}{2}\le X\le\frac{\sqrt2}{2}" in A2
 assert r"g\in C^2((0,\infty),\mathbb R)" in A3
 assert r"g(t)=|t-1|^{3/2}" in A3
+assert "原印可微范围的严格澄清" in P2
+assert "第二处方向反转" in A2
+assert "唯一的全局最小点" in A2
+
+# Tapa248: choose an exact acute triangle A=(0,0), B=(4,0),
+# C=(1,3), whose orthocenter is H=(1,1). Its three vertex
+# distance gradients cancel the three inward side normals
+# pairwise. Unlike the original English answer, neither
+# gradient points TOWARD the corresponding vertex/side.
+rt2=math.sqrt(2)
+rt10=math.sqrt(10)
+gradA=(1/rt2,1/rt2)
+gradB=(-3/rt10,1/rt10)
+gradC=(0.0,-1.0)
+normalBC=(-1/rt2,-1/rt2)
+normalCA=(3/rt10,-1/rt10)
+normalAB=(0.0,1.0)
+for vertex_gradient,side_gradient in zip(
+        (gradA,gradB,gradC),(normalBC,normalCA,normalAB)):
+    assert all(abs(vertex_gradient[i]+side_gradient[i])<1e-14
+               for i in (0,1))
+def h248(x,y):
+    return (math.hypot(x,y)+math.hypot(x-4,y)+
+            math.hypot(x-1,y-3)+(4-x-y)/rt2+
+            (3*x-y)/rt10+y)
+for x,y in ((1.2,1.0),(1.0,1.2),(0.8,0.8),
+            (1.3,0.9),(1.5,1.3)):
+    assert h248(x,y)>h248(1,1)
+# Euclidean norm is not Frechet differentiable at vertex A:
+# its directional derivatives in v=(1,0), w=(1,3)
+# violate the linearity identity D(v+w)=D(v)+D(w).
+assert math.hypot(2,3)<math.hypot(1,0)+math.hypot(1,3)
 
 def simpson(fn,left,right,N=4000):
     assert N%2==0
@@ -110,5 +142,5 @@ for h in (.1,.01,.0001):
     assert abs(second-2/math.sqrt(h))<1e-7
 assert 2/math.sqrt(.0001)>2/math.sqrt(.01)
 
-print("PASS Tapas232 234 242 243 251 254 256 258: focused source/math QA")
+print("PASS Tapas232 234 242 243 248 251 254 256 258: focused source/math QA")
 print("No claim of all-problem proof or full-book CI/PDF acceptance.")
