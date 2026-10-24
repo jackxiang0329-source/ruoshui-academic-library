@@ -18,7 +18,7 @@ def review():
     for n in range(2,11):
         p=list((ROOT/"chapters").glob(f"{n:02d}-*.tex"))
         assert p and all(x.read_text(encoding="utf-8").strip() for x in p)
-        if n in (2,4,6,8,10): print(f"{n+10}/18 PASS: chapters through {n}")
+        if n in (2,4,6,8,10): print(f"{n//2+11}/18 PASS: chapters through {n}")
     expected=[11,13,13,10,18,10,9,9,17,19]
     for i,n in enumerate(expected,1):
         q=read(f"chapters/{i:02d}-challenges.tex")
