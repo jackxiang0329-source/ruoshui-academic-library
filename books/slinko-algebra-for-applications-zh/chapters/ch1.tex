@@ -675,3 +675,237 @@ $\operatorname{lcm}(m,n)\gcd(m,n)=mn$。
 \gcd(p^m-1,p^n-1)=p^{\gcd(m,n)}-1.
 \]
 \end{enumerate}
+
+
+\subsection{扩展欧几里得算法与中国剩余定理}
+
+给定两个整数 $a,b$，我们可以考虑它们的所有整数线性组合 $k_1a+k_2b$，其中 $k_1,k_2\in\mathbb Z$。将这些线性组合构成的集合记为 $\langle a,b\rangle$。
+
+显然，$a,b$ 都属于这一集合，因为
+\[
+a=1\cdot a+0\cdot b,\qquad b=0\cdot a+1\cdot b.
+\]
+还应注意：即使取整数系数，对 $\langle a,b\rangle$ 中的两个数作线性组合，结果仍在 $\langle a,b\rangle$ 中。事实上，设 $k_1a+k_2b$ 和 $k_1'a+k_2'b$ 是两个这样的线性组合，则
+\[
+u(k_1a+k_2b)+v(k_1'a+k_2'b)
+=(uk_1+vk_1')a+(uk_2+vk_2')b,
+\]
+它仍是 $\langle a,b\rangle$ 的元素。\tnote{原书正文第 18 页此等式右端最后一项漏写因子 $b$。此处补全后等式方成立。}
+
+分析定理 1.2.3 中带余除法的递推过程可知，每个余数 $r_i$（$i=1,2,\ldots,s$）都属于 $\langle a,b\rangle$。特别地，$\gcd(a,b)\in\langle a,b\rangle$。这一事实十分重要，我们将它表述为定理，以便后文引用。
+
+\statement{定理 1.2.4} 设 $a,b$ 为正整数。则存在整数 $m,n$，使得
+\begin{equation}
+\gcd(a,b)=ma+nb.
+\tag{1.14}
+\end{equation}
+
+满足式 (1.14) 的 $m,n$ 并不唯一；事实上，这样的整数对有无穷多组。不过，有时即使只知道其中一组，也比仅仅知道最大公约数本身更为重要。可以从欧几里得算法出发，利用回代法轻松求得一组满足式 (1.14) 的 $m,n$。
+
+下面的定理提供了一种方便的计算方法，并借助线性代数给出 $m,n$ 存在性的另一种证明。
+
+\statement{定理 1.2.5（扩展欧几里得算法）}
+先写出一个含两行 $R_1,R_2$ 和三列 $C_1,C_2,C_3$ 的矩阵：
+\[
+\begin{bmatrix}C_1&C_2&C_3\end{bmatrix}
+=\begin{bmatrix}R_1\\R_2\end{bmatrix}
+=\begin{bmatrix}a&1&0\\ b&0&1\end{bmatrix}.
+\]
+按照前述欧几里得算法，依次实施行运算
+\[
+R_3:=R_1-q_1R_2,\qquad
+R_4:=R_2-q_2R_3,\qquad\ldots,
+\]
+每次生成新的一行，得到
+\[
+\begin{bmatrix}C_1'&C_2'&C_3'\end{bmatrix}
+=
+\begin{bmatrix}
+a&1&0\\
+b&0&1\\
+r_1&1&-q_1\\
+r_2&-q_2&1+q_1q_2\\
+\vdots&\vdots&\vdots\\
+r_s&m&n
+\end{bmatrix}.
+\]
+于是
+\[
+\gcd(a,b)=r_s=ma+nb.
+\]
+
+\proofzh 注意到原矩阵的列满足 $C_1=aC_2+bC_3$。在线性代数中，我们知道，初等行变换不改变列向量之间的线性关系。由于各新行均由已有行经初等行运算得到，$C_1',C_2',C_3'$ 之间的线性关系必与 $C_1,C_2,C_3$ 之间的关系相同（有关这一论断的说明见附录 B 第 10.1 节）。因此
+\[
+C_1'=aC_2'+bC_3'.
+\]
+特别地，比较最后一行便得到 $r_s=ma+nb$。\qedzh
+
+\statement{例 1.2.3} 设 $a=321$，$b=843$。求整数 $m,n$，使最大公约数具有线性表示 $\gcd(a,b)=ma+nb$。
+
+这两个数的欧几里得算法已经在例 1.2.2 中给出；我们知道 $\gcd(321,843)=3$，并已得到每次除法的商。扩展欧几里得算法给出
+\[
+\begin{array}{r|r r|r}
+321&1&0&\\
+843&0&1&0\\
+321&1&0&2\\
+201&-2&1&1\\
+120&3&-1&1\\
+81&-5&2&1\\
+39&8&-3&2\\
+3&-21&8&13
+\end{array}
+\]
+为方便进行行运算，表中将每步的商写在右侧竖线之后。因此
+\[
+\gcd(321,843)=3=(-21)\cdot321+8\cdot843.
+\]
+所以 $m=-21$，$n=8$。
+
+下面关于互素数的性质经常用到，我们将它们归纳为一个引理。
+
+\statement{引理 1.2.1} 设 $a,b$ 为互素的正整数。那么：
+\begin{enumerate}[label=(\alph*),leftmargin=2.6em]
+\item $a,b$ 的素因子分解中没有共同的素数；
+\item 若 $c$ 既是 $a$ 的倍数又是 $b$ 的倍数，则 $c$ 是 $ab$ 的倍数；
+\item 若 $ac$ 是 $b$ 的倍数，则 $c$ 是 $b$ 的倍数；
+\item 存在整数 $m,n$，使 $ma+nb=1$。
+\end{enumerate}
+
+\proofzh 如同定理 1.2.2 的证明，设
+\[
+a=p_1^{\alpha_1}\cdots p_r^{\alpha_r},\qquad
+b=p_1^{\beta_1}\cdots p_r^{\beta_r},
+\]
+其中 $\alpha_i,\beta_i\ge0$。由式 (1.11) 可得
+\[
+\gcd(a,b)
+=p_1^{\min(\alpha_1,\beta_1)}\cdots
+p_r^{\min(\alpha_r,\beta_r)}=1,
+\]
+于是每个 $i$ 都满足 $\min(\alpha_i,\beta_i)=0$。这就是说，素数 $p_i$ 至少不出现在 $a,b$ 中某一个数的素因子分解中。因此 $a,b$ 没有共同的素因子，证明了 (a)。
+
+下面证明 (b)。由 (a)，$a,b$ 的素因子互不相同，因而可写为
+\[
+a=p_1^{\alpha_1}\cdots p_r^{\alpha_r},\qquad
+b=q_1^{\beta_1}\cdots q_s^{\beta_s},
+\]
+其中对所有 $i,j$ 都有 $p_i\ne q_j$。又因为 $c$ 同时是 $a,b$ 的倍数，所以
+\[
+c=p_1^{\alpha_1}\cdots p_r^{\alpha_r}k
+ =q_1^{\beta_1}\cdots q_s^{\beta_s}m.
+\]
+由素因子分解的唯一性，$k$ 必须能被
+$q_1^{\beta_1}\cdots q_s^{\beta_s}=b$ 整除，而 $m$ 必须能被
+$p_1^{\alpha_1}\cdots p_r^{\alpha_r}=a$ 整除。因此 $ab\mid c$。
+
+再证明 (c)。设 $ac=bd$，其中 $d$ 是整数。于是
+\[
+ac=p_1^{\alpha_1}\cdots p_r^{\alpha_r}c
+=bd=q_1^{\beta_1}\cdots q_s^{\beta_s}d.
+\]
+由于 $a$ 的素因子不包含 $b$ 的任何素因子，根据素因子分解的唯一性，$c$ 必须能被
+$q_1^{\beta_1}\cdots q_s^{\beta_s}=b$ 整除。
+
+最后，(d) 由定理 1.2.5 立即得出。\qedzh
+
+下面的结论极为重要。它的确切作者尚不清楚，但最早记载这一结果的著作可能出自孙子\footnote{原书注：孙子（约公元 3—5 世纪）是中国数学家与天文学家，研究过丢番图方程。他所著的《孙子算经》包含中国剩余定理等内容。}。
+
+\statement{定理 1.2.6（中国剩余定理）}
+设 $a,b$ 是互素的两个正整数，且 $0\le r<a$、$0\le s<b$。那么存在唯一整数 $N$，满足 $0\le N<ab$，并且
+\begin{equation}
+r=N\bmod a,\qquad s=N\bmod b,
+\tag{1.15}
+\end{equation}
+即 $N$ 除以 $a$ 的余数为 $r$，除以 $b$ 的余数为 $s$。
+
+\proofzh 首先证明满足这些条件的整数 $N$ 至多有一个。反设存在两个这样的整数 $N_1,N_2$，满足 $0\le N_1<ab$、$0\le N_2<ab$，并且
+\[
+\begin{aligned}
+r&=N_1\bmod a,&s&=N_1\bmod b,\\
+r&=N_2\bmod a,&s&=N_2\bmod b.
+\end{aligned}
+\]
+不失一般性，可设 $N_1>N_2$。那么 $M=N_1-N_2$ 满足 $0<M<ab$，且
+\begin{equation}
+0=M\bmod a,\qquad 0=M\bmod b.
+\tag{1.16}
+\end{equation}
+根据引理 1.2.1(b)，式 (1.16) 意味着 $M$ 能被 $ab$ 整除，因此 $M=0$，从而 $N_1=N_2$。\tnote{原书先假设 $N_1>N_2$，再由 $ab\mid M$ 且 $0\le M<ab$ 推得 $M=0$；这与严格不等式 $M>0$ 构成反证，足以证明唯一性。}
+
+现在暂不考虑 $0\le N<ab$ 的限制，只需寻找满足 $N\bmod a=r$、$N\bmod b=s$ 的整数 $N$。由定理 1.2.4，存在整数 $m,n$，使
+\[
+1=\gcd(a,b)=ma+nb.
+\]
+两端乘以 $r-s$，可得
+\[
+r-s=(r-s)ma+(r-s)nb=m'a+n'b.
+\]
+于是定义
+\[
+N=r-m'a=s+n'b.
+\]
+显然，它满足式 (1.15)。如果 $N$ 不满足 $0\le N<ab$，则将 $N$ 除以 $ab$，得到 $N=q\,ab+N_1$，其中 $0\le N_1<ab$。由于 $N_1$ 与 $N$ 除以 $a$ 和除以 $b$ 的余数分别相同，$N_1$ 也满足式 (1.15)。定理得证。\qedzh
+
+\statement{例 1.2.4} 求满足
+\[
+5=N\bmod991,\qquad 8=N\bmod441
+\]
+的最小正整数 $N$。
+
+利用扩展欧几里得算法，得到
+\[
+\begin{array}{r|r r|r}
+991&1&0&\\
+441&0&1&2\\
+109&1&-2&4\\
+5&-4&9&21\\
+4&85&-191&1\\
+1&-89&200&4\\
+0&&&
+\end{array}
+\]
+于是
+\[
+1=(-89)\cdot991+200\cdot441.
+\]
+又因为
+\[
+8-5=3=(-267)\cdot991+600\cdot441,
+\]
+可以取
+\[
+N=-264592=8-600\cdot441=5+(-267)\cdot991.
+\]
+这个整数满足两项余数条件，但不在 $0$ 与
+$437031=991\cdot441$ 之间。对 $N$ 除以 $437031$ 求余：
+\[
+-264592=(-1)\cdot437031+172439.
+\]
+因此，所求最小正整数为 $N_1=172439$。
+
+\subsubsection*{习题（第 1.2.3 节）}
+\begin{enumerate}
+\item 利用扩展欧几里得算法求出 $3773$ 与 $3596$ 的最大公约数 $d$，并求整数 $x,y$，使得 $d=3773x+3596y$。
+\item 利用扩展欧几里得算法，至少找出一组满足 $1840x+1995y=5$ 的整数对 $(x,y)$，以及至少三组满足 $1840z+1995w=-10$ 的整数对 $(z,w)$。
+\item 设 $a,b,c,d$ 为非负整数，其中 $c>1,d>1$。假设存在整数 $N$，使得
+\[
+a=N\bmod c,\qquad b=N\bmod d.
+\]
+证明：$a-b$ 是 $\gcd(c,d)$ 的倍数。
+\item \begin{enumerate}[label=(\alph*)]
+\item 求任意一个整数 $y$，使得
+\[
+y=9\bmod26,\qquad y=35\bmod68.
+\]
+（注意：$26$ 和 $68$ 并不互素。）
+\item 求唯一整数 $x$，使 $0\le x<3550$，并且
+\[
+x=4\bmod50,\qquad x=19\bmod71.
+\]
+\end{enumerate}
+\item \begin{enumerate}[label=(\alph*)]
+\item 证明：不存在整数 $x,y$，使得 $1840x+1995y=3$。
+\item 设 $a,b$ 是非零整数。描述所有使方程 $ax+by=c$ 有整数解 $x,y$ 的整数 $c$ 所构成的集合。
+\end{enumerate}
+\item[$6^{\circ}$.] 找出三个连续的正整数，使它们都不是无平方因子数。（回顾：若正整数 $n$ 不被任意 $m>1$ 的平方 $m^2$ 整除，则称 $n$ 为\textbf{无平方因子数}。）
+\end{enumerate}
