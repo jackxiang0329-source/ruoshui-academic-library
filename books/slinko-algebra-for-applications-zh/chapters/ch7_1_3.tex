@@ -1,0 +1,186 @@
+% 原著印刷第198—202页；PDF物理第209—213页。
+\subsection{最小距离、最小重量与线性码}
+
+设 $C=(E,D)$ 为一个二元 $(m,n)$ 码，其中
+$E:\mathbb Z_2^m\to\mathbb Z_2^n$ 为编码函数，
+$D:\mathbb Z_2^n\to\mathbb Z_2^m$ 为最近邻解码函数，满足
+$D(E(\mathbf x))=\mathbf x$。前面已经看到，码字集合
+$E(\mathbb Z_2^m)$ 是至关重要的对象，因此常将它直接视作码本身，仍记为 $C$。码字在 $\mathbb Z_2^n$ 中分布得越均匀越好，其中最重要的量是任意两个不同码字的最小距离
+\[
+d_{\min}(C)=\min_{\substack{\mathbf a,\mathbf b\in C\\
+\mathbf a\ne\mathbf b}}d(\mathbf a,\mathbf b).
+\]
+
+\statement{定理 7.1.5} 码 $C$ 能检测任意不超过 $k$ 个位置错误，当且仅当
+$d_{\min}(C)\ge k+1$；能纠正任意不超过 $k$ 个位置错误，当且仅当
+$d_{\min}(C)\ge2k+1$。
+
+下表给出最小码距不同时所能保证的检测与纠正能力。
+\begin{center}\small
+\begin{tabular}{c|*{9}{c}}
+\toprule
+$d_{\min}$&1&2&3&4&5&6&7&8&9\\\midrule
+可检测错误数&0&1&2&3&4&5&6&7&8\\
+可纠正错误数&0&0&1&1&2&2&3&3&4\\\bottomrule
+\end{tabular}
+\end{center}
+
+下面看几个例子。
+
+\statement{例 7.1.6} 设
+\[
+H_1=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+H_{r+1}=\begin{pmatrix}H_r&H_r\\H_r&-H_r\end{pmatrix}.
+\]
+于是 $H_r$ 是 $2^r\times2^r$ 阶矩阵。例如
+\[
+H_2=\begin{pmatrix}
+1&1&1&1\\
+1&-1&1&-1\\
+1&1&-1&-1\\
+1&-1&-1&1
+\end{pmatrix},
+\]
+以及
+\[
+H_3=\begin{pmatrix}
+1&1&1&1&1&1&1&1\\
+1&-1&1&-1&1&-1&1&-1\\
+1&1&-1&-1&1&1&-1&-1\\
+1&-1&-1&1&1&-1&-1&1\\
+1&1&1&1&-1&-1&-1&-1\\
+1&-1&1&-1&-1&1&-1&1\\
+1&1&-1&-1&-1&-1&1&1\\
+1&-1&-1&1&-1&1&1&-1
+\end{pmatrix}.
+\]
+可用数学归纳法证明，$H_r$ 的任何两行都正交，且每行与自身的内积为 $2^r$，等价于
+\begin{equation}
+H_rH_r^{\mathsf T}=2^r I_{2^r}.
+\tag{7.2}
+\end{equation}
+\tnote{原书此处将式 (7.2) 排成 $H_nH_n^{\mathsf T}=nI_n$，与前文“$H_n$ 是 $2^n$ 阶矩阵”矛盾。对这里的递推矩阵，正确右端是 $2^nI_{2^n}$；一般 $N$ 阶 Hadamard 矩阵则是 $HH^{\mathsf T}=NI_N$。}
+
+\statement{定义 7.1.6} 一个元素都属于
+$\{+1,-1\}$，并满足
+$HH^{\mathsf T}=NI_N$ 的 $N\times N$ 矩阵 $H$ 称为\textbf{Hadamard 矩阵}。
+
+$H_r$ 各行两两正交，意味着任意两行在 $2^{r-1}$ 个位置上相同，在另外 $2^{r-1}$ 个位置上不同。将每个 $-1$ 替换成 $0$，便得到最小距离为 $2^{r-1}$ 的二元向量集合。例如对上面的 $H_3$，得到八个长度为 $8$、两两距离为 $4$ 的向量。它们可构成以下码：
+\[
+\begin{array}{rcl@{\qquad}rcl}
+(000)&\mapsto&(11111111)&(100)&\mapsto&(10101010)\\
+(010)&\mapsto&(11001100)&(001)&\mapsto&(10011001)\\
+(110)&\mapsto&(11110000)&(101)&\mapsto&(10100101)\\
+(011)&\mapsto&(11000011)&(111)&\mapsto&(10010110).
+\end{array}
+\]
+因此得到最小距离为 $4$ 的 $(3,8)$ 码。实际上还可以做得更好，见下一道独立习题。
+
+\statement{习题 7.1.1} 取矩阵
+$\begin{pmatrix}H_3\\-H_3\end{pmatrix}$，
+把其中每个 $-1$ 替换成 $0$，得到十六个向量。证明这些向量可以构造一个最小距离为 $4$ 的 $(4,8)$ 码。
+
+1969 年，水手号（Mariner）航天器把图片传回地球时，使用矩阵 $H_5$ 构造了 $64$ 个长度为 $32$、最小距离为 $16$ 的码字。每个像素的灰度由 $6$ 位二进制数表示，再映射到 $64$ 个码字之一发送。这种码能够纠正任意最多 $7$ 个位置错误。由于水手号信号较弱，纠错功能十分必要。
+
+还定义码的\textbf{最小重量}：
+\[
+\operatorname{wt}_{\min}(C)
+=\min_{\substack{\mathbf a\in C\\\mathbf a\ne0}}
+\operatorname{wt}(\mathbf a).
+\]
+在线性码中，这一概念尤其重要。
+
+回顾子空间的定义：设 $F$ 为域、$V$ 为其上的向量空间。若 $W\subseteq V$ 对所有 $\mathbf u,\mathbf v\in W$ 与所有
+$\alpha,\beta\in F$ 都满足
+$\alpha\mathbf u+\beta\mathbf v\in W$，则 $W$ 是 $V$ 的子空间。
+
+\statement{习题 7.1.2} 设 $W$ 为 $\mathbb Z_2^n$ 中坐标和为 $0$ 的全部向量。证明 $W$ 是 $\mathbb Z_2^n$ 的一个子空间。
+
+\statement{定义 7.1.7} 若二元 $(m,n)$ 码 $C=(E,D)$ 的编码函数
+$E:\mathbb Z_2^m\to\mathbb Z_2^n$
+为线性变换，则称 $C$ 为\textbf{线性码}。在域 $\mathbb Z_2$ 上，这等价于对所有 $\mathbf x,\mathbf y$ 有
+\[
+E(\mathbf x+\mathbf y)=E(\mathbf x)+E(\mathbf y).
+\]
+
+\statement{习题 7.1.3} 证明奇偶校验码是线性码。
+
+\statement{命题 7.1.3} 任意线性码的码字集合 $C$ 是
+$\mathbb Z_2^n$ 的子空间，特别地，零向量 $0$ 一定是码字。
+
+\proofzh 因为系数来自 $\mathbb Z_2$，只要检查对加法封闭即可。取码字
+$\mathbf b=E(\mathbf x)$、
+$\mathbf c=E(\mathbf y)$，则
+\[
+\mathbf b+\mathbf c=E(\mathbf x)+E(\mathbf y)
+=E(\mathbf x+\mathbf y)\in C.
+\]
+特别地 $0=\mathbf b+\mathbf b\in C$。\qedzh
+
+\statement{定理 7.1.6} 对任意线性码 $C$，有
+\[
+d_{\min}(C)=\operatorname{wt}_{\min}(C).
+\]
+
+\proofzh 若 $d_{\min}(C)=d(\mathbf a,\mathbf b)$，由引理 7.1.1，
+\[
+d(\mathbf a,\mathbf b)
+=\operatorname{wt}(\mathbf a+\mathbf b).
+\]
+由于 $\mathbf a+\mathbf b$ 是非零码字，
+$d_{\min}(C)\ge\operatorname{wt}_{\min}(C)$。
+
+反过来，若 $\operatorname{wt}_{\min}(C)=\operatorname{wt}(\mathbf a)$，由于 $0,\mathbf a\in C$，有
+\[
+\operatorname{wt}(\mathbf a)=d(0,\mathbf a)\ge d_{\min}(C).
+\]
+合并两式即得。\qedzh
+
+这个定理非常有用。$(m,n)$ 码共有 $M=2^m$ 个码字，直接枚举所有不同码字对求最小距离需
+$M(M-1)/2$ 次距离计算，而求非零码字的最小重量只需约 $M$ 次重量计算。
+
+\statement{例 7.1.7} 考虑由下表定义的 $(3,6)$ 码：
+\[
+\begin{array}{c|c}
+\text{消息}&\text{码字}\\\hline
+000&000000\\
+100&100100\\
+010&010111\\
+001&001011\\
+110&110011\\
+101&101111\\
+011&011100\\
+111&111000
+\end{array}
+\]
+其中码字分别是三个基本码字
+$\mathbf c_1=100100$、
+$\mathbf c_2=010111$、
+$\mathbf c_3=001011$
+的线性组合。显然该码线性，且
+\[
+C=\operatorname{span}\{\mathbf c_1,\mathbf c_2,\mathbf c_3\},
+\qquad
+d_{\min}(C)=\operatorname{wt}_{\min}(C)=2.
+\]
+
+\subsubsection*{习题（第 7.1.3 节）}
+\begin{enumerate}
+\item 用归纳法证明递推得到的 $H_1,H_2,\ldots$ 都是 Hadamard 矩阵。
+\item 若 $H$ 是 $N$ 阶 Hadamard 矩阵，把
+$\begin{pmatrix}H\\-H\end{pmatrix}$ 中的每个 $-1$ 替换为 $0$，证明所得矩阵的任意两行之间的汉明距离至少为 $N/2$。
+\item 对码 $C_1,C_2$，编码函数分别为
+\[
+\begin{aligned}
+E_1(a_1,a_2,a_3)
+&=(a_1,a_2,a_3,a_1+a_2,a_2+a_3,a_1+a_3,0),\\
+E_2(a_1,a_2,a_3)
+&=(a_1,a_2,a_3,a_1+a_2,a_2,a_1+a_2+a_3,1).
+\end{aligned}
+\]
+判断哪一个是线性码，哪一个不是。
+\item 证明对任意二元线性码，要么所有码字重量均为偶数，要么恰有一半码字重量为偶数。
+\item[$5^\circ$.] 证明：若存在 $N$ 阶 Hadamard 矩阵，则 $N=1$、$N=2$，或者 $4\mid N$。
+\item[$6^\circ$.] 证明对任意二元线性码，要么所有码字的首坐标均为 $0$，要么恰有一半码字的首坐标为 $0$。
+\end{enumerate}
