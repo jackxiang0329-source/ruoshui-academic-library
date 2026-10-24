@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563/563道编号题完成中文初译，第一卷168条原书提示、234条答案评注按编号录入。第二卷第1—230题六轮重点专项质检已执行完毕，六轮新增86道不重复题目的实质修订；原著全文逐行终审、所有引文与完整PDF排版验收仍未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—12章奇数题答案/提示375条已去重并按章输入主文件；第13—19章答案及书末索引待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—13章奇数题答案/提示421条已单套按章输入主文件；第14—19章答案与书末索引待译。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—12章奇数题答案/提示375条已去重并按章输入主文件；第13—19章答案及书末索引待译。
+**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—13章奇数题答案/提示421条已单套按章输入主文件；第14—19章答案与书末索引待译。
 
-**质检说明：** 主文件保留唯一答案路径，第1—12章共375条原著奇数题答案或提示均已输入；第11—12章55条编号连续无重漏，TeX环境/花括号静态检查通过；修正12.21原著平方符号印误，核验12.41前提、12.29与12.51代数式；全书数学终审、插图与XeLaTeX/A4 PDF仍未验收。
+**质检说明：** 第13章新增46条13.1—13.91奇数题答案（PDF物理587—593页），含13.33原著下标误印修正、13.43不同元音的题意明确、13.75必要下标范围修正；累计421条答案。第13章题号、TeX环境及10组计数公式局部核验通过；全书逐题终审、原图与三轮XeLaTeX/A4 PDF验收未完成。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
