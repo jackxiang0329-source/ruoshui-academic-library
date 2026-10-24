@@ -1,0 +1,166 @@
+% Slinko, Algebra for Applications (2020), §2.1.3, printed pp.47--51.
+\subsection{希尔密码系统}
+
+下面介绍稍复杂的一种加密方法，称为\textbf{希尔密码}（Hill cipher），由莱斯特·希尔（Lester S.~Hill）于 1929 年发明。它不是逐个代换字母，而是代换长度固定为 $m$ 的字母块。整个消息被划分为长度为 $m$ 的若干块，每块分别加密。
+
+该密码系统的密钥是 $\mathbb Z_{26}$ 上一个可逆的 $m\times m$ 矩阵。矩阵加法和乘法均通过模 $26$ 运算定义。既然不再使用别的运算，继续用 $\oplus,\odot$ 表示模运算就不方便了，下文统一采用通常的加法、乘法符号。
+
+为简单起见，我们考虑 $m=2$，即字母对与 $2\times2$ 矩阵。设密钥矩阵为
+\[
+K=\begin{bmatrix}a&b\\c&d\end{bmatrix}.
+\]
+对字母对 $(P_1,P_2)$ 的加密过程为
+\[
+(P_1,P_2)\longmapsto
+\begin{bmatrix}x_1\\x_2\end{bmatrix}
+\longmapsto
+K\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=\begin{bmatrix}y_1\\y_2\end{bmatrix}
+\longmapsto(C_1,C_2),
+\]
+其中 $x_1,x_2$ 是 $P_1,P_2$ 的数值编码，$y_1,y_2$ 是密文字母 $C_1,C_2$ 的数值编码。要求 $K$ 可逆，是为了能由 $y_1,y_2$ 唯一恢复 $x_1,x_2$。
+
+\statement{例 2.1.1} 设
+\[
+K=\begin{bmatrix}3&3\\2&5\end{bmatrix},
+\]
+明文为 \texttt{HELP}。它由两个字母对组成：
+\[
+\texttt{HELP}\longmapsto
+\begin{bmatrix}\mathrm H\\\mathrm E\end{bmatrix},
+\begin{bmatrix}\mathrm L\\\mathrm P\end{bmatrix}
+\longmapsto
+\begin{bmatrix}7\\4\end{bmatrix},
+\begin{bmatrix}11\\15\end{bmatrix}.
+\]
+计算模 $26$ 的矩阵乘法：
+\[
+\begin{bmatrix}3&3\\2&5\end{bmatrix}
+\begin{bmatrix}7\\4\end{bmatrix}
+=\begin{bmatrix}7\\8\end{bmatrix},\qquad
+\begin{bmatrix}3&3\\2&5\end{bmatrix}
+\begin{bmatrix}11\\15\end{bmatrix}
+=\begin{bmatrix}0\\19\end{bmatrix}.
+\]
+再将两列分别译为字母对
+$\binom{\mathrm H}{\mathrm I}$、$\binom{\mathrm A}{\mathrm T}$，得到密文 \texttt{HIAT}。
+
+矩阵 $K$ 可逆，因此存在 $K^{-1}$，满足
+$KK^{-1}=K^{-1}K=I_2$，其中 $I_2$ 为二阶单位矩阵。于是
+\[
+K^{-1}K\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=I_2\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=\begin{bmatrix}x_1\\x_2\end{bmatrix},
+\]
+说明可以解密。计算逆矩阵：
+\[
+K^{-1}
+=9^{-1}\begin{bmatrix}5&23\\24&3\end{bmatrix}
+=3\begin{bmatrix}5&23\\24&3\end{bmatrix}
+=\begin{bmatrix}15&17\\20&9\end{bmatrix}.
+\]
+现在解密 \texttt{HIAT}，其数值编码为
+$\binom{7}{8}$、$\binom{0}{19}$。于是
+\[
+\begin{bmatrix}15&17\\20&9\end{bmatrix}
+\begin{bmatrix}7\\8\end{bmatrix}
+=\begin{bmatrix}7\\4\end{bmatrix},\qquad
+\begin{bmatrix}15&17\\20&9\end{bmatrix}
+\begin{bmatrix}0\\19\end{bmatrix}
+=\begin{bmatrix}11\\15\end{bmatrix}.
+\]
+对应的字母列为 $\binom{\mathrm H}{\mathrm E}$、
+$\binom{\mathrm L}{\mathrm P}$，因此恢复原明文 \texttt{HELP}。
+
+我们需要一个判定 $\mathbb Z_{26}$ 上矩阵可逆性的准则。在实数域上，标准准则是行列式不为零。由于 $\mathbb Z_{26}$ 含有零因子，必须稍加修改。
+
+\statement{定理 2.1.1} $\mathbb Z_{26}$ 上的 $n\times n$ 矩阵 $K$ 可逆，当且仅当 $\det(K)$ 是 $\mathbb Z_{26}$ 中的可逆元。
+
+\proofzh 这里只证明 $n=2$ 的情形。设
+\[
+K=\begin{bmatrix}a&b\\c&d\end{bmatrix},
+\qquad \Delta=\det(K)=ad-bc.
+\]
+直接计算得
+\begin{equation}
+\begin{bmatrix}a&b\\c&d\end{bmatrix}
+\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+=\begin{bmatrix}\Delta&0\\0&\Delta\end{bmatrix}.
+\tag{2.1}
+\end{equation}
+若 $\Delta$ 是零因子，设 $\Delta\gamma=0$，其中 $\gamma\ne0$。则
+\[
+K\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+\begin{bmatrix}\gamma&0\\0&\gamma\end{bmatrix}=0.
+\]
+记后两个矩阵之积为
+\[
+L=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+\begin{bmatrix}\gamma&0\\0&\gamma\end{bmatrix}.
+\]
+若 $L\ne0$，那么 $KL=0$，说明 $K$ 是左零因子；仿照引理 1.4.2，$K$ 不可能可逆。反之，如果
+\[
+L=\begin{bmatrix}\gamma d&-\gamma b\\-\gamma c&\gamma a\end{bmatrix}
+=0,
+\]
+那么 $\gamma a=\gamma b=\gamma c=\gamma d=0$，因此
+\[
+K\begin{bmatrix}\gamma&0\\0&\gamma\end{bmatrix}=0.
+\]
+因为 $\gamma\ne0$，右侧的标量矩阵非零，所以 $K$ 仍是左零因子，因而不可逆。\tnote{原书在第二种情况下以“$K$ 是左零因子”结束；上式把非零见证矩阵写明，以补足论证。}
+
+另一方面，由式 (2.1)，如果 $\Delta$ 可逆，则
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}
+=\Delta^{-1}
+\begin{bmatrix}d&-b\\-c&a\end{bmatrix},
+\]
+确实是逆矩阵。\qedzh
+
+希尔密码不被认为是安全的，尤其容易遭受\textbf{已知明文攻击}。如果一个 $k\times k$ 矩阵 $K$ 为密钥，通常只要知道明文片段 $m_1,\ldots,m_k$ 分别被加密为 $c_1,\ldots,c_k$ 就足够了。具体地，令矩阵 $X$ 的第 $i$ 列是明文片段 $m_i$ 的数值编码，矩阵 $Y$ 的第 $i$ 列是密文片段 $c_i$ 的编码，则 $Y=KX$。当 $X$ 可逆时，
+\[
+K=YX^{-1}.
+\]
+少数情况下，$X$ 可能退化，此时不能准确求出 $K$，但依然能获得关于它的大量信息。
+
+在研究如何破译密码的\textbf{密码分析学}中，经常使用所谓的\emph{crib}（猜测明文）方法。这个术语由布莱切利园的密码分析员提出，意为怀疑某段密文对应的明文。例如，英语文本很可能包含单词 \texttt{that}，而信件往往以 \texttt{dear} 开头。
+
+\subsubsection*{习题（第 2.1.3 节）}
+\begin{enumerate}
+\item \begin{enumerate}[label=(\alph*)]
+\item 考虑 $\mathbb Z_{26}$ 上的两个矩阵
+\[
+\begin{bmatrix}1&12\\12&1\end{bmatrix},\qquad
+\begin{bmatrix}1&6\\6&1\end{bmatrix}.
+\]
+哪一个可逆，哪一个不可逆？求出可逆矩阵的逆矩阵。
+\item 以 (a) 中的可逆矩阵 $M$ 为希尔密码密钥，加密 \texttt{YEAR} 并解密 \texttt{ROLK}。
+\end{enumerate}
+\item 在密钥为
+\[
+K=\begin{bmatrix}11&12\\12&11\end{bmatrix}
+\]
+的希尔密码系统中，求所有经两次加密后保持不变的字母对 \texttt{XY}。也就是说，\texttt{XY} 首先变为 \texttt{ZT}，再对 \texttt{ZT} 加密后得到原来的 \texttt{XY}。
+\item 截获如下密文：
+\begin{center}\texttt{NWOLBOTEPEHKICNSHR}。\end{center}
+已知它由 $2\times2$ 矩阵的希尔密码加密，且明文前四个字母是 \texttt{DEAR}。求秘密密钥并恢复整条消息。
+\item 希尔密码的密钥是 $\mathbb Z_{26}$ 上的矩阵
+\[
+K=\begin{bmatrix}
+1&2&3&4&5\\
+9&11&18&12&4\\
+1&2&8&23&3\\
+7&14&21&5&1\\
+5&20&6&5&0
+\end{bmatrix}.
+\]
+用 \GAP{} 解密下列消息：
+\begin{center}\ttfamily\small
+WGVUUTGEPVRIMFTXMXMHCYTNGYMJJE
+
+EZKEWHLQQISDJYJCTYEUBYKFBWPBBE
+\end{center}
+\item （需要较高阶线性代数知识）证明：$\mathbb Z_{26}$ 上一个 $n\times n$ 方阵 $A$ 可逆，当且仅当它的行列式 $\det(A)$ 在 $\mathbb Z_{26}$ 中可逆。
+\item[$6^\circ$.] 随机生成 $\mathbb Z_{26}$ 上一个 $4\times4$ 可逆矩阵 $K$，以它作为密钥对自选消息加密，再解密还原。
+\item[$7^\circ$.] Eve 偷听使用希尔密码通信的 Ark、Pip、Tom 三人之间的消息。她发现他们把消息分为三个字母一组，并且姓名 \texttt{ARK}、\texttt{PIP}、\texttt{TOM} 分别被加密为 \texttt{GCB}、\texttt{APM}、\texttt{BWZ}。求所用的密钥矩阵 $K$。
+\end{enumerate}
