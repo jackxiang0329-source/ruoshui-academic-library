@@ -552,3 +552,10 @@ f'(x)=f(x−1)f'(1)=[f'(1)/f(1)]f(x)，
 按原书PDF第136—137页真正打印图像核对原先未完全确认的公式，确证第83题高阶Stirling分母实印5140，应为51840；第95题渐近式实印3/n²，应为3/n³。两处都不是OCR问题，且译稿此前虽然采取正确数学公式但没有完整保留作者真实原印。已改动chapters/volume1-original-answers-070-098.tex，将作者错误原式与正确推导分别收录，调整quality-check.md和source-completeness-progress.md的历史“疑似”记录，并在qa/verify_volume1_crosschapter.py新加源文/数学防回退。
 
 本轮独立用SymPy形式幂级数得到1+t/12+t²/288−139t³/51840+O(t⁴)，以有理数计算复核95题渐近比值。未拿这些局部计算冒充全卷XeLaTeX、PDF全图以及333题出版级严格质检。后续继续确认仍存疑的印刷公式、清理全卷前后冲突并定位工作流实际失败环节。
+
+
+## 2026-10-24 第一卷第三轮全卷综合质量检查
+
+本轮新确认并直接修订三类质量问题：①源书Comment(79)的Euler和式确实漏因子2，补自足积分证明、关闭历史待核；②第248题作者原印两个梯度方向均反转，明确开三角形可微、闭三角形严格凸与唯一极小化，补完整证明与一个锐角三角形实际测试；③已纳入GitHub Actions的旧QA有“用两个特殊点的不等式证明整个集合不含原点”（第222题）和“仅比较z1、−z1就声称证明旋转不对称”（第243题）的无效检测，已替换为直接使用定义域的严密代数证据和可行性见证点。
+
+修改源文件为chapters/volume1-original-answers-070-098.tex、chapters/volume1-problems-242-259.tex、chapters/volume1-original-answers-240-257.tex，修改测试qa/verify_volume1_crosschapter.py、qa/verify_volume1_186_222.py、qa/verify_volume1_223_259.py和构建工作流。容器中复验79的4万项和式，222的24个有理数向量、243的精确旋转不对称点、248的梯度及附近严格增量，全部PASS。确认源文件远端已被更新，但Actions真实执行状态、全卷333题逐式数学复验和XeLaTeX/PDF逐页终验仍无法标记完成。
