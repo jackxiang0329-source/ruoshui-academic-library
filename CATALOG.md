@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道编号题完成中文初译，第一卷168条提示及234条答案评注按编号收录；继续以原PDF逐页核对遗漏的长篇作者答案。2026-10-24已补齐第二卷第219题第244—247页和第220题第248—250页作者原书完整解答与评注。全书其他原著页面、数学、原图及整书PDF出版终审仍未全部完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9轮原著答案录入完成：前言及第0—19章正文已完成中文初译，原著第1—15章及在线第16—19章实际提供的奇数编号答案/提示共567条已唯一接入主文件；第10轮参考文献、图表、索引及严格终审待推进。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第9轮原著答案录入完成：前言及第0—19章正文已完成中文初译，原著第1—15章及在线第16—19章实际提供的奇数编号答案/提示共567条已唯一接入主文件；第10轮参考文献、图表、索引及严格终审待推进。
+**翻译进度：** 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。
 
-**质检说明：** 第19章依据原著PDF物理612—613页录入14条精选答案及提示；19.1公理判定、19.13有限拓扑、19.27无限集交集反例、19.31原著提示与译校补证分离均已数学核验，累计567条原著答案/提示。题号及LaTeX结构静态检查通过；整书数学终审、图表、三轮XeLaTeX/A4 PDF验收尚未完成，远端Actions发现作业失败需另行修复。
+**质检说明：** 符号索引依据PDF物理617页录入80条；主题索引依据618—622页分五份录入407个主词条及349个分项，保留中英术语和原著印刷页码（非中文页码）。参考文献16条、出处33条并入主文件；静态引用及TeX环境配对通过，XeLaTeX三轮实编、长英文断行、图件及数学全面终审尚未完成。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
