@@ -163,6 +163,45 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertAlmostEqual(square.imag, 3 * math.sqrt(3) / 2)
         self.assertTrue(all(i * (i + 1) > 0 for i in range(1, 20)))
 
+    def test_18_10_density_bound_allows_exact_integer_endpoint(self):
+        # If nb is an integer, the intermediate lower bound is an equality:
+        # a < b - 1/n <= (ceil(nb)-1)/n < b.
+        a, b, n = 0.5, 1.0, 3
+        self.assertLess(1 / n, b - a)
+        m0 = math.ceil(n * b)
+        self.assertEqual(b - 1 / n, (m0 - 1) / n)
+        self.assertLess(a, (m0 - 1) / n)
+        self.assertLess((m0 - 1) / n, b)
+        content = (
+            BOOK / "chapters/ch18-ordered-completeness.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            r"a<b-\frac1n\le\frac{m_0-1}{n}<b.", content
+        )
+
+    def test_false_original_19_26_retained_and_explicitly_corrected(self):
+        # The identity map on a two-point indiscrete space is continuous
+        # but cannot be constant. All maps into an indiscrete codomain
+        # are continuous: preimages of its only opens are X or empty.
+        universe = frozenset({0, 1})
+        indiscrete_topology = {frozenset(), universe}
+        identity = {0: 0, 1: 1}
+        self.assertEqual(len(set(identity.values())), 2)
+        for open_set in indiscrete_topology:
+            inverse_image = frozenset(
+                point for point, value in identity.items()
+                if value in open_set
+            )
+            self.assertIn(inverse_image, indiscrete_topology)
+
+        source = (
+            BOOK / "chapters/ch19-exercises-b.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\item[\textbf{19.26}]", source)
+        self.assertIn("原著命题有误", source)
+        self.assertIn(r"f=\operatorname{id}_X", source)
+        self.assertIn("豪斯多夫空间", source)
+
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
             encoding="utf-8"
