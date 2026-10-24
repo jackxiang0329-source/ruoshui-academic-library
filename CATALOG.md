@@ -126,7 +126,7 @@
 
 **翻译进度：** 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。
 
-**质检说明：** S系列图质检推进至第6轮：继S9.1/S9.2/S9.6后，新增S9.3/S9.4并接入9.7/9.11解答；S9.3的24顶点36棱14面、每棱恰属两面及S9.4的两条12顶点哈密顿回路均经独立图论核对；新图未做XeLaTeX编译，正多边形实体尺度及原版透视仍待终审；S10剩余图及整书PDF终审尚未完成。
+**质检说明：** S系列解答插图质检推进至第7轮：新增第10章S10.3、S10.5、S10.8、S10.10四幅TikZ及题解引用；剪割中心对称、六面路线3√2、纸带面积6与n等分、正十二面体4色和正二十面体3色的对偶图证明已独立抽核；S10.8第二组原图折线、部分立体装配和旧图仍待精确终审，整书XeLaTeX/PDF终审尚未通过。本轮不在本地生成文件。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
