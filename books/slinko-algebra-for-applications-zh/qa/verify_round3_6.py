@@ -103,6 +103,11 @@ def check():
     assert gf2_divmod((1<<3)|(1<<1), (1<<1)|1)[1] == 0
     assert gf2_mul(f, (1<<1)) ^ gf2_mul(g, (1<<1)|1) == (1<<1)|1
 
+    # §5.1.7 source arithmetic erratum: lcm(f,g) = x^7+1, not
+    # x^7+x^6+x^5+x^4+x^2+1 as printed.
+    lcm_poly, rem = gf2_divmod(gf2_mul(f, g), (1<<1)|1)
+    assert rem == 0 and lcm_poly == (1<<7)|1
+
     # §5.1.2 Lagrange interpolation over F5.
     assert [(4*x*x+3) % 5 for x in (1,2,3)] == [2,4,4]
 
