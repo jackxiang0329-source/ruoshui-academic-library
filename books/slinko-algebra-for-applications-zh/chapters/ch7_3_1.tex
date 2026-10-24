@@ -1,0 +1,128 @@
+% 原著印刷正文第227—230页，PDF 第238—241页。
+\section{数字指纹码}
+
+宽带网络日益普及、计算能力与存储容量迅速增长，推动数字经济形成了全球性的内容与知识产权交易市场。但如果缺乏合适的保护手段，盗版也可能损害这一市场的运行。
+
+在电子环境中管理知识产权并不简单。一方面，内容所有者希望把作品出售给付费客户；另一方面，他们希望防止客户在此后非法分发内容。保护方法很多，其中一种是近年发展起来的\textbf{数字指纹码}，它利用组合与代数方法追踪非法复制的数据。其基本思想是：在软件、音乐或电影等产品中嵌入一个码字，使非法复制品携带能够追溯来源的信息。
+
+例如付费电视的广播信号一般经过加密，解密密钥只发给付费订户。如果发现非法解码器，就需要识别其密钥的来源。数字视频、文档和程序中的水印早已有应用；但是要防止多个恶意用户\emph{串通}，仍需要专门设计的指纹码。本节主要依据 Boneh 与 Shaw 的开创性论文 [5]，以及 Staddon、Stinson 与 Wei 的论文 [6]。\footnote{原书脚注说明：数字指纹（fingerprinting）与水印（watermarking）的术语区别，在相关文献中仍有争论。}
+
+\subsection{数字指纹的基础}
+
+可用多种办法将识别用户的码字嵌入通常以文件形式存在的数字内容。出售给用户的一份文件由一个特定向量
+$\mathbf x=(x_1,\ldots,x_n)\in\mathbb Z_q^n$
+描述，这个向量就是该副本的\textbf{指纹}。可以使用
+$C\subseteq\mathbb Z_q^n$
+作为可用指纹集合，称为\textbf{数字指纹码}（或水印码）。
+\tnote{这里 $\mathbb Z_q$ 只是 $q$ 种符号组成的字母表，不必是域；当 $q$ 为合数时不能把模 $q$ 整数环误称为域。}
+
+恶意用户联盟可能通过比较不同版本的文件（例如使用
+\texttt{diff} 命令）找出它们在何处不同，由此识别部分嵌入的指纹位置。由于这些位置在用户副本间有差别，联盟能发现某些指纹符号，但未必发现全部符号。联盟可能修改找到的位置，试图生成看起来属于其他某个用户、或者尚未出售的合法副本的指纹，以此诬陷无辜用户。
+
+内容所有者希望能识别制作盗版副本的联盟中至少一人，最基本的要求是不允许恶意联盟制造出某个无辜用户的完整合法指纹。不过必须假设串通联盟的人数不太多，这与纠错码只能保证处理有限数目的传输错误类似。
+
+下面引入形式定义。
+
+\statement{定义 7.3.1} 设 $X\subseteq\mathbb Z_q^n$。对位置
+$i$，定义\textbf{坐标投影}
+\[
+P_i(X)=\bigcup_{\mathbf x\in X}\{x_i\}.
+\]
+它就是 $X$ 中所有向量在第 $i$ 个位置可能出现的符号集合。
+
+\statement{例 7.3.1} 设
+\[
+X=\{\mathbf x,\mathbf y,\mathbf z\},\quad
+\mathbf x=(0\,1\,2\,3),\quad
+\mathbf y=(0\,0\,2\,2),\quad
+\mathbf z=(0\,1\,3\,1).
+\]
+则
+\[
+P_1(X)=\{0\},\quad
+P_2(X)=\{0,1\},\quad
+P_3(X)=\{2,3\},\quad
+P_4(X)=\{1,2,3\}.
+\]
+
+\statement{定义 7.3.2} 集合 $X$ 的\textbf{包络}定义为
+\[
+\operatorname{desc}(X)
+=\{\mathbf y\in\mathbb Z_q^n:
+y_i\in P_i(X)\text{ 对所有 }i\text{ 成立}\}.
+\]
+包络中的元素称为 $X$ 的\textbf{后代}，而 $X$ 中的元素称为它们的\textbf{亲本}。显然
+$X\subseteq\operatorname{desc}(X)$。
+
+后代向量的每个坐标都取自某个亲本，但不同位置可以来自不同亲本。例如在例 7.3.1 中，
+$(0\,0\,3\,3)\in\operatorname{desc}(X)$，
+而 $(0\,2\,2\,2)$ 则不属于包络。
+
+\statement{定义 7.3.3} 对正整数 $w$，定义\textbf{限制包络}
+\[
+\operatorname{desc}_w(X)
+=\bigcup_{\substack{Y\subseteq X\\|Y|=w}}
+\operatorname{desc}(Y).
+\]
+它由 $X$ 的全部 $w$ 元子集所能生成的后代组成。
+
+\statement{例 7.3.2} 设
+\[
+X=\{\mathbf x,\mathbf y,\mathbf z\},\quad
+\mathbf x=(1\,0\,0),\
+\mathbf y=(0\,1\,0),\
+\mathbf z=(0\,0\,1).
+\]
+那么全部三位二元向量都是 $X$ 的后代，即
+$\operatorname{desc}(X)=\mathbb Z_2^3$。但
+$(1\,1\,1)\notin\operatorname{desc}_2(X)$。
+
+\statement{例 7.3.3} 设指纹码 $C\subseteq\mathbb Z_4^4$ 由下列六个码字组成：
+\[
+\begin{array}{lll}
+\mathbf u=(0\,1\,2\,3),&
+\mathbf v=(1\,2\,3\,0),&
+\mathbf w=(2\,3\,0\,1),\\
+\mathbf x=(3\,0\,1\,2),&
+\mathbf y=(0\,0\,0\,0),&
+\mathbf z=(1\,1\,1\,1).
+\end{array}
+\]
+三人联盟
+$X=\{\mathbf v,\mathbf y,\mathbf z\}$
+可以生成后代
+$\mathbf s=(0\,2\,1\,1)$，但不能生成
+$\mathbf t=(2\,0\,1\,1)$。并且
+\[
+\mathbf s\in\operatorname{desc}_3(X),
+\qquad
+\mathbf s\notin\operatorname{desc}_2(C).
+\]
+说明最后一项：要由两个码字产生 $\mathbf s$，为取得第一个坐标 $0$，至少一个必须是 $\mathbf u$ 或 $\mathbf y$。但是这两者的第二坐标都不是 $2$，因此第二个码字只能是 $\mathbf v$。而
+$\mathbf v$ 分别与 $\mathbf u$、$\mathbf y$ 组成的两个候选对，其第四坐标均无法提供 $\mathbf s$ 所需的 $1$。所以任何两人联盟都不能生成 $\mathbf s$。
+
+\subsubsection*{习题（第 7.3.1 节）}
+\begin{enumerate}
+\item 设 $X=\{\mathbf x_1,\mathbf x_2,\mathbf x_3\}$，其中
+\[
+\begin{aligned}
+\mathbf x_1&=(1\,1\,1\,0\,0\,0\,2\,2\,2),\\
+\mathbf x_2&=(1\,1\,2\,2\,0\,0\,1\,1\,2),\\
+\mathbf x_3&=(1\,2\,2\,0\,2\,0\,1\,2\,0).
+\end{aligned}
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $P_i(X)$（$i=1,2,3$）；
+\item 求包络 $\operatorname{desc}(X)$ 的元素数；
+\item 写出一个属于 $\operatorname{desc}_2(X)$、却不能唯一识别其亲本的向量。
+\end{enumerate}
+\item 举例说明：存在 $|X|>1$ 的向量集合，满足
+$\operatorname{desc}(X)=X$。
+\item 设
+$X=\{\mathbf x_1,\ldots,\mathbf x_s\}$，
+$|P_i(X)|=m_i$（$i=1,\ldots,n$）。证明
+\[
+|\operatorname{desc}(X)|=m_1\cdots m_n.
+\]
+\tnote{原书最后一题将 $P_i(X)$ 与其基数混用，写成 $P_i(X)=m_i$。译稿明确为 $|P_i(X)|=m_i$。}
+\end{enumerate}
