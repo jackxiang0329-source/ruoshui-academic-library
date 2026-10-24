@@ -142,7 +142,7 @@
 
 **翻译进度：** 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。
 
-**质检说明：** 符号索引依据PDF物理617页录入80条；主题索引依据618—622页分五份录入407个主词条及349个分项，保留中英术语和原著印刷页码（非中文页码）。参考文献16条、出处33条并入主文件；静态引用及TeX环境配对通过，XeLaTeX三轮实编、长英文断行、图件及数学全面终审尚未完成。
+**质检说明：** 原著奇数题答案/提示567条、参考文献16、出处33、符号索引80、主题索引主词条407/分项349已录入。新增项目专属Python标准库6组静态/复数公式回归检查，并接入目标书籍XeLaTeX前置流程；第18—19章10份源码手工静态结构复核通过。GitHub Actions任务仍在步骤启动前失败且日志404，脚本与整书编译尚无实际CI通过记录；数学逐题终审、图件、三轮XeLaTeX、A4排版和独立复编待验收。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
