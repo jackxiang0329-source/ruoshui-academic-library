@@ -321,3 +321,14 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - **自动防回退**：新增[第一卷全章节关联检查](qa/verify_volume1_crosschapter.py)，并加入[构建工作流](../../.github/workflows/build-pdf.yml)的数学质检阶段。容器内实际运行独立数学分支通过，远端源码逐份的静态计数也已完成，但这不代表整个新脚本在GitHub Actions上成功执行。
 
 本轮仅能判定**编号和源章交叉引用的结构层已核对**。完整数学证明、全文中文终校、插图TikZ、三轮XeLaTeX和PDF逐页出版验收仍须单独完成。详见[完整性进度](source-completeness-progress.md)、[勘误](errata.md)与[全卷质量记录](quality-check.md)。
+
+
+## 全卷综合质检第二轮：原印83、95题数值差异确认（2026-10-24）
+
+此次继续核查以前因PDF公式文本层与真实印字差异而留有“待确认”的作者公式。使用原著高分辨率页面图像，确定了两项原书数学印刷错误，均已直接修订到相应的原作者答案/评注译文中：
+
+- **第83题（原著PDF物理136页，作者Comment）**：真正印刷分母为5140，正确应为51840，即Stirling展开中的 -139/(51840n³)。已用对数Stirling展开指数化、精确有理数和SymPy级数独立验证。原历史“可能OCR误读”结论已撤销；原题初等估计仍正确。
+- **第95题（原著PDF物理137页，作者Answer）**：真正印刷u_n~3/n²，而原书给出的正确有理式u_n=6/[n(n+1)(2n+1)]要求u_n~3/n³。旧中文稿已使用n³但未说明原印是n²；现在保留原印、修正及严格极限推导。原作者级数收敛与最后求和仍正确。
+- **代码质检**：扩充[第一卷跨章节核验](qa/verify_volume1_crosschapter.py)，加入83的Stirling有理系数、95的渐近比值以及两项原版错误印式与正确式的静态回归。相关数学计算已在容器实际执行并通过；源文件已推送GitHub。此结论不能替代全卷333题完整数学证明、GitHub Actions成功运行或XeLaTeX/PDF终验。
+
+详细见[勘误](errata.md)、[质量台账](quality-check.md)和[综合进度](progress.md)。后续仍需要继续处理源印差异、已知质量债务及真实PDF构建结果。
