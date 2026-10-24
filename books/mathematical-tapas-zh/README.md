@@ -193,3 +193,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 原著物理199—201页已逐页核对。第194题补回原版积分（1）—（3）、Gaussian提示和独立Steiner/Tonelli证明，明确退化线段需使用广义周长（见chapters/volume2-supplement-194.tex）。第195题恢复原作者的数学题设、全部编号、原答与提示，新增Carathéodory严格证明和原书错误式（3）的确切量词反例（见chapters/volume2-supplement-195.tex）。两个证明均标记为译者补证而非作者已有答案。
 
 数学脚本qa/verify_194_195.py已本地运行成功并加入CI；A4中文公式片段qa/smoke_194_195.tex已经两遍XeLaTeX编译及PDF目视核验，两个Git blob与本地实际文件一致。整书PDF、ElegantBook全页可视检查、独立三轮XeLaTeX复编仍未通过，Q5/Q6保持阻塞。
+
+## 第二卷196—198题：原书长评论与凸包/距离函数严格补证（2026-10-24）
+
+- [第196题独立证明](chapters/volume2-supplement-196.tex)：两个凸包例子、一维凸包必可微的完整证明及二维C∞反例的精确凸包；原作者只给结果，译者证明有显式身份说明。
+- [第197题独立证明](chapters/volume2-supplement-197.tex)：恢复作者两条公式编号、完整三段非光滑反例和1986年论文；严格证明临界点+凸包接触与全局极小性的充要关系。
+- [第198题独立证明](chapters/volume2-supplement-198.tex)：距离平方、唯一投影、有限维Bunt–Motzkin定理的完整逻辑链；恢复原作者遗漏评论、原版文献并继续记录边界点误例。
+- [数学精确/数值回归](qa/verify_196_198.py)已本地通过并加入构建预检；[A4中文公式XeLaTeX烟雾测试](qa/smoke_196_198.tex)本地真实两遍编译通过。两份测试文件远端与实际执行版本Git blob完全相同。
+- 本轮验证只限第196—198题及局部单页PDF；完整两卷ElegantBook构建和逐页验收依旧阻塞。
