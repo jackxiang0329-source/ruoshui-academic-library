@@ -201,3 +201,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [第198题独立证明](chapters/volume2-supplement-198.tex)：距离平方、唯一投影、有限维Bunt–Motzkin定理的完整逻辑链；恢复原作者遗漏评论、原版文献并继续记录边界点误例。
 - [数学精确/数值回归](qa/verify_196_198.py)已本地通过并加入构建预检；[A4中文公式XeLaTeX烟雾测试](qa/smoke_196_198.tex)本地真实两遍编译通过。两份测试文件远端与实际执行版本Git blob完全相同。
 - 本轮验证只限第196—198题及局部单页PDF；完整两卷ElegantBook构建和逐页验收依旧阻塞。
+
+## 第二卷第199—200题原书遗漏的编号与反例（2026-10-24）
+
+原版205—206物理页复核后，已恢复199题原版(1)(2)及200题原版(1)(2)公式编号，将译者自己的Hessian式单列199.A。原书200题关于“允许+∞时二维结论不成立”的明确函数F(x,y)=0若xy≥0、否则+∞，及Tapa70/Tapa163、Dacorogna/Maréchal来源也已补齐。可复现有限数学回归见[qa/verify_199_200.py](qa/verify_199_200.py)，已本地运行通过并加入本书构建前置步骤。整书Q5/Q6仍阻塞。
