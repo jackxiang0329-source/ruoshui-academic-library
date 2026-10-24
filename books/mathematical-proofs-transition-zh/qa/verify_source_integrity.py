@@ -275,6 +275,22 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn(r"z_1=1+i,\qquad z_2=-1-3i.", source)
 
+    def test_18_65_empty_compact_set_is_handled(self):
+        # The empty set is compact. The author's finite-subcover
+        # minimum-of-radii argument only applies to nonempty S.
+        # A direct valid choice for S=empty is U=empty, V=R.
+        S = set()
+        U = set()
+        self.assertTrue(S.issubset(U))
+        self.assertTrue(S.isdisjoint(U))
+        source = (
+            BOOK / "chapters/answers-odd-ch18-c.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\item[\textbf{18.65}]", source)
+        self.assertIn(r"若 $S=\varnothing$", source)
+        self.assertIn(r"$V=\mathbb R$", source)
+        self.assertIn(r"以下设 $S\ne\varnothing$", source)
+
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
             encoding="utf-8"
