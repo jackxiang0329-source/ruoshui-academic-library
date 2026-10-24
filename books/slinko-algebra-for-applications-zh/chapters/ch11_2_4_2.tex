@@ -1,0 +1,49 @@
+% 第 11.2 节，原著 2.4.2 节答案；印刷 307—308，PDF 316—317。
+\subsection*{第 2.4.2 节习题解答}
+\begin{enumerate}
+\item 若 RSA 明文为 $m$，依次用指数 $e_1,e_2$ 加密，
+得到
+\[
+c_2\equiv(m^{e_1})^{e_2}
+\equiv m^{e_1e_2}\pmod n.
+\]
+因为 $\gcd(e_1,\varphi(n))=\gcd(e_2,\varphi(n))=1$，所以
+$\gcd(e_1e_2,\varphi(n))=1$，它也是合法的 RSA 指数。
+若 $d_1,d_2$ 分别为 $e_1,e_2$ 的私钥指数，则
+\[
+e_1e_2d_1d_2\equiv1\pmod{\varphi(n)}.
+\]
+因此可以取 $d=d_1d_2$，并按
+\[
+m\equiv c_2^{d_1d_2}\pmod n
+\]
+恢复明文。两次加密只相当于用另一个指数单次加密，并没有因此获得比单次 RSA 加密更强的安全性。
+
+\item Eve 若成功分解 RSA 模数 $n$，便可计算
+$\varphi(n)$，再由公开指数 $e$ 求得解密指数 $d$。
+原书给出如下 GAP 演示：
+\begin{verbatim}
+gap> n:=30796045883;
+30796045883
+gap> e:=48611;
+48611
+gap> factors:=FactorsInt(n);
+[ 163841, 187963 ]
+gap> # So the factorisation was successful!
+gap> phi:=(factors[1]-1)*(factors[2]-1);
+30795694080
+gap> d:=QuotientMod(1,e,phi);
+20709535691
+\end{verbatim}
+于是
+\[
+n=163841\cdot187963,\qquad
+d=20709535691.
+\]
+她将截获的 $15$ 个密文分组输入列表：
+\begin{verbatim}
+gap> c:=[
+  5272281348, 21089283929, 3117723025, 26844144908, 22890519533,
+  26945939925, 27395704341, 2253724391, 1481682985, 2163791130,
+  13583590307, 5838404872, 12165330281, 28372578777, 7536755222 ];;
+\end{verbatim}
