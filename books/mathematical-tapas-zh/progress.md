@@ -545,3 +545,10 @@ f'(x)=f(x−1)f'(1)=[f'(1)/f(1)]f(x)，
 新增qa/verify_volume1_crosschapter.py，将上述文件数量、题号范围、各宏类别合法重叠和原书差异锚点写成自动回归，并在.github/workflows/build-pdf.yml的数学测试阶段插入。在容器执行独立数学分支PASS，远端各文件通过GitHub connector实际枚举；尚不能提供GitHub Actions完整执行成功、333题所有数学步骤检查、整书XeLaTeX和PDF终验收证据。
 
 下一轮重点应从这一已经稳定的题号基线出发，抽取全卷跨章节公式冲突与参数范围遗漏清单，按原书PDF逐例验证；随后处理全图及XeLaTeX失败根因，不再把静态编号的完成误写成图书成品合格。
+
+
+## 2026-10-24 第一卷跨章节复核第二轮：83、95旧疑点关闭
+
+按原书PDF第136—137页真正打印图像核对原先未完全确认的公式，确证第83题高阶Stirling分母实印5140，应为51840；第95题渐近式实印3/n²，应为3/n³。两处都不是OCR问题，且译稿此前虽然采取正确数学公式但没有完整保留作者真实原印。已改动chapters/volume1-original-answers-070-098.tex，将作者错误原式与正确推导分别收录，调整quality-check.md和source-completeness-progress.md的历史“疑似”记录，并在qa/verify_volume1_crosschapter.py新加源文/数学防回退。
+
+本轮独立用SymPy形式幂级数得到1+t/12+t²/288−139t³/51840+O(t⁴)，以有理数计算复核95题渐近比值。未拿这些局部计算冒充全卷XeLaTeX、PDF全图以及333题出版级严格质检。后续继续确认仍存疑的印刷公式、清理全卷前后冲突并定位工作流实际失败环节。
