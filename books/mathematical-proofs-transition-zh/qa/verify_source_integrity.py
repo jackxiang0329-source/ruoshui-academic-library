@@ -413,6 +413,59 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertIn(r"\item[\textbf{18.52}]", source)
         self.assertIn(r"S_n=(1/n,2)", source)
 
+    def test_19_5_special_pair_metric_exhaustive(self):
+        # Exact exhaustive check on four distinct elements, not a general
+        # proof for all sets A. The adjacent editorial proof handles that.
+        elements = ("a", "b", "c", "d")
+        exceptional = frozenset(("a", "b"))
+
+        def metric(x, y):
+            if x == y:
+                return 0
+            return 1 if {x, y} == exceptional else 2
+
+        for x in elements:
+            for y in elements:
+                self.assertGreaterEqual(metric(x, y), 0)
+                self.assertEqual(metric(x, y) == 0, x == y)
+                self.assertEqual(metric(x, y), metric(y, x))
+                for z in elements:
+                    self.assertLessEqual(
+                        metric(x, z), metric(x, y) + metric(y, z)
+                    )
+        original = (
+            BOOK / "chapters/ch19-exercises-a.tex"
+        ).read_text(encoding="utf-8")
+        translated = (
+            BOOK / "chapters/answers-odd-ch19-a.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\item[\textbf{19.5}]", original)
+        self.assertIn(r"\{x,y\}=\{a,b\}", original)
+        self.assertIn("译校补证（非原书提示）", translated)
+        self.assertIn("四条公理均成立", translated)
+
+    def test_18_11_explicit_nonzero_rational_selection(self):
+        # Finite exact-rational witnesses for positive, negative and
+        # zero-crossing intervals; the text gives the universal argument.
+        intervals = [
+            (Fraction(-1), Fraction(1)),
+            (Fraction(-1, 2), Fraction(0)),
+            (Fraction(0), Fraction(1, 2)),
+            (Fraction(1), Fraction(2)),
+        ]
+        for a, b in intervals:
+            self.assertLess(a, b)
+            sub_left = max(Fraction(0), a) if b > 0 else a
+            witness = (sub_left + b) / 2
+            self.assertLess(a, witness)
+            self.assertLess(witness, b)
+            self.assertNotEqual(witness, 0)
+        source = (
+            BOOK / "chapters/ch18-ordered-completeness.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn("不含零的非空开子区间", source)
+        self.assertIn(r"则 $r\ne0$", source)
+
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
             encoding="utf-8"
