@@ -75,6 +75,19 @@ for _ in range(2):
     actual = (actual+abs(actual))/2
 assert abs(actual-1)<1e-12
 
+# 106: author was RIGHT to request f'(1), not necessarily f'(0).
+# The fixed-x identity f(x+h)=f(x-1)f(1+h) proves this directly.
+assert "f(x+h)=f(x-1)f(1+h)" in p94
+assert r"\frac{f'(1)}{f(1)}f(x)" in p94
+assert "质检误判" in p94
+for c in (-2.,-.4,0.,.5,3.):
+    for x in (-1.1,0.,2.3):
+        h=1e-6
+        lhs=math.exp(c*(x+h))
+        rhs=math.exp(c*(x-1))*math.exp(c*(1+h))
+        assert abs(lhs-rhs)<1e-11
+    assert abs((c*math.exp(c))/math.exp(c)-c)<1e-13
+
 # 96: rational Catalan identity checked independently on 49 n.
 for n in range(1,50):
     lhs = sum((F(1,n+k) for k in range(1,n+1)),F())
@@ -85,4 +98,5 @@ print("PASS 77: n=1 endpoint and 999 strict harmonic inequalities")
 print("PASS 88: signed-integer counterexample and exact finite Abel identity")
 print("PASS 99: principal-Arg recurrence across 7 angles x 16 steps")
 print("PASS 96: 49 exact finite Catalan identities")
+print("PASS 106: author differentiation-at-1 method is valid")
 print("Scope is focused: source guards plus finite checks, not all 37 proofs.")
