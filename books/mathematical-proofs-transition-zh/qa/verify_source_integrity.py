@@ -117,7 +117,11 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 f"chapters/answers-odd-ch{chapter:02d}-{part}.tex"
                 for part in parts
             )
-        paths += ["main.tex"]
+        paths += [
+            "main.tex",
+            "chapters/ch18-ordered-completeness.tex",
+            "chapters/ch19-exercises-b.tex",
+        ]
         for relative_path in paths:
             with self.subTest(path=relative_path):
                 good, message = balanced_tex(
@@ -203,6 +207,8 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertIn("原著命题有误", source)
         self.assertIn(r"f=\operatorname{id}_X", source)
         self.assertIn("豪斯多夫空间", source)
+        self.assertIn(r"（b）如果 $(X,\tau)$ 是拓扑空间", source)
+        self.assertNotIn(r"（b）如果 $(X,d)$ 是拓扑空间", source)
 
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
