@@ -1334,3 +1334,7 @@ build可能因前置discover失败而跳过，
 源PDF物理225—241页直接核查，物理241页原印Legendre三平方定理确实缺少否定条件，本地PNG页图人工确认，并对照Cambridge Mathematical Gazette（2020）与Archive of Formal Proofs（2023）。作者原评注和译者数学纠错分开；详情见errata.md和original-coverage.md。
 
 本地运行qa/verify_213_218.py全通过，Git blob SHA 57db282e9753f7d620127ca854362f8d976f7f3d与远端一致。局部qa/smoke_213_218.tex两轮XeLaTeX编译、1页A4、PNG人工检查均通过，SHA c2e7fb279fedf64e174cce703644a0276565d29a匹配；只有Noto中文字斜体回退警告，未见缺字或溢出。有限测试不是全文数学证明，单页不是完整ElegantBook；书籍Q5/Q6和GitHub Actions构建仍未通过。
+
+## 第218题长证明及对合QA再次复验（2026-10-24）
+
+原著238—241页源印 B(1)、B(2)(a)(b)(c)与C已恢复为中文完整主要推导。新发现的原印乘积a(4b+1)提前简化错误和f/g不动点名误植已分别定位到物理240、239页并给出正确式。数学专项qa/verify_218_involution.py对24个p≡1(mod4)、p≤250的E(p)完全穷举，F分段没有落空、F²=id、F仅有固定点(1,k,1)、G固定点存在，E(41)有11点；本地0退出，远端文件blob 3c1744b929e16179304a08351a66cbe00144aa58与执行版一致。新增代码接入CI，但完整ElegantBook Q5/Q6依旧没有通过。
