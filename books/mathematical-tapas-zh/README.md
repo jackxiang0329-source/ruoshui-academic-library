@@ -213,3 +213,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - 第208题恢复原著Hermite–Fourier公式(1)—(6)、正交基展开和完整文献；将复数Fourier作用置于数学正确的L²(R;C)中。
 - [第205题数学回归](qa/verify_205.py)与[第208题数学回归](qa/verify_208.py)本地实跑通过且已加入本书CI；[第205题真实A4 XeLaTeX烟雾测试源码](qa/smoke_205.tex)从书工程根目录调用已提交的章节，连续编译2遍成功、单页目视检查通过。
 - **这些是针对源页和数学特定缺漏的真实增量，不代表完整双卷ElegantBook 4.7主稿通过三轮XeLaTeX、完整PDF可视检查及独立复编。**
+
+## 第二卷第201—204、207题数学补证与原书式号（2026-10-24）
+
+第201/202原书(1)—(5)、203/204原书(1)(2)、207原书迭代式(1)已恢复。第202题严格版独立数学证明见 chapters/volume2-supplement-202-strict.tex；第207题按作者Cauchy列提示证明交替投影强收敛见 chapters/volume2-supplement-207-cauchy.tex。第203题原书把Lipschitz常数误写为α并与正文L混用，已注明。精确数学回归 qa/verify_202_207.py 本地运行通过并接入本书CI；qa/smoke_202_207.tex 从书工程根目录真实双遍XeLaTeX得到2页A4，源码与远端sha一致。完整双卷ElegantBook构建、全页视觉、独立三轮复编仍未达标。
