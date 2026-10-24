@@ -217,3 +217,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 第二卷第201—204、207题数学补证与原书式号（2026-10-24）
 
 第201/202原书(1)—(5)、203/204原书(1)(2)、207原书迭代式(1)已恢复。第202题严格版独立数学证明见 chapters/volume2-supplement-202-strict.tex；第207题按作者Cauchy列提示证明交替投影强收敛见 chapters/volume2-supplement-207-cauchy.tex。第203题原书把Lipschitz常数误写为α并与正文L混用，已注明。精确数学回归 qa/verify_202_207.py 本地运行通过并接入本书CI；qa/smoke_202_207.tex 从书工程根目录真实双遍XeLaTeX得到2页A4，源码与远端sha一致。完整双卷ElegantBook构建、全页视觉、独立三轮复编仍未达标。
+
+## 第二卷第210—212题原书答案恢复（2026-10-24）
+
+第210题完整作者答案、积分与Gaussian热方程推导及三项原印公式校勘见 chapters/volume2-original-answer-210.tex；第211题恢复作者Banach级数提示、第一卷29/30题引用与精确指数范围；第212题恢复原版最小二乘(P)(P')、2016年作者文献和矩阵行列误植说明。
+
+数学脚本 qa/verify_210_212.py 本地运行通过，qa/smoke_210_212.tex局部A4中文数学片段双遍XeLaTeX编译通过，均与GitHub远端blob一致。整书PDF Q5/Q6仍未通过。
