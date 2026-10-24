@@ -253,3 +253,9 @@
 - **数量**：第1—14章已纳入443条，第15章新增30条，故第1—15章共**473条原著答案与提示**，全部以原书提供的题号计入，不计未获原书解答的其他习题。
 - **下一断点**：在线第16章《环论中的证明》精选奇数习题答案从源PDF物理第601页起。之后还需在线第17—19章答案及第10轮索引/术语终校。
 - **验收边界**：本批已实际提交远端TeX与接入主文件，做了重点离散代数检验和静态源码结构检查；**没有**执行整书三轮XeLaTeX、插图全验、A4 PDF逐页检查与ZIP独立复编，不能认定全书达到出版验收标准。用户本轮明确不需要生成本地文件。
+
+### 本轮第15章远端构建状态（2026-10-24）
+
+- 最新 [Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/40058490702) 为 `completed/failure`，`catalog` 作业步骤为空；本轮已依据目录生成脚本的模板直接同步JSON及Markdown，但CI并未报告通过。
+- [Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/40058472533) 为 `completed/failure`，`discover` 作业失败、`build` 被跳过，执行步骤列表为空。因此本轮无实际整书XeLaTeX编译成功证据；不能推断TeX内容存在编译错误。
+- 用户已说明本地无需生成文件。本轮仅在私有GitHub更新源码及台账，尚未生成正式PDF/ZIP。
