@@ -51,7 +51,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Mathematical Tapas mathematical regressions
         if: ${{ matrix.book == 'mathematical-tapas-zh' }}
+        shell: bash
         run: |
+          set -Eeuo pipefail
+          trap 'status=$?; echo "::error title=Mathematical Tapas QA failed::exit=${status}; command=${BASH_COMMAND}"; exit "${status}"' ERR
           python3 -m compileall -q books/mathematical-tapas-zh/qa
           python3 books/mathematical-tapas-zh/qa/verify_124_188_219.py
           python3 books/mathematical-tapas-zh/qa/verify_192_193.py
