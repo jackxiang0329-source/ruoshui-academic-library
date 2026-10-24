@@ -142,7 +142,7 @@
 
 **翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—12章奇数题答案/提示375条已去重并按章输入主文件；第13—19章答案及书末索引待译。
 
-**质检说明：** 前十章320条原著奇数答案已单套接入主文件，第11章新增19条11.1—11.37答案（PDF物理581—583页），补全11.3交错枚举的去重论证；题号和新增文件的环境配对通过初检；全书数学逐题终审、原图与三轮XeLaTeX/A4 PDF验收未完成。
+**质检说明：** 主文件保留唯一答案路径，第1—12章共375条原著奇数题答案或提示均已输入；第11—12章55条编号连续无重漏，TeX环境/花括号静态检查通过；修正12.21原著平方符号印误，核验12.41前提、12.29与12.51代数式；全书数学终审、插图与XeLaTeX/A4 PDF仍未验收。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
