@@ -142,3 +142,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - **第219题：**补回此前漏记的原书物理第244页 Figure 3（一般凸多边形、边段Gamma和正向取向），新建并接入[`chapters/volume2-figure-219-3.tex`](chapters/volume2-figure-219-3.tex)；本题现有3幅原版图对应TikZ源码，图3局部XeLaTeX编译成功。详见[`figure-audit.md`](figure-audit.md)。
 - **第二卷扉页：**依据原版PDF物理第1—5页完整补译丛书委员会、作者资料、ISBN/ISSN、DOI及出版版权声明，见[`chapters/volume2-original-imprint.tex`](chapters/volume2-original-imprint.tex)。
 - **验收边界：**仅局部图形XeLaTeX和相关源码、数学检查成功；GitHub Actions仍失败，**最新整书PDF未成功编译，Q5/Q6不可标为通过**。
+
+## 原著第219题完整答案、鞋带图和可复现数学检查（2026-10-24）
+
+- 原版第二卷第244—247物理页的作者答案与评注，已经从此前的几句概要补全到独立译文[第219题完整原书答案](chapters/volume2-original-answer-219.tex)，并由主稿第219题`\\tapasanswer`实际接入。包括Green定理的三种逐边积分、(6)—(8)式、五等分及奇数等分、鞋带公式；题设恢复(1)—(5)式原编号。
+- [鞋带公式TikZ箭头图](chapters/volume2-figure-219-shoelace.tex)由原第247页未编号示意重绘，已经单页XeLaTeX编译/渲染核验；图2补原图A1/B1/C1/D1四个分点。
+- [原版勘误与译校注](errata.md)区分第245页重复EG（应为FH）和第246页参数化(7)未定义t及系数混乱，完整独立符号验证说明见质检记录。
+- 新增[数学自动回归脚本](qa/verify_124_188_219.py)，运行`python3 books/mathematical-tapas-zh/qa/verify_124_188_219.py`（命令从仓库根目录执行）。本地已经通过；相应Step已接入`.github/workflows/build-pdf.yml`中属于本书的构建矩阵，若CI恢复正常可作为XeLaTeX前置质量门。
+- 继续保留Q5/Q6阻塞：没有成功的最新两卷A4完整PDF及多轮XeLaTeX验证，不能因脚本或局部图形通过就认定正式出版。
