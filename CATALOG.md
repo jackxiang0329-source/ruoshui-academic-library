@@ -1,6 +1,6 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-10-23。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-10-24。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
 **当前收录：8 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
@@ -15,7 +15,7 @@
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563/563个编号题完成中文初译；第一卷原书提示168/168、答案评注234/234已按编号恢复。第二卷剩余六轮专项质检已推进至第5/6轮（161—200题，本轮18题有实质修订），最后第6/6轮201—230题及两卷总体验收仍待完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
-| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言和第0—19章正文已完成中文初译；原书第1—5章奇数题答案/提示共168条已录入并接入主文件；第6—19章答案及末尾索引等资料待译。 |
+| [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—11章奇数题答案/提示339条已去重并按章输入主文件；第12—19章答案与书末索引待译。 |
 
 ## 二、逐书介绍与资源
 
@@ -140,9 +140,9 @@
 
 **内容简介：** 2018年第四版，涵盖数学交流、集合与逻辑、各种证明方法、等价关系、函数、集合基数、数论、组合数学、微积分、群论，以及补充的环论、线性代数、实复数与拓扑章节。
 
-**翻译进度：** 第9/10轮进行中：前言和第0—19章正文已完成中文初译；原书第1—5章奇数题答案/提示共168条已录入并接入主文件；第6—19章答案及末尾索引等资料待译。
+**翻译进度：** 第9/10轮进行中：前言及第0—19章正文已完成中文初译；原著第1—11章奇数题答案/提示339条已去重并按章输入主文件；第12—19章答案与书末索引待译。
 
-**质检说明：** 第9轮已译第1—5章原书奇数题答案168条，题号连续无重漏；本批第3—5章7份TeX通过环境与括号静态检查，核实4.57双重补集、4.65非空条件、5.43指数和5.45合法消因子；全书逐式终审、原图、XeLaTeX/A4 PDF仍未验收。
+**质检说明：** 前十章320条原著奇数答案已单套接入主文件，第11章新增19条11.1—11.37答案（PDF物理581—583页），补全11.3交错枚举的去重论证；题号和新增文件的环境配对通过初检；全书数学逐题终审、原图与三轮XeLaTeX/A4 PDF验收未完成。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
