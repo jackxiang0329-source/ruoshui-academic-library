@@ -142,3 +142,13 @@ Q2：202严格版本由球面紧性取得 δ>0，对 A−δI/2、B−δI/2 用�
 局部Q5：直接以同Git blob的 volume2-supplement-202-strict.tex 和 volume2-supplement-207-cauchy.tex 从本书工程根目录双遍XeLaTeX编译 qa/smoke_202_207.tex，成功生成2页A4 PDF（595.28×841.89pt），两页PNG目视检查，日志无overfull/underfull/缺字，但有CJK italic字形替代警告。补证远端Git blob分别为 a21125eaa0993ca9dedf704d9aae47d7ffb36ac2、f0be277eef313a64c5ec0eb2804bebbeba453cd7，smoke源码为 2fd98865e61d347e20efbee3357518b99b588c01，均与编译源匹配。完整两卷ElegantBook PDF和独立全书复编Q5/Q6依旧未通过。
 
 构建条件：container尝试直接git读取仓库时无法解析github.com域名，无法形成完整仓库本地镜像；GitHub Actions此前亦在作业正式步骤开始前失败，不能宣称远端成功构建。
+
+## 2026-10-24：第二卷210—212题六类质量检查增量
+
+Q1：PDF物理220—225页作者所有原Hint、Answer、Comment及公式号已逐页恢复，210作者原答案不再以译者简述替代。Q2：210三处原印数学错式全部明确区分；211恢复p、q不排序时的正确[min,max]结论与严格积分控制；212纠正矩阵行列维数条件并恢复多面体最小二乘证明。Q4：原书原印不擅静默更改，统一中文术语并附署名译校注。
+
+本地真正执行 qa/verify_210_212.py 成功：热核16点数值微分、换元上限、两个指数反例、两组最小二乘解在625点有理数网格检查。GitHub脚本blob与本地执行文件均为0795a65034fa1e650fe23da1203f773c7359f372。本地SymPy完全符号求导所得∂_t p_t − (1/2)∂_{vv} p_t=0，正确导数系数精确吻合、原印系数比为√2。
+
+Q5仅限局部：qa/smoke_210_212.tex 以Noto中文/DejaVu英文字体真实XeLaTeX连续2次成功，得到1页A4 PDF，页面尺寸595.28×841.89pt，无overfull、underfull、missing character日志；已渲染PNG。GitHub源码blob与本地实编文件同为f6fda8c30de60d320bf6de1acc7512539b6b17fb。此测试只包含部分关键公式，**不是完整原书答案章节或完整ElegantBook PDF的排版验收**。
+
+Q6仍阻塞：GitHub构建数学预检增补210—212、清除重复的205回归命令，并为本书显式安装Noto CJK；但之前的Actions作业在步骤开始前失败，未获得新的成功整书构建。不能把本地局部测试冒称整书三轮XeLaTeX、全部插图目视或独立源码复编成功。
