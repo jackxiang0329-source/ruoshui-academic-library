@@ -1316,3 +1316,9 @@ build可能因前置discover失败而跳过，
 本地qa/verify_205.py：实测625个精确Fraction离散单调锥正交分解、置换对应负极锥不等式及矩阵正负特征值分解，退出码0。qa/verify_208.py：exact核H6、n≤6 Hermite多项式的高斯正交与归一化常数，Simpson积分核n≤3的傅里叶特征值(-i)^n，退出码0。两脚本与GitHub远端blob字节一致。
 
 局部实际XeLaTeX QA：将qa/smoke_205.tex从书项目根目录调用已提交chapters/volume2-supplement-205-part5.tex，实编两次得到1页A4 PDF，pdfinfo为595.28×841.89pt，日志无overfull/underfull/missing character，PNG已目视核验。remote smoke blob 62d3ec74750d290c32646fa58158ea01477ba05a，supplement blob 210db6f303a4d5cc198c6d71c3f84b13a385d7c5，与本地测试完全一致。此为一页真实数学补证测试，未验证整书所有源与排版，不称Q5/Q6全部通过。
+
+## 第201—204、207题完整严格情形与Cauchy路线实证（2026-10-24）
+
+原著物理206—210及214—215页已复核，第201/202各五组编号式，第203/204各两组，第207原式（1）已经对应恢复。第202题严格版本已独立证明：非严格半正定结论对A−δI/2和B−δI/2应用，得到原矩阵正定凸组合。第207题写出不依赖谱积分的Cauchy完整证明，依投影T的正、自伴、收缩性分别处理偶次和奇次幂，再证明整个迭代列强收敛到交集投影。新证明均为译者新增，不虚称原作者完整答案。
+
+本地精确测试 qa/verify_202_207.py 运行0退出，15000组Fraction交替投影差及Yuan裕量算例通过；本地双遍XeLaTeX用两份远端字节一致的supplement生成2页A4并逐页渲染，未见overfull/underfull/缺字，另有CJK italic font fallback警告。远端脚本blob 4067adca970582cf55adeeed5646280b693ac322，smoke blob 2fd98865e61d347e20efbee3357518b99b588c01；真实本地git hash-object一致。完整ElegantBook合订本及Q5/Q6未通过。
