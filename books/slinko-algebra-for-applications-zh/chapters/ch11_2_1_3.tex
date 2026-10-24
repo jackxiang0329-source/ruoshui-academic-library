@@ -1,0 +1,100 @@
+% 11.2，第 2.1.3 节习题解答；原印 298—301／PDF 307—310。
+\subsection*{第 2.1.3 节习题解答}
+\begin{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 计算两个矩阵的行列式：
+\[
+\det\begin{pmatrix}1&12\\12&1\end{pmatrix}
+=13\pmod{26},\quad
+\det\begin{pmatrix}1&6\\6&1\end{pmatrix}
+=17\pmod{26}.
+\]
+由于 $13$ 与 $26$ 不互素，第一个矩阵不可逆；由于
+$17^{-1}\equiv23\pmod{26}$，第二个矩阵可逆，而且
+\[
+M^{-1}
+=23\begin{pmatrix}1&20\\20&1\end{pmatrix}
+=\begin{pmatrix}23&18\\18&23\end{pmatrix}
+\pmod{26}.
+\]
+\item 以
+$M=\begin{pmatrix}1&6\\6&1\end{pmatrix}$ 加密明文
+\texttt{YEAR}，先编码为 $(24,4,0,17)$，再分别计算
+\[
+M\begin{pmatrix}24\\4\end{pmatrix}
+\equiv\begin{pmatrix}22\\18\end{pmatrix},\qquad
+M\begin{pmatrix}0\\17\end{pmatrix}
+\equiv\begin{pmatrix}24\\17\end{pmatrix}
+\pmod{26}.
+\]
+因此
+\[
+\texttt{YEAR}\longmapsto\texttt{WSYR}.
+\]
+对密文 \texttt{ROLK}，编码为 $(17,14,11,10)$，使用上述逆矩阵：
+\[
+M^{-1}\begin{pmatrix}17\\14\end{pmatrix}
+\equiv\begin{pmatrix}19\\4\end{pmatrix},\qquad
+M^{-1}\begin{pmatrix}11\\10\end{pmatrix}
+\equiv\begin{pmatrix}17\\12\end{pmatrix}
+\pmod{26}.
+\]
+故
+\[
+\texttt{ROLK}\longmapsto\texttt{TERM}.
+\]
+\end{enumerate}
+
+\item 设 $v=(x,y)^{\mathsf T}$ 表示字母对的数值编码。两次加密后仍保持不变，当且仅当
+$K^2v=v$。本题
+\[
+K=\begin{pmatrix}11&12\\12&11\end{pmatrix},\qquad
+K^2-I\equiv\begin{pmatrix}4&4\\4&4\end{pmatrix}
+\pmod{26}.
+\]
+所以真正的条件是
+\[
+4(x+y)\equiv0\pmod{26},
+\quad\text{即}\quad x+y\equiv0\pmod{13}.
+\]
+对于每个 $x\in\{0,\ldots,25\}$，恰有两个
+$y\in\{0,\ldots,25\}$ 满足条件，所以共有
+\[
+\boxed{52\text{ 组字母对}}
+\]
+可使两次加密后保持不变。
+
+\tnote{原书错误地把 $\mathbb Z_{26}$ 当作域来处理此题，声称
+$\begin{pmatrix}4&4\\4&4\end{pmatrix}$ 的零空间仅为
+$(1,-1)$ 的倍数，并得出“14 组”答案，还列出
+\texttt{AZ} 等不满足条件的字母对。实际上由于 $4$ 在
+$\mathbb Z_{26}$ 中不可逆，方程 $4(x+y)=0$ 有额外解。
+按原书字母 $A=0,\ldots,Z=25$ 编码，\texttt{AZ} 对应 $(0,25)$，
+有 $4(0+25)\equiv22\ne0\pmod{26}$，因此原印答案明显不成立。
+这里给出经穷举核对的全部解的参数刻画。}
+
+\item 写秘密密钥为
+$K=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。已知明文头四字母
+\texttt{DEAR} 对应列向量 $(3,4)^{\mathsf T}$、
+$(0,17)^{\mathsf T}$；截获密文头四字母
+\texttt{NWOL} 对应 $(13,22)^{\mathsf T}$、
+$(14,11)^{\mathsf T}$。所以
+\[
+\begin{aligned}
+3a+4b&\equiv13,&3c+4d&\equiv22,\\
+17b&\equiv14,&17d&\equiv11
+\end{aligned}\qquad(\bmod26).
+\]
+由于 $17^{-1}\equiv23\pmod{26}$，解得 $b=10,d=19$；
+再利用 $3^{-1}\equiv9\pmod{26}$，得 $a=17,c=8$。
+故密钥及其逆矩阵为
+\[
+K=\begin{pmatrix}17&10\\8&19\end{pmatrix},
+\qquad K^{-1}=\begin{pmatrix}5&22\\2&25\end{pmatrix}.
+\]
+解密整条密文得到
+\[
+\texttt{DEAR BOB I HAVE GOT IT X},
+\]
+末尾的 \texttt{X} 用于补足偶数个字母。
