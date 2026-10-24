@@ -559,3 +559,10 @@ f'(x)=f(x−1)f'(1)=[f'(1)/f(1)]f(x)，
 本轮新确认并直接修订三类质量问题：①源书Comment(79)的Euler和式确实漏因子2，补自足积分证明、关闭历史待核；②第248题作者原印两个梯度方向均反转，明确开三角形可微、闭三角形严格凸与唯一极小化，补完整证明与一个锐角三角形实际测试；③已纳入GitHub Actions的旧QA有“用两个特殊点的不等式证明整个集合不含原点”（第222题）和“仅比较z1、−z1就声称证明旋转不对称”（第243题）的无效检测，已替换为直接使用定义域的严密代数证据和可行性见证点。
 
 修改源文件为chapters/volume1-original-answers-070-098.tex、chapters/volume1-problems-242-259.tex、chapters/volume1-original-answers-240-257.tex，修改测试qa/verify_volume1_crosschapter.py、qa/verify_volume1_186_222.py、qa/verify_volume1_223_259.py和构建工作流。容器中复验79的4万项和式，222的24个有理数向量、243的精确旋转不对称点、248的梯度及附近严格增量，全部PASS。确认源文件远端已被更新，但Actions真实执行状态、全卷333题逐式数学复验和XeLaTeX/PDF逐页终验仍无法标记完成。
+
+
+## 2026-10-24 全卷综合质检续轮：第60题归纳完成、CI失败诊断增强
+
+直接依据原英文PDF物理24页的$x^n\log x$求导题，关闭quality-check.md原第11条“公式范围已经限定但归纳尚未核实”的旧债务。题目源TeX已补$0\le k\le n$严格归纳、$k>n$正确分支，以及$H_n-\log n\to\gamma$；纯标准库qa/verify_volume1_060.py的精确有理数求导测试在本地实际运行PASS（20组$n$及每组超出$n$的5阶），且通过Python语法预检，已接入GitHub Actions。
+
+本轮同时确认scripts/select_changed_books.py将qa/*.py视作构建输入，不存在“修改QA脚本却不会选中mathematical-tapas-zh”的选择器问题；在.github/workflows/build-pdf.yml的数学回归步骤增加bash非零状态与失败命令注解，并在容器中用故意失败的命令验证注解和退出码都正确。GitHub提交状态接口未提供本轮完整Actions运行结果，因此尚无官方CI成功/失败日志或XeLaTeX/PDF通过证据；不能将本地数学模式执行和工作流配置成功当作整书编译通过。
