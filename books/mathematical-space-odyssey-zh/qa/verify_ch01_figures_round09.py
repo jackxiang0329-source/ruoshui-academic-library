@@ -26,7 +26,8 @@ def structure():
         assert src.count(r"\begin{tikzpicture}")==src.count(r"\end{tikzpicture}")==1,name
         assert src.count(r"\label{"+label+"}")==1,name
         assert chapter.count(r"\input{figures/"+name+".tex}")==1,name
-        assert chapter.count(r"\ref{"+label+"}")==1,name
+        expected_refs = 2 if name == "ch01-figure-1-1-10" else 1
+        assert chapter.count(r"\ref{"+label+"}") == expected_refs,name
         assert "TODO" not in src
     assert r"\sqrt{u^2+v^2}\ge\frac{u+v}{\sqrt2}" in chapter
     assert r"\sqrt2(a+b+c)=S\sqrt2" in chapter
