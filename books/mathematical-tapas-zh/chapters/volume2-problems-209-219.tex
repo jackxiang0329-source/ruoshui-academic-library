@@ -696,16 +696,31 @@ $\|q_h\|_p=h^{1/p-1}\to\infty$，
 \tapaproblem{216（$\star\star\star$）}{一个二次极大问题的界、平均与松弛}
 设 $A=(a_{ij})\in S_n(\mathbb R)$。
 考虑组合优化问题
-\[
- q^*=\max_{x_i^2=1}\ x^{\mathsf T}Ax,
-\]
+\begin{equation}
+ q^*=\max_{\substack{x\in\mathbb R^n\\x_i^2=1\ (1\le i\le n)}}
+ x^{\mathsf T}Ax.
+ \tag{P}
+\end{equation}
 变量 $x_i\in\{-1,1\}$。
 (1) 平均法：假设随机变量 $x_i$ 独立，
 各以概率 $1/2$ 取 $\pm1$：
 (a) 求 $\mathbb E(x^{\mathsf T}Ax)$；
-(b) 推出 $\operatorname{tr}A\le q^*$。
-(2) 比较球面上的 Rayleigh 商极值，
-证明 $q^*\le n\lambda_{\max}(A)$。
+(b) 推出原书式（1）：
+\begin{equation}
+ \operatorname{tr}A\le q^*.
+ \tag{1}
+\end{equation}
+(2) 与单位球面上如下问题的
+Rayleigh 商极值作比较：
+\[
+ \max\{x^{\mathsf T}Ax:\|x\|^2=1\}
+ =\lambda_{\max}(A).
+\]
+证明原书式（2）：
+\begin{equation}
+ q^*\le n\lambda_{\max}(A).
+ \tag{2}
+\end{equation}
 (3) 半正定规划松弛：
 \[
  q^*_{\rm sdp}=
@@ -715,18 +730,85 @@ $\|q_h\|_p=h^{1/p-1}\to\infty$，
 (a) 解释 $X=xx^{\mathsf T}$ 时
 $\operatorname{tr}(AX)=x^{\mathsf T}Ax$，
 为何称为松弛；
-(b) 证明 $q^*\le q^*_{\rm sdp}$；
+(b) 证明原书式（3）：
+\begin{equation}
+ q^*\le q^*_{\rm sdp}.
+ \tag{3}
+\end{equation}
 (c) 比较原问题与半正定规划的利弊。
-\tapashint 独立随机符号的乘积期望为零（不同坐标）；
-半正定规划将有限的秩一矩阵可行集扩大为紧凸集合。
+\tapashint
+注意：问题（P）的目标函数只是二次函数，
+不能先验假设为凸或凹。
+对独立随机变量，
+乘积的期望是各自期望的乘积；
+这里不同坐标随机符号的乘积期望为零。
+
+问题中的 SDP 即 \emph{semidefinite programming}
+（半正定规划）。
+原问题以 $x\in\mathbb R^n$ 为变量；
+放松后改以 $X\in S_n(\mathbb R)$ 为变量，
+并去掉限制秩为一的非凸条件，
+得到半正定锥上的凸约束问题。
 \tapasanswer $\mathbb E(x^{\mathsf T}Ax)=\operatorname{tr}A$，
 且有
 \[
  \operatorname{tr}A\le q^*\le
  \min\{n\lambda_{\max}(A),q^*_{\rm sdp}\}.
 \]
-\tapascomment 半正定松弛通常便于数值优化，
-但最优松弛矩阵可能非秩一，因而不直接给出原组合解。
+\tapascomment
+原作者先指出：
+在原问题（P）中增加
+$\alpha\sum_{i=1}^n x_i^2$
+（$\alpha>0$）不会改变
+\emph{最优解集合}，
+因为每个可行点都满足
+$\sum_i x_i^2=n$。
+选择充分大的 $\alpha$ 后
+$A+\alpha I_n\succ0$，
+故可在研究最优解时不失一般性地
+假设二次型严格凸。
+\emph{译校注：}
+这一修改会使最优值统一增加 $n\alpha$，
+因而“问题不变”只能在最优解
+及适当平移最优值的意义下理解。
+
+于是，在 $A\succ0$ 的情况下，
+原问题也等价于将严格凸二次型
+在立方体 $[-1,1]^n$ 上取最大值：
+凸函数在紧多面体上至少有一个顶点最大值，
+且严格凸性保证每个最大点必为顶点。
+这说明不能把“目标函数严格凸”
+误解成最大化问题就必然容易。
+
+作者对松弛问题作出如下比较。
+
+有利之处：$X\mapsto\operatorname{tr}(AX)$
+是线性的，
+约束 $X_{ii}=1$ 是线性条件，
+$X\succeq0$ 是凸锥条件。
+
+不利之处：半正定锥约束的数值处理仍有难度；
+还需要控制松弛差距
+$q_{\mathrm{sdp}}^*-q^*\ge0$。
+
+若要使半正定规划与原问题完全等价，
+还应加回 $\operatorname{rank}X=1$。
+在 $X\succeq0$ 且 $X_{ii}=1$ 时，
+$\operatorname{tr}X=n$；
+秩一还可用适当的矩阵范数条件表达，
+例如
+$\|X\|_{\mathrm{op}}=n$。
+但这类秩一条件是非凸约束，
+恰恰破坏了 SDP 松弛的优势；
+与矩阵秩的复杂性质有关的例子
+可参见本卷第165题。
+
+原作者最后说明，
+这类二次型最大化问题
+与重要的组合优化问题
+\emph{最大割（Max-Cut）}相关，
+该问题在统计物理与电路布局设计中
+也有历史来源。
 
 
 \par\noindent\textbf{译者补充的半正定松弛逐式验证。}
