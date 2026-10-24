@@ -13,7 +13,7 @@
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
-| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道编号题已完成中文初译。第一卷本轮复审149—185题：第149题矩阵乘法次序反例、152题海伦公式多余1/4、160题复可逆矩阵群连通性、174题三维旋转迹遗漏因子2均已依原版印刷页加严修订；159、162题疑似符号问题已图像核验排除。上述均为旧勘误再核，不重复计数。全书出版级数学、插图、PDF终审未完成。 |
+| [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷共563个编号题已完成中文初译。本轮审校第一卷第186—222题：新确认第202题原印迹幂级数符号前后矛盾；撤销第221题所谓原书分式倒置、第222题所谓二维反例否定原书定理的两项历史质检误判。第205、208、211题既有真勘误经源图/计算复验保持有效，不重复计数。整书数学、图片与PDF出版级终审尚未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 六轮续译完成第4/6轮：卷首及第1—6章已初译入main（正文至190页）；本轮新增41道习题，下轮从第7章《纠错码》开始。 |
@@ -109,13 +109,13 @@
 
 **内容简介：** 合订2016年本科篇和2017年进阶篇，第一卷333题，第二卷222道常规题及8道开放问题；采用官方ElegantBook 4.7中文排版、可复编TikZ原创封面，保留两卷各自题号及原文提示、答案、评注。
 
-**翻译进度：** 两卷563道编号题已完成中文初译。第一卷本轮复审149—185题：第149题矩阵乘法次序反例、152题海伦公式多余1/4、160题复可逆矩阵群连通性、174题三维旋转迹遗漏因子2均已依原版印刷页加严修订；159、162题疑似符号问题已图像核验排除。上述均为旧勘误再核，不重复计数。全书出版级数学、插图、PDF终审未完成。
+**翻译进度：** 两卷共563个编号题已完成中文初译。本轮审校第一卷第186—222题：新确认第202题原印迹幂级数符号前后矛盾；撤销第221题所谓原书分式倒置、第222题所谓二维反例否定原书定理的两项历史质检误判。第205、208、211题既有真勘误经源图/计算复验保持有效，不重复计数。整书数学、图片与PDF出版级终审尚未完成。
 
-**质检说明：** 2026-10-24第一卷149—185题数学专项：原版PDF物理49、51、52、143、145页直接图像核查，修订149非交换初值反例与正确解，152确认半周长Heron版多出1/4，160 GL_n(C)路径连通，174 tr(e^A)=1+2cos r。独立本地SymPy复验149/152/160/165/169/174/176/180/185通过，新增纯标准库QA并入.github/workflows/build-pdf.yml，远端源码静态回读10项一致；不能声称该脚本已在Actions完整运行，亦无XeLaTeX整书成品终验收。
+**质检说明：** 2026-10-24第一卷186—222原PDF页64、65、67、70、148直接视觉核查：202通项(-1)^n、主式(-1)^(n−1)不一致，A=[1]得1/(1+z)与1+z反例；221正确分式始终为(x+y+z+xyz)/(1+xy+xz+yz)，旧录倒置是译者错误；222原作者明确假设K凸，旧使用二维不凸K反驳的指控撤销。容器实际运行3个标量、125组精确有理数、3组Cayley矩阵及维数实例，PASS；新增专项脚本并接入Actions，远端成功、完整XeLaTeX/PDF终审均未确认。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 主要修订文件为chapters/volume1-problems-149-166.tex与chapters/volume1-original-answers-149-178.tex，回归脚本qa/verify_volume1_149_185.py；详细审校见errata.md、quality-check.md、progress.md。第159等号根号、第162特征值公式原图通过，撤销原先仅因提取错误产生的疑虑。下轮继续第一卷186—222题，保持旧错误与新错误不重复统计。
+**说明：** 修订chapters/volume1-problems-186-204.tex、volume1-problems-205-222.tex及qa/verify_volume1_186_222.py；校勘见errata.md、quality-check.md、progress.md、qa-six-dimensions.md。历史问题第205、208、211无重复计数，撤销旧第221、222作者错误指控。下一断点第一卷223—259题。
 
 ### 7. 《数学太空漫游：21世纪的立体几何》
 
