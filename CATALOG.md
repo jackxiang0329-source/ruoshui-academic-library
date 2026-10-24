@@ -16,7 +16,7 @@
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563道编号题已完成中文初译，第一卷168条提示与234条答案评注按题号收录。第二卷本轮对照原版物理225—241页全面补回第213—218题作者评注与主要编号公式，纠正218题Legendre三平方定理原印条件反向错误，澄清216题半正定松弛目标平移，并区分217题原著非锐不等式与译者已证锐常数。全书逐页终核及正式PDF仍未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
-| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 已译卷首及第1.1.1—1.1.3节（原书正文第1—14页），第1.2节起未译；仍为阶段性译本。 |
+| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 已译卷首及第1.1.1—1.2.3节（原书正文第1—23页对应内容，含第1.2节20道习题）；第1.3.1节起未译。 |
 
 ## 二、逐书介绍与资源
 
@@ -157,9 +157,9 @@
 
 **内容简介：** 以整数与素数、密码学、群、有限域和多项式为数学基础，介绍秘密共享、纠错码、数字指纹与信息压缩；第二版含 GAP 计算实例、附录和习题解答。
 
-**翻译进度：** 已译卷首及第1.1.1—1.1.3节（原书正文第1—14页），第1.2节起未译；仍为阶段性译本。
+**翻译进度：** 已译卷首及第1.1.1—1.2.3节（原书正文第1—23页对应内容，含第1.2节20道习题）；第1.3.1节起未译。
 
-**质检说明：** 局部数学审校和三遍XeLaTeX编译已完成；贝特朗公设条件与GAP计数程序等原书问题有可追溯译校注。六类全书终审均未完成。
+**质检说明：** 第1.2节校出最大公约数数值和线性组合公式的原印错误，已核算扩展欧几里得与中国剩余定理数值；本轮新版PDF的远端构建及整书六类终审均未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
