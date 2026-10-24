@@ -1,0 +1,87 @@
+% 第 11.1 节：原印 283—286 页／PDF 292—295，第 1.1.2 节题解。
+\subsection*{第 1.1.2 节习题解答}
+\begin{enumerate}
+\item 第 $2007$ 个素数不在 GAP 的内置 \texttt{Primes} 列表中，因此使用 \texttt{NextPrimeInt}：
+\begin{verbatim}
+gap> p:=1;;
+gap> n:=2007;;
+gap> for i in [1..n] do
+> p:=NextPrimeInt(p);
+> od;
+gap> p;
+17449
+\end{verbatim}
+所以 $p_{2007}=17449$。
+
+\item 使用程序寻找最小的 $k$，使前 $k$ 个素数之积加 $1$ 为合数：
+\begin{verbatim}
+gap> k:=1;;
+gap> N:=Primes[1];;
+gap> while IsPrime(N+1)=true do
+> k:=k+1;
+> N:=N*Primes[k];
+> od;
+gap> k;
+6
+gap> N:=N+1;
+30031
+gap> FactorsInt(n);
+[ 59, 509 ]
+\end{verbatim}
+因此最小的 $k$ 为 $6$，而
+\[
+N_6=2\cdot3\cdot5\cdot7\cdot11\cdot13+1
+=30031=59\cdot509.
+\]
+两个素因子 $59,509$ 都大于 $p_6=13$。
+\tnote{原书程序输出最后一行写作 \texttt{FactorsInt(n)}，但本题中累积乘积变量是大写 \texttt{N}，而小写 \texttt{n} 在第 1 题中表示 $2007$。若按原文顺序执行就不会得到 \texttt{[59,509]}，该行应为 \texttt{FactorsInt(N)}。译文保留原命令，标明原书变量误用。}
+
+\item 因为
+\[
+a^3-27=(a-3)(a^2+3a+9),
+\]
+所以 $a-3\mid a^3-27$。于是
+$a-3\mid a^3-17$ 当且仅当
+\[
+a-3\mid(a^3-17)-(a^3-27)=10.
+\]
+因此
+$a-3\in\{\pm1,\pm2,\pm5,\pm10\}$，即
+\[
+a\in\{-7,-2,1,2,4,5,8,13\}.
+\]
+
+\item 证明第二个论断。对素数 $p>3$，用 $6$ 除 $p$，余数只能是
+$0,1,2,3,4,5$ 中的一种。如果余数为 $0,2,3,4$，则 $p$ 能被 $2$ 或 $3$ 整除，矛盾。所以
+\[
+p=6k+1\quad\text{或}\quad p=6k+5.
+\]
+这两类素数的例子分别为 $7$ 和 $11$。
+\tnote{原书把此处条件印成 $p>2$；但 $p=3$ 是反例。因此条件应为 $p>3$，这里按正确结论译出并记录。}
+
+\item 设 $p=3k+1$ 为素数。显然 $p>2$，所以 $p$ 为奇数。于是 $3k=p-1$ 为偶数，因而 $k$ 为偶数，写为 $k=2k'$，得到
+\[
+p=6k'+1.
+\]
+
+\item 原书给出以下 GAP 程序；它将小于 $1000$ 的素数按模 $4$ 的余数分成两组，再读取指定位置、查找指定数：
+\begin{verbatim}
+Primes1:=[];;
+Primes3:=[];;
+numbers:=[1..168];;
+for i in numbers do
+if RemInt(Primes[i],4)=1 then
+Add(Primes1,Primes[i]);
+fi;
+if RemInt(Primes[i],4)=3 then
+Add(Primes3,Primes[i]);
+fi;
+od;
+Length(Primes1);
+Length(Primes3);
+Primes1[32];
+Primes3[53];
+Position(Primes1,601);
+Position(Primes3,607);
+\end{verbatim}
+原书让读者自行运行程序取得数值，不提供运行结果。
