@@ -566,3 +566,10 @@ f'(x)=f(x−1)f'(1)=[f'(1)/f(1)]f(x)，
 直接依据原英文PDF物理24页的$x^n\log x$求导题，关闭quality-check.md原第11条“公式范围已经限定但归纳尚未核实”的旧债务。题目源TeX已补$0\le k\le n$严格归纳、$k>n$正确分支，以及$H_n-\log n\to\gamma$；纯标准库qa/verify_volume1_060.py的精确有理数求导测试在本地实际运行PASS（20组$n$及每组超出$n$的5阶），且通过Python语法预检，已接入GitHub Actions。
 
 本轮同时确认scripts/select_changed_books.py将qa/*.py视作构建输入，不存在“修改QA脚本却不会选中mathematical-tapas-zh”的选择器问题；在.github/workflows/build-pdf.yml的数学回归步骤增加bash非零状态与失败命令注解，并在容器中用故意失败的命令验证注解和退出码都正确。GitHub提交状态接口未提供本轮完整Actions运行结果，因此尚无官方CI成功/失败日志或XeLaTeX/PDF通过证据；不能将本地数学模式执行和工作流配置成功当作整书编译通过。
+
+
+## 2026-10-24 第一卷第318—319题长证明专项收尾
+
+本轮从第一卷全卷综合质检待办中选取此前正则性风险最大的第318题和作者仅附简短历史评论的第319题，直接与2016原版PDF物理第105页题干和第163页相关作者答案/评论核对。已在chapters/volume1-problems-315-333.tex分别补齐完全严谨且不额外假设C²的eikonal全局刚性证明及Motzkin齐次六次式非负但非SOS的完整系数反证；chapters/volume1-original-answers-296-319.tex的作者答案/评论也已同步，历史第106、107条质量记录与strict-quality-rounds.md原位置误旧待办已清除。
+
+QA新增qa/verify_volume1_318_319.py，覆盖单位有理梯度下球极值等式、729个整数三元样本、齐次三次可能单项式集合及目标系数平方非负障碍，已在本地独立数学模式运行PASS，并已接入.github/workflows/build-pdf.yml。远端源文件阅读的关键数学锚点回读PASS，但没有据此宣称新提交已由Github Actions成功完整执行，更未完成整册XeLaTeX/PDF视觉。后续继续其他未解决高风险长证明、跨卷文字一致性和编译故障定位。
