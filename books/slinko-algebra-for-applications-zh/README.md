@@ -1,22 +1,23 @@
 # 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》中文译本
 
-原著 Arkadii Slinko，*Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression*，第二版，Springer，2020，电子版 ISBN 978-3-030-44074-9；原 PDF 共 376 页。
+原著：Arkadii Slinko，*Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression*，第二版，Springer，2020；电子版 ISBN 978-3-030-44074-9；原 PDF 共 376 页。
 
-**当前连续初译范围：** 卷首、完整第 1—6 章，原著正文至第 190 页（PDF 第 201 页）。六轮计划中的**第 4/6 轮新增 10 个 LaTeX 章节文件及 41 道习题（含正文习题 5.2.1）**；原书共 376 页 PDF，尚非全书译完。
+**第 5/6 轮源码阶段已完成**：卷首、完整第 1—8 章，原著正文至印刷第 **255 页**（PDF 物理第 **266 页**）。本轮新增 21 个逐节 LaTeX 文件、第 7—8 章原有习题及 3 幅可编辑 TikZ 数学图；**这不代表全书已译完**，更不代表全部数学/排版/插图完成出版验收。
 
-**下轮准确断点：** 第 7 章《纠错码》开篇，原印第 191 页 / PDF 第 202 页，须先覆盖章节题记、二元对称信道示意和 7.1 节。原书后部习题解答、附录、参考文献及索引未宣称完成。
+**准确下一断点**：第 9 章《附录 A：GAP》的 9.1.1 节，原印第 **257 页** / PDF 第 **267 页**。后续第 9—10 章、集中习题解答、文献、索引等仍需按原著原序继续完成。
 
-## 工程与质量资料
+## 权威工程资料
 
-- `main.tex`：唯一 XeLaTeX 主入口，按原书顺序引用所有当前章节；`chapters/` 存放逐节翻译。
-- `figures/elliptic_types.tex`、`figures/elliptic_addition.tex`：PGFPlots 可编辑椭圆曲线插图。无外部位图依赖。
-- `figure-audit.md`：本轮原著插图与新图对应关系及未完视觉项目。
-- `TERMS.csv`：中英文统一术语。
-- `QUALITY_CONTROL.md`：可追溯原书勘误及数学检查；`quality-check.md`：六类质量状态。
-- `progress.md`：原著页码、文件、每轮工作、真实续译断点。
-- `qa/verify_ch1_euclid.py`、`qa/verify_round1_6.py`、`qa/verify_round2_6.py`、`qa/verify_round3_6.py`：已存在的第 1—3 轮精确数值回归。第 4 轮拟新增 QA 脚本写入被工具安全状态拦截，尚未验证成功，不得加入 CI 引用。
-- `build.sh`：三轮 XeLaTeX 构建脚本。远端构建由 GitHub Actions 触发；**只有运行结果及 PDF 经过核验后才能标记通过**。
+- `main.tex`：唯一 XeLaTeX 主入口，按原书连续顺序引入 `chapters/` 源稿。
+- `chapters/ch7_1_1.tex` 至 `ch7_3_3.tex`：完整第 7 章，包括纠错与 BCH/RS、数字指纹和相关原书习题。
+- `chapters/ch8_1_1.tex` 至 `ch8_3.tex`：完整第 8 章，包括 Kraft 不等式、Huffman、Fitingof、信息熵及相关原书习题。
+- `figures/binary_symmetric_channel.tex`、`figures/prefix_code_tree.tex`、`figures/huffman_tree_example8_1_6.tex`：本轮新增的可编辑 TikZ 源图。
+- `TERMS.csv`：统一规范简体中文数学术语；`QUALITY_CONTROL.md`：原书源页对应的逐项勘误（本轮新增 M088—M108）。
+- `figure-audit.md`、`quality-check.md`：图表逐项核验与 Q1—Q6 独立质量状态；`progress.md`：唯一准确的下一断点和覆盖范围。
+- `qa/verify_round5_6.py`：本轮 Golay/BCH/RS、数字指纹、Huffman/Fitingof 等数学样例回归脚本；已加入 `.github/workflows/build-pdf.yml` 的 Slinko 数学检查步骤。前几轮脚本保留。
 
-## 交付约定
+## 注意
 
-只将源码、脚本及审校资料保存至 GitHub 私有仓库，不常规提交原著 PDF、中文 PDF、ZIP 或临时编译文件。符号/算术脚本通过不等于所有定理与习题的严谨人工审核通过；静态 TeX 检查也不等于成功的 PDF 视觉验收。
+本轮的关键数值已独立验证，但**尚无经确认的 GitHub Actions 全部成功、三轮 XeLaTeX、逐页 PDF 视觉审校及整书独立复编证据**。原书例 7.3.6 的指纹码字表数学结论不成立，译稿忠实保留原印数字并标明反例；不能把有问题的教材数据默默改成自造“正确”数据。
+
+应继续只把权威源码、质检记录和可重建脚本存入 GitHub 私有仓库，不向聊天或 Git 树额外交付原书 PDF、成品 PDF 或 ZIP。
