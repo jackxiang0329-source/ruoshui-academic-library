@@ -578,3 +578,10 @@ QA新增qa/verify_volume1_318_319.py，覆盖单位有理梯度下球极值等�
 ## 2026-10-24 第一卷全篇审校：第317题深层定理完整证明
 
 在前轮补齐第318题eikonal仅可微刚性与第319题Motzkin非SOS之后，本轮处理夹在中间的第317题。对照英文PDF物理第105页题干、第165页作者Comment，确认要求整个R²、凸C²、det Hessian=1。直接补全Lewy全局坐标变换/复分析Liouville证明以及$s>0$半平面非二次凸解，精确说明全空间不可省略。作者评注、质量台账同步。新增qa/verify_volume1_317.py的25组有理SPD矩阵Cayley与20组局部例精确算式，数学核心在容器运行PASS；脚本推送main并接入.github/workflows/build-pdf.yml。不能据此称已取得Github Actions成功、全卷333题及XeLaTeX/PDF视觉终验。下一步继续优先定位真正的Actions日志与完整构建，并对尚未完成的长证明按证据逐题补齐。
+
+
+## 2026-10-24 全卷综合审校：Actions零步骤失败已经实证
+
+首次直接从GitHub Actions REST API读取近期真实工作流记录。构建run 40104700169的discover作业runner_id=0、steps=[]，约2秒失败，后续build被跳过。目录run 40104706136的catalog作业也runner_id=0、steps=[]。抽查构建和目录各5次，均为零Runner、零步骤。对照2026-10-22成功的目录run 39777045904，后者runner_id=1000001323、执行6步并成功。这些证据表明近期失败发生在执行Python/TeX之前，不应归咎于数学源码。当前check-run确认有平台注解，但连接器不支持读注解文本，故不能确定具体账户/额度/运行器原因。
+
+独立按仓库的目录生成规则重算CATALOG.md，11037字符逐字符一致；9个书籍目录及登记文件实际存在。构建和目录工作流已排除纯报告Markdown触发，减少无意义失败。详见qa/actions-prestart-investigation-2026-10-24.md。真正的Actions成功、三轮XeLaTeX和PDF逐页验收尚未完成。
