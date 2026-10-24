@@ -223,3 +223,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 第210题完整作者答案、积分与Gaussian热方程推导及三项原印公式校勘见 chapters/volume2-original-answer-210.tex；第211题恢复作者Banach级数提示、第一卷29/30题引用与精确指数范围；第212题恢复原版最小二乘(P)(P')、2016年作者文献和矩阵行列误植说明。
 
 数学脚本 qa/verify_210_212.py 本地运行通过，qa/smoke_210_212.tex局部A4中文数学片段双遍XeLaTeX编译通过，均与GitHub远端blob一致。整书PDF Q5/Q6仍未通过。
+
+## 第213—218题原著评注与三平方定理印误（2026-10-24）
+
+已按原PDF物理225—241页恢复梯度流、Danskin方向导数、Rademacher/Radon–Nikodym性质、半正定松弛与Max-Cut、Steele积分不等式和Zagier两平方和证明等评注。特别是第218题原印把Legendre三平方定理的禁止形式4^a(8b+7)误写为允许形式，已在中文译校注明并举7、28反例。新增qa/verify_213_218.py独立数学校验与qa/smoke_213_218.tex局部A4中文双遍XeLaTeX源码，测试真正通过并与远端Git blob一致。完整两卷出版级Q5/Q6仍未通过。
