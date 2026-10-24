@@ -130,7 +130,7 @@ def face_coloring():
     assert not colorable(adj,3) and colorable(adj,4)
     assert not colorable(dual,2) and colorable(dual,3)
     src=(ROOT/"figures/sol-s10-10.tex").read_text(encoding="utf-8")
-    assert src.count(r"\filldraw[fill=")==12
+    assert src.count(r"\filldraw[fill=")==16  # 12 pentagons + 4 five-face triangle loops
     assert src.count(r"\foreach \i/\shade in")==4
     assert all(z in src for z in ("gray!12","gray!28","gray!48","white"))
     print("PASS S10.10: dual graph chromatic numbers, dodecahedron faces=4 and icosahedron faces=3; 12+20 source polygons")
