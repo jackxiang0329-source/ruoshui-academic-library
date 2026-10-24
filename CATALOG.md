@@ -142,7 +142,7 @@
 
 **翻译进度：** 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。
 
-**质检说明：** 原著奇数题答案/提示567条、参考文献16、出处33、符号索引80、主题索引主词条407/分项349已录入。新增项目专属Python标准库6组静态/复数公式回归检查，并接入目标书籍XeLaTeX前置流程；第18—19章10份源码手工静态结构复核通过。GitHub Actions任务仍在步骤启动前失败且日志404，脚本与整书编译尚无实际CI通过记录；数学逐题终审、图件、三轮XeLaTeX、A4排版和独立复编待验收。
+**质检说明：** 原书奇数题答案/提示567条及书末16条参考文献、33条出处、80条符号索引与主题索引已录入。第10轮数学终审确认并修订定理18.10严格/非严格号误译；原书19.26错误命题忠实保留且以独立译校注给出两点平凡拓扑反例与正确修订；19.29(b)拓扑记号订正。专属源码/数学回归扩至8组，尚无GitHub Runner实跑证据；三轮XeLaTeX、整书证明、图件与A4 PDF终验未完成。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
