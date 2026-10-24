@@ -1,0 +1,219 @@
+% 原著印刷正文 202—207 页，PDF 213—218。
+\subsection{矩阵编码技术}
+
+设 $C=(E,D)$ 为线性 $(m,n)$ 码。考虑 $\mathbb Z_2^m$ 的标准基向量
+$\mathbf e_1,\ldots,\mathbf e_m$，每个 $\mathbf e_i$ 恰在位置 $i$ 的坐标为 $1$。记
+\[
+E(\mathbf e_1)=\mathbf g_1,\ldots,
+E(\mathbf e_m)=\mathbf g_m.
+\]
+这些最简单消息的码字决定了整个编码函数。因为任意消息
+$\mathbf a=(a_1,\ldots,a_m)$ 都可写成
+$\mathbf a=\sum_i a_i\mathbf e_i$，故
+\[
+E(\mathbf a)
+=\sum_{i=1}^m a_iE(\mathbf e_i)
+=\sum_{i=1}^m a_i\mathbf g_i.
+\]
+因此，码字子空间由
+$\mathbf g_1,\ldots,\mathbf g_m$ 张成。把上述关系表示为矩阵乘法，
+\begin{equation}
+E(\mathbf a)
+=a_1\mathbf g_1+\cdots+a_m\mathbf g_m
+=\mathbf aG,
+\tag{7.3}
+\end{equation}
+其中
+\[
+G=\begin{pmatrix}\mathbf g_1\\\mathbf g_2\\\vdots\\\mathbf g_m\end{pmatrix}
+\]
+是以它们为行的矩阵。因此
+$C=\operatorname{Row}(G)$，即 $C$ 是 $G$ 的行空间。
+
+\statement{定义 7.1.8} 若对线性 $(m,n)$ 码 $C$，矩阵 $G$ 满足
+$E(\mathbf a)=\mathbf aG$
+（对所有 $\mathbf a\in\mathbb Z_2^m$），则称 $G$ 为 $C$ 的\textbf{生成矩阵}。
+
+\statement{例 7.1.8} 若 $(2,4)$ 码的编码函数为
+\[
+E(a_1,a_2)=(a_1,a_2,a_2,a_1+a_2),
+\]
+则
+\[
+E(\mathbf a)=a_1(1,0,0,1)+a_2(0,1,1,1)
+=(a_1,a_2)\begin{pmatrix}1&0&0&1\\0&1&1&1\end{pmatrix}.
+\]
+
+\statement{命题 7.1.4} 设 $G$ 是线性 $(m,n)$ 码的 $m\times n$ 生成矩阵。则 $G$ 的各行线性无关，且
+\[
+\operatorname{rank}(G)=m,\qquad \dim C=m.
+\]
+
+\proofzh 若各行线性相关，则存在不全为零的
+$a_1,\ldots,a_m\in\mathbb Z_2$，使
+\[
+0=\sum_i a_i\mathbf g_i
+=\sum_i a_i E(\mathbf e_i)
+=E\left(\sum_i a_i\mathbf e_i\right).
+\]
+由于标准基线性无关，向量
+$\mathbf a=\sum_i a_i\mathbf e_i\ne0$；但 $E(\mathbf a)=0=E(0)$，与编码函数为单射矛盾。因此各行线性无关，秩与码字子空间的维数都为 $m$。\qedzh
+
+\statement{例 7.1.9（重新考察奇偶校验码）} 奇偶校验 $(m,m+1)$ 码为线性码。它把标准基向量编码为
+\[
+E(\mathbf e_i)=(0,\ldots,\underbrace{1}_{i},\ldots,0,1).
+\]
+故生成矩阵为
+\[
+G=[\,I_m\mid\mathbf1_m\,],
+\]
+其中 $I_m$ 是 $m$ 阶单位矩阵，
+$\mathbf1_m$ 是长度为 $m$、各项均为 $1$ 的列向量。
+
+\statement{例 7.1.10（三重重复码）} $(m,3m)$ 三重重复码也是线性码，其生成矩阵为
+\[
+G=[\,I_m\mid I_m\mid I_m\,].
+\]
+
+\statement{例 7.1.11} 用生成矩阵
+\[
+G=\begin{pmatrix}
+1&0&0&0&1\\
+0&1&0&1&0\\
+0&0&1&1&1
+\end{pmatrix}
+\]
+定义线性 $(3,5)$ 码，则
+\[
+E(a_1,a_2,a_3)=\mathbf aG
+=(a_1,a_2,a_3,a_2+a_3,a_1+a_3).
+\]
+可见码字的前三个坐标直接保留消息，后两个是辅助校验符号。
+
+\statement{定义 7.1.9} 若线性 $(m,n)$ 码 $C=(E,D)$ 满足：对任意消息
+$\mathbf a=(a_1,\ldots,a_m)$，编码结果的前 $m$ 个坐标就是原消息，即
+\[
+E(\mathbf a)=(a_1,\ldots,a_m,b_1,\ldots,b_{n-m}),
+\]
+便称它为\textbf{系统码}。码字中直接保留原消息的符号称为\textbf{信息符号}，其余符号称为\textbf{校验符号}。
+
+\statement{命题 7.1.5} 线性 $(m,n)$ 码为系统码，当且仅当其生成矩阵可写作
+\[
+G=[\,I_m\mid A\,],
+\]
+其中 $A$ 为 $m\times(n-m)$ 矩阵。
+
+\proofzh 若系统码把每个 $\mathbf e_i$ 编成前 $m$ 位等于 $\mathbf e_i$ 的向量，则生成矩阵的前 $m$ 列恰为 $I_m$，后 $n-m$ 列组成 $A$。反之，若 $G=[I_m\mid A]$，则
+$\mathbf aG=(\mathbf a,\mathbf aA)$，所以码是系统码。\qedzh
+
+\statement{定义 7.1.10} 两个 $(m,n)$ 码
+$C_1=(E_1,D_1)$、$C_2=(E_2,D_2)$ 称为\textbf{等价}，如果存在一个固定的、与消息无关的坐标置换，使得对每个 $\mathbf a\in\mathbb Z_2^m$，
+$E_1(\mathbf a)$ 与 $E_2(\mathbf a)$ 仅相差这一固定置换。
+
+\statement{例 7.1.12} 下列两个码等价：
+\[
+\begin{array}{c|cc}
+\text{消息}&\text{第一个码}&\text{第二个码}\\\hline
+00&0000&0000\\
+01&0101&0101\\
+10&1001&0110\\
+11&1100&0011
+\end{array}
+\]
+将第一个码字的坐标应用置换
+$(1\ 3)(2\ 4)$，就得到第二个码的码字。
+
+显然，等价码具有相同的最小距离。
+
+\statement{定理 7.1.7} 若 $C$ 是最小距离为 $d$ 的线性 $(m,n)$ 码，则存在一个最小距离同为 $d$ 的系统线性 $(m,n)$ 码。
+
+\proofzh 设 $G$ 是 $C$ 的生成矩阵。对 $G$ 作初等行变换并不改变行空间、也不改变码字集合（但可能改变具体编码映射）。因此不妨把 $G$ 化为简化行阶梯形。由于 $G$ 的秩是 $m$，它有 $m$ 个主元列，恰组成一个单位矩阵 $I_m$。设这些列位于位置 $i_1,\ldots,i_m$。将它们通过同一个列置换移到前 $m$ 个位置，便得到系统码的生成矩阵。列置换不改变汉明距离，所以新码与原码等价，并保持最小距离 $d$。\qedzh
+
+\statement{例 7.1.13} 考虑生成矩阵
+\[
+G=\begin{pmatrix}
+1&0&1&0&1&1\\
+0&1&1&1&1&0\\
+0&0&0&1&1&1
+\end{pmatrix}.
+\]
+进行初等行变换后，得到
+\[
+G'=\begin{pmatrix}
+1&0&1&0&1&1\\
+0&1&1&0&0&1\\
+0&0&0&1&1&1
+\end{pmatrix}.
+\]
+把第 $3$、$4$ 列交换，得到系统码生成矩阵
+\[
+G''=\begin{pmatrix}
+1&0&0&1&1&1\\
+0&1&0&1&0&1\\
+0&0&1&0&1&1
+\end{pmatrix}.
+\]
+新码的最小距离与原码相同。
+
+\statement{例 7.1.14} 下列矩阵是著名的二元 \textbf{Golay 码}的生成矩阵。它有 $12$ 行、$24$ 列，按位字符串逐行记录如下（每行的前十二位组成单位矩阵）：
+\begin{center}\ttfamily\footnotesize
+\begin{tabular}{@{}l@{}}
+100000000000111011100010\\
+010000000000101101110001\\
+001000000000110110111000\\
+000100000000101011011100\\
+000010000000100101101110\\
+000001000000100010110111\\
+000000100000110001011011\\
+000000010000111000101101\\
+000000001000111100010110\\
+000000000100101110001011\\
+000000000010110111000101\\
+000000000001011111111111
+\end{tabular}
+\end{center}
+该码是最小距离为 $8$ 的 $(12,24)$ 码。1979—1981 年旅行者 1 号、2 号航天器向地球传输木星与土星彩色照片时，曾利用它实现纠错。\tnote{原书这里是 12 行 24 列的完整矩阵；本译稿以 24 位逐行保留，但这张数据密集表仍应在实际 PDF 渲染后对照原书图像进行逐位二审。}
+
+\subsubsection*{习题（第 7.1.4 节）}
+\begin{enumerate}
+\item 若线性码的编码函数
+$E:\mathbb Z_2^4\to\mathbb Z_2^7$ 为
+\[
+E(\mathbf a)=(a_1,a_2,a_3,a_1+a_2+a_4,
+a_2+a_3,a_1+a_3+a_4,a_4),
+\]
+求生成矩阵。
+\item 直接观察证明 Golay 码是系统码。
+\item 证明生成矩阵的初等行变换不改变码字集合，尤其不改变码的最小距离。
+\item 设 $C_1$ 是以下矩阵定义的 $(3,6)$ 线性码：
+\[
+G=\begin{pmatrix}
+1&0&1&0&1&0\\
+1&1&0&0&1&1\\
+1&1&1&0&0&0
+\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 编码 $(1\,1\,1)$，说明 $C_1$ 不是系统码。
+\item 找出一个等价于 $C_1$ 的系统 $(3,6)$ 线性码 $C_2$ 的生成矩阵。
+\item 列出 $C_2$ 的全部码字并求最小距离。
+\end{enumerate}
+\item[$5^\circ$.] 给定生成矩阵
+\[
+G=\begin{pmatrix}
+1&0&0&1&1&1\\
+0&1&0&1&0&1\\
+0&0&1&0&1&1
+\end{pmatrix}
+\]
+所定义的线性码 $C:\mathbb Z_2^3\to\mathbb Z_2^6$。
+\begin{enumerate}[label=(\alph*)]
+\item 列出 $C$ 的全部码字。
+\item 求非零码字最小重量，进而求不同码字之间的最小距离。
+\item 判断下列向量哪些是码字：
+\[
+111001,\quad010100,\quad101100,\quad110111,\quad100001.
+\]
+\item 上一小题的哪些向量可以由最大似然解码唯一纠正？给出纠正后的向量。
+\end{enumerate}
+\end{enumerate}
