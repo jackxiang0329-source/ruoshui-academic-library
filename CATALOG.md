@@ -16,7 +16,7 @@
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563个编号题已完成中文初译。第一卷17份题目章节333题、8份提示168条、15份答案评注共234个不同题号／273个实际宏，结构已核实。本轮全卷综合质检第二次源图复查新确认第83题Stirling分母原印5140应51840、第95题原印u_n∼3/n²应3/n³，已在作者评注/答案及旧疑点台账纠正。仍未完成全部数学推导、插图和XeLaTeX/PDF出版级终验。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
-| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮持续续译：卷首及第1—10章正文已初译，第11章已译11.1和11.2中的2.1.1—2.1.3题解（原印至301页，PDF第310页前半）；其余答案及后置材料待续。 |
+| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮持续续译：卷首及第1—10章正文和第11章原印题解已初译至印刷316页（PDF325页）；下轮从11.3节的3.2.1题解继续，后置材料仍待完成。 |
 
 ## 二、逐书介绍与资源
 
@@ -157,9 +157,9 @@
 
 **内容简介：** 以整数与素数、密码学、群、有限域和多项式为数学基础，介绍秘密共享、纠错码、数字指纹与信息压缩；第二版含 GAP 计算实例、附录和习题解答。
 
-**翻译进度：** 第6/6轮持续续译：卷首及第1—10章正文已初译，第11章已译11.1和11.2中的2.1.1—2.1.3题解（原印至301页，PDF第310页前半）；其余答案及后置材料待续。
+**翻译进度：** 第6/6轮持续续译：卷首及第1—10章正文和第11章原印题解已初译至印刷316页（PDF325页）；下轮从11.3节的3.2.1题解继续，后置材料仍待完成。
 
-**质检说明：** 第11章原书答案专项审校新增M116—M129，纠正CRT 4429、二进制99及Hill密码14/52组等错误，脚本已接入CI；图10.1、远端XeLaTeX、PDF视觉、整书六类终审仍未验收。
+**质检说明：** 第11章后续题解审校新增M130—M141，复核RSA/DH、素性检验、熵函数与置换奇偶性，第二批数学QA已纳入CI；图10.1、远端XeLaTeX、PDF视觉、整书终审仍未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
