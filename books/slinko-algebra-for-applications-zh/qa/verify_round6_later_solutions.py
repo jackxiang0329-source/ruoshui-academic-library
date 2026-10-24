@@ -95,10 +95,28 @@ def verify() -> None:
     # 3.1.5 perfect out-shuffle of 104 cards, order 12.
     assert min(k for k in range(1,100) if pow(2,k,105)==1) == 12
 
+    # 3.1.7: fifteen-puzzle parity *with blank displacement*.
+    def permutation_sign(values):
+        parity = sum(values[i] > values[j]
+                     for i in range(len(values))
+                     for j in range(i+1, len(values))) % 2
+        return -1 if parity else 1
+
+    q1_left  = [14,10,13,12,6,11,9,8,7,3,5,1,4,15,2,16]
+    q1_right = [10,14,13,12,6,11,9,8,7,3,5,1,4,15,2,16]
+    q2_left  = [1,3,2,4,6,5,7,8,9,13,15,11,14,10,12,16]
+    q2_right = [13,16,5,3,9,2,7,10,1,15,14,8,12,11,6,4]
+    assert [permutation_sign(v) for v in
+            (q1_left,q1_right,q2_left,q2_right)] == [-1,1,1,-1]
+    blank_index = q2_right.index(16)
+    blank_dist = abs(blank_index//4 - 3) + abs(blank_index%4 - 3)
+    assert blank_dist == 5 and permutation_sign(q2_right) == (-1)**blank_dist
+
     # Every newly added chapter source is registered and structurally balanced.
     names = ["ch11_2_3_1","ch11_2_3_2","ch11_2_4_1",
              "ch11_2_4_2","ch11_2_4_3","ch11_2_5",
-             "ch11_3_1_1","ch11_3_1_3","ch11_3_1_4","ch11_3_1_5"]
+             "ch11_3_1_1","ch11_3_1_3","ch11_3_1_4","ch11_3_1_5",
+             "ch11_3_1_6","ch11_3_1_7"]
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     for name in names:
         assert rf"\input{{chapters/{name}.tex}}" in main
