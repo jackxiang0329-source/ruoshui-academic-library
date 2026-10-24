@@ -29,7 +29,7 @@ for v in (Q(1,2), Q(10), Q(30), Q(100), Q(10**5)):
 # #26 original F(x)=int(f)-x/2 has F'=f-1/2:
 # its stationary point need not itself solve the sought f(x)=x.
 h26=section(hints,26,r"\tapasoriginalhint")
-assert "F(x)=\int_0^x f(t)" in h26 and "G(x)=\int_0^x" in h26
+assert r"F(x)=\int_0^x f(t)" in h26 and r"G(x)=\int_0^x" in h26
 assert "f(c)=c" in h26 and "译者补证" in h26
 # Test exact family f(x)=1/2+a(x-1/2), all with integral 1/2.
 for a in (Q(-3),Q(-1),Q(0),Q(1,3),Q(1),Q(5)):
@@ -50,12 +50,22 @@ assert r"\frac\pi2\int_0^\pi" in p31 # explicitly marked as equivalent
 h31=section(hints,31,r"\tapasoriginalhint")
 assert r"\int_0^{\pi/2}x f(\sin x)" in h31
 assert r"\int_0^\pi x f(\sin x)" in h31
-# Check exact values for f=1, sin and sin^2 in the printed formula.
+# Independently evaluate both sides of the PRINTED interval formula
+# using composite Simpson quadrature; avoid tautological constant==constant.
+def simpson(fn,a,b,n=2048):
+    assert n>0 and n%2==0
+    h=(b-a)/n
+    return h/3*(fn(a)+fn(b)+
+                4*sum(fn(a+i*h) for i in range(1,n,2))+
+                2*sum(fn(a+i*h) for i in range(2,n,2)))
+
 pi=math.pi
-for lhs,rhs in ((pi*pi/2,pi*pi/2),
-                (pi,pi),
-                (pi*pi/4,pi*pi/4)):
-    assert abs(lhs-rhs)<1e-13
+for fn in (lambda t:1.0, lambda t:t, lambda t:t*t):
+    lhs=simpson(lambda x:x*fn(math.sin(x)),0,pi)
+    printed=pi*simpson(lambda x:fn(math.sin(x)),0,pi/2)
+    equivalent=(pi/2)*simpson(lambda x:fn(math.sin(x)),0,pi)
+    assert abs(lhs-printed)<5e-11,(lhs,printed)
+    assert abs(lhs-equivalent)<5e-11,(lhs,equivalent)
 print("PASS: vol1 source pp111 Hints 14/26/31 bilingual unit and range guards")
-print("PASS: finite rational Rolle examples; sine-integral identities f=1,t,t^2")
+print("PASS: finite exact Rolle witnesses; separately integrated f=1,t,t^2")
 print("Only these finite regression witnesses were executed.")
