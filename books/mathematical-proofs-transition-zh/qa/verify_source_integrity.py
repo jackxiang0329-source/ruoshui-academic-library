@@ -210,6 +210,71 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertIn(r"（b）如果 $(X,\tau)$ 是拓扑空间", source)
         self.assertNotIn(r"（b）如果 $(X,d)$ 是拓扑空间", source)
 
+    def test_17_17_spanning_and_17_30_composition(self):
+        # Exact integer checks for the displayed standard-basis identities.
+        w1, w2, w3 = (1, 1, 0), (0, 1, 1), (1, 1, 1)
+
+        def combine(a, b, c):
+            return tuple(a * x + b * y + c * z
+                         for x, y, z in zip(w1, w2, w3))
+
+        self.assertEqual(combine(0, -1, 1), (1, 0, 0))
+        self.assertEqual(combine(1, 1, -1), (0, 1, 0))
+        self.assertEqual(combine(-1, 0, 1), (0, 0, 1))
+
+        def first(a, b, c):
+            return (a + 2 * b - c, 3 * b + 2 * c)
+
+        def second(a, b):
+            return (b, 2 * a, a + b)
+
+        for a, b, c in ((0, 0, 0), (1, 2, 3), (-2, 4, 1), (5, -1, -3)):
+            self.assertEqual(
+                second(*first(a, b, c)),
+                (3 * b + 2 * c, 2 * a + 4 * b - 2 * c, a + 5 * b + c),
+            )
+
+    def test_19_13_finite_topology_axioms_exhaustive(self):
+        # All subsets of {a,b,c,d} are represented as 4-bit masks.
+        X = 0b1111
+        empty = 0
+        a, b, c, d = 1, 2, 4, 8
+        families = (
+            {empty, a, a | b, a | c},
+            {empty, X, a | b, a | c},
+            {empty, X, a, a | b, a | d, a | b | d},
+        )
+
+        def is_topology(family):
+            if empty not in family or X not in family:
+                return False
+            # For a finite family, closure under binary unions and
+            # intersections is equivalent to the required topology axioms.
+            return all((s | t) in family and (s & t) in family
+                       for s in family for t in family)
+
+        self.assertEqual(
+            [is_topology(family) for family in families],
+            [False, False, True],
+        )
+        contents = (
+            BOOK / "chapters/answers-odd-ch19-a.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"\item[\textbf{19.13}]", contents)
+
+    def test_18_37_complex_quadratic_roots(self):
+        # For z^2+2iz+(2-4i), the two displayed roots solve the
+        # original equation, and their Vieta sum and product agree.
+        roots = (1 + 1j, -1 - 3j)
+        for z in roots:
+            self.assertEqual(z * z + 2j * z + (2 - 4j), 0j)
+        self.assertEqual(sum(roots), -2j)
+        self.assertEqual(roots[0] * roots[1], 2 - 4j)
+        source = (
+            BOOK / "chapters/ch18-de-moivre-euler.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"z_1=1+i,\qquad z_2=-1-3i.", source)
+
     def test_source_note_not_confused_with_original_19_31(self):
         content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
             encoding="utf-8"
