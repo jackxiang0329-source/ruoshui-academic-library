@@ -28,192 +28,222 @@ $M_2(\alpha)\to f''(a)=0$。
 \input{chapters/volume2-original-answer-220.tex}
 
 \tapaproblem{221（$\star\star\star$）}{极为简单的函数下降算法}
-考虑最小化 $f:\mathbb R^n\to\mathbb R$。
-假设 $f$ 可微、有下界
-$f_*=\inf_xf(x)>-\infty$，
-且 $\nabla f$ 为 $L$-Lipschitz（$L>0$）。
-(1) 回顾上下二次夹逼：
+考虑如下最小化问题：
 \[
- f(x)+\nabla f(x)^{\mathsf T}d-\frac L2\|d\|^2
- \le f(x+d)\le
- f(x)+\nabla f(x)^{\mathsf T}d+\frac L2\|d\|^2.
+  \text{（P）}\qquad \min_{x\in\mathbb R^n}f(x).
 \]
-(2) 从任意 $x_0$ 开始迭代
-\[
- x_{k+1}=x_k-\frac1L\nabla f(x_k).
-\]
-(a) 证明
-\[
- f(x_{k+1})\le f(x_k)-\frac1{2L}\|\nabla f(x_k)\|^2,
-\]
-并推出
-\[
+在整个问题中，假设 $f:\mathbb R^n\to\mathbb R$
+可微，梯度 $\nabla f$ 满足 Lipschitz 条件，
+常数为 $L>0$；且 $f$ 在 $\mathbb R^n$
+上有下界，记
+$\underline f=\inf_{x\in\mathbb R^n}f(x)$。
+
+\noindent\textbf{第(1)问。}
+简要回顾：对任意 $x,d\in\mathbb R^n$，
+为什么成立下面的二次夹逼不等式？
+\begin{equation}
+ f(x)+\langle\nabla f(x),d\rangle
+      -\frac L2\|d\|^2
+ \le f(x+d),
+ \tag{1-1}
+\end{equation}
+\begin{equation}
+ f(x+d)\le f(x)+
+      \langle\nabla f(x),d\rangle
+      +\frac L2\|d\|^2.
+ \tag{1-2}
+\end{equation}
+
+\noindent\textbf{第(2)问。}
+考虑下面的迭代过程：
+\begin{equation}
+ \left\{\begin{aligned}
+ &\text{任取初始点 }x_0,\\
+ &x_{k+1}=x_k-\frac1L\nabla f(x_k)
+       \quad(k=0,1,2,\ldots).
+ \end{aligned}\right.
+ \tag{2}
+\end{equation}
+(a) 证明对每个 $k$ 都有
+\begin{equation}
+ f(x_{k+1})\le f(x_k)
+             -\frac1{2L}\|\nabla f(x_k)\|^2,
+ \tag{3-1}
+\end{equation}
+\begin{equation}
+ \|\nabla f(x_k)\|^2
+ \le2L[f(x_k)-f(x_{k+1})],
+ \tag{3-2}
+\end{equation}
+并对每个整数 $N\ge1$ 证明
+\begin{equation}
  \sum_{k=0}^{N-1}\|\nabla f(x_k)\|^2
  \le2L[f(x_0)-f(x_N)].
-\]
-(b) 证明 $\nabla f(x_k)\to0$。
-(c) 证明
-\[
+ \tag{4}
+\end{equation}
+(b) 由式（4）证明
+$\nabla f(x_k)\to0$（$k\to\infty$）。
+
+(c) 由式（4）证明
+\begin{equation}
  \min_{0\le k<N}\|\nabla f(x_k)\|
- \le\sqrt{\frac{2L[f(x_0)-f_*]}{N}}.
-\]
-(3) 若 $f$ 还凸且达到最小值，
-取一个极小点 $x_*$，证明
-\[
- 0\le f(x_N)-f_*\le\frac L{2N}\|x_0-x_*\|^2,
-\]
-并给出函数值序列的结论。
-\tapashint (1) 参见第二卷第157题。
-(3) 使用凸性切线不等式
-$f(x_*)\ge f(x_k)+\nabla f(x_k)^{\mathsf T}(x_*-x_k)$，
-并展开 $\|x_{k+1}-x_*\|^2$。
-\tapasanswer (2) 步长 $1/L$ 使每一步目标下降；
-对下降差求和证明
-$\sum_k\|\nabla f(x_k)\|^2<\infty$，
-从而 $\nabla f(x_k)\to0$。
-(3) 可得
-\[
- f(x_{k+1})-f_*
- \le\frac L2[\|x_k-x_*\|^2-\|x_{k+1}-x_*\|^2],
-\]
-求和且利用函数值单调性即得 $O(1/N)$ 收敛速度。
-\tapascomment 仅有梯度趋零与函数值收敛，
-还不能断言 $x_k$ 本身收敛；
-在强凸等额外假设下可建立更强的收敛性。
-原书将其称为第213题梯度动力系统的离散对应。
-\emph{编校说明：}原书评论末尾一处将本题写为
-“Tapa 219”，按实际题号应为 221。
+ \le\sqrt{\frac{2L[f(x_0)-\underline f]}{N}}.
+ \tag{5}
+\end{equation}
+这意味着，前 $N$ 步中遇到的最小梯度范数
+具有 $N^{-1/2}$ 的下降上界。
 
+\noindent\textbf{第(3)问。}
+进一步假设 $f$ 是凸函数，且问题（P）
+有解 $\bar x$，亦即
+$f(\bar x)=\underline f$。
+证明对每个 $N\ge1$ 都有
+\begin{equation}
+ 0\le f(x_N)-\underline f
+ \le\frac L{2N}\|x_0-\bar x\|^2.
+ \tag{6}
+\end{equation}
+据此判断函数值数列 $(f(x_k))$ 的极限。
 
-\par\noindent\textbf{译者补充的梯度下降收敛速度证明。}
-将第(1)问的二次上界应用于
-$d_k=-\nabla f(x_k)/L$，得到
+\tapashint
+第(1)问的夹逼性质已在本卷第157题证明。
+第(3)问可利用凸函数的切线不等式
 \[
- f(x_{k+1})\le f(x_k)
-            -\frac1{2L}\|\nabla f(x_k)\|^2.
+ f(\bar x)\ge f(x_k)+
+       \langle\nabla f(x_k),\bar x-x_k\rangle,
 \]
-从 $k=0$ 累加至 $N-1$，
+以及恒等式
 \[
- \sum_{k=0}^{N-1}\|\nabla f(x_k)\|^2
- \le2L[f(x_0)-f(x_N)]
- \le2L[f(x_0)-f_*].
+ \|x_k+u-\bar x\|^2
+ =\|x_k-\bar x\|^2+\|u\|^2
+       +2\langle x_k-\bar x,u\rangle.
 \]
-因此梯度平方范数级数收敛，
-每一项必须趋于零；
-而最小梯度范数平方不大于前 $N$ 项均值，
-即得题式的 $N^{-1/2}$ 上界。
 
-若 $f$ 还凸且 $f(x_*)=f_*$，
-利用凸性及二次上界，
-\[
- \begin{aligned}
- f(x_{k+1})-f_*
- &\le\langle\nabla f(x_k),x_k-x_*\rangle
-          -\frac1{2L}\|\nabla f(x_k)\|^2\\
- &=\frac L2[
-      \|x_k-x_*\|^2-\|x_{k+1}-x_*\|^2].
- \end{aligned}
-\]
-于是
-$\sum_{k=0}^{N-1}[f(x_{k+1})-f_*]
-\le\frac L2\|x_0-x_*\|^2$。
-由于函数值单调不增，
-左侧至少为 $N[f(x_N)-f_*]$，
-故
-\[
- 0\le f(x_N)-f_*
- \le\frac L{2N}\|x_0-x_*\|^2
- \longrightarrow0.
-\]
-此处所得是\emph{函数值}收敛；
-无强凸性等附加假设时不能据此
-直接声称迭代点 $x_k$ 收敛。
-
+\tapasanswer
+\input{chapters/volume2-original-answer-221.tex}
 
 \tapaproblem{222（$\star\star\star$）}{一致有界原理的两种简明证明}
-设 $E,F$ 为赋范空间，
-$A:E\to F$ 为连续线性算子，
-其算子范数为
-\[
+设 $(E,\|\cdot\|_E)$、
+$(F,\|\cdot\|_F)$ 为赋范线性空间，
+$A:E\to F$ 为连续线性算子。
+回顾其算子范数的定义：
+\begin{equation}
  N(A)=\sup_{\|x\|_E\le1}\|Ax\|_F.
-\]
-一致有界原理：若 $E$ 为 Banach 空间，
-$(A_\alpha)_{\alpha\in\mathcal I}$ 为连续线性算子族，
-对每个 $x\in E$ 存在 $C_x<\infty$
-使 $\|A_\alpha x\|_F\le C_x\|x\|_E$
-对所有 $\alpha$ 成立，
-则存在统一 $C$ 使
-$N(A_\alpha)\le C$。
-(1) 第一种证明。
-(a) 引理：若存在闭球 $\overline B(x_0,r)$ 和常数 $K>0$，
+ \tag{1}
+\end{equation}
+也可以将 $N(A)$ 定义为所有
+满足
+\begin{equation}
+ \|Ax\|_F\le L\|x\|_E\qquad(x\in E)
+ \tag{2}
+\end{equation}
+的 $L\ge0$ 的下确界。
+
+设 $(A_\alpha)_{\alpha\in\mathcal I}$
+是一族从 $E$ 到 $F$ 的连续线性算子。
+如果某个 $C>0$ 满足
+\begin{equation}
+ N(A_\alpha)\le C\qquad(\alpha\in\mathcal I),
+ \tag{3}
+\end{equation}
+那么显然对每个 $x\in E$，
+\begin{equation}
+ \|A_\alpha x\|_F\le C\|x\|_E
+       \qquad(\alpha\in\mathcal I).
+ \tag{4}
+\end{equation}
+式（3）表达算子族的\emph{范数有界性}；
+式（4）表达其\emph{逐点有界性}。
+
+\emph{一致有界原理}在适当条件下断言：
+逐点有界性也能推出范数有界性。
+准确地说，假定 $E$ 是 Banach 空间，
+并且对每个 $x\in E$，
+存在常数 $C_x>0$ 使
+\begin{equation}
+ \|A_\alpha x\|_F\le C_x\|x\|_E
+       \qquad(\forall\alpha\in\mathcal I).
+ \tag{5}
+\end{equation}
+证明存在不依赖于 $\alpha$ 的 $C>0$，
 使
-$\|A_\alpha x\|_F\le K$
-对该球中所有 $x$、所有 $\alpha$ 成立，
-证明 $N(A_\alpha)\le2K/r$。
-(b) 反证：若算子范数族无界，
-递归构造嵌套闭球 $S_k$ 与算子 $A_{\alpha_k}$，
-使 $\|A_{\alpha_k}x\|_F\ge k$（$x\in S_k$），
-利用球直径趋零和完备性从交集中找矛盾。
-(2) 第二种证明。
-(a) 证明对任意 $x\in E$、$r>0$，
-\[
- \sup_{\|x'-x\|_E\le r}\|Ax'\|_F\ge rN(A).
-\]
-(b) 假设范数无统一界，选算子 $A_{\alpha_n}$
-使 $N(A_{\alpha_n})$ 快速增长；
-递推选择 $x_n$，
-使 $\|x_n-x_{n-1}\|_E\le3^{-n}$，
-又使 $\|A_{\alpha_n}x_n\|_F$
-足够大；由 Cauchy 性和完备性得矛盾。
-\tapashint 第一种证明依赖直径趋零的嵌套闭球性质，
-第二种依赖 Cauchy 列收敛。
-\tapasanswer (1)(a) 对 $\|u\|_E=1$，
-$x_0,x_0+ru$ 均在球中，
-故 $r\|A_\alpha u\|_F\le2K$。
-其余步骤以点态有界与构造出的
-无界算子值冲突结束。
-\tapascomment 两种证明都显示定义域的 Banach 完备性是关键；
-不对值域 $F$ 的完备性另作要求。
-\emph{证明路线说明：}原书另给一种构造
-Cauchy 列的证明，需将各步半径缩小量
-与算子范数的增长率配合；
-下面给出完整且独立的 Baire 证明，
-以展示定理所用完备性的核心位置。
+\begin{equation}
+ N(A_\alpha)\le C
+       \qquad(\forall\alpha\in\mathcal I);
+ \tag{6}
+\end{equation}
+换言之，对全部 $\alpha$ 与 $x$
+均有 $\|A_\alpha x\|_F\le C\|x\|_E$。
+本题要求给出以下两种简明证明。
 
+\noindent\textbf{第(1)问：第一种证明——嵌套闭球。}
 
-\par\noindent\textbf{译者补充的一致有界原理完整 Baire 证明。}
-对每个正整数 $m$，令
-\[
- E_m=\{x\in E:\sup_{\alpha\in\mathcal I}
-                      \|A_\alpha x\|_F\le m\}.
-\]
-由于各算子连续，$E_m$ 是闭集。
-点态有界假设意味着
-$E=\bigcup_{m\ge1}E_m$。
-$E$ 为 Banach 空间，
-由 Baire 范畴定理存在某个 $m$，
-使 $E_m$ 含有一个非空开球，
-也就含有闭球
-$\overline B(x_0,r)$（$r>0$）。
-对任意 $\|u\|_E\le1$，
-$x_0$ 与 $x_0+ru$ 均属于该闭球，
-故
-\[
- r\|A_\alpha u\|_F
- \le\|A_\alpha(x_0+ru)\|_F+
-     \|A_\alpha x_0\|_F\le2m.
-\]
-于是
-$\sup_\alpha N(A_\alpha)\le2m/r<\infty$，
-一致有界原理得证。
-这也补足原书第(1)问所谓
-“嵌套闭球证明”最终所需的
-范畴/完备性关键环节。
-第(2)问另要求构造无界算子值的 Cauchy 序列，
-原稿此前仅列出构造路线；
-此处提供的是同一定理的\emph{完整替代证明}，
-并不谎称第(2)问的递推常数已逐项重建。
+(a) 预备引理：若存在闭球
+$\overline B(x_0,r)$（$r>0$）
+及常数 $K>0$，使
+\begin{equation}
+ \|A_\alpha x\|_F\le K
+ \quad(x\in\overline B(x_0,r),\
+       \alpha\in\mathcal I),
+ \tag{7}
+\end{equation}
+证明
+\begin{equation}
+ N(A_\alpha)\le\frac{2K}{r}
+       \quad(\alpha\in\mathcal I).
+ \tag{8}
+\end{equation}
 
+(b) 反证地假定 $N(A_\alpha)$
+没有统一的有限上界。
+利用预备引理，证明在任意非空闭球上，
+整族算子值都没有统一界。
+由此递归构造嵌套闭球
+$S_k=\overline B(x_k,r_k)$
+及算子 $A_{\alpha_k}$，
+使
+$\|A_{\alpha_k}x\|_F\ge k$
+在 $S_k$ 上恒成立。
+再利用属于所有 $S_k$ 的点 $x^*$
+推出矛盾。
+
+\noindent\textbf{第(2)问：第二种证明——Cauchy 列。}
+
+(a) 预备引理：对任意连续线性算子
+$A:E\to F$、任意 $x\in E$、
+$r>0$，证明
+\begin{equation}
+ \sup_{\|x'-x\|_E\le r}\|Ax'\|_F
+ \ge rN(A).
+ \tag{9}
+\end{equation}
+
+(b) 仍采用反证法。
+若范数族无界，选取算子 $A_{\alpha_n}$，
+使
+\[
+ N(A_{\alpha_n})\ge4^n
+       \qquad(n\ge1).
+\]
+以 $x_0=0$ 开始，
+递归选取满足原式（10）、（11）的点列
+$(x_n)$：
+\[
+ \|x_n-x_{n-1}\|_E\le3^{-n},\qquad
+ \|A_{\alpha_n}x_n\|_F
+    \ge\frac23\,3^{-n}N(A_{\alpha_n}).
+\]
+利用序列的 Cauchy 性及其极限 $x^*$
+导出逐点有界性的矛盾。
+
+\tapashint
+两种证明都需要 $E$ 的完备性。
+第一种利用\emph{直径趋零}的嵌套非空闭球
+具有非空交集的性质（参见本卷第118题）；
+第二种利用每个 Cauchy 列都收敛的性质。
+
+\tapasanswer
+\input{chapters/volume2-original-answer-222.tex}
 
 \chapter{开放问题}\label{chap:volume-two-open-problems}
 
