@@ -1328,3 +1328,9 @@ build可能因前置discover失败而跳过，
 源页220—225物理页：210完整恢复作者给出的换元4(a)、受控收敛4(b)和高阶导数/热方程第5问，三处原印数学不一致明确译校注；211恢复原版完备性绝对可和级数提示及p≤q未声明问题；212恢复矩阵行列错误、两个算例、原版P'与RAIRO 2016年评论。210的旧译摘要已由真正原作者答案替换。
 
 实际运行：qa/verify_210_212.py 在本地通过，脚本Git blob 0795a65034fa1e650fe23da1203f773c7359f372 与远端一致；SymPy独立符号求导严格得到热方程和原印缺√2。qa/smoke_210_212.tex 本地2遍XeLaTeX成功、单页A4 PDF，Git blob f6fda8c30de60d320bf6de1acc7512539b6b17fb 与远端一致，没有缺字或overfull/underfull日志。这是局部检查，不是完整两卷ElegantBook出版验收；Q5/Q6仍阻塞。
+
+## 第213—218题本轮独立质量证据（2026-10-24）
+
+源PDF物理225—241页直接核查，物理241页原印Legendre三平方定理确实缺少否定条件，本地PNG页图人工确认，并对照Cambridge Mathematical Gazette（2020）与Archive of Formal Proofs（2023）。作者原评注和译者数学纠错分开；详情见errata.md和original-coverage.md。
+
+本地运行qa/verify_213_218.py全通过，Git blob SHA 57db282e9753f7d620127ca854362f8d976f7f3d与远端一致。局部qa/smoke_213_218.tex两轮XeLaTeX编译、1页A4、PNG人工检查均通过，SHA c2e7fb279fedf64e174cce703644a0276565d29a匹配；只有Noto中文字斜体回退警告，未见缺字或溢出。有限测试不是全文数学证明，单页不是完整ElegantBook；书籍Q5/Q6和GitHub Actions构建仍未通过。
