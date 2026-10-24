@@ -1,0 +1,85 @@
+% 原著正文印刷第 168—170 页，PDF 179—181。
+\subsection{基于置换多项式的密码系统}
+
+在 RSA 密码系统中，正如例 5.3.5 所见，公钥加密就是计算一个置换多项式的值。可以把这一思想推广如下。
+
+设 $f(x)\in\mathbb Z_n[x]$ 是置换多项式。我们希望在不知道 $n$ 的素因子分解时，计算它的复合逆函数很困难，而知道该分解后就能迅速求逆。给定表示明文的整数 $m$，加密就是计算
+\[
+c:=f(m)\bmod n.
+\]
+
+显然，要将置换多项式用于实用公钥密码系统，必须有高效算法求其值。如果 $f$ 的次数很低或非零项较少，便可利用平方—乘法算法进行高效求值。
+
+解密则通过计算逆多项式 $f^{-1}$ 在密文 $c$ 处的值完成：
+\[
+m:=f^{-1}(c)\bmod n.
+\]
+逆多项式充当私钥；原书设想：不知道陷门 $n=pq$ 的素因子分解，就难以构造这个逆；知道因子分解后，求逆应容易。但一般而言，难以构造既为置换多项式、又能方便计算逆的多项式。
+
+1998 年，J.~Schwenk 与 K.~Huber 提出一种方案，允许使用范围更广的置换多项式；即使知道 $n$ 的素因子分解，也不要求能够简单构造完整的逆多项式。其主要思想是：在 $\mathbb Z_n$ 中求方程
+\[
+f(x)-c=0
+\]
+的唯一根。算法以以下引理为基础。
+
+\statement{引理 5.3.1} 设 $n=pq$，其中 $p,q$ 为不同素数，并设
+\[
+f(x)=a_kx^k+\cdots+a_1x+a_0
+\]
+是 $\mathbb Z_n$ 上的置换多项式。则将系数模 $p$ 约化得到的多项式
+\[
+f_p(x)=\overline a_kx^k+\cdots+\overline a_1x+\overline a_0,
+\qquad \overline a_i=a_i\bmod p,
+\]
+是 $\mathbb Z_p$ 上的置换多项式。
+
+\proofzh 任取 $u\in\mathbb Z_p$，选 $v\in\mathbb Z_n$ 使 $v\bmod p=u$。因为 $f$ 为置换多项式，所以有 $z\in\mathbb Z_n$ 满足 $f(z)=v$。将等式模 $p$ 约化，得到
+\[
+f_p(\overline z)=u,\qquad\overline z=z\bmod p.
+\]
+故 $f_p:\mathbb Z_p\to\mathbb Z_p$ 是满射。由于 $\mathbb Z_p$ 是有限集，$f_p$ 必为双射，因而是置换多项式。\qedzh
+
+\statement{引理 5.3.2} 设 $f(x)\in\mathbb Z_p[x]$ 为置换多项式。那么对任意 $a\in\mathbb Z_p$，存在 $b\in\mathbb Z_p$，使
+\[
+\gcd(f(x)-a,x^p-x)=x-b.
+\]
+
+\proofzh 我们已经知道
+\[
+x^p-x=\prod_{t\in\mathbb Z_p}(x-t),
+\]
+且这些一次因子互不相同。因为 $f$ 是置换多项式，所以 $f(x)-a$ 在 $\mathbb Z_p$ 中恰有一个根，记为 $b$。因此它与 $x^p-x$ 的唯一共同不可约因子是 $x-b$；后者在 $x^p-x$ 中只出现一次，故二者的首一最大公因式恰为 $x-b$。\qedzh
+\tnote{原书证明中声称从“$f(x)-a$ 唯一的根为 $b$”可推出商
+$g(x)=(f(x)-a)/(x-b)$ 在 $\mathbb Z_p$ 中没有根。这并不一定成立，因为 $b$ 可能是重根。例如在 $\mathbb Z_p$ 上 $f(x)=x^p$ 诱导恒等置换，而 $f(x)-a=(x-a)^p$。正确证明应利用 $x^p-x$ 没有重根，译稿已据此补齐逻辑。}
+
+现在可按如下步骤解密。设 $n=pq$，密文为 $c$，分别计算
+\[
+\begin{aligned}
+\gcd(f_p(x)-\overline c_p,\ x^p-x)&=x-u,\\
+\gcd(f_q(x)-\overline c_q,\ x^q-x)&=x-v,
+\end{aligned}
+\]
+其中 $\overline c_p=c\bmod p$、$\overline c_q=c\bmod q$。
+再由中国剩余定理求出唯一的 $m\in\mathbb Z_n$，满足
+\[
+m\equiv u\pmod p,\qquad m\equiv v\pmod q.
+\]
+这就是原明文。\tnote{原书算法的符号末句把由中国剩余定理恢复的元素记为 $c$，但本节已用 $c$ 表示密文；为避免明文与密文混淆，此处按同一算法写成 $m$，并把两次最大公因式中的常数明确写为 $c$ 模相应素数的约化值。}
+
+\subsubsection*{习题（第 5.3 节）}
+\begin{enumerate}
+\item 证明
+\[
+f(x)=x(2x+1)
+\]
+是 $\mathbb Z_{2^n}[x]$ 中的置换多项式。\footnote{原书注：Rivest、Ronald L. 等人在 1998 年第一届 AES 会议发表的《The RC6 Block Cipher》中利用了多项式 $x(2x+1)$ 在 $\mathbb Z_{2^w}[x]$ 中是置换多项式这一性质，其中 $w$ 为机器字长。}
+\item 设 $F=\mathbb Z_4$，定义函数
+\[
+f(x)=\begin{cases}
+0,&x\in\{0,1\},\\
+1,&x\in\{2,3\}.
+\end{cases}
+\]
+证明它不可能由 $\mathbb Z_4[x]$ 中的一个多项式表示。
+\item[$3^\circ$.] 证明 $\mathbb Z_n$ 上全部置换多项式所定义的置换，在复合运算下构成群。\tnote{按多项式本身（而非诱导的函数）区分时，相同函数可能由不同多项式表示，因此群应理解为“多项式函数”在逐点相同关系下的等价类。}
+\end{enumerate}
