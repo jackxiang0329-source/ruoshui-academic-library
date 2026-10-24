@@ -1,0 +1,187 @@
+% Slinko, Algebra for Applications, second edition (2020).
+% Chapter 2 introduction and section 2.1: source printed pp.41--51, physical PDF 54--64.
+\chapter{密码学}
+\begin{quote}\small\itshape
+神秘的词语——其中无不蕴含意义。
+\par\hfill 尼古拉·列里赫（1874—1947）
+\end{quote}
+
+密码学研究存在对手或潜在对手时的通信。在中世纪，外交官必须通过信使与上级联系。信使可能被杀害，信件也可能被敌方截获、阅读。战争期间，军事指挥部需要将命令送到前线军官手中，而不能让敌人截获并理解。战争是对手十分明确的一种极端情形；但有些情况下，“对手”是否存在并不那么明显。例如，企业交易以及各种谈判在完成前都必须保密。有时即使没有对手，双方仍希望私下交流，例如交换情书，此时通信内容的保密性依然非常重要。
+
+因此，密码学的一个传统目标是\textbf{保密性}。另一个目标是\textbf{身份认证}，即核实某个人确实具有其所声称身份的过程。我们使用口令来确保只有特定人员能够访问特定资源。例如，在网上办理银行业务时，你不希望他人了解你的财务状况，更不希望他人篡改账户。
+
+\textbf{数字签名}是实现身份认证的一种特殊技术。它既可用于为加密电子邮件签名，也有其他用途，例如确保自动软件更新确实来自预期的软件公司而非恶意程序。数字签名对于电子通信，就如手写签名对于纸质通信。如今密码学已趋于成熟，并不断拓展到更多目标。
+
+罗纳德·李维斯特（Ronald Rivest）在《理论计算机科学手册》第 13 章中写道：“无线电的发明极大地推动了密码学的发展，因为对手可以很容易地在远距离窃听。第二次世界大战的进程深受无线电通信中密码系统的使用、误用和破译影响。令人玩味的是，英国人为攻破德国的恩尼格玛密码而设计建造的计算装置，被一些人视为第一批真正的‘计算机’；也可以说，密码学是计算机科学之母，至少是它的助产士。”（该章可以从李维斯特的个人网页下载。）
+
+这里李维斯特提到了著名的“巨人”（Colossus）计算机。直到不久前，它们的有关资料仍被列为机密。“巨人”由图灵（Alan Turing）和汤米·弗劳尔斯（Tommy Flowers）等英国数学家与工程师组成的团队研发，被广泛用于分析德国高层通信密码。一般认为，这些人英勇的工作使第二次世界大战缩短了数月。后来人们重建了“巨人”，并在破译使用 Lorenz SZ 40/42 密码机加密的消息时胜过一台现代计算机。\footnote{原书注：有关“巨人”重建项目及其历史资料，参见 \url{http://www.codesandcyphers.org.uk/lorenz/rebuild.htm}。} 正是由于“巨人”的相关资料长期保密，才形成了认为 ENIAC 是世界上第一台大型电子数字计算机的传说。事实并非如此。\tnote{本段照译原书历史叙述。严格说，Bombe 装置与恩尼格玛（Enigma）密切相关，而“巨人”主要用于 Lorenz 通信密码分析，两者不应视为同一机器；原书把有关团队和系统并置的概括性描述需作历史核验。}
+
+\section{古典秘密密钥密码学}
+
+已知最古老的密码之一是阿特巴什密码（Atbash），在《圣经》的希伯来文经文中也能找到。其方法是把字母表第一个字母换成最后一个，把第二个换成倒数第二个，依此类推。这是一般的\textbf{反转}技术的一个特殊例子。
+
+凯撒密码也是一种古老的密码，曾由盖乌斯·尤利乌斯·凯撒（原书记为公元前 130—前 87 年）使用。其规则是把每个字母换成字母表中向后移动三个位置的字母，因此 \texttt{a} 变为 \texttt{d}，\texttt{b} 变为 \texttt{e}，等等。事实上，今天凡是将字母移动固定位置的密码都称为凯撒密码，它是一般\textbf{移位}技术的一个特殊例子。\tnote{原书这里所列凯撒生卒年不正确；通常所指的尤利乌斯·凯撒生卒年为公元前 100—前 44 年。}
+
+这两种密码都属于\textbf{代换法}，即利用字母表到自身的映射，把每个字符换成其像。如果这一映射在整条消息中不变，便称为\textbf{单表代换密码}。这类密码系统并不十分安全，但在识字尚不普及的时代也曾足够使用。
+
+对以上两种密码，保守加密方法的秘密至关重要，因为只要公开基本加密思想，就可能泄露系统安全性的关键部分；如果对手已经截获许多密文，这一点尤其明显。
+
+到了十九世纪末，人们逐渐认识到，需要采用另一种保障安全的方法。1883 年，奥古斯特·柯克霍夫斯\footnote{原书注：Auguste Kerckhoffs（1835—1903），荷兰语言学家、密码学家，曾在巴黎高等商业研究学院任语言教授。} 在两篇题为《军事密码学》（\emph{La Cryptographie Militaire}）的期刊论文中提出六项军事密码设计原则。他的主要思想今天称为\textbf{柯克霍夫斯原则}：系统的安全性不应依赖于加密机制本身保密，而应依赖于机制中可以更换的秘密部分，即\textbf{密钥}的保密。加密机制应当随密钥的不同而以不同方式加密消息。这样，即便对手知道加密方法，只要不知道密钥，仍不能解密消息。
+
+直到不久以前，解决保密问题的标准密码学方案仍是\textbf{秘密密钥密码系统}，其组成包括：
+\begin{itemize}
+\item \textbf{消息空间} $M$：某个字母表上的字符串（明文消息）集合，例如二进制字母表、英文字母表、西里尔字母表或阿拉伯字母表；
+\item \textbf{密文空间} $C$：某个字母表上的字符串（密文消息）集合，例如柯南·道尔某篇福尔摩斯故事中的“跳舞小人”字母表；
+\item \textbf{密钥空间} $K$：某个字母表上的密钥字符串集合；
+\item \textbf{加密算法} $E:M\times K\to C$：对每个 $m\in M$、$k\in K$，对应密文 $E(m,k)$；
+\item \textbf{解密算法} $D:C\times K\to M$，满足对所有 $m\in M$、$k\in K$，
+\[
+D(E(m,k),k)=m.
+\]
+\end{itemize}
+最后的条件意味着，用密钥 $k$ 加密的消息，也可以用同一密钥 $k$ 经解密算法恢复。
+
+想要私密通信的双方先商定一个必须保密的密钥 $k\in K$。发送方要传送消息 $m\in M$，便发送密文 $c=E(m,k)$；接收方使用解密算法和密钥取得 $m=D(c,k)$。如果不知道 $k$ 的窃听者即使得到 $E(m,k)$，在实践中仍无法据此推算 $m$，就认为密码系统是安全的。
+
+下面介绍三个例子。
+
+\subsection{一次一密}
+
+\textbf{一次一密}是解决保密问题的一种近乎完美的方案。它由吉尔伯特·弗纳姆（Gilbert Vernam）于 1917 年发明，用于电报通信（参见 D.~Kahn，\emph{The Codebreakers}，Macmillan，New York，1967）。在这种秘密密钥密码系统中，密钥与待加密消息等长。密钥一旦使用便被丢弃，决不重复使用。
+
+假设通信各方成功生成了一条很长的随机 $0,1$ 序列 $k$，并以保密方式将它送达所有相关人员，准备作为密钥使用。若其中一方 A 想发送电报消息 $m$，就把它写为二进制串 $m=m_1m_2\cdots m_n$，取出密钥的前 $n$ 位 $k'=k_1k_2\cdots k_n$，将两串逐位模 $2$ 相加，得到密文
+\[
+c=m\oplus k'=c_1c_2\cdots c_n,\qquad c_i=m_i\oplus k_i.
+\]
+随后 A 销毁密钥中已用的前 $n$ 位。接收方计算 $m=c\oplus k'$ 来解密，并同样销毁密钥的前 $n$ 位。发送下一条消息时，再使用密钥的另一段，因此称为“一次一密”。
+
+这种系统在如下意义下具有\textbf{无条件安全性}：给定密文 $c=c_1\cdots c_n$，任意消息 $m=m_1\cdots m_n$ 都可能是原明文。因为只要密钥为 $m\oplus c$，就有 $m\oplus(m\oplus c)=c$。\tnote{严格的无条件安全性还需密钥各位独立、均匀随机，密钥与明文独立，且密钥仅使用一次。原书的代数可行性论证本身未单独证明这些概率条件下的完善保密性。}
+
+对于书面通信，这一系统可以作如下修改。给英文字母表各字母赋予 $\mathbb Z_{26}$ 中的一个数：
+\[
+\begin{array}{*{13}{c}}
+ A&B&C&D&E&F&G&H&I&J&K&L&M\\
+ 0&1&2&3&4&5&6&7&8&9&10&11&12\\[3pt]
+ N&O&P&Q&R&S&T&U&V&W&X&Y&Z\\
+ 13&14&15&16&17&18&19&20&21&22&23&24&25
+\end{array}
+\]
+然后约定把一本公众不大熟悉的书（看作一条极长的字母串）用作秘密密钥。例如，艾米莉·狄金森的《诗全集》便是一个选择。\footnote{原书注：这一选择反映了作者对狄金森诗歌的喜爱。} 随后与电报消息类似，只是现在对数值作模 $26$ 加法。设要发送的消息为
+\begin{center}\texttt{BUY TELECOM SHARES}\end{center}
+而书中下一首尚未用过的诗为：
+\begin{quote}\itshape
+Best Witchcraft is Geometry
+
+To the magician's mind --
+
+His ordinary acts are feats
+
+To thinking of mankind.
+\end{quote}
+待发送消息对应以下 $16$ 个数：
+\[
+\begin{array}{*{16}{r}}
+ B&U&Y&T&E&L&E&C&O&M&S&H&A&R&E&S\\
+ 1&20&24&19&4&11&4&2&14&12&18&7&0&17&4&18
+\end{array}
+\]
+诗中前 $16$ 个字母为
+\[
+\begin{array}{*{16}{r}}
+ B&E&S&T&W&I&T&C&H&C&R&A&F&T&I&S\\
+ 1&4&18&19&22&8&19&2&7&2&17&0&5&19&8&18
+\end{array}
+\]
+对两组数逐位模 $26$ 相加得
+\[
+2,\ 24,\ 16,\ 12,\ 0,\ 19,\ 23,\ 4,\ 21,\ 14,\ 9,\ 7,\ 5,\ 10,\ 12,\ 10,
+\]
+对应字母
+\begin{center}\texttt{CYQMATXEVOJHFKMK}。\end{center}
+所以密文为 \texttt{CYQMATXEVOJHFKMK}。这一版本的一次一密安全性低得多，因为它容易遭到\textbf{频率分析}。\tnote{从公开出版物中顺序取字母，密钥缺乏真正随机性；即使诗歌不太知名，也不能获得标准一次一密所保证的信息论安全性。}
+
+\subsubsection*{习题（第 2.1.1 节）}
+\begin{enumerate}
+\item 使用赫列勃尼科夫的诗
+\begin{quote}\itshape
+Today I will go once again
+
+Into life, into haggling, into the flea market,
+
+And lead the army of my songs
+
+To duel against the market tide.
+\end{quote}
+作为密钥，加密消息 \texttt{BUY MORE PROPERTY}，并解密
+\texttt{RCXRNWOAPDYWCAUERKYWHZRGSXQJW}。\footnote{原书注：赫列勃尼科夫（1885—1922）是俄罗斯未来主义诗歌的主要人物之一，但他的创作及影响远超这一运动。他接受过数学教育，其诗歌非常抽象且富有数学性；他深入俄语的词根，对语言作了大量实验。}
+\item 使用 \GAP{} 命令 \texttt{Random([0..25]);}，随机生成一条长度为 $20$ 的字母序列。
+\item 把上一题得到的序列用作一次一密系统的密钥，加密后再解密狄金森的句子“\texttt{I HAVE NO TIME TO HATE}”。附录第 9.2.3 节的 \texttt{LettertoNumber} 和 \texttt{NumbertoLetter} 程序可用于消息与数字格式之间的转换。
+\item[$4^\circ$.] 解释为什么同一密钥重复使用时，一次一密不再安全。
+\item[$5^\circ$.] $n$ 阶\textbf{拉丁方}是一个 $n\times n$ 矩阵 $L=(\ell_{ij})$，其中 $\ell_{ij}\in\{1,2,\ldots,n\}$，并且每行每列都恰好出现集合 $\{1,2,\ldots,n\}$ 中的每个数一次。拉丁方定义了一个密码，其消息空间为 $M=\{1,\ldots,n\}$，密钥空间为 $K=\{1,\ldots,n\}$，加密函数为 $E(m,k)=\ell_{mk}$。
+\begin{enumerate}[label=(\alph*)]
+\item 构造一个 $4$ 阶拉丁方 $L$。
+\item 用密钥 $k=3$ 加密消息 $1111$。
+\end{enumerate}
+\end{enumerate}
+
+\subsection{仿射密码系统}
+
+这是另一种基于模运算的代换密码。系统密钥为数对 $k=(a,b)$，其中 $a\in\mathbb Z_{26}^*$、$b\in\mathbb Z_{26}$。如上一节那样，为字母表中各字母编号。对任意字母先取其编号 $x$，计算 $a\odot x\oplus b$，再把结果转回对应字母。
+
+例如，$a=3,b=5$ 时，字母 \texttt{H} 的编号为 $7$；计算
+$3\odot7\oplus5=0$，而编号 $0$ 对应 \texttt{A}，因此 \texttt{H} 被加密为 \texttt{A}。使用密钥 $(3,5)$ 时，
+\begin{center}
+\texttt{BUY TELECOM SHARES}
+\end{center}
+被加密为
+\begin{center}
+\texttt{INZKRMRLVP HAFERH}
+\end{center}
+（去除空格后为 \texttt{INZKRMRLVPHAFERH}）。
+
+限制 $a\in\mathbb Z_{26}^*$，亦即 $\gcd(a,26)=1$，是为了确保加密函数为单射。这等价于
+\[
+E(x)=a\odot x\oplus b
+\]
+为单射。如果 $a$ 是零因子，那么存在 $d\ne0$ 使 $a\odot d=0$，于是
+$E(x)=E(x\oplus d)$；特别地 $E(0)=E(d)$，因此无法唯一解密。
+
+另一方面，若 $a$ 可逆，则
+$a\odot x\oplus b=y$ 意味着
+$x=a^{-1}\odot(y\oplus(-b))$，因而存在解密函数
+\[
+D(y)=a^{-1}\odot(y\oplus(-b)).
+\]
+
+由于密钥很短，这一系统并不安全：只要逐一试验全部密钥，观察哪个结果构成有意义的文本即可。不过，它可以与其他密码系统组合。例如，先进行仿射加密再使用一次一密（或反过来），会大大增加频率分析的难度。
+
+\subsubsection*{习题（第 2.1.2 节）}
+\begin{enumerate}
+\item 可以把 $k=(13,11)$ 作为仿射密码系统的密钥吗？
+\item 用密钥 $k=(11,13)$ 的仿射密码系统加密 \texttt{CRYPTO}，并解密 \texttt{DRDOFP}。
+\item 在密钥未知的仿射密码系统中，窃听者 Eve 猜测 \texttt{F} 被加密为 \texttt{N}，而 \texttt{K} 被加密为 \texttt{O}。帮助她求出密钥。
+\item 一段英文明文经过仿射密码系统加密，得到如下密文：
+\begin{quote}\ttfamily\small
+ljpcc puxya nip ljc cbhcx quxya wxrcp ljc aqo achcx nip ljc rskpn bipra ux ljcup
+jkbba in alixc xuxc nip miplkb mcx riimcr li ruc ixc nip ljc rkpq bipr ix jua
+rkpq ljpixc ux ljc bkxr in miprip sjcpc ljc ajkrisa buc ixc puxy li pwbc
+ljcm kbb ixc puxy li nuxr ljcm ixc puxy li vpuxy ljcm kbb kxr ux ljc
+rkpqxcaa vuxr ljcm ux ljc bkxr in miprip sjcpc ljc ajkrisa buc
+\end{quote}
+求原始明文。下表给出英文文本中 $26$ 个字母相对频率的估计，可供参考。鼓励使用计算机提供的任何有用帮助。
+\begin{center}\small
+\begin{tabular}{cr@{\qquad}cr@{\qquad}cr}
+\toprule 字母&频率&字母&频率&字母&频率\\\midrule
+a&.082&j&.002&s&.063\\
+b&.015&k&.008&t&.091\\
+c&.028&l&.040&u&.028\\
+d&.043&m&.024&v&.010\\
+e&.127&n&.067&w&.023\\
+f&.022&o&.075&x&.001\\
+g&.020&p&.019&y&.020\\
+h&.061&q&.001&z&.001\\
+i&.070&r&.060&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enumerate}
