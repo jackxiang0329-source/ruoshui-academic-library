@@ -54,3 +54,67 @@ $f(n)=\Theta(n^d)$。
 \end{aligned}
 \]
 因此 $\psi(x)\sim x/\ln x$。
+
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 因
+\[
+\lim_{n\to\infty}\frac{(\ln n)^{1000}}{n^{10}}=0,
+\qquad
+\lim_{n\to\infty}\frac{n^{10}}{e^{n/3}}=0,
+\]
+两个极限均可反复运用洛必达法则求得，所以
+\[
+(\ln n)^{1000}=o(n^{10}),\qquad
+n^{10}=o(\sqrt[3]{e^n}).
+\]
+题目已按照增长速度由慢至快列出。
+
+\item 由于 $e^{-1}\le e^{\sin n}\le e$，所以
+$e^{\sin n}=\Theta(1)$。由斯特林公式，
+\[
+\begin{aligned}
+\ln(n!)
+&\sim\ln\left(\sqrt{2\pi n}\left(\frac ne\right)^n\right)\\
+&=\frac12\ln(2\pi n)+n(\ln n-1)
+\sim n\ln n.
+\end{aligned}
+\]
+因此增长速度由慢至快为
+\[
+e^{\sin n},\qquad \ln(n!),\qquad n^2.
+\]
+\end{enumerate}
+
+\item 算法依据是：正整数 $n$ 是某个整数的 $i$ 次幂，当且仅当
+\[
+\bigl(\operatorname{RootInt}(n,i)\bigr)^i=n.
+\]
+若 $n=a^i$ 且 $a\ge2$，则
+$i\le\log_2n$。所以只需依次检查
+$i=2,3,\ldots,\lfloor\log_2n\rfloor$。
+原书把一次 \texttt{RootInt} 操作视为常数时间，因此其算法所需此类操作的次数为
+$O(\log_2 n)$，即对输入的二进制位数呈线性增长。
+
+对于题目中的大整数，原书运行的 GAP 程序为：
+\begin{verbatim}
+gap> i:=1;;
+gap> ell:=LogInt(n,2);
+2121
+gap> while i<(ell+1) do
+> if RootInt(n,i)^i=n then
+> m:=RootInt(n,i);
+> k:=i;
+> fi;
+> i:=i+1;
+> od;
+gap> m;
+113
+gap> k;
+311
+\end{verbatim}
+因此题中整数可写成
+\[
+n=113^{311}.
+\]
+\tnote{本段代码延续原书把完整待测整数预先读入变量 \texttt{n} 的假设；此代码段本身没有重复打印 2121 位的输入。原书采用“调用 \texttt{RootInt} 一次计为一个操作”的特殊成本模型；若计入实际大整数位运算，需另行分析开方与乘幂的成本，不能简单宣称真实位复杂度严格线性。}
