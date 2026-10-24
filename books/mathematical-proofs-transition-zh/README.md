@@ -2,7 +2,7 @@
 
 原著：Gary Chartrand、Albert D. Polimeni、Ping Zhang，*Mathematical Proofs: A Transition to Advanced Mathematics*，第四版，Pearson，2018（ISBN 9780134746753）。
 
-本项目只保存中文研读翻译及可复编源码，不上传用户提供的622页受版权保护的原书PDF，不表示取得对外发行授权。采用仓库官方 ElegantBook 4.7（2026-05-01）中文适配类文件，A4、XeLaTeX，独立整数种子的原创 TikZ 矢量封面。构建：`latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`，或由 GitHub Actions 编译并在私有 Release/Artifact 中提供PDF。
+本项目只保存中文研读翻译及可复编源码，不上传用户提供的622页受版权保护的原书PDF，不表示取得对外发行授权。采用仓库官方 ElegantBook 4.7（2026-05-01）中文适配类文件，A4、XeLaTeX，固定构图的原创 TikZ 矢量封面（见 [封面源码](cover-design.tex)，不依赖外部图片）。构建：`latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`，或由 GitHub Actions 编译并在私有 Release/Artifact 中提供PDF。
 
 详见 [进度台账](progress.md)、[质检记录](quality-check.md) 和 [统一术语](terminology.md)。
 
@@ -19,6 +19,12 @@
 | 7 | 第15章「群论中的证明」、在线第16章「环论中的证明」、在线第17章「线性代数中的证明」 | 全部中文初译已录入（134题）；数学逐题终审、原版插图及PDF编译未验收 |
 | 8 | 在线第18章「实数与复数中的证明」、在线第19章「拓扑学中的证明」 | 中文初译已录入（135道习题）；数学终审、原版插图及PDF编译未通过 |
 | 9 | 奇数编号习题答案和提示、补充章有关答案 | 第9轮答案录入已完成：第1—15章及在线第16—19章原书实际提供的奇数题答案/提示共567条已纳入唯一主文件；第10轮参考文献、索引、数学与PDF终审仍待完成 |
-| 10 | 参考文献、出处、符号索引、主题索引及统一校勘 | 原著16条参考文献、33条出处记录、80条符号索引及原书主题索引已录入；中文术语终校、跨页与整书数学/PDF验收未完成 |
+| 10 | 参考文献、出处、符号索引、主题索引及统一校勘 | 原著16条参考文献、33条出处记录、80条符号索引及原书主题索引已录入；已完成本轮封面定稿式源码替换、术语表去重及可确定的草稿性文字清理；跨页与整书数学/PDF验收仍未完成 |
 
 第16—19章为原书另外提供的在线章节，本次622页PDF包含了相应补充页。轮次是计划而非进度声明；章节和习题必须逐次依据原文核对。
+## 排印与术语质量门禁
+
+- 封面使用 [`cover-design.tex`](cover-design.tex) 中固定构图的原创 A4 TikZ 绘图；主文件 [`main.tex`](main.tex) 直接引入它，不依赖封面位图或随机图形。
+- [`terminology.md`](terminology.md) 列明主要数学译名及易混概念的区别，并规范原著勘误、附加证明与索引原始页码的表述。
+- 逐一扫描现有146份 `chapters/*.tex` 的正文（剔除 TeX 注释后），修订明确的编辑状态文字；原著填空题及讨论数学草稿的原文仍予保留。
+- [`qa/verify_source_integrity.py`](qa/verify_source_integrity.py) 已扩充至23组源码与数学静态检查，并被纳入目标书籍的构建前置步骤。**GitHub Actions 仍未提供成功执行这些测试或 XeLaTeX 的证据，封面渲染、逐页中文排版与完整数学终审尚待验收。**
