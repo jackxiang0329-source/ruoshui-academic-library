@@ -51,7 +51,7 @@ def verify_block_layers() -> None:
     assert all(counts[n-1]==n*(n-1)+1 for n in range(1,8))
     assert sum(n*(n-1)+1 for n in range(1,25))==4624
     fig=(ROOT/FILES["fig:ch01-example-block-levels"]).read_text(encoding="utf-8")
-    for mark in ("{0,...,6}", "4*\\d", "7-min(\\j,\\last-\\j)"):
+    for mark in ("{0,...,6}", "4*\\depthcount", "7-min(\\colidx,\\lastpos-\\colidx)"):
         assert mark in fig,mark
     print("PASS: seven rows 43 cells; 1,3,7,13,21,31,43 blocks; 24 layers=4624")
 
