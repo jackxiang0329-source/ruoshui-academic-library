@@ -157,3 +157,12 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - 按作者原编号恢复Glaeser不等式（1）（1′）、Taylor差商（2）、局部二阶展开（3）（4）。补齐三个多项式例子、函数幂可微性、Boman和Joris来源及低指数限制。
 - 对原书使用局部Taylor上界后直接宣称辅助二次多项式`P(h)`全实轴非负的附带捷径，保留正确的顶点区间证明并作译校注；详见[勘误台账](errata.md)。
 - 新文数学与A4公式标签已分别做局部审核，但整书XeLaTeX编译与PDF最终视觉验收仍未通过。
+
+
+## 第221—222题全部原书答案与两种构造证明（2026-10-24）
+
+- [第221题原书完整梯度下降证明](chapters/volume2-original-answer-221.tex)：本卷原PDF物理250—254页，恢复二次夹逼、迭代、望远镜求和、函数值$O(1/N)$、梯度$O(1/\sqrt N)$及强凸评注，保留原作者全部公式号。
+- [第222题原书两套一致有界原理证明](chapters/volume2-original-answer-222.tex)：原PDF物理254—258页，完整恢复嵌套闭球证明与Cauchy列证明，准确保留$4^n$、$3^{-n}$以及$(4/3)^n/6$；补出原书略去的半径缩小及算子范数引理有效推导。
+- 两份答案均已由原题章节[`volume2-problems-220-230.tex`](chapters/volume2-problems-220-230.tex)直接接入唯一主稿；原印误号和证明边界见[勘误台账](errata.md)。
+- 新增[可重复数学检查](qa/verify_221_222.py)，从仓库根目录执行`python3 books/mathematical-tapas-zh/qa/verify_221_222.py`。本地执行已通过；已接入对应书籍CI流程的数学预检步骤，但Actions尚未成功启动有效运行。
+- 本轮本地仅完成双遍XeLaTeX的A4中文/公式单页烟雾测试。**完整双卷ElegantBook成品PDF、三轮可复现编译及视觉终验收仍未通过。**
