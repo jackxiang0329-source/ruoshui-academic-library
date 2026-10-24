@@ -97,7 +97,8 @@ def check_pdf(path):
     import fitz
     doc = fitz.open(path)
     for physical, fig in ((265, "S9.1"), (266, "S9.2"), (269, "S9.6")):
-        assert "Figure " + fig in doc[physical-1].get_text(), (physical, fig)
+        normalized = re.sub(r"\s+", " ", doc[physical-1].get_text())
+        assert "Figure " + fig in normalized, (physical, fig)
     print("PASS: original figure labels S9.1, S9.2, S9.6 on pp265,266,269")
 
 
