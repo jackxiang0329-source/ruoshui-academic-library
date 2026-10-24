@@ -6,6 +6,15 @@
 - 原文及版权：两卷均为受版权保护的 Springer 著作；本仓库只保存中文研读译稿和必要的 LaTeX 源码，不上传用户提供的原版 PDF，且不表示拥有公开出版或商业传播的翻译授权。
 - 进度与勘误：[progress.md](progress.md) / [quality-check.md](quality-check.md)。
 
+## 当前权威工作状态（2026-10-24）
+
+- **唯一主稿：** `main.tex`，以GitHub `main` 的真实远端提交为准。两卷共有第一卷333题、第二卷230题，题号已录入；这不表示原著每页、每个长答案/评注、插图和版式已经全部完成出版终核。
+- **本轮真实新增：**按原书PDF第二卷第6—12及266物理页，新译并接入[作者完整前言](chapters/volume2-original-foreword.tex)、[原书记号](chapters/volume2-original-notations.tex)、[难度与主题索引](chapters/volume2-original-classification.tex)、[跋语与参考来源](chapters/volume2-epilogue-references.tex)。分别在第104、190、223题恢复二星、三星、开放问题章节分界。
+- **六类独立验收：**[Q1—Q6状态与构建阻塞](qa-six-dimensions.md)；[原著逐页完整性](original-coverage.md)；[跨卷统一术语](terminology.md)；[原图/表格台账](figure-audit.md)；[原印、OCR与译录勘误](errata.md)。
+- **GitHub Actions：**历史 `Check book catalog`、`Build changed math books` 持续失败；失败作业的执行步骤信息为空，日志下载曾返回`404 BlobNotFound`。尚无最新的整书XeLaTeX成功编译、三轮复编与A4逐页目视验收，**不能宣称可正式出版或已有最新PDF**。
+- **下一真实断点：**首先查明Actions作业启动/日志的故障并完成全书可复现编译；并行推进第一卷非编号原著材料及第二卷全部长答案、图表的Q1/Q2/Q3严格逐页终核。用户仅说“继续”时直接依此台账推进。
+
+
 ## 九轮边界
 
 | 轮次 | 第一卷（共 333 题） | 第二卷（222 题 + 8 道开放问题） |
