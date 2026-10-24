@@ -39,3 +39,10 @@
 `qa/verify_open_problems_223_230.py` 使用Python标准库检查：15000以内素数的1753组相邻差、4阶Hadamard矩阵、OMC交换对角特例、Crouzeix常数2不能再减的二阶幂零矩阵样例、Lagarias对于`2≤n≤1000`的数值不等式。**2026-10-24本地实际运行通过**。这些只是识别翻译中的错误公式、符号和例子，不是猜想证明，不复核2026年论文的完整理论内容。
 
 目前新译文和现代附记已接入GitHub唯一主稿；**全书原著Q1、数学Q2、插图Q3、中文Q4均尚需跨两卷完整终审；Q5正式PDF逐页视觉与Q6整本XeLaTeX多轮复编仍阻塞**。不要把本轮“223—230历史文本已补录”改写成“八道问题全部给出数学证明”。
+
+
+## 本次续审勘误（2026-10-24）
+
+原著物理第260页第225题把Hadamard矩阵与Sylvester--Hadamard笼统等称，属于术语外延混淆，旧译随之误传。Sylvester 从二阶种子迭代Kronecker积，仅给二幂阶；一般Hadamard的12阶Paley构造是直接反例。脚本中加入模11二次剩余精确构造并核对12×12矩阵满足HHᵀ=12I。该测试检验名称区别的实例，不解决一般阶数存在性猜想。相关参考Sage Hadamard文档 https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/hadamard_matrix.html 及 https://mathworld.wolfram.com/PaleyConstruction.html 。
+
+对Egan等2026年10月19日预印本arXiv:2610.27175的摘要再核：除了核验8月公告的12个之前缺失阶数之外，作者还报告构造了16个此前已发表文献中未知的阶数；列出不超过10000中仍未知95个阶数。二者不能混计为“总共12个新阶数”，也不得把预印本当作一般猜想完成的定理。
