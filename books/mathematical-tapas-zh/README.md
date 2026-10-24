@@ -376,3 +376,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - 严格凸半平面反例$g(s,t)=s^3/6+t^2/(2s)$满足$\det D^2g=1$但非二次，证明全空间条件不可删去。
 
 新增[qa/verify_volume1_317.py](qa/verify_volume1_317.py)，25组有理正定行列式1矩阵和20组半平面局部例在容器实际复算通过，且已加入GitHub Actions QA配置。作者评注及质量台账均已同步；完整远端Actions运行、XeLaTeX和全书PDF视觉尚未取得通过记录。本轮不将正确原书定理误计为作者印刷错误。
+
+
+## GitHub Actions真实运行器故障排查（2026-10-24）
+
+本轮直接核验GitHub运行接口：近期构建run 40104700169及目录run 40104706136，首个失败作业均在约2秒内以runner_id=0和零步骤结束，数学Python与XeLaTeX均未获得执行机会。2026-10-22成功目录run 39777045904则有真实Runner并完成6步。最新100条Actions运行全部失败，但具体账号或平台阻断原因尚未获得注解全文，不能猜测为唯一的账单问题。
+
+已修改构建及目录工作流的触发范围，过滤仅更新进度／质检Markdown报告导致的重复无用任务，同时保留源码、测试、图形和新增书籍README相关检查。图书总目录根据生成代码独立重算，11037字符完全匹配，且9个书籍工程存在。参见[Actions启动前失败排查报告](qa/actions-prestart-investigation-2026-10-24.md)。只有取得真实Runner执行和完整PDF后才能宣布出版级验收完成。
