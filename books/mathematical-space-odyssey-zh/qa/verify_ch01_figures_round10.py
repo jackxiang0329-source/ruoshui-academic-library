@@ -27,7 +27,8 @@ def structural():
         assert fig.count(r"\begin{tikzpicture}")==fig.count(r"\end{tikzpicture}")==1,stem
         assert fig.count(r"\label{"+label+"}")==1,stem
         assert chapter.count(r"\input{figures/"+stem+".tex}")==1,stem
-        assert chapter.count(r"\ref{"+label+"}")==1,stem
+        expected_refs = 3 if stem == "ch01-figure-1-1-7" else 1
+        assert chapter.count(r"\ref{"+label+"}") == expected_refs,stem
         assert "TODO" not in fig and "待补" not in fig
     assert r"x^2+z^2\le r^2" in chapter
     assert r"y^2+z^2\le r^2" in chapter
