@@ -6,6 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = (ROOT/"main.tex").read_text(encoding="utf-8")
 FILES = [
+    "volume1-original-imprint.tex",
     "volume1-original-foreword.tex",
     "volume1-original-notations.tex",
     "volume1-original-classification.tex",
@@ -37,18 +38,27 @@ for name, source in sources.items():
     assert not stack, (name, stack)
     assert "TODO" not in source and "待补" not in source
 
-foreword=sources[FILES[0]]
+imprint=sources["volume1-original-imprint.tex"]
+assert all(s in imprint for s in [
+    "978-3-319-42185-8", "978-3-319-42186-5",
+    "1615-2085", "2197-4144", "2016945771",
+    "00A07", "26Axx", "26Bxx", "26Dxx",
+    "15-XX", "52Axx", "90Cxx",
+    "Springer International Publishing", "2016",
+])
+assert imprint.count(r"\\item ") == 7
+foreword=sources["volume1-original-foreword.tex"]
 assert "2014—2015" in foreword and "333" in foreword
 assert "The American Mathematical Monthly" in foreword
 assert "Quadrature" in foreword and r"\footnote{" in foreword
 
-notes=sources[FILES[1]]
+notes=sources["volume1-original-notations.tex"]
 assert all(term in notes for term in [
     r"\mathbb R^*", r"\operatorname{tr}", r"\det A",
     r"\nabla f(a)", r"\binom nk", r"\wedge", "聚点"
 ])
 
-classification=sources[FILES[2]]
+classification=sources["volume1-original-classification.tex"]
 assert "第1—75题" in classification
 assert "第76—265题" in classification
 assert "第266—333题" in classification
@@ -67,6 +77,6 @@ for group in groups:
     actual.append(len(numbers))
 assert actual==expected_counts,(actual,expected_counts)
 assert sum(actual)==380
-print("PASS: Vol I foreword, notation and 27 original subject categories")
+print("PASS: Vol I original pages 1-10, imprint, foreword, notation and 27 topics")
 print("PASS: 380 in-range original topic references and three difficulty bands")
 print("Source content and full PDF mathematical review remain separate.")
