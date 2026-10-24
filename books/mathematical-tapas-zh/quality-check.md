@@ -1186,3 +1186,21 @@ build可能因前置discover失败而跳过，
 完成出版级交付前须先恢复CI、
 取得成功构建并逐页检查，
 再回查前五轮记载的未完成原著细节。
+
+
+## Q1专项：第二卷原版非编号前后文（2026-10-24）
+
+**新确认的实际源文漏译**：第二卷原PDF书签显示`Foreword`在第6页、`Notations`在第9页、`Classification`在第11页、`Epilogue, References and sources`在第266页。先前`main.tex`中只有合订本概述，没有这些原著完整材料；题号230/230不代表全书覆盖完成。
+
+1. 第6—8页：核对作者前言与两个脚注；新译文件`volume2-original-foreword.tex`。保留Tapas/西班牙语`pintxos`与`raciones`隐喻、六组数学主题、题目筛选原则、来源期刊、三星等级、提示与答案政策、八道开放问题及最后署名。
+2. 第9—10页：原书全部`Notations`；新译`volume2-original-notations.tex`。确认`N`含0、增函数为非严格、实数向量逐坐标偏序、对称半正定矩阵的写法、Frobenius内积、凸包与闭凸包不同、两类积分符号等。
+3. 第11—12页：原书两张分类列表；新译`volume2-original-classification.tex`。校验一星1—103、二星104—189、三星190—222、开放问题223—230，并复录所有专题与题号，不擅改原书题号。新发现原印“极小化算法220”对不上实际第221题，“Cauchy列224”对不上实际第224题；两处仅据实际题意指出错配，不猜修正224具体应指哪题。真实修复与证据见`errata.md`。
+4. 第266页：跋语、3条期刊来源和4条著作信息，`volume2-epilogue-references.tex`；保留年款、作者与出版线索，长URL用`\url`使文本可自动断行。
+5. `main.tex`接入这4份原著译文；原题104/190/223之前恢复章节分界，排除“所有第二卷题目都列入一星题章”的结构错配；`preface-zh.tex`删除过时过程性草稿句并统一`S_n(\mathbb R)`。
+6. 新增五份独立台账：`original-coverage.md`（原著来源）、`terminology.md`（全卷术语）、`figure-audit.md`（图/表）、`errata.md`（原印/OCR/译录分别校勘）、`qa-six-dimensions.md`（Q1—Q6分层验收）。
+
+**静态检验**：主稿65处章节`\input`对应文件均存在；新增4份TeX的花括号、公式显示定界与环境起止配对一致。除此之外，未获得整书成功XeLaTeX、全书图文视觉、交叉引用以及独立复编成功的真实证据。
+
+**CI故障复核**：远端书籍目录8项与`books/catalog.json`登记8项逐个吻合；各书源目录包含登记的`main.tex`、`README.md`、进度与质量记录。最近多次GitHub Actions中`catalog`、`discover`失败，取回作业执行步骤为空，日志端点为404`BlobNotFound`。当前没有足以证明是源码逻辑错误、runner、账单、禁用Actions或环境故障的证据；因此保留“未定位/未通过”而非臆断修复。不能用跳过单测/标绿掩盖问题。
+
+**验收状态**：Q1—Q4仍有两卷细粒度源图与原文终核任务；Q5、Q6因完整PDF及构建失败处于阻塞。详见`qa-six-dimensions.md`。本轮完成了上述可核实的源文内容补录，不表示全书已符合出版级要求。
