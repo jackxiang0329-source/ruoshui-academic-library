@@ -227,3 +227,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 第213—218题原著评注与三平方定理印误（2026-10-24）
 
 已按原PDF物理225—241页恢复梯度流、Danskin方向导数、Rademacher/Radon–Nikodym性质、半正定松弛与Max-Cut、Steele积分不等式和Zagier两平方和证明等评注。特别是第218题原印把Legendre三平方定理的禁止形式4^a(8b+7)误写为允许形式，已在中文译校注明并举7、28反例。新增qa/verify_213_218.py独立数学校验与qa/smoke_213_218.tex局部A4中文双遍XeLaTeX源码，测试真正通过并与远端Git blob一致。完整两卷出版级Q5/Q6仍未通过。
+
+## 第218题原版对合长证明进一步恢复（2026-10-24）
+
+在完成第213—218题作者评注后，再逐步翻译第218题B(1)—B(2)及C的主要作者论证，保留原书式(1)(2)。原印把a(4b+a)提前写成a(4b+1)，又把G的固定点误称为F的固定点；均在译校注明。新增qa/verify_218_involution.py，250以内24个相关素数与全部E(p)轨道精确检验通过并加入CI，脚本与GitHub字节一致。整书PDF出版Q5/Q6仍未通过。
