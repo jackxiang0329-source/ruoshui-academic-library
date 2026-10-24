@@ -16,7 +16,7 @@ H=(ROOT/"chapters/volume1-original-hints-261-306.tex").read_text("utf8")
 
 # Source guards distinguish printing errors from old OCR false positives.
 assert "本轮新确认的原印积分归一化错误" in A  # 262 omitted a
-assert "原书确实是" in P and r"f(x)=\frac x2" in P  # 275, not x^2
+assert "例子确实是" in P and r"f(x)=\frac x2" in P  # 275, not x^2
 assert "中文OCR" in P and "质检误判" in P
 assert "原书第(2)问的明确原印错误与修正" in P
 assert r"f(1)=e^{-1}\ne1" in P
