@@ -180,3 +180,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [原著逐页、2026研究文献与证据清单](open-problems-2026-review.md)：明确每题原版物理页、历史原文/当前状态与文献出处。
 - [有限算术回归脚本](qa/verify_open_problems_223_230.py)：本地运行通过，已接入GitHub构建前数学检查；**有限测试不构成开放猜想证明**。
 - 局部A4中文及公式XeLaTeX双遍编译成功；**完整两卷ElegantBook合订本仍未成功复编、未做全部PDF页面视觉验收**，Q5/Q6继续阻塞。
+
+## 第二卷第191—193题原书核对与独立Birkhoff证明（2026-10-24）
+
+- 第191题恢复原作者**完整的正弦函数唯一性刻画**，修正此前不存在的“第264题”交叉引用。
+- [第192题完整独立证明](chapters/volume2-supplement-192.tex)：补证双随机矩阵的相对内部、维数、Frobenius正交补及仿射投影；指出原印“J_n在V_n的相对内部”应实际指向Σ_n相对V_n的内点。
+- [第193题完整独立证明](chapters/volume2-supplement-193.tex)：通过正支撑二部图证明Birkhoff顶点定理，并补证原书非负整数逆矩阵的评论。原书没有提供这两题的作者长答案，补证均明示“译者独立证明”。
+- [精确数学回归](qa/verify_192_193.py)已在本地运行通过并接入该书CI；[中文数学A4局部编译测试源](qa/smoke_192_193.tex)实际完成双遍XeLaTeX，PDF渲染可见、无溢出或缺字日志。**此为局部验证，完整两卷ElegantBook PDF尚未编译验收。**
