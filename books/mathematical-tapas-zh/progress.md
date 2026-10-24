@@ -573,3 +573,8 @@ f'(x)=f(x−1)f'(1)=[f'(1)/f(1)]f(x)，
 本轮从第一卷全卷综合质检待办中选取此前正则性风险最大的第318题和作者仅附简短历史评论的第319题，直接与2016原版PDF物理第105页题干和第163页相关作者答案/评论核对。已在chapters/volume1-problems-315-333.tex分别补齐完全严谨且不额外假设C²的eikonal全局刚性证明及Motzkin齐次六次式非负但非SOS的完整系数反证；chapters/volume1-original-answers-296-319.tex的作者答案/评论也已同步，历史第106、107条质量记录与strict-quality-rounds.md原位置误旧待办已清除。
 
 QA新增qa/verify_volume1_318_319.py，覆盖单位有理梯度下球极值等式、729个整数三元样本、齐次三次可能单项式集合及目标系数平方非负障碍，已在本地独立数学模式运行PASS，并已接入.github/workflows/build-pdf.yml。远端源文件阅读的关键数学锚点回读PASS，但没有据此宣称新提交已由Github Actions成功完整执行，更未完成整册XeLaTeX/PDF视觉。后续继续其他未解决高风险长证明、跨卷文字一致性和编译故障定位。
+
+
+## 2026-10-24 第一卷全篇审校：第317题深层定理完整证明
+
+在前轮补齐第318题eikonal仅可微刚性与第319题Motzkin非SOS之后，本轮处理夹在中间的第317题。对照英文PDF物理第105页题干、第165页作者Comment，确认要求整个R²、凸C²、det Hessian=1。直接补全Lewy全局坐标变换/复分析Liouville证明以及$s>0$半平面非二次凸解，精确说明全空间不可省略。作者评注、质量台账同步。新增qa/verify_volume1_317.py的25组有理SPD矩阵Cayley与20组局部例精确算式，数学核心在容器运行PASS；脚本推送main并接入.github/workflows/build-pdf.yml。不能据此称已取得Github Actions成功、全卷333题及XeLaTeX/PDF视觉终验。下一步继续优先定位真正的Actions日志与完整构建，并对尚未完成的长证明按证据逐题补齐。
