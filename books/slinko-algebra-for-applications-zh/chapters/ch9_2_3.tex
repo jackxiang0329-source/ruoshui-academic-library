@@ -1,0 +1,114 @@
+% 原著印刷页 264—265，PDF 物理页 274—276 上部
+\subsection{消息的数字化}
+
+在密码学部分，我们需要把消息转换为数字。两个简短的程序
+\texttt{LettertoNumber} 和 \texttt{NumbertoLetter} 可以完成这一工作。\footnote{原书注：这两个程序由作者以前的学生 Amith Itamar 编写。} 它们并不是 GAP 的内置命令，因此在转换前必须先读取对应文件。
+
+\texttt{LtoN} 是 Letter to Number 的缩写。它接受一个大写英文字母字符（以单引号括起），如 \texttt{'A'}，并返回 $[0,25]$ 中的对应整数。对不在范围内的字符，输出错误消息并返回 $-1$。
+\begin{verbatim}
+LtoN:=function(itamar)
+    local amith;
+    if itamar < 'A' or 'Z' < itamar then
+        Print("Out of range\n");
+        return -1;
+    else
+        amith:=INT_CHAR(itamar)-65;
+        return amith;
+    fi;
+end;;
+\end{verbatim}
+
+\texttt{NtoL} 是 Number to Letter 的缩写，它接受任意整数，包括负整数，返回模 $26$ 意义下的对应字母：
+\begin{verbatim}
+NtoL:=function(itamar)
+    local amith;
+    amith:=CHAR_INT(itamar mod 26+65);
+    return amith;
+end;;
+\end{verbatim}
+
+现在可以把 \texttt{ABRACADABRA} 转成数字，再转换回来：
+\begin{verbatim}
+gap> Read("LettertoNumber");
+gap> Read("NumbertoLetter");
+gap> letters:="ABRACADABRA";
+"ABRACADABRA"
+gap> numbers:=[1..Length(letters)];
+[ 1 .. 11 ]
+gap> for i in [1..Length(letters)] do
+> numbers[i]:=LtoN(letters[i]);
+> od;
+gap> numbers;
+[ 0, 1, 17, 0, 2, 0, 3, 0, 1, 17, 0 ]
+gap> letters2:="ZZZZZZZZZZZ";
+"ZZZZZZZZZZZ"
+gap> for i in [1..Length(numbers)] do
+> letters2[i]:=NtoL(numbers[i]);
+> od;
+gap> letters2;
+"ABRACADABRA"
+\end{verbatim}
+
+在某些应用中，如 RSA，将所有消息编码成等长块会更方便。此时可以采用接下来的两组程序。
+
+\texttt{LtoN1} 接受一个大写英文字母，返回区间 $[11,36]$ 中的对应整数；对其他字符打印错误消息并返回 $-1$：
+\begin{verbatim}
+LtoN1:=function(itamar)
+    local amith;
+    if itamar < 'A' or 'Z' < itamar then
+        Print("Out of range\n");
+        return -1;
+    else
+        amith:=INT_CHAR(itamar)-65+11;
+        return amith;
+    fi;
+end;;
+\end{verbatim}
+
+\texttt{NtoL1} 接受整数（原书按两位编码使用），将其还原为对应字母：
+\begin{verbatim}
+NtoL1:=function(itamar)
+    local amith;
+    amith:=CHAR_INT((itamar-11) mod 26+65);
+    return amith;
+end;;
+\end{verbatim}
+\tnote{原书将 \texttt{itamar-11 mod 26+65} 未加括号写出。译稿以括号明确预期先将 $\texttt{itamar}-11$ 对 $26$ 取模，再加 ASCII 码 $65$；实际 GAP 表达式结合规则仍需运行测试。}
+
+由 Joel Laity 编写的 \texttt{CNtoL1} 对 RSA 消息解密尤其方便。它能把含任意位数的整数转换为字母消息。例如：
+\begin{verbatim}
+gap> n:=1112131415161718192021222324252627282930313233343536;
+1112131415161718192021222324252627282930313233343536
+gap> CNtoL1(n);
+"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+\end{verbatim}
+
+程序如下。它从右向左每次读取整数的最后两位，用 \texttt{NtoL1} 转为字母，然后反转字符顺序，并在字母之间添加空格：
+\begin{verbatim}
+# CNtoL1 converts a number with an even number of digits
+# to a sequence of characters.
+CNtoL1:=function(joel)
+    local n, string, temp, i;
+
+    if IsInt(joel) then
+        string:=[];
+        while joel > 0 do
+            n:=joel mod 100;
+            joel:= (joel-n)/100;
+            Add(string,NtoL1(n));
+            Add(string,' ');
+        od;
+        # reverses the order of the list
+        for i in [1..QuoInt(Length(string),2)] do
+            temp:=string[i];
+            string[i]:=string[Length(string)+1-i];
+            string[Length(string)+1-i]:=temp;
+        od;
+        # removes extra space
+        string:=string{[2..Length(string)]};
+        return string;
+    else Print("Input must be an integer!");
+    fi;
+end;;
+\end{verbatim}
+\tnote{原书此程序不保留消息的前导零；其两位分块约定为 11—36，故示例不受影响。但任意整数输入并不一定是合法的双位字母编码。代码为原著的教学程序，不应直接用于处理任意密文流。}
