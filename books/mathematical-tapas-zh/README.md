@@ -364,3 +364,15 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - **自动质检**：新增[qa/verify_volume1_318_319.py](qa/verify_volume1_318_319.py)且已加入GitHub Actions的数学检查步骤。本地实际执行独立Python数学模式及语法编译通过，远端关键LaTeX证明锚点回读全部匹配；有限例子不能代替全域定理证明（本书正文提供论证），而新提交在GitHub Actions上的真实通过情况、全书XeLaTeX及PDF逐页终验仍无确认记录。
 
 参见[勘误与证明](errata.md)、[质量台账](quality-check.md)和[本轮进度](progress.md)。
+
+
+## 第一卷第317题完整证明：二维Jörgens刚性（2026-10-24）
+
+原著2016年第一卷物理第105页在全平面、凸、$C^2$和$\det D^2f=1$的条件下要求证明函数必为二次。作者第165页只给出Jörgens历史及复分析提示。本轮在第317题正文后补充完整的Lewy变换—Liouville证明：
+
+- $\Phi(x)=x+\nabla f(x)$由梯度单调性和强制严格凸极小性成为整个平面上的$C^1$微分同胚，不需要更高正则性。
+- 新函数$w(y)=\nabla f(\Phi^{-1}(y))-\Phi^{-1}(y)$满足$D_yw=(H-I)(H+I)^{-1}$，其Jacobian是特征值模小于1的对称零迹矩阵。因此$w_1-\mathrm i w_2$为全纯整函数，且复导数有界。
+- 由Liouville定理迫使Hessian常值，给出全部解$f(x)=x^{\mathsf T}Qx/2+\ell^{\mathsf T}x+c$、$Q\succ0$、$\det Q=1$。
+- 严格凸半平面反例$g(s,t)=s^3/6+t^2/(2s)$满足$\det D^2g=1$但非二次，证明全空间条件不可删去。
+
+新增[qa/verify_volume1_317.py](qa/verify_volume1_317.py)，25组有理正定行列式1矩阵和20组半平面局部例在容器实际复算通过，且已加入GitHub Actions QA配置。作者评注及质量台账均已同步；完整远端Actions运行、XeLaTeX和全书PDF视觉尚未取得通过记录。本轮不将正确原书定理误计为作者印刷错误。
