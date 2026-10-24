@@ -275,6 +275,19 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn(r"z_1=1+i,\qquad z_2=-1-3i.", source)
 
+    def test_18_27_heine_borel_empty_compact_set(self):
+        # Empty has a finite subcover (the empty subfamily) for every
+        # open cover, but taking max(J) is undefined when J is empty.
+        finite_subcover = []
+        self.assertEqual(len(finite_subcover), 0)
+        self.assertEqual(set().issubset(set().union(*finite_subcover)), True)
+        source = (
+            BOOK / "chapters/ch18-compactness.tex"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"定理 18.27", source)
+        self.assertIn(r"若 $S=\varnothing$", source)
+        self.assertIn(r"以下始终设 $S\ne\varnothing$", source)
+
     def test_18_65_empty_compact_set_is_handled(self):
         # The empty set is compact. The author's finite-subcover
         # minimum-of-radii argument only applies to nonempty S.
