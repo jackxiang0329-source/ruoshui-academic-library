@@ -53,6 +53,18 @@ def check_math():
                             for i in range(2))
             assert tuple(w[i]-Tw[i] for i in range(2))==at_origin
         tested+=1
+    # A strictly convex but nonquadratic solution on a proper open set:
+    # g(s,t)=s³/6+t²/(2s), s>0. This directly tests the need for R².
+    local_count=0
+    for s,t in product((Q(1,3),Q(1),Q(3,2),Q(2),Q(7)),
+                       (Q(-2),Q(0),Q(1,4),Q(5))):
+        h11=s+t*t/s**3
+        h12=-t/s**2
+        h22=1/s
+        assert h22>0 and h11*h22-h12*h12==1
+        local_count+=1
+    assert local_count==20
+    print("PASS 317: 20 exact half-plane nonquadratic convex Hessian cases")
     print("PASS 317: 25 rational SPD determinant-one Hessians, Lewy/Cayley algebra")
 
 def check_source(root):
@@ -70,6 +82,7 @@ def check_source(root):
         "|F'",
         "Liouville 定理",
         r"\det Q=1",
+        r"g(s,t)=\frac{s^3}{6}+\frac{t^2}{2s}",
     ):
         assert anchor in part,anchor
     print("PASS 317: original C2 theorem and complete complex-analytic proof present")
