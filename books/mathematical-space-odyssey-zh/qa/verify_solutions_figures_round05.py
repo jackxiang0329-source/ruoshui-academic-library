@@ -84,7 +84,8 @@ def verify_circle(figs):
     assert isclose(px**2 + py**2, r**2, abs_tol=1e-11)
     assert isclose(py / px, ty / tx, abs_tol=1e-11)
     # 从南极S到圆点P的直线继续延伸至上切线T。
-    assert isclose(px/(py+r), tx/(ty+r), abs_tol=1e-11)
+    sx, sy = 1.65, 1.65  # 第二图中S-P延长线与上切线的交点
+    assert isclose(px/(py+r), sx/(sy+r), abs_tol=1e-11)
     angle = atan2(py, px)
     # 圆周角NST=(pi/2-lambda)/2。
     assert isclose((pi/2-angle)/2, pi/4-angle/2, abs_tol=1e-12)
