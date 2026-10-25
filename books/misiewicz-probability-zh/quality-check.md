@@ -170,3 +170,12 @@
 - [ ] 公共发行或再利用的版权授权。
 
 **当前进度只表示中文源码初译，不能表述为已通过出版级严格终验。**
+
+## 第4/6批 GitHub Actions 回读
+
+- 源码提交：`30a135785c83cd74f9fc357c25c4093b800b0578`，已在 GitHub 主分支回读 `main.tex`、第6章最后一节、Copula矢量图和书目目录，SHA 与提交对象一致。
+- [本书 XeLaTeX 工作流](https://github.com/jackxiang0329-source/math_tran/actions/runs/40206333782)：`failure`；build 作业返回的 `steps` 为空。
+- [书目检查工作流](https://github.com/jackxiang0329-source/math_tran/actions/runs/40206333826)：`failure`；作业 `steps` 为空。
+- [通用图书构建工作流](https://github.com/jackxiang0329-source/math_tran/actions/runs/40206333768)：`failure`，其中 build 被跳过；发现阶段未返回步骤。
+- 这些运行没有提供真实 XeLaTeX 输出与编译日志，无法凭目前资料定性为 TeX 错误、runner 异常还是账单或权限问题。**不得表述为 PDF 已生成、已编译成功或经过视觉质检。**
+- 本批另完成 GitHub Blob 文本静态核查：八份章节文件的 proof/enumerate/aligned 等环境、花括号数量配对；八份习题文件顶层题数依次为 18、7、13、8、14、6、8、6，合计80。此结果与远端 Actions 状态分开记录。
