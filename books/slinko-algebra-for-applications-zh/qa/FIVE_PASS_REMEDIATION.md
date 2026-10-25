@@ -168,3 +168,9 @@
 **最新远端GitHub证据**：[Build changed math books 40191728640](https://github.com/jackxiang0329-source/math_tran/actions/runs/40191728640)的discover job runner_id=0、steps=[]，UBUNTU执行时长0ms，结论failure，build被skipped。GitHub日志服务返回BlobNotFound，没有该作业的执行日志。说明代码没有开始运行，不能把这些平台级阻塞误写成数学测试或XeLaTeX错误；GitHub账户需检查Actions许可/配额/计费/运行器策略等状态（当前证据不能判定具体哪一种原因）。
 
 **仍未达成**：完整私有仓库的本地检出、所有旧新专项脚本逐个真实执行、正式GAP示例在解释器下验证、整书三轮编译、两份洁净源码复编与整本中文版PDF全部页面视觉。状态保持“改进后的源码与自动门禁已提交，出版验收继续阻塞”，不转为“已通过”。
+
+### 2026-10-25：Actions阻塞正式建单与验收门禁细化
+
+- 已创建跨仓库跟踪问题 [#38：私有仓库GitHub Actions在runner_id=0、steps=[]、0ms时失败](https://github.com/jackxiang0329-source/math_tran/issues/38)。Issue载明run40191728640的实际数据以及Actions预算/计费、运行策略和GitHub支持的排查路线；**账单是待排查的候选原因，尚未被证实**。
+- 真正的源码修订仍为`run_publication_acceptance.py`、`verify_compiled_pdf.py`与`.github/workflows/build-pdf.yml`，现在PDF成品检查需要`pdffonts`实际可执行，因此统一验收器也已把它纳入`ensure_programs`的前置依赖检查。
+- 以上改动确实推送`main`，但由于私有库尚无可执行runner，完整验收命令和GitHub数学/密码/GAP复测仍没有端到端PASS证据；该Issue不应在恢复runner之前关闭。
