@@ -52,3 +52,9 @@
 ### 保留并进入第3次的事项
 
 第3次专门检查未改完的算术数值、书末答案、有限域幂表、BCH/Golay矩阵、原印ElGamal数据与指纹/压缩例子；既有“原书明确省略作答”的题目不擅自编造答案。第4次处理中文术语、图像排版源和索引；第5次以真实工具链/CI/全书PDF洁净复编证据收口。第1次GAP解释器实跑尚无PASS；本次也没有新增本地PDF/ZIP交付。
+
+### 第2次提交后的真实远端执行证据
+
+- [Build changed math books #40182809823](https://github.com/jackxiang0329-source/math_tran/actions/runs/40182809823)：discover作业在runner=null、steps=null的情况下直接failure，依赖的build作业skipped。新回归脚本虽然已入工作流，本次**没有实际运行**它，不能记作CI PASS，亦没有执行XeLaTeX。
+- [Check book catalog #40183012909](https://github.com/jackxiang0329-source/math_tran/actions/runs/40183012909)：catalog作业failure，但无runner与步骤，不能将其简单判为目录数据脚本存在逻辑错误。已分别从GitHub回读确认5个数学源文件、专项Python回归与工作流入口存在，并完成关键公式和文字锚点的静态核查。
+- 独立标准库数值复核确实执行的范围：GF5/GF7 Shamir共64个未授权联盟、2912种观测模式；GF5/GF7的24组RS参数7032个码字；57600组欧几里得输入；BSC非均匀码字先验下ML/MAP分离实例。独立有限演算不等于完整Python专项回归或CI全套运行成功。
