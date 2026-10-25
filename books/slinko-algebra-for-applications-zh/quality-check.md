@@ -276,3 +276,10 @@ R3-01：原书交错洗牌GAP程序最后引用未定义变量last，正式代�
 - R4-05／第185—188页：重核 Shamir k-of-n 门限 $p>n$、指定秘密时常数项固定与随机系数均匀分配的条件。用GF(7)、$k=3,n=4$ 的全部343份系数向量逐个构造分配记录，对全部16个用户联盟共2038类可观察份额情况核查：小于3人时7个秘密的条件原像计数相等、至少3人时秘密唯一。
 
 **独立可复核数学计算**：GF(2)、GF(4)、GF(8)和GF(3)、GF(5)、GF(7)、GF(11)中111个本原元—非零元素配对的离散对数与平方判据；GF(2)/GF(3)/GF(5)低次数多项式最大公因式的16415对合法输入；1599个有限域矩阵单位坐标组合；模7置换多项式与模$2^n$（$n=1,\ldots,8$）的置换函数；GF(7)门限分配如上。纯Python源码 qa/verify_eight_pass_round4.py 已提交且加入 .github/workflows/build-pdf.yml。**独立核验不等于远端工作流执行通过，亦不等于已产出本书中文版PDF或完成其视觉、字体、版面、独立复编验收。** 下一轮固定为原书物理页189—235。
+
+
+### 第4轮GitHub Actions真实执行状态（2026-10-25）
+
+- 构建 [Build changed math books 40173443637](https://github.com/jackxiang0329-source/math_tran/actions/runs/40173443637) 的discover作业failure，但无runner、无实际steps；build作业skipped。因此虽然 qa/verify_eight_pass_round4.py 已接入工作流，**没有证据表明该次运行真正执行Python代码或XeLaTeX**。
+- [Check book catalog 40173524476](https://github.com/jackxiang0329-source/math_tran/actions/runs/40173524476) 的catalog作业同样未分配runner、没有实际steps而失败；不能据此证明目录数据存在具体逻辑错误，亦不能标记目录验证通过。
+- 第4轮独立算术另核对：有限域二次剩余判据111组、三种底域短多项式最大公因式16415对、有限维矩阵基表示1599组，以及GF(7) k=3/n=4秘密共享343组多项式参数下16个联盟共2038种份额观测，均与所订正数学公式一致。此为隔离数学计算结果，而非远端CI成功证据。
