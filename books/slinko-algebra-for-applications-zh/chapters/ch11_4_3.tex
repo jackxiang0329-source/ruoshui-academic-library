@@ -34,7 +34,7 @@ gap> c:=[ [ 83025882561049910713, 66740266984208729661 ],
   [ 97102226574752360229, 46166643538418294423 ] ];;
 gap> m:=[0,0,0,0,0,0,0];;
 gap> for i in [1..7] do
-> m[i]:=(c[i][2]*(PowerMod(c[i][1],kB,p))^-1) mod p;
+> m[i]:=(c[i][2]*PowerMod(c[i][1],-kB,p)) mod p;
 > od;
 gap> m;
 [ 19244117112225192941, 16191522142944411631,
@@ -47,9 +47,12 @@ gap> m;
 In Galois fields, full of flowers, primitive elements dance for hours.
 \end{quote}
 其中文意思是：“在遍开鲜花的伽罗瓦域里，本原元翩翩起舞，乐此不疲。”
-\tnote{原著 GAP 的解密循环把 \texttt{PowerMod} 返回值再求整数负一次幂，写作
-\texttt{(PowerMod(...))^-1}；按 GAP 的整除数与有理数类型规则，这种写法依赖表达式的有理数及取模支持。数学上更清楚的等价计算是
-$m_i=C_{i,2}\cdot(C_{i,1}^{k_B})^{-1}\pmod p$，其中逆元是在
-$\mathbb Z_p^\times$ 中取的。七组数值已经通过独立精确整数模幂全部复核。}
+\tnote{原书把整数值 \texttt{PowerMod(...)} 的逆写为
+\texttt{(... )\^{}-1}，可能转入有理数类型并使整数取模表达式失效。
+现在正式程序使用
+\texttt{PowerMod(c[i][1],-kB,p)}，
+明确计算模 $p$ 的负指数（即乘法逆元的幂），
+要求密文第一分量与 $p$ 互素。
+其七组数值已按精确整数模幂独立核查。}
 \end{enumerate}
 \tnote{原书第 4.3 节只给第 1、2 题的集中答案；第 $3^\circ$、$4^\circ$ 题未在此列出。}
