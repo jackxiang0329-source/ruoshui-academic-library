@@ -1,6 +1,6 @@
 # 《数学小品》两卷统一数学术语表
 
-**用途**：全书中文初译、原著逐页覆盖审校与新证明统一用词。以中国大陆数学教材常用表达为主；首次保留外文名称时，以此处译名为准。术语表不是源文内容的代替品，也不表示已完成全书逐词核对。
+**用途**：全书翻译、修订与证明补充时统一用词。采用中国大陆数学教材通行的术语；首次出现较少见的外文专名时可辅以中文名称。正文中同一概念原则上使用下表所列的首选形式，历史原文引述和书目题名不作机械替换。
 
 | 原文术语／记法 | 全书统一中文译名 | 说明 |
 |---|---|---|
@@ -12,18 +12,18 @@
 | classification by topics | 按主题分类 | 原版题号索引，不擅自修改原印题号 |
 | metric space | 度量空间 | |
 | normed vector space | 赋范线性空间 | |
-| Banach space | Banach 空间／巴拿赫空间 | 正文以 Banach 空间为主，不作“完备赋范空间”的机械重复 |
+| Banach space | Banach 空间 | 中文又称巴拿赫空间；正文统一用 Banach 空间，不作“完备赋范空间”的机械重复 |
 | inner product space / prehilbertian space | 内积空间／预 Hilbert 空间 | 强调不必完备 |
-| Hilbert space | Hilbert 空间／希尔伯特空间 | 正文主要使用 Hilbert 空间 |
-| Cauchy sequence | Cauchy 列／柯西列 | 全书以 Cauchy 列为主 |
+| Hilbert space | Hilbert 空间 | 中文又称希尔伯特空间；正文统一用 Hilbert 空间 |
+| Cauchy sequence | Cauchy 列 | 中文又称柯西列；正文统一用 Cauchy 列 |
 | weak convergence / strong convergence | 弱收敛／强收敛 | |
 | continuous linear operator / bounded linear operator | 连续线性算子／有界线性算子 | 赋范空间线性算子二者等价，但保留原著侧重 |
 | uniform boundedness principle | 一致有界原理 | 亦称 Banach--Steinhaus 定理 |
 | Fréchet derivative | Fréchet 导数／Fréchet 微分 | 全书统一使用“可微”，必要时强调 Fréchet 意义 |
 | Gâteaux derivative | Gâteaux 导数 | 有需要时可写“Gâteaux 可微” |
 | gradient | 梯度 | $\nabla f$ |
-| Hessian matrix | Hessian 矩阵／黑塞矩阵 | 默认 Hessian 矩阵 |
-| positive definite / positive semidefinite | 正定／半正定 | 约定矩阵实对称；$\succ0$／$\succeq0$ |
+| Hessian matrix | Hessian 矩阵 | 中文又称黑塞矩阵；正文统一用 Hessian 矩阵 |
+| positive definite / positive semidefinite | 正定／半正定 | 不混用“正半定”；约定矩阵实对称；$\succ0$／$\succeq0$ |
 | symmetric matrix | 对称矩阵 | $\S_n(\mathbb R)$，原版写法 |
 | trace / determinant | 迹／行列式 | $\operatorname{tr}$／$\det$ |
 | Frobenius inner product | Frobenius 内积 | $\operatorname{tr}(U^{\mathsf T}V)$ |
@@ -42,7 +42,7 @@
 | Fenchel duality | Fenchel 对偶 | |
 | pointwise convergence | 逐点收敛 | |
 | uniform convergence | 一致收敛 | |
-| Fourier transform | Fourier 变换／傅里叶变换 | 以 Fourier 变换为主，保留原书频率归一化 |
+| Fourier transform | Fourier 变换 | 中文又称傅里叶变换；正文统一用 Fourier 变换，保留原书频率归一化 |
 | Hermite polynomials / functions | Hermite 多项式／Hermite 函数 | 注意不同归一化约定 |
 | Baire category theorem | Baire 范畴定理 | |
 | Steiner formula | Steiner 平行体积公式 | |
@@ -58,4 +58,5 @@
 1. 每次实际校核新章时检查这份表；若原文概念与既有词条冲突，明确记录修改原因与影响范围。
 2. 人名命名定理允许保留国际通行拉丁拼写；以数学意义正确和全文一致优先，不能随意套用音译。
 3. 保留原版编号、图号、符号和规范的中文阅读习惯；术语表更新后应在实际涉事章节逐项执行，不把更新术语表本身标为全书完成替换。
-4. 表中“统一用词”为编辑目标，**尚未代表第一、二卷563道题和全部评注都已逐词扫描通过**。
+4. 已对90份章节 TeX 文件执行首轮机械异写检查并修订命中项；此项检查不等于术语在全部数学语境下均已完成专家审定。
+5. 出版用正文不放置“旧质检”“初译误判”“待补”等过程性语言；校订溯源另记于勘误和质量台账。
