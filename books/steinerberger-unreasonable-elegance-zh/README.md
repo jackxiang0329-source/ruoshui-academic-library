@@ -31,3 +31,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 图片与著作权
 
 原书第 1—3 章各图的图题均翻译；除第 2.1 图的数字表格可重排外，图像内容尚待在权利允许范围内转入私有仓库或精确重绘。绝不以臆造图替换原著数学图。原图视觉一致性与包含全部插图，是独立 Q3 验收项目。
+
+## 本批远端构建状态
+
+2026-10-25，已新增只在 GitHub 运行的 `Steinerberger Chinese translation preview QA` 工作流，不要求在用户电脑或对话容器生成译文文件。首次 [Actions 运行 #40201771517](https://github.com/jackxiang0329-source/math_tran/actions/runs/40201771517) 报告失败，两个 job 皆无执行步骤，日志不可获取，**未能实际确认 XeLaTeX 编译通过**。这与译文是否正确是两件不同的事。
