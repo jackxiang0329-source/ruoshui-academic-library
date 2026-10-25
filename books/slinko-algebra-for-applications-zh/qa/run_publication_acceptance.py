@@ -37,6 +37,12 @@ import tempfile
 BOOK = Path(__file__).resolve().parents[1]
 QA = BOOK / "qa"
 SOURCE_SCRIPT = "verify_compiled_pdf.py"
+GAP_EVIDENCE = {
+    "verify_remediation_gap_round1.py":
+        "PASS: actual GAP interpreter loaded the helper and decoded example",
+    "verify_appendix_gap_listings.py":
+        "PASS: actual GAP executed all five printed codec definitions",
+}
 
 
 def command(argv, *, cwd=None, timeout=900):
@@ -85,6 +91,14 @@ def run_python_regressions(report):
         print(f"[QA {i}/{len(names)}] {path.name}", flush=True)
         try:
             out = command([sys.executable, "-B", path], cwd=BOOK, timeout=900)
+            # A passing Python exit does not prove GAP was exercised. The
+            # two GAP-aware checks must attest their actual interpreter run.
+            if (path.name in GAP_EVIDENCE
+                    and "SKIP: real GAP runtime is not installed" not in out
+                    and GAP_EVIDENCE[path.name] not in out):
+                raise RuntimeError(
+                    f"{path.name} omitted the real GAP execution marker"
+                )
         except Exception as exc:
             checks.append({
                 "file": path.name, "status": "FAIL: execution",
