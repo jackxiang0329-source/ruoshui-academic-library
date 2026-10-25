@@ -38,3 +38,29 @@
 | conditional expectation | 条件期望 | 第 8 章统一 |
 
 后续五批继续维护术语一致性；数学对象的符号不随翻译任意更改。
+
+## 第 2/6 批新增术语
+
+| 英文 | 中文 |
+|---|---|
+| Vitali set | 维塔利集合 |
+| non-measurable set | 不可测集 |
+| axiom of choice | 选择公理 |
+| classical probability | 古典概率 |
+| geometric probability | 几何概率 |
+| Buffon's needle | 布丰投针 |
+| Bertrand's paradox | 贝特朗悖论 |
+| conditional probability | 条件概率 |
+| law of total probability | 全概率公式 |
+| Bayes' formula | 贝叶斯公式 |
+| independence / pairwise independence | 相互独立 / 两两独立 |
+| Bernoulli trials | 伯努利试验 |
+| most probable number of successes | 最可能的成功次数（众数） |
+| Stirling's formula | 斯特林公式 |
+| Hamming code | 汉明码 |
+| upper / lower limit of events | 事件列的上极限 / 下极限 |
+| Borel–Cantelli lemma | 博雷尔–康泰利引理 |
+| random variable | 随机变量 |
+| measurable function | 可测函数 |
+| Borel σ-algebra | 博雷尔 σ-域 |
+| indicator function | 指示函数 |
