@@ -121,3 +121,6 @@
 > **八轮后遗留问题第2/5次实际修复已提交。** `qa/FIVE_PASS_REMEDIATION.md` 按五次追踪；第2次直接修订Shamir门限完美保密、线性共享均匀性、最近邻/最大似然、欧几里得与位长复杂度、RS取值码和Singleton前提。新增 `qa/verify_remediation_math_round2.py` 并纳入数学CI。剩余第3—5次分别处理数值/矩阵/密码/习题、语言/索引/排版源码以及实际工具链与PDF出版验收。**当前数学源码修复≠整书PDF已构建通过。**
 
 > **五次遗留问题修复现推进至第3/5次。** 本批直接修正 `chapters/ch4_3.tex` 第4.3节ElGamal星号题不规范超大密文的模约化和正确解密（英文“ALAS, POOR YORICK! I KNEW HIM. HORATIO.”）、`chapters/ch7_3_3.tex` 错误2-IPP例子的正式反例，以及 `chapters/ch11_7_1_4.tex` Golay系统码证明。回归 `qa/verify_remediation_data_round3.py` 已接入工作流；详情见 `qa/FIVE_PASS_REMEDIATION.md`。剩余4/5术语/TeX源质检及5/5工具链/完整PDF实际验收，不以源级通过冒称已出版定稿。
+
+
+> **八轮后第4/5次遗留修复已实际推送**：正式译稿6处目录/章名一致性、230条规范三列双语术语、305条中文索引、两处出版脚注/最近邻术语、可编辑椭圆曲线图题自动编号；`qa/verify_complete_source.py`不再把5幅引用的TikZ图片误计为章节，新增`qa/verify_remediation_editorial_round4.py`进入工作流。独立一页XeLaTeX小样验证图题不重复，**不等于完整译稿XeLaTeX/PDF逐页视觉及洁净复编通过**。第5/5次留待真实工具链、全部脚本、CI与全书出版验收。详情见`qa/FIVE_PASS_REMEDIATION.md`。
