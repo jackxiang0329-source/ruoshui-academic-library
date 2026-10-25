@@ -58,27 +58,49 @@ def sha256(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def run_python_regressions():
+def run_python_regressions(report):
+    """Keep prior PASS/SKIP evidence and the exact failed check in JSON.
+
+    In particular, don't postpone assigning report["checks"] until the suite
+    has finished: a failed later check must not erase successful earlier ones.
+    """
+    checks = report["checks"] = []
     names = sorted(
         p for p in QA.glob("verify_*.py") if p.name != SOURCE_SCRIPT
     )
     if len(names) < 28:
         raise RuntimeError(f"expected at least 28 QA scripts, found {len(names)}")
     for p in names:
-        ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
-    summary = []
+        report["current_check"] = p.name + " (syntax)"
+        try:
+            ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        except Exception as exc:
+            checks.append({
+                "file": p.name, "status": "FAIL: syntax",
+                "message": str(exc)[-4000:],
+            })
+            raise
     for i, path in enumerate(names, 1):
+        report["current_check"] = path.name
         print(f"[QA {i}/{len(names)}] {path.name}", flush=True)
-        out = command([sys.executable, "-B", path], cwd=BOOK, timeout=900)
+        try:
+            out = command([sys.executable, "-B", path], cwd=BOOK, timeout=900)
+        except Exception as exc:
+            checks.append({
+                "file": path.name, "status": "FAIL: execution",
+                "message": str(exc)[-6000:],
+            })
+            raise
         gap_skipped = "SKIP: real GAP runtime is not installed" in out
-        summary.append({
+        checks.append({
             "file": path.name,
             "status": "SKIP: GAP runtime not installed" if gap_skipped else "PASS",
             "message": out[-900:],
         })
         if gap_skipped:
             print("  GAP test SKIPPED (not PASS)", flush=True)
-    return summary
+    report.pop("current_check", None)
+    return checks
 
 
 def ensure_programs(require_gap):
@@ -170,10 +192,15 @@ def main():
         "clean_xelatex": "NOT RUN",
         "compiled_pdf_preflight": "NOT RUN",
         "publication_signoff": "NOT ESTABLISHED",
+        "checks": [],
+        "builds": [],
     }
     code = 0
     try:
-        report["checks"] = run_python_regressions()
+        # Require the actual interpreter, not merely absence of a SKIP string.
+        if (args.require_gap or not args.qa_only) and not shutil.which("gap"):
+            raise RuntimeError("real GAP executable missing; strict acceptance BLOCKED")
+        run_python_regressions(report)
         gap_skips = [
             item["file"] for item in report["checks"]
             if item["status"].startswith("SKIP:")
@@ -202,12 +229,13 @@ def main():
                 prefix="slinko_publication_acceptance_"
             ) as work:
                 root = Path(work)
-                builds = []
+                builds = report["builds"]
                 for i in (1, 2):
+                    report["current_check"] = f"clean XeLaTeX copy {i}/2"
                     clean = root/f"clean_copy_{i}"
                     clean_book_copy(clean)
                     builds.append(compile_clean_copy(clean, i))
-                report["builds"] = builds
+                report.pop("current_check", None)
                 assert builds[0]["pages"] == builds[1]["pages"], (
                     "independent builds have different page counts", builds
                 )
@@ -226,6 +254,8 @@ def main():
                 )
     except Exception as exc:
         code = 1
+        if any(item["status"].startswith("FAIL") for item in report["checks"]):
+            report["source_qa"] = "FAILED"
         report["error"] = str(exc)
         print(f"BLOCKED / FAILED: {exc}", file=sys.stderr)
 
