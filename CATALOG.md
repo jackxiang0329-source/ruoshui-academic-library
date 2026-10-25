@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 数学勘误累计 M191：M188—M191 进一步核定数字指纹码 TA／IPP 联盟量词、IPP⇒FP 的码字数边界及原印例 7.3.6 的 2-IPP 反例。376页源级覆盖，161个主稿引用与171个章节源文件已核对，完整源码和正式PDF双门禁已接入；Actions仍在实际执行前失败，整书编译、PDF视觉和独立复编未验收。
+**质检说明：** 数学勘误累计 M194：新完成第8章 Huffman 贪心归约、Fitingof 压缩码与填充无损性二审（M192—M194），此前第7章 TA／IPP／FP 量词反例亦已入稿。原著376页中文LaTeX源级覆盖、171个章节文件与161个主稿引用已登记；最新 QA 门禁已入库，但远端 Actions 未成功启动实际步骤，整书XeLaTeX、PDF视觉及独立复编尚未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
