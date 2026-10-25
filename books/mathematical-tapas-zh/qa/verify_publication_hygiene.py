@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Source-static editorial hygiene checks for Mathematical Tapas.
+
+PASS does not certify full-book TeX compilation, mathematical correctness,
+source copyright clearance or print-production acceptance.
+"""
+from __future__ import annotations
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHAPTERS = ROOT / "chapters"
+DRAFT = re.compile(
+    r"TODO|FIXME|"
+    r"草稿|初稿|占位(?:文本|符)|"
+    r"待核验|待补(?:译|写|证|充)?|"
+    r"旧质检|历史质检|质检误判|"
+    r"质检记录|质检台账|"
+    r"旧中文初译|中文初译|"
+    r"本轮(?:质检|审校|检查)|"
+    r"此(?:次|轮)补齐|"
+    r"先前(?:译稿|质检)|"
+    r"后续(?:再|补|修订)"
+)
+TERM_VARIANTS = re.compile(
+    r"巴拿赫空间|希尔伯特空间|柯西列|"
+    r"黑塞矩阵|傅里叶变换|正半定|"
+    r"Banach空间|Hilbert空间|Cauchy列|"
+    r"Hessian矩阵|Fourier变换|Frobenius内积"
+)
+
+def reader_text(path: Path) -> str:
+    """Remove unescaped TeX comments; retain escaped percent characters."""
+    lines = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = re.split(r"(?<!\\)%", raw, maxsplit=1)[0]
+        lines.append(line)
+    return "\n".join(lines)
+
+def main() -> int:
+    errors = []
+    main_tex = (ROOT / "main.tex").read_text(encoding="utf-8")
+    cover_tex = (ROOT / "cover-design.tex").read_text(encoding="utf-8")
+    if "公众号：三千弱水杂谈" not in main_tex:
+        errors.append("main.tex: exact requested watermark is absent")
+    if not re.search(r"\\rotatebox\s*\{\s*45\s*\}", main_tex):
+        errors.append("main.tex: 45-degree rotation is absent")
+    if "\\AtPageCenter" not in main_tex or "\\AddToShipoutPictureBG" not in main_tex:
+        errors.append("main.tex: centered background watermark is not enabled")
+    if "\\input{cover-design.tex}" not in main_tex:
+        errors.append("main.tex: cover not included")
+    if not re.search(r"\\begin\{titlepage\}", cover_tex):
+        errors.append("cover-design.tex: no titlepage environment")
+
+    inputs = re.findall(r"\\input\{([^}]+)\}", main_tex)
+    for path in inputs:
+        if not (ROOT / path).is_file():
+            errors.append(f"main.tex: missing input {path}")
+
+    chapter_files = sorted(CHAPTERS.glob("*.tex"))
+    for chapter in chapter_files:
+        s = reader_text(chapter)
+        for label, pattern in [("draft phrase", DRAFT), ("terminology", TERM_VARIANTS)]:
+            for m in pattern.finditer(s):
+                lineno = s.count("\n", 0, m.start()) + 1
+                errors.append(f"{chapter.name}:{lineno}: {label} {m.group(0)!r}")
+
+    for volume, upper in ((1, 333), (2, 230)):
+        files = [ROOT / name for name in inputs
+                 if re.fullmatch(fr"chapters/volume{volume}-problems-[0-9-]+\.tex", name)]
+        numbers = []
+        for file in files:
+            numbers += [int(n) for n in re.findall(
+                r"\\tapaproblem\{(\d+)", reader_text(file))]
+        missing = sorted(set(range(1, upper+1)) - set(numbers))
+        doubled = sorted(n for n in set(numbers) if numbers.count(n) > 1)
+        extra = sorted(set(numbers) - set(range(1, upper+1)))
+        if missing or doubled or extra or len(numbers) != upper:
+            errors.append(f"volume {volume}: count={len(numbers)}, "
+                          f"missing={missing}, duplicate={doubled}, extra={extra}")
+
+    if errors:
+        print("\n".join("FAIL: " + issue for issue in errors))
+        return 1
+    print(f"PASS: {len(chapter_files)} chapter files: no banned editorial "
+          f"phrases or terminology variants; first volume 333 problems, "
+          f"second volume 230 items; centered 45-degree watermark")
+    print("Scope: static text/structure only; full mathematical, PDF, rights "
+          "and print acceptance require separate examination.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
