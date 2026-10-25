@@ -33,13 +33,58 @@
 \author{\BookAuthor}
 \date{2026 年中文译校本}
 \version{4.7}
-\newcommand{\tapaproblem}[2]{\par\medskip\noindent\textbf{第 #1 题\quad #2}\par\smallskip}
-\newcommand{\tapashint}{\par\smallskip\noindent\textbf{提示：}\ }
-\newcommand{\tapasanswer}{\par\smallskip\noindent\textbf{答案：}\ }
-\newcommand{\tapascomment}{\par\smallskip\noindent\textbf{评注：}\ }
-\newcommand{\tapasoriginalhint}[1]{\par\medskip\noindent\textbf{第 #1 题的原书提示}\par\smallskip}
-\newcommand{\tapasoriginalanswer}[1]{\par\medskip\noindent\textbf{第 #1 题的原书答案}\par\smallskip}
-\newcommand{\tapasoriginalcomment}[1]{\par\smallskip\noindent\textbf{第 #1 题的原书评注}\par\smallskip}
+% Unified restrained, breakable framing for all two-volume entries.
+\tcbuselibrary{breakable,skins}
+\definecolor{TapaNavy}{HTML}{294F69}
+\definecolor{TapaSage}{HTML}{3F6C64}
+\definecolor{TapaAmber}{HTML}{866844}
+\newif\ifTapaBoxOpen
+\TapaBoxOpenfalse
+\newcommand{\TapaCloseBox}{%
+  \ifTapaBoxOpen
+    \end{tcolorbox}%
+    \global\TapaBoxOpenfalse
+  \fi
+}
+\tcbset{tapaentry/.style={
+  enhanced,breakable,
+  colback=white,coltext=black!88,
+  boxrule=0.45pt,arc=1.2mm,
+  left=3mm,right=3mm,top=2.2mm,bottom=2mm,
+  boxsep=0.8mm,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries\normalsize,
+  toptitle=1.5mm,bottomtitle=1.5mm,
+  before upper={\setlength{\parindent}{2em}\setlength{\parskip}{0pt}},
+  pad at break*=1mm
+}}
+\newcommand{\TapaBeginEntry}[3]{%
+  \TapaCloseBox
+  \begin{tcolorbox}[
+    tapaentry,
+    colframe=#3!48,
+    colbacktitle=#3!7,
+    coltitle=#3,
+    title={第 #1 题\quad #2},
+    title after break={第 #1 题\quad #2（续）}
+  ]%
+  \global\TapaBoxOpentrue
+}
+% Automatically terminate an entry at every top-level chapter-file boundary.
+\newcommand{\TapaInput}[1]{\input{#1}\TapaCloseBox}
+\newcommand{\tapaproblem}[2]{\TapaBeginEntry{#1}{#2}{TapaNavy}}
+\newcommand{\TapaSectionLabel}[2]{%
+  \par\smallskip\noindent
+  \begingroup
+  \setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.45pt}%
+  \fcolorbox{#1!52}{#1!6}{\textcolor{#1}{\sffamily\bfseries\footnotesize\strut #2}}%
+  \endgroup\enspace\ignorespaces
+}
+\newcommand{\tapashint}{\TapaSectionLabel{TapaSage}{提示}}
+\newcommand{\tapasanswer}{\TapaSectionLabel{TapaNavy}{答案}}
+\newcommand{\tapascomment}{\TapaSectionLabel{TapaAmber}{评注}}
+\newcommand{\tapasoriginalhint}[1]{\TapaBeginEntry{#1}{原书提示}{TapaSage}}
+\newcommand{\tapasoriginalanswer}[1]{\TapaBeginEntry{#1}{原书答案}{TapaNavy}}
+\newcommand{\tapasoriginalcomment}[1]{\TapaBeginEntry{#1}{原书评注}{TapaAmber}}
 \begin{document}
 \input{cover-design.tex}
 \AddToShipoutPictureBG{\AtPageCenter{\makebox(0,0){\TapaWatermark}}}
@@ -59,53 +104,53 @@
 E.~T.~Bell（1883—1960）
 \end{flushright}
 \end{quote}
-\input{chapters/volume1-problems-001-037.tex}
-\input{chapters/volume1-problems-038-056.tex}
-\input{chapters/volume1-problems-057-074.tex}
-\input{chapters/volume1-problems-075-093.tex}
-\input{chapters/volume1-problems-094-111.tex}
-\input{chapters/volume1-problems-112-130.tex}
-\input{chapters/volume1-problems-131-148.tex}
-\input{chapters/volume1-problems-149-166.tex}
-\input{chapters/volume1-problems-167-185.tex}
-\input{chapters/volume1-problems-186-204.tex}
-\input{chapters/volume1-problems-205-222.tex}
-\input{chapters/volume1-problems-223-241.tex}
-\input{chapters/volume1-problems-242-259.tex}
-\input{chapters/volume1-problems-260-278.tex}
-\input{chapters/volume1-problems-279-296.tex}
-\input{chapters/volume1-problems-297-314.tex}
-\input{chapters/volume1-problems-315-333.tex}
+\TapaInput{chapters/volume1-problems-001-037.tex}
+\TapaInput{chapters/volume1-problems-038-056.tex}
+\TapaInput{chapters/volume1-problems-057-074.tex}
+\TapaInput{chapters/volume1-problems-075-093.tex}
+\TapaInput{chapters/volume1-problems-094-111.tex}
+\TapaInput{chapters/volume1-problems-112-130.tex}
+\TapaInput{chapters/volume1-problems-131-148.tex}
+\TapaInput{chapters/volume1-problems-149-166.tex}
+\TapaInput{chapters/volume1-problems-167-185.tex}
+\TapaInput{chapters/volume1-problems-186-204.tex}
+\TapaInput{chapters/volume1-problems-205-222.tex}
+\TapaInput{chapters/volume1-problems-223-241.tex}
+\TapaInput{chapters/volume1-problems-242-259.tex}
+\TapaInput{chapters/volume1-problems-260-278.tex}
+\TapaInput{chapters/volume1-problems-279-296.tex}
+\TapaInput{chapters/volume1-problems-297-314.tex}
+\TapaInput{chapters/volume1-problems-315-333.tex}
 \chapter{原书提示}\label{chap:volume-one-original-hints}
 \noindent 本节按原书第一卷第2章的题号译录提示；
 原书未提供提示的题目保留跳号；必要的数学勘误另作说明。
-\input{chapters/volume1-original-hints-001-037.tex}
-\input{chapters/volume1-original-hints-038-074.tex}
-\input{chapters/volume1-original-hints-075-110.tex}
-\input{chapters/volume1-original-hints-111-173.tex}
-\input{chapters/volume1-original-hints-174-220.tex}
-\input{chapters/volume1-original-hints-221-260.tex}
-\input{chapters/volume1-original-hints-261-306.tex}
-\input{chapters/volume1-original-hints-307-332.tex}
+\TapaInput{chapters/volume1-original-hints-001-037.tex}
+\TapaInput{chapters/volume1-original-hints-038-074.tex}
+\TapaInput{chapters/volume1-original-hints-075-110.tex}
+\TapaInput{chapters/volume1-original-hints-111-173.tex}
+\TapaInput{chapters/volume1-original-hints-174-220.tex}
+\TapaInput{chapters/volume1-original-hints-221-260.tex}
+\TapaInput{chapters/volume1-original-hints-261-306.tex}
+\TapaInput{chapters/volume1-original-hints-307-332.tex}
 \chapter{原书答案与评注}\label{chap:volume-one-original-answers}
 \noindent 本章按原著第一卷第3章的稀疏题号翻译。
 原书未提供独立答案或评注的题目依照原著保留跳号。
 原书勘误、译者校订和数学补证分别标记。
-\input{chapters/volume1-original-answers-001-037.tex}
-\input{chapters/volume1-original-answers-038-069.tex}
-\input{chapters/volume1-original-answers-070-098.tex}
-\input{chapters/volume1-original-answers-099-124.tex}
-\input{chapters/volume1-original-answers-125-148.tex}
-\input{chapters/volume1-original-answers-149-178.tex}
-\input{chapters/volume1-original-answers-179-201.tex}
-\input{chapters/volume1-original-answers-202-220.tex}
-\input{chapters/volume1-original-answers-223-239.tex}
-\input{chapters/volume1-original-answers-240-257.tex}
-\input{chapters/volume1-original-answers-258-276.tex}
-\input{chapters/volume1-original-answers-277-294.tex}
-\input{chapters/volume1-original-answers-296-319.tex}
-\input{chapters/volume1-original-answers-320-327.tex}
-\input{chapters/volume1-original-answers-328-333.tex}
+\TapaInput{chapters/volume1-original-answers-001-037.tex}
+\TapaInput{chapters/volume1-original-answers-038-069.tex}
+\TapaInput{chapters/volume1-original-answers-070-098.tex}
+\TapaInput{chapters/volume1-original-answers-099-124.tex}
+\TapaInput{chapters/volume1-original-answers-125-148.tex}
+\TapaInput{chapters/volume1-original-answers-149-178.tex}
+\TapaInput{chapters/volume1-original-answers-179-201.tex}
+\TapaInput{chapters/volume1-original-answers-202-220.tex}
+\TapaInput{chapters/volume1-original-answers-223-239.tex}
+\TapaInput{chapters/volume1-original-answers-240-257.tex}
+\TapaInput{chapters/volume1-original-answers-258-276.tex}
+\TapaInput{chapters/volume1-original-answers-277-294.tex}
+\TapaInput{chapters/volume1-original-answers-296-319.tex}
+\TapaInput{chapters/volume1-original-answers-320-327.tex}
+\TapaInput{chapters/volume1-original-answers-328-333.tex}
 \chapter{原书参考来源}\label{chap:volume-one-original-references}
 \input{chapters/volume1-original-references.tex}
 \part{第二卷：从本科到研究生}
@@ -114,25 +159,25 @@ E.~T.~Bell（1883—1960）
 \input{chapters/volume2-original-notations.tex}
 \input{chapters/volume2-original-classification.tex}
 \chapter{一星题}\label{chap:volume-two}
-\input{chapters/volume2-problems-001-010.tex}
-\input{chapters/volume2-problems-011-026.tex}
-\input{chapters/volume2-problems-027-039.tex}
-\input{chapters/volume2-problems-040-052.tex}
-\input{chapters/volume2-problems-053-065.tex}
-\input{chapters/volume2-problems-066-078.tex}
-\input{chapters/volume2-problems-079-086.tex}
-\input{chapters/volume2-problems-087-095.tex}
-\input{chapters/volume2-problems-096-104.tex}
-\input{chapters/volume2-problems-105-117.tex}
-\input{chapters/volume2-problems-118-130.tex}
-\input{chapters/volume2-problems-131-143.tex}
-\input{chapters/volume2-problems-144-156.tex}
-\input{chapters/volume2-problems-157-169.tex}
-\input{chapters/volume2-problems-170-182.tex}
-\input{chapters/volume2-problems-183-195.tex}
-\input{chapters/volume2-problems-196-208.tex}
-\input{chapters/volume2-problems-209-219.tex}
-\input{chapters/volume2-problems-220-230.tex}
+\TapaInput{chapters/volume2-problems-001-010.tex}
+\TapaInput{chapters/volume2-problems-011-026.tex}
+\TapaInput{chapters/volume2-problems-027-039.tex}
+\TapaInput{chapters/volume2-problems-040-052.tex}
+\TapaInput{chapters/volume2-problems-053-065.tex}
+\TapaInput{chapters/volume2-problems-066-078.tex}
+\TapaInput{chapters/volume2-problems-079-086.tex}
+\TapaInput{chapters/volume2-problems-087-095.tex}
+\TapaInput{chapters/volume2-problems-096-104.tex}
+\TapaInput{chapters/volume2-problems-105-117.tex}
+\TapaInput{chapters/volume2-problems-118-130.tex}
+\TapaInput{chapters/volume2-problems-131-143.tex}
+\TapaInput{chapters/volume2-problems-144-156.tex}
+\TapaInput{chapters/volume2-problems-157-169.tex}
+\TapaInput{chapters/volume2-problems-170-182.tex}
+\TapaInput{chapters/volume2-problems-183-195.tex}
+\TapaInput{chapters/volume2-problems-196-208.tex}
+\TapaInput{chapters/volume2-problems-209-219.tex}
+\TapaInput{chapters/volume2-problems-220-230.tex}
 \input{chapters/volume2-epilogue-references.tex}
 \input{chapters/volume2-modern-status-223-230.tex}
 \end{document}
