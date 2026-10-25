@@ -9,13 +9,48 @@ n!=1\cdot2\cdots n=\prod_{i=1}^{n}i.
 \ln(n!)=\ln1+\ln2+\cdots+\ln n
 =\sum_{i=1}^n\ln i.
 \]
-利用积分比较法，用 $\ln x$ 与 $\ln(x+1)$ 对这些项作上下界估计。原书图 10.1 是这个积分比较的示意图；由于尚未取得准确的插图逐像素核验，图示须在后续 TikZ 重绘和视觉审校阶段补齐。
+利用积分比较法，用 $\ln x$ 与 $\ln(x+1)$ 对这些项作上下界估计。
+图~\ref{fig:stirling-step-bounds} 依照原书图 10.1 重绘：两条虚线分别表示
+$y=\ln(x+1)$ 与 $y=\ln x$，每个单位宽的矩形高度为
+$\ln(k+1)$，其上方左端点接触前者，下方右端点接触后者。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.35cm,>=stealth,line cap=round]
+  % Corresponds to the original Fig. 10.1, original print p. 278.
+  \draw[gray!75,line width=.75pt] (0,0) -- (6.55,0);
+  \draw[gray!75,line width=.75pt] (0,0) -- (0,2.35);
+  \draw[gray!85,densely dashed,line width=.8pt,domain=0:6.25,samples=150]
+      plot (\x,{ln(\x+1)});
+  \draw[gray!85,densely dashed,line width=.8pt,domain=1:6.25,samples=150]
+      plot (\x,{ln(\x)});
+  \foreach \k in {1,2,3,4,5} {
+    \draw[gray!75,line width=.6pt] (\k,0) -- (\k,{ln(\k+1)});
+    \draw[gray!75,line width=.6pt]
+        (\k,{ln(\k+1)}) -- (\k+1,{ln(\k+1)});
+  }
+  \draw[gray!75,line width=.6pt] (6,0) -- (6,{ln(6)});
+  \node[font=\normalsize] at (1.55,1.64) {$\ln(x+1)$};
+  \draw[->,gray!85,line width=.65pt]
+      (2.25,1.55) .. controls (2.38,1.50) and (2.42,1.33) .. (2.51,1.24);
+  \node[font=\normalsize] at (4.17,2.17) {$\ln x$};
+  \draw[->,gray!85,line width=.65pt]
+      (4.77,2.09) .. controls (5.02,2.07) and (5.05,1.82) .. (5.09,1.70);
+\end{tikzpicture}
+\caption{利用积分比较法估计 $\ln(n!)$（按原书图 10.1 重绘）}
+\label{fig:stirling-step-bounds}
+\end{figure}
 \[
 \int_1^n\ln x\,dx
 \le\sum_{i=1}^{n}\ln i
 \le\int_1^n\ln(x+1)\,dx.
 \]
-求积分并整理，得到较粗的界
+求积分可得精确端点值
+\[
+\int_1^n\ln x\,dx=n\ln(n/e)+1,\qquad
+\int_1^n\ln(x+1)\,dx
+=(n+1)\ln((n+1)/e)+2-2\ln2.
+\]
+由于 $2-2\ln2<1$，故进一步得到原书所列的较粗界
 \[
 n\ln(n/e)+1
 \le\sum_{i=1}^n\ln i
