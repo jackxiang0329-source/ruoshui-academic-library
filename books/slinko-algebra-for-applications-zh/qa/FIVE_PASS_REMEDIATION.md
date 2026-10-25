@@ -114,3 +114,9 @@
 - **EDIT-08｜`qa/verify_index_zh.py`**：原索引QA尚以初版304条注释与宽松`>=300`作为通过标准。现同步新增的“最近邻解码”索引条目，把下界改为至少305条，要求英文`Nearest-neighbour decoding`实际出现，杜绝未来遗漏新增区别关键概念的索引词。
 - **已实际执行的小样排版核验（不是整书）**：在独立临时目录用安装的XeLaTeX编译ctexbook+pgfplots最小测试页，并用pdftotext及PNG渲染检视两幅实椭圆曲线与中文图题，确认图号只出现一次、无字体缺字和该页横向溢出。测试页所用TikZ曲线表达式来自图3.1源文件，但独立测试文件并不是仓库完整书稿；临时测试PDF不作为任何出版交付或整书编译验收证据。
 - **从GitHub实际重新读取的结果**：`TERMS.csv`是230条无重复英文规范词条，每行恰为3个CSV字段；6处原书目录与正文六个节标题全部对应；英汉索引有11个主题组、305个条目；参考文献仍为26条。剩余完整pdf字体/公式/插图页内位置的逐页视觉与XeLaTeX稳定编译，专由第5次实测。
+
+### 第4次提交后的远端Actions核对（2026-10-25）
+
+- 构建作业 [Build changed math books #40186817133](https://github.com/jackxiang0329-source/math_tran/actions/runs/40186817133)：discover=failure，runner=null，steps=null；build=skipped。此次没有真正执行新加入的`verify_remediation_editorial_round4.py`或整书XeLaTeX。
+- 目录作业 [Check book catalog #40186969294](https://github.com/jackxiang0329-source/math_tran/actions/runs/40186969294)：catalog=failure，runner=null，steps=null；不能因尚未分配执行器的失败把修订的CSV、数学源码或索引逻辑记为测试失败，也不能标记为CI通过。
+- 与上述不同的是已确实本地运行独立XeLaTeX/ctexbook/TikZ微型样例并经PNG可视检查，图题自动编号和双椭圆曲线小样无异常；全部六对目录标题及230个CSV术语/305索引词条已由GitHub最终内容读取复核。真实全书三轮编译与逐页验收严格留待第5次。
