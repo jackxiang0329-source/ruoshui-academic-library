@@ -207,3 +207,11 @@
 - 第6章零秘密行、理想性与矩阵 QA 进入构建清单后的 [Build changed math books 40166605990](https://github.com/jackxiang0329-source/math_tran/actions/runs/40166605990)：最终为 failure，其中 discover 作业未提供运行器执行步骤，build 作业 skipped。说明尚未实际进入 Python 验证或 XeLaTeX 编译。
 - [Check book catalog 40166701941](https://github.com/jackxiang0329-source/math_tran/actions/runs/40166701941)：同样 failure，catalog 作业无实际步骤记录；不足以判断目录生成脚本有无逻辑错误。
 - 本轮所有数学修订、840 个小矩阵独立计算结论、Shamir 反例和 QA 源码均已提交 main；**不能把独立手工／隔离 Python 计算冒称远端 CI 完成**。后续依然需要实际运行 3 次整书 XeLaTeX，得到真实 PDF 并逐页核验，以及洁净环境完整复编。
+
+
+### 第 5 章数学端点与规范多项式终审（2026-10-25；M200—M204）
+
+- **原版参照**：原书物理 PDF 第 160、165、168—169、177、179 页，明确识别 M200—M204 是原著正式数学陈述的边界缺陷，不将它们误认成译者原始算术错误。
+- **正文质量**：将 $f+g\ne0$、不可约的 $\deg f\ge1$、首一 $\gcd(f,g)=r_s/\mathrm{lc}(r_s)$、最小多项式整除需 $a\ne0$、逆多项式唯一性需 $\deg g<|F|$ 写入定理／习题正文。欧几里得扩展算法一并调整 Bézout 系数。
+- **独立运算**：模 2/3/5 所有标准有限域多项式函数计 3156 个，每个唯一对应次数受限代表，128 个置换的逆多项式计算相符；模2/3 的非零最高次数不超过2的多项式两两共725对 gcd 整除复核；GF(4)的4个最小多项式包括0的反例均独立检验。
+- **回归门禁**：qa/verify_ch5_polynomial_boundary_proofs.py 已接入 .github/workflows/build-pdf.yml；包含数学算术和源码锚点。尚未出现 Actions 成功执行这些新检查及完整 XeLaTeX、PDF 目检的证据。
