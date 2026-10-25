@@ -72,6 +72,20 @@ def main() -> int:
     for macro in ("TapaBeginEntry", "TapaCloseBox", "TapaSectionLabel"):
         if "\\" + macro not in main_tex:
             errors.append(f"layout: missing {macro} macro")
+    # Match the native ElegantBook 4.7 fancy theorem visual grammar.
+    expected_elegant_frame = (
+        "attach boxed title to top left",
+        "varwidth boxed title",
+        "boxrule=0.45pt",
+        "breakable",
+        "colbacktitle=#3",
+        "colframe=#3!58",
+    )
+    for marker in expected_elegant_frame:
+        if marker not in main_tex:
+            errors.append(f"layout: ElegantBook-inspired box option missing: {marker}")
+    if "frame hidden" in main_tex or "borderline west" in main_tex:
+        errors.append("layout: obsolete open-rule style found; full gentle frames required")
     chapter_breaks = {
         "volume2-problems-096-104.tex": "二星题",
         "volume2-problems-183-195.tex": "三星题",
