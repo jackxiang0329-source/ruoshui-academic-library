@@ -135,3 +135,8 @@
 | Q6 源码重建、CI | `qa/verify_index_zh.py`提交并已纳入`.github/workflows/build-pdf.yml`；GitHub端索引九个分部结构检查得到304条索引、11个标题、原书印刷页码1—278，引用无缺失 | **远端CI成功、完全洁净独立复编尚未验证** |
 
 **最新状态区别：** \textbf{原著376页在中文源码中的范围已覆盖，不等于出版级全本已经完成验收。} 下一步应以GitHub Actions通过结果、全稿完整PDF及其全页排印检查为验收对象；不应再次声称“还剩4页索引未译”。
+
+
+### Q5/Q6 实际远端执行状态补充（2026-10-25）
+
+真实GitHub Actions运行 [40161787920](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161787920) 为`failure`；`discover`作业未执行任何step，`runner_name`为空，`build`为`skipped`。因此本次新加的索引QA与整稿XeLaTeX并**未在该次工作流中运行**。同一时段的目录核验运行 [40161984830](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161984830) 亦失败且无具体执行步骤。无法据此判断源代码的真实构建成败，失败原因也尚待GitHub平台侧核查。仅可确认：本地隔离\textbf{小型}索引／TikZ试编成功、GitHub新源码结构静态核验已做；完整GitHub CI／全书PDF编译仍未验收。
