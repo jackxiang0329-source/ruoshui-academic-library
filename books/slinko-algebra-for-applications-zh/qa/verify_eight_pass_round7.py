@@ -192,7 +192,7 @@ def check_source():
     assert "gap> FactorsInt(n);" not in p
     assert r"f_n\le2f_{n-1}" in f
     assert "f_2=2=2f_1" in f
-    assert r"f_n<2f_{n-1}" not in f
+    assert r"不能将这里的 $\le$ 换成 $<$" in f
     assert "本小节习题1" in q and "习题2的第一幅图" in q
     assert "gap> GF2:=GF(2);;" in g
     assert r"\prod_{j=i+1}^{n}(a_j-a_i)" in v
