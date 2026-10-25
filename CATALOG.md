@@ -1,6 +1,6 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-10-24。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-10-25。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
 **当前收录：9 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 数学勘误累计M187；376页源级覆盖，161个主稿引用与171个章节源文件已核对，新增完整源码和正式PDF双门禁及构建字体配置；Actions尚在分配运行器前失败，整书编译、PDF视觉和独立复编未验收。
+**质检说明：** 数学勘误累计 M191：M188—M191 进一步核定数字指纹码 TA／IPP 联盟量词、IPP⇒FP 的码字数边界及原印例 7.3.6 的 2-IPP 反例。376页源级覆盖，161个主稿引用与171个章节源文件已核对，完整源码和正式PDF双门禁已接入；Actions仍在实际执行前失败，整书编译、PDF视觉和独立复编未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
