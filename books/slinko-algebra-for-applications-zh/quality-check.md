@@ -453,3 +453,11 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 新增`qa/verify_remediation_data_round3.py`，已接入`.github/workflows/build-pdf.yml`：检查四组ElGamal原数据及余数/解密，指纹15行表中14种不同码字与91对距离的精确分布，Golay4096码字重量分布，二元BCH32码字最小距离7，三元BCH81码字最小距离4，GF3伴随式12个及Fitingof编码值30/183。各类运算已用独立整数/有限域算法抽核；脚本已入库不等于Github Actions远端运行成功。既有M001—M206勘误号不重复新增，本次M068和M101从仅译注预警落实至正式正文。
 
 五次修复目前3/5：第4次处理中文行文、术语、草稿和TeX图片表格/索引，第5次处理实际测试、编译与排版终验；GAP解释器、GitHub runner、完整中文版三轮XeLaTeX、PDF逐页审阅及洁净源码复编仍需实际运行证据。
+
+### 第3/5次源码数据的实际独立读取与远端Actions状态（2026-10-25）
+
+- 已直接从GitHub的`chapters/ch4_3.tex`抓取**四组原印密文的全部8个坐标整数**，按精确BigInt模幂与扩展欧几里得乘法逆元解密，得到四个规范化第二坐标及英文原文`ALAS, POOR YORICK! I KNEW HIM. HORATIO.`；不是只核对硬编码答案。
+- 已直接从`chapters/ch7_3_3.tex`解析15行原著五元指纹，确认实际14个不同码字；91个无序不同码字对的汉明距离分布精确为`2:1,3:2,4:84,5:4`；确认书稿新增的反例确实显示无共同亲本。
+- 已直接从`chapters/ch7_1_4.tex`解析12条24位二元Golay生成行，穷举4096个码字；重量分布为`0:1,8:759,12:2576,16:759,24:1`。相应系统码证明已写回书末解答。
+- [Build changed math books #40184085720](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184085720)：discover作业failure、runner=null、steps=null，build skipped；新增`verify_remediation_data_round3.py`没有在此次远端job中实际运行，不得标记CI PASS。
+- [Check book catalog #40184283785](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184283785)：catalog作业failure、runner=null、steps=null。不能把没有执行步骤的失败简单归咎于目录脚本或本书数学问题。XeLaTeX/PDF视觉及洁净复编仍未验收。
