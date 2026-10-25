@@ -343,3 +343,12 @@ R3-01：原书交错洗牌GAP程序最后引用未定义变量last，正式代�
 **独立数学数值验算**：GF4 RS(2,3)码全部16码字最小距离2，GF5 RS(2,4)码全部25码字最小距离3；重量类信息量与二元熵的统一估计检验n=1,…,36的702组(n,k)；Fitingof按重量和字典序的短词排列n=1,…,8共510个词；Gcdex的201个贝祖平移解、5000th prime=48611及模97短椭圆曲线点数100。回归 qa/verify_eight_pass_round6.py 已提交并接入 .github/workflows/build-pdf.yml，但这与“已在远端CI运行成功”、以及“成功编译完整中文版PDF并逐页排版核验”不同；后两者仍未获得验收证据。
 
 **本轮无新的本地PDF交付，仅推送编译所需章节TeX、回归源码及GitHub质检台账。下轮唯一页码：物理283—329页。**
+
+
+### 第6轮远端执行与原著图像核验补充（2026-10-25）
+
+- 已实际渲染原著PDF第270、271、279页的原版图像，确认原作者书面使用counter<5000、Gcdex的两个附加系数被误称可直接表示最大公约数，以及模97曲线点群H的示例却调用Random(G)；以上不是PDF文字层转写误差。
+- 远端构建 [Build changed math books 40175296580](https://github.com/jackxiang0329-source/math_tran/actions/runs/40175296580)：discover为failure，但无runner和steps；build作业skipped。尽管第6轮新Python脚本已加入工作流，不能说这个作业真正执行了测试或编译。
+- 目录检查 [Check book catalog 40175530291](https://github.com/jackxiang0329-source/math_tran/actions/runs/40175530291)：catalog作业无runner和steps即failure；不能由此判定是数据逻辑错误，也不能标记目录检查通过。
+- 纯Python与整数运算独立重算的证据：RS4 16码字最小距离2、RS5 25码字最小距离3；702个(n,k)组合熵差检查、510个二元短词分重量字典序编码核查、201个贝祖参数平移解、第5000个素数48611、模97曲线100个点。专项脚本在GitHub入库与数学分项独立核算不等于本次GitHub Actions端到端运行成功。
+- **下一轮只从物理283页起；当前尚无译稿PDF已成功XeLaTeX多轮编译并通过全部页面排版、脚注和图像终验的证据。**
