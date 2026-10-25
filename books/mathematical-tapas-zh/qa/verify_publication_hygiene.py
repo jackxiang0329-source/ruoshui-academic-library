@@ -44,7 +44,7 @@ def expanded_text(path: Path, ancestors: tuple[Path, ...] = ()) -> str:
         raise ValueError(f"circular input: {path}")
     s = reader_text(path)
     return re.sub(
-        r"\\input\{([^}]+)\}",
+        r"\\(?:input|TapaInput)\{([^}]+)\}",
         lambda m: expanded_text(ROOT / m.group(1), ancestors + (path,)),
         s,
     )
@@ -64,7 +64,25 @@ def main() -> int:
     if not re.search(r"\\begin\{titlepage\}", cover_tex):
         errors.append("cover-design.tex: no titlepage environment")
 
-    inputs = re.findall(r"\\input\{([^}]+)\}", main_tex)
+    body = main_tex.split(r"\begin{document}", 1)[-1]
+    inputs = re.findall(r"\\(?:input|TapaInput)\{([^}]+)\}", body)
+    boxed_sources = re.findall(r"\\TapaInput\{(chapters/[^}]+)\}", body)
+    if len(boxed_sources) != 59:
+        errors.append(f"layout: expected 59 framed input modules; got {len(boxed_sources)}")
+    for macro in ("TapaBeginEntry", "TapaCloseBox", "TapaSectionLabel"):
+        if "\\" + macro not in main_tex:
+            errors.append(f"layout: missing {macro} macro")
+    chapter_breaks = {
+        "volume2-problems-096-104.tex": "二星题",
+        "volume2-problems-183-195.tex": "三星题",
+        "volume2-problems-220-230.tex": "开放问题",
+    }
+    for name, title in chapter_breaks.items():
+        s = reader_text(CHAPTERS / name)
+        if not re.search(
+            r"\\TapaCloseBox\s*\\chapter\{" + re.escape(title) + r"\}", s
+        ):
+            errors.append(f"layout: missing box closure before {title}")
     for path in inputs:
         if not (ROOT / path).is_file():
             errors.append(f"main.tex: missing input {path}")
