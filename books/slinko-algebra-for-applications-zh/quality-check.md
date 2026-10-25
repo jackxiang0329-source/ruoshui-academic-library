@@ -215,3 +215,11 @@
 - **正文质量**：将 $f+g\ne0$、不可约的 $\deg f\ge1$、首一 $\gcd(f,g)=r_s/\mathrm{lc}(r_s)$、最小多项式整除需 $a\ne0$、逆多项式唯一性需 $\deg g<|F|$ 写入定理／习题正文。欧几里得扩展算法一并调整 Bézout 系数。
 - **独立运算**：模 2/3/5 所有标准有限域多项式函数计 3156 个，每个唯一对应次数受限代表，128 个置换的逆多项式计算相符；模2/3 的非零最高次数不超过2的多项式两两共725对 gcd 整除复核；GF(4)的4个最小多项式包括0的反例均独立检验。
 - **回归门禁**：qa/verify_ch5_polynomial_boundary_proofs.py 已接入 .github/workflows/build-pdf.yml；包含数学算术和源码锚点。尚未出现 Actions 成功执行这些新检查及完整 XeLaTeX、PDF 目检的证据。
+
+
+### M200—M204 完成后 GitHub Actions 真实作业状态核查（2026-10-25）
+
+- 本批改动已推送至 main；新数学检查在 .github/workflows/build-pdf.yml 中以独立 QA 文件形式注册。但 [Build changed math books 40167367582](https://github.com/jackxiang0329-source/math_tran/actions/runs/40167367582) 的 discover 作业返回 failure、steps 不存在，build 作业 skipped；因此这些 Python 测试并未被证明在该次 Actions 真正执行，亦无本批 XeLaTeX 产物。
+- [Check book catalog 40167467033](https://github.com/jackxiang0329-source/math_tran/actions/runs/40167467033) 同样失败，catalog 作业 steps 不存在；不能把此状态错误归因于目录逻辑或已经核定的 TeX 编译错误。
+- 独立 Python 算术重新验算：在 GF(2)/GF(3)/GF(5) 分别有 4、27、3125 个标准多项式函数表，合计 3156；其中 2、6、120 个置换，合计 128 个全部有唯一次数小于域大小的函数逆多项式。GF(2)/GF(3) 的首一多项式最大公因式小规模两两检查 725 对；GF(4) 的零元最小多项式 $x$ 不整除 $x^3-1$，其余三元素的最小多项式均整除。以上验证范围和整书数学证明、完整 PDF 终审是不同层次证据。
+- 本次又补充多项式欧几里得算法在第一步就整除时的特殊终止路径：最后非零项取除式 $g$ 本身，扩展表直接使用初始第二行 $(g,0,1)$，而不能引用尚不存在的正次编号余式。正文与所有 M200—M204 原著勘误均已提交。
