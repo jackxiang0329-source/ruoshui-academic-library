@@ -1,3 +1,5 @@
+> **出版质检最新状态（2026-10-25）**：已提交完整 LaTeX/TikZ 深蓝金色学术封面并接入 `main.tex`；从 172 份读者版章节/索引 TeX 开展工程草稿语言筛查，直接修订 19 份章节源码，统一里德—所罗门码、霍夫曼最优码、斯特林公式等跨目录/索引/词表用语，并新增 `qa/verify_publication_language.py` 全书源级质量门禁。独立封面样张经两轮 XeLaTeX、PNG 视觉和字体嵌入检查通过；**这不是完整中文PDF通过出版验收**。正式验收五项标准与必要运行证据参见 [qa/PUBLICATION_STANDARD.md](qa/PUBLICATION_STANDARD.md)。完整数学/GAP回归、整书PDF多轮编译、两份洁净复编、所有中文版实页视觉以及必要发行授权仍须核验；GitHub Actions运行器阻塞见 [Issue #38](https://github.com/jackxiang0329-source/math_tran/issues/38)。
+
 # 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》中文译本
 
 
