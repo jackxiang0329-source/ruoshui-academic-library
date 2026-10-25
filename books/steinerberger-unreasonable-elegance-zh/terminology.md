@@ -91,3 +91,33 @@
 | Cauchy condensation test | 柯西凝聚判别法 | 8.10 第 12 题 |
 
 首次跨章节统一，不代表外文人名、拉丁文史料及学术界译法已完成最终审定。
+
+
+## 第 9—11 章补充词条
+
+| 英语 | 建议统一译名 | 说明 |
+|---|---|---|
+| divergent series | 发散级数 | 9.1—9.4，区分普通极限与广义求和 |
+| Grandi's series | 格兰迪级数 | 9.1，普通部分和不收敛 |
+| Abel summation | 阿贝尔求和 | 9.5，与普通和、级数正则化有别 |
+| summability method | 广义求和法 | 各种非普通求和意义 |
+| Laurent expansion / finite part | 洛朗展开 / 有限部分 | 9.5 的 −1/12 为正则化常数项 |
+| Thomson's lamp | 汤姆森的灯 | 9.6，超任务悖论 |
+| Tractatus Logico-Philosophicus | 《逻辑哲学论》 | 10.2 |
+| Platonism | 柏拉图主义 | 10.1 |
+| constructivism | 构造主义 | 10.3，数学基础立场，不是一般哲学二选一 |
+| law of excluded middle | 排中律 | 10.3 |
+| finitism / ultrafinitism | 有限主义 / 超有限主义 | 10.4 |
+| bijection / injective / surjective | 双射 / 单射 / 满射 | 11.4 |
+| cardinality | 基数 | 11.4，不等同长度、面积或密度 |
+| cardinally equinumerous | 等势 / 具有相同基数 | 11.4 |
+| Cantor diagonal argument | 康托尔对角线论证 | 11.6 |
+| countable / uncountable | 可数 / 不可数 | 11.7，作者仅用于可数无穷集 |
+| power set | 幂集 | 11.10，记作 P(S) |
+| algebraic / transcendental numbers | 代数数 / 超越数 | 11.8，定义需非零多项式 |
+| Liouville constant | 刘维尔常数 | 11.9 |
+| Sturm–Liouville theory | 施图姆—刘维尔理论 | 11.9 |
+| axiom of countable choice | 可数选择公理 | 11.7/练习 7 逻辑边界注 |
+| stereographic projection | 立体投影 | 11.6 |
+
+注意中文译稿中 `\mathbb N` 在原著不同章的起点约定有差异；本书第 11 章按正整数从 1 起算，统一元数据时应单独注明。
