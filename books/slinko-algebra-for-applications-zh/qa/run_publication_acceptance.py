@@ -82,7 +82,7 @@ def run_python_regressions():
 
 
 def ensure_programs(require_gap):
-    missing = [p for p in ("xelatex", "pdfinfo", "pdftotext")
+    missing = [p for p in ("xelatex", "pdfinfo", "pdftotext", "pdffonts")
                if shutil.which(p) is None]
     if missing:
         raise RuntimeError("missing full-book build dependencies: "
