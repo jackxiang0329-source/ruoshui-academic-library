@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 八轮各47页、全原著376/376物理PDF页从第1页起不重复的源级数学/中文LaTeX顺序核查与逐页质检台账已提交（最后第8轮330—376）。数学勘误累计M001—M206，本轮修正了椭圆曲线ElGamal GAP群/模数/解密数组的未定义变量、ElGamal模逆代码及Huffman合并选择的译稿自相矛盾；独立演算验证12组椭圆曲线密文、7组大整数密文及15对指纹码字。原书末26条文献和英汉索引304个条目已对应入库。项目仍处于“八轮源级审校完成、出版级验收未完成”：全书完整三轮XeLaTeX、中文PDF逐页视觉及洁净复编、真实Actions脚本运行成功未验收。
+**质检说明：** 八轮源级数学/LaTeX审校已对原著376/376物理页登记，原著勘误M001—M206。现在进入八轮遗留缺陷五次补修：第1/5次修复附录GAP只读List赋值、外部字母编码文件缺失及解码非法输入；第2/5次已实际修订Shamir p>n与完全均匀保密证明、一般线性秘密共享抽样前提、最近邻/最大似然适用信道、位长复杂度T1(n)=2^n−2及RS取值码1≤k≤n≤q−1。相关专项Python脚本入库，独立验证2912个Shamir份额观测、7032个RS码字和57600组欧几里得输入。尚余3/5次；GAP真实解释器执行、GitHub Actions成功、整书XeLaTeX、PDF全页视觉及洁净复编均未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
