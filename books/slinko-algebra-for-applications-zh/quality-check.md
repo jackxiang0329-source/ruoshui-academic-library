@@ -304,3 +304,10 @@ R3-01：原书交错洗牌GAP程序最后引用未定义变量last，正式代�
 - n=3的Shamir(2,3)在GF5上遍历25个(秘密,随机一次系数)组合，单用户观测条件下五个秘密等可能，任意两名用户可恢复秘密。
 
 新增 qa/verify_eight_pass_round5.py，已提交GitHub main并加入.github/workflows/build-pdf.yml。数值算术、源级数学与原版图片抽检不能替代整书XeLaTeX真实运行、译本PDF逐页视觉与干净环境复编；目前没有这些验收成功的凭据。**第6/8轮唯一后继物理页范围236—282，不能再次计入第235页。**
+
+
+### 第5轮 CI／译本PDF最终验收状态
+
+- Build changed math books [40174337499](https://github.com/jackxiang0329-source/math_tran/actions/runs/40174337499)：discover失败但未分配runner和steps；build跳过。round5 Python脚本是已提交、已注册，并非已在远端执行成功。
+- Check book catalog [40174560320](https://github.com/jackxiang0329-source/math_tran/actions/runs/40174560320)：catalog同样无runner及steps。尚无可认定的独立目录生成成功结果。
+- 已独立穷举的数学证据包括：二元Hamming完美覆盖、Golay4096码字重量枚举、BCH128码字距离及8x15校验矩阵、三元13列Hamming码26个非零伴随式、三底域48个广义共享子空间联盟，和n=3 Shamir的线性反例。它们不能替代正式中文PDF逐页排版视觉检查或三轮XeLaTeX洁净复编。
