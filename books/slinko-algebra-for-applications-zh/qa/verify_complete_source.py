@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Publication source preflight for Slinko's complete Chinese LaTeX edition.
+
+Run after repository checkout, before XeLaTeX. This tests real include
+closure and mechanical source integrity, not mathematical truth or appearance.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from pathlib import Path
+import re
+
+BOOK = Path(__file__).resolve().parents[1]
+MAIN = BOOK / "main.tex"
+CHAPTER_DIR = BOOK / "chapters"
+INPUT = re.compile(r"\\(?:input|include)\{([^{}]+)\}")
+BEGIN_END = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
+DISPLAY = re.compile(r"(?<!\\)\\(\[|\])")
+BOXED_BAD = re.compile(r"\\boxed(?!\{)")
+VERBATIM = re.compile(
+    r"\\begin\{(verbatim|Verbatim|lstlisting)\}.*?\\end\{\1\}",
+    re.DOTALL,
+)
+
+def strip_latex_comments(s: str) -> str:
+    """Discard comments, but preserve escaped percent signs and newlines."""
+    out = []
+    for line in s.splitlines(keepends=True):
+        i = 0
+        while i < len(line):
+            if line[i] == "%" and (
+                i == 0 or len(re.findall(r"\\+$", line[:i])[0]) % 2 == 0
+                if re.search(r"\\+$", line[:i]) else i == 0 or line[i-1] != "\\"
+            ):
+                # Count preceding consecutive backslashes: an odd count means
+                # an escaped '%' (\%); an even count starts a comment.
+                j = i - 1
+                while j >= 0 and line[j] == "\\":
+                    j -= 1
+                if (i - j - 1) % 2 == 0:
+                    line = line[:i] + ("\n" if line.endswith("\n") else "")
+                    break
+            i += 1
+        out.append(line)
+    return "".join(out)
+
+
+def tex_visible(s: str) -> str:
+    # Remove verbatim before removing comments, since literal % in verbatim
+    # must not comment out subsequent TeX source.
+    s = VERBATIM.sub("", s)
+    s = strip_latex_comments(s)
+    # Distinguish \\[3pt] (tabular newline with spacing) from \[ display.
+    s = re.sub(r"\\\\\[[^\]\n]{0,40}\]", "", s)
+    return s
+
+
+def inputs_from(s: str) -> list[str]:
+    return INPUT.findall(tex_visible(s))
+
+
+def run() -> None:
+    assert MAIN.is_file(), "main.tex missing"
+    assert CHAPTER_DIR.is_dir(), "chapters directory missing"
+    master = MAIN.read_text(encoding="utf-8")
+    master_refs = inputs_from(master)
+    assert len(master_refs) >= 150, (
+        f"master has only {len(master_refs)} input files; suspected truncation"
+    )
+    assert len(master_refs) == len(set(master_refs)), "duplicate master input"
+    assert r"\usepackage{multicol}" in master, "bilingual index needs multicol"
+    assert r"\begin{document}" in master and r"\end{document}" in master
+
+    required = [
+        "chapters/prelims.tex", "chapters/ch1.tex",
+        "chapters/ch2_1.tex", "chapters/ch3_1_1.tex",
+        "chapters/ch4_1_1.tex", "chapters/ch5_1_1.tex",
+        "chapters/ch6_1_1.tex", "chapters/ch7_1_1.tex",
+        "chapters/ch8_1_1.tex", "chapters/ch9_1.tex",
+        "chapters/ch10_1.tex", "chapters/ch11_1_1.tex",
+        "chapters/ch11_references.tex",
+        "chapters/index_zh.tex",
+    ]
+    for name in required:
+        assert name in master_refs, f"missing main section: {name}"
+    assert master_refs.index("chapters/ch11_references.tex") < (
+        master_refs.index("chapters/index_zh.tex")
+    ), "bibliography must precede the index"
+
+    seen: set[Path] = set()
+    active: set[Path] = set()
+    problems: list[str] = []
+    summaries = Counter()
+    all_labels: dict[str, list[str]] = {}
+
+    def walk(relname: str) -> None:
+        rel = Path(relname)
+        if rel.is_absolute() or ".." in rel.parts:
+            problems.append(f"unsafe TeX include path: {relname}")
+            return
+        target = BOOK / rel
+        if not target.is_file():
+            problems.append(f"missing input: {relname}")
+            return
+        if target in active:
+            problems.append(f"recursive input cycle at {relname}")
+            return
+        if target in seen:
+            problems.append(f"input repeated: {relname}")
+            return
+        seen.add(target)
+        active.add(target)
+
+        source = target.read_text(encoding="utf-8")
+        if "\ufffd" in source or "\x00" in source:
+            problems.append(f"corrupt characters: {relname}")
+        clean = tex_visible(source)
+        stack: list[str] = []
+        for kind, env in BEGIN_END.findall(clean):
+            if kind == "begin":
+                stack.append(env)
+            elif not stack or stack.pop() != env:
+                problems.append(f"unmatched environment end {env}: {relname}")
+        if stack:
+            problems.append(f"unclosed TeX environments: {relname} {stack}")
+
+        math_stack: list[str] = []
+        for mark in DISPLAY.findall(clean):
+            if mark == "[":
+                math_stack.append(mark)
+            elif not math_stack:
+                problems.append(f"stray display-math closing delimiter: {relname}")
+            else:
+                math_stack.pop()
+        if math_stack:
+            problems.append(f"unclosed display math: {relname}")
+        if BOXED_BAD.search(clean):
+            problems.append(f"unbraced \\boxed token: {relname}")
+        for label in re.findall(r"\\label\{([^{}]+)\}", clean):
+            all_labels.setdefault(label, []).append(relname)
+
+        summaries["chapter_source_bytes"] += len(source.encode("utf-8"))
+        summaries["files_checked"] += 1
+        for nested in inputs_from(source):
+            walk(nested)
+        active.remove(target)
+
+    for name in master_refs:
+        walk(name)
+
+    for label, locations in all_labels.items():
+        if len(locations) > 1:
+            problems.append(f"duplicate \\label{{{label}}}: {locations}")
+
+    all_chapter_tex = set(CHAPTER_DIR.glob("*.tex"))
+    orphans = sorted(str(p.relative_to(BOOK)) for p in all_chapter_tex - seen)
+    if orphans:
+        problems.append(f"chapter files never included: {orphans}")
+
+    assert summaries["files_checked"] == len(all_chapter_tex), (
+        f"{summaries['files_checked']} reachable but {len(all_chapter_tex)} "
+        "files exist"
+    )
+    if problems:
+        raise AssertionError("\n".join(problems))
+    assert len(all_chapter_tex) >= 170, "some chapter or index files missing"
+    print(
+        "Slinko source graph and TeX preflight: PASS — "
+        f"{len(master_refs)} master inputs; "
+        f"{summaries['files_checked']} recursive source files; "
+        f"{len(all_labels)} unique labels; "
+        f"{summaries['chapter_source_bytes']:,} UTF-8 bytes"
+    )
+
+
+if __name__ == "__main__":
+    run()
