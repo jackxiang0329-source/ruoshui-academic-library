@@ -174,3 +174,17 @@
 - 已创建跨仓库跟踪问题 [#38：私有仓库GitHub Actions在runner_id=0、steps=[]、0ms时失败](https://github.com/jackxiang0329-source/math_tran/issues/38)。Issue载明run40191728640的实际数据以及Actions预算/计费、运行策略和GitHub支持的排查路线；**账单是待排查的候选原因，尚未被证实**。
 - 真正的源码修订仍为`run_publication_acceptance.py`、`verify_compiled_pdf.py`与`.github/workflows/build-pdf.yml`，现在PDF成品检查需要`pdffonts`实际可执行，因此统一验收器也已把它纳入`ensure_programs`的前置依赖检查。
 - 以上改动确实推送`main`，但由于私有库尚无可执行runner，完整验收命令和GitHub数学/密码/GAP复测仍没有端到端PASS证据；该Issue不应在恢复runner之前关闭。
+
+
+## 五次修复之后：验收脚本失败证据不丢失（2026-10-25）
+
+本次继续工作着眼于**验收失败时可复核地定位具体检查项**，而非重复翻译或将状态伪标为出版通过。
+
+1. `qa/run_publication_acceptance.py` 已修正报告延迟赋值的缺陷：原实现只有全部 `verify_*.py` 运行成功后才把 `checks` 列表写进 `report`，中途语法错误/实际执行失败时 `acceptance-source-qa.json` 会缺失先前成功结果和失败项。现在每项 PASS/SKIP/FAIL 即时加入同一个 JSON 列表，失败项包含文件名、失败阶段和截断输出；`current_check` 记录阻塞点。两个独立洁净构建的结果也逐个写入 `builds`，即使第二份失败，第一份成功的机械验证数据仍有迹可查。
+2. 严格 GAP 模式额外用 `shutil.which("gap")` 实际检查可执行文件存在，防止某个回归改变 SKIP 消息格式后出现假阳性；GAP 缺失时源码质量状态不得被误判完整通过。
+3. 新增 `qa/verify_acceptance_runner_reporting.py` 并自动由统一 `verify_*.py` 枚举纳入质量门禁。它以28个临时脚本/模拟命令检查「第11项失败保留前10项结果且含SKIP」「第8项语法失败」「全28项通过清理当前步骤」三种报告行为；已在**独立本地合成测试环境**执行通过。这是验收器逻辑的自测，**不是实际跑完《应用代数》的30余个数学QA或中文整书编译**。
+4. 直接关联提交：[22b6db1](https://github.com/jackxiang0329-source/math_tran/commit/22b6db1ff5bb0e2ba30b31b14a0be317032b5cd7)（即时失败留证）及 [6c85c3a](https://github.com/jackxiang0329-source/math_tran/commit/6c85c3ad3ddc6f97da35dc0cd1bfcf3fc1ab9d9d)（模拟故障回归）。
+
+**GitHub实时核验：**[Build changed math books #40194375347](https://github.com/jackxiang0329-source/math_tran/actions/runs/40194375347) 于本批次推送后依旧显示 `discover=failure`、`runner_id=0`、`steps=[]`，依赖的 `build=skipped`。这份报告代表**实际程序未运行**，并非新增测试失败证据。此阻塞已在 [Issue #38](https://github.com/jackxiang0329-source/math_tran/issues/38) 跟踪，账户/工作流管理员需先检查 Actions 运行权限、用量限制和相关错误提示；具体根因仍未确认。
+
+**未获通过的验收项保持不变：**整套数学/源码QA的私库实跑、真实GAP、整书三轮XeLaTeX、两份完整洁净PDF复编、中文全部实页逐页视觉。恢复runner后须下载保存的JSON报告，对照具体 `FAIL` 或 `SKIP` 逐项修订；不得将此次合成自测或提交本身标记为整书质量通过。
