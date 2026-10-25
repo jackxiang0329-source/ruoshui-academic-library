@@ -469,3 +469,9 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 新增`qa/verify_remediation_editorial_round4.py`并加入`.github/workflows/build-pdf.yml`。实际GitHub原文件读取复核：230条严格三列且英文键唯一；6个原书目录标题与6个对应\subsection名完全匹配；11个英汉索引组、305条词项；书末文献数26。独立用XeLaTeX编译单页ctexbook/TikZ椭圆曲线小样，再通过pdftotext和PNG渲染查看，确认中文图题自动编号一次、两曲线正常且无小样横向溢出。**这是一页临时测试，并非全书中文PDF已排版审校成功**。
 
 本阶段没有改变原著勘误M001—M206的数量，没有交付本地PDF/ZIP。当前五次修复进度4/5。最后第5次以实际执行全部专项Python脚本、GAP解释器（如可用）、三轮XeLaTeX、所有中文版PDF实页字体/公式/图注/索引视觉及GitHub Actions真实runner步骤和洁净复编为验收目标；阻塞项目必须保留真实失败/未执行状态，不可标为PASS。
+
+### 第4次提交后的远端Actions核对（2026-10-25）
+
+- 构建作业 [Build changed math books #40186817133](https://github.com/jackxiang0329-source/math_tran/actions/runs/40186817133)：discover=failure，runner=null，steps=null；build=skipped。此次没有真正执行新加入的`verify_remediation_editorial_round4.py`或整书XeLaTeX。
+- 目录作业 [Check book catalog #40186969294](https://github.com/jackxiang0329-source/math_tran/actions/runs/40186969294)：catalog=failure，runner=null，steps=null；不能因尚未分配执行器的失败把修订的CSV、数学源码或索引逻辑记为测试失败，也不能标记为CI通过。
+- 与上述不同的是已确实本地运行独立XeLaTeX/ctexbook/TikZ微型样例并经PNG可视检查，图题自动编号和双椭圆曲线小样无异常；全部六对目录标题及230个CSV术语/305索引词条已由GitHub最终内容读取复核。真实全书三轮编译与逐页验收严格留待第5次。
