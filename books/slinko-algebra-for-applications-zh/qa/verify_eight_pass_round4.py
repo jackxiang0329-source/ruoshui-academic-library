@@ -218,7 +218,7 @@ def check_tex() -> None:
     ))
     assert r"2k\equiv\log_g(h)\pmod{q-1}" in a
     assert "若 $q$ 为偶数" in a and r"\gcd(2,q-1)=1" in a
-    assert r"$mn$ 个" in b and r"\dim_FF^{m\times n}=mn" in b
+    assert r"$mn$ 个" in b and r"\dim_F\!\bigl(F^{m\times n}\bigr)=mn" in b
     assert "不同时为零" in c and r"\emph{均不为零}" in c
     audit = (ROOT/"qa/EIGHT_PASS_AUDIT.md").read_text(encoding="utf8")
     assert "| 4/8 | 142—188 | 47 |" in audit
