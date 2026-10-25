@@ -2,9 +2,19 @@
 
 - 作者：Jean-Baptiste Hiriart-Urruty
 - 英文原书：*Mathematical Tapas*, Volume 1 (for Undergraduates), Springer 2016；Volume 2 (From Undergraduate to Graduate Level), Springer 2017。
-- 本项目：使用 `math_tran/templates/elegantbook` 的 ElegantBook 4.7 中文配置及随机种子 TikZ 封面；A4、XeLaTeX 编译。两卷合订，按卷保留原书题号。
+- 本项目：采用 ElegantBook 4.7 中文配置和原创固定式 TikZ 几何封面；A4、XeLaTeX 编译。两卷合订，按卷保留原书题号。
 - 原文及版权：两卷均为受版权保护的 Springer 著作；本仓库只保存中文研读译稿和必要的 LaTeX 源码，不上传用户提供的原版 PDF，且不表示拥有公开出版或商业传播的翻译授权。
 - 进度与勘误：[progress.md](progress.md) / [quality-check.md](quality-check.md)。
+
+## 2026-10-25 中文编校与装帧专项（已写入 main）
+
+- **原创封面：** `cover-design.tex` 采用确定性的深蓝与金色几何图案，不再随机轮换封面风格；文字尽量节制。
+- **居中水印：** `main.tex` 使用 `eso-pic` 在正文物理页中心放置淡灰色、逆时针45°倾斜的“公众号：三千弱水杂谈”；封面不加水印。
+- **中文排版：** 设定正文首行缩进、行距与适当的断行弹性，重写合订本译本说明及导读。
+- **正文清理：** 对90份章节 TeX 源文件执行草稿类措辞与数学术语异写定向扫描；将定位到的“旧质检误判”“初译问题”“本轮检查”等过程性叙述从正文移走，同时保留必要的数学纠正、公式与说明。术语按 `terminology.md` 的首选译名规范。
+- **构建门禁：** 新增 `qa/verify_publication_hygiene.py` 并接入 `.github/workflows/build-pdf.yml`，检查内部草稿词、常见术语异写、两卷题号及页心水印；这一检查是源码结构与文案卫生检查，不是整书数学审定。
+- **本地实证范围：** 原创封面与水印做过独立 XeLaTeX 小样构建和视觉检查；**还没有**完整两卷的三轮 XeLaTeX 编译及逐页视觉验收，也没有核实翻译出版发行授权，不能声明正式出版交付就绪。
+- **远端构建阻塞：** 2026-10-25 GitHub Actions 最新构建与书目检查工作流仍在执行步骤开始前失败，`discover` / `catalog` 的 `steps` 为空；见[专项出版检查记录](publication-review-2026-10-25.md)。
 
 ## 当前权威工作状态（2026-10-24）
 
