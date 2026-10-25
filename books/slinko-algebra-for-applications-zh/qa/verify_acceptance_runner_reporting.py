@@ -77,12 +77,50 @@ def check_success(directory: Path) -> None:
     assert "current_check" not in report
 
 
+def check_gap_attestation(directory: Path) -> None:
+    """Synthetic successful exit without a real GAP marker must not PASS."""
+    sample_files(directory)
+    (directory / "verify_synthetic_08.py").rename(
+        directory / "verify_appendix_gap_listings.py"
+    )
+    report = {}
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", return_value="synthetic Python exit zero, no GAP proof"
+    ):
+        try:
+            runner.run_python_regressions(report)
+        except RuntimeError as exc:
+            assert "omitted the real GAP execution marker" in str(exc)
+        else:
+            raise AssertionError("missing runtime proof falsely counted as PASS")
+    assert report["checks"][0]["status"] == "FAIL: execution"
+    assert report["checks"][0]["file"] == "verify_appendix_gap_listings.py"
+
+    report = {}
+    marker = runner.GAP_EVIDENCE["verify_appendix_gap_listings.py"]
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", return_value=marker
+    ):
+        checks = runner.run_python_regressions(report)
+    assert len(checks) == 28
+    assert all(item["status"] == "PASS" for item in checks)
+
+    report = {}
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", return_value="SKIP: real GAP runtime is not installed"
+    ):
+        checks = runner.run_python_regressions(report)
+    assert len(checks) == 28
+    assert all(item["status"].startswith("SKIP:") for item in checks)
+
+
 def main() -> None:
     with TemporaryDirectory(prefix="slinko_acceptance_runner_tests_") as tmp:
         directory = Path(tmp)
         check_execution_failure(directory)
         check_syntax_failure(directory)
         check_success(directory)
+        check_gap_attestation(directory)
     print("Acceptance runner report persistence selftest: PASS (synthetic scenarios)")
 
 
