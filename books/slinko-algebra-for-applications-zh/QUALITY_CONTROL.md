@@ -616,3 +616,11 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 新增`qa/verify_remediation_data_round3.py`，已接入`.github/workflows/build-pdf.yml`：检查四组ElGamal原数据及余数/解密，指纹15行表中14种不同码字与91对距离的精确分布，Golay4096码字重量分布，二元BCH32码字最小距离7，三元BCH81码字最小距离4，GF3伴随式12个及Fitingof编码值30/183。各类运算已用独立整数/有限域算法抽核；脚本已入库不等于Github Actions远端运行成功。既有M001—M206勘误号不重复新增，本次M068和M101从仅译注预警落实至正式正文。
 
 五次修复目前3/5：第4次处理中文行文、术语、草稿和TeX图片表格/索引，第5次处理实际测试、编译与排版终验；GAP解释器、GitHub runner、完整中文版三轮XeLaTeX、PDF逐页审阅及洁净源码复编仍需实际运行证据。
+
+## 五次遗留专项修复第4/5次：中文术语、图题、索引及LaTeX源完整性（2026-10-25）
+
+已实际推送：`qa/verify_complete_source.py`修正递归已引用TeX图文件被错误算入章节数目的预检假失败（现在独立计171个章节与5个TikZ插图，并检查无孤儿图/章节）；`chapters/prelims.tex`的6处原书页码目录与现行章节规范术语统一；`chapters/ch6_1_2.tex`的Shamir标题同步；`TERMS.csv`从233条原记录消除3个重复、修7行缺列与2行逗号未引号，现有230条符合三列CSV的规范双语词条；`chapters/index_zh_code.tex`新增最近邻解码索引，`qa/verify_index_zh.py`收紧为至少305词条；`chapters/ch7_3_3.tex`将无前提的最大似然追踪替为最近邻，删除‘先前译稿/本次将’过程性文字；`chapters/ch11_3_4_2.tex`删除‘本轮’过程性译注；`figures/elliptic_types.tex`删除重复手写图3.1，避免与ctexbook自动编号叠加。
+
+新增`qa/verify_remediation_editorial_round4.py`并加入`.github/workflows/build-pdf.yml`。实际GitHub原文件读取复核：230条严格三列且英文键唯一；6个原书目录标题与6个对应\subsection名完全匹配；11个英汉索引组、305条词项；书末文献数26。独立用XeLaTeX编译单页ctexbook/TikZ椭圆曲线小样，再通过pdftotext和PNG渲染查看，确认中文图题自动编号一次、两曲线正常且无小样横向溢出。**这是一页临时测试，并非全书中文PDF已排版审校成功**。
+
+本阶段没有改变原著勘误M001—M206的数量，没有交付本地PDF/ZIP。当前五次修复进度4/5。最后第5次以实际执行全部专项Python脚本、GAP解释器（如可用）、三轮XeLaTeX、所有中文版PDF实页字体/公式/图注/索引视觉及GitHub Actions真实runner步骤和洁净复编为验收目标；阻塞项目必须保留真实失败/未执行状态，不可标为PASS。
