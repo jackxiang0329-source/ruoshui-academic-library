@@ -152,3 +152,19 @@
 | GitHub Actions构建及目录CI | **阻塞**：重新运行attempt=2仍无runner/steps |
 
 **总评：用户指定的五次遗留问题源码修复行动均已执行，但第五次要求的完整出版验收因独立运行依赖条件受阻，不能标为“出版完成”或“全部问题已无遗留”。待GitHub Actions真实获得运行器，必须执行全套脚本并把真实失败堆栈回填至此，再继续修复至最终验收通过。**
+
+## 五次修复完成后继续消除出版验收假通过风险（2026-10-25）
+
+本阶段没有改变原著376页数学审校结论或M001—M206原错误统计，而是继续实改工作流/出版验收门禁：
+
+1. **统一真实源码QA并强制GAP**：`.github/workflows/build-pdf.yml`的Slinko回归由旧逐条列出的约30个命令更新为`qa/run_publication_acceptance.py --qa-only --require-gap`；在此之前安装真实Ubuntu GAP解释器。未来新增的所有`qa/verify_*.py`自动纳入同一门禁，若任一脚本失败则阻止XeLaTeX，不允许无GAP却将整套回归写作PASS。
+2. **防止未经人工审阅就发布正式版**：同工作流Slinko构建保留待审PDF的Workflow Artifact上传，但自动`Publish fixed-name PDF to book release`步骤对本书设置跳过；整个中文译本逐页视觉终验前不能自动上传至latest正式Release。
+3. **统一入口修正跳过状态**：`qa/run_publication_acceptance.py`现在对没有GAP的代码检查报告`SKIP: GAP runtime not installed`而非PASS；完整出版验收即使调用者忘记传`--require-gap`，也会因真实GAP运行缺失而退出非零。普通`--qa-only`可如实报告部分数学源码通过及GAP跳过。
+4. **真正的PDF机械拒绝条件**：`qa/verify_compiled_pdf.py`现在检查所有PDF字体均嵌入（`pdffonts`），并在最后一次XeLaTeX日志出现≥1pt的Overfull hbox时拒绝机械通过；配合此前已有中文自动目录、A4、缺字、未稳定引用/参考文献/索引前后文检查。没有生成整书PDF时不可标记测试结果PASS。
+5. **CI可下载实测报告**：新Slinko门禁带`--report books/slinko-algebra-for-applications-zh/acceptance-source-qa.json`；`always()`的upload-artifact步骤将此真实JSON文件保存14天，方便追踪哪一项在运行器上实际失败（无报告时仅warn）。
+
+**本地确实执行的局部验算**：从此前通过三轮XeLaTeX的四页ctexbook目录样稿`/mnt/data/_slinko_stage5_toc/main.pdf`运行系统`pdffonts`，看到4种字体现为emb=yes；实际读取其XeLaTeX日志没有超过版心警告；使用10pt超出版心的合成日志行验证新增正则判据会拒绝。它不是出版全书PDF的验收结果，也不构成私人GitHub源完整检出的证明。
+
+**最新远端GitHub证据**：[Build changed math books 40191728640](https://github.com/jackxiang0329-source/math_tran/actions/runs/40191728640)的discover job runner_id=0、steps=[]，UBUNTU执行时长0ms，结论failure，build被skipped。GitHub日志服务返回BlobNotFound，没有该作业的执行日志。说明代码没有开始运行，不能把这些平台级阻塞误写成数学测试或XeLaTeX错误；GitHub账户需检查Actions许可/配额/计费/运行器策略等状态（当前证据不能判定具体哪一种原因）。
+
+**仍未达成**：完整私有仓库的本地检出、所有旧新专项脚本逐个真实执行、正式GAP示例在解释器下验证、整书三轮编译、两份洁净源码复编与整本中文版PDF全部页面视觉。状态保持“改进后的源码与自动门禁已提交，出版验收继续阻塞”，不转为“已通过”。
