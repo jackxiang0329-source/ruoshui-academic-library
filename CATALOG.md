@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 累计数学勘误M001—M206。376个英文PDF物理页按每轮47页从头顺序严审，第1—6轮1—47、48—94、95—141、142—188、189—235、236—282的逐页原文/中文TeX数学检查与主分支修订已登记，共282/376页。本轮新增M206：GAP Gcdex的coeff3/coeff4满足齐次零关系，不是另一组直接贝祖系数；另订正RS参数2≤d≤q−1、GAP素数5000次循环、CRT相容条件和椭圆曲线Random(H)。独立核验RS全部16/25码字、702种熵组合、510词Fitingof排序与201个贝祖平移解。下一轮唯一283—329页；远端Actions、整书XeLaTeX/PDF逐页视觉与洁净复编仍未完成验收。
+**质检说明：** 数学勘误累计M001—M206（本轮修正的是旧稿跨章节未同步与GAP执行错误，不重复增加原著勘误号）。按英文PDF物理页376页从第一页起严格八轮，每轮47页，第1—7轮累计1—329页均有独立逐页台账及对应的中文LaTeX源码核对。第7轮（283—329）修订第11章Fibonacci答案仍误写严格小于、1.1.2节GAP素因数分解变量大小写、GAP附录GF2缺定义、十五数码两题图示奇偶混用。新增标准库数学回归检验附录B线性代数、范德蒙德775组、Stirling500例、Fibonacci149下标等；下一轮只检查330—376页。完整中文版PDF视觉、XeLaTeX及远端CI执行状态仍待验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
