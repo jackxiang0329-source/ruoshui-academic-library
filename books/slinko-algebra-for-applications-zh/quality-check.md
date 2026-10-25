@@ -461,3 +461,11 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 - 已直接从`chapters/ch7_1_4.tex`解析12条24位二元Golay生成行，穷举4096个码字；重量分布为`0:1,8:759,12:2576,16:759,24:1`。相应系统码证明已写回书末解答。
 - [Build changed math books #40184085720](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184085720)：discover作业failure、runner=null、steps=null，build skipped；新增`verify_remediation_data_round3.py`没有在此次远端job中实际运行，不得标记CI PASS。
 - [Check book catalog #40184283785](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184283785)：catalog作业failure、runner=null、steps=null。不能把没有执行步骤的失败简单归咎于目录脚本或本书数学问题。XeLaTeX/PDF视觉及洁净复编仍未验收。
+
+## 五次遗留专项修复第4/5次：中文术语、图题、索引及LaTeX源完整性（2026-10-25）
+
+已实际推送：`qa/verify_complete_source.py`修正递归已引用TeX图文件被错误算入章节数目的预检假失败（现在独立计171个章节与5个TikZ插图，并检查无孤儿图/章节）；`chapters/prelims.tex`的6处原书页码目录与现行章节规范术语统一；`chapters/ch6_1_2.tex`的Shamir标题同步；`TERMS.csv`从233条原记录消除3个重复、修7行缺列与2行逗号未引号，现有230条符合三列CSV的规范双语词条；`chapters/index_zh_code.tex`新增最近邻解码索引，`qa/verify_index_zh.py`收紧为至少305词条；`chapters/ch7_3_3.tex`将无前提的最大似然追踪替为最近邻，删除‘先前译稿/本次将’过程性文字；`chapters/ch11_3_4_2.tex`删除‘本轮’过程性译注；`figures/elliptic_types.tex`删除重复手写图3.1，避免与ctexbook自动编号叠加。
+
+新增`qa/verify_remediation_editorial_round4.py`并加入`.github/workflows/build-pdf.yml`。实际GitHub原文件读取复核：230条严格三列且英文键唯一；6个原书目录标题与6个对应\subsection名完全匹配；11个英汉索引组、305条词项；书末文献数26。独立用XeLaTeX编译单页ctexbook/TikZ椭圆曲线小样，再通过pdftotext和PNG渲染查看，确认中文图题自动编号一次、两曲线正常且无小样横向溢出。**这是一页临时测试，并非全书中文PDF已排版审校成功**。
+
+本阶段没有改变原著勘误M001—M206的数量，没有交付本地PDF/ZIP。当前五次修复进度4/5。最后第5次以实际执行全部专项Python脚本、GAP解释器（如可用）、三轮XeLaTeX、所有中文版PDF实页字体/公式/图注/索引视觉及GitHub Actions真实runner步骤和洁净复编为验收目标；阻塞项目必须保留真实失败/未执行状态，不可标为PASS。
