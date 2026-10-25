@@ -22,7 +22,7 @@ def test_ch09() -> None:
 
     # Abel sums have well-defined *different* meanings from ordinary sums.
     for x in (Fraction(1, 4), Fraction(1, 2), Fraction(9, 10)):
-        lhs = sum(((-x)**k for k in range(100)))
+        lhs = sum(((-x)**k for k in range(250)))
         exact = 1/(1+x)
         assert abs(lhs-exact) < Fraction(1, 10**10)
     assert Fraction(1, 1)/(1-Fraction(99, 100))**2 == 10000
