@@ -68,6 +68,16 @@ def run() -> None:
     assert len(master_refs) == len(set(master_refs)), "duplicate master input"
     assert r"\usepackage{multicol}" in master, "bilingual index needs multicol"
     assert r"\begin{document}" in master and r"\end{document}" in master
+    assert master.count(r"\tableofcontents") == 1, (
+        "real Chinese PDF table of contents must be generated exactly once"
+    )
+    assert r"\renewcommand{\contentsname}{中文版目录}" in master
+    assert master.index(r"\input{chapters/prelims.tex}") < master.index(
+        r"\tableofcontents"
+    ) < master.index(r"\mainmatter"), (
+        "original-print contents and newly generated Chinese contents "
+        "must be distinct frontmatter elements"
+    )
 
     required = [
         "chapters/prelims.tex", "chapters/ch1.tex",
