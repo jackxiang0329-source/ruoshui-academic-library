@@ -92,14 +92,12 @@ def check_glossary_and_crossrefs() -> int:
         return (CHAPTERS / file).read_text(encoding="utf-8")
 
     structure = (
-        ("7.2.2", "里德—所罗门码（RS码)", "ch7_2_2.tex"),
+        ("7.2.2", "里德—所罗门码（RS码）", "ch7_2_2.tex"),
         ("8.1.3", "霍夫曼最优码", "ch8_1_3.tex"),
     )
     prelims = source("prelims.tex")
     for number, heading, file in structure:
-        # Distinguish exact source types: chapter heading and original-page TOC.
-        if number == "7.2.2":
-            heading = "里德—所罗门码（RS码）"
+        # Require the exact same name in the original-page TOC and section.
         assert rf"\tocline{{{number}}}{{{heading}}}" in prelims
         assert rf"\subsection{{{heading}}}" in source(file)
     assert r"\SIndex{里德—所罗门码}{Reed--Solomon (RS) code}{224}" in source(
