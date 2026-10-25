@@ -152,8 +152,11 @@ def check_fibonacci() -> None:
     for _ in range(120):
         f.append(f[-1]+f[-2])
     assert f[5] == 8 and 8 <= 10*f[0]
+    assert f[2] == 2*f[1]  # original strict '<' false at n=2
     for n in range(1, 110):
-        assert f[n] < 2*f[n-1]
+        assert f[n] <= 2*f[n-1]
+        if n >= 3:
+            assert f[n] < 2*f[n-1]
         assert f[n+5] > 10*f[n]
 
 
@@ -189,7 +192,8 @@ def check_source() -> None:
     assert r"|f(n)|\le Cg(n)" in ch231
     assert r"cg(n)\le|f(n)|\le Cg(n)" in ch231
     assert r"g'(x)" in ch231 and "充分大的" in ch231
-    assert "以下 (a) 中的不等式取 $n\\ge1$" in ch232
+    assert r"f_n\le2f_{n-1}" in ch232
+    assert "严格不等式错误" in ch232
     assert "2n-2" in ch232
     assert "其余 $156$ 个底数" in ch243
     assert r"b^{n-1}\not\equiv1" in ch243
