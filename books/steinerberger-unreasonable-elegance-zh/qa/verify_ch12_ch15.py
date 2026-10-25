@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_monte_carlo() -> None:
     assert Fraction(comb(10, 6), 2**10) == Fraction(105, 512)
     assert abs(793*4/1000 - 3.172) < 1e-12
-    assert Fraction(2*5*3408, 2*3*1808) == Fraction(355, 113)
+    assert Fraction(5*3408, 3*1808) == Fraction(355, 113)
     # Five Monte Carlo samples are not a 100% coverage confidence interval.
     n1 = (199, 223, 210, 194, 187)
     n2 = (1959, 1963, 1995, 2032, 2035)
