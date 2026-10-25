@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 数学勘误累计 M204：本轮第5章多项式与有限域规范定理数学二审 M200—M204，已修复不可约定义、欧几里得首一规范、零多项式次数、最小多项式非零前提及逆多项式唯一性；独立验算3156个有限域函数表、128个置换逆及725组多项式最大公因式。第6章 M195—M199 和第7—8章既有勘误仍保留。全376页中文LaTeX源级覆盖完成；Actions 执行与整本 XeLaTeX/PDF 实页及洁净复编仍待通过。
+**质检说明：** 数学审校M001—M205；全书严格八轮连续复查第1轮物理PDF1—47页、第2轮48—94页的原文/译稿与数学源码追踪已登记，接下来第3轮95—141页。本轮新增M205 Fibonacci n=2时严格不等式为假，另落实进制唯一性证明、复杂度严格边界、RSA/Hill/169伪素性数值回归。原版376页中文LaTeX源级覆盖完成；CI实际执行、三轮XeLaTeX/完整中译PDF实页视觉及洁净复编尚未通过。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
