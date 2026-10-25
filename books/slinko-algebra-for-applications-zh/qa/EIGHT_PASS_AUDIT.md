@@ -694,3 +694,9 @@
 原著PDF376页严格按照每轮47页、不交叠连续登记：1—47、48—94、95—141、142—188、189—235、236—282、283—329、330—376，合计**376/376页源文/TeX对应和重点数学核查台账**。本轮新增`qa/verify_eight_pass_round8.py`标准库回归，并加入工作流数学门禁。代码包含GF5椭圆曲线点群、12组椭圆曲线ElGamal、7组大整数模ElGamal、15个三元指纹码对、GF3单错校验矩阵、Huffman/Fitingof和书末文献/索引文件完整性断言。
 
 **验收保留项，不得报已通过：** GitHub Actions是否实际分配runner并执行这些脚本；整书XeLaTeX三轮成功及引用稳定性；中文版PDF逐页版式/图片/公式/中文标点与草稿残留视觉质检；洁净克隆源文件独立复编。用户要求只在GitHub推送编译源码，本轮没有生成可交付的本地PDF/ZIP。八轮数学源级登记完成≠出版级终审合格。
+
+### 第8轮及八轮源级QA完结后的远端执行状态（2026-10-25）
+- GitHub构建 https://github.com/jackxiang0329-source/math_tran/actions/runs/40178066805：discover作业failure，runner=null、steps=null；build作业skipped。该次CI**没有实际执行**刚加入工作流的verify_eight_pass_round8.py，更没有开始XeLaTeX。
+- GitHub目录核验 https://github.com/jackxiang0329-source/math_tran/actions/runs/40178471273：catalog作业failure，但runner=null、steps=null。没有实际执行步骤，无法由此判定目录生成器或数据存在语法错误；也无法标记目录检查通过。
+- 项目数学独立交叉验证：模95701椭圆曲线36个明文/密文点均满足曲线方程，全部12组ElGamal解码正确且373Q与原著一致；模123456789987654353003的7组ElGamal密文全都精确恢复所列明文块；15个三元指纹码字对距离4有9对、距离6有6对。此为独立隔离演算，不等于远端回归脚本执行PASS。
+- 全书八轮源文/中文LaTeX的按页数学检查、最终本轮47页条目和26条文献及304个索引词条的文件存在性已在Github核验。**必须另外执行**：三轮XeLaTeX、全书中文版PDF逐页视觉及索引中文页码核对、洁净重编和Actions修复；当前不能发布“出版定稿已通过”。
