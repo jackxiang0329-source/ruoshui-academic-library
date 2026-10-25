@@ -441,3 +441,15 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 - [Build changed math books #40182809823](https://github.com/jackxiang0329-source/math_tran/actions/runs/40182809823)：discover作业在runner=null、steps=null的情况下直接failure，依赖的build作业skipped。新回归脚本虽然已入工作流，本次**没有实际运行**它，不能记作CI PASS，亦没有执行XeLaTeX。
 - [Check book catalog #40183012909](https://github.com/jackxiang0329-source/math_tran/actions/runs/40183012909)：catalog作业failure，但无runner与步骤，不能将其简单判为目录数据脚本存在逻辑错误。已分别从GitHub回读确认5个数学源文件、专项Python回归与工作流入口存在，并完成关键公式和文字锚点的静态核查。
 - 独立标准库数值复核确实执行的范围：GF5/GF7 Shamir共64个未授权联盟、2912种观测模式；GF5/GF7的24组RS参数7032个码字；57600组欧几里得输入；BSC非均匀码字先验下ML/MAP分离实例。独立有限演算不等于完整Python专项回归或CI全套运行成功。
+
+## 五次遗留问题修复第3/5次：数学数据、生成矩阵与密码例题（2026-10-25）
+
+本轮实际修改而不仅更新译注：
+
+1. `chapters/ch4_3.tex`原印ElGamal星号题四组密文第二分量大于模数p=112211293740262525327。保留原始四组整数，给出规范化余数及经独立离散对数计算的私钥k_B=39337370770196487501；逐组按模乘法逆元得出四块明文，依本题双位编码完整还原ALAS, POOR YORICK! I KNEW HIM. HORATIO.。原数模约化后是一致的密文；不以猜测改写作者原始数据。补充解答标记为译校独立核验，不伪称书末作者答案。
+2. `chapters/ch7_3_3.tex`例7.3.6指纹码原书断言dmin=4和2-IPP。原表c12=c13重复，去重后14个不同码字dmin=2；u=(2,1,1,4,3)同时属于不相交的两组二人联盟{c1,c6}和{c7,c9}的包络。前稿只在译注指出，现将明确数学反例及不可使用该表证明2-IPP的结论升入正式正文，不捏造替代码表。
+3. `chapters/ch11_7_1_4.tex`：Golay(12,24)习题2以前仍仅写“直接观察”没有严密展开。现给出生成矩阵前12列为I12，G=[I12|A]，故E(a)=(a,aA)，完整证明本书所示编码是系统码。
+
+新增`qa/verify_remediation_data_round3.py`，已接入`.github/workflows/build-pdf.yml`：检查四组ElGamal原数据及余数/解密，指纹15行表中14种不同码字与91对距离的精确分布，Golay4096码字重量分布，二元BCH32码字最小距离7，三元BCH81码字最小距离4，GF3伴随式12个及Fitingof编码值30/183。各类运算已用独立整数/有限域算法抽核；脚本已入库不等于Github Actions远端运行成功。既有M001—M206勘误号不重复新增，本次M068和M101从仅译注预警落实至正式正文。
+
+五次修复目前3/5：第4次处理中文行文、术语、草稿和TeX图片表格/索引，第5次处理实际测试、编译与排版终验；GAP解释器、GitHub runner、完整中文版三轮XeLaTeX、PDF逐页审阅及洁净源码复编仍需实际运行证据。
