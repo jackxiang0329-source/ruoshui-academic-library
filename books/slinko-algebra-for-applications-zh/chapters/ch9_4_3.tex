@@ -3,16 +3,21 @@
 GAP 可以构造任意素数幂阶的有限域。若 $p$ 是素数，可用 \texttt{GF(p)} 创建域 $\mathbb Z_p$：
 \begin{verbatim}
 gap> F:=GF(5);;
-gap> List:=Elements(F);
+gap> fieldElems:=Elements(F);
 [ 0*Z(5), Z(5)^0, Z(5), Z(5)^2, Z(5)^3 ]
 \end{verbatim}
 第一个元素表示 $\mathbb Z_5$ 中的零；其余元素是本原元的幂，第二个元素 $Z(5)^0$ 就是单位元 $1$。
+\tnote{原书用 \texttt{List:=Elements(F)} 保存域元素，然而
+\texttt{List} 是 GAP 标准库已定义的只读全局操作，
+不能作为普通用户变量重新赋值。
+已将正式示例改为 \texttt{fieldElems}，并同步修正循环中的索引；
+这是消除实际执行错误，而不仅是改译注。}
 \begin{verbatim}
 gap> Int(Z(5));
 2
 gap> value:=[0,0,0,0,0];;
 gap> for i in [1..5] do
-> value[i]:=Int(List[i]);
+> value[i]:=Int(fieldElems[i]);
 > od;
 gap> value;
 [ 0, 1, 2, 4, 3 ]
