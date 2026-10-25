@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 数学勘误累计 M194：新完成第8章 Huffman 贪心归约、Fitingof 压缩码与填充无损性二审（M192—M194），此前第7章 TA／IPP／FP 量词反例亦已入稿。原著376页中文LaTeX源级覆盖、171个章节文件与161个主稿引用已登记；最新 QA 门禁已入库，但远端 Actions 未成功启动实际步骤，整书XeLaTeX、PDF视觉及独立复编尚未验收。
+**质检说明：** 数学勘误累计 M199：新增第6章 Shamir 取点、理想秘密共享定义、线性矩阵非退化条件和非理想性完整证明二审 M195—M199，已以 840 个小有限域矩阵独立穷举授权/隐私边界。此前第7—8章 Q2 也有已入库修订。376页中文LaTeX源级覆盖完成；Actions 未成功进入脚本步骤，整书 XeLaTeX、PDF 逐页视觉与独立洁净复编尚未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
