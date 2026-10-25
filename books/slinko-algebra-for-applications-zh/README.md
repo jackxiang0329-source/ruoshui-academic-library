@@ -124,3 +124,5 @@
 
 
 > **八轮后第4/5次遗留修复已实际推送**：正式译稿6处目录/章名一致性、230条规范三列双语术语、305条中文索引、两处出版脚注/最近邻术语、可编辑椭圆曲线图题自动编号；`qa/verify_complete_source.py`不再把5幅引用的TikZ图片误计为章节，新增`qa/verify_remediation_editorial_round4.py`进入工作流。独立一页XeLaTeX小样验证图题不重复，**不等于完整译稿XeLaTeX/PDF逐页视觉及洁净复编通过**。第5/5次留待真实工具链、全部脚本、CI与全书出版验收。详情见`qa/FIVE_PASS_REMEDIATION.md`。
+
+> **五次遗留专项修复已完成第5/5次源码改动，但出版级验收仍阻塞。** 本轮修复了缺少中文版真实页码目录的问题，强化成品PDF的XeLaTeX日志、交叉引用和目录必备检查，新增`qa/run_publication_acceptance.py`，用于从具有权限的仓库检出中执行所有QA并在两份独立洁净源码目录各运行三次XeLaTeX；两份PDF还要经过真实提取文本与页数一致性核对。独立4页ctexbook目录小样已完成实际三轮XeLaTeX验证。当前私有仓库无法在本次工作容器检出、没有GAP、GitHub Actions在实际runner步骤前失败（包括主动重试），因此整书测试/双清洁构建/完整中文PDF视觉没有通过；完整证据与阻塞见`qa/FIVE_PASS_REMEDIATION.md`。本项目未交付本地PDF/ZIP。
