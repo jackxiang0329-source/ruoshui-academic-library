@@ -23,25 +23,22 @@ VERBATIM = re.compile(
 )
 
 def strip_latex_comments(s: str) -> str:
-    """Discard comments, but preserve escaped percent signs and newlines."""
-    out = []
+    """Discard real TeX comments while preserving escaped percent signs."""
+    out: list[str] = []
     for line in s.splitlines(keepends=True):
-        i = 0
-        while i < len(line):
-            if line[i] == "%" and (
-                i == 0 or len(re.findall(r"\\+$", line[:i])[0]) % 2 == 0
-                if re.search(r"\\+$", line[:i]) else i == 0 or line[i-1] != "\\"
-            ):
-                # Count preceding consecutive backslashes: an odd count means
-                # an escaped '%' (\%); an even count starts a comment.
-                j = i - 1
-                while j >= 0 and line[j] == "\\":
-                    j -= 1
-                if (i - j - 1) % 2 == 0:
-                    line = line[:i] + ("\n" if line.endswith("\n") else "")
-                    break
-            i += 1
-        out.append(line)
+        for i, character in enumerate(line):
+            if character != "%":
+                continue
+            backslashes = 0
+            j = i - 1
+            while j >= 0 and line[j] == "\\":
+                backslashes += 1
+                j -= 1
+            if backslashes % 2 == 0:
+                out.append(line[:i] + ("\n" if line.endswith("\n") else ""))
+                break
+        else:
+            out.append(line)
     return "".join(out)
 
 
