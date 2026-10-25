@@ -1,5 +1,15 @@
 # 《数学小品》合订本 —— Mathematical Tapas Volumes 1 & 2
 
+## 2026-10-25 ElegantBook 框式全书 XeLaTeX 实编验收
+
+- 以 2026-10-25 最新 `main.tex` 及 93 份实际编译所需的 `.tex/.cls` 源码为基线，在本地 TeX Live 环境完成 `latexmk -xelatex` 整书编译（含自动复编），返回码 0。
+- 最终 PDF：**A4，287 页**；第一卷 333 题、第二卷 230 题（其中 8 道开放问题）；正文 286 页带居中浅灰水印，封面不加水印。
+- 题框沿用 ElegantBook 4.7 风格：细边、淡底、左上嵌入式标题签；跨页续框采用 `notitle after break`，取消此前整条深蓝续页标题栏。
+- PDF 书签锚点使用 `hypertexnames=false` 防止重复数学公式标签产生重复 destination，最终编译未出现重复对象或未定义交叉引用警告；仅有极小约 0.2pt 的参考资料段落溢出警告。
+- PDF SHA-256：`7fd6f75d0d0be9fb50b9f0e29794ebace27c2b17d8f38c7dd74261243c0c416f`。成品在本次对话中交付，并附可独立复编的源码 ZIP；**未上传 PDF 为 GitHub Release**。
+- 该验收确认编译成功及抽样页面视觉检查，不等于全部数学解答已再次完成出版级独立审定。此前 README 所称“尚未成功整书编译”的历史状态以本节为准更新。
+
+
 - 作者：Jean-Baptiste Hiriart-Urruty
 - 英文原书：*Mathematical Tapas*, Volume 1 (for Undergraduates), Springer 2016；Volume 2 (From Undergraduate to Graduate Level), Springer 2017。
 - 本项目：采用 ElegantBook 4.7 中文配置和原创固定式 TikZ 几何封面；A4、XeLaTeX 编译。两卷合订，按卷保留原书题号。
