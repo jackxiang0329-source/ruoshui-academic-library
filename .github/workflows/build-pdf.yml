@@ -134,18 +134,30 @@ jobs:
           python3 books/slinko-algebra-for-applications-zh/qa/verify_ch11_finitefields_secretsharing.py
           python3 books/slinko-algebra-for-applications-zh/qa/verify_ch11_codes_compression.py
           python3 books/slinko-algebra-for-applications-zh/qa/verify_index_zh.py
+          python3 books/slinko-algebra-for-applications-zh/qa/verify_complete_source.py
       - name: XeLaTeX (ElegantBook, A4)
         uses: xu-cheng/latex-action@v4
         with:
           root_file: main.tex
           working_directory: books/${{ matrix.book }}
           latexmk_use_xelatex: true
-          extra_system_packages: ${{ (matrix.book == 'math-made-visual-cn' || matrix.book == 'mathematical-tapas-zh' || matrix.book == 'cornucopia-quadrilaterals-zh' || matrix.book == 'proofs-long-form-zh' || matrix.book == 'icons-of-mathematics-zh') && 'fonts-noto-cjk fonts-liberation fonts-dejavu-core' || '' }}
+          extra_system_packages: ${{ (matrix.book == 'math-made-visual-cn' || matrix.book == 'mathematical-tapas-zh' || matrix.book == 'cornucopia-quadrilaterals-zh' || matrix.book == 'proofs-long-form-zh' || matrix.book == 'icons-of-mathematics-zh' || matrix.book == 'slinko-algebra-for-applications-zh') && 'fonts-noto-cjk fonts-liberation fonts-dejavu-core' || '' }}
           pre_compile: |
             if [ "${{ matrix.book }}" = "math-made-visual-cn" ]; then
               bash restore_figures.sh
             fi
           os: debian
+      - name: Slinko complete compiled PDF publication preflight
+        if: ${{ matrix.book == 'slinko-algebra-for-applications-zh' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          python3 books/slinko-algebra-for-applications-zh/qa/verify_compiled_pdf.py \
+            books/slinko-algebra-for-applications-zh/main.pdf
       - name: Strict final PDF preflight (math-made-visual-cn)
         if: ${{ matrix.book == 'math-made-visual-cn' }}
         shell: bash
