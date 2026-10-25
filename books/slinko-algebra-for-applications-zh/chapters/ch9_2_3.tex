@@ -2,7 +2,10 @@
 \subsection{消息的数字化}
 
 在密码学部分，我们需要把消息转换为数字。两个简短的程序
-\texttt{LettertoNumber} 和 \texttt{NumbertoLetter} 可以完成这一工作。\footnote{原书注：这两个程序由作者以前的学生 Amith Itamar 编写。} 它们并不是 GAP 的内置命令，因此在转换前必须先读取对应文件。
+\texttt{LettertoNumber} 和 \texttt{NumbertoLetter} 可以完成这一工作。\footnote{原书注：这两个程序由作者以前的学生 Amith Itamar 编写。} 它们并不是 GAP 的内置命令。为避免原书依赖的两个外部脚本
+在独立复编时缺失，本译稿另外随源码提供了
+\texttt{gap/letter\_number.g}，一次性定义这几组函数
+并检查示例输出；从本书目录启动 GAP 后可直接读取。
 
 \texttt{LtoN} 是 Letter to Number 的缩写。它接受一个大写英文字母字符（以单引号括起），如 \texttt{'A'}，并返回 $[0,25]$ 中的对应整数。对不在范围内的字符，输出错误消息并返回 $-1$。
 \begin{verbatim}
@@ -29,8 +32,7 @@ end;;
 
 现在可以把 \texttt{ABRACADABRA} 转成数字，再转换回来：
 \begin{verbatim}
-gap> Read("LettertoNumber");
-gap> Read("NumbertoLetter");
+gap> Read("gap/letter_number.g");
 gap> letters:="ABRACADABRA";
 "ABRACADABRA"
 gap> numbers:=[1..Length(letters)];
@@ -68,12 +70,17 @@ end;;
 \texttt{NtoL1} 接受整数（原书按两位编码使用），将其还原为对应字母：
 \begin{verbatim}
 NtoL1:=function(itamar)
-    local amith;
-    amith:=CHAR_INT((itamar-11) mod 26+65);
-    return amith;
+    if not IsInt(itamar) or itamar < 11 or itamar > 36 then
+        Error("NtoL1 expects an integer in 11..36");
+    fi;
+    return CharInt(itamar-11+65);
 end;;
 \end{verbatim}
-\tnote{原书将 \texttt{itamar-11 mod 26+65} 未加括号写出。译稿以括号明确预期先将 $\texttt{itamar}-11$ 对 $26$ 取模，再加 ASCII 码 $65$；实际 GAP 表达式结合规则仍需运行测试。}
+\tnote{原书写法未给出括号，也没有检验两位编码是否处于
+$11,\ldots,36$。原本使用模 $26$ 强行约化，可能将非法输入
+悄然变成合法字母。现在正式程序明确检查合法区间，
+再调用 GAP 官方公开接口 \texttt{CharInt}，避免运算优先级歧义。
+随书的 \texttt{gap/letter\_number.g} 和此处保持同一规则。}
 
 由 Joel Laity 编写的 \texttt{CNtoL1} 对 RSA 消息解密尤其方便。它能把含任意位数的整数转换为字母消息。例如：
 \begin{verbatim}
@@ -85,30 +92,34 @@ gap> CNtoL1(n);
 
 程序如下。它从右向左每次读取整数的最后两位，用 \texttt{NtoL1} 转为字母，然后反转字符顺序，并在字母之间添加空格：
 \begin{verbatim}
-# CNtoL1 converts a number with an even number of digits
-# to a sequence of characters.
+# CNtoL1 decodes positive integers made of two-digit 11..36 blocks.
 CNtoL1:=function(joel)
-    local n, string, temp, i;
-
-    if IsInt(joel) then
-        string:=[];
-        while joel > 0 do
-            n:=joel mod 100;
-            joel:= (joel-n)/100;
-            Add(string,NtoL1(n));
-            Add(string,' ');
-        od;
-        # reverses the order of the list
-        for i in [1..QuoInt(Length(string),2)] do
-            temp:=string[i];
-            string[i]:=string[Length(string)+1-i];
-            string[Length(string)+1-i]:=temp;
-        od;
-        # removes extra space
-        string:=string{[2..Length(string)]};
-        return string;
-    else Print("Input must be an integer!");
+    local chars, pair, result, i;
+    if not IsInt(joel) or joel <= 0 then
+        Error("CNtoL1 needs a positive integer");
     fi;
+    chars:=[];
+    while joel > 0 do
+        pair:=joel mod 100;
+        if pair < 11 or pair > 36 then
+            Error("Invalid two-digit letter code");
+        fi;
+        Add(chars,NtoL1(pair));
+        joel:=QuoInt(joel,100);
+    od;
+    result:="";
+    i:=Length(chars);
+    while i > 0 do
+        Add(result,chars[i]);
+        if i > 1 then Add(result,' '); fi;
+        i:=i-1;
+    od;
+    return result;
 end;;
 \end{verbatim}
-\tnote{原书此程序不保留消息的前导零；其两位分块约定为 11—36，故示例不受影响。但任意整数输入并不一定是合法的双位字母编码。代码为原著的教学程序，不应直接用于处理任意密文流。}
+\tnote{原书程序没有在数字被逐两位拆分后核验范围，
+且对于空输入、负整数或含非法分组的数字会产生不确定输出。
+本译稿在正式函数及随书 GAP 源文件中统一要求正整数、
+每个两位分组均位于 $11$ 到 $36$ 之间；
+输入违反约定时明确报错而不是悄然丢字符。
+该格式天然不保留前导零，如需通用密文传输必须另设长度帧和字符集。}
