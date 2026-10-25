@@ -10,23 +10,29 @@
 \texttt{LtoN} 是 Letter to Number 的缩写。它接受一个大写英文字母字符（以单引号括起），如 \texttt{'A'}，并返回 $[0,25]$ 中的对应整数。对不在范围内的字符，输出错误消息并返回 $-1$。
 \begin{verbatim}
 LtoN:=function(itamar)
-    local amith;
-    if itamar < 'A' or 'Z' < itamar then
+    if not IsChar(itamar) or itamar < 'A' or itamar > 'Z' then
         Print("Out of range\n");
         return -1;
-    else
-        amith:=INT_CHAR(itamar)-65;
-        return amith;
     fi;
+    return IntChar(itamar)-65;
 end;;
 \end{verbatim}
 
 \texttt{NtoL} 是 Number to Letter 的缩写，它接受任意整数，包括负整数，返回模 $26$ 意义下的对应字母：
+
+\tnote{以下字母编码程序统一使用 GAP 的 \texttt{IntChar} 与
+\texttt{CharInt} 接口，字符串转字符的输入必须为单个大写字母，
+不能将原书示例中的大写下划线写法
+\texttt{INT\_CHAR}/\texttt{CHAR\_INT} 直接作为 GAP 命令运行。
+书内程序与随书 \texttt{gap/letter\_number.g} 的输入检验和
+26 字母映射保持一致。}
+
 \begin{verbatim}
 NtoL:=function(itamar)
-    local amith;
-    amith:=CHAR_INT(itamar mod 26+65);
-    return amith;
+    if not IsInt(itamar) then
+        Error("NtoL expects an integer");
+    fi;
+    return CharInt((itamar mod 26)+65);
 end;;
 \end{verbatim}
 
@@ -56,14 +62,11 @@ gap> letters2;
 \texttt{LtoN1} 接受一个大写英文字母，返回区间 $[11,36]$ 中的对应整数；对其他字符打印错误消息并返回 $-1$：
 \begin{verbatim}
 LtoN1:=function(itamar)
-    local amith;
-    if itamar < 'A' or 'Z' < itamar then
+    if not IsChar(itamar) or itamar < 'A' or itamar > 'Z' then
         Print("Out of range\n");
         return -1;
-    else
-        amith:=INT_CHAR(itamar)-65+11;
-        return amith;
     fi;
+    return IntChar(itamar)-65+11;
 end;;
 \end{verbatim}
 
