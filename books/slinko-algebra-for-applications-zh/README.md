@@ -117,3 +117,5 @@
 ## 八轮后遗留问题的五次专项修复
 
 当前已进入 **第1/5次**：直接修复附录A的GAP内置 `List` 名称冲突、原版缺失的外部字母数字转换辅助文件，并为`CNtoL1`两位编码加入非法输入检查。配套可读取程序为 `gap/letter_number.g`，回归为 `qa/verify_remediation_gap_round1.py`。本项的五次安排和具体完成/未验证状态统一见 `qa/FIVE_PASS_REMEDIATION.md`。尚无真正的GAP解释器端到端执行或全书编译验收通过的证据。
+
+> **八轮后遗留问题第2/5次实际修复已提交。** `qa/FIVE_PASS_REMEDIATION.md` 按五次追踪；第2次直接修订Shamir门限完美保密、线性共享均匀性、最近邻/最大似然、欧几里得与位长复杂度、RS取值码和Singleton前提。新增 `qa/verify_remediation_math_round2.py` 并纳入数学CI。剩余第3—5次分别处理数值/矩阵/密码/习题、语言/索引/排版源码以及实际工具链与PDF出版验收。**当前数学源码修复≠整书PDF已构建通过。**
