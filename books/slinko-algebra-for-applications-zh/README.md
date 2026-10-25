@@ -113,3 +113,7 @@
 新增`qa/verify_complete_source.py`：在GitHub checkout后检查完整171份源码的递归引用闭包、重复引用、孤儿文件、数学定界符、环境与标签；新增`qa/verify_compiled_pdf.py`：在实际XeLaTeX之后核查A4 PDF、文本可提取性、中文正文、参考文献、英汉索引、缺字与空白页，并报告Overfull hbox。两者均加入`.github/workflows/build-pdf.yml`；构建容器也已为本书加上`fonts-noto-cjk`、`fonts-liberation`与`fonts-dejavu-core`字体安装配置。
 
 **需要注意：** [最新Slinko构建运行40162940215](https://github.com/jackxiang0329-source/math_tran/actions/runs/40162940215) 的`discover`未启动任何执行步骤、未分配运行器即告失败，`build`被跳过，因此完整源码门禁和PDF后验门禁\textbf{尚未实际在远端执行通过}。这并不是已经查明的TeX编译错误。仍待GitHub端恢复运行器/Actions执行后进行真实整书构建、逐页视觉终审与独立洁净复编。
+
+## 八轮后遗留问题的五次专项修复
+
+当前已进入 **第1/5次**：直接修复附录A的GAP内置 `List` 名称冲突、原版缺失的外部字母数字转换辅助文件，并为`CNtoL1`两位编码加入非法输入检查。配套可读取程序为 `gap/letter_number.g`，回归为 `qa/verify_remediation_gap_round1.py`。本项的五次安排和具体完成/未验证状态统一见 `qa/FIVE_PASS_REMEDIATION.md`。尚无真正的GAP解释器端到端执行或全书编译验收通过的证据。
