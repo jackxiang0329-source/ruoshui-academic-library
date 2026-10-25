@@ -13,3 +13,28 @@
 | 章末漫画 | 34 | xkcd /710 A warning | 同上，保留原链接 | 未移植；版权需单独确认 |
 
 Q3 未完成，禁止以替代占位图取得形式上的“通过”。本台账随原书后续 19 章逐图增量扩展。
+
+
+## 第 2/6 批新增图像台账（PDF 物理第 35—68 页）
+
+| 原图/材料 | 物理 PDF 页 | 译稿对应 | 当前状态 |
+|---|---:|---|---|
+| 4.1 规则 94 八个邻域及输出 | 37 | figures/ch04-rule94-table.tex | 使用规则 94 的八位真值数学重绘；尚未完成原书逐像素对照 |
+| 4.2 规则 50 与单黑格演化 | 37 | figures/ch04-rule50.tex | 根据八种局部状态及初始条件生成；版面细节待校 |
+| 4.3 规则 30 真值图 | 38 | figures/ch04-rule30-table.tex | 以规则 30 精确生成；待源图视觉对照 |
+| 4.4 规则 30 前 100 步演化 | 39 | figures/ch04-rule30-evolution.tex | 数学规则确定生成前 100 行；未取得 PDF 视觉验收 |
+| 4.5 Conus textile 海螺照片 | 39 | chapters/ch04.tex 已译图题 | James St. John 原图尚未移植，版权/相似性待核 |
+| 4.6 生命游戏 glider 运动 | 40 | figures/ch04-glider.tex | 5 帧矩阵严格依 Conway 规则更新；视觉未验收 |
+| 4.7 帕斯卡三角奇偶图 | 42 | chapters/ch04.tex 数字阵列 | 数值阵列重排；原图“奇数”加粗/标示尚须对照 |
+| 练习规则 12、14、13、110 | 41—42 | ch04-rule12-14.tex、ch04-rule13.tex；规则 110 仅图题 | 前三规则已数学重绘；Rule 110 演化密图仍缺 |
+| 5.1 平行线示意图 | 44 | figures/ch05-parallel.tex | 基本位置与平行关系矢量重绘，比例仍待人工对照 |
+| 5.2 Maurolico 奇数累加古籍图 | 55 | chapters/ch05b.tex 已译图题 | 历史扫描图未移植 |
+| 5.3 单格、双格与 L 三格骨牌 | 55 | figures/ch05-monomino-domino-tromino.tex | 几何关系矢量重绘；视觉待验收 |
+| 5.3 附近 Golomb 4×4 示意（原书无独立编号） | 56 | figures/ch05-golomb-4x4.tex | 3 段小图已重绘，障碍位置与原图一致性待校 |
+| 5.4 Nicomachus 古籍题签 | 60 | chapters/ch05b.tex 已译图题 | 历史扫描图未移植 |
+| 第 5 章练习 8 的 Hilbert 曲线五图 | 59 | chapters/ch05b.tex 有逐题文字 | 5 幅 $n=1,\ldots,5$ 原图尚未移植 |
+| 第 5 章练习 12 密集几何纹样 | 60 | chapters/ch05b.tex 有练习文字 | 复杂纹样尚未移植，不可用占位图冒充 |
+| 6.1 Roger Bacon 的黄铜头古图 | 64 | chapters/ch06.tex 已译图题 | 历史插画尚未移植 |
+| 6.2 两个面积为 2 的矩形/正方形 | 67 | figures/ch06-heron-rectangles.tex | 长宽数学比例已按面积一致性校正；PDF 视觉待验 |
+
+全部 Q3 状态仍为“阻塞”：翻译图题、数学 TikZ 可再生、以及与原著实际图形的一一视觉对应是三个不同的验收层次。
