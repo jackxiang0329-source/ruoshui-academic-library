@@ -33,8 +33,10 @@
 \author{\BookAuthor}
 \date{2026 年中文译校本}
 \version{4.7}
-% Restrained mathematical-book design: open rule instead of hard card borders.
-% Long mathematical arguments retain natural page breaks and clean white space.
+% ElegantBook 4.7 classic-style framed questions.
+% Following elegantbook.cls: common / defstyle / prostyle (floating title
+% tab, pale background, a thin complete contour, natural page breaking).
+% Only the frame presentation changes; all book text and problem numbers stay.
 \tcbuselibrary{breakable,skins}
 \definecolor{TapaNavy}{HTML}{294F69}
 \definecolor{TapaSage}{HTML}{3F6C64}
@@ -47,33 +49,46 @@
     \global\TapaBoxOpenfalse
   \fi
 }
+% This is intentionally based on the original ElegantBook fancy 'common'
+% theorem box, rather than a full-width color header or an open left rule.
 \tcbset{tapaentry/.style={
-  enhanced,breakable,frame hidden,sharp corners,
-  colback=white,colbacktitle=white,coltext=black!90,
-  boxsep=0pt,left=3.6mm,right=1mm,top=1.2mm,bottom=1.3mm,
-  before skip=9pt,after skip=10pt,
+  enhanced,breakable,
+  colback=white!96!blue,coltext=black,
+  colframe=TapaNavy!58,colbacktitle=TapaNavy,
+  coltitle=white,
+  boxrule=0.45pt,arc=1.1mm,
   fonttitle=\bfseries\normalsize,
-  toptitle=0pt,bottomtitle=1.5mm,
+  left=2.8mm,right=2.5mm,top=2.8mm,bottom=2.4mm,
+  boxsep=1.0mm,
+  before skip=13pt,after skip=11pt,
+  attach boxed title to top left={xshift=4mm,yshift=-2.7mm},
+  boxed title style={
+    boxrule=0pt,arc=0.6mm,outer arc=0.6mm,
+    left=5pt,right=5pt,top=2.8pt,bottom=2.5pt
+  },
   before upper={\setlength{\parindent}{2em}\setlength{\parskip}{0pt}},
-  pad at break*=1mm
+  pad at break*=1.2mm
 }}
 \newcommand{\TapaBeginEntry}[3]{%
   \TapaCloseBox
   \begin{tcolorbox}[
     tapaentry,
-    borderline west={0.75pt}{0pt}{#3!42},
-    coltitle=#3,
+    colframe=#3!58,
+    colback=#3!3,
+    colbacktitle=#3,
+    coltitle=white,
     title={第 #1 题\quad #2},
     title after break={第 #1 题\quad #2（续）}
   ]%
   \global\TapaBoxOpentrue
 }
-% Terminate each entry on explicit chapter boundaries and at file endings.
+% Explicit termination prevents a frame from crossing a chapter boundary.
 \newcommand{\TapaInput}[1]{\input{#1}\TapaCloseBox}
 \newcommand{\tapaproblem}[2]{\TapaBeginEntry{#1}{#2}{TapaNavy}}
+% Quiet text labels (not nested boxes) inside longer answer narratives.
 \newcommand{\TapaSectionLabel}[2]{%
   \par\smallskip\noindent
-  {\sffamily\bfseries\footnotesize\textcolor{#1}{#2}}\quad\ignorespaces
+  {\bfseries\footnotesize\textcolor{#1}{#2：}}\hspace{.25em}\ignorespaces
 }
 \newcommand{\tapashint}{\TapaSectionLabel{TapaSage}{提示}}
 \newcommand{\tapasanswer}{\TapaSectionLabel{TapaNavy}{答案}}
