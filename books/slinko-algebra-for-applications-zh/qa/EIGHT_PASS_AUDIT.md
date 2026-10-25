@@ -175,3 +175,10 @@
 本轮没有生成成功的中文版整书PDF；GitHub Actions脚本是否真正运行成功、三轮XeLaTeX、中文版47页完整视觉逐页检查和洁净复编，均未验收。独立数值计算、源码核对和原版PDF局部图像检查，不得代替上述验收要求。
 
 **下一轮唯一断点：原PDF物理第95页；第3轮范围95—141，第94页不再计入。**
+
+
+### 第2轮GitHub Actions实际执行状态（2026-10-25）
+
+- [Build changed math books #40169405715](https://github.com/jackxiang0329-source/math_tran/actions/runs/40169405715)：discover作业结论failure，未分配runner、无执行步骤；build作业为skipped。新增第2轮回归脚本虽然已在工作流中，但**该次远端作业没有实际执行并取得PASS**。
+- [Check book catalog #40169533434](https://github.com/jackxiang0329-source/math_tran/actions/runs/40169533434)：catalog作业结论failure，未分配runner、无执行步骤。该状态不能用于判断是目录文件错误或成功。
+- 已通过独立隔离数值重算的范围：2—16进制的18480个规范三位以内表示、RSA 11413个全明文加解密、小整数4—400的Rabin强素性判定和3/4见证边界、Fibonacci修订公式在n=1…109均成立；不是通过一套真实GitHub Actions或XeLaTeX编译后得出的证据。
