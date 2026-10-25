@@ -64,3 +64,30 @@
 | measurable function | 可测函数 |
 | Borel σ-algebra | 博雷尔 σ-域 |
 | indicator function | 指示函数 |
+
+## 第 3/6 批统一术语（原著 §§3.2—4.5）
+
+| 英文 | 推荐中文 | 特别约定 |
+|---|---|---|
+| cumulative distribution function | （累积）分布函数 | 原书 $F(t)=P(X<t)$，**左连续** |
+| distribution / law | 分布 / 概率分布 | $P_X$、$\mathcal L(X)$ |
+| equality almost everywhere | 几乎处处相等 | $X=Y$ a.e. |
+| simple / discrete random variable | 简单 / 离散随机变量 | 有限取值 / 可数取值 |
+| uniform distribution | 均匀分布 | 区间上的归一化勒贝格测度 |
+| exponential distribution | 指数分布 | 参数 $\lambda$ 为速率 |
+| gamma distribution | 伽马分布 | $\Gamma(p,b)$，形状 $p$、速率 $b$ |
+| beta distribution | 贝塔分布 | $\mathrm{Be}(p,q)$ |
+| Cauchy distribution | 柯西分布 | 中心 $m$、尺度 $a$ |
+| normal/Gaussian distribution | 正态 / 高斯分布 | 本书 $N(m,\sigma)$ 中 $\sigma$ 是标准差 |
+| singular distribution | 奇异分布 | 相对于勒贝格测度奇异且无原子 |
+| Cantor function / Devil's staircase | 康托函数 / 魔鬼阶梯 | 典型奇异分布函数 |
+| Lebesgue decomposition | 勒贝格分解 | 原著三部分分解 |
+| joint / marginal distribution | 联合 / 边缘分布 | 多维随机向量 |
+| conditional density | 条件密度 | $f_{X\mid Y}(x\mid y)$ |
+| convolution | 卷积 | $\mathcal L(X+Y)=\mu*\nu$ |
+| expected value | 数学期望 | $EX=\int X\,\mathrm dP$ |
+| monotone convergence theorem | 单调收敛定理 | 非负函数的积分极限 |
+| Fatou's lemma | 法图引理 | 非负随机变量列下极限 |
+| dominated convergence theorem | 控制收敛定理 | 可积控制函数 |
+| Lebesgue–Stieltjes integral | 勒贝格—斯蒂尔切斯积分 | $\int g\,\mathrm dF$ |
+| positive/negative part | 正部 / 负部 | $X^+,X^-$ |

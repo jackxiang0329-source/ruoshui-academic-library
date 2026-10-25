@@ -17,7 +17,7 @@
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。 |
-| [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第2/6批中文初译已推送：第1—2章及第3章3.1节、习题1—153（实际153条）已录入；第3批从3.2节继续。 |
+| [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第3/6批中文初译：第1—4章及习题1—255已录入（本批新增154—255共102道题）；下一批从第5章开始。插图和PDF尚待验。 |
 
 ## 二、逐书介绍与资源
 
@@ -174,13 +174,13 @@
 
 **内容简介：** 以单学期为目标介绍组合计数、概率空间、离散与连续分布、数学期望、随机变量参数、特征函数、极限定理以及测度扩张、条件期望；包含习题提示与答案。
 
-**翻译进度：** 第2/6批中文初译已推送：第1—2章及第3章3.1节、习题1—153（实际153条）已录入；第3批从3.2节继续。
+**翻译进度：** 第3/6批中文初译：第1—4章及习题1—255已录入（本批新增154—255共102道题）；下一批从第5章开始。插图和PDF尚待验。
 
-**质检说明：** 按原PDF第30—61页核对本轮章节和103道新增题干，记录Vitali平移下标、习题61球数矛盾等疑点；原图复刻和XeLaTeX/PDF终验仍待完成。
+**质检说明：** 第3批对照原书第50—102页，登记同分布示例、广义逆、原著题号与数学条件等13项新增疑点；图3.1—3.7与实际XeLaTeX/PDF仍待严审。
 
 **源文件：** [本书工程](books/misiewicz-probability-zh/) · [进度台账](books/misiewicz-probability-zh/progress.md) · [质检记录](books/misiewicz-probability-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 私有研读ElegantBook 4.7源码工程，第二批已覆盖第2章余部及3.1节；没有经核验的成品PDF，也不代表公开发行许可。
+**说明：** 私有ElegantBook 4.7研读工程；前三批已覆盖第1—4章，当前只有源码初译，不含已验收的中文版PDF或公开发行许可。
 
 ## 三、后续新增图书的维护方法
 

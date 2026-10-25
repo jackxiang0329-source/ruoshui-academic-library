@@ -1,0 +1,198 @@
+% 原著第86--95页；PDF物理第97--106页
+\section{数学期望的一般定义}\label{sec:expect-general}
+为了定义非负随机变量的期望，先建立两个引理。
+
+\noindent\textbf{引理 4.5}\quad 对任意非负随机变量 $X$，存在一列非负简单随机变量 $X_n$，使得
+\[
+0\le X_1(\omega)\le X_2(\omega)\le\cdots\uparrow X(\omega),
+\quad\forall\omega\in\Omega.
+\]
+\begin{proof}
+例如可以定义
+\[
+X_n(\omega)=\begin{cases}
+k/2^n,&k/2^n\le X(\omega)<(k+1)/2^n,\quad k=0,\ldots,n2^n-1,\\
+n,&X(\omega)\ge n.
+\end{cases}
+\]
+每个 $X_n$ 只取有限多个值，且其每个水平集合由 $X$ 的可测性保证属于 $\mathcal F$。对固定 $\omega$，当 $n>X(\omega)$ 时有
+$0\le X(\omega)-X_n(\omega)<2^{-n}$，所以 $X_n(\omega)\uparrow X(\omega)$。
+\end{proof}
+
+\noindent\textbf{引理 4.6}\quad 如果 $Y,X_n$ 是非负简单随机变量，且 $X_n(\omega)\uparrow X(\omega)\ge Y(\omega)$ 对每个 $\omega$ 成立，那么
+\[
+\lim_{n\to\infty}EX_n\ge EY.
+\]
+\begin{proof}
+给定 $\varepsilon>0$，令
+$A_n=\{\omega:X_n(\omega)\ge Y(\omega)-\varepsilon\}$。
+由逐点收敛，$A_n\uparrow\Omega$，故 $P(A_n)\to1$。又
+\[
+EX_n\ge E(X_n\mathbf1_{A_n})
+\ge E((Y-\varepsilon)\mathbf1_{A_n})
+=EY-E(Y\mathbf1_{A_n^\mathrm c})-\varepsilon P(A_n).
+\]
+因为简单变量 $Y$ 有界，令 $M=\sup_\omega Y(\omega)$，则
+$E(Y\mathbf1_{A_n^\mathrm c})\le MP(A_n^\mathrm c)\to0$。
+因此 $\liminf_n EX_n\ge EY-\varepsilon$，令 $\varepsilon\downarrow0$ 即得。
+\end{proof}
+
+\noindent\textbf{定义 4.7}\quad 若 $X\ge0$，且非负简单随机变量 $X_n\uparrow X$，则定义
+\[
+EX\stackrel{\mathrm{def}}=\int_\Omega X(\omega)P(\mathrm d\omega)
+=\lim_{n\to\infty}EX_n\in[0,\infty].
+\]
+序列 $X_n$ 称为 $X$ 的\textbf{支撑（逼近）简单函数列}。
+
+\noindent\textbf{注 4.8}\quad 若 $X$ 取值于 $\{0,1,2,\ldots\}$，可用
+\[
+X_n=\sum_{k=0}^{n-1}k\mathbf1_{\{X=k\}}+
+n\mathbf1_{\{X\ge n\}}
+\]
+逼近，于是
+\[
+EX=\sum_{k=0}^\infty kP\{X=k\}.
+\]
+
+\noindent\textbf{例 4.9}\quad
+\begin{enumerate}[label=(\arabic*)]
+\item 对参数为 $p$ 的几何分布（等待第一次成功的次数），令 $q=1-p$，则
+\[
+EX=\sum_{k=1}^\infty kpq^{k-1}
+=p\frac{\mathrm d}{\mathrm dq}\sum_{k=0}^\infty q^k
+=p\frac{\mathrm d}{\mathrm dq}(1-q)^{-1}
+=\frac1p.
+\]
+\item 对等待第 $r$ 次成功的帕斯卡分布，等待时间可表示为 $r$ 个独立几何等待时间之和，故 $EX=r/p$。
+\item 对参数 $\lambda$ 的泊松分布，
+\[
+EX=\sum_{k=0}^\infty ke^{-\lambda}\frac{\lambda^k}{k!}
+=\lambda e^{-\lambda}\sum_{k=1}^\infty\frac{\lambda^{k-1}}{(k-1)!}
+=\lambda.
+\]
+\item 若 $\Omega=[0,1]$、$P$ 为勒贝格测度且 $X(\omega)=\omega$，可令
+\[
+X_n=\sum_{k=0}^{n-1}\frac kn\mathbf1_{[k/n,(k+1)/n)}.
+\]
+于是
+\[
+EX=\lim_{n\to\infty}\sum_{k=0}^{n-1}\frac kn\frac1n=\frac12.
+\]
+\end{enumerate}
+
+\noindent\textbf{引理 4.10}\quad 非负随机变量的期望良定义，即与具体的非负简单函数逼近列无关。
+\begin{proof}
+设 $X_n\uparrow X$、$Y_n\uparrow X$。固定 $k$，有 $X_n\uparrow X\ge Y_k$，由引理~4.6，
+$\lim_nEX_n\ge EY_k$。再令 $k\to\infty$ 得
+$\lim_nEX_n\ge\lim_kEY_k$。交换两个序列的角色得到反向不等式，故二者相等。
+\end{proof}
+
+对任意随机变量 $X$，定义正部、负部
+\[
+X^+=\max(X,0),\qquad X^-=\max(-X,0),\qquad
+X=X^+-X^-,\quad |X|=X^++X^-.
+\]
+\noindent\textbf{定义 4.11}\quad 若 $EX^+$ 与 $EX^-$ 至少有一个有限，则
+\[
+EX\stackrel{\mathrm{def}}=EX^+-EX^-;
+\]
+若两者都是 $+\infty$，则\textbf{期望不存在}，因为 $+\infty-\infty$ 未定义。
+
+\noindent\textbf{定理 4.12}\quad 若 $EX$ 存在，$c\in\mathbb R$，则 $E(cX)$ 存在，且
+\[
+E(cX)=cEX,
+\]
+这里 $c=0$ 时约定 $E(0X)=0$。
+\begin{proof}
+对 $X\ge0,c\ge0$，由简单函数逼近和期望极限立即得到。一般情况按 $X^+,X^-$ 分解；当 $c<0$ 时，$(cX)^+=-cX^-$、$(cX)^-=-cX^+$。因此等式成立。
+\end{proof}
+
+\noindent\textbf{定理 4.13}\quad 若 $E|X|<\infty$、$E|Y|<\infty$，则 $E(X+Y)$ 有限且
+\[
+E(X+Y)=EX+EY.
+\]
+\begin{proof}
+若 $X,Y\ge0$，分别由简单函数列 $X_n\uparrow X$、$Y_n\uparrow Y$ 逼近，则
+$X_n+Y_n\uparrow X+Y$，由简单函数线性性得到结论。
+
+一般情形有
+\[
+(X+Y)^+\le X^++Y^+,\qquad (X+Y)^-\le X^-+Y^-,
+\]
+故 $E|X+Y|<\infty$。使用恒等式
+\[
+(X+Y)^++X^-+Y^-=(X+Y)^-+X^++Y^+,
+\]
+对两边取有限期望并整理即可得证。
+\end{proof}
+
+\noindent\textbf{定理 4.14（单调性）}\quad 若 $EX,EY$ 存在，且 $X(\omega)\ge Y(\omega)$ 对每个 $\omega$ 成立，则 $EX\ge EY$。
+\begin{proof}
+对有限期望可对 $X-Y\ge0$ 应用非负期望并使用线性性；若出现无穷值，分别比较正部、负部即可。
+\end{proof}
+
+\noindent\textbf{定理 4.15}\quad
+\begin{enumerate}[label=(\alph*)]
+\item $EX$ 有限当且仅当 $E|X|<\infty$；
+\item 若 $E|X|<\infty$，则 $|EX|\le E|X|$；
+\item 定义尾部概率和
+\[
+D(X)=\sum_{j=0}^\infty jP\{j<|X|\le j+1\}
+=\sum_{j=1}^\infty P\{|X|>j\}.
+\]
+则 $E|X|<\infty$ 当且仅当 $D(X)<\infty$，并且
+\[
+D(X)\le E|X|\le1+D(X).
+\]
+特别地，若 $E|X|<\infty$，则 $nP\{|X|>n\}\to0$。
+\end{enumerate}
+\begin{proof}
+(a) 由 $|X|=X^++X^-$，有限性等价。(b) 由
+$|EX^+-EX^-|\le EX^++EX^-$。
+对 (c)，利用逐点不等式
+\[
+\sum_{j=0}^\infty j\mathbf1_{\{j<|X|\le j+1\}}
+\le |X|
+\le\sum_{j=0}^\infty(j+1)\mathbf1_{\{j<|X|\le j+1\}}.
+\]
+期望给出所述界。最后若 $\sum_jP(|X|>j)$ 收敛，尾项和趋于零；单调性得
+$nP(|X|>2n)\le\sum_{j=n+1}^{2n}P(|X|>j)\to0$，
+并通过调整 $n$ 得一般结论。
+\end{proof}
+
+\noindent\textbf{定理 4.16（勒贝格单调收敛定理）}\quad 若 $0\le X_1\le X_2\le\cdots$ 且 $X_n\uparrow X$，则
+\[
+E X=\lim_{n\to\infty}EX_n,
+\]
+等式两边允许同时为 $+\infty$。
+\begin{proof}
+由单调性 $EX_n\le EX$。另一方面，给每个 $X_n$ 选择非负简单函数逼近序列 $X_{n,k}\uparrow X_n$，令
+$Y_m=\max(X_{1,m},\ldots,X_{m,m})$。
+则 $Y_m$ 可以选成递增简单函数列，且 $Y_m\uparrow X$，故由定义
+$EX=\lim_m EY_m\le\lim_m EX_m$。
+\end{proof}
+
+\noindent\textbf{定理 4.17（法图引理）}\quad 对非负随机变量列 $X_n$，
+\[
+E\left(\liminf_{n\to\infty}X_n\right)
+\le\liminf_{n\to\infty}EX_n.
+\]
+\begin{proof}
+令 $Y_n=\inf_{k\ge n}X_k$。则 $0\le Y_n\uparrow\liminf X_n$，且 $Y_n\le X_k$ 对所有 $k\ge n$。由单调收敛定理，
+\[
+E(\liminf X_n)=\lim_nEY_n\le\liminf_nEX_n.
+\]
+\end{proof}
+
+\noindent\textbf{定理 4.18（勒贝格控制收敛定理）}\quad 设 $X,Y,X_1,X_2,\ldots$ 为随机变量，$EY<\infty$，
+$|X_n|\le Y$ 对所有 $n$ 成立，且 $X_n\to X$ 几乎处处，则
+\[
+E|X|<\infty,\quad EX_n\to EX,\qquad
+E|X_n-X|\to0.
+\]
+\begin{proof}
+由 $Y\pm X_n\ge0$，分别应用法图引理，得到
+$EX\le\liminf EX_n$ 与 $\limsup EX_n\le EX$，
+故 $EX_n\to EX$。由于 $|X|\le Y$ 几乎处处，$E|X|<\infty$。
+最后对 $|X_n-X|\le2Y$ 应用相同论证（或对 $2Y-|X_n-X|$ 使用法图引理），得到其期望趋于 $0$。
+\end{proof}
