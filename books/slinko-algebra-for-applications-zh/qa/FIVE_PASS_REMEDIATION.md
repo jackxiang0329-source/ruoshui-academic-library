@@ -11,7 +11,7 @@
 | 1/5 | 附录A GAP程序、缺失函数脚本、字符编码输入边界 | 正式源码已提交；GAP执行需有解释器的环境复验 |
 | 2/5 | 定义/定理/证明条件及题干—答案跨章同步：Shamir、线性秘密共享、译码、复杂度、RS | **已直接修订5份正式章节源码并增加独立数学回归；远端CI/成品PDF验收未通过** |
 | 3/5 | 数值题与矩阵：ElGamal星号题规范剩余元与解密、错误2-IPP指纹码的正式反例、Golay系统码证明；BCH/Huffman/Fitingof回归 | **已修订3份数学TeX、入库专项数据回归；远端CI与出版级编译仍未验收** |
-| 4/5 | 语言术语、残留草稿、索引、图表与TeX源码结构修补 | 待开始 |
+| 4/5 | 原著页码目录与正文章名、严格三列双语术语CSV、最近邻/似然索引、书内过程性译注、章节+TikZ递归检查器 | **已直接修订正式TeX、CSV及源级QA并纳入工作流；完整版XeLaTeX/PDF视觉仍待第5次实际验收** |
 | 5/5 | 数学脚本实际运行、整书XeLaTeX三轮及全页PDF视觉、洁净复编与CI阻塞核查 | 待开始 |
 
 ## 第1次已经实改的未修正文问题
@@ -83,3 +83,26 @@
 - 已直接从`chapters/ch7_1_4.tex`解析12条24位二元Golay生成行，穷举4096个码字；重量分布为`0:1,8:759,12:2576,16:759,24:1`。相应系统码证明已写回书末解答。
 - [Build changed math books #40184085720](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184085720)：discover作业failure、runner=null、steps=null，build skipped；新增`verify_remediation_data_round3.py`没有在此次远端job中实际运行，不得标记CI PASS。
 - [Check book catalog #40184283785](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184283785)：catalog作业failure、runner=null、steps=null。不能把没有执行步骤的失败简单归咎于目录脚本或本书数学问题。XeLaTeX/PDF视觉及洁净复编仍未验收。
+
+
+## 第4/5次：术语、源图、索引、中文行文和LaTeX结构（2026-10-25）
+
+本轮修订的是影响最终书稿阅读和能否被质检器正确接受的实际缺陷；不是只重写台账。明确区分发布文字与工程内的QA追踪文字，保留原著页码性质的索引不伪装成动态中文页码。
+
+### 已在正式源文件完成的修订
+
+- **EDIT-01｜`qa/verify_complete_source.py`真实假失败问题。** 原检查器递归遍历`main.tex`及二级input（章节+5个独立TikZ图），却将其总数与仅`chapters/*.tex`章节数量比较，存在176个合法被引文件对171个章节文件的误拒绝。现拆分`CHAPTER_DIR`和`FIGURE_DIR`，分别检查未引用章节与未引用插图，比较合集`all_chapter_tex|all_figure_tex`的准确总数，并在结果中分别报告章节/插图数量。另禁止跳转到未知目录源文件，不再把正常独立插图误记为异常。
+- **EDIT-02｜`chapters/prelims.tex`原书页码目录。** 原目录仍沿用早期译稿的6处旧标题，与现有实际章节不一致。已逐项同步：6.1.2 Shamir门限方案、7.1.4矩阵编码技术、7.3.1数字指纹的基础、7.3.2防诬陷码、7.3.3具有可识别亲本性质的码、8.1.3 Huffman最优码。原书印刷页码没有更动，仍清楚区别于中文重排页码。
+- **EDIT-03｜`TERMS.csv`格式与含义。** 233条原始术语记录存在3条重复英文词条（One-Time Pad、Affine Cryptosystem、Digital Signature）、7行只有2列、另2行备注中的字面逗号未经引号保护造成严格CSV多列。已移除重复并合并有价值备注，补齐空备注字段，将含逗号的备注加合法双引号，成为**230条互不重复、全部3列的合法UTF-8 CSV**。最大似然定义备注改成二元对称信道各位独立、翻转概率小于1/2时才等价于最近邻，最大后验另需码字先验假设。
+- **EDIT-04｜`chapters/index_zh_code.tex`英汉索引。** 修正第2次已正式区分最近邻和最大似然、但书末索引仍只有后者的前后不一致：新增`最近邻解码 (Nearest-neighbour decoding)`的原著印刷页196词条，索引现为**305个中文/英文主题词条**。母索引仍以可点章节标题跳转，条目数字明确为原著印刷页，不能冒充中文版准确页面位置。
+- **EDIT-05｜出版正文过程性残留。** `chapters/ch7_3_3.tex`曾把“先前译稿……本次将……”这样的工程修订过程写入书内脚注，现改为仅说明原著错误表格的数学证据；该节还将无信道模型的`最大似然`追踪说法换成`最近邻`（二者不可无条件混称）。`chapters/ch11_3_4_2.tex`删去“本轮另行实现……”一类过程叙述，保留椭圆曲线密文的可逐点计算结论。
+
+### 插图/索引与自动守护
+
+现有5幅独立可编辑TikZ图分别位于`figures/{elliptic_types,elliptic_addition,binary_symmetric_channel,prefix_code_tree,huffman_tree_example8_1_6}.tex`，源码中由相关章节独立input；附录斯特林图10.1在`chapters/ch10_3.tex`内由TikZ实现并有有效`\label{fig:stirling-step-bounds}`与`\ref{fig:stirling-step-bounds}`配对。无需插入图片文件或改变已核验数值。
+
+新增标准库Python脚本`qa/verify_remediation_editorial_round4.py`并接入`.github/workflows/build-pdf.yml`：校验CSV严格三列与英文字段唯一性、6处目录与章名、5个插图引用及章节/图片源级闭包修正、11个双语索引主题和至少305项索引、26条文献及选定发布章节的过程性语言。该脚本已入库，**并不意味着远端runner成功执行、全书XeLaTeX或PDF逐页视觉通过**。
+
+### 第5次保留事项
+
+第5次需要实际执行全部八轮和五次新增的Python数学/编辑回归、可用时GAP解释器自检、完整书稿三轮XeLaTeX、真实PDF逐页中文字体/插图/矩阵/页眉/引用/索引检查、独立洁净复编，并按实际作业步骤排查GitHub Actions在runner尚未分配时的失败。缺乏工具运行证据的项目继续标为未通过。第4次未创建本地PDF/ZIP，也未借改措辞新增原著数学M号。
