@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 新增M184—M187：原书最后4页索引编成304条英汉词条、11个章级跳转分组；图10.1重绘TikZ并校正积分推导。索引QA入CI；全书XeLaTeX/PDF视觉/独立复编未验收。
+**质检说明：** 数学勘误累计M187；376页源级覆盖，161个主稿引用与171个章节源文件已核对，新增完整源码和正式PDF双门禁及构建字体配置；Actions尚在分配运行器前失败，整书编译、PDF视觉和独立复编未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
