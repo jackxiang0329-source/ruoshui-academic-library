@@ -33,7 +33,7 @@ def main() -> None:
     pdf = Path(sys.argv[1]).resolve()
     assert pdf.is_file(), f"compiled book PDF not found: {pdf}"
     assert pdf.stat().st_size > 200_000, "PDF suspiciously small; likely incomplete"
-    for tool in ("pdfinfo", "pdftotext"):
+    for tool in ("pdfinfo", "pdftotext", "pdffonts"):
         assert shutil.which(tool), f"{tool} missing; install poppler-utils"
 
     info = command("pdfinfo", str(pdf))
@@ -50,6 +50,19 @@ def main() -> None:
     assert not re.search(r"^Encrypted:\s+yes", info, flags=re.MULTILINE), (
         "produced PDF must not be encrypted"
     )
+
+    # The final PDF must be self-contained on readers without TeX fonts.
+    font_listing = command("pdffonts", str(pdf)).splitlines()[2:]
+    assert font_listing, "pdffonts found no embedded book fonts"
+    for line in font_listing:
+        match = re.search(
+            r"\s+(yes|no)\s+(yes|no)\s+(yes|no)\s+\d+\s+\d+\s*$",
+            line
+        )
+        assert match, f"unrecognised pdffonts record: {line!r}"
+        assert match.group(1) == "yes", (
+            f"unembedded font in Chinese book PDF: {line}"
+        )
 
     extracted = command("pdftotext", "-enc", "UTF-8", "-layout", str(pdf), "-")
     clean = re.sub(r"\s+", "", extracted)
@@ -106,8 +119,15 @@ def main() -> None:
             "! Emergency stop.", "! Missing $ inserted.",
         ):
             assert severe not in log_text, f"fatal TeX log diagnostic: {severe}"
-        overfull_hboxes = len(
-            re.findall(r"Overfull \\hbox", log_text)
+        widths = [
+            float(x) for x in re.findall(
+                r"Overfull \\hbox \(([0-9.]+)pt too wide\)", log_text
+            )
+        ]
+        overfull_hboxes = len(re.findall(r"Overfull \\hbox", log_text))
+        assert all(width < 1.0 for width in widths), (
+            "overfull hbox >= 1pt in final XeLaTeX log: "
+            f"{sorted((x for x in widths if x >= 1.0), reverse=True)[:12]}"
         )
         missing_chars = len(
             re.findall(r"Missing character: There is no", log_text)
