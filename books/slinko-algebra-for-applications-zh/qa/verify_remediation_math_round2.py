@@ -165,6 +165,7 @@ def check_source_text() -> None:
     def tex(name: str) -> str:
         return (ROOT/"chapters"/name).read_text(encoding="utf-8")
     sharing = tex("ch6_1_2.tex")
+    linear_sharing = tex("ch6_2_2.tex")
     coding = tex("ch7_1_2.tex")
     number = tex("ch2_3_2.tex")
     rs = tex("ch7_2_2.tex")
@@ -174,6 +175,9 @@ def check_source_text() -> None:
     assert "相互独立、均匀随机" in sharing
     assert r"p^{\,k-1-r}" in sharing
     assert "先验概率分布" in sharing
+    assert r"\mathbf t\in F^k" in linear_sharing
+    assert "中\\emph{均匀随机}" in linear_sharing
+    assert "奇素数" in linear_sharing
 
     assert "定义 7.1.5（最近邻解码及最大似然解释）" in coding
     assert r"0\le\varepsilon<1/2" in coding
