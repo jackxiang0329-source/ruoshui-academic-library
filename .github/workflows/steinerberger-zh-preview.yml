@@ -1,0 +1,46 @@
+name: Steinerberger Chinese translation preview QA
+
+on:
+  push:
+    branches:
+      - translation/steinerberger-elegance-zh
+    paths:
+      - 'books/steinerberger-unreasonable-elegance-zh/**'
+      - '.github/workflows/steinerberger-zh-preview.yml'
+  pull_request:
+    paths:
+      - 'books/steinerberger-unreasonable-elegance-zh/**'
+      - 'books/catalog.json'
+      - 'CATALOG.md'
+      - '.github/workflows/steinerberger-zh-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_book_catalog.py --check
+
+  partial-book-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Chinese ElegantBook preview (XeLaTeX)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/steinerberger-unreasonable-elegance-zh
+          latexmk_use_xelatex: true
+          extra_system_packages: fonts-noto-cjk fonts-liberation fonts-dejavu-core
+          os: debian
+      - name: Upload private preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: steinerberger-elegance-zh-preview
+          path: books/steinerberger-unreasonable-elegance-zh/main.pdf
+          if-no-files-found: error
+          retention-days: 14
