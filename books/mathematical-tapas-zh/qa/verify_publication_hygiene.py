@@ -38,6 +38,17 @@ def reader_text(path: Path) -> str:
         lines.append(line)
     return "\n".join(lines)
 
+def expanded_text(path: Path, ancestors: tuple[Path, ...] = ()) -> str:
+    """Resolve nested TeX inputs to count all displayed problem macros."""
+    if path in ancestors:
+        raise ValueError(f"circular input: {path}")
+    s = reader_text(path)
+    return re.sub(
+        r"\\input\{([^}]+)\}",
+        lambda m: expanded_text(ROOT / m.group(1), ancestors + (path,)),
+        s,
+    )
+
 def main() -> int:
     errors = []
     main_tex = (ROOT / "main.tex").read_text(encoding="utf-8")
@@ -72,7 +83,7 @@ def main() -> int:
         numbers = []
         for file in files:
             numbers += [int(n) for n in re.findall(
-                r"\\tapaproblem\{(\d+)", reader_text(file))]
+                r"\\tapaproblem\{(\d+)", expanded_text(file))]
         missing = sorted(set(range(1, upper+1)) - set(numbers))
         doubled = sorted(n for n in set(numbers) if numbers.count(n) > 1)
         extra = sorted(set(numbers) - set(range(1, upper+1)))
