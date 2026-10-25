@@ -432,3 +432,10 @@
 脚本qa/verify_eight_pass_round5.py已提交主分支，并被加入.github/workflows/build-pdf.yml数学门禁。本轮严格区分四个层次：原文逐页读取、中文LaTeX公式/证明核对、独立有限代数核验、真实XeLaTeX与中译PDF视觉。前三者可给出源级阶段性证据，**远端Actions实际执行新脚本、完整中文版PDF、三轮编译、逐页排版、独立洁净复编尚没有成功验收**。
 
 **第6/8轮唯一承接范围：原著PDF物理第236—282页，绝不把第235页重复计入。**
+
+
+### 第5轮远端工作流实况（2026-10-25）
+
+- [Build changed math books 40174337499](https://github.com/jackxiang0329-source/math_tran/actions/runs/40174337499)：discover作业标记failure，但未获得runner且没有任何执行steps；build作业skipped。虽然已将round5脚本加入数学CI门禁，此次远端执行**不能记作回归脚本通过，也未进行XeLaTeX**。
+- [Check book catalog 40174560320](https://github.com/jackxiang0329-source/math_tran/actions/runs/40174560320)：catalog作业同样在没有runner与steps时失败，尚无实际目录脚本执行结果。
+- 本轮数学运算使用独立小规模穷举交叉验证了Golay4096个码字的完整重量分布、BCH128码字最小距离5与校验矩阵秩8、GF3的26个单错伴随式、GF2 Hamming的128个完美覆盖点、GF2/3/5的广义线性共享交维数。**算术交叉核验与自动化脚本在远端成功运行属于不同的验证层次。**
