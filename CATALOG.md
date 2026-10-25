@@ -16,7 +16,7 @@
 | [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/) | *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)* | Jean-Baptiste Hiriart-Urruty | 数学分析、线性代数、凸分析与最优化 | 两卷563个编号题已完成中文初译，第一卷333题、168提示、234个不同答案/评注题号的源结构已核对。第一卷全卷严审本轮将第317题凸C²整平面Monge–Ampère方程的二维Jörgens刚性证明补齐；使用全局Lewy坐标、Cauchy–Riemann方程、Liouville定理并给出全平面条件必要的严格凸半平面反例。第318、319题此前已补完整证明。整卷逐式、XeLaTeX及PDF出版级终验尚未完成。 |
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
-| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮续译进行中：卷首、第1—10章正文、第11章所有作者原印习题解答及26条参考文献已录至原印364页（PDF372页）；仅余原著索引PDF373—376页与终验。 |
+| [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。 |
 
 ## 二、逐书介绍与资源
 
@@ -157,9 +157,9 @@
 
 **内容简介：** 以整数与素数、密码学、群、有限域和多项式为数学基础，介绍秘密共享、纠错码、数字指纹与信息压缩；第二版含 GAP 计算实例、附录和习题解答。
 
-**翻译进度：** 第6/6轮续译进行中：卷首、第1—10章正文、第11章所有作者原印习题解答及26条参考文献已录至原印364页（PDF372页）；仅余原著索引PDF373—376页与终验。
+**翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 新增M172—M183：纠正原著错误校验矩阵/生成矩阵关系、漏项码字及BCH最小多项式，复核Huffman和Fitingof；专项QA已入CI，正式XeLaTeX/PDF视觉/整书终审均未验收。
+**质检说明：** 新增M184—M187：原书最后4页索引编成304条英汉词条、11个章级跳转分组；图10.1重绘TikZ并校正积分推导。索引QA入CI；全书XeLaTeX/PDF视觉/独立复编未验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
