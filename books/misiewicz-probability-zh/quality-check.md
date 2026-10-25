@@ -124,3 +124,9 @@
 - [ ] 逐定理、逐证明与书后第 9 章答案的严格数学交叉验证。
 - [ ] GitHub Actions runner 实际完成 XeLaTeX 编译并提供 PDF 审核证据。
 - [ ] 正式发行所需的版权许可（当前工程仅作私人研读）。
+
+## 第 3 批图形增强与 Actions 回读
+
+- 新增 `figures/ch03-cdf-step.tex`、`figures/ch03-cdf-jump.tex` 两幅 TikZ 矢量图；分别对应原著图 3.1 的左连续阶梯分布函数和图 3.2 的质量跳跃示意。图 3.3—3.7 仍待复绘。
+- 对正式提交 `c4d59b4af451c60b9446ba20bf9fef988c335fd1` 的远端 Actions 回读：[专项构建 run 40204473214](https://github.com/jackxiang0329-source/math_tran/actions/runs/40204473214)、[全书构建 run 40204473141](https://github.com/jackxiang0329-source/math_tran/actions/runs/40204473141)、[书目检查 run 40204473138](https://github.com/jackxiang0329-source/math_tran/actions/runs/40204473138) 均显示 `failure`。各作业未返回实际执行步骤；无法从该结果判定 LaTeX 是否可以编译，也没有可验收 PDF。
+- 远端源级抽样结构验证：21 个新章节文件均能读取；习题分段计数分别为 `10,7,13,14,25,6,11,6,5,5`，合计 **102**，从 154 连续到 255；章节中主要证明、枚举、公式环境均成对。**这是静态核验，不是 XeLaTeX 编译。**
