@@ -47,3 +47,10 @@
 - Q3：`figures/ch09-thomson-lamp.tex`、`figures/ch11-scotus-geometry.tex` 已提交。已比对原 PDF 第 109、119 页的图片结构，但离精确版式、权利清单及所有图像逐页验收仍有差距，Q3 继续阻塞。
 - Q4：术语表新增发散级数、阿贝尔求和、构造主义、双射、基数、可数、刘维尔常数等；中古历史文献与哲学引文需要第二轮独立对照。
 - Q5/Q6：新增 `qa/verify_ch09_ch11.py` 与远端工作流执行入口，但此批的真实 Runner/日志、XeLaTeX PDF 视觉验收尚未确认。**若后续 Actions 失败且 steps=[]，不得声称代码本身编译失败或者已通过测试。**
+
+## 本批远端工作流实况（第 4/6 批）
+
+- [Steinerberger Chinese translation preview QA 运行 #40209210957](https://github.com/jackxiang0329-source/math_tran/actions/runs/40209210957) 已结束，结论为 failure。
+- `validate-catalog` 和 `partial-book-pdf` 均报告 failure，GitHub Jobs API 返回两个作业的 steps 数量均为 **0**。未获得真实数学检验与 XeLaTeX 编译命令执行的步骤级证据。
+- **因此本批源级样本脚本已经写入 GitHub 并接入工作流，但不得记录为自动 CI 通过；更不得声称已生成或验收 PDF。**
+- 需要在能够启动作业并提供日志的远端 Runner 上重新运行之后，才能判断程序、TeX、字体与排版的实际错误位置。
