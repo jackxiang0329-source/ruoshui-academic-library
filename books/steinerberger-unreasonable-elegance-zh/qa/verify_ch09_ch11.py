@@ -63,7 +63,7 @@ def test_ch11() -> None:
 
     # For any fixed algebraic degree d, the Liouville tail beats q^{-d}.
     for d in range(1, 7):
-        n = d + 3
+        n = d + 4
         q_exponent = factorial(n)
         tail_exponent = factorial(n + 1)
         assert tail_exponent - d*q_exponent > 100
