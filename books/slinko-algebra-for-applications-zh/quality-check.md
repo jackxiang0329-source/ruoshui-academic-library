@@ -256,3 +256,9 @@
 R3-01：原书交错洗牌GAP程序最后引用未定义变量last，正式代码改为Order(PermList(lastrow))。R3-02：S_n奇偶置换各半须n≥2；S_1只有一个偶置换，恒等置换的空乘积证明不再依赖不存在的对换。R3-03：S_n的非交换性须n≥3；GL_n(R)非交换性习题须n≥2。R3-04：模n加法元素i=0的阶为1，原书公式虽正确，但证明除以i不能覆盖零元，现已单独证明。R3-05：短Weierstrass方程Y²=X³+aX+b的点群公式须char(F)≠2且判别式非零；原著任意域的说法在特征2时公式失效。R3-06：Hasse界只约束点数，GF(3)上非奇异短式曲线的点数经穷举只有1、4、7；界内N=2未必能由本书短式模型实现，这不反驳一般Weierstrass模型的存在性。R3-07：第4章域的F7公理明确1≠0，单位元须对所有域元素起作用。
 
 独立算术检查：S_1—S_6的873个置换、n=2…100范围内5049个模加法元素、54个交错洗牌参数、GF(3)/GF(5)/GF(7)的68条非奇异短式椭圆曲线及35064组三点结合律；另核算GF(11)教材椭圆曲线加法与GF(5)的6点实例。原著物理页105、108、117、129、133、141已额外查看实际图像。新增 qa/verify_eight_pass_round3.py 已入主分支并接入工作流；脚本是否真正被Actions执行成功、完整中文版PDF三轮XeLaTeX、实际逐页视觉及洁净环境复编均不能冒称已通过。第4/8轮仅审校物理第142—188页。
+
+
+### 第3轮Actions作业凭证
+
+- [Build changed math books 40172578223](https://github.com/jackxiang0329-source/math_tran/actions/runs/40172578223)：discover未分配runner也没有步骤，最终失败；build跳过。第3轮的Python QA文件已经接入工作流，但没有在该次作业获得执行PASS凭据。
+- [Check book catalog 40172783137](https://github.com/jackxiang0329-source/math_tran/actions/runs/40172783137)：catalog同样在无runner、无step时失败。严格区分平台执行失败与脚本数学/LaTeX质量结论。
