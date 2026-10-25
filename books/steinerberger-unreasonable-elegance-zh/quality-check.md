@@ -33,3 +33,9 @@
 - Q3：新增 ch07 抽屉与友谊图及 ch08 托里拆利圆柱图；史料图、几何级数面积图及数值散点图仍未完整接入，且不存在成功 PDF 渲染的一对一视觉核验。
 - Q4：文字译稿为中文初译，相关数学术语已写入 `terminology.md`；仍待跨章中文、原印引用与历史译名二校。
 - Q5/Q6：截至本次核查，远端预览任务此前已多次报告 failure 且 job steps 为空；不能推定代码编译结果。新增回归脚本仅保证具备可运行的源检验入口，仍须未来的真实 CI 成功日志、XeLaTeX 成品 PDF 与洁净复编证据。此项继续阻塞。
+
+## 本轮远端执行结果补记（2026-10-25）
+
+- [预览 Actions run 40207327409](https://github.com/jackxiang0329-source/math_tran/actions/runs/40207327409)：结论 failure。`validate-catalog` 和 `partial-book-pdf` 均返回 failure，且 GitHub Jobs API 对两个作业返回零条执行步骤（`steps=[]`）。
+- 目前没有证据证明 `qa/verify_ch07_ch08.py` 已实际运行，更不能证明官方 ElegantBook XeLaTeX 成品 PDF 构建成功。不能由这个无步骤状态反推 TeX 内容本身是否存在错误。
+- 保持 Q5（视觉）与 Q6（远端可复现构建）为**阻塞**；Q2（数学）仍需逐式独立与图形验收。下一轮应优先取得有效 runner 日志，再定位真实故障。
