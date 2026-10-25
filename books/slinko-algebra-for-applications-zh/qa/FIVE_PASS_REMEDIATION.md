@@ -188,3 +188,20 @@
 **GitHub实时核验：**[Build changed math books #40194375347](https://github.com/jackxiang0329-source/math_tran/actions/runs/40194375347) 于本批次推送后依旧显示 `discover=failure`、`runner_id=0`、`steps=[]`，依赖的 `build=skipped`。这份报告代表**实际程序未运行**，并非新增测试失败证据。此阻塞已在 [Issue #38](https://github.com/jackxiang0329-source/math_tran/issues/38) 跟踪，账户/工作流管理员需先检查 Actions 运行权限、用量限制和相关错误提示；具体根因仍未确认。
 
 **未获通过的验收项保持不变：**整套数学/源码QA的私库实跑、真实GAP、整书三轮XeLaTeX、两份完整洁净PDF复编、中文全部实页逐页视觉。恢复runner后须下载保存的JSON报告，对照具体 `FAIL` 或 `SKIP` 逐项修订；不得将此次合成自测或提交本身标记为整书质量通过。
+
+
+## 第九章书内 GAP 程序与随书辅助脚本一致性修复（2026-10-25）
+
+本次发现八轮之后仍有一处**正式出版正文与可运行辅助脚本脱节**：第9.2.3节的三个 verbatim 代码样例仍采用 INT_CHAR、CHAR_INT 等历史写法，而此前已修的随书辅助文件 gap/letter_number.g 使用 IntChar、CharInt。读者照书本代码手动输入，与直接 Read("gap/letter_number.g") 的成功路径不一致，属于书内实际可运行性缺陷，不可仅以辅助脚本正确判正文已修。
+
+- **正文实际改动**：chapters/ch9_2_3.tex 的 LtoN、NtoL、LtoN1 三段代码改为 IntChar / CharInt，统一整数/字符类型检查、非法字母返回值和取模括号；其他两段 NtoL1、CNtoL1 保持与辅助脚本同一规则。书内新增针对GAP标准接口的译校注，不修改原书加密计算结论。
+- **新增源级和运行级回归**：qa/verify_appendix_gap_listings.py 只从**真实书稿 TeX 的五个 verbatim 定义**逐一提取源码，不以随书辅助文件代替；强制恰有5个定义、无旧名称、输入类型/编码范围一致。若有真正 GAP 解释器，直接在单次 gap -q 会话执行五段书中定义，并核验全部26个 A=0/A=11 往返、负数模26、两位块完整示例；没有GAP时明确SKIP且只标记静态检查。
+- **验收器阻止虚假 GAP PASS**：qa/run_publication_acceptance.py 对 verify_remediation_gap_round1.py 和新 verify_appendix_gap_listings.py 分别要求来自实际解释器路径的特定成功标识；Python进程退出码为0但未获得标识、也未明确输出SKIP时，记录FAIL并拒绝继续。qa/verify_acceptance_runner_reporting.py 已加入“模拟零退出但没有GAP执行证明必须失败”的回归案例。
+- **已从GitHub回读静态核验**：五个书内函数代码块各出现且仅出现一次，合规接口和输入检查存在，旧命令已从正式程序中清除；新增QA源码和验收器两种真实执行标识均在main可读。**这一结论不是在真实GAP中执行完毕的凭证**。
+
+对应提交：[1be8c9f](https://github.com/jackxiang0329-source/math_tran/commit/1be8c9f0efd09d7a546eebb13b2d4c253fa9a48f)、
+[cc869c9](https://github.com/jackxiang0329-source/math_tran/commit/cc869c95353bc3c311b56184898fc408ce422069)、
+[dbf96eb](https://github.com/jackxiang0329-source/math_tran/commit/dbf96eb3fbf9d87cfff77dc18e63ee99d91488d4)、
+[a8b8a1f](https://github.com/jackxiang0329-source/math_tran/commit/a8b8a1f494a0b4482ac73d61ff47c737e4bb53a6)。
+
+截至此批次 [Build changed math books #40195165027](https://github.com/jackxiang0329-source/math_tran/actions/runs/40195165027)：discover=failure、runner_id=0、steps=[]，build=skipped；无法凭此认定 GAP、全套Python数学脚本或XeLaTeX已执行。Issue [#38](https://github.com/jackxiang0329-source/math_tran/issues/38) 仍跟踪。**整书3轮XeLaTeX、两份洁净复编、完整中文PDF全页视觉与正式出版签署继续未完成**。本批不提供额外PDF/ZIP、不改原书数学勘误M001—M206的累计编号。
