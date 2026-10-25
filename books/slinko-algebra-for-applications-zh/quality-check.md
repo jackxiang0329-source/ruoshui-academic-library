@@ -182,3 +182,11 @@
 - M194：补完整 Huffman 最优性交换引理之后的收缩—展开证明，建立 $\mathrm{AB}(T)=\mathrm{AB}(T')+p_x+p_y$，递归保证两最小概率合并全局最优。
 - 回归测试：新建 qa/verify_ch8_compression_proofs.py；独立对 2—6 叶满二叉树构型与 Huffman 结果作小型穷举，同时在 $1\le n\le7$ 对全部 254 个二元词验证 Fitingof 排名、逆排名、前缀和往返；源码锚点防止这批修订无意丢失。接入 .github/workflows/build-pdf.yml。本批没有生成本地成品 PDF。
 - 验收边界：独立小规模 Python 运算不代表在 GitHub Actions 真实执行全部 QA；完整 XeLaTeX、PDF 逐页人工质量审查和干净克隆后复编还未验收。
+
+
+### M192—M194 提交后运行证据核实（2026-10-25）
+
+- 数学审校的独立 Python 穷举共检查 $\sum_{n=2}^6 4^n=5456$ 组 2—6 符号整数权重配置，Huffman 合并代价全部等于逐种满二叉树深度多重集的独立最优值；对 $n=1,\ldots,7$ 的全部 $\sum_{n=1}^7 2^n=254$ 个二元词，Fitingof 组合序数、逆序数及完整码字单射／前缀性往返一致。新专项脚本中包含同类检验、源码锚点与边界反例。
+- 构建工作流 [40164646926](https://github.com/jackxiang0329-source/math_tran/actions/runs/40164646926) 在提交第 8 章检验调用后触发，结论 failure；discover 作业 ID 121083095747 未返回 steps，build 作业 ID 121083102111 为 skipped。不能称新 QA、XeLaTeX 或 PDF 预检已经远端执行。
+- 目录检查 [40164767447](https://github.com/jackxiang0329-source/math_tran/actions/runs/40164767447) 的 catalog 作业 ID 121083453514 亦为 failure 且 steps 未返回；不能据此定位本书 LaTeX 逻辑缺陷。应由仓库所有者在 GitHub Actions 页面检查账户或运行器限制。
+- M194 已同步至 books/catalog.json、CATALOG.md 和项目 README。原著 376/376 页源级覆盖、真实 PDF 尚未复编与视觉验收的判定均维持。
