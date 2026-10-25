@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 数学勘误累计 M199：新增第6章 Shamir 取点、理想秘密共享定义、线性矩阵非退化条件和非理想性完整证明二审 M195—M199，已以 840 个小有限域矩阵独立穷举授权/隐私边界。此前第7—8章 Q2 也有已入库修订。376页中文LaTeX源级覆盖完成；Actions 未成功进入脚本步骤，整书 XeLaTeX、PDF 逐页视觉与独立洁净复编尚未验收。
+**质检说明：** 数学勘误累计 M204：本轮第5章多项式与有限域规范定理数学二审 M200—M204，已修复不可约定义、欧几里得首一规范、零多项式次数、最小多项式非零前提及逆多项式唯一性；独立验算3156个有限域函数表、128个置换逆及725组多项式最大公因式。第6章 M195—M199 和第7—8章既有勘误仍保留。全376页中文LaTeX源级覆盖完成；Actions 执行与整本 XeLaTeX/PDF 实页及洁净复编仍待通过。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
