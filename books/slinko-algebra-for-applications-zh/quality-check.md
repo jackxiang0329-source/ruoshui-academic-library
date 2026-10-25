@@ -371,3 +371,12 @@ R7-05／物理286—289页：附录B的4×5矩阵RREF实际主元列1、2、4，
 R7-06／物理292—329页：再次核验第2007素数17449、前六素数积加一30031、133整除归纳、模26与模68的CRT解类35+884k、二进制1100101等于十进制101、RSA模143、斐波那契n=1—149、四组十五数码置换及群元素阶。对先前已记录的原书数学错误不重复增加M编号。
 
 新建标准库回归 qa/verify_eight_pass_round7.py 并接入.github/workflows/build-pdf.yml；源级核对与独立数学算术检查不应被称为GitHub Actions已执行PASS，更不能代替成功生成全书中文版PDF、完成各页版心/文字/字体/插图视觉审查与洁净复编。至此从原著物理页1连续登记329/376页，**第8轮唯一范围330—376，不把第329页重复计入。**
+
+
+### 第7轮GitHub Actions真实执行情况（2026-10-25）
+
+- [Build changed math books 40176436434](https://github.com/jackxiang0329-source/math_tran/actions/runs/40176436434)：discover作业报告failure，但runner为null，steps为null；build跳过。即使第7轮QA源码已注册到workflow，也**未取得其在远端实际执行成功**的证据，不能标为CI数学PASS或完整XeLaTeX编译成功。
+- [Check book catalog 40176811321](https://github.com/jackxiang0329-source/math_tran/actions/runs/40176811321)：catalog作业同样failure且没有runner和steps，不能据此断言目录数据脚本自身是失败原因。
+- 本轮独立核算已经验证：附录B的4×5矩阵RREF为教材所列，范德蒙德n=2—4共775组矩阵和变式公式吻合，Stirling公式n=1—500的明确数值误差界成立，两个十五数码题共4个局面的奇偶分别为[奇,偶]和[偶,奇]，Fibonacci改正后的两个不等式对n=1—149均成立。**这些是隔离数值复核，不是远端第7轮Python QA脚本完整执行通过**。
+- 原PDF物理287、314、325页在独立的PDF页面渲染中查看；第314页的原版答案自身使用非严格f_n≤2f_(n−1)，佐证此前中文译稿答案沿用严格小于造成的跨章节错误；第325页原书还保留11个奇置换乘积最终误写偶的旧错。
+- 下一轮330—376页将完成原书八轮的源级检查总覆盖，但完整中译PDF的逐页视觉终审、三轮XeLaTeX和ZIP洁净复编仍需实际成功证据，不得将未执行的步骤写为通过。
