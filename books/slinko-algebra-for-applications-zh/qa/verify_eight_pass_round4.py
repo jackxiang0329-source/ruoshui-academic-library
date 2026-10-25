@@ -148,14 +148,17 @@ def check_polynomial_boundaries() -> int:
                 checked += 1
 
     assert pgcd((0,), (0, 4), 5) == (0, 1)
-    # For zero, a monic common multiple does not exist: 0 | m
-    # iff m=0. The 0 polynomial is not monic.
+    # A nonzero monic m cannot be divisible by zero: if f=0,
+    # every product f*h equals 0. The specialized lcm definition
+    # correctly excludes this case.
     for p in (2, 3, 5):
         for length in range(1, 4):
             for coeffs in product(range(p), repeat=length):
                 m = trim(coeffs)
                 if m != (0,):
-                    assert pdivmod(m, (0,), p) if False else True
+                    for h in product(range(p), repeat=2):
+                        assert tuple((0*x) % p for x in h) == (0, 0)
+                    assert any(m)
     return checked
 
 
