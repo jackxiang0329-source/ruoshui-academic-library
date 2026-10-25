@@ -624,3 +624,17 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 新增`qa/verify_remediation_editorial_round4.py`并加入`.github/workflows/build-pdf.yml`。实际GitHub原文件读取复核：230条严格三列且英文键唯一；6个原书目录标题与6个对应\subsection名完全匹配；11个英汉索引组、305条词项；书末文献数26。独立用XeLaTeX编译单页ctexbook/TikZ椭圆曲线小样，再通过pdftotext和PNG渲染查看，确认中文图题自动编号一次、两曲线正常且无小样横向溢出。**这是一页临时测试，并非全书中文PDF已排版审校成功**。
 
 本阶段没有改变原著勘误M001—M206的数量，没有交付本地PDF/ZIP。当前五次修复进度4/5。最后第5次以实际执行全部专项Python脚本、GAP解释器（如可用）、三轮XeLaTeX、所有中文版PDF实页字体/公式/图注/索引视觉及GitHub Actions真实runner步骤和洁净复编为验收目标；阻塞项目必须保留真实失败/未执行状态，不可标为PASS。
+
+## 八轮源级审校后五次遗留修复第5/5次：可执行出版验收门禁与现实阻塞（2026-10-25）
+
+第五次实际修订三项源码：
+
+1. `main.tex`从此前仅有“原书目录（保留印刷页码）”增设`\renewcommand{\contentsname}{中文版目录}`和`\tableofcontents`，后者根据中文重排真实页码产生带内部链接的目录。`qa/verify_complete_source.py`新增一处且仅一处中文动态目录及其相对正文/原书目录位置的强制检查。
+2. `qa/verify_compiled_pdf.py`成品PDF验收新增“中文版目录”真实提取文本、相邻`.log`文件必须存在、最后一次XeLaTeX仍出现未解析引用或要求重跑时必须失败。此前仅用PDF主要章节/索引出现与否即可声称preflight PASS，缺少中文版动态页码/编译日志终验前提。
+3. 新增`qa/run_publication_acceptance.py`：实际逐个执行源码/数学回归；由干净原稿复制两份，在各自独立目录依次跑3轮XeLaTeX，总计6轮；每份用`verify_compiled_pdf.py`验收、对比`pdfinfo`页数和`pdftotext`内容hash。支持`--require-gap`严格要求GAP解释器和`--qa-only`局部检查；一旦失败返回非零、报告出错命令，不会把SKIP/不可用称作PASS。
+
+**本次实际执行的独立XeLaTeX小样**：在当前容器连续三次编译一个ctexbook前言/双目录/章节/超链接的独立四页样张，全部成功。PDF A4 595.28×841.89pt，共4页，pdftotext有原书目录、中文版目录与正确按译稿重新排版的章节页码；最后日志无未解析交叉引用；pypdf读取到5个书签层级元素与中文版目录页6个内部链接。它只能证明新增动态目录机制，而不表示全书完成三轮构建或逐页视觉验收。
+
+**仍未完成的真实验收**：该数学译稿存于私有GitHub仓库，当前运行容器无法解析github.com而无法检出171章源+5幅图；没有GAP命令；整书的全部Python回归、真实GAP、两套洁净XeLaTeX、实际编译的完整中文PDF/逐页视觉均未运行。已通过GitHub插件实际重新触发此前失败的[Actions构建40189783532](https://github.com/jackxiang0329-source/math_tran/actions/runs/40189783532)，GitHub记录attempt2但discover依旧failure、build skipped、runner=null、steps=null。这是目前的远端执行阻塞，不能归咎于尚未执行的数学或XeLaTeX脚本，也不可能证明它们已经通过。
+
+五次实际源代码修复行动进度5/5；出版级验收状态**未通过、尚有阻塞**。本轮继续只向GitHub推送源码/质检记录，不交付临时四页样张、不生成或声称整书PDF/ZIP。全部文件见`qa/FIVE_PASS_REMEDIATION.md`，需在有真实runner与可访问私库的环境执行`python3 qa/run_publication_acceptance.py --require-gap --report acceptance.json`再逐项处理真实失败。
