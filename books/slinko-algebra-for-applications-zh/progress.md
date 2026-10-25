@@ -424,3 +424,17 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 **仍未完成的真实验收**：该数学译稿存于私有GitHub仓库，当前运行容器无法解析github.com而无法检出171章源+5幅图；没有GAP命令；整书的全部Python回归、真实GAP、两套洁净XeLaTeX、实际编译的完整中文PDF/逐页视觉均未运行。已通过GitHub插件实际重新触发此前失败的[Actions构建40189783532](https://github.com/jackxiang0329-source/math_tran/actions/runs/40189783532)，GitHub记录attempt2但discover依旧failure、build skipped、runner=null、steps=null。这是目前的远端执行阻塞，不能归咎于尚未执行的数学或XeLaTeX脚本，也不可能证明它们已经通过。
 
 五次实际源代码修复行动进度5/5；出版级验收状态**未通过、尚有阻塞**。本轮继续只向GitHub推送源码/质检记录，不交付临时四页样张、不生成或声称整书PDF/ZIP。全部文件见`qa/FIVE_PASS_REMEDIATION.md`，需在有真实runner与可访问私库的环境执行`python3 qa/run_publication_acceptance.py --require-gap --report acceptance.json`再逐项处理真实失败。
+
+
+## 出版五项硬性标准首批实改（2026-10-25）
+
+用户正式要求：①删除书内所有草稿/工程语言；②术语正确并前后一致；③符合中文自然阅读习惯；④LaTeX设计优美封面；⑤完整中文PDF达到出版要求。统一检查依据为 qa/PUBLICATION_STANDARD.md。
+
+**本批已推送、可从GitHub回读的正式书稿更改：**
+
+- 新增 chapters/cover.tex 并由 main.tex 在 frontmatter 之前引入。深蓝/暖金配色、原创数学点阵与细线纹样全部为TikZ矢量绘制；无外部图文件、无虚构译者名或中文版官方出版社信息。局部独立样张真实连续两次XeLaTeX得到1页A4，PNG视觉检查过，字体emb=yes，日志未见缺字/溢出。这不是整书编译通过。
+- 已从仓库按目录顺序检查172份章节/附录/索引TeX的明确过程性词语，直接更正19份不同章节中的“本译稿”“旧译稿”“在PDF目检后再二审”之类不宜给读者看的叙述；保留数学勘误和原作者原始前言。本批还润色数论算法复杂度、纠错码、信息压缩开篇句子。
+- TERMS.csv规范“里德—所罗门码”“霍夫曼码”“霍夫曼最优码”“斯特林公式”；第7.2.2/8.1.3节标题、原书页码目录、英汉索引同步，避免“Stirling公式”和“Reed–Solomon码”等混写。规范不意味着全书人工语义/语言校审已终验。
+- 新增 qa/verify_publication_language.py 对所有读者可见TeX的草稿残留、关键术语跨文件对应、书内矢量封面和动态中文目录进行自动门禁； qa/verify_compiled_pdf.py 进一步核验**实际生成的PDF首页**存在书名、作者与中文版标识。此自动检测尚未取得远端runner真实PASS证据。
+
+**不能声称完成的验收**：整书全部Python/GAP脚本成功、完整中文版XeLaTeX三轮稳定编译、两份洁净复编与PDF一致性、全书每页中文内容和公式/图片视觉签署、中文版真实页码索引，以及印厂具体印前规格和发行权限核验。现有Actions job曾持续在runner_id=0、steps=[]状态下失败；恢复后必须按qa/PUBLICATION_STANDARD.md逐项留证。
