@@ -37,13 +37,13 @@ gap> counter := 1;
 1
 gap> currentPrime := 2;
 2
-gap> while counter < 5000 do;
+gap> while counter <= 5000 do
 > biggerPrimes[counter] := currentPrime;
 > counter := counter + 1;
 > currentPrime := NextPrimeInt(currentPrime);
 > od;
 \end{verbatim}
-\tnote{此段是忠实保留原书程序，但原印循环条件 \texttt{counter < 5000} 仅会写入前 $4999$ 个素数，并不是声称的 $5000$ 个。要取得前 $5000$ 个应改为 \texttt{counter <= 5000}。另 \texttt{while ... do;} 中的分号是否被当前 GAP 解释器接受须实测；按通常语法应为 \texttt{while ... do}。}
+\tnote{原书循环条件为 \texttt{counter < 5000}，计数器由 $1$ 起算，只能写入前 $4999$ 个素数。现已在正式 GAP 代码中改为 \texttt{counter <= 5000}，并使用标准的 \texttt{while ... do} 写法。第 $5000$ 个素数为 $48611$，可据此核对输出列表终点。}
 
 \texttt{RemInt(n,m);} 与 \texttt{QuoInt(n,m);} 分别给出 $n$ 除以 $m$ 的余数与商。例如：
 \begin{verbatim}
@@ -72,8 +72,28 @@ gap> Gcdex(123456789,987654321);
 rec( gcd := 9, coeff1 := -8, coeff2 := 1,
      coeff3 := 109739369, coeff4 := -13717421 )
 \end{verbatim}
-其中可以取 $m=\texttt{coeff1}$、$n=\texttt{coeff2}$；另一组
-$\texttt{coeff3},\texttt{coeff4}$ 同样满足贝祖等式。
+其中 $m=\texttt{coeff1}$、$n=\texttt{coeff2}$
+是贝祖方程 $ma+nb=\gcd(a,b)$ 的一组特解。
+但 \emph{\texttt{coeff3},\texttt{coeff4} 并不是另一组满足同一贝祖等式的系数}；
+它们满足的是齐次关系
+\[
+\texttt{coeff3}\,a+\texttt{coeff4}\,b=0.
+\]
+例如
+\[
+-37\cdot108+5\cdot801=9,\qquad
+89\cdot108-12\cdot801=0.
+\]
+因而可通过添加该齐次解的整数倍，得到新的贝祖系数：
+\[
+(m,n)=(\texttt{coeff1},\texttt{coeff2})
++k(\texttt{coeff3},\texttt{coeff4}),\qquad k\in\mathbb Z.
+\]
+\tnote{原著原文称后两个系数也满足贝祖等式，与精确算术矛盾。
+另一组整数同样有
+$-8\cdot123456789+987654321=9$，但
+$109739369\cdot123456789-13717421\cdot987654321=0$。
+故本译稿正式正文区分非齐次特解与齐次方向向量。}
 
 最小公倍数通过 \texttt{LcmInt(m,n);} 计算：
 \begin{verbatim}
@@ -88,7 +108,9 @@ gap> Phi(2^15-1); Phi(2^17-1);
 131070
 \end{verbatim}
 
-中国剩余定理保证，对于相应的模数与同余条件，存在一个最小的非负解
+若正模数 $n_1,\ldots,n_k$ 两两互素，
+中国剩余定理保证下面的同余方程组有唯一的模
+$n_1\cdots n_k$ 解类，因而存在一个最小的非负解
 \[
 N\equiv a_1\pmod{n_1},\quad
 N\equiv a_2\pmod{n_2},\quad\ldots,\quad
@@ -99,7 +121,11 @@ N\equiv a_k\pmod{n_k}.
 gap> ChineseRem([5,7],[1,2]);
 16
 \end{verbatim}
-\tnote{任意模数下的同余方程组不一定相容；通常需模数两两互素，或者余数满足各模数最大公因数的相容条件。原书“存在”的叙述隐含了这些条件。}
+\tnote{原书未写明同余方程组相容条件。
+在模数不两两互素时，可解的充要条件是
+$a_i\equiv a_j\pmod{\gcd(n_i,n_j)}$ 对所有 $i,j$ 成立；
+例如 $N\equiv0\pmod2$ 与 $N\equiv1\pmod2$
+无公共解。正文已明确两两互素的标准充分条件。}
 
 GAP 不会自动完成任意进制之间的转换。可以使用 $p$ 进数包，也可以编写小程序。例如，把 $120789$ 转换为二进制：
 \begin{verbatim}
@@ -111,7 +137,7 @@ gap> rems := [];
 [ ]
 gap> pos := 1;
 1
-gap> while n > 0 do;
+gap> while n > 0 do
 > rems[pos] := RemInt(n,base);
 > n := QuoInt(n,base);
 > pos := pos + 1;
