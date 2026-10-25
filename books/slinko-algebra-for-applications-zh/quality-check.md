@@ -200,3 +200,10 @@
 - 完美保密语义：保密意味着不改变先验分布，而非把先验偏斜强行变为等概率。选定秘密时必须按条件均匀抽样合法随机向量。
 - QA：新增 qa/verify_ch6_perfect_ideal_boundary.py；独立模 2／模 3 穷举 840 个非退化矩阵，每个用户联盟均测试恢复与条件秘密原像计数；另检查模 5 Shamir、bit 长度等号、零秘密行。工作流已接入此项，但\emph{远端脚本实际执行成功不等于文件已提交}。
 - 当前状态：本书仍处于 376 页中文 LaTeX 源级完成、数学全书审校进行、整书 PDF 真实三轮编译／逐页视觉／独立洁净复编与 GitHub Actions 成功均待验收。
+
+
+### M195—M199 最新 Actions 核验（2026-10-25）
+
+- 第6章零秘密行、理想性与矩阵 QA 进入构建清单后的 [Build changed math books 40166605990](https://github.com/jackxiang0329-source/math_tran/actions/runs/40166605990)：最终为 failure，其中 discover 作业未提供运行器执行步骤，build 作业 skipped。说明尚未实际进入 Python 验证或 XeLaTeX 编译。
+- [Check book catalog 40166701941](https://github.com/jackxiang0329-source/math_tran/actions/runs/40166701941)：同样 failure，catalog 作业无实际步骤记录；不足以判断目录生成脚本有无逻辑错误。
+- 本轮所有数学修订、840 个小矩阵独立计算结论、Shamir 反例和 QA 源码均已提交 main；**不能把独立手工／隔离 Python 计算冒称远端 CI 完成**。后续依然需要实际运行 3 次整书 XeLaTeX，得到真实 PDF 并逐页核验，以及洁净环境完整复编。
