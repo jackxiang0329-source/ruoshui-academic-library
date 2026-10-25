@@ -93,3 +93,10 @@
 - 新增可复验回归：qa/verify_eight_pass_round1.py，使用标准库，已作为新增步骤加入.github/workflows/build-pdf.yml。本轮完整数学源稿及回归脚本均已推送main。
 - **尚不通过/未证明通过**：GitHub Actions实际执行新脚本，三轮全本XeLaTeX，中文版PDF全部页面的溢出、缺字、图表、注释和页码视觉检查，以及洁净克隆独立复编。上述条件未获实际成功结果前，不得宣称出版级整轮终验全绿。
 - 第二轮从**物理PDF第48页**开始，接续第1.4节剩余内容；不可把第47页以前的工作重复算入第二轮。
+
+
+### 第1轮工作流实际执行核验（2026-10-25）
+
+- 与新轮次回归挂钩的 GitHub Actions Build changed math books [40168207166](https://github.com/jackxiang0329-source/math_tran/actions/runs/40168207166)：discover作业结论为failure、无实际step列表；build作业为skipped。**没有依据认为新Python脚本已在该远端作业执行成功，更没有整书PDF的成功编译。**
+- Check book catalog [40168475581](https://github.com/jackxiang0329-source/math_tran/actions/runs/40168475581)：catalog作业failure且无step列表，无法从该失败推出目录文件逻辑错误或成功。
+- 第1轮源代码修复与逐页索引存于main分支，物理第48页是唯一后继起点。若后续Actions恢复，须补跑当前回归和编译、PDF页图审阅，不得把未执行步骤的工作流当作真实质检凭证。
