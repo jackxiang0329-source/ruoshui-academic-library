@@ -347,3 +347,10 @@
 已将第4轮脚本注册至.github/workflows/build-pdf.yml。**本轮的数学源级核查与实际中文版PDF的47页视觉质检是两项工作**：当前尚无全书XeLaTeX成功生成的真实PDF，因此未对中译PDF版心、图表、页码、注释作真实逐页通过判定；Actions是否执行脚本及干净环境复编亦需工作流实证。
 
 **第5/8轮的唯一物理页范围为189—235，第188页不重复计入。**
+
+
+### 第4轮GitHub Actions真实执行状态（2026-10-25）
+
+- 构建 [Build changed math books 40173443637](https://github.com/jackxiang0329-source/math_tran/actions/runs/40173443637) 的discover作业failure，但无runner、无实际steps；build作业skipped。因此虽然 qa/verify_eight_pass_round4.py 已接入工作流，**没有证据表明该次运行真正执行Python代码或XeLaTeX**。
+- [Check book catalog 40173524476](https://github.com/jackxiang0329-source/math_tran/actions/runs/40173524476) 的catalog作业同样未分配runner、没有实际steps而失败；不能据此证明目录数据存在具体逻辑错误，亦不能标记目录验证通过。
+- 第4轮独立算术另核对：有限域二次剩余判据111组、三种底域短多项式最大公因式16415对、有限维矩阵基表示1599组，以及GF(7) k=3/n=4秘密共享343组多项式参数下16个联盟共2038种份额观测，均与所订正数学公式一致。此为隔离数学计算结果，而非远端CI成功证据。
