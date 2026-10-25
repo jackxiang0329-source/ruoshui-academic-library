@@ -12,7 +12,7 @@
 | 2/5 | 定义/定理/证明条件及题干—答案跨章同步：Shamir、线性秘密共享、译码、复杂度、RS | **已直接修订5份正式章节源码并增加独立数学回归；远端CI/成品PDF验收未通过** |
 | 3/5 | 数值题与矩阵：ElGamal星号题规范剩余元与解密、错误2-IPP指纹码的正式反例、Golay系统码证明；BCH/Huffman/Fitingof回归 | **已修订3份数学TeX、入库专项数据回归；远端CI与出版级编译仍未验收** |
 | 4/5 | 原著页码目录与正文章名、严格三列双语术语CSV、最近邻/似然索引、书内过程性译注、章节+TikZ递归检查器 | **已直接修订正式TeX、CSV及源级QA并纳入工作流；完整版XeLaTeX/PDF视觉仍待第5次实际验收** |
-| 5/5 | 数学脚本实际运行、整书XeLaTeX三轮及全页PDF视觉、洁净复编与CI阻塞核查 | 待开始 |
+| 5/5 | 出版验收工具链、中文版自动目录、两份洁净三轮编译及PDF核验；GitHub Actions重试及阻塞登记 | **第五次已实施源码修订和三轮XeLaTeX目录小样实测；全书QA/GAP/整书PDF/独立复编仍因私库下载与运行器问题未通过，必须保留阻塞** |
 
 ## 第1次已经实改的未修正文问题
 
@@ -120,3 +120,35 @@
 - 构建作业 [Build changed math books #40186817133](https://github.com/jackxiang0329-source/math_tran/actions/runs/40186817133)：discover=failure，runner=null，steps=null；build=skipped。此次没有真正执行新加入的`verify_remediation_editorial_round4.py`或整书XeLaTeX。
 - 目录作业 [Check book catalog #40186969294](https://github.com/jackxiang0329-source/math_tran/actions/runs/40186969294)：catalog=failure，runner=null，steps=null；不能因尚未分配执行器的失败把修订的CSV、数学源码或索引逻辑记为测试失败，也不能标记为CI通过。
 - 与上述不同的是已确实本地运行独立XeLaTeX/ctexbook/TikZ微型样例并经PNG可视检查，图题自动编号和双椭圆曲线小样无异常；全部六对目录标题及230个CSV术语/305索引词条已由GitHub最终内容读取复核。真实全书三轮编译与逐页验收严格留待第5次。
+
+
+## 第5/5次：实际质量验收、工具链修订和未解除的阻塞（2026-10-25）
+
+**本次已实施且推送正式GitHub源码，不仅是文档更新：**
+
+- **PUB-01：真实中文版目录缺失。** 原`main.tex`只有按英文原著印刷页码抄录的手工目录`chapters/prelims.tex`，没有随新版中文排版变化的`\tableofcontents`，使新版真实页码不可检索。现于`\frontmatter`末保留原书目录，再加入`\renewcommand{\contentsname}{中文版目录}`与`\tableofcontents`，进入`\mainmatter`前清页。`qa/verify_complete_source.py`新增断言保证中文版目录存在一次、位于前言/原版目录后及正文之前。此修改不会把原著索引页码错称为中文版页码。
+- **PUB-02：PDF预检原本缺少目录、日志及引用稳定性强制证据。** `qa/verify_compiled_pdf.py`现在要求真实提取文本中存在“中文版目录”，XeLaTeX对应`.log`文件必须存在；若出现`There were undefined references`、`Rerun to get cross-references right`等未完成交叉引用警告则禁止PASS，保留既有A4、正文、参考文献、索引及缺字检查。这是可执行的保守验收边界，不能单凭输出了PDF文件便标定稿。
+- **PUB-03：新增可重复执行的完整验收命令。** `qa/run_publication_acceptance.py`逐一`ast.parse`并执行所有`qa/verify_*.py`（成品PDF脚本在编译后单独运行）；真实调用GAP时才执行GAP辅助脚本，没有解释器就明确报告不可用，启用`--require-gap`可使缺失GAP成为阻塞；在两个独立`TemporaryDirectory`书籍源码副本中分别运行3次XeLaTeX、运行成品PDF预检、用`pdfinfo`比较实际页数并用`pdftotext`文本SHA256比较不同洁净复编产物。任何非零退出都会报错，终端若通过仅宣称*自动/机械*质量门禁满足，**仍不冒充已由人工逐页审阅PDF**。用法：从书籍目录运行`python3 qa/run_publication_acceptance.py --require-gap --report acceptance.json`；仅看数学源级可用`--qa-only`。
+
+### 真正执行过的内容及结果
+
+- 当前工具环境装有`xelatex`、`latexmk`、`pdfinfo`、`pdftoppm`、`pdftotext`；本次在与正式`ctexbook`前言/目录命令一致的独立四页测试稿上**真实连续执行了3次XeLaTeX，三次成功**。`pdfinfo`返回A4大小595.28×841.89pt及4页，`pdftotext`显示原著页码静态目录、标题“中文版目录”和正确的新章/节/小节页码；末轮日志没有未解析交叉引用。`pypdf`实际检出5个书签层级元素和中文版目录页6个内部链接注释。这是**目录机制的独立局部样张测试**，不是全书171个章节源文件的真实编译验收，也不是原书376页的中文版逐页视觉核查。
+- 整书源代码保存在**私有**GitHub仓库；当前模型本地工作容器的`git ls-remote`因域名无法解析而失败，无法将整个私库检出到本地编译运行。因而本次新增`qa/run_publication_acceptance.py`的**整份回归/两份洁净全书PDF流程尚未执行**，已入库供具有仓库访问及工具链的本地/远端运行。
+- 该环境检测到`gap`命令不存在，故第1次新增的GAP端到端运行仍属SKIP，而不是PASS。
+- [Build changed math books #40189783532](https://github.com/jackxiang0329-source/math_tran/actions/runs/40189783532)在最新代码提交之后首次`discover`失败；本次又通过GitHub连接器实际触发 **rerun failed jobs**，GitHub确认重新尝试成功发出（attempt=2），但第二次仍为`discover=failure`、`build=skipped`、`runner=null`、`steps=null`。因此这并不能证明源码Python/LaTeX有错，也不能证明通过；应由仓库管理员检查GitHub Actions启用/权限、运行器分配与账户限制等配置，再在有runner的环境实际运行。
+
+### 五次源码修订与出版验收必须分开定性
+
+| 项目 | 真实性状态 |
+|---|---|
+| 原著376页八轮英文/中文LaTeX源级核查 | 台账已登记，源级项目完成 |
+| 五次已确认遗留错误的正式源码修订 | 1—5次的具体修订已推送GitHub |
+| 自动中文版目录 | 正式源已修，局部三轮XeLaTeX实测通过 |
+| 全部旧回归和新回归Python脚本逐个真实运行 | **未完成**：私有仓库无法在本次工作容器检出，Actions未分配runner |
+| GAP正式解释器连续运行 | **未完成**：本地无GAP、Actions无runner |
+| 完整中文版XeLaTeX三轮编译 | **未完成**：无实际整书输出与日志 |
+| 两份独立干净源码复编及其PDF比较 | **未完成**：验收器已提交，但没有实际输出 |
+| 完整中文版PDF逐页文字、公式、插图、目录/索引视觉验收 | **未完成**：完整译稿PDF不存在可用的新构建版本 |
+| GitHub Actions构建及目录CI | **阻塞**：重新运行attempt=2仍无runner/steps |
+
+**总评：用户指定的五次遗留问题源码修复行动均已执行，但第五次要求的完整出版验收因独立运行依赖条件受阻，不能标为“出版完成”或“全部问题已无遗留”。待GitHub Actions真实获得运行器，必须执行全套脚本并把真实失败堆栈回填至此，再继续修复至最终验收通过。**
