@@ -56,7 +56,7 @@ def main() -> None:
     essential = (
         "应用代数", "整数", "密码学", "群",
         "秘密共享", "汉明距离", "斯特林公式",
-        "参考文献", "英汉对照术语索引",
+        "参考文献", "英汉对照术语索引", "中文版目录",
     )
     missing = [value for value in essential if value not in clean]
     assert not missing, f"missing major book sections in extracted PDF: {missing}"
@@ -93,6 +93,10 @@ def main() -> None:
     )
 
     log = pdf.with_suffix(".log")
+    assert log.is_file(), (
+        "full PDF publication check requires the corresponding XeLaTeX "
+        "log, not only an independently supplied PDF"
+    )
     overfull_hboxes = 0
     missing_chars = 0
     if log.is_file():
@@ -107,6 +111,17 @@ def main() -> None:
         )
         missing_chars = len(
             re.findall(r"Missing character: There is no", log_text)
+        )
+        # latexmk must run sufficiently many passes to resolve TOC/links.
+        unresolved = (
+            r"There were undefined references",
+            r"Rerun to get cross-references right",
+            r"Label(s) may have changed. Rerun",
+            r"undefined citations",
+        )
+        assert not any(warning in log_text for warning in unresolved), (
+            "unresolved references/contents detected: rerun XeLaTeX "
+            "until cross-references are stable"
         )
     assert missing_chars == 0, (
         f"{missing_chars} missing glyph diagnostics in XeLaTeX log"
