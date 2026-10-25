@@ -522,3 +522,12 @@
 新增专项回归脚本已加入 .github/workflows/build-pdf.yml。若远端Actions仍未进入执行阶段，则不得记为新QA脚本已在CI通过；中文版XeLaTeX全书三轮成功、实页字体/版心/附录程序与图表检查及洁净复编仍需真实执行依据。
 
 **第7轮唯一物理范围：283—329；第282页绝不再次计算为第7轮检查量。**
+
+
+### 第6轮远端执行与原著图像核验补充（2026-10-25）
+
+- 已实际渲染原著PDF第270、271、279页的原版图像，确认原作者书面使用counter<5000、Gcdex的两个附加系数被误称可直接表示最大公约数，以及模97曲线点群H的示例却调用Random(G)；以上不是PDF文字层转写误差。
+- 远端构建 [Build changed math books 40175296580](https://github.com/jackxiang0329-source/math_tran/actions/runs/40175296580)：discover为failure，但无runner和steps；build作业skipped。尽管第6轮新Python脚本已加入工作流，不能说这个作业真正执行了测试或编译。
+- 目录检查 [Check book catalog 40175530291](https://github.com/jackxiang0329-source/math_tran/actions/runs/40175530291)：catalog作业无runner和steps即failure；不能由此判定是数据逻辑错误，也不能标记目录检查通过。
+- 纯Python与整数运算独立重算的证据：RS4 16码字最小距离2、RS5 25码字最小距离3；702个(n,k)组合熵差检查、510个二元短词分重量字典序编码核查、201个贝祖参数平移解、第5000个素数48611、模97曲线100个点。专项脚本在GitHub入库与数学分项独立核算不等于本次GitHub Actions端到端运行成功。
+- **下一轮只从物理283页起；当前尚无译稿PDF已成功XeLaTeX多轮编译并通过全部页面排版、脚注和图像终验的证据。**
