@@ -176,7 +176,7 @@
 
 **翻译进度：** 第1/6批卷首和第1—3章中文初译已在草稿PR #39中（原PDF物理页1—34）；未合并main。
 
-**质检说明：** 插图多数尚未准确移植；数学逐式审校、全书完整性和正式XeLaTeX/PDF终验均未通过。原著第3章位数笔误已记录。
+**质检说明：** 原图多数未移植、数学逐式和整书覆盖未终审；专属预览 Actions run 40201771517 报告失败但两个作业无执行步骤/可用日志，尚无有效 XeLaTeX/PDF 验收。原书第3章位数笔误已有译校注。
 
 **源文件：** [本书工程](books/steinerberger-unreasonable-elegance-zh/) · [进度台账](books/steinerberger-unreasonable-elegance-zh/progress.md) · [质检记录](books/steinerberger-unreasonable-elegance-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
