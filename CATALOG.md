@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 八轮源级数学/LaTeX审校已对原著376/376物理页登记，原著勘误M001—M206。现在进入八轮遗留缺陷五次补修：第1/5次修复附录GAP只读List赋值、外部字母编码文件缺失及解码非法输入；第2/5次已实际修订Shamir p>n与完全均匀保密证明、一般线性秘密共享抽样前提、最近邻/最大似然适用信道、位长复杂度T1(n)=2^n−2及RS取值码1≤k≤n≤q−1。相关专项Python脚本入库，独立验证2912个Shamir份额观测、7032个RS码字和57600组欧几里得输入。尚余3/5次；GAP真实解释器执行、GitHub Actions成功、整书XeLaTeX、PDF全页视觉及洁净复编均未验收。
+**质检说明：** 原版376/376物理页八轮数学源级审校台账已提交，累计原著数学勘误M001—M206。八轮后五次遗留实际修复现已完成第1—3次：第1次补GAP辅助源码及变量/编码校验，第2次订正Shamir及RS等定理算法前提，第3次修复ElGamal星号题非标准密文表示并独立解出四组明文、将错误的15行指纹表非2-IPP数学反例升入正文、补全Golay(12,24)系统码答案；新增相关纯Python算术/源码回归并接入工作流。下一次第4/5次处理术语、草稿、图表、索引和TeX结构；最后第5次处理脚本真实运行、完整中文版XeLaTeX三轮、PDF视觉与洁净复编。以上出版级验收未获得成功证据。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
