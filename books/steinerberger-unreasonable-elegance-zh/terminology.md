@@ -121,3 +121,43 @@
 | stereographic projection | 立体投影 | 11.6 |
 
 注意中文译稿中 `\mathbb N` 在原著不同章的起点约定有差异；本书第 11 章按正整数从 1 起算，统一元数据时应单独注明。
+
+
+## 第 12—15 章术语补充（数学翻译初定，待全书二校）
+
+| 英语 | 统一中文译名 | 备注 |
+|---|---|---|
+| Monte Carlo method | 蒙特卡洛方法 | 12.1，随机抽样估计 |
+| gambling odds | 赌博中的胜算 | 12.1 标题 |
+| (Monte Carlo) estimator | （蒙特卡洛）估计量 | 12.2，与确定真值区分 |
+| replication crisis | 可重复性危机 | 12.4，避免和概率复现性混淆 |
+| sample size | 样本量 | 12.3—12.4 |
+| Bernoulli / binomial distribution | 伯努利分布 / 二项分布 | 12.3 |
+| Gaussian distribution | 高斯分布 | 12.3 |
+| Buffon's needle | 布丰投针 | 12.4，π 几何概率 |
+| Laplace's demon | 拉普拉斯妖 | 13.1，不译“魔鬼” |
+| butterfly effect | 蝴蝶效应 | 13.2 |
+| Turing test / imitation game | 图灵测试 / 模仿游戏 | 13.3 |
+| chaos theory | 混沌理论 | 13章 |
+| doubling map | 倍增映射 | 13.4，注意原印端点定义 |
+| iterate / iteration | 迭代 / 迭代作用 | 13.4 |
+| deterministic dynamical system | 决定性动力系统 | 13.4 |
+| logistic map | 逻辑斯蒂映射 | 13.5，f(x)=4x(1−x) |
+| fixed point / stable fixed point | 不动点 / 稳定不动点 | 13.5，3/4 是不稳定不动点 |
+| topological conjugacy | 拓扑共轭 | 需要可逆的同胚 |
+| semiconjugacy | 半共轭 | 13.5，原著错误“共轭”实际只证出半共轭 |
+| orbital resonance | 轨道共振 | 13.6 |
+| three-body problem | 三体问题 | 13.6 |
+| cross-correlation | 互相关 | 14.2 |
+| Lorenz equations | 洛伦兹方程组 | 14.1 |
+| Losada equations | 洛萨达方程组 | 14.2 |
+| positivity ratio | 积极情绪比率 | 14.3，不应等同严格定律 |
+| magic square | 幻方 | 15.1 |
+| magic square of magic squares | 幻方中的幻方 | Franklin 表15.1 |
+| Napoleon's theorem | 拿破仑定理 | 15.1，用三角形中心／重心 |
+| Poincaré disk | 庞加莱圆盘模型 | 15.1，双曲几何 |
+| Zeckendorf's theorem | 泽肯多夫定理 | 15.1，非相邻斐波那契表示 |
+| crackpot | 不靠谱的狂热者 | 15.2，作者带戏谑贬义，出版终审可统一“民科”等策略 |
+| crackpot index | 狂热者指数 | 15.2，见 Gruenberger [120] |
+
+译文中哲学立场、历史逸事与统计学启发式仍保留原著的陈述口吻，不因术语规范而升格为已核实事实或精确定理。
