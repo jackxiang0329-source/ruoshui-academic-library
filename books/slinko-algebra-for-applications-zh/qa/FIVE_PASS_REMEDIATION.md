@@ -75,3 +75,11 @@
 `qa/verify_remediation_data_round3.py`（纯Python标准库）已新增到`.github/workflows/build-pdf.yml`的Slinko数学门禁：直接读取书稿中原印ElGamal密文、15行指纹码表和Golay的12×24二进制矩阵；核对规范剩余代表、4组密码明文/英语标点和私钥指数；指纹14个不同码字中91个无序不同码字对的距离分布为`2:1、3:2、4:84、5:4`，且构造共同后代的两组亲本不相交；Golay全部4096个码字重量分布`0:1、8:759、12:2576、16:759、24:1`。此外独立推导BCH(5,15)的生成多项式、检验全部32码字的最小距离7；三元BCH(4,8)的81码字最小距离4；三元H2的12个不同非零单错伴随式、系统生成矩阵的9个正交行对；Fitingof长度15的两个编码序数30与183。上述数值采用直接整数/有限域运算交叉核查，代码留在仓库供完整运行。
 
 **真实验收边界**：当前只保证源码已提交、部分独立有限算术已运行并记录；不将新增的整份Python文件误说成已由远端Actions成功执行，更不宣称全书中文版PDF已编译及逐页视觉验收。第4次处理中文、术语、图/表排版残留和索引；第5次处理CI、全部专项脚本真实执行、三轮XeLaTeX和独立洁净复编。没有创建或交付本地PDF/ZIP。
+
+### 第3/5次源码数据的实际独立读取与远端Actions状态（2026-10-25）
+
+- 已直接从GitHub的`chapters/ch4_3.tex`抓取**四组原印密文的全部8个坐标整数**，按精确BigInt模幂与扩展欧几里得乘法逆元解密，得到四个规范化第二坐标及英文原文`ALAS, POOR YORICK! I KNEW HIM. HORATIO.`；不是只核对硬编码答案。
+- 已直接从`chapters/ch7_3_3.tex`解析15行原著五元指纹，确认实际14个不同码字；91个无序不同码字对的汉明距离分布精确为`2:1,3:2,4:84,5:4`；确认书稿新增的反例确实显示无共同亲本。
+- 已直接从`chapters/ch7_1_4.tex`解析12条24位二元Golay生成行，穷举4096个码字；重量分布为`0:1,8:759,12:2576,16:759,24:1`。相应系统码证明已写回书末解答。
+- [Build changed math books #40184085720](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184085720)：discover作业failure、runner=null、steps=null，build skipped；新增`verify_remediation_data_round3.py`没有在此次远端job中实际运行，不得标记CI PASS。
+- [Check book catalog #40184283785](https://github.com/jackxiang0329-source/math_tran/actions/runs/40184283785)：catalog作业failure、runner=null、steps=null。不能把没有执行步骤的失败简单归咎于目录脚本或本书数学问题。XeLaTeX/PDF视觉及洁净复编仍未验收。
