@@ -209,3 +209,12 @@
 - [ ] GitHub Actions 实际运行 XeLaTeX 且获得真实可下载编译日志与PDF。
 - [ ] 按第9章原答案与题干进行交叉核验。
 - [ ] 确认公开发行与再传播的版权许可。
+
+### 第5批 GitHub Actions 回读
+
+- 源码正式提交：[`b75b12c4ee72`](https://github.com/jackxiang0329-source/math_tran/commit/b75b12c4ee72b52d386a43826118363cfe722d31)，GitHub回读确认分支 `main`、主入口 `main.tex` 版本5/6、章末习题文件、书目目录均已更新。
+- [Misiewicz专属XeLaTeX构建 run 40207682548](https://github.com/jackxiang0329-source/math_tran/actions/runs/40207682548)：`failure`，build job的`steps`为`null`。
+- [书目校核 run 40207682554](https://github.com/jackxiang0329-source/math_tran/actions/runs/40207682554)：`failure`，作业`steps`为`null`。
+- [通用书籍构建 run 40207682571](https://github.com/jackxiang0329-source/math_tran/actions/runs/40207682571)：discover作业失败且`steps`为`null`，后续build被跳过。
+- 因为没有实际XeLaTeX执行日志，现阶段**不可声称PDF已经编译成功或视觉验收通过**，也不能据此归因LaTeX语法、runner配额或权限。
+- 本批新增的13份Tex GitHub Blob已抽取检查：各组题号依次从336、339、345、355、361、367开始，题数分别3、6、10、6、6、9，计40；proof/enumerate/aligned等环境与花括号计数未发现不配对。这是静态检查而非PDF质量证明。

@@ -147,3 +147,8 @@
 严格逐页数学证明复核、成品PDF排版、跨章交叉引用、习题书后答案比对，以及公开发行许可都未完成。无远端XeLaTeX实际成功日志前不声称已生成验收PDF。
 
 **第6/6批断点**：原著第9章“习题提示与答案”，PDF物理页187，印刷第179页；继续附录正态分布函数表、参考文献、索引和跨章终审。
+
+### 第5批实际推送与构建回读
+
+- GitHub主分支源码提交：[`b75b12c4`](https://github.com/jackxiang0329-source/math_tran/commit/b75b12c4ee72b52d386a43826118363cfe722d31)，共改动21个路径。
+- 专属构建：[run 40207682548](https://github.com/jackxiang0329-source/math_tran/actions/runs/40207682548) 返回 `failure`，且没有执行步骤记录。因此仍没有经过编译验证的中文PDF。质检证据详见 `quality-check.md`。
