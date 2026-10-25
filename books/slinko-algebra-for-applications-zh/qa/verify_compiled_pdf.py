@@ -64,6 +64,18 @@ def main() -> None:
             f"unembedded font in Chinese book PDF: {line}"
         )
 
+    # Inspect the ACTUAL first PDF page, rather than trusting cover.tex alone.
+    cover_text = command(
+        "pdftotext", "-f", "1", "-l", "1", "-enc", "UTF-8",
+        str(pdf), "-"
+    )
+    cover_flat = re.sub(r"\s+", "", cover_text)
+    required_cover = ("应用代数", "密码学", "ArkadiiSlinko", "中文译本")
+    missing_cover = [x for x in required_cover if x not in cover_flat]
+    assert not missing_cover, (
+        f"rendered first page lacks book-cover content: {missing_cover}"
+    )
+
     extracted = command("pdftotext", "-enc", "UTF-8", "-layout", str(pdf), "-")
     clean = re.sub(r"\s+", "", extracted)
     essential = (
