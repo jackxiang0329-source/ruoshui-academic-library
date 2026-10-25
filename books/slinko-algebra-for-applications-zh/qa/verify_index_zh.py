@@ -33,6 +33,7 @@ KEY_ENGLISH = (
     "AES", "RSA", "Elliptic curve", "Diffie--Hellman", "Square and Multiply",
     "Rabin--Miller", "Shamir", "Minimal annihilating polynomial",
     "Syndrome", "Hadamard", "BCH", "Reed--Solomon",
+    "Nearest-neighbour decoding",
     "Fitingof", "Kraft", "Huffman", "Descendant",
     "Frameproof", "Primitive element", "Vandermonde", "Zero divisor",
     "Wilson", "Stirling", "Parity-check", "Lagrange", "Carmichael",
@@ -87,8 +88,8 @@ def verify():
                 item_count += 1
                 grouped.append(line)
     assert groups == len(HEADINGS), (groups,len(HEADINGS))
-    # 304 bilingual headword/cross-reference rows in the initial full edition.
-    assert item_count >= 300, item_count
+    # After fixing the decoding terminology, the bilingual index has 305 rows.
+    assert item_count >= 305, item_count
     text = "\n".join(grouped)
     assert all(token in text for token in KEY_ENGLISH), [
         t for t in KEY_ENGLISH if t not in text]
