@@ -43,18 +43,33 @@ def ta_exact(code: Code, w: int) -> bool:
 
 
 def ipp_at_most(code: Code, w: int) -> bool:
-    all_y: set[Word] = set()
+    """Exact published definition: only y in desc_w(C) are tested.
+
+    When |C| < w, desc_w(C) is empty and this property is vacuous.
+    Families of possible parents still include all sizes 1,...,w.
+    """
+    relevant: set[Word] = set()
+    for parents in combinations(code, w):
+        relevant.update(desc(parents))
     groups = []
     for t in range(1, min(w, len(code)) + 1):
         for parents in combinations(code, t):
-            ys = desc(parents)
-            groups.append((set(parents), ys))
-            all_y.update(ys)
-    for y in all_y:
+            groups.append((set(parents), desc(parents)))
+    for y in relevant:
         families = [parents for parents, ys in groups if y in ys]
         assert families
         if not set.intersection(*families):
             return False
+    return True
+
+
+def fp_at_most(code: Code, w: int) -> bool:
+    """A coalition cannot generate a valid outsider's complete codeword."""
+    for t in range(1, min(w, len(code)) + 1):
+        for parents in combinations(code, t):
+            envelope = desc(parents)
+            if any(z in envelope for z in code if z not in parents):
+                return False
     return True
 
 
@@ -66,6 +81,11 @@ def main() -> None:
     assert (0, 0) in desc((code[0],))
     assert (0, 0) in desc((code[1], code[2]))
     assert not ipp_at_most(code, 3), "disjoint parents yield the same word"
+
+    # The source's Proposition 7.3.1 needs w <= |C|: otherwise desc_w
+    # contains no words, so IPP holds vacuously while FP may fail.
+    assert ipp_at_most(code, 4), "IPP is vacuous when w > number of codewords"
+    assert not fp_at_most(code, 4), "coalition (01,10) can frame 00"
 
     # A strictly separated q-ary code does have w-IPP. Exhaustively inspect
     # every q=3, n=2, |C|=2 or 3 example that meets the w=2 bound.
@@ -90,6 +110,8 @@ def main() -> None:
     # Prevent the corrected quantifier argument from being silently dropped.
     book = Path(__file__).resolve().parents[1]
     src = (book / "chapters" / "ch7_3_3.tex").read_text(encoding="utf-8")
+    assert r"\statement{命题 7.3.1} 设 $1\le w\le |C|$" in src
+    assert r"\operatorname{desc}_w(C)" in src
     assert r"\statement{定理 7.3.2}" in src
     assert r"若 $|C|>w$" in src
     assert r"\mathbf z\notin X'" in src
@@ -100,7 +122,7 @@ def main() -> None:
     assert "旧译稿" not in src and "待修订" not in src
 
     print("Slinko 7.3.3 TA/IPP quantifier QA: PASS; "
-          "counterexample confirmed; 24 strict-distance codes examined; "
+          "TA/IPP and IPP/FP counterexamples confirmed; 24 strict-distance codes examined; "
           "Reed--Solomon parameters verified.")
 
 
