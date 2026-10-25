@@ -15,4 +15,13 @@
 | Brocard--Ramanujan conjecture | 布罗卡—拉马努金猜想 | 第 2 章 |
 | Catalan number | 卡特兰数 | 第 2 章 |
 
-首次建档版本；后续术语全书连续校订。
+| palindrome | 回文数 | 3.1 节 |
+| Ulam number | 乌拉姆数 | 3.3 节 |
+| Collatz problem | 考拉兹问题 | 3.4 节 |
+| Collatz conjecture | 考拉兹猜想 | 3.4 节 |
+| mathematical disease | 数学疾病 | 3.5 节（原著趣称） |
+| signifier / signified | 能指 / 所指 | 2.5 节 |
+| onomatopoeia | 拟声词 | 2.5 节 |
+| Singmaster's problem | 辛马斯特问题 | 2.6 节 |
+
+前三章初译术语版本；后续连续校订。
