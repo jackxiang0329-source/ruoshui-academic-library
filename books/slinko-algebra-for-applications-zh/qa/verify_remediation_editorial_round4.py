@@ -91,6 +91,13 @@ def check_figures_and_includes() -> int:
         assert r"\end{figure}" in source
         assert r"\begin{tikzpicture}" in source
         assert r"\end{tikzpicture}" in source
+    elliptic_caption = (FIG/"elliptic_types.tex").read_text(
+        encoding="utf-8"
+    )
+    # ctexbook itself inserts "图 3.1"; never hardcode this a second time.
+    assert r"\caption{图 3.1" not in elliptic_caption
+    assert r"\caption{实数域上椭圆曲线的两类形状" in elliptic_caption
+
     source_graph = (ROOT/"qa/verify_complete_source.py").read_text(
         encoding="utf-8"
     )
