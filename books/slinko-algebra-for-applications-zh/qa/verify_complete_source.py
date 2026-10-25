@@ -13,6 +13,7 @@ import re
 BOOK = Path(__file__).resolve().parents[1]
 MAIN = BOOK / "main.tex"
 CHAPTER_DIR = BOOK / "chapters"
+FIGURE_DIR = BOOK / "figures"
 INPUT = re.compile(r"\\(?:input|include)\{([^{}]+)\}")
 BEGIN_END = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
 DISPLAY = re.compile(r"(?<!\\)\\(\[|\])")
@@ -150,21 +151,37 @@ def run() -> None:
             problems.append(f"duplicate \\label{{{label}}}: {locations}")
 
     all_chapter_tex = set(CHAPTER_DIR.glob("*.tex"))
-    orphans = sorted(str(p.relative_to(BOOK)) for p in all_chapter_tex - seen)
-    if orphans:
-        problems.append(f"chapter files never included: {orphans}")
+    all_figure_tex = set(FIGURE_DIR.glob("*.tex"))
+    orphan_chapters = sorted(str(p.relative_to(BOOK))
+                             for p in all_chapter_tex - seen)
+    orphan_figures = sorted(str(p.relative_to(BOOK))
+                            for p in all_figure_tex - seen)
+    if orphan_chapters:
+        problems.append(f"chapter files never included: {orphan_chapters}")
+    if orphan_figures:
+        problems.append(f"figure files never included: {orphan_figures}")
 
-    assert summaries["files_checked"] == len(all_chapter_tex), (
-        f"{summaries['files_checked']} reachable but {len(all_chapter_tex)} "
-        "files exist"
-    )
+    # The include graph contains chapter *and* external TikZ figure sources.
+    # Former code compared 171+5 reachable source files with just the 171
+    # chapter files, causing guaranteed false rejection of a complete book.
+    expected = all_chapter_tex | all_figure_tex
+    unexpected = sorted(str(p.relative_to(BOOK)) for p in seen - expected)
+    if unexpected:
+        problems.append(f"unexpected TeX input outside chapters/figures: {unexpected}")
+    if summaries["files_checked"] != len(expected):
+        problems.append(
+            f"{summaries['files_checked']} reachable inputs versus "
+            f"{len(all_chapter_tex)} chapters + {len(all_figure_tex)} figures"
+        )
     if problems:
         raise AssertionError("\n".join(problems))
     assert len(all_chapter_tex) >= 170, "some chapter or index files missing"
+    assert len(all_figure_tex) >= 5, "some standalone TikZ figures missing"
     print(
         "Slinko source graph and TeX preflight: PASS — "
         f"{len(master_refs)} master inputs; "
-        f"{summaries['files_checked']} recursive source files; "
+        f"{len(all_chapter_tex)} chapter files + {len(all_figure_tex)} "
+        f"figure files = {summaries['files_checked']} recursive sources; "
         f"{len(all_labels)} unique labels; "
         f"{summaries['chapter_source_bytes']:,} UTF-8 bytes"
     )
