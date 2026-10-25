@@ -33,7 +33,8 @@
 \author{\BookAuthor}
 \date{2026 年中文译校本}
 \version{4.7}
-% Unified restrained, breakable framing for all two-volume entries.
+% Restrained mathematical-book design: open rule instead of hard card borders.
+% Long mathematical arguments retain natural page breaks and clean white space.
 \tcbuselibrary{breakable,skins}
 \definecolor{TapaNavy}{HTML}{294F69}
 \definecolor{TapaSage}{HTML}{3F6C64}
@@ -47,13 +48,12 @@
   \fi
 }
 \tcbset{tapaentry/.style={
-  enhanced,breakable,
-  colback=white,coltext=black!88,
-  boxrule=0.45pt,arc=1.2mm,
-  left=3mm,right=3mm,top=2.2mm,bottom=2mm,
-  boxsep=0.8mm,before skip=9pt,after skip=9pt,
+  enhanced,breakable,frame hidden,sharp corners,
+  colback=white,colbacktitle=white,coltext=black!90,
+  boxsep=0pt,left=3.6mm,right=1mm,top=1.2mm,bottom=1.3mm,
+  before skip=9pt,after skip=10pt,
   fonttitle=\bfseries\normalsize,
-  toptitle=1.5mm,bottomtitle=1.5mm,
+  toptitle=0pt,bottomtitle=1.5mm,
   before upper={\setlength{\parindent}{2em}\setlength{\parskip}{0pt}},
   pad at break*=1mm
 }}
@@ -61,23 +61,19 @@
   \TapaCloseBox
   \begin{tcolorbox}[
     tapaentry,
-    colframe=#3!48,
-    colbacktitle=#3!7,
+    borderline west={0.75pt}{0pt}{#3!42},
     coltitle=#3,
     title={第 #1 题\quad #2},
     title after break={第 #1 题\quad #2（续）}
   ]%
   \global\TapaBoxOpentrue
 }
-% Automatically terminate an entry at every top-level chapter-file boundary.
+% Terminate each entry on explicit chapter boundaries and at file endings.
 \newcommand{\TapaInput}[1]{\input{#1}\TapaCloseBox}
 \newcommand{\tapaproblem}[2]{\TapaBeginEntry{#1}{#2}{TapaNavy}}
 \newcommand{\TapaSectionLabel}[2]{%
   \par\smallskip\noindent
-  \begingroup
-  \setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.45pt}%
-  \fcolorbox{#1!52}{#1!6}{\textcolor{#1}{\sffamily\bfseries\footnotesize\strut #2}}%
-  \endgroup\enspace\ignorespaces
+  {\sffamily\bfseries\footnotesize\textcolor{#1}{#2}}\quad\ignorespaces
 }
 \newcommand{\tapashint}{\TapaSectionLabel{TapaSage}{提示}}
 \newcommand{\tapasanswer}{\TapaSectionLabel{TapaNavy}{答案}}
