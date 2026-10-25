@@ -159,7 +159,7 @@
 
 **翻译进度：** 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。
 
-**质检说明：** 数学审校累计M001—M205。原著376个物理页从头连续八轮重审：第1轮1—47、第2轮48—94、第3轮95—141的原文/中文LaTeX数学源码均已建立逐页台账并修正正文；第三轮聚焦S1奇偶置换、零元阶、椭圆曲线短式特征2限制、哈塞界与短式GF3点数区别，独立算术枚举873个置换、5049个剩余类及68条小域短式曲线的35064个结合律三元组。下一轮只审142—188页。全书376页中文LaTeX覆盖已完成，整书XeLaTeX/PDF视觉/洁净复编与Actions实际运行成功仍待验收。
+**质检说明：** 数学勘误累计M001—M205。原著376个物理页从头八轮顺序复核已完成第1—4轮源文/数学/中文LaTeX对应检查，累计188/376页：1—47、48—94、95—141、142—188；第4轮修订二次剩余判据离散对数模类的奇偶定义、矩阵单位mn数量、多项式零元定义域，独立核算111个本原元配对、16415组多项式gcd、1599矩阵基坐标及GF7 Shamir的2038个联盟观察。下一轮189—235。全书中文LaTeX物理页源级覆盖已具备，GitHub Actions实际执行、整书XeLaTeX/PDF逐页视觉及洁净复编仍无成功验收。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
