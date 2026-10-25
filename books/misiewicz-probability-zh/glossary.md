@@ -145,3 +145,18 @@
 | conditional expectation | 条件期望 |
 | tower property | 塔式性质 |
 | Doob–Dynkin lemma | Doob—Dynkin引理 |
+
+## 第6批书后材料术语与范围声明
+
+| 源书书末内容 | 中文处理 |
+|---|---|
+| Hints and Solutions to the Exercises | 习题提示与解答（原书只选录部分题，其他题无作者提示） |
+| Table of Normal Distribution Function | 标准正态分布函数表 |
+| References | 参考文献（原书19条，顺序保留） |
+| Index | 索引（保留原著印刷页码，非中文版PDF页码） |
+| Original numbering inconsistencies | 保留源书重号并附勘误，尤其是第2章和提示188号 |
+| Radon–Nikodym derivative | 拉东—尼科迪姆导数，记为 dν/dμ |
+| Characteristic function | 特征函数；复数的“不为负”必须区分“不为零/实部非负” |
+| Mathematical quality review | 数学严格终审：与章节初译源码入库不是同一个验收状态 |
+
+上述术语统一针对私人研读译稿。正式排版以后尚须更新索引为真实中文页码，并用原书PDF图像核查复杂组合式、积分边界、分布参数与符号。

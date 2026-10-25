@@ -17,7 +17,7 @@
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。 |
-| [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第5/6批中文初译源码已入库：第1—8章及习题1—375的对应题干已录入（第2章保留原著重号）；本批新增第7—8章与习题336—375共40条。第6批从第9章开始。 |
+| [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第6/6批源码初译已入库：第1—9章、习题题干至375、作者提示及书后资料。PDF尚未验收。 |
 
 ## 二、逐书介绍与资源
 
@@ -174,13 +174,13 @@
 
 **内容简介：** 以单学期为目标介绍组合计数、概率空间、离散与连续分布、数学期望、随机变量参数、特征函数、极限定理以及测度扩张、条件期望；包含习题提示与答案。
 
-**翻译进度：** 第5/6批中文初译源码已入库：第1—8章及习题1—375的对应题干已录入（第2章保留原著重号）；本批新增第7—8章与习题336—375共40条。第6批从第9章开始。
+**翻译进度：** 第6/6批源码初译已入库：第1—9章、习题题干至375、作者提示及书后资料。PDF尚未验收。
 
-**质检说明：** 第5批对照原著第143—178页，登记第一强大数定律独立性、第二强大数定律截断记号、Lindeberg归一化、Carathéodory区间集合式及Radon–Nikodym记号等疑点；XeLaTeX/PDF终验尚未通过。
+**质检说明：** 已建立跨章数学质检清单；编译与完整数学终审尚未通过。
 
 **源文件：** [本书工程](books/misiewicz-probability-zh/) · [进度台账](books/misiewicz-probability-zh/progress.md) · [质检记录](books/misiewicz-probability-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
-**说明：** 私有ElegantBook 4.7研读译稿；六批计划现已完成五批中文初译源码，剩余第9章答案、附录、参考文献、索引与严格全书质检，暂无已验收PDF或公开发行许可。
+**说明：** 私有ElegantBook研读译稿；需进一步核验公式、排版与授权。
 
 ## 三、后续新增图书的维护方法
 

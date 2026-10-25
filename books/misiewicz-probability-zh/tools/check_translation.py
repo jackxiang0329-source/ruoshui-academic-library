@@ -38,7 +38,7 @@ if r"\documentclass" not in main or "elegantbook" not in main:
     fail("ElegantBook documentclass missing")
 if r"\begin{document}" not in main or r"\end{document}" not in main:
     fail("Missing document boundaries")
-if r"\version{5/6 初译}" not in main:
+if r"\version{6/6 全书初译}" not in main:
     fail("Expected batch version 4/6 missing")
 trace_inputs("main.tex")
 alltex = []
@@ -96,12 +96,38 @@ for filename, (start, count) in EXPECTED.items():
         fail(f"{filename}: expected {count} problems, got {actual}")
     count_sum += actual
 
-if "第5/6批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
-    fail("Batch-4 progress entry missing")
+
+END_MATTER = [
+    "chapters/ch09-hints-01.tex",
+    "chapters/ch09-hints-02.tex",
+    "chapters/ch09-hints-03.tex",
+    "chapters/ch09-hints-04.tex",
+    "chapters/ch09-hints-05.tex",
+    "chapters/ch09-hints-06.tex",
+    "chapters/appendix-normal-table.tex",
+    "chapters/references.tex",
+    "chapters/book-index.tex",
+]
+for item in END_MATTER:
+    if item not in SEEN:
+        fail(f"Missing end-matter from main.tex: {item}")
+hints = "\\n".join(read_tex(f) for f in END_MATTER if "ch09-hints" in f)
+authors_hints = re.findall(r"\\\\item\\[\\\\textbf\\{(\\d+)\\.", hints)
+if len(authors_hints) < 100:
+    fail(f"Only {len(authors_hints)} numbered chapter-9 hints detected")
+reftext = read_tex("chapters/references.tex")
+if len(re.findall(r"\\\\bibitem\\{", reftext)) != 19:
+    fail("Expected 19 original bibliography entries")
+table = read_tex("chapters/appendix-normal-table.tex")
+if "0.8&.7881" not in table or "0.8051" not in table:
+    fail("Normal distribution table missing expected 0.8 row")
+
+if "第6/6批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
+    fail("Batch-6 progress entry missing")
 if ERRORS:
     print("STATIC CHECK FAILED")
     for err in ERRORS:
         print("  -", err)
     sys.exit(1)
-print(f"Static check OK; {len(SEEN)} included files, {len(labels)} labels, {count_sum} exercises in batch 4.")
+print(f"Static check OK; {len(SEEN)} included files, {len(labels)} labels, {count_sum} exercises in batches 4–5, plus book-end documents.")
 print("This is not an XeLaTeX or PDF quality certificate.")
