@@ -83,20 +83,20 @@ def check_induction_and_exercises() -> None:
         for k in range(1, 20):
             assert (n*k-1) + 1 == n*k
 
-    # A nonzero divisor is necessary for the decimal 0/1 multiple exercise.
+    # For every n>0, construct a nonempty 0/1 decimal multiple by
+    # exhaustive automaton search on residues; the leading digit is 1.
     for n in range(1, 161):
-        value = 0
-        for length in range(1, n+1):
-            value = (10*value + 1) % n
-            if value == 0:
+        seen = {1 % n}
+        queue = [1 % n]
+        for residue in queue:
+            if 0 in seen:
                 break
-        else:
-            # If no all-ones number was a multiple, two equal
-            # prefix residues give an all-ones followed by zeros multiple.
-            assert len({0} | {
-                sum(pow(10, j, n) for j in range(i)) % n
-                for i in range(1, n+1)
-            }) <= n
+            for digit in (0, 1):
+                next_residue = (10*residue + digit) % n
+                if next_residue not in seen:
+                    seen.add(next_residue)
+                    queue.append(next_residue)
+        assert 0 in seen and len(seen) <= n, n
 
 
 def euclidean_gcd(a: int, b: int) -> int:
