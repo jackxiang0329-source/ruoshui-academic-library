@@ -352,3 +352,8 @@ GIMPS 官方 2018 年第 51 个已知梅森素数公告：https://www.mersenne.o
 **静态与试编证据：** 九个索引分组总计304条 `\\SIndex`，11个 `\\SGroup`；全部分部已连接主索引和 `main.tex`，所有分组大括号平衡、页码均处于原著印刷页码范围。新增`qa/verify_index_zh.py`，已加入 GitHub 构建工作流的数学质量门禁。另使用本地隔离目录分别编译\textbf{小型}XeLaTeX双栏索引示例及原图10.1 TikZ示例并观察后者渲染结果；这些试编只证明所用命令可用，\textbf{不代表全书 XeLaTeX 三轮编译或独立洁净复编通过}。
 
 **覆盖结论：** 至此376页英文原著的卷首、正文、全部作者给出的集中习题答案、26条参考文献和四页术语索引均已被录入中文TeX工程，但\textbf{“原书内容源级覆盖”与“数学全文无误／正式出版质量验收”是不同状态}。余项包括全稿独立数学审校、全部附注及英文残留复核、整书真实三轮XeLaTeX、PDF逐页排版与图像检查、GitHub Actions成功结果和洁净ZIP复编，不得标记为已完成。
+
+
+### 运行层面补充勘验：GitHub Actions 在执行阶段之前失败
+
+运行 [40161787920](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161787920) 的`discover`作业（ID 121074706632）显示`conclusion=failure`、`steps=[]`、`runner_name=""`，`build`步骤整体跳过。下载该作业日志返回404，GitHub日志后端提示BlobNotFound。目录核验运行 [40161984830](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161984830) 也在零步骤时失败。**这不能当作TeX编译错误证据，亦不意味着QA通过。** 工作流尚未到达索引专项QA或整书XeLaTeX步骤；具体是运行器可用性、权限、配额还是其他GitHub运行问题，仍需外部设置／运行记录验证。不能在未确认原因前擅自调整全书TeX来“修复”这种作业启动前错误。
