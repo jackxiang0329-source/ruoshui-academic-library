@@ -61,3 +61,33 @@
 | Pythagorean triple | 勾股数组 | 6.4 |
 
 译名仍属前三轮语义、术语初步核对，历史人物中文译名尚需跨书对照，不等同全书最终审定。
+
+
+## 第 7—8 章补充词条
+
+| 英文 | 统一中文译名 | 说明 |
+|---|---|---|
+| Dirichlet's box principle / pigeonhole principle | 狄利克雷抽屉原理 / 鸽巢原理 | 7.1，选“抽屉原理”为章名 |
+| normal number | 正规数 | 7.2，不与“常数”混淆 |
+| Champernowne's constant | 钱珀瑙恩常数 | 7.2 |
+| friendship graph | 友谊关系图 | 7.3，视作无向简单图 |
+| fractional part | 小数部分 | 7.4，{x}=x−⌊x⌋ |
+| floor / ceiling function | 向下取整 / 向上取整 | ⌊x⌋/⌈x⌉，7.4 和 7.7 |
+| Dirichlet approximation theorem | 狄利克雷逼近定理 | 7.4，分母 q 为正整数 |
+| rational approximation | 有理逼近 | 7.4 |
+| binary expansion | 二进制展开 | 7.6 |
+| mathematical induction | 数学归纳法 | 与哲学归纳推理区分 |
+| geometric series | 几何级数（等比级数） | 8.3，|q|<1 |
+| harmonic series | 调和级数 | 8.4，发散 |
+| Euler product | 欧拉乘积 | 8.5，素数因子 |
+| Swineshead series | 斯温斯黑德级数 | 8.6 |
+| telescoping series / sum | 望远镜级数 / 望远镜求和 | 8.7 |
+| Gregory–Leibniz series | 格雷戈里—莱布尼茨级数 | 8.7，π/4 |
+| Basel problem | 巴塞尔问题 | 8.8，ζ(2) |
+| Riemann zeta function | 黎曼 ζ 函数 | 8.8 |
+| Apéry's constant | 阿佩里常数 | ζ(3)，原书 8.8 |
+| Torricelli's trumpet | 托里拆利的小号 | 8.9，有时称加百列号角 |
+| painting paradox | 油漆悖论 | 8.9 |
+| Cauchy condensation test | 柯西凝聚判别法 | 8.10 第 12 题 |
+
+首次跨章节统一，不代表外文人名、拉丁文史料及学术界译法已完成最终审定。
