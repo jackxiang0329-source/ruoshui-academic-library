@@ -51,3 +51,10 @@
 - [ ] 正式出版级版权/排版审查。
 
 **不能将“源文首轮录入”冒称为“整书高质量定稿”或“已通过可重复编译”。**
+
+## GitHub Actions 首次检查（2026-10-25）
+
+- 新增的 `Misiewicz probability Chinese ElegantBook`： [run #1](https://github.com/jackxiang0329-source/math_tran/actions/runs/40201085986) 报告 `failure`。
+- 同一提交触发的 `Check book catalog`： [运行记录](https://github.com/jackxiang0329-source/math_tran/actions/runs/40201085963) 同样报告 `failure`；`Build changed math books`：[运行记录](https://github.com/jackxiang0329-source/math_tran/actions/runs/40201085997) 报告 `failure`。
+- 三个作业均未返回任何已运行的 step，新建构建作业的 runner ID 为 0、未分配 runner name，均在约 2 秒内结束；作业日志下载接口返回 404，**目前无法从日志确认失败的根本原因，也无法把它定性为 LaTeX 源码错误**。
+- 当前结果为 **源码已提交并经远端 SHA 回读，但 GitHub Actions 未完成 XeLaTeX 真实编译**。后续需要在 GitHub Actions 界面核对 runner/配额/平台提示，并在可用时重跑；不要把本轮标为“编译通过”。

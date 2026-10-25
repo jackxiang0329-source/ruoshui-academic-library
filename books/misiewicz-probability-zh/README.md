@@ -36,7 +36,7 @@
 
 ## GitHub 远端构建
 
-在 GitHub Actions 中运行 `Misiewicz probability Chinese ElegantBook` 工作流，使用两遍 XeLaTeX 生成 PDF 预览构建物；本地无需生成交付文件。也可在已安装 TeX Live 的环境下进入此目录执行 `xelatex main.tex` 两次。**工作流配置的存在不等于构建已经通过**；请以 Actions 实际作业日志为准。
+在 GitHub Actions 中运行 `Misiewicz probability Chinese ElegantBook` 工作流，使用两遍 XeLaTeX 生成 PDF 预览构建物；本地无需生成交付文件。也可在已安装 TeX Live 的环境下进入此目录执行 `xelatex main.tex` 两次。**2026-10-25 首次远端运行状态为失败，作业未返回执行步骤、未获编译日志；并无已验证的 PDF 产物。**请以 Actions 实际作业日志为准，细节见 `quality-check.md`。
 
 ## 学术质量约束
 
