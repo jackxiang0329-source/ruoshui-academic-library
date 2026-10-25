@@ -263,3 +263,10 @@
 专项回归脚本qa/verify_eight_pass_round3.py已存入仓库，并接入.github/workflows/build-pdf.yml数学门禁。本轮记录为原文47页的连续阅读、主要数学命题/中文TeX核对及部分原版页面视觉检查；**完整中文版PDF未被成功编译，因此本轮不宣称中文版全部页面排版、交叉引用、插图和视觉出版验收通过**。GitHub Actions是否实际运行了新脚本，须根据后续作业的runner和step实证确认。
 
 **第4轮唯一后继：原PDF物理页142—188。前3轮1—141页共141页不再重新算入第4轮。**
+
+
+### 第3轮远端工作流执行状态（2026-10-25）
+
+- 构建 [Build changed math books 40172578223](https://github.com/jackxiang0329-source/math_tran/actions/runs/40172578223) 的discover作业failure，未分配runner、无step记录；build作业skipped。这不构成本轮Python脚本成功运行或XeLaTeX成功编译的证据。
+- 目录检查 [Check book catalog 40172783137](https://github.com/jackxiang0329-source/math_tran/actions/runs/40172783137) 的catalog作业failure，也没有runner和step记录；无法由此判定目录生成逻辑或章节LaTeX语法是否正确。
+- 独立纯整数运算的复核结果：873个置换，5049个模加法剩余类，洗牌σ4/σ5/σ26/σ52的阶为6/10/52/12，68条小域非奇异短式曲线的35064组三点结合律全部成立。这是本轮数学算术复核，不等于远端CI通过。
