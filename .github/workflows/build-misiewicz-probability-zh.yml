@@ -1,0 +1,35 @@
+name: Misiewicz probability Chinese ElegantBook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/misiewicz-probability-zh/**'
+      - '.github/workflows/build-misiewicz-probability-zh.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check translation source structure
+        run: python3 books/misiewicz-probability-zh/tools/check_translation.py
+      - name: XeLaTeX A4 official ElegantBook 4.7
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/misiewicz-probability-zh
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Upload private Chinese preview PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: misiewicz-probability-zh-r01-preview
+          path: books/misiewicz-probability-zh/main.pdf
+          retention-days: 14
+          if-no-files-found: error
