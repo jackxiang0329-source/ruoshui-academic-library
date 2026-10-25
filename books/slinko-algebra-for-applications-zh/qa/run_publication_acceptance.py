@@ -70,9 +70,13 @@ def run_python_regressions():
     for i, path in enumerate(names, 1):
         print(f"[QA {i}/{len(names)}] {path.name}", flush=True)
         out = command([sys.executable, "-B", path], cwd=BOOK, timeout=900)
-        summary.append({"file": path.name, "status": "PASS",
-                        "message": out[-900:]})
-        if "SKIP: real GAP runtime is not installed" in out:
+        gap_skipped = "SKIP: real GAP runtime is not installed" in out
+        summary.append({
+            "file": path.name,
+            "status": "SKIP: GAP runtime not installed" if gap_skipped else "PASS",
+            "message": out[-900:],
+        })
+        if gap_skipped:
             print("  GAP test SKIPPED (not PASS)", flush=True)
     return summary
 
@@ -170,11 +174,28 @@ def main():
     code = 0
     try:
         report["checks"] = run_python_regressions()
-        report["source_qa"] = "PASS"
-        if args.require_gap and not shutil.which("gap"):
-            raise RuntimeError("real GAP interpreter missing")
+        gap_skips = [
+            item["file"] for item in report["checks"]
+            if item["status"].startswith("SKIP:")
+        ]
+        report["source_qa"] = (
+            "PARTIAL: GAP interpreter unavailable" if gap_skips else "PASS"
+        )
+        report["gap_smoke_test"] = (
+            "SKIPPED" if gap_skips else "PASS"
+        )
+        # Full publication acceptance never silently bypasses the GAP check,
+        # even if a caller omitted --require-gap.
+        if (args.require_gap or not args.qa_only) and gap_skips:
+            raise RuntimeError(
+                "full acceptance requires a real GAP interpreter; "
+                f"skipped: {', '.join(gap_skips)}"
+            )
         if args.qa_only:
-            print("SOURCE/MATH PASS ONLY; full PDF compilation NOT EXECUTED")
+            print(
+                "SOURCE/MATH " + report["source_qa"] +
+                "; full PDF compilation NOT EXECUTED"
+            )
         else:
             ensure_programs(args.require_gap)
             with tempfile.TemporaryDirectory(
