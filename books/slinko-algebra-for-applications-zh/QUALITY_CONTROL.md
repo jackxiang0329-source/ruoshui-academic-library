@@ -575,3 +575,18 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 第8轮新增qa/verify_eight_pass_round8.py并接入.github/workflows/build-pdf.yml。数学各项独立算术已交叉核对，但不把新Python文件完整独立运行或远端Actions执行标记为PASS，除非取得实际运行证据。
 
 最终结论：376页英文原版/中文TeX源级顺序检查台账八轮全部登记；既有原著数学勘误累计M001—M206，本轮程序可复现性和译稿正文一致性改动不重计为新原著错误。出版级验收保留项：完整中文版三轮XeLaTeX、PDF逐页公式插图字体及中文阅读版式审查、交叉引用和实际中文页码索引、ZIP或Git洁净环境独立复编、远端CI真实执行成功。仅将编译需要的LaTeX和QA源码推送GitHub，没有创建交付本地PDF/ZIP。状态应写：八轮源级数学审校完成，出版级验收尚未完成。
+
+## 五次遗留修复：第1/5次（2026-10-25）
+
+在八轮源级376/376页台账之后，开始专门消除“以前只写译注、正式代码仍有错误”的遗留缺陷。本轮对应qa/FIVE_PASS_REMEDIATION.md。
+
+1. chapters/ch9_4_3.tex：域GF5的GAP示例不再使用GAP内置只读List函数名赋值，而改fieldElems，并同步更改循环索引。
+
+2. chapters/ch9_2_3.tex及新增gap/letter_number.g：原书依赖未随仓库分发的LettertoNumber和NumbertoLetter文件，已改为随书可直接Read的辅助脚本；其中五个字母/数字映射函数同时具备自检。
+
+3. 两位编码格式CNtoL1/NtoL1：增加正整数和每块11—36显式检查，非法输入报错，不再默默模26转换成错误字母。
+
+4. qa/verify_remediation_gap_round1.py已接入.github/workflows/build-pdf.yml；无GAP解释器只做源码与独立数学检查，并明确标记GAP运行SKIP，不能当成GAP端到端验证成功。
+
+接下来四批分别处理定理/题解同步、数值/矩阵解答、中文/索引/LaTeX结构、完整工具链与PDF验收。前期GitHub Actions在runner启动前失败仍属于保留阻塞，不宣称已解决；数学原著勘误M001—M206数量不因程序错新增。
+
