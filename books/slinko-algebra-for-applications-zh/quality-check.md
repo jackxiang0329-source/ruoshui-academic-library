@@ -241,3 +241,9 @@
 - 独立数学核对：Hill HELP→HIAT/模26全部676个字母对，RSA (p,q,e,d)=(101,113,4203,3267) 对全部11413个明文验证可还原（包括与n不互素者）；置换例σπ与πσ按原书从左向右规则逐元素验证；模169的费马与强测试11个不确定底数均为原列集合。
 - 原书费马检验3实际页面图像带否定同余记号，拒绝把OCR/文本抽取丢失否定符号错判为原作者的错误。
 - 新QA qa/verify_eight_pass_round2.py已注册到.github/workflows/build-pdf.yml，脚本包含Fibonacci n=2等号及源文件正文正确性锚点；数学计算可独立重现，CI运行结果与XeLaTeX/PDF实页目视验收尚待取得成功证据。
+
+
+### 第2轮Actions实况与独立小规模数学交叉验证
+
+- 远端构建 [40169405715](https://github.com/jackxiang0329-source/math_tran/actions/runs/40169405715) 的discover作业无runner、无step即失败，build跳过；目录检查 [40169533434](https://github.com/jackxiang0329-source/math_tran/actions/runs/40169533434) 同样没有执行步骤。因此不能写“QA脚本经CI通过”或“已成功编译”。
+- 独立数学演算已验证18480个2—16进制规范三位内表述、11413个RSA教程参数下的全部明文、4—400的小整数Miller–Rabin见证边界，以及n=1…109的修订Fibonacci关系（n=2确实等号）。需要将这些证据与远端集成测试及中文版PDF实页质检明确区分。
