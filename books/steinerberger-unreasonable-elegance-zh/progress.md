@@ -29,3 +29,9 @@
 - 公式、引文与历史术语尚需独立逐项终审。
 - 尚无已核实的官方 XeLaTeX/PDF 成功构建与整书可复现验收。
 - 此条状态只反映本轮有证据的范围，后续以上传实际 GitHub commit 为准。
+
+## 远端构建核查（2026-10-25）
+
+- PR：[#39（draft）](https://github.com/jackxiang0329-source/math_tran/pull/39)，对应工作分支，尚未合并主分支。
+- 专属预览 Actions：[run 40201771517](https://github.com/jackxiang0329-source/math_tran/actions/runs/40201771517) 运行报告失败，两个 job 均无步骤/无可下载日志；没有形成可确认的 PDF 产物。
+- 这不是数学终审成功或失败的证据；仍需复跑 catalog 检查及 XeLaTeX 编译。
