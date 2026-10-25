@@ -184,7 +184,8 @@ def check_source_text() -> None:
     assert "先验等可能" in coding and "后验概率" in coding
     assert "最近邻本身不等于异常检测" in coding
 
-    assert "T_1(n)=2^n-2=\\Theta(2^n)" in number
+    assert r"T_1(n)=\\max_" in number
+    assert r"=2^n-2=\\Theta(2^n)" in number
     assert r"T(n)=O(n)" in number
     assert r"f_n\le2f_{n-1}" in fib_answer
     assert "f_2=2=2f_1" in fib_answer
