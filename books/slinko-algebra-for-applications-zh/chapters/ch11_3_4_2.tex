@@ -13,16 +13,19 @@ E:\quad Y^2=X^3+12345\pmod{95701}.
 gap> Read("elliptic.gd");
 gap> Read("elliptic.gi");
 gap> # Defining the curve:
+gap> p:=95701;;
+gap> G:=EllipticCurveGroup(0,12345,p);
 EllipticCurveGroup(0,12345,95701)
 gap> P:=Random(G);
 ( 91478, 65942 )
 \end{verbatim}
-\tnote{原书在“定义曲线”的注释之后只打印
-\texttt{EllipticCurveGroup(0,12345,95701)}，没有显示把曲线赋给变量
-\texttt{G} 的输入命令；但随后立刻使用 \texttt{Random(G)}。
-若独立复现，须补上
-\texttt{G:=EllipticCurveGroup(0,12345,95701);}，且应确认原版附录中的
-\texttt{elliptic.gd}、\texttt{elliptic.gi} 文件可用。此补充属于复现说明，而非原作者已展示的命令。}
+\tnote{原印只显示曲线群表达式，没有把它赋值给
+\texttt{G}，又在后文直接使用未初始化的 \texttt{p}。
+现已在正式程序前补入 \texttt{p:=95701;;} 与
+\texttt{G:=EllipticCurveGroup(0,12345,p);}，
+使 \texttt{Random(G)} 及后续演示使用同一个模数。
+该初始化由译校补充，原版仍须具备
+\texttt{elliptic.gd}、\texttt{elliptic.gi} 实现。}
 
 把消息 \texttt{I'm nobody. Who are you?}
 进行数字化和椭圆曲线点编码。
@@ -121,6 +124,7 @@ $M_i=C_{i,2}-k_AC_{i,1}$。原书记录为
 gap> # Now Alice decrypts using her private key kA.
 gap> kA:=373;
 373
+gap> M1:=[];;
 gap> for i in [1..12] do
 > M1[i]:=C[i][2]*((C[i][1])^kA)^-1;
 > od;
@@ -129,9 +133,10 @@ gap> M1;
   ( 1435, 60563 ), ( 43410, 66195 ), ( 3318, 58656 ), ( 25413, 63045 ),
   ( 1128, 14737 ), ( 1541, 72018 ), ( 3525, 29201 ), ( 3145, 46983 ) ]
 \end{verbatim}
-\tnote{原书这里直接写 \texttt{M1[i]:=}，却未在演示前创建列表变量
-\texttt{M1}。作为可独立运行的教学代码，应在循环前补上
-\texttt{M1:=[];;}。这一补充不属于原书所展示的命令，因此保留于译校注。}
+\tnote{原书在尚未创建 \texttt{M1} 列表时便直接写
+\texttt{M1[i]:=}，导致新会话无法按序运行。
+正式程序已在循环前加入 \texttt{M1:=[];;}；
+这是译校补正而非作者原印命令。}
 
 恢复明文时，忽略为寻找椭圆曲线点而附加的十进制末位数字，即得到
 \[
