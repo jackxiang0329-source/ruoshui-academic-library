@@ -140,3 +140,10 @@
 ### Q5/Q6 实际远端执行状态补充（2026-10-25）
 
 真实GitHub Actions运行 [40161787920](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161787920) 为`failure`；`discover`作业未执行任何step，`runner_name`为空，`build`为`skipped`。因此本次新加的索引QA与整稿XeLaTeX并**未在该次工作流中运行**。同一时段的目录核验运行 [40161984830](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161984830) 亦失败且无具体执行步骤。无法据此判断源代码的真实构建成败，失败原因也尚待GitHub平台侧核查。仅可确认：本地隔离\textbf{小型}索引／TikZ试编成功、GitHub新源码结构静态核验已做；完整GitHub CI／全书PDF编译仍未验收。
+
+
+### 全本源代码递归检测与PDF实体门禁（新增）
+
+- **Q1/Q4 已检查的源码完整性：** `main.tex`共有161个不同的引用目标，全部存在；9份索引分部和一份GAP附录列表由各自上级文件引入，合计171份TeX源码。已对108份不同章节进行源码结构专项抽查，未检出TeX环境、正确解析的显示数学定界符或`\\boxed`形式问题。递归全171份门禁`qa/verify_complete_source.py`已入库，待远端真正执行。
+- **Q5 出版PDF强制预检：** `qa/verify_compiled_pdf.py`已部署在XeLaTeX任务之后、上传PDF之前，要求真实生成的A4 PDF、正常文本提取、正文与参考文献和中文索引存在、索引页码来源声明保留、无明显缺字或连续空白页面；Overfull hbox数目必须报告并供后续人工复核。正式三轮编译与逐页视觉检查尚无通过证据。
+- **Q6 工作流证据：** 已将Slinko加入Noto CJK、Liberation、DejaVu字体安装条件，并加入上述新源级与PDF级门禁。最新真实Actions运行 [40162940215](https://github.com/jackxiang0329-source/math_tran/actions/runs/40162940215) 仍在`discover`作业获得任何运行器与执行步骤之前即失败，构建被跳过。这是\textbf{CI运行环境层面尚未解决的阻塞}，不能称新门禁已经在CI跑绿，也不能把它误报为TeX编译出错。
