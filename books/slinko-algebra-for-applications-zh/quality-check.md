@@ -400,3 +400,9 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 第8轮新增qa/verify_eight_pass_round8.py并接入.github/workflows/build-pdf.yml。数学各项独立算术已交叉核对，但不把新Python文件完整独立运行或远端Actions执行标记为PASS，除非取得实际运行证据。
 
 最终结论：376页英文原版/中文TeX源级顺序检查台账八轮全部登记；既有原著数学勘误累计M001—M206，本轮程序可复现性和译稿正文一致性改动不重计为新原著错误。出版级验收保留项：完整中文版三轮XeLaTeX、PDF逐页公式插图字体及中文阅读版式审查、交叉引用和实际中文页码索引、ZIP或Git洁净环境独立复编、远端CI真实执行成功。仅将编译需要的LaTeX和QA源码推送GitHub，没有创建交付本地PDF/ZIP。状态应写：八轮源级数学审校完成，出版级验收尚未完成。
+
+### 第8轮及八轮源级QA完结后的远端执行状态（2026-10-25）
+- GitHub构建 https://github.com/jackxiang0329-source/math_tran/actions/runs/40178066805：discover作业failure，runner=null、steps=null；build作业skipped。该次CI**没有实际执行**刚加入工作流的verify_eight_pass_round8.py，更没有开始XeLaTeX。
+- GitHub目录核验 https://github.com/jackxiang0329-source/math_tran/actions/runs/40178471273：catalog作业failure，但runner=null、steps=null。没有实际执行步骤，无法由此判定目录生成器或数据存在语法错误；也无法标记目录检查通过。
+- 项目数学独立交叉验证：模95701椭圆曲线36个明文/密文点均满足曲线方程，全部12组ElGamal解码正确且373Q与原著一致；模123456789987654353003的7组ElGamal密文全都精确恢复所列明文块；15个三元指纹码字对距离4有9对、距离6有6对。此为独立隔离演算，不等于远端回归脚本执行PASS。
+- 全书八轮源文/中文LaTeX的按页数学检查、最终本轮47页条目和26条文献及304个索引词条的文件存在性已在Github核验。**必须另外执行**：三轮XeLaTeX、全书中文版PDF逐页视觉及索引中文页码核对、洁净重编和Actions修复；当前不能发布“出版定稿已通过”。
