@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Post-compile PDF preflight for the complete Slinko Chinese translation.
+
+Usage: python3 qa/verify_compiled_pdf.py main.pdf
+
+Runs only after an ACTUAL completed XeLaTeX build. Extracts the real compiled
+PDF, verifies A4 geometry and complete backmatter, and reports remaining
+line-overflow warnings. This does not replace a human page-by-page visual QA.
+Requires poppler-utils (pdfinfo and pdftotext).
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+
+def command(*args: str) -> str:
+    result = subprocess.run(args, capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(
+            f"command {' '.join(args)} failed {result.returncode}: "
+            f"{result.stderr[-1800:]}"
+        )
+    return result.stdout
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: verify_compiled_pdf.py path/to/main.pdf")
+    pdf = Path(sys.argv[1]).resolve()
+    assert pdf.is_file(), f"compiled book PDF not found: {pdf}"
+    assert pdf.stat().st_size > 200_000, "PDF suspiciously small; likely incomplete"
+    for tool in ("pdfinfo", "pdftotext"):
+        assert shutil.which(tool), f"{tool} missing; install poppler-utils"
+
+    info = command("pdfinfo", str(pdf))
+    m = re.search(r"^Pages:\s*(\d+)", info, flags=re.MULTILINE)
+    assert m, "pdfinfo did not report a page count"
+    pages = int(m.group(1))
+    assert 100 <= pages <= 1800, (
+        f"unexpected {pages} pages; check complete compilation/layout"
+    )
+    assert re.search(
+        r"^Page size:\s*59[45-6]\.\d+\s+x\s+84[01-3]\.\d+\s+pts\s+\(A4\)",
+        info, flags=re.MULTILINE
+    ), "page size is not the required A4"
+    assert not re.search(r"^Encrypted:\s+yes", info, flags=re.MULTILINE), (
+        "produced PDF must not be encrypted"
+    )
+
+    extracted = command("pdftotext", "-enc", "UTF-8", "-layout", str(pdf), "-")
+    clean = re.sub(r"\s+", "", extracted)
+    essential = (
+        "应用代数", "整数", "密码学", "群",
+        "秘密共享", "汉明距离", "斯特林公式",
+        "参考文献", "英汉对照术语索引",
+    )
+    missing = [value for value in essential if value not in clean]
+    assert not missing, f"missing major book sections in extracted PDF: {missing}"
+    assert "\ufffd" not in clean, "replacement characters found in PDF text"
+
+    last = max(1, pages - 20)
+    backmatter = command(
+        "pdftotext", "-f", str(last), "-l", str(pages),
+        "-enc", "UTF-8", str(pdf), "-"
+    )
+    index = re.sub(r"\s+", "", backmatter)
+    assert "英汉对照术语索引" in index, (
+        "index missing from final 21 pages of the compiled book"
+    )
+    assert "并非中文版页码" in index, (
+        "essential warning against using English-book page numbers missing"
+    )
+    assert all(
+        value in index for value in ("汉明距离", "极小授权联盟", "Kraft")
+    ), "end index appears incomplete"
+
+    page_texts = extracted.split("\f")
+    consecutive_empty = 0
+    blank_runs = []
+    for i, page in enumerate(page_texts[:pages], start=1):
+        if len(re.sub(r"\s+", "", page)) < 10:
+            consecutive_empty += 1
+            if consecutive_empty == 3:
+                blank_runs.append(f"{i-2}–{i}")
+        else:
+            consecutive_empty = 0
+    assert not blank_runs, (
+        f"three or more nearly empty consecutive pages: {blank_runs}"
+    )
+
+    log = pdf.with_suffix(".log")
+    overfull_hboxes = 0
+    missing_chars = 0
+    if log.is_file():
+        log_text = log.read_text(encoding="utf-8", errors="replace")
+        for severe in (
+            "! LaTeX Error:", "! Undefined control sequence.",
+            "! Emergency stop.", "! Missing $ inserted.",
+        ):
+            assert severe not in log_text, f"fatal TeX log diagnostic: {severe}"
+        overfull_hboxes = len(
+            re.findall(r"Overfull \\hbox", log_text)
+        )
+        missing_chars = len(
+            re.findall(r"Missing character: There is no", log_text)
+        )
+    assert missing_chars == 0, (
+        f"{missing_chars} missing glyph diagnostics in XeLaTeX log"
+    )
+
+    print(
+        "Slinko full PDF preflight PASS: "
+        f"{pages} real A4 pages, {pdf.stat().st_size:,} bytes, "
+        "Chinese chapters, bibliography and final bilingual index present. "
+        f"Overfull hboxes requiring manual visual review: {overfull_hboxes}."
+    )
+    print(
+        "NOTICE: postflight cannot independently certify every theorem, figure "
+        "and page; complete source-to-PDF visual comparison remains separate."
+    )
+
+
+if __name__ == "__main__":
+    main()
