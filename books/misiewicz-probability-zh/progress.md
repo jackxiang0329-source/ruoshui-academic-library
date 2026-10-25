@@ -64,3 +64,9 @@
 **下一断点：** PDF 物理第 61 页下方的 §3.2 “分布与分布函数”；当前该节尚未收入正文。第三批将继续第 3 章余下小节及第 4 章。
 
 **远端构建：** 第 1 批已记录的 Actions 未实际运行步骤。本轮仍须重新观察 GitHub CI 执行状态，未获成功日志前不得声称 XeLaTeX 或成品 PDF 通过。
+
+## 第 2 批远端提交核验
+
+- 正式源码提交：[`cd5faf53`](https://github.com/jackxiang0329-source/math_tran/commit/cd5faf53f122d26c7f0fccff70a024300d6b8468)。
+- 第 2 批专属 Actions [run 40202597943](https://github.com/jackxiang0329-source/math_tran/actions/runs/40202597943)：`failure`；无可用执行步骤或已验收 PDF。相关运行记录见 `quality-check.md`。
+- 在可执行 runner 恢复并有真实编译日志前，保持“初译已入库、尚未经编译验收”状态。

@@ -82,3 +82,12 @@
 | M-020 | §2.9 图 2.4、2.6 原图 2.2–2.3、帽子图 2.5 | 插图未完整复绘 | 阶段性源码不宣称全部原图已接入或最终视觉验收 |
 
 **源页复核与书内最终正确性不是一回事。**未获得远端 XeLaTeX 成功日志，也未完成逐页 PDF 图形验收；相关条目继续保留待办。
+
+
+## 第 2/6 批 GitHub Actions 回读（2026-10-25）
+
+- 主分支源码提交：[cd5faf53f122d26c7f0fccff70a024300d6b8468](https://github.com/jackxiang0329-source/math_tran/commit/cd5faf53f122d26c7f0fccff70a024300d6b8468) 已通过 GitHub API 回读，主要 LaTeX 与台账 SHA 对应预期。
+- 新一轮 [Misiewicz probability Chinese ElegantBook](https://github.com/jackxiang0329-source/math_tran/actions/runs/40202597943)、[Build changed math books](https://github.com/jackxiang0329-source/math_tran/actions/runs/40202597925)、[Check book catalog](https://github.com/jackxiang0329-source/math_tran/actions/runs/40202597905) 均显示 `failure`，构建工作流中的 build job 已跳过；作业步骤返回空列表。
+- 因而**无法据此推断是源码语法错误还是 GitHub runner/权限/配额问题**；不应将这些远端构建表示为成功。
+- 在 GitHub 源码对象上完成了以下独立静态检查：16 份新增章节文件可读取，证明、枚举、数组、公式和 TikZ 环境数量成对；新增习题分段计数依次为 `3,30,13,16,14,12,6,9`，合计 103 条。
+- 未生成本地 PDF；对中文 PDF 的完整文字、插图与版面目视验收依然未完成。
