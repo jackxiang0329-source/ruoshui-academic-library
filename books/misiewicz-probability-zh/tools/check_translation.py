@@ -38,7 +38,7 @@ if r"\documentclass" not in main or "elegantbook" not in main:
     fail("ElegantBook documentclass missing")
 if r"\begin{document}" not in main or r"\end{document}" not in main:
     fail("Missing document boundaries")
-if r"\version{4/6 初译}" not in main:
+if r"\version{5/6 初译}" not in main:
     fail("Expected batch version 4/6 missing")
 trace_inputs("main.tex")
 alltex = []
@@ -54,7 +54,7 @@ labels = re.findall(r"\\label\{([^}]+)\}", text)
 dups = sorted(set(k for k in labels if labels.count(k) > 1))
 if dups:
     fail("Duplicate labels: " + ", ".join(dups))
-for required in ("thm:5-3", "thm:5-6", "lem:5-14", "thm:6-4", "thm:6-8", "thm:6-18", "thm:6-23"):
+for required in ("thm:5-3", "thm:5-6", "lem:5-14", "thm:6-4", "thm:6-8", "thm:6-18", "thm:6-23", "thm:7-1", "thm:7-13", "thm:7-15", "thm:8-4", "thm:8-6", "thm:8-16", "thm:8-19"):
     if required not in labels:
         fail(f"Missing required theorem label: {required}")
 
@@ -67,6 +67,12 @@ EXPECTED = {
     "ch06-2-exercises.tex": (316, 6),
     "ch06-3-exercises.tex": (322, 8),
     "ch06-4-exercises.tex": (330, 6),
+    "ch07-1-exercises.tex": (336, 3),
+    "ch07-2-exercises.tex": (339, 6),
+    "ch07-3-exercises.tex": (345, 10),
+    "ch08-1-exercises.tex": (355, 6),
+    "ch08-3-exercises.tex": (361, 6),
+    "ch08-4-exercises.tex": (367, 9),
 }
 count_sum = 0
 for filename, (start, count) in EXPECTED.items():
@@ -90,7 +96,7 @@ for filename, (start, count) in EXPECTED.items():
         fail(f"{filename}: expected {count} problems, got {actual}")
     count_sum += actual
 
-if "第 4/6 批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
+if "第5/6批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
     fail("Batch-4 progress entry missing")
 if ERRORS:
     print("STATIC CHECK FAILED")

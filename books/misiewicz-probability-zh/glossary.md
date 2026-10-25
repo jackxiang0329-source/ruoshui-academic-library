@@ -119,3 +119,29 @@
 | tight family | 紧性族 | 紧集控制尾部质量 |
 | Lévy–Cramér continuity theorem | 莱维—克拉梅尔连续性定理 | 分布弱收敛与特征函数 |
 | Cramér–Wold theorem | 克拉梅尔—沃尔德定理 | 以一维投影刻画弱收敛 |
+
+## 第5/6批新增术语（第7—8章）
+
+| 原文 | 中文 |
+|---|---|
+| tail σ-algebra / tail event | 尾σ-域 / 尾事件 |
+| Kolmogorov's zero-one law | 柯尔莫哥洛夫零一律 |
+| convergence in probability | 依概率收敛 |
+| almost sure / almost everywhere convergence | 几乎必然 / 几乎处处收敛 |
+| weak / strong law of large numbers | 弱 / 强大数定律 |
+| Toeplitz's lemma | 托普利茨引理 |
+| Kronecker's lemma | 克罗内克引理 |
+| Lévy–Ottaviani inequality | 莱维—奥塔维亚尼不等式 |
+| central limit theorem | 中心极限定理 |
+| Lindeberg condition | 林德伯格条件 |
+| outer measure / premeasure | 外测度 / 前测度 |
+| Carathéodory's theorem | 卡拉泰奥多里定理 |
+| measure extension | 测度扩张 |
+| complete measure | 完全测度 |
+| σ-finite measure | σ-有限测度 |
+| signed measure | 符号测度 |
+| absolute continuity | 绝对连续性 |
+| Radon–Nikodym derivative | 拉东—尼科迪姆导数 |
+| conditional expectation | 条件期望 |
+| tower property | 塔式性质 |
+| Doob–Dynkin lemma | Doob—Dynkin引理 |
