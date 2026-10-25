@@ -39,7 +39,7 @@ if r"\documentclass" not in main or "elegantbook" not in main:
 if r"\begin{document}" not in main or r"\end{document}" not in main:
     fail("Missing document boundaries")
 if r"\version{6/6 全书初译}" not in main:
-    fail("Expected batch version 4/6 missing")
+    fail("Expected batch version 6/6 missing")
 trace_inputs("main.tex")
 alltex = []
 for folder in ("chapters", "figures"):
@@ -112,11 +112,11 @@ for item in END_MATTER:
     if item not in SEEN:
         fail(f"Missing end-matter from main.tex: {item}")
 hints = "\\n".join(read_tex(f) for f in END_MATTER if "ch09-hints" in f)
-authors_hints = re.findall(r"\\\\item\\[\\\\textbf\\{(\\d+)\\.", hints)
+authors_hints = re.findall(r"\\item\[\\textbf\{(\d+)\.", hints)
 if len(authors_hints) < 100:
     fail(f"Only {len(authors_hints)} numbered chapter-9 hints detected")
 reftext = read_tex("chapters/references.tex")
-if len(re.findall(r"\\\\bibitem\\{", reftext)) != 19:
+if len(re.findall(r"\\bibitem\{", reftext)) != 19:
     fail("Expected 19 original bibliography entries")
 table = read_tex("chapters/appendix-normal-table.tex")
 if "0.8&.7881" not in table or "0.8051" not in table:
