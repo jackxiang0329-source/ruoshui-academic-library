@@ -435,3 +435,9 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 新增`qa/verify_remediation_math_round2.py`且已接入工作流。隔离独立数值核对：GF5/GF7的64种Shamir未授权联盟与2912种份额观测、RS的24组参数与7032个码字、Euclidean算法57600组输入、BSC ML/MAP反例和位长指数算法的精确上界。所有关键TeX断言已从GitHub回读逐项确认；但完整Python脚本在远端实际运行的成功状态、XeLaTeX全书编译、PDF视觉和洁净独立复编仍待实证。
 
 五次修复进度为2/5。下一次3/5专门处理生成矩阵/有限域/密码/压缩及习题答案的数值性遗留项；第4次术语与LaTeX出版源码，第5次构建/脚本端到端验收。
+
+### 第2次提交后的真实远端执行证据
+
+- [Build changed math books #40182809823](https://github.com/jackxiang0329-source/math_tran/actions/runs/40182809823)：discover作业在runner=null、steps=null的情况下直接failure，依赖的build作业skipped。新回归脚本虽然已入工作流，本次**没有实际运行**它，不能记作CI PASS，亦没有执行XeLaTeX。
+- [Check book catalog #40183012909](https://github.com/jackxiang0329-source/math_tran/actions/runs/40183012909)：catalog作业failure，但无runner与步骤，不能将其简单判为目录数据脚本存在逻辑错误。已分别从GitHub回读确认5个数学源文件、专项Python回归与工作流入口存在，并完成关键公式和文字锚点的静态核查。
+- 独立标准库数值复核确实执行的范围：GF5/GF7 Shamir共64个未授权联盟、2912种观测模式；GF5/GF7的24组RS参数7032个码字；57600组欧几里得输入；BSC非均匀码字先验下ML/MAP分离实例。独立有限演算不等于完整Python专项回归或CI全套运行成功。
