@@ -101,7 +101,7 @@ def check_intro_examples() -> None:
     assert all(s not in envelope(pair) for pair in combinations(six, 2))
     assert is_fp(six, 3), "Example 7.3.5 incorrectly claimed 3-FP"
 
-    # The 6-word book exercise has minimum distance three and is 2-FP.
+    # The 6-word book exercise has minimum distance four and is 2-FP.
     exercise: Code = ((1, 1, 1, 1, 1, 1), (2, 2, 2, 2, 2, 2),
                       (3, 3, 3, 3, 3, 3), (1, 2, 3, 1, 2, 3),
                       (2, 3, 1, 2, 3, 1), (3, 1, 2, 3, 1, 2))
