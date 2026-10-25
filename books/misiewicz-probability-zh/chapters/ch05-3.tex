@@ -1,0 +1,139 @@
+% Misiewicz pp.111–115，PDF物理页122–126
+\section{随机向量的参数}\label{sec:vector-parameters}
+\noindent\textbf{定义 5.9}\label{def:5-9}
+随机变量 $X,Y$ 的\textbf{协方差}定义为
+\[
+\operatorname{Cov}(X,Y)=E[(X-EX)(Y-EY)].
+\]
+若相应期望存在，亦可写成
+\[
+\operatorname{Cov}(X,Y)=E(XY)-EX\cdot EY.
+\]
+协方差可以在某种程度上描述随机变量的相依程度，但通常还使用相关系数。
+
+\noindent\textbf{定义 5.10}\label{def:5-10}
+若 $X,Y$ 方差有限且非零，则它们的\textbf{相关系数}为
+\[
+\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}
+{\sqrt{\operatorname{Var}X\,\operatorname{Var}Y}}.
+\]
+若 $\rho(X,Y)=0$，称 $X,Y$ \textbf{不相关}；$\rho>0$ 时为正相关，$\rho<0$ 时为负相关。
+
+\noindent\textbf{注 5.11}\label{rem:5-11}
+独立随机变量必不相关；然而不相关一般不意味着独立。
+
+\noindent\textbf{定理 5.12}\label{thm:5-12}
+若 $X,Y$ 都有有限且非零的方差，则
+\[
+-1\le\rho(X,Y)\le1.
+\]
+并且 $|\rho(X,Y)|=1$ 当且仅当存在不全为零的常数 $a,b,c\in\mathbb R$（其中 $ab\ne0$），使
+\[
+P\{aX+bY+c=0\}=1.
+\]
+\begin{proof}
+由施瓦茨不等式应用于 $X-EX$、$Y-EY$，得
+\[
+|\operatorname{Cov}(X,Y)|
+\le\sqrt{\operatorname{Var}X\,\operatorname{Var}Y}.
+\]
+若 $Y=aX+b$ 几乎处处（其中 $a\ne0$），则 $|\rho|=1$，正负号由 $a$ 决定。反过来，若 $\rho=1$，令
+\[
+U=\frac{X-EX}{\sqrt{\operatorname{Var}X}}
+-\frac{Y-EY}{\sqrt{\operatorname{Var}Y}},
+\]
+则 $\operatorname{Var}U=2-2\rho=0$，故 $U=0$ 几乎处处。对 $\rho=-1$，改用两个标准化变量的和，证法相同。
+\end{proof}
+\emph{译校注：源文等号条件处印作 $ab=0$，与“相关系数的绝对值为 $1$”的结论矛盾；这里以 $ab\ne0$ 陈述数学上正确的形式。}
+
+\noindent\textbf{定义 5.13}\label{def:5-13}
+随机向量 $X=(X_1,\ldots,X_n)$ 的期望向量为
+\[
+EX=(EX_1,\ldots,EX_n).
+\]
+其\textbf{协方差矩阵}为
+\[
+\Sigma=(\sigma_{ij})_{i,j=1}^n,\qquad
+\sigma_{ij}=\operatorname{Cov}(X_i,X_j).
+\]
+回忆，实对称矩阵 $\Sigma$ 若对每个非零 $t=(t_1,\ldots,t_n)$ 满足 $t^\mathsf T\Sigma t>0$，称为正定；若非负，则称为半正定。
+
+\noindent\textbf{引理 5.14}\label{lem:5-14}
+任何具有有限二阶矩的随机向量，其协方差矩阵都是半正定的。若中心化随机变量 $X_i-EX_i$ 在“几乎处处相等”的意义下线性独立，则协方差矩阵正定。
+\begin{proof}
+对任意 $t\in\mathbb R^n$，
+\[
+t^\mathsf T\Sigma t
+=\sum_{i,j}t_it_j\operatorname{Cov}(X_i,X_j)
+=E\left(\sum_{i=1}^nt_i(X_i-EX_i)\right)^2\ge0.
+\]
+若非零 $t$ 使等号成立，则其括号内的线性组合几乎处处为零，反之亦然。故得证。
+\end{proof}
+
+\subsection{Copula（连接函数）}\label{subsec:copulas}
+在真实现象的随机模型中，常需要构造具有给定边缘分布、方差及相关系数的随机向量 $(X_1,X_2)$。已知可利用 $[0,1]$ 上均匀分布的随机变量和分布函数的广义逆构造指定边缘分布，因此关键是先构造两个边缘都在 $[0,1]$ 上均匀分布、相关系数取指定值的向量。这类二维分布与连接函数理论有关。
+
+原书图~5.1 给出一个参数为 $\alpha\in[0,1]$ 的折线框架。若沿框架长度均匀取点 $(X,Y)$，框架总长度为 $2\sqrt2$，则位于竖线 $x=t$ 左侧部分的总长度为 $2\sqrt2\,t$（$0\le t\le1$）。由对称性，
+\[
+F_X(t)=F_Y(t)=
+\begin{cases}
+0,&t\le0,\\
+t,&0<t\le1,\\
+1,&t>1.
+\end{cases}
+\]
+因此
+\[
+EX=EY=\tfrac12,\qquad
+\operatorname{Var}X=\operatorname{Var}Y=\tfrac1{12}.
+\]
+沿框架的各段积分，原书计算得
+\[
+\begin{aligned}
+E(XY)
+&=\frac12\left[
+\int_0^\alpha x(\alpha-x)\,\mathrm dx+
+\int_\alpha^1x(x-\alpha)\,\mathrm dx\right.\\
+&\qquad\left.+
+\int_0^{1-\alpha}x(x+\alpha)\,\mathrm dx+
+\int_{1-\alpha}^1x(2-x-\alpha)\,\mathrm dx
+\right]\\
+&=\frac16(2\alpha^3-3\alpha^2+2).
+\end{aligned}
+\]
+所以
+\[
+\operatorname{Cov}(X,Y)=\frac{4\alpha^3-6\alpha^2+1}{12},
+\qquad
+\rho(X,Y)=4\alpha^3-6\alpha^2+1.
+\]
+因 $\rho(0)=1$、$\rho(1)=-1$，而 $\rho(\alpha)$ 连续，故可通过选择 $\alpha$ 实现 $[-1,1]$ 中的任何相关系数。图~\ref{fig:copula-frame} 是按原著图 5.1 的参数化折线框架所作的可编辑 TikZ 重绘。
+\input{figures/copula-frame}
+
+\subsection{H.~马科维茨的投资理论}\label{subsec:markowitz}
+H.~Markowitz 因投资方法方面的贡献获得 1990 年诺贝尔经济学奖。他的一种思想是：若两只股票的变化呈负相关，一只下跌往往与另一只上涨相伴，从而有可能降低组合风险。当然，股票上涨趋势并不保证投资一定获利；这一点在随机模型下必须特别强调。
+
+设 $X_1,X_2$ 是两只股票价格（或在指定模型中的收益）随机变量，已知
+\[
+EX_i=m_i,\qquad
+\operatorname{Var}X_i=\sigma_i^2,\qquad
+\rho(X_1,X_2)=\rho<0.
+\]
+以比例 $p\in[0,1]$ 投资第一种股票，剩余比例投资第二种，则投资组合变量为
+\[
+W_p=pX_1+(1-p)X_2.
+\]
+以方差衡量风险，
+\[
+R(p)=\operatorname{Var}W_p
+=p^2\sigma_1^2+2p(1-p)\rho\sigma_1\sigma_2
+ +(1-p)^2\sigma_2^2.
+\]
+通过对 $p$ 求导可得无约束临界点
+\[
+p_0=\frac{\sigma_2^2-\rho\sigma_1\sigma_2}
+{\sigma_1^2-2\rho\sigma_1\sigma_2+\sigma_2^2}.
+\]
+在本节假设 $\rho<0$、$\sigma_i>0$ 时该值落在 $(0,1)$ 内。若 $\sigma_1=1,\sigma_2=2,\rho=-0.5$，则 $p_0=5/7$，即每七份股票中应有五份属于第一类。
+
+\emph{译校注：源文投资组合方差及 $p_0$ 公式的交叉项漏印相关系数 $\rho$，但其数值例子 $5/7$ 明确对应含 $\rho$ 的公式；本稿按实际计算补回，原文差异留待质检。}

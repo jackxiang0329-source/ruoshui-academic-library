@@ -1,0 +1,179 @@
+% Misiewicz pp.131–139，PDF物理页141–149
+\section{分布的弱收敛}\label{sec:weak-convergence}
+\noindent\textbf{定义 6.14}\label{def:6-14}
+设 $\mu,\mu_1,\mu_2,\ldots$ 是 $(\mathbb R,\mathcal B)$ 上的概率分布。若对每一个定义在 $\mathbb R$ 上的有界连续函数 $f$，都有
+\[
+\lim_{n\to\infty}\int_{\mathbb R}f(x)\,\mu_n(\mathrm dx)
+=\int_{\mathbb R}f(x)\,\mu(\mathrm dx),
+\]
+则称 $\mu_n$ \textbf{弱收敛}于 $\mu$，记为 $\mu_n\Rightarrow\mu$（原书还使用箭头上标 $\omega$）。
+
+“弱收敛”一词来自泛函分析的普遍概念：每个有界连续函数 $f$ 都通过 $\nu\mapsto\int f\,\mathrm d\nu$ 定义测度空间上的线性泛函。弱收敛意味着对每一个这样的泛函，都有 $\int f\,\mathrm d\mu_n\to\int f\,\mathrm d\mu$。
+
+\noindent\textbf{定义 6.15}\label{def:6-15}
+若随机变量 $X,X_1,X_2,\ldots$ 的分布分别为 $\mu,\mu_1,\mu_2,\ldots$，而 $\mu_n\Rightarrow\mu$，就称
+$X_n$ \textbf{依分布收敛}于 $X$，记为 $X_n\xrightarrow{d}X$。
+
+\noindent\textbf{定理 6.16}\label{thm:6-16}
+设 $X,X_n$ 的分布函数为 $F,F_n$，则
+\[
+X_n\xrightarrow{d}X
+\quad\Longleftrightarrow\quad
+F_n(x)\longrightarrow F(x)
+\ \ \text{在 $F$ 的每一个连续点 $x$ 上}.
+\]
+\begin{proof}
+首先设 $X_n\xrightarrow{d}X$。固定 $F$ 的连续点 $x$ 与 $\varepsilon>0$，选择 $\delta>0$ 使
+$F(x+\delta)-F(x-\delta)<\varepsilon$。构造两个在实轴上有界连续的分段线性函数：
+\[
+f_-(y)=
+\begin{cases}
+1,&y\le x-\delta,\\
+(x-y)/\delta,&x-\delta<y\le x,\\
+0,&y>x,
+\end{cases}
+\quad
+f_+(y)=
+\begin{cases}
+1,&y\le x,\\
+1-(y-x)/\delta,&x<y\le x+\delta,\\
+0,&y>x+\delta.
+\end{cases}
+\]
+由指示函数的夹逼关系，
+\[
+f_-(y)\le\mathbf1_{(-\infty,x)}(y)\le f_+(y),
+\]
+并利用弱收敛应用于 $f_-,f_+$，对于充分大的 $n$ 有
+\[
+F(x-\delta)-\varepsilon/2
+\le F_n(x)\le F(x+\delta)+\varepsilon/2.
+\]
+令 $\delta\downarrow0$ 并利用 $F$ 在 $x$ 连续，得 $F_n(x)\to F(x)$。
+
+反过来，假设在 $F$ 的每个连续点 $x$ 上有 $F_n(x)\to F(x)$。取任意有界连续函数 $f$，令 $M=\sup|f|<\infty$。给定 $\varepsilon>0$，选取 $F$ 的两个连续点 $a<b$，使
+\[
+P(X<a)+P(X>b)<\frac{\varepsilon}{16(M+1)}.
+\]
+由于 $F_n(a)\to F(a)$、$F_n(b)\to F(b)$，对足够大的 $n$，$\mu_n$ 在区间 $[a,b]$ 外的质量也很小，于是两侧尾部积分误差可控制为 $O(\varepsilon)$。
+
+函数 $f$ 在紧区间 $[a,b]$ 上一致连续。选一组也都是 $F$ 连续点的分点
+$a=x_0<x_1<\cdots<x_k=b$，使每个小区间内 $f$ 的振幅小于 $\varepsilon/4$。定义阶梯函数
+\[
+f_\delta(x)=\sum_{j=0}^{k-1}f(x_j)\mathbf1_{[x_j,x_{j+1})}(x).
+\]
+因 $f$ 与 $f_\delta$ 在区间内的差一致很小，故
+\[
+\begin{aligned}
+\left|\int f\,\mathrm d\mu_n-\int f\,\mathrm d\mu\right|
+&\le \text{尾部误差}+\text{两个阶梯逼近误差}\\
+&\qquad+
+\left|\int_{[a,b]} f_\delta\,\mathrm d\mu_n
+-\int_{[a,b]}f_\delta\,\mathrm d\mu\right|.
+\end{aligned}
+\]
+最后一项为
+\[
+\left|\sum_{j=0}^{k-1} f(x_j)
+\bigl((F_n(x_{j+1})-F_n(x_j))
+-(F(x_{j+1})-F(x_j))\bigr)\right|,
+\]
+它由有限多个连续点的分布函数收敛性趋于零。再利用误差参数的任意性，得到 $\int f\,\mathrm d\mu_n\to\int f\,\mathrm d\mu$。
+\end{proof}
+
+下一个关键结论是\textbf{莱维--克拉梅尔连续性定理}。为证明它，先介绍以下引理。
+
+\noindent\textbf{引理 6.17}\label{lem:6-17}
+若 $F$ 是特征函数为 $\varphi$ 的概率分布函数，那么对每个 $u>0$，
+\[
+F(2/u)-F(-2/u)
+\ge 1-\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds.
+\]
+\begin{proof}
+由 Fubini 定理和对称积分，右边的积分为实数，并且
+\[
+\begin{aligned}
+\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds
+&=\frac1u\int_{\mathbb R}
+\left[\int_{-u}^u(1-e^{isx})\,\mathrm ds\right]\mathrm dF(x)\\
+&=2\int_{\mathbb R}\left(1-\frac{\sin ux}{ux}\right)\mathrm dF(x).
+\end{aligned}
+\]
+当 $|x|\ge2/u$ 时，$\left|\frac{\sin ux}{ux}\right|\le1/2$，所以被积函数括号中的值至少为 $1/2$。从而
+\[
+\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds
+\ge P(X<-2/u)+P(X\ge2/u),
+\]
+恰为 $1-[F(2/u)-F(-2/u)]$。移项即得。
+\end{proof}
+
+\noindent\textbf{定理 6.18（莱维--克拉梅尔连续性定理）}\label{thm:6-18}
+设 $X_1,X_2,\ldots$ 的特征函数分别为 $\varphi_1,\varphi_2,\ldots$。若对每个 $t\in\mathbb R$，
+\[
+\varphi_n(t)\longrightarrow\varphi(t)
+\]
+且极限函数 $\varphi$ 在 $0$ 处连续，那么 $\varphi$ 是某个随机变量 $X$ 的特征函数，而且
+\[
+X_n\xrightarrow{d}X.
+\]
+
+\noindent\textbf{注 6.19}\label{rem:6-19}
+逆命题同样成立。若 $X_n\xrightarrow{d}X$，则由于 $\cos(tx)$ 与 $\sin(tx)$ 均为有界连续函数，
+\[
+\varphi_n(t)=\int_{\mathbb R}\cos(tx)\,\mathrm dF_n(x)
++i\int_{\mathbb R}\sin(tx)\,\mathrm dF_n(x)
+\longrightarrow\varphi(t)
+\]
+对每个 $t\in\mathbb R$ 成立。
+
+\begin{proof}[定理 6.18 的证明]
+原书的证明分为五步，下面保留其对角线子列法的构造。
+
+\textbf{第一步（紧性估计）。}
+由于 $\varphi(0)=\lim_n\varphi_n(0)=1$，且 $\varphi$ 在 $0$ 连续，对任意 $\varepsilon>0$，可取充分小的 $u>0$，使
+\[
+\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds<\frac{\varepsilon}{2}.
+\]
+由 $\varphi_n\to\varphi$ 和 $|\varphi_n|\le1$，对固定区间积分用控制收敛定理可得充分大的 $n$ 满足
+\[
+\frac1u\int_{-u}^u(1-\varphi_n(s))\,\mathrm ds<\varepsilon.
+\]
+引理~6.17 因而给出
+\[
+F_n(2/u)-F_n(-2/u)\ge1-\varepsilon.
+\]
+
+\textbf{第二步（在可数稠密集上抽取子列）。}
+固定 $u$，记 $I_u=[-2/u,2/u]$，将 $I_u$ 中全部有理数列为
+$S_u=\{s_1,s_2,\ldots\}$。每个数列 $F_n(s_1)$ 都包含在 $[0,1]$ 中，故有收敛子列。再从此子列抽取使 $F_n(s_2)$ 收敛的子列，逐个处理 $s_3,s_4,\ldots$，形成嵌套子列阵列。取其对角线子列 $F_{n_j}$，则对所有 $k$，
+\[
+F_{n_j}(s_k)\longrightarrow H_u(s_k)\in[0,1].
+\]
+
+\textbf{第三步（延拓为左连续分布函数）。}
+对 $t\in(-2/u,2/u]$ 定义
+\[
+H_u(t)=\sup\{H_u(s):s<t,\ s\in S_u\},
+\]
+并在区间左端之外取 $0$、右端之外取 $1$。该函数单调不减，按构造左连续；在任意连续点 $t$，以有理数 $r_1<t<r_2$ 夹逼，即得
+\[
+F_{n_j}(t)\longrightarrow H_u(t).
+\]
+这里 $H_u$ 作为截断近似的分布函数在端点可能有质量跳跃。
+
+\textbf{第四步（扩张到全实轴）。}
+取递减的 $\varepsilon_k\downarrow0$ 和 $u_k\downarrow0$，使 $I_{u_k}$ 逐渐覆盖整条实数轴，并由第一步保证
+\[
+F_n(2/u_k)-F_n(-2/u_k)\ge1-\varepsilon_k
+\]
+对充分大的 $n$ 成立。对每个 $k$ 再按第二、三步在有理点上抽取子列。令子列嵌套，并取对角线子列，就得到 $\mathbb R$ 上的单调左连续极限函数 $F$，满足
+\[
+F(-\infty)=0,\qquad F(\infty)=1.
+\]
+故 $F$ 是概率分布函数，而且选出的子列在 $F$ 的每个连续点上收敛于 $F$。
+
+\textbf{第五步（由子列推广至全列）。}
+由定理~6.16，该子列的分布弱收敛于分布函数 $F$ 所对应的随机变量 $X$；由注~6.19，子列特征函数收敛至 $\varphi_X$。另一方面，全列特征函数依假设逐点趋于 $\varphi$，于是 $\varphi=\varphi_X$。
+
+如果全列不弱收敛于 $F$，则存在有界连续函数 $f$、$\delta>0$ 和某子列，使该子列积分与 $\int f\,\mathrm dF$ 的距离始终大于 $\delta$。然而对此子列重复前四步，仍可抽取一个弱收敛的子子列，且其极限特征函数也是 $\varphi$。由特征函数唯一性，极限只能是 $F$，与积分距离下界矛盾。因此全列弱收敛于 $F$。
+\end{proof}

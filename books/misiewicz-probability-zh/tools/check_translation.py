@@ -1,41 +1,101 @@
 #!/usr/bin/env python3
-"""Static smoke checks: references, included sources, and source-range bookkeeping.
-Run in GitHub Actions; this intentionally does not pretend to validate proofs.
+"""Static source check for the private Misiewicz Chinese translation.
+
+Not a XeLaTeX compilation and not an independent mathematical proof audit.
 """
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-main = (ROOT / "main.tex").read_text(encoding="utf-8")
-problems = []
-errors = []
-for relative in re.findall(r"\\input\{([^}]+)\}", main):
-    if not (ROOT / (relative + ".tex")).is_file():
-        errors.append(f"Missing included TeX: {relative}.tex")
-if "elegantbook" not in main or "\\documentclass" not in main:
-    errors.append("ElegantBook class missing")
-if "\\begin{document}" not in main or "\\end{document}" not in main:
-    errors.append("Document boundaries missing")
-text = "\n".join(
-    file.read_text(encoding="utf-8")
-    for file in sorted((ROOT / "chapters").glob("*.tex"))
-)
-for prefix in (r"\begin{proof}", r"\end{proof}"):
-    pass
-if text.count(r"\begin{proof}") != text.count(r"\end{proof}"):
-    errors.append("Unbalanced proof environments")
-for kind in ("enumerate", "description"):
-    if text.count(r"\begin{" + kind + "}") != text.count(r"\end{" + kind + "}"):
-        errors.append(f"Unbalanced {kind} environment")
-for item in ("\\label{prop:2-3-1}", "\\label{prop:2-3-9}", "\\label{thm:2-3}", "\\label{thm:2-4}"):
-    if item not in text:
-        errors.append(f"Missing theorem/property label: {item}")
-if "第 1/6 批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
-    errors.append("Progress ledger missing current batch")
-if errors:
-    print("CHECK FAILED:")
-    for err in errors:
-        print("-", err)
+ERRORS = []
+SEEN = set()
+
+def fail(s):
+    ERRORS.append(s)
+
+def strip_comments(src):
+    return "\n".join(line for line in src.splitlines() if not line.lstrip().startswith("%"))
+
+def read_tex(path):
+    full = ROOT / path
+    if not full.is_file():
+        fail(f"Missing TeX include: {path}")
+        return ""
+    return strip_comments(full.read_text(encoding="utf-8"))
+
+def trace_inputs(path):
+    if path in SEEN:
+        return
+    SEEN.add(path)
+    s = read_tex(path)
+    for relative in re.findall(r"\\input\{([^}]+)\}", s):
+        target = relative if relative.endswith(".tex") else relative + ".tex"
+        trace_inputs(target)
+
+main = read_tex("main.tex")
+if r"\documentclass" not in main or "elegantbook" not in main:
+    fail("ElegantBook documentclass missing")
+if r"\begin{document}" not in main or r"\end{document}" not in main:
+    fail("Missing document boundaries")
+if r"\version{4/6 初译}" not in main:
+    fail("Expected batch version 4/6 missing")
+trace_inputs("main.tex")
+alltex = []
+for folder in ("chapters", "figures"):
+    alltex.extend(sorted((ROOT / folder).glob("*.tex")))
+text = "\n".join(strip_comments(p.read_text(encoding="utf-8")) for p in alltex)
+for env in ("proof", "enumerate", "description", "figure", "tikzpicture", "array", "aligned", "cases", "gathered", "equation"):
+    starts = len(re.findall(r"\\begin\{" + env + r"\}", text))
+    ends = len(re.findall(r"\\end\{" + env + r"\}", text))
+    if starts != ends:
+        fail(f"Unbalanced {env}: begin={starts}, end={ends}")
+labels = re.findall(r"\\label\{([^}]+)\}", text)
+dups = sorted(set(k for k in labels if labels.count(k) > 1))
+if dups:
+    fail("Duplicate labels: " + ", ".join(dups))
+for required in ("thm:5-3", "thm:5-6", "lem:5-14", "thm:6-4", "thm:6-8", "thm:6-18", "thm:6-23"):
+    if required not in labels:
+        fail(f"Missing required theorem label: {required}")
+
+EXPECTED = {
+    "ch05-1-exercises.tex": (256, 18),
+    "ch05-2-exercises.tex": (274, 7),
+    "ch05-3-exercises.tex": (281, 13),
+    "ch05-4-exercises.tex": (294, 8),
+    "ch06-1-exercises.tex": (302, 14),
+    "ch06-2-exercises.tex": (316, 6),
+    "ch06-3-exercises.tex": (322, 8),
+    "ch06-4-exercises.tex": (330, 6),
+}
+count_sum = 0
+for filename, (start, count) in EXPECTED.items():
+    s = read_tex("chapters/" + filename)
+    start_match = re.search(r"\\begin\{enumerate\}\[[^\]]*start=(\d+)", s)
+    if not start_match or int(start_match.group(1)) != start:
+        fail(f"{filename}: expected start {start}")
+    depth = 0
+    actual = 0
+    for token in re.finditer(r"\\begin\{enumerate\}|\\end\{enumerate\}|\\item(?=\s|\[)", s):
+        match = token.group()
+        if match.startswith(r"\begin"):
+            depth += 1
+        elif match.startswith(r"\end"):
+            depth -= 1
+        elif depth == 1:
+            actual += 1
+    if depth:
+        fail(f"{filename}: unclosed enumerations")
+    if actual != count:
+        fail(f"{filename}: expected {count} problems, got {actual}")
+    count_sum += actual
+
+if "第 4/6 批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
+    fail("Batch-4 progress entry missing")
+if ERRORS:
+    print("STATIC CHECK FAILED")
+    for err in ERRORS:
+        print("  -", err)
     sys.exit(1)
-print("Static source smoke checks passed; real XeLaTeX and human proof review remain required.")
+print(f"Static check OK; {len(SEEN)} included files, {len(labels)} labels, {count_sum} exercises in batch 4.")
+print("This is not an XeLaTeX or PDF quality certificate.")

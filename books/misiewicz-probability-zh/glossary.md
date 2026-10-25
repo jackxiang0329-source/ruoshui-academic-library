@@ -91,3 +91,31 @@
 | dominated convergence theorem | 控制收敛定理 | 可积控制函数 |
 | Lebesgue–Stieltjes integral | 勒贝格—斯蒂尔切斯积分 | $\int g\,\mathrm dF$ |
 | positive/negative part | 正部 / 负部 | $X^+,X^-$ |
+
+
+## 第4/6批术语规范（第5—6章）
+
+| 英文 | 中文译名 | 约定 |
+|---|---|---|
+| quantile / median | 分位数 / 中位数 | 分位数可以不唯一 |
+| raw / central / absolute moment | 原点矩 / 中心矩 / 绝对矩 | `m_k, μ_k, β_r` |
+| variance / standard deviation | 方差 / 标准差 | `Var X, σ_X` |
+| skewness / kurtosis | 偏度 / 峰度 | 本书峰度不是超额峰度 |
+| Pareto distribution | 帕累托分布 | 参数 `α` |
+| Schwarz's inequality | 施瓦茨不等式 | 文中与柯西—施瓦茨同义 |
+| Jensen's inequality | 延森不等式 | 凸函数 |
+| Hölder's inequality | 赫尔德不等式 | 共轭指数 |
+| Minkowski's inequality | 闵可夫斯基不等式 | `L^p` 范数 |
+| Chebyshev's inequality | 切比雪夫不等式 | 方差型概率估计 |
+| covariance / correlation | 协方差 / 相关系数 | `Cov, ρ` |
+| covariance matrix | 协方差矩阵 | `Σ` 半正定 |
+| copula | Copula（连接函数） | 保留统计术语并译出含义 |
+| Markowitz portfolio theory | 马科维茨投资组合理论 | 风险用方差表示 |
+| multivariate normal / Gaussian | 多元正态 / 多元高斯分布 | `N(m,Σ)` |
+| characteristic function | 特征函数 | `φ_X(t)=E exp(itX)` |
+| Fourier inversion | 傅里叶反演 | 包括原子端点各一半质量 |
+| weak convergence | 弱收敛 | `μ_n ⇒ μ` |
+| convergence in distribution | 依分布收敛 | `X_n →^d X` |
+| tight family | 紧性族 | 紧集控制尾部质量 |
+| Lévy–Cramér continuity theorem | 莱维—克拉梅尔连续性定理 | 分布弱收敛与特征函数 |
+| Cramér–Wold theorem | 克拉梅尔—沃尔德定理 | 以一维投影刻画弱收敛 |
