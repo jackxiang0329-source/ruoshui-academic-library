@@ -180,3 +180,14 @@ $K=\{x:x^{p^m}=x\}$ 而非直接把非零乘法子群当作域）；另对二次
 对本轮提交触发的\`Build changed math books\`工作流进行真实检查：运行 [40161787920](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161787920) 结果为\`failure\`。其\`discover\`作业ID为\`121074706632\`，**零执行步骤、\`runner_name\`为空**，在创建后约2秒就结束为失败；依赖的\`build\`作业被标记为\`skipped\`。另外\`Check book catalog\`运行 [40161984830](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161984830) 也在未执行具体步骤时失败。尝试读取相关日志时返回404且日志存储对象不存在。
 
 **客观判定：这是在工作流正常执行源代码和XeLaTeX之前发生的运行阻塞，不是已确认的Python、TeX或图书目录逻辑错误。** 不应把\`failure\`误说成程序检查已实际执行并报告数学错误；也不能称已运行通过。暂时未证实平台失败的具体原因，需在GitHub Actions运行页面或仓库运行器／账户设置中进一步核查。后续全稿出版验收仍受此阻塞。
+
+
+## 全本出版质检下一批：源码闭包与真实PDF双门禁（最新）
+
+本批不再重复翻译已覆盖的376页原著；工作转为\textbf{全书构建与质量证据}。通过GitHub远端实际目录清单与`main.tex`双向核对，主稿共有 **161个不重复的`\\input`章节引用**，其目标文件全部存在；`chapters/`目录共 **171个TeX源文件**，额外的9个索引分部文件由`index_zh.tex`引入，剩余的`ch9_4_4_gf64_list.tex`由附录GAP多项式内容`ch9_4_4_tail.tex`引入；不存在已知断链。对整数、密码学、群论、有限域、共享、纠错、压缩、GAP与前段题解等共 **108份互不重复章节文件**进行了远端源码层面的TeX环境／数学定界符／无大括号框选格式抽查；遇到表格行距的`\\\\[3pt]`时使用正确的TeX区分法，避免将其误判为显示公式`\\[`。
+
+**新增完整源码门禁：** `qa/verify_complete_source.py`在真实仓库checkout后，递归走遍所有主稿与嵌套源文件，检查文件存在、引用路径、循环引入、重复引用、遗漏的孤儿文件、显示数学定界符、TeX环境和重复的`\\label`。自动门禁应检查\textbf{全部171份}而非仅这次抽查的108份；该脚本已接入构建工作流，当前远端工作流启动失败，尚未得到它\textbf{实际运行通过}的证据。
+
+**新增正式PDF门禁：** `qa/verify_compiled_pdf.py`在完整XeLaTeX构建之后用`pdfinfo`、`pdftotext`核实真正产生的A4 PDF、总页数、正文关键章节、书末参考文献、304条英汉索引的存在与“原书页码并非中文版页码”声明，并检查缺字警告、连续空白页及记录Overfull hbox数目。通过这一脚本也不能代替人工作逐页视觉校对。工作流已为Slinko译稿添加实际需要的Noto CJK、Liberation及DejaVu字体安装选项，并使本书在发布前必须先通过源级与PDF级门禁。
+
+**实际远端状态再核实：** 构建工作流 [40162940215](https://github.com/jackxiang0329-source/math_tran/actions/runs/40162940215)依旧显示`failure`；其`discover`作业运行器字段为空、`steps=[]`，依赖的`build`作业被`skipped`。这并\textbf{不是TeX或Python实际运行失败的证据}，且未到达我们新增的完整源码／PDF检查步骤；GitHub运行器可用性问题仍需在仓库或账户界面调查。不能据此声明已完成真正的全书编译或出版验收。
