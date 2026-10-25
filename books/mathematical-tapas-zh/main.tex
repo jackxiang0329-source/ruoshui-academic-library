@@ -72,6 +72,35 @@
   before upper={\setlength{\parindent}{2em}\setlength{\parskip}{0pt}},
   pad at break*=1.2mm
 }}
+
+% Three-digit aligned problem number column, including original difficulty stars.
+\newcommand{\TapaNumberedTitle}[2]{%
+  \makebox[8.8em][l]{\strut 第\,#1\,题}%
+  \hspace{0.38em}#2%
+}
+% ElegantBook-compatible typographic badges. They do not assert that
+% every source note establishes a genuine original-edition error.
+\definecolor{TapaCorrection}{HTML}{526B85}
+\definecolor{TapaAmendment}{HTML}{8D624D}
+\definecolor{TapaProof}{HTML}{477765}
+\definecolor{TapaUnverified}{HTML}{A0703D}
+\definecolor{TapaCheck}{HTML}{677585}
+\newcommand{\TapaEditorialMark}[3]{%
+  \par\smallskip\noindent
+  \begingroup
+    \setlength{\fboxsep}{3pt}%
+    \colorbox{#1!11}{%
+      \makebox[4.6em][c]{\sffamily\bfseries\footnotesize\textcolor{#1}{#2}}%
+    }%
+  \endgroup
+  \hspace{.55em}{\small\color{black!78}#3}\enspace\ignorespaces
+}
+\newcommand{\TapaOriginalNote}[1]{\TapaEditorialMark{TapaCorrection}{原文校核}{#1}}
+\newcommand{\TapaTranslationNote}[1]{\TapaEditorialMark{TapaAmendment}{译稿纠正}{#1}}
+\newcommand{\TapaProofNote}[1]{\TapaEditorialMark{TapaProof}{译者补证}{#1}}
+\newcommand{\TapaPendingNote}[1]{\TapaEditorialMark{TapaUnverified}{待核疑点}{#1}}
+\newcommand{\TapaCheckNote}[1]{\TapaEditorialMark{TapaCheck}{数学核验}{#1}}
+
 \newcommand{\TapaBeginEntry}[3]{%
   \TapaCloseBox
   \begin{tcolorbox}[
@@ -80,7 +109,7 @@
     colback=#3!3,
     colbacktitle=#3,
     coltitle=white,
-    title={第 #1 题\quad #2},
+    title={\TapaNumberedTitle{#1}{#2}},
     notitle after break
   ]%
   \global\TapaBoxOpentrue
