@@ -245,3 +245,12 @@
 **完成的工作：** 第1—8章和题号至375的题干初译、第9章作者选择性提示、正态表、19条文献、142条原著页码索引已录入或准备提交源码，保留所有已知问题说明。跨章实际通读修订未覆盖全部375题；没有独立验证所有原著数学结论。
 
 **不应宣称：** 全书已通过严格数学终审、所有原作者错误已被改正、已拥有通过XeLaTeX的中文PDF或已获得公开翻译出版授权。需要实际远端编译日志与PDF逐页视觉检查后才能作此声明。
+
+## 第6/6批远端构建回读
+
+- 已提交六批源码初译：[8c32ccc7](https://github.com/jackxiang0329-source/math_tran/commit/8c32ccc7f16b59ee98a94e506336b7e5b1d4f686)；GitHub main分支与各书末TeX回读一致。
+- [本书专属XeLaTeX构建 run 40209398007](https://github.com/jackxiang0329-source/math_tran/actions/runs/40209398007)：failure，build作业没有返回步骤。
+- [书目检查 run 40209398050](https://github.com/jackxiang0329-source/math_tran/actions/runs/40209398050)：failure，作业没有返回步骤。
+- [通用构建 run 40209398010](https://github.com/jackxiang0329-source/math_tran/actions/runs/40209398010)：discover失败且没有步骤，build被跳过。
+- 本轮源码静态检查结果：六份作者提示共有217个带编号条目（含原书重复编号），但不等于217道不同题或375道题完整解答；附录正态表35行、参考文献19条、原著页码索引142条；新文件的主要TeX环境和花括号配对正常。
+- 上述Actions记录没有产生真实XeLaTeX执行日志，因此不能认定LaTeX排版合格、PDF已成功生成或译文已通过数学终审。
