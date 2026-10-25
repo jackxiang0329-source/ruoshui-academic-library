@@ -357,3 +357,16 @@ GIMPS 官方 2018 年第 51 个已知梅森素数公告：https://www.mersenne.o
 ### 运行层面补充勘验：GitHub Actions 在执行阶段之前失败
 
 运行 [40161787920](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161787920) 的`discover`作业（ID 121074706632）显示`conclusion=failure`、`steps=[]`、`runner_name=""`，`build`步骤整体跳过。下载该作业日志返回404，GitHub日志后端提示BlobNotFound。目录核验运行 [40161984830](https://github.com/jackxiang0329-source/math_tran/actions/runs/40161984830) 也在零步骤时失败。**这不能当作TeX编译错误证据，亦不意味着QA通过。** 工作流尚未到达索引专项QA或整书XeLaTeX步骤；具体是运行器可用性、权限、配额还是其他GitHub运行问题，仍需外部设置／运行记录验证。不能在未确认原因前擅自调整全书TeX来“修复”这种作业启动前错误。
+
+
+## 全本构建证据升级：递归源码门禁和真实PDF后验
+
+这属于**构建与版式质检技术补强**，没有新增原著数学勘误编号，累计正式勘误仍为 M001—M187。
+
+1. **章节闭包：** 对GitHub真实目录的171份TeX源文件和主稿161个不同的`\\input`逐个交叉核对，所有直接引用存在。9个术语索引分部由`index_zh.tex`间接引入；`ch9_4_4_gf64_list.tex`由`ch9_4_4_tail.tex`间接引入。本批远端只对108份不同章节实际做了环境/公式/框选的源码抽检；新门禁`qa/verify_complete_source.py`会在checkout后遍历全部171份源码，检查递归引用断链、循环、孤儿文件、TeX环境、显示公式及重复标签。
+2. **误报防止：** 数学定界符扫描明确排除数组、表格中合法的`\\\\[3pt]`等行后额外间距语法，不能将其误认成未闭合的`\\[`。
+3. **编译后实际验收：** 新门禁`qa/verify_compiled_pdf.py`置于XeLaTeX后、上传和发布PDF之前，检查A4纸张、合理总页数、PDF文本层是否提取中文、目录章节及末尾参考文献/完整英汉索引的存在、原书页码声明、连续空白页和缺字警告，统计Overfull hbox待人工核对。该检查不能替代人眼逐页检查和完整数学证明审校。
+4. **字体依赖：** 原工作流安装Noto CJK、Liberation、DejaVu字体的条件未包括本书；现已把`slinko-algebra-for-applications-zh`添加到相关字体安装分支，防止`\\setmonofont{DejaVu Sans Mono}`及汉字字体在洁净构建容器中缺失。
+5. **真实远端运行：** [40162940215](https://github.com/jackxiang0329-source/math_tran/actions/runs/40162940215)仍在`discover`作业零步骤、未分配runner时失败，`build`跳过。因此不能宣称本次新QA脚本、真实整书XeLaTeX或发布前PDF门禁已经运行过或通过。该结果也不是已经确认的TeX源码编译错误；具体GitHub Actions可用性须另行核验。
+
+当前工程仍处于**原著376页源级范围覆盖完成、实际出版PDF未验收**阶段。
