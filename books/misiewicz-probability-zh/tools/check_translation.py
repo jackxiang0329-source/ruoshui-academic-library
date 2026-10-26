@@ -109,8 +109,14 @@ if r"\documentclass" not in main or "elegantbook" not in main:
     fail("ElegantBook documentclass missing")
 if r"\begin{document}" not in main or r"\end{document}" not in main:
     fail("Missing document boundaries")
-if r"\version{6/6 全书初译}" not in main:
-    fail("Expected batch version 6/6 missing")
+if r"\input{cover-design.tex}" not in main:
+    fail("Typeset cover source is not included in main.tex")
+if r"\frontmatter" not in main or r"\mainmatter" not in main:
+    fail("Publication main.tex must separate front matter and main matter")
+if r"\makeindex" not in main or r"\printindex" not in main:
+    fail("Dynamic Chinese page index is not enabled")
+if r"\input{chapters/book-index" in main:
+    fail("Do not typeset the legacy index of original English page numbers")
 trace_inputs("main.tex")
 alltex = []
 for folder in ("chapters", "figures"):
@@ -149,6 +155,10 @@ referenced = set(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}", text)
 undefined_references = sorted(referenced - label_set)
 if undefined_references:
     fail("Unresolved LaTeX references: " + ", ".join(undefined_references))
+index_entries = re.findall(r"\\index\{([^}]+)\}", text)
+if len(index_entries) < 60:
+    fail(f"Chinese dynamic index has only {len(index_entries)} entries; check coverage")
+
 for required in ("thm:5-3", "thm:5-6", "lem:5-14", "thm:6-4", "thm:6-8", "thm:6-18", "thm:6-23", "thm:7-1", "thm:7-13", "thm:7-15", "thm:8-4", "thm:8-6", "thm:8-16", "thm:8-19"):
     if required not in labels:
         fail(f"Missing required theorem label: {required}")
@@ -267,12 +277,11 @@ END_MATTER = [
     "chapters/ch09-hints-06.tex",
     "chapters/appendix-normal-table.tex",
     "chapters/references.tex",
-    "chapters/book-index.tex",
 ]
 for item in END_MATTER:
     if item not in SEEN:
         fail(f"Missing end-matter from main.tex: {item}")
-hints = "\\n".join(read_tex(f) for f in END_MATTER if "ch09-hints" in f)
+hints = "\n".join(read_tex(f) for f in END_MATTER if "ch09-hints" in f)
 authors_hints = re.findall(r"\\item\[\\textbf\{(\d+)\.", hints)
 if len(authors_hints) < 100:
     fail(f"Only {len(authors_hints)} numbered chapter-9 hints detected")
@@ -283,8 +292,6 @@ table = read_tex("chapters/appendix-normal-table.tex")
 if "0.8&.7881" not in table or "0.8051" not in table:
     fail("Normal distribution table missing expected 0.8 row")
 
-if "第6/6批" not in (ROOT / "progress.md").read_text(encoding="utf-8"):
-    fail("Batch-6 progress entry missing")
 if ERRORS:
     print("STATIC CHECK FAILED")
     for err in ERRORS:
