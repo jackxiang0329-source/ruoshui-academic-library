@@ -176,7 +176,7 @@
 
 **翻译进度：** 第6/6批：卷首及全部19章（原PDF物理页1—222）、125道练习、致谢、310条参考文献、394条原书索引覆盖全书239页；仅文字初译/保真转录完成，Draft PR #39未合并main。
 
-**质检说明：** 已建立E001—E035原著勘误及六批源级回归，初译覆盖全部文字；若干原著数学错误已明确修订/提示，史料原图缺失、逐句逐式终校、原书引用与插图授权、完整XeLaTeX/PDF验收尚未通过。
+**质检说明：** 全书文字初译已覆盖，开始第一轮源文对照出版级二校；已记录E001—E037原著/排印/原文OCR问题。第3章Collatz图已由精确大整数轨迹TikZ重绘，第59/114/115/288/289条书目数学标题已修；其他原图、逐页双语数学终校及XeLaTeX/PDF正式验收仍未完成。
 
 **源文件：** [本书工程](books/steinerberger-unreasonable-elegance-zh/) · [进度台账](books/steinerberger-unreasonable-elegance-zh/progress.md) · [质检记录](books/steinerberger-unreasonable-elegance-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
