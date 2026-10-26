@@ -22,6 +22,30 @@ steps=[]，作业开始至完成约1秒；实际索取日志返回 BlobNotFound 
 这些事实表明没有确认的步骤执行证据，**不能**由此直接判断
 是 TeX 源码、账户配额、GitHub Actions 策略还是其他原因。
 
+## 2026-10-26 新增：检查运行中的注释（annotations）
+
+从 GitHub commit check-runs 数据取得了比普通作业列表更具体的线索：
+[Misiewicz build #40268434036](https://github.com/jackxiang0329-source/math_tran/actions/runs/40268434036)
+对应检查运行 121395801242，其 output.annotations_count 为 2。
+
+提交 ede7a9abcdc09f7544f2b8db5a31fef6a4480a65
+触发的三项独立工作流，失败检查均记录了 **2条 annotations**：
+
+- [Misiewicz 构建 / job 121402494719](https://github.com/jackxiang0329-source/math_tran/actions/runs/40270636415/job/121402494719)
+- [图书目录 / job 121402494692](https://github.com/jackxiang0329-source/math_tran/actions/runs/40270636412/job/121402494692)
+- [通用书籍发现 / job 121402494541](https://github.com/jackxiang0329-source/math_tran/actions/runs/40270636428/job/121402494541)
+
+三者都没有可确认的已执行步骤。注释详情位于 GitHub check-runs
+API 的 annotations 子资源，但是当前连接器不允许读取这个端点；
+因此只确认注释数量，不能准确描述内容或失败根因。
+更不能把这些注释解释为 TeX 语法错误，因为 XeLaTeX 并未实际执行。
+
+**所有者下一步的最短路径：**
+打开上述失败job的 GitHub 网页，在顶部 Annotations 或系统错误提示处
+阅读并复制完整原文；优先打开 Misiewicz run #40270636415。
+取得原文后，按真实错误决定是否需要调整runner、账户策略、
+依赖或YAML；如果是账户级人工操作，书稿源码更改不能替代。
+
 ## 已更新的工作流
 
 提交 SHA：6685733053134e94fd5eafa0ed0d50515db4065b。
