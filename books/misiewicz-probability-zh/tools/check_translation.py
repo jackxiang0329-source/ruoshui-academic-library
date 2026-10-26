@@ -289,7 +289,7 @@ reftext = read_tex("chapters/references.tex")
 if len(re.findall(r"\\bibitem\{", reftext)) != 19:
     fail("Expected 19 original bibliography entries")
 table = read_tex("chapters/appendix-normal-table.tex")
-if "0.8&.7881" not in table or "0.8051" not in table:
+if "0.8&.7881" not in table or "&.8051&" not in table:
     fail("Normal distribution table missing expected 0.8 row")
 
 if ERRORS:
