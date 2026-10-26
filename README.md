@@ -6,6 +6,13 @@
 
 这是一个用于长期维护数学书籍中文翻译、ElegantBook / LaTeX 排版、插图校对和数学质检的**私有仓库**。
 
+## 历史数学译著整合（PR #40，尚未合并）
+
+- [整合PR #40](https://github.com/jackxiang0329-source/math_tran/pull/40) 在 `consolidation/import-legacy-books-2026-10-26` 分支统一归类旧私有仓库 `math-book-translations` 的14个图书工程；**该分支**的目录现有24本，主分支不应被误报为已包含这14本。
+- 旧库714份原始文件中，696份已迁入并按来源Git blob SHA核验；18份历史PDF/ZIP（17 PDF、1 ZIP，约40.50 MiB）保留在原私有仓库，未向公众发布。旧库及其历史未动。
+- 全部14本保留 `.migration-pending`，因此不进入通用PDF自动发布名单；**迁入源码不等于全书数学、中文、图片、版权或XeLaTeX出版验收通过**。
+- [逐书迁移与缺件台账](docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md) · [机读汇总](docs/legacy-translation-inventory-2026-10-26.json) · [逐文件SHA清单](docs/legacy-translation-blobs-2026-10-26.json)。
+
 ## 全部数学图书统一规范
 
 本仓库以 **[数学图书翻译与出版统一执行规范](docs/math-book-quality-standard.md)** 为数学图书默认操作标准：原著完整逐项翻译、数学正确性优先、规范简体中文及术语表、TikZ/PGFPlots忠实插图、ElegantBook 4.7＋A4＋XeLaTeX、六类独立质量控制、GitHub可追溯交付和真实构建验收。项目明确的特殊要求优先。自动连续推进只在收到请求且工具/输入允许时实际执行；未通过的工作流、缺失源页和整书PDF未验收状态必须如实报告。
