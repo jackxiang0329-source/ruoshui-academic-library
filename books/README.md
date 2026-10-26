@@ -18,11 +18,11 @@
 当前整合分支正在将 `math-book-translations` 的独立译稿统一移入本仓库：
 
 - **原文件全量迁入**：`aksoy-real-complex-analysis-zh`、`hernandez-laszlo-galois-theory-zh`、`garding-history-of-analysis-zh`（原始文件数合计 307）。
-- **编辑源码已迁，部分历史附件仍留旧库**：`rudin-principles-analysis-zh`（17/23）、`zorich-analysis-solutions-zh`（1/4）、`polya-problems-and-theorems-analysis-zh`（120/123）、`goldbach-conjecture-essays-zh`（18/19）。这四本不是全文件复制完成。
+- **编辑源码已迁，部分历史附件仍留旧库**：`rudin-principles-analysis-zh`（17/23）、`zorich-analysis-solutions-zh`（1/4）、`polya-problems-and-theorems-analysis-zh`（120/123）、`goldbach-conjecture-essays-zh`（18/19）、`analysis-limits-series-integrals-zh`（9/11）。这五本不是全文件复制完成。
 
-七本书总共 **463 份已复制原文件 SHA 一致**；旧库 14 个目录下共有 714 份文件，剩余 251 份仍留旧库。并非所有作品在旧库与现有 10 本之间内容重复。
+八本书总共 **472 份已复制原文件 SHA 一致**；旧库 14 个目录下共有 714 份文件，剩余 242 份仍留旧库。并非所有作品在旧库与现有 10 本之间内容重复。
 
-所有七本新增项目暂留 `.migration-pending` 文件，通用 CI 默认不选择这些书稿、也不生成自动 Release；待 TeX、PDF、独立数学审稿、中文出版和版权核验后方可解除。新加入的 `main.tex` 只是适配，不会覆盖原历史 TeX，也不保证三卷合订本已能从根目录正确复编。
+所有八本新增项目暂留 `.migration-pending` 文件，通用 CI 默认不选择这些书稿、也不生成自动 Release；待 TeX、PDF、独立数学审稿、中文出版和版权核验后方可解除。新加入的 `main.tex` 只是适配，不会覆盖原历史 TeX，也不保证三卷合订本已能从根目录正确复编。
 
 具体书目当前在 [catalog.json](catalog.json) / [CATALOG.md](../CATALOG.md)，逐文件哈希和未迁附件见 [整合台账](../docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md)。
 
