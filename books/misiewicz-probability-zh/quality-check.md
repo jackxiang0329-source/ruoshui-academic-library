@@ -440,3 +440,13 @@
 - tools/check_translation.py增强逐文件括号/美元符号与begin/end嵌套的保守检查，并改进转义百分号和行内注释处理；提交8db9f0798d7f4a994d22831f3c5819a43fda193f；检查器尚未由真实CI runner执行。
 - 最新GitHub Actions证据：run40268001154（class改动）与run40268166338（检查器改动）均为failure，job runner_id=null、steps=[]、artifact数0，没有checkout、Python检查或XeLaTeX实际执行证据。账户/runner层面具体系统错误尚未知，不能虚报编译已通过。
 - 下一步必须取得GitHub失败run顶部系统错误消息并检查仓库Actions/runner和账户Billing/Usage设置，再按照qa/github-actions-build-runbook.md验收同一SHA的实编译及PDF逐页视觉；出版/公开传播授权及数学遗留仍未清零。未在本地生成交付物。
+
+
+## 出版前交叉引用及CI专项预检08｜2026-10-26
+
+- 独立记录：qa/publication-preflight-08.md，报告提交 SHA 4f0f1416623d1d64a0507762dfe30fd55afa2a40。操作前已读取GitHub main的六轮qa报告、六次数学专项、预检07、quality-check.md、progress.md、main.tex、索引、静态检查脚本和工作流。
+- 重新分批读取全部86份TeX，抽取显式ref/eqref/pageref/autoref及对应label，识别的两处显式图形引用fig:buffon、fig:copula-frame均可解析。该扫描无法替代众多手写“定理6.21”等编号的动态交叉验证；现存label多数未通过定理计数器refstepcounter绑定，仍待出版级整理。
+- tools/check_translation.py补充显式交叉引用目标检测，提交 ede7a9abcdc09f7544f2b8db5a31fef6a4480a65。只在GitHub回读确认源码，runner并未真正执行新脚本。
+- 新的GitHub check-runs证据：Misiewicz run40270636415 job121402494719、目录run40270636412 job121402494692、通用发现run40270636428 job121402494541各有2条annotations，且仍是steps=0，未分配到可确认的runner。当前连接器拒绝读取annotations正文，不能断言是账户限额、配置策略还是其他原因。已更新排障手册qa/github-actions-build-runbook.md，提交3faa9317525238ee21e3fd0bd00d93378709ca77。
+- 交叉核实xu-cheng/latex-action v4公开action.yml，其root_file、working_directory、latexmk_use_xelatex、extra_system_packages、os字段实际存在，未发现使用了不存在的输入名。
+- 仍无XeLaTeX成功日志、PDF artifact或整书PDF逐页视觉验收，不将源码静态核验或run触发冒称编译成功。未在本地生成交付物；英文原著页码索引尚未变为中文动态页码索引，例7.4数论疑点及375题全量独立求解未完成，出版传播授权未核。
