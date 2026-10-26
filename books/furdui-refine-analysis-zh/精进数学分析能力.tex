@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+% ============================================================
+% 《精进数学分析能力》
+% Sharpening Mathematical Analysis Skills
+% Alina Sîntămărian, Ovidiu Furdui 著
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 精进数学分析能力.tex
+%   xelatex 精进数学分析能力.tex
+% 模板: elegantbook 4.7 (lang=cn, scheme=chinese)
+% 内容: 由 content.tex 录入，content.tex \input{chapters/*.tex}
+% 结构: 第一部分 理论与问题（原书第 1–8 章）
+%       第二部分 解答（原书第 9–15 章）
+% 题号: 沿用原书编号（如 1.1、2.52、7.19），命令带部分前缀作内部标签，
+%       如 \problink{pr}{1.1} 显示 “1.1.”，标签为 prob:pr.1.1。
+%       题目用 pr 前缀，解答用 sol 前缀，避免两处同名冲突。
+% ============================================================
+\documentclass[lang=cn,scheme=chinese,10pt,green]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{精进数学分析能力}
+\subtitle{Sharpening Mathematical Analysis Skills}
+\author{三千弱水}
+\institute{}
+\date{\today}
+\version{1.0}
+\bioinfo{原著作者}{Alina S\^{\i}nt\v{a}m\u{a}rian, Ovidiu Furdui}
+\logo{logo-blue.png}
+
+\extrainfo{本书翻译仅用于个人学习交流，不作任何商业用途。}
+
+% 调整封面色块
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\e}{\mathrm{e}}   % Euler 常数 e
+\renewcommand{\i}{\mathrm{i}} % 虚数单位
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{eso-pic}    % 水印
+
+% -------- 超链接外观（电子版保留跳转功能，去除红绿边框） --------
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfstartview=FitH,
+  pdftitle={精进数学分析能力},
+  pdfauthor={Alina S\^{\i}nt\v{a}m\u{a}rian, Ovidiu Furdui},
+  pdfsubject={Sharpening Mathematical Analysis Skills},
+  pdfkeywords={数学分析, 问题, 定理, 极限, 级数, Furdui}
+}
+
+% -------- 修复目录跳转：使超链接锚点名全局唯一 --------
+\renewcommand{\theHchapter}{\arabic{part}.\arabic{chapter}}
+\renewcommand{\theHsection}{\arabic{part}.\arabic{chapter}.\arabic{section}}
+\renewcommand{\theHsubsection}{\arabic{part}.\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\theHsubsubsection}{\arabic{part}.\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% -------- 题号锚点命令（双向交叉引用） --------
+% 参数: 第一个为部分前缀(pr/sol)，第二个为原书题号(如 1.1、2.52)。
+% \prob{pr}{1.1}    ：题目编号，显示 “1.1.”
+% \problink{pr}{1.1}：题目编号，若在“解答”中有解，编号为可点击链接，跳至相应解答
+% \problinkref{pr}{1.1}：题目编号，仅作可点击链接（跳至题目，不带锚点）
+% \ansp{sol}{1.1}   ：解答编号，始终可点击，跳回对应题目。
+% \hintp{pr}{1.1}   ：提示编号（备用）。
+\newcommand{\prob}[2]{\hypertarget{prob:#1.#2}{\textbf{#2.}}}
+% 题目编号 -> 点击跳至该题解答（解答锚点固定为 ans:sol.<题号>）
+\newcommand{\problink}[2]{\hypertarget{prob:#1.#2}{\textbf{\hyperlink{ans:sol.#2}{#2.}}}}
+\newcommand{\problinkref}[2]{\hyperlink{prob:pr.#2}{#2}}
+% 解答编号 -> 点击跳回该题题目（题目锚点固定为 prob:pr.<题号>）
+\newcommand{\ansp}[2]{\hypertarget{ans:#1.#2}{\textbf{\hyperlink{prob:pr.#2}{#2.}}}}
+\newcommand{\hintp}[2]{\hypertarget{hint:#1.#2}{\textbf{#2.}}}
+
+% -------- 全文水印 --------
+\newcommand{\wmtext}{公众号：学习资料杂货铺}
+\AddToShipoutPictureBG{%
+  \AtPageCenter{%
+    \makebox(0,0){%
+      \rotatebox{45}{\scalebox{2.4}{\color{gray!16}\kaishu \wmtext}}%
+    }%
+  }%
+}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 页眉与章标题编号 --------
+\newcommand{\chapcn}{%
+  \ifcase\arabic{chapter}零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\else 零\fi}
+\renewcommand{\chaptername}{第\chapcn 章}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{第\chapcn 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[OL]{\color{main}\nouppercase\leftmark}
+
+% -------- 目录设置 --------
+\setcounter{tocdepth}{2}
+\setlength{\cftchapnumwidth}{3.5em}
+
+% -------- part 编号为中文 --------
+\renewcommand{\thepart}{\zhnum{part}}
+
+\begin{document}
+
+\maketitle
+
+\pagenumbering{Roman}
+
+\tableofcontents
+
+% ============================================================
+% 正文内容（content.tex）
+% ============================================================
+\input{content.tex}
+
+\end{document}
