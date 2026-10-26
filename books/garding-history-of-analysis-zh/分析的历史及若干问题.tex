@@ -1,0 +1,2890 @@
+% !TeX program = xelatex
+% ============================================================
+% 《分析学中的若干问题及其历史》翻译稿
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 分析的历史及若干问题.tex
+%   xelatex 分析的历史及若干问题.tex
+% 原著: Lars Gärding, Some Points of Analysis and Their History
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{三千弱水}
+\date{\today}
+\zhtitle{分析学中的若干问题及其历史}
+\zhend{翻译稿}
+\entitle{Some Points of Analysis and Their History}
+\enend{Translation}
+\version{1.0}
+\myquote{数学是科学的皇后，数论是数学的皇后。}
+
+% -------- 额外宏包 --------
+% elegantbook 已加载 newtxmath/newtxtext（含 amsmath），无需重复
+% 全文水印（eso-pic 直接绘制，颜色混合实现透明）
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \put(0,0){%
+    \parbox[b][\paperheight][c]{\paperwidth}{%
+      \centering
+      \rotatebox{45}{%
+        \color{gray!18}\fontsize{30}{36}\selectfont 公众号：学习资料杂货铺}}}}
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}  % \resizebox 缩放超宽公式
+% physics 包与 newtxmath 的 \Bbbk 冲突，仅手定义几个常用宏
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 修复页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+% 去掉 \em 避免 CJK 斜体问题
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+% 使用原生目录（自动带页码）
+\setcounter{tocdepth}{0}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+% -------- Part（部分）样式，与模板 green 配色一致 --------
+\titleformat{\part}[display]
+  {\bfseries\Huge}
+  {\filcenter\color{main}\Large 第\chinese{part}部分}
+  {1ex}
+  {\color{main}\bfseries\Huge\filcenter}
+\titlespacing*{\part}{0pt}{2\baselineskip}{2\baselineskip}
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 译者序
+% ============================================================
+\chapter*{译者序}
+\markboth{译者序}{}
+
+\begingroup\footnotesize
+
+\setlength{\parskip}{0.25em}
+
+《分析学中的若干问题及其历史》是瑞典数学家拉尔斯·戈尔丁（Lars G\"arding）的一部分析学讲稿。作者是二十世纪分析学（尤其是偏微分方程理论）的重要参与者，他以``过来人''的视角，回顾了皮卡定理、霍姆格伦唯一性、弗拉格曼-林德勒夫原理、奈望林纳理论、Riesz--Thorin 插值定理、维纳陶伯型定理、塔斯基-赛登贝格定理、双曲性与亚椭圆性、狄利克雷问题与戈尔丁不等式、分布论与微局部分析等二十世纪分析学的重要发展。书中既讲数学，也讲数学家——从皮卡、外尔到施瓦茨、赫尔曼德，行文亲切，见解独到。
+
+本书此前已有中译本：2001 年由高等教育出版社出版，书名《分析学中的若干问题及其历史》，译者为李大潜、周仲良。李大潜先生是著名数学家、中国科学院院士，长期致力于偏微分方程与数学教育工作。据作者序言所记，正是李大潜教授促成了原讲座的印刷及其中文译本。这个中译本对中文读者了解二十世纪分析学的历史脉络功不可没，其中的许多术语译法也值得借鉴。
+
+既然已有中译本，为何还要重新翻译？说来有几点缘由。其一，我最初接触这部书是在阅读英文原著之时，为其内容深深吸引；此后在学习和研究偏微分方程、复分析的过程中，常想把它整理成便于批注、检索和打印的电子版。其二，原译本问世于 2001 年，篇幅精炼，个别地方的术语与表述，以今天的阅读习惯来看可以再作推敲；而重新翻译也让我有机会以更严谨的方式处理书中的数学公式与推导。其三，近年来人工智能翻译与校对工具的发展，使高质量的个人翻译成为可能，我想借此机会探索一种``人机协作''的翻译工作流。
+
+于是，自 2026 年起，我开始了这一工作。翻译过程大致如下：先由大语言模型——ChatGPT、DeepSeek 网页版与 DeepSeek API——对英文原著进行初译，再由我修正术语、润色中文。排版方面，我使用 MiKTeX 发行版下的 XeLaTeX 与 elegantbook 模板，使公式与中文获得专业的排版效果；Python 脚本帮助我完成文本转换与格式自动化处理；CodeBuddy 作为代码助手，协助我完成脚本编写与反复修订；Git 则忠实记录了每一步修改，使整个翻译过程可追溯、可回退。
+
+由于本人水平有限，译文中难免仍有疏漏与不妥之处，恳请读者批评指正。
+
+最后，感谢各位读者的支持。如果你对数学分析感兴趣，欢迎加入数学分析交流群：\textbf{570350254}，一起交流讨论；也欢迎关注公众号：\textbf{学习资料杂货铺}，或通过邮箱 \textbf{1511246666@qq.com} 与我联系。
+
+\begin{flushright}
+译者：三千弱水\\[0.3em]
+邮箱：1511246666@qq.com\\[0.3em]
+2026年8月
+\end{flushright}
+
+\endgroup
+
+% ============================================================
+% 作者序言
+% ============================================================
+\chapter*{作者序言}
+\markboth{作者序言}{}
+
+本讲座的目的是为分析学在20世纪取得的一些重要成果提供历史背景和详尽论述。所涉及的结果大多属于经典分析学与偏微分算子理论，且多与瑞典数学家相关；但我们同时也纳入了塔斯基--赛登贝格定理以及维纳在调和分析中的经典结果，这些成果随时间推移表明，一些曾经非常著名并催生大量研究的问题背后，可能隐藏着简单的事实。
+
+不言而喻，这里所处理的问题范围只是分析学数以千计重要成果中的极小一部分。我的取样更多基于个人偏好而非系统选择。
+
+这些讲座的灵感源于1993年应邀参加武汉大学百年校庆。当时因故未能成行，但一年后我访问南开、武汉、复旦、吉林和北京大学时，讲授了其中部分内容。谨向所有这些大学给予我的礼遇表示衷心感谢。
+
+我也感谢李大潜教授安排印刷我的讲座及其中文译本。现在的扩充版本（包括关于皮卡大定理、奈凡林纳理论的讲座，以及一篇关于分布论在分析学中影响的个人随笔）已被美国数学会接受。\footnote{即指本书在美国数学会的正式出版。}最后，我感谢Jana Madjarova的仔细校对，Natalya Pluzhnikov的专业编辑，以及Sven Spanne帮助我处理一个棘手的字体问题。
+
+\begin{flushright}
+Lars Gärding\\
+隆德，1997年
+\end{flushright}
+
+% ============================================================
+% 第1章 皮卡大定理
+% ============================================================
+\chapter{皮卡大定理}
+
+\section{引言}
+
+夏尔·埃米尔·皮卡（1856--1941）因其定理而闻名。其一般形式为：一个亚纯函数在孤立本性奇点的任意邻域内取遍所有值，至多有两个例外值。注意，亚纯函数允许有有限阶极点，这些极点不是本性奇点。
+
+在所有证明中，都假设 $f$ 在孤立本性奇点邻域内避开三个不同值，然后导出矛盾。皮卡本人的证明是椭圆函数理论的一个意外成果。他的工具是所谓的模函数，这是半个世纪深入研究的结晶。
+
+皮卡定理是对魏尔斯特拉斯结果（解析函数在孤立本性奇点任意邻域内任意接近任何给定值）的根本改进，但该定理因若干原因显得神秘。模函数的运用与定理的简洁表述不成比例，且未能提示为何例外值恰好最多为两个。在后来的许多证明中，模函数首先被博雷尔（1897）和肖特基（1904）的各种不等式所取代。兰道（1916，1929）在其经典著作《函数论新成果》中简洁地叙述了肖特基不等式。罗尔夫·奈望林纳的著作（1929）受皮卡定理启发，并将其作为一般理论的特例，该理论处理在紧集外（无穷远点除外）亚纯函数的例外值。奈望林纳理论将在第4章中概述。最后，拉尔斯·阿尔福斯（1935b）给出了为何至多有两个例外值的拓扑解释。
+
+本文旨在呈现或至少概述这一系列事件中的若干证明，从皮卡本人的证明开始。
+
+\section{皮卡的证明}
+
+要证明的结论是：一个亚纯函数在孤立本性奇点的任意邻域内不能避开三个值。这里可取例外值为 $0, 1, \infty$，因此只需考虑在孤立本性奇点处不取 $0$ 和 $1$ 的解析函数。事实上，如果未取值为 $a, b, c$，则函数
+\[
+g(z) = \frac{f(z) - a}{f(z) - b} \cdot \frac{c - b}{c - a}
+\]
+避开 $0, 1, \infty$，即使 $a, b, c$ 中有一个是无穷大也成立；且若 $f$ 在 $z_0$ 有孤立本性奇点，则 $g$ 亦然，反之亦然。
+
+皮卡证明了他的定理的两个版本。第一个版本（1879）说：一个值域避开两个不同复数的整函数必为常数。主定理于一年后（1880）证明。在他的论文中，他只引用了模函数的已知性质。为完整起见，我们现在描述他所使用的模函数。
+
+\section{模函数}
+
+椭圆积分
+\[
+u = \int_{0}^{y} \frac{1}{\sqrt{(1-t^2)(1-\kappa^2t^2)}} \, dt
+\]
+其中模 $\kappa^2$ 不为 $0, 1, \infty$，定义了雅可比椭圆函数 $y = s(\kappa, u)$，即椭圆正弦。当 $0 < \kappa^2 < 1$ 时，它有两个基本周期 $\sigma_1, \sigma_2$，可通过沿黎曼曲面 $y^2 = (1-x^2)(1-\kappa^2x^2)$ 上的某些闭链积分得到。所有其他周期都是这两个周期的线性组合，且总可以选择使得商 $\omega = \sigma_1/\sigma_2$ 具有正虚部。
+
+当模 $z = \kappa^2$ 避开 $0, 1, \infty$ 时，商 $\omega = \omega(z)$ 是 $z$ 的解析多值函数，取值在上半平面。沿闭回路，$\omega(z)$ 经受某些莫比乌斯变换，这些变换构成一个离散群 $\Gamma$。更精确地说，在 $\omega$ 下，下半平面和上半平面的像形成了上半平面由非欧几里得三角形组成的镶嵌，这些三角形的所有角点都在实轴上。$\omega$ 的反函数是从上半平面到自身的函数，在群 $\Gamma$ 下不变（自守）。
+
+\section{皮卡的两篇论文}
+
+在第一篇论文中，皮卡仅利用了当 $z$ 不等于 $0, 1, \infty$ 时商 $\omega = \omega(z)$ 是解析多值的且取值在上半平面这一事实。通过一个莫比乌斯映射使整函数 $f(z)$ 避开 $0, 1$，皮卡第一定理的证明现在显而易见：$\omega(f(z))$ 可在整个复平面上解析延拓，因此它是一个取值在上半平面的单值整函数，必为常数，从而 $f$ 为常数。
+
+不久之后，皮卡通过同样的技巧证明了他的第二定理。实际上，除去自守函数的存在性这一前提后，皮卡的证明是初等的。其难以阅读，只是因为作者以复杂的方式使用莫比乌斯变换理论，而那时线性代数的规范型理论尚未形成。希望下面的证明重述更易读。为完整起见，本文还包括自守函数经典构造的概述。
+
+\section{莫比乌斯映射}
+
+莫比乌斯映射是一个可逆的分式线性映射
+\[
+z \to \frac{az + b}{cz + d}, \quad ad - bc = 1,
+\]
+其中系数为复数。若 $A$ 为矩阵 $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$，则方便地将右边记为
+\[
+A[z] = \frac{az + b}{cz + d}.
+\]
+易验证 $A$ 可逆，且
+\[
+AB[z] = (AB)[z].
+\]
+关于圆心 $\alpha$、半径 $r$ 的圆的反射 $z \to w$ 由公式
+\[
+\overline{(z - \alpha)}(w - \alpha) = r^2
+\]
+给出，由初等几何知反射将圆映为圆。我们的映射可写成 $w = A[z]$ 其中 $A$ 为某个可逆矩阵。因此每个圆（包括直线）的反射是一个非正常莫比乌斯映射，即在共轭之前或之后紧跟一个莫比乌斯映射。两个这种映射的乘积是一个莫比乌斯映射。事实上，所有正常和非正常莫比乌斯映射构成一个群，即扩充莫比乌斯群 $M$，由反射生成。其所有元素将圆映为圆。
+
+\section{上半平面的镶嵌与自守函数}
+
+由圆弧围成的三角形，若其角点处圆弧相切从而使所有角为零，需要一个简单的名称。我们称之为\textbf{零角三角形}。自守函数与上半平面 $H$ 由零角三角形（其所有角点在实轴上）构成的镶嵌密切相关。这种镶嵌可以从 $H$ 中的一个三角形 $K$ 开始，它由直线 $x=0$、$x=1$ 和半圆 $|z-1/2|=1/2$ 围成。对边作反射将给出三个相邻的零角三角形，它们的边如 $K$ 的边一样与实轴成直角且属于 $H$。重复反射将产生上半平面的一个镶嵌。\footnote{建议读者自己画图，或查阅标准专著中的相应图形。}同时，这些反射生成完全莫比乌斯群的一个子群 $G$，它将镶嵌映到自身。该群是离散的，即若 $A, B \in G$ 且 $z \in H$，当 $Az$ 与 $Bz$ 足够接近时，则 $A=B$。
+
+现在我们可以简单地用黎曼映射定理构造自守函数：将 $K$ 共形地映到上半平面 $H$，函数 $\varphi$ 将角点 $0, 1, \infty$ 映到自身。若反射 $R$ 将 $K$ 映到其任一个邻接三角形，则由施瓦茨反射原理，$\varphi(z) = \varphi(R^{-1}z)$ 可将 $\varphi$ 延拓到 $RK$，跨过公共边界，使得 $RK$ 被映到下半平面。继续此过程，我们得到一个定义在上半平面且在 $G$ 下不变的函数 $I(z)$。镶嵌的角点都被映到 $0, 1, \infty$ 中的一个点。
+
+反函数 $J(z)$ 是多值的，但具有关键性质：它仅在 $0, 1, \infty$ 处有奇异性。当 $z$ 从 $z_0 \in H$ 出发沿闭路径 $\gamma$（避开这些点）回到 $z_0$ 时，$J(z)$ 取新值 $A[J(z_0)]$ 其中 $A \in G$。由于 $\gamma$ 穿过实轴偶数次，可知 $A$ 是一个莫比乌斯映射。
+
+\section{上半平面莫比乌斯映射的标准型}
+
+在我们版本的皮卡定理证明中，我们需要知道将 $H$ 映到自身的莫比乌斯映射 $z \to A[z]$ 的标准型。此时实轴映到自身，因此可假定 $A$ 为实矩阵。又因
+\[
+\operatorname{Im} \frac{az + b}{cz + d} = (ad - bc) \frac{\operatorname{Im} z}{|cz + d|^2},
+\]
+行列式 $ad - bc$ 为正。我们将其归一化为 $1$。则 $A$ 的特征值为 $\lambda, 1/\lambda$，且因其和实，故它们或同为实数，或同为绝对值 $1$ 的复数。
+
+在相似变换 $A \to SAS^{-1}$ 下，可能的规范型如下：
+
+\begin{enumerate}
+\item \textbf{两个复特征值}：$S$ 将 $H$ 映到单位圆，$SAS^{-1} = D$ 为对角矩阵，对角元为非实数 $e^{i\theta}, e^{-i\theta}$。
+\item \textbf{两个实特征值} $\lambda > 1$ 和 $1/\lambda$：$S$ 将 $H$ 映到自身，$SAS^{-1}$ 为对角矩阵，对角元 $\lambda, 1/\lambda$。
+\item \textbf{两个特征值都等于 $1$}：$A$ 不可对角化，但存在 $S$ 将 $H$ 映到自身，使得 $SAS^{-1}$ 为矩阵 $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$。
+\item $A$ 为单位矩阵。
+\end{enumerate}
+
+\section{皮卡定理的证明}
+
+利用上一节的初等陈述，我们现在可以证明
+
+\begin{theorem}{皮卡大定理}{theo:picard}
+一个在无穷远点的邻域 $N$ 内单值解析、且在无穷远点具有本性奇点的函数 $f(z)$，至多能避开一个值（即取到每个值，至多一个例外）。
+\end{theorem}
+
+证明中可假设 $f(z)$ 永不为 $0$ 或 $1$，并使用上述自守函数 $I(z)$ 的反函数 $J(z)$。下面的引理被皮卡视为当然。
+
+\begin{lemma}{}{lem:monodromy}
+对于上述 $f$，函数 $g(z) = J(f(z))$ 在无穷远点的连通邻域 $N$ 内解析，取值于 $H$，且若 $T$ 表示在 $N$ 中绕原点正向转一圈，则
+\[
+Tg(z) = A[g(z)]
+\]
+对某个莫比乌斯映射 $A \in G$ 成立。
+\end{lemma}
+
+\begin{proof}
+因 $f(z)$ 永不为 $0, 1, \infty$，$g(z)$ 可在 $N$ 内无限解析延拓。又若 $T$ 指从点 $z_0$ 出发正向绕一圈回到原点的路径 $\gamma \subset N$，显然上式对 $z=z_0$ 及某个 $A \in G$ 成立。对 $\gamma$ 作微小变动，$A$ 会变为某个 $A' \in G$ 且接近 $A$，但 $G$ 离散，故除非 $A'=A$，否则 $A'z_0$ 不能任意接近 $Az_0$。因此 $A$ 不依赖于 $\gamma$ 的选取。同理也不依赖于 $z_0$ 的选取。最后一句由魏尔斯特拉斯定理推出。
+\end{proof}
+
+在余下的证明中，我们将看到上式会导致 $f(z)$ 在 $z$ 大时的值域不能在上半平面中稠密，从而与魏尔斯特拉斯定理矛盾。
+
+\begin{enumerate}
+\item \textbf{情形1}：$A$ 有复特征值 $e^{i\theta}, e^{-i\theta}$，设 $S$ 为对角化矩阵，将 $H$ 映到单位圆盘。假定 $0<\theta<\pi$。则
+\[
+S[Tg(z)] = e^{2i\theta} S[g(z)]
+\]
+所以
+\[
+S[g(z)] = z^{\theta/\pi} h(z)
+\]
+其中 $h(z)$ 单值且 $|S[g(z)]|\le 1$。这只有当 $h(z)=O(1/z)$ 才有可能，于是左边当 $z\to\infty$ 时趋于 $0$。但此时 $g(z)=J(f(z))$ 在 $z\to\infty$ 时在上半平面有极限，故 $f$ 在无穷远不可能有奇性。
+
+\item \textbf{情形2}：$A$ 有实特征值 $\lambda>1$ 和 $1/\lambda$，且 $SH\subset H$。此时 $z^{\log \lambda/(\pi i)}$ 在 $T$ 下改变因子 $\lambda^2$，故
+\[
+S[T^n g(z)] = z^{n \log \lambda/(\pi i)} h(z)
+\]
+其中 $h(z)$ 单值，左边属于 $H$。由于 $\log\lambda>0$，可取 $z=e^{m/\log\lambda}$，其中 $m>0$ 为大整数，则当 $n$ 变化时，
+\[
+z^{n \log \lambda/(\pi i)} = e^{nm/(\pi i)} = e^{-inm/\pi}
+\]
+在单位圆上稠密。因此 $g(z)$ 不在 $H$ 中，矛盾。
+
+\item \textbf{情形3}：设 $SA[w]=w+1$ 且 $SH\subset H$。则
+\[
+S[Tg(z)] = \frac{\log z}{2\pi i} + h(z)
+\]
+因此
+\[
+e^{iS[g(z)]} = z^{1/2\pi} e^{ih(z)}
+\]
+左边有界，且在区域 $|z|>\mathrm{const}$ 内其值在单位圆盘稠密。但此时 $e^{ih(z)}$ 至少以 $1/z$ 的速度趋于 $0$，矛盾。
+
+\item \textbf{情形4}：$g(z)$ 单值。则该函数取值于 $H$ 且若在无穷远正则，则 $g(z)$ 趋于极限。但 $g(z)=J(f(z))$ 在无穷远任意邻域内的值域在 $J$ 的值域中稠密，矛盾。
+\end{enumerate}
+
+\section{博雷尔和肖特基的证明}
+
+皮卡本人对其定理的证明，探讨的是假设存在一个整函数避开两个不同值、或者存在一个函数在孤立本性奇点邻域内避开三个值且在该奇点外亚纯所导致的荒谬后果。博雷尔（1897）和肖特基（1904）的后续证明避免了椭圆函数理论。博雷尔的证明（原则上简单）仅涉及皮卡第一定理（关于整函数）。
+
+在经典著作《整函数讲义》（1900年第一版）中，埃米尔·博雷尔用一整章讨论皮卡定理，并几乎用整函数增长的概念通过一个非常简单的论证证明了其解析版本。博雷尔论证的简单重述如下。
+
+如前所述，只需考虑一个永不取 $0$ 和 $1$ 的整函数 $f(z)$。于是 $f(z)=e^{g(z)}$ 对某个整函数 $g(z)$ 成立，且 $g(z)$ 永不为 $2\pi i$ 的整数倍。令 $h(z)=-g(z)/(2\pi i)$，则 $h$ 不取整数值，特别不取 $0$ 或 $1$，且有
+\[
+f(z)=e^{-2\pi i h(z)}.
+\]
+因此，若
+\[
+M(f, r) = \max_{|z|=r} |f(z)|, \quad A(f, r) = \max_{|z|=r} \operatorname{Im} f(z),
+\]
+则必须有
+\[
+M(f, r) \le e^{2\pi A(h, r)}.
+\]
+现在，点 $w$（$|w|=r'<r$）处的 $f$ 值可由 $\operatorname{Im} f$ 在圆 $|z|=r$ 上的积分加上 $\operatorname{Re} f(0)$ 显式表示。于是，例如，
+\[
+M(f, r/2) \le \text{常数} \cdot A(f, r) + |f(0)|
+\]
+因此，由于 $M(f, r)$ 随 $r$ 趋于无穷，
+\[
+M(g, r/2) = O(\log M(f, r)).
+\]
+特别地，若 $M(f, r) = O(e^{r^m})$ 对某 $m>0$，则 $M(g, r)=O(r^m)$。但此时 $g$ 是多项式，取遍所有值，矛盾。若 $\exp^{(n)}$ 表示指数函数迭代 $n$ 次，同样的论证和归纳表明，一个不取两个值的整函数 $f$ 不可能有界
+\[
+|f(z)| \le \exp^n(O(|z|^m))
+\]
+对任意整数 $n>0$ 和数 $m>0$ 成立。由此可知，任何具有合理增长的整函数都不能避开两个值。博雷尔在其讲义中也止步于此。
+
+20 世纪初，肖特基（1904）在博雷尔之后给出了第一个不借助模函数的皮卡定理证明。随后兰道、赫尔维茨、卡拉西奥多里等人发表了大量论文。在第二版（1929）的《函数论新成果》中，兰道给出了一系列性质，针对在圆盘中避开 $0$ 和 $1$ 的解析函数。其中之一（称为肖特基定理）说：在单位圆盘内正则且不取 $0$ 和 $1$ 的函数 $f$，在圆盘 $|z|<\theta$（$\theta<1$）内有界，且该界仅依赖于 $\theta$ 以及 $f(0)$ 到 $0$ 和 $\infty$ 的距离的下界。
+
+由此定理可推导出皮卡定理如下：假设 $F(z)$ 在 $0<|z|<1$ 内解析，在原点有本性奇点，且永不等于 $0$ 或 $1$。令
+\[
+F(e^t) = g(t),
+\]
+则 $g(t)$ 定义在 $\operatorname{Re} t < 0$ 上，且以 $2\pi i$ 为周期。由魏尔斯特拉斯定理，存在趋于 $0$ 的半径序列 $r_n$ 以及对应圆上的点 $z_n$，使得 $|F(z_n) - 2| < 1/2$。令 $z = e^t$，则 $|g(t_n) - 2| < 1/2$，其中 $\operatorname{Re} t_n = \log r_n \to -\infty$。现在函数
+\[
+h(u) = g(t_n + 4\pi u)
+\]
+在 $|u|<1$ 内解析，永不为 $0$ 或 $1$，且 $|h(0) - 2| < 1/2$。由肖特基定理，$h$ 在 $|u|<1/2$ 上有绝对界，这足以覆盖 $t_n$ 与 $t_n + 2\pi i$ 之间的区间。因此 $F(z)$ 在所有圆 $|z|=r_n$ 上有一致界，矛盾。
+
+肖特基定理的最短证明仍使用上述模函数 $I(z)$ 的反函数 $J(z)$。事实上，设 $f(z)$ 在单位圆盘内解析，固定 $a = f(0)$，假设 $f$ 不取 $0$ 和 $1$，考虑函数
+\[
+g(z) = J(f(z)),
+\]
+它将单位圆盘映到上半平面，因此具有形式
+\[
+g(z) = \frac{ce^{i\theta} - \bar{c}z}{e^{i\theta} - z}, \quad \operatorname{Im} c > 0,
+\]
+且
+\[
+\operatorname{Im} g(z) = \frac{\operatorname{Im} c \, (1 - |z|^2)}{|1 - e^{i\theta}z|^2}.
+\]
+因此，若对闭圆盘 $D: |z| \le b < 1$ 中某点 $z$，$\operatorname{Im} g(z)$ 趋于 $0$，则 $\operatorname{Im} c$ 趋于 $0$，从而 $\operatorname{Im} g(z)$ 在 $D$ 上一致趋于 $0$。类似地，若 $g(z)$ 在 $D$ 中某点趋于无穷，则 $c$ 趋于无穷，从而 $g(z)$ 在 $D$ 上一致趋于无穷。
+
+现在考虑一族函数 $\mathcal{F}$，它们在开单位圆盘内解析，且 $a = f(0)$ 保持在不包含 $0$ 和 $1$ 的紧集中。将 $z$ 限制在圆盘 $D: |z| \le b < 1$ 中，假设对某个 $f \in \mathcal{F}$ 和某个 $z \in D$，$f(z)$ 非常接近 $0$、$1$ 或非常大。则 $\operatorname{Im} g(z)$ 必须非常接近实轴或非常大，从而整个 $g(D)$ 一致地具有此性质。但这与 $f(0)$ 的假设矛盾，从而证明了肖特基定理。奈望林纳（1953）给出了一个现代证明，其中定理的拓扑内涵显而易见。
+
+\section{阿尔福斯的拓扑证明}
+
+阿尔福斯（1935b）的论文（使他获得菲尔兹奖）实际上是对奈望林纳理论本质部分的拓扑证明。我们现在概述该证明的思想，以及如何用它来证明皮卡定理：在圆 $|z|=r_0$ 外解析的函数 $f(z)$ 至多能避开一个值，而不需要在无穷远亚纯。
+
+阿尔福斯的证明使用\textbf{欧拉示性数}，即二维集合三角剖分中的顶点数减边数加三角形数。欧拉示性数是拓扑不变量。对平面有界集，它等于 $1 - q$，其中 $q$ 是该集合的洞数。
+
+证明的基础是赫尔维茨关于二维紧致流形覆盖映射 $T: \bar{S} \to S$ 的一个定理。若 $T\bar{S}$ 覆盖 $S$ 除 $N$ 个点外，定理说
+\[
+\chi(\bar{S}) = N\chi(S) - \sum(\nu(P) - 1),
+\]
+其中 $\chi$ 是欧拉示性数，$P$ 遍历 $S$ 中的点，$\nu(P)$ 是 $P$ 上方的 $\bar{S}$ 中的点数。在将所有多重点作为 $\bar{S}$ 三角剖分的顶点时，该证明立即得到。作为特例，有
+\[
+\chi(\bar{S}) \leq N\chi(S).
+\]
+
+现在设想 $f$ 为从区域 $S_0: R < |z| < \infty$ 到区域 $S$（复平面 $C$ 去掉 $q$ 个点）的映射。则 $\chi(S) = 1 - q$。同时，$\chi(S_0) = 0$，这也是像 $\bar{S} = f(S_0)$ 的欧拉示性数。因此，若将赫尔维茨定理应用于此非紧情形，我们得到
+\[
+0 \leq N(1 - q)
+\]
+对某个大的 $N$（可能为无穷）成立，这意味着 $q \leq 1$。这个推理当然完全不严格，但在（1935b）中，阿尔福斯正是将最后这个不等式作为特例得到。粗略地说，他通过将 $f$ 限制在环状区域 $r_0 \leq |z| \leq r$（$r$ 很大）上，考虑边界项，并将 $N$ 替换为球面面积的商，从而得到该结果。关于阿尔福斯论证的更详细（但不完整）说明，见奈望林纳理论一章的末尾。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item AHLFORS L. 1935a. \textit{\"Uber eine neue Methode in der Theorie der meromorphen Funktionen}, Soc. Sci. Fenn. Comm. Phys.-Math. \textbf{8} (1935), no. 10, 1--14.
+\item AHLFORS L. 1935b. \textit{Zur Theorie der \"Uberlagerungsfl\"achen}, Acta Math. \textbf{65} (1935), 157--194.
+\item BOREL E. 1897. \textit{Sur les z\'eros des fonctions enti\`eres}, Acta Math. \textbf{20} (1897), 357--396.
+\item BOREL E. 1900. \textit{Le\c{c}ons sur les fonctions enti\`eres}, Paris, 1900.
+\item LANDAU E. 1929. \textit{Darstellung und Begr\"undung einiger neuerer Ergebnisse der Funktionentheorie}, Berlin, 1929.
+\item NEVANLINNA R. 1929. \textit{Le th\'eor\`eme de Picard--Borel et la th\'eorie des fonctions m\'eromorphes}, Coll. Borel, Paris, 1929.
+\item NEVANLINNA R. 1936. \textit{Eindeutige Analytische Funktionen}, Springer, 1936; 2. Auflage, 1953.
+\item PICARD E. 1879. \textit{Sur une propri\'et\'e des fonctions enti\`eres}, Oeuvres I, p. 19.
+\item PICARD E. 1880. \textit{M\'emoire des fonctions enti\`eres}, Oeuvres I, pp. 39--60.
+\item SCHOTTKY F. 1904. \textit{\"Uber den Picard'schen Satz und die Borel'schen Ungleichungen}, Sitzungsber. Kgl. Preussischen Akad. Wiss. Berlin, 1904, pp. 1244--1262.
+\end{enumerate}
+
+% ============================================================
+% 第2章 论霍尔姆格伦唯一性定理
+% ============================================================
+\chapter{论霍尔姆格伦唯一性定理}
+
+\section{引言}
+
+关于解析系数偏微分方程解析解的基本结果是柯西--柯瓦列夫斯卡娅定理。尽管它非常一般地适用于非线性方程，但我们对一阶线性算子陈述如下：
+\[
+P(x, D) = A_1(x)D_1 + \cdots + A_n(x)D_n + B(x), \quad D_k = \partial / \partial x_k,
+\]
+其中 $A_1(x), \ldots, A_n(x)$ 是 $m \times m$ 矩阵，在实变量 $x = (x_1, \ldots, x_n)$ 中解析。令 $P_1 = \sum A_k D_k$ 为 $P$ 的主部。超曲面 $S: s(x)=0$ 在点 $x$ 处称为 $P$ 的\textbf{特征曲面}，若 $P_1(x, s_x)$ 不可逆。由柯西--柯瓦列夫斯卡娅定理，边值问题
+\[
+Pu = v, \quad u = w \quad \text{当} \quad s(x)=0
+\]
+在 $S$ 的非特征点处有局部解析解，当 $P, w, s$ 解析时。在某种意义上，该结果在 $S$ 的非特征点附近参数化了方程 $P(x,D)u = v$ 的解。
+
+19、20世纪之交，人们对非解析函数类（仅在一定意义下充分可微，例如具有直到某阶的连续可微导数）的兴趣日益增长。在该领域工作的数学家之一是瑞典人埃里克·霍尔姆格伦，后来成为乌普萨拉大学教授。他的想法很巧妙：在线性柯西--柯瓦列夫斯卡娅定理中，如果解 $u$ 不是解析的而只是充分可微的，会发生什么？答案由霍尔姆格伦唯一性定理（1901）给出：若解存在，则它唯一。
+
+本讲给出霍尔姆格伦定理的简单证明，然后给出一个反例说明它对非解析系数不成立，以及梅蒂维耶的一个近期简单反例说明它对解析系数的非线性系统也不成立。在最后一节，将该定理推广到上述形式的非解析算子，这些算子是椭圆型的且与其伴随算子几乎可交换。这说明了由托尔斯滕·卡尔曼（1939）首次引入的权函数方法，用于二元一阶系统的唯一性证明。他的结果由卡尔德隆（1958）推广到多变量情形。我们将采用赫尔曼德（1985 III）中的处理，其与卡尔曼的方法接近。赫尔曼德对卡尔德隆定理的完整阐述（1985 IV）超出了本讲范围。
+
+目前，霍尔姆格伦唯一性定理只是一个方便的标题，用于与原始结果相关的各种发展（见赫尔曼德（1994））。
+
+\section{霍尔姆格伦唯一性定理的证明}
+
+通过变量的解析变换和未知函数 $u$ 的线性变换，我们可以假设 $P(x,D)$ 的系数在原点解析，$S$ 由 $x_1 = x_2^2 + \cdots + x_n^2$ 给出，且 $A_1(x)$ 为单位矩阵 $E$。只需证明当 $Pu = 0$，$u=0$ 在 $S$ 上时，$u$ 在原点附近为零。设 $(u, v)$ 为欧几里得标量积，并令
+\[
+P'(x, D) = -\sum D_k A_k'(x) + B'
+\]
+为 $P$ 的伴随算子，使得
+\[
+(Pu, v) - (u, P'v) = \sum D_k (A_k u, v).
+\]
+若在区域 $K = K(c): c > x_1 > x_2^2 + \cdots + x_n^2$ 上积分，其上边界 $K_+$ 为 $c = x_1$，令 $x' = (x_2, \ldots, x_n)$，则得到
+\[
+\int_{K_+} (u, v)\, dx' = \int_K (u, P'v)\, dx.
+\]
+这里可令 $v$ 为 $P'v=0$ 的解析解，其在 $K_+$ 上有数据。由于这些数据可任意给出，$u$ 必须在每个 $K_+$ 上为零。改变 $K(c)$ 的大小和位置可知 $u$ 在原点附近为零。
+
+\section{非唯一性}
+
+对于非解析系数，霍尔姆格伦唯一性定理不再成立，20世纪50年代已构造出若干反例。赫尔曼德（1983）给出了一般构造，其中一个简单例子如下：存在一个 $C^\infty$ 函数 $a(t,x)$，当 $t \le 0$ 时为零，其支集包含原点，使得方程
+\[
+\partial_t u + a \partial_x u = 0
+\]
+有一个非零解 $u = f(t,x)$，且该解在 $t \le 0$ 时为零。梅蒂维耶（1993）指出，这允许构造一个非线性的\textbf{解析}方程组
+\[
+\partial_t u + v \partial_x u = 0, \quad \partial_t v + \partial_y v = 0,
+\]
+其在 $t=0$ 上的柯西问题有两个不同的解 $u,v$，它们在 $t=0$ 上重合。只需令
+\[
+u = g(y) f(t - y, x), \quad v = a(t - y, x),
+\]
+其中 $g \in C^\infty$ 支集在 $y \ge 0$ 且否则为零；或者令
+\[
+u = 0, \quad v = a(t - y, x).
+\]
+这两个解光滑且不同，但在 $t=0$ 时相等。因此，霍尔姆格伦定理对非线性解析系统不成立。梅蒂维耶还给出了其他几个反例。
+
+\section{非解析系数的唯一性}
+
+对于非解析系数的算子，霍尔姆格伦结果要难证明得多。第一个证明归功于卡尔曼（1939）。他处理了二元一阶线性算子
+\[
+P(x, D) = D_1 + A_2(x)D_2 + B(x), \quad D_k = \partial / i \partial x_k,
+\]
+（由于之后要用傅里叶变换，此处采用虚梯度 $D$）。重要的是方阵 $A_2(x)$ 可以一致对角化，因此通过变量替换，卡尔曼可假设 $A_2(x)$ 已经对角化。这特别蕴含
+\begin{equation}\tag{1}
+[P(x, D), P^*(x, D)] = O(|u(x)|\,|Du(x)|), \quad P^*(x, D) = \bar{P}^*(x, D),
+\end{equation}
+前提是系数一致利普希茨连续。在一般情形下我们也将假设 (1)，其中
+\[
+P(x, D) = \sum_{k=1}^n A_k(x)D_k + B(x)
+\]
+且系数为 $m\times m$ 利普希茨连续矩阵。当 $P(x,D)=P(D)$ 为常系数且 (1) 成立时，右边消失，故 $P(D)$ 与 $P^*(D)$ 可交换。当 $n>2$ 时，似乎很难通过预先改变系数来达到 (1) 以模仿卡尔曼的方法。
+
+下面给出的唯一性定理证明与赫尔曼德（1985 III）中标量情形的相应证明平行，在标量情形下 (1) 的类似物是自动成立的。
+
+\section{定理概要及常系数证明}
+
+设区域
+\[
+K : c > x_1 > b(x_2^2 + \cdots + x_n^2), \quad 1 > b, c > 0.
+\]
+我们考虑满足不等式
+\[
+(*) \quad |P(x, D)u| = O(|u|), \quad x \in K,
+\]
+（对小的 $x_1$）的解 $u$。这里 $u$ 具有局部平方可积的导数，并假定在 $K$ 的下边界 $S: x_1 = b(x_2^2 + \cdots + x_n^2)$ 以下为零。系数 $A_k(x), B(x)$ 假定在 $\bar{K}$ 上有界且利普希茨可微。我们将寻找使得这样的 $u$ 在小的 $x_1$ 下为零的条件。证明的主要工具是使用函数 $h(x) = x_1 - x_1^2$（对小 $x_1>0$）以及相应的未知函数变换：
+\[
+v = e^{-h(x)}u, \quad u = e^{h(x)}v.
+\]
+则 $D_j e^{h}v = e^{h}(D_j - ih_j)v$，其中 $h_j = \partial_j h$，且有
+\[
+\int_K e^{-2h} |P(x, D)u|^2 dx = \int_K |P(x, D - i\partial h)v|^2 dx.
+\]
+涉及此类范数的估计最先由拉尔斯·赫尔曼德称为\textbf{卡尔曼估计}。
+
+现在我们注意交换子
+\[
+[D_j - ih_j(x), D_k + ih_k(x)]
+\]
+仅在 $j=k=1$ 时非零，此时它等于 $2h_{11}(x) = -4$。由这个简单公式和 (1) 可导出我们未来证明的主要成分，即恒等式
+\begin{equation}\tag{2}
+\int_K |P(x, D - \tau ih'(x))v(x)|^2 dx
+= \int_K |P^*(x, D + \tau ih'(x))v(x)|^2 dx
++ 2\tau \int_K |v(x)|^2 dx
++ \int_K O(|v(x)|\,|Dv(x)|)\,dx,
+\end{equation}
+其中 $\tau > 0$。当 $P$ 为常系数时，误差项消失，所需的唯一性由代入 (*) 得到。事实上，此时
+\[
+2\tau \int_K e^{-2\tau h(x)} |u(x)|^2 dx
+\leq \int_K e^{-2\tau h(x)} O(|u(x)|^2)\,dx.
+\]
+令 $\tau \to \infty$，即得 $u=0$ 在 $K$ 中。
+
+\subsection{允许的简化假设}
+
+在一般情形下，我们可以尝试寻找除 (1) 外 $P(x,D)$ 的其他性质，使得 (2) 中右边第一个积分对大 $\tau$ 足够正，从而使上述论证成立。在进一步讨论之前，我们先列出一些允许的简化，它们不影响假设 (*) 也不影响定理的结论。
+
+\begin{enumerate}
+\item $B(x) = 0$。
+\item 解 $u$ 在原点附近具有紧支集。
+\item 将 $P(x,D)$ 替换为
+\[
+P_\varepsilon(x, D) = \varepsilon P(\varepsilon x, D_{\varepsilon x}) = \sum A_k(\varepsilon x) D_k, \quad \varepsilon > 0.
+\]
+\end{enumerate}
+
+对于 2)，将 $u$ 乘以 $\kappa u$，其中 $\kappa(x) \in C_0^1$ 在 $x$ 小时等于 $1$。3) 的效果是使 (1) 中的误差项在 $P$ 替换为 $P_\varepsilon$ 时变小。在后续内容中我们将默认使用这些假设。
+
+\section{椭圆性假设及完整证明}
+
+除 (1) 外，我们现在假设 $P(0, D)$ 在原点为\textbf{椭圆型}，即
+\[
+|P(0, \xi) a|^2 \geq C |\xi|^2 |a|^2, \quad a \in \mathbb{C}^n.
+\]
+令 $N = h'(0) = (1, 0, \ldots, 0)$，这特别意味着
+\[
+|P^*(0, \xi + i \tau N) a|^2 + \tau^2 |a|^2
+\geq C (|\xi|^2 + \tau^2) |a|^2
+\]
+（其中 $C>0$ 为另一常数）。事实上，左边仅在 $a=0$ 时为零，且它关于 $a$ 和 $(\xi, \tau)$ 是二次齐次的。通过傅里叶变换、一些简易估计以及过渡到 $P_\varepsilon^*$，可得到
+\[
+\int \left( |P_\varepsilon^*(x, D + i\tau h'(x)) v(x)|^2 + \tau^2 |v|^2 \right) dx
+\geq C \int \left( |D v|^2 + \tau^2 |v|^2 \right) dx.
+\]
+结合 (2) 和允许的简化假设，可推出对足够大的 $\tau$ 有
+\[
+2\tau \int_K e^{-2\tau h} |u|^2 dx
+\leq C \int_K e^{-2\tau h} |u|^2 dx + o(1),
+\]
+其中常数 $C$ 可通过选取足够小的 $\varepsilon$ 而任意小。从而令 $\tau \to \infty$ 可得 $u=0$。完整的细节参见赫尔曼德（1985 III）。
+
+
+\subsection{证明的收尾}
+
+当 $u$ 的支集离原点足够近时，存在另一个常数 $C > 0$，使得
+\begin{equation}\tag{3}
+\int \left( |P_\varepsilon^*(x, D + i\tau h'(x)) v(x)|^2 + \tau^2 |v|^2 \right) dx
+\geq C \int \left( |D v|^2 + \tau^2 |v|^2 \right) dx.
+\end{equation}
+我们现在用这个不等式来放大 (2) 的右边，并仍留下一个 $\tau \int |v(x)|^2 dx$ 项。
+
+若 $\tau > 1$，可将上述不等式中除第一项外的所有项除以 $\tau$。两边同时加上 $\tau \int |v|^2 dx$，得到
+\[
+\int |P_\varepsilon^*(x, D + i\tau h'(x))v(x)|^2 dx + 2\tau \int |v|^2 dx
+\]
+\[
+\geq \tau \int |v|^2 dx + C \int \left( \tau |v|^2 + \tau^{-1} |Dv|^2 \right) dx.
+\]
+这里最后一个积分控制着 $2C \int |v|\,|Dv|\, dx$，而后者又控制着 (2) 中右边最后一项（应用于 $P_\varepsilon$，其中 $\varepsilon > 0$ 很小）。事实上，所讨论的这一项此时会获得一个因子 $\varepsilon$。因此，当 $\varepsilon$ 足够小时，(3) 的右边足以抵消这个误差项，并留下例如一项 $\tau \int |v|^2 dx$，使得
+\[
+\tau \int e^{-2\tau h(x)} |u(x)|^2 dx
+\leq \int e^{-2\tau h(x)} |P_\varepsilon(x, D)u|^2 dx,
+\]
+于是证明如前所述完成。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item CALDER\'ON A. P. 1958. \textit{Uniqueness in the Cauchy Problem for partial differential equations}, Ann. of Math. \textbf{80} (1958), 16--36.
+\item CARLEMAN T. 1939. \textit{Sur un probl\`eme d'unicit\'e pour les syst\`emes d'\'equations aux d\'eriv\'ees partielles \`a deux variables r\'eelles}, Mat. Astr. Fysik \textbf{26B} (1939), no. 17.
+\item HOLMGREN E. 1901. \textit{\"Uber Systeme von linearen partiellen Differentialgleichungen}, \"Ofversigt Vetensk. Akad. Handlingar \textbf{58} (1901), 91--105.
+\item H\"ORMANDER L. 1983. \textit{The Analysis of Linear Partial Differential Operators}, I, II, Grundlehren der Math. Wiss., vols. 256, 257, Springer, 1983.
+\item H\"ORMANDER L. 1985. \textit{The Analysis of Linear Partial Differential Operators}, III, IV, Grundlehren der Math. Wiss., vols. 274, 275, Springer, 1985.
+\item H\"ORMANDER L. 1994. \textit{Remarks on Holmgren's uniqueness theorem}, Ann. Fourier \textbf{43} (1994) (Coll. Malgrange), 1223--1251.
+\item M\'ETIVIER G. 1993. \textit{Counterexamples to Holmgren's uniqueness theorem for analytic non-linear Cauchy problems}, Inv. Math. \textbf{113} (1993), 217--222.
+\end{enumerate}
+
+
+% ============================================================
+% 第3章 弗拉格曼-林德勒夫原理
+% ============================================================
+\chapter{弗拉格曼-林德勒夫原理}
+
+\section{引言}
+
+弗拉格曼-林德勒夫原理是解析函数或调和函数最大值原理的一种极为有用的推广。第一作者爱德华·弗拉格曼（1863--1937）是一位才华横溢的瑞典数学家，他接替索尼娅·柯瓦列夫斯卡娅担任斯德哥尔摩大学教授，后来转行从事保险业。第二作者恩斯特·林德勒夫（1870--1946）是他那个时代芬兰最杰出的数学家。这一原理诞生于瑞典数学之父约斯塔·米塔-列夫勒（1846--1927）所营造的数学氛围中，米塔-列夫勒是一位极富进取心的教授，创办了《Acta Mathematica》杂志，并成为世纪之交斯德哥尔摩大学一个非常活跃的数学家群体的领袖。
+
+弗拉格曼-林德勒夫原理（简称PL原理）最早出现在弗拉格曼（1904）的一篇论文中，并在弗拉格曼和林德勒夫合著的论文（1908）中获得了最终形式。弗拉格曼的灵感来自他的导师米塔-列夫勒的一篇论文。下面将讲述这一故事的细节，以及PL原理的一些应用和改进。其中最重要的改进归功于伟大的瑞典数学家托尔斯滕·卡尔曼（1892--1948），他自1924年起任斯德哥尔摩大学教授。
+
+\section{弗拉格曼的论文}
+
+大约在1900年前后，发散级数的求和是一个非常热门的研究课题。主要贡献者之一是法国数学家埃米尔·博雷尔，他著有该领域的标准著作（1901）。该领域的另一位工作者是米塔-列夫勒，他花了多年时间撰写一系列关于泰勒级数在收敛圆外的求和的文章。
+
+米塔-列夫勒的方法之一（受博雷尔启发）基于一个整函数 $E_\alpha(z)$，其定义为
+\[
+E_\alpha(z) = \sum_{n=0}^{\infty} \frac{z^n}{(\alpha n)!}, \quad 0 < \alpha \leq 1,
+\]
+其中 $(\alpha n)! = \Gamma(1 + n\alpha)$。当 $\alpha = 1$ 时，这就是指数函数。将其写成积分形式即可清楚了解其性质。由已知公式，
+\[
+\frac{1}{\Gamma(1+\alpha)} = \frac{1}{2\pi i} \int_S e^u u^{-\alpha} \frac{du}{u},
+\]
+其中 $S$ 是围绕零点的回路，例如 $u = 1 + is - \varepsilon |s|$，$s$ 为实数，$\varepsilon > 0$。将上述公式与 $E_\alpha(z)$ 的级数求和结合，可得
+\[
+E_\alpha(z) = \frac{1}{2\pi i} \int_S e^u \frac{u^{\alpha}}{u^{\alpha} - z} \frac{du}{u}
+\]
+在 $|z|<1$ 时成立，但在 $z$ 位于 $S$ 左侧时也成立。通过变量替换，
+\[
+E_\alpha(z) = \frac{1}{2\pi i \alpha} \int_{S(\pi \alpha)} e^{u^{1/\alpha}} \frac{1}{u - z} du.
+\]
+这里 $S(\pi \alpha)$ 围成围绕实轴、张角为 $\pi \alpha$ 的扇形区域。显然，$E_\alpha(z)$ 在该扇形外部有界且趋于零；若 $z$ 在扇形内部，则积分加上留数 $\alpha^{-1} \exp(z^{1/\alpha})$，这代表了 $E_\alpha$ 在扇形内的大 $z$ 增长。总结：$E_\alpha(z)$ 在 $S(\pi \alpha)$ 外部趋于零，在其内部增长很快。扇形越窄，$E_\alpha$ 的增长越快。
+
+弗拉格曼在（1904）中证明，$E_\alpha(z)$ 的行为是一种相当普遍现象的例证。事实上，设 $f(z)$ 为整解析函数，在右半平面的某个适当扇形 $S$ 内满足
+\begin{equation}\tag{1}
+\log |f(z)| \leq C + C |z|^{\alpha}, \quad 0 < \alpha < 1,
+\end{equation}
+而在其他处有界。在证明中，弗拉格曼考虑积分
+\[
+g(z) = \int_0^{\infty} f(zw) e^{-w} dw,
+\]
+该积分绝对收敛，定义了一个整函数 $g(z)$。当 $z$ 在扇形 $S$ 外部时，$g(z)$ 有界，但积分路径可在右半平面内自由移动，即用 $z' = ze^{i\theta}$（$|\theta| < \pi/2$）替换 $z$。只要 $z$ 在扇形 $S$ 内，通过适当选择 $\theta$ 总可使 $z'$ 移到扇形 $S$ 外部。于是 $g(z)$ 是一个有界整函数，因此为常数。但 $f$ 的泰勒级数系数恰好是 $g$ 的相应系数的非零倍数，所以 $f$ 必为常数。
+
+\section{与林德勒夫合著的论文}
+
+弗拉格曼的论文只是开端，并未触及问题的核心。弗拉格曼与林德勒夫（1908）的论文给出了正确的答案和证明。假设 $f(z)$ 在右半平面内解析且满足 (1)，并且在虚轴上 $|f(z)| \leq C$。设 $1 > c > a$，$\varepsilon > 0$，考虑函数
+\[
+F_\varepsilon(z) = e^{-\varepsilon z^c} f(z).
+\]
+可以看出，在虚轴上 $|F_\varepsilon(z)| \leq C$，且无论 $\varepsilon > 0$ 如何，$|F_\varepsilon(z)|$ 在无穷远处趋于零。因此不可能存在 $|F_\varepsilon(z)| > C$ 的区域，因为这样的区域必须有界，然后应用通常的最大值原理。于是右半平面内处处有 $|f(z)| \leq C$。
+
+通过共形映射，这个定理从半平面推广到任意具有指定边界点 $z_0$ 的单连通区域 $\Omega$。PL原理的粗略表述如下：若 $f(z)$ 在 $\Omega$ 内解析，且在除 $z_0$ 外的所有边界点上有 $\limsup |f(z)| \leq M$，并且 $|f(z)|$ 在 $z_0$ 处的增长低于某个\textbf{临界增长}，则 $\Omega$ 内处处有 $|f(z)| \leq M$。
+
+临界增长取决于 $\Omega$ 在 $z_0$ 附近的形状。我们上面看到，右半平面无穷远处的临界增长为 $O(e^{|z|})$。共形映射 $z \to z^a$ 表明，在张角为 $\pi/a$ 的扇形中无穷远处的临界增长为 $O(e^{|z|^a})$。函数
+\[
+e^{\cosh z}
+\]
+在带形 $|y| < \pi/2$ 中的行为表明，相应的无穷远处临界增长是双指数的。
+
+弗拉格曼与林德勒夫合作的具体细节已不得而知，例如，是谁想到将弗拉格曼的论文与最大值原理联系起来？芬兰数学家私下认为那是林德勒夫的功劳。
+
+\section{关于次调和函数的插叙}
+
+PL原理涉及解析函数的绝对值，可以方便地移植到次调和函数上。次调和函数是定义在平面开区域上的实值函数，上半连续，并且满足相对于开区域上调和函数的最大值原理。众所周知，只要对圆盘和常数函数要求这个性质即可。次调和函数满足最大值原理：若 $u(z)$ 在有界开区域内次调和，且边界上的 $\limsup u \le M$，则在整个区域内有 $u \le M$。这个概念的主要例子是：
+
+\begin{quote}
+解析函数绝对值的对数是次调和的。
+\end{quote}
+
+在张角为 $\pi/\alpha$ 的扇形中，次调和函数的临界增长为 $|z|^\alpha$。
+
+\section{卡尔曼的更精确结果}
+
+如果我们注意到 $\log |f(z)|$ 在 $f(z)$ 的零点之外是调和的，就可以改进上述结果。在下面的定理中，记号 $\log^+|a|$ 表示 $\log \max(|a|,1)$。
+
+\begin{theorem}{}{thm:carleman1}
+若 $f(z)$ 在右半平面解析，且在虚轴上 $|f(z)| \le 1$，则
+\begin{equation}\tag{2}
+(\pi R)^{-1} \int_{-\pi/2}^{\pi/2} \log^+|f(Re^{i\theta})| \cos \theta \, d\theta
+\end{equation}
+是 $R$ 的非减函数。
+\end{theorem}
+
+\textbf{注记.} 由此可知，若 (2) 的值对任意大的 $R$ 都 $\le 0$，特别当 $\log |f(z)| = o(|z|)$ 时，则在右半平面内有 $|f(z)| \le 1$。
+
+\textbf{证明.} 函数
+\[
+2\pi v_R(z) = \frac{\cos \theta}{r} - \frac{r \cos \theta}{R^2}, \quad r = |z|,
+\]
+在右半平面调和，且在虚轴和 $r=R$ 上为零。令 $u(z) = \log^+|f(z)|$，并在区域 $W$（其中 $u>0, x>0, |z|<R$）上积分 $u \Delta v_R - v_R \Delta u$。在区域 $|z|<R$ 内，$W$ 的边界与 $|z|=R$ 交于集合 $T$。有两个边界积分，其和为零：
+\[
+\int_S v_R(s) u_n(s)\, ds, \quad \int_T u(s) v_{R,n}(s)\, ds,
+\]
+其中下标 $n$ 表示外法向导数。第二个积分正是 (2) 的负值。在第一个积分中，$u_n(s) \ge 0$ 且 $v_R(s) > 0$ 随 $R$ 增大而增大。此外，积分区域 $W$ 也随 $R$ 增大。因此定理得证。
+
+刚刚证明的定理是卡尔曼一般公式的一部分，该公式如下：
+\[
+\sum_{f(z)=0,\, 1 < |z| < R} v_R(z) = U(R) + \frac{1}{2\pi} \int_1^R (y^{-2} - R^{-2}) \log |f(iy)f(-iy)|\, dy + O(1),
+\]
+其中 $U(R)$ 由 (2) 给出。证明可由前面的论证加上虚轴上的边界项以及去掉原点处半径为 $1$ 的小圆盘得到。右边的求和遍历圆环内 $f$ 的零点。下面将给出该公式的一些推论。
+
+\section{PL原理的一些应用}
+
+PL原理的应用并不总是直接的。下面是一些例子。
+
+若 $u$ 在第一象限内次调和，且 $u(z) = o(|z|^2)$，并有
+\[
+u(x) \le C ax, \quad u(y) \le C by,
+\]
+则在第一象限内
+\[
+u(z) \le C(ax + by).
+\]
+因为 $u(z) - C(ax + by)$ 在边界上 $\le 0$，且在象限内具有低于临界增长。更一般地，在张角为 $\pi/\alpha$ 的扇形中，边界值之间可以在低于临界增长的情况下进行插值。插值可用于证明
+
+\begin{theorem}{卡尔森定理（1914）}{thm:carlson}
+若 $u(z)$ 在右半平面次调和，$u(z) \le C + a|z|$，且在虚轴上 $u(iy) \le C - b|y|$（$b>0$），则 $u \equiv -\infty$。
+\end{theorem}
+
+\textbf{证明.} 可取 $C=0$。如上所述，在右半平面内有 $u(z) \le ax - b|y|$。于是对任意 $c>0$，$u(z) + cz \le (a+c)x - b|y|$ 在右半平面成立。但右边在半平面的某个适当扇形的边界上 $\le 0$，因此在该扇形内也 $\le 0$，从而例如 $u(z) \le -cx$ 对任意 $c>0$ 成立，故 $u = -\infty$。
+
+\textbf{注记.} 卡尔曼公式可用于证明解析函数的卡尔森定理及许多类似结果。例如，若函数在右半平面解析，且 $|f(z)|$ 满足定理的要求，则当 $f \neq 0$ 时，卡尔曼公式给出矛盾。事实上，卡尔曼公式的左边 $\ge 0$，右边的第一项有界，第二项趋于 $-\infty$。用同样方法证明的卡尔森的另一个结果是：若 $f(z)$ 在右半平面解析，在虚轴上有界，且在整数点有零点，并且 $\log |f(z)| = O(|z|)$，则 $f \equiv 0$。此处未给出的更一般结果也自然成立。
+
+\textbf{注记.} 卡尔森定理也可由下面非常重要且有用的结果推出：若 $u(z)$ 在右半平面次调和，且 $u(z) \le Cx + D$（$C,D>0$），则 $u(z)$ 在右半平面有最小调和上界函数，由下式给出：
+\[
+\frac{1}{\pi} \int_{-\infty}^{\infty} \frac{x u(it)\, dt}{x^2 + (y - t)^2}.
+\]
+因此，当像卡尔森情形那样
+\[
+\int_{-\infty}^{\infty} (u(it) + u(-it)) \frac{dt}{t^2} = -\infty
+\]
+时，该上界函数等于 $-\infty$。
+
+\section{伯恩斯坦定理}
+
+若 $f(z)$ 是整函数，满足
+\[
+\log |f(z)| = O(c|y|) + O(\log(1+|z|)),
+\]
+且在实轴上 $|f(z)| \le M$，则根据定理1，
+\[
+|f(z)| \le M e^{c|y|}.
+\]
+这样的函数具有性质（伯恩斯坦）：
+\[
+|f'(x)| \le Mc.
+\]
+事实上，只需证明在 $x=0$ 的情形，然后由柯西不等式，
+\[
+|f'(0)| \le \min_r \frac{M e^{cr}}{r} = M e c
+\]
+（最小值在 $r = 1/c$ 处取得，$\min_r e^{cr}/r = ec$）。伯恩斯坦结论 $|f'(x)| \le Mc$ 的精确形式需借助更精细的论证。
+
+\section{最小模问题}
+
+整函数理论在20世纪初是一个重要课题，尤其是有限级 $a$ 的整函数，即
+\[
+\log |f(z)| = O(|z|^{a+\varepsilon}) \quad (\forall \varepsilon > 0,\ \text{但不存在}\ \varepsilon < 0\text{)。}
+\]
+级 $<1$ 的整函数具有简单的典范乘积
+\[
+\text{const} \prod \left(1 - \frac{z}{z_k}\right)
+\]
+其零点 $z_k$ 相当稀疏。瑞典数学家维曼研究了米塔-列夫勒函数
+\[
+f(z) = \sum_{n=0}^{\infty} \frac{z^n}{\Gamma(an + 1)}, \quad 0 < a < 1,
+\]
+它的级为 $a$，且在零点周围的小圆外有增长
+\[
+\log |f(z)| \sim \frac{\pi}{\sin \pi a} \operatorname{Re} z^a.
+\]
+这意味着最大模
+\[
+M(r) = \max_{|z|=r} \log |f(z)|
+\]
+和最小模
+\[
+m(r) = \min_{|z|=r} \log |f(z)|
+\]
+在零点之外具有相同的阶，并且应有
+\[
+m(r) \sim M(r)^{\cos \pi a}.
+\]
+大约80年前，大量工作致力于证明这个结论，它对 $0 < a < 1/2$ 特别有趣，因为此时 $\cos \pi a$ 为正。由于
+\[
+\left|1 - \frac{z}{z_n}\right| \leq 1 + \left|\frac{z}{z_n}\right|,
+\]
+相对于最大模而言，最小模的最坏情形发生在所有零点均为负数时。因此我们可以假设所有零点都是负的，这样最小模在负轴上取得。如果我们考虑 $g(z) = f(\sqrt{z})$，则回到了熟悉的右半平面，需要考察 $g(z)$ 在右半平面的大小及其在虚轴上的大小。这便将问题与PL原理联系了起来，维曼很快注意到了这一点。
+
+\section{右半平面PL原理的一些精细点}
+
+由PL原理的证明可知，若函数 $u(z)$ 在右半平面次调和，且具有级 $a < 1$，即
+\begin{equation}\tag{3}
+u(z) = O(|z|^{a+\varepsilon}) \quad (\varepsilon > 0),
+\end{equation}
+则它不可能在虚轴上小得太多，例如
+\[
+u(iy) = O(|y|^b), \quad 0 < b < a.
+\]
+因为此时，函数
+\[
+u - C \operatorname{Re} z^b - D = u - C \cos b\theta \, r^b - D, \quad z = re^{i\theta},
+\]
+在 $C,D$ 足够大时在虚轴上 $\le 0$，从而由PL原理可得 $u = O(|z|^b)$。因此，若 (3) 是对 $u$ 的最佳估计，则对所有 $b < a$，比值
+\[
+u(iy)/(1 + |y|^b)
+\]
+是无界的。我们将用PL原理给出该结果的更精细版本。
+
+\begin{theorem}{}{thm:fine}
+设 $u$ 在右半平面次调和，具有级 $a < 1$，并令
+\[
+M(r) = \max_{\theta} u(re^{i\theta}), \quad |\theta| \leq \frac{\pi}{2}.
+\]
+则对每个 $\varepsilon > 0$，不等式
+\[
+u(iy) > \cos\Bigl(\frac{\pi}{2}(a + \varepsilon)\Bigr) M(|y|)
+\]
+有无穷多个解。若 $u$ 具有级 $a$ 但属于最小型（即 $\liminf M(r)/r^a = 0$），则上述不等式对 $\varepsilon = 0$ 也成立。
+\end{theorem}
+
+\textbf{注记.} 该定理是维曼和瓦利隆的旧结果。下面的证明以及对 $\varepsilon=0$ 的表述归功于伯林（见谢尔贝里（1948））。
+
+
+\textbf{证明.} 我们考虑函数
+\[
+v(z) = \delta \cos\bigl((a + \varepsilon)\theta\bigr) r^{a+\varepsilon} + c(\delta), \quad z = re^{i\theta},
+\]
+其中 $\delta > 0$ 很小，$c(\delta)$ 很大。这些函数在右半平面调和，且若 $c(\delta)$ 足够大，则对所有 $y$ 有 $u(iy) \leq v(iy)$。然后我们可选择 $c(\delta)$ 使得对某个 $y = y_\delta$ 有 $u(iy) = v(iy)$。由PL原理，在右半平面内有 $u(z) \leq v(z)$，因此对所有 $r$，
+\[
+M(r) \leq \delta r^{a+\varepsilon} + c(\delta).
+\]
+但现在对 $y = y_\delta$ 也有
+\[
+u(iy) = \delta \cos\Bigl(\frac{\pi}{2}(a + \varepsilon)\Bigr) r^{a+\varepsilon} + c(\delta).
+\]
+因此，若 $r = |y_\delta|$，则
+\[
+u(iy_\delta) - \cos\Bigl(\frac{\pi}{2}(a + \varepsilon)\Bigr) M(r) > \left(1 - \cos\Bigl(\frac{\pi}{2}(a + \varepsilon)\Bigr)\right) c(\delta).
+\]
+由于当 $\delta \to 0$ 时 $|y_\delta| \to \infty$，定理的第一部分得证。当 $u(z)$ 属于最小型时，上述论证的PL部分对 $\varepsilon = 0$ 同样成立。
+
+\textbf{注.} 回到级 $< 1/2$ 的整函数 $f(z)$，我们有
+\[
+m(r) > M(r)^{\cos \pi (a+\varepsilon)}
+\]
+对每个 $\varepsilon > 0$ 都有无穷多个半径序列成立。当 $f(z)$ 属于最小型（即 $\liminf M(r)/r^a = 0$）时，可取 $\varepsilon = 0$。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item BOREL \'E. 1896. \textit{Fondements de la th\'eorie des s\'eries sommables}, J. de Math. S\'erie 5, \textbf{2} (1896), 103--122.
+\item BOREL \'E. 1899. \textit{M\'emoire sur les s\'eries divergentes}, Annales de l'\'Ecole Normale S\'erie 3, \textbf{16} (1899).
+\item BOREL \'E. 1901. \textit{Le\c{c}ons sur les s\'eries divergentes}, Paris, 1901.
+\item CARLEMAN T. 1923. \textit{\"Uber die Approximation analytischer Funktionen durch lineare Aggregate von Potenzen}, Arkiv Mat. Astr. Fysik \textbf{17} (1923).
+\item CARLSON F. 1914. \textit{Sur une classe de s\'eries de Taylor}, Thesis, Uppsala, 1914.
+\item KJELLBERG B. 1948. \textit{On certain integral and harmonic functions}, Thesis, Uppsala, 1948.
+\item MITTAG-LEFFLER G. 1900. \textit{Sur la repr\'esentation analytique d'une branche uniforme d'une fonction monog\`ene. Premi\`ere note}, Acta Math. \textbf{23} (1900), 43--62.
+\item MITTAG-LEFFLER G. 1901. \textit{A. Seconde note}, Acta Math. \textbf{24} (1901), 183--204.
+\item MITTAG-LEFFLER G. 1901. \textit{B. Troisi\`eme note}, Acta Math. \textbf{24} (1901), 205--244.
+\item MITTAG-LEFFLER G. 1902. \textit{Quatri\`eme note}, Acta Math. \textbf{26} (1902), 353--392.
+\item MITTAG-LEFFLER G. 1905. \textit{Cinqui\`eme note}, Acta Math. \textbf{29} (1905), 101--181.
+\item MITTAG-LEFFLER G. 1920. \textit{Sixi\`eme note}, Acta Math. \textbf{42} (1920), 285--308.
+\item PHRAGM\'EN E. 1904. \textit{Sur une extension d'un th\'eor\`eme classique de la th\'eorie des fonctions}, Acta Math. \textbf{28} (1904), 351--368.
+\item PHRAGM\'EN E., LINDEL\"OF E. 1908. \textit{Sur une extension d'un principe classique de l'analyse et sur quelques propri\'et\'es de fonctions monog\`enes dans le voisinage d'un point singulier}, Acta Math. \textbf{31} (1908), 381--406.
+\item WIMAN A. 1905. \textit{Sur une extension d'un th\'eor\`eme de Hadamard}, Arkiv Mat. Astr. Fysik \textbf{2} (1905).
+\end{enumerate}
+
+
+% ============================================================
+% 第4章 奈望林纳理论
+% ============================================================
+\chapter{奈望林纳理论}
+
+\section{引言}
+
+恩斯特·林德勒夫（1870--1946）是芬兰数学之父。他在世纪之交后进入最多产时期，撰写了大量关于整函数理论的论文，并著有影响深远的著作《留数计算》（1905）。他与瑞典数学家爱德华·弗拉格曼共同拥有最著名的成果——弗拉格曼-林德勒夫原理（1908）。林德勒夫几乎以一己之力在解析函数领域创建了强大的芬兰学派，其分支影响至今犹存。
+
+芬兰学派最早且最著名的成果是罗尔夫·奈望林纳的亚纯函数理论及其由拉尔斯·阿尔福斯所作的改进和阐明。该理论发展于1920年至1935年间，受皮卡定理启发，并将其作为一个非常特殊的情形包含在内。该理论被系统化过两次，首先是在专著（1929）中，然后在另一本（1936）中，其第二版（1953）包含了拉尔斯·阿尔福斯和其他芬兰数学家的重要改进。
+
+奈望林纳理论的主要创新在于引入了一个新的增长函数 $T$，适用于在圆盘内或在无穷远邻域内亚纯的函数。在主要结果——第二基本定理中，$T$ 作为若干项之和的本质上界，这些项表达了亚纯函数在多个点处的异常行为。皮卡定理是它的一个简单推论。拉尔斯·阿尔福斯在其著名论文（1935）中给出了增长函数和第二基本定理的拓扑解释。本文的目的在于勾勒该理论的主要发展而不深入细节。在很大程度上，这段历史已在罗尔夫·奈望林纳本人的专著（1953）中讲述，但一个简短的概述或许仍有一定趣味。
+
+\section{延森公式}
+
+1899年，丹麦电话工程师延森的一篇题为《函数论中一个新的重要定理》的论文以给编辑约斯塔·米塔-列夫勒的信件形式发表在《Acta Mathematica》上。延森首先证明了
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log \left| 1 - \frac{re^{i\theta}}{a} \right| d\theta
+\]
+当 $r < |a|$ 时等于零，当 $r > |a|$ 时等于 $\log (r / |a|)$。若 $f(z)$ 在圆盘 $C: |z| \le r$ 内解析，零点为 $a_1, \ldots, a_n \neq 0$ 且边界上无零点，则利用该事实可证明延森公式：
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})| d\theta = \log |f(0)| + \log \frac{r^n}{|a_1 \cdots a_n|},
+\]
+该公式给出了 $C$ 内 $f$ 的零点个数与边界上 $\log |f|$ 的平均增长之间的联系。当 $f$ 在 $C$ 内有极点 $b_1, \ldots, b_m$ 时，应在右边加上
+\[
+-\log \frac{r^m}{|b_1 \cdots b_m|}.
+\]
+代数基本定理是延森公式的直接推论。事实上，当 $f$ 是 $m$ 次多项式时，$m \log r$ 必须是两边的量级。延森公式的重要性在于它为整函数乃至亚纯函数提供了类似的联系。
+
+证明延森公式的最简单方法是对均值
+\[
+M(f, r) = \frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})| d\theta
+\]
+关于 $r$ 求导，此时要求在 $|z|=r$ 上 $f \neq 0$。则 $\log f(z) = \log |f(z)| + i \arg f(z)$ 是 $\log z = \log |z| + i \arg z$ 的解析函数，因此
+\[
+\left( \frac{\partial}{\partial \log r} + i \partial_{\theta} \right) \log f(re^{i\theta}) = 0,
+\]
+特别地，
+\[
+\partial_r \log |f(z)| = \frac{1}{r} \partial_{\theta} \arg f(z), \quad z = re^{i\theta},
+\]
+于是
+\[
+dM(f, r) = \frac{dr}{2\pi r} \operatorname{var}_{|z|=r} \arg f(z).
+\]
+这就是微分形式的延森公式。现在将两边从某个固定的 $r_0 \ge 0$ 积分到大的 $r$。若 $\Omega(r)$ 为相应的圆环，$n(f, r)$ 为 $f$ 在 $\Omega(r)$ 中的零点数，$n(1/f, r)$ 为极点数，且边界上无极点或零点，则结果为
+\begin{equation}\tag{1}
+M(f, r) - M(f, r_0) = N(f, r) - N(1/f, r),
+\end{equation}
+其中
+\[
+N(f, r) = \int_{r_0}^{r} n(f, r) \frac{dr}{r}.
+\]
+当 $r_0 = 0$ 时这就是延森公式。注意，由于 $f$ 和 $f-a$ 有相同的极点，若将 $f$ 替换为 $f-a$（其中 $a$ 为任意复数），右边最后一项不变。这一观察表明公式 (1) 可能并非终点。\footnote{我们的 $N(1/f, r)$ 是奈望林纳的 $N(f, r)$。读者可将大写 $N$ 理解为既表示"个数"也表示"零点"。}
+
+\section{奈望林纳对其理论的首次证明}
+
+奈望林纳理论的起源可能是1924年的论文，其中证明了：单位圆盘内的亚纯函数是两个有界解析函数之商当且仅当函数
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log^+ |f(re^{i\theta})| d\theta + \int_{r_0}^r p(t) \frac{dt}{t}
+\]
+当 $r \to 1$ 时有界。这里 $\log^+ a$ 是 $\log a$ 的正部，$p(t)$ 是圆环 $r_0 < |z| < r < 1$ 中的极点数，$r_0$ 的选择无关紧要。
+
+该结果表明，将延森公式改写为将
+\[
+\log |f(z)| = \log^+ |f(z)| - \log^+ 1/|f(z)|
+\]
+分解为非负数的差，并将 $M(f, r)$ 分解为 $m(f, r) - m(1/f, r)$ 是有用的，其中
+\[
+m(f, r) = \frac{1}{2\pi} \int_0^{2\pi} \log^+ |f(re^{i\theta})| d\theta
+\]
+是 $\log |f|$ 的正部在圆 $|z|=r$ 上的均值。该均值将与 $f$ 在 $r_0 < |z| < r$ 中的极点数耦合。公式 (1) 现在变为
+\begin{equation}\tag{2}
+m(1/f, r) + N(f, r) = m(f, r) + N(1/f, r) + O(1),
+\end{equation}
+其中 $O(1)$ 表示来自边界 $|z|=r_0$ 的贡献。在该公式中，$dN(f, r) = n(f, r) dr/r$，其中 $n(f, r)$ 表示 $f$ 在 $r_0 < |z| < r$ 中的零点数。延森公式的这一创造性改写具有如下显著结果：
+
+\begin{theorem}{第一基本定理}{thm:first-main}
+对于在无穷远邻域内亚纯的非零函数 $f$，函数
+\[
+T_a(f, r) = m(1/(f - a), r) + N(f - a, r),
+\]
+当 $a = \infty$ 时解释为
+\[
+T(f, r) = m(f, r) + N(1/f, r),
+\]
+在模 $O(1)$ 的意义下与数 $a$ 无关。
+\end{theorem}
+
+\textbf{注.} 由于该理论只关心无穷远处的增长，该结果使得可以定义一个特征函数类 $T(f, r)$，它等于任意 $T_a(f, r)$ 模 $O(1)$ 项。在此意义上，$T(f, r) = T(1/f, r)$。
+
+\textbf{证明.} 若将 (2) 应用于函数 $f - a$，极点数保持不变，且由于 $\log^+ |b - a| \le \log^+ (|b| + |a|) \le \log^+ |b| + \log^+ |a| + \log 2$，定理得证。
+
+我们可以将 $T(f, r)$ 视为 $f$ 对 $\Omega(r)$ 中任意数 $a$ 的\textbf{亲和度}的度量。当函数 $f(z) - a$ 在区域中有许多零点，或者当 $f(z) - a$ 在 $|z|=r$ 上很小时，亲和度很大。若 $f = e^z$，不难看出当 $a = 0, \infty$ 时第一项 $r/\pi$ 占主导，而在其他所有 $f(z) - a$ 有大量零点的情况下第二项占主导。
+
+奈望林纳第二基本定理与皮卡大定理密切相关。
+
+\begin{theorem}{第二基本定理}{thm:second-main}
+设关于 $f$ 的假设与前一定理相同，令 $a_1, \ldots, a_p$ 为互不相同的复数。则当 $r \to \infty$ 时，
+\begin{equation}\tag{4}
+\sum_{k=1}^{p} m(1/(f - a_k), r) \leq 2T(f, r) - N_1(f, r) + A(r),
+\end{equation}
+其中 $N_1(f, r) \ge 0$，且 $A(r) = O(\log T(f, r))$，除去一个使 $r$ 的任意幂都有界变差的集合外。
+\end{theorem}
+
+若引入亏格
+\begin{equation}\tag{5}
+\delta(a_k) = \liminf \frac{m(1/(f - a_k), r)}{T(f, r)} = 1 - \limsup \frac{N(f - a_k, r)}{T(f, r)},
+\end{equation}
+则得到
+\begin{equation}\tag{6}
+\sum \delta(a_k) \leq 2.
+\end{equation}
+特别地，$f$ 在无穷远的任意邻域内至多能避开两个值；更进一步，至多对两个值 $a_k$ 有 $N(f - a_k, r)/T(f, r) \to 0$。
+
+该定理的所有证明都涉及到对 $f$ 和 $f'$ 的特征函数进行某些不太透明的运算。这里只能略述。函数
+\[
+F(z) = \sum \frac{f'(z)}{f(z) - a_k}
+\]
+及其在大 $|F|$ 上的均值 $m(F, r)$ 起着决定性作用。由于主要贡献来自 $f(z)$ 接近某个 $a_k$ 的地方，因此
+\begin{equation}\tag{7}
+m(F, r) \geq \sum m(1/(f - a_k), r) + O(1)
+\end{equation}
+并不令人惊讶。为获得上界，将 $F$ 重写为
+\[
+F = \frac{f'}{f} \sum \frac{f}{f - a_k},
+\]
+其思路是
+\[
+m(f'/f, r) \quad \text{相对于} \quad \log T(f, r) \quad \text{通常很小}.
+\]
+计算如下。由 (6)，
+\begin{equation}\tag{8}
+m(F, r) \leq m(1/f, r) + m(f/f', r) + O(m(f'/f, r)) + O(1).
+\end{equation}
+右边第一项根据定理1重写为
+\[
+m(1/f, r) = T(f, r) - N(f, r) + O(1),
+\]
+第二项类似地重写为
+\[
+m(f/f', r) = m(f'/f, r) + N(f/f', r) - N(f'/f, r).
+\]
+由于 $N(f_1f_2, r) \le N(f_1, r) + N(f_2, r)$，一些计算表明 (8) 右边第二项和第三项之和为
+\[
+T(f, r) - m(f, r) - N_1(f, r) + O(1),
+\]
+其中
+\[
+N_1(r) = 2N(1/f, r) - N(1/f', r) + N(f', r)
+\]
+表示 $\Omega(r)$ 中重极点和重零点的个数。比较 $m(F, r)$ 的下界和上界即得所需公式 (4)。(7) 的证明是奈望林纳理论的难点。奈望林纳（1953）第254--255页给出了一个简短证明。关于正函数 $f(r)$ 的估计与其积分
+\[
+g(r) = \int_1^r f(r) dr
+\]
+之间的类似论断如下：$f(r) = O(r^k g(r)^a), \ a > 1$ 在除一个集合 $A$ 外成立，在 $A$ 上 $f(r) \ge r^k g(r)^a$，且
+\[
+\int_A r^k dr < \infty.
+\]
+事实上，在 $A$ 上有
+\[
+\int_A r^k dr = \int_A r^k g'(r) dr / f(r) \le \int_A g'(r) dr / g(r)^a < \infty.
+\]
+
+\section{清水-阿尔福斯版本的理论}
+
+阿尔福斯（1906--1996）比罗尔夫·奈望林纳（1892--1995）年轻十四岁。阿尔福斯进入大学后不久，就在访问欧洲数学中心时被罗尔夫·奈望林纳接纳为学生和旅伴。结果令人惊叹。阿尔福斯证明了许多重要定理，并在（1935b）中给出了奈望林纳第二基本定理的拓扑解释，这使他于1936年获得首批两项菲尔兹奖之一。在此我们概述论文（1935a），该文使用球极投影证明奈望林纳理论并给出了特征函数 $T$ 的重要几何解释。
+
+\section{球极投影}
+
+球极投影将复平面上的点映射到在原点与复平面相切的单位球面 $S$ 上。数 $a$ 的像 $s(a)$ 是过 $a$ 和 $S$ 的北极的直线与 $S$ 的交点。两个复数点 $a, b$ 的像之间的距离为
+\[
+[a, b] = \frac{|a - b|}{\sqrt{1 + |a|^2} \sqrt{1 + |b|^2}}.
+\]
+这证明了球极投影是共形的，
+\[
+|ds(a)| = \frac{|da|}{1 + |a|^2},
+\]
+且
+\[
+d\omega(s(a)) = d\sigma(a)/(1 + |a|^2)^2,
+\]
+其中 $d\omega$ 是球面上的面积元，$d\sigma(a)$ 是平面上的欧几里得面积元。特别地，
+\[
+|f'(z)|^2 d\omega(f(z))
+\]
+是映射 $z \to f(z)$（当 $f$ 亚纯时）的球面像的面元。
+
+\section{特征函数的几何解释}
+
+假设 $f(z) \neq 0$ 在 $|z| \ge r_0$ 上亚纯。在（1935a）中，阿尔福斯引入了 $f(z)$ 的修正特征函数。第一步是将先前 $f$ 在圆 $|z|=r$ 上对某个值 $a$ 的平均偏差替换为
+\[
+m(f, a, r) = m(r, a) = \frac{1}{2\pi} \int_0^{2\pi} \log \frac{1}{[f(z), a]} d\theta, \quad z = re^{i\theta},
+\]
+其中 $a$ 现在可以是无穷远点。这里对差 $m(r, a) - m(r, b)$ 关于 $a$ 求导是方便的。结果为
+\[
+m'(r, a) - m'(r, b) = \int_0^{2\pi} \partial_r \log \left| \frac{f - b}{f - a} \right| d\theta,
+\]
+右边等于
+\[
+\frac{1}{2\pi r} \int_0^{2\pi} \partial_\theta \arg \frac{f - b}{f - a} = \frac{n(r, b) - n(r, a)}{r},
+\]
+其中 $n(r, a)$ 是 $f$ 在圆环 $r_0 < |z| < r$ 中取值为 $a$ 的点的个数。因此
+\[
+m'(r, a) + \frac{n(r, a)}{r} = m'(r, b) + \frac{n(r, b)}{r},
+\]
+积分得
+\begin{equation}\tag{12}
+T(r) = m(r, a) + N(r, a) = m(r, b) + N(r, b), \quad N(r, a) = \int_{r_0}^{r} n(r, a) \frac{dr}{r},
+\end{equation}
+对所有 $a$ 和 $b$ 成立，其中通过适当选择积分常数可使 $T(r_0) = 0$。
+
+现在将 (12) 在球面 $S$ 上积分，归一化使得 $\int d\omega(a) = 1$，则 $[f(z), a]$ 的平均值为某个常数，得到
+\[
+T(r) = \int_{r_0}^{r} N(r, a) d\omega(a).
+\]
+这里 (12) 表明主要项等于
+\begin{equation}\tag{13}
+T(r) = \int_{r_0}^{r} S(r) \frac{dr}{r},
+\end{equation}
+其中 $S(r) = \int n(r, a) d\omega(a)$。将变量变换为 $a = f(z)$，结果为
+\begin{equation}\tag{14}
+S(r) = \int n(r, a) d\omega(a) = \int_{r_0 \le |z| < r} |f'(z)|^2 d\omega(f(z)),
+\end{equation}
+即圆环 $r_0 < |z| < r$ 在映射 $z \to f(z)$ 下的像的球面面积。这就是特征函数的几何解释（按 (12) 的意义理解）。公式 (13) 表明 $T(r)$ 是关于 $\log r$ 的凸增函数。
+
+至此，阿尔福斯（1935b）中第二基本定理的新证明的舞台已经搭好。但该证明在此不拟概述。我们将转而讨论他在（1935b）中的拓扑证明，比皮卡大定理一文末尾的概述更详细。
+
+\section{第二基本定理的拓扑证明}
+
+在无穷远邻域内具有本性奇点的亚纯函数 $f(z)$ 将圆环 $\Omega(r): r_0 \le |z| \le r$（$r$ 很大）映射到球极投影的球面 $S$ 上。由魏尔斯特拉斯定理，像 $F(r) = f(\Omega(r))$ 对所有大的 $r$ 在 $S$ 中稠密。设 $Q = (a_1, \ldots, a_q)$ 为 $S$ 中有限个互不相同的点。为了考察像 $F(r)$ 覆盖 $S \setminus Q$ 的程度，我们跟随阿尔福斯从 $F(r)$ 中减去那些投影到 $Q$ 中某点的内部点组成的集合 $P(r)$，并将赫尔维茨定理应用于从 $\Omega(r) \setminus Q$ 到 $F(r) \setminus P(r)$ 的映射 $f$。以 $\chi$ 表示欧拉示性数，得到不等式
+\[
+\chi(F(r) \setminus P(r)) \leq N(r) \chi(\Omega(r) \setminus Q)
+\]
+对某个 $N(r)$（即 $F(r)$ 覆盖 $S$ 的次数）成立。这里，由于 $\chi(\Omega(r)) = 0$，且曲面中的一个洞使其欧拉示性数减 1，我们有
+\[
+\chi(F(r) \setminus P(r)) = -\sum_{k=1}^{q} n(a_k, r),
+\]
+其中 $n(a_k, r)$ 是 $F(r)$ 的开部分覆盖点 $a_k$ 的次数。另一方面，可以预期
+\[
+\chi(F(r) \setminus P(r)) \leq N(r) \chi(S \setminus Q),
+\]
+因为 $F(r) \setminus P(r)$ 覆盖集合 $S \setminus Q$ 共 $N(r)$ 次。这里 $\chi(S \setminus Q)$ 等于 $2-q$，因此除以 $N(r)$ 并取极限，合理地预期
+\begin{equation}\tag{17}
+\sum_{k} \liminf \left(1 - \frac{n(a_k, r)}{N(r)}\right) \leq 2.
+\end{equation}
+现在由于 $S \setminus Q$ 和 $F(r) \setminus P(r)$ 不是紧的，且 $N(r)$ 未良好确定，不等式 (17) 没有意义，但仍可能包含一些信息。这在阿尔福斯（1935b）中得到验证。文中证明：
+\[
+\chi(F(r) \setminus P(r)) \leq S(r) \chi(S \setminus Q) + \text{const}\, L(r) + \text{const},
+\]
+其中 $S(r)$ 是 $\Omega(r)$ 与 $F(r)$ 的球面像的面积之比，$L(r)$ 是圆 $|z|=r$ 与 $F(r)$ 边界的相应长度之比。同时，
+\[
+\liminf L(r) / S(r) = 0.
+\]
+代入欧拉示性数 (17) 并取极限，最终得到
+\[
+\sum_{k} \liminf \left(1 - \frac{n(a_k, r)}{S(r)}\right) \leq 2.
+\]
+这里左边各项类似于所选点 $a_k$ 的奈望林纳亏格 $\delta(a_k)$（见 (5)）。区别在于数 $n(a_k, r)$ 和面积 $S(r)$ 现在取代了它们关于 $dr/r$ 的积分，即计数函数 $N(a_k, r)$ 和特征函数 $T(r)$。两种变体之间的精确联系在阿尔福斯的著名论文（1935b）中已厘清，但这超出了本简短综述的范围。但应注意，阿尔福斯的拓扑结果对比亚纯函数给出的映射更一般的映射成立，换句话说，对球面度量下共形的映射成立。该理论的本质部分甚至可推广到维数 $> 2$ 的拟正则映射，其伸缩商在一致范围内变化（见里克曼（1993））。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item AHLFORS L. 1935a. \textit{\"Uber eine Methode in der Theorie der meromorphen Funktionen}, Coll. Papers I, Birkh\"auser, 1982.
+\item AHLFORS L. 1935b. \textit{Zur Theorie der \"Uberlagerungsfl\"achen}, Coll. Papers I, Birkh\"auser, 1982.
+\item ELFVING G. 1981. \textit{The history of mathematics in Finland 1828--1918}, Helsinki, 1981.
+\item NEVANLINNA ROLF. 1924. \textit{\"Uber eine Klasse von meromorphen Funktionen}, Math. Ann. \textbf{92} (1924).
+\item NEVANLINNA ROLF. 1929. \textit{Le th\'eor\`eme de Picard-Borel et la th\'eorie des fonctions m\'eromorphes}, Coll. Borel, Paris, 1929.
+\item NEVANLINNA ROLF. 1936. \textit{Eindeutige analytische Funktionen}, Springer, 1936, zweite Auflage, 1953.
+\item RICKMAN S. 1993. \textit{Quasi-regular Mappings}, Ergebnisse der Mathematik und ihre Grenzgebiete, 3. Folge, Band 26, Springer-Verlag, 1993.
+\end{enumerate}
+
+
+% ============================================================
+% 第5章 Riesz-Thorin插值定理
+% ============================================================
+\chapter{Riesz--Thorin插值定理}
+
+\section{引言}
+
+我的老师马塞尔·里斯最著名的定理是：当 $1 < p < \infty$ 时，一个函数与其共轭函数属于同一个 $L^p$ 类。该证明将一些简单的观察与一个新的插值定理相结合，后来，里斯的学生奥洛夫·托林发现了完全不同的证明，对该定理作了改进。Riesz--Thorin定理现已成为分析学中的瑰宝之一。我们将遵循历史发展脉络，包括马塞尔·里斯的两篇论文（1927a,b）、托林的一篇论文（1938）和一篇学位论文（1948）。进一步的发展可见于Zygmund [1] 以及大量关于希尔伯特空间插值的论文。
+
+\section{共轭函数}
+
+两个调和函数 $u(z), v(z)$ 若 $f(z) = u(z) + iv(z)$ 解析，则称它们为共轭的。我们将考虑实轴 $R$ 上的共轭函数，它们来自上半平面中在无穷远处为零的解析函数 $f(z)$。由柯西定理，
+\[
+f(x + iy) = \frac{1}{2\pi i} \int_R \frac{f(t) dt}{t - x - iy},
+\]
+且由于
+\[
+\lim_{y \to 0} (t - x - iy)^{-1} = \text{pv}\, \frac{1}{t - x} + \pi i \delta(t - x),
+\]
+我们看到 $v = Tu$，其中
+\[
+Tu(x) = \frac{1}{\pi} \int \text{pv}\, \frac{1}{x-t} u(t) dt
+\]
+称为\textbf{希尔伯特变换}。它具有性质 $T^2 = -1$。希尔伯特证明了它是 $L^2$ 上的等距同构。第一个性质由 $u + iv = i(v - iu)$ 推出。第二个性质是以下事实的简单推论：
+\begin{equation}\tag{1}
+\int_R (u(x+iy) + iv(x+iy))^{2m} dx = 0
+\end{equation}
+对在无穷远处足够小的函数 $f = u + iv$ 成立。仅 $m = 1$ 的情形加上取极限 $y \to 0$ 即可推出
+\[
+\int u^2(x) dx = \int v^2(x) dx, \quad \int u(x) v(x) dx = 0.
+\]
+
+\section{Riesz共轭函数定理，第一个证明}
+
+该定理说：当 $1 < p < \infty$ 时，$u \in L^p$ 蕴含 $v \in L^p$，且有相应的不等式
+\begin{equation}\tag{2}
+\|v\|_p \leq C_p \|u\|_p.
+\end{equation}
+里斯在论文（1927a）中的简单思路是使用 (1) 对 $p = 2, 4, 6, \ldots$ 证明 (2)，然后由此推进。只需考虑
+\[
+\operatorname{Re}(u + iv)^{2m} = \sum \binom{2m}{2j} (-1)^{m-j} u^{2j} v^{2m-2j}
+\]
+并估计
+\[
+|u^{2j} v^{2m-2j}| \leq \varepsilon u^{2m} + c_\varepsilon v^{2m},
+\]
+其中 $\varepsilon$ 可任意小。将此与 (1) 结合，得到 $\|v\|_{2m} \leq \text{const} \|u\|_{2m}$，于是 (2) 对 $p = 2, 4, 6, \ldots$ 成立。至此，这还有些形式化，但若取 $u \in C_0^\infty$，则对大 $x$ 有 $v = O(1/|x|)$，从而对 $p > 1$ 有 $v \in L^p$，因此对所有 $y > 0$ 也有 $f(x + iy) \in L^p$。于是通过取极限，(2) 在严格意义下对 $p = 2, 4, \ldots$ 成立。但显然 $T$ 是反自伴的（$T^* = -T$），对适当的 $f, g$ 有 $(Tf, g) = -(f, Tg)$，因此由赫尔德不等式，
+\[
+\|Tu\|_{p'} = \sup |(Tu, g)| / \|g\|_p = \sup |(u, Tg)| / \|g\|_p \leq C_p \|u\|_{p'},
+\]
+其中 $1/p + 1/p' = 1$，且 (2) 假设对 $p$ 成立。因此 (2) 也对 $p = 2m/(2m - 1)$（$m = 1, 2, \dots$）成立。为了对缺失的 $p$ 值证明不等式 (2)，里斯用解析函数 $f(z) = u(z) + iv(z)$ 的分数幂 $f(z)^p$ 重复了上述证明。他在 $u \ge 0$ 时能做到这一点，但在其他情形遇到了困难。这些困难最终被克服，但整个过程在他的论文（1927b）中转向了另一个方向，其中使用Riesz凸性定理来填补空白。因此我们将转向这篇论文及其由托林所作的推广。
+
+\textbf{注记.} 上述计算也适用于单位圆盘中在原点为零的解析函数。它们在单位圆周上的实部和虚部即为共轭函数，当 $1 < p < \infty$ 时同时属于 $L^p(0, 2\pi)$。
+
+\section{Riesz凸性定理}
+
+设
+\[
+A(x, y) = \sum_{1 \leq j \leq n,\, 1 \leq k \leq m} a_{jk} x_j y_k
+\]
+为复双线性型，并令
+\[
+\|x\|_p = \left( \sum_{k=1}^{n} |x_k|^p \right)^{1/p}, \quad 1 \leq p \leq \infty,
+\]
+其中 $\|x\|_\infty$ 定义为 $\max |x_k|$。类似地定义 $\|y\|_q$，对 $q$ 有相同的限制。
+
+\begin{theorem}{Riesz凸性定理}{thm:riesz-conv}
+函数
+\[
+M(\alpha, \beta) = \sup |A(x, y)| / \|x\|_p \|y\|_q, \quad \alpha = 1/p, \beta = 1/q,
+\]
+在三角形区域
+\begin{equation}\tag{3}
+1 \geq \alpha, \beta \geq 0, \quad \alpha + \beta \geq 1
+\end{equation}
+内是对数凸的。
+\end{theorem}
+
+\textbf{注记.} 这当然意味着当两对 $(\alpha_1, \beta_1)$ 和 $(\alpha_2, \beta_2)$ 属于三角形 (3) 时，
+\[
+\log M(t\alpha_1 + (1-t)\alpha_2, t\beta_1 + (1-t)\beta_2) \leq t \log M(\alpha_1, \beta_1) + (1-t) \log M(\alpha_2, \beta_2).
+\]
+
+\textbf{证明.} 若定义向量 $X$ 和 $Y$ 为
+\[
+A(x, y) = \sum x_k Y_k = \sum y_j X_j,
+\]
+赫尔德不等式表明
+\[
+M(\alpha, \beta) \geq |A(x, y)| / \|x\|_p \|y\|_q, \quad |A(x, y)| \leq \|x\|_p \|Y\|_{p'} / \|x\|_p \|y\|_q,
+\]
+因此
+\[
+\|Y\|_{p'} \leq M(\alpha, \beta) \|y\|_q,
+\]
+其中 $p'$ 是 $p$ 的对偶指数，满足 $1/p + 1/p' = 1$。
+
+使用拉格朗日乘子法，可以验证在取得最大值的点 $x, y$ 处有
+\[
+M|x_k|^{p-1} = |Y_k|, \quad M|y_k|^{q-1} = |X_k|.
+\]
+因此
+\[
+M \| \,|x|^{p-1} \|_{p_1'} \leq \|Y\|_{p_1'} \leq M_1 \|y\|_{q_1}
+\]
+且
+\[
+M \| \,|y|^{q-1} \|_{q_2'} \leq \|X\|_{q_2'} \leq M_2 \|x\|_{p_2},
+\]
+其中 $M_1$ 对应于 $p_1, q_1$，$M_2$ 对应于 $p_2, q_2$。将第一个公式提高到 $t$ 次幂，第二个提高到 $1-t$ 次幂并相乘，里斯得到了证明其凸性定理的工具。计算是初等的但繁琐，此处不给出。
+
+通过取有限取值的函数作极限，Riesz凸性定理为共轭函数定理及其他不等式提供了新的证明。这将在本讲后面介绍Thorin对Riesz凸性定理的推广之后进行。
+
+里斯因他的证明未能将凸性推广到整个单位正方形 $1 \ge \alpha, \beta \ge 0$ 而感到困扰，在论文末尾他甚至猜想这是不可能的。但十年后，他的学生奥洛夫·托林（1938）完成了推广。托林发表证明后不久便转入了保险业。在他的学位论文（1948）中，他详述了这一主题并包含了许多应用。
+
+\section{Thorin的推广}
+
+托林的想法是将商
+\[
+C = A(x, y) / \|x\|_p \|y\|_q
+\]
+转化为关于 $\alpha = 1/p, \beta = 1/q$ 的解析函数，并运用最大值原理。为此，令
+\[
+x_j = c_j^\alpha e^{i\theta_j}, \quad y_k = d_k^\beta e^{i\varphi_k},
+\]
+其中 $c_j, d_k \ge 0$。我们可以自由选择这些量使得 $\sum c_j = \sum d_k = 1$。则
+\[
+C = \sum a_{jk} e^{i\theta_j + i\varphi_k} c_j^\alpha d_k^\beta.
+\]
+将 $\alpha, \beta$ 替换为 $\alpha_1 + s\beta_1, \alpha_2 + s\beta_2$，$C$ 表现为解析函数 $f(s)$。若 $\alpha, \beta$ 在正方形内，则 $f(s)$ 在 $0 \le \operatorname{Re} s \le 1$ 内解析且有界。因此，由弗拉格曼-林德勒夫原理，
+\[
+\sup_{\operatorname{Re} s = t} \log |f(s)|
+\]
+是凸的有界函数。对所有幅角 $\theta_j, \varphi_k$ 和振幅 $c_j, d_k$ 取上确界不改变凸性，因此Riesz凸性定理被推广到了整个正方形。
+
+\section{应用}
+
+上述定理对有限双线性型的限制并非本质。设 $M = (x, y, \dots)$ 为具有完全可加测度 $d\mu$ 的测度空间，并设 $L^p(M)$（$1 \le p \le \infty$）为可测复函数 $f$ 的空间，满足
+\[
+\|f\|_p = \left( \int_M |f(x)|^p d\mu(x) \right)^{1/p} < \infty,
+\]
+模去使左边为零的函数。当 $p = \infty$ 时，左边应为 $|f|$ 的本质上确界（按通常方式定义）。设 $B(f, g)$ 为两个测度空间 $M_1, M_2$ 的乘积上的双线性泛函，当 $f$ 和 $g$ 仅取有限个值时定义。则通过约化为有限双线性型，
+\[
+\sup |B(f, g)| / \|f\|_p \|g\|_q,
+\]
+其中 $f$ 定义在 $M_1$ 上，$g$ 定义在 $M_2$ 上，是单位正方形内关于 $1/p, 1/q$ 的凸函数。事实上，当 $f$ 和 $g$ 都取固定但任意有限个值时这是成立的。这样的空间在 $L^p(M_1)$ 和 $L^q(M_2)$ 中稠密，因此若上确界对两组值 $p_1, q_1$ 和 $p_2, q_2$ 有限，则对所有满足 $1/p, 1/q$ 位于 $1/p_1, 1/q_1$ 与 $1/p_2, 1/q_2$ 之间的直线上的 $p, q$ 都有限。
+
+最简单的应用是赫尔德不等式：
+\[
+\left| \int_M f(x)g(x)d\mu(x) \right| \leq \|f\|_p \|g\|_{p'},
+\]
+当 $f$ 和 $g$ 定义在同一测度空间上时。该不等式在 $p=1, \infty$ 时平凡成立，因此一般成立。
+
+为了将定理应用于共轭函数，使用双线性型
+\[
+B(f, g) = \int f(x)Tg(x)dx.
+\]
+由里斯关于偶次幂的简单计算，
+\[
+|B(f, g)| \leq C_p \|f\|_{p'} \|g\|_p
+\]
+当 $p = 2n$ 或 $p' = 2n$（对所有整数 $n > 0$）时成立。因此，由赫尔德不等式（或更确切地说其逆命题），它一般成立，从而
+\[
+\|Tg\|_p \leq C_p \|g\|_p
+\]
+对所有 $1 < p < \infty$ 成立，其中 $C_p < \infty$。
+
+我留给读者用同样的方法证明Hausdorff--Young不等式：
+\[
+\|\hat{f}\|_p \leq C_{pq} \|f\|_q,
+\]
+其中 $1/p + 1/q = 1, q \geq 2$，且
+\[
+\hat{f}(\xi) = \int_R e^{-i(x,\xi)} f(x) dx
+\]
+是 $f$ 的傅里叶变换。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item THORIN O. 1938. \textit{An extension of a convexity theorem due to M. Riesz}, Fys. S\"allsk. F\"orh. \textbf{8} (1938), no. 14.
+\item THORIN O. 1948. \textit{Convexity theorems generalizing those of M. Riesz and Hadamard}, Ak. Avh. Lund, 1948.
+\item RIESZ M. 1927a. \textit{Sur les fonctions conjugu\'ees}, Math. Z. \textbf{27} (1927), 218--244.
+\item RIESZ M. 1927b. \textit{Sur les maxima des fonctions bilin\'eaires et sur les fonctionelles lin\'eaires}, Acta Math. \textbf{49} (1927), 465--497.
+\end{enumerate}
+
+
+% ============================================================
+% 第6章 维纳陶伯型定理的数学
+% ============================================================
+\chapter{维纳陶伯型定理的数学}
+
+\section{引言}
+
+维纳的长篇论文（1932）是战前数学的真正经典之一。其中的主要结果（也是论文最早的结果之一）指出：函数
+\[
+f(x) \in L^1 = L^1(\mathbb{R})
+\]
+的平移的闭线性张成为整个空间 $L^1$，当且仅当其傅里叶变换
+\[
+F(x) = \mathcal{F}f(x) = \int_{\mathbb{R}} e^{-itx} f(t) dt
+\]
+处处不为零。这个基本结果被称为\textbf{维纳陶伯型定理}——一个不必要地复杂的名称，其来源将在下文解释。
+
+注意，所讨论的闭线性张成包含所有卷积
+\[
+f * g(x) = \int f(x - y) g(y) dy.
+\]
+事实上，当 $g$ 是具有紧支集的连续函数时成立，且有不等式
+\[
+\|f * g\| \leq \|f\| \|g\|,
+\]
+其中
+\[
+\|f\| = \int_{\mathbb{R}} |f(x)| dx.
+\]
+
+维纳论文发表约十年后，盖尔范德关于赋范环（后来称为巴拿赫代数）的论文开创了抽象调和分析领域，该领域在近二十年中被深入研究，尤其是在美国。该理论的驱动力之一是将维纳定理推广到新的抽象框架。沃尔特·鲁丁的著作（1962）总结了这方面的大部分研究。
+
+``陶伯型定理''这一名称有着漫长而曲折的历史。在这类定理中，人们已知某个线性变换
+\[
+F(x) = \int K(x, y) f(y) dy
+\]
+在 $x \to +\infty$ 时的渐近行为，并希望推导出 $f$ 本身在无穷远处的渐近行为。维纳定理具有以下陶伯型方面：若 $f \in L^1$，其傅里叶变换处处不为零，且对某个 $g \in L^\infty$ 有
+\[
+\lim_{x \to +\infty} \int f(x - y) g(y) dy = A \int f(x) dx,
+\]
+则同样的结论对所有 $f \in L^1$ 成立。事实上，若将 $f$ 替换为任意卷积
+\[
+f * h(x) = \int f(x - z)h(z)dz,
+\]
+其中 $h$ 是具有紧支集的连续函数，则上述极限关系通过积分成立；然后取极限可将 $f$ 替换为 $L^1$ 中的任意函数。于是，若 $g$ 在无穷远处适当正则，则可推出 $g(t)$ 对大 $t$ 趋于 $A$。
+
+维纳论文（1932）的要点是从维纳自己的定理推导出大量陶伯型定理。其中之一蕴含素数定理，但该定理可由池原定理更简单地证明：若 $d\mu(x) \ge 0$ 是一个测度，积分
+\[
+F(s) = \int_0^\infty e^{-sx}d\mu(x)
+\]
+在 $\operatorname{Re} s > 1$ 收敛，若 $F(1 + it) \neq 0$（对非零实数 $t$），且
+\[
+F(s) \sim A/(s - 1)
+\]
+在 $s = 1$ 处成立，则 $\mu(t)e^{-t}$ 当 $t \to \infty$ 时趋于 $A$。
+
+我们的兴趣在于维纳定理本身，恰当地称为\textbf{维纳稠密性定理}。在本讲中，我将重现本质上为维纳原始证明的内容，并将其与后来巴拿赫代数理论和抽象调和分析中的类似结果进行比较。
+
+\section{傅里叶变换的一般性讨论}
+
+实轴上的傅里叶变换 $\mathcal{F}$ 具有逆变换 $\mathcal{F}^{-1}$，定义为
+\[
+\mathcal{F}^{-1}g(x) = \frac{1}{2\pi} \int e^{ixt}g(t)dt,
+\]
+对适当的函数类成立。例如，若 $f \in L^2$ 光滑且在无穷远处足够小，则熟知 $F = \mathcal{F}f$ 也具有同样性质，且 $f = \mathcal{F}^{-1}F$。对该函数类，通过分部积分可证明以下不等式：
+\[
+|f(t)| \leq \int |F(x)|dx, \quad |tf(t)| \leq \int |dF(x)|, \quad f = \mathcal{F}^{-1}F;
+\]
+特别地，
+\[
+(1 + t^2)|f(t)| \leq \int \left( |F(x)|dx + |dF'(x)| \right).
+\]
+通过取极限，这对某些可积函数 $f$ 以及属于 $B_0$ 类的所有函数 $F$ 成立，其中 $B_0$ 是具有紧支集且二阶导数有界变差的连续函数的类。因此 $B_0 \subset \mathcal{F}L^1$。
+
+显然，$B_0$ 包含所有具有紧支集的分段线性函数，特别包含分段线性函数 $P(x)$，它在 $|x| \le 1$ 时等于 $1$，在 $|x| \ge 2$ 时为零。注意，和
+\[
+\sum_{k=-N}^{N} P(x + 2k)
+\]
+在 $|x| \le 2N$ 时等于 $1$。函数 $P(x)$ 及其平移将在后续内容中起关键作用。由于它们每个都在某个区间上等于 $1$，故称为\textbf{局部单位}。
+
+最理想的情形发生在 $L^2(\mathbb{R})$ 上。由普朗谢雷尔定理，$\mathcal{F}$ 是该空间上的酉映射。在分布理论中，证明 $\mathcal{F}$ 是缓增分布空间上的双射。
+
+对维纳考虑的 $L^1 = L^1(\mathbb{R})$ 空间，情形则不那么对称。关于 $\mathcal{F}L^1$ 空间，只能说其元素一致连续且在无穷远处消失。
+
+空间 $L^1$ 是一个巴拿赫空间，具有范数
+\[
+\|f\| = \int |f(x)| dx.
+\]
+其对偶空间是本质有界函数空间 $L^\infty$。$L^1$ 的关键性质是它在卷积下构成代数：
+\[
+f * g(x) = \int f(x-y)g(y)dy, \quad \|f * g\| \leq \|f\| \|g\|,
+\]
+并且有
+\[
+\mathcal{F}(f * g) = \mathcal{F}f \cdot \mathcal{F}g, \quad \mathcal{F}(e^{ixa}f(x)) = \mathcal{F}f(x-a).
+\]
+所有这些都来自富比尼定理。因此，变换 $A = \mathcal{F}L^1$ 在逐点乘法下构成一个环。如前所述，其元素用大写字母表示，$F = \mathcal{F}f$ 等。若将 $L^1$ 上的范数移植到 $A = \mathcal{F}L^1$ 上，使得 $\|F\| = \|f\|$，则得到
+\[
+\|FG\| \leq \|F\| \|G\|.
+\]
+乘以指数函数 $f(t) \to e^{iat}f(t)$ 是 $L^1$ 的线性等距，平移 $(T_aF)(x) = F(x+a)$ 是 $A$ 的线性等距。
+
+子集 $A_0 \subset A$，其元素具有紧支集（特别包括上述空间 $B_0$），将在后续中起重要作用。
+
+\textbf{引理1.} $A_0$ 在 $A$ 中稠密。
+
+\textbf{证明.} 设 $0 \neq F \in A_0$。则 $F$ 的所有平移都在 $A_0$ 中，且对所有实数 $a$，乘积 $e^{ita}F(t)$ 也在 $A_0$ 中。因此，若 $g \in L^\infty$ 与 $\mathcal{F}^{-1}A_0$ 正交，则对所有实数 $b, a$ 有
+\[
+\int e^{itb}f(t-a)g(t)dt = 0.
+\]
+由此推出对几乎所有的 $t$ 和可数稠密的值集 $a$，有 $f(t-a)g(t) = 0$。由于 $f \neq 0$，这表明 $g(t)$ 几乎处处为零。因此 $A_0$ 在 $A$ 中稠密。
+
+\section{维纳定理的证明}
+
+鉴于上述引理，维纳定理现在取以下形式（将在该形式下证明）：
+
+\begin{theorem}{定理 W（维纳陶伯型定理）}{thm:wiener}
+若 $F \in A$ 且对所有 $x$ 有 $F(x) \neq 0$，则 $AF$ 在 $A$ 中稠密。
+\end{theorem}
+
+注意，若 $F$ 有零点 $x_0$，则 $AF$ 的所有元素在 $x_0$ 处为零，因此 $AF$ 的闭包不等于 $A$。
+
+证明依赖于以下
+
+\textbf{引理.} 设 $F \in A$，$G \in B_0$。则
+\[
+\|(F(x) - F(0))G(x/\varepsilon)\|
+\]
+当 $\varepsilon > 0$ 趋于零时趋于零。
+
+\textbf{证明.} 函数 $G(x/\varepsilon)$ 是 $\varepsilon g(t\varepsilon)$ 的傅里叶变换。因此 $(F(x) - F(0))G(x/\varepsilon)$ 是
+\[
+\int f(s)\varepsilon g(\varepsilon(t - s))ds - \varepsilon g(\varepsilon t)\int f(s)ds
+\]
+的傅里叶变换。经变量替换 $t \to t\varepsilon$ 后，其范数为
+\[
+\int dt \int |f(s)(g(t - \varepsilon s) - g(t))|ds.
+\]
+由控制收敛定理，该二重积分当 $\varepsilon \to 0$ 时趋于零。
+
+\textbf{定理的证明.} 令 $P(x)$ 为上述局部单位，即 $P(x)$ 是分段线性函数，在 $|x| > 2$ 时为零，在 $|x| < 1$ 时等于 $1$。考虑商
+\[
+\frac{P(x/\varepsilon)}{F(x)}.
+\]
+注意，由假设，对所有 $x$ 有 $F(x) \neq 0$。当 $P(x/\varepsilon) \neq 0$ 时，$P(x/2\varepsilon)$ 等于 $1$，因此可将商重写为
+\[
+\frac{P(x/\varepsilon)}{F(0) + P(x/2\varepsilon)(F(x) - F(0))}.
+\]
+由引理，
+\[
+G_\varepsilon(x) = P(x/2\varepsilon)(F(x) - F(0))
+\]
+的范数随 $\varepsilon$ 趋于零。因此，若 $\varepsilon$ 足够小，可将最后一个商表示为几何级数。结果为
+\[
+P(x/\varepsilon) = \frac{F(x)}{F(0)} \sum_{k=0}^{\infty} (-1)^k P(x/\varepsilon)\left(\frac{G_\varepsilon(x)}{F(0)}\right)^k,
+\]
+该级数收敛，因此右边属于 $A$。换句话说，当 $\varepsilon > 0$ 足够小时，$P(x/\varepsilon) \in F(x)A$。由于 $|F(x)|$ 在每个紧区间上具有正下界，当 $b$ 有界且 $\varepsilon$ 足够小时，$P(x/\varepsilon)$ 的所有平移 $P(\frac{x+b}{\varepsilon})$ 都属于 $FA$。
+
+现在 $P(x/\varepsilon)$ 在区间 $|x| \le \varepsilon$ 上等于 $1$，且适当平移之和将在任何区间上等于 $1$。因此，对每个区间 $|x| \le N$，存在 $FA$ 中的函数在该区间上等于 $1$。但这显然意味着 $A_0$ 的任意元素都属于 $FA$。维纳陶伯型定理的证明至此完成。
+
+\section{傅里叶级数的维纳定理}
+
+设 $L^1(\mathbb{Z})$ 为以整数 $n$ 标记的序列 $f = (f(n))$ 的空间，满足
+\[
+\|f\| = \sum |f(n)| < \infty.
+\]
+则 $f$ 的傅里叶变换 $F = \mathcal{F}f$ 是区间 $|x| < \pi$ 上的连续函数
+\[
+F(x) = \sum f(n)e^{-inx},
+\]
+满足 $F(-\pi) = F(\pi)$。我们也可将 $F(x)$ 视为单位圆上的连续函数。因此，之前的实轴被紧集取代。令 $A$ 为这些函数的空间，范数为
+\[
+\|F\| = \|f\|.
+\]
+换言之，$A$ 是具有收敛傅里叶级数的 $2\pi$-周期函数的空间。与之前情形不同，环 $A$ 现在包含单位元 $1$。
+
+我们现在可以用函数 $P(x/\varepsilon)$ 重复之前的论证，证明维纳的结果：当 $F(x)$ 处处不为零时，$1/F(x)$ 具有收敛的傅里叶级数。
+
+\textbf{注记.} 实际上，维纳使用了不同的论证，基于以下事实：若
+\[
+|f(0)| > \sum_{n \neq 0} |f(n)|,
+\]
+则 $F(x)$ 处处不为零，且 $1/F(x)$ 可显式写成 $A$ 中的函数。然后他证明，若 $F(0) \neq 0$，则当 $\varepsilon > 0$ 足够小时，在
+\[
+F_{\varepsilon}(x) = P(x/\varepsilon) + F(0)(1 - P(x/\varepsilon))
+\]
+的傅里叶级数中常数项同样占主导地位。因此 $1/F_{\varepsilon}(x) \in A$。由于 $F_{\varepsilon}(x)$ 在 $0$ 附近等于 $1$，维纳随后用与上述相同的论证完成了证明。
+
+\textbf{注记.} 维纳对傅里叶积分稠密性定理的证明使用了傅里叶级数的结果，现在应用于在大区间 $I$ 上周期且在端点附近消失的函数。在这种情况下，当区间趋于整个实轴时，这些函数的傅里叶级数逼近其傅里叶积分。
+
+\section{赋范环}
+
+空间 $L^1(\mathbb{Z})$ 是具有范数 $\|f\|$ 的巴拿赫空间，也是在卷积 $f * g$ 下的交换环，满足 $\|f * g\| \le \|f\| \|g\|$。此外，它具有单位元 $e$，由 $e(n) = \delta(n)$ 给出。我们有一个同时是交换环且具有单位元的巴拿赫空间。
+
+在他有影响力的文章（1941）中，I. 盖尔范德研究了这类对象，他称之为\textbf{赋范环}，即环 $R = (e, a, b, c, \dots)$，它是复巴拿赫空间，具有范数 $|a|$，交换乘法 $ab = ba$ 满足 $|ab| \le |a||b|$，以及范数为 $1$ 的单位元 $e$。几何级数
+\[
+\frac{e}{a - b} = a^{-1} \sum_{k=0}^{\infty} b^k a^{-k},
+\]
+其中 $a$ 可逆且 $b$ 小，表明可逆元集合 $E$ 是开的。若 $R$ 是域（即除零外的所有元素都可逆），且元素 $a$ 不是 $e$ 的复倍数，则
+\[
+(e + za)^{-1}
+\]
+是以 $R$ 为值的整解析函数，因此为常数，该常数必为零。这个矛盾表明赋范域由单位元的所有复倍数组成。
+
+在一般情形中，主要技巧是考虑环 $R$ 的理想（按定义不等于 $R$）。任何这样的理想不与球 $E: |e - a| < 1$ 相交，因此包含在闭集 $R - E$ 中。由此推出理想的闭包仍是理想，且任何上升理想链的并集也是理想。因此我们有如下观察（很大程度上依赖于单位元的存在性）：
+
+\begin{quote}
+\emph{每个理想都包含在一个极大理想中。}
+\end{quote}
+
+这里理想 $I$ 称为极大的，若不存在严格介于 $I$ 和 $R$ 之间的理想。若 $I$ 是极大理想，则商 $R/I$ 是域，反之亦然。因此商映射 $a \to a(x)$ 可等同于一个到复数中的同态 $a \to a(x)$，满足
+\[
+(ab)(x) = a(x)b(x), \quad |a(x)| \le |a|,
+\]
+其中理想 $I$ 由所有 $a(x) = 0$ 的 $a$ 组成。
+
+现在我们可定义极大理想空间 $X$ 为点 $x$ 的集合，每个点对应一个极大理想。盖尔范德理论的第一个主要定理是：
+
+\begin{theorem}{盖尔范德定理}{thm:gelfand}
+元素 $a \in R$ 可逆当且仅当对极大理想空间中的所有 $x$ 有 $a(x) \neq 0$。
+\end{theorem}
+
+事实上，此时 $R_a$ 不包含在任何极大理想中，因此必须等于 $R$ 本身。
+
+\section{应用于绝对收敛傅里叶级数}
+
+当 $R = L^1(\mathbb{Z})$ 时，极大理想空间 $X$ 是什么？为回答这个问题，注意 $L^1(\mathbb{Z})$ 有一个生成元 $g$，范数为 $1$，其逆 $g^{-1}$ 范数也为 $1$，由 $g(n) = \delta(n-1)$ 给出，逆为 $g^{-1}(n) = \delta(n+1)$。$R$ 的元素具有形式
+\[
+a = \sum c_n g^n, \quad |a| = \sum |c_n|.
+\]
+若 $x = R/I$ 且 $I$ 是极大理想，则 $|g(x)| \le 1$ 且 $|g^{-1}(x)| \le 1$。因此 $|g(x)| = 1$，且
+\[
+a(x) = \sum c_n g(x)^n
+\]
+确实是 $R$ 到复数的一个同态。记 $g(x) = e^{it}$，我们恢复了绝对收敛傅里叶级数和维纳定理。
+
+绝对收敛测度的卷积环也有单位元，在此盖尔范德方法给出了维纳--皮特定理的一个非常简单的证明，该定理说：若测度的奇异部分的总测度小于其傅里叶变换绝对值的下界，则该测度可逆。对于 $L^1(\mathbb{R})$——一个没有单位元的环——这种用极大理想的简单推理不成立，需要额外的论证。我们将不深入讨论这一点，也不评论盖尔范德论文（列于参考文献）的其余部分。我们将回到 $L^1(\mathbb{R})$ 和维纳定理，但这次从新的角度，并采用适用于 $\mathbb{R}^n$ 和其他群的方法。
+
+\section{局部紧阿贝尔群上的傅里叶分析}
+
+将傅里叶分析从实轴推广到局部紧阿贝尔群的可能性由安德烈·韦伊在一本非常有影响力的书（1938）中指出。若 $G = (x, y, \dots)$ 带有加法 $x + y$ 和逆 $-x$ 是这样一个群，则它有一个测度 $\mu \ge 0$，在紧子集 $C$ 上有限，且在平移下不变：$\mu(C + y) = \mu(C)$。我们可形成可积函数空间 $L^1(G)$，具有有限范数
+\[
+\|f\| = \int_G |f(x)| d\mu(x).
+\]
+对这些函数有交换且结合的卷积 $f * g$。对偶群 $\Gamma$ 是特征标空间，即 $G$ 到单位圆 $U$ 的连续同态 $x \to (x, \xi)$。例子：若 $G = \mathbb{R}^\nu$，则 $\Gamma = \mathbb{R}^\nu$；若 $G = \mathbb{Z}^\nu$，则 $\Gamma = U^\nu$；若 $G$ 离散，则 $\Gamma$ 紧致。
+
+傅里叶变换
+\[
+\mathcal{F}f = \int f(x)e^{i(x, \xi)} d\mu(x)
+\]
+将 $L^1(G)$ 映射到 $L^\infty(\Gamma)$ 的子空间，其元素在 $\Gamma$ 中无穷远处消失。普通傅里叶积分和傅里叶级数是该理论的特殊情形。在四十年代，人们做了许多努力将经典调和分析推广到局部紧阿贝尔群的一般框架。
+
+\section{维纳理论的推广}
+
+我们将把维纳理论推广到局部紧阿贝尔群。为简化，我们对 $G = \mathbb{R}^\nu$ 和 $\Gamma = \mathbb{R}^\nu$ 进行推理，结果可推广到一般情形。
+
+\section{局部单位及其分解}
+
+在下文中，我们将 $f \in L^1 = L^1(G)$ 的傅里叶变换写为
+\[
+\hat{f}(\xi) = \int e^{ix\xi} f(x) dx, \quad x\xi = \sum x_k \xi_k,
+\]
+并区分 $G = (x, y, \dots)$ 和 $\Gamma = (\xi, \eta, \dots)$，由对偶 $x\xi$ 联系。令 $A$ 为 $L^1$ 中函数的傅里叶变换集合。
+
+局部单位现在是 $L^1$ 中的一个函数，其傅里叶变换具有紧支集，并在某个非空开集 $U \subset \hat{\mathbb{R}}^n$ 上等于 $1$。
+
+\textbf{引理1.} 给定有界非空开子集 $V \subset \hat{\mathbb{R}}^n$，存在局部单位 $F \in L^1$，使得 $\hat{F}$ 支集在 $V$ 中，且在原点邻域 $U$ 上等于 $1$。此外，
+\begin{equation}\tag{1}
+\|F\| \leq 2c, \quad c = (2\pi)^n,
+\end{equation}
+且
+\begin{equation}\tag{2}
+\|(T_x - 1)F\| \leq 4c \sup_V |(e^{ix\xi} - 1)|,
+\end{equation}
+其中 $T_x$ 是平移算子，$(T_x F)(y) = F(x + y)$。
+
+注意，(2) 意味着当 $V$ 很小时，$F(x)$ 在任何紧集上接近 $1$。
+
+\textbf{证明.} 存在开集 $W$ 使得 $\bar{W} \subset V$，因此也存在原点的开邻域 $U$ 使得 $W \pm U \subset V$。令 $|V|$ 为 $V$ 的体积，$|W|$ 类似，并选择 $W$ 使得 $4|W| > |V|$。令 $\hat{f}, \hat{g}$ 分别为 $V$ 和 $W$ 的特征函数。我们将证明
+\[
+F(x) = f(x)g(x)/|W|
+\]
+具有所需性质。事实上，$\|f\|_2 = \sqrt{|V|}$，$\|g\|_2 = \sqrt{|W|}$，由帕塞瓦尔公式，
+\[
+\|F\| \leq \|f\|_2 \|g\|_2 / |W| \leq c \sqrt{|V| / |W|} \leq 2c,
+\]
+且由于
+\[
+\hat{F}(\xi) = \int \hat{f}(\xi - \eta) \hat{g}(\eta) d\eta,
+\]
+$\hat{F}$ 的支集在 $V$ 中，且在 $U$ 上等于 $1$。同时，
+\[
+|W| \|(T_x - 1)F\| \leq \|(T_x - 1)f\|_2 \|g\|_2 + \|f\|_2 \|(T_x - 1)g\|_2.
+\]
+由于 $(T_x - 1)f$ 的傅里叶变换为 $(e^{ix\xi} - 1)\hat{f}(\xi)$，代入 $\|f\|_2$ 和 $\|g\|_2$ 即证 (2)。
+
+下一个引理的证明是显然的。
+
+\textbf{引理2.} 若开集 $U$ 被有限个开集 $U_1, \ldots, U_m$ 的并覆盖，且 $F_1, \ldots, F_m$ 是局部单位，使得 $F_k$ 在 $U_k$ 上等于 $1$，则
+\[
+1 - (1 - \hat{F}_1) \cdots (1 - \hat{F}_m)
+\]
+是一个在 $U$ 上等于 $1$ 的局部单位。
+
+\section{$L^1$ 的模与伯林定理}
+
+$L^1 = L^1(G)$ 的对偶是 $L^\infty$，若 $g \in L^\infty$，$f \in L^1$，则卷积 $f * g \in L^\infty$ 定义良好。换言之，$L^\infty$ 是一个 $L^1$-模。
+
+现在我们为 $L^1$ 和 $L^\infty$ 中的函数定义\textbf{谱}和\textbf{零点集}。
+
+\textbf{定义.} 点 $\xi \in \Gamma$ 属于函数 $g \in L^1(G)$ 或 $L^\infty(G)$ 的\textbf{谱} $\operatorname{sp}(g)$，若对 $\xi$ 的任意邻域 $N$，存在 $f \in L^1$ 使得 $\hat{f}$ 的支集在 $N$ 中且 $f * g \neq 0$。反之，若在同样条件下有 $f * g = 0$，则 $\xi$ 属于 $g$ 的\textbf{零点集} $N(g)$。
+
+\textbf{注记.} 由定义可知 $\operatorname{sp}(g)$ 和 $N(g)$ 是闭集，但它们的内部不相交。当 $g \in L^1$ 时，$f * g$ 的傅里叶变换为 $\hat{f} \hat{g}$，因此 $\operatorname{sp}(g)$ 就是 $\hat{g}$ 的支集。当 $g \in L^\infty$ 时，$\operatorname{sp}(g)$ 也是 $g$ 的傅里叶变换（视为分布）的支集。但由于我们的论证旨在适用于局部紧阿贝尔群，不能使用分布概念。但我们仍可想象 $\operatorname{sp}(g)$ 是其虚拟傅里叶变换的支集。
+
+乘以指数函数会平移谱。事实上，当 $g \in L^1$ 时，$e^{ix\eta}g(x)$ 的傅里叶变换为 $\hat{g}(\xi - \eta)$；当 $g \in L^\infty$ 时，一个简单计算给出相同结果。类似地：$G$ 中的平移对应于 $\Gamma$ 中乘以指数函数。
+
+\section{伯林定理}
+
+我们现在可以证明伯林（1945）定理的一个小推广，该定理蕴含维纳定理。
+
+\begin{theorem}{定理 B（伯林定理）}{thm:beurling}
+设 $g \in L^\infty$ 且 $\xi \in \operatorname{sp}(g)$。进一步设 $F_n$ 是一列有界局部单位，其傅里叶变换在 $\xi$ 附近等于 $1$，且其谱趋于 $\xi$。则函数 $F_n * g$ 在局部一致收敛意义下的所有极限都是 $e^{ix\xi}$ 的倍数。
+\end{theorem}
+
+\textbf{注记.} 这蕴含定理 W，因为若 $f \in L^1$ 的傅里叶变换处处不为零，且对某个 $0 \neq g \in L^\infty$ 有 $f * g = 0$，则 $\operatorname{sp}(g)$ 必须包含一个点 $\xi$ 使得 $\hat{f}(\xi) = 0$，矛盾。因此 $f * g = 0$ 蕴含 $g = 0$，所以 $L^1 * f$ 在 $L^1$ 中稠密。但伯林定理稍强一些。
+
+\textbf{注记.} 在原始论文中，伯林将自己与维纳区分开来，将定理表述为实轴上有界一致连续函数 $f(x)$ 的一个性质：若 $f$ 不恒为零，则存在一个指数函数 $e^{ix\xi}$ 和平移的线性组合
+\[
+g(x) = \sum c_k f(x - x_k),
+\]
+在紧集上一致趋于该指数函数，且 $\sup |g(x)|$ 趋于 $1$。在下面的证明中，仅在 $f(x)$ 本质有界且不为零的条件下，存在卷积
+\[
+\int f(x - y)g(y)dy, \quad g \in L^1,
+\]
+按所述方式趋于指数函数。当 $f(x)$ 也一致连续时，这些积分可以同样方式由上述线性组合逼近。
+
+\textbf{证明.} 通过平移 $\operatorname{sp}(f)$，可假设 $\xi = 0$。令 $G_n$ 为引理 1 构造的局部单位，使得其谱趋于 $0$ 且 $G_n * F_n = F_n$。则每个 $g_n = G_n * g$ 非零，序列 $\|g_n\|$ 有界，$\operatorname{sp}(g_n)$ 趋于零，且由引理，
+\[
+\|g_n(x) - g_n(0)\| = |F_n * g_n(x) - F_n g_n(0)| \leq \|(T_x - 1)F_n\| \|g\|_{\infty}
+\]
+当 $n \to \infty$ 时局部一致趋于零。因此 $(g_n)$ 的每个子序列都有子序列 $(g_{n'})$，使得 $g_{n'}(0)$ 收敛，从而 $g_{n'}(x)$ 是一列有界函数，在紧子集上一致趋于常数 $c$。
+
+\textbf{注记.} 若归一化使得 $\|g_n\|_{\infty} = 1$ 并平移 $g_n$ 使得例如
+\[
+1 \geq g_n(0) \geq 1/n,
+\]
+则该序列范数为 $1$，且局部一致趋于 $1$。注意，若 $\operatorname{sp}(g)$ 仅由 $0$ 组成，则所有 $g_n(x)$ 相同，因此等于某个非零常数。
+
+\section{理想的谱与零点集}
+
+理想 $I$ 的零点集 $N(I)$ 定义为所有 $f \in I$ 的 $N(f)$ 的交集；谱 $\operatorname{sp}(I)$ 是所有 $\operatorname{sp}(f)$ 的并集。$\Gamma$ 的这两个子集都是闭的，且对理想及其在 $L^1(G)$ 中的闭包相同。
+
+在这些定义之后，以下问题似乎很自然：是否存在两个不同的闭理想具有相同的零点集？1948 年，洛朗·施瓦茨非常简单地证明了当零点集是 $\Gamma = \mathbb{R}^3$ 中的单位球面 $E$ 时，答案是否定的。事实上，$E$ 上的单位旋转不变测度 $d\mu(\xi)$ 的逆傅里叶变换恰好是 $\sin |x|/|x|$。因此，若 $f$ 和 $\tilde{f}$ 光滑，则
+\[
+\int f(x) \frac{x_1}{|x|} \sin |x| dx = \text{const} \int \frac{\partial \tilde{f}(\xi)}{\partial \xi_1} d\mu(\xi).
+\]
+左边是 $f \in L^1$ 的连续函数，它在所有满足
+\[
+\tilde{f}(\xi) = 0, \quad \frac{\partial \tilde{f}(\xi)}{\partial \xi_1} = 0
+\]
+在 $E$ 上的光滑函数 $f$ 的集合 $I$ 的闭包上为零，但在仅满足第一个等式的光滑函数集合 $J$ 上不为零。此外，$I$ 和 $J$ 都是平移不变的。因此 $N(\bar{I}) = N(\bar{J}) = E$，但 $\bar{I}$ 和 $\bar{J}$ 不是同一个理想。
+
+\section{何时一个元素属于一个理想？}
+
+在上述反例之后，似乎有兴趣知道涉及谱的一般判据，以保证给定函数属于给定理想。我们将证明一个这样的定理，它来自伯林定理。
+
+\begin{theorem}{}{thm:ideal-criterion}
+若 $I \subset L^1$ 是闭理想，$f \in L^1$，且 $N(I) \cap \operatorname{sp}(f)$ 可数，则 $f \in I$。
+\end{theorem}
+
+\textbf{注记.} 由于 $N(I)$ 和 $\operatorname{sp}(f)$ 是闭的，它们的交集是闭的可数集。
+
+\textbf{证明.} 由对偶性，只需证明对每个 $0 \neq g \in L^\infty$，有
+\[
+I * g = 0 \implies f * g = 0.
+\]
+由第一个等式，$g$ 的谱与 $I$ 的谱的内部不相交。换言之，$\operatorname{sp}(g) \subset N(I)$。由假设，$N(I) \cap \operatorname{sp}(f)$ 必有孤立点 $\xi$。因此，若 $H$ 是支集足够接近 $\xi$ 的局部单位，则函数 $H * f * g$ 实际上与 $H$ 无关，即当 $H_1, H_2$ 与 $H$ 同类型时，$H_1 * f * g = H_2 * f * g$。由定理 B，存在一列局部单位 $H_n$，其谱趋于 $\xi$，使得 $H_n * g$ 的极限是 $e^{i\xi}$ 的倍数，因此 $H_n * f * g$ 的极限必须是 $\hat{f}(\xi) = 0$ 的倍数。因此，当 $H$ 是谱足够接近 $\xi$ 的局部单位时，$H * f * g = 0$。
+
+由于 $N(I) \cap \operatorname{sp}(g)$ 的每个子集都必有孤立点，由此推出对所有谱接近 $N(I) \cap \operatorname{sp}(g)$ 的局部单位 $H$，都有 $H * f * g = 0$。因此对所有局部单位都成立，从而 $f * g = 0$。
+
+\section{允许集}
+
+当 $C \subset \Gamma$ 为闭集时，令 $I(C)$ 为满足 $\hat{f}$ 在 $C$ 上为零的函数 $f \in L^1(G)$ 的理想。我们说 $C$ 是\textbf{允许的}，若 $I(C)$ 是唯一零点集为 $C$ 的理想。
+
+刚刚证明的定理表明，$G$ 中的有限点集或 $\mathbb{R}$ 中的有限个闭区间的并集是允许的，但不多于此。但更多集合是允许的，至少在 $\Gamma = \hat{\mathbb{R}}^n$ 中如此，例如具有如下性质的径向集：它们包含一个点 $\xi$，使得
+\[
+\bigcap_{a \geq 1} a(C - \xi) \supset C - \xi.
+\]
+在证明中可取 $\xi = 0$。假设 $\hat{f}$ 在 $C$ 上为零。则 $\hat{f}(\xi/a)$ 在 $C$ 的邻域中为零，且是 $f_a(x) = a^n f(ax)$ 的傅里叶变换，而 $f_a \in I(C)$。由于 $\|f_a - f\|$ 当 $a$ 递减到 $1$ 时趋于零，$f$ 本身属于 $I(C)$。
+
+至此，我们从维纳定理到抽象调和分析的旅程已到终点——这曾是一个备受关注的研究领域。鲁丁的著作（1962）包含了许多内容，其中包括马利亚万否定结果的证明：在每个非离散阿贝尔群中，都存在非允许的闭集。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item BEURLING A. 1945. \textit{Un th\'eor\`eme sur les fonctions born\'ees et uniform\'ement continues sur l'axe r\'eel}, Acta Math. \textbf{77} (1945), 127--136.
+\item GELFAND I. 1941a. \textit{Normierte Ringe}, Mat. Sb. \textbf{9(51)} (1941), 1--24.
+\item GELFAND I. 1941b. \textit{\"Uber verschiedene Methoden der Einf\"uhrung der Topologie in die Menge der maximalen Ideale} (with Schilow), l.c., 25--40.
+\item GELFAND I. 1941c. \textit{Ideale und prim\"are Ideale in normierten Ringen}, l.c., 41--48.
+\item GELFAND I. 1941d. \textit{Zur Theorie der Charaktere der Abelschen topologischen Gruppen}, l.c., 49--50.
+\item GELFAND I. 1941e. \textit{\"Uber absolut konvergente trigonometrische Reihen und Integrale}, l.c., 51--66.
+\item MALLIAVIN P. 1959. \textit{Sur l'impossibilit\'e de la synth\`ese spectrale sur les groupes ab\'eliens non compacts}, Publ. Math. IHES (1959), 61--68.
+\item RUDIN W. 1962. \textit{Fourier analysis on groups}, Interscience tracts in Pure and Applied Math. no. 12, 1962.
+\item WEIL A. 1938. \textit{L'int\'egration dans les groupes topologiques et ses applications}, Gauthiers-Villars, Paris, 1938.
+\item WIENER N. 1932. \textit{Tauberian theorems}, Annals of Mathematics \textbf{33} (1932), 1--94.
+\end{enumerate}
+
+% 第7章 塔斯基-赛登贝格定理
+% ============================================================
+\chapter{塔斯基-赛登贝格定理}
+
+\section{引言}
+
+半代数集是某个 $\mathbb{R}^n$ 中由实多项式不等式定义的实数子集。塔斯基-赛登贝格定理指出，半代数集的投影仍然是半代数集。该定理具有普遍意义，并在一般偏微分算子理论中找到了重要应用，特别是在下两讲将要讨论的双曲型和亚椭圆型算子中。本讲旨在给出塔斯基-赛登贝格定理的一个详尽证明。该定理最初由逻辑学家塔斯基证明，后由赛登贝格（1954）以更非形式化的方式编辑。保罗·科恩（1967）的另一个未发表的逻辑版本由拉尔斯·赫尔曼德（1983, II, 附录2, 第364页）改写。此处遵循他的版本。
+
+\section{一些例子}
+
+本讲从消去理论中一些基本步骤的例子开始，这些步骤在塔斯基-赛登贝格定理的证明中被反复使用。
+
+\emph{两个给定的实多项式是否有公共实零点？}
+
+考虑单实变量中的非常数实多项式 $f(x), g(x), \ldots$。令 $Q(f, g)$ 表示以下问题：$f$ 和 $g$ 是否有公共实零点？为简化问题，假设 $\deg f \ge \deg g$，并写 $f = hg + k$，$\deg k < \deg g$。则显然 $Q(f, g)$ 和 $Q(g, k)$ 有相同的答案。继续这样进行，我们被约化为问题 $Q(F, G)$，其中 $\deg F > 0$ 且 $G$ 为常数。此时若 $G \neq 0$ 则答案为否；若 $G = 0$ 且 $\deg F$ 为奇数则答案为是。若 $F$ 的次数为正偶数，答案则不确定。我们将在下面看到，这种情况下出路是考虑配对 $Q(F, F')$。
+
+\emph{三个、四个……给定的实多项式是否有公共零点？}
+
+以三个多项式 $f_1, f_2, f_3$ 为例，令 $Q(f_1, f_2, f_3)$ 表示该问题。若将配对 $(f_2, f_3)$ 如上约化为配对 $(F_2, G_3)$，其中 $G_3$ 为常数，问题不变。若 $G_3 \neq 0$，答案为否；否则被约化为问题 $Q(f_1, F_2)$，而该问题可如上约化为单个偶次多项式的情形。该情形下的答案可通过下面概述的程序找到。
+
+\section{符号}
+
+在上述例子中，最终零点的实际位置无关紧要。为了在更一般的情形中判定类似问题，方便的做法是用符号 $\operatorname{SGN} f$ 来形式化实多项式 $f(x)$ 的符号性质，该符号记录了多项式的连续零点及其间各区间的符号。在本文中，我们将在此意义上使用"符号"一词。常数可以具有三种符号之一：$+, 0, -$；一次多项式只能有符号 $-0+$ 或 $+0-$。二次多项式唯一可能的符号为
+\[
++,\quad -, \quad +0+,\quad -0-,\quad +0-0+,\quad -0+0-,
+\]
+取决于它是否有零个、一个或两个零点。可能性数量随次数迅速增加。
+
+遵循拉尔斯·赫尔曼德，我们还引入 $m$ 个多项式的\textbf{组合符号}
+\[
+\operatorname{SGN}(p_1, \ldots, p_m),
+\]
+它按递增顺序记录所有这些多项式的零点，以及每个多项式在每个零点和每个区间（包括延伸到 $\pm\infty$ 的区间）上的符号。
+
+\textbf{例.} 设 $p(x) = x^2 - 1$，$q(x) = x + 3$。则
+\[
+\operatorname{SGN}(p, q) = +/-, \quad +/0, \quad +/+, \quad 0/+, \quad -/+, \quad 0/+, \quad +/+
+\]
+其中斜线上方的符号对应于 $p$，斜线下方的符号对应于 $q$。显然，复杂性随多项式数量大量增加。
+
+\textbf{引理1.} 当 $f(x)$ 是实多项式且 $r(x)$ 是 $f(x)$ 除以 $f'(x)$ 的余式时，$\operatorname{SGN}(f)$ 由 $\operatorname{SGN}(f', r)$ 唯一确定。
+
+\textbf{例.} 设 $f(x) = ax^2 + 2bx + c$ 且 $a > 0$。则 $f'(x) = 2ax + 2b$，余式为 $r(x) = c - b^2/a$。配对 $(f', r)$ 的组合符号为
+\[
+-/e, \quad 0/e, \quad +/e,
+\]
+其中 $e = \operatorname{sgn} r$。若 $e = 0$，则 $f(x) \ge 0$ 且恰有一个零点，$\operatorname{SGN} f = +0+$。若 $e = +$，则 $f(x)$ 正定，符号为 $+$；若 $e = -$，则 $f$ 的最小值为负，符号为 $+0-0+$。
+
+\textbf{证明.} 设 $f(x) = ax^n + \cdots$ 的次数为 $n$。将 $f$ 变为 $-f$ 会改变 $f$ 和 $(f', r)$ 的所有符号，因此可假设 $a > 0$。这个选择在 $\operatorname{SGN} f'$ 中也是明显的，并确定 $f$ 在 $\pm\infty$ 端区间上的符号。$f'$ 在相应区间上的符号确定 $f$ 在这些区间上是增加还是减少。在 $f'(x)$ 的第一个零点 $x_0$ 处，$r(x_0)$ 的符号确定 $f(x_0)$ 的符号。因此当 $x \le x_0$ 时 $\operatorname{SGN}(f)$ 被确定。在 $f'(x)$ 的下一个零点 $x_1$ 处，余式的符号确定 $f(x_1)$ 的符号，从而由于 $\operatorname{sgn} f(x_0)$ 已知且 $f(x)$ 在 $x_0$ 和 $x_1$ 之间单调，也确定了 $f(x)$ 在 $x_0$ 和 $x_1$ 之间的符号（可能包含也可能不包含零点）。归纳现在显然，引理得证。注意，重构 $f(x)$ 的符号只需要余式在 $f'(x)$ 零点处的符号。因此 $\operatorname{SGN}(f)$ 仅在有限多种可能性内确定 $\operatorname{SGN}(f', r)$。
+
+我们还将证明一个类似的引理。
+
+\textbf{引理2.} 设 $p, q$ 是单变量实多项式，且 $\deg q > 0$，$\deg q \ge \deg p$。则 $\operatorname{SGN}(p, q)$ 由 $\operatorname{SGN}(p, q', r, s)$ 确定，其中 $r$ 是 $q$ 除以 $q'$ 的余式，$s$ 是 $q$ 除以 $p$ 的余式。
+
+\textbf{注记.} 证明表明，当 $p$ 替换为 $p_1, \ldots, p_j$ 且 $s_1, \ldots, s_j$ 为相应余式时，同样结果成立。
+
+\textbf{证明.} 由前一引理，$\operatorname{SGN}(q', r)$ 确定 $\operatorname{SGN}(p)$。$\operatorname{SGN}(p)$ 相对于 $\operatorname{SGN}(q)$ 的相对位置则由 $s$ 在 $q$ 的单调性区间中 $q$ 的零点处的值确定。由于 $\operatorname{SGN}(q', s)$ 已知，这些值的位置和符号已知。
+
+\section{半代数集}
+
+半代数集是满足一组不等式
+\[
+p(x) = 0, \quad q(x) \ge 0
+\]
+的某个子集的点 $x \in \mathbb{R}^n$ 的集合，其中 $p$ 和 $q$ 各代表有限个多项式。反向不等式通过改变多项式的符号来处理。注意，该定义意味着一个半代数集具有有限多个分量，每个分量由同时满足上述某个子集的所有不等式的点 $x$ 组成。由此推出半代数集的有限并和有限交仍是半代数集。直线上的半代数集是区间的有限集合（区间可能为点）。
+
+\textbf{例.} 设 $f(x) = x^2 + 2ax + b$，$g(x) = cx + d$，$c > 0$。我们将看到 $f(x) = 0$，$g(x) > 0$ 成立的系数 $a, b, c, d$ 的集合是半代数集。事实上，若 $f(x) > 0$ 对所有 $x$ 成立，即若
+\[
+b > a^2,
+\]
+则除原始的 $c > 0$ 外对 $c, d$ 没有条件。若 $f(x) \ge 0$ 有一个零点，则得到
+\[
+b = a^2, \quad g(-a) > 0.
+\]
+若 $f(x) = 0$ 有两个零点，则 $g(x)$ 的零点 $-d/c$ 要么在 $f(x) < 0$ 的区间的左侧，要么在右侧，于是有
+\[
+b < a^2, \quad f'(-d/c) < 0 \quad \text{或} \quad f'(-d/c) > 0.
+\]
+最后两个不等式可乘以 $c$，因此上述三个公式共同定义了所需的半代数集。
+
+\section{塔斯基-赛登贝格定理}
+
+塔斯基-赛登贝格定理说：半代数集的投影是半代数集。证明使用 SGN 的概念及例子中已展示的技巧。
+
+\begin{theorem}{塔斯基-赛登贝格定理}{thm:ts}
+半代数集的投影是半代数集。
+\end{theorem}
+
+\textbf{注记.} 这意味着例如，若 $P_1(x, y), \ldots, P_t(x, y)$ 是 $x \in \mathbb{R}^m, y \in \mathbb{R}^n$ 的实多项式，则所有使 $P_1, \ldots, P_t$ 具有固定符号的 $y$ 的集合是半代数集。
+
+\textbf{证明.} 我们将按照一个非常复杂的分支系统进行归纳。首先，只需取 $m = 1$，即只有一个 $x$ 变量。则对固定的 $y$，$\operatorname{SGN}(P_1, \ldots, P_t)$ 只有有限多种可能性。因此只需考虑半代数集
+\[
+E : \operatorname{SGN}(P_1, \ldots, P_t) = w,
+\]
+其中 $y$ 和 $w$ 给定。我们将按 $P_1, \ldots, P_t$ 的\textbf{秩}进行归纳，秩指最高次数以及具有该次数的多项式的个数。在证明过程中还将出现另一个归纳。假设
+\[
+P_1 = a_1(y)x^m + \cdots, \quad P_j = a_j(y)x^m + \cdots, \quad m > 0,
+\]
+具有关于 $x$ 的最高次数，并令 $a_1(y), \ldots, a_r(y)$ 为出现在正次数多项式 $P_1, \ldots, P_t$ 中的所有最高次系数。在秩中再添加一个和，更精确地说是非最高次数多项式的次数之和。则我们的半代数集是以下集合的并：所有 $a_1(y), \ldots, a_r(y)$ 均不为零的集合，以及具有较低秩或相同秩但较低和的半代数集。若秩与和均为零，则无需证明。因此，我们可以从 $E$ 与 $a_1(y), \ldots, a_r(y)$ 具有固定非零符号的集合的交集 $I$ 出发进行归纳。
+
+由引理~2 的注记，$I$ 由具有较低秩和和的半代数集所蕴含（当最高次系数出现在分母中时，只需用其平方乘掉）。证明至此完成。
+
+定理表明，若 $x \in \mathbb{R}^n$，$y \in \mathbb{R}^m$，且 $S \subset \mathbb{R}^{n+m}$ 是半代数集，则集合
+\[
+(x; \exists y \, (x, y) \in S)
+\]
+是半代数集。因此，若 $S'$ 是 $S$ 的补集，则
+\[
+(x; \forall y \, (x, y) \in S')
+\]
+也是半代数集。通过叠加 $\exists$ 和 $\forall$，我们可证明半代数集 $S \subset \mathbb{R}^n$ 的闭包
+\[
+\{ x : \forall \varepsilon > 0 \; \exists y \in S, \; |x - y| < \varepsilon \}
+\]
+是半代数集，其中 $|x - y|$ 表示 $\sup$ 范数 $\max_j |x_j - y_j|$；从而该类集合的边界也是半代数集。
+
+\section{应用}
+
+设 $S \subset \mathbb{R}^{2+n}$ 是带有变量 $x, y, z$ 的半代数集。则半代数集
+\[
+T : \{ (x, y) : \forall \varepsilon > 0 \; \exists y' > y - \varepsilon, \; \exists z, \; (x, y', z) \in S \}
+\]
+具有以下性质：其与 $x = \text{const}$ 的交集是闭区间。因此它是函数 $y = f(x)$ 的下方图，其中 $f(x) = \sup y$ 对 $(x, y) \in T$ 定义。
+
+函数 $f$ 可能取值 $+\infty$，当其未定义时令其等于 $-\infty$——这个集合容易看出是半代数集。
+
+\textbf{引理.} 设 $f(x)$ 是单变量实函数，其下方图是半代数集。则有限多个点界定了有限多个区间，在这些区间上 $f$ 等于一个局部解析代数函数。
+
+\textbf{证明.} 由于其下方图是半代数集，它由从某些多项式不等式和等式集合中选出的一些联立不等式定义：
+\[
+p_1(x, y) > 0, \ldots, q_1(x, y) = 0, \ldots, \quad (x, y) \in \mathbb{R}^2.
+\]
+该集合在 $x$ 轴和 $y$ 轴上的投影是区间的有限集合。由于不等式定义开集而下方图不是开集，上述集合包含等式。相应多项式仅有简单、分离零点 $y(x)$ 的点 $x$ 的集合是有限点集的补集，由有限多个区间组成。令 $I$ 为其中之一。在该区间中，等式约化为一组连续代数函数 $f_1(x), \ldots, f_m(x)$ 的零点。由下方图的性质，其中一个必须在 $I$ 中与 $f(x)$ 重合。证明完成。
+
+若 $f(x) < \infty$ 在一个端区间内存在，则蒲赛定理表明存在某个 $A$ 和有理数 $a$，使得
+\[
+f(x) = A|x|^a(1 + O(1)).
+\]
+这一事实将在关于双曲性和亚椭圆性的讲座中使用。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item H\"ORMANDER L. 1983. \textit{The analysis of linear partial differential operators}, I, II, Grundlehren der Math. Wiss., vols. 256, 257, Springer, 1983.
+\item SEIDENBERG A. 1954. \textit{A new decision method for elementary algebra}, Ann. Math. \textbf{60} (1954), 365--374.
+\end{enumerate}
+
+% 第8章 内在双曲性
+% ============================================================
+\chapter{内在双曲性}
+
+\section{引言}
+
+经典的双曲型微分算子是波动算子
+\[
+W(D) = D_1^2 - D_2^2 - \cdots - D_n^2, \quad D_k = \partial / i \partial x_k,
+\]
+其中 $x_1$ 是时间。其特征多项式
+\[
+W(\xi) = \xi_1^2 - \xi_2^2 - \cdots - \xi_n^2
+\]
+在第一个变量中有两个实零点（当其他变量为实数时）。在库朗和希尔伯特的经典著作（1931）中，当次数 $m > 2$ 的齐次算子的特征多项式 $P(\xi)$ 具有同样的性质——当其他变量为实数时在第一个变量中有 $m$ 个实零点——时，称其为"全双曲的"。下面我们将对该情形有更好的理解。
+
+与波动算子相关的一个重要对象是光锥
+\[
+C : x_1 \geq 0, \quad x_1^2 - x_2^2 - \cdots - x_n^2 \geq 0.
+\]
+对于波动方程，柯西问题存在显式解：求 $W(D)u = 0$ 的解 $u$，其中初始数据 $u = f$ 和 $D_1u = g$ 在 $x_1 = 0$ 处给定。波动算子的一个基本且熟知的性质是，解在 $y$ 处的值 $u(y)$ 仅依赖于初始数据在紧集上的值，即交集
+\[
+(y \pm C) \cap (x_1 = 0).
+\]
+特别地，若初始数据在平面 $x_1 = 0$ 的紧部一致趋于零，则解局部一致趋于零。
+
+受彼得罗夫斯基（1938）的论文以及分布理论早期讲座的启发，我在论文（1951）中为常系数偏微分算子 $P(D)$ 制定了双曲性的一个\textbf{内在定义}。该定义要求：当 $u$ 的所有导数直到某个固定阶在某个超平面 $(x, N) = 0$ 的每个紧部一致趋于零时，方程 $P(D)u = 0$ 的所有光滑解 $u$ 处处趋于零。我们将这类微分算子记为 $H(N)$。利用指数解，该条件给出特征多项式 $P(\xi)$ 上的必要条件 $\mathrm{Hyp}(N)$。这反过来允许构造 $P(D)$ 的基本解 $E(P, x)$，从而证明 $H(N) = \mathrm{Hyp}(N)$。
+
+在我的论文中，我不得不证明塔斯基-赛登贝格定理（Tarski--Seidenberg 定理）的一个特殊情形——而那时该定理尚未问世。
+
+\section{内在双曲性与代数双曲性}
+
+如上所述，我们将使用两个对偶空间 $\mathbb{R}^n$ 的常用记号
+\[
+x = (x_1, \ldots, x_n) \in \mathbb{R}^n, \quad \xi = (\xi_1, \ldots, \xi_n) \in \mathbb{R}^n,
+\]
+具有拉丁-希腊对偶 $(x, \xi) = \sum x_k \xi_k$。令 $D = \partial / i \partial x$ 为虚梯度，并将常系数偏微分算子写为 $P(D)$，其中
+\[
+P(\xi) = \sum a_\alpha \xi^\alpha
+\]
+是一个多项式。设其次数为 $m > 0$，即上式中有 $|\alpha| \le m$，且 $P$ 的主部
+\[
+P_m(\xi) = \sum a_\alpha \xi^\alpha, \quad |\alpha| = m,
+\]
+不消失。若非零向量 $N$ 满足 $P_m(N) = 0$，则称其为 $P$ 的\textbf{特征向量}。首先重复 $H(N)$ 的定义。
+
+\textbf{定义.} 若当 $u$ 的所有导数在平面 $(x, N) = 0$ 上局部一致趋于零时，方程 $P(D)u = 0$ 的所有解 $u$ 在 $\mathbb{R}^n$ 中局部一致趋于零，则称算子 $P(D)$ 属于类 $H(N)$。
+
+我们还将定义相应的代数类。
+
+\textbf{定义.} 若 $N$ 不是 $P$ 的特征向量，且方程 $P(tN + \xi) = 0$ 的所有零点 $t = t(\xi)$ 对所有实 $\xi$ 具有有界的虚部，则称多项式 $P$ 属于类 $\mathrm{Hyp}(N)$。
+
+\textbf{注记.} 显然该类在乘法和沿 $N$ 方向的微分下封闭。属于 $\mathrm{Hyp}(N)$ 的多项式称为关于 $N$ \textbf{双曲的}。若分解
+\begin{equation}\tag{1}
+P(tN + \xi) = P_m(N) \prod_{1}^{m}(t + \tau_k(\xi)),
+\end{equation}
+则双曲性条件是说对所有实 $\xi$，有 $\sum |\operatorname{Im} \tau_k(\xi)| \le \text{常数}$。特别地，若 $P = P_m$ 是齐次的，则所有零点 $\tau_k(\xi)$ 对所有实 $\xi$ 都是实的。这是经典条件，且容易证明（见下面引理~2）$P \in \mathrm{Hyp}(N) \Rightarrow P_m \in \mathrm{Hyp}(N)$。当时的一个新发现是逆命题不成立（见本讲末尾）。
+
+我们的目标是证明
+
+\begin{theorem}{}{thm:intrinsic}
+$P(D) \in H(N)$ \textbf{当且仅当} $P \in \mathrm{Hyp}(N)$。
+\end{theorem}
+
+我们的第一步是
+
+\textbf{引理1.} 若 $P(D) \in H(N)$，则 $P \in \mathrm{Hyp}(N)$。
+
+\textbf{证明.} 若 $P = P_m$ 是齐次的且 $N$ 是特征的，则对任意 $f \in C^\infty$，$u(x) = f((x, N))$ 是方程 $P(D)u = 0$ 的解。事实上，
+\[
+P_m(D)u(x) = P_m(N/i)f^{(m)}((x, N)).
+\]
+因此，取 $f$ 不恒为零但在 $t = 0$ 附近为零，表明 $P_m$ 不能属于 $\mathrm{Hyp}(N)$。在一般情形下，令 $\xi$ 为非特征的，考虑指数解
+\begin{equation}\tag{2}
+u = e^{i(x, tN + s\xi)}, \quad P(tN + s\xi) = 0,
+\end{equation}
+其在 $x = N$ 和 $(x, N) = 0$ 时的值分别为
+\[
+u_1 = e^{i(N, tN + s\xi)}, \quad u_2 = e^{is(x, \xi)}.
+\]
+若 $P(tN + s\xi)$ 与 $t$ 无关，我们可在 (2) 中选择它为正且任意大，这表明 $P$ 不能属于 $H(N)$。接下来假设 $N$ 是特征的。则由蒲赛级数理论，方程 $P(tN + s\xi) = 0$ 对大 $|t|$ 有非零解 $s = at^{1/p}(1 + o(1))$（$p > 1$ 为某个整数）。则当 $t$ 如上选取且 $\operatorname{Im} t \to -\infty$（即 $it \to +\infty$）时，$|u_1|$ 趋于无穷的速度远快于 $(1 + |t| + |\xi|)^{c_1}|u_2|$ 在 $|x| \le c_2$ 上的最大值，这对任意 $c_1, c_2$ 成立。因此当 $N$ 是特征时 $P$ 不能属于 $H(N)$。
+
+接下来假设 $N$ 是非特征的，并考虑解
+\[
+u = e^{i(x, tN + \xi)}, \quad P(tN + \xi) = 0.
+\]
+$u$ 的直到 $k$ 阶的导数在平面 $(x, N) = 0$ 的某个紧集上的最大值有上界 $O(|\xi|^k)$。另一方面
+\[
+|u(N)| = e^{-\operatorname{Im} t\, (N, N)}, \quad (N, N) > c,
+\]
+因此类 $H(N)$ 的连续性要求意味着对某个 $C_1, C_2$ 和所有 $\xi$，有
+\[
+\operatorname{Im} t(\xi) \ge -C_1 \log(1 + |\xi|) - C_2.
+\]
+此时需要的是一个引理，它可由塔斯基和赛登贝格的一般结果推出。
+
+\textbf{引理 T.} 当 $P_m(N) \neq 0$ 时，方程 $P(tN + \xi) = 0$ 的零点虚部在 $|\xi| \le r$ 上的最小值 $m(r)$ 是 $r$ 的实代数函数，即存在二元多项式 $f(x, y)$ 使得对所有大的 $r$ 有 $f(m(r), r) = 0$。
+
+由此推出 $\operatorname{Im} t(\xi) \ge -\text{常数}$，在点 $x = -N$ 处进行同样的推理即完成引理~1 的证明。
+
+\textbf{注记.} (1) 中的和 $\sum \operatorname{Im} \tau_k(\xi)$ 是 $\xi$ 的线性型，由前一引理知其上方有界。因此不可能有一个 $\operatorname{Im} \tau_k(\xi)$ 趋于 $-\infty$。特别地，$\mathrm{Hyp}(N) = \mathrm{Hyp}(-N)$。
+
+\section{双曲多项式的代数性质}
+
+为了证明定理的剩余部分，我们需要一节关于双曲多项式代数性质的内容。
+
+\textbf{引理2.} 若 $P \in \mathrm{Hyp}(N)$，则 $P_m \in \mathrm{Hyp}(N)$，且
+\[
+P_m(tN + \xi) = P_m(N) \prod(t + \lambda_k(\xi))
+\]
+的所有零点 $\lambda(\xi)$ 对实 $\xi$ 都是实的。
+
+\textbf{证明.} (1) 中 $\tau_k(\xi)$ 的虚部有界，且当 $t \to \infty$ 时，$t^{-1}\tau_k(t\xi)$ 以某种顺序趋于 $\lambda_k(\xi)$。因此所有 $\lambda_k(\xi)$ 在 $\xi$ 为实数时都是实的。换言之，当 $\operatorname{Im} t \neq 0$ 时，$P_m(tN + \xi) \neq 0$。
+
+\textbf{定义.} 令 $\Gamma(P, N)$ 为所有满足对所有 $t \ge 0$ 有 $P_m(\eta + tN) \neq 0$ 的向量 $\eta$ 的集合。
+
+\textbf{注记.} 该定义意味着所有 $\lambda_k(\eta)$ 都是正的。现在定义 $c(\eta) \ge 0$，要求
+\begin{equation}\tag{4}
+\operatorname{Im} s > c(\eta) \implies P(s\eta + \xi) \neq 0
+\end{equation}
+对所有实 $\xi$ 成立。到目前为止我们只知道 $c(N) < \infty$。
+
+\textbf{主引理.} 若 $\operatorname{Im} t > c(N)$，$\eta \in \Gamma(P, N)$ 且 $\operatorname{Im} s \ge 0$，则
+\[
+P(tN + s\eta + \xi) \neq 0
+\]
+对所有实 $\xi$ 成立。
+
+\textbf{证明.} 若 $w > 0$，方程 $w^{-m}P(w(tN + s\eta) + \xi) = 0$（其中 $\operatorname{Im} t > c(N)$）在实轴上没有零点 $s$，且当 $w \to \infty$ 时，该多项式的极限为
+\[
+P_m(tN + s\eta) = P_m(N) \prod(t + s\lambda_k).
+\]
+由于所有 $\lambda_k$ 均为正，该极限在 $s$ 中的零点都在下半平面。因此第一个多项式在上半平面不能有零点 $s$。事实上，这样的零点在 $w \to \infty$ 时必须穿过实轴。引理得证。
+
+\textbf{引理3.} 若 $P \in \mathrm{Hyp}(N)$，则对所有 $\eta \in \Gamma(P, N)$ 有 $P \in \mathrm{Hyp}(\eta)$。存在满足 (4) 的函数 $c(\eta)$，当 $t > 0$ 时 $c(t\eta) = c(\eta)/t$，且 $c(\eta)$ 在 $\Gamma(P, N)$ 的紧子集上有界。
+
+\textbf{证明.} 由前一引理，当 $t > c(N)$，$\eta \in \Gamma(P, N)$ 且 $\operatorname{Im} s \ge 0$ 时，有 $P(tN + s\eta + \xi) \neq 0$。对足够小的 $\varepsilon > 0$，有 $\eta - \varepsilon N \in \Gamma(P, N)$，于是得到
+\[
+P(s\eta + \xi) = P(s\varepsilon N + s(\eta - \varepsilon N) + \xi) \neq 0
+\]
+对所有实 $\xi$ 成立，当 $\operatorname{Im} s > C(N)/\varepsilon$ 时。因此 $c(\eta) < c(N)/\varepsilon$。这证明了引理，并证明了所有满足 $c(\eta) < 1$ 的 $\eta \in \Gamma(P, N)$ 的集合 $\Gamma_1(P, N)$ 是开的，且所有 $s > 0$ 的 $s\Gamma_1(P, N)$ 的并集等于 $\Gamma(P, N)$。
+
+\section{支集在锥中的基本解}
+
+令 $\eta \in \Gamma_1(P, N)$。则对所有实 $\xi$ 有
+\[
+|P(\xi + i\eta)| \ge |P_m(\eta)|.
+\]
+当 $f \in C_0^\infty(\mathbb{R}^n)$ 时，考虑分布
+\[
+(E, f) = (2\pi)^{-n} \int \frac{F(\xi + i\eta)}{P(\xi + i\eta)} d\xi, \quad F(\xi + i\eta) = \int e^{(ix, \xi + i\eta)} f(x) dx,
+\]
+其中 $\eta \in \Gamma_1(P, N)$。注意
+\[
+(E, P(-D)f) = (2\pi)^{-n} \int F(\xi + i\eta) d\xi = f(0),
+\]
+因此 $P(D)E(x) = \delta(x)$，即 $E(P, x)$ 是一个基本解。
+
+由柯西定理，定义 $E$ 的积分在 $\eta \in \Gamma_1(P, N)$ 时与 $\eta$ 无关。若 $f$ 的支集满足 $(x, \eta) < 0$，则当 $\eta$ 替换为 $t\eta$ 且 $t \to +\infty$ 时，$F(\xi + i\eta)$ 连同其所有导数一致趋于零。由此推出 $(E, f) = 0$。因此 $E(P, x)$ 在传播锥
+\[
+K(P, N) = \{ x : (x, \eta) \ge 0, \text{ 对所有 } \eta \in \Gamma(P, N) \}
+\]
+外部为零。
+
+由于 $\Gamma(P, N)$ 是开的，这个锥是\textbf{真锥}，即其与超平面 $(x, \eta) = \text{常数}$ 的截影在 $\eta \in \Gamma(P, N)$ 时是紧的。
+
+\section{定理证明的结束}
+
+若 $P(D)u = 0$ 且 $f \in C_0^\infty$ 具有紧支集，则 $uf$ 具有紧支集，因此
+\[
+f(x)u(x) = \int E(P, x - y)\, P(D)(u(y)f(y))\, dy.
+\]
+由于右边的被积函数在 $x - K(P, N)$ 外部为零，当 $(x, N)$ 在 $f$ 的支集上从下方有界时该公式成立。特别地，可取 $f(x) = g((x, N))$，其中 $g(t)$ 在 $t < -c$ 时为零，在 $t > c$ 时为 $1$。则该公式表明，当 $u$ 及其直到某阶的所有导数在带形 $|(x, N)| < c$ 的每个紧部趋于零时，$u$ 在 $(x, N) \ge c$ 上局部一致趋于零。一个技术性论证（此处不给出）表明，当 $u$ 及其直到某阶的所有导数仅在超平面 $(x, N) = 0$ 上趋于零时，同样的论断成立。由于 $\mathrm{Hyp}(N) = \mathrm{Hyp}(-N)$，这完成了定理的证明。由证明可知 $\mathrm{Hyp}(N) = H(N)$，且 $P \in H(N)$ 对某个非零 $N$ 成立当且仅当 $P(D)$ 具有支集在真锥中的基本解。
+
+\section{线性空间与强双曲性}
+
+多项式 $Q(\xi)$ 的\textbf{线性空间} $L(Q)$ 是所有满足对所有 $t$ 和 $\xi$ 有 $Q(\xi + t\eta) = Q(\xi)$ 的向量 $\eta$ 的集合。这意味着 $Q$ 仅依赖于 $L(Q)$ 的补空间中的变量。不难看出当 $P$ 是双曲的时，$L(P) = L(P_m)$。更难看出的是，若 $P \in \mathrm{Hyp}(N)$，则 $P_m + R$（其中 $\deg R < m$）属于 $H(N)$ 当且仅当
+\[
+\frac{R(iN + \xi)}{P_m(iN + \xi)}
+\]
+是 $\xi$ 的有界函数。当 $P$ 是\textbf{强双曲的}，即 $|\xi|^{m-1} = O(|P(iN + \xi)|)$ 时，任何次数 $< m$ 的 $R$ 都满足该条件。
+
+\section{基本解的支集和奇性支集}
+
+对于主部为 $P_m$ 的强双曲算子 $P$，$E(P, N, x)$ 的奇性支集是传播锥与传播面的交集，后者定义为实超曲面 $P_m(\xi) = 0$ 的对偶，由 $\operatorname{grad} P_m(\xi)$ 生成。对于波动算子，这恰好是传播锥的边界。算子 $P$ 的\textbf{空隙}定义为传播锥内部但在传播面外部、基本解消失的区域。一个经典事实是，在偶数个变量中，传播锥的内部是波动算子的一个空隙。对于齐次强双曲算子，彼得罗夫斯基（1945）找到了点 $x$ 处于在算子微小变化下保持稳定的空隙中的充要条件。他的条件涉及超平面 $(x, \xi) = 0$ 与超曲面 $P(\xi) = 0$ 的复交点的拓扑。彼得罗夫斯基条件以及传播面的定义被阿蒂亚、博特和戈尔丁（1970, 1973）推广到齐次双曲算子（不一定是强双曲的）。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item ATIYAH M.F., BOTT R., G\AA RDING L. 1970. \textit{Lacunas for hyperbolic differential operators}, I, Acta Math. \textbf{124} (1970), 109--189.
+\item ATIYAH M.F., BOTT R., G\AA RDING L. 1973. \textit{Lacunas for hyperbolic differential operators}, II, Acta Math. \textbf{131} (1973), 145--206.
+\item COURANT R., HILBERT D. 1931. \textit{Methoden der Mathematischen Physik}, I, II, Springer, 1931.
+\item G\AA RDING L. 1951. \textit{Linear hyperbolic partial differential equations with constant coefficients}, Acta Math. \textbf{85} (1951), 1--62.
+\item H\"ORMANDER L. 1983. \textit{The analysis of linear partial differential operators}, I, II, Grundlehren der Math. Wiss., vols. 256, 257, Springer, 1983.
+\item PETROVSKII I. G. 1938. \textit{On Cauchy's problem for systems of partial differential equations and non-analytic functions}, Bull. Moscow Univ. Math. and Mech. \textbf{1} (1938), no. 7.
+\item PETROVSKII I. G. 1945. \textit{On the diffusion of waves and lacunas for hyperbolic equations}, Mat. Sb. \textbf{17} (59) (1945), 289--370.
+\end{enumerate}
+
+
+% 第9章 亚椭圆性
+% ============================================================
+\chapter{亚椭圆性}
+
+\section{引言}
+
+拉尔斯·赫尔曼德的博士论文（1955）——如今已成为经典——给出了常系数偏微分算子的第一个一般理论。这样的算子可以写成虚梯度 $D_k = \partial / i\partial x_k$ 的复多项式 $P(D)$，其中 $x = (x_1, \ldots, x_n)$ 是 $n$ 个实变量。相应的特征多项式 $P(\xi)$ 的自变量是 $n$ 个实或复变量 $\xi = (\xi_1, \ldots, \xi_n)$。为简单起见，若 $P(\xi)$ 不能表示为少于 $n$ 个变量的多项式，则称算子 $P(D)$ 是\textbf{完全的}。
+
+$P(D)$ 在开集 $\Omega$ 上的\textbf{极大定义域} $A(P)$ 定义为所有 $f \in L^2(\Omega)$ 的集合，使得 $P(D)f \in L^2(\Omega)$，自然按弱意义理解，即线性泛函
+\[
+g \to \int f(x)P(-D)g(x)\,dx
+\]
+当 $f \in L^2(\Omega)$ 时在 $L^2(\Omega)$ 上连续。
+
+赫尔曼德论文的一个主要观点是刻画\textbf{局部型算子}类，该类具有性质：$A(\Omega)$ 在乘以 $\Omega$ 中具有紧支集的无穷可微函数下不变。巧合的是，完全局部型算子类也正是\textbf{亚椭圆算子}类，其性质是方程 $P(D)u(x) = 0$ 的所有局部分布解 $u$ 都是无穷可微的。在论文完成时，亚椭圆算子的刻画是洛朗·施瓦茨提出的一个问题，从而被赫尔曼德无意中解决了。
+
+\textbf{注记.} $P(D)u = 0$ 在开集 $\Omega$ 中当然意味着线性形式 $u(P(-D)g)$ 对所有 $g \in C_0^\infty(\Omega)$ 消失。当洛朗·施瓦茨在四十年代末讲授分布理论时，将像 $u(P(-D)g)$ 这样的线性形式写成象征性积分形式
+\[
+\int u(x)P(-D)g(x)\,dx
+\]
+是不被允许的，但不久之后，这种不可抗拒且方便的术语滥用就变得普遍了。
+
+本讲的目的在于给出一个简单证明：算子 $P(D)$ 是亚椭圆的当且仅当
+\begin{equation}\tag{1}
+P(\xi + i\eta) \neq 0
+\end{equation}
+当 $\eta$ 有界且 $\xi$ 足够大时成立。塔斯基-赛登贝格定理是该证明的重要组成部分。
+
+\section{必要条件}
+
+设 $\Omega \subset \mathbb{R}^n$ 为有界开集，考虑 $P(D)u = 0$ 在 $\Omega$ 中的弱解 $u(x)$，即满足
+\[
+u(P(-D)f) = 0
+\]
+对所有 $f \in C_0^\infty(\Omega)$ 成立的分布 $u$。所有也在 $L^2(\Omega)$ 中的此类解的集合 $S$ 显然是 $L^2(\Omega)$ 的闭子集。根据假设，$S$ 的所有元素都是无穷可微的。因此，若 $\Omega$ 包含原点，则映射
+\[
+S \ni u \to \operatorname{grad} u(0)
+\]
+是闭映射，从而是连续的，所以
+\[
+|\operatorname{grad} u(0)|^2 \leq \text{常数} \int_\Omega |u(x)|^2\,dx.
+\]
+代入指数解
+\[
+u(x) = e^{i(x, \xi + i\eta)}, \quad P(\xi + i\eta) = 0,
+\]
+得到对某个 $C_1, C_2 > 0$ 有
+\[
+|\xi + i\eta| \leq C_1 e^{C_2 |\eta|}.
+\]
+因此 (1) 成立。利用塔斯基-赛登贝格定理，我们还能证明一个更强结果，即
+
+\textbf{引理1.} 若 $P(\xi)$ 是亚椭圆的，则存在实数 $a, b$，其中 $a > 0$，使得当 $|\xi|$ 足够大时，
+\[
+|\eta| \leq |\xi|^a \implies |P(\xi + i\eta)| \geq |\xi|^b.
+\]
+
+\textbf{证明.} 首先考虑实半代数集
+\[
+t = |\xi|^2, \quad s \geq |\eta|^2, \quad P(\xi + i\eta) = 0.
+\]
+由塔斯基-赛登贝格定理，其在 $(s, t)$-平面上的投影 $S'$ 是实半代数集，其中根据 (1)，当 $t \to \infty$ 时 $s$ 必须趋于无穷。因此函数 $\varphi(t) = \min\{s : (s, t) \in S'\}$ 对大 $t$ 最终必定位于代数曲线的某个分支上：
+\[
+\varphi(t) = at^b (1 + o(1)),
+\]
+其中 $a, b > 0$ 且 $b$ 为有理数。回到变量 $\xi, \eta$，这意味着 (1) 的一个更强版本：
+\begin{equation}\tag{1$'$}
+P(\xi + i\eta) = 0 \implies |\eta| \geq \sqrt{a}\,|\xi|^{b}(1 + o(1))
+\end{equation}
+对所有足够大的 $|\xi|$ 成立。我们还需要估计 $P(\xi + i\eta)$ 在上述不发生零点的区域中的大小。为此考虑新的半代数集 $T$，其中
+\[
+t = |\xi|^2, \quad |\eta|^{2a_1} \leq t^{a_2}, \quad s \geq |P(\xi + i\eta)|^2,
+\]
+其中 $a_1$ 和 $a_2$ 是正整数，选择使得由 (1$'$)，当 $t$ 足够大时 $s \neq 0$。则 $T$ 在 $(t, s)$-平面上的投影也是半代数集，其中 $s$ 的下确界 $\sigma$ 是 $t$ 的分片代数函数，对大 $t$ 不消失。因此它具有形式
+\[
+\sigma = a + ct^b (1 + o(1)) \geq 0,
+\]
+其中 $a, c$ 为实数，$c > 0$，$b$ 为有理数，且 $t$ 足够大。由此推出 $\sigma$ 或有正下界，或对大 $t$ 超过 $t$ 的某个幂。引理得证。
+
+\section{充分条件}
+
+现在剩下的就是证明每个亚椭圆算子 $P(D)$ 都有一个基本解 $E(x)$，
+\[
+P(D)E(x) = \delta(x),
+\]
+它在原点外无穷可微。事实上，此时下一讲中给出的外尔引理表明，$P(D)u = 0$ 的每个弱解 $u$ 都是无穷可微的。我们将看到每个满足 (1$'$) 的算子都有这样的基本解，至此亚椭圆算子的刻画即告证明。
+
+如果我们利用经典形式表达式
+\[
+E(x) = (2\pi)^{-n} \int \frac{e^{i(x, \xi)}}{P(\xi)} d\xi
+\]
+中复积分的自由度，构造就将成功。首先，选择变量 $\xi$ 使得
+\[
+P(\xi) = c\xi_1^m + \text{低次项},
+\]
+其中 $c \neq 0$ 且 $m = \deg P$。由 (1$'$) 可知存在数 $A > 0$，使得当 $|\xi| \geq A$ 时 $P(\xi) \neq 0$。我们将形式积分分成两部分：
+\[
+E_1(x) = (2\pi)^{-n} \int_{\Gamma_1} \frac{e^{i(x,\zeta)}}{P(\zeta)} d\zeta
+\]
+和
+\[
+E_2(x) = (2\pi)^{-n} \int_{\Gamma_2} \frac{e^{i(x,\zeta)}}{P(\zeta)} d\zeta.
+\]
+这里 $\zeta$ 写成 $\xi + i\eta$ 以标记某些积分在复空间 $\mathbb{C}^n$ 中进行，而 $\Gamma_1$ 和 $\Gamma_2$ 是链，其和在 $\mathbb{R}^n$ 附近的一个带中与 $\mathbb{R}^n$ 同调。在 $\Gamma_2$ 中，变量 $\zeta_2, \ldots, \zeta_n$ 为实数且绝对值不超过 $A$，而 $\zeta_1$ 在复平面中从 $-A$ 到 $+A$ 沿一条曲线行进，该曲线使映射
+\[
+\zeta_1 \to P(\zeta_1, \zeta_2, \ldots, \zeta_n)
+\]
+的所有零点都在同侧。在 $\Gamma_1$ 上，所有变量都是实数，且至少有一个 $|\zeta_k|$ 超过 $A$。显然 $E_2(x)$ 是 $x$ 的解析函数，而 $E_1(x)$ 是分布。当 $f \in C_0^\infty$ 时，$E_1 + E_2$ 是一个分布 $E = E(P, x)$，定义为
+\begin{equation}\tag{2}
+(E, f) = (2\pi)^{-n} \int_{\Gamma_1 + \Gamma_2} \frac{F(\zeta)}{P(\zeta)} d\zeta,
+\end{equation}
+其中
+\[
+F(\zeta) = \int e^{i(x,\zeta)} f(x)\,dx
+\]
+是 $f$ 的傅里叶-拉普拉斯变换。由引理，$1/|P(\xi)|$ 的增长不超过 $|\xi|$ 的某个幂次。因此积分收敛，因为当 $|\eta|$ 有界时，对所有 $N > 0$ 有
+\[
+|F(\xi + i\eta)| = O((1 + |\xi|)^{-N}).
+\]
+此外，由于 $P(-D)f$ 的变换为 $P(\zeta)F(\zeta)$，且 $\Gamma_1 + \Gamma_2$ 与 $\mathbb{R}^n$ 同调，我们有
+\[
+(E, Pf) = (2\pi)^{-n} \int_{\mathbb{R}^n} F(\xi)\,d\xi = f(0),
+\]
+所以 $E$ 是一个基本解。
+
+为了证明 $E(P, x)$ 在点 $x_0 \neq 0$ 处无穷可微，我们现在将 $\Gamma_1$ 替换为 $\mathbb{C}^n$ 中的链 $\Gamma'_1$，其在 $\mathbb{R}^n$ 上的投影等于 $\Gamma_1$，且具有形式
+\[
+\xi + i\varphi(\xi)\eta_0.
+\]
+这里 $\eta_0$ 选择使得 $(x_0, \eta_0) > 0$，而 $\varphi(|\xi|) \ge 0$ 是连续的，除在非常大的 $\xi$ 处有 $\varphi(\xi) = |\xi|^c$ 外均为零，且 $c$ 选择得足够小，使得 $\Gamma'_1$ 包含在引理所描述的区域中。则对接近 $x_0$ 的 $x$，积分
+\[
+I(x) = (2\pi)^{-n} \int_{\Gamma'_1} \frac{e^{i(x,\zeta)}}{P(\zeta)} d\zeta
+\]
+的被积函数是指数衰减的，因此该积分是 $x$ 的无穷可微函数。此外，若 $f \in C^\infty$ 的支集足够接近 $x_0$，则有
+\[
+\int f(x) I(x)\,dx = (2\pi)^{-n} \int_{\Gamma'_1} \frac{F(\zeta)}{P(\zeta)} d\zeta.
+\]
+这里被积函数一致收敛，且若通过将 $\varphi(|\xi|)$ 替换为 $s\varphi(|\xi|)$ 并令 $s > 0$ 从 $1$ 减小到 $0$，将 $\Gamma'_1$ 修改为 $\Gamma_1$，积分不变。将此与公式 (2) 比较可知，事实上 $E(x)$ 当 $x_0 \neq 0$ 时是无穷可微的。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item H\"ORMANDER LARS. 1955. \textit{On the theory of general partial differential operators}, Acta Math. \textbf{94} (1955), 161--248.
+\end{enumerate}
+
+
+
+% 第10章 狄利克雷问题与戈尔丁不等式
+% ============================================================
+\chapter{狄利克雷问题与戈尔丁不等式}
+
+\section{引言}
+
+本讲的目的是按历史顺序概述解决狄利克雷问题的各种方法，并说明赫尔曼·外尔的论文《势论中的正交投影方法》（1940）如何使得将正则性结果与泛函分析工具分离开来成为可能，并将一般椭圆型方程的狄利克雷问题的解建立在单个结果——即戈尔丁不等式——之上。关于狄利克雷问题更完整的早期历史，读者可参阅 Kellogg（1953）及其中的参考文献。
+
+\section{狄利克雷问题的简史。外尔引理。正交投影方法}
+
+经典狄利克雷问题可以表述如下：给定有界开集 $\Omega$ 和边界上的连续函数 $f$，求 $\Omega$ 中的调和函数 $u$，使其在边界上取值 $f$。对于圆盘或球体，该问题有由著名的泊松公式给出的显式解。在分析黎曼曲面上的局部解析函数时，黎曼提出该问题的解 $u$ 是极小化狄利克雷积分
+\[
+\int_{\Omega} (v_x^2 + v_y^2)\,dx\,dy
+\]
+的函数，该积分在边界上等于 $f$ 的所有函数上取极小值。形式验证是容易的，但若干年后，魏尔斯特拉斯通过展示没有解的变分问题，对黎曼的想法提出了质疑。
+
+下一步由卡尔·诺伊曼迈出，他寻求将狄利克雷问题的解 $u$ 表示为 $S = \partial\Omega$ 上具有连续密度 $g(t)$ 的双层位势：
+\[
+u(x) = \int_0^L \kappa(x, h(t)) g(t)\,dt.
+\]
+这里 $x = (x_1, x_2)$，$L$ 是 $S$ 的长度，$t$ 是弧长参数，$t \to h(t)$ 是 $S$ 的方程，且
+\[
+\kappa(x, h(t)) = \frac{1}{\pi} D_t \log \frac{1}{|x - h(t)|} = \frac{1}{\pi} \frac{(x - h(t), n(t))}{|x - h(t)|^2},
+\]
+其中沿内单位法线方向的微分 $D_t$ 在公式的后半部分执行。显然 $u(x)$ 是 $\Omega$ 中的调和函数。当 $S$ 具有连续曲率且 $x$ 趋近于点 $h(s) \in S$ 时，$u(x)$ 的极限为
+\[
+g(s) + \int_0^L K(s, t) g(t)\,dt,
+\]
+其中核 $K(s, t) = \kappa(h(s), h(t))$ 是连续的。因此狄利克雷问题约化为关于密度 $g(s)$ 的积分方程
+\[
+g(s) + \int_S K(s, t) g(t)\,dt = f(s),
+\]
+或符号形式为 $g + Kg = f$。当 $\Omega$ 为凸集时，几何级数或诺伊曼级数 $(1 - K + K^2 - K^3 + \cdots)f$ 收敛并给出解 $g$。在诺伊曼之后约二十年，瑞典人伊瓦尔·弗雷德霍姆一般地求解了上述积分方程。他的主要结果是：齐次方程 $g + Kg = 0$ 的解构成一个有限维线性空间 $L$，且非齐次方程 $g + Kg = f$ 在 $f$ 满足 $\dim L$ 个适当选择的线性条件时可解（必然模 $L$）。这一结果——曾经著名的弗雷德霍姆二择一——也可表述为：作用在连续函数上的算子 $I + K$ 具有零指标，即其零空间的维数等于其值域的余维数。
+
+弗雷德霍姆的工作成为对积分方程长期强烈关注的开端。其成果之一是希尔伯特关于希尔伯特空间上有界自伴算子的谱定理，以及冯·诺依曼将其推广到无界算子。这两个定理现在都是数学通识教育中不显名的组成部分。
+
+在此期间，狄利克雷问题已通过两种新方法解决：庞加莱反复使用圆盘解的方法（扫除方法），以及希尔伯特通过取适当的极小化序列重振了狄利克雷原理。最后，还有佩龙使用上调和函数与下调和函数方法的一个非常初等的解法。
+
+在这些狄利克雷问题解法的游行队伍中的最后一个里程碑是上述赫尔曼·外尔的论文。该论文的要点是\textbf{外尔引理}：若 $u$ 在区域 $\Omega \subset \mathbb{R}^n$ 中局部平方可积，且对所有在 $\Omega$ 中具有紧支集的光滑函数 $f$ 有
+\[
+\int u(x) \Delta f(x)\,dx = 0, \quad x = (x_1, \ldots, x_n) \in \mathbb{R}^n, \quad \Delta = -\sum (\partial / \partial x_k)^2,
+\]
+则 $u(x)$ 几乎处处等于一个调和函数，特别地在变量 $x$ 中局部解析。我们将给出一个将该引理推广到分布的简单证明。
+
+当 $n > 2$ 时，$\Delta$ 的标准基本解为 $E(x) = c_n |x|^{2-n}$，当 $n = 2$ 时为相应的对数函数，它们在 $x \neq 0$ 时解析。设 $\eta(x) \in C_0^\infty(\Omega)$ 在开子集 $\omega$ 上等于 $1$，并考虑积分
+\begin{equation}\tag{1}
+v(x) = \int u(y) w(x, y)\,dy, \quad w(x, y) = \Delta_y (1 - \eta(y)) E(x - y),
+\end{equation}
+对 $x \in \omega$。首先注意当 $x \neq y$ 时，$\Delta E(x - y) = 0$。因此函数 $y \to w(x, y)$ 在 $\eta = 0$ 或 $\eta = 1$ 时为零，故在 $\Omega$ 中具有紧支集。此外，当 $x \in \omega$ 时，$w(x, y)$ 是无穷可微的。因此积分 $v(x)$ 是无穷可微的。若 $\varphi \in C_0^\infty(\omega)$，我们可以形成 $v(x)\varphi(x)$ 的积分，得到
+\[
+\int v(x) \varphi(x)\,dx = \int u(y) \Delta_y (1 - \eta(y)) h(y)\,dy, \quad h(y) = \int E(x - y) \varphi(x)\,dx.
+\]
+由于 $E$ 是基本解，右边可写为
+\[
+\int u(y)\varphi(y)\,dy - \int u(y)\Delta \eta(y)h(y)\,dy,
+\]
+其中 $\eta h \in C_0^\infty(\Omega)$，因此第二项消失。故 $u = v$ 在 $\omega$ 中几乎处处成立，引理得证。若相关积分理解为分布 $u$ 的值，则同样的证明表明满足 $\Delta u = 0$ 的分布 $u$ 由一个调和函数表示。
+
+\textbf{注记.} 在给定某些条件的情况下，公式 (1) 可推广到其他情形。我们可以将 $\Delta$ 替换为具有光滑系数的微分算子 $P(x, D)$，它有一个基本解 $E(x, y)$，
+\[
+P(y, D_y)E(x, y) = \delta(x - y),
+\]
+当 $x \neq y$ 时无穷可微。只需将 $w(x, y)$ 替换为 $P(y, D_y)(1 - \eta(y))E(x, y)$，证明即表明满足 $u(P\eta) = 0$（对具有紧支集的无穷可微 $\eta$）的分布 $u$ 由一个光滑函数表示。
+
+该注记适用于具有光滑系数的椭圆算子，但外尔引理还有许多其他形式。它们都以某种方式表明存在这样的微分算子（特别是椭圆算子），其弱解具有强正则性。外尔引理的主要影响在于将某些微分算子的边值问题分成两部分：首先是某种存在性，然后是解的正则性分析。我们将用外尔对狄利克雷问题的处理来演示这一点。
+
+事实上，假设 $\Omega$ 有界，并令 $H_0^1$ 为内积
+\begin{equation}\tag{2}
+(u, v) = \int_{\Omega} \sum u_{x_k} \bar{v}_{x_k}\,dx
+\end{equation}
+的平方范数下，空间 $C_0^1$（在 $\Omega$ 中具有紧支集的一次连续可微函数）的闭包。经典事实是嵌入 $H_0^1 \to L^2(\Omega)$ 是完全连续的，且不难验证 $H_0^1$ 的所有元素在某种意义下在 $\Omega$ 的边界上为零。
+
+将这些正则性问题放在一边，设 $H^1$ 为所有使 $(u, u) < \infty$ 的 $L^2$ 函数组成的空间，并取 $w \in H^1$。则 $v \to (v, w)$ 是 $H_0^1$ 上的线性泛函，必具有形式 $(v, w')$，其中 $w' \in H_0^1$。因此函数 $u = w - w'$ 在我们新的框架中解狄利克雷问题：它在边界上等于 $w$，且由外尔引理，它在 $\Omega$ 中是调和的，因为对所有具有紧支集的光滑函数 $v$，有 $(w - w', v) = -\int (w - w') \Delta \bar{v}\,dx = 0$。以同样的轻松，我们可以构造格林算子 $G: L^2(\Omega) \to H_0^1$，其性质是 $\Delta G v = v$ 至少在弱意义下成立。该算子由等式 $\int v \bar{w}\,dx = (Gv, w)$ 定义，其中 $v \in L^2$，$w, Gv \in H_0^1$，且左边是 $w$ 的反线性泛函。将此等式写成弱形式
+\[
+(v, w) = (Gv, \Delta w)
+\]
+对 $w \in C_0^2(\Omega)$ 成立，即证明 $\Delta G v = v$ 在弱意义下成立。
+
+我们甚至可以允许虚部和低阶项。事实上，假设
+\[
+M = i \sum \partial_{x_j} a_{jk}(x) \partial_{x_k}, \quad L = \sum b_j \partial_{x_j} + b_0
+\]
+具有有界正则系数，其中 $M$ 的系数为实数。则由分部积分，
+\[
+\int (\Delta + M + L)u(x)\bar{v}(x)\,dx = ((1 + iA + B)u, v),
+\]
+其中 $A: H^1 \to H_0^1$ 是有界算子，在 $H_0^1$ 上自伴，$B: H^1 \to H_0^1$ 是有界算子，在 $H_0^1$ 上紧致。因此算子 $1 + iA + tB$ 除了一列趋于无穷的离散特征值 $t$ 外都是可逆的。在这些值之外它是可逆的，因此给定 $w \in H^1$，存在 $w' \in H_0^1$ 使得 $(1 + iA + tB)(w - w') = 0$。由此推出 $u = w - w'$ 解关于 $\Delta + M + tL$ 的狄利克雷问题，在 $\partial\Omega$ 上具有与 $w$ 相同的边界值。
+
+\section{戈尔丁不等式}
+
+戈尔丁不等式的起源是求解高阶偶数阶线性椭圆算子的狄利克雷问题的努力。连同上面概述的简单泛函分析，该不等式实现了其目标。问题在于找到内积 (2) 的适当推广。设
+\[
+P(x, D) = \sum a_\alpha(x)D^\alpha
+\]
+具有主部
+\[
+P_{2m}(x, D) = \sum_{|\alpha| = 2m} a_\alpha(x)D^\alpha,
+\]
+满足性质
+\begin{equation}\tag{3}
+\operatorname{Re} P_{2m}(x, \xi) \geq c |\xi|^{2m}
+\end{equation}
+对某个 $c > 0$ 和开集 $\Omega$ 的闭包中的 $x$ 成立。进一步假设系数 $a_\alpha(x)$ 具有直到阶 $[|\alpha| - m]_+$ 的连续有界导数。
+
+\begin{theorem}{}{thm:garding}
+在这些条件下，
+\begin{equation}\tag{4}
+\operatorname{Re}(Pu, u) \geq (c - \varepsilon) |u|_m^2 - b_\varepsilon \|u\|_0^2
+\end{equation}
+对所有 $u \in C_0^m(\Omega)$、每个 $\varepsilon > 0$ 和某个 $b_\varepsilon < \infty$ 成立。这里
+\[
+|u|_k^2 = \sum_{|\alpha| = k} \int |D^\alpha u(x)|^2\,dx.
+\]
+\end{theorem}
+
+\textbf{注记0.} 在适当的假设下，该不等式可推广到 $P$ 为方阵的情形。
+
+\textbf{注记1.} 由于 $u \in C_0^m$ 且 $a_\alpha(x)$ 具有直到阶 $[|\alpha| - m]_+$ 的有界导数，积分
+\[
+(Pu, u) = \sum_{|\alpha| \leq 2m} \int a_\alpha(x) D^\alpha u(x) \bar{u}(x)\,dx
+\]
+可写成形式
+\begin{equation}\tag{5}
+(Au, u) = \sum_{|\alpha| \leq m, |\beta| \leq m} \int a_{\alpha\beta}(x) D^\alpha u(x) \overline{D^\beta u}(x)\,dx,
+\end{equation}
+其中系数有界且连续。
+
+\textbf{注记2.} 只需以形式
+\[
+\operatorname{Re}(Au, u) \geq (c - \varepsilon)|u|_m^2 + O(\|u\|_m \|u\|_{m-1})
+\]
+证明 (4)，其中 $\|u\|_k = |u|_k + |u|_{k-1} + \cdots + |u|_0$。事实上，对每个 $\varepsilon > 0$，有
+\[
+\|u\|_m \|u\|_{m-1} \leq \varepsilon \|u\|_m^2 + \frac{1}{4\varepsilon} \|u\|_{m-1}^2,
+\]
+且
+\[
+\|u\|_{m-1} \leq \varepsilon |u|_m + b_\varepsilon \|u\|_0,
+\]
+其中 $\varepsilon$ 和 $b_\varepsilon$ 具有通常的意义。
+
+\textbf{证明.} 首先假设 $P = P(D)$ 具有常系数。则由帕塞瓦尔公式，
+\[
+(Pu, u) = (2\pi)^{-n} \int P(\xi) |\hat{u}(\xi)|^2\,d\xi,
+\]
+其中 $\hat{u}$ 是 $u$ 的傅里叶变换。根据 (3)，
+\[
+\operatorname{Re} P(\xi) \geq c|\xi|^{2m} - c_1(|\xi|^{2(m-1)} + 1),
+\]
+右边对每个 $\varepsilon > 0$ 和某个 $b_\varepsilon$ 被
+\[
+(c - \varepsilon)|\xi|^{2m} - b_\varepsilon
+\]
+所控制。因此，再次由帕塞瓦尔公式，常系数情形得证。
+
+变系数情形的证明依赖于单位分解
+\[
+1 = \sum f_k(x)^2,
+\]
+其中 $f_k$ 无穷可微且足够小，使得对所有 $k$ 和 $x, y \in \operatorname{supp} f_k$，有
+\[
+|\operatorname{Re} P_{2m}(x, \xi) - \operatorname{Re} P_{2m}(y, \xi)| \leq \frac{\varepsilon}{4} |\xi|^{2m}.
+\]
+这样的分解存在。于是有
+\[
+(Au, u) = \sum (f_k^2 Au, u) + O(\|u\|_m \|u\|_{m-1}).
+\]
+现在将两个 $f_k$ 从当前位置移到 $f_k u$ 上，只涉及 $|\alpha|, |\beta| \leq m$ 且 $|\alpha + \beta| < 2m$ 的乘积 $D^\alpha u\, \overline{D^\beta u}$，因此右边之和改变 $O(\|u\|_m \|u\|_{m-1})$，从而
+\[
+\operatorname{Re}(Au, u) \geq \sum \operatorname{Re}(Af_k u, f_k u) + O(\|u\|_m \|u\|_{m-1}).
+\]
+这里，由前面的公式，和中的每一项被
+\[
+(c - \frac{\varepsilon}{2}) |f_k u|_m^2 + O(\|u\|_m \|u\|_{m-1})
+\]
+所控制，该项与
+\[
+\sum_k (c - \frac{3\varepsilon}{4}) \sum_{|\alpha|=m} \int |f_k D^\alpha u(x)|^2\,dx = (c - \frac{3\varepsilon}{4}) |u|_m^2
+\]
+之差为同一误差项。因此
+\[
+\operatorname{Re}(Au, u) \geq (c - \frac{3\varepsilon}{4}) |u|_m^2 + O(\|u\|_m \|u\|_{m-1}).
+\]
+这里误差项被 $\frac{\varepsilon}{4} |u|_m^2 + b\|u\|_0^2$ 所控制（当 $b$ 足够大时），因此结果得证。
+
+从第一节的结尾可以清楚地看出如何使用该不等式来解狄利克雷问题。关键形式 (3) 随后被 $\operatorname{Re}((A + t)u, u)$（$t$ 为大正数）以及相应的双线性形式所取代。
+
+\section{最后注记}
+
+原始的戈尔丁不等式似乎首次被勒雷在他 1954 年的讲座中用于强双曲系统柯西问题的存在性证明。戈尔丁（1956）再次使用它，仅用泛函分析证明了同一结果。
+
+回顾来看，该不等式是五十和六十年代发展起来的高阶椭圆方程和方程组边值问题理论中第一个也是最简单的结果（见例如 H\"ormander（1963），第十章）。
+
+该不等式是众所周知的事实这一现状并不容易解释。一个原因或许是它很容易推广到伪微分算子，并因此被多次引用。最后，还有由赫尔曼德给出的一个尖锐形式（见 H\"ormander（1984）），它说：若符号 $P(x, \xi)$ 具有阶 $2m$ 且 $\operatorname{Re} P(x, \xi) \ge 0$，则
+\[
+\operatorname{Re}(P(x, D)u, u) \geq -\text{常数} \, \|u\|_{m-1/2}^2.
+\]
+注意这里的 $2m$ 可以是任意实数，且误差项具有上述证明中被舍去的项的阶。一个更尖锐的形式由梅林（1971）给出。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item G\AA RDING L. 1953. \textit{Dirichlet's problem for linear elliptic differential operators}, Math. Scand. \textbf{1} (1953), 55--72.
+\item G\AA RDING L. 1956. \textit{Solution directe du probl\`eme de Cauchy pour les \'equations hyperboliques}, Coll. CNRS Nancy, 1956.
+\item H\"ORMANDER L. 1963. \textit{Linear partial differential operators}, Grundlehren vol. 116, Springer, 1963.
+\item H\"ORMANDER L. 1984. \textit{The analysis of linear partial differential operators}, III, Grundlehren vol. 274, Springer, 1984.
+\item LERAY J. 1954. \textit{Hyperbolic differential equations}, Inst. Adv. Study, Princeton, NJ, 1954.
+\item KELLOGG O. D. 1953. \textit{Foundations of potential theory}, Dover, 1953, original 1929.
+\item MELIN A. 1971. \textit{Lower bounds for pseudodifferential operators}, Arkiv Mat. \textbf{9} (1971), 117--140.
+\item WEYL H. 1940. \textit{The method of orthogonal projection in potential theory}, Duke Math. J. \textbf{7} (1940), 411--444.
+\end{enumerate}
+
+
+
+% 第11章 戈尔丁不等式的一个锐利形式
+% ============================================================
+\chapter{戈尔丁不等式的一个锐利形式}
+
+\section{伪微分算子演算}
+
+本章的目的是描述并证明戈尔丁不等式到伪微分算子的一个推广。因此，它首先以简短且自足的方式描述伪微分算子演算。
+
+微分算子 $P(x, D)$ 的符号 $P(x, \xi)$ 是变量 $\xi \in \mathbb{R}^n$ 的多项式。伪微分算子 $a(x, D)$ 具有符号 $a(x, \xi)$，该符号在所有变量中无穷可微，且在最简单的情形下，
+\[
+|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)| \leq C_{\alpha, \beta} (1 + |\xi|)^{m - |\beta|}
+\]
+对实数 $m$ 和大的 $\xi$ 成立。这些不等式定义了一个符号空间 $S^m$，其中对所有 $m$ 都满足上述条件的符号被视为可忽略的。当 $a_k(x, \xi) \in S^{m-k}$，且 $\varphi_k(\xi)$ 为光滑函数，使得 $1 - \varphi_k(\xi)$ 具有紧支集（即 $\varphi_k$ 在紧集外等于 $1$），这些紧支集以足够快的速度随 $k$ 扩向无穷时，容易看出级数 $\sum \varphi_k(\xi) a_k(\xi)$ 收敛到 $S^m$ 中的一个元素。形如 $\sum a_k(x, \xi)$（其中 $a_k \in S^{m-k}$ 且 $k \to -\infty$）的和将在下文按此意义理解。
+
+具有符号 $a(x, \xi)$ 的伪微分算子 $a(x, D)$ 通过公式
+\[
+a(x, D) u(x) = (2\pi)^{-n} \int e^{i(x, \xi)} a(x, \xi) \hat{u}(\xi)\,d\xi
+\]
+作用在缓增函数空间 $\mathcal{S}$ 上，其中 $\hat{u}(\xi)$ 是 $u$ 的傅里叶变换，
+\[
+\mathcal{F}u(\xi) = \int e^{-i(x, \xi)} u(x)\,dx.
+\]
+由于乘积 $x^\alpha a(x, D)u(x)$ 等于一个积分，其中 $D_\xi^\alpha$ 作用在 $a(x, \xi)\hat{u}(\xi)$ 上，因此不难使自己相信 $a(x, D)$ 是连续映射 $\mathcal{S} \to \mathcal{S}$。但证明 $\|a(x, D)u\| \leq \text{常数} \, \|u\|_m$（若 $a \in S^m$，其中
+\[
+\|u\|_m^2 = \int |\hat{u}(\xi)|^2(1 + |\xi|^2)^m\,d\xi
+\]
+对任意实数 $m$ 成立）则不那么容易。
+
+两个伪微分算子 $a(x, D)$（符号 $a(x, \xi) \in S^m$）和 $b(x, D)$（符号 $b(x, \xi) \in S^p$）的乘积 $a(x, D)b(x, D)$ 仍是一个伪微分算子 $c(x, D) \in S^{m+p}$，其符号为
+\begin{equation}\tag{1}
+c(x, \xi) = e^{i(D_y, D_\eta)} a(x, \eta) b(y, \xi) \big|_{y=x, \eta=\xi},
+\end{equation}
+这推广了微分算子的相应公式。证明很长，此处不给出。
+
+显然，伪微分算子 $a(x, D)$ 具有分布核
+\[
+K(x, y) = (2\pi)^{-n} \int e^{i(\xi, x-y)} a(x, \xi)\,d\xi.
+\]
+因此，相对于对偶
+\[
+(u, v) = \int u(x) \bar{v}(x)\,dx
+\]
+的伴随算子 $a^*(x, D)$ 具有核
+\[
+K^*(x, y) = \bar{K}(y, x) = (2\pi)^{-n} \int e^{i(x-y, \eta)} \overline{a(y, \eta)}\,d\eta.
+\]
+一些此处未给出的计算表明，这是伪微分算子 $b(x, D)$ 的核，其符号为
+\begin{equation}\tag{2}
+b(x, \xi) = e^{i(D_x, D_\xi)} \overline{a(x, \xi)} = \sum \frac{i^{|\alpha|}}{\alpha!} D_\xi^\alpha D_x^\alpha \overline{a(x, \xi)},
+\end{equation}
+推广了微分算子的公式。注意，该形式展开的项对 $k = 0, 1, 2, \ldots$ 属于 $S^{m-k}$，且主导项 $\overline{a(x, \xi)}$ 在 $\alpha = 0$ 时得到。
+
+\section{伪微分算子与戈尔丁不等式的推广}
+
+伪微分算子理论为戈尔丁不等式提供了新的视角。在其原始形式中，该不等式说：若 $a(x, D) = \sum a_\alpha(x) D^\alpha$ 是偶数阶 $2m$ 的微分算子，使得 $a_\alpha(x)$ 具有 $[|\alpha| - m]_+$ 阶有界导数，且对某个 $c > 0$ 和足够大的 $\xi$ 有
+\[
+\operatorname{Re} a(x, \xi) \geq c |\xi|^{2m},
+\]
+则对所有 $\varepsilon > 0$ 和常数 $b_\varepsilon > 0$ 有
+\[
+\operatorname{Re}(a(x, D)u, u) \geq (c - \varepsilon) \|u\|_m^2 - b_\varepsilon \|u\|_0^2.
+\]
+从证明可知，若将 $\|u\|_0$ 替换为 $\|u\|_{m-1/2}$ 则没有任何损失。在赫尔曼德（1966）给出的伪微分算子的锐利版本中，$m$ 可以是任意实数，且不等式在 $\varepsilon = 0$ 和 $b_0 < \infty$ 时成立。换言之：若 $a \in S^{2m}$ 且 $\operatorname{Re} a(x, \xi) \ge 0$，则
+\begin{equation}\tag{3}
+\operatorname{Re}(a(x, D)u, u) \ge -\text{常数} \, \|u\|_{m-1/2}^2.
+\end{equation}
+注意，若 $\operatorname{Re} a(x, \xi) \ge 0$ 是一个符号 $b(x, \xi) \in S^m$ 的平方，则存在简单证明。事实上，此时 $b^*(x, D)b(x, D)$ 的符号与 $\operatorname{Re} a(x, D)$ 相差一个至多 $2m - 1$ 阶的算子 $c(x, D)$，因此
+\begin{equation}\tag{4}
+\operatorname{Re}(a(x, D)u, u) = (b(x, D)u, b(x, D)u) + (c(x, D)u, u),
+\end{equation}
+从而由伪微分算子的性质得到 (3)。
+
+在本讲中，我将以详尽的方式走一遍赫尔曼德的证明（III，第18章，第76--78页）。
+
+\section{磨光符号}
+
+\textbf{引理1.} 若 $F(x, \xi)$ 是一个符号，且
+\[
+(F(x, D)u, u) \ge 0
+\]
+对所有 $u \in \mathcal{S}$ 成立，则也有
+\[
+(F((x - y)t, (D - \eta)/t)u, u) \ge 0
+\]
+对所有 $x, y$ 和 $t > 0$ 成立。
+
+\textbf{证明.} 若 $v(x) = t^{-n/2} u(x/t)$，$t > 0$，则
+\[
+(F(x, D)v, v) = (2\pi)^{-n} \int e^{i(x - y, \xi)} F(x, \xi) t^{-n} u(y/t) \overline{u(x/t)}\,dx\,dy\,d\xi.
+\]
+将 $x, y, \xi$ 替换为 $xt, yt, \xi/t$ 表明
+\[
+(F(tx, D/t)u, u) \ge 0
+\]
+对所有 $u \in \mathcal{S}$ 和 $t > 0$ 成立。将 $u(x)$ 替换为 $e^{i(\eta, x)} u(x + y)$ 即证引理。
+
+\textbf{引理2.} 存在符号 $F(x, \xi) \in \mathcal{S}(\mathbb{R}^{2n})$，在 $(x, \xi)$ 中为正且为偶函数，总积分为 $1$，使得
+\[
+(F(x, D)u, u) \ge 0
+\]
+对所有 $u \in \mathcal{S}$ 成立。
+
+\textbf{证明.} 设 $g(x, \xi) \in C_0^\infty(\mathbb{R}^{2n})$。则 $g(x, D)$ 具有核
+\[
+K(x, y) = (2\pi)^{-n} \int e^{i(\xi, x-y)} g(x, \xi)\,d\xi,
+\]
+由此推出
+\[
+\int K(x, x)\,dx = (2\pi)^{-n} \int g(x, \xi)\,dx\,d\xi, \quad \int |K(x, y)|^2\,dy = \int |g(x, \xi)|^2\,d\xi.
+\]
+将此应用于算子 $F(x, D) = g^*(x, D) g(x, D)$，其核为
+\[
+\int K(x, y) \overline{K(z, y)}\,dy,
+\]
+我们可选择
+\[
+\int F(x, \xi)\,dx\,d\xi = \int |g(x, \xi)|^2\,dx\,d\xi = 1,
+\]
+且公式表明当 $g(x, \xi)$ 为偶函数时，$F(x, \xi)$ 也是偶函数。
+
+\section{锐利不等式}
+
+设 $a(x, D) \in S^{2m+1}$（此处指数为方便起见）是一个伪微分算子，其符号 $a(x, \xi) \ge 0$。证明的思路是使用上述磨光算子来证明
+\[
+h(x, \xi) = \int F((x - y)q(\eta), (\xi - \eta)/q(\eta)) a(y, \eta)\,dy\,d\eta
+\]
+对某个 $q(\eta) > 0$ 的选择，与 $a(x, \xi)$ 相差一个 $S^{2m}$ 中的元素。事实上，此时
+\[
+0 \le (\operatorname{Re} h(x, D)u, u) = (\operatorname{Re} a(x, D)u, u) + (r(x, D)u, u),
+\]
+其中 $r(x, \xi) \in S^{2m}$，由此推出
+\[
+\operatorname{Re}(a(x, D)u, u) \ge -\text{常数} \, \|u\|_m^2,
+\]
+即锐利不等式。
+
+$q$ 的适当选择是 $q(\eta) = \sqrt{(1 + |\eta|)}$。这由证明所决定。首先，我们将证明
+
+\textbf{引理3.} 积分
+\[
+\int_{|\xi - \eta| \ge (1 + |\xi|)/2} F((x - y)q(\eta), (\xi - \eta)/q(\eta))(a(x, \xi) - a(y, \eta))\,dy\,d\eta
+\]
+被常数乘以 $(1 + |\xi|)^{-N}$ 所控制，对所有 $N > 0$ 成立。
+
+\textbf{证明.} 积分区域的限制 $|\xi - \eta| \ge (1 + |\xi|)/2$ 意味着 $1 + |\eta| \le 1 + |\xi| - |\xi - \eta| \le (1 + |\xi|)/2$，从而
+\begin{equation}\tag{5}
+1 + |\xi - \eta| \ge \frac{1}{\sqrt{2}} \sqrt{(1 + |\xi|)(1 + |\eta|)} = \frac{1}{\sqrt{2}} q(\eta)q(\xi).
+\end{equation}
+由于 $F \in \mathcal{S}(\mathbb{R}^{2n})$，对所有 $N > 0$ 有
+\[
+|F((x - y)q(\eta), (\xi - \eta)/q(\eta))| \le \text{常数} \, (1 + |x - y|q(\eta))^{-N} (1 + |\xi - \eta|/q(\eta))^{-3N}.
+\]
+同时，$|a(y, \eta) - a(x, \xi)| = O((1 + |\eta|)^{2m+1} + (1 + |\xi|)^{2m+1})$。因此，当 $N > n$ 时对 $y$ 积分，留下一个关于 $\eta$ 的积分上界
+\[
+\text{常数} \, q(\eta)^{-N} (1 + |\xi - \eta|/q(\eta))^{-3N} ((1 + |\eta|)^{2m+1} + (1 + |\xi|)^{2m+1}).
+\]
+这里我们可以使用 (5) 来分出
+\[
+(1 + |\xi - \eta|/q(\eta))^{-2N} \le (1 + |\xi|)^{-N}.
+\]
+进一步，
+\[
+q(\eta)^N (1 + |\xi - \eta|/q(\eta))^{-N} \le (1 + |\xi - \eta|)^{-N},
+\]
+因此对 $\eta$ 积分留下最终上界 $|\xi|^{2m+1-N}$，从而完成证明。
+
+为完成锐利不等式的证明，我们必须证明积分
+\[
+\int F((x - y)q(\eta), (\xi - \eta)/q(\eta))(a(y, \eta) - a(x, \xi))\,dy\,d\eta
+\]
+具有上界 $O((1 + |\xi|)^{2m})$。由引理~3，我们可以不失一般性地通过条件
+\[
+|\xi - \eta| \le (1 + |\xi|)/2
+\]
+限制积分区域，这意味着 $\frac{1}{2}(1 + |\xi|) \le (1 + |\eta|) \le 2(1 + |\xi|)$。换言之，$q(\xi)$ 和 $q(\eta)$ 是等价的。
+
+为继续推进，我们作变量替换
+\begin{equation}\tag{6}
+y' = (x - y)q(\eta), \quad \eta' = (\xi - \eta)/q(\eta).
+\end{equation}
+则待估计的积分为
+\begin{equation}\tag{7}
+\int F(y', \eta') (a(x - y'/q(\eta), \xi - \eta' q(\eta)) - a(x, \xi))\,dy'\,d\eta',
+\end{equation}
+因为 $dy'\, q(\eta)^{-n} d\eta'\, q(\eta)^{n} = dy'\,d\eta'$。现在按泰勒公式将 (7) 中的括号展开到二阶：
+\[
+-a_x \frac{y'}{q} - a_\xi \eta' q + \frac{1}{2} a_{xx} \frac{y'}{q} \frac{y'}{q} + a_{x\xi} y' \eta' + \frac{1}{2} a_{\xi\xi} (\eta' q)(\eta' q) + R.
+\]
+这里 $a = a(x, \xi)$，$q = q(\eta)$，且 $a_{x\xi} y'$ 表示 $(\operatorname{grad}_x a(x, \xi), y')$，其余项类似。由于 $\int F(y', \eta')\,d\eta'$ 和 $\int F(y', \eta')\,dy'$ 是偶函数，前两项在积分中消失。此外，由于 $q(\eta) \sim q(\xi)$ 且关于 $\xi$ 的求导使 $a(x, \xi)$ 的阶降低一个单位，所有二阶项的系数具有上界 $(1 + |\xi|)^{2m}$，该上界在积分后仍然保持。剩下的是估计余项。对三阶导数的显然估计给出：
+\begin{equation}\tag{8}
+O(r(\xi)^{2m+1})\bigl((|y'|/q)^3 + |y'|^2|\eta'|\, q(\xi)/r(\xi)^2 + |y'||\eta'|^2 q(\xi)/r(\xi)^2 + |\eta'|^3 q(\xi)^3/r(\xi)^3\bigr),
+\end{equation}
+其中 $r(\xi) = 1 + |\xi|$，且可取 $q = q(\xi)$。所有项在 $\xi$ 中具有相同的阶 $O((1 + |\xi|)^{2m-1/2})$。由于 $F$ 具有所有阶的矩，锐利不等式的证明完成。
+
+\textbf{注记.} 先前的估计也显示了因子 $q(\xi)$ 所起的作用。它使 (8) 的所有项在 $\xi$ 的增长阶方面处于同等的地位。当 $F(x, \xi)$ 选为偶函数时，一阶项在积分中消失。这一技巧连同磨光函数 $F$ 的构造是证明的基本要素。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item H\"ORMANDER L. 1966. \textit{Pseudodifferential operators and hypoelliptic equations}, Ann. Math. \textbf{83} (1966), 133--183.
+\item H\"ORMANDER L. 1987. \textit{The analysis of linear partial differential operators}, III, Springer, 1987.
+\end{enumerate}
+
+
+
+% 第12章 分布论在分析学中的影响
+% ============================================================
+\chapter{分布论在分析学中的影响}
+
+\section{引言}
+
+洛朗·施瓦茨的著作《分布论》（1951）如今已是数学中不被阅读的经典之一，它改变了分析学的许多分支，该理论现在对每一位上过高等分析课程的学生来说都是熟悉的。在本章中，我将尝试描述该理论的基本特征，它是如何逐渐被普遍接受的，它如何在分析学中找到自己的位置，以及它如何使微局部分析成为可能。我将我的文本视为一个旁观者的个人报告，他见证了一个分析学发展中引人入胜的篇章。
+
+\section{理论及其接受情况}
+
+施瓦茨的第一篇出版物（1945）的标题——《函数概念的推广、微分的推广、傅里叶变换的推广及其在数学和物理学中的应用》——概括了该理论的目标。其主要思想是：多变量 $x = (x_1, \ldots, x_n)$ 的可积函数 $f(x)$ 产生线性泛函
+\[
+\varphi(x) \to T(\varphi) = \int f(x)\varphi(x)\,dx
+\]
+作用于无穷可微且具有紧支集的函数 $\varphi(x)$ 的空间 $C_0^\infty$ 上，而这类线性泛函（称为\textbf{分布}）比普通函数要广泛得多，但仍然可以局部化并像函数一样具有支集。这是通过定义分布 $T$ 与函数 $g \in C_0^\infty$ 的乘积为
+\[
+gT(\varphi) = T(g\varphi)
+\]
+来实现的。当对所有支集在某个开集 $A$ 中的 $g$ 都有 $gT = 0$ 时，称 $T$ 在 $A$ 中消失。这一概念自然引出了分布的支集概念以及具有紧支集的分布空间。选择 $C_0^\infty$ 作为后来所谓测试函数空间，使得分布可以任意次微分成为可能：
+\[
+\partial^\alpha T(\varphi) = T((- \partial)^\alpha \varphi).
+\]
+这里 $\partial^\alpha = \partial_1^{\alpha_1} \cdots \partial_n^{\alpha_n}$，其中 $\partial_k = \partial/\partial x_k$。施瓦茨用记号 $\mathcal{D}$ 表示测试函数空间 $C_0^\infty$，$\mathcal{D}'$ 表示分布空间，$\mathcal{E}'$ 表示具紧支集分布的子空间——这些记号在数学文献中注定要长久使用。
+
+所有这些思想并不完全是新的，但当它们更早出现时（例如在索博列夫 1936 年的工作中），几乎总是与具体问题相关。在索博列夫的情形中，是奇数个空间变量的二阶双曲方程的柯西问题，而分布解的思想仅用于唯一性定理。所谓\textbf{弱解}曾由外尔（1940）考虑过，他证明了弱调和函数是调和的；弗里德里希斯（1944）证明了可积的线性一阶系统的弱解在某种意义下也是强解，前提是主系数连续可微且其他系数连续。施瓦茨的广泛进攻、他对无穷可微函数的激进使用以及他对分布将在分析学中几乎处处有用的信念，使一切变得不同。
+
+新理论的一个成果是对偏微分算子
+\[
+P(x, D) = \sum a_\alpha(x)D^\alpha
+\]
+（具有无穷可微系数和伴随算子 $P'(x, D) = \sum (-D)^\alpha a_\alpha(x)$）的\textbf{基本解} $T_y$ 概念的一个有吸引力的定义。它要求 $T_y(P' \varphi) = \varphi(y)$。在后来更自由的记号中（最初被施瓦茨禁止），这写为
+\[
+P(x, D)E(x, y) = \delta(x - y),
+\]
+其中 $T_y$ 现在写成函数 $E(x, y)$。
+
+起初，分布的连续性被施瓦茨描述如下：当 $\varphi$ 的支集在某个固定紧集中且其所有导数一致趋于零时，$T(\varphi)$ 趋于零。但一个导向适当半范数的线性拓扑的定义几乎同样容易：对每个紧集 $K$，存在常数 $C$ 和整数 $k$，使得
+\[
+|T(\varphi)| \leq C \sum_{|\alpha| \leq k} \sup |\partial^\alpha \varphi(x)|,
+\]
+对所有 $\varphi \in C_0^\infty(K)$ 成立。这一定义、F.~里斯关于连续函数线性泛函作为测度的公式以及哈恩-巴拿赫定理立即证明了一个结构定理：每个分布局部地是测度 $M_\alpha$ 的导数 $\sum \partial^\alpha M_\alpha$ 之和，
+\[
+M_\alpha(\varphi) = \int \varphi(x)\,d\mu_\alpha(x).
+\]
+当 $T$ 的支集为一点 $y$ 时，作为特例推出 $T$ 是 $y$ 处单位测度的导数的有限和，记为狄拉克分布 $\delta(x - y)$。
+
+测试函数的平移 $L_y \varphi(x) = \varphi(x - y)$ 可推广到分布：$L_y T(\varphi) = T(L_{-y} \varphi)$ 是 $y$ 的无穷可微函数，且分布与测试函数 $\psi$ 的卷积是无穷可微函数
+\[
+T * \psi(\varphi) = T(\tilde{\psi} * \varphi), \quad \tilde{\psi}(x) = \psi(-x),
+\]
+当令 $\psi \ge 0$ 趋于狄拉克测度（即 $\operatorname{supp} \psi$ 趋于 $0$ 且 $\int \psi(x)\,dx = 1$）时，它弱收敛到 $T$。这种通过无穷可微函数的弱逼近来正则化分布的可能性在实践中很重要。
+
+施瓦茨对傅里叶变换的处理基于经典傅里叶变换 $\mathcal{F}$，
+\[
+\mathcal{F} \varphi(t) = \int e^{-i(x,t)} \varphi(x)\,dx,
+\]
+是缓增函数空间 $\mathcal{S}$ 的一个同构，该空间中的所有导数对所有整数 $k$ 都有界 $O((1 + |x|)^{-k})$。适当的半范数使 $\mathcal{S}$ 成为弗雷歇空间。傅里叶变换随后通过对偶空间 $\mathcal{S}'$（缓增分布）上的公式
+\[
+\mathcal{F}T(\varphi) = T(\mathcal{F}\varphi)
+\]
+来作用。这种让傅里叶变换作用于缓增分布的简单思想优于此前或同时期维纳（1926）、博赫纳（1932）和卡尔曼（1944）将傅里叶变换推广到可积性之外的尝试。此外，空间 $\mathcal{S}$ 显然是中度增长无穷可微函数空间 $\mathcal{O}$ 的模，后者由每个导数至多有多项式增长的性质定义。因此 $\mathcal{S}'$ 也具有同样的性质，这使得在缓增分布上定义算子 $f(D)$，$D = d/dx$ 成为可能：
+\[
+f(D) = \mathcal{F}^{-1}f(\cdot)\mathcal{F}.
+\]
+从概念上讲，这是对早期定义 $f$ 非多项式时形如 $f(D)$ 算子的尝试（例如亥维赛（1893）、维纳（1926）和博赫纳（1932））的一个巨大飞跃。但分布论最重要的遗产或许是它将傅里叶分析从绝对可积和平方可积的牢笼中解放出来——战前经典著作如蒂奇马什的《傅里叶积分》（1937）和齐格蒙德的《三角级数》（1935）将其禁锢其中。施瓦茨（1952）将佩利-维纳定理推广到具有紧支集或锥形支集的缓增分布，扩展了拉普拉斯变换的适用范围。
+
+施瓦茨的著作（1951）涉及如上概括的理论以及所涉及线性空间的精确定义。在应用方面，狄拉克 $\delta$-函数被视为一个测度，并证明了例如：对非负函数为非负的分布是非负测度；调和分布实际上是实解析函数（这一结果可能推广到具有解析系数的椭圆方程组）；以及由阿达马和马塞尔·里斯计算的二阶双曲方程的解实际上是分布，等等。这些应用未能达到理论的雄心，人们得到的印象是作者的兴趣在于线性拓扑空间而非分析问题本身。尽管如此，分布论在将抽象线性理论应用于分析方面还是迈出了一大步。先前的努力——有些在巴拿赫的著作（1932）中，其他散见于文献中——相比之下似乎方向有误。
+
+该理论的最初成功归功于热情的积极推广，以及洛朗·施瓦茨对分布重要性的信念和他在战后几个欧洲国家所做的激情演讲。我第一次见到他是在 1948 年秋于隆德的一次这样的演讲上。像听众中的许多人一样，我将永远记得他对他第一句话的有力演绎和坚持的法语语调：\emph{Les fonctions ind\'efiniment diff\'erentiables et nulles en dehors d'un compact.}（``无穷可微且在紧集外为零的函数。''）
+
+1946--47 年间，我在普林斯顿大学数学系度过了一年，当时目睹了分布论在这个数学圣地的引入——当时那里的主要课题是拓扑学和代数学。克劳德·谢瓦莱作了一个介绍性的学术报告，随后由一位法国访客——南锡的让·德尔萨特——进行了一系列讲座。听众中有两个人，我是其中之一。当时这些讲座帮助我制定了常系数偏微分算子双曲性的一个内在概念。但在完成的论文中，我发现没有用到分布。
+
+在 1950 年波士顿国际数学大会上，菲尔兹奖授予洛朗·施瓦茨以表彰其分布论。这或许是第一次，也许也是最后一次，该奖授予了一项``软数学''而非某个已知难题的解决。但评奖委员会表现出了令人印象深刻的远见。
+
+当时，分布论在数学家中得到的反响相当冷淡，有时甚至充满敌意。年长学派的分析学家可以开玩笑说：``你的分布也许不错，但只有当你找到一个函数时你才真正高兴。''博赫纳对《分布论》的评论（1952）以沉重而讽刺的结尾收场：``我们复述这一切，意在表明要判定本工作中的一般创新中有多少是分析的甚至是概念的并不容易，而应该通过其具体结果（如我们上面提取的那些）来评价该书的价值；无论如何，让作者产生更多这样的结果吧。''瑞典数学家、调和分析专家阿尔内·伯林在谈到分布和洛朗·施瓦茨时咕哝道：``他没有唯一性定理。''当赫尔曼德在 1955 年答辩其论文（见下文）时，施瓦茨的学生雅克-路易·利翁斯担任赫尔曼德的对手，而他的老师马塞尔·里斯（时年 69 岁）出席了答辩。里斯没有读过论文，担心其中含有太多模糊的分布术语，但利翁斯的开场陈述让他松了一口气：``\emph{\`a la base il y a les in\'egalit\'es de H\"ormander}.''（``基础是赫尔曼德不等式。''）
+
+\section{核定理。两个重要问题}
+
+线性映射 $f \to Kf$ 有时由核 $K(x, y)$ 给出，使得
+\[
+Kf(x) = \int K(x, y)f(y)\,dy, \quad x \in \mathbb{R}^n, \, y \in \mathbb{R}^m.
+\]
+特别地，$K(x, y)$ 可以是 $\mathbb{R}^{n+m}$ 上的一个分布，此时 $K$ 是从 $C_0^\infty$ 到 $\mathcal{D}'$ 的自然连续映射。分布论的一个重要成果——施瓦茨核定理（1950）——说逆命题也成立。原始证明中的拓扑论证后来被大大简化。
+
+早在早期阶段，洛朗·施瓦茨就能在其理论中提出两个重要问题：任意常系数微分算子 $P(D)$ 的基本解的存在性，以及分布除以多项式 $a(x)$ 的问题，即方程 $aS = T$ 的解（其中 $T$ 和 $S$ 是分布）。后来施瓦茨提出了刻画亚椭圆算子的问题，即那些使得 $P(D)u = 0$ 的所有分布解 $u$ 都是无穷可微的常系数偏微分算子 $P(D)$。两个问题都在十年内得到了解决。
+
+莱昂·埃伦普赖斯（1954）和贝尔纳·马尔格朗日（1955）解决了第一个问题，马尔格朗日通过一种特征性的泛函分析方法（现概述如下）解决了它。
+
+第一步是一个不等式
+\[
+|f(0)| \leq \frac{1}{2\pi} \int_0^{2\pi} |P(e^{i\theta})f(e^{i\theta})|\,d\theta,
+\]
+其中 $P(t) = t^m + \cdots$ 是 $m$ 次多项式，且 $f(t)$ 在单位圆盘内解析。为看清这一点，写 $P(t) = \prod(t - a_k)$。则若将每个满足 $|a_k| < 1$ 的因子 $t - a_k$ 替换为 $1/(1 - \bar{a}_k t)$，右边不变。由此得到的无绝对值积分等于 $\prod' a_k f(0)$，其中乘积中的所有 $a_k$ 都有 $|a_k| \ge 1$。因此不等式成立。
+
+现在若 $P(t) = P(t_1, \ldots, t_n) = t_1^m + \cdots$ 是 $m$ 次多变量多项式，且 $F(t)$ 是测试函数 $\varphi(x)$ 的傅里叶变换，上述不等式意味着
+\[
+|F(t)| \leq \frac{1}{2\pi} \int_0^{2\pi} |(PF)(t_1 + e^{i\theta}, t_2, \ldots, t_n)|\,d\theta.
+\]
+于是容易验证
+\[
+|\varphi(0)| \leq \frac{1}{(2\pi)^n} \int_{\mathbb{R}^n} |F(t)|\,dt \leq \varrho(P\varphi), \quad P = P(D),
+\]
+对 $P(D)C_0^\infty$ 上的某个允许半范数 $\varrho$ 成立。因此哈恩-巴拿赫定理表明线性映射 $P\varphi \to \varphi(0)$ 可延拓为一个分布 $T$，使得 $\varphi(0) = T(P\varphi)$，即 $P'T = \delta(x)$，所以 $T$ 是伴随算子 $P'$ 的基本解。
+
+以这种方式构造的基本解不是缓增的，将其实现为函数肯定是无望的。缓增基本解的构造是除法问题的一个特殊情形：当 $P(t) \neq 0$ 为多项式时，证明乘法映射 $\varphi(t) \to P(t)\varphi(t)$ 是缓增测试函数空间上的连续映射。若是这样，则给定缓增分布 $T$ 时，$T(\varphi) = S(P\varphi)$ 定义了一个缓增分布 $S$，它可延拓为另一个这样的分布 $U$，使得 $PU = T$。所涉及的连续性由赫尔曼德（1958）证明，而罗亚谢维奇（1959）证明了对分布而言除以非零解析函数局部上是可能的。
+
+\section{广义函数}
+
+在俄罗斯，分布以``广义函数''的名义在一系列由盖尔范德及其合著者撰写的引人入胜的丛书中讲授。在第一卷（1958, I）中，毫不犹豫地将分布记为像 $f(x)$ 这样的函数符号，目的是给出大量例子。例如，有表示 $Q_+(x)^\lambda$ 的显式分布，其中 $\lambda$ 为实数且 $Q(x)$ 是任意实二次型。一个脚注（第 118 页）有一个大胆的 $\delta$ 函数分解为平面波：
+\[
+\delta(x) = (2\pi)^{-n} \int e^{i(x,\xi)}\,d\xi.
+\]
+这里 $x = (x_1, \ldots, x_n)$ 和 $\xi = (\xi_1, \ldots, \xi_n)$ 是对偶实变量，且 $(x,\xi) = \sum x_k \xi_k$。引入极坐标 $\xi = \theta(\xi)\eta$，其中 $\theta(\xi) > 0$ 是 1 次齐次的，则给出
+\[
+\delta(x) = \frac{(n-1)!}{(2\pi i)^n} \int_{\theta=1} ((x,\eta) - i0)^{-n} \omega(\eta),
+\]
+其中 $\omega(\eta)$ 是一个 $n-1$ 形式，由
+\[
+d\theta(\eta) \wedge \omega(\eta) = d\eta_1 \wedge \cdots \wedge d\eta_n
+\]
+在 $\theta(\eta) = 1$ 上定义。
+
+该系列的第二卷（1958, II）呈现了线性拓扑学，其格言是``不同的问题需要不同的线性空间''。这引出了许多线性空间，例如称为 $K(M_p)$ 的空间，其元素是无穷可微函数 $\varphi$，具有半范数
+\[
+\sup M_p(x) |D^\alpha \varphi(x)|, \quad |\alpha| \leq p,
+\]
+其中权重 $1 \le M_0(x) \le M_1(x)$ 是连续的，且对大的 $x$ 可能为 $+\infty$。同样的半范数应用于解析函数给出空间 $Z(M_p)$。施瓦茨的空间 $\mathcal{S}$ 可以以各种方式修改，还有空间 $W$，其中所有 $\varphi^{(p)}$ 或 $z^p \varphi(z)$ 都具有指数界。在许多情况下，傅里叶变换将一个测试函数空间映射到另一个，因此广义傅里叶变换将一个广义函数对偶空间映射到另一个。在（1958, III）中，这些思想的一些应用被用来产生唯一性结果，类似于热方程的经典结果，适用于常系数偏微分方程和系统的初值问题。
+
+第四卷（1960）处理希尔伯特空间中的广义函数。它以谱理论开始，以高斯测度及其傅里叶变换的理论结束。连接纽带是\textbf{装备希尔伯特空间}理论，它是一个三元组 $\Phi \subset H \subset \Phi'$，其中 $H$ 是一个希尔伯特空间，包含一个连续且稠密嵌入的线性空间 $\Phi$，并包含在其对偶 $\Phi'$ 中，使得 $H$ 的内积充当 $\Phi$ 和 $\Phi'$ 之间的对偶。这种构造在各种 $H$ 具有广义特征函数的情况下非常有用，但``装备希尔伯特空间''这一术语寿命很短。第五卷（1962, V）最后与广义函数的联系不太清晰。它涉及积分几何，例如拉东变换，以及洛伦兹群的酉表示。
+
+这一系列非常有趣的书籍在西方影响不大，但它标志着一个发展：分析学吸收了它所需要的那么多线性空间及其拓扑学理论。这反映在伴随着分布成长起来的那一代数学家的思维中。对他们来说，泛函分析和分布是理所当然的辅助工具。
+
+\section{分布与一般偏微分算子}
+
+回顾过去，20 世纪 40 年代关于高阶微分方程最显著的结果是：赫格洛茨对强双曲微分算子基本解的构造，彼得罗夫斯基对具有解析系数的椭圆方程解解析性的证明，以及他对强双曲系统柯西问题存在性的证明。当时施瓦茨对这些结果表现出浓厚的兴趣，因为他认为分布在未来的一般偏微分算子理论中将发挥重要作用。后来的发展证明他是对的。
+
+马尔格朗日（1955）和赫尔曼德（1955）的博士论文是该领域的第一个全面处理。马尔格朗日系统地使用了分布和施瓦茨的记号，并致力于卷积方程。赫尔曼德使用分布相当稀少，取而代之的是广泛使用平方可积函数。主要部分涉及多变量 $x = (x_1, \ldots, x_n)$ 中偏微分算子 $P(D)$（导数为 $D = \partial / \partial x$）及其特征多项式 $P(\xi)$ 的定义域和值域。在有界开集 $\Omega$ 中，有由对 $(f, P(D)f)$，$f \in C_0^\infty$ 在 $L^2(\Omega) \times L^2(\Omega)$ 中的闭包给出的\textbf{最小定义域}，以及由所有满足 $P(D)f$（作为分布）属于 $L^2(\Omega)$ 的 $f \in L^2(\Omega)$ 组成的\textbf{最大定义域}。利用马尔格朗日的一个不等式（见上文）证明了每个非零 $P(D)$ 在其最小定义域上是可逆的。另一方面，最大定义域似乎刻画了算子。最大定义域允许乘以光滑函数的算子称为\textbf{局部型}的。找到了该条件的一个等价条件，用特征多项式或符号 $P(\xi)$ 表达。若该多项式是完全的（即依赖于所有变量），则该条件是 $P(D)$ 为亚椭圆（即 $P(D)u = 0$ 的所有解 $u$ 都是无穷可微的）的充要条件。
+
+最后一部分处理\textbf{主型算子} $P(D)$，即 $P(\xi)$ 的主部的梯度处处非零的算子。通过一项高超的技巧，证明了若 $P(x, D)$ 具有光滑系数，且 $P(x, \xi)$ 在原点附近具有次数 $m$ 且为实数主型，则
+\[
+\int_{\Omega} \sum_{|\alpha| < m} |D^\alpha u(x)|^2\,dx \leq \text{常数} \int_{\Omega} |P(x, D)u(x)|^2\,dx
+\]
+当 $u \in C_0^\infty(\Omega)$ 且 $\Omega$ 足够接近原点时成立。由此以通常方式推出方程 $P^*(x, D)u = v \in L^2$ 的局部可解性。
+
+在赫尔曼德的综合性著作（1963）中，在偏微分算子理论中系统使用分布的时机已经成熟。它以一章简短的分布论开始，随后引入的概念被理所当然地使用。在这里，分布被用作一种自然工具，问题则是解的结构以及各种边值问题存在性和唯一性的经典问题。
+
+一个核心章节延续了论文中的一个问题——主型算子的满射性。结果表明，先前的结果（见上文）对这类算子并不成立，除非主型是实的或满足特殊条件。该领域的工作使赫尔曼德在 1962 年斯德哥尔摩国际数学大会上获得菲尔兹奖。
+
+在物理学中，分布开始以初等方式被讲授。它们在量子场论中具有重大意义，其中场算子高度奇异，并作为分布获得数学意义（见 Wightman 和 G\AA rding（1965）以及 Wightman 的历史回顾（1996））。
+
+\section{超函数}
+
+作为广义函数，分布是\textbf{超函数}的一个真子集，后者源于佐藤幹夫（1959）的两篇论文。其目标与分布相同，但除此之外似乎没有联系。实轴开区间 $I$ 上的超函数是函数 $f^+$ 和 $f^-$ 的一个等价类，它们在 $I$ 相邻的上半平面和下半平面中的两个开集 $O^+$ 和 $O^-$ 内解析，模去跨过 $I$ 解析的函数。具有解析系数的微分算子在配对 $f^+, f^-$ 上的运算随后被转移到超函数上。当 $f^+(z)$ 和 $f^-(z)$ 在 $z$ 接近 $I$ 的紧部时其增长不超过 $|\Im z|$ 的某个反幂时，该超函数可等同于区间 $I$ 上的一个分布，否则不能。
+
+上述定义因依赖于相邻开集的选择而受到损害，但这一困难可以被消除，并且超函数支集的存在性可以通过使用\textbf{层论}来建立——该工具后来渗透到多复变量非常丰富的发展中（见 Martineau（1960），Sato, Kawai, Kashiwara（1973））。
+
+赫尔曼德（1983a）将复变量替换为一个额外变量中的调和变换，并找到了一个更接近分布定义的替代定义，如下所述。首先考虑 $\mathbb{R}^n$ 的紧子集 $K$ 上的\textbf{解析泛函} $T$ 的空间 $A'(K)$，定义为从整解析函数 $\varphi(z)$ 空间到复数的线性映射，使得对 $K$ 的每个开邻域 $\omega$ 有
+\[
+|T(\varphi)| \leq C_\omega \sup_\omega |\varphi|.
+\]
+若 $X \subset \mathbb{R}^n$ 是有界开集，则 $X$ 上的超函数空间 $B(X)$ 是商空间 $A'(X)/A'(\partial X)$。
+
+我们不打算深入该理论，但超函数在\textbf{微局部分析}中很重要，这是最后一节的主题。
+
+\section{伪微分算子}
+
+伪微分算子理论起源于卡尔德隆和齐格蒙德（1957）对奇异积分的使用，其根源可追溯到米赫林等人的工作。在后来因椭圆系统指标问题的兴趣而激发的发展中，该理论采取了另一种形式，即实现形如 $P(x, D)$，$D = \partial/i\partial$ 的算子，与偏微分算子不同，其特征多项式 $P(x, \xi)$ 不再是多项式（见 Kohn 和 Nirenberg（1965）以及 H\"ormander（1965））。它应当具有使公式
+\begin{equation}\tag{1}
+P(x, D)f(x) = (2\pi)^{-n} \int e^{i(x, \xi)} P(x, \xi)F(\xi)\,d\xi
+\end{equation}
+有意义的性质，其中
+\begin{equation}\tag{2}
+F(\xi) = \int e^{-i(x, \xi)} f(x)\,dx
+\end{equation}
+是函数或分布 $f$ 的傅里叶变换，且左边至少应是一个分布。为适应分布论，$P(x, \xi)$ 应是 $x$ 的 $C^\infty$ 函数，同时作为 $\xi$ 的函数是 $\mathcal{S}$ 和 $\mathcal{S}'$ 的乘子，即它应具有所有阶的有界导数。实现这一目标的一个简单方法是要求
+\[
+P(x, \xi) \sim \sum_{m}^{-\infty} P_k(x, \xi)
+\]
+是项 $P_k$ 的渐近和，其中 $P_k$ 对大的 $\xi$ 是 $k$ 次齐次的。这种构造的代价是 $P(x, D)$ 是模 $C^\infty$ 函数的算子。好处是\textbf{符号演算}：若 $P_m(x, \xi) \neq 0$ 是 $P(x, D)$ 的主部，则乘积 $R(x, D) = P(x, D)Q(x, D)$ 的主部是主部的乘积。更精确地说，$R(x, D)$ 的渐近级数可由 $P(x, D)$ 和 $Q(x, D)$ 的渐近级数计算得到。
+
+如果我们在 (1) 中剥去傅里叶变换，一个伪微分算子表现为一个具有分布核的映射：
+\[
+K(x, y) = (2\pi)^{-n} \int e^{i(x-y,\xi)} P(x, \xi)\,d\xi.
+\]
+当 $x \neq y$ 时，通过分部积分可知 $K(x, y)$ 是无限可微函数。
+
+从上述内容应清楚看出，这种形式的伪微分算子理论是分布论在分析学中的\textbf{次级影响}。六十年代中期关于伪微分算子的开创性论文之后，又有许多其他论文，其中伪微分算子已证明其有用性，并成为一些非常重要分析的框架。
+
+将分布的本质特征推广到 $C^\infty$ 流形上并不困难，随之伪微分算子理论也得到推广。这为流形上椭圆系统指标理论创建了适当的分析框架。
+
+\section{微局部分析}
+
+分布奇性的高频行为是其傅里叶变换的一个基本事实。\textbf{微局部分析}是对函数和分布奇性的高频结构的研究。马斯洛夫（1965）开创了这一研究。超函数的微局部分析也存在，由佐藤（1959）发明，比赫尔曼德（1970）宣布分布微分析的开始早了 11 年——后者作为该理论的\textbf{三阶影响}出现。它使用了分布的概念和具紧支集分布的傅里叶变换概念——两者均由洛朗·施瓦茨引入并倡导。这里只能给出一个概述。
+
+最终分析中，微局部分析的框架是可微流形 $X$ 的余切丛 $T^*(X)$，具有局部坐标 $x, \xi$ 和不变微分形式 $\omega = (dx, \xi)$。但理论必须从 $\mathbb{R}^n$ 开始。
+
+为使傅里叶变换在变量的线性变换下具有合理的不变性，$x$ 变量的线性变换应伴随着 $\xi$ 变量的逆伴随变换，使内积 $(x, \xi)$ 不变。在这种理解下，$(x, \xi)$ 是 $\mathbb{R}^n$ 的余切丛 $T^*$ 上的不变形式。
+
+设 $u$ 是 $\mathbb{R}^n$ 上的分布，且 $f \in C_0^\infty$。简单的论证表明，当 $f$ 被乘积 $fg$（$g \in C_0^\infty$）替换时，$fu$ 的傅里叶变换 $v(\xi)$ 在无穷远处的增长在所有方向上变得更小。因此，当 $f$ 的支集缩到一点 $x$ 时，$\xi$-空间中那些对所有大 $\xi$ 和大 $N$ 都有 $v(\xi) = O(|\xi|^{-N})$ 的开锥集的并集有一个补集 $C(x)$（原点不包括在内）。$C(x)$ 中的成员是重建 $u$ 在 $x$ 附近奇性所必需的高频。当 $C(x)$ 为空集时，分布 $u$ 在 $x$ 附近是无穷可微函数。集合 $C(x)$ 的并集是 $T^*$ 的一个闭子集，称为 $u$ 的\textbf{波前集} $WF(u)$，其中 $C(x)$ 是 $x$ 上的纤维。$WF(u)$ 在 $x$-空间上的投影是 $u$ 的\textbf{奇性支集}，即 $u$ 为无穷可微函数的开集的补集。
+
+一维分布 $\delta(x)$ 和 $1/(x \pm i0)$ 的波前集是最简单的例子。在 $x \neq 0$ 上纤维为空，在 $0$ 上的纤维分别为 $(-1) \cup (1)$、$(1)$ 和 $(-1)$，其中 $\pm 1$ 表示正或负实轴。
+
+当 $P(x, D)$ 是伪微分算子且 $u$ 是分布时，$WF(P(x, D)u) \subset WF(u)$。这由算子的核在对角线外光滑这一事实推出。
+
+若分布 $u(x)$ 与 $x_1$ 无关，则其傅里叶变换支集在 $\xi_1 = 0$ 中且与 $x_1$ 的值无关。这是赫尔曼德的基本\textbf{奇性传播定理}（1970）的最简单例子，该定理如下：若 $P(x, D)$ 是实主型伪微分算子（其主符号 $P_m(x, \xi)$ 是实值的，且其梯度在 $\xi \neq 0$ 时非零），且 $P(x, D)u \in C^\infty$，则 $WF(u)$ 在典范流下不变，该流由
+\[
+dx/dt = \partial P_m(x, \xi)/\partial \xi, \quad d\xi/dt = -\partial P_m(x, \xi)/\partial x
+\]
+定义。主符号 $P_m(x, \xi)$ 在该映射下不变，典范微分形式 $(\xi, dx)$ 在 $P_m(x, \xi) = 0$ 时也不变。
+
+这一结果使微局部分析与哈密顿力学以及一阶偏微分方程特征理论的经典主题产生了惊人的联系。因此上述轨道被恰当地命名为（零）\textbf{双特征线}。
+
+波前集的概念在应用于以下一般形式的振荡积分时非常相关：
+\begin{equation}\tag{3}
+u(x) = \int a(x, \theta) e^{i \lambda(x, \theta)}\,d\theta,
+\end{equation}
+由赫尔曼德（1971）广泛研究。振幅 $a(x, \theta)$ 被假定为光滑函数，其中 $x$ 在 $\mathbb{R}^n$ 的某个开子集中，且 $\theta \in \mathbb{R}^N$。假设对大 $\theta$，有 $\partial_\theta^\alpha \partial_x^\beta a(x, \theta) = O(|\theta|^{m-|\alpha|})$，在 $x$ 中局部一致。相函数 $\lambda(x, \theta)$ 被假定为光滑、实值且关于 $\theta$ 是 1 次齐次的。在 $d\lambda \neq 0$ 的假设下，$u$ 成为一个分布；除非对某个 $\theta$ 有 $\lambda_\theta(x, \theta) = 0$，否则它是 $x$ 的光滑函数。在实践中，振幅 $a(x, \theta)$ 通常是多齐次的，即 $\theta$ 中递减整数齐次项的渐近和，如上述伪微分算子所述。
+
+上述振荡积分的波前集包含在满足 $\lambda_\theta(x, \theta) = 0$ 的配对 $x, \lambda_x$ 的集合中。当相函数是\textbf{正则的}（即微分 $d\lambda_\theta$ 线性无关）时，该方程定义一个\textbf{锥形拉格朗日流形}——$T^*(\mathbb{R}^n)$ 的一个最大维子流形，在其上微分形式 $(\xi, dx)$ 消失。赫尔曼德（1971）的一个重要结果是：具有相同拉格朗日锥形流形的两个具有正则相函数的振荡积分在模去光滑函数后产生相同的分布，至少当振幅的锥形支集很小时成立。
+
+当 (3) 中的相函数 $\lambda$ 具有形式 $\lambda(x, y, \theta)$，$x \in \mathbb{R}^n, y \in \mathbb{R}^m$ 时，积分 $I(x, y)$ 表示所谓\textbf{傅里叶积分算子}的核（H\"ormander（1971））。一般地说，由叶戈罗夫（1969）定理，相应的算子将分布 $u$ 映射到分布 $v$，使得
+\[
+WF(v) \subset C(WF(u)).
+\]
+这里 $C = (x, \xi, y, -\eta)$ 是一个典范关系，使得 $(x, \xi, y, \eta)$ 属于由 $I$ 定义的拉格朗日流形。这一事实使傅里叶积分算子成为微局部分析的一个强大工具，它允许在余切丛中进行混合其两个成分的变量变换。
+
+上述概述的重要结果已成为线性和非线性偏微分方程解的奇性传播与反射的广泛理论的出发点。这一发展是分布论思想的长期影响的结果。此处不能给出细节，读者可参阅赫尔曼德的系列著作（1983a, b），（1985a, b）。
+
+\section*{参考文献}
+\markboth{参考文献}{}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item BANACH S. 1932. \textit{Th\'eorie des op\'erations lin\'eaires}, Monografie Matematyczne, Warszawa, 1932.
+\item BOCHNER S. 1932. \textit{Vorlesungen \"uber Fouriersche Integrale}, Leipzig, 1932.
+\item BOCHNER S. 1952. \textit{Th\'eorie de distributions}（书评）, Bull. Am. Math. Soc. \textbf{58} (1952), 78--85.
+\item CALDER\'ON A. P., ZYGMUND A. 1957. \textit{Singular integrals and differential equations}, Amer. J. Math. \textbf{79} (1957), 901--921.
+\item CARLEMAN T. 1944. \textit{L'int\'egrale de Fourier et les questions qui s'y rattachent}, Publ. Sci. Inst. Mittag-Leffler, Uppsala, 1944.
+\item EGOROV Ju. V. 1969. \textit{The canonical transformations of pseudodifferential operators}, Usp. Mat. Nauk \textbf{24} (1969), no. 5, 235--236.
+\item EHRENPREIS L. 1954. \textit{Solutions of some problems of division}, I, Amer. J. Math. \textbf{76} (1954), 883--903.
+\item FRIEDRICHS K. 1944. \textit{The identity of weak and strong extensions of differential operators}, Trans. Am. Math. Soc. \textbf{55} (1944), 132--151.
+\item GELFAND I., SHILOV G. E. 1962. \textit{Integral geometry and related questions. The theory of representations}, Moscow, 1962.
+\item H\"ORMANDER L. 1955. \textit{On the theory of general partial differential operators}, Acta Math. \textbf{94} (1955), 161--248.
+\item H\"ORMANDER L. 1958. \textit{On the division of distributions by polynomials}, Arkiv f. Mat. \textbf{3} (1958), 555--568.
+\item H\"ORMANDER L. 1963. \textit{Linear partial differential operators}, Springer, 1963.
+\item H\"ORMANDER L. 1965. \textit{Pseudodifferential operators}, Comm. Pure Appl. Math. \textbf{18} (1965), 501--507.
+\item H\"ORMANDER L. 1970. \textit{Linear differential operators}, Actes Int. Congr. Math. Nice, 1970.
+\item H\"ORMANDER L. 1971. \textit{Fourier integral operators I}, Acta Math. \textbf{127} (1971), 79--183.
+\item H\"ORMANDER L. 1983a. \textit{The analysis of linear partial differential operators}, I, Springer, 1983.
+\item H\"ORMANDER L. 1983b. \textit{The analysis of linear partial differential operators}, II, Springer, 1983.
+\item H\"ORMANDER L. 1985a. \textit{The analysis of linear partial differential operators}, III, Springer, 1985.
+\item H\"ORMANDER L. 1985b. \textit{The analysis of linear partial differential operators}, IV, Springer, 1985.
+\item KOHN J. J., NIRENBERG L. 1965. \textit{On the algebra of pseudodifferential operators}, Comm. Pure Appl. Math. \textbf{18} (1965), 269--305.
+\item {\L}OJASIEWICZ Ya. B. 1959. \textit{Sur le probl\`eme de division}, Studia Math. \textbf{18} (1959), 87--136.
+\item MALGRANGE B. 1955. \textit{Existence et approximation des solutions des \'equations aux d\'eriv\'ees partielles et des \'equations de convolution}, Ann. Inst. Fourier (Grenoble) \textbf{6} (1955--56), 283--306.
+\item MARTINEAU A. 1960. \textit{Les hyperfonctions de M. Sato}, S\'em. Bourbaki 1960--61, Expos\'e no. 214.
+\item MASLOV V. P. 1965. \textit{Theory of perturbations and asymptotic methods}, Izd. Mosk. Gos. Univ., Moscow, 1965.
+\item MIHLIN S. G. 1956. \textit{On the multipliers of Fourier integrals}, Dokl. Ak. Nauk SSSR \textbf{109} (1956), 701--703.
+\item SATO M. 1959. \textit{Theory of hyperfunctions}, J. Fac. Sci. Univ. Tokyo, Sect. I, \textbf{8} (1959--60), 139--193, 387--436.
+\item SATO M., KAWAI T., KASHIWARA M. 1973. \textit{Hyperfunctions and pseudo-differential equations}, Lecture Notes in Mathematics, vol. 287, Proceedings of a conference at Katata 1971.
+\item SCHAPIRA P. 1977. \textit{Propagation at the boundary and reflection of analytic singularities of solutions of linear partial differential equations}, Publ. RIMS Kyoto Univ. \textbf{12} Suppl. (1977), 441--453.
+\item SCHAPIRA P. 1981. \textit{Propagation at the boundary of analytic singularities}, Nato Adv. Study Inst. on Sing. in Bound. Value Problems, Reidel Publ. Co., Dordrecht, 1981, pp. 185--212.
+\item SCHWARTZ L. 1945. \textit{G\'en\'eralisation de la notion de fonction, de transformation de Fourier et applications math\'ematiques et physiques}, Ann. Univ. Grenoble \textbf{21} (1945), 57--74.
+\item SCHWARTZ L. 1950. \textit{Th\'eorie des noyaux}, Proc. Int. Congr. Math. Cambridge, 1950, pp. 220--230.
+\item SCHWARTZ L. 1951. \textit{Th\'eorie de distributions}, I, II, Paris, 1950--51.
+\item SCHWARTZ L. 1952. \textit{Transformation de Laplace des distributions}, Comm. S\'em. Math. Univ. Lund, Tome suppl. d\'edi\'e \`a Marcel Riesz (1952), 196--206.
+\item SOBOLEV S. 1936. \textit{M\'ethode nouvelle \`a r\'esoudre le probl\`eme de Cauchy pour les \'equations lin\'eaires hyperboliques normales}, Mat. Sb. \textbf{43} (N.S. 1) (1936), 39--72.
+\item TITCHMARSH T. C. 1937. \textit{Introduction to the theory of Fourier integrals}, Oxford, 1937.
+\item WEYL H. 1940. \textit{The method of orthogonal projection in potential theory}, Duke Math. J. \textbf{7} (1940), 411--444.
+\item WIENER N. 1926. \textit{The operational calculus}, Math. Ann. \textbf{95} (1926), 158--189.
+\item WIENER N. 1932. \textit{Tauberian theorems}, Ann. of Math. \textbf{33} (1932), 1--100.
+\item WIGHTMAN A., G\AA RDING L. 1965. \textit{Fields as operator-valued distributions in relativistic quantum theory}, Arkiv f. fysik \textbf{28} (1965), 149--189.
+\item WIGHTMAN A. 1996. \textit{How it was learned that quantized fields are operator-valued distributions}, Fortschr. Phys. \textbf{2} (1996), 143--178.
+\item ZYGMUND A. 1935. \textit{Trigonometric series}, Dover Publ., 1955.
+\end{enumerate}
+
+
+
+
+\end{document}
