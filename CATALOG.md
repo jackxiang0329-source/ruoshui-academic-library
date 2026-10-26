@@ -17,7 +17,7 @@
 | [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/) | *A Mathematical Space Odyssey: Solid Geometry in the 21st Century* | Claudi Alsina、Roger B. Nelsen | 立体几何与数学可视化 | 十章正文、挑战题及129道解答的中文文字初译完成；88条参考文献、390个原著页码索引条目和两位作者简介均已录入；复杂原图、数学及PDF终审仍待完成。 |
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。 |
-| [《数学不可思议的优雅》](books/steinerberger-unreasonable-elegance-zh/) | *The Unreasonable Elegance of Mathematics* | Stefan Steinerberger | 数学文化、数论趣题、数学思想史、数学方法 | 第5/6批：卷首及第1—15章（原PDF物理页1—169）中文LaTeX初译、累计105道练习已提交Draft PR #39；未合并main。 |
+| [《数学不可思议的优雅》](books/steinerberger-unreasonable-elegance-zh/) | *The Unreasonable Elegance of Mathematics* | Stefan Steinerberger | 数学文化、数论趣题、数学思想史、数学方法 | 第6/6批：卷首及全部19章（原PDF物理页1—222）、125道练习、致谢、310条参考文献、394条原书索引覆盖全书239页；仅文字初译/保真转录完成，Draft PR #39未合并main。 |
 
 ## 二、逐书介绍与资源
 
@@ -174,14 +174,14 @@
 
 **内容简介：** 以数学的优美与形式结构为主线，介绍帕斯卡三角形、整数谜题、元胞自动机、公理与证明、无穷级数、不同的无穷、蒙特卡罗方法、混沌、概率与博弈、匹配及知识边界。原著19章，239页PDF，另有前言、文献和索引。
 
-**翻译进度：** 第5/6批：卷首及第1—15章（原PDF物理页1—169）中文LaTeX初译、累计105道练习已提交Draft PR #39；未合并main。
+**翻译进度：** 第6/6批：卷首及全部19章（原PDF物理页1—222）、125道练习、致谢、310条参考文献、394条原书索引覆盖全书239页；仅文字初译/保真转录完成，Draft PR #39未合并main。
 
-**质检说明：** 已建立E001—E025源级数学/原印勘误与四批回归；第13章存在已确认的原著拓扑共轭和不动点稳定性错误，第15章256格幻方数值精确验算通过；图片与远端XeLaTeX/PDF终验仍未完成。
+**质检说明：** 已建立E001—E035原著勘误及六批源级回归，初译覆盖全部文字；若干原著数学错误已明确修订/提示，史料原图缺失、逐句逐式终校、原书引用与插图授权、完整XeLaTeX/PDF验收尚未通过。
 
 **源文件：** [本书工程](books/steinerberger-unreasonable-elegance-zh/) · [进度台账](books/steinerberger-unreasonable-elegance-zh/progress.md) · [质检记录](books/steinerberger-unreasonable-elegance-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **尚未合并的续译：** [工作 PR](https://github.com/jackxiang0329-source/math_tran/pull/39)
-**说明：** Springer 2025原著仅供私有学习译校，不上传原版PDF；工作分支translation/steinerberger-elegance-zh、草稿PR #39。第6/6批从原版PDF物理第170页第16章继续。
+**说明：** Steinerberger Springer 2025原著仅供私有译校；私有分支translation/steinerberger-elegance-zh及草稿PR #39，不上传原版PDF。下一阶段专注全书Q1—Q6出版质检而非新章初译；索引号码为英文原书页码。
 
 ## 三、后续新增图书的维护方法
 
