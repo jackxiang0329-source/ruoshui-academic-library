@@ -11,7 +11,7 @@
 - [整合PR #40](https://github.com/jackxiang0329-source/math_tran/pull/40) 在 `consolidation/import-legacy-books-2026-10-26` 分支统一归类旧私有仓库 `math-book-translations` 的14个图书工程；**该分支**的目录现有24本，主分支不应被误报为已包含这14本。
 - 旧库714份原始文件中，696份已迁入并按来源Git blob SHA核验；18份历史PDF/ZIP（17 PDF、1 ZIP，约40.50 MiB）保留在原私有仓库，未向公众发布。旧库及其历史未动。
 - 全部14本保留 `.migration-pending`，因此不进入通用PDF自动发布名单；**迁入源码不等于全书数学、中文、图片、版权或XeLaTeX出版验收通过**。
-- [逐书迁移与缺件台账](docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md) · [机读汇总](docs/legacy-translation-inventory-2026-10-26.json) · [逐文件SHA清单](docs/legacy-translation-blobs-2026-10-26.json)。
+- [逐书迁移与缺件台账](docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md) · [TeX依赖预检（入口147处）](docs/LEGACY_TEX_DEPENDENCY_PREFLIGHT_2026-10-26.md) · [机读汇总](docs/legacy-translation-inventory-2026-10-26.json) · [逐文件SHA清单](docs/legacy-translation-blobs-2026-10-26.json)。
 
 ## 全部数学图书统一规范
 
