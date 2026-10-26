@@ -1,8 +1,8 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-10-25。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-10-26。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：10 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：12 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -18,6 +18,8 @@
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。 |
 | [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第6/6批源码初译已入库：第1—9章、习题题干至375、作者提示及书后资料。PDF尚未验收。 |
+| [《实分析与复分析基础》](books/aksoy-real-complex-analysis-zh/) | *Fundamentals of Real and Complex Analysis* | Asuman Güven Aksoy | 实分析、复分析与测度论 | 旧译著库的224个原始源码文件已完整迁入整合分支（额外增加统一入口适配文件）；尚未完成整书出版级复编和数学终验。 |
+| [《伽罗瓦理论导论》](books/hernandez-laszlo-galois-theory-zh/) | *Introduction to Galois Theory* | David Hernandez、Yves Laszlo | 抽象代数、域论与伽罗瓦理论 | 旧译著库的78个原始源码文件已完整迁入整合分支；全书数学终审与正式PDF验收仍未完成。 |
 
 ## 二、逐书介绍与资源
 
@@ -181,6 +183,38 @@
 **源文件：** [本书工程](books/misiewicz-probability-zh/) · [进度台账](books/misiewicz-probability-zh/progress.md) · [质检记录](books/misiewicz-probability-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 私有ElegantBook研读译稿；需进一步核验公式、排版与授权。
+
+### 11. 《实分析与复分析基础》
+
+**英文原名：** *Fundamentals of Real and Complex Analysis*（2024）  
+**原著作者：** Asuman Güven Aksoy  
+**学科方向：** 实分析、复分析与测度论
+
+**内容简介：** 实分析与复分析中文译排工程，含独立 TeX 主稿、插图源码、中文术语、勘误、数学核验和出版质检记录。
+
+**翻译进度：** 旧译著库的224个原始源码文件已完整迁入整合分支（额外增加统一入口适配文件）；尚未完成整书出版级复编和数学终验。
+
+**质检说明：** 已逐文件对比224个Git blob SHA，原稿迁移前后全部一致；文件迁移验证不能替代XeLaTeX整书编译、数学独立复核及版权授权。
+
+**源文件：** [本书工程](books/aksoy-real-complex-analysis-zh/) · [进度台账](books/aksoy-real-complex-analysis-zh/PROGRESS.md) · [质检记录](books/aksoy-real-complex-analysis-zh/QUALITY_PUBLICATION_PASS04_20261026.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 历史来源：math-book-translations/图书翻译/实分析与复分析基础【Aksoy】；原版源目录Git Tree为635288b69c167ba85c953c669ddc67a96ee712f1；没有迁移原仓库的Git提交历史，原仓库保持不变。
+
+### 12. 《伽罗瓦理论导论》
+
+**英文原名：** *Introduction to Galois Theory*（2024）  
+**原著作者：** David Hernandez、Yves Laszlo  
+**学科方向：** 抽象代数、域论与伽罗瓦理论
+
+**内容简介：** 原著第1—13章中文译排工程，含前言、习题与解答、书后资料、分章节 TeX 和出版级质量审核台账。
+
+**翻译进度：** 旧译著库的78个原始源码文件已完整迁入整合分支；全书数学终审与正式PDF验收仍未完成。
+
+**质检说明：** 78个文件的目标目录Git Tree SHA与来源目录完全相同；不代表图形、XeLaTeX整书构建、全书数学证明和版权许可已通过终验。
+
+**源文件：** [本书工程](books/hernandez-laszlo-galois-theory-zh/) · [进度台账](books/hernandez-laszlo-galois-theory-zh/progress.md) · [质检记录](books/hernandez-laszlo-galois-theory-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 历史来源：math-book-translations/图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】；原版源目录Git Tree为18e749ea20dc7ae5e7dfa080cbb8fd3a2bd9b513；原仓库保持不变。
 
 ## 三、后续新增图书的维护方法
 
