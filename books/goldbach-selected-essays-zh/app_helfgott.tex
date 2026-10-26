@@ -1,0 +1,136 @@
+\section{Helfgott 三元哥德巴赫猜想证明概要——Olivier Ramaré}
+
+2014 年，Harald Helfgott 发表了一篇预印本，其中包含了一个证明：每个严格大于 $5$ 的奇数都是三个素数之和。该证明尚待验证，但很可能是正确的。这一证明如今还留有一定余量，这一事实正指向其正确性。本附录的目的就是勾画这一证明，并试图突出其主要论证。关于这一结果的最新逼近，我们应提到：Ming-Chit Liu 与 Tianze Wang 在 2002 年的 [35] 中证明了每个大于 $\exp(3100)$ 的奇数确实都是三个素数之和；而 Terence Tao 在 2014 年的 [60] 中证明了每个大于 $5$ 的奇数都是至多五个素数之和。
+
+我们尽量贴近 Helfgott 证明的记号，以帮助读者跟进，但我们对某些表达式与参数作了简化。所考察的证明遵循 Hardy 与 Littlewood [19] 以及 Vinogradov [66] 所开辟的道路，并在 $N \geq 10^{27}$ 时考虑量
+\begin{equation}
+R_3(N) = \sum_{p_1 + p_2 + p_3 = N} \eta_+\!\left(\frac{p_1}{x}\right)\log p_1\,\eta_+\!\left(\frac{p_2}{x}\right)\log p_2\,\eta^*\!\left(\frac{p_3}{x}\right)\log p_3, \tag{4.1}
+\end{equation}
+其中 $x$ 是一个接近 $N/2$ 的尺度参数，$\eta_+$ 与 $\eta^*$ 是两个 $C^\infty$ 非负光滑函数，其形式经过选择以优化估计。粗略地说，$\eta_+(t)$ 接近
+\[
+t^3\max(0, 2 - t)^3 e^{-(t^2 + 1)/2},
+\]
+且被 $1.08$ 从上界住；而 $\eta^*(t)$ 也含有 $e^{-t^2/2}$ 的部分，但更为复杂，并被 $1.42$ 从上界住。下面是主要定理。
+
+\makeatletter\renewcommand{\thetcb@cnt@theorem}{4.1.1}\makeatother
+\begin{theorem}
+\label{thm:4.1.1}
+若 $N$ 为奇数且大于 $10^{27}$，则
+\[
+R_3(N) \geq \frac{N^2}{5000}.
+\]
+\end{theorem}
+\makeatletter\renewcommand{\thetcb@cnt@theorem}{\thechapter.\arabic{tcb@cnt@theorem}}\makeatother
+
+由上述定理我们推知，每个大于等于 $10^{27}$ 的奇数都是三个素数之和。Harald Helfgott 与 David Platt 在 [25] 中运行的计算表明，区间
+\[
+[7,\ 8.875 \cdot 10^{30}]
+\]
+内的每个奇数都是三个奇素数之和，从而完成了证明。Habiba Kadiri 与 Alyssa Lumley 关于包含素数的显式短区间的论文 [31] 也可导出同样的结果。
+
+定理\ref{thm:4.1.1} 的论证基线，是读者将在 [64, 第 4 章] 以及本书（本书正奉献于该定理的逐步证明）中看到的 Vinogradov 证明。对任意函数 $\eta$，我们引入三角多项式
+\[
+S_\eta(\alpha, x) = \sum_{p \geq 3} \eta\!\left(\frac{p}{x}\right)\log p\,e(\alpha p),
+\]
+并使用一个容易验证的恒等式
+\begin{equation}
+R_3(N) = \int_0^1 S_{\eta_+}(x, \alpha)^2 S_{\eta^*}(x, \alpha)\,e(-N\alpha)\,\dd\alpha. \tag{4.2}\label{eq:ap:2}
+\end{equation}
+
+对正整数 $q$，我们定义 $\mathbb{R}/\mathbb{Z}$ 的如下子集：
+\begin{align*}
+N_{q,\delta,r} = \bigcup_{\substack{1 \leq a \leq q\\ (a, q) = 1}} \left[\frac{a}{q} - \frac{\delta r}{2qx},\ \frac{a}{q} + \frac{\delta r}{2qx}\right]. \tag{4.3}
+\end{align*}
+我们取 $r_0 = 150\,000$ 以及 $Q = (3/4)x^{2/3}$。我们将区间 $[0, 1]$ 分成三个子集。
+
+\textbf{大弧。} 当
+\[
+\alpha \in \bigcup_{q \leq r_0} N_{q, 8, r_0}
+\]
+时，\eqref{eq:ap:2} 中 $S_\eta(\alpha, x)$ 的值由模 $q$ 的等差数列中素数的分布所控制。从显式角度看，并由于 [57] 与 [39]，我们知道获取这一信息的清晰路径在于验证一个部分 Riemann 假设，即证明附着于模 $q$ 的 Dirichlet 特征的 $L$-函数在集合
+\[
+\{1/2 < \beta < 1,\ |\gamma| \leq T_q\}
+\]
+内没有零点 $\rho = \beta + i\gamma$，其中 $T_q$ 为某个固定值。这类计算极为复杂；直到最近，我们也只能粗略地使用 $q \leq 60$ 与 $T_q = 10\,000$。David Platt 在 [45] 中的新算法改变了一切，如今我们可以使用高达 $300\,000$ 的 $q$ 值，并取
+\[
+T_q = \frac{10^8}{q}.
+\]
+Helfgott 不再按照 $p$ 模 $q$ 的剩余类来分解和
+\[
+S_\eta\!\left(\frac{a}{q} + u,\ x\right) = \sum_p \eta\!\left(\frac{p}{x}\right)e(pu)\,e\!\left(\frac{ap}{q}\right),
+\]
+而是回到最初的方法，把限制于乘法群 $(\mathbb{Z}/q\mathbb{Z})^*$ 上的加法特征 $n \mapsto e(an/q)$ 用 Dirichlet 特征表示出来，并使用一个显式公式。这也意味着要控制所用高斯光滑函数的 Mellin 变换，他为此投入了大量精力并取得了成功。以这种方式提取出一个大小为 $x^2$ 量级的主项。
+
+\textbf{小弧。} 我们现在给出其中一个主要步骤的核心。
+
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{4.1.2}\makeatother
+\begin{lemma}
+\label{lem:4.1.2}
+若
+\[
+\alpha = \frac{a}{q} + \frac{\tau}{qQ}, \qquad |\tau| \leq 1,
+\]
+并令 $\delta^* = 2 + |\tau x|$。则对 $q \leq x^{1/3}$，有
+\[
+S_{\eta^*}(\alpha, x) \ll \frac{x\log(\delta^* q)}{\sqrt{\delta^*\,\varphi(q)}}.
+\]
+对 $x^{1/3} \leq q \leq Q$，有
+\[
+S_{\eta^*}(\alpha, x) \ll x^{5/6}(\log x)^{3/2}.
+\]
+\end{lemma}
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{\thechapter.\arabic{tcb@cnt@lemma}}\makeatother
+
+隐含常数都很小。第二部分相当经典，但第一部分包含两个本质的新意：当 $\tau$ 很小时，该上界随着 $q \to \infty$ 趋于零，且不受诸如 $\log x$ 这样的乘性因子所“污染”，而常数仍保持很小。这是首次同时保有两个性质，参见例如 [8] 与 [49]。此外，当 $\tau$ 很大时还会得到额外的节省，而早期的处理都把这一因子当作 $\tau = 0$ 情形的扰动来处理，因而在 $\tau$ 增大时反而变差。我们仅指出，该方法使用了 [63] 的双线性形式，其中当 $q$ 较小时取 $UV = x/\sqrt{q}$。这一引理还需要形如
+\[
+\sum_{n \leq x} \left(\sum_{\substack{d \mid n\\ \mu(d) \neq 0\\ d \leq z}} 1\right)^2 \ll x
+\]
+的估计，其中 $z$ 是 $x$ 的某个幂次。在常数未指定时，这归功于 [11]。Helfgott 所采用的处理依赖于 [51]，而后者又依赖于 [1] 与 [50]。
+
+对 \eqref{eq:ap:2} 的相应处理遵循 [66] 中已有的论证：
+\begin{equation}
+\int_{\alpha \in \mathfrak{m}} S_{\eta_+}(x, \alpha)^2 S_{\eta^*}(x, \alpha)\,e(-N\alpha)\,\dd\alpha \ll \int_0^1 |S_{\eta_+}(x, \alpha)|^2\,\dd\alpha \cdot \max_{\alpha \in \mathfrak{m}} |S_{\eta^*}(x, \alpha)| \ll x^2\log x \cdot \max_{\alpha \in \mathfrak{m}} \frac{|S_{\eta^*}(x, \alpha)|}{x}, \tag{4.4}\label{eq:ap:4}
+\end{equation}
+其中 $\mathfrak{m}$ 是我们称之为小弧的子集。若取 $\mathfrak{m}$ 为大弧的补集，我们只能保证
+\[
+\max_{\alpha \in \mathfrak{m}} \frac{|S_{\eta^*}(x, \alpha)|}{x}
+\]
+小于某个常数，却无法收回 $\log x$ 的损失。Tao 在 [60] 中利用了 [35] 的结论，从而可以假设 $\log x \leq 3100$。这里的界太大了。Helfgott 引入了圆上另一个子集：中间弧。
+
+\textbf{中间弧。} 中间弧的关键是一个如下形式的引理。
+
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{4.2.1}\makeatother
+\begin{lemma}
+\label{lem:4.2.1}
+设 $(\phi_n)$ 是 $\ell^1 \cap \ell^2$ 中的一个序列，且当 $n$ 含有一个不超过 $\sqrt{x}$ 的素因子时 $\phi_n = 0$。设 $Q_0 \geq 10^5$ 满足
+\[
+Q_0 \leq \frac{Q}{20000}, \qquad Q = \frac{\sqrt{x}}{4},
+\]
+且 $Q_0 \leq Q^{3/5}$。则
+\[
+\sum_{q \leq Q_0} \int_{N_{q, 8, Q_0}} \left|\sum_{n \geq 1} \phi_n e(n\alpha)\right|^2 \dd\alpha \leq \frac{\log Q_0 + 1.36}{\log Q + 1.33} \sum_n |\phi_n|^2.
+\]
+\end{lemma}
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{\thechapter.\arabic{tcb@cnt@lemma}}\makeatother
+
+这本质上是 [52, 定理 5] 或更准确地 [48, 定理\ref{thm:5.3}] 的圆法版本。与 \eqref{eq:ap:4} 一样，在我们的情形中范数 $\sum_n |\phi_n|^2$ 的大小为 $x\log x$，可能损失一个 $\log x$，但它被 $1/\log Q$ 所收回。应用分部求和法并利用引理\ref{lem:4.1.2}，我们得到
+\[
+\int_{\alpha \in \mathfrak{m}'} S_{\eta_+}(x, \alpha)^2 S_{\eta^*}(x, \alpha)\,e(-N\alpha)\,\dd\alpha \ll x \cdot \max_{\alpha \in \mathfrak{m}'} \frac{(\log q)\,|S_{\eta^*}(x, \alpha)|}{x},
+\]
+其中
+\[
+\alpha = \frac{a}{q} + \frac{\tau}{qQ},
+\]
+且
+\[
+\mathfrak{m}' = \bigcup_{r_0 < q \leq r_1} N_{q, 8, q},
+\]
+其中 $r_1$ 约为 $x^{4/15}/8$。这还不足以最终得出结论：我们需要的是弧 $N_{q, 8, r_1}$ 而非 $N_{q, 8, q}$，但这正是引理\ref{lem:4.1.2} 中 $\delta^*$ 的增强效应再次发挥作用之处！
+
+\begin{note}
+这一证明中还有另外几项有趣的技术，无法容纳进这篇简短的概要之中。
+\end{note}
+
+\bigskip
+\hfill Olivier Ramaré\\
+\hfill 2015 年 4 月
