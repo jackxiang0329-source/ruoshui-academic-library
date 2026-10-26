@@ -5,9 +5,9 @@
 ## 全库进度
 
 - 源 `图书翻译/` 包含 **14 个项目、714 份原始 Git 文件**。
-- **463 份原始文件已复制并核对 Git blob SHA，251 份仍只在旧仓库**。
-- **3 本**全量复制了来源目录，**4 本**仅部分复制（主要缺大 PDF/ZIP），**7 本**尚未开始。
-- 目标目录共登记 17 个工程（原有 10 个、迁入 7 个）；七本均受 `.migration-pending` 阻断，未经审核不得自动发布。
+- **472 份原始文件已复制并核对 Git blob SHA，242 份仍只在旧仓库**。
+- **3 本**全量复制了来源目录，**5 本**仅部分复制（主要缺大 PDF/ZIP），**6 本**尚未开始。
+- 目标目录共登记 18 个工程（原有 10 个、迁入 8 个）；八本均受 `.migration-pending` 阻断，未经审核不得自动发布。
 
 ## 逐书进度
 
@@ -21,11 +21,12 @@
 | 数学分析中的问题与定理【波利亚】 | [`books/polya-problems-and-theorems-analysis-zh`](../books/polya-problems-and-theorems-analysis-zh/) | 120/123 | 部分复制，旧库保留缺项 |
 | 数学分析原理【Rudin】 | [`books/rudin-principles-analysis-zh`](../books/rudin-principles-analysis-zh/) | 17/23 | 部分复制，旧库保留缺项 |
 
+| 数学分析中的极限级数和连分数积分 | [`books/analysis-limits-series-integrals-zh`](../books/analysis-limits-series-integrals-zh/) | 9/11 | 部分复制，旧库保留缺项 |
+
 ## 仍未迁入的书稿
 
 | 旧目录 | 原文件数 |
 |---|---:|
-| `数学分析中的极限级数和连分数积分` | 11 |
 | `数学分析习题集【Piotr Biler】` | 25 |
 | `数论中未解决的问题` | 29 |
 | `未解决的数学问题` | 6 |
@@ -60,6 +61,11 @@
 - `归档压缩包/数学分析原理【Rudin】.zip`（3687084 字节；Git SHA `e51903fcafabaa37be127a4daecd7ed25ac77fb2`）
 - `数学分析原理.pdf`（1800108 字节；Git SHA `cbfaae82ae26a1dc4761eebc2dfdb257bfa94498`）
 
+
+### 数学分析中的极限级数和连分数积分
+
+- `数学分析中的极限级数和连分数积分.pdf`（1347637 字节；Git SHA `02b491e77e8f08035f7457022b1d30db0a53b9e4`）
+- `数学分析里面的极限级数和连分数积分（英文版）.pdf`（1690904 字节；Git SHA `bb8da211129d924fbccfd94c48327ad1fb35832c`）
 
 ## 合并与发布门禁
 
