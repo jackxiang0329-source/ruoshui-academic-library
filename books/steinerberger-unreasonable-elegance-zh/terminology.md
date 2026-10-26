@@ -161,3 +161,58 @@
 | crackpot index | 狂热者指数 | 15.2，见 Gruenberger [120] |
 
 译文中哲学立场、历史逸事与统计学启发式仍保留原著的陈述口吻，不因术语规范而升格为已核实事实或精确定理。
+
+
+## 第 16—19 章与书末专有术语
+
+| 英文及外语 | 全书统一中文表述 | 来源与注意事项 |
+|---|---|---|
+| law of large numbers | 大数定律 | 第16章，伯努利、切比雪夫两种表述 |
+| expected value / expectation | 期望值／数学期望 | `\mathbb E X`，16.3起 |
+| variance / standard deviation | 方差／标准差 | Var(X) 与 √Var(X) 不混同 |
+| Markov's inequality | 马尔可夫不等式 | 16.8，只对非负变量有效 |
+| Chebychev's inequality | 切比雪夫不等式 | 16.8（英文人名拼法多样） |
+| central limit theorem | 中心极限定理 | 16.9，分布极限 |
+| Gaussian / normal distribution | 高斯分布／正态分布 | 16.9 |
+| Galton board | 高尔顿板 | 16.9 |
+| regression to the mean | 回归均值 | 16.9 |
+| Saint Petersburg paradox | 圣彼得堡悖论 | 16.6，奖金下标 E026 |
+| Allais paradox | 阿莱悖论 | 16.5 |
+| utility function / concavity | 效用函数／凹性 | 16.4 |
+| fair game / RTP | 公平游戏／玩家返还率 | 16.3 |
+| Brownian motion | 布朗运动 | 16.11 |
+| Bachelier | 巴舍利耶 | 16.11，随机金融模型 |
+| Black–Scholes formula | 布莱克—斯科尔斯公式 | 16.11 |
+| optimal transport | 最优运输 | 17.1，蒙日 |
+| Monge | 蒙日 | 17.1 |
+| matching / assignment | 匹配／指派 | 17.1–17.2 |
+| greedy algorithm | 贪心算法 | 17.1 |
+| concave transportation cost | 凹型运输成本 | 17.1 |
+| Gale–Shapley algorithm | 盖尔—沙普利算法 | 17.2 |
+| stable matching / blocking pair | 稳定匹配／阻挡对 | 17.2 |
+| deferred acceptance | 延迟接受（算法） | 17.2 |
+| Borda count | 博尔达计数法 | 17.3 |
+| game theory | 博弈论 | 18章 |
+| prisoners' dilemma | 囚徒困境 | 18.3 |
+| Tit-for-Tat | 以牙还牙策略 | 18.4 |
+| von Neumann minimax theorem | 冯·诺伊曼极小极大定理 | 18.5 |
+| Nash equilibrium | 纳什均衡 | 18.5 |
+| utilitarianism | 功利主义 | 18.6 |
+| Pareto efficiency | 帕累托有效 | 18.7 |
+| egalitarian solution | 平等主义方案 | 18.7 |
+| bargaining solution | 议价／谈判解决方案 | 18.8 |
+| Nash bargaining solution | 纳什议价解 | 18.8 |
+| independence of irrelevant alternatives | 无关选项独立性 | 18.8 |
+| Kalai–Smorodinsky solution | 卡莱—斯莫罗丁斯基方案 | 18.9 |
+| Hilbert's program | 希尔伯特纲领 | 19.2 |
+| incompleteness theorem | 不完备定理 | 19.3，注意数学前提 |
+| continuum hypothesis | 连续统假设 | 19.3，ZFC 相对独立性 |
+| consistency / completeness | 一致性／完备性 | 19.3，不相混淆 |
+| formally undecidable | 形式系统内不可判定 | 19.3 |
+| Diophantine equation | 丢番图方程 | 19.4 |
+| Matiyasevich theorem | 马季亚谢维奇定理 | 19.4，与Hilbert第10问题 |
+| acknowledgment | 致谢 | 原书物理223页，权利声明不可随意删改 |
+| references | 参考文献 | 310条，保留原语言数据 |
+| person index (source pagination) | 原书人名索引（原书页码） | 394条，不是中文版实际页码 |
+
+全书最终出版前仍需统一中文音译、术语、希腊/拉丁词尾、数学变量字体，并逐项对照原版引文；“初步统一”不是出版社终审完成。
