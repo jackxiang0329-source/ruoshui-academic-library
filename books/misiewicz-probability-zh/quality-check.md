@@ -450,3 +450,13 @@
 - 新的GitHub check-runs证据：Misiewicz run40270636415 job121402494719、目录run40270636412 job121402494692、通用发现run40270636428 job121402494541各有2条annotations，且仍是steps=0，未分配到可确认的runner。当前连接器拒绝读取annotations正文，不能断言是账户限额、配置策略还是其他原因。已更新排障手册qa/github-actions-build-runbook.md，提交3faa9317525238ee21e3fd0bd00d93378709ca77。
 - 交叉核实xu-cheng/latex-action v4公开action.yml，其root_file、working_directory、latexmk_use_xelatex、extra_system_packages、os字段实际存在，未发现使用了不存在的输入名。
 - 仍无XeLaTeX成功日志、PDF artifact或整书PDF逐页视觉验收，不将源码静态核验或run触发冒称编译成功。未在本地生成交付物；英文原著页码索引尚未变为中文动态页码索引，例7.4数论疑点及375题全量独立求解未完成，出版传播授权未核。
+
+
+## 出版前全书习题编号专项预检09｜2026-10-26
+
+- 独立报告：qa/publication-preflight-09.md；新增报告提交SHA：7e2aa568f537fd2910a83336587c471b4915b823。
+- 修改前已读取main的round-1—6、数学二审01—06、出版预检07—08、quality-check.md、progress.md、各待检TeX；用户上传210页英文原著PDF物理第23页的正文题号27、28、30、30、31、32、33，与物理第188页作者提示第29号「开矩形」题、第30号「集合族」题交叉确认。
+- **习题29/30重号订正**：已将中文chapters/ch02-1.tex中的开矩形题校正为第29题，下一题仍为30，正文保留原著双30译校注；提交04fd9547fd47dccd7d293bb1ccc97ac961900d1f。原版首轮报告维持历史原状，quality-check.md中旧状态M-004、M-066已更新，提交0b8b08678a84dc8758622e45e01ec12119e10270。
+- **375题全书编号静态核查**：原检查脚本只涵盖第5—8章；现列出36个习题组（33份独立exercises文件+第2.1—2.3节3组嵌入正文习题），逐组检查首号、最外层条目数及1—375唯一连续序列。第1章26题、第2章118题、第3章78题、第4章33题、第5章46题、第6章34题、第7章19题、第8章21题，合计375。源码提交14e5e8066b4b6e4c84c02fe44fa5101682cf4830；这是GitHub回读及独立源文本核验，**不是**runner实际执行Python的日志，也不是375题独立全部求解。
+- **远端CI状态**：新提交触发的Misiewicz Actions运行40271548861、40271664894、40271802222均failure，runner_id=null、steps=0、artifact=0。未获XeLaTeX成功证据；还需从Actions网页取得系统注释正文，排查runner或账户层面的真实原因。
+- **持续阻断**：PDF真正编译、逐页视觉验收与中文动态索引未完成；第7章例7.4未终核；译著公开发行传播授权未确认。没有在本地生成交付物。
