@@ -119,6 +119,20 @@ text = "\n".join(strip_comments(p.read_text(encoding="utf-8")) for p in alltex)
 for candidate in [ROOT / "main.tex", ROOT / "cover-design.tex", *alltex]:
     check_local_tex_syntax(str(candidate.relative_to(ROOT)), candidate.read_text(encoding="utf-8"))
 
+# Publication-facing content must not contain internal QA workflow directions.
+# Keep mathematically necessary editorial notes; scan rendered text only, not
+# TeX comments or separate QA files.
+DRAFT_PROCESS_PHRASES = (
+    "见质检台账", "见质量台账", "本轮尚未", "尚待核验",
+    "留待下一轮", "本次质检", "译稿待核", "草稿占位",
+    "等待终审", "后续五批", "不把它当成已核验",
+)
+for candidate in [ROOT / "main.tex", ROOT / "cover-design.tex", *alltex]:
+    visible_source = strip_comments(candidate.read_text(encoding="utf-8"))
+    for phrase in DRAFT_PROCESS_PHRASES:
+        if phrase in visible_source:
+            fail(f"{candidate.relative_to(ROOT)}: publication text contains QA phrase {phrase!r}")
+
 for env in ("proof", "enumerate", "description", "figure", "tikzpicture", "array", "aligned", "cases", "gathered", "equation"):
     starts = len(re.findall(r"\\begin\{" + env + r"\}", text))
     ends = len(re.findall(r"\\end\{" + env + r"\}", text))
