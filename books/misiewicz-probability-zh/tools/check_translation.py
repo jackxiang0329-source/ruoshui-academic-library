@@ -139,43 +139,109 @@ for required in ("thm:5-3", "thm:5-6", "lem:5-14", "thm:6-4", "thm:6-8", "thm:6-
     if required not in labels:
         fail(f"Missing required theorem label: {required}")
 
-EXPECTED = {
-    "ch05-1-exercises.tex": (256, 18),
-    "ch05-2-exercises.tex": (274, 7),
-    "ch05-3-exercises.tex": (281, 13),
-    "ch05-4-exercises.tex": (294, 8),
-    "ch06-1-exercises.tex": (302, 14),
-    "ch06-2-exercises.tex": (316, 6),
-    "ch06-3-exercises.tex": (322, 8),
-    "ch06-4-exercises.tex": (330, 6),
-    "ch07-1-exercises.tex": (336, 3),
-    "ch07-2-exercises.tex": (339, 6),
-    "ch07-3-exercises.tex": (345, 10),
-    "ch08-1-exercises.tex": (355, 6),
-    "ch08-3-exercises.tex": (361, 6),
-    "ch08-4-exercises.tex": (367, 9),
-}
-count_sum = 0
-for filename, (start, count) in EXPECTED.items():
-    s = read_tex("chapters/" + filename)
-    start_match = re.search(r"\\begin\{enumerate\}\[[^\]]*start=(\d+)", s)
-    if not start_match or int(start_match.group(1)) != start:
-        fail(f"{filename}: expected start {start}")
+# Complete exercise inventory, including exercises embedded in §§2.1–2.3.
+# (filename, first printed number, number of top-level problems)
+EXERCISE_GROUPS = [
+    ("ch01-exercises.tex", 1, 26),
+    ("ch02-1.tex", 27, 7),  # manually labelled description items
+    ("ch02-2.tex", 34, 6),
+    ("ch02-3.tex", 40, 11),
+    ("ch02-4-exercises.tex", 51, 3),
+    ("ch02-5-exercises.tex", 54, 30),
+    ("ch02-6-exercises.tex", 84, 13),
+    ("ch02-7-exercises.tex", 97, 16),
+    ("ch02-8-exercises.tex", 113, 14),
+    ("ch02-9-exercises.tex", 127, 12),
+    ("ch02-10-exercises.tex", 139, 6),
+    ("ch03-1-exercises.tex", 145, 9),
+    ("ch03-2-exercises.tex", 154, 10),
+    ("ch03-3-exercises.tex", 164, 7),
+    ("ch03-4-exercises.tex", 171, 13),
+    ("ch03-6-exercises.tex", 184, 14),
+    ("ch03-7-exercises.tex", 198, 25),
+    ("ch04-1-exercises.tex", 223, 6),
+    ("ch04-2-exercises.tex", 229, 11),
+    ("ch04-3-exercises.tex", 240, 6),
+    ("ch04-4-exercises.tex", 246, 5),
+    ("ch04-5-exercises.tex", 251, 5),
+    ("ch05-1-exercises.tex", 256, 18),
+    ("ch05-2-exercises.tex", 274, 7),
+    ("ch05-3-exercises.tex", 281, 13),
+    ("ch05-4-exercises.tex", 294, 8),
+    ("ch06-1-exercises.tex", 302, 14),
+    ("ch06-2-exercises.tex", 316, 6),
+    ("ch06-3-exercises.tex", 322, 8),
+    ("ch06-4-exercises.tex", 330, 6),
+    ("ch07-1-exercises.tex", 336, 3),
+    ("ch07-2-exercises.tex", 339, 6),
+    ("ch07-3-exercises.tex", 345, 10),
+    ("ch08-1-exercises.tex", 355, 6),
+    ("ch08-3-exercises.tex", 361, 6),
+    ("ch08-4-exercises.tex", 367, 9),
+]
+
+def count_exercise_items(filename):
+    src = read_tex("chapters/" + filename)
+    if filename.startswith("ch02-") and not filename.endswith("-exercises.tex"):
+        marker = r"\subsection{习题}"
+        if marker not in src:
+            fail(f"{filename}: exercise subsection not found")
+            return 0, []
+        src = src.split(marker, 1)[1]
+
+    if filename == "ch02-1.tex":
+        match = re.search(
+            r"\\begin\{description\}(?:\[[^\]]*\])?(.*?)\\end\{description\}",
+            src, re.S,
+        )
+        if not match:
+            fail(f"{filename}: numbered exercise description missing")
+            return 0, []
+        numbers = [int(x) for x in re.findall(r"\\item\[(\d+)\.\]", match.group(1))]
+        return len(numbers), numbers
+
+    first = re.search(r"\\begin\{enumerate\}(\[[^\]]*\])?", src)
+    if not first:
+        fail(f"{filename}: enumerated exercise list missing")
+        return 0, []
+    options = first.group(1) or ""
+    explicit_start = re.search(r"\bstart\s*=\s*(\d+)", options)
+    item_start = int(explicit_start.group(1)) if explicit_start else 1
+
     depth = 0
-    actual = 0
-    for token in re.finditer(r"\\begin\{enumerate\}|\\end\{enumerate\}|\\item(?=\s|\[)", s):
-        match = token.group()
-        if match.startswith(r"\begin"):
+    count = 0
+    for token in re.finditer(r"\\begin\{enumerate\}|\\end\{enumerate\}|\\item(?=\s|\[)", src):
+        value = token.group()
+        if value.startswith(r"\begin"):
             depth += 1
-        elif match.startswith(r"\end"):
+        elif value.startswith(r"\end"):
             depth -= 1
+            if depth < 0:
+                fail(f"{filename}: exercise enumerate closes without opening")
+                depth = 0
         elif depth == 1:
-            actual += 1
+            count += 1
     if depth:
-        fail(f"{filename}: unclosed enumerations")
-    if actual != count:
-        fail(f"{filename}: expected {count} problems, got {actual}")
-    count_sum += actual
+        fail(f"{filename}: exercise enumerate remains open (depth={depth})")
+    return count, list(range(item_start, item_start + count))
+
+all_exercise_numbers = []
+expected_next = 1
+for filename, start, expected_count in EXERCISE_GROUPS:
+    if start != expected_next:
+        fail(f"Exercise inventory gap: expected first {expected_next}, got {start} in {filename}")
+    actual_count, actual_numbers = count_exercise_items(filename)
+    if actual_count != expected_count:
+        fail(f"{filename}: expected {expected_count} top-level problems, got {actual_count}")
+    expected_numbers = list(range(start, start + expected_count))
+    if actual_numbers != expected_numbers:
+        fail(f"{filename}: expected numbers {start}–{start + expected_count - 1}; got {actual_numbers}")
+    all_exercise_numbers.extend(actual_numbers)
+    expected_next = start + expected_count
+
+if all_exercise_numbers != list(range(1, 376)):
+    fail("Exercise numbering is not the exact uninterrupted sequence 1–375")
+count_sum = len(all_exercise_numbers)
 
 
 END_MATTER = [
@@ -210,5 +276,5 @@ if ERRORS:
     for err in ERRORS:
         print("  -", err)
     sys.exit(1)
-print(f"Static check OK; {len(SEEN)} included files, {len(labels)} labels, {count_sum} exercises in batches 4–5, plus book-end documents.")
+print(f"Static check OK; {len(SEEN)} included files, {len(labels)} labels, all {count_sum} exercises numbered 1–375, plus book-end documents.")
 print("This is not an XeLaTeX or PDF quality certificate.")
