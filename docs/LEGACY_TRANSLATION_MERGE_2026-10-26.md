@@ -60,3 +60,22 @@
 
 机读SHA核验与缺件信息：[`legacy-translation-inventory-2026-10-26.json`](legacy-translation-inventory-2026-10-26.json)。
 
+
+## 本轮增量：清单交叉校验与发布门禁（2026-10-26）
+
+- 在整合分支新增并强化 `scripts/verify_legacy_migration.py`，将逐书汇总台账与714条逐文件 Git blob 来源清单按项目、相对路径、状态、字节数和SHA交叉对账；检测重复目标、路径逃逸、缺少独立工程文件、遗漏待审标记及迁移状态回退。
+- `scripts/verify_legacy_translation_sha.py` 继续负责对**已在目标树里的696份文件**实际计算 Git blob SHA。两份脚本职责不同：清单内部一致性不能替代字节哈希校验，字节哈希通过也不能替代数学/版权/排版终审。
+- 新增 `scripts/test_legacy_migration.py`，对错误SHA、误删发布门禁、数量漂移、重复目标和非法路径等问题设计回归测试；已加入 `.github/workflows/book-catalog.yml`，使相应清单、检查脚本或工作流发生变化时触发 PR 校验。
+- 经连接的GitHub工具直接对两份JSON进行独立比对：14个项目映射、714份记录、696份已迁、18份仅存旧库，**未发现清单间差异**。此外直接逐一读取了14本的 `.migration-pending` 和 `main.tex`，两类文件在目标分支中均为14/14。
+- 尚在来源仓库留存的18份归档由**17个PDF与1个ZIP**组成，合计42,463,928字节（约40.50 MiB）。这不是缺失的章节TeX；迁入与否须遵守版权与内部保存策略，**不得因“凑齐714”而自动公开或发布这些文件**。
+- GitHub Actions `Check book catalog` 的最新已查看运行编号 `40333139184` 为 `failure`，该作业的 `steps=null`、`logs_url=null`。故本轮不能宣称Python单测、全部Git blob SHA计算、XeLaTeX或PDF验收在Runner上成功。
+- PR #40维持Draft。解除 `.migration-pending` 必须逐书留存数学与原文复核、中文校审、可复现构建、PDF视觉审阅、图像/原著权利审查和审核记录；不能因迁移台账一致就解锁正式Release。
+
+下一次可执行检查：
+```bash
+python3 -m unittest discover -s scripts -p 'test_legacy_migration.py'
+python3 scripts/verify_legacy_migration.py
+python3 scripts/verify_legacy_translation_sha.py
+python3 scripts/update_book_catalog.py --check
+```
+
