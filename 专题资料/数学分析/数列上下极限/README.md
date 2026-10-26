@@ -1,25 +1,21 @@
 # 数学分析中的数列上下极限
 
-A4 中文数学分析讲义，使用 XeLaTeX 和项目内的 `elegantbook.cls` 编译；该类文件是自包含的 Elegant 风格实现，并非官方 ElegantBook。
+A4 中文数学讲义。项目采用随附的自包含 Elegant 风格类文件 `elegantbook.cls`（不是官方 ElegantBook）。
 
-本目录包含：
+## 文件
 
-- `数学分析中的数列上下极限.tex`：完整数学正文和 45° 斜体水印
-- `elegantbook.cls`：独立编译所需的本地类文件
-- `数学分析中的数列上下极限.pdf`：编译后的 16 页讲义（由 GitHub Actions 自动生成）
+- [PDF 正式讲义](./数学分析中的数列上下极限.pdf)（16 页）
+- [XeLaTeX 主源码](./数学分析中的数列上下极限.tex)
+- [编译模板类文件](./elegantbook.cls)
+
+PDF 已作为二进制文件直接纳入本仓库，与交付版的 Git 对象哈希一致。
 
 ## 编译
 
-需安装 XeLaTeX、latexmk、ctex、TikZ、tcolorbox、cleveref、Noto CJK / Noto Serif、Lato 等依赖。运行：
+需有 XeLaTeX、latexmk、ctex、TikZ、tcolorbox、cleveref，以及 Noto Serif、Noto Serif CJK SC、Noto Sans CJK SC、Lato 等字体。将以上三个文件放在同一文件夹，执行：
 
 ```bash
 latexmk -xelatex -interaction=nonstopmode -halt-on-error '数学分析中的数列上下极限.tex'
 ```
 
-GitHub Actions 工作流 `.github/workflows/build-limsup-pdf.yml` 在源码或模板变更后编译 PDF，并提交到相同目录。
-
-## 内容
-
-数列上下极限定义与子列刻画、基本性质、运算法则、连续单调映射、根值—比值不等式、斯托尔茨不等式，以及教材第 4、5 题的证明。
-
-水印：公众号：三千弱水杂谈。
+讲义包含数列上下极限定义与子列刻画、运算法则、根值—比值和广义斯托尔茨不等式，以及教材第 4、5 题的完整证明。全书使用 45° 居中水印：“公众号：三千弱水杂谈”。
