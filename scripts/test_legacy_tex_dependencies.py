@@ -80,6 +80,46 @@ class LegacyTexDependencyTests(unittest.TestCase):
         self.assertEqual(result["blocking_count"], 0)
         self.assertEqual(result["scanned_tex_files"], 2)
 
+    def test_newfontfamily_captures_font_not_command(self):
+        self.write("main.tex", r"""
+\documentclass{elegantbook}
+\newfontfamily{\cyrillicfont}{Times New Roman}
+\newfontfamily\secondaryfont{Liberation Serif}
+""")
+        result = audit_book(self.project)
+        self.assertIn("Times New Roman", result["fonts"])
+        self.assertIn("Liberation Serif", result["fonts"])
+        self.assertNotIn(r"\cyrillicfont", result["fonts"])
+        self.assertEqual(len(result["portability_warnings"]), 1)
+        self.assertEqual(result["portability_warnings"][0]["value"], "Times New Roman")
+
+    def test_windows_font_warning_is_not_a_blocking_failure(self):
+        self.write("main.tex", r"""
+\documentclass{ctexbook}
+\setmainfont{Times New Roman}
+\input{chapters/one}
+""")
+        self.write("chapters/one.tex", "Plain chapter text.")
+        result = audit_book(self.project)
+        self.assertEqual(result["blocking_count"], 0)
+        self.assertEqual(len(result["portability_warnings"]), 1)
+
+    def test_custom_page_format_is_reported_not_forced_to_a4(self):
+        self.write("main.tex", r"""
+\documentclass{ctexbook}
+\usepackage[paperwidth=170mm,paperheight=240mm]{geometry}
+""")
+        result = audit_book(self.project)
+        self.assertIn("custom-paper", result["page_format_hints"])
+        self.assertNotIn("a4paper", result["page_format_hints"])
+        report = audit(self.root, {"books": [{"target": "books/fixture-book"}]})
+        self.assertEqual(report["summary"]["books_with_custom_page_size"], 1)
+
+    def test_a4_detection(self):
+        self.write("main.tex", r"\documentclass[a4paper]{article}")
+        result = audit_book(self.project)
+        self.assertIn("a4paper", result["page_format_hints"])
+
     def test_summary_counts_and_separation(self):
         self.write("main.tex", r"\input{chapters/one}" + "\n")
         self.write("chapters/one.tex", "No further includes")
