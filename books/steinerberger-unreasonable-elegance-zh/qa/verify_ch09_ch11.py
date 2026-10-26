@@ -68,6 +68,14 @@ def test_ch11() -> None:
         tail_exponent = factorial(n + 1)
         assert tail_exponent - d*q_exponent > 100
 
+
+    # Source p.133: power tower denominators, left-to-right series but
+    # right-associative exponentiation within each denominator.
+    assert 2**2 == 4
+    assert 3**(3**3) == 7625597484987
+    assert 4**(4**4) == 2**512  # exponent of the outermost 4
+    # Full 4^(4^(4^4)) is intentionally not materialized in RAM.
+
     # Telescoping identity for finite powerset-style reasoning not needed.
     for n in range(2, 30):
         identity = sum(Fraction(1, k*(k+1)) for k in range(1, n+1))
@@ -104,6 +112,12 @@ def test_tex_sources() -> None:
     # Explicitly noted source/assumption audit markers must remain present.
     assert "非零" in (ROOT/"chapters/ch11b.tex").read_text(encoding="utf-8")
     assert "选择原则" in (ROOT/"chapters/ch11c.tex").read_text(encoding="utf-8")
+    liouville=(ROOT/"chapters/ch11c.tex").read_text(encoding="utf-8")
+    assert r"\label{eq:liouville-power-towers}" in liouville
+    for fragment in (r"\frac{1}{2^2}",r"\frac{1}{3^{(3^3)}}",
+                     r"\frac{1}{4^{(4^{(4^4)})}}"):
+        assert fragment in liouville, fragment
+    assert "待核验公式记录" not in liouville
 
 
 if __name__ == "__main__":
