@@ -158,25 +158,56 @@ $\sum_{k=1}^na_k=b_n$，由引理~7.10，得
 P\left\{\lim_{n\to\infty}\frac1n
 \sum_{k=1}^n(X_k-EX_k)=0\right\}=1.
 \]
-\emph{译校注：原书定理陈述的首句未显式写“独立”，但证明使用独立性与 Lévy–Ottaviani 不等式；在数学上需补充该前提。}
+\emph{译校注：原书定理陈述没有写出变量独立性，但证明实际使用独立性；
+仅有上述方差级数收敛而无独立性时，结论未必成立。}
 \begin{proof}
-由克罗内克引理，只需证明级数
+令
 \[
-\sum_{k=1}^\infty\frac{X_k-EX_k}{k}
+Y_k=\frac{X_k-EX_k}{k},\qquad
+S_n=\sum_{k=1}^nY_k,\quad S_0=0.
 \]
-几乎必然收敛。设其部分和为 $S_n$。独立性和 Lévy–Ottaviani 最大不等式给出
+各 $Y_k$ 独立、中心化，且
+$\sum_{k=1}^{\infty}\operatorname{Var}Y_k
+=\sum_{k=1}^{\infty}\operatorname{Var}X_k/k^2<\infty$。
+由克罗内克引理，只须证明 $\sum_{k=1}^{\infty}Y_k$ 几乎必然收敛。
+
+对 $m\ge n$ 及 $\varepsilon>0$，由\textbf{柯尔莫哥洛夫最大不等式}，
 \[
-P\left(\max_{1\le j\le m}|T_j|>\varepsilon\right)
-\le3\max_{1\le j\le m}P(|T_j|>\varepsilon/3)
+\begin{aligned}
+P\left\{\max_{n\le k\le m}
+\left|\sum_{j=n}^kY_j\right|\ge\frac{\varepsilon}{2}\right\}
+&\le\frac4{\varepsilon^2}
+\operatorname{Var}\left(\sum_{j=n}^mY_j\right)\\
+&=\frac4{\varepsilon^2}
+\sum_{j=n}^m\frac{\operatorname{Var}X_j}{j^2}.
+\end{aligned}
 \]
-（其中 $T_j$ 为独立随机变量的部分和）。结合切比雪夫不等式、独立变量方差可加性，对尾部部分和得到
+又对任意 $k,\ell\ge n$，
+$|S_k-S_\ell|
+\le|S_k-S_{n-1}|+|S_\ell-S_{n-1}|$。
+因此令 $m\to\infty$，利用事件的从下连续性可得
 \[
-P\left(\sup_{k,\ell\ge n}|S_k-S_\ell|>\varepsilon\right)
-\le\frac{108}{\varepsilon^2}
-\sum_{j=n}^{\infty}\frac{\operatorname{Var}X_j}{j^2}.
+P\left\{\sup_{k,\ell\ge n}|S_k-S_\ell|>\varepsilon\right\}
+\le\frac4{\varepsilon^2}
+\sum_{j=n}^{\infty}\frac{\operatorname{Var}X_j}{j^2}
+\longrightarrow0.
 \]
-右端随 $n\to\infty$ 趋于零。这说明部分和列满足几乎必然的柯西条件，因此级数几乎必然收敛；再应用克罗内克引理即得结论。
+对每个 $\varepsilon>0$，左侧所涉及的事件随 $n$ 递减；
+由概率的从上连续性可知
+\[
+P\left\{\bigcap_{n=1}^{\infty}
+\left\{\sup_{k,\ell\ge n}|S_k-S_\ell|>\varepsilon\right\}\right\}=0.
+\]
+令 $\varepsilon$ 依次取 $1,1/2,\ldots$ 并使用可列并，
+得 $(S_n)$ 几乎处处满足柯西准则，从而几乎必然收敛。
+最后对几乎处处收敛的级数
+$\sum_{k=1}^{\infty}(X_k-EX_k)/k$ 应用克罗内克引理，
+即得结论。
 \end{proof}
+\emph{译校注：原著在本证明中一度将 $S_n$ 定义为未加权的中心化和，
+却随即使用加权级数的柯西判别，并在尾部概率估计中漏写 $j^{-2}$。
+这里统一使用加权部分和与带权方差尾和，
+改由柯尔莫哥洛夫最大不等式给出直接估计，避免依赖原式中的 $108$ 常数。}
 
 \noindent\textbf{定理 7.13（第二柯尔莫哥洛夫强大数定律）}\label{thm:7-13}
 若随机变量 $X_1,X_2,\ldots$ 相互独立且同分布，且存在有限期望
