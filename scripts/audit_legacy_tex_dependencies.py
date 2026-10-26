@@ -137,6 +137,7 @@ def audit_book(project: Path) -> dict:
         for hint in directory_hints(text):
             if hint not in search_dirs:
                 search_dirs.append(hint)
+        fonts_before = set(result["fonts"])
         for regex, field in ((CLASS, "classes"), (PACKAGES, "packages"),
                              (FONT, "fonts"), (NEW_FONT, "fonts")):
             for match in regex.finditer(text):
@@ -145,7 +146,7 @@ def audit_book(project: Path) -> dict:
                     if value and value not in result[field]:
                         result[field].append(value)
         display_path = str(source.relative_to(project))
-        for font in result["fonts"]:
+        for font in set(result["fonts"]) - fonts_before:
             if font.lower().strip() in WINDOWS_FONT_NAMES:
                 warning = {
                     "file": display_path, "kind": "font-availability",
