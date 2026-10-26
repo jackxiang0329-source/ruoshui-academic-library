@@ -320,3 +320,15 @@
 - **印刷排版源码**：main.tex增强双面A4浮动体/脚注间距与PDF书签编号、展开层次，提交532bdb65c4167ae4fdfd6088e8c1e53539bf5b62。
 - **守门检查**：新增tools/check_publication_language.py，检查正文可打印部分的编辑流程标记（忽略TeX注释），提交424adfcb92b41371afa44a93c217ec4293461817；接入Actions工作流提交00addd72f4d2ab33a3bfe48dcf4186b8a8f076e2。
 - **未完成验收**：截至本次没有新版真实XeLaTeX成功日志、无可目视校验PDF、中文动态索引不完整、375题并未全量独立演算、原著例7.4特殊数论断言另留未决、翻译出版授权未核实。严格区别“源文件正式化改进”和“PDF已达到出版要求”。未在本地生成交付物。
+
+
+## 出版编辑专项10｜2026-10-26：LaTeX封面、术语、书稿用语及双面A4排版
+
+- 独立报告：qa/publication-design-10.md，创建提交SHA 572aa0819dade3aba488e9de72f1982de89dfa66。按流程先回读六轮qa、数学专项01—06、出版预检07—09、quality-check.md、progress.md、封面、main.tex、术语表和章节。
+- 封面：深蓝+暖金原创新A4 LaTeX/TikZ封面，正态密度矢量曲线、双线书脊、中文主标题/作者和英文书名，不暗示出版社系列授权。最新封面修订SHA 46d1d974f7629005cfc8f6573b6e86dcaa0d767b。
+- **独立封面已实编译**：本地标准book+xeCJK/Noto Serif CJK SC+TikZ测试外壳实际XeLaTeX连续两遍成功，生成A4一页PDF（595.28×841.89pt，约72KiB），渲染PNG审视底色、曲线、中文主标题和英文页脚无裁剪。该PDF/PNG/TeX快照已在当前对话供用户查看。它**不是整本ElegantBook中文译稿编译成功**，不可混同。
+- 正文稿态语言：逐份读取chapters目录82份TeX，排查QA/草稿过程用语；修正多处可见编辑指令，重要数学勘误和成立条件继续保留。检查器新增印刷正文内部QA语句的静态拦截，提交49b7c0e04807221527e7bb5c496bb11eb48ec38e，尚未在GitHub Actions的Runner执行。
+- 第7章例7.4：教学例证改用严格可证的二进制打字机序列，避免将尚未证实的无理旋转收缩目标命中断言当既定事实，并公开注明与原著例证不是逐字对应。两次提交fb5b6578152037f6f182eea397c8cd5184eb92e3、6beeebca2d00876c49c1384e35ce127901516d5e。
+- 术语：glossary.md去除分批报告式标题，形成正式中英术语规范，提交4fdf0885e761df989fdc590df5aca3a5bb9918ff；notation-and-terms.tex统一博雷尔σ-域、连接函数（Copula）等说明，提交dceb1d9872f6ab8f3d07df26abb0ab97828995b2；全82份正文进行指定术语检索，同义定义句不机械替换。
+- 版式：main.tex补充双面A4浮动体、脚注间距与有编号PDF书签设置，提交532bdb65c4167ae4fdfd6088e8c1e53539bf5b62；其他习题及提示去掉内部QA句，详细SHA见独立报告。
+- 当前实况：最新查到Misiewicz Actions run40279755664仍failure、runner_id=null、steps=0、artifact=0，尚无**整书**XeLaTeX成功日志、完整版PDF或逐页视觉验收。中文动态索引、复杂图形、数学排版和翻译公开发行授权均未终验。不得因单页封面编译通过声称全书出版要求已达成。
