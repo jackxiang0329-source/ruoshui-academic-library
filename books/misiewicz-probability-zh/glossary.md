@@ -1,4 +1,4 @@
-# Misiewicz 概率论中英术语表（第 1/6 批）
+# 《一学期概率论教程》中英术语规范
 
 | 英文 | 中文统一译名 | 备注 |
 |---|---|---|
@@ -37,9 +37,9 @@
 | Radon–Nikodym theorem | 拉东–尼科迪姆定理 | 第 8 章统一 |
 | conditional expectation | 条件期望 | 第 8 章统一 |
 
-后续五批继续维护术语一致性；数学对象的符号不随翻译任意更改。
+全书采用以下术语与数学记号；同一概念原则上使用同一译名。
 
-## 第 2/6 批新增术语
+## 集合、事件与基本概率术语
 
 | 英文 | 中文 |
 |---|---|
@@ -65,7 +65,7 @@
 | Borel σ-algebra | 博雷尔 σ-域 |
 | indicator function | 指示函数 |
 
-## 第 3/6 批统一术语（原著 §§3.2—4.5）
+## 随机变量、分布与积分
 
 | 英文 | 推荐中文 | 特别约定 |
 |---|---|---|
@@ -93,7 +93,7 @@
 | positive/negative part | 正部 / 负部 | $X^+,X^-$ |
 
 
-## 第4/6批术语规范（第5—6章）
+## 矩、特征函数与极限定理
 
 | 英文 | 中文译名 | 约定 |
 |---|---|---|
@@ -109,18 +109,18 @@
 | Chebyshev's inequality | 切比雪夫不等式 | 方差型概率估计 |
 | covariance / correlation | 协方差 / 相关系数 | `Cov, ρ` |
 | covariance matrix | 协方差矩阵 | `Σ` 半正定 |
-| copula | Copula（连接函数） | 保留统计术语并译出含义 |
+| copula | 连接函数（Copula） | 首次出现同时标注英文，后续统一为连接函数 |
 | Markowitz portfolio theory | 马科维茨投资组合理论 | 风险用方差表示 |
 | multivariate normal / Gaussian | 多元正态 / 多元高斯分布 | `N(m,Σ)` |
 | characteristic function | 特征函数 | `φ_X(t)=E exp(itX)` |
 | Fourier inversion | 傅里叶反演 | 包括原子端点各一半质量 |
 | weak convergence | 弱收敛 | `μ_n ⇒ μ` |
 | convergence in distribution | 依分布收敛 | `X_n →^d X` |
-| tight family | 紧性族 | 紧集控制尾部质量 |
+| tight family | 紧的概率测度族 / 概率测度族的紧性 | 对任意正误差可取统一紧集控制尾部概率 |
 | Lévy–Cramér continuity theorem | 莱维—克拉梅尔连续性定理 | 分布弱收敛与特征函数 |
 | Cramér–Wold theorem | 克拉梅尔—沃尔德定理 | 以一维投影刻画弱收敛 |
 
-## 第5/6批新增术语（第7—8章）
+## 收敛、测度扩张与条件期望
 
 | 原文 | 中文 |
 |---|---|
@@ -146,7 +146,7 @@
 | tower property | 塔式性质 |
 | Doob–Dynkin lemma | Doob—Dynkin引理 |
 
-## 第6批书后材料术语与范围声明
+## 书末材料与术语索引说明
 
 | 源书书末内容 | 中文处理 |
 |---|---|
@@ -154,9 +154,9 @@
 | Table of Normal Distribution Function | 标准正态分布函数表 |
 | References | 参考文献（原书19条，顺序保留） |
 | Index | 索引（保留原著印刷页码，非中文版PDF页码） |
-| Original numbering inconsistencies | 保留源书重号并附勘误，尤其是第2章和提示188号 |
+| Original numbering inconsistencies | 译稿正文使用已证实的正确连续编号，原版排印差异归入校勘记录 |
 | Radon–Nikodym derivative | 拉东—尼科迪姆导数，记为 dν/dμ |
 | Characteristic function | 特征函数；复数的“不为负”必须区分“不为零/实部非负” |
-| Mathematical quality review | 数学严格终审：与章节初译源码入库不是同一个验收状态 |
+| Probability textbook editorial notation | 数学符号依本书定义统一；疑难原文保存在独立校勘记录中 |
 
-上述术语统一针对私人研读译稿。正式排版以后尚须更新索引为真实中文页码，并用原书PDF图像核查复杂组合式、积分边界、分布参数与符号。
+以上为全文术语对照与排版用词基准。原著印刷页码与中文版页码不得混用。
