@@ -1,0 +1,138 @@
+% !TeX program = xelatex
+% ============================================================
+% 《数学分析原理》(Principles of Mathematical Analysis)
+% Walter Rudin 著，第三版
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 数学分析原理.tex
+%   xelatex 数学分析原理.tex
+% 模板: elegantbook
+% 内容: 由 content.tex 录入。
+% 录入规范: 短公式(<20字符)一律行内 $...$ 与中文同行；≥20 字符
+% 单独一行的公式统一居中。
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{三千弱水}
+\date{\today}
+\zhtitle{数学分析原理}
+\zhend{}
+\entitle{Principles of Mathematical Analysis}
+\enend{}
+\email{1511246666@qq.com}
+\version{1.0}
+\myquote{\footnotesize 数学分析是研究函数、极限、连续、微分与积分的学科。\\[0.5em]
+—— 沃尔特·鲁丁（Walter Rudin, 1921--2010）}
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\operatorname{rank}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\Lp}{\mathcal{L}}
+\newcommand{\indicator}{\mathbf{1}}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\setlength{\emergencystretch}{1.5em}% 缓解段落因公式序列导致的 overfull
+\allowdisplaybreaks% 允许长公式块跨页
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{booktabs}
+% -------- 每页文字水印：公众号 --------
+\usepackage{background}
+\backgroundsetup{
+  scale=3,
+  angle=45,
+  opacity=0.08,
+  color=gray,
+  contents={学习资料杂货铺},
+  position=current page.center,
+  vshift=0pt,
+}
+
+% -------- 定理环境（手动编号，忠实 Rudin 原书连续编号） --------
+% Rudin 原书中定义、定理、命题、推论、例、注记、记号共用同一连续编号，
+% 故这里用显式编号（如 1.11），不再使用 elegantbook 的自动计数器。
+\tcbset{
+  rudinthm/.style={breakable, enhanced, colback=main!5, colframe=main,
+    fonttitle=\bfseries, coltitle=white, boxrule=0.6pt, arc=1pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt},
+}
+% 编号式定义/定理/命题/推论（带标题框，类型在标题中显示）
+\makeatletter
+\newenvironment{defthm}[2]{% #1=类型名, #2=编号
+  \def\@currentlabel{#2}%
+  \ifx\\#2\\\relax\else\label{thm:#2}\fi
+  \begin{tcolorbox}[rudinthm, title={\color{white}#1~#2}]
+}{%
+  \end{tcolorbox}}
+% 无框的例/注记/记号（加粗编号标题）
+\newenvironment{rudex}[1]{% #1=编号
+  \par\medskip\noindent\textbf{\color{main}#1}\quad\rmfamily
+  \def\@currentlabel{#1}\label{ex:#1}%
+}{%
+  \par\medskip}
+% 习题环境
+\newenvironment{rudexer}[1]{% #1=编号
+  \def\@currentlabel{#1}\label{exer:#1}%
+  \par\medskip\noindent\textbf{\color{main}#1.}\quad\rmfamily
+}{%
+  \par\medskip}
+\makeatother
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+\setcounter{tocdepth}{1}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+\begin{document}
+
+% 封面水印调浅（封面为纯白背景，需更浅才与正文页观感一致）
+\backgroundsetup{opacity=0.04}
+\maketitle
+% 正文恢复正常水印深浅
+\backgroundsetup{opacity=0.08}
+\buildtoc
+
+% ============================================================
+% 正文内容（content.tex）
+% ============================================================
+\input{content.tex}
+
+\end{document}
