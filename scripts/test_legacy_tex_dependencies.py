@@ -120,6 +120,13 @@ class LegacyTexDependencyTests(unittest.TestCase):
         result = audit_book(self.project)
         self.assertIn("a4paper", result["page_format_hints"])
 
+    def test_tex_reference_with_numeric_suffix_still_adds_tex_extension(self):
+        self.write("main.tex", r"\input{chapters/section.1}")
+        self.write("chapters/section.1.tex", "text")
+        item = audit_book(self.project)
+        self.assertEqual(item["blocking_count"], 0)
+        self.assertEqual(item["scanned_tex_files"], 2)
+
     def test_summary_counts_and_separation(self):
         self.write("main.tex", r"\input{chapters/one}" + "\n")
         self.write("chapters/one.tex", "No further includes")
