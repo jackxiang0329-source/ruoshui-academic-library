@@ -83,7 +83,7 @@ def resolve(project: Path, parent: Path, name: str, command: str,
     # Parent and explicitly configured search paths are also considered to
     # avoid reporting uncertain legacy-relative paths as definitely missing.
     suffixes = DIR_PATTERN[command]
-    extensions = ("",) if Path(name).suffix else ("", *suffixes)
+    extensions = ("",) if Path(name).suffix.lower() in suffixes else ("", *suffixes)
     candidate_dirs = [project, parent]
     for hint in search_dirs:
         candidate_dirs.extend([project / hint, parent / hint])
@@ -146,7 +146,7 @@ def audit_book(project: Path) -> dict:
                     if value and value not in result[field]:
                         result[field].append(value)
         display_path = str(source.relative_to(project))
-        for font in set(result["fonts"]) - fonts_before:
+        for font in sorted(set(result["fonts"]) - fonts_before):
             if font.lower().strip() in WINDOWS_FONT_NAMES:
                 warning = {
                     "file": display_path, "kind": "font-availability",
