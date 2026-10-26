@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-26。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：12 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：13 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -20,6 +20,7 @@
 | [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第6/6批源码初译已入库：第1—9章、习题题干至375、作者提示及书后资料。PDF尚未验收。 |
 | [《实分析与复分析基础》](books/aksoy-real-complex-analysis-zh/) | *Fundamentals of Real and Complex Analysis* | Asuman Güven Aksoy | 实分析、复分析与测度论 | 旧译著库的224个原始源码文件已完整迁入整合分支（额外增加统一入口适配文件）；尚未完成整书出版级复编和数学终验。 |
 | [《伽罗瓦理论导论》](books/hernandez-laszlo-galois-theory-zh/) | *Introduction to Galois Theory* | David Hernandez、Yves Laszlo | 抽象代数、域论与伽罗瓦理论 | 旧译著库的78个原始源码文件已完整迁入整合分支；全书数学终审与正式PDF验收仍未完成。 |
+| [《分析学中的若干问题及其历史》](books/garding-history-of-analysis-zh/) | *Some Points of Analysis and Their History* | Lars Gärding | 数学分析、分析学史 | 旧仓库 5 个原始文件已全部复制，文件与原目录 Git Tree SHA 完全一致；新增统一 main.tex 入口及迁移说明。旧 PDF 未在目标仓库重新构建。 |
 
 ## 二、逐书介绍与资源
 
@@ -215,6 +216,22 @@
 **源文件：** [本书工程](books/hernandez-laszlo-galois-theory-zh/) · [进度台账](books/hernandez-laszlo-galois-theory-zh/progress.md) · [质检记录](books/hernandez-laszlo-galois-theory-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 历史来源：math-book-translations/图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】；原版源目录Git Tree为18e749ea20dc7ae5e7dfa080cbb8fd3a2bd9b513；原仓库保持不变。
+
+### 13. 《分析学中的若干问题及其历史》
+
+**英文原名：** *Some Points of Analysis and Their History*  
+**原著作者：** Lars Gärding  
+**学科方向：** 数学分析、分析学史
+
+**内容简介：** Lars Gärding 数学分析史主题著作的中文译排工程，包含独立 XeLaTeX 稿、历史 PDF、排版类与翻译质检规范。
+
+**翻译进度：** 旧仓库 5 个原始文件已全部复制，文件与原目录 Git Tree SHA 完全一致；新增统一 main.tex 入口及迁移说明。旧 PDF 未在目标仓库重新构建。
+
+**质检说明：** 仅通过文件完整性和 Git 哈希核验；数学证明、中文出版语言、旧 PDF 视觉验收、LaTeX 复编和版权核查仍待完成。
+
+**源文件：** [本书工程](books/garding-history-of-analysis-zh/) · [进度台账](books/garding-history-of-analysis-zh/progress.md) · [质检记录](books/garding-history-of-analysis-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 原仓库来源：math-book-translations/图书翻译/分析的历史及若干问题；原目录 Git Tree SHA 4985f9368a8cbc82cd17c09b08be0bb8bbad308a。原工程内水印和编辑用语需在出版前另行检查。
 
 ## 三、后续新增图书的维护方法
 
