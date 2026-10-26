@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+% ============================================================
+% 《哥德巴赫猜想：选论》
+% 原书: Michael Th. Rassias, Goldbach's Problem: Selected Topics,
+%       Springer, 2017
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 哥德巴赫猜想：选论.tex
+%   xelatex 哥德巴赫猜想：选论.tex
+% 模板: elegantbook（沿用普特南竞赛项目模板）
+% 内容: 由 content.tex 录入（中文翻译）
+% 录入规范:
+%   (1) 短公式(<20字符)一律行内 $...$ 与中文同行；≥20 字符
+%       单独一行的公式统一居中。
+%   (2) 引文一律使用中文引号 “ ”；不使用英文半角引号。
+%   (3) 人名保留英文原名并附通行中文译名；数学名词用学界通行译名。
+%   (4) 原书结论若有重要更新，以"译注"补充，不改原文。
+% ============================================================
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{哥德巴赫猜想：选论}
+\author{Michael Th. Rassias；译者：三千弱水}
+\date{2026 年 9 月 3 日}
+\subtitle{Goldbach's Problem: Selected Topics}
+\version{1.0}
+\extrainfo{\footnotesize Goldbach's conjecture is not just a beautiful problem;\\ it is a gateway to the deepest parts of analytic number theory.\\[0.5em]
+—— 哥德巴赫猜想不仅是优美的问题，更是通往解析数论最深处的门户。}
+
+\setcounter{tocdepth}{2}
+
+% -------- 全书水印 --------
+\usepackage{draftwatermark}
+\SetWatermarkText{公众号：三千弱水杂谈}
+\SetWatermarkFontSize{40pt}
+\SetWatermarkAngle{45}
+\SetWatermarkLightness{0.85}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% -------- 常用数学宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+
+% 解析数论常用记号
+\newcommand{\e}[1]{\mathrm{e}^{2\pi\mathrm{i}#1}}   % e(x) = e^{2πix}
+\newcommand{\Lam}{\Lambda}                            % von Mangoldt 函数
+\newcommand{\mob}{\mu}                                % Möbius 函数
+\newcommand{\siga}[1]{\sigma_{#1}}                    % 除数幂和
+\newcommand{\taun}{\tau}                              % 除数个数
+\newcommand{\phin}{\varphi}                           % Euler 函数
+\newcommand{\pix}{\pi}                                % 素数计数函数
+\ifdefined\lll\renewcommand{\lll}{\ll}\else\newcommand{\lll}{\ll}\fi   % Vinogradov 记号
+\ifdefined\ggg\renewcommand{\ggg}{\gg}\else\newcommand{\ggg}{\gg}\fi
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newtheorem{cor}{推论}
+
+% 补充 v4.7 缺失的“猜想”环境（与原书 theorem/lemma 共享计数器）
+\elegantnewtheorem{conjecture}{猜想}{thmstyle}
+
+% 补定义证明结束符（amsthm 未提供时兜底）
+\AtBeginDocument{\providecommand{\qed}{\hfill\ensuremath{\square}}}
+\def\mymod#1{\,\,({\rm mod}\, #1)}
+\def\calA{\mathcal A}
+\def\calB{\mathcal B}
+\def\calS{\mathcal S}
+\def\calT{\mathcal T}
+\def\calC{\mathcal C}
+\def\calD{\mathcal D}
+\def\calG{\mathcal G}
+\def\calR{\mathcal R}
+\def\calP{\mathcal P}
+\def\calL{\mathcal L}
+\def\calM{\mathcal M}
+\def\calN{\mathcal N}
+\def\calO{\mathcal O}
+\def\calU{\mathcal U}
+\def\calV{\mathcal V}
+\def\calX{\mathcal X}
+\def\calY{\mathcal Y}
+\def\calZ{\mathcal Z}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Trace}{Trace}
+\DeclareMathOperator{\Odd}{Odd}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+
+\allowdisplaybreaks
+
+% ===== 插图支持：TikZ 库 =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,positioning,fit,
+                patterns,patterns.meta,decorations.pathreplacing,
+                angles,quotes,through,intersections,datavisualization}
+
+% ===== 排版统一规范 =====
+% 1. 引理框改为蓝色体系、去掉 ♥ 图标（覆盖 elegantbook 的 thmstyle）
+\definecolor{thmblue}{RGB}{32,120,200}
+\tcbset{
+  thmstyle/.style={
+    common,
+    colframe=thmblue,
+    colback=thmblue!5,
+    colbacktitle=thmblue,
+    overlay unbroken and last={}
+  }
+}
+
+% 2. 公式上下间距统一
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+
+% 3. 正文行距约 1.2 倍
+\linespread{1.2}
+
+% 4. 分页参数：减少孤行孤页
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+% 5. 题目标题字号调小
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries}{
+  \large\bfseries{\color{structurecolor}\thesection}\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+\titlespacing*{\section}{0pt}{6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+
+% 6. 允许轻微放宽行宽，减少行内公式溢出
+\setlength{\emergencystretch}{3em}
+
+% 7. 封面主标题字号调小
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+% URL 用罗马字体
+\urlstyle{rm}
+
+% 标注“指向原书但节译未收录”的引用（中文 ch4/ch5 为压缩/节译，部分原书定理号无对应条目）
+\newcommand{\origmiss}{\footnote{此系原书编号，本书为节译，未予收录对应条目。}}
+
+% 页眉与章标题编号
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{译者前言}
+\addcontentsline{toc}{chapter}{译者前言}
+
+本书译自 Michael Th. Rassias 的专著 \textit{Goldbach's Problem: Selected Topics}（Springer，2017）。该书以自足而易于阅读的方式，系统介绍了哥德巴赫问题的一些经典结果与分析工具。全书从初等数论入手：Möbius 反演、素数定理与 Dirichlet 定理、Legendre 与 Chebyshev 的初等估计，以及 Siegel–Walfisz 定理；继而讲述圆法（Hardy–Littlewood 圆法）对三元哥德巴赫猜想（Vinogradov 定理）的完整证明，包括大弧与小弧的精细估计；随后介绍筛法，涵盖 Bombieri–Vinogradov 定理与陈景润型结果；最后讨论 Schnirelmann 密度与弱哥德巴赫猜想，并附有 Helfgott 关于三元哥德巴赫猜想现代证明的概要。它既可作为解析数论的进阶读物，也可作为相关研究的参考资料，适合已具备基本背景的读者。
+
+需要说明的是，本书的翻译工作主要由人工智能（AI）完成，人工仅对译文作了抽样检查与局部校订，未能逐句精校。数学文本的翻译难度尤高：符号密集、推理环环相扣，稍有疏忽便可能改变原意；AI 译文虽力求忠实，仍难免存在疏漏、误译或表达不当之处。译文中凡遇原书结论有重要后续进展，均以“译注”形式补充，而不改动原文。此外，中文版对原书部分章节作了压缩与节译，正文里出现的一些原书定理编号（例如第 4、5 章中的高编号）在本书中并无对应条目，已在当页以脚注标明，敬请读者留意。恳请各位在阅读中发现任何错误时，通过邮件（\texttt{1511246666@qq.com}）告知我们，以便后续修订更正，不胜感激。
+
+关于译者公众号：原「三千弱水杂谈」已更名，未来将进一步拓展话题范围，主要聚焦以下领域：
+
+\textbf{数学}：竞赛数学、高等数学、趣味数学及解题思路分享；\textbf{计算机科学（CS）}：算法、数据结构、编程语言、系统设计等；\textbf{人工智能（AI）}：机器学习、深度学习、AI 应用与前沿动态；\textbf{时政点评}：对国内外热点事件进行理性、客观的分析与评论。
+
+此外，我们也会不定期推送书单、学习资源、工具推荐等实用内容。希望新名称能更好地承载这些多元话题，也期待继续与您交流、碰撞出思想的火花，亦欢迎大家的投稿。更名后，我们将在保持原有风格的基础上，努力提供更优质、更深度的内容。如果您有任何建议或想看的主题，欢迎在后台留言。
+
+愿我们在这个信息纷杂的时代，共同寻得那一瓢清泉。欢迎扫码关注：
+
+\begin{center}
+\includegraphics[width=0.32\textwidth]{三千弱水杂谈公众号.jpg}\\
+{\small 译者公众号：三千弱水杂谈}
+\end{center}
+
+\begin{flushright}
+译者：三千弱水\\
+联系方式：\texttt{1511246666@qq.com}\\
+2026 年 9 月
+\end{flushright}
+
+\tableofcontents
+
+\mainmatter
+
+% ============================================================
+% 正文内容（content.tex）——含前言、正文、附录与参考文献
+% ============================================================
+\input{content.tex}
+
+\end{document}
