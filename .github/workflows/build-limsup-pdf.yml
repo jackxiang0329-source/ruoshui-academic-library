@@ -1,0 +1,50 @@
+name: Build limsup/liminf PDF
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '专题资料/数学分析/数列上下极限/*.tex'
+      - '专题资料/数学分析/数列上下极限/*.cls'
+      - '.github/workflows/build-limsup-pdf.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Install XeLaTeX and CJK fonts
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-fonts-recommended fonts-noto-core fonts-noto-cjk \
+            fonts-lato fonts-dejavu-core
+          fc-match 'Noto Serif CJK SC'
+          fc-match 'Noto Serif'
+
+      - name: Compile manuscript twice with latexmk
+        working-directory: 专题资料/数学分析/数列上下极限
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error \
+            '数学分析中的数列上下极限.tex'
+          test -s '数学分析中的数列上下极限.pdf'
+          pdfinfo '数学分析中的数列上下极限.pdf' | grep '^Pages:'
+
+      - name: Commit compiled PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '专题资料/数学分析/数列上下极限/数学分析中的数列上下极限.pdf'
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: update compiled limsup/liminf PDF [skip ci]"
+            git push origin HEAD:main
+          fi
