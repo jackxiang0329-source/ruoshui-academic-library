@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-26。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：17 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：18 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -25,6 +25,7 @@
 | [《卓里奇《数学分析 I》习题翻译与详细解答》](books/zorich-analysis-solutions-zh/) | *Mathematical Analysis I: Chinese Exercise Solutions* | Vladimir A. Zorich | 数学分析习题与严格证明 | 独立译解 TeX 源稿1/1无损迁入；旧库原有3份大 PDF 暂未迁入。 |
 | [《数学分析中的问题与定理》](books/polya-problems-and-theorems-analysis-zh/) | *Problems and Theorems in Analysis* | George Pólya、Gábor Szegő | 数学分析、复分析、数论与习题证明 | 来源123份文件中的120份非大PDF文件已经无损迁入；合订本与两册的3份大型PDF仍保留在旧仓库，未完成全文件迁移。 |
 | [《哥德巴赫猜想：选论》](books/goldbach-conjecture-essays-zh/) | *Goldbach's Problem: Selected Topics* | Michael Th. Rassias | 解析数论与哥德巴赫问题 | 18/19 份原始文件已复制并逐项验证 Git SHA；大 PDF 仍留旧仓库，未完成全部文件迁移。 |
+| [《数学分析中的极限、级数、连分数与积分》](books/analysis-limits-series-integrals-zh/) | *Limits, Series, Continued Fractions and Integrals in Mathematical Analysis* | 原著作者待核实 | 数学分析、级数、连分数及积分 | 原始文件 9/11 无损复制、SHA 一致；两份大型 PDF 仍留原仓库。 |
 
 ## 二、逐书介绍与资源
 
@@ -300,6 +301,22 @@
 **源文件：** [本书工程](books/goldbach-conjecture-essays-zh/) · [进度台账](books/goldbach-conjecture-essays-zh/progress.md) · [质检记录](books/goldbach-conjecture-essays-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 原项目位于 math-book-translations/图书翻译/哥德巴赫猜想：选论，旧 PDF 原样留存；受 .migration-pending 门禁保护。
+
+### 18. 《数学分析中的极限、级数、连分数与积分》
+
+**英文原名：** *Limits, Series, Continued Fractions and Integrals in Mathematical Analysis*  
+**原著作者：** 原著作者待核实  
+**学科方向：** 数学分析、级数、连分数及积分
+
+**内容简介：** 独立 TeX 译稿及技术材料，保留公式、提取文档与工作脚本。
+
+**翻译进度：** 原始文件 9/11 无损复制、SHA 一致；两份大型 PDF 仍留原仓库。
+
+**质检说明：** 仅源文件哈希验收；真实 XeLaTeX 编译、数学质检、图文出版排印与传播权限均尚未验收。
+
+**源文件：** [本书工程](books/analysis-limits-series-integrals-zh/) · [进度台账](books/analysis-limits-series-integrals-zh/progress.md) · [质检记录](books/analysis-limits-series-integrals-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 旧库原文件的完整原文及 PDF 保持原位；作者元数据未核实，不能凭目录名臆测。
 
 ## 三、后续新增图书的维护方法
 
