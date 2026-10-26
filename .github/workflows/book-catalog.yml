@@ -14,6 +14,9 @@ on:
       - 'scripts/update_book_catalog.py'
       - 'scripts/test_book_catalog.py'
       - 'scripts/verify_legacy_translation_sha.py'
+      - 'scripts/verify_legacy_migration.py'
+      - 'scripts/test_legacy_migration.py'
+      - 'docs/legacy-translation-inventory-2026-10-26.json'
       - 'docs/legacy-translation-blobs-2026-10-26.json'
       - '.github/workflows/book-catalog.yml'
   pull_request:
@@ -27,6 +30,9 @@ on:
       - 'scripts/update_book_catalog.py'
       - 'scripts/test_book_catalog.py'
       - 'scripts/verify_legacy_translation_sha.py'
+      - 'scripts/verify_legacy_migration.py'
+      - 'scripts/test_legacy_migration.py'
+      - 'docs/legacy-translation-inventory-2026-10-26.json'
       - 'docs/legacy-translation-blobs-2026-10-26.json'
       - '.github/workflows/book-catalog.yml'
   workflow_dispatch:
@@ -43,5 +49,14 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_book_catalog.py'
       - name: Verify bilingual catalog and book directory coverage
         run: python3 scripts/update_book_catalog.py --check
-      - name: Verify legacy original-file SHA manifest
+      - name: Test legacy migration inventory invariants
+        run: python3 -m unittest discover -s scripts -p 'test_legacy_migration.py'
+      - name: Verify legacy inventory and per-book publication gates
+        run: |
+          if [ -f docs/legacy-translation-inventory-2026-10-26.json ]; then
+            python3 scripts/verify_legacy_migration.py
+          else
+            echo 'Legacy consolidation inventory absent on this branch; no migration to audit.'
+          fi
+      - name: Verify all copied legacy file bytes against Git blob SHA
         run: python3 scripts/verify_legacy_translation_sha.py
