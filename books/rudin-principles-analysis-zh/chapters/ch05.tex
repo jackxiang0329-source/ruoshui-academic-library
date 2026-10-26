@@ -1,0 +1,718 @@
+% ============================================================
+% 第五章 微分法
+% ============================================================
+\chapter{微分法}
+
+在本章中（除最后一节外），我们将把注意力限制在定义在区间或线段上的实函数。这不仅仅是方便的问题，因为当我们从实函数过渡到向量值函数时，会出现真正的差异。定义在 $\R^k$ 上的函数的微分将在第 9 章讨论。
+
+\section{实函数的导数}
+
+\begin{defthm}{定义}{5.1}
+设 $f$ 定义在 $[a,b]$ 上（且取实值）。对任意 $x\in[a,b]$，作商
+\begin{equation}
+\varphi(t)=\frac{f(t)-f(x)}{t-x}\qquad(a<t<b,\ t\neq x), \tag{5.1}\label{eq:5.1}
+\end{equation}
+并定义
+\begin{equation}
+f'(x)=\lim_{t\to x}\varphi(t), \tag{5.2}\label{eq:5.2}
+\end{equation}
+只要这个极限按照定义~\ref{thm:4.1} 存在。
+
+于是我们给函数 $f$ 联系了一个函数 $f'$，其定义域是极限 \eqref{eq:5.2} 存在的所有点 $x$ 的集合；$f'$ 称为 $f$ 的\textbf{导数}。
+
+若 $f'$ 在点 $x$ 有定义，我们说 $f$ 在 $x$ 可微。若 $f'$ 在集合 $E\subset[a,b]$ 的每一点有定义，我们说 $f$ 在 $E$ 上可微。
+
+可以考虑 \eqref{eq:5.2} 中的右极限与左极限；这导致右导数与左导数的定义。特别地，在端点 $a$ 与 $b$ 处，导数（若存在）分别是右导数或左导数。然而，我们不打算详细讨论单侧导数。
+
+若 $f$ 定义在线段 $(a,b)$ 上，且 $a<x<b$，则 $f'(x)$ 如上由 \eqref{eq:5.1} 与 \eqref{eq:5.2} 定义。但此时 $f'(a)$ 与 $f'(b)$ 没有定义。
+\end{defthm}
+
+\begin{defthm}{定理}{5.2}
+设 $f$ 定义在 $[a,b]$ 上。若 $f$ 在点 $x\in[a,b]$ 可微，则 $f$ 在 $x$ 连续。
+\end{defthm}
+
+\begin{proof}
+当 $t\to x$ 时，由定理~\ref{thm:4.4}，
+\[
+f(t)-f(x)=\frac{f(t)-f(x)}{t-x}\cdot(t-x)\to f'(x)\cdot 0=0.
+\]
+\end{proof}
+
+这个定理的逆命题不成立。构造在孤立点不可微的连续函数是容易的。在第 7 章中我们甚至将认识一个在整个直线上连续但在任何点都不可微的函数！
+
+\begin{defthm}{定理}{5.3}
+设 $f$ 与 $g$ 定义在 $[a,b]$ 上，且在点 $x\in[a,b]$ 可微。则 $f+g$、$fg$ 与 $f/g$ 在 $x$ 可微，且
+\begin{enumerate}[label=(\alph*)]
+\item $(f+g)'(x)=f'(x)+g'(x)$；
+\item $(fg)'(x)=f'(x)g(x)+f(x)g'(x)$；
+\item $\displaystyle\left(\frac{f}{g}\right)'(x)=\frac{g(x)f'(x)-g'(x)f(x)}{g^2(x)}$。
+\end{enumerate}
+在 (c) 中，我们当然假定 $g(x)\neq 0$。
+\end{defthm}
+
+\begin{proof}
+(a) 由定理~\ref{thm:4.4} 是显然的。设 $h=fg$。则
+\[
+h(t)-h(x)=f(t)[g(t)-g(x)]+g(x)[f(t)-f(x)].
+\]
+把它除以 $t-x$，并注意到当 $t\to x$ 时 $f(t)\to f(x)$（定理~\ref{thm:5.2}），(b) 得证。其次，设 $h=f/g$。则
+\[
+\frac{h(t)-h(x)}{t-x}=\frac{1}{g(t)g(x)}\left[g(x)\frac{f(t)-f(x)}{t-x}-f(x)\frac{g(t)-g(x)}{t-x}\right].
+\]
+令 $t\to x$，并应用定理~\ref{thm:4.4} 与 5.2，即得 (c)。
+\end{proof}
+
+\begin{defthm}{例}{5.4}
+任何常数的导数显然是零。若 $f$ 由 $f(x)=x$ 定义，则 $f'(x)=1$。反复应用 (b) 与 (c) 表明 $x^n$ 可微，且对任意整数 $n$ 其导数为 $nx^{n-1}$（若 $n<0$，我们须把自己限制在 $x\neq 0$ 的情形）。于是每个多项式可微，每个有理函数也可微，除非在分母为零的那些点。
+\end{defthm}
+
+下面的定理称为微分法的\textbf{链式法则}。它处理复合函数的微分，大概是关于导数的最重要的定理。我们将在第 9 章遇到它的更一般的形式。
+
+\begin{defthm}{定理}{5.5}
+设 $f$ 在 $[a,b]$ 上连续，$f'(x)$ 在某个点 $x\in[a,b]$ 存在，$g$ 定义在包含 $f$ 的值域的区间 $I$ 上，且 $g$ 在点 $f(x)$ 可微。若
+\[
+h(t)=g(f(t))\qquad(a\leq t\leq b),
+\]
+则 $h$ 在 $x$ 可微，且
+\begin{equation}
+h'(x)=g'(f(x))f'(x). \tag{5.3}\label{eq:5.3}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+设 $y=f(x)$。由导数的定义，我们有
+\begin{equation}
+f(t)-f(x)=(t-x)[f'(x)+u(t)], \tag{5.4}\label{eq:5.4}
+\end{equation}
+\begin{equation}
+g(s)-g(y)=(s-y)[g'(y)+v(s)], \tag{5.5}\label{eq:5.5}
+\end{equation}
+其中 $t\in[a,b]$，$s\in I$，且当 $t\to x$ 时 $u(t)\to 0$，当 $s\to y$ 时 $v(s)\to 0$。设 $s=f(t)$。先利用 \eqref{eq:5.5}，再利用 \eqref{eq:5.4}，我们得到
+\[
+h(t)-h(x)=g(f(t))-g(f(x))
+=[f(t)-f(x)]\cdot[g'(y)+v(s)]
+=(t-x)\cdot[f'(x)+u(t)]\cdot[g'(y)+v(s)],
+\]
+或者，若 $t\neq x$，
+\begin{equation}
+\frac{h(t)-h(x)}{t-x}=[g'(y)+v(s)]\cdot[f'(x)+u(t)]. \tag{5.6}\label{eq:5.6}
+\end{equation}
+令 $t\to x$，由 $f$ 的连续性看到 $s\to y$，所以 \eqref{eq:5.6} 的右端趋于 $g'(y)f'(x)$，即得 \eqref{eq:5.3}。
+\end{proof}
+
+\begin{defthm}{例}{5.6}
+(a) 设 $f$ 由
+\begin{equation}
+f(x)=
+\begin{cases}
+x\sin\dfrac{1}{x} & (x\neq 0),\\
+0 & (x=0)
+\end{cases} \tag{5.7}\label{eq:5.7}
+\end{equation}
+定义。假定 $\sin x$ 的导数是 $\cos x$（我们将在第 8 章讨论三角函数），只要 $x\neq 0$ 我们就能应用定理~\ref{thm:5.3} 与 5.5，得到
+\begin{equation}
+f'(x)=\sin\frac{1}{x}-\frac{1}{x}\cos\frac{1}{x}\qquad(x\neq 0). \tag{5.8}\label{eq:5.8}
+\end{equation}
+在 $x=0$ 处，这些定理不再适用，因为 $1/x$ 在那里没有定义，我们直接诉诸定义：对 $t\neq 0$，
+\[
+\frac{f(t)-f(0)}{t-0}=\sin\frac{1}{t}.
+\]
+当 $t\to 0$ 时，这并不趋于任何极限，所以 $f'(0)$ 不存在。
+
+(b) 设 $f$ 由
+\begin{equation}
+f(x)=
+\begin{cases}
+x^2\sin\dfrac{1}{x} & (x\neq 0),\\
+0 & (x=0)
+\end{cases} \tag{5.9}\label{eq:5.9}
+\end{equation}
+定义。如上，我们得到
+\begin{equation}
+f'(x)=2x\sin\frac{1}{x}-\cos\frac{1}{x}\qquad(x\neq 0). \tag{5.10}\label{eq:5.10}
+\end{equation}
+在 $x=0$ 处，我们诉诸定义，得到
+\[
+\left|\frac{f(t)-f(0)}{t-0}\right|=\left|t\sin\frac{1}{t}\right|\leq|t|\qquad(t\neq 0);
+\]
+令 $t\to 0$，我们看到
+\begin{equation}
+f'(0)=0. \tag{5.11}\label{eq:5.11}
+\end{equation}
+于是 $f$ 在一切点 $x$ 可微，但 $f'$ 不是连续函数，因为 \eqref{eq:5.10} 中的 $\cos(1/x)$ 在 $x\to 0$ 时不趋于极限。
+\end{defthm}
+
+\section{中值定理}
+
+\begin{defthm}{定义}{5.7}
+设 $f$ 是定义在度量空间 $X$ 上的实函数。若存在 $\delta>0$，使对所有满足 $d(p,q)<\delta$ 的 $q\in X$ 有 $f(q)\leq f(p)$，则我们说 $f$ 在点 $p\in X$ 有\textbf{局部极大值}。\textbf{局部极小值}类似地定义。
+\end{defthm}
+
+我们的下一个定理是微分的许多应用的基础。
+
+\begin{defthm}{定理}{5.8}
+设 $f$ 定义在 $[a,b]$ 上；若 $f$ 在点 $x\in(a,b)$ 有局部极大值，且 $f'(x)$ 存在，则 $f'(x)=0$。
+\end{defthm}
+
+关于局部极小值的类似陈述当然也是对的。
+
+\begin{proof}
+按定义~\ref{thm:5.7} 选取 $\delta$，使得
+\[
+a<x-\delta<x<x+\delta<b.
+\]
+若 $x-\delta<t<x$，则
+\[
+\frac{f(t)-f(x)}{t-x}\geq 0.
+\]
+令 $t\to x$，我们看到 $f'(x)\geq 0$。
+
+若 $x<t<x+\delta$，则
+\[
+\frac{f(t)-f(x)}{t-x}\leq 0,
+\]
+这表明 $f'(x)\leq 0$。故 $f'(x)=0$。
+\end{proof}
+
+\begin{defthm}{定理}{5.9}
+若 $f$ 与 $g$ 是 $[a,b]$ 上的连续实函数，且在 $(a,b)$ 上可微，则存在点 $x\in(a,b)$，使
+\[
+[f(b)-f(a)]g'(x)=[g(b)-g(a)]f'(x).
+\]
+注意在端点处不要求可微。
+\end{defthm}
+
+\begin{proof}
+令
+\[
+h(t)=[f(b)-f(a)]g(t)-[g(b)-g(a)]f(t)\qquad(a\leq t\leq b).
+\]
+则 $h$ 在 $[a,b]$ 上连续，在 $(a,b)$ 上可微，且
+\begin{equation}
+h(a)=f(b)g(a)-f(a)g(b)=h(b). \tag{5.12}\label{eq:5.12}
+\end{equation}
+为证明定理，我们必须证明对某个 $x\in(a,b)$ 有 $h'(x)=0$。
+
+若 $h$ 是常数，则对每个 $x\in(a,b)$ 这都成立。若对某个 $t\in(a,b)$ 有 $h(t)>h(a)$，设 $x$ 是 $h$ 在 $[a,b]$ 上取得最大值的点（定理~\ref{thm:4.16}）。由 \eqref{eq:5.12}，$x\in(a,b)$，定理~\ref{thm:5.8} 表明 $h'(x)=0$。若对某个 $t\in(a,b)$ 有 $h(t)<h(a)$，则选取 $x$ 为 $h$ 在 $[a,b]$ 上取得最小值的点，同样的论证适用。
+\end{proof}
+
+这个定理常被称为\textbf{广义中值定理}；下面的特殊情形通常被称为``中值定理''：
+
+\begin{defthm}{定理}{5.10}
+若 $f$ 是 $[a,b]$ 上的连续实函数，且在 $(a,b)$ 上可微，则存在点 $x\in(a,b)$，使
+\[
+f(b)-f(a)=(b-a)f'(x).
+\]
+\end{defthm}
+
+\begin{proof}
+在定理~\ref{thm:5.9} 中取 $g(x)=x$。
+\end{proof}
+
+\begin{defthm}{定理}{5.11}
+设 $f$ 在 $(a,b)$ 上可微。
+\begin{enumerate}[label=(\alph*)]
+\item 若对所有 $x\in(a,b)$ 有 $f'(x)\geq 0$，则 $f$ 单调增加。
+\item 若对所有 $x\in(a,b)$ 有 $f'(x)=0$，则 $f$ 是常数。
+\item 若对所有 $x\in(a,b)$ 有 $f'(x)\leq 0$，则 $f$ 单调减少。
+\end{enumerate}
+\end{defthm}
+
+\begin{proof}
+所有结论都可以从方程
+\[
+f(x_2)-f(x_1)=(x_2-x_1)f'(x)
+\]
+直接读出，该方程对 $(a,b)$ 中每一对数 $x_1,x_2$，对介于 $x_1$ 与 $x_2$ 之间的某个 $x$ 成立。
+\end{proof}
+
+\section{导数的连续性}
+
+我们已经看到（例~\ref{thm:5.6}(b)），函数 $f$ 的导数 $f'$ 可以在每一点都存在，但在某点不连续。然而，并非每个函数都是导数。特别地，在区间每一点都存在的导数，与在区间上连续的函数有一个共同的重要性质：中间值被取到（比较定理~\ref{thm:4.23}）。精确陈述如下。
+
+\begin{defthm}{定理}{5.12}
+设 $f$ 是 $[a,b]$ 上的实可微函数，且设 $f'(a)<\lambda<f'(b)$。则存在点 $x\in(a,b)$，使 $f'(x)=\lambda$。
+\end{defthm}
+
+若 $f'(a)>f'(b)$，类似的结果当然也成立。
+
+\begin{proof}
+令 $g(t)=f(t)-\lambda t$。则 $g'(a)<0$，所以对某个 $t_1\in(a,b)$ 有 $g(t_1)<g(a)$；且 $g'(b)>0$，所以对某个 $t_2\in(a,b)$ 有 $g(t_2)<g(b)$。故 $g$ 在 $[a,b]$ 上（定理~\ref{thm:4.16}）在某个点 $x$ 取得其最小值，且 $a<x<b$。由定理~\ref{thm:5.8}，$g'(x)=0$。故 $f'(x)=\lambda$。
+\end{proof}
+
+\begin{defthm}{推论}{}
+若 $f$ 在 $[a,b]$ 上可微，则 $f'$ 在 $[a,b]$ 上不能有第一类不连续点。
+\end{defthm}
+
+但 $f'$ 完全可能有第二类不连续点。
+
+\section{L'Hospital 法则}
+
+下面的定理在计算极限时经常用到。
+
+\begin{defthm}{定理}{5.13}
+设 $f$ 与 $g$ 是 $(a,b)$ 上的实可微函数，且对所有 $x\in(a,b)$ 有 $g'(x)\neq 0$，其中 $-\infty\leq a<b\leq+\infty$。设
+\begin{equation}
+\frac{f'(x)}{g'(x)}\to A\qquad(x\to a). \tag{5.13}\label{eq:5.13}
+\end{equation}
+若
+\begin{equation}
+f(x)\to 0\quad\text{且}\quad g(x)\to 0\qquad(x\to a), \tag{5.14}\label{eq:5.14}
+\end{equation}
+或者若
+\begin{equation}
+g(x)\to+\infty\qquad(x\to a), \tag{5.15}\label{eq:5.15}
+\end{equation}
+则
+\begin{equation}
+\frac{f(x)}{g(x)}\to A\qquad(x\to a). \tag{5.16}\label{eq:5.16}
+\end{equation}
+\end{defthm}
+
+当然，若 $x\to b$，或者若在 \eqref{eq:5.15} 中 $g(x)\to-\infty$，类似的陈述也成立。注意我们现在是在定义~\ref{thm:4.33} 的意义下使用极限概念。
+
+\begin{proof}
+我们先考虑 $-\infty\leq A<+\infty$ 的情形。选取实数 $q$ 使 $A<q$，再选取 $r$ 使 $A<r<q$。由 \eqref{eq:5.13}，存在点 $c\in(a,b)$，使当 $a<x<c$ 时有
+\begin{equation}
+\frac{f'(x)}{g'(x)}<r. \tag{5.17}\label{eq:5.17}
+\end{equation}
+若 $a<x<y<c$，则定理~\ref{thm:5.9} 表明存在点 $t\in(x,y)$，使
+\begin{equation}
+\frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(t)}{g'(t)}<r. \tag{5.18}\label{eq:5.18}
+\end{equation}
+设 \eqref{eq:5.14} 成立。在 \eqref{eq:5.18} 中令 $x\to a$，我们看到
+\begin{equation}
+\frac{f(y)}{g(y)}\leq r<q\qquad(a<y<c). \tag{5.19}\label{eq:5.19}
+\end{equation}
+其次，设 \eqref{eq:5.15} 成立。在 \eqref{eq:5.18} 中保持 $y$ 固定，我们可以选取点 $c_1\in(a,y)$，使当 $a<x<c_1$ 时有 $g(x)>g(y)$ 且 $g(x)>0$。用 $[g(x)-g(y)]/g(x)$ 乘 \eqref{eq:5.18}，我们得到
+\begin{equation}
+\frac{f(x)}{g(x)}<r-r\frac{g(y)}{g(x)}+\frac{f(y)}{g(x)}\qquad(a<x<c_1). \tag{5.20}\label{eq:5.20}
+\end{equation}
+在 \eqref{eq:5.20} 中令 $x\to a$，\eqref{eq:5.15} 表明存在点 $c_2\in(a,c_1)$，使
+\begin{equation}
+\frac{f(x)}{g(x)}<q\qquad(a<x<c_2). \tag{5.21}\label{eq:5.21}
+\end{equation}
+总之，\eqref{eq:5.19} 与 \eqref{eq:5.21} 表明：对任意只受条件 $A<q$ 约束的 $q$，存在点 $c_2$，使当 $a<x<c_2$ 时 $f(x)/g(x)<q$。
+
+同样地，若 $-\infty<A\leq+\infty$ 且选取 $p$ 使 $p<A$，我们可以找到点 $c_3$，使
+\begin{equation}
+p<\frac{f(x)}{g(x)}\qquad(a<x<c_3), \tag{5.22}\label{eq:5.22}
+\end{equation}
+\eqref{eq:5.16} 由这两条陈述推出。
+\end{proof}
+
+\section{高阶导数}
+
+\begin{defthm}{定义}{5.14}
+若 $f$ 在区间上有导数 $f'$，且 $f'$ 本身可微，则我们把 $f'$ 的导数记为 $f''$，并称 $f''$ 为 $f$ 的\textbf{二阶导数}。
+\end{defthm}
+
+如此继续下去，我们得到函数
+\[
+f,\ f',\ f'',\ f^{(3)},\ \ldots,\ f^{(n)},
+\]
+其中每一个都是前一个的导数。$f^{(n)}$ 称为 $f$ 的 $n$ 阶导数，或 $f$ 的 $n$ 阶导函数。
+
+为了使 $f^{(n)}(x)$ 在点 $x$ 存在，$f^{(n-1)}(t)$ 必须在 $x$ 的某个邻域（若 $x$ 是 $f$ 所定义区间的端点，则是单侧邻域）内存在，且 $f^{(n-1)}$ 必须在 $x$ 可微。由于 $f^{(n-1)}$ 必须在 $x$ 的邻域内存在，$f^{(n-2)}$ 必须在该邻域内可微。
+
+\section{泰勒定理}
+
+\begin{defthm}{定理}{5.15}
+设 $f$ 是 $[a,b]$ 上的实函数，$n$ 是正整数，$f^{(n-1)}$ 在 $[a,b]$ 上连续，$f^{(n)}(t)$ 对每个 $t\in(a,b)$ 存在。设 $\alpha,\beta$ 是 $[a,b]$ 的两个不同点，并定义
+\begin{equation}
+P(t)=\sum_{k=0}^{n-1}\frac{f^{(k)}(\alpha)}{k!}(t-\alpha)^k. \tag{5.23}\label{eq:5.23}
+\end{equation}
+则存在介于 $\alpha$ 与 $\beta$ 之间的点 $x$，使
+\begin{equation}
+f(\beta)=P(\beta)+\frac{f^{(n)}(x)}{n!}(\beta-\alpha)^n. \tag{5.24}\label{eq:5.24}
+\end{equation}
+\end{defthm}
+
+对 $n=1$，这正是中值定理。一般地，定理表明 $f$ 可以被一个 $n-1$ 次多项式逼近，且若我们知道 $|f^{(n)}(x)|$ 的界，则 \eqref{eq:5.24} 使我们能估计误差。
+
+\begin{proof}
+设 $M$ 是由
+\begin{equation}
+f(\beta)=P(\beta)+M(\beta-\alpha)^n \tag{5.25}\label{eq:5.25}
+\end{equation}
+定义的数，并令
+\begin{equation}
+g(t)=f(t)-P(t)-M(t-\alpha)^n\qquad(a\leq t\leq b). \tag{5.26}\label{eq:5.26}
+\end{equation}
+我们必须证明对某个介于 $\alpha$ 与 $\beta$ 之间的 $x$ 有 $n!M=f^{(n)}(x)$。由 \eqref{eq:5.23} 与 \eqref{eq:5.26}，
+\begin{equation}
+g^{(n)}(t)=f^{(n)}(t)-n!M\qquad(a<t<b). \tag{5.27}\label{eq:5.27}
+\end{equation}
+故若我们能证明对某个介于 $\alpha$ 与 $\beta$ 之间的 $x$ 有 $g^{(n)}(x)=0$，证明就完成了。
+
+由于对 $k=0,\ldots,n-1$ 有 $P^{(k)}(\alpha)=f^{(k)}(\alpha)$，我们有
+\begin{equation}
+g(\alpha)=g'(\alpha)=\cdots=g^{(n-1)}(\alpha)=0. \tag{5.28}\label{eq:5.28}
+\end{equation}
+$M$ 的选取表明 $g(\beta)=0$，所以由中值定理，对某个介于 $\alpha$ 与 $\beta$ 之间的 $x_1$ 有 $g'(x_1)=0$。由于 $g'(\alpha)=0$，我们类似地得出结论：对某个介于 $\alpha$ 与 $x_1$ 之间的 $x_2$ 有 $g''(x_2)=0$。经过 $n$ 步我们到达这样的结论：对某个介于 $\alpha$ 与 $x_{n-1}$ 之间、即介于 $\alpha$ 与 $\beta$ 之间的 $x_n$ 有 $g^{(n)}(x_n)=0$。
+\end{proof}
+
+\section{向量值函数的微分}
+
+\begin{defthm}{注记}{5.16}
+定义~\ref{thm:5.1} 不加任何改变地适用于定义在 $[a,b]$ 上的复函数 $f$，定理~\ref{thm:5.2} 与 5.3 及其证明仍然有效。若 $f_1$ 与 $f_2$ 是 $f$ 的实部与虚部，即若
+\[
+f(t)=f_1(t)+if_2(t)\qquad(a\leq t\leq b),
+\]
+其中 $f_1(t)$ 与 $f_2(t)$ 是实数，则我们显然有
+\begin{equation}
+f'(x)=f_1'(x)+if_2'(x); \tag{5.29}\label{eq:5.29}
+\end{equation}
+并且，$f$ 在 $x$ 可微当且仅当 $f_1$ 与 $f_2$ 都在 $x$ 可微。
+
+一般地过渡到向量值函数，即过渡到把 $[a,b]$ 映入某个 $\R^k$ 的函数 $f$，我们仍然可以应用定义~\ref{thm:5.1} 来定义 $f'(x)$。\eqref{eq:5.1} 中的项 $\varphi(t)$ 现在对每个 $t$ 是 $\R^k$ 中的点，而 \eqref{eq:5.2} 中的极限是关于 $\R^k$ 的范数取的。换句话说，$f'(x)$ 是 $\R^k$ 中（若存在）满足
+\begin{equation}
+\lim_{t\to x}\left\|\frac{f(t)-f(x)}{t-x}-f'(x)\right\|=0 \tag{5.30}\label{eq:5.30}
+\end{equation}
+的那个点，而 $f'$ 又是取值于 $\R^k$ 的函数。
+
+若 $f_1,\ldots,f_k$ 是 $f$ 的分量函数，如定理~\ref{thm:4.10} 所定义，则
+\begin{equation}
+f'=(f_1',\ldots,f_k'), \tag{5.31}\label{eq:5.31}
+\end{equation}
+且 $f$ 在点 $x$ 可微当且仅当函数 $f_1,\ldots,f_k$ 中的每一个都在 $x$ 可微。
+
+在这个框架下定理~\ref{thm:5.2} 成立，定理~\ref{thm:5.3} 的 (a) 与 (b) 也成立，只要把 $fg$ 换成内积 $f\cdot g$（见定义~\ref{thm:4.3}）。
+
+然而，当我们转向中值定理以及它的一个推论，即 L'Hospital 法则时，情形就变了。下面两个例子将表明，这些结果对复值函数都不成立。
+\end{defthm}
+
+\begin{defthm}{例}{5.17}
+对实数 $x$ 定义
+\begin{equation}
+f(x)=e^{ix}=\cos x+i\sin x. \tag{5.32}\label{eq:5.32}
+\end{equation}
+（最后一个表达式可以取作复指数 $e^{ix}$ 的定义；这些函数的完整讨论见第 8 章。）于是
+\begin{equation}
+f(2\pi)-f(0)=1-1=0, \tag{5.33}\label{eq:5.33}
+\end{equation}
+但
+\begin{equation}
+f'(x)=ie^{ix}, \tag{5.34}\label{eq:5.34}
+\end{equation}
+所以对所有实数 $x$ 有 $|f'(x)|=1$。因此定理~\ref{thm:5.10} 在这种情形下不成立。
+\end{defthm}
+
+\begin{defthm}{例}{5.18}
+在线段 $(0,1)$ 上定义 $f(x)=x$ 且
+\begin{equation}
+g(x)=x+x^2e^{i/x^2}. \tag{5.35}\label{eq:5.35}
+\end{equation}
+由于对所有实数 $t$ 有 $|e^{it}|=1$，我们看到
+\begin{equation}
+\lim_{x\to 0}\frac{f(x)}{g(x)}=1. \tag{5.36}\label{eq:5.36}
+\end{equation}
+其次，
+\begin{equation}
+g'(x)=1+\left(2x-\frac{2i}{x}\right)e^{i/x^2}\qquad(0<x<1), \tag{5.37}\label{eq:5.37}
+\end{equation}
+所以
+\begin{equation}
+|g'(x)|\geq\left|2x-\frac{2i}{x}\right|-1\geq\frac{2}{x}-1. \tag{5.38}\label{eq:5.38}
+\end{equation}
+故
+\begin{equation}
+\left|\frac{f'(x)}{g'(x)}\right|=\frac{1}{|g'(x)|}\leq\frac{x}{2-x} \tag{5.39}\label{eq:5.39}
+\end{equation}
+于是
+\begin{equation}
+\lim_{x\to 0}\frac{f'(x)}{g'(x)}=0. \tag{5.40}\label{eq:5.40}
+\end{equation}
+由 \eqref{eq:5.36} 与 \eqref{eq:5.40}，L'Hospital 法则在这种情形下失效。注意由 \eqref{eq:5.38}，$g'(x)$ 在 $(0,1)$ 上也不等于 $0$。
+\end{defthm}
+
+然而，中值定理有一个推论，就应用而言几乎与定理~\ref{thm:5.10} 同样有用，并且对向量值函数仍然成立：由定理~\ref{thm:5.10} 推出
+\begin{equation}
+|f(b)-f(a)|\leq(b-a)\sup_{a<x<b}|f'(x)|. \tag{5.41}\label{eq:5.41}
+\end{equation}
+
+\begin{defthm}{定理}{5.19}
+设 $f$ 是把 $[a,b]$ 映入 $\R^k$ 的连续映射，且 $f$ 在 $(a,b)$ 上可微。则存在 $x\in(a,b)$，使
+\[
+|f(b)-f(a)|\leq(b-a)|f'(x)|.
+\]
+\end{defthm}
+
+\begin{proof}
+（V. P. Havin）令 $z=f(b)-f(a)$，并定义
+\[
+\varphi(t)=z\cdot f(t)\qquad(a\leq t\leq b).
+\]
+则 $\varphi$ 是 $[a,b]$ 上的实值连续函数，且在 $(a,b)$ 上可微。因此中值定理表明
+\[
+\varphi(b)-\varphi(a)=(b-a)\varphi'(x)=(b-a)z\cdot f'(x)
+\]
+对某个 $x\in(a,b)$ 成立。另一方面，
+\[
+\varphi(b)-\varphi(a)=z\cdot f(b)-z\cdot f(a)=z\cdot z=|z|^2.
+\]
+Schwarz 不等式现在给出
+\[
+|z|^2=(b-a)|z\cdot f'(x)|\leq(b-a)|z||f'(x)|.
+\]
+故 $|z|\leq(b-a)|f'(x)|$，这正是所要的结论。
+\end{proof}
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{5.\arabic*}, leftmargin=*]
+\item 设 $f$ 对所有实数 $x$ 有定义，并设
+\[
+|f(x)-f(y)|\leq(x-y)^2
+\]
+对所有实数 $x$ 与 $y$ 成立。证明 $f$ 是常数。
+\item 设 $f'(x)>0$ 于 $(a,b)$。证明 $f$ 在 $(a,b)$ 上严格递增，并设 $g$ 是它的反函数。证明 $g$ 可微，且
+\[
+g'(f(x))=\frac{1}{f'(x)}\qquad(a<x<b).
+\]
+\item 设 $g$ 是 $\R^1$ 上的实函数，其导数有界（比方说 $|g'|\leq M$）。固定 $\varepsilon>0$，定义 $f(x)=x+\varepsilon g(x)$。证明若 $\varepsilon$ 足够小，则 $f$ 是一对一的（可以确定只依赖于 $M$ 的 $\varepsilon$ 的容许值集合。）
+\item 若
+\[
+\frac{C_0}{1}+\frac{C_1}{2}+\cdots+\frac{C_{n-1}}{n}+\frac{C_n}{n+1}=0,
+\]
+其中 $C_0,\ldots,C_n$ 是实常数，证明方程
+\[
+C_0+C_1x+\cdots+C_{n-1}x^{n-1}+C_nx^n=0
+\]
+在 $0$ 与 $1$ 之间至少有一个实根。
+\item 设 $f$ 对每个 $x>0$ 有定义且可微，且当 $x\to+\infty$ 时 $f'(x)\to 0$。令 $g(x)=f(x+1)-f(x)$。证明当 $x\to+\infty$ 时 $g(x)\to 0$。
+\item 设
+\begin{enumerate}[label=(\alph*)]
+\item $f$ 对 $x\geq 0$ 连续，
+\item $f'(x)$ 对 $x>0$ 存在，
+\item $f(0)=0$，
+\item $f'$ 单调增加。
+\end{enumerate}
+令
+\[
+g(x)=\frac{f(x)}{x}\qquad(x>0)
+\]
+并证明 $g$ 单调增加。
+\item 设 $f'(x)$、$g'(x)$ 存在，$g'(x)\neq 0$，且 $f(x)=g(x)=0$。证明
+\[
+\lim_{t\to x}\frac{f(t)}{g(t)}=\frac{f'(x)}{g'(x)}.
+\]
+（这对复函数也成立。）
+\item 设 $f'$ 在 $[a,b]$ 上连续且 $\varepsilon>0$。证明存在 $\delta>0$，使只要 $0<|t-x|<\delta$、$a\leq x\leq b$、$a\leq t\leq b$，就有
+\[
+\left|\frac{f(t)-f(x)}{t-x}-f'(x)\right|<\varepsilon.
+\]
+（若 $f'$ 在 $[a,b]$ 上连续，这可以表述为 $f$ 在 $[a,b]$ 上一致可微。）这对向量值函数也成立吗？
+\item 设 $f$ 是 $\R^1$ 上的连续实函数，已知 $f'(x)$ 对所有 $x\neq 0$ 存在，且当 $x\to 0$ 时 $f'(x)\to 3$。能否推出 $f'(0)$ 存在？
+\item 设 $f$ 与 $g$ 是 $(0,1)$ 上的复可微函数，当 $x\to 0$ 时 $f(x)\to 0$、$g(x)\to 0$、$f'(x)\to A$、$g'(x)\to B$，其中 $A$ 与 $B$ 是复数且 $B\neq 0$。证明
+\[
+\lim_{x\to 0}\frac{f(x)}{g(x)}=\frac{A}{B}.
+\]
+与例~\ref{thm:5.18} 比较。提示：
+\[
+\frac{f(x)}{g(x)}=\left(\frac{f(x)}{x}-A\right)\cdot\frac{x}{g(x)}+A\cdot\frac{x}{g(x)}.
+\]
+把定理~\ref{thm:5.13} 应用于 $f(x)/x$ 与 $g(x)/x$ 的实部和虚部。
+\item 设 $f$ 在 $x$ 的某个邻域内有定义，且设 $f''(x)$ 存在。证明
+\[
+\lim_{h\to 0}\frac{f(x+h)+f(x-h)-2f(x)}{h^2}=f''(x).
+\]
+举例说明即使 $f''(x)$ 不存在，这个极限也可能存在。提示：用定理~\ref{thm:5.13}。
+\item 若 $f(x)=|x|^3$，对所有实数 $x$ 计算 $f'(x)$、$f''(x)$，并证明 $f^{(3)}(0)$ 不存在。
+\item 设 $a$ 与 $c$ 是实数，$c>0$，$f$ 在 $[-1,1]$ 上由
+\[
+f(x)=
+\begin{cases}
+x^a\sin(|x|^{-c}) & (x\neq 0),\\
+0 & (x=0)
+\end{cases}
+\]
+定义。证明下列陈述：
+\begin{enumerate}[label=(\alph*)]
+\item 当且仅当 $a>0$ 时 $f$ 连续。
+\item 当且仅当 $a>1$ 时 $f'(0)$ 存在。
+\item 当且仅当 $a\geq 1+c$ 时 $f'$ 有界。
+\item 当且仅当 $a>1+c$ 时 $f'$ 连续。
+\item 当且仅当 $a>2+c$ 时 $f''(0)$ 存在。
+\item 当且仅当 $a\geq 2+2c$ 时 $f''$ 有界。
+\item 当且仅当 $a>2+2c$ 时 $f''$ 连续。
+\end{enumerate}
+\item 设 $f$ 是定义在 $(a,b)$ 上的可微实函数。证明 $f$ 是凸的当且仅当 $f'$ 单调增加。其次假定 $f''(x)$ 对每个 $x\in(a,b)$ 存在，并证明 $f$ 是凸的当且仅当对所有 $x\in(a,b)$ 有 $f''(x)\geq 0$。
+\item 设 $a\in\R^1$，$f$ 是 $(a,\infty)$ 上的二次可微实函数，$M_0$、$M_1$、$M_2$ 分别是 $|f(x)|$、$|f'(x)|$、$|f''(x)|$ 在 $(a,\infty)$ 上的最小上界。证明
+\[
+M_1^2\leq 4M_0M_2.
+\]
+提示：若 $h>0$，泰勒定理表明对某个 $\xi\in(x,x+2h)$ 有
+\[
+f'(x)=\frac{1}{2h}[f(x+2h)-f(x)]-hf''(\xi).
+\]
+故
+\[
+|f'(x)|\leq hM_2+\frac{M_0}{h}.
+\]
+为了证明 $M_1^2=4M_0M_2$ 确实可以发生，取 $a=-1$，定义
+\[
+f(x)=
+\begin{cases}
+2x^2-1 & (-1<x<0),\\
+\dfrac{x^2-1}{x^2+1} & (0\leq x<\infty),
+\end{cases}
+\]
+并证明 $M_0=1$，$M_1=4$，$M_2=4$。
+
+$M_1^2\leq 4M_0M_2$ 对向量值函数也成立吗？
+\item 设 $f$ 在 $(0,\infty)$ 上二次可微，$f''$ 在 $(0,\infty)$ 上有界，且当 $x\to\infty$ 时 $f(x)\to 0$。证明当 $x\to\infty$ 时 $f'(x)\to 0$。提示：在习题 5.15 中令 $a\to\infty$。
+\item 设 $f$ 是 $[-1,1]$ 上的实三阶可微函数，且
+\[
+f(-1)=0,\quad f(0)=0,\quad f(1)=1,\quad f'(0)=0.
+\]
+证明对某个 $x\in(-1,1)$ 有 $f^{(3)}(x)\geq 3$。注意对 $(x^3+x^2)/2$ 等号成立。提示：用定理~\ref{thm:5.15}，取 $\alpha=0$，$\beta=\pm 1$，证明存在 $s\in(0,1)$ 与 $t\in(-1,0)$ 使
+\[
+f^{(3)}(s)+f^{(3)}(t)=6.
+\]
+\item 设 $f$ 是 $[a,b]$ 上的实函数，$n$ 是正整数，$f^{(n-1)}$ 对每个 $t\in[a,b]$ 存在。设 $\alpha$、$\beta$ 与 $P$ 如泰勒定理（定理~\ref{thm:5.15}）所述。定义
+\[
+Q(t)=\frac{f(t)-f(\beta)}{t-\beta}\qquad(t\in[a,b],\ t\neq\beta),
+\]
+把
+\[
+f(t)-f(\beta)=(t-\beta)Q(t)
+\]
+在 $t=\alpha$ 处微分 $n-1$ 次，并导出泰勒定理的如下形式：
+\[
+f(\beta)=P(\beta)+\frac{Q^{(n-1)}(\alpha)}{(n-1)!}(\beta-\alpha)^n.
+\]
+\item 设 $f$ 在 $(-1,1)$ 内有定义且 $f'(0)$ 存在。设 $-1<\alpha_n<\beta_n<1$，且当 $n\to\infty$ 时 $\alpha_n\to 0$、$\beta_n\to 0$。定义差商
+\[
+D_n=\frac{f(\beta_n)-f(\alpha_n)}{\beta_n-\alpha_n}.
+\]
+证明下列陈述：
+\begin{enumerate}[label=(\alph*)]
+\item 若 $\alpha_n<0<\beta_n$，则 $\lim D_n=f'(0)$。
+\item 若 $0<\alpha_n<\beta_n$ 且 $(\beta_n/(\beta_n-\alpha_n))_{n=1}^{\infty}$ 有界，则 $\lim D_n=f'(0)$。
+\item 若 $f'$ 在 $(-1,1)$ 内连续，则 $\lim D_n=f'(0)$。
+\end{enumerate}
+给出一个例子：$f$ 在 $(-1,1)$ 内可微（但 $f'$ 在 $0$ 不连续），且 $\alpha_n$、$\beta_n$ 以这样的方式趋于 $0$，使得 $\lim D_n$ 存在但与 $f'(0)$ 不同。
+\item 表述并证明一个由泰勒定理推出的不等式，它对向量值函数也有效。
+\item 设 $E$ 是 $\R^1$ 的闭子集。我们在习题~\ref{exer:4.22} 中看到，$\R^1$ 上存在实连续函数 $f$，其零点集是 $E$。是否可能对每个闭集 $E$ 找到这样的 $f$，它在 $\R^1$ 上可微，或 $n$ 次可微，甚至在 $\R^1$ 上有各阶导数？
+\item 设 $f$ 是 $(-\infty,\infty)$ 上的实函数。若 $f(x)=x$，则称 $x$ 为 $f$ 的\textbf{不动点}。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $f$ 可微且对每个实数 $t$ 有 $f'(t)\neq 1$，证明 $f$ 至多有一个不动点。
+\item 证明由
+\[
+f(x)=t+(1+e^t)^{-1}
+\]
+定义的函数没有不动点，尽管对所有实数 $t$ 有 $0<f'(t)<1$。
+\item 然而，若存在常数 $A<1$ 使对所有实数 $t$ 有 $|f'(t)|\leq A$，证明 $f$ 的不动点存在，且 $x=\lim x_n$，其中 $x_1$ 是任意实数，且
+\[
+x_{n+1}=f(x_n)\qquad(n=1,2,3,\ldots).
+\]
+\item 证明 (c) 中描述的过程可以用之字形路径
+\[
+(x_1,x_2)\to(x_2,x_2)\to(x_2,x_3)\to(x_3,x_3)\to(x_3,x_4)\to\cdots
+\]
+来直观化。
+\end{enumerate}
+\item 由
+\[
+f(x)=\frac{x^3+1}{3}
+\]
+定义的函数有三个不动点，设为 $\alpha,\beta,\gamma$，其中
+\[
+-2<\alpha<-1,\qquad 0<\beta<1,\qquad 1<\gamma<2.
+\]
+对任意选取的 $x_1$，通过 $x_{n+1}=f(x_n)$ 定义序列 $(x_n)$。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $x_1<\alpha$，证明当 $n\to\infty$ 时 $x_n\to-\infty$。
+\item 若 $\alpha<x_1<\gamma$，证明当 $n\to\infty$ 时 $x_n\to\beta$。
+\item 若 $\gamma<x_1$，证明当 $n\to\infty$ 时 $x_n\to+\infty$。
+\end{enumerate}
+于是 $\beta$ 可以用这种方法求出，但 $\alpha$ 与 $\gamma$ 不能。
+\item 习题 5.22(c) 中描述的过程当然也可以应用于把 $(0,\infty)$ 映入 $(0,\infty)$ 的函数。
+
+固定某个 $\alpha>1$，并令
+\[
+f(x)=\frac{1}{2}\left(x+\frac{\alpha}{x}\right),\qquad g(x)=\frac{\alpha+x}{1+x}.
+\]
+$f$ 与 $g$ 在 $(0,\infty)$ 内都以 $\sqrt{\alpha}$ 为唯一不动点。试基于 $f$ 与 $g$ 的性质，解释为什么习题~\ref{exer:3.16} 中的收敛比习题~\ref{exer:3.17} 中的收敛快得多。（比较 $f'$ 与 $g'$，画出习题 5.22 中建议的之字形。）当 $0<\alpha<1$ 时也做同样的讨论。
+\item 设 $f$ 在 $[a,b]$ 上二次可微，$f(a)<0$，$f(b)>0$，$f'(x)\geq\delta>0$，且对所有 $x\in[a,b]$ 有 $0\leq f''(x)\leq M$。设 $\xi$ 是 $(a,b)$ 内使 $f(\xi)=0$ 的唯一一点。补全下面计算 $\xi$ 的 Newton 法提纲的细节。
+\begin{enumerate}[label=(\alph*)]
+\item 选取 $x_1\in(\xi,b)$ 并通过
+\[
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+\]
+定义 $(x_n)$。用 $f$ 的图像的切线的语言给出几何解释。
+\item 证明 $x_{n+1}<x_n$，且
+\[
+\lim_{n\to\infty}x_n=\xi.
+\]
+\item 用泰勒定理证明对某个 $t_n\in(\xi,x_n)$ 有
+\[
+x_{n+1}-\xi=\frac{f''(t_n)}{2f'(x_n)}(x_n-\xi)^2.
+\]
+\item 若 $A=M/2\delta$，推出
+\[
+0\leq x_{n+1}-\xi\leq\frac{1}{A}[A(x_1-\xi)]^{2^n}.
+\]
+与习题~\ref{exer:3.16} 和 3.18 比较。
+\item 证明 Newton 法相当于求函数 $g$ 的不动点，其中
+\[
+g(x)=x-\frac{f(x)}{f'(x)}.
+\]
+当 $x$ 靠近 $\xi$ 时 $g'(x)$ 的行为如何？
+\item 在 $(-\infty,\infty)$ 上取 $f(x)=x^{1/3}$ 并试用 Newton 法。会发生什么？
+\end{enumerate}
+\item 设 $f$ 在 $[a,b]$ 上可微，$f(a)=0$，且存在实数 $A$ 使 $|f'(x)|\leq A|f(x)|$ 于 $[a,b]$。证明对所有 $x\in[a,b]$ 有 $f(x)=0$。提示：固定 $x_0\in[a,b]$，设
+\[
+M_0=\sup|f(x)|,\qquad M_1=\sup|f'(x)|
+\]
+对 $a\leq x\leq x_0$ 取上确界。对任何这样的 $x$，
+\[
+|f(x)|\leq M_1(x_0-a)\leq A(x_0-a)M_0.
+\]
+故若 $A(x_0-a)<1$ 则 $M_0=0$。即 $f$ 在 $[a,x_0]$ 上恒为零。继续下去。
+\item 设 $\varphi$ 是定义在平面上的矩形 $R$：$a\leq x\leq b$，$\alpha\leq y\leq\beta$ 上的实函数。初值问题
+\[
+y'=\varphi(x,y),\qquad y(a)=c\qquad(\alpha\leq c\leq\beta)
+\]
+的\textbf{解}按定义是 $[a,b]$ 上的可微函数 $f$，满足 $f(a)=c$，$\alpha\leq f(x)\leq\beta$，且
+\[
+f'(x)=\varphi(x,f(x))\qquad(a\leq x\leq b).
+\]
+证明：若存在常数 $A$，使只要 $(x,y_1)\in R$ 且 $(x,y_2)\in R$ 就有
+\[
+|\varphi(x,y_2)-\varphi(x,y_1)|\leq A|y_2-y_1|,
+\]
+则这样的问题至多有一个解。
+
+提示：把习题 5.26 应用于两个解的差。注意这个唯一性定理对初值问题
+\[
+y'=y^{1/2},\qquad y(0)=0
+\]
+不成立，后者有两个解：$f(x)=0$ 与 $f(x)=x^2/4$。求出所有其他的解。
+\item 为如下形式的可微方程组
+\[
+y_j'=\varphi_j(x,y_1,\ldots,y_k),\qquad y_j(a)=c_j\qquad(j=1,\ldots,k)
+\]
+表述并证明一个类似的唯一性定理。注意这可以改写成
+\[
+y'=\varphi(x,y),\qquad y(a)=c
+\]
+的形式，其中 $y=(y_1,\ldots,y_k)$ 遍历一个 $k$ 维胞腔，$\varphi$ 是把一个 $(k+1)$ 维胞腔映入欧氏 $k$ 空间、以函数 $\varphi_1,\ldots,\varphi_k$ 为分量的映射，而 $c$ 是向量 $(c_1,\ldots,c_k)$。对向量值函数使用习题 5.26。
+\item 通过考虑方程组
+\[
+y_j'=y_{j+1}\qquad(j=1,\ldots,k-1),
+\]
+\[
+y_k'=f(x)-\sum_{j=1}^{k}g_j(x)y_j,
+\]
+其中 $f,g_1,\ldots,g_k$ 是 $[a,b]$ 上的连续实函数，把习题 5.28 特殊化，并导出方程
+\[
+y^{(k)}+g_k(x)y^{(k-1)}+\cdots+g_2(x)y'+g_1(x)y=f(x)
+\]
+在初始条件
+\[
+y(a)=c_1,\quad y'(a)=c_2,\quad\ldots,\quad y^{(k-1)}(a)=c_k
+\]
+下的解的唯一性定理。
+\end{enumerate}
