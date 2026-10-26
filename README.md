@@ -12,7 +12,7 @@
 - 旧库714份原始文件中，696份已迁入并按来源Git blob SHA核验；18份历史PDF/ZIP（17 PDF、1 ZIP，约40.50 MiB）保留在原私有仓库，未向公众发布。旧库及其历史未动。
 - 全部14本保留 `.migration-pending`，因此不进入通用PDF自动发布名单；**迁入源码不等于全书数学、中文、图片、版权或XeLaTeX出版验收通过**。
 - **CI待解决：** [Issue #41](https://github.com/jackxiang0329-source/math_tran/issues/41)；最小 `ubuntu-latest` runner-smoke 和目录检查均在零步骤时失败，不能视为代码测试通过。
-- [逐书迁移与缺件台账](docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md) · [TeX依赖预检（入口147处）](docs/LEGACY_TEX_DEPENDENCY_PREFLIGHT_2026-10-26.md) · [机读汇总](docs/legacy-translation-inventory-2026-10-26.json) · [逐文件SHA清单](docs/legacy-translation-blobs-2026-10-26.json)。
+- [逐书迁移与缺件台账](docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md) · [TeX依赖审计（14本、432份TeX、469处引用）](docs/LEGACY_TEX_DEPENDENCY_PREFLIGHT_2026-10-26.md) · [机读汇总](docs/legacy-translation-inventory-2026-10-26.json) · [逐文件SHA清单](docs/legacy-translation-blobs-2026-10-26.json)。
 
 ## 全部数学图书统一规范
 
