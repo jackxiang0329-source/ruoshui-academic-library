@@ -5,13 +5,13 @@
 - 原始主分支 SHA：29622c68b3ad863a770ca1708da4d4cf383732af
 - 原始主分支文件数：720（其中图书目录714份、根部6份）
 - 旧仓库原有分支：main、backup/pre-classification-2026-10-24
-- 历史二进制：17份PDF、1份ZIP、1份Git bundle
+- 历史二进制：17份PDF、1份ZIP、1份Git bundle。其中Git bundle已独立完成迁移并验证原SHA，18份PDF/ZIP尚未迁入。
 - 原来的696份图书原始文件已存在新仓库 Draft PR #40，尚未合并主分支。
-- 本目录已有根部5份**文本**文件的逐SHA副本；Git bundle尚未以二进制导入。
+- 本目录已有根部5份**文本**文件及原始Git bundle的逐SHA副本；截至当前为702/720份（696份图书原件 + 5份根部文本 + 1份bundle），其余18份PDF/ZIP仍未迁入。
 
 ## 当前结论：未满足删除条件
 
-GitHub 连接器无法正确读取二进制文件：对PDF的base64读取返回空内容，读取blob又发生Unicode解码错误。因此**没有**通过连接器迁入19份二进制文件，也没有恢复老仓库全部Git提交对象。Git树对象不能引用新仓库不存在的外部blob（GitHub API返回422）。绝不能在此状态下删除源仓库。
+GitHub 连接器已成功读取、复制并按Git blob SHA验证418,700字节的Git bundle（`4b31fe4440baa6f43e6c881fff2c16d3735617de`）。**但17份PDF与1份ZIP仍超过GitHub Contents文本接口可返回的单文件大小，base64读出为空；Git blob读取发生Unicode解码错误，未能转移原数据**，也尚未恢复老仓库全部Git提交对象。Git树对象不能引用新仓库不存在的外部blob（GitHub API返回422）。绝不能在此状态下删除源仓库。
 
 ## 一次性完成原样归档（建议：GitHub Codespaces，云端执行，不占用本地存储）
 
