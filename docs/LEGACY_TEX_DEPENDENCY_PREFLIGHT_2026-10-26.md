@@ -30,6 +30,20 @@
 | berkovich-math-olympiad-zh | 16/16 |
 | **总计** | **147/147** |
 
+## 第二轮：四本工程的全部 TeX 文件扫描
+
+在远端 PR #40 中依据实际文件路径，对以下四本各自的全部已迁入 TeX 文件进行了逐件读取和静态命令检查（不只是主入口），与整合分支文件清单比对：
+
+| 图书工程 | 已读取 TeX | 明确找到的直接静态引用 | 无法解析的动态引用 |
+| --- | ---: | ---: | ---: |
+| berkovich-math-olympiad-zh | 16/16 | 17/17 | 0 |
+| biler-analysis-exercises-zh | 18/18 | 19/19 | 0 |
+| goldbach-conjecture-essays-zh | 14/14 | 16/16 | 0 |
+| rudin-principles-analysis-zh | 16/16 | 14/14 | 0 |
+| **合计** | **64/64** | **66/66** | **0** |
+
+本轮采用文字级命令识别，只覆盖显式 input/include/includegraphics/bibliography/addbibresource/logo/cover 等指令；无法解释条件分支、间接宏、TikZ 图形准确性或字体加载，也没有证明未迁入的历史 PDF/ZIP 是否必要。没有发现缺失的显式引用，并不意味着全书可复现编译。
+
 ## 可复用检查已提交
 
 - scripts/audit_legacy_tex_dependencies.py：从14本的 main.tex 递归读取字面量 input/include/subfile 引用文件，扫描图片、参考文献和代码附件引用；支持简单 graphicspath、input@path，并分别记录缺件、动态引用、类、系统宏包及字体提示。
