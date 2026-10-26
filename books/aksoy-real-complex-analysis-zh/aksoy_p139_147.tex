@@ -1,0 +1,423 @@
+% !TeX encoding=UTF-8
+% 第3/8批 | 原书正文139--147 | p进数、紧性、Baire纲定理
+
+\subsection*{$p$ 进绝对值度量}
+如前所述，有理数域 $\mathbb Q$ 上通常使用欧几里得距离衡量两有理数的远近。但这种距离是否唯一，或总是最有用的？有没有别的方法描述两有理数之间的接近程度？下面介绍的 $p$ 进绝对值就给出了一种不同的距离。
+
+\par\medskip\noindent\textbf{定义 49．}
+设整数 $p$ 为素数。对任意非零整数 $a$，其\textbf{$p$ 进阶}（$p$-adic order），记作 $\operatorname{ord}_p(a)$，是整除 $a$ 的 $p$ 的最大幂的指数。也就是说，如果 $a=p^km$ 且 $p\nmid m$，则 $\operatorname{ord}_p(a)=k$。对非零有理数
+$x=a/b$（$a,b\in\mathbb Z,\ b\ne0$），定义
+\[
+\operatorname{ord}_p(x)
+=\operatorname{ord}_p(a)-\operatorname{ord}_p(b).
+\]
+\transnote{原书定义 49 的文字为“整除 $a$ 的 $p$ 的最大幂”，却将该数量记为 $\operatorname{ord}_p(a)$；从例 63 和后续计算可知，作者真正指的是\textbf{最大整除指数} $k$，而不是数值 $p^k$。译文明确采用标准的 $p$ 进赋值。}
+
+\par\medskip\noindent\textbf{例 63．}
+\begin{enumerate}
+\item[(a)] $\operatorname{ord}_5(22)=0$，因为 $5\nmid22$；
+\item[(b)] $\operatorname{ord}_3(423)=2$，因为 $423=3^2\cdot47$，且 $3\nmid47$；
+\item[(c)] $\displaystyle\operatorname{ord}_2(4/7)
+=\operatorname{ord}_2(2^2)-\operatorname{ord}_2(7)=2-0=2$。
+\end{enumerate}
+\transnote{原书例 63 的前两条均把“$p$ \textbf{不整除}某整数”误排为“$p$ 整除”：实际 $5\nmid22$、$3\nmid47$。原计算的赋值结果 $0$、$2$ 是正确的。}
+
+\par\medskip\noindent\textbf{定义 50．}
+设 $p$ 为素数。对每个 $x\in\mathbb Q$，定义\textbf{$p$ 进绝对值}
+\[
+|x|_p=
+\begin{cases}
+p^{-\operatorname{ord}_p(x)},&x\ne0,\\
+0,&x=0.
+\end{cases}
+\]
+回到例 63，有
+\[
+|22|_5=5^0=1,\quad
+|423|_3=3^{-2}=\frac19,\quad
+\left|\frac47\right|_2=2^{-2}=\frac14.
+\]
+
+\par\medskip\noindent\textbf{命题 23．}
+$|\cdot|_p$ 是 $\mathbb Q$ 上的一个非阿基米德绝对值。它诱导度量
+\[
+d(x,y)=|x-y|_p,\qquad x,y\in\mathbb Q.
+\]
+
+\noindent\textbf{证明．}
+须验证：
+\begin{enumerate}
+\item[(a)] $|x|_p\ge0$ 且 $|x|_p=0\iff x=0$；
+\item[(b)] $|xy|_p=|x|_p|y|_p$；
+\item[(c)] $|x+y|_p\le\max\{|x|_p,|y|_p\}$。
+\end{enumerate}
+(a) 从定义直接得到；(b) 由
+\[
+\operatorname{ord}_p(xy)
+=\operatorname{ord}_p(x)+\operatorname{ord}_p(y)
+\]
+推出。只需证明 (c)。若 $x=0$ 或 $y=0$，结论显然；\textbf{若 $x+y=0$，左边为零，结论也成立}。其余情况下 $x,y,x+y$ 均非零，写作 $x=a/b$、$y=c/d$，则
+\[
+x+y=\frac{ad+bc}{bd},\quad
+\operatorname{ord}_p(x+y)
+=\operatorname{ord}_p(ad+bc)-\operatorname{ord}_p(bd).
+\]
+由于一个和的 $p$ 进阶不小于两个加数的 $p$ 进阶的较小者，
+\[
+\operatorname{ord}_p(ad+bc)\ge
+\min\{\operatorname{ord}_p(ad),
+\operatorname{ord}_p(bc)\}.
+\]
+又因
+$\operatorname{ord}_p(bd)
+=\operatorname{ord}_p(b)+\operatorname{ord}_p(d)$，
+所以
+\[
+\operatorname{ord}_p(x+y)
+\ge\min\{\operatorname{ord}_p(x),\operatorname{ord}_p(y)\}.
+\]
+对两边取以 $p>1$ 为底的负指数，\textbf{注意不等号反向}，得到
+\[
+|x+y|_p=p^{-\operatorname{ord}_p(x+y)}
+\le\max\bigl\{p^{-\operatorname{ord}_p(x)},
+p^{-\operatorname{ord}_p(y)}\bigr\}
+=\max\{|x|_p,|y|_p\}.
+\]
+证毕。
+\transnote{原书命题 23 的证明把
+$\operatorname{ord}_p(x+y)\ge\min\{\cdots\}$
+误推为
+$-\operatorname{ord}_p(x+y)\ge\max\{\cdots\}$；
+正确应为
+$-\operatorname{ord}_p(x+y)\le\max\{-\operatorname{ord}_p(x),-\operatorname{ord}_p(y)\}$。后续最终结论的方向正确，这里改正中间步骤。}
+
+$p$ 进绝对值因而满足
+\[
+|x+y|_p
+\le\max\{|x|_p,|y|_p\}
+\le|x|_p+|y|_p.
+\]
+$p$ 进度量在分析学和数论中都有重要作用。每个素数 $p$ 都给 $\mathbb Q$ 一种 $p$ 进绝对值，而 $\mathbb Q$ 还具有通常的绝对值。下面由奥斯特洛夫斯基提出的定理说明，这张名单在某种意义下已经完整。
+
+\par\medskip\noindent\textbf{定理 59（奥斯特洛夫斯基定理）．}
+$\mathbb Q$ 上每个非平凡的绝对值都等价于某个 $p$ 进绝对值 $|\cdot|_p$ 或通常绝对值 $|\cdot|$。
+证明参见 [30] 第 43—45 页。
+
+现在可以按通常方式定义关于 $|\cdot|_p$ 的柯西数列：有理数数列 $\{r_i\}$ 是 $p$ 进柯西数列，当且仅当对每个 $\varepsilon>0$，存在整数 $N$，使 $i,j>N$ 时
+\[
+|r_i-r_j|_p<\varepsilon.
+\]
+$\mathbb Q$ 在这个度量下不是完备的：存在 $p$ 进柯西数列，其极限不属于 $\mathbb Q$。详细讨论参见 [30] 第 43—45 页。
+
+先考察数列
+\[
+x_n=1+p+\cdots+p^n.
+\]
+它确实是 $p$ 进柯西数列，但由等比数列求和公式可得
+\[
+x_n=\frac{1-p^{n+1}}{1-p}\longrightarrow\frac1{1-p}\in\mathbb Q
+\quad\text{（关于 }p\text{ 进度量）}.
+\]
+因此，此数列并不能说明 $\mathbb Q$ 在 $p$ 进度量下不完备。
+\transnote{\textbf{此例实际错误。}因为
+$x_n=(1-p^{n+1})/(1-p)$，而
+$|p^{n+1}|_p=p^{-(n+1)}\to0$，
+所以
+\[
+x_n\longrightarrow\frac1{1-p}\in\mathbb Q
+\quad\text{（在 }p\text{ 进度量下）}.
+\]
+因此它\textbf{不能}作为 $\mathbb Q$ 的 $p$ 进不完备性的例子。应另构造极限不在 $\mathbb Q$ 中的 $p$ 进柯西数列。保留原书提出的数列并明确说明其失效，不以错误例子冒充证明。}
+
+\par\medskip\noindent\textbf{例（无有理极限的 $p$ 进柯西数列）．}
+下面给出一个具体构造。
+对任意素数 $p$ 取
+\[
+s_N=\sum_{k=1}^N p^{k!}\in\mathbb Z,\qquad N\ge1.
+\]
+若 $M>N$，则
+\[
+s_M-s_N=p^{(N+1)!}
+\left(1+\sum_{k=N+2}^M
+p^{k!-(N+1)!}\right).
+\]
+括号内整数模 $p$ 等于 $1$，
+故
+\[
+|s_M-s_N|_p=p^{-(N+1)!}\longrightarrow0.
+\]
+于是 $\{s_N\}$ 是 $p$ 进柯西数列。
+下面证明它\textbf{不可能}收敛到有理数。
+
+若存在 $q\in\mathbb Q$ 使 $s_N\to q$
+（关于 $p$ 进度量），则由
+$|s_N|_p\le1$ 可知 $|q|_p\le1$，
+从而可写 $q=a/b$，其中
+$a,b\in\mathbb Z$、$p\nmid b$。
+其 $p$ 进展开恰为
+\[
+q=\sum_{k=1}^\infty p^{k!};
+\]
+该展开的数字只取 $0$、$1$，
+并且数字 $1$ 所处位次是
+$1!,2!,3!,\ldots$，间隔趋向无穷。
+然而\textbf{有理数的 $p$ 进整数展开必最终周期}。
+为证明这一点，将有理数写成 $a/b$
+（$p\nmid b$），令前 $n$ 位截断为
+$S_n=\sum_{j=0}^{n-1}d_jp^j$，
+并设整数
+\[
+r_n=\frac{a-bS_n}{p^n}.
+\]
+下一位 $d_n\in\{0,\ldots,p-1\}$
+由 $r_n\equiv bd_n\pmod p$ 唯一确定，且
+\[
+r_{n+1}=\frac{r_n-bd_n}{p}.
+\]
+因为
+$|r_{n+1}|\le(|r_n|+|b|(p-1))/p$，
+整数序列 $\{r_n\}$ 从某项起位于
+某个固定的有限整数集合中。
+又因 $p\nmid b$，递推由 $r_n$
+唯一决定 $d_n$ 和 $r_{n+1}$，
+所以状态和数字最终周期。
+这与阶乘位置的无限个数字 $1$
+具有无界间隔相矛盾。
+因此 $\{s_N\}$ 在 $\mathbb Q$
+内没有 $p$ 进极限，严格说明
+$(\mathbb Q,|\cdot|_p)$ 不完备。
+
+\par\medskip\noindent\textbf{定义 51．}
+固定素数 $p$。将 $\mathbb Q$ 关于 $|\cdot|_p$ 的完备化称为\textbf{$p$ 进数域}，记作 $\mathbb Q_p$。
+
+把 $\mathbb Q$ 完备化为 $\mathbb R$，既可以使用柯西数列，也可以使用戴德金分割；类似地，可以将 $\mathbb Q_p$ 的元素理解为 $\mathbb Q$ 中 $p$ 进柯西数列的等价类。我们还可以在 $\mathbb Q_p$ 上定义加法与乘法，使其成为域。关于代数性质可参阅 [43] 第 176—184 页。
+
+\subsection*{$\mathbb R$ 与 $\mathbb Q_p$ 的拓扑}
+从度量空间角度比较实数域 $\mathbb R$ 和 $p$ 进数域 $\mathbb Q_p$。
+在 $\mathbb R$ 中，以 $a$ 为中心、半径为 $r$ 的开球为
+\[
+B_r(a)=\{x\in\mathbb R:|x-a|<r\}.
+\]
+在 $\mathbb Q_p$ 中，开球定义为
+\[
+B_r(a)_p=\{x\in\mathbb Q_p:|x-a|_p<r\}.
+\]
+由于 $p$ 进绝对值的非零值仅取离散集合
+$\{p^n:n\in\mathbb Z\}$ 中的数，所以只需考虑半径 $r=p^n$ 的球。$\mathbb Q_p$ 中的\textbf{球面}定义为
+\[
+S_r(a)_p=\{x\in\mathbb Q_p:|x-a|_p=r\}.
+\]
+非阿基米德性质带来若干出乎意料的结论，以下列举其中一些。
+
+\par\medskip\noindent\textbf{命题 24．}
+$\mathbb Q_p$ 中每个三角形都是等腰三角形。具体说，任给
+$x,y,z\in\mathbb Q_p$，下列三个距离至少有两个相等：
+\[
+|x-y|_p,\quad |y-z|_p,\quad |z-x|_p.
+\]
+\noindent\textbf{证明．}
+前面已对一般超度量空间证明此性质，而 $\mathbb Q_p$ 是超度量空间。证毕。
+
+\par\medskip\noindent\textbf{命题 25．}
+球面 $S_r(a)_p$ 是 $\mathbb Q_p$ 中的开集。
+
+这一性质与 $\mathbb R$ 或 $\mathbb R^n$ 中的通常球面显著不同：在通常度量下，球面并不是开集。
+
+\noindent\textbf{证明．}
+任取 $x\in S_r(a)_p$，再取 $0<\varepsilon<r$。我们证明
+$B_\varepsilon(x)_p\subseteq S_r(a)_p$。
+任取 $y\in B_\varepsilon(x)_p$，则
+\[
+|x-y|_p<\varepsilon<|x-a|_p=r.
+\]
+由超度量性质的等腰三角形结论，
+\[
+|y-a|_p=|x-a|_p=r,
+\]
+所以 $y\in S_r(a)_p$。证毕。
+
+\par\medskip\noindent\textbf{命题 26．}
+在 $\mathbb Q_p$ 中，开球内的每个点都可以作为该球的中心。即
+\[
+b\in B_r(a)_p\quad\Longrightarrow\quad
+B_r(a)_p=B_r(b)_p.
+\]
+\noindent\textbf{证明．}
+若 $x\in B_r(b)_p$，则 $|x-b|_p<r$；而由假设
+$|a-b|_p<r$。因此
+\[
+|a-x|_p=|(a-b)+(b-x)|_p
+\le\max\{|a-b|_p,|b-x|_p\}<r.
+\]
+故 $B_r(b)_p\subseteq B_r(a)_p$。交换 $a,b$ 的角色可得另一包含关系，因而两球相等。证毕。
+
+\par\medskip\noindent\textbf{命题 27．}
+$\mathbb Q_p$ 中两个开球有非空交，当且仅当一个包含于另一个。
+
+\noindent\textbf{证明．}
+一球包含于另一球，自然意味着两球相交。反过来，设
+$r\le s$，且
+$z\in B_r(a)_p\cap B_s(b)_p$。由命题 26，两个球均可用 $z$ 为中心：
+\[
+B_r(a)_p=B_r(z)_p,\qquad
+B_s(b)_p=B_s(z)_p.
+\]
+由于 $r\le s$，$B_r(z)_p\subseteq B_s(z)_p$，于是原来两个球有一球包含于另一球。证毕。
+
+\par\medskip\noindent\textbf{注 34．}
+众所周知，$\mathbb Q_p$ 中的开球既开又闭。此外，$\mathbb Q_p$ 具有玻尔查诺—魏尔斯特拉斯性质：若 $A$ 为 $\mathbb Q_p$ 中有界无限子集，则 $A$ 在 $\mathbb Q_p$ 中有聚点。它也具有海涅—博雷尔性质：若 $A$ 在 $\mathbb Q_p$ 中闭且有界，那么它是紧集。
+$\mathbb Q_p$ 在很多方面与 $\mathbb R$ 类似：二者都是完备度量空间，都包含稠密子集 $\mathbb Q$；但如上述命题所示，$p$ 进超度量产生的拓扑性质与 $\mathbb R$ 中通常的拓扑性质十分不同。
+
+\subsection*{度量空间中的紧集}
+\par\medskip\noindent\textbf{定义 52．}
+度量空间 $M$ 的子集 $S$ 称为\textbf{序列紧的}，若 $S$ 中每个数列都有一个收敛到 $S$ 中某点的子列。
+
+设 $M$ 为度量空间、$S\subseteq M$。若开集族 $\{U_i\}$ 的并覆盖 $S$，则称它为 $S$ 的\textbf{开覆盖}；若只有有限多个开集，则称为有限覆盖。
+
+\par\medskip\noindent\textbf{定义 53．}
+度量空间的子集 $S$ 称为\textbf{紧集}，若 $S$ 的每个开覆盖都存在有限子覆盖。
+
+当 $S=M$ 时，这就是\textbf{紧度量空间}的定义。下面不作证明，列举度量空间紧性的一些重要定理。大多数经典分析教材包含其证明，例如 [26] 第 151—160 页。连接紧性与序列紧性的是下一定理。
+
+\par\medskip\noindent\textbf{定理 60（玻尔查诺—魏尔斯特拉斯定理）．}
+度量空间中的一个子集紧，当且仅当它序列紧。
+
+序列紧集既闭又有界比较容易证明。为证明闭性，设 $S$ 序列紧，并取 $S$ 中趋于 $x\in M$ 的数列 $\{x_n\}$。由序列紧性，某个子列收敛到 $s\in S$；由极限唯一性，$s=x$，故 $S$ 闭。
+
+序列紧集必有界。若 $S$ 非空且无界，任取 $s\in S$，对每个 $n$ 可选 $x_n\in S$，使
+$d(x_n,s)\ge n$。则 $\{x_n\}$ 无收敛子列，矛盾。
+
+\par\medskip\noindent\textbf{例 64．}
+在欧几里得空间中，海涅—博雷尔定理说明：
+$A\subseteq\mathbb R^n$ 紧当且仅当闭且有界。对于一般度量空间，只能保留其中一个方向：紧集必闭且有界，但闭且有界未必紧。
+
+例如，令 $M$ 为一个无限集，赋予离散度量
+\[
+d(x,y)=\begin{cases}0,&x=y,\\1,&x\ne y.\end{cases}
+\]
+任取 $x_0\in M$，则 $M=B_2(x_0)$，所以 $M$ 有界；作为全集，$M$ 也闭。但它不是紧集：开球族
+$\{B_{1/2}(x):x\in M\}$ 覆盖 $M$，每个这样的开球都恰是单点集 $\{x\}$。因为 $M$ 无限，不可能只取有限个开球就覆盖它。
+
+因此一个自然问题是：在一般度量空间中，紧性还有什么等价刻画？
+
+\par\medskip\noindent\textbf{定理 61．}
+一个度量空间紧，当且仅当它完备且\textbf{全有界}。
+全有界的定义与证明参见 [26] 第 166 页。
+
+玻尔查诺—魏尔斯特拉斯定理还有一个重要推论，称为套集性质。
+
+\par\medskip\noindent\textbf{定理 62（紧集的套集性质）．}
+设 $\{K_i\}_{i=1}^\infty$ 是度量空间 $M$ 中非空紧集的递降序列，满足
+\[
+K_{i+1}\subseteq K_i\qquad(i=1,2,\ldots).
+\]
+则
+\[
+\bigcap_{i=1}^\infty K_i\ne\varnothing.
+\]
+这是紧集有限交性质的推论。第 1 章第 1.5 节已对 $\mathbb R$ 中的紧集给出相应版本。
+
+\par\medskip\noindent\textbf{注 35．}
+为了描述 $C[0,1]$ 的紧子集，需要\textbf{等度连续}函数族的概念。定义在 $A\subseteq\mathbb R$ 上的函数列 $\{f_n\}$ 称为等度连续，如果对每个 $\varepsilon>0$，存在 $\delta>0$，使对所有 $n\in\mathbb N$ 以及 $A$ 中满足
+$|x-y|<\delta$ 的 $x,y$，
+\[
+|f_n(x)-f_n(y)|<\varepsilon.
+\]
+\textbf{阿尔泽拉—阿斯科利定理}断言：$C[0,1]$ 中任意有界且等度连续的函数列都有一致收敛子列。其证明采用巧妙的对角线选取过程，参见 [26] 第 299—301 页。
+
+\subsection*{贝尔纲定理}
+贝尔纲定理常被认为是泛函分析的基石之一。泛函分析中的一致有界原理、开映射定理等基本定理都依赖完备性，并用到贝尔纲定理。它还有一个令人意想不到的后果：大多数连续函数在任何一点都不可微；甚至至少在某一点可微的连续函数，也只构成一个“稀疏”的集合。先陈述完备度量空间上的定理。
+
+\par\medskip\noindent\textbf{定理 63（完备度量空间上的贝尔纲定理）．}
+设 $M$ 为完备度量空间。如果
+$M=\bigcup_{n=1}^\infty E_n$，那么至少某个 $E_n$ 的闭包包含一个开球。等价地，若 $\{G_n\}$ 是 $M$ 中稠密开集的序列，则
+\[
+\bigcap_{n=1}^\infty G_n\ne\varnothing;
+\]
+事实上，该交集在 $M$ 中稠密。
+
+本定理证明参见 [14] 第 133 页。
+
+下面为 $\mathbb R$ 陈述并证明贝尔定理。关于实数集合的“大”，有许多不同说法。例如，$\mathbb R$ 不可数，因此不能把它写成可数个单点集的并。贝尔纲定理给出更强的说法：$\mathbb R$ 不可能是可数个\textbf{无处稠密集}的并。证明的关键是实数的完备性。
+
+先回顾实数集的构成方式。$\mathbb R$ 的每个开子集是有限个或可数个开区间的并，所以开集结构比较容易理解。另一方面，康托尔集虽然闭且不可数，却不包含任何开区间。这说明闭集的结构未必像开集那样具有简单描述。又因为任意多个闭集的交仍闭，而任意多个开集的并仍开，我们可通过\textbf{闭集的并}或\textbf{开集的交}构造更广泛的集合类。
+
+\par\medskip\noindent\textbf{定义 54．}
+若 $S\subseteq\mathbb R$ 可以写成可数多个开集的交，则称它为 \textbf{$G_\delta$ 集}；若 $K\subseteq\mathbb R$ 可以写成可数多个闭集的并，则称它为 \textbf{$F_\sigma$ 集}。
+
+由德摩根律可知，$S$ 为 $G_\delta$ 集，当且仅当其补集
+$S^c$ 是 $F_\sigma$ 集。闭区间 $[a,b]$ 是 $G_\delta$ 集；有些集合同时属于这两类，例如半开区间 $(a,b]$。
+证明有理数集 $\mathbb Q$ 为 $F_\sigma$ 集，从而无理数集 $\mathbb I=\mathbb R\setminus\mathbb Q$ 是 $G_\delta$ 集，留给读者。贝尔定理还可以证明 $\mathbb Q$ 不是 $G_\delta$ 集。
+
+回顾，集合 $S\subseteq\mathbb R$ 在 $\mathbb R$ 中稠密，是指任意两实数 $x<y$ 之间都存在 $s\in S$，使 $x<s<y$。我们已知 $\mathbb Q$ 在 $\mathbb R$ 中稠密，而整数集 $\mathbb Z$ 不稠密。以下叙述等价：
+\begin{enumerate}
+\item[(a)] $S$ 稠密，当且仅当 $\mathbb R$ 的每一点都是 $S$ 的聚点；
+\item[(b)] $S$ 稠密，当且仅当 $\overline S=\mathbb R$。
+\end{enumerate}
+
+\par\medskip\noindent\textbf{定理 64．}
+若 $\{O_n\}$ 是 $\mathbb R$ 中稠密开集的序列，则
+\[
+\bigcap_{n=1}^\infty O_n\ne\varnothing.
+\]
+本结论参见 [14] 第 131 页。
+
+\par\medskip\noindent\textbf{定义 55．}
+若集合 $S\subseteq\mathbb R$ 的闭包 $\overline S$ 不含任何非空开区间，即
+\[
+(\overline S)^\circ=\varnothing,
+\]
+则称 $S$ 在 $\mathbb R$ 中\textbf{无处稠密}。
+
+这类集合在某种意义上很“小”：康托尔集、整数集 $\mathbb Z$ 和每个单点集 $\{x\}$ 都是无处稠密集。若 $S$ 不在任何非空开区间内稠密，即每个开区间 $I$ 都包含非空子开区间 $I^*$，使
+$I^*\cap S=\varnothing$，那么 $S$ 无处稠密；反过来也成立，请验证。
+\transnote{原书定义 55 一开始写“若 $S$ 不含非空开区间”，这一条件不足以推出无处稠密；例如 $\mathbb Q$ 不含任何非空开区间，但在 $\mathbb R$ 中处处稠密，故不是无处稠密集。正确判据必须是\textbf{闭包}的内部为空，原书紧接着写出的所谓等价条件才是正确的定义。}
+
+\par\medskip\noindent\textbf{定理 65（实数上的贝尔纲定理）．}
+$\mathbb R$ 不能写成可数个无处稠密集的并。
+
+\noindent\textbf{证明．}
+反设
+$\mathbb R=\bigcup_{n=1}^\infty A_n$，其中每个 $A_n$ 均无处稠密。取一个长度为 $2$ 的闭区间 $I_0\subset\mathbb R$。因为 $A_1$ 无处稠密，$I_0$ 的内部包含一个与 $A_1$ 不交的非退化闭子区间 $I_1$，可要求其半径小于 $1/2$。
+同理，$A_2$ 无处稠密，故 $I_1$ 的内部存在半径小于 $1/3$ 的非退化闭区间 $I_2$，且 $I_2\cap A_2=\varnothing$。
+逐步继续，得到递降闭区间套
+\[
+I_0\supset I_1\supset I_2\supset\cdots,
+\qquad
+I_n\cap A_n=\varnothing\quad(n\ge1),
+\]
+其半径趋于零。由闭区间套定理，交集
+$\bigcap_{n=1}^\infty I_n$ 至少含有一点 $x\in\mathbb R$。
+因为 $x\in I_n$ 且 $I_n\cap A_n=\varnothing$ 对每个 $n$ 成立，故
+$x\notin\bigcup_{n=1}^\infty A_n$，与假设矛盾。证毕。
+
+\par\medskip\noindent\textbf{推论 12．}
+有理数集 $\mathbb Q$ 不能表示成可数多个开集的交。
+
+\noindent\textbf{证明．}
+实数集的稠密 $G_\delta$ 子集必不可数。特别地，$\mathbb Q$ 不可能是 $G_\delta$ 集。由定理 65 可直接说明这一点：
+若 $\mathbb Q=\bigcap_n O_n$ 且每个 $O_n$ 开，则由于 $\mathbb Q$ 稠密，每个 $O_n$ 稠密；另外
+$\mathbb R\setminus\mathbb Q$ 也稠密且是 $G_\delta$，于是两者作为稠密开集列的交不能互不相交，矛盾。
+\transnote{推论 12 的原书证明只写“稠密 $G_\delta$ 集必不可数”，但该结论本身没有在前文直接证明。这里给出由贝尔定理推出不可能同时存在两组互不相交稠密 $G_\delta$ 集的说明。}
+
+\par\medskip\noindent\textbf{注 36．}
+注意 $\mathbb Q$ 与无理数集 $\mathbb I=\mathbb R\setminus\mathbb Q$ 的差异：从纲的意义看，无理数集很“厚”，而有理数集“稀疏”。
+将 $\mathbb R$ 换成任意完备度量空间 $M$，仍可证明贝尔定理的一般形式，通常称为\textbf{贝尔纲定理}。“纲”（category）一词把度量空间的子集分成两类：若一个集合可写成可数个无处稠密集的并，就称为\textbf{第一纲集}，也称\textbf{贫集}（meager set）；这些集合在某种意义上是“薄”的。贝尔纲定理说，非空完备度量空间不能写成可数个无处稠密集的并，因此属于第二纲。
+\transnote{严格表述需注明空间\textbf{非空}。空度量空间若被允许为“完备”，则空集本身就是可数个无处稠密集的并。原书未在该句中单独说明。}
+
+贝尔纲定理在分析学许多领域都重要，特别是测度论和巴拿赫空间的有界线性算子理论。巴拿赫空间是完备的赋范线性空间。下面陈述贝尔定理的一个有趣而出乎意料的推论。
+
+\par\medskip\noindent\textbf{定理 66（贝尔定理的一个应用）．}
+考虑完备度量空间 $(C[0,1],d)$，其中
+\[
+d(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|.
+\]
+令
+\[
+S=\{f\in C[0,1]:
+\text{存在某个 }x\in[0,1]\text{ 使 }f'(x)\text{ 存在}\}.
+\]
+则 $S$ 是 $C[0,1]$ 中的第一纲集。
+
+这一定理表明，“大多数”连续函数在任何点都没有导数；甚至只在 $[0,1]$ 中某一点可微的连续函数也只形成一个“稀疏”子集。虽然这有违直觉，却是贝尔纲定理的一个出乎意料的后果：典型的连续函数处处不可微。关于这类函数的具体构造，参阅 [1] 第 146—148 页。
+% === 从原书正文第147页末结束，下一段 p148: Inner Product Spaces ===

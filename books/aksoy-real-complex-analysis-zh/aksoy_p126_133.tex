@@ -1,0 +1,299 @@
+% !TeX encoding=UTF-8
+% 第3/8批 | 原书正文 126--133；第二章卷首和度量空间
+\chapter{实分析}
+\begin{quote}
+“在柯西先生的著作中可见如下定理：‘如果级数
+$u_1+u_2+\cdots$ 的各项都是连续函数，那么其和 $s$
+也是 $x$ 的连续函数。’但在我看来，这一定理有例外。
+例如级数
+\[
+\sin x-\frac12\sin2x+\frac13\sin3x-\cdots
+\]
+在每个 $x=(2m+1)\pi$ 处不连续，……”
+\end{quote}
+\begin{flushright}
+阿贝尔，1826 年，《全集》第 1 卷，第 224—225 页
+\end{flushright}
+
+\section{度量空间、赋范空间与内积空间}
+从极限、导数、积分、级数之和，到集合和函数的运算、向量与矩阵的运算，想一想我们熟悉的所有操作。20 世纪，M.~Fréchet（弗雷歇）与其他数学家不再逐一研究这些运算，而是建立\textbf{抽象空间}，把这些运算理解为定义在某类抽象对象整体上的函数。
+
+早在 1906 年，弗雷歇就在博士论文 \emph{Sur quelques points du calcul fonctionnel} 中引入了抽象点集上的距离概念（图 2.1）。他考虑所有连续函数 $f:[0,1]\to\mathbb R$ 组成的集合 $C[0,1]$，并以两函数图像之间\textbf{最大竖直距离}来度量它们之间的距离：
+\[
+d(f,g)=\max_{0\le x\le1}|f(x)-g(x)|.
+\]
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-.1,0)--(5.2,0) node[right]{$x$};
+\draw[->] (0,-.1)--(0,3.1) node[above]{$y$};
+\draw[chapnavy,thick,domain=0:4.8,samples=90] plot (\x,{1+.28*\x+.2*sin(70*\x)});
+\draw[chapnavy!50,thick,domain=0:4.8,samples=90] plot (\x,{.5+.2*\x+.13*sin(70*\x)});
+\draw[<->] (2.5,.99)--(2.5,1.99);
+\end{tikzpicture}
+\caption{两条函数图像之间的最大竖直距离}\label{fig:2-1}
+\end{figure}
+
+1928 年，弗雷歇又出版研究抽象空间的专著
+\emph{Les Espaces Abstraits}，收录了大多数抽象度量空间的实例。
+另外两类重要的空间是赋范空间和内积空间。1922 年，S.~Banach（巴拿赫）写出了赋范空间的公理；内积空间的公理后来由 John von Neumann（冯·诺伊曼）提出。下面首先定义“度量空间”“内积空间”和“赋范空间”。我们将看到：每个内积空间都是赋范空间，每个赋范空间都是度量空间。这些抽象空间通常称为“拓扑空间”。
+\transnote{原书最后一句是概括性叙述。严格说，度量空间、赋范空间、内积空间是\textbf{可以诱导拓扑的结构}，但拓扑空间不必可度量化；这几类空间也不应在数学定义上混同。}
+
+\subsection*{度量空间}
+我们从度量空间的概念出发。术语 metric（度量）可简单理解为 distance（距离）。
+
+\par\medskip\noindent\textbf{定义 39（度量）．}
+设 $M$ 为非空集合。若函数
+\[
+d:M\times M\longrightarrow\mathbb R
+\]
+满足以下性质，则称 $d$ 是 $M$ 上的一个\textbf{度量}：
+\begin{enumerate}
+\item[(a)] 对所有 $x,y\in M$，$0\le d(x,y)<\infty$；
+\item[(b)] $d(x,y)=0\Longleftrightarrow x=y$；
+\item[(c)] 对所有 $x,y\in M$，$d(x,y)=d(y,x)$；
+\item[(d)] 对所有 $x,y,z\in M$，
+\[
+d(x,y)\le d(x,z)+d(z,y)\qquad\text{（三角不等式）}.
+\]
+\end{enumerate}
+
+\par\medskip\noindent\textbf{定义 40（度量空间）．}
+一个集合 $M$ 与其上的度量 $d$ 组成的有序对
+$(M,d)$ 称为\textbf{度量空间}。
+
+度量空间的种类很多，有些在几何学与分析学中极其重要。以下考察若干常见例子。第一个例子十分简单，但它说明任何非空集合 $M$ 都至少具有一种度量。
+
+\par\medskip\noindent\textbf{例 55．}
+设 $M$ 为任意非空集合。定义
+\[
+d(x,y)=\begin{cases}
+0,&x=y,\\
+1,&x\ne y.
+\end{cases}
+\]
+这种总可以定义的度量称为\textbf{离散度量}。在寻找反例时，记住这一度量往往很有帮助。
+
+\par\medskip\noindent\textbf{例 56．}
+$\mathbb R$ 上通常的绝对值定义了一个度量：
+\[
+d(x,y)=|x-y|.
+\]
+只要讨论 $\mathbb R$ 而没有特别指明度量，就默认使用这一绝对值度量。值得注意的是，把度量限制到任何子集上，就可将该子集视为一个度量空间。
+
+\par\medskip\noindent\textbf{例 57．}
+设 $\varnothing\ne A\subseteq M$，将度量 $d(x,y)$ 限制在 $A\times A$ 上，仍满足定义 39 的 (a)—(d)，于是 $(A,d|_{A\times A})$ 是度量空间。特别地，$\mathbb N$、$\mathbb Z$、$\mathbb Q$ 和无理数集 $\mathbb R\setminus\mathbb Q$ 都自然带有来自 $\mathbb R$ 的绝对值度量。
+\transnote{定义39已规定“度量空间的底集合非空”，但原书例57直接写任意子集 $A\subseteq M$，包含 $A=\varnothing$。在本书的非空约定下，应补充 $A\ne\varnothing$；若另行允许空度量空间，则可重新约定空集上的唯一空函数为度量。}
+
+\par\medskip\noindent\textbf{例 58．}
+$n$ 维欧几里得距离在 $\mathbb R^n$ 上给出度量。对
+$\mathbf x=(x_1,\ldots,x_n)$、$\mathbf y=(y_1,\ldots,y_n)$，定义
+\[
+d(\mathbf x,\mathbf y)
+=\left[\sum_{i=1}^n(x_i-y_i)^2\right]^{1/2}.
+\]
+这是 $\mathbb R^n$ 上的通常度量。要证明它确实是度量，需逐条验证定义 39 的条件。其中三角不等式最值得注意；稍后介绍\textbf{闵可夫斯基不等式}时将证明。
+
+\par\medskip\noindent\textbf{注 31．}
+$\mathbb R^n$ 上还有一类重要度量。令实数 $p\ge1$，定义
+\[
+d_p(\mathbf x,\mathbf y)=\|\mathbf x-\mathbf y\|_p,
+\quad
+\|\mathbf x\|_p
+=\left(\sum_{i=1}^n|x_i|^p\right)^{1/p}.
+\]
+为证明 $d_p$ 确为度量，需要以下\textbf{赫尔德不等式}。详情参见 [22] 第 182—196 页。
+
+\noindent\textbf{赫尔德不等式：}
+设 $p,q$ 为正数，且 $1/p+1/q=1$。对任意实数
+$a_1,\ldots,a_n$ 及 $b_1,\ldots,b_n$，有
+\[
+\left|\sum_{k=1}^n a_kb_k\right|
+\le
+\left(\sum_{k=1}^n|a_k|^p\right)^{1/p}
+\left(\sum_{k=1}^n|b_k|^q\right)^{1/q}.
+\]
+除非全部 $a_k=0$ 或全部 $b_k=0$，否则取等号当且仅当各 $a_kb_k$ 具有相同符号，并且存在 $\lambda>0$，使对所有 $k$ 有
+$|a_k|^p=\lambda|b_k|^q$。
+\transnote{赫尔德不等式的有限指数形式通常要求 $1<p,q<\infty$；原书称 $p,q$ 为正实数并满足共轭条件，此条件实际排除了 $p\le1$ 的有限 $q>0$ 情形，故等价于 $p,q>1$。端点 $p=1,q=\infty$ 要用上确界范数另行表述。}
+
+当 $p=\infty$ 时，使用
+\[
+d_\infty(\mathbf x,\mathbf y)
+=\|\mathbf x-\mathbf y\|_\infty
+=\max_{1\le i\le n}|x_i-y_i|.
+\]
+容易直接证明 $d_\infty$ 是度量。空间
+$(\mathbb R^n,d_p)$ 有时记作 $\ell_p^n(\mathbb R)$。
+
+\par\medskip\noindent\textbf{例 59．}
+通常度量不是 $\mathbb R^2$ 上唯一的度量。对
+$\mathbf x=(x_1,x_2)$、$\mathbf y=(y_1,y_2)$，定义
+\[
+d(\mathbf x,\mathbf y)
+=|x_1-y_1|+|x_2-y_2|.
+\]
+这有时称为\textbf{出租车度量}（曼哈顿距离），图 2.2 给出示意。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.85]
+\draw[->] (-.2,0)--(5.0,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,3.1) node[above]{$y$};
+\fill[chapnavy] (.6,.4) circle(.055) (4.1,2.5) circle(.055);
+\draw[chapnavy,very thick] (.6,.4)--(4.1,.4)--(4.1,2.5);
+\draw[chapnavy,dashed] (.6,.4)--(4.1,2.5);
+\end{tikzpicture}
+\caption{出租车度量：沿水平和竖直方向的总距离}\label{fig:2-2}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 60．}
+设 $C[a,b]$ 为所有连续实值函数
+$f:[a,b]\to\mathbb R$ 构成的集合。定义
+\[
+d(f,g)=\|f-g\|
+=\sup_{x\in[a,b]}|f(x)-g(x)|.
+\]
+则 $d$ 是 $C[a,b]$ 上的度量。对称性显然。由于 $f-g$ 在紧区间上连续，由极值定理它有界，因此上确界为有限数。还显然有 $d(f,g)\ge0$，且
+$d(f,g)=0$ 当且仅当 $f(x)=g(x)$ 对所有 $x\in[a,b]$ 成立。为证明三角不等式，注意
+\[
+\begin{aligned}
+d(f,g)
+&=\sup_{x\in[a,b]}|f(x)-g(x)|\\
+&=\sup_{x\in[a,b]}|f(x)-h(x)+h(x)-g(x)|\\
+&\le\sup_{x\in[a,b]}|f(x)-h(x)|
++\sup_{x\in[a,b]}|h(x)-g(x)|\\
+&=d(f,h)+d(h,g).
+\end{aligned}
+\]
+所以该函数确为度量。以后会看到，在这一度量下的收敛等价于\textbf{一致收敛}（见第 2.3 节定理 91）。另可回顾第 1.3 节注 5 中关于两个集合之和的上确界公式。
+
+\subsection*{度量空间的拓扑}
+理解度量空间的基本而必要的概念是\textbf{开球}。
+
+\par\medskip\noindent\textbf{定义 41．}
+设 $(M,d)$ 为度量空间、$a\in M$，半径 $r>0$。以 $a$ 为中心、$r$ 为半径的\textbf{开球}是
+\[
+B_r(a)=\{x\in M:d(x,a)<r\}.
+\]
+相应的\textbf{闭球}为
+\[
+\overline B_r(a)=\{x\in M:d(x,a)\le r\}.
+\]
+
+在 $\mathbb R$ 中，开球就是开区间
+$B_r(a)=(a-r,a+r)$，闭球是闭区间
+$\overline B_r(a)=[a-r,a+r]$。若 $M$ 带离散度量，那么对 $0<r<1$，
+$B_r(a)=\overline B_r(a)=\{a\}$。
+
+图 2.3 给出 $\mathbb R^2$ 中以 $(0,0)$ 为中心的若干单位球（半径 $r=1$）：
+通常欧几里得度量的单位球是圆盘；出租车度量
+$d_1$ 的单位球是菱形；最大值度量 $d_\infty$ 的单位球是正方形。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.75]
+\draw[chapnavy,fill=chapnavy!10] (0,0) circle(1);
+\draw[chapnavy,fill=chapnavy!10] (3,1)--(4,0)--(3,-1)--(2,0)--cycle;
+\draw[chapnavy,fill=chapnavy!10] (5,-1) rectangle (7,1);
+\node[below] at (0,-1.25) {$d_2$};
+\node[below] at (3,-1.25) {$d_1$};
+\node[below] at (6,-1.25) {$d_\infty$};
+\end{tikzpicture}
+\caption{$\mathbb R^2$ 中不同度量下的单位球}\label{fig:2-3}
+\end{figure}
+
+\par\medskip\noindent\textbf{定义 42．}
+设 $(M,d)$ 为度量空间、$A\subseteq M$。若对每个 $a\in A$，都存在 $r>0$，使 $B_r(a)\subseteq A$，则称 $A$ 为 $M$ 中的\textbf{开集}。若 $F\subseteq M$ 的补集
+$F^c=M\setminus F$ 是开集，则称 $F$ 为\textbf{闭集}（图 2.4）。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.75]
+\draw[chapnavy,thick,rounded corners=18pt] (0,0) rectangle (6,3);
+\fill[chapnavy] (1.5,1.5) circle (.07);
+\draw[chapnavy,dashed] (1.5,1.5) circle(.7);
+\node[below] at (1.5,1.5) {$a$};
+\node[right] at (2.2,1.6) {$B_r(a)\subset A$};
+\end{tikzpicture}
+\caption{开集内不同点可以有不同半径的开球}\label{fig:2-4}
+\end{figure}
+
+\par\medskip\noindent\textbf{命题 18．}
+在任意度量空间 $(M,d)$ 中，每个开球都是开集，每个闭球都是闭集（图 2.5）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+  \coordinate (a) at (0,0);
+  \coordinate (y) at (0,.65);
+  \draw[chapnavy,dashed,thick] (a) circle (1.65);
+  \draw[chapnavy,dashed,thick] (y) circle (1);
+  \fill[chapnavy] (a) circle (.045) node[below left] {$a$};
+  \fill[chapnavy] (y) circle (.045) node[left] {$y$};
+  \draw[->,chapnavy] (a)--(1.63,0) node[midway,below] {$r$};
+  \draw[->,chapnavy!75] (y)--(0,1.63) node[midway,left] {$\varepsilon$};
+  \node[right] at (1.8,.65) {$\varepsilon=r-d(a,y)$};
+  \node[below left] at (-1.05,-1.15) {$B_r(a)$};
+  \node[right] at (1.8,-.18) {$B_\varepsilon(y)\subset B_r(a)$};
+\end{tikzpicture}
+\caption{开球的任意内点 $y$ 都有一个包含在原球内的开球}\label{fig:2-5}
+
+\end{figure}
+
+\noindent\textbf{证明．}
+设 $B_r(a)$ 为半径 $r>0$ 的开球。任取 $y\in B_r(a)$，欲找到 $\varepsilon>0$，使
+$B_\varepsilon(y)\subseteq B_r(a)$。
+取
+\[
+\varepsilon=r-d(a,y)>0.
+\]
+若 $z\in B_\varepsilon(y)$，由三角不等式，
+\[
+d(a,z)\le d(a,y)+d(y,z)
+<d(a,y)+\varepsilon=r.
+\]
+所以 $z\in B_r(a)$，即 $B_\varepsilon(y)\subseteq B_r(a)$。
+同理可证明
+$\{x\in M:d(x,a)>r\}$ 是开集。它恰为闭球
+$\overline B_r(a)$ 的补集，故闭球是闭集。证毕。
+
+\par\medskip\noindent\textbf{命题 19．}
+任意度量空间 $M$ 的空集 $\varnothing$ 和全集 $M$ 都是开集。
+
+\noindent\textbf{证明．}
+要证空集开，必须说明其中每一点都是某个包含于空集的开球的中心。由于空集没有点，该要求自动成立。另一方面，以 $M$ 中任意一点为中心的开球显然包含于 $M$，所以 $M$ 开。证毕。
+
+\par\medskip\noindent\textbf{注 32．}
+“开”与“闭”之间通过\textbf{取补}联系，而不是直接互为否定。若一个集合不开，不能因此断定它闭，反之亦然。有些集合既不开也不闭，例如通常度量下的 $(0,1]$。
+$\varnothing$ 和 $M$ 也都闭。在某些度量空间（如通常度量下的 $\mathbb R^n$）中，它们是仅有的既开又闭的集合；但其他度量空间可能完全不同。
+
+\par\medskip\noindent\textbf{命题 20．}
+将 $\mathbb R$ 赋予离散度量，则其中每个子集都既开又闭。
+
+\noindent\textbf{证明．}
+只需证明每个子集 $A\subseteq\mathbb R$ 都开。若 $A=\varnothing$，结论由命题 19 成立。若 $A$ 非空，任取 $a\in A$，则
+$B_{1/2}(a)=\{a\}\subseteq A$，故 $A$ 开。由于每个集合的补集也开，$A$ 还闭。证毕。
+\transnote{原书证明取 $B_1(a)=\{a\}$，但离散度量的开球定义用严格不等式 $d(x,a)<r$，当 $r=1$ 时确有 $B_1(a)=\{a\}$，原式正确；此处取 $1/2$ 是避免与半径端点混淆。}
+
+\par\medskip\noindent\textbf{定理 54．}
+设 $M$ 为度量空间。
+\begin{enumerate}
+\item[(a)] $M$ 中任意多个开集的并仍为开集；
+\item[(b)] $M$ 中有限多个开集的交仍为开集。
+\end{enumerate}
+\noindent\textbf{证明．}
+设 $\{G_j\}_{j\in J}$ 是一族开集。任取
+$x\in\bigcup_{j\in J}G_j$，则 $x\in G_k$ 对某个 $k\in J$ 成立。因 $G_k$ 开，存在 $r>0$，使
+\[
+B_r(x)\subseteq G_k\subseteq\bigcup_{j\in J}G_j,
+\]
+所以并集开。
+若 $x\in\bigcap_{j=1}^nG_j$，则对每个 $j$ 存在 $r_j>0$ 使
+$B_{r_j}(x)\subseteq G_j$。令
+$r=\min\{r_1,\ldots,r_n\}>0$，便有
+\[
+B_r(x)\subseteq\bigcap_{j=1}^nG_j.
+\]
+故有限交开。证毕。
+
+尽管一般度量空间中的开集结构可能复杂，在实数直线上却有以下直观描述。
+
+\par\medskip\noindent\textbf{定理 55．}
+$\mathbb R$ 中的每个非空开集都是至多可数个两两不交开区间的并。
+
+证明参见第 1 章定理 27。
+% === 第2章正文第133页完成；第134页开始“Convergence in a Metric Space”。 ===
