@@ -56,3 +56,14 @@
 - 全量递归扫描尚未从可用 Runner 取得成功记录；动态路径、LaTeX 条件分支、类文件内部引用、字体安装、TeX Live 宏包加载均可能带来后续问题。
 - 逐书应先修复真实构建问题，再做数学证明与习题独立检查、术语和中文行文复审、图形对应原书/版权来源审查，以及实际PDF逐页审阅。
 - 即使依赖扫描为零缺件，也**不能自动删除 .migration-pending**。PR #40 继续 Draft，14本旧译著的独立出版质量状态保持“待核验”。
+
+
+## 第三轮：字体检查修复与零步骤CI故障定位
+
+- 修复 `scripts/audit_legacy_tex_dependencies.py` 的 `\\newfontfamily` 参数识别：此前可能将命令名称而非字体家族名登记；新增 `Times New Roman`、`SimSun` 等专有系统字体的Linux可用性提示，提示**不是**编译失败判定。
+- 增加自定义纸张规格（例如Aksoy的170×240毫米）的提示，同时保留原设计，不自动修改为A4；新增带数字点号的TeX源文件名匹配、确定性字体报告顺序和相应回归用例。
+- 为隔离GitHub Actions运行问题，新增 `.github/workflows/runner-smoke.yml`，其唯一job不检出源码、不使用第三方Action、不接触译稿，只执行Linux和Python版本输出。
+- **实测结论**：最小任务运行 [#40337699356](https://github.com/jackxiang0329-source/math_tran/actions/runs/40337699356) 与目录工作流运行 [#40337699334](https://github.com/jackxiang0329-source/math_tran/actions/runs/40337699334) 同时 `failure`，两者job均显示 `steps=null` 和 `logs_url=null`。此前对失败job的一次原生重试也未取得成功证据。
+- 已创建 [Issue #41：Actions在任何步骤开始前失败](https://github.com/jackxiang0329-source/math_tran/issues/41)，列出运行编号和仓库设置、Actions权限、账单/Runner分配问题的逐项核验路径。**不能据此声称脚本已经运行通过，也不能将故障确定归因于某项设置**。
+- PR #40继续保持 Draft，14本的 `.migration-pending` 门禁不解除，禁止自动发布PDF。
+
