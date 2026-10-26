@@ -82,3 +82,12 @@
 - **Q6 远端可复现构建**：`qa/verify_ch16_ch19.py`已经接入 GitHub 专属Actions，检查19章入口、310书目项、394索引项及部分严格算式；执行成功与否必须以实际Runner步骤/日志为准。尚未获得真实XeLaTeX成功编译证据前继续阻塞。
 
 **用户定下的成稿标准不变**：优美的LaTeX封面、准确且全书统一的数学术语、符合中文阅读习惯、达到出版要求、剔除草稿语言。当前工作分支只可标记“文字初译全书覆盖”，不得标记“正式出版稿完成”或关闭 Draft PR。
+
+
+## 第 6/6 批 GitHub 源码与真实 Runner 核查（2026-10-26）
+
+- 已从远端分支重新读取 `main.tex`、新章九个源文件（含第16、18章分段入口）、三幅数学 TikZ、`backmatter/acknowledgment.tex`、`references.tex`、`index.tex` 及 `qa/verify_ch16_ch19.py`。**所有已声明路径均存在。**
+- `main.tex` 实际包含19个 `\input{chapters/chNN.tex}`；其书末引用顺序为致谢、参考文献、原书人名索引。当前第16—19章相关 LaTeX 环境名计数两两平衡，内部交叉引用无悬空目标，新增标签名无重复。**这是静态源级检查，不是编译。**
+- 原版参考文献的 `\bibitem{ref-001}` 至 `\bibitem{ref-310}` 连续齐全；原书人名索引的394个独立 `\noindent\hangindent=1em` 条目已经远端核对。页码仍是英文原著页码。
+- [最新已确认预览 run 40259181715](https://github.com/jackxiang0329-source/math_tran/actions/runs/40259181715)：结果 `failure`；`validate-catalog`、`partial-book-pdf` 两个作业均 `failure`，Jobs API 对两者的 `steps` 数量均返回 **0**。此运行是第 6/6 批中间提交的预览，不是所有最新文献、目录提交后的已证成功构建。当前仍无有效 XeLaTeX 执行／PDF 工件验收日志。
+- 本轮对更新后的所有文件做了 GitHub 存在性与静态检查，但第 6/6 批脚本是否实际执行的证据仍不足；保持 Q2/Q3/Q5/Q6 阻塞，不把 Actions 失败归咎于 TeX 内容，也不把脚本上传说成通过。
