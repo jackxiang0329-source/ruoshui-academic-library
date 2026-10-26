@@ -33,6 +33,8 @@ P\{X\in A\}=1,\qquad P\{X=x\}=0\quad(\forall x\in A),
 x=\sum_{n=1}^\infty\frac{2a_n}{3^n},\quad a_n\in\{0,1\},
 \qquad c(x)=\sum_{n=1}^\infty\frac{a_n}{2^n}.
 \]
+\emph{译校注：原著在康托集的三进制展开式中漏写系数 $2$；上式按三进制数码只能为 $0$ 或 $2$ 的定义校正。}
+
 若 $x\in[0,1]\setminus C$，则定义
 \[
 c(x)=\sup\{c(y):y\le x,\ y\in C\}.
@@ -46,32 +48,83 @@ F_c(t)=
 
 我们最关心的是下述分解定理。
 
-\noindent\textbf{定理 3.22（勒贝格分解定理）}\quad 对任意概率测度 $P$，存在一个原子型概率测度 $P_{\rm at}$、一个连续型概率测度 $P_{\rm ct}$ 和一个奇异概率测度 $P_{\rm si}$，使得
+\noindent\textbf{定理 3.22（概率分布的三部分分解）}\quad
+设 $P$ 为 $\mathbb R$ 上的 Borel 概率测度。存在原子型概率测度
+$P_{\rm at}$、具有勒贝格密度的概率测度 $P_{\rm ct}$ 和奇异连续概率测度
+$P_{\rm si}$，以及非负常数 $c_1,c_2,c_3$，使得
 \[
 P=c_1P_{\rm at}+c_2P_{\rm ct}+c_3P_{\rm si},
-\quad c_1,c_2,c_3\in[0,1],\quad c_1+c_2+c_3=1.
+\qquad c_1+c_2+c_3=1.
 \]
-这里某些系数可以等于零；该项为原书的概率测度分解表述。
+允许某些系数为零；当系数为零时，相应概率测度的选取不影响等式。
+这里的“奇异连续”同时要求与勒贝格测度互奇异且不含单点原子，
+不能仅以“奇异”代替这两个条件。
 
 \begin{proof}
-设 $F$ 为 $P$ 的分布函数。其跳跃点至多可数，且各个跳跃
-$p_x=F(x+)-F(x)>0$。若 $c_1=\sum_xp_x>0$，定义
+记 $\lambda_1$ 为实直线上的勒贝格测度。集合
 \[
-P_{\rm at}=\sum_x\frac{p_x}{c_1}\delta_x.
+D=\{x\in\mathbb R:P(\{x\})>0\}
 \]
-令 $F_{\rm at}$ 为 $P_{\rm at}$ 的分布函数。则
-$G(x)=F(x)-c_1F_{\rm at}(x)$ 是连续非减函数，几乎处处可导，且
+至多可数。对任意 Borel 集 $B$，令
 \[
-\int_{-\infty}^z G'(x)\,\mathrm dx\le F(z),\qquad z\in\mathbb R.
+A(B)=\sum_{x\in D\cap B}P(\{x\}),\qquad
+c_1=A(\mathbb R)\in[0,1].
 \]
-若 $c_2=\int_{\mathbb R}G'(x)\,\mathrm dx>0$，可定义
+由可列可加性，$A(B)\le P(B)$，故
+$P_0=P-A$ 是非负有限 Borel 测度，且
+$P_0(\{x\})=0$ 对所有 $x\in\mathbb R$ 成立。
+
+对有限测度 $P_0$ 与 $\lambda_1$ 应用\textbf{经典勒贝格分解定理}，
+存在非负可积函数 $f$ 及非负有限测度 $\nu$，满足
 \[
-P_{\rm ct}(B)=\frac1{c_2}\int_B G'(x)\,\mathrm dx.
+P_0(B)=\int_B f(x)\,\mathrm dx+\nu(B)
+\quad(B\in\mathcal B(\mathbb R)),\qquad
+\nu\perp\lambda_1.
 \]
-剩余部分由关系
+由于两项非负且都不超过 $P_0$，它们也均无单点原子。
+因此 $\nu$ 若不为零，归一化后正是奇异连续概率测度。
+更明确地，存在 Lebesgue 零测集 $N$ 使
+$\nu(\mathbb R\setminus N)=0$；若 $\nu(\mathbb R)>0$，
+因 $\nu$ 无单点原子，该集合 $N$ 必为不可数集，
+符合定义~3.20 所要求的奇异分布条件。
+
+令
 \[
-P=c_1P_{\rm at}+c_2P_{\rm ct}+(1-c_1-c_2)P_{\rm si}
+c_2=\int_{\mathbb R}f(x)\,\mathrm dx,\qquad
+c_3=\nu(\mathbb R)=1-c_1-c_2.
 \]
-确定。
+当 $c_1,c_2,c_3$ 中相应系数为正时，分别定义
+\[
+P_{\rm at}=\frac{A}{c_1},\qquad
+P_{\rm ct}(B)=\frac1{c_2}\int_B f(x)\,\mathrm dx,\qquad
+P_{\rm si}=\frac{\nu}{c_3}.
+\]
+这些都是所需类型的概率测度。若某个系数为零，
+对应的概率测度可任取该类型的一个实例
+（例如单点分布、标准正态分布或康托分布）。
+将 $P=A+f\lambda_1+\nu$ 代入即得分解式。
+
+为与原著按分布函数构造的写法对应，注意本书采用
+\[
+F(x)=P((-\infty,x))
+\]
+这一\textbf{左连续}约定，其在 $x$ 处的跳跃量是
+$F(x+)-F(x)=P(\{x\})$。扣除原子部分所得
+\[
+G(x)=F(x)-A((-\infty,x))=P_0((-\infty,x))
+\]
+连续且非减。由有限测度的勒贝格微分定理，
+$G'(x)=f(x)$ 对 $\lambda_1$-几乎处处的 $x$ 成立；因此
+\[
+\int_{-\infty}^{z}G'(x)\,\mathrm dx
+=\int_{-\infty}^{z}f(x)\,\mathrm dx
+\le G(z)\le F(z).
+\]
+原著通过 $G'$ 构造的正是上面的绝对连续部分；
+其剩余测度的\emph{非负性和奇异性}来自已明确引用的测度分解定理，
+而不能仅由此积分不等式推出。
 \end{proof}
-\emph{译校注：这里依原著保留分解构造的主体思路。零系数的情形、奇异剩余部分的严格测度论证明，以及原文采用的“勒贝格分解定理”命名与通常标准形式之间的差异，将在第六批进一步核验。}
+\emph{译校注：原著在剔除原子项、取 $G'$ 后，直接通过减法指定奇异剩余项，
+未证明该项为非负测度且与勒贝格测度互奇异。此处补写的严格论证
+明确使用经典勒贝格分解定理作为先行结果，
+因而是对原书证明的测度论补足，不是对该经典定理的独立初等证明。}
