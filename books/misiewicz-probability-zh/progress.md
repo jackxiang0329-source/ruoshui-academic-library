@@ -279,3 +279,13 @@
 - **工作流诊断增强**：已提交6685733053134e94fd5eafa0ed0d50515db4065b，增加runner身份记录、只在真正编译后验证PDF文件、保存TeX日志的步骤；更新后仍没runner所以**未实际执行**。独立排障与验收手册 qa/github-actions-build-runbook.md（提交11b0bf02b01fc1e7afc85bb17af24aedbe5f2258）。
 - **状态**：仅有源码修订与远端静态回读；无XeLaTeX成功日志、无可逐页审查的成品PDF、未完成出版级视觉验收；未在本地生成交付物。请勿把构建工作流触发或静态检查等同于构建成功。
 - **持续未决**：远端Actions系统级错误诊断需账户所有者查看网页顶部提示；第7章例7.4特殊旋转论断、全书375题完整独立演算、图示及中文版索引、发行授权仍未验收。
+
+
+## 出版前源码与CI专项预检07｜2026-10-26
+
+- 独立报告：qa/publication-preflight-07.md，创建提交SHA：c77c673f48f01f0ebee7f58cb4ccb15f8a6a03e4。
+- 从GitHub main回读六轮报告、专项数学二审01—06、quality-check.md、progress.md、main.tex、自带elegantbook.cls、cover-design.tex、检查脚本与工作流。远端遍历全部86份TeX：转义/注释基础处理后，花括号、美元符号及环境嵌套未发现明显配对错误；main.tex直接input的82个目标均存在且无重复。**以上都是静态源码核验，既不是运行过GitHub上的检查脚本，也不是PDF编译。**
+- 确认class将footmisc的RequirePackage延迟至AtBeginDocument，已调整到导言区，保留原布局长度设置；修订提交ad2946d16f2187cb0dd0f732926556e984dd5e3e。此为潜在LaTeX运行时错误修订，未获成功日志验证。
+- tools/check_translation.py增强逐文件括号/美元符号与begin/end嵌套的保守检查，并改进转义百分号和行内注释处理；提交8db9f0798d7f4a994d22831f3c5819a43fda193f；检查器尚未由真实CI runner执行。
+- 最新GitHub Actions证据：run40268001154（class改动）与run40268166338（检查器改动）均为failure，job runner_id=null、steps=[]、artifact数0，没有checkout、Python检查或XeLaTeX实际执行证据。账户/runner层面具体系统错误尚未知，不能虚报编译已通过。
+- 下一步必须取得GitHub失败run顶部系统错误消息并检查仓库Actions/runner和账户Billing/Usage设置，再按照qa/github-actions-build-runbook.md验收同一SHA的实编译及PDF逐页视觉；出版/公开传播授权及数学遗留仍未清零。未在本地生成交付物。
