@@ -421,10 +421,12 @@
 \captionsetup[figure]{skip=3pt}
 
 
+% Load packages while LaTeX is still in the preamble, not in \AtBeginDocument.
+% \RequirePackage is a preamble-only command on supported LaTeX kernels.
+\RequirePackage[flushmargin,stable]{footmisc}
 \AtBeginDocument{
   \setlength{\abovedisplayskip}{3pt}
   \setlength{\belowdisplayskip}{3pt}
-  \RequirePackage[flushmargin,stable]{footmisc}
   \setlength{\footnotesep}{12pt}
 }
 
