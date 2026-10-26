@@ -14,7 +14,6 @@ import argparse
 import json
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +36,16 @@ TEX_DIRS = re.compile(r"\\(?:graphicspath|(?:def|gdef)\s*\\input@path)\s*\{((?:\
 PATH_FRAGMENT = re.compile(r"\{([^{}]*)\}")
 CLASS = re.compile(r"\\documentclass(?:\[[^\]]*\])?\{([^{}]+)\}")
 PACKAGES = re.compile(r"\\(?:usepackage|RequirePackage)(?:\[[^\]]*\])?\{([^{}]+)\}")
-FONT = re.compile(r"\\(?:setmainfont|setCJKmainfont|setCJKsansfont|setCJKmonofont|newfontfamily)\s*(?:\[[^\]]*\])?\{([^{}]+)\}")
+FONT = re.compile(r"\\(?:setmainfont|setsansfont|setmonofont|setCJKmainfont|setCJKsansfont|setCJKmonofont)\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}")
+# \newfontfamily has a command argument BEFORE its family argument.
+NEW_FONT = re.compile(r"\\newfontfamily\s*(?:\[[^\]]*\]\s*)?(?:\{\\[^{}]+\}|\\[A-Za-z@]+)\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}")
+WINDOWS_FONT_NAMES = {
+    "times new roman", "simsun", "simhei", "kaiti", "fangsong",
+    "microsoft yahei", "microsoft jhenghei", "dengxian",
+}
+CUSTOM_PAPER = re.compile(r"\bpaper(?:width|height)\s*=")
+A4_PAPER = re.compile(r"\ba4paper\b")
+
 
 
 def uncomment(source: str) -> str:
@@ -97,6 +105,7 @@ def audit_book(project: Path) -> dict:
         "book_id": project.name, "publication_gate_present": pending.is_file(),
         "scanned_tex_files": 0, "resolved_refs": 0, "missing": [],
         "dynamic": [], "fonts": [], "packages": [], "classes": [],
+        "portability_warnings": [], "page_format_hints": [],
     }
     if not pending.is_file():
         result["missing"].append({"file": ".migration-pending", "kind": "release-gate",
@@ -128,13 +137,25 @@ def audit_book(project: Path) -> dict:
         for hint in directory_hints(text):
             if hint not in search_dirs:
                 search_dirs.append(hint)
-        for regex, field in ((CLASS, "classes"), (PACKAGES, "packages"), (FONT, "fonts")):
+        for regex, field in ((CLASS, "classes"), (PACKAGES, "packages"),
+                             (FONT, "fonts"), (NEW_FONT, "fonts")):
             for match in regex.finditer(text):
                 for value in match.group(1).split(",") if field == "packages" else [match.group(1)]:
                     value = value.strip()
                     if value and value not in result[field]:
                         result[field].append(value)
         display_path = str(source.relative_to(project))
+        for font in result["fonts"]:
+            if font.lower().strip() in WINDOWS_FONT_NAMES:
+                warning = {
+                    "file": display_path, "kind": "font-availability",
+                    "value": font, "message": "Font is not guaranteed on Linux runners; check fontconfig or use a reviewed fallback.",
+                }
+                if warning not in result["portability_warnings"]:
+                    result["portability_warnings"].append(warning)
+        for kind, regex in (("custom-paper", CUSTOM_PAPER), ("a4paper", A4_PAPER)):
+            if regex.search(text) and kind not in result["page_format_hints"]:
+                result["page_format_hints"].append(kind)
         for match in REF.finditer(text):
             command, target = match.groups()
             line = text.count("\n", 0, match.start()) + 1
@@ -181,6 +202,8 @@ def audit(root: Path, inventory: dict) -> dict:
             "missing_including_advisory": sum(b["missing_count"] for b in books),
             "dynamic_references": sum(len(b["dynamic"]) for b in books),
             "books_with_release_gate": sum(b["publication_gate_present"] for b in books),
+            "portability_warnings": sum(len(b["portability_warnings"]) for b in books),
+            "books_with_custom_page_size": sum("custom-paper" in b["page_format_hints"] for b in books),
         },
     }
 
