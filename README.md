@@ -9,7 +9,8 @@
 ## 历史数学译著整合（PR #40，尚未合并）
 
 - [整合PR #40](https://github.com/jackxiang0329-source/math_tran/pull/40) 在 `consolidation/import-legacy-books-2026-10-26` 分支统一归类旧私有仓库 `math-book-translations` 的14个图书工程；**该分支**的目录现有24本，主分支不应被误报为已包含这14本。
-- 旧库714份原始文件中，696份已迁入并按来源Git blob SHA核验；18份历史PDF/ZIP（17 PDF、1 ZIP，约40.50 MiB）保留在原私有仓库，未向公众发布。旧库及其历史未动。
+- 旧库图书目录714份原始文件中，696份已迁入并按来源Git blob SHA核验；18份历史PDF/ZIP（17 PDF、1 ZIP，约40.50 MiB）仍在原私有仓库。额外6份仓库根部文件中，5份原始文本已迁入 `docs/legacy-source-snapshot/` 且按SHA核验，独立Git历史bundle尚未迁入。整个旧仓库共720份追踪文件，**目前701份已迁入、19份关键二进制仍需通过完整Git历史迁移**。
+- **计划删除旧库前必读：** [完整归档与删除安全检查](docs/legacy-source-snapshot/RETIREMENT_CHECKLIST.md)；在获得源/目标仓库Git授权的终端（可用Codespaces）运行 `bash scripts/archive_legacy_source_to_math_tran.sh`，将全部旧提交历史、两个分支及19份二进制按原SHA封存在新仓库专用archive分支。**脚本已提交但尚未执行；不能删除旧库。**
 - 全部14本保留 `.migration-pending`，因此不进入通用PDF自动发布名单；**迁入源码不等于全书数学、中文、图片、版权或XeLaTeX出版验收通过**。
 - **CI待解决：** [Issue #41](https://github.com/jackxiang0329-source/math_tran/issues/41)；最小 `ubuntu-latest` runner-smoke 和目录检查均在零步骤时失败，不能视为代码测试通过。
 - [逐书迁移与缺件台账](docs/LEGACY_TRANSLATION_MERGE_2026-10-26.md) · [TeX依赖审计（14本、432份TeX、469处引用）](docs/LEGACY_TEX_DEPENDENCY_PREFLIGHT_2026-10-26.md) · [机读汇总](docs/legacy-translation-inventory-2026-10-26.json) · [逐文件SHA清单](docs/legacy-translation-blobs-2026-10-26.json)。
