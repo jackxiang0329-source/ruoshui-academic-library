@@ -128,6 +128,13 @@ labels = re.findall(r"\\label\{([^}]+)\}", text)
 dups = sorted(set(k for k in labels if labels.count(k) > 1))
 if dups:
     fail("Duplicate labels: " + ", ".join(dups))
+# Resolve explicit \ref-family targets. Manually typed theorem numbers are not
+# dynamic references, and require a separate editorial audit.
+label_set = set(labels)
+referenced = set(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}", text))
+undefined_references = sorted(referenced - label_set)
+if undefined_references:
+    fail("Unresolved LaTeX references: " + ", ".join(undefined_references))
 for required in ("thm:5-3", "thm:5-6", "lem:5-14", "thm:6-4", "thm:6-8", "thm:6-18", "thm:6-23", "thm:7-1", "thm:7-13", "thm:7-15", "thm:8-4", "thm:8-6", "thm:8-16", "thm:8-19"):
     if required not in labels:
         fail(f"Missing required theorem label: {required}")
