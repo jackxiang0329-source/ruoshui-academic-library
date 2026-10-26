@@ -127,53 +127,117 @@ X_n\xrightarrow{d}X.
 对每个 $t\in\mathbb R$ 成立。
 
 \begin{proof}[定理 6.18 的证明]
-原书的证明分为五步，下面保留其对角线子列法的构造。
+以下按原著的紧性估计与对角线方法展开，
+但统一在全体有理数上选取子列，以明确处理
+\textbf{端点、左右连续性和极限概率质量不能逃向无穷远处}的问题。
 
-\textbf{第一步（紧性估计）。}
-由于 $\varphi(0)=\lim_n\varphi_n(0)=1$，且 $\varphi$ 在 $0$ 连续，对任意 $\varepsilon>0$，可取充分小的 $u>0$，使
+\textbf{第一步（由特征函数极限推出分布族紧性）。}
+设 $F_n$ 为 $X_n$ 的左连续分布函数。
+对于 $u>0$，记
 \[
-\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds<\frac{\varepsilon}{2}.
+I_n(u)=\frac1u\int_{-u}^{u}
+(1-\varphi_n(s))\,\mathrm ds,\qquad
+I(u)=\frac1u\int_{-u}^{u}(1-\varphi(s))\,\mathrm ds.
 \]
-由 $\varphi_n\to\varphi$ 和 $|\varphi_n|\le1$，对固定区间积分用控制收敛定理可得充分大的 $n$ 满足
+各特征函数具有共轭对称性，故上述对称积分均为实数；
+由引理~6.17，它们也非负。
+因为 $\varphi(0)=1$ 且 $\varphi$ 在原点连续，
 \[
-\frac1u\int_{-u}^u(1-\varphi_n(s))\,\mathrm ds<\varepsilon.
+0\le I(u)\le
+2\sup_{|s|\le u}|1-\varphi(s)|
+\longrightarrow0\qquad(u\downarrow0).
 \]
-引理~6.17 因而给出
+固定 $\varepsilon>0$，选 $u>0$ 使 $I(u)<\varepsilon/2$。
+由 $|\varphi_n|\le1$ 及控制收敛定理，
+$I_n(u)\to I(u)$，故充分大的 $n$ 满足
+$I_n(u)<\varepsilon$。引理~6.17 给出
 \[
-F_n(2/u)-F_n(-2/u)\ge1-\varepsilon.
+P(-2/u\le X_n<2/u)
+=F_n(2/u)-F_n(-2/u)>1-\varepsilon.
 \]
+再扩大区间以照顾有限多个较小的指标，
+可找到 $M=M(\varepsilon)>0$，使
+\[
+\inf_{n\ge1}P(-M\le X_n<M)>1-\varepsilon.
+\tag{6.18.1}
+\]
+这正是概率分布族 $(P_{X_n})$ 的一致紧性。
 
-\textbf{第二步（在可数稠密集上抽取子列）。}
-固定 $u$，记 $I_u=[-2/u,2/u]$，将 $I_u$ 中全部有理数列为
-$S_u=\{s_1,s_2,\ldots\}$。每个数列 $F_n(s_1)$ 都包含在 $[0,1]$ 中，故有收敛子列。再从此子列抽取使 $F_n(s_2)$ 收敛的子列，逐个处理 $s_3,s_4,\ldots$，形成嵌套子列阵列。取其对角线子列 $F_{n_j}$，则对所有 $k$，
+\textbf{第二步（在有理数点逐点收敛的子列）。}
+将全体有理数列为 $q_1,q_2,\ldots$。
+对任意 $q_j$，数列 $(F_n(q_j))$ 位于 $[0,1]$，
+可依次抽取嵌套收敛子列。
+取对角线子列 $(F_{n_k})$，对每个 $q\in\mathbb Q$
+存在极限
 \[
-F_{n_j}(s_k)\longrightarrow H_u(s_k)\in[0,1].
+h(q)=\lim_{k\to\infty}F_{n_k}(q).
 \]
+由于每个 $F_n$ 非减，$h$ 也在 $\mathbb Q$ 上非减。
 
-\textbf{第三步（延拓为左连续分布函数）。}
-对 $t\in(-2/u,2/u]$ 定义
+\textbf{第三步（构造左连续分布函数）。}
+对每个 $x\in\mathbb R$ 定义
 \[
-H_u(t)=\sup\{H_u(s):s<t,\ s\in S_u\},
+F(x)=\sup\{h(q):q\in\mathbb Q,\ q<x\}.
 \]
-并在区间左端之外取 $0$、右端之外取 $1$。该函数单调不减，按构造左连续；在任意连续点 $t$，以有理数 $r_1<t<r_2$ 夹逼，即得
-\[
-F_{n_j}(t)\longrightarrow H_u(t).
-\]
-这里 $H_u$ 作为截断近似的分布函数在端点可能有质量跳跃。
+$F$ 非减、取值在 $[0,1]$，并且左连续：
+当 $x_j\uparrow x$ 时，有理数区间
+$\{q:q<x_j\}$ 递增穷尽 $\{q:q<x\}$，
+所以 $F(x_j)\uparrow F(x)$。
 
-\textbf{第四步（扩张到全实轴）。}
-取递减的 $\varepsilon_k\downarrow0$ 和 $u_k\downarrow0$，使 $I_{u_k}$ 逐渐覆盖整条实数轴，并由第一步保证
+还须验证两端的极限分别为 $0$ 和 $1$。
+给定 $\varepsilon>0$，由 (6.18.1) 选 $M$，
+再取有理数 $r<-M<s$。
+因为
 \[
-F_n(2/u_k)-F_n(-2/u_k)\ge1-\varepsilon_k
+F_{n_k}(s)-F_{n_k}(r)
+=P(r\le X_{n_k}<s)>1-\varepsilon,
 \]
-对充分大的 $n$ 成立。对每个 $k$ 再按第二、三步在有理点上抽取子列。令子列嵌套，并取对角线子列，就得到 $\mathbb R$ 上的单调左连续极限函数 $F$，满足
+故 $h(s)-h(r)\ge1-\varepsilon$。
+对所有 $x<r$ 有 $F(x)\le h(r)$；
+对所有 $y>s$ 有 $F(y)\ge h(s)$。
+因此
 \[
-F(-\infty)=0,\qquad F(\infty)=1.
+F(+\infty)-F(-\infty)\ge h(s)-h(r)
+\ge1-\varepsilon.
 \]
-故 $F$ 是概率分布函数，而且选出的子列在 $F$ 的每个连续点上收敛于 $F$。
+由 $0\le F\le1$ 及 $\varepsilon$ 的任意性，
+必有 $F(-\infty)=0$、$F(+\infty)=1$。
+于是 $F$ 是本书约定下的左连续概率分布函数。
+
+\textbf{第四步（子列弱收敛与特征函数识别）。}
+若 $x$ 是 $F$ 的连续点，任取有理数 $r<x<s$，
+由 $F_{n_k}$ 非减得到
+\[
+h(r)\le\liminf_kF_{n_k}(x)
+\le\limsup_kF_{n_k}(x)\le h(s).
+\]
+令 $r\uparrow x$（取有理数）则左端趋于 $F(x)$；
+又因对任意 $s<x+\delta$ 均有 $h(s)\le F(x+\delta)$，
+令 $s\downarrow x$、$\delta\downarrow0$，
+由 $x$ 处连续性，右端也被压至 $F(x)$。
+故 $F_{n_k}(x)\to F(x)$。
+由定理~6.16，子列分布弱收敛于 $F$ 所确定的概率测度 $\mu$。
+对 $x\mapsto\cos(tx)$、$\sin(tx)$ 应用弱收敛定义，
+得到
+\[
+\int_{\mathbb R}e^{itx}\,\mu(\mathrm dx)
+=\lim_k\varphi_{n_k}(t)=\varphi(t).
+\]
+因此 $\varphi$ 的确是 $\mu$ 的特征函数。
 
 \textbf{第五步（由子列推广至全列）。}
-由定理~6.16，该子列的分布弱收敛于分布函数 $F$ 所对应的随机变量 $X$；由注~6.19，子列特征函数收敛至 $\varphi_X$。另一方面，全列特征函数依假设逐点趋于 $\varphi$，于是 $\varphi=\varphi_X$。
-
-如果全列不弱收敛于 $F$，则存在有界连续函数 $f$、$\delta>0$ 和某子列，使该子列积分与 $\int f\,\mathrm dF$ 的距离始终大于 $\delta$。然而对此子列重复前四步，仍可抽取一个弱收敛的子子列，且其极限特征函数也是 $\varphi$。由特征函数唯一性，极限只能是 $F$，与积分距离下界矛盾。因此全列弱收敛于 $F$。
+若 $P_{X_n}$ 不弱收敛于 $\mu$，存在有界连续函数 $g$、
+$\delta>0$ 和子列 $(n'_k)$，使
+\[
+\left|\int g\,\mathrm dP_{X_{n'_k}}
+-\int g\,\mathrm d\mu\right|\ge\delta
+\qquad(k\ge1).
+\]
+但该子列仍满足第一步的紧性估计，而且其特征函数
+仍逐点趋于 $\varphi$。重复第二至第四步，
+可从它抽出弱收敛于某概率测度 $\nu$ 的子子列，
+并且 $\varphi_\nu=\varphi$。由特征函数唯一性
+（定理~6.8），$\nu=\mu$，
+与上述积分距离下界矛盾。
+故全列 $P_{X_n}\Rightarrow\mu$，证毕。
 \end{proof}
