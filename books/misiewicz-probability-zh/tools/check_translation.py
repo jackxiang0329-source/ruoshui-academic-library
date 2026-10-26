@@ -15,7 +15,78 @@ def fail(s):
     ERRORS.append(s)
 
 def strip_comments(src):
-    return "\n".join(line for line in src.splitlines() if not line.lstrip().startswith("%"))
+    """Strip unescaped TeX comments, retaining line structure."""
+    lines = []
+    for line in src.splitlines():
+        cut = len(line)
+        for i, ch in enumerate(line):
+            if ch != "%":
+                continue
+            backslashes = 0
+            j = i - 1
+            while j >= 0 and line[j] == "\\":
+                backslashes += 1
+                j -= 1
+            if backslashes % 2 == 0:
+                cut = i
+                break
+        lines.append(line[:cut])
+    return "\n".join(lines)
+
+
+def check_local_tex_syntax(path, src):
+    """Conservative lexical check, NOT a TeX parser or compilation.
+
+    Handles control sequences and escaped braces/dollars, comments and
+    begin/end nesting. Report only errors reproducible from source text.
+    """
+    source = strip_comments(src)
+    brace_level = 0
+    dollar_count = 0
+    line_number = 1
+    i = 0
+    while i < len(source):
+        char = source[i]
+        if char == "\n":
+            line_number += 1
+            i += 1
+            continue
+        if char == "\\":
+            i += 1
+            if i < len(source) and (source[i].isalpha() or source[i] == "@"):
+                while i < len(source) and (source[i].isalpha() or source[i] == "@"):
+                    i += 1
+            elif i < len(source):
+                i += 1
+            continue
+        if char == "{":
+            brace_level += 1
+        elif char == "}":
+            brace_level -= 1
+            if brace_level < 0:
+                fail(f"{path}:{line_number}: unmatched closing brace")
+                brace_level = 0
+        elif char == "$":
+            dollar_count += 1
+        i += 1
+    if brace_level:
+        fail(f"{path}: {brace_level} unclosed brace(s)")
+    if dollar_count % 2:
+        fail(f"{path}: odd number ({dollar_count}) of unescaped dollar signs")
+    env_stack = []
+    for match in re.finditer(r"\\(begin|end)\{([A-Za-z*]+)\}", source):
+        kind, env = match.groups()
+        if kind == "begin":
+            env_stack.append(env)
+        elif not env_stack:
+            fail(f"{path}: \\end{{{env}}} has no matching begin")
+        else:
+            opened = env_stack.pop()
+            if opened != env:
+                fail(f"{path}: \\begin{{{opened}}} closed with \\end{{{env}}}")
+    if env_stack:
+        fail(f"{path}: unclosed environments: " + ", ".join(env_stack))
+
 
 def read_tex(path):
     full = ROOT / path
@@ -45,6 +116,9 @@ alltex = []
 for folder in ("chapters", "figures"):
     alltex.extend(sorted((ROOT / folder).glob("*.tex")))
 text = "\n".join(strip_comments(p.read_text(encoding="utf-8")) for p in alltex)
+for candidate in [ROOT / "main.tex", ROOT / "cover-design.tex", *alltex]:
+    check_local_tex_syntax(str(candidate.relative_to(ROOT)), candidate.read_text(encoding="utf-8"))
+
 for env in ("proof", "enumerate", "description", "figure", "tikzpicture", "array", "aligned", "cases", "gathered", "equation"):
     starts = len(re.findall(r"\\begin\{" + env + r"\}", text))
     ends = len(re.findall(r"\\end\{" + env + r"\}", text))
