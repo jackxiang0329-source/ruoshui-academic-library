@@ -2,7 +2,7 @@
 
 > 最后核对：2026-10-26。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：13 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：16 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -21,6 +21,9 @@
 | [《实分析与复分析基础》](books/aksoy-real-complex-analysis-zh/) | *Fundamentals of Real and Complex Analysis* | Asuman Güven Aksoy | 实分析、复分析与测度论 | 旧译著库的224个原始源码文件已完整迁入整合分支（额外增加统一入口适配文件）；尚未完成整书出版级复编和数学终验。 |
 | [《伽罗瓦理论导论》](books/hernandez-laszlo-galois-theory-zh/) | *Introduction to Galois Theory* | David Hernandez、Yves Laszlo | 抽象代数、域论与伽罗瓦理论 | 旧译著库的78个原始源码文件已完整迁入整合分支；全书数学终审与正式PDF验收仍未完成。 |
 | [《分析学中的若干问题及其历史》](books/garding-history-of-analysis-zh/) | *Some Points of Analysis and Their History* | Lars Gärding | 数学分析、分析学史 | 旧仓库 5 个原始文件已全部复制，文件与原目录 Git Tree SHA 完全一致；新增统一 main.tex 入口及迁移说明。旧 PDF 未在目标仓库重新构建。 |
+| [《数学分析原理》](books/rudin-principles-analysis-zh/) | *Principles of Mathematical Analysis* | Walter Rudin | 实分析、数学分析与高等微积分 | 已无损迁入17份数学编辑源码；3个大 PDF/ZIP 和3个编辑器记忆记录仍在旧仓库，本项目尚非全部文件无损复制完成。 |
+| [《卓里奇《数学分析 I》习题翻译与详细解答》](books/zorich-analysis-solutions-zh/) | *Mathematical Analysis I: Chinese Exercise Solutions* | Vladimir A. Zorich | 数学分析习题与严格证明 | 独立译解 TeX 源稿1/1无损迁入；旧库原有3份大 PDF 暂未迁入。 |
+| [《数学分析中的问题与定理》](books/polya-problems-and-theorems-analysis-zh/) | *Problems and Theorems in Analysis* | George Pólya、Gábor Szegő | 数学分析、复分析、数论与习题证明 | 来源123份文件中的120份非大PDF文件已经无损迁入；合订本与两册的3份大型PDF仍保留在旧仓库，未完成全文件迁移。 |
 
 ## 二、逐书介绍与资源
 
@@ -232,6 +235,54 @@
 **源文件：** [本书工程](books/garding-history-of-analysis-zh/) · [进度台账](books/garding-history-of-analysis-zh/progress.md) · [质检记录](books/garding-history-of-analysis-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
 **说明：** 原仓库来源：math-book-translations/图书翻译/分析的历史及若干问题；原目录 Git Tree SHA 4985f9368a8cbc82cd17c09b08be0bb8bbad308a。原工程内水印和编辑用语需在出版前另行检查。
+
+### 14. 《数学分析原理》
+
+**英文原名：** *Principles of Mathematical Analysis*  
+**原著作者：** Walter Rudin  
+**学科方向：** 实分析、数学分析与高等微积分
+
+**内容简介：** Rudin 第三版《数学分析原理》中文译排工程，包含按章划分的 TeX、数学术语及历史资料。
+
+**翻译进度：** 已无损迁入17份数学编辑源码；3个大 PDF/ZIP 和3个编辑器记忆记录仍在旧仓库，本项目尚非全部文件无损复制完成。
+
+**质检说明：** 17/17 个数学编辑源文件 Git SHA 一致。原版PDF、译稿成品PDF、归档ZIP、XeLaTeX构建和数学出版终审未完成迁移/验收。
+
+**源文件：** [本书工程](books/rudin-principles-analysis-zh/) · [进度台账](books/rudin-principles-analysis-zh/progress.md) · [质检记录](books/rudin-principles-analysis-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 来源 math-book-translations/图书翻译/数学分析原理【Rudin】；所有大 PDF/ZIP 原位置保留，暂无经过核实的新译本 Release。
+
+### 15. 《卓里奇《数学分析 I》习题翻译与详细解答》
+
+**英文原名：** *Mathematical Analysis I: Chinese Exercise Solutions*  
+**原著作者：** Vladimir A. Zorich  
+**学科方向：** 数学分析习题与严格证明
+
+**内容简介：** 基于卓里奇《数学分析 I》习题编写的中文译解 TeX 工程，主体为一份独立的习题解析源码。
+
+**翻译进度：** 独立译解 TeX 源稿1/1无损迁入；旧库原有3份大 PDF 暂未迁入。
+
+**质检说明：** TeX 源文件原始Git SHA保持一致；整书 XeLaTeX、数学逐题严审、PDF检查和版权许可仍未验收。
+
+**源文件：** [本书工程](books/zorich-analysis-solutions-zh/) · [进度台账](books/zorich-analysis-solutions-zh/progress.md) · [质检记录](books/zorich-analysis-solutions-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 旧来源 math-book-translations/图书翻译/zorich；属于教材配套习题译解，并非《数学分析 I/II》两卷原著教材全文翻译。3个大PDF继续由旧仓库保管。
+
+### 16. 《数学分析中的问题与定理》
+
+**英文原名：** *Problems and Theorems in Analysis*  
+**原著作者：** George Pólya、Gábor Szegő  
+**学科方向：** 数学分析、复分析、数论与习题证明
+
+**内容简介：** 保留第一卷、第二卷和合订本三套独立 TeX 编排结构及章节、插图、质检素材。
+
+**翻译进度：** 来源123份文件中的120份非大PDF文件已经无损迁入；合订本与两册的3份大型PDF仍保留在旧仓库，未完成全文件迁移。
+
+**质检说明：** 已验证120/120份迁入文件路径及Git SHA一致，未重新验证XeLaTeX整书编译、PDF对应版本、数学答案与出版许可。
+
+**源文件：** [本书工程](books/polya-problems-and-theorems-analysis-zh/) · [进度台账](books/polya-problems-and-theorems-analysis-zh/progress.md) · [质检记录](books/polya-problems-and-theorems-analysis-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**说明：** 旧来源 math-book-translations/图书翻译/数学分析中的问题与定理【波利亚】；3份超大PDF暂未迁移。三种版本TeX仍分别位于合订本、第一册、第二册目录。
 
 ## 三、后续新增图书的维护方法
 
