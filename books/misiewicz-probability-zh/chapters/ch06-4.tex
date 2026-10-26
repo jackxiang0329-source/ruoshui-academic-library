@@ -39,7 +39,19 @@ $\varphi_X:\mathbb R^n\to\mathbb C$ 称为 $X$ 的\textbf{特征函数}，如果
 \[
 \varphi_{YA}(\xi)=\exp\!\left(-\frac12\xi A^\mathsf TA\,\xi^\mathsf T\right).
 \]
-这里\textbf{不要求 $A$ 非退化}，即 $A$ 可以不可逆，因而线性变换后的高斯向量可以没有关于 $n$ 维勒贝格测度的密度。
+这里\textbf{不要求 $A$ 非退化}。更确切地，
+$YA$ 的协方差矩阵为 $A^\mathsf TA$，并且
+\[
+\operatorname{rank}(A^\mathsf TA)=\operatorname{rank}A.
+\]
+若 $\operatorname{rank}A<n$，则 $YA$ 几乎必然落在
+$\operatorname{Im}(A)$ 所对应的真线性子空间上；
+该子空间的 $n$ 维勒贝格测度为零，
+所以 $YA$ 的联合分布不是相对于 $n$ 维勒贝格测度
+绝对连续的分布，但其特征函数仍由上式正确给出。
+若 $A$ 可逆，则它具有非退化多元正态密度。
+\emph{译校注：本段是对原著第140页“无需假设矩阵非退化”
+的数学解释，并非原著公式勘误。}
 
 \noindent\textbf{定理 6.21（多维反演与唯一性）}\label{thm:6-21}
 设 $\varphi:\mathbb R^n\to\mathbb C$ 为分布 $\mu$ 的特征函数，令
@@ -61,6 +73,82 @@ e^{-i\sum_{k=1}^nx_kt_k}\varphi(t_1,\ldots,t_n)
 \,\mathrm dt_1\cdots\mathrm dt_n.
 \]
 这些公式也表明：\textbf{多维特征函数唯一决定随机向量的联合分布}。
+\begin{proof}
+先证明矩形反演。对 $T>0$ 与实数 $a<b$，定义
+\[
+K_T(x;a,b)=\frac1{2\pi}\int_{-T}^{T}
+\frac{e^{it(x-a)}-e^{it(x-b)}}{it}\,\mathrm dt
+=\frac1\pi\int_{T(x-b)}^{T(x-a)}\frac{\sin y}{y}\,\mathrm dy.
+\]
+式中 $t=0$ 的商取连续延拓值 $b-a$。
+定理~6.7 的一维计算表明，$K_T$ 在所有 $T>0$、
+$x\in\mathbb R$ 上一致有界，并且当 $T\to\infty$ 时，
+\[
+K_T(x;a,b)\longrightarrow
+\mathbf1_{(a,b)}(x)
++\tfrac12\mathbf1_{\{a,b\}}(x).
+\]
+将 $\varphi(t)=\int_{\mathbb R^n}e^{i\langle t,x\rangle}\mu(\mathrm dx)$
+代入待证的 $n$ 重积分。
+由于对每个有限 $T$，
+\[
+\left|\prod_{j=1}^n
+\frac{e^{-ia_jt_j}-e^{-ib_jt_j}}{it_j}\right|
+\le\prod_{j=1}^n(b_j-a_j),
+\]
+时间变量的积分在有界立方体上绝对可积，
+故由 Fubini 定理可将其改写为
+\[
+\int_{\mathbb R^n}
+\prod_{j=1}^nK_T(x_j;a_j,b_j)\,\mu(\mathrm dx).
+\]
+每个因子在 $T$、$x_j$ 上一致有界，
+故整个乘积受到与 $T$ 无关的常数控制。
+在 $B$ 的内部，其极限为 $1$；在 $B$ 外且
+不属于 $\partial B$ 的点，其极限为 $0$。
+因 $\mu(\partial B)=0$，控制收敛定理给出
+反演积分的极限为 $\mu(B)$。
+
+再设 $\varphi\in L^1(\mathbb R^n)$，令
+\[
+f(x)=(2\pi)^{-n}
+\int_{\mathbb R^n}e^{-i\langle t,x\rangle}
+\varphi(t)\,\mathrm dt.
+\]
+由绝对可积性与控制收敛定理，$f$ 连续、有界；
+特征函数的共轭对称性又保证 $f$ 为实值。
+对任意满足 $\mu(\partial B)=0$ 的有界矩形 $B$，
+利用 Fubini 定理交换 $B$ 上的积分与 $\mathbb R^n$
+上的积分，再令频率立方体增大，可得
+\[
+\int_Bf(x)\,\mathrm dx=\mu(B).
+\]
+在每个坐标方向排除相应边缘分布的至多可数个
+原子坐标后，可选择任意小且包含给定点的
+此类矩形。若 $f$ 在某点为负，连续性将使某个
+此类小矩形上的积分为负，矛盾；故 $f\ge0$。
+同样选择边界 $\mu$-零测的递增矩形穷尽
+$\mathbb R^n$，由单调收敛定理得
+$\int_{\mathbb R^n}f(x)\,\mathrm dx=1$。
+边界为两个待比较测度的零测集且端点选自
+各坐标的共同稠密连续点集的半开矩形
+构成生成 Borel $\sigma$-域的 $\pi$-系统。
+这些矩形上的积分与 $\mu$ 一致，
+有限测度的 $\pi$-$\lambda$ 唯一性论证因此证明
+$\mu(B)=\int_Bf\,\mathrm dx$ 对所有 Borel 集 $B$ 成立。
+
+最后说明特征函数的唯一性：
+若 $\mu,\nu$ 的多维特征函数相同，取每个坐标上
+两者边缘测度都无原子的稠密端点集，
+则上述反演式表明它们在这些端点组成的矩形上
+取值相同。由这些矩形生成 Borel $\sigma$-域
+及有限测度的 $\pi$-$\lambda$ 定理，
+可知 $\mu=\nu$。
+\end{proof}
+\emph{译校注：原著第140页陈述了多维反演公式，
+但没有附上证明。上文通过一维反演核的乘积、
+控制收敛与测度唯一性补全证明，不另行增加
+对随机向量存在密度的先验假设。}
 
 \noindent\textbf{定理 6.22（独立性判别）}\label{thm:6-22}
 随机变量 $X_1,\ldots,X_n$ 相互独立，当且仅当对任意 $(t_1,\ldots,t_n)\in\mathbb R^n$ 有
