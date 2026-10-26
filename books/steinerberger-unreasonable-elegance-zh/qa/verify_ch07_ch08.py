@@ -75,6 +75,24 @@ def _comb(n: int, k: int) -> int:
     return comb(n, k)
 
 
+
+def verify_geometric_series_fig81() -> None:
+    figure=(ROOT/"figures/ch08-geometric-halves.tex").read_text(encoding="utf-8")
+    # Full rectangle [0,4]x[0,2], area=8; the right half has
+    # dyadic horizontal subdivisions.
+    assert r"(0,0) rectangle (4,2)" in figure
+    expected=[(2,0,2,2),(2,1,4,1),(2,1.5,4,1.5),
+              (2,1.75,4,1.75),(2,1.875,4,1.875)]
+    for x1,y1,x2,y2 in expected:
+        key=f"({x1},{y1})--({x2},{y2})"
+        assert key in figure,key
+    for n in (2,4,8,16):
+        assert rf"\frac1{{{n}}}" in figure or rf"\frac1{n}" in figure
+    assert sum(Fraction(1,2**k) for k in range(1,10))==Fraction(511,512)
+    body=(ROOT/"chapters/ch08a.tex").read_text(encoding="utf-8")
+    assert r"\input{figures/ch08-geometric-halves.tex}" in body
+
+
 def verify_source() -> None:
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
     for chapter in (7, 8):
@@ -100,5 +118,6 @@ def verify_source() -> None:
 if __name__ == "__main__":
     verify_dirichlet()
     verify_series()
+    verify_geometric_series_fig81()
     verify_source()
     print("Steinerberger Chapters 7--8 mathematics and source regression PASS")
