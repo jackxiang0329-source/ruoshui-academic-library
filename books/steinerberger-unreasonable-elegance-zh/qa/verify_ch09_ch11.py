@@ -88,6 +88,23 @@ def test_ch11() -> None:
         assert Fraction(left, right) == Fraction(1, 3)
 
 
+
+def test_integer_lattice_spiral() -> None:
+    data=(ROOT/"figures/ch11-integer-lattice-spiral.tex").read_text(encoding="utf-8")
+    match=re.search(r"\\draw\[line width=\.95pt,black,->\] plot coordinates \{([\s\S]*?)\};", data)
+    assert match,"Missing connected integer-grid snake path"
+    points=[(int(x),int(y)) for x,y in re.findall(r"\((-?\d+),(-?\d+)\)",match.group(1))]
+    assert len(points)==81 and len(set(points))==81
+    assert points[0]==(0,0) and points[1]==(1,0)
+    assert set(points)=={(x,y) for x in range(-4,5) for y in range(-4,5)}
+    assert all(abs(x-x2)+abs(y-y2)==1
+               for (x,y),(x2,y2) in zip(points,points[1:]))
+    body=(ROOT/"chapters/ch11a.tex").read_text(encoding="utf-8")
+    assert r"\input{figures/ch11-integer-lattice-spiral.tex}" in body
+    assert r"\setcounter{figure}{4}" in body  # source fig 11.5
+    assert r"\setcounter{figure}{1}" in body  # source fig 11.2
+
+
 def test_tex_sources() -> None:
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
     for n in (9, 10, 11):
@@ -123,5 +140,6 @@ def test_tex_sources() -> None:
 if __name__ == "__main__":
     test_ch09()
     test_ch11()
+    test_integer_lattice_spiral()
     test_tex_sources()
     print("Steinerberger ch09--11 sampled math/source checks PASS")
