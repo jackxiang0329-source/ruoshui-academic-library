@@ -16,6 +16,8 @@ on:
       - 'scripts/verify_legacy_translation_sha.py'
       - 'scripts/verify_legacy_migration.py'
       - 'scripts/test_legacy_migration.py'
+      - 'scripts/audit_legacy_tex_dependencies.py'
+      - 'scripts/test_legacy_tex_dependencies.py'
       - 'docs/legacy-translation-inventory-2026-10-26.json'
       - 'docs/legacy-translation-blobs-2026-10-26.json'
       - '.github/workflows/book-catalog.yml'
@@ -32,6 +34,8 @@ on:
       - 'scripts/verify_legacy_translation_sha.py'
       - 'scripts/verify_legacy_migration.py'
       - 'scripts/test_legacy_migration.py'
+      - 'scripts/audit_legacy_tex_dependencies.py'
+      - 'scripts/test_legacy_tex_dependencies.py'
       - 'docs/legacy-translation-inventory-2026-10-26.json'
       - 'docs/legacy-translation-blobs-2026-10-26.json'
       - '.github/workflows/book-catalog.yml'
@@ -60,3 +64,22 @@ jobs:
           fi
       - name: Verify all copied legacy file bytes against Git blob SHA
         run: python3 scripts/verify_legacy_translation_sha.py
+      - name: Test recursive LaTeX dependency scanner
+        run: python3 -m unittest discover -s scripts -p 'test_legacy_tex_dependencies.py'
+      - name: Verify migrated TeX dependencies (static, no PDF publication)
+        shell: bash
+        run: |
+          if [ -f docs/legacy-translation-inventory-2026-10-26.json ]; then
+            python3 scripts/audit_legacy_tex_dependencies.py \
+              --output legacy-tex-dependency-report.json --strict
+          else
+            echo 'No legacy migration inventory in this branch; skip dependency scan.'
+          fi
+      - name: Upload static dependency report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-tex-dependency-report
+          path: legacy-tex-dependency-report.json
+          if-no-files-found: ignore
+          retention-days: 14
