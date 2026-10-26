@@ -99,6 +99,33 @@ def verify_math() -> None:
         assert abs(a-b) == 1
 
 
+
+def verify_hilbert_exercise_graphics() -> None:
+    """Verify all five vector curve stages, including no missing or repeated points."""
+    data=(ROOT/"figures/ch05-hilbert-levels.tex").read_text(encoding="utf-8")
+    paths=re.findall(r"\\draw\[black,line width=[^\]]+\] plot coordinates \{([^}]+)\};",data)
+    assert len(paths)==5, f"Expected 5 Hilbert levels, got {len(paths)}"
+    for n,line in enumerate(paths,1):
+        side=2**n
+        coords=[(float(a),float(b)) for a,b in
+                re.findall(r"\(([\d.]+),([\d.]+)\)",line)]
+        assert len(coords)==side*side,(n,len(coords))
+        lattice=[]
+        for x,y in coords:
+            lx=(x-(n-1)*1.13)*(side-1)
+            ly=y*(side-1)
+            assert abs(lx-round(lx))<1e-3,(n,x,lx)
+            assert abs(ly-round(ly))<1e-3,(n,y,ly)
+            lattice.append((round(lx),round(ly)))
+        assert len(set(lattice))==side*side
+        assert all(0<=x<side and 0<=y<side for x,y in lattice)
+        assert all(abs(x-x2)+abs(y-y2)==1
+                   for (x,y),(x2,y2) in zip(lattice,lattice[1:]))
+    body=(ROOT/"chapters/ch05b.tex").read_text(encoding="utf-8")
+    assert r"\input{figures/ch05-hilbert-levels.tex}" in body
+    assert "希尔伯特曲线图尚待" not in body
+
+
 def verify_source() -> None:
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     labels = set()
@@ -130,5 +157,6 @@ def verify_source() -> None:
 
 if __name__ == "__main__":
     verify_math()
+    verify_hilbert_exercise_graphics()
     verify_source()
-    print("Steinerberger ch04--06: math and source structural checks PASS")
+    print("Steinerberger ch04--06: math, Hilbert illustrations and source structural checks PASS")
