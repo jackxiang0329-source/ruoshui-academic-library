@@ -67,3 +67,23 @@
 - 已创建 [Issue #41：Actions在任何步骤开始前失败](https://github.com/jackxiang0329-source/math_tran/issues/41)，列出运行编号和仓库设置、Actions权限、账单/Runner分配问题的逐项核验路径。**不能据此声称脚本已经运行通过，也不能将故障确定归因于某项设置**。
 - PR #40继续保持 Draft，14本的 `.migration-pending` 门禁不解除，禁止自动发布PDF。
 
+## 第四轮：14本全部TeX文件的独立远端静态普查
+
+本轮从 [Draft PR #40](https://github.com/jackxiang0329-source/math_tran/pull/40) 的实际改动文件列表提取14个规范工程下所有 `.tex` 路径，再用已连接的 GitHub 读取动作**逐份完整读取原文**；按正文非注释行解析直接字面量命令 `input/include/subfile/includegraphics/includepdf/bibliography/addbibresource/logo/cover`，将引用目标与分支文件路径集合对照。这是与 GitHub Actions 独立的**执行过的连接器层校核**，不能代替仓库脚本自身的运行结果。
+
+| 书籍范围 | 已读取TeX | 可识别静态引用 | 文件路径匹配 |
+| --- | ---: | ---: | ---: |
+| 首批四本：Berkovich、Biler、哥德巴赫、Rudin | 64/64 | 66 | 66 |
+| 六本小型工程：Zorich、Gårding、分析专题、三部未解决问题 | 23/23 | 58 | 58 |
+| Hernandez–Laszlo 伽罗瓦理论 | 52/52 | 51 | 51 |
+| Furdui 数学分析 | 78/78 | 78 | 78 |
+| Pólya 数学分析中的问题与定理 | 97/97 | 99 | 99 |
+| Aksoy 实分析与复分析 | 118/118 | 117 | 117 |
+| **14本合计** | **432/432** | **469** | **469** |
+
+**检查结论：** 在这469处已识别的静态引用中未发现缺失文件路径；没有出现无法从 GitHub 读取的TeX文件。对所有迁入TeX的普查也覆盖了未被 `main.tex` 引用的旁支文件，但它并不确定所有文件都会在一次构建中执行。
+
+**仍不属于验收通过的事项：** 其他宏展开生成的路径、`\graphicspath` 或 `\input@path` 对特殊相对目录的实际TeX解释、`\IfFileExists` 分支语义、类文件和系统包安装、字体授权与存在性、数学图形准确性、整书编译日志、逐页PDF视觉质量、公开发行授权。原仓库独有的18份历史PDF/ZIP依然保留原位置，未因本次路径检查而转移。
+
+**特别说明：** 以上469/469来自读取GitHub文件并比对路径；`scripts/audit_legacy_tex_dependencies.py --strict` 本身目前未能获得GitHub Actions Runner上的成功执行证据。应继续保持两种证据分离，防止将源码静态匹配误报为已完成CI验收。
+
