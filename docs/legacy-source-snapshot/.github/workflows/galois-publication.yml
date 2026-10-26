@@ -1,0 +1,70 @@
+name: Galois Chinese Publication Build
+
+# Run once on installation; further full builds are manually invoked
+# to avoid burning runner minutes for every individual editorial commit.
+on:
+  push:
+    paths:
+      - '.github/workflows/galois-publication.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: galois-publication
+  cancel-in-progress: true
+
+jobs:
+  typeset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout manuscript
+        uses: actions/checkout@v4
+
+      - name: Publication source and terminology preflight
+        run: |
+          set -euo pipefail
+          cd '图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】'
+          node qa_publication_preflight.js | tee qa-publication-result.json
+
+      - name: Build full Chinese book using XeLaTeX and MakeIndex
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: '图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】'
+          latexmk_use_xelatex: true
+          os: debian
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation'
+
+      - name: Verify compiled PDF and log
+        run: |
+          set -euo pipefail
+          cd '图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】'
+          test -s main.pdf
+          test -s main.log
+          test -s main.ind
+          if grep -En '^! |LaTeX Error:|Fatal error occurred|Emergency stop|Missing character:|Overfull \\hbox|Overfull \\vbox|LaTeX Warning:.*undefined' main.log; then
+            echo 'Blocking typesetting errors, missing glyphs, unresolved references or overflows remain.'
+            exit 1
+          fi
+          if command -v pdfinfo >/dev/null 2>&1; then
+            pdfinfo main.pdf | grep -E '^(Pages|Page size):'
+          fi
+          echo 'Complete manuscript compiled; further page-by-page human visual review is still required.'
+
+      - name: Upload book PDF, index and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: galois-book-typeset
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/main.pdf
+            图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/main.log
+            图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/main.idx
+            图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/main.ind
+            图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/main.ilg
+            图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/qa-publication-result.json
