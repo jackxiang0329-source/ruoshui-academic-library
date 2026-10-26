@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select only books whose build inputs changed; allow targeted manual builds."""
+"""Select eligible books whose build inputs changed; skip unreviewed imports."""
 from __future__ import annotations
 
 import json
@@ -23,6 +23,7 @@ def discover_books(root: Path = ROOT) -> list[str]:
     books = sorted(
         p.name for p in (root / "books").glob("*")
         if p.is_dir() and (p / "main.tex").is_file()
+        and not (p / ".migration-pending").exists()
         and p.name not in DEDICATED_BOOKS
     )
     for book in books:
