@@ -138,15 +138,14 @@ def check():
     assert comb(7,4)+comb(4,3)+comb(3,2)+comb(1,1)==43
 
     # Every new translated source included once, ordered, with TeX balance.
-    names = [f"ch11_7_1_{i}" for i in range(1,9)] + \
-            ["ch11_7_2_1","ch11_7_2_2",
-             "ch11_7_3_1","ch11_7_3_2","ch11_7_3_3",
-             "ch11_8", "ch11_references"]
+    names = ["ch11_7", "ch11_8", "ch11_references"]
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
     offsets=[main.index(r"\input{chapters/"+name+".tex}") for name in names]
     assert offsets==sorted(offsets)
+    verify_bundle(ROOT, "ch11_7.tex")
     verify_bundle(ROOT, "ch11_8.tex")
-    names += [n.removesuffix(".tex") for n in MERGED["ch11_8.tex"]]
+    names += [n.removesuffix(".tex") for bundle in ("ch11_7.tex", "ch11_8.tex")
+              for n in MERGED[bundle]]
     for name in names:
         s=from_chapters(ROOT, name+".tex")
         assert s.count(r"\[")==s.count(r"\]"), name
