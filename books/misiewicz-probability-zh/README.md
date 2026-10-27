@@ -3,7 +3,7 @@
 - 原书：*A One-Semester Course on Probability* — Jolanta Misiewicz（Springer Undergraduate Mathematics Series，2025）
 - DOI：<https://doi.org/10.1007/978-3-031-86681-4>
 - 原始依据：用户上传的英文 PDF，共 **210 个物理页**；原著正文第 1 页对应 PDF 第 13 页。
-- GitHub 私有仓库：`jackxiang0329-source/math_tran` 的 `books/misiewicz-probability-zh/`。
+- GitHub 私有仓库：`jackxiang0329-source/ruoshui_math_tran` 的 `books/misiewicz-probability-zh/`。
 - 结构：官方 **ElegantBook 4.7** 类文件（继承仓库的 `templates/elegantbook/`）、中文 A4、XeLaTeX、TikZ 矢量封面。
 - 翻译原则：忠实于源文、保留原节次/定理/证明/习题/公式，数学符号一致；不擅自增删原著内容。重大误印以明确译校注或质量报告揭示。
 - 版权：仅供私有研读，不包含原 PDF，不代表已取得公开翻译、出版、传播或商业许可。
@@ -27,17 +27,16 @@
 - `elegantbook.cls`：直接复用本仓库 ElegantBook 4.7 模板版本
 - `cover-design.tex`：完全由 TikZ 构成的矢量封面
 - `chapters/preface.tex`：前言与致谢、声明
-- `chapters/ch01.tex`、`chapters/ch01-exercises.tex`：第 1 章及 26 道习题
-- `chapters/ch02.tex`：第 2 章 2.1—2.10 节、全部习题 27—144；原17个分节按顺序合并并保留 BEGIN/END ORIGINAL 标记
-- `chapters/ch03-1*.tex`：第 3 章 3.1 节随机变量定义及习题 145—153
-- `chapters/ch03-{2,3,4,5,6,7}*.tex`：第 3 章分布函数、离散/连续/奇异分布、独立性、多维分布及习题 154—222
-- `chapters/ch04-{1,2,3,4,5}*.tex`：第 4 章数学期望的测度论定义与性质，收敛定理、函数的期望、勒贝格--斯蒂尔切斯积分及习题 223—255
-- `chapters/ch05-{1,2,3,4}*.tex`：第5章分位数、矩、方差、相关、Copula、马科维茨及多元正态，习题256—301
-- `chapters/ch06-{1,2,3,4}*.tex`：第6章特征函数、反演、弱收敛、连续性定理、多维特征函数，习题302—335
+- `chapters/ch01.tex`：第 1 章正文与习题 1—26（旧独立习题文件已并入本章）
+- `chapters/ch02.tex`：第 2 章 2.1—2.10 节、习题 27—144；保留17个原分节标记
+- `chapters/ch03.tex`：第 3 章随机变量、分布与独立性，习题 145—222
+- `chapters/ch04.tex`：第 4 章数学期望及习题 223—255
+- `chapters/ch05.tex`：第 5 章分位数、矩、相关、Copula与多元正态，习题 256—301
+- `chapters/ch06.tex`：第 6 章特征函数、反演及弱收敛，习题 302—335
+- `chapters/ch07.tex`：第 7 章大数定律、零一律及中心极限定理，习题 336—354
+- `chapters/ch08.tex`：第 8 章测度扩张、Radon–Nikodym定理与条件期望，习题 355—375
+- `chapters/ch09-hints.tex`：原著第 9 章选择性提示与答案；保留原六组分页标记
 - `figures/copula-frame.tex`：依原著图5.1重绘的可编辑TikZ折线框架
-- `chapters/ch07-{1,2,3}*.tex`：第7章零一律、大数定律、中心极限定理及习题336—354
-- `chapters/ch08-{1,2,3,4}*.tex`：第8章测度扩张、分布函数、Radon–Nikodym定理、条件期望及习题355—375
-- `chapters/ch09-hints-{01,02,03,04,05,06}.tex`：按原著第9章分组的作者选择性习题提示与答案；保留源书空缺、重号和译校注
 - `chapters/appendix-normal-table.tex`：原著标准正态分布函数表及常用分位数
 - `chapters/references.tex`：原著19条参考文献，保留原著序次
 - `chapters/book-index.tex`：142条双语索引条目及原著印刷页码，**尚非中文版动态页码索引**
@@ -60,6 +59,8 @@
 **源码覆盖完成，不等于译文逐字逐公式终审，也不等于PDF成功编译。**原书第9章只给选择性提示；既不能把未提示题目当作有标准解答，也不能把标有译校注的更正认作作者原版陈述。已知旧批次源文有多处数学问题，并且GitHub Actions此前重复失败且没有返回任何XeLaTeX执行步骤。尚须实际远端编译、逐页目视、数学终审和版权检查。最终是否能对外发布仍取决于权利人的许可。
 
 ## TeX 源码归并（2026-10-27）
+
+全书第 1—8 章统一采用每章一个 `chXX.tex` 的规范命名，第 9 章提示为 `ch09-hints.tex`。原有各小节、练习和原著页码仍按主入口原顺序排列；合并界限以 `% --- BEGIN ORIGINAL ... ---` / `% --- END ORIGINAL ... ---` 记录，旧路径可由 `tools/check_translation.py` 回读并按原题号审计。书末正态表与参考文献保留独立文件。
 
 原第 9 章 6 份按页拆分的提示/答案源码已合并至 `chapters/ch09-hints.tex`。原来的六组内容仍按主文件顺序存在，以 BEGIN/END ORIGINAL 注释标识，可从 Git 历史定位原文件；`tools/check_translation.py` 已同步检查此单一入口和六个分页标记。这是目录结构优化，不表示新一轮数学或 PDF 终审。
 
