@@ -51,6 +51,14 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse to build or publish unreviewed legacy translation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "books/${{ matrix.book }}/.migration-pending" ]; then
+            echo "::error title=Unreviewed legacy book::${{ matrix.book }} has .migration-pending; publication is blocked"
+            exit 1
+          fi
       - name: Mathematical Tapas mathematical regressions
         if: ${{ matrix.book == 'mathematical-tapas-zh' }}
         shell: bash
