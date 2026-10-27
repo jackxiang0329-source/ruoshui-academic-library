@@ -105,7 +105,7 @@ def check_glossary_and_crossrefs() -> int:
     )
     compression_index = source("index_zh_compression.tex")
     assert r"\SIndex{霍夫曼最优码}" in compression_index
-    assert r"\section{斯特林公式}" in source("ch10_3.tex")
+    assert r"\section{斯特林公式}" in source("ch10_1.tex")
     for bad in ("防栽赃码", "防栽脏码", "具有可识别父集性质"):
         assert bad not in prelims, f"obsolete Chinese mathematical term: {bad}"
     return len(rows) - 1

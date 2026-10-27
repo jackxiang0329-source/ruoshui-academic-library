@@ -130,3 +130,7 @@
 > **五次遗留专项修复已完成第5/5次源码改动，但出版级验收仍阻塞。** 本轮修复了缺少中文版真实页码目录的问题，强化成品PDF的XeLaTeX日志、交叉引用和目录必备检查，新增`qa/run_publication_acceptance.py`，用于从具有权限的仓库检出中执行所有QA并在两份独立洁净源码目录各运行三次XeLaTeX；两份PDF还要经过真实提取文本与页数一致性核对。独立4页ctexbook目录小样已完成实际三轮XeLaTeX验证。当前私有仓库无法在本次工作容器检出、没有GAP、GitHub Actions在实际runner步骤前失败（包括主动重试），因此整书测试/双清洁构建/完整中文PDF视觉没有通过；完整证据与阻塞见`qa/FIVE_PASS_REMEDIATION.md`。本项目未交付本地PDF/ZIP。
 
 > **五次源码修复完成后的继续验收改进**：已在 `.github/workflows/build-pdf.yml` 使用统一的 `qa/run_publication_acceptance.py --qa-only --require-gap` 数学门禁，并安装真实GAP；所有检查结果保存为Actions可下载的JSON报告。`qa/run_publication_acceptance.py`现在明确区分GAP跳过和真实通过；`qa/verify_compiled_pdf.py`增加PDF全部字体嵌入及≥1pt的严重Overfull拒绝条件。本书未通过整书视觉终验前，不再自动发布固定名称的latest Release。**GitHub Actions目前仍在分配运行器前失败（0ms、无steps）；完整中文版PDF实编及双洁净复编未通过**，详见`qa/FIVE_PASS_REMEDIATION.md`。
+
+## TeX 精简维护（2026-10-27）
+
+附录 B（原 `ch10_1.tex`、`ch10_2.tex`、`ch10_3.tex`）现归并到 `chapters/ch10_1.tex`，仍保留三节各自的原始标题和正文顺序。三个源文件的合并位置在 TeX 注释中标注，原版可通过 Git 历史追溯。已同步调整依赖旧路径的三份 Python 质量检查；本项只改变源码目录结构，不构成全书编译或数学验收。

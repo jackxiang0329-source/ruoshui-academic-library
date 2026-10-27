@@ -156,7 +156,7 @@ def check_publishable_prose() -> None:
     fp = (CH/"ch7_3_3.tex").read_text(encoding="utf-8")
     assert "最近邻" in fp
     assert "不能在未指定信道模型时直接称作最大似然译码" in fp
-    fig = (CH/"ch10_3.tex").read_text(encoding="utf-8")
+    fig = (CH/"ch10_1.tex").read_text(encoding="utf-8")
     assert r"\label{fig:stirling-step-bounds}" in fig
     assert r"\ref{fig:stirling-step-bounds}" in fig
     assert "待重绘" not in fig

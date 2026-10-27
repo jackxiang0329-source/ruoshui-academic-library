@@ -187,7 +187,7 @@ def check_source():
     f = tex("ch11_2_3_2.tex")
     q = tex("ch11_3_1_7.tex")
     g = tex("ch9_4_4.tex")
-    v = tex("ch10_2.tex")
+    v = tex("ch10_1.tex")
     assert "gap> FactorsInt(N);" in p
     assert "gap> FactorsInt(n);" not in p
     assert r"f_n\le2f_{n-1}" in f
