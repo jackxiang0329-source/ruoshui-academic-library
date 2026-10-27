@@ -57,8 +57,8 @@ def prose_only(source: str) -> str:
 
 
 def check_draft_language() -> int:
-    assert len(READER_FILES) >= 172, (
-        "book chapters missing: language QA must inspect the entire source"
+    assert READER_FILES and sum(f.stat().st_size for f in READER_FILES) >= 700000, (
+        "book chapters missing/truncated: language QA must inspect the entire source"
     )
     failures: list[str] = []
     for file in READER_FILES:

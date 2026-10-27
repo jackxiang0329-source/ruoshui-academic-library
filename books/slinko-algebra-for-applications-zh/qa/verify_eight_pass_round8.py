@@ -15,6 +15,7 @@ from itertools import combinations
 from math import comb, gcd
 from pathlib import Path
 import re
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 
@@ -191,7 +192,7 @@ def check_compression():
 
 def check_source_coverage():
     def tex(name):
-        return (BOOK/"chapters"/name).read_text(encoding="utf8")
+        return from_chapters(BOOK, name)
     assert "必须合并" in tex("ch11_8_1_3.tex")
     assert "PowerMod(c[i][1],-kB,p)" in tex("ch11_4_3.tex")
     refs = tex("ch11_references.tex")

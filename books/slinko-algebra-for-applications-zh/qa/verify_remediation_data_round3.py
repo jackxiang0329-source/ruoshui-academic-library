@@ -17,12 +17,13 @@ from itertools import combinations, product
 from math import comb, gcd
 from pathlib import Path
 import re
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 
 
 def tex(name):
-    return (BOOK / "chapters" / name).read_text(encoding="utf-8")
+    return from_chapters(BOOK, name)
 
 
 def test_elgamal():

@@ -79,7 +79,8 @@ def check_figures_and_includes() -> int:
     assert r"\usepackage{tikz,pgfplots}" in master
     chapters = set(CH.glob("*.tex"))
     figures = set(FIG.glob("*.tex"))
-    assert len(chapters) >= 170 and len(figures) == 5
+    assert sum(f.stat().st_size for f in chapters) >= 700000 and len(figures) == 5
+    assert (CH/"ch11_8.tex").is_file()
     for figure, chapter in FIGURES.items():
         figure_path = ROOT/figure
         assert figure_path.is_file(), figure

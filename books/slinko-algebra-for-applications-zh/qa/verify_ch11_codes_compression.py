@@ -10,6 +10,7 @@ from itertools import combinations, product
 from math import comb, prod
 from pathlib import Path
 import re
+from merged_tex import MERGED, from_chapters, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -140,14 +141,14 @@ def check():
     names = [f"ch11_7_1_{i}" for i in range(1,9)] + \
             ["ch11_7_2_1","ch11_7_2_2",
              "ch11_7_3_1","ch11_7_3_2","ch11_7_3_3",
-             "ch11_8_1_2","ch11_8_1_3",
-             "ch11_8_2_1","ch11_8_2_2","ch11_8_2_3","ch11_8_2_4",
-             "ch11_references"]
+             "ch11_8", "ch11_references"]
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
     offsets=[main.index(r"\input{chapters/"+name+".tex}") for name in names]
     assert offsets==sorted(offsets)
+    verify_bundle(ROOT, "ch11_8.tex")
+    names += [n.removesuffix(".tex") for n in MERGED["ch11_8.tex"]]
     for name in names:
-        s=(ROOT/"chapters"/(name+".tex")).read_text(encoding="utf-8")
+        s=from_chapters(ROOT, name+".tex")
         assert s.count(r"\[")==s.count(r"\]"), name
         assert not re.search(r"\\boxed(?!\{)",s), name
         stack=[]

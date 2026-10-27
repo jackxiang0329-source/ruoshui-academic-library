@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Preserve exact per-fragment checks when printed-page TeX files are merged.
+
+The original text remains inside explicitly named comment markers; tests can
+still read and validate precisely the old source slice, not just a whole book.
+"""
+from pathlib import Path
+import re
+
+MERGED = {
+    "ch11_8.tex": ["ch11_8_1_2.tex","ch11_8_1_3.tex","ch11_8_2_1.tex","ch11_8_2_2.tex","ch11_8_2_3.tex","ch11_8_2_4.tex"],
+}
+
+
+def from_chapters(book: Path, filename: str) -> str:
+    path = book / "chapters" / filename
+    if path.is_file():
+        return path.read_text(encoding="utf-8")
+    for merged, fragments in MERGED.items():
+        if filename not in fragments:
+            continue
+        text = (book / "chapters" / merged).read_text(encoding="utf-8")
+        start = "% --- BEGIN ORIGINAL " + filename + " ---"
+        end = "% --- END ORIGINAL " + filename + " ---"
+        matches = re.findall(
+            r"(?ms)^" + re.escape(start) + r"\n(.*?)^" + re.escape(end) + r"$",
+            text,
+        )
+        assert len(matches) == 1, ("missing or duplicated merged fragment", filename)
+        return matches[0]
+    raise FileNotFoundError(filename)
+
+
+def verify_bundle(book: Path, bundle: str) -> None:
+    text = (book / "chapters" / bundle).read_text(encoding="utf-8")
+    fragments = MERGED[bundle]
+    starts = re.findall(r"(?m)^% --- BEGIN ORIGINAL ([^\n]+) ---$", text)
+    ends = re.findall(r"(?m)^% --- END ORIGINAL ([^\n]+) ---$", text)
+    assert starts == ends == fragments, (bundle, starts, ends)
+    for fragment in fragments:
+        assert from_chapters(book, fragment).strip(), fragment

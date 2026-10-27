@@ -62,7 +62,7 @@ def run() -> None:
     assert CHAPTER_DIR.is_dir(), "chapters directory missing"
     master = MAIN.read_text(encoding="utf-8")
     master_refs = inputs_from(master)
-    assert len(master_refs) >= 150, (
+    assert len(master_refs) >= 130, (
         f"master has only {len(master_refs)} input files; suspected truncation"
     )
     assert len(master_refs) == len(set(master_refs)), "duplicate master input"
@@ -185,7 +185,7 @@ def run() -> None:
         )
     if problems:
         raise AssertionError("\n".join(problems))
-    assert len(all_chapter_tex) >= 170, "some chapter or index files missing"
+    assert summaries["chapter_source_bytes"] >= 700000, "book source unexpectedly truncated"
     assert len(all_figure_tex) >= 5, "some standalone TikZ figures missing"
     print(
         "Slinko source graph and TeX preflight: PASS — "
