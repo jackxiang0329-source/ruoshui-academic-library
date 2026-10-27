@@ -110,6 +110,54 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             with self.subTest(input=relative_path):
                 self.assertTrue((BOOK / relative_path).is_file())
 
+    def test_compacted_chapters_are_complete_and_ordered(self):
+        """Check that six consolidated chapters retain every former section."""
+        expected = {
+            10: ("functions-definition", "injective-surjective-bijective",
+                 "composition", "inverse-functions", "supplemental-exercises"),
+            11: ("equivalent-sets", "denumerable-sets", "uncountable-sets",
+                 "comparing-cardinalities", "schroeder-bernstein",
+                 "supplemental-exercises"),
+            13: ("multiplication-addition", "inclusion-exclusion",
+                 "pigeonhole", "permutations-combinations", "pascal-triangle",
+                 "binomial-theorem", "repetition", "supplemental-exercises"),
+            14: ("sequence-limits", "infinite-series", "function-limits",
+                 "limit-properties", "continuity", "differentiability",
+                 "supplemental-exercises"),
+            15: ("binary-operations", "groups", "permutation-groups",
+                 "group-properties", "subgroups", "isomorphisms",
+                 "supplemental-exercises"),
+            16: ("rings", "properties-subrings", "domains-fields", "exercises"),
+        }
+        main = source_lines((BOOK / "main.tex").read_text(encoding="utf-8"))
+        top_level = TEX_INPUT.findall(main)
+        for ch, fragments in expected.items():
+            path = BOOK / f"chapters/ch{ch:02}.tex"
+            with self.subTest(chapter=ch):
+                content = path.read_text(encoding="utf-8")
+                provenance = re.findall(
+                    r"(?m)^% --- 原分节：(ch\d\d-[^\n]+\.tex) ---$",
+                    content,
+                )
+                self.assertEqual(
+                    provenance,
+                    [f"ch{ch:02}-{fragment}.tex" for fragment in fragments],
+                )
+                self.assertEqual(
+                    top_level.count(f"chapters/ch{ch:02}.tex"), 1
+                )
+                self.assertEqual(
+                    len(re.findall(r"\\chapter\{", source_lines(content))), 1
+                )
+                good, message = balanced_tex(content)
+                self.assertTrue(good, message)
+                for former in provenance:
+                    self.assertFalse(
+                        (BOOK / "chapters" / former).exists(),
+                        f"obsolete file still tracked: {former}",
+                    )
+                    self.assertNotIn(f"chapters/{former}", top_level)
+
     def test_original_online_odd_answer_numbers_are_exact(self):
         for chapter, expected in ORIGINAL_ODD_ANSWER_NUMBERS.items():
             found: list[int] = []
