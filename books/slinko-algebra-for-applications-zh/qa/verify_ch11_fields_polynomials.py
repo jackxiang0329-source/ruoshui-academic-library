@@ -183,6 +183,7 @@ def check():
                 assert stk and stk.pop()==env,name
         assert not stk, (name,stk)
     verify_bundle(ROOT, "ch11_4.tex")
+    verify_bundle(ROOT, "ch11_5.tex")
     print("Slinko Chapter 11 §§4.1–5.1 exact field/polynomial QA passed")
 
 

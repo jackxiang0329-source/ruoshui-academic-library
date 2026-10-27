@@ -9,6 +9,7 @@ from itertools import combinations
 from math import gcd
 from pathlib import Path
 import re
+from merged_tex import from_chapters, source_position, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -173,10 +174,10 @@ def verify():
            "ch11_6_1_1","ch11_6_1_2","ch11_6_2_1",
            "ch11_6_2_2_a","ch11_6_2_2_b","ch11_6_2_3"]
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
-    positions=[main.index(r"\input{chapters/"+id+".tex}") for id in ids]
+    positions=[source_position(ROOT, id+".tex") for id in ids]
     assert positions==sorted(positions)
     for id in ids:
-        s=(ROOT/"chapters"/(id+".tex")).read_text(encoding="utf-8")
+        s=from_chapters(ROOT, id+".tex")
         assert s.count(r"\[")==s.count(r"\]"),id
         assert not re.search(r"\\boxed(?!\{)",s),id
         stack=[]
@@ -187,6 +188,7 @@ def verify():
                 assert stack and stack.pop()==tag,id
         assert not stack,id
 
+    verify_bundle(ROOT, "ch11_5.tex")
     print("Slinko Chapter 11 GF and ideal sharing QA: passed")
 
 
