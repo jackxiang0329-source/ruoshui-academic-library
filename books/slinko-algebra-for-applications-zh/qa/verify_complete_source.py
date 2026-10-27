@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 import re
+from merged_tex import MERGED, source_position, verify_bundle
 
 BOOK = Path(__file__).resolve().parents[1]
 MAIN = BOOK / "main.tex"
@@ -62,8 +63,8 @@ def run() -> None:
     assert CHAPTER_DIR.is_dir(), "chapters directory missing"
     master = MAIN.read_text(encoding="utf-8")
     master_refs = inputs_from(master)
-    assert len(master_refs) >= 100, (
-        f"master has only {len(master_refs)} input files; suspected truncation"
+    assert len(master_refs) >= 80, (
+        f"master has only {len(master_refs)} inputs; suspected section loss"
     )
     assert len(master_refs) == len(set(master_refs)), "duplicate master input"
     assert r"\usepackage{multicol}" in master, "bilingual index needs multicol"
@@ -91,6 +92,21 @@ def run() -> None:
     ]
     for name in required:
         assert name in master_refs, f"missing main section: {name}"
+    for section in range(1, 9):
+        bundle = f"ch11_{section}.tex"
+        assert f"chapters/{bundle}" in master_refs, (
+            f"missing original Chapter 11 subsection {section}"
+        )
+        verify_bundle(BOOK, bundle)
+        positions = [source_position(BOOK, fragment)
+                     for fragment in MERGED[bundle]]
+        assert positions == sorted(positions), (
+            f"original Chapter 11 subsection {section} order changed"
+        )
+        for old_file in MERGED[bundle]:
+            assert not (CHAPTER_DIR / old_file).exists(), (
+                f"obsolete split TeX still tracked: {old_file}"
+            )
     assert master_refs.index("chapters/ch11_references.tex") < (
         master_refs.index("chapters/index_zh.tex")
     ), "bibliography must precede the index"
