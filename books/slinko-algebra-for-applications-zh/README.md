@@ -142,3 +142,5 @@
 附录A（原章节 11.1 的 9 个分节）已统一到 `chapters/ch11_1.tex`，其原始边界由 `qa/merged_tex.py` 保留。章节完整性检查现在以统一入口为准，原有题目与公式仍位于对应原始段落中。
 
 第 11 章§2 的9个独立 TeX 文件已合并为 `chapters/ch11_2.tex`；旧分节完整保留在 BEGIN/END ORIGINAL 标记之间，原有 QA 通过 `qa/merged_tex.py` 精确读取。
+
+第11章§3原15个习题解答分节已经集中为 `chapters/ch11_3.tex`，保留原文件正文和两端来源标记；五类回归检验分别从统一入口取回原小节并核查计算和公式。GitHub Actions 未验收前不宣称新PDF已编译通过。

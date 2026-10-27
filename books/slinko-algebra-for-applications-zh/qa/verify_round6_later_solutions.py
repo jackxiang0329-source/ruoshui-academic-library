@@ -122,6 +122,8 @@ def verify() -> None:
     for name in names:
         if name.startswith("ch11_2_"):
             assert r"\input{chapters/ch11_2.tex}" in main
+        elif name.startswith("ch11_3_"):
+            assert r"\input{chapters/ch11_3.tex}" in main
         else:
             assert rf"\input{{chapters/{name}.tex}}" in main
         source = from_chapters(ROOT, name+".tex")
@@ -134,6 +136,7 @@ def verify() -> None:
                 assert stack and stack.pop()==env, name
         assert not stack, name
     verify_bundle(ROOT, "ch11_2.tex")
+    verify_bundle(ROOT, "ch11_3.tex")
     print("Slinko Chapter 11 batch 2 math/source regressions: passed")
 
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 from pathlib import Path
+from merged_tex import from_chapters
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -152,7 +153,7 @@ def check_publishable_prose() -> None:
     ban = ("先前译稿", "此前译稿", "本轮", "本次修订", "本次将", "待重绘",
            "TODO", "FIXME", "草稿待补")
     for name in touched:
-        source = (CH/name).read_text(encoding="utf-8")
+        source = from_chapters(ROOT, name)
         assert not any(term in source for term in ban), name
     fp = (CH/"ch7_3_3.tex").read_text(encoding="utf-8")
     assert "最近邻" in fp

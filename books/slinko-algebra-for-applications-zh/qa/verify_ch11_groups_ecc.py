@@ -7,6 +7,7 @@ of GAP. Does not certify all source proofs or a XeLaTeX PDF build.
 from math import gcd
 from pathlib import Path
 import re
+from merged_tex import MERGED, from_chapters, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 P = None  # point at infinity
@@ -129,10 +130,12 @@ def check():
         "ch11_3_4_1","ch11_3_4_2",
     ]
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
-    positions = [main.index(f"\\input{{chapters/{name}.tex}}") for name in names]
+    assert r"\input{chapters/ch11_3.tex}" in main
+    verify_bundle(ROOT, "ch11_3.tex")
+    positions = [MERGED["ch11_3.tex"].index(name+".tex") for name in names]
     assert positions == sorted(positions)
     for name in names:
-        s = (ROOT/"chapters"/(name+".tex")).read_text(encoding="utf-8")
+        s = from_chapters(ROOT, name+".tex")
         assert s.count(r"\[") == s.count(r"\]"), name
         stack = []
         for k, env in re.findall(r"\\(begin|end)\{([a-zA-Z*]+)\}",s):

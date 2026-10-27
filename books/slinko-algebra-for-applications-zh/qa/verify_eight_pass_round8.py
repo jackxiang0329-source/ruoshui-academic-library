@@ -72,7 +72,7 @@ def check_ec5():
 
 def check_elliptic_elgamal():
     # Parse published display data rather than retype 36 elliptic points.
-    src = (BOOK/"chapters/ch11_3_4_2.tex").read_text(encoding="utf8")
+    src = from_chapters(BOOK, "ch11_3_4_2.tex")
     p, a, b = 95701, 0, 12345
     point_pat = r"M\[(\d+)\]:=EllipticCurvePoint\(FamilyObj\(P\),\[(\d+),(\d+)\]\)"
     raw = re.findall(point_pat, src)
