@@ -5,6 +5,7 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, product
 from pathlib import Path
+from source_fragments import original_text, check_consolidated
 from math import factorial, gcd
 import re
 
@@ -15,7 +16,8 @@ PARTS = [ROOT / "chapters" / ("ch07-" + s + ".tex")
 
 
 def check_source():
-    body = "\n".join(p.read_text(encoding="utf-8") for p in PARTS)
+    check_consolidated(7)
+    body = "\n".join(original_text(p.name) for p in PARTS)
     count = lambda name: len(re.findall(r"\\begin\{" + name + r"\}", body))
     assert count("qexercise") == 16
     assert count("proposition") == 6, count("proposition")
@@ -26,7 +28,7 @@ def check_source():
     assert "m(q'-q)" in body
     assert "当 $r=0$ 时" in body
     for path in PARTS:
-        s = path.read_text(encoding="utf-8")
+        s = original_text(path.name)
         stack = []
         for k, e in re.findall(r"\\(begin|end)\{([a-zA-Z*]+)\}", s):
             if k == "begin":
