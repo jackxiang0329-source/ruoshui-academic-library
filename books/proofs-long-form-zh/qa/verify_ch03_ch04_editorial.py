@@ -6,14 +6,17 @@ Finite checks complement, never replace, general mathematical proofs.
 from itertools import product, combinations
 from fractions import Fraction
 from pathlib import Path
+from source_fragments import original_text, check_consolidated
 from math import factorial, sqrt
 from functools import lru_cache
 
 ROOT=Path(__file__).resolve().parent.parent
-C3=(ROOT/"chapters/ch03-exercises.tex").read_text(encoding="utf8")
-C4=(ROOT/"chapters/ch04-exercises.tex").read_text(encoding="utf8")
+C3=original_text("ch03-exercises.tex")
+C4=original_text("ch04-exercises.tex")
 
 def source():
+    check_consolidated(3)
+    check_consolidated(4)
     assert C3.count(r"\begin{qexercise}")==38
     assert C4.count(r"\begin{qexercise}")==31
     assert "本次所附 PDF 第 158 页之后" in C4
