@@ -7,6 +7,7 @@ Not a full mathematical proof review, GAP interpreter compatibility test, or PDF
 from math import comb, factorial, gcd, isclose, lcm, pi, sqrt
 from pathlib import Path
 import re
+from merged_tex import from_chapters, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -119,8 +120,11 @@ def verify() -> None:
              "ch11_3_1_6","ch11_3_1_7"]
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     for name in names:
-        assert rf"\input{{chapters/{name}.tex}}" in main
-        source=(ROOT/"chapters"/(name+".tex")).read_text(encoding="utf-8")
+        if name.startswith("ch11_2_"):
+            assert r"\input{chapters/ch11_2.tex}" in main
+        else:
+            assert rf"\input{{chapters/{name}.tex}}" in main
+        source = from_chapters(ROOT, name+".tex")
         assert source.count(r"\[") == source.count(r"\]")
         stack=[]
         for verb, env in re.findall(r"\\(begin|end)\{([A-Za-z*]+)\}",source):
@@ -129,6 +133,7 @@ def verify() -> None:
             else:
                 assert stack and stack.pop()==env, name
         assert not stack, name
+    verify_bundle(ROOT, "ch11_2.tex")
     print("Slinko Chapter 11 batch 2 math/source regressions: passed")
 
 

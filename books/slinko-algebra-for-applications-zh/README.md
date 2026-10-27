@@ -140,3 +140,5 @@
 第 11 章§7的13个 TeX 分节源文件已合并为 `chapters/ch11_7.tex`，§8的6个分节合并为 `chapters/ch11_8.tex`。两份文件均有原小节 BEGIN/END 注释；`qa/merged_tex.py` 按旧分片名称提取精确段落，确保已有数学检查不因源码归并而丢失定位精度。后续新增内容尽量以本书原章节为单位编辑，不再创建按页拆分的 TeX 文件。
 
 附录A（原章节 11.1 的 9 个分节）已统一到 `chapters/ch11_1.tex`，其原始边界由 `qa/merged_tex.py` 保留。章节完整性检查现在以统一入口为准，原有题目与公式仍位于对应原始段落中。
+
+第 11 章§2 的9个独立 TeX 文件已合并为 `chapters/ch11_2.tex`；旧分节完整保留在 BEGIN/END ORIGINAL 标记之间，原有 QA 通过 `qa/merged_tex.py` 精确读取。

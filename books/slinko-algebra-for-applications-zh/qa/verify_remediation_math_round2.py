@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 from itertools import combinations, product
 from math import log2
 from pathlib import Path
+from merged_tex import from_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -163,7 +164,7 @@ def check_rs() -> tuple[int, int]:
 
 def check_source_text() -> None:
     def tex(name: str) -> str:
-        return (ROOT/"chapters"/name).read_text(encoding="utf-8")
+        return from_chapters(ROOT, name)
     sharing = tex("ch6_1_2.tex")
     linear_sharing = tex("ch6_2_2.tex")
     coding = tex("ch7_1_2.tex")

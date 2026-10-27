@@ -50,8 +50,8 @@ def check():
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
     assert r"\input{chapters/ch11_1.tex}" in main
     verify_bundle(ROOT, "ch11_1.tex")
-    for n in ("ch11_2_1_1","ch11_2_1_2","ch11_2_1_3"):
-        assert n + ".tex" in main
+    assert r"\input{chapters/ch11_2.tex}" in main
+    verify_bundle(ROOT, "ch11_2.tex")
 
     print("Slinko chapter 11 source arithmetic regression: passed")
 
