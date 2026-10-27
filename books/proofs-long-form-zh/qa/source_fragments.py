@@ -5,6 +5,8 @@ import re
 
 BOOK = Path(__file__).resolve().parent.parent
 SEGMENTS = {
+    "ch01.tex": ["ch01-1.tex", "ch01-exercises.tex"],
+    "ch02.tex": ["ch02-1.tex", "ch02-3.tex", "ch02-exercises.tex"],
     "ch05.tex": ["ch05-1.tex", "ch05-2.tex", "ch05-3.tex",
                  "ch05-4.tex", "ch05-5.tex", "ch05-tips.tex",
                  "ch05-exercises-1.tex", "ch05-exercises-2.tex"],

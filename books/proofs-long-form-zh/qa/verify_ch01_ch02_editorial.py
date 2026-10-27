@@ -6,6 +6,7 @@ from collections import defaultdict
 from itertools import combinations, product
 from math import comb, gcd
 from pathlib import Path
+from source_fragments import original_text, check_consolidated
 
 BOOK=Path(__file__).resolve().parent.parent
 
@@ -83,9 +84,11 @@ def second_chapter():
     print("Ch2: division, gcd, Fermat, 3^302, Pythagorean residues: PASS")
 
 def source_checks():
-    a=(BOOK/"chapters/ch01-exercises.tex").read_text()
-    b=(BOOK/"chapters/ch02-exercises.tex").read_text()
-    c=(BOOK/"chapters/ch02-3.tex").read_text()
+    check_consolidated(1)
+    check_consolidated(2)
+    a=original_text("ch01-exercises.tex")
+    b=original_text("ch02-exercises.tex")
+    c=original_text("ch02-3.tex")
     assert a.count(r"\begin{qexercise}")==28
     assert b.count(r"\begin{qexercise}")==30
     for phrase in ("原题严密性问题","四点的","拉姆齐理论导论","书名和作者后均有问号"):
