@@ -23,7 +23,7 @@ def check_source():
             else:
                 assert stack and stack.pop() == env, (file, env)
         assert not stack, (file, stack)
-    assert re.findall(r"(?m)^% --- 原分节：(ch08-[^\\n]+[.]tex) ---$", text) == EXPECTED_PARTS
+    assert re.findall(r"(?m)^% --- 原分节：(ch08-[^\n]+[.]tex) ---$", text) == EXPECTED_PARTS
     assert len(re.findall(r"\\begin\{qexercise\}", text)) == 30
     result_pattern = r"\\begin\{(?:definition|example|theorem|proposition|principle|corollary)\}"
     assert len(re.findall(result_pattern, text)) == 26

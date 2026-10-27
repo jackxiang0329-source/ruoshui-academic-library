@@ -22,7 +22,7 @@ def check_source():
             else:
                 assert stack and stack.pop()==name, (file,name)
         assert not stack,(file,stack)
-    assert re.findall(r"(?m)^% --- 原分节：(ch09-[^\\n]+[.]tex) ---$", text) == EXPECTED_PARTS
+    assert re.findall(r"(?m)^% --- 原分节：(ch09-[^\n]+[.]tex) ---$", text) == EXPECTED_PARTS
     assert len(re.findall(r"\\begin\{qexercise\}",text))==36
     names=("definition","example","theorem","notation","lemma","proposition","note")
     count=sum(len(re.findall(r"\\begin\{"+name+r"\}",text)) for name in names)
