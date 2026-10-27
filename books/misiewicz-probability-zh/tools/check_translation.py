@@ -269,18 +269,17 @@ count_sum = len(all_exercise_numbers)
 
 
 END_MATTER = [
-    "chapters/ch09-hints-01.tex",
-    "chapters/ch09-hints-02.tex",
-    "chapters/ch09-hints-03.tex",
-    "chapters/ch09-hints-04.tex",
-    "chapters/ch09-hints-05.tex",
-    "chapters/ch09-hints-06.tex",
+    "chapters/ch09-hints.tex",
     "chapters/appendix-normal-table.tex",
     "chapters/references.tex",
 ]
 for item in END_MATTER:
     if item not in SEEN:
         fail(f"Missing end-matter from main.tex: {item}")
+hints_source = (ROOT / "chapters/ch09-hints.tex").read_text(encoding="utf-8")
+hints_pages = re.findall(r"(?m)^% --- BEGIN ORIGINAL (ch09-hints-\d\d\.tex) ---$", hints_source)
+assert hints_pages == [f"ch09-hints-{i:02}.tex" for i in range(1, 7)]
+assert len(re.findall(r"(?m)^% --- END ORIGINAL (ch09-hints-\d\d\.tex) ---$", hints_source)) == 6
 hints = "\n".join(read_tex(f) for f in END_MATTER if "ch09-hints" in f)
 authors_hints = re.findall(r"\\item\[\\textbf\{(\d+)\.", hints)
 if len(authors_hints) < 100:
