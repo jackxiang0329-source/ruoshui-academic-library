@@ -35,7 +35,6 @@ SOURCE_BACKMATTER_FILES = [
     "chapters/back-credits.tex",
     "chapters/back-symbol-index.tex",
     "chapters/back-topic-index.tex",
-    *[f"chapters/back-topic-index-{page}.tex" for page in range(487, 492)],
 ]
 
 TEX_ITEM = re.compile(
@@ -78,6 +77,15 @@ def balanced_tex(text: str) -> tuple[bool, str]:
     return True, ""
 
 
+def original_topic_index_pages() -> list[str]:
+    """Recover the original five index pages from the consolidated file."""
+    text = (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
+    chunks = re.split(r"(?m)^% --- 原书索引分页 (\d{3}) ---[ \t]*$", text)
+    assert chunks[1::2] == [str(p) for p in range(487, 492)]
+    assert len(chunks) == 11
+    return chunks[2::2]
+
+
 class MathematicalProofsSourceQA(unittest.TestCase):
     def test_all_main_and_nested_topic_inputs_exist_and_are_unique(self):
         main = source_lines((BOOK / "main.tex").read_text(encoding="utf-8"))
@@ -88,8 +96,8 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
         )
         topic_inputs = TEX_INPUT.findall(topic)
-        self.assertEqual(len(topic_inputs), 5)
-        self.assertEqual(len(topic_inputs), len(set(topic_inputs)))
+        self.assertEqual(topic_inputs, [], "index must not include page files")
+        self.assertEqual(len(original_topic_index_pages()), 5)
         for relative_path in inputs + topic_inputs:
             with self.subTest(input=relative_path):
                 self.assertTrue((BOOK / relative_path).is_file())
@@ -139,16 +147,13 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertEqual(count("back-references.tex", r"\\item\b"), 16)
         self.assertEqual(count("back-credits.tex", r"\\item\b"), 33)
         self.assertEqual(count("back-symbol-index.tex", r"\\origsi\{"), 80)
-        self.assertEqual(
-            sum(count(f"back-topic-index-{page}.tex", r"\\origti\{")
-                for page in range(487, 492)),
-            407,
-        )
-        self.assertEqual(
-            sum(count(f"back-topic-index-{page}.tex", r"\\origsub\{")
-                for page in range(487, 492)),
-            349,
-        )
+        pages = original_topic_index_pages()
+        main_counts = [len(re.findall(r"\\origti\{", source_lines(p))) for p in pages]
+        sub_counts = [len(re.findall(r"\\origsub\{", source_lines(p))) for p in pages]
+        self.assertEqual(main_counts, [84, 94, 91, 78, 60])
+        self.assertEqual(sub_counts, [49, 66, 69, 81, 84])
+        self.assertEqual(sum(main_counts), 407)
+        self.assertEqual(sum(sub_counts), 349)
 
     def test_mathematical_formula_regression(self):
         self.assertEqual((3 - 1j) ** 2, 8 - 6j)  # 18.69(a)
