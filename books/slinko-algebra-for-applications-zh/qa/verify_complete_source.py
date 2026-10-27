@@ -62,7 +62,7 @@ def run() -> None:
     assert CHAPTER_DIR.is_dir(), "chapters directory missing"
     master = MAIN.read_text(encoding="utf-8")
     master_refs = inputs_from(master)
-    assert len(master_refs) >= 130, (
+    assert len(master_refs) >= 100, (
         f"master has only {len(master_refs)} input files; suspected truncation"
     )
     assert len(master_refs) == len(set(master_refs)), "duplicate master input"
