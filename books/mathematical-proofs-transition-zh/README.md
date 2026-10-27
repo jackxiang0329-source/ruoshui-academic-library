@@ -28,3 +28,7 @@
 - [`terminology.md`](terminology.md) 列明主要数学译名及易混概念的区别，并规范原著勘误、附加证明与索引原始页码的表述。
 - 逐一扫描现有 `chapters/*.tex` 的正文（剔除 TeX 注释后），修订明确的编辑状态文字；原著填空题及讨论数学草稿的原文仍予保留。
 - [`qa/verify_source_integrity.py`](qa/verify_source_integrity.py) 已扩充至23组源码与数学静态检查，并被纳入目标书籍的构建前置步骤。**GitHub Actions 仍未提供成功执行这些测试或 XeLaTeX 的证据，封面渲染、逐页中文排版与完整数学终审尚待验收。**
+
+## 后续 TeX 结构精简（2026-10-27）
+
+第 3、4、5 章分别统一至 `chapters/ch03.tex`、`ch04.tex`、`ch05.tex`，保留全部原始分节标题、习题、数学公式与原文件边界注释。数学源检查对应调整到新的第3章入口；旧文件均可从 Git 历史恢复。

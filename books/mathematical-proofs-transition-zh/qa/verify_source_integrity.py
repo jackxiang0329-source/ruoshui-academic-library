@@ -521,7 +521,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
     def test_vacuous_proof_and_ch8_original_erratum_consistency(self):
         terminology = (BOOK / "terminology.md").read_text(encoding="utf-8")
         early = (
-            BOOK / "chapters/ch03-direct-proof-a.tex"
+            BOOK / "chapters/ch03.tex"
         ).read_text(encoding="utf-8")
         later = (
             BOOK / "chapters/ch08-testing-quantifier-exercises.tex"
