@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Regression tests for report-only build skipping and manual selection."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from select_changed_books import choose_changed_books, choose_manual_book
+from select_changed_books import choose_changed_books, choose_manual_book, discover_books
 
 
 class ChangedBookSelectorTests(unittest.TestCase):
@@ -38,6 +40,26 @@ class ChangedBookSelectorTests(unittest.TestCase):
         self.assertEqual(choose_changed_books(
             ["books/mooculus-calculus-zh/main.tex"], self.books
         ), [])
+
+    def test_pending_legacy_books_never_enter_pdf_release_matrix(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("reviewed-book", "pending-book"):
+                book = root / "books" / name
+                book.mkdir(parents=True)
+                (book / "main.tex").write_text("test", encoding="utf-8")
+            (root / "books" / "pending-book" / ".migration-pending").write_text(
+                "not reviewed", encoding="utf-8"
+            )
+            available = discover_books(root)
+            self.assertEqual(available, ["reviewed-book"])
+            self.assertEqual(choose_manual_book("all", available), ["reviewed-book"])
+            with self.assertRaises(ValueError):
+                choose_manual_book("pending-book", available)
+            self.assertEqual(choose_changed_books(
+                ["books/pending-book/main.tex", "books/reviewed-book/main.tex"],
+                available,
+            ), ["reviewed-book"])
 
     def test_manual_targeted_build(self):
         self.assertEqual(choose_manual_book(
