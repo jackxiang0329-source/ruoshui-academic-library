@@ -89,6 +89,7 @@ def check_local_tex_syntax(path, src):
 
 
 MERGED_CHAPTER_SOURCES = {
+    "ch06.tex": ["ch06-1.tex","ch06-1-exercises.tex","ch06-2.tex","ch06-2-exercises.tex","ch06-3.tex","ch06-3-exercises.tex","ch06-4.tex","ch06-4-exercises.tex"],
     "ch05.tex": ["ch05-1.tex","ch05-1-exercises.tex","ch05-2.tex","ch05-2-exercises.tex","ch05-3.tex","ch05-3-exercises.tex","ch05-4.tex","ch05-4-exercises.tex"],
     "ch04.tex": ["ch04-1.tex","ch04-1-exercises.tex","ch04-2.tex","ch04-2-exercises.tex","ch04-3.tex","ch04-3-exercises.tex","ch04-4.tex","ch04-4-exercises.tex","ch04-5.tex","ch04-5-exercises.tex"],
     "ch03.tex": ["ch03-1.tex","ch03-1-exercises.tex","ch03-2.tex","ch03-2-exercises.tex","ch03-3.tex","ch03-3-exercises.tex","ch03-4.tex","ch03-4-exercises.tex","ch03-5.tex","ch03-6.tex","ch03-6-exercises.tex","ch03-7.tex","ch03-7-exercises.tex"],
