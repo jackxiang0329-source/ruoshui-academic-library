@@ -125,8 +125,9 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 self.assertTrue((BOOK / relative_path).is_file())
 
     def test_compacted_chapters_are_complete_and_ordered(self):
-        """Check that nine consolidated chapters retain every former section."""
+        """Check that ten consolidated chapters retain every former section."""
         expected = {
+            18: ("ordered-completeness", "open-closed", "compactness", "complex-numbers", "de-moivre-euler", "exercises-a", "exercises-b", "exercises-c"),
             17: ("vectors-spaces", "matrices-properties", "subspaces-spans", "independence", "linear-transformations", "exercises"),
             8: ("conjectures-quantifiers", "testing-quantifier-exercises",
                 "testing-exercises", "supplemental-exercises", "quiz-solutions"),
@@ -204,7 +205,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             )
         paths += [
             "main.tex",
-            "chapters/ch18-ordered-completeness.tex",
+            "chapters/ch18.tex",
             "chapters/ch19-exercises-b.tex",
         ]
         for relative_path in paths:
@@ -260,9 +261,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertEqual(b - Fraction(1, n), r)
         self.assertLess(a, r)
         self.assertLess(r, b)
-        content = (
-            BOOK / "chapters/ch18-ordered-completeness.tex"
-        ).read_text(encoding="utf-8")
+        content = original_chapter_segment(18, "ordered-completeness")
         self.assertIn(
             r"a<b-\frac1n\le\frac{m_0-1}{n}<b.", content
         )
@@ -367,9 +366,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             self.assertEqual(z * z + 2j * z + (2 - 4j), 0j)
         self.assertEqual(sum(roots), -2j)
         self.assertEqual(roots[0] * roots[1], 2 - 4j)
-        source = (
-            BOOK / "chapters/ch18-de-moivre-euler.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(18, "de-moivre-euler")
         self.assertIn(r"z_1=1+i,\qquad z_2=-1-3i.", source)
 
     def test_17_25_derivative_of_constant_polynomial(self):
@@ -390,9 +387,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         finite_subcover = []
         self.assertEqual(len(finite_subcover), 0)
         self.assertEqual(set().issubset(set().union(*finite_subcover)), True)
-        source = (
-            BOOK / "chapters/ch18-compactness.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(18, "compactness")
         self.assertIn(r"定理 18.27", source)
         self.assertIn(r"若 $S=\varnothing$", source)
         self.assertIn(r"以下始终设 $S\ne\varnothing$", source)
@@ -483,9 +478,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             self.assertLess(missed, 2)
             self.assertFalse(any(missed > Fraction(1, n)
                                  for n in indices))
-        source = (
-            BOOK / "chapters/ch18-exercises-b.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(18, "exercises-b")
         self.assertIn(r"\item[\textbf{18.52}]", source)
         self.assertIn(r"S_n=(1/n,2)", source)
 
@@ -536,9 +529,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             self.assertLess(a, witness)
             self.assertLess(witness, b)
             self.assertNotEqual(witness, 0)
-        source = (
-            BOOK / "chapters/ch18-ordered-completeness.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(18, "ordered-completeness")
         self.assertIn("不含零的非空开子区间", source)
         self.assertIn(r"则 $r\ne0$", source)
 
