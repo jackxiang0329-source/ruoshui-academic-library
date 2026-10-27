@@ -10,15 +10,24 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 BACK=ROOT/"backmatter"
-REFS=[BACK/f"references-{i:02d}.tex" for i in range(1,4)]
-INDEX=[BACK/f"index-{i:02d}.tex" for i in range(1,8)]
+REFS=[BACK/"references.tex"]
+INDEX=[BACK/"index.tex"]
 AUTHORS=BACK/"about-authors.tex"
+
+def split_pages(text, stem, total):
+    """Preserve original per-page coverage tests after joining source files."""
+    chunks=re.split(r"(?m)^% --- source: ([a-z]+-\d\d\.tex) ---[ \t]*$", text)
+    names=chunks[1::2]
+    expect=[f"{stem}-{i:02d}.tex" for i in range(1,total+1)]
+    assert names == expect, (names, expect)
+    assert len(chunks) == 1 + 2*total
+    return chunks[2::2]
 
 def scan():
     files=REFS+INDEX+[AUTHORS]
     assert all(p.exists() for p in files),[str(p) for p in files if not p.exists()]
-    ref_text=[p.read_text(encoding="utf-8") for p in REFS]
-    idx_text=[p.read_text(encoding="utf-8") for p in INDEX]
+    ref_text=split_pages(REFS[0].read_text(encoding="utf-8"), "references", 3)
+    idx_text=split_pages(INDEX[0].read_text(encoding="utf-8"), "index", 7)
     bio=AUTHORS.read_text(encoding="utf-8")
     rcounts=[len(re.findall(r"\\BackRef\{",x)) for x in ref_text]
     icounts=[len(re.findall(r"\\Idx(?:Sub)?\{",x)) for x in idx_text]
@@ -36,7 +45,8 @@ def scan():
     all_text="\n".join(ref_text+idx_text+[bio])
     for env in ["multicols"]:
         assert all_text.count(r"\begin{"+env+"}")==all_text.count(r"\end{"+env+"}"),env
-    for filename,text in zip(files,ref_text+idx_text+[bio]):
+    source_names=[f"references-{i:02d}.tex" for i in range(1,4)] + [f"index-{i:02d}.tex" for i in range(1,8)] + ["about-authors.tex"]
+    for filename,text in zip(source_names,ref_text+idx_text+[bio]):
         assert "TODO" not in text and "**" not in text
         assert text.count(r"\begin{") == text.count(r"\end{"),filename
     refs="\n".join(ref_text)
@@ -54,11 +64,11 @@ def scan():
     for file in files:
         command=r"\input{"+str(file.relative_to(ROOT)).replace("\\","/")+"}"
         assert command in main,command
-    assert main.index(r"\input{backmatter/references-01.tex}")<main.index(
-        r"\input{backmatter/index-01.tex}")<main.index(
+    assert main.index(r"\input{backmatter/references.tex}")<main.index(
+        r"\input{backmatter/index.tex}")<main.index(
         r"\input{backmatter/about-authors.tex}")
     print("PASS: 88 bibliography records, 390 index entries/subentries, 2 full biographies")
-    print("PASS: source pagination preserved; 11 back-matter files wired to ElegantBook")
+    print("PASS: source pagination preserved; 3 back-matter TeX files (11 original audit segments) wired to ElegantBook")
 
 if __name__=="__main__":
     scan()
