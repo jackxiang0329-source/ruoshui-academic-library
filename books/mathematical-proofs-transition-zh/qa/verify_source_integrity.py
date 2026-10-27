@@ -125,8 +125,9 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 self.assertTrue((BOOK / relative_path).is_file())
 
     def test_compacted_chapters_are_complete_and_ordered(self):
-        """Check that eight consolidated chapters retain every former section."""
+        """Check that nine consolidated chapters retain every former section."""
         expected = {
+            17: ("vectors-spaces", "matrices-properties", "subspaces-spans", "independence", "linear-transformations", "exercises"),
             8: ("conjectures-quantifiers", "testing-quantifier-exercises",
                 "testing-exercises", "supplemental-exercises", "quiz-solutions"),
             12: ("divisibility", "division-algorithm", "gcd",
@@ -303,9 +304,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         self.assertEqual(combine(1, 1, -1), (0, 1, 0))
         self.assertEqual(combine(-1, 0, 1), (0, 0, 1))
 
-        span_source = (
-            BOOK / "chapters/ch17-subspaces-spans.tex"
-        ).read_text(encoding="utf-8")
+        span_source = original_chapter_segment(17, "subspaces-spans")
         self.assertIn(
             r"\boldsymbol i=-\boldsymbol w_2+\boldsymbol w_3",
             span_source,
@@ -326,9 +325,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 second(*first(a, b, c)),
                 (3 * b + 2 * c, 2 * a + 4 * b - 2 * c, a + 5 * b + c),
             )
-        composition_source = (
-            BOOK / "chapters/ch17-linear-transformations.tex"
-        ).read_text(encoding="utf-8")
+        composition_source = original_chapter_segment(17, "linear-transformations")
         self.assertIn(
             r"=(3b+2c,2a+4b-2c,a+5b+c).",
             composition_source,
@@ -383,9 +380,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             for power in range(1, len(coefficients))
         )
         self.assertEqual(derived, ())
-        source = (
-            BOOK / "chapters/ch17-linear-transformations.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(17, "linear-transformations")
         self.assertIn(r"译校注（零次多项式）", source)
         self.assertIn(r"$D(c_0)=0$", source)
 
