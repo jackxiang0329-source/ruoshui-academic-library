@@ -8,12 +8,26 @@ from pathlib import Path
 import re
 
 MERGED = {
+    "ch11_4.tex": ["ch11_4_1_1.tex","ch11_4_1_2.tex","ch11_4_1_3.tex","ch11_4_2_1.tex","ch11_4_2_2.tex","ch11_4_2_4.tex","ch11_4_3.tex"],
     "ch11_3.tex": ["ch11_3_1_1.tex","ch11_3_1_3.tex","ch11_3_1_4.tex","ch11_3_1_5.tex","ch11_3_1_6.tex","ch11_3_1_7.tex","ch11_3_2_1.tex","ch11_3_2_2.tex","ch11_3_2_3.tex","ch11_3_2_4.tex","ch11_3_3_1.tex","ch11_3_3_2.tex","ch11_3_3_3.tex","ch11_3_4_1.tex","ch11_3_4_2.tex"],
     "ch11_2.tex": ["ch11_2_1_1.tex","ch11_2_1_2.tex","ch11_2_1_3.tex","ch11_2_3_1.tex","ch11_2_3_2.tex","ch11_2_4_1.tex","ch11_2_4_2.tex","ch11_2_4_3.tex","ch11_2_5.tex"],
     "ch11_1.tex": ["ch11_1_1.tex","ch11_1_2.tex","ch11_1_3.tex","ch11_1_4.tex","ch11_1_5.tex","ch11_1_6.tex","ch11_1_7.tex","ch11_1_8.tex","ch11_1_9.tex"],
     "ch11_7.tex": ["ch11_7_1_1.tex","ch11_7_1_2.tex","ch11_7_1_3.tex","ch11_7_1_4.tex","ch11_7_1_5.tex","ch11_7_1_6.tex","ch11_7_1_7.tex","ch11_7_1_8.tex","ch11_7_2_1.tex","ch11_7_2_2.tex","ch11_7_3_1.tex","ch11_7_3_2.tex","ch11_7_3_3.tex"],
     "ch11_8.tex": ["ch11_8_1_2.tex","ch11_8_1_3.tex","ch11_8_2_1.tex","ch11_8_2_2.tex","ch11_8_2_3.tex","ch11_8_2_4.tex"],
 }
+
+
+def source_position(book: Path, filename: str) -> tuple[int, int]:
+    """Stable source order across canonical TeX files and old logical sections."""
+    master = (book / "main.tex").read_text(encoding="utf-8")
+    for merged, fragments in MERGED.items():
+        if filename in fragments:
+            needle = r"\input{chapters/" + merged + "}"
+            assert master.count(needle) == 1, (needle, filename)
+            return (master.index(needle), fragments.index(filename))
+    needle = r"\input{chapters/" + filename + "}"
+    assert master.count(needle) == 1, (needle, filename)
+    return (master.index(needle), 0)
 
 
 def from_chapters(book: Path, filename: str) -> str:

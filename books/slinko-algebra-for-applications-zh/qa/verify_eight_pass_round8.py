@@ -112,8 +112,7 @@ def check_elliptic_elgamal():
 
 
 def check_elgamal_mod():
-    path = BOOK/"chapters/ch11_4_3.tex"
-    src = path.read_text(encoding="utf8")
+    src = from_chapters(BOOK, "ch11_4_3.tex")
     start = src.index("gap> c:=[")
     end = src.index("];;", start)
     pairs = re.findall(r"\[\s*(\d+),\s*(\d+)\s*\]",src[start:end])

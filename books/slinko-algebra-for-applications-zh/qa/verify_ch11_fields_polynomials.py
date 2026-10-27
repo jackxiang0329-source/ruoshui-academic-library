@@ -8,6 +8,7 @@ proof audit and does not attest successful PDF compilation or GAP execution.
 from math import gcd
 from pathlib import Path
 import re
+from merged_tex import from_chapters, source_position, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -168,10 +169,10 @@ def check():
         "ch11_5_1_1","ch11_5_1_2","ch11_5_1_3","ch11_5_1_4",
     ]
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
-    offsets=[main.index(r"\input{chapters/"+name+".tex}") for name in ids]
+    offsets=[source_position(ROOT, name+".tex") for name in ids]
     assert offsets==sorted(offsets)
     for name in ids:
-        s=(ROOT/"chapters"/(name+".tex")).read_text(encoding="utf-8")
+        s=from_chapters(ROOT, name+".tex")
         assert s.count(r"\[")==s.count(r"\]"),name
         assert not re.search(r"\\boxed(?!\{)",s),name
         stk=[]
@@ -181,6 +182,7 @@ def check():
             else:
                 assert stk and stk.pop()==env,name
         assert not stk, (name,stk)
+    verify_bundle(ROOT, "ch11_4.tex")
     print("Slinko Chapter 11 §§4.1–5.1 exact field/polynomial QA passed")
 
 
