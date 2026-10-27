@@ -1,0 +1,1091 @@
+% --- 原分节：ch14-sequence-limits.tex ---
+% 原著 Chapter 14 §14.1；印刷365--372页，PDF物理382--389页
+\chapter{微积分中的证明}\label{chap:proofs-calculus}
+初学微积分时，我们通常学习数列极限、无穷级数、函数极限、连续性和可导性，以及计算这些极限的方法。然而，计算方法背后的基本定理不一定都曾得到严格证明。本章通过若干微积分的基本结果，说明这一领域的证明与前面研究的离散数学、代数证明有何不同。
+
+微积分中所研究的函数通常为定义在实数子集上的实值函数，即
+\[
+f:X\longrightarrow\mathbb R,\qquad X\subseteq\mathbb R.
+\]
+对于极限问题，我们或者让定义域中的整数 $n$ 越来越大，研究相应函数值是否趋近于某个数 $L$；或者让自变量趋近指定实数 $a$，研究函数值是否趋近 $L$。先从第一种情形开始。
+
+\section{数列的极限}\label{sec:ch14-sequence-limits}
+一个\emph{实数数列}就是一个从正整数集 $\mathbb N$ 到 $\mathbb R$ 的函数。若 $f(n)=a_n$，则该函数可写成
+\[
+f=\{(1,a_1),(2,a_2),(3,a_3),\ldots\},
+\]
+通常简记为 $a_1,a_2,a_3,\ldots$ 或 $\{a_n\}$。每个 $a_n$ 称为数列的第 $n$ 项。
+
+例如 $\{1/n\}$ 的前几项为 $1,1/2,1/3,\ldots$；$\{n/(2n+1)\}$ 的前几项为 $1/3,2/5,3/7,\ldots$。另一方面，若只知道数列的前几项，未必容易猜出通项公式。例如
+\[
+\begin{array}{c|l}
+\text{前几项}&\text{一种可能的通项公式}\\\hline
+\frac12,\frac14,\frac16,\ldots & a_n=\frac1{2n}\\
+1+\frac12,1+\frac14,1+\frac18,\ldots & a_n=1+\frac1{2^n}\\
+1,\frac35,\frac12,\frac5{11},\frac37,\ldots & a_n=\frac{n+1}{3n-1}\\
+1,-1,1,-1,\ldots & a_n=(-1)^{n+1}\\
+1,4,9,16,\ldots & a_n=n^2.
+\end{array}
+\]
+
+直观上，随着 $n$ 逐渐增大，数列 $\{1/n\}$ 的项越来越接近 $0$，而 $\{n/(2n+1)\}$ 趋近于 $1/2$。相比之下，$\{n^2\}$ 的项不断增大，并不趋近任何实数。
+
+两个实数 $a,b$ 的距离为 $|a-b|$。若 $r>0$，那么
+\[
+|x|<r\quad\Longleftrightarrow\quad-r<x<r.
+\]
+类似地，$|x-2|<4$ 等价于 $-2<x<6$。我们也会用到
+\[
+|xy|=|x||y|,\qquad|x+y|\le|x|+|y|.
+\]
+
+说 $a_n$「越来越接近」$L$，可以理解为：无论给定多么小的正数 $\varepsilon$，都能选取足够大的整数 $N$，使所有 $n>N$ 的项满足
+\[
+|a_n-L|<\varepsilon,
+\]
+亦即 $L-\varepsilon<a_n<L+\varepsilon$。这里的「足够大」必须通过严格的量词说明。
+
+\noindent\textbf{定义（数列收敛）}\quad 实数数列 $\{a_n\}$ 称为\emph{收敛到}实数 $L$，如果
+\[
+\forall\varepsilon>0\;\exists N\in\mathbb N\;
+\forall n\in\mathbb N,\qquad
+n>N\Longrightarrow|a_n-L|<\varepsilon.
+\]
+此时称 $L$ 为\emph{数列的极限}，记作
+\[
+\lim_{n\to\infty}a_n=L.
+\]
+若不存在这样的实数 $L$，则数列\emph{发散}。
+
+回忆上取整函数 $\lceil x\rceil$，即不小于实数 $x$ 的最小整数。例如
+$\lceil8/3\rceil=3$、$\lceil\sqrt2\rceil=2$、$\lceil-1.6\rceil=-1$、$\lceil5\rceil=5$。
+
+\noindent\textbf{结论 14.1}\quad 数列 $\{1/n\}$ 收敛于 $0$。
+\begin{proof}
+任取 $\varepsilon>0$，选择正整数 $N=\lceil1/\varepsilon\rceil$。若 $n>N$，则 $n>1/\varepsilon$，所以
+\[
+\left|\frac1n-0\right|=\frac1n<\varepsilon.
+\]
+由收敛定义，$\lim_{n\to\infty}1/n=0$。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 这一证明的关键是先研究目标不等式 $1/n<\varepsilon$，从而发现只需让 $n>1/\varepsilon$。取 $N=\lceil1/\varepsilon\rceil$ 并非唯一选择，任何足够大的正整数也都可以。不能直接取 $N=1/\varepsilon$，因为它未必是整数。\hfill$\diamond$
+
+\noindent\textbf{结论 14.2}\quad 数列 $\{3+2/n^2\}$ 收敛于 $3$。
+\begin{proof}
+给定 $\varepsilon>0$，取正整数 $N=\lceil\sqrt{2/\varepsilon}\rceil$。若 $n>N$，则 $n>\sqrt{2/\varepsilon}$，于是 $n^2>2/\varepsilon$，故
+\[
+\left|3+\frac2{n^2}-3\right|=\frac2{n^2}<\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.3}\quad 数列 $\{n/(2n+1)\}$ 收敛于 $1/2$。
+\begin{proof}
+任取 $\varepsilon>0$，选择 $N=\lceil1/(4\varepsilon)\rceil$。若 $n>N$，则 $4n>1/\varepsilon$，因而
+\[
+\left|\frac n{2n+1}-\frac12\right|
+=\left|\frac{2n-(2n+1)}{2(2n+1)}\right|
+=\frac1{4n+2}<\varepsilon.
+\]
+\end{proof}
+
+若要证明数列发散，通常可以反设它收敛到某个 $L$，然后选取合适的 $\varepsilon$，找出\emph{无论多大 $N$ 都无法满足极限条件}的项。
+
+\noindent\textbf{结论 14.4}\quad 数列 $\{(-1)^{n+1}\}$ 发散。
+\begin{proof}
+反设它收敛于 $L\in\mathbb R$。取 $\varepsilon=1$，则存在 $N\in\mathbb N$，使所有 $n>N$ 都满足
+\[
+|(-1)^{n+1}-L|<1.
+\]
+取奇整数 $k>N$，得 $|1-L|<1$，即 $0<L<2$。再取偶整数 $\ell>N$，得 $|-1-L|<1$，即 $-2<L<0$。两者矛盾，所以数列发散。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 选择 $\varepsilon=1$ 可以同时利用两类项：奇数下标处的值为 $1$，偶数下标处的值为 $-1$。实际上取任意 $0<\varepsilon\le1$ 都可得到矛盾。\hfill$\diamond$
+
+\noindent\textbf{结论 14.5}\quad 数列 $\{(-1)^{n+1}n/(n+1)\}$ 发散。
+\begin{proof}
+反设数列收敛于某个实数 $L$。分三种情况。
+
+若 $L=0$，取 $\varepsilon=1/2$。当 $n\ge2$ 时 $n/(n+1)>1/2$，因此无论 $N$ 怎样选取，总可取 $n>\max\{N,1\}$，使
+\[
+\left|(-1)^{n+1}\frac n{n+1}-0\right|=\frac n{n+1}>\varepsilon,
+\]
+矛盾。
+
+若 $L>0$，取 $\varepsilon=L/2$，再选任意偶数 $n>N$。此时
+\[
+\left|-\frac n{n+1}-L\right|
+=\frac n{n+1}+L>L>\frac L2=\varepsilon,
+\]
+矛盾。
+
+若 $L<0$，取 $\varepsilon=-L/2$，再选任意奇数 $n>N$。此时
+\[
+\left|\frac n{n+1}-L\right|
+=\frac n{n+1}-L>-L>\frac{-L}{2}=\varepsilon,
+\]
+亦矛盾。三种情形均不可能，故原数列发散。
+\end{proof}
+
+数列还可能因为各项最终超过任意指定的正实数而\emph{趋于正无穷}。形式地，
+\[
+\lim_{n\to\infty}a_n=+\infty
+\]
+意味着对每个 $M>0$，存在正整数 $N$，使所有 $n>N$ 满足 $a_n>M$。注意这不是收敛到某个实数的情形；例如数列 $(-1)^{n+1}$ 发散，但并不趋于正无穷。
+
+\noindent\textbf{结论 14.6}\quad
+\[
+\lim_{n\to\infty}\left(n^2+\frac1n\right)=+\infty.
+\]
+\begin{proof}
+任取 $M>0$，取 $N=\lceil\sqrt M\rceil$。若 $n>N$，则 $n>\sqrt M$，所以
+\[
+n^2+\frac1n>n^2>M.
+\]
+\end{proof}
+
+\subsection*{第 14.1 节习题}
+\begin{enumerate}
+\item[\textbf{14.1}] 举出一个不使用三角函数表示、但每一项都与数列 $\{\cos(n\pi)\}$ 相同的数列。
+\item[\textbf{14.2}] 举出两个与 $\{n^2-n!+|n-2|\}$ 不同、但前三项完全相同的数列。
+\item[\textbf{14.3}] 证明数列 $\{1/(2n)\}$ 收敛于 $0$。
+\item[\textbf{14.4}] 证明数列 $\{1/(n^2+1)\}$ 收敛于 $0$。
+\item[\textbf{14.5}] 证明数列 $\{1+1/2^n\}$ 收敛于 $1$。
+\item[\textbf{14.6}] 证明数列 $\{(n+2)/(2n+3)\}$ 收敛于 $1/2$。
+\item[\textbf{14.7}] 用量词表达式写出定义「$\lim_{n\to\infty}a_n=L$」的否定，并据此用量词写出数列 $\{a_n\}$ 发散的定义。
+\item[\textbf{14.8}] 证明数列 $\{n^4\}$ 趋于正无穷。
+\item[\textbf{14.9}] 证明数列 $\{(n^5+2n)/n^2\}$ 趋于正无穷。
+\item[\textbf{14.10}] （a）证明对每个正整数 $n$，
+\[
+1+\frac12+\frac13+\cdots+\frac1n<2\sqrt n.
+\]
+（b）对 $n\in\mathbb N$，令
+\[
+s_n=\frac1n+\frac1{2n}+\frac1{3n}+\cdots+\frac1{n^2}.
+\]
+证明数列 $\{s_n\}$ 收敛于 $0$。
+\item[\textbf{14.11}] 证明：如果数列 $\{s_n\}$ 收敛于 $L$，则子数列 $\{s_{n^2}\}$ 也收敛于 $L$。
+\end{enumerate}
+
+% --- 原分节：ch14-infinite-series.tex ---
+% 原著 Chapter 14 §14.2；印刷373--378页，PDF物理390--395页
+\section{无穷级数}\label{sec:ch14-infinite-series}
+数列的一个重要应用是研究\emph{无穷级数}。给定实数 $a_1,a_2,\ldots$，用
+\[
+\sum_{k=1}^{\infty}a_k=a_1+a_2+a_3+\cdots
+\]
+表示无穷级数，例如
+\[
+\sum_{k=1}^{\infty}\frac1{k^2}
+=1+\frac14+\frac19+\cdots.
+\]
+级数的各个 $a_k$ 称为级数的\emph{项}。但是，「将无限多个数相加」究竟是什么意思？为了严格解释，我们定义级数的\emph{部分和数列} $\{s_n\}$：
+\[
+s_n=a_1+a_2+\cdots+a_n=\sum_{k=1}^n a_k.
+\]
+每个 $s_n$ 都是有限项之和，因此已经有明确的意义。
+
+如果 $\{s_n\}$ 收敛于 $L\in\mathbb R$，则称级数\emph{收敛于} $L$，也记为
+\[
+\sum_{k=1}^{\infty}a_k=L.
+\]
+$L$ 称为级数的\emph{和}。若部分和数列发散，则称级数发散。
+
+十九世纪法国数学家柯西在《分析教程》中研究了级数的部分和数列，并以部分和是否存在极限来定义级数的收敛性。这一定义沿用至今。
+
+\noindent\textbf{引理 14.7}\quad 对每个正整数 $n$，
+\[
+\sum_{k=1}^n\frac1{k(k+1)}
+=\frac1{1\cdot2}+\frac1{2\cdot3}+\cdots+\frac1{n(n+1)}
+=\frac n{n+1}.
+\]
+\begin{proof}
+用数学归纳法。$n=1$ 时，左边为 $1/2$，与 $1/(1+1)$ 相等。设对 $n=k$ 成立，则
+\begin{align*}
+\sum_{i=1}^{k+1}\frac1{i(i+1)}
+&=\frac k{k+1}+\frac1{(k+1)(k+2)}\\
+&=\frac{k(k+2)+1}{(k+1)(k+2)}
+=\frac{(k+1)^2}{(k+1)(k+2)}
+=\frac{k+1}{k+2}.
+\end{align*}
+所以结论对所有正整数成立。
+\end{proof}
+
+也可以观察到
+\[
+\frac1{k(k+1)}=\frac1k-\frac1{k+1}.
+\]
+于是有限部分和\emph{望远镜式地相消}：
+\[
+s_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+
+\left(\frac1n-\frac1{n+1}\right)
+=1-\frac1{n+1}=\frac n{n+1}.
+\]
+
+\noindent\textbf{引理 14.8}\quad
+\[
+\lim_{n\to\infty}\frac n{n+1}=1.
+\]
+\begin{proof}
+任取 $\varepsilon>0$，取正整数 $N=\lceil1/\varepsilon\rceil$。若 $n>N$，则
+\[
+\left|\frac n{n+1}-1\right|
+=\frac1{n+1}<\frac1n<\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.9}\quad 级数
+\[
+\sum_{k=1}^{\infty}\frac1{k(k+1)}
+\]
+收敛于 $1$。
+\begin{proof}
+设 $\{s_n\}$ 是该级数的部分和数列。由引理~14.7，$s_n=n/(n+1)$。又由引理~14.8，
+\[
+\lim_{n\to\infty}s_n
+=\lim_{n\to\infty}\frac n{n+1}=1.
+\]
+因此级数收敛，其和为 $1$。
+\end{proof}
+
+与上例相反，著名的\emph{调和级数}
+\[
+\sum_{k=1}^{\infty}\frac1k=1+\frac12+\frac13+\cdots
+\]
+是发散的。
+
+\noindent\textbf{结论 14.10}\quad 调和级数发散。
+\begin{proof}
+反设调和级数收敛于 $L$。令 $s_n=\sum_{k=1}^n1/k$，则 $s_n\to L$。取 $\varepsilon=1/4$，存在正整数 $N$，使所有 $n>N$ 都有
+\[
+|s_n-L|<\frac14.
+\]
+任取 $n>N$，则 $2n>N$，所以 $s_{2n}-L<1/4$，而 $s_n-L>-1/4$。但
+\[
+s_{2n}=s_n+\frac1{n+1}+\cdots+\frac1{2n}
+>s_n+n\cdot\frac1{2n}=s_n+\frac12
+\]
+（其中最末一项恰等于 $1/(2n)$，其余项更大）。因此
+\[
+\frac14>s_{2n}-L>(s_n-L)+\frac12>
+-\frac14+\frac12=\frac14,
+\]
+矛盾。故调和级数发散。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 反证法的要点是：如果部分和数列收敛，$s_n$ 与 $s_{2n}$ 对充分大的 $n$ 都必须同时接近同一极限 $L$；但它们的差至少约为 $1/2$，不能同时落在以 $L$ 为中心、半宽为 $1/4$ 的区间之内。\hfill$\diamond$
+
+实际上调和级数不仅发散，而且\emph{趋于正无穷}。下面用数学归纳法给出一个显式下界。
+
+\noindent\textbf{引理 14.11}\quad 设 $s_n=\sum_{k=1}^n1/k$，则对每个正整数 $n$，
+\[
+s_{2^n}\ge1+\frac n2.
+\]
+\begin{proof}
+$n=1$ 时，
+\[
+s_2=1+\frac12,
+\]
+恰好等于 $1+1/2$。
+
+假设 $s_{2^k}\ge1+k/2$。则
+\begin{align*}
+s_{2^{k+1}}
+&=s_{2^k}+\sum_{j=2^k+1}^{2^{k+1}}\frac1j\\
+&\ge s_{2^k}+2^k\frac1{2^{k+1}}
+=s_{2^k}+\frac12
+\ge1+\frac{k+1}2.
+\end{align*}
+由数学归纳法，结论成立。
+\end{proof}
+
+\noindent\textbf{结论 14.12}\quad 调和级数趋于正无穷，即其部分和满足
+\[
+\lim_{n\to\infty}s_n=+\infty.
+\]
+\begin{proof}
+任取 $M>0$，选择正整数 $q$，使 $1+q/2>M$，令 $N=2^q$。对所有 $n>N$，部分和递增，故
+\[
+s_n\ge s_N=s_{2^q}\ge1+\frac q2>M.
+\]
+这正是趋于正无穷的定义。
+\end{proof}
+
+\subsection*{第 14.2 节习题}
+\begin{enumerate}
+\item[\textbf{14.12}] 对级数
+\[
+\sum_{k=1}^{\infty}\frac1{(3k-2)(3k+1)}
+\]
+（a）计算部分和数列 $\{s_n\}$ 的前几项并猜想通项公式；（b）用归纳法验证猜想；（c）证明级数收敛并求其和。
+\item[\textbf{14.13}] 对级数
+\[
+\sum_{k=1}^{\infty}\frac1{2^k}
+\]
+完成类似三项任务：（a）计算部分和前几项并猜想通项公式；（b）用归纳法验证；（c）证明收敛并求和。
+\item[\textbf{14.14}] 级数 $\sum_{k=1}^{\infty}a_k$ 的项递归定义为
+\[
+a_1=\frac16,\qquad
+a_n=a_{n-1}-\frac2{n(n+1)(n+2)}\quad(n\ge2).
+\]
+证明该级数收敛，并求其和。
+\item[\textbf{14.15}] 证明级数
+\[
+\sum_{k=1}^{\infty}\frac{k+3}{(k+1)^2}
+\]
+趋于正无穷。
+\item[\textbf{14.16}] （a）证明：若级数 $\sum_{k=1}^{\infty}a_k$ 收敛，则 $\lim_{n\to\infty}a_n=0$。（b）给出反例说明逆命题不成立。
+\item[\textbf{14.17}] 若级数 $\sum_{k=1}^{\infty}a_k$ 的部分和为
+\[
+s_n=\frac{3n}{4n+2},
+\]
+（a）求各项 $a_k$，写出该级数；（b）求级数的和 $s$，并证明级数收敛于 $s$。
+\end{enumerate}
+
+% --- 原分节：ch14-function-limits.tex ---
+% 第14章第14.3节：原著 pp.378--385，PDF物理395--402
+\section{函数的极限}\label{sec:ch14-function-limits}
+现在讨论另一类极限：对 $f:X\to\mathbb R$（$X\subseteq\mathbb R$），考察自变量 $x$ 趋向实数 $a$ 时，函数值是否趋向指定实数 $L$。我们不要求 $f(a)$ 有定义，但至少要求函数在 $a$ 的某个\emph{去心邻域}内有定义。所谓半径为 $\delta>0$ 的去心邻域是
+\[
+(a-\delta,a)\cup(a,a+\delta)=(a-\delta,a+\delta)-\{a\}.
+\]
+例如 $f(x)=|x|/x$ 在 $x=0$ 无定义，但在 $0$ 的任意充分小的去心邻域内有定义。
+
+\noindent\textbf{定义（函数极限）}\quad 设 $a,L\in\mathbb R$，且 $f$ 在 $a$ 的某个去心邻域内有定义。若对任意 $\varepsilon>0$，存在 $\delta>0$，使任意实数 $x$ 只要满足
+\[
+0<|x-a|<\delta,
+\]
+就有
+\[
+|f(x)-L|<\varepsilon,
+\]
+则称 $f(x)$ 当 $x\to a$ 时以 $L$ 为极限，记作 $\lim_{x\to a}f(x)=L$。这里的 $\delta$ 可以依赖于 $\varepsilon$，但不能依赖于满足条件的具体自变量 $x$。极限定义不要求 $f$ 在点 $a$ 的函数值存在。
+
+\noindent\textbf{结论 14.13}\quad $\displaystyle\lim_{x\to4}(3x-7)=5$。
+\begin{proof}
+任取 $\varepsilon>0$，令 $\delta=\varepsilon/3$。若 $0<|x-4|<\delta$，则
+\[
+|(3x-7)-5|=|3(x-4)|=3|x-4|<3\delta=\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.14}\quad $\displaystyle\lim_{x\to-3}(-2x+1)=7$。
+\begin{proof}
+给定 $\varepsilon>0$，取 $\delta=\varepsilon/2$。若 $0<|x+3|<\delta$，则
+\[
+|(-2x+1)-7|=2|x+3|<2\delta=\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.15}\quad $\displaystyle\lim_{x\to3/2}\frac{4x^2-9}{2x-3}=6$。
+\begin{proof}
+取 $\delta=\varepsilon/2$。只要 $0<|x-3/2|<\delta$，就有 $x\ne3/2$，所以分母 $2x-3$ 不为零，从而
+\[
+\left|\frac{4x^2-9}{2x-3}-6\right|
+=|(2x+3)-6|=2\left|x-\frac32\right|<\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.16}\quad $\displaystyle\lim_{x\to3}x^2=9$。
+\begin{proof}
+任取 $\varepsilon>0$，选 $\delta=\min(1,\varepsilon/7)$。若 $0<|x-3|<\delta$，由于 $|x-3|<1$，有 $2<x<4$，所以 $|x+3|<7$。于是
+\[
+|x^2-9|=|x-3||x+3|<7|x-3|<\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 不能取 $\delta=\varepsilon/|x+3|$，因为这会使 $\delta$ 依赖 $x$。解决方法是先限制 $\delta\le1$，这样便能得到统一的上界 $|x+3|<7$。\hfill$\diamond$
+
+\noindent\textbf{结论 14.17}\quad
+\[
+\lim_{x\to2}(x^5-2x^3-3x-7)=3.
+\]
+\begin{proof}
+先利用代数分解
+\[
+x^5-2x^3-3x-10=(x-2)(x^4+2x^3+2x^2+4x+5).
+\]
+任取 $\varepsilon>0$，取 $\delta=\min(1,\varepsilon/170)$。当 $0<|x-2|<\delta$ 时，$1<x<3$，因而
+\begin{align*}
+|x^4+2x^3+2x^2+4x+5|
+&\le|x|^4+2|x|^3+2|x|^2+4|x|+5\\
+&<81+54+18+12+5=170.
+\end{align*}
+所以
+\[
+|(x^5-2x^3-3x-7)-3|
+<170|x-2|<\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.18}\quad
+\[
+\lim_{x\to1}\frac{x^2+1}{x^2+4}=\frac25.
+\]
+\begin{proof}
+取 $\delta=\min(1,20\varepsilon/9)$。若 $0<|x-1|<\delta$，则 $0<x<2$，故 $|x+1|<3$、$5(x^2+4)>20$。于是
+\[
+\begin{aligned}
+\left|\frac{x^2+1}{x^2+4}-\frac25\right|
+&=\frac{3|x-1||x+1|}{5(x^2+4)}
+<\frac9{20}|x-1|<\varepsilon.
+\end{aligned}
+\]
+\end{proof}
+
+\noindent\textbf{例 14.19}\quad 猜测 $\displaystyle\lim_{x\to1}\frac{x^2-1}{2x-1}$ 的值。
+
+\noindent\textbf{解}\quad 当 $x\to1$ 时，分子趋向 $0$，分母趋向 $1$，因此猜想极限为 $0$。下一结论将严格验证。\hfill$\diamond$
+
+\noindent\textbf{结论 14.20}\quad
+\[
+\lim_{x\to1}\frac{x^2-1}{2x-1}=0.
+\]
+\begin{proof}
+给定 $\varepsilon>0$，令 $\delta=\min(1/4,2\varepsilon/9)$。若 $0<|x-1|<\delta$，则 $3/4<x<5/4$，故 $|x+1|<9/4$、$|2x-1|>1/2$，从而
+\[
+\left|\frac{x^2-1}{2x-1}\right|
+=|x-1|\frac{|x+1|}{|2x-1|}
+<\frac92|x-1|<\varepsilon.
+\]
+\end{proof}
+
+\noindent\textbf{结论 14.21}\quad $\displaystyle\lim_{x\to0}\frac1x$ 不存在。
+\begin{proof}
+反设极限为 $L\in\mathbb R$。取 $\varepsilon=1$，存在 $\delta>0$，使所有 $0<|x|<\delta$ 满足 $|1/x-L|<1$。取正整数 $n>\max\{1,1/\delta\}$。
+
+若 $L\le0$，取 $x=1/n$，则 $0<|x|<\delta$，但
+\[
+|1/x-L|=|n-L|=n-L\ge n>1,
+\]
+矛盾。若 $L>0$，取 $x=-1/n$，同样 $0<|x|<\delta$，但
+\[
+|1/x-L|=|-n-L|=n+L>1,
+\]
+矛盾。故极限不存在。
+\end{proof}
+
+\noindent\textbf{结论 14.22}\quad 设 $f(x)=|x|/x$（$x\ne0$），则 $\displaystyle\lim_{x\to0}f(x)$ 不存在。
+\begin{proof}
+反设极限存在且等于 $L$。取 $\varepsilon=1$，由极限定义存在 $\delta>0$，使 $0<|x|<\delta$ 蕴含 $|f(x)-L|<1$。
+
+若 $L\ge0$，取 $x=-\delta/2$，此时 $f(x)=-1$，故 $|f(x)-L|=1+L\ge1$，矛盾。若 $L<0$，取 $x=\delta/2$，此时 $f(x)=1$，故 $|f(x)-L|=1-L>1$，亦矛盾。
+\end{proof}
+
+\subsection*{第 14.3 节习题}
+\begin{enumerate}
+\item[\textbf{14.18}] 给出 $\varepsilon$—$\delta$ 证明：$\displaystyle\lim_{x\to2}\left(\frac32x+1\right)=4$。
+\item[\textbf{14.19}] 给出 $\varepsilon$—$\delta$ 证明：$\displaystyle\lim_{x\to-1}(3x-5)=-8$。
+\item[\textbf{14.20}] 给出 $\varepsilon$—$\delta$ 证明：$\displaystyle\lim_{x\to2}(2x^2-x-5)=1$。
+\item[\textbf{14.21}] 给出 $\varepsilon$—$\delta$ 证明：$\displaystyle\lim_{x\to2}x^3=8$。
+\item[\textbf{14.22}] 求 $\displaystyle\lim_{x\to1}\frac1{5x-4}$，并用 $\varepsilon$—$\delta$ 证明验证。
+\item[\textbf{14.23}] 给出 $\varepsilon$—$\delta$ 证明：$\displaystyle\lim_{x\to3}\frac{3x+1}{4x+3}=\frac23$。
+\item[\textbf{14.24}] 求 $\displaystyle\lim_{x\to3}\frac{x^2-2x-3}{x^2-8x+15}$，并用 $\varepsilon$—$\delta$ 证明验证。
+\item[\textbf{14.25}] 证明 $\displaystyle\lim_{x\to0}\frac1{x^2}$ 不存在。
+\item[\textbf{14.26}] 定义函数 $f:\mathbb R\to\mathbb R$，
+\[
+f(x)=\begin{cases}1,&x<3,\\1.5,&x=3,\\2,&x>3.\end{cases}
+\]
+（a）判断 $\lim_{x\to3}f(x)$ 是否存在并验证；（b）判断 $\lim_{x\to\pi}f(x)$ 是否存在并验证。
+\item[\textbf{14.27}] 若存在 $B>0$，使所有 $x\in\mathbb R$ 满足 $|g(x)|<B$，称函数 $g:\mathbb R\to\mathbb R$ 为\emph{有界函数}。（a）设 $g$ 有界，且 $f:\mathbb R\to\mathbb R$ 满足 $\lim_{x\to a}f(x)=0$，证明
+\[
+\lim_{x\to a}f(x)g(x)=0.
+\]
+（b）用（a）求 $\displaystyle\lim_{x\to0}x^2\sin\frac1{x^2}$。
+\item[\textbf{14.28}] 假设 $\lim_{x\to a}f(x)=L$ 且 $L>0$，证明
+\[
+\lim_{x\to a}\sqrt{f(x)}=\sqrt L.
+\]
+\item[\textbf{14.29}] 设 $f:\mathbb R\to\mathbb R$ 且 $\lim_{x\to0}f(x)=L$。（a）对任意 $c\in\mathbb R$，证明 $\lim_{x\to c}f(x-c)=L$。（b）若 $f(a+b)=f(a)+f(b)$ 对所有实数 $a,b$ 成立，用（a）证明 $\lim_{x\to c}f(x)$ 对每个 $c$ 均存在。
+\item[\textbf{14.30}] 设 $f:\mathbb R\to\mathbb R$。（a）若 $\lim_{x\to a}f(x)=L$，证明 $\lim_{x\to a}|f(x)|=|L|$。（b）证明或否定：若 $\lim_{x\to a}|f(x)|=|L|$，则 $\lim_{x\to a}f(x)$ 存在。
+\end{enumerate}
+
+% --- 原分节：ch14-limit-properties.tex ---
+% 原书14.4节，印刷386—391页，PDF物理403—408页
+\section{函数极限的基本性质}\label{sec:ch14-limit-properties}
+为了高效计算函数极限，需要证明极限的和、积、商等基本运算法则。虽然这些法则十分熟悉，但它们必须从 $\varepsilon$—$\delta$ 定义出发得到严格论证。
+
+\noindent\textbf{定理 14.23（和的极限）}\quad 若 $\lim_{x\to a}f(x)=L$，$\lim_{x\to a}g(x)=M$，则
+\[
+\lim_{x\to a}\bigl(f(x)+g(x)\bigr)=L+M.
+\]
+\begin{proof}
+任取 $\varepsilon>0$。由 $f(x)\to L$，存在 $\delta_1>0$，使 $0<|x-a|<\delta_1$ 蕴含 $|f(x)-L|<\varepsilon/2$。同理，存在 $\delta_2>0$，使 $0<|x-a|<\delta_2$ 蕴含 $|g(x)-M|<\varepsilon/2$。令
+\[
+\delta=\min\{\delta_1,\delta_2\}.
+\]
+当 $0<|x-a|<\delta$ 时，
+\begin{align*}
+|(f(x)+g(x))-(L+M)|
+&\le|f(x)-L|+|g(x)-M|\\
+&<\varepsilon/2+\varepsilon/2=\varepsilon.
+\end{align*}
+因此所述极限成立。
+\end{proof}
+
+积的极限稍复杂，因为
+\[
+|f(x)g(x)-LM|
+\le |f(x)|\,|g(x)-M|+|M|\,|f(x)-L|.
+\]
+除了两函数分别趋于 $L,M$，还需要确保 $|f(x)|$ 在某个去心邻域内具有固定上界。
+
+\noindent\textbf{引理 14.24（收敛函数的局部有界性）}\quad 若 $\lim_{x\to a}f(x)=L$，则存在 $\delta>0$，使对所有 $0<|x-a|<\delta$，
+\[
+|f(x)|<1+|L|.
+\]
+\begin{proof}
+在极限定义中取 $\varepsilon=1$，就存在 $\delta>0$，使 $|f(x)-L|<1$。由三角不等式，
+\[
+|f(x)|=|f(x)-L+L|\le|f(x)-L|+|L|<1+|L|.
+\]
+\end{proof}
+
+\noindent\textbf{定理 14.25（积的极限）}\quad 若 $\lim_{x\to a}f(x)=L$ 且 $\lim_{x\to a}g(x)=M$，则
+\[
+\lim_{x\to a}f(x)g(x)=LM.
+\]
+\begin{proof}
+任取 $\varepsilon>0$。由引理~14.24，存在 $\delta_1>0$，使 $0<|x-a|<\delta_1$ 时 $|f(x)|<1+|L|$。由于 $g(x)\to M$，存在 $\delta_2>0$，使
+\[
+0<|x-a|<\delta_2\quad\Longrightarrow\quad
+|g(x)-M|<\frac{\varepsilon}{2(1+|L|)}.
+\]
+
+若 $M=0$，取 $\delta=\min\{\delta_1,\delta_2\}$。当 $0<|x-a|<\delta$ 时，
+\[
+|f(x)g(x)-LM|
+=|f(x)|\,|g(x)-M|
+<\frac{\varepsilon}{2}<\varepsilon.
+\]
+
+若 $M\ne0$，再取 $\delta_3>0$，使 $0<|x-a|<\delta_3$ 蕴含
+\[
+|f(x)-L|<\frac{\varepsilon}{2|M|}.
+\]
+令 $\delta=\min\{\delta_1,\delta_2,\delta_3\}$。则
+\begin{align*}
+|f(x)g(x)-LM|
+&\le|f(x)|\,|g(x)-M|+|M|\,|f(x)-L|\\
+&<(1+|L|)\frac{\varepsilon}{2(1+|L|)}
++|M|\frac{\varepsilon}{2|M|}\\
+&=\varepsilon.
+\end{align*}
+\end{proof}
+
+商的极限要求分母的极限 $M\ne0$。此条件不仅保证除以 $M$ 合法，也保证 $g(x)$ 在充分靠近 $a$ 且 $x\ne a$ 时不会为零。
+
+\noindent\textbf{引理 14.26}\quad 若 $\lim_{x\to a}g(x)=M\ne0$，则存在 $\delta>0$，使 $0<|x-a|<\delta$ 时，
+\[
+\frac1{|g(x)|}<\frac2{|M|}.
+\]
+\begin{proof}
+在极限定义中取 $\varepsilon=|M|/2$。于是存在 $\delta>0$，使
+$|g(x)-M|<|M|/2$。利用三角不等式，
+\[
+|M|\le|M-g(x)|+|g(x)|
+<\frac{|M|}{2}+|g(x)|,
+\]
+因此 $|g(x)|>|M|/2>0$，从而 $1/|g(x)|<2/|M|$。
+\end{proof}
+
+\noindent\textbf{定理 14.27（商的极限）}\quad 若
+\[
+\lim_{x\to a}f(x)=L,\qquad
+\lim_{x\to a}g(x)=M\ne0,
+\]
+则
+\[
+\lim_{x\to a}\frac{f(x)}{g(x)}=\frac LM.
+\]
+\begin{proof}
+首先注意到
+\begin{align*}
+\left|\frac{f(x)}{g(x)}-\frac LM\right|
+&=\frac{|M(f(x)-L)+L(M-g(x))|}{|g(x)||M|}\\
+&\le\frac{|f(x)-L|}{|g(x)|}
++\frac{|L|\,|M-g(x)|}{|g(x)||M|}.
+\end{align*}
+由引理~14.26，存在 $\delta_1>0$，使在相应去心邻域内 $1/|g(x)|<2/|M|$。给定 $\varepsilon>0$，由 $f(x)\to L$，选 $\delta_2>0$，使
+\[
+|f(x)-L|<\frac{|M|\varepsilon}{4}
+\quad(0<|x-a|<\delta_2).
+\]
+若 $L=0$，取 $\delta=\min\{\delta_1,\delta_2\}$，则
+\[
+\left|\frac{f(x)}{g(x)}-\frac LM\right|
+<\frac2{|M|}\frac{|M|\varepsilon}{4}
+=\frac\varepsilon2<\varepsilon.
+\]
+若 $L\ne0$，还可选 $\delta_3>0$，使
+\[
+|g(x)-M|<\frac{|M|^2\varepsilon}{4|L|}
+\quad(0<|x-a|<\delta_3).
+\]
+取 $\delta=\min\{\delta_1,\delta_2,\delta_3\}$，则
+\begin{align*}
+\left|\frac{f(x)}{g(x)}-\frac LM\right|
+&<\frac2{|M|}\frac{|M|\varepsilon}{4}
++\frac{2|L|}{|M|^2}\frac{|M|^2\varepsilon}{4|L|}\\
+&=\varepsilon.
+\end{align*}
+\end{proof}
+
+基本运算法则也允许我们直接讨论常函数与多项式。
+
+\noindent\textbf{定理 14.28}\quad 若 $f(x)=c$ 对所有 $x\in\mathbb R$ 成立，则任取 $a\in\mathbb R$，
+\[
+\lim_{x\to a}f(x)=c.
+\]
+\begin{proof}
+任取 $\varepsilon>0$，选择任意 $\delta>0$。当 $0<|x-a|<\delta$ 时，
+$|f(x)-c|=0<\varepsilon$。
+\end{proof}
+
+\noindent\textbf{定理 14.29}\quad 对恒等函数 $f(x)=x$，每个实数 $a$ 都满足
+\[
+\lim_{x\to a}f(x)=a.
+\]
+\begin{proof}
+给定 $\varepsilon>0$，取 $\delta=\varepsilon$。若 $0<|x-a|<\delta$，则
+$|f(x)-a|=|x-a|<\varepsilon$。
+\end{proof}
+
+\noindent\textbf{定理 14.30}\quad 对正整数 $n$、$a\in\mathbb R$，
+\[
+\lim_{x\to a}x^n=a^n.
+\]
+\begin{proof}
+对 $n$ 归纳。$n=1$ 时，由定理~14.29 成立。假设对 $k\ge1$ 有
+$\lim_{x\to a}x^k=a^k$，那么由定理~14.25，
+\[
+\lim_{x\to a}x^{k+1}
+=\left(\lim_{x\to a}x^k\right)
+\left(\lim_{x\to a}x\right)
+=a^ka=a^{k+1}.
+\]
+由数学归纳法结论成立。
+\end{proof}
+
+\noindent\textbf{定理 14.31}\quad 设 $f_1,\ldots,f_n$ 是 $n$ 个函数（$n\in\mathbb N$），且
+$\lim_{x\to a}f_i(x)=L_i$（$1\le i\le n$），则
+\[
+\lim_{x\to a}\sum_{i=1}^n f_i(x)=\sum_{i=1}^n L_i.
+\]
+证明留作习题~14.32。
+
+从这些定理可以推出多项式极限的代入法则。若
+\[
+p(x)=c_nx^n+\cdots+c_1x+c_0,
+\]
+则
+\begin{equation}\label{eq:ch14-polynomial-limit}
+\lim_{x\to a}p(x)=c_na^n+\cdots+c_1a+c_0=p(a).
+\end{equation}
+对于有理函数 $r(x)=p(x)/q(x)$，只要 $q(a)\ne0$，便有
+\begin{equation}\label{eq:ch14-rational-limit}
+\lim_{x\to a}r(x)=\frac{p(a)}{q(a)}=r(a).
+\end{equation}
+这些公式简化了许多极限计算，但它们不能代替学习 $\varepsilon$—$\delta$ 定义；特别是分母趋于零时，不能不加条件地使用商的法则。
+
+\subsection*{第 14.4 节习题}
+\begin{enumerate}
+\item[\textbf{14.31}] 利用极限定理求：
+（a）$\displaystyle\lim_{x\to1}(x^3-2x^2-5x+8)$；
+（b）$\displaystyle\lim_{x\to1}(4x+7)(3x^2-2)$；
+（c）$\displaystyle\lim_{x\to2}\frac{2x^2-1}{3x^3+1}$。
+\item[\textbf{14.32}] 对整数 $n\ge2$，用数学归纳法证明定理~14.31：若
+$\lim_{x\to a}f_i(x)=L_i$（$1\le i\le n$），则
+\[
+\lim_{x\to a}(f_1(x)+\cdots+f_n(x))=L_1+\cdots+L_n.
+\]
+\item[\textbf{14.33}] 利用习题~14.32，证明对任意多项式
+$p(x)=c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0$，都有
+$\lim_{x\to a}p(x)=p(a)$。
+\item[\textbf{14.34}] 设 $n\ge2$，且
+$\lim_{x\to a}f_i(x)=L_i$ 对每个 $1\le i\le n$ 成立。证明
+\[
+\lim_{x\to a}\bigl(f_1(x)\cdots f_n(x)\bigr)=L_1\cdots L_n.
+\]
+\end{enumerate}
+
+% --- 原分节：ch14-continuity.tex ---
+% 原书第14.5节：连续性，原著392—394页，PDF物理409—411页
+\section{连续性}\label{sec:ch14-continuity}
+设 $f:X\to\mathbb R$（$X\subseteq\mathbb R$），且 $f$ 在 $a$ 的某个去心邻域内有定义。若 $f(a)$ 有定义，而且
+\[
+\lim_{x\to a}f(x)=f(a),
+\]
+则称 $f$ 在 $a$ 处\emph{连续}。因此，连续性同时要求：（1）$f(a)$ 有定义；（2）$\lim_{x\to a}f(x)$ 存在；（3）该极限等于 $f(a)$。
+
+根据 $\varepsilon$—$\delta$ 定义，$f$ 在 $a$ 处连续等价于：对每个 $\varepsilon>0$，都存在 $\delta>0$，使所有满足
+\[
+|x-a|<\delta
+\]
+的实数 $x$，都有 $|f(x)-f(a)|<\varepsilon$。这里与函数极限定义的差别是\emph{不再要求} $|x-a|>0$；在 $x=a$ 处不等式自动成立。
+
+\noindent\textbf{例 14.32}\quad 函数
+\[
+f(x)=\frac{x^2-3x+2}{x^2-1}\quad(x\in\mathbb R-\{-1,1\})
+\]
+在下列情形中是否在 $x=1$ 处连续：（a）$f(1)$ 不定义；（b）规定 $f(1)=0$；（c）规定 $f(1)=-1/2$？
+
+\noindent\textbf{解}\quad 若 $f(1)$ 不定义，按定义不连续。对于 $x\ne1$，
+\[
+f(x)=\frac{(x-1)(x-2)}{(x-1)(x+1)}=\frac{x-2}{x+1},
+\]
+所以
+\[
+\lim_{x\to1}f(x)=\frac{1-2}{1+1}=-\frac12.
+\]
+若定义 $f(1)=0$，函数值与极限不同，故不连续；若定义 $f(1)=-1/2$，则在 $1$ 处连续。\hfill$\diamond$
+
+\noindent\textbf{结论 14.33}\quad
+\[
+\lim_{x\to1}\frac{x^2-3x+2}{x^2-1}=-\frac12.
+\]
+\begin{proof}
+任取 $\varepsilon>0$，取 $\delta=\min\{1,2\varepsilon/3\}$。当 $0<|x-1|<\delta$ 时，$0<x<2$，因而 $|x+1|>1$。所以
+\[
+\begin{aligned}
+\left|\frac{x^2-3x+2}{x^2-1}+\frac12\right|
+&=\left|\frac{x-2}{x+1}+\frac12\right|\\
+&=\frac{3|x-1|}{2|x+1|}
+<\frac32|x-1|<\varepsilon.
+\end{aligned}
+\]
+\end{proof}
+
+前一节的多项式极限公式说明\emph{多项式在每个实数处连续}。若有理函数 $r(x)=p(x)/q(x)$ 满足 $q(a)\ne0$，则
+\[
+\lim_{x\to a}r(x)=r(a),
+\]
+故它在该点连续。
+
+\noindent\textbf{结论 14.34}\quad 函数 $f(x)=\sqrt x$（$x\ge0$）在 $x=4$ 处连续。
+\begin{proof}
+已知 $f(4)=2$。任取 $\varepsilon>0$，选 $\delta=\min\{1,3\varepsilon\}$。当 $|x-4|<\delta$ 时，$3<x<5$，因此 $\sqrt x+2>3$。由平方差公式，
+\[
+|\sqrt x-2|
+=\frac{|x-4|}{\sqrt x+2}
+<\frac{|x-4|}{3}
+<\frac{3\varepsilon}{3}
+=\varepsilon.
+\]
+故 $f$ 在 $4$ 处连续。
+\end{proof}
+
+考虑\emph{上取整函数}
+\[
+f:\mathbb R\to\mathbb Z,\qquad f(x)=\lceil x\rceil.
+\]
+它在所有非整数处连续，但在整数处不连续。原书图~14.5 画出其阶梯状函数图像。
+
+\noindent\textbf{结论 14.35}\quad 上取整函数 $f(x)=\lceil x\rceil$ 在任何整数处都不连续。
+\begin{proof}
+反设存在整数 $k$，使 $f$ 在 $k$ 处连续。由于 $f(k)=k$，取 $\varepsilon=1$，便有 $\delta>0$，使只要 $|x-k|<\delta$ 就有
+\[
+|f(x)-k|<1.
+\]
+取 $0<t<\min\{\delta,1\}$ 并令 $x=k+t$，则 $|x-k|=t<\delta$，而 $k<x<k+1$，所以 $f(x)=k+1$。于是
+\[
+|f(x)-k|=1,
+\]
+与严格不等式矛盾。故整数处不连续。
+\end{proof}
+
+\subsection*{第 14.5 节习题}
+\begin{enumerate}
+\item[\textbf{14.35}] 函数 $f:\mathbb R-\{0,2\}\to\mathbb R$ 由
+\[
+f(x)=\frac{x^2-4}{x^3-2x^2}
+\]
+定义。利用极限定理判断能否给 $f(2)$ 赋值，使函数在 $2$ 处连续。
+\item[\textbf{14.36}] 函数
+\[
+f(x)=\frac{x^2-9}{x^2-3x}
+\]
+在 $x=3$ 处没有定义。能否为 $f(3)$ 赋值，使其在 $3$ 处连续？要求用 $\varepsilon$—$\delta$ 证明验证。
+\item[\textbf{14.37}] 设 $f:\mathbb R\to\mathbb Z$ 为上取整函数 $f(x)=\lceil x\rceil$。对非整数实数 $a$，给出 $\varepsilon$—$\delta$ 证明说明 $f$ 在 $a$ 处连续。
+\item[\textbf{14.38}] 利用习题~14.33，说明每个多项式都在所有实数处连续。
+\item[\textbf{14.39}] 证明函数 $f:[1,\infty)\to[0,\infty)$，$f(x)=\sqrt{x-1}$ 在 $x=10$ 处连续。
+\item[\textbf{14.40}] （a）定义 $f:\mathbb R\to\mathbb R$：
+\[
+f(x)=
+\begin{cases}
+0,&x\in\mathbb Q,\\
+1,&x\notin\mathbb Q.
+\end{cases}
+\]
+特别地，$f(0)=0$。证明或否定：$f$ 在 $0$ 处连续。（b）由（a）提出一个相关的新问题，并回答它。
+\end{enumerate}
+
+% --- 原分节：ch14-differentiability.tex ---
+% 原书第14.6节：可导性，原著395—396页，PDF物理412—413页
+\section{可导性}\label{sec:ch14-differentiability}
+此前讨论了函数在某点的极限及连续性。现在研究函数增量与自变量增量之比
+\[
+\frac{f(x)-f(a)}{x-a}.
+\]
+设 $f:X\to\mathbb R$（$X\subseteq\mathbb R$）在 $a$ 的某个邻域内有定义。如果有限极限
+\[
+\lim_{x\to a}\frac{f(x)-f(a)}{x-a}
+\]
+存在，就称 $f$ 在 $a$ 处\emph{可导}，并把这一极限称为 $f$ 在 $a$ 处的\emph{导数}，记为
+\[
+f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.
+\]
+从几何角度，$f'(a)$ 是曲线 $y=f(x)$ 在点 $(a,f(a))$ 处的切线斜率。若 $m=f'(a)$，该切线方程为
+\[
+y-f(a)=m(x-a).
+\]
+
+\noindent\textbf{例 14.36}\quad 证明函数 $f(x)=1/x^2$（$x\ne0$）在 $x=1$ 处可导，求 $f'(1)$。
+
+\noindent\textbf{解}\quad 注意 $f(1)=1$。当 $x\ne1$ 时，
+\begin{align}
+\frac{f(x)-f(1)}{x-1}
+&=\frac{1/x^2-1}{x-1}
+=\frac{1-x^2}{x^2(x-1)}\notag\\
+&=-\frac{(x-1)(x+1)}{x^2(x-1)}
+=-\frac{x+1}{x^2}.
+\label{eq:ch14-difference-quotient}
+\end{align}
+右边是 $x=1$ 附近分母不为零的有理函数，故由式~\eqref{eq:ch14-rational-limit}，
+\[
+f'(1)=\lim_{x\to1}\left(-\frac{x+1}{x^2}\right)=-2.
+\]\hfill$\diamond$
+
+\noindent\textbf{结论 14.37}\quad 若 $f(x)=1/x^2$（$x\ne0$），则 $f'(1)=-2$。下面给出不依赖商的极限定理的 $\varepsilon$—$\delta$ 证明。
+\begin{proof}
+任取 $\varepsilon>0$，取
+\[
+\delta=\min\left\{\frac12,\frac{\varepsilon}{16}\right\}.
+\]
+若 $0<|x-1|<\delta$，则 $1/2<x<3/2$，于是
+\[
+\frac1{x^2}<4,\qquad|2x+1|<4.
+\]
+因此，由式~\eqref{eq:ch14-difference-quotient}，
+\begin{align*}
+\left|\frac{f(x)-f(1)}{x-1}-(-2)\right|
+&=\left|-\frac{x+1}{x^2}+2\right|\\
+&=\frac{|2x^2-x-1|}{x^2}
+=\frac{|x-1||2x+1|}{x^2}\\
+&<16|x-1|<16\delta\le\varepsilon.
+\end{align*}
+所以差商的极限确为 $-2$。
+\end{proof}
+
+因此曲线 $y=1/x^2$ 在 $(1,1)$ 处切线斜率为 $-2$，切线方程为
+\[
+y-1=-2(x-1).
+\]
+
+可导性还蕴含连续性。
+
+\noindent\textbf{定理 14.38}\quad 如果函数 $f$ 在实数 $a$ 处可导，则 $f$ 在 $a$ 处连续。
+\begin{proof}
+由于 $f$ 在 $a$ 处可导，极限
+\[
+\lim_{x\to a}\frac{f(x)-f(a)}{x-a}=f'(a)
+\]
+存在。对于 $x\ne a$，
+\[
+f(x)=\frac{f(x)-f(a)}{x-a}(x-a)+f(a).
+\]
+由函数极限的和、积法则，
+\begin{align*}
+\lim_{x\to a}f(x)
+&=\left(\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\right)
+\left(\lim_{x\to a}(x-a)\right)+f(a)\\
+&=f'(a)\cdot0+f(a)=f(a).
+\end{align*}
+因此 $f$ 在 $a$ 处连续。
+\end{proof}
+
+其逆命题不成立。例如 $f(x)=|x|$ 与 $g(x)=\sqrt[3]x$ 都在 $0$ 处连续，但都不在 $0$ 处可导。前者左右两侧差商分别等于 $-1$ 与 $1$；后者的差商 $x^{-2/3}$ 在 $x\to0$ 时无有限极限。
+
+\subsection*{第 14.6 节习题}
+\begin{enumerate}
+\item[\textbf{14.41}] 对 $f:\mathbb R\to\mathbb R$，$f(x)=x^2$，求 $f'(3)$，并给出 $\varepsilon$—$\delta$ 证明。
+\item[\textbf{14.42}] 对 $f:\mathbb R-\{-2\}\to\mathbb R$，$f(x)=1/(x+2)$，求 $f'(1)$，并用 $\varepsilon$—$\delta$ 证明验证。
+\item[\textbf{14.43}] 对 $f:\mathbb R\to\mathbb R$，$f(x)=x^3$，求任意正实数 $a$ 处的 $f'(a)$，并用 $\varepsilon$—$\delta$ 证明验证。
+\item[\textbf{14.44}] 设 $f:\mathbb R\to\mathbb R$，
+\[
+f(x)=\begin{cases}
+x^2\sin(1/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+\]
+求 $f'(0)$，并用 $\varepsilon$—$\delta$ 证明验证。
+\end{enumerate}
+
+% --- 原分节：ch14-supplemental-exercises.tex ---
+% 原书第14章补充习题（印刷397—399页，PDF物理414—416页）
+\section*{第 14 章补充习题}\addcontentsline{toc}{section}{第 14 章补充习题}
+\begin{enumerate}
+\item[\textbf{14.45}] 证明数列 $\{(n+1)/(3n-1)\}$ 收敛于 $1/3$。
+\item[\textbf{14.46}] 证明
+\[
+\lim_{n\to\infty}\frac{2n^2}{4n^2+1}=\frac12.
+\]
+\item[\textbf{14.47}] 证明数列 $\{1+(-2)^n\}$ 发散。
+\item[\textbf{14.48}] 证明
+\[
+\lim_{n\to\infty}(\sqrt{n^2+1}-n)=0.
+\]
+\item[\textbf{14.49}] 证明数列 $\{(-1)^{n+1}n/(2n+1)\}$ 发散。
+\item[\textbf{14.50}] 证明
+\[
+\lim_{n\to\infty}\frac n{3n+1}=\frac13.
+\]
+\item[\textbf{14.51}] 设 $a,c_0,c_1\in\mathbb R$ 且 $c_1\ne0$。给出 $\varepsilon$—$\delta$ 证明：
+\[
+\lim_{x\to a}(c_1x+c_0)=c_1a+c_0.
+\]
+\item[\textbf{14.52}] 评析以下问题所附的声称解答。
+
+\noindent\textbf{问题}\quad 函数 $f:\mathbb R\to\mathbb R$ 由
+\[
+f(x)=
+\begin{cases}
+\dfrac{x^2-4}{x-2},&x\ne2,\\[3pt]
+2,&x=2
+\end{cases}
+\]
+定义。判断 $\lim_{x\to2}f(x)$ 是否存在。
+
+\noindent\textbf{声称的解答}\quad 因为
+\[
+\lim_{x\to2}f(x)
+=\lim_{x\to2}\frac{x^2-4}{x-2}
+=\lim_{x\to2}\frac{(x-2)(x+2)}{x-2}
+=\lim_{x\to2}(x+2)=4.
+\]
+但是 $\lim_{x\to2}f(x)=4\ne2=f(2)$，所以极限不存在。
+\item[\textbf{14.53}] 评析以下声称的证明。
+
+\noindent\textbf{结论}\quad 数列 $\{2n/(3n+5)\}$ 收敛于 $2/3$。
+
+\noindent\textbf{声称的证明}\quad 给定 $\varepsilon>0$，取
+\[
+N=\frac{10}{9\varepsilon}-\frac53,
+\]
+并取 $n>N$。则
+\[
+n>\frac{10}{9\varepsilon}-\frac53
+\quad\Longrightarrow\quad
+9n+15>\frac{10}{\varepsilon}
+\quad\Longrightarrow\quad
+\frac{10}{9n+15}<\varepsilon.
+\]
+所以
+\[
+\left|\frac{2n}{3n+5}-\frac23\right|
+=\frac{10}{9n+15}<\varepsilon.
+\]
+\item[\textbf{14.54}] 评析以下声称的证明。
+
+\noindent\textbf{结论}\quad $\displaystyle\lim_{x\to1}\frac1{2x-3}=-1$。
+
+\noindent\textbf{声称的证明}\quad 给定 $\varepsilon>0$，取 $\delta=\min\{1,7\varepsilon/2\}$。若 $0<|x-1|<\delta$，则 $0<x<2$，因此
+\[
+|2x-3|\le2|x|+3<7.
+\]
+又由 $|x-1|<7\varepsilon/2$，于是
+\[
+\left|\frac1{2x-3}+1\right|
+=\frac{2|x-1|}{|2x-3|}
+<\frac{2}{7}\frac{7\varepsilon}{2}=\varepsilon.
+\]
+\item[\textbf{14.55}] 设 $\{a_n\},\{b_n\},\{c_n\}$ 为实数数列，且每个正整数 $n$ 都满足
+\[
+a_n\le b_n\le c_n,\qquad
+\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=L.
+\]
+（a）证明 $\lim_{n\to\infty}(c_n-a_n)=0$；（b）证明 $\lim_{n\to\infty}b_n=L$。
+\item[\textbf{14.56}] 已知有理数集可列，因而可写成 $\mathbb Q=\{q_1,q_2,q_3,\ldots\}$。定义
+\[
+f:\mathbb R\to\mathbb R,\qquad
+f(x)=
+\begin{cases}
+1/n,&x=q_n,\ n\in\mathbb N,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+\]
+（a）证明 $f$ 在每个无理数处连续；（b）证明 $f$ 在任何有理数处不连续；（c）若按上述定义，但单独规定 $f(0)=0$，证明修改后的函数在 $0$ 处连续。
+\item[\textbf{14.57}] 考虑数列 $\{1/n+(-1)^n/n\}$。（a）写出前八项。（b）判断收敛还是发散，并验证结论。
+\item[\textbf{14.58}] 评析以下声称的证明。
+
+\noindent\textbf{结论}\quad 数列 $\{(-1)^{n+1}n\}$ 发散。
+
+\noindent\textbf{声称的证明}\quad 反设数列收敛于 $L$。取 $\varepsilon=1$，便存在正整数 $N$，使 $n>N$ 时
+\[
+|(-1)^{n+1}n-L|<1,
+\]
+因此
+\[
+L-1<(-1)^{n+1}n<L+1.
+\]
+若 $n\ge3$ 为奇数，则 $L-1<n<L+1$，得 $L>2$；若 $n\ge2$ 为偶数，则 $L-1<-n<L+1$，得 $L<-1$，矛盾。
+\item[\textbf{14.59}] 评析以下声称的证明。
+
+\noindent\textbf{结论}\quad 数列 $\{(2n+1)/(3n+2)\}$ 收敛于 $2/3$。
+
+\noindent\textbf{声称的证明}\quad 给定 $\varepsilon>0$，取
+\[
+N=\frac1{9\varepsilon}-\frac23,
+\]
+设 $n>N$，则 $n>1/(9\varepsilon)-2/3$，因此
+\[
+9n+6>\frac1\varepsilon,\qquad
+\frac1{9n+6}<\varepsilon.
+\]
+由于
+\[
+\left|\frac{2n+1}{3n+2}-\frac23\right|
+=\frac1{9n+6}<\varepsilon,
+\]
+所以结论成立。
+\item[\textbf{14.60}] 评析以下声称的证明。
+
+\noindent\textbf{结论}\quad 数列 $\{1/e^n\}$ 收敛于 $0$。
+
+\noindent\textbf{声称的证明}\quad 给定 $\varepsilon>0$，取
+\[
+N=\ln\left(\frac1\varepsilon\right),
+\]
+并取整数 $n>N$。于是 $n>\ln(1/\varepsilon)$，从而 $e^n>1/\varepsilon$，所以
+\[
+\left|\frac1{e^n}-0\right|=\frac1{e^n}<\varepsilon.
+\]
+\item[\textbf{14.61}] 若级数 $\sum_{k=1}^{\infty}a_k$ 收敛于 $L$，级数 $\sum_{k=1}^{\infty}b_k$ 收敛于 $M$，证明
+\[
+\sum_{k=1}^{\infty}(a_k+b_k)=L+M.
+\]
+\item[\textbf{14.62}] 给出 $\varepsilon$—$\delta$ 证明：
+\[
+\lim_{x\to1}\frac{x^2+1}{x^3+1}=1.
+\]
+\item[\textbf{14.63}] 给出 $\varepsilon$—$\delta$ 证明：
+\[
+\lim_{x\to3}\frac{2x}{x-2}=6.
+\]
+\item[\textbf{14.64}] 给出 $\varepsilon$—$\delta$ 证明：
+\[
+\lim_{x\to-1}\frac{x^2-1}{|x|-1}=2.
+\]
+\item[\textbf{14.65}] 定义 $f:\mathbb R\to\mathbb R$，
+\[
+f(x)=
+\begin{cases}
+x^2,&x\in\mathbb Q,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+\]
+证明 $f'(0)=0$。
+\end{enumerate}
+
+原著第~14~章配套演示资料：\url{https://goo.gl/mFGAZq}。
+
