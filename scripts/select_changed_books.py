@@ -23,6 +23,7 @@ def discover_books(root: Path = ROOT) -> list[str]:
     books = sorted(
         p.name for p in (root / "books").glob("*")
         if p.is_dir() and (p / "main.tex").is_file()
+        and not (p / ".migration-pending").exists()  # Never auto-publish unreviewed legacy books
         and p.name not in DEDICATED_BOOKS
     )
     for book in books:
