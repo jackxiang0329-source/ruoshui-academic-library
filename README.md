@@ -27,16 +27,16 @@
 
 ## 固定下载入口
 
-每本书（例：`calculus-cn`）成功构建后，对应：
+每本书（例：`math-made-visual-cn`）成功构建后，对应：
 
-`https://github.com/jackxiang0329-source/math_tran/releases/download/book-calculus-cn-latest/calculus-cn.pdf`
+`https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/book-math-made-visual-cn-latest/math-made-visual-cn.pdf`
 
 **注意：私有仓库的 PDF 仅授权账户可以访问；该 URL 不可作为公开直链。**
 
 ## 数据与版权
 
 - 原版 PDF（尤其是受版权保护的扫描书籍）建议放在你自己的受控存储，不要直接提交到 Git。
-- `*.pdf`、`*.zip`、`*.aux` 等文件被忽略，PDF 使用 Actions 产物和 Release 分发。
+- `*.pdf`、`*.zip`、`*.aux` 等新增构建产物默认被忽略；**历史上已追踪的教材插图 PDF 是编译输入，不能作为缓存删除**。整书 PDF 使用 Actions 产物和 Release 分发。
 - 逐章保留数学正确性、插图、定理编号、术语统一、中文行文等质检记录。
 - 不要在仓库中提交令牌、密钥或个人隐私文件。
 

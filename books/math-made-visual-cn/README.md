@@ -14,9 +14,9 @@
 
 ## 云端使用（推荐，不占用你的电脑存储）
 
-对 `books/math-made-visual-cn/` 中的源码提交修改后，仓库的 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions/workflows/build-pdf.yml) 自动解包矢量插图、安装中文字体、编译 A4 PDF，再发布到固定的 [Release](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)：
+对 `books/math-made-visual-cn/` 中的源码提交修改后，仓库的 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/workflows/build-pdf.yml) 自动解包矢量插图、安装中文字体、编译 A4 PDF，再发布到固定的 [Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-math-made-visual-cn-latest)：
 
-`https://github.com/jackxiang0329-source/math_tran/releases/download/book-math-made-visual-cn-latest/math-made-visual-cn.pdf`
+`https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/book-math-made-visual-cn-latest/math-made-visual-cn.pdf`
 
 项目是**私有仓库**；只有有权限的账号能查看源文件或 Release 文件。本仓库不将历轮生成的 PDF、原书扫描 PDF 或压缩交付包纳入版本控制。
 
