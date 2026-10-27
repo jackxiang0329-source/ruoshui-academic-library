@@ -8,8 +8,8 @@ from pathlib import Path
 import re
 
 BOOK = Path(__file__).resolve().parent.parent
-SOURCES = [BOOK / "chapters" / f"ch08-{item}.tex" for item in (
-    "1", "2", "3", "exercises-1", "exercises-2", "cardinality")]
+SOURCES = [BOOK / "chapters" / "ch08.tex"]
+EXPECTED_PARTS = ["ch08-1.tex","ch08-2.tex","ch08-3.tex","ch08-exercises-1.tex","ch08-exercises-2.tex","ch08-cardinality.tex"]
 
 def check_source():
     text = ""
@@ -23,6 +23,7 @@ def check_source():
             else:
                 assert stack and stack.pop() == env, (file, env)
         assert not stack, (file, stack)
+    assert re.findall(r"(?m)^% --- 原分节：(ch08-[^\n]+\\.tex) ---$", text) == EXPECTED_PARTS
     assert len(re.findall(r"\\begin\{qexercise\}", text)) == 30
     result_pattern = r"\\begin\{(?:definition|example|theorem|proposition|principle|corollary)\}"
     assert len(re.findall(result_pattern, text)) == 26

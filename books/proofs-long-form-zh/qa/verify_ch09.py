@@ -8,8 +8,8 @@ from pathlib import Path
 import re
 
 BOOK = Path(__file__).resolve().parent.parent
-PARTS = [BOOK/"chapters"/f"ch09-{p}.tex"
-         for p in ("1", "2", "3", "exercises-1", "exercises-2")]
+PARTS = [BOOK/"chapters"/"ch09.tex"]
+EXPECTED_PARTS = ["ch09-1.tex","ch09-2.tex","ch09-3.tex","ch09-exercises-1.tex","ch09-exercises-2.tex"]
 FIG = BOOK/"figures"/"ch09-ex35.tex"
 
 def check_source():
@@ -22,6 +22,7 @@ def check_source():
             else:
                 assert stack and stack.pop()==name, (file,name)
         assert not stack,(file,stack)
+    assert re.findall(r"(?m)^% --- 原分节：(ch09-[^\n]+\\.tex) ---$", text) == EXPECTED_PARTS
     assert len(re.findall(r"\\begin\{qexercise\}",text))==36
     names=("definition","example","theorem","notation","lemma","proposition","note")
     count=sum(len(re.findall(r"\\begin\{"+name+r"\}",text)) for name in names)
