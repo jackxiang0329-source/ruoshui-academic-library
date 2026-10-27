@@ -1,0 +1,610 @@
+% --- 原分节：ch19-metric-spaces.tex ---
+% 第19章19.1节，在线第1—5页，PDF物理527—531页。
+\chapter{拓扑学中的证明}\label{chap:proofs-topology}
+第14章研究实函数的连续性时，我们使用两实数之间的距离 $|x-y|$。若 $x$ 接近 $a$，函数值 $f(x)$ 就接近 $f(a)$，这里的「接近」必须先规定怎样测量距离。但距离也可以采用不同的定义；函数的定义域、值域也不必限于实数集。研究这些更一般结构的数学领域之一便是\emph{拓扑学}。
+
+\section{度量空间}\label{sec:ch19-metric-spaces}
+在实数集中，距离 $|x-y|$ 满足：
+（1）$|x-y|\ge0$；（2）$|x-y|=0$ 当且仅当 $x=y$；
+（3）$|x-y|=|y-x|$；（4）$|x-z|\le|x-y|+|y-z|$。
+其中最后一条称为\emph{三角不等式}。
+
+\noindent\textbf{定义（度量）}\quad 设 $X$ 为非空集合。函数
+$d:X\times X\to\mathbb R$ 称为 $X$ 上的一个\emph{度量}，若对所有适当元素均满足：
+\begin{enumerate}
+\item[(M1)] $d(x,y)\ge0$；
+\item[(M2)] $d(x,y)=0$ 当且仅当 $x=y$；
+\item[(M3)] $d(x,y)=d(y,x)$（对称性）；
+\item[(M4)] $d(x,z)\le d(x,y)+d(y,z)$（三角不等式）。
+\end{enumerate}
+带有度量 $d$ 的集合称为\emph{度量空间}，记 $(X,d)$。典型的例子是
+$(\mathbb R,d)$，其中 $d(x,y)=|x-y|$。
+
+\noindent\textbf{例 19.1}\quad 在 $\mathbb R$ 上定义 $d(x,y)=x-y$。判断哪些度量公理成立。
+\noindent\textbf{解}\quad $d(1,2)=-1$，故 M1 失败。$d(x,y)=0$ 当且仅当 $x=y$，所以 M2 成立。$d(1,2)\ne d(2,1)$，故 M3 失败。最后
+\[
+d(x,z)=x-z=(x-y)+(y-z)=d(x,y)+d(y,z),
+\]
+因此 M4 成立。\hfill$\diamond$
+
+\noindent\textbf{结论 19.2}\quad 在 $\mathbb R$ 上定义 $d(x,y)=|2x-2y|$，则 $(\mathbb R,d)$ 为度量空间。
+\begin{proof}
+绝对值非负；$d(x,y)=0$ 等价于 $2x=2y$，亦即 $x=y$；并且
+$d(x,y)=|2x-2y|=|2y-2x|=d(y,x)$。
+又由三角不等式，
+\[
+\begin{aligned}
+d(x,z)&=|2x-2z|\\
+&=|(2x-2y)+(2y-2z)|\\
+&\le|2x-2y|+|2y-2z|
+=d(x,y)+d(y,z).
+\end{aligned}
+\]
+故四条公理全成立。
+\end{proof}
+
+平面 $\mathbb R^2$ 中两点 $P_1=(x_1,y_1)$、$P_2=(x_2,y_2)$ 的\emph{欧几里得距离}为
+\[
+d(P_1,P_2)=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}.
+\]
+证明它满足三角不等式需要下述 Schwarz 不等式的特殊形式。
+
+\noindent\textbf{引理 19.3}\quad 对任意实数 $a,b,c,d$，
+\[
+ab+cd\le\sqrt{(a^2+c^2)(b^2+d^2)}.
+\]
+\begin{proof}
+由于 $(ad-bc)^2\ge0$，
+\begin{align*}
+(ab+cd)^2
+&\le(ab+cd)^2+(ad-bc)^2\\
+&=(a^2+c^2)(b^2+d^2).
+\end{align*}
+因为右侧非负，对绝对值开方得到
+$|ab+cd|\le\sqrt{(a^2+c^2)(b^2+d^2)}$，进而得所述不等式。
+\end{proof}
+
+\noindent\textbf{结论 19.4}\quad 上述欧几里得距离使 $\mathbb R^2$ 成为度量空间。
+\begin{proof}
+非负性、同一点距离为零及对称性，由平方性质直接得出。只验证三角不等式。设
+$P_1,P_2,P_3\in\mathbb R^2$，令
+\[
+a=x_1-x_2,\quad b=x_2-x_3,\quad
+c=y_1-y_2,\quad d=y_2-y_3.
+\]
+由引理19.3，
+\begin{align*}
+d(P_1,P_3)^2
+&=(a+b)^2+(c+d)^2\\
+&=(a^2+c^2)+(b^2+d^2)+2(ab+cd)\\
+&\le(a^2+c^2)+(b^2+d^2)
++2\sqrt{(a^2+c^2)(b^2+d^2)}\\
+&=\bigl(d(P_1,P_2)+d(P_2,P_3)\bigr)^2.
+\end{align*}
+两侧开方即得 M4。
+\end{proof}
+
+另一种距离是\emph{曼哈顿度量}（也称出租车度量）。对平面两点定义
+\[
+d_1(P_1,P_2)=|x_1-x_2|+|y_1-y_2|.
+\]
+例如 $P_1=(2,2)$、$P_2=(4,6)$ 的出租车距离是 $2+4=6$，对应原书图19.1中的沿街道格线行走的两种路线。
+
+\noindent\textbf{结论 19.5}\quad 曼哈顿距离
+$d_1((x_1,y_1),(x_2,y_2))=|x_1-x_2|+|y_1-y_2|$
+是 $\mathbb R^2$ 上的度量。
+证明留作习题19.2。
+
+每个非空集合上还可以定义一种与几何无关的距离。
+
+\noindent\textbf{结论 19.6}\quad 对非空集合 $A$，令
+\[
+d(x,y)=\begin{cases}0,&x=y,\\1,&x\ne y,\end{cases}
+\]
+则 $d$ 是 $A$ 上的度量。
+\begin{proof}
+非负性、零距离条件、对称性直接成立。任取 $x,y,z\in A$。若 $x=z$，则 $d(x,z)=0\le d(x,y)+d(y,z)$。若 $x\ne z$，则 $d(x,z)=1$；并且 $x\ne y$ 或 $y\ne z$，故右边至少有一项为 $1$，两项之和不小于 $1$。三角不等式成立。
+\end{proof}
+
+上述度量称为\emph{离散度量}。在一个集合上可以定义多个不同度量；它们未必产生相同的「接近」概念。
+
+% --- 原分节：ch19-open-metric.tex ---
+% 原著19.2节：在线第5—10页；PDF物理531—536页。
+\section{度量空间中的开集}\label{sec:ch19-metric-open-sets}
+微积分中的连续性除了用距离表达，也可以通过开区间表达。对度量空间 $(X,d)$、中心 $a\in X$、半径 $r>0$，定义
+\[
+S_r(a)=\{x\in X:d(x,a)<r\}.
+\]
+这个集合称为以 $a$ 为中心、半径 $r$ 的\emph{开球}。在实数的通常度量下，开球就是开区间 $(a-r,a+r)$；在 $\mathbb R^2$ 的欧几里得度量下，它是圆内部；在曼哈顿度量下，开球可以呈现菱形（原书图19.2）。
+
+\noindent\textbf{定理 19.7}\quad 度量空间中的任意两个不同点，都属于某一对互不相交的开球。
+\begin{proof}
+设 $a\ne b$，令 $r=d(a,b)>0$。取
+$S_{r/2}(a)$、$S_{r/2}(b)$。若某个 $c$ 同时属于两球，则
+\[
+r=d(a,b)\le d(a,c)+d(c,b)<r/2+r/2=r,
+\]
+矛盾。故两开球不交。
+\end{proof}
+
+\noindent\textbf{定义（度量空间中的开集）}\quad $(X,d)$ 的子集 $O$ 称为\emph{开集}，如果对每个 $a\in O$，都存在 $r>0$ 使
+$S_r(a)\subseteq O$。也就是说，开集中每个点都有一个完全包含于该集合的开球。
+
+在通常实数度量下，开区间 $(a,b)$ 是开集：对其中任意 $x$，取
+$r=\min\{x-a,b-x\}>0$ 即得 $S_r(x)\subseteq(a,b)$。但 $[a,b]$、$[a,b)$、$(a,b]$ 一般不是开集，因为端点处没有完全包含在集合中的开球。
+
+\noindent\textbf{定理 19.8}\quad 对度量空间 $(X,d)$：
+（i）$\varnothing$ 和 $X$ 是开集；
+（ii）每个开球都是开集。
+\begin{proof}
+空集没有元素，因而自动满足开集定义；$X$ 包含其任意元素的全部开球，因此也开。
+
+设 $S_r(a)$ 是开球，取任意 $x\in S_r(a)$。因为 $d(x,a)<r$，令
+$r'=r-d(x,a)>0$。对任意 $y\in S_{r'}(x)$，由三角不等式
+\[
+d(y,a)\le d(y,x)+d(x,a)<r'+d(x,a)=r.
+\]
+故 $y\in S_r(a)$，证明
+$S_{r'}(x)\subseteq S_r(a)$。所以原开球是开集。
+\end{proof}
+
+\noindent\textbf{证明策略}\quad 判断一个开球是否开时，不能仅依赖它在欧几里得平面上看起来像圆的内部，因为任意度量空间的开球不一定有熟悉的几何外观。应从 $x\in S_r(a)$ 出发，构造正半径 $r'=r-d(x,a)$，再使用三角不等式证明新的开球包含在原开球中。
+
+\noindent\textbf{定理 19.9}\quad 度量空间的子集 $O$ 为开集，当且仅当它是若干（有限个或无限个）开球的并。
+\begin{proof}
+若 $O=\varnothing$，可以视为零个开球的并。若 $O$ 非空且开，则对每个 $x\in O$，可取 $r_x>0$ 使 $S_{r_x}(x)\subseteq O$。由于 $x\in S_{r_x}(x)$，
+\[
+O=\bigcup_{x\in O}S_{r_x}(x).
+\]
+反过来，若 $O$ 为开球的并，任取 $x\in O$，则 $x$ 属于其中一个开球。由定理19.8，这个开球本身开，因此存在以 $x$ 为中心、包含于该开球也包含于 $O$ 的小开球，证明 $O$ 开。
+\end{proof}
+
+\noindent\textbf{定理 19.10}\quad 在任意度量空间中：（i）有限多个开集的交仍开；（ii）任意多个开集的并仍开。
+\begin{proof}
+（i）设 $O_1,\ldots,O_k$ 都开，令 $O=\bigcap_{i=1}^kO_i$。若 $O=\varnothing$ 即得结论。否则取 $x\in O$，则每个 $O_i$ 都包含以 $x$ 为中心的某个开球 $S_{r_i}(x)$。取 $r=\min_i r_i>0$，即得
+$S_r(x)\subseteq O$。
+
+（ii）设 $O=\bigcup_{\alpha\in I}O_\alpha$。若 $O$ 为空集则开；否则对任意 $x\in O$，存在 $\beta$ 使 $x\in O_\beta$，而 $O_\beta$ 开，便存在 $S_r(x)\subseteq O_\beta\subseteq O$。所以 $O$ 开。
+\end{proof}
+
+不能把（i）的有限改为任意。例如在实数的通常度量下
+\[
+I_n=(-1-1/n,1+1/n)
+\]
+均开，但 $\bigcap_{n\ge1}I_n=[-1,1]$ 不开；而所有 $I_n$ 的并为 $(-2,2)$，开集。离散度量空间则不同：任一单点集都是开球 $S_{1/2}(a)$，故每个子集都开。
+
+\noindent\textbf{定义（闭集与闭球）}\quad 若 $F\subseteq X$ 的补集 $X-F$ 为开集，则称 $F$ 为 $(X,d)$ 中的\emph{闭集}。对 $a\in X$、$r\ge0$，定义\emph{闭球}
+\[
+S_r[a]=\{x\in X:d(x,a)\le r\}.
+\]
+
+\noindent\textbf{定理 19.11}\quad（i）$\varnothing$ 与 $X$ 都是闭集；（ii）每个闭球都是闭集。
+\begin{proof}
+因为 $\varnothing$ 和 $X$ 互为补集且均开，所以也均闭。
+
+设 $S_r[a]$ 为闭球，取补集中的点 $x$。则 $d(x,a)>r$，令
+$r'=d(x,a)-r>0$。对任意 $y\in S_{r'}(x)$，由三角不等式
+\[
+d(y,a)\ge d(x,a)-d(x,y)>d(x,a)-r'=r.
+\]
+所以 $y$ 不属于闭球。这说明
+$S_{r'}(x)\subseteq X-S_r[a]$，故补集开、闭球闭。
+\end{proof}
+
+\noindent\textbf{定理 19.12（推广的德摩根律）}\quad 设 $\{A_\alpha\}_{\alpha\in I}$ 是 $X$ 的子集族，则
+\[
+X-\bigcup_{\alpha\in I}A_\alpha
+=\bigcap_{\alpha\in I}(X-A_\alpha),\qquad
+X-\bigcap_{\alpha\in I}A_\alpha
+=\bigcup_{\alpha\in I}(X-A_\alpha).
+\]
+\begin{proof}
+只证第一式。对任意 $x\in X$，
+\begin{align*}
+x\in X-\bigcup_{\alpha\in I}A_\alpha
+&\iff x\notin\bigcup_{\alpha\in I}A_\alpha\\
+&\iff x\notin A_\alpha\text{ 对每个 }\alpha\in I\\
+&\iff x\in X-A_\alpha\text{ 对每个 }\alpha\in I\\
+&\iff x\in\bigcap_{\alpha\in I}(X-A_\alpha).
+\end{align*}
+第二式的证明留作习题19.14。
+\end{proof}
+
+\noindent\textbf{推论 19.13}\quad 在度量空间中，有限多个闭集的并仍闭，而任意多个闭集的交仍闭。
+\begin{proof}
+先设 $F_1,\ldots,F_k$ 闭，则 $X-F_i$ 都开。由德摩根律，
+\[
+X-\bigcup_{i=1}^kF_i=\bigcap_{i=1}^k(X-F_i)
+\]
+是有限开集的交，因而开；故并集闭。
+
+对于任意闭集族 $\{F_\alpha\}$，有
+\[
+X-\bigcap_\alpha F_\alpha
+=\bigcup_\alpha(X-F_\alpha),
+\]
+右侧为开集的并，因此开，故左侧的补集（原交集）闭。
+\end{proof}
+
+% --- 原分节：ch19-continuity-metric.tex ---
+% 19.3节（原著第10—13页，PDF物理536—539页）
+\section{度量空间中的连续性}\label{sec:ch19-metric-continuity}
+设 $(X,d)$、$(Y,d')$ 是度量空间，$a\in X$。函数 $f:X\to Y$ 称为在 $a$ 处\emph{连续}，如果任意 $\varepsilon>0$ 都存在 $\delta>0$，使
+\[
+x\in X,\quad d(x,a)<\delta
+\quad\Longrightarrow\quad
+d'(f(x),f(a))<\varepsilon.
+\]
+若在每个 $a\in X$ 处都连续，就称 $f$ 在 $X$ 上连续。对于通常实数度量，这正是微积分中的 $\varepsilon$—$\delta$ 定义。
+
+\noindent\textbf{结论 19.14}\quad 在 $\mathbb R^2$ 上取曼哈顿度量
+$d((x,y),(u,v))=|x-u|+|y-v|$，而值域 $\mathbb R$ 取通常度量 $d'(a,b)=|a-b|$。则
+（i）$f(x,y)=x+y$ 连续；
+（ii）$g(x,y)=|x-y|$ 连续。
+\begin{proof}
+（i）给定 $(x_0,y_0)$ 及 $\varepsilon>0$，取 $\delta=\varepsilon$。若
+$|x-x_0|+|y-y_0|<\delta$，则
+\[
+\begin{aligned}
+d'(f(x,y),f(x_0,y_0))
+&=|(x+y)-(x_0+y_0)|\\
+&\le|x-x_0|+|y-y_0|<\varepsilon.
+\end{aligned}
+\]
+
+（ii）仍取 $\delta=\varepsilon$，由反向三角不等式，
+\begin{align*}
+d'(g(x,y),g(x_0,y_0))
+&=\bigl||x-y|-|x_0-y_0|\bigr|\\
+&\le|(x-y)-(x_0-y_0)|\\
+&\le|x-x_0|+|y-y_0|<\varepsilon.
+\end{align*}
+两函数都在每点连续。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 验证（ii）的关键是将绝对值之差估计为差之绝对值，再利用已知的曼哈顿距离上界。$\delta$ 应在给定 $\varepsilon$ 后选定，而不能由实际点 $(x,y)$ 决定。
+
+\noindent\textbf{例 19.15}\quad 令同一集合 $\mathbb R$ 分别带有离散度量 $d$ 与通常度量 $d'(x,y)=|x-y|$。（i）恒等函数 $f:(\mathbb R,d)\to(\mathbb R,d')$ 连续；（ii）反方向的恒等函数 $g:(\mathbb R,d')\to(\mathbb R,d)$ 不连续。
+\noindent\textbf{解}\quad（i）对每个 $\varepsilon>0$ 取 $\delta=1/2$。若 $d(x,a)<\delta$，离散度量迫使 $x=a$，故
+$d'(f(x),f(a))=0<\varepsilon$。
+
+（ii）固定任意 $a$ 并取 $\varepsilon=1/2$。无论 $\delta>0$ 如何选择，令 $x=a+\delta/2\ne a$，则
+$d'(x,a)=\delta/2<\delta$，但
+$d(g(x),g(a))=1>\varepsilon$。故不连续。\hfill$\diamond$
+
+对函数 $f:X\to Y$，若 $A\subseteq X$，其\emph{像}是
+$f(A)=\{f(x):x\in A\}$；若 $B\subseteq Y$，其\emph{原像}是
+$f^{-1}(B)=\{x\in X:f(x)\in B\}$，不要求 $f$ 存在逆函数。例如对 $f(x)=x^2$，有
+\[
+f((-1,2])=[0,4],\qquad f^{-1}([0,4])=[-2,2].
+\]
+
+连续性的定义还可写成
+\[
+\forall\varepsilon>0\;\exists\delta>0:\quad
+f(S_\delta(a))\subseteq S_\varepsilon(f(a)).
+\]
+这进一步导出使用开集的等价定义。
+
+\noindent\textbf{定理 19.16}\quad 对度量空间 $(X,d)$、$(Y,d')$ 和函数 $f:X\to Y$，$f$ 在整个 $X$ 上连续，当且仅当对 $Y$ 中任意开集 $O$，其原像 $f^{-1}(O)$ 是 $X$ 中的开集。
+\begin{proof}
+先设 $f$ 连续。任取 $Y$ 的开集 $O$。若 $f^{-1}(O)=\varnothing$，它已经开。否则任取 $x\in f^{-1}(O)$，则 $f(x)\in O$。由于 $O$ 开，存在 $\varepsilon>0$ 使
+$S_\varepsilon(f(x))\subseteq O$。由 $f$ 在 $x$ 处连续，存在 $\delta>0$ 使
+\[
+f(S_\delta(x))\subseteq S_\varepsilon(f(x))\subseteq O.
+\]
+因此 $S_\delta(x)\subseteq f^{-1}(O)$，故原像开。
+
+反过来，假设每个开集的原像都开。给定 $a\in X$、$\varepsilon>0$，开球
+$S_\varepsilon(f(a))$ 是 $Y$ 的开集，故
+$f^{-1}(S_\varepsilon(f(a)))$ 是 $X$ 中包含 $a$ 的开集。于是存在 $\delta>0$ 使
+\[
+S_\delta(a)\subseteq f^{-1}(S_\varepsilon(f(a))).
+\]
+这正是 $f$ 在 $a$ 处连续的条件。$a$ 任意，故 $f$ 在整个 $X$ 连续。
+\end{proof}
+
+\noindent\textbf{结论 19.17}\quad 任意两个度量空间之间的常值函数都是连续函数。
+\begin{proof}
+设 $f(x)=c\in Y$。对于 $Y$ 的任意开集 $O$，若 $c\in O$，则 $f^{-1}(O)=X$；若 $c\notin O$，则原像为空集。两者都是 $X$ 中的开集，所以由定理19.16，$f$ 连续。
+\end{proof}
+
+% --- 原分节：ch19-topological-spaces.tex ---
+% 19.4节，在线第13—16页，PDF物理539—542页
+\section{拓扑空间}\label{sec:ch19-topological-spaces}
+定理19.16说明，度量空间之间函数的连续性也可以仅用开集及原像来表述，而不需要在表述中直接出现距离。因此可以考虑抛开度量，只保留开集族，构造更一般的数学结构——\emph{拓扑空间}。
+
+\noindent\textbf{定义（拓扑空间）}\quad 设 $X$ 为非空集合，$\tau\subseteq\mathcal P(X)$ 是 $X$ 的一族子集。若满足：
+\begin{enumerate}
+\item[(T1)] $\varnothing\in\tau$ 且 $X\in\tau$；
+\item[(T2)] 对任意有限个 $O_1,\ldots,O_n\in\tau$，
+$\bigcap_{i=1}^{n}O_i\in\tau$；
+\item[(T3)] 对任意指标集 $I$ 及集合族 $\{O_\alpha\}_{\alpha\in I}\subseteq\tau$，
+$\bigcup_{\alpha\in I}O_\alpha\in\tau$。
+\end{enumerate}
+则称 $\tau$ 是 $X$ 上的一个\emph{拓扑}，$(X,\tau)$ 称为\emph{拓扑空间}。$\tau$ 的元素称为\emph{开集}。这三个条件恰好就是度量空间中已经证明的开集公理。
+
+令
+\[
+\tau_1=\{\varnothing,X\},\qquad\tau_2=\mathcal P(X).
+\]
+两者都是拓扑；前者称为\emph{平凡拓扑}，后者为\emph{离散拓扑}。平凡拓扑只有两个开集，离散拓扑中每个子集都开。任一度量都产生一族满足 T1—T3 的开集，因此每个度量空间都是拓扑空间。然而并非每个拓扑都来自某个度量。
+
+\noindent\textbf{例 19.18}\quad 令
+\[
+X=\{a,b,c\},\qquad
+\tau=\{\varnothing,X,\{a\},\{a,b\},\{a,c\}\}.
+\]
+则 $(X,\tau)$ 是拓扑空间，但不存在度量 $d$ 恰好产生这些开集。
+\noindent\textbf{解}\quad 由直接检查，$\tau$ 对任意并与有限交封闭，包含空集与 $X$，所以是拓扑。
+
+反设存在度量 $d$ 产生该拓扑。令
+$r=\min\{d(a,b),d(b,c)\}>0$。那么以 $b$ 为中心、半径 $r$ 的开球只含 $b$，即
+\[
+S_r(b)=\{b\}.
+\]
+但 $\{b\}\notin\tau$，与开球必开矛盾。因此该拓扑不可度量化。\hfill$\diamond$
+
+\noindent\textbf{结论 19.19}\quad 若 $X$ 为非空集合，固定 $a\in X$，令
+\[
+\tau=\{\varnothing\}\cup\{A\subseteq X:a\in A\}.
+\]
+则 $(X,\tau)$ 是拓扑空间。
+\begin{proof}
+$\varnothing,X\in\tau$。对有限族 $O_1,\ldots,O_n$，若有一个是空集，则其交为空集；否则所有集合都含 $a$，故交也含 $a$。任意并集亦然：若所有集合为空则并为空；否则至少一个集合含 $a$，并也含 $a$。故 T1—T3 成立。
+\end{proof}
+
+\noindent\textbf{结论 19.20（余有限拓扑）}\quad 设 $X$ 非空，令
+\[
+\tau=\{\varnothing\}\cup\{O\subseteq X:X-O\text{ 为有限集}\}.
+\]
+则 $(X,\tau)$ 是拓扑空间。
+\begin{proof}
+若 $X$ 有限，则每个子集的补集有限，$\tau=\mathcal P(X)$，显然是拓扑。现在设 $X$ 无限。空集依定义属于 $\tau$，又 $X-X=\varnothing$ 有限，故 $X\in\tau$。
+
+取有限个 $O_1,\ldots,O_n\in\tau$。若有一个为空，则交为空。否则每个补集 $X-O_i$ 有限，而
+\[
+X-\bigcap_{i=1}^{n}O_i=\bigcup_{i=1}^{n}(X-O_i)
+\]
+为有限集的有限并，故交属于 $\tau$。
+
+最后取任意开集族 $\{O_\alpha\}_{\alpha\in I}$。若它们全空，则并为空。否则选取一个非空 $O_\beta$。因为
+\[
+X-\bigcup_{\alpha\in I}O_\alpha
+=\bigcap_{\alpha\in I}(X-O_\alpha)\subseteq X-O_\beta,
+\]
+右侧有限，左侧亦有限，所以并属于 $\tau$。因此为拓扑。
+\end{proof}
+
+\noindent\textbf{定义（豪斯多夫空间）}\quad 若拓扑空间 $(X,\tau)$ 中任意两个不同点 $a,b$ 都可分别找到开集 $O_a,O_b$，使
+$a\in O_a$、$b\in O_b$ 且 $O_a\cap O_b=\varnothing$，则称该空间为\emph{豪斯多夫空间}，也称\emph{$T_2$ 分离空间}。
+
+\noindent\textbf{推论 19.21}\quad 每个度量空间都是豪斯多夫空间。
+\begin{proof}
+由定理19.7，任意两个不同点都属于两个互不相交的开球，而开球是开集。这恰好满足豪斯多夫分离条件。
+\end{proof}
+
+并非每个拓扑空间都满足这个条件。
+
+\noindent\textbf{例 19.22}\quad 若 $X$ 为无限集，取其余有限拓扑，则 $(X,\tau)$ 不是豪斯多夫空间。
+\noindent\textbf{解}\quad 反设不同的 $a,b\in X$ 分别有不相交的非空开邻域 $O_a,O_b$。因为二者非空而开，补集 $X-O_a$ 和 $X-O_b$ 都有限。但由德摩根律，
+\[
+X=X-(O_a\cap O_b)=(X-O_a)\cup(X-O_b)
+\]
+成为两个有限集的并，因而有限，矛盾。\hfill$\diamond$
+
+% --- 原分节：ch19-continuity-topological.tex ---
+% 原著19.5节，在线第16—18页，PDF物理542—544页
+\section{拓扑空间中的连续性}\label{sec:ch19-topological-continuity}
+定理19.16说明，度量空间之间的函数连续当且仅当每个开集的原像仍为开集。因此对一般拓扑空间，虽然未必可以定义距离，也可直接沿用这一性质作为连续性的定义。
+
+\noindent\textbf{定义（拓扑连续）}\quad 设 $(X,\tau)$、$(Y,\tau')$ 是拓扑空间。函数 $f:X\to Y$ 称为\emph{连续函数}，如果对 $Y$ 的每个开集 $O\in\tau'$，都有
+\[
+f^{-1}(O)\in\tau.
+\]
+
+\noindent\textbf{结论 19.23}\quad 设 $(X,\tau)$、$(Y,\tau')$ 为拓扑空间：
+（i）若 $X$ 取离散拓扑，则任何函数 $f:X\to Y$ 都连续；
+（ii）若 $X$ 取平凡拓扑且 $f:X\to Y$ 满射，则 $f$ 连续当且仅当 $Y$ 也取平凡拓扑。
+\begin{proof}
+（i）任取 $Y$ 的开集 $O$。$f^{-1}(O)$ 是 $X$ 的某个子集，而离散拓扑中每个子集都开，故 $f$ 连续。
+
+（ii）若 $Y$ 取平凡拓扑，则仅有开集 $\varnothing$ 与 $Y$；其原像分别是 $\varnothing$ 与 $X$，都在 $\tau$ 中，所以 $f$ 连续。
+
+反过来，若 $Y$ 有一个既非空也非全集的开集 $O$，由于 $f$ 满射，$f^{-1}(O)$ 也是非空真子集，故不是平凡拓扑中的开集。这与 $f$ 连续矛盾。因此 $Y$ 必取平凡拓扑。
+\end{proof}
+
+\noindent\textbf{结论 19.24}\quad（i）任意拓扑空间上的恒等函数连续；（ii）任意两个拓扑空间之间的常值函数连续。
+\begin{proof}
+（i）设 $i_X:X\to X$ 为恒等函数，则任何开集 $O$ 满足 $i_X^{-1}(O)=O$，因而连续。
+
+（ii）若 $g(x)=c\in Y$，那么对于 $Y$ 的开集 $O$，有
+\[
+g^{-1}(O)=\begin{cases}X,&c\in O,\\\varnothing,&c\notin O.\end{cases}
+\]
+两种原像都在 $\tau$ 中，所以 $g$ 连续。
+\end{proof}
+
+\noindent\textbf{例 19.25}\quad 令
+\[
+X=\{a,b,c\},\qquad
+\tau=\{\varnothing,X,\{a\},\{a,b\},\{a,c\}\}
+\]
+并定义 $f:X\to X$ 为 $f(a)=b,f(b)=c,f(c)=a$。问 $f$ 是否连续？
+\noindent\textbf{解}\quad 开集 $O=\{a\}\in\tau$ 的原像为
+$f^{-1}(O)=\{c\}\notin\tau$，因此 $f$ 不连续。\hfill$\diamond$
+
+除了用开集的原像判别，也可以在每个点处使用邻域的语言。下面先证明一个关于像、原像的引理。
+
+\noindent\textbf{引理 19.26}\quad 若 $f:X\to Y$ 是函数，$B\subseteq Y$，则
+\[
+f(f^{-1}(B))\subseteq B.
+\]
+\begin{proof}
+取 $y\in f(f^{-1}(B))$，则存在 $x\in f^{-1}(B)$ 满足 $f(x)=y$。由 $x\in f^{-1}(B)$ 的定义，$f(x)\in B$，故 $y\in B$。
+\end{proof}
+
+\noindent\textbf{结论 19.27}\quad 设 $f:(X,\tau)\to(Y,\tau')$。则 $f$ 连续，当且仅当：对每个 $x\in X$ 及每个包含 $f(x)$ 的 $Y$ 中开集 $O$，存在包含 $x$ 的 $X$ 中开集 $U$，使
+\[
+f(U)\subseteq O.
+\]
+\begin{proof}
+若 $f$ 连续，任取 $x\in X$ 与开邻域 $O\ni f(x)$，则 $U=f^{-1}(O)$ 是包含 $x$ 的开集。由引理19.26，
+$f(U)=f(f^{-1}(O))\subseteq O$。
+
+反过来，设题述局部条件成立。任取 $Y$ 的开集 $B$。若 $f^{-1}(B)$ 为空集，则它开。否则对于每个 $x\in f^{-1}(B)$，$B$ 为 $f(x)$ 的开邻域，所以有开集 $U_x\ni x$ 满足 $f(U_x)\subseteq B$，从而 $U_x\subseteq f^{-1}(B)$。因此
+\[
+f^{-1}(B)=\bigcup_{x\in f^{-1}(B)}U_x.
+\]
+右侧是开集之并，故 $f^{-1}(B)$ 开。由连续性定义，$f$ 连续。
+\end{proof}
+
+% --- 原分节：ch19-exercises-a.tex ---
+% 原著第19章习题19.1—19.16；PDF物理544—545页
+\section*{第 19 章习题}\addcontentsline{toc}{section}{第 19 章习题}
+\begin{enumerate}
+\item[\textbf{19.1}] 下列每一个表达式均定义在实数集 $\mathbb R$ 上。判断度量的四条性质 M1—M4 中哪些成立，并验证：
+（a）$d(x,y)=y-x$；
+（b）$d(x,y)=(x-y)+(y-x)$；
+（c）$d(x,y)=|x-y|+|y-x|$；
+（d）$d(x,y)=x^2+y^2$；
+（e）$d(x,y)=|x^2-y^2|$；
+（f）$d(x,y)=|x^3-y^3|$。
+\item[\textbf{19.2}] 证明结论19.5，即曼哈顿距离
+$d((x_1,y_1),(x_2,y_2))=|x_1-x_2|+|y_1-y_2|$
+确实是 $\mathbb R^2$ 上的度量。
+\item[\textbf{19.3}] 设 $(X,d)$ 是度量空间。对
+$P_1=(x_1,y_1)$、$P_2=(x_2,y_2)\in X\times X$，定义
+\[
+d'(P_1,P_2)=d(x_1,x_2)+d(y_1,y_2).
+\]
+判断此距离满足度量的哪几条性质。
+\item[\textbf{19.4}] 同样给定 $(X,d)$，定义
+\[
+d^*(P_1,P_2)=
+\sqrt{d(x_1,x_2)^2+d(y_1,y_2)^2}.
+\]
+判断它满足哪几条度量性质。
+\item[\textbf{19.5}] 设集合 $A$ 中有两个不同元素 $a,b$，定义
+\[
+d(x,y)=
+\begin{cases}
+0,&x=y,\\
+1,&\{x,y\}=\{a,b\},\\
+2,&x\ne y,\ \{x,y\}\ne\{a,b\}.
+\end{cases}
+\]
+判断四条度量性质中哪些成立。
+\item[\textbf{19.6}] 设 $(X,d)$ 为度量空间。（a）证明
+\[
+d_1(x,y)=\frac{d(x,y)}{1+d(x,y)}
+\]
+也是 $X$ 上的度量。（b）证明
+\[
+d_2(x,y)=\min\{1,d(x,y)\}
+\]
+也是 $X$ 上的度量。
+\item[\textbf{19.7}] 对 $\mathbb R^2$ 的两点
+$P_1=(x_1,y_1),P_2=(x_2,y_2)$，逐项判断哪些度量公理成立；若是度量，描述相应开球：
+（a）$d(P_1,P_2)=\min\{|x_1-x_2|,|y_1-y_2|\}$；
+（b）$d(P_1,P_2)=\max\{|x_1-x_2|,|y_1-y_2|\}$；
+（c）$d(P_1,P_2)=(|x_1-x_2|+|y_1-y_2|)/2$。
+\item[\textbf{19.8}] 在 $\mathbb R^2$ 的通常欧几里得度量下，证明
+\[
+S=\{(x,y):-1<x<1,\ -1<y<1\}
+\]
+是开集。
+\item[\textbf{19.9}] 设 $\mathbb R^2$ 上 $d$ 为欧几里得度量，
+$d'$ 为曼哈顿度量。证明：（a）$(\mathbb R^2,d)$ 的任意开集在
+$(\mathbb R^2,d')$ 中也开；（b）反过来也成立。
+\item[\textbf{19.10}] 在实数通常度量 $d(x,y)=|x-y|$ 下，判断并验证以下集合是开集、闭集还是两者皆非：
+（a）$(0,1]$；（b）$[0,1]$；
+（c）$(-\infty,1]$；（d）$(0,\infty)$；
+（e）$(0,2)-\{1\}$；（f）$\mathbb Q$；
+（g）无理数集 $\mathbb I$；
+（h）$\{1/n:n\in\mathbb N\}$；
+（i）$\{1/n:n\in\mathbb N\}\cup\{0\}$。
+\item[\textbf{19.11}] 令 $\mathbb R^2$ 取曼哈顿度量，$\mathbb R$ 取通常度量。证明以下两个函数均连续：
+（a）$f(x,y)=(x-y)/2$；
+（b）$g(x,y)=x$。
+\item[\textbf{19.12}] 令 $\mathbb R^2$ 分别取欧几里得度量 $d$ 和离散度量 $d'$。判断并验证原书以下两项陈述：
+（a）恒等函数 $f:(\mathbb R^2,d)\to(\mathbb R^2,d')$ 是连续的；
+（b）恒等函数 $g:(\mathbb R^2,d')\to(\mathbb R^2,d)$ 是不连续的。
+\item[\textbf{19.13}] 设 $X=\{a,b,c,d\}$，判断以下子集族哪些是 $X$ 上的拓扑：
+（a）$\mathcal S_1=\{\varnothing,\{a\},\{a,b\},\{a,c\}\}$；
+（b）$\mathcal S_2=\{\varnothing,X,\{a,b\},\{a,c\}\}$；
+（c）$\mathcal S_3=\{\varnothing,X,\{a\},\{a,b\},\{a,d\},\{a,b,d\}\}$。
+\item[\textbf{19.14}] 证明定理19.12（b），即
+\[
+X-\bigcap_{\alpha\in I}A_\alpha
+=\bigcup_{\alpha\in I}(X-A_\alpha).
+\]
+\item[\textbf{19.15}] 设 $X$ 非空且 $S\subseteq X$，令 $\tau$ 由 $\varnothing$ 和所有包含 $S$ 的 $X$ 的子集组成。证明 $(X,\tau)$ 为拓扑空间。
+\item[\textbf{19.16}] 设 $(X,\tau)$ 为拓扑空间。如果对每个 $x\in X$，单点集 $\{x\}$ 都是开集，证明 $\tau$ 为离散拓扑。
+\end{enumerate}
+
+% --- 原分节：ch19-exercises-b.tex ---
+% 原书第19章习题19.17—19.31；PDF物理546—547页
+\begin{enumerate}
+\item[\textbf{19.17}] 若 $(X,\tau)$ 是拓扑空间且 $X$ 有限，证明该拓扑可由度量产生，当且仅当 $\tau$ 为离散拓扑。
+\item[\textbf{19.18}] （a）设 $a\in X$，令 $\tau$ 由 $X$ 和所有\emph{不含} $a$ 的子集组成，证明 $(X,\tau)$ 是拓扑空间。（b）推广（a）的结论并证明。
+\item[\textbf{19.19}] 设 $X$ 为非空集，$\tau$ 包含 $\varnothing$ 以及全部\emph{补集可数}的 $X$ 的子集。证明 $(X,\tau)$ 是拓扑空间。
+\item[\textbf{19.20}] 设 $a,b,c$ 是豪斯多夫空间 $(X,\tau)$ 中三个不同的点。证明存在两两不交的开集 $O_a,O_b,O_c$，分别包含 $a,b,c$。
+\item[\textbf{19.21}] 已知
+\[
+\tau=\{\varnothing,\mathbb R\}
+\cup\{(a,\infty):a\in\mathbb R\}
+\]
+是 $\mathbb R$ 上的拓扑（无需证明）。说明 $(\mathbb R,\tau)$ 不是豪斯多夫空间。
+\item[\textbf{19.22}] 证明具有离散拓扑的拓扑空间是豪斯多夫空间。
+\item[\textbf{19.23}] 令 $\tau=\{\varnothing\}\cup
+\{S\subseteq\mathbb N:1\in S\}$，
+而 $f:\mathbb N\to\mathbb N$ 是连续的置换。求 $f(1)$。
+\item[\textbf{19.24}] 令 $X=\{a,b,c\}$、
+$\tau=\{\varnothing,X,\{a\},\{a,b\},\{a,c\}\}$。
+求全部连续函数 $f:X\to X$。
+\item[\textbf{19.25}] 设 $(X,\tau_1)$、$(Y,\tau_2)$、$(Z,\tau_3)$ 为拓扑空间，而 $f:X\to Y$、$g:Y\to Z$ 连续。证明复合函数 $g\circ f:X\to Z$ 连续。
+\item[\textbf{19.26}] 设非空集合 $X$ 带有平凡拓扑 $\tau=\{\varnothing,X\}$。证明：如果 $f:X\to X$ 连续，则 $f$ 是常值函数。
+
+\par\noindent\textbf{译校注（原著命题有误）}\quad
+本题保留原书陈述，但其结论一般不成立。
+取 $X=\{0,1\}$ 并赋予平凡拓扑，则恒等映射
+$f=\operatorname{id}_X$ 连续（事实上此拓扑下任意
+$f:X\to X$ 都连续），但并非常值函数。
+一种成立的修订是：\emph{若 $X$ 带平凡拓扑，
+$Y$ 为豪斯多夫空间，则每个连续映射
+$f:X\to Y$ 都是常值函数。}
+因为若 $f(x)\ne f(y)$，可在 $Y$ 中取两个不交的
+开邻域分别包含这两个像点；它们在 $X$ 中的原像
+都是非空开集，在平凡拓扑下只能都等于 $X$，
+与两个原像不交矛盾。
+\item[\textbf{19.27}] 判断下列命题 $S$ 及其所给证明属于：（1）命题真且证明正确；（2）命题真但证明错误；（3）命题假且证明错误。解释原因。
+
+\noindent\textbf{命题 $S$}\quad 设 $X$ 为无限集合，$\tau$ 由 $\varnothing$ 和 $X$ 的所有无限子集组成。则 $(X,\tau)$ 为拓扑空间。
+
+\noindent\textbf{所给证明}\quad 因 $X$ 无限，$X\in\tau$，且 $\varnothing\in\tau$，故满足第一条公理。任取 $O_1,\ldots,O_n\in\tau$。若其中一个为空，则它们的交为空，属于 $\tau$；否则每个 $O_i$ 都无限，故交集无限，也属于 $\tau$。因此满足第二条公理。最后对任意 $\{O_\alpha\}_{\alpha\in I}\subseteq\tau$，若各 $O_\alpha$ 都为空，则并为空；否则其中一个无限，从而并集无限，仍属于 $\tau$。故满足第三条公理，所以 $\tau$ 是拓扑。
+\item[\textbf{19.28}] 结论19.23（i）断言：若 $X$ 取离散拓扑，则每个 $f:X\to Y$ 都连续。考虑下列逆命题与所附「证明」。
+
+\noindent\textbf{逆命题}\quad 若 $X$、$Y$ 为拓扑空间，而且每个函数 $X\to Y$ 都连续，则 $X$ 为离散拓扑。
+
+\noindent\textbf{所给证明}\quad 设每个 $f:X\to Y$ 连续，反设 $X$ 非离散。则存在非开真子集 $S\subseteq X$。令 $T\subseteq Y$ 是开集，取 $a\in T$、$b\notin T$。定义
+\[
+f(x)=\begin{cases}a,&x\in S,\\b,&x\notin S.\end{cases}
+\]
+因为 $T$ 开而 $f^{-1}(T)=S$ 不开，故 $f$ 不连续，矛盾。
+（a）所给证明是否正确？（b）若正确，用「当且仅当」合并原结论和逆命题；若不正确，修改逆命题的假设，使它成为真命题，并附证明。
+\item[\textbf{19.29}] 设 $X$ 至少含两个元素，取 $a\in X$，证明或否定：
+（a）如果 $(X,d)$ 是度量空间，则 $X-\{a\}$ 是开集；
+（b）如果 $(X,\tau)$ 是拓扑空间，则 $X-\{a\}$ 是开集。
+\item[\textbf{19.30}] 判断命题及「证明」属于（1）真且证对；（2）真而证错；（3）假而证错，并解释。
+
+\noindent\textbf{命题 $S$}\quad 在度量空间 $(X,d)$ 中，对任意非空开集 $O$ 及每个 $b\in O$，均存在以 $b$ 为中心的开球 $S_r(b)$，使 $S_r(b)\cap O=\varnothing$。
+
+\noindent\textbf{所给证明}\quad 令
+\[
+r=\min\{d(b,x):x\in O\}.
+\]
+考虑开球 $S_r(b)$。反设 $S_r(b)\cap O\ne\varnothing$，则存在 $y\in S_r(b)\cap O$。由 $y\in S_r(b)$，$d(b,y)<r$；但 $y\in O$，与 $r$ 为 $b$ 到 $O$ 中元素的最小距离矛盾。因此两者不相交。
+\item[\textbf{19.31}] 证明或否定：设 $(X,d)$ 为度量空间。对每个非空开集 $O\subseteq X$，都存在 $b\in O$ 和以 $b$ 为中心的开球 $S_r(b)$，使 $S_r(b)\cap O=\varnothing$。
+\end{enumerate}
+

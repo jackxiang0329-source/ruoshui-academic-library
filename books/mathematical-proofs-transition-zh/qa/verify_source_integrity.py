@@ -125,8 +125,9 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 self.assertTrue((BOOK / relative_path).is_file())
 
     def test_compacted_chapters_are_complete_and_ordered(self):
-        """Check that ten consolidated chapters retain every former section."""
+        """Check that eleven consolidated chapters retain every former section."""
         expected = {
+            19: ("metric-spaces", "open-metric", "continuity-metric", "topological-spaces", "continuity-topological", "exercises-a", "exercises-b"),
             18: ("ordered-completeness", "open-closed", "compactness", "complex-numbers", "de-moivre-euler", "exercises-a", "exercises-b", "exercises-c"),
             17: ("vectors-spaces", "matrices-properties", "subspaces-spans", "independence", "linear-transformations", "exercises"),
             8: ("conjectures-quantifiers", "testing-quantifier-exercises",
@@ -206,7 +207,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         paths += [
             "main.tex",
             "chapters/ch18.tex",
-            "chapters/ch19-exercises-b.tex",
+            "chapters/ch19.tex",
         ]
         for relative_path in paths:
             with self.subTest(path=relative_path):
@@ -281,9 +282,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             )
             self.assertIn(inverse_image, indiscrete_topology)
 
-        source = (
-            BOOK / "chapters/ch19-exercises-b.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(19, "exercises-b")
         self.assertIn(r"\item[\textbf{19.26}]", source)
         self.assertIn("原著命题有误", source)
         self.assertIn(r"f=\operatorname{id}_X", source)
@@ -427,9 +426,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             for q in grid:
                 self.assertGreaterEqual(distance(p, q), 0)  # M1
                 self.assertEqual(distance(p, q), distance(q, p))  # M3
-        exercise = (
-            BOOK / "chapters/ch19-exercises-a.tex"
-        ).read_text(encoding="utf-8")
+        exercise = original_chapter_segment(19, "exercises-a")
         answer = (
             BOOK / "chapters/answers-odd-ch19-a.tex"
         ).read_text(encoding="utf-8")
@@ -461,9 +458,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                         self.assertLessEqual(
                             distance(x, z), distance(x, y) + distance(y, z)
                         )
-        source = (
-            BOOK / "chapters/ch19-exercises-a.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(19, "exercises-a")
         self.assertIn(r"\frac{d(x,y)}{1+d(x,y)}", source)
         self.assertIn(r"\min\{1,d(x,y)\}", source)
 
@@ -502,9 +497,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                     self.assertLessEqual(
                         metric(x, z), metric(x, y) + metric(y, z)
                     )
-        original = (
-            BOOK / "chapters/ch19-exercises-a.tex"
-        ).read_text(encoding="utf-8")
+        original = original_chapter_segment(19, "exercises-a")
         translated = (
             BOOK / "chapters/answers-odd-ch19-a.tex"
         ).read_text(encoding="utf-8")
