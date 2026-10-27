@@ -39,7 +39,7 @@ def scan():
     problems=[]
     for path,s in files:
         name=path.relative_to(BOOK).as_posix()
-        chapter_match=re.search(r"chapters/ch(\d\d)-",name)
+        chapter_match=re.search(r"chapters/ch(\d\d)(?:-|\.tex$)",name)
         ch=int(chapter_match.group(1)) if chapter_match else 0
         by_chapter[ch]["files"]+=1
         by_chapter[ch]["exercises"]+=len(re.findall(r"\\begin\{qexercise\}",s))
