@@ -89,8 +89,7 @@ def check_local_tex_syntax(path, src):
 
 
 MERGED_CHAPTER_2 = {
-    "ch02-b.tex": ["ch02-7.tex","ch02-7-exercises.tex","ch02-8.tex","ch02-8-exercises.tex","ch02-9.tex","ch02-9-exercises.tex","ch02-10.tex","ch02-10-exercises.tex"],
-    "ch02-a.tex": ["ch02-1.tex","ch02-2.tex","ch02-3.tex","ch02-4.tex","ch02-4-exercises.tex","ch02-5.tex","ch02-5-exercises.tex","ch02-6.tex","ch02-6-exercises.tex"],
+    "ch02.tex": ["ch02-1.tex","ch02-2.tex","ch02-3.tex","ch02-4.tex","ch02-4-exercises.tex","ch02-5.tex","ch02-5-exercises.tex","ch02-6.tex","ch02-6-exercises.tex","ch02-7.tex","ch02-7-exercises.tex","ch02-8.tex","ch02-8-exercises.tex","ch02-9.tex","ch02-9-exercises.tex","ch02-10.tex","ch02-10-exercises.tex"],
 }
 
 
@@ -140,6 +139,19 @@ if r"\makeindex" not in main or r"\printindex" not in main:
 if r"\input{chapters/book-index" in main:
     fail("Do not typeset the legacy index of original English page numbers")
 trace_inputs("main.tex")
+# Preserve every original numbered exercise source after the chapter merge.
+chapter2_source = (ROOT / "chapters/ch02.tex").read_text(encoding="utf-8")
+original_parts = re.findall(
+    r"(?m)^% --- BEGIN ORIGINAL (ch02-[^\n]+\.tex) ---$", chapter2_source
+)
+closing_parts = re.findall(
+    r"(?m)^% --- END ORIGINAL (ch02-[^\n]+\.tex) ---$", chapter2_source
+)
+if original_parts != MERGED_CHAPTER_2["ch02.tex"] or closing_parts != original_parts:
+    fail("Chapter 2 provenance markers missing, duplicated or out of order")
+if len(re.findall(r"\\chapter\{", strip_comments(chapter2_source))) != 1:
+    fail("Chapter 2 has missing or duplicated chapter title")
+
 alltex = []
 for folder in ("chapters", "figures"):
     alltex.extend(sorted((ROOT / folder).glob("*.tex")))

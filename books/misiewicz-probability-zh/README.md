@@ -28,8 +28,7 @@
 - `cover-design.tex`：完全由 TikZ 构成的矢量封面
 - `chapters/preface.tex`：前言与致谢、声明
 - `chapters/ch01.tex`、`chapters/ch01-exercises.tex`：第 1 章及 26 道习题
-- `chapters/ch02-{1,2,3}.tex`：第 2 章 2.1—2.3 节、性质及习题 27—50（按原书印刷题号）
-- `chapters/ch02-{4,5,6,7,8,9,10}*.tex`：第 2 章后半部、定理证明、全部习题 51—144
+- `chapters/ch02.tex`：第 2 章 2.1—2.10 节、全部习题 27—144；原17个分节按顺序合并并保留 BEGIN/END ORIGINAL 标记
 - `chapters/ch03-1*.tex`：第 3 章 3.1 节随机变量定义及习题 145—153
 - `chapters/ch03-{2,3,4,5,6,7}*.tex`：第 3 章分布函数、离散/连续/奇异分布、独立性、多维分布及习题 154—222
 - `chapters/ch04-{1,2,3,4,5}*.tex`：第 4 章数学期望的测度论定义与性质，收敛定理、函数的期望、勒贝格--斯蒂尔切斯积分及习题 223—255
@@ -63,3 +62,5 @@
 ## TeX 源码归并（2026-10-27）
 
 原第 9 章 6 份按页拆分的提示/答案源码已合并至 `chapters/ch09-hints.tex`。原来的六组内容仍按主文件顺序存在，以 BEGIN/END ORIGINAL 注释标识，可从 Git 历史定位原文件；`tools/check_translation.py` 已同步检查此单一入口和六个分页标记。这是目录结构优化，不表示新一轮数学或 PDF 终审。
+
+第2章原17个分片现统一在 `chapters/ch02.tex`，`tools/check_translation.py` 按原分节标记恢复逐节题号质检，继续要求题号1—375连续且无缺失。
