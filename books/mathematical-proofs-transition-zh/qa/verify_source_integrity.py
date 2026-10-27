@@ -572,7 +572,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             BOOK / "chapters/ch03.tex"
         ).read_text(encoding="utf-8")
         later = (
-            BOOK / "chapters/ch08-testing-quantifier-exercises.tex"
+            BOOK / "chapters/ch08.tex"
         ).read_text(encoding="utf-8")
         answer = (
             BOOK / "chapters/answers-odd-ch08.tex"
