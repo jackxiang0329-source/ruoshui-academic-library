@@ -2,6 +2,8 @@
 
 📚 **[数学译著中英双语目录（按中文书名、作者、学科查找）](CATALOG.md)**｜[图书元数据](books/catalog.json)
 
+**旧译稿迁移提示（2026-10-27）**：从 `math-book-translations` 导入的 **14 本历史图书仅位于 [迁移工作分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) / [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40)，未合并 `main`**。请看 [14 本逐书入口、696/714 文件核验及 18 份历史 PDF/ZIP 缺件说明](docs/legacy-books-branch-status.md)。不应误认为这些作品已被删除，也不能将草稿迁移标为出版验收完成。
+
 书目索引含现有译著的中英文书名、原著作者、内容简介、翻译与质检进度、源码和 PDF/PR 链接。新书录入 `books/catalog.json` 后运行 `python3 scripts/update_book_catalog.py` 更新目录；独立 CI 检查索引与图书文件夹的一致性。
 
 这是一个用于长期维护数学书籍中文翻译、ElegantBook / LaTeX 排版、插图校对和数学质检的**私有仓库**。
