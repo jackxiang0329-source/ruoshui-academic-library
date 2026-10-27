@@ -88,7 +88,8 @@ def check_local_tex_syntax(path, src):
         fail(f"{path}: unclosed environments: " + ", ".join(env_stack))
 
 
-MERGED_CHAPTER_2 = {
+MERGED_CHAPTER_SOURCES = {
+    "ch03.tex": ["ch03-1.tex","ch03-1-exercises.tex","ch03-2.tex","ch03-2-exercises.tex","ch03-3.tex","ch03-3-exercises.tex","ch03-4.tex","ch03-4-exercises.tex","ch03-5.tex","ch03-6.tex","ch03-6-exercises.tex","ch03-7.tex","ch03-7-exercises.tex"],
     "ch02.tex": ["ch02-1.tex","ch02-2.tex","ch02-3.tex","ch02-4.tex","ch02-4-exercises.tex","ch02-5.tex","ch02-5-exercises.tex","ch02-6.tex","ch02-6-exercises.tex","ch02-7.tex","ch02-7-exercises.tex","ch02-8.tex","ch02-8-exercises.tex","ch02-9.tex","ch02-9-exercises.tex","ch02-10.tex","ch02-10-exercises.tex"],
 }
 
@@ -97,9 +98,9 @@ def read_tex(path):
     full = ROOT / path
     if full.is_file():
         return strip_comments(full.read_text(encoding="utf-8"))
-    if path.startswith("chapters/ch02-"):
+    if re.fullmatch(r"chapters/ch\d\d-[^/]+\.tex", path):
         filename = Path(path).name
-        for bundle, source_names in MERGED_CHAPTER_2.items():
+        for bundle, source_names in MERGED_CHAPTER_SOURCES.items():
             if filename not in source_names:
                 continue
             source = (ROOT / "chapters" / bundle).read_text(encoding="utf-8")
@@ -139,6 +140,20 @@ if r"\makeindex" not in main or r"\printindex" not in main:
 if r"\input{chapters/book-index" in main:
     fail("Do not typeset the legacy index of original English page numbers")
 trace_inputs("main.tex")
+
+for consolidated, fragments in MERGED_CHAPTER_SOURCES.items():
+    bundle = ROOT / "chapters" / consolidated
+    if not bundle.is_file():
+        fail(f"Missing consolidated chapter: {consolidated}")
+        continue
+    content = bundle.read_text(encoding="utf-8")
+    begins = re.findall(r"(?m)^% --- BEGIN ORIGINAL ([^\n]+\.tex) ---$", content)
+    ends = re.findall(r"(?m)^% --- END ORIGINAL ([^\n]+\.tex) ---$", content)
+    if begins != fragments or ends != fragments:
+        fail(f"Missing, duplicated or reordered original sections: {consolidated}")
+    if len(re.findall(r"\\chapter\{", strip_comments(content))) != 1:
+        fail(f"Missing or duplicate chapter title: {consolidated}")
+
 # Preserve every original numbered exercise source after the chapter merge.
 chapter2_source = (ROOT / "chapters/ch02.tex").read_text(encoding="utf-8")
 original_parts = re.findall(
@@ -147,7 +162,7 @@ original_parts = re.findall(
 closing_parts = re.findall(
     r"(?m)^% --- END ORIGINAL (ch02-[^\n]+\.tex) ---$", chapter2_source
 )
-if original_parts != MERGED_CHAPTER_2["ch02.tex"] or closing_parts != original_parts:
+if original_parts != MERGED_CHAPTER_SOURCES["ch02.tex"] or closing_parts != original_parts:
     fail("Chapter 2 provenance markers missing, duplicated or out of order")
 if len(re.findall(r"\\chapter\{", strip_comments(chapter2_source))) != 1:
     fail("Chapter 2 has missing or duplicated chapter title")

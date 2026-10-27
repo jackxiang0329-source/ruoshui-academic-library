@@ -1,0 +1,1103 @@
+% --- BEGIN ORIGINAL ch03-1.tex ---
+% PDF物理页56—60；原书45—49页；第三章3.1节
+\chapter{随机变量及其分布}\index{suijibianliangjifenbu@随机变量及其分布}\label{ch:random-variables}
+\section{随机变量的定义}\index{suijibianliangdingyi@随机变量的定义}\label{sec:random-variable-def}
+前面已经看到，对某些随机试验而言，概率空间的描述可能十分复杂、繁琐。不过，我们通常关心的并非随机试验结果本身，而是与这个结果相对应的某个函数值。例如，同时掷若干枚骰子时点数的总和、彩票的奖金（或损失），以及连续抛硬币时第一次出现正面发生在第几次。
+
+若 $\Omega$ 只有有限多个基本事件，则每个函数 $X:\Omega\to\mathbb R$ 都有这样一个性质：对任意博雷尔集 $B$，我们都能计算集合 $X^{-1}(B)$ 的概率。但当 $\Omega$ 不可数，或者即使 $\Omega$ 可数而事件族 $\mathcal F$ 不是它的整个幂集时，就只能考虑那些对于每个博雷尔集 $B\subseteq\mathbb R$ 都能确定 $P(X^{-1}(B))$ 的函数。满足这一条件的函数称为随机变量。
+
+\noindent\textbf{定义 3.1}\label{def:3-1}
+设函数 $X:\Omega\to\mathbb R$ 定义在概率空间 $(\Omega,\mathcal F,P)$ 上。若对每个 $t\in\mathbb R$，
+\[
+X^{-1}((-\infty,t))
+=\{\omega\in\Omega:X(\omega)<t\}\in\mathcal F,
+\]
+则称 $X$ 为一个\textbf{随机变量}。
+
+下面两个定理给出与此等价的定义。
+
+\noindent\textbf{定理 3.2}\label{thm:3-2}
+设 $X:\Omega\to\mathbb R$。以下四个条件等价：
+\begin{enumerate}[label=(\arabic*)]
+\item $X$ 是随机变量；
+\item 对每个 $t\in\mathbb R$，$\{\omega:X(\omega)\le t\}\in\mathcal F$；
+\item 对每个 $t\in\mathbb R$，$\{\omega:X(\omega)>t\}\in\mathcal F$；
+\item 对每个 $t\in\mathbb R$，$\{\omega:X(\omega)\ge t\}\in\mathcal F$。
+\end{enumerate}
+\begin{proof}
+$\mathcal F$ 为 $\sigma$-域，对可数次集合运算封闭。由
+\[
+\begin{aligned}
+\{\omega:X(\omega)\le t\}
+&=\bigcap_{n=1}^\infty\{\omega:X(\omega)<t+1/n\},\\
+\{\omega:X(\omega)<t\}
+&=\bigcup_{n=1}^\infty\{\omega:X(\omega)\le t-1/n\},
+\end{aligned}
+\]
+可得 (1) 与 (2) 等价。类似地可以证明 (3) 与 (4) 等价。又因
+\[
+\{\omega:X(\omega)\ge t\}
+=\Omega\setminus\{\omega:X(\omega)<t\},
+\]
+所以 (1) 与 (4) 也等价。
+\end{proof}
+
+\noindent\textbf{定理 3.3}\label{thm:3-3}
+函数 $X:(\Omega,\mathcal F,P)\to(\mathbb R,\mathcal B)$ 为随机变量，当且仅当对每个博雷尔集 $B\in\mathcal B$，
+\[
+\{\omega:X(\omega)\in B\}\in\mathcal F. \tag{$*$}
+\]
+
+\begin{proof}
+若条件 $(*)$ 成立，由于半直线 $(-\infty,t)$ 为博雷尔集，$X$ 显然是随机变量。
+
+反之，设 $X$ 是随机变量，定义
+\[
+\mathcal K=\{B\in\mathcal B:
+\{\omega:X(\omega)\in B\}\in\mathcal F\}.
+\]
+按照随机变量的定义，所有半直线 $(-\infty,t)$ 都属于 $\mathcal K$；由定理~3.2，所有 $(-\infty,t]$ 也属于 $\mathcal K$。因
+\[
+\{\omega:a<X(\omega)<b\}
+=\{X<b\}\setminus\{X\le a\}\in\mathcal F,
+\]
+任意开区间 $(a,b)$ 都属于 $\mathcal K$。$\mathbb R$ 的每个开集 $U$ 都是可数个开区间 $I_n$ 的并，并且
+\[
+\{\omega:X(\omega)\in\bigcup_n I_n\}
+=\bigcup_n\{\omega:X(\omega)\in I_n\}\in\mathcal F,
+\]
+故 $\mathcal K$ 包含全部开集。
+
+此外，原像与补集、可数并和可数交可交换：
+\[
+\begin{gathered}
+X^{-1}(B^\mathrm c)=\Omega\setminus X^{-1}(B),\\
+X^{-1}\!\left(\bigcup_n B_n\right)=\bigcup_n X^{-1}(B_n),\qquad
+X^{-1}\!\left(\bigcap_n B_n\right)=\bigcap_n X^{-1}(B_n).
+\end{gathered}
+\]
+因此 $\mathcal K$ 是一个 $\sigma$-域，且包含所有开集，所以包含由开集生成的博雷尔 $\sigma$-域 $\mathcal B$。又按定义 $\mathcal K\subseteq\mathcal B$，故 $\mathcal K=\mathcal B$。
+\end{proof}
+
+回顾：若对任意 $B\in\mathcal B$ 都有 $f^{-1}(B)\in\mathcal F$，则称
+$f:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B)$ 为\textbf{可测函数}。因此每个随机变量都是从 $(\Omega,\mathcal F)$ 到 $(\mathbb R,\mathcal B)$ 的可测函数。但可测函数要被称为“随机变量”，还必须以带有概率测度的空间为定义域。
+
+\noindent\textbf{定理 3.4}\label{thm:3-4}
+若 $X,Y$ 是同一概率空间上的随机变量，则以下函数仍为随机变量：
+\begin{enumerate}[label=(\alph*)]
+\item $aX$，其中 $a\in\mathbb R$；
+\item $X+Y$；
+\item $XY$。
+\end{enumerate}
+
+\begin{proof}
+(a) 若 $a=0$，则 $\{aX<t\}$ 不是空集就是 $\Omega$，因此可测。若 $a\ne0$，则
+\[
+\{aX<t\}=
+\begin{cases}
+\{X<t/a\},&a>0,\\
+\{X>t/a\},&a<0,
+\end{cases}
+\]
+由定理~3.2 均属于 $\mathcal F$。
+
+(b) 有理数集 $\mathbb Q$ 可数且在 $\mathbb R$ 中稠密，故
+\[
+\begin{aligned}
+\{X+Y<t\}
+&=\bigcup_{q\in\mathbb Q}\{X<q,\ q<t-Y\}\\
+&=\bigcup_{q\in\mathbb Q}\bigl(\{X<q\}\cap\{Y<t-q\}\bigr)\in\mathcal F.
+\end{aligned}
+\]
+因此 $X+Y$ 是随机变量。
+
+(c) 先证明 $X^2$ 是随机变量：当 $t\le0$ 时，$\{X^2<t\}=\varnothing$；当 $t>0$ 时，
+\[
+\{X^2<t\}=
+\{X<\sqrt t\}\setminus\{X\le-\sqrt t\}\in\mathcal F.
+\]
+由 (a)、(b)，$X+Y$、$X-Y$ 均为随机变量，故 $(X+Y)^2$、$(X-Y)^2$ 也是随机变量。于是
+\[
+XY=\frac14\bigl((X+Y)^2-(X-Y)^2\bigr)
+\]
+仍为随机变量。
+\end{proof}
+
+\noindent\textbf{定理 3.5}\label{thm:3-5}
+设 $(X_n)$ 是随机变量列，并对每个固定 $\omega\in\Omega$ 满足相应的有限性条件
+\[
+\sup_n X_n(\omega)<\infty,\qquad
+\inf_n X_n(\omega)>-\infty.
+\]
+那么 $X(\omega)=\sup_nX_n(\omega)$ 与
+$Y(\omega)=\inf_nX_n(\omega)$ 分别是随机变量。
+
+\begin{proof}
+定理~3.2 及集合恒等式
+\[
+\left\{\sup_nX_n>t\right\}=\bigcup_n\{X_n>t\},
+\qquad
+\left\{\inf_nX_n<t\right\}=\bigcup_n\{X_n<t\}
+\]
+直接给出结论。
+\end{proof}
+
+\noindent\textbf{推论 3.6}\label{cor:3-6}
+设 $(X_n)$ 为同一概率空间上的实值随机变量列。若对每个
+$\omega\in\Omega$，$\limsup_{n\to\infty}X_n(\omega)$
+是有限实数，则
+\[
+Y(\omega)=\limsup_{n\to\infty}X_n(\omega)
+\]
+是随机变量。类似地，若对每个 $\omega$，
+$\liminf_{n\to\infty}X_n(\omega)$ 是有限实数，则
+\[
+Z(\omega)=\liminf_{n\to\infty}X_n(\omega)
+\]
+也是随机变量。
+
+\begin{proof}
+事实上，即使允许上下极限取扩展实数值，相应函数也可测。对每个
+$t\in\mathbb R$，由有理数的稠密性，
+\[
+\begin{aligned}
+\{Y>t\}
+&=\bigcup_{\substack{q\in\mathbb Q\\q>t}}
+  \bigcap_{m=1}^{\infty}\bigcup_{n\ge m}\{X_n>q\},\\
+\{Z<t\}
+&=\bigcup_{\substack{q\in\mathbb Q\\q<t}}
+  \bigcap_{m=1}^{\infty}\bigcup_{n\ge m}\{X_n<q\}.
+\end{aligned}
+\]
+右端均为可数次可测集合运算的结果，故属于 $\mathcal F$。
+在本推论的逐点有限性假设下，$Y$、$Z$ 取值于 $\mathbb R$，
+由定义~3.1 与定理~3.2 即为随机变量。
+\end{proof}
+
+\noindent\textbf{推论 3.7}\label{cor:3-7}
+设 $X_n$（$n\in\mathbb N$）为同一概率空间上的随机变量。若对每个 $\omega$，极限
+$W(\omega)=\lim_{n\to\infty}X_n(\omega)$ 存在且有限，则 $W$ 仍是随机变量。
+\begin{proof}
+对每个收敛实数列，$\limsup_n a_n=\liminf_n a_n=\lim_n a_n$。于是 $W=\limsup_nX_n=\liminf_nX_n$，由推论~3.6 即得。
+\end{proof}
+% --- END ORIGINAL ch03-1.tex ---
+
+% --- BEGIN ORIGINAL ch03-1-exercises.tex ---
+% PDF物理页60—61；原书49—50页；习题145—153
+\subsection{习题}\label{subsec:ch3-1-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=145,leftmargin=2.8em]
+\item 证明常值函数 $X(\omega)\equiv c$ 在任意概率空间上都是随机变量。
+\item 设 $A,B\in\mathcal F$，指示函数 $\mathbf1_A(\omega)$ 在 $\omega\in A$ 时取 $1$、否则取 $0$。证明对每个 $\omega\in\Omega$，
+\[
+\mathbf1_{A\triangle B}(\omega)
+=\bigl(\mathbf1_A(\omega)-\mathbf1_B(\omega)\bigr)^2.
+\]
+\item 在概率空间 $(\Omega,\mathcal F,P)$ 上，设 $A\in\mathcal F$。证明 $X=\mathbf1_A$ 是随机变量。
+\item 设 $\Omega=[0,1]$，
+$\mathcal F=\{\varnothing,\Omega,[0,\tfrac12),[\tfrac12,1]\}$，
+$P$ 为任意概率测度。记 $\lfloor a\rfloor$ 为实数 $a$ 的整数部分。以下函数哪些是随机变量？
+\[
+\begin{array}{ll}
+\text{(a)}\ X(\omega)=\lfloor\omega+\tfrac34\rfloor,
+&\text{(b)}\ Y(\omega)=\lfloor\omega+\tfrac12\rfloor+2,\\
+\text{(c)}\ Z(\omega)=
+\begin{cases}0,&\omega<1/2,\\1,&\omega\ge1/2,\end{cases}
+&\text{(d)}\ T(\omega)=
+\begin{cases}
+0,&\omega<1/2,\\
+1,&\omega=1/2,\\
+2,&\omega>1/2.
+\end{cases}
+\end{array}
+\]
+\item 若 $X,Y$ 为随机变量，且对每个 $\omega$ 都有 $Y(\omega)\ne0$，证明 $X/Y$ 也是随机变量。
+\item 设 $\mathcal A$ 是 $\Omega$ 上的一个\textbf{原子型 $\sigma$-域}：存在有限或可数个两两不交集合 $A_1,A_2,\ldots$，使 $\bigcup_i A_i=\Omega$ 且
+\[
+\mathcal A=\sigma(\{A_1,A_2,\ldots\}).
+\]
+证明概率空间 $(\Omega,\mathcal A,P)$ 上的每个随机变量都在各个 $A_i$ 上取常值；并证明对任意实数常量 $c_i$，
+\[
+X(\omega)=\sum_{i=1}^{\infty}c_i\mathbf1_{A_i}(\omega)
+\]
+都是随机变量。
+\item 若 $|X|$ 是概率空间上的随机变量，能否推出 $X$ 也为随机变量？
+\item 若 $X,Y$ 都是随机变量，证明
+\[
+\{\omega:X(\omega)=Y(\omega)\}\in\mathcal F.
+\]
+\item 设 $f:\mathbb R\to\mathbb R$ 对博雷尔 $\sigma$-域 $\mathcal B$ 可测，即 $f^{-1}(B)\in\mathcal B$ 对每个 $B\in\mathcal B$ 成立。若 $X$ 为随机变量，证明 $Y=f\circ X$ 也是随机变量。提示：使用定理~3.3。
+\end{enumerate}
+% --- END ORIGINAL ch03-1-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch03-2.tex ---
+% 原著第50--55页（PDF物理第61--66页）; 本书3.2节
+\section{分布与分布函数}\index{fenbuyufenbuhanshu@分布与分布函数}\label{sec:distribution-cdf}
+\noindent\textbf{定义 3.8}\quad 定义在概率空间 $(\Omega,\mathcal F,P)$ 上的随机变量 $X$ 的\textbf{概率分布}，是可测空间 $(\mathbb R,\mathcal B)$ 上的概率测度
+\[
+P_X(B)\stackrel{\mathrm{def}}=P(X^{-1}(B))
+=P\{\omega:X(\omega)\in B\},\qquad B\in\mathcal B.
+\]
+我们有时用 $\mathcal L(X)$ 代替 $P_X$。
+
+\noindent\textbf{注 3.9}\quad 容易证明，$(\mathbb R,\mathcal B)$ 上的任一概率测度 $Q$ 都是某个随机变量的分布。只需取 $\Omega=\mathbb R,\ \mathcal F=\mathcal B,\ P=Q$ 并令 $X(\omega)=\omega$，便有
+\[
+P_X(B)=P\{\omega\in\Omega:X(\omega)\in B\}=Q(B).
+\]
+
+\noindent\textbf{注 3.10}\quad 对定义在同一概率空间上的随机变量 $X,Y$，若
+\[
+P\{\omega:X(\omega)=Y(\omega)\}=1,
+\]
+便称 $X,Y$ \textbf{几乎处处相等}，记为 $X=Y$ a.e.。几乎处处相等的随机变量必具有相同分布。
+
+\noindent\textbf{注 3.11}\quad 分布不能唯一决定随机变量，甚至不能在“几乎处处相等”的意义下唯一决定。举例而言，投掷一枚骰子，若出现偶数点便取 $X=1$，否则取 $X=0$；另令 $Y=1-X$。于是对任意博雷尔集 $B$，
+\[
+P_X(B)=P_Y(B)=\tfrac12\mathbf1_B(1)+\tfrac12\mathbf1_B(0).
+\]
+故 $X,Y$ 同分布；但实际上 $X(\omega)\ne Y(\omega)$ 对所有结果均成立，因而
+\[
+P\{X=Y\}=0.
+\]
+
+
+\noindent\textbf{例 3.12}\quad 假设以 $1000$ 欧元购买某股票。根据此前行情判断，每个月股票价值以概率 $p=0.6$ 上涨 $10\%$，以概率 $1-p=0.4$ 下跌 $10\%$。求三个月后市值 $X$ 的分布，假设各月涨跌相互独立。记 $r=1.1,s=0.9,n=1000$。如果连续上涨三个月，则 $X=nr^3$，概率为 $p^3$；连续下跌则 $X=ns^3$，概率为 $(1-p)^3$；两涨一下与一涨两下的概率分别为 $3p^2(1-p)$ 与 $3p(1-p)^2$。具体分布如下：
+\[
+\begin{array}{c|rrrr}
+k&1331&1089&891&729\\\hline
+P(X=k)&0.216&0.432&0.288&0.064
+\end{array}
+\]
+令 $\delta_x$ 为在单点 $\{x\}$ 集中质量 $1$ 的狄拉克测度，则
+\[
+P_X=0.216\,\delta_{1331}+0.432\,\delta_{1089}
++0.288\,\delta_{891}+0.064\,\delta_{729}.
+\]
+利用已知的伯努利分布，也可以写为
+\[
+P\{X=nr^ks^{3-k}\}=\binom3k p^k(1-p)^{3-k},
+\qquad k=0,1,2,3.
+\]
+
+
+\noindent\textbf{定义 3.13}\quad 若 $X$ 的取值集合是有限集，称其为\textbf{简单随机变量}；若其取值集合至多可数，称其为\textbf{离散随机变量}。
+
+$n$ 次投币得到的正面次数、桥牌一手所含黑桃数，都是简单而离散的随机变量。首次投出正面之前所需的投掷次数则是离散而非简单的随机变量，因为取值可以为任意正整数。
+
+描述随机变量分布的一种重要方法，是使用其\textbf{（累积）分布函数}。
+
+\noindent\textbf{定义 3.14}\quad 随机变量 $X$ 的分布函数是 $F:\mathbb R\to[0,1]$，
+\[
+F(t)=P\{\omega:X(\omega)<t\}
+=P_X((-\infty,t)).
+\]
+许多教材将这里的严格不等式改成 $\leq$。两种约定都可行，但\textbf{本书始终采用严格不等式 $X<t$}，因此本书的分布函数是\textbf{左连续}的，而非更常见约定下的右连续函数。
+
+\noindent\textbf{例 3.15}\quad 投掷两枚均匀硬币，考虑正面数目。令 $X$ 的取值为 $0,1,2$，相应概率为 $1/4,1/2,1/4$。那么
+\[
+\begin{aligned}
+F(t)&=\tfrac14\mathbf1_{(0,\infty)}(t)
++\tfrac12\mathbf1_{(1,\infty)}(t)
++\tfrac14\mathbf1_{(2,\infty)}(t)\\
+&=
+\begin{cases}
+0,&t\leq0,\\
+1/4,&0<t\leq1,\\
+3/4,&1<t\leq2,\\
+1,&t>2.
+\end{cases}
+\end{aligned}
+\]
+其图形为原书图 3.1 所示的阶梯函数。
+\input{figures/ch03-cdf-step}
+
+
+\noindent\textbf{定理 3.16}\quad 若 $F$ 为概率空间 $(\Omega,\mathcal F,P)$ 上随机变量 $X$ 的分布函数，则：
+\begin{enumerate}[label=(\arabic*)]
+\item $F$ 单调不减；
+\item $\lim_{t\to-\infty}F(t)=0,\quad\lim_{t\to\infty}F(t)=1$；
+\item 对任意 $t\in\mathbb R$，$F(t)=\lim_{s\uparrow t}F(s)$，即 $F$ 左连续。
+\end{enumerate}
+\begin{proof}
+若 $s<t$，则 $(-\infty,s)\subseteq(-\infty,t)$，概率测度单调性给出 $F(s)\leq F(t)$。取 $x_n\downarrow-\infty$，事件 $\{X<x_n\}$ 递减趋于空集，由概率测度的从上连续性得 $F(x_n)\to0$；对 $x_n\uparrow\infty$ 同理使用从下连续性，得 $F(x_n)\to1$。最后，若 $x_n\uparrow t$，则 $(-\infty,x_n)\uparrow(-\infty,t)$，故
+\[
+F(t)=P_X\Bigl(\bigcup_n(-\infty,x_n)\Bigr)
+=\lim_nF(x_n).
+\]
+\end{proof}
+
+\noindent\textbf{定理 3.17}\quad 若函数 $F:\mathbb R\to\mathbb R$ 满足定理 3.16 的 (1)--(3)，则 $F$ 是某个随机变量的分布函数。
+\begin{proof}
+原书选择非构造性证明；第 8 章会给出从分布函数构造测度的完整证明。设 $\Omega=(0,1)$，概率取归一化勒贝格测度。定义
+\[
+X(u)=\sup\{t:F(t)\leq u\},\qquad u\in(0,1).
+\]
+此处采用广义逆的约定；由 $F$ 单调性与两端极限，$X(u)$ 有限，且单调。事实上，对任意 $r\in\mathbb R$ 与 $u\in(0,1)$，严格有
+\[
+X(u)<r\quad\Longleftrightarrow\quad u<F(r).
+\]
+若 $u\ge F(r)$，则 $r$ 属于取上确界的集合，故 $X(u)\ge r$。反之，若 $u<F(r)$，由 $F$ 在 $r$ 处左连续，存在 $s<r$ 使 $F(s)>u$；再由单调性知，所有 $t\ge s$ 均不属于取上确界的集合，因此 $X(u)\le s<r$。由此逐点证明上述等价式，不需要额外排除平台区间或边界点。于是
+\[
+P\{X<r\}=P\{u\in(0,1):u<F(r)\}=F(r).
+\]
+故 $X$ 具有分布函数 $F$。
+\end{proof}
+
+\input{figures/ch03-cdf-jump}
+现在考虑 $F$ 的间断点（原书图 3.2）。若 $t_0$ 是间断点，则左连续性与单调性给出
+\[
+F(t_0)=\lim_{t\uparrow t_0}F(t)
+<\lim_{t\downarrow t_0}F(t).
+\]
+令 $t_n\downarrow t_0$。由 $[t_0,t_n)\downarrow\{t_0\}$，
+\[
+P\{X=t_0\}
+=\lim_{n\to\infty}P_X([t_0,t_n))
+=\lim_{n\to\infty}\bigl(F(t_n)-F(t_0)\bigr).
+\]
+所以\textbf{分布函数在点 $t_0$ 的右跳跃恰等于 $P\{X=t_0\}$}。换言之，这个点是 $P_X$ 的原子；若分布函数处处连续，则 $P_X$ 不含原子。
+% --- END ORIGINAL ch03-2.tex ---
+
+% --- BEGIN ORIGINAL ch03-2-exercises.tex ---
+% 原著3.2.1节；习题154--163
+\subsection{习题}\label{subsec:ch3-2-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=154,leftmargin=2.8em]
+\item 设 $\Omega=\{0,1,2,3\}$，$P\{k\}=1/4$。定义
+$X(\omega)=\sin(\pi\omega/2)$，$Y(\omega)=\cos(\pi\omega/2)$。
+求 $X,Y$ 的分布与分布函数，并计算 $P\{X=Y\}$。
+\item 确定所有使下述函数成为某一随机变量分布函数的参数 $(a,b,c)\in\mathbb R^3$：
+\[
+F_1(t)=
+\begin{cases}
+at^2,&t\le0,\\ bt+c,&0<t\le2,\\1,&t>2,
+\end{cases}\qquad
+F_2(t)=\begin{cases}
+0,&t<0,\\a\sin t+b,&0\le t\le\pi/2,\\1,&t>\pi/2.
+\end{cases}
+\]
+\item 设 $\Omega=[0,3]$，$P$ 为归一化勒贝格测度。求下列随机变量的分布函数：
+\[
+X(\omega)=\begin{cases}
+2\omega+1,&0\le\omega\le1,\\
+-\omega^2+2,&1<\omega<2,\\
+3,&2\le\omega\le3,
+\end{cases}
+\quad
+Y(\omega)=\begin{cases}
+-\omega+1,&0\le\omega<1,\\
+\omega^2-1,&1\le\omega\le2,\\
+3\omega,&2<\omega\le3.
+\end{cases}
+\]
+\item 设 $\Omega=[0,1]$，$P$ 为勒贝格测度。求以下随机变量的分布函数：
+(a) $X(\omega)=|2\omega-1|$；(b) $Y(\omega)=\sin^2\omega+\cos^2\omega$；
+(c) 若 $\omega\in\mathbb Q$ 则 $Z(\omega)=1$，否则 $Z(\omega)=0$。
+\item 设 $X$ 的分布函数为 $F$。求 (a) $Y=aX+b$；(b) $Z=aX^2$ 的分布函数。
+\item 证明概率测度的分布函数至多有可数多个间断点。
+\item 是否存在间断点集合在 $\mathbb R$ 中稠密的分布函数？
+\item 若 $X$ 的分布函数连续，证明对任意可数集合 $A\subseteq\mathbb R$，有 $P\{X\in A\}=0$。
+\item 设 $X$ 的分布函数为 $F$。求 $Y=(X+|X|)/2$ 的分布函数。
+\item 设 $F,G$ 是某些随机变量的分布函数。给出 $H(x)=F(G(x))$ 仍是分布函数的充要条件。
+\end{enumerate}
+% --- END ORIGINAL ch03-2-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch03-3.tex ---
+% 原著第56--60页；PDF物理第67--71页
+\section{离散分布回顾}\index{lisanfenbu@离散分布回顾}\label{sec:discrete-laws}
+本节讨论若干重要的离散分布；其中一些前文已见过，首次出现的分布将作较详细的介绍。记 $\mathbf1_A(x)$ 为集合 $A$ 的指示函数，即当 $x\in A$ 时取 $1$，否则取 $0$。
+
+\subsection{单点分布}\index{dandianfenbu@单点分布}
+若存在 $a\in\mathbb R$ 使
+\[
+P\{X=a\}=1,
+\]
+则称 $X$ 具有\textbf{单点分布}。这表明 $X$ 关于 $P$ 几乎处处为常数，却不保证 $X$ 是处处取同一值的常值函数。例如令 $\Omega=[0,1]$ 且 $P$ 为勒贝格测度，取
+\[
+X(\omega)=\begin{cases}a,&\omega\notin\mathbb Q,\\a-1,&\omega\in\mathbb Q.\end{cases}
+\]
+则 $P\{X=a\}=1$，但 $X$ 不是常值函数。其分布及分布函数分别为
+\[
+P_X=\delta_a,\qquad F(t)=\mathbf1_{(a,\infty)}(t).
+\]
+
+\subsection{两点分布}\index{liangdianfenbu@两点分布}
+若 $X$ 只取两个值 $a,b$ 且
+$P\{X=a\}=p=1-P\{X=b\}$，便称为\textbf{两点分布}。此时
+\[
+P_X=p\delta_a+(1-p)\delta_b,\qquad
+F(t)=p\mathbf1_{(a,\infty)}(t)+(1-p)\mathbf1_{(b,\infty)}(t).
+\]
+描述伯努利试验时，通常把成功赋值 $a=1$，失败赋值 $b=0$。
+
+\subsection{二项分布或伯努利分布}\index{erxiangfenbu@二项分布或伯努利分布}
+设 $n\in\mathbb N$、$p\in(0,1)$。若
+\[
+P\{X=k\}=\binom nk p^k(1-p)^{n-k},\qquad k=0,1,\ldots,n,
+\]
+则称 $X$ 服从参数为 $n,p$ 的\textbf{二项分布}，也可以用点质量表示：
+\[
+P_X=\sum_{k=0}^n\binom nkp^k(1-p)^{n-k}\delta_k.
+\]
+它表示 $n$ 次伯努利试验中的成功次数，详见第~2.9~节。
+
+\subsection{多项分布}\index{duoxiangfenbu@多项分布}
+多项分布是二项分布的推广：每次独立试验不是只有成功和失败两种结果，而是有 $k$ 种结果，第 $i$ 种结果出现概率为 $p_i$，且各次试验中这个概率保持不变。令 $X_i$ 计数第 $i$ 类结果发生次数，则当
+$\sum_{i=1}^kp_i=1,\ \sum_{i=1}^kn_i=n$ 时，
+\[
+P\{X_1=n_1,\ldots,X_k=n_k\}
+=\frac{n!}{n_1!\cdots n_k!}\,p_1^{n_1}\cdots p_k^{n_k}.
+\]
+例如，池塘中鳗鱼、拟鲤（roach）和鳊鱼分别占 $20\%$、$25\%$、$55\%$。假设扬（Jan）捕获十条鱼，且每次捕获的鱼种相互独立、概率不变，那么三种鱼的捕获条数构成一个参数为 $n=10$、$k=3$、$p_1=0.2,p_2=0.25,p_3=0.55$ 的多项分布随机向量。
+
+\subsection{泊松分布}\index{bosongfenbu@泊松分布}
+若参数 $\lambda>0$，且
+\[
+P\{X=k\}=e^{-\lambda}\frac{\lambda^k}{k!},
+\qquad k=0,1,2,\ldots,
+\]
+则称 $X$ 具有\textbf{泊松分布}；相应测度
+$P_X=\sum_{k=0}^\infty e^{-\lambda}\lambda^k\delta_k/k!$。
+经验上，它常用于描述时间 $t$ 内电话交换机收到的呼叫次数或某段时间内探测到的放射性粒子数。此时 $\lambda=\lambda_0t$，$\lambda_0$ 称为\textbf{强度}。
+
+\subsection{几何分布}\index{jihefenbu@几何分布}
+设 $p\in(0,1)$，$q=1-p$。若
+\[
+P\{X=k\}=pq^{k-1},\qquad k=1,2,\ldots,
+\]
+则称 $X$ 服从参数为 $p$ 的\textbf{几何分布}。它表示一连串伯努利试验中等待\emph{第一次成功}所需的试验次数。无论 $p$ 是多少，最可能取值都为 $1$。另一种约定把随机变量 $Y$ 定义为第一次成功\emph{之前的失败次数}，于是
+\[
+P\{Y=k\}=pq^k,\qquad k=0,1,2,\ldots.
+\]
+
+\subsection{帕斯卡分布（负二项分布）}\index{pasikafenbu@帕斯卡分布（负二项分布）}
+设 $r\in\mathbb N$、$p\in(0,1)$。若
+\[
+P\{X=k\}=\binom{k-1}{r-1}p^r(1-p)^{k-r},
+\qquad k=r,r+1,\ldots,
+\]
+则称 $X$ 具有参数为 $r,p$ 的\textbf{帕斯卡分布}，即伯努利试验中等待第 $r$ 次成功所需的试验次数。几何分布是 $r=1$ 的特例。
+在上述整数参数模型中，令 $j=k-r$ 表示第 $r$ 次成功之前的失败次数，
+则 $j\in\mathbb N_0$ 且
+\[
+P\{X=r+j\}
+=\frac{\Gamma(r+j)}{\Gamma(r)\Gamma(j+1)}
+p^r(1-p)^j,\qquad j=0,1,2,\ldots.
+\]
+该写法使形状参数可以推广至任意\textbf{实数} $r>0$：
+先定义一个取非负整数值的随机变量 $N$，令
+\[
+P\{N=j\}
+=\frac{\Gamma(r+j)}{\Gamma(r)\Gamma(j+1)}
+p^r(1-p)^j,\qquad j\in\mathbb N_0,
+\]
+再按需要定义移位变量 $X=r+N$。
+由广义二项级数（$0<q=1-p<1$）
+\[
+\sum_{j=0}^{\infty}
+\frac{\Gamma(r+j)}{\Gamma(r)\Gamma(j+1)}q^j
+=(1-q)^{-r}=p^{-r},
+\]
+故上述非负质量之和恰为 $1$。当 $r$ 是正整数时，
+它恢复等待第 $r$ 次成功的帕斯卡分布；
+当 $r$ 非整数时，$X$ 的取值集为
+$r+\mathbb N_0$，只是形式上的实值移位，
+而 $N$ 仍取非负整数值，不能再作“第 $r$ 次成功”的试验解释。
+
+
+
+\subsection{超几何分布}\index{chaojihefenbu@超几何分布}
+设 $M,N,n\in\mathbb N$ 且 $n\le N+M$，其中总体包含 $N$ 个一类对象和 $M$ 个另一类对象；不放回地抽取 $n$ 个。若 $X$ 为第一类对象的数量，则
+\[
+P\{X=k\}
+=\frac{\binom Nk\binom M{n-k}}{\binom{N+M}{n}},
+\]
+其中只对组合数有意义的 $k$ 取值。桥牌中从 13 张黑桃、39 张其他花色共 52 张牌中抽取 13 张，黑桃数便服从该分布；恰有 4 张黑桃时，取 $N=13,M=39,n=13,k=4$。
+% --- END ORIGINAL ch03-3.tex ---
+
+% --- BEGIN ORIGINAL ch03-3-exercises.tex ---
+% 原著3.3.9节；习题164--170
+\subsection{习题}\label{subsec:ch3-3-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=164,leftmargin=2.8em]
+\item 分别求 (a) 两点分布；(b) 几何分布；(c) 伯努利分布的分布函数。
+\item 求参数为 $r,p$ 的帕斯卡分布的最可能取值。
+\item 随机变量 $X$ 表示一手桥牌（13 张牌）中 A 的张数，求 $X$ 的分布。
+\item 设随机变量 $X$ 取值于 $\mathbb N_0=\{0,1,\ldots\}$。证明下列条件等价：(1) $X$ 具有几何分布 $P\{X=k\}=pq^k$，$k\ge0$；(2) 对适当 $n,k$，$P\{X=n+k\mid X\ge k\}=P\{X=n\}$。
+\item 蒂姆想买一款电子游戏，但还差 3 欧元。他每天晚上请求母亲给他 1 欧元，成功概率为 $0.5$。如果今天是星期二且游戏商店只在星期日关门，求他本周稍晚能够买到游戏的概率。
+\item 保罗有 10 枚硬币和两个储蓄罐。他将硬币撒到桌上，把反面朝上的放进第一个小猪储蓄罐，其余放进第二个。求第一个储蓄罐中硬币数 $X$ 的分布。
+\emph{说明：原题未明确十枚硬币是否公平、落地朝向是否相互独立。只有补充“各枚独立且反面朝上的概率均为 $1/2$”时，才能唯一确定 $X\sim\operatorname{Bin}(10,1/2)$；否则题设不足。}
+\item 简认为，掷骰子得到能被 3 整除的点数是成功，抛硬币得到正面也是成功。她随机选择一次掷骰子还是抛硬币，选硬币的概率为 $0.5$。求描述获得第三次成功之前所需试验次数的随机变量 $X$ 的分布。
+\end{enumerate}
+% --- END ORIGINAL ch03-3-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch03-4.tex ---
+% 原著第60--68页；PDF物理第71--79页
+\section{连续型分布}\index{lianxuxingfenbu@连续型分布}\label{sec:continuous-type}
+\noindent\textbf{定义 3.18}\quad 若存在可测、可积函数 $f:\mathbb R\to[0,\infty)$，使得对每个博雷尔集 $B\subseteq\mathbb R$，
+\[
+P_X(B)=P\{X\in B\}=\int_B f(x)\,\mathrm dx,
+\]
+便称随机变量 $X$ 具有\textbf{连续型分布}；函数 $f$ 称为 $X$（或概率测度 $P_X$）的\textbf{概率密度函数}。
+
+由 $P_X(\mathbb R)=1$ 知
+\[
+\int_{-\infty}^{\infty}f(x)\,\mathrm dx=1,
+\qquad
+F(t)=\int_{-\infty}^t f(x)\,\mathrm dx.
+\]
+因此连续型分布函数必为连续函数；反之，\emph{分布函数连续不一定意味着具有概率密度}，因为还存在奇异分布，第~3.5~节将予以说明。
+
+\noindent\textbf{定理 3.19}\quad 设 $F$ 为某随机变量的连续分布函数，并假设导函数 $f=F'$ 除勒贝格零测集外处处存在，且
+\[
+\int_{-\infty}^{\infty}f(x)\,\mathrm dx=1.
+\]
+那么 $f$ 是 $F$ 对应概率分布的密度函数。
+\begin{proof}
+由 $F$ 的单调性知 $f\ge0$ 几乎处处。对 $a<b$，根据法图引理和差商，
+\[
+\begin{aligned}
+\int_a^b f(x)\,\mathrm dx
+&=\int_a^b\liminf_{h\downarrow0}
+\frac{F(x+h)-F(x)}h\,\mathrm dx\\
+&\le\liminf_{h\downarrow0}
+\int_a^b\frac{F(x+h)-F(x)}h\,\mathrm dx\\
+&\le F(b)-F(a).
+\end{aligned}
+\]
+其中最后一步可利用 $F$ 的连续性与积分原函数的中值定理得到。故
+\[
+\int_{-\infty}^t f(x)\,\mathrm dx\le F(t),\qquad
+\int_t^\infty f(x)\,\mathrm dx\le1-F(t).
+\]
+由于总积分等于 $1$，第二式等价于
+$\int_{-\infty}^t f(x)\,\mathrm dx\ge F(t)$。两式合并可得
+$F(t)=\int_{-\infty}^t f(x)\,\mathrm dx$。
+\end{proof}
+
+\subsection{区间上的均匀分布}\index{junyunfenbu@区间上的均匀分布}
+参数为 $a<b$ 的均匀分布具有密度
+\[
+f(x)=\begin{cases}(b-a)^{-1},&a\le x\le b,\\0,&\text{其余},\end{cases}
+\]
+它就是区间 $[a,b]$ 上的归一化勒贝格测度。若 $[c,d]\subseteq[a,b]$，则
+\[
+P\{X\in[c,d]\}=\frac{d-c}{b-a}.
+\]
+
+\subsection{指数分布}\index{zhishufenbu@指数分布}
+若 $X$ 的密度为
+\[
+f(x)=\begin{cases}\lambda e^{-\lambda x},&x>0,\\0,&x\le0,\end{cases}
+\qquad\lambda>0,
+\]
+则称 $X$ 具有参数为 $\lambda$ 的\textbf{指数分布}。这种随机变量以概率 $1$ 取正值；我们也说它的支持在非负半轴上。
+
+\subsection{伽马分布}\index{gamafenbu@伽马分布}
+参数为 $p,b>0$ 的伽马分布记为 $\Gamma(p,b)$，其密度为
+\[
+f(x)=\begin{cases}
+\dfrac{b^p}{\Gamma(p)}x^{p-1}e^{-bx},&x>0,\\
+0,&x\le0.
+\end{cases}
+\]
+其中 $\Gamma$ 函数由下式定义：
+\[
+\Gamma(p)=\int_0^\infty x^{p-1}e^{-x}\,\mathrm dx,\qquad p>0.
+\]
+我们有 $\Gamma(1)=\Gamma(2)=1$，分部积分得到
+\[
+\Gamma(p+1)=p\Gamma(p),
+\]
+因而 $\Gamma(n+1)=n!$（$n\in\mathbb N$）。此外
+\[
+\int_0^\infty x^{p-1}e^{-bx}\,\mathrm dx=\frac{\Gamma(p)}{b^p}.
+\]
+$\Gamma(1,b)$ 就是参数为 $b$ 的指数分布。原书图 3.3 比较了若干不同参数下的伽马密度。
+
+\subsection{贝塔分布}\index{beitafenbu@贝塔分布}
+参数为 $p,q>0$ 的贝塔分布记为 $\mathrm{Be}(p,q)$，定义在区间 $[0,1]$ 上，密度为
+\[
+f(x)=
+\begin{cases}
+\dfrac{\Gamma(p+q)}{\Gamma(p)\Gamma(q)}\,
+x^{p-1}(1-x)^{q-1},&0<x<1,\\
+0,&x\le0\text{ 或 }x\ge1.
+\end{cases}
+\]
+其名称来自贝塔函数
+\[
+B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},
+\qquad p,q>0.
+\]
+原书图 3.4 比较了 $\mathrm{Be}(1,2)$、$\mathrm{Be}(2,2)$、$\mathrm{Be}(1,1)$ 等密度曲线。
+
+\subsection{柯西分布}\index{kexifenbu@柯西分布}
+若 $a>0$、$m\in\mathbb R$，且密度为
+\[
+f(x)=\frac a{\pi\bigl(a^2+(x-m)^2\bigr)},
+\]
+则称 $X$ 服从参数为 $a,m$ 的\textbf{柯西分布}。参数 $a$ 称为尺度参数，$m$ 是对称中心。因此
+\[
+P\{X<m\}=P\{X>m\}=\tfrac12.
+\]
+原书图 3.5 给出了几个参数下的柯西密度。
+
+\subsection{正态分布（高斯分布）}\index{zhengtaifenbu@正态分布（高斯分布）}
+若随机变量 $X$ 的密度为
+\[
+f(x)=\frac1{\sqrt{2\pi}\sigma}
+\exp\!\left(-\frac{(x-m)^2}{2\sigma^2}\right),
+\qquad m\in\mathbb R,\quad\sigma>0,
+\]
+则称其具有参数为 $m,\sigma$ 的\textbf{正态分布}（高斯分布），记为 $N(m,\sigma)$。原书图 3.6 比较了不同 $\sigma$ 下的正态密度；图形以 $m$ 为对称中心。
+
+密度积分等于 $1$ 并非显然，因为 $e^{-x^2/2}$ 没有初等原函数。不过利用二重积分和极坐标可得到
+\[
+\begin{aligned}
+\left(\int_{-\infty}^{\infty}e^{-x^2/2}\,\mathrm dx\right)^2
+&=\iint_{\mathbb R^2}e^{-(x^2+y^2)/2}\,\mathrm dx\,\mathrm dy\\
+&=2\pi\int_0^\infty re^{-r^2/2}\,\mathrm dr=2\pi.
+\end{aligned}
+\]
+故
+\[
+\int_{-\infty}^{\infty}e^{-x^2/2}\,\mathrm dx=\sqrt{2\pi}.
+\]
+再作变量代换 $y=(x-m)/\sigma$，便证明一般正态密度的归一化。
+
+标准正态分布 $N(0,1)$ 的分布函数记为
+\[
+\Phi(t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^t e^{-x^2/2}\,\mathrm dx.
+\]
+由于密度关于 $0$ 对称，
+\[
+\Phi(-t)=1-\Phi(t).
+\]
+$\Phi$ 不可用初等函数表示；本书附录提供其数值表。正态分布在概率论和数理统计中占有重要地位。通俗地说，许多独立微小随机作用之和在适当条件下会接近正态分布；严格结果将在第 7 章讨论。
+% --- END ORIGINAL ch03-4.tex ---
+
+% --- BEGIN ORIGINAL ch03-4-exercises.tex ---
+% 原著3.4.7节；习题171--183
+\subsection{习题}\label{subsec:ch3-4-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=171,leftmargin=2.8em]
+\item $X$ 服从参数为 $\lambda>0$ 的指数分布。求 $Y=\lambda^{-1}X$ 的分布。
+\item $X$ 具有伽马分布 $\Gamma(b,p)$，其中 $b,p>0$。求 $Y=b^{-1}X$ 的分布。
+\emph{说明：原著第67页确实写作 $\Gamma(b,p)$；
+本书 $\Gamma(a,c)$ 的首参数是形状、次参数是速率，
+故此题并无记号顺序错误。由变量替换，}
+\[
+f_Y(y)=b\,f_X(by)
+=\frac{(bp)^b}{\Gamma(b)}\,y^{b-1}e^{-bpy},
+\qquad y>0.
+\]
+\emph{因此 $Y\sim\Gamma(b,bp)$。此结论按原题字面求得，
+不应把参数擅自调换为 $\Gamma(p,b)$。}
+\item $X$ 服从参数为 $a>0,m\in\mathbb R$ 的柯西分布。求 $Y=a^{-1}(X-m)$ 的分布。
+\item 分别求以下分布的分布函数：（a）区间 $[a,b]$ 上的均匀分布；（b）指数分布；（c）对称柯西分布。
+\item 设 $X$ 是具有处处正的密度 $f$、分布函数 $F$ 的连续型随机变量。求下列随机变量的密度：
+(a) $Y=aX+b$；(b) $Z=aX^2$；(c) $W=F(X)$。
+\emph{说明：原题未限定 $a$。当 $a=0$ 时，(a)、(b) 均退化为常值随机变量，不存在相对于勒贝格测度的概率密度；求密度的要求应限于 $a\ne0$，退化情形须单独说明。}
+\item $X$ 的伽马分布参数为 $p=17,b=77$。求 $Y=\cos^2 X+\sin^2 X$ 的分布。
+\item $X$ 在 $[0,1]$ 上均匀分布。求 $Y=\lambda^{-1}\ln X$ 的分布。
+\emph{说明：原题没有说明 $\lambda$ 的范围；至少应要求 $\lambda\ne0$，否则 $\lambda^{-1}$ 无定义。若按常见指数分布参数理解，则还应指定 $\lambda>0$。}
+\item 证明若 $X$ 在 $[-\pi/2,\pi/2]$ 上均匀分布，则 $Y=\tan X$ 具有对称柯西分布。
+\item $X$ 服从正态分布 $N(m,\sigma)$。证明当 $a\ne0$ 时，$Y=aX+b$ 也具有正态分布，并求参数。
+\item $X$ 服从参数 $\lambda=4$ 的指数分布。求 $Y=\sqrt X$ 的分布函数。$Y$ 是否绝对连续？若是，求其密度。
+\item 一等腰三角形的一个顶点位于原点，长为 $1$ 的一条边位于 $OX$ 轴非负部分；另一条长为 $1$ 的边从原点沿与 $OX$ 轴成随机角 $\alpha$ 的方向出发。若 $\alpha$ 在 $[0,2\pi]$ 上均匀分布，求第三条边长的密度。
+\item 从正方形 $K=[0,1]\times[0,1]$ 随机选点 $\omega=(x,y)$。若 $x^2+y^2\le1$，定义 $X(\omega)=x^2+y^2$；否则令 $X(\omega)$ 等于 $(x,y)$ 到正方形最近一条边的距离。求 $X$ 的分布。$X$ 是否为连续型随机变量？
+\item $X$ 具有正态分布 $N(m,\sigma)$。求 $Y=h(X)$ 的分布，其中
+\[
+\text{(a) }\ h(x)=\frac x{|x|},\qquad
+\text{(b) }\ h(x)=\begin{cases}
+ca,&x>a,\\cx,&-a\le x\le a,\\-ca,&x<-a.
+\end{cases}
+\]
+\emph{说明：(a) 中 $h(0)$ 未定义，但正态分布满足 $P(X=0)=0$，可任意补定义而不影响 $Y$ 的分布；(b) 的分段条件通常需 $a\ge0$ 才互不冲突，原题未给出该范围。}
+\end{enumerate}
+% --- END ORIGINAL ch03-4-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch03-5.tex ---
+% 原著第68--70页，PDF物理第79--81页
+\section{随机变量类型的完整分类}\index{suijibianliangfenlei@随机变量类型的完整分类}\label{sec:complete-types}
+离散随机变量、连续型随机变量及其混合并未涵盖全部随机变量。过去概率论教材经常忽略第三种类型，即\textbf{奇异分布}，因为它们被认为不会出现在现实建模中。然而现在我们知道，这类分布可能出现在股票行情、大气现象、环境污染过程以及臭氧洞扩展的模型中。因此，本书也讨论奇异分布。
+
+\index{qiyifenbu@奇异分布}\noindent\textbf{定义 3.20}\quad 若存在不可数集合 $A\subseteq\mathbb R$，满足勒贝格测度 $\lambda_1(A)=0$，并且
+\[
+P\{X\in A\}=1,\qquad P\{X=x\}=0\quad(\forall x\in A),
+\]
+则称随机变量 $X$ 的分布是\textbf{奇异分布}。典型的集合 $A$ 是康托集。
+
+\index{kangtuohanshu@康托函数}\noindent\textbf{例 3.21（康托函数）}\quad 康托函数是一个连续但不绝对连续的函数：它处处连续，几乎处处导数为零，却在区间 $[0,1]$ 上从 $0$ 增加到 $1$。它又被称作康托三进制函数、勒贝格函数、勒贝格奇异函数、康托--维塔利函数，以及“魔鬼阶梯”等。我们可以把它解释为奇异测度的分布函数。
+
+康托函数 $c:[0,1]\to[0,1]$ 可按如下算法得到：
+\begin{enumerate}[label=(\arabic*)]
+\item 将 $x$ 写成三进制小数；
+\item 若三进制展开含数字 $1$，把第一个 $1$ \emph{之后}的所有数码换成 $0$；
+\item 把余下所有数码 $2$ 换成 $1$；
+\item 将所得数码串解释为二进制小数，其值就是 $c(x)$。
+\end{enumerate}
+例如，
+\[
+\tfrac14=(0.020202\ldots)_3
+\longmapsto(0.010101\ldots)_2=\tfrac13,
+\]
+而
+\[
+\tfrac15=(0.01210121\ldots)_3
+\longmapsto(0.01000\ldots)_2=\tfrac14.
+\]
+
+等价地，记康托集为 $C$。若 $x\in C$，可选取仅由数码 $0,2$ 构成的三进制表示
+\[
+x=\sum_{n=1}^\infty\frac{2a_n}{3^n},\quad a_n\in\{0,1\},
+\qquad c(x)=\sum_{n=1}^\infty\frac{a_n}{2^n}.
+\]
+
+
+若 $x\in[0,1]\setminus C$，则定义
+\[
+c(x)=\sup\{c(y):y\le x,\ y\in C\}.
+\]
+由康托集及函数的单调性，这一定义给出 $0\le c(x)\le1$。康托函数连续且单调不减，其图像又称魔鬼阶梯。把函数扩张为
+\[
+F_c(t)=
+\begin{cases}0,&t\le0,\\c(t),&0<t\le1,\\1,&t>1,\end{cases}
+\]
+便得到一个奇异概率分布的分布函数。
+
+我们最关心的是下述分解定理。
+
+\index{lebegefenjie@勒贝格分解}\noindent\textbf{定理 3.22（概率分布的三部分分解）}\quad
+设 $P$ 为 $\mathbb R$ 上的 Borel 概率测度。存在原子型概率测度
+$P_{\rm at}$、具有勒贝格密度的概率测度 $P_{\rm ct}$ 和奇异连续概率测度
+$P_{\rm si}$，以及非负常数 $c_1,c_2,c_3$，使得
+\[
+P=c_1P_{\rm at}+c_2P_{\rm ct}+c_3P_{\rm si},
+\qquad c_1+c_2+c_3=1.
+\]
+允许某些系数为零；当系数为零时，相应概率测度的选取不影响等式。
+这里的“奇异连续”同时要求与勒贝格测度互奇异且不含单点原子，
+不能仅以“奇异”代替这两个条件。
+
+\begin{proof}
+记 $\lambda_1$ 为实直线上的勒贝格测度。集合
+\[
+D=\{x\in\mathbb R:P(\{x\})>0\}
+\]
+至多可数。对任意 Borel 集 $B$，令
+\[
+A(B)=\sum_{x\in D\cap B}P(\{x\}),\qquad
+c_1=A(\mathbb R)\in[0,1].
+\]
+由可列可加性，$A(B)\le P(B)$，故
+$P_0=P-A$ 是非负有限 Borel 测度，且
+$P_0(\{x\})=0$ 对所有 $x\in\mathbb R$ 成立。
+
+对有限测度 $P_0$ 与 $\lambda_1$ 应用\textbf{经典勒贝格分解定理}，
+存在非负可积函数 $f$ 及非负有限测度 $\nu$，满足
+\[
+P_0(B)=\int_B f(x)\,\mathrm dx+\nu(B)
+\quad(B\in\mathcal B(\mathbb R)),\qquad
+\nu\perp\lambda_1.
+\]
+由于两项非负且都不超过 $P_0$，它们也均无单点原子。
+因此 $\nu$ 若不为零，归一化后正是奇异连续概率测度。
+更明确地，存在 Lebesgue 零测集 $N$ 使
+$\nu(\mathbb R\setminus N)=0$；若 $\nu(\mathbb R)>0$，
+因 $\nu$ 无单点原子，该集合 $N$ 必为不可数集，
+符合定义~3.20 所要求的奇异分布条件。
+
+令
+\[
+c_2=\int_{\mathbb R}f(x)\,\mathrm dx,\qquad
+c_3=\nu(\mathbb R)=1-c_1-c_2.
+\]
+当 $c_1,c_2,c_3$ 中相应系数为正时，分别定义
+\[
+P_{\rm at}=\frac{A}{c_1},\qquad
+P_{\rm ct}(B)=\frac1{c_2}\int_B f(x)\,\mathrm dx,\qquad
+P_{\rm si}=\frac{\nu}{c_3}.
+\]
+这些都是所需类型的概率测度。若某个系数为零，
+对应的概率测度可任取该类型的一个实例
+（例如单点分布、标准正态分布或康托分布）。
+将 $P=A+f\lambda_1+\nu$ 代入即得分解式。
+
+为与原著按分布函数构造的写法对应，注意本书采用
+\[
+F(x)=P((-\infty,x))
+\]
+这一\textbf{左连续}约定，其在 $x$ 处的跳跃量是
+$F(x+)-F(x)=P(\{x\})$。扣除原子部分所得
+\[
+G(x)=F(x)-A((-\infty,x))=P_0((-\infty,x))
+\]
+连续且非减。由有限测度的勒贝格微分定理，
+$G'(x)=f(x)$ 对 $\lambda_1$-几乎处处的 $x$ 成立；因此
+\[
+\int_{-\infty}^{z}G'(x)\,\mathrm dx
+=\int_{-\infty}^{z}f(x)\,\mathrm dx
+\le G(z)\le F(z).
+\]
+原著通过 $G'$ 构造的正是上面的绝对连续部分；
+其剩余测度的\emph{非负性和奇异性}来自已明确引用的测度分解定理，
+而不能仅由此积分不等式推出。
+\end{proof}
+% --- END ORIGINAL ch03-5.tex ---
+
+% --- BEGIN ORIGINAL ch03-6.tex ---
+% 原著第71--73页，PDF物理第82--84页
+\section{随机变量的独立性}\index{suijibianliangdulixing@随机变量的独立性}\label{sec:independent-rvs}
+\noindent\textbf{定义 3.23}\quad 若对任意博雷尔集 $B_1,\ldots,B_n\in\mathcal B$，
+\[
+P\{X_1\in B_1,\ldots,X_n\in B_n\}
+=\prod_{j=1}^nP\{X_j\in B_j\},
+\]
+则称随机变量 $X_1,\ldots,X_n$\textbf{相互独立}。
+
+显然，如果 $X_1,\ldots,X_n$ 相互独立，则任意子组 $X_{s_1},\ldots,X_{s_k}$（下标互异）也相互独立。下面的定理说明：对互相独立的随机变量分别作可测变换，仍可得到互相独立的随机变量。
+
+\noindent\textbf{定理 3.24}\quad 设随机变量 $X_1,\ldots,X_n$ 相互独立，$\varphi_j:\mathbb R\to\mathbb R$ 均为博雷尔可测函数。则 $Y_j=\varphi_j(X_j)$（$j=1,\ldots,n$）相互独立。
+\begin{proof}
+对任意博雷尔集 $B_1,\ldots,B_n$，$\varphi_j^{-1}(B_j)$ 也为博雷尔集。因此
+\[
+\begin{aligned}
+P\{Y_1\in B_1,\ldots,Y_n\in B_n\}
+&=P\{X_1\in\varphi_1^{-1}(B_1),\ldots,X_n\in\varphi_n^{-1}(B_n)\}\\
+&=\prod_{j=1}^nP\{X_j\in\varphi_j^{-1}(B_j)\}
+=\prod_{j=1}^nP\{Y_j\in B_j\}.
+\end{aligned}
+\]
+\end{proof}
+
+\noindent\textbf{定理 3.25}\quad 设 $X_1,\ldots,X_{n+m}$ 相互独立。若
+$\varphi:\mathbb R^n\to\mathbb R$ 与 $\psi:\mathbb R^m\to\mathbb R$ 为博雷尔可测函数，则
+\[
+Y_1=\varphi(X_1,\ldots,X_n),\qquad
+Y_2=\psi(X_{n+1},\ldots,X_{n+m})
+\]
+也相互独立。
+\begin{proof}
+对任意博雷尔集 $A,B\subseteq\mathbb R$，令
+$C=\varphi^{-1}(A)\subseteq\mathbb R^n$、
+$D=\psi^{-1}(B)\subseteq\mathbb R^m$。只需证明
+\[
+\begin{aligned}
+&P\{(X_1,\ldots,X_n)\in C,\ (X_{n+1},\ldots,X_{n+m})\in D\}\\
+&\qquad =
+P\{(X_1,\ldots,X_n)\in C\}
+P\{(X_{n+1},\ldots,X_{n+m})\in D\}.
+\end{aligned}
+\]
+当 $C$ 与 $D$ 都是由一维博雷尔集组成的直积矩形时，上式直接来自 $X_i$ 的相互独立性。固定一个 $D$，令 $\mathcal K_D$ 为使该式成立的 $C$ 的集合族。利用有限测度的性质，可以验证 $\mathcal K_D$ 对补集、可数不交并封闭，并含全部可测矩形，故是包含全部可测矩形的 $\sigma$-域。由这些矩形生成 $\mathcal B(\mathbb R^n)$，得对固定矩形 $D$ 的所有博雷尔 $C$ 成立。同样固定任意 $C$ 再对 $D$ 重复这个论证，便得到结论。
+\end{proof}
+% --- END ORIGINAL ch03-6.tex ---
+
+% --- BEGIN ORIGINAL ch03-6-exercises.tex ---
+% 原著3.6.1节；习题184--197
+\subsection{习题}\label{subsec:ch3-6-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=184,leftmargin=2.8em]
+\item 证明：如果某随机变量 $X$ 与定义在同一概率空间上的\emph{任意}随机变量独立，则存在常数 $c$ 使 $P\{X=c\}=1$。
+\item 设 $\Omega\subseteq\mathbb R$。在什么条件下，随机变量 $X$ 与 $\sin X$ 独立？
+\item 独立随机变量 $X,Y$ 同分布，密度为 $f$。求 $Z=\max(X,Y)$ 和 $U=\min(X,Y)$ 的密度。
+\item 独立随机变量 $X,Y,Z$ 同分布，密度为 $f$。求顺序统计量
+\[
+U_1=\min(X,Y,Z),\quad U_3=\max(X,Y,Z),\quad
+U_2\text{ 为剩余的中间值}
+\]
+的分布。（原书习题标题把 $U_3$ 印为 $U_2$，按正文定义更正。）
+\item 独立随机变量 $X,Y$ 的分布函数分别为 $F,G$。求
+(a) $\max(X,Y)$；(b) $\min(X,Y)$；
+(c) $\max(2X,Y)$；(d) $\min(X^3,Y)$ 的分布函数。
+\item $X_1,X_2,\ldots$ 独立同分布，$P\{X_i=0\}=P\{X_i=1\}=1/2$。求 $Y=\sum_{i=1}^\infty X_i/2^i$ 的分布。
+\item $X,Y$ 独立且都在 $[-1,1]$ 上均匀分布。求 $Z=X+Y$ 的分布。
+\item $X_1,X_2,\ldots$ 独立且在 $[0,1]$ 上均匀分布。对 $\lambda>0$，求
+\[
+X=\inf\{n:\prod_{k=1}^n X_k<e^{-\lambda}\}
+\]
+的分布。
+\item 设 $X_n$ 为 $n$ 个独立 $[0,1]$ 均匀分布随机变量的和，$F_n$ 是其分布函数。证明
+\[
+F_{n+1}(x)=\int_{x-1}^{x}F_n(y)\,\mathrm dy.
+\]
+\item $X,Y$ 相互独立，都服从参数为 $\lambda>0$ 的指数分布。求 $Z=X+Y$ 的分布。
+\item $X,Y$ 相互独立，都服从参数为 $\lambda>0$ 的指数分布。求 $Z=X/Y$ 的分布。
+\item $N,X_1,X_2,\ldots$ 相互独立；$N$ 服从几何分布 $P\{N=n\}=pq^{n-1}$（$n\ge1$），每个 $X_k$ 都服从指数分布 $\Gamma(1,a)$。证明 $Y=\sum_{k=1}^N X_k$ 仍服从指数分布。
+\item $X$ 服从标准正态分布，$Y$ 与 $X$ 独立且在 $[a,b]$ 上均匀分布。求 $Z=X+Y$ 的密度。
+\item $X,Y$ 相互独立，且同分布密度为 $f(x)=1/(\pi\cosh x)$。求 $Z=X+Y$ 的密度。
+\end{enumerate}
+% --- END ORIGINAL ch03-6-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch03-7.tex ---
+% 原著第74--80页；PDF物理第85--91页
+\section{多维随机变量与分布}\index{duoweisuijibianliang@多维随机变量与分布}\label{sec:multivariate}
+\noindent\textbf{定义 3.26}\quad 函数
+$X:(\Omega,\mathcal F,P)\to\mathbb R^n$ 称为\textbf{$n$ 维随机向量}或\textbf{$n$ 维随机变量}，如果对每个博雷尔集 $B\subseteq\mathbb R^n$，
+\[
+\{\omega:(X_1(\omega),\ldots,X_n(\omega))\in B\}\in\mathcal F.
+\]
+随机向量 $X=(X_1,\ldots,X_n)$ 的概率分布，是 $(\mathbb R^n,\mathcal B(\mathbb R^n))$ 上的概率测度
+\[
+P_X(B)=P\{(X_1,\ldots,X_n)\in B\}.
+\]
+容易看出，若 $X$ 是随机向量，则每个坐标 $X_i$ 都是随机变量。为方便起见，我们重点考虑二维随机向量。
+
+先设 $(X,Y)$ 的分布是离散的，$X$ 的可能取值为 $x_1,\ldots,x_n$，$Y$ 的可能取值为 $y_1,\ldots,y_m$；设
+\[
+p_{ij}=P\{X=x_i,Y=y_j\}.
+\]
+二维分布可由一个矩阵 $(p_{ij})$ 描述，并满足 $p_{ij}\ge0$、$\sum_{i,j}p_{ij}=1$：
+\[
+\begin{array}{c|cccc|c}
+X\backslash Y&y_1&y_2&\cdots&y_m&\\\hline
+x_1&p_{11}&p_{12}&\cdots&p_{1m}&p_{1\cdot}\\
+x_2&p_{21}&p_{22}&\cdots&p_{2m}&p_{2\cdot}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+x_n&p_{n1}&p_{n2}&\cdots&p_{nm}&p_{n\cdot}\\\hline
+&p_{\cdot1}&p_{\cdot2}&\cdots&p_{\cdot m}&1
+\end{array}
+\]
+由联合分布得到的单个坐标的分布称为\textbf{边缘分布}：
+\[
+p_{i\cdot}=P(X=x_i)=\sum_{j=1}^m p_{ij},
+\qquad
+p_{\cdot j}=P(Y=y_j)=\sum_{i=1}^n p_{ij}.
+\]
+这些概率分别是分布矩阵的行和与列和。条件概率为
+\[
+P(X=x_i\mid Y=y_k)=\frac{p_{ik}}{p_{\cdot k}},
+\qquad
+P(Y=y_k\mid X=x_i)=\frac{p_{ik}}{p_{i\cdot}},
+\]
+其中条件事件的概率必须非零。两个离散随机变量 $X,Y$ 独立，当且仅当
+\[
+p_{ij}=p_{i\cdot}p_{\cdot j}\quad\text{对所有 }i,j.
+\]
+
+\noindent\textbf{定义 3.27}\quad 随机向量 $X=(X_1,\ldots,X_n)$ 的分布函数是
+\[
+F(t_1,\ldots,t_n)=P\{X_1<t_1,\ldots,X_n<t_n\},
+\qquad(t_1,\ldots,t_n)\in\mathbb R^n.
+\]
+仍然采用本书的严格不等号约定。
+
+若存在可积非负函数 $f:\mathbb R^2\to[0,\infty)$，使对每个博雷尔集 $B\subseteq\mathbb R^2$，
+\[
+P\{(X,Y)\in B\}=\iint_B f(x,y)\,\mathrm dx\,\mathrm dy,
+\]
+则称 $(X,Y)$ 具有\textbf{连续型联合分布}，$f$ 称为二维密度。在相应正则条件下，二维分布函数满足
+$\partial^2F/\partial x\partial y=f$ 几乎处处。
+
+若联合密度为 $f$，则边缘分布函数
+\[
+F_X(t)=\int_{-\infty}^t\int_{\mathbb R}f(x,y)\,\mathrm dy\,\mathrm dx,
+\]
+从而边缘密度
+\[
+f_X(x)=\int_{\mathbb R}f(x,y)\,\mathrm dy,\qquad
+f_Y(y)=\int_{\mathbb R}f(x,y)\,\mathrm dx.
+\]
+可见联合分布有密度时，各边缘分布也有密度；反过来则不成立。例如取具有密度 $f$ 的随机变量 $X$，向量 $(X,X)$ 全部集中在对角线
+$D=\{(x,y):x=y\}$ 上。因该直线在 $\mathbb R^2$ 中面积为零，联合分布不可能具有二维勒贝格密度，尽管两个边缘分布都有密度。
+
+\noindent\textbf{定理 3.28}\quad 设 $F_{X,Y}$ 是随机向量 $(X,Y)$ 的联合分布函数，$F_X,F_Y$ 为边缘分布函数，则
+\[
+X,Y\text{ 独立}\quad\Longleftrightarrow\quad
+F_{X,Y}(t,s)=F_X(t)F_Y(s)
+\quad(\forall t,s).
+\]
+如 $(X,Y)$ 有联合密度 $f$，而 $X,Y$ 的密度分别为 $f_X,f_Y$，则独立的充要条件是
+\[
+f(x,y)=f_X(x)f_Y(y)\quad\text{几乎处处}.
+\]
+
+\noindent\textbf{定义 3.29}\quad 若独立随机变量 $X,Y$ 的分布分别为 $\mu,\nu$，则其和 $X+Y$ 的分布称为 $\mu$ 与 $\nu$ 的\textbf{卷积}，记为
+\[
+\mathcal L(X+Y)=\mu*\nu.
+\]
+若 $X,Y$ 分别具有密度 $f,g$，则
+\[
+\begin{aligned}
+P\{X+Y<t\}
+&=\iint_{x+y<t}f(x)g(y)\,\mathrm dx\,\mathrm dy\\
+&=\int_{-\infty}^t\int_{\mathbb R}f(x-y)g(y)\,\mathrm dy\,\mathrm dx,
+\end{aligned}
+\]
+从而卷积密度为
+\[
+(f*g)(x)=\int_{\mathbb R}f(x-y)g(y)\,\mathrm dy.
+\]
+
+最后考虑条件密度。原书使用均匀连续性与均匀可积性等较强的假设，为直观说明条件 $Y=y$ 下的 $X$ 的密度；在边缘密度 $f_Y(y)>0$ 时公式为
+\[
+f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{\int_{\mathbb R}f(u,y)\,\mathrm du}.
+\]
+若分母为零，可以按约定令其为零（条件分布只需对几乎所有 $y$ 指定）。可以考虑先把条件改为 $y-\varepsilon<Y<y+\varepsilon$，计算
+\[
+P(X\in B\mid y-\varepsilon<Y<y+\varepsilon)
+=
+\frac{\int_B\int_{y-\varepsilon}^{y+\varepsilon}f(x,v)\,\mathrm dv\,\mathrm dx}
+{\int_{\mathbb R}\int_{y-\varepsilon}^{y+\varepsilon}f(x,v)\,\mathrm dv\,\mathrm dx},
+\]
+随后令 $\varepsilon\to0$，从而理解上述条件密度公式。
+% --- END ORIGINAL ch03-7.tex ---
+
+% --- BEGIN ORIGINAL ch03-7-exercises.tex ---
+% 原著3.7.1节；习题198--222
+\subsection{习题}\label{subsec:ch3-7-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=198,leftmargin=2.8em]
+\item 二维随机变量 $(X,Y)$ 的非零点质量满足
+\[
+P(X=1,Y=1)=P(X=1,Y=2)=P(X=2,Y=2)=1/3.
+\]
+求二维分布矩阵、二维分布函数及各边缘分布函数，并判断 $X,Y$ 是否独立。
+\item 设随机变量 $X,Y$ 相互独立，且
+\[
+P(X=1)=0.5,\quad P(X=2)=P(X=3)=0.25;
+\quad
+P(Y=0)=0.5,\quad P(Y=1)=P(Y=2)=0.25.
+\]
+求 $(X,Y)$ 的联合分布。
+\item 二维密度为
+\[
+f(x,y)=\begin{cases}e^{-x-y},&x>0,y>0,\\0,&\text{其余}.\end{cases}
+\]
+计算 $P(1<X<2,1<Y<2)$、$P(X+Y>2)$、$P(X>3\mid Y<1)$。求联合分布函数与边缘分布函数，判断 $X,Y$ 是否独立。
+\item 是否存在常数 $C$ 使
+\[
+f(x,y)=\begin{cases}Cy^2\cos x,&\pi/2<x<\pi,\ 0<y<2,\\0,&\text{其余}\end{cases}
+\]
+成为二维概率密度？若存在，求边缘密度。
+\item 设 $\alpha,\beta$ 为随机变量，使二次方程
+$x^2+\alpha x+\beta=0$ 的两个实根可相互独立地从 $[-1,1]$ 中取值，求 $\alpha,\beta$ 的分布。（按原书上下文理解两个根均匀取值。）
+\item $X,Y$ 独立且同服从参数 $\alpha>0$ 的指数分布。求下列随机变量的分布函数和密度：
+\[
+\begin{array}{lll}
+\text{(a)}\ S=\max(X,Y^3),&\text{(b)}\ T=X+Y,&\text{(c)}\ U=3+2X,\\
+\text{(d)}\ V=|X-Y|,&\text{(e)}\ W=X^2,&\text{(f)}\ Z=X/Y.
+\end{array}
+\]
+\item $X$ 分别服从（a）柯西分布；（b）指数分布。令与 $X$ 独立的符号随机变量 $\varepsilon$ 满足 $P(\varepsilon=1)=p,\ P(\varepsilon=-1)=1-p$（$0<p<1$）。求 $Y=X\varepsilon$ 的分布函数及密度。
+\item 设 $(X,Y)$ 具有联合密度 $f(x,y)$，求 (a) $Z=X+Y$；(b) $U=X-Y$；(c) $W=XY$；(d) $V=X/Y$ 的分布函数及密度，再求 $X,Y$ 独立时相应密度。对商要求 $P(Y=0)=0$。（原著将此条件误印为 $P(Y=0)=1$；商具有概率分布需要按 $P(Y=0)=0$ 理解。）
+\item $(X,Y)$ 的密度为 $f(x,y)$。求 $Z=X/(X+Y)$ 的分布函数与密度，再在 $X,Y$ 独立时计算。式中分母为零的情形需另行规定。
+\item $X,Y$ 相互独立，同服从 $\lambda=2$ 的指数分布。对 $t>0$ 求 $P(X<Y<t)$。
+\item $X,Y$ 相互独立，且具有相同密度 $f$。计算 $P(X>Y)$。
+\item $X,Y$ 独立，均具有参数 $p\in(0,1)$ 的离散几何分布。求 $Z=X+Y$ 的分布。
+\item 独立泊松随机变量 $X,Y$ 的参数分别为 $\lambda_1,\lambda_2$。求 $Z=X+Y$ 的分布。
+\item 某就业服务机构一小时内收到 $k$ 名求职者的概率是 $e^{-\lambda}\lambda^k/k!$（$\lambda>0$）。每位来访者找到工作的概率为 $p$，求上午十至十一点之间恰好 $n$ 人找到工作的概率。
+\item $X,Y$ 独立；$X$ 服从参数 $\lambda$ 的指数分布，$Y$ 在 $[0,h]$ 上均匀分布。求 (a) $Z=X+Y$；(b) $W=X-Y$ 的密度。
+\item 随机变量 $X$ 具有真正的两点分布。证明它不能表示为两个非退化且相互独立的随机变量之和。\emph{注：要求两个加数均非退化是必要的；若允许其中一个为常数，则 $X=X+0$ 就构成反例。}
+\item $X$ 分别以概率 $p_1,p_2,p_3$ 取 $-1,0,1$，其中 $p_1p_2p_3>0$、$p_1+p_2+p_3=1$。问这三个数应满足什么条件，才能将 $X$ 写成两个相互独立且同分布的随机变量之和？
+\item 证明两个离散分布的卷积仍是离散分布。
+\item 证明若独立的 $X,Y$ 至少有一个具有连续型分布，则 $X+Y$ 具有连续型分布。
+\item 设 $X,Y$ 独立，分别服从 $\Gamma(p,a)$ 和 $\Gamma(q,a)$。求 $Z=X+Y$ 的分布。
+\item $X,Y$ 独立，在区间 $[a,b]$ 和 $[c,d]$ 上均匀分布，其中 $0<a<b<c<d$。求 $Z=X+Y$ 的分布。
+\item 三维随机向量 $(X,Y,Z)$ 的密度为
+\[
+f(x,y,z)=\begin{cases}6(1+x+y+z)^{-4},&x,y,z>0,\\0,&\text{其余}.\end{cases}
+\]
+求 $W=X+Y+Z$ 的分布。
+\item 证明：若 $X,Y$ 独立同服从参数为 $1$ 的指数分布，则 $Z=X+Y$ 和 $W=X/Y$ 独立。
+\item 证明：若 $X,Y$ 独立同服从 $N(0,\sigma)$，则 $Z=X^2+Y^2$ 与 $W=X/Y$ 独立。
+\item 证明：若 $X,Y$ 独立，分别服从 $\Gamma(p,a)$ 与 $\Gamma(q,a)$，则 $Z=X+Y$ 和 $W=X/Y$ 独立。
+\end{enumerate}
+% --- END ORIGINAL ch03-7-exercises.tex ---
+
