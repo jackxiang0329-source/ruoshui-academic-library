@@ -6,9 +6,10 @@ Finite cases do not replace infinite-domain proofs or source-line human review.
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
+from source_fragments import original_text
 
 ROOT=Path(__file__).resolve().parent.parent
-C5=[(ROOT/"chapters"/f"ch05-{n}.tex").read_text(encoding="utf8")
+C5=[original_text(f"ch05-{n}.tex")
     for n in ("1","2","3","4","5","tips","exercises-1","exercises-2")]
 C6=[(ROOT/"chapters"/f"ch06-{n}.tex").read_text(encoding="utf8")
     for n in ("1","2","3","tips","exercises")]

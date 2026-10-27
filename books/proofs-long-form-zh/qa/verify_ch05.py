@@ -3,6 +3,7 @@
 from itertools import product
 from pathlib import Path
 from math import sqrt
+from source_fragments import original_text, check_consolidated
 import re
 
 BASE = Path(__file__).resolve().parent.parent
@@ -36,9 +37,8 @@ def laws(p, q, r):
     )
 
 def verify():
-    for f in PARTS:
-        assert f.is_file(), f
-    source = "\n".join(f.read_text(encoding="utf-8") for f in PARTS)
+    check_consolidated(5)
+    source = "\n".join(original_text(f.name) for f in PARTS)
     assert len(re.findall(r"\\begin\{qexercise\}", source)) == 28
     results = re.findall(
         r"\\begin\{(?:definition|example|notation|theorem|outline|proposition)\}",
