@@ -91,6 +91,31 @@ def original_chapter_segment(chapter: int, filename: str) -> str:
     raise AssertionError(f"Missing old TeX section: {label}")
 
 
+def original_answer_segment(chapter: int, part: str) -> str:
+    """Return the exact original answer fragment from a compact chapter."""
+    original_name = f"answers-odd-ch{chapter:02d}-{part}.tex"
+    path = BOOK / "chapters" / original_name
+    if path.is_file():
+        return path.read_text(encoding="utf-8")
+    combined = (BOOK / f"chapters/answers-odd-ch{chapter:02d}.tex").read_text(
+        encoding="utf-8"
+    )
+    marks = list(re.finditer(
+        r"(?m)^% --- 原答案文件：(answers-odd-ch\d\d-[a-d]\.tex) ---$",
+        combined,
+    ))
+    expected = [f"answers-odd-ch{chapter:02d}-{p}.tex"
+                for p in ANSWER_PARTS[chapter]]
+    assert [m.group(1) for m in marks] == expected, (
+        "Answer fragment missing, duplicated or reordered", chapter
+    )
+    for i, mark in enumerate(marks):
+        if mark.group(1) == original_name:
+            end = marks[i + 1].start() if i + 1 < len(marks) else len(combined)
+            return combined[mark.end():end]
+    raise AssertionError(f"Missing original answer fragment: {original_name}")
+
+
 def original_topic_index_pages() -> list[str]:
     """Recover the original five index pages from the consolidated file."""
     text = (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
@@ -185,10 +210,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         for chapter, expected in ORIGINAL_ODD_ANSWER_NUMBERS.items():
             found: list[int] = []
             for part in ANSWER_PARTS[chapter]:
-                source_path = (
-                    BOOK / f"chapters/answers-odd-ch{chapter:02d}-{part}.tex"
-                )
-                content = source_path.read_text(encoding="utf-8")
+                content = original_answer_segment(chapter, part)
                 for number_chapter, number in TEX_ITEM.findall(
                     source_lines(content)
                 ):
@@ -197,13 +219,36 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             with self.subTest(chapter=chapter):
                 self.assertEqual(found, expected)
 
+    def test_consolidated_odd_answers_preserve_source_order(self):
+        expected = {
+            6: "ab", 7: "ab", 10: "ab", 12: "ab",
+            13: "ab", 14: "ab", 15: "ab",
+            16: "ab", 17: "ab", 18: "abcd", 19: "ab",
+        }
+        main = source_lines((BOOK / "main.tex").read_text(encoding="utf-8"))
+        refs = TEX_INPUT.findall(main)
+        for chapter, parts in expected.items():
+            with self.subTest(chapter=chapter):
+                name = f"answers-odd-ch{chapter:02d}.tex"
+                source = (BOOK / "chapters" / name).read_text(encoding="utf-8")
+                found = re.findall(
+                    r"(?m)^% --- 原答案文件：(answers-odd-ch\d\d-[a-d]\.tex) ---$",
+                    source,
+                )
+                self.assertEqual(
+                    found,
+                    [f"answers-odd-ch{chapter:02d}-{p}.tex" for p in parts],
+                )
+                self.assertEqual(refs.count(f"chapters/{name}"), 1)
+                good, reason = balanced_tex(source)
+                self.assertTrue(good, reason)
+                for old_name in found:
+                    self.assertFalse((BOOK / "chapters" / old_name).exists())
+
     def test_recent_answer_and_backmatter_tex_is_structurally_balanced(self):
         paths = SOURCE_BACKMATTER_FILES.copy()
         for chapter, parts in ANSWER_PARTS.items():
-            paths.extend(
-                f"chapters/answers-odd-ch{chapter:02d}-{part}.tex"
-                for part in parts
-            )
+            paths.append(f"chapters/answers-odd-ch{chapter:02d}.tex")
         paths += [
             "main.tex",
             "chapters/ch18.tex",
@@ -352,9 +397,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             [is_topology(family) for family in families],
             [False, False, True],
         )
-        contents = (
-            BOOK / "chapters/answers-odd-ch19-a.tex"
-        ).read_text(encoding="utf-8")
+        contents = original_answer_segment(19, "a")
         self.assertIn(r"\item[\textbf{19.13}]", contents)
 
     def test_18_37_complex_quadratic_roots(self):
@@ -399,9 +442,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         U = set()
         self.assertTrue(S.issubset(U))
         self.assertTrue(S.isdisjoint(U))
-        source = (
-            BOOK / "chapters/answers-odd-ch18-c.tex"
-        ).read_text(encoding="utf-8")
+        source = original_answer_segment(18, "c")
         self.assertIn(r"\item[\textbf{18.65}]", source)
         self.assertIn(r"若 $S=\varnothing$", source)
         self.assertIn(r"$V=\mathbb R$", source)
@@ -427,9 +468,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 self.assertGreaterEqual(distance(p, q), 0)  # M1
                 self.assertEqual(distance(p, q), distance(q, p))  # M3
         exercise = original_chapter_segment(19, "exercises-a")
-        answer = (
-            BOOK / "chapters/answers-odd-ch19-a.tex"
-        ).read_text(encoding="utf-8")
+        answer = original_answer_segment(19, "a")
         self.assertIn(
             r"\min\{|x_1-x_2|,|y_1-y_2|\}", exercise
         )
@@ -498,9 +537,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                         metric(x, z), metric(x, y) + metric(y, z)
                     )
         original = original_chapter_segment(19, "exercises-a")
-        translated = (
-            BOOK / "chapters/answers-odd-ch19-a.tex"
-        ).read_text(encoding="utf-8")
+        translated = original_answer_segment(19, "a")
         self.assertIn(r"\item[\textbf{19.5}]", original)
         self.assertIn(r"\{x,y\}=\{a,b\}", original)
         self.assertIn("译校补证（非原书提示）", translated)
@@ -601,9 +638,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             self.assertNotIn("本中文译稿", content)
 
     def test_source_note_not_confused_with_original_19_31(self):
-        content = (BOOK / "chapters/answers-odd-ch19-b.tex").read_text(
-            encoding="utf-8"
-        )
+        content = original_answer_segment(19, "b")
         self.assertIn("译校补证（非原书原文）", content)
         self.assertIn("原著提示", content)
 
