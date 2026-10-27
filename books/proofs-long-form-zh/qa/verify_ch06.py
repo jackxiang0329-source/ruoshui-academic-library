@@ -2,6 +2,7 @@
 """Chapter 6 regression: finite checks and TeX source structure, not a proof assistant."""
 from itertools import product
 from pathlib import Path
+from source_fragments import original_text, check_consolidated
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,9 +12,10 @@ FILES = [ROOT / "chapters" / filename for filename in FILENAMES]
 
 
 def source_check():
+    check_consolidated(6)
     texts = []
     for path in FILES:
-        source = path.read_text(encoding="utf-8")
+        source = original_text(path.name)
         stack = []
         for kind, name in re.findall(r"\\(begin|end)\{([A-Za-z*]+)\}", source):
             if kind == "begin":

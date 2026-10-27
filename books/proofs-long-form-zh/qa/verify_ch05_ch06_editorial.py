@@ -11,7 +11,7 @@ from source_fragments import original_text
 ROOT=Path(__file__).resolve().parent.parent
 C5=[original_text(f"ch05-{n}.tex")
     for n in ("1","2","3","4","5","tips","exercises-1","exercises-2")]
-C6=[(ROOT/"chapters"/f"ch06-{n}.tex").read_text(encoding="utf8")
+C6=[original_text(f"ch06-{n}.tex")
     for n in ("1","2","3","tips","exercises")]
 
 def implies(p,q):return not p or q
