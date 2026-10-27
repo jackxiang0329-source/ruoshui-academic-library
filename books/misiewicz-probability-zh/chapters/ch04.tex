@@ -1,0 +1,584 @@
+% --- BEGIN ORIGINAL ch04-1.tex ---
+% 原著第81--85页；PDF物理第92--96页
+\chapter{随机变量的数学期望}\index{shuxueqiwang@随机变量的数学期望}\label{ch:expected-value}
+\section{简单随机变量的数学期望}\index{jiandansuijibianliangqiwang@简单随机变量的数学期望}\label{sec:expect-simple}
+考虑一种简单的赌博：投掷一枚普通六面骰子，若掷出六点，玩家赢得 $a$ 欧元；否则每次损失 $b$ 欧元。平均而言，他应期待赢得多少？在经典彩票 Totolotek 中，人们从 49 个号码中选出 6 个；虽然不中的概率很大，但命中的号码越多，赢得的奖金也越高。如何理解这种赌局的平均收益？
+
+概率理论产生之初就有人研究这一问题。有关“数学希望”（mathematical hope）的记录可追溯到 18 世纪初；后来也称为\textbf{平均值}、\textbf{期望值}或\textbf{数学期望}。我们先定义简单随机变量的期望。
+
+设 $(\Omega,\mathcal F,P)$ 是概率空间，$X:\Omega\to\mathbb R$ 是简单随机变量。于是存在有限个实数 $x_1,\ldots,x_n$ 和两两不交的事件 $A_1,\ldots,A_n\in\mathcal F$，满足
+\[
+\bigcup_{k=1}^n A_k=\Omega,\qquad
+X(\omega)=\sum_{k=1}^n x_k\mathbf1_{A_k}(\omega).
+\]
+定义
+\[
+EX\stackrel{\mathrm{def}}=\sum_{k=1}^n x_kP(A_k).
+\]
+有时也记为 $\int_\Omega X(\omega)P(\mathrm d\omega)$ 或 $\int_\Omega X\,\mathrm dP$，以强调数学期望是对概率测度 $P$ 的积分。
+
+\noindent\textbf{引理 4.1}\quad 简单随机变量的期望是良定义的，即与所选简单函数表示无关。
+\begin{proof}
+设 $X=\sum_{k=1}^n x_k\mathbf1_{A_k}
+=\sum_{j=1}^m y_j\mathbf1_{B_j}$，两组集合各自构成 $\Omega$ 的有限可测划分。因为
+\[
+A_k=\bigcup_{j=1}^m(A_k\cap B_j),
+\]
+且当 $A_k\cap B_j\ne\varnothing$ 时有 $x_k=y_j$，所以
+\[
+\begin{aligned}
+\sum_{k=1}^n x_kP(A_k)
+&=\sum_{k=1}^n\sum_{j=1}^m x_kP(A_k\cap B_j)\\
+&=\sum_{j=1}^m\sum_{k=1}^n y_jP(A_k\cap B_j)
+=\sum_{j=1}^m y_jP(B_j).
+\end{aligned}
+\]
+\end{proof}
+
+\noindent\textbf{注 4.2}\quad 可选取 $A_k=\{\omega:X(\omega)=x_k\}$，于是若
+$p_k=P\{X=x_k\}$，有
+\[
+EX=\sum_{k=1}^n x_kp_k,\qquad
+EX^r=\sum_{k=1}^n x_k^rp_k\quad(r\in\mathbb N).
+\]
+例如，先前骰子赌局的期望收益为 $(a-5b)/6$。若 $X$ 是掷出点数，则 $EX=(1+2+3+4+5+6)/6=3.5$。
+
+\noindent\textbf{例 4.3}\quad
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $X$ 具有参数 $N,M,n$ 的超几何分布，则
+\[
+P\{X=k\}
+=\frac{\binom Nk\binom M{n-k}}{\binom{N+M}{n}},\quad
+EX=\sum_{k=0}^{n}kP(X=k).
+\]
+利用组合恒等式 $k\binom Nk=N\binom{N-1}{k-1}$ 和范德蒙德恒等式，得到
+\[
+EX=\frac{N}{\binom{N+M}{n}}
+\sum_{k=1}^{n}\binom{N-1}{k-1}\binom M{n-k}
+=\frac{nN}{N+M}.
+\]
+\item 设 $\Omega=[0,1]$，$P$ 为勒贝格测度，令 $X(\omega)=1$ 当 $\omega$ 为有理数、否则 $X(\omega)=0$。由于有理数可数且每个单点的测度为零，
+\[
+EX=P(\mathbb Q\cap[0,1])=0.
+\]
+该 $X$ 不能按通常黎曼积分定义积分：每个非退化小区间中既有有理数也有无理数，因而所有下和为 $0$、上和为 $1$。这体现了关于测度的积分与黎曼积分的区别。
+\end{enumerate}
+
+\noindent\textbf{引理 4.4}\quad 设 $X,Y$ 为简单随机变量，则：
+\begin{enumerate}[label=(\arabic*)]
+\item $X=\mathbf1_A$ 时 $EX=P(A)$；
+\item $X\ge0$ 时 $EX\ge0$；
+\item 对任意 $a,b\in\mathbb R$，$E(aX+bY)=aEX+bEY$；
+\item $X\ge Y$ 时 $EX\ge EY$；
+\item $|EX|\le E|X|$；
+\item 若 $X,Y$ 独立，则 $E(XY)=EX\,EY$。
+\end{enumerate}
+\begin{proof}
+(1)、(2) 由定义直接得到，(4) 来自 (2)、(3)。
+对 (3)，写成 $X=\sum_kx_k\mathbf1_{A_k}$、$Y=\sum_jy_j\mathbf1_{B_j}$，以有限分割 $A_k\cap B_j$ 为共同细化，则
+\[
+\begin{aligned}
+E(aX+bY)
+&=\sum_{k,j}(ax_k+by_j)P(A_k\cap B_j)\\
+&=a\sum_k x_kP(A_k)+b\sum_j y_jP(B_j).
+\end{aligned}
+\]
+对 (5)，使用三角不等式：
+\[
+|EX|\le\sum_k|x_k|P(A_k)=E|X|.
+\]
+对 (6)，可取 $A_k=\{X=x_k\}$、$B_j=\{Y=y_j\}$。独立性意味着 $P(A_k\cap B_j)=P(A_k)P(B_j)$，故
+\[
+E(XY)=\sum_{k,j}x_ky_jP(A_k\cap B_j)
+=\left(\sum_k x_kP(A_k)\right)
+\left(\sum_j y_jP(B_j)\right)=EX\,EY.
+\]
+\end{proof}
+% --- END ORIGINAL ch04-1.tex ---
+
+% --- BEGIN ORIGINAL ch04-1-exercises.tex ---
+% 原著第85--86页；习题223--228
+\subsection{习题}\label{subsec:ch4-1-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=223,leftmargin=2.8em]
+\item 对下列分布计算 $EX$ 和 $EX^2$：（a）单点分布；（b）两点分布；（c）参数为 $n,p$ 的二项分布。
+\item 令 $X$ 为掷一枚骰子得到的点数，计算 $EX$ 与 $EX^2$。
+\item 威尔和保罗进行如下游戏：若一次掷骰子得到 $1$ 或 $2$，保罗从威尔那里拿到 $a$ 欧元；否则保罗支付威尔 $b$ 欧元。公平游戏要求 $a,b$ 满足什么关系？
+\item 非负随机变量 $X$ 取值于 $\{a_1,\ldots,a_k\}$，每个值都有正概率。证明
+\[
+\lim_{n\to\infty}\frac{EX^{n+1}}{EX^n}
+=\lim_{n\to\infty}(EX^n)^{1/n}
+=\max\{a_1,\ldots,a_k\}.
+\]
+\emph{说明：原题未排除 $X=0$ 几乎处处。若 $\max\{a_1,\ldots,a_k\}=0$，则对所有 $n\ge1$ 均有 $EX^n=0$，第一个比值为未定义的 $0/0$。因此比值极限的断言须补充 $\max\{a_1,\ldots,a_k\}>0$；$n$ 次根式的极限在退化情形仍成立。原书的正概率条件还将下标写成 $j\le n$，应为 $j\le k$。}
+\item 一手桥牌（13 张）中 A 的张数，其数学期望是多少？
+\item 某彩票共有 $N$ 张中奖票和 $M$ 张未中奖票。你买了其中 $k$ 张，令 $X$ 为买到的中奖票张数，计算 $EX$。
+\end{enumerate}
+% --- END ORIGINAL ch04-1-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch04-2.tex ---
+% 原著第86--95页；PDF物理第97--106页
+\section{数学期望的一般定义}\index{shuxueqiwangdingyi@数学期望的一般定义}\label{sec:expect-general}
+为了定义非负随机变量的期望，先建立两个引理。
+
+\noindent\textbf{引理 4.5}\quad 对任意非负随机变量 $X$，存在一列非负简单随机变量 $X_n$，使得
+\[
+0\le X_1(\omega)\le X_2(\omega)\le\cdots\uparrow X(\omega),
+\quad\forall\omega\in\Omega.
+\]
+\begin{proof}
+例如可以定义
+\[
+X_n(\omega)=\begin{cases}
+k/2^n,&k/2^n\le X(\omega)<(k+1)/2^n,\quad k=0,\ldots,n2^n-1,\\
+n,&X(\omega)\ge n.
+\end{cases}
+\]
+每个 $X_n$ 只取有限多个值，且其每个水平集合由 $X$ 的可测性保证属于 $\mathcal F$。对固定 $\omega$，当 $n>X(\omega)$ 时有
+$0\le X(\omega)-X_n(\omega)<2^{-n}$，所以 $X_n(\omega)\uparrow X(\omega)$。
+\end{proof}
+
+\noindent\textbf{引理 4.6}\quad 如果 $Y,X_n$ 是非负简单随机变量，且 $X_n(\omega)\uparrow X(\omega)\ge Y(\omega)$ 对每个 $\omega$ 成立，那么
+\[
+\lim_{n\to\infty}EX_n\ge EY.
+\]
+\begin{proof}
+给定 $\varepsilon>0$，令
+$A_n=\{\omega:X_n(\omega)\ge Y(\omega)-\varepsilon\}$。
+由逐点收敛，$A_n\uparrow\Omega$，故 $P(A_n)\to1$。又
+\[
+EX_n\ge E(X_n\mathbf1_{A_n})
+\ge E((Y-\varepsilon)\mathbf1_{A_n})
+=EY-E(Y\mathbf1_{A_n^\mathrm c})-\varepsilon P(A_n).
+\]
+因为简单变量 $Y$ 有界，令 $M=\sup_\omega Y(\omega)$，则
+$E(Y\mathbf1_{A_n^\mathrm c})\le MP(A_n^\mathrm c)\to0$。
+因此 $\liminf_n EX_n\ge EY-\varepsilon$，令 $\varepsilon\downarrow0$ 即得。
+\end{proof}
+
+\noindent\textbf{定义 4.7}\quad 若 $X\ge0$，且非负简单随机变量 $X_n\uparrow X$，则定义
+\[
+EX\stackrel{\mathrm{def}}=\int_\Omega X(\omega)P(\mathrm d\omega)
+=\lim_{n\to\infty}EX_n\in[0,\infty].
+\]
+序列 $X_n$ 称为 $X$ 的\textbf{支撑（逼近）简单函数列}。
+
+\noindent\textbf{注 4.8}\quad 若 $X$ 取值于 $\{0,1,2,\ldots\}$，可用
+\[
+X_n=\sum_{k=0}^{n-1}k\mathbf1_{\{X=k\}}+
+n\mathbf1_{\{X\ge n\}}
+\]
+逼近，于是
+\[
+EX=\sum_{k=0}^\infty kP\{X=k\}.
+\]
+
+\noindent\textbf{例 4.9}\quad
+\begin{enumerate}[label=(\arabic*)]
+\item 对参数为 $p$ 的几何分布（等待第一次成功的次数），令 $q=1-p$，则
+\[
+EX=\sum_{k=1}^\infty kpq^{k-1}
+=p\frac{\mathrm d}{\mathrm dq}\sum_{k=0}^\infty q^k
+=p\frac{\mathrm d}{\mathrm dq}(1-q)^{-1}
+=\frac1p.
+\]
+\item 对等待第 $r$ 次成功的帕斯卡分布，等待时间可表示为 $r$ 个独立几何等待时间之和，故 $EX=r/p$。
+\item 对参数 $\lambda$ 的泊松分布，
+\[
+EX=\sum_{k=0}^\infty ke^{-\lambda}\frac{\lambda^k}{k!}
+=\lambda e^{-\lambda}\sum_{k=1}^\infty\frac{\lambda^{k-1}}{(k-1)!}
+=\lambda.
+\]
+\item 若 $\Omega=[0,1]$、$P$ 为勒贝格测度且 $X(\omega)=\omega$，可令
+\[
+X_n=\sum_{k=0}^{n-1}\frac kn\mathbf1_{[k/n,(k+1)/n)}.
+\]
+于是
+\[
+EX=\lim_{n\to\infty}\sum_{k=0}^{n-1}\frac kn\frac1n=\frac12.
+\]
+\end{enumerate}
+
+\noindent\textbf{引理 4.10}\quad 非负随机变量的期望良定义，即与具体的非负简单函数逼近列无关。
+\begin{proof}
+设 $X_n\uparrow X$、$Y_n\uparrow X$。固定 $k$，有 $X_n\uparrow X\ge Y_k$，由引理~4.6，
+$\lim_nEX_n\ge EY_k$。再令 $k\to\infty$ 得
+$\lim_nEX_n\ge\lim_kEY_k$。交换两个序列的角色得到反向不等式，故二者相等。
+\end{proof}
+
+对任意随机变量 $X$，定义正部、负部
+\[
+X^+=\max(X,0),\qquad X^-=\max(-X,0),\qquad
+X=X^+-X^-,\quad |X|=X^++X^-.
+\]
+\noindent\textbf{定义 4.11}\quad 若 $EX^+$ 与 $EX^-$ 至少有一个有限，则
+\[
+EX\stackrel{\mathrm{def}}=EX^+-EX^-;
+\]
+若两者都是 $+\infty$，则\textbf{期望不存在}，因为 $+\infty-\infty$ 未定义。
+
+\noindent\textbf{定理 4.12}\quad 若 $EX$ 存在，$c\in\mathbb R$，则 $E(cX)$ 存在，且
+\[
+E(cX)=cEX,
+\]
+这里 $c=0$ 时约定 $E(0X)=0$。
+\begin{proof}
+对 $X\ge0,c\ge0$，由简单函数逼近和期望极限立即得到。一般情况按 $X^+,X^-$ 分解；当 $c<0$ 时，$(cX)^+=-cX^-$、$(cX)^-=-cX^+$。因此等式成立。
+\end{proof}
+
+\noindent\textbf{定理 4.13}\quad 若 $E|X|<\infty$、$E|Y|<\infty$，则 $E(X+Y)$ 有限且
+\[
+E(X+Y)=EX+EY.
+\]
+\begin{proof}
+若 $X,Y\ge0$，分别由简单函数列 $X_n\uparrow X$、$Y_n\uparrow Y$ 逼近，则
+$X_n+Y_n\uparrow X+Y$，由简单函数线性性得到结论。
+
+一般情形有
+\[
+(X+Y)^+\le X^++Y^+,\qquad (X+Y)^-\le X^-+Y^-,
+\]
+故 $E|X+Y|<\infty$。使用恒等式
+\[
+(X+Y)^++X^-+Y^-=(X+Y)^-+X^++Y^+,
+\]
+对两边取有限期望并整理即可得证。
+\end{proof}
+
+\noindent\textbf{定理 4.14（单调性）}\quad 若 $EX,EY$ 存在，且 $X(\omega)\ge Y(\omega)$ 对每个 $\omega$ 成立，则 $EX\ge EY$。
+\begin{proof}
+对有限期望可对 $X-Y\ge0$ 应用非负期望并使用线性性；若出现无穷值，分别比较正部、负部即可。
+\end{proof}
+
+\noindent\textbf{定理 4.15}\quad
+\begin{enumerate}[label=(\alph*)]
+\item $EX$ 有限当且仅当 $E|X|<\infty$；
+\item 若 $E|X|<\infty$，则 $|EX|\le E|X|$；
+\item 定义尾部概率和
+\[
+D(X)=\sum_{j=0}^\infty jP\{j<|X|\le j+1\}
+=\sum_{j=1}^\infty P\{|X|>j\}.
+\]
+则 $E|X|<\infty$ 当且仅当 $D(X)<\infty$，并且
+\[
+D(X)\le E|X|\le1+D(X).
+\]
+特别地，若 $E|X|<\infty$，则 $nP\{|X|>n\}\to0$。
+\end{enumerate}
+\begin{proof}
+(a) 由 $|X|=X^++X^-$，有限性等价。(b) 由
+$|EX^+-EX^-|\le EX^++EX^-$。
+对 (c)，利用逐点不等式
+\[
+\sum_{j=0}^\infty j\mathbf1_{\{j<|X|\le j+1\}}
+\le |X|
+\le\sum_{j=0}^\infty(j+1)\mathbf1_{\{j<|X|\le j+1\}}.
+\]
+期望给出所述界。最后若 $\sum_jP(|X|>j)$ 收敛，尾项和趋于零；单调性得
+$nP(|X|>2n)\le\sum_{j=n+1}^{2n}P(|X|>j)\to0$，
+并通过调整 $n$ 得一般结论。
+\end{proof}
+
+\noindent\textbf{定理 4.16（勒贝格单调收敛定理）}\quad 若 $0\le X_1\le X_2\le\cdots$ 且 $X_n\uparrow X$，则
+\[
+E X=\lim_{n\to\infty}EX_n,
+\]
+等式两边允许同时为 $+\infty$。
+\begin{proof}
+由单调性 $EX_n\le EX$。另一方面，给每个 $X_n$ 选择非负简单函数逼近序列 $X_{n,k}\uparrow X_n$，令
+$Y_m=\max(X_{1,m},\ldots,X_{m,m})$。
+则 $Y_m$ 可以选成递增简单函数列，且 $Y_m\uparrow X$，故由定义
+$EX=\lim_m EY_m\le\lim_m EX_m$。
+\end{proof}
+
+\noindent\textbf{定理 4.17（法图引理）}\quad 对非负随机变量列 $X_n$，
+\[
+E\left(\liminf_{n\to\infty}X_n\right)
+\le\liminf_{n\to\infty}EX_n.
+\]
+\begin{proof}
+令 $Y_n=\inf_{k\ge n}X_k$。则 $0\le Y_n\uparrow\liminf X_n$，且 $Y_n\le X_k$ 对所有 $k\ge n$。由单调收敛定理，
+\[
+E(\liminf X_n)=\lim_nEY_n\le\liminf_nEX_n.
+\]
+\end{proof}
+
+\noindent\textbf{定理 4.18（勒贝格控制收敛定理）}\quad 设 $X,Y,X_1,X_2,\ldots$ 为随机变量，$EY<\infty$，
+$|X_n|\le Y$ 对所有 $n$ 成立，且 $X_n\to X$ 几乎处处，则
+\[
+E|X|<\infty,\quad EX_n\to EX,\qquad
+E|X_n-X|\to0.
+\]
+\begin{proof}
+由 $Y\pm X_n\ge0$，分别应用法图引理，得到
+$EX\le\liminf EX_n$ 与 $\limsup EX_n\le EX$，
+故 $EX_n\to EX$。由于 $|X|\le Y$ 几乎处处，$E|X|<\infty$。
+最后对 $|X_n-X|\le2Y$ 应用相同论证（或对 $2Y-|X_n-X|$ 使用法图引理），得到其期望趋于 $0$。
+\end{proof}
+% --- END ORIGINAL ch04-2.tex ---
+
+% --- BEGIN ORIGINAL ch04-2-exercises.tex ---
+% 原著4.2.1节；习题229--239
+\subsection{习题}\label{subsec:ch4-2-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=229,leftmargin=2.8em]
+\item 若对所有 $t\in\mathbb R$ 有 $P(X<t)=P(X>-t)$，则称 $X$ 为对称随机变量（即 $X$ 与 $-X$ 同分布）。若其期望存在，求 $EX$。
+\item 设 $X,Y$ 为随机变量。证明如果 $EX,EY$ 都存在，则 $E\max(X,Y)$ 也存在。反之是否成立？（该说法若允许无限期望，需要单独澄清。）
+\item 举例说明两个随机变量 $X,Y$ 都有期望，但 $E(XY)$ 不存在。
+\item 设 $E|X|<\infty$，证明 $P(|X|<\infty)=1$。
+\item 设随机变量 $X,Y$ 满足对每个可测集 $A$，
+\[
+\int_A X\,\mathrm dP\le\int_A Y\,\mathrm dP.
+\]
+证明 $X\le Y$ 几乎处处成立。
+\item 若 $X,Y$ 同分布，证明一般未必有
+\[
+E\frac{X}{X+Y}=E\frac{Y}{X+Y},
+\]
+并讨论分母为零及期望的存在条件。
+\item $X_1,\ldots,X_n$ 是独立、同分布的正随机变量。证明对每个 $k\le n$，
+\[
+E\left(\frac{X_1+\cdots+X_k}{X_1+\cdots+X_n}\right)=\frac kn.
+\]
+\item 若 $EX=0,E|X|=1$，求 $E\max(0,X)$ 和 $E\min(0,X)$。
+\item $a,b$ 满足什么条件，才存在随机变量 $X$ 使得 $EX=a$ 且 $E|X|=b$？
+\item 若 $X$ 是正整数值随机变量且期望有限，证明
+\[
+EX=\sum_{k=1}^\infty P(X\ge k).
+\]
+\item 若 $X,Y$ 独立且取正整数值，并且 $EX<\infty$，证明
+\[
+E\min(X,Y)=\sum_{k=1}^\infty P(X\ge k)P(Y\ge k).
+\]
+\end{enumerate}
+% --- END ORIGINAL ch04-2-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch04-3.tex ---
+% 原著第96--97页；PDF物理第107--108页
+\section{随机变量的函数}\index{suijibianlianghanshu@随机变量的函数}\label{sec:expect-functions}
+\noindent\textbf{定理 4.19}\quad 设 $\varphi:\mathbb R^n\to\mathbb R$ 是博雷尔函数，
+$X=(X_1,\ldots,X_n)$ 是分布为 $P_X$ 的随机向量。那么当两边积分至少有一个有定义时，
+\[
+E\varphi(X)=\int_{\mathbb R^n}\varphi(x)\,P_X(\mathrm dx).
+\]
+\begin{proof}
+因为 $\varphi$ 博雷尔可测，任意博雷尔集 $B$ 的原像 $\varphi^{-1}(B)$ 亦为博雷尔集，所以
+\[
+\{\varphi(X)\in B\}=\{X\in\varphi^{-1}(B)\}\in\mathcal F.
+\]
+因此 $\varphi(X)$ 是随机变量。分四步证明积分恒等式：
+\begin{enumerate}[label=(\arabic*)]
+\item 当 $\varphi=\mathbf1_B$（$B$ 为博雷尔集）时，
+\[
+E\varphi(X)=P(X\in B)=P_X(B)=\int_{\mathbb R^n}\mathbf1_B(x)P_X(\mathrm dx).
+\]
+\item 当 $\varphi$ 是简单函数时，利用第一步与积分线性性可得结论。
+\item 若 $\varphi\ge0$ 为任意博雷尔函数，选取递增的非负简单函数列 $\varphi_k\uparrow\varphi$，对第二步的等式应用勒贝格单调收敛定理。
+\item 一般情形将 $\varphi=\varphi^+-\varphi^-$；分别对正、负部使用第三步，再按期望存在条件取差。
+\end{enumerate}
+\end{proof}
+这个定理的重要作用是：若已知 $X$ 的分布，就可直接计算 $E\varphi(X)$，而无须先求随机变量 $\varphi(X)$ 的分布。
+
+\noindent\textbf{例 4.20}\quad 设 $\Omega=[0,2]$，$P$ 是归一化勒贝格测度，即
+$P(\mathrm d\omega)=\frac12\mathbf1_{[0,2]}(\omega)\,\mathrm d\omega$。
+定义
+\[
+X(\omega)=\begin{cases}\omega,&0\le\omega\le1,\\2-\omega,&1<\omega\le2.\end{cases}
+\]
+令 $Y(\omega)=\omega$，则 $P_Y=P$。由定理~4.19，任意正整数 $n$ 有
+\[
+\begin{aligned}
+EX^n&=\frac12\int_0^1 x^n\,\mathrm dx+
+\frac12\int_1^2(2-x)^n\,\mathrm dx\\
+&=\frac1{n+1}.
+\end{aligned}
+\]
+% --- END ORIGINAL ch04-3.tex ---
+
+% --- BEGIN ORIGINAL ch04-3-exercises.tex ---
+% 原著4.3.1节；习题240--245
+\subsection{习题}\label{subsec:ch4-3-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=240,leftmargin=2.8em]
+\item 证明若 $EX^2<\infty$，则 $E|X|<\infty$。
+\item 证明若 $EX^2=0$，则 $P(X=0)=1$。
+\item 设 $\Omega=[0,1]$、$P$ 是勒贝格测度。利用定义~4.7 求 $X(\omega)=\omega^2$ 与 $Y(\omega)=\omega^3$ 的期望。提示：
+\[
+\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6,\qquad
+\sum_{k=1}^n k^3=\frac{n^2(n+1)^2}4.
+\]
+\item 设 $\Omega=[0,3]$、$P$ 是归一化勒贝格测度，求
+\[
+X(\omega)=\begin{cases}
+\omega,&0\le\omega\le1,\\
+1,&1<\omega\le2,\\
+3-\omega,&2<\omega\le3,
+\end{cases}\quad
+Y(\omega)=\begin{cases}
+2\omega-1,&0\le\omega\le1,\\
+2-\omega,&1<\omega\le2,\\
+0,&2<\omega\le3
+\end{cases}
+\]
+的期望。
+\item 证明若 $E|X|^\alpha<\infty$（$\alpha>0$），则对任意 $0<\beta<\alpha$ 都有 $E|X|^\beta<\infty$。
+\item 设 $X_1,\ldots,X_n$ 的期望均存在且有限，证明
+\[
+E\max(X_1,\ldots,X_n)\ge\max(EX_1,\ldots,EX_n),
+\qquad
+E\min(X_1,\ldots,X_n)\le\min(EX_1,\ldots,EX_n).
+\]
+\end{enumerate}
+% --- END ORIGINAL ch04-3-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch04-4.tex ---
+% 原著第98--100页；PDF物理第109--111页
+\section{连续型随机变量的数学期望}\index{lianxuxingqiwang@连续型随机变量的数学期望}\label{sec:expect-continuous}
+\noindent\textbf{定理 4.21}\quad 设连续型随机变量 $X:\Omega\to\mathbb R$ 具有密度 $f:\mathbb R\to[0,\infty)$，且 $EX$ 存在。那么
+\[
+EX=\int_{-\infty}^{\infty}xf(x)\,\mathrm dx.
+\]
+\begin{proof}
+先证 $X\ge0$ 的情形，此时 $f(x)=0$ 对 $x<0$ 几乎处处成立。令 $X_n$ 为引理~4.5 的逼近简单随机变量：
+\[
+X_n=\sum_{k=0}^{n2^n-1}\frac{k}{2^n}\mathbf1_{I_{k,n}}(X)
++n\mathbf1_{[n,\infty)}(X),
+\qquad
+I_{k,n}=[k2^{-n},(k+1)2^{-n}).
+\]
+于是
+\[
+\begin{aligned}
+EX_n&=\sum_{k=0}^{n2^n-1}\frac{k}{2^n}P(X\in I_{k,n})+nP(X\ge n)\\
+&=\int_0^\infty g_n(x)f(x)\,\mathrm dx,
+\end{aligned}
+\]
+其中 $g_n(x)$ 是把 $x$ 向下取至步长 $2^{-n}$ 的台阶函数并在 $n$ 截断。因此 $0\le g_n(x)\uparrow x$。应用单调收敛定理，
+\[
+EX=\lim_nEX_n=\int_0^\infty xf(x)\,\mathrm dx.
+\]
+一般随机变量按正、负部分别处理，即得到全实轴积分公式。
+\end{proof}
+
+\noindent\textbf{例 4.22}\quad 若 $X\sim\Gamma(p,b)$，密度为
+$f(x)=b^px^{p-1}e^{-bx}/\Gamma(p)$（$x>0$），则
+\[
+\begin{aligned}
+EX&=\frac{b^p}{\Gamma(p)}\int_0^\infty x^pe^{-bx}\,\mathrm dx\\
+&=\frac{b^p}{\Gamma(p)}\frac{\Gamma(p+1)}{b^{p+1}}
+=\frac pb,
+\end{aligned}
+\]
+其中使用 $\Gamma(p+1)=p\Gamma(p)$。
+
+\noindent\textbf{定理 4.23}\quad 若 $X$ 具有连续型密度 $f$，$\varphi:\mathbb R\to\mathbb R$ 为博雷尔函数，且等式两端积分至少一个存在，则
+\[
+E\varphi(X)=\int_{-\infty}^{\infty}\varphi(x)f(x)\,\mathrm dx.
+\]
+\begin{proof}
+对 $\varphi=\mathbf1_B$ 的情形直接由密度定义得到。随后先推广至简单函数，再借勒贝格单调收敛定理推广至非负博雷尔函数；最后分别处理一般函数的正、负部分。这与定理~4.19 的证明相同。
+\end{proof}
+% --- END ORIGINAL ch04-4.tex ---
+
+% --- BEGIN ORIGINAL ch04-4-exercises.tex ---
+% 原著4.4.1节；习题246--250
+\subsection{习题}\label{subsec:ch4-4-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=246,leftmargin=2.8em]
+\item 计算下列分布的期望：（a）区间 $[a,b]$ 上均匀分布；（b）参数为 $\lambda$ 的指数分布；（c）参数 $p,q>0$ 的贝塔分布。
+\item 若 $X\sim N(m,\sigma)$，求 $EX$ 与 $EX^2$。
+\item 参数为 $a>0,m\in\mathbb R$ 的柯西分布是否存在数学期望？
+\item 求下列分布的 $EX^n$：（a）参数为 $b,p>0$ 的伽马分布；（b）参数为 $p,q>0$ 的贝塔分布。
+\item 玛格丽特有一张标准 A4 纸（$210\,\mathrm{mm}\times297\,\mathrm{mm}$），她在长边方向上随机选择一处，作垂直于长边的折痕。求折叠后所得较大矩形的面积的期望。
+\end{enumerate}
+% --- END ORIGINAL ch04-4-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch04-5.tex ---
+% 原著第100--102页；PDF物理第111--113页
+\section{作为勒贝格--斯蒂尔切斯积分的数学期望}\index{lebeigesidieerqiesijifen@作为勒贝格—斯蒂尔切斯积分的数学期望}\label{sec:stieltjes}
+计算数学期望还有一种办法：利用随机变量的分布，尤其是它的分布函数。
+
+\noindent\textbf{定义 4.24}\quad 设 $F$ 是概率测度 $P$ 的分布函数，$g:\mathbb R\to\mathbb R$ 为博雷尔可测函数。定义关于分布函数 $F$ 的增量的\textbf{勒贝格--斯蒂尔切斯积分}：
+\[
+\int_{-\infty}^\infty g(x)\,\mathrm dF(x)
+\stackrel{\mathrm{def}}=
+\int_{-\infty}^\infty g(x)\,P(\mathrm dx)
+=Eg(X),
+\]
+其中随机变量 $X$ 具有分布 $P$。这不意味着引入了完全不同的积分：由于本书的分布函数 $F$ 是左连续、单调不减并满足
+\[
+\lim_{t\to-\infty}F(t)=0,\qquad
+\lim_{t\to\infty}F(t)=1,
+\]
+它唯一决定概率测度 $P$。故 $\int g\,\mathrm dF$ 是对 $P$ 积分的另一种记法。原书亦提及黎曼--斯蒂尔切斯积分的称呼与连续性假设；在本书一般测度论的框架中，重点是积分的测度定义。
+
+当概率分布是离散分布与绝对连续分布的凸组合时，这一记号尤其方便。假设分布函数 $F$ 至多有可数个跳跃点 $x_i$，跳跃大小 $p_i$，其余部分的连续增长具有几乎处处导数，且满足
+\[
+\int_{\mathbb R} F'(x)\,\mathrm dx+\sum_i p_i=1.
+\]
+则
+\[
+EX=\int_{-\infty}^\infty x\,\mathrm dF(x)
+=\sum_i x_i p_i+\int_{-\infty}^\infty xF'(x)\,\mathrm dx,
+\]
+前提是该期望存在。换言之，积分既包含离散点质量的贡献，也包含连续密度的贡献。
+
+若记 $f(x)=F'(x)$ 和 $\alpha=\sum_ip_i$，在 $0<\alpha<1$ 的情形下定义
+\[
+P_1(\mathrm dx)=\frac1\alpha\sum_i p_i\delta_{x_i}(\mathrm dx),
+\qquad
+P_2(\mathrm dx)=\frac{f(x)}{1-\alpha}\,\mathrm dx.
+\]
+则原分布为
+\[
+P=\alpha P_1+(1-\alpha)P_2.
+\]
+其中 $P_1$ 是离散分布，$P_2$ 是绝对连续分布。若 $\alpha=0$ 或 $1$，只保留非零部分即可。
+
+但并非所有概率分布都能写成离散分布与绝对连续分布的凸组合。下一道康托分布习题便揭示了第三类奇异分布的必要性。
+% --- END ORIGINAL ch04-5.tex ---
+
+% --- BEGIN ORIGINAL ch04-5-exercises.tex ---
+% 原著4.5.1节；习题251--255
+\subsection{习题}\label{subsec:ch4-5-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=251,leftmargin=2.8em]
+\item 设 $X$ 为正随机变量，分布函数为 $F$，且 $EX^\alpha<\infty$（$\alpha>0$）。证明对任意 $c>0$，
+\[
+EX^\alpha=\alpha\int_0^\infty x^{\alpha-1}(1-F(x))\,\mathrm dx,
+\]
+\[
+E\min(X^\alpha,c)
+=\alpha\int_0^{c^{1/\alpha}}x^{\alpha-1}(1-F(x))\,\mathrm dx.
+\]
+\emph{说明：原书第二式的积分上限排成 $c$；若被截断的是 $X^\alpha$ 而不是 $X$，量纲上自然应为 $c^{1/\alpha}$，需核对原版的本意。}
+\item 设正随机变量 $X,Y$ 的分布函数分别为 $F,G$。证明若对每个 $x$ 有 $F(x)\le G(x)$，则 $EX\ge EY$。
+\item 设 $0<2a<1$，求具有下列分布函数的随机变量期望：
+\[
+F_1(x)=
+\begin{cases}
+e^x,&x\le-1,\\
+1/2,&-1<x\le1,\\
+1-\dfrac1{3x^3},&x>1,
+\end{cases}
+\quad
+F_2(x)=
+\begin{cases}
+0,&x\le0,\\
+x+a,&0<x\le1/2,\\
+1,&x>1/2.
+\end{cases}
+\]
+\emph{说明：$F_1$ 在 $x=-1$ 存在右跳跃；在 $x=1$ 的右侧值为 $2/3$，左侧为 $1/2$，符合本书左连续约定。}
+\item 构造区间 $[0,1]$ 上的康托集：第 $1$ 步去除中间开三分之一区间 $I_{1,1}$；第 $2$ 步分别从剩下的两个闭区间中删去中间开三分之一，记为 $I_{1,2},I_{2,2}$；依此类推，第 $n$ 步得到 $2^{n-1}$ 个待删除的开区间 $I_{k,n}$。证明
+\[
+C=[0,1]\setminus\bigcup_{n=1}^\infty
+\bigcup_{k=1}^{2^{n-1}}I_{k,n}
+\]
+非空。
+\item （接上题）定义康托函数或“魔鬼阶梯”$F:\mathbb R\to[0,1]$，在 $x\le0$ 时令 $F(x)=0$，$x>1$ 时令 $F(x)=1$；在各被删除的开区间 $I_{k,n}$ 上令
+$F(x)=2^{-n}(2k-1)$，在康托集 $C$ 上取保持连续和单调的相应极限值。
+\begin{enumerate}[label=(\alph*)]
+\item 绘制 $F$ 在第一、二、三步删除的七个区间上的函数图像。
+\item 证明 $F$ 是一个分布函数。
+\item 证明 $F$ 连续，从而对应随机变量不是离散型，分布没有原子。
+\item 证明对任意 $x\notin C$，$F'(x)$ 存在且为 $0$；由此说明其分布不是连续密度型。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch04-5-exercises.tex ---
+
