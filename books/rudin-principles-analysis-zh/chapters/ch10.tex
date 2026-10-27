@@ -1,0 +1,2119 @@
+% ============================================================
+% 第十章 微分形式的积分
+% ============================================================
+\chapter{微分形式的积分}
+
+积分可以在很多层次上研究。在第 6 章，我们为实直线子区间上相当良性的函数发展了该理论。在第 11 章，我们将遇到一个高度发展的积分理论，它可以应用于大得多的函数类，其定义域或多或少是任意的集合，不一定是 $\R^n$ 的子集。本章致力于积分理论中与欧几里得空间几何密切相关的那些方面，如换元公式、线积分，以及用于陈述和证明微积分基本定理的 $n$ 维类比——即 Stokes 定理——的微分形式机制。
+
+\section{积分}
+
+\begin{defthm}{定义}{10.1}
+假设 $I^k$ 是由所有满足
+\begin{equation}
+a_i\leq x_i\leq b_i\qquad(i=1,\ldots,k) \tag{10.1}\label{eq:10.1}
+\end{equation}
+的点 $x=(x_1,\ldots,x_k)$ 组成的 $\R^k$ 中的 $k$-胞腔，$I^j$ 是由前 $j$ 个不等式 \eqref{eq:10.1} 定义的 $\R^j$ 中的 $j$-胞腔，且 $f$ 是 $I^k$ 上的实连续函数。
+
+令 $f=f_k$，并在 $I^{k-1}$ 上定义 $f_{k-1}$ 为
+\[
+f_{k-1}(x_1,\ldots,x_{k-1})=\int_{a_k}^{b_k}f_k(x_1,\ldots,x_{k-1},x_k)\,dx_k.
+\]
+$f_k$ 在 $I^k$ 上的一致连续性表明 $f_{k-1}$ 在 $I^{k-1}$ 上连续。因此我们可以重复这个过程，得到在 $I^j$ 上连续的函数 $f_j$，使得 $f_{j-1}$ 是 $f_j$ 关于 $x_j$ 在 $[a_j,b_j]$ 上的积分。经过 $k$ 步，我们到达一个数 $f_0$，我们把它称为 $f$ 在 $I^k$ 上的\textbf{积分}；我们把它写成
+\begin{equation}
+\int_{I^k}f(x)\,dx \tag{10.2}\label{eq:10.2}
+\end{equation}
+或
+\[
+\int_{I^k}f.
+\]
+先验地，这个积分定义取决于 $k$ 次积分进行的次序。然而，这种依赖只是表面上的。为证明这一点，让我们引入记号 $L(f)$ 表示积分 \eqref{eq:10.2}，$L'(f)$ 表示按某种其他次序进行 $k$ 次积分所得的结果。
+\end{defthm}
+
+\begin{defthm}{定理}{10.2}
+对每个 $f\in\mathcal{C}(I^k)$，$L(f)=L'(f)$。
+\end{defthm}
+
+\begin{proof}
+若 $h(x)=h_1(x_1)\cdots h_k(x_k)$，其中 $h_j\in\mathcal{C}([a_j,b_j])$，则
+\[
+L(h)=\prod_{i=1}^{k}\int_{a_i}^{b_i}h_i(x_i)\,dx_i=L'(h).
+\]
+若 $A$ 是所有这样的函数 $h$ 的有限和组成的集合，则对一切 $g\in A$ 有 $L(g)=L'(g)$。此外，$A$ 是 $I^k$ 上的一个函数代数，Stone-Weierstrass 定理可以应用于它。
+
+令 $V=\prod_{i=1}^{k}(b_i-a_i)$。若 $f\in\mathcal{C}(I^k)$ 且 $\varepsilon>0$，则存在 $g\in A$，使 $\|f-g\|<\varepsilon/V$，其中 $\|f\|$ 定义为 $\max|f(x)|$（$x\in I^k$）。则 $|L(f-g)|<\varepsilon$，$|L'(f-g)|<\varepsilon$，且由于
+\[
+L(f)-L'(f)=L(f-g)+L'(g-f),
+\]
+我们得出结论 $|L(f)-L'(f)|<2\varepsilon$。关于这一点，习题 10.2 是相关的。
+\end{proof}
+
+\begin{defthm}{定义}{10.3}
+$\R^k$ 上的（实或复）函数 $f$ 的\textbf{支集}是使 $f(x)\neq 0$ 的所有点 $x\in\R^k$ 的集合的闭包。若 $f$ 是具有紧支集的连续函数，令 $I^k$ 是任何包含 $f$ 的支集的 $k$-胞腔，并定义
+\begin{equation}
+\int_{\R^k}f=\int_{I^k}f. \tag{10.3}\label{eq:10.3}
+\end{equation}
+这样定义的积分显然不依赖于 $I^k$ 的选择，只要 $I^k$ 包含 $f$ 的支集即可。
+\end{defthm}
+
+现在，把 $\R^k$ 上的积分定义推广到（在某种意义下）具有紧支集的连续函数的极限上去是很诱人的。我们不想讨论这可以在什么条件下做到；这个问题的合适背景是 Lebesgue 积分。我们只描述一个将在 Stokes 定理的证明中用到、非常简单的例子。
+
+\begin{defthm}{例}{10.4}
+设 $Q^k$ 是由 $\R^k$ 中所有满足 $x_1+\cdots+x_k\leq 1$ 且对 $i=1,\ldots,k$ 有 $x_i\geq 0$ 的点 $x=(x_1,\ldots,x_k)$ 组成的 $k$-单纯形。例如，若 $k=3$，则 $Q^k$ 是以 $0,e_1,e_2,e_3$ 为顶点的四面体。若 $f\in\mathcal{C}(Q^k)$，把 $f$ 延拓为 $I^k$ 上的函数，在 $Q^k$ 外令 $f(x)=0$，并定义
+\begin{equation}
+\int_{Q^k}f=\int_{I^k}f. \tag{10.4}\label{eq:10.4}
+\end{equation}
+这里 $I^k$ 是由 $0\leq x_i\leq 1$（$1\leq i\leq k$）定义的``单位立方体''。
+
+由于 $f$ 在 $I^k$ 上可能不连续，\eqref{eq:10.4} 右端的积分存在性需要证明。我们还希望证明这个积分不依赖于 $k$ 个单次积分进行的次序。
+
+为此，假设 $0<\delta<1$，令
+\begin{equation}
+\varphi(t)=
+\begin{cases}
+1 & (t\leq 1-\delta),\\
+\frac{1-t}{\delta} & (1-\delta<t\leq 1),\\
+0 & (1<t),
+\end{cases} \tag{10.5}\label{eq:10.5}
+\end{equation}
+并定义
+\begin{equation}
+F(x)=\varphi(x_1+\cdots+x_k)f(x)\qquad(x\in I^k). \tag{10.6}\label{eq:10.6}
+\end{equation}
+则 $F\in\mathcal{C}(I^k)$。
+
+令 $y=(x_1,\ldots,x_{k-1})$，$x=(y,x_k)$。对每个 $y\in I^{k-1}$，使 $F(y,x_k)\neq f(y,x_k)$ 的所有 $x_k$ 组成的集合要么是空的，要么是长度不超过 $\delta$ 的线段。由于 $0\leq\varphi\leq 1$，由此得
+\begin{equation}
+|F_{k-1}(y)-f_{k-1}(y)|\leq\delta\|f\|\qquad(y\in I^{k-1}), \tag{10.7}\label{eq:10.7}
+\end{equation}
+其中 $\|f\|$ 与定理~\ref{thm:10.2} 的证明中的含义相同，$F_{k-1}$、$f_{k-1}$ 如定义~\ref{thm:10.1} 中那样。
+
+当 $\delta\to 0$ 时，\eqref{eq:10.7} 把 $f_{k-1}$ 表现为一个连续函数序列的一致极限。于是 $f_{k-1}\in\mathcal{C}(I^{k-1})$，进一步的积分没有困难。这证明了 \eqref{eq:10.4} 中的积分存在。此外，\eqref{eq:10.7} 表明
+\begin{equation}
+\left|\int_{I^k}F(x)\,dx-\int_{I^k}f(x)\,dx\right|\leq\delta\|f\|. \tag{10.8}\label{eq:10.8}
+\end{equation}
+注意，无论 $k$ 个单次积分按什么次序进行，\eqref{eq:10.8} 都成立。由于 $F\in\mathcal{C}(I^k)$，$\int F$ 不受这种次序的任何改变影响。因此 \eqref{eq:10.8} 表明 $\int f$ 也一样。这就完成了证明。
+\end{defthm}
+
+我们的下一个目标是在定理~\ref{thm:10.9} 中陈述的换元公式。为便于证明它，我们首先讨论所谓的\textbf{基本映射}和单位分解。基本映射使我们能更清楚地看到导数可逆的 $C^1$ 映射的局部作用，而单位分解是一个非常有用的工具，它使我们能在全局背景下使用局部信息。
+
+\section{基本映射}
+
+\begin{defthm}{定义}{10.5}
+若 $G$ 把开集 $E\subset\R^n$ 映入 $\R^n$，且存在一个整数 $m$ 和一个定义域为 $E$ 的实函数 $g$，使
+\begin{equation}
+G(x)=\sum_{i\neq m}x_ie_i+g(x)e_m\qquad(x\in E), \tag{10.9}\label{eq:10.9}
+\end{equation}
+则我们称 $G$ 是\textbf{基本}的。
+
+基本映射因此至多改变一个坐标。注意 \eqref{eq:10.9} 也可以写成
+\begin{equation}
+G(x)=x+[g(x)-x_m]e_m. \tag{10.10}\label{eq:10.10}
+\end{equation}
+若 $g$ 在某点 $a\in E$ 可微，则 $G$ 也可微。算子 $G'(a)$ 的矩阵 $[\alpha_{ij}]$ 以
+\begin{equation}
+(D_1g)(a),\ldots,(D_mg)(a),\ldots,(D_ng)(a) \tag{10.11}\label{eq:10.11}
+\end{equation}
+作为其第 $m$ 行。对 $j\neq m$，有 $\alpha_{jj}=1$，且若 $i\neq j$ 则 $\alpha_{ij}=0$。因此 $G$ 在 $a$ 的 Jacobian 由
+\begin{equation}
+J_G(a)=\det[G'(a)]=(D_mg)(a) \tag{10.12}\label{eq:10.12}
+\end{equation}
+给出，并且我们看到（由定理~\ref{thm:9.36}）$G'(a)$ 可逆当且仅当 $(D_mg)(a)\neq 0$。
+\end{defthm}
+
+\begin{defthm}{定义}{10.6}
+$\R^n$ 上互换标准基中某两个成员并固定其余成员的线性算子 $B$ 称为一个\textbf{翻转}。
+
+例如，$\R^4$ 上互换 $e_2$ 和 $e_4$ 的翻转 $B$ 具有形式
+\begin{equation}
+B(x_1e_1+x_2e_2+x_3e_3+x_4e_4)=x_1e_1+x_2e_4+x_3e_3+x_4e_2 \tag{10.13}\label{eq:10.13}
+\end{equation}
+或等价地
+\begin{equation}
+B(x_1e_1+x_2e_2+x_3e_3+x_4e_4)=x_1e_1+x_4e_2+x_3e_3+x_2e_4. \tag{10.14}\label{eq:10.14}
+\end{equation}
+因此 $B$ 也可以被认为互换两个坐标，而不是两个基向量。
+
+在下面的证明中，我们将使用 $\R^n$ 中由 $P_0x=0$ 和
+\begin{equation}
+P_mx=x_1e_1+\cdots+x_me_m\qquad(1\leq m\leq n) \tag{10.15}\label{eq:10.15}
+\end{equation}
+定义的投影 $P_0,\ldots,P_n$。于是 $P_m$ 是值域和零空间分别由 $\{e_1,\ldots,e_m\}$ 和 $\{e_{m+1},\ldots,e_n\}$ 张成的投影。
+\end{defthm}
+
+\begin{defthm}{定理}{10.7}
+假设 $F$ 是开集 $E\subset\R^n$ 到 $\R^n$ 的 $C^1$ 映射，$0\in E$，$F(0)=0$，且 $F'(0)$ 可逆。则存在 $0$ 在 $\R^n$ 中的邻域，在其中表示式
+\begin{equation}
+F(x)=B_1\cdots B_{n-1}G_n\circ\cdots\circ G_1(x) \tag{10.16}\label{eq:10.16}
+\end{equation}
+成立。
+
+在 \eqref{eq:10.16} 中，每个 $G_i$ 都是 $0$ 的某个邻域内的基本 $C^1$ 映射；$G_i(0)=0$，$G_i'(0)$ 可逆，且每个 $B_i$ 或者是翻转或者是恒等算子。
+
+简言之，\eqref{eq:10.16} 把 $F$ 局部表示成基本映射和翻转的复合。
+\end{defthm}
+
+\begin{proof}
+令 $F=F_1$。假设 $1\leq m\leq n-1$，并作出如下归纳假设（它对 $m=1$ 显然成立）：
+$V_m$ 是 $0$ 的邻域，$F_m\in C^1(V_m)$，$F_m(0)=0$，$F_m'(0)$ 可逆，且
+\begin{equation}
+P_{m-1}F_m(x)=P_{m-1}x\qquad(x\in V_m). \tag{10.17}\label{eq:10.17}
+\end{equation}
+由 \eqref{eq:10.17}，我们有
+\begin{equation}
+F_m(x)=P_{m-1}x+\sum_{i=m}^{n}\alpha_i(x)e_i, \tag{10.18}\label{eq:10.18}
+\end{equation}
+其中 $\alpha_m,\ldots,\alpha_n$ 是 $V_m$ 中的实 $C^1$ 函数。因此
+\begin{equation}
+F_m'(0)e_m=\sum_{i=m}^{n}(D_m\alpha_i)(0)e_i. \tag{10.19}\label{eq:10.19}
+\end{equation}
+由于 $F'(0)$ 可逆，\eqref{eq:10.19} 的左端非零，因此存在 $k$，使 $m\leq k\leq n$ 且 $(D_m\alpha_k)(0)\neq 0$。
+
+令 $B_m$ 是互换这个 $m$ 与这个 $k$ 的翻转（若 $k=m$，则 $B_m$ 是恒等），并定义
+\begin{equation}
+G_m(x)=x+[\alpha_k(x)-x_m]e_m\qquad(x\in V_m). \tag{10.20}\label{eq:10.20}
+\end{equation}
+则 $G_m\in C^1(V_m)$，$G_m$ 是基本的，且 $G_m'(0)$ 可逆，因为 $(D_m\alpha_k)(0)\neq 0$。
+
+反函数定理因此表明存在开集 $U_m$，$0\in U_m\subset V_m$，使 $G_m$ 是 $U_m$ 到 $0$ 的邻域 $V_{m+1}$ 上的一对一映射，在其中 $G_m^{-1}$ 连续可微。定义 $F_{m+1}$ 为
+\begin{equation}
+F_{m+1}(y)=B_mF_m\circ G_m^{-1}(y)\qquad(y\in V_{m+1}). \tag{10.21}\label{eq:10.21}
+\end{equation}
+则 $F_{m+1}\in C^1(V_{m+1})$，$F_{m+1}(0)=0$，且 $F_{m+1}'(0)$ 可逆（由链式法则）。此外，对 $x\in U_m$，
+\begin{equation}
+\begin{aligned}
+P_mF_{m+1}(G_m(x))&=P_mB_mF_m(x)\\
+&=P_m[P_{m+1}x+\alpha_k(x)e_m+\cdots]\\
+&=P_{m-1}x+\alpha_k(x)e_m\\
+&=P_mG_m(x)
+\end{aligned} \tag{10.22}\label{eq:10.22}
+\end{equation}
+所以
+\begin{equation}
+P_mF_{m+1}(y)=P_my\qquad(y\in V_{m+1}). \tag{10.23}\label{eq:10.23}
+\end{equation}
+我们的归纳假设因此对以 $m+1$ 代替 $m$ 成立。[在 \eqref{eq:10.22} 中，我们先用了 \eqref{eq:10.21}，再用 \eqref{eq:10.18} 和 $B_m$ 的定义，再用 $P_m$ 的定义，最后用 \eqref{eq:10.20}。]
+
+由于 $B_mB_m=I$，\eqref{eq:10.21}（取 $y=G_m(x)$）等价于
+\begin{equation}
+F_m(x)=B_mF_{m+1}(G_m(x))\qquad(x\in U_m). \tag{10.24}\label{eq:10.24}
+\end{equation}
+如果我们把它应用于 $m=1,\ldots,n-1$，我们依次得到
+\[
+F=F_1=B_1F_2\circ G_1=B_1B_2F_3\circ G_2\circ G_1=\cdots=B_1\cdots B_{n-1}F_n\circ G_{n-1}\circ\cdots\circ G_1
+\]
+在 $0$ 的某个邻域中成立。由 \eqref{eq:10.17}，$F_n$ 是基本的。证明完毕。
+\end{proof}
+
+\section{单位分解}
+
+\begin{defthm}{定理}{10.8}
+假设 $K$ 是 $\R^n$ 的紧子集，且 $\{V_\alpha\}$ 是 $K$ 的开覆盖。则存在函数 $\psi_1,\ldots,\psi_s\in\mathcal{C}(\R^n)$，使
+\begin{enumerate}[label=(\alph*)]
+\item 对 $1\leq i\leq s$ 有 $0\leq\psi_i\leq 1$；
+\item 每个 $\psi_i$ 的支集位于某个 $V_\alpha$ 中，且
+\item 对每个 $x\in K$ 有 $\psi_1(x)+\cdots+\psi_s(x)=1$。
+\end{enumerate}
+由于 (c)，$\{\psi_i\}$ 称为\textbf{单位分解}，而 (b) 有时表述为：$\{\psi_i\}$ \textbf{从属于}覆盖 $\{V_\alpha\}$。
+\end{defthm}
+
+\begin{defthm}{推论}{}
+若 $f\in\mathcal{C}(\R^n)$ 且 $f$ 的支集位于 $K$ 中，则
+\begin{equation}
+f=\sum_{i=1}^{s}\psi_if. \tag{10.25}\label{eq:10.25}
+\end{equation}
+每个 $\psi_if$ 的支集都位于某个 $V_\alpha$ 中。
+\end{defthm}
+
+\eqref{eq:10.25} 的要点在于它把 $f$ 表示成具有``小''支集的连续函数 $\psi_if$ 之和。
+
+\begin{proof}
+把指标 $\alpha(x)$ 与每个 $x\in K$ 相联系，使 $x\in V_{\alpha(x)}$。则以 $x$ 为中心存在开球 $B(x)$ 和 $W(x)$，使
+\begin{equation}
+B(x)\subset W(x)\subset\bar{W}(x)\subset V_{\alpha(x)}. \tag{10.26}\label{eq:10.26}
+\end{equation}
+由于 $K$ 紧，存在 $K$ 中的点 $x_1,\ldots,x_s$，使
+\begin{equation}
+K\subset B(x_1)\cup\cdots\cup B(x_s). \tag{10.27}\label{eq:10.27}
+\end{equation}
+由 \eqref{eq:10.26}，存在函数 $\varphi_1,\ldots,\varphi_s\in\mathcal{C}(\R^n)$，使在 $B(x_i)$ 上 $\varphi_i(x)=1$，在 $W(x_i)$ 外 $\varphi_i(x)=0$，且在整个 $\R^n$ 上 $0\leq\varphi_i(x)\leq 1$。定义 $\psi_1=\varphi_1$ 且
+\begin{equation}
+\psi_{i+1}=(1-\varphi_1)\cdots(1-\varphi_i)\varphi_{i+1}\qquad(1\leq i\leq s-1). \tag{10.28}\label{eq:10.28}
+\end{equation}
+性质 (a) 和 (b) 是显然的。关系式
+\begin{equation}
+\psi_1+\cdots+\psi_i=1-(1-\varphi_1)\cdots(1-\varphi_i) \tag{10.29}\label{eq:10.29}
+\end{equation}
+对 $i=1$ 是平凡的。若 \eqref{eq:10.29} 对某个 $i<s$ 成立，把 \eqref{eq:10.28} 和 \eqref{eq:10.29} 相加就得到以 $i+1$ 代替 $i$ 的 \eqref{eq:10.29}。由此得
+\begin{equation}
+\sum_{i=1}^{s}\psi_i(x)=1-\prod_{i=1}^{s}[1-\varphi_i(x)]\qquad(x\in\R^n). \tag{10.30}\label{eq:10.30}
+\end{equation}
+若 $x\in K$，则对某个 $i$ 有 $x\in B(x_i)$，故 $\varphi_i(x)=1$，\eqref{eq:10.30} 中的乘积为 0。这证明了 (c)。
+\end{proof}
+
+\section{换元}
+
+我们现在可以描述换元对多重积分的影响。为简单起见，我们在这里限于具有紧支集的连续函数，尽管这对许多应用来说过于严格。习题 10.9 到 10.13 说明了这一点。
+
+\begin{defthm}{定理}{10.9}
+假设 $T$ 是开集 $E\subset\R^k$ 到 $\R^k$ 的一对一 $C^1$ 映射，使对每个 $x\in E$ 有 $J_T(x)\neq 0$。若 $f$ 是 $\R^k$ 上的连续函数，其支集紧且位于 $T(E)$ 中，则
+\begin{equation}
+\int_{\R^k}f(y)\,dy=\int_{\R^k}f(T(x))|J_T(x)|\,dx. \tag{10.31}\label{eq:10.31}
+\end{equation}
+\end{defthm}
+
+我们回顾 $J_T$ 是 $T$ 的 Jacobian。假设 $J_T(x)\neq 0$ 蕴含（由反函数定理）$T^{-1}$ 在 $T(E)$ 上连续，而这保证 \eqref{eq:10.31} 右端的被积函数在 $E$ 中有紧支集（定理~\ref{thm:4.14}）。
+
+\eqref{eq:10.31} 中出现 $|J_T(x)|$ 的绝对值可能需要评论。取 $k=1$ 的情形，并假设 $T$ 是 $\R^1$ 到 $\R^1$ 上的一对一 $C^1$ 映射。则 $J_T(x)=T'(x)$；若 $T$ 递增，由定理~\ref{thm:6.19} 和 6.17，对所有具有紧支集的连续函数 $f$，
+\begin{equation}
+\int_{\R^1}f(y)\,dy=\int_{\R^1}f(T(x))T'(x)\,dx. \tag{10.32}\label{eq:10.32}
+\end{equation}
+但如果 $T$ 递减，则 $T'(x)<0$；若 $f$ 在其支集内部为正，则 \eqref{eq:10.32} 的左端为正而右端为负。若在 \eqref{eq:10.32} 中用 $|T'|$ 代替 $T'$，就得到一个正确的方程。
+
+要点在于，我们现在考虑的积分是定义在 $\R^k$ 的子集上的函数的积分，我们不把这些子集与方向或定向相联系。当我们讨论微分形式在曲面上的积分时，将采用不同的观点。
+
+\begin{proof}
+由刚才的评注可知，若 $T$ 是基本 $C^1$ 映射（见定义~\ref{thm:10.5}），则 \eqref{eq:10.31} 成立，而定理~\ref{thm:10.2} 表明，若 $T$ 仅仅互换两个坐标的线性映射，则 \eqref{eq:10.31} 也成立。
+
+若定理对变换 $P,Q$ 成立，且 $S(x)=P(Q(x))$，则
+\begin{align*}
+\int f(z)\,dz&=\int f(P(y))|J_P(y)|\,dy\\
+&=\int f(P(Q(x)))|J_P(Q(x))|\,|J_Q(x)|\,dx\\
+&=\int f(S(x))|J_S(x)|\,dx,
+\end{align*}
+因为
+\[
+J_P(Q(x))J_Q(x)=\det P'(Q(x))\det Q'(x)=\det[P'(Q(x))Q'(x)]=\det S'(x)=J_S(x),
+\]
+这由行列式乘法定理和链式法则得出。因此该定理对 $S$ 也成立。
+
+每个点 $a\in E$ 都有邻域 $U\subset E$，在其中
+\begin{equation}
+T(x)=T(a)+B_1\cdots B_{k-1}G_k\circ G_{k-1}\circ\cdots\circ G_1(x-a), \tag{10.33}\label{eq:10.33}
+\end{equation}
+其中 $G_i$ 和 $B_i$ 如定理~\ref{thm:10.7} 中那样。令 $V=T(U)$，则当 $f$ 的支集位于 $V$ 中时 \eqref{eq:10.31} 成立。于是：
+
+每个点 $y\in T(E)$ 都位于开集 $V_y\subset T(E)$ 中，使 \eqref{eq:10.31} 对所有支集位于 $V_y$ 中的连续函数成立。
+
+现在令 $f$ 是具有紧支集 $K\subset T(E)$ 的连续函数。由于 $\{V_y\}$ 覆盖 $K$，定理~\ref{thm:10.8} 的推论表明 $f=\sum\psi_if$，其中每个 $\psi_i$ 连续且每个 $\psi_i$ 的支集位于某个 $V_y$ 中。因此 \eqref{eq:10.31} 对每个 $\psi_if$ 成立，从而对它们的和 $f$ 也成立。
+\end{proof}
+
+\section{微分形式}
+
+我们现在将发展 $n$ 维版本的微积分基本定理——通常称为 Stokes 定理——的陈述所需的某些机制。Stokes 定理的原始形式起源于向量分析在电磁学中的应用，并用向量场的旋度陈述。Green 定理和散度定理是其他特殊情形。这些主题在章末简要讨论。
+
+Stokes 定理的一个奇特之处在于，关于它唯一困难的是陈述它所需定义的复杂结构。这些定义涉及微分形式、它们的导数、边界和定向。一旦理解了这些概念，定理的陈述就非常简短精炼，其证明也没有多少困难。
+
+到目前为止，我们只为开集中定义的多元函数考虑过导数。这样做是为了避免边界点可能出现的困难。然而，现在讨论紧集上的可微函数将是方便的。因此我们采用如下约定：
+
+要说 $f$ 是紧集 $D\subset\R^k$ 到 $\R^n$ 的 $C^1$ 映射（或 $C^2$ 映射），意味着存在开集 $W\subset\R^k$ 到 $\R^n$ 的 $C^1$ 映射（或 $C^2$ 映射）$g$，使 $D\subset W$ 且对所有 $x\in D$ 有 $g(x)=f(x)$。
+
+\begin{defthm}{定义}{10.10}
+假设 $E$ 是 $\R^n$ 中的开集。$E$ 中的\textbf{$k$-曲面}是紧集 $D\subset\R^k$ 到 $E$ 的 $C^1$ 映射 $\Phi$。$D$ 称为 $\Phi$ 的\textbf{参数域}。$D$ 的点将记为 $u=(u_1,\ldots,u_k)$。
+
+我们将把自己限制在 $D$ 是 $k$-胞腔或例~\ref{thm:10.4} 中描述的 $k$-单纯形 $Q^k$ 的简单情形。其原因在于我们将不得不对 $D$ 积分，而我们还没有讨论 $\R^k$ 的更复杂子集上的积分。可以看到，对 $D$ 的这个限制（从现在起我们将默示地作出）在所产生的微分形式理论中并不带来显著的普适性损失。
+
+我们强调，$E$ 中的 $k$-曲面被定义为到 $E$ 的映射，而不是 $E$ 的子集。这与我们早先对曲线的定义（定义~\ref{thm:6.26}）一致。事实上，$1$-曲面正是连续可微曲线。
+\end{defthm}
+
+\begin{defthm}{定义}{10.11}
+假设 $E$ 是 $\R^n$ 中的开集。$E$ 中\textbf{阶数为 $k\geq 1$ 的可微形式}（简言之，$E$ 中的\textbf{$k$-形式}）是函数 $\omega$，符号表示为和
+\begin{equation}
+\omega=\sum a_{i_1,\ldots,i_k}(x)\,dx_{i_1}\wedge\cdots\wedge dx_{i_k} \tag{10.34}\label{eq:10.34}
+\end{equation}
+（下标 $i_1,\ldots,i_k$ 独立地从 1 取到 $n$），它按如下规则把数
+\[
+\omega(\Phi)=\int_{\Phi}\omega
+\]
+赋给 $E$ 中每个 $k$-曲面 $\Phi$：
+\begin{equation}
+\int_{\Phi}\omega=\int_D\sum a_{i_1,\ldots,i_k}(\Phi(u))\frac{\partial(x_{i_1},\ldots,x_{i_k})}{\partial(u_1,\ldots,u_k)}\,du, \tag{10.35}\label{eq:10.35}
+\end{equation}
+其中 $D$ 是 $\Phi$ 的参数域。
+
+函数 $a_{i_1,\ldots,i_k}$ 被假定在 $E$ 中为实且连续。若 $\varphi_1,\ldots,\varphi_n$ 是 $\Phi$ 的分量，\eqref{eq:10.35} 中的 Jacobian 是由映射
+\[
+(u_1,\ldots,u_k)\mapsto(\varphi_{i_1}(u),\ldots,\varphi_{i_k}(u))
+\]
+决定的那一个。
+
+注意 \eqref{eq:10.35} 的右端是 $D$ 上的积分，如定义~\ref{thm:10.1}（或例~\ref{thm:10.4}）中所定义，且 \eqref{eq:10.35} 是符号 $\int_{\Phi}\omega$ 的定义。
+
+若 \eqref{eq:10.34} 中的函数 $a_{i_1,\ldots,i_k}$ 都属于 $C^1$ 类或 $C^2$ 类，则 $k$-形式 $\omega$ 称为属于 $C^1$ 类或 $C^2$ 类。$E$ 中的\textbf{$0$-形式}被定义为 $E$ 中的连续函数。
+\end{defthm}
+
+\begin{defthm}{例}{10.12}
+\begin{enumerate}[label=(\alph*)]
+\item 设 $\gamma$ 是 $\R^3$ 中参数域为 $[0,1]$ 的 $1$-曲面（$C^1$ 类曲线）。用 $(x,y,z)$ 代替 $(x_1,x_2,x_3)$，并令
+\[
+\omega=x\,dy+y\,dx.
+\]
+则
+\[
+\int_{\gamma}\omega=\int_0^1[\gamma_1(t)\gamma_2'(t)+\gamma_2(t)\gamma_1'(t)]\,dt=\gamma_1(1)\gamma_2(1)-\gamma_1(0)\gamma_2(0).
+\]
+注意在这个例子中 $\int_{\gamma}\omega$ 只依赖于 $\gamma$ 的起点 $\gamma(0)$ 和终点 $\gamma(1)$。特别地，对每条闭曲线 $\gamma$ 有 $\int_{\gamma}\omega=0$。（正如我们稍后将看到的，这对每个是恰当形式的 $1$-形式 $\omega$ 都成立。）$1$-形式的积分常常称为\textbf{线积分}。
+\item 固定 $a>0$、$b>0$，定义
+\[
+\gamma(t)=(a\cos t,b\sin t)\qquad(0\leq t\leq 2\pi),
+\]
+则 $\gamma$ 是 $\R^2$ 中的闭曲线。（它的值域是椭圆。）于是
+\[
+\int_{\gamma}x\,dy=\int_0^{2\pi}ab\cos^2 t\,dt=\pi ab,
+\]
+而
+\[
+\int_{\gamma}y\,dx=-\int_0^{2\pi}ab\sin^2 t\,dt=-\pi ab.
+\]
+注意 $\int_{\gamma}x\,dy$ 是 $\gamma$ 围成的区域的面积。这是 Green 定理的一个特殊情形。
+\item 设 $D$ 是由
+\begin{align*}
+0&\leq r\leq 1,\\
+0&\leq\theta\leq\pi,\\
+0&\leq\varphi\leq 2\pi
+\end{align*}
+定义的 $3$-胞腔。定义 $\Phi(r,\theta,\varphi)=(x,y,z)$，其中
+\begin{align*}
+x&=r\sin\theta\cos\varphi,\\
+y&=r\sin\theta\sin\varphi,\\
+z&=r\cos\theta.
+\end{align*}
+则
+\[
+J_\Phi(r,\theta,\varphi)=\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta.
+\]
+因此
+\begin{equation}
+\int_{\Phi}dx\wedge dy\wedge dz=\int_DJ_\Phi=\frac{4\pi}{3}. \tag{10.36}\label{eq:10.36}
+\end{equation}
+注意 $\Phi$ 把 $D$ 映到 $\R^3$ 的闭单位球上，这个映射在 $D$ 的内部是一对一的（但 $\Phi$ 把某些边界点等同），且积分 \eqref{eq:10.36} 等于 $\Phi(D)$ 的体积。
+\end{enumerate}
+\end{defthm}
+
+\begin{defthm}{基本性质}{10.13}
+设 $\omega,\omega_1,\omega_2$ 是 $E$ 中的 $k$-形式。当且仅当对 $E$ 中每个 $k$-曲面 $\Phi$ 有 $\omega_1(\Phi)=\omega_2(\Phi)$ 时，我们写 $\omega_1=\omega_2$。特别地，$\omega=0$ 表示对 $E$ 中每个 $k$-曲面 $\Phi$ 有 $\omega(\Phi)=0$。若 $c$ 是实数，则 $c\omega$ 是由
+\begin{equation}
+\int_{\Phi}c\omega=c\int_{\Phi}\omega \tag{10.37}\label{eq:10.37}
+\end{equation}
+定义的 $k$-形式，而 $\omega=\omega_1+\omega_2$ 表示对 $E$ 中每个 $k$-曲面 $\Phi$ 有
+\begin{equation}
+\int_{\Phi}\omega=\int_{\Phi}\omega_1+\int_{\Phi}\omega_2. \tag{10.38}\label{eq:10.38}
+\end{equation}
+作为 \eqref{eq:10.37} 的特殊情形，注意 $-\omega$ 的定义使
+\begin{equation}
+\int_{\Phi}(-\omega)=-\int_{\Phi}\omega. \tag{10.39}\label{eq:10.39}
+\end{equation}
+考虑一个 $k$-形式
+\begin{equation}
+\omega=a(x)\,dx_{i_1}\wedge\cdots\wedge dx_{i_k}, \tag{10.40}\label{eq:10.40}
+\end{equation}
+并设 $\bar{\omega}$ 是 \eqref{eq:10.40} 中交换某对下标得到的 $k$-形式。若把 \eqref{eq:10.35} 和 \eqref{eq:10.39} 与行列式在交换两行时改变符号这一事实结合，我们看到
+\begin{equation}
+\bar{\omega}=-\omega. \tag{10.41}\label{eq:10.41}
+\end{equation}
+作为它的特殊情形，注意对所有 $i,j$ 有反对称关系
+\begin{equation}
+dx_i\wedge dx_j=-dx_j\wedge dx_i. \tag{10.42}\label{eq:10.42}
+\end{equation}
+特别地，
+\begin{equation}
+dx_i\wedge dx_i=0\qquad(i=1,\ldots,n). \tag{10.43}\label{eq:10.43}
+\end{equation}
+更一般地，让我们回到 \eqref{eq:10.40}，并假设对某个 $r\neq s$ 有 $i_r=i_s$。若交换这两个下标，则 $\bar{\omega}=\omega$，故由 \eqref{eq:10.41} 得 $\omega=0$。换句话说，若 $\omega$ 由 \eqref{eq:10.40} 给出，则除非下标 $i_1,\ldots,i_k$ 全都不同，否则 $\omega=0$。
+
+若 $\omega$ 如 \eqref{eq:10.34} 中那样，则具有重复下标的加项可以在不改变 $\omega$ 的情况下省略。由此得，若 $k>n$，则 $\R^n$ 的任何开子集中的 $0$ 是唯一的 $k$-形式。
+
+\eqref{eq:10.42} 所表达的反对称性是研究微分形式时必须对负号给予过分关注的原因。
+\end{defthm}
+
+\begin{defthm}{基本 $k$-形式}{10.14}
+若 $i_1,\ldots,i_k$ 是满足 $1\leq i_1<i_2<\cdots<i_k\leq n$ 的整数，且若 $I$ 是有序 $k$ 元组 $(i_1,\ldots,i_k)$，则我们称 $I$ 为\textbf{递增 $k$-指标}，并使用简写记号
+\begin{equation}
+dx_I=dx_{i_1}\wedge\cdots\wedge dx_{i_k}. \tag{10.44}\label{eq:10.44}
+\end{equation}
+这些形式 $dx_I$ 是 $\R^n$ 中所谓的\textbf{基本 $k$-形式}。
+
+不难验证 $\R^n$ 中恰好有 $n!/k!(n-k)!$ 个基本 $k$-形式；然而我们不会用到这一点。
+
+重要得多的事实是，每个 $k$-形式都可以用基本 $k$-形式表示。为看清这一点，注意每个由互不相同的整数组成的 $k$ 元组 $(j_1,\ldots,j_k)$ 都可以通过有限次交换对来化为递增 $k$-指标 $J$；正如我们在 10.13 节所见，每一次交换都相当于乘以 $-1$。因此
+\begin{equation}
+dx_{j_1}\wedge\cdots\wedge dx_{j_k}=\varepsilon(j_1,\ldots,j_k)\,dx_J, \tag{10.45}\label{eq:10.45}
+\end{equation}
+其中 $\varepsilon(j_1,\ldots,j_k)$ 根据所需交换次数取 $1$ 或 $-1$。事实上，容易看出
+\begin{equation}
+\varepsilon(j_1,\ldots,j_k)=s(j_1,\ldots,j_k), \tag{10.46}\label{eq:10.46}
+\end{equation}
+其中 $s$ 如定义~\ref{thm:9.33} 中那样。
+
+例如，
+\[
+dx_1\wedge dx_5\wedge dx_3\wedge dx_2=-dx_1\wedge dx_2\wedge dx_3\wedge dx_5
+\]
+且
+\[
+dx_4\wedge dx_2\wedge dx_3=dx_2\wedge dx_3\wedge dx_4.
+\]
+若把 \eqref{eq:10.34} 中每个 $k$ 元组都化为递增 $k$-指标，我们就得到 $\omega$ 的所谓的\textbf{标准表示}：
+\begin{equation}
+\omega=\sum_I b_I(x)\,dx_I. \tag{10.47}\label{eq:10.47}
+\end{equation}
+\eqref{eq:10.47} 中的求和取遍所有递增指标 $I$。[当然，每个递增 $k$-指标都从许多（确切地说是 $k!$ 个）$k$ 元组产生。因此 \eqref{eq:10.47} 中每个 $b_I$ 都可以是 \eqref{eq:10.34} 中出现的若干系数的和。]
+
+例如
+\[
+x_1\,dx_2\wedge dx_1-x_2\,dx_3\wedge dx_2+x_3\,dx_2\wedge dx_3+dx_1\wedge dx_2
+\]
+是 $\R^3$ 中的一个 $2$-形式，它的标准表示是
+\[
+(1-x_1)\,dx_1\wedge dx_2+(x_2+x_3)\,dx_2\wedge dx_3.
+\]
+下面的唯一性定理是引入 $k$-形式标准表示的主要原因之一。
+\end{defthm}
+
+\begin{defthm}{定理}{10.15}
+假设
+\begin{equation}
+\omega=\sum_I b_I(x)\,dx_I \tag{10.48}\label{eq:10.48}
+\end{equation}
+是开子集 $E\subset\R^n$ 中 $k$-形式 $\omega$ 的标准表示。若在 $E$ 中 $\omega=0$，则对每个递增 $k$-指标 $I$ 和每个 $x\in E$ 有 $b_I(x)=0$。
+\end{defthm}
+
+注意，对 \eqref{eq:10.34} 这样的和，类似的陈述会是假的，因为例如
+\[
+dx_1\wedge dx_2+dx_2\wedge dx_1=0.
+\]
+
+\begin{proof}
+假设（为得到矛盾）对某个 $v\in E$ 和某个递增 $k$-指标 $J=(j_1,\ldots,j_k)$ 有 $b_J(v)>0$。由于 $b_J$ 连续，存在 $h>0$，使对所有坐标满足 $|x_i-v_i|\leq h$ 的 $x\in\R^n$ 有 $b_J(x)>0$。设 $D$ 是 $\R^k$ 中的 $k$-胞腔，使 $u\in D$ 当且仅当对 $r=1,\ldots,k$ 有 $|u_r|\leq h$。定义
+\begin{equation}
+\Phi(u)=v+\sum_{r=1}^{k}u_re_{j_r}\qquad(u\in D). \tag{10.49}\label{eq:10.49}
+\end{equation}
+则 $\Phi$ 是参数域为 $D$ 的 $E$ 中的 $k$-曲面，且对每个 $u\in D$ 有 $b_J(\Phi(u))>0$。
+
+我们断言
+\begin{equation}
+\int_{\Phi}\omega=\int_D b_J(\Phi(u))\,du. \tag{10.50}\label{eq:10.50}
+\end{equation}
+由于 \eqref{eq:10.50} 的右端为正，由此得 $\omega(\Phi)\neq 0$。因此 \eqref{eq:10.50} 给出我们的矛盾。
+
+为证明 \eqref{eq:10.50}，把 \eqref{eq:10.35} 应用于表示 \eqref{eq:10.48}。更具体地说，计算 \eqref{eq:10.35} 中出现的 Jacobian。由 \eqref{eq:10.49}，
+\[
+\frac{\partial(x_{j_1},\ldots,x_{j_k})}{\partial(u_1,\ldots,u_k)}=1.
+\]
+对任何其他递增 $k$-指标 $I\neq J$，Jacobian 为 0，因为它是至少含有一行零的矩阵的行列式。
+\end{proof}
+
+\begin{defthm}{基本 $k$-形式的乘积}{10.16}
+假设
+\begin{equation}
+I=(i_1,\ldots,i_p),\qquad J=(j_1,\ldots,j_q), \tag{10.51}\label{eq:10.51}
+\end{equation}
+其中 $1\leq i_1<\cdots<i_p\leq n$ 且 $1\leq j_1<\cdots<j_q\leq n$。则 $\R^n$ 中相应基本形式 $dx_I$ 和 $dx_J$ 的乘积是 $\R^n$ 中的 $(p+q)$-形式，用符号 $dx_I\wedge dx_J$ 表示，并定义为
+\begin{equation}
+dx_I\wedge dx_J=dx_{i_1}\wedge\cdots\wedge dx_{i_p}\wedge dx_{j_1}\wedge\cdots\wedge dx_{j_q}. \tag{10.52}\label{eq:10.52}
+\end{equation}
+若 $I$ 和 $J$ 有公共元素，则 10.13 节的讨论表明 $dx_I\wedge dx_J=0$。若 $I$ 和 $J$ 没有公共元素，让我们用 $[I,J]$ 表示通过把 $I\cup J$ 的成员按递增次序排列得到的递增 $(p+q)$-指标。则 $dx_{[I,J]}$ 是基本 $(p+q)$-形式。我们断言
+\begin{equation}
+dx_I\wedge dx_J=(-1)^\alpha dx_{[I,J]}, \tag{10.53}\label{eq:10.53}
+\end{equation}
+其中 $\alpha$ 是负差 $j_t-i_s$ 的个数。（于是正差数是 $pq-\alpha$。）
+
+为证明 \eqref{eq:10.53}，对数
+\begin{equation}
+i_1,\ldots,i_p,j_1,\ldots,j_q \tag{10.54}\label{eq:10.54}
+\end{equation}
+进行如下操作。把 $i_p$ 一步一步向右移动，直到它的右邻大于 $i_p$。步数是使 $i_p<j_t$ 的下标 $t$ 的个数。（注意 0 步是完全可能的。）然后对 $i_{p-1},\ldots,i_1$ 做同样的事。所走的步数是 $\alpha$。达到的最终排列是 $[I,J]$。每走一步，应用于 \eqref{eq:10.52} 右端时都把 $dx_I\wedge dx_J$ 乘以 $-1$。因此 \eqref{eq:10.53} 成立。注意 \eqref{eq:10.53} 的右端就是 $dx_I\wedge dx_J$ 的标准表示。
+
+其次，设 $K=(k_1,\ldots,k_r)$ 是 $\{1,\ldots,n\}$ 中的递增 $r$-指标。我们将用 \eqref{eq:10.53} 证明
+\begin{equation}
+(dx_I\wedge dx_J)\wedge dx_K=dx_I\wedge(dx_J\wedge dx_K). \tag{10.55}\label{eq:10.55}
+\end{equation}
+若集合 $I,J,K$ 中任何两个有公共元素，则 \eqref{eq:10.55} 的每一端都是 0，因此它们相等。所以，让我们假设 $I,J,K$ 两两不相交。设 $[I,J,K]$ 表示从它们的并集得到的递增 $(p+q+r)$-指标。像在 \eqref{eq:10.53} 中把 $\alpha$ 与有序对 $(I,J)$ 联系那样，把 $\beta$ 与有序对 $(J,K)$ 联系，把 $\gamma$ 与有序对 $(I,K)$ 联系。\eqref{eq:10.55} 的左端则是
+\[
+(-1)^\alpha dx_{[I,J]}\wedge dx_K=(-1)^\alpha(-1)^{\beta+\gamma}dx_{[I,J,K]}
+\]
+（两次应用 \eqref{eq:10.53}），而 \eqref{eq:10.55} 的右端是
+\[
+(-1)^\beta dx_I\wedge dx_{[J,K]}=(-1)^\beta(-1)^{\alpha+\gamma}dx_{[I,J,K]}.
+\]
+因此 \eqref{eq:10.55} 是正确的。
+\end{defthm}
+
+\begin{defthm}{乘法}{10.17}
+假设 $\omega$ 和 $\lambda$ 分别是某个开集 $E\subset\R^n$ 中的 $p$-形式和 $q$-形式，其标准表示为
+\begin{equation}
+\omega=\sum_I b_I(x)\,dx_I,\qquad\lambda=\sum_J c_J(x)\,dx_J, \tag{10.56}\label{eq:10.56}
+\end{equation}
+其中 $I$ 取遍从集合 $\{1,\ldots,n\}$ 中取出的所有递增 $p$-指标，$J$ 取遍所有递增 $q$-指标。它们的乘积用符号 $\omega\wedge\lambda$ 表示，被定义为
+\begin{equation}
+\omega\wedge\lambda=\sum_{I,J}b_I(x)c_J(x)\,dx_I\wedge dx_J. \tag{10.57}\label{eq:10.57}
+\end{equation}
+在这个和中，$I$ 和 $J$ 独立地在它们可能的取值范围内取值，$dx_I\wedge dx_J$ 如 10.16 节中那样。于是 $\omega\wedge\lambda$ 是 $E$ 中的 $(p+q)$-形式。
+
+很容易看出（细节留作练习），分配律
+\[
+(\omega_1+\omega_2)\wedge\lambda=(\omega_1\wedge\lambda)+(\omega_2\wedge\lambda)
+\]
+和
+\[
+\omega\wedge(\lambda_1+\lambda_2)=(\omega\wedge\lambda_1)+(\omega\wedge\lambda_2)
+\]
+对 10.13 节中定义的加法成立。若把这些分配律与 \eqref{eq:10.55} 结合，我们就得到结合律
+\begin{equation}
+(\omega\wedge\lambda)\wedge\sigma=\omega\wedge(\lambda\wedge\sigma) \tag{10.58}\label{eq:10.58}
+\end{equation}
+对 $E$ 中任意形式 $\omega,\lambda,\sigma$ 成立。
+
+在这个讨论中默示地假设了 $p\geq 1$ 且 $q\geq 1$。$0$-形式 $f$ 与 \eqref{eq:10.56} 给出的 $p$-形式 $\omega$ 的乘积被简单地定义为 $p$-形式
+\[
+f\omega=\omega f=\sum_I f(x)b_I(x)\,dx_I.
+\]
+当 $f$ 是 $0$-形式时，习惯写 $f\omega$ 而不写 $f\wedge\omega$。
+
+我们现在将定义一个微分算子 $d$，它把某个开集 $E\subset\R^n$ 中每个 $C^1$ 类的 $k$-形式 $\omega$ 与一个 $(k+1)$-形式 $d\omega$ 相联系。
+\end{defthm}
+
+\begin{defthm}{定义}{10.18}
+\textbf{（微分）}$E$ 中 $C^1$ 类的 $0$-形式不过是实函数 $f\in C^1(E)$，我们定义
+\begin{equation}
+df=\sum_{i=1}^{n}(D_if)(x)\,dx_i. \tag{10.59}\label{eq:10.59}
+\end{equation}
+若 $\omega=\sum b_I(x)\,dx_I$ 是 $k$-形式 $\omega$ 的标准表示，且对每个递增 $k$-指标 $I$ 有 $b_I\in C^1(E)$，则我们定义
+\begin{equation}
+d\omega=\sum_I(db_I)\wedge dx_I. \tag{10.60}\label{eq:10.60}
+\end{equation}
+\end{defthm}
+
+\begin{defthm}{例}{10.19}
+假设 $E$ 在 $\R^n$ 中开，$f\in C^1(E)$，且 $\gamma$ 是定义域为 $[0,1]$ 的 $E$ 中的连续可微曲线。由 \eqref{eq:10.59} 和 \eqref{eq:10.35}，
+\begin{equation}
+\int_{\gamma}df=\int_0^1\sum_{i=1}^{n}(D_if)(\gamma(t))\gamma_i'(t)\,dt. \tag{10.61}\label{eq:10.61}
+\end{equation}
+由链式法则，最后的被积函数是 $(f\circ\gamma)'(t)$。因此
+\begin{equation}
+\int_{\gamma}df=f(\gamma(1))-f(\gamma(0)), \tag{10.62}\label{eq:10.62}
+\end{equation}
+并且我们看到，对具有相同起点和相同终点的所有 $\gamma$，$\int_{\gamma}df$ 相同，如例~\ref{thm:10.12}(a) 中那样。
+
+与例~\ref{thm:10.12}(b) 比较表明，$1$-形式 $x\,dy$ 不是任何 $0$-形式 $f$ 的导数。这也从下面定理的 (b) 部分推出，因为
+\[
+d(x\,dy)=dx\wedge dy\neq 0.
+\]
+\end{defthm}
+
+\begin{defthm}{定理}{10.20}
+\begin{enumerate}[label=(\alph*)]
+\item 若 $\omega$ 和 $\lambda$ 分别是 $E$ 中 $C^1$ 类的 $k$-形式和 $m$-形式，则
+\begin{equation}
+d(\omega\wedge\lambda)=(d\omega)\wedge\lambda+(-1)^k\omega\wedge d\lambda. \tag{10.63}\label{eq:10.63}
+\end{equation}
+\item 若 $\omega$ 在 $E$ 中属于 $C^2$ 类，则 $d^2\omega=0$。
+\end{enumerate}
+这里 $d^2\omega$ 当然表示 $d(d\omega)$。
+\end{defthm}
+
+\begin{proof}
+由于 \eqref{eq:10.57} 和 \eqref{eq:10.60}，只要对特殊情形
+\begin{equation}
+\omega=f\,dx_I,\qquad\lambda=g\,dx_J \tag{10.64}\label{eq:10.64}
+\end{equation}
+证明了 \eqref{eq:10.63}，(a) 就成立，其中 $f,g\in C^1(E)$，$dx_I$ 是基本 $k$-形式，$dx_J$ 是基本 $m$-形式。[若 $k$ 或 $m$ 为 0，在 \eqref{eq:10.64} 中省略 $dx_I$ 或 $dx_J$；下面的证明不受此影响。]则
+\[
+\omega\wedge\lambda=fg\,dx_I\wedge dx_J.
+\]
+让我们假设 $I$ 和 $J$ 没有公共元素。[在另一种情形中，\eqref{eq:10.63} 的三项都为 0。]则利用 \eqref{eq:10.53}，
+\[
+d(\omega\wedge\lambda)=d(fg\,dx_I\wedge dx_J)=(-1)^\alpha d(fg\,dx_{[I,J]}).
+\]
+由 \eqref{eq:10.59}，$d(fg)=f\,dg+g\,df$。因此 \eqref{eq:10.60} 给出
+\[
+d(\omega\wedge\lambda)=(-1)^\alpha(f\,dg+g\,df)\wedge dx_{[I,J]}=(g\,df+f\,dg)\wedge dx_I\wedge dx_J.
+\]
+由于 $dg$ 是 $1$-形式而 $dx_I$ 是 $k$-形式，由 \eqref{eq:10.42} 我们有
+\[
+dg\wedge dx_I=(-1)^k dx_I\wedge dg.
+\]
+因此
+\begin{align*}
+d(\omega\wedge\lambda)&=(df\wedge dx_I)\wedge(g\,dx_J)+(-1)^k(f\,dx_I)\wedge(dg\wedge dx_J)\\
+&=(d\omega)\wedge\lambda+(-1)^k\omega\wedge d\lambda,
+\end{align*}
+这证明了 (a)。注意结合律 \eqref{eq:10.58} 被自由使用。
+
+让我们先对 $0$-形式 $f\in C^2$ 证明 (b)：
+\begin{align*}
+d^2f&=d\left(\sum_{j=1}^{n}(D_jf)(x)\,dx_j\right)\\
+&=\sum_{j=1}^{n}d(D_jf)\wedge dx_j\\
+&=\sum_{i,j=1}^{n}(D_{ij}f)(x)\,dx_i\wedge dx_j.
+\end{align*}
+由于 $D_{ij}f=D_{ji}f$（定理~\ref{thm:9.41}）且 $dx_i\wedge dx_j=-dx_j\wedge dx_i$，我们看到 $d^2f=0$。
+
+若 $\omega=f\,dx_I$ 如 \eqref{eq:10.64} 中那样，则 $d\omega=(df)\wedge dx_I$。由 \eqref{eq:10.60}，$d(dx_I)=0$。因此 \eqref{eq:10.63} 表明
+\[
+d^2\omega=(d^2f)\wedge dx_I=0.
+\]
+\end{proof}
+
+\begin{defthm}{换元}{10.21}
+假设 $E$ 是 $\R^n$ 中的开集，$T$ 是 $E$ 到开集 $V\subset\R^m$ 的 $C^1$ 映射，且 $\omega$ 是标准表示为
+\begin{equation}
+\omega=\sum_I b_I(y)\,dy_I \tag{10.65}\label{eq:10.65}
+\end{equation}
+的 $V$ 中的 $k$-形式。（我们对 $V$ 的点用 $y$，对 $E$ 的点用 $x$。）
+
+设 $t_1,\ldots,t_m$ 是 $T$ 的分量：若
+\[
+y=(y_1,\ldots,y_m)=T(x)
+\]
+则 $y_i=t_i(x)$。如 \eqref{eq:10.59} 中那样，
+\begin{equation}
+dt_i=\sum_{j=1}^{n}(D_jt_i)(x)\,dx_j\qquad(1\leq i\leq m). \tag{10.66}\label{eq:10.66}
+\end{equation}
+于是每个 $dt_i$ 都是 $E$ 中的 $1$-形式。
+
+映射 $T$ 把 $\omega$ 变换成 $E$ 中的 $k$-形式 $\omega_T$，其定义是
+\begin{equation}
+\omega_T=\sum_I b_I(T(x))\,dt_{i_1}\wedge\cdots\wedge dt_{i_k}. \tag{10.67}\label{eq:10.67}
+\end{equation}
+在 \eqref{eq:10.67} 的每个加项中，$I=(i_1,\ldots,i_k)$ 是递增 $k$-指标。
+
+我们的下一个定理表明，形式的加法、乘法和微分被定义得使它们与换元可交换。
+\end{defthm}
+
+\begin{defthm}{定理}{10.22}
+对 10.21 节中的 $E$ 和 $T$，设 $\omega$ 和 $\lambda$ 分别是 $V$ 中的 $k$-形式和 $m$-形式。则
+\begin{enumerate}[label=(\alph*)]
+\item 若 $k=m$，则 $(\omega+\lambda)_T=\omega_T+\lambda_T$；
+\item $(\omega\wedge\lambda)_T=\omega_T\wedge\lambda_T$；
+\item 若 $\omega$ 属于 $C^1$ 类且 $T$ 属于 $C^2$ 类，则 $d(\omega_T)=(d\omega)_T$。
+\end{enumerate}
+\end{defthm}
+
+\begin{proof}
+(a) 部分直接从定义得出。(b) 部分几乎同样显然，一旦我们认识到
+\begin{equation}
+(dy_{i_1}\wedge\cdots\wedge dy_{i_r})_T=dt_{i_1}\wedge\cdots\wedge dt_{i_r}, \tag{10.68}\label{eq:10.68}
+\end{equation}
+无论 $(i_1,\ldots,i_r)$ 是否递增；\eqref{eq:10.68} 成立，因为产生递增重排时 \eqref{eq:10.68} 两端需要同样多的负号。
+
+我们转向 (c) 的证明。若 $f$ 是 $V$ 中 $C^1$ 类的 $0$-形式，则
+\[
+f_T(x)=f(T(x)),
+\]
+且
+\[
+df=\sum_i(D_if)(y)\,dy_i.
+\]
+由链式法则，由此得
+\begin{align}
+d(f_T)&=\sum_j(D_jf_T)(x)\,dx_j\\
+&=\sum_j\sum_i(D_if)(T(x))(D_jt_i)(x)\,dx_j\\
+&=\sum_i(D_if)(T(x))\,dt_i=(df)_T. \tag{10.69}\label{eq:10.69}
+\end{align}
+若 $dy_I=dy_{i_1}\wedge\cdots\wedge dy_{i_k}$，则 $(dy_I)_T=dt_{i_1}\wedge\cdots\wedge dt_{i_k}$，定理~\ref{thm:10.20} 表明
+\begin{equation}
+d((dy_I)_T)=0. \tag{10.70}\label{eq:10.70}
+\end{equation}
+（这正是用到 $T\in C^2$ 假设的地方。）
+
+现在假设 $\omega=f\,dy_I$。则
+\[
+\omega_T=f_T(x)(dy_I)_T,
+\]
+且前面的计算导致
+\[
+d(\omega_T)=d(f_T)\wedge(dy_I)_T=(df)_T\wedge(dy_I)_T=((df)\wedge dy_I)_T=(d\omega)_T.
+\]
+第一个等式由 \eqref{eq:10.63} 和 \eqref{eq:10.70} 成立，第二个由 \eqref{eq:10.69} 成立，第三个由 (b) 部分成立，最后一个由 $d\omega$ 的定义成立。(c) 的一般情形由刚证明的特殊情形推出，只要应用 (a)。这就完成了证明。
+\end{proof}
+
+我们的下一个目标是定理~\ref{thm:10.25}。它将直接由微分形式的另外两个重要变换性质推出，我们先陈述这两个性质。
+
+\begin{defthm}{定理}{10.23}
+假设 $T$ 是开集 $E\subset\R^n$ 到开集 $V\subset\R^m$ 的 $C^1$ 映射，$S$ 是 $V$ 到开集 $W\subset\R^p$ 的 $C^1$ 映射，且 $\omega$ 是 $W$ 中的 $k$-形式，使得 $\omega_S$ 是 $V$ 中的 $k$-形式，且 $(\omega_S)_T$ 和 $\omega_{ST}$ 都是 $E$ 中的 $k$-形式，其中 $ST$ 由 $(ST)(x)=S(T(x))$ 定义。则
+\begin{equation}
+(\omega_S)_T=\omega_{ST}. \tag{10.71}\label{eq:10.71}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+若 $\omega$ 和 $\lambda$ 是 $W$ 中的形式，定理~\ref{thm:10.22} 表明
+\[
+((\omega\wedge\lambda)_S)_T=(\omega_S\wedge\lambda_S)_T=(\omega_S)_T\wedge(\lambda_S)_T
+\]
+且
+\[
+(\omega\wedge\lambda)_{ST}=\omega_{ST}\wedge\lambda_{ST}.
+\]
+于是若 \eqref{eq:10.71} 对 $\omega$ 和 $\lambda$ 成立，则 \eqref{eq:10.71} 对 $\omega\wedge\lambda$ 也成立。由于每个形式都可以从 $0$-形式和 $1$-形式经加法和乘法构造出来，且 \eqref{eq:10.71} 对 $0$-形式是平凡的，只要证明 $\omega=dz_q$（$q=1,\ldots,p$）时 \eqref{eq:10.71} 成立就够了。（我们用 $x,y,z$ 分别表示 $E,V,W$ 的点。）
+
+设 $t_1,\ldots,t_m$ 是 $T$ 的分量，$s_1,\ldots,s_p$ 是 $S$ 的分量，$r_1,\ldots,r_p$ 是 $ST$ 的分量。若 $\omega=dz_q$，则
+\[
+\omega_S=ds_q=\sum_j(D_js_q)(y)\,dy_j,
+\]
+所以由链式法则，
+\begin{align*}
+(\omega_S)_T&=\sum_j(D_js_q)(T(x))\,dt_j\\
+&=\sum_j(D_js_q)(T(x))\sum_i(D_it_j)(x)\,dx_i\\
+&=\sum_i(D_ir_q)(x)\,dx_i=dr_q=\omega_{ST}.
+\end{align*}
+\end{proof}
+
+\begin{defthm}{定理}{10.24}
+假设 $\omega$ 是开集 $E\subset\R^n$ 中的 $k$-形式，$\Phi$ 是参数域为 $D\subset\R^k$ 的 $E$ 中的 $k$-曲面，且 $\Delta$ 是由 $\Delta(u)=u$（$u\in D$）定义的参数域为 $D$ 的 $\R^k$ 中的 $k$-曲面。则
+\[
+\int_{\Phi}\omega=\int_{\Delta}\omega_\Phi.
+\]
+\end{defthm}
+
+\begin{proof}
+我们只需考虑情形
+\[
+\omega=a(x)\,dx_{i_1}\wedge\cdots\wedge dx_{i_k}.
+\]
+若 $\varphi_1,\ldots,\varphi_n$ 是 $\Phi$ 的分量，则
+\[
+\omega_\Phi=a(\Phi(u))\,d\varphi_{i_1}\wedge\cdots\wedge d\varphi_{i_k}.
+\]
+如果我们能证明
+\begin{equation}
+d\varphi_{i_1}\wedge\cdots\wedge d\varphi_{i_k}=J(u)\,du_1\wedge\cdots\wedge du_k, \tag{10.72}\label{eq:10.72}
+\end{equation}
+其中
+\[
+J(u)=\frac{\partial(x_{i_1},\ldots,x_{i_k})}{\partial(u_1,\ldots,u_k)},
+\]
+定理就得证，因为 \eqref{eq:10.72} 蕴含
+\[
+\int_{\Phi}\omega=\int_D a(\Phi(u))J(u)\,du=\int_{\Delta}a(\Phi(u))J(u)\,du_1\wedge\cdots\wedge du_k=\int_{\Delta}\omega_\Phi.
+\]
+设 $[A]$ 是以
+\[
+\alpha(p,q)=(D_q\varphi_{i_p})(u)\qquad(p,q=1,\ldots,k)
+\]
+为元素的 $k\times k$ 矩阵。则
+\[
+d\varphi_{i_p}=\sum_q\alpha(p,q)\,du_q
+\]
+所以
+\[
+d\varphi_{i_1}\wedge\cdots\wedge d\varphi_{i_k}=\sum\alpha(1,q_1)\cdots\alpha(k,q_k)\,du_{q_1}\wedge\cdots\wedge du_{q_k}.
+\]
+在最后的和中，$q_1,\ldots,q_k$ 独立地遍历 $1,\ldots,k$。反对称关系 \eqref{eq:10.42} 蕴含
+\[
+du_{q_1}\wedge\cdots\wedge du_{q_k}=s(q_1,\ldots,q_k)\,du_1\wedge\cdots\wedge du_k,
+\]
+其中 $s$ 如定义~\ref{thm:9.33} 中那样；应用这个定义，我们看到
+\[
+d\varphi_{i_1}\wedge\cdots\wedge d\varphi_{i_k}=\det[A]\,du_1\wedge\cdots\wedge du_k;
+\]
+由于 $J(u)=\det[A]$，\eqref{eq:10.72} 得证。
+\end{proof}
+
+本节的结果是下面这个把前面两个定理结合起来的定理。
+
+\begin{defthm}{定理}{10.25}
+假设 $T$ 是开集 $E\subset\R^n$ 到开集 $V\subset\R^m$ 的 $C^1$ 映射，$\Phi$ 是 $E$ 中的 $k$-曲面，且 $\omega$ 是 $V$ 中的 $k$-形式。则
+\[
+\int_{T\Phi}\omega=\int_{\Phi}\omega_T.
+\]
+\end{defthm}
+
+\begin{proof}
+设 $D$ 是 $\Phi$（因而也是 $T\Phi$）的参数域，并按定理~\ref{thm:10.24} 中那样定义 $\Delta$。则
+\[
+\int_{T\Phi}\omega=\int_{\Delta}\omega_{T\Phi}=\int_{\Delta}(\omega_T)_\Phi=\int_{\Phi}\omega_T.
+\]
+这些等式中的第一个是定理~\ref{thm:10.24} 应用于 $T\Phi$ 以代替 $\Phi$ 得到的。第二个由定理~\ref{thm:10.23} 推出。第三个是定理~\ref{thm:10.24} 以 $\omega_T$ 代替 $\omega$ 得到的。
+\end{proof}
+
+\section{单纯形与链}
+
+\begin{defthm}{仿射单纯形}{10.26}
+把向量空间 $X$ 映入向量空间 $Y$ 的映射 $f$ 称为\textbf{仿射}的，若 $f-f(0)$ 是线性的。换句话说，要求是
+\begin{equation}
+f(x)=f(0)+Ax \tag{10.73}\label{eq:10.73}
+\end{equation}
+对某个 $A\in L(X,Y)$ 成立。
+
+于是，$\R^k$ 到 $\R^n$ 的仿射映射，只要知道 $f(0)$ 和对 $1\leq i\leq k$ 的 $f(e_i)$ 就确定了；照常，$\{e_1,\ldots,e_k\}$ 是 $\R^k$ 的标准基。
+
+我们把\textbf{标准单纯形} $Q^k$ 定义为所有形如
+\begin{equation}
+u=\sum_{i=1}^{k}\alpha_ie_i \tag{10.74}\label{eq:10.74}
+\end{equation}
+且满足对 $i=1,\ldots,k$ 有 $\alpha_i\geq 0$、$\sum\alpha_i\leq 1$ 的 $u\in\R^k$ 的集合。
+
+现在假设 $p_0,p_1,\ldots,p_k$ 是 $\R^n$ 中的点。\textbf{有向仿射 $k$-单纯形}
+\begin{equation}
+\sigma=[p_0,p_1,\ldots,p_k] \tag{10.75}\label{eq:10.75}
+\end{equation}
+被定义为 $\R^n$ 中参数域为 $Q^k$、由仿射映射
+\begin{equation}
+\sigma(\alpha_1e_1+\cdots+\alpha_ke_k)=p_0+\sum_{i=1}^{k}\alpha_i(p_i-p_0) \tag{10.76}\label{eq:10.76}
+\end{equation}
+给出的 $k$-曲面。注意 $\sigma$ 由
+\begin{equation}
+\sigma(0)=p_0,\qquad\sigma(e_i)=p_i\quad(1\leq i\leq k) \tag{10.77}\label{eq:10.77}
+\end{equation}
+刻画，且
+\begin{equation}
+\sigma(u)=p_0+Au\qquad(u\in Q^k) \tag{10.78}\label{eq:10.78}
+\end{equation}
+其中 $A\in L(\R^k,\R^n)$ 且对 $1\leq i\leq k$ 有 $Ae_i=p_i-p_0$。
+
+我们称 $\sigma$ 为\textbf{有向}的，以强调顶点 $p_0,\ldots,p_k$ 的次序被考虑在内。若
+\begin{equation}
+\bar{\sigma}=[p_{i_0},p_{i_1},\ldots,p_{i_k}], \tag{10.79}\label{eq:10.79}
+\end{equation}
+其中 $\{i_0,i_1,\ldots,i_k\}$ 是有序集 $\{0,1,\ldots,k\}$ 的一个排列，我们采用记号
+\begin{equation}
+\bar{\sigma}=s(i_0,i_1,\ldots,i_k)\sigma, \tag{10.80}\label{eq:10.80}
+\end{equation}
+其中 $s$ 是定义~\ref{thm:9.33} 中定义的函数。于是 $\bar{\sigma}=\pm\sigma$，视 $s=1$ 还是 $s=-1$ 而定。
+
+严格地说，既然已把 \eqref{eq:10.75} 和 \eqref{eq:10.76} 作为 $\sigma$ 的定义，我们就不应写 $\bar{\sigma}=\sigma$，除非 $i_0=0,\ldots,i_k=k$，即使 $s(i_0,\ldots,i_k)=1$ 时也一样；这里我们有的是一个等价关系，而不是相等。然而，对我们的目的而言，这个记号由定理~\ref{thm:10.27} 证明是合理的。
+
+若 $\bar{\sigma}=\varepsilon\sigma$（用上述约定）且 $\varepsilon=1$，我们说 $\sigma$ 和 $\bar{\sigma}$ \textbf{具有相同的定向}；若 $\varepsilon=-1$，则 $\sigma$ 和 $\bar{\sigma}$ 称为具有\textbf{相反的定向}。注意我们还没有定义``单纯形的定向''是什么意思。我们所定义的是顶点集合相同的一对单纯形之间的关系，即``具有相同定向''的关系。
+
+然而，有一种情形，单纯形的定向可以用自然的方式定义。这发生在 $n=k$ 且向量 $p_i-p_0$（$1\leq i\leq k$）独立时。在这种情况下，\eqref{eq:10.78} 中出现的线性变换 $A$ 可逆，其行列式（它与 $\sigma$ 的 Jacobian 相同）不为 0。则若 $\det A$ 为正（或负），$\sigma$ 被称为\textbf{正定向}（或\textbf{负定向}）。特别地，$\R^k$ 中由恒等映射给出的单纯形 $[0,e_1,\ldots,e_k]$ 具有正定向。
+
+到目前为止我们假设 $k\geq 1$。\textbf{有向 $0$-单纯形}被定义为带符号的点。我们写 $\sigma=+p_0$ 或 $\sigma=-p_0$。若 $\sigma=\varepsilon p_0$（$\varepsilon=\pm 1$）且 $f$ 是 $0$-形式（即实函数），我们定义
+\[
+\int_{\sigma}f=\varepsilon f(p_0).
+\]
+\end{defthm}
+
+\begin{defthm}{定理}{10.27}
+若 $\sigma$ 是开集 $E\subset\R^n$ 中的有向仿射 $k$-单纯形，且 $\bar{\sigma}=\varepsilon\sigma$，则对 $E$ 中每个 $k$-形式 $\omega$ 有
+\begin{equation}
+\int_{\bar{\sigma}}\omega=\varepsilon\int_{\sigma}\omega. \tag{10.81}\label{eq:10.81}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+对 $k=0$，\eqref{eq:10.81} 由前面的定义得出。所以我们假设 $k\geq 1$，并假设 $\sigma$ 由 \eqref{eq:10.75} 给出。
+
+假设 $1\leq j\leq k$，并假设 $\bar{\sigma}$ 由交换 $p_0$ 和 $p_j$ 从 $\sigma$ 得到。则 $\varepsilon=-1$ 且
+\[
+\bar{\sigma}(u)=p_j+Bu\qquad(u\in Q^k),
+\]
+其中 $B$ 是由 $Be_j=p_0-p_j$、若 $i\neq j$ 则 $Be_i=p_i-p_j$ 定义的 $\R^k$ 到 $\R^n$ 的线性映射。若写 $Ae_i=x_i$（$1\leq i\leq k$），其中 $A$ 由 \eqref{eq:10.78} 给出，则 $B$ 的列向量（即向量 $Be_i$）是
+\begin{equation*}
+x_1-x_j,\ \ldots,\ x_{j-1}-x_j,\ -x_j,\ x_{j+1}-x_j,\ \ldots,\ x_k-x_j.
+\end{equation*}
+若从每个其他列减去第 $j$ 列，则 \eqref{eq:10.35} 中的行列式都不受影响，我们就得到列
+\[
+x_1,\ldots,x_{j-1},-x_j,x_{j+1},\ldots,x_k.
+\]
+这些与 $A$ 的列的区别只在于第 $j$ 列的符号。因此 \eqref{eq:10.81} 对这种情形成立。
+
+其次，假设 $0<i<j\leq k$，且 $\bar{\sigma}$ 由交换 $p_i$ 和 $p_j$ 从 $\sigma$ 得到。则 $\bar{\sigma}(u)=p_0+Cu$，其中 $C$ 与 $A$ 有相同的列，只是第 $i$ 列和第 $j$ 列被交换。这同样蕴含 \eqref{eq:10.81} 成立，因为 $\varepsilon=-1$。
+
+一般情形随之推出，因为 $\{0,1,\ldots,k\}$ 的每个排列都是我们刚处理过的特殊情形的复合。
+\end{proof}
+
+\begin{defthm}{仿射链}{10.28}
+开集 $E\subset\R^n$ 中的\textbf{仿射 $k$-链} $\Gamma$ 是 $E$ 中有限多个有向仿射 $k$-单纯形 $\sigma_1,\ldots,\sigma_r$ 的集合。这些不必互不相同；一个单纯形从而可以带一定重数在 $\Gamma$ 中出现。
+
+若 $\Gamma$ 如上，且 $\omega$ 是 $E$ 中的 $k$-形式，我们定义
+\begin{equation}
+\int_{\Gamma}\omega=\sum_{i=1}^{r}\int_{\sigma_i}\omega. \tag{10.82}\label{eq:10.82}
+\end{equation}
+我们可以把 $E$ 中的 $k$-曲面 $\Phi$ 视为一个函数，其定义域是 $E$ 中所有 $k$-形式的集合，它把数 $\int_{\Phi}\omega$ 赋给 $\omega$。由于实值函数可以相加（如定义~\ref{thm:4.3} 中那样），这就建议用记号
+\begin{equation}
+\Gamma=\sigma_1+\cdots+\sigma_r \tag{10.83}\label{eq:10.83}
+\end{equation}
+或更紧凑地
+\begin{equation}
+\Gamma=\sum_{i=1}^{r}\sigma_i \tag{10.84}\label{eq:10.84}
+\end{equation}
+来陈述 \eqref{eq:10.82} 对 $E$ 中每个 $k$-形式 $\omega$ 成立这一事实。
+
+为避免误解，我们明确指出，\eqref{eq:10.83} 和 \eqref{eq:10.80} 引入的记号必须小心处理。要点在于，$\R^n$ 中每个有向仿射 $k$-单纯形 $\sigma$ 都是两种方式的函数，具有不同的定义域和值域，因此可能有两种完全不同的加法算子。最初，$\sigma$ 被定义为定义域为 $Q^k$ 的 $\R^n$ 值函数；相应地，$\sigma_1+\sigma_2$ 可以解释为把向量 $\sigma_1(u)+\sigma_2(u)$ 赋给每个 $u\in Q^k$ 的函数 $\sigma$；注意 $\sigma$ 于是又是 $\R^n$ 中的有向仿射 $k$-单纯形！这不是 \eqref{eq:10.83} 的意思。
+
+例如，若像 \eqref{eq:10.80} 中那样 $\sigma_2=-\sigma_1$（即若 $\sigma_1$ 和 $\sigma_2$ 有相同的顶点集合但定向相反），且 $\Gamma=\sigma_1+\sigma_2$，则对所有 $\omega$ 有 $\int_{\Gamma}\omega=0$，我们可把它表示为写 $\Gamma=0$ 或 $\sigma_1+\sigma_2=0$。这不意味着 $\sigma_1(u)+\sigma_2(u)$ 是 $\R^n$ 中的零向量。
+\end{defthm}
+
+\begin{defthm}{定义}{10.29}
+\textbf{（边界）}对 $k\geq 1$，有向仿射 $k$-单纯形
+\[
+\sigma=[p_0,p_1,\ldots,p_k]
+\]
+的\textbf{边界}被定义为仿射 $(k-1)$-链
+\begin{equation}
+\partial\sigma=\sum_{j=0}^{k}(-1)^j[p_0,\ldots,p_{j-1},p_{j+1},\ldots,p_k]. \tag{10.85}\label{eq:10.85}
+\end{equation}
+例如，若 $\sigma=[p_0,p_1,p_2]$，则
+\[
+\partial\sigma=[p_1,p_2]-[p_0,p_2]+[p_0,p_1]=[p_0,p_1]+[p_1,p_2]+[p_2,p_0],
+\]
+这与三角形有向边界的通常概念一致。
+
+对 $1\leq j\leq k$，注意出现在 \eqref{eq:10.85} 中的单纯形 $\sigma_j=[p_0,\ldots,p_{j-1},p_{j+1},\ldots,p_k]$ 以 $Q^{k-1}$ 为参数域，且由
+\begin{equation}
+\sigma_j(u)=p_0+Bu\qquad(u\in Q^{k-1}) \tag{10.86}\label{eq:10.86}
+\end{equation}
+定义，其中 $B$ 是由
+\[
+Be_i=\begin{cases}
+p_i-p_0 & (1\leq i\leq j-1),\\
+p_{i+1}-p_0 & (j\leq i\leq k-1)
+\end{cases}
+\]
+决定的 $\R^{k-1}$ 到 $\R^n$ 的线性映射。
+
+也出现在 \eqref{eq:10.85} 中的单纯形 $\sigma_0=[p_1,p_2,\ldots,p_k]$ 由映射
+\[
+\sigma_0(u)=p_1+Bu
+\]
+给出，其中对 $1\leq i\leq k-1$ 有 $Be_i=p_{i+1}-p_1$。
+\end{defthm}
+
+\begin{defthm}{可微单纯形与链}{10.30}
+设 $T$ 是开集 $E\subset\R^n$ 到开集 $V\subset\R^m$ 的 $C^2$ 映射；$T$ 不必是一对一的。若 $\sigma$ 是 $E$ 中的有向仿射 $k$-单纯形，则复合映射 $\Phi=T\circ\sigma$（我们有时写成更简单的形式 $T\sigma$）是参数域为 $Q^k$ 的 $V$ 中的 $k$-曲面。我们称 $\Phi$ 为\textbf{$C^2$ 类的有向 $k$-单纯形}。
+
+$V$ 中 $C^2$ 类的有向 $k$-单纯形 $\Phi_1,\ldots,\Phi_r$ 的有限集合 $\Psi$ 称为 $V$ 中的\textbf{$C^2$ 类 $k$-链}。若 $\omega$ 是 $V$ 中的 $k$-形式，我们定义
+\begin{equation}
+\int_{\Psi}\omega=\sum_{i=1}^{r}\int_{\Phi_i}\omega \tag{10.87}\label{eq:10.87}
+\end{equation}
+并使用相应的记号 $\Psi=\sum\Phi_i$。
+
+若 $\Gamma=\sum\sigma_i$ 是仿射链，且 $\Phi_i=T\circ\sigma_i$，我们也写 $\Psi=T\circ\Gamma$，或
+\begin{equation}
+T\left(\sum\sigma_i\right)=\sum T\sigma_i. \tag{10.88}\label{eq:10.88}
+\end{equation}
+有向 $k$-单纯形 $\Phi=T\circ\sigma$ 的\textbf{边界} $\partial\Phi$ 被定义为 $(k-1)$-链
+\begin{equation}
+\partial\Phi=T(\partial\sigma). \tag{10.89}\label{eq:10.89}
+\end{equation}
+为说明 \eqref{eq:10.89} 的合理性，注意若 $T$ 是仿射的，则 $\Phi=T\circ\sigma$ 是有向仿射 $k$-单纯形，此时 \eqref{eq:10.89} 不是定义问题，而是 \eqref{eq:10.85} 的一个推论。于是 \eqref{eq:10.89} 推广了这个特殊情形。
+
+显然，若 $\Phi$ 属于 $C^2$ 类，则 $\partial\Phi$ 也属于 $C^2$ 类。
+
+最后，我们把 $k$-链 $\Psi=\sum\Phi_i$ 的边界 $\partial\Psi$ 定义为 $(k-1)$-链
+\begin{equation}
+\partial\Psi=\sum\partial\Phi_i. \tag{10.90}\label{eq:10.90}
+\end{equation}
+\end{defthm}
+
+\begin{defthm}{正定向边界}{10.31}
+到目前为止，我们把边界与链相联系，而不是与 $\R^n$ 的子集相联系。这个边界概念正是最适合陈述和证明 Stokes 定理的那一个。然而，在应用中，特别是在 $\R^2$ 或 $\R^3$ 中，也习惯并方便地谈论某些集合的``有向边界''。我们现在简要描述这一点。
+
+设 $Q^n$ 是 $\R^n$ 中的标准单纯形，设 $\sigma_0$ 是定义域为 $Q^n$ 的恒等映射。如我们在定理~\ref{thm:10.27} 中看到的，$\sigma_0$ 可以看作 $\R^n$ 中正定向的 $n$-单纯形。它的边界 $\partial\sigma_0$ 是仿射 $(n-1)$-链。这个链称为集合 $Q^n$ 的\textbf{正定向边界}。
+
+例如，$Q^3$ 的正定向边界是
+\[
+[e_1,e_2,e_3]-[0,e_2,e_3]+[0,e_1,e_3]-[0,e_1,e_2].
+\]
+现在设 $T$ 是 $Q^n$ 到 $\R^n$ 的一对一 $C^2$ 映射，其 Jacobian 为正（至少在 $Q^n$ 的内部）。设 $E=T(Q^n)$。由反函数定理，$E$ 是 $\R^n$ 的一个开子集的闭包。我们定义集合 $E$ 的\textbf{正定向边界}为 $(n-1)$-链
+\[
+\partial T=T(\partial\sigma_0),
+\]
+我们也许可以用记号 $\partial E$ 表示这个 $(n-1)$-链。
+
+这里出现一个明显的问题：若 $E=T_1(Q^n)=T_2(Q^n)$，且 $T_1$ 和 $T_2$ 都有正的 Jacobian，是否成立 $\partial T_1=\partial T_2$？也就是说，等式
+\[
+\int_{\partial T_1}\omega=\int_{\partial T_2}\omega
+\]
+是否对每个 $(n-1)$-形式 $\omega$ 成立？答案是肯定的，但我们将略去证明。（想看一个例子，把本节末尾与习题 10.17 比较。）
+
+人们可以更进一步。设
+\[
+\Omega=E_1\cup\cdots\cup E_r,
+\]
+其中 $E_i=T_i(Q^n)$，每个 $T_i$ 都具有上面 $T$ 所具有的性质，且集合 $E_i$ 的内部两两不相交。则 $(n-1)$-链
+\[
+\partial T_1+\cdots+\partial T_r=\partial\Omega
+\]
+称为 $\Omega$ 的\textbf{正定向边界}。
+
+例如，$\R^2$ 中的单位正方形 $I^2$ 是 $\sigma_1(Q^2)$ 和 $\sigma_2(Q^2)$ 的并，其中
+\[
+\sigma_1(u)=u,\qquad\sigma_2(u)=e_1+e_2-u.
+\]
+$\sigma_1$ 和 $\sigma_2$ 都有 Jacobian $1>0$。由于
+\[
+\sigma_1=[0,e_1,e_2],\qquad\sigma_2=[e_1+e_2,e_2,e_1],
+\]
+我们有
+\[
+\partial\sigma_1=[e_1,e_2]-[0,e_2]+[0,e_1],
+\]
+\[
+\partial\sigma_2=[e_2,e_1]-[e_1+e_2,e_1]+[e_1+e_2,e_2].
+\]
+这两个边界的和是
+\[
+\partial I^2=[0,e_1]+[e_1,e_1+e_2]+[e_1+e_2,e_2]+[e_2,0],
+\]
+即 $I^2$ 的正定向边界。注意 $[e_1,e_2]$ 与 $[e_2,e_1]$ 抵消了。
+
+若 $\Phi$ 是参数域为 $I^2$ 的 $\R^m$ 中的 $2$-曲面，则 $\Phi$（看作 $2$-形式上的函数）与 $2$-链
+\[
+\Phi\circ\sigma_1+\Phi\circ\sigma_2
+\]
+相同。于是
+\[
+\partial\Phi=\partial(\Phi\circ\sigma_1)+\partial(\Phi\circ\sigma_2)=\Phi(\partial\sigma_1)+\Phi(\partial\sigma_2)=\Phi(\partial I^2).
+\]
+换句话说，若 $\Phi$ 的参数域是单位正方形 $I^2$，我们不必回到单纯形 $Q^2$，而可以直接从 $\partial I^2$ 得到 $\partial\Phi$。
+
+其他例子可见习题 10.17 到 10.19。
+\end{defthm}
+
+\begin{defthm}{例}{10.32}
+对 $0\leq u\leq\pi$、$0\leq v\leq 2\pi$，定义
+\[
+\Sigma(u,v)=(\sin u\cos v,\sin u\sin v,\cos u).
+\]
+则 $\Sigma$ 是参数域为矩形 $D\subset\R^2$、值域为 $\R^3$ 中单位球面的 $2$-曲面。它的边界是
+\[
+\partial\Sigma=\Sigma(\partial D)=\gamma_1+\gamma_2+\gamma_3+\gamma_4
+\]
+其中
+\begin{align*}
+\gamma_1(u)&=\Sigma(u,0)=(\sin u,0,\cos u),\\
+\gamma_2(v)&=\Sigma(\pi,v)=(0,0,-1),\\
+\gamma_3(u)&=\Sigma(\pi-u,2\pi)=(\sin u,0,-\cos u),\\
+\gamma_4(v)&=\Sigma(0,2\pi-v)=(0,0,1)
+\end{align*}
+对 $u$ 和 $v$ 分别以 $[0,\pi]$ 和 $[0,2\pi]$ 为参数区间。
+
+由于 $\gamma_2$ 和 $\gamma_4$ 是常值，它们的导数为 0，因此任何 $1$-形式在 $\gamma_2$ 或 $\gamma_4$ 上的积分都是 0。[见例~\ref{thm:10.12}(a)。]由于 $\gamma_3(u)=\gamma_1(\pi-u)$，\eqref{eq:10.35} 的直接应用表明，对每个 $1$-形式 $\omega$ 有
+\[
+\int_{\gamma_3}\omega=-\int_{\gamma_1}\omega.
+\]
+于是 $\int_{\partial\Sigma}\omega=0$，我们得出结论 $\partial\Sigma=0$。
+
+（用地理术语说，$\partial\Sigma$ 从北极 $N$ 出发，沿一条经线跑到南极 $S$，在 $S$ 停留，沿同一条经线回到 $N$，最后在 $N$ 停留。沿经线的两次穿行方向相反。相应的两个线积分因此互相抵消。在习题 10.32 中还有一条在边界中出现两次的曲线，但没有抵消。）
+\end{defthm}
+
+\section{Stokes 定理}
+
+\begin{defthm}{定理}{10.33}
+\textbf{（Stokes 定理）}若 $\Psi$ 是开集 $V\subset\R^m$ 中 $C^2$ 类的 $k$-链，且 $\omega$ 是 $V$ 中 $C^1$ 类的 $(k-1)$-形式，则
+\begin{equation}
+\int_{\Psi}d\omega=\int_{\partial\Psi}\omega. \tag{10.91}\label{eq:10.91}
+\end{equation}
+$k=m=1$ 的情形不过是微积分基本定理（附以额外的可微性假设）。$k=m=2$ 的情形是 Green 定理，而 $k=m=3$ 给出所谓 Gauss 的``散度定理''。$k=2$、$m=3$ 的情形是 Stokes 最初发现的。(Spivak 的著作 [Spi65] 描述了部分历史背景。)这些特殊情形将在本章末尾进一步讨论。
+\end{defthm}
+
+\begin{proof}
+只需证明对 $V$ 中 $C^2$ 类的每个有向 $k$-单纯形 $\Phi$ 有
+\begin{equation}
+\int_{\Phi}d\omega=\int_{\partial\Phi}\omega. \tag{10.92}\label{eq:10.92}
+\end{equation}
+因为若 \eqref{eq:10.92} 得证且 $\Psi=\sum\Phi_i$，则 \eqref{eq:10.87} 和 \eqref{eq:10.90} 蕴含 \eqref{eq:10.91}。
+
+固定这样的 $\Phi$ 并令
+\begin{equation}
+\sigma=[0,e_1,\ldots,e_k]. \tag{10.93}\label{eq:10.93}
+\end{equation}
+于是 $\sigma$ 是参数域为 $Q^k$、由恒等映射定义的有向仿射 $k$-单纯形。由于 $\Phi$ 也在 $Q^k$ 上有定义（见 10.30 节）且 $\Phi\in C^2$，存在包含 $Q^k$ 的开集 $E\subset\R^k$，以及把 $E$ 映入 $V$ 的 $C^2$ 映射 $T$，使 $\Phi=T\circ\sigma$。由定理~\ref{thm:10.25} 和 10.22(c)，\eqref{eq:10.92} 的左端等于
+\[
+\int_{T\sigma}d\omega=\int_{\sigma}(d\omega)_T=\int_{\sigma}d(\omega_T).
+\]
+再次应用定理~\ref{thm:10.25}，由 \eqref{eq:10.90}，\eqref{eq:10.92} 的右端是
+\[
+\int_{\partial(T\sigma)}\omega=\int_{T(\partial\sigma)}\omega=\int_{\partial\sigma}\omega_T.
+\]
+由于 $\omega_T$ 是 $E$ 中的 $(k-1)$-形式，我们看到，为了证明 \eqref{eq:10.92}，我们只需对特殊单纯形 \eqref{eq:10.93} 和 $E$ 中每个 $C^1$ 类的 $(k-1)$-形式 $\lambda$ 证明
+\begin{equation}
+\int_{\sigma}d\lambda=\int_{\partial\sigma}\lambda. \tag{10.94}\label{eq:10.94}
+\end{equation}
+若 $k=1$，有向 $0$-单纯形的定义表明 \eqref{eq:10.94} 只断言
+\begin{equation}
+\int_0^1f'(u)\,du=f(1)-f(0) \tag{10.95}\label{eq:10.95}
+\end{equation}
+对 $[0,1]$ 上每个连续可微函数 $f$ 成立，这由微积分基本定理（定理~\ref{thm:6.21}）得出。
+
+从现在起我们假设 $k>1$。固定整数 $r$（$1\leq r\leq k$）并选取 $f\in C^1(E)$。只要对情形
+\begin{equation}
+\lambda=f(x)\,dx_1\wedge\cdots\wedge dx_{r-1}\wedge dx_{r+1}\wedge\cdots\wedge dx_k \tag{10.96}\label{eq:10.96}
+\end{equation}
+证明 \eqref{eq:10.94} 就够了，因为对 $r=1,\ldots,k$，每个 $(k-1)$-形式都是这些特殊形式之和。
+
+由 \eqref{eq:10.85}，单纯形 \eqref{eq:10.93} 的边界是
+\[
+\partial\sigma=[e_1,\ldots,e_k]+\sum_{i=1}^{k}(-1)^i\tau_i
+\]
+其中
+\[
+\tau_i=[0,e_1,\ldots,e_{i-1},e_{i+1},\ldots,e_k]\qquad(1\leq i\leq k).
+\]
+令
+\[
+\tau_0=[e_r,e_1,\ldots,e_{r-1},e_{r+1},\ldots,e_k].
+\]
+注意 $\tau_0$ 是通过把 $e_r$ 与它的左邻连续 $r-1$ 次交换从 $[e_1,\ldots,e_k]$ 得到的。因此 $[e_1,\ldots,e_k]=(-1)^{r-1}\tau_0$。由此得
+\begin{equation}
+\partial\sigma=(-1)^{r-1}\tau_0+\sum_{i=1}^{k}(-1)^i\tau_i. \tag{10.97}\label{eq:10.97}
+\end{equation}
+每个 $\tau_i$ 都以 $Q^{k-1}$ 为参数域。
+
+若 $x=\tau_0(u)$ 且 $u\in Q^{k-1}$，则
+\begin{equation}
+x_j=\begin{cases}
+u_j & (1\leq j<r),\\
+1-(u_1+\cdots+u_{k-1}) & (j=r),\\
+u_{j-1} & (r<j\leq k).
+\end{cases} \tag{10.98}\label{eq:10.98}
+\end{equation}
+若 $1\leq i\leq k$、$u\in Q^{k-1}$ 且 $x=\tau_i(u)$，则
+\begin{equation}
+x_j=\begin{cases}
+u_j & (1\leq j<i),\\
+0 & (j=i),\\
+u_{j-1} & (i<j\leq k).
+\end{cases} \tag{10.99}\label{eq:10.99}
+\end{equation}
+对 $0\leq i\leq k$，设 $J_i$ 是由 $\tau_i$ 诱导的映射
+\begin{equation}
+(u_1,\ldots,u_{k-1})\mapsto(x_1,\ldots,x_{r-1},x_{r+1},\ldots,x_k) \tag{10.100}\label{eq:10.100}
+\end{equation}
+的 Jacobian。当 $i=0$ 和当 $i=r$ 时，\eqref{eq:10.98} 和 \eqref{eq:10.99} 表明 \eqref{eq:10.100} 是恒等映射。于是 $J_0=1$，$J_r=1$。对其他 $i$，\eqref{eq:10.99} 中 $x_i=0$ 这一事实表明 $J_i$ 有一行零，故 $J_i=0$。于是由 \eqref{eq:10.35} 和 \eqref{eq:10.96}，
+\begin{equation}
+\int_{\tau_i}\lambda=0\qquad(i\neq 0,\ i\neq r). \tag{10.101}\label{eq:10.101}
+\end{equation}
+因此，\eqref{eq:10.97} 结合 \eqref{eq:10.94} 给出
+\begin{equation}
+\int_{\partial\sigma}\lambda=(-1)^{r-1}\int_{\tau_0}\lambda+(-1)^r\int_{\tau_r}\lambda
+=(-1)^{r-1}\int_{Q^{k-1}}[f(\tau_0(u))-f(\tau_r(u))]\,du. \tag{10.102}\label{eq:10.102}
+\end{equation}
+另一方面，
+\begin{align*}
+d\lambda&=(D_rf)(x)\,dx_r\wedge dx_1\wedge\cdots\wedge dx_{r-1}\wedge dx_{r+1}\wedge\cdots\wedge dx_k\\
+&=(-1)^{r-1}(D_rf)(x)\,dx_1\wedge\cdots\wedge dx_k
+\end{align*}
+所以
+\begin{equation}
+\int_{\sigma}d\lambda=(-1)^{r-1}\int_{Q^k}(D_rf)(x)\,dx. \tag{10.103}\label{eq:10.103}
+\end{equation}
+为求 \eqref{eq:10.103} 的值，先对 $x_r$ 在区间
+\[
+[0,1-(x_1+\cdots+x_{r-1}+x_{r+1}+\cdots+x_k)]
+\]
+上积分，令 $(x_1,\ldots,x_{r-1},x_{r+1},\ldots,x_k)=(u_1,\ldots,u_{k-1})$，并借助 \eqref{eq:10.98} 看出 \eqref{eq:10.103} 中在 $Q^k$ 上的积分等于 \eqref{eq:10.102} 中在 $Q^{k-1}$ 上的积分。于是 \eqref{eq:10.91} 成立，证明完毕。
+\end{proof}
+
+\section{闭形式与恰当形式}
+
+\begin{defthm}{定义}{10.34}
+设 $\omega$ 是开集 $E\subset\R^n$ 中的 $k$-形式。若 $E$ 中存在 $(k-1)$-形式 $\lambda$，使 $\omega=d\lambda$，则称 $\omega$ 在 $E$ 中是\textbf{恰当}的。若 $\omega$ 属于 $C^1$ 类且 $d\omega=0$，则称 $\omega$ 是\textbf{闭}的。
+
+定理~\ref{thm:10.20}(b) 表明，每个 $C^1$ 类的恰当形式都是闭的。在某个集合 $E$ 中，例如在凸集中，逆命题成立；这就是定理~\ref{thm:10.39}（通常称为 Poincaré 引理）和定理~\ref{thm:10.40} 的内容。然而，例~\ref{thm:10.36} 和 10.37 将展示不是恰当形式的闭形式。
+\end{defthm}
+
+\begin{defthm}{评注}{10.35}
+\begin{enumerate}[label=(\alph*)]
+\item 给定的 $k$-形式 $\omega$ 是否闭，可以通过对 $\omega$ 的标准表示中的系数简单求导来验证。例如，对某个开集 $E\subset\R^n$，具有 $f_i\in C^1(E)$ 的 $1$-形式
+\begin{equation}
+\omega=\sum_{i=1}^{n}f_i(x)\,dx_i \tag{10.104}\label{eq:10.104}
+\end{equation}
+是闭的，当且仅当对所有 $i,j\in\{1,\ldots,n\}$ 和所有 $x\in E$ 有方程
+\begin{equation}
+(D_jf_i)(x)=(D_if_j)(x) \tag{10.105}\label{eq:10.105}
+\end{equation}
+成立。注意 \eqref{eq:10.105} 是``逐点''条件；它不涉及依赖于 $E$ 形状的任何整体性质。
+
+另一方面，要证明 $\omega$ 在 $E$ 中恰当，必须证明存在定义在 $E$ 中的形式 $\lambda$，使 $d\lambda=\omega$。这相当于解一个偏微分方程组，而且不仅局部地，还在整个 $E$ 中。例如，要证明 \eqref{eq:10.104} 在集合 $E$ 中恰当，必须找到满足
+\begin{equation}
+(D_ig)(x)=f_i(x)\qquad(x\in E,\ 1\leq i\leq n) \tag{10.106}\label{eq:10.106}
+\end{equation}
+的函数（或 $0$-形式）$g\in C^1(E)$。当然，\eqref{eq:10.105} 是 \eqref{eq:10.106} 可解的必要条件。
+\item 设 $\omega$ 是 $E$ 中恰当的 $k$-形式。则 $E$ 中存在满足 $d\lambda=\omega$ 的 $(k-1)$-形式 $\lambda$，而 Stokes 定理断言对 $E$ 中每个 $C^2$ 类的 $k$-链 $\Psi$ 有
+\begin{equation}
+\int_{\Psi}\omega=\int_{\Psi}d\lambda=\int_{\partial\Psi}\lambda. \tag{10.107}\label{eq:10.107}
+\end{equation}
+若 $\Psi_1$ 和 $\Psi_2$ 是这样的链，且它们有相同的边界，则由此得
+\[
+\int_{\Psi_1}\omega=\int_{\Psi_2}\omega.
+\]
+特别地，$E$ 中恰当的 $k$-形式在边界为 0 的每个 $k$-链上的积分是 0。作为它的一个重要特殊情形，注意 $E$ 中恰当的 $1$-形式在 $E$ 中的闭（可微）曲线上的积分是 0。
+\item 设 $\omega$ 是 $E$ 中闭的 $k$-形式。则 $d\omega=0$，而 Stokes 定理断言对 $E$ 中每个 $C^2$ 类的 $(k+1)$-链 $\Psi$ 有
+\begin{equation}
+\int_{\partial\Psi}\omega=\int_{\Psi}d\omega=0. \tag{10.108}\label{eq:10.108}
+\end{equation}
+换句话说，$E$ 中闭的 $k$-形式在 $E$ 中作为 $(k+1)$-链边界的 $k$-链上的积分是 0。
+\item 设 $\Psi$ 是 $E$ 中的 $(k+1)$-链，$\lambda$ 是 $E$ 中的 $(k-1)$-形式，两者都属于 $C^2$ 类。由于 $d^2\lambda=0$，两次应用 Stokes 定理表明
+\begin{equation}
+\int_{\partial\partial\Psi}\lambda=\int_{\partial\Psi}d\lambda=\int_{\Psi}d^2\lambda=0. \tag{10.109}\label{eq:10.109}
+\end{equation}
+我们得出结论 $\partial^2\Psi=0$。换句话说，边界的边界是 0。更直接的证明见习题 10.16。
+\end{enumerate}
+\end{defthm}
+
+\begin{defthm}{例}{10.36}
+设 $E=\R^2-\{0\}$，即去掉原点的平面。$1$-形式
+\begin{equation}
+\eta=\frac{x\,dy-y\,dx}{x^2+y^2} \tag{10.110}\label{eq:10.110}
+\end{equation}
+在 $\R^2-\{0\}$ 中是闭的。这通过求导很容易验证。固定 $r>0$ 并定义
+\begin{equation}
+\gamma(t)=(r\cos t,r\sin t)\qquad(0\leq t\leq 2\pi). \tag{10.111}\label{eq:10.111}
+\end{equation}
+则 $\gamma$ 是 $\R^2-\{0\}$ 中的一条曲线（一个``有向 $1$-单纯形''）。由于 $\gamma(0)=\gamma(2\pi)$，我们有
+\begin{equation}
+\partial\gamma=0. \tag{10.112}\label{eq:10.112}
+\end{equation}
+直接计算表明
+\begin{equation}
+\int_{\gamma}\eta=2\pi\neq 0. \tag{10.113}\label{eq:10.113}
+\end{equation}
+评注~\ref{thm:10.35}(b) 和 (c) 中的讨论表明，从 \eqref{eq:10.113} 可以得出两个结论：
+\begin{itemize}
+\item 首先，$\eta$ 在 $\R^2-\{0\}$ 中不恰当，否则 \eqref{eq:10.112} 将迫使积分 \eqref{eq:10.113} 为 0。
+\item 其次，$\gamma$ 不是 $\R^2-\{0\}$ 中任何 $2$-链（$C^2$ 类）的边界，否则 $\eta$ 是闭的这一事实将迫使积分 \eqref{eq:10.113} 为 0。
+\end{itemize}
+\end{defthm}
+
+\begin{defthm}{例}{10.37}
+设 $E=\R^3-\{0\}$，即去掉原点的 $3$-维空间。定义
+\begin{equation}
+\zeta=\frac{x\,dy\wedge dz+y\,dz\wedge dx+z\,dx\wedge dy}{(x^2+y^2+z^2)^{3/2}}, \tag{10.114}\label{eq:10.114}
+\end{equation}
+其中我们用 $(x,y,z)$ 代替 $(x_1,x_2,x_3)$。求导表明 $d\zeta=0$，所以 $\zeta$ 是 $\R^3-\{0\}$ 中闭的 $2$-形式。
+
+设 $\Sigma$ 是例~\ref{thm:10.32} 中构造的 $\R^3-\{0\}$ 中的 $2$-链；回顾 $\Sigma$ 是 $\R^3$ 中单位球面的一个参数化。用例~\ref{thm:10.32} 的矩形 $D$ 作为参数域，容易计算
+\begin{equation}
+\int_{\Sigma}\zeta=\int_D\sin u\,du\,dv=4\pi\neq 0. \tag{10.115}\label{eq:10.115}
+\end{equation}
+像在前一个例子中那样，我们现在可以得出结论 $\zeta$ 在 $\R^3-\{0\}$ 中不恰当（因为 $\partial\Sigma=0$，如例~\ref{thm:10.32} 所示），并且球面 $\Sigma$ 不是 $\R^3-\{0\}$ 中任何 $3$-链（$C^2$ 类）的边界，尽管 $\partial\Sigma=0$。
+\end{defthm}
+
+下面的结果将用于定理~\ref{thm:10.39} 的证明。
+
+\begin{defthm}{定理}{10.38}
+假设 $E$ 是 $\R^n$ 中的凸开集，$f\in C^1(E)$，$p$ 是整数，$1\leq p\leq n$，且
+\begin{equation}
+(D_jf)(x)=0\qquad(p<j\leq n,\ x\in E). \tag{10.116}\label{eq:10.116}
+\end{equation}
+则存在 $F\in C^1(E)$，使
+\begin{equation}
+(D_pF)(x)=f(x),\qquad(D_jF)(x)=0\qquad(p<j\leq n,\ x\in E). \tag{10.117}\label{eq:10.117}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+写 $x=(x',x_p,x'')$，其中
+\[
+x'=(x_1,\ldots,x_{p-1}),\qquad x''=(x_{p+1},\ldots,x_n).
+\]
+（当 $p=1$ 时，$x'$ 不存在；当 $p=n$ 时，$x''$ 不存在。）设 $V$ 是所有满足对某个 $x''$ 有 $(x',x_p,x'')\in E$ 的 $(x',x_p)\in\R^p$ 的集合。作为 $E$ 的投影，$V$ 是 $\R^p$ 中的凸开集。由于 $E$ 凸且 \eqref{eq:10.116} 成立，$f(x)$ 不依赖于 $x''$。因此存在定义域为 $V$ 的函数 $\varphi$，使对所有 $x\in E$ 有
+\[
+f(x)=\varphi(x',x_p).
+\]
+若 $p=1$，$V$ 是 $\R^1$ 中的线段（可能无界）。选取 $c\in V$ 并定义
+\[
+F(x)=\int_c^{x_1}\varphi(t)\,dt\qquad(x\in E).
+\]
+若 $p>1$，设 $U$ 是所有满足对某个 $x_p$ 有 $(x',x_p)\in V$ 的 $x'\in\R^{p-1}$ 的集合。则 $U$ 是 $\R^{p-1}$ 中的凸开集，且存在函数 $\alpha\in C^1(U)$，使对每个 $x'\in U$ 有 $(x',\alpha(x'))\in V$；换句话说，$\alpha$ 的图形位于 $V$ 中（习题 10.29）。定义
+\[
+F(x)=\int_{\alpha(x')}^{x_p}\varphi(x',t)\,dt\qquad(x\in E).
+\]
+在两种情形中，$F$ 都满足 \eqref{eq:10.117}。
+\end{proof}
+
+\begin{defthm}{定理}{10.39}
+\textbf{（Poincaré 引理）}若 $E\subset\R^n$ 凸且开，$k\geq 1$，$\omega$ 是 $E$ 中 $C^1$ 类的 $k$-形式，且 $d\omega=0$，则 $E$ 中存在 $(k-1)$-形式 $\lambda$，使 $\omega=d\lambda$。
+
+简言之，闭形式在凸集中是恰当的。
+\end{defthm}
+
+\begin{proof}
+对 $p=1,\ldots,n$，设 $Y_p$ 表示 $E$ 中所有标准表示
+\begin{equation}
+\omega=\sum_I f_I(x)\,dx_I \tag{10.118}\label{eq:10.118}
+\end{equation}
+不涉及 $dx_{p+1},\ldots,dx_n$ 的 $C^1$ 类 $k$-形式的集合。
+
+换句话说，若 $I=(i_1,\ldots,i_k)$，则当对某个 $x\in E$ 有 $f_I(x)\neq 0$ 时，$\{i_1,\ldots,i_k\}\subset\{1,\ldots,p\}$。我们将对 $p$ 进行归纳。
+
+首先假设 $\omega\in Y_1$。则 $\omega=f(x)\,dx_1$。由于 $d\omega=0$，对 $1<j\leq n$、$x\in E$ 有 $(D_jf)(x)=0$。由定理~\ref{thm:10.38} 存在 $F\in C^1(E)$，使 $D_1F=f$，且对 $1<j\leq n$ 有 $D_jF=0$。于是
+\[
+dF=(D_1F)(x)\,dx_1=f(x)\,dx_1=\omega.
+\]
+现在取 $p>1$ 并作如下归纳假设：属于 $Y_{p-1}$ 的每个闭 $k$-形式在 $E$ 中都是恰当的。
+
+选取满足 $d\omega=0$ 的 $\omega\in Y_p$。由 \eqref{eq:10.118}，
+\begin{equation}
+\sum_I\sum_{j=1}^{n}(D_jf_I)(x)\,dx_j\wedge dx_I=d\omega=0. \tag{10.119}\label{eq:10.119}
+\end{equation}
+考虑固定且满足 $p<j\leq n$ 的 $j$。\eqref{eq:10.118} 中出现的每个 $I$ 都位于 $\{1,\ldots,p\}$ 中。若 $I_1,I_2$ 是其中两个 $k$-指标，且 $I_1\neq I_2$，则 $(k+1)$-指标 $(I_1,j)$、$(I_2,j)$ 不同。因此没有抵消，我们得出结论，\eqref{eq:10.119} 使 \eqref{eq:10.118} 中每个系数满足
+\begin{equation}
+(D_jf_I)(x)=0\qquad(x\in E,\ p<j\leq n). \tag{10.120}\label{eq:10.120}
+\end{equation}
+我们现在收集 \eqref{eq:10.118} 中含 $dx_p$ 的那些项，并把 $\omega$ 改写成
+\begin{equation}
+\omega=\alpha+\sum_{I_0}f_I(x)\,dx_{I_0}\wedge dx_p, \tag{10.121}\label{eq:10.121}
+\end{equation}
+其中 $\alpha\in Y_{p-1}$，每个 $I_0$ 是 $\{1,\ldots,p-1\}$ 中的递增 $(k-1)$-指标，且 $I=(I_0,p)$。由 \eqref{eq:10.120}，定理~\ref{thm:10.38} 提供函数 $F_I\in C^1(E)$，使
+\begin{equation}
+D_pF_I=f_I,\qquad D_jF_I=0\qquad(p<j\leq n). \tag{10.122}\label{eq:10.122}
+\end{equation}
+令
+\begin{equation}
+\beta=\sum_{I_0}F_I(x)\,dx_{I_0} \tag{10.123}\label{eq:10.123}
+\end{equation}
+并定义 $\gamma=\omega-(-1)^{k-1}d\beta$。由于 $\beta$ 是 $(k-1)$-形式，由此得
+\begin{align*}
+\gamma&=\omega-\sum_{I_0}\sum_{j=1}^{p}(D_jF_I)(x)\,dx_{I_0}\wedge dx_j\\
+&=\alpha-\sum_{I_0}\sum_{j=1}^{p-1}(D_jF_I)(x)\,dx_{I_0}\wedge dx_j,
+\end{align*}
+它显然属于 $Y_{p-1}$。由于 $d\omega=0$ 且 $d^2\beta=0$，我们有 $d\gamma=0$。我们的归纳假设因此表明，对 $E$ 中某个 $(k-1)$-形式 $\mu$ 有 $\gamma=d\mu$。若 $\lambda=\mu+(-1)^{k-1}\beta$，我们得出结论 $\omega=d\lambda$。由归纳，这就完成了证明。
+\end{proof}
+
+\begin{defthm}{定理}{10.40}
+固定 $k$，$1\leq k\leq n$。设 $E\subset\R^n$ 是开集，在其中每个闭 $k$-形式都恰当。设 $T$ 是 $E$ 到开集 $U\subset\R^n$ 上的一对一 $C^2$ 映射，其逆 $S$ 也属于 $C^2$ 类。则 $U$ 中每个闭 $k$-形式在 $U$ 中都恰当。
+
+注意，由定理~\ref{thm:10.39}，每个凸开集 $E$ 都满足当前假设。$E$ 与 $U$ 的关系可以说成它们\textbf{$C^2$ 等价}。
+
+于是，每个闭形式在与凸开集 $C^2$ 等价的任何集合中都是恰当的。
+\end{defthm}
+
+\begin{proof}
+设 $\omega$ 是 $U$ 中满足 $d\omega=0$ 的 $k$-形式。由定理~\ref{thm:10.22}(c)，$\omega_T$ 是满足 $d(\omega_T)=0$ 的 $E$ 中的 $k$-形式。因此对 $E$ 中某个 $(k-1)$-形式 $\lambda$ 有 $\omega_T=d\lambda$。由定理~\ref{thm:10.23} 和定理~\ref{thm:10.22}(c) 的又一次应用，
+\[
+\omega=(\omega_T)_S=(d\lambda)_S=d(\lambda_S).
+\]
+由于 $\lambda_S$ 是 $U$ 中的 $(k-1)$-形式，$\omega$ 在 $U$ 中恰当。
+\end{proof}
+
+\begin{defthm}{评注}{10.41}
+在应用中，胞腔（见定义~\ref{thm:2.17}）常常比单纯形更方便作参数域。如果我们的整个发展以胞腔而不是单纯形为基础，那么 Stokes 定理证明中出现的计算会甚至更简单。（在 Spivak 的书中 [Spi65] 就是这样做的。）宁选单纯形的理由是有向单纯形边界的定义似乎比胞腔的情形更容易、更自然。（见习题 10.19。）此外，把集合分割成单纯形（称为``三角剖分''）在拓扑中起着重要作用，而拓扑的某些方面与微分形式之间有紧密的联系。这些在评注~\ref{thm:10.35} 中有所暗示。Singer 和 Thorpe 的书 [ST67] 包含对这个主题的一个很好的介绍。
+
+由于每个胞腔都可以三角剖分，我们可以把它看作一个链。对维数 2，这在例~\ref{thm:10.32} 中做过；对维数 3，见习题 10.18。
+
+Poincaré 引理（定理~\ref{thm:10.39}）可以用几种方式证明。例如见 Spivak 的书 [Spi65] 第 94 页，或 Fleming 的 [Fle65] 第 280 页。对某些特殊情形的两个简单证明在习题 10.24 和习题 10.27 中给出。
+\end{defthm}
+
+\section{向量分析}
+
+我们用前面的材料对 $\R^3$ 中的向量分析定理做一些应用来结束本章。这些是微分形式定理的特殊情形，但通常用不同的术语陈述。因此我们面临把一种语言翻译成另一种语言的任务。
+
+\begin{defthm}{向量场}{10.42}
+设 $F=F_1e_1+F_2e_2+F_3e_3$ 是开集 $E\subset\R^3$ 到 $\R^3$ 的连续映射。由于 $F$ 把向量与 $E$ 的每个点相联系，$F$ 有时称为\textbf{向量场}，尤其是在物理学中。与每个这样的 $F$ 相联系有一个 $1$-形式
+\begin{equation}
+\lambda_F=F_1\,dx+F_2\,dy+F_3\,dz \tag{10.124}\label{eq:10.124}
+\end{equation}
+和一个 $2$-形式
+\begin{equation}
+\omega_F=F_1\,dy\wedge dz+F_2\,dz\wedge dx+F_3\,dx\wedge dy. \tag{10.125}\label{eq:10.125}
+\end{equation}
+这里，以及在本章其余部分，我们使用惯用记号 $(x,y,z)$ 代替 $(x_1,x_2,x_3)$。
+
+显然，反过来，$E$ 中每个 $1$-形式都是 $E$ 中某个向量场 $F$ 的 $\lambda_F$，且每个 $2$-形式 $\omega$ 都是某个 $F$ 的 $\omega_F$。因此，在 $\R^3$ 中，$1$-形式和 $2$-形式的研究与向量场的研究是同等广泛的。
+
+若 $u\in C^1(E)$ 是实函数，则它的梯度
+\[
+\nabla u=(D_1u)e_1+(D_2u)e_2+(D_3u)e_3
+\]
+是 $E$ 中向量场的一个例子。
+
+现在假设 $F$ 是 $E$ 中 $C^1$ 类的向量场。它的\textbf{旋度} $\nabla\times F$ 是由
+\[
+\nabla\times F=(D_2F_3-D_3F_2)e_1+(D_3F_1-D_1F_3)e_2+(D_1F_2-D_2F_1)e_3
+\]
+定义的 $E$ 中的向量场，它的\textbf{散度}是由
+\[
+\nabla\cdot F=D_1F_1+D_2F_2+D_3F_3
+\]
+定义的 $E$ 中的实函数。
+
+这些量有各种物理解释。更详细的讨论我们参考 O. D. Kellogg 的书 [Kel40]。
+
+下面是一些关于梯度、旋度和散度的关系。
+\end{defthm}
+
+\begin{defthm}{定理}{10.43}
+假设 $E$ 是 $\R^3$ 中的开集，$u\in C^2(E)$，$G$ 是 $E$ 中 $C^2$ 类的向量场。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $F=\nabla u$，则 $\nabla\times F=0$。
+\item 若 $F=\nabla\times G$，则 $\nabla\cdot F=0$。
+\end{enumerate}
+此外，若 $E$ 与凸集 $C^2$ 等价，则 (a) 和 (b) 有逆命题，其中我们假设 $F$ 是 $E$ 中 $C^1$ 类的向量场：
+\begin{enumerate}[label=(\alph*), start=1]
+\item[(a')] 若 $\nabla\times F=0$，则对某个 $u\in C^2(E)$ 有 $F=\nabla u$。
+\item[(b')] 若 $\nabla\cdot F=0$，则对 $E$ 中某个 $C^2$ 类的向量场 $G$ 有 $F=\nabla\times G$。
+\end{enumerate}
+\end{defthm}
+
+\begin{proof}
+若把 $\nabla u$、$\nabla\times F$ 和 $\nabla\cdot F$ 的定义与 \eqref{eq:10.124} 和 \eqref{eq:10.125} 给出的微分形式 $\lambda_F$ 和 $\omega_F$ 比较，我们得到下面四个陈述：
+\[
+F=\nabla u \iff \lambda_F=du,
+\]
+\[
+\nabla\times F=0 \iff d\lambda_F=0,
+\]
+\[
+F=\nabla\times G \iff \omega_F=d\lambda_G,
+\]
+\[
+\nabla\cdot F=0 \iff d\omega_F=0.
+\]
+现在若 $F=\nabla u$，则 $\lambda_F=du$，故 $d\lambda_F=d^2u=0$（定理~\ref{thm:10.20}），这意味着 $\nabla\times F=0$。于是 (a) 得证。至于 (a')，假设相当于说在 $E$ 中 $d\lambda_F=0$。由定理~\ref{thm:10.40}，对某个 $0$-形式 $u$ 有 $\lambda_F=du$。因此 $F=\nabla u$。
+
+(b) 和 (b') 的证明遵循完全相同的模式。
+\end{proof}
+
+\begin{defthm}{体积元素}{10.44}
+$k$-形式
+\[
+dx_1\wedge\cdots\wedge dx_k
+\]
+称为 $\R^k$ 中的\textbf{体积元素}。它常常记作 $dV$（若想明确表示维数，则记作 $dV_k$），而当 $\Phi$ 是 $\R^k$ 中正定向的 $k$-曲面且 $f$ 是 $\Phi$ 的值域上的连续函数时，使用记号
+\begin{equation}
+\int_{\Phi}f(x)\,dx_1\wedge\cdots\wedge dx_k=\int_{\Phi}f\,dV. \tag{10.126}\label{eq:10.126}
+\end{equation}
+使用这个术语的原因非常简单：若 $D$ 是 $\R^k$ 中的参数域，且 $\Phi$ 是 $D$ 到 $\R^k$ 中具有正 Jacobian $J_\Phi$ 的一对一 $C^1$ 映射，则 \eqref{eq:10.126} 的左端由 \eqref{eq:10.35} 和定理~\ref{thm:10.9} 是
+\[
+\int_D f(\Phi(u))J_\Phi(u)\,du=\int_{\Phi(D)}f(x)\,dx.
+\]
+特别地，当 $f=1$ 时，\eqref{eq:10.126} 定义 $\Phi$ 的体积。我们已经在 \eqref{eq:10.36} 中看到它的一个特殊情形。
+
+$dV_2$ 的通常记号是 $dA$。
+\end{defthm}
+
+\begin{defthm}{定理}{10.45}
+\textbf{（Green 定理）}假设 $E$ 是 $\R^2$ 中的开集，$\alpha\in C^1(E)$、$\beta\in C^1(E)$，且 $\Omega$ 是具有正定向边界 $\partial\Omega$ 的 $E$ 的闭子集，如 10.31 节中所述。则
+\begin{equation}
+\int_{\partial\Omega}(\alpha\,dx+\beta\,dy)=\int_{\Omega}\left(\frac{\partial\beta}{\partial x}-\frac{\partial\alpha}{\partial y}\right)\,dA. \tag{10.127}\label{eq:10.127}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+令 $\lambda=\alpha\,dx+\beta\,dy$。则
+\[
+d\lambda=(D_2\alpha)\,dy\wedge dx+(D_1\beta)\,dx\wedge dy=(D_1\beta-D_2\alpha)\,dA,
+\]
+而 \eqref{eq:10.127} 与
+\[
+\int_{\partial\Omega}\lambda=\int_{\Omega}d\lambda
+\]
+相同，它由定理~\ref{thm:10.33} 得出。
+
+取 $\alpha(x,y)=-y$、$\beta(x,y)=x$，\eqref{eq:10.127} 变成
+\begin{equation}
+\frac{1}{2}\int_{\partial\Omega}(x\,dy-y\,dx)=A(\Omega), \tag{10.128}\label{eq:10.128}
+\end{equation}
+其中 $A(\Omega)$ 是 $\Omega$ 的面积。
+
+取 $\alpha=0$、$\beta=x$，得到类似的公式。例~\ref{thm:10.12}(b) 包含它的一个特殊情形。
+\end{proof}
+
+\begin{defthm}{$\R^3$ 中的面积元素}{10.46}
+设 $\Phi$ 是 $\R^3$ 中 $C^1$ 类、参数域为 $D\subset\R^2$ 的 $2$-曲面。把向量
+\begin{equation}
+N(u,v)=\frac{\partial(y,z)}{\partial(u,v)}e_1+\frac{\partial(z,x)}{\partial(u,v)}e_2+\frac{\partial(x,y)}{\partial(u,v)}e_3 \tag{10.129}\label{eq:10.129}
+\end{equation}
+与每个点 $(u,v)\in D$ 相联系。\eqref{eq:10.129} 中的 Jacobian 对应于方程
+\begin{equation}
+(x,y,z)=\Phi(u,v). \tag{10.130}\label{eq:10.130}
+\end{equation}
+若 $f$ 是 $\Phi(D)$ 上的连续函数，则 $f$ 在 $\Phi$ 上的\textbf{面积积分}被定义为
+\begin{equation}
+\int_{\Phi}f\,dA=\int_D f(\Phi(u,v))|N(u,v)|\,du\,dv. \tag{10.131}\label{eq:10.131}
+\end{equation}
+特别地，当 $f=1$ 时，我们得到 $\Phi$ 的面积，即
+\begin{equation}
+A(\Phi)=\int_D|N(u,v)|\,du\,dv. \tag{10.132}\label{eq:10.132}
+\end{equation}
+下面的讨论将表明 \eqref{eq:10.131} 及其特殊情形 \eqref{eq:10.132} 是合理的定义。它还将描述向量 $N$ 的几何特征。
+
+写 $\Phi=\varphi_1e_1+\varphi_2e_2+\varphi_3e_3$，固定点 $p_0=(u_0,v_0)\in D$，令 $N=N(p_0)$，令
+\begin{equation}
+\alpha_i=(D_1\varphi_i)(p_0),\qquad\beta_i=(D_2\varphi_i)(p_0)\qquad(i=1,2,3), \tag{10.133}\label{eq:10.133}
+\end{equation}
+并设 $T\in L(\R^2,\R^3)$ 是由
+\begin{equation}
+T(u,v)=\sum_{i=1}^{3}(\alpha_iu+\beta_iv)e_i \tag{10.134}\label{eq:10.134}
+\end{equation}
+给出的线性变换。注意 $T=\Phi'(p_0)$，与定义~\ref{thm:9.11} 一致。
+
+现在让我们假设 $T$ 的秩是 2。（若它是 1 或 0，则 $N=0$，而下面提到的切平面退化成一条线或一个点。）仿射映射
+\[
+(u,v)\mapsto\Phi(p_0)+T(u,v)
+\]
+的值域是平面 $\Pi$，称为 $\Phi$ 在 $p_0$ 的\textbf{切平面}。[人们也许想称 $\Pi$ 为 $\Phi(p_0)$ 处的切平面，而不是 $p_0$ 处；若 $\Phi$ 不是一对一的，这会遇到困难。]
+
+若我们在 \eqref{eq:10.129} 中使用 \eqref{eq:10.133}，就得到
+\begin{equation}
+N=(\alpha_2\beta_3-\alpha_3\beta_2)e_1+(\alpha_3\beta_1-\alpha_1\beta_3)e_2+(\alpha_1\beta_2-\alpha_2\beta_1)e_3, \tag{10.135}\label{eq:10.135}
+\end{equation}
+而 \eqref{eq:10.134} 表明
+\begin{equation}
+Te_1=\sum_{i=1}^{3}\alpha_ie_i,\qquad Te_2=\sum_{i=1}^{3}\beta_ie_i. \tag{10.136}\label{eq:10.136}
+\end{equation}
+一个直接的计算现在导致
+\begin{equation}
+N\cdot(Te_1)=0=N\cdot(Te_2). \tag{10.137}\label{eq:10.137}
+\end{equation}
+因此 $N$ 垂直于 $\Pi$。它因此被称为 $\Phi$ 在 $p_0$ 的\textbf{法向}。
+
+$N$ 的第二个性质（也由基于 \eqref{eq:10.135} 和 \eqref{eq:10.136} 的直接计算验证）是：把 $(e_1,e_2,e_3)$ 映到 $(Te_1,Te_2,N)$ 的 $\R^3$ 的线性变换的行列式是 $|N|^2>0$（习题 10.30）。$3$-单纯形
+\begin{equation}
+[0,Te_1,Te_2,N] \tag{10.138}\label{eq:10.138}
+\end{equation}
+因而是正定向的。
+
+我们将使用的 $N$ 的第三个性质是前两个性质的推论：上述行列式的值为 $|N|^2$，它是具有边 $[0,Te_1]$、$[0,Te_2]$、$[0,N]$ 的平行六面体的体积。由 \eqref{eq:10.137}，$[0,N]$ 垂直于另外两条边。顶点为
+\begin{equation}
+0,\ Te_1,\ Te_2,\ T(e_1+e_2) \tag{10.139}\label{eq:10.139}
+\end{equation}
+的平行四边形的面积因而是 $|N|$。
+
+这个平行四边形是单位正方形在 $T$ 下的像。若 $E$ 是 $\R^2$ 中的任何矩形，则（由 $T$ 的线性）平行四边形 $T(E)$ 的面积是
+\begin{equation}
+A(T(E))=|N|\,A(E)=\int_E|N(u_0,v_0)|\,du\,dv. \tag{10.140}\label{eq:10.140}
+\end{equation}
+我们得出结论，当 $\Phi$ 是仿射时 \eqref{eq:10.132} 是正确的。为在一般情况下证明定义 \eqref{eq:10.132}，把 $D$ 分成小矩形，在每个矩形中选一点 $(u_0,v_0)$，并在每个矩形中用相应的切平面代替 $\Phi$。通过 \eqref{eq:10.140} 得到的所得平行四边形的面积和就是 $A(\Phi)$ 的一个逼近。最后，可以由用阶梯函数逼近 $f$ 从 \eqref{eq:10.132} 说明 \eqref{eq:10.131} 的合理性。
+\end{defthm}
+
+\begin{defthm}{例}{10.47}
+设 $0<a<b$ 固定。设 $K$ 是由
+\begin{align*}
+0&\leq t\leq a,\\
+0&\leq u\leq 2\pi,\\
+0&\leq v\leq 2\pi
+\end{align*}
+确定的 $3$-胞腔。方程
+\begin{equation}
+x=t\cos u,\qquad y=(b+t\sin u)\cos v,\qquad z=(b+t\sin u)\sin v \tag{10.141}\label{eq:10.141}
+\end{equation}
+描述 $\R^3$ 到 $\R^3$ 的一个映射 $\Psi$，它在 $K$ 的内部是一对一的，且 $\Psi(K)$ 是实心环面。它的 Jacobian 是
+\[
+J_\Psi=\frac{\partial(x,y,z)}{\partial(t,u,v)}=t(b+t\sin u),
+\]
+它在 $K$ 上为正，除了面 $t=0$。若把 $J_\Psi$ 在 $K$ 上积分，我们得到
+\[
+\operatorname{vol}(\Psi(K))=2\pi^2ab^2
+\]
+作为实心环面的体积。
+
+现在考虑 $2$-链 $\Phi=\partial\Psi$。（见习题 10.19。）$\Psi$ 把 $K$ 的面 $u=0$ 和 $u=2\pi$ 映到同一条圆柱带，但定向相反。$\Psi$ 把面 $v=0$ 和 $v=2\pi$ 映到同一个圆盘，但定向相反。$\Psi$ 把面 $t=0$ 映到一个圆，它对 $2$-链 $\partial\Psi$ 的贡献是 0。（相关 Jacobian 为 0。）于是 $\Phi$ 正是通过在 \eqref{eq:10.141} 中令 $t=a$ 得到的 $2$-曲面，其参数域 $D$ 是由 $0\leq u\leq 2\pi$、$0\leq v\leq 2\pi$ 定义的正方形。
+
+根据 \eqref{eq:10.129} 和 \eqref{eq:10.141}，$\Phi$ 在 $(u,v)\in D$ 的法向是向量
+\[
+N(u,v)=a(b+a\sin u)n(u,v),
+\]
+其中
+\[
+n(u,v)=(\cos u)e_1+(\sin u\cos v)e_2+(\sin u\sin v)e_3.
+\]
+由于 $|n(u,v)|=1$，我们有 $|N(u,v)|=a(b+a\sin u)$，若把它在 $D$ 上积分，\eqref{eq:10.131} 给出
+\[
+A(\Phi)=4\pi^2ab
+\]
+作为环面的表面积。
+
+若我们把 $N=N(u,v)$ 看作从 $\Phi(u,v)$ 指向 $\Phi(u,v)+N(u,v)$ 的有向线段，则 $N$ 指向外部，也就是说，背离 $\Psi(K)$。这是因为当 $t=a$ 时 $J_\Psi>0$。
+
+例如，取 $u=v=\pi/2$、$t=a$。这给出 $\Psi(K)$ 上 $z$ 的最大值，而对于这个 $(u,v)$ 的选择，$N=a(b+a)e_3$ 指向``上方''。
+\end{defthm}
+
+\begin{defthm}{$\R^3$ 中 $1$-形式的积分}{10.48}
+设 $\gamma$ 是开集 $E\subset\R^3$ 中参数区间为 $[0,1]$ 的 $C^1$ 曲线，设 $F$ 是如 10.42 节中那样的 $E$ 中的向量场，并由 \eqref{eq:10.124} 定义 $\lambda_F$。对任何 $u\in[0,1]$，
+\[
+\gamma'(u)=\gamma_1'(u)e_1+\gamma_2'(u)e_2+\gamma_3'(u)e_3
+\]
+称为 $\gamma$ 在 $u$ 的\textbf{切向量}。我们定义 $t=t(u)$ 为 $\gamma'(u)$ 方向的单位向量。于是
+\[
+\gamma'(u)=|\gamma'(u)|\,t(u).
+\]
+[若对某个 $u$ 有 $\gamma'(u)=0$，令 $t(u)=e_1$；任何其他选择也一样好。]由 \eqref{eq:10.35}，
+\begin{align}
+\int_{\gamma}\lambda_F
+&=\sum_{i=1}^{3}\int_0^1F_i(\gamma(u))\gamma_i'(u)\,du\\
+&=\int_0^1F(\gamma(u))\cdot\gamma'(u)\,du\\
+&=\int_0^1F(\gamma(u))\cdot t(u)\,|\gamma'(u)|\,du. \tag{10.142}\label{eq:10.142}
+\end{align}
+定理~\ref{thm:6.27} 使我们可以把 $|\gamma'(u)|$ 合理地称为沿 $\gamma$ 的\textbf{弧长元素}。它的惯用记号是 $ds$，而 \eqref{eq:10.142} 改写成
+\begin{equation}
+\int_{\gamma}\lambda_F=\int_{\gamma}(F\cdot t)\,ds. \tag{10.143}\label{eq:10.143}
+\end{equation}
+由于 $t$ 是 $\gamma$ 的单位切向量，$F\cdot t$ 称为 $F$ 沿 $\gamma$ 的\textbf{切向分量}。
+
+\eqref{eq:10.143} 的右端应看作 \eqref{eq:10.142} 中最后一个积分的简写。要点在于，$F$ 定义在 $\gamma$ 的值域上，但 $t$ 定义在 $[0,1]$ 上；因此 $F\cdot t$ 必须恰当解释。当然，当 $\gamma$ 是一对一的时，$t(u)$ 可以用 $t(\gamma(u))$ 代替，这个困难就消失了。
+\end{defthm}
+
+\begin{defthm}{$\R^3$ 中 $2$-形式的积分}{10.49}
+设 $\Phi$ 是开集 $E\subset\R^3$ 中 $C^1$ 类、参数域为 $D\subset\R^2$ 的 $2$-曲面。设 $F$ 是 $E$ 中的向量场，并由 \eqref{eq:10.125} 定义 $\omega_F$。像在前一节中那样，我们将得到 $\omega_F$ 在 $\Phi$ 上的积分的另一种表示。由 \eqref{eq:10.35} 和 \eqref{eq:10.129}，
+\begin{align*}
+\int_{\Phi}\omega_F&=\int_{\Phi}(F_1\,dy\wedge dz+F_2\,dz\wedge dx+F_3\,dx\wedge dy)\\
+&=\int_D\left((F_1\circ\Phi)\frac{\partial(y,z)}{\partial(u,v)}+(F_2\circ\Phi)\frac{\partial(z,x)}{\partial(u,v)}+(F_3\circ\Phi)\frac{\partial(x,y)}{\partial(u,v)}\right)\,du\,dv\\
+&=\int_DF(\Phi(u,v))\cdot N(u,v)\,du\,dv.
+\end{align*}
+现在设 $n=n(u,v)$ 是 $N(u,v)$ 方向的单位向量。[若对某个 $(u,v)\in D$ 有 $N(u,v)=0$，取 $n(u,v)=e_1$。]则 $N=|N|n$，因此最后一个积分变成
+\[
+\int_DF(\Phi(u,v))\cdot n(u,v)\,|N(u,v)|\,du\,dv.
+\]
+由 \eqref{eq:10.131}，我们终于可以把这写成
+\begin{equation}
+\int_{\Phi}\omega_F=\int_{\Phi}(F\cdot n)\,dA. \tag{10.144}\label{eq:10.144}
+\end{equation}
+至于 $F\cdot n$ 的含义，10.48 节末尾的评注在这里同样适用。
+
+我们现在可以陈述 Stokes 定理的原始形式。
+\end{defthm}
+
+\begin{defthm}{定理}{10.50}
+\textbf{（Stokes 公式）}若 $F$ 是开集 $E\subset\R^3$ 中 $C^1$ 类的向量场，且 $\Phi$ 是 $E$ 中 $C^2$ 类的 $2$-曲面，则
+\begin{equation}
+\int_{\Phi}(\nabla\times F)\cdot n\,dA=\int_{\partial\Phi}(F\cdot t)\,ds. \tag{10.145}\label{eq:10.145}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+令 $H=\nabla\times F$。则像定理~\ref{thm:10.43} 的证明中那样，我们有
+\begin{equation}
+\omega_H=d\lambda_F. \tag{10.146}\label{eq:10.146}
+\end{equation}
+因此
+\begin{align*}
+\int_{\Phi}(\nabla\times F)\cdot n\,dA&=\int_{\Phi}(H\cdot n)\,dA=\int_{\Phi}\omega_H\\
+&=\int_{\Phi}d\lambda_F=\int_{\partial\Phi}\lambda_F=\int_{\partial\Phi}(F\cdot t)\,ds.
+\end{align*}
+这里我们用了 $H$ 的定义，然后以 $H$ 代替 $F$ 用 \eqref{eq:10.144}，再用 \eqref{eq:10.146}，然后——主要的一步——用定理~\ref{thm:10.33}，最后用 \eqref{eq:10.143}，并把 \eqref{eq:10.143} 以明显的方式从曲线推广到 $1$-链。
+\end{proof}
+
+\begin{defthm}{定理}{10.51}
+\textbf{（散度定理）}若 $F$ 是开集 $E\subset\R^3$ 中 $C^1$ 类的向量场，且 $\Omega$ 是 $E$ 中具有正定向边界 $\partial\Omega$ 的闭子集（如 10.31 节中所述），则
+\begin{equation}
+\int_{\Omega}(\nabla\cdot F)\,dV=\int_{\partial\Omega}(F\cdot n)\,dA. \tag{10.147}\label{eq:10.147}
+\end{equation}
+\end{defthm}
+
+\begin{proof}
+由 \eqref{eq:10.125}，
+\[
+d\omega_F=(\nabla\cdot F)\,dx\wedge dy\wedge dz=(\nabla\cdot F)\,dV.
+\]
+因此
+\[
+\int_{\Omega}(\nabla\cdot F)\,dV=\int_{\Omega}d\omega_F=\int_{\partial\Omega}\omega_F=\int_{\partial\Omega}(F\cdot n)\,dA,
+\]
+这由定理~\ref{thm:10.33} 应用于 $2$-形式 $\omega_F$ 以及 \eqref{eq:10.144} 得出。
+\end{proof}
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{10.\arabic*}, leftmargin=*]
+\item 设 $H$ 是 $\R^k$ 中具有非空内部的紧凸集。设 $f\in\mathcal{C}(H)$，在 $H$ 的补集中令 $f(x)=0$，并按定义~\ref{thm:10.3} 定义 $\int_Hf$。证明 $\int_Hf$ 不依赖于 $k$ 次积分进行的次序。
+提示：用定义域在 $\R^k$ 上连续且支集位于 $H$ 中的函数逼近 $f$，如例~\ref{thm:10.4} 中所做的那样。
+\item 对 $i=1,2,3,\ldots$，设 $\varphi_i\in\mathcal{C}(\R^1)$ 的支集位于 $(2^{-i},2^{1-i})$ 中且满足 $\int\varphi_i=1$。令
+\[
+f(x,y)=\sum_{i=1}^{\infty}[\varphi_i(x)-\varphi_{i+1}(x)]\varphi_i(y).
+\]
+则 $f$ 在 $\R^2$ 中有紧支集，$f$ 除 $(0,0)$ 外连续，且
+\[
+\int dy\int f(x,y)\,dx=0
+\]
+但
+\[
+\int dx\int f(x,y)\,dy=1.
+\]
+注意 $f$ 在 $(0,0)$ 的每个邻域内无界。
+\item \begin{enumerate}[label=(\alph*)]
+\item 若 $F$ 如定理~\ref{thm:10.7} 中那样，令 $A=F'(0)$，$F_1(x)=A^{-1}F(x)$。则 $F_1'(0)=I$。证明在 $0$ 的某个邻域内，对某些基本映射 $G_1,\ldots,G_n$ 有
+\[
+F_1(x)=G_n\circ G_{n-1}\circ\cdots\circ G_1(x).
+\]
+这给出定理~\ref{thm:10.7} 的另一个版本：
+\[
+F(x)=F'(0)G_n\circ G_{n-1}\circ\cdots\circ G_1(x).
+\]
+\item 证明 $\R^2$ 到 $\R^2$ 的映射 $(x,y)\mapsto(y,x)$ 不是原点的任何邻域中任何两个基本映射的复合。（这表明定理~\ref{thm:10.7} 的陈述中不能省略翻转 $B_i$。）
+\end{enumerate}
+\item 对 $(x,y)\in\R^2$，定义
+\[
+F(x,y)=(e^x\cos y-1,e^x\sin y).
+\]
+证明 $F=G_2\circ G_1$，其中
+\[
+G_1(x,y)=(e^x\cos y-1,y),\qquad G_2(u,v)=(u,(1+u)\tan v)
+\]
+在 $(0,0)$ 的某个邻域中是基本的。
+计算 $G_1$、$G_2$、$F$ 在 $(0,0)$ 的 Jacobian。定义
+\[
+H_2(x,y)=(x,e^x\sin y),
+\]
+并求
+\[
+H_1(u,v)=(h(u,v),v)
+\]
+使在 $(0,0)$ 的某个邻域内 $F=H_1\circ H_2$。
+\item 陈述并证明定理~\ref{thm:10.8} 的类比，其中 $K$ 是任意度量空间的紧子集。（用习题~\ref{exer:4.22} 中构造的那种函数代替定理~\ref{thm:10.8} 证明中出现的函数 $\varphi_i$。）
+\item 加强定理~\ref{thm:10.8} 的结论，证明函数 $\psi_i$ 可以做成可微的，甚至无穷可微的。（在辅助函数 $\varphi_i$ 的构造中用习题 8.1。）
+\item \begin{enumerate}[label=(\alph*)]
+\item 证明单纯形 $Q^k$ 是包含 $0,e_1,\ldots,e_k$ 的 $\R^k$ 的最小凸子集。
+\item 证明仿射映射把凸集映到凸集。
+\end{enumerate}
+\item 设 $H$ 是顶点为 $(1,1)$、$(3,2)$、$(4,5)$、$(2,4)$ 的 $\R^2$ 中的平行四边形。求出把 $(0,0)$ 送到 $(1,1)$、$(1,0)$ 送到 $(3,2)$、$(0,1)$ 送到 $(2,4)$ 的仿射映射 $T$。证明 $J_T=5$。用 $T$ 把积分
+\[
+\alpha=\int_He^{x-y}\,dx\,dy
+\]
+化为 $I^2$ 上的积分，从而计算 $\alpha$。
+\item 在矩形
+\[
+0\leq r\leq a,\qquad 0\leq\theta\leq 2\pi
+\]
+上用方程
+\[
+x=r\cos\theta,\qquad y=r\sin\theta
+\]
+定义 $(x,y)=T(r,\theta)$。证明 $T$ 把此矩形映到中心在 $(0,0)$、半径为 $a$ 的闭圆盘 $D$ 上，$T$ 在矩形内部是一对一的，且 $J_T(r,\theta)=r$。若 $f\in\mathcal{C}(D)$，证明极坐标积分公式：
+\[
+\int_Df(x,y)\,dx\,dy=\int_0^a\int_0^{2\pi}f(T(r,\theta))r\,dr\,d\theta.
+\]
+提示：设 $D_0$ 是 $D$ 的内部减去从 $(0,0)$ 到 $(0,a)$ 的区间。就目前而言，定理~\ref{thm:10.9} 适用于支集位于 $D_0$ 中的连续函数 $f$。为去掉这个限制，像例~\ref{thm:10.4} 那样进行。
+\item 在习题 10.9 中令 $a\to\infty$，并证明对当 $|x|+|y|\to\infty$ 时充分快速递减的连续函数 $f$ 有
+\[
+\int_{\R^2}f(x,y)\,dx\,dy=\int_0^{\infty}\int_0^{2\pi}f(T(r,\theta))r\,dr\,d\theta.
+\]
+（找出更精确的表述。）把它应用于
+\[
+f(x,y)=\exp(-x^2-y^2)
+\]
+以推导公式 \eqref{eq:8.101}。
+\item 在带状区域
+\[
+0<s<\infty,\qquad 0<t<1
+\]
+上用 $u=s-st$、$v=st$ 定义 $(u,v)=T(s,t)$。证明 $T$ 是此带状区域到 $\R^2$ 的正象限 $Q$ 上的一对一映射。证明 $J_T(s,t)=s$。
+对 $x>0$、$y>0$，在 $Q$ 上积分 $u^{x-1}e^{-u}v^{y-1}e^{-v}$，用定理~\ref{thm:10.9} 把积分化为带状区域上的积分，并由此推导公式 \eqref{eq:8.96}。
+（对这个应用，定理~\ref{thm:10.9} 必须推广以覆盖某些反常积分。提供这个推广。）
+\item 设 $I^k$ 是所有满足 $0\leq u_i\leq 1$（对所有 $i$）的 $u=(u_1,\ldots,u_k)\in\R^k$ 的集合；设 $Q^k$ 是所有满足 $x_i\geq 0$、$\sum x_i\leq 1$ 的 $x=(x_1,\ldots,x_k)\in\R^k$ 的集合。（$I^k$ 是单位立方体；$Q^k$ 是 $\R^k$ 中的标准单纯形。）用
+\begin{align*}
+x_1&=u_1,\\
+x_2&=(1-u_1)u_2,\\
+&\vdots\\
+x_k&=(1-u_1)\cdots(1-u_{k-1})u_k
+\end{align*}
+定义 $x=T(u)$。证明
+\[
+\sum_{i=1}^{k}x_i=1-\prod_{i=1}^{k}(1-u_i).
+\]
+证明 $T$ 把 $I^k$ 映到 $Q^k$ 上，$T$ 在 $I^k$ 的内部是一对一的，且它的逆 $S$ 在 $Q^k$ 的内部由 $u_1=x_1$ 和
+\[
+u_i=\frac{x_i}{1-x_1-\cdots-x_{i-1}}\qquad(i=2,\ldots,k)
+\]
+定义。证明
+\[
+J_T(u)=(1-u_1)^{k-1}(1-u_2)^{k-2}\cdots(1-u_{k-1}),
+\]
+以及
+\[
+J_S(x)=[(1-x_1)(1-x_1-x_2)\cdots(1-x_1-\cdots-x_{k-1})]^{-1}.
+\]
+\item 设 $r_1,\ldots,r_k$ 是非负整数，并证明
+\[
+\int_{Q^k}x_1^{r_1}\cdots x_k^{r_k}\,dx=\frac{r_1!\cdots r_k!}{(k+r_1+\cdots+r_k)!}.
+\]
+提示：用习题 10.12、定理~\ref{thm:10.9} 和 8.20。注意特殊情形 $r_1=\cdots=r_k=0$ 表明 $Q^k$ 的体积是 $1/k!$。
+\item 证明公式 \eqref{eq:10.46}。
+\item 若 $\omega$ 和 $\lambda$ 分别是 $k$-形式和 $m$-形式，证明
+\[
+\omega\wedge\lambda=(-1)^{km}\lambda\wedge\omega.
+\]
+\item 若 $k\geq 2$ 且 $\sigma=[p_0,p_1,\ldots,p_k]$ 是有向仿射 $k$-单纯形，直接从边界算子 $\partial$ 的定义证明 $\partial^2\sigma=0$。由此推出对每个链 $\Psi$ 有 $\partial^2\Psi=0$。
+提示：为定向，先对 $k=2$、$k=3$ 做。一般地，若 $i<j$，设 $\sigma_{ij}$ 是从 $\sigma$ 中删去 $p_i$ 和 $p_j$ 得到的 $(k-2)$-单纯形。证明每个 $\sigma_{ij}$ 在 $\partial^2\sigma$ 中出现两次且符号相反。
+\item 令 $J_2=\tau_1+\tau_2$，其中
+\[
+\tau_1=[0,e_1,e_1+e_2],\qquad\tau_2=-[0,e_2,e_2+e_1].
+\]
+解释为什么把 $J_2$ 称为 $\R^2$ 中正定向的单位正方形是合理的。证明 $\partial J_2$ 是 4 个有向仿射 $1$-单纯形之和。求出它们。$\partial(\tau_1-\tau_2)$ 是什么？
+\item 考虑 $\R^3$ 中的有向仿射 $3$-单纯形
+\[
+\sigma_1=[0,e_1,e_1+e_2,e_1+e_2+e_3].
+\]
+证明 $\sigma_1$（看作线性变换）的行列式是 1。因此 $\sigma_1$ 是正定向的。
+设 $\sigma_2,\ldots,\sigma_6$ 是另外五个有向 $3$-单纯形，如下得到：$(1,2,3)$ 有五个与 $(1,2,3)$ 不同的排列 $(i_1,i_2,i_3)$。把单纯形
+\[
+s(i_1,i_2,i_3)[0,e_{i_1},e_{i_1}+e_{i_2},e_{i_1}+e_{i_2}+e_{i_3}]
+\]
+与每个 $(i_1,i_2,i_3)$ 相联系，其中 $s$ 是行列式定义中出现的符号。（习题 10.17 中就是这样从 $\tau_1$ 得到 $\tau_2$ 的。）证明 $\sigma_2,\ldots,\sigma_6$ 是正定向的。
+令 $J_3=\sigma_1+\cdots+\sigma_6$。则 $J_3$ 可以称为 $\R^3$ 中正定向的单位立方体。证明 $\partial J_3$ 是 12 个有向仿射 $2$-单纯形之和。（这 12 个三角形覆盖单位立方体 $I^3$ 的表面。）
+证明 $x=(x_1,x_2,x_3)$ 在 $\sigma_1$ 的值域中当且仅当 $0\leq x_3\leq x_2\leq x_1\leq 1$。证明 $\sigma_1,\ldots,\sigma_6$ 的值域有不相交的内部，且它们的并覆盖 $I^3$。（与习题 10.13 比较；注意 $3!=6$。）
+\item 设 $J_2$ 和 $J_3$ 如习题 10.17 和 10.18 中那样。定义
+\begin{align*}
+B_{01}(u,v)&=(0,u,v),\quad B_{11}(u,v)=(1,u,v),\\
+B_{02}(u,v)&=(u,0,v),\quad B_{12}(u,v)=(u,1,v),\\
+B_{03}(u,v)&=(u,v,0),\quad B_{13}(u,v)=(u,v,1).
+\end{align*}
+这些是仿射的，并把 $\R^2$ 映到 $\R^3$ 中。
+对 $r=0,1$、$i=1,2,3$ 令 $\beta_{ri}=B_{ri}(J_2)$。每个 $\beta_{ri}$ 都是有向仿射 $2$-链。（见 10.30 节。）验证
+\[
+\partial J_3=\sum_{i=1}^{3}(-1)^i(\beta_{0i}-\beta_{1i}),
+\]
+与习题 10.18 一致。
+\item 陈述公式
+\[
+\int_{\Phi}f\,d\omega=\int_{\partial\Phi}f\omega-\int_{\Phi}(df)\wedge\omega
+\]
+成立的条件，并证明它推广了分部积分公式。
+提示：$d(f\omega)=(df)\wedge\omega+f\,d\omega$。
+\item 像例~\ref{thm:10.36} 中那样，考虑 $\R^2-\{0\}$ 中的 $1$-形式
+\[
+\eta=\frac{x\,dy-y\,dx}{x^2+y^2}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 完成导致公式 \eqref{eq:10.113} 的计算并证明 $d\eta=0$。
+\item 设对某个 $r>0$，$\gamma(t)=(r\cos t,r\sin t)$，设 $\Gamma$ 是 $\R^2-\{0\}$ 中参数区间为 $[0,2\pi]$、满足 $\Gamma(0)=\Gamma(2\pi)$ 的 $C^2$ 曲线，使得对任何 $t\in[0,2\pi]$，区间 $[\gamma(t),\Gamma(t)]$ 不含 0。证明
+\[
+\int_{\Gamma}\eta=2\pi.
+\]
+提示：对 $0\leq t\leq 2\pi$、$0\leq u\leq 1$ 定义
+\[
+\Phi(t,u)=(1-u)\Gamma(t)+u\gamma(t).
+\]
+则 $\Phi$ 是参数域为所指示矩形的 $\R^2-\{0\}$ 中的 $2$-曲面。由于抵消（如例~\ref{thm:10.32} 中），
+\[
+\partial\Phi=\Gamma-\gamma.
+\]
+用 Stokes 定理推出
+\[
+\int_{\Gamma}\eta=\int_{\gamma}\eta
+\]
+因为 $d\eta=0$。
+\item 取 $\Gamma(t)=(a\cos t,b\sin t)$，其中 $a>0$、$b>0$ 固定。用 (b) 部分证明
+\[
+\int_0^{2\pi}\frac{ab}{a^2\cos^2 t+b^2\sin^2 t}\,dt=2\pi.
+\]
+\item 证明在 $x\neq 0$ 的任何凸开集中，
+\[
+\eta=d\left(\arctan\frac{y}{x}\right),
+\]
+且在 $y\neq 0$ 的任何凸开集中，
+\[
+\eta=d\left(-\arctan\frac{x}{y}\right).
+\]
+解释为什么尽管 $\eta$ 在 $\R^2-\{0\}$ 中不恰当，这仍为记号 $\eta=d\theta$ 提供依据。
+\item 证明 (b) 可以从 (d) 推出。
+\item 若 $\Gamma$ 是 $\R^2-\{0\}$ 中任何闭 $C^1$ 曲线，证明
+\[
+\frac{1}{2\pi}\int_{\Gamma}\eta=\operatorname{Ind}(\Gamma).
+\]
+（曲线指标的定义见习题 8.23。）
+\end{enumerate}
+\item 像例~\ref{thm:10.37} 中那样，在 $\R^3-\{0\}$ 中定义
+\[
+\zeta=\frac{x\,dy\wedge dz+y\,dz\wedge dx+z\,dx\wedge dy}{r^3}
+\]
+其中 $r=(x^2+y^2+z^2)^{1/2}$，设 $D$ 是由 $0\leq u\leq\pi$、$0\leq v\leq 2\pi$ 给出的矩形，设 $\Sigma$ 是参数域为 $D$、由
+\begin{align*}
+x&=\sin u\cos v,\\
+y&=\sin u\sin v,\\
+z&=\cos u
+\end{align*}
+给出的 $\R^3$ 中的 $2$-曲面。
+\begin{enumerate}[label=(\alph*)]
+\item 证明在 $\R^3-\{0\}$ 中 $d\zeta=0$。
+\item 设 $S$ 表示 $\Sigma$ 到参数域 $E\subset D$ 的限制。证明
+\[
+\int_S\zeta=\int_E\sin u\,du\,dv=A(S),
+\]
+其中 $A$ 表示面积，如定理~\ref{thm:10.43} 中那样。注意这包含 \eqref{eq:10.115} 作为特殊情形。
+\item 假设 $g,h_1,h_2,h_3$ 是 $[0,1]$ 上的 $C^2$ 函数，$g>0$。设 $(x,y,z)=\Phi(s,t)$ 用
+\begin{align*}
+x&=g(t)h_1(s),\\
+y&=g(t)h_2(s),\\
+z&=g(t)h_3(s)
+\end{align*}
+定义参数域为 $I^2$ 的 $2$-曲面 $\Phi$。直接从 \eqref{eq:10.35} 证明
+\[
+\int_{\Phi}\zeta=0.
+\]
+注意 $\Phi$ 的值域的形状：对固定的 $s$，$\Phi(s,t)$ 沿过 0 的直线上的一段区间变动。$\Phi$ 的值域从而位于以原点为顶点的``锥''中。
+\item 设 $E$ 是 $D$ 中边平行于 $D$ 的边的闭矩形。假设 $f\in C^2(D)$，$f>0$。设 $\Omega$ 是参数域为 $E$、由
+\[
+\Omega(u,v)=f(u,v)\Sigma(u,v)
+\]
+定义的 $2$-曲面。像 (b) 中那样定义 $S$ 并证明
+\[
+\int_{\Omega}\zeta=\int_S\zeta=A(S).
+\]
+（由于 $S$ 是 $\Omega$ 到单位球面上的``径向投影''，这个结果使把 $\int_{\Omega}\zeta$ 称为 $\Omega$ 的值域在原点所张的``立体角''是合理的。）
+提示：考虑由
+\[
+\Psi(t,u,v)=[1-t+tf(u,v)]\Sigma(u,v)
+\]
+给出的 $3$-曲面 $\Psi$，其中 $(u,v)\in E$、$0\leq t\leq 1$。对固定的 $v$，映射 $(t,u)\mapsto\Psi(t,u,v)$ 是可以对之应用 (c) 以证明 $\int_{\Phi}\zeta=0$ 的 $2$-曲面 $\Phi$。当 $u$ 固定时同样成立。由 (a) 和 Stokes 定理，
+\[
+\int_{\partial\Psi}\zeta=\int_{\Psi}d\zeta=0.
+\]
+\item 令 $\lambda=-(z/r)\eta$，其中
+\[
+\eta=\frac{x\,dy-y\,dx}{x^2+y^2},
+\]
+如习题 10.21 中那样。则 $\lambda$ 是 $x^2+y^2>0$ 的开集 $V\subset\R^3$ 中的 $1$-形式。通过证明 $\zeta=d\lambda$ 证明 $\zeta$ 在 $V$ 中恰当。
+\item 不用 (c) 从 (e) 推导 (d)。
+提示：一开始假设在 $E$ 上 $0<u<\pi$。由 (e)，
+\[
+\int_{\Omega}\zeta=\int_{\partial\Omega}\lambda
+\]
+和
+\[
+\int_S\zeta=\int_{\partial S}\lambda.
+\]
+通过用习题 10.21 的 (d) 部分，并注意 $z/r$ 在 $\Omega(u,v)$ 处与 $\Sigma(u,v)$ 相同，证明 $\lambda$ 的两个积分相等。
+\item $\zeta$ 在每条过原点的直线的补集中恰当吗？
+\end{enumerate}
+\item 固定 $n$。对 $1\leq k\leq n$ 定义 $r_k=(x_1^2+\cdots+x_k^2)^{1/2}$，设 $E_k$ 是 $r_k>0$ 的所有 $x\in\R^n$ 的集合，设 $\omega_k$ 是 $E_k$ 中由
+\[
+\omega_k=(r_k)^{-k}\sum_{i=1}^{k}(-1)^{i-1}x_i\,dx_1\wedge\cdots\wedge dx_{i-1}\wedge dx_{i+1}\wedge\cdots\wedge dx_k
+\]
+定义的 $(k-1)$-形式。注意按习题 10.21 和 10.22 的术语 $\omega_2=\eta$、$\omega_3=\zeta$。还要注意
+\[
+E_1\subset E_2\subset\cdots\subset E_n=\R^n-\{0\}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明在 $E_k$ 中 $d\omega_k=0$。
+\item 对 $k=2,\ldots,n$，通过证明
+\[
+\omega_k=d(f_k\omega_{k-1})=(df_k)\wedge\omega_{k-1}
+\]
+证明 $\omega_k$ 在 $E_{k-1}$ 中恰当，其中 $f_k(x)=(-1)^kg_k(x_k/r_k)$ 且
+\[
+g_k(t)=\int_{-1}^t(1-s^2)^{(k-3)/2}\,ds\qquad(-1<t<1).
+\]
+提示：$f_k$ 满足微分方程
+\[
+x\cdot(\nabla f_k)(x)=0
+\]
+和
+\[
+(D_kf_k)(x)=\frac{(-1)^k(r_{k-1})^{k-1}}{(r_k)^k}.
+\]
+\item $\omega_n$ 在 $E_n$ 中恰当吗？
+\item 注意 (b) 是习题 10.22 的 (e) 部分的推广。尝试把习题 10.21 和 10.22 的一些其他断言推广到任意 $n$ 的 $\omega_n$。
+\end{enumerate}
+\item 设 $\omega=\sum a_i(x)\,dx_i$ 是凸开集 $E\subset\R^n$ 中 $C^2$ 类的 $1$-形式。假设 $d\omega=0$，通过完成下面的提纲证明 $\omega$ 在 $E$ 中恰当：
+固定 $p\in E$。定义
+\[
+f(x)=\int_{[p,x]}\omega\qquad(x\in E).
+\]
+对 $E$ 中的有向仿射 $2$-单纯形 $[p,x,y]$ 应用 Stokes 定理。推出对 $x\in E$、$y\in E$ 有
+\[
+f(y)-f(x)=\sum_{i=1}^{n}(y_i-x_i)\int_0^1a_i((1-t)x+ty)\,dt.
+\]
+因此 $(D_if)(x)=a_i(x)$。
+\item 假设 $\omega$ 是开集 $E\subset\R^n$ 中的 $1$-形式，使得对 $E$ 中每条 $C^1$ 类的闭曲线 $\gamma$ 有
+\[
+\int_{\gamma}\omega=0.
+\]
+通过模仿习题 10.24 中勾勒的部分论证，证明 $\omega$ 在 $E$ 中恰当。
+\item 假设 $\omega$ 是 $\R^3-\{0\}$ 中 $C^1$ 类的 $1$-形式，且 $d\omega=0$。证明 $\omega$ 在 $\R^3-\{0\}$ 中恰当。提示：$\R^3-\{0\}$ 中每条闭连续可微曲线都是 $\R^3-\{0\}$ 中 $2$-曲面的边界。应用 Stokes 定理和习题 10.25。
+\item 设 $E$ 是边平行于坐标轴的 $\R^3$ 中的开 $3$-胞腔。假设 $(a,b,c)\in E$，$f_i\in C^1(E)$（$i=1,2,3$），
+\[
+\omega=f_1\,dy\wedge dz+f_2\,dz\wedge dx+f_3\,dx\wedge dy,
+\]
+并假设在 $E$ 中 $d\omega=0$。定义
+\[
+\lambda=g_1\,dx+g_2\,dy
+\]
+其中
+\begin{align*}
+g_1(x,y,z)&=\int_c^zf_2(x,y,s)\,ds-\int_b^yf_3(x,t,c)\,dt,\\
+g_2(x,y,z)&=-\int_c^zf_1(x,y,s)\,ds,
+\end{align*}
+对 $(x,y,z)\in E$。证明在 $E$ 中 $d\lambda=\omega$。
+当 $\omega=\zeta$ 时计算这些积分，从而求出习题 10.22 的 (e) 部分中出现的形式 $\lambda$。
+\item 固定 $b>a>0$，对 $a\leq r\leq b$、$0\leq\theta\leq 2\pi$ 定义
+\[
+\Phi(r,\theta)=(r\cos\theta,r\sin\theta).
+\]
+（$\Phi$ 的值域是 $\R^2$ 中的环域。）令 $\omega=x^3\,dy$，并计算
+\[
+\int_{\Phi}d\omega
+\]
+和
+\[
+\int_{\partial\Phi}\omega
+\]
+以验证它们相等。
+\item 证明定理~\ref{thm:10.38} 的证明所需的具有所述性质的函数 $\alpha$ 的存在性，并证明所得函数 $F$ 属于 $C^1$ 类。（若 $E$ 是开胞腔或开球，两个断言都变得平凡，因为此时 $\alpha$ 可以取为常数。参考定理~\ref{thm:9.42}。）
+\item 若 $N$ 是由 \eqref{eq:10.135} 给出的向量，证明
+\[
+\det\begin{pmatrix}
+\alpha_1 & \beta_1 & \alpha_2\beta_3-\alpha_3\beta_2\\
+\alpha_2 & \beta_2 & \alpha_3\beta_1-\alpha_1\beta_3\\
+\alpha_3 & \beta_3 & \alpha_1\beta_2-\alpha_2\beta_1
+\end{pmatrix}=|N|^2.
+\]
+此外，验证等式 \eqref{eq:10.137}。
+\item 设 $E\subset\R^3$ 开，假设 $g\in C^2(E)$、$h\in C^2(E)$，并考虑向量场
+\[
+F=g\nabla h.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明
+\[
+\nabla\cdot F=g\nabla^2h+(\nabla g)\cdot(\nabla h)
+\]
+其中 $\nabla^2h=\nabla\cdot(\nabla h)=\sum\partial^2h/\partial x_i^2$ 是 $h$ 的所谓的``Laplacian''。
+\item 若 $\Omega$ 是 $E$ 中具有正定向边界 $\partial\Omega$ 的闭子集（如定理~\ref{thm:10.51} 中那样），证明
+\[
+\int_{\Omega}[g\nabla^2h+(\nabla g)\cdot(\nabla h)]\,dV=\int_{\partial\Omega}g\frac{\partial h}{\partial n}\,dA
+\]
+其中（照常）我们写 $\partial h/\partial n$ 代替 $(\nabla h)\cdot n$。（于是 $\partial h/\partial n$ 是 $h$ 沿 $\partial\Omega$ 的外法向的方向导数，即 $h$ 的所谓的法向导数。）交换 $g$ 和 $h$，并从第一个公式减去所得公式，得到
+\[
+\int_{\Omega}(g\nabla^2h-h\nabla^2g)\,dV=\int_{\partial\Omega}\left(g\frac{\partial h}{\partial n}-h\frac{\partial g}{\partial n}\right)\,dA.
+\]
+这两个公式通常称为 Green 恒等式。
+\item 假设 $h$ 在 $E$ 中是调和的；这意味着 $\nabla^2h=0$。取 $g=1$ 并推出
+\[
+\int_{\partial\Omega}\frac{\partial h}{\partial n}\,dA=0.
+\]
+取 $g=h$ 并推出若 $h=0$ 在 $\partial\Omega$ 上，则 $h=0$ 在 $\Omega$ 中。
+\item 证明 Green 恒等式在 $\R^2$ 中也成立。
+\end{enumerate}
+\item 固定 $\delta$，$0<\delta<1$。设 $D$ 是所有满足 $0\leq\theta\leq\pi$、$-\delta\leq t\leq\delta$ 的 $(\theta,t)\in\R^2$ 的集合。设 $\Phi$ 是参数域为 $D$、由
+\begin{align*}
+x&=(1-t\sin\theta)\cos 2\theta,\\
+y&=(1-t\sin\theta)\sin 2\theta,\\
+z&=t\cos\theta
+\end{align*}
+给出的 $\R^3$ 中的 $2$-曲面，其中 $(x,y,z)=\Phi(\theta,t)$。注意 $\Phi(\pi,t)=\Phi(0,-t)$，且 $\Phi$ 在 $D$ 的其余部分是一对一的。
+
+$M=\Phi(D)$ 的值域被称为\textbf{Möbius 带}。它是不可定向曲面的最简单例子。
+
+证明下面描述中作出的各种断言：令 $p_1=(0,-\delta)$、$p_2=(\pi,-\delta)$、$p_3=(\pi,\delta)$、$p_4=(0,\delta)$、$p_5=p_1$。对 $i=1,\ldots,4$ 令 $\gamma_i=[p_i,p_{i+1}]$，并令 $\Gamma_i=\Phi\circ\gamma_i$。则
+\[
+\partial\Phi=\Gamma_1+\Gamma_2+\Gamma_3+\Gamma_4.
+\]
+令 $a=(1,0,-\delta)$、$b=(1,0,\delta)$。则
+\[
+\Phi(p_1)=\Phi(p_3)=a,\qquad\Phi(p_2)=\Phi(p_4)=b,
+\]
+且 $\partial\Phi$ 可以描述如下。
+\begin{itemize}
+\item $\Gamma_1$ 从 $a$ 螺旋上升到 $b$；它到 $(x,y)$-平面的投影绕原点有绕数 $+1$。（见习题 8.23。）
+\item $\Gamma_2=[b,a]$。
+\item $\Gamma_3$ 从 $a$ 螺旋上升到 $b$；它到 $(x,y)$ 平面的投影绕原点有绕数 $-1$。
+\item $\Gamma_4=[b,a]$。
+\end{itemize}
+于是 $\partial\Phi=\Gamma_1+\Gamma_3+2\Gamma_2$。
+
+若我们沿 $\Gamma_1$ 从 $a$ 到 $b$ 走，并沿 $M$ 的``边''继续走，直到回到 $a$，所画出的曲线是
+\[
+\Gamma=\Gamma_1-\Gamma_3,
+\]
+它也可以在参数区间 $[0,2\pi]$ 上用方程
+\begin{align*}
+x&=(1+\delta\sin\theta)\cos 2\theta,\\
+y&=(1+\delta\sin\theta)\sin 2\theta,\\
+z&=-\delta\cos\theta
+\end{align*}
+表示。
+
+应该强调 $\Gamma\neq\partial\Phi$：设 $\eta$ 是习题 10.21 和 10.22 中讨论的 $1$-形式。由于 $d\eta=0$，Stokes 定理表明
+\[
+\int_{\partial\Phi}\eta=0.
+\]
+但尽管 $\Gamma$ 是 $M$ 的``几何''边界，我们有
+\[
+\int_{\Gamma}\eta=4\pi.
+\]
+为避免这个可能的混淆来源，Stokes 公式（定理~\ref{thm:10.50}）常常只对有向曲面 $\Phi$ 陈述。
+\end{enumerate}

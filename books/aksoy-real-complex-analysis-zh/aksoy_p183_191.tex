@@ -1,0 +1,317 @@
+% !TeX encoding = UTF-8
+% 第4/8批，原书正文 183--191 页：微分方程与积分方程、不动点习题
+
+\subsection*{应用：微分方程}
+考虑一阶常微分方程的柯西初值问题
+\[
+\begin{cases}x'(t)=f(t,x(t)),\\x(t_0)=x_0.\end{cases}\tag{2.8}
+\]
+我们借助压缩映射定理研究它的解。
+
+\par\medskip\noindent\textbf{定义 71（利普希茨条件）．}
+若函数 $f$ 满足存在常数 $L>0$，使任意 $x,y$ 都有
+$|f(x)-f(y)|\le L|x-y|$，则称它满足\textbf{利普希茨条件}。
+
+\par\medskip\noindent\textbf{定理 86（皮卡存在唯一性定理，1890）．}
+设函数 $f$ 在矩形
+\[
+R=\{(t,x):|t-t_0|\le a,\ |x-x_0|\le b\}
+\]
+上连续，并且关于第二变量一致满足利普希茨条件：
+\[
+|f(t,x_1)-f(t,x_2)|\le L|x_1-x_2|
+\]
+（其中两个点均属于 $R$）。设
+$M=\sup_{(t,x)\in R}|f(t,x)|$。取 $\beta>0$，使
+\[
+\boxed{\beta\le a,\qquad M\beta<b,\qquad L\beta<1}.
+\]
+当 $a,b>0$ 且 $M,L\ge0$ 有限时，总能选择这样的 $\beta$；即使 $M=0$ 或 $L=0$，条件仍有意义。
+则初值问题 (2.8) 在区间
+$J=[t_0-\beta,t_0+\beta]$ 上存在唯一解，且该解经过点 $(t_0,x_0)$。
+\transnote{原书把矩形误写作 $R_2$，又使用 $b/M$、$1/L$；当 $M=0$ 或 $L=0$ 时至少一项分母为零。本轮已在定理正文改成无需除法的条件 $M\beta<b$、$L\beta<1$ 与 $\beta\le a$，故包含全部退化情形。}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-2.8,0)--(2.9,0) node[right]{$t$};
+\draw[->] (0,-2.1)--(0,2.1) node[above]{$x$};
+\draw[chapnavy,thick] (-2,-1.5) rectangle (2,1.5);
+\draw[chapnavy,dashed] (-.9,-1.5)--(-.9,1.5) (.9,-1.5)--(.9,1.5);
+\fill[chapnavy] (0,0) circle(.05);
+\node[below right] at (0,0) {$(t_0,x_0)$};
+\end{tikzpicture}
+\caption{皮卡定理中的矩形区域}\label{fig:2-11}
+\end{figure}
+
+\noindent\textbf{证明．}
+令 $X=C(J)$，赋予上确界范数，得到巴拿赫空间。考虑闭集合
+\[
+\widetilde C=\{x\in C(J):
+x_0-M\beta\le x(t)\le x_0+M\beta\text{ 对所有 }t\in J\}.
+\]
+因为 $M\beta<b$，这些函数的图像位于矩形 $R$ 内；$\widetilde C$ 在 $C(J)$ 中闭，因而是完备度量空间（它一般不是线性子空间）。
+\transnote{原书称 $\widetilde C$ 为 $C(J)$ 的“closed subspace”，但当 $x_0\ne0$ 时它不是线性子空间，严格地说是\textbf{闭子集}。}
+
+将微分方程写成积分方程
+\[
+x(t)=x_0+\int_{t_0}^t f(s,x(s))\,ds
+\]
+并定义
+\[
+(Tx)(t)=x_0+\int_{t_0}^t f(s,x(s))\,ds.
+\]
+对 $x\in\widetilde C$，有
+\[
+|(Tx)(t)-x_0|
+\le\left|\int_{t_0}^t f(s,x(s))\,ds\right|
+\le M|t-t_0|\le M\beta,
+\]
+因此 $T$ 将 $\widetilde C$ 映入自身。对 $x,y\in\widetilde C$，利用利普希茨条件，
+\[
+\begin{aligned}
+|(Tx)(t)-(Ty)(t)|
+&\le\left|\int_{t_0}^t
+[f(s,x(s))-f(s,y(s))]\,ds\right|\\
+&\le L|t-t_0|\|x-y\|_\infty
+\le L\beta\|x-y\|_\infty.
+\end{aligned}
+\]
+于是
+$\|Tx-Ty\|_\infty\le L\beta\|x-y\|_\infty$。
+因为 $L\beta<1$，$T$ 为压缩映射。由巴拿赫不动点定理，存在唯一的 $x\in\widetilde C$ 满足
+\[
+x(t)=x_0+\int_{t_0}^tf(s,x(s))\,ds.
+\]
+被积函数连续，因此微积分基本定理给出
+$x'(t)=f(t,x(t))$，并有 $x(t_0)=x_0$。
+若有其他初值问题的解，在该短区间内也落在矩形中，并满足同一积分方程，因而与此解一致。证毕。
+
+\par\medskip\noindent\textbf{推论 14（皮卡迭代）．}
+初值问题 (2.8) 的唯一解等于函数列
+$\{x_0,x_1,x_2,\ldots\}$ 的极限，其中
+\[
+x_{n+1}(t)=x_0+\int_{t_0}^t f(s,x_n(s))\,ds.
+\]
+采用 $C(J)$ 上另一种度量，还可能得到更长的存在区间。甚至对整个带状区域
+\[
+S=\{(t,x):|t-t_0|\le a,\ x\in\mathbb R\}
+\]
+上的柯西问题也可以采用类似方法。
+
+\subsection*{应用：积分方程}
+一个多世纪以前，弗雷德霍姆研究了形如
+\[
+x(t)=\mu\int_a^b k(t,s)x(s)\,ds+v(t)
+\]
+的积分方程。这类方程来自理论物理问题，其目标是根据给定函数 $v$ 求出未知函数 $x$。积分可看作有限和的极限，因此弗雷德霍姆方程也可视为有限维线性方程组的无穷维对应物。微分方程与积分方程也有密切联系，有些问题可采用两种形式表述。此处在连续函数空间 $C[a,b]$ 中应用压缩映射定理。
+
+\par\medskip\noindent\textbf{定义 72（第二类弗雷德霍姆积分方程）．}
+设 $k\in C([a,b]\times[a,b])$ 为\textbf{核函数}，$v\in C[a,b]$ 已知，$\mu\in\mathbb R$ 为参数。方程
+\[
+x(t)=\mu\int_a^b k(t,s)x(s)\,ds+v(t)\tag{2.9}
+\]
+称为\textbf{第二类弗雷德霍姆积分方程}，其中 $x$ 是待求的连续函数。
+另考虑如下齐次积分方程：
+$\int_a^b k(t,s)x(s)\,ds=x(t)$。
+\transnote{标准\textbf{第一类}弗雷德霍姆方程的右端应是\textbf{已知函数} $v(t)$，即 $\int_a^b k(t,s)x(s)\,ds=v(t)$。原书将未知函数 $x(t)$ 写在右端，实际上属于带未知函数的第二类结构，而非标准第一类定义。}
+
+\par\medskip\noindent\textbf{定理 87（弗雷德霍姆积分方程）．}
+假设 $k\in C([a,b]^2)$、$v\in C[a,b]$，并令
+\[
+M=\sup_{s,t\in[a,b]}|k(t,s)|,\qquad
+\boxed{|\mu|M(b-a)<1}.
+\]
+则 (2.9) 在 $C[a,b]$ 中有唯一解。该解是从任意初始函数 $x_0\in C[a,b]$ 出发的迭代极限：
+\[
+x_{n+1}(t)=v(t)+\mu\int_a^b k(t,s)x_n(s)\,ds,\quad n\ge0.
+\]
+
+\noindent\textbf{证明．}
+定义
+\[
+(Tx)(t)=v(t)+\mu\int_a^b k(t,s)x(s)\,ds.
+\]
+对任意 $x,y\in C[a,b]$，
+\[
+\begin{aligned}
+\|Tx-Ty\|_\infty
+&=\sup_{t\in[a,b]}\left|\mu\int_a^b
+k(t,s)[x(s)-y(s)]\,ds\right|\\
+&\le|\mu|M(b-a)\|x-y\|_\infty.
+\end{aligned}
+\]
+因为 $\alpha=|\mu|M(b-a)<1$，$T$ 在完备空间 $C[a,b]$ 上是压缩映射。由定理 83 及迭代结论得证。
+\transnote{原书条件 $|\mu|<1/[M(b-a)]$ 在 $M=0$ 时除以零。本轮改为与非退化情形等价的条件 $|\mu|M(b-a)<1$。若 $M=0$，则核函数恒零，方程退化为 $x=v$，任意 $\mu$ 都唯一可解。}
+
+\par\medskip\noindent\textbf{注 45．}
+同样方法也适用于非线性积分方程
+\[
+x(t)-\mu\int_a^b k(t,s,x(s))\,ds=v(t),
+\]
+如果核函数对第三变量满足
+\[
+|k(t,s,u_1)-k(t,s,u_2)|\le L|u_1-u_2|
+\]
+并且 $|\mu|<1/[L(b-a)]$。
+
+\par\medskip\noindent\textbf{定义 73（沃尔泰拉积分方程）．}
+设 $v\in C[a,b]$，核函数 $k$ 在相应三角区域上连续，则
+\[
+x(t)=\mu\int_a^t k(t,s)x(s)\,ds+v(t)\tag{2.10}
+\]
+称为\textbf{沃尔泰拉积分方程}。
+它与 (2.9) 的主要区别在于积分上限从常量 $b$ 变为变量 $t$。为处理此类方程，先证明一个更一般的不动点定理。记 $T^n$ 为 $T$ 的 $n$ 次复合。
+
+\par\medskip\noindent\textbf{定理 88（迭代压缩的不动点定理）．}
+设 $X$ 是非空完备度量空间，$T:X\to X$ 为映射。如果存在正整数 $n$，使 $T^n$ 是压缩映射，则 $T$ 有唯一不动点。
+
+\noindent\textbf{证明．}
+由于 $T^n$ 为压缩映射，由巴拿赫不动点定理，它有唯一不动点 $x$：
+$T^n x=x$。又
+\[
+T^n(Tx)=T^{n+1}x=T(T^nx)=Tx,
+\]
+所以 $Tx$ 也是 $T^n$ 的不动点。由唯一性得 $Tx=x$。若 $x^*$ 是 $T$ 的任一不动点，则 $T^nx^*=x^*$，因此 $x^*=x$。证毕。
+
+\par\medskip\noindent\textbf{例 80．}
+考虑 $C[0,1]$ 上的线性算子
+\[
+(Tx)(t)=\int_0^t x(s)\,ds.\tag{2.11}
+\]
+\begin{enumerate}
+\item[(a)] $T$ 不是压缩映射；
+\item[(b)] $T$ 只有一个不动点 $x\equiv0$；
+\item[(c)] 对每个 $n\ge2$，$T^n$ 都是压缩映射。
+\end{enumerate}
+\noindent\textbf{证明．}
+(a) 令 $\mathbf1(t)=1$、$\mathbf0(t)=0$，则
+\[
+\|T\mathbf1-T\mathbf0\|_\infty
+=\sup_{t\in[0,1]}t=1
+=\|\mathbf1-\mathbf0\|_\infty.
+\]
+因此不存在小于 $1$ 的全局压缩常数。
+
+(b) 显然 $T\mathbf0=\mathbf0$。若 $Tx=x$，则
+$x(t)=\int_0^tx(s)\,ds$，因而 $x'(t)=x(t)$，且 $x(0)=0$。此初值问题的唯一解为 $x\equiv0$。也可直接由下述 (c) 和定理 88 得唯一性。
+
+(c) 由积分估计，
+\[
+|(T^2x)(t)|=\left|\int_0^t\int_0^s x(u)\,du\,ds\right|
+\le\frac{t^2}{2}\|x\|_\infty.
+\]
+归纳可得
+\[
+\|T^nx\|_\infty\le\frac1{n!}\|x\|_\infty.
+\]
+由 $T$ 线性，
+\[
+\|T^nx-T^ny\|_\infty
+\le\frac1{n!}\|x-y\|_\infty.
+\]
+当 $n\ge2$ 时，$1/n!<1$，所以 $T^n$ 为压缩映射。证毕。
+\transnote{原书 (b) 仅用 $Tx(0)=0$ 就断言唯一固定函数为零，但这只能说明固定函数在原点取零，并未证明在其他点为零。译稿补齐由微分方程或 (c) 得出的严格唯一性。}
+
+\par\medskip\noindent\textbf{定理 89（沃尔泰拉积分方程定理）．}
+若 $v\in C[a,b]$、$k\in C([a,b]^2)$，则对\textbf{任意} $\mu\in\mathbb R$，方程
+\[
+x(t)-\mu\int_a^t k(t,s)x(s)\,ds=v(t)
+\]
+在 $C[a,b]$ 中有唯一解。
+
+\noindent\textbf{证明．}
+写成 $x=Tx$，其中
+\[
+(Tx)(t)=v(t)+\mu\int_a^t k(t,s)x(s)\,ds.
+\]
+设 $M=\max_{s,t\in[a,b]}|k(t,s)|$。对任意 $x,y$，
+\[
+|(Tx)(t)-(Ty)(t)|
+\le|\mu|M(t-a)\|x-y\|_\infty.
+\]
+归纳可证：
+\[
+|(T^nx)(t)-(T^ny)(t)|
+\le\frac{|\mu|^nM^n(t-a)^n}{n!}\|x-y\|_\infty.
+\tag{2.12}
+\]
+确实 $n=1$ 时成立。若 $n$ 时成立，则
+\[
+\begin{aligned}
+|(T^{n+1}x)(t)-(T^{n+1}y)(t)|
+&\le|\mu|M\int_a^t|(T^nx)(s)-(T^ny)(s)|\,ds\\
+&\le\frac{|\mu|^{n+1}M^{n+1}}{n!}
+\int_a^t(s-a)^n\,ds\,\|x-y\|_\infty\\
+&=\frac{|\mu|^{n+1}M^{n+1}(t-a)^{n+1}}{(n+1)!}
+\|x-y\|_\infty.
+\end{aligned}
+\]
+因此
+\[
+\|T^nx-T^ny\|_\infty
+\le\alpha_n\|x-y\|_\infty,\quad
+\alpha_n=\frac{|\mu|^nM^n(b-a)^n}{n!}.
+\]
+对固定 $\mu$，$\alpha_n\to0$，故充分大 $n$ 时 $T^n$ 为压缩映射。由定理 88，$T$ 有唯一不动点，亦即原积分方程的唯一解。证毕。
+\transnote{原书结尾称“由弗雷德霍姆积分方程定理得出”，但该定理 87 对参数 $\mu$ 有小于 $1/[M(b-a)]$ 的限制，不能推出这里“任意 $\mu$”的结论。正确的依据是刚证明的\textbf{定理 88}，因为足够高次的 $T^n$ 才成为压缩映射。}
+
+\par\medskip\noindent\textbf{注 46．}
+有关不动点的更多资料，可参阅 [6,23,32,44]；经济学和博弈论中的应用参阅 [13]。
+
+\subsection*{习题}
+\begin{enumerate}
+\item (a) 设连续函数 $f:[1,2]\to[0,3]$，且 $f(1)=0$、$f(2)=3$，证明 $f$ 有不动点。(b) 设 $f:[a,b]\to[a,b]$ 为利普希茨函数，常数 $0<L<1$，证明 $f$ 有唯一不动点。
+\item (a) 举例说明存在从完备度量空间到自身的映射 $T$，满足对所有不同的 $x,y$ 有 $d(Tx,Ty)<d(x,y)$，却没有不动点。(b) 证明 $f(x)=\cos x$ 在整个 $\mathbb R$ 上不是压缩映射，但 $g(x)=\frac{99}{100}\cos x$ 是压缩映射。(c) 证明对每个 $1\le a<\pi/2$，$\cos x$ 是 $[0,a]$ 上的压缩映射；用该定理求 $x=\cos x$ 的三位小数近似解。
+\item 设 $X=\{x\in\mathbb Q:x\ge1\}$，$f:X\to X$ 定义为
+\[
+f(x)=\frac x2+\frac1x.
+\]
+(a) 证明对所有 $x,y\in X$，$d(f(x),f(y))\le\frac12d(x,y)$，其中 $d$ 为通常距离。(b) 证明不存在 $x\in X$ 满足 $x=f(x)$。这是否与巴拿赫不动点定理矛盾？
+\transnote{原书第二小题误标为 (d)。这个不动点方程等价于 $x^2=2$，而 $\sqrt2\notin\mathbb Q$，不违背定理，因为 $X$ 在通常距离下不完备。}
+\item 从任意 $x_0>0$ 出发，令 $x_{n+1}=(1+x_n)^{-1}$。证明数列收敛并求极限。
+\item 证明如下方程组有唯一解：
+\[
+\begin{cases}
+x_1=\frac14x_1-\frac14x_2+\frac2{15}x_3+3,\\
+x_2=\frac14x_1+\frac15x_2+\frac12x_3-1,\\
+x_3=-\frac14x_1+\frac13x_2-\frac13x_3+2.
+\end{cases}
+\]
+\item 在 $\mathbb R^n$ 上使用 $d_1(x,z)=\sum_i|x_i-z_i|$，考虑 $T(x)=Ax+b$。何种条件下 $T$ 为压缩映射？若改用欧几里得距离，又有怎样的条件？
+\item 若完备度量空间 $(M,d)$ 上的映射 $T$ 满足某个正整数 $m$ 使 $T^m$ 为压缩映射，证明 $T$ 有唯一不动点。
+\item (a) 将初值问题 $y'=3xy$、$y(0)=1$ 转化为积分方程，并给出迭代方法。(b) 对
+\[
+f'(x)=1+x-f(x),\quad -\tfrac12\le x\le\tfrac12,\quad f(0)=1,
+\]
+先证明下列算子在 $C[-1/2,1/2]$ 上是压缩映射，再给出求解的迭代：
+\[
+(Tf)(x)=1+x+\tfrac12x^2-\int_0^x f(t)\,dt.
+\]
+\item 若 $f$ 的第二变量偏导数在皮卡定理的矩形 $R$ 上存在且连续，证明 $f$ 对第二变量满足利普希茨条件。
+\item 设 $f$ 在 $[a,b]$ 上二次连续可微，$x^*\in(a,b)$ 是 $f$ 的单根。证明牛顿迭代
+\[
+x_{n+1}=g(x_n),\quad g(x)=x-\frac{f(x)}{f'(x)}
+\]
+在 $x^*$ 的某邻域内为压缩迭代，因此从充分接近的 $x_0$ 出发收敛到 $x^*$。
+提示：$f'(x^*)\ne0$，故在一个邻域内 $f'$ 不为零、$f''$ 有界。
+\item 设第二类弗雷德霍姆方程
+\[
+y(x)=1+\lambda\int_0^1e^{x-t}y(t)\,dt.
+\]
+证明在 $|\lambda|<1/e$ 时存在解，建立迭代，并判断下述极限公式是否成立
+\[
+\lim_{n\to\infty}y_n(t)
+=1-\frac{\lambda}{1-\lambda}e^t(1-e^{-1}).
+\]
+\transnote{原书给出的极限公式前面的负号\textbf{错误}。令 $C=\int_0^1e^{-t}y(t)\,dt$，则 $y(t)=1+\lambda e^tC$，故
+$C=1-e^{-1}+\lambda C$，
+从而正确解为
+$y(t)=1+\frac{\lambda}{1-\lambda}e^t(1-e^{-1})$，其符号为正。}
+\item 设 $k$ 在单位正方形上连续且对所有 $x,y\in[0,1]$ 有 $|k(x,y)|<1$，证明存在连续函数 $f$ 满足
+\[
+e^{x^2}=f(x)+\int_0^1 k(x,y)f(y)\,dy.
+\]
+这样的 $f$ 能否有多个？
+\end{enumerate}
+
+% 第 2.3 节始于原书第 191 页末；下一模块 p191--198
