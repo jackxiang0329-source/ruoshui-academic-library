@@ -3,6 +3,7 @@
 Does not certify full translation, all GAP sessions or PDF compilation.
 """
 from pathlib import Path
+from merged_tex import verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,8 +48,8 @@ def check():
     # An original exercise's exponent was mistranscribed and corrected.
     assert r"2^{\varphi(m)-1}" in (ROOT/"chapters/ch1_4.tex").read_text(encoding="utf-8")
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
-    for i in range(1,10):
-        assert f"ch11_1_{i}.tex" in main
+    assert r"\input{chapters/ch11_1.tex}" in main
+    verify_bundle(ROOT, "ch11_1.tex")
     for n in ("ch11_2_1_1","ch11_2_1_2","ch11_2_1_3"):
         assert n + ".tex" in main
 

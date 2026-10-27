@@ -13,6 +13,7 @@ from fractions import Fraction
 from itertools import combinations
 from math import factorial, gcd, lgamma, log, pi
 from pathlib import Path
+from merged_tex import from_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -181,7 +182,7 @@ def check_puzzle_and_group():
 
 def check_source():
     def tex(name):
-        return (ROOT/"chapters"/name).read_text(encoding="utf8")
+        return from_chapters(ROOT, name)
 
     p = tex("ch11_1_2.tex")
     f = tex("ch11_2_3_2.tex")

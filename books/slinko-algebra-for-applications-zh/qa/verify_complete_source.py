@@ -85,7 +85,7 @@ def run() -> None:
         "chapters/ch4_1_1.tex", "chapters/ch5_1_1.tex",
         "chapters/ch6_1_1.tex", "chapters/ch7_1_1.tex",
         "chapters/ch8_1_1.tex", "chapters/ch9_1.tex",
-        "chapters/ch10_1.tex", "chapters/ch11_1_1.tex",
+        "chapters/ch10_1.tex", "chapters/ch11_1.tex",
         "chapters/ch11_references.tex",
         "chapters/index_zh.tex",
     ]
