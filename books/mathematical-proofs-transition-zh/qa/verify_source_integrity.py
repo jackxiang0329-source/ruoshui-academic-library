@@ -77,6 +77,20 @@ def balanced_tex(text: str) -> tuple[bool, str]:
     return True, ""
 
 
+def original_chapter_segment(chapter: int, filename: str) -> str:
+    """Return the original pre-merge section, not another chapter subsection."""
+    source = (BOOK / f"chapters/ch{chapter:02}.tex").read_text(encoding="utf-8")
+    label = f"ch{chapter:02}-{filename}.tex"
+    anchors = list(re.finditer(
+        r"(?m)^% --- 原分节：(ch\d\d-[^\n]+\.tex) ---$", source
+    ))
+    for i, marker in enumerate(anchors):
+        if marker.group(1) == label:
+            end = anchors[i + 1].start() if i + 1 < len(anchors) else len(source)
+            return source[marker.end():end]
+    raise AssertionError(f"Missing old TeX section: {label}")
+
+
 def original_topic_index_pages() -> list[str]:
     """Recover the original five index pages from the consolidated file."""
     text = (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
@@ -111,8 +125,14 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                 self.assertTrue((BOOK / relative_path).is_file())
 
     def test_compacted_chapters_are_complete_and_ordered(self):
-        """Check that six consolidated chapters retain every former section."""
+        """Check that eight consolidated chapters retain every former section."""
         expected = {
+            8: ("conjectures-quantifiers", "testing-quantifier-exercises",
+                "testing-exercises", "supplemental-exercises", "quiz-solutions"),
+            12: ("divisibility", "division-algorithm", "gcd",
+                 "euclidean-algorithm", "relatively-prime",
+                 "fundamental-arithmetic", "divisor-sums",
+                 "supplemental-exercises"),
             10: ("functions-definition", "injective-surjective-bijective",
                  "composition", "inverse-functions", "supplemental-exercises"),
             11: ("equivalent-sets", "denumerable-sets", "uncountable-sets",
@@ -571,9 +591,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         early = (
             BOOK / "chapters/ch03.tex"
         ).read_text(encoding="utf-8")
-        later = (
-            BOOK / "chapters/ch08.tex"
-        ).read_text(encoding="utf-8")
+        later = original_chapter_segment(8, "testing-quantifier-exercises")
         answer = (
             BOOK / "chapters/answers-odd-ch08.tex"
         ).read_text(encoding="utf-8")
@@ -588,9 +606,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             self.assertEqual((number - 2) % 2, 1)
 
     def test_original_fill_in_exercise_and_index_page_notices(self):
-        source = (
-            BOOK / "chapters/ch12.tex"
-        ).read_text(encoding="utf-8")
+        source = original_chapter_segment(12, "supplemental-exercises")
         self.assertIn(r"\textbf{结论（填空）}", source)
         self.assertIn(r"\textbf{证明（填空）}", source)
         self.assertIn(r"\underline{\hspace{4cm}}", source)
