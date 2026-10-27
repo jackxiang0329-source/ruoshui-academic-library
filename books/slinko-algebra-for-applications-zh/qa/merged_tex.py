@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 MERGED = {
+    "ch11_6.tex": ["ch11_6_1_1.tex","ch11_6_1_2.tex","ch11_6_2_1.tex","ch11_6_2_2_a.tex","ch11_6_2_2_b.tex","ch11_6_2_3.tex"],
     "ch11_5.tex": ["ch11_5_1_1.tex","ch11_5_1_2.tex","ch11_5_1_3.tex","ch11_5_1_4.tex","ch11_5_2_1.tex","ch11_5_2_2.tex","ch11_5_3_2.tex"],
     "ch11_4.tex": ["ch11_4_1_1.tex","ch11_4_1_2.tex","ch11_4_1_3.tex","ch11_4_2_1.tex","ch11_4_2_2.tex","ch11_4_2_4.tex","ch11_4_3.tex"],
     "ch11_3.tex": ["ch11_3_1_1.tex","ch11_3_1_3.tex","ch11_3_1_4.tex","ch11_3_1_5.tex","ch11_3_1_6.tex","ch11_3_1_7.tex","ch11_3_2_1.tex","ch11_3_2_2.tex","ch11_3_2_3.tex","ch11_3_2_4.tex","ch11_3_3_1.tex","ch11_3_3_2.tex","ch11_3_3_3.tex","ch11_3_4_1.tex","ch11_3_4_2.tex"],

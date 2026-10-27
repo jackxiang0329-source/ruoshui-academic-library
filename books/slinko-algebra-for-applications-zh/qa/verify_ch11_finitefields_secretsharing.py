@@ -189,6 +189,7 @@ def verify():
         assert not stack,id
 
     verify_bundle(ROOT, "ch11_5.tex")
+    verify_bundle(ROOT, "ch11_6.tex")
     print("Slinko Chapter 11 GF and ideal sharing QA: passed")
 
 
