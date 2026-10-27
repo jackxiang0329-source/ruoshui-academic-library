@@ -88,12 +88,33 @@ def check_local_tex_syntax(path, src):
         fail(f"{path}: unclosed environments: " + ", ".join(env_stack))
 
 
+MERGED_CHAPTER_2 = {
+    "ch02-a.tex": ["ch02-1.tex","ch02-2.tex","ch02-3.tex","ch02-4.tex","ch02-4-exercises.tex","ch02-5.tex","ch02-5-exercises.tex","ch02-6.tex","ch02-6-exercises.tex"],
+}
+
+
 def read_tex(path):
     full = ROOT / path
-    if not full.is_file():
-        fail(f"Missing TeX include: {path}")
-        return ""
-    return strip_comments(full.read_text(encoding="utf-8"))
+    if full.is_file():
+        return strip_comments(full.read_text(encoding="utf-8"))
+    if path.startswith("chapters/ch02-"):
+        filename = Path(path).name
+        for bundle, source_names in MERGED_CHAPTER_2.items():
+            if filename not in source_names:
+                continue
+            source = (ROOT / "chapters" / bundle).read_text(encoding="utf-8")
+            start = "% --- BEGIN ORIGINAL " + filename + " ---"
+            end = "% --- END ORIGINAL " + filename + " ---"
+            matches = re.findall(
+                r"(?ms)^" + re.escape(start) + r"\n(.*?)^"
+                + re.escape(end) + r"$", source,
+            )
+            if len(matches) != 1:
+                fail(f"Broken TeX provenance: {path}")
+                return ""
+            return strip_comments(matches[0])
+    fail(f"Missing TeX include: {path}")
+    return ""
 
 def trace_inputs(path):
     if path in SEEN:
