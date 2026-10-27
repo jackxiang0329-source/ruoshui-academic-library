@@ -1,0 +1,588 @@
+% --- 原分节 ch07-proof-techniques.tex ---
+% Mathematical Proofs, 4th ed., original pp. 181--192 (physical PDF pp. 198--209)
+\chapter{证明方法回顾}\label{chap:review-proof-techniques}
+
+前面第3—6章已经介绍了多种证明技巧。学会证明，不仅意味着认识这些技巧的名称，更要知道\emph{何时}及\emph{如何}使用。我们今后在抽象代数、数论、高等微积分、组合数学和拓扑学中仍会不断遇到它们。
+
+在动笔之前，应当仔细理解待证命题：涉及的概念如何定义？已经知道哪些相关性质？哪些结论可以直接引用？最终写出的论证是否清楚到足以使有准备的读者信服？一般应优先尝试直接证明；如果前提难以利用，再考虑逆否证明、反证法或归纳法。暂时找不到证明并不奇怪，实践与反思本身就是学习过程。
+
+\section{回顾直接证明与逆否证明}\label{sec:review-direct-contrapositive}
+
+设 $P(x),Q(x)$ 是论域 $S$ 上的开放语句，要证明
+\begin{equation}\label{eq:ch7-implication}
+\forall x\in S,\quad P(x)\Rightarrow Q(x).
+\end{equation}
+直接证明先任取满足 $P(x)$ 的 $x\in S$，随后由前提推出 $Q(x)$。由于蕴含与逆否命题逻辑等价，也可以证明
+\[
+\forall x\in S,\quad \sim Q(x)\Rightarrow\sim P(x).
+\]
+此时先假设 $Q(x)$ 为假，再推出 $P(x)$ 为假。选择哪一种方法，取决于哪一个假设较易应用。
+
+对于双条件命题 $P(x)\Leftrightarrow Q(x)$，必须建立 $P(x)\Rightarrow Q(x)$ 和 $Q(x)\Rightarrow P(x)$ 两个方向；它们可以使用不同的证明方法。
+
+\noindent\textbf{待证结论}\quad 对整数 $n$，$3n^4+7$ 为奇数，当且仅当 $n$ 为偶数。
+
+\noindent\textbf{证明策略}\quad 若 $n$ 为偶数，直接设 $n=2x$，将 $3n^4+7$ 写为奇数形式即可。证明反向蕴含时，采用逆否法：若 $n$ 为奇数，则先利用定理~3.12 确定 $n^2$、$n^4$ 都为奇数，避免繁琐地展开 $(2y+1)^4$。
+
+\noindent\textbf{结论 7.1}\quad 对整数 $n$，$3n^4+7$ 为奇数，当且仅当 $n$ 为偶数。
+\begin{proof}
+先设 $n=2x$，其中 $x\in\mathbb Z$。于是
+\[
+3n^4+7=3(2x)^4+7=2(24x^4+3)+1,
+\]
+所以它是奇数。
+
+反过来采用逆否法。若 $n$ 为奇数，由定理~3.12 的等价形式，$n^2$ 和 $n^4$ 都为奇数。令 $n^4=2y+1$（$y\in\mathbb Z$），则
+\[
+3n^4+7=3(2y+1)+7=2(3y+5),
+\]
+为偶数。所以若 $3n^4+7$ 为奇数，$n$ 必为偶数。
+\end{proof}
+
+有时需要分类，才能获得充分信息。例如若 $3\nmid(a+b)$，则 $a+b$ 除以 $3$ 的余数为 $1$ 或 $2$；处理这两种可能性，就是分类证明。
+
+\noindent\textbf{结论 7.2}\quad 对整数 $a,b$，
+\[
+3\mid(5a+8b)\quad\Longleftrightarrow\quad3\mid(a+b).
+\]
+\begin{proof}
+先设 $3\mid(a+b)$，令 $a+b=3c$（$c\in\mathbb Z$），则 $b=3c-a$，所以
+\[
+5a+8b=5a+8(3c-a)=3(8c-a).
+\]
+因此 $3\mid(5a+8b)$。
+
+反方向采用逆否法。若 $3\nmid(a+b)$，分两种情况。
+若 $a+b=3q+1$，则 $b=3q+1-a$，所以
+\[
+5a+8b=3(8q-a+2)+2,
+\]
+不能被 $3$ 整除。若 $a+b=3q+2$，同样得到
+\[
+5a+8b=3(8q-a+5)+1,
+\]
+也不能被 $3$ 整除。因此逆否命题成立。
+\end{proof}
+
+\noindent\textbf{另一种证明与分析}\quad 注意
+\[
+5a+8b=5(a+b)+3b.
+\]
+若 $3\mid(a+b)$，显然 $3\mid(5a+8b)$。如果 $3\mid(5a+8b)$，令 $5a+8b=3x$，则
+\[
+a+b=6a+9b-(5a+8b)=3(2a+3b-x),
+\]
+故 $3\mid(a+b)$。这个写法两个方向都是直接证明，且比逐一讨论模 $3$ 的剩余类别简洁。
+
+\section{回顾反证法与存在性证明}\label{sec:review-contradiction-existence}
+
+反证法尤其适合证明带有否定意味的陈述。若要证明
+$\forall x\in S,R(x)$，反设其否定成立，即
+$\exists x\in S,\sim R(x)$，然后从这一假设推出矛盾。如果
+$R(x)$ 是蕴含 $P(x)\Rightarrow Q(x)$，反设必须同时满足
+$P(x)$ 真而 $Q(x)$ 假。
+
+\noindent\textbf{结论 7.3}\quad 不存在实数 $x$ 使
+\[
+x+\frac1x=1.
+\]
+\begin{proof}
+反设存在这样的实数 $x$。因为分式存在，$x\ne0$。两边乘以 $x$ 得
+\[
+x^2-x+1=0.
+\]
+由求根公式，
+\[
+x=\frac{1\pm\sqrt{1-4}}2=\frac{1\pm\sqrt{-3}}2,
+\]
+不是实数，与假设矛盾。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 如果把右边的 $1$ 换成实数 $c$，则方程
+$x+1/x=c$ 等价于 $x^2-cx+1=0$。判别式为 $c^2-4$，故有实数解当且仅当 $|c|\ge2$。在这种情况下求根公式给出具体解
+\[
+x=\frac{c\pm\sqrt{c^2-4}}2.
+\]
+这说明一个证明问题常会引出更一般的问题。
+
+存在性命题通常写为 $\exists x\in S,P(x)$。证明时可以给出具体对象，也可以用定理说明这种对象一定存在。
+
+\noindent\textbf{结论 7.4}\quad 存在正整数 $a,b$ 使 $a+b=ab$。
+\begin{proof}
+取 $a=b=2$，则 $a+b=4=ab$。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 方程等价于
+$(a-1)(b-1)=1$。由于 $a,b$ 为正整数，实际上只能取 $a=b=2$，故这组解还是唯一的。
+
+\noindent\textbf{结论 7.5}\quad 存在正实数 $r$，使 $r^2$ 严格介于 $r$ 与 $r^3$ 之间。
+\begin{proof}
+取 $r=2$，则 $2<4<8$。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 若 $r>1$，有 $r<r^2<r^3$；若 $0<r<1$，则 $r^3<r^2<r$。因此除了 $r=1$，任意正实数都满足要求。
+
+\noindent\textbf{结论 7.6}\quad 存在一个九位整数，恰由数字 $0,1,\ldots,8$ 各使用一次组成，并且能被 $2,3,\ldots,10$ 中的每个整数整除。
+\begin{proof}
+取
+\[
+n=638157240.
+\]
+逐一检查可知，它的九个数字互不相同，恰为 $0$ 至 $8$，而且 $2,3,\ldots,10$ 均整除 $n$。
+\end{proof}
+
+\noindent\textbf{结论 7.7}\quad 方程 $x^8-3x^5+1=0$ 至少有一个实数解。
+\begin{proof}
+设 $p(x)=x^8-3x^5+1$，它是连续函数，且 $p(0)=1$、$p(1)=-1$。由介值定理，存在 $r\in(0,1)$，使 $p(r)=0$。
+\end{proof}
+
+\section{回顾归纳法证明}\label{sec:review-induction}
+
+要证明 $\forall n\in\mathbb N,P(n)$，普通数学归纳法需要验证基础步骤 $P(1)$ 和归纳步骤 $P(k)\Rightarrow P(k+1)$。若仅凭 $P(k)$ 不足以推出下一步，则可采用强归纳法，在归纳步骤中同时假设 $P(1),\ldots,P(k)$ 成立。
+
+\noindent\textbf{结论 7.8}\quad 设 $a_1,\ldots,a_n$ 为整数，且每个 $a_i\equiv2\pmod3$。则
+\[
+a_1a_2\cdots a_n\equiv
+\begin{cases}
+1\pmod3,&n\text{ 为偶数},\\
+2\pmod3,&n\text{ 为奇数}.
+\end{cases}
+\]
+\begin{proof}
+对 $n$ 归纳。$n=1$ 时，$a_1\equiv2\pmod3$，结论成立。假设命题对 $n=k$ 成立，考虑 $k+1$。
+
+若 $k$ 为偶数，则存在整数 $x,y$ 使
+$a_1\cdots a_k=3x+1$、$a_{k+1}=3y+2$。于是
+\[
+a_1\cdots a_{k+1}=(3x+1)(3y+2)
+=3(3xy+2x+y)+2,
+\]
+符合 $k+1$ 为奇数时的结论。
+
+若 $k$ 为奇数，则 $a_1\cdots a_k=3w+2$、$a_{k+1}=3z+2$，因此
+\[
+a_1\cdots a_{k+1}=(3w+2)(3z+2)
+=3(3wz+2w+2z+1)+1,
+\]
+符合 $k+1$ 为偶数时的结论。由数学归纳法，命题成立。
+\end{proof}
+
+斐波那契数列由
+\[
+F_1=F_2=1,\qquad F_n=F_{n-1}+F_{n-2}\quad(n\ge3)
+\]
+定义，其首几项为 $1,1,2,3,5,8,\ldots$。
+
+\noindent\textbf{结论 7.9}\quad 设 $r>0$，数列由
+\[
+a_1=a_2=r,\qquad a_n=a_{n-1}a_{n-2}\quad(n\ge3)
+\]
+定义，则对每个正整数 $n$，$a_n=r^{F_n}$。
+\begin{proof}
+采用强归纳法。$n=1$ 时，$a_1=r=r^{F_1}$。假设所有 $1\le i\le k$ 都有 $a_i=r^{F_i}$。当 $k=1$，$a_2=r=r^{F_2}$。当 $k\ge2$，
+\[
+a_{k+1}=a_ka_{k-1}=r^{F_k}r^{F_{k-1}}
+=r^{F_k+F_{k-1}}=r^{F_{k+1}}.
+\]
+故由强归纳法得证。
+\end{proof}
+
+\section{回顾证明评析}\label{sec:review-proof-evaluations}
+
+证明可能犯逻辑错误、误用定义，也可能发生计算与代数失误。分析一个论证时，不仅要检查得到的等式是否正确，还要看它的\emph{起点}是否是合法的假设，以及它实际证明的\emph{方向}是否符合原命题。
+
+\noindent\textbf{例 7.10}\quad 评析：「若整数 $x$ 满足 $5x-7$ 为偶数，则 $x$ 为奇数。」
+
+有人先设 $x=2a$ 为偶数，算得
+\[
+5x-7=2(5a-4)+1
+\]
+为奇数；又设 $x=2b+1$ 为奇数，算得
+\[
+5x-7=2(5b-1)
+\]
+为偶数。
+
+\noindent\textbf{评析}\quad 第一部分就已完成原命题的逆否证明。第二部分另外证明了逆命题，所以整个论证证明的是更强的双条件命题：「整数 $x$ 为奇数，当且仅当 $5x-7$ 为偶数。」多证一项并非数学错误，但表明作者没有准确把握原题的证明目标。
+
+对 $n\ge2$，符号 $\binom n2$ 表示从 $n$ 元集合中选取两个元素的子集数，且
+\[
+\binom n2=\frac{n(n-1)}2.
+\]
+
+\noindent\textbf{例 7.11}\quad 评析：「若整数 $n>7$，则
+$\binom n2-(n-1)>3n-6$。」
+
+声称的证明从待证不等式出发，经过
+\[
+\frac{(n-2)(n-1)}2>3(n-2)
+\]
+得到 $n-1>6$，即 $n>7$。
+
+\noindent\textbf{评析}\quad 这样的论证从\emph{待证结论}出发，最终得到的是已知前提，因而并未证明原命题。应从 $n>7$ 出发：有 $n-1>6$ 且 $n-2>0$，两边乘 $n-2$，得
+\[
+(n-2)(n-1)>6(n-2).
+\]
+整理、除以 $2$，才得到 $\binom n2-(n-1)>3n-6$。
+
+\noindent\textbf{例 7.12}\quad 评析：「存在大于 $5$ 的奇整数 $x$，满足 $3\mid(5x-1)$。」
+
+有人设 $x=6a+5$，其中 $a$ 是任意正整数，推得 $x$ 为奇数、$x>5$，且
+\[
+5x-1=30a+24=3(10a+8).
+\]
+这一证明有效，却大可简化为具体例子 $x=11$，因为 $11$ 为大于 $5$ 的奇整数，而 $5\cdot11-1=54=3\cdot18$。
+
+\noindent\textbf{例 7.13}\quad 评析：对于整数 $x$，
+\[
+3\mid(8x+1)\quad\Longleftrightarrow\quad
+x=3q+1\text{，其中 }q\in\mathbb Z.
+\]
+一个声称的证明分三类：$x=3q+1$ 时说明 $3\mid(8x+1)$；$x=3q$ 或 $3q+2$ 时说明 $3\nmid(8x+1)$。
+
+\noindent\textbf{评析}\quad 计算本身正确，但证明结构应明确对应双条件的两个方向：先由 $x=3q+1$ 证明整除；再对逆命题采用逆否证明，即由「$x$ 不能写成 $3q+1$」出发，在余数为 $0,2$ 两种情形下证明 $3\nmid(8x+1)$。合理的分类必须服务于需要证明的蕴含。
+
+\noindent\textbf{例 7.14}\quad 评析如下数学归纳法。欲证对所有非负整数 $n$，
+\[
+2^n+3^n\ge n^2+2n+2.
+\]
+基础步骤 $n=0$ 成立。某人在归纳步骤中假设
+$2^k+3^k\ge k^2+2k+2$，继而计算
+\begin{align*}
+2^{k+1}+3^{k+1}
+&\ge2(2^k+3^k)\\
+&\ge2k^2+4k+4\\
+&=(k^2+4k+5)+(k^2-1)\\
+&\ge k^2+4k+5.
+\end{align*}
+
+\noindent\textbf{评析}\quad 最后一步需要 $k^2-1\ge0$，即 $k\ge1$；但归纳假设允许 $k=0$。应先单独验证从 $n=0$ 到 $n=1$ 的一步：
+\[
+2^1+3^1=5=1^2+2\cdot1+2,
+\]
+其后归纳步骤可限制在 $k\ge1$。
+
+\noindent\textbf{例 7.15}\quad 评析：「若实数 $a+b,a+c,b+c$ 中至少一个无理，则 $a,b,c$ 中至少一个无理。」
+
+有人作反证法，却反设「三个两两之和全部是有理数」，由此推得 $a,b,c$ 全部是有理数，声称得到矛盾。
+
+\noindent\textbf{评析}\quad 这是错误的反设。正确地否定蕴含，必须\emph{保留前提}「至少一个两两之和无理」，同时否定结论「$a,b,c$ 全为有理数」。而若 $a,b,c$ 全是有理数，则三个两两之和也全为有理数，与保留的前提矛盾，原命题遂得证。
+
+% --- 原分节 ch07-exercises-a.tex ---
+% 原书第7章习题7.1—7.25，PDF物理210—213页。
+\section*{第 7 章习题}\addcontentsline{toc}{section}{第 7 章习题}
+\begin{enumerate}
+\item[\textbf{7.1}] 已知结论~4.8：对整数 $a,b$，$3\mid ab$ 当且仅当 $3\mid a$ 或 $3\mid b$。利用这一事实证明：若整数 $m$ 满足 $10\mid m$ 且 $12\mid m$，则 $60\mid m$。
+
+\item[\textbf{7.2}] 设 $a,b,m\in\mathbb Z$，$m\ge2$，且 $a\equiv b\pmod m$。
+（a）由结论~4.11 可知，若 $c\equiv d\pmod m$，则 $ac\equiv bd\pmod m$。证明 $a^2\equiv b^2\pmod m$ 以及 $a^3\equiv b^3\pmod m$；
+（b）是否一定有 $a^2\equiv b\pmod m$？
+（c）证明对每个正整数 $n$ 都有 $a^n\equiv b^n\pmod m$；
+（d）利用（c）证明对每个正整数 $n$，$8\mid(3^{2n}-1)$；
+（e）由结论~4.6（b），若 $x$ 为奇整数，则 $8\mid(x^2-1)$。利用这一事实重新证明（d）。
+
+\item[\textbf{7.3}] （a）设整数 $m$ 为四个连续整数的乘积。证明 $m+1$ 是完全平方数，即存在 $k\in\mathbb Z$ 使 $m+1=k^2$。
+（b）证明对每个正整数 $n$，$n(n+1)$ 与 $n(n+2)$ 都不是完全平方数。
+（c）证明三个连续整数的乘积一定被 $6$ 整除，但未必被 $9$ 整除。它在什么条件下能被 $12$ 整除？
+
+\item[\textbf{7.4}] 设 $a,b\in\mathbb N$。证明：若 $a+b$ 为偶数，则存在非负整数 $x,y$ 使 $x^2-y^2=ab$。
+
+\item[\textbf{7.5}] 由结论~4.6（b），奇整数 $a$ 满足 $a^2\equiv1\pmod8$。利用此结论证明：若 $b$ 为奇整数，则对每个正整数 $n$，
+\[
+b^{2^n}\equiv1\pmod{2^{n+2}}.
+\]
+
+\item[\textbf{7.6}] 习题~4.90 证明：对正实数 $a,b,c,d$，若 $a\ge b$ 且 $c\ge d$，则 $ac\ge bd$。
+（a）利用此性质证明：若正实数 $a\ge b$，则 $\sqrt a\ge\sqrt b$；
+（b）不使用该性质，另证同一结论。
+
+\item[\textbf{7.7}] （a）设偶整数 $m=2k$，其中 $k\in\mathbb Z$。证明：若整数 $a,b$ 满足 $a+b\ge m$，则 $a\ge k$ 或 $b\ge k+1$。
+（b）设 $m=3k$，其中 $k\in\mathbb N$。证明：若 $a,b,c\in\mathbb N$ 且 $a+b+c\ge m$，则 $a\ge k$、$b\ge k$ 或 $c\ge k+2$ 至少一个成立。
+（c）集合 $S$ 由 $20$ 个正整数组成，其元素和为偶整数。证明以下四种情况至少有一种：至少有 $4$ 个元素模 $4$ 同余于 $0$；至少有 $5$ 个元素模 $4$ 同余于 $1$；至少有 $7$ 个元素模 $4$ 同余于 $2$；至少有 $8$ 个元素模 $4$ 同余于 $3$。
+
+\item[\textbf{7.8}] （a）用文字表达以下命题：
+\[
+\forall n\in\{3,4,5,\ldots\},\ \exists a_1,\ldots,a_n\in\mathbb N,\quad
+a_1<a_2<\cdots<a_n,\qquad
+\frac1{a_1}+\frac1{a_2}+\cdots+\frac1{a_n}=1.
+\]
+（b）用文字表达（a）的否定；（c）（a）和（b）中恰有一个命题为真。判定真命题，并给出证明。
+
+\item[\textbf{7.9}] 证明：对每个能被 $8$ 整除的正整数 $m$，存在两个相差 $m$ 的正整数 $a,b$，使 $ab$ 是完全平方数。
+
+\item[\textbf{7.10}] 数列 $\{a_n\}$ 由 $a_1=7$ 和
+$a_n=4a_{n-1}-9$（$n\ge2$）递归定义。猜测 $a_n$ 的通项公式，并证明它对每个正整数 $n$ 成立。
+
+\item[\textbf{7.11}] 三元组 $(3,4,5)$、$(5,12,13)$、$(7,24,25)$ 都满足 $a^2+b^2=c^2$，称为\emph{勾股数三元组}；这样的三元组有无穷多个。
+（a）证明：对每个不小于 $3$ 的奇整数 $a$，存在偶整数 $b$，使 $(a,b,b+1)$ 为勾股数三元组。
+（b）证明：对每个不小于 $3$ 的奇整数 $a$ 及正整数 $n$，存在 $n$ 个正偶整数 $b_1,\ldots,b_n$，使
+\[
+a^2+b_1^2+\cdots+b_n^2=c^2
+\]
+对某个正整数 $c$ 成立。
+
+\item[\textbf{7.12}] 用归纳法证明：对每个非负整数 $n$，
+\[
+11^n\equiv1\pmod8\quad\text{或}\quad11^n\equiv3\pmod8.
+\]
+
+\item[\textbf{7.13}] 证明：对任意整数 $a,b,c$，在 $a+b$、$a+c$、$b+c$ 三个整数中，奇数的个数一定是偶数。
+
+\item[\textbf{7.14}] 评析下述证明。
+\noindent\textbf{命题}\quad 若整数 $x$ 满足 $3\mid(x-5)$，则 $3\mid(7x-2)$。
+\noindent\textbf{声称的证明}\quad 整数 $x=5$ 满足 $3\mid(x-5)$；而当 $x=5$ 时，也有 $3\mid(7x-2)$。
+
+\item[\textbf{7.15}] 评析下述证明。
+\noindent\textbf{命题}\quad 整数 $x,y,z$ 满足 $3x+5y=7z$。若其中至少一个为奇数，则其中至少一个为偶数。
+\noindent\textbf{声称的证明}\quad 反设 $x,y,z$ 没有一个是奇数，也没有一个是偶数，这显然不可能。
+
+\item[\textbf{7.16}] 评析下述归纳证明。
+\noindent\textbf{命题}\quad 整数数列由 $a_1=1,a_2=3,a_3=6$ 和
+\[
+a_n=a_{n-1}+3a_{n-2}+6a_{n-3}\quad(n\ge4)
+\]
+定义，则对所有 $n\ge2$，$3\mid a_n$。
+\noindent\textbf{声称的证明}\quad 因 $a_2=3$，基础步骤成立。假设某 $k\ge2$ 有 $a_k=3x$，则
+\[
+a_{k+1}=a_k+3a_{k-1}+6a_{k-2}
+=3(x+a_{k-1}+2a_{k-2}),
+\]
+故 $3\mid a_{k+1}$。于是由数学归纳法命题成立。
+
+\item[\textbf{7.17}] 评析下述证明。
+\noindent\textbf{命题}\quad 设 $a>0$ 且 $S=\{2^r:r\in\mathbb Q\}$。若 $a\notin S$，则 $\log_2a$ 为无理数。
+\noindent\textbf{声称的证明}\quad 反设 $\log_2a$ 为有理数 $b$，则 $a=2^b$，从而 $a\in S$，矛盾。
+
+\item[\textbf{7.18}] 评析下述证明。
+\noindent\textbf{命题}\quad 设 $a,b,c\in\mathbb Z$。若 $3a+4b$、$5b+6c$ 与 $7c+8a$ 全为奇数，则 $a,b,c$ 全为奇数。
+\noindent\textbf{声称的证明}\quad 反设上述三式并非全为奇数，不妨设 $3a+4b$ 为偶数。则存在整数 $d$ 使
+\[
+3a=2d-4b=2(d-2b).
+\]
+故 $a$ 为偶数，因此 $a,b,c$ 并非全为奇数。
+
+\item[\textbf{7.19}] 评析以下证明。
+\noindent\textbf{命题}\quad 对整数 $a,b,c$，$ab+ac+bc$ 为偶数，当且仅当 $a,b,c$ 中至多一个为奇数。
+\noindent\textbf{声称的证明}\quad 分四种情形：三个都偶时，三个乘积都偶，和偶；恰一个奇时，三个乘积仍都偶；恰两个奇时，恰一个乘积奇，其余偶，和奇；三个都奇时，三个乘积均奇，和奇。所以双条件命题成立。
+
+\item[\textbf{7.20}] 结论~6.5 证明：对每个正整数 $n$，
+\[
+1^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6.
+\]
+评析下述证明。
+\noindent\textbf{命题}\quad 对所有整数 $n\ge3$，
+\[
+1^2+2^2+\cdots+(n-1)^2<\frac{n^3}{3}-n.
+\]
+\noindent\textbf{声称的证明}\quad 反设对每个整数 $n\ge3$ 都有
+\[
+1^2+\cdots+(n-1)^2\ge\frac{n^3}{3}-n.
+\]
+由平方和公式，
+\[
+\frac{(n-1)n(2n-1)}6\ge\frac{n^3}3-n,
+\]
+整理得到 $n(3n-7)\le0$，于是 $n\le7/3$，矛盾。
+
+\item[\textbf{7.21}] 设 $A,B$ 为非空集合。证明：$A\times B=B\times A$ 当且仅当 $\mathcal P(A)=\mathcal P(B)$。
+
+\item[\textbf{7.22}] 斐波那契数列由 $F_1=F_2=1$、$F_n=F_{n-1}+F_{n-2}$（$n\ge3$）定义。设有理数列 $\{a_n\}_{n\ge0}$ 满足
+\[
+a_0=\frac12,\quad a_1=\frac23,\quad a_n=\frac{a_{n-2}}{a_{n-1}}\ (n\ge2).
+\]
+证明对每个正整数 $n$，
+\[
+a_n=
+\begin{cases}
+\dfrac{3^{F_n}}{2^{F_{n+1}}},&n\text{ 为偶数},\\[5pt]
+\dfrac{2^{F_{n+1}}}{3^{F_n}},&n\text{ 为奇数}.
+\end{cases}
+\]
+
+\item[\textbf{7.23}] 证明：若实数 $r$ 是某个整系数多项式的根，则 $2r$ 也是某个整系数多项式的根。
+\item[\textbf{7.24}] 证明：若实数 $r$ 是某个整系数多项式的根，则 $r/2$ 也是某个整系数多项式的根。
+\item[\textbf{7.25}] 证明对每个非负整数 $n$，
+\[
+5^{2n}+2^{2n}\equiv2^{2n+1}\pmod{21}.
+\]
+\end{enumerate}
+
+% --- 原分节 ch07-exercises-b.tex ---
+% 第7章习题7.26—7.50；原书印刷196—199页
+\begin{enumerate}
+\item[\textbf{7.26}] 对整数 $n$，证明 $n+1$ 与 $n^2+3$ 奇偶性相同。
+
+\item[\textbf{7.27}] 证明：存在正整数 $n$ 使整数 $m=n(n+1)/2$，当且仅当 $8m+1$ 是完全平方数（即 $8m+1=t^2$，某个 $t\in\mathbb N$）。
+
+\item[\textbf{7.28}] 根据结论~4.8，若 $a,b\in\mathbb N$ 且 $3\mid ab$，则 $3\mid a$ 或 $3\mid b$。设 $a,n$ 为正整数。证明：
+（a）若 $3\mid a^n$，则 $3\mid a$；
+（b）若 $3\mid a^n$，则 $3^n\mid a^n$。
+
+\item[\textbf{7.29}] 证明不存在奇整数 $a,b$ 满足 $a\equiv b\pmod4$ 且 $4\mid(3a+5b)$。
+
+\item[\textbf{7.30}] 证明存在两两不同的整数 $a,b,c\ge2$，使
+\[
+a\equiv b\pmod c,\qquad b\equiv c\pmod a,\qquad
+a+c\equiv0\pmod b.
+\]
+
+\item[\textbf{7.31}] （a）证明存在一个十位整数
+$a=\overline{a_{10}a_9\cdots a_1}$，十个数字两两不同，且对 $1\le k\le10$，$k$ 整除由最后 $k$ 个数字组成的数 $\overline{a_ka_{k-1}\cdots a_1}$。
+（b）证明存在一个十位整数 $b=\overline{b_1b_2\cdots b_{10}}$，十个数字两两不同，且对 $1\le k\le10$，$k$ 整除由最前面 $k$ 个数字组成的数 $\overline{b_1b_2\cdots b_k}$。
+（c）四位整数 $2468$ 的四个数字互不相同，首、尾一位数字被 $1$ 整除，首、尾两位组成的数 $24,68$ 都被 $2$ 整除，首、尾三位组成的数都被 $3$ 整除，整个数被 $4$ 整除。是否存在满足类似性质的五位整数？
+
+\item[\textbf{7.32}] 设 $S=\{1,2,3,4,5,6\}$。证明存在由 $S$ 的五个子集组成的集合族 $\mathcal T$，使得对任意 $A,B\in\mathcal T$，恰好存在一个 $C\in\mathcal T$ 满足
+\[
+|A\cap C|=|B\cap C|=1.
+\]
+
+\item[\textbf{7.33}] 结论~3.16 表明，对于整数 $a,b$，
+$a+b\equiv0\pmod2$ 当且仅当 $a\equiv b\pmod2$。设 $a,b,c\in\mathbb Z$。证明：
+\[
+a+b+c\equiv0\pmod3
+\]
+当且仅当 $a,b,c$ 中任意两个都模 $3$ 同余，或者任意两个都不同余。
+
+\item[\textbf{7.34}] 正整数三元组 $(a,b,c)$ 若满足 $a^2+b^2=c^2$，称为勾股数三元组。因此
+$(a/c)^2+(b/c)^2=1$。
+（a）若实数 $u,v$ 满足 $u^2+v^2=1$，证明
+\[
+(u+v)^2+(u-v)^2=2.
+\]
+（b）结论~5.30 说明 $x^2+y^2=3$ 无有理数解。证明 $x^2+y^2=2$ 有无穷多个有理数解。
+（c）方程 $x^2+y^2=4$ 有多少组有理数解？
+
+\item[\textbf{7.35}] 对所有整数 $n\ge4$，证明 $n!>n^2$。
+
+\item[\textbf{7.36}] 一间办公室有两张桌子，称为桌1、桌2。开始时桌1上放着 $n$ 张卡片，每张卡片背面写着一个正有理数。从桌1随机抽取 $k$ 张放到桌2，将这 $k$ 张卡片翻过来，把卡上的数各乘以 $\sqrt2$ 后再翻回去。随后把这 $k$ 张卡片全部放回桌1并洗牌。再次随机抽取 $k$ 张放到桌2，将卡上的数各乘以 $\sqrt2$，但这次让卡片留在桌2。设此时桌1有 $a_1$ 张卡片写着无理数，桌2有 $a_2$ 张卡片写着无理数。以下哪一项正确？
+（1）$a_1<a_2$；（2）$a_1=a_2$；（3）$a_1>a_2$；（4）无法确定二者的任何大小关系。
+
+\item[\textbf{7.37}] 下面给出一段证明。它证明了什么结论？采用了什么证明方法？
+\begin{quote}
+若 $3x+5y$ 为奇数，则 $3x+5y=2z+1$，其中 $z\in\mathbb Z$。于是
+\[
+7x-11y=(3x+5y)+(4x-16y)=2(z+2x-8y)+1,
+\]
+也是奇数。反过来，若 $7x-11y=2w+1$ 为奇数，则
+\[
+3x+5y=(7x-11y)+(-4x+16y)=2(w-2x+8y)+1,
+\]
+也为奇数。
+\end{quote}
+
+\item[\textbf{7.38}] 下面给出一段证明。它证明了什么结论？采用了什么证明方法？
+\begin{quote}
+反设存在整数 $a,b$ 使 $a^2-4b^2=2$。$a$ 不可能是奇数，否则 $a^2$ 和 $a^2-4b^2$ 都是奇数，不能等于 $2$。于是 $a=2c$，其中 $c\in\mathbb Z$，并有
+\[
+a^2-4b^2=4(c^2-b^2)=2.
+\]
+这意味着 $4\mid2$，矛盾。
+\end{quote}
+
+\item[\textbf{7.39}] 证明多项式方程 $x^3-3x+1=0$ 存在三个不同的实数解。
+
+\item[\textbf{7.40}] 证明：不存在整数 $a$ 同时满足
+\[
+a\equiv17\pmod{35},\qquad2a\equiv43\pmod{49}.
+\]
+
+\item[\textbf{7.41}] 已知对任意正整数 $n$，
+\[
+\sum_{i=1}^ni=\frac{n(n+1)}2.
+\]
+评析下面试图证明另一个公式的归纳论证。
+\begin{quote}
+\textbf{命题：}对每个正整数 $n$，
+\[
+\sum_{i=1}^ni=\frac{(2n+1)^2}{8}.
+\]
+\textbf{声称的证明：} $n=1$ 时等式成立。设对某 $k\ge1$ 有
+$\sum_{i=1}^ki=(2k+1)^2/8$，则
+\begin{align*}
+\sum_{i=1}^{k+1}i&=\frac{(2k+1)^2}{8}+(k+1)\\
+&=\frac{4k^2+4k+1+8(k+1)}8\\
+&=\frac{(2k+3)^2}{8},
+\end{align*}
+故由归纳法得证。
+\end{quote}
+
+\item[\textbf{7.42}] 评析下述证明。
+\begin{quote}
+\textbf{命题：}对所有正整数 $n$，任何含 $n$ 个实数的集合，其全部元素相等。
+
+\textbf{声称的证明：}对 $n$ 归纳。$n=1$ 时显然成立。假设任意 $k$ 元实数集合中的数全都相等。任取 $S=\{a_1,\ldots,a_{k+1}\}$，设
+\[
+S_1=\{a_1,\ldots,a_k\},\quad
+S_2=\{a_2,\ldots,a_{k+1}\}.
+\]
+由归纳假设，$S_1$ 内全部元素相等，$S_2$ 内也全部相等。于是 $a_1=\cdots=a_k=a_{k+1}$，归纳得证。
+\end{quote}
+
+\item[\textbf{7.43}] 评析下述强归纳法证明。
+\begin{quote}
+\textbf{命题：}对每个非负整数 $n$，$e^n=1$。
+
+\textbf{声称的证明：} $e^0=1$。假设 $0\le i\le k$ 时 $e^i=1$。则
+\[
+e^{k+1}=\frac{e^ke^k}{e^{k-1}}=\frac{1\cdot1}{1}=1.
+\]
+所以对一切 $n\ge0$ 都成立。
+\end{quote}
+
+\item[\textbf{7.44}] 证明：若实数 $a$ 对\emph{每个}正实数 $r$ 均满足 $|a|<r$，则 $a=0$。
+
+\item[\textbf{7.45}] 阅读下面证明，说明它证明什么结论、采用什么证明方法。
+\begin{quote}
+$n=0$ 时，$3^0+1=2\ge1^2$。设对非负整数 $k$ 有 $3^k+1\ge(k+1)^2$。如果 $k=0$，则 $3^1+1=4=2^2$。以下设 $k\ge1$。于是
+\begin{align*}
+3^{k+1}+1&=3\cdot3^k+1
+\ge3[(k+1)^2-1]+1\\
+&=3k^2+6k+1\\
+&=(k^2+4k)+(2k^2+2k)+1\\
+&\ge(k^2+4k)+2+2+1\\
+&\ge(k+2)^2.
+\end{align*}
+\end{quote}
+
+\item[\textbf{7.46}] 评析下述归纳证明。
+\begin{quote}
+\textbf{命题：}若 $a_1,\ldots,a_n$ 为实数，且 $a_1a_2\cdots a_n=0$，则至少存在 $1\le i\le n$ 使 $a_i=0$。
+\textbf{声称的证明：} $n=1$ 时显然。假设命题对 $k$ 个实数成立。若 $b_1b_2\cdots b_{k+1}=0$，则
+$(b_1\cdots b_k)b_{k+1}=0$。因此 $b_1\cdots b_k=0$ 或 $b_{k+1}=0$。第一种情形由归纳假设得某个 $1\le i\le k$ 满足 $b_i=0$；第二种情形已得 $b_{k+1}=0$。归纳完成。
+\end{quote}
+
+\item[\textbf{7.47}] 评析下面的证明。
+\begin{quote}
+\textbf{命题：}若整数 $n\ge10$，则 $n^3\ge100+9n^2$。
+
+\textbf{声称的证明：}当 $n=10$ 时，
+$n^3=1000=100+9\cdot10^2$。一般地，待证式等价于
+$n^2(n-9)\ge100$。因为 $n\ge10$，有 $n^2\ge100$ 且 $n-9\ge1$，故 $n^2(n-9)\ge100$。
+\end{quote}
+
+\item[\textbf{7.48}] 已知 $3+4>5$ 且 $3^2+4^2=5^2$。证明对所有整数 $n\ge3$，
+\[
+3^n+4^n<5^n.
+\]
+
+\item[\textbf{7.49}] 数列满足 $a_1=1$，且对每个整数 $n\ge2$，
+\[
+a_n=\frac{n-1}{n}a_{n-1}.
+\]
+证明对每个正整数 $n$，$a_n=1/n$。
+
+\item[\textbf{7.50}] 对四个正实数 $a,b,c,d$，有
+\[
+\sqrt{a^2+b^2+c^2+d^2}<a+b+c+d.
+\]
+例如 $a=1,b=c=2,d=4$ 时，右边为 $9$，左边为 $5$。
+（a）证明该严格不等式对任意四个正实数成立；
+（b）证明
+\[
+a+b+c+d\le2\sqrt{a^2+b^2+c^2+d^2},
+\]
+并证明等号成立当且仅当 $a=b=c=d$。
+\end{enumerate}
+
+原著第 7 章配套演示材料：\url{https://goo.gl/7ysHA3}。
+
