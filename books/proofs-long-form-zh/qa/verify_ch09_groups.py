@@ -4,6 +4,7 @@ No bounded computation substitutes for general proofs or LaTeX visual review.
 """
 from itertools import permutations, product
 from pathlib import Path
+from source_fragments import original_text, check_consolidated
 import re
 
 BASE = Path(__file__).resolve().parent.parent
@@ -14,7 +15,7 @@ FIGURE = BASE/"figures"/"ch09-group-triangles.tex"
 def source_structure():
     combined=""
     for path in [*SECTION,FIGURE]:
-        s=path.read_text(encoding="utf8")
+        s=path.read_text(encoding="utf8") if path==FIGURE else original_text(path.name)
         combined+=s
         stack=[]
         for how,name in re.findall(r"\\(begin|end)\{([A-Za-z*]+)\}",s):
@@ -29,8 +30,10 @@ def source_structure():
     assert all(x in combined for x in ("\\mathrm{GL}_2",r"\mathbb Z_6",
         r"\circ",r"\underbrace"))
     main=(BASE/"main.tex").read_text(encoding="utf8")
-    assert r"\input{chapters/ch09-group-1.tex}" in main
-    assert r"\input{chapters/ch09-group-2.tex}" in main
+    check_consolidated(9)
+    assert main.count(r"\input{chapters/ch09.tex}") == 1
+    assert r"\input{chapters/ch09-group-1.tex}" not in main
+    assert r"\input{chapters/ch09-group-2.tex}" not in main
     print("Group source structure, labels and six TikZ triangles: OK")
 
 def compose(p,q):

@@ -5,24 +5,26 @@ Finite tests are evidence, not substitutes for proofs of infinite theorems.
 from collections import defaultdict
 from itertools import product
 from pathlib import Path
+from source_fragments import original_text, check_consolidated
 import re
 
 BOOK = Path(__file__).resolve().parent.parent
-PARTS = [BOOK/"chapters"/"ch09.tex"]
 EXPECTED_PARTS = ["ch09-1.tex","ch09-2.tex","ch09-3.tex","ch09-exercises-1.tex","ch09-exercises-2.tex"]
+PARTS = [BOOK/"chapters"/name for name in EXPECTED_PARTS]
 FIG = BOOK/"figures"/"ch09-ex35.tex"
 
 def check_source():
-    text = "\n".join(p.read_text(encoding="utf8") for p in PARTS)
+    check_consolidated(9)
+    text = "\n".join(original_text(p.name) for p in PARTS)
     for file in [*PARTS, FIG]:
-        s = file.read_text(encoding="utf8")
+        s = file.read_text(encoding="utf8") if file == FIG else original_text(file.name)
         stack = []
         for kind,name in re.findall(r"\\(begin|end)\{([A-Za-z*]+)\}",s):
             if kind=="begin":stack.append(name)
             else:
                 assert stack and stack.pop()==name, (file,name)
         assert not stack,(file,stack)
-    assert re.findall(r"(?m)^% --- 原分节：(ch09-[^\n]+[.]tex) ---$", text) == EXPECTED_PARTS
+    # check_consolidated(9) above validates all seven original markers.
     assert len(re.findall(r"\\begin\{qexercise\}",text))==36
     names=("definition","example","theorem","notation","lemma","proposition","note")
     count=sum(len(re.findall(r"\\begin\{"+name+r"\}",text)) for name in names)
@@ -94,7 +96,7 @@ def check_source_corrections_and_figures():
         assert fragment in s,fragment
     # Exercise 9.8: relation on N should use N not Z as its diagonal.
     # Exercise 9.18: b in C undefined, correct original intent is b in Q.
-    body="\n".join(p.read_text(encoding="utf8") for p in PARTS)
+    body="\n".join(original_text(p.name) for p in PARTS)
     assert "a\\in\\mathbb Z" in body
     assert "b\\in C" in body
     print("Source error markers and six exact relation diagrams: OK")
