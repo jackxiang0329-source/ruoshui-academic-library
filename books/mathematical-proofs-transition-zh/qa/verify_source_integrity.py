@@ -589,7 +589,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
 
     def test_original_fill_in_exercise_and_index_page_notices(self):
         source = (
-            BOOK / "chapters/ch12-supplemental-exercises.tex"
+            BOOK / "chapters/ch12.tex"
         ).read_text(encoding="utf-8")
         self.assertIn(r"\textbf{结论（填空）}", source)
         self.assertIn(r"\textbf{证明（填空）}", source)
