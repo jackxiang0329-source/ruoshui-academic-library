@@ -2,7 +2,7 @@
 
 📚 **[数学译著中英双语目录（按中文书名、作者、学科查找）](CATALOG.md)**｜[图书元数据](books/catalog.json)
 
-**旧译稿迁移提示（2026-10-27）**：从 `math-book-translations` 导入的 **14 本历史图书仅位于 [迁移工作分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) / [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40)，未合并 `main`**。请看 [14 本逐书入口、696/714 文件核验及 18 份历史 PDF/ZIP 缺件说明](docs/legacy-books-branch-status.md)。不应误认为这些作品已被删除，也不能将草稿迁移标为出版验收完成。
+**历史译稿恢复公告（2026-10-27）**：已将 `math-book-translations` 的 **14 本历史译稿恢复至私有主分支 `main`**，与原有 10 本合计 **24 本**。可查看 [统一书目](CATALOG.md) 和 [696/714 原始文件 SHA 核验、18 份 PDF/ZIP 缺件与恢复说明](docs/legacy-books-branch-status.md)。14 本仍全部保留 `.migration-pending`，不代表数学、编译或版权验收通过；[历史迁移分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) 和 [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40) 保留用于溯源，但请勿直接以旧分支覆盖最新 `main`。
 
 书目索引含现有译著的中英文书名、原著作者、内容简介、翻译与质检进度、源码和 PDF/PR 链接。新书录入 `books/catalog.json` 后运行 `python3 scripts/update_book_catalog.py` 更新目录；独立 CI 检查索引与图书文件夹的一致性。
 
