@@ -2,7 +2,7 @@
 
 原著：Gary Chartrand、Albert D. Polimeni、Ping Zhang，*Mathematical Proofs: A Transition to Advanced Mathematics*，第四版，Pearson，2018（ISBN 9780134746753）。
 
-本项目只保存中文研读翻译及可复编源码，不上传用户提供的622页受版权保护的原书PDF，不表示取得对外发行授权。采用仓库官方 ElegantBook 4.7（2026-05-01）中文适配类文件，A4、XeLaTeX，固定构图的原创 TikZ 矢量封面（见 [封面源码](cover-design.tex)，不依赖外部图片）。构建：`latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`，或由 GitHub Actions 编译并在私有 Release/Artifact 中提供PDF。
+本项目第1、2章历史分片已合并为 `chapters/ch01.tex` 与 `chapters/ch02.tex`，保留原正文与章节内节次，并以 Git 历史追溯旧文件。本项目只保存中文研读翻译及可复编源码，不上传用户提供的622页受版权保护的原书PDF，不表示取得对外发行授权。采用仓库官方 ElegantBook 4.7（2026-05-01）中文适配类文件，A4、XeLaTeX，固定构图的原创 TikZ 矢量封面（见 [封面源码](cover-design.tex)，不依赖外部图片）。构建：`latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`，或由 GitHub Actions 编译并在私有 Release/Artifact 中提供PDF。
 
 详见 [进度台账](progress.md)、[质检记录](quality-check.md) 和 [统一术语](terminology.md)。
 

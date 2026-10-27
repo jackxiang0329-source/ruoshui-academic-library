@@ -90,7 +90,15 @@ class MathematicalProofsSourceQA(unittest.TestCase):
     def test_all_main_and_nested_topic_inputs_exist_and_are_unique(self):
         main = source_lines((BOOK / "main.tex").read_text(encoding="utf-8"))
         inputs = TEX_INPUT.findall(main)
-        self.assertGreaterEqual(len(inputs), 140, "unexpectedly short main file")
+        # Source files may be merged; guard chapter coverage rather than fragment count.
+        self.assertGreaterEqual(len(inputs), 22, "main entrypoint unexpectedly truncated")
+        chapter_count = sum(
+            len(re.findall(r"\\chapter\{", source_lines(
+                (BOOK / name).read_text(encoding="utf-8")
+            )))
+            for name in inputs if (BOOK / name).is_file()
+        )
+        self.assertGreaterEqual(chapter_count, 20, "one or more book chapters missing")
         self.assertEqual(len(inputs), len(set(inputs)), "duplicate top-level inputs")
         topic = source_lines(
             (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
