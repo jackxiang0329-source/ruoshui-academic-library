@@ -59,7 +59,7 @@
 
 ## 原著参考文献、索引与作者简介
 
-英文原版PDF第275—288页的14页书后内容已完成：88条参考文献逐条保留原文出版信息并附中文题名译释，见 `backmatter/references-01.tex`—`references-03.tex`；七页索引390个条目/子条目译为中文，并保留英文原版印刷页码，见 `backmatter/index-01.tex`—`index-07.tex`；两位作者简介全文见 `backmatter/about-authors.tex`。以上11份文件已在 `main.tex` 的 `\backmatter` 中依原书顺序接入。结构核验脚本为 `python3 qa/verify_backmatter.py`。
+英文原版PDF第275—288页的14页书后内容已完成：88条参考文献逐条保留原文出版信息并附中文题名译释，已合并为 `backmatter/references.tex`（保留3段原始页组标记）；七页索引390个条目/子条目译为中文，保留英文原版印刷页码，已合并为 `backmatter/index.tex`（保留7段原始页组标记）；两位作者简介见 `backmatter/about-authors.tex`。以上3份文件已在 `main.tex` 的 `\backmatter` 中依原书顺序接入。结构核验脚本为 `python3 qa/verify_backmatter.py`。
 
 **重要**：索引保留2015年英文原著的印刷页码，不是中文版重排后的页码。前言、十章正文与全部挑战题、129道解答及书后文字初译虽已全部入库，但多幅原著复杂插图和解答图仍未完整复绘，整书三轮XeLaTeX、PDF逐页审校与出版级索引重建仍须后续严格质检。
 

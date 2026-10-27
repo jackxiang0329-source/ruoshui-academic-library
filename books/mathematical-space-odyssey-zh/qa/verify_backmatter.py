@@ -48,7 +48,11 @@ def scan():
     source_names=[f"references-{i:02d}.tex" for i in range(1,4)] + [f"index-{i:02d}.tex" for i in range(1,8)] + ["about-authors.tex"]
     for filename,text in zip(source_names,ref_text+idx_text+[bio]):
         assert "TODO" not in text and "**" not in text
-        assert text.count(r"\begin{") == text.count(r"\end{"),filename
+    # An original page may begin an environment that closes on a later page.
+    # Check balance on the new whole-file sources, not separately per PDF page.
+    for file in files:
+        data=file.read_text(encoding="utf-8")
+        assert data.count(r"\begin{") == data.count(r"\end{"),file
     refs="\n".join(ref_text)
     assert "Loomis" in refs and "Whitney" in refs
     assert "Loyd" in refs and "Tuckerman" in refs and "Shephard" in refs
