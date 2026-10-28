@@ -17,3 +17,7 @@
 - `content.tex` 原 75 条实物章节和前后编排输入改为 21 条：前言与记号四个文件、十五个章节、参考文献和索引；`main.tex` 及 `精进数学分析能力.tex` 不修改。前 8 章理论题目、后 7 章解答的原始上下文顺序保留。
 - 新增 `qa/verify_consolidated_chapters.py`：验证原始 69 片段映射、67 个合并后旧片段的来源标记、15 个单一章标题、TeX 环境开闭数、引用目标与旧文件删除以及主编译入口；可运行 `python3 qa/verify_consolidated_chapters.py`。这只是结构静态检查，不等于内容翻译校勘或 PDF 终验。
 - 当前仓库 TeX 数量从原 78 减至 24；历史上 `83/84` 原文件 SHA 的迁移基线仍由原 `main` 保存。新整理分支是源结构重构，不能再将当前字节 SHA 与旧未整理源的 SHA 当作一致。保留 `.migration-pending`，待人工检查、真实 XeLaTeX 两遍排版和版权授权审查完成后才能发布。
+
+## 2026-10-28：卷首与书末无损合订
+
+四份连续卷首 TeX 合并为 `chapters/frontmatter-combined.tex`，两份书末参考文献／索引合并为 `chapters/backmatter-combined.tex`。本书 TeX 由24份减至20份；`content.tex` 的直接 `\input` 由21处减至17处。六份原文件 UTF-8 原文、原Git blob SHA与编排顺序均完整保存；15章正文和旧67段正文归档不变。原 `qa/verify_consolidated_chapters.py` 扩展六份归档的 SHA 检查；不意味着数学终审、XeLaTeX或PDF已通过。`.migration-pending` 继续保留。

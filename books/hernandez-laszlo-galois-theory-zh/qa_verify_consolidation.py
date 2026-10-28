@@ -10,6 +10,7 @@ No access to the original copyrighted PDF is needed.
 from pathlib import Path
 import argparse
 import re
+import hashlib
 import subprocess
 
 ROOT = Path(__file__).resolve().parent
@@ -56,15 +57,14 @@ def audit(compare_baseline: bool = False) -> None:
     active_inputs = re.findall(r"\\input\{([^}]+)\}", main)
     expected_inputs = [
         "publication-style.tex", "cover-design.tex",
-        "frontmatter/publication.tex", "frontmatter/preface.tex",
-        "frontmatter/prologue.tex",
+        "frontmatter/frontmatter-combined.tex",
         *(f"chapters/ch{k:02}.tex" for k in range(1, 14)),
         "backmatter/references.tex", "backmatter/index.tex",
     ]
     assert active_inputs == expected_inputs, (
         "Unexpected TeX module ordering", active_inputs
     )
-    assert len(active_inputs) == len(set(active_inputs)) == 20
+    assert len(active_inputs) == len(set(active_inputs)) == 18
     for path in expected_inputs:
         assert (ROOT / path).is_file(), path
 
@@ -97,6 +97,26 @@ def audit(compare_baseline: bool = False) -> None:
                     )
                 count += 1
 
+    archived = (
+        ("publication.tex", "9b0f8f1da49637b36648165e524ef5145aa222bc"),
+        ("preface.tex", "0d66040bb6113966c52b25b37f73e2e1edb90e85"),
+        ("prologue.tex", "8340fa085f2e673acb1390a8c9f3e64ad19c8a66"),
+    )
+    frontmatter = (ROOT / "frontmatter" / "frontmatter-combined.tex").read_bytes()
+    cursor = -1
+    for name, sha in archived:
+        begin = (f"% === BEGIN ARCHIVED SOURCE frontmatter/{name} SHA {sha} ===\n").encode()
+        end = (f"% === END ARCHIVED SOURCE frontmatter/{name} ===\n").encode()
+        assert frontmatter.count(begin) == frontmatter.count(end) == 1, name
+        start = frontmatter.index(begin) + len(begin)
+        stop = frontmatter.index(end, start)
+        assert start > cursor and stop > start, name
+        source = frontmatter[start:stop]
+        digest = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+        assert digest == sha, ("frontmatter Git SHA differs", name)
+        assert not (ROOT / "frontmatter" / name).exists(), name
+        cursor = stop + len(end)
+
     assert count == 44, count
     assert (ROOT / "chapters/ch01.tex").is_file()
     if compare_baseline:
@@ -105,7 +125,7 @@ def audit(compare_baseline: bool = False) -> None:
             content = (ROOT / relative).read_text(encoding="utf-8")
             assert content == old_git_text(relative), relative
     print("PASS: 42 historical chapter fragments -> 12 chapters; "
-          "2 original index files -> 1; 20 ordered main inputs")
+          "2 original index files -> 1; 18 ordered main inputs")
     if compare_baseline:
         print("PASS: all 44 former text fragments match historical Git")
     print("NOTICE: static audit, not math, translation or PDF acceptance")

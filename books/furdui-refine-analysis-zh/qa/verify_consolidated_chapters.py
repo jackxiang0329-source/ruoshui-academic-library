@@ -6,9 +6,42 @@ All 67 other historic source sections can be recovered by BEGIN/END markers.
 """
 from pathlib import Path
 import re
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ROOT / "chapters"
+
+ARCHIVE_GROUPS = {
+    "frontmatter-combined.tex": (
+        ("frontmatter.tex", "fac1c478ce96ef24844d8d8313d1eaf1fa5a951e"),
+        ("translator.tex", "0fafb4021c545059ae7633bc1ec782f68f45dee1"),
+        ("preface.tex", "66cd3a00f29ccef9c7de641d424ba6e6dd9e41ed"),
+        ("notations.tex", "6e454cbca6a27c6b9d4e325dc1b199ac42045725"),
+    ),
+    "backmatter-combined.tex": (
+        ("references.tex", "f5bd5f7762646cf92d844d9fd3ab2efa9bb96db0"),
+        ("index.tex", "94f53333b94f366df0714ca31c230d33462de05e"),
+    ),
+}
+
+def verify_archived_sources() -> None:
+    """Verify Git blob SHA-1 of 6 archived files and their exact relative order."""
+    for bundle, originals in ARCHIVE_GROUPS.items():
+        body = (CHAPTERS / bundle).read_bytes()
+        cursor = -1
+        for name, sha in originals:
+            begin = (f"% === BEGIN ARCHIVED SOURCE chapters/{name} SHA {sha} ===\n").encode()
+            end = (f"% === END ARCHIVED SOURCE chapters/{name} ===\n").encode()
+            assert body.count(begin) == body.count(end) == 1, name
+            start = body.index(begin) + len(begin)
+            stop = body.index(end, start)
+            assert start > cursor and stop > start, ("order", name)
+            source = body[start:stop]
+            digest = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+            assert digest == sha, ("source Git blob mismatch", name)
+            assert not (CHAPTERS / name).exists(), ("old source exists", name)
+            cursor = stop + len(end)
+
 
 GROUPS = {
     "ch10.tex": ("ch10.tex", "ch10b.tex", "ch10c.tex"),
@@ -47,16 +80,15 @@ def check() -> None:
     assert r"\input{content.tex}" in standalone
 
     expected = [
-        "frontmatter.tex", "translator.tex", "preface.tex",
-        "notations.tex",
+        "frontmatter-combined.tex",
         *(f"ch{i:02}.tex" for i in range(1, 16)),
-        "references.tex", "index.tex",
+        "backmatter-combined.tex",
     ]
     actual = re.findall(
         r"(?m)^\s*\\input\{chapters/([^}]+)\}", content
     )
     assert actual == expected, ("chapter order or missing input", actual)
-    assert len(actual) == len(set(actual)) == 21
+    assert len(actual) == len(set(actual)) == 17
     assert len(GROUPS) == 15
     assert sum(map(len, GROUPS.values())) == 69
 
@@ -83,6 +115,8 @@ def check() -> None:
             assert r"\endinput" not in original, name
             fragments += 1
 
+    verify_archived_sources()
+
     # Catch duplicate labels introduced by misplaced or repeated sections,
     # without claiming there were none in the pre-consolidated translation.
     assert fragments == 67, fragments
@@ -90,7 +124,7 @@ def check() -> None:
     for name in expected:
         assert (CHAPTERS / name).is_file(), name
     print("PASS: 69 original chapter segments -> 15 chapter sources; "
-          "67 marked fragments, 21 ordered TeX inputs")
+          "67 marked fragments, 17 ordered TeX inputs")
     print("NOTICE: static source audit only; no mathematical or XeLaTeX/PDF signoff")
 
 

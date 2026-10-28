@@ -87,8 +87,32 @@ for (const file of ['main.tex', ...inputs]) {
     indexed += (s.match(/\\index\{[^}]+\}/g) || []).length;
   }
 }
-if (inputs.length !== 20) errors.push('expected 20 connected inputs after per-chapter consolidation, found ' + inputs.length);
+if (inputs.length !== 18) errors.push('expected 18 connected inputs after frontmatter consolidation, found ' + inputs.length);
 if (indexed < 30) errors.push('native Chinese index appears incomplete: ' + indexed + ' marks');
+// Protect the precise UTF-8 bytes of three historical frontmatter files.
+const crypto=require('node:crypto');
+const archiveName='frontmatter/frontmatter-combined.tex';
+const archive=fs.readFileSync(path.join(root,archiveName),'utf8');
+let archiveCursor=0;
+for(const [name,sha] of [
+  ['publication.tex','9b0f8f1da49637b36648165e524ef5145aa222bc'],
+  ['preface.tex','0d66040bb6113966c52b25b37f73e2e1edb90e85'],
+  ['prologue.tex','8340fa085f2e673acb1390a8c9f3e64ad19c8a66']
+]){
+  const begin='% === BEGIN ARCHIVED SOURCE frontmatter/'+name+' SHA '+sha+' ===\n';
+  const end='% === END ARCHIVED SOURCE frontmatter/'+name+' ===\n';
+  const start=archive.indexOf(begin,archiveCursor), at=start+begin.length;
+  const stop=archive.indexOf(end,at);
+  if(start<archiveCursor||stop<at||archive.indexOf(begin,start+1)>=0||archive.indexOf(end,stop+1)>=0){
+    errors.push('frontmatter archive marker invalid: '+name);
+    continue;
+  }
+  const source=archive.slice(at,stop);
+  const hash=crypto.createHash('sha1').update('blob '+Buffer.byteLength(source,'utf8')+'\0').update(source,'utf8').digest('hex');
+  if(hash!==sha) errors.push('frontmatter Git SHA differs: '+name);
+  if(fs.existsSync(path.join(root,'frontmatter',name))) errors.push('old frontmatter not removed: '+name);
+  archiveCursor=stop+end.length;
+}
 const result = {
   status: errors.length ? 'fail' : 'pass',
   inputs: inputs.length, filesChecked: reviewedFiles,
