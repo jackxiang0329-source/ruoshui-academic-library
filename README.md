@@ -10,14 +10,14 @@
 
 ## 主分支 TeX 精简实绩（2026-10-28）
 
-按原定“先合订、再合并到主分支、避免碎片化文件”的整理目标，六个按书划分的源码合订 PR 已正式 squash 合并到 `main`。GitHub 主分支完整 Git Tree 已回读核实，仓库全部 TeX **953 → 616（净减少337份）**；这不是仅存在于工作分支的计划数字。
+按原定“先合订、再合并到主分支、避免碎片化文件”的整理目标，六本书的七个源码合订 PR 已正式 squash 合并到 `main`。GitHub 主分支完整 Git Tree 已回读核实，仓库全部 TeX **953 → 613（净减少340份）**；这不是仅存在于工作分支的计划数字。
 
 | 书籍 | 原主分支 TeX | 现主分支 TeX | 已合并 PR |
 |---|---:|---:|---|
 | 《数学太空漫游》 | 212 | 147 | [#43](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/43) |
 | 《应用代数》 | 112 | 22 | [#47](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/47) |
 | 《数学证明：向高等数学过渡》 | 62 | 28 | [#51](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/51) |
-| 《数学小品》 | 100 | 43 | [#52](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/52) |
+| 《数学小品》 | 100 | 40 | [#52](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/52)、[#69](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/69) |
 | 《数学图标》 | 74 | 33 | [#53](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/53) |
 | 《实分析与复分析基础》 | 118 | 68 | [#60](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/60) |
 
