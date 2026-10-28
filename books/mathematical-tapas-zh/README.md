@@ -2,6 +2,10 @@
 
 原著：Jean-Baptiste Hiriart-Urruty，*Mathematical Tapas*, Volume 1（Springer, 2016）与 Volume 2（Springer, 2017）。本仓库为私人研读、翻译及校勘工程；原著受版权保护，**未取得公开出版或商业传播授权**。
 
+## 主分支最新合订状态（2026-10-28）
+
+第一卷卷首四份历史源码已经通过 [PR #69](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/69) 以 squash 方式正式合入 `main`，从4份归并为 `chapters/volume1-original-frontmatter.tex` 一份；原文件名、四个原Git Blob SHA和精确原文段仍可由源码标记恢复，`qa/verify_volume1_frontmatter.py` 的原有 27 类题号索引核验继续有效。因此本书在 `main` 的 TeX **100→40份（累计净减60份）**，与此前PR #52累计完成的100→43形成衔接。原书语义、数学、XeLaTeX/PDF完整验收仍未取得通过证据，不能把源码无损整理等同出版级通过。下文包含较早整理分支的历史进度记载，以本节和 `main` 实际树为准。
+
 ## 当前工程
 
 - **唯一主编译入口**：`main.tex`；两卷合订，ElegantBook 4.7 风格，A4、XeLaTeX；`cover-design.tex` 为 TikZ 原创封面。
