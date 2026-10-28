@@ -71,5 +71,20 @@ class CatalogValidationTests(unittest.TestCase):
             catalog.validate(self.data)
 
 
+    def test_removed_qa_report_path_fails(self):
+        """A merged-away QA report must not remain the catalog target."""
+        self.entry["qa_path"] = "books/sample-math-zh/qa/removed-report.md"
+        with self.assertRaisesRegex(ValueError, "invalid project link"):
+            catalog.validate(self.data)
+
+    def test_render_uses_canonical_repo_and_qa_path(self):
+        """The generated catalog must not emit redirected legacy repo links."""
+        rendered = catalog.render(self.data)
+        self.assertIn("https://github.com/jackxiang0329-source/ruoshui_math_tran/actions", rendered)
+        self.assertIn("ruoshui_math_tran", rendered)
+        self.assertIn("(books/sample-math-zh/quality-check.md)", rendered)
+        self.assertNotIn("github.com/jackxiang0329-source/math_tran/", rendered)
+
+
 if __name__ == "__main__":
     unittest.main()

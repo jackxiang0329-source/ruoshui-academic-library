@@ -1,6 +1,6 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-10-27。本目录只列出 GitHub 私有仓库 `math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-10-27。本目录只列出 GitHub 私有仓库 `ruoshui_math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
 **当前收录：24 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
@@ -48,7 +48,7 @@
 **质检说明：** 已完成上一组六轮专项检查；新一组第1—3轮完成，第4—6轮尚未开始。250组图形的中文版PDF逐像素核对尚未全部完成。
 
 **源文件：** [本书工程](books/math-made-visual-cn/) · [进度台账](books/math-made-visual-cn/progress.md) · [质检记录](books/math-made-visual-cn/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-math-made-visual-cn-latest)
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-math-made-visual-cn-latest)
 **说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
 
 ### 2. 《通俗易懂的高等数学》
@@ -63,8 +63,8 @@
 
 **质检说明：** 六轮成品质检完成；习题数量对应核对不等于612道习题的全部解法均已独立证明，专项复核需继续看最新报告。
 
-**源文件：** [本书工程](books/mooculus-calculus-zh/) · [进度台账](books/mooculus-calculus-zh/README.md) · [质检记录](books/mooculus-calculus-zh/第6轮严格质检报告.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-mooculus-calculus-zh-latest)
+**源文件：** [本书工程](books/mooculus-calculus-zh/) · [进度台账](books/mooculus-calculus-zh/README.md) · [质检记录](books/mooculus-calculus-zh/qa/strict-rounds-1-6.md)
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)
 **说明：** 原著采用CC BY-NC-SA 3.0；请保留仓库中原署名、许可与修订说明。
 
 ### 3. 《四边形的宝库》
@@ -80,8 +80,8 @@
 **质检说明：** 工作分支存在待复绘插图、待核验数学推导和未完成的全书ElegantBook编译；不得把PR进度视为正式Release进度。
 
 **源文件：** [本书工程](books/cornucopia-quadrilaterals-zh/) · [进度台账](books/cornucopia-quadrilaterals-zh/progress.md) · [质检记录](books/cornucopia-quadrilaterals-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/math_tran/releases/tag/book-cornucopia-quadrilaterals-zh-latest)
-**尚未合并的续译：** [工作 PR](https://github.com/jackxiang0329-source/math_tran/pull/5)
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-cornucopia-quadrilaterals-zh-latest)
+**尚未合并的续译：** [工作 PR](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/5)
 **说明：** Release 是 main 的历史构建；第5/6批初译只在未合并的PR #5中，下一断点为原PDF物理第272页。
 
 ### 4. 《证明：一本长篇数学教科书》
@@ -97,7 +97,7 @@
 **质检说明：** 首轮源码与部分数学内容已检查；整书XeLaTeX成品PDF尚未验收。
 
 **源文件：** [本书工程](books/proofs-long-form-zh/) · [进度台账](books/proofs-long-form-zh/progress.md) · [质检记录](books/proofs-long-form-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 当前没有经核实的该书Release；成品PDF须待Actions实际构建通过后提供。
 
 ### 5. 《数学图标：二十个关键图像的探索》
@@ -113,7 +113,7 @@
 **质检说明：** 原著481组图片六批裁切审核覆盖完成，数学挑战题专项已有40道实质补强。本次按出版要求增强纯LaTeX/TikZ蓝金几何封面，扫描20章正文+20份挑战题+20章解答明确草稿残留，清理第1、6章初译类注释；第5章“等轴双曲线”统一为“直角双曲线”，在定义处保留同义词。新增全项目中文出版静态一致性脚本并接入GitHub CI，沿用官方ElegantBook4.7/A4/缺图硬阻断。**未完成完整481图PDF三遍真实编译及逐页出版级视觉/术语/版权终验，不得视为正式可发行版本。**
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 2026-10-23私有GitHub main已更新frontmatter/cover-tikz.tex、ch01/ch05/ch06.tex、tools/audit_chinese_publication.py、check-icons-backmatter.yml及出版规范报告qa/publication-polish-2026-10-23.md；只把有证据的过程性文字清除，保留原作者引文和数学题目中的正常表述。仍须解决481原图接入与实际XeLaTeX、索引及全书人工逐页审读。
 
 ### 6. 《数学小品（第一卷、第二卷合订本）》
@@ -129,7 +129,7 @@
 **质检说明：** 2026-10-24第一卷第317题：直接对照英文原PDF物理105页题干和165页评论，严格证明在全R²凸C²及det Hessian=1前提下Hessian必为常数。Phi=x+grad f通过强凸最小化为全局C¹同胚，w的Cayley矩阵对称零迹且谱范数<1，w1−iw2导数有界，Liouville得到全部二次解。半平面g(s,t)=s³/6+t²/(2s)严格凸det Hessian=1但非二次，确认全平面条件不能删。25组精确有理SPD矩阵和20组半平面样本在容器独立核验通过；qa/verify_volume1_317.py已加入Actions，源文关键锚点可远端回读。未取得Actions整套通过及完整XeLaTeX/PDF终验。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 本轮推送chapters/volume1-problems-315-333.tex第317题完整Lewy–Liouville证明和局部反例，更新chapters/volume1-original-answers-296-319.tex作者Comment，新增qa/verify_volume1_317.py并接入.github/workflows/build-pdf.yml，且更新quality-check.md、errata.md、progress.md、qa-six-dimensions.md和README。此项是证明债务结清，不是新增原书作者错误；下一优先事项为真实Actions日志、PDF构建、长证明及图形综合验收。
 
 ### 7. 《数学太空漫游：21世纪的立体几何》
@@ -145,7 +145,7 @@
 **质检说明：** 八轮后续源码质检已覆盖第1—10章、129道挑战题与解答，以及参考文献和原著索引；修订10处例题环境与1处原著年代误记。原著插图逐幅、中文版页码索引和整书XeLaTeX/PDF终审仍未完成，不能宣告出版级合格。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源码存于私有仓库，保留原始来源；当前无核实的正式PDF Release，未表示取得公开出版授权。
 
 ### 8. 《数学证明：向高等数学过渡》
@@ -161,7 +161,7 @@
 **质检说明：** 原著第四版全部章节与567条原书答案/提示已录入；书末参考文献16条、图文出处33条、符号索引80条、主题索引407主词/349分项。第10轮已按专项要求改为固定可编辑的A4 TikZ学术封面，统一中文术语表，扫描146份排印章节/答案源码并清理确定的编辑状态语及8.45错误提示，保留原著原有填空和可追溯勘误；术语和行文仍须逐句复核。项目静态/数学自动回归为23组，GitHub Actions在步骤运行前失败，真实XeLaTeX构建、PDF视觉验收、全书数学逐题终审及独立复编均未通过。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 基于用户上传的622页第四版PDF；原著译稿仅存放私有仓库，不上传原书PDF；第16—19章为本PDF所附在线章节。
 
 ### 9. 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》
@@ -177,7 +177,7 @@
 **质检说明：** 原著376/376物理PDF页已完成八轮源级数学审校台账，原著数学勘误M001—M206；八轮后五次遗留问题的具体LaTeX/GAP/术语/图题/索引源码修订已全部推送（5/5）。第五次新添按中文重排真实页码自动生成的中文版目录、编译日志/引用稳定性强制PDF预检及qa/run_publication_acceptance.py逐份数学回归与双份洁净源码各三轮XeLaTeX可执行验收程序。ctexbook双目录四页小样实际三次XeLaTeX成功、A4及链接检查通过，但完整译稿因私有仓库在当前容器无法检出、GAP缺失及GitHub Actions无runner失败（重试attempt2）仍未运行全部Python回归/整书XeLaTeX/真正整书PDF逐页视觉或洁净复编。最终状态：五次修复源码改动已完成，出版级真实验收未完成且明确阻塞。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 原著Springer 2020年第二版、376页PDF；源文件位于私有仓库，未提交受版权保护的原版PDF。PDF以远端Actions实际结果为准。
 
 ### 10. 《一学期概率论教程》
@@ -193,7 +193,7 @@
 **质检说明：** 已建立跨章数学质检清单；编译与完整数学终审尚未通过。
 
 **源文件：** [本书工程](books/misiewicz-probability-zh/) · [进度台账](books/misiewicz-probability-zh/progress.md) · [质检记录](books/misiewicz-probability-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 私有ElegantBook研读译稿；需进一步核验公式、排版与授权。
 
 ### 11. 《实分析与复分析基础》
@@ -209,7 +209,7 @@
 **质检说明：** 已逐文件对比224个Git blob SHA，原稿迁移前后全部一致；文件迁移验证不能替代XeLaTeX整书编译、数学独立复核及版权授权。
 
 **源文件：** [本书工程](books/aksoy-real-complex-analysis-zh/) · [进度台账](books/aksoy-real-complex-analysis-zh/PROGRESS.md) · [质检记录](books/aksoy-real-complex-analysis-zh/QUALITY_PUBLICATION_PASS04_20261026.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 历史来源：math-book-translations/图书翻译/实分析与复分析基础【Aksoy】；原版源目录Git Tree为635288b69c167ba85c953c669ddc67a96ee712f1；没有迁移原仓库的Git提交历史，原仓库保持不变。
 
 ### 12. 《伽罗瓦理论导论》
@@ -225,7 +225,7 @@
 **质检说明：** 78个文件的目标目录Git Tree SHA与来源目录完全相同；不代表图形、XeLaTeX整书构建、全书数学证明和版权许可已通过终验。
 
 **源文件：** [本书工程](books/hernandez-laszlo-galois-theory-zh/) · [进度台账](books/hernandez-laszlo-galois-theory-zh/progress.md) · [质检记录](books/hernandez-laszlo-galois-theory-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 历史来源：math-book-translations/图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】；原版源目录Git Tree为18e749ea20dc7ae5e7dfa080cbb8fd3a2bd9b513；原仓库保持不变。
 
 ### 13. 《分析学中的若干问题及其历史》
@@ -241,7 +241,7 @@
 **质检说明：** 仅通过文件完整性和 Git 哈希核验；数学证明、中文出版语言、旧 PDF 视觉验收、LaTeX 复编和版权核查仍待完成。
 
 **源文件：** [本书工程](books/garding-history-of-analysis-zh/) · [进度台账](books/garding-history-of-analysis-zh/progress.md) · [质检记录](books/garding-history-of-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 原仓库来源：math-book-translations/图书翻译/分析的历史及若干问题；原目录 Git Tree SHA 4985f9368a8cbc82cd17c09b08be0bb8bbad308a。原工程内水印和编辑用语需在出版前另行检查。
 
 ### 14. 《数学分析原理》
@@ -257,7 +257,7 @@
 **质检说明：** 已完成20份原始文件级 SHA 核验；数学终审、旧版 PDF/ZIP 复编与版权审核仍未完成。
 
 **源文件：** [本书工程](books/rudin-principles-analysis-zh/) · [进度台账](books/rudin-principles-analysis-zh/progress.md) · [质检记录](books/rudin-principles-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 历史编辑记录已一并补齐并原样保留于私有主分支 main（未验收）；原版PDF、译稿PDF和归档ZIP仍在旧库。
 
 ### 15. 《卓里奇《数学分析 I》习题翻译与详细解答》
@@ -273,7 +273,7 @@
 **质检说明：** TeX 源文件原始Git SHA保持一致；整书 XeLaTeX、数学逐题严审、PDF检查和版权许可仍未验收。
 
 **源文件：** [本书工程](books/zorich-analysis-solutions-zh/) · [进度台账](books/zorich-analysis-solutions-zh/progress.md) · [质检记录](books/zorich-analysis-solutions-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 旧来源 math-book-translations/图书翻译/zorich；属于教材配套习题译解，并非《数学分析 I/II》两卷原著教材全文翻译。3个大PDF继续由旧仓库保管。
 
 ### 16. 《数学分析中的问题与定理》
@@ -289,7 +289,7 @@
 **质检说明：** 已验证120/120份迁入文件路径及Git SHA一致，未重新验证XeLaTeX整书编译、PDF对应版本、数学答案与出版许可。
 
 **源文件：** [本书工程](books/polya-problems-and-theorems-analysis-zh/) · [进度台账](books/polya-problems-and-theorems-analysis-zh/progress.md) · [质检记录](books/polya-problems-and-theorems-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 旧来源 math-book-translations/图书翻译/数学分析中的问题与定理【波利亚】；3份超大PDF暂未迁移。三种版本TeX仍分别位于合订本、第一册、第二册目录。
 
 ### 17. 《哥德巴赫猜想：选论》
@@ -305,7 +305,7 @@
 **质检说明：** 迁入文件 SHA 一致；数学推导、出版用 XeLaTeX 编译、PDF 视觉校验及公开授权均未验收。
 
 **源文件：** [本书工程](books/goldbach-conjecture-essays-zh/) · [进度台账](books/goldbach-conjecture-essays-zh/progress.md) · [质检记录](books/goldbach-conjecture-essays-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 原项目位于 math-book-translations/图书翻译/哥德巴赫猜想：选论，旧 PDF 原样留存；受 .migration-pending 门禁保护。
 
 ### 18. 《数学分析中的极限、级数、连分数与积分》
@@ -321,7 +321,7 @@
 **质检说明：** 仅源文件哈希验收；真实 XeLaTeX 编译、数学质检、图文出版排印与传播权限均尚未验收。
 
 **源文件：** [本书工程](books/analysis-limits-series-integrals-zh/) · [进度台账](books/analysis-limits-series-integrals-zh/progress.md) · [质检记录](books/analysis-limits-series-integrals-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 旧库原文件的完整原文及 PDF 保持原位；作者元数据未核实，不能凭目录名臆测。
 
 ### 19. 《数学分析习题集》
@@ -337,7 +337,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/biler-analysis-exercises-zh/) · [进度台账](books/biler-analysis-exercises-zh/progress.md) · [质检记录](books/biler-analysis-exercises-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/数学分析习题集【Piotr Biler】；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 20. 《数论中未解决的问题》
@@ -353,7 +353,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/unsolved-number-theory-problems-zh/) · [进度台账](books/unsolved-number-theory-problems-zh/progress.md) · [质检记录](books/unsolved-number-theory-problems-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/数论中未解决的问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 21. 《未解决的数学问题选编》
@@ -369,7 +369,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/unsolved-mathematical-problems-zh/) · [进度台账](books/unsolved-mathematical-problems-zh/progress.md) · [质检记录](books/unsolved-mathematical-problems-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/未解决的数学问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 22. 《未解决的数论及几何问题》
@@ -385,7 +385,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/unsolved-number-theory-geometry-zh/) · [进度台账](books/unsolved-number-theory-geometry-zh/progress.md) · [质检记录](books/unsolved-number-theory-geometry-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/未解决的数论及几何问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 23. 《精进数学分析能力》
@@ -401,7 +401,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/furdui-refine-analysis-zh/) · [进度台账](books/furdui-refine-analysis-zh/progress.md) · [质检记录](books/furdui-refine-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/精进数学分析能力【Ovidiu Furdui】；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 24. 《大学生数学奥林匹克竞赛题集》
@@ -417,7 +417,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/berkovich-math-olympiad-zh/) · [进度台账](books/berkovich-math-olympiad-zh/progress.md) · [质检记录](books/berkovich-math-olympiad-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/贝尔科维奇大学生数学奥林匹克竞赛题集（俄语翻译）；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ## 三、后续新增图书的维护方法
