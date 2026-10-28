@@ -87,7 +87,7 @@ for (const file of ['main.tex', ...inputs]) {
     indexed += (s.match(/\\index\{[^}]+\}/g) || []).length;
   }
 }
-if (inputs.length !== 51) warnings.push('expected 51 connected inputs (50 content/cover + 1 style), found ' + inputs.length);
+if (inputs.length !== 20) errors.push('expected 20 connected inputs after per-chapter consolidation, found ' + inputs.length);
 if (indexed < 30) errors.push('native Chinese index appears incomplete: ' + indexed + ' marks');
 const result = {
   status: errors.length ? 'fail' : 'pass',
