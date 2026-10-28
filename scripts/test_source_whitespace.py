@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from check_source_whitespace import added_lines, issues_for_line
+from check_source_whitespace import (
+    added_lines, issues_for_line, lacks_added_final_newline,
+)
 
 
 class SourceWhitespaceTests(unittest.TestCase):
@@ -46,6 +48,67 @@ class SourceWhitespaceTests(unittest.TestCase):
         self.assertEqual(
             list(added_lines(patch)), [(4, "+++ markdown"), (5, "  text")]
         )
+
+    def test_missing_final_newline_on_added_text(self):
+        patch = (
+            "diff --git a/new.tex b/new.tex\n"
+            "--- /dev/null\n+++ b/new.tex\n"
+            "@@ -0,0 +1 @@\n+New source text\n"
+            "\\ No newline at end of file\n"
+        )
+        self.assertTrue(lacks_added_final_newline(patch))
+
+    def test_deleted_text_without_newline_is_not_flagged(self):
+        patch = (
+            "diff --git a/a.tex b/a.tex\n"
+            "--- a/a.tex\n+++ b/a.tex\n"
+            "@@ -1 +1 @@\n-old text\n"
+            "\\ No newline at end of file\n"
+            "+new text\n"
+        )
+        self.assertFalse(lacks_added_final_newline(patch))
+
+    def test_changed_source_missing_final_newline_is_flagged(self):
+        patch = (
+            "diff --git a/a.tex b/a.tex\n"
+            "--- a/a.tex\n+++ b/a.tex\n"
+            "@@ -1 +1 @@\n-old text\n+new text\n"
+            "\\ No newline at end of file\n"
+        )
+        self.assertTrue(lacks_added_final_newline(patch))
+
+    def test_git_diff_real_newline_markers(self):
+        """Use Git's actual diff markers, not only hand-written patch fixtures."""
+        import subprocess
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as directory:
+            old = Path(directory) / "old.tex"
+            new = Path(directory) / "new.tex"
+            old.write_bytes(b"previous source\n")
+            new.write_bytes(b"updated source")
+            command = [
+                "git", "diff", "--no-index", "--no-color",
+                "--unified=0", "--", str(old), str(new),
+            ]
+
+            missing = subprocess.run(
+                command, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(missing.returncode, 1)
+            self.assertTrue(lacks_added_final_newline(missing.stdout))
+            self.assertEqual(
+                list(added_lines(missing.stdout)), [(1, "updated source")]
+            )
+
+            old.write_bytes(b"previous source")
+            new.write_bytes(b"updated source\n")
+            restored = subprocess.run(
+                command, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(restored.returncode, 1)
+            self.assertFalse(lacks_added_final_newline(restored.stdout))
 
     def test_crlf(self):
         self.assertIn("CR character; use LF", issues_for_line("x.tex", "abc\r"))

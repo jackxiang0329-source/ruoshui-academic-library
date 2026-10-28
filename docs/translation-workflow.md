@@ -1,6 +1,6 @@
 # ChatGPT / GitHub 增量翻译与出版质检规范
 
-仓库：`jackxiang0329-source/math_tran`（Private）。本规范与根目录 `AGENTS.md` 共同提供跨对话默认操作；若从新对话开始，须先读取实际仓库文件而非猜测进度。
+仓库：`jackxiang0329-source/ruoshui_math_tran`（Private）。本规范与根目录 `AGENTS.md` 共同提供跨对话默认操作；若从新对话开始，须先读取实际仓库文件而非猜测进度。
 
 ## 全项目统一执行规则
 
@@ -50,4 +50,4 @@
 
 ## 6. 跨对话使用
 
-重新开聊天或删掉旧聊天后，先提供 `jackxiang0329-source/math_tran` 及书名，让助手读取 `AGENTS.md`、本文件和该书进度，再续译/质检。仓库规约是可持续的权威来源，不依赖旧聊天上下文。
+重新开聊天或删掉旧聊天后，先提供 `jackxiang0329-source/ruoshui_math_tran` 及书名，让助手读取 `AGENTS.md`、本文件和该书进度，再续译/质检。仓库规约是可持续的权威来源，不依赖旧聊天上下文。

@@ -46,6 +46,25 @@ def added_lines(diff: str):
             number += 1
 
 
+def lacks_added_final_newline(diff: str) -> bool:
+    """Flag a missing LF only when it belongs to newly added source text."""
+    in_hunk = False
+    previous_kind = None
+    for line in diff.split("\n"):
+        if line.startswith("diff --git "):
+            in_hunk = False
+            previous_kind = None
+        elif line.startswith("@@ "):
+            in_hunk = True
+            previous_kind = None
+        elif in_hunk and line.startswith(("+", "-", " ")):
+            previous_kind = line[0]
+        elif in_hunk and line == r"\ No newline at end of file":
+            if previous_kind == "+":
+                return True
+    return False
+
+
 def git(*args: str) -> bytes:
     return subprocess.run(
         ["git", *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -66,6 +85,8 @@ def inspect_changes(base: str, head: str) -> list[str]:
         for number, content in added_lines(patch):
             for issue in issues_for_line(path, content):
                 errors.append(f"{path}:{number}: {issue}")
+        if lacks_added_final_newline(patch):
+            errors.append(f"{path}: missing final LF newline")
     return errors
 
 
