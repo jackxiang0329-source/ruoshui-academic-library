@@ -5,7 +5,7 @@ import re
 import sympy as s
 root=Path(__file__).resolve().parent
 ch=(root/"chapters/ch12_integrals.tex").read_text(encoding="utf-8")
-ans=(root/"chapters/answers_12_15.tex").read_text(encoding="utf-8")
+ans=(root/"chapters/answers_00_15.tex").read_text(encoding="utf-8")
 def items(t):return [v.strip() for v in re.findall(r"\\item\s+([\s\S]*?)(?=\\item\b|\\end\{enumerate\})",t)]
 q1=items(ch.split(r"\exercises{12.1}")[1].split(r"\section{黎曼和}")[0])
 q2=items(ch.split(r"\exercises{12.2}")[1])

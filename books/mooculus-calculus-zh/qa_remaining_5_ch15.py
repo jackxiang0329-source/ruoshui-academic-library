@@ -6,7 +6,7 @@ import sympy as s
 import mpmath as mp
 root=Path(__file__).resolve().parent
 src=(root/"chapters/ch15_applications.tex").read_text(encoding="utf-8")
-ans=(root/"chapters/answers_12_15.tex").read_text(encoding="utf-8")
+ans=(root/"chapters/answers_00_15.tex").read_text(encoding="utf-8")
 def items(t):return [v.strip() for v in re.findall(r"\\item\s+([\s\S]*?)(?=\\item\b|\\end\{enumerate\})",t)]
 q1=items(src.split(r"\exercises{15.1}")[1].split(r"\section{弧长}")[0])
 q2=items(src.split(r"\exercises{15.2}")[1])

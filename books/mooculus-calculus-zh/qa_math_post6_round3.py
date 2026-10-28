@@ -11,7 +11,7 @@ import sympy as s
 
 base = Path(__file__).resolve().parent
 source = (base / "chapters/ch10_linear_approximation.tex").read_text(encoding="utf-8")
-answer = (base / "chapters/answers_9_11_zh.tex").read_text(encoding="utf-8")
+answer = (base / "chapters/answers_00_15.tex").read_text(encoding="utf-8")
 x = s.symbols("x", real=True)
 Q = s.Rational
 

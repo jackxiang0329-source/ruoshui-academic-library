@@ -5,7 +5,7 @@ import re
 import sympy as s
 base=Path(__file__).resolve().parent
 src=(base/"chapters/ch13_ftc.tex").read_text(encoding="utf-8")
-ans=(base/"chapters/answers_12_15.tex").read_text(encoding="utf-8")
+ans=(base/"chapters/answers_00_15.tex").read_text(encoding="utf-8")
 def items(t):return [v.strip() for v in re.findall(r"\\item\s+([\s\S]*?)(?=\\item\b|\\end\{enumerate\})",t)]
 q1=items(src.split(r"\exercises{13.1}")[1].split(r"\section{曲线之间的面积}")[0])
 q2=items(src.split(r"\exercises{13.2}")[1])

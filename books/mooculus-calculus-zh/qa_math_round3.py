@@ -43,7 +43,7 @@ root=Path(__file__).resolve().parent
 for file,term in [
  ('chapters/ch06_chain_rule.tex','原函数在 $x=0$ 虽有定义'),
  ('chapters/ch07_trig_inverse.tex',r'\sin90^\circ=\sin(\pi/2)=1'),
- ('chapters/answers_6_8_zh.tex',r'原式定义域须有 $x\ne0,-1$')]:
+ ('chapters/answers_00_15.tex',r'原式定义域须有 $x\ne0,-1$')]:
     assert term in (root/file).read_text(encoding='utf-8'),file
     passed.append('source '+file)
 print('第3轮独立核验子集：',len(passed),'项 PASS')

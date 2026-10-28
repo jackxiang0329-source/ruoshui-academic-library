@@ -5,7 +5,7 @@ import re
 import sympy as s
 root=Path(__file__).resolve().parent
 src=(root/"chapters/ch14_techniques.tex").read_text(encoding="utf-8")
-ans=(root/"chapters/answers_12_15.tex").read_text(encoding="utf-8")
+ans=(root/"chapters/answers_00_15.tex").read_text(encoding="utf-8")
 x=s.symbols("x",real=True);pi=s.pi;Q=s.Rational
 def items(t):return [v.strip() for v in re.findall(r"\\item\s+([\s\S]*?)(?=\\item\b|\\end\{enumerate\})",t)]
 def source(sec,nxt=None):

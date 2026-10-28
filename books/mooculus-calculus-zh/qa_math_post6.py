@@ -12,8 +12,8 @@ chapters = root / "chapters"
 ch7 = (chapters / "ch07_trig_inverse.tex").read_text(encoding="utf-8")
 ch8 = (chapters / "ch08_applications_diff.tex").read_text(encoding="utf-8")
 ch9 = (chapters / "ch09_optimization.tex").read_text(encoding="utf-8")
-a68 = (chapters / "answers_6_8_zh.tex").read_text(encoding="utf-8")
-a911 = (chapters / "answers_9_11_zh.tex").read_text(encoding="utf-8")
+a68 = (chapters / "answers_00_15.tex").read_text(encoding="utf-8")
+a911 = (chapters / "answers_00_15.tex").read_text(encoding="utf-8")
 
 # Anchor computations to the relevant published problems and answers.
 for marker in (

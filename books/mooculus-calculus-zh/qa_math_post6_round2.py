@@ -10,7 +10,7 @@ import sympy as s
 
 root = Path(__file__).resolve().parent
 chapter = (root / "chapters/ch08_applications_diff.tex").read_text(encoding="utf-8")
-answer = (root / "chapters/answers_6_8_zh.tex").read_text(encoding="utf-8")
+answer = (root / "chapters/answers_00_15.tex").read_text(encoding="utf-8")
 section = chapter.split(r"\exercises{8.1}", 1)[1].split(r"\section{作为变化率的导数}", 1)[0]
 answer_section = answer.split(r"\section*{第 8.1 节", 1)[1].split(r"\section*{第 8.2 节", 1)[0]
 problems = re.findall(r"(?m)^\s*\\item\s+(.+)$", section)

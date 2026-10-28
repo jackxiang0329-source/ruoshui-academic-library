@@ -64,7 +64,7 @@ for i,(f,left,right,want) in enumerate(items,1):
 assert (S.sqrt(pi/2)>1) is S.true
 assert ((pi/2)**S.Rational(1,4)>1) is S.true
 checks+=2
-answers=(root/'chapters/answers_12_15.tex').read_text(encoding='utf-8')
+answers=(root/'chapters/answers_00_15.tex').read_text(encoding='utf-8')
 assert r'-\sqrt{\pi/2}<x<\sqrt{\pi/2}' in answers
 assert r'|x|<(\pi/2)^{1/4}' in answers
 checks+=2

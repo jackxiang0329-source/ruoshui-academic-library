@@ -20,9 +20,7 @@ expected={
 '13.2':12,'14.1':20,'14.2':10,'14.3':14,'15.1':9,'15.2':7}
 assert len(expected)==41 and sum(expected.values())==612
 got={}
-answer_files=[
-'answers_0_2_zh.tex','answers_3_5_zh.tex','answers_6_8_zh.tex',
-'answers_9_11_zh.tex','answers_12_15.tex']
+answer_files=['answers_00_15.tex']
 header=re.compile(r'\\section\*\{第\s*(\d+\.\d+)\s*节')
 token=re.compile(r'\\begin\{enumerate\}(?:\[[^\]]*\])?|\\end\{enumerate\}|\\item\b')
 for filename in answer_files:
@@ -66,7 +64,7 @@ assert '3&0.6&3.43' in b10
 assert '10&3.0&2.31' in b11
 b14=(chap/'ch14_techniques.tex').read_text(encoding='utf-8')
 assert r'\sqrt{\pi}/2' in b14
-a13=(chap/'answers_12_15.tex').read_text(encoding='utf-8')
+a13=(chap/'answers_00_15.tex').read_text(encoding='utf-8')
 assert r'|x|<(\pi/2)^{1/4}' in a13
 assert r'-\sqrt{\pi/2}<x<\sqrt{\pi/2}' in a13
 assert r'-\frac{x\cos2x}{4}+\frac{\sin2x}{8}+C' in a13

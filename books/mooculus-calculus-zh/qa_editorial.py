@@ -57,8 +57,7 @@ assert 'CC BY-NC-SA 3.0' in main
 assert r'\begin{document}' in main and r'\end{document}' in main
 
 # The running edition presents answer sections in numerical chapter order.
-groups=['answers_0_2_zh.tex','answers_3_5_zh.tex','answers_6_8_zh.tex',
-        'answers_9_11_zh.tex','answers_12_15.tex']
+groups=['answers_00_15.tex']
 positions=[]
 for answer in groups:
     marker=r'\input{chapters/'+answer.replace('.tex','')+'}'
@@ -84,4 +83,4 @@ chapter_inputs=re.findall(r'(?m)^\s*\\input\{chapters/(ch\d\d_[^}]*)\}',main)
 assert len(chapter_inputs)==16,chapter_inputs
 assert [int(ch[2:4]) for ch in chapter_inputs]==list(range(16)),chapter_inputs
 print('EDITORIAL PASS:',checked,'reader-facing files;',
-      '16 chapters and 5 answer groups in order; TikZ cover; terminology checks')
+      '16 chapters and 5 answer headings in one TeX source; TikZ cover; terminology checks')

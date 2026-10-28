@@ -11,8 +11,7 @@ workflow=Path(".github/workflows/mooculus-zh-latex.yml")
 book_inputs=re.findall(r"\\input\{chapters/(ch\d\d_[^}]+)\}",main)
 assert len(book_inputs)==16 and [int(v[2:4]) for v in book_inputs]==list(range(16))
 for name in book_inputs:assert (chap/(name+".tex")).is_file()
-group_names=["answers_0_2_zh","answers_3_5_zh","answers_6_8_zh",
-             "answers_9_11_zh","answers_12_15"]
+group_names=["answers_00_15"]
 assert all(main.count(r"\input{chapters/"+name+"}")==1 for name in group_names)
 assert [main.index(r"\input{chapters/"+name+"}") for name in group_names]==sorted(
     main.index(r"\input{chapters/"+name+"}") for name in group_names)

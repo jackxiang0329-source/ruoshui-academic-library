@@ -84,3 +84,10 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 - **读者阅读顺序**：第 0—15 章正文与参考答案均按原顺序排列；QA 专用 `chapters/exercise_coverage_audit.tex` 留在仓库、但不进入正式 PDF。
 - **自动质量门禁**：`qa_editorial.py` 检查印刷正文的草稿残留、术语、封面、章节和答案顺序，随后 GitHub Actions 运行历轮数学脚本并三次 XeLaTeX 生成 PDF。
 - **修订详情**：[成书润色与封面修订记录](qa/publication-polish.md#publication-polish-03)；不提交或生成本地成品 PDF/ZIP，最终 PDF 由 GitHub Actions Artifact 提供。
+
+## 2026-10-28 答案合订源码维护（源码合订）
+
+- 原来的 `answers_0_2_zh.tex`、`answers_3_5_zh.tex`、`answers_6_8_zh.tex`、`answers_9_11_zh.tex` 与 `answers_12_15.tex` 共五份答案文件，按主文件原顺序全文合订为 `chapters/answers_00_15.tex`。
+- 保留五个原章标题、41个答案节及按原顺序对应的612道习题答案，全部正文及数学公式不作改写。该书 TeX 文件 **33→29（净减4）**。
+- `qa_answer_consolidation_manifest.json` 与 `qa_verify_answer_consolidation.py` 记录旧 Git blob SHA 和长度，检测历史片段全文、顺序及新 TeX 依赖；原六轮及专项数学 QA 一并更新为唯一答案输入。
+- `build.sh` 和原有 GitHub Actions 将源完整性检查放在数学/排印构建之前。原 PDF 是否可通过全部数学 QA、三遍 XeLaTeX、图形检查及出版验证均待再次实际执行；不擅自认定出版质量通过。

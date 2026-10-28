@@ -5,7 +5,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import re
 import sympy as s
 root=Path(__file__).resolve().parent
-ans=(root/'chapters/answers_9_11_zh.tex').read_text(encoding='utf-8')
+ans=(root/'chapters/answers_00_15.tex').read_text(encoding='utf-8')
 counts={'9.1':10,'9.2':32,'10.1':10,'10.2':10,'10.3':11,'11.1':34,'11.2':10}
 for sec,n in counts.items():
     m=re.search(r'\\section\*\{第 '+re.escape(sec)+r' 节.*?\\begin\{enumerate\}(.*?)\\end\{enumerate\}',ans,re.S)
