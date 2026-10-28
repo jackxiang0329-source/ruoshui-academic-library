@@ -298,7 +298,7 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **Q-214｜第84页习题7与11**：分别添加两条连通圆周的交可能是离散二点集的反例，以及利用实数直线可数基证明A\B至多可数的完整证明。
 - **Q-215｜第103、106、108页**：已将MVT辅助直线规范为仿射函数；历史E-049反函数连续性现直接用序列反证补齐区间端点情形；反函数定理的双侧条件同步写入正文。
 - **Q-216｜第123、125页**：历史E-057横向分层求和的y_(n+1)越界已在正文本式直接更正；历史E-058求积习题定义域已改为[0,1]并证明最优L/(2n)误差界；另外补出有限点修改积分不变而可数点修改未必可积的反例，以及sin(x)/x反常积分的2/A尾界证明。
-- **Q-217｜第67—132页源码/插图**：跨页边界13模块共95,405字符，花括号、主要TeX环境、行内数学定界符的配对静态检查无异常；33张编号图1.21—1.49、2.1—2.4均定位对应TikZ和题注，但尚未全部视觉验收或完整编译。高精度/符号数学测试133项通过。詳见QUALITY_AUDIT_PASS02_OF06.md。
+- **Q-217｜第67—132页源码/插图**：跨页边界13模块共95,405字符，花括号、主要TeX环境、行内数学定界符的配对静态检查无异常；33张编号图1.21—1.49、2.1—2.4均定位对应TikZ和题注，但尚未全部视觉验收或完整编译。高精度/符号数学测试133项通过。詳见[QUALITY_AUDIT_PASS02_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-02)。
 
 ## 六轮严格质检：第3/6轮（原书印刷133—198页）
 
@@ -307,7 +307,7 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **Q-220｜p151—164，内积与范数**：将例67、例74中的$a<b$条件写入正文；严格解释原文标准正交组“right length”为向量个数等于空间维数，防止译文把单位长度误当成张成条件；定理75补赋范空间前提；历史E-074所缺$\ell^\infty$元素集合已正式定义为有界数列空间。
 - **Q-221｜p183—186，历史E-085/E-088**：皮卡定理直接以$M\beta<b$、$L\beta<1$替代含$1/M,1/L$的条件；弗雷德霍姆定理改为$|\mu|M(b-a)<1$。在核函数恒零或 Lipschitz 常数取零时均不会除以零；属于对既有勘误的正文闭环修订。
 - **Q-222｜p132原图2.5跨轮补缺**：已在`aksoy_p126_133.tex`添加正确开球包含的TikZ图，对照原版物理143页，并在本地真实XeLaTeX单图编译与图像检查后调整标注；仍需完成整个主稿的自动图号与PDF上下文视觉核验。
-- **Q-223｜源码及数学回归**：10个GitHub源码模块合计85,543字符，14个figure/tikzpicture/caption，主要数学分隔符和环境配对静态扫描无异常。`qa_sixpass_03.py`在当前环境已执行**1,908项**确定性精确算术及SymPy符号检查并通过。完整证明和插图的最终验收不等同于上述测试，详见`QUALITY_AUDIT_PASS03_OF06.md`。
+- **Q-223｜源码及数学回归**：10个GitHub源码模块合计85,543字符，14个figure/tikzpicture/caption，主要数学分隔符和环境配对静态扫描无异常。`qa_sixpass_03.py`在当前环境已执行**1,908项**确定性精确算术及SymPy符号检查并通过。完整证明和插图的最终验收不等同于上述测试，详见[QUALITY_AUDIT_PASS03_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-03)。
 
 ## 六轮严格质检：第4/6轮（原书印刷199—264页）
 
@@ -498,7 +498,7 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **N8-003｜正文28页／PDF40页，已登记的域消去律问题补全证明。** 原题遗漏$\alpha\ne0$，译稿此前已有勘误，现新增合法的左乘$\alpha^{-1}$证明与$\alpha=0$反例，不重计旧错误。
 - **N8-004｜正文18页／PDF30页，图1.10缺少两个中间构造。** 原图包含正方形、圆柱、环面三阶段；旧TeX只含环面。已改绘完整数学结构。新TikZ没有执行XeLaTeX或中文PDF视觉验收。
 
-新总控QA_EIGHT_ROUNDS_CONTROL.md锁定八个零重叠页区间；QA_EIGHT_PAGE_LEDGER.md逐一列出402个物理页；QUALITY_AUDIT_PASS01_OF08.md为本次可审计记录。PDF物理1页未取回页面，2—51页原版文字已顺序读取，11个原图页面已目视；**第1轮尚未通过全部逐页门禁**。有限数学/台账结构在无落盘JS环境实测1036项通过，复现脚本已提交但未独立Node运行。未生成本地PDF/PNG，整书三轮XeLaTeX及逐页视觉仍未验收。
+新总控QA_EIGHT_ROUNDS_CONTROL.md锁定八个零重叠页区间；QA_EIGHT_PAGE_LEDGER.md逐一列出402个物理页；[QUALITY_AUDIT_PASS01_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-01)为本次可审计记录。PDF物理1页未取回页面，2—51页原版文字已顺序读取，11个原图页面已目视；**第1轮尚未通过全部逐页门禁**。有限数学/台账结构在无落盘JS环境实测1036项通过，复现脚本已提交但未独立Node运行。未生成本地PDF/PNG，整书三轮XeLaTeX及逐页视觉仍未验收。
 
 
 ## 新八轮第1/8轮第二段（2026-10-25）
@@ -663,7 +663,7 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **POST8-M-009｜定理113有限闭区间测度逼近，外部引用式证明缺环。** 对有限测度可测E，外正则开集O使m(O\E)<ε/3；因m(O)<∞可只保留有限个不交开区间，并收缩为有限闭区间Qj，得到F为有限闭区间的并且m(E△F)<ε。E=∅单独处理。写入aksoy_proofs_113_115_post8_gate04.tex，非断言原著正确定理本身错误。
 - **POST8-M-010｜定理115叶戈罗夫，补完整坏集证明及闭集要求。** 对有限测度集E及实值fn几乎处处有限实值收敛，用坏集B_(k,N)=∪_(n≥N){|fn−f|≥1/k}，有限测度集合从上连续选Nk并移除总测度<ε的可数坏集；内正则提取紧集F，于F一致收敛。加明确有限实值要求，避免把扩展实数的通常一致范数混称。
 - **POST8-M-011｜定理114卢津定理完整严证。** 对有限实值可测f截断网格量化为有限值域可测sn，每个水平集各抽紧集并以可控测度交成共同紧集K，保证所有sn|K连续，再用新证Egorov取得一小测度删失后的均匀极限并抽紧集F，推出f|F连续。不得仅凭简单函数可测就断言连续。
-- GitHub新增aksoy_proofs_113_115_post8_gate04.tex、qa_post8_math_gate04.js及QUALITY_POST8_MATH_GATE04.md，更新aksoy_p249_256.tex、402行总台账物理262—264页。实际V8数学/TeX检查47558项均通过，Node独立及全书XeLaTeX尚未运行。**全部数学T/M/F/C终验继续开放。**
+- GitHub新增aksoy_proofs_113_115_post8_gate04.tex、qa_post8_math_gate04.js及[QUALITY_POST8_MATH_GATE04.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-04)，更新aksoy_p249_256.tex、402行总台账物理262—264页。实际V8数学/TeX检查47558项均通过，Node独立及全书XeLaTeX尚未运行。**全部数学T/M/F/C终验继续开放。**
 
 
 ## 八轮后数学专项第5阶段（2026-10-25）
@@ -679,7 +679,7 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **POST8-M-015｜引理13法图引理加强与完整证明。** 旧译稿仅给f_n→f a.e的弱版本；现直接在aksoy_p257_264.tex表述一般非负可测序列liminf Fatou，允许+∞；新建aksoy_fatou_post8_gate06.tex并在aksoy_p265_271.tex替换原旧证。仅用已证BCT及定义98：令b_N=inf_{n≥N}f_n，对任意有界有限测度支集h≤liminf f_n取h_N=min(h,b_N)↑h，由BCT得∫h_N→∫h，且∫h_N≤inf_{n≥N}∫f_n，最后取上确界。与MCT/DCT无循环。
 - **POST8-M-016｜DCT法图引理独立严证及L1结论。** 新建aksoy_dct_crossproof_post8_gate06.tex，在定理118原BCT/MCT证明之后真实input：对g±f_n分别用Fatou得积分两侧极限；对H_n=2g−|f_n−f|再次Fatou，得到∫|f_n−f|→0。全程积分有限是由g∈L1支配保证。保留原证明以供双证交叉核验。
 - **POST8-M-017｜几乎处处条件、BCT失效反例与注67误述。** 推论24先合并全部零测例外集才作逐点f_n≤f，注67原称a.e.为更弱条件而本定理原文已允许a.e.，现修正为正确量词与真正变动支配函数习题10之别。新增f_n=χ_(n,n+1)证明缺共同有限测度支持时BCT失效，f_n=nχ_(0,1/n)证明缺共同有界/DCT可积支配时失效，f_n=χ_(0,n)说明MCT允许积分+∞；勿与原书定理正确形式混淆。
-- GitHub实际读回7份新TeX，V8通过54955项有限源码及数值检测，qa_post8_math_gate06.js复验脚本已推未独立Node执行。QUALITY_POST8_MATH_GATE06.md记录；402行页账只局部更新物理275—279，不更改R=402/402。全书T/M/F/C终验仍开放。
+- GitHub实际读回7份新TeX，V8通过54955项有限源码及数值检测，qa_post8_math_gate06.js复验脚本已推未独立Node执行。[QUALITY_POST8_MATH_GATE06.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-06)记录；402行页账只局部更新物理275—279，不更改R=402/402。全书T/M/F/C终验仍开放。
 
 
 ## 八轮后数学专项第7阶段（2026-10-25）
@@ -696,7 +696,7 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **POST8-M-022｜卷积积分交换及拉普拉斯乘子。** 原稿直接引用Fubini未先验二重绝对可积，现补∫∫|f(y)g(x−y)|=||f||₁||g||₁<∞，由Tonelli及Fubini给卷积L¹、a.e.绝对存在与hat(f*g)=hat f hat g；对f∈C_c²(R^d)在带2π变换下两次分部积分推hat(Δf)=−4π²|ξ|²hat f，避免把反演唯一性当未经证实前提。
 - **POST8-M-023｜含参数积分的极限交换与微分。** 新建并input aksoy_parameter_integral_post8_gate08.tex；给度量参数积分连续DCT的可数参数零测集处理、差商受共同G∈L¹支配时的积分号下微分定理及高斯应用。反例sign(t)|t|^(-1)χ_(0,|t|)表明无可积主控即使a.e.参数极限为0积分仍不连续；sign(t)χ_(0,|t|)积分为t而积分点态导数0，说明缺差商主控时不能交换求导。
 - **POST8-M-024｜定理108错误的L²⇒黎曼可积推理。** 直接纠正h_x∈L¹，使用后文已独立建立的L¹平移连续性给振荡引理2|∫H(t)e^(iλt)dt|≤||H−H(·+π/|λ|)||₁→0；数学依赖无环。
-- GitHub源码7份在V8实过4052项，独立Node脚本qa_post8_math_gate08.js实过12149项，上传版经字符/FNV校验一致；QUALITY_POST8_MATH_GATE08.md已记录。QA_EIGHT_PAGE_LEDGER.md保持402物理行：8行局部M更新，另四行前轮M注记误入R栏已纠正，不改变实际R阅读记录。全书逐句T/余M/F/C终验未执行。
+- GitHub源码7份在V8实过4052项，独立Node脚本qa_post8_math_gate08.js实过12149项，上传版经字符/FNV校验一致；[QUALITY_POST8_MATH_GATE08.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-08)已记录。QA_EIGHT_PAGE_LEDGER.md保持402物理行：8行局部M更新，另四行前轮M注记误入R栏已纠正，不改变实际R阅读记录。全书逐句T/余M/F/C终验未执行。
 
 
 ## 八轮后数学专项第9阶段（2026-10-25）
@@ -705,18 +705,18 @@ $\operatorname{area}R(r)/\pi=r^2-\sum n|b_n|^2r^{-2n}$
 - **POST8-M-026｜频域微分不能省略一阶矩条件。** 严证若f、x^mf∈L¹，则hat f^(k)=∫(−ix)^kf e^(−iξx)，0≤k≤m，且||hat f^(k)||∞≤∫|x|^k|f|。直接对f=1/(1+x²)算频域差商：右导数−C、左导数+C（C>0），不提前调用留数法，说明一般L¹函数变换不必处处可微。
 - **POST8-M-027｜L¹傅里叶变换的唯一性。** 利用此前已证的高斯正则化反演及L¹近似恒等核严格说明hat f=hat g推出f=g几乎处处，不强加hat f、hat g∈L¹。这与连续点的绝对收敛逐点反演前提不同。
 - **POST8-M-028｜物理空间微分与卷积求导。** 新增并正式input aksoy_fourier_derivative_convolution_post8_gate09.tex；假设f局部绝对连续、f,f'∈L¹，则f(±∞)=0，分部积分得hat(f')=iξhat f；χ_[0,1]几乎处处导数0却不满足公式，说明不可删除绝对连续性。若g∈L¹，利用可控的||f'||₁||g||₁交换积分得(f*g)'=f'*g a.e.，进一步hat((f*g)')=iξhat f hat g。
-- GitHub回读最新七份源码V8通过901项数学/TeX配对；独立Node v22.16.0脚本qa_post8_math_gate09.js真实通过5733项数值测试，上传副本与本地运行副本字符数3054、UTF16 FNV32=a21f1b89一致。QUALITY_POST8_MATH_GATE09.md已提交，402行台账仅物理246—248、278—280、282页局部M改动；原R=402/402不重计。全书T/M/F/C仍开放，XeLaTeX尚未运行。
+- GitHub回读最新七份源码V8通过901项数学/TeX配对；独立Node v22.16.0脚本qa_post8_math_gate09.js真实通过5733项数值测试，上传副本与本地运行副本字符数3054、UTF16 FNV32=a21f1b89一致。[QUALITY_POST8_MATH_GATE09.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-09)已提交，402行台账仅物理246—248、278—280、282页局部M改动；原R=402/402不重计。全书T/M/F/C仍开放，XeLaTeX尚未运行。
 
 
 ## 八轮后数学专项第10阶段（2026-10-25）
 
 - **POST8-M-029｜普通傅里叶反演与高斯Abel反演的条件边界。** 新建aksoy_fourier_abel_lebesgue_points_post8_gate10.tex并从aksoy_p265_271.tex真实input，证明仅f∈L¹也可加频域Gaussian衰减得到绝对收敛的Abel反演、L¹范数收敛；在左右有限极限存在点趋于左右平均，在满足局部L¹平均条件的勒贝格点趋于指定值。不偷用尚未独立证明的几乎处处Lebesgue微分定理，不把Abel反演误写为未经衰减的绝对可积反演。χ_(0,1)在端点趋于1/2，无视单点任意更值。
 - **POST8-M-030｜周期复傅里叶级数的L²完备性与Parseval。** 新建aksoy_fourier_series_parseval_post8_gate10.tex并真实input，由M-07周期L²连续密度和前述Fejér定理109证明三角多项式L²稠密，结合复指数正交投影得S_N f→f（L²）、Σ|c_k|²=(2π)^(-1)∫|f|²、内积交叉公式；实系数严格得(1/π)∫f²=a0²/2+Σ(an²+bn²)。原aksoy_p223_231.tex增加Bessel≠Parseval的区别，aksoy_p232_240.tex增加普通反演与Gaussian Abel的假设界线。不得把周期级数Parseval直接冒称整实线Fourier变换Plancherel。
-- 独立Node v22.16.0真实执行qa_post8_math_gate10.js最终版5351项有限断言全通过；先前脚本指数优先级及频域截断不足问题已修复，Github正式版3396字符、UTF16 FNV32=d4d69c86与Node运行本地版一致。GitHub回读10份关联文件，V8进行138项数学/源码与100项TeX环境配对检查均通过。QUALITY_POST8_MATH_GATE10.md已提交，402行台账仅物理239—241、246—247、278—279、282共8行局部数学状态修订，原R=402/402不变。全文译校T、剩余数学M、插图F及整书XeLaTeX C仍开放。
+- 独立Node v22.16.0真实执行qa_post8_math_gate10.js最终版5351项有限断言全通过；先前脚本指数优先级及频域截断不足问题已修复，Github正式版3396字符、UTF16 FNV32=d4d69c86与Node运行本地版一致。GitHub回读10份关联文件，V8进行138项数学/源码与100项TeX环境配对检查均通过。[QUALITY_POST8_MATH_GATE10.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-10)已提交，402行台账仅物理239—241、246—247、278—279、282共8行局部数学状态修订，原R=402/402不变。全文译校T、剩余数学M、插图F及整书XeLaTeX C仍开放。
 
 
 ## 八轮后数学专项第11阶段（2026-10-25）
 
 - **POST8-M-031｜周期Parseval不可直接代替全实线Plancherel。** 新建aksoy_plancherel_l2_unitary_post8_gate11.tex并从aksoy_p265_271.tex实际input，严格证明对定义85无2π变换核，L²等距系数为2π：||F2 f||₂²=2π||f||₂²。为避免循环，先用差范数可和的子列及MCT证明L²完备，再从M-07已证C_c密度由光滑核加强C_c∞密度，对测试函数两次分部积分保证hat φ∈L¹∩L²，合法借M-08普通绝对收敛反演及Fubini建立测试函数的能量/交叉内积；最后通过完备性延拓、频率测试函数的反演构造证明满射及酉性。一般仅L²函数的变换和频率截断逆式是L²极限，不是每点绝对积分。修改原aksoy_p232_240.tex对比带/不带2π约定和周期级数Parseval。
 - **POST8-M-032｜将L¹卷积公式不加条件套入L²。** 新建aksoy_plancherel_l2_convolution_post8_gate11.tex并在Plancherel之后实际input：f∈L²、g∈L¹，由加权Cauchy–Schwarz与Tonelli得||f*g||₂≤||f||₂||g||₁及F2(f*g)=F2f·hat g；f,g∈L²则卷积每点绝对存在、属于C₀，并可由F2f·F2g∈L¹的普通逆积分处处恢复。使用测试函数近似和Plancherel保证两类公式的正确函数空间解释。
-- GitHub源文件与QA脚本实际回读9份，V8结构/数学核验115项（TeX环境配对83）全通过。独立Node v22.16.0真实运行qa_post8_math_gate11.js共511项有限测试全通过，脚本最初将Gaussian的L²平方范数错用为范数，已修正重跑，GitHub最终版与实际运行版2895字符/FNV32=e36197e6一致。报告QUALITY_POST8_MATH_GATE11.md已提交，原402行物理页台账仅246—248、278—280、282七行局部M更新；R=402/402保留，整书T/其它M/F/C均未最终放行，没有宣称完成最新版PDF编译。
+- GitHub源文件与QA脚本实际回读9份，V8结构/数学核验115项（TeX环境配对83）全通过。独立Node v22.16.0真实运行qa_post8_math_gate11.js共511项有限测试全通过，脚本最初将Gaussian的L²平方范数错用为范数，已修正重跑，GitHub最终版与实际运行版2895字符/FNV32=e36197e6一致。报告[QUALITY_POST8_MATH_GATE11.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-11)已提交，原402行物理页台账仅246—248、278—280、282七行局部M更新；R=402/402保留，整书T/其它M/F/C均未最终放行，没有宣称完成最新版PDF编译。
