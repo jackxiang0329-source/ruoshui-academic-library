@@ -1660,3 +1660,8 @@ qa/verify_volume1_318_319.py已新增并配置到build-pdf.yml，源文防回退
 **已实际本地执行的有限/符号验证**：Python/SymPy确认两组正交特征向量及谱投影两极限、二阶块特征多项式、偏序平方反例、分段积分恒等式；此外实际执行无第三方依赖的Python有理数回归片段，均PASS。新增测试集成既有`qa/verify_volume1_297_333.py`；远端回读13条译者解答编号互异且严格递增、TeX begin/end配对一致、主入口引用存在、两文件以LF结尾且无尾随空白。
 
 **未完成**：第302题的\(\pi(n)\)最少正交矩阵完整证明不在本轮完成范围；上述局部有限数学核验不等于原版英文PDF逐符号复校、全卷333题数学终验、整份远端Python QA执行PASS、XeLaTeX或PDF逐页验收。PR继续Draft，尚不合入main。
+
+
+## 2026-10-28 第一卷卷首源码再合订（源码结构，非出版验收）
+
+原第一卷 `imprint` / `foreword` / `notations` / `classification` 四份卷首 TeX 已按唯一的原 `main.tex` 顺序合为 `chapters/volume1-original-frontmatter.tex`（4→1，净减3份）。四段各自保留原 Git Blob SHA 和原始内容字节、BEGIN/END 标记；原文件从新树工作区移除但 Git 历史保留。原有 `qa/verify_volume1_frontmatter.py` 改为先逐段恢复并核验 Git blob，再执行全部原有分类/记号/书目信息断言。合订不改变题目、答案、作者文字或插图，也不意味着 XeLaTeX/PDF、数学终审通过。

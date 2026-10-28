@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Structural regression for Volume I source pages 1--10; not full PDF QA."""
 from pathlib import Path
+import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,19 +12,42 @@ FILES = [
     "volume1-original-notations.tex",
     "volume1-original-classification.tex",
 ]
-sources = {
-    name: (ROOT/"chapters"/name).read_text(encoding="utf-8")
-    for name in FILES
-}
-
-# These inputs must occur once, in source order, before Chapter 1.
-positions = []
+BUNDLE = ROOT/"chapters"/"volume1-original-frontmatter.tex"
+merged = BUNDLE.read_text(encoding="utf-8")
+sources = {}
+starts = re.findall(
+    r"(?m)^% === BEGIN ORIGINAL: ([\w.-]+\.tex) ===$",
+    merged,
+)
+ends = re.findall(
+    r"(?m)^% === END ORIGINAL: ([\w.-]+\.tex) ===$",
+    merged,
+)
+assert starts == ends == FILES, ("frontmatter source order/boundaries", starts, ends)
 for name in FILES:
-    needle = r"\input{chapters/" + name + "}"
-    assert MAIN.count(needle) == 1, (name, "not referenced exactly once")
-    positions.append(MAIN.index(needle))
-assert positions == sorted(positions)
-assert positions[-1] < MAIN.index(r"\chapter{题目}\label{chap:volume-one}")
+    pattern = re.compile(
+        r"(?ms)^% === BEGIN ORIGINAL: " + re.escape(name) +
+        r" ===\n% Legacy Git blob SHA: ([a-f0-9]{40})\n(.*?)"
+        r"^% === END ORIGINAL: " + re.escape(name) + r" ===$"
+    )
+    matches = pattern.findall(merged)
+    assert len(matches) == 1, ("missing/duplicate original", name)
+    sha, wrapped = matches[0]
+    assert wrapped.endswith("\n\n"), ("missing separator LF", name)
+    source = wrapped[:-1]
+    raw = source.encode("utf-8")
+    actual = hashlib.sha1(
+        b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+    ).hexdigest()
+    assert actual == sha, ("modified original Git blob", name, actual, sha)
+    assert not (ROOT/"chapters"/name).exists(), ("obsolete split file", name)
+    sources[name] = source
+
+needle = r"\input{chapters/volume1-original-frontmatter.tex}"
+assert MAIN.count(needle) == 1
+assert MAIN.index(needle) < MAIN.index(r"\chapter{题目}\label{chap:volume-one}")
+for name in FILES:
+    assert r"\input{chapters/" + name + "}" not in MAIN, name
 
 # Validate environment nesting, not only begin/end counts.
 pattern = re.compile(r"\\(begin|end)\{([^}]+)\}")
