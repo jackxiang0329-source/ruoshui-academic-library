@@ -8,6 +8,21 @@
 
 这是一个用于长期维护数学书籍中文翻译、ElegantBook / LaTeX 排版、插图校对和数学质检的**私有仓库**。
 
+## 主分支 TeX 精简实绩（2026-10-28）
+
+按原定“先合订、再合并到主分支、避免碎片化文件”的整理目标，六个按书划分的源码合订 PR 已正式 squash 合并到 `main`。GitHub 主分支完整 Git Tree 已回读核实，仓库全部 TeX **953 → 616（净减少337份）**；这不是仅存在于工作分支的计划数字。
+
+| 书籍 | 原主分支 TeX | 现主分支 TeX | 已合并 PR |
+|---|---:|---:|---|
+| 《数学太空漫游》 | 212 | 147 | [#43](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/43) |
+| 《应用代数》 | 112 | 22 | [#47](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/47) |
+| 《数学证明：向高等数学过渡》 | 62 | 28 | [#51](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/51) |
+| 《数学小品》 | 100 | 43 | [#52](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/52) |
+| 《数学图标》 | 74 | 33 | [#53](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/53) |
+| 《实分析与复分析基础》 | 118 | 68 | [#60](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/60) |
+
+合订前已分别核验原始 Git Blob SHA 与主稿输入路径；原始章节由 Git 历史和合订源码内的旧文件名/SHA 标记保留溯源。**以上仅证明源码整理已落在主分支，不等于全书数学终审、XeLaTeX 三轮或 PDF 逐页验收通过。** 近期 GitHub Actions 存在 Runner 在执行步骤前即失败的情况；构建/出版状态须以实际成功记录为准。Aksoy 的 `.migration-pending` 保持不变。后续更改应直接维护已合订的章节，不要再次按页拆散。
+
 ## 全部数学图书统一规范
 
 本仓库以 **[数学图书翻译与出版统一执行规范](docs/math-book-quality-standard.md)** 为数学图书默认操作标准：原著完整逐项翻译、数学正确性优先、规范简体中文及术语表、TikZ/PGFPlots忠实插图、ElegantBook 4.7＋A4＋XeLaTeX、六类独立质量控制、GitHub可追溯交付和真实构建验收。项目明确的特殊要求优先。自动连续推进只在收到请求且工具/输入允许时实际执行；未通过的工作流、缺失源页和整书PDF未验收状态必须如实报告。
