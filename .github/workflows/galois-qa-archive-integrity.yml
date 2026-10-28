@@ -1,0 +1,23 @@
+name: Galois mathematics QA archive integrity
+
+on:
+  pull_request:
+    paths:
+      - 'books/hernandez-laszlo-galois-theory-zh/qa-*.md'
+      - 'books/hernandez-laszlo-galois-theory-zh/qa_math_audit_archive_manifest.json'
+      - 'books/hernandez-laszlo-galois-theory-zh/qa_verify_math_archive.py'
+      - '.github/workflows/galois-qa-archive-integrity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'books/hernandez-laszlo-galois-theory-zh/qa-*.md'
+      - 'books/hernandez-laszlo-galois-theory-zh/qa_math_audit_archive_manifest.json'
+      - 'books/hernandez-laszlo-galois-theory-zh/qa_verify_math_archive.py'
+
+jobs:
+  verify-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original report SHA and boundaries
+        run: python3 books/hernandez-laszlo-galois-theory-zh/qa_verify_math_archive.py
