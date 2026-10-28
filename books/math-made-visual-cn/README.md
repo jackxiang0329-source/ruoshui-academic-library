@@ -10,7 +10,7 @@
 - `figure-assets/`：250 组原书矢量插图的 17 个归档分段，已直接保存在 GitHub；不是原书的整本 PDF。
 - `restore_figures.sh`：自动验算 SHA-256、还原 `figures/*.pdf` 并核对数量；GitHub Actions 已自动执行。
 - `compile.sh`：从仓库克隆后也可自动恢复插图、三轮 XeLaTeX 编译。
-- `ROUND8_QA.md`：第八轮翻译阶段的历史记录；`quality-check.md`、`progress.md`：六轮专项质检、已验证的修订与明确的审核边界。
+- [第7—8轮原始报告合订](qa/translation-rounds-7-8.md)：第八轮翻译阶段的历史记录；`quality-check.md`、`progress.md`：六轮专项质检、已验证的修订与明确的审核边界。
 
 ## 云端使用（推荐，不占用你的电脑存储）
 
