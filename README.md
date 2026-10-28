@@ -10,7 +10,7 @@
 
 ## 主分支 TeX 精简实绩（2026-10-28）
 
-按原定“先合订、再合并到主分支、避免碎片化文件”的整理目标，六本书的七个源码合订 PR 已正式 squash 合并到 `main`。GitHub 主分支完整 Git Tree 已回读核实，仓库全部 TeX **953 → 613（净减少340份）**；这不是仅存在于工作分支的计划数字。
+按原定“先合订、再合并到主分支、避免碎片化文件”的整理目标，七本书的八个源码合订 PR 已正式 squash 合并到 `main`。GitHub 主分支完整 Git Tree 已回读核实，仓库全部 TeX **953 → 611（净减少342份）**；这不是仅存在于工作分支的计划数字。
 
 | 书籍 | 原主分支 TeX | 现主分支 TeX | 已合并 PR |
 |---|---:|---:|---|
@@ -19,6 +19,7 @@
 | 《数学证明：向高等数学过渡》 | 62 | 28 | [#51](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/51) |
 | 《数学小品》 | 100 | 40 | [#52](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/52)、[#69](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/69) |
 | 《数学图标》 | 74 | 33 | [#53](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/53) |
+| 《一学期概率论教程》 | 19 | 17 | [#70](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/70) |
 | 《实分析与复分析基础》 | 118 | 68 | [#60](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/60) |
 
 合订前已分别核验原始 Git Blob SHA 与主稿输入路径；原始章节由 Git 历史和合订源码内的旧文件名/SHA 标记保留溯源。**以上仅证明源码整理已落在主分支，不等于全书数学终审、XeLaTeX 三轮或 PDF 逐页验收通过。** 近期 GitHub Actions 存在 Runner 在执行步骤前即失败的情况；构建/出版状态须以实际成功记录为准。Aksoy 的 `.migration-pending` 保持不变。后续更改应直接维护已合订的章节，不要再次按页拆散。
