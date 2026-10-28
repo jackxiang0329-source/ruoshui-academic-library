@@ -8,3 +8,7 @@
 - `.migration-pending` 门禁在人工终验前保持。
 
 保留旧仓库及 Git 历史，不删除原 PDF，不在未审核前发布译著。
+
+## 2026-10-28 无损合订
+
+原`preface_trans.tex`、`intro_trans.tex`、`advice_trans.tex`三个卷首模块按主稿顺序合入`chapters/frontmatter-combined.tex`，本书TeX由16降至14；前十章竞赛题、提示与解答及`refs_trans.tex`完全保留。三份原文均按原UTF-8字节与Git SHA逐段归档，兼容原本无末尾换行的源码。源文件门禁：`python3 scripts/verify_lossless_book_bundles.py`。`.migration-pending`不撤销，数学及PDF最终质量验收尚未完成。

@@ -8,3 +8,7 @@
 - `.migration-pending` 门禁在人工终验前保持。
 
 保留旧仓库及 Git 历史，不删除原 PDF，不在未审核前发布译著。
+
+## 2026-10-28 无损合订
+
+原`chapters/frontmatter.tex`、`translator.tex`、`preface.tex`合为`chapters/frontmatter-combined.tex`；原`bibliography.tex`、`index.tex`合为`chapters/backmatter-combined.tex`。本书TeX由18降至15，原编排次序和完整原UTF-8内容、Git SHA及原字节长度均逐段保留；正文9章、参考答案、索引词条与排印主入口不改。中央门禁：`python3 scripts/verify_lossless_book_bundles.py`（仓库根目录）。保留`.migration-pending`，仍需整书XeLaTeX/PDF与数学翻译终审。
