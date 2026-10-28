@@ -1,0 +1,38 @@
+name: Check translation source indentation
+
+on:
+  pull_request:
+    paths:
+      - '**/*.tex'
+      - '**/*.cls'
+      - '**/*.sty'
+      - '**/*.bib'
+      - '**/*.py'
+      - '**/*.js'
+      - '**/*.json'
+      - '**/*.yml'
+      - '**/*.yaml'
+      - '**/*.sh'
+      - '**/*.md'
+      - '.editorconfig'
+  push:
+    branches: [main]
+    paths:
+      - '.editorconfig'
+      - 'scripts/check_source_whitespace.py'
+      - 'scripts/test_source_whitespace.py'
+
+jobs:
+  changed-whitespace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test checker
+        run: python3 -m unittest discover -s scripts -p test_source_whitespace.py
+      - name: Check new source lines only
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python3 scripts/check_source_whitespace.py --base "$BASE_SHA" --head "$HEAD_SHA"
