@@ -58,7 +58,7 @@ def check_math():
 
 
 def check_source():
-    s = (ROOT/'chapters/volume1-problems-315-333.tex').read_text('utf8')
+    s = (ROOT/'chapters/volume1-problems-297-333.tex').read_text('utf8')
     anchors = ('严格证明（只使用原题的处处可微条件',
                'm_x(t)=f(x)-t',
                '不依赖梯度连续',

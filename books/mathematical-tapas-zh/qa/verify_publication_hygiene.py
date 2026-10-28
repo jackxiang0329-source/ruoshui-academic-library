@@ -7,6 +7,7 @@ source copyright clearance or print-production acceptance.
 from __future__ import annotations
 import re
 import sys
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,8 +50,180 @@ def expanded_text(path: Path, ancestors: tuple[Path, ...] = ()) -> str:
         s,
     )
 
+def check_merged_source_shas(errors: list[str]) -> None:
+    r"""Rebuild and hash every archived source segment inside merged TeX files.
+
+    The seven proofs later inlined into Volume II are converted back to their
+    original \input lines before hashing; their own original blob SHAs are
+    checked independently by check_embedded_source_shas.
+    """
+    merged_files = {
+        "volume1-problems-001-074.tex": 3,
+        "volume1-problems-075-148.tex": 4,
+        "volume1-problems-149-222.tex": 4,
+        "volume1-problems-223-296.tex": 4,
+        "volume1-problems-297-333.tex": 2,
+        "volume1-original-hints-001-332.tex": 8,
+        "volume1-original-answers-001-148.tex": 5,
+        "volume1-original-answers-149-257.tex": 5,
+        "volume1-original-answers-258-333.tex": 5,
+        "volume2-problems-001-039.tex": 3,
+        "volume2-problems-040-078.tex": 3,
+        "volume2-problems-079-095.tex": 2,
+        "volume2-problems-096-130.tex": 3,
+        "volume2-problems-131-182.tex": 4,
+        "volume2-problems-183-208.tex": 2,
+    }
+    start_re = re.compile(
+        r"(?m)^% === MERGED SOURCE BEGIN: ([\w.-]+\.tex) "
+        r"\| original git-blob ([a-f0-9]{40}) ===\n"
+    )
+    end_re = re.compile(
+        r"(?m)^% === MERGED SOURCE END: ([\w.-]+\.tex) ===$"
+    )
+    inline_re = re.compile(
+        r"(?ms)^% --- BEGIN EMBEDDED SOURCE ([\w.-]+\.tex) ---\n"
+        r"% Legacy Git blob SHA: [a-f0-9]{40}\n"
+        r".*?^% --- END EMBEDDED SOURCE \1 ---$"
+    )
+    seen = set()
+    total = 0
+    restored_inputs = 0
+    for file_name, count in merged_files.items():
+        source = (CHAPTERS / file_name).read_text(encoding="utf-8")
+        starts = list(start_re.finditer(source))
+        ends = list(end_re.finditer(source))
+        if len(starts) != count or len(ends) != count:
+            errors.append(
+                f"{file_name}: merged boundaries {len(starts)}/{len(ends)}, "
+                f"expected {count}/{count}"
+            )
+            continue
+        outside = [source[:starts[0].start()]]
+        for index, (begin, finish) in enumerate(zip(starts, ends)):
+            old_name, expected_sha = begin.groups()
+            if (old_name in seen or old_name != finish.group(1)
+                    or finish.start() < begin.end()
+                    or (index + 1 < count
+                        and finish.end() >= starts[index + 1].start())):
+                errors.append(f"{file_name}: mismatched/overlapping old source {old_name}")
+                continue
+            seen.add(old_name)
+            segment = source[begin.end():finish.start()]
+            original, replacements = inline_re.subn(
+                lambda match: r"\input{chapters/" + match.group(1) + "}",
+                segment,
+            )
+            if ("% --- BEGIN EMBEDDED SOURCE " in original
+                    or "% --- END EMBEDDED SOURCE " in original):
+                errors.append(f"{file_name}: unpaired embedded source inside {old_name}")
+                continue
+            restored_inputs += replacements
+            data = original.encode("utf-8")
+            actual_sha = hashlib.sha1(
+                b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+            ).hexdigest()
+            if actual_sha != expected_sha:
+                errors.append(
+                    f"{file_name}: archived Git blob {old_name} changed: "
+                    f"expected {expected_sha}, got {actual_sha}"
+                )
+            if (CHAPTERS / old_name).exists():
+                errors.append(f"{file_name}: obsolete split source remains: {old_name}")
+            total += 1
+            next_begin = starts[index + 1].start() if index + 1 < count else len(source)
+            outside.append(source[finish.end():next_begin])
+        for block in outside:
+            for line in block.splitlines():
+                if (line.strip() and not line.lstrip().startswith("%")
+                        and line.strip() != r"\TapaCloseBox"):
+                    errors.append(f"{file_name}: untracked TeX outside archived markers")
+                    break
+    if total != 57 or len(seen) != 57 or restored_inputs != 7:
+        errors.append(
+            f"archival coverage: {total}/57 segments, "
+            f"{len(seen)}/57 unique names, {restored_inputs}/7 restored inputs"
+        )
+
+
+def check_embedded_source_shas(errors: list[str]) -> None:
+    """Guard original TeX bytes, relative order and provenance after inlining.
+
+    Original Git blobs are preserved by SHA and by per-source markers.
+    The sha1 checksum follows Git's own blob hashing convention.
+    """
+    embedded = {
+        "volume2-original-frontmatter.tex": [
+            "volume2-original-imprint.tex",
+            "volume2-original-foreword.tex",
+            "volume2-original-notations.tex",
+            "volume2-original-classification.tex",
+        ],
+        "volume2-problems-183-208.tex": [
+            f"volume2-supplement-{i}.tex" for i in range(192, 199)
+        ],
+        "volume2-problems-209-219.tex": [
+            "volume2-original-answer-210.tex",
+            "volume2-original-answer-219.tex",
+        ],
+        "volume2-problems-220-230.tex": [
+            f"volume2-original-answer-{i}.tex" for i in (220, 221, 222)
+        ],
+    }
+    for parent, original_files in embedded.items():
+        source = (CHAPTERS / parent).read_text(encoding="utf-8")
+        starts = re.findall(
+            r"(?m)^% --- BEGIN EMBEDDED SOURCE ([^\n]+) ---$", source)
+        ends = re.findall(
+            r"(?m)^% --- END EMBEDDED SOURCE ([^\n]+) ---$", source)
+        if starts != ends or starts != original_files:
+            errors.append(
+                f"{parent}: embedded source marker sequence {starts}/{ends} "
+                f"does not match {original_files}"
+            )
+            continue
+        for old_name in original_files:
+            pattern = (
+                r"(?ms)^% --- BEGIN EMBEDDED SOURCE " + re.escape(old_name)
+                + r" ---\n% Legacy Git blob SHA: ([a-f0-9]{40})\n(.*?)"
+                + r"^% --- END EMBEDDED SOURCE " + re.escape(old_name)
+                + r" ---$"
+            )
+            found = re.findall(pattern, source)
+            if len(found) != 1:
+                errors.append(f"{parent}: missing/duplicate original {old_name}")
+                continue
+            recorded, old_text = found[0]
+            original_bytes = old_text.encode("utf-8")
+            computed = hashlib.sha1(
+                b"blob " + str(len(original_bytes)).encode("ascii")
+                + b"\0" + original_bytes
+            ).hexdigest()
+            if computed != recorded:
+                errors.append(
+                    f"{parent}: old Git blob SHA mismatch for {old_name}: "
+                    f"expected {recorded}, computed {computed}"
+                )
+            if (CHAPTERS / old_name).exists():
+                errors.append(f"{parent}: stale standalone source {old_name}")
+            if r"\input{chapters/" + old_name + "}" in source:
+                errors.append(f"{parent}: stale nested input {old_name}")
+
+    # The three still-independent proofs are used directly by TeX smoke tests.
+    retained = (
+        "volume2-supplement-202-strict.tex",
+        "volume2-supplement-205-part5.tex",
+        "volume2-supplement-207-cauchy.tex",
+    )
+    for name in retained:
+        if not (CHAPTERS / name).is_file():
+            errors.append(f"missing independent smoke-test proof: {name}")
+
+
 def main() -> int:
     errors = []
+    check_merged_source_shas(errors)
+    check_embedded_source_shas(errors)
     main_tex = (ROOT / "main.tex").read_text(encoding="utf-8")
     cover_tex = (ROOT / "cover-design.tex").read_text(encoding="utf-8")
     if "公众号：三千弱水杂谈" not in main_tex:
@@ -67,8 +240,8 @@ def main() -> int:
     body = main_tex.split(r"\begin{document}", 1)[-1]
     inputs = re.findall(r"\\(?:input|TapaInput)\{([^}]+)\}", body)
     boxed_sources = re.findall(r"\\TapaInput\{(chapters/[^}]+)\}", body)
-    if len(boxed_sources) != 59:
-        errors.append(f"layout: expected 59 framed input modules; got {len(boxed_sources)}")
+    if len(boxed_sources) != 18:
+        errors.append(f"layout: expected 18 framed input modules; got {len(boxed_sources)}")
     for macro in ("TapaBeginEntry", "TapaCloseBox", "TapaSectionLabel"):
         if "\\" + macro not in main_tex:
             errors.append(f"layout: missing {macro} macro")
@@ -87,8 +260,8 @@ def main() -> int:
     if "frame hidden" in main_tex or "borderline west" in main_tex:
         errors.append("layout: obsolete open-rule style found; full gentle frames required")
     chapter_breaks = {
-        "volume2-problems-096-104.tex": "二星题",
-        "volume2-problems-183-195.tex": "三星题",
+        "volume2-problems-096-130.tex": "二星题",
+        "volume2-problems-183-208.tex": "三星题",
         "volume2-problems-220-230.tex": "开放问题",
     }
     for name, title in chapter_breaks.items():
@@ -97,6 +270,25 @@ def main() -> int:
             r"\\TapaCloseBox\s*\\chapter\{" + re.escape(title) + r"\}", s
         ):
             errors.append(f"layout: missing box closure before {title}")
+    # Regression gate for the six merged Volume-II files: check archival boundaries
+    # and exact frame closure count, including the original star-chapter boundaries.
+    second_volume_compacted = {
+        "volume2-problems-001-039.tex": (3, 2),
+        "volume2-problems-040-078.tex": (3, 2),
+        "volume2-problems-079-095.tex": (2, 1),
+        "volume2-problems-096-130.tex": (3, 3),
+        "volume2-problems-131-182.tex": (4, 3),
+        "volume2-problems-183-208.tex": (2, 2),
+    }
+    for name, (parts, expected_closures) in second_volume_compacted.items():
+        source = (CHAPTERS / name).read_text(encoding="utf-8")
+        starts = source.count("% === MERGED SOURCE BEGIN: ")
+        ends = source.count("% === MERGED SOURCE END: ")
+        closures = len(re.findall(r"(?m)^\\TapaCloseBox$", source))
+        if (starts, ends, closures) != (parts, parts, expected_closures):
+            errors.append(f"volume2: merged boundaries/closures wrong in {name}: "
+                          f"{starts}/{ends}/{closures}, expected "
+                          f"{parts}/{parts}/{expected_closures}")
     for path in inputs:
         if not (ROOT / path).is_file():
             errors.append(f"main.tex: missing input {path}")
@@ -126,6 +318,7 @@ def main() -> int:
     if errors:
         print("\n".join("FAIL: " + issue for issue in errors))
         return 1
+    print("PASS: 57/57 historical merged TeX Git blobs, 7/7 restored nested inputs")
     print(f"PASS: {len(chapter_files)} chapter files: no banned editorial "
           f"phrases or terminology variants; first volume 333 problems, "
           f"second volume 230 items; centered 45-degree watermark")

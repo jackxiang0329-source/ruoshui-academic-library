@@ -68,7 +68,7 @@ def check_math():
     print("PASS 317: 25 rational SPD determinant-one Hessians, Lewy/Cayley algebra")
 
 def check_source(root):
-    path=root/"chapters/volume1-problems-315-333.tex"
+    path=root/"chapters/volume1-problems-297-333.tex"
     source=path.read_text(encoding="utf8")
     a=source.index(r"\tapaproblem{317")
     b=source.index(r"\tapaproblem{318",a)

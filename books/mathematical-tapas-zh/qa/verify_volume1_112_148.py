@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT=Path(os.environ.get('ROOT_OVERRIDE',Path(__file__).resolve().parents[1]))
 MATH_ONLY=os.environ.get('MATH_ONLY')=='1'
 if not MATH_ONLY:
-    p112=(ROOT/'chapters/volume1-problems-112-130.tex').read_text('utf-8')
-    p131=(ROOT/'chapters/volume1-problems-131-148.tex').read_text('utf-8')
-    a125=(ROOT/'chapters/volume1-original-answers-125-148.tex').read_text('utf-8')
+    p112=(ROOT/'chapters/volume1-problems-075-148.tex').read_text('utf-8')
+    p131=(ROOT/'chapters/volume1-problems-075-148.tex').read_text('utf-8')
+    a125=(ROOT/'chapters/volume1-original-answers-001-148.tex').read_text('utf-8')
 
 # Tapa132: n=1 leaves (a1,a1) empty. Test meaningful n>=2 cases
 # by constructing polynomial coefficients independently of product evaluation.

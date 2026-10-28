@@ -9,8 +9,8 @@ from fractions import Fraction as Q
 import math
 
 root = Path(__file__).resolve().parents[1]
-problem = (root/"chapters/volume1-problems-001-037.tex").read_text(encoding="utf-8")
-hints = (root/"chapters/volume1-original-hints-001-037.tex").read_text(encoding="utf-8")
+problem = (root/"chapters/volume1-problems-001-074.tex").read_text(encoding="utf-8")
+hints = (root/"chapters/volume1-original-hints-001-332.tex").read_text(encoding="utf-8")
 
 def section(source, k, marker):
     start = source.index(marker + "{" + str(k))

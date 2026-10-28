@@ -46,7 +46,7 @@ def check_math():
     print('PASS Tapa60: H_n-log(n) trends to Euler-Mascheroni constant')
 
 def check_source():
-    path=ROOT/'chapters/volume1-problems-057-074.tex'
+    path=ROOT/'chapters/volume1-problems-001-074.tex'
     s=path.read_text(encoding='utf-8')
     assert '适用范围及完整归纳证明' in s
     assert r'(n)_{k+1}' in s

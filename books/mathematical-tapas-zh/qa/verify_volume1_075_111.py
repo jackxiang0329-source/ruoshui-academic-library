@@ -10,10 +10,10 @@ import cmath
 import math
 
 ROOT = Path(__file__).resolve().parents[1]
-p75 = (ROOT/"chapters/volume1-problems-075-093.tex").read_text(encoding="utf8")
-p94 = (ROOT/"chapters/volume1-problems-094-111.tex").read_text(encoding="utf8")
-a70 = (ROOT/"chapters/volume1-original-answers-070-098.tex").read_text(encoding="utf8")
-a99 = (ROOT/"chapters/volume1-original-answers-099-124.tex").read_text(encoding="utf8")
+p75 = (ROOT/"chapters/volume1-problems-075-148.tex").read_text(encoding="utf8")
+p94 = (ROOT/"chapters/volume1-problems-075-148.tex").read_text(encoding="utf8")
+a70 = (ROOT/"chapters/volume1-original-answers-001-148.tex").read_text(encoding="utf8")
+a99 = (ROOT/"chapters/volume1-original-answers-001-148.tex").read_text(encoding="utf8")
 
 # Guard original 77 strict-inequality boundary at n=1.
 assert r"\qquad(n\ge2)" in p75

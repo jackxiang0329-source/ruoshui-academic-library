@@ -10,9 +10,9 @@ from pathlib import Path
 import math
 
 ROOT=Path(__file__).resolve().parents[1]
-p186=(ROOT/"chapters/volume1-problems-186-204.tex").read_text("utf8")
-p205=(ROOT/"chapters/volume1-problems-205-222.tex").read_text("utf8")
-a202=(ROOT/"chapters/volume1-original-answers-202-220.tex").read_text("utf8")
+p186=(ROOT/"chapters/volume1-problems-149-222.tex").read_text("utf8")
+p205=(ROOT/"chapters/volume1-problems-149-222.tex").read_text("utf8")
+a202=(ROOT/"chapters/volume1-original-answers-149-257.tex").read_text("utf8")
 assert "原印内部符号冲突" in p186
 assert r"\frac{(-1)^n}{n}\operatorname{tr}(A^n)z^n" in p186
 assert r"\frac{(-1)^{n-1}}n\operatorname{tr}(A^n)z^n" in p186

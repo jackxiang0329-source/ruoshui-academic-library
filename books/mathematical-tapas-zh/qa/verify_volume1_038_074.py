@@ -9,10 +9,10 @@ from fractions import Fraction as F
 import math
 
 ROOT=Path(__file__).resolve().parents[1]
-P=(ROOT/"chapters/volume1-problems-038-056.tex").read_text(encoding="utf-8")
-H=(ROOT/"chapters/volume1-original-hints-038-074.tex").read_text(encoding="utf-8")
-A=(ROOT/"chapters/volume1-original-answers-038-069.tex").read_text(encoding="utf-8")
-P2=(ROOT/"chapters/volume1-problems-057-074.tex").read_text(encoding="utf-8")
+P=(ROOT/"chapters/volume1-problems-001-074.tex").read_text(encoding="utf-8")
+H=(ROOT/"chapters/volume1-original-hints-001-332.tex").read_text(encoding="utf-8")
+A=(ROOT/"chapters/volume1-original-answers-001-148.tex").read_text(encoding="utf-8")
+P2=(ROOT/"chapters/volume1-problems-001-074.tex").read_text(encoding="utf-8")
 
 def block(text,marker,n):
     token=marker+"{"+str(n)+"（"

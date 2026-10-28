@@ -88,19 +88,41 @@ def check_math():
 def check_sources(root):
     main=(root/"main.tex").read_text(encoding="utf8")
     families=(
-        ("problems",17,r"volume1-problems-[^}]+\.tex"),
-        ("hints",8,r"volume1-original-hints-[^}]+\.tex"),
-        ("answers",15,r"volume1-original-answers-[^}]+\.tex"),
+        ("problems",5,r"volume1-problems-[^}]+\.tex"),
+        ("hints",1,r"volume1-original-hints-[^}]+\.tex"),
+        ("answers",3,r"volume1-original-answers-[^}]+\.tex"),
     )
     all_ids={}
     for kind,nfiles,pattern in families:
-        names=re.findall(r"\\input\{chapters/("+pattern+r")\}",main)
+        names=re.findall(r"\\(?:input|TapaInput)\{chapters/("+pattern+r")\}",main)
         assert len(names)==nfiles,(kind,len(names),names)
         assert len(names)==len(set(names)),(kind,"repeated chapter")
         ids=[]
         typed=[]
         for name in names:
             content=(root/"chapters"/name).read_text(encoding="utf8")
+            if kind=="hints":
+                # Eight historical segments: original content is audited against Git blobs
+                # at consolidation time; these markers retain their recoverable boundaries.
+                assert content.count("% === MERGED SOURCE BEGIN: ") == 8
+                assert content.count("% === MERGED SOURCE END: ") == 8
+                assert len(re.findall(r"(?m)^\\TapaCloseBox$", content)) == 7
+            if kind=="answers":
+                assert content.count("% === MERGED SOURCE BEGIN: ") == 5
+                assert content.count("% === MERGED SOURCE END: ") == 5
+                assert len(re.findall(r"(?m)^\\TapaCloseBox$", content)) == 4
+            if kind=="problems":
+                expected_segments={
+                    "volume1-problems-001-074.tex":3,
+                    "volume1-problems-075-148.tex":4,
+                    "volume1-problems-149-222.tex":4,
+                    "volume1-problems-223-296.tex":4,
+                    "volume1-problems-297-333.tex":2,
+                }
+                count=expected_segments[name]
+                assert content.count("% === MERGED SOURCE BEGIN: ") == count
+                assert content.count("% === MERGED SOURCE END: ") == count
+                assert len(re.findall(r"(?m)^\\TapaCloseBox$", content)) == count-1
             if kind=="problems":
                 rows=[("problem",int(n)) for n in
                       re.findall(r"(?m)^\\tapaproblem\{(\d+)（",content)]
@@ -138,10 +160,10 @@ def check_sources(root):
     assert "- **第一卷308题**：保留其迹二次型提示" not in qa
     assert "第一卷311题（旧质检误判正式撤销）" in qa
     assert "第一卷第275题（PDF物理第90页；2026-10-24撤销历史误判）" in qa
-    q308=(root/"chapters/volume1-problems-297-314.tex").read_text(encoding="utf8")
-    q275=(root/"chapters/volume1-problems-260-278.tex").read_text(encoding="utf8")
-    a326=(root/"chapters/volume1-original-answers-320-327.tex").read_text(encoding="utf8")
-    a083=(root/"chapters/volume1-original-answers-070-098.tex").read_text(encoding="utf8")
+    q308=(root/"chapters/volume1-problems-297-333.tex").read_text(encoding="utf8")
+    q275=(root/"chapters/volume1-problems-223-296.tex").read_text(encoding="utf8")
+    a326=(root/"chapters/volume1-original-answers-258-333.tex").read_text(encoding="utf8")
+    a083=(root/"chapters/volume1-original-answers-001-148.tex").read_text(encoding="utf8")
     assert "原书实印错误（原PDF物理第136页图像确认）" in a083
     assert r"\sum_{n=1}^{\infty}\frac{H_n}{n^2}" in a083
     assert "2\zeta(3)" in a083

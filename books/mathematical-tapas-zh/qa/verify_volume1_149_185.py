@@ -9,10 +9,10 @@ from itertools import permutations
 from math import cos, sin, pi, factorial, sqrt
 
 ROOT=Path(__file__).resolve().parents[1]
-P1=(ROOT/"chapters/volume1-problems-149-166.tex").read_text(encoding="utf-8")
-P2=(ROOT/"chapters/volume1-problems-167-185.tex").read_text(encoding="utf-8")
-A=(ROOT/"chapters/volume1-original-answers-149-178.tex").read_text(encoding="utf-8")
-A2=(ROOT/"chapters/volume1-original-answers-179-201.tex").read_text(encoding="utf-8")
+P1=(ROOT/"chapters/volume1-problems-149-222.tex").read_text(encoding="utf-8")
+P2=(ROOT/"chapters/volume1-problems-149-222.tex").read_text(encoding="utf-8")
+A=(ROOT/"chapters/volume1-original-answers-149-257.tex").read_text(encoding="utf-8")
+A2=(ROOT/"chapters/volume1-original-answers-149-257.tex").read_text(encoding="utf-8")
 
 def matrix_product(X,Y):
     return [[sum(X[i][k]*Y[k][j] for k in range(len(Y)))

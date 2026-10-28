@@ -9,10 +9,10 @@ from pathlib import Path
 import math
 
 ROOT=Path(__file__).resolve().parents[1]
-P=(ROOT/"chapters/volume1-problems-260-278.tex").read_text("utf8")
-A=(ROOT/"chapters/volume1-original-answers-258-276.tex").read_text("utf8")
-A277=(ROOT/"chapters/volume1-original-answers-277-294.tex").read_text("utf8")
-H=(ROOT/"chapters/volume1-original-hints-261-306.tex").read_text("utf8")
+P=(ROOT/"chapters/volume1-problems-223-296.tex").read_text("utf8")
+A=(ROOT/"chapters/volume1-original-answers-258-333.tex").read_text("utf8")
+A277=(ROOT/"chapters/volume1-original-answers-258-333.tex").read_text("utf8")
+H=(ROOT/"chapters/volume1-original-hints-001-332.tex").read_text("utf8")
 
 # Source guards distinguish printing errors from old OCR false positives.
 assert "本轮新确认的原印积分归一化错误" in A  # 262 omitted a

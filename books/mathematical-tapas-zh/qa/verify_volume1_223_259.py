@@ -10,10 +10,10 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-P1=(ROOT/"chapters/volume1-problems-223-241.tex").read_text("utf8")
-P2=(ROOT/"chapters/volume1-problems-242-259.tex").read_text("utf8")
-A2=(ROOT/"chapters/volume1-original-answers-240-257.tex").read_text("utf8")
-A3=(ROOT/"chapters/volume1-original-answers-258-276.tex").read_text("utf8")
+P1=(ROOT/"chapters/volume1-problems-223-296.tex").read_text("utf8")
+P2=(ROOT/"chapters/volume1-problems-223-296.tex").read_text("utf8")
+A2=(ROOT/"chapters/volume1-original-answers-149-257.tex").read_text("utf8")
+A3=(ROOT/"chapters/volume1-original-answers-258-333.tex").read_text("utf8")
 assert r"\boxed{z=\sqrt{x^2+y^2}}" in P1
 assert r"\rho\le z\le\sqrt{9-\rho^2}" in P1
 assert "中文旧译的确定性转录错误" in P1
