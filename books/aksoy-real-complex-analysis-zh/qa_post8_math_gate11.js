@@ -32,9 +32,22 @@ for (const a of [.5,1.2,2.5]) for (const b of [.4,1.4,2.2]) {
       "Plancherel polarization", a+":"+b);
 }
 for (const R of [2,4,6,10]) {
-  const exactTail=simpson(xi => PI*Math.exp(-xi*xi/2)/PI, R, 18, 2400);
-  const fromL2=simpson(xi => 2*PI*Math.exp(-xi*xi/2)/(2*PI),R,18,2400);
-  ck(Math.abs(exactTail-fromL2)<1e-12,"L2 inverse tail energy",R);
+  // Compare actual spatial energy with spectral tail using independent
+  // Simpson integrals: f(x)=exp(-x^2), hat f=sqrt(pi)*exp(-xi^2/4).
+  // The finite window x in [-25,25] necessarily misses a positive tail.
+  const invCut = x=>simpson(xi=>Math.sqrt(PI)*Math.exp(-xi*xi/4)*
+      Math.cos(xi*x)/(2*PI),-R,R,1000);
+  const frequencyTail=simpson(xi=>Math.exp(-xi*xi/2),R,20,2000);
+  const expectedEnergy=Math.sqrt(PI/2)-frequencyTail;
+  const directSpatialEnergy=simpson(x=>invCut(x)**2,-25,25,1000);
+  ck(Math.abs(directSpatialEnergy-expectedEnergy)<(R===2?.003:.00005),
+      "independent spectral projection L2 energy",R);
+  ck(directSpatialEnergy<=expectedEnergy+1e-7,
+      "finite-window energy bound",R);
+  const missingAtZero=1-invCut(0);
+  const gaussTail=simpson(xi=>Math.exp(-xi*xi/4),R,20,2000)/Math.sqrt(PI);
+  ck(Math.abs(missingAtZero-gaussTail)<1e-9,
+      "independent Gaussian inverse at origin",R);
   for (let j=0;j<=24;j++) {
     const x=-3+j/4;
     const inverse=simpson(xi => Math.sqrt(PI)*Math.exp(-xi*xi/4) *
@@ -63,7 +76,15 @@ for (const p of [.55,.65,.75,.9,1]) {
   const tail=2*(1+20000)**(1-2*p)/(2*p-1);
   ck(Math.abs(normNum+tail-exactNorm)<.02,"L2 but not L1 power",p);
   const l1Trunc = 2*simpson(x=>(1+x)**(-p),0,100,4000);
-  ck(l1Trunc>0 && exactNorm>0,"L2 not L1 definitional caution",p);
+  const analyticTrunc=T=>p===1 ? 2*Math.log1p(T) :
+    2*Math.expm1((1-p)*Math.log1p(T))/(1-p);
+  ck(Math.abs(l1Trunc-analyticTrunc(100))<1e-6,
+      "L1 truncated primitive vs independent quadrature",p);
+  ck(analyticTrunc(1e8)>analyticTrunc(1e4) &&
+     analyticTrunc(1e4)>analyticTrunc(100),
+      "L1 divergent truncation growth",p);
+  ck(Math.abs(exactNorm-2/(2*p-1))<1e-14,
+      "L2 self-convolution at the origin",p);
 }
 console.log(JSON.stringify({
   pass:true, assertions, groups, node:process.version,

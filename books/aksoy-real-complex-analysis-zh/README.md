@@ -14,7 +14,7 @@
 
 - **唯一主入口**：`aksoy_main.tex`（根目录 `main.tex` 为调用入口）。
 - **九份连续正文**：`aksoy_body_pp015_027.tex`、`aksoy_body_pp027_072.tex`、`aksoy_body_pp073_118.tex`、`aksoy_body_pp119_164.tex`、`aksoy_body_pp165_210.tex`、`aksoy_body_pp211_256.tex`、`aksoy_body_pp257_302.tex`、`aksoy_body_pp303_348.tex`、`aksoy_body_pp349_382.tex`；主稿第1—14页原有内容仍在 `aksoy_main.tex`。
-- **独立保留**：TikZ 图稿、数学证明补充与解答、纯矢量封面、出版样式、书末作者和文献、中文索引，不盲目混合。
+- **独立保留**：TikZ 图稿、数学证明补充与解答、纯矢量封面、出版样式、合订后的书末作者／文献／中文索引，不盲目混合。
 - **精确来源台账**：`qa_aksoy_merge_manifest.json` 记录59份历史 TeX 的原 Git blob SHA-1 与字节大小；合并正文中的 `BEGIN/END ORIGINAL` 标记可逐段还原。
 - **静态质检**：`node qa_aksoy_consolidation.js` 校验原始哈希、顺序、嵌套 `\input` 和主入口；旧QA由 `qa_aksoy_merged_sources.js` 在测试时读取原段，不影响 XeLaTeX。
 - 原有校勘报告中 `aksoy_p*.tex` 等旧文件名是历史定位，不再是物理源码路径；后续改动应在新合订稿的对应段落内进行。
@@ -97,3 +97,7 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 ## 2026-10-28：书末资料无损合订
 
 原 `aksoy_backmatter_author_bibliography.tex` 与 `aksoy_index_cn.tex` 按主稿先后次序无损合入 `aksoy_endmatter_author_bibliography_index.tex`，全书 TeX 68→67。作者简介、56条原著参考文献、索引的288词条及原始印刷页码均未改动，原Git SHA留存在合订源码和 `qa_aksoy_merge_manifest.json`。既有59份正文历史源不变；构建与PDF成品仍未验收，本变更不撤销 `.migration-pending`。
+
+## 2026-10-28：Plancherel／卷积专项复核
+
+在现有 `aksoy_plancherel_l2_convolution_post8_gate11.tex` 补证 $f_p(x)=(1+|x|)^{-p}$（$1/2<p\le1$）属于 $L^2\setminus L^1$，而 $(f_p*f_p)(0)=2/(2p-1)$；用严格实例澄清 $L^2$ 卷积不能冒用 $L^1$ 逐点傅里叶积分。增强 `qa_post8_math_gate11.js`：对高斯频域截断逆变换在空间积分其平方，并与独立频率尾部积分交叉校验；又以截断幂函数的解析原函数和独立 Simpson 数值积分相互检验。不改动59段SHA历史正文、图稿或合订书末；这仍不构成XeLaTeX或PDF终验。
