@@ -5,6 +5,7 @@ import re
 from math import sqrt, pi
 from merged_challenges import read_challenge
 from merged_solutions import read_solution
+from merged_backmatter import archive_section, verify_archive
 ROOT=Path(__file__).resolve().parents[1]
 def read(p):
     x=ROOT/p
@@ -59,10 +60,11 @@ def review():
     print("17/18 PASS: 129 numbered challenges and solutions")
     main=read("main.tex")
     inputs=re.findall(r"\\input\{([^}]+)\}",main)
-    assert len(inputs)==17  # ten chapter, two solution, five other inputs
+    assert len(inputs)==15  # ten chapter, two solution, three other inputs
     assert all((ROOT/x).is_file() for x in inputs)
-    references=read("backmatter/references.tex")
-    indices=read("backmatter/index.tex")
+    verify_archive()
+    references=archive_section("backmatter/references.tex")
+    indices=archive_section("backmatter/index.tex")
     assert references.count(r"\BackRef{")==88
     assert indices.count(r"\Idx{")+indices.count(r"\IdxSub{")==390
     print("18/18 PASS: main dependencies, 88 references and 390 ORIGINAL-page index entries")

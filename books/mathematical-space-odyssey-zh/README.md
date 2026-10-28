@@ -99,3 +99,7 @@
 - 本轮物理TeX **165→147（净减18）**，此前整理分支的1—10章正文合并一起累计 **212→147（净减65）**。独立的 **129份TikZ图文件**、参考文献、索引和作者信息继续保留，不为了减少文件数合并可编辑插图。
 - 从Git远端源码树检查：`main.tex` **17/17** 处直接引用存在且不重复；十章正文及两份解答中的 **129/129** 处图形 `\\input` 引用目标存在且各出现一次。
 - **质量边界**：以上是Git内容逐段一致性、编号及路径静态核对；新分支完整Python数学QA、XeLaTeX实际编译、PDF逐页视觉验收和原图逐图检查尚未取得新的PASS证据。继续保留Draft，主分支未合入。
+
+## 2026-10-28：书末三件套源码无损合订
+
+将 `backmatter/references.tex`、`index.tex`、`about-authors.tex` 三份连续 TeX 保留原始字节及 Git Blob SHA，合并为唯一可编译的 `backmatter/book-endmatter-combined.tex`。书籍 TeX **147→145**；主稿输入 **17→15**。原始三份的顺序、88条文献、390条索引、两位作者简介、11段PDF物理页审计标记均保持。既有 `qa/verify_backmatter.py` 和 `qa/verify_eight_rounds.py` 均改为通过 `qa/merged_backmatter.py` 逐段恢复并验证 SHA 后检查；129份独立TikZ图稿不动。此为源码审计，不是完整XeLaTeX/PDF或原图逐张视觉验收。

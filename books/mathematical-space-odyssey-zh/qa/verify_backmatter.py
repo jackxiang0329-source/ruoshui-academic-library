@@ -7,12 +7,10 @@ This tests transcription structure and coverage; not a complete LaTeX build.
 """
 from pathlib import Path
 import re
+from merged_backmatter import archive_section, verify_archive
 
 ROOT=Path(__file__).resolve().parents[1]
 BACK=ROOT/"backmatter"
-REFS=[BACK/"references.tex"]
-INDEX=[BACK/"index.tex"]
-AUTHORS=BACK/"about-authors.tex"
 
 def split_pages(text, stem, total):
     """Preserve original per-page coverage tests after joining source files."""
@@ -24,11 +22,12 @@ def split_pages(text, stem, total):
     return chunks[2::2]
 
 def scan():
-    files=REFS+INDEX+[AUTHORS]
-    assert all(p.exists() for p in files),[str(p) for p in files if not p.exists()]
-    ref_text=split_pages(REFS[0].read_text(encoding="utf-8"), "references", 3)
-    idx_text=split_pages(INDEX[0].read_text(encoding="utf-8"), "index", 7)
-    bio=AUTHORS.read_text(encoding="utf-8")
+    verify_archive()
+    reference=archive_section("backmatter/references.tex")
+    original_index=archive_section("backmatter/index.tex")
+    bio=archive_section("backmatter/about-authors.tex")
+    ref_text=split_pages(reference, "references", 3)
+    idx_text=split_pages(original_index, "index", 7)
     rcounts=[len(re.findall(r"\\BackRef\{",x)) for x in ref_text]
     icounts=[len(re.findall(r"\\Idx(?:Sub)?\{",x)) for x in idx_text]
     assert rcounts==[26,31,31],rcounts
@@ -48,11 +47,13 @@ def scan():
     source_names=[f"references-{i:02d}.tex" for i in range(1,4)] + [f"index-{i:02d}.tex" for i in range(1,8)] + ["about-authors.tex"]
     for filename,text in zip(source_names,ref_text+idx_text+[bio]):
         assert "TODO" not in text and "**" not in text
-    # An original page may begin an environment that closes on a later page.
-    # Check balance on the new whole-file sources, not separately per PDF page.
-    for file in files:
-        data=file.read_text(encoding="utf-8")
-        assert data.count(r"\begin{") == data.count(r"\end{"),file
+    # Original page may start an environment closed on a following page.
+    for filename, data in (
+        ("references", reference), ("index", original_index), ("authors", bio)
+    ):
+        assert data.count(r"\begin{") == data.count(r"\end{"), filename
+    whole=(BACK/"book-endmatter-combined.tex").read_text(encoding="utf-8")
+    assert whole.count(r"\begin{") == whole.count(r"\end{")
     refs="\n".join(ref_text)
     assert "Loomis" in refs and "Whitney" in refs
     assert "Loyd" in refs and "Tuckerman" in refs and "Shephard" in refs
@@ -65,14 +66,12 @@ def scan():
         assert token in idx,token
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
     assert main.index(r"\backmatter")>main.index(r"\input{solutions/solutions-06.tex}")
-    for file in files:
-        command=r"\input{"+str(file.relative_to(ROOT)).replace("\\","/")+"}"
-        assert command in main,command
-    assert main.index(r"\input{backmatter/references.tex}")<main.index(
-        r"\input{backmatter/index.tex}")<main.index(
-        r"\input{backmatter/about-authors.tex}")
+    combined_command=r"\input{backmatter/book-endmatter-combined.tex}"
+    assert main.count(combined_command)==1
+    for old_name in ("references.tex","index.tex","about-authors.tex"):
+        assert r"\input{backmatter/"+old_name+"}" not in main
     print("PASS: 88 bibliography records, 390 index entries/subentries, 2 full biographies")
-    print("PASS: source pagination preserved; 3 back-matter TeX files (11 original audit segments) wired to ElegantBook")
+    print("PASS: source pagination preserved; 1 back-matter TeX bundle (3 Git-SHA sections, 11 original audit segments) wired to ElegantBook")
 
 if __name__=="__main__":
     scan()
