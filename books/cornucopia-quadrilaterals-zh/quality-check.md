@@ -50,3 +50,9 @@
 ### 续译位置
 
 **PDF 第 65 页下半，第 2.9 节《旁切圆四边形与厄克特定理》**。不得把此前已读但未翻译的第 2.9 节算作已完成。
+
+## 2026-10-28 源码无损合订（仅图形源结构）
+
+- 从 `395dacdce16b` 基线，新建独立 Draft PR，将第一章两份分轮 TikZ 文件合为 `figures/ch01-details.tex`，第二章四份图形源合为原路径 `figures/ch02-diagrams.tex`；全书 TeX 文件数从 12 份减至 8 份（净减 4 份）。
+- 六份原始源片段在合订文件中按原顺序保留，用 `BEGIN/END ORIGINAL` 注释隔离；`qa_figure_merge_manifest.json` 保存逐文件 Git blob SHA，`qa_verify_figure_merge.py` 用 Git blob 哈希校验正文未改变、旧输入不残留。修改 `ch01.tex`、`ch02.tex` 的加载关系，不改公式、译文、图形坐标、题目或证明。
+- **未完成**：此轮没有真实 XeLaTeX 三遍、PDF 图形逐页质检、原著几何图逐线审查；§2.9 `ch02-s9.tex` 未接入且数学/图形仍待核验。该 PR 不应在 CI、编译与审校证据补齐前合并。
