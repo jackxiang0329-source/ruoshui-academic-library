@@ -19,8 +19,7 @@ SOURCES = [BOOK, ROOT / "chapters" / "preface.tex",
            *CHAPTERS, *SOLUTIONS,
            ROOT / "backmatter" / "source-index.tex",
            ROOT / "backmatter" / "about-authors.tex",
-           ROOT / "backmatter" / "index-zh-a-m.tex",
-           ROOT / "backmatter" / "index-zh-m-z.tex"]
+           ROOT / "backmatter" / "index-zh.tex"]
 BANNED_PROCESS = [
     "目视校核", "本译稿", "后续质检", "尚待质检", "本轮质检", "待进一步翻译",
     "TODO", "FIXME", "占位文字", "稍后补充", "编译时替换", "本次修订",
@@ -45,8 +44,7 @@ def scan():
     errors = []
     expected_files = [
         *(ROOT / "chapters" / f"ch{i:02d}.tex" for i in range(1, 21)),
-        *(ROOT / "chapters" / f"ch{i:02d}-challenges.tex" for i in range(1, 21)),
-        *(ROOT / "solutions" / f"sol{i:02d}.tex" for i in range(1, 21))
+        *(ROOT / "solutions" / f"sol{i:02d}.tex" for i in range(1, 21, 5))
     ]
     missing_files = [p for p in [*expected_files, *SOURCES] if not p.is_file()]
     if missing_files:
@@ -73,6 +71,11 @@ def scan():
                 errors.append(f"{path.relative_to(ROOT)}: TeX环境begin/end不配对: {m.group(0)}")
         if stack:
             errors.append(f"{path.relative_to(ROOT)}: TeX环境未关闭: {stack}")
+    # A chapter and its original end-of-chapter challenges now live in one TeX file.
+    for i in range(1, 21):
+        body = visible((ROOT / "chapters" / f"ch{i:02d}.tex").read_text(encoding="utf-8"))
+        if body.count(r"\section{挑战题}") != 1:
+            errors.append(f"第{i}章的挑战题标题未保留或重复")
     for i, heading in enumerate(EXPECTED_CHAPTERS, 1):
         stem = f"ch{i:02d}"
         chapter = visible((ROOT / "chapters" / (stem + ".tex")).read_text(encoding="utf-8"))

@@ -77,7 +77,7 @@ def check_sources():
         "中文字体配置": "Noto Serif CJK SC" in main and "Noto Sans CJK SC" in main,
         "双字段缩进": r"\parindent}{2\ccwd}" in main,
         "目录": r"\tableofcontents" in main,
-        "解答章节": all(fr"\input{{solutions/sol{i:02}}}" in main for i in range(1, 21)),
+        "解答合订分册": all(fr"\input{{solutions/sol{i:02}}}" in main for i in range(1, 21, 5)),
         "正文章节": all(fr"\input{{chapters/ch{i:02}}}" in main for i in range(1, 21)),
         "中文图片来源完整": (ROOT / "tools" / "verify_figures.py").is_file()
     }

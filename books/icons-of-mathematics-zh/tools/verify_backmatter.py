@@ -62,25 +62,16 @@ def bilingual(path):
 
 
 def verify():
-    source_paths = [BACK / "source-index-a-m.tex", BACK / "source-index-m-z.tex"]
-    bilingual_paths = [BACK / "index-zh-a-m.tex", BACK / "index-zh-m-z.tex"]
-    sources = [lines_from(p, "origindexentry") for p in source_paths]
-    pairs = [bilingual(p) for p in bilingual_paths]
-    expected = [198, 156]
-    for j, count in enumerate(expected):
-        if len(sources[j]) != count or len(pairs[j]) != count:
-            fail(f"Part {j+1}: source/bilingual counts differ from {count}")
-        for k, (zh, en) in enumerate(pairs[j], 1):
-            if en != sources[j][k-1]:
-                fail(f"Part {j+1} entry {k}: original English term/page mismatch")
-    if sum(map(len, sources)) != 354:
-        fail("Original source index must contain 354 corrected entries")
+    sources = lines_from(BACK / "source-index-original.tex", "origindexentry")
+    pairs = bilingual(BACK / "index-zh.tex")
+    if len(sources) != 354 or len(pairs) != 354:
+        fail(f"Index must contain 354 aligned entries: {len(sources)} / {len(pairs)}")
+    for k, (zh, en) in enumerate(pairs, 1):
+        if en != sources[k - 1]:
+            fail(f"Index entry {k}: original English term/page mismatch")
 
-    bib_parts = [BACK / name for name in (
-        "refs-01-a-e.tex", "refs-02-f-n.tex", "refs-03-o-y.tex"
-    )]
-    ref_counts = [len(lines_from(p, "refentry")) for p in bib_parts]
-    if ref_counts != [56, 61, 43]:
+    ref_counts = len(lines_from(BACK / "references.tex", "refentry"))
+    if ref_counts != 160:
         fail(f"Bibliography records differ from original 160: {ref_counts}")
 
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
@@ -88,20 +79,24 @@ def verify():
     for item in ("references", "source-index", "about-authors"):
         if rf"\input{{backmatter/{item}}}" not in main:
             fail(f"main.tex missing backmatter/{item}")
-    for item in ("index-zh-a-m", "index-zh-m-z"):
+    for item in ("index-zh",):
         if rf"\input{{backmatter/{item}}}" not in index_main:
             fail(f"source-index.tex missing bilingual file {item}")
     if "原书页码" not in index_main or "不是" not in index_main:
         fail("Source-page index must prominently distinguish original from Chinese pagination")
 
     total = 0
-    for ch, count in enumerate(CHALLENGE_COUNTS, 1):
-        path = ROOT / "solutions" / f"sol{ch:02}.tex"
+    for start_ch in (1, 6, 11, 16):
+        path = ROOT / "solutions" / f"sol{start_ch:02}.tex"
         content = path.read_text(encoding="utf-8")
         got = [(int(a), int(b)) for a, b in re.findall(
             r"\\paragraph\{(\d+)\.(\d+)\.\}", content
         )]
-        expected_ids = [(ch, k) for k in range(1, count+1)]
+        expected_ids = [
+            (ch, k)
+            for ch in range(start_ch, start_ch + 5)
+            for k in range(1, CHALLENGE_COUNTS[ch - 1] + 1)
+        ]
         if got != expected_ids:
             fail(f"{path}: expected {expected_ids}, got {got}")
         total += len(got)
