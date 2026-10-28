@@ -10,15 +10,7 @@ from random import Random
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTERS = [
-    "06-intro-skew-concurrent.tex",
-    "06-tricylinder.tex",
-    "06-spherical-triangles.tex",
-    "06-tetrahedron-angles.tex",
-    "06-circumsphere.tex",
-    "06-spherometer-locus-rupert.tex",
-    "06-challenges.tex",
-]
+CHAPTERS = ["06-main.tex"]
 FIGURES = [
     "ch06-spherical-excess.tex",
     "ch06-circumsphere.tex",
@@ -70,6 +62,9 @@ def verify_source() -> None:
     figs=[ROOT/"figures"/name for name in FIGURES]
     assert all(p.is_file() for p in ch+figs)
     text="\n".join(p.read_text(encoding="utf-8") for p in ch)
+    expected_sources=["06-intro-skew-concurrent.tex","06-tricylinder.tex","06-spherical-triangles.tex","06-tetrahedron-angles.tex","06-circumsphere.tex","06-spherometer-locus-rupert.tex"]
+    actual_sources=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",ch[0].read_text(encoding="utf-8"))
+    assert actual_sources==expected_sources,(actual_sources,expected_sources)
     full=text+"\n"+"\n".join(p.read_text(encoding="utf-8") for p in figs)
     assert "\\chapter{相交}" in text
     assert len(re.findall(r"\\section\{",text))==10  # §§6.1—6.10

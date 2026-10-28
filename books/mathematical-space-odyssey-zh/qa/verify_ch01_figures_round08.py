@@ -11,14 +11,14 @@ from pathlib import Path
 import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-CH = ROOT/"chapters/01-introduction.tex"
+CH = ROOT/"chapters/01-main.tex"
 FILES = {
     "fig:ch01-example-block-levels":"figures/ch01-figure-1-1-2.tex",
     "fig:ch01-cube-difference-arrays":"figures/ch01-figure-1-1-3.tex",
 }
 
 def verify_source() -> None:
-    chapter = CH.read_text(encoding="utf-8")
+    chapter = CH.read_text(encoding="utf-8").split("% --- source: 01-inhabitants.tex ---", 1)[0]
     for label, name in FILES.items():
         tex = (ROOT/name).read_text(encoding="utf-8")
         assert tex.count(r"\begin{figure}") == tex.count(r"\end{figure}") == 1, name

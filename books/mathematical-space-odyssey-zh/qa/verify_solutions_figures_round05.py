@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from math import atan2, isclose, pi
 from pathlib import Path
+from merged_solutions import read_solution
 import re
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ FIGS = ("sol-s9-1.tex", "sol-s9-2.tex", "sol-s9-6.tex")
 
 
 def read_sources():
-    text = (ROOT / "solutions/solutions-09.tex").read_text(encoding="utf-8")
+    text = read_solution(ROOT,9)
     figures = {}
     for fn in FIGS:
         src = (ROOT / "figures" / fn).read_text(encoding="utf-8")

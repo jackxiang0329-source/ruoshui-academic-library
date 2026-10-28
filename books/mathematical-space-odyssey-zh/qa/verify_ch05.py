@@ -8,12 +8,7 @@ from random import Random
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTER_FILES = [
-    "05-introduction-hexagon.tex", "05-prismoidal.tex", "05-cavalieri.tex",
-    "05-de-gua.tex", "05-isosceles-inequalities.tex", "05-commandino.tex",
-    "05-conics.tex", "05-platonic-sphere.tex", "05-sphere-radius.tex",
-    "05-parallelepiped.tex", "05-challenges.tex",
-]
+CHAPTER_FILES = ["05-main.tex"]
 FIGURE_FILES = [
     "ch05-hexagon.tex", "ch05-cavalieri-sphere.tex",
     "ch05-right-tetrahedron.tex", "ch05-sphere-radius.tex",
@@ -81,6 +76,9 @@ def verify_source()->None:
     figures=[ROOT/"figures"/p for p in FIGURE_FILES]
     assert all(f.is_file() for f in chapters+figures)
     body="\n".join(f.read_text(encoding="utf-8") for f in chapters)
+    expected_sources=["05-introduction-hexagon.tex","05-prismoidal.tex","05-cavalieri.tex","05-de-gua.tex","05-isosceles-inequalities.tex","05-commandino.tex","05-conics.tex","05-platonic-sphere.tex","05-sphere-radius.tex","05-parallelepiped.tex"]
+    actual_sources=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",chapters[0].read_text(encoding="utf-8"))
+    assert actual_sources==expected_sources,(actual_sources,expected_sources)
     full=body+"\n"+"\n".join(f.read_text(encoding="utf-8") for f in figures)
     assert "\\chapter{平面截面}" in body
     assert [int(t) for t in re.findall(r"\\tag\{5\.(\d+)\}",body)]==[1,2,3,4,5]

@@ -7,11 +7,7 @@ import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS=[
-"07-intro-four-colors.tex","07-squared-cubed.tex",
-"07-menger-fractals.tex","07-self-similarity.tex",
-"07-schwarz-lantern.tex","07-challenges.tex",
-]
+CHAPTERS=["07-main.tex"]
 FIGURES=[
 "ch07-color-growth.tex","ch07-squared-rectangle.tex",
 "ch07-decomposed-rectangle.tex","ch07-cube-descent.tex",
@@ -77,6 +73,9 @@ def verify_source():
     figs=[ROOT/"figures"/p for p in FIGURES]
     assert all(p.is_file() for p in files+figs)
     body="\n".join(p.read_text(encoding="utf-8") for p in files)
+    original_parts=["07-intro-four-colors.tex","07-squared-cubed.tex","07-menger-fractals.tex","07-self-similarity.tex","07-schwarz-lantern.tex"]
+    markers=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",files[0].read_text(encoding="utf-8"))
+    assert markers==original_parts,(markers,original_parts)
     full=body+"\n"+"\n".join(p.read_text(encoding="utf-8") for p in figs)
     assert body.count(r"\section{")==6
     assert re.findall(r"\\tag\{7\.(\d+)\}",body)==["1"]

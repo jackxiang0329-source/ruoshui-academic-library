@@ -9,6 +9,7 @@
 from __future__ import annotations
 from collections import Counter
 from pathlib import Path
+from merged_solutions import read_solution
 import argparse
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -77,7 +78,7 @@ def check_s94():
     print("PASS S9.4(b): 12 vertices, 18 edges, all degree 3, valid Hamiltonian cycle")
 
 def check_source():
-    sol=(ROOT/"solutions/solutions-09.tex").read_text(encoding="utf-8")
+    sol=read_solution(ROOT,9)
     for short,needle in [("sol-s9-3",r"(T\i)--(T\j)"),
                          ("sol-s9-4",r"(H0)--(H1)")]:
         code=(ROOT/"figures"/(short+".tex")).read_text(encoding="utf-8")

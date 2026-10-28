@@ -9,15 +9,7 @@ from random import Random
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS=[
- "08-intro-million-points.tex",
- "08-viviani-cube-cuts.tex",
- "08-cake-plastic.tex",
- "08-hinged-dissections.tex",
- "08-euler-conics.tex",
- "08-instant-insanity.tex",
- "08-challenges.tex",
-]
+CHAPTERS=["08-main.tex"]
 FIGURES=[
  "ch08-viviani.tex",
  "ch08-cake-division.tex",
@@ -80,6 +72,9 @@ def verify_source():
     figs=[ROOT/"figures"/x for x in FIGURES]
     assert all(p.is_file() for p in ch+figs)
     body="\n".join(p.read_text(encoding="utf-8") for p in ch)
+    original_parts=["08-intro-million-points.tex","08-viviani-cube-cuts.tex","08-cake-plastic.tex","08-hinged-dissections.tex","08-euler-conics.tex","08-instant-insanity.tex"]
+    markers=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",ch[0].read_text(encoding="utf-8"))
+    assert markers==original_parts,(markers,original_parts)
     full=body+"\n"+"\n".join(p.read_text(encoding="utf-8") for p in figs)
     sections=re.findall(r"\\section\{([^}]+)\}",body)
     assert len(sections)==10,sections

@@ -9,9 +9,10 @@ import math
 import random
 import re
 from pathlib import Path
+from merged_solutions import read_solution
 
 ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS=[ROOT/"solutions"/f"solutions-{i:02d}.tex" for i in (4,5,6)]
+CHAPTERS=(4,5,6)
 FIGURES=[ROOT/"figures"/n for n in (
     "sol-s4-3.tex","sol-s5-1.tex","sol-s6-1.tex")]
 PACKINGS={
@@ -69,8 +70,8 @@ def verify_math():
     print("solutions 4–6 math: 9 volume count identities + 2000 geometry tests OK")
 
 def verify_source():
-    assert all(p.is_file() for p in CHAPTERS+FIGURES)
-    bodies=[p.read_text(encoding="utf8") for p in CHAPTERS]
+    assert all(p.is_file() for p in FIGURES) and all((ROOT/"solutions"/f"solutions-{i:02d}.tex").is_file() for i in (1,6))
+    bodies=[read_solution(ROOT,i) for i in CHAPTERS]
     labels=[]
     allsrc="\n".join(bodies+[p.read_text(encoding="utf8") for p in FIGURES])
     for chapter,body,number in zip((4,5,6),bodies,(10,18,10)):
@@ -88,7 +89,7 @@ def verify_source():
     assert "TODO" not in allsrc and "<escape>" not in allsrc and "**" not in allsrc
     main=(ROOT/"main.tex").read_text(encoding="utf8")
     for i in (4,5,6):
-        assert (rf"\input{{solutions/solutions-{i:02d}.tex}}") in main
+        assert rf"\input{{solutions/solutions-{1 if i<=5 else 6:02d}.tex}}" in main
     print("solutions 4–6 TeX: 38 ordered answer IDs, diagrams, main inputs OK")
 
 if __name__=="__main__":

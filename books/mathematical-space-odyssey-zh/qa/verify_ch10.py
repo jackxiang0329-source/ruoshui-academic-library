@@ -10,12 +10,7 @@ from random import Random
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS=[
- "10-intro-nets.tex","10-deltahedra.tex","10-pentagon-delian.tex",
- "10-developable-surfaces.tex","10-helices.tex",
- "10-bi-tricylinder-areas.tex","10-exotic-polyhedra.tex",
- "10-spider-fly.tex","10-vertex-paper-folds.tex","10-challenges.tex",
-]
+CHAPTERS=["10-main.tex"]
 FIGURES=[
  "ch10-cube-nets.tex","ch10-deltahedra.tex",
  "ch10-pentagon-knot.tex","ch10-delian-fold.tex",
@@ -99,6 +94,9 @@ def verify_source():
     figures=[ROOT/"figures"/f for f in FIGURES]
     assert all(f.is_file() for f in chapters+figures)
     body="\n".join(f.read_text(encoding="utf8") for f in chapters)
+    original_parts=["10-intro-nets.tex","10-deltahedra.tex","10-pentagon-delian.tex","10-developable-surfaces.tex","10-helices.tex","10-bi-tricylinder-areas.tex","10-exotic-polyhedra.tex","10-spider-fly.tex","10-vertex-paper-folds.tex"]
+    markers=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",chapters[0].read_text(encoding="utf-8"))
+    assert markers==original_parts,(markers,original_parts)
     full=body+"\n"+"\n".join(f.read_text(encoding="utf8") for f in figures)
     assert "\\chapter{折叠与展开}" in body
     sections=re.findall(r"\\section\{([^}]+)\}",body)

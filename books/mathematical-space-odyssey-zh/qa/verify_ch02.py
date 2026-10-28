@@ -8,11 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
-    "chapters/02-enumeration.tex",
-    "chapters/02-cubes.tex",
-    "chapters/02-cannonballs.tex",
-    "chapters/02-planes.tex",
-    "chapters/02-challenges.tex",
+    "chapters/02-main.tex",
     "figures/ch02-hex-numbers.tex",
     "figures/ch02-kissing-circles.tex",
     "figures/ch02-calisson.tex",
@@ -88,6 +84,9 @@ def verify_source() -> None:
     pieces = [ROOT / p for p in FILES]
     assert all(p.is_file() for p in pieces), "本章缺少TeX或TikZ文件"
     content = "\n".join(p.read_text(encoding="utf-8") for p in pieces)
+    old_parts=["02-enumeration.tex","02-cubes.tex","02-cannonballs.tex","02-planes.tex"]
+    boundary=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$", pieces[0].read_text(encoding="utf-8"))
+    assert boundary==old_parts,(boundary,old_parts)
     for k in range(1, 6):
         assert f"\\tag{{2.{k}}}" in content, f"缺少公式(2.{k})"
     assert "\\chapter{计数}" in content

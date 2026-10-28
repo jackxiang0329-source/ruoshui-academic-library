@@ -10,10 +10,11 @@ from collections import Counter, defaultdict
 from itertools import permutations, product
 from math import pi, sqrt
 from pathlib import Path
+from merged_solutions import read_solution
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-SOLUTION_FILES=[ROOT/"solutions"/f"solutions-{i:02d}.tex" for i in (1,2,3)]
+SOLUTION_CHAPTERS=(1,2,3)
 FIGURE=ROOT/"figures"/"sol-s1-2b.tex"
 
 def verify_math():
@@ -65,8 +66,8 @@ def verify_tiling():
     print("Original Figure S1.2(b): all 32 cells; eight congruent four-cube tiles OK")
 
 def verify_tex():
-    assert all(p.exists() for p in SOLUTION_FILES+[FIGURE])
-    contents=[p.read_text(encoding="utf8") for p in SOLUTION_FILES]
+    assert FIGURE.exists() and (ROOT/"solutions/solutions-01.tex").exists()
+    contents=[read_solution(ROOT,i) for i in SOLUTION_CHAPTERS]
     for chapter,text in enumerate(contents,start=1):
         ids=[int(x) for x in re.findall(
             rf"\\noindent\\textbf\{{{chapter}\.(\d+)\.\}}",text)]
@@ -81,7 +82,7 @@ def verify_tex():
     assert "**" not in total and "TODO" not in total
     main=(ROOT/"main.tex").read_text(encoding="utf8")
     for i in (1,2,3):
-        assert rf"\input{{solutions/solutions-{i:02d}.tex}}" in main
+        assert r"\input{solutions/solutions-01.tex}" in main
     print("Original solutions 1–3: 11+13+13 problem numbers and source inputs OK")
 
 if __name__=="__main__":

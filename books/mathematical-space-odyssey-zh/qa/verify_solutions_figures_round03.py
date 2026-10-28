@@ -9,6 +9,7 @@ S4.4为原版主要投影顶点的可编辑结构示意，并未声称逐棱复�
 from __future__ import annotations
 from collections import Counter, defaultdict
 from pathlib import Path
+from merged_solutions import read_solution
 from math import isclose
 import argparse
 import re
@@ -28,7 +29,7 @@ def verify_sources():
         assert s.count(r"\begin{tikzpicture}")==s.count(r"\end{tikzpicture}")==1
         labels=re.findall(r"\\label\{([^}]+)\}",s)
         assert labels==["fig:"+name[:-4]],(name,labels)
-        src=(ROOT/"solutions"/f"solutions-{chapter:02d}.tex").read_text(encoding="utf8")
+        src=read_solution(ROOT,chapter)
         assert rf"\input{{figures/{name}}}" in src
         assert rf"\ref{{{labels[0]}}}" in src
     assert "等价于原书图S4.2的装箱目标" in content["sol-s4-2.tex"]

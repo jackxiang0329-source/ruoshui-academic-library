@@ -10,13 +10,7 @@ from random import Random
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS=[
- "09-intro-classic.tex","09-world-maps.tex","09-euler.tex",
- "09-spherical-pythagoras.tex","09-parallelogram.tex",
- "09-loomis-whitney.tex","09-tetra-upper.tex",
- "09-reverse-projection.tex","09-hamiltonian.tex",
- "09-challenges.tex",
-]
+CHAPTERS=["09-main.tex"]
 FIGURES=[
  "ch09-pinhole.tex","ch09-map-radius.tex",
  "ch09-spherical-cosine.tex","ch09-parallelogram-projection.tex",
@@ -98,6 +92,9 @@ def verify_source():
     figures=[ROOT/"figures"/p for p in FIGURES]
     assert all(p.is_file() for p in chapters+figures)
     body="\n".join(p.read_text(encoding="utf-8") for p in chapters)
+    original_parts=["09-intro-classic.tex","09-world-maps.tex","09-euler.tex","09-spherical-pythagoras.tex","09-parallelogram.tex","09-loomis-whitney.tex","09-tetra-upper.tex","09-reverse-projection.tex","09-hamiltonian.tex"]
+    markers=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",chapters[0].read_text(encoding="utf-8"))
+    assert markers==original_parts,(markers,original_parts)
     full=body+"\n"+"\n".join(p.read_text(encoding="utf-8") for p in figures)
     section_titles=re.findall(r"\\section\{([^}]+)\}",body)
     assert len(section_titles)==10,section_titles

@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 from pathlib import Path
+from merged_solutions import read_solution
 from collections import Counter
 from itertools import combinations
 import argparse
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAMES = ("sol-s10-3", "sol-s10-5", "sol-s10-8", "sol-s10-10")
 
 def integrity():
-    sol = (ROOT/"solutions/solutions-10.tex").read_text(encoding="utf-8")
+    sol = read_solution(ROOT,10)
     for name in NAMES:
         fig = (ROOT/"figures"/(name+".tex")).read_text(encoding="utf-8")
         assert fig.count(r"\begin{figure}") == fig.count(r"\end{figure}") == 1, name

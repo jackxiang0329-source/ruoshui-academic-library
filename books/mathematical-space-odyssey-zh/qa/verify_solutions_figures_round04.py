@@ -10,6 +10,7 @@ XeLaTeX从当前仓库中的五份*真实*TeX文件生成独立A4检查PDF。
 """
 from __future__ import annotations
 from pathlib import Path
+from merged_solutions import read_solution
 from collections import Counter
 from math import isclose
 import argparse
@@ -24,8 +25,8 @@ FIGURES=("sol-s7-1.tex","sol-s7-2.tex",
 
 def source_integrity():
     src={}
-    s7=(ROOT/"solutions/solutions-07.tex").read_text(encoding="utf-8")
-    s8=(ROOT/"solutions/solutions-08.tex").read_text(encoding="utf-8")
+    s7=read_solution(ROOT,7)
+    s8=read_solution(ROOT,8)
     labels=[]
     for name in FIGURES:
         path=ROOT/"figures"/name

@@ -64,7 +64,7 @@ def scan():
                   "哈密顿回路","Loomis--Whitney","维拉尔索圆"):
         assert token in idx,token
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
-    assert main.index(r"\backmatter")>main.index(r"\input{solutions/solutions-10.tex}")
+    assert main.index(r"\backmatter")>main.index(r"\input{solutions/solutions-06.tex}")
     for file in files:
         command=r"\input{"+str(file.relative_to(ROOT)).replace("\\","/")+"}"
         assert command in main,command

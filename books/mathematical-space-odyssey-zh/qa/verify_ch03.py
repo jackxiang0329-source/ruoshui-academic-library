@@ -8,10 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTERS = [
-    "03-representation.tex", "03-inclusion.tex", "03-optimization.tex",
-    "03-boxes.tex", "03-means.tex", "03-challenges.tex",
-]
+CHAPTERS = ["03-main.tex"]
 
 def near(a, b, rel=1e-9):
     return math.isclose(a, b, rel_tol=rel, abs_tol=1e-8)
@@ -60,6 +57,9 @@ def check_source():
     source="\n".join(
         (ROOT/"chapters"/name).read_text(encoding="utf-8") for name in CHAPTERS
     )
+    old_parts=["03-representation.tex","03-inclusion.tex","03-optimization.tex","03-boxes.tex","03-means.tex"]
+    boundary=re.findall(r"(?m)^% --- source: ([^\r\n]+) ---$",(ROOT/"chapters"/CHAPTERS[0]).read_text(encoding="utf-8"))
+    assert boundary==old_parts,(boundary,old_parts)
     for j in range(1,16):
         assert rf"\tag{{3.{j}}}" in source, f"missing eq (3.{j})"
     assert len(re.findall(r"\\item\[\\textbf\{3\.\d+\.\}\]",source))==13

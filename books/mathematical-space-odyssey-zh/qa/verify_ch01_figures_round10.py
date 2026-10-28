@@ -20,7 +20,7 @@ FIGS={
 }
 
 def structural():
-    chapter=(ROOT/"chapters/01-introduction.tex").read_text(encoding="utf-8")
+    chapter=(ROOT/"chapters/01-main.tex").read_text(encoding="utf-8").split("% --- source: 01-inhabitants.tex ---", 1)[0]
     for stem,label in FIGS.items():
         fig=(ROOT/"figures"/(stem+".tex")).read_text(encoding="utf-8")
         assert fig.count(r"\begin{figure}")==fig.count(r"\end{figure}")==1,stem

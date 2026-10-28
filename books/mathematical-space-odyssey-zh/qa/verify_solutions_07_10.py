@@ -9,12 +9,13 @@ from collections import deque
 from itertools import product
 from math import acos, cos, isclose, log, pi, prod, radians, sin, sqrt
 from pathlib import Path
+from merged_solutions import read_solution
 from random import Random
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
 COUNTS={7:9,8:9,9:17,10:19}
-SOLUTIONS=[ROOT/"solutions"/f"solutions-{c:02d}.tex" for c in COUNTS]
+SOLUTION_CHAPTERS=tuple(COUNTS)
 FIGURES=[
  "sol-s8-4.tex","sol-s9-5.tex","sol-s10-1.tex",
  "sol-s10-2.tex","sol-s10-4.tex","sol-s10-6.tex",
@@ -122,8 +123,8 @@ def verify_cube_nets():
     print("Figure S10.2: 11 distinct foldable cube nets, verified mathematically")
 
 def verify_tex():
-    assert all(p.is_file() for p in SOLUTIONS)
-    bodies=[p.read_text(encoding="utf8") for p in SOLUTIONS]
+    assert (ROOT/"solutions/solutions-06.tex").is_file()
+    bodies=[read_solution(ROOT,i) for i in SOLUTION_CHAPTERS]
     for ch,body in zip(COUNTS,bodies):
         ids=[int(x) for x in re.findall(rf"\\noindent\\textbf\{{{ch}\.(\d+)\.\}}",body)]
         assert ids==list(range(1,COUNTS[ch]+1)),(ch,ids)
@@ -141,7 +142,7 @@ def verify_tex():
     assert "**" not in full and "<escape>" not in full and "TODO" not in full
     main=(ROOT/"main.tex").read_text(encoding="utf8")
     for ch in COUNTS:
-        assert (rf"\input{{solutions/solutions-{ch:02d}.tex}}") in main
+        assert r"\input{solutions/solutions-06.tex}" in main
     assert "原书称满足乘积条件的组合" in bodies[1]
     print("Appendix solutions 7–10: 54 ordered IDs, references and TeX environment checks OK")
 

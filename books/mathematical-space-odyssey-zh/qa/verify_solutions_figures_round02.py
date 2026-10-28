@@ -13,6 +13,7 @@ import argparse
 from collections import Counter
 from math import isclose, sqrt
 from pathlib import Path
+from merged_solutions import read_solution
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -30,7 +31,7 @@ def read_figures():
         assert len(re.findall(r"\\label\{[^}]+\}",src))==1,name
         assert not re.search(r"TODO|<escape>|\*\*",src),name
     for chapter,names in PROBLEMS.items():
-        source=(ROOT/"solutions"/f"solutions-{chapter:02d}.tex").read_text(encoding="utf8")
+        source=read_solution(ROOT,chapter)
         for n in names:
             assert rf"\input{{figures/{n}}}" in source,(chapter,n)
             label=re.search(r"\\label\{([^}]+)\}",data[n]).group(1)

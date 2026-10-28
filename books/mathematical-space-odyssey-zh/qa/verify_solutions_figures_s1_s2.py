@@ -13,6 +13,7 @@ import argparse
 from collections import Counter
 from math import acos, degrees, sqrt
 from pathlib import Path
+from merged_solutions import read_solution
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,8 +29,8 @@ def shoelace(points):
 
 def source_count(source=None):
     figures={name:(ROOT/"figures"/name).read_text(encoding="utf-8") for name in NAMES}
-    s1=(ROOT/"solutions"/"solutions-01.tex").read_text(encoding="utf-8")
-    s2=(ROOT/"solutions"/"solutions-02.tex").read_text(encoding="utf-8")
+    s1=read_solution(ROOT,1)
+    s2=read_solution(ROOT,2)
     for name,content in figures.items():
         assert content.count(r"\begin{figure}") == content.count(r"\end{figure}")==1,name
         assert content.count(r"\begin{tikzpicture}")==content.count(r"\end{tikzpicture}")==1,name

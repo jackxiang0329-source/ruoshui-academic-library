@@ -12,14 +12,14 @@ from itertools import product
 import argparse
 
 ROOT=Path(__file__).resolve().parents[1]
-CH=ROOT/"chapters/01-introduction.tex"
+CH=ROOT/"chapters/01-main.tex"
 FIGS={
  "ch01-figure-1-1-5":"fig:ch01-ball-wall-radius",
  "ch01-figure-1-1-9":"fig:ch01-three-orthogonal-projections",
  "ch01-figure-1-1-10":"fig:ch01-folding-amgm",
 }
 def structure():
-    chapter=CH.read_text(encoding="utf-8")
+    chapter=CH.read_text(encoding="utf-8").split("% --- source: 01-inhabitants.tex ---", 1)[0]
     for name,label in FIGS.items():
         src=(ROOT/"figures"/(name+".tex")).read_text(encoding="utf-8")
         assert src.count(r"\begin{figure}")==src.count(r"\end{figure}")==1,name
