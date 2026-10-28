@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Fixed 8-pass review, pass 1/8, original PDF physical 44–48 (printed 32–36).
 // Run from this GitHub source directory: node qa_eight_pass01d_core_proofs.js
 // 1048 finite sample + static checks, NOT a universal mathematical proof;

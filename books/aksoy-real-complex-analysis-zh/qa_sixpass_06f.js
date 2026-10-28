@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第6/6轮：原书印刷359—365页无需第三方依赖的局部回归。
  // 运行：node qa_sixpass_06f.js （应在书稿同一目录下执行）
  // 本脚本仅验证选取样本与文件引用，不能代替数学证明或XeLaTeX。

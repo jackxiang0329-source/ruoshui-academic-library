@@ -10,6 +10,7 @@
  * unresolved duplicate-label / duplicate-newcommand diagnostics.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 function source(name){
  const p=path.join(__dirname,name);

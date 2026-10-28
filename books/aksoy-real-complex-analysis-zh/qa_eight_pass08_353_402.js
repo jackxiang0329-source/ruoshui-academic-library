@@ -8,6 +8,7 @@
  * verification, per-sentence English/Chinese comparison or XeLaTeX build.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 const names=[
 "aksoy_main.tex","aksoy_backmatter_author_bibliography.tex","aksoy_index_cn.tex",

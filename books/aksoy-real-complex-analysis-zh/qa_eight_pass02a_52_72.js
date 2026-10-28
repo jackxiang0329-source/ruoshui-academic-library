@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Aksoy fixed eight segments, stage 2/8. Original PDF physical pp.52–72.
 // Run from the source folder: node qa_eight_pass02a_52_72.js
 // The 3523 assertions below were actually run in in-memory V8 against GitHub

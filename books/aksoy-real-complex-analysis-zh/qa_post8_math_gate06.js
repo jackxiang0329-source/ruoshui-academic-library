@@ -10,6 +10,7 @@
  * IMPORTANT: numeric tests do not prove general theorems or compile XeLaTeX.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 const files=["aksoy_main.tex","aksoy_p257_264.tex","aksoy_p265_271.tex",
 "aksoy_fatou_post8_gate06.tex","aksoy_dct_crossproof_post8_gate06.tex",

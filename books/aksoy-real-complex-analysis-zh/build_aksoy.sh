@@ -8,6 +8,7 @@ mkdir -p build
 # Stage M-12: full recursive source graph check before expensive compilation.
 # Node is optional for older local machines; GitHub Actions always runs this gate.
 command -v node >/dev/null 2>&1 || { echo "ERROR: Node.js required for publication gates" >&2; exit 127; }
+node qa_aksoy_consolidation.js | tee build/tex-consolidation-audit.json
 node qa_post8_build_gate12.js | tee build/gate12-preflight.json
 node qa_publication_gate13.js --strict | tee build/gate13-publication-audit.json
 node qa_terminology_publication.js --strict | tee build/terminology-publication-audit.json

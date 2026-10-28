@@ -5,6 +5,7 @@
  * Finite tests of newest TeX source; NOT a proof, translation audit or XeLaTeX.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 const names=["aksoy_main.tex","aksoy_p223_231.tex","aksoy_p232_240.tex",
 "aksoy_solutions_fourier_post8_gate03.tex","aksoy_p265_271.tex"];

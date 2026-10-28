@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第6轮 p373—375。无需第三方依赖：在书稿目录运行 node qa_sixpass_06h.js。
 // 仅局部确定性回归；数学证明见两份TeX解答及前文孤立奇点留数推论。
 // 本次生成脚本源码推送GitHub；未将其在Node环境独立运行。

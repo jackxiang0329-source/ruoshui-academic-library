@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Aksoy ordered eight-round QA, pass 1/8, source PDF physical pages 27–39.
 // Run from the LaTeX source directory: node qa_eight_pass01f_quotients_choice.js
 // 11422 *local* finite mathematics and TeX structure assertions. No XeLaTeX or PDF render.

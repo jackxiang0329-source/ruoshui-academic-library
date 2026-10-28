@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Aksoy strict stage 4/8, original PDF physical pages 153–202.
 // Run from source folder: node qa_eight_pass04_153_202.js
 // These 3196 finite-sample/source assertions were executed in V8 against

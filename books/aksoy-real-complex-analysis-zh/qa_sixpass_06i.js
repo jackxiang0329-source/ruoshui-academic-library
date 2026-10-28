@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第6/6轮：原书印刷376—382页的Koebe映射、面积定理、系数估计局部回归。
 // 执行（仓库本目录）：node qa_sixpass_06i.js。无需额外依赖。
 // 数值采样和源码结构校验不是一般命题的证明，不是XeLaTeX/视觉验收。

@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Eight consecutive PDF QA passes, pass 1/8 (PDF pp40,49–50).
 // Run: node qa_eight_pass01c_number_systems.js from the LaTeX source directory.
 // These are 2349 *finite/local* checks, never a replacement for proofs or a PDF build.

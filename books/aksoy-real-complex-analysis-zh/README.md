@@ -10,20 +10,15 @@
 
 截至 2026-10-24，**八批中文 LaTeX 源码初译全部完成**：原书正文第 1—382 页、作者简介、56条参考文献和288条中文索引词条（到原版印刷第394页）。下一阶段：独立数学终审、全部插图审校、XeLaTeX 三轮复编及完整 PDF 校对。详细状态见 [PROGRESS.md](PROGRESS.md)。
 
-## 主文件与模块
+## 当前 TeX 模块（2026-10-28 归并）
 
-- `aksoy_main.tex`：全书唯一主文件，依次通过 `\input` 接入各节。
-- `aksoy_p15_20.tex`、`aksoy_exercises_p20_23.tex`、`aksoy_p23_27.tex`：前期续译。
-- `aksoy_p27_31.tex` 至 `aksoy_p69_72.tex`：八批计划的第 1 批源码（10 个模块）。
-- `aksoy_p73_76.tex` 至 `aksoy_p113_118.tex`：第 2/8 批源码（9 个模块）。
-- `aksoy_p119_125.tex`、`aksoy_p126_133.tex`、`aksoy_p134_139.tex`、`aksoy_p139_147.tex`、`aksoy_p148_155.tex`、`aksoy_p155_161.tex`、`aksoy_p162_164.tex`：第 3/8 批源码（7 个模块）。
-- `aksoy_p165_173.tex`、`aksoy_p173_182.tex`、`aksoy_p183_191.tex`、`aksoy_p191_199.tex`、`aksoy_p199_203.tex`、`aksoy_p204_210.tex`：第 4/8 批源码（6 个模块）。
-- `aksoy_p211_214.tex` 至 `aksoy_p249_256.tex`：第 5/8 批源码（6 个模块）。
-- `aksoy_p257_264.tex`、`aksoy_p265_271.tex`、`aksoy_p272_276.tex`、`aksoy_p277_282.tex`、`aksoy_p283_293.tex`、`aksoy_p294_302.tex`：第 6/8 批源码（6 个模块）。
-- `aksoy_p303_310.tex`、`aksoy_p311_314.tex`、`aksoy_p315_322.tex`、`aksoy_p323_331.tex`、`aksoy_p332_338.tex`、`aksoy_p339_343.tex`、`aksoy_p344_348.tex`：第 7/8 批源码（7 个模块）。
-- `aksoy_p349_358.tex`、`aksoy_p359_365.tex`、`aksoy_p366_372.tex`、`aksoy_p373_375.tex`、`aksoy_p376_382.tex`：第 8/8 批正文源码（5 个模块）。
-- `aksoy_backmatter_author_bibliography.tex`：书末作者简介与原文编号[1]—[56]参考文献。
-- `aksoy_index_cn.tex`：全书中文术语索引（288项，保留英文原书印刷页码）。
+- **唯一主入口**：`aksoy_main.tex`（根目录 `main.tex` 为调用入口）。
+- **九份连续正文**：`aksoy_body_pp015_027.tex`、`aksoy_body_pp027_072.tex`、`aksoy_body_pp073_118.tex`、`aksoy_body_pp119_164.tex`、`aksoy_body_pp165_210.tex`、`aksoy_body_pp211_256.tex`、`aksoy_body_pp257_302.tex`、`aksoy_body_pp303_348.tex`、`aksoy_body_pp349_382.tex`；主稿第1—14页原有内容仍在 `aksoy_main.tex`。
+- **独立保留**：TikZ 图稿、数学证明补充与解答、纯矢量封面、出版样式、书末作者和文献、中文索引，不盲目混合。
+- **精确来源台账**：`qa_aksoy_merge_manifest.json` 记录59份历史 TeX 的原 Git blob SHA-1 与字节大小；合并正文中的 `BEGIN/END ORIGINAL` 标记可逐段还原。
+- **静态质检**：`node qa_aksoy_consolidation.js` 校验原始哈希、顺序、嵌套 `\input` 和主入口；旧QA由 `qa_aksoy_merged_sources.js` 在测试时读取原段，不影响 XeLaTeX。
+- 原有校勘报告中 `aksoy_p*.tex` 等旧文件名是历史定位，不再是物理源码路径；后续改动应在新合订稿的对应段落内进行。
+
 - `ERRATA.md`：原书数学疑误核验和译校记录。
 - `QUALITY_AUDIT_ROUND01.md`：初译后第一轮严格质检的可追溯结论、数学复算、自动构建结果和未决问题。
 - `QUALITY_AUDIT_ROUND02.md`：第二轮第359页习题复核、第3.4节复三角方程、科贝函数插图的源码重绘与可重复测试。

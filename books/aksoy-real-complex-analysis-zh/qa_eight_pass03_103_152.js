@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Strict eight-stage ordered audit, pass 3/8: original PDF physical 103-152.
 // Run in source directory: node qa_eight_pass03_103_152.js
 // Assertions below were executed in V8 in-memory against current GitHub source:

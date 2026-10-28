@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Strict eight-pass QA, pass1, original PDF physical pages 25,26,29,32–34.
 // Run from source directory: node qa_eight_pass01b_exercises.js
 // Finite samples supplement rather than replace full mathematical proofs.

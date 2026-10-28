@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // NEW ordered 8-pass review, pass 1/8 (PDF physical pages 1–51).
 // Run from manuscript source directory: node qa_eight_pass01.js
 // This checks page ledger, corrected mathematical counterexamples and TeX source.

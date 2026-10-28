@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 /* Aksoy post-eight math gate07: independent Node numeric checks and optional
    TeX source scans. Run: node qa_post8_math_gate07.js [--numeric-only].
    Numerical tests do not replace the universal TeX proofs or PDF build. */

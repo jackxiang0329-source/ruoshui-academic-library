@@ -8,6 +8,7 @@
  * Numeric samples are cross-checks, NOT proofs or XeLaTeX builds.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8");
 const files=["aksoy_main.tex","aksoy_p215_222.tex","aksoy_solutions_215_2_10_post8.tex"];

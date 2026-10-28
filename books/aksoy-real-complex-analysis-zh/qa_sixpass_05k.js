@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第5轮跨轮深审：原书印刷265—271页、第2.7节习题9—20。
  // 无第三方依赖。在本目录运行：node qa_sixpass_05k.js
  // 局部数值/源码检查不是数学证明，不意味着整书XeLaTeX或PDF视觉验收。

@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第5/6轮 p268—269：第2.7节习题1—6、8的局部核验。
  // 在本书源码目录运行：node qa_sixpass_05l.js
  // 检查的是有限数学样本与TeX结构，不能替代普遍数学证明或XeLaTeX。

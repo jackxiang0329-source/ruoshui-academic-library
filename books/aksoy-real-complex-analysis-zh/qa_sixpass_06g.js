@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第6轮p366—372：针对柯西留数定理、上半圆弧估计和实积分的确定性回归
 // 在本文件所在的书稿目录运行：node qa_sixpass_06g.js
 // 每项断言是局部数学/引用验证，不代表全书编译或定理普遍证明。

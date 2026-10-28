@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Aksoy: eight fixed consecutive PDF QA rounds, pass 1/8, physical pages 40–51.
 // Run from this source folder: node qa_eight_pass01g_40_51.js
 // 7355 local assertions checked in the in-memory JS environment at authoring time.

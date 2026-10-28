@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Fixed eight-round QA, pass 1/8: first 15 figures within original PDF pages 1–51.
 // Run in the source folder: node qa_eight_pass01h_figures_1_15.js
 // 243 LOCAL source/math-geometry checks were actually executed in V8 when authored.

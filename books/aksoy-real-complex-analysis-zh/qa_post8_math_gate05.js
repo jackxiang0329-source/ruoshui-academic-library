@@ -8,6 +8,7 @@
  * These finite checks do NOT replace universal proof or XeLaTeX.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 const files=["aksoy_main.tex","aksoy_p241_248.tex","aksoy_measure_foundations_post8_gate05.tex",
  "aksoy_p249_256.tex","aksoy_p257_264.tex",

@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第6轮p349—358：复习习题、柯西公式、施瓦茨引理、泰勒核和图形调用。
 // 本脚本无第三方依赖；在仓库本目录用 node qa_sixpass_06e.js 复跑。
 // 数值采样与静态检查不能代替普遍性数学证明或XeLaTeX编译。

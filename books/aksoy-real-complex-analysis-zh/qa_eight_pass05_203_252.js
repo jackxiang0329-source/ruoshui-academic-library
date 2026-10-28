@@ -4,6 +4,7 @@
  * Finite checks do NOT certify page-by-page T/M, figures, or XeLaTeX rendering.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs = require("node:fs");
 const path = require("node:path");
 const files = [

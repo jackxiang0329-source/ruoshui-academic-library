@@ -6,6 +6,7 @@
  * visual verification or an actual XeLaTeX build.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"), path=require("node:path");
 const files=[
  "aksoy_p241_248.tex","aksoy_p249_256.tex","aksoy_p257_264.tex",

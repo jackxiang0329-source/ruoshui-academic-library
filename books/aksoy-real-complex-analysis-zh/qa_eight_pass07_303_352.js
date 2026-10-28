@@ -4,6 +4,7 @@
  * This is a finite-sample source/math check, not formal proof or XeLaTeX.
  */
 "use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 const fs=require("node:fs"),path=require("node:path");
 const names=[
  "aksoy_p283_293.tex","aksoy_p294_302.tex","aksoy_p303_310.tex",

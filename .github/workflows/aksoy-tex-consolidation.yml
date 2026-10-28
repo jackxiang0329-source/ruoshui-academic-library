@@ -1,0 +1,35 @@
+name: Aksoy TeX consolidation source integrity
+
+on:
+  pull_request:
+    paths:
+      - 'books/aksoy-real-complex-analysis-zh/**'
+      - '.github/workflows/aksoy-tex-consolidation.yml'
+  push:
+    paths:
+      - 'books/aksoy-real-complex-analysis-zh/**'
+      - '.github/workflows/aksoy-tex-consolidation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify all 59 source fragments, hash identities and nested TeX inputs
+        working-directory: books/aksoy-real-complex-analysis-zh
+        run: node qa_aksoy_consolidation.js
+      - name: Verify recursive TeX source dependencies
+        working-directory: books/aksoy-real-complex-analysis-zh
+        run: node qa_post8_build_gate12.js
+      - name: Sample historical page-oriented regression checks
+        working-directory: books/aksoy-real-complex-analysis-zh
+        run: |
+          node qa_eight_pass01.js
+          node qa_eight_pass08_353_402.js

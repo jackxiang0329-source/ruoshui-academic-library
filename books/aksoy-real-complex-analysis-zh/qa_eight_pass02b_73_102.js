@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Aksoy fixed eight-stage review: stage 2, original PDF physical pp.73–102.
 // Run from source folder: node qa_eight_pass02b_73_102.js
 // 6883 checks previously EXECUTED in V8 using current GitHub source.

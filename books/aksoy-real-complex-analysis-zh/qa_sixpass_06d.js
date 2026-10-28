@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // 第6/6轮续审：原书344--348页。运行：node qa_sixpass_06d.js
 // 无第三方依赖；数值采样只作回归检验，不能替代严格证明。
 const fs = require('node:fs');

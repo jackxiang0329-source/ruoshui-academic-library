@@ -1,3 +1,4 @@
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
 // Aksoy fixed eight-round proofread, pass 1/8, original PDF physical pages 1–51.
 // Node entry: node qa_eight_pass01i_reader_cleanliness.js (from source directory).
 // These 1008 STATIC source assertions were separately executed with in-memory V8.

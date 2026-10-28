@@ -1,5 +1,12 @@
 # 《实分析与复分析基础》中文译稿：八批初译进度
 
+## 2026-10-28 TeX 合并续修（待CI编译核验）
+
+正文59份历史分段稿在整理分支中按顺序合为9份 `aksoy_body_pp*.tex`，`aksoy_main.tex` 从59条正文引用变为9条。每段均可通过来源标记和原 Git blob 哈希校验（`qa_aksoy_merge_manifest.json`）还原；绘图、证明补丁、解答与书末索引保持独立。本文旧文件名只用于历史审校追溯。
+
+必须执行 `node qa_aksoy_consolidation.js`、既有QA与三轮 XeLaTeX；未获得成功日志前不宣称本次合并通过 PDF/视觉验收，`main` 也须待 PR 合入才反映变更。
+
+
 更新日期：2026-10-24。原书：Asuman Güven Aksoy, *Fundamentals of Real and Complex Analysis* (Springer, 2024)。原 PDF 共 402 个物理页。
 
 ## 全部八批初译完成
