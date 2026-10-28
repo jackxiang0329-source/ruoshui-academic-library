@@ -505,3 +505,8 @@
 - **阻塞复核**：GitHub Actions旧run 40282271178的build job 121437973955返回空步骤，日志API为404 BlobNotFound，不能由此断言具体失败原因。继续按阻塞状态记录。
 
 - 专项12后续补正：定义7.8对不蕴含关系的引用已由原例7.4改指有完整证明的补充例7.4A（SHA 9a2e355adb19712c73b694b6610d5f7fcfb75149）。该修订消除一次数学证明归属错误；仅检查单章源语法配对，PDF验收状态不变。
+
+
+## 2026-10-28：前后附文无损合订
+
+原前言/术语表合为 `chapters/frontmatter-combined.tex`；原附录正态表/19条参考文献合为 `chapters/appendix-references-combined.tex`。四段原文的文件名、Git Blob SHA、原始 UTF-8 字节和先后次序均保留，主稿相邻两次 `\input` 改为一次；本书 19→17份 TeX。已有 `tools/check_translation.py` 恢复四份历史逻辑片段并核原SHA，同时继续检验375题、正态表和全部19条书目。独立原著页码索引 `chapters/book-index.tex` 不动，TikZ图不动。实际XeLaTeX/PDF与数学终审仍未完成，不可视作出版验收。

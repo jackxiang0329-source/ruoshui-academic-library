@@ -26,7 +26,7 @@
 - `main.tex`：单一可编译入口及原著书目信息
 - `elegantbook.cls`：直接复用本仓库 ElegantBook 4.7 模板版本
 - `cover-design.tex`：完全由 TikZ 构成的矢量封面
-- `chapters/preface.tex`：前言与致谢、声明
+- `chapters/frontmatter-combined.tex`：原著前言、致谢、声明及符号术语表，两份源稿 SHA 可追溯
 - `chapters/ch01.tex`：第 1 章正文与习题 1—26（旧独立习题文件已并入本章）
 - `chapters/ch02.tex`：第 2 章 2.1—2.10 节、习题 27—144；保留17个原分节标记
 - `chapters/ch03.tex`：第 3 章随机变量、分布与独立性，习题 145—222
@@ -37,8 +37,7 @@
 - `chapters/ch08.tex`：第 8 章测度扩张、Radon–Nikodym定理与条件期望，习题 355—375
 - `chapters/ch09-hints.tex`：原著第 9 章选择性提示与答案；保留原六组分页标记
 - `figures/copula-frame.tex`：依原著图5.1重绘的可编辑TikZ折线框架
-- `chapters/appendix-normal-table.tex`：原著标准正态分布函数表及常用分位数
-- `chapters/references.tex`：原著19条参考文献，保留原著序次
+- `chapters/appendix-references-combined.tex`：原著标准正态分布表及19条参考文献，两份源稿 SHA 可追溯
 - `chapters/book-index.tex`：142条双语索引条目及原著印刷页码，**尚非中文版动态页码索引**
 - `glossary.md`：重要专业术语译名
 - `progress.md`：源页追踪、批次进展

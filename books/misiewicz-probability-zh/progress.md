@@ -366,3 +366,8 @@
 
 - 将出版预检 07、08、09、11、12 及第10阶段设计/润色两份，共七份原始 Markdown 无损合订至 `qa/publication-review-07-to-12-archive.md`；连同此前两组，合计 **19份原报告归档为3份，原全书 Markdown 24→8（净减少16份）**。
 - 仅发生 QA 报告整理、台账链接更新与清单校验，不表示既有数学审校、编译/索引、图形、原文及 PDF 出版门禁通过；主分支须待 Draft PR 正式验收合并才反映变化。
+
+
+## 2026-10-28：前后附文无损合订
+
+原前言/术语表合为 `chapters/frontmatter-combined.tex`；原附录正态表/19条参考文献合为 `chapters/appendix-references-combined.tex`。四段原文的文件名、Git Blob SHA、原始 UTF-8 字节和先后次序均保留，主稿相邻两次 `\input` 改为一次；本书 19→17份 TeX。已有 `tools/check_translation.py` 恢复四份历史逻辑片段并核原SHA，同时继续检验375题、正态表和全部19条书目。独立原著页码索引 `chapters/book-index.tex` 不动，TikZ图不动。实际XeLaTeX/PDF与数学终审仍未完成，不可视作出版验收。

@@ -4,6 +4,7 @@
 Not a XeLaTeX compilation and not an independent mathematical proof audit.
 """
 from pathlib import Path
+import hashlib
 import re
 import sys
 
@@ -100,7 +101,39 @@ MERGED_CHAPTER_SOURCES = {
 }
 
 
+# Exact legacy-source reader for chapter compaction; does not affect XeLaTeX.
+LEGACY_MATTER = {
+    "chapters/preface.tex": ("chapters/frontmatter-combined.tex", "3ac6d5e207a804315b256d398c54302d6e988147"),
+    "chapters/notation-and-terms.tex": ("chapters/frontmatter-combined.tex", "c7144cbc20fb9674020dac25e7e8ee95d0c10f7f"),
+    "chapters/appendix-normal-table.tex": ("chapters/appendix-references-combined.tex", "bea98332a7ea9ce075ef5d124f89c1f5c64cd4be"),
+    "chapters/references.tex": ("chapters/appendix-references-combined.tex", "ba6c29deb7ee09854ccd349db5317dadedd7ccf2"),
+}
+
+
+def read_legacy_matter(path):
+    bundle, expected_sha = LEGACY_MATTER[path]
+    name = Path(path).name
+    source = (ROOT / bundle).read_text(encoding="utf-8")
+    start = f"% --- BEGIN LEGACY {name} BLOB {expected_sha} ---\n"
+    end = f"% --- END LEGACY {name} ---"
+    assert source.count(start) == 1 and source.count(end) == 1, path
+    a = source.index(start) + len(start)
+    b = source.index(end, a)
+    wrapped = source[a:b]
+    assert wrapped.endswith("\n\n"), ("missing separator LF", path)
+    original = wrapped[:-1]
+    data = original.encode("utf-8")
+    actual = hashlib.sha1(
+        b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+    ).hexdigest()
+    assert actual == expected_sha, ("historical Git blob mismatch", path)
+    assert not (ROOT / path).exists(), ("obsolete split file still exists", path)
+    return strip_comments(original)
+
+
 def read_tex(path):
+    if path in LEGACY_MATTER:
+        return read_legacy_matter(path)
     full = ROOT / path
     if full.is_file():
         return strip_comments(full.read_text(encoding="utf-8"))
@@ -146,6 +179,8 @@ if r"\makeindex" not in main or r"\printindex" not in main:
 if r"\input{chapters/book-index" in main:
     fail("Do not typeset the legacy index of original English page numbers")
 trace_inputs("main.tex")
+for old_path in LEGACY_MATTER:
+    read_legacy_matter(old_path)  # audit all four original Git blobs
 
 for consolidated, fragments in MERGED_CHAPTER_SOURCES.items():
     bundle = ROOT / "chapters" / consolidated
@@ -325,8 +360,7 @@ count_sum = len(all_exercise_numbers)
 
 END_MATTER = [
     "chapters/ch09-hints.tex",
-    "chapters/appendix-normal-table.tex",
-    "chapters/references.tex",
+    "chapters/appendix-references-combined.tex",
 ]
 for item in END_MATTER:
     if item not in SEEN:
