@@ -5,14 +5,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'books/**'
-      - '!books/**/*.md'  # Skip report-only edits
-      - 'books/**/README.md'  # But catch new book directories before main.tex exists
+      - 'books/**'  # Includes report-only edits; broken local links fail static QA
       - 'CATALOG.md'
       - 'AGENTS.md'
       - 'docs/translation-workflow.md'
       - 'scripts/update_book_catalog.py'
       - 'scripts/test_book_catalog.py'
+      - 'scripts/verify_book_entrypoints.py'
+      - 'scripts/test_book_entrypoints.py'
       - 'scripts/verify_legacy_translation_sha.py'
       - 'scripts/verify_legacy_migration.py'
       - 'scripts/test_legacy_migration.py'
@@ -23,14 +23,14 @@ on:
       - '.github/workflows/book-catalog.yml'
   pull_request:
     paths:
-      - 'books/**'
-      - '!books/**/*.md'  # Skip report-only edits
-      - 'books/**/README.md'  # But catch new book directories before main.tex exists
+      - 'books/**'  # Includes report-only edits; broken local links fail static QA
       - 'CATALOG.md'
       - 'AGENTS.md'
       - 'docs/translation-workflow.md'
       - 'scripts/update_book_catalog.py'
       - 'scripts/test_book_catalog.py'
+      - 'scripts/verify_book_entrypoints.py'
+      - 'scripts/test_book_entrypoints.py'
       - 'scripts/verify_legacy_translation_sha.py'
       - 'scripts/verify_legacy_migration.py'
       - 'scripts/test_legacy_migration.py'
@@ -51,6 +51,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test catalog validation and new-book registration guard
         run: python3 -m unittest discover -s scripts -p 'test_book_catalog.py'
+      - name: Check TeX entrypoints and Markdown archive links (static)
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_book_entrypoints.py'
+          python3 scripts/verify_book_entrypoints.py
       - name: Verify bilingual catalog and book directory coverage
         run: python3 scripts/update_book_catalog.py --check
       - name: Test legacy migration inventory invariants
