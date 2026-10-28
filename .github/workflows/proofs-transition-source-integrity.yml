@@ -1,0 +1,24 @@
+name: Mathematical Proofs (Transition) source QA
+on:
+  pull_request:
+    paths:
+      - 'books/mathematical-proofs-transition-zh/**'
+      - '.github/workflows/proofs-transition-source-integrity.yml'
+  push:
+    paths:
+      - 'books/mathematical-proofs-transition-zh/**'
+      - '.github/workflows/proofs-transition-source-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source Python syntax
+        run: python3 -m compileall -q books/mathematical-proofs-transition-zh/qa
+      - name: Verify 22 original TeX blobs and compilation input ordering
+        run: python3 books/mathematical-proofs-transition-zh/qa/verify_compacted_edition.py
+      - name: Run existing mathematical and editorial source regression suite
+        run: python3 books/mathematical-proofs-transition-zh/qa/verify_source_integrity.py

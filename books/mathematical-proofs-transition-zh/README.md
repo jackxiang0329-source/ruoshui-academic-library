@@ -1,5 +1,8 @@
 # 《数学证明：向高等数学过渡》中文译稿
 
+> **历史答案整理（2026-10-27）**：第1—10章16份未纳入当前主文件的早期奇数题答案保存在 [`archive/early-odd-answers-ch01-10.txt`](archive/early-odd-answers-ch01-10.txt)，包含全部原文、原始路径、Git Blob SHA及字节数；这些早期版本与现行译文不完全相同。**当前使用的 `answers/odd-answers-ch11.tex` 和 `chapters/answers-odd-ch*.tex` 不变**。本整理仅在独立 PR 分支，未合并主分支；具体完整性由 `qa/verify_source_integrity.py` 的专门测试验证。
+
+
 原著：Gary Chartrand、Albert D. Polimeni、Ping Zhang，*Mathematical Proofs: A Transition to Advanced Mathematics*，第四版，Pearson，2018（ISBN 9780134746753）。
 
 本项目第1、2章历史分片已合并为 `chapters/ch01.tex` 与 `chapters/ch02.tex`，保留原正文与章节内节次，并以 Git 历史追溯旧文件。本项目只保存中文研读翻译及可复编源码，不上传用户提供的622页受版权保护的原书PDF，不表示取得对外发行授权。采用仓库官方 ElegantBook 4.7（2026-05-01）中文适配类文件，A4、XeLaTeX，固定构图的原创 TikZ 矢量封面（见 [封面源码](cover-design.tex)，不依赖外部图片）。构建：`latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`，或由 GitHub Actions 编译并在私有 Release/Artifact 中提供PDF。
@@ -36,3 +39,10 @@
 - `qa/verify_source_integrity.py` 通过 `original_chapter_segment()` 和 `original_answer_segment()` 恢复原分节进行数学回归，覆盖原文件顺序、TeX 结构、源章节完整性，以及第 16—19 章原书奇数题答案的**精确题号集合**。译文逐题证明正确性仍需独立人工审校。
 - 原始 TeX 文件的独立版本保存在 Git 历史中；本轮未改动书末参考文献、符号索引、主题索引及独立图形。
 - 本轮进行了文件与源码级核对，但 GitHub Actions 仍未提供 XeLaTeX 成功执行记录，不能将此视为正式 PDF 编译验收。
+
+
+## 2026-10-28 当前答案及书末源码合订（PR #51 后续）
+- 当前采用的奇数题答案：第1—10章10份、第12—15章4份、第16—19章4份，合订为 `chapters/answers-odd-01-10.tex`、`chapters/answers-odd-12-15.tex`、`chapters/answers-odd-16-19.tex` 三份；第11章 `answers/odd-answers-ch11.tex` 仍保持独立，以维持历史特殊入口及顺序。**18→3，净减15个TeX**。
+- 原书参考文献、出处与致谢、符号索引、主题索引四份整合为 `chapters/backmatter.tex`，仍依原书顺序排入。**4→1，净减3个TeX**。
+- 每一原版文件内容未作编辑；合订文件中原文件边界均标注 `BEGIN/END ORIGINAL` + 历史Git Blob SHA；`qa/source-consolidation-manifest.json` 保存路径和原始字节数，并通过 `qa/verify_compacted_edition.py` 进行内容校验。
+- 和前置的旧答案归档 PR #51 合计：原书工程 **62→28份TeX（净减少34份）**。检查代码会改为从合订源中取回旧答案子稿与索引分页以继续验证数学与术语；勿误把静态校验或文本等价当作XeLaTeX、出版审校通过。

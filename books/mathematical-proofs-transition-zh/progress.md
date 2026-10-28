@@ -1,5 +1,8 @@
 # 十轮翻译进度：第8/10轮已完成中文初译（数学终审与编译待完成）
 
+> **历史答案整理（2026-10-27）**：第1—10章16份未纳入当前主文件的早期奇数题答案保存在 [`archive/early-odd-answers-ch01-10.txt`](archive/early-odd-answers-ch01-10.txt)，包含全部原文、原始路径、Git Blob SHA及字节数；这些早期版本与现行译文不完全相同。**当前使用的 `answers/odd-answers-ch11.tex` 和 `chapters/answers-odd-ch*.tex` 不变**。本整理仅在独立 PR 分支，未合并主分支；具体完整性由 `qa/verify_source_integrity.py` 的专门测试验证。
+
+
 - 书名：《数学证明：向高等数学过渡》，*Mathematical Proofs: A Transition to Advanced Mathematics*，2018年第四版。
 - 源文件：用户上传的622页PDF；本项目编号 `mathematical-proofs-transition-zh`；主分支 `main`。
 - **已经录入中文初译**：第四版前言（PDF物理第10—16页，原书ix—xv页），第0章0.1—0.7（物理第18—30页，原书1—13页）；第1章1.1—1.6及补充习题（物理第31—54页，原书14—37页），习题1.1—1.95。

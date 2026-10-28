@@ -8,6 +8,7 @@ It is not a substitute for full mathematical review or XeLaTeX.
 from __future__ import annotations
 
 import math
+import hashlib
 from fractions import Fraction
 from pathlib import Path
 import re
@@ -15,6 +16,27 @@ import unittest
 
 
 BOOK = Path(__file__).resolve().parents[1]
+
+LEGACY_ANSWER_PARTS = (
+    ("answers/odd-answers-ch01.tex", "d84b6ee740b4179138113e5614f7fba03668cff6", 6493),
+    ("answers/odd-answers-ch02-a.tex", "7c6265805046cc6dd7514da461d49c0efb021649", 4221),
+    ("answers/odd-answers-ch02-b.tex", "0e52ee7956f70a9dee29d7b046b2443d70f5de45", 4997),
+    ("answers/odd-answers-ch03.tex", "4eca28cb9f8e4d0a3a574a0e2fccb0fc606e6516", 5493),
+    ("answers/odd-answers-ch04-a.tex", "fcf049d2acb1447fcd1a9ef8b92096f054202116", 3661),
+    ("answers/odd-answers-ch04-b.tex", "6fa72f24e0663bbe9bdbced44b1f8bb5ab47abac", 4327),
+    ("answers/odd-answers-ch05.tex", "2a4d72382fd4008ac3e3878d4d6671eaf6248521", 7367),
+    ("answers/odd-answers-ch06.tex", "e510b95527faae652b001993df5c9e625f54b8a0", 8352),
+    ("answers/odd-answers-ch07-a.tex", "4b46519f116e0c4ad7c4a7d93e9cd45601111798", 5274),
+    ("answers/odd-answers-ch07-b.tex", "1d89e0c65583bdc4cd2bc281ad0b85ef4d3e94bc", 3880),
+    ("answers/odd-answers-ch08-a.tex", "91dbb81027b03496fc0087a31d9045f90146ba6e", 3554),
+    ("answers/odd-answers-ch08-b.tex", "419709fa33828ef04e68de535ac4e9701c680d8e", 3248),
+    ("answers/odd-answers-ch09-a.tex", "972c78c3cb7f04555753c8966908078feaef7d8a", 3003),
+    ("answers/odd-answers-ch09-b.tex", "b3e9f7c531d859fc4da3d66fe51788d31ecac635", 4901),
+    ("answers/odd-answers-ch10-a.tex", "542d4b35a9a9853cdfc8025ba2d1ae82ccabb620", 4940),
+    ("answers/odd-answers-ch10-b.tex", "3102dd96ef95fc0104de053e9bc7c26879100017", 5559),
+)
+LEGACY_ARCHIVE = BOOK / "archive/early-odd-answers-ch01-10.txt"
+LEGACY_ARCHIVE_HEADER = "# Historical odd-numbered answers, chapters 1-10 (NOT a TeX build input)\n# Original UTF-8 bytes preserved verbatim; each source carries Git blob SHA and byte size.\n"
 
 ORIGINAL_ODD_ANSWER_NUMBERS = {
     16: [1, 3, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25],
@@ -30,12 +52,7 @@ ANSWER_PARTS = {
     19: ["a", "b"],
 }
 
-SOURCE_BACKMATTER_FILES = [
-    "chapters/back-references.tex",
-    "chapters/back-credits.tex",
-    "chapters/back-symbol-index.tex",
-    "chapters/back-topic-index.tex",
-]
+SOURCE_BACKMATTER_FILES = ["chapters/backmatter.tex"]
 
 TEX_ITEM = re.compile(
     r"\\item\s*\[\s*\\textbf\s*\{\s*(\d+)\.(\d+)\s*\}\s*\]"
@@ -91,15 +108,48 @@ def original_chapter_segment(chapter: int, filename: str) -> str:
     raise AssertionError(f"Missing old TeX section: {label}")
 
 
+
+ANSWER_GROUP_PATHS = {
+    **{n: "chapters/answers-odd-01-10.tex" for n in range(1, 11)},
+    **{n: "chapters/answers-odd-12-15.tex" for n in range(12, 16)},
+    **{n: "chapters/answers-odd-16-19.tex" for n in range(16, 20)},
+}
+
+
+def compacted_source(relative_path: str, merged_path: str) -> str:
+    """Recover unchanged original TeX text from its merged source."""
+    content = (BOOK / merged_path).read_text(encoding="utf-8")
+    marker = re.search(
+        r"(?m)^% BEGIN ORIGINAL " + re.escape(relative_path) +
+        r" BLOB [0-9a-f]{40}\n", content
+    )
+    assert marker is not None, ("Missing original TeX segment", relative_path)
+    end = "% END ORIGINAL " + relative_path + "\n"
+    tail = content.find(end, marker.end())
+    assert tail >= 0, ("Unclosed TeX segment", relative_path)
+    return content[marker.end():tail]
+
+
+def answer_source(chapter: int) -> str:
+    if chapter == 11:
+        return (BOOK / "answers/odd-answers-ch11.tex").read_text(encoding="utf-8")
+    return compacted_source(
+        f"chapters/answers-odd-ch{chapter:02d}.tex",
+        ANSWER_GROUP_PATHS[chapter],
+    )
+
+
+def backmatter_source(file_name: str) -> str:
+    return compacted_source("chapters/" + file_name, "chapters/backmatter.tex")
+
+
 def original_answer_segment(chapter: int, part: str) -> str:
     """Return the exact original answer fragment from a compact chapter."""
     original_name = f"answers-odd-ch{chapter:02d}-{part}.tex"
     path = BOOK / "chapters" / original_name
     if path.is_file():
         return path.read_text(encoding="utf-8")
-    combined = (BOOK / f"chapters/answers-odd-ch{chapter:02d}.tex").read_text(
-        encoding="utf-8"
-    )
+    combined = answer_source(chapter)
     marks = list(re.finditer(
         r"(?m)^% --- 原答案文件：(answers-odd-ch\d\d-[a-d]\.tex) ---$",
         combined,
@@ -118,7 +168,7 @@ def original_answer_segment(chapter: int, part: str) -> str:
 
 def original_topic_index_pages() -> list[str]:
     """Recover the original five index pages from the consolidated file."""
-    text = (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
+    text = backmatter_source("back-topic-index.tex")
     chunks = re.split(r"(?m)^% --- 原书索引分页 (\d{3}) ---[ \t]*$", text)
     assert chunks[1::2] == [str(p) for p in range(487, 492)]
     assert len(chunks) == 11
@@ -139,9 +189,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         )
         self.assertGreaterEqual(chapter_count, 20, "one or more book chapters missing")
         self.assertEqual(len(inputs), len(set(inputs)), "duplicate top-level inputs")
-        topic = source_lines(
-            (BOOK / "chapters/back-topic-index.tex").read_text(encoding="utf-8")
-        )
+        topic = source_lines(backmatter_source("back-topic-index.tex"))
         topic_inputs = TEX_INPUT.findall(topic)
         self.assertEqual(topic_inputs, [], "index must not include page files")
         self.assertEqual(len(original_topic_index_pages()), 5)
@@ -230,7 +278,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
         for chapter, parts in expected.items():
             with self.subTest(chapter=chapter):
                 name = f"answers-odd-ch{chapter:02d}.tex"
-                source = (BOOK / "chapters" / name).read_text(encoding="utf-8")
+                source = answer_source(chapter)
                 found = re.findall(
                     r"(?m)^% --- 原答案文件：(answers-odd-ch\d\d-[a-d]\.tex) ---$",
                     source,
@@ -239,7 +287,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                     found,
                     [f"answers-odd-ch{chapter:02d}-{p}.tex" for p in parts],
                 )
-                self.assertEqual(refs.count(f"chapters/{name}"), 1)
+                self.assertEqual(refs.count(ANSWER_GROUP_PATHS[chapter]), 1)
                 good, reason = balanced_tex(source)
                 self.assertTrue(good, reason)
                 for old_name in found:
@@ -247,8 +295,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
 
     def test_recent_answer_and_backmatter_tex_is_structurally_balanced(self):
         paths = SOURCE_BACKMATTER_FILES.copy()
-        for chapter, parts in ANSWER_PARTS.items():
-            paths.append(f"chapters/answers-odd-ch{chapter:02d}.tex")
+        paths.extend(sorted(set(ANSWER_GROUP_PATHS.values())))
         paths += [
             "main.tex",
             "chapters/ch18.tex",
@@ -263,9 +310,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
 
     def test_source_backmatter_entry_counts(self):
         def count(file_name: str, pattern: str) -> int:
-            content = source_lines(
-                (BOOK / "chapters" / file_name).read_text(encoding="utf-8")
-            )
+            content = source_lines(backmatter_source(file_name))
             return len(re.findall(pattern, content))
 
         self.assertEqual(count("back-references.tex", r"\\item\b"), 16)
@@ -587,13 +632,26 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             r"待补结论|待补证明|TODO|FIXME|TBD|"
             r"草稿版|待完善|待核验|译者待"
         )
+        main = source_lines((BOOK / "main.tex").read_text(encoding="utf-8"))
+        direct = TEX_INPUT.findall(main)
+        required_chapters = {"chapters/ch00-communicating-mathematics.tex"} | {
+            f"chapters/ch{i:02d}.tex" for i in range(1, 20)
+        }
+        required_answers = set(ANSWER_GROUP_PATHS.values()) | {
+            "answers/odd-answers-ch11.tex"
+        }
+        self.assertTrue(required_chapters.issubset(set(direct)),
+                        "Missing current chapter inputs")
+        self.assertTrue(required_answers.issubset(set(direct)),
+                        "Missing active answer inputs")
         paths = [
-            *sorted((BOOK / "chapters").rglob("*.tex")),
-            *sorted((BOOK / "answers").rglob("*.tex")),
             BOOK / "main.tex",
-            BOOK / "cover-design.tex",
+            *(BOOK / name for name in direct),
+            *sorted((BOOK / "chapters").rglob("*.tex")),
         ]
-        self.assertGreaterEqual(len(paths), 140)
+        paths = sorted(set(paths))
+        self.assertTrue(all(path.is_file() for path in paths),
+                        "Missing current TeX input file")
         for source in paths:
             with self.subTest(file=str(source.relative_to(BOOK))):
                 rendered_text = source_lines(source.read_text(encoding="utf-8"))
@@ -602,15 +660,42 @@ class MathematicalProofsSourceQA(unittest.TestCase):
                     f"editorial status remains in {source.name}",
                 )
 
+    def test_legacy_odd_answers_archive_integrity(self):
+        """Compare all archived fragments with their original Git blob SHA-1."""
+        payload = LEGACY_ARCHIVE.read_bytes()
+        header = LEGACY_ARCHIVE_HEADER.encode("utf-8")
+        self.assertTrue(payload.startswith(header))
+        cursor = len(header)
+        self.assertEqual(len(LEGACY_ANSWER_PARTS), 16)
+        for original_path, git_blob_sha, nbytes in LEGACY_ANSWER_PARTS:
+            with self.subTest(original=original_path):
+                start = (
+                    f"%% BEGIN ORIGINAL {original_path} {git_blob_sha} {nbytes}\n"
+                ).encode("utf-8")
+                self.assertEqual(payload[cursor:cursor+len(start)], start)
+                cursor += len(start)
+                body = payload[cursor:cursor+nbytes]
+                self.assertEqual(len(body), nbytes)
+                computed = hashlib.sha1(
+                    b"blob " + str(nbytes).encode("ascii") + b"\0" + body
+                ).hexdigest()
+                self.assertEqual(computed, git_blob_sha)
+                cursor += nbytes
+                end = f"%% END ORIGINAL {original_path}\n".encode("utf-8")
+                self.assertEqual(payload[cursor:cursor+len(end)], end)
+                cursor += len(end)
+                self.assertFalse((BOOK / original_path).exists(),
+                                 "Former answer file should be in archive")
+        self.assertEqual(cursor, len(payload), "Unexpected archive trailing bytes")
+        self.assertTrue((BOOK / "answers/odd-answers-ch11.tex").is_file())
+
     def test_vacuous_proof_and_ch8_original_erratum_consistency(self):
         terminology = (BOOK / "terminology.md").read_text(encoding="utf-8")
         early = (
             BOOK / "chapters/ch03.tex"
         ).read_text(encoding="utf-8")
         later = original_chapter_segment(8, "testing-quantifier-exercises")
-        answer = (
-            BOOK / "chapters/answers-odd-ch08.tex"
-        ).read_text(encoding="utf-8")
+        answer = answer_source(8)
         self.assertIn("| vacuous proof | 空真证明 |", terminology)
         self.assertIn(r"\section{平凡证明与空真证明}", early)
         self.assertNotIn("空泛证明", early)
@@ -631,9 +716,7 @@ class MathematicalProofsSourceQA(unittest.TestCase):
             "back-symbol-index.tex",
             "back-topic-index.tex",
         ):
-            content = (
-                BOOK / "chapters" / name
-            ).read_text(encoding="utf-8")
+            content = backmatter_source(name)
             self.assertIn("本书中文版", content)
             self.assertNotIn("本中文译稿", content)
 
