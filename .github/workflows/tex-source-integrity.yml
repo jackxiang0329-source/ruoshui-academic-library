@@ -1,0 +1,22 @@
+name: Consolidated mathematics TeX source integrity
+on:
+  pull_request:
+    paths:
+      - 'books/polya-problems-and-theorems-analysis-zh/**'
+      - 'books/goldbach-conjecture-essays-zh/**'
+      - '.github/workflows/tex-source-integrity.yml'
+  push:
+    paths:
+      - 'books/polya-problems-and-theorems-analysis-zh/**'
+      - 'books/goldbach-conjecture-essays-zh/**'
+      - '.github/workflows/tex-source-integrity.yml'
+  workflow_dispatch:
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Polya--Szego consolidated sources and all edition inputs
+        run: python3 books/polya-problems-and-theorems-analysis-zh/qa_verify_consolidation.py
+      - name: Verify Goldbach chapter 4 source preservation
+        run: python3 books/goldbach-conjecture-essays-zh/qa_verify_consolidation.py
