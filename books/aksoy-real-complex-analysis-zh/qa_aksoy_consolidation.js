@@ -38,6 +38,26 @@ for (const group of manifest.bundles) {
     nested++;
   }
 }
+const endmatter = manifest.endmatter_bundle;
+if (!endmatter || endmatter.originals.length !== 2)
+  throw Error('Expected two archived book-end source sections');
+if (main.split('\\input{' + endmatter.file + '}').length !== 2)
+  throw Error('Main must include the combined endmatter exactly once');
+for (const part of endmatter.originals) {
+  const old = path.join(root, part.file);
+  if (fs.existsSync(old) || main.includes('\\input{' + part.file + '}'))
+    throw Error('Stale endmatter source still referenced: ' + part.file);
+  const restored = extract(part.file, fs.readFileSync.bind(fs));
+  if (gitHash(restored) !== part.git_blob_sha)
+    throw Error('Endmatter archive historical Git SHA differs: ' + part.file);
+}
+const combined = fs.readFileSync(path.join(root, endmatter.file), 'utf8');
+let endmatterCursor = -1;
+for (const part of endmatter.originals) {
+  const pos = combined.indexOf('% === BEGIN ENDMATTER ORIGINAL: ' + part.file);
+  if (pos <= endmatterCursor) throw Error('Endmatter source order incorrect: ' + part.file);
+  endmatterCursor = pos;
+}
 console.log(JSON.stringify({pass:true,originalFragments:files,groupedFiles:groups.length,
-  sourceBytesPreserved:bytes,nestedInputsChecked:nested,
+  sourceBytesPreserved:bytes,nestedInputsChecked:nested,endmatterSourcesVerified:2,
   originalMainCommit:manifest.original_main_commit},null,2));

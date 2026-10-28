@@ -1,6 +1,7 @@
 // 第6/6轮：原书印刷383—394页书末参考文献与索引静态回归。
 // 在书稿目录执行：node qa_sixpass_06j_endmatter.js；无第三方依赖。
 // 本脚本不验证原书全部书目信息的权威性，不生成 PDF、不调用 XeLaTeX。
+require('./qa_aksoy_merged_sources.js').install(); // archived original backmatter, Git SHA verified
 const fs=require('node:fs'),path=require('node:path');
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const bib=read('aksoy_backmatter_author_bibliography.tex');
@@ -32,14 +33,14 @@ const structural=[
  ['288 index entries',names.size===288],
  ['author contents line',bib.includes('\\addcontentsline{toc}{chapter}{作者简介}')],
  ['references contents line',bib.includes('\\addcontentsline{toc}{chapter}{参考文献}')],
- ['index contents line',index.includes('\\addcontentsline{toc}{chapter}{索引（原书页码）}')],
- ['author hyperlink anchor',bib.includes('\\chapter*{作者简介}\n\\phantomsection')],
- ['references hyperlink anchor',bib.includes('\\chapter*{参考文献}\n\\phantomsection')],
- ['index hyperlink anchor',index.includes('\\chapter*{索引（原书页码）}\n\\phantomsection')],
+ ['index contents line',index.includes('\\addcontentsline{toc}{chapter}{原著主题索引}')],
+ ['author hyperlink anchor',bib.includes('\\chapter*{作者简介}\n\\markboth{作者简介}{作者简介}\n\\phantomsection')],
+ ['references hyperlink anchor',bib.includes('\\chapter*{参考文献}\n\\markboth{参考文献}{参考文献}\n\\phantomsection')],
+ ['index hyperlink anchor',index.includes('\\chapter*{原著主题索引}\n\\markboth{原著主题索引}{原著主题索引}\n\\phantomsection')],
  ['bibliography 26 corrected',bib.includes('[26]}] J. E. Marsden and M. J. Hoffman.')],
  ['bibliography 26 old misprint absent',!bib.includes('M. Hoffman and M. J. E. \\emph')],
  ['publisher verified source note',bib.includes('Macmillan Learning')],
- ['original pagination caption',index.includes('本索引页码指原版英文书的印刷页码')],
+ ['original pagination caption',index.includes('本表保留原著英文索引的印刷页码')],
  ['backmatter present',bib.includes('\\backmatter')],
  ['index longtable paired',index.includes('\\begin{longtable}')&&index.includes('\\end{longtable}')],
  ['main references include',main.includes('\\input{aksoy_backmatter_author_bibliography.tex}')],

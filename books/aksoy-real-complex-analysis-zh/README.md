@@ -93,3 +93,7 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 封面是**直接用XeLaTeX/TikZ绘制的矢量封面**，源码为`aksoy_cover.tex`（不依赖外部生成图片）。全书统一中英文术语见`TERMS.csv`，编辑语言、标点、定理条件、字号版式与草稿用语清理标准见`PUBLICATION_EDITORIAL_STANDARD.md`。出版稿质量检查：`node qa_publication_gate13.js --strict`、`node qa_terminology_publication.js --strict`，并运行`node qa_post8_build_gate12.js`检查TeX依赖。三项均已接入`build_aksoy.sh`及GitHub Actions构建流程。详细完成范围和剩余工作见[QUALITY_PUBLICATION_EDITORIAL_20261026.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-5)。
 
 注意：**完成封面矢量源稿、发布标准和严格预检门槛，不代表全书文字/术语/排版已经最终逐页审校通过。** 完整XeLaTeX三轮编译及PDF审查仍须以实际日志和终版PDF为准。
+
+## 2026-10-28：书末资料无损合订
+
+原 `aksoy_backmatter_author_bibliography.tex` 与 `aksoy_index_cn.tex` 按主稿先后次序无损合入 `aksoy_endmatter_author_bibliography_index.tex`，全书 TeX 68→67。作者简介、56条原著参考文献、索引的288词条及原始印刷页码均未改动，原Git SHA留存在合订源码和 `qa_aksoy_merge_manifest.json`。既有59份正文历史源不变；构建与PDF成品仍未验收，本变更不撤销 `.migration-pending`。

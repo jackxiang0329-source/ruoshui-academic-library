@@ -9,6 +9,8 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const manifest = require('./qa_aksoy_merge_manifest.json');
 const root = __dirname;
+const endmatter = manifest.endmatter_bundle;
+const endmatterLookup = new Map((endmatter?.originals || []).map(part => [part.file, part]));
 const lookup = new Map();
 for (const group of manifest.bundles)
   for (const part of group.originals) {
@@ -19,6 +21,21 @@ function gitHash(s) {
   return crypto.createHash('sha1').update('blob ' + Buffer.byteLength(s, 'utf8') + '\0').update(s,'utf8').digest('hex');
 }
 function extract(name, readOriginal) {
+  if (endmatterLookup.has(name)) {
+    const part = endmatterLookup.get(name);
+    const bundled = readOriginal(path.join(root, endmatter.file), 'utf8');
+    const begin = '% === BEGIN ENDMATTER ORIGINAL: ' + name + ' SHA ' + part.git_blob_sha + ' ===\n';
+    const end = '% === END ENDMATTER ORIGINAL: ' + name + ' ===\n';
+    if (bundled.split(begin).length !== 2 || bundled.split(end).length !== 2)
+      throw Error('endmatter archive marker missing or duplicate: ' + name);
+    const start = bundled.indexOf(begin) + begin.length;
+    const stop = bundled.indexOf(end, start);
+    if (stop < start) throw Error('endmatter archive marker order: ' + name);
+    const original = bundled.slice(start, stop);
+    if (gitHash(original) !== part.git_blob_sha)
+      throw Error('endmatter historical Git blob SHA differs: ' + name);
+    return original;
+  }
   const entry = lookup.get(name);
   if (!entry) throw Error('unknown legacy source ' + name);
   const b = readOriginal(path.join(root, entry.group.file), 'utf8');
@@ -52,7 +69,7 @@ function install() {
     if (path.dirname(absolute) !== root) return originalRead(file, options, ...rest);
     const encoding = typeof options === 'string' ? options :
       (options && typeof options === 'object' ? options.encoding : null);
-    if (lookup.has(base)) {
+    if (lookup.has(base) || endmatterLookup.has(base)) {
       const s = source(base);
       return encoding ? s : Buffer.from(s, 'utf8');
     }
@@ -67,6 +84,12 @@ function install() {
           }
         }
       }
+      if (endmatter && actual.includes('\\input{' + endmatter.file + '}')) {
+        for (const part of endmatter.originals) {
+          source(part.file); // Verify original historical bytes before compatibility annotation.
+          annotations.push('% verified endmatter input: \\input{' + part.file + '}');
+        }
+      }
       return actual + '\n' + annotations.join('\n') + '\n';
     }
     return originalRead(file, options, ...rest);
@@ -76,8 +99,9 @@ function install() {
   fs.existsSync = function(file) {
     const absolute = path.resolve(String(file));
     const name = path.basename(absolute);
-    if (path.dirname(absolute) === root && lookup.has(name)) {
-      if (!originalExists(path.join(root,lookup.get(name).group.file))) return false;
+    if (path.dirname(absolute) === root && (lookup.has(name) || endmatterLookup.has(name))) {
+      const host = endmatterLookup.has(name) ? endmatter.file : lookup.get(name).group.file;
+      if (!originalExists(path.join(root,host))) return false;
       source(name);
       return true;
     }
