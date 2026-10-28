@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections import Counter
 from itertools import product
 from pathlib import Path
+from merged_tex import from_chapters
 import re
 
 BOOK = Path(__file__).resolve().parents[1]
@@ -117,7 +118,7 @@ def generator_span(rows: list[int]) -> Counter[int]:
 
 
 def check_golay() -> int:
-    text = (BOOK/"chapters/ch7_1_4.tex").read_text(encoding="utf8")
+    text = from_chapters(BOOK, "ch7_1_4.tex")
     start = text.index(r"\statement{例 7.1.14}")
     stop = text.index(r"\end{tabular}", start)
     matrix_text = text[start:stop]
@@ -133,7 +134,7 @@ def check_golay() -> int:
 
 
 def check_bch() -> int:
-    text = (BOOK/"chapters/ch7_1_8.tex").read_text(encoding="utf8")
+    text = from_chapters(BOOK, "ch7_1_8.tex")
     start = text.index(r"\statement{例 7.1.19}")
     part = text[start:]
     matrix = re.search(r"H=\s*\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}",
@@ -221,7 +222,7 @@ def check_scalar_threshold_exception() -> None:
 
 def check_sources() -> None:
     def tex(name):
-        return (BOOK/"chapters"/name).read_text(encoding="utf8")
+        return from_chapters(BOOK, name)
     binary = tex("ch7_1_5.tex")
     ternary = tex("ch7_2_1.tex")
     hamming = tex("ch7_1_6.tex")

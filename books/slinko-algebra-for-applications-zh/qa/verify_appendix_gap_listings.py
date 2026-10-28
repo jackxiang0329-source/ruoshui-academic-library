@@ -13,17 +13,17 @@ This is a local program-level check, NOT a complete publication or PDF QA.
 from __future__ import annotations
 
 from pathlib import Path
+from merged_tex import from_chapters
 import re
 import shutil
 import subprocess
 
 BOOK = Path(__file__).resolve().parents[1]
-CHAPTER = BOOK / "chapters" / "ch9_2_3.tex"
 NAMES = ("LtoN", "NtoL", "LtoN1", "NtoL1", "CNtoL1")
 
 
 def read_printed_functions() -> dict[str, str]:
-    source = CHAPTER.read_text(encoding="utf-8")
+    source = from_chapters(BOOK, "ch9_2_3.tex")
     blocks = re.findall(
         r"\\begin\{verbatim\}(.*?)\\end\{verbatim\}", source, re.S
     )

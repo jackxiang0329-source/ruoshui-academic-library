@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def verify() -> None:
     # 2.3.1: The huge original integer really equals 113**311.
-    exercise = (ROOT / "chapters/ch2_3_1.tex").read_text(encoding="utf-8")
+    exercise = from_chapters(ROOT, "ch2_3_1.tex")
     prefix = "321659159907959608"
     assert prefix in exercise
     suffix = exercise.split(prefix, 1)[1].split(r"\end{verbatim}", 1)[0]
@@ -120,12 +120,7 @@ def verify() -> None:
              "ch11_3_1_6","ch11_3_1_7"]
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     for name in names:
-        if name.startswith("ch11_2_"):
-            assert r"\input{chapters/ch11_2.tex}" in main
-        elif name.startswith("ch11_3_"):
-            assert r"\input{chapters/ch11_3.tex}" in main
-        else:
-            assert rf"\input{{chapters/{name}.tex}}" in main
+        assert r"\input{chapters/ch11.tex}" in main
         source = from_chapters(ROOT, name+".tex")
         assert source.count(r"\[") == source.count(r"\]")
         stack=[]

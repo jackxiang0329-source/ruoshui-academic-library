@@ -7,6 +7,7 @@ page numbers. The index is deliberately subject-grouped and each group links
 to the translated chapter start (not to a falsely inferred exact page).
 """
 from pathlib import Path
+from merged_tex import from_chapters
 import re
 
 BOOK = Path(__file__).resolve().parents[1]
@@ -59,8 +60,10 @@ def verify():
     min_page, max_page = 10000, 0
     for part in PARTS:
         name = f"index_zh_{part}.tex"
-        assert rf"\input{{chapters/{name}}}" in master
-        text = (CHAPTERS/name).read_text(encoding="utf-8")
+        assert f"% --- BEGIN ORIGINAL {name} ---" in master
+        assert f"% --- END ORIGINAL {name} ---" in master
+        assert rf"\input{{chapters/{name}}}" not in master
+        text = from_chapters(BOOK, name)
         assert r"\chapter" not in text, name
         depth = 0
         for ch in text:

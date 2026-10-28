@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from itertools import combinations, product
 from math import gcd
 from pathlib import Path
+from merged_tex import from_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -212,7 +213,7 @@ def check_shamir() -> int:
 
 def check_tex() -> None:
     def tex(name):
-        return (ROOT/"chapters"/name).read_text(encoding="utf8")
+        return from_chapters(ROOT, name)
     a, b, c = (tex(n) for n in (
         "ch4_2_3_4.tex", "ch4_1_2.tex", "ch5_1_4.tex"
     ))

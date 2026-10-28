@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 import re
-from merged_tex import MERGED, source_position, verify_bundle
+from merged_tex import MERGED, CHAPTER_PARTS, CHAPTER_GROUPS, source_position, from_chapters, verify_bundle
 
 BOOK = Path(__file__).resolve().parents[1]
 MAIN = BOOK / "main.tex"
@@ -63,8 +63,23 @@ def run() -> None:
     assert CHAPTER_DIR.is_dir(), "chapters directory missing"
     master = MAIN.read_text(encoding="utf-8")
     master_refs = inputs_from(master)
-    assert len(master_refs) >= 80, (
-        f"master has only {len(master_refs)} inputs; suspected section loss"
+    # Merging page-sized TeX files should not reduce logical source coverage.
+    # Count each merged ch3/ch4/ch5/ch6 source by its original fragment count, while
+    # independently checking exact BEGIN/END boundaries below.
+    logical_sources = len(master_refs)
+    for bundle, fragments in MERGED.items():
+        if bundle.startswith(("ch3_", "ch4_", "ch5_", "ch6_", "ch7_", "ch8_", "ch9_")) and f"chapters/{bundle}" in master_refs:
+            logical_sources += len(fragments) - 1
+    if "chapters/ch11.tex" in master_refs:
+        logical_sources += sum(len(MERGED[part]) for part in CHAPTER_PARTS) - 1
+    for physical, logical_parts in CHAPTER_GROUPS.items():
+        if "chapters/" + physical in master_refs:
+            # Preserve both levels of historical identity: physical section
+            # bundles and their earlier page-sized subfragments.
+            logical_sources += sum(len(MERGED.get(part, [part]))
+                                   for part in logical_parts) - 1
+    assert logical_sources >= 93, (
+        f"only {logical_sources} historical TeX source units survive"
     )
     assert len(master_refs) == len(set(master_refs)), "duplicate master input"
     assert r"\usepackage{multicol}" in master, "bilingual index needs multicol"
@@ -82,31 +97,75 @@ def run() -> None:
 
     required = [
         "chapters/prelims.tex", "chapters/ch1.tex",
-        "chapters/ch2_1.tex", "chapters/ch3_1_1.tex",
-        "chapters/ch4_1_1.tex", "chapters/ch5_1_1.tex",
-        "chapters/ch6_1_1.tex", "chapters/ch7_1_1.tex",
-        "chapters/ch8_1_1.tex", "chapters/ch9_1.tex",
-        "chapters/ch10_1.tex", "chapters/ch11_1.tex",
+        "chapters/ch2_1.tex", "chapters/ch3_1.tex",
+        "chapters/ch4_1.tex", "chapters/ch5_1.tex",
+        "chapters/ch6_1.tex", "chapters/ch7_1.tex",
+        "chapters/ch8_1.tex", "chapters/ch9_1.tex",
+        "chapters/ch10_1.tex", "chapters/ch11.tex",
         "chapters/ch11_references.tex",
         "chapters/index_zh.tex",
     ]
     for name in required:
         assert name in master_refs, f"missing main section: {name}"
-    for section in range(1, 9):
-        bundle = f"ch11_{section}.tex"
-        assert f"chapters/{bundle}" in master_refs, (
-            f"missing original Chapter 11 subsection {section}"
+    # Chapter 11 has one source, but eight independently verifiable sections.
+    assert master_refs.count("chapters/ch11.tex") == 1
+    verify_bundle(BOOK, "ch11.tex")
+    for bundle in CHAPTER_PARTS:
+        assert not (CHAPTER_DIR / bundle).exists(), (
+            f"obsolete chapter 11 section still tracked: {bundle}"
         )
         verify_bundle(BOOK, bundle)
         positions = [source_position(BOOK, fragment)
                      for fragment in MERGED[bundle]]
         assert positions == sorted(positions), (
-            f"original Chapter 11 subsection {section} order changed"
+            f"Chapter 11 source order changed: {bundle}"
         )
-        for old_file in MERGED[bundle]:
-            assert not (CHAPTER_DIR / old_file).exists(), (
-                f"obsolete split TeX still tracked: {old_file}"
+        for original in MERGED[bundle]:
+            assert not (CHAPTER_DIR / original).exists(), (
+                f"obsolete split TeX still tracked: {original}"
             )
+
+    # Both early chapters are chapter-wide sources, with original subfiles recoverable.
+    for physical, original_parts in CHAPTER_GROUPS.items():
+        assert master_refs.count("chapters/" + physical) == 1
+        verify_bundle(BOOK, physical)  # also checks each original Git Blob SHA
+        for section in original_parts[1:]:
+            assert not (CHAPTER_DIR / section).exists(), section
+        positions = [source_position(BOOK, section) for section in original_parts]
+        assert positions == sorted(positions), (physical, positions)
+
+    # Historical section sources (now often nested under one chapter file)
+    # remain individually retrievable with every old page boundary intact.
+    for bundle in ("ch3_1.tex", "ch3_2.tex", "ch3_3.tex", "ch3_4.tex",
+                   "ch4_1.tex", "ch4_2.tex",
+                   "ch5_1.tex", "ch5_2.tex", "ch5_3.tex",
+                   "ch6_1.tex", "ch6_2.tex",
+                   "ch7_1.tex", "ch7_2.tex", "ch7_3.tex",
+                   "ch8_1.tex", "ch8_2.tex", "ch9_2.tex"):
+        position = source_position(BOOK, bundle)
+        assert position[0] >= 0, bundle
+        verify_bundle(BOOK, bundle)
+        fragments = MERGED[bundle]
+        positions = [source_position(BOOK, filename) for filename in fragments]
+        assert positions == sorted(positions), (bundle, positions)
+        for filename in fragments:
+            assert not (CHAPTER_DIR / filename).exists(), filename
+
+    # Chapter 9 text fragments were merged into their original master files.
+    # Source-boundary checks prevent silent section loss or order reversal;
+    # the original individual Git blobs remain available in repository history.
+    for master_file, originals in {
+        "ch9_4_2.tex": ["ch9_4_2.tex", "ch9_4_2_cont.tex", "ch9_4_2_sampling.tex"],
+        "ch9_4_4.tex": ["ch9_4_4.tex", "ch9_4_4_tail.tex"],
+    }.items():
+        body = from_chapters(BOOK, master_file)
+        begins = re.findall(r"(?m)^% --- BEGIN ORIGINAL ([^\r\n]+) ---$", body)
+        ends = re.findall(r"(?m)^% --- END ORIGINAL ([^\r\n]+) ---$", body)
+        assert begins == ends == originals, (master_file, begins, ends)
+        for old in originals[1:]:
+            assert not (CHAPTER_DIR / old).exists(), f"stale split chapter: {old}"
+        assert source_position(BOOK, master_file)[0] >= 0
+
     assert master_refs.index("chapters/ch11_references.tex") < (
         master_refs.index("chapters/index_zh.tex")
     ), "bibliography must precede the index"

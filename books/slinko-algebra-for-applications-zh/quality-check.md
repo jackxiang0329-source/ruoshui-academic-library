@@ -489,3 +489,57 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 **仍未完成的真实验收**：该数学译稿存于私有GitHub仓库，当前运行容器无法解析github.com而无法检出171章源+5幅图；没有GAP命令；整书的全部Python回归、真实GAP、两套洁净XeLaTeX、实际编译的完整中文PDF/逐页视觉均未运行。已通过GitHub插件实际重新触发此前失败的[Actions构建40189783532](https://github.com/jackxiang0329-source/math_tran/actions/runs/40189783532)，GitHub记录attempt2但discover依旧failure、build skipped、runner=null、steps=null。这是目前的远端执行阻塞，不能归咎于尚未执行的数学或XeLaTeX脚本，也不可能证明它们已经通过。
 
 五次实际源代码修复行动进度5/5；出版级验收状态**未通过、尚有阻塞**。本轮继续只向GitHub推送源码/质检记录，不交付临时四页样张、不生成或声称整书PDF/ZIP。全部文件见`qa/FIVE_PASS_REMEDIATION.md`，需在有真实runner与可访问私库的环境执行`python3 qa/run_publication_acceptance.py --require-gap --report acceptance.json`再逐项处理真实失败。
+
+## 2026-10-27：第9章 GAP 示例短文件无删节归并
+
+- 基线 main `395dacdce16b18332afe1a48007721f358bc5641`；整理分支 `refactor/compact-slinko-ch9-20261027`，未合并主分支。
+- 原 `ch9_4_2.tex` 与其 `_cont`、`_sampling` 共3段按原主文件顺序合并；原 `ch9_4_4.tex` 与 `_tail` 共2段合并。两组共5个原片段保留原文及 BEGIN/END 来源边界标记，**5→2，净减少3份TeX**；原始文件Git Blob SHA已经留存在基线历史。
+- 同步移除 `main.tex` 中3处冗余输入，并在 `qa/verify_complete_source.py` 加入边界顺序与旧路径不存在的检查。
+- **不动** `chapters/ch9_4_4_gf64_list.tex`：该文件未被 `main.tex` 直接引用，不能擅自加入已发行正文；须另行查明在其他工程中是否使用。
+- 本轮仅远端源码拼合与哈希溯源核对，未获得GAP实测、XeLaTeX整书编译、PDF逐页视觉及CI成功的验收结果。
+
+
+## 2026-10-28：第3章群论正文四节合订（待编译验收）
+
+继续在 `refactor/compact-slinko-ch9-20261027` 工作分支，将原主文件顺序中的第3章16份逐页TeX小段归并为`ch3_1.tex`（7→1）、`ch3_2.tex`（4→1）、`ch3_3.tex`（3→1）、`ch3_4.tex`（2→1），小节正文 **16→4净少12份**，与此前第9章/索引净少12份合计100→88份TeX。全部16段原文逐字符与原Git Blob核对一致；`% --- BEGIN/END ORIGINAL 文件名 ---`可逐段还原，不改章节、公式、练习、数学内容与原独立TikZ图。
+
+更新`main.tex`、`qa/merged_tex.py`逻辑片段读取器，兼容原来各节历史文件名；`verify_complete_source.py`增加四组合订文件源边界/次序/旧片段不再存在的验证，并更新三项相关旧源码读取/椭圆曲线图形检查。完整Python/GAP全套、XeLaTeX及PDF逐页验收仍因Runner异常未获通过；维持PR Draft，不向main合并。
+
+
+## 2026-10-28：第4章域论小节无删节合订（待编译验收）
+
+在同一整理PR中进一步合并第4章的6个原始片段：`ch4_1_1/2/3.tex` 归入 `ch4_1.tex`，`ch4_2_1/2/3_4.tex` 归入 `ch4_2.tex`（6→2，净少4份TeX）。全部六段源码逐字符与Git原Blob回比，`\chapter`、`\section`、`\subsection`、练习、公式保留不变；原文件可由Git恢复。
+
+更新`main.tex`及现有`qa/merged_tex.py`兼容旧路径的分段读取；八轮第4轮的源码检查可继续读取已合并的原片段。调整`verify_complete_source.py`只统计物理输入文件数量的旧阈值，改为统计原始片段逻辑数并保持至少93个原历史单元的覆盖门禁；第3、4章共6份合订文件须完整保留源边界且旧单独文件不应残留。累计此前第9章和索引整理、第3章与本次合订，《应用代数》112→84份TeX，净少28份。真实Python/GAP、XeLaTeX和PDF终验仍待运行器正常执行，PR保持Draft。
+
+
+## 2026-10-28：第五、六章按节无损合订（待实编译验收）
+
+- 第五章原8段按 5.1、5.2、5.3 节分别合入 `ch5_1.tex`、`ch5_2.tex`、`ch5_3.tex`（8→3，净减5）。
+- 第六章原5段分别合入 `ch6_1.tex`、`ch6_2.tex`（5→2，净减3）；原独立 `ch6_3.tex` 不动，第六章从6份变3份。
+- 各源段与 Git 原始 Blob 逐字符核对 13/13 一致，新文件包含 `% --- BEGIN/END ORIGINAL ... ---` 边界及原 SHA 的注释；章节标题、公式、习题、交叉引用不改。原文件从工作树移除但保留Git历史。
+- 同步改写 `main.tex`、现有 `qa/merged_tex.py`、`qa/verify_complete_source.py` 的源单元数量和旧段核验；多项式、秘密共享、第5轮核验及目录/图文一致性检查改用逻辑片段读取器，现有单题断言不撤销。
+- 合并累计：第3章16→4，第4章6→2，第5章8→3，第6章6→3，加上第9章与索引此前12份减少，共从112→76份TeX，**净少36份**。工作分支只做源码合订；没有取得实际GitHub Runner下Python、GAP、XeLaTeX和整书PDF终验结果，不得声称出版验收已通过；PR保持Draft。
+
+
+## 2026-10-28：第7章纠错码正文按节无损合订（待实编译验收）
+
+- 7.1“二元纠错码”原8段→`chapters/ch7_1.tex`；7.2“非二元纠错码”原2段→`ch7_2.tex`；7.3“数字指纹码”原3段→`ch7_3.tex`。合计13→3，净减少10份TeX，原先的`\\chapter`、`\\section`、`\\subsection`、公式、表格、习题和内嵌TikZ图保持原位。
+- 全部13段均与原始Git Blob源码逐字符比对一致，各合订源码含原文件名、Git Blob SHA与`% --- BEGIN/END ORIGINAL ... ---`可恢复边界；旧段在工作树删除但Git历史保留。
+- `main.tex`、`qa/merged_tex.py`及原`verify_complete_source.py`同步维护原片段逻辑检查和新路径；第5/6轮数学验证、指纹码量词/表格检验、印刷语言与插图检查仍可读取原逻辑片段。逻辑原始正文输入单元数仍为93，不把合并导致文件数减少视为丢题。
+- 本书原112份TeX → 整理分支66份，累计净减46份。本轮仍是远端原文一致性及依赖路径静态核查，未取得完整Python/GAP、XeLaTeX、PDF页级验收记录；PR保持Draft，不合并main。
+
+
+## 2026-10-28 第8章编码/压缩TeX无删节合订（待CI与PDF验收）
+
+将第8.1节原 `ch8_1_1.tex`、`ch8_1_2.tex`、`ch8_1_3.tex` 合并为 `chapters/ch8_1.tex`；第8.2节原 `ch8_2_1.tex` 至 `ch8_2_4.tex` 合并为 `chapters/ch8_2.tex`；第8.3节 `ch8_3.tex` 保持独立。原7段正文逐字符回比一致，保存 BEGIN/END ORIGINAL 文件名标记及原Git Blob SHA；不改原数学内容、章节标题、练习、原有两张独立树形图的 `\input`。`main.tex`、`qa/merged_tex.py`、`qa/verify_complete_source.py`、`qa/verify_ch8_compression_proofs.py` 联动修订；原历史片段仍可由 `from_chapters()` 逻辑读取，整书93条历史逻辑正文入口下限保持不变。新增净减5份TeX，《应用代数》工作分支由112份累计减为61份（净减51份）。仅完成Git对象原文、目录及引用静态检查，未确认完整Python/GAP、XeLaTeX/PDF实际通过；PR继续Draft，不合并main。
+
+
+## 2026-10-28 第9章数论/GAP小节TeX无删节合订（待真实编译验收）
+
+继续合并第9.2节：原 `ch9_2_1.tex`、`ch9_2_2.tex`、`ch9_2_3.tex` 顺序归并到 `chapters/ch9_2.tex`（3→1，净减少2个物理TeX）。原文逐段与Git Blob SHA精确比对（3/3），独立BEGIN/END ORIGINAL标记保留，未更改GAP代码示例、公式和习题。`main.tex`、`qa/merged_tex.py`、`qa/verify_complete_source.py`、`qa/verify_remediation_gap_round1.py`同步修订，历史分段仍通过 `from_chapters()` 读取；第9.4节已经合并的GAP示例不动。原完整书籍输入的历史逻辑单元计数下限仍为93，未因合并降低。累计 TeX 112→59，净少53份；只完成静态原文/链接检查，尚未获得全Python、GAP、XeLaTeX和PDF的真实成功验收，PR仍为Draft。
+
+## 2026-10-28 章级TeX重构质量边界
+
+- 本整理分支第3—9章共26段逐字符回比Git旧版本一致，且第9章GF(64)嵌套输入保留；全书当前22份TeX不等于旧原书的章节/页数减少。
+- 源段字节一致性与引用静态闭包核验通过；完整Python数学检查、GAP代码真实运行、XeLaTeX编译、PDF逐页排版与版权审查仍是独立门禁，均不得凭本次重构标记为PASS。

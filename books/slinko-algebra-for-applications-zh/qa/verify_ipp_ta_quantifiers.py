@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from itertools import combinations, product
 from pathlib import Path
+from merged_tex import from_chapters
 
 Word = tuple[int, ...]
 Code = tuple[Word, ...]
@@ -109,7 +110,7 @@ def main() -> None:
 
     # Prevent the corrected quantifier argument from being silently dropped.
     book = Path(__file__).resolve().parents[1]
-    src = (book / "chapters" / "ch7_3_3.tex").read_text(encoding="utf-8")
+    src = from_chapters(book, "ch7_3_3.tex")
     assert r"\statement{命题 7.3.1} 设 $1\le w\le |C|$" in src
     assert r"\operatorname{desc}_w(C)" in src
     assert r"\statement{定理 7.3.2}" in src

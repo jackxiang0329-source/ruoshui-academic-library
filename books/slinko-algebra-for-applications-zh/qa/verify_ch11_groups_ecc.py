@@ -130,7 +130,7 @@ def check():
         "ch11_3_4_1","ch11_3_4_2",
     ]
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
-    assert r"\input{chapters/ch11_3.tex}" in main
+    assert r"\input{chapters/ch11.tex}" in main
     verify_bundle(ROOT, "ch11_3.tex")
     positions = [MERGED["ch11_3.tex"].index(name+".tex") for name in names]
     assert positions == sorted(positions)

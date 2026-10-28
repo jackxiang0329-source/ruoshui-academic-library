@@ -11,6 +11,7 @@ Does NOT constitute a full mathematical formal proof or a compiled PDF check.
 """
 from itertools import product
 from pathlib import Path
+from merged_tex import from_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -162,7 +163,7 @@ def check_minimal_polynomials():
 
 def check_sources():
     def read(n):
-        return (ROOT/"chapters"/n).read_text(encoding="utf8")
+        return from_chapters(ROOT, n)
     a, b, c, d, e = [read(f) for f in
                       ("ch5_1_1.tex", "ch5_1_3.tex", "ch5_1_4.tex",
                        "ch5_2_2.tex", "ch5_3_1.tex")]

@@ -13,6 +13,7 @@ from __future__ import annotations
 from itertools import product
 from math import gcd, factorial, isqrt
 from pathlib import Path
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 START, END = 48, 94
@@ -177,7 +178,7 @@ def check_permutations() -> None:
 
 def check_source() -> None:
     def tex(section: str) -> str:
-        return (BOOK/"chapters"/section).read_text(encoding="utf-8")
+        return from_chapters(BOOK, section)
 
     ch15 = tex("ch1_5.tex")
     ch231 = tex("ch2_3_1.tex")

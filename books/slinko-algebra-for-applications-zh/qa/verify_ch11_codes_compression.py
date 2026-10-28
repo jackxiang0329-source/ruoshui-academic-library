@@ -10,7 +10,7 @@ from itertools import combinations, product
 from math import comb, prod
 from pathlib import Path
 import re
-from merged_tex import MERGED, from_chapters, verify_bundle
+from merged_tex import MERGED, from_chapters, source_position, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -140,7 +140,7 @@ def check():
     # Every new translated source included once, ordered, with TeX balance.
     names = ["ch11_7", "ch11_8", "ch11_references"]
     main=(ROOT/"main.tex").read_text(encoding="utf-8")
-    offsets=[main.index(r"\input{chapters/"+name+".tex}") for name in names]
+    offsets=[source_position(ROOT, name+".tex") for name in names]
     assert offsets==sorted(offsets)
     verify_bundle(ROOT, "ch11_7.tex")
     verify_bundle(ROOT, "ch11_8.tex")

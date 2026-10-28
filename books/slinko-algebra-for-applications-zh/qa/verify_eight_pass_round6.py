@@ -10,6 +10,7 @@ from collections import Counter
 from itertools import product
 from math import comb, gcd, log2
 from pathlib import Path
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 
@@ -140,7 +141,7 @@ def check_elliptic():
 
 def check_source():
     def file(name):
-        return (BOOK/"chapters"/name).read_text(encoding="utf8")
+        return from_chapters(BOOK, name)
     rs = file("ch7_2_2.tex")
     gap = file("ch9_2_1.tex")
     elliptic = file("ch9_4_2.tex")

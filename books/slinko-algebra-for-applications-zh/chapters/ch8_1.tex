@@ -1,0 +1,1010 @@
+% --- BEGIN SOURCE ch8_1.tex ---
+% Legacy chapter-part Git blob SHA: d02b7e48e6c0137f1af259d23cbd5c70218e4ec7
+% 第8章无损合订；各原始分页段与 Git blob SHA 可由版本历史逐项核对。
+% original Git blob ch8_1_1.tex: 9bbc455bfa2735a366cbab881549dd4cfcc15dc5
+% --- BEGIN ORIGINAL ch8_1_1.tex ---
+% 原著印刷第235—237页；PDF物理第246—248页。
+\chapter{压缩}
+
+\begin{quote}\itshape\small
+“好东西若能简短，便更加可贵。”
+\par\hfill 巴尔塔萨尔·格拉西安（1601—1658）
+\end{quote}
+
+文件压缩是重要的实际问题。存储空间始终是一种有限资源，因此如果文件能够以更节省空间的方式保存，就值得采用。某些文件（例如图片）含有大量冗余，即使不损失图像质量也能显著压缩。文件压缩的方法有许多种。
+
+衡量给定字母表上的消息所含信息量，主要有三种途径：概率方法、组合方法和算法方法。
+
+\textbf{概率观点}认为，信息是能够消除不确定性的内容。一个将来可能发生也可能不发生的事件越不确定，要弄清结果需要的信息就越多。这适用于随机信息源生成的消息，但未必能直接回答如下问题：“列夫·托尔斯泰的《战争与和平》包含多少信息？”或者“完整再现某一特定种类蟑螂的形态需要多少信息？”
+
+\textbf{组合观点}尝试把复杂事件简化为基本的二元选择。例如想知道明天是否下雨，天气预报给出“会”或“不会”。若以 $1$ 表示“不会下雨”、以 $0$ 表示“会下雨”，只需一个二进制位就足以表达答案。\textbf{比特}（bit）是两种可能性之间一次选择所提供的信息单位，因此提问“明天是否下雨”就是索取一个比特的信息。更复杂的事件也可以用比特衡量：对一组可能事件，我们问需要多少二进制位才能分别识别其中每一个事件。如果 $n$ 位足够而 $n-1$ 位不够，便称用 $n$ 比特可区分该组事件中的每一个事件。
+
+\textbf{算法观点}与（Kolmogorov）复杂性密切相关。粗略地说，要让计算机输出给定消息，所需程序越长，这条消息包含的冗余就越少，因此越难压缩。
+
+本章简要介绍组合观点下的压缩方法，尤其是 Huffman 码和 Fitingof 码。Huffman 编码需要知道信息源的生成规律；而 Fitingof 编码是一种\textbf{通用编码}，即使不了解数据的来源也可使用。Boris Fitingof 于 1966 年提出了早期重要的通用编码方案，其论文受到 Kolmogorov 1965 年论文的启发。原书因此将 Fitingof 视作通用编码的奠基人之一。
+
+\section{已知信息源的编码}
+\subsection{一个引入性例子}
+
+\statement{例 8.1.1} 设要尽可能节省空间地存储一个由 $100000$ 个字符组成的文件。文件只包含字母
+$a,b,c,d,e,f$，出现频率如下：
+\[
+\begin{array}{c|rrrrrr}
+\text{字符}&a&b&c&d&e&f\\\hline
+\text{出现次数（千次）}&40&25&12&10&8&5
+\end{array}
+\]
+二元码把每个字符映射到一个二进制串，称为它的\textbf{码字}。我们希望整个文件所需比特尽可能少。
+
+首先尝试固定长度编码，即所有符号用同样多的位。两位二进制数只有
+$00,01,10,11$ 四种组合，无法区分六个字符，必须使用三位，例如
+\[
+a\mapsto000,\ b\mapsto001,\ c\mapsto010,\ 
+d\mapsto011,\ e\mapsto100,\ f\mapsto101.
+\]
+这样文件需要 $300000$ 个比特，解码也很容易：每三个比特代表一个字符。
+
+下面利用 $a,b$ 高频、$e,f$ 低频这一事实。考虑
+\[
+\begin{array}{lll}
+a\mapsto0,&b\mapsto10,&c\mapsto110,\\
+d\mapsto1110,&e\mapsto11110,&f\mapsto111110.
+\end{array}
+\]
+整个文件需要
+\[
+(40\cdot1+25\cdot2+12\cdot3+10\cdot4+8\cdot5+5\cdot6)\cdot1000
+=236000
+\]
+个比特，明显更省空间。
+
+能否唯一解码？可以。因为没有一个码字是另一个码字的开头。例如
+\[
+0110011110010
+\longmapsto \texttt{acaeab}.
+\]
+下一节说明这种性质为何保证唯一解码。
+% --- END ORIGINAL ch8_1_1.tex ---
+% original Git blob ch8_1_2.tex: aac99e2e319888e5face36fe2f2d0d9ae8a295f6
+% --- BEGIN ORIGINAL ch8_1_2.tex ---
+% 原著印刷第237—240页；PDF物理第248—251页。
+\subsection{前缀码}
+
+设 $X$ 是有限字母表，记 $W(X)$ 为其上所有有限长度字符串组成的集合，特别地，
+$W(\mathbb Z_2)$ 为全部二元有限字符串的集合。
+
+\statement{定义 8.1.1} 单射
+\[
+\psi:X\longrightarrow W(\mathbb Z_2)
+\]
+称为\textbf{二元码}。若对任意两个不同字符 $x,y\in X$，码字
+$\psi(x)$、$\psi(y)$ 都不是对方的开头（前缀），则称该码为\textbf{前缀码}。
+
+字符序列 $w=x_1\cdots x_n$ 的编码定义为
+$\psi(x_1)\cdots\psi(x_n)$。前缀码保证这种连接后的码字序列能够唯一解码。
+
+\statement{例 8.1.2} 设
+$X=\{a,b,c\}$，
+$\psi(a)=1$、$\psi(b)=01$、$\psi(c)=00$。
+这是前缀码，因而
+\[
+0001101100
+=\psi(c)\psi(b)\psi(a)\psi(b)\psi(a)\psi(c)
+\longmapsto\texttt{cbabac}.
+\]
+
+一棵有 $n$ 个叶子的有根二叉树可以确定一个 $n$ 元字母表的前缀码。在每条从父节点到\emph{左}子节点的边上写 $1$，到\emph{右}子节点的边上写 $0$。将每个叶子标记为从根走到该叶子所经过的边标签组成的字符串。由于叶子不能位于通向另一个叶子的路径中，没有一个码字是另一个的前缀。
+
+\statement{定理 8.1.1} 每棵有根二叉树都决定一个前缀码；反过来，每个前缀码都可对应一棵有根二叉树。\tnote{严格来说，从根到叶的路径构成前缀码；对于有多余但无标签叶子的任意树，需先去掉不对应码字的终端分支，才能实现集合意义下的双向对应。}
+
+\statement{例 8.1.3} 下面这棵树对应前缀码
+$\{0,11,101,100\}$。
+\input{figures/prefix_code_tree.tex}
+
+下面的定理说明前缀码能够包含多少个给定长度的码字。
+
+\statement{定理 8.1.2（Kraft 不等式）} 设
+$|X|=q$。存在码字长度分别为正整数
+$m_1,\ldots,m_q$ 的二元前缀码
+$\psi:X\to W(\mathbb Z_2)$，当且仅当
+\begin{equation}
+\sum_{i=1}^{q}2^{-m_i}\le1.
+\tag{8.1}
+\end{equation}
+
+\proofzh 设最长码字长度为
+$m=\max(m_1,\ldots,m_q)$。
+若长度为 $j$ 的字符串 $u$ 已是码字，则所有以它为前缀的长度为 $k\ge j$ 的字符串都不能是其他码字，一共有 $2^{k-j}$ 个。不同码字所排除的长度 $k$ 的字符串不会重复，否则某一码字将成为另一个的前缀。
+
+记 $S_j$ 为长 $j$ 的码字个数。于是可选的长 $k$ 字符串数至少为
+\begin{equation}
+2^k-S_1 2^{k-1}-S_2 2^{k-2}
+-\cdots-S_{k-1}2-S_k\ge0,
+\qquad k=1,\ldots,m.
+\tag{8.2}
+\end{equation}
+必要性由此得出。实际上 $k=m$ 的式子最强，因为将 $k$ 的不等式去掉 $S_k$、再除以 $2$，便得到对 $k-1$ 的不等式。取 $k=m$ 并除以 $2^m$，得到
+\begin{equation}
+\sum_{j=1}^{m}S_j2^{-j}\le1.
+\tag{8.3}
+\end{equation}
+而左端等于
+$\sum_{i=1}^{q}2^{-m_i}$，故式 (8.1) 必须成立。
+
+反过来，若式 (8.1) 成立，式 (8.2) 对全部
+$k=1,\ldots,m$ 成立。按长度从小到大逐步选择码字。
+在第一步，式 (8.2) 保证有 $S_1\le2$，故可选取 $S_1$ 个长 $1$ 的码字。
+
+假设已经选择了全部长度小于 $k$ 的码字，且无一是另一者的前缀。它们排除的长 $k$ 字符串数为
+$S_1 2^{k-1}+\cdots+S_{k-1}2$。
+因此尚可选取的字符串至少有
+\[
+2^k-S_1 2^{k-1}-\cdots-S_{k-1}2\ge S_k
+\]
+个。选择其中任意 $S_k$ 个即可。归纳进行至 $k=m$，便完成所要求的前缀码构造。\qedzh
+
+\statement{例 8.1.4} 注意
+\begin{equation}
+2^{-1}+2^{-2}+2^{-3}+2^{-3}=1.
+\tag{8.4}
+\end{equation}
+所以四元字母表
+$X=\{a,b,c,d\}$ 存在码字长度分别为
+$1,2,3,3$ 的前缀码。例如先取
+$\psi(a)=0$，则长 $2$ 的字串不能用
+$00$、$01$，可取 $\psi(b)=10$。剩下的长 $3$ 可选码字为
+$110$、$111$，所以取
+\[
+\psi(c)=110,\qquad\psi(d)=111.
+\]
+
+\statement{例 8.1.5} 设
+$X=\{\texttt{aa},\texttt{ab},\texttt{ba},\texttt{bb}\}$。同样利用式 (8.4) 构造前缀码：
+\[
+\psi(\texttt{aa})=110,\quad
+\psi(\texttt{ab})=0,\quad
+\psi(\texttt{ba})=10,\quad
+\psi(\texttt{bb})=111.
+\]
+那么字符串 \texttt{abba}、\texttt{baabab} 分别编码为
+$010$、$1000$。字符串 $11111001000$ 可以写成
+\[
+11111001000
+=\psi(\texttt{bb})\psi(\texttt{aa})\psi(\texttt{ab})
+\psi(\texttt{ba})\psi(\texttt{ab})\psi(\texttt{ab}),
+\]
+因此解码为 \texttt{bbaaabbaabab}。
+
+\subsubsection*{习题（第 8.1.2 节）}
+\begin{enumerate}
+\item 验证
+$\{11,10,00,011,010\}$ 是一个前缀码的码字集合，并画出相应的二叉树。
+\item 利用等式
+\[
+2^{-2}+2^{-2}+2^{-3}+2^{-3}
++2^{-4}+2^{-4}+2^{-4}+2^{-4}=1,
+\]
+给出一个满足这些码字长度的前缀码实例。
+\item 设字母表 $X$ 有 $9$ 个元素，要求构造二元前缀码，其码字长度分别为
+$2,3,3,3,3,3,4,5,5$。
+\begin{enumerate}[label=(\alph*)]
+\item 用 Kraft 不等式证明这样的码存在；
+\item 构造一棵对应的二叉树；
+\item 列出全部码字（答案不唯一）。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch8_1_2.tex ---
+% original Git blob ch8_1_3.tex: fe5f97b6643856045d95227840314e52d5f474c6
+% --- BEGIN ORIGINAL ch8_1_3.tex ---
+% 原著印刷第240—243页，PDF物理第251—254页
+\subsection{霍夫曼最优码}
+
+前面的例子已给出各字符出现的频率。若信息源产生各字符的概率已知，就可以进一步研究如何构造平均码长最短的编码。
+
+\statement{定义 8.1.2} 设字母表
+$X=\{x_1,\ldots,x_n\}$，信息源产生字符 $x_i$ 的概率为 $p_i$。对前缀码
+$\psi:X\to W(\mathbb Z_2)$，\textbf{每符号平均比特数}定义为
+\[
+\operatorname{AB}(\psi)
+=\sum_{i=1}^{n}p_i\,|\psi(x_i)|,
+\]
+其中 $|\psi(x_i)|$ 是字符 $x_i$ 的码字长度。
+
+目标是找到使每符号平均比特数尽可能小的前缀码。
+
+\statement{定义 8.1.3} 对给定字母表及概率分布
+$p_1,\ldots,p_n$，平均比特数最小的前缀码称为\textbf{最优码}。
+
+1951 年，大卫·霍夫曼（David A. Huffman）在麻省理工学院学习信息论时，他与同学可以选择完成学期论文或参加期末考试。教授 Robert M. Fano 给出的论文题目是寻找效率最高的二元码。霍夫曼一度无法证明任何具体码的最优性，几乎准备放弃论文去复习考试，但随后想到了从底向上构建按频率排序的二叉树，并很快证明这种方法最优。这种方法克服了 Shannon--Fano 编码从上到下分割可能导致次优的缺陷。
+
+构造从没有边的 $n$ 个顶点
+$x_1,\ldots,x_n$ 开始。
+
+\textbf{步骤 1}：选出当前字母表中频率最小的两个字符 $x,y$，其频率为
+$p_x,p_y$。把它们作为叶子，建立一个以新顶点 $z$ 为根的二叉子树。
+
+\textbf{步骤 2}：将新顶点的频率设为
+$p_z=p_x+p_y$，从字母表中删去 $x,y$ 并加入 $z$，得到
+\[
+X'=(X\setminus\{x,y\})\cup\{z\}.
+\]
+这样字母表的元素数减少 $1$。
+
+反复执行上述\textbf{合并}步骤，直到只剩一个根顶点。所得树对应一个最优前缀码。下面的引理解释其正确性。
+
+\statement{定义 8.1.4} 如果二叉树的每个非叶节点都有恰好两个孩子，则称这棵二叉树为\textbf{满二叉树}。
+
+\statement{引理 8.1.1} 最优码可以由一棵满二叉树表示。
+
+\proofzh 若某个内部顶点只有一个孩子，就可删除该顶点，把它的孩子与父节点直接相连。这样至少使某些码字缩短一位而不会破坏前缀性质，所以在字符概率均为正的情况下，含这样的顶点的树不可能最优。\qedzh
+\tnote{原书陈述为“最优树是满的”，对于零概率字符可能存在未剪枝的同样最优树；严格说总\emph{存在}一棵满的最优树，且在所有字符概率为正时，任何无冗余的最优树均为满的。}
+
+\statement{引理 8.1.2} 设字符 $x,y$ 具有字母表中最小的两个频率。则存在一棵最优码树，使 $x,y$ 成为最深层的一对兄弟叶节点。
+
+\proofzh 取一棵最优满二叉树 $T$。在最深层必存在一对兄弟叶子，设其字符为 $b,c$。不妨设
+$p_x\le p_y$、$p_b\le p_c$。由于 $x,y$ 是频率最小的两字符，可以选取对应关系，使
+$p_x\le p_b$、$p_y\le p_c$。
+
+若它们尚未位于该对最深的兄弟叶子处，就把字符 $x$ 与 $b$ 对调、$y$ 与 $c$ 对调（在二者已有重合时，只交换尚需移动的标签）。发生移动的低频字符不会比原来更浅；相应较高频字符向较浅位置移动，所以加权平均码长不增加。因此存在最优树令 $x,y$ 为最深的一对兄弟叶子。\qedzh
+\tnote{原书本证明误写 $p_c\le p_y$，但 $x,y$ 是频率最小的字符，应为 $p_y\le p_c$。交换论证还需处理字符标签重合的边界。译文修正了这两点。}
+
+为了补全上述两条引理与 霍夫曼算法之间的逻辑联系，考虑
+\textbf{最优性归约}。由引理 8.1.2，可以选取最优码树 $T$，
+使出现概率最小的两个字符 $x,y$ 为一对兄弟叶子。
+把这对叶子合并为一个权重
+$p_z=p_x+p_y$ 的新叶子 $z$，得到缩减字母表上的树 $T'$。
+平均码长满足
+\[
+\operatorname{AB}(T)=\operatorname{AB}(T')+p_x+p_y,
+\]
+因为 $x,y$ 的码长分别比 $z$ 多一位，其他字符的码长不变。
+
+$T'$ 必是缩减问题的最优树：否则以更优的缩减树替换 $T'$，
+再把其中的 $z$ 展开成两个孩子 $x,y$，
+就会得到比原最优树 $T$ 平均码长更短的前缀码，矛盾。
+反过来，任意缩减问题的最优树经上述展开，
+也得到原问题的最优树。因此每次合并最小的两个概率都不损失
+最优性，递归应用这一论证便得到 霍夫曼的贪心构造法。
+\tnote{原书在给出两条最优码树引理后，未再明确写出合并缩减的
+最优性归纳步骤；这里补充这一关键论证，以完整说明算法为何最优。}
+
+\statement{例 8.1.6} 引入性例 8.1.1 的最优 霍夫曼树如下。依次合并的权重为
+$5+8=13$、$10+12=22$、$13+22=35$、
+$25+35=60$、$40+60=100$。
+\input{figures/huffman_tree_example8_1_6.tex}
+
+相应 霍夫曼码为
+\[
+\begin{array}{lll}
+a\mapsto1,&b\mapsto01,&c\mapsto0011,\\
+d\mapsto0010,&e\mapsto0001,&f\mapsto0000.
+\end{array}
+\]
+于是整个文件共需
+\[
+(40\cdot1+25\cdot2+35\cdot4)\cdot1000
+=230000
+\]
+个比特，比前面的 $236000$ 比特编码更有效。
+
+\subsubsection*{习题（第 8.1.3 节）}
+\begin{enumerate}
+\item 说明 霍夫曼树有时并不唯一。给出一个所有字符概率都不同、但 霍夫曼算法可能得到几棵不同树的具体实例。
+\item 对字母表 $\{a,b,c,d,e,f,g,h\}$，字符概率依次为
+\[
+\frac1{54},\frac1{54},\frac2{54},\frac3{54},
+\frac5{54},\frac8{54},\frac{13}{54},\frac{21}{54},
+\]
+构造 霍夫曼树。
+\item 考虑字母表
+$X=\{x_1,\ldots,x_6\}$ 上的码：
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+字符&概率&码字\\\midrule
+$x_1$&$0.26$&00\\
+$x_2$&$0.24$&01\\
+$x_3$&$0.14$&100\\
+$x_4$&$0.13$&110\\
+$x_5$&$0.12$&101\\
+$x_6$&$0.11$&111\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item 证明它是最优前缀码；
+\item 证明它不是 霍夫曼算法得到的码。
+\end{enumerate}
+\item 设字母表 $X$ 有 $100$ 个等概率符号，每个出现概率均为
+$1/100$。求 霍夫曼最优二元码的码字长度多重集，即分别有多少个码字采用不同的长度。不必给出全部具体码字。
+\item 证明对任意满二叉树，对应前缀码的 Kraft 不等式取等号。
+\item 证明或反驳：若 $X$ 的元素数为 $q$，霍夫曼码的码字长度为
+$m_1,\ldots,m_q$，则必有
+\[
+\sum_{i=1}^{q}2^{-m_i}=1.
+\]
+\end{enumerate}
+% --- END ORIGINAL ch8_1_3.tex ---
+
+% --- END SOURCE ch8_1.tex ---
+
+% --- BEGIN SOURCE ch8_2.tex ---
+% Legacy chapter-part Git blob SHA: 50f290d1d113407dd884bb305b48f9d67823bf58
+% 第8章无损合订；各原始分页段与 Git blob SHA 可由版本历史逐项核对。
+% original Git blob ch8_2_1.tex: fa0a61d6a2faa241bf40232d073ba30bcdb2dfc7
+% --- BEGIN ORIGINAL ch8_2_1.tex ---
+% 原著正文印刷 243—245页；PDF物理254—256页
+\section{未知信息源的编码}
+
+构造 Huffman 码必须知道字符的概率，但实际中通常不能精确知道这些概率，这便是它的局限之一。令人意外的是，精确概率并非总是必不可少。Boris Fitingof 于 1966 年构造出一种对每个 Bernoulli 信息源都表现良好的单一编码方案。他的工作受到 A. N. Kolmogorov 1965 年论文的启发。Fitingof 积极推动这种方法的研究，因此原书把他视为通用编码的重要创始者。
+
+\subsection{二元序列（文件）的压缩}
+
+在计算机上压缩文件时，上一节的方法不能直接照用：文件本身就以二元符号存储，而且通常不知道它是怎样生成的。但若不逐位编码 $0,1$，而是把固定长度为 $n$ 的二元\textbf{词}作为整体编码，就可以构造有效方法。这样的词可以视为 $\mathbb Z_2^n$ 中的向量。
+
+\statement{定义 8.2.1} 设 $n$ 为正整数，一个\textbf{非均匀（压缩）码}是映射
+\begin{equation}
+\psi:\mathbb Z_2^n\longrightarrow W(\mathbb Z_2).
+\tag{8.5}
+\end{equation}
+也就是说，每个长度\emph{恰为} $n$ 的词
+$\mathbf w\in\mathbb Z_2^n$ 都编码为某个长度可变的二元串
+$\psi(\mathbf w)$。
+
+这便使压缩长二元序列（文件）成为可能。要编码任意长的二元串 $M\in W(\mathbb Z_2)$，先将它分成长度为 $n$ 的区块，末尾可能剩下不足 $n$ 位的片段；按约定可以用填充符号补足。原书举例说，英文文本的尾部可补足若干字母“z”。记填充后的区块为
+$\mathbf w_1,\ldots,\mathbf w_s\in\mathbb Z_2^n$，则定义
+\begin{equation}
+\psi(\mathbf w_1)\psi(\mathbf w_2)\cdots\psi(\mathbf w_s)
+\tag{8.6}
+\end{equation}
+为整条消息的编码。
+\tnote{若采用尾部填充，要\emph{无损恢复原消息}，还须保存原始长度、
+填充位数，或使用能够识别结束位置的约定；前缀码本身只保证恢复
+\emph{填充后的}区块序列。例如当 $n=4$、末尾补零时，
+原消息 $\texttt{0}$ 和 $\texttt{00}$ 都变成
+$\texttt{0000}$，仅靠式 (8.6) 无法辨别。原书未明确说明这一
+无损压缩所需的边界信息；若实际存储，还应将它计入总编码长度。}
+
+关键是保证式 (8.6) 能够\emph{唯一}、且尽可能快速地解码。因为每个区块的码字长度不相同，如果没有额外结构，可能无法判断
+$\psi(\mathbf w_1)$ 到哪里结束、下一段从哪里开始。
+
+这里仍使用前缀码的思想：若对不同的
+$\mathbf w_1,\mathbf w_2\in\mathbb Z_2^n$，
+$\psi(\mathbf w_1)$、$\psi(\mathbf w_2)$ 谁也不是对方的前缀，则称 $\psi$ 为\textbf{前缀码}。这样，读取式 (8.6) 的开头时，唯一与之匹配的码字必是
+$\psi(\mathbf w_1)$；识别并取走它之后，再从剩余串的开头识别下一码字，逐段进行即可。
+
+下一步是理解 $\mathbb Z_2^n$ 的结构。回顾：词 $\mathbf w$ 中 $1$ 的个数称为其汉明重量
+$\operatorname{wt}(\mathbf w)$。令
+\[
+X=\mathbb Z_2^n,\qquad
+X_d=\{\mathbf x\in X:\operatorname{wt}(\mathbf x)=d\}.
+\]
+于是得到一个分划
+\[
+X=X_0\cup X_1\cup\cdots\cup X_n,
+\]
+其中各类互不相交，而且
+\[
+|X_d|=\binom nd.
+\]
+需要从信息论角度理解这样的分划。
+
+\subsubsection*{习题（第 8.2.1 节）}
+\begin{enumerate}
+\item 求二元向量
+$\mathbf u=1100101$、
+$\mathbf v=0111011$ 的汉明重量。
+\item 在 $X=\mathbb Z_2^7$ 中，重量为 $3$ 的向量有多少个？重量为 $5$ 的向量又有多少个？
+\end{enumerate}
+% --- END ORIGINAL ch8_2_1.tex ---
+% original Git blob ch8_2_2.tex: 210ad100ae4e14efc60f60f9d247f752db9babbb
+% --- BEGIN ORIGINAL ch8_2_2.tex ---
+% 原著正文印刷245—248页；PDF物理256—259页
+\subsection{信息及相对于分划的信息}
+
+设 $\Omega$ 是有限集合，$|\Omega|$ 为其元素数。若要用由 $0,1$ 组成的定长字符串分别标识其中每个元素，应当用多长的字符串？
+
+因为长度为 $n$ 的二元串恰有 $2^n$ 个，至少需要
+$2^n\ge|\Omega|$。若希望长度尽可能小，就取满足
+\begin{equation}
+2^n\ge|\Omega|>2^{n-1}
+\tag{8.7}
+\end{equation}
+的整数 $n$。因此从集合 $\Omega$ 中唯一指出一个元素，需要
+$n=\lceil\log_2|\Omega|\rceil$ 个比特。
+
+例如若 $|\Omega|=2^n$，按某个固定次序列出
+$\omega_0,\ldots,\omega_{|\Omega|-1}$，就可定义
+\[
+\omega_k\longmapsto k\longmapsto k_{(2)},
+\]
+其中 $k_{(2)}$ 是用前导零补足到 $n$ 位的二进制表示。这样每个元素恰用 $n$ 位标识。
+
+\statement{例 8.2.1} 若
+$|\Omega|=16$，则 $n=4$。例如 $\omega_5$ 对应整数 $5$、二元表示 $0101$，所以每个元素需要 $4$ 比特。
+
+\statement{定义 8.2.2} 按 Hartley（1928）的定义，有限集合 $\Omega$ 中元素 $\omega$ 的\textbf{信息量}为
+\begin{equation}
+I(\omega)=\log_2|\Omega|.
+\tag{8.8}
+\end{equation}
+本节以下没有特殊注明的对数均以 $2$ 为底。
+
+注意 $I(\omega)$ 可以不是整数。将 $\omega$ 从 $\Omega$ 中唯一指定所需的\emph{定长}二元串的最少位数，应是
+$\lceil I(\omega)\rceil$。\tnote{原书在式 (8.8) 定义了实数 $\log_2|\Omega|$，随即又将其称为一个整数；应区分信息量本身与按定长二元串编码时需取上整的位数。}
+
+现在设
+\begin{equation}
+\Omega=\Omega_1\cup\Omega_2\cup\cdots\cup\Omega_r
+\tag{8.9}
+\end{equation}
+是对 $\Omega$ 的一个分划，$\Omega_j$ 非空、两两不交。令 $\pi(\omega)$ 表示包含 $\omega$ 的那个分划类。
+
+\statement{定义 8.2.3} 元素
+$\omega\in\Omega$ \textbf{相对于给定分划的信息量}定义为
+\begin{equation}
+I_{\pi}(\omega)
+=\log_2|\pi(\omega)|.
+\tag{8.10}
+\end{equation}
+
+这一数值可作如下解释：在已有分划的集合中，要唯一指出 $\omega$，可以先指明它所属的类
+$\pi(\omega)$，再指出它在这个类中的位置。式 (8.10) 衡量的是第二步所需的信息量。若整个集合只有一个分划类，便退化为式 (8.8) 的信息量。
+
+\statement{例 8.2.2} 令
+$\Omega=\mathbb Z_2^4$，按汉明重量分划：
+\[
+\Omega_j=\{\mathbf y\in\mathbb Z_2^4:
+\operatorname{wt}(\mathbf y)=j\},\quad j=0,\ldots,4.
+\]
+取
+$\mathbf u=1111$、
+$\mathbf v=0010$、
+$\mathbf w=0101$，则
+\[
+\begin{aligned}
+I_\pi(\mathbf u)
+&=\log_2\binom44=\log_2 1=0,\\
+I_\pi(\mathbf v)
+&=\log_2\binom41=\log_2 4=2,\\
+I_\pi(\mathbf w)
+&=\log_2\binom42=\log_2 6\approx2.6.
+\end{aligned}
+\]
+
+\statement{例 8.2.3} 设
+$\Omega=\mathbb Z_2^n$，
+$\Omega=\Omega_0\cup\cdots\cup\Omega_n$ 按汉明重量分划。若
+$\operatorname{wt}(\mathbf z)=d$，则
+\[
+I_\pi(\mathbf z)=\log_2\binom nd.
+\]
+当 $d=0$ 时，$I_\pi(\mathbf z)=0$。当
+$1\le d\le n$ 时，
+\[
+I_\pi(\mathbf z)
+=\log_2\frac{n(n-1)\cdots(n-d+1)}{d!}
+\le d\log_2n.
+\]
+这里在 $d=1$ 时取等号，而在 $2\le d\le n$ 时严格小于。
+特别地，若 $d$ 固定而 $n$ 趋于无穷，则
+$I_\pi(\mathbf z)=O(\log n)=o(n)$，相对于词长 $n$ 而言信息量很小。
+\tnote{原著此处写成严格不等式
+$\binom nd<n^d$；当 $d=1$ 时实际有
+$\binom n1=n$，$d=0$ 时两边同为 $1$，
+故须改为非严格不等式，并单独说明何时取等号。}当 $d$ 接近 $n$ 时，信息量同样较小。其最大值在
+$d$ 接近 $n/2$ 时出现。例如 $n$ 为偶数时，由 Stirling 公式（2.2），
+\begin{equation}
+\binom{n}{n/2}
+\sim2^n\sqrt{\frac{2}{\pi n}},
+\tag{8.11}
+\end{equation}
+因而
+\[
+I_\pi(\mathbf z)
+=\log_2\binom n{n/2}
+=n-\frac12\log_2n+\frac12(1-\log_2\pi)+o(1)
+\sim n.
+\]
+也就是说，此时信息量只比 $n$ 略小，且与 $n$ 渐近等价。
+
+\statement{命题 8.2.1} 对具有 $r$ 个非空类的分划 (8.9)，有
+\begin{equation}
+\sum_{\omega\in\Omega}
+2^{-\left(I_\pi(\omega)+\log_2r\right)}
+=1.
+\tag{8.12}
+\end{equation}
+
+\proofzh 若 $\omega\in\Omega_j$，则
+$I_\pi(\omega)=\log_2|\Omega_j|$。因此
+\[
+\begin{aligned}
+\sum_{\omega\in\Omega}
+2^{-\left(I_\pi(\omega)+\log_2r\right)}
+&=\sum_{j=1}^{r}
+|\Omega_j|\,
+2^{-\log_2|\Omega_j|-\log_2r}\\
+&=\sum_{j=1}^{r}\frac1r=1.
+\end{aligned}
+\]
+\qedzh
+
+稍后将解释式 (8.12) 的意义。
+
+\statement{推论 8.2.1} 设
+$\Omega=\mathbb Z_2^n$，
+按重量得到 $n+1$ 个分划类
+$\Omega_0,\ldots,\Omega_n$。
+则存在前缀码
+$\psi:\Omega\to W(\mathbb Z_2)$，
+使每个 $\omega\in\Omega$ 的码字长度可以取为
+\[
+\ell(\omega)=
+\left\lceil I_\pi(\omega)+\log_2(n+1)\right\rceil.
+\]
+
+\proofzh 由命题 8.2.1，
+\[
+\sum_{\omega\in\Omega}
+2^{-\ell(\omega)}
+\le
+\sum_{\omega\in\Omega}
+2^{-\left(I_\pi(\omega)+\log_2(n+1)\right)}
+=1.
+\]
+根据 Kraft 不等式，存在具有这些长度的前缀码。\qedzh
+
+\tnote{原书的推论使用了 $\log n$，但所讨论的按重量分划包含
+$\Omega_0,\ldots,\Omega_n$，共 $n+1$ 类；正确项应为
+$\log_2(n+1)$。同时实际码字长度必须为整数，需取上整。}
+
+该推论启示我们将编码分成两部分：先用大约
+$\log_2(n+1)$ 比特指出所属分划类，再编码元素在类中的编号。Fitingof 码正是按这一思路构造。仅有存在性还不够，快速解码也很重要；下文将说明 Fitingof 码具有高效解码方法。
+
+\subsubsection*{习题（第 8.2.2 节）}
+\begin{enumerate}
+\item 要从英语字母表中唯一指出一个字母，至少需要多少个二进制位？
+\item 某个魔术有三位参与者：魔术师、助手和志愿者。助手声称自己有超感能力，先进入一间隔音房间。魔术师交给志愿者六张空白卡片，其中五张白色、一张蓝色。志愿者在卡片上写下从 $1$ 到 $100$ 中互不相同的六个整数，魔术师在场观看。随后志愿者留下蓝色卡片。魔术师按某个顺序排列五张白卡并交给助手，助手便宣布蓝卡上的数字。这是怎样做到的？
+\end{enumerate}
+% --- END ORIGINAL ch8_2_2.tex ---
+% original Git blob ch8_2_3.tex: d886da016031d4d94451b7f92af19db7b77998fb
+% --- BEGIN ORIGINAL ch8_2_3.tex ---
+% 原著正文印刷 248—251页；PDF 259—262
+\subsection{Fitingof 压缩码：编码}
+
+当内存空间不足时，需要将文件压缩，以便更有效地使用存储空间。计算机文件已经是二元字符串，因此本节考虑
+\[
+\psi:\mathbb Z_2^n\longrightarrow W(\mathbb Z_2),
+\]
+把固定长度为 $n$ 的二元词编码成长度可变的二元串。
+
+Fitingof 压缩的思想来自例 8.2.3：在 $\mathbb Z_2^n$ 中，汉明重量很小或很大的向量，相对于其重量分划类的信息量通常远小于 $n$。如果使码字长度接近这种信息量，就有可能显著压缩这两类词，例如某些图片数据。
+
+本节使用\textbf{字典序}对长度相同的二元词排序，并规定
+$0\prec1$。
+
+\statement{定义 8.2.4} 对长度相同的二元词
+$y=y_1\cdots y_n$、
+$z=z_1\cdots z_n$，若存在 $k\ge0$，满足
+\[
+y_1=z_1,\ldots,y_k=z_k,\qquad
+y_{k+1}=0,\ z_{k+1}=1,
+\]
+则称 $y$ 在字典序上先于 $z$，记为 $y\prec z$。
+
+这一顺序与词典排序相同：例如英语词
+\texttt{abash} 先于 \texttt{abate}，因为共同前三字母后，$s$ 在字母表中先于 $t$。
+
+例如长度为 $6$、重量为 $4$ 的全部 $15$ 个二元词依字典序为
+\begin{equation}
+\begin{gathered}
+001111\prec010111\prec011011\prec011101\prec011110\\
+\prec100111\prec101011\prec101101\prec101110\\
+\prec110011\prec110101\prec110110\prec111001\\
+\prec111010\prec111100.
+\end{gathered}
+\tag{8.13}
+\end{equation}
+
+约定第一个词的\textbf{序号}为 $0$。也就是说，一个词的序号等于在其之前出现的词的个数。例如 $101011$ 的序号为 $6$。
+
+\statement{引理 8.2.1} 设
+$X=\mathbb Z_2^n$，
+$X_d=\{x\in X:\operatorname{wt}(x)=d\}$ 按字典序排列。
+若 $x\in X_d$ 的 $d$ 个 $1$ 出现在从左向右的位置
+$n_1<n_2<\cdots<n_d$，
+则它在 $X_d$ 中的序号为
+\begin{equation}
+N(x)=\binom{n-n_d}{1}
++\binom{n-n_{d-1}}2+\cdots+
+\binom{n-n_2}{d-1}
++\binom{n-n_1}{d}.
+\tag{8.14}
+\end{equation}
+
+\proofzh 首先考虑所有前 $n_1-1$ 位与 $x$ 相同（均为 $0$），但第 $n_1$ 位也为 $0$ 的重量 $d$ 的词。它们都排在 $x$ 前面。需要在后面的
+$n-n_1$ 个位置分配 $d$ 个 $1$，共有
+$\binom{n-n_1}d$ 个。
+
+其次，考虑前 $n_2-1$ 位与 $x$ 相同，却在第 $n_2$ 位取 $0$ 的词。此时还有 $d-1$ 个 $1$ 要分配到后面的
+$n-n_2$ 个位置，共
+$\binom{n-n_2}{d-1}$ 个。照此进行，最后在第 $n_d$ 位取 $0$ 的词共有
+$\binom{n-n_d}{1}$ 个。各组互不重复，且覆盖了所有在字典序上早于 $x$ 的重量 $d$ 的词，因此把这些组合数相加即得。\qedzh
+
+\statement{例 8.2.4} 考虑
+$X=\mathbb Z_2^6$、$X_4$ 中的词
+$x=101011$。其四个 $1$ 的位置为
+$n_1=1,n_2=3,n_3=5,n_4=6$，所以
+\[
+N(x)=\binom01+\binom12+\binom33+\binom54
+=0+0+1+5=6,
+\]
+与式 (8.13) 一致。
+
+现在描述 Fitingof 压缩码
+$\psi:\mathbb Z_2^n\to W(\mathbb Z_2)$。核心是用两个参数表示一个词
+$x$：其汉明重量 $d$ 和它在重量类 $X_d$ 中的序号 $N(x)$。分划为
+\[
+\mathbb Z_2^n=X_0\cup X_1\cup\cdots\cup X_n,
+\qquad X_d=\{x:\operatorname{wt}(x)=d\}.
+\]
+
+对 $x\in X_d$，定义编码结果为两段的连接
+\[
+\psi(x)=\mu(x)\nu(x).
+\]
+其中前缀 $\mu(x)$ 是\emph{长度固定}的 $d$ 的二进制表示，长度取为
+\[
+L_1=\left\lceil\log_2(n+1)\right\rceil;
+\]
+后缀 $\nu(x)$ 是序号 $N(x)$ 的二进制表示，其长度为
+\[
+L_2(d)=\left\lceil\log_2|X_d|\right\rceil
+=\left\lceil\log_2\binom nd\right\rceil.
+\]
+两段都用前导零补足至规定长度。\tnote{对 $d=0$、$d=n$ 有
+$|X_d|=1$，此时 $L_2(d)=0$，采用空后缀。}
+
+因此完整码字的长度为
+\[
+\ell(\psi(x))
+=\left\lceil\log_2(n+1)\right\rceil+
+\left\lceil\log_2\binom nd\right\rceil
+=I_\pi(x)+O(\log n),
+\]
+即
+\[
+\ell(\psi(x))=I_\pi(x)+o(n)
+\quad (n\to\infty),\qquad \frac{o(n)}n\to0.
+\]
+\tnote{原书把 $\log(n+1)$、$\log\binom nd$ 直接作为位数，未显式取上整；但码字长度必须为整数。译文固定使用向上取整，并且把“渐近相等”理解为\emph{相差 $o(n)$}，而不是对 $I_\pi(x)=0$ 的极端情形声称相对误差趋于零。}
+
+\statement{定理 8.2.1（Fitingof 定理）} 存在前缀码
+$\psi:\mathbb Z_2^n\to W(\mathbb Z_2)$，
+使码字 $\psi(x)$ 的长度与 $x$ 相对于重量分划的信息量之差为 $o(n)$；并且该码存在多项式复杂度的解码算法。
+
+\proofzh 已经证明长度性质。下面先证明 $\psi$ 是前缀码。若
+$\psi(x_1)=\mu(x_1)\nu(x_1)$
+是
+$\psi(x_2)=\mu(x_2)\nu(x_2)$
+的前缀，由于两段中的 $\mu$ 都具有固定长度
+$L_1$，必有 $\mu(x_1)=\mu(x_2)$，故 $x_1,x_2$ 的重量相同。它们的后缀长度也相同，因而两条完整码字长度相同。若一条还是另一条的前缀，便只能完全相等，意味着两词的重量及序号相同，进而
+$x_1=x_2$。所以不同词的码字不可能互为前缀。
+
+多项式时间解码部分将在下一节给出。\qedzh
+
+\statement{例 8.2.5} 考虑
+$\psi:\mathbb Z_2^{31}\to W(\mathbb Z_2)$，
+取
+\[
+x=\texttt{0000000100000101000100000000000}.
+\]
+其重量为 $4$，前缀长度为
+$\lceil\log_2(32)\rceil=5$，故
+$\mu(x)=\texttt{00100}$。
+后缀长度为
+\[
+\left\lceil\log_2\binom{31}{4}\right\rceil=15.
+\]
+词中 $1$ 的位置为
+$n_1=8,n_2=14,n_3=16,n_4=20$，由式 (8.14)
+\[
+\begin{aligned}
+N(x)&=\binom{11}{1}+\binom{15}{2}
++\binom{17}{3}+\binom{23}{4}\\
+&=9651
+=(10010110110011)_2.
+\end{aligned}
+\]
+在前面补 $0$ 至 $15$ 位，
+$\nu(x)=\texttt{010010110110011}$，于是
+\[
+\psi(x)=\texttt{00100010010110110011},
+\]
+总长度为 $20$ 位。
+
+\subsubsection*{习题（第 8.2.3 节）}
+\begin{enumerate}
+\item 将以下三个 $\mathbb Z_2^7$ 中的词按字典序从小到大排列：
+\[
+a=0110111,\qquad b=0111101,\qquad c=0111011.
+\]
+\item $\mathbb Z_2^{10}$ 中重量至少为 $4$、至多为 $5$ 的词有多少个？
+\item 求 $X_4\subseteq\mathbb Z_2^7$ 中
+$w=0011011$ 的序号。
+\item 设
+$\psi:\mathbb Z_2^{15}\to W(\mathbb Z_2)$ 为 Fitingof 码，令
+$x=\texttt{000010100000100}$。
+\begin{enumerate}[label=(\alph*)]
+\item 表示汉明重量的前缀是什么？
+\item 码字后缀应有多少位？
+\item 求码字后缀；
+\item 写出完整编码 $\psi(x)$。
+\end{enumerate}
+\item[$5^\circ$.]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $X_5\subseteq\mathbb Z_2^{15}$ 的元素数；
+\item 求 $x=\texttt{100011000100100}$ 在 $X_5$ 中的序号；
+\item 求此词在
+$\psi:\mathbb Z_2^{15}\to W(\mathbb Z_2)$ 下的编码。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch8_2_3.tex ---
+% original Git blob ch8_2_4.tex: cdc375b616006a2ca93e696158f03468ae106db2
+% --- BEGIN ORIGINAL ch8_2_4.tex ---
+% 原著正文印刷第251—254页，PDF物理页262—265。
+\subsection{Fitingof 压缩码：快速解码}
+
+解码一条消息时，应从开头起逐个解读各码字。假设第一个码字为 $\psi(x)$。先读取固定长度
+$\lceil\log_2(n+1)\rceil$ 的前缀 $\mu(x)$，从而恢复
+$d=\operatorname{wt}(x)$。已知 $d$ 后，计算后缀
+$\nu(x)$ 的位数
+\[
+L_2(d)=\left\lceil\log_2\binom nd\right\rceil.
+\]
+读取指定长度的后缀，便得到词 $x$ 在重量类 $X_d$ 中的序号
+$N=N(x)$。最后只需解方程
+\begin{equation}
+\binom{x_d}{1}+\cdots+
+\binom{x_2}{d-1}+\binom{x_1}{d}=N,
+\tag{8.15}
+\end{equation}
+其中
+\[
+0\le x_d<\cdots<x_2<x_1<n,\qquad
+x_i=n-n_i,
+\]
+而 $n_1<\cdots<n_d$ 是词 $x$ 中从左向右数起为 $1$ 的位置。
+
+这个问题可以利用 Pascal 三角形的性质快速而优美地解决。它的前几行是
+\[
+\begin{array}{ccccccccccccc}
+&&&&&&1\\
+&&&&&1&&1\\
+&&&&1&&2&&1\\
+&&&1&&3&&3&&1\\
+&&1&&4&&6&&4&&1\\
+&1&&5&&10&&10&&5&&1\\
+1&&6&&15&&20&&15&&6&&1
+\end{array}
+\]
+第 $n$ 行由二项式系数
+$\binom n0,\binom n1,\ldots,\binom nn$ 构成。这些系数由递推公式
+\begin{equation}
+\binom nj=\binom{n-1}{j}+\binom{n-1}{j-1}
+\tag{8.16}
+\end{equation}
+以及边界条件 $\binom00=1$、
+$\binom m0=1$（$m\ge0$）确定；当 $j<0$ 或 $j>n$ 时，约定
+$\binom nj=0$。它们也有显式表达式
+$\binom nj=n!/[j!(n-j)!]$。
+
+\tnote{Pascal 三角形应使用 $\binom m0=1$ 和 $\binom 0m=0$（$m>0$）等边界条件；原书 PDF 中堆叠组合数上下位置的文字提取存在歧义，尚不能仅凭提取顺序将其判断为原印数学错误。}
+\footnote{原书注：该三角形以法国数学家 Pascal 命名，但中国数学家杨辉在近五百年前已作描述，波斯天文学家、亦以诗歌闻名的欧玛尔·海亚姆也曾研究它。}
+
+求解式 (8.15) 的关键是下列求和公式：
+\begin{equation}
+\binom{r-d}{0}+\binom{r-d+1}{1}
++\cdots+\binom{r-1}{d-1}+\binom rd
+=\binom{r+1}{d}.
+\tag{8.17}
+\end{equation}
+这里假设 $r\ge d\ge1$。
+
+\proofzh 对 $d$ 归纳。$d=1$ 时，
+$\binom{r-1}{0}+\binom r1=1+r=\binom{r+1}{1}$。
+假设结论对 $d-1$ 成立，则应用归纳假设及式 (8.16) 得
+\[
+\begin{aligned}
+&\binom{r-d}{0}+\binom{r-d+1}{1}
++\cdots+\binom{r-1}{d-1}+\binom rd\\
+&\qquad=\binom r{d-1}+\binom rd
+=\binom{r+1}{d}.
+\end{aligned}
+\]
+故公式成立。\qedzh
+
+\statement{命题 8.2.2} 设式 (8.15) 成立，且
+$0\le x_d<\cdots<x_1$。那么 $x_1$ 等于满足
+\[
+\binom{x_1}{d}\le N
+\]
+的最大整数（在此取 $x_1\le n-1$）。
+
+\proofzh 首先式 (8.15) 的各项非负，所以
+$\binom{x_1}{d}\le N$。
+
+反设还有 $r>x_1$，满足
+$\binom rd\le N$。由于
+$x_2\le x_1-1$、$x_3\le x_1-2$，依此类推，应用式 (8.17) 得
+\[
+\begin{aligned}
+N
+&=\binom{x_d}1+\cdots+\binom{x_2}{d-1}
++\binom{x_1}d\\
+&\le\binom{x_1-d+1}{1}+\cdots+
+\binom{x_1-1}{d-1}+\binom{x_1}d\\
+&=\binom{x_1+1}d-1
+<\binom rd\le N,
+\end{aligned}
+\]
+矛盾。因此 $x_1$ 必为最大的可行整数。\qedzh
+\tnote{原书此命题省略了“在 $x_1\le n-1$ 中”这一有限范围；尤其当 $d>1$ 且 $N=0$ 时，小于 $d$ 的参数对应的组合数也为零，必须取符合位置限制的最大整数。证明应先建立 $N\le\binom{x_1+1}{d}-1$，再对反设中的 $r$ 推出矛盾。}
+
+命题 8.2.2 给出求解 (8.15) 的快速算法。首先找到使
+$\binom{x_1}{d}\le N$ 的最大整数 $x_1$，然后将此项移至右端：
+\[
+\binom{x_d}{1}+\cdots+\binom{x_2}{d-1}
+=N-\binom{x_1}{d}.
+\]
+再应用同一命题求 $x_2$，依次类推，就能恢复
+$x_1,\ldots,x_d$。每一步都可用 Pascal 三角形及二分查找计算二项式系数与最大可行整数，故总解码时间关于区块长度 $n$ 为多项式量级。若 $d=0$，则对应全零词，无需进行反演。
+
+\statement{例 8.2.6} 设 $d=4$、$N=30$，求
+\[
+\binom{x_4}1+\binom{x_3}2+
+\binom{x_2}3+\binom{x_1}4=30,
+\qquad x_4<x_3<x_2<x_1.
+\]
+依次求得
+\[
+\begin{aligned}
+\binom{x_1}4&=\binom64=15,&x_1&=6,\\
+\binom{x_2}3&=\binom53=10,&x_2&=5,\\
+\binom{x_3}2&=\binom32=3,&x_3&=3,\\
+\binom{x_4}1&=\binom21=2,&x_4&=2.
+\end{aligned}
+\]
+各项相加为 $15+10+3+2=30$，确实成立。
+
+例如若要在
+$X_4\subseteq\mathbb Z_2^7$
+中寻找序号为 $30$ 的词，则
+\[
+7-n_1=6,\quad7-n_2=5,\quad
+7-n_3=3,\quad7-n_4=2,
+\]
+所以 $n_1=1,n_2=2,n_3=4,n_4=5$，所求词为
+\[
+x=\texttt{1101100}.
+\]
+
+\subsubsection*{习题（第 8.2.4 节）}
+\begin{enumerate}
+\item 设 $\psi:\mathbb Z_2^{15}\to W(\mathbb Z_2)$ 为 Fitingof 压缩码，已知
+$\psi(y)=\texttt{00100011110}$。求 $y$。
+\item 解方程
+\[
+\binom{x_4}1+\binom{x_3}2+
+\binom{x_2}3+\binom{x_1}4=43,
+\qquad x_4<x_3<x_2<x_1.
+\]
+\item 仍设 $\psi:\mathbb Z_2^{15}\to W(\mathbb Z_2)$ 为 Fitingof 压缩码。
+\begin{enumerate}[label=(\alph*)]
+\item 标识词汉明重量的前缀长度是多少？
+\item 对 $x=\texttt{000100001001000}$，编码后缀应有多少位？
+\item 求完整编码 $\psi(x)$；
+\item 已知 $\psi(y)=\texttt{00100011110}$，利用 Pascal 三角形求 $y$。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch8_2_4.tex ---
+
+% --- END SOURCE ch8_2.tex ---
+
+% --- BEGIN SOURCE ch8_3.tex ---
+% Legacy chapter-part Git blob SHA: cc70e9e4b41ed52c06e8a24139feca528089b8b4
+% 原著正文印刷第254—255页，PDF物理第265—266页；第8章末。
+\section{信息与不确定性}
+
+衡量二元词 $x$ 所含信息的一种更传统的方法，是假定该词由一个随机信息源产生。这并不总是现实假设，因此本书之前介绍的组合方法更加一般。下面证明：在随机信息源的场合，当词长 $n$ 增大时，两种方法在渐近意义下是一致的。
+
+假设信息源以概率 $p$ 输出符号 $1$，以概率 $1-p$ 输出符号 $0$。对下一个符号的\textbf{不确定性}，用\textbf{二元熵函数}
+\[
+H(p)=-p\log_2p-(1-p)\log_2(1-p)
+\]
+衡量。这里所有对数都以 $2$ 为底，并约定
+$0\log_2 0=0$。
+
+当 $p=0$ 或 $p=1$ 时，下一个符号已经完全确定，熵为
+$H(p)=0$；当 $p=1/2$ 时不确定性最大，熵为 $1$。因此，对于这种随机信息源，每个符号的平均信息量为
+$H(p)$ 比特。只有当 $p=1/2$ 时，每个符号才平均提供完整的一个比特。长度为 $n$ 的随机词的平均信息量为
+$nH(p)$。
+
+现在对一个\emph{已给定}的长度为 $n$ 的二元词 $x$，设它含
+$m_1$ 个 $1$、$m_2$ 个 $0$，其中 $m_1+m_2=n$。定义
+\[
+H(x)=
+-\frac{m_1}{n}\log_2\frac{m_1}{n}
+-\frac{m_2}{n}\log_2\frac{m_2}{n}.
+\]
+若该词来自上述随机信息源，依大数定律，随着 $n$ 增大，
+$m_1/n\to p$，故 $H(x)\to H(p)$（这里指独立同分布随机样本的几乎处处收敛）。
+
+\statement{定理 8.3.1} 对每个长度为 $n$ 的二元词 $x$，令
+$I_\pi(x)$ 为它相对于按汉明重量分划的信息量，则有
+\[
+I_\pi(x)=n\bigl(H(x)+o(1)\bigr),
+\qquad n\to\infty.
+\]
+这里的误差 $o(1)$ 可以\emph{一致地}取为
+$O(\log_2(n+1)/n)$。换言之，
+\[
+\bigl|I_\pi(x)-nH(x)\bigr|
+\le\log_2(n+1)
+\]
+对所有长度为 $n$ 的二元词均成立。
+
+\proofzh 设 $m_1=\operatorname{wt}(x)$，
+$m_2=n-m_1$。由重量分划的定义，
+\[
+I_\pi(x)=\log_2\binom{n}{m_1}.
+\]
+先讨论 $0<m_1<n$。Stirling 公式 (2.2) 给出，在
+$m_1,m_2$ 都趋于无穷时，
+\[
+\begin{aligned}
+\binom n{m_1}
+&=\frac{n!}{m_1!\,m_2!}\\
+&\sim
+\sqrt{\frac{n}{2\pi m_1m_2}}\,
+\frac{n^n}{m_1^{m_1}m_2^{m_2}}.
+\end{aligned}
+\]
+取以 $2$ 为底的对数，得到
+\[
+\begin{aligned}
+I_\pi(x)
+&=nH(x)+\frac12\log_2
+\frac{n}{2\pi m_1m_2}+o(1).
+\end{aligned}
+\]
+在两种符号所占比例都远离 $0,1$ 时，后一项是
+$O(\log n)$，故除以 $n$ 后趋于 $0$。
+
+为了同时覆盖
+$m_1=0$、$m_2=0$ 以及只有极少数 $1$ 或 $0$ 的边界情形，可以不依赖 Stirling 近似，而利用对所有
+$0\le k\le n$ 均成立的组合估计
+\[
+\frac{2^{nH(k/n)}}{n+1}
+\le\binom nk\le2^{nH(k/n)}.
+\]
+上界可以由概率
+$\binom nk(k/n)^k(1-k/n)^{n-k}\le1$
+得到；对下界，注意此概率是参数 $k/n$ 的二项分布中最大的一个单项概率，而全部 $n+1$ 项之和为 $1$，因此该项至少为 $1/(n+1)$。当 $k=0$ 或 $k=n$ 时，上界取等号，且 $I_\pi(x)=nH(x)=0$。
+
+取对数便得到
+\[
+nH(x)-\log_2(n+1)\le I_\pi(x)\le nH(x),
+\]
+从而
+\[
+\frac{I_\pi(x)}n
+=H(x)+O\left(\frac{\log_2(n+1)}n\right)
+=H(x)+o(1).
+\]
+所以定理对每个二元词成立。\qedzh
+
+\tnote{原书采用 Stirling 公式证明，并写出误差约为 $\log n/n$。但直接使用
+$\sqrt{n/(2\pi m_1m_2)}$ 的近似要求两类符号个数足够大，不能直接覆盖所有 $0$ 或全 $1$ 的词；此外该修正项有符号，不能直接称与正的 $\log n/n$ 渐近等价。译文保留其 Stirling 推导，同时补上适用于所有词的统一组合估计，以满足定理的原始量词。}
+
+% --- END SOURCE ch8_3.tex ---

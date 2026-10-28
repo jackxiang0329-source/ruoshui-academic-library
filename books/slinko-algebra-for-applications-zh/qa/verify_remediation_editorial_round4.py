@@ -64,7 +64,7 @@ def check_original_toc() -> int:
     prelims = (CH/"prelims.tex").read_text(encoding="utf-8")
     for sec, (heading, chapter) in HEADINGS.items():
         assert rf"\tocline{{{sec}}}{{{heading}}}" in prelims, (sec,heading)
-        content = (CH/chapter).read_text(encoding="utf-8")
+        content = from_chapters(ROOT, chapter)
         assert (
             rf"\section{{{heading}}}" in content
             or rf"\subsection{{{heading}}}" in content
@@ -81,13 +81,11 @@ def check_figures_and_includes() -> int:
     chapters = set(CH.glob("*.tex"))
     figures = set(FIG.glob("*.tex"))
     assert sum(f.stat().st_size for f in chapters) >= 700000 and len(figures) == 5
-    assert (CH/"ch11_8.tex").is_file()
+    assert (CH/"ch11.tex").is_file()
     for figure, chapter in FIGURES.items():
         figure_path = ROOT/figure
         assert figure_path.is_file(), figure
-        assert rf"\input{{{figure}}}" in (CH/chapter).read_text(
-            encoding="utf-8"
-        ), (figure, chapter)
+        assert rf"\input{{{figure}}}" in from_chapters(ROOT, chapter), (figure, chapter)
         source = figure_path.read_text(encoding="utf-8")
         assert r"\begin{figure}" in source
         assert r"\end{figure}" in source
@@ -127,9 +125,9 @@ def check_index_bibliography() -> int:
     groups = 0
     indices = 0
     for name in parts:
-        path = CH/f"index_zh_{name}.tex"
-        assert rf"\input{{chapters/index_zh_{name}.tex}}" in master
-        for line in path.read_text(encoding="utf-8").splitlines():
+        path = f"index_zh_{name}.tex"
+        assert f"% --- BEGIN ORIGINAL {path} ---" in master
+        for line in from_chapters(ROOT, path).splitlines():
             group = re.fullmatch(
                 r"\\SGroup\{([^{}]+)\}\{(\d+)\}", line
             )
@@ -141,7 +139,7 @@ def check_index_bibliography() -> int:
                 assert re.search(r"\}\{[0-9, \-]+\}$", line), line
                 indices += 1
     assert groups == 11 and indices >= 305, (groups, indices)
-    code = (CH/"index_zh_code.tex").read_text(encoding="utf-8")
+    code = from_chapters(ROOT, "index_zh_code.tex")
     assert r"\SIndex{最近邻解码}{Nearest-neighbour decoding}{196}" in code
     refs = (CH/"ch11_references.tex").read_text(encoding="utf-8")
     assert refs.count(r"\item ") == 26
@@ -155,7 +153,7 @@ def check_publishable_prose() -> None:
     for name in touched:
         source = from_chapters(ROOT, name)
         assert not any(term in source for term in ban), name
-    fp = (CH/"ch7_3_3.tex").read_text(encoding="utf-8")
+    fp = from_chapters(ROOT, "ch7_3_3.tex")
     assert "最近邻" in fp
     assert "不能在未指定信道模型时直接称作最大似然译码" in fp
     fig = (CH/"ch10_1.tex").read_text(encoding="utf-8")

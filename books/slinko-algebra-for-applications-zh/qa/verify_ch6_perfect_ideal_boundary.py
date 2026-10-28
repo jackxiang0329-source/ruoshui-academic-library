@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from itertools import combinations, product
 from pathlib import Path
+from merged_tex import from_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -130,7 +131,7 @@ def verify_shamir_and_boundaries() -> None:
 
 def verify_source() -> None:
     def source(section: str) -> str:
-        return (ROOT / "chapters" / section).read_text(encoding="utf-8")
+        return from_chapters(ROOT, section)
 
     a = source("ch6_2_1.tex")
     b = source("ch6_2_2.tex")

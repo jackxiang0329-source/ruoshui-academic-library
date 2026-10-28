@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 from pathlib import Path
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 RANGE = tuple(range(1, 48))
@@ -164,8 +165,8 @@ def check_tex_and_page_partition() -> None:
     )
 
     ch1 = (BOOK/"chapters/ch1.tex").read_text(encoding="utf8")
-    ch13 = (BOOK/"chapters/ch1_3.tex").read_text(encoding="utf8")
-    ch14 = (BOOK/"chapters/ch1_4.tex").read_text(encoding="utf8")
+    ch13 = from_chapters(BOOK, "ch1_3.tex")
+    ch14 = from_chapters(BOOK, "ch1_4.tex")
     assert r"\gcd(a,b)=3^5\cdot11\cdot13^2=451737" in ch1
     assert r"n<p<2n-2" in ch1 and r"n>3" in ch1
     assert r"while p<=n do" in ch1

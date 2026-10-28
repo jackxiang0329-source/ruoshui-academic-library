@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 import re
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 CHAPTERS = BOOK / "chapters"
@@ -89,7 +90,7 @@ def check_glossary_and_crossrefs() -> int:
         )
 
     def source(file: str) -> str:
-        return (CHAPTERS / file).read_text(encoding="utf-8")
+        return from_chapters(BOOK, file)
 
     structure = (
         ("7.2.2", "里德—所罗门码（RS码）", "ch7_2_2.tex"),

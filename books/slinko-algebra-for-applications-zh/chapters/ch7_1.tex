@@ -1,0 +1,2242 @@
+% --- BEGIN SOURCE ch7_1.tex ---
+% Legacy chapter-part Git blob SHA: 97d6bf37e76a68fdabd0e96dbf33b80679a20c36
+% 第7.1节按原著物理页先后顺序无删节合订；保留原始Git Blob的可追溯性。
+% Original Git blob ch7_1_1.tex: cfa4c159f0c96b4f20fe414177e89843cf9f278e
+% --- BEGIN ORIGINAL ch7_1_1.tex ---
+% 原著印刷正文第191—195页；PDF物理第202—206页。
+\chapter{纠错码}
+
+\begin{quote}\itshape\small
+“如今各种各样的计算机错误不断出现。要知道，有多少医生声称自己正在治疗怀孕的男人，你一定会大吃一惊。”
+\par\hfill 艾萨克·阿西莫夫（1920—1992）
+\end{quote}
+
+本章研究如何经由不可靠信道可靠传输数字编码的信息。通过卫星、绕月自动探测站或火星探测器发送消息时，太阳耀斑等因素可能使信息失真。即使连接不同国家数据中心的优良通信系统，差错率也不会严格为零。这些属于\textbf{空间中的传输}。另一方面，把文件写入硬盘，一个月后再次读取，也可能由于盘面微小缺陷而出现内容损坏；这属于\textbf{时间中的传输}。虽然信道不同，两类传输却有共同点：都不可能百分之百可靠。有时一个传输错误便可能造成严重后果。下面介绍代数如何帮助解决这一问题。
+
+把消息看作某个字母表上符号的序列。最常见的字母表是 $\{0,1\}$，称为\textbf{二元字母表}；它可视为有限域 $\mathbb Z_2$。也可以选用其他有限域 $F$ 的元素作为字母表，不过我们先研究二元情形。
+
+消息中的符号逐个经过信道。由于错误可能发生，假设传送 $0$ 时，以概率 $p>1/2$ 收到 $0$，以概率 $1-p$ 错误地收到 $1$；传送 $1$ 时亦然，以概率 $p$ 收到 $1$，以概率 $1-p$ 收到 $0$。错误概率与所发送的符号无关，这样的信道称为\textbf{对称信道}；目前讨论的是\textbf{二元对称信道}。
+
+\input{figures/binary_symmetric_channel.tex}
+
+在 $\mathbb Z_2$ 中，可用加法表示错误。设传输的符号为 $x$，若没有差错，收到的仍是 $x$；若出现一次错误，收到的是
+$x\oplus1$，因为 $0\oplus1=1$、$1\oplus1=0$。因此一次错误可以表示为给符号加上 $1$。
+
+实际信道中 $p$ 往往非常接近 $1$；但是即便 $p=0.98$，每传输 $100$ 个符号，平均仍有 $2$ 个发生差错。某些敏感数据无法接受这一水平的错误率，因而必须应用纠错技术。
+
+\section{二元纠错码}
+二元纠错码用于消息是由 $0,1$ 组成的字符串的场合，所用字母表是 $\mathbb Z_2=\{0,1\}$。
+
+\subsection{汉明重量与汉明距离}
+
+逐个传输消息符号，单从收到的符号本身无法发现是否发生了错误。因此，尝试将消息分成长度固定为 $m$ 的区块。长度为 $m$ 的区块
+\[
+a_1a_2\cdots a_m,\qquad a_i\in\mathbb Z_2,
+\]
+可表示为向量
+$(a_1,\ldots,a_m)\in\mathbb Z_2^m$。按照编码理论的惯例，消息一般写成\emph{行向量}，这与很多线性代数课程将 $\mathbb R^m$ 中的向量写成列向量的惯例不同。既然每个区块都长 $m$，就把所有消息统一看作向量空间 $\mathbb Z_2^m$ 的元素。表示消息时，也常省略逗号，例如 $(1\,1\,1\,0)$ 就表示向量 $(1,1,1,0)$。
+
+同样可用代数方式描述传输错误。若发出
+$\mathbf a=(a_1,\ldots,a_m)$，收到的
+$\mathbf b=(b_1,\ldots,b_m)$ 仅在位置 $i$ 有错误，则
+\[
+\mathbf b=\mathbf a+\mathbf e_i,
+\]
+其中 $\mathbf e_i$ 是第 $i$ 个标准基向量，只有第 $i$ 个坐标为 $1$。若错误出现在
+$i_1,\ldots,i_k$，则
+\[
+\mathbf b=\mathbf a+\mathbf e,\qquad
+\mathbf e=\mathbf e_{i_1}+\cdots+\mathbf e_{i_k}.
+\]
+向量 $\mathbf e$ 有 $k$ 个 $1$ 和 $m-k$ 个 $0$，称为\textbf{错误向量}。
+
+\statement{定义 7.1.1} 向量
+$\mathbf x\in\mathbb Z_2^m$ 的\textbf{（汉明）重量}是其非零坐标的个数，记作
+$\operatorname{wt}(\mathbf x)$。
+
+\statement{命题 7.1.1} 若发送 $\mathbf a\in\mathbb Z_2^m$，经过传输产生 $k$ 个位置错误，收到
+$\mathbf b\in\mathbb Z_2^m$，则
+\[
+\mathbf b=\mathbf a+\mathbf e,\qquad
+\operatorname{wt}(\mathbf e)=k.
+\]
+
+\statement{例 7.1.1} 若
+\[
+\mathbf a=(0\,1\,0\,1\,0\,1),\qquad
+\mathbf b=(0\,1\,1\,0\,0\,1),
+\]
+则 $\mathbf e=(0\,0\,1\,1\,0\,0)$，所以
+$\operatorname{wt}(\mathbf e)=2$。
+
+另一个有用概念是\textbf{汉明距离}。
+
+\statement{定义 7.1.2} 两个向量
+$\mathbf x,\mathbf y\in\mathbb Z_2^m$ 的\textbf{汉明距离}是二者对应坐标不同的位置数，记作
+$d(\mathbf x,\mathbf y)$。
+
+\statement{引理 7.1.1} 对任意
+$\mathbf x,\mathbf y\in\mathbb Z_2^m$，有
+\[
+d(\mathbf x,\mathbf y)
+=\operatorname{wt}(\mathbf x+\mathbf y).
+\]
+
+\proofzh 写
+$\mathbf x=(x_1,\ldots,x_m)$、
+$\mathbf y=(y_1,\ldots,y_m)$。在 $\mathbb Z_2$ 中，当 $x_i=y_i$ 时有
+$x_i+y_i=0$，否则 $x_i+y_i=1$。因此每个不同的坐标恰好使和向量的重量增加 $1$。\qedzh
+
+\statement{命题 7.1.2} 发送向量 $\mathbf a$、接收向量 $\mathbf b$ 时，传输中恰有 $k$ 个位置出现错误，当且仅当
+$d(\mathbf a,\mathbf b)=k$。
+
+\statement{定理 7.1.1（汉明距离的性质）} 汉明距离在
+$\mathbb Z_2^m$ 上是一个\textbf{度量}，即
+\begin{enumerate}
+\item $d(\mathbf x,\mathbf y)\ge0$，且
+$d(\mathbf x,\mathbf y)=0$ 当且仅当
+$\mathbf x=\mathbf y$；
+\item $d(\mathbf x,\mathbf y)=d(\mathbf y,\mathbf x)$；
+\item $d(\mathbf x,\mathbf z)\le
+d(\mathbf x,\mathbf y)+d(\mathbf y,\mathbf z)$。
+\end{enumerate}
+
+\proofzh 前两条显然。证明第三条。若位置 $i$ 满足 $x_i\ne z_i$，则不可能同时有 $x_i=y_i$ 和 $y_i=z_i$；因此此位置对右端的贡献至少为 $1$，而对左端的贡献正好为 $1$。若 $x_i=z_i$，此位置对左端的贡献为 $0$，右端贡献非负。对全部位置求和，得到三角不等式。\qedzh
+
+下列集合在编码理论中十分重要。对
+$\mathbf x\in\mathbb Z_2^m$，定义
+\[
+B_k(\mathbf x)
+=\{\mathbf y\in\mathbb Z_2^m:
+d(\mathbf x,\mathbf y)\le k\},
+\]
+称为以 $\mathbf x$ 为\textbf{中心}、半径为 $k$ 的\textbf{球}。
+
+\statement{例 7.1.2} 设
+$\mathbf a=(1\,1\,1\,1)\in\mathbb Z_2^4$，则
+\[
+B_1(\mathbf a)=\{\mathbf a,(1\,1\,1\,0),
+(1\,1\,0\,1),(1\,0\,1\,1),(0\,1\,1\,1)\}.
+\]
+
+\statement{定理 7.1.2} 在 $\mathbb Z_2^m$ 中，半径为 $k$ 的球的元素数为
+\begin{equation}
+|B_k(\mathbf x)|=\binom m0+\binom m1+\cdots+\binom mk.
+\tag{7.1}
+\end{equation}
+\tnote{原书没有显式规定半径范围。此式按 $0\le k\le m$ 书写；若 $k>m$，应把求和上限截为 $m$，或者约定 $\binom mi=0$ 对 $i>m$ 成立。}
+
+\proofzh 对任意 $\mathbf y$，令
+$\mathbf e=\mathbf y-\mathbf x=\mathbf y+\mathbf x$。则
+$\mathbf y\in B_k(\mathbf x)$ 当且仅当
+$\operatorname{wt}(\mathbf e)\le k$。一个重量恰为 $i$ 的二元向量，恰好由从 $m$ 个位置中选择 $i$ 个放置 $1$ 来确定，因而有
+$\binom mi=m!/[i!(m-i)!]$ 个。把重量从 $0$ 到 $k$ 的数量相加即得。\qedzh
+
+\statement{例 7.1.3} 半径为 $2$ 的球有
+\[
+|B_2(\mathbf x)|
+=\binom m0+\binom m1+\binom m2
+=1+m+\frac{m(m-1)}2
+\]
+个元素。
+
+\subsubsection*{习题（第 7.1.1 节）}
+\begin{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 设
+$\mathbf u=(1\,1\,0\,1\,1\,1\,0)$、
+$\mathbf v=(1\,0\,0\,0\,1\,1\,1)$。
+分别求二者的汉明重量和 $d(\mathbf u,\mathbf v)$。
+\item 经二元信道发送
+$\mathbf x=(0\,1\,1\,1\,0\,1\,0\,1\,1\,0)$，
+收到
+$\mathbf y=(0\,1\,0\,1\,0\,1\,1\,1\,1\,0)$。
+共发生多少次位置错误？写出错误向量。
+\end{enumerate}
+\item 列出 $B_2(\mathbf x)\subseteq\mathbb Z_2^4$ 的全部向量，其中
+$\mathbf x=(1\,0\,1\,0)$。
+\item 若 $\mathbf x\in\mathbb Z_2^7$，半径为 $3$ 的球 $B_3(\mathbf x)$ 有多少个元素？
+\item 解释为什么 $B_k(\mathbf x)$ 的元素数与中心 $\mathbf x$ 无关。
+\item[$5^\circ$.] 设 $\mathbf u,\mathbf v$ 是长度为 $n$ 的二元向量，$s$ 是两向量对应位置同时为 $1$ 的个数。证明
+\[
+\operatorname{wt}(\mathbf u+\mathbf v)
+=\operatorname{wt}(\mathbf u)+\operatorname{wt}(\mathbf v)-2s.
+\]
+\item[$6^\circ$.] 证明 $\mathbb Z_2^n$ 中所有重量为偶数的向量组成一个子空间。
+\end{enumerate}
+% --- END ORIGINAL ch7_1_1.tex ---
+% Original Git blob ch7_1_2.tex: a7e06dc91cee51f990d4886a9d2fa01801d51616
+% --- BEGIN ORIGINAL ch7_1_2.tex ---
+% 原著印刷正文第195—198页；PDF物理第206—209页。
+\subsection{编码与解码：简单实例}
+
+把消息统一成长度为 $m$ 的区块后，较长的消息可拆成多个较短区块。纠错的基本思想是在各区块后增加一些不承载原始信息的辅助符号，称为\textbf{校验符号}，使其能够帮助发现或纠正错误。这样每条消息的长度由 $m$ 增为 $n$，其中 $m<n$。
+
+\statement{定义 7.1.3} 一个\textbf{纠错码} $C$ 由编码函数
+\[
+E:\mathbb Z_2^m\longrightarrow\mathbb Z_2^n
+\]
+和解码函数
+\[
+D:\mathbb Z_2^n\longrightarrow
+\mathbb Z_2^m\cup\{\text{错误}\}
+\]
+组成，要求对每个 $\mathbf x\in\mathbb Z_2^m$，
+\[
+D(E(\mathbf x))=\mathbf x.
+\]
+这样的码称为\textbf{二元 $(m,n)$ 码}。
+
+编码函数必为单射。否则若 $E(\mathbf x_1)=E(\mathbf x_2)$，则
+\[
+\mathbf x_1=D(E(\mathbf x_1))
+=D(E(\mathbf x_2))=\mathbf x_2.
+\]
+
+\statement{定义 7.1.4} $E(\mathbb Z_2^m)$ 的元素称为\textbf{码字}（或码向量）。
+
+\statement{例 7.1.4（奇偶校验码）} 这种码只增添一个校验符号，其值为前 $m$ 个信息符号在模 $2$ 下的和：
+\[
+E(x_1,\ldots,x_m)=(x_1,\ldots,x_m,x_{m+1}),\qquad
+x_{m+1}=x_1+\cdots+x_m.
+\]
+因此每个码字的全部坐标之和为
+\[
+x_1+\cdots+x_m+x_{m+1}=0.
+\]
+若传输过程中有且仅有一个位置发生错误，收到的向量
+$\mathbf y=(y_1,\ldots,y_{m+1})$ 满足
+\[
+y_1+\cdots+y_{m+1}
+=x_1+\cdots+x_{m+1}+1=1.
+\]
+因此可以定义
+\[
+D(\mathbf y)=
+\begin{cases}
+(y_1,\ldots,y_m),&\sum_{i=1}^{m+1}y_i=0,\\
+\text{错误},&\sum_{i=1}^{m+1}y_i=1.
+\end{cases}
+\]
+这样便可以\emph{检测}所有单个位置错误（但不能定位并纠正该错误）。
+
+\statement{例 7.1.5（三重重复码）} 把消息中每个符号重复三次，使总长度增为三倍：
+\[
+E(x_1,\ldots,x_m)
+=(x_1,\ldots,x_m,\ x_1,\ldots,x_m,\
+x_1,\ldots,x_m).
+\]
+解码时例如判断第一个符号，就考察收到的
+$y_1,y_{m+1},y_{2m+1}$。若至少两项是 $0$，判为发送 $0$；若至少两项是 $1$，判为发送 $1$。依次对所有位置使用多数表决。这种码能纠正任意一个位置错误，但某些两个位置错误将不能得到正确纠正。
+
+一个码 $C=(E,D)$ 能检测或纠正多少错误，取决于码字集合
+$E(\mathbb Z_2^m)\subseteq\mathbb Z_2^n$ 的几何性质，以及解码函数 $D$ 的规则。
+
+\statement{定义 7.1.5（最近邻解码及最大似然解释）}
+若解码算法对收到的 $\mathbf y\in\mathbb Z_2^n$，
+选择一个与 $\mathbf y$ 的汉明距离最小的码字
+$E(\mathbf x)$（如有并列，可任取一个），
+并输出 $\mathbf x$，便称为\textbf{最近邻解码}。
+
+若传输信道是各位置独立翻转、翻转概率
+$0\le\varepsilon<1/2$ 的\textbf{二元对称信道}，则
+给定发送码字 $E(\mathbf x)$，收到 $\mathbf y$ 的条件概率为
+\[
+\Pr(\mathbf y\mid E(\mathbf x))
+=(1-\varepsilon)^{n-d(\mathbf y,E(\mathbf x))}
+ \varepsilon^{d(\mathbf y,E(\mathbf x))}.
+\]
+当 $0<\varepsilon<1/2$ 时，最大化此条件概率
+等价于最小化汉明距离，所以最近邻解码就是
+\textbf{最大似然解码}；当 $\varepsilon=0$ 时，
+对合法无错输入亦有一致结论，对概率为零的接收向量
+可任意处理。只有进一步假设各码字先验等可能，
+它才同时最大化发送码字的\emph{后验概率}。
+
+\tnote{原书直接把最近邻解码称为最大似然解码，
+未将无记忆二元对称信道、翻转概率小于 $1/2$
+等必要条件写进正式定义。此处区分最大似然
+（条件概率）和最大后验概率（另需码字先验等可能）。
+如果解码器允许输出“错误”，还要另行指定拒绝规则；
+最近邻本身不等于异常检测。}
+
+原书指出，在上述独立随机的二元对称信道中，某个\emph{指定的}含 $k$ 个翻转位置的错误向量出现的概率是
+$(1-p)^kp^{n-k}$。由于 $p>1/2$，该概率随 $k$ 增加而减小，因而最近邻解码在这些假设下能降低译码错误概率。本章以后主要采用这一原则。\tnote{若讨论“恰有 $k$ 次错误”这一\emph{事件}的概率，则应乘上 $\binom nk$，所以总概率不一定随 $k$ 单调递减。原书这里的表述忽略了组合数；正确的最近邻依据是某个确定错误图样的条件概率。}
+
+\statement{定理 7.1.3} 对一个码 $C$，以下命题等价：
+\begin{enumerate}[label=(\alph*)]
+\item $C$ 能检测不超过 $k$ 个位置的任意错误组合；
+\item 对任意码字 $\mathbf x$，球 $B_k(\mathbf x)$ 不包含其他码字；
+\item 任意两个不同码字之间的距离至少为 $k+1$。
+\end{enumerate}
+
+\proofzh 证明 (c)$\Rightarrow$(b)$\Rightarrow$(a)$\Rightarrow$(c)。
+
+若最小码距至少为 $k+1$，任一码字的半径 $k$ 球内自然没有其他码字，所以 (c)$\Rightarrow$(b)。
+
+若传输了 $\mathbf x$，且发生不超过 $k$ 个错误，收到的向量 $\mathbf y$ 属于 $B_k(\mathbf x)$。条件 (b) 保证：只要 $\mathbf y\ne\mathbf x$，它就不是码字。故接收方采用“非码字即报错”的检测方法便能够发现错误。
+
+反过来，如果两个不同码字的距离不超过 $k$，从其中一个传到另一个只需不超过 $k$ 次坐标翻转，接收方就会得到一个合法码字，因而无法保证检测到错误。所以 (a)$\Rightarrow$(c)。\qedzh
+\tnote{原书证明最后使用“最大似然解码”描述错误检测，存在概念混用。严格地说，(a) 是按“收到非码字就报错”的检测能力来定义；强制最近邻解码未必输出错误标记。这里以码字集合本身能否检测错误的标准方式陈述。}
+
+\statement{定理 7.1.4} 对一个码 $C$，以下命题等价：
+\begin{enumerate}[label=(\alph*)]
+\item $C$ 能纠正不超过 $k$ 个位置的任意错误组合；
+\item 对任意不同码字 $\mathbf x,\mathbf y$，球
+$B_k(\mathbf x)$、$B_k(\mathbf y)$ 互不相交；
+\item 任意两个不同码字之间的距离至少为 $2k+1$。
+\end{enumerate}
+
+\proofzh 若最小距离至少为 $2k+1$，但有
+$\mathbf z\in B_k(\mathbf x)\cap B_k(\mathbf y)$，三角不等式给出
+\[
+d(\mathbf x,\mathbf y)
+\le d(\mathbf x,\mathbf z)+d(\mathbf z,\mathbf y)
+\le 2k,
+\]
+矛盾。所以 (c)$\Rightarrow$(b)。
+
+若各半径 $k$ 的球互不相交，则收到的向量在某个码字的半径 $k$ 球内时，只能来自该码字在不超过 $k$ 次错误的范围内；采用最近邻解码能够恢复原文，故 (b)$\Rightarrow$(a)。
+
+若存在不同码字 $\mathbf x,\mathbf y$，距离
+$d(\mathbf x,\mathbf y)\le2k$，可按二者不同的位置逐次把
+$\mathbf x$ 变成 $\mathbf y$，在这条长度为 $d$ 的路径上选取离
+$\mathbf x$ 不超过 $k$ 且离 $\mathbf y$ 也不超过 $k$ 的中间向量 $\mathbf z$。同一收到的 $\mathbf z$ 便可能由两个不同码字各发生不超过 $k$ 次错误产生，任何确定性解码器都无法同时正确还原二者。因此不可能纠正全部这样的错误，即 (a)$\Rightarrow$(c)。\qedzh
+\tnote{原书取链上的第 $k$ 个中间向量，但当 $d<k$ 时该向量并不存在；另外把 $d(\mathbf x,\mathbf z)+d(\mathbf z,\mathbf y)$ 错写成等于 $k+k$，实应写成“$\le2k$”。证明必须依据实际路径长度选择中间向量。}
+
+\subsubsection*{习题（第 7.1.2 节）}
+\begin{enumerate}
+\item 对三重重复 $(4,12)$ 码，求错误向量
+$\mathbf e=(e_1,\ldots,e_{12})$ 使消息能正确译码的充要条件。举出一个能被纠正、汉明重量为 $4$ 的错误向量。
+\item 设 $m=m_1m_2$ 是合数。将消息的 $m$ 个符号按固定顺序写入一个
+$m_1\times m_2$ 阵列；增添 $m_1+m_2$ 个校验符号
+$e_1,\ldots,e_{m_1}$、$f_1,\ldots,f_{m_2}$，其中 $e_i$ 为第 $i$ 行的所有符号模 $2$ 之和，$f_j$ 为第 $j$ 列的所有符号模 $2$ 之和。于是得到
+$(m,n)$ 码，$n=m+m_1+m_2$。证明它能纠正全部单个位置错误，并检测全部三个位置错误。
+\item[$3^\circ$.] 设 $A(n,d)$ 为长度为 $n$、最小汉明距离为 $d$ 的二元码最多可含的码字数。证明
+\[
+A(n,d)\le
+\frac{2^n}{\displaystyle\sum_{i=0}^{t}\binom ni},
+\qquad
+t=\left\lfloor\frac{d-1}{2}\right\rfloor.
+\]
+该不等式称为\textbf{球填充界}。
+\item[$4^\circ$.] 证明
+$A(n,d)\le2A(n-1,d)$。
+\end{enumerate}
+% --- END ORIGINAL ch7_1_2.tex ---
+% Original Git blob ch7_1_3.tex: 2ecf87055c672cb9cca385bfea7302095706cb51
+% --- BEGIN ORIGINAL ch7_1_3.tex ---
+% 原著印刷第198—202页；PDF物理第209—213页。
+\subsection{最小距离、最小重量与线性码}
+
+设 $C=(E,D)$ 为一个二元 $(m,n)$ 码，其中
+$E:\mathbb Z_2^m\to\mathbb Z_2^n$ 为编码函数，
+$D:\mathbb Z_2^n\to\mathbb Z_2^m$ 为最近邻解码函数，满足
+$D(E(\mathbf x))=\mathbf x$。前面已经看到，码字集合
+$E(\mathbb Z_2^m)$ 是至关重要的对象，因此常将它直接视作码本身，仍记为 $C$。码字在 $\mathbb Z_2^n$ 中分布得越均匀越好，其中最重要的量是任意两个不同码字的最小距离
+\[
+d_{\min}(C)=\min_{\substack{\mathbf a,\mathbf b\in C\\
+\mathbf a\ne\mathbf b}}d(\mathbf a,\mathbf b).
+\]
+
+\statement{定理 7.1.5} 码 $C$ 能检测任意不超过 $k$ 个位置错误，当且仅当
+$d_{\min}(C)\ge k+1$；能纠正任意不超过 $k$ 个位置错误，当且仅当
+$d_{\min}(C)\ge2k+1$。
+
+下表给出最小码距不同时所能保证的检测与纠正能力。
+\begin{center}\small
+\begin{tabular}{c|*{9}{c}}
+\toprule
+$d_{\min}$&1&2&3&4&5&6&7&8&9\\\midrule
+可检测错误数&0&1&2&3&4&5&6&7&8\\
+可纠正错误数&0&0&1&1&2&2&3&3&4\\\bottomrule
+\end{tabular}
+\end{center}
+
+下面看几个例子。
+
+\statement{例 7.1.6} 设
+\[
+H_1=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+H_{r+1}=\begin{pmatrix}H_r&H_r\\H_r&-H_r\end{pmatrix}.
+\]
+于是 $H_r$ 是 $2^r\times2^r$ 阶矩阵。例如
+\[
+H_2=\begin{pmatrix}
+1&1&1&1\\
+1&-1&1&-1\\
+1&1&-1&-1\\
+1&-1&-1&1
+\end{pmatrix},
+\]
+以及
+\[
+H_3=\begin{pmatrix}
+1&1&1&1&1&1&1&1\\
+1&-1&1&-1&1&-1&1&-1\\
+1&1&-1&-1&1&1&-1&-1\\
+1&-1&-1&1&1&-1&-1&1\\
+1&1&1&1&-1&-1&-1&-1\\
+1&-1&1&-1&-1&1&-1&1\\
+1&1&-1&-1&-1&-1&1&1\\
+1&-1&-1&1&-1&1&1&-1
+\end{pmatrix}.
+\]
+可用数学归纳法证明，$H_r$ 的任何两行都正交，且每行与自身的内积为 $2^r$，等价于
+\begin{equation}
+H_rH_r^{\mathsf T}=2^r I_{2^r}.
+\tag{7.2}
+\end{equation}
+\tnote{原书此处将式 (7.2) 排成 $H_nH_n^{\mathsf T}=nI_n$，与前文“$H_n$ 是 $2^n$ 阶矩阵”矛盾。对这里的递推矩阵，正确右端是 $2^nI_{2^n}$；一般 $N$ 阶 Hadamard 矩阵则是 $HH^{\mathsf T}=NI_N$。}
+
+\statement{定义 7.1.6} 一个元素都属于
+$\{+1,-1\}$，并满足
+$HH^{\mathsf T}=NI_N$ 的 $N\times N$ 矩阵 $H$ 称为\textbf{Hadamard 矩阵}。
+
+$H_r$ 各行两两正交，意味着任意两行在 $2^{r-1}$ 个位置上相同，在另外 $2^{r-1}$ 个位置上不同。将每个 $-1$ 替换成 $0$，便得到最小距离为 $2^{r-1}$ 的二元向量集合。例如对上面的 $H_3$，得到八个长度为 $8$、两两距离为 $4$ 的向量。它们可构成以下码：
+\[
+\begin{array}{rcl@{\qquad}rcl}
+(000)&\mapsto&(11111111)&(100)&\mapsto&(10101010)\\
+(010)&\mapsto&(11001100)&(001)&\mapsto&(10011001)\\
+(110)&\mapsto&(11110000)&(101)&\mapsto&(10100101)\\
+(011)&\mapsto&(11000011)&(111)&\mapsto&(10010110).
+\end{array}
+\]
+因此得到最小距离为 $4$ 的 $(3,8)$ 码。实际上还可以做得更好，见下一道独立习题。
+
+\statement{习题 7.1.1} 取矩阵
+$\begin{pmatrix}H_3\\-H_3\end{pmatrix}$，
+把其中每个 $-1$ 替换成 $0$，得到十六个向量。证明这些向量可以构造一个最小距离为 $4$ 的 $(4,8)$ 码。
+
+1969 年，水手号（Mariner）航天器把图片传回地球时，使用矩阵 $H_5$ 构造了 $64$ 个长度为 $32$、最小距离为 $16$ 的码字。每个像素的灰度由 $6$ 位二进制数表示，再映射到 $64$ 个码字之一发送。这种码能够纠正任意最多 $7$ 个位置错误。由于水手号信号较弱，纠错功能十分必要。
+
+还定义码的\textbf{最小重量}：
+\[
+\operatorname{wt}_{\min}(C)
+=\min_{\substack{\mathbf a\in C\\\mathbf a\ne0}}
+\operatorname{wt}(\mathbf a).
+\]
+在线性码中，这一概念尤其重要。
+
+回顾子空间的定义：设 $F$ 为域、$V$ 为其上的向量空间。若 $W\subseteq V$ 对所有 $\mathbf u,\mathbf v\in W$ 与所有
+$\alpha,\beta\in F$ 都满足
+$\alpha\mathbf u+\beta\mathbf v\in W$，则 $W$ 是 $V$ 的子空间。
+
+\statement{习题 7.1.2} 设 $W$ 为 $\mathbb Z_2^n$ 中坐标和为 $0$ 的全部向量。证明 $W$ 是 $\mathbb Z_2^n$ 的一个子空间。
+
+\statement{定义 7.1.7} 若二元 $(m,n)$ 码 $C=(E,D)$ 的编码函数
+$E:\mathbb Z_2^m\to\mathbb Z_2^n$
+为线性变换，则称 $C$ 为\textbf{线性码}。在域 $\mathbb Z_2$ 上，这等价于对所有 $\mathbf x,\mathbf y$ 有
+\[
+E(\mathbf x+\mathbf y)=E(\mathbf x)+E(\mathbf y).
+\]
+
+\statement{习题 7.1.3} 证明奇偶校验码是线性码。
+
+\statement{命题 7.1.3} 任意线性码的码字集合 $C$ 是
+$\mathbb Z_2^n$ 的子空间，特别地，零向量 $0$ 一定是码字。
+
+\proofzh 因为系数来自 $\mathbb Z_2$，只要检查对加法封闭即可。取码字
+$\mathbf b=E(\mathbf x)$、
+$\mathbf c=E(\mathbf y)$，则
+\[
+\mathbf b+\mathbf c=E(\mathbf x)+E(\mathbf y)
+=E(\mathbf x+\mathbf y)\in C.
+\]
+特别地 $0=\mathbf b+\mathbf b\in C$。\qedzh
+
+\statement{定理 7.1.6} 对任意线性码 $C$，有
+\[
+d_{\min}(C)=\operatorname{wt}_{\min}(C).
+\]
+
+\proofzh 若 $d_{\min}(C)=d(\mathbf a,\mathbf b)$，由引理 7.1.1，
+\[
+d(\mathbf a,\mathbf b)
+=\operatorname{wt}(\mathbf a+\mathbf b).
+\]
+由于 $\mathbf a+\mathbf b$ 是非零码字，
+$d_{\min}(C)\ge\operatorname{wt}_{\min}(C)$。
+
+反过来，若 $\operatorname{wt}_{\min}(C)=\operatorname{wt}(\mathbf a)$，由于 $0,\mathbf a\in C$，有
+\[
+\operatorname{wt}(\mathbf a)=d(0,\mathbf a)\ge d_{\min}(C).
+\]
+合并两式即得。\qedzh
+
+这个定理非常有用。$(m,n)$ 码共有 $M=2^m$ 个码字，直接枚举所有不同码字对求最小距离需
+$M(M-1)/2$ 次距离计算，而求非零码字的最小重量只需约 $M$ 次重量计算。
+
+\statement{例 7.1.7} 考虑由下表定义的 $(3,6)$ 码：
+\[
+\begin{array}{c|c}
+\text{消息}&\text{码字}\\\hline
+000&000000\\
+100&100100\\
+010&010111\\
+001&001011\\
+110&110011\\
+101&101111\\
+011&011100\\
+111&111000
+\end{array}
+\]
+其中码字分别是三个基本码字
+$\mathbf c_1=100100$、
+$\mathbf c_2=010111$、
+$\mathbf c_3=001011$
+的线性组合。显然该码线性，且
+\[
+C=\operatorname{span}\{\mathbf c_1,\mathbf c_2,\mathbf c_3\},
+\qquad
+d_{\min}(C)=\operatorname{wt}_{\min}(C)=2.
+\]
+
+\subsubsection*{习题（第 7.1.3 节）}
+\begin{enumerate}
+\item 用归纳法证明递推得到的 $H_1,H_2,\ldots$ 都是 Hadamard 矩阵。
+\item 若 $H$ 是 $N$ 阶 Hadamard 矩阵，把
+$\begin{pmatrix}H\\-H\end{pmatrix}$ 中的每个 $-1$ 替换为 $0$，证明所得矩阵的任意两行之间的汉明距离至少为 $N/2$。
+\item 对码 $C_1,C_2$，编码函数分别为
+\[
+\begin{aligned}
+E_1(a_1,a_2,a_3)
+&=(a_1,a_2,a_3,a_1+a_2,a_2+a_3,a_1+a_3,0),\\
+E_2(a_1,a_2,a_3)
+&=(a_1,a_2,a_3,a_1+a_2,a_2,a_1+a_2+a_3,1).
+\end{aligned}
+\]
+判断哪一个是线性码，哪一个不是。
+\item 证明对任意二元线性码，要么所有码字重量均为偶数，要么恰有一半码字重量为偶数。
+\item[$5^\circ$.] 证明：若存在 $N$ 阶 Hadamard 矩阵，则 $N=1$、$N=2$，或者 $4\mid N$。
+\item[$6^\circ$.] 证明对任意二元线性码，要么所有码字的首坐标均为 $0$，要么恰有一半码字的首坐标为 $0$。
+\end{enumerate}
+% --- END ORIGINAL ch7_1_3.tex ---
+% Original Git blob ch7_1_4.tex: 89b71b5749ebde6b03184f6de81b05e1ce121b9b
+% --- BEGIN ORIGINAL ch7_1_4.tex ---
+% 原著印刷正文 202—207 页，PDF 213—218。
+\subsection{矩阵编码技术}
+
+设 $C=(E,D)$ 为线性 $(m,n)$ 码。考虑 $\mathbb Z_2^m$ 的标准基向量
+$\mathbf e_1,\ldots,\mathbf e_m$，每个 $\mathbf e_i$ 恰在位置 $i$ 的坐标为 $1$。记
+\[
+E(\mathbf e_1)=\mathbf g_1,\ldots,
+E(\mathbf e_m)=\mathbf g_m.
+\]
+这些最简单消息的码字决定了整个编码函数。因为任意消息
+$\mathbf a=(a_1,\ldots,a_m)$ 都可写成
+$\mathbf a=\sum_i a_i\mathbf e_i$，故
+\[
+E(\mathbf a)
+=\sum_{i=1}^m a_iE(\mathbf e_i)
+=\sum_{i=1}^m a_i\mathbf g_i.
+\]
+因此，码字子空间由
+$\mathbf g_1,\ldots,\mathbf g_m$ 张成。把上述关系表示为矩阵乘法，
+\begin{equation}
+E(\mathbf a)
+=a_1\mathbf g_1+\cdots+a_m\mathbf g_m
+=\mathbf aG,
+\tag{7.3}
+\end{equation}
+其中
+\[
+G=\begin{pmatrix}\mathbf g_1\\\mathbf g_2\\\vdots\\\mathbf g_m\end{pmatrix}
+\]
+是以它们为行的矩阵。因此
+$C=\operatorname{Row}(G)$，即 $C$ 是 $G$ 的行空间。
+
+\statement{定义 7.1.8} 若对线性 $(m,n)$ 码 $C$，矩阵 $G$ 满足
+$E(\mathbf a)=\mathbf aG$
+（对所有 $\mathbf a\in\mathbb Z_2^m$），则称 $G$ 为 $C$ 的\textbf{生成矩阵}。
+
+\statement{例 7.1.8} 若 $(2,4)$ 码的编码函数为
+\[
+E(a_1,a_2)=(a_1,a_2,a_2,a_1+a_2),
+\]
+则
+\[
+E(\mathbf a)=a_1(1,0,0,1)+a_2(0,1,1,1)
+=(a_1,a_2)\begin{pmatrix}1&0&0&1\\0&1&1&1\end{pmatrix}.
+\]
+
+\statement{命题 7.1.4} 设 $G$ 是线性 $(m,n)$ 码的 $m\times n$ 生成矩阵。则 $G$ 的各行线性无关，且
+\[
+\operatorname{rank}(G)=m,\qquad \dim C=m.
+\]
+
+\proofzh 若各行线性相关，则存在不全为零的
+$a_1,\ldots,a_m\in\mathbb Z_2$，使
+\[
+0=\sum_i a_i\mathbf g_i
+=\sum_i a_i E(\mathbf e_i)
+=E\left(\sum_i a_i\mathbf e_i\right).
+\]
+由于标准基线性无关，向量
+$\mathbf a=\sum_i a_i\mathbf e_i\ne0$；但 $E(\mathbf a)=0=E(0)$，与编码函数为单射矛盾。因此各行线性无关，秩与码字子空间的维数都为 $m$。\qedzh
+
+\statement{例 7.1.9（重新考察奇偶校验码）} 奇偶校验 $(m,m+1)$ 码为线性码。它把标准基向量编码为
+\[
+E(\mathbf e_i)=(0,\ldots,\underbrace{1}_{i},\ldots,0,1).
+\]
+故生成矩阵为
+\[
+G=[\,I_m\mid\mathbf1_m\,],
+\]
+其中 $I_m$ 是 $m$ 阶单位矩阵，
+$\mathbf1_m$ 是长度为 $m$、各项均为 $1$ 的列向量。
+
+\statement{例 7.1.10（三重重复码）} $(m,3m)$ 三重重复码也是线性码，其生成矩阵为
+\[
+G=[\,I_m\mid I_m\mid I_m\,].
+\]
+
+\statement{例 7.1.11} 用生成矩阵
+\[
+G=\begin{pmatrix}
+1&0&0&0&1\\
+0&1&0&1&0\\
+0&0&1&1&1
+\end{pmatrix}
+\]
+定义线性 $(3,5)$ 码，则
+\[
+E(a_1,a_2,a_3)=\mathbf aG
+=(a_1,a_2,a_3,a_2+a_3,a_1+a_3).
+\]
+可见码字的前三个坐标直接保留消息，后两个是辅助校验符号。
+
+\statement{定义 7.1.9} 若线性 $(m,n)$ 码 $C=(E,D)$ 满足：对任意消息
+$\mathbf a=(a_1,\ldots,a_m)$，编码结果的前 $m$ 个坐标就是原消息，即
+\[
+E(\mathbf a)=(a_1,\ldots,a_m,b_1,\ldots,b_{n-m}),
+\]
+便称它为\textbf{系统码}。码字中直接保留原消息的符号称为\textbf{信息符号}，其余符号称为\textbf{校验符号}。
+
+\statement{命题 7.1.5} 线性 $(m,n)$ 码为系统码，当且仅当其生成矩阵可写作
+\[
+G=[\,I_m\mid A\,],
+\]
+其中 $A$ 为 $m\times(n-m)$ 矩阵。
+
+\proofzh 若系统码把每个 $\mathbf e_i$ 编成前 $m$ 位等于 $\mathbf e_i$ 的向量，则生成矩阵的前 $m$ 列恰为 $I_m$，后 $n-m$ 列组成 $A$。反之，若 $G=[I_m\mid A]$，则
+$\mathbf aG=(\mathbf a,\mathbf aA)$，所以码是系统码。\qedzh
+
+\statement{定义 7.1.10} 两个 $(m,n)$ 码
+$C_1=(E_1,D_1)$、$C_2=(E_2,D_2)$ 称为\textbf{等价}，如果存在一个固定的、与消息无关的坐标置换，使得对每个 $\mathbf a\in\mathbb Z_2^m$，
+$E_1(\mathbf a)$ 与 $E_2(\mathbf a)$ 仅相差这一固定置换。
+
+\statement{例 7.1.12} 下列两个码等价：
+\[
+\begin{array}{c|cc}
+\text{消息}&\text{第一个码}&\text{第二个码}\\\hline
+00&0000&0000\\
+01&0101&0101\\
+10&1001&0110\\
+11&1100&0011
+\end{array}
+\]
+将第一个码字的坐标应用置换
+$(1\ 3)(2\ 4)$，就得到第二个码的码字。
+
+显然，等价码具有相同的最小距离。
+
+\statement{定理 7.1.7} 若 $C$ 是最小距离为 $d$ 的线性 $(m,n)$ 码，则存在一个最小距离同为 $d$ 的系统线性 $(m,n)$ 码。
+
+\proofzh 设 $G$ 是 $C$ 的生成矩阵。对 $G$ 作初等行变换并不改变行空间、也不改变码字集合（但可能改变具体编码映射）。因此不妨把 $G$ 化为简化行阶梯形。由于 $G$ 的秩是 $m$，它有 $m$ 个主元列，恰组成一个单位矩阵 $I_m$。设这些列位于位置 $i_1,\ldots,i_m$。将它们通过同一个列置换移到前 $m$ 个位置，便得到系统码的生成矩阵。列置换不改变汉明距离，所以新码与原码等价，并保持最小距离 $d$。\qedzh
+
+\statement{例 7.1.13} 考虑生成矩阵
+\[
+G=\begin{pmatrix}
+1&0&1&0&1&1\\
+0&1&1&1&1&0\\
+0&0&0&1&1&1
+\end{pmatrix}.
+\]
+进行初等行变换后，得到
+\[
+G'=\begin{pmatrix}
+1&0&1&0&1&1\\
+0&1&1&0&0&1\\
+0&0&0&1&1&1
+\end{pmatrix}.
+\]
+把第 $3$、$4$ 列交换，得到系统码生成矩阵
+\[
+G''=\begin{pmatrix}
+1&0&0&1&1&1\\
+0&1&0&1&0&1\\
+0&0&1&0&1&1
+\end{pmatrix}.
+\]
+新码的最小距离与原码相同。
+
+\statement{例 7.1.14} 下列矩阵是著名的二元 \textbf{Golay 码}的生成矩阵。它有 $12$ 行、$24$ 列，按位字符串逐行记录如下（每行的前十二位组成单位矩阵）：
+\begin{center}\ttfamily\footnotesize
+\begin{tabular}{@{}l@{}}
+100000000000111011100010\\
+010000000000101101110001\\
+001000000000110110111000\\
+000100000000101011011100\\
+000010000000100101101110\\
+000001000000100010110111\\
+000000100000110001011011\\
+000000010000111000101101\\
+000000001000111100010110\\
+000000000100101110001011\\
+000000000010110111000101\\
+000000000001011111111111
+\end{tabular}
+\end{center}
+该码是最小距离为 $8$ 的 $(12,24)$ 码。1979—1981 年旅行者 1 号、2 号航天器向地球传输木星与土星彩色照片时，曾利用它实现纠错。
+
+\subsubsection*{习题（第 7.1.4 节）}
+\begin{enumerate}
+\item 若线性码的编码函数
+$E:\mathbb Z_2^4\to\mathbb Z_2^7$ 为
+\[
+E(\mathbf a)=(a_1,a_2,a_3,a_1+a_2+a_4,
+a_2+a_3,a_1+a_3+a_4,a_4),
+\]
+求生成矩阵。
+\item 直接观察证明 Golay 码是系统码。
+\item 证明生成矩阵的初等行变换不改变码字集合，尤其不改变码的最小距离。
+\item 设 $C_1$ 是以下矩阵定义的 $(3,6)$ 线性码：
+\[
+G=\begin{pmatrix}
+1&0&1&0&1&0\\
+1&1&0&0&1&1\\
+1&1&1&0&0&0
+\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 编码 $(1\,1\,1)$，说明 $C_1$ 不是系统码。
+\item 找出一个等价于 $C_1$ 的系统 $(3,6)$ 线性码 $C_2$ 的生成矩阵。
+\item 列出 $C_2$ 的全部码字并求最小距离。
+\end{enumerate}
+\item[$5^\circ$.] 给定生成矩阵
+\[
+G=\begin{pmatrix}
+1&0&0&1&1&1\\
+0&1&0&1&0&1\\
+0&0&1&0&1&1
+\end{pmatrix}
+\]
+所定义的线性码 $C:\mathbb Z_2^3\to\mathbb Z_2^6$。
+\begin{enumerate}[label=(\alph*)]
+\item 列出 $C$ 的全部码字。
+\item 求非零码字最小重量，进而求不同码字之间的最小距离。
+\item 判断下列向量哪些是码字：
+\[
+111001,\quad010100,\quad101100,\quad110111,\quad100001.
+\]
+\item 上一小题的哪些向量可以由最大似然解码唯一纠正？给出纠正后的向量。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch7_1_4.tex ---
+% Original Git blob ch7_1_5.tex: 88d142cde96f6690d8d53ddacbbda487595e6ca7
+% --- BEGIN ORIGINAL ch7_1_5.tex ---
+% 原著印刷 207—211 页，PDF 218—222。
+\subsection{校验矩阵}
+
+生成矩阵使发送方可以通过一次矩阵乘法完成编码；发送方只须保存生成矩阵，就有了编码函数的全部信息。但在接收端，生成矩阵不太方便；我们需要另一类矩阵——\textbf{校验矩阵}。
+
+\statement{定义 7.1.11} 设 $C$ 为线性 $(m,n)$ 码。如果一个
+$(n-m)\times n$ 矩阵 $H$ 满足：对所有
+$\mathbf x\in\mathbb Z_2^n$，
+\[
+\mathbf x\in C
+\quad\Longleftrightarrow\quad
+H\mathbf x^{\mathsf T}=0,
+\]
+便称 $H$ 为 $C$ 的\textbf{校验矩阵}（parity-check matrix）。
+
+由零空间定义
+\[
+\operatorname{Null}(H)
+=\{\mathbf x:H\mathbf x^{\mathsf T}=0\},
+\]
+也可说校验矩阵满足
+$C=\operatorname{Null}(H)$。
+
+接收方可快速计算收到的向量 $\mathbf y$ 的\textbf{伴随式}（syndrome）
+\[
+S(\mathbf y)=H\mathbf y^{\mathsf T}.
+\]
+那么 $\mathbf y$ 为合法码字当且仅当
+$S(\mathbf y)=0$。伴随式为零时，解码器通常假定没有错误；若不为零，则可确认有错误。稍后会看到，非零伴随式还可用来纠错。
+
+先研究怎样从生成矩阵构造校验矩阵。设码为系统码，生成矩阵有形式
+\[
+G=[\,I_m\mid A\,],
+\]
+其中 $A$ 是 $m\times(n-m)$ 矩阵。
+
+假设存在 $(n-m)\times n$ 校验矩阵 $H$。由于 $G$ 的每一行 $\mathbf g_i$ 都是码字，
+$H\mathbf g_i^{\mathsf T}=0$，因而
+\[
+HG^{\mathsf T}=0,\qquad GH^{\mathsf T}=0.
+\]
+这意味着 $H$ 的各行（转置后）都是方程
+$G\mathbf x^{\mathsf T}=0$ 的解。由于 $G$ 已是简化行阶梯形，可将主变量表示为自由变量：
+\[
+\begin{aligned}
+x_1&=-a_{11}x_{m+1}-\cdots-a_{1,n-m}x_n,\\
+x_2&=-a_{21}x_{m+1}-\cdots-a_{2,n-m}x_n,\\
+&\ \vdots\\
+x_m&=-a_{m1}x_{m+1}-\cdots-a_{m,n-m}x_n.
+\end{aligned}
+\]
+（在 $\mathbb Z_2$ 中，$-a_{ij}=a_{ij}$；这里仍保留负号，以便推广到非二元域。）
+
+依次把自由变量向量取为标准基向量，就得到零空间的一组基。把对应的行向量排成矩阵，
+\[
+H=[\,-A^{\mathsf T}\mid I_{n-m}\,].
+\]
+
+验证其确实是校验矩阵：由上述构造有 $HG^{\mathsf T}=0$，故所有码字都在
+$\operatorname{Null}(H)$ 中。而 $H$ 的秩为 $n-m$，故
+\[
+\dim\operatorname{Null}(H)=n-(n-m)=m=\dim C.
+\]
+两个子空间包含且维数相同，因而相等。
+
+\statement{定理 7.1.8} 若线性 $(m,n)$ 码 $C$ 的生成矩阵为
+$G=[I_m\mid A]$，则
+\[
+H=[-A^{\mathsf T}\mid I_{n-m}]
+\]
+是 $C$ 的校验矩阵。
+
+反过来，给定 $(n-m)\times n$ 矩阵
+$H=[A\mid I_{n-m}]$，其中 $A$ 为 $(n-m)\times m$ 矩阵，可以构造生成矩阵
+$G=[I_m\mid-A^{\mathsf T}]$，此时 $H$ 就是所构造线性码的校验矩阵。
+
+\statement{例 7.1.15} 设二元 $(4,7)$ 码的生成矩阵为
+\[
+G=\begin{pmatrix}
+1&0&0&0&1&0&1\\
+0&1&0&0&0&1&1\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&0
+\end{pmatrix}
+=[I_4\mid A].
+\]
+那么
+\[
+H=\begin{pmatrix}
+1&0&1&0&1&0&0\\
+0&1&1&1&0&1&0\\
+1&1&0&0&0&0&1
+\end{pmatrix}
+=[A^{\mathsf T}\mid I_3].
+\]
+编码消息
+$\mathbf a=(1\,0\,1\,0)$，得到
+\[
+\mathbf b=\mathbf aG=(1\,0\,1\,0\,0\,1\,1),
+\qquad S(\mathbf b)=0.
+\]
+但若第 $2$ 位翻转，收到
+$\mathbf c=\mathbf b+\mathbf e_2=(1\,1\,1\,0\,0\,1\,1)$，则
+\[
+S(\mathbf c)=(0\,1\,1)^{\mathsf T}\ne0,
+\]
+说明出现了至少一个错误。\tnote{原书本例第二次显示 $G$ 时，末行与前述生成矩阵不一致。译稿使用初次定义、并由 $HG^{\mathsf T}=0$ 验证的矩阵；消息只调用第一、第三行，所以示例编码结果不受末行的印刷不一致影响。}
+
+令 $\mathbf h_i$ 为校验矩阵 $H$ 的第 $i$ 列，即
+$H=(\mathbf h_1\ \cdots\ \mathbf h_n)$。
+设发送码字 $\mathbf a$，而接收到
+$\mathbf b=\mathbf a+\mathbf e$。下面将看到，伴随式 $S(\mathbf b)$ 只依赖错误向量 $\mathbf e$，与具体码字 $\mathbf a$ 无关。
+
+\statement{引理 7.1.2} 设 $\mathbf a$ 为码字，
+$\mathbf b=\mathbf a+\mathbf e$，且错误向量 $\mathbf e$ 的重量为 $s$，其值为 $1$ 的位置是
+$i_1,\ldots,i_s$。则
+\begin{equation}
+S(\mathbf b)
+=\mathbf h_{i_1}+\cdots+\mathbf h_{i_s}.
+\tag{7.4}
+\end{equation}
+
+\proofzh 由命题 7.1.1，
+$\mathbf e=\mathbf e_{i_1}+\cdots+\mathbf e_{i_s}$，于是
+\[
+\begin{aligned}
+S(\mathbf b)
+&=H(\mathbf a+\mathbf e)^{\mathsf T}
+=0+H\mathbf e^{\mathsf T}\\
+&=\sum_{j=1}^{s}H\mathbf e_{i_j}^{\mathsf T}
+=\sum_{j=1}^{s}\mathbf h_{i_j}.
+\end{aligned}
+\]
+\qedzh
+
+\statement{定理 7.1.9} 设线性二元 $(m,n)$ 码 $C$ 的校验矩阵为
+$H=(\mathbf h_1,\ldots,\mathbf h_n)$。
+那么 $C$ 能纠正任意\emph{至多一个}位置的错误，
+当且仅当 $H$ 的\emph{每列均非零，并且任意两列不同}。
+此时第 $i$ 位出错后的伴随式恰为 $\mathbf h_i$。
+
+\proofzh 若发出码字 $\mathbf a$，收到
+$\mathbf b=\mathbf a+\mathbf e_i$，由式 (7.4) 得
+$S(\mathbf b)=\mathbf h_i$。如果各非零列互不相同，且没有零列，那么该伴随式便能唯一标识出错位置 $i$；将该位翻转即可纠正错误。\qedzh
+
+\tnote{原书只要求“任意两列不同”，漏掉零列排除条件。
+例如取
+$H=\begin{psmallmatrix}0&1\end{psmallmatrix}$，
+两列不同，但第一位错误的伴随式为零，无法检测更无法纠正。
+本定理正文现已加入“每列非零”的必要条件，并直接给出
+二元线性码的充分必要判据。}
+
+\subsubsection*{习题（第 7.1.5 节）}
+\begin{enumerate}
+\item 对 $\mathbb Z_3$ 上的矩阵
+\[
+A=\begin{pmatrix}
+1&2&1&2&1\\
+1&2&1&0&2\\
+2&1&0&1&0
+\end{pmatrix}
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求零空间 $\operatorname{Null}(A)$ 的一组基；
+\item 列出零空间的全部向量；
+\item 在非零向量中找出重量最小者。
+\end{enumerate}
+\item 二元码 $C$ 的校验矩阵为
+\[
+H=\begin{pmatrix}
+0&0&1&1&1&0&1\\
+0&1&0&1&0&1&1\\
+1&0&0&0&1&1&1\\
+1&1&1&1&1&1&0
+\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $C$ 的生成矩阵。该码有多少个信息符号？
+\item 该码能纠正全部单个错误吗？
+\item 能纠正全部两个错误吗？
+\item 能检测全部两个错误吗？
+\item 编码各坐标全为 $1$ 的消息。
+\item 解码
+$\mathbf y_1=(1\,1\,0\,1\,0\,0\,1)$、
+$\mathbf y_2=(1\,1\,0\,1\,1\,0\,0)$。
+\item 说明单次错误不会导致收到
+$\mathbf z=(0\,1\,0\,1\,1\,1\,1)$，但两次错误有可能导致这一结果。
+\end{enumerate}
+\item[$3^\circ$.] 二元线性 $(3,6)$ 码由校验矩阵
+\[
+H=\begin{pmatrix}
+1&0&0&0&1&1\\
+0&1&0&1&0&1\\
+0&0&1&1&1&0
+\end{pmatrix}
+\]
+定义。
+\begin{enumerate}[label=(\alph*)]
+\item 求 $C$ 的生成矩阵。
+\item 解释为什么 $H$ 保证除零码字外，没有重量为 $1$ 或 $2$ 的码字。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch7_1_5.tex ---
+% Original Git blob ch7_1_6.tex: 6e6b8bd40c0a41524a2985089dad9cca028f4e03
+% --- BEGIN ORIGINAL ch7_1_6.tex ---
+% 原著正文印刷 212—214 页，PDF 第223—225页。
+\subsection{汉明码}
+
+Richard Hamming\footnote{原书注：Richard Wesley Hamming（1915 年 2 月 11 日—1998 年 1 月 7 日），美国数学家及计算机科学家。他曾参与第二次世界大战期间的曼哈顿计划，在洛斯阿拉莫斯实验室负责管理对工程极其重要的 IBM 计算机；此后就职于贝尔实验室，晚年日益关注教学，曾在多所美国大学任教。1950 年 4 月发表于《贝尔系统技术期刊》的论文《Error Detecting and Error Correcting Codes》奠定了纠错编码理论的重要基础。} 是美国数学家、计算机科学家，在信息理论内部开创了重要研究方向。如今，汉明码、汉明距离和汉明度量已是编码理论的标准术语，也广泛出现在数学的其他分支中。
+
+先研究\textbf{汉明 $(4,7)$ 码}。取二元 $3\times7$ 矩阵
+\begin{equation}
+H=(\mathbf h_1\ \cdots\ \mathbf h_7)
+=\begin{pmatrix}
+0&0&0&1&1&1&1\\
+0&1&1&0&0&1&1\\
+1&0&1&0&1&0&1
+\end{pmatrix},
+\tag{7.5}
+\end{equation}
+其第 $i$ 列就是整数 $i$（$1\le i\le7$）的三位二进制表示。所有非零三维二元列向量都出现了一次。依定理 7.1.9 的正确条件，这个校验矩阵所定义的 $(4,7)$ 码能纠正任何单次错误。另一方面，任何二元 $3\times8$ 矩阵要么含零列，要么有重复的非零列，因此不可能在相同校验位数下增加到八个位置而仍满足该条件。
+
+来求对应的生成矩阵。对 $H$ 作初等行变换，不改变零空间及码字集合。我们希望将后三列变成单位矩阵 $I_3$。消元后可取
+\[
+H'\ =\begin{pmatrix}
+0&1&1&1&1&0&0\\
+1&0&1&1&0&1&0\\
+1&1&0&1&0&0&1
+\end{pmatrix}
+=[\,C\mid I_3\,].
+\]
+因此生成矩阵为
+\[
+G=[\,I_4\mid C^{\mathsf T}\,]
+=\begin{pmatrix}
+1&0&0&0&0&1&1\\
+0&1&0&0&1&0&1\\
+0&0&1&0&1&1&0\\
+0&0&0&1&1&1&1
+\end{pmatrix}.
+\]
+
+消息 $\mathbf a=(1\,1\,1\,0)$ 被编码为
+\[
+\mathbf b=\mathbf aG=(1\,1\,1\,0\,0\,0\,0).
+\]
+若收到
+$\mathbf c=(1\,0\,1\,0\,0\,0\,0)$，其伴随式为
+\[
+S(\mathbf c)=H\mathbf c^{\mathsf T}
+=(0\,1\,0)^{\mathsf T}=\mathbf h_2.
+\]
+若假定最多发生一个错误，就能判断错误在第 $2$ 位；把它翻转后恢复
+$\mathbf b=(1\,1\,1\,0\,0\,0\,0)$，原消息为
+$\mathbf a=(1\,1\,1\,0)$。
+
+这个码有 $2^4=16$ 个码字，能纠正单次错误，所以最小码距至少为 $3$。以各码字为中心的半径 $1$ 球两两不相交。由定理 7.1.2，
+\[
+|B_1(\mathbf x)|=1+7=8.
+\]
+故总共覆盖 $16\cdot8=128=2^7$ 个向量，恰好覆盖整个 $\mathbb Z_2^7$！所以每个向量都属于唯一一个码字的半径 $1$ 球。
+
+这意味着汉明 $(4,7)$ 码能纠正所有单个错误，却不能正确纠正任何真正的双位置错误：一次双错会落入另一个码字的半径 $1$ 球。另一种解释是，双错的伴随式为两列之和，而七个非零三维向量都被用作列向量，两列之和必恰为第三列。于是双错会被误认为第三个位置的单错。
+
+例如仍发送
+$\mathbf b=(1\,1\,1\,0\,0\,0\,0)$，但在第 $1,7$ 位出现错误，收到
+\[
+\mathbf c=(0\,1\,1\,0\,0\,0\,1).
+\]
+这时
+\[
+S(\mathbf c)=\mathbf h_1+\mathbf h_7
+=(1\,1\,0)^{\mathsf T}=\mathbf h_6.
+\]
+最近邻解码器会误将第 $6$ 位翻转，得到码字
+$(0\,1\,1\,0\,0\,1\,1)$，进而译作消息
+$(0\,1\,1\,0)$，而不是实际发送的 $(1\,1\,1\,0)$。
+
+二元汉明 $(4,7)$ 码只是整个汉明码族中最小的一个非平凡实例。
+
+\statement{定义 7.1.12} 对整数 $k\ge2$，\textbf{二元汉明
+$(2^k-k-1,\,2^k-1)$ 码是以下校验矩阵所定义的线性码：矩阵 $H$ 的第 $r$ 列为整数
+$r$（$1\le r\le2^k-1$）的 $k$ 位二进制表示。
+
+\statement{例 7.1.16} 汉明 $(11,15)$ 码的校验矩阵为
+\[
+H=
+\begin{pmatrix}
+0&0&0&0&0&0&0&1&1&1&1&1&1&1&1\\
+0&0&0&1&1&1&1&0&0&0&0&1&1&1&1\\
+0&1&1&0&0&1&1&0&0&1&1&0&0&1&1\\
+1&0&1&0&1&0&1&0&1&0&1&0&1&0&1
+\end{pmatrix}.
+\]
+
+\statement{推论 7.1.1} 任意二元汉明
+$(2^k-k-1,\,2^k-1)$ 码均能纠正全部单次错误。
+
+\subsubsection*{习题（第 7.1.6 节）}
+\begin{enumerate}
+\item 我们通过校验矩阵
+\[
+H=\begin{pmatrix}
+1&0&1&0&1&0&1\\
+0&1&1&0&0&1&1\\
+0&0&0&1&1&1&1
+\end{pmatrix}
+\]
+定义了汉明 $(4,7)$ 码，与之对应的一种生成矩阵为
+\[
+G=\begin{pmatrix}
+1&0&0&0&0&1&1\\
+0&1&0&0&1&0&1\\
+0&0&1&0&1&1&0\\
+0&0&0&1&1&1&1
+\end{pmatrix}.
+\]
+\tnote{原书本题另列了经过行置换的校验矩阵，但仍沿用正文的生成矩阵。矩阵的行置换不改变零空间，因此它们是同一线性码的校验矩阵；这里按原题列序表达。}
+\begin{enumerate}[label=(\alph*)]
+\item 编码 $\mathbf u=(1\,1\,0\,1)$。
+\item 解码 $\mathbf v=(1\,0\,0\,1\,1\,0\,0)$。
+\item 求所有解码为 $\mathbf w=(1\,1\,0\,1)$ 的长度为 $7$ 的二元字符串。
+\end{enumerate}
+\item 若某码能够纠正不超过 $k$ 个错误，而且无法纠正任何超过 $k$ 个错误的组合，就称它是\textbf{完美码}。证明全部二元汉明码都是完美码。\tnote{更常见的精确定义是半径 $t=\lfloor(d_{\min}-1)/2\rfloor$ 的码字球对空间构成无重叠的完全覆盖；原书“不能纠正任何超过 $k$ 个错误”的措辞较强，需将其理解为\emph{对超过 $k$ 个错误无法作统一保证}，并以球填充等式定义完美性。}
+\item[$3^\circ$.] 证明当 $n$ 为奇数时，长度为 $n$ 的二元重复码
+\[
+0\longmapsto(0\,0\,\cdots\,0),\qquad
+1\longmapsto(1\,1\,\cdots\,1)
+\]
+是完美码。它可以纠正多少个错误？
+\item[$4^\circ$.] 证明完美码的最小距离必须是奇数。\tnote{本题应限制为至少两个码字、以最大可纠错半径的球填满整个空间的非退化完美码；特别小或退化码需另行约定。}
+\end{enumerate}
+% --- END ORIGINAL ch7_1_6.tex ---
+% Original Git blob ch7_1_7.tex: b2e58581d9125408f2282579032a55f25fa9291a
+% --- BEGIN ORIGINAL ch7_1_7.tex ---
+% 原著印刷正文第215—217页，PDF 第226—228页上半。
+\subsection{多项式码}
+
+有一类特殊的线性码，其构造用到更深入的代数，因此能够得到性能优良的码。本节研究用多项式构造的 $(m,n)$ 码。
+
+将长度为 $m$ 的消息
+$\mathbf a=(a_0,a_1,\ldots,a_{m-1})\in\mathbb Z_2^m$
+与次数不超过 $m-1$ 的多项式一一对应：
+\[
+\mathbf a
+\longleftrightarrow
+a(x)=a_0+a_1x+\cdots+a_{m-1}x^{m-1}.
+\]
+也就是说，以消息各坐标作为多项式系数。显然可以从 $a(x)$ 恢复原消息。
+
+固定一个次数为 $k=n-m$ 的多项式
+\[
+g(x)=g_0+g_1x+\cdots+g_kx^k,\qquad g_k\ne0.
+\]
+由它定义编码：
+\[
+\begin{aligned}
+\mathbf a
+&\longmapsto a(x)=a_0+a_1x+\cdots+a_{m-1}x^{m-1}\\
+&\longmapsto a(x)g(x)
+=b_0+b_1x+\cdots+b_{n-1}x^{n-1}\\
+&\longmapsto\mathbf b=(b_0,\ldots,b_{n-1}).
+\end{aligned}
+\]
+这样的码称为\textbf{多项式码}，$g(x)$ 称为它的\textbf{生成多项式}。
+
+\statement{例 7.1.17} 设
+$g(x)=1+x^2+x^3$、
+$\mathbf a=(1\,1\,1\,0)$，则
+\[
+a(x)=1+x+x^2,\qquad
+b(x)=a(x)g(x)=1+x+x^5,
+\]
+所以
+$\mathbf b=(1\,1\,0\,0\,0\,1\,0)$。
+
+\statement{定理 7.1.10} 多项式码是线性码，其 $m\times n$ 生成矩阵可表示为
+\begin{equation}
+G=
+\begin{pmatrix}
+g_0&g_1&\cdots&g_k&0&\cdots&0\\
+0&g_0&g_1&\cdots&g_k&\ddots&\vdots\\
+\vdots&\ddots&\ddots&\ddots&&\ddots&0\\
+0&\cdots&0&g_0&g_1&\cdots&g_k
+\end{pmatrix},
+\tag{7.6}
+\end{equation}
+即第 $i$ 行是 $g(x)$ 的系数向右平移 $i-1$ 个位置所得的向量，其余位置填 $0$。
+
+\proofzh 编码函数的线性性直接来自多项式乘法的分配律。设
+$E(\mathbf a_1)=\mathbf b_1$、
+$E(\mathbf a_2)=\mathbf b_2$，则
+\[
+(a_1(x)+a_2(x))g(x)
+=a_1(x)g(x)+a_2(x)g(x),
+\]
+所以
+$E(\mathbf a_1+\mathbf a_2)=\mathbf b_1+\mathbf b_2$。
+
+求生成矩阵只需计算标准基的码字。因为第 $i$ 个基向量 $\mathbf e_i$ 对应单项式 $x^{i-1}$，故
+\[
+\mathbf e_i\longmapsto x^{i-1}
+\longmapsto x^{i-1}g(x)
+\longmapsto
+(\underbrace{0,\ldots,0}_{i-1},
+g_0,\ldots,g_k,0,\ldots,0).
+\]
+这正是式 (7.6) 的第 $i$ 行。\qedzh
+
+虽然多项式码很容易得到生成矩阵，有时直接进行多项式乘法反而更方便、更直观。
+
+\statement{例 7.1.18} 取
+$g(x)=1+x^2+x^3$，对任意 $m$ 可以定义一个
+$(m,m+3)$ 多项式码。令 $m=4$，得到 $(4,7)$ 码，生成矩阵是
+\[
+G=
+\begin{pmatrix}
+1&0&1&1&0&0&0\\
+0&1&0&1&1&0&0\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&1
+\end{pmatrix}.
+\]
+编码 $(1\,1\,1\,0)$ 可以直接计算：
+\[
+(1\,1\,1\,0)\longmapsto
+1+x+x^2\longmapsto
+(1+x+x^2)(1+x^2+x^3)
+=1+x+x^5
+\longmapsto(1\,1\,0\,0\,0\,1\,0).
+\]
+
+对 $G$ 作初等行变换并不改变码字集合，但会改变编码函数。可化为
+\[
+G'\!=
+\begin{pmatrix}
+1&0&0&0&1&0&1\\
+0&1&0&0&1&1&1\\
+0&0&1&0&1&1&0\\
+0&0&0&1&0&1&1
+\end{pmatrix}
+=[\,I_4\mid A\,].
+\]
+根据定理 7.1.8，相应校验矩阵为
+\[
+H=[A^{\mathsf T}\mid I_3]
+=\begin{pmatrix}
+1&1&1&0&1&0&0\\
+0&1&1&1&0&1&0\\
+1&1&0&1&0&0&1
+\end{pmatrix}.
+\]
+它的七列是汉明 $(4,7)$ 码的七个非零三维二元列的一个排列。按原书记号，该排列为
+$(\mathbf h_5,\mathbf h_7,\mathbf h_6,\mathbf h_3,
+\mathbf h_4,\mathbf h_2,\mathbf h_1)$。
+因此所得多项式码与汉明码等价。
+
+\subsubsection*{习题（第 7.1.7 节）}
+固定
+$g(x)=1+x+x^3$，考虑以它为生成多项式的
+$(5,8)$ 多项式码 $C$。
+\begin{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 编码消息 $\mathbf a=(1\,0\,1\,0\,1)$；
+\item 求码 $C$ 的生成矩阵 $G$；
+\item 以校验矩阵给出与 $C$ 等价的一个系统线性码 $C'$。
+\end{enumerate}
+\item[$2^\circ$.] 设 $g(x)$ 是长度为 $n$ 的二元多项式码的生成多项式。证明：$C$ 的所有码字重量均为偶数，当且仅当 $1+x$ 整除 $g(x)$。
+\end{enumerate}
+% --- END ORIGINAL ch7_1_7.tex ---
+% Original Git blob ch7_1_8.tex: 5b625036a0367f771482897ea8d1238104978834
+% --- BEGIN ORIGINAL ch7_1_8.tex ---
+% 原著印刷正文第217—221页，PDF物理第228—232页。
+\subsection{Bose--Chaudhuri--Hocquenghem（BCH）码}
+
+BCH 码是一类性能优良的多项式码，大约在 1960 年由 Bose、Chaudhuri 和 Hocquenghem 分别独立发现。这些码能够纠正多个位置的错误。由于生成多项式的构造依赖某个有限域，我们须先构造域 $F$，再找到它的本原元 $\alpha$。
+
+第 5 章讨论过如何构造 $p^r$ 元域：
+在 $\mathbb Z_p$ 上取一个 $r$ 次不可约多项式 $m(x)$，构成
+\[
+F=\mathbb Z_p[x]/(m(x)).
+\]
+这种域在同构意义下唯一，记为 $\mathrm{GF}(p^r)$。许多资料列出了不同次数的不可约多项式（例如文献 [2]）。
+
+BCH 码也可用于非二元字母表，不过本节主要讨论二元情形。照常把一个
+$(m,n)$ 码的消息符号数记为 $m$、码字长度记为 $n$、要求保证的最小码距记为 $d$。构造时先指定 $n$ 和 $d$，之后根据生成多项式求出 $m$；二者间的关系并不简单。
+
+实际应用中，码字长度本身通常不如传输速率 $m/n$ 和纠错能力 $d$ 重要。消息可以分成适当长度的区块。
+
+构造二元 BCH 码需要扩域
+$\mathbb Z_2\subseteq F=\mathrm{GF}(2^r)$。
+码字长度取为 $F$ 的乘法群的元素数，即
+\[
+n=2^r-1.
+\]
+设 $\alpha$ 是 $F$ 的本原元，其乘法阶为 $n$，故
+$1=\alpha^0,\alpha,\ldots,\alpha^{n-1}$
+是全部不同的非零域元素。
+
+为了构造生成多项式 $g(x)$，需要先求出
+$\alpha,\alpha^2,\ldots,\alpha^{d-1}$
+在 $\mathbb Z_2$ 上的最小零化多项式。记 $\alpha^i$ 的最小零化多项式为 $m_i(x)$。
+
+\statement{定理 7.1.11} 长度为 $n$，生成多项式
+\begin{equation}
+g(x)=\operatorname{lcm}\bigl(m_1(x),m_2(x),\ldots,m_{d-1}(x)\bigr)
+\tag{7.7}
+\end{equation}
+的二元多项式码，最小距离至少为 $d$，信息符号数为
+$m=n-\deg g$。\tnote{为使原书论断作为非退化的 $(m,n)$ 码成立，常按 $2\le d\le n$ 选取设计距离；尤其在讨论“指数 $\alpha^1,\ldots,\alpha^{d-1}$”时须处理超过循环周期的重复。}
+
+\proofzh 此码是线性码，其最小距离等于非零码字的最小重量。因此，只需证明不存在重量不超过 $d-1$ 的非零码字。
+
+码字与次数低于 $n$、可被 $g(x)$ 整除的多项式一一对应。假设相反，存在一个不超过 $d-1$ 项的非零多项式
+\[
+c(x)=c_1x^{i_1}+\cdots+c_sx^{i_s},
+\qquad 1\le s\le d-1,\quad
+0\le i_1<\cdots<i_s<n,
+\]
+且 $g(x)\mid c(x)$。那么
+\[
+c(\alpha)=c(\alpha^2)=\cdots=c(\alpha^{d-1})=0.
+\]
+只取前 $s$ 个等式，得到
+\[
+\begin{pmatrix}
+\beta_1&\beta_2&\cdots&\beta_s\\
+\beta_1^2&\beta_2^2&\cdots&\beta_s^2\\
+\vdots&\vdots&&\vdots\\
+\beta_1^s&\beta_2^s&\cdots&\beta_s^s
+\end{pmatrix}
+\begin{pmatrix}c_1\\c_2\\\vdots\\c_s\end{pmatrix}
+=0,
+\]
+其中 $\beta_j=\alpha^{i_j}$。由于
+$0\le i_j<n$ 且指数互不相同，$\beta_j$ 也是互不相同的非零元素。该矩阵的行列式等于
+\[
+\left(\prod_{j=1}^{s}\beta_j\right)
+\prod_{1\le u<v\le s}(\beta_v-\beta_u)\ne0
+\]
+（即 Vandermonde 行列式乘上一个非零因子，参见附录第 10.2 节）。因此齐次方程只有零解，与每个 $c_j\ne0$ 矛盾。\qedzh
+\tnote{原书证明直接使用 $d-1$ 项，而对重量\emph{小于} $d-1$ 的情况没有单独区分，并把指数 $i_j$ 的限制误写为 $i_j\le d-1$。严谨的证明须使用实际非零项数 $s$，并限定 $i_j<n$ 以保证 $\alpha^{i_j}$ 两两不同。}
+
+下面的引理有助于高效求出 $g(x)$。
+
+\statement{引理 7.1.3} 设 $\mathbb Z_2\subseteq F$ 是域扩张，
+$\alpha\in F$，而 $m(t)$ 是 $\alpha$ 在 $\mathbb Z_2$ 上的最小零化多项式，那么 $m(t)$ 也是 $\alpha^2$ 的最小零化多项式。
+
+\proofzh 设
+$m(t)=t^s+a_1t^{s-1}+\cdots+a_s$，其中
+$a_j\in\mathbb Z_2$。有
+\[
+m(\alpha)=\alpha^s+a_1\alpha^{s-1}+\cdots+a_s=0.
+\tag{7.8}
+\]
+由于每个 $a_j^2=a_j$，且域 $F$ 的特征为 $2$，
+$(u+v)^2=u^2+v^2$，故
+\[
+0=m(\alpha)^2
+=\alpha^{2s}+a_1\alpha^{2(s-1)}+\cdots+a_s
+=m(\alpha^2).
+\]
+于是 $m(t)$ 也是 $\alpha^2$ 的零化多项式；而 $\alpha^2$ 的最小零化多项式必整除 $m(t)$。由于 $m(t)$ 不可约且首一，二者相等。\qedzh
+
+\statement{例 7.1.19} 构造一个长度为 $15$、能纠正任意两个错误的码。因此希望 $d\ge5$，需要包含 $16$ 个元素的域：
+\[
+K=\mathbb Z_2[x]/(x^4+x+1).
+\]
+在例 5.2.3 已证明 $x$ 在 $K$ 中的乘法阶为 $15$，取 $\alpha=x$。
+
+由定理 7.1.11，应取
+\[
+g(t)=\operatorname{lcm}
+(m_1(t),m_2(t),m_3(t),m_4(t)).
+\]
+由于
+$m_1(t)=t^4+t+1$，由引理 7.1.3 又有
+$m_1=m_2=m_4$，故
+\[
+g(t)=m_1(t)m_3(t).
+\]
+求 $\beta=x^3$ 的最小零化多项式 $m_3$。根据例 5.2.3 的幂表，
+\[
+\beta^2=x^6=x^2+x^3,\quad
+\beta^3=x^9=x+x^3,\quad
+\beta^4=x^{12}=1+x+x^2+x^3.
+\]
+这五个向量
+$1,\beta,\beta^2,\beta^3,\beta^4$
+在四维 $\mathbb Z_2$ 向量空间 $K$ 中必线性相关。使用线性相关关系算法（附录 10.1）求得
+\[
+m_3(t)=t^4+t^3+t^2+t+1.
+\]
+因而
+\[
+\begin{aligned}
+g(t)&=(t^4+t+1)(t^4+t^3+t^2+t+1)\\
+&=t^8+t^7+t^6+t^4+1.
+\end{aligned}
+\]
+此码的信息符号数
+$m=n-\deg g=15-8=7$，所以是能纠正任意两个错误的
+$(7,15)$ 码。
+
+还可以为它构造校验矩阵。先在 $K$ 上考虑由行向量
+\[
+\mathcal H=
+\begin{pmatrix}
+1&\alpha&\alpha^2&\cdots&\alpha^{14}\\
+1&\alpha^3&\alpha^6&\cdots&\alpha^{42}
+\end{pmatrix}
+\]
+构成的矩阵（用 $\alpha^{15}=1$ 约化指数）。将每个域元素按基
+$\{1,\alpha,\alpha^2,\alpha^3\}$ 展为四维二元坐标，得到一个等价的二元校验矩阵：
+\[
+H=\begin{pmatrix}
+1&0&0&0&1&0&0&1&1&0&1&0&1&1&1\\
+0&1&0&0&1&1&0&1&0&1&1&1&1&0&0\\
+0&0&1&0&0&1&1&0&1&0&1&1&1&1&0\\
+0&0&0&1&0&0&1&1&0&1&0&1&1&1&1\\
+1&0&0&0&1&1&0&0&0&1&1&0&0&0&1\\
+0&0&0&1&1&0&0&0&1&1&0&0&0&1&1\\
+0&0&1&0&1&0&0&1&0&1&0&0&1&0&1\\
+0&1&1&1&1&0&1&1&1&1&0&1&1&1&1
+\end{pmatrix}.
+\]
+\tnote{原书二元矩阵以 8 行 15 列排版。这里是逐位转录，仍须在实际 PDF 渲染后与原印图像逐列对照；它仅是给出同一个 BCH 码的一个校验矩阵表示。}
+
+考察这种码的性能。由于它是 $(7,15)$ 码，共有
+$2^7=128$ 个码字；能纠正两个错误，因此各码字的半径 $2$ 球彼此不交。对任意码字 $\mathbf c$，
+\[
+|B_2(\mathbf c)|
+=\binom{15}{0}+\binom{15}{1}+\binom{15}{2}
+=1+15+105=121.
+\]
+伴随式长度为 $8$，共有 $2^8=256$ 种可能，因此伴随式数量比需纠正的 $121$ 种错误图样多一倍以上。该码并非完美码。一般而言，BCH 码的效率随码长增大而改善。
+
+一个更贴近应用的例子是欧洲数据通信系统曾广泛使用的二元
+$(231,255)$ BCH 码，其保证的最小距离为 $7$。构造中使用有
+$2^8=256$ 个元素的有限域，生成多项式次数为 $24$。
+
+\subsubsection*{习题（第 7.1.8 节）}
+\begin{enumerate}
+\item 按下列步骤构造长度 $n=15$、能够纠正任意三个错误的二元 $(m,n)$ 码：
+\begin{enumerate}[label=(\alph*)]
+\item 使用
+$K=\mathbb Z_2[x]/(x^4+x^3+1)$
+计算一个最小距离至少为 $7$ 的 BCH 码的生成多项式 $g(t)$；
+\item 求信息符号数 $m$；
+\item 写出码的生成矩阵 $G$；
+\item 编码由 $m$ 个 $1$ 组成的消息。
+\end{enumerate}
+\item 欧洲数据通信系统中使用最小距离保证为 $7$ 的二元 BCH
+$(231,255)$ 码。用 \GAP{} 求其生成多项式。
+\item[$3^\circ$.] 证明定理 7.1.11 中的最小零化多项式
+$m_i(x)$（$1\le i\le d-1$）及生成多项式 $g(x)$ 均整除
+$x^{2^r-1}-1$，其中 $n=2^r-1$。
+\item[$4^\circ$.] 设 $C$ 是长度 $n$ 为奇数的二元 BCH 码。证明必有下列情况之一：
+\begin{enumerate}[label=(\alph*)]
+\item $C$ 的所有码字重量均为偶数；
+\item 全 $1$ 向量 $(1\,1\,\cdots\,1)$ 是码字。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch7_1_8.tex ---
+
+% --- END SOURCE ch7_1.tex ---
+
+% --- BEGIN SOURCE ch7_2.tex ---
+% Legacy chapter-part Git blob SHA: 1a33dfcedf4a2f4e9650cab5438773e5608f4655
+% 第七章ch7_2.tex：沿原main.tex先后顺序保留原版数学正文。
+% Original Git blob ch7_2_1.tex: 72fb25188eb1b4243942509222f6385881ca08cb
+% --- BEGIN ORIGINAL ch7_2_1.tex ---
+% 原著正文印刷第221—224页；PDF第232—235页。
+\section{非二元纠错码}
+
+非二元码有许多用途。如果通信信道能够区分 $p$ 个符号，可以直接选取有限域 $\mathbb Z_p$ 作为字母表。即使信道只支持二元符号，也可以先构造性能优良的非二元码，再用它作为构造二元码的中间步骤。非二元码还可用于下一节讨论的数字指纹码。
+
+\subsection{非二元码基础}
+
+仍研究 $(m,n)$ 码。字母表取某个有限域 $F$，编码函数通常是线性映射
+\[
+E:F^m\longrightarrow F^n.
+\]
+汉明重量与汉明距离的定义与二元码完全相同。
+
+\statement{例 7.2.1} 设
+$\mathbf u=(0\,1\,2\,0\,2\,1\,0)$、
+$\mathbf v=(0\,2\,2\,0\,2\,0\,0)$
+属于 $\mathbb Z_3^7$。则
+\[
+\operatorname{wt}(\mathbf u)=4,\qquad
+\operatorname{wt}(\mathbf v)=3,
+\]
+并且
+\[
+d(\mathbf u,\mathbf v)
+=\operatorname{wt}(\mathbf u-\mathbf v)
+=\operatorname{wt}(0\,2\,0\,0\,0\,1\,0)=2.
+\]
+若发送 $\mathbf u$、收到 $\mathbf v$，则错误向量是
+\[
+\mathbf e=\mathbf v-\mathbf u
+=(0\,1\,0\,0\,0\,2\,0).
+\]
+
+对非二元码，不再有 $-a=a$ 的便利；在三元码中
+$-a=2a$。但以下定理仍成立。
+
+\statement{定理 7.2.1} 一个码能够检测任意不超过 $k$ 个位置错误，当且仅当
+$d_{\min}(C)\ge k+1$；能够纠正任意不超过 $k$ 个位置错误，当且仅当
+$d_{\min}(C)\ge2k+1$。
+
+所以码的错误处理能力仍由最小距离决定，而在线性码中，最小距离仍等于最小非零码字重量。
+
+\statement{定理 7.2.2} 对任意线性码 $C$，
+\[
+d_{\min}(C)=\operatorname{wt}_{\min}(C).
+\]
+
+生成矩阵 $G$、校验矩阵 $H$ 的概念也保持不变，只有从一者构造另一者时要保留负号：若
+$G=[I_m\mid A]$，则
+\[
+H=[-A^{\mathsf T}\mid I_{n-m}].
+\]
+定理 7.1.9 也需适当推广，以适应非二元的单错纠正。
+
+\statement{定理 7.2.3} 设非二元线性码 $C$ 在有限域 $F$ 上的校验矩阵为
+$H=(\mathbf h_1,\ldots,\mathbf h_n)$。
+则 $C$ 能纠正任意\emph{至多一个}位置的错误，
+当且仅当
+\emph{每列 $\mathbf h_i\ne\mathbf0$，且不同两列
+不互为非零标量倍数}。
+
+\proofzh 若重量为 $1$ 的错误向量在第 $i$ 位取非零值
+$a\in F^*$，则
+\[
+\mathbf e=a\mathbf e_i,\qquad
+H\mathbf e^{\mathsf T}=a\mathbf h_i,
+\]
+其中 $\mathbf h_i$ 为 $H$ 的第 $i$ 列。若所有列均非零，而且任意两列不成比例，则由非零伴随式可以同时识别位置 $i$ 与错误值 $a$。反之，若某列为零，则该位置发生错误与无错误有相同的伴随式；若不同两列成比例，则可选相应非零错误值，使两个单次错误给出相同伴随式。因此不能总是唯一纠错。\qedzh
+
+\tnote{原书只要求“不允许一列是另一列的标量倍数”，未明示排除
+零列。若 $H$ 有零列，则该位置出现的任意非零单错都给出
+零伴随式。取单列零矩阵 $H=(0)$ 就有具体反例：
+“两列不成比例”的条件被空泛满足，但此码无法纠正单错。
+正文已将“所有列非零且不同列不互为非零倍数”写成
+必要且充分条件。}
+
+\statement{例 7.2.2} 设 $p=3$。用校验矩阵
+\[
+H=
+\begin{pmatrix}
+0&0&0&0&1&1&1&1&1&1&1&1&1\\
+0&1&1&1&0&0&0&1&1&1&2&2&2\\
+1&0&1&2&0&1&2&0&1&2&0&1&2
+\end{pmatrix}
+\]
+可得到汉明码的一个三元推广。矩阵的特点是：$\mathbb Z_3^3$ 的每个非零列向量，或者已经是 $H$ 的某列，或者等于某列乘以非零标量。因此所定义的码是能纠正任意单错的 $(10,13)$ 码。
+
+例如收到 $\mathbf y\in\mathbb Z_3^{13}$ 后若算得
+\[
+H\mathbf y^{\mathsf T}
+=(2\,0\,1)^{\mathsf T}=2\mathbf h_7,
+\]
+就知道第 $7$ 位发生了错误，应将 $y_7$ 减去 $2$（即加上 $1$）以纠正。\tnote{按以上原印矩阵逐列读出，第 $7$ 列为 $(1,0,2)^{\mathsf T}$，其二倍是 $(2,0,1)^{\mathsf T}$，与示例一致。}
+
+\subsubsection*{习题（第 7.2.1 节）}
+以下矩阵与码均在 $\mathbb Z_3$ 上。
+
+\begin{enumerate}
+\item 取
+\[
+H_1=\begin{pmatrix}
+2&2&1&2&1&1\\
+1&2&1&0&2&1\\
+2&1&0&1&0&2
+\end{pmatrix}
+\]
+为三元码 $C_1$ 的校验矩阵。判断该码能否纠正全部单个位置错误。
+\item 设三元码 $C_2$ 的校验矩阵为
+\[
+H_2=\begin{pmatrix}
+1&2&1&2&1&1\\
+1&2&1&0&2&2\\
+2&1&0&1&0&1
+\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明该码能纠正全部单错；
+\item 求其生成矩阵；
+\item 解码收到的向量 $\mathbf y=(0\,2\,2\,2\,2\,2)$。
+\end{enumerate}
+\item[$3^\circ$.] 证明下列校验矩阵定义的三元码，其最小距离为 $4$：
+\[
+H=\begin{pmatrix}
+0&0&0&1&0&1\\
+0&0&2&0&1&0\\
+0&1&2&2&0&0\\
+1&0&1&2&0&0
+\end{pmatrix}.
+\]
+\item[$4^\circ$.] 证明以 $\mathbf x$ 为中心、在
+$\mathrm{GF}(q)^m$ 中半径为 $k$ 的球有
+\[
+|B_k(\mathbf x)|=
+\sum_{i=0}^{k}\binom mi(q-1)^i
+\]
+个元素（假定 $0\le k\le m$）。
+\item[$5^\circ$.] 设 $A_q(n,d)$ 是长度 $n$、最小汉明距离至少为 $d$ 的
+$\mathrm{GF}(q)$ 上码字数的最大值。证明
+\[
+A_q(n,d)\le
+\frac{q^n}{\displaystyle\sum_{i=0}^{t}\binom ni(q-1)^i},
+\qquad
+t=\left\lfloor\frac{d-1}{2}\right\rfloor.
+\]
+这是球填充界的 $q$ 元版本。
+\end{enumerate}
+% --- END ORIGINAL ch7_2_1.tex ---
+% Original Git blob ch7_2_2.tex: 8a7634c373541c5f87fb525a483a89a767314880
+% --- BEGIN ORIGINAL ch7_2_2.tex ---
+% 原著印刷第224—227页；PDF第235—238页上半
+\subsection{里德—所罗门码（RS码）}
+
+将多项式码和 BCH 码推广到非二元域时，其基本构造方法仍然适用。其中，\textbf{里德—所罗门码}（简称 RS 码）尤为重要；它还可以用来构造其他性能优良的码，包括二元码。
+
+\statement{定义 7.2.1} 设 $F$ 为含
+$q=p^r$ 个元素的有限域，$\alpha$ 是它的一个本原元，
+并设整数 $d$ 满足 $2\le d\le q-1$。一个 $F$ 上的
+\textbf{里德—所罗门码}定义为具有生成多项式
+\begin{equation}
+g(x)=(x-\alpha)(x-\alpha^2)\cdots(x-\alpha^{d-1})
+\tag{7.9}
+\end{equation}
+的多项式 $(q-d,q-1)$ 码。
+\tnote{原书定义只要求 $d>1$，却同时将 $q-d$ 当作信息符号数；
+当 $d>q$ 时其为负数，而且非零域元素已按周期 $q-1$ 重复。
+对非退化码，必要的参数范围是 $2\le d\le q-1$。$d=q$ 的零维特殊边界可另行约定。}
+
+\statement{定理 7.2.4} 由式 (7.9) 定义的 RS
+$(q-d,q-1)$ 码，其最小距离至少为 $d$。
+
+\proofzh 考虑平凡域扩张 $F\subseteq F$。令
+$m_i(x)$ 是 $\alpha^i$ 在 $F$ 上的最小不可约多项式，则
+$m_i(x)=x-\alpha^i$。因此这里的 RS 码正是 BCH 码的一种特例。由定理 7.1.11，最小距离至少为 $d$。\qedzh
+
+\statement{例 7.2.3} 设
+\[
+F=\mathbb Z_2[t]/(t^2+t+1).
+\]
+其元素为
+$F=\{0,1,\alpha,\beta\}$，
+其中 $\alpha=t$、$\beta=t+1$。由于
+$\alpha^2=\beta$ 且 $\alpha^3=1$，$\alpha$ 为本原元。
+
+取生成多项式
+$g(x)=x+\alpha=x-\alpha$，定义 $F$ 上的
+RS $(2,3)$ 码，其最小距离为 $2$。共有 $4^2=16$ 个码字。例如编码消息 $(\alpha,\beta)$：
+\[
+\begin{aligned}
+(\alpha,\beta)
+&\longmapsto\alpha+\beta x\\
+&\longmapsto(\alpha+\beta x)(x+\alpha)\\
+&=\alpha^2+(\alpha\beta+\alpha)x+\beta x^2\\
+&=\beta+\beta x+\beta x^2
+\longmapsto(\beta,\beta,\beta).
+\end{aligned}
+\]
+
+全部十六个码字列于下表：
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+$(0,0,0)$&$(\alpha,1,0)$&$(0,\alpha,1)$&$(\alpha,\beta,1)$\\
+$(\beta,\alpha,0)$&$(0,\beta,\alpha)$&$(\beta,1,\alpha)$&$(1,1,1)$\\
+$(1,\beta,0)$&$(0,1,\beta)$&$(1,\alpha,\beta)$&$(\alpha,\alpha,\alpha)$\\
+$(\beta,0,1)$&$(\alpha,0,\beta)$&$(1,0,\alpha)$&$(\beta,\beta,\beta)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tnote{原书此表最后一行第二个码字误印为 $(\alpha,\beta,1)$，与第一行第四个重复；原应为 $(\alpha,0,\beta)$。可由编码公式
+$(a,b)\mapsto(\alpha a,a+\alpha b,b)$ 独立枚举 $F^2$ 的全部 $16$ 个输入，确认修订值正确。}
+
+\statement{例 7.2.4} 取 $F=\mathbb Z_5$，以 $\alpha=2$ 为本原元。生成多项式
+\[
+g(x)=(x-2)(x-4)=x^2+4x+3
+\]
+定义 $F$ 上的 RS $(2,4)$ 码，最小距离为 $3$。码共有
+$5^2=25$ 个码字，其中包括
+\[
+(3\,4\,1\,0),\quad(2\,1\,4\,0),\quad
+(1\,3\,2\,0),\quad(0\,3\,4\,1),\quad
+(1\,1\,1\,1),\ \ldots.
+\]
+
+里德—所罗门码是最优码的重要例子。先证明以下一般上界。
+
+\statement{定理 7.2.5（Singleton 界）} 若 $C$ 是域 $F$ 上的信息维数
+$m$ 满足 $1\le m\le n$ 的线性 $(m,n)$ 码，则
+\[
+d_{\min}(C)\le n-m+1.
+\]
+
+\proofzh 根据定理 7.1.7 的系统化构造（对非二元域也成立），可以选取与 $C$ 等价的系统线性码，码距不变。它的生成矩阵为 $[I_m\mid A]$，第一行码字
+$\mathbf g_1=E(\mathbf e_1)$
+恰有一个非零信息符号，且最多还有 $n-m$ 个非零校验符号，所以
+\[
+d_{\min}(C)
+=\operatorname{wt}_{\min}(C)
+\le\operatorname{wt}(\mathbf g_1)
+\le n-m+1.
+\]
+\qedzh
+\tnote{原书直接把任意线性码的码字 $E(\mathbf e_1)$ 说成“恰有一个非零信息符号”，这一性质需要\emph{系统码}的前提。这里先通过与系统码等价的构造得到同一界。}
+
+\statement{定理 7.2.6} 每个 里德—所罗门 $(m,n)$ 码均达到 Singleton 界，即
+\[
+d_{\min}(C)=n-m+1.
+\]
+
+\proofzh 对生成多项式
+$g(x)=(x-\alpha)\cdots(x-\alpha^{d-1})$，
+定理 7.2.4 保证
+$d_{\min}(C)\ge d$。由于
+$\deg g=d-1$，所以
+$n-m=d-1$，得到
+$d_{\min}(C)\ge n-m+1$。
+另一方面 Singleton 界给出
+$d_{\min}(C)\le n-m+1$。因此等号成立。\qedzh
+
+前面说过，还可从 RS 码构造优良的二元码。设 $F$ 有 $2^r$ 个元素，
+$n=2^r-1$。域 $F$ 是 $\mathbb Z_2$ 上的 $r$ 维向量空间，因此每个域元素可写成长度为 $r$ 的二元元组。先在 $F$ 上构造 RS $(m,n)$ 码，再将每个码字符号替换为其对应的二元 $r$ 元组，便得到二元 $(rm,rn)$ 码。
+
+这样的码善于处理\textbf{突发错误}：几个错误集中发生在相邻位置时，往往仅影响 RS 码字中的少量域元素，因此可以纠正。CD 播放器曾使用此类编码，因为光盘表面的微小缺陷可能造成连续的符号错误。由此可见，码的选择应取决于错误模型：错误随机独立时与错误高度相关、以突发方式出现时，可能适用不同的码。
+
+\statement{例 7.2.5} 仍考虑例 7.2.3，选取基
+$\{1,\alpha\}$，域中元素与二元元组对应为
+\[
+0\mapsto00,\quad
+1\mapsto10,\quad
+\alpha\mapsto01,\quad
+\beta=\alpha^2\mapsto11.
+\]
+从相应四元域 $(2,3)$ 码得到二元 $(4,6)$ 码。其十六个码字为
+\[
+\begin{array}{llll}
+000000&011000&000110&011110\\
+110100&001101&111001&101010\\
+101100&001011&100111&010101\\
+110010&010011&100001&111111
+\end{array}
+\]
+\tnote{此表将 $16$ 个四元域码字逐个按基 $\{1,\alpha\}$ 展开。原书表中有重复项并遗漏相应码字；上表所列十六个二元码字互不相同。}
+
+\statement{例 7.2.6} 在 Irving S. Reed 与 Gustave Solomon 于 1960 年发表的最初论文中，码字也可以定义成低次数多项式在若干点的取值，因此称为\textbf{RS 取值码}。
+
+设 $F=\mathrm{GF}(q)$，选取码长 $n$ 和消息维数 $k$，
+满足
+\[
+1\le k\le n\le q-1,
+\]
+再取互不相同的
+$\beta_1,\ldots,\beta_n\in F$。将消息
+$\mathbf a=(a_0,\ldots,a_{k-1})$
+看作次数小于 $k$ 的多项式
+\[
+a(x)=a_0+a_1x+\cdots+a_{k-1}x^{k-1}
+\]
+并定义编码
+\begin{equation}
+E(\mathbf a)
+=\bigl(a(\beta_1),\ldots,a(\beta_n)\bigr).
+\tag{7.10}
+\end{equation}
+通常取 $n=q-1$、$\beta_i=\alpha^i$。
+
+\statement{习题 7.2.1} 证明式 (7.10) 定义的编码函数 $E$ 是线性映射。
+
+码字第 $i$ 个位置为零，当且仅当
+$a(\beta_i)=0$，即 $\beta_i$ 是多项式 $a(x)$ 的根。由于 $\deg a\le k-1$，由命题 5.1.3，非零 $a$ 在域中最多有 $k-1$ 个根，所以非零码字最多有 $k-1$ 个零坐标，重量至少为 $n-k+1$。码为线性码，因此最小距离至少为 $n-k+1$；再由 Singleton 界，最小距离必恰为
+\[
+d_{\min}=n-k+1.
+\]
+
+在通常的全长取值点与参数对应下，
+可以证明此取值码与上述 BCH 构造的 RS 码等价。
+由拉格朗日插值定理，任取 $k$ 个\emph{互异位置}
+上无差错的取值，就能恢复次数小于 $k$ 的原多项式。
+若漏掉 $k\le n$，例如在 $n$ 个取值点上取
+非零多项式 $\prod_{i=1}^{n}(x-\beta_i)$，
+它在全部 $n$ 个位置都取零，却与零多项式不同，
+编码函数就不再单射；因此 $k\le n$ 是必要条件。
+\tnote{原书对RS取值码给定 $n\le q-1$，却没有
+明确要求消息维数 $1\le k\le n$。
+原文关于编码为线性单射、最小码距
+$n-k+1$ 以及用 $k$ 个点插值的结论均以此为前提。
+因此定义必须限定 $1\le k\le n\le q-1$，否则编码可能不是单射。}
+
+然而，在收到消息时，不知道哪些坐标已经出错；一种方法是反复插值、比较多项式出现的次数，但实际还有更高效的 RS 解码算法。
+
+\subsubsection*{习题（第 7.2.2 节）}
+\begin{enumerate}
+\item 按下列步骤使用域
+$F=\mathbb Z_3[x]/(x^2+2x+2)$
+构造长度 $n=8$、最小距离至少为 $4$ 的三元 BCH 码：
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\alpha=x$ 是 $F$ 的本原元，建立其幂表；
+\item 证明 $\alpha,\alpha^2,\alpha^3$ 在 $\mathbb Z_3$ 上的最小零化多项式分别是
+\[
+m_1(x)=x^2+2x+2,\qquad
+m_2(x)=x^2+1,\qquad
+m_3(x)=x^2+2x+2;
+\]
+\item 求生成多项式 $g(x)$；
+\item 求信息符号数；
+\item 求生成矩阵 $G$。
+\end{enumerate}
+\item[$2^\circ$.] 求能纠正两个错误的三元 BCH $(17,26)$ 码的生成多项式。
+\item[$3^\circ$.] 求 RS 取值码的生成多项式。\tnote{本题原印未指定取值点、域大小、消息维数与选取的坐标/多项式码同构，所以“生成多项式”并无唯一确定答案；应理解为在题目允许选定的一个具体 RS 取值码中给出对应生成多项式。}
+\end{enumerate}
+% --- END ORIGINAL ch7_2_2.tex ---
+
+% --- END SOURCE ch7_2.tex ---
+
+% --- BEGIN SOURCE ch7_3.tex ---
+% Legacy chapter-part Git blob SHA: f25d3dd4939708197215cb6f543bb7c26bdc4b13
+% 第七章ch7_3.tex：沿原main.tex先后顺序保留原版数学正文。
+% Original Git blob ch7_3_1.tex: 5380de2f537476a2dbd235dcc5ceef8d54b246ea
+% --- BEGIN ORIGINAL ch7_3_1.tex ---
+% 原著印刷正文第227—230页，PDF 第238—241页。
+\section{数字指纹码}
+
+宽带网络日益普及、计算能力与存储容量迅速增长，推动数字经济形成了全球性的内容与知识产权交易市场。但如果缺乏合适的保护手段，盗版也可能损害这一市场的运行。
+
+在电子环境中管理知识产权并不简单。一方面，内容所有者希望把作品出售给付费客户；另一方面，他们希望防止客户在此后非法分发内容。保护方法很多，其中一种是近年发展起来的\textbf{数字指纹码}，它利用组合与代数方法追踪非法复制的数据。其基本思想是：在软件、音乐或电影等产品中嵌入一个码字，使非法复制品携带能够追溯来源的信息。
+
+例如付费电视的广播信号一般经过加密，解密密钥只发给付费订户。如果发现非法解码器，就需要识别其密钥的来源。数字视频、文档和程序中的水印早已有应用；但是要防止多个恶意用户\emph{串通}，仍需要专门设计的指纹码。本节主要依据 Boneh 与 Shaw 的开创性论文 [5]，以及 Staddon、Stinson 与 Wei 的论文 [6]。\footnote{原书脚注说明：数字指纹（fingerprinting）与水印（watermarking）的术语区别，在相关文献中仍有争论。}
+
+\subsection{数字指纹的基础}
+
+可用多种办法将识别用户的码字嵌入通常以文件形式存在的数字内容。出售给用户的一份文件由一个特定向量
+$\mathbf x=(x_1,\ldots,x_n)\in\mathbb Z_q^n$
+描述，这个向量就是该副本的\textbf{指纹}。可以使用
+$C\subseteq\mathbb Z_q^n$
+作为可用指纹集合，称为\textbf{数字指纹码}（或水印码）。
+\tnote{这里 $\mathbb Z_q$ 只是 $q$ 种符号组成的字母表，不必是域；当 $q$ 为合数时不能把模 $q$ 整数环误称为域。}
+
+恶意用户联盟可能通过比较不同版本的文件（例如使用
+\texttt{diff} 命令）找出它们在何处不同，由此识别部分嵌入的指纹位置。由于这些位置在用户副本间有差别，联盟能发现某些指纹符号，但未必发现全部符号。联盟可能修改找到的位置，试图生成看起来属于其他某个用户、或者尚未出售的合法副本的指纹，以此诬陷无辜用户。
+
+内容所有者希望能识别制作盗版副本的联盟中至少一人，最基本的要求是不允许恶意联盟制造出某个无辜用户的完整合法指纹。不过必须假设串通联盟的人数不太多，这与纠错码只能保证处理有限数目的传输错误类似。
+
+下面引入形式定义。
+
+\statement{定义 7.3.1} 设 $X\subseteq\mathbb Z_q^n$。对位置
+$i$，定义\textbf{坐标投影}
+\[
+P_i(X)=\bigcup_{\mathbf x\in X}\{x_i\}.
+\]
+它就是 $X$ 中所有向量在第 $i$ 个位置可能出现的符号集合。
+
+\statement{例 7.3.1} 设
+\[
+X=\{\mathbf x,\mathbf y,\mathbf z\},\quad
+\mathbf x=(0\,1\,2\,3),\quad
+\mathbf y=(0\,0\,2\,2),\quad
+\mathbf z=(0\,1\,3\,1).
+\]
+则
+\[
+P_1(X)=\{0\},\quad
+P_2(X)=\{0,1\},\quad
+P_3(X)=\{2,3\},\quad
+P_4(X)=\{1,2,3\}.
+\]
+
+\statement{定义 7.3.2} 集合 $X$ 的\textbf{包络}定义为
+\[
+\operatorname{desc}(X)
+=\{\mathbf y\in\mathbb Z_q^n:
+y_i\in P_i(X)\text{ 对所有 }i\text{ 成立}\}.
+\]
+包络中的元素称为 $X$ 的\textbf{后代}，而 $X$ 中的元素称为它们的\textbf{亲本}。显然
+$X\subseteq\operatorname{desc}(X)$。
+
+后代向量的每个坐标都取自某个亲本，但不同位置可以来自不同亲本。例如在例 7.3.1 中，
+$(0\,0\,3\,3)\in\operatorname{desc}(X)$，
+而 $(0\,2\,2\,2)$ 则不属于包络。
+
+\statement{定义 7.3.3} 对正整数 $w$，定义\textbf{限制包络}
+\[
+\operatorname{desc}_w(X)
+=\bigcup_{\substack{Y\subseteq X\\|Y|=w}}
+\operatorname{desc}(Y).
+\]
+它由 $X$ 的全部 $w$ 元子集所能生成的后代组成。
+
+\statement{例 7.3.2} 设
+\[
+X=\{\mathbf x,\mathbf y,\mathbf z\},\quad
+\mathbf x=(1\,0\,0),\
+\mathbf y=(0\,1\,0),\
+\mathbf z=(0\,0\,1).
+\]
+那么全部三位二元向量都是 $X$ 的后代，即
+$\operatorname{desc}(X)=\mathbb Z_2^3$。但
+$(1\,1\,1)\notin\operatorname{desc}_2(X)$。
+
+\statement{例 7.3.3} 设指纹码 $C\subseteq\mathbb Z_4^4$ 由下列六个码字组成：
+\[
+\begin{array}{lll}
+\mathbf u=(0\,1\,2\,3),&
+\mathbf v=(1\,2\,3\,0),&
+\mathbf w=(2\,3\,0\,1),\\
+\mathbf x=(3\,0\,1\,2),&
+\mathbf y=(0\,0\,0\,0),&
+\mathbf z=(1\,1\,1\,1).
+\end{array}
+\]
+三人联盟
+$X=\{\mathbf v,\mathbf y,\mathbf z\}$
+可以生成后代
+$\mathbf s=(0\,2\,1\,1)$，但不能生成
+$\mathbf t=(2\,0\,1\,1)$。并且
+\[
+\mathbf s\in\operatorname{desc}_3(X),
+\qquad
+\mathbf s\notin\operatorname{desc}_2(C).
+\]
+说明最后一项：要由两个码字产生 $\mathbf s$，为取得第一个坐标 $0$，至少一个必须是 $\mathbf u$ 或 $\mathbf y$。但是这两者的第二坐标都不是 $2$，因此第二个码字只能是 $\mathbf v$。而
+$\mathbf v$ 分别与 $\mathbf u$、$\mathbf y$ 组成的两个候选对，其第四坐标均无法提供 $\mathbf s$ 所需的 $1$。所以任何两人联盟都不能生成 $\mathbf s$。
+
+\subsubsection*{习题（第 7.3.1 节）}
+\begin{enumerate}
+\item 设 $X=\{\mathbf x_1,\mathbf x_2,\mathbf x_3\}$，其中
+\[
+\begin{aligned}
+\mathbf x_1&=(1\,1\,1\,0\,0\,0\,2\,2\,2),\\
+\mathbf x_2&=(1\,1\,2\,2\,0\,0\,1\,1\,2),\\
+\mathbf x_3&=(1\,2\,2\,0\,2\,0\,1\,2\,0).
+\end{aligned}
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $P_i(X)$（$i=1,2,3$）；
+\item 求包络 $\operatorname{desc}(X)$ 的元素数；
+\item 写出一个属于 $\operatorname{desc}_2(X)$、却不能唯一识别其亲本的向量。
+\end{enumerate}
+\item 举例说明：存在 $|X|>1$ 的向量集合，满足
+$\operatorname{desc}(X)=X$。
+\item 设
+$X=\{\mathbf x_1,\ldots,\mathbf x_s\}$，
+$|P_i(X)|=m_i$（$i=1,\ldots,n$）。证明
+\[
+|\operatorname{desc}(X)|=m_1\cdots m_n.
+\]
+\tnote{原书最后一题将 $P_i(X)$ 与其基数混用，写成 $P_i(X)=m_i$。译稿明确为 $|P_i(X)|=m_i$。}
+\end{enumerate}
+% --- END ORIGINAL ch7_3_1.tex ---
+% Original Git blob ch7_3_2.tex: 7b1d9b8335d404e725f82b59ae0609079ee99c11
+% --- BEGIN ORIGINAL ch7_3_2.tex ---
+% 原著印刷正文第230—231页；PDF第241—242页。
+\subsection{防诬陷码}
+
+一个自然目标是防止恶意用户联盟制造无辜用户的合法指纹，从而诬陷他人。类似于纠错码只能纠正有限多个错误，指纹码只能对人数适当受限的联盟提供这种保护。
+
+\statement{定义 7.3.4} 如果对任意
+$X\subseteq C$ 且 $|X|\le w$，都有
+\[
+\operatorname{desc}(X)\cap C=X,
+\]
+则称 $C$ 为\textbf{$w$-防诬陷码}（$w$-frameproof code，简写为 $w$-FP 码）。
+
+也就是说，在一个 $w$-FP 码中，人数不超过 $w$ 的用户联盟无法产生不属于该联盟的其他用户的完整合法指纹。
+
+\statement{例 7.3.4} 由 $\mathbb Z_q^n$ 中 $n$ 个标准基向量组成的码
+\[
+C=\{\mathbf e_1,\ldots,\mathbf e_n\},\qquad
+\mathbf e_1=(1\,0\,\cdots\,0),\quad
+\mathbf e_2=(0\,1\,\cdots\,0),\quad\ldots,\quad
+\mathbf e_n=(0\,0\,\cdots\,1)
+\]
+对任意 $w=1,\ldots,n$ 都是 $w$-FP 码。因为若某个
+$\mathbf e_j$ 不在联盟 $X$ 中，则联盟所有成员的第 $j$ 个坐标均为 $0$，不可能由它们产生第 $j$ 坐标为 $1$ 的 $\mathbf e_j$。
+
+\statement{例 7.3.5} 例 7.3.3 的六元素指纹码是一个 $3$-FP 码。前四个码字中的每一个，都有某个位置的坐标为 $3$，其他五个码字在该位置均不为 $3$，故任何不包含该码字的联盟都不可能将其诬陷。
+
+同样，最后两个码字 $\mathbf y=(0\,0\,0\,0)$ 与
+$\mathbf z=(1\,1\,1\,1)$ 也不能由至多三个不包含它们的码字生成：要从前四个码字中分别取得每个位置的 $0$ 或 $1$，需要四个不同的码字。
+
+下面定义一个证明中常用的函数。对长度为 $n$ 的两个词 $\mathbf u,\mathbf v$，令
+\[
+I(\mathbf u,\mathbf v)=n-d(\mathbf u,\mathbf v).
+\]
+它等于两词\textbf{对应坐标相等}的位置数。和纠错码一样，指纹码的最小距离
+$d_{\min}(C)$ 也是关键参数。
+
+\statement{定理 7.3.1} 设 $C$ 为长度 $n$ 的数字指纹码。若
+\[
+d_{\min}(C)>n\left(1-\frac1w\right),
+\]
+则 $C$ 是 $w$-防诬陷码。
+
+\proofzh 反设至多 $w$ 人的联盟
+$X=\{\mathbf x_1,\ldots,\mathbf x_s\}$（$s\le w$）
+能产生无辜用户的码字
+$\mathbf y\in C\setminus X$，
+即 $\mathbf y\in\operatorname{desc}(X)$。
+
+由最小距离假设，对所有 $i$，
+\[
+I(\mathbf y,\mathbf x_i)
+=n-d(\mathbf y,\mathbf x_i)
+<\frac nw.
+\]
+因而 $\mathbf y$ 与每位联盟成员相同的坐标少于 $n/w$ 个。把这些相同坐标的集合取并，其大小严格小于
+$s(n/w)\le n$。所以至少有一个位置 $j$ 满足：
+$y_j$ 与全部 $x_{ij}$ 均不同，即
+$y_j\notin P_j(X)$。
+这与 $\mathbf y$ 是 $X$ 的后代矛盾。\qedzh
+
+\subsubsection*{习题（第 7.3.2 节）}
+设
+$C\subseteq\{1,2,3\}^6$ 由下列六个码字构成：
+\[
+\begin{aligned}
+\mathbf c_1&=(1\,1\,1\,1\,1\,1),&
+\mathbf c_2&=(2\,2\,2\,2\,2\,2),\\
+\mathbf c_3&=(3\,3\,3\,3\,3\,3),&
+\mathbf c_4&=(1\,2\,3\,1\,2\,3),\\
+\mathbf c_5&=(2\,3\,1\,2\,3\,1),&
+\mathbf c_6&=(3\,1\,2\,3\,1\,2).
+\end{aligned}
+\]
+\begin{enumerate}
+\item 求码的最小距离。
+\item 证明它是一个 $2$-防诬陷码。
+\end{enumerate}
+% --- END ORIGINAL ch7_3_2.tex ---
+% Original Git blob ch7_3_3.tex: 58b119504c67e3f2c102dd74f4e83d46eb95afda
+% --- BEGIN ORIGINAL ch7_3_3.tex ---
+% 原著印刷正文第231—234页；PDF物理第242—245页。
+\subsection{具有可识别亲本性质的码}
+
+\statement{定义 7.3.5} 若对任意
+$\mathbf x\in\operatorname{desc}_w(C)$，所有能够生成 $\mathbf x$、人数不超过 $w$ 的联盟组成的集合族
+\begin{equation}
+\bigl\{X\subseteq C:\ |X|\le w,\
+\mathbf x\in\operatorname{desc}(X)\bigr\}
+\tag{7.11}
+\end{equation}
+具有非空交集，就称 $C$ 具有\textbf{$w$ 阶可识别亲本性质}（identifiable parent property），简称
+\textbf{$w$-IPP 码}。
+
+换言之，对 $w$-IPP 码的任意后代 $\mathbf x$，所有可能生成它的联盟都至少有一名共同成员；因此总能识别至少一名实际参与制作盗版的用户。
+
+当 $1\le w\le |C|$ 时，$w$-IPP 性质强于 $w$-防诬陷性质。
+
+\statement{命题 7.3.1} 设 $1\le w\le |C|$。任意 $w$-IPP 码都是 $w$-FP 码。
+
+\proofzh 反设存在一个非空联盟 $X\subseteq C$，$|X|\le w$，
+以及一个码字 $\mathbf c\in C\setminus X$，使
+$\mathbf c\in\operatorname{desc}(X)$。
+因为 $|C|\ge w$，可选出包含 $\mathbf c$、恰有 $w$ 个码字的集合
+$Y\subseteq C$，于是
+\[
+\mathbf c\in\operatorname{desc}(Y)
+\subseteq\operatorname{desc}_w(C).
+\]
+对后代 $\mathbf c$ 考察式 (7.11) 的联盟族，其中同时包含
+$X$ 与单人联盟 $\{\mathbf c\}$。这两个联盟不相交，故该族交集为空，
+与 $w$-IPP 性质矛盾。\qedzh
+
+\tnote{此处的 $|C|\ge w$ 条件不可略去。原书的限制包络
+$\operatorname{desc}_w(C)$ 只使用恰好 $w$ 个码字的联盟；若
+$w>|C|$，该集合为空，IPP 的全称条件因而自动满足，
+却不能推出 FP。例如
+$C=\{\texttt{00},\texttt{01},\texttt{10}\}$、$w=4$，
+按原定义具有 $4$-IPP 性质，但
+$\texttt{00}\in
+\operatorname{desc}(\{\texttt{01},\texttt{10}\})$，
+故不具有 $4$-FP 性质。}
+
+下面是原书给出的一个非平凡 $2$-IPP 码候选例子。
+
+\statement{例 7.3.6} 原书声称以下码具有 $2$ 阶可识别亲本性质，并称它借助 Reed--Solomon 码构造：
+\[
+\begin{array}{rl@{\qquad}rl}
+\mathbf c_1=(1\,1\,1\,1\,1),&
+\mathbf c_2=(1\,2\,2\,2\,2),&
+\mathbf c_3=(1\,3\,3\,3\,3),&
+\mathbf c_4=(1\,4\,4\,4\,4),\\
+\mathbf c_5=(2\,1\,2\,3\,4),&
+\mathbf c_6=(2\,2\,1\,4\,3),&
+\mathbf c_7=(2\,3\,1\,4\,2),&
+\mathbf c_8=(2\,4\,3\,2\,1),\\
+\mathbf c_9=(3\,1\,4\,2\,3),&
+\mathbf c_{10}=(3\,2\,3\,1\,4),&
+\mathbf c_{11}=(3\,3\,2\,4\,1),&
+\mathbf c_{12}=(3\,4\,1\,3\,2),\\
+\mathbf c_{13}=(3\,4\,1\,3\,2),&
+\mathbf c_{14}=(4\,2\,4\,3\,1),&
+\mathbf c_{15}=(4\,4\,2\,1\,3).&
+\end{array}
+\]
+\textbf{原书对此码的结论不成立。}
+原印把上表称为最小距离为 $4$ 的 $2$-IPP 码；
+然而第 $12$、$13$ 行完全相同，
+故十五行至多给出十四个不同码字。
+此外，
+\[
+d(\mathbf c_6,\mathbf c_7)
+=d\bigl((2,2,1,4,3),(2,3,1,4,2)\bigr)=2,
+\]
+与宣称的最小距离 $4$ 矛盾。
+
+更直接地，构造后代
+\[
+\mathbf u=(2,1,1,4,3).
+\]
+逐坐标可见
+\[
+\begin{split}
+\mathbf u&\in
+\operatorname{desc}(\{\mathbf c_1,\mathbf c_6\}),\\
+\mathbf u&\in
+\operatorname{desc}(\{\mathbf c_7,\mathbf c_9\}).
+\end{split}
+\]
+这两个二人联盟不相交，
+因此式 (7.11) 对 $\mathbf u$ 的全部可能亲本集合
+\emph{没有公共码字}，严格否定了 $2$-IPP 性质。
+所以该表只能作为\emph{原著错误数据的反例}，
+不能作为定理 7.3.3 的应用实例；
+本书第 7.3.3 节末的
+$\mathbb Z_{17}$ 上 $(4,16)$ Reed--Solomon 习题
+则给出了满足距离充分条件的真正 $2$-IPP 码。
+
+\tnote{本例忠实保留原著所列十五行数据，便于逐项复核，
+但必须与经严格证明的构造区分。
+重复码字、最小距离为 $2$ 以及两组不相交亲本产生同一后代，
+分别足以说明原书相应数值与性质断言有误。
+缺乏原作者勘误数据时，不应擅自替换表中某一行。}
+
+具有可识别亲本性质的码，通常需要较大的字母表，而二元字母表最为不利。
+
+\statement{命题 7.3.2} 不存在码字数
+$|C|\ge3$ 的二元 $2$-IPP 码。
+
+\proofzh 反设 $\mathbf x,\mathbf y,\mathbf z\in C$ 是三个不同码字。对每个坐标 $i$，在
+$x_i,y_i,z_i$ 三个二元符号中必有一个占多数（至少出现两次）。定义向量 $\mathbf u$，使 $u_i$ 等于这一多数符号。这样，$\mathbf u$ 的每个坐标都可以由
+$\{\mathbf x,\mathbf y\}$、
+$\{\mathbf x,\mathbf z\}$、
+$\{\mathbf y,\mathbf z\}$
+中的任意一对提供，所以
+\[
+\mathbf u\in
+\operatorname{desc}(\{\mathbf x,\mathbf y\})
+\cap\operatorname{desc}(\{\mathbf x,\mathbf z\})
+\cap\operatorname{desc}(\{\mathbf y,\mathbf z\}).
+\]
+但三对亲本集合的交为空，与 $2$-IPP 性质矛盾。\qedzh
+
+对较大字母表的推广见本节习题 1。虽然 $w$-IPP 性质难以直接检查，却存在一个更强、较易检验的性质。
+
+\statement{定义 7.3.6} 若对任意
+$\mathbf y\in\operatorname{desc}_w(C)$，
+一旦有 $|X|=w$ 且
+$\mathbf y\in\operatorname{desc}(X)$，就存在某个
+$\mathbf x\in X$，使
+\[
+d(\mathbf y,\mathbf x)<d(\mathbf y,\mathbf z)
+\quad\text{对全部 }\mathbf z\in C\setminus X
+\]
+成立，则称 $C$ 为\textbf{$w$-可追踪码}
+（$w$-traceable code，简称 $w$-TA 码）。
+
+在这种码中，可以通过\emph{最近邻}原则选择与盗版指纹汉明距离最小的码字，从而识别至少一名亲本；这一追踪规则本身不依赖概率信道，不能在未指定信道模型时直接称作最大似然译码。
+
+\statement{命题 7.3.3} 设 $C$ 是 $w$-TA 码，且
+$\mathbf y\in\operatorname{desc}(X)$，
+$X\subseteq C$、$|X|=w$。令
+$\mathbf x_1,\ldots,\mathbf x_s$ 是所有与 $\mathbf y$ 距离达到全码最小值的码字，则
+\[
+\{\mathbf x_1,\ldots,\mathbf x_s\}\subseteq X.
+\]
+
+\proofzh 若某个达到全局最小距离的 $\mathbf x_i$ 不属于 $X$，可追踪性要求存在 $\mathbf x\in X$，使
+$d(\mathbf y,\mathbf x)<d(\mathbf y,\mathbf x_i)$，与 $\mathbf x_i$ 的最小性矛盾。\qedzh
+
+还需要一个简单引理。
+
+\statement{引理 7.3.1} 设
+$X=\{\mathbf x_1,\ldots,\mathbf x_w\}$，
+$\mathbf y\in\operatorname{desc}(X)$。则至少存在一个 $i$，使
+\[
+I(\mathbf x_i,\mathbf y)\ge\frac nw.
+\]
+
+\proofzh 因为 $\mathbf y$ 的每个坐标都与某个亲本在对应位置相同，所以
+\[
+\sum_{i=1}^{w}I(\mathbf x_i,\mathbf y)\ge n.
+\]
+若每一项均小于 $n/w$，其和就小于 $n$，矛盾。\qedzh
+
+\statement{定理 7.3.2} 若 $|C|>w$，则任意按定义 7.3.6 满足 $w$-TA 性质的码 $C$，也具有 $w$-IPP 性质。
+
+\proofzh 取任意
+$\mathbf y\in\operatorname{desc}_w(C)$，并在全体码字中选取与
+$\mathbf y$ 距离最小的一个码字 $\mathbf z$。考察任意能够生成
+$\mathbf y$ 的联盟 $X\subseteq C$，其中 $1\le |X|\le w$。
+反设 $\mathbf z\notin X$。由于 $|C|>w$，
+可以从 $C\setminus\{\mathbf z\}$ 中选出一个含 $X$、恰有
+$w$ 个码字的联盟 $X'$。显然
+$\mathbf y\in\operatorname{desc}(X')$，而
+$\mathbf z\notin X'$。由 $w$-TA 性质，存在
+$\mathbf x\in X'$，使
+\[
+d(\mathbf y,\mathbf x)<d(\mathbf y,\mathbf z),
+\]
+这与 $\mathbf z$ 的全局最小距离选择矛盾。因此
+$\mathbf z\in X$。由于 $X$ 是任意可生成
+$\mathbf y$ 的人数不超过 $w$ 的联盟，所有这类联盟都包含
+$\mathbf z$，从而具有非空交集。故 $C$ 为 $w$-IPP 码。\qedzh
+
+\tnote{请注意定义中的量词差别：$w$-TA 条件仅考察恰好 $w$ 个亲本的联盟，而 $w$-IPP 要求所有不超过 $w$ 个亲本的联盟具有共同成员。若不要求 $|C|>w$，上述一般推论未必成立。例如取 $w=3$、
+$C=\{\texttt{00},\texttt{01},\texttt{10}\}$：唯一的三人联盟是 $C$ 本身，没有联盟外码字，故按定义 7.3.6 它满足 $3$-TA；但
+$\texttt{00}$ 既由 $\{\texttt{00}\}$ 产生，也属于
+$\operatorname{desc}(\{\texttt{01},\texttt{10}\})$，两联盟不相交，因此不是 $3$-IPP 码。若将追踪性质改为对所有 $1\le |X|\le w$ 的联盟定义，则无需另加 $|C|>w$ 条件。}
+
+下面给出一个由最小距离保障可追踪性的充分条件。
+
+\statement{定理 7.3.3} 设 $C$ 为长度为 $n$ 的码，满足
+\[
+d_{\min}(C)>n\left(1-\frac1{w^2}\right).
+\]
+则 $C$ 是 $w$-TA 码，并且具有 $w$-IPP 性质。
+
+\proofzh 设 $X=\{\mathbf x_1,\ldots,\mathbf x_w\}\subseteq C$，任取
+$\mathbf z\in C\setminus X$。由距离条件，对每个 $i$，
+\[
+I(\mathbf z,\mathbf x_i)
+=n-d(\mathbf z,\mathbf x_i)<\frac n{w^2}.
+\]
+定义
+\[
+J(\mathbf z,X)
+=\{j:z_j\in P_j(X)\}.
+\]
+凡 $\mathbf z$ 在位置 $j$ 可以从联盟中得到该坐标的情形，必有某个
+$\mathbf x_i$ 与其第 $j$ 坐标相同。因此
+\begin{equation}
+|J(\mathbf z,X)|
+\le\sum_{i=1}^{w}I(\mathbf z,\mathbf x_i)
+< w\cdot\frac n{w^2}=\frac nw.
+\tag{7.12}
+\end{equation}
+
+另一方面，对任意后代
+$\mathbf y\in\operatorname{desc}(X)$，由引理 7.3.1，存在一个
+$\mathbf x_i\in X$，使
+\[
+I(\mathbf x_i,\mathbf y)\ge\frac nw,
+\quad\text{故}\quad
+d(\mathbf x_i,\mathbf y)\le n-\frac nw.
+\]
+但对每个外部码字 $\mathbf z\in C\setminus X$，
+\[
+I(\mathbf z,\mathbf y)\le|J(\mathbf z,X)|<\frac nw,
+\]
+即
+$d(\mathbf z,\mathbf y)>n-n/w$。于是至少一个联盟成员与后代的距离严格小于所有联盟外码字，满足可追踪性。
+
+为独立证明对\emph{人数不超过} $w$ 的联盟同样具有
+IPP 性质，设 $X\subseteq C$、$1\le t=|X|\le w$，
+$\mathbf y\in\operatorname{desc}(X)$。
+对每个 $\mathbf z\in C\setminus X$，前述距离条件给出
+\[
+I(\mathbf z,\mathbf y)
+\le \sum_{\mathbf x\in X}I(\mathbf z,\mathbf x)
+<\frac{tn}{w^2}\le\frac nw.
+\]
+另一方面，至少有一个 $\mathbf x\in X$ 满足
+\[
+I(\mathbf x,\mathbf y)\ge\frac nt\ge\frac nw.
+\]
+因此\emph{每个}联盟外码字都不是全码最近码字：总能在联盟内部找到距离更小的码字。任选一个与 $\mathbf y$ 的距离在全码中最小的码字，它就必须属于所有能够生成 $\mathbf y$、人数不超过 $w$ 的联盟。故这些联盟交集非空，$C$ 具有 $w$-IPP 性质。这个直接论证也覆盖
+$|C|\le w$ 时定义 7.3.6 的恰好 $w$ 人追踪条件可能为空的情形。\qedzh
+
+此条件通常只对字母表较大的指纹码较为有效。
+
+\subsubsection*{习题（第 7.3.3 节）}
+\begin{enumerate}
+\item 设字母表的元素数为 $q$。证明：当
+$|C|>w\ge q$ 时，不存在 $w$-IPP 码 $C$。
+\item 使用 $\mathbb Z_{17}$ 上长度为 $16$、最小距离为 $13$ 的 Reed--Solomon 码，说明存在一个含
+$83521$ 个码字、具有 $2$ 阶可识别亲本性质的数字指纹码。\tnote{数值 $83521=17^4$，因此本题使用的是维数 $4$ 的 RS $(4,16)$ 码。由 Singleton 界其最小距离为 $16-4+1=13$，且
+$13>16(1-1/2^2)=12$，所以定理 7.3.3 的条件确实成立。}
+\end{enumerate}
+% --- END ORIGINAL ch7_3_3.tex ---
+
+% --- END SOURCE ch7_3.tex ---

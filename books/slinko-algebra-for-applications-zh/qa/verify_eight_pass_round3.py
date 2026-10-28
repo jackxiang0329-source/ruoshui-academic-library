@@ -18,6 +18,7 @@ from __future__ import annotations
 from itertools import permutations, product
 from math import factorial, gcd, isqrt, lcm
 from pathlib import Path
+from merged_tex import from_chapters
 
 BOOK = Path(__file__).resolve().parents[1]
 START, END = 95, 141
@@ -191,7 +192,7 @@ def check_figures_and_examples() -> None:
 
 def check_sources() -> None:
     def read(n: str) -> str:
-        return (BOOK/"chapters"/n).read_text(encoding="utf8")
+        return from_chapters(BOOK, n)
     a = read("ch3_1_5.tex")
     b = read("ch3_1_6.tex")
     c = read("ch3_2_1.tex")

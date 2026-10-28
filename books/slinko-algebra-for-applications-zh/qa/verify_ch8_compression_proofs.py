@@ -16,6 +16,7 @@ from functools import lru_cache
 from itertools import combinations, product
 from math import comb
 from pathlib import Path
+from merged_tex import from_chapters
 import heapq
 
 BOOK = Path(__file__).resolve().parents[1]
@@ -178,7 +179,7 @@ def check_math() -> None:
 
 def check_sources() -> None:
     def read(ch: str) -> str:
-        return (BOOK / "chapters" / ch).read_text(encoding="utf-8")
+        return from_chapters(BOOK, ch)
 
     a = read("ch8_2_2.tex")
     assert r"\le d\log_2n" in a

@@ -5,9 +5,27 @@ The original text remains inside explicitly named comment markers; tests can
 still read and validate precisely the old source slice, not just a whole book.
 """
 from pathlib import Path
+import hashlib
 import re
 
 MERGED = {
+    "ch9_2.tex": ["ch9_2_1.tex","ch9_2_2.tex","ch9_2_3.tex"],
+    "ch8_1.tex": ["ch8_1_1.tex","ch8_1_2.tex","ch8_1_3.tex"],
+    "ch8_2.tex": ["ch8_2_1.tex","ch8_2_2.tex","ch8_2_3.tex","ch8_2_4.tex"],
+    "ch7_1.tex": ["ch7_1_1.tex","ch7_1_2.tex","ch7_1_3.tex","ch7_1_4.tex","ch7_1_5.tex","ch7_1_6.tex","ch7_1_7.tex","ch7_1_8.tex"],
+    "ch7_2.tex": ["ch7_2_1.tex","ch7_2_2.tex"],
+    "ch7_3.tex": ["ch7_3_1.tex","ch7_3_2.tex","ch7_3_3.tex"],
+    "ch5_1.tex": ["ch5_1_1.tex","ch5_1_2.tex","ch5_1_3.tex","ch5_1_4.tex"],
+    "ch5_2.tex": ["ch5_2_1.tex","ch5_2_2.tex"],
+    "ch5_3.tex": ["ch5_3_1.tex","ch5_3_2.tex"],
+    "ch6_1.tex": ["ch6_1_1.tex","ch6_1_2.tex"],
+    "ch6_2.tex": ["ch6_2_1.tex","ch6_2_2.tex","ch6_2_3.tex"],
+    "ch4_1.tex": ["ch4_1_1.tex","ch4_1_2.tex","ch4_1_3.tex"],
+    "ch4_2.tex": ["ch4_2_1.tex","ch4_2_2.tex","ch4_2_3_4.tex"],
+    "ch3_1.tex": ["ch3_1_1.tex","ch3_1_2.tex","ch3_1_3.tex","ch3_1_4.tex","ch3_1_5.tex","ch3_1_6.tex","ch3_1_7.tex"],
+    "ch3_2.tex": ["ch3_2_1.tex","ch3_2_2.tex","ch3_2_3.tex","ch3_2_4.tex"],
+    "ch3_3.tex": ["ch3_3_1.tex","ch3_3_2.tex","ch3_3_3.tex"],
+    "ch3_4.tex": ["ch3_4_1.tex","ch3_4_2.tex"],
     "ch11_6.tex": ["ch11_6_1_1.tex","ch11_6_1_2.tex","ch11_6_2_1.tex","ch11_6_2_2_a.tex","ch11_6_2_2_b.tex","ch11_6_2_3.tex"],
     "ch11_5.tex": ["ch11_5_1_1.tex","ch11_5_1_2.tex","ch11_5_1_3.tex","ch11_5_1_4.tex","ch11_5_2_1.tex","ch11_5_2_2.tex","ch11_5_3_2.tex"],
     "ch11_4.tex": ["ch11_4_1_1.tex","ch11_4_1_2.tex","ch11_4_1_3.tex","ch11_4_2_1.tex","ch11_4_2_2.tex","ch11_4_2_4.tex","ch11_4_3.tex"],
@@ -19,27 +37,109 @@ MERGED = {
 }
 
 
-def source_position(book: Path, filename: str) -> tuple[int, int]:
-    """Stable source order across canonical TeX files and old logical sections."""
+# Chapter 11 now has one physical file with eight logically separate sections.
+# All old logical page identifiers remain retrievable by name.
+CHAPTER_PARTS = [f"ch11_{i}.tex" for i in range(1, 9)]
+# Older chapters remain addressable by their historic physical source names.
+CHAPTER_GROUPS = {
+    "ch1.tex": ["ch1.tex", "ch1_3.tex", "ch1_4.tex", "ch1_5.tex"],
+    "ch2_1.tex": ["ch2_1.tex", "ch2_1_hill.tex", "ch2_2.tex",
+                 "ch2_3_1.tex", "ch2_3_2.tex", "ch2_4_1.tex",
+                 "ch2_4_2.tex", "ch2_4_3.tex", "ch2_5.tex"],
+    "ch3_1.tex": ["ch3_1.tex", "ch3_2.tex", "ch3_3.tex", "ch3_4.tex"],
+    "ch4_1.tex": ["ch4_1.tex", "ch4_2.tex", "ch4_3.tex"],
+    "ch5_1.tex": ["ch5_1.tex", "ch5_2.tex", "ch5_3.tex"],
+    "ch6_1.tex": ["ch6_1.tex", "ch6_2.tex", "ch6_3.tex"],
+    "ch7_1.tex": ["ch7_1.tex", "ch7_2.tex", "ch7_3.tex"],
+    "ch8_1.tex": ["ch8_1.tex", "ch8_2.tex", "ch8_3.tex"],
+    "ch9_1.tex": ["ch9_1.tex", "ch9_2.tex", "ch9_3.tex",
+                 "ch9_4_1.tex", "ch9_4_2.tex", "ch9_4_3.tex",
+                 "ch9_4_4.tex"],
+}
+
+
+def _source_part(book: Path, filename: str) -> str:
+    physical = "ch11.tex" if filename in CHAPTER_PARTS else next(
+        (name for name, parts in CHAPTER_GROUPS.items() if filename in parts),
+        None,
+    )
+    assert physical is not None, ("unknown source part", filename)
+    text = (book / "chapters" / physical).read_text(encoding="utf-8")
+    start = "% --- BEGIN SOURCE " + filename + " ---"
+    end = "% --- END SOURCE " + filename + " ---"
+    found = re.findall(
+        r"(?ms)^" + re.escape(start) + r"\n(.*?)^" + re.escape(end) + r"$",
+        text,
+    )
+    assert len(found) == 1, ("missing or duplicate chapter 11 part", filename)
+    sha_line, separator, content = found[0].partition("\n")
+    assert separator and sha_line.startswith("% Legacy chapter-part Git blob SHA: ")
+    assert content.endswith("\n"), filename
+    restored = content[:-1]  # one separator newline was appended during re-packing
+    original_bytes = restored.encode("utf-8")
+    actual = hashlib.sha1(
+        b"blob " + str(len(original_bytes)).encode("ascii") + b"\0" + original_bytes
+    ).hexdigest()
+    expected = sha_line.removeprefix("% Legacy chapter-part Git blob SHA: ")
+    assert actual == expected, ("Chapter 11 source SHA mismatch", filename, actual, expected)
+    return restored
+
+
+def source_position(book: Path, filename: str) -> tuple[int, int, int]:
     master = (book / "main.tex").read_text(encoding="utf-8")
-    for merged, fragments in MERGED.items():
-        if filename in fragments:
-            needle = r"\input{chapters/" + merged + "}"
-            assert master.count(needle) == 1, (needle, filename)
-            return (master.index(needle), fragments.index(filename))
-    needle = r"\input{chapters/" + filename + "}"
-    assert master.count(needle) == 1, (needle, filename)
-    return (master.index(needle), 0)
-
-
-def from_chapters(book: Path, filename: str) -> str:
-    path = book / "chapters" / filename
-    if path.is_file():
-        return path.read_text(encoding="utf-8")
+    if filename in CHAPTER_PARTS:
+        needle = r"\input{chapters/ch11.tex}"
+        assert master.count(needle) == 1, filename
+        return (master.index(needle), CHAPTER_PARTS.index(filename), 0)
+    for physical, parts in CHAPTER_GROUPS.items():
+        if filename in parts:
+            needle = r"\input{chapters/" + physical + "}"
+            assert master.count(needle) == 1, filename
+            return (master.index(needle), parts.index(filename), 0)
     for merged, fragments in MERGED.items():
         if filename not in fragments:
             continue
-        text = (book / "chapters" / merged).read_text(encoding="utf-8")
+        if merged in CHAPTER_PARTS:
+            needle = r"\input{chapters/ch11.tex}"
+            assert master.count(needle) == 1, filename
+            return (master.index(needle), CHAPTER_PARTS.index(merged), fragments.index(filename))
+        for physical, parts in CHAPTER_GROUPS.items():
+            if merged in parts:
+                needle = r"\input{chapters/" + physical + "}"
+                assert master.count(needle) == 1, filename
+                return (master.index(needle), parts.index(merged), fragments.index(filename))
+        needle = r"\input{chapters/" + merged + "}"
+        assert master.count(needle) == 1, filename
+        return (master.index(needle), 0, fragments.index(filename))
+    needle = r"\input{chapters/" + filename + "}"
+    assert master.count(needle) == 1, filename
+    return (master.index(needle), 0, 0)
+
+
+def from_chapters(book: Path, filename: str) -> str:
+    # Even if a historical source is also the *new* physical filename
+    # (e.g. ch3_1.tex), return its old exact logical slice to QA callers.
+    if any(filename in parts for parts in CHAPTER_GROUPS.values()):
+        return _source_part(book, filename)
+    path = book / "chapters" / filename
+    if path.is_file():
+        return path.read_text(encoding="utf-8")
+    if filename in CHAPTER_PARTS:
+        return _source_part(book, filename)
+    if filename.startswith("index_zh_") and filename.endswith(".tex"):
+        text = (book / "chapters/index_zh.tex").read_text(encoding="utf-8")
+        start = "% --- BEGIN ORIGINAL " + filename + " ---"
+        end = "% --- END ORIGINAL " + filename + " ---"
+        parts = re.findall(
+            r"(?ms)^" + re.escape(start) + r"\n(.*?)^" + re.escape(end) + r"$",
+            text,
+        )
+        assert len(parts) == 1, ("missing or duplicated subject-index part", filename)
+        return parts[0]
+    for merged, fragments in MERGED.items():
+        if filename not in fragments:
+            continue
+        text = from_chapters(book, merged)
         start = "% --- BEGIN ORIGINAL " + filename + " ---"
         end = "% --- END ORIGINAL " + filename + " ---"
         matches = re.findall(
@@ -52,7 +152,27 @@ def from_chapters(book: Path, filename: str) -> str:
 
 
 def verify_bundle(book: Path, bundle: str) -> None:
-    text = (book / "chapters" / bundle).read_text(encoding="utf-8")
+    text = ((book / "chapters" / bundle).read_text(encoding="utf-8")
+            if bundle == "ch11.tex" or bundle in CHAPTER_GROUPS
+            else from_chapters(book, bundle))
+    if bundle == "ch11.tex" or bundle in CHAPTER_GROUPS:
+        parts = CHAPTER_PARTS if bundle == "ch11.tex" else CHAPTER_GROUPS[bundle]
+        starts = re.findall(r"(?m)^% --- BEGIN SOURCE ([^\n]+) ---$", text)
+        ends = re.findall(r"(?m)^% --- END SOURCE ([^\n]+) ---$", text)
+        assert starts == ends == parts, (bundle, starts, ends)
+        for section in parts:
+            old_section = _source_part(book, section)
+            assert old_section.strip(), section
+            if section in MERGED:
+                original_parts = MERGED[section]
+                internal_starts = re.findall(
+                    r"(?m)^% --- BEGIN ORIGINAL ([^\n]+) ---$", old_section)
+                internal_ends = re.findall(
+                    r"(?m)^% --- END ORIGINAL ([^\n]+) ---$", old_section)
+                assert internal_starts == internal_ends == original_parts, section
+                for fragment in original_parts:
+                    assert from_chapters(book, fragment).strip(), fragment
+        return
     fragments = MERGED[bundle]
     starts = re.findall(r"(?m)^% --- BEGIN ORIGINAL ([^\n]+) ---$", text)
     ends = re.findall(r"(?m)^% --- END ORIGINAL ([^\n]+) ---$", text)

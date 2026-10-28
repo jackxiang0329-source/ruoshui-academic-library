@@ -5,6 +5,7 @@ Static source checks always execute; actual GAP code is exercised when the
 GAP executable is available. Never claim a real GAP run when it is absent.
 """
 from pathlib import Path
+from merged_tex import from_chapters
 import shutil
 import subprocess
 
@@ -12,8 +13,8 @@ BOOK = Path(__file__).resolve().parents[1]
 
 
 def check_sources():
-    field = (BOOK / "chapters/ch9_4_3.tex").read_text(encoding="utf8")
-    letter = (BOOK / "chapters/ch9_2_3.tex").read_text(encoding="utf8")
+    field = from_chapters(BOOK, "ch9_4_3.tex")
+    letter = from_chapters(BOOK, "ch9_2_3.tex")
     gap_path = BOOK / "gap/letter_number.g"
     assert gap_path.exists(), "GAP reader file not shipped with sources"
     gap_source = gap_path.read_text(encoding="utf8")

@@ -3,7 +3,7 @@
 Does not certify full translation, all GAP sessions or PDF compilation.
 """
 from pathlib import Path
-from merged_tex import verify_bundle
+from merged_tex import from_chapters, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,11 +46,11 @@ def check():
     assert decoded == "MATHEMATICIANSAREMACHINESFORCONVERTINGCOFFEEINTOTHEOREMSZZZZ"
 
     # An original exercise's exponent was mistranscribed and corrected.
-    assert r"2^{\varphi(m)-1}" in (ROOT/"chapters/ch1_4.tex").read_text(encoding="utf-8")
+    assert r"2^{\varphi(m)-1}" in from_chapters(ROOT, "ch1_4.tex")
     main = (ROOT/"main.tex").read_text(encoding="utf-8")
-    assert r"\input{chapters/ch11_1.tex}" in main
+    assert r"\input{chapters/ch11.tex}" in main
     verify_bundle(ROOT, "ch11_1.tex")
-    assert r"\input{chapters/ch11_2.tex}" in main
+    assert r"\input{chapters/ch11.tex}" in main
     verify_bundle(ROOT, "ch11_2.tex")
 
     print("Slinko chapter 11 source arithmetic regression: passed")

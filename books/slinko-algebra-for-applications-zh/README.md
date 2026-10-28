@@ -146,3 +146,26 @@
 第11章§3原15个习题解答分节已经集中为 `chapters/ch11_3.tex`，保留原文件正文和两端来源标记；五类回归检验分别从统一入口取回原小节并核查计算和公式。GitHub Actions 未验收前不宣称新PDF已编译通过。
 
 第 11 章§4—§6亦已分别归并为 `chapters/ch11_4.tex`、`ch11_5.tex`、`ch11_6.tex`。至此§1—§8都有唯一的源码入口，旧小节由 `% --- BEGIN/END ORIGINAL ... ---` 注释保护；`qa/verify_complete_source.py` 会逐组检查原始分节的完整性和排序，而非按拆分文件数量判定质量。
+
+## 2026-10-28：第11章八段解答合为一份（整理 PR #47）
+
+- `chapters/ch11_1.tex`—`ch11_8.tex` → `chapters/ch11.tex`（8→1，净减少7份）；内容仍按原书第1—8章集中解答的先后顺序排列，主文件仅引入一次。
+- 新文件以 `BEGIN/END SOURCE` 和原始Git Blob SHA保留8段边界，段内72个原 `BEGIN/END ORIGINAL` 小节边界保持原样。整理后已从Git读取旧8份源码逐字符回比8/8一致、72/72原小节边界存在。
+- `qa/merged_tex.py` 继续按旧文件名提取精确文本，并强制核验8段Git Blob SHA；六项专项QA与主入口/源码门禁同步适配。
+- 尚未取得GitHub Actions脚本完整执行、三轮XeLaTeX、PDF逐页视觉或GAP实测的成功证据。PR保持草稿，不解除出版门禁。
+
+### 2026-10-28：第1、2章也按章合订
+
+- 第1章：原 `ch1.tex`、`ch1_3.tex`、`ch1_4.tex`、`ch1_5.tex` 四份 → `chapters/ch1.tex` 一份（净减3）。
+- 第2章：原 `ch2_1.tex`、`ch2_1_hill.tex`、`ch2_2.tex`、`ch2_3_1.tex`、`ch2_3_2.tex`、`ch2_4_1.tex`、`ch2_4_2.tex`、`ch2_4_3.tex`、`ch2_5.tex` 九份 → `chapters/ch2_1.tex` 一份（净减8）。
+- 合订时13段原文以当前前一提交为权威基线逐字符核对，**13/13完全一致**。原 `BEGIN/END SOURCE`、Git Blob SHA保存在章内；`qa/merged_tex.py` 对旧文件名提供取回和原Blob SHA校验。
+- 联动维护 `verify_complete_source.py` 和三项依赖分节文件的Python专项QA；主文件直接 `\\input` 路径静态核对34/34存在且无重复。与第11章一并计本轮净减少 **18份TeX**。
+- **远端完整Git Tree统计本整理分支本书41份TeX**（此前主分支112份，累计净减少71份）。此统计是整理分支，不是 `main` 已合入；Python/GAP、XeLaTeX、PDF发布前仍须取得真实验收。
+
+### 2026-10-28：第3—9章无损合订（当前分支累计112→22份TeX）
+
+- 第3章4→1，第4章3→1，第5章3→1，第6章3→1，第7章3→1，第8章3→1，第9章7→1；本批26份章节源合为7份，**新增净减19份TeX**，结合此前分支整理，全书由主分支112份降为整理分支**22份，累计净减90份**。
+- 26段旧节级源码与Git先前版本逐字符回比 **26/26一致**；原 `BEGIN/END SOURCE` 注释保留文件名及原Git Blob SHA，`qa/merged_tex.py` 继续按旧文件名定位，SHA校验及原分页子片段边界检查保持启用。
+- 仅第9章 `chapters/ch9_4_4_gf64_list.tex` 因被正文 `\\input` 嵌套引用、代表独立大段GAP程序输出而保留。其余第3—9章各有唯一章级主源。
+- `main.tex` 直接输入改为15处章节/前后附文入口，远端树静态核对15/15目标存在；16份 `chapters/*.tex` 中6处嵌套引用全部存在（5幅TikZ独立插图+GF(64)列表）。
+- 已适配 `qa/verify_complete_source.py` 的历史逻辑片段计数和源SHA检查，修复GAP附录脚本旧路径（`verify_remediation_gap_round1.py`、`verify_appendix_gap_listings.py`）；此次是**远端Git源码结构与字节一致性静态核验**，未获得GitHub Actions完整Python/GAP、XeLaTeX三轮或PDF逐页视觉通过证据，PR继续Draft，不直接合并main或发布PDF。

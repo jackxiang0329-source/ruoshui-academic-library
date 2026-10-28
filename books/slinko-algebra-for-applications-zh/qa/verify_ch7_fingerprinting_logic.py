@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from itertools import combinations, product
 from pathlib import Path
+from merged_tex import from_chapters
 
 Word = tuple[int, ...]
 Code = tuple[Word, ...]
@@ -74,7 +75,7 @@ def is_ipp_as_printed(code: Code, w: int) -> bool:
 
 
 def check_source_table() -> None:
-    source = (BOOK / "chapters/ch7_3_3.tex").read_text(encoding="utf-8")
+    source = from_chapters(BOOK, "ch7_3_3.tex")
     # Every original row survives in the LaTeX table, including the duplicate.
     for k, word in enumerate(PRINTED, start=1):
         label = rf"\mathbf c_{{{k}}}" if k >= 10 else rf"\mathbf c_{k}"
