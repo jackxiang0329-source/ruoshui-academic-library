@@ -69,4 +69,45 @@ for(let i=1;i<=700;i++){
  check(Math.abs(ar-(1-real)/den)+Math.abs(ai-imag/den)<1e-7,
        "complex geometric power series",i);
 }
+
+// 第3.15--3.19图数学与图稿门禁：exp在半开基本带上单射，像为C*。
+const expFigure=doc["aksoy_figures_313_320.tex"];
+for(const label of ["fig:3-15","fig:3-16","fig:3-17","fig:3-18","fig:3-19"])
+ check(expFigure.split("\\label{"+label+"}").length===2,
+       "exponential figure label unique",label);
+check(expFigure.includes("半开竖直线段 $z=a+it$") &&
+      expFigure.includes("$-\\pi<t\\le\\pi$") &&
+      expFigure.includes("(-1.25,0) circle (2.6pt)"),
+      "exponential figure boundary and image endpoints","3.16");
+check(expFigure.includes("\\fill[white] (.85,-1.35) circle") &&
+      expFigure.includes("\\fill[chapnavy] (.85,1.35) circle"),
+      "exponential figure open/closed endpoints","3.16");
+check(expFigure.includes("并非指数像中被删除的射线"),
+      "Riemann surface cut distinguished from image","3.19");
+const circleExp=(a,t)=>[Math.exp(a)*Math.cos(t),Math.exp(a)*Math.sin(t)];
+const cdist=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1]);
+for(const a of [-2,-.4,0,.75,2]) {
+  const radius=Math.exp(a);
+  for(let j=0;j<401;j++) {
+    const t=-Math.PI+2*Math.PI*(j+1)/401;
+    const z=circleExp(a,t);
+    check(Math.abs(Math.hypot(...z)-radius)<2e-14,
+          "vertical segment maps to circle",a+":"+j);
+    const raw=Math.atan2(z[1],z[0]);
+    const recovered=raw<=-Math.PI+1e-14?Math.PI:raw;
+    check(cdist(z,circleExp(a,recovered))<2e-14 &&
+          recovered>-Math.PI-1e-13 && recovered<=Math.PI+1e-13,
+          "half-open representative recovers circle point",a+":"+j);
+  }
+  check(cdist(circleExp(a,-Math.PI),circleExp(a,Math.PI))<2e-14,
+        "excluded bottom and included top have same image",a);
+}
+for(let j=1;j<=400;j++) {
+ const a=-1.6+j/100, z=circleExp(a,1.13);
+ check(Math.abs(Math.hypot(...z)-Math.exp(a))<2e-13,
+       "horizontal line maps to a ray",j);
+ check(Math.abs(Math.hypot(...circleExp(a,5.72))-Math.exp(a))<2e-13,
+       "exponential modulus fixed on vertical line",j);
+}
+
 console.log(JSON.stringify({pass:true,count,groups,round:"7/8",originalPdfPages:"303-352"},null,2));
