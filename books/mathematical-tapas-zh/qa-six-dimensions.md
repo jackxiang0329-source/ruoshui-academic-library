@@ -72,7 +72,7 @@ Q4：补齐第220题所有原著说明和评论，删除旧稿把数学审校证
 
 本轮已把仓库CI`Check book catalog`失败job `120775973109` 通过GitHub重新运行API**实际重试一次**（对应run ID `40061557438`）。API的`success:true`仅说明接受了重试，远端第二次尝试（`run_attempt:2`）结束仍为`failure`。重试job ID `120776094948` 实际`steps:[]`，新生成的日志下载仍报`404 BlobNotFound`（2026-10-24T04:15:19Z）。两条CI工作流在检出步骤前失败的事实得到进一步复现，无法据此指责目录脚本、回归程序或LaTeX源文件本身。
 
-诊断与账号/Actions设置检查步骤见[ci-diagnostics.md](ci-diagnostics.md)。目前无法读取GitHub计费、配额、运行器派发的内部日志，所以根因仍为“作业执行前故障，具体待GitHub后台确认”。本轮本地已成功的标准库数学回归和双遍A4公式XeLaTeX**不是**整书Q5/Q6通过；保持阻塞，严禁通过改为`continue-on-error`伪装解决。
+诊断与账号/Actions设置检查步骤见[ci-diagnostics.md](qa/runner-audits.md#ci-diagnostics)。目前无法读取GitHub计费、配额、运行器派发的内部日志，所以根因仍为“作业执行前故障，具体待GitHub后台确认”。本轮本地已成功的标准库数学回归和双遍A4公式XeLaTeX**不是**整书Q5/Q6通过；保持阻塞，严禁通过改为`continue-on-error`伪装解决。
 
 ## Q1/Q2/Q4：第二卷原书223—230题与2026年研究现状（2026-10-24）
 

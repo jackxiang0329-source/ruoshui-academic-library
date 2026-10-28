@@ -33,7 +33,9 @@ python3 qa/verify_publication_hygiene.py
 | [`progress.md`](progress.md) | 续译位置、提交基线、审校进度 |
 | [`quality-check.md`](quality-check.md) | 数学、文字、排印检查及未完成项 |
 | [`errata.md`](errata.md) | 原著印错、译稿误录、历史误判和补证的分类追踪 |
-| [`original-coverage.md`](original-coverage.md)、[`source-completeness-progress.md`](source-completeness-progress.md) | 原著页码、题目／提示／答案的覆盖情况 |
+| [`qa/coverage-audits.md`](qa/coverage-audits.md) | 原著覆盖及补译台账（两份历史报告完整合订） |
+| [`qa/round-audits.md`](qa/round-audits.md) | 六轮逐页审校、收尾质检、原书答案三组历史报告合订 |
+| [`qa/runner-audits.md`](qa/runner-audits.md) | GitHub Actions 故障排查记录合订 |
 | [`qa-six-dimensions.md`](qa-six-dimensions.md)、[`terminology.md`](terminology.md) | 六类质量要求及统一数学术语 |
 | [`qa/`](qa/) | 可重复运行的专项数学、章节与出版前置检查 |
 
