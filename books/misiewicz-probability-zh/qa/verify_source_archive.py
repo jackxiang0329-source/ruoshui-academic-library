@@ -19,8 +19,28 @@ def git_blob(data: bytes) -> str:
 
 def verify() -> None:
     info = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    full_archive = ROOT / info["complete_archive"]
+    full_bytes = full_archive.read_bytes()
+    assert len(info["historic_archive_groups"]) == len(info["groups"]) == 3
+    group_cursor = 0
+    for group in info["historic_archive_groups"]:
+        name, sha, size = group["path"], group["sha"], group["bytes"]
+        begin = (f"<!-- BEGIN HISTORIC ARCHIVE {name} SHA {sha} BYTES {size} -->\n").encode()
+        end = f"<!-- END HISTORIC ARCHIVE {name} -->\n".encode()
+        assert full_bytes.count(begin) == full_bytes.count(end) == 1, name
+        start = full_bytes.find(begin, group_cursor)
+        assert start >= group_cursor, ("Historic group reordering", name)
+        a = start + len(begin)
+        raw = full_bytes[a:a + size]
+        assert len(raw) == size and raw.endswith(b"\n"), name
+        assert full_bytes[a + size:a + size + len(end)] == end, name
+        assert git_blob(raw) == sha, ("Historic archived Git SHA differs", name)
+        assert not (ROOT / name).exists(), name
+        group_cursor = a + size + len(end)
+    assert full_bytes[group_cursor:].strip() == b"", "Archive extra trailing data"
     sources = []
     for group in info["groups"]:
+        assert group["archive"] == info["complete_archive"]
         archive = ROOT / group["archive"]
         if not archive.is_file():
             raise AssertionError(f"Missing archive: {archive}")
@@ -59,7 +79,7 @@ def verify() -> None:
                 dest = f"({group['archive']}#{source['anchor']})"
                 if dest not in text and basename == "progress.md":
                     raise AssertionError(f"Progress navigation missing: {dest}")
-    print("OK: 19 original Markdown Git blobs and current navigation verified")
+    print("OK: 3 historic archive Git blobs + 19 original report Git blobs + current navigation verified")
 
 
 if __name__ == "__main__":

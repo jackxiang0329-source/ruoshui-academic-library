@@ -161,12 +161,12 @@
 
 ## 严格复校进度（与上方六批初译分别统计）
 
-- [x] 第 1/6 轮：前言、第 1 章、第 2 章 §2.1—2.3；报告 [qa/round-1.md](qa/rounds-1-to-6-archive.md#round-1)。
-- [x] 第 2/6 轮：第 2 章 §2.4—2.10、第 3 章 §3.1，英文 PDF 物理页 30—61；报告 [qa/round-2.md](qa/rounds-1-to-6-archive.md#round-2)。已改正推论 3.6 的实值有限性前提、习题 61 的数学译校注。源码提交 `c513459df7b90b160df04fcc74a3090510e69152`、`57e9ebf00f3105e651597b9ff0c7a1dc0559d716`。
-- [x] 第 3/6 轮：第 3 章 §3.2—3.7、第 4 章；报告 [qa/round-3.md](qa/rounds-1-to-6-archive.md#round-3)（仍有证明、插图与PDF验收遗留）。
-- [x] 第 4/6 轮：第 5、6 章；报告 [qa/round-4.md](qa/rounds-1-to-6-archive.md#round-4)（重点源文复校及数学反例修订，非出版级终审）。
-- [x] 第 5/6 轮：第 7、8 章，英文PDF物理页152—186；报告 [qa/round-5.md](qa/rounds-1-to-6-archive.md#round-5)（修订习题351绝对值、353下取整误读、359外测度反例及书后提示352根号，撤销RN导数误报；未通过PDF编译验收）。
-- [x] 第 6/6 轮：第 9 章、附录、文献、索引及重点跨章核验；报告 [qa/round-6.md](qa/rounds-1-to-6-archive.md#round-6)（非出版级终审）。
+- [x] 第 1/6 轮：前言、第 1 章、第 2 章 §2.1—2.3；报告 [qa/round-1.md](qa/complete-review-archive.md#round-1)。
+- [x] 第 2/6 轮：第 2 章 §2.4—2.10、第 3 章 §3.1，英文 PDF 物理页 30—61；报告 [qa/round-2.md](qa/complete-review-archive.md#round-2)。已改正推论 3.6 的实值有限性前提、习题 61 的数学译校注。源码提交 `c513459df7b90b160df04fcc74a3090510e69152`、`57e9ebf00f3105e651597b9ff0c7a1dc0559d716`。
+- [x] 第 3/6 轮：第 3 章 §3.2—3.7、第 4 章；报告 [qa/round-3.md](qa/complete-review-archive.md#round-3)（仍有证明、插图与PDF验收遗留）。
+- [x] 第 4/6 轮：第 5、6 章；报告 [qa/round-4.md](qa/complete-review-archive.md#round-4)（重点源文复校及数学反例修订，非出版级终审）。
+- [x] 第 5/6 轮：第 7、8 章，英文PDF物理页152—186；报告 [qa/round-5.md](qa/complete-review-archive.md#round-5)（修订习题351绝对值、353下取整误读、359外测度反例及书后提示352根号，撤销RN导数误报；未通过PDF编译验收）。
+- [x] 第 6/6 轮：第 9 章、附录、文献、索引及重点跨章核验；报告 [qa/round-6.md](qa/complete-review-archive.md#round-6)（非出版级终审）。
 
 **验收说明：** 已完成的轮次是源码及指定范围原文对照复校，不代表所有习题均已独立求解、所有插图均已验收或 PDF 编译成功。GitHub Actions 的实际 XeLaTeX 成功日志仍缺失。
 
@@ -174,7 +174,7 @@
 ## 第 3/6 轮严格复校｜2026-10-26（非初译批次）
 
 - **对照范围：** 原著PDF物理页61—113，第3章§3.2—3.7及第4章§4.1—4.5，习题154—255。
-- **独立记录：** [qa/round-3.md](qa/rounds-1-to-6-archive.md#round-3)，报告初次提交 `f54f0847ff9a879687ec2f3fc74f8fce2ac1f90d`。
+- **独立记录：** [qa/round-3.md](qa/complete-review-archive.md#round-3)，报告初次提交 `f54f0847ff9a879687ec2f3fc74f8fce2ac1f90d`。
 - **已修订：** §3.2定理3.17广义逆事件等价式完整证明（`4e282731`）；§4.1习题226零退化反例及缺失前提（`28745c46`）；§3.3鱼类名称与抽样假设（`7ebd4408`）；§3.4习题175、177、183参数缺失与零概率点问题（`e18717e0`）；§3.3习题169硬币独立、公平性缺失（`bffe1be3`）。
 - **已复核但未改动：** 例3.12二项式幂次、康托函数三进制系数、习题251截断积分上限等此前译校修正。
 - **静态检查：** 10份习题文件共102条顶层题目，`enumerate` 层级闭合；11份正文TeX主要环境起止计数一致。不能据此认定每道题已求解。
@@ -195,7 +195,7 @@
 ## 第 5/6 轮严格复校｜2026-10-26
 
 - **范围：** 原著第7、8章，英文PDF物理页152—186；逐节核对重点定义、定理、证明及习题336—375。英文PDF实有40道连续题号；六份习题TeX顶层条目数3、6、10、6、6、9，合计40，枚举闭合。
-- **报告：** [qa/round-5.md](qa/rounds-1-to-6-archive.md#round-5)，初次提交 `80081bd98df57742ba5d00a7d42e74f8fcc144f9`，作者提示交叉修订 `c9bbe1383cc314d437d0d7038ef12146eacc078a`。
+- **报告：** [qa/round-5.md](qa/complete-review-archive.md#round-5)，初次提交 `80081bd98df57742ba5d00a7d42e74f8fcc144f9`，作者提示交叉修订 `c9bbe1383cc314d437d0d7038ef12146eacc078a`。
 - **源码修订：** `282e486c`（习题345、351及353初步注释）、`450f5cc2`（纠正353下取整误读）、`bb4166c1`（书后提示353）、`3492865f`（书后提示352）、`c83bb157`（撤销RN导数记号误报）、`7761b685`（习题359有限覆盖外测度反例）。质量台账 `b6a9797f`。
 - **尚存：** 例7.4缩小目标无理旋转命中断言、定理7.12证明常数与8.1—8.2测度扩张细节、习题374与书后提示的交叉核验、全部习题独立求解、原图及排版终审。
 - **PDF状态：** 无成功XeLaTeX编译日志、无可验收的成品PDF。本轮未生成本地交付物。源码静态结构检查不等于PDF编译通过。
@@ -203,7 +203,7 @@
 
 ## 第 6/6 轮严格复校｜2026-10-26（收尾）
 
-- [x] 第9章作者提示、标准正态表、参考文献、索引及重点跨章核验；英文PDF物理187—210页。报告[qa/round-6.md](qa/rounds-1-to-6-archive.md#round-6)，报告提交`1792876307070106dd7217ccdbd444b951eb026e`。
+- [x] 第9章作者提示、标准正态表、参考文献、索引及重点跨章核验；英文PDF物理187—210页。报告[qa/round-6.md](qa/complete-review-archive.md#round-6)，报告提交`1792876307070106dd7217ccdbd444b951eb026e`。
 - **修订**：习题15幂次、65概率分式、95提取误报、180密度指数、310伽马特征函数符号、316非负/非零误判、349正态差、374条件期望缺项、正态表1.86舍入、Rare events索引译名；7个TeX文件提交，SHA见第6轮报告。
 - **源级数量**：六份作者提示217条（216个不同题号，188重复）；35×10正态数值单元、19条参考文献、142条原著页码索引。
 - **六轮计划进度**：第1—6轮的指定章节重点复校与质检报告均已完成；**不等于全书逐字符终审或375题全部独立求解**。
@@ -213,7 +213,7 @@
 
 ## 六轮后数学专项二审 01｜2026-10-26
 
-- **独立报告**：[qa/post-round-6-math-01.md](qa/post-round-6-math-archive.md#post-math-01)；初始报告提交 0475bf00aa1929dfbdf4a23f9c2c381c55c5a268。先行回读了main上六轮报告、quality-check.md、progress.md及本轮待检正文TeX，重新取得用户上传的210页原著PDF，重点核验物理第79—81、154—155、158—160页及页图。
+- **独立报告**：[qa/post-round-6-math-01.md](qa/complete-review-archive.md#post-math-01)；初始报告提交 0475bf00aa1929dfbdf4a23f9c2c381c55c5a268。先行回读了main上六轮报告、quality-check.md、progress.md及本轮待检正文TeX，重新取得用户上传的210页原著PDF，重点核验物理第79—81、154—155、158—160页及页图。
 - **定理3.22**：原著没有验证以导数扣除绝对连续部分后剩余的非负性、奇异性。使用经典勒贝格分解定理为先行结果，补齐原子/绝对连续/奇异连续三分构造、零权重及左连续分布函数约定；明确这不是该经典定理的独立证明。TeX提交 0751c821bcaef484cee5e76fd30e2f856290862e。
 - **例3.21**：原著康托集三进制展开漏写系数2；中文版原公式已正确，新增有原版页图依据的译校注。随上一提交。
 - **定理7.12**：独立性原著漏写；未加权与加权部分和混用、原尾部估计缺少方差权重 j^{-2}。改用加权部分和及柯尔莫哥洛夫最大不等式证明；给出所有X_n=Z的明确反例。TeX提交 e227e6703f3c135c50809a302e9898c703665a0a、77b2453df57dad94fbd0b1d44266fd9a139907c8。
@@ -223,7 +223,7 @@
 
 ## 六轮后数学专项二审 02｜2026-10-26
 
-- 独立报告：[qa/post-round-6-math-02.md](qa/post-round-6-math-archive.md#post-math-02)；报告初始提交 SHA：904e73b0c78b59cb5129f667357f1e6b9937c7a9。
+- 独立报告：[qa/post-round-6-math-02.md](qa/complete-review-archive.md#post-math-02)；报告初始提交 SHA：904e73b0c78b59cb5129f667357f1e6b9937c7a9。
 - 操作前已回读六轮qa报告、专项01、quality-check.md、progress.md和第7—8章待检TeX。原文基于用户此前上传的210页英文PDF，重点核对物理163—164、169—178页；包括物理163、164、170、172、175、178页原版图像。
 - **定理8.5**：原著把仅经补集和不交并验证的相等集合族误称为sigma域；现改用Dynkin系统和pi-lambda定理严格证明唯一性。提交 d48f124270d0199795acb4e4c6a79c133d076089。
 - **定理8.6**：原书从有限集合域定理跳用未证明的sigma有限集合环推广。现完整补出集合环扩张推论、验证环内前测度恢复及局部有限测度唯一性，再在8.6中核对[-n,n)穷尽列。提交 d48f124270d0199795acb4e4c6a79c133d076089、4f41392e61043d1dc5f1cdd36c6e5d3980c0a601。
@@ -236,7 +236,7 @@
 
 ## 六轮后数学专项二审03｜2026-10-26
 
-- **正式记录**：[qa/post-round-6-math-03.md](qa/post-round-6-math-archive.md#post-math-03)，报告提交SHA：71baa0b553cecab31ea35e24b4ae4b061016435d。本次操作前重新读取main的[qa/round-1.md](qa/rounds-1-to-6-archive.md#round-1)—[qa/round-6.md](qa/rounds-1-to-6-archive.md#round-6)、数学专项01/02、quality-check.md、progress.md，以及§6.1—6.4、§8.3和相关章节TeX，并实际读取用户上传的210页英文原著PDF物理135—139、141—149、179—181页及重点页图。
+- **正式记录**：[qa/post-round-6-math-03.md](qa/complete-review-archive.md#post-math-03)，报告提交SHA：71baa0b553cecab31ea35e24b4ae4b061016435d。本次操作前重新读取main的[qa/round-1.md](qa/complete-review-archive.md#round-1)—[qa/round-6.md](qa/complete-review-archive.md#round-6)、数学专项01/02、quality-check.md、progress.md，以及§6.1—6.4、§8.3和相关章节TeX，并实际读取用户上传的210页英文原著PDF物理135—139、141—149、179—181页及重点页图。
 - **定理6.7(c)**：补上傅里叶反演密度证明中排除单点原子的关键步骤（收缩区间积分）、f非负与积分为1、Borel概率测度唯一性。TeX提交 de1673e4335ac9539eca47a6ad54db1b76d90a91。
 - **定理6.18**：按原版紧性与对角子列思想，严格重写5步证明：原点连续性导出统一紧性、全体有理数对角收敛、左连续CDF及两端总质量、连续点夹逼、从子列推全列。TeX提交 9745c2a7b2389a9cddc6e843fb19202797368e1b。
 - **定理8.16**：原著“signed measure”按其定义8.13指有限符号测度（正负部分均有限），所以L1导数结论没有矛盾；把前提与绝对可积性写清并给无限测度反例说明适用边界。TeX提交 8573d3c68a22e1bc6689775b02284226e96edd0d。
@@ -247,7 +247,7 @@
 
 ## 六轮后数学专项二审 04｜2026-10-26
 
-- **独立报告**：[qa/post-round-6-math-04.md](qa/post-round-6-math-archive.md#post-math-04)；报告提交SHA 07d4bf4da8a784e5ef8c01637908804b9dcb9648。已先回读main六轮qa报告、专项01—03、quality-check.md、progress.md及本轮待检§6.4、§8.4正文与习题TeX；重取用户上传210页英文原著PDF物理149—151、181—186、201、204—205页逐项核验核心定义、定理、习题、作者现有提示。
+- **独立报告**：[qa/post-round-6-math-04.md](qa/complete-review-archive.md#post-math-04)；报告提交SHA 07d4bf4da8a784e5ef8c01637908804b9dcb9648。已先回读main六轮qa报告、专项01—03、quality-check.md、progress.md及本轮待检§6.4、§8.4正文与习题TeX；重取用户上传210页英文原著PDF物理149—151、181—186、201、204—205页逐项核验核心定义、定理、习题、作者现有提示。
 - **定理6.21**：以一维截断反演核的乘积、Fubini、控制收敛与π-λ测度唯一性补全多维反演、绝对可积特征函数存在联合密度及分布唯一性证明。退化高斯行向量的协方差A^TA及真子空间奇异支撑得到严格说明，原著矩阵公式正确，未捏造符号勘误。提交89947d57c3a19af829b5aa0922fae5432674fec2。
 - **定理6.23**：补证Cramér–Wold判别，注明反向证明明确调用欧氏空间Prokhorov紧性定理。提交e91c90c320013c219732bb4e6a3560974a8ec7cb；极限向量记号明确定义补丁b14e50de180753ab9a11c45c43c6f219b3541c4e。
 - **§8.4性质6、10**：明确非负单调收敛的有限期望条件，通过条件期望唯一性与普通单调收敛定理证明；对有界已知因子，以简单函数一致有界逼近、控制收敛和L1收缩严格通过极限。提交89dcd3fb2a8356196fad156f0bf34659e99a8357。
@@ -260,7 +260,7 @@
 
 ## 六轮后数学专项二审05｜2026-10-26
 
-- 独立逐题核验报告：[qa/post-round-6-math-05.md](qa/post-round-6-math-archive.md#post-math-05)；新增报告提交SHA 1357635ac677e2e4dc2d94d5f203401365f18115。已在修改前回读 GitHub main 中 [qa/round-1.md](qa/rounds-1-to-6-archive.md#round-1)—[qa/round-6.md](qa/rounds-1-to-6-archive.md#round-6)、[qa/post-round-6-math-01.md](qa/post-round-6-math-archive.md#post-math-01)—04.md、quality-check.md、progress.md 与待检第8章习题TeX和第9章作者提示；用户上传的210页英文PDF对照第69—70、172—173、180—181、185—186、204—205物理页，并查看关键原版页图。
+- 独立逐题核验报告：[qa/post-round-6-math-05.md](qa/complete-review-archive.md#post-math-05)；新增报告提交SHA 1357635ac677e2e4dc2d94d5f203401365f18115。已在修改前回读 GitHub main 中 [qa/round-1.md](qa/complete-review-archive.md#round-1)—[qa/round-6.md](qa/complete-review-archive.md#round-6)、[qa/post-round-6-math-01.md](qa/complete-review-archive.md#post-math-01)—04.md、quality-check.md、progress.md 与待检第8章习题TeX和第9章作者提示；用户上传的210页英文PDF对照第69—70、172—173、180—181、185—186、204—205物理页，并查看关键原版页图。
 - 习题355—375共21题逐题给出证明、计算或反例的数学核验，不冒称全书375题均已独立求解。已与作者提供的部分第9章提示交叉核对。
 - 原著新确认问题习题363(a)：§3.3.6几何分布支持为正整数，但泊松分布在0点质量e^{-lambda}>0，故泊松分布不关于该几何分布绝对连续，所求RN导数不存在。零起点几何作为另一种参考分布才可求出导数，不能悄然改题。修订提交SHA 494042db3e73cc3feeffd2c8b85f49c461a7d0a1。
 - 习题365“支撑集”措辞需严格区别：ν集中在μ的原子集D，但其闭拓扑支撑只需包含于closure(D)，未必包含于D。译校说明提交SHA ccfb495c167adced9e71f5d4fc9db9e985629e42。
@@ -272,7 +272,7 @@
 
 ## 六轮后数学专项二审06｜2026-10-26
 
-- **独立结果**：[qa/post-round-6-math-06.md](qa/post-round-6-math-archive.md#post-math-06)（首次报告提交 SHA 5e0f4e9eccbea0cfcdf64b2c1966fb05de2f18a6），已先核对六份round报告、专项01—05、quality-check.md、progress.md、对应章节TeX及原著PDF物理第70、74、78页原版页图。
+- **独立结果**：[qa/post-round-6-math-06.md](qa/complete-review-archive.md#post-math-06)（首次报告提交 SHA 5e0f4e9eccbea0cfcdf64b2c1966fb05de2f18a6），已先核对六份round报告、专项01—05、quality-check.md、progress.md、对应章节TeX及原著PDF物理第70、74、78页原版页图。
 - **§3.3.7广义帕斯卡分布**：原著漏掉 Gamma(k-r+1) 分母中的“+1”；原式在首点Gamma(0)未定义，一般总质量r(1-p)/p≠1。现将失败次数分布严格定义为 Gamma(r+j)/[Gamma(r)Gamma(j+1)] p^r(1-p)^j，j≥0；利用广义二项级数验算归一化，并区分正整数r与非整数r的随机变量解释。提交 eacf345021e4c7860f12dce8b99e7b127af0527b。
 - **习题172**：从英文物理第74页正文和78页题面确认Gamma(b,p)严格遵守“形状b、速率p”的本书顺序，原译“参数顺序疑点”属于误判并已撤销；Y=X/b的正确分布为Gamma(b,bp)。提交 d050bf160f9418cc9c555843bd89687b6a8c8f89、排版调整94bcb541979861f25dacf5ae211413e2d51170d4。
 - **CI问题取得新的共性证据**：GitHub仓库级Actions显示main触发的Misiewicz运行40265896051失败且runner_id=0、steps=0；目录校验40265792357、通用构建40265792191及另一项目40264636419也出现无步骤失败。旧PR筛选查询为空不能代表push未触发。目前不能证明任何XeLaTeX曾执行，也不能确认根因是支付/配额/运行器策略中的哪一个。
@@ -283,7 +283,7 @@
 
 ## 出版前源码与CI专项预检07｜2026-10-26
 
-- 独立报告：[qa/publication-preflight-07.md](qa/publication-review-07-to-12-archive.md#publication-preflight-07)，创建提交SHA：c77c673f48f01f0ebee7f58cb4ccb15f8a6a03e4。
+- 独立报告：[qa/publication-preflight-07.md](qa/complete-review-archive.md#publication-preflight-07)，创建提交SHA：c77c673f48f01f0ebee7f58cb4ccb15f8a6a03e4。
 - 从GitHub main回读六轮报告、专项数学二审01—06、quality-check.md、progress.md、main.tex、自带elegantbook.cls、cover-design.tex、检查脚本与工作流。远端遍历全部86份TeX：转义/注释基础处理后，花括号、美元符号及环境嵌套未发现明显配对错误；main.tex直接input的82个目标均存在且无重复。**以上都是静态源码核验，既不是运行过GitHub上的检查脚本，也不是PDF编译。**
 - 确认class将footmisc的RequirePackage延迟至AtBeginDocument，已调整到导言区，保留原布局长度设置；修订提交ad2946d16f2187cb0dd0f732926556e984dd5e3e。此为潜在LaTeX运行时错误修订，未获成功日志验证。
 - tools/check_translation.py增强逐文件括号/美元符号与begin/end嵌套的保守检查，并改进转义百分号和行内注释处理；提交8db9f0798d7f4a994d22831f3c5819a43fda193f；检查器尚未由真实CI runner执行。
@@ -293,7 +293,7 @@
 
 ## 出版前交叉引用及CI专项预检08｜2026-10-26
 
-- 独立记录：[qa/publication-preflight-08.md](qa/publication-review-07-to-12-archive.md#publication-preflight-08)，报告提交 SHA 4f0f1416623d1d64a0507762dfe30fd55afa2a40。操作前已读取GitHub main的六轮qa报告、六次数学专项、预检07、quality-check.md、progress.md、main.tex、索引、静态检查脚本和工作流。
+- 独立记录：[qa/publication-preflight-08.md](qa/complete-review-archive.md#publication-preflight-08)，报告提交 SHA 4f0f1416623d1d64a0507762dfe30fd55afa2a40。操作前已读取GitHub main的六轮qa报告、六次数学专项、预检07、quality-check.md、progress.md、main.tex、索引、静态检查脚本和工作流。
 - 重新分批读取全部86份TeX，抽取显式ref/eqref/pageref/autoref及对应label，识别的两处显式图形引用fig:buffon、fig:copula-frame均可解析。该扫描无法替代众多手写“定理6.21”等编号的动态交叉验证；现存label多数未通过定理计数器refstepcounter绑定，仍待出版级整理。
 - tools/check_translation.py补充显式交叉引用目标检测，提交 ede7a9abcdc09f7544f2b8db5a31fef6a4480a65。只在GitHub回读确认源码，runner并未真正执行新脚本。
 - 新的GitHub check-runs证据：Misiewicz run40270636415 job121402494719、目录run40270636412 job121402494692、通用发现run40270636428 job121402494541各有2条annotations，且仍是steps=0，未分配到可确认的runner。当前连接器拒绝读取annotations正文，不能断言是账户限额、配置策略还是其他原因。已更新排障手册qa/github-actions-build-runbook.md，提交3faa9317525238ee21e3fd0bd00d93378709ca77。
@@ -303,7 +303,7 @@
 
 ## 出版前全书习题编号专项预检09｜2026-10-26
 
-- 独立报告：[qa/publication-preflight-09.md](qa/publication-review-07-to-12-archive.md#publication-preflight-09)；新增报告提交SHA：7e2aa568f537fd2910a83336587c471b4915b823。
+- 独立报告：[qa/publication-preflight-09.md](qa/complete-review-archive.md#publication-preflight-09)；新增报告提交SHA：7e2aa568f537fd2910a83336587c471b4915b823。
 - 修改前已读取main的round-1—6、数学二审01—06、出版预检07—08、quality-check.md、progress.md、各待检TeX；用户上传210页英文原著PDF物理第23页的正文题号27、28、30、30、31、32、33，与物理第188页作者提示第29号「开矩形」题、第30号「集合族」题交叉确认。
 - **习题29/30重号订正**：已将中文chapters/ch02-1.tex中的开矩形题校正为第29题，下一题仍为30，正文保留原著双30译校注；提交04fd9547fd47dccd7d293bb1ccc97ac961900d1f。原版首轮报告维持历史原状，quality-check.md中旧状态M-004、M-066已更新，提交0b8b08678a84dc8758622e45e01ec12119e10270。
 - **375题全书编号静态核查**：原检查脚本只涵盖第5—8章；现列出36个习题组（33份独立exercises文件+第2.1—2.3节3组嵌入正文习题），逐组检查首号、最外层条目数及1—375唯一连续序列。第1章26题、第2章118题、第3章78题、第4章33题、第5章46题、第6章34题、第7章19题、第8章21题，合计375。源码提交14e5e8066b4b6e4c84c02fe44fa5101682cf4830；这是GitHub回读及独立源文本核验，**不是**runner实际执行Python的日志，也不是375题独立全部求解。
@@ -313,7 +313,7 @@
 
 ## 正式出版式整理专项10｜2026-10-26
 
-- 质检报告：[qa/publication-polish-10.md](qa/publication-review-07-to-12-archive.md#publication-polish-10)，报告初始提交SHA 0bd89883286d01fcf732de7677dd83521e520761。
+- 质检报告：[qa/publication-polish-10.md](qa/complete-review-archive.md#publication-polish-10)，报告初始提交SHA 0bd89883286d01fcf732de7677dd83521e520761。
 - **封面**：cover-design.tex以TikZ重设计A4深蓝暖金原创矢量版，正态曲线、中文书名、英文书名与原作者均为可编辑LaTeX文字；提交366bdc3d074a9be97b504049f57de11db2a0430e，移除虚构丛书标识提交4db159bf13db867c3920b7aaf9772a0f63108a35。尚未通过PDF真实预览。
 - **去草稿过程语**：回读章节、习题、书末82份TeX，区分正常作者前言和校对指令；例7.4替换为严格可证的打字机序列（原著无理旋转断言另留QA，非将新例冒称原文），提交fb5b6578152037f6f182eea397c8cd5184eb92e3。习题内部QA提示、书末多余工程性说明与前言“本稿”已清理，详见报告。
 - **术语统一**：glossary.md将六批累积标题改为正式中英术语规范并规范紧性、Copula、左连续CDF、Gamma形状速率、两种几何分布，提交4fdf0885e761df989fdc590df5aca3a5bb9918ff；notation-and-terms.tex统一“博雷尔σ-域”等用词，提交dceb1d9872f6ab8f3d07df26abb0ab97828995b2。
@@ -324,7 +324,7 @@
 
 ## 出版编辑专项10｜2026-10-26：LaTeX封面、术语、书稿用语及双面A4排版
 
-- 独立报告：[qa/publication-design-10.md](qa/publication-review-07-to-12-archive.md#publication-design-10)，创建提交SHA 572aa0819dade3aba488e9de72f1982de89dfa66。按流程先回读六轮qa、数学专项01—06、出版预检07—09、quality-check.md、progress.md、封面、main.tex、术语表和章节。
+- 独立报告：[qa/publication-design-10.md](qa/complete-review-archive.md#publication-design-10)，创建提交SHA 572aa0819dade3aba488e9de72f1982de89dfa66。按流程先回读六轮qa、数学专项01—06、出版预检07—09、quality-check.md、progress.md、封面、main.tex、术语表和章节。
 - 封面：深蓝+暖金原创新A4 LaTeX/TikZ封面，正态密度矢量曲线、双线书脊、中文主标题/作者和英文书名，不暗示出版社系列授权。最新封面修订SHA 46d1d974f7629005cfc8f6573b6e86dcaa0d767b。
 - **独立封面已实编译**：本地标准book+xeCJK/Noto Serif CJK SC+TikZ测试外壳实际XeLaTeX连续两遍成功，生成A4一页PDF（595.28×841.89pt，约72KiB），渲染PNG审视底色、曲线、中文主标题和英文页脚无裁剪。该PDF/PNG/TeX快照已在当前对话供用户查看。它**不是整本ElegantBook中文译稿编译成功**，不可混同。
 - 正文稿态语言：逐份读取chapters目录82份TeX，排查QA/草稿过程用语；修正多处可见编辑指令，重要数学勘误和成立条件继续保留。检查器新增印刷正文内部QA语句的静态拦截，提交49b7c0e04807221527e7bb5c496bb11eb48ec38e，尚未在GitHub Actions的Runner执行。
@@ -336,7 +336,7 @@
 
 ## 出版前校排专项11｜2026-10-26：可读数学文风、中文索引与过期静态检查规则修复
 
-- 独立记录：[qa/publication-preflight-11.md](qa/publication-review-07-to-12-archive.md#publication-preflight-11)，提交 SHA `5c32efc9728fe0b32c4fb3caf7786e592658a80f`。承接前10项工程与审校记录，不倒改前轮历史报告。
+- 独立记录：[qa/publication-preflight-11.md](qa/complete-review-archive.md#publication-preflight-11)，提交 SHA `5c32efc9728fe0b32c4fb3caf7786e592658a80f`。承接前10项工程与审校记录，不倒改前轮历史报告。
 - LaTeX封面进一步做两遍XeLaTeX的**独立最小封面**测试与图像核对，修正顶部细线穿过分类文字的问题。封面最新定位提交 `63fb90a48d366b1fc3acbde2d5db817a795bc5c3`；测试使用简化`ctexbook`外壳，不能冒称整书ElegantBook编译成功。
 - 正文出版语言：定理6.18/6.23、定理8.16后的表述及习题商分母条件，删去「按原著补写」「不能误称自足」「须特别复核」等内部审校语，保留紧性定理依赖和原著确证的数学勘误；提交 `9c1dfdf7`、`80de2783`、`9c556f3f`、`df907364`。
 - 中文动态索引：按重要定义/定理位置新增17条`\index{pinyin@中文术语}`，覆盖奇异分布、康托函数、勒贝格分解、常用不等式、多维反演、克拉梅尔—沃尔德、各类收敛、外测度、绝对连续性、条件期望、Doob—Dynkin等；分别提交 `727de353`、`803896da`、`04326013`、`827e33b3`、`a8d7b500`、`f237a260`、`abe9da1f`。旧`book-index.tex`是原著英文印刷页码，不可作为中文成品页码。
@@ -349,7 +349,7 @@
 - 直接对照原书印刷第145页（用户底本PDF物理第154页）和中文 chapters/ch07-2.tex：此前正式中文稿以打字机序列替换原著无理旋转式，保留数学教学功能但留下原著公式未录入的覆盖缺口。
 - 本轮恢复 X_n(ω)=1_(0,1/n)({nπ+ω}) 及 P(X_n=1)=1/n 的原著可核计算，保留“补充例7.4A”二进制打字机序列并给出严格的依概率收敛和处处不收敛证明。原著声称每一点无穷多次取1的缩小目标断言仍未独立证成，正文明确区分证明范围。
 - 定理7.7结束句删除“原书不提供独立证明”等过程化语句，用引理7.9和第二柯尔莫哥洛夫强大数定律说明逻辑依赖。源码提交 d98e2b390dfaa4c5b11b174fd6ea529844dcbeb6，GitHub回读blob c6060e93ed1d5cb898a068b79d61b835f1431721。
-- 独立证据报告 [qa/publication-preflight-12.md](qa/publication-review-07-to-12-archive.md#publication-preflight-12)，创建提交 dab223dad50e6db75967009948b1f1125e7dc35e；只对原书对应段落作局部Q1/Q2/Q4核验，不代表六类全书终审通过。
+- 独立证据报告 [qa/publication-preflight-12.md](qa/complete-review-archive.md#publication-preflight-12)，创建提交 dab223dad50e6db75967009948b1f1125e7dc35e；只对原书对应段落作局部Q1/Q2/Q4核验，不代表六类全书终审通过。
 - 继续阻塞：Actions旧run 40282271178 的job 121437973955步骤接口为空、日志404 BlobNotFound，未获取整书XeLaTeX成功日志或成品PDF；中文动态索引、图形、375题独立演算、翻译公开发行授权尚待终验。下一轮先抓GitHub Actions系统annotations并尝试整书实编译。
 
 - 专项12后续交叉引用修复：定义7.8后的正文从“例7.4表明”改为“补充例7.4A直接证明”，避免将原著无理旋转未证断言误用为证明。源码提交 9a2e355adb19712c73b694b6610d5f7fcfb75149，ch07-2.tex 最新blob e89765ba6bce42ff468727a3c648ea60cc155fce。本文件保守静态检查显示大括号、数学界定符和proof环境数目闭合，不等于整书编译。
@@ -357,14 +357,14 @@
 
 ### 2026-10-28 审校报告源码精简（独立 Draft PR）
 
-- 原 `qa/round-1.md`—`qa/round-6.md` 与六份数学专项 `qa/post-round-6-math-01.md`—`qa/post-round-6-math-06.md`，在工作分支中按原顺序原样归档为 `qa/rounds-1-to-6-archive.md`、`qa/post-round-6-math-archive.md`。
+- 原 `qa/round-1.md`—`qa/round-6.md` 与六份数学专项 `qa/post-round-6-math-01.md`—`qa/post-round-6-math-06.md`，在工作分支中按原顺序原样归档为 `qa/complete-review-archive.md`、`qa/complete-review-archive.md`。
 - 合计 **12 份 Markdown → 2 份 Markdown（净减 10）**；每篇原始 SHA 与正文区间记录在 `qa/source-archive-manifest.json`，并由 `qa/verify_source_archive.py` 校验。
 - 这是版本库资料整理，不是新增翻译轮次、数学验证或出版级 PDF 检查；工作流、XeLaTeX 与版权验收仍须独立完成，Draft PR 不等于 `main` 已完成合并。
 
 
 ### 2026-10-28 出版审校档案继续精简
 
-- 将出版预检 07、08、09、11、12 及第10阶段设计/润色两份，共七份原始 Markdown 无损合订至 `qa/publication-review-07-to-12-archive.md`；连同此前两组，合计 **19份原报告归档为3份，原全书 Markdown 24→8（净减少16份）**。
+- 将出版预检 07、08、09、11、12 及第10阶段设计/润色两份，共七份原始 Markdown 无损合订至 `qa/complete-review-archive.md`；连同此前两组，合计 **19份原报告归档为3份，原全书 Markdown 24→8（净减少16份）**。
 - 仅发生 QA 报告整理、台账链接更新与清单校验，不表示既有数学审校、编译/索引、图形、原文及 PDF 出版门禁通过；主分支须待 Draft PR 正式验收合并才反映变化。
 
 

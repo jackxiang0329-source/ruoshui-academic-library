@@ -64,3 +64,7 @@
 原第 9 章 6 份按页拆分的提示/答案源码已合并至 `chapters/ch09-hints.tex`。原来的六组内容仍按主文件顺序存在，以 BEGIN/END ORIGINAL 注释标识，可从 Git 历史定位原文件；`tools/check_translation.py` 已同步检查此单一入口和六个分页标记。这是目录结构优化，不表示新一轮数学或 PDF 终审。
 
 第2章原17个分片现统一在 `chapters/ch02.tex`，`tools/check_translation.py` 按原分节标记恢复逐节题号质检，继续要求题号1—375连续且无缺失。
+
+## 2026-10-29：历史阶段审校Markdown总卷
+
+原三份阶段档案（六轮、六轮后专项、出版审校）合为 [一份历史审校总卷](qa/complete-review-archive.md)，保留原档案的3份Git Blob SHA、内部19份报告Git Blob SHA、原日期和所有旧深链接锚点。`qa/source-archive-manifest.json` 与 `qa/verify_source_archive.py` 扩展为双层字节检查；现行进度、质量记录及术语表继续独立。此次仅归并历史文件，不代表数学证明、译校或者PDF编译验收。
