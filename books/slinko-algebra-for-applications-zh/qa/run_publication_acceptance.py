@@ -39,6 +39,12 @@ QA = BOOK / "qa"
 SOURCE_SCRIPT = "verify_compiled_pdf.py"
 ARCHIVE_SCRIPT = "audit_eight_pass_archive.py"
 ARCHIVED_ROUNDS = tuple(f"verify_eight_pass_round{i}.py" for i in range(1, 9))
+SECOND_ARCHIVE_SCRIPT = "audit_six_round_archive.py"
+SECOND_ARCHIVED = (
+    "verify_round1_6.py", "verify_round2_6.py", "verify_round3_6.py",
+    "verify_round5_6.py", "verify_round6_later_solutions.py",
+    "verify_round6_solutions.py",
+)
 GAP_EVIDENCE = {
     "verify_remediation_gap_round1.py":
         "PASS: actual GAP interpreter loaded the helper and decoded example",
@@ -75,17 +81,26 @@ def run_python_regressions(report):
     checks = report["checks"] = []
     # The eight original 47-page rounds are virtual scripts after lossless
     # archiving: keep ALL eight individual reports and the >=28 QA gate.
-    archive_path = QA / ARCHIVE_SCRIPT
-    virtual = ({QA / name for name in ARCHIVED_ROUNDS}
-               if archive_path.is_file() else set())
+    archives = {
+        QA / ARCHIVE_SCRIPT: ARCHIVED_ROUNDS,
+        QA / SECOND_ARCHIVE_SCRIPT: SECOND_ARCHIVED,
+    }
+    # All archived originals remain distinct logical QA cases, even though
+    # their old paths no longer exist as physical files.
+    virtual_map = {
+        QA / original: archive_path
+        for archive_path, originals in archives.items()
+        if archive_path.is_file()
+        for original in originals
+    }
     physical = {p for p in QA.glob("verify_*.py")
                 if p.name != SOURCE_SCRIPT}
-    names = sorted(physical | virtual)
+    names = sorted(physical | set(virtual_map))
     if len(names) < 28:
         raise RuntimeError(f"expected at least 28 QA scripts, found {len(names)}")
     for p in names:
-        if p in virtual:
-            continue  # the archive --verify-only preflight AST-parses ALL originals
+        if p in virtual_map:
+            continue  # --verify-only AST-parses every archived original
         report["current_check"] = p.name + " (syntax)"
         try:
             ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
@@ -95,14 +110,16 @@ def run_python_regressions(report):
                 "message": str(exc)[-4000:],
             })
             raise
-    if virtual:
-        report["current_check"] = ARCHIVE_SCRIPT + " (integrity)"
+    for archive_path in archives:
+        if not archive_path.is_file():
+            continue
+        report["current_check"] = archive_path.name + " (integrity)"
         try:
             command([sys.executable, "-B", archive_path, "--verify-only"],
                     cwd=BOOK, timeout=900)
         except Exception as exc:
             checks.append({
-                "file": ARCHIVE_SCRIPT, "status": "FAIL: archive integrity",
+                "file": archive_path.name, "status": "FAIL: archive integrity",
                 "message": str(exc)[-6000:],
             })
             raise
@@ -110,8 +127,8 @@ def run_python_regressions(report):
         report["current_check"] = path.name
         print(f"[QA {i}/{len(names)}] {path.name}", flush=True)
         try:
-            argv = ([sys.executable, "-B", archive_path, path.name]
-                    if path in virtual else [sys.executable, "-B", path])
+            argv = ([sys.executable, "-B", virtual_map[path], path.name]
+                    if path in virtual_map else [sys.executable, "-B", path])
             out = command(argv, cwd=BOOK, timeout=900)
             # A passing Python exit does not prove GAP was exercised. The
             # two GAP-aware checks must attest their actual interpreter run.

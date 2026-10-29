@@ -139,6 +139,34 @@ def check_virtual_eight_rounds(directory: Path) -> None:
     assert sum(v[-1] in runner.ARCHIVED_ROUNDS for v in calls) == 8
 
 
+def check_two_archives_report_all_fourteen(directory: Path) -> None:
+    """Synthetic checks must retain 8+6 independently reported QA cases."""
+    sample_files(directory)
+    for archive_name in (runner.ARCHIVE_SCRIPT, runner.SECOND_ARCHIVE_SCRIPT):
+        (directory / archive_name).write_text(
+            "# synthetic archive placeholder\n", encoding="utf-8"
+        )
+    invoked = []
+
+    def simulate(argv, **kwargs):
+        invoked.append([str(x) for x in argv])
+        return "synthetic success"
+
+    report = {}
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", simulate
+    ):
+        checks = runner.run_python_regressions(report)
+    assert len(checks) == 42, checks  # 28 physical + eight + six
+    assert all(c["status"] == "PASS" for c in checks)
+    expected = set(runner.ARCHIVED_ROUNDS) | set(runner.SECOND_ARCHIVED)
+    observed = {c["file"] for c in checks}
+    assert expected <= observed
+    assert sum(v[-1] == "--verify-only" for v in invoked) == 2
+    assert sum(v[-1] in expected for v in invoked) == 14
+    assert "current_check" not in report
+
+
 def main() -> None:
     with TemporaryDirectory(prefix="slinko_acceptance_runner_tests_") as tmp:
         directory = Path(tmp)
@@ -148,6 +176,8 @@ def main() -> None:
         check_gap_attestation(directory)
     with TemporaryDirectory(prefix="slinko_archive_reporting_tests_") as tmp:
         check_virtual_eight_rounds(Path(tmp))
+    with TemporaryDirectory(prefix="slinko_two_archive_tests_") as tmp:
+        check_two_archives_report_all_fourteen(Path(tmp))
     print("Acceptance runner report persistence selftest: PASS (synthetic scenarios)")
 
 
