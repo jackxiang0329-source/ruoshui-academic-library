@@ -314,3 +314,8 @@
 ## 2026-10-29 严格数学 QA 源码组织更新（非新增数学验收）
 
 历史 `validate_strict_math_1_4.py`、`validate_strict_math_5_8.py`、`validate_strict_math_9_12.py`、`validate_strict_math_13_16.py`、`validate_strict_math_17_20.py` 五个独立Python脚本已全部归并于 `validate_strict_math_archive.py`，各自保留原始Git SHA、长度及完整原文，通过源完整性检查后由独立Python子进程顺序运行。原质量台账的数学证明、图形及PDF核验状态均未更改。由于GitHub Actions目前仍不能执行实际Runner步骤，本次没有将新分支的数学回归、XeLaTeX、PDF验收标成通过。
+
+
+## 2026-10-29 六份结构、图形和术语质检源无损整理
+
+原六份 `validate_sources.py`、`validate_part1_figures.py`、`validate_parts2_3_figures.py`、`validate_bibliography_index.py`、`validate_final_book.py`、`validate_terminology.py` 已按原字节与原执行顺序归并为 `validate_source_and_figures_archive.py`（净减5物理文件）。运行器保留全部数学、图目录、原页面索引、术语及结构断言，遇到原脚本异常仍以非零状态阻止构建；完整归档与逐项原始Git SHA-1可核验。独立数学、六连方及 PDF 审核仍保留。当前PR无可靠新版本GitHub Actions执行日志，不能将此次源码归档误称为新版原书250图与完整出版验收通过。

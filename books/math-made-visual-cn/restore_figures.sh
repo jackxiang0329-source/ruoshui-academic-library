@@ -19,12 +19,8 @@ if [[ "$count" -ne 250 ]]; then
   echo "Expected 250 extracted vector illustrations; found $count" >&2
   exit 1
 fi
-python3 validate_sources.py
-python3 validate_part1_figures.py
-python3 validate_parts2_3_figures.py
-python3 validate_bibliography_index.py
-python3 validate_final_book.py
-python3 validate_terminology.py
+python3 validate_source_and_figures_archive.py --verify-only
+python3 validate_source_and_figures_archive.py
 python3 validate_strict_final_crosscheck.py
 python3 validate_strict_math_archive.py --verify-only
 python3 validate_strict_math_archive.py

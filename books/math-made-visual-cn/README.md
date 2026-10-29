@@ -28,7 +28,7 @@
 
 ## GitHub 自动源码质检
 
-`restore_figures.sh` 在还原、校验250组插图后，依次运行 `validate_sources.py`、`validate_part1_figures.py`、`validate_parts2_3_figures.py`、`validate_bibliography_index.py`、`validate_hexominoes.py` 与 `validate_final_book.py`。这些程序检查全书章节、102道挑战题和101个解答标题（含10.5—10.6合并题）、图号与文件、图形裁切清单、156条参考文献及293个中文索引词目，并独立枚举35种六连方及11种立方体展开图。通过静态检查和XeLaTeX编译并不等于完成PDF页面逐页视觉质检。
+`restore_figures.sh` 在还原、校验250组插图后，先运行无损归档入口 `validate_source_and_figures_archive.py` 中六份原始源文件、图册、文献索引、术语与整书结构检查，再运行原有 `validate_strict_final_crosscheck.py`、`validate_strict_math_archive.py` 及独立 `validate_hexominoes.py`。这些程序检查全书章节、102道挑战题和101个解答标题（含10.5—10.6合并题）、图号与文件、图形裁切清单、156条参考文献及293个中文索引词目，并独立枚举35种六连方及11种立方体展开图。通过静态检查和XeLaTeX编译并不等于完成PDF页面逐页视觉质检。
 
 ## 2026-10-29：书末三件套无损合订
 
@@ -38,3 +38,8 @@
 ## 2026-10-29：五个分段严格数学回归无损合并
 
 将第1—4、5—8、9—12、13—16、17—20章对应的五份Python精确数学检查完整原文归并为 `validate_strict_math_archive.py`（5→1、净减4个仓库文件）。原程序、Git blob SHA-1 和 UTF-8字节数均留存于归档入口；独立Python子进程依原顺序执行所有旧数学断言，覆盖历史有理数、组合计数、精确铺砌及几何计算而不改动试题、翻译、TeX和图片。构建前由 `restore_figures.sh` 依次运行 `python3 validate_strict_math_archive.py --verify-only` 与 `python3 validate_strict_math_archive.py`，可以用原文件名作为位置参数仅运行该项。原始零散脚本可从Git历史恢复。源码无损核对不等于整书数学、原文插图或出版级PDF验收通过。
+
+
+## 2026-10-29：六份源码、插图目录和术语质检无损归档
+
+原 `validate_sources.py`、`validate_part1_figures.py`、`validate_parts2_3_figures.py`、`validate_bibliography_index.py`、`validate_final_book.py`、`validate_terminology.py` 的全部原始Python代码逐字归入 `validate_source_and_figures_archive.py`，保留各自Git Blob SHA-1、UTF-8字节数、历史文件名，**6→1、减少5份实际文件**。恢复250张图后，`restore_figures.sh` 先执行 `python3 validate_source_and_figures_archive.py --verify-only`，再按原顺序在独立子进程中执行全部六项；旧名也可以作为位置参数进行单项复测。原 `validate_strict_final_crosscheck.py`、数学QA五组归档、六连方枚举及PDF核验仍独立执行。没有因归并而放松图像、数学或出版QA条件；此次仅提交源码，并未完成新增PDF逐页校验。
