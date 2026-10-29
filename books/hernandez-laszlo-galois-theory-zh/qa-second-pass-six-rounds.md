@@ -1,5 +1,8 @@
 # 《伽罗瓦理论导论》第二次全书六批严格质检（2026-10-26 起）
 
+> **2026-10-29 归档升级**：原四份数学/出版质检汇总已合订至 [历史审校总档案](qa-historical-math-audits.md)；保留17份更早报告的原始校验和与原文，原主审校结论与未完成事项均不变。
+
+
 ## 最新状态纠偏
 
 **2026-10-26 对用户“检查得太少”的重新执行：**本记录原先仅用较粗粒度的章节摘要表述第1批，且错误宣称物理第6页“留白”。本次已**重新从物理第1页开始逐页阅读文本并浏览页图**，发现第6页实际上有完整的分圆域域塔图，修正源码和插图清单。已进一步改写尺规可作点定义、二面体群论证、群作用及轮换分解的数学表述。原先对第1批“核查并登记”不能理解成出版级终审通过；以下33页核对矩阵和新增提交作为最新、有据的核查状态。此前M1—M10不是本次的替代品。
@@ -11,11 +14,11 @@
 | 新批次 | 源 PDF 物理页 | 状态 | 主要操作 |
 |---|---:|---|---|
 | II-1/6 | 1—33 | **本次核查并登记；数学/插图/构建仍有终验限制** | 前置材料、第一章全部、第二章2.1—2.6节至物理33页 |
-| II-2/6 | 34—66 | 源文源码复审登记完成；出版终验阻塞 | 详见 [qa-second-pass-batch2-pp34-66.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch2-pp34-66) |
-| II-3/6 | 67—99 | 源文源码复审登记完成；出版终验阻塞 | 详见 [qa-second-pass-batch3-pp67-99.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch3-pp67-99) |
-| II-4/6 | 100—132 | 已执行逐页源文/源码核查；出版终验阻塞 | 60项编号，完整核查详见 [qa-second-pass-batch4-pp100-132.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch4-pp100-132) |
-| II-5/6 | 133—165 | 源文/源码逐页复审已登记；出版终验阻塞 | 43项首次编号、12章201小问及数学修订；详见 [qa-second-pass-batch5-pp133-165.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch5-pp133-165) 与 [qa-II5-page-matrix.md](qa-II5-II6-page-matrices.md#qa-II5-page-matrix) |
-| II-6/6 | 166—199 | 34页源码逐页审校登记完成；出版成品验收阻塞 | 第13章42项解答、201小问、15条书目、63词条；详见 [qa-second-pass-batch6-pp166-199.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch6-pp166-199)、[qa-II6-page-matrix.md](qa-II5-II6-page-matrices.md#qa-II6-page-matrix) |
+| II-2/6 | 34—66 | 源文源码复审登记完成；出版终验阻塞 | 详见 [qa-second-pass-batch2-pp34-66.md](qa-historical-math-audits.md#qa-second-pass-batch2-pp34-66) |
+| II-3/6 | 67—99 | 源文源码复审登记完成；出版终验阻塞 | 详见 [qa-second-pass-batch3-pp67-99.md](qa-historical-math-audits.md#qa-second-pass-batch3-pp67-99) |
+| II-4/6 | 100—132 | 已执行逐页源文/源码核查；出版终验阻塞 | 60项编号，完整核查详见 [qa-second-pass-batch4-pp100-132.md](qa-historical-math-audits.md#qa-second-pass-batch4-pp100-132) |
+| II-5/6 | 133—165 | 源文/源码逐页复审已登记；出版终验阻塞 | 43项首次编号、12章201小问及数学修订；详见 [qa-second-pass-batch5-pp133-165.md](qa-historical-math-audits.md#qa-second-pass-batch5-pp133-165) 与 [qa-II5-page-matrix.md](qa-historical-math-audits.md#qa-II5-page-matrix) |
+| II-6/6 | 166—199 | 34页源码逐页审校登记完成；出版成品验收阻塞 | 第13章42项解答、201小问、15条书目、63词条；详见 [qa-second-pass-batch6-pp166-199.md](qa-historical-math-audits.md#qa-second-pass-batch6-pp166-199)、[qa-II6-page-matrix.md](qa-historical-math-audits.md#qa-II6-page-matrix) |
 
 ## II-1/6：源 PDF 物理第1—33页
 
@@ -122,10 +125,10 @@
 
 ## 第二次全书六批复审总结（2026-10-26）
 
-原著PDF物理页分段1—33、34—66、67—99、100—132、133—165、166—199，合计**199/199页**均有对应的逐页源码核查记录，**六批源码复审阶段完成**。每批的正式报告分别为`qa-second-pass-six-rounds.md`的第一批逐页矩阵、[qa-second-pass-batch2-pp34-66.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch2-pp34-66)、[qa-second-pass-batch3-pp67-99.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch3-pp67-99)、[qa-second-pass-batch4-pp100-132.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch4-pp100-132)、[qa-second-pass-batch5-pp133-165.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch5-pp133-165)与[qa-second-pass-batch6-pp166-199.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch6-pp166-199)；第五、六批另有独立33/34行逐页矩阵。
+原著PDF物理页分段1—33、34—66、67—99、100—132、133—165、166—199，合计**199/199页**均有对应的逐页源码核查记录，**六批源码复审阶段完成**。每批的正式报告分别为`qa-second-pass-six-rounds.md`的第一批逐页矩阵、[qa-second-pass-batch2-pp34-66.md](qa-historical-math-audits.md#qa-second-pass-batch2-pp34-66)、[qa-second-pass-batch3-pp67-99.md](qa-historical-math-audits.md#qa-second-pass-batch3-pp67-99)、[qa-second-pass-batch4-pp100-132.md](qa-historical-math-audits.md#qa-second-pass-batch4-pp100-132)、[qa-second-pass-batch5-pp133-165.md](qa-historical-math-audits.md#qa-second-pass-batch5-pp133-165)与[qa-second-pass-batch6-pp166-199.md](qa-historical-math-audits.md#qa-second-pass-batch6-pp166-199)；第五、六批另有独立33/34行逐页矩阵。
 
 第六批从原PDF第166页起核对第13章19条简答和23条复习题完整解答，**12.1—12.23全部201个小问与201个答题条目一一对应**；英文参考文献15键与中文一致；三页英文索引有63个一级术语条目，中文版当前沿用**原书印刷页码**而非译本页码。第175—176、178页共五幅数学图已经TikZ重绘并通过临时最小XeLaTeX测试，但并非整书成品验收。
 
 **全书出版终验未通过，仍有以下硬阻塞：**(1)未建立整本ElegantBook真实XeLaTeX成功日志及中文PDF逐页排版、断行/溢出验证；(2)史料肖像、手稿等图像版权许可与正式入排版未完成；(3)中文版实际页码的动态术语索引未生成；(4)虽审查了全章源码与重点数学论证，但并非每个定理与全部201个解答小问均已独立形式化复证；(5)译著正式出版/公开传播的授权状态仍需另行确认。不要把“199/199页源码审校登记完毕”写成“全书出版质量已合格”。
 
-另特别保留**II-6数学误判撤回**：12.22(16)的正确二面体等式是`ghg^{-1}=g²h`；阶段中曾误改为负二次幂，经复验已还原并严格说明，最终正确提交`976a5230adac8a3b69ac5dac380307d94012162d`。类似误判不得列入新增数学勘误。其余详见[qa-second-pass-batch6-pp166-199.md](qa-second-pass-batches-II2-II6.md#qa-second-pass-batch6-pp166-199)。
+另特别保留**II-6数学误判撤回**：12.22(16)的正确二面体等式是`ghg^{-1}=g²h`；阶段中曾误改为负二次幂，经复验已还原并严格说明，最终正确提交`976a5230adac8a3b69ac5dac380307d94012162d`。类似误判不得列入新增数学勘误。其余详见[qa-second-pass-batch6-pp166-199.md](qa-historical-math-audits.md#qa-second-pass-batch6-pp166-199)。

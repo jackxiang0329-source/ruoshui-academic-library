@@ -1,5 +1,8 @@
 # 《伽罗瓦理论导论》——六批翻译进度
 
+> **2026-10-29 历史数学质检无损合订**：原四份 Markdown 审校汇总现由 [`qa-historical-math-audits.md`](qa-historical-math-audits.md) 按原Git Blob完整保存；原17份数学报告的SHA及顺序检验继续有效。此次仅整理历史记录，未修改数学正文，也不代表完整XeLaTeX/PDF出版验收。
+
+
 原著：David Hernandez、Yves Laszlo, *Introduction to Galois Theory*, Springer Undergraduate Mathematics Series, 2024。依据用户上传英文 PDF：199 个物理页。目标为简体中文完整初译及独立的出版质检。权威主稿位于私有仓库 `jackxiang0329-source/math-book-translations` 的 `图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】/`。
 
 ## 六批连续范围（以原 PDF 物理页为准）

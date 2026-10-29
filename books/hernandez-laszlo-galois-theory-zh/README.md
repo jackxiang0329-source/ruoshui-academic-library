@@ -1,5 +1,8 @@
 # 《伽罗瓦理论导论》中文翻译工程
 
+> **2026-10-29 历史数学质检无损合订**：原四份 Markdown 审校汇总现由 [`qa-historical-math-audits.md`](qa-historical-math-audits.md) 按原Git Blob完整保存；原17份数学报告的SHA及顺序检验继续有效。此次仅整理历史记录，未修改数学正文，也不代表完整XeLaTeX/PDF出版验收。
+
+
 原书：David Hernandez、Yves Laszlo，Introduction to Galois Theory，Springer Undergraduate Mathematics Series，2024。
 ISBN（纸）：978-3-031-66181-5；ISBN（电子）：978-3-031-66182-2；DOI：10.1007/978-3-031-66182-2。
 

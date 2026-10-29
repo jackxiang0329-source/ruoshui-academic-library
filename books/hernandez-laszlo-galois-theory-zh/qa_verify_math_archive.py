@@ -17,8 +17,37 @@ def git_blob_sha(data: bytes) -> str:
     ).hexdigest()
 
 
+
+def verify_outer_archives(manifest: dict) -> None:
+    """Exact Git SHA restoration for the four former higher-level archives."""
+    outer = manifest["outer_archive"]
+    path = ROOT / outer["path"]
+    data = path.read_bytes()
+    assert data.count(b"<!-- GALOIS_QA_BEGIN ") == len(outer["sources"])
+    assert data.count(b"<!-- GALOIS_QA_END ") == len(outer["sources"])
+    cursor = 0
+    for source in outer["sources"]:
+        name, sha, count = source["path"], source["git_blob_sha"], source["bytes"]
+        begin = f"<!-- GALOIS_QA_BEGIN name={name} sha={sha} bytes={count} -->\n".encode()
+        end = f"\n<!-- GALOIS_QA_END name={name} -->".encode()
+        at = data.find(begin, cursor)
+        assert at >= cursor, ("Missing or reordered outer archive", name)
+        start = at + len(begin)
+        raw = data[start:start+count]
+        assert len(raw) == count and data[start+count:start+count+len(end)] == end, name
+        assert git_blob_sha(raw) == sha, ("Old outer Git Blob SHA changed", name)
+        assert not (ROOT / name).exists(), ("Stale standalone QA archive", name)
+        cursor = start + count + len(end)
+    assert not data[cursor:].strip(), "Trailing unexpected outer archive content"
+    for group in manifest["groups"]:
+        assert group["archive"] == outer["path"], "Old archive pointer remains"
+    control = (ROOT / "qa-second-pass-six-rounds.md").read_text(encoding="utf-8")
+    for source in outer["sources"]:
+        assert f"]({source['path']}" not in control, ("Stale control link", source["path"])
+
 def verify() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    verify_outer_archives(manifest)
     names = []
     for group in manifest["groups"]:
         archive = ROOT / group["archive"]
@@ -56,7 +85,7 @@ def verify() -> None:
     for name in names:
         if name in control and f"[{name}]" not in control:
             raise AssertionError(f"Unmigrated report link: {name}")
-    print("OK: 17 archived reports match historical SHA, order, and links")
+    print("OK: 4 former outer QA archive blobs + 17 nested reports retain exact SHA/order/links")
 
 
 if __name__ == "__main__":
