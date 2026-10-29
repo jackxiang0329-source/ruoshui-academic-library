@@ -133,8 +133,8 @@ def check_virtual_eight_rounds(directory: Path) -> None:
         checks = runner.run_python_regressions(report)
     assert len(checks) == 36, checks  # 28 physical and eight archived
     assert all(c["status"] == "PASS" for c in checks)
-    assert [c["file"] for c in checks if c["file"] in runner.ARCHIVED_ROUNDS] == \\
-           list(runner.ARCHIVED_ROUNDS)
+    observed = [c["file"] for c in checks if c["file"] in runner.ARCHIVED_ROUNDS]
+    assert observed == list(runner.ARCHIVED_ROUNDS), observed
     assert sum(v[-1] == "--verify-only" for v in calls) == 1
     assert sum(v[-1] in runner.ARCHIVED_ROUNDS for v in calls) == 8
 
