@@ -9,11 +9,11 @@ import argparse
 from pathlib import Path
 import re
 import sys
+from verify_book_bundles import recover
 
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX_SOURCE = ROOT / "backmatter" / "source-index.tex"
 
 
 def main():
@@ -76,7 +76,7 @@ def main():
         if opts.print_ready and (re.search(r"Missing character: There is no", data) or
                                  "There were undefined references" in data):
             issues.append(f"{logfile}: 存在缺字或未解交叉引用")
-    if opts.print_ready and "原书页码" in INDEX_SOURCE.read_text(encoding="utf-8"):
+    if opts.print_ready and "原书页码" in recover("backmatter/source-index.tex"):
         issues.append("现有中英索引仍指向英文原著的页码，须按中文版页码重新生成正式主题索引")
     print(f"PDF布局检查：页数={len(doc)}，A4异常={len(bad_pages)}，"
           f"实际图像实例={total_images}，可检索中文字数={cjk_chars}，"

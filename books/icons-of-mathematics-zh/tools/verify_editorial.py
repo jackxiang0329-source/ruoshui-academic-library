@@ -8,17 +8,16 @@
 """
 from collections import Counter
 from pathlib import Path
+from verify_book_bundles import recover, verify as verify_bundles
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "main.tex"
 CHAPTERS = list((ROOT / "chapters").glob("ch*.tex"))
 SOLUTIONS = list((ROOT / "solutions").glob("sol*.tex"))
-SOURCES = [BOOK, ROOT / "chapters" / "preface.tex",
-           ROOT / "chapters" / "icons-index.tex",
+SOURCES = [BOOK, ROOT / "chapters" / "frontmatter-combined.tex",
            *CHAPTERS, *SOLUTIONS,
-           ROOT / "backmatter" / "source-index.tex",
-           ROOT / "backmatter" / "about-authors.tex",
+           ROOT / "backmatter" / "book-endmatter-combined.tex",
            ROOT / "backmatter" / "index-zh.tex"]
 BANNED_PROCESS = [
     "目视校核", "本译稿", "后续质检", "尚待质检", "本轮质检", "待进一步翻译",
@@ -41,6 +40,7 @@ def visible(src):
 
 
 def scan():
+    verify_bundles()
     errors = []
     expected_files = [
         *(ROOT / "chapters" / f"ch{i:02d}.tex" for i in range(1, 21)),
@@ -101,7 +101,7 @@ def scan():
         errors.append("正文与解答必须都对缺失的PNG显式报错")
     if r"\documentclass[lang=cn,chinesefont=nofont,scheme=chinese" not in main:
         errors.append("缺少官方ElegantBook中文版文类选项")
-    if "等轴双曲线" in visible((ROOT / "chapters" / "icons-index.tex").read_text(encoding="utf-8")):
+    if "等轴双曲线" in visible(recover("chapters/icons-index.tex")):
         errors.append("20章图标目录的主译名应统一为直角双曲线")
     return errors, len(actual)
 

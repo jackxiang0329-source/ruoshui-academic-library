@@ -59,3 +59,9 @@ GitHub项目现仍未把481张PNG二进制图源保存至Git树；严格图像�
 - 原独立片段仍可由主分支合并前的Git历史按SHA恢复；此次改动只对源码组织负责，真实XeLaTeX、配图及PDF验收另计，未经授权不发布。
 
 - 书末资料进一步合订：3份参考文献分段并入 `backmatter/references.tex`；中英文索引各2份合成1份，保留160条文献及354条原文—中文对应词目，并调整对应静态QA。
+
+## 2026-10-29：卷首、书末无损源码归并
+
+- 将 `chapters/preface.tex` 与 `chapters/icons-index.tex` 连续合为 `chapters/frontmatter-combined.tex`；将 `backmatter/references.tex`、`backmatter/source-index.tex` 和 `backmatter/about-authors.tex` 连续合为 `backmatter/book-endmatter-combined.tex`。本书TeX **33→30份**；主入口30→27处 `\\input`。
+- 旧5份源码的原始UTF-8字节、Git Blob SHA与顺序按注释段逐字保留，可由 `python3 tools/verify_book_bundles.py` 完整恢复并复算SHA。参考文献160条、双语词目354条的原始源审计仍由现有 `tools/verify_backmatter.py` 执行。
+- 单独的 `backmatter/index-zh.tex`（354项）和英文原版 `source-index-original.tex` 均保留，正式中文版索引页码仍需另行编排。20章、158道挑战题和481组图像引用不动；三轮XeLaTeX、原图审计、索引分页与公开版权许可未由本次归并验收。

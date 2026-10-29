@@ -8,6 +8,7 @@ validity, final Chinese pagination, visual figure crops, or XeLaTeX compilation.
 from pathlib import Path
 import re
 import sys
+from verify_book_bundles import recover, verify as verify_bundles
 
 ROOT = Path(__file__).resolve().parents[1]
 BACK = ROOT / "backmatter"
@@ -19,7 +20,8 @@ def fail(message):
 
 
 def lines_from(path, macro):
-    content = path.read_text(encoding="utf-8").splitlines()
+    content = (recover(str(path.relative_to(ROOT))) if path.name == "references.tex"
+               else path.read_text(encoding="utf-8")).splitlines()
     prefix = "\\" + macro + "{"
     found = []
     for lineno, line in enumerate(content, 1):
@@ -62,6 +64,7 @@ def bilingual(path):
 
 
 def verify():
+    verify_bundles()
     sources = lines_from(BACK / "source-index-original.tex", "origindexentry")
     pairs = bilingual(BACK / "index-zh.tex")
     if len(sources) != 354 or len(pairs) != 354:
@@ -75,10 +78,9 @@ def verify():
         fail(f"Bibliography records differ from original 160: {ref_counts}")
 
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
-    index_main = (BACK / "source-index.tex").read_text(encoding="utf-8")
-    for item in ("references", "source-index", "about-authors"):
-        if rf"\input{{backmatter/{item}}}" not in main:
-            fail(f"main.tex missing backmatter/{item}")
+    index_main = recover("backmatter/source-index.tex")
+    if main.count(r"\input{backmatter/book-endmatter-combined}") != 1:
+        fail("main.tex missing combined source bibliography/index/biographies")
     for item in ("index-zh",):
         if rf"\input{{backmatter/{item}}}" not in index_main:
             fail(f"source-index.tex missing bilingual file {item}")
