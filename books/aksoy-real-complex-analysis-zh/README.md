@@ -125,3 +125,8 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 ## 2026-10-29：第5轮后续十份数学回归脚本归并
 
 第5轮历史专项脚本 `qa_sixpass_05b.py` 至 `qa_sixpass_05k.py` 已归并至 `qa_sixpass_05_followups.py`。原十份独立源码全文、UTF-8 字节长度与 Git Blob SHA-1 保存在脚本可逆源码档案中。可使用 `python3 qa_sixpass_05_followups.py --verify-only` 校验历史来源，`python3 qa_sixpass_05_followups.py` 顺序执行全部十项，或 `python3 qa_sixpass_05_followups.py i` 仅执行图形专项检查。原 `qa_sixpass_05.py` 主回归脚本及其他轮独立脚本保持原状。Git 历史可追溯十份旧文件名。未更改数学正文、TeX 或图稿；没有运行成功的数学回归与 XeLaTeX/PDF 验收证据时不得宣称通过。
+
+
+### 2026-10-29 第六轮数学 QA 原样归档
+
+三份 `qa_sixpass_06a.py`、`qa_sixpass_06b.py`、`qa_sixpass_06c.py` 的原始数学断言与计算程序完整保存于 `qa_sixpass_06_archive.py`（3→1）。每份保留独立 Git Blob SHA-1、UTF-8字节数及原源码，执行前核验，采用三个独立Python子进程隔离 mpmath/SymPy 的数值精度及全局状态。`python3 qa_sixpass_06_archive.py --verify-only` 只检查归档内容；在已安装 SymPy 和 mpmath 的环境下，`python3 qa_sixpass_06_archive.py` 依序执行全部原测试，也可用原文件名参数单独执行。此归档不改变原题、源码内容、完整数学终审与PDF出版验收状态。

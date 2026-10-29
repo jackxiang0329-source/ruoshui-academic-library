@@ -20,3 +20,8 @@
 ### 2026-10-29 Python 源码归并审核边界
 
 十份 `qa_sixpass_05b.py`—`qa_sixpass_05k.py` 已原样归档为 `qa_sixpass_05_followups.py`，保留 SHA/字节数校验和逐轮独立执行入口，减少九份物理 Python 文件。此变更是历史数学回归程序整理，仍需实际执行、独立数学审查与 PDF 版式终验；`.migration-pending` 不撤销。
+
+
+## 2026-10-29 第六轮精确/数值数学脚本归档
+
+原 `qa_sixpass_06a.py`、`qa_sixpass_06b.py`、`qa_sixpass_06c.py` 三个独立回归程序已逐字打包为 `qa_sixpass_06_archive.py` 并留存每段原 Git SHA、UTF-8长度，减少两份物理文件；原数学断言逐字保留并可在独立Python子进程运行。本轮只完成归档完整性静态校验，未取得远端Actions和完整数学回归、XeLaTeX/PDF终验成功日志；不撤销迁移中标记。
