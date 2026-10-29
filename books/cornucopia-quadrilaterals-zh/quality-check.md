@@ -56,3 +56,10 @@
 - 从 `395dacdce16b` 基线，新建独立 Draft PR，将第一章两份分轮 TikZ 文件合为 `figures/ch01-details.tex`，第二章四份图形源合为原路径 `figures/ch02-diagrams.tex`；全书 TeX 文件数从 12 份减至 8 份（净减 4 份）。
 - 六份原始源片段在合订文件中按原顺序保留，用 `BEGIN/END ORIGINAL` 注释隔离；`qa_figure_merge_manifest.json` 保存逐文件 Git blob SHA，`qa_verify_figure_merge.py` 用 Git blob 哈希校验正文未改变、旧输入不残留。修改 `ch01.tex`、`ch02.tex` 的加载关系，不改公式、译文、图形坐标、题目或证明。
 - **未完成**：此轮没有真实 XeLaTeX 三遍、PDF 图形逐页质检、原著几何图逐线审查；§2.9 `ch02-s9.tex` 未接入且数学/图形仍待核验。该 PR 不应在 CI、编译与审校证据补齐前合并。
+
+## 2026-10-29｜PR #4 的 §2.9—2.10 无损回迁
+
+- [x] 旧 §2.9 `ch02-s9.tex` 与原分支15道挑战题（4个原始片段）已按原文接入唯一 `ch02.tex`，不新增零散章文件；现有该独立旧文件已删除。
+- [x] 四组原分支TikZ图追加到现有 `figures/ch02-diagrams.tex`；历史原字节和Git Blob SHA在现行QA清单中逐份可追溯。
+- [x] 既有 `qa_verify_figure_merge.py` 新增四组挑战题8+5+1+1、标签唯一性与4个图形宏的静态检查。
+- [ ] 未完成：15题独立解答、原著图片逐线核查、PR #5 第3—11章与书末迁移、出版授权、全书XeLaTeX和PDF成品验收。

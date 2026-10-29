@@ -59,8 +59,27 @@ def verify() -> None:
             if old in active:
                 raise AssertionError(f"{driver}: dangling input to deleted TeX: {old}")
 
+    # Verify recovered chapter fragments were inserted as 15 numbered challenges.
+    chapter = (ROOT / "chapters/ch02.tex").read_text(encoding="utf-8")
+    figures = (ROOT / "figures/ch02-diagrams.tex").read_text(encoding="utf-8")
+    assert chapter.count(r"\section{旁切四边形与厄克特定理}") == 1
+    assert chapter.count(r"\section{挑战题}") == 1
+    assert chapter.count(r"\input{figures/ch02-diagrams.tex}") == 1
+    counts = (("1-8", 8), ("9-13", 5), ("14", 1), ("15", 1))
+    for suffix, expected in counts:
+        name = f"chapters/ch02-s10-challenges-{suffix}.tex"
+        start = chapter.split(f"% BEGIN ORIGINAL: {name}\n", 1)[1]
+        body = start.split(f"% END ORIGINAL: {name}\n", 1)[0]
+        assert len(re.findall(r"(?m)^\\item(?:\s|$)", body)) == expected, name
+    for name in ("ExtangentialDiagram", "UrquhartDiagram",
+                 "ChallengePentagonDiagram", "ChallengeHeptagonDiagram"):
+        assert figures.count(r"\newcommand{\quad" + name + "}") == 1, name
+    assert r"\ref{thm:bicentric-formulas}" in chapter
+    labels = re.findall(r"\\label\{([^}]+)\}", chapter)
+    assert len(labels) == len(set(labels)), "Duplicate Chapter 2 label"
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
-          f"{len(deleted)} redundant sources absent, drivers rewired.")
+          f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked.")
 
 
 if __name__ == "__main__":
