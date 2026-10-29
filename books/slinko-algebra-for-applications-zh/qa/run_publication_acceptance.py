@@ -93,6 +93,19 @@ def run_python_regressions(report):
         QA / SECOND_ARCHIVE_SCRIPT: SECOND_ARCHIVED,
         QA / THIRD_ARCHIVE_SCRIPT: THIRD_ARCHIVED,
     }
+    # Production must fail closed: a small missing archive could otherwise
+    # leave >=28 logical tests and silently stop checking its original files.
+    # Synthetic QA fixtures patch QA to an independent temporary directory.
+    if QA.resolve() == (BOOK / "qa").resolve():
+        missing = [p.name for p in archives if not p.is_file()]
+        if missing:
+            error = "missing required original-source QA archives: " + ", ".join(missing)
+            checks.append({
+                "file": ", ".join(missing), "status": "FAIL: missing archive",
+                "message": error,
+            })
+            report["current_check"] = "required archived QA manifest"
+            raise FileNotFoundError(error)
     # All archived originals remain distinct logical QA cases, even though
     # their old paths no longer exist as physical files.
     virtual_map = {

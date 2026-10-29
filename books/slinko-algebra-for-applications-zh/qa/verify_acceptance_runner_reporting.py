@@ -200,6 +200,34 @@ def check_three_archives_keep_eighteen_cases(directory: Path) -> None:
     assert "current_check" not in report
 
 
+def check_missing_archive_fails_closed(book: Path) -> None:
+    """A missing four-test archive MUST fail even if >=28 tests remain."""
+    directory = book / "qa"
+    directory.mkdir()
+    sample_files(directory)
+    for archive_name in (runner.ARCHIVE_SCRIPT, runner.SECOND_ARCHIVE_SCRIPT):
+        (directory / archive_name).write_text("# synthetic archive\n",
+                                               encoding="utf-8")
+    report = {}
+    with patch.object(runner, "BOOK", book), patch.object(
+        runner, "QA", directory
+    ), patch.object(
+        runner, "command", side_effect=AssertionError("MUST NOT run QA")
+    ):
+        try:
+            runner.run_python_regressions(report)
+        except FileNotFoundError as exc:
+            assert runner.THIRD_ARCHIVE_SCRIPT in str(exc)
+        else:
+            raise AssertionError("missing archived math checks were skipped")
+    assert report["checks"] == [{
+        "file": runner.THIRD_ARCHIVE_SCRIPT,
+        "status": "FAIL: missing archive",
+        "message": "missing required original-source QA archives: " +
+                   runner.THIRD_ARCHIVE_SCRIPT,
+    }], report["checks"]
+
+
 def main() -> None:
     with TemporaryDirectory(prefix="slinko_acceptance_runner_tests_") as tmp:
         directory = Path(tmp)
@@ -213,6 +241,8 @@ def main() -> None:
         check_two_archives_report_all_fourteen(Path(tmp))
     with TemporaryDirectory(prefix="slinko_three_archive_tests_") as tmp:
         check_three_archives_keep_eighteen_cases(Path(tmp))
+    with TemporaryDirectory(prefix="slinko_missing_archive_tests_") as tmp:
+        check_missing_archive_fails_closed(Path(tmp))
     print("Acceptance runner report persistence selftest: PASS (synthetic scenarios)")
 
 
