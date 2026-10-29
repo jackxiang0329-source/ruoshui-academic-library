@@ -40,6 +40,10 @@ jobs:
           fetch-depth: 0
       - name: Test checker
         run: python3 -m unittest discover -s scripts -p test_source_whitespace.py
+      - name: Self-test archive integrity checker (synthetic no dependencies)
+        run: python3 scripts/verify_python_qa_archives.py --self-test
+      - name: Verify all 22 historical QA archive entrypoints (127 Python originals)
+        run: python3 scripts/verify_python_qa_archives.py
       - name: Check new source lines only
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
