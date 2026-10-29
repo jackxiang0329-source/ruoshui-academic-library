@@ -105,3 +105,9 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 ## 2026-10-28：图3.16／3.19指数映射专项
 
 图3.16严格遵循原译稿 `-\pi<t\le\pi` 的半开基本带：下端空心、上端实心，标出两端的共同指数像 `-e^a`，修正实部坐标 `a` 的位置。图3.19说明金色割线仅供后续对数黎曼曲面副本粘合使用，并非从完整指数像中删去该射线。现有第7轮脚本增加半开段、圆周和射线的数学数值检查。59段历史原始正文Git SHA均不变；中文图像编译与对原文视觉核验仍待完成。
+
+## 2026-10-29：第3.5节习题1—9分段源码可逆合订
+
+- 原 `aksoy_solutions_330_1_2.tex`、`aksoy_solutions_330.tex`、`aksoy_solutions_330_4_7.tex` 三个相邻 TeX 解答模块按原 `aksoy_body_pp303_348.tex` 的输入次序合为 `aksoy_solutions_330_combined.tex`。保留原始三份 Git blob SHA、UTF-8字节数与原文件的每一字节。
+- 新增 `qa_aksoy_problem330_bundle.js`，对3份历史原稿逐段重算 Git Blob SHA-1、检查顺序、旧文件清除及正文新输入；在 `build_aksoy.sh` 正式编译前运行。第3.5节其余习题源码及各轮数学与图稿 QA 均未改动。
+- 本书 TeX **67→65份**，全仓 **582→580份**。该变动仅是源码无损整理；GitHub Actions 的真实执行、三轮XeLaTeX与PDF逐页视觉验收仍待取得证据，`.migration-pending` 门禁保持不变。

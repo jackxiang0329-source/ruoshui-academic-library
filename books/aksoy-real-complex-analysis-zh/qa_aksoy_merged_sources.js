@@ -44,6 +44,29 @@ function extract(name, readOriginal) {
   if (at < 0 || b.indexOf(begin, at + begin.length) >= 0)
     throw Error('legacy begin marker missing/duplicated: ' + name);
   const start = at + begin.length;
+  // The modern manuscript combines three section-3.5 solution inputs.
+  // Restore *only* those old \input lines while checking the historical p323_331
+  // Git blob; other TeX and all 59 original fragment hashes stay unchanged.
+  if (name === 'aksoy_p323_331.tex') {
+    const endMarker = '% === END ORIGINAL: ' + name + ' ===';
+    const stop = b.indexOf(endMarker, start);
+    if (stop < start || b.indexOf(endMarker, stop + endMarker.length) >= 0)
+      throw Error('Unclosed or duplicate historical p323_331 marker');
+    const current = b.slice(start, stop);
+    const now = '\\input{aksoy_solutions_330_combined.tex}';
+    const before = [
+      '\\input{aksoy_solutions_330_1_2.tex}',
+      '\\input{aksoy_solutions_330.tex}',
+      '\\input{aksoy_solutions_330_4_7.tex}',
+    ].join('\n');
+    if (current.split(now).length !== 2)
+      throw Error('Unexpected modern §3.5 input position: ' + name);
+    const restored = current.replace(now, before);
+    if (Buffer.byteLength(restored,'utf8') !== entry.part.byte_size ||
+        gitHash(restored) !== entry.part.git_blob_sha)
+      throw Error('Historical §3.5 source modified beyond input redirection: ' + name);
+    return restored;
+  }
   const offset = Buffer.byteLength(b.slice(0,start),'utf8');
   const content = Buffer.from(b,'utf8').subarray(offset, offset + entry.part.byte_size).toString('utf8');
   const suffix = (content.endsWith('\n') ? '' : '\n') + '% === END ORIGINAL: ' + name + ' ===';
