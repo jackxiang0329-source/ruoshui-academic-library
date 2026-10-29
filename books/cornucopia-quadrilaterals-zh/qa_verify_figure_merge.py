@@ -78,6 +78,37 @@ def verify() -> None:
     labels = re.findall(r"\\label\{([^}]+)\}", chapter)
     assert len(labels) == len(set(labels)), "Duplicate Chapter 2 label"
 
+
+    # Unwind every PR #5 Chapter 3 inline source to the original 23-input driver.
+    chapter3_group = next(g for g in manifest["groups"]
+                          if g["target"] == "chapters/ch03.tex")
+    original_driver = (ROOT / "chapters/ch03.tex").read_bytes()
+    chapter3 = original_driver.decode("utf-8")
+    assert chapter3.count(r"\chapter{四边形的对角线}") == 1
+    assert chapter3.count(r"\section{挑战题}") == 1
+    assert len(re.findall(r"\\section\{", chapter3)) == 8
+    assert not re.search(r"(?m)^\\input\{", chapter3)
+    tags = re.findall(r"\\label\{([^}]+)\}", chapter3)
+    assert len(tags) == len(set(tags)), "Chapter 3 duplicate label"
+    for item in chapter3_group["sources"]:
+        name = item["path"]
+        begin = f"% BEGIN ORIGINAL: {name}\n".encode("utf-8")
+        end = f"% END ORIGINAL: {name}\n".encode("utf-8")
+        start = original_driver.index(begin)
+        stop = original_driver.index(end, start + len(begin)) + len(end)
+        if name == chapter3_group["auxiliary_source"]:
+            # This extra figure was loaded by PR #5 main.tex, outside the driver.
+            replacement = b""
+        else:
+            replacement = f"\\input{{{name}}}\n".encode("utf-8")
+        original_driver = original_driver[:start] + replacement + original_driver[stop:]
+    # The PR #5 extra rhombic-solids figure must be defined, not just archived.
+    defined = set(re.findall(r"\\newcommand\{(\\quad[A-Z][A-Za-z]+)\}", chapter3))
+    used = set(re.findall(r"\\quad[A-Z][A-Za-z]+", chapter3))
+    assert used.issubset(defined), ("Undefined Chapter 3 diagrams", used-defined)
+    expected = chapter3_group["driver_git_blob_sha"]
+    assert git_blob_sha(original_driver) == expected, "PR #5 driver changed"
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
           f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked.")
 
