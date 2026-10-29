@@ -1670,3 +1670,8 @@ qa/verify_volume1_318_319.py已新增并配置到build-pdf.yml，源文防回退
 ## 2026-10-29 第一卷专项数学QA四份源码归档（本PR）
 
 第14/26/31题、第60题、第317题、第318—319题的四份原数学Python检查已按原文、旧Git Blob SHA和UTF-8长度留存在 `qa/verify_volume1_special_archive.py`（4→1）。原CLI选项和每个检查的独立执行、退出失败码均保留；旧文件名只用于Git历史与归档入口。已更新构建前的四处旧调用，保留卷首、区间、跨章、语言/原书PDF审查现有门槛。本次若GitHub Actions依旧零步骤失败，绝不能声称新版数学断言或XeLaTeX已真正执行成功。
+
+
+## 2026-10-29 第一卷卷首与333题跨章质量检查继续无损并档
+
+`qa/verify_volume1_frontmatter.py` 及 `qa/verify_volume1_crosschapter.py`（独立数学/源文件测试，后者支持 `--math-only`、`--root`）已整份加入原 `qa/verify_volume1_special_archive.py`，其四份已有历史源码保留，新归档共计六份原源码，净减少两份实际Python文件。单项仍通过原文件名选择、独立Python进程及各自非零退出标记执行，主构建和PR源码工作流均已重定向。前提仍是有真实的Runner执行记录；源码SHA无损并不能证明333题全书数学或完整XeLaTeX/PDF出版审阅成功。
