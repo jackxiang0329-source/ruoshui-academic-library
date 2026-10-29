@@ -198,6 +198,36 @@ def verify() -> None:
                         + restored[stop:])
         assert git_blob_sha(restored) == group["driver_git_blob_sha"], name
 
+
+    # Reconstruct the PR #5 bibliography and original-print-page index drivers.
+    for name, count in (("chapters/bibliography.tex", 3),
+                        ("chapters/index.tex", 4)):
+        group = next(g for g in manifest["groups"] if g["target"] == name)
+        assert len(group["sources"]) == count, name
+        content = (ROOT / name).read_bytes()
+        assert not re.search(rb"(?m)^\s*\\input\{", content), name
+        restored = content
+        for item in group["sources"]:
+            old_name = item["path"]
+            begin = f"% BEGIN ORIGINAL: {old_name}\n".encode("utf-8")
+            end = f"% END ORIGINAL: {old_name}\n".encode("utf-8")
+            first = restored.index(begin)
+            last = restored.index(end, first+len(begin)) + len(end)
+            restored = (restored[:first] + f"\\input{{{old_name}}}\n".encode()
+                        + restored[last:])
+        assert git_blob_sha(restored) == group["driver_git_blob_sha"], name
+    for item in manifest["standalone_endmatter_sources"]:
+        filename = item["path"]
+        assert git_blob_sha((ROOT / filename).read_bytes()) == item["git_blob_sha"], filename
+    entry = (ROOT / "main.tex").read_text(encoding="utf-8")
+    assert entry.count(r"\usepackage{url,xurl}") == 1
+    assert entry.find(r"\input{chapters/ch11.tex}") < entry.find(
+        r"\input{chapters/appendix-glossary.tex}")
+    assert entry.find(r"\input{chapters/credits-permissions.tex}") < entry.find(
+        r"\input{chapters/bibliography.tex}") < entry.find(
+        r"\input{chapters/index.tex}") < entry.find(
+        r"\input{chapters/back-cover-note.tex}")
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
           f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked, Ch4–7 old drivers recovered with standalone TikZ SHA checks.")
 
