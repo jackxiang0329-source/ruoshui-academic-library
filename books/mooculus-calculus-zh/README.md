@@ -123,3 +123,7 @@ python3 qa_remaining_archive.py qa_remaining_6_final.py
 ```
 
 主构建工作流依旧逐项运行六个旧名代表的测试；书末材料专项工作流只运行全书终检，保留分项失败语义。完整数学、译本全书XeLaTeX三轮和PDF页图终验须依靠真实成功运行日志，不能由SHA检查替代。
+
+### 2026-10-29：第0—5章TeX可逆合订（6→2）
+
+本书 `chapters/ch00_functions.tex` 至 `chapters/ch05_product_quotient.tex` 六份连续原稿按章节顺序合入 `chapters/chapters-00-02.tex` 与 `chapters/chapters-03-05.tex` 两份。保留每份旧 Git Blob SHA-1、UTF-8 原始字节数和独立 BEGIN/END 标记；`qa_editorial.py` 新增 **6/6原字节恢复**、顺序/旧路径及16章逻辑入口检查，`main.tex` 改为依序输入两个合订块。教材章节与习题、公式、插图未删改，本书TeX净减 **4份**。GitHub Actions runner 在执行步骤前失败（Issue #41），故目前只证实静态源完整性，**不代表数学、XeLaTeX或PDF终验收通过**。
