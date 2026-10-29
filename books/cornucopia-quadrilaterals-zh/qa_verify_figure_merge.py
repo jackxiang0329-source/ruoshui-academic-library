@@ -228,6 +228,39 @@ def verify() -> None:
         r"\input{chapters/index.tex}") < entry.find(
         r"\input{chapters/back-cover-note.tex}")
 
+
+    # Restore all 27 PR #5 challenge-solution TeX fragments from one file.
+    solutions_group = next(g for g in manifest["groups"]
+                           if g["target"] == "chapters/solutions.tex")
+    assert len(solutions_group["sources"]) == 27
+    data = (ROOT / "chapters/solutions.tex").read_bytes()
+    original = data.decode("utf-8")
+    recovered = data
+    for item in solutions_group["sources"]:
+        name = item["path"]
+        begin = f"% BEGIN ORIGINAL: {name}\n".encode("utf-8")
+        end = f"% END ORIGINAL: {name}\n".encode("utf-8")
+        start = recovered.index(begin)
+        stop = recovered.index(end, start+len(begin)) + len(end)
+        recovered = (recovered[:start]
+                     + f"\\input{{{name}}}\n".encode("utf-8")
+                     + recovered[stop:])
+    assert git_blob_sha(recovered) == solutions_group["driver_git_blob_sha"]
+    dep = next(item for item in manifest["standalone_source_dependencies"]
+               if item["required_by"] == "chapters/solutions.tex")
+    assert git_blob_sha((ROOT / dep["path"]).read_bytes()) == dep["git_blob_sha"]
+    assert original.count(r"\input{" + dep["path"] + "}") == 1
+    assert re.findall(r"(?m)^\s*\\input\{([^}]+)\}", original) == [dep["path"]]
+    defined = re.findall(r"\\newcommand\{(\\quad[A-Z][A-Za-z]+)\}",
+                         original + (ROOT / dep["path"]).read_text(encoding="utf-8"))
+    used = set(re.findall(r"\\quad[A-Z][A-Za-z]+", original))
+    assert len(defined) == len(set(defined)), "Duplicate solutions TikZ macro"
+    assert used.issubset(set(defined)), ("Missing solution diagrams", used-set(defined))
+    book_main = (ROOT / "main.tex").read_text(encoding="utf-8")
+    assert book_main.find(r"\input{chapters/ch11.tex}") < book_main.find(
+        r"\input{chapters/solutions.tex}") < book_main.find(
+        r"\input{chapters/appendix-glossary.tex}")
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
           f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked, Ch4–7 old drivers recovered with standalone TikZ SHA checks.")
 

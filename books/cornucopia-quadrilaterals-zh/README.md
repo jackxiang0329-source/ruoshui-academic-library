@@ -38,3 +38,7 @@
 ## 2026-10-29｜书末附录、许可、文献与索引的无损迁移
 
 沿原PR #5入口顺序，将完整术语表、图片署名与许可说明、原始印刷页码索引、参考文献与封底译介接入主稿。原文献3个TeX分片已无损合入一个 `chapters/bibliography.tex`，原索引4个分片已无损合入一个 `chapters/index.tex`；原7份分片的Git Blob SHA和两个旧driver的SHA保存在现有清单。术语表、许可说明和封底译介保留旧PR文件原字节及Git SHA，主入口显式引入 `url,xurl` 供许可网址使用。索引页码仍为原书印刷页码，不是中文译本最终页码；实际出版前须重新制索引。挑战题书后解答仍处待迁移状态，不得将当前稿称为全书完成或PDF验收通过。
+
+## 2026-10-29｜PR #5 书后挑战题参考解答压缩
+
+旧 PR #5 `chapters/solutions.tex` 的27份活跃 `\\input` 分片已无损合订为单独 `chapters/solutions.tex`（包括15份TikZ定义和12份解答正文），从第11章后按原书顺序正式接入主稿。第9章参考解答内部仍唯一引用原图稿 `figures/solutions-s9-figures-round29.tex`，该源必须独立保留且原Git Blob SHA不变。27份旧片段、原27输入driver SHA及额外图源SHA保存在原校验清单，可逆恢复；现有 `qa_verify_figure_merge.py` 追加图形宏完整性、旧driver字节恢复与额外图形SHA检查。旧 28 份活跃源现仅需要两份主稿文件；真正逐题推导的数学终审、图形原著对照、XeLaTeX/PDF成品及版权许可仍未完成。
