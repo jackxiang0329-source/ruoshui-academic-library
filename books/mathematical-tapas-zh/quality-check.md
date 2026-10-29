@@ -1665,3 +1665,8 @@ qa/verify_volume1_318_319.py已新增并配置到build-pdf.yml，源文防回退
 ## 2026-10-28 第一卷卷首源码再合订（源码结构，非出版验收）
 
 原第一卷 `imprint` / `foreword` / `notations` / `classification` 四份卷首 TeX 已按唯一的原 `main.tex` 顺序合为 `chapters/volume1-original-frontmatter.tex`（4→1，净减3份）。四段各自保留原 Git Blob SHA 和原始内容字节、BEGIN/END 标记；原文件从新树工作区移除但 Git 历史保留。原有 `qa/verify_volume1_frontmatter.py` 改为先逐段恢复并核验 Git blob，再执行全部原有分类/记号/书目信息断言。合订不改变题目、答案、作者文字或插图，也不意味着 XeLaTeX/PDF、数学终审通过。
+
+
+## 2026-10-29 第一卷专项数学QA四份源码归档（本PR）
+
+第14/26/31题、第60题、第317题、第318—319题的四份原数学Python检查已按原文、旧Git Blob SHA和UTF-8长度留存在 `qa/verify_volume1_special_archive.py`（4→1）。原CLI选项和每个检查的独立执行、退出失败码均保留；旧文件名只用于Git历史与归档入口。已更新构建前的四处旧调用，保留卷首、区间、跨章、语言/原书PDF审查现有门槛。本次若GitHub Actions依旧零步骤失败，绝不能声称新版数学断言或XeLaTeX已真正执行成功。

@@ -67,3 +67,8 @@ python3 qa/verify_publication_hygiene.py
 ### 2026-10-29：第一卷8份分段数学回归归档
 
 已将第一卷第38—333题8份区间型数学检查源码无损归入 `qa/verify_volume1_batches.py`（8→1），覆盖原 `verify_volume1_038_074.py` 至 `verify_volume1_297_333.py`。各份历史源码、字节长度、Git Blob SHA-1 与原运行顺序均可自动核对，数学断言原样保留，每份测试在独立子进程中执行。使用 `python3 qa/verify_volume1_batches.py --verify-only` 核查原源码 SHA，使用 `python3 qa/verify_volume1_batches.py` 执行八份原回归；可使用历史文件名位置参数只运行一份。本项不涉及其他第一卷专用 QA、翻译正文、数学公式、源插图或 XeLaTeX 参数；不得把静态归档视为新版本完整回归与出版终验。
+
+
+## 2026-10-29：第一卷四份定点数学质检无损合并
+
+原 `qa/verify_volume1_early_14_26_31.py`、`qa/verify_volume1_060.py`、`qa/verify_volume1_317.py`、`qa/verify_volume1_318_319.py` 的四份Python源码已**4→1**原样合入 `qa/verify_volume1_special_archive.py`，净减少3个物理文件。新入口记录旧Git Blob SHA-1、UTF-8字节长度与历史原文件全文；`--verify-only` 校验完整性；传递旧文件名可单独运行，`--math-only`、`--root` 等参数保持传给原程序。主构建仍在原先的四个测试位置分别执行，且先做SHA/AST完整性预检；已经归并的八个区间QA、跨章节质量审查和卷首检查保持独立。没有修改数学证明正文、TeX和原图，不能将源码一致性测试称为全书数学/PDF验收。
