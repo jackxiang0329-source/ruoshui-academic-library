@@ -169,3 +169,7 @@
 - 仅第9章 `chapters/ch9_4_4_gf64_list.tex` 因被正文 `\\input` 嵌套引用、代表独立大段GAP程序输出而保留。其余第3—9章各有唯一章级主源。
 - `main.tex` 直接输入改为15处章节/前后附文入口，远端树静态核对15/15目标存在；16份 `chapters/*.tex` 中6处嵌套引用全部存在（5幅TikZ独立插图+GF(64)列表）。
 - 已适配 `qa/verify_complete_source.py` 的历史逻辑片段计数和源SHA检查，修复GAP附录脚本旧路径（`verify_remediation_gap_round1.py`、`verify_appendix_gap_listings.py`）；此次是**远端Git源码结构与字节一致性静态核验**，未获得GitHub Actions完整Python/GAP、XeLaTeX三轮或PDF逐页视觉通过证据，PR继续Draft，不直接合并main或发布PDF。
+
+## 2026-10-29：参考文献与原著页码索引可逆合订
+
+原 `chapters/ch11_references.tex`（原著26条文献）与 `chapters/index_zh.tex`（中英双语305条以上，索引仍指向原著印刷页码）连续归入 `chapters/book-endmatter-combined.tex`，各原始字节、SHA-1 Git Blob 和先后顺序均保存。`qa/merged_tex.py` 为旧路径及 `index_zh_*.tex` 历史分组提供带 SHA 校验的读取接口；`qa/verify_index_zh.py`、`qa/verify_complete_source.py`、`qa/verify_ch11_codes_compression.py`、`qa/verify_remediation_editorial_round4.py` 同步改用旧片段恢复读取。本书 TeX **22→21**，仓库 TeX **580→579**。这是源码结构与历史来源的无损整理，不宣称已通过Python全套数学测试、GAP、XeLaTeX或实际PDF逐页终验。

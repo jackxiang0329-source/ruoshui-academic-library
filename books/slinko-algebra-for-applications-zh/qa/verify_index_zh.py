@@ -7,7 +7,7 @@ page numbers. The index is deliberately subject-grouped and each group links
 to the translated chapter start (not to a falsely inferred exact page).
 """
 from pathlib import Path
-from merged_tex import from_chapters
+from merged_tex import from_chapters, verify_endmatter_archive
 import re
 
 BOOK = Path(__file__).resolve().parents[1]
@@ -41,12 +41,11 @@ KEY_ENGLISH = (
 )
 
 def verify():
-    master = (CHAPTERS/"index_zh.tex").read_text(encoding="utf-8")
+    verify_endmatter_archive(BOOK)
+    master = from_chapters(BOOK, "index_zh.tex")
     main = (BOOK/"main.tex").read_text(encoding="utf-8")
     assert r"\usepackage{multicol}" in main
-    assert main.index(r"\input{chapters/ch11_references.tex}") < main.index(
-        r"\input{chapters/index_zh.tex}")
-    assert main.count(r"\input{chapters/index_zh.tex}") == 1
+    assert main.count(r"\input{chapters/book-endmatter-combined.tex}") == 1
     assert r"\begin{multicols}{2}" in master
     assert r"\end{multicols}" in master
     assert "原著2020年版的印刷页码" in master

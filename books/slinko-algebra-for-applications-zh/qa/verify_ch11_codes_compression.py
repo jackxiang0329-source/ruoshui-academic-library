@@ -157,7 +157,7 @@ def check():
             else:
                 assert stack and stack.pop()==env,name
         assert not stack,name
-    refs=(ROOT/"chapters/ch11_references.tex").read_text(encoding="utf-8")
+    refs=from_chapters(ROOT, "ch11_references.tex")
     assert refs.count(r"\item ")==26
     print("Slinko coding and compression Chapter 11 regression: passed")
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 import re
-from merged_tex import MERGED, CHAPTER_PARTS, CHAPTER_GROUPS, source_position, from_chapters, verify_bundle
+from merged_tex import MERGED, CHAPTER_PARTS, CHAPTER_GROUPS, source_position, from_chapters, verify_bundle, verify_endmatter_archive
 
 BOOK = Path(__file__).resolve().parents[1]
 MAIN = BOOK / "main.tex"
@@ -66,7 +66,7 @@ def run() -> None:
     # Merging page-sized TeX files should not reduce logical source coverage.
     # Count each merged ch3/ch4/ch5/ch6 source by its original fragment count, while
     # independently checking exact BEGIN/END boundaries below.
-    logical_sources = len(master_refs)
+    logical_sources = len(master_refs) + (1 if "chapters/book-endmatter-combined.tex" in master_refs else 0)
     for bundle, fragments in MERGED.items():
         if bundle.startswith(("ch3_", "ch4_", "ch5_", "ch6_", "ch7_", "ch8_", "ch9_")) and f"chapters/{bundle}" in master_refs:
             logical_sources += len(fragments) - 1
@@ -102,8 +102,7 @@ def run() -> None:
         "chapters/ch6_1.tex", "chapters/ch7_1.tex",
         "chapters/ch8_1.tex", "chapters/ch9_1.tex",
         "chapters/ch10_1.tex", "chapters/ch11.tex",
-        "chapters/ch11_references.tex",
-        "chapters/index_zh.tex",
+        "chapters/book-endmatter-combined.tex",
     ]
     for name in required:
         assert name in master_refs, f"missing main section: {name}"
@@ -166,9 +165,8 @@ def run() -> None:
             assert not (CHAPTER_DIR / old).exists(), f"stale split chapter: {old}"
         assert source_position(BOOK, master_file)[0] >= 0
 
-    assert master_refs.index("chapters/ch11_references.tex") < (
-        master_refs.index("chapters/index_zh.tex")
-    ), "bibliography must precede the index"
+    verify_endmatter_archive(BOOK)
+    assert source_position(BOOK, "ch11_references.tex") < source_position(BOOK, "index_zh.tex"), "bibliography must precede the index"
 
     seen: set[Path] = set()
     active: set[Path] = set()

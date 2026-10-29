@@ -111,7 +111,7 @@ def check_figures_and_includes() -> int:
 
 
 def check_index_bibliography() -> int:
-    master = (CH/"index_zh.tex").read_text(encoding="utf-8")
+    master = from_chapters(ROOT, "index_zh.tex")
     assert r"\newcommand{\SGroup}[2]" in master
     assert r"\newcommand{\SIndex}[3]" in master
     assert "原著2020年版的印刷页码" in master
@@ -141,7 +141,7 @@ def check_index_bibliography() -> int:
     assert groups == 11 and indices >= 305, (groups, indices)
     code = from_chapters(ROOT, "index_zh_code.tex")
     assert r"\SIndex{最近邻解码}{Nearest-neighbour decoding}{196}" in code
-    refs = (CH/"ch11_references.tex").read_text(encoding="utf-8")
+    refs = from_chapters(ROOT, "ch11_references.tex")
     assert refs.count(r"\item ") == 26
     return indices
 

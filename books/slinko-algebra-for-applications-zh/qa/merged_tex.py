@@ -85,8 +85,59 @@ def _source_part(book: Path, filename: str) -> str:
     return restored
 
 
+
+# Standalone original book-end files are now housed in one consecutive
+# source file. Restore exact UTF-8 bytes before any old per-file QA.
+BOOK_ENDMATTER = "book-endmatter-combined.tex"
+BOOK_ENDMATTER_PARTS = (
+    ("ch11_references.tex", "c5d8d6e02006ced26e86e42e160d6dd7b2ee9c91", 4336),
+    ("index_zh.tex", "79312bdf9f24bdb444ce245b564ee1d822ad4bab", 19603),
+)
+
+
+def archived_endmatter(book: Path, filename: str) -> str:
+    entries = {name: (sha, size) for name, sha, size in BOOK_ENDMATTER_PARTS}
+    if filename not in entries:
+        raise FileNotFoundError(filename)
+    sha, size = entries[filename]
+    data = (book / "chapters" / BOOK_ENDMATTER).read_bytes()
+    begin = (f"% === BEGIN ARCHIVED SOURCE chapters/{filename} "
+             f"SHA {sha} BYTES {size} ===\n").encode("utf-8")
+    end = f"% === END ARCHIVED SOURCE chapters/{filename} ===\n".encode("utf-8")
+    assert data.count(begin) == data.count(end) == 1, filename
+    start = data.index(begin) + len(begin)
+    original = data[start:start + size]
+    assert len(original) == size and original.endswith(b"\n"), filename
+    assert data[start + size:start + size + len(end)] == end, filename
+    actual_sha = hashlib.sha1(
+        b"blob " + str(size).encode("ascii") + b"\0" + original
+    ).hexdigest()
+    assert actual_sha == sha, ("historical Git blob changed", filename)
+    assert not (book / "chapters" / filename).exists(), filename
+    return original.decode("utf-8")
+
+
+def verify_endmatter_archive(book: Path) -> None:
+    data = (book / "chapters" / BOOK_ENDMATTER).read_bytes()
+    positions = []
+    for filename, sha, size in BOOK_ENDMATTER_PARTS:
+        marker = (f"% === BEGIN ARCHIVED SOURCE chapters/{filename} "
+                  f"SHA {sha} BYTES {size} ===\n").encode("utf-8")
+        positions.append(data.index(marker))
+        archived_endmatter(book, filename)
+    assert positions == sorted(positions), "Bibliography/index order changed"
+    master = (book / "main.tex").read_text(encoding="utf-8")
+    assert master.count(r"\input{chapters/book-endmatter-combined.tex}") == 1
+    assert r"\input{chapters/ch11_references.tex}" not in master
+    assert r"\input{chapters/index_zh.tex}" not in master
+
+
 def source_position(book: Path, filename: str) -> tuple[int, int, int]:
     master = (book / "main.tex").read_text(encoding="utf-8")
+    if filename in {name for name, _, _ in BOOK_ENDMATTER_PARTS}:
+        verify_endmatter_archive(book)
+        needle = r"\input{chapters/book-endmatter-combined.tex}"
+        return (master.index(needle), 0 if filename == "ch11_references.tex" else 1, 0)
     if filename in CHAPTER_PARTS:
         needle = r"\input{chapters/ch11.tex}"
         assert master.count(needle) == 1, filename
@@ -117,6 +168,8 @@ def source_position(book: Path, filename: str) -> tuple[int, int, int]:
 
 
 def from_chapters(book: Path, filename: str) -> str:
+    if filename in {name for name, _, _ in BOOK_ENDMATTER_PARTS}:
+        return archived_endmatter(book, filename)
     # Even if a historical source is also the *new* physical filename
     # (e.g. ch3_1.tex), return its old exact logical slice to QA callers.
     if any(filename in parts for parts in CHAPTER_GROUPS.values()):
@@ -127,7 +180,7 @@ def from_chapters(book: Path, filename: str) -> str:
     if filename in CHAPTER_PARTS:
         return _source_part(book, filename)
     if filename.startswith("index_zh_") and filename.endswith(".tex"):
-        text = (book / "chapters/index_zh.tex").read_text(encoding="utf-8")
+        text = archived_endmatter(book, "index_zh.tex")
         start = "% --- BEGIN ORIGINAL " + filename + " ---"
         end = "% --- END ORIGINAL " + filename + " ---"
         parts = re.findall(
