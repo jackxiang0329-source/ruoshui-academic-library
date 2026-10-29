@@ -59,3 +59,7 @@ python3 qa/verify_publication_hygiene.py
 - `main.tex` 四处卷首输入改为一处；整书原先100份TeX，整理分支此前58→46份，本次进一步**46→43份**，累计净减少 **57份（57%）**。目前主入口直接引用 **28处均存在且无重复**。
 - `qa/verify_publication_hygiene.py` 在既有12段补证/答案 SHA 检查基础上新增卷首4段的源SHA、顺序、旧散文件缺失验证（共16个历史逻辑源段受审计）；该Python脚本已在 `.github/workflows/build-pdf.yml` 所列检查流程之中。
 - 第202、205、207题独立补证、相关烟测、作者开放题和插图仍保留；本批按源文件回比与Git目录静态核验完成，但**未通过新分支整书Python数学QA、XeLaTeX、PDF逐页视觉核验**。最新catalog运行 **#40634885214** 为 completed/failure、job **steps=0**，是步骤执行前失败；PR仍保持Draft，不合并main。
+
+### 2026-10-29：第二卷13份 Python 数学专项回归无损合并
+
+原 `qa/verify_124_188_219.py` 至 `qa/verify_open_problems_223_230.py` 中由构建流程依次执行的13份脚本，现完整归入 `qa/verify_volume2_batches.py`（13→1）。每份原始源码和 Git blob SHA-1、UTF-8 字节数保留，执行时在**独立 Python 子进程**中恢复历史文件名、`__file__`、导入目录和正常错误退出行为；各原脚本执行顺序保持与历史 Actions 相同。运行 `python3 qa/verify_volume2_batches.py --verify-only` 查看归档核验，`python3 qa/verify_volume2_batches.py` 执行全部13份回归；原旧文件名仍可用位置参数单独执行。未修改任何 TeX 正文、数学证明或图档；真实回归和 PDF 质量最终以独立成功日志为准。
