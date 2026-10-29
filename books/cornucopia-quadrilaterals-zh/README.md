@@ -22,3 +22,7 @@
 ## 2026-10-29｜PR #5 第3章紧凑回迁（23+1→1）
 
 已将 PR #5 中第 3 章的19份原正文片段、4份章节内TikZ定义以及由旧全书入口独立加载的一份菱形十二面体图稿，全部无损纳入唯一 `chapters/ch03.tex`；编译入口 `main.tex` 现按第1—3章顺序加载。历史24个源Git Blob、旧第3章23条输入顺序及原驱动 Git Blob SHA 都由 `qa_figure_merge_manifest.json` / `qa_verify_figure_merge.py` 验证。没有增加任何第3章散文件；原章有 §3.1—§3.8（含挑战题），数学/几何图并未完成原著逐页终验。PR #5 的第4—11章、题解、索引与其他出版素材依然待独立迁移。
+
+## 2026-10-29｜PR #5 第4、5章原始TeX紧凑回迁
+
+已将 PR #5 的第4章4份原编译分片（2份可编辑TikZ、2份数学正文）无损合入 `chapters/ch04.tex`，第5章5份分片（4份正文、1份TikZ）无损合入 `chapters/ch05.tex`。主入口依次编译第1—5章。第五章调用的梯形图形宏在前一章原源中定义，未丢失跨章依赖。旧分片9个Git Blob SHA和旧驱动两个 SHA 继续由 `qa_figure_merge_manifest.json` / `qa_verify_figure_merge.py` 检查。PR #5 第6—11章与习题解答、参考文献、索引及授权仍待另批迁移；此结构核验不代表原著图逐线或XeLaTeX/PDF出版验收。

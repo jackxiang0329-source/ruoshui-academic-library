@@ -109,8 +109,37 @@ def verify() -> None:
     expected = chapter3_group["driver_git_blob_sha"]
     assert git_blob_sha(original_driver) == expected, "PR #5 driver changed"
 
+
+    # Recover old PR #5 Chapter 4/5 drivers byte-exactly from nine inline pieces.
+    restored_chapters = []
+    for chapter_no, expected_sections in ((4, 8), (5, 6)):
+        path = f"chapters/ch{chapter_no:02d}.tex"
+        group = next(g for g in manifest["groups"] if g["target"] == path)
+        payload = (ROOT / path).read_bytes()
+        reader_text = payload.decode("utf-8")
+        assert reader_text.count(r"\chapter{") == 1, path
+        assert len(re.findall(r"\\section\{", reader_text)) == expected_sections, path
+        assert not re.search(r"(?m)^\s*\\input\{", reader_text), path
+        ids = re.findall(r"\\label\{([^}]+)\}", reader_text)
+        assert len(ids) == len(set(ids)), (path, "duplicate labels")
+        driver = payload
+        for source in group["sources"]:
+            name = source["path"]
+            begin = f"% BEGIN ORIGINAL: {name}\n".encode("utf-8")
+            end = f"% END ORIGINAL: {name}\n".encode("utf-8")
+            start = driver.index(begin)
+            stop = driver.index(end, start+len(begin)) + len(end)
+            driver = driver[:start] + f"\\input{{{name}}}\n".encode() + driver[stop:]
+        assert git_blob_sha(driver) == group["driver_git_blob_sha"], path
+        restored_chapters.append(reader_text)
+    both = "\n".join(restored_chapters)
+    used = set(re.findall(r"\\quad[A-Z][A-Za-z]+", both))
+    defined = set(re.findall(r"\\newcommand\{(\\quad[A-Z][A-Za-z]+)\}", both))
+    assert used.issubset(defined), ("Chapter 4/5 missing diagram definitions", used-defined)
+    assert len(re.findall(r"\\chapter\{", both)) == 2
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
-          f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked.")
+          f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked, Ch4/5 old drivers recovered.")
 
 
 if __name__ == "__main__":
