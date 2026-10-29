@@ -105,3 +105,8 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 ## 2026-10-29：六轮 Python 数学质检程序合订
 
 将原 `qa_math_round1.py` 至 `qa_math_round6.py` 的全部原始源码逐字归档至 `qa_math_rounds.py`；运行 `python3 qa_math_rounds.py --verify-only` 可复核每份历史原始 Git Blob SHA-1／字节长度。运行 `python3 qa_math_rounds.py` 执行全部六轮，或 `python3 qa_math_rounds.py 3` 单独运行第三轮。独立数学断言未删减，工作流改用新入口；原文件及版本可从 Git 历史恢复。此源代码整理**不代表全书数学、XeLaTeX 或 PDF 出版验收通过**。
+
+
+## 2026-10-29 六轮后3份专项数学回归归档
+
+原 `qa_math_post6.py`（定义域、相关变化率和极值）、`qa_math_post6_round2.py`（第8.1节49道极限题）、`qa_math_post6_round3.py`（第10章31道牛顿/Euler/中值定理相关题）已逐字归并至 `qa_math_post6_archive.py`（3→1）。所有旧源码、Git blob SHA-1、UTF-8长度保留，提供原文件名定点执行，每项在隔离 Python 子进程中运行、保留原 `__file__` 与工作目录。可运行 `python3 qa_math_post6_archive.py --verify-only` 检验源档，或运行 `python3 qa_math_post6_archive.py` 执行三份原数学检查，亦可附 `qa_math_post6_round2.py` 仅执行49题极限。GitHub Actions工作流仍单独区分三项检查和失败步骤，不削弱原有答案、数学、PDF门禁；仍需真实运行成功和三遍 XeLaTeX、PDF逐页核验，未获得日志时不得宣称验收通过。
