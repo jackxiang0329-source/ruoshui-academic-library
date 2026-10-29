@@ -46,3 +46,11 @@
 - 原书参考文献、出处与致谢、符号索引、主题索引四份整合为 `chapters/backmatter.tex`，仍依原书顺序排入。**4→1，净减3个TeX**。
 - 每一原版文件内容未作编辑；合订文件中原文件边界均标注 `BEGIN/END ORIGINAL` + 历史Git Blob SHA；`qa/source-consolidation-manifest.json` 保存路径和原始字节数，并通过 `qa/verify_compacted_edition.py` 进行内容校验。
 - 和前置的旧答案归档 PR #51 合计：原书工程 **62→28份TeX（净减少34份）**。检查代码会改为从合订源中取回旧答案子稿与索引分页以继续验证数学与术语；勿误把静态校验或文本等价当作XeLaTeX、出版审校通过。
+
+
+## 2026-10-29：第12—19章奇数题答案再次无损归并
+
+- 将现有 `chapters/answers-odd-12-15.tex` 与 `chapters/answers-odd-16-19.tex` 的8个历史源码段，按原章序无损合为 `chapters/answers-odd-12-19.tex`。每个原始 Git Blob 的路径、SHA 与 UTF-8 字节长度保留；第11章 `answers/odd-answers-ch11.tex` 仍独立，未打乱答案在书中的顺序。
+- `qa/source-consolidation-manifest.json` 和 `qa/verify_compacted_edition.py` 已同步更新；`qa/verify_source_integrity.py` 将第12—19章映射到新的合订稿。构建工作流先运行源码归并SHA检查，再运行原有数学与源文件回归。
+- 本书 TeX **28→27份**，主文件直接 `\\input` **27→26处**；全仓 **583→582份**。预期归档检查仍覆盖22个历史源片段，原题、证明、符号与书末内容不做删节。
+- 本轮仅做源码结构整理；完整Python回归、XeLaTeX编译、PDF排版和译文数学终审仍须以真实运行及人工验收结果为准。

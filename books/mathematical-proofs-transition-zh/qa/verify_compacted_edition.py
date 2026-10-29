@@ -13,12 +13,11 @@ manifest = json.loads(
 groups = manifest["groups"]
 expected_names = (
     "chapters/answers-odd-01-10.tex",
-    "chapters/answers-odd-12-15.tex",
-    "chapters/answers-odd-16-19.tex",
+    "chapters/answers-odd-12-19.tex",
     "chapters/backmatter.tex",
 )
 assert tuple(groups) == expected_names, "Unexpected group ordering"
-assert [len(groups[n]) for n in groups] == [10, 4, 4, 4]
+assert [len(groups[n]) for n in groups] == [10, 8, 4]
 verified = 0
 for merged_path, originals in groups.items():
     merged = (ROOT / merged_path).read_bytes()
@@ -58,5 +57,5 @@ for rel in active:
     assert (ROOT / rel).is_file(), ("Broken TeX input", rel)
 assert verified == 22, verified
 print("PASS: 22/22 original TeX Git blobs identical and in order;")
-print("      all 27 direct TeX inputs resolve; book source is still editable.")
+print("      all 26 direct TeX inputs resolve; book source is still editable.")
 print("LIMIT: translation, mathematics, XeLaTeX, fonts and PDF are NOT certified.")

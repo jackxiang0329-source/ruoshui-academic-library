@@ -111,8 +111,7 @@ def original_chapter_segment(chapter: int, filename: str) -> str:
 
 ANSWER_GROUP_PATHS = {
     **{n: "chapters/answers-odd-01-10.tex" for n in range(1, 11)},
-    **{n: "chapters/answers-odd-12-15.tex" for n in range(12, 16)},
-    **{n: "chapters/answers-odd-16-19.tex" for n in range(16, 20)},
+    **{n: "chapters/answers-odd-12-19.tex" for n in range(12, 20)},
 }
 
 
