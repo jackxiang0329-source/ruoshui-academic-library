@@ -28,9 +28,14 @@
 
 ## 核查与恢复顺序
 
-1. 对照[迁移总台账](legacy-translation-inventory-2026-10-26.json)、[逐文件SHA与18份缺件清单](legacy-translation-blobs-2026-10-26.json)，保留所有历史Git对象。
+1. 对照[迁移总台账](legacy-translation-archive-2026-10-26.json)、[逐文件SHA与18份缺件清单](legacy-translation-archive-2026-10-26.json)，保留所有历史Git对象。
 2. 如有旧库管理权限，检查是否改名、删除或无法访问，能恢复时优先备份18份旧PDF/ZIP及原仓库完整历史；参考[旧库恢复/归档检查表](legacy-source-snapshot/RETIREMENT_CHECKLIST.md)。
 3. 在GitHub Actions的Runner执行恢复后运行目录、哈希和TeX依赖回归；此前确有Runner在任何step前失败，不能假定CI或XeLaTeX已通过。
 4. 每本书还须独立完成数学、插图、排版、版权核对及真正的PDF逐页验收。未完成前不得移除`.migration-pending`或自动公开发布。
 
 本文件只记录历史迁移状况和恢复入口，不代表14本书已具备出版条件。
+
+
+## 2026-10-29：历史迁移JSON双台账无损合订
+
+原两份 `legacy-translation-inventory-2026-10-26.json` 和 `legacy-translation-blobs-2026-10-26.json` 已归入 [统一迁移审计档案](legacy-translation-archive-2026-10-26.json)，分别封存原始JSON文本、历史Git Blob SHA-1及 UTF-8字节数。原14本书、714条来源记录、696份已复制与18份留在源库的文件状态未被更改。旧脚本通过 `scripts/verify_legacy_migration.py` 的数据读取接口恢复原文，不能把文件精简当成权利审查或迁移完整性放行。

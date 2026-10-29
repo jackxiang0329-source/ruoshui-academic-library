@@ -1,21 +1,80 @@
 #!/usr/bin/env python3
 """Cross-check legacy migration inventory against the 714-file provenance manifest.
 
-This is a non-publishing structural gate. The independent SHA auditor
-(scripts/verify_legacy_translation_sha.py) verifies the copied file bytes.
+This is a non-publishing structural gate. Use the same file for the former
+independent 714-source SHA audit (--verify-blobs-only).
 Run: python3 scripts/verify_legacy_migration.py
 """
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 import sys
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-INVENTORY = ROOT / "docs/legacy-translation-inventory-2026-10-26.json"
-BLOBS = ROOT / "docs/legacy-translation-blobs-2026-10-26.json"
+ARCHIVE = ROOT / "docs/legacy-translation-archive-2026-10-26.json"
+MANIFEST = ARCHIVE
+SOURCES = {
+    "inventory": (
+        "docs/legacy-translation-inventory-2026-10-26.json",
+        "c65e78c2f0f3ca825aac6ac3d0faa645cfda1ffa", 10523
+    ),
+    "blobs": (
+        "docs/legacy-translation-blobs-2026-10-26.json",
+        "b794e27894107a44395e41b41008a181e26b0763", 259626
+    ),
+}
+
+
+def read_archive() -> dict:
+    content = json.loads(ARCHIVE.read_text(encoding="utf-8"))
+    if content.get("schema_version") != 1 or set(content.get("sources", {})) != set(SOURCES):
+        raise ValueError("Legacy combined archive layout differs")
+    return content
+
+
+def load_manifest(kind: str) -> dict:
+    if kind not in SOURCES:
+        raise KeyError(kind)
+    archive = read_archive()
+    original_path, old_sha, old_bytes = SOURCES[kind]
+    part = archive["sources"][kind]
+    if (part.get("original_path"), part.get("git_blob_sha"), part.get("bytes")) != (
+        original_path, old_sha, old_bytes
+    ):
+        raise ValueError(f"Legacy manifest metadata differs: {kind}")
+    raw = part.get("raw_json")
+    if not isinstance(raw, str):
+        raise ValueError(f"Legacy JSON body missing: {kind}")
+    data = raw.encode("utf-8")
+    if len(data) != old_bytes:
+        raise ValueError(f"Legacy manifest byte count differs: {kind}")
+    sha = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+    if sha != old_sha:
+        raise ValueError(f"Legacy manifest Git Blob SHA differs: {kind}")
+    if (ROOT / original_path).exists():
+        raise ValueError(f"Obsolete manifest path still present: {original_path}")
+    parsed = json.loads(raw)
+    if not isinstance(parsed, dict):
+        raise ValueError(f"Legacy manifest is not a JSON object: {kind}")
+    return parsed
+
+
+def verify_archive() -> None:
+    inventory = load_manifest("inventory")
+    blobs = load_manifest("blobs")
+    if not (inventory["source_files"] == blobs["counts"]["source_files"] == 714):
+        raise ValueError("Legacy source count mismatches")
+    if not (inventory["books_count"] == blobs["counts"]["projects"] == 14):
+        raise ValueError("Legacy project count mismatches")
+    if len(blobs["files"]) != 714:
+        raise ValueError("Legacy file list truncated")
+    print("PASS: historical inventory and 714-source blob manifest restored exactly; two original Git SHAs match.")
+
+
 SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
 REQUIRED_PROJECT_FILES = (
     ".migration-pending", "main.tex", "README.md",
@@ -143,10 +202,100 @@ def audit(root: Path, inv: dict, provenance: dict) -> str:
             "all publication gates present")
 
 
+# Original standalone checker SHA df571ff03a0d2df86e1dfafb05da3b1c6018f70f;
+# functionality consolidated here with its unchanged source-file SHA comparisons.
+def git_blob_sha(path: Path) -> str:
+    data = path.read_bytes()
+    digest = hashlib.sha1()
+    digest.update(b"blob " + str(len(data)).encode("ascii") + b"\0")
+    digest.update(data)
+    return digest.hexdigest()
+
+
+def verify_copied_legacy_blobs() -> int:
+    if not MANIFEST.is_file():
+        print("Legacy manifest absent on this branch: skipped.")
+        return 0
+
+    obj = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if obj.get("schema_version") != 1:
+        raise ValueError("Unsupported provenance manifest schema")
+
+    files = obj["files"]
+    counts = obj["counts"]
+    if len(files) != counts["source_files"] or len(files) != 714:
+        raise ValueError("Source manifest count mismatch")
+
+    seen_paths: set[str] = set()
+    book_ids: set[str] = set()
+    present = 0
+    retained = 0
+    failures: list[str] = []
+    for item in files:
+        relative = item["target_path"]
+        relpath = PurePosixPath(relative)
+        if relpath.is_absolute() or ".." in relpath.parts or len(relpath.parts) < 3 or relpath.parts[0] != "books":
+            raise ValueError(f"Unsafe target path: {relative!r}")
+        if relative in seen_paths:
+            raise ValueError(f"Duplicate target: {relative}")
+        seen_paths.add(relative)
+        book_ids.add(relpath.parts[1])
+
+        expected_sha = item["blob_sha"]
+        status = item["status"]
+        target = ROOT.joinpath(*relpath.parts)
+        if status == "copied_verified":
+            present += 1
+            if not target.is_file():
+                failures.append(f"MISSING {relative}")
+                continue
+            if target.stat().st_size != item["bytes"]:
+                failures.append(f"SIZE {relative}")
+                continue
+            actual_sha = git_blob_sha(target)
+            if actual_sha != expected_sha:
+                failures.append(f"SHA {relative}: {actual_sha} != {expected_sha}")
+        elif status == "retained_in_source":
+            retained += 1
+            if target.exists():
+                failures.append(f"UNEXPECTED SOURCE-ONLY FILE {relative}")
+        else:
+            raise ValueError(f"Unrecognized status {status!r}: {relative}")
+
+    if present != counts["present_in_target"] or retained != counts["retained_in_source"]:
+        raise ValueError(f"Counts mismatch: {present} copied; {retained} retained")
+    if len(book_ids) != counts["projects"]:
+        raise ValueError(f"Unique source projects mismatch: {len(book_ids)}")
+    for book in sorted(book_ids):
+        for rel in (".migration-pending", "main.tex", "README.md", "progress.md", "quality-check.md"):
+            if not (ROOT / "books" / book / rel).is_file():
+                failures.append(f"MISSING PROJECT GATE/FILE books/{book}/{rel}")
+
+    if failures:
+        for line in failures[:50]:
+            print(line, file=sys.stderr)
+        if len(failures) > 50:
+            print(f"... {len(failures) - 50} additional failures", file=sys.stderr)
+        raise ValueError(f"Legacy import audit failed: {len(failures)} issue(s)")
+
+    print(f"Legacy source SHA OK: {present}/{len(files)} files in {len(book_ids)} books; "
+          f"{retained} historical PDF/ZIP files retained in source repository.")
+    return 0
+
+
+
 def main() -> int:
+    if len(sys.argv) > 1:
+        if sys.argv[1:] != ["--verify-blobs-only"]:
+            raise ValueError(f"Unknown arguments: {sys.argv[1:]}")
+        try:
+            return verify_copied_legacy_blobs()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"Legacy SHA audit error: {exc}", file=sys.stderr)
+            return 1
     try:
-        inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
-        manifest = json.loads(BLOBS.read_text(encoding="utf-8"))
+        inv = load_manifest("inventory")
+        manifest = load_manifest("blobs")
         print(audit(ROOT, inv, manifest))
         return 0
     except (OSError, ValueError, KeyError, TypeError) as exc:

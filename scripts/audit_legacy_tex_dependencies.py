@@ -15,9 +15,10 @@ import json
 import re
 import sys
 from pathlib import Path
+from verify_legacy_migration import load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
-INVENTORY = ROOT / "docs/legacy-translation-inventory-2026-10-26.json"
+
 REF = re.compile(
     r"\\(input|include|subfile|includegraphics|includepdf|bibliography|"
     r"addbibresource|lstinputlisting|logo|cover)\s*(?:\[[^\]]*\]\s*)?\{([^{}]*)\}"
@@ -216,7 +217,7 @@ def main() -> int:
                         help="Fail on missing literal paths or absent release gates")
     args = parser.parse_args()
     try:
-        inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
+        inv = load_manifest("inventory")
         report = audit(ROOT, inv)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

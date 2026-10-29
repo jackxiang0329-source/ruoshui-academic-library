@@ -44,7 +44,7 @@
 
 - GitHub主稿引用61个分模块，已核对全部文件存在。基础TeX环境配对检查未发现缺口。
 - **E-200：原书第359页第3.8节习题12错误。** 原题声称最大模为6，正确应为 $2\\sqrt5$；已以严格证明修订译文模块 `aksoy_p359_365.tex`，留存原题和勘误。
-- 第354、367、370、371—372页部分积分和留数已独立算式复核，细目见 `QUALITY_AUDIT_ROUND01.md`。
+- 第354、367、370、371—372页部分积分和留数已独立算式复核，细目见 [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-1)。
 - GitHub Actions XeLaTeX编译质量门禁已经创建，首次运行失败且未返回可读编译步骤或日志：不能宣称编译通过或已有完整PDF。
 - 原书共123幅编号图（第1章49、第2章28、第3章46），已创建 `FIGURE_QA.md` 全量清单，尚未逐图验收。
 
@@ -55,7 +55,7 @@
 - **可重复数学检验：**新增 `qa_complex_math.py`，覆盖13个符号/高精度数值回归检查，可在Python+SymPy+mpmath环境运行。
 - **原图3.45：**第377页科贝函数四阶段区域图已重绘为TikZ并写入 `aksoy_p376_382.tex`。数学区域和割线与原版核对；PDF版式和自动图号仍需编译后验收。
 - **三轮复编入口：**新增 `build_aksoy.sh`，包含61模块存在性预检查、三次XeLaTeX及PDF/日志检查。尚未实际完成最新版整书复编。因GitHub Actions多次在运行器日志不可见情况下迅速失败，自动push触发暂改为手动触发，避免产生无诊断价值的重复失败。
-- 详细见 `QUALITY_AUDIT_ROUND02.md`，第一轮见 `QUALITY_AUDIT_ROUND01.md`。
+- 详细见 [QUALITY_AUDIT_ROUND02.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-2)，第一轮见 [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-1)。
 
 ## 全书六轮严格质检：第1/6轮已提交（2026-10-24）
 

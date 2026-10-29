@@ -37,8 +37,7 @@ GitHub 连接器已成功读取、复制并按Git blob SHA验证418,700字节的
 
 ## 保留的来源证据
 
-- docs/legacy-translation-blobs-2026-10-26.json：714份图书来源路径及Git SHA。
-- docs/legacy-translation-inventory-2026-10-26.json：14本图书迁移摘要及18份PDF/ZIP遗留清单。
+- docs/legacy-translation-archive-2026-10-26.json：无损封存两份原始JSON（714份来源路径与SHA、14本项目和18份PDF/ZIP源库遗留），分别保留原始UTF-8、字节数和Git Blob SHA；由 scripts/verify_legacy_migration.py 恢复。
 - docs/legacy-source-snapshot/root-manifest.json：独立六份根目录文件与Git SHA/大小。
 - docs/legacy-source-snapshot/README.md：来源仓库的原始说明书。
 - docs/legacy-source-snapshot/MIGRATION_2026-10-24.md：旧的Rudin、Berkovich整理历史。

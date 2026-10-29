@@ -60,8 +60,8 @@ def verify() -> None:
             if (ROOT / path).exists():
                 raise AssertionError(f"Redundant file not removed: {path}")
             cursor = b + len(end)
-    if len(seen) != 30:
-        raise AssertionError(f"Expected 30 original reports, found {len(seen)}")
+    if len(seen) != 32:
+        raise AssertionError(f"Expected 32 original reports, found {len(seen)}")
     for file in CURRENT_INDEXES:
         path = ROOT / file
         if not path.exists():

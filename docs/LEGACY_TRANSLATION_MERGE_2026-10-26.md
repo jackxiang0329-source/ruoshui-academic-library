@@ -58,13 +58,13 @@
 3. 原仓库 `_history/` Git bundle 与原始提交历史尚未合并；直到另行确认完整历史、归档策略、版权许可，不删除或归档旧仓库。
 4. GitHub Actions 的 `Check book catalog` 近期仍出现没有步骤日志的失败；不能将此类失败解释为 LaTeX 自身出错或测试通过。
 
-机读SHA核验与缺件信息：[`legacy-translation-inventory-2026-10-26.json`](legacy-translation-inventory-2026-10-26.json)。
+机读SHA核验与缺件信息：[`legacy-translation-inventory-2026-10-26.json`](legacy-translation-archive-2026-10-26.json)。
 
 
 ## 本轮增量：清单交叉校验与发布门禁（2026-10-26）
 
 - 在整合分支新增并强化 `scripts/verify_legacy_migration.py`，将逐书汇总台账与714条逐文件 Git blob 来源清单按项目、相对路径、状态、字节数和SHA交叉对账；检测重复目标、路径逃逸、缺少独立工程文件、遗漏待审标记及迁移状态回退。
-- `scripts/verify_legacy_translation_sha.py` 继续负责对**已在目标树里的696份文件**实际计算 Git blob SHA。两份脚本职责不同：清单内部一致性不能替代字节哈希校验，字节哈希通过也不能替代数学/版权/排版终审。
+- `scripts/verify_legacy_migration.py --verify-blobs-only` 继续负责对**已在目标树里的696份文件**实际计算 Git blob SHA。两种检查模式职责不同：清单内部一致性不能替代字节哈希校验，字节哈希通过也不能替代数学/版权/排版终审。
 - 新增 `scripts/test_legacy_migration.py`，对错误SHA、误删发布门禁、数量漂移、重复目标和非法路径等问题设计回归测试；已加入 `.github/workflows/book-catalog.yml`，使相应清单、检查脚本或工作流发生变化时触发 PR 校验。
 - 经连接的GitHub工具直接对两份JSON进行独立比对：14个项目映射、714份记录、696份已迁、18份仅存旧库，**未发现清单间差异**。此外直接逐一读取了14本的 `.migration-pending` 和 `main.tex`，两类文件在目标分支中均为14/14。
 - 尚在来源仓库留存的18份归档由**17个PDF与1个ZIP**组成，合计42,463,928字节（约40.50 MiB）。这不是缺失的章节TeX；迁入与否须遵守版权与内部保存策略，**不得因“凑齐714”而自动公开或发布这些文件**。
@@ -75,7 +75,7 @@
 ```bash
 python3 -m unittest discover -s scripts -p 'test_legacy_migration.py'
 python3 scripts/verify_legacy_migration.py
-python3 scripts/verify_legacy_translation_sha.py
+python3 scripts/verify_legacy_migration.py --verify-blobs-only
 python3 scripts/update_book_catalog.py --check
 ```
 

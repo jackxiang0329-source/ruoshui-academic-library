@@ -20,8 +20,8 @@
 - 原有校勘报告中 `aksoy_p*.tex` 等旧文件名是历史定位，不再是物理源码路径；后续改动应在新合订稿的对应段落内进行。
 
 - `ERRATA.md`：原书数学疑误核验和译校记录。
-- `QUALITY_AUDIT_ROUND01.md`：初译后第一轮严格质检的可追溯结论、数学复算、自动构建结果和未决问题。
-- `QUALITY_AUDIT_ROUND02.md`：第二轮第359页习题复核、第3.4节复三角方程、科贝函数插图的源码重绘与可重复测试。
+- [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-1)：初译后第一轮严格质检的可追溯结论、数学复算、自动构建结果和未决问题。
+- [QUALITY_AUDIT_ROUND02.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-2)：第二轮第359页习题复核、第3.4节复三角方程、科贝函数插图的源码重绘与可重复测试。
 - `QUALITY_AUDIT_SIXPASS.md`：全书新一轮六阶段严格质检范围、逐轮数学与编译验收门槛。
 - [QUALITY_AUDIT_PASS01_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-01)：第1/6轮（原书第1—66页）逐项源稿修复、回归验证、插图及质量边界。
 - [QUALITY_AUDIT_PASS02_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-02)：第2/6轮（第67—132页）拓扑、反函数定理、黎曼积分及度量空间的直接修订与质检结论。
@@ -111,3 +111,8 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 - 原 `aksoy_solutions_330_1_2.tex`、`aksoy_solutions_330.tex`、`aksoy_solutions_330_4_7.tex` 三个相邻 TeX 解答模块按原 `aksoy_body_pp303_348.tex` 的输入次序合为 `aksoy_solutions_330_combined.tex`。保留原始三份 Git blob SHA、UTF-8字节数与原文件的每一字节。
 - 新增 `qa_aksoy_problem330_bundle.js`，对3份历史原稿逐段重算 Git Blob SHA-1、检查顺序、旧文件清除及正文新输入；在 `build_aksoy.sh` 正式编译前运行。第3.5节其余习题源码及各轮数学与图稿 QA 均未改动。
 - 本书 TeX **67→65份**，全仓 **582→580份**。该变动仅是源码无损整理；GitHub Actions 的真实执行、三轮XeLaTeX与PDF逐页视觉验收仍待取得证据，`.migration-pending` 门禁保持不变。
+
+
+## 2026-10-29：历史初审Markdown无损合订
+
+原首轮及第二轮报告的全部 UTF-8 原文已按原 Git Blob SHA 归档至 [初审两轮合订](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md)；两份独立旧 `.md` 文件已移除，原有QA归档校验扩展为32个SHA。数学审稿记录、日期、假设与旧结论未作删改；不将原有历史进度称为新一轮真实PDF验收。

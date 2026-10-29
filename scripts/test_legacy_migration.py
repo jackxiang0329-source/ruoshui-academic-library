@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from verify_legacy_migration import REQUIRED_PROJECT_FILES, audit, safe_relative
+from verify_legacy_migration import load_manifest, read_archive, SOURCES
 
 
 class LegacyMigrationTests(unittest.TestCase):
@@ -85,6 +86,16 @@ class LegacyMigrationTests(unittest.TestCase):
         archive.write_bytes(b"test")
         with self.assertRaisesRegex(ValueError, "formerly missing file exists"):
             audit(self.root, self.inv, self.manifest)
+
+    def test_combined_legacy_manifest_is_byte_exact(self):
+        archive = read_archive()
+        self.assertEqual(set(archive["sources"]), set(SOURCES))
+        inv = load_manifest("inventory")
+        blobs = load_manifest("blobs")
+        self.assertEqual(inv["books_count"], blobs["counts"]["projects"])
+        self.assertEqual(inv["source_files"], len(blobs["files"]))
+        self.assertEqual(len(blobs["files"]), 714)
+        self.assertEqual(blobs["counts"]["retained_in_source"], 18)
 
     def test_unsafe_paths_are_rejected(self):
         for invalid in ("../escape.tex", "books//example/file.tex",
