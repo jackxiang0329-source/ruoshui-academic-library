@@ -138,8 +138,40 @@ def verify() -> None:
     assert used.issubset(defined), ("Chapter 4/5 missing diagram definitions", used-defined)
     assert len(re.findall(r"\\chapter\{", both)) == 2
 
+
+    # PR #5 Chapters 6/7 retain exactly one nested figure input per chapter.
+    for chapter_no, nsections in ((6, 6), (7, 8)):
+        path = f"chapters/ch{chapter_no:02d}.tex"
+        group = next(g for g in manifest["groups"] if g["target"] == path)
+        content = (ROOT / path).read_bytes()
+        chapter_text = content.decode("utf-8")
+        assert chapter_text.count(r"\chapter{") == 1, path
+        assert len(re.findall(r"\\section\{", chapter_text)) == nsections, path
+        labels = re.findall(r"\\label\{([^}]+)\}", chapter_text)
+        assert len(labels) == len(set(labels)), (path, "duplicate labels")
+        driver = content
+        for source in group["sources"]:
+            name = source["path"]
+            begin = f"% BEGIN ORIGINAL: {name}\n".encode("utf-8")
+            end = f"% END ORIGINAL: {name}\n".encode("utf-8")
+            first = driver.index(begin)
+            last = driver.index(end, first+len(begin)) + len(end)
+            driver = driver[:first] + f"\\input{{{name}}}\n".encode() + driver[last:]
+        assert git_blob_sha(driver) == group["driver_git_blob_sha"], path
+        dependencies = [x for x in manifest["standalone_source_dependencies"]
+                        if x["required_by"] == path]
+        assert len(dependencies) == 1, path
+        dep = dependencies[0]
+        figure = (ROOT / dep["path"]).read_bytes()
+        assert git_blob_sha(figure) == dep["git_blob_sha"], dep["path"]
+        assert chapter_text.count(r"\input{" + dep["path"] + "}") == 1, path
+        definitions = set(re.findall(r"\\newcommand\{(\\quad[A-Z][A-Za-z]+)\}",
+                                     chapter_text + figure.decode("utf-8")))
+        uses = set(re.findall(r"\\quad[A-Z][A-Za-z]+", chapter_text))
+        assert uses.issubset(definitions), (path, "missing figures", uses-definitions)
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
-          f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked, Ch4/5 old drivers recovered.")
+          f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked, Ch4–7 old drivers recovered with standalone TikZ SHA checks.")
 
 
 if __name__ == "__main__":

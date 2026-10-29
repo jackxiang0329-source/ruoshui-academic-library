@@ -26,3 +26,7 @@
 ## 2026-10-29｜PR #5 第4、5章原始TeX紧凑回迁
 
 已将 PR #5 的第4章4份原编译分片（2份可编辑TikZ、2份数学正文）无损合入 `chapters/ch04.tex`，第5章5份分片（4份正文、1份TikZ）无损合入 `chapters/ch05.tex`。主入口依次编译第1—5章。第五章调用的梯形图形宏在前一章原源中定义，未丢失跨章依赖。旧分片9个Git Blob SHA和旧驱动两个 SHA 继续由 `qa_figure_merge_manifest.json` / `qa_verify_figure_merge.py` 检查。PR #5 第6—11章与习题解答、参考文献、索引及授权仍待另批迁移；此结构核验不代表原著图逐线或XeLaTeX/PDF出版验收。
+
+## 2026-10-29｜PR #5 第6、7章紧凑入主稿
+
+第6章源驱动的3个章分片合订为 `chapters/ch06.tex`；第7章的5个章与挑战题图分片合订为 `chapters/ch07.tex`。两章首个正文片段仍各引用旧分支单独定义的 TikZ 图形，故原样添加 `figures/ch06-diagrams-round11.tex` 与 `figures/ch07-diagrams-round11.tex`，不删改正文嵌套 `\\input`。相对旧PR 10个活跃TeX源文件，进入主分支的仅4个；历史8个分片、两份依赖图形和两个旧driver Git SHA均在现有QA清单中可验证，编译入口现至第7章。第8—11章、书末题解及PDF数学/图形终校仍待后续。
