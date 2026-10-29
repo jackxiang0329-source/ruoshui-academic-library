@@ -29,7 +29,7 @@ RUNNER = (
 def verify():
     for name, item in ARCHIVE.items():
         data = item["source"].encode("utf-8")
-        blob = b"blob " + str(len(data)).encode("ascii") + b"\\0" + data
+        blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
         assert len(data) == item["bytes"], (name, "UTF-8 bytes")
         assert hashlib.sha1(blob).hexdigest() == item["sha"], (name, "Git SHA")
     print("ARCHIVE PASS: all 13 original Volume II QA sources match Git", flush=True)
