@@ -1,6 +1,8 @@
 # 《数学小品》译稿数学与文字质检
 
-> **历史 Markdown 文件归并（2026-10-27，整理 PR）**：原 `strict-quality-rounds.md`、`remaining-six-rounds.md`、`answers-strict-qa-six-rounds.md` 均完整保存在 [`qa/round-audits.md`](qa/round-audits.md)；原 `original-coverage.md` 和 `source-completeness-progress.md` 完整保存在 [`qa/coverage-audits.md`](qa/coverage-audits.md)；原 `ci-diagnostics.md` 和 `qa/actions-prestart-investigation-2026-10-24.md` 完整保存在 [`qa/runner-audits.md`](qa/runner-audits.md)。以下旧路径引用保留历史文件名以便 Git 溯源，现行阅读入口请按上述归档文件。本次仅整理文件，不增加数学审校或PDF编译通过项。
+> **2026-10-29 无损质检归档**：四份 Markdown 收拢至 [`qa/historical-qa-archives.md`](qa/historical-qa-archives.md)，六处历史跨文件链接可逆调整。Python 预检恢复四份原始 Git Blob 字节并校验 SHA；不改变数学内容或出版验收状态。
+
+> **历史 Markdown 文件归并（2026-10-27，整理 PR）**：原 `strict-quality-rounds.md`、`remaining-six-rounds.md`、`answers-strict-qa-six-rounds.md` 均完整保存在 [`qa/round-audits.md`](qa/historical-qa-archives.md#round-audits)；原 `original-coverage.md` 和 `source-completeness-progress.md` 完整保存在 [`qa/coverage-audits.md`](qa/historical-qa-archives.md#coverage-audits)；原 `ci-diagnostics.md` 和 `qa/actions-prestart-investigation-2026-10-24.md` 完整保存在 [`qa/runner-audits.md`](qa/historical-qa-archives.md#runner-audits)。以下旧路径引用保留历史文件名以便 Git 溯源，现行阅读入口请按上述归档文件。本次仅整理文件，不增加数学审校或PDF编译通过项。
 
 
 ## 第一轮已发现的重点问题
@@ -800,12 +802,12 @@
 
 ## 六轮逐页严格质检（第 1/6 轮）
 
-首轮的题号范围、原PDF对照结果、已证实反例、实际GitHub修订与未完成的数学/原书长答案/配图/构建验收，统一详见 [`strict-quality-rounds.md`](qa/round-audits.md#strict-quality-rounds)。本轮新增实质修订为第一卷12题及第二卷14、21、36题。该轮尚不能宣称95题每行原书答案的独立证明、逐句翻译或XeLaTeX视觉验收已全部通过。该明示限制优先于此前任何概括性的“完成”用语。
+首轮的题号范围、原PDF对照结果、已证实反例、实际GitHub修订与未完成的数学/原书长答案/配图/构建验收，统一详见 [`strict-quality-rounds.md`](qa/historical-qa-archives.md#strict-quality-rounds)。本轮新增实质修订为第一卷12题及第二卷14、21、36题。该轮尚不能宣称95题每行原书答案的独立证明、逐句翻译或XeLaTeX视觉验收已全部通过。该明示限制优先于此前任何概括性的“完成”用语。
 
 
 ## 六轮逐页严格质检（第 2/6 轮）
 
-本轮只检查第一卷57—111（55题）与第二卷40—78（39题），与第1/6轮无重叠，详细范围、核验层级和继续待办见 [strict-quality-rounds.md](qa/round-audits.md#strict-quality-rounds)。
+本轮只检查第一卷57—111（55题）与第二卷40—78（39题），与第1/6轮无重叠，详细范围、核验层级和继续待办见 [strict-quality-rounds.md](qa/historical-qa-archives.md#strict-quality-rounds)。
 
 - 第一卷67：原印三个正实数方程内部矛盾，已补写Cauchy--Schwarz反证。
 - 第一卷73：原印 $a_{ii}\ge\sum_{j=1}^n|a_{ij}|$ 实际强制矩阵为对角半正定，并不保证正定；源码已写清。
@@ -840,7 +842,7 @@
 第二卷若干长答案/评论仍短于原书；
 源图和成功XeLaTeX成品PDF的逐页复核尚未完成。
 完整的轮次、工作级别、已证实修订与遗留清单见
-[strict-quality-rounds.md](qa/round-audits.md#strict-quality-rounds)。
+[strict-quality-rounds.md](qa/historical-qa-archives.md#strict-quality-rounds)。
 
 
 ## 六轮逐页严格质检（第 4/6 轮）
@@ -864,7 +866,7 @@
 本轮对应第一卷223—278（56题）及第二卷157—195（39题），合计95题。
 原书与GitHub题号、题干、条件及关键数学式已按范围逐项比对；
 **11个编号题号已修改源码**，完整证据及原书独立提示/长答案缺口见
-[strict-quality-rounds.md](qa/round-audits.md#strict-quality-rounds)的第五轮记录。
+[strict-quality-rounds.md](qa/historical-qa-archives.md#strict-quality-rounds)的第五轮记录。
 
 - 第一卷223：稠密的有限维凸集必为全空间，补单纯形微扰证明。
 - 第一卷227：绝对值强制增长的连续函数像为闭集，结合既开又闭条件证明满射。
@@ -883,7 +885,7 @@
 
 ## 六轮逐页严格质检（第 6/6 轮）：题号覆盖完成，终审待办未结
 
-本轮第一卷279—333（55题）、第二卷196—230（35题），共90个不重复题号；源书PDF与GitHub章节均能对应，六轮合计覆盖563个题号。详细数学证据、公式、反例与未完成工作见 [strict-quality-rounds.md](qa/round-audits.md#strict-quality-rounds) 的第6/6轮。
+本轮第一卷279—333（55题）、第二卷196—230（35题），共90个不重复题号；源书PDF与GitHub章节均能对应，六轮合计覆盖563个题号。详细数学证据、公式、反例与未完成工作见 [strict-quality-rounds.md](qa/historical-qa-archives.md#strict-quality-rounds) 的第6/6轮。
 
 **本轮12项实际源码修订**：
 - 第一卷325：矩阵分式 $x^\top A^{-1}x$ 联合凸性的仿射上确界证明。
@@ -905,7 +907,7 @@
 
 ## 原书独立提示章节专项核验（首批）
 
-- 第一卷第1—110题范围内，原书第2章（PDF物理第110—114页）实际共有**53条提示**；已按原印题号全部录入三个提示LaTeX文件，未擅自给无提示的题目补写。原PDF与GitHub题号对照无漏号、重号。专项记录见 [source-completeness-progress.md](qa/coverage-audits.md#source-completeness-progress)。
+- 第一卷第1—110题范围内，原书第2章（PDF物理第110—114页）实际共有**53条提示**；已按原印题号全部录入三个提示LaTeX文件，未擅自给无提示的题目补写。原PDF与GitHub题号对照无漏号、重号。专项记录见 [source-completeness-progress.md](qa/historical-qa-archives.md#source-completeness-progress)。
 - **第一卷21题原印误式**：原书提示有限和尾项分母写为 N(N+1)...(N+p)，数学正确式应为 (N+1)...(N+p)；p=1、N=2 即给出反例。TeX中明确分别标注原印与校订。
 - **第一卷34题积分因子**：原印写 g=e^{-x}F，但原题带任意实数k，适合直接使用的积分因子是 e^{-kx}。新增提示仍注明原书原式，不暗改。
 - **第一卷67题提示与错误命题**：原书“考虑三次多项式的根”只是原印提示，不能使已经证实不相容的正实数方程组变为可解。
@@ -937,12 +939,12 @@
 - **第一卷88（2026-10-24旧待办关闭）**：原书仅要求互异整数，声称 $\sum a_n/n^2$ 发散是错误的；取 $a_n=(-1)^n n$ 为互异整数，级数成为收敛的交错调和级数。前轮已在原书答案、勘误及有限和测试中确证，历史“需检查”状态须同步关闭。
 - **验收界限**：这57条是原书第3章首批内容录入和编号对照，并不意味着后续原书答案已译毕，亦不能将所有原文数学步骤或成功XeLaTeX成品自动记为通过。
 
-详见 [source-completeness-progress.md](qa/coverage-audits.md#source-completeness-progress)。
+详见 [source-completeness-progress.md](qa/historical-qa-archives.md#source-completeness-progress)。
 
 
 ## 原书第3章答案专项六轮质检：第1/6轮
 
-范围：第一卷99—148题实际存在的41个原书答案/评注编号，PDF物理第137—142页。已逐条译入两份LaTeX文件并接入main.tex，来源编号无缺漏。完整数学凭据见 [answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+范围：第一卷99—148题实际存在的41个原书答案/评注编号，PDF物理第137—142页。已逐条译入两份LaTeX文件并接入main.tex，来源编号无缺漏。完整数学凭据见 [answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 - **第一卷99，作者三角评注印误**：原书写 cos(pi/9)cos(2pi/9)cos(4pi/9)=1，实际值是1/8；作者的倍角乘积又漏掉cos(x)这一因子。两处均附独立倍角推导、区别原书字面与正确恒等式。
 - **第一卷130，原印题式/作者答案自相矛盾**：题目一次项印为(y-x)f'(x)，但第3章答案称出现二次、三次多项式。按题目真正印式作自变量趋近，唯一解为常函数；不能悄悄反号。
@@ -956,7 +958,7 @@
 
 ## 原书第3章答案专项六轮质检：第2/6轮
 
-本轮按原PDF物理第142—147页核对第一卷第149—201题范围内**32个稀疏答案／评注编号**，两份GitHub源码（149—178有20号、179—201有12号）与原书编号完全一致并已接入main.tex。完整参考文献及数学推导分级见 [answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+本轮按原PDF物理第142—147页核对第一卷第149—201题范围内**32个稀疏答案／评注编号**，两份GitHub源码（149—178有20号、179—201有12号）与原书编号完全一致并已接入main.tex。完整参考文献及数学推导分级见 [answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 - 第160题原书声称GL_n(C)不连通为错。复可逆矩阵群是路径连通的，复矩阵对数路径exp(tL)可证。
 - 第161题旧质检所称原书幂零矩阵反证错误属于误读；按完整原书答案，和仍在H、但可逆违反反设的推理合法。已纠正提示稿与质检台账。
@@ -971,7 +973,7 @@
 
 ## 原书第3章答案专项六轮质检：第3/6轮
 
-已逐题对照原书PDF物理第148—153页，第一卷第202—239题范围共有30个真实答案/评注编号，GitHub两份新增答案章节编号30对30一致，并接入main.tex；完整记录见[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+已逐题对照原书PDF物理第148—153页，第一卷第202—239题范围共有30个真实答案/评注编号，GitHub两份新增答案章节编号30对30一致，并接入main.tex；完整记录见[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 - **第一卷238中文转录重大漏根号**：原书第74页湖泊深度f(x,y)=h_M cos[(π/2)sqrt(x²/a²+y²/b²)]，旧中文译稿错误遗漏sqrt。已修正原题LaTeX；第152页积分的正确值是4(1−2/π)abh_M。这是译稿转录错误，不能称作原书错误。
 - **第一卷208原书顶点列示错误**：原印重复(0,0,1)、漏(1,0,0)，四个非负八分空间多面体顶点已按精确条件复核。
@@ -984,7 +986,7 @@
 
 ## 第一卷原书答案专项六轮质检：第4/6轮
 
-源PDF物理第153—159页第一卷240—276题范围实际含31个Answer(s)/Comment(s)标题编号；新增两份TeX章节分别15、16个真实条目，与原书31对31一致并接入主文件。具体原始公式与复核见[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+源PDF物理第153—159页第一卷240—276题范围实际含31个Answer(s)/Comment(s)标题编号；新增两份TeX章节分别15、16个真实条目，与原书31对31一致并接入主文件。具体原始公式与复核见[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 - **第242题原书弧长近似数值错误**：Γ1长度π/2≈1.5708、Γ2长度sqrt(2)≈1.4142，而印本列0.78、0.71；Γ4原书闭式1+sqrt(2)/2 ln(1+sqrt(2))≈1.6232，印本写1.88。
 - **第一卷第248题（2026-10-24完整数学证明）**：英文原书物理第154页把顶点距离$\nabla_P\|P-A\|=(P-A)/\|P-A\|$说成“从P指向A”，又把内点至边$BC$的距离梯度说成“朝向BC”，二者的箭头方向均与数学梯度相反；真实方向分别是从A指向P、从BC指向三角形内部。原PDF物理第80页确写$h$在$T$上可微且严格凸：若$T$理解为开三角形则可微性成立；若含顶点则顶点的距离项不可按通常开邻域意义微分，须注明边界条件。由于三个不共线顶点的距离和严格凸，边距在三角形内部为仿射函数，垂心处每组梯度相抵消，故垂心是整个闭三角形的唯一极小点。已在题干、作者答案分别补严格证明，另用锐角三角形A=(0,0)、B=(4,0)、C=(1,3)、H=(1,1)独立核验；旧“严格凸仍待核”的状态关闭。
@@ -998,7 +1000,7 @@
 
 ## 第一卷原书答案专项六轮质检：第5/6轮
 
-对照原书PDF物理第160—164页，第277—319题范围中真实存在的答案／评注题号30个。已全部录入两份TeX新章节并接入main.tex；原书源号与GitHub 30对30逐一对应，无漏录、自造编号。详见[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+对照原书PDF物理第160—164页，第277—319题范围中真实存在的答案／评注题号30个。已全部录入两份TeX新章节并接入main.tex；原书源号与GitHub 30对30逐一对应，无漏录、自造编号。详见[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 - **第300题原印的特征向量可能变为零向量**：原作者对N(θ)给出的(1+cos(2/θ), sin(2/θ))与(1−cos(2/θ),−sin(2/θ))在部分非零参数取零，不能再生成一维特征空间。采用(cos(1/θ),sin(1/θ))及(sin(1/θ),−cos(1/θ))为有效的处处非零正/负特征向量。
 - **第278题分段二阶方程解**：保留b的三类条件及b>1时arctanh(1/b)的切换点，独立核验分段处一阶导数连续以及y''+|y|=0所需的正负段方程。
@@ -1021,7 +1023,7 @@
 - **第330题求导范数**：原书∑|P^(k)(0)|与题目章∑k!|a_k|相同。对一致范数，P_n=x^n给出不连续；对上述导数范数，||P'||≤||P||。对全C∞(R)，e^{nx}排除任何范数下连续。
 - **第331、333题**：Fourier系数及数值级数与作者源式一致；第333题Jensen及正交矩阵的行列平方和严格推出原著最大值公式，作者并不要求f严格凸。
 - **第169物理页三个原印参考来源**：The American Mathematical Monthly、RMS及Quadrature已各自译出且保留旧网址；网址存活和引用论文现代勘验仍未开展。
-- **完成与未完成严格分离**：这是第一卷原书第3章全章编号234/234、六轮数学重点核验及主要公式勘误的完成记录；不代表第二卷长答案、所有原图/TikZ、历史文献逐篇或成功XeLaTeX PDF的出版级终审通过。六轮证据见[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+- **完成与未完成严格分离**：这是第一卷原书第3章全章编号234/234、六轮数学重点核验及主要公式勘误的完成记录；不代表第二卷长答案、所有原图/TikZ、历史文献逐篇或成功XeLaTeX PDF的出版级终审通过。六轮证据见[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 
 ## 第二卷第128—129题原书长答案专项校核（2026-10-23）
@@ -1047,7 +1049,7 @@
 
 ## 剩余六轮专项质检：第1/6轮（第二卷1—40题，2026-10-23）
 
-工作清单及原页证据见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。本轮已对题号范围与重点源页开展审读，实际修复题号为5、30、39；先前已处理的14、21、36、38题不重复计入新修订。
+工作清单及原页证据见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。本轮已对题号范围与重点源页开展审读，实际修复题号为5、30、39；先前已处理的14、21、36、38题不重复计入新修订。
 
 重大纠正第5题旧质检误判（原版PDF物理第16页）：旧记录曾说“两处都是右导数”，经重新查看原页图像，原印区间实际是[f'_-(c),f'_+(d)]，即左端左导数、右端右导数；但题设只保证右导数存在，原书提示证明的是[f'_+(c),f'_+(d)]版本。第5题源码已区分原印与可证校订式，另给出右导数单调判别引理和两次符号结论的严格证明。不得继续引用此前原印“两处右导数”的旧断言。
 
@@ -1060,7 +1062,7 @@
 
 ## 第二卷剩余六轮专项质检第2/6轮（原书第41—80题）
 
-对照第二卷PDF物理第44—78页与四份现有章节文件。新实质补证、原文条件校勘与重绘对象：43、44、52、58、64、68、70、72、73、77、79，共11题。证据及提交SHA见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。本轮不将此前第46、50、51、53、61、63、67题的历史校订重复记为新的修订。
+对照第二卷PDF物理第44—78页与四份现有章节文件。新实质补证、原文条件校勘与重绘对象：43、44、52、58、64、68、70、72、73、77、79，共11题。证据及提交SHA见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。本轮不将此前第46、50、51、53、61、63、67题的历史校订重复记为新的修订。
 
 - 第43题：无限维Hilbert空间里强制性并非凭普通有限维紧性自动保证取到极小。新增严格凸性恒等式，证明极小化序列Cauchy且极小点唯一，随后作一阶变分得到表示元。
 - 第44题：补上标准正交基系数的平方可和证明 `sum ell(e_n)^2<=||ell||²`，随后利用完备性与稠密性得到展开式。
@@ -1078,7 +1080,7 @@
 
 ## 第二卷剩余六轮专项质检第3/6轮（第二卷81—120题）
 
-原书原版PDF物理第78—126页，查验GitHub章节79—86、87—95、96—104、105—117、118—130对应81—120题。新增实质修订15题：87、89、91、96、98、101、104、106、108、110、111、113、117、118、119；具体提交见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。
+原书原版PDF物理第78—126页，查验GitHub章节79—86、87—95、96—104、105—117、118—130对应81—120题。新增实质修订15题：87、89、91、96、98、101、104、106、108、110、111、113、117、118、119；具体提交见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。
 
 - **第87题**：Stirling指数主项校验，中心球整个体积lambda_n趋于无穷，而原2^n个小球总体积mu_n趋零；指出中心新球本身可超出立方体边界，不能与球∩立方体体积混同。
 - **第89、91题**：分别补上单纯形KKT条件的必要充分证明和双二次Gram行列式展开，从而明确最大值lambda1*lambda2与连续像区间。
@@ -1122,7 +1124,7 @@
 原文PDF第168—206物理页；四个连续章节文件覆盖题号161—200，恰40项。
 本轮新增**18个不重复题号**：163、166、169、170、171、172、174、176、180、183、184、185、187、188、194、198、199、200。
 全部实际修改SHA、数学推导和审查边界记录在
-[remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。
+[remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。
 
 **复核要点：**
 - 163：补透视凸性、加权Jensen与全部5种`phi^diamond`及对应散度。
@@ -1197,7 +1199,7 @@ LaTeX环境起止符静态数量配对均通过。
 201、203、204、205、208、209、210、211、212、213、214、
 215、216、217、218、219、221、222。
 详情、每题证据、提交SHA见
-[remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)第6轮。
+[remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)第6轮。
 
 **本轮数学审查核心：**
 - 201：利用Brickman定理、紧凸联合值域及严格分离
@@ -1334,7 +1336,7 @@ build可能因前置discover失败而跳过，
 
 ## GitHub Actions失败作业第二次独立复现（2026-10-24）
 
-本轮实际对书目检查`40061557438`的失败`catalog`作业`120775973109`提交单作业重试。GitHub报告重试操作被接受，但查询同一run显示`attempt=2`、`completed/failure`。新的失败作业ID为`120776094948`，步骤查询严格返回`steps: []`，日志下载返回`404 BlobNotFound`。故异常仍发生在作业内部脚本运行之前；本次尚无证据把失败归因于书目测试断言或XeLaTeX代码。详细记录、GitHub链接及维护者需要检查的运行器/Actions权限/计费设置见[ci-diagnostics.md](qa/runner-audits.md#ci-diagnostics)。此为真实阻塞记录，不等同数学审校或PDF终验收。
+本轮实际对书目检查`40061557438`的失败`catalog`作业`120775973109`提交单作业重试。GitHub报告重试操作被接受，但查询同一run显示`attempt=2`、`completed/failure`。新的失败作业ID为`120776094948`，步骤查询严格返回`steps: []`，日志下载返回`404 BlobNotFound`。故异常仍发生在作业内部脚本运行之前；本次尚无证据把失败归因于书目测试断言或XeLaTeX代码。详细记录、GitHub链接及维护者需要检查的运行器/Actions权限/计费设置见[ci-diagnostics.md](qa/historical-qa-archives.md#ci-diagnostics)。此为真实阻塞记录，不等同数学审校或PDF终验收。
 
 ## 八道历史开放问题223—230的源页与2026文献质检（2026-10-24）
 

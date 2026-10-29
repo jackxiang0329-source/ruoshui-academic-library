@@ -1,6 +1,8 @@
 # 《数学小品》两卷合订本翻译进度
 
-> **历史 Markdown 文件归并（2026-10-27，整理 PR）**：原 `strict-quality-rounds.md`、`remaining-six-rounds.md`、`answers-strict-qa-six-rounds.md` 均完整保存在 [`qa/round-audits.md`](qa/round-audits.md)；原 `original-coverage.md` 和 `source-completeness-progress.md` 完整保存在 [`qa/coverage-audits.md`](qa/coverage-audits.md)；原 `ci-diagnostics.md` 和 `qa/actions-prestart-investigation-2026-10-24.md` 完整保存在 [`qa/runner-audits.md`](qa/runner-audits.md)。以下旧路径引用保留历史文件名以便 Git 溯源，现行阅读入口请按上述归档文件。本次仅整理文件，不增加数学审校或PDF编译通过项。
+> **2026-10-29 无损质检归档**：四份 Markdown 收拢至 [`qa/historical-qa-archives.md`](qa/historical-qa-archives.md)，六处历史跨文件链接可逆调整。Python 预检恢复四份原始 Git Blob 字节并校验 SHA；不改变数学内容或出版验收状态。
+
+> **历史 Markdown 文件归并（2026-10-27，整理 PR）**：原 `strict-quality-rounds.md`、`remaining-six-rounds.md`、`answers-strict-qa-six-rounds.md` 均完整保存在 [`qa/round-audits.md`](qa/historical-qa-archives.md#round-audits)；原 `original-coverage.md` 和 `source-completeness-progress.md` 完整保存在 [`qa/coverage-audits.md`](qa/historical-qa-archives.md#coverage-audits)；原 `ci-diagnostics.md` 和 `qa/actions-prestart-investigation-2026-10-24.md` 完整保存在 [`qa/runner-audits.md`](qa/historical-qa-archives.md#runner-audits)。以下旧路径引用保留历史文件名以便 Git 溯源，现行阅读入口请按上述归档文件。本次仅整理文件，不增加数学审校或PDF编译通过项。
 
 
 - 更新日期：2026-10-23。**九轮初译计划第9/9轮已完成全部题号录入并接入 `main.tex`**。
@@ -49,24 +51,24 @@
 
 ## 六轮数学质检的最新状态（2026-10-23）
 
-以两卷原书为基线的六轮不重复**题号范围检查**已覆盖第一卷1—333、第二卷1—230。第6/6轮另有12个题号被实质修订，详见 [`strict-quality-rounds.md`](qa/round-audits.md#strict-quality-rounds)。六轮范围结束**不意味着**原书逐行忠实翻译、每题所有原版答案、全部数学证明、TikZ绘图或成品XeLaTeX均已通过终审。第110页起的第一卷独立提示等非题目材料需要继续专项补齐。
+以两卷原书为基线的六轮不重复**题号范围检查**已覆盖第一卷1—333、第二卷1—230。第6/6轮另有12个题号被实质修订，详见 [`strict-quality-rounds.md`](qa/historical-qa-archives.md#strict-quality-rounds)。六轮范围结束**不意味着**原书逐行忠实翻译、每题所有原版答案、全部数学证明、TikZ绘图或成品XeLaTeX均已通过终审。第110页起的第一卷独立提示等非题目材料需要继续专项补齐。
 
 
 ## 原书提示与答案专项补译（开始）
 
-第一卷原书第2章PDF物理第110—114页的**53条提示已逐项译入且原书编号对照通过**。新建三个提示TeX文件并在main.tex中引用，详见 [source-completeness-progress.md](qa/coverage-audits.md#source-completeness-progress)。其余提示和第3章解答仍未补齐，本进度不等于出版级终审或成品PDF编译验收。
+第一卷原书第2章PDF物理第110—114页的**53条提示已逐项译入且原书编号对照通过**。新建三个提示TeX文件并在main.tex中引用，详见 [source-completeness-progress.md](qa/historical-qa-archives.md#source-completeness-progress)。其余提示和第3章解答仍未补齐，本进度不等于出版级终审或成品PDF编译验收。
 
 
 ## 第一卷完整原书提示验收
 
-第一卷原书第2章《提示》PDF物理第110—129页共**168条稀疏编号提示**，已全部翻译并接入主文件：第一批1—110题范围53条，第二批111—333题范围115条。GitHub八份提示章节按原版逐项对照无缺号、重号或自造提示。详情见 [source-completeness-progress.md](qa/coverage-audits.md#source-completeness-progress)。
+第一卷原书第2章《提示》PDF物理第110—129页共**168条稀疏编号提示**，已全部翻译并接入主文件：第一批1—110题范围53条，第二批111—333题范围115条。GitHub八份提示章节按原版逐项对照无缺号、重号或自造提示。详情见 [source-completeness-progress.md](qa/historical-qa-archives.md#source-completeness-progress)。
 
 原书第一卷第117题最高阶矩条件**等于1**，之前错误录为0并据此指责原书定理不成立，此重大误录已通过原版题目与提示图片确认并正式修正，旧反例不得继续引用。原书第3章独立解答与评注、第二卷长答案和图形以及XeLaTeX成品视觉验收仍属待办。
 
 
 ## 原书第3章答案与评注首批进度
 
-第一卷原书第2章的168条提示已录入。第3章原书PDF物理第130—137页已补入**第1—98题范围内的57个真实答案／评注编号**，分为001-037、038-069、070-098三份LaTeX章节并接入主文件。详情见 [source-completeness-progress.md](qa/coverage-audits.md#source-completeness-progress)。
+第一卷原书第2章的168条提示已录入。第3章原书PDF物理第130—137页已补入**第1—98题范围内的57个真实答案／评注编号**，分为001-037、038-069、070-098三份LaTeX章节并接入主文件。详情见 [source-completeness-progress.md](qa/historical-qa-archives.md#source-completeness-progress)。
 
 第99—333题范围内原书实际有内容的解答/评论尚需继续译录。此进度不代表全部原书证明、插图或XeLaTeX PDF已完成出版级审校。
 
@@ -76,35 +78,35 @@
 第一卷第2章原书提示：168/168真实条目已译入。
 第一卷第3章答案与评注：前次1—98题范围57条，当前第1/6轮99—148题范围41条，**共98个真实编号条目**，不把同一题同时有答案/评注的双标题重复计数。
 
-本轮新增原书答案文件：chapters/volume1-original-answers-099-124.tex（19条）和chapters/volume1-original-answers-125-148.tex（22条），已直接提交GitHub并由main.tex引用。完整六轮范围与原书错式的证据见 [answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。下一轮149—201，之后继续至333。PDF成功编译与全书出版级审查仍待完成。
+本轮新增原书答案文件：chapters/volume1-original-answers-099-124.tex（19条）和chapters/volume1-original-answers-125-148.tex（22条），已直接提交GitHub并由main.tex引用。完整六轮范围与原书错式的证据见 [answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。下一轮149—201，之后继续至333。PDF成功编译与全书出版级审查仍待完成。
 
 
 ## 原书答案与评注专项：六轮第2轮
 
 第一卷第2章原书提示共168条已录入。第一卷第3章答案与评注，既有1—98范围57条、99—148范围41条，本轮149—201范围32条，现累计**130个原书稀疏编号**。新文件chapters/volume1-original-answers-149-178.tex与chapters/volume1-original-answers-179-201.tex已写入GitHub并由main.tex引用。
 
-第160、174题新发现的原印数学问题和第161题旧误判正式撤销已同步质检台账；详细原书编号清单在 [answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。下一轮检查第202—239题。本记录不代表PDF已成功编译，亦不代表长答案及配图完全终审。
+第160、174题新发现的原印数学问题和第161题旧误判正式撤销已同步质检台账；详细原书编号清单在 [answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。下一轮检查第202—239题。本记录不代表PDF已成功编译，亦不代表长答案及配图完全终审。
 
 
 ## 原书答案与评注专项：六轮第3轮
 
 第一卷独立原书提示已完成168/168条。原书第3章答案与评注前两轮累计130个题号，第3/6轮新增第202—239题范围内原书真实30个答案/评注编号，累计**160个不同编号**，均已接入main.tex。第238题错误转录遗漏平方根已修复；第208、234题原印问题已单独勘误。
 
-六轮内容与数学证明见[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。下一轮第240—276题的实际答案与评注。TikZ、XeLaTeX成品PDF验收均未完成。
+六轮内容与数学证明见[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。下一轮第240—276题的实际答案与评注。TikZ、XeLaTeX成品PDF验收均未完成。
 
 
 ## 原书答案与评注专项：六轮第4轮
 
 第一卷第2章原书提示168条已录入。第3章答案/评注截至第3/6轮累计160个不同编号，本轮第240—276题新增31个真正存在的原书编号，现总数为**191个**。新增volume1-original-answers-240-257.tex与volume1-original-answers-258-276.tex均已直接推送GitHub并由main.tex引用，源PDF编号对照无漏号。
 
-原书第242、261、262、266题的数学及印式问题，另有第248、258、268题的独立核验，均登记于[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。下轮第5/6轮继续第277—319题。XeLaTeX成品PDF和图形视觉终审仍未完成。
+原书第242、261、262、266题的数学及印式问题，另有第248、258、268题的独立核验，均登记于[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。下轮第5/6轮继续第277—319题。XeLaTeX成品PDF和图形视觉终审仍未完成。
 
 
 ## 原书答案与评注专项：六轮第5轮
 
 原书第一卷第2章实际168条提示已译入。第3章答案/评注从第1题至第276题范围此前累计191个不同原印题号，第5/6轮在第277—319题范围再补30个真实编号，现累计**221个**，新增chapters/volume1-original-answers-277-294.tex与chapters/volume1-original-answers-296-319.tex均已接入main.tex，源PDF编号完全对应。
 
-本轮第300题特征向量零化、第303题矩阵序中的无最大下界反例、第314题带权平方和闭性及第278/284/294题重要数学条件均已核对。详细台账：[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。下一轮6/6：第一卷第320—333题及原书第3章结尾。成品PDF XeLaTeX、原图/TikZ、第二卷补全仍未完成。
+本轮第300题特征向量零化、第303题矩阵序中的无最大下界反例、第314题带权平方和闭性及第278/284/294题重要数学条件均已核对。详细台账：[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。下一轮6/6：第一卷第320—333题及原书第3章结尾。成品PDF XeLaTeX、原图/TikZ、第二卷补全仍未完成。
 
 
 ## 原书答案与评注专项：六轮第6轮完成及全章总核
@@ -113,7 +115,7 @@
 
 第一卷第3章原书《答案与评注》：原书PDF物理第130—168页共有**234个真实独立编号条目**；六轮之前57条，加第1至6轮41+32+30+31+30+13条，已在15份源码中完成**234/234编号级补译**。源PDF和GitHub逐号、逐序总核一致，末页“References and sources”3项参考来源亦恢复为独立TeX章节。最后新增文件：chapters/volume1-original-answers-320-327.tex、chapters/volume1-original-answers-328-333.tex及chapters/volume1-original-references.tex，全部被main.tex引用。
 
-最后一轮第332题原书I₃变分“sin唯一极小”缺少足够边界条件，译稿已给严格的sin+εg反例；第323、326、327、330、331、333题的关键数学等式与证明条件亦已复核。完整证据、逐轮清单见[answers-strict-qa-six-rounds.md](qa/round-audits.md#answers-strict-qa-six-rounds)。
+最后一轮第332题原书I₃变分“sin唯一极小”缺少足够边界条件，译稿已给严格的sin+εg反例；第323、326、327、330、331、333题的关键数学等式与证明条件亦已复核。完整证据、逐轮清单见[answers-strict-qa-six-rounds.md](qa/historical-qa-archives.md#answers-strict-qa-six-rounds)。
 
 **专项6/6完成，但整书XeLaTeX成功构建、PDF视觉终审、第二卷长答案及几何原图质量验收仍未通过。** 六轮任务均直接推送GitHub，无本地PDF或ZIP。
 
@@ -136,7 +138,7 @@
 
 ## 剩余内容六轮专项质检：第1/6轮开始（2026-10-23）
 
-按用户新增要求，将第二卷尚未完整逐段质检的内容分成六轮：1—40、41—80、81—120、121—160、161—200、201—230题；最后一轮同时汇总第一卷非编号材料、两卷插图、索引和构建验收。详细计划与可核查提交见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。
+按用户新增要求，将第二卷尚未完整逐段质检的内容分成六轮：1—40、41—80、81—120、121—160、161—200、201—230题；最后一轮同时汇总第一卷非编号材料、两卷插图、索引和构建验收。详细计划与可核查提交见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。
 
 本轮以第二卷原书PDF物理第13—44页对照1—40题范围，实质校订3题：第5题核对原书第16页左右导数符号，补严单侧导数的证明；第30题补足范数正定性及Banach空间之和的完备性论证；第39题补全子空间正交投影证明及嵌套闭凸集的明确反例。已存在的第14、21、36、38题旧修订不重复计算。
 
@@ -145,7 +147,7 @@
 
 ## 第二卷剩余六轮专项质检：第2/6轮（2026-10-23）
 
-第二轮指定范围第二卷第41—80题，原书PDF物理第44—78页。此次实质补证和修订为**11个不同题号：43、44、52、58、64、68、70、72、73、77、79**；包括第79题原图六个区域的TikZ重绘，完成独立的**局部插图XeLaTeX编译**与图像人工查看。详见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)，绝不把这些新证明混同为原书本来提供的答案。
+第二轮指定范围第二卷第41—80题，原书PDF物理第44—78页。此次实质补证和修订为**11个不同题号：43、44、52、58、64、68、70、72、73、77、79**；包括第79题原图六个区域的TikZ重绘，完成独立的**局部插图XeLaTeX编译**与图像人工查看。详见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)，绝不把这些新证明混同为原书本来提供的答案。
 
 四个相关章节TeX文件的题号、花括号、数学显示符号及TikZ环境已静态检查。Github主分支源码已更新。**整书GitHub Actions目录与书籍构建仍失败**，所以没有成功的完整A4 PDF、三轮XeLaTeX与逐页视觉终验收。本轮所称“2/6”只表示分轮指定题号区间已审读并修订可证错误/缺漏，不表示每题每式和全部原文均通过出版级终审。后续第3/6轮继续第81—120题。
 
@@ -153,7 +155,7 @@
 
 ## 第二卷剩余六轮专项质检：第3/6轮（2026-10-23）
 
-第3轮按原书PDF物理第78—126页及GitHub现有五个章节文件专项核对**第二卷第81—120题**，题号连续40题且无缺号/重复。本轮**15个不同题号**获得新的实质数学补证、原文勘误或TikZ重绘：87、89、91、96、98、101、104、106、108、110、111、113、117、118、119。各题源码与实证摘要见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。
+第3轮按原书PDF物理第78—126页及GitHub现有五个章节文件专项核对**第二卷第81—120题**，题号连续40题且无缺号/重复。本轮**15个不同题号**获得新的实质数学补证、原文勘误或TikZ重绘：87、89、91、96、98、101、104、106、108、110、111、113、117、118、119。各题源码与实证摘要见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。
 
 主要严格校勘：98题原印“只存在n阶导数”不能保证连续系数，以可导但导数不连续的非零函数给出反例；106题原印有限并的上限n需按m个生成元校订；119题最远点函数在K非单点时原印等号需改为不等号。104题恢复原书两类图（交替着色分块、正交弦），独立最小XeLaTeX测试成功并检视渲染。另补全117题Hausdorff距离及113题控制最小能量等。
 
@@ -166,7 +168,7 @@
 
 原书三处值得单独记录的关键核查：第150题原版155—156物理页线段参数没有印误，旧译稿的方向质疑已撤销，中文反向写法等价；第155题原书物理第162页的一处中间Jacobian矩阵确有两个负号遗漏，正式Jacobian正确；第160题原书物理第167页的`log det`二阶Taylor项确实漏了`1/2`，源图证实而非文本提取猜测。另补全第129题二维数值域椭圆盘证明、第151题最远点映射、第153题近似Rolle证明与第158题Lipschitz梯度等价性。
 
-全部修改已直接推送`main`，详细SHA与题号逐项记录见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。静态TeX配对检查通过，但**当前GitHub Actions的目录与构建仍失败**，没有整书A4 PDF成功编译、三轮XeLaTeX或逐页图文验收的证据，也不能把本轮重点修订推断为40题原作者评注全部终审。下一轮第5/6轮为第二卷161—200题。
+全部修改已直接推送`main`，详细SHA与题号逐项记录见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。静态TeX配对检查通过，但**当前GitHub Actions的目录与构建仍失败**，没有整书A4 PDF成功编译、三轮XeLaTeX或逐页图文验收的证据，也不能把本轮重点修订推断为40题原作者评注全部终审。下一轮第5/6轮为第二卷161—200题。
 
 
 ## 第二卷剩余六轮专项质检：第5/6轮（2026-10-24）
@@ -195,7 +197,7 @@
 
 此外补完163/166/169、170/172/174、185/194、199/200等题的核心推导。
 本轮所有源码均直接推送GitHub `main`，
-证据与完整提交号见 [remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds) 第5轮。
+证据与完整提交号见 [remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds) 第5轮。
 
 四章LaTeX花括号、显示数学和环境起止符静态检查一致；
 **整书GitHub Actions目录和编译工作流仍未通过**，
@@ -216,7 +218,7 @@
 **201、203、204、205、208、209、210、211、212、213、214、215、216、217、218、219、221、222**。
 这些数字来自本轮实际远端提交，而非将未修改题目计作已修正。
 完整逐题详证、原始SHA及PDF源页见
-[remaining-six-rounds.md](qa/round-audits.md#remaining-six-rounds)。
+[remaining-six-rounds.md](qa/historical-qa-archives.md#remaining-six-rounds)。
 
 第217题在原书正确的`sqrt(8)`上界外，
 给出更强且最优的`sqrt(2pi)`常数，
@@ -261,7 +263,7 @@
 - `chapters/volume2-epilogue-references.tex`：物理第266页Gromov跋语引语、3份期刊/栏目和4部书的作者、书名、出版社及年份完整译录；长网址采用可断行`\url`；提交`1b9d66853e5fd43832ec00bba3a32561d7eae7e0`、`6aaa1083c105c7252c890c2c26f34536750ff84a`。
 - `main.tex`：在第二卷开头/末尾接入上述4份源书原始材料，源码提交`e243edd8957b16bf4250e887dada260ad1753cff`。并在原题104、190、223所在文件前恢复二星/三星/开放问题章节分界，提交`98d8b813bda947efe5e6bf91d90f169f740b16f8`、`d67f21954b8b78de32d85a744ea87c3fdd702394`、`99b14d32145fb66edbd2e9f8fe8ba1902b0e47f5`。
 - `chapters/preface-zh.tex`：移除读者正文过时“九轮分批译稿”过程语，并把第二卷对称矩阵记号统一为`S_n(R)`；提交`80c4d7f3b693b888be50210ea0affe97954a05b5`。
-- 新增五份可审计台账：[terminology.md](terminology.md)、[original-coverage.md](qa/coverage-audits.md#original-coverage)、[figure-audit.md](figure-audit.md)、[errata.md](errata.md)、[qa-six-dimensions.md](qa-six-dimensions.md)。原文翻译、术语、插图、勘误、六类全书质量门槛相互独立，项目README已接入索引。
+- 新增五份可审计台账：[terminology.md](terminology.md)、[original-coverage.md](qa/historical-qa-archives.md#original-coverage)、[figure-audit.md](figure-audit.md)、[errata.md](errata.md)、[qa-six-dimensions.md](qa-six-dimensions.md)。原文翻译、术语、插图、勘误、六类全书质量门槛相互独立，项目README已接入索引。
 
 **本轮结构检查**：主稿`\input{chapters/...}`共65处对应文件均存在，4份新增源材料的花括号、数学显示定界符及LaTeX环境开闭静态检查均匹配。此为源代码可读取与结构匹配，**不是PDF构建验收**。GitHub Actions失败的`catalog`、`discover`作业返回`steps: []`且日志下载404 `BlobNotFound`；8本目录与`books/catalog.json`的8个登记项一一吻合，且必要入口文件存在。故尚不能将故障归咎于漏登记、也没有证据确定具体CI根因。
 
@@ -329,7 +331,7 @@
 
 ## 同轮GitHub Actions复测：作业启动前失败（2026-10-24）
 
-尝试通过已连接的GitHub Actions写入权限，对失败的书目检查作业`120775973109`请求单作业重试，服务器接受；远端的第二次尝试仍`failure`。新job`120776094948`没有任何执行步骤（`steps: []`），日志端点为`404 BlobNotFound`。这是远端可复验的证据，不能因为重试请求成功就宣称GitHub构建修复。新建独立故障诊断台账[ci-diagnostics.md](qa/runner-audits.md#ci-diagnostics)，待维护者核对Actions启用和账户用量、GitHub后台runner派发后再次执行目录和本书定向编译。下一轮照常推进数学与原著逐页翻译，但Q5/Q6仍保持阻塞。
+尝试通过已连接的GitHub Actions写入权限，对失败的书目检查作业`120775973109`请求单作业重试，服务器接受；远端的第二次尝试仍`failure`。新job`120776094948`没有任何执行步骤（`steps: []`），日志端点为`404 BlobNotFound`。这是远端可复验的证据，不能因为重试请求成功就宣称GitHub构建修复。新建独立故障诊断台账[ci-diagnostics.md](qa/historical-qa-archives.md#ci-diagnostics)，待维护者核对Actions启用和账户用量、GitHub后台runner派发后再次执行目录和本书定向编译。下一轮照常推进数学与原著逐页翻译，但Q5/Q6仍保持阻塞。
 
 ## 源文完整性继续：第二卷8道开放问题223—230（2026-10-24）
 

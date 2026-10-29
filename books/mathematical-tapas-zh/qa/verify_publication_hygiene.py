@@ -220,10 +220,63 @@ def check_embedded_source_shas(errors: list[str]) -> None:
             errors.append(f"missing independent smoke-test proof: {name}")
 
 
+
+def check_historical_markdown_archive(errors: list[str]) -> None:
+    """Restore the historical Git blobs from the one Markdown QA archive."""
+    path = ROOT / "qa" / "historical-qa-archives.md"
+    if not path.is_file():
+        errors.append("missing historical-qa-archives.md")
+        return
+    raw = path.read_bytes()
+    sources = (
+        ("coverage-audits.md", "771e54c3df0ac8a544c04a94f83cb69694534b55", 47097, 47157),
+        ("round-audits.md", "f98d2f596506a73ff42c87d175daf7b1dd02db90", 102857, 102857),
+        ("runner-audits.md", "97f24f2b20af9344dae93f4c5ca1014c9ec2b92c", 10171, 10171),
+        ("errata-review-summary.md", "4ab9c12b715c928e62ef1714dd1ac861f2bb66b7", 1613, 1613),
+    )
+    if (raw.count(b"<!-- QA_ARCHIVE_BEGIN ") != len(sources)
+            or raw.count(b"<!-- QA_ARCHIVE_END ") != len(sources)):
+        errors.append("historical Markdown archive: wrong number of boundaries")
+    cursor = 0
+    for name, expected_sha, original_size, stored_size in sources:
+        begin = (
+            f"<!-- QA_ARCHIVE_BEGIN name={name} sha={expected_sha} "
+            f"old_bytes={original_size} stored_bytes={stored_size} -->\n"
+        ).encode("utf-8")
+        i = raw.find(begin, cursor)
+        if i == -1:
+            errors.append(f"historical Markdown archive: missing or unordered {name}")
+            continue
+        j = i + len(begin)
+        stored = raw[j:j + stored_size]
+        end = f"\n<!-- QA_ARCHIVE_END name={name} -->".encode("utf-8")
+        if raw[j + stored_size:j + stored_size + len(end)] != end:
+            errors.append(f"historical Markdown archive: bad end marker for {name}")
+            continue
+        if name == "coverage-audits.md":
+            newer = b"historical-qa-archives.md#answers-strict-qa-six-rounds"
+            older = b"round-audits.md#answers-strict-qa-six-rounds"
+            if stored.count(newer) != 6 or older in stored:
+                errors.append(f"{name}: expected exactly six reversible link edits")
+            restored = stored.replace(newer, older)
+        else:
+            restored = stored
+        if len(restored) != original_size:
+            errors.append(f"{name}: original byte count mismatch")
+        sha = hashlib.sha1(
+            b"blob " + str(len(restored)).encode("ascii") + b"\0" + restored
+        ).hexdigest()
+        if sha != expected_sha:
+            errors.append(f"{name}: recovered Git blob SHA mismatch, got {sha}")
+        if (ROOT / "qa" / name).exists():
+            errors.append(f"{name}: obsolete physical Markdown file not removed")
+        cursor = j + stored_size + len(end)
+
 def main() -> int:
     errors = []
     check_merged_source_shas(errors)
     check_embedded_source_shas(errors)
+    check_historical_markdown_archive(errors)
     main_tex = (ROOT / "main.tex").read_text(encoding="utf-8")
     cover_tex = (ROOT / "cover-design.tex").read_text(encoding="utf-8")
     if "公众号：三千弱水杂谈" not in main_tex:
