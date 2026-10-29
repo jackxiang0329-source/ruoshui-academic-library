@@ -45,6 +45,13 @@ SECOND_ARCHIVED = (
     "verify_round5_6.py", "verify_round6_later_solutions.py",
     "verify_round6_solutions.py",
 )
+THIRD_ARCHIVE_SCRIPT = "audit_ch11_math_archive.py"
+THIRD_ARCHIVED = (
+    "verify_ch11_codes_compression.py",
+    "verify_ch11_fields_polynomials.py",
+    "verify_ch11_finitefields_secretsharing.py",
+    "verify_ch11_groups_ecc.py",
+)
 GAP_EVIDENCE = {
     "verify_remediation_gap_round1.py":
         "PASS: actual GAP interpreter loaded the helper and decoded example",
@@ -84,6 +91,7 @@ def run_python_regressions(report):
     archives = {
         QA / ARCHIVE_SCRIPT: ARCHIVED_ROUNDS,
         QA / SECOND_ARCHIVE_SCRIPT: SECOND_ARCHIVED,
+        QA / THIRD_ARCHIVE_SCRIPT: THIRD_ARCHIVED,
     }
     # All archived originals remain distinct logical QA cases, even though
     # their old paths no longer exist as physical files.
