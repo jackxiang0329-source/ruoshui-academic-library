@@ -65,19 +65,19 @@
 
 ## 数学解答图第1轮复绘：S1/S2
 
-原书PDF第243—248页的S1.1、S1.2(a)、S1.4、S1.5、S1.6、S2.1、S2.3、S2.4，合计8幅可编辑TikZ图，已入 `figures/` 并链接到解答1.3、1.4、1.8、1.9、1.11、2.1、2.2、2.5、2.7。本书此前的S1.2(b)保持不变。图S2.1依据原PDF矢量记录逐个确认61个圆，颜色30灰/30白/1黑，不再使用估算数。图S1.2(a)按原版四连方轮廓还原。图S1.5、S2.4等仍属于可编辑原理示意，不能视为图像最终验收。专项脚本 `qa/verify_solutions_figures_s1_s2.py`（可选 `--source-pdf`）支持PDF原图矢量坐标比较。原著PDF不入库，整书三轮编译/出版级终审仍待完成。
+原书PDF第243—248页的S1.1、S1.2(a)、S1.4、S1.5、S1.6、S2.1、S2.3、S2.4，合计8幅可编辑TikZ图，已入 `figures/` 并链接到解答1.3、1.4、1.8、1.9、1.11、2.1、2.2、2.5、2.7。本书此前的S1.2(b)保持不变。图S2.1依据原PDF矢量记录逐个确认61个圆，颜色30灰/30白/1黑，不再使用估算数。图S1.2(a)按原版四连方轮廓还原。图S1.5、S2.4等仍属于可编辑原理示意，不能视为图像最终验收。专项脚本 `qa/verify_solutions_figures_early_archive.py verify_solutions_figures_s1_s2.py`（可选 `--source-pdf`）支持PDF原图矢量坐标比较。原著PDF不入库，整书三轮编译/出版级终审仍待完成。
 
 ## 数学解答图第2轮：S1.3／S2.2／S2.5／S2.6／S3.1
 
 从原书PDF物理245、247、248、250、252页新增并接入5份可编辑TikZ图，位于`figures/sol-s1-3.tex`、`sol-s2-2.tex`、`sol-s2-5.tex`、`sol-s2-6.tex`、`sol-s3-1.tex`。其中**S3.1按英文PDF矢量对象完整重建27个矩形**（3层×9块，原版矩形位置/尺寸/灰度一一对应）；S2.2建立25根格柱、55个单位立方体的高度计数，S2.6呈现12个相切邻球。S1.3、S2.2和S2.5部分采用原理/二维投影示意，不应冒充原版透视完全一致。
 
-运行 `python3 qa/verify_solutions_figures_round02.py` 可检查每幅插图的源码、唯一label与解答引用、矩形几何、立方体计数和近邻球数；提供合法的原书路径时可加 `--source-pdf <original.pdf>` 自动比较S3.1的27个源矢量矩形。本轮S3.1、S2.2、S2.6同源小样XeLaTeX编译成功；**完整ElegantBook全书编译/出版级终审仍未完成。**
+运行 `python3 qa/verify_solutions_figures_early_archive.py verify_solutions_figures_round02.py` 可检查每幅插图的源码、唯一label与解答引用、矩形几何、立方体计数和近邻球数；提供合法的原书路径时可加 `--source-pdf <original.pdf>` 自动比较S3.1的27个源矢量矩形。本轮S3.1、S2.2、S2.6同源小样XeLaTeX编译成功；**完整ElegantBook全书编译/出版级终审仍未完成。**
 
 ## S系列解答插图严格质检第3轮：第4章与第6章
 
 本轮原书依据PDF物理253、255、260页，为解答4.1、4.2、4.10及6.8新增4幅独立TikZ图：`figures/sol-s4-1.tex`、`sol-s4-2.tex`、`sol-s4-4.tex`、`sol-s6-2.tex`，均已通过`\input`插入对应解答。重点是S4.2：六块`1×2×2`长方体与三块`1×1×1`小立方体在三张3×3整点格上的27位置均经实际三维精确覆盖验证，无重叠、无空缺；这是一套与原著目标等价的合法装箱，但并非英文原著爆炸视角的逐线复刻。S6.2根据原图矢量顶点和不共点延长线绘成。S4.1还原原书两构件的主要轮廓，**S4.4内部剖分的完整三维棱对应仍待终审**。
 
-运行 `python3 qa/verify_solutions_figures_round03.py` 可重复检查四图及引用和3D装箱；可选 `--source-pdf <original.pdf>` 对照用户持有的原著PDF矢量图。S4.2及S6.2已通过独立A4 XeLaTeX小样编译与页面检查，其他新图仅完成静态检查；整本ElegantBook编译、数学公式、图像及PDF最终出版质检仍未完成。
+运行 `python3 qa/verify_solutions_figures_early_archive.py verify_solutions_figures_round03.py` 可重复检查四图及引用和3D装箱；可选 `--source-pdf <original.pdf>` 对照用户持有的原著PDF矢量图。S4.2及S6.2已通过独立A4 XeLaTeX小样编译与页面检查，其他新图仅完成静态检查；整本ElegantBook编译、数学公式、图像及PDF最终出版质检仍未完成。
 
 ## 数学解答插图第4轮：第7—8章
 
@@ -85,11 +85,11 @@
 
 其中S8.2已用几何分块算法核对：单个U形部分切成3份、四份共12份；三条指定切线使圆环截面分成9个区域。S7.1绘制51个迭代灰星，S7.2给出7个子立方体逐级填入缺角的构造，S8.1原著Padovan尺寸标注全保留。原著S8.3是照片，译稿图为示意而非原版摄影逐点复刻，S8.1的完整立体装箱归纳仍待严格三维检验。
 
-回归脚本为`python3 qa/verify_solutions_figures_round04.py`，可选`--source-pdf`核对原书图号、`--smoke`从仓库真实图文件运行XeLaTeX。已做同源数学算法的局部A4 XeLaTeX编译与PDF视觉检查；**整本ElegantBook尚未通过完整编译与逐页终审**。
+回归脚本为`python3 qa/verify_solutions_figures_early_archive.py verify_solutions_figures_round04.py`，可选`--source-pdf`核对原书图号、`--smoke`从仓库真实图文件运行XeLaTeX。已做同源数学算法的局部A4 XeLaTeX编译与PDF视觉检查；**整本ElegantBook尚未通过完整编译与逐页终审**。
 
 ## 解答S系列插图第5轮：第9章三幅关键图
 
-本轮新增原书图S9.1、S9.2、S9.6的可编辑TikZ，并接入第9章解答9.1、9.3、9.17；独立核验圆周角`π/4−λ/2`、五边形底棱锥截角使棱数从10变成13，以及三个骨架图`(V,E,F)=(5,8,5),(5,9,6),(6,9,5)`的正确性。运行`python3 qa/verify_solutions_figures_round05.py --source-pdf <local-original.pdf> --smoke`可检查原图标签、图论计数、源文件引用及本地真实XeLaTeX小样。现有第9章S9.3、S9.4和第10章S10.3、S10.5、S10.8、S10.10仍未补齐，整书A4排版/数学和图形终审未完成。
+本轮新增原书图S9.1、S9.2、S9.6的可编辑TikZ，并接入第9章解答9.1、9.3、9.17；独立核验圆周角`π/4−λ/2`、五边形底棱锥截角使棱数从10变成13，以及三个骨架图`(V,E,F)=(5,8,5),(5,9,6),(6,9,5)`的正确性。运行`python3 qa/verify_solutions_figures_late_archive.py verify_solutions_figures_round05.py --source-pdf <local-original.pdf> --smoke`可检查原图标签、图论计数、源文件引用及本地真实XeLaTeX小样。现有第9章S9.3、S9.4和第10章S10.3、S10.5、S10.8、S10.10仍未补齐，整书A4排版/数学和图形终审未完成。
 
 ## 2026-10-28：挑战题、解答按章合订（PR #43）
 
@@ -117,3 +117,18 @@ python3 qa/verify_solutions_archive.py
 ```
 
 GitHub Actions 已将这三份数学专项入口与 `verify_eight_rounds.py` 共同放在 XeLaTeX 前执行；图片 `--source-pdf` 专项脚本依旧独立，旧文件名的历史内容可从 Git 记录提取。本次没有改动数学原文、译稿、插图、主TeX或旧数学断言。最新数学运行、XeLaTeX 三轮与 PDF 视觉验收需凭真实成功日志确认。
+
+
+### 2026-10-29 补充：第一章及解答插图 QA 的可逆合并
+
+第一章第8、9、10轮插图源检查 3→1，解答插图 S1/S2 和第2—4轮 4→1，第5—7轮 3→1，合计 **10→3、净减7份Python文件**。分别使用 `qa/verify_ch01_figures_archive.py`、`qa/verify_solutions_figures_early_archive.py`、`qa/verify_solutions_figures_late_archive.py`。每份原脚本的完整原始内容、Git Blob SHA-1 与UTF-8字节长度已纳入归档并由 `--verify-only` 回比，逐份以独立Python子进程运行。原 `--source-pdf` 和部分插图的 `--smoke` 可指定原旧文件名转发参数；原著 PDF 仍不上传。
+
+```sh
+python3 qa/verify_ch01_figures_archive.py --verify-only
+python3 qa/verify_ch01_figures_archive.py
+python3 qa/verify_solutions_figures_early_archive.py
+python3 qa/verify_solutions_figures_late_archive.py
+python3 qa/verify_solutions_figures_late_archive.py verify_solutions_figures_round05.py --smoke
+```
+
+已同步构建前的 QA 命令，但完整仓库执行、图片原版逐页对照、XeLaTeX全书和PDF逐页审查仍需有效运行环境证据，不得把源码无损回比说成数学、原图或正式出版通过。
