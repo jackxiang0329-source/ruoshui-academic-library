@@ -543,3 +543,10 @@ R8-06／物理371—376页：ch11_references.tex保留26条原著文献，Adlema
 
 - 本整理分支第3—9章共26段逐字符回比Git旧版本一致，且第9章GF(64)嵌套输入保留；全书当前22份TeX不等于旧原书的章节/页数减少。
 - 源段字节一致性与引用静态闭包核验通过；完整Python数学检查、GAP代码真实运行、XeLaTeX编译、PDF逐页排版与版权审查仍是独立门禁，均不得凭本次重构标记为PASS。
+
+
+## 2026-10-29：八轮、初译与第11章专项 Python QA 可逆合并
+
+八轮 `verify_eight_pass_round1.py`—`round8.py`（8份）、另六份 `verify_round*.py`、四份 `verify_ch11_*.py` **18→3、净减15份物理文件**；原18份 Python 全文、Git blob SHA 和UTF-8字节数保存在三份 `audit_*_archive.py` 内，可由 `--verify-only` 完整性检查，旧文件名逐项独立执行。已静态从主分支原始blob远端回读逐字符/哈希/字节长度 **18/18一致**。
+
+验收器 `run_publication_acceptance.py` 的原始数学质量门禁 **逻辑34项、下限28项均保留**，并为归档内的18项继续独立输出检查结果；GAP真实执行、完整PDF与两套独立六轮XeLaTeX验收不放宽。新增的合成测试用例尚未收到真实CI通过日志；GitHub Actions持续在第一个runner步骤之前失败，不能据静态校验宣布数学、GAP、LaTeX或PDF通过。

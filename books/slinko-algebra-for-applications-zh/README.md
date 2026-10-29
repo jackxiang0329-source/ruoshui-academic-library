@@ -173,3 +173,25 @@
 ## 2026-10-29：参考文献与原著页码索引可逆合订
 
 原 `chapters/ch11_references.tex`（原著26条文献）与 `chapters/index_zh.tex`（中英双语305条以上，索引仍指向原著印刷页码）连续归入 `chapters/book-endmatter-combined.tex`，各原始字节、SHA-1 Git Blob 和先后顺序均保存。`qa/merged_tex.py` 为旧路径及 `index_zh_*.tex` 历史分组提供带 SHA 校验的读取接口；`qa/verify_index_zh.py`、`qa/verify_complete_source.py`、`qa/verify_ch11_codes_compression.py`、`qa/verify_remediation_editorial_round4.py` 同步改用旧片段恢复读取。本书 TeX **22→21**，仓库 TeX **580→579**。这是源码结构与历史来源的无损整理，不宣称已通过Python全套数学测试、GAP、XeLaTeX或实际PDF逐页终验。
+
+
+## 2026-10-29：Python 数学 QA 三组合订（独立18项质量门禁不变）
+
+为控制大量小脚本碎片，将旧有八轮全书顺序QA、六组原始翻译/第11章习题QA、四组第11章专题QA分别归入：
+
+- `qa/audit_eight_pass_archive.py`：原 `verify_eight_pass_round1.py`—`round8.py` 八轮（1—376页，**8→1**）。
+- `qa/audit_six_round_archive.py`：六组 `verify_round*.py`（包括第11章后续习题，**6→1**）。
+- `qa/audit_ch11_math_archive.py`：四组第11章 `verify_ch11_*.py`（有限域、多项式、编码压缩、密码学，**4→1**）。
+
+以上 **18份完整Python原始源码→3份可执行归档，净减15份物理文件**。每项原始脚本的历史 Git Blob SHA-1、原始 UTF-8 字节数、完整源代码保存在各归档内；可按旧文件名恢复并独立执行。源码归档校验及定点回归示例：
+
+```sh
+python3 qa/audit_eight_pass_archive.py --verify-only
+python3 qa/audit_six_round_archive.py --verify-only
+python3 qa/audit_ch11_math_archive.py --verify-only
+python3 qa/audit_eight_pass_archive.py verify_eight_pass_round3.py
+python3 qa/audit_ch11_math_archive.py verify_ch11_groups_ecc.py
+python3 qa/run_publication_acceptance.py --qa-only --require-gap --report acceptance-source-qa.json
+```
+
+重要：`qa/run_publication_acceptance.py` 仍对 **34项逻辑源/数学 QA** 逐项核验语法与运行并单独记载 PASS/SKIP/FAIL，维持“至少28项”的旧门槛；归档后的18项由对应 SHA 预检和独立 Python 子进程执行，未因物理文件减少而失去测试或异常记录。新补的 `verify_acceptance_runner_reporting.py` 模拟场景核验一、二、三个归档分别保留 8、14、18 项逻辑记录的调度规则，但这些新模拟测试尚无真实 runner PASS 记录。原有 GAP 必须执行的要求、两份干净源码各三遍 XeLaTeX、两个 PDF 实际核验及人工逐页检查均保持，绝不以归档的静态核验冒充正式出版验收。原历史台账中旧脚本路径仅用于溯源，当前可运行入口见本节。

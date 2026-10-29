@@ -700,3 +700,8 @@
 - GitHub目录核验 https://github.com/jackxiang0329-source/math_tran/actions/runs/40178471273：catalog作业failure，但runner=null、steps=null。没有实际执行步骤，无法由此判定目录生成器或数据存在语法错误；也无法标记目录检查通过。
 - 项目数学独立交叉验证：模95701椭圆曲线36个明文/密文点均满足曲线方程，全部12组ElGamal解码正确且373Q与原著一致；模123456789987654353003的7组ElGamal密文全都精确恢复所列明文块；15个三元指纹码字对距离4有9对、距离6有6对。此为独立隔离演算，不等于远端回归脚本执行PASS。
 - 全书八轮源文/中文LaTeX的按页数学检查、最终本轮47页条目和26条文献及304个索引词条的文件存在性已在Github核验。**必须另外执行**：三轮XeLaTeX、全书中文版PDF逐页视觉及索引中文页码核对、洁净重编和Actions修复；当前不能发布“出版定稿已通过”。
+
+
+## 2026-10-29 可执行八轮 QA 路径说明
+
+本台账原有的 `qa/verify_eight_pass_round1.py` 至 `round8.py` 为历史来源名称；它们的完整原文已无损归档于 `qa/audit_eight_pass_archive.py`，仍能用 `python3 qa/audit_eight_pass_archive.py verify_eight_pass_round1.py` 按旧名执行。统一验收器仍将八轮逐项记录且保留所有既有数学断言；真正数学回归执行、GAP及PDF出版级验收应以有效作业日志为准。
