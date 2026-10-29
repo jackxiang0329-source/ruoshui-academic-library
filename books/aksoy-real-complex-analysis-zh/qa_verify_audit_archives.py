@@ -25,6 +25,36 @@ def blob_sha(content: bytes) -> str:
     ).hexdigest()
 
 
+
+def verify_publication_standards_archive() -> None:
+    """Restore three independent editorial guidance Git blobs byte-for-byte."""
+    archive = ROOT / "PUBLICATION_STANDARDS_ARCHIVE.md"
+    data = archive.read_bytes()
+    originals = (
+        ("PUBLICATION_EDITORIAL_STANDARD.md", "bc60626bab39712f2f0070a1f033936f66d0b6a1", 6000),
+        ("PUBLICATION_STYLE.md", "8b0fac8bdfa993e6b6805c9fef3f60a8df14db3c", 4128),
+        ("PUBLICATION_STYLE_GUIDE.md", "fa5b024ed4ca072a66375ba31e6fd43b3b52b342", 4365),
+    )
+    assert data.count(b"<!-- AKSOY_PUB_BEGIN ") == len(originals)
+    assert data.count(b"<!-- AKSOY_PUB_END ") == len(originals)
+    cursor = 0
+    for name, sha, count in originals:
+        begin = f"<!-- AKSOY_PUB_BEGIN name={name} sha={sha} bytes={count} -->\n".encode()
+        end = f"\n<!-- AKSOY_PUB_END name={name} -->".encode()
+        at = data.find(begin, cursor)
+        assert at >= cursor, ("Missing or reordered original publication guide", name)
+        start = at + len(begin)
+        raw = data[start:start+count]
+        assert len(raw) == count and data[start+count:start+count+len(end)] == end, name
+        assert blob_sha(raw) == sha, ("Original publication guide hash changed", name)
+        assert not (ROOT / name).exists(), ("Old standalone publication guide remains", name)
+        cursor = start + count + len(end)
+    assert data[cursor:].strip() == b"", "Unexpected trailing publication archive content"
+    for filename in ("README.md", "PROGRESS.md"):
+        document = (ROOT / filename).read_text(encoding="utf-8")
+        for name, _, _ in originals:
+            assert f"]({name})" not in document, ("Broken legacy publication link", filename, name)
+
 def verify() -> None:
     doc = json.loads(MANIFEST.read_text(encoding="utf-8"))
     complete_name = doc["complete_archive"]
@@ -102,6 +132,7 @@ def verify() -> None:
                         raise AssertionError(f"Old deleted Markdown link in {file}: {old}")
                     if link not in content:
                         raise AssertionError(f"Stale unlinked source name in {file}: {old}")
+    verify_publication_standards_archive()
     print(f"OK: {len(doc['historic_archive_groups'])} historic archive Git blobs + "
           f"{len(seen)} original audit Git blobs unchanged; live links checked")
 

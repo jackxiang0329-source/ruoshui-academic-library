@@ -1,5 +1,8 @@
 # 《实分析与复分析基础》中文翻译工程
 
+> **2026-10-29 出版规范归档**：原 `PUBLICATION_EDITORIAL_STANDARD.md`、`PUBLICATION_STYLE.md` 和 `PUBLICATION_STYLE_GUIDE.md` 三份文件无损合订至 [`PUBLICATION_STANDARDS_ARCHIVE.md`](PUBLICATION_STANDARDS_ARCHIVE.md)；三节原 Git Blob SHA/字节长度可验证，仍可按原名称检索其历史版本。内容与数学质检标准未改变。
+
+
 原书：Asuman Güven Aksoy, *Fundamentals of Real and Complex Analysis*, Springer, 2024，DOI [10.1007/978-3-031-54831-4](https://doi.org/10.1007/978-3-031-54831-4)。
 
 ## 翻译目标
@@ -81,7 +84,7 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 
 已将封面改为 **aksoy_cover.tex 纯 TikZ 矢量设计**，使用深蓝金色数学图形，无位图封面。该封面在独立双面 ctexbook/A4 测试中由 XeLaTeX 连续编译两遍，PDF 正常渲染、嵌入字体。主稿 aksoy_main.tex 已真正接入封面，并调整为统一双面版式、内外页边距、无颜色链接和 LaTeX 自动目录。
 
-**术语：** TERMS.csv 已规范“共形映射”“共形等价”等术语，并扩充普朗歇雷尔、帕塞瓦尔、勒贝格点等22条；第3.5节正文统一“共形映射（亦称保角映射）”。详细规范参见 [PUBLICATION_STYLE.md](PUBLICATION_STYLE.md)。
+**术语：** TERMS.csv 已规范“共形映射”“共形等价”等术语，并扩充普朗歇雷尔、帕塞瓦尔、勒贝格点等22条；第3.5节正文统一“共形映射（亦称保角映射）”。详细规范参见 [出版术语与风格规范](PUBLICATION_STANDARDS_ARCHIVE.md#publication-style)。
 
 **语言与草稿清理：** 已直接清除多个正文证明中的“M-07”“第几轮补证”“译稿已改正”等内部流程用语；正式读者版不显示原书页码边注和历史译校记录。新增 [qa_publication_gate13.js](qa_publication_gate13.js)，并接入 GitHub Actions 以诊断剩余可见草稿用语。未经逐章人工审稿与该脚本严格零告警，不能称全书已完成中文语言终校。具体实改证据和未验收事项见 [QUALITY_PUBLICATION_PASS01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-1)。
 

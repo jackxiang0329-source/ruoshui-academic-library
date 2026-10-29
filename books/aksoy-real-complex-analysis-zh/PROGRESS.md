@@ -1,5 +1,8 @@
 # 《实分析与复分析基础》中文译稿：八批初译进度
 
+> **2026-10-29 文件精简**：原三份出版规范 Markdown 无损归入 [`PUBLICATION_STANDARDS_ARCHIVE.md`](PUBLICATION_STANDARDS_ARCHIVE.md)，继续保留原内容、术语与历史 SHA 校验；不改变译稿数学或PDF验收状态。
+
+
 ## 2026-10-28 TeX 合并续修（待CI编译核验）
 
 正文59份历史分段稿在整理分支中按顺序合为9份 `aksoy_body_pp*.tex`，`aksoy_main.tex` 从59条正文引用变为9条。每段均可通过来源标记和原 Git blob 哈希校验（`qa_aksoy_merge_manifest.json`）还原；绘图、证明补丁、解答与书末索引保持独立。本文旧文件名只用于历史审校追溯。
