@@ -197,6 +197,23 @@ def verify() -> None:
         assert uses.issubset(definitions), (path, "missing figures", uses-definitions)
 
 
+
+    # Regression: a past chapter-11 merge corrupted the four-column
+    # polite-number table by inserting a deleted file input inside a math cell.
+    ch11 = (ROOT / "chapters/ch11.tex").read_text(encoding="utf-8")
+    assert r"\input{chapters/ch11-s4.tex}" not in ch11
+    assert "15&7+8；4+5+6；$1+\\cdots+5    # Reversibly restore all four PR #5 Chapters 8–11 old input drivers.31&15+16\\\\" in ch11
+    # All formerly split original sources must still match their Git SHA;
+    # the common manifest loop above checks this independently of drivers.
+    for path in [ROOT / "main.tex", *(ROOT / "chapters").glob("*.tex")]:
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            visible = re.split(r"(?<!\\)%", line, maxsplit=1)[0]
+            for hit in re.finditer(r"\\input\{([^}]+)\}", visible):
+                target = ROOT / hit.group(1)
+                if not target.suffix:
+                    target = target.with_suffix(".tex")
+                assert target.is_file(), (str(path), lineno, hit.group(1))
+
     # Reversibly restore all four PR #5 Chapters 8–11 old input drivers.
     # Every original source blob is already independently checked above.
     for chapter_no, sections in ((8, 7), (9, 7), (10, 6), (11, 5)):

@@ -46,3 +46,18 @@
 ## 2026-10-29｜第一章 TikZ 二合一：主分支净减1份文件
 
 原 `figures/ch01-diagrams.tex` 与 `figures/ch01-details.tex` 均仅为可编辑图形宏定义。现将后者**原字节完整封存**进已有 `figures/ch01-diagrams.tex`，删除独立 `ch01-details.tex`，并移除第1章的重复图形 `\\input`。全书仍由 `main.tex` 仅加载一次第一章图形总稿。原两份已跟踪文件SHA（旧主图 `61bc6d1e…` 与旧细节图 `08978330…`），以及细节图内部两轮历史Git源SHA，已写入原QA来源清单和可逆检验；28个宏定义保持原有顺序与代码，无新增数学改写。相比合并前 `main` **真正净减1份TeX文件**。旧 PR #5 的官方 ElegantBook 类/官方构建脚本与当前项目本地仿制类不兼容，不能在未经真实构建核验时直接替换；其 `repage_index.py` 依赖已删的 `index-part*.tex`，也未贸然导入。独立未引用的历史图稿仍需逐图对照，不能假称出版级准确。
+
+
+## 2026-10-29｜合订版索引试排与出版文字审校工具
+
+- 原著原版索引始终位于 `chapters/index.tex`，保留原书印刷页码的361条 `\\qidx` 及完整历史Git SHA来源。**不能将原书页码当作中文译本页码**。
+- 新的只读预审：`python3 tools/repage_index_compact.py`。检查11章+挑战题参考解答+术语表中各索引中文词的**首次字面候选位置**，在 `build/index-preview/index-audit.json` 报告对应原文件及行号、未匹配词和草稿/术语警告。候选词不等于严格的主题索引匹配；复合术语需人工审定。
+- 生成**隔离试排副本**：`python3 tools/repage_index_compact.py --prepare`，仅在忽略的 `build/index-preview/` 下创建TeX复制品，给符合保守放置条件的候选术语插入 `\\phantomsection\\label{qidx-zh:...}`，将试排索引的候选条目改为 `\\pageref{...}`；不动版本管理的章节、原索引、main.tex及来源manifest。
+- 只有本地依赖满足时才能运行 `python3 tools/repage_index_compact.py --compile`，该模式先生成副本再进行三轮**实际XeLaTeX**编译，试排的 `build/index-preview/main.pdf` 须自行逐页质检。未命中者明确显示“原书页 …”，不伪造译本数字；所有成功锚定的首次字面出现也必须重新校核其主题相关性。
+- 已按同样保守的文本筛选规则核对GitHub远端原稿：361条中**238条可找到候选锚点、123条保留原书页码**（静态预检数据，不是实际Python构建/最终PDF结果）。
+- 迁入原PR #5的只读正文编辑检查器 `tools/publication_lint.py`（原Git SHA `9e63f5141fde7605add347fbee5db8e22ddf8948`）：运行 `python3 tools/publication_lint.py` 可报告可达TeX中的草稿语言及术语变体到 `qa-publication-lint.json`，发现警告时按原逻辑返回非零状态。这是编辑门禁，**不能替代数学证明、图形忠实、权利或PDF终验**。
+- 现有GitHub工作流保留原SHA来源质检，新增生成索引预览报告；出版文字检查为非阻断型报告项，以免在未经逐条改稿前误称“全部出版合格”。原 PR #5 的旧 `tools/repage_index.py` 仍不可直接使用，因为它会覆盖TeX正文并读取已被合订删除的 `index-part*.tex`。
+
+### 已修复：第11章数表合订损坏
+
+全书现有来源清单的108份历史TeX源逐项静态计算Git Blob SHA，发现且仅发现旧 `chapters/ch11-s4.tex`（历史SHA `fbdc8d4c89eafdb84af19e05c110ca6084e6d88a`）在现有总稿中损坏：礼貌数表15与31所在行被错误插入了已删除的 `\\input{chapters/ch11-s4.tex}`，并失去数学模式结束符、两个列分隔及换行。该处**直接用旧PR #5的原文件逐字恢复**，不创造新改写版：正确完整行是 `15&7+8；4+5+6；$1+\\cdots+5$&31&15+16\\\\`。原有 SHA manifest未改，更严格的QA新增数表回归断言及可达输入文件存在性核对；合订工具也新增了试排前的悬空 `\\input` 拦截。

@@ -68,3 +68,10 @@
 ## 2026-10-29｜第一章主干图稿真正减一
 
 以当前 `main` 为基线，把两份已经实际存在的第一章图形宏 TeX 合为一份 `figures/ch01-diagrams.tex`：原 `ch01-details.tex` 原文和内部 round2/round3 独立SHA完整嵌入保留，`chapters/ch01.tex` 的旧输入被清理。原manifest中两个轮次来源改由保留的图形主文件验证，并新增 retired aggregate 旧SHA及路径已删除检查；数学正文未改动。这是主分支净减少一份物理TeX文件，不是借从旧分支新增章节而虚报负增长。旧PR #5余下的原版ElegantBook构建脚本要求切换排版类，`repage_index.py`要求已被合订的索引碎片，因此不原样迁入。下阶段应对照独立图稿的实际引用与差异，再处理可适配本合订结构的出版审校。
+
+
+## 2026-10-29｜合订版出版与索引工具（不触碰历史原件）
+
+引入 `tools/repage_index_compact.py` 作为361条原书页码索引的非破坏性预览工具；试排TeX及页码审计写入Git忽略的 `build/index-preview/`，原 `main.tex`、全部归档边界、11章正文、原索引及原SHA来源manifest均不变。另恢复旧PR #5的 `publication_lint.py` 编辑预审脚本原Git Blob；现有 `cornucopia-tex-source-integrity.yml` 依次进行原来源检查、生成试排索引和非阻断编辑语言报告。按当前GitHub静态原稿检测361条索引词，其中238条存在保守的字面首次候选锚点，123条需要保留原书页码并人工编索引。GitHub Actions runner仍无步骤启动，故尚无真实XeLaTeX译本页码与PDF终验证据。
+
+补充：索引预检时发现原 `ch11-s4` 数表在合订过程中被插入悬空 `\\input` 并损坏行内容。针对全书来源manifest做完整的Git Blob SHA独立扫描，108份历史片段中仅这一份不符；恢复为旧PR原源全文且历史SHA相同，并把回归数表、悬空TeX输入检测添加到原QA。不要将此前“旧driver可恢复”误当作“分片原SHA全通过”。
