@@ -12,6 +12,7 @@ import argparse
 import re
 import hashlib
 import subprocess
+from qa_backmatter_archive import recover, verify as verify_book_endmatter
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -59,12 +60,12 @@ def audit(compare_baseline: bool = False) -> None:
         "publication-style.tex", "cover-design.tex",
         "frontmatter/frontmatter-combined.tex",
         *(f"chapters/ch{k:02}.tex" for k in range(1, 14)),
-        "backmatter/references.tex", "backmatter/index.tex",
+        "backmatter/book-endmatter-combined.tex",
     ]
     assert active_inputs == expected_inputs, (
         "Unexpected TeX module ordering", active_inputs
     )
-    assert len(active_inputs) == len(set(active_inputs)) == 18
+    assert len(active_inputs) == len(set(active_inputs)) == 17
     for path in expected_inputs:
         assert (ROOT / path).is_file(), path
 
@@ -73,7 +74,8 @@ def audit(compare_baseline: bool = False) -> None:
     count = 0
     for dirname, groups in (("chapters", GROUPS), ("backmatter", INDEX)):
         for bundle, originals in groups.items():
-            body = (ROOT / dirname / bundle).read_text(encoding="utf-8")
+            body = (recover("index.tex") if dirname == "backmatter" else
+                    (ROOT / dirname / bundle).read_text(encoding="utf-8"))
             starts = re.findall(
                 r"(?m)^% --- BEGIN ORIGINAL ([^\n]+) ---$", body
             )
@@ -97,6 +99,7 @@ def audit(compare_baseline: bool = False) -> None:
                     )
                 count += 1
 
+    verify_book_endmatter()
     archived = (
         ("publication.tex", "9b0f8f1da49637b36648165e524ef5145aa222bc"),
         ("preface.tex", "0d66040bb6113966c52b25b37f73e2e1edb90e85"),
@@ -122,10 +125,11 @@ def audit(compare_baseline: bool = False) -> None:
     if compare_baseline:
         # Chapter 1 and bibliography must be byte-identical to old Git.
         for relative in ("chapters/ch01.tex", "backmatter/references.tex"):
-            content = (ROOT / relative).read_text(encoding="utf-8")
+            content = (recover("references.tex") if relative == "backmatter/references.tex"
+                       else (ROOT / relative).read_text(encoding="utf-8"))
             assert content == old_git_text(relative), relative
     print("PASS: 42 historical chapter fragments -> 12 chapters; "
-          "2 original index files -> 1; 18 ordered main inputs")
+          "2 original index files -> 1; 17 ordered main inputs")
     if compare_baseline:
         print("PASS: all 44 former text fragments match historical Git")
     print("NOTICE: static audit, not math, translation or PDF acceptance")

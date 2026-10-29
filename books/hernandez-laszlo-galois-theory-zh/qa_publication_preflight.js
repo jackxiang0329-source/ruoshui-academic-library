@@ -10,10 +10,11 @@ const path = require('path');
 const root = __dirname;
 const main = fs.readFileSync(path.join(root, 'main.tex'), 'utf8');
 const inputs = [...main.matchAll(/\\input\{([^}]+)\}/g)].map(m => m[1]);
+const combinedBookEnd = fs.readFileSync(path.join(root, 'backmatter/book-endmatter-combined.tex'), 'utf8');
 const errors = [], warnings = [], labels = new Map();
 let indexed = 0, items = 0, reviewedFiles = 0;
 if (inputs.length !== new Set(inputs).size) errors.push('main.tex has duplicated inputs');
-if (!main.includes('\\makeindex') || !main.includes('\\printindex')) errors.push('native index is not enabled');
+if (!main.includes('\\makeindex') || !combinedBookEnd.includes('\\printindex')) errors.push('native index is not enabled');
 if (!main.includes('\\input{publication-style.tex}')) errors.push('publication-style.tex is not connected');
 const drafts = /译校(?:注|勘误|说明)|编校说明|原书人物脚注|原书前言注释|原书注释|待绘|待校对|待核对|待补[全录]|旧版中文笔记|PDF\s*文本抽取|本项目质检文件|完整版待补|本轮质检|仓库提交|OCR[\s\S]{0,12}(?:误|问题)/;
 const terminologyVariants = [
@@ -87,7 +88,7 @@ for (const file of ['main.tex', ...inputs]) {
     indexed += (s.match(/\\index\{[^}]+\}/g) || []).length;
   }
 }
-if (inputs.length !== 18) errors.push('expected 18 connected inputs after frontmatter consolidation, found ' + inputs.length);
+if (inputs.length !== 17) errors.push('expected 17 connected inputs after backmatter consolidation, found ' + inputs.length);
 if (indexed < 30) errors.push('native Chinese index appears incomplete: ' + indexed + ' marks');
 // Protect the precise UTF-8 bytes of three historical frontmatter files.
 const crypto=require('node:crypto');

@@ -131,3 +131,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 2026-10-28：三份卷首无损合订
 
 按原主稿顺序，将丛书／著录信息、原书前言和序幕的三个独立 TeX 源合入 `frontmatter/frontmatter-combined.tex`。本书 TeX 由21降为19，`main.tex` 直接输入从20降为18。全部三个原Git blob SHA及原UTF-8文本逐段封存，章节、答案、索引的旧归档不变；更新已有 `qa_verify_consolidation.py` 与 `qa_publication_preflight.js` 的归档 SHA 和输入数量门禁。`.migration-pending` 保留，真实全书编译与视觉终验仍未取得成功证据。
+
+
+## 2026-10-29：书末双索引与参考文献无损合订
+
+- `backmatter/references.tex`、动态中文版 `\\printindex` 的原有命令序列、`backmatter/index.tex` 按原主稿顺序归入 `backmatter/book-endmatter-combined.tex`。旧文献源码1916字节和旧原著页码索引5089字节保留各自原Git SHA和 UTF-8 字节；原索引中的 `index-a`、`index-b` 两组历史分页标记不变。
+- `qa_backmatter_archive.py` 提供原始 SHA 校验与按名恢复，并严格确认动态中文索引在文献和原著术语对照之间打印；`qa_verify_consolidation.py` 和 `qa_publication_preflight.js` 继续保持原有内容与18→17处编译入口的静态质量检查，工作流增加专门的 SHA 归档校验。
+- 本书 TeX **19→18份**；全仓 **579→578份**。正文13章及其历史原始片段不动，`.migration-pending` 发布门禁不撤销。完整 Python/Node 回归、XeLaTeX、索引页码/ PDF 逐页终审仍需真实运行，不能仅以文本静态检查宣称验收。
