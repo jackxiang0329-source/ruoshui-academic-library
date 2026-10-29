@@ -1,8 +1,8 @@
 # MOOCULUS: Calculus — 中文 A4 校订本
 
-> **质检记录合订（2026-10-27）**：原六份“严格质检报告”现见 [第1—6轮合订](qa/strict-rounds-1-6.md)，原六份“剩余六轮质检”见 [第11章至全书终检合订](qa/remaining-rounds-1-6.md)。各原报告正文无删改，原文件名/独立版本可通过Git历史追溯；合订不等于新的PDF出版验收。
+> **质检记录合订（2026-10-27）**：原六份“严格质检报告”现见 [第1—6轮合订](qa/qa-history-combined.md#archive-strict-rounds-1-6)，原六份“剩余六轮质检”见 [第11章至全书终检合订](qa/qa-history-combined.md#archive-remaining-rounds-1-6)。各原报告正文无删改，原文件名/独立版本可通过Git历史追溯；合订不等于新的PDF出版验收。
 
-> **补充归并**：六轮后的三份专项复检报告合并见 [后续数学复检](qa/post-six-audits.md)；五份成书语言、术语、封面与官方模板迁移记录合并见 [成书润色记录](qa/publication-polish.md)，其中[原模板迁移报告](qa/publication-polish.md#publication-polish-05)保留原文及具体字体适配历史。原文保留，合订不增加新的校核结论。
+> **补充归并**：六轮后的三份专项复检报告合并见 [后续数学复检](qa/qa-history-combined.md#archive-post-six-audits)；五份成书语言、术语、封面与官方模板迁移记录合并见 [成书润色记录](qa/qa-history-combined.md#archive-publication-polish)，其中[原模板迁移报告](qa/qa-history-combined.md#publication-polish-05)保留原文及具体字体适配历史。原文保留，合订不增加新的校核结论。
 
 此目录保存 2014 年版 **MOOCULUS: Calculus** 的中文 LaTeX 排版工程，采用 **ElegantBook v4.7（字体适配）**。原著 Jim Fowler、Bart Snapp；原书与改编遵守 CC BY-NC-SA 3.0，保留署名、许可与修改历史。
 
@@ -10,7 +10,7 @@
 
 - 基线：官方 ElegantBook 适配排版 **144 页 A4**。
 - 严格成品质检分六轮，以第一次的 **144 页 PDF 页码**为固定锚点。
-- 已完成 **第 1/6 轮：基线页 1–24**。图 1.5 裁切、偶次根极限边界、图号和个别答案方向等已更正；详情见 [第1轮严格质检报告.md](qa/strict-rounds-1-6.md#strict-round-1)。
+- 已完成 **第 1/6 轮：基线页 1–24**。图 1.5 裁切、偶次根极限边界、图号和个别答案方向等已更正；详情见 [第1轮严格质检报告.md](qa/qa-history-combined.md#strict-round-1)。
 - 第 2/6 轮检查基线页 25–48；其余范围 49–72、73–96、97–120、121–144。
 - 中文项目此前对照的 2014 年原版有 41 个习题节、612 道编号题；题数一致不等于每道已彻底验证。
 
@@ -24,7 +24,7 @@ GitHub Actions 每次改动源码自动编译，生成 PDF 作为可下载的 **
 - `figures/`：可复编所需的原图/重绘图。
 - `elegantbook.cls`：基于官方 ElegantBook 的环境字体适配文件；`elegantbook_upstream_original.cls`：未修改的官方类原件。
 - `qa_math_round1.py`：首轮独立数学检查（不是所有题的形式证明）。
-- [第1轮严格质检报告.md](qa/strict-rounds-1-6.md#strict-round-1)：检查证据、修订项、质量边界。
+- [第1轮严格质检报告.md](qa/qa-history-combined.md#strict-round-1)：检查证据、修订项、质量边界。
 
 ## 后续维护约定
 
@@ -45,7 +45,7 @@ GitHub Actions 每次改动源码自动编译，生成 PDF 作为可下载的 **
 - 修复 6.1 节嵌套根式例题零点导数、7.1 节弧度制错误示例，补充多个习题的原始定义域。
 - 删除第 8 章图 8.1—8.4 在 PDF 中重复出现的“图 8.x”标题前缀。
 - 临时验证工程独立运行 81 项检查、前三轮历史检查回归通过，XeLaTeX 两遍产出稳定 144 页 A4；GitHub Actions 负责远程成品 PDF Artifact。
-- 第 3 轮记录见 [第3轮严格质检报告.md](qa/strict-rounds-1-6.md#strict-round-3)，可运行 `python3 qa_math_round3.py` 检验核心公式子集；下轮继续原版第 73—96 页。
+- 第 3 轮记录见 [第3轮严格质检报告.md](qa/qa-history-combined.md#strict-round-3)，可运行 `python3 qa_math_round3.py` 检验核心公式子集；下轮继续原版第 73—96 页。
 
 ### CI 字体兼容（第3轮）
 GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 fontspec 字体找不到的错误；已把字体适配版 `elegantbook.cls` 的西文主字体设置为 `Liberation Serif`，无衬线字体为 `Liberation Sans`。CI 预装步骤安装 `fonts-liberation`；官方未改动类文件继续保留。本地临时复编 144 页 A4，等待 Actions 重新确认。
@@ -56,7 +56,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 ## 严格质检第 4/6 轮（原始成品 PDF 第 73—96 页）
 - 第 8.3、9.2、10.2、10.3 节四幅插图改为可编辑中文 TikZ，去除英文残留；第 9 章图题移除重复旧图号，并校正圆柱半径示意。
 - 中值定理应用补充连续性、可导性假设；第 11.2 节欧拉迭代题逐步舍入的正确值为 **2.31**，原书完整精度计算为 **2.30**。
-- 可复核脚本：`python3 qa_math_round4.py`；逐项说明：[第4轮严格质检报告.md](qa/strict-rounds-1-6.md#strict-round-4)。
+- 可复核脚本：`python3 qa_math_round4.py`；逐项说明：[第4轮严格质检报告.md](qa/qa-history-combined.md#strict-round-4)。
 - 因段落与图形重排，当前合订稿为 **143 页 A4**（原本单独占据一页的第 10.3 节最后一道题已回流）。**第 5、6 轮仍以最初 144 页 PDF 的固定页码为锚点。**
 - 所有修改只在 GitHub 保存可编辑源码，PDF 由 GitHub Actions 作为构建 Artifact 提供，不重复提交压缩包或 PDF。
 
@@ -64,7 +64,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 - 完成第 12—15 章与相应参考答案的本轮逐页检查（24/24 页），累计已核查最初的 120/144 页。
 - 第 12.1 节补有向积分条件；第 13.1 节第 19、20 题补含奇点积分的精确定义域；第 15.2 节弧长插图改为中文可编辑 TikZ，半圆周长采用内缩区间极限说明。
 - 缩小 12.2 节黎曼和示意图，避免其末尾三道题单独占据一页；配图仍可辨。
-- 110 项独立数学复算通过，包含第 13.1 节 14 道定积分；仓库新增 `qa_math_round5.py` 以便复核代表性计算。详见 [第5轮严格质检报告.md](qa/strict-rounds-1-6.md#strict-round-5)。
+- 110 项独立数学复算通过，包含第 13.1 节 14 道定积分；仓库新增 `qa_math_round5.py` 以便复核代表性计算。详见 [第5轮严格质检报告.md](qa/qa-history-combined.md#strict-round-5)。
 - 始终以**最初 144 页 PDF**为六轮检查的固定页码锚点；重排后的页数可能改变，必须以最终 GitHub Actions 为准。
 - **遵照维护约定，仅推送 GitHub 源码、插图及 QA 报告，不创建本地交付 PDF/ZIP。**
 - 下一轮（第 6/6 轮）：原始第 121—144 页及整书交叉复核。
@@ -72,7 +72,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 ## 严格质检第 6/6 轮（最初 144 页成品的第 121—144 页）
 - 六轮固定页码范围 **1—24、25—48、49—72、73—96、97—120、121—144 页**，现已完成 **144/144 页成品质检**，不随排版变化重设范围。
 - 最终轮复核参考答案、集中勘误、习题覆盖表和索引；中文索引合并重复的“竖直渐近线”，版权与版本说明移除过时的本地 ZIP 交付措辞，第 12.1 节累积函数统一采用 `F'(x)=f(x)` 判断增减。
-- 新增 `qa_math_round6.py`：逐节解析全部 41 节、612 道外层习题的答案数量，核对题量表、图片资源与数学勘误，并抽查代表性计算；此前 1—5 轮脚本继续保留。详见 [第6轮严格质检报告.md](qa/strict-rounds-1-6.md#strict-round-6)。
+- 新增 `qa_math_round6.py`：逐节解析全部 41 节、612 道外层习题的答案数量，核对题量表、图片资源与数学勘误，并抽查代表性计算；此前 1—5 轮脚本继续保留。详见 [第6轮严格质检报告.md](qa/qa-history-combined.md#strict-round-6)。
 - **质量边界**：612 道是题量/答案对应检查，不代表所有 612 道题的全部步骤经过严格独立证明；后续勘误继续以 GitHub 增量提交。
 - 仅保留 GitHub 中可复编的源码、检查和记录。成品 PDF 由 GitHub Actions 生成并以 Artifact 提供；不提交或制作本地 PDF/ZIP 交付文件。
 
@@ -83,7 +83,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 - **正文润色**：清理学生用正文中的草稿、审校过程叙述及多余英文编辑说明；重要数学条件和勘误保留为规范的“说明”及书末“校勘记”。
 - **读者阅读顺序**：第 0—15 章正文与参考答案均按原顺序排列；QA 专用 `chapters/exercise_coverage_audit.tex` 留在仓库、但不进入正式 PDF。
 - **自动质量门禁**：`qa_editorial.py` 检查印刷正文的草稿残留、术语、封面、章节和答案顺序，随后 GitHub Actions 运行历轮数学脚本并三次 XeLaTeX 生成 PDF。
-- **修订详情**：[成书润色与封面修订记录](qa/publication-polish.md#publication-polish-03)；不提交或生成本地成品 PDF/ZIP，最终 PDF 由 GitHub Actions Artifact 提供。
+- **修订详情**：[成书润色与封面修订记录](qa/qa-history-combined.md#publication-polish-03)；不提交或生成本地成品 PDF/ZIP，最终 PDF 由 GitHub Actions Artifact 提供。
 
 ## 2026-10-28 答案合订源码维护（源码合订）
 
@@ -95,3 +95,8 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 ## 2026-10-29：读者版书末校勘和索引无损合订
 
 原 `chapters/errata_final6.tex` 与 `chapters/index_zh.tex` 连续合入 `chapters/reader-backmatter-combined.tex`，原书和译稿的校勘条目、中文术语与原著页码保持不变。两份原Git Blob SHA及原始UTF-8字节均被注释标记保存；全书TeX由29降至28，主稿TeX调用20降至19。`python3 qa_reader_backmatter_archive.py` 复算历史SHA和顺序；原 `qa_editorial.py`、`qa_remaining_6_final.py`、`qa_math_round6.py` 改用归档复原原始片段，仍保留原有数学与出版语言检查。习题覆盖表保持QA专用，不进入读者版PDF。完整Python/LaTeX/PDF尚需后续验收。
+
+
+## 2026-10-29：全部历史四组校订记录无损合订
+
+严格质检六轮、剩余六轮、六轮后专项复检、成书润色等四份已有阶段合订，现再次无损归并于 [统一原始QA记录](qa/qa-history-combined.md)。每份旧Markdown原始Git Blob SHA和全部字节均保留，可从归档精确恢复，旧锚点如 `#strict-round-1`、`#publication-polish-05` 继续可访问。编辑质检入口 `qa_editorial.py` 新增独立SHA与来源顺序检查。**本书并未因删文件而改变数学公式、译文、封面、PDF或出版质量结论。**

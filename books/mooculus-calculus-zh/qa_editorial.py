@@ -6,6 +6,7 @@ structural regressions; semantic translation accuracy still needs human review.
 """
 from pathlib import Path
 import re
+import hashlib
 from qa_reader_backmatter_archive import original_text, verify
 
 verify()
@@ -85,5 +86,36 @@ assert '线性法则' in main  # front-matter theorem register matches Chapter 1
 chapter_inputs=re.findall(r'(?m)^\s*\\input\{chapters/(ch\d\d_[^}]*)\}',main)
 assert len(chapter_inputs)==16,chapter_inputs
 assert [int(ch[2:4]) for ch in chapter_inputs]==list(range(16)),chapter_inputs
+
+# Four historical Markdown QA streams are now one archive. The original
+# Markdown UTF-8 blobs remain byte-exact and recoverable.
+HISTORY = (
+    ("strict-rounds-1-6.md", "6c0ba625bb3aeb9b5706c9751f42eecd83d102f3", 23849, True),
+    ("remaining-rounds-1-6.md", "0898634430a32e98f34f9cdc50ed0ecd3068ce87", 7372, False),
+    ("post-six-audits.md", "699a4f463a7936f56a8c7ef8774e0988d1d52915", 12673, False),
+    ("publication-polish.md", "3c79867bfcf9b46b26ff6c1c0f49bf38a443a11e", 16101, True),
+)
+history = (root / "qa/qa-history-combined.md").read_bytes()
+cursor = 0
+for old_name, old_sha, old_size, had_final_lf in HISTORY:
+    begin = (f"<!-- BEGIN ARCHIVED DOCUMENT qa/{old_name} SHA {old_sha} "
+             f"BYTES {old_size} -->\n").encode("utf-8")
+    end = f"<!-- END ARCHIVED DOCUMENT qa/{old_name} -->\n".encode("utf-8")
+    start = history.find(begin, cursor)
+    assert start >= cursor and history.count(begin) == 1, old_name
+    content_start = start + len(begin)
+    old_content = history[content_start:content_start + old_size]
+    assert len(old_content) == old_size, old_name
+    actual_sha = hashlib.sha1(
+        b"blob " + str(old_size).encode("ascii") + b"\0" + old_content
+    ).hexdigest()
+    assert actual_sha == old_sha, ("Historical Markdown changed", old_name)
+    assert old_content.endswith(b"\n") == had_final_lf, old_name
+    sep = b"" if had_final_lf else b"\n"
+    cursor = content_start + old_size
+    assert history[cursor:cursor + len(sep) + len(end)] == sep + end, old_name
+    cursor += len(sep) + len(end)
+    assert not (root / "qa" / old_name).exists(), old_name
+
 print('EDITORIAL PASS:',checked,'reader-facing files;',
       '16 chapters and 5 answer headings in one TeX source; TikZ cover; terminology checks')
