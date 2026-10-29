@@ -309,3 +309,8 @@
 - XeLaTeX完成3轮；最终日志过宽警告（Overfull hbox）为0；PDF书签Token not allowed与The anchor of a bookmark...重复锚点警告均为0。第9章原7.8503pt过宽段落与第二部分章节书签锚点问题均已修订。
 - 成品PDF preflight日志：Final PDF QA 6/6 OK: 197 A4 pages, 18414368 bytes, 263905 extractable nonspace characters. PDF Artifact pdf-math-made-visual-cn 上传成功，固定Release math-made-visual-cn.pdf 已于2026-10-22 05:43:12 UTC成功更新。下载链接：https://github.com/jackxiang0329-source/math_tran/releases/download/book-math-made-visual-cn-latest/math-made-visual-cn.pdf 。
 - **完成范围与限制**：六轮新一组严格质检已完成逐章原文/公式/挑战题的数学源文本核对、独立精确算术与组合枚举回归、插图调用/裁切源坐标/原图档案SHA-256验证、可编译TeX与后编PDF结构及文字可提取性检测、三轮XeLaTeX和发布。**没有完成最新私有Release PDF全部197页逐页人工图像审阅或250组矢量图逐笔像素对照**；上述工作流并非形式化证明器。这个未执行事项继续以范围限制公开记录，不得被“已完成6/6”掩盖。
+
+
+## 2026-10-29 严格数学 QA 源码组织更新（非新增数学验收）
+
+历史 `validate_strict_math_1_4.py`、`validate_strict_math_5_8.py`、`validate_strict_math_9_12.py`、`validate_strict_math_13_16.py`、`validate_strict_math_17_20.py` 五个独立Python脚本已全部归并于 `validate_strict_math_archive.py`，各自保留原始Git SHA、长度及完整原文，通过源完整性检查后由独立Python子进程顺序运行。原质量台账的数学证明、图形及PDF核验状态均未更改。由于GitHub Actions目前仍不能执行实际Runner步骤，本次没有将新分支的数学回归、XeLaTeX、PDF验收标成通过。

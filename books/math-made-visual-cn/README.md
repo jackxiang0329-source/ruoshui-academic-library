@@ -33,3 +33,8 @@
 ## 2026-10-29：书末三件套无损合订
 
 原 `chapters/references.tex`、`chapters/index_original.tex` 与 `chapters/authors.tex` 按原样顺序归并为 `chapters/backmatter-combined.tex`，原 UTF-8 源字节及 Git blob SHA 全部记录在每段边界。书籍TeX由28降为26，主入口引用27降为25；独立章节、250幅图的素材和102道挑战题完全不改。使用 `python3 qa_backmatter_archive.py` 验证旧Git哈希及可逆性，原有5个依赖旧路径的QA脚本改为恢复原片段后继续检查；完整编译和PDF逐页审校不在本次完成范围内。
+
+
+## 2026-10-29：五个分段严格数学回归无损合并
+
+将第1—4、5—8、9—12、13—16、17—20章对应的五份Python精确数学检查完整原文归并为 `validate_strict_math_archive.py`（5→1、净减4个仓库文件）。原程序、Git blob SHA-1 和 UTF-8字节数均留存于归档入口；独立Python子进程依原顺序执行所有旧数学断言，覆盖历史有理数、组合计数、精确铺砌及几何计算而不改动试题、翻译、TeX和图片。构建前由 `restore_figures.sh` 依次运行 `python3 validate_strict_math_archive.py --verify-only` 与 `python3 validate_strict_math_archive.py`，可以用原文件名作为位置参数仅运行该项。原始零散脚本可从Git历史恢复。源码无损核对不等于整书数学、原文插图或出版级PDF验收通过。

@@ -26,10 +26,7 @@ python3 validate_bibliography_index.py
 python3 validate_final_book.py
 python3 validate_terminology.py
 python3 validate_strict_final_crosscheck.py
-python3 validate_strict_math_1_4.py
-python3 validate_strict_math_5_8.py
-python3 validate_strict_math_9_12.py
-python3 validate_strict_math_13_16.py
-python3 validate_strict_math_17_20.py
+python3 validate_strict_math_archive.py --verify-only
+python3 validate_strict_math_archive.py
 python3 validate_hexominoes.py
 echo "Restored 250 vector illustrations; source, catalog and hexomino checks passed."
