@@ -20,14 +20,14 @@
 - 原有校勘报告中 `aksoy_p*.tex` 等旧文件名是历史定位，不再是物理源码路径；后续改动应在新合订稿的对应段落内进行。
 
 - `ERRATA.md`：原书数学疑误核验和译校记录。
-- [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-1)：初译后第一轮严格质检的可追溯结论、数学复算、自动构建结果和未决问题。
-- [QUALITY_AUDIT_ROUND02.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-2)：第二轮第359页习题复核、第3.4节复三角方程、科贝函数插图的源码重绘与可重复测试。
+- [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#initial-round-1)：初译后第一轮严格质检的可追溯结论、数学复算、自动构建结果和未决问题。
+- [QUALITY_AUDIT_ROUND02.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#initial-round-2)：第二轮第359页习题复核、第3.4节复三角方程、科贝函数插图的源码重绘与可重复测试。
 - `QUALITY_AUDIT_SIXPASS.md`：全书新一轮六阶段严格质检范围、逐轮数学与编译验收门槛。
-- [QUALITY_AUDIT_PASS01_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-01)：第1/6轮（原书第1—66页）逐项源稿修复、回归验证、插图及质量边界。
-- [QUALITY_AUDIT_PASS02_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-02)：第2/6轮（第67—132页）拓扑、反函数定理、黎曼积分及度量空间的直接修订与质检结论。
-- [QUALITY_AUDIT_PASS03_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-03)：第3/6轮（第133—198页）完整的数学定点审校、历史勘误闭环、1908项检验及图2.5独立XeLaTeX验收记录。
-- [QUALITY_AUDIT_PASS04_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-04)：第4/6轮（第199—264页）数学与定义修订、1753项回归及图2.21—2.27补绘验收记录。
-- [QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-05)：**第5/6轮正在进行**（原书265—330页），先记录DCT、勒贝格习题和常值定理证明补全，后续按小时推进。
+- [QUALITY_AUDIT_PASS01_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-01)：第1/6轮（原书第1—66页）逐项源稿修复、回归验证、插图及质量边界。
+- [QUALITY_AUDIT_PASS02_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-02)：第2/6轮（第67—132页）拓扑、反函数定理、黎曼积分及度量空间的直接修订与质检结论。
+- [QUALITY_AUDIT_PASS03_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-03)：第3/6轮（第133—198页）完整的数学定点审校、历史勘误闭环、1908项检验及图2.5独立XeLaTeX验收记录。
+- [QUALITY_AUDIT_PASS04_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-04)：第4/6轮（第199—264页）数学与定义修订、1753项回归及图2.21—2.27补绘验收记录。
+- [QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-05)：**第5/6轮正在进行**（原书265—330页），先记录DCT、勒贝格习题和常值定理证明补全，后续按小时推进。
 - `qa_sixpass_05.py`：第5/6轮已执行的592项针对性数学回归检查。
 - `qa_sixpass_04.py`：第4/6轮可复现的1753项精确与数值核验程序。
 - `qa_sixpass_03.py`：第3/6轮可重复运行的1908项精确数学检查。
@@ -83,14 +83,14 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 
 **术语：** TERMS.csv 已规范“共形映射”“共形等价”等术语，并扩充普朗歇雷尔、帕塞瓦尔、勒贝格点等22条；第3.5节正文统一“共形映射（亦称保角映射）”。详细规范参见 [PUBLICATION_STYLE.md](PUBLICATION_STYLE.md)。
 
-**语言与草稿清理：** 已直接清除多个正文证明中的“M-07”“第几轮补证”“译稿已改正”等内部流程用语；正式读者版不显示原书页码边注和历史译校记录。新增 [qa_publication_gate13.js](qa_publication_gate13.js)，并接入 GitHub Actions 以诊断剩余可见草稿用语。未经逐章人工审稿与该脚本严格零告警，不能称全书已完成中文语言终校。具体实改证据和未验收事项见 [QUALITY_PUBLICATION_PASS01.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-1)。
+**语言与草稿清理：** 已直接清除多个正文证明中的“M-07”“第几轮补证”“译稿已改正”等内部流程用语；正式读者版不显示原书页码边注和历史译校记录。新增 [qa_publication_gate13.js](qa_publication_gate13.js)，并接入 GitHub Actions 以诊断剩余可见草稿用语。未经逐章人工审稿与该脚本严格零告警，不能称全书已完成中文语言终校。具体实改证据和未验收事项见 [QUALITY_PUBLICATION_PASS01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-1)。
 
 **仍未完成的出版门禁：** 全书逐句英汉校核、必要数学译者注的正式改写、中文索引页码重建、全书XeLaTeX三轮实编译、公式/插图/分页视觉终验、正式翻译出版权利确认。
 
 
 ## 出版级封面、术语及中文编辑标准（2026-10-26）
 
-封面是**直接用XeLaTeX/TikZ绘制的矢量封面**，源码为`aksoy_cover.tex`（不依赖外部生成图片）。全书统一中英文术语见`TERMS.csv`，编辑语言、标点、定理条件、字号版式与草稿用语清理标准见`PUBLICATION_EDITORIAL_STANDARD.md`。出版稿质量检查：`node qa_publication_gate13.js --strict`、`node qa_terminology_publication.js --strict`，并运行`node qa_post8_build_gate12.js`检查TeX依赖。三项均已接入`build_aksoy.sh`及GitHub Actions构建流程。详细完成范围和剩余工作见[QUALITY_PUBLICATION_EDITORIAL_20261026.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-5)。
+封面是**直接用XeLaTeX/TikZ绘制的矢量封面**，源码为`aksoy_cover.tex`（不依赖外部生成图片）。全书统一中英文术语见`TERMS.csv`，编辑语言、标点、定理条件、字号版式与草稿用语清理标准见`PUBLICATION_EDITORIAL_STANDARD.md`。出版稿质量检查：`node qa_publication_gate13.js --strict`、`node qa_terminology_publication.js --strict`，并运行`node qa_post8_build_gate12.js`检查TeX依赖。三项均已接入`build_aksoy.sh`及GitHub Actions构建流程。详细完成范围和剩余工作见[QUALITY_PUBLICATION_EDITORIAL_20261026.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-5)。
 
 注意：**完成封面矢量源稿、发布标准和严格预检门槛，不代表全书文字/术语/排版已经最终逐页审校通过。** 完整XeLaTeX三轮编译及PDF审查仍须以实际日志和终版PDF为准。
 
@@ -115,4 +115,8 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 
 ## 2026-10-29：历史初审Markdown无损合订
 
-原首轮及第二轮报告的全部 UTF-8 原文已按原 Git Blob SHA 归档至 [初审两轮合订](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md)；两份独立旧 `.md` 文件已移除，原有QA归档校验扩展为32个SHA。数学审稿记录、日期、假设与旧结论未作删改；不将原有历史进度称为新一轮真实PDF验收。
+原首轮及第二轮报告的全部 UTF-8 原文已按原 Git Blob SHA 归档至 [初审两轮合订](QUALITY_AUDIT_COMPLETE_ARCHIVE.md)；两份独立旧 `.md` 文件已移除，原有QA归档校验扩展为32个SHA。数学审稿记录、日期、假设与旧结论未作删改；不将原有历史进度称为新一轮真实PDF验收。
+
+## 2026-10-29：历史审计报告Markdown归一管理
+
+原先5份按八轮、六轮、八轮后数学、出版编辑、首两轮分类的独立 `*_ARCHIVE.md` 合并为 [历史审计完整总卷](QUALITY_AUDIT_COMPLETE_ARCHIVE.md)；组内全部原文逐字保留，5份旧文档自身的Git Blob SHA及32份审计历史原报告的Git Blob SHA由 `qa_verify_audit_archives.py` 双层校验。现行进度、勘误、402页台账与读者版规范继续独立，所有历史报告深链接锚点保持不变。此次属于归档整理，不构成数学、字体或整书XeLaTeX/PDF质量验收。

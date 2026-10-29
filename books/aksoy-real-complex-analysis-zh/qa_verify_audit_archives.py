@@ -27,8 +27,32 @@ def blob_sha(content: bytes) -> str:
 
 def verify() -> None:
     doc = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    complete_name = doc["complete_archive"]
+    complete_path = ROOT / complete_name
+    data = complete_path.read_bytes()
+    assert len(doc["historic_archive_groups"]) == len(doc["groups"]) == 5
+    cursor = 0
+    for entry in doc["historic_archive_groups"]:
+        old_name, sha, size = entry["path"], entry["sha"], entry["bytes"]
+        begin = (
+            f"<!-- BEGIN HISTORIC ARCHIVE {old_name} SHA {sha} "
+            f"BYTES {size} -->\n"
+        ).encode("utf-8")
+        end = f"<!-- END HISTORIC ARCHIVE {old_name} -->\n".encode("utf-8")
+        assert data.count(begin) == data.count(end) == 1, old_name
+        marker = data.find(begin, cursor)
+        assert marker >= cursor, ("Archive group order changed", old_name)
+        start = marker + len(begin)
+        original = data[start:start + size]
+        assert len(original) == size and original.endswith(b"\n"), old_name
+        assert data[start + size:start + size + len(end)] == end, old_name
+        assert blob_sha(original) == sha, ("Historical archive Git SHA differs", old_name)
+        assert not (ROOT / old_name).exists(), ("Redundant archive still exists", old_name)
+        cursor = start + size + len(end)
+    assert data[cursor:].strip() == b"", "Unexpected extra content after archives"
     seen = set()
     for group in doc["groups"]:
+        assert group["archive"] == complete_name, "Split archive path persists"
         archive = ROOT / group["archive"]
         if not archive.is_file():
             raise AssertionError(f"Archive missing: {archive}")
@@ -78,7 +102,8 @@ def verify() -> None:
                         raise AssertionError(f"Old deleted Markdown link in {file}: {old}")
                     if link not in content:
                         raise AssertionError(f"Stale unlinked source name in {file}: {old}")
-    print(f"OK: {len(seen)} original audit Git blobs unchanged; live links checked")
+    print(f"OK: {len(doc['historic_archive_groups'])} historic archive Git blobs + "
+          f"{len(seen)} original audit Git blobs unchanged; live links checked")
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@
 
 - GitHub主稿引用61个分模块，已核对全部文件存在。基础TeX环境配对检查未发现缺口。
 - **E-200：原书第359页第3.8节习题12错误。** 原题声称最大模为6，正确应为 $2\\sqrt5$；已以严格证明修订译文模块 `aksoy_p359_365.tex`，留存原题和勘误。
-- 第354、367、370、371—372页部分积分和留数已独立算式复核，细目见 [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-1)。
+- 第354、367、370、371—372页部分积分和留数已独立算式复核，细目见 [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#initial-round-1)。
 - GitHub Actions XeLaTeX编译质量门禁已经创建，首次运行失败且未返回可读编译步骤或日志：不能宣称编译通过或已有完整PDF。
 - 原书共123幅编号图（第1章49、第2章28、第3章46），已创建 `FIGURE_QA.md` 全量清单，尚未逐图验收。
 
@@ -55,11 +55,11 @@
 - **可重复数学检验：**新增 `qa_complex_math.py`，覆盖13个符号/高精度数值回归检查，可在Python+SymPy+mpmath环境运行。
 - **原图3.45：**第377页科贝函数四阶段区域图已重绘为TikZ并写入 `aksoy_p376_382.tex`。数学区域和割线与原版核对；PDF版式和自动图号仍需编译后验收。
 - **三轮复编入口：**新增 `build_aksoy.sh`，包含61模块存在性预检查、三次XeLaTeX及PDF/日志检查。尚未实际完成最新版整书复编。因GitHub Actions多次在运行器日志不可见情况下迅速失败，自动push触发暂改为手动触发，避免产生无诊断价值的重复失败。
-- 详细见 [QUALITY_AUDIT_ROUND02.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-2)，第一轮见 [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_INITIAL_ROUNDS_ARCHIVE.md#initial-round-1)。
+- 详细见 [QUALITY_AUDIT_ROUND02.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#initial-round-2)，第一轮见 [QUALITY_AUDIT_ROUND01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#initial-round-1)。
 
 ## 全书六轮严格质检：第1/6轮已提交（2026-10-24）
 
-范围：**原书印刷第1—66页**，静态源码检查还包括跨边界第64—68页模块。总控计划见 QUALITY_AUDIT_SIXPASS.md；逐项报告见 [QUALITY_AUDIT_PASS01_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-01)。
+范围：**原书印刷第1—66页**，静态源码检查还包括跨边界第64—68页模块。总控计划见 QUALITY_AUDIT_SIXPASS.md；逐项报告见 [QUALITY_AUDIT_PASS01_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-01)。
 
 - 修订源稿 **3处**：第5页竖线函数定义域条件（aksoy_main.tex）、第35页定理9有理数稠密性全实数证明（aksoy_p32_36.tex）、第37—38页习题10乘积上确界错误命题与正确四角公式（aksoy_p37_41.tex）。这三处原书勘误分别对应已有E-004/E-020/E-021，避免重复新编号。
 - 检查 **13个源码单元/91,384字符**，常用数学定界符、花括号与LaTeX环境配对未发现问题；并不能代表完成XeLaTeX编译。
@@ -69,7 +69,7 @@
 
 ## 全书六轮严格质检：第2/6轮已提交（2026-10-24）
 
-范围：原书第67—132页。报告：[QUALITY_AUDIT_PASS02_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-02)；数学验证：`qa_sixpass_02.py`。
+范围：原书第67—132页。报告：[QUALITY_AUDIT_PASS02_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-02)；数学验证：`qa_sixpass_02.py`。
 
 - 数学源稿直接修订：原书第75页紧集有限交性质证明前提、第84页两个拓扑习题、第103页仿射函数命名、第106页反函数连续性端点证明、第108页反函数定理双侧内点条件、第123页分层求和指标、第125页黎曼积分习题10—12、第129页度量子集非空条件。
 - 13个跨边界模块、95,405字符，主要LaTeX环境/数学定界符静态配对检查无异常。
@@ -79,7 +79,7 @@
 - **第3/6轮已继后完成，报告见下节**：先前遗留的原图2.5在原书第132页，已补绘并经过单图独立编译，详见PASS03。
 ## 全书六轮严格质检：第3/6轮已提交（2026-10-24）
 
-范围：原书印刷第133—198页；因文件交叠还检查了p126—133和p191—199源码。完整记录见[QUALITY_AUDIT_PASS03_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-03)，可重复数学检查`qa_sixpass_03.py`。
+范围：原书印刷第133—198页；因文件交叠还检查了p126—133和p191—199源码。完整记录见[QUALITY_AUDIT_PASS03_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-03)，可重复数学检查`qa_sixpass_03.py`。
 
 - **七个源码模块的定点修订**：补齐积分距离下连续函数空间不完备的严格反例；修复$p$进绝对值证明中$x+y=0$的缺口；明确积分内积$a<b$、赋范空间上泛函连续性、标准正交基的张成前提、$\ell^\infty$的有界数列定义；皮卡与弗雷德霍姆定理的小参数条件改为无需除以零的有效不等式。
 - **图2.5跨轮补缺**：已对照原书印刷第132页/物理143页重新绘制TikZ图，实测XeLaTeX单幅图编译成功，调整标注位置。不能将单幅图成功视为完整译稿PDF已成功编译。
@@ -90,7 +90,7 @@
 
 ## 六轮严格质检：第4/6轮已提交（2026-10-24）
 
-范围：原书印刷第199—264页。完整结果：[QUALITY_AUDIT_PASS04_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-04)；数学自动校验：`qa_sixpass_04.py`。
+范围：原书印刷第199—264页。完整结果：[QUALITY_AUDIT_PASS04_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-04)；数学自动校验：`qa_sixpass_04.py`。
 
 - **数学直接修订**：第199—203页一致收敛习题3、6、12加严格解答；第221页原书“可加函数必为凸函数”用明确Hamel基反例核验并补原书相关习题证明；第235页复值傅里叶系数的错误共轭性用具体反例澄清，并补周期锯齿函数的傅里叶级数证明；第250—251页简单函数的有限测度约定与定理112适用范围正式协调，闭环修订历史E-131。
 - **恢复原版插图**：图2.21、2.23、2.24、2.26、2.27五幅原先缺失的TikZ已补齐；图2.25改为五级64顶点康托尔函数折线示意。六幅图已在中文临时文档中使用真实XeLaTeX两轮编译并查看PDF转PNG的视觉结果；不代表最新主稿PDF通过。
@@ -100,7 +100,7 @@
 - **下一轮第5/6轮**：原书第265—330页，继续修订、复核、推送GitHub。
 ## 六轮严格质检：第5/6轮正在进行（已完成首批具体修订）
 
-目标为原书第265—330页；**本段仅是当前轮次开端，不能标记第5/6轮完成**。最新持续更新的质检记录为 [QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-05)；已上传数值回归脚本 qa_sixpass_05.py。
+目标为原书第265—330页；**本段仅是当前轮次开端，不能标记第5/6轮完成**。最新持续更新的质检记录为 [QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-05)；已上传数值回归脚本 qa_sixpass_05.py。
 
 - 原书p267—268：控制收敛定理证明在译稿中的关键尾积分估计已通过MCT补齐，不再仅以高值集合的测度估计代替函数积分估计。
 - 原书p269：勒贝格习题7(a)加 $f=x^{-1/2}\chi_{(0,1]}$ 的完整积分例证；7(b)原题提出逻辑不可能的反例，现正式说明理由。
@@ -148,7 +148,7 @@
 
 - 已对照原书物理327—340页文字，并实际查看物理338页原图3.28。修订 `aksoy_p323_331.tex`：将模糊的“上半水平带”明确为 $-\pi/2<\operatorname{Re}z<\pi/2$、$\operatorname{Im}z>0$ 的上半竖直带，补正弦函数到上半平面的双全纯性严格证明，并新增图3.28独立TikZ。
 - 容器实际运行 `qa_sixpass_05d.py` 的2800项确定性数值断言，全部通过；第五轮累计6172项针对性断言。图3.28已独立XeLaTeX编译1次并查看PNG，**不是全书编译**。
-- 同步更新 `ERRATA.md`（Q-242、Q-243）、`FIGURE_QA.md`、[QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-05)；第5/6轮仍在进行中，原书第330页习题与其余缺图未验收，随后进入第6/6轮。
+- 同步更新 `ERRATA.md`（Q-242、Q-243）、`FIGURE_QA.md`、[QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-05)；第5/6轮仍在进行中，原书第330页习题与其余缺图未验收，随后进入第6/6轮。
 
 
 ## 第5/6轮续审：印刷329—330页，图3.29—3.30与习题（2026-10-25）
@@ -183,7 +183,7 @@
 
 ## 第5/6轮续审：图3.1—3.11（2026-10-25）
 
-- 先读取\`QUALITY_AUDIT_SIXPASS.md\`、本进度、\[QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-05)\`和\`ERRATA.md\`确认断点：第五轮原书265—330页仍未全量终审，上次累计19301项检查，图3.1—3.11尚缺独立图。
+- 先读取\`QUALITY_AUDIT_SIXPASS.md\`、本进度、\[QUALITY_AUDIT_PASS05_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-05)\`和\`ERRATA.md\`确认断点：第五轮原书265—330页仍未全量终审，上次累计19301项检查，图3.1—3.11尚缺独立图。
 - 本轮从用户原版402页PDF实际渲染并查看物理288—293页，逐幅对照原图3.1—3.11。新增\`aksoy_figures_301_311.tex\`的11幅独立TikZ图，按顺序接入\`aksoy_p277_282.tex\`，删除旧的3.1/3.7合并图。原书p279虚轴段误引图3.4（实际为圆环）已记Q-255。
 - 独立\`ctexart\`样张XeLaTeX成功生成3页PDF并逐页查看PNG；另在\`ctexbook\`的\`enumerate\`上下文成功编译3页PDF。图3.8标注重叠已调整。**这不是整书编译或整书图号验收。**
 - \`qa_sixpass_05i.py\`实际运行83项检查通过，第五轮累计**19384项**。已更新\`FIGURE_QA.md\`的11条记录和第五轮报告、勘误。
@@ -209,7 +209,7 @@
 
 ## 第6/6轮首批续审：复路径积分与估计引理（2026-10-25）
 
-- **防重复**：已读六轮总控、PROGRESS、PASS05和ERRATA；第5轮累计22009项针对性回归保持原数，第5轮265—330页尚未全量终审。第6轮从原书331页后继续，建立 [QUALITY_AUDIT_PASS06_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-06)，不把跨界第331页的既有工作重复计算。
+- **防重复**：已读六轮总控、PROGRESS、PASS05和ERRATA；第5轮累计22009项针对性回归保持原数，第5轮265—330页尚未全量终审。第6轮从原书331页后继续，建立 [QUALITY_AUDIT_PASS06_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-06)，不把跨界第331页的既有工作重复计算。
 - **原版证据**：已从资料库取得原书402物理页PDF，核对印刷332—338页（物理342—348页）文本，实际渲染并目视检查印刷335、336页（物理345、346页）。确认第3.6节习题5(a)原题未指定单位正方形边界的方向，故积分可为 $i$ 或 $-i$，已记Q-263。
 - **源码修订**：aksoy_p332_338.tex 增加 $\alpha=\beta$ 时退化路径积分为0的约定，非退化分割限 $\alpha<\beta$；新增并接入 aksoy_solutions_332_338_selected.tex，严格解答第3.6节习题3、4、5、6、8、9、10。第6题值为 $28/3-\pi-(38/3)i$；习题1、2、7尚未终审。
 - **实测**：qa_sixpass_06a.py 在容器执行257项定点数学断言全部通过，属于**第6轮新增257项**，不重计第5轮22009项。新增解答独立XeLaTeX成功生成1页PDF并查看PNG；测试日志未发现常见溢出和缺字警告。**这不是全书主稿复编成功**。
@@ -222,7 +222,7 @@
 - 在 \`aksoy_solutions_332_338_selected.tex\` 按题号合并完整习题1—10解答；新补习题1、2的分段路径及像集，特别区分闭半圆弧与半圆边界、处理 $z_0=0$；习题7使用右半平面主对数分支，严格计算 $\frac{1-i}{4}(\log(13/25)+2i\arctan(6/17))$。
 - 新增 \`qa_sixpass_06b.py\`，容器实际运行678项确定性断言通过；第6轮新增累计**935项**（257+678），第五轮22,009项不变。合并后的十题独立ctexart XeLaTeX成功生成2页PDF，已查看两页PNG，未见常见溢出/缺字警告。
 - 已实际查看原书印刷340—342页图3.31—3.34，中文 \`aksoy_p339_343.tex\` 只有图号文字引用，尚缺独立图形源码，待下一轮补绘并做上下文图号验收。
-- **仍未通过**：第5轮剩余数学逐题终审、第6轮339—394页的系统质检、最新整书三轮XeLaTeX复编、整书PDF逐页视觉检查。详见 [QUALITY_AUDIT_PASS06_OF06.md](QUALITY_AUDIT_SIXPASS_ARCHIVE.md#six-pass-06)。
+- **仍未通过**：第5轮剩余数学逐题终审、第6轮339—394页的系统质检、最新整书三轮XeLaTeX复编、整书PDF逐页视觉检查。详见 [QUALITY_AUDIT_PASS06_OF06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#six-pass-06)。
 
 
 ## 第6/6轮续审：形变定理与原图3.31—3.34（2026-10-25）
@@ -314,7 +314,7 @@
 
 锁定范围：1/8 PDF物理1—51，2/8 52—102，3/8 103—152，4/8 153—202，5/8 203—252，6/8 253—302，7/8 303—352，8/8 353—402。总计402页，页页只有一个新轮次。
 
-**已开始第1/8轮，状态进行中。** PDF物理2—51页原书文字实际依次读取（物理13—51对应正文印刷1—39），物理1页图像和文本接口未返回；原图物理15、16、17、18、20、30、39、43、44、46、51页已实际查看，物理19/25页的原图尚未核完。原文/中文版逐句终审及所有插图TikZ编译不因已读取文字而自动通过。新增[QUALITY_AUDIT_PASS01_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-01)报告。
+**已开始第1/8轮，状态进行中。** PDF物理2—51页原书文字实际依次读取（物理13—51对应正文印刷1—39），物理1页图像和文本接口未返回；原图物理15、16、17、18、20、30、39、43、44、46、51页已实际查看，物理19/25页的原图尚未核完。原文/中文版逐句终审及所有插图TikZ编译不因已读取文字而自动通过。新增[QUALITY_AUDIT_PASS01_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-01)报告。
 
 首轮源码修订：aksoy_p37_41.tex补习题2与9下确界的必要条件及反例、证明；aksoy_p27_31.tex补乘法消去律$\alpha\ne0$后的严格证明（旧勘误不重复记错）；aksoy_p15_20.tex将图1.10改回正方形→圆柱→环面三阶段TikZ。无落盘JS对402页台账与源文件执行1036项局部断言通过，新脚本qa_eight_pass01.js已推GitHub但未独立Node执行。**本轮只提交Github源码和审查日志，没有本地PDF/PNG，也没有最新版整书三轮XeLaTeX编译或全书逐页视觉验收。**
 
@@ -392,7 +392,7 @@
 
 **第2轮已覆盖原PDF物理52—102页共51页，按52→102无断点。** 第一段52—72（正文40—60）读取原版、核对数列极限、BW/Cauchy、上下极限、级数及比值/根值判别，修调和级数严格不等号边界、级数Cauchy尾和下标、limsup有限子列极限存在性、图1.16—1.19自动编号及原版1.17/1.18数学图意。第二段73—102（正文61—90）重新读取对应PDF，核对1.4习题、实直线拓扑、紧性、连通性、Cantor集、函数极限/连续性，补Heine–Borel定理空集特例、区间连通的完整上确界论证、Cantor集任意短有限开区间覆盖的零长度证明，规范图1.20—1.33标签。
 
-**本轮真实执行10406项局部数值/源码断言全部通过**（3523+6883）；两个JS复现脚本分别为qa_eight_pass02a_52_72.js、qa_eight_pass02b_73_102.js，均已提交但没有在独立Node环境执行。全402页台账中本轮51行均已有实质页码/TeX对应和待验说明；新增[QUALITY_AUDIT_PASS02_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-02)详述数学证明。第1轮28629项单独统计，不重复并到第二轮。
+**本轮真实执行10406项局部数值/源码断言全部通过**（3523+6883）；两个JS复现脚本分别为qa_eight_pass02a_52_72.js、qa_eight_pass02b_73_102.js，均已提交但没有在独立Node环境执行。全402页台账中本轮51行均已有实质页码/TeX对应和待验说明；新增[QUALITY_AUDIT_PASS02_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-02)详述数学证明。第1轮28629项单独统计，不重复并到第二轮。
 
 本轮R=51/51；局部T/M补严，但全页校对仍有未验；F部分原版图未实际目视、中文版TikZ未渲染；C整书XeLaTeX和中文版视觉未跑，继续保留开放门禁。**下一段直接推进第3/8轮原PDF物理103—152页，不再倒退到1—51页。** 用户只要GitHub源码，本次无本地PDF/PNG。
 
@@ -403,7 +403,7 @@
 
 直接源码修订：定理42补紧集上一致连续的完整反证；定理47添$a<b$显式条件；已有勘误指出原书的几何级数$p$进例子实际收敛到有理数，此次用阶乘幂$p$进柯西列及有理数$p$进展开最终周期证明给出真正不收敛于有理数的替代反例。图1.34—1.49和2.1—2.5共21幅的caption手工编号已去除且标签连续唯一，图形细节/中文版PDF视觉仍待验。
 
-真实在V8内存环境对GitHub更新后源码执行1314项p进精确BigInt、连续性数值及源结构静态检查，全部通过；qa_eight_pass03_103_152.js已推仓库，但没有在Node独立执行。新增[QUALITY_AUDIT_PASS03_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-03)记录数学证明、证据与留白门禁；FIGURE_QA.md也已更新21幅。本阶段没有生成本地PDF/PNG，也没有运行XeLaTeX。**第3轮阶段覆盖完成不等于50页每页全部T/M/F/C最终通过**；下一轮从PDF物理153页开始，至202页。
+真实在V8内存环境对GitHub更新后源码执行1314项p进精确BigInt、连续性数值及源结构静态检查，全部通过；qa_eight_pass03_103_152.js已推仓库，但没有在Node独立执行。新增[QUALITY_AUDIT_PASS03_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-03)记录数学证明、证据与留白门禁；FIGURE_QA.md也已更新21幅。本阶段没有生成本地PDF/PNG，也没有运行XeLaTeX。**第3轮阶段覆盖完成不等于50页每页全部T/M/F/C最终通过**；下一轮从PDF物理153页开始，至202页。
 
 
 ## 2026-10-25 八轮顺序质检第4/8轮：PDF物理153—202页
@@ -412,86 +412,86 @@
 
 本轮确认中文版原有两处压缩映射调用缺少**自映射**条件：f(x)=e^{-x}并不将[1/2,1]映入自身，已换为[1/3,1]并给出f(I)及统一导数上界；g(x)=1/(1+x²)将1/2映到4/5，越过旧区间[1/2,3/4]，已换成J=[3/5,4/5]、明示g(J)=[25/41,25/34]⊂J和全局导数上界9/(8√3)<1，保留原起点迭代。六幅图2.6—2.11已去除caption人工图号并补唯一LaTeX label。
 
-从GitHub更新后源文件内存V8实际执行3196项有限数学/TeX源码断言全通过（两例自映射、迭代轨迹、p进强三角不等式、矩阵例γ²=39/50、六标签和环境配对）。提交qa_eight_pass04_153_202.js供复核，但未在Node单独执行。正式报告[QUALITY_AUDIT_PASS04_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-04)和FIGURE_QA.md已更新。无本地PDF/PNG和XeLaTeX运行；F/C仍保留待验。**第4轮按固定页段归档，下一轮必须从原PDF203页至252页，不返第一轮。**
+从GitHub更新后源文件内存V8实际执行3196项有限数学/TeX源码断言全通过（两例自映射、迭代轨迹、p进强三角不等式、矩阵例γ²=39/50、六标签和环境配对）。提交qa_eight_pass04_153_202.js供复核，但未在Node单独执行。正式报告[QUALITY_AUDIT_PASS04_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-04)和FIGURE_QA.md已更新。无本地PDF/PNG和XeLaTeX运行；F/C仍保留待验。**第4轮按固定页段归档，下一轮必须从原PDF203页至252页，不返第一轮。**
 
 
 ## 2026-10-25 固定第5/8轮原PDF物理203—252页阶段归档
 
-原PDF物理203—252页50页连续读取（印刷正文192—241），逐页填充QA_EIGHT_PAGE_LEDGER.md的50行，未跳页。更新九幅图2.12—2.20的caption与唯一label、修正图2.19费耶核原TikZ在x=0错误的零峰及图2.17方波超主周期图意；新建可编译LaTeX独立证明模块，完成多项式逼近习题1—6、8—10共9题，习题7仍开放。主稿通过aksoy_p211_214.tex一次input接入证明，不复制题面。基于实际回读的GitHub TeX在V8内存执行2728项伯恩斯坦恒等式、费耶核公式、标签和环境测试全通过；qa_eight_pass05_203_252.js已推但尚未在独立Node中跑。详见[QUALITY_AUDIT_PASS05_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-05)。**这是物理页顺序覆盖与局部源修订的归档，不是逐页T/M/F/C全项通过；下次固定从物理253页开始。**
+原PDF物理203—252页50页连续读取（印刷正文192—241），逐页填充QA_EIGHT_PAGE_LEDGER.md的50行，未跳页。更新九幅图2.12—2.20的caption与唯一label、修正图2.19费耶核原TikZ在x=0错误的零峰及图2.17方波超主周期图意；新建可编译LaTeX独立证明模块，完成多项式逼近习题1—6、8—10共9题，习题7仍开放。主稿通过aksoy_p211_214.tex一次input接入证明，不复制题面。基于实际回读的GitHub TeX在V8内存执行2728项伯恩斯坦恒等式、费耶核公式、标签和环境测试全通过；qa_eight_pass05_203_252.js已推但尚未在独立Node中跑。详见[QUALITY_AUDIT_PASS05_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-05)。**这是物理页顺序覆盖与局部源修订的归档，不是逐页T/M/F/C全项通过；下次固定从物理253页开始。**
 
 
 ## 2026-10-25 八轮固定第6/8轮原PDF253—302页阶段归档
 
-从用户原版402页Aksoy PDF经PyMuPDF连续获取物理253—302全部50页英文内容（第三章页码偏移切换已校正），在QA_EIGHT_PAGE_LEDGER.md逐行登记原英文页、中文TeX及重点主题。直接修改可测函数乘积与常数倍证明、命题40复三角不等式和定理122 Cauchy–Riemann加C¹推导复导数的o(|h|)严证。图2.22添加遗漏的f⁻虚线，图2.21—2.28、3.1—3.13共21图统一原著顺序的自动LaTeX编号及唯一标签。基于GitHub最新版11段源文件在V8内存实执行4447项局部数学/TeX断言全通过，qa_eight_pass06_253_302.js已推送（独立Node未执行）。报告[QUALITY_AUDIT_PASS06_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-06)记录局部证明、保留项和引用。只推源码及审计，不生成PDF/PNG/ZIP、不运行整书XeLaTeX。**第6轮R=50/50阶段归档，不等于50页T/M/F/C最终全部通过；第7/8轮应接原PDF物理303—352页。**
+从用户原版402页Aksoy PDF经PyMuPDF连续获取物理253—302全部50页英文内容（第三章页码偏移切换已校正），在QA_EIGHT_PAGE_LEDGER.md逐行登记原英文页、中文TeX及重点主题。直接修改可测函数乘积与常数倍证明、命题40复三角不等式和定理122 Cauchy–Riemann加C¹推导复导数的o(|h|)严证。图2.22添加遗漏的f⁻虚线，图2.21—2.28、3.1—3.13共21图统一原著顺序的自动LaTeX编号及唯一标签。基于GitHub最新版11段源文件在V8内存实执行4447项局部数学/TeX断言全通过，qa_eight_pass06_253_302.js已推送（独立Node未执行）。报告[QUALITY_AUDIT_PASS06_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-06)记录局部证明、保留项和引用。只推源码及审计，不生成PDF/PNG/ZIP、不运行整书XeLaTeX。**第6轮R=50/50阶段归档，不等于50页T/M/F/C最终全部通过；第7/8轮应接原PDF物理303—352页。**
 
 - 第6轮补充更正：康托尔函数的导数不要求在C上处处存在。已在aksoy_p249_256.tex把形式上的∫F'替换成对几乎处处定义的导数做零测补全后的可测函数h的勒贝格积分，避免将导数不存在位置误当已定义。该后续文本修订没有执行XeLaTeX。
 
 
 ## 2026-10-25 原PDF第7/8轮物理303—352页顺序质检已阶段归档
 
-本轮从唯一402页英文原PDF连续提取物理303—352页无缺，共50页、163430个解析字符，对应原印刷293—342；实更新402页总台账本段50行。新增aksoy_solutions_303_1_13_eightpass.tex第3.3节13题独立LaTeX数学严证，主稿章节aksoy_p303_310.tex已经input。消除aksoy_figures_313_320.tex在前后两个正文模块被重复载入造成的newcommand重复定义风险。图3.14—3.34共21幅全部改自动caption和唯一label，图3.14插图不再把一条中文论证分隔。对GitHub回读后的16份TeX源码在V8内存运行4852项TeX结构和数学有限采样检查全通过，复验脚本qa_eight_pass07_303_352.js已提交但尚未独立Node运行；报告[QUALITY_AUDIT_PASS07_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-07)已存档。只推代码与QA，没有XeLaTeX编译或PDF/PNG/ZIP交付。**第7轮R=50/50，但T/M/F/C完整最终验收未完成；下一固定第8/8轮物理353—402页。**
+本轮从唯一402页英文原PDF连续提取物理303—352页无缺，共50页、163430个解析字符，对应原印刷293—342；实更新402页总台账本段50行。新增aksoy_solutions_303_1_13_eightpass.tex第3.3节13题独立LaTeX数学严证，主稿章节aksoy_p303_310.tex已经input。消除aksoy_figures_313_320.tex在前后两个正文模块被重复载入造成的newcommand重复定义风险。图3.14—3.34共21幅全部改自动caption和唯一label，图3.14插图不再把一条中文论证分隔。对GitHub回读后的16份TeX源码在V8内存运行4852项TeX结构和数学有限采样检查全通过，复验脚本qa_eight_pass07_303_352.js已提交但尚未独立Node运行；报告[QUALITY_AUDIT_PASS07_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-07)已存档。只推代码与QA，没有XeLaTeX编译或PDF/PNG/ZIP交付。**第7轮R=50/50，但T/M/F/C完整最终验收未完成；下一固定第8/8轮物理353—402页。**
 
 
 ## 2026-10-25 第8/8轮原PDF物理353—402页与八轮R顺序全覆盖
 
-从唯一402页原版Aksoy英文PDF实读物理353—402共50页，167920解析字符；正文印刷343—382至PDF392页，作者印刷383／物理393、参考文献印刷385—389／物理394—398、索引印刷391—394／物理399—402，原书末有印刷384与390页跳号。完成402行总账最后50行，八轮R物理1—402页连续覆盖阶段归档。数学部分在aksoy_p349_358.tex新增定理138 Morera与定理142最大模原理的自足完整证明，补必要定义域说明；图3.35—3.46共12幅统一自动caption与fig:3-xx标签，保留旧图3.45别名。书末56条参考文献编号与144行、288个中文索引词条单元做结构合法性检验。对更新后15份GitHub源码在V8内存执行18898项数学数值有限采样与TeX结构断言全通过；qa_eight_pass08_353_402.js已推未独立Node运行。正式报告[QUALITY_AUDIT_PASS08_OF08.md](QUALITY_AUDIT_EIGHTPASS_ARCHIVE.md#eight-pass-08)记录新增修订及剩余终验门禁。仅推Github源码与QA，**未提交伪造PDF/ZIP，未运行整书XeLaTeX；八轮R=402/402不等于T/M/F/C全部最终通过**。下一步应从最新Github内容启动专项完整数学与译文逐页核对、插图成品视觉及XeLaTeX可复编验收。
+从唯一402页原版Aksoy英文PDF实读物理353—402共50页，167920解析字符；正文印刷343—382至PDF392页，作者印刷383／物理393、参考文献印刷385—389／物理394—398、索引印刷391—394／物理399—402，原书末有印刷384与390页跳号。完成402行总账最后50行，八轮R物理1—402页连续覆盖阶段归档。数学部分在aksoy_p349_358.tex新增定理138 Morera与定理142最大模原理的自足完整证明，补必要定义域说明；图3.35—3.46共12幅统一自动caption与fig:3-xx标签，保留旧图3.45别名。书末56条参考文献编号与144行、288个中文索引词条单元做结构合法性检验。对更新后15份GitHub源码在V8内存执行18898项数学数值有限采样与TeX结构断言全通过；qa_eight_pass08_353_402.js已推未独立Node运行。正式报告[QUALITY_AUDIT_PASS08_OF08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#eight-pass-08)记录新增修订及剩余终验门禁。仅推Github源码与QA，**未提交伪造PDF/ZIP，未运行整书XeLaTeX；八轮R=402/402不等于T/M/F/C全部最终通过**。下一步应从最新Github内容启动专项完整数学与译文逐页核对、插图成品视觉及XeLaTeX可复编验收。
 
 
 ## 2026-10-25 八轮后数学门禁第1阶段
 
-本次不重做已完成的英文原PDF402页R登记；专门回查历史开放数学命题。真实新增aksoy_solutions_211_ex7_integer_bernstein_post8.tex并从aksoy_p211_214.tex引入，补第2.6节第7题“整数系数多项式一致逼近零端点连续函数”的严格构造证明。与先前1—6、8—10共9题的证明源码合计完成该节10题的数学证明落地。使用确定性左右平衡取整、阿贝尔求和和二项权重集中界证明内区一致估计，端点以系数恰零和Markov尾估计处理，无循环套魏尔斯特拉斯整系数版本。对最新4个TeX源码从GitHub回读，在V8实际执行18781项整数系数、端点与1001网格有限断言全通过；提交qa_post8_math_gate01.js（Node独立执行待验）。同时分批扫描主稿61个直接input与33个嵌套输入的环境栈、依赖结构，未发现本批局部未闭环境，仍非XeLaTeX实编译。报告[QUALITY_POST8_MATH_GATE01.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-01)及QA_EIGHT_PAGE_LEDGER.md物理222—223页已更新。**数学M仅这道旧未证题取得实质闭环；T、全书M、F、C最终门禁仍开放。**
+本次不重做已完成的英文原PDF402页R登记；专门回查历史开放数学命题。真实新增aksoy_solutions_211_ex7_integer_bernstein_post8.tex并从aksoy_p211_214.tex引入，补第2.6节第7题“整数系数多项式一致逼近零端点连续函数”的严格构造证明。与先前1—6、8—10共9题的证明源码合计完成该节10题的数学证明落地。使用确定性左右平衡取整、阿贝尔求和和二项权重集中界证明内区一致估计，端点以系数恰零和Markov尾估计处理，无循环套魏尔斯特拉斯整系数版本。对最新4个TeX源码从GitHub回读，在V8实际执行18781项整数系数、端点与1001网格有限断言全通过；提交qa_post8_math_gate01.js（Node独立执行待验）。同时分批扫描主稿61个直接input与33个嵌套输入的环境栈、依赖结构，未发现本批局部未闭环境，仍非XeLaTeX实编译。报告[QUALITY_POST8_MATH_GATE01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-01)及QA_EIGHT_PAGE_LEDGER.md物理222—223页已更新。**数学M仅这道旧未证题取得实质闭环；T、全书M、F、C最终门禁仍开放。**
 
 
 ## 2026-10-25 八轮后数学专项质检第2阶段
 
-完整补原版印刷约219—222页的定理104（不连续可加函数的图像在R²稠密）的构造性严格证明；此前正文只有两个实线性无关图像点构成实基、缺用Q²稠密逼近任意平面目标点的步骤。现按定理100可加函数Q齐次性，用有理系数r,s给任意y∈R²、ε>0构造图像内ε近点，证明已实际写入aksoy_p215_222.tex。还新增aksoy_solutions_215_2_10_post8.tex，并在本章10题题表后input，完整译校严证习题2—10，保留原题1正文解答（9题新解）。其中重点是中点凸对所有n等权Jensen不必连续、exp(λf)对所有λ>0的反向λ→0、连续凸性与任意子区间梯形积分上界的正反向证明。对GitHub最新版3个TeX源码在V8实际执行129682项有限数值、环境配对和挂载检查全部通过；脚本qa_post8_math_gate02.js已提交尚未独立Node运行；报告[QUALITY_POST8_MATH_GATE02.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-02)与QA_EIGHT_PAGE_LEDGER.md物理230—233四行已更。上一轮整系数多项式习题7的证明仍保留。**原402页八轮R不变；整书数学、译文、视觉、XeLaTeX四门禁仍开放。**
+完整补原版印刷约219—222页的定理104（不连续可加函数的图像在R²稠密）的构造性严格证明；此前正文只有两个实线性无关图像点构成实基、缺用Q²稠密逼近任意平面目标点的步骤。现按定理100可加函数Q齐次性，用有理系数r,s给任意y∈R²、ε>0构造图像内ε近点，证明已实际写入aksoy_p215_222.tex。还新增aksoy_solutions_215_2_10_post8.tex，并在本章10题题表后input，完整译校严证习题2—10，保留原题1正文解答（9题新解）。其中重点是中点凸对所有n等权Jensen不必连续、exp(λf)对所有λ>0的反向λ→0、连续凸性与任意子区间梯形积分上界的正反向证明。对GitHub最新版3个TeX源码在V8实际执行129682项有限数值、环境配对和挂载检查全部通过；脚本qa_post8_math_gate02.js已提交尚未独立Node运行；报告[QUALITY_POST8_MATH_GATE02.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-02)与QA_EIGHT_PAGE_LEDGER.md物理230—233四行已更。上一轮整系数多项式习题7的证明仍保留。**原402页八轮R不变；整书数学、译文、视觉、XeLaTeX四门禁仍开放。**
 
 
 ## 2026-10-25 八轮后数学专项M-03：傅里叶级数完整补证
 
-GitHub中实际修改aksoy_p232_240.tex：引理11(d)补Dirichlet核L¹范数对数下界(4/π)H_n；定理108补仅在目标点局部Lipschitz下的收敛严证，用有界差商和黎曼框架内自证振荡引理；定理109补正Fejér核质量和远离原点衰减证明连续周期函数的一致收敛，避免依赖尚未确证的普通傅里叶级数收敛。新增aksoy_solutions_fourier_post8_gate03.tex并接入章节原题后，补傅里叶习题1、3—13共12题（习题2旧解保留），包括三角多项式稠密、费耶L²收敛、复内积a.e.等价、傅里叶正负伸缩、卷积代数、Wirtinger不等式。原习题12(a)明确g有界可测，(b)继承g有界再要求g可积；追加去掉有界性时f,g∈L¹而卷积无穷远不趋零的精确尖峰反例。GitHub回读的5份相关源码在V8实际跑通6607项有限数学/TeX断言，修订后又加题面条件静态检测到复验脚本qa_post8_math_gate03.js预期6608项；脚本未独立Node执行。正式记录[QUALITY_POST8_MATH_GATE03.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-03)，402页总账修改物理243—245、249—251共6行局部M而不重计R。**全书逐句T、余数学M、图形F和整书XeLaTeX C均未全部验收。**
+GitHub中实际修改aksoy_p232_240.tex：引理11(d)补Dirichlet核L¹范数对数下界(4/π)H_n；定理108补仅在目标点局部Lipschitz下的收敛严证，用有界差商和黎曼框架内自证振荡引理；定理109补正Fejér核质量和远离原点衰减证明连续周期函数的一致收敛，避免依赖尚未确证的普通傅里叶级数收敛。新增aksoy_solutions_fourier_post8_gate03.tex并接入章节原题后，补傅里叶习题1、3—13共12题（习题2旧解保留），包括三角多项式稠密、费耶L²收敛、复内积a.e.等价、傅里叶正负伸缩、卷积代数、Wirtinger不等式。原习题12(a)明确g有界可测，(b)继承g有界再要求g可积；追加去掉有界性时f,g∈L¹而卷积无穷远不趋零的精确尖峰反例。GitHub回读的5份相关源码在V8实际跑通6607项有限数学/TeX断言，修订后又加题面条件静态检测到复验脚本qa_post8_math_gate03.js预期6608项；脚本未独立Node执行。正式记录[QUALITY_POST8_MATH_GATE03.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-03)，402页总账修改物理243—245、249—251共6行局部M而不重计R。**全书逐句T、余数学M、图形F和整书XeLaTeX C均未全部验收。**
 
 
 ## 2026-10-25 八轮后数学专项第4阶段：测度论三原则
 
-本阶段定位原书印刷251—253左右定理113—115在译稿中原本仅引用参考文献，没有完整证明。现已新增aksoy_proofs_113_115_post8_gate04.tex并在aksoy_p249_256.tex三定理陈述之后实际input，以113→115→114依赖顺序完整严证：有限测度可测集先由外正则开覆盖，再抽有限分量并内缩闭区间使对称差测度任意小；叶戈罗夫采用B_(k,N)坏集+有限测度从上连续，剔除小测度可数坏集并抽紧集后得到一致收敛；卢津定理将有限实值可测f做二进截断量化，水平集抽紧集使每个量化函数在公共紧集连续，再以Egorov取得一致极限并做最后紧集内正则化。补明叶戈罗夫实值收敛极限有限的条件，避免扩展实值未定义的普通一致范数。已对从GitHub实际读取的5个相关TeX在V8执行47558项数学有限采样与静态结构检查全部通过；脚本qa_post8_math_gate04.js已提交尚未独立Node运行。正式报告[QUALITY_POST8_MATH_GATE04.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-04)及QA_EIGHT_PAGE_LEDGER.md物理262—264三行已更。被引用的测度正则性基础性质仍有后续独立证明待验，整书T/M/F/C不放行，原402页八轮R不重计。
+本阶段定位原书印刷251—253左右定理113—115在译稿中原本仅引用参考文献，没有完整证明。现已新增aksoy_proofs_113_115_post8_gate04.tex并在aksoy_p249_256.tex三定理陈述之后实际input，以113→115→114依赖顺序完整严证：有限测度可测集先由外正则开覆盖，再抽有限分量并内缩闭区间使对称差测度任意小；叶戈罗夫采用B_(k,N)坏集+有限测度从上连续，剔除小测度可数坏集并抽紧集后得到一致收敛；卢津定理将有限实值可测f做二进截断量化，水平集抽紧集使每个量化函数在公共紧集连续，再以Egorov取得一致极限并做最后紧集内正则化。补明叶戈罗夫实值收敛极限有限的条件，避免扩展实值未定义的普通一致范数。已对从GitHub实际读取的5个相关TeX在V8执行47558项数学有限采样与静态结构检查全部通过；脚本qa_post8_math_gate04.js已提交尚未独立Node运行。正式报告[QUALITY_POST8_MATH_GATE04.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-04)及QA_EIGHT_PAGE_LEDGER.md物理262—264三行已更。被引用的测度正则性基础性质仍有后续独立证明待验，整书T/M/F/C不放行，原402页八轮R不重计。
 
 
 ## 2026-10-25 八轮后数学专项M-05：测度论基础依赖闭环
 
-本轮直接修改aksoy_p241_248.tex与aksoy_p257_264.tex，新增并真实input aksoy_measure_foundations_post8_gate05.tex、aksoy_simple_integral_post8_gate05.tex和aksoy_positive_integral_post8_gate05.tex，分别完整严证：定义90外开集逼近和Caratheodory判据等价、测度σ代数与可数可加、有限条件下测度从上连续/普遍从下连续及闭/紧集内正则性；有限简单函数通过公共布尔原子细分使积分不依赖非标准重叠表达方式；直接从定义98的上确界以h=min(h,f)+(h−min(h,f))严格证明非负积分I(f+g)=I(f)+I(g)而无需后文MCT，正式补上命题38(a)到定理117依赖的前向缺口。最新GitHub 8份关联TeX源码在V8执行79928项有限断言全通过，qa_post8_math_gate05.js已推但尚未独立Node运行。正式报告[QUALITY_POST8_MATH_GATE05.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-05)及QA_EIGHT_PAGE_LEDGER.md物理256—259、268—269、271—273共9行已更。检查环境显示Node和XeLaTeX存在，但GitHub无法在本地执行环境DNS解析，未实际下载最新整仓或整书编译。**原402页八轮R不变；全书逐句T、其余数学M、插图F及终版PDF/C全部开放。**
+本轮直接修改aksoy_p241_248.tex与aksoy_p257_264.tex，新增并真实input aksoy_measure_foundations_post8_gate05.tex、aksoy_simple_integral_post8_gate05.tex和aksoy_positive_integral_post8_gate05.tex，分别完整严证：定义90外开集逼近和Caratheodory判据等价、测度σ代数与可数可加、有限条件下测度从上连续/普遍从下连续及闭/紧集内正则性；有限简单函数通过公共布尔原子细分使积分不依赖非标准重叠表达方式；直接从定义98的上确界以h=min(h,f)+(h−min(h,f))严格证明非负积分I(f+g)=I(f)+I(g)而无需后文MCT，正式补上命题38(a)到定理117依赖的前向缺口。最新GitHub 8份关联TeX源码在V8执行79928项有限断言全通过，qa_post8_math_gate05.js已推但尚未独立Node运行。正式报告[QUALITY_POST8_MATH_GATE05.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-05)及QA_EIGHT_PAGE_LEDGER.md物理256—259、268—269、271—273共9行已更。检查环境显示Node和XeLaTeX存在，但GitHub无法在本地执行环境DNS解析，未实际下载最新整仓或整书编译。**原402页八轮R不变；全书逐句T、其余数学M、插图F及终版PDF/C全部开放。**
 
 
 ## 2026-10-25 八轮后数学专项M-06：收敛定理双证明
 
-从GitHub当前主稿定位Fatou旧译稿仅证在f_n→f a.e情形下的不等式，未建立一般liminf版；现改aksoy_p257_264.tex引理13题面并将旧证明替换为对aksoy_fatou_post8_gate06.tex的真实input：先对非负列尾部下确界b_N，取有界有限测度支集h≤liminf f_n并令h_N=min(h,b_N)↑h，利用先证BCT与积分上确界得一般Fatou，不调用MCT/DCT。保留定理118原证并另input aksoy_dct_crossproof_post8_gate06.tex，由g±f_n和2g−|f_n−f|的法图不等式证明∫f_n→∫f且||f_n−f||_1→0。同步修正推论24对几乎处处的共同异常集处理，修正注67误将正文已有的“几乎处处”条件称为额外推广；给出BCT共同有限测度支集、统一有界及DCT可积支配必要性的明确反例，和MCT可出现无穷积分的合法示例。实际GitHub回读7个相关TeX文件，在V8完成54955项有限数学/TeX断言全通过；qa_post8_math_gate06.js已推仓库但独立Node尚未执行。正式报告[QUALITY_POST8_MATH_GATE06.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-06)及QA_EIGHT_PAGE_LEDGER.md物理275—279五行已更新，原402个物理页八轮R阅读记录保留。数学余M、译文逐句T、图形F、XeLaTeX成品C均保持未验收。
+从GitHub当前主稿定位Fatou旧译稿仅证在f_n→f a.e情形下的不等式，未建立一般liminf版；现改aksoy_p257_264.tex引理13题面并将旧证明替换为对aksoy_fatou_post8_gate06.tex的真实input：先对非负列尾部下确界b_N，取有界有限测度支集h≤liminf f_n并令h_N=min(h,b_N)↑h，利用先证BCT与积分上确界得一般Fatou，不调用MCT/DCT。保留定理118原证并另input aksoy_dct_crossproof_post8_gate06.tex，由g±f_n和2g−|f_n−f|的法图不等式证明∫f_n→∫f且||f_n−f||_1→0。同步修正推论24对几乎处处的共同异常集处理，修正注67误将正文已有的“几乎处处”条件称为额外推广；给出BCT共同有限测度支集、统一有界及DCT可积支配必要性的明确反例，和MCT可出现无穷积分的合法示例。实际GitHub回读7个相关TeX文件，在V8完成54955项有限数学/TeX断言全通过；qa_post8_math_gate06.js已推仓库但独立Node尚未执行。正式报告[QUALITY_POST8_MATH_GATE06.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-06)及QA_EIGHT_PAGE_LEDGER.md物理275—279五行已更新，原402个物理页八轮R阅读记录保留。数学余M、译文逐句T、图形F、XeLaTeX成品C均保持未验收。
 
 
 ## 2026-10-25 八轮后数学专项M-07：L¹完备与密度基础闭环
 
-本轮直接对GitHub原稿做编辑：aksoy_p257_264.tex先前仅列L¹(R)完备、可积简单/有限阶梯/紧支集连续函数在L¹稠密（参考[50]），现在明示在定理118后补证。新增aksoy_l1_riesz_fischer_post8_gate07.tex（L¹柯西列抽可求和差的子列，以MCT/Beppo-Levi证明ae绝对级数收敛及L¹尾范数界，全列柯西性提升收敛），aksoy_l1_density_translation_post8_gate07.tex（有界/有限支集二进简单量化→定理113有限闭区间阶梯→距离帐篷C_c逼近），在aksoy_p265_271.tex DCT之后按顺序input，避免在MCT之前提前证明并循环引用。另用C_c密度严格推出L¹平移连续及L²的C_c稠密，为傅里叶习题8和12补足证明引用。独立Node v22实运行qa_post8_math_gate07.js --numeric-only，67175项有限数值检查全通过；GitHub脚本与运行副本4174字符/FNV32=1a20c591一致（非密码学校验），GitHub实回读9份TeX/脚本做17项静态断言及73处环境配对全过。[QUALITY_POST8_MATH_GATE07.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-07)及402行台账物理274、275、278、279四行局部M已推送。整仓GitHub DNS不通，尚未执行脚本完整版Node静态扫描、整书XeLaTeX及新版PDF/图形对照。原八轮R=402/402不重算，其余M、逐句T、F和C继续开放。
+本轮直接对GitHub原稿做编辑：aksoy_p257_264.tex先前仅列L¹(R)完备、可积简单/有限阶梯/紧支集连续函数在L¹稠密（参考[50]），现在明示在定理118后补证。新增aksoy_l1_riesz_fischer_post8_gate07.tex（L¹柯西列抽可求和差的子列，以MCT/Beppo-Levi证明ae绝对级数收敛及L¹尾范数界，全列柯西性提升收敛），aksoy_l1_density_translation_post8_gate07.tex（有界/有限支集二进简单量化→定理113有限闭区间阶梯→距离帐篷C_c逼近），在aksoy_p265_271.tex DCT之后按顺序input，避免在MCT之前提前证明并循环引用。另用C_c密度严格推出L¹平移连续及L²的C_c稠密，为傅里叶习题8和12补足证明引用。独立Node v22实运行qa_post8_math_gate07.js --numeric-only，67175项有限数值检查全通过；GitHub脚本与运行副本4174字符/FNV32=1a20c591一致（非密码学校验），GitHub实回读9份TeX/脚本做17项静态断言及73处环境配对全过。[QUALITY_POST8_MATH_GATE07.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-07)及402行台账物理274、275、278、279四行局部M已推送。整仓GitHub DNS不通，尚未执行脚本完整版Node静态扫描、整书XeLaTeX及新版PDF/图形对照。原八轮R=402/402不重算，其余M、逐句T、F和C继续开放。
 
 
 ## 2026-10-25 八轮后数学专项M-08：傅里叶变换与参数积分
 
-本轮在GitHub最新主稿上直接修改aksoy_p232_240.tex：修正定理108将平方可积误说成有界黎曼可积的证明漏洞，以局部Lipschitz和L²⊂L¹得h_x∈L¹，再用M-07已证明的L¹平移连续性得Riemann—Lebesgue振荡引理；定义85反演明确f、hat f∈L¹与连续点逐点恢复，原逆积分归一化1/(2π)保留；卷积变换先核Tonelli绝对二重积分||f||₁||g||₁<∞，再合法用Fubini并注明a.e.代表元；拉普拉斯乘子以C_c²及紧支集两次分部积分严证，不借未经证实反演唯一性。新建aksoy_fourier_inversion_convolution_post8_gate08.tex（高斯正则化严证反演及连续a.e.代表元、卷积和Δ乘子）和aksoy_parameter_integral_post8_gate08.tex（度量参数连续性、积分号下求导的共同L¹主控、两个必要性反例），均在aksoy_p265_271.tex的DCT/M-07证明后实际input。GitHub回读7份最新TeX在V8实过4052项有限源码/公式检查；独立Node v22.16.0真实运行qa_post8_math_gate08.js实过12149项有限数值检查，GitHub脚本与运行副本2190字符/FNV32=1ca11077一致。正式报告[QUALITY_POST8_MATH_GATE08.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-08)及QA_EIGHT_PAGE_LEDGER.md物理243、246—249、278—279、282共8行更新；另修复前轮台账物理274、275、278、279把M注记误写入R列的栏位错置，402行及原八轮R402/402不变。未整书XeLaTeX，未生成新版PDF，剩余T/M/F/C全开放。
+本轮在GitHub最新主稿上直接修改aksoy_p232_240.tex：修正定理108将平方可积误说成有界黎曼可积的证明漏洞，以局部Lipschitz和L²⊂L¹得h_x∈L¹，再用M-07已证明的L¹平移连续性得Riemann—Lebesgue振荡引理；定义85反演明确f、hat f∈L¹与连续点逐点恢复，原逆积分归一化1/(2π)保留；卷积变换先核Tonelli绝对二重积分||f||₁||g||₁<∞，再合法用Fubini并注明a.e.代表元；拉普拉斯乘子以C_c²及紧支集两次分部积分严证，不借未经证实反演唯一性。新建aksoy_fourier_inversion_convolution_post8_gate08.tex（高斯正则化严证反演及连续a.e.代表元、卷积和Δ乘子）和aksoy_parameter_integral_post8_gate08.tex（度量参数连续性、积分号下求导的共同L¹主控、两个必要性反例），均在aksoy_p265_271.tex的DCT/M-07证明后实际input。GitHub回读7份最新TeX在V8实过4052项有限源码/公式检查；独立Node v22.16.0真实运行qa_post8_math_gate08.js实过12149项有限数值检查，GitHub脚本与运行副本2190字符/FNV32=1ca11077一致。正式报告[QUALITY_POST8_MATH_GATE08.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-08)及QA_EIGHT_PAGE_LEDGER.md物理243、246—249、278—279、282共8行更新；另修复前轮台账物理274、275、278、279把M注记误写入R列的栏位错置，402行及原八轮R402/402不变。未整书XeLaTeX，未生成新版PDF，剩余T/M/F/C全开放。
 
 
 ## 2026-10-25 八轮后数学专项M-09：傅里叶L¹频域/空间微分补证
 
-本轮在GitHub现有Aksoy主稿实际新增两份TeX且接入aksoy_p265_271.tex既有M-07/M-08补证之后：aksoy_fourier_c0_moments_uniqueness_post8_gate09.tex完成L¹傅里叶变换有界一致连续、无穷远衰减（C₀）的DCT/L¹平移严格证明，补全频域求导的|x|^mf∈L¹充分条件、连续导数及范数界，使用f=1/(1+x²)频域双侧差商的实分析独立反例显示普通L¹不必有频域导数，再由高斯正则化证明L¹傅里叶唯一性只在a.e.意义。aksoy_fourier_derivative_convolution_post8_gate09.tex严格证明局部绝对连续且f,f'∈L¹时f(±∞)=0、hat(f')=iξhat f，并以χ_[0,1]反例说明仅存在a.e.导数不够；对g∈L¹以Tonelli估计证明f*g处处绝对存在且局部绝对连续，(f*g)'=f'*g a.e.及相应频域公式。GitHub 7份源码V8实检查901项数学/环境断言全通过；Node v22.16.0独立执行qa_post8_math_gate09.js共5733项数值断言全通过，上传版/重跑副本均3054字符、FNV32=a21f1b89。报告[QUALITY_POST8_MATH_GATE09.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-09)及QA_EIGHT_PAGE_LEDGER.md物理246—248、278—280、282共7行局部M已更新。前八轮原R=402/402不变，数学其余M、全文逐句译校T、插图F、整书XeLaTeX C全部开放，不宣称生成PDF。
+本轮在GitHub现有Aksoy主稿实际新增两份TeX且接入aksoy_p265_271.tex既有M-07/M-08补证之后：aksoy_fourier_c0_moments_uniqueness_post8_gate09.tex完成L¹傅里叶变换有界一致连续、无穷远衰减（C₀）的DCT/L¹平移严格证明，补全频域求导的|x|^mf∈L¹充分条件、连续导数及范数界，使用f=1/(1+x²)频域双侧差商的实分析独立反例显示普通L¹不必有频域导数，再由高斯正则化证明L¹傅里叶唯一性只在a.e.意义。aksoy_fourier_derivative_convolution_post8_gate09.tex严格证明局部绝对连续且f,f'∈L¹时f(±∞)=0、hat(f')=iξhat f，并以χ_[0,1]反例说明仅存在a.e.导数不够；对g∈L¹以Tonelli估计证明f*g处处绝对存在且局部绝对连续，(f*g)'=f'*g a.e.及相应频域公式。GitHub 7份源码V8实检查901项数学/环境断言全通过；Node v22.16.0独立执行qa_post8_math_gate09.js共5733项数值断言全通过，上传版/重跑副本均3054字符、FNV32=a21f1b89。报告[QUALITY_POST8_MATH_GATE09.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-09)及QA_EIGHT_PAGE_LEDGER.md物理246—248、278—280、282共7行局部M已更新。前八轮原R=402/402不变，数学其余M、全文逐句译校T、插图F、整书XeLaTeX C全部开放，不宣称生成PDF。
 
 
 ## 2026-10-25 八轮后数学专项M-10：Abel反演与复傅里叶Parseval
 
-本轮已实际在GitHub提交两份新TeX并从aksoy_p265_271.tex既有M-09补证后依序input：aksoy_fourier_abel_lebesgue_points_post8_gate10.tex严格区分f、hat f均L¹的普通逆积分与仅f∈L¹的高斯Abel正则化反演，证明Aε f=f*ηε、L¹收敛、在跳跃点趋于左右有限极限平均及在满足平均条件的Lebesgue点趋于ℓ，不擅自断言未证的Lebesgue微分定理；aksoy_fourier_series_parseval_post8_gate10.tex使用M-07周期连续L²密度与已证定理109的Fejér一致逼近，推复指数部分和在L²中收敛、复Parseval和交叉内积，再严格恢复实系数规范(1/π)∫f²=a0²/2+Σ(an²+bn²)。aksoy_p223_231.tex区分Bessel不等式与Parseval等式，aksoy_p232_240.tex补高斯Abel与普通绝对反演的边界说明。独立Node v22.16.0真实运行qa_post8_math_gate10.js通过5351项有限数学测试，脚本最初JS指数优先级及高频截断误差已修复，最终上传Github和Node执行副本3396字符、UTF16-FNV32=d4d69c86一致；GitHub最新10文件V8完成138项源码/公式/环境断言，其中100处TeX环境配对通过。报告[QUALITY_POST8_MATH_GATE10.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-10)和原402行物理页台账239—241、246—247、278—279、282八行局部M已推送。原八轮阅读R=402/402不重计；整书剩余数学M、英汉逐句T、插图F与XeLaTeX最终C均仍开放，不将局部数学检查称作PDF出版终验。
+本轮已实际在GitHub提交两份新TeX并从aksoy_p265_271.tex既有M-09补证后依序input：aksoy_fourier_abel_lebesgue_points_post8_gate10.tex严格区分f、hat f均L¹的普通逆积分与仅f∈L¹的高斯Abel正则化反演，证明Aε f=f*ηε、L¹收敛、在跳跃点趋于左右有限极限平均及在满足平均条件的Lebesgue点趋于ℓ，不擅自断言未证的Lebesgue微分定理；aksoy_fourier_series_parseval_post8_gate10.tex使用M-07周期连续L²密度与已证定理109的Fejér一致逼近，推复指数部分和在L²中收敛、复Parseval和交叉内积，再严格恢复实系数规范(1/π)∫f²=a0²/2+Σ(an²+bn²)。aksoy_p223_231.tex区分Bessel不等式与Parseval等式，aksoy_p232_240.tex补高斯Abel与普通绝对反演的边界说明。独立Node v22.16.0真实运行qa_post8_math_gate10.js通过5351项有限数学测试，脚本最初JS指数优先级及高频截断误差已修复，最终上传Github和Node执行副本3396字符、UTF16-FNV32=d4d69c86一致；GitHub最新10文件V8完成138项源码/公式/环境断言，其中100处TeX环境配对通过。报告[QUALITY_POST8_MATH_GATE10.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-10)和原402行物理页台账239—241、246—247、278—279、282八行局部M已推送。原八轮阅读R=402/402不重计；整书剩余数学M、英汉逐句T、插图F与XeLaTeX最终C均仍开放，不将局部数学检查称作PDF出版终验。
 
 
 ## 2026-10-25 八轮后数学专项M-11：Plancherel酉延拓与L²卷积
 
 本轮在Github主分支真实新增 aksoy_plancherel_l2_unitary_post8_gate11.tex 与 aksoy_plancherel_l2_convolution_post8_gate11.tex，并于 aksoy_p265_271.tex 的M-10复傅里叶级数Parseval补证之后、习题之前按依赖次序真实input。前一模块先独立证明L²空间完备性，以M-07 C_c稠密性和紧支光滑卷积得到C_c∞稠密，对测试函数先两次分部积分和M-08已经证明的绝对可积傅里叶反演+Fubini得内积等距，再经L²完备性构造唯一傅里叶变换延拓F2。通过频率测试函数逆积分及已证反演证明F2是满射，U=(2π)^−1/2 F2为酉算子，并验证仅L²函数的有限频率截断逆积分按L²范数收敛，不能偷当逐点绝对积分。后一模块用Tonelli与加权Cauchy–Schwarz得L²*L¹→L²的Young估计及频域乘法；再用双L²卷积的逐点Cauchy–Schwarz、C_c∞逼近与Plancherel得到L²*L²⊂C₀和绝对频域乘积反演。同步修改aksoy_p232_240.tex对照原书周期级数Parseval的(2π)^−1及实轴无2π变换Plancherel的2π因子，并区别带2π变换核。
 
-qa_post8_math_gate11.js在独立Node v22.16.0进程实际运行511项有限数值检查全部通过，包含Gaussian等距常数、内积极化、频率截断逆积分、Gaussian卷积频域乘积以及仅L²而非L¹的幂尾函数边界；起初测试脚本范数/平方范数混淆已修正后真实重跑，最终GitHub脚本与运行本地脚本2895字符、FNV32=e36197e6一致。Github最新9个关联文件回读并执行V8结构/数学115项断言，其中83个TeX环境配对，全部通过。报告[QUALITY_POST8_MATH_GATE11.md](QUALITY_POST8_MATH_GATES_ARCHIVE.md#post8-gate-11)和QA_EIGHT_PAGE_LEDGER.md原402行中物理246—248、278—280、282共7行局部M已更新，前八轮原文R=402/402不重计。独立Node检查不是整书编译；T英汉逐句、余M逐式、插图F和XeLaTeX最终C仍开放，尚未生成成书PDF。
+qa_post8_math_gate11.js在独立Node v22.16.0进程实际运行511项有限数值检查全部通过，包含Gaussian等距常数、内积极化、频率截断逆积分、Gaussian卷积频域乘积以及仅L²而非L¹的幂尾函数边界；起初测试脚本范数/平方范数混淆已修正后真实重跑，最终GitHub脚本与运行本地脚本2895字符、FNV32=e36197e6一致。Github最新9个关联文件回读并执行V8结构/数学115项断言，其中83个TeX环境配对，全部通过。报告[QUALITY_POST8_MATH_GATE11.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#post8-gate-11)和QA_EIGHT_PAGE_LEDGER.md原402行中物理246—248、278—280、282共7行局部M已更新，前八轮原文R=402/402不重计。独立Node检查不是整书编译；T英汉逐句、余M逐式、插图F和XeLaTeX最终C仍开放，尚未生成成书PDF。
 
 
 ## 2026-10-25 八轮后构建专项第12阶段：真构建前置门禁
@@ -501,12 +501,12 @@ qa_post8_math_gate11.js在独立Node v22.16.0进程实际运行511项有限数�
 
 ## 2026-10-26：出版整理第一阶段（LaTeX封面／术语／中文／版式／去草稿）
 
-按五项明确出版要求实际落库：新建纯LaTeX/TikZ矢量封面 aksoy_cover.tex，接入唯一主稿aksoy_main.tex；独立在ctexbook双面A4页边距下 XeLaTeX两轮实际编译一页封面成功，PDF可渲染、嵌入CJK/西文字体，但不代表整书编译。主稿固定ctexbook双面开章、27mm书脊/22mm切口、中文2字缩进、无多余段间距、寡行控制、自动中文目录，取消原PDF印刷页码手录目录及边注。读者版默认不展示未经逐条重写的历史译校注记，留存源码方便将有实质内容的订正整合进正文。TERMS.csv修订4个规范映射并增加22个数学术语，第3.5节7处“保角映射”统一为“共形映射”，首次注明又称保角映射；修订傅里叶/帕塞瓦尔/L²和函数方程习题源文件中的直接审校过程措辞。PUBLICATION_STYLE.md规定术语、中文句式、字体版式与出书门禁；qa_publication_gate13.js检测可见正文的阶段/草稿语言及异译并支持--strict，Actions仅作诊断并保存JSON。[QUALITY_PUBLICATION_PASS01.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-1)记录实际修订与未完成项。**全文译文逐句校对、数学终验、必要译注归并、所有审校语言零告警、中文索引页码、整书XeLaTeX与视觉终验以及版权授权仍开放，不得声称书稿出版完成。**
+按五项明确出版要求实际落库：新建纯LaTeX/TikZ矢量封面 aksoy_cover.tex，接入唯一主稿aksoy_main.tex；独立在ctexbook双面A4页边距下 XeLaTeX两轮实际编译一页封面成功，PDF可渲染、嵌入CJK/西文字体，但不代表整书编译。主稿固定ctexbook双面开章、27mm书脊/22mm切口、中文2字缩进、无多余段间距、寡行控制、自动中文目录，取消原PDF印刷页码手录目录及边注。读者版默认不展示未经逐条重写的历史译校注记，留存源码方便将有实质内容的订正整合进正文。TERMS.csv修订4个规范映射并增加22个数学术语，第3.5节7处“保角映射”统一为“共形映射”，首次注明又称保角映射；修订傅里叶/帕塞瓦尔/L²和函数方程习题源文件中的直接审校过程措辞。PUBLICATION_STYLE.md规定术语、中文句式、字体版式与出书门禁；qa_publication_gate13.js检测可见正文的阶段/草稿语言及异译并支持--strict，Actions仅作诊断并保存JSON。[QUALITY_PUBLICATION_PASS01.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-1)记录实际修订与未完成项。**全文译文逐句校对、数学终验、必要译注归并、所有审校语言零告警、中文索引页码、整书XeLaTeX与视觉终验以及版权授权仍开放，不得声称书稿出版完成。**
 
 
 ## 2026-10-26 出版中文编辑与矢量封面专项
 
-已直接提交：`aksoy_cover.tex` 的纯TikZ出版封面优化（170×240mm裁切版面、细框安全边距、实分析曲线与复平面网格、可搜索中文书名/作者文字）；`PUBLICATION_EDITORIAL_STANDARD.md`中文数学教材术语/自然语言/版式/草稿用语规范；现有`TERMS.csv`补充缺项；`qa_publication_gate13.js`强化读者可见草稿语言检查；新增`qa_terminology_publication.js`检查术语表英文词条冲突和正文错误译名；三项构建前预检已接入`build_aksoy.sh`及`.github/workflows/aksoy-xelatex.yml`。并已在后续傅里叶及Plancherel证明模块中直接修订部分读者可见的内部工作流说法。质量记录见[QUALITY_PUBLICATION_EDITORIAL_20261026.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-5)。
+已直接提交：`aksoy_cover.tex` 的纯TikZ出版封面优化（170×240mm裁切版面、细框安全边距、实分析曲线与复平面网格、可搜索中文书名/作者文字）；`PUBLICATION_EDITORIAL_STANDARD.md`中文数学教材术语/自然语言/版式/草稿用语规范；现有`TERMS.csv`补充缺项；`qa_publication_gate13.js`强化读者可见草稿语言检查；新增`qa_terminology_publication.js`检查术语表英文词条冲突和正文错误译名；三项构建前预检已接入`build_aksoy.sh`及`.github/workflows/aksoy-xelatex.yml`。并已在后续傅里叶及Plancherel证明模块中直接修订部分读者可见的内部工作流说法。质量记录见[QUALITY_PUBLICATION_EDITORIAL_20261026.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-5)。
 
 **验收边界：** 当前完成的是设计、编辑规范、局部文字净化及机器检查门槛的实际落库；全文术语语义复核、中文行文逐段润色、全部草稿用语清零、整书XeLaTeX三轮和最终PDF出版视觉验收尚未实际完成，不能宣称全书定稿。原PDF402/402页八轮阅读记录保留。
 
@@ -517,7 +517,7 @@ qa_post8_math_gate11.js在独立Node v22.16.0进程实际运行511项有限数�
 - 全项目统一 Fubini theorem → **富比尼定理**：改动术语表、索引、出版规范和傅里叶相关 TeX 模块共10处，并增强两套术语／语言禁用词检查。
 - 新增 `aksoy_cover_preview.tex`、`build_aksoy_cover.sh`，利用最新封面几何与字体设置独立双轮 XeLaTeX 编译，已取得一页 170×240 mm 的封面校样并检查字体。
 - 新增 `qa_pdf_publication.py`，针对实测封面 PDF 已通过逐页尺寸、页数与字体嵌入检查；`build_aksoy.sh` 与 GitHub Actions 均已接入该出版 PDF 门禁。
-- 详见 [QUALITY_PUBLICATION_PASS03_20261026.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-3)。**最新版整书三轮 XeLaTeX、全书 PDF 逐页视觉终审、原著英汉逐句终校、中文实际页码索引及版权授权仍未验收。**
+- 详见 [QUALITY_PUBLICATION_PASS03_20261026.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-3)。**最新版整书三轮 XeLaTeX、全书 PDF 逐页视觉终审、原著英汉逐句终校、中文实际页码索引及版权授权仍未验收。**
 
 
 ## 出版续审第四次：531 页真实校样复编（2026-10-26）
@@ -526,9 +526,9 @@ qa_post8_math_gate11.js在独立Node v22.16.0进程实际运行511项有限数�
 - 修复英文原著双 ISBN 的断行；对9个数学源模块及主文件进行必要的读者版文字与公式布局修正。
 - 已对 117 个 TeX 模块的新草稿措辞词库开展词面排查，新增严格 QA 门禁禁止“独立修订”“比原文强”“内部可追溯”“补齐依据”等词进入读者正文。
 - 清理编译辅助文件后完成最后三轮成功 XeLaTeX：整书校样 **531 页**，尺寸 170×240 mm，所有 28 项字体均已嵌入，34 个目录书签；缺字、溢出和未解引用为零。
-- PDF SHA256：`6a5d26cadcaea6392be222f10883fc3da6fe66885af38aaaebcff4ef55d73536`；见 [QUALITY_PUBLICATION_PASS04_20261026.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-4)。中文索引页码、双语逐句终校、完整封套与翻译出版授权仍未完成。
+- PDF SHA256：`6a5d26cadcaea6392be222f10883fc3da6fe66885af38aaaebcff4ef55d73536`；见 [QUALITY_PUBLICATION_PASS04_20261026.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-4)。中文索引页码、双语逐句终校、完整封套与翻译出版授权仍未完成。
 
-- 2026-10-26 追加 PDF 终检：读者正文 20 个模块中 38 处“原图 x.y”统一为“图 x.y”；三轮 XeLaTeX 后 PDF 仍为 531 页，最终 SHA-256 为 `6a5d26cadcaea6392be222f10883fc3da6fe66885af38aaaebcff4ef55d73536`；详见 [QUALITY_PUBLICATION_PASS04_20261026.md](QUALITY_PUBLICATION_PASSES_ARCHIVE.md#publication-4)。
+- 2026-10-26 追加 PDF 终检：读者正文 20 个模块中 38 处“原图 x.y”统一为“图 x.y”；三轮 XeLaTeX 后 PDF 仍为 531 页，最终 SHA-256 为 `6a5d26cadcaea6392be222f10883fc3da6fe66885af38aaaebcff4ef55d73536`；详见 [QUALITY_PUBLICATION_PASS04_20261026.md](QUALITY_AUDIT_COMPLETE_ARCHIVE.md#publication-4)。
 
 
 ## 2026-10-28 历史审校报告无损归档（独立 Draft PR）
