@@ -11,43 +11,43 @@
 
 ## 第2章独立数学回归
 
-`python3 qa/verify_ch02.py` 可在本项目目录中执行，用标准库核验主要计数公式、题号和本章源文件结构；它不检查原著插图是否忠实，也不代替 XeLaTeX/PDF 实际编译验收。
+`python3 qa/verify_chapters_02_06_archive.py verify_ch02.py` 可在本项目目录中执行，用标准库核验主要计数公式、题号和本章源文件结构；它不检查原著插图是否忠实，也不代替 XeLaTeX/PDF 实际编译验收。
 
 ## 第3章专项核验
 
-从本书工程目录运行 `python3 qa/verify_ch03.py`，可检查编号公式、13道挑战题及部分代数、数值不等式。与第二章一样，这类脚本仅作辅助，不代替原图逐幅对照、XeLaTeX三轮编译和源码独立复编。
+从本书工程目录运行 `python3 qa/verify_chapters_02_06_archive.py verify_ch03.py`，可检查编号公式、13道挑战题及部分代数、数值不等式。与第二章一样，这类脚本仅作辅助，不代替原图逐幅对照、XeLaTeX三轮编译和源码独立复编。
 
 ## 第4章数学核验
 
-从项目根目录运行 `python3 qa/verify_ch04.py`，可重复抽核第4章主要多面体体积公式、棱锥台恒等式和整数立方数分解；此脚本不能证实具体小立方体的三维无重叠装箱，亦不代替TikZ/PDF编译。
+从项目根目录运行 `python3 qa/verify_chapters_02_06_archive.py verify_ch04.py`，可重复抽核第4章主要多面体体积公式、棱锥台恒等式和整数立方数分解；此脚本不能证实具体小立方体的三维无重叠装箱，亦不代替TikZ/PDF编译。
 
 ## 第5章专项核验
 
-`python3 qa/verify_ch05.py` 可核对第5章主要公式和源文件结构、全部18道挑战题以及8组图形的引用关系。此脚本不能代替原著逐图校对或出版级数学终审。
+`python3 qa/verify_chapters_02_06_archive.py verify_ch05.py` 可核对第5章主要公式和源文件结构、全部18道挑战题以及8组图形的引用关系。此脚本不能代替原著逐图校对或出版级数学终审。
 
 ## 第6章独立数学与结构检查
 
-`python3 qa/verify_ch06.py`：按固定种子验证三圆柱体积、球面几何公式、球径仪半径、球面轨迹和鲁珀特立方体长度关系，及正式公式(6.1)、6.1—6.10的题号与新增TikZ引用。它只验证数学表达与LaTeX结构，并不证明复杂三维装配及插图与原著逐线一致。
+`python3 qa/verify_chapters_02_06_archive.py verify_ch06.py`：按固定种子验证三圆柱体积、球面几何公式、球径仪半径、球面轨迹和鲁珀特立方体长度关系，及正式公式(6.1)、6.1—6.10的题号与新增TikZ引用。它只验证数学表达与LaTeX结构，并不证明复杂三维装配及插图与原著逐线一致。
 
 ## 第7章专项核验
 
-`python3 qa/verify_ch07.py` 检查门格尔海绵、施瓦茨灯笼、完全不全等长方体体积表、第7章9道挑战题及8组TikZ引用；不能据此宣布复杂立体原图或整本PDF完成审核。
+`python3 qa/verify_chapters_07_10_archive.py verify_ch07.py` 检查门格尔海绵、施瓦茨灯笼、完全不全等长方体体积表、第7章9道挑战题及8组TikZ引用；不能据此宣布复杂立体原图或整本PDF完成审核。
 
 ## 第8章数学及源文件独立检查
 
-在本书工程根目录运行 `python3 qa/verify_ch08.py`，可核验塑性数、帕多万数列、立方体最少切割次数、圆锥旋转坐标方程、Instant Insanity编码和本章9道挑战题、10组TikZ引用及公式(8.1)。脚本不等同于正文/图像的出版级逐行校验或整书XeLaTeX成品验收。
+在本书工程根目录运行 `python3 qa/verify_chapters_07_10_archive.py verify_ch08.py`，可核验塑性数、帕多万数列、立方体最少切割次数、圆锥旋转坐标方程、Instant Insanity编码和本章9道挑战题、10组TikZ引用及公式(8.1)。脚本不等同于正文/图像的出版级逐行校验或整书XeLaTeX成品验收。
 
 ## 第9章数学与源文件核验
 
-在书籍工程根目录运行 `python3 qa/verify_ch09.py`，可复验5000组方位投影面积、球面余弦、Loomis–Whitney离散引理、随机四面体上界以及本章10节、17道挑战题、两条正式公式和10组TikZ源文件引用。此脚本不代替原书插图逐图质量审查或XeLaTeX整书编译。
+在书籍工程根目录运行 `python3 qa/verify_chapters_07_10_archive.py verify_ch09.py`，可复验5000组方位投影面积、球面余弦、Loomis–Whitney离散引理、随机四面体上界以及本章10节、17道挑战题、两条正式公式和10组TikZ源文件引用。此脚本不代替原书插图逐图质量审查或XeLaTeX整书编译。
 
 ## 第10章及十轮正文初译完成
 
-第10章《折叠与展开》10.1—10.12已按原书初译；包括19道挑战题、原版两张分类表、公式(10.1)与19组TikZ示意。运行 `python3 qa/verify_ch10.py` 可重算19种顶点分类、双/三圆柱面积、螺旋线、球冠不等式、纸张对折公式，并检查本章全部章节、图形、题号和引用。**十轮完成的是十章正文与对应挑战题，并非原著288页全部内容；243—288页解答与后附内容仍须补译。**
+第10章《折叠与展开》10.1—10.12已按原书初译；包括19道挑战题、原版两张分类表、公式(10.1)与19组TikZ示意。运行 `python3 qa/verify_chapters_07_10_archive.py verify_ch10.py` 可重算19种顶点分类、双/三圆柱面积、螺旋线、球冠不等式、纸张对折公式，并检查本章全部章节、图形、题号和引用。**十轮完成的是十章正文与对应挑战题，并非原著288页全部内容；243—288页解答与后附内容仍须补译。**
 
 ## 挑战题解答附录第1—3章
 
-原书PDF第243—252页的1.1—3.13共37题解答已初译并接入`main.tex`，对应 `solutions/solutions-01.tex`—`solutions-03.tex`。数学数列公式和图S1.2(b)的4×4×2八块全等铺法使用 `python3 qa/verify_solutions_01_03.py` 检验。**仍缺S1.1等多幅原书解答图，因此这批解答尚未完成图文逐题验收。**
+原书PDF第243—252页的1.1—3.13共37题解答已初译并接入`main.tex`，对应 `solutions/solutions-01.tex`—`solutions-03.tex`。数学数列公式和图S1.2(b)的4×4×2八块全等铺法使用 `python3 qa/verify_solutions_archive.py verify_solutions_01_03.py` 检验。**仍缺S1.1等多幅原书解答图，因此这批解答尚未完成图文逐题验收。**
 
 ## 挑战题解答附录第4—6章
 
@@ -55,7 +55,7 @@
 
 ## 挑战题解答第7—10章与129题文字初译
 
-原PDF261—274页第7—10章54道解答已录入 `solutions/solutions-07.tex`—`solutions-10.tex`，十章129道解答文字均已接入main.tex。新增9组解答TikZ图，包括11种立方体展开图。运行 `python3 qa/verify_solutions_07_10.py` 可核查题号、数学公式和图形。第8.4题原书编码900的组合实际上有两组，已在译稿与质检台账校勘。原版复杂解答图、文献、索引、作者简介和整书XeLaTeX/PDF终审尚未完成。
+原PDF261—274页第7—10章54道解答已录入 `solutions/solutions-07.tex`—`solutions-10.tex`，十章129道解答文字均已接入main.tex。新增9组解答TikZ图，包括11种立方体展开图。运行 `python3 qa/verify_solutions_archive.py verify_solutions_07_10.py` 可核查题号、数学公式和图形。第8.4题原书编码900的组合实际上有两组，已在译稿与质检台账校勘。原版复杂解答图、文献、索引、作者简介和整书XeLaTeX/PDF终审尚未完成。
 
 ## 原著参考文献、索引与作者简介
 
@@ -103,3 +103,17 @@
 ## 2026-10-28：书末三件套源码无损合订
 
 将 `backmatter/references.tex`、`index.tex`、`about-authors.tex` 三份连续 TeX 保留原始字节及 Git Blob SHA，合并为唯一可编译的 `backmatter/book-endmatter-combined.tex`。书籍 TeX **147→145**；主稿输入 **17→15**。原始三份的顺序、88条文献、390条索引、两位作者简介、11段PDF物理页审计标记均保持。既有 `qa/verify_backmatter.py` 和 `qa/verify_eight_rounds.py` 均改为通过 `qa/merged_backmatter.py` 逐段恢复并验证 SHA 后检查；129份独立TikZ图稿不动。此为源码审计，不是完整XeLaTeX/PDF或原图逐张视觉验收。
+
+
+## 2026-10-29：第2—10章与129道挑战题解答 Python QA 无损归并
+
+原第2—10章九份数学回归与三份解答回归，按章节与解答分为三个可逆文件：`qa/verify_chapters_02_06_archive.py`、`qa/verify_chapters_07_10_archive.py`、`qa/verify_solutions_archive.py`，原12份程序净减少9份物理文件。每份原始源内容、UTF-8字节数和 Git Blob SHA 均在归档中保留；归档程序先验证完整性，再以独立子进程按原顺序运行原测试，重建 `__file__` 及模块导入路径；共享 `merged_solutions.py` 等工具保持原貌。
+
+```sh
+python3 qa/verify_chapters_02_06_archive.py --verify-only
+python3 qa/verify_chapters_02_06_archive.py
+python3 qa/verify_chapters_07_10_archive.py
+python3 qa/verify_solutions_archive.py
+```
+
+GitHub Actions 已将这三份数学专项入口与 `verify_eight_rounds.py` 共同放在 XeLaTeX 前执行；图片 `--source-pdf` 专项脚本依旧独立，旧文件名的历史内容可从 Git 记录提取。本次没有改动数学原文、译稿、插图、主TeX或旧数学断言。最新数学运行、XeLaTeX 三轮与 PDF 视觉验收需凭真实成功日志确认。
