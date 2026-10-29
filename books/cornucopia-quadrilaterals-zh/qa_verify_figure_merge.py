@@ -49,6 +49,32 @@ def verify() -> None:
                     raise AssertionError(f"Redundant source still present: {name}")
                 deleted.add(name)
 
+    # Consolidated on-main Figure 1 definitions: verify the retired aggregate
+    # itself, plus the two historical source blobs within it, remain byte-exact.
+    for retired in manifest.get("retired_consolidated_sources", []):
+        target = ROOT / retired["target"]
+        data = target.read_bytes()
+        begin = retired["begin"].encode("utf-8")
+        end = retired["end"].encode("utf-8")
+        if data.count(begin) != 1 or data.count(end) != 1:
+            raise AssertionError(f"Missing aggregate provenance: {retired['path']}")
+        start = data.index(begin) + len(begin)
+        stop = data.index(end, start)
+        if git_blob_sha(data[start:stop]) != retired["git_blob_sha"]:
+            raise AssertionError(f"Retired aggregate changed: {retired['path']}")
+        if (ROOT / retired["path"]).exists():
+            raise AssertionError(f"Retired TeX still present: {retired['path']}")
+        deleted.add(retired["path"])
+    chapter1 = (ROOT / "chapters/ch01.tex").read_text(encoding="utf-8")
+    chapter1_figure = (ROOT / "figures/ch01-diagrams.tex").read_text(encoding="utf-8")
+    if r"\input{figures/ch01-details.tex}" in chapter1:
+        raise AssertionError("Chapter 1 still loads the retired figure source")
+    definitions = re.findall(r"\\newcommand\{(\\quad[A-Z][A-Za-z]+)\}",
+                             chapter1_figure)
+    used = set(re.findall(r"\\quad[A-Z][A-Za-z]+", chapter1))
+    if len(definitions) != len(set(definitions)) or not used.issubset(set(definitions)):
+        raise AssertionError("Chapter 1 duplicated or unresolved TikZ macros")
+
     for driver, expected in manifest["drivers"].items():
         text = (ROOT / driver).read_text(encoding="utf-8")
         active = re.findall(r"(?m)^[ \t]*\\input\s*\{([^}]+)\}", text)

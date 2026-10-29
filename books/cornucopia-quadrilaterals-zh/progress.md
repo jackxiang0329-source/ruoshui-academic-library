@@ -64,3 +64,7 @@
 ## 2026-10-29｜原书挑战题解答第1—11章合并进正式编译入口
 
 已自PR #5（`ce23e0e4`）读取27份旧编译片段，按原driver先图稿后解答的顺序合订成一个 `chapters/solutions.tex`；保留解答第9章内部调用的必要源 `figures/solutions-s9-figures-round29.tex`。旧driver SHA与27份源SHA均在QA manifest中逐项可核，图形宏交叉依赖为52处全部可定义；现有校验脚本记录完整旧driver恢复。主稿编译顺序第1—11章→书后解答→术语表→许可署名→参考文献→索引→封底。后续需真正XeLaTeX/pdf构建、逐题证明审核、原图几何质量与公开出版权利核验。
+
+## 2026-10-29｜第一章主干图稿真正减一
+
+以当前 `main` 为基线，把两份已经实际存在的第一章图形宏 TeX 合为一份 `figures/ch01-diagrams.tex`：原 `ch01-details.tex` 原文和内部 round2/round3 独立SHA完整嵌入保留，`chapters/ch01.tex` 的旧输入被清理。原manifest中两个轮次来源改由保留的图形主文件验证，并新增 retired aggregate 旧SHA及路径已删除检查；数学正文未改动。这是主分支净减少一份物理TeX文件，不是借从旧分支新增章节而虚报负增长。旧PR #5余下的原版ElegantBook构建脚本要求切换排版类，`repage_index.py`要求已被合订的索引碎片，因此不原样迁入。下阶段应对照独立图稿的实际引用与差异，再处理可适配本合订结构的出版审校。

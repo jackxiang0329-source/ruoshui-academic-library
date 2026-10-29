@@ -107,3 +107,10 @@
 - [x] 解答第9章所需的嵌套图稿保留原独立 `figures/solutions-s9-figures-round29.tex`，原Git Blob SHA登记在清单，原解答内 `\\input` 未篡改；图形宏定义与引用静态核对。
 - [x] 现有QA支持反向恢复解答全部27输入的旧driver SHA，并确认主稿顺序与章节依赖。
 - [ ] 逐题解答正确性、数学证明完整性、原版插图坐标/视觉、XeLaTeX/PDF 成品及原著出版/翻译授权仍未获得独立终验证据。
+
+## 2026-10-29｜第一章两份现行图形源合为一份（原字节保护）
+
+- [x] 原 `figures/ch01-diagrams.tex` 的9个TikZ宏与 `figures/ch01-details.tex` 中的19个TikZ宏按原次序保留；同名重复为零，共28个定义。
+- [x] 原 `ch01-details.tex` 整体Git blob与其内部round2、round3源字节保存在唯一 `figures/ch01-diagrams.tex` 的显式标记中，可从清单哈希恢复；独立旧文件被删除，主分支TeX净减1。
+- [x] `chapters/ch01.tex` 停止二次载入图形定义，原`main.tex`仍唯一引用合订文件；现有QA新增旧聚合文件SHA、旧路径不存在和第一章宏引用完整性。
+- [ ] 实际XeLaTeX完整编译/PDF逐页图像校验仍未成功运行；原图源的几何忠实、全部数学结论和授权仍需独立核实。

@@ -42,3 +42,7 @@
 ## 2026-10-29｜PR #5 书后挑战题参考解答压缩
 
 旧 PR #5 `chapters/solutions.tex` 的27份活跃 `\\input` 分片已无损合订为单独 `chapters/solutions.tex`（包括15份TikZ定义和12份解答正文），从第11章后按原书顺序正式接入主稿。第9章参考解答内部仍唯一引用原图稿 `figures/solutions-s9-figures-round29.tex`，该源必须独立保留且原Git Blob SHA不变。27份旧片段、原27输入driver SHA及额外图源SHA保存在原校验清单，可逆恢复；现有 `qa_verify_figure_merge.py` 追加图形宏完整性、旧driver字节恢复与额外图形SHA检查。旧 28 份活跃源现仅需要两份主稿文件；真正逐题推导的数学终审、图形原著对照、XeLaTeX/PDF成品及版权许可仍未完成。
+
+## 2026-10-29｜第一章 TikZ 二合一：主分支净减1份文件
+
+原 `figures/ch01-diagrams.tex` 与 `figures/ch01-details.tex` 均仅为可编辑图形宏定义。现将后者**原字节完整封存**进已有 `figures/ch01-diagrams.tex`，删除独立 `ch01-details.tex`，并移除第1章的重复图形 `\\input`。全书仍由 `main.tex` 仅加载一次第一章图形总稿。原两份已跟踪文件SHA（旧主图 `61bc6d1e…` 与旧细节图 `08978330…`），以及细节图内部两轮历史Git源SHA，已写入原QA来源清单和可逆检验；28个宏定义保持原有顺序与代码，无新增数学改写。相比合并前 `main` **真正净减1份TeX文件**。旧 PR #5 的官方 ElegantBook 类/官方构建脚本与当前项目本地仿制类不兼容，不能在未经真实构建核验时直接替换；其 `repage_index.py` 依赖已删的 `index-part*.tex`，也未贸然导入。独立未引用的历史图稿仍需逐图对照，不能假称出版级准确。
