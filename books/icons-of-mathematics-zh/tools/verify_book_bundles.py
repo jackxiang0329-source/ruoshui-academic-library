@@ -46,6 +46,34 @@ def recover(name: str) -> str:
     raise KeyError(name)
 
 
+
+def verify_markdown_history_archive() -> int:
+    """Recover exactly the three old QA Markdown Git blobs from one readable file."""
+    path = ROOT / "qa/historical-qa-and-build.md"
+    raw = path.read_bytes()
+    sources = (
+        ("figure-audit-rounds-1-6.md", "04fa10ea2307dbd6d49d1e3c10ad138a1f3bb7a8", 59872),
+        ("private-build-handoff.md", "fef28d65e5651d1ef8a681030b27a328151a43a7", 4729),
+        ("publication-editorial-audit.md", "3f821646859e6d6b0cf2438a8b18be30060ab75f", 10857),
+    )
+    assert raw.count(b"<!-- ICONS_MD_BEGIN ") == len(sources)
+    assert raw.count(b"<!-- ICONS_MD_END ") == len(sources)
+    cursor = 0
+    for name, sha, nbytes in sources:
+        begin = f"<!-- ICONS_MD_BEGIN name={name} sha={sha} bytes={nbytes} -->\n".encode("utf-8")
+        at = raw.index(begin, cursor)
+        start = at + len(begin)
+        original = raw[start:start + nbytes]
+        end = f"\n<!-- ICONS_MD_END name={name} -->".encode("utf-8")
+        assert len(original) == nbytes and raw[start+nbytes:start+nbytes+len(end)] == end, name
+        restored_sha = hashlib.sha1(
+            b"blob " + str(len(original)).encode("ascii") + b"\0" + original
+        ).hexdigest()
+        assert restored_sha == sha, (name, sha, restored_sha)
+        assert not (ROOT / "qa" / name).exists(), ("stale QA report", name)
+        cursor = start + nbytes + len(end)
+    return len(sources)
+
 def verify() -> int:
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     front = r"\input{chapters/frontmatter-combined}"
@@ -69,6 +97,7 @@ def verify() -> int:
             recover(old)
             checked += 1
     assert checked == 5
+    assert verify_markdown_history_archive() == 3
     index = (ROOT / "backmatter/index-zh.tex")
     assert index.is_file()
     assert r"\input{backmatter/index-zh}" in recover("backmatter/source-index.tex")

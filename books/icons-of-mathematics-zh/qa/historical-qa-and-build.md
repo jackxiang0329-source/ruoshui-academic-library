@@ -1,3 +1,10 @@
+# 《数学图标》图像审校、出版审校与私有构建记录合订
+
+> 2026-10-29：三份历史质检与构建交接 Markdown 原文按源文件顺序完整封存。各段保留原 Git Blob SHA-1 和原始 UTF-8 字节长度；`tools/verify_book_bundles.py` 负责逐字节恢复核验。编译环境交接说明仍可按下方小节阅读；合订不代表数学、图像授权或 PDF 终验收通过。
+
+## figure-audit-rounds-1-6
+
+<!-- ICONS_MD_BEGIN name=figure-audit-rounds-1-6.md sha=04fa10ea2307dbd6d49d1e3c10ad138a1f3bb7a8 bytes=59872 -->
 # 《数学图标》481组原图六批质检归档
 
 本文件按原轮次无删节合订历史质检报告。各段保留原报告全文及 Git 历史路径；合订不是新增数学证明、插图版权或整书 PDF 出版验收。
@@ -630,3 +637,144 @@
 3. 用户指定的**官方ElegantBook 4.7**尚未迁移为真实完整官方模板。XeLaTeX三轮、整书图片验证`tools/verify_figures.py`（需要481组实在PNG）、目录/索引准确页码、独立ZIP复编及GitHub Actions可靠成功日志均未完成。
 4. **六批源图裁切专项已经按计划完成**，下一工作应转为“真实图片资产的合规提取和嵌入 → XeLaTeX编译 → 对正式PDF逐页对照原书 → 修改图中文字/图注/排版 → 终版验收”。如果未真正执行这些环节，不应承诺“可出版PDF”或假称“全部图片已交付”。
 5. 本轮只提交私有GitHub中的裁切Python代码、静态审查工具与Markdown台账。十张内部临时联系表、原著PDF及PNG未经用户明确要求均未作为交付文件。
+
+<!-- ICONS_MD_END name=figure-audit-rounds-1-6.md -->
+
+## private-build-handoff
+
+<!-- ICONS_MD_BEGIN name=private-build-handoff.md sha=fef28d65e5651d1ef8a681030b27a328151a43a7 bytes=4729 -->
+# 《数学图标》六批裁切质检后的正式构建交接
+
+更新：2026-10-23。源码位置：私有仓库 \`jackxiang0329-source/math_tran\` 的 \`books/icons-of-mathematics-zh/\`。
+
+## 已经真实提交的机制
+
+- **官方ElegantBook 4.7**：\`elegantbook.cls\`已换成用户2026-10-22上传 \`elegantbook.zip\` 中的官方类，Git blob **\`ad8bb9ce1d0669c8846cc90708901b823aedb72e\`**，与官方ElegantLaTeX/ElegantBook当前默认分支相同；保留LPPL许可文件\`ELEGANTBOOK-LICENSE.txt\`。主文件使用 \`lang=cn,chinesefont=nofont,scheme=chinese\`，在XeLaTeX中指定Noto CJK。
+- **严格缺图失败**：主文件两个插图命令（正文、解答）均在缺PNG时触发\`\\PackageError\`，禁止原先“全部跳过插图但生成PDF”的假成功行为。\`tools/verify_figures.py\`仍对缺481张PNG直接失败，不予绕过。
+- **本书原PDF唯一校验值**：2026-10-23直接计算用户347页源PDF：SHA-256 \`ad4b1c374a8e47676c1e4c73338dea076d72761c21b4003c5bb4f544119a2473\`。其他版本、其他分页的原书不得无校验地覆盖。
+- **图像私有流水线**：\`tools/prepare_private_figures.py\`读取合法持有的347页PDF和本书已核验的481组坐标，临时生成481幅PNG及\`source_manifest.json\`；不覆盖已有图源。\`tools/verify_figures.py\`检查源码引用及PNG，\`tools/verify_private_manifest.py\`复验481张图片的原PDF SHA-256、图号、坐标、尺寸和逐张哈希。
+- **GitHub手动构建**：\`.github/workflows/build-icons-private.yml\`仅在私有仓库的Actions手动运行时执行，下载校验过的原书→提取481图→校验清单→安装官方类所需字体→XeLaTeX三轮→验证A4与实际嵌入图像数→只上传7天的**未终验PDF Artifact**，不自动发布Release或把原PDF写入Git树。普通\`build-pdf.yml\`缺481PNG仍会失败，这是刻意的质量阻断。
+
+## 在GitHub完成一次私有试编的方法
+
+1. 保持仓库Private。打开仓库的 **Releases → Draft a new release**，创建标签 \`icons-original-private\`，上传手中合法持有的同版原书PDF，**附件文件名必须为\`icons-original.pdf\`**；先作为私有仓库内部审校资产，绝不可转成公开仓库。也可改用GitHub仓库Secret \`ICONS_SOURCE_PDF_URL\`，值为具访问授权、可在运行时下载的临时HTTPS签名地址，避免在workflow输入栏明文填链接。二者选一种即可。
+2. 打开 **Actions → Build Icons of Mathematics from private original → Run workflow**。流水线首先对原书执行固定SHA-256检查，避免错误版本的PDF导致481组图片全部错位。无需也不应把原书放进Git提交历史。
+3. 若构建成功，从该运行记录下载 \`icons-of-mathematics-zh-unreviewed-pdf\` Artifact（临时保留7天），其中有PDF、原图来源摘要和三轮编译日志。**它仅是待质检样本，不是正式Release**。再执行逐页数学图证、中文标注与版权、封面目录、浮动图题与页面索引的出版验收。
+4. 若Actions继续出现\`failed\`而作业\`steps=[]\`，说明GitHub并未真正启动shell步骤；此时**不能归因于TeX源码**，须从仓库Actions执行权限/账单/配额/保护规则排查。只有日志明确运行过XeLaTeX、图片校验和PDF检查，才能认定工作流通过。
+
+## 本地仅供独立复现的命令（不产生聊天交付文件）
+
+使用用户私有原书的**实际**磁盘路径：
+
+\`\`\`bash
+cd books/icons-of-mathematics-zh
+python3 -m pip install pymupdf
+python3 tools/audit_figure_clips.py --pdf "/absolute/path/icons-original.pdf"
+python3 tools/prepare_private_figures.py "/absolute/path/icons-original.pdf" \
+    --expect-sha256 ad4b1c374a8e47676c1e4c73338dea076d72761c21b4003c5bb4f544119a2473
+python3 tools/verify_figures.py
+python3 tools/verify_private_manifest.py
+for pass in 1 2 3; do xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex; done
+\`\`\`
+
+如果先抽样检查几个重要图号，使用\`--only 1.1,S14.4,S20.5 --output-dir /tmp/icons-sample\`，输出清单标明\`complete=false\`，**不允许将抽样图片当作完整成书结果**。
+
+## 不得提前宣称完成的事项
+
+- 六批481/481是**原书图像定位、原版裁切与图号**的计划性覆盖；并不是正式中文版PDF中481组已经存在或逐页出版视觉验收通过。
+- 本轮**没有上传481组PNG到Git树**，没有把用户22MB原著PDF上传到仓库Release，**也没有成功运行正式成书工作流**。这需要符合上述步骤的私有PDF输入。
+- 中文图中文字、照片历史材料公开传播授权、索引在中文版实际页码、XeLaTeX三遍与独立复编均须有真实证据。
+
+<!-- ICONS_MD_END name=private-build-handoff.md -->
+
+## publication-editorial-audit
+
+<!-- ICONS_MD_BEGIN name=publication-editorial-audit.md sha=3f821646859e6d6b0cf2438a8b18be30060ab75f bytes=10857 -->
+# 《数学图标》出版编辑与成书润色归档
+
+本文件按原轮次无删节合订历史质检报告。各段保留原报告全文及 Git 历史路径；合订不是新增数学证明、插图版权或整书 PDF 出版验收。
+
+
+---
+
+## publication-round-01
+
+**原始路径**：`qa/publication-editorial-2026-10-23.md`
+
+<!-- source: qa/publication-editorial-2026-10-23.md -->
+
+# 《数学图标》六项出版级源码修订记录（2026-10-23）
+
+工程：私有 GitHub \`jackxiang0329-source/math_tran/books/icons-of-mathematics-zh/\`。权威底本：用户提供347页英文原著PDF；插图裁切以先前六批481组源图核验后的坐标为基线。修改覆盖当前\`main\`分支上的成书源码，不覆盖原著数学图、20章挑战题题库、158道解答。
+
+## 1. 用LaTeX/TikZ原创封面，不采用位图封面
+
+- 新增\`frontmatter/cover-tikz.tex\`，整页为真实LaTeX/TikZ矢量图（深蓝—金色、黄金螺线、星形多边形连线、圆、网格、几何构图）；正文中英文书名和两位原著作者姓名使用原生TeX字体排印，不嵌入AI生成的位图。
+- \`main.tex\` 的旧顶端色块和简单线框改为 \`\\input{frontmatter/cover-tikz}\`。封面独立在\`titlepage\`环境中，适配官方ElegantBook 4.7、A4；封面无内部质检、版本过程词和虚构出版社标记。
+- **实际试编**：在临时测试区以用户权威ElegantBook4.7的同源官方类文件，因测试主机缺TeX Gyre字体而仅在临时类副本上把西文字体替换为Liberation系列（GitHub权威类文件未修改）后，构造独立最小LaTeX封面测试，运行三次XeLaTeX均成功，生成2页A4PDF；首页PDF可检索中英文书名与作者，检测到107个矢量绘图对象。实际逐页渲染发现装饰英文与作者重叠，已将装饰英文删除并移动分隔线，再次三轮试编后无该重叠。
+- **验收边界**：成功的是独立封面小样，不是完整481图版的官方字体成书；字体替代试验不能冒充官方模板运行环境的最终效果。
+
+## 2. 清理全部读者可见TeX稿中的明显草稿语
+
+- 系统检索20章正文、20组挑战题、20章解答、前言、书末索引、作者简介及主文件；仅删除与数学陈述无关的内部交接语，不破坏原著中对初稿、史料的历史性记载，也不删除有学术价值的原著勘误说明。
+- 重点修改：\`solutions/sol17.tex\`去掉“已完成目视校核”及“为了避免仅从图形迭代……”的编辑过程用语，改成清楚证明无限棋盘极大布局的文字；\`solutions/sol19.tex\`删除“与挑战题正文中的勘误说明保持一致”；\`chapters/ch08-challenges.tex\`把“本译稿按……”改成正式学术勘误注释；\`chapters/ch19-challenges.tex\`注明原著负数范围中的不等号应反向，保留必要数学理由；\`backmatter/source-index.tex\`删除“排版稳定后还要……重建索引”等交接句，改为明确告诉读者这里仍列出的是原著页码；\`main.tex\`将“本译稿依据所提供的原著PDF翻译”改为客观的原著信息。
+- 新增\`tools/verify_editorial.py\`：自动检查草稿占位语、非规范连续标点、章节统一题名、全部481图引用与TeX环境配对。已接入\`.github/workflows/check-icons-backmatter.yml\`和专用私有成书工作流。
+- **抽样实证**：本轮对20章+20组挑战题+20章解答及主要书末材料均做了GitHub真实源码层的标记与TeX环境扫描；未再发现该检测名单下的内部稿件过程词。但这不等于已经逐字人工审读十几万字的全部自然语言。
+
+## 3. 数学术语主译名与索引一致
+
+- **rectangular/equilateral hyperbola**：正文/目录首选“直角双曲线”，首次可括注别名“等轴双曲线”；修正前言及二十图标目录旧称；保留原英文版的不同索引词目与页码作为检索对应，不冒充两个不同曲线。
+- **arbelos**：首选“鞋匠刀形”，首次可括注“阿贝洛斯”；修正第14章、解答第4章和术语表中孤立使用“阿贝洛斯形”的不一致问题。
+- **tiling**：第20章章名为“平面铺砌”，已统一二十图标目录、术语表和自动版式章节校验。
+- **aliquot triangle**：对照第6章的三边定比取点构造，将不自然的“等分余量三角形（暂定）”改成说明性译名“定比分割三角形”，首次保留英文术语，避免冒充已被学界统一的译名。此译法仍须由独立数学语言编辑作终审。
+- 其他历史人名、史料题名和原书英文词目保留对照，可在后续人工逐条检查时进一步确认。不能把自动一致性检查描述为354个索引词目均已完成术语学审定。
+
+## 4. 全文中文阅读习惯
+
+- 主文件正文改为两个汉字的段首缩进，段间距收回到零（仅保留弹性），行距提高到1.26；列表收紧段距、避免机械空白，设置段末孤行和数学显示公式后的孤行禁止，增加窄数学公式的紧急调整余量。
+- 书中的中文陈述按“先条件—再推导—后结论”的顺序保留并局部调整；对不等式的正负数取值、数学名词第一次出现和图号所指进行可核验的修正，避免改错数学关系。
+
+## 5. A4出版版式与强制验证
+
+- 使用用户权威基线完全一致的**官方ElegantBook 4.7**；页尺寸A4，内外边距与顶底边距单独设定，正文页眉左侧章节、右侧页码，普通章首页页码置于底部中央。图题字号、字体及上下空白统一，封面不出现页眉/页码。
+- 同步新增\`tools/verify_pdf_layout.py\`：真实完整PDF需A4、至少481个实际嵌图、封面真实矢量对象和可检索中文，并检查三轮XeLaTeX日志、缺字、未定义引用、超出版芯等。可使用\`--print-ready\`更严格阻断印前出版：当本书主题索引仍使用英文原版页码时故意失败，防止将其当作中文版正确索引。
+- 私有构建\`.github/workflows/build-icons-private.yml\`添加版面/语言检查，保持源书SHA-256与图像哈希严格核验；**不发布未终验的正式PDF**。
+
+## 6. 全部源代码已推送GitHub；仍必须诚实保留的终检
+
+- 本轮全部改动均已直接推送现有私有仓库\`main\`：纯TikZ封面、主TeX、修订章节与解答、术语表、索引、英文校对规则、PDF版芯检验工具及Actions接入代码。
+- **未通过或尚未执行**：481组实际PNG仍未存入此仓库、正式源码尚无全481图真实XeLaTeX三轮构建成功日志；章节插图图题仍须对照原著逐条补足读者可理解的说明文字；中文版索引尚未按实际中文页码重建；全书PDF逐页人工校勘（公式越界、注释、空白页、印刷字形、封面及图文对应）尚未完成；图片及原著文字公开传播/出版的许可情况尚未核实。
+- 因此**这次交付的是出版方向的已修改LaTeX源码、自动门禁与真实封面小样检查，不是已经完成印前签字的出版稿**。不能据此声称用户可下载一部已经全部完成终校的正式PDF。
+
+
+---
+
+## publication-round-02
+
+**原始路径**：`qa/publication-polish-2026-10-23.md`
+
+<!-- source: qa/publication-polish-2026-10-23.md -->
+
+# 《数学图标》中文出版规范专项修订记录（2026-10-23）
+
+## 本轮要求及已提交的代码
+
+1. **原生LaTeX/TikZ封面**：保留官方ElegantBook 4.7 + A4 `frontmatter/cover-tikz.tex` 独立源码；加强深海蓝、古金双色学术布局，添加二十章对应的星点圆周刻度和古典几何图案，封面全部文字由XeLaTeX原生排字，**没有外部位图封面**。原有英文书名及两位作者署名保留。
+2. **草稿语与编辑过程残留**：逐个读取第1—20章正文（20）、各章挑战题（20）及书末20章解答（20），按“文字初译、待复核、待终校、TODO、FIXME、占位”等标识进行查找。实查发现并从第1、6章源码注释删除两条过程性叙述；第8章挑战题原文“尚未完成的拿破仑三角形构型”为题意，**必须保留，不能作为草稿误删**。译者必须保留原作者前言中讨论出版历史的“初稿”等正常叙述。
+3. **统一数学术语**：第5章原来“等轴双曲线”统一改为“直角双曲线”；第19章定义处保留“直角双曲线（又称等轴双曲线）”以确保专业同义词准确。其他核心译名依`terminology.md`沿用：塞瓦线、拿破仑三角形、韦恩图、谢尔宾斯基地毯、门格海绵、榻榻米、柯西—施瓦茨不等式等。后续任何译名新改须同时更新章节与术语表。
+4. **中文行文/出版版式**：继续采用A4、官方ElegantBook 4.7，正文两汉字首行缩进、紧凑而清晰的段间距、中文章节目录、统一图号/图题和简洁页眉页脚。严格缺图阻断未取消：任何缺失的原书PNG均触发TeX报错，不允许生成漏图的假PDF。
+5. **新增可重复检查**：`tools/audit_chinese_publication.py`扫描章节、挑战题、解答、前后附文和主文件，静态检测编辑残留、明显禁用术语、非TikZ封面、非A4、非官方4.7、缺图静默忽略、缺少20章及解答引用等；`.github/workflows/check-icons-backmatter.yml`已增加自动质检步骤及相关路径触发条件。
+
+## 检查口径和真实限制
+
+本轮**确实修改了GitHub私有仓库中的TeX源码及检查代码**，不是只提供建议。上面的60个章节/挑战题/解答文件均经过关键词筛查，但关键词筛查不等于全文逐字文学润色或术语逐个数学论证。对没有可靠依据的数学表达式、史料人名或作者原文，没有擅自批量替换。
+
+- 六批481组原著图形裁切已检查完毕，但GitHub的`figures/`目录仍缺原图PNG，中文版PDF无法据此通过最终验收。
+- 目前没有本轮新版**完整481图PDF**的三轮XeLaTeX成功日志、逐页视觉检验、索引中文重分页或发行版权核查证据。GitHub Actions历史常见失败且steps为空；应先核实runner可以启动，再确认真实构建结果。
+- 封面是纯矢量TeX源代码，尚需在对应完整版PDF里目视检查精确中文字形、装饰是否越界及印刷安全边界。尤其封面最终出血要求应由印刷厂依据成品纸张和装订方式确认。
+- 正文文字、数学记号与专业术语的**出版级逐字审校**和独立数学复核仍属下一层验收；本轮静态检查不可替代人工逐页看样。
+
+推荐下一步使用私有工作流`.github/workflows/build-icons-private.yml`取得完整候选PDF，再对A4跨页公式、孤行寡行、图题、图内英文标签、实际图片位置、目录/索引与封面进行逐页印前质检，完成后再标记发行状态。
+
+<!-- ICONS_MD_END name=publication-editorial-audit.md -->
+
