@@ -114,6 +114,120 @@ def check_gap_attestation(directory: Path) -> None:
     assert all(item["status"].startswith("SKIP:") for item in checks)
 
 
+def check_virtual_eight_rounds(directory: Path) -> None:
+    """Keep eight granular archive reports in the actual acceptance inventory."""
+    sample_files(directory)
+    (directory / runner.ARCHIVE_SCRIPT).write_text(
+        "# synthetic audit archive placeholder\\n", encoding="utf-8"
+    )
+    calls = []
+
+    def simulate(argv, **kwargs):
+        calls.append([str(x) for x in argv])
+        return "synthetic success"
+
+    report = {}
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", simulate
+    ):
+        checks = runner.run_python_regressions(report)
+    assert len(checks) == 36, checks  # 28 physical and eight archived
+    assert all(c["status"] == "PASS" for c in checks)
+    observed = [c["file"] for c in checks if c["file"] in runner.ARCHIVED_ROUNDS]
+    assert observed == list(runner.ARCHIVED_ROUNDS), observed
+    assert sum(v[-1] == "--verify-only" for v in calls) == 1
+    assert sum(v[-1] in runner.ARCHIVED_ROUNDS for v in calls) == 8
+
+
+def check_two_archives_report_all_fourteen(directory: Path) -> None:
+    """Synthetic checks must retain 8+6 independently reported QA cases."""
+    sample_files(directory)
+    for archive_name in (runner.ARCHIVE_SCRIPT, runner.SECOND_ARCHIVE_SCRIPT):
+        (directory / archive_name).write_text(
+            "# synthetic archive placeholder\n", encoding="utf-8"
+        )
+    invoked = []
+
+    def simulate(argv, **kwargs):
+        invoked.append([str(x) for x in argv])
+        return "synthetic success"
+
+    report = {}
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", simulate
+    ):
+        checks = runner.run_python_regressions(report)
+    assert len(checks) == 42, checks  # 28 physical + eight + six
+    assert all(c["status"] == "PASS" for c in checks)
+    expected = set(runner.ARCHIVED_ROUNDS) | set(runner.SECOND_ARCHIVED)
+    observed = {c["file"] for c in checks}
+    assert expected <= observed
+    assert sum(v[-1] == "--verify-only" for v in invoked) == 2
+    assert sum(v[-1] in expected for v in invoked) == 14
+    assert "current_check" not in report
+
+
+def check_three_archives_keep_eighteen_cases(directory: Path) -> None:
+    """Three SHA archives remain 18 separately reported tests, not three."""
+    sample_files(directory)
+    for archive_name in (
+        runner.ARCHIVE_SCRIPT, runner.SECOND_ARCHIVE_SCRIPT,
+        runner.THIRD_ARCHIVE_SCRIPT,
+    ):
+        (directory / archive_name).write_text("# synthetic archive\n",
+                                               encoding="utf-8")
+    invoked = []
+
+    def simulate(argv, **kwargs):
+        invoked.append([str(v) for v in argv])
+        return "synthetic success"
+
+    report = {}
+    with patch.object(runner, "QA", directory), patch.object(
+        runner, "command", simulate
+    ):
+        checks = runner.run_python_regressions(report)
+    assert len(checks) == 46, checks  # 28 physical + 8 + 6 + 4
+    assert all(c["status"] == "PASS" for c in checks)
+    expected = (
+        set(runner.ARCHIVED_ROUNDS) |
+        set(runner.SECOND_ARCHIVED) |
+        set(runner.THIRD_ARCHIVED)
+    )
+    assert expected <= {c["file"] for c in checks}
+    assert sum(v[-1] == "--verify-only" for v in invoked) == 3
+    assert sum(v[-1] in expected for v in invoked) == 18
+    assert "current_check" not in report
+
+
+def check_missing_archive_fails_closed(book: Path) -> None:
+    """A missing four-test archive MUST fail even if >=28 tests remain."""
+    directory = book / "qa"
+    directory.mkdir()
+    sample_files(directory)
+    for archive_name in (runner.ARCHIVE_SCRIPT, runner.SECOND_ARCHIVE_SCRIPT):
+        (directory / archive_name).write_text("# synthetic archive\n",
+                                               encoding="utf-8")
+    report = {}
+    with patch.object(runner, "BOOK", book), patch.object(
+        runner, "QA", directory
+    ), patch.object(
+        runner, "command", side_effect=AssertionError("MUST NOT run QA")
+    ):
+        try:
+            runner.run_python_regressions(report)
+        except FileNotFoundError as exc:
+            assert runner.THIRD_ARCHIVE_SCRIPT in str(exc)
+        else:
+            raise AssertionError("missing archived math checks were skipped")
+    assert report["checks"] == [{
+        "file": runner.THIRD_ARCHIVE_SCRIPT,
+        "status": "FAIL: missing archive",
+        "message": "missing required original-source QA archives: " +
+                   runner.THIRD_ARCHIVE_SCRIPT,
+    }], report["checks"]
+
+
 def main() -> None:
     with TemporaryDirectory(prefix="slinko_acceptance_runner_tests_") as tmp:
         directory = Path(tmp)
@@ -121,6 +235,14 @@ def main() -> None:
         check_syntax_failure(directory)
         check_success(directory)
         check_gap_attestation(directory)
+    with TemporaryDirectory(prefix="slinko_archive_reporting_tests_") as tmp:
+        check_virtual_eight_rounds(Path(tmp))
+    with TemporaryDirectory(prefix="slinko_two_archive_tests_") as tmp:
+        check_two_archives_report_all_fourteen(Path(tmp))
+    with TemporaryDirectory(prefix="slinko_three_archive_tests_") as tmp:
+        check_three_archives_keep_eighteen_cases(Path(tmp))
+    with TemporaryDirectory(prefix="slinko_missing_archive_tests_") as tmp:
+        check_missing_archive_fails_closed(Path(tmp))
     print("Acceptance runner report persistence selftest: PASS (synthetic scenarios)")
 
 

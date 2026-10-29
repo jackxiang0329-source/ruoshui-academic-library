@@ -65,3 +65,20 @@ GitHub项目现仍未把481张PNG二进制图源保存至Git树；严格图像�
 - 将 `chapters/preface.tex` 与 `chapters/icons-index.tex` 连续合为 `chapters/frontmatter-combined.tex`；将 `backmatter/references.tex`、`backmatter/source-index.tex` 和 `backmatter/about-authors.tex` 连续合为 `backmatter/book-endmatter-combined.tex`。本书TeX **33→30份**；主入口30→27处 `\\input`。
 - 旧5份源码的原始UTF-8字节、Git Blob SHA与顺序按注释段逐字保留，可由 `python3 tools/verify_book_bundles.py` 完整恢复并复算SHA。参考文献160条、双语词目354条的原始源审计仍由现有 `tools/verify_backmatter.py` 执行。
 - 单独的 `backmatter/index-zh.tex`（354项）和英文原版 `source-index-original.tex` 均保留，正式中文版索引页码仍需另行编排。20章、158道挑战题和481组图像引用不动；三轮XeLaTeX、原图审计、索引分页与公开版权许可未由本次归并验收。
+
+
+## 2026-10-29：四项独立出版源码/索引/图片溯源QA可逆合并
+
+将旧 `tools/audit_chinese_publication.py`、`tools/verify_backmatter.py`、`tools/verify_editorial.py`、`tools/verify_private_manifest.py` 四份单独质检脚本完整原文归并至 `tools/verify_source_archive.py`，物理文件 **4→1，净减3**。每份原源码以原Git Blob SHA-1、UTF-8字节大小及全文留存；执行入口先进行SHA与语法核验，再按旧文件名在独立Python进程中运行各原检查，保留源文件相邻模块导入和原有非零失败退出状态。
+
+原 `tools/verify_book_bundles.py`、`tools/extract_figures.py`、`tools/verify_figures.py` 仍是实体文件，未被误删；481张原书图像的私有提取、原PDF授权和SHA校验未放宽。书末材料工作流继续分开执行出版语言、源码、文献/索引三项；私有构建仍独立执行图片manifest与正式编辑检查。
+
+```sh
+python3 tools/verify_source_archive.py --verify-only
+python3 tools/verify_source_archive.py verify_editorial.py
+python3 tools/verify_source_archive.py verify_backmatter.py
+# 下面必须已取得/校验481张真实原图和manifest：
+python3 tools/verify_source_archive.py verify_private_manifest.py
+```
+
+这项仅是源码与自动质量检查的整理，不表示已有新的GitHub Actions成功作业，更不能代替原书图像著作权确认、完整数学论证、中文分页索引和最终PDF逐页审核。

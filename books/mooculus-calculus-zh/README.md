@@ -45,7 +45,7 @@ GitHub Actions 每次改动源码自动编译，生成 PDF 作为可下载的 **
 - 修复 6.1 节嵌套根式例题零点导数、7.1 节弧度制错误示例，补充多个习题的原始定义域。
 - 删除第 8 章图 8.1—8.4 在 PDF 中重复出现的“图 8.x”标题前缀。
 - 临时验证工程独立运行 81 项检查、前三轮历史检查回归通过，XeLaTeX 两遍产出稳定 144 页 A4；GitHub Actions 负责远程成品 PDF Artifact。
-- 第 3 轮记录见 [第3轮严格质检报告.md](qa/qa-history-combined.md#strict-round-3)，可运行 `python3 qa_math_round3.py` 检验核心公式子集；下轮继续原版第 73—96 页。
+- 第 3 轮记录见 [第3轮严格质检报告.md](qa/qa-history-combined.md#strict-round-3)，可运行 `python3 qa_math_rounds.py 3` 检验核心公式子集；下轮继续原版第 73—96 页。
 
 ### CI 字体兼容（第3轮）
 GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 fontspec 字体找不到的错误；已把字体适配版 `elegantbook.cls` 的西文主字体设置为 `Liberation Serif`，无衬线字体为 `Liberation Sans`。CI 预装步骤安装 `fonts-liberation`；官方未改动类文件继续保留。本地临时复编 144 页 A4，等待 Actions 重新确认。
@@ -56,7 +56,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 ## 严格质检第 4/6 轮（原始成品 PDF 第 73—96 页）
 - 第 8.3、9.2、10.2、10.3 节四幅插图改为可编辑中文 TikZ，去除英文残留；第 9 章图题移除重复旧图号，并校正圆柱半径示意。
 - 中值定理应用补充连续性、可导性假设；第 11.2 节欧拉迭代题逐步舍入的正确值为 **2.31**，原书完整精度计算为 **2.30**。
-- 可复核脚本：`python3 qa_math_round4.py`；逐项说明：[第4轮严格质检报告.md](qa/qa-history-combined.md#strict-round-4)。
+- 可复核脚本：`python3 qa_math_rounds.py 4`；逐项说明：[第4轮严格质检报告.md](qa/qa-history-combined.md#strict-round-4)。
 - 因段落与图形重排，当前合订稿为 **143 页 A4**（原本单独占据一页的第 10.3 节最后一道题已回流）。**第 5、6 轮仍以最初 144 页 PDF 的固定页码为锚点。**
 - 所有修改只在 GitHub 保存可编辑源码，PDF 由 GitHub Actions 作为构建 Artifact 提供，不重复提交压缩包或 PDF。
 
@@ -94,9 +94,32 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 
 ## 2026-10-29：读者版书末校勘和索引无损合订
 
-原 `chapters/errata_final6.tex` 与 `chapters/index_zh.tex` 连续合入 `chapters/reader-backmatter-combined.tex`，原书和译稿的校勘条目、中文术语与原著页码保持不变。两份原Git Blob SHA及原始UTF-8字节均被注释标记保存；全书TeX由29降至28，主稿TeX调用20降至19。`python3 qa_reader_backmatter_archive.py` 复算历史SHA和顺序；原 `qa_editorial.py`、`qa_remaining_6_final.py`、`qa_math_round6.py` 改用归档复原原始片段，仍保留原有数学与出版语言检查。习题覆盖表保持QA专用，不进入读者版PDF。完整Python/LaTeX/PDF尚需后续验收。
+原 `chapters/errata_final6.tex` 与 `chapters/index_zh.tex` 连续合入 `chapters/reader-backmatter-combined.tex`，原书和译稿的校勘条目、中文术语与原著页码保持不变。两份原Git Blob SHA及原始UTF-8字节均被注释标记保存；全书TeX由29降至28，主稿TeX调用20降至19。`python3 qa_reader_backmatter_archive.py` 复算历史SHA和顺序；原 `qa_editorial.py`、目前通过 `qa_remaining_archive.py qa_remaining_6_final.py` 执行的历史全书终检、`qa_math_round6.py` 均可复原归档片段，仍保留原有数学与出版语言检查。习题覆盖表保持QA专用，不进入读者版PDF。完整Python/LaTeX/PDF尚需后续验收。
 
 
 ## 2026-10-29：全部历史四组校订记录无损合订
 
 严格质检六轮、剩余六轮、六轮后专项复检、成书润色等四份已有阶段合订，现再次无损归并于 [统一原始QA记录](qa/qa-history-combined.md)。每份旧Markdown原始Git Blob SHA和全部字节均保留，可从归档精确恢复，旧锚点如 `#strict-round-1`、`#publication-polish-05` 继续可访问。编辑质检入口 `qa_editorial.py` 新增独立SHA与来源顺序检查。**本书并未因删文件而改变数学公式、译文、封面、PDF或出版质量结论。**
+
+
+## 2026-10-29：六轮 Python 数学质检程序合订
+
+将原 `qa_math_round1.py` 至 `qa_math_round6.py` 的全部原始源码逐字归档至 `qa_math_rounds.py`；运行 `python3 qa_math_rounds.py --verify-only` 可复核每份历史原始 Git Blob SHA-1／字节长度。运行 `python3 qa_math_rounds.py` 执行全部六轮，或 `python3 qa_math_rounds.py 3` 单独运行第三轮。独立数学断言未删减，工作流改用新入口；原文件及版本可从 Git 历史恢复。此源代码整理**不代表全书数学、XeLaTeX 或 PDF 出版验收通过**。
+
+
+## 2026-10-29 六轮后3份专项数学回归归档
+
+原 `qa_math_post6.py`（定义域、相关变化率和极值）、`qa_math_post6_round2.py`（第8.1节49道极限题）、`qa_math_post6_round3.py`（第10章31道牛顿/Euler/中值定理相关题）已逐字归并至 `qa_math_post6_archive.py`（3→1）。所有旧源码、Git blob SHA-1、UTF-8长度保留，提供原文件名定点执行，每项在隔离 Python 子进程中运行、保留原 `__file__` 与工作目录。可运行 `python3 qa_math_post6_archive.py --verify-only` 检验源档，或运行 `python3 qa_math_post6_archive.py` 执行三份原数学检查，亦可附 `qa_math_post6_round2.py` 仅执行49题极限。GitHub Actions工作流仍单独区分三项检查和失败步骤，不削弱原有答案、数学、PDF门禁；仍需真实运行成功和三遍 XeLaTeX、PDF逐页核验，未获得日志时不得宣称验收通过。
+
+
+## 2026-10-29 第11—15章及全书终检六份 Python QA 无损整理
+
+历史 `qa_remaining_1_ch11.py` 至 `qa_remaining_5_ch15.py` 和 `qa_remaining_6_final.py` 六份原始数学、源稿与全书出版语言检查已原样归入 `qa_remaining_archive.py`，**6→1，减少5个仓库物理文件**。每份源码、历史Git blob SHA-1与UTF-8字节大小保留，执行前逐一核验。原末项检查会断言六份历史脚本都确实存在；为不改变这项断言，运行器只在执行期间用完全一致的原始字节临时恢复六个旧脚本，逐项启动独立Python进程，并在结束或检查抛异常时删除自己创建的临时文件。若同名文件已存在但内容不同，立即失败，不会覆盖或删除它。若机器被强制终止，可能留下临时恢复文件，应在独立检出目录运行。
+
+```sh
+python3 qa_remaining_archive.py --verify-only
+python3 qa_remaining_archive.py
+python3 qa_remaining_archive.py qa_remaining_6_final.py
+```
+
+主构建工作流依旧逐项运行六个旧名代表的测试；书末材料专项工作流只运行全书终检，保留分项失败语义。完整数学、译本全书XeLaTeX三轮和PDF页图终验须依靠真实成功运行日志，不能由SHA检查替代。

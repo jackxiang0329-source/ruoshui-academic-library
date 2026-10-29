@@ -28,3 +28,10 @@
 ### 2026-10-27：章节文件统一
 
 第 3 章正文已归并至 `chapters/ch03.tex`（原3个分节）；第 4 章正文与提示归并至 `chapters/ch04.tex`（原5个分节），两章独立的 `ch03-exercises.tex` 和 `ch04-exercises.tex` 继续保留以兼容逐题编辑质检。整书 `qa/verify_whole_book.py` 的章节识别同时兼容 `chXX.tex` 和旧 `chXX-*.tex`，源文件均保留原分节标记。
+
+
+## 2026-10-29：Python 章节质检脚本无损归并
+
+历史 `qa/verify_ch01_ch02_editorial.py` 至 `qa/verify_whole_book.py` 的12份章节/全书 QA 程序，已原样归入 `qa/verify_chapters_archive.py`（12→1）。每份原始 Git Blob SHA-1 和 UTF-8 字节数均独立保存和核对；执行时使用独立 Python 解释器，复原旧路径和 `source_fragments.py` 导入目录，原数学及语言断言未删改。原 `qa/source_fragments.py` 工具仍保持为独立文件。
+
+使用 `python3 qa/verify_chapters_archive.py --verify-only` 核验十二份归档，`python3 qa/verify_chapters_archive.py` 顺序执行全部，或 `python3 qa/verify_chapters_archive.py verify_ch03.py` 单独执行原第3章检查。GitHub Actions 对原有每一个章节专项入口逐项改向统一脚本，仍保留原执行次序。此前文档出现的旧文件名可从 Git 历史恢复。没有更动书籍正文、图形或数学条件，实际远端 Python/LaTeX/PDF 验收仍须后续成功日志证明。

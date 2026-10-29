@@ -10,16 +10,13 @@ on:
       - 'books/icons-of-mathematics-zh/frontmatter/**'
       - 'books/icons-of-mathematics-zh/chapters/**'
       - 'books/icons-of-mathematics-zh/terminology.md'
-      - 'books/icons-of-mathematics-zh/tools/verify_editorial.py'
+      - 'books/icons-of-mathematics-zh/tools/verify_source_archive.py'
       - 'books/icons-of-mathematics-zh/tools/verify_pdf_layout.py'
-      - 'books/icons-of-mathematics-zh/tools/verify_backmatter.py'
       - 'books/icons-of-mathematics-zh/tools/verify_book_bundles.py'
       - 'books/icons-of-mathematics-zh/tools/extract_figures.py'
       - 'books/icons-of-mathematics-zh/tools/prepare_private_figures.py'
-      - 'books/icons-of-mathematics-zh/tools/verify_private_manifest.py'
       - 'books/icons-of-mathematics-zh/elegantbook.cls'
       - 'books/icons-of-mathematics-zh/tools/audit_figure_clips.py'
-      - 'books/icons-of-mathematics-zh/tools/audit_chinese_publication.py'
       - 'books/icons-of-mathematics-zh/frontmatter/**'
       - 'books/icons-of-mathematics-zh/chapters/**'
       - 'books/icons-of-mathematics-zh/terminology.md'
@@ -32,16 +29,13 @@ on:
       - 'books/icons-of-mathematics-zh/frontmatter/**'
       - 'books/icons-of-mathematics-zh/chapters/**'
       - 'books/icons-of-mathematics-zh/terminology.md'
-      - 'books/icons-of-mathematics-zh/tools/verify_editorial.py'
+      - 'books/icons-of-mathematics-zh/tools/verify_source_archive.py'
       - 'books/icons-of-mathematics-zh/tools/verify_pdf_layout.py'
-      - 'books/icons-of-mathematics-zh/tools/verify_backmatter.py'
       - 'books/icons-of-mathematics-zh/tools/verify_book_bundles.py'
       - 'books/icons-of-mathematics-zh/tools/extract_figures.py'
       - 'books/icons-of-mathematics-zh/tools/prepare_private_figures.py'
-      - 'books/icons-of-mathematics-zh/tools/verify_private_manifest.py'
       - 'books/icons-of-mathematics-zh/elegantbook.cls'
       - 'books/icons-of-mathematics-zh/tools/audit_figure_clips.py'
-      - 'books/icons-of-mathematics-zh/tools/audit_chinese_publication.py'
       - 'books/icons-of-mathematics-zh/frontmatter/**'
       - 'books/icons-of-mathematics-zh/chapters/**'
       - 'books/icons-of-mathematics-zh/terminology.md'
@@ -57,7 +51,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Syntax-check private source extraction pipeline
-        run: python3 -m py_compile books/icons-of-mathematics-zh/tools/prepare_private_figures.py books/icons-of-mathematics-zh/tools/verify_private_manifest.py books/icons-of-mathematics-zh/tools/verify_editorial.py books/icons-of-mathematics-zh/tools/verify_pdf_layout.py
+        run: python3 -m py_compile books/icons-of-mathematics-zh/tools/prepare_private_figures.py books/icons-of-mathematics-zh/tools/verify_source_archive.py books/icons-of-mathematics-zh/tools/verify_pdf_layout.py
+      - name: Verify all four historical Icons QA scripts (hash and syntax)
+        run: python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py --verify-only
       - name: Enforce official ElegantBook 4.7 from user-provided ZIP
         shell: bash
         run: |
@@ -70,13 +66,13 @@ jobs:
           print('Official ElegantBook 4.7 bytes verified')
           PY
       - name: Verify publication language, chapter headings, all 481 references and TeX environment balance
-        run: python3 books/icons-of-mathematics-zh/tools/verify_editorial.py
+        run: python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py verify_editorial.py
       - name: Inspect all Chinese publishing sources and TikZ cover
-        run: python3 books/icons-of-mathematics-zh/tools/audit_chinese_publication.py
+        run: python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py audit_chinese_publication.py
       - name: Verify five original TeX Git blobs and reversible bundles
         run: python3 books/icons-of-mathematics-zh/tools/verify_book_bundles.py
       - name: Check 160 references, 354 bilingual index records, 158 solution IDs
-        run: python3 books/icons-of-mathematics-zh/tools/verify_backmatter.py
+        run: python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py verify_backmatter.py
       - name: Verify reviewed body figure rounds 1 and 2 (91 + 75 maps)
         run: |
           python3 books/icons-of-mathematics-zh/tools/audit_figure_clips.py --round 1
