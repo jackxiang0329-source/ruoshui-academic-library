@@ -94,7 +94,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 
 ## 2026-10-29：读者版书末校勘和索引无损合订
 
-原 `chapters/errata_final6.tex` 与 `chapters/index_zh.tex` 连续合入 `chapters/reader-backmatter-combined.tex`，原书和译稿的校勘条目、中文术语与原著页码保持不变。两份原Git Blob SHA及原始UTF-8字节均被注释标记保存；全书TeX由29降至28，主稿TeX调用20降至19。`python3 qa_reader_backmatter_archive.py` 复算历史SHA和顺序；原 `qa_editorial.py`、`qa_remaining_6_final.py`、`qa_math_round6.py` 改用归档复原原始片段，仍保留原有数学与出版语言检查。习题覆盖表保持QA专用，不进入读者版PDF。完整Python/LaTeX/PDF尚需后续验收。
+原 `chapters/errata_final6.tex` 与 `chapters/index_zh.tex` 连续合入 `chapters/reader-backmatter-combined.tex`，原书和译稿的校勘条目、中文术语与原著页码保持不变。两份原Git Blob SHA及原始UTF-8字节均被注释标记保存；全书TeX由29降至28，主稿TeX调用20降至19。`python3 qa_reader_backmatter_archive.py` 复算历史SHA和顺序；原 `qa_editorial.py`、目前通过 `qa_remaining_archive.py qa_remaining_6_final.py` 执行的历史全书终检、`qa_math_round6.py` 均可复原归档片段，仍保留原有数学与出版语言检查。习题覆盖表保持QA专用，不进入读者版PDF。完整Python/LaTeX/PDF尚需后续验收。
 
 
 ## 2026-10-29：全部历史四组校订记录无损合订
@@ -110,3 +110,16 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 ## 2026-10-29 六轮后3份专项数学回归归档
 
 原 `qa_math_post6.py`（定义域、相关变化率和极值）、`qa_math_post6_round2.py`（第8.1节49道极限题）、`qa_math_post6_round3.py`（第10章31道牛顿/Euler/中值定理相关题）已逐字归并至 `qa_math_post6_archive.py`（3→1）。所有旧源码、Git blob SHA-1、UTF-8长度保留，提供原文件名定点执行，每项在隔离 Python 子进程中运行、保留原 `__file__` 与工作目录。可运行 `python3 qa_math_post6_archive.py --verify-only` 检验源档，或运行 `python3 qa_math_post6_archive.py` 执行三份原数学检查，亦可附 `qa_math_post6_round2.py` 仅执行49题极限。GitHub Actions工作流仍单独区分三项检查和失败步骤，不削弱原有答案、数学、PDF门禁；仍需真实运行成功和三遍 XeLaTeX、PDF逐页核验，未获得日志时不得宣称验收通过。
+
+
+## 2026-10-29 第11—15章及全书终检六份 Python QA 无损整理
+
+历史 `qa_remaining_1_ch11.py` 至 `qa_remaining_5_ch15.py` 和 `qa_remaining_6_final.py` 六份原始数学、源稿与全书出版语言检查已原样归入 `qa_remaining_archive.py`，**6→1，减少5个仓库物理文件**。每份源码、历史Git blob SHA-1与UTF-8字节大小保留，执行前逐一核验。原末项检查会断言六份历史脚本都确实存在；为不改变这项断言，运行器只在执行期间用完全一致的原始字节临时恢复六个旧脚本，逐项启动独立Python进程，并在结束或检查抛异常时删除自己创建的临时文件。若同名文件已存在但内容不同，立即失败，不会覆盖或删除它。若机器被强制终止，可能留下临时恢复文件，应在独立检出目录运行。
+
+```sh
+python3 qa_remaining_archive.py --verify-only
+python3 qa_remaining_archive.py
+python3 qa_remaining_archive.py qa_remaining_6_final.py
+```
+
+主构建工作流依旧逐项运行六个旧名代表的测试；书末材料专项工作流只运行全书终检，保留分项失败语义。完整数学、译本全书XeLaTeX三轮和PDF页图终验须依靠真实成功运行日志，不能由SHA检查替代。
