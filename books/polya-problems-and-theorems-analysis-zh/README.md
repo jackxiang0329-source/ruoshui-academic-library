@@ -32,3 +32,10 @@
 ## 2026-10-28：双册卷首无损合订（待审核）
 
 第一册与第二册各将内容提要、译者前言、原书前言3份源稿归为本册 `chapters/frontmatter-combined.tex`；每册3→1，本书**43→39份TeX（净减4）**。6段历史源完整保留原字节和Git Blob SHA，并接入既有 `qa_verify_consolidation.py` 核验三个独立版本的输入图。题干、解答、图片、索引、封面均未修改。完整XeLaTeX编译、PDF页审和数学终审仍未验收。
+
+
+## 2026-10-29：合订本卷首三份原稿再无损合并
+
+- 合订本 `chapters/frontmatter.tex`、`chapters/translator.tex`、`chapters/preface.tex` 按原排版顺序 **3→1** 合入 `合订本/chapters/frontmatter-combined.tex`；其 Git Blob SHA 和原始 UTF-8 字节数（4561 / 4647 / 3342）逐段保留。
+- `合订本/content_all.tex` 主稿入口 **23→21**；`qa_consolidation_manifest.json` 的旧两册六段归档不动，追加合订本三段记录；`qa_verify_consolidation.py` 同时检查三种版本 **9/9** 份历史卷首源码的 SHA 与源文件清除。
+- 第一册、第二册仍维持自己的前言、章节和排版入口；合订本第I—IX章题目、解答、索引均不改变。本书 TeX **39→37**，全仓 TeX **578→576**，只做源码无损整合，不视作实际XeLaTeX/PDF/数学逐题验收。原有版权与出版限制继续有效。

@@ -39,9 +39,9 @@ def check_sections(group: str, detail: dict) -> None:
         assert not old.exists(), f"Old fragment still present: {old}"
 
 def check_frontmatter() -> None:
-    """Validate six archived original Git blobs and original order."""
+    """Validate nine archived original Git blobs across all three editions."""
     archives = M["frontmatter_archives"]
-    assert len(archives) == 2
+    assert len(archives) == 3
     for group in archives:
         target = source_path(group["path"])
         assert target.is_file(), f"Missing archive: {target}"
@@ -59,6 +59,8 @@ def check_frontmatter() -> None:
             b = data.find(end, a)
             assert b >= a, (target, name, "truncated")
             assert blob_sha(data[a:b]) == sha, (target, name, "source changed")
+            if "size" in source:
+                assert len(data[a:b]) == source["size"], (target, name, "byte length changed")
             assert not (target.parent / name).exists(), (target, name, "obsolete file")
             cursor = b + len(end)
 
@@ -87,7 +89,10 @@ def main() -> None:
         assert canonical.is_file(), f"Missing canonical source: {canonical}"
         if not canonical.stem.endswith("_sections"):
             assert blob_sha(canonical.read_bytes()) == item["original_sha"], item["path"]
-    refs_all = check_driver("合订本", 23)
+    refs_all = check_driver("合订本", 21)
+    assert refs_all[0] == "chapters/frontmatter-combined.tex", refs_all[0]
+    for old in ("frontmatter", "translator", "preface"):
+        assert f"chapters/{old}.tex" not in refs_all, old
     refs_one = check_driver("第一册", 8)
     refs_two = check_driver("第二册", 14)
     for topic in ("p1", "p2", "p3"):
@@ -102,7 +107,7 @@ def main() -> None:
         assert old not in driver_refs, f"Deleted fragment still imported: {old}"
     print("PASS: 41 source fragments in 9 consolidated files, 22 duplicated copies removed;")
     print("      all three edition import graphs resolve; original Git blob SHA-1 verified.")
-    print("PASS: six original volume frontmatter Git blobs verified.")
+    print("PASS: nine original frontmatter Git blobs across three editions verified.")
     print("LIMIT: XeLaTeX and PDF page-by-page review are NOT covered.")
 
 if __name__ == "__main__":
