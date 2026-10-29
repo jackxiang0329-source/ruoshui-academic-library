@@ -2,11 +2,14 @@
 """Remaining 6/6: whole-book cross-file final pass, not a proof of 612 solutions."""
 from pathlib import Path
 import re
+from qa_reader_backmatter_archive import original_text, verify
+
+verify()
 base=Path(__file__).resolve().parent
 chap=base/"chapters"
 main=(base/"main.tex").read_text(encoding="utf-8")
 cover=(base/"front_cover.tex").read_text(encoding="utf-8")
-errata=(chap/"errata_final6.tex").read_text(encoding="utf-8")
+errata=original_text("chapters/errata_final6.tex")
 workflow=Path(".github/workflows/mooculus-zh-latex.yml")
 book_inputs=re.findall(r"\\input\{chapters/(ch\d\d_[^}]+)\}",main)
 assert len(book_inputs)==16 and [int(v[2:4]) for v in book_inputs]==list(range(16))
@@ -15,7 +18,7 @@ group_names=["answers_00_15"]
 assert all(main.count(r"\input{chapters/"+name+"}")==1 for name in group_names)
 assert [main.index(r"\input{chapters/"+name+"}") for name in group_names]==sorted(
     main.index(r"\input{chapters/"+name+"}") for name in group_names)
-assert r"\input{chapters/errata_final6}" in main
+assert r"\input{chapters/reader-backmatter-combined}" in main
 assert "书末“校勘记”" in main and r"\chapter*{校勘记}" in errata
 assert r"\begin{tikzpicture}" in cover and r"\begin{titlepage}" in cover
 sections=[sec for name in book_inputs for sec in re.findall(
@@ -51,7 +54,7 @@ for i,match in enumerate(headers):
     body=all_answers[match.end():headers[i+1].start() if i+1<len(headers) else len(all_answers)]
     assert count_top_level_items(body)==expected_counts[i],(sections[i],expected_counts[i])
 # Sources and included asset path checking, including original figure 12.5/12.6.
-active=[main]+[(chap/(n+".tex")).read_text(encoding="utf-8") for n in book_inputs+group_names+["errata_final6"]]
+active=[main]+[(chap/(n+".tex")).read_text(encoding="utf-8") for n in book_inputs+group_names+["reader-backmatter-combined"]]
 found=0
 for t in active:
     for name in re.findall(r"\\figure(?:tex)?here(?:\[[^\]]*\])?\{([^}]+)\}",t):

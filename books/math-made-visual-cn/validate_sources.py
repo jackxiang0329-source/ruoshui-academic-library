@@ -10,6 +10,9 @@ from collections import Counter
 from pathlib import Path
 import re
 import sys
+from qa_backmatter_archive import original_text, verify
+
+verify()
 
 root = Path(__file__).resolve().parent
 errors: list[str] = []
@@ -18,8 +21,7 @@ inputs = re.findall(r"\\input\{([^}]+)\}", main)
 expected = (
     ["chapters/intro"]
     + [f"chapters/ch{n:02d}" for n in range(1, 21)]
-    + ["chapters/partII", "chapters/partIII", "chapters/references",
-       "chapters/index_original", "chapters/authors"]
+    + ["chapters/partII", "chapters/partIII", "chapters/backmatter-combined"]
 )
 for required in expected:
     if required not in inputs:
@@ -67,7 +69,7 @@ for name in set(re.findall(r"\\(?:eqref|ref)\{([^{}]+)\}", full)):
     if name not in label_set:
         errors.append(f"unresolved cross-reference: {name}")
 
-index = (root / "chapters/index_original.tex").read_text(encoding="utf-8")
+index = original_text("chapters/index_original.tex")
 if re.search(r"\\noindent\\textbf\{\d{1,3}\}\\hfill", index):
     errors.append("index contains isolated numeric pseudo-headings")
 

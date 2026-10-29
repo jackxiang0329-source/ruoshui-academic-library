@@ -9,6 +9,9 @@ from pathlib import Path
 from collections import Counter
 import re
 import sys
+from qa_backmatter_archive import original_text, verify
+
+verify()
 
 root = Path(__file__).resolve().parent
 paths = (
@@ -17,7 +20,8 @@ paths = (
     + ["chapters/partII.tex","chapters/partIII.tex",
        "chapters/references.tex","chapters/index_original.tex","chapters/authors.tex"]
 )
-files = {p:(root/p).read_text(encoding="utf-8") for p in paths}
+archive_paths = {"chapters/references.tex","chapters/index_original.tex","chapters/authors.tex"}
+files = {p:(original_text(p) if p in archive_paths else (root/p).read_text(encoding="utf-8")) for p in paths}
 errors = []
 warnings = []
 source = "\n".join(files.values())

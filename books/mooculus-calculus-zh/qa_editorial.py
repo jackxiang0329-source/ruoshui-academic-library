@@ -6,6 +6,9 @@ structural regressions; semantic translation accuracy still needs human review.
 """
 from pathlib import Path
 import re
+from qa_reader_backmatter_archive import original_text, verify
+
+verify()
 
 root=Path(__file__).resolve().parent
 main=(root/'main.tex').read_text(encoding='utf-8')
@@ -74,8 +77,8 @@ assert '定义域' in glossary and '驻点' in glossary and '最值定理' in gl
 assert '临界点' in glossary and '原函数' in glossary and '不定积分' in glossary
 assert '单射' in glossary and '垫圈法' in glossary and '不定式' in glossary
 assert r'\chapter*{版权与译本说明}' in main
-assert r'\chapter*{校勘记}' in (chapters/'errata_final6.tex').read_text(encoding='utf-8')
-assert '微积分基本定理（第二种形式）' in (chapters/'index_zh.tex').read_text(encoding='utf-8')
+assert r'\chapter*{校勘记}' in original_text("chapters/errata_final6.tex")
+assert '微积分基本定理（第二种形式）' in original_text("chapters/index_zh.tex")
 assert '线性法则' in main  # front-matter theorem register matches Chapter 11
 
 # Chapter numbers 0–15 must occur in original order in the compilation entry.

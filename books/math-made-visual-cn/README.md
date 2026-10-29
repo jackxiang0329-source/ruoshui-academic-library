@@ -29,3 +29,7 @@
 ## GitHub 自动源码质检
 
 `restore_figures.sh` 在还原、校验250组插图后，依次运行 `validate_sources.py`、`validate_part1_figures.py`、`validate_parts2_3_figures.py`、`validate_bibliography_index.py`、`validate_hexominoes.py` 与 `validate_final_book.py`。这些程序检查全书章节、102道挑战题和101个解答标题（含10.5—10.6合并题）、图号与文件、图形裁切清单、156条参考文献及293个中文索引词目，并独立枚举35种六连方及11种立方体展开图。通过静态检查和XeLaTeX编译并不等于完成PDF页面逐页视觉质检。
+
+## 2026-10-29：书末三件套无损合订
+
+原 `chapters/references.tex`、`chapters/index_original.tex` 与 `chapters/authors.tex` 按原样顺序归并为 `chapters/backmatter-combined.tex`，原 UTF-8 源字节及 Git blob SHA 全部记录在每段边界。书籍TeX由28降为26，主入口引用27降为25；独立章节、250幅图的素材和102道挑战题完全不改。使用 `python3 qa_backmatter_archive.py` 验证旧Git哈希及可逆性，原有5个依赖旧路径的QA脚本改为恢复原片段后继续检查；完整编译和PDF逐页审校不在本次完成范围内。

@@ -3,6 +3,9 @@
 from pathlib import Path
 import re
 import sys
+from qa_backmatter_archive import original_text, verify
+
+verify()
 
 root=Path(__file__).resolve().parent
 names=(["main.tex","chapters/intro.tex"]
@@ -29,7 +32,8 @@ draft_regexes=(
 errors=[]
 all_text=[]
 for name in names:
-    content=(root/name).read_text(encoding="utf-8")
+    content=(original_text(name) if name in ("chapters/index_original.tex","chapters/authors.tex")
+             else (root/name).read_text(encoding="utf-8"))
     all_text.append(content)
     for bad,preferred in prohibited.items():
         if bad in content:

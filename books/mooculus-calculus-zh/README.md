@@ -91,3 +91,7 @@ GitHub Actions 由于缺少 `newtx` 附带的 TeXGyreTermesX 字形，曾出现 
 - 保留五个原章标题、41个答案节及按原顺序对应的612道习题答案，全部正文及数学公式不作改写。该书 TeX 文件 **33→29（净减4）**。
 - `qa_answer_consolidation_manifest.json` 与 `qa_verify_answer_consolidation.py` 记录旧 Git blob SHA 和长度，检测历史片段全文、顺序及新 TeX 依赖；原六轮及专项数学 QA 一并更新为唯一答案输入。
 - `build.sh` 和原有 GitHub Actions 将源完整性检查放在数学/排印构建之前。原 PDF 是否可通过全部数学 QA、三遍 XeLaTeX、图形检查及出版验证均待再次实际执行；不擅自认定出版质量通过。
+
+## 2026-10-29：读者版书末校勘和索引无损合订
+
+原 `chapters/errata_final6.tex` 与 `chapters/index_zh.tex` 连续合入 `chapters/reader-backmatter-combined.tex`，原书和译稿的校勘条目、中文术语与原著页码保持不变。两份原Git Blob SHA及原始UTF-8字节均被注释标记保存；全书TeX由29降至28，主稿TeX调用20降至19。`python3 qa_reader_backmatter_archive.py` 复算历史SHA和顺序；原 `qa_editorial.py`、`qa_remaining_6_final.py`、`qa_math_round6.py` 改用归档复原原始片段，仍保留原有数学与出版语言检查。习题覆盖表保持QA专用，不进入读者版PDF。完整Python/LaTeX/PDF尚需后续验收。

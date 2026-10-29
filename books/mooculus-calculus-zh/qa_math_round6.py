@@ -5,6 +5,9 @@ Checks do NOT amount to formal proof of all 612 solutions. Python 3 + sympy.
 from pathlib import Path
 from decimal import Decimal, ROUND_HALF_UP
 import re
+from qa_reader_backmatter_archive import original_text, verify
+
+verify()
 import sympy as s
 
 root=Path(__file__).resolve().parent
@@ -49,12 +52,12 @@ for sec,page,original,cn in rows:
 
 # Exact original English 2014 index has vertical-asymptote twice under different English names;
 # the Chinese index merges the resulting identical Chinese entry.
-idx=(chap/'index_zh.tex').read_text(encoding='utf-8')
+idx=original_text("chapters/index_zh.tex")
 assert idx.count('竖直渐近线&37')==1
 assert '英文原书页码' in idx and '非按汉语拼音排序' in idx
 assert '三角不等式&26' in idx and '微积分基本定理（第二种形式）&210' in idx
 
-err=(chap/'errata_final6.tex').read_text(encoding='utf-8')
+err=original_text("chapters/errata_final6.tex")
 assert '校勘记' in err and '1/4' in err
 b12=(chap/'ch12_integrals.tex').read_text(encoding='utf-8')
 assert "F'(x)=f(x)=x^3" in b12 and r'\boxed{(0,-1/4)}' in b12

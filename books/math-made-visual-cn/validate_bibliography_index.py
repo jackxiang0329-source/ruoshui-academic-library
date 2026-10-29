@@ -3,10 +3,13 @@
 from pathlib import Path
 import re
 import sys
+from qa_backmatter_archive import original_text, verify
+
+verify()
 
 root = Path(__file__).resolve().parent
-bib = (root / "chapters/references.tex").read_text(encoding="utf-8")
-idx = (root / "chapters/index_original.tex").read_text(encoding="utf-8")
+bib = original_text("chapters/references.tex")
+idx = original_text("chapters/index_original.tex")
 errors = []
 references = [line for line in bib.splitlines() if line.startswith(r"\noindent\hangindent")]
 if len(references) != 156:

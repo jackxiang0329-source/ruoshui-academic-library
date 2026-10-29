@@ -7,6 +7,9 @@ Deliberately does not claim to prove every equation or visually audit PDFs.
 from pathlib import Path
 import re
 import sys
+from qa_backmatter_archive import original_text, verify
+
+verify()
 
 root = Path(__file__).resolve().parent
 chapter_files = [root / "chapters" / f"ch{i:02}.tex" for i in range(1, 21)]
@@ -58,9 +61,11 @@ for index,(num,start) in enumerate(sol_order):
 front = (root / "main.tex").read_text(encoding="utf-8")
 sources = [("main.tex",front)]
 for p in chapter_files + [root / "chapters" / p for p in
-    ("intro.tex","partII.tex","partIII.tex","references.tex","index_original.tex","authors.tex")]:
+    ("intro.tex","partII.tex","partIII.tex")]:
     if p.is_file():
         sources.append((p.name,p.read_text(encoding="utf-8")))
+for archived in ("chapters/references.tex","chapters/index_original.tex","chapters/authors.tex"):
+    sources.append((archived,original_text(archived)))
 draft_tokens = (
     "TODO", "FIXME", "待翻译", "待补充", "插图占位", "本累计版",
     "完整中文译稿", "翻译草稿", "尚未译完"
