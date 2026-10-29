@@ -120,3 +120,8 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 ## 2026-10-29：历史审计报告Markdown归一管理
 
 原先5份按八轮、六轮、八轮后数学、出版编辑、首两轮分类的独立 `*_ARCHIVE.md` 合并为 [历史审计完整总卷](QUALITY_AUDIT_COMPLETE_ARCHIVE.md)；组内全部原文逐字保留，5份旧文档自身的Git Blob SHA及32份审计历史原报告的Git Blob SHA由 `qa_verify_audit_archives.py` 双层校验。现行进度、勘误、402页台账与读者版规范继续独立，所有历史报告深链接锚点保持不变。此次属于归档整理，不构成数学、字体或整书XeLaTeX/PDF质量验收。
+
+
+## 2026-10-29：第5轮后续十份数学回归脚本归并
+
+第5轮历史专项脚本 `qa_sixpass_05b.py` 至 `qa_sixpass_05k.py` 已归并至 `qa_sixpass_05_followups.py`。原十份独立源码全文、UTF-8 字节长度与 Git Blob SHA-1 保存在脚本可逆源码档案中。可使用 `python3 qa_sixpass_05_followups.py --verify-only` 校验历史来源，`python3 qa_sixpass_05_followups.py` 顺序执行全部十项，或 `python3 qa_sixpass_05_followups.py i` 仅执行图形专项检查。原 `qa_sixpass_05.py` 主回归脚本及其他轮独立脚本保持原状。Git 历史可追溯十份旧文件名。未更改数学正文、TeX 或图稿；没有运行成功的数学回归与 XeLaTeX/PDF 验收证据时不得宣称通过。

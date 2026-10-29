@@ -15,3 +15,8 @@
 - 源稿现有卷积模块附严格反例：$f_p\in L^2\setminus L^1$，其自卷积在零点有精确值 $2/(2p-1)$。
 - 原有 `qa_post8_math_gate11.js` 使用独立空间与频域数值积分核验高斯截断谱能量，而非以同一积分表达式形式自比。
 - 这类有限测试不代表全文证明、图像或 XeLaTeX／PDF 出版验收。
+
+
+### 2026-10-29 Python 源码归并审核边界
+
+十份 `qa_sixpass_05b.py`—`qa_sixpass_05k.py` 已原样归档为 `qa_sixpass_05_followups.py`，保留 SHA/字节数校验和逐轮独立执行入口，减少九份物理 Python 文件。此变更是历史数学回归程序整理，仍需实际执行、独立数学审查与 PDF 版式终验；`.migration-pending` 不撤销。
