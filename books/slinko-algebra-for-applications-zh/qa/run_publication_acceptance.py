@@ -37,6 +37,8 @@ import tempfile
 BOOK = Path(__file__).resolve().parents[1]
 QA = BOOK / "qa"
 SOURCE_SCRIPT = "verify_compiled_pdf.py"
+ARCHIVE_SCRIPT = "audit_eight_pass_archive.py"
+ARCHIVED_ROUNDS = tuple(f"verify_eight_pass_round{i}.py" for i in range(1, 9))
 GAP_EVIDENCE = {
     "verify_remediation_gap_round1.py":
         "PASS: actual GAP interpreter loaded the helper and decoded example",
@@ -71,12 +73,19 @@ def run_python_regressions(report):
     has finished: a failed later check must not erase successful earlier ones.
     """
     checks = report["checks"] = []
-    names = sorted(
-        p for p in QA.glob("verify_*.py") if p.name != SOURCE_SCRIPT
-    )
+    # The eight original 47-page rounds are virtual scripts after lossless
+    # archiving: keep ALL eight individual reports and the >=28 QA gate.
+    archive_path = QA / ARCHIVE_SCRIPT
+    virtual = ({QA / name for name in ARCHIVED_ROUNDS}
+               if archive_path.is_file() else set())
+    physical = {p for p in QA.glob("verify_*.py")
+                if p.name != SOURCE_SCRIPT}
+    names = sorted(physical | virtual)
     if len(names) < 28:
         raise RuntimeError(f"expected at least 28 QA scripts, found {len(names)}")
     for p in names:
+        if p in virtual:
+            continue  # the archive --verify-only preflight AST-parses ALL originals
         report["current_check"] = p.name + " (syntax)"
         try:
             ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
@@ -86,11 +95,24 @@ def run_python_regressions(report):
                 "message": str(exc)[-4000:],
             })
             raise
+    if virtual:
+        report["current_check"] = ARCHIVE_SCRIPT + " (integrity)"
+        try:
+            command([sys.executable, "-B", archive_path, "--verify-only"],
+                    cwd=BOOK, timeout=900)
+        except Exception as exc:
+            checks.append({
+                "file": ARCHIVE_SCRIPT, "status": "FAIL: archive integrity",
+                "message": str(exc)[-6000:],
+            })
+            raise
     for i, path in enumerate(names, 1):
         report["current_check"] = path.name
         print(f"[QA {i}/{len(names)}] {path.name}", flush=True)
         try:
-            out = command([sys.executable, "-B", path], cwd=BOOK, timeout=900)
+            argv = ([sys.executable, "-B", archive_path, path.name]
+                    if path in virtual else [sys.executable, "-B", path])
+            out = command(argv, cwd=BOOK, timeout=900)
             # A passing Python exit does not prove GAP was exercised. The
             # two GAP-aware checks must attest their actual interpreter run.
             if (path.name in GAP_EVIDENCE
