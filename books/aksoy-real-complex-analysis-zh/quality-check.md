@@ -25,3 +25,8 @@
 ## 2026-10-29 第六轮精确/数值数学脚本归档
 
 原 `qa_sixpass_06a.py`、`qa_sixpass_06b.py`、`qa_sixpass_06c.py` 三个独立回归程序已逐字打包为 `qa_sixpass_06_archive.py` 并留存每段原 Git SHA、UTF-8长度，减少两份物理文件；原数学断言逐字保留并可在独立Python子进程运行。本轮只完成归档完整性静态校验，未取得远端Actions和完整数学回归、XeLaTeX/PDF终验成功日志；不撤销迁移中标记。
+
+
+## 2026-10-29 前五轮数学脚本归档与新的 CI 调用入口
+
+原 `qa_sixpass_01.py`—`qa_sixpass_05.py` 五份Python数学回归已无损合为 `qa_sixpass_01_05_archive.py`，每份保留全部源码、原 Git Blob SHA-1 和 UTF-8长度、原执行顺序和独立Python子进程入口。相应 Actions 现在设置数学依赖并运行前五轮，以及原先已有的第五轮后续/第六轮归档；这个CI配置变更不是成功执行证据。未取得实际 SymPy/mpmath 数学回归、XeLaTeX/PDF逐页核验前，保持完整数学与出版终审阻塞。
