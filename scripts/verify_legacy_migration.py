@@ -217,7 +217,7 @@ def verify_copied_legacy_blobs() -> int:
         print("Legacy manifest absent on this branch: skipped.")
         return 0
 
-    obj = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    obj = load_manifest("blobs")
     if obj.get("schema_version") != 1:
         raise ValueError("Unsupported provenance manifest schema")
 

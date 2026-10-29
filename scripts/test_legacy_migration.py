@@ -4,6 +4,7 @@ import copy
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from verify_legacy_migration import REQUIRED_PROJECT_FILES, audit, safe_relative
@@ -96,6 +97,14 @@ class LegacyMigrationTests(unittest.TestCase):
         self.assertEqual(inv["source_files"], len(blobs["files"]))
         self.assertEqual(len(blobs["files"]), 714)
         self.assertEqual(blobs["counts"]["retained_in_source"], 18)
+
+    def test_copied_blob_checker_reads_restored_manifest(self):
+        from verify_legacy_migration import verify_copied_legacy_blobs
+        with patch("verify_legacy_migration.load_manifest",
+                   side_effect=RuntimeError("archived-blob-manifest-loaded")) as reader:
+            with self.assertRaisesRegex(RuntimeError, "archived-blob-manifest-loaded"):
+                verify_copied_legacy_blobs()
+            reader.assert_called_once_with("blobs")
 
     def test_unsafe_paths_are_rejected(self):
         for invalid in ("../escape.tex", "books//example/file.tex",
