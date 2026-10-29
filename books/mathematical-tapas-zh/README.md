@@ -63,3 +63,7 @@ python3 qa/verify_publication_hygiene.py
 ### 2026-10-29：第二卷13份 Python 数学专项回归无损合并
 
 原 `qa/verify_124_188_219.py` 至 `qa/verify_open_problems_223_230.py` 中由构建流程依次执行的13份脚本，现完整归入 `qa/verify_volume2_batches.py`（13→1）。每份原始源码和 Git blob SHA-1、UTF-8 字节数保留，执行时在**独立 Python 子进程**中恢复历史文件名、`__file__`、导入目录和正常错误退出行为；各原脚本执行顺序保持与历史 Actions 相同。运行 `python3 qa/verify_volume2_batches.py --verify-only` 查看归档核验，`python3 qa/verify_volume2_batches.py` 执行全部13份回归；原旧文件名仍可用位置参数单独执行。未修改任何 TeX 正文、数学证明或图档；真实回归和 PDF 质量最终以独立成功日志为准。
+
+### 2026-10-29：第一卷8份分段数学回归归档
+
+已将第一卷第38—333题8份区间型数学检查源码无损归入 `qa/verify_volume1_batches.py`（8→1），覆盖原 `verify_volume1_038_074.py` 至 `verify_volume1_297_333.py`。各份历史源码、字节长度、Git Blob SHA-1 与原运行顺序均可自动核对，数学断言原样保留，每份测试在独立子进程中执行。使用 `python3 qa/verify_volume1_batches.py --verify-only` 核查原源码 SHA，使用 `python3 qa/verify_volume1_batches.py` 执行八份原回归；可使用历史文件名位置参数只运行一份。本项不涉及其他第一卷专用 QA、翻译正文、数学公式、源插图或 XeLaTeX 参数；不得把静态归档视为新版本完整回归与出版终验。
