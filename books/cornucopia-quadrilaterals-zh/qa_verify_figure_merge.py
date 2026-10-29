@@ -170,6 +170,34 @@ def verify() -> None:
         uses = set(re.findall(r"\\quad[A-Z][A-Za-z]+", chapter_text))
         assert uses.issubset(definitions), (path, "missing figures", uses-definitions)
 
+
+    # Reversibly restore all four PR #5 Chapters 8–11 old input drivers.
+    # Every original source blob is already independently checked above.
+    for chapter_no, sections in ((8, 7), (9, 7), (10, 6), (11, 5)):
+        name = f"chapters/ch{chapter_no:02d}.tex"
+        group = next(g for g in manifest["groups"] if g["target"] == name)
+        chapter = (ROOT / name).read_bytes()
+        source = chapter.decode("utf-8")
+        assert source.count(r"\chapter{") == 1, name
+        assert len(re.findall(r"\\section\{", source)) == sections, name
+        assert not re.search(r"(?m)^\s*\\input\{", source), name
+        labels = re.findall(r"\\label\{([^}]+)\}", source)
+        assert len(labels) == len(set(labels)), (name, "duplicate label")
+        defs = re.findall(r"\\newcommand\{(\\quad[A-Z][A-Za-z]+)\}", source)
+        assert len(defs) == len(set(defs)), (name, "duplicate figure macro")
+        used = set(re.findall(r"\\quad[A-Z][A-Za-z]+", source))
+        assert used.issubset(set(defs)), (name, "missing figure", used-set(defs))
+        restored = chapter
+        for item in group["sources"]:
+            old_name = item["path"]
+            first = f"% BEGIN ORIGINAL: {old_name}\n".encode("utf-8")
+            last = f"% END ORIGINAL: {old_name}\n".encode("utf-8")
+            start = restored.index(first)
+            stop = restored.index(last, start+len(first)) + len(last)
+            restored = (restored[:start] + f"\\input{{{old_name}}}\n".encode("utf-8")
+                        + restored[stop:])
+        assert git_blob_sha(restored) == group["driver_git_blob_sha"], name
+
     print(f"OK: {sum(len(g['sources']) for g in manifest['groups'])} original TeX blobs unchanged, "
           f"{len(deleted)} redundant sources absent, drivers rewired; 15 original Chapter 2 challenges checked, Ch4–7 old drivers recovered with standalone TikZ SHA checks.")
 

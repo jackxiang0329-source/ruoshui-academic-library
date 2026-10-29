@@ -1,0 +1,981 @@
+% 第8章：原PDF物理第174—197页（原书印刷161—184页）。
+% BEGIN ORIGINAL: figures/ch08-diagrams-round12.tex
+% 第8章：根据原书的严格相似关系重绘的可编辑几何示意。
+% 历史照片、复杂拼图和非平面立体模型另行终校，不用示意代替精确原图。
+\newcommand{\quadRootRectanglesDiagram}{%
+\begin{tikzpicture}[scale=.8]
+\foreach \n/\x/\lab in {2/0/$\sqrt2:1$,3/3/$\sqrt3:1$,4/6.4/$2:1$}{
+ \begin{scope}[xshift=\x cm]
+ \pgfmathsetmacro{\w}{sqrt(\n)*1.25}
+ \draw[thick] (0,0) rectangle (\w,1.25);
+ \foreach \k in {1,...,\n}{
+  \pgfmathsetmacro{\xx}{\k*(\w/\n)}
+  \draw[gray] (\xx,0)--(\xx,1.25);
+ }
+ \node[below] at ({\w/2},0){\lab};
+ \end{scope}
+}
+\end{tikzpicture}}
+\newcommand{\quadGoldenReciprocalDiagram}{%
+\begin{tikzpicture}[scale=1.3]
+\pgfmathsetmacro{\ph}{(1+sqrt(5))/2}
+\fill[gray!15] (1,0) rectangle (\ph,1);
+\draw[thick] (0,0) rectangle (\ph,1);
+\draw[thick] (1,0)--(1,1);
+\node at (.5,.5){$1\times1$};
+\node[rotate=90] at ({(1+\ph)/2},.5){$\varphi^{-1}\times1$};
+\node[below] at ({\ph/2},0){$\varphi$};
+\node[left] at (0,.5){$1$};
+\end{tikzpicture}}
+\newcommand{\quadMetallicRatioRectangles}{%
+\begin{tikzpicture}[scale=.8]
+\foreach \n/\x/\tit in {1/0/黄金,2/3.7/白银,3/8/青铜}{
+ \begin{scope}[xshift=\x cm]
+ \pgfmathsetmacro{\ratio}{(\n+sqrt(\n*\n+4))/2}
+ \pgfmathsetmacro{\l}{\ratio*.78}
+ \fill[gray!20] (\n*.78,0) rectangle (\l,.78);
+ \draw[thick] (0,0) rectangle (\l,.78);
+ \foreach \k in {1,...,\n}{\draw (\k*.78,0)--(\k*.78,.78);}
+ \node[below] at ({\l/2},0){\tit};
+ \end{scope}
+}
+\end{tikzpicture}}
+\newcommand{\quadFibonacciCassiniDiagram}{%
+\begin{tikzpicture}[scale=.33]
+% 对 n=4，F_3 F_5=2*5=10，F_4^2=3*3=9，差恰为1。
+\fill[gray!30] (0,0) rectangle (2,5);
+\draw[thick] (0,0) rectangle (2,5);
+\draw[step=1,thin,gray!50] (0,0) grid (2,5);
+\fill[gray!15] (4,0) rectangle (7,3);
+\draw[thick] (4,0) rectangle (7,3);
+\draw[step=1,thin,gray!50] (4,0) grid (7,3);
+\node[below] at (1,0){$F_3F_5=10$};
+\node[below] at (5.5,0){$F_4^2=9$};
+\node at (3,2.5){$-$};
+\end{tikzpicture}}
+\newcommand{\quadFibonacciAdditionRectangle}{%
+\begin{tikzpicture}[scale=.75]
+% n=3, k=2: F4*F3 + F3*F2 = 3*2+2*1=8=F6.
+\fill[gray!22] (0,0) rectangle (3,2);
+\fill[gray!44] (3,0) rectangle (5,1);
+\draw[thick] (0,0) rectangle (5,2);
+\draw[thick] (3,0)--(3,2);
+\draw[thick] (3,1)--(5,1);
+\node at (1.5,1){$F_{n+1}F_{k+1}$};
+\node at (4,.5){$F_nF_k$};
+\node[above] at (2.5,2){斐波那契加法面积关系};
+\end{tikzpicture}}
+\newcommand{\quadRectangleGoldenRhombus}{%
+\begin{tikzpicture}[scale=1.1]
+\pgfmathsetmacro{\ph}{(1+sqrt(5))/2}
+\coordinate (A) at (0,0);
+\coordinate (B) at (\ph,0);
+\coordinate (C) at (\ph,1);
+\coordinate (D) at (0,1);
+\coordinate (M) at ($(A)!.5!(B)$);
+\coordinate (N) at ($(B)!.5!(C)$);
+\coordinate (P) at ($(C)!.5!(D)$);
+\coordinate (Q) at ($(D)!.5!(A)$);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\fill[gray!27] (M)--(N)--(P)--(Q)--cycle;
+\draw[thick] (M)--(N)--(P)--(Q)--cycle;
+\draw[dashed] (M)--(P) (N)--(Q);
+\node[below] at ({\ph/2},0){$\varphi$};
+\node[left] at (0,.5){$1$};
+\end{tikzpicture}}
+% END ORIGINAL: figures/ch08-diagrams-round12.tex
+% BEGIN ORIGINAL: chapters/ch08-s1-s3.tex
+\chapter{矩形}
+\begin{flushright}
+\itshape
+数学，如果认识得当，不仅拥有真理，而且拥有至高的美；\\
+一种冷峻而质朴的美，如同雕塑之美。\\
+\normalfont ——伯特兰·罗素
+\end{flushright}
+\section{引言}
+矩形在日常生活中无处不在。读者正在阅读的书页、
+平板电脑或电脑屏幕的显示区域，通常都是矩形。
+环顾周围，矩形的窗、门、屋顶也随处可见。
+虽然自然界鲜有真正的矩形，
+人类却创造了大量充满矩形的生活空间。
+
+本章介绍若干性质不同的矩形及其应用：
+倒数矩形、根号矩形、黄金矩形、白银矩形、
+青铜矩形，以及与斐波那契数相关的矩形。
+它们又与第 2、3、4、7 章中的若干结论相互联系。
+
+\section{矩形的判定}
+矩形有多种等价的刻画方式。例如，凸四边形为矩形，
+当且仅当它满足下述任一条件：
+四个角相等；四个角均为直角；
+它是一个等腰直角梯形；
+它是圆内接平行四边形（亦即圆内接直角梯形）；
+或它是对角线等长的平行四边形
+（亦即等对角线直角梯形）。
+
+以上判定都不涉及四边形四条边的实际长度或面积。
+下面给出一条兼顾边长与面积的判定；
+这种判定方式具有历史上的趣味性
+[McGraw, 2017]。
+
+早在古代，测量土地面积便是人们面临的实际问题；
+准确测量土地关系到庄稼收成估计和税收。
+古埃及人与美索不达米亚人估算四边形土地面积时，
+使用过下面的方法：先求两组对边的平均长度，
+再把两个平均长度相乘。
+
+设简单四边形的四边长依次为 $a,b,c,d$，
+面积为 $K$，那么上述估算值为
+\[
+\frac{a+c}{2}\cdot\frac{b+d}{2}
+=\frac{(a+c)(b+d)}4.
+\]
+定理~1.5.3(iii) 曾证明，
+这类简单四边形的面积满足
+$K\le (a^2+b^2+c^2+d^2)/4$，
+故古人的算法至少给出了另一种值得研究的面积上界。
+它究竟何时是精确的？下面的定理回答了这一问题。
+
+\begin{qtheorem}\label{thm:ch08-rectangle-area}
+设简单四边形 $ABCD$ 的四边长依次为 $a,b,c,d$，
+面积为 $K$，则
+\begin{equation}\label{eq:ch08-rectangle-area}
+K\le\frac{(a+c)(b+d)}4,
+\end{equation}
+等号成立当且仅当这个四边形为矩形。
+\end{qtheorem}
+\begin{proof}
+只需考虑凸四边形；若四边形非凸，
+其面积总小于把相应顶点调整为凸四边形时的面积。
+考虑原书图~8.2.1(b) 中的凸四边形 $ABCD$，
+两条对角线将它分成四个三角形。
+对每个三角形使用面积公式
+“相邻两边之积乘夹角正弦的一半”，可得
+\[
+2K=\frac12ad\sin A+\frac12ab\sin B+
+\frac12bc\sin C+\frac12cd\sin D.
+\]
+由于每个正弦值都不大于 $1$，
+\[
+2K\le \frac12(ad+ab+bc+cd)
+=\frac12(a+c)(b+d).
+\]
+故得所求不等式。
+当且仅当四个内角均为直角时，
+所有正弦都等于 $1$，等号成立。
+\end{proof}
+
+对算术平均数与均方根应用不等式
+\[
+\frac{x+y}{2}\le \sqrt{\frac{x^2+y^2}{2}},
+\]
+还可得到矩形的另一种面积刻画。
+\begin{qcorollary}\label{cor:ch08-rectangle-rms}
+设简单四边形 $ABCD$ 四边长依次为 $a,b,c,d$，
+面积为 $K$。那么
+\begin{equation}
+K\le\frac12\sqrt{(a^2+c^2)(b^2+d^2)},
+\end{equation}
+等号成立当且仅当 $ABCD$ 为矩形。
+\end{qcorollary}
+
+\begin{qexample}[勾股定理及其逆命题的矩形图证]
+第 6.1 节中，我们用三个直角三角形组成
+加菲尔德梯形来证明勾股定理。
+现在利用原书图~8.2.2，把三个三角形拼成一个矩形，
+同时证明勾股定理及其逆命题。
+
+设直角三角形 $T$ 的两条直角边为 $a,b$，
+斜边为 $c$，即 $T=(a,b,c)$。
+分别将 $T$ 放大 $a,b,c$ 倍，
+得到边长分别为
+\[
+aT=(a^2,ab,ac),\quad
+bT=(ab,b^2,bc),\quad
+cT=(ac,bc,c^2)
+\]
+的三个相似三角形。
+把它们按原书图拼成一个矩形；
+矩形的宽为 $a^2+b^2$，
+而上边也就是第三个三角形的斜边，长为 $c^2$。
+因此 $a^2+b^2=c^2$。
+
+反过来，如果原三角形在 $C$ 处并非直角，
+三个放大的三角形就会拼成等腰梯形，
+而不是矩形。当 $C$ 为锐角时，
+$c^2<a^2+b^2$；当 $C$ 为钝角时，
+$c^2>a^2+b^2$。
+这便证明勾股定理的逆命题：
+若 $c^2=a^2+b^2$，则角 $C$ 为直角。
+该命题见欧几里得《几何原本》第一卷命题 48。
+\end{qexample}
+
+\section{倒数矩形}
+一个矩形的\textbf{倒数矩形}（reciprocal rectangle）
+是与它相似、尺寸较小而又与它有一条边等长的矩形。
+例如，尺寸为 $4\times2$ 的矩形，
+其倒数矩形尺寸为 $2\times1$。
+
+矩形的\textbf{纵横比}（aspect ratio）
+指长边长度与短边长度之比。
+上述两个矩形的纵横比均为 $2:1$。
+在本章中，一般把它写成 $a:b$，其中 $a>b$。
+
+\begin{quote}
+\textbf{图像与设备屏幕的纵横比。}
+老式显像管电视常用 $5:4$；
+早期计算机显示器多为 $4:3$；
+35 毫米相机胶片和部分智能手机采用 $3:2$；
+高清电视则多为 $16:9$。
+\end{quote}
+
+\begin{qexample}[根号矩形]\label{ex:ch08-root-rectangles}
+一个 $4\times2$ 的矩形可以恰好划分为
+两个尺寸为 $2\times1$ 的倒数矩形。
+更一般地，纵横比为 $x:1$ 的矩形，
+何时可以恰好分为 $n$ 个全等的倒数矩形？
+如原书图~8.3.1 所示，这要求
+\[
+\frac{x}{n}=\frac1x,
+\qquad\text{所以}\qquad x=\sqrt n.
+\]
+我们把这种纵横比为 $\sqrt n:1$ 的矩形
+称为\textbf{根号 $n$ 矩形}（root-$n$ rectangle）。
+\begin{figure}[htbp]
+\centering\quadRootRectanglesDiagram
+\caption{根号矩形的倒数矩形分割：$n=2,3,4$（据原书图 8.3.1 的相似关系重绘）}
+\label{fig:ch08-root-rectangles}
+\end{figure}
+
+图~8.3.1 展示了 $n=2,3,4,5$ 的构造，
+以及原书 [Cassie, 1922] 所记录的几何说明。
+
+根号矩形又称\textbf{动态矩形}（dynamic rectangle）。
+1920 年，杰伊·汉比奇（Jay Hambidge）
+在《动态对称》（\textit{Dynamic Symmetry}）中，
+给出了反复进行这种分割的方法；
+原书图~8.3.2 展示了其构造步骤。
+\end{qexample}
+
+\begin{quote}
+\textbf{ISO 216 纸张规格。}
+国际标准 ISO 216 的 A 系列纸张采用
+$\sqrt2:1$ 的纵横比。
+这种选择的重要性质是：将纸沿较长边的中点对折，
+得到的新矩形仍与原矩形相似。
+A0 纸张面积为 $1$ 平方米，
+尺寸约为 $1189\times841$ 毫米；
+A1、A2、A3、A4 等依次把前一规格的面积减半。
+例如，A4 的尺寸为 $297\times210$ 毫米，
+A5 为 $210\times148$ 毫米。
+\end{quote}
+
+\begin{qexample}[黄金倒数矩形]\label{ex:ch08-golden-reciprocal}
+还有一个自然问题：什么矩形能够
+恰好分割成它的一个正方形与一个倒数矩形？
+根据原书图~8.3.3(a)，若原矩形宽为 $1$，
+长为 $x>1$，则剩余矩形长为 $1$，
+宽为 $x-1$。相似条件给出
+\[
+\frac{x}{1}=\frac1{x-1},
+\qquad\text{即}\quad x^2-x-1=0.
+\]
+故 $x$ 是方程的正根
+\[
+\varphi=\frac{1+\sqrt5}{2},
+\]
+称为\textbf{黄金比例}（golden ratio）。
+长宽比为 $\varphi:1$ 的矩形称为\textbf{黄金矩形}。
+图~8.3.3(b) 还利用圆规给出了这种矩形的作法。
+
+\begin{figure}[htbp]
+\centering\quadGoldenReciprocalDiagram
+\caption{黄金矩形分为正方形与相似倒数矩形（据原书图 8.3.3(a) 绘制）}
+\label{fig:ch08-golden-reciprocal}
+\end{figure}
+
+这个比例在第 2、3 章曾经出现，
+第 8.4 节还要介绍黄金矩形的几种性质。
+1509 年，意大利数学家卢卡·帕乔利
+（Luca Pacioli）在《神圣比例》
+（\textit{De Divina Proportione}）中
+称它为“神圣比例”。
+\end{qexample}
+% END ORIGINAL: chapters/ch08-s1-s3.tex
+% BEGIN ORIGINAL: chapters/ch08-s4-s5.tex
+\section{黄金矩形}
+读者或许早已见过黄金矩形，也听说过
+黄金比例在自然界、艺术和建筑中的种种应用。
+本节讨论黄金矩形在数学上的一些有趣现象；
+它们有的可以直接通过简单图形加以认识，
+有的则无需测量边长，也能判断矩形是否为黄金矩形。
+
+\begin{qexample}[不用测量判定黄金矩形]\label{ex:ch08-golden-test}
+取两个全等矩形，一个横放，一个竖放，
+使它们的一条边互相紧贴，如原书图~8.4.1。
+分别画出两个矩形的对角线。
+若图中标出的两个点与对角线交点共线，
+该矩形就是黄金矩形。
+原书图~8.4.1(a) 展示了黄金矩形的情形，
+图~8.4.1(b) 则展示非黄金矩形的情形。
+\end{qexample}
+
+\begin{qexample}[五边形—六边形—十边形直角三角形]
+例~2.3.4 曾说明：在一个正五边形、
+一个正六边形与一个正十边形的组合图中，
+其相应的正多边形边长可以组成一个直角三角形。
+请看原书图~8.4.2(a) 和 (b)。
+
+而且，更强的结论也成立：设同半径圆内接
+正十边形、正六边形、正五边形的边长分别为
+$d,h,p$，则以 $d,h$ 为直角边、$p$ 为斜边的
+直角三角形，恰是一个黄金矩形的一半，
+如原书图~8.4.2(b) 所示。
+这是因为图~2.3.6(b) 与图~2.10.3 的结果合起来
+表明 $h/d=\varphi$。
+\end{qexample}
+
+\begin{qexample}[黄金菱形]
+一个菱形的瓦里尼翁平行四边形必为矩形，
+反过来，一个矩形的瓦里尼翁平行四边形必为菱形。
+若原矩形为黄金矩形，则它的瓦里尼翁菱形是
+\textbf{黄金菱形}（golden rhombus）：
+它的两条对角线长度之比为 $\varphi$，
+如原书图~8.4.3 所示。
+
+\begin{figure}[htbp]
+\centering\quadRectangleGoldenRhombus
+\caption{黄金矩形的瓦里尼翁平行四边形为黄金菱形（据原书图 8.4.3 绘制）}
+\label{fig:ch08-golden-rhombus}
+\end{figure}
+\end{qexample}
+
+黄金菱形的角度也颇为有趣：
+它的锐角等于 $\arctan2$
+（约 $63^\circ26'$），
+钝角等于 $\arctan1+\arctan3$
+（约 $116^\circ34'$）。
+这些关系及黄金菱形的更多应用，
+参见例~3.5.2 与例~10.2.2。
+
+\begin{qexample}[黄金比例的无理性]
+可以直接借助黄金矩形与它的倒数矩形，
+证明 $\varphi$ 是无理数。
+反设 $\varphi=a/b$ 是既约分数，
+其中正整数 $a>b>0$。
+由黄金矩形可从中切下边长为 $b$ 的正方形，
+剩下的矩形边长为 $b$ 与 $a-b$；
+两者之比仍是 $\varphi$。
+于是
+\[
+\frac ab=\frac{b}{a-b},
+\]
+这说明我们找到了更小的正整数对
+$b,a-b$ 来表示同一比例。
+如此重复便得到无限严格递减的正整数列，
+不可能存在，故 $\varphi$ 无理。
+\end{qexample}
+
+\begin{qexample}[正二十面体中的黄金矩形]
+在原书图~8.4.5 中，取三块全等黄金矩形，
+让它们互相垂直地相交于各自的中心。
+这三块矩形的十二个顶点
+恰为一个\textbf{正二十面体}的十二个顶点。
+正二十面体有二十个全等正三角形面、十二个顶点和三十条棱。
+
+取三块黄金矩形的长为 $2\varphi$、
+短为 $2$，建立 $xyz$ 坐标系，使三个矩形
+分别落在三个坐标平面且共用中心原点。
+十二个顶点的坐标是
+\[
+(\pm\varphi,\pm1,0),\quad
+(\pm1,0,\pm\varphi),\quad
+(0,\pm\varphi,\pm1).
+\]
+按原书标记，相邻顶点的距离为
+\[
+d=\sqrt{(\varphi-1)^2+1^2+\varphi^2}=2;
+\]
+这恰是黄金矩形的一条短边与相邻顶点距离所需的比例。
+\end{qexample}
+
+\begin{qexample}[黄金长方体]
+\textbf{黄金长方体}（golden cuboid）是
+棱长分别为 $\varphi,1,\varphi^{-1}$
+的长方体。它有四个面为黄金矩形，
+总体积为
+\[
+V=\varphi\cdot1\cdot\varphi^{-1}=1.
+\]
+它的总表面积为
+\[
+S=2\left(\varphi+1+\frac1\varphi\right)=4\varphi,
+\]
+空间对角线长度为
+\[
+d=\sqrt{\varphi^2+1+\varphi^{-2}}=2.
+\]
+因此外接球半径为 $1$，
+球面积为 $4\pi$，黄金长方体的表面积
+与外接球表面积之比为
+\[
+\frac{4\varphi}{4\pi}=\frac{\varphi}{\pi}
+\]
+[Huntley, 1964]。
+\end{qexample}
+
+\begin{quote}
+\textbf{数学中的黄金比例。}
+黄金比例也在多个数学分支中出现，
+包括代数
+（例如 $\varphi^2=\varphi+1$）、
+三角函数
+（例如 $2\cos(\pi/5)=\varphi$）、
+双曲函数、复分析，
+以及与数列极限相关的数论问题。
+例如第 $n$ 个斐波那契数
+$F_n$ 是距离 $\varphi^n/\sqrt5$ 最近的整数。
+\end{quote}
+
+\section{白银矩形及其他金属比例矩形}
+在例~8.3.2 中，我们用一个正方形和一个倒数矩形
+构造黄金矩形。
+若改为从矩形中切去两个相同的正方形，
+余下一个倒数矩形，会得到怎样的比例？
+
+\textbf{白银矩形}（silver rectangle）
+可以分割成两个正方形，
+以及一个与原矩形相似的倒数矩形，
+如原书图~8.5.1(a)。
+设原矩形纵横比为 $x:1$，
+由相似关系可得
+\[
+\frac{x}{1}=\frac1{x-2},
+\qquad x^2-2x-1=0.
+\]
+正根为
+\[
+\varphi_2=1+\sqrt2,
+\]
+称为\textbf{白银比例}（silver ratio）。
+美国等国家使用的八边形交通“STOP”标志，
+其中央区域常可分割出纵横比接近白银比例的矩形，
+如原书图~8.5.2。
+
+类似地，若沿矩形长度方向切去三个正方形，
+其余部分为倒数矩形，如图~8.5.1(b)，
+则
+\[
+\frac{x}{1}=\frac1{x-3},
+\quad x^2-3x-1=0.
+\]
+正根
+\[
+\varphi_3=\frac{3+\sqrt{13}}2
+\]
+称为\textbf{青铜比例}（bronze ratio），
+原矩形称为\textbf{青铜矩形}。
+
+将这种构造推广：如果一个矩形
+能够分成 $n$ 个正方形与一个倒数矩形，
+称它为\textbf{第 $n$ 类金属比例矩形}。
+若其纵横比为 $x:1$，则 $x$ 满足
+\[
+\frac{x}{1}=\frac1{x-n},
+\qquad x^2-nx-1=0.
+\]
+正根为\textbf{第 $n$ 类金属比例}
+\begin{equation}\label{eq:ch08-metallic-ratio}
+\boxed{\varphi_n=\frac{n+\sqrt{n^2+4}}2}.
+\end{equation}
+当 $n=1$ 时 $\varphi_1=\varphi$，即黄金比例。
+
+\begin{figure}[htbp]
+\centering\quadMetallicRatioRectangles
+\caption{黄金、白银、青铜矩形的正方形—倒数矩形分割（据原书图 8.5.1 推广绘制）}
+\label{fig:ch08-metallic-ratios}
+\end{figure}
+
+\begin{qexample}[白银比例与 A4 纸张]
+下面从一张 A4 纸出发，
+构造一个白银矩形（或根号 2 矩形）。
+沿原书图~8.5.3 的箭头将纸张的一角折起，
+在侧边截取适当位置，
+便可以用对折构造出纵横比
+$\sqrt2:1$ 的矩形。
+再将其中一个边长为 $1$ 的正方形接在旁边，
+可组成长宽比为 $\sqrt2+1$ 的白银矩形。
+图~8.5.3(b) 标出了折痕及所得阴影区域。
+\end{qexample}
+
+\begin{qexample}[金属比例的其他表达式]
+对任意正整数 $n$，式~\eqref{eq:ch08-metallic-ratio} 满足
+\[
+\varphi_n^2-n\varphi_n-1=0,
+\]
+也就是说
+\[
+\varphi_n=n+\frac1{\varphi_n}.
+\]
+不断把右边的 $\varphi_n$ 再换成相同表达式，
+得到无限连分数
+\[
+\varphi_n
+=n+\cfrac1{n+\cfrac1{n+\cfrac1{n+\ddots}}}.
+\]
+另一方面，$\varphi_n^2=1+n\varphi_n$，
+故
+\[
+\varphi_n=\sqrt{1+n\varphi_n}.
+\]
+反复代入又得嵌套根式
+\[
+\varphi_n=
+\sqrt{1+n\sqrt{1+n\sqrt{1+n\sqrt{\cdots}}}}.
+\]
+\end{qexample}
+% END ORIGINAL: chapters/ch08-s4-s5.tex
+% BEGIN ORIGINAL: chapters/ch08-s6.tex
+\section{斐波那契矩形}
+第~5.4 节介绍了斐波那契数列
+\[
+1,1,2,3,5,8,13,21,34,55,89,\ldots,
+\qquad F_1=F_2=1,\quad F_n=F_{n-1}+F_{n-2},
+\]
+并利用斐波那契梯形说明了其中一些恒等式。
+本节借助矩形和正方形的面积，
+进一步研究斐波那契数的和、积。
+方便起见，以下采用 $F_0=0$ 的约定。
+
+\begin{qexample}[卡西尼恒等式]\label{ex:ch08-cassini}
+一个引人注目的斐波那契恒等式是：
+同一项的平方与相邻两项之积的差，
+总是 $1$ 或 $-1$。例如
+\[
+2\cdot5-3^2=+1,\quad
+3\cdot8-5^2=-1,\quad
+5\cdot13-8^2=+1,\quad\ldots
+\]
+这个结论以意大利数学家和天文学家
+乔瓦尼·多梅尼科·卡西尼（Giovanni Domenico Cassini，
+1625—1712）命名。
+
+\begin{qtheorem}[卡西尼恒等式]\label{thm:ch08-cassini}
+对任意整数 $n\ge2$，
+\begin{equation}\label{eq:ch08-cassini}
+F_{n-1}F_{n+1}-F_n^2=(-1)^n.
+\end{equation}
+\end{qtheorem}
+\begin{proof}
+按原书图~8.6.1，把一个边长为 $F_n$ 的正方形
+和两块边长分别为 $F_{n-1},F_{n+1}$
+的矩形区域拼接起来，
+以两种方式计算灰色面积，得到
+\[
+F_{n-1}F_{n+1}-F_n^2
+=-(F_{n-2}F_n-F_{n-1}^2).
+\]
+也就是说，左边的差在 $n$ 增加 $1$ 时改变符号。
+取 $n=2$ 时其值为
+$F_1F_3-F_2^2=1$，
+于是它对偶数 $n$ 为 $+1$，
+对奇数 $n$ 为 $-1$，
+即式~\eqref{eq:ch08-cassini}。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\quadFibonacciCassiniDiagram
+\caption{$n=4$ 时卡西尼恒等式的面积差为 $1$（图 8.6.1 的数值实例）}
+\label{fig:ch08-cassini-example}
+\end{figure}
+\end{qexample}
+
+\begin{qexample}[斐波那契数与反正切]\label{ex:ch08-fibonacci-arctan}
+第~6.5 节曾证明
+\[
+\arctan1
+=\arctan\frac12+\arctan\frac13,
+\qquad
+\arctan\frac13
+=\arctan\frac15+\arctan\frac18.
+\]
+用斐波那契数表达，还可写为
+\[
+\arctan\frac1{F_2}
+=\arctan\frac1{F_3}+\arctan\frac1{F_4},
+\qquad
+\arctan\frac1{F_4}
+=\arctan\frac1{F_5}+\arctan\frac1{F_6}.
+\]
+这些观察引出了下述猜想：对 $k\ge1$，
+\begin{equation}\label{eq:ch08-fib-arctan}
+\arctan\frac1{F_{2k}}
+=\arctan\frac1{F_{2k+1}}
++\arctan\frac1{F_{2k+2}}.
+\end{equation}
+
+事实上，在卡西尼恒等式中取 $n=2k+1$，
+得
+\[
+1+F_{2k+1}^2=F_{2k}F_{2k+2}.
+\]
+由欧拉反正切恒等式
+\[
+\arctan\frac1x
+=\arctan\frac1y+
+\arctan\frac{y-x}{1+xy}
+\]
+取 $x=F_{2k}$、$y=F_{2k+2}$，则
+$y-x=F_{2k+1}$；而卡西尼恒等式给出
+$1+xy=F_{2k+1}^2$。
+故
+\[
+\frac{y-x}{1+xy}=\frac1{F_{2k+1}},
+\]
+代入上述反正切恒等式，
+就得到式~\eqref{eq:ch08-fib-arctan}。
+原书引用欧拉的反正切恒等式，
+并在挑战题~8.13 中进一步研究该公式。
+\end{qexample}
+
+\begin{qtheorem}[斐波那契数的加法恒等式]\label{thm:ch08-fib-add}
+对任意正整数 $n,k$，
+\begin{equation}\label{eq:ch08-fib-add}
+F_{n+1}F_{k+1}+F_nF_k=F_{n+k+1}.
+\end{equation}
+\end{qtheorem}
+\begin{proof}
+如原书图~8.6.2，
+以两种方式计算一个长为 $F_{n+1}$、
+宽由相应斐波那契段组成的矩形的阴影面积，
+先得到
+\begin{equation}\label{eq:ch08-fib-step}
+F_{n+1}F_{k+1}+F_nF_k
+=F_nF_{k+2}+F_{n-1}F_{k+1}.
+\end{equation}
+将右边的 $n$ 替换为 $n-1$，
+便把式~\eqref{eq:ch08-fib-step}
+继续向较小的下标递推，直到 $n=1$。
+此时 $F_1=F_2=1$，于是
+\[
+F_{k+1}+F_k=F_{k+2}=F_{1+k+1}.
+\]
+因此最初的左边恰为 $F_{n+k+1}$。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\quadFibonacciAdditionRectangle
+\caption{用阴影矩形说明斐波那契加法公式的一个实例（据原书图 8.6.2）}
+\label{fig:ch08-fibonacci-add}
+\end{figure}
+
+\begin{qexample}[斐波那契梯形的面积]
+原书图~8.6.3 是第~5.4 节介绍的斐波那契梯形，
+它的两条平行边及两腰长为三个相邻的斐波那契数
+$F_{n-1},F_n,F_{n+1}$，
+两个底角均为 $60^\circ$。
+高为
+\[
+h=F_n\sin60^\circ=\frac{\sqrt3}{2}F_n.
+\]
+因此面积
+\[
+K_n=\frac{F_{n-1}+F_{n+1}}2\cdot
+\frac{\sqrt3}{2}F_n.
+\]
+令 $k=n-1$，利用
+式~\eqref{eq:ch08-fib-add} 得
+$F_nF_{n+1}+F_nF_{n-1}=F_{2n}$，
+所以
+\[
+\boxed{K_n=\frac{\sqrt3}{4}F_{2n}}.
+\]
+也就是说，这一梯形的面积等于
+$F_{2n}$ 个边长为 $1$ 的小等边三角形面积之和。
+原书图~8.6.3 还展示了相应的拼合图。
+注意斐波那契梯形的周长为 $F_{n+3}$。
+\end{qexample}
+
+\begin{qcorollary}\label{cor:ch08-fib-sum-or-diff}
+每一个斐波那契数都可以写成
+两个较小斐波那契数的\textbf{平方之和}，
+或者它们的\textbf{平方之差}。
+具体地，对任意正整数 $n$，
+\[
+\boxed{F_{n+1}^2+F_n^2=F_{2n+1}},
+\qquad
+\boxed{F_{n+1}^2-F_{n-1}^2=F_{2n}}.
+\]
+\end{qcorollary}
+\begin{proof}
+在定理~\ref{thm:ch08-fib-add} 中令 $k=n$，
+得到第一个公式。
+令 $k=n-1$，得到
+\[
+F_{n+1}F_n+F_nF_{n-1}=F_{2n}.
+\]
+左边也等于
+$F_n(F_{n+1}+F_{n-1})
+=(F_{n+1}-F_{n-1})(F_{n+1}+F_{n-1})$，
+因而得到第二个公式。
+\end{proof}
+
+下面给出由法国数学家及工程师
+P. 莫里斯·多卡涅（P. Maurice d'Ocagne，
+1862—1938）提出的恒等式。
+\begin{qtheorem}[多卡涅恒等式]\label{thm:ch08-docagne}
+对任意正整数 $n>k$，
+\begin{equation}\label{eq:ch08-docagne}
+F_nF_{k+1}-F_{n+1}F_k=(-1)^kF_{n-k}.
+\end{equation}
+\end{qtheorem}
+\begin{proof}
+令
+\[
+D(n,k)=F_nF_{k+1}-F_{n+1}F_k.
+\]
+利用 $F_{k+1}=F_k+F_{k-1}$
+以及 $F_{n+1}=F_n+F_{n-1}$，有
+\[
+\begin{aligned}
+D(n,k)
+&=F_nF_{k-1}-F_{n-1}F_k\\
+&=-D(n-1,k-1).
+\end{aligned}
+\]
+将上述关系连续使用 $k$ 次，
+再利用 $F_0=0,F_1=1$，得到
+\[
+D(n,k)=(-1)^kD(n-k,0)
+=(-1)^kF_{n-k},
+\]
+证毕。
+当 $k=n-1$ 时，这也与卡西尼恒等式相一致。
+\end{proof}
+
+\begin{qexample}[斐波那契螺线]
+第~5.4 节已经证明
+\[
+F_1^2+F_2^2+\cdots+F_n^2=F_nF_{n+1}.
+\]
+左边的平方块可以沿适当的次序拼接，
+组成一个长为 $F_{n+1}$、宽为 $F_n$ 的矩形，
+参见原书图~8.6.4(a)。
+如果在这些正方形中依次画出四分之一圆弧，
+便得到原书图~8.6.4(b) 的
+\textbf{斐波那契螺线}（Fibonacci spiral）。
+这一螺线也曾出现在 1987 年瑞士邮票、
+2007 年立陶宛金质纪念币以及
+美国德葩大学的弗里德曼科学与数学中心地砖上。
+\end{qexample}
+
+\begin{qexample}[斐波那契矩形的平方和]
+把上述斐波那契平方拼图中的各块
+换成相应的斐波那契矩形，
+还可以得到新的恒等式。
+原书图~8.6.6(a)、(b) 分别示出了 $n=2$ 和
+$n=4$ 的情况。
+所显示的式子是
+\[
+F_1F_2+F_2F_3+\cdots+
+F_{2n-2}F_{2n-1}=F_{2n-1}^2-1
+\]
+及
+\[
+F_1F_2+F_2F_3+\cdots+
+F_{2n-1}F_{2n}=F_{2n}^2.
+\]
+进一步的推广参见挑战题~8.15。
+\end{qexample}
+
+\begin{quote}
+\textbf{完美分解的矩形。}
+若矩形由有限个互不全等的小矩形组成，
+并且这些小矩形的全部长和宽
+两两互异，就称为\textbf{完美分解矩形}
+（perfectly decomposed rectangle）。
+\textbf{阶}是分解中小矩形的块数。
+原书给出一幅阶为 $5$ 的完美分解图：
+大矩形尺寸为 $9\times17$，
+其中五块矩形分别为
+$1\times2$、$3\times10$、$4\times7$、
+$5\times9$ 与 $6\times8$；
+合计十个不同的边长，恰为正整数 $1,\dots,10$。
+\end{quote}
+% END ORIGINAL: chapters/ch08-s6.tex
+% BEGIN ORIGINAL: chapters/ch08-s7-challenges.tex
+\section{挑战题}
+以下二十一道挑战题按原书 §8.7 原编号录入。
+各题涉及的原书图形须在最终排版时逐图核对。
+
+\begin{enumerate}[label=\textbf{8.\arabic*},leftmargin=2.9em,itemsep=.85em]
+\item 如原书图~8.7.1，
+沿一个矩形的四条边分别向外作等边三角形，
+把这些新三角形的相应顶点连接起来，
+形成四个阴影三角形。
+证明：四个深灰色三角形的面积之和
+等于原矩形的面积。
+
+\item 证明\textbf{英国国旗定理}（British flag theorem）：
+对于矩形 $ABCD$ 内任意一点 $P$，
+它到两组对顶点距离的平方和相等，
+即
+\[
+AP^2+CP^2=BP^2+DP^2.
+\]
+参见原书图~8.7.2。
+
+\item 如原书图~8.7.3，在矩形 $ABCD$ 的
+相邻两边上分别取点 $P,Q$，
+使图中三个白色三角形面积相等。
+设 $AP=x$、$PB=y$、$AQ=w$、$QD=z$。
+
+\textup{(a)} 证明
+\[
+\frac xy=\frac wz=\varphi,
+\]
+其中 $\varphi$ 是黄金比例。
+
+\textup{(b)} 若进一步假设 $ABCD$ 为加菲尔德矩形，
+证明它是一个\textbf{黄金加菲尔德矩形}。
+
+\item 证明无穷几何级数
+\[
+1+\frac1{\varphi^2}+\frac1{\varphi^4}
++\frac1{\varphi^6}+\cdots=\varphi
+\]
+可以用一个长宽比为 $\varphi:1$ 的黄金矩形图示。
+
+\item 证明原书图~8.4.3 中黄金菱形的锐角等于
+$\arctan2$，钝角等于
+$\arctan1+\arctan3$。
+
+\item 利用黄金矩形与黄金长方体，
+为下列恒等式作出几何图解：
+\[
+\textup{(a)}\quad\varphi^2+\varphi^{-2}=3,
+\qquad
+\textup{(b)}\quad\varphi^3-\varphi^{-3}=4.
+\]
+
+\item 推导下列金属比例的另两种表达式：
+\[
+\textup{(a)}\quad\varphi_2=\tan\frac{3\pi}8,
+\qquad
+\textup{(b)}\quad\varphi_4=\varphi^3.
+\]
+
+\item 将一个正方形沿与其边平行的线段
+分割成 $n$ 个矩形，如原书图~8.7.4。
+对每块小矩形，计算其短边 $a_i$
+与长边 $b_i$ 的比值。
+证明这些比值之和始终不小于 $1$：
+\[
+\sum_{i=1}^n\frac{a_i}{b_i}\ge1.
+\]
+
+\item 原书图~8.7.5 中各有一块矩形，
+被分割成两个正方形和一块倒数矩形。
+分别求图 (a)、(b) 中原矩形及其倒数矩形的纵横比。
+
+\item 据 [Stephen, 1956] 所述，
+达·芬奇在安排画布构图时运用了黄金比例，
+使视觉焦点位于对角线
+与从顶点作出的垂线的交点。
+参见原书图~8.7.6。
+如果作到对角线的垂线与矩形的两条长边
+交于其中点，这个矩形是否一定是黄金矩形？
+
+\item 原书图~8.7.7 展示一个加菲尔德矩形，
+其中灰色三角形是等腰直角三角形。
+
+\textup{(a)} 当 $x>1$ 取什么值时，
+图中三个白色直角三角形互相相似？
+
+\textup{(b)} 对该 $x$，矩形的纵横比是多少？
+
+\item 四个连续斐波那契数也满足类似卡西尼恒等式的性质：
+将外侧两数相乘并减去内侧两数的乘积，
+结果总在 $+1,-1$ 之间交替。
+例如
+\[
+2\cdot8-3\cdot5=+1,\quad
+3\cdot13-5\cdot8=-1,\quad
+5\cdot21-8\cdot13=+1.
+\]
+证明对一切 $n\ge3$，
+\[
+F_{n-2}F_{n+1}-F_{n-1}F_n=(-1)^{n-1}.
+\]
+\emph{提示：}使用多卡涅恒等式。
+
+\item 证明
+\[
+\sum_{k=1}^{\infty}
+\arctan\frac1{F_{2k+1}}=\frac\pi4.
+\]
+\emph{提示：}用式~\eqref{eq:ch08-fib-arctan}
+将左边改写成望远镜级数。
+
+\item 对 $n\ge2$，
+给出 $F_{n+1}^2$ 的下列五种表达式的几何图解：
+\[
+\begin{aligned}
+F_{n+1}^2
+&=2F_{n+1}F_n-F_n^2+F_{n-1}^2\\
+&=2F_{n+1}F_{n-1}+F_n^2-F_{n-1}^2\\
+&=F_n^2+F_{n-1}^2+2F_nF_{n-1}\\
+&=F_{n+1}F_{n-1}+F_nF_{n-1}+F_n^2\\
+&=F_{n+1}F_n+F_nF_{n-1}+F_{n-1}^2.
+\end{aligned}
+\]
+\emph{提示：}一幅图即可说明所有等式。
+
+\item 修改例~8.6.5 的图形，证明
+\[
+\begin{aligned}
+F_1F_3+F_2F_4+\cdots+F_{2n}F_{2n+2}
+&=F_2^2+F_3^2+\cdots+F_{2n+1}^2\\
+&=F_{2n+1}F_{2n+2}-1.
+\end{aligned}
+\]
+\emph{提示：}取尺寸为
+$F_{2n+1}\times F_{2n+2}$ 的矩形，
+去掉一角的单位正方形，再用两种方式分割。
+
+\item 证明
+\[
+2\sum_{i=1}^{n}F_i^2F_{i+1}
+=F_nF_{n+1}F_{n+2}.
+\]
+\emph{提示：}将左边改写成望远镜级数。
+
+\item 对 $n\ge3$，证明
+\[
+F_{n+2}^2-F_{n-2}^2=3F_{2n}.
+\]
+\emph{提示：}如原书图~8.7.8，
+用两种方法计算一个大等边三角形中
+边长为单位长度、朝上或朝下的小等边三角形的个数。
+注意中间白色小三角形的边长为 $F_{n-2}$。
+
+\item 设 $M,N$ 分别为矩形 $ABCD$
+边 $BC,CD$ 的中点，
+其他点 $P,Q,R$ 按原书图~8.7.9 构造。
+证明灰色四边形 $APQR$ 为圆内接四边形。
+
+\item 第~1.3 节曾证明四边形定律与平行四边形定律。
+是否也存在类似的“矩形定律”？
+
+\item 将长方形纸片沿水平方向或竖直方向对折，
+很容易将其分成两个全等矩形。
+你能否设计一种折纸方法，
+将纸片分成\textbf{三个全等矩形}？
+
+\item 一块长宽比为 $a:b$ 的矩形纸片或金属薄片，
+可以沿两个不同方向卷成两个圆柱，
+如原书图~8.7.10。
+设 $V_h$ 表示高为 $h$ 的相应圆柱体积。
+比较这两个圆柱的体积 $V_a,V_b$。
+\end{enumerate}
+% END ORIGINAL: chapters/ch08-s7-challenges.tex

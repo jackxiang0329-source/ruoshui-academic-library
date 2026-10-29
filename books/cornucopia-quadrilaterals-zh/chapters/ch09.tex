@@ -1,0 +1,717 @@
+% 第9章：当前仅完成原PDF物理198—203页，§9.3.4题述。
+% 后续正文和本题两种证明从物理204页续接。
+% BEGIN ORIGINAL: figures/ch09-diagrams-round12.tex
+% 第9章第 198—203 物理页新娘椅的可编辑几何图；
+% 精确坐标构造 3-4-5 直角三角形及斜边外的正方形。
+\newcommand{\quadBrideChairRightTriangle}{%
+\begin{tikzpicture}[scale=.55]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at (0,4);
+\fill[gray!15] (0,0)--(3,0)--(3,-3)--(0,-3)--cycle;
+\fill[gray!25] (0,0)--(0,4)--(-4,4)--(-4,0)--cycle;
+\fill[gray!35] (3,0)--(0,4)--(4,7)--(7,3)--cycle;
+\draw[thick] (0,0)--(3,0)--(3,-3)--(0,-3)--cycle;
+\draw[thick] (0,0)--(0,4)--(-4,4)--(-4,0)--cycle;
+\draw[thick] (3,0)--(0,4)--(4,7)--(7,3)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw (0,.4)--(.4,.4)--(.4,0);
+\node[below left] at (A){$A$};
+\node[right] at (B){$B$};
+\node[above left] at (C){$C$};
+\node at (1.5,-1.5){$a^2$};
+\node at (-2,2){$b^2$};
+\node at (4.2,3.5){$c^2$};
+\end{tikzpicture}}
+\newcommand{\quadAltitudeToHypotenuse}{%
+\begin{tikzpicture}[scale=.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at (0,4);
+\coordinate (H) at (1.92,1.44);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[dashed] (A)--(H);
+\draw (0,.3)--(.3,.3)--(.3,0);
+\draw ($(H)+(-.24,-.18)$)--($(H)+(-.05,-.42)$)--($(H)+(.19,-.24)$);
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[above left] at (C){$C$};
+\node[right] at (H){$H$};
+\node[below] at (1.6,0){$a$};
+\node[left] at (0,2){$b$};
+\node[above right] at (1.5,2.1){$c$};
+\node[right] at (1.07,.8){$h$};
+\end{tikzpicture}}
+% END ORIGINAL: figures/ch09-diagrams-round12.tex
+% BEGIN ORIGINAL: chapters/ch09-s1-s3-part1.tex
+\chapter{正方形}
+\begin{flushright}\itshape
+我们这两班的专业先生们，都是正方形……\\
+\normalfont ——埃德温·A. 阿博特，《平面国》
+
+关于二项式定理，我写信告诉你，\\
+几行消息中满是欢欣。\\
+写下斜边上的正方形，\\
+又是多么欢快、多么巧妙！\\
+\normalfont ——威廉·S. 吉尔伯特，《彭赞斯的海盗》
+\end{flushright}
+
+\section{引言}
+正多边形同时具有等边与等角两个性质，
+因此简单四边形中的正多边形正是正方形。
+正方形当然还可以用其他方式刻画，
+例如圆内接菱形、圆外切且对角线等长的平行四边形、
+中点正方形四边形等。
+由于正方形同时具有圆内接、圆外切、
+等边、等角、对角线互相垂直且等长等性质，
+前几章许多关于一般四边形的定理
+都可以直接应用于正方形。
+
+\begin{quote}
+\textbf{艺术中的正方形。}
+正方形凭借其丰富的对称性，
+自古便广泛出现在艺术作品中。
+最早的例子之一见于古希腊和古罗马的镶嵌画。
+原书图~9.1.1(a) 是西班牙梅里达
+罗马艺术国家博物馆中的一块马赛克图案。
+近代绘画中也可以看到正方形：
+例如瓦西里·康定斯基
+（Wassily Kandinsky）1913 年的
+《色彩研究：同心圆中的正方形》，
+以及皮特·蒙德里安
+（Piet Mondrian）1926 年的
+《红、黄、蓝、黑构成》。
+原书图~9.1.1(b)、(c) 分别展示了后两幅作品。
+\end{quote}
+
+\section{正方形的判定}
+定理~\ref{thm:ch08-rectangle-area}
+使用简单四边形的面积 $K$ 和
+四边长 $a,b,c,d$ 刻画了矩形。
+接下来给出其关于正方形的对应结论。
+
+\begin{qtheorem}\label{thm:ch09-square-area}
+设简单四边形 $ABCD$ 的四边长依次为 $a,b,c,d$，
+面积为 $K$。那么它是正方形，当且仅当
+\begin{equation}\label{eq:ch09-square-area}
+\boxed{K=\frac{a^2+b^2+c^2+d^2}{4}}.
+\end{equation}
+\end{qtheorem}
+\begin{proof}
+在定理~\ref{thm:ch08-rectangle-area} 的证明中，
+我们已得到对任何简单四边形，
+\[
+K\le\frac{ab+bc+cd+da}{4},
+\]
+且等号成立当且仅当该四边形为矩形。
+另一方面，由算术—几何平均值不等式
+\[
+ab\le\frac{a^2+b^2}{2},
+\]
+等号成立当且仅当 $a=b$；
+对 $bc,cd,da$ 依次运用相同不等式，
+便得到
+\[
+ab+bc+cd+da\le a^2+b^2+c^2+d^2.
+\]
+等号成立当且仅当 $a=b=c=d$。
+把上述两个不等式结合起来，
+得到式~\eqref{eq:ch09-square-area}，
+且仅当四边形既是矩形又四边等长，
+也就是正方形时取得等号。
+\end{proof}
+
+接下来给出另一种正方形的刻画方式：
+在所有周长相等的简单四边形中，
+正方形围成的面积最大。
+\textbf{等周}（isoperimetric）一词
+即“具有相同周长”的意思。
+
+\begin{qtheorem}[四边形的等周定理]\label{thm:ch09-isoperimetric}
+设简单四边形 $Q$ 的面积为 $K$、
+周长为 $P$。那么
+\begin{equation}\label{eq:ch09-isoperimetric}
+K\le\left(\frac P4\right)^2,
+\end{equation}
+等号成立当且仅当 $Q$ 为正方形。
+\end{qtheorem}
+\begin{proof}
+令 $a,b,c,d$ 依次为 $Q$ 的四边长。
+根据定理~\ref{thm:ch08-rectangle-area}，
+\[
+K\le\frac{(a+c)(b+d)}4,
+\]
+等号成立当且仅当 $Q$ 为矩形。
+而由算术—几何平均值不等式
+\[
+\frac{\sqrt{(a+c)(b+d)}}{2}
+\le\frac{(a+c)+(b+d)}4=\frac P4,
+\]
+等号成立当且仅当 $a+c=b+d$。
+于是
+\[
+K\le\frac{P^2}{16}.
+\]
+只有 $Q$ 是矩形且相邻两边相等时，
+两步不等式才同时取等号，
+故等号成立当且仅当 $Q$ 是正方形。
+\end{proof}
+
+正方形的其他判定见挑战题~9.9 与 9.12。
+
+\section{新娘之椅与韦克滕构型}
+数学史上最著名的定理之一，是关于正方形的
+\textbf{勾股定理}。
+它见于欧几里得《几何原本》第一卷命题 47。
+1856 年的希思英译本将其陈述为：
+“在直角三角形中，
+斜边上的正方形等于
+两条直角边上的正方形之和。”
+欧几里得的证明经常配以一个后来被称为
+\textbf{新娘之椅}（bride's chair）的几何图形。
+\begin{figure}[htbp]
+\centering\quadBrideChairRightTriangle
+\caption{在一个 $3$—$4$—$5$ 直角三角形的三边外作正方形（新娘之椅示意）}
+\label{fig:ch09-bride-chair-geometry}
+\end{figure}
+
+原书图~9.3.1 展示了该图的两个历史版本：
+一个出自 1576 年在塞维利亚出版的
+《几何原本》西班牙语译本，
+另一个出现在希腊 1955 年发行的邮票上。
+
+为什么这种构图被称为“新娘之椅”？
+关于这一称谓，弗洛里安·卡约里
+（Florian Cajori，1899）曾引用一段
+有关阿拉伯语名称与希腊词汇演变的解释，
+但这种词源推测尚存争论。
+无论名称从何而来，它所表现的确是
+勾股定理中三个正方形之间的面积关系。
+
+勾股定理已有许多不同的证明：
+第 1、6、7、8 章已经介绍了其中几种。
+下面继续考察“新娘之椅”所引出的拼图证明。
+
+\begin{qexample}[为“新娘之椅”加框]
+如原书图~9.3.2(a)，
+将直角三角形两条直角边所作的正方形
+及斜边上的正方形，放入一个
+长为 $a+2b$、宽为 $2a+b$ 的矩形框架中。
+原书图~9.3.2(b) 展示另一种
+利用全等多边形分割的框架。
+两块构图中，同色或同形的多边形彼此全等，
+因而具有相同面积；
+把它们从框架中去掉，剩余区域的面积关系给出
+\[
+c^2=a^2+b^2.
+\]
+\end{qexample}
+
+\begin{qexample}[分割“新娘之椅”]
+把三角形两直角边上所作的正方形
+分割成若干多边形，
+再通过平移、旋转等方式重新排列，
+恰好拼成斜边上的正方形，
+就得到勾股定理的\textbf{剖分证明}。
+这样的剖分并不唯一；
+原书图~9.3.3 给出了三种不同方案。
+\end{qexample}
+
+\begin{qexample}[七巧板]\label{ex:ch09-tangram}
+原书图~9.3.3 的若干拼图，
+会让人联想到起源于中国、
+已有两百多年历史并传遍世界的
+\textbf{七巧板}（tangram）。
+传统七巧板由七块多边形组成，
+包括五块三角形、一块正方形和一块平行四边形。
+原书图~9.3.4(a) 展示了七巧板的常见分割方式，
+图~9.3.4(b) 则说明它如何与一个直角三角形
+及三个正方形相联系。
+其中七块板可以重新组合为各式各样的人形、
+动物形和其他形状。
+
+人们还研究七巧板究竟能拼出多少种凸多边形。
+其答案恰好是 \textbf{13 种}，
+1942 年由王与熊（Wang and Hsiung）给出证明。
+原书图~9.3.5 绘出了这十三种构型。
+其中包括一种三角形与六种简单四边形，
+以及六种五边形或六边形。
+如果不要求凸性，
+则还存在其他五边形、六边形七巧板拼法。
+详见 [Gardner, 1988, pp.~27--54]。
+第~9.5 节还将研究正方形的其他剖分问题。
+\end{qexample}
+
+\begin{quote}
+\textbf{七巧板中的“消失面积”谜题。}
+如果在传统七巧板七块拼图之外，
+再加入两块细长的 L 形拼板，
+便可构造一个有趣的面积悖论
+[Sarcone, 2017]。
+原书图中左侧九块拼板填满一个矩形，
+似乎剩下一小块黑色空洞；
+把拼板重新排列后，
+右侧矩形中的空洞却消失了。
+但空洞真的消失了吗？
+参见挑战题~9.6。
+\end{quote}
+
+\begin{qexample}[勾股定理的一条推论]\label{ex:ch09-pythagorean-corollary}
+下一个推论建立了直角三角形中的
+另一条与勾股定理相似的恒等式，
+原书接下来将给出一种代数证明和一种几何证明。
+
+\begin{qcorollary}\label{cor:ch09-hypotenuse-altitude}
+在一直角三角形中，
+设两条直角边长为 $a,b$，
+斜边长为 $c$，
+斜边上的高为 $h$。那么
+\begin{equation}\label{eq:ch09-hypotenuse-altitude}
+\boxed{(c+h)^2=(a+b)^2+h^2}.
+\end{equation}
+\end{qcorollary}
+
+\begin{figure}[htbp]
+\centering\quadAltitudeToHypotenuse
+\caption{直角三角形的斜边高 $h$（为推论 9.3.1 附加的几何示意）}
+\label{fig:ch09-altitude-to-hypotenuse}
+\end{figure}
+\end{qexample}
+
+% 上述推论的原书两种证明从物理第 204 页开始，后续批次接入。
+% END ORIGINAL: chapters/ch09-s1-s3-part1.tex
+
+% BEGIN ORIGINAL: figures/ch09-diagrams-round13.tex
+% 第四批新绘：原书图9.4.1、9.5.1的关键几何关系。
+% TikZ 宏仅作与证明一致的可编辑数学图，不替代9.3.7—9.3.9多面板精绘。
+\newcommand{\quadInscribedTriangleSquare}{%
+\begin{tikzpicture}[scale=.82]
+  \coordinate (A) at (-3,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (0,4);
+  \fill[gray!15] (-1.2,0) rectangle (1.2,2.4);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (-1.2,0)--(1.2,0)--(1.2,2.4)--(-1.2,2.4)--cycle;
+  \draw[dashed] (C)--(0,0);
+  \draw (0,.22)--(.22,.22)--(.22,0);
+  \node[below left] at (A){$A$};
+  \node[below right] at (B){$B$};
+  \node[above] at (C){$C$};
+  \node[below] at (0,0){$c$};
+  \node[right] at (1.2,1.2){$s$};
+  \node[right] at (0,3.4){$h-s$};
+\end{tikzpicture}}
+
+\newcommand{\quadSixSquareTiling}{%
+\begin{tikzpicture}[scale=.72]
+ % 正方形3x3，左上2x2正方形及五个边长1的小正方形。
+ \fill[gray!22] (0,1) rectangle (2,3);
+ \draw[thick] (0,0) rectangle (3,3);
+ \draw[thick] (0,1)--(3,1) (2,1)--(2,3);
+ \draw (1,0)--(1,1) (2,0)--(2,1) (2,2)--(3,2);
+ \node at (1,2){$2^2$};
+ \node[below] at (1.5,0){$n=6$};
+\end{tikzpicture}}
+
+\newcommand{\quadSquareTriplesTiling}{%
+\begin{tikzpicture}[scale=.78]
+  \fill[gray!15] (0,0) rectangle (2,2);
+  \draw[step=1,thin,gray] (0,0) grid (3,3);
+  \draw[thick] (0,0) rectangle (3,3);
+  \draw[thick] (0,2)--(2,2)--(2,0);
+  \node[right] at (3,1.5){$3^2=2^2+5$};
+\end{tikzpicture}}
+% END ORIGINAL: figures/ch09-diagrams-round13.tex
+% BEGIN ORIGINAL: chapters/ch09-s3-end-s5.tex
+% 原书扫描PDF物理第204—210页（印刷191—197页）；接续推论9.3.1
+\begin{proof}[推论~\ref{cor:ch09-hypotenuse-altitude} 的代数证明]
+由勾股定理 $c^2=a^2+b^2$，而直角三角形面积的两种表达式给出
+$ch/2=ab/2$，故 $ch=ab$。于是
+\[
+(c+h)^2=c^2+2ch+h^2
+=a^2+b^2+2ab+h^2=(a+b)^2+h^2.
+\]
+\end{proof}
+\begin{proof}[几何证明]
+参见原书图~9.3.6。沿图中的直角三角形与附加的正方形进行分割，
+再旋转灰色的全等部分；两侧剩余白色区域与灰色区域相互对应，
+从而得到两组正方形的面积等式
+$(c+h)^2=(a+b)^2+h^2$。
+\end{proof}
+这一恒等式将在例~9.4.1 中再次使用。
+
+如果把“新娘之椅”中的直角三角形改为任意三角形，
+就会得到\textbf{韦克滕构型}（Vecten configuration），
+如原书图~9.3.7 所示。法国数学家韦克滕（Vecten）
+曾在 1810—1816 年间任尼姆高中的数学教师，
+并在《热尔冈日年刊》发表多篇有关该构型的论文。
+
+\begin{qexample}[韦克滕构型的侧翼三角形]\label{ex:ch09-vecten-flanks}
+在三角形三边外分别作正方形，
+并连接外部正方形相邻的顶点，
+便得到原书图~9.3.7(b) 的三个灰色三角形，
+它们称为韦克滕构型的\textbf{侧翼}（flanks）。
+把每个侧翼绕对应正方形的中心逆时针旋转 $90^\circ$，
+可见其面积等于原三角形面积，因为二者底边和高相同
+[Snover, 2000]。
+
+原书图~9.3.8 还把外侧边长记为 $x,y,z$，
+中间三角形边长记为 $a,b,c$。
+图中两个全等平行四边形的对角线分别具有长度 $a,x$，
+其边长为 $b,c$。由平行四边形定律
+\[
+x^2+a^2=2b^2+2c^2,
+\qquad
+\boxed{x=\sqrt{2b^2+2c^2-a^2}}.
+\]
+循环置换得
+\[
+y=\sqrt{2a^2+2c^2-b^2},\qquad
+z=\sqrt{2a^2+2b^2-c^2}.
+\]
+\end{qexample}
+
+\begin{qexample}[放大的韦克滕构型]\label{ex:ch09-enlarged-vecten}
+原书图~9.3.9(a) 将上述构型进一步放大：
+在侧翼最外侧再作正方形；图~9.3.9(b)
+画出了中间为直角三角形时的情形。
+有关平方和的代数恒等式列于挑战题~9.2：
+\[
+\begin{aligned}
+y^2-x^2&=3(a^2-b^2),\\
+z^2-y^2&=3(b^2-c^2),\\
+x^2-z^2&=3(c^2-a^2),\\
+x^2+y^2+z^2&=3(a^2+b^2+c^2).
+\end{aligned}
+\]
+在直角三角形的特殊情况下，还有 $x^2+y^2=5z^2$。
+\end{qexample}
+
+\section{三角形中的内接正方形}
+上一节讨论了在三角形和四边形的各边外作正方形。
+本节则研究\textbf{内接于三角形}的正方形：
+正方形四顶点均位于三角形的边上，
+因而至少有一边位于三角形某一边上。
+
+\begin{qtheorem}\label{thm:ch09-inscribed-square}
+设三角形的一边长为 $c$，对应的高为 $h$。
+若内接正方形有一边位于这条长为 $c$ 的边上，
+则正方形的边长为
+\[
+\boxed{s=\frac{ch}{c+h}},
+\]
+即 $s$ 是 $c,h$ 两数调和平均数的一半。
+\end{qtheorem}
+\begin{proof}
+见原书图~9.4.1。大三角形面积为 $ch/2$；
+把它分成正方形（面积 $s^2$）
+以及顶端和两侧的三个三角形。
+由于上方小三角形与原三角形相似，
+它的高为 $h-s$、底边为 $c-s$（按图拼接），
+因而也可把面积式写为
+\[
+\frac12ch=s^2+\frac12s(h-s)+\frac12s(c-s).
+\]
+化简为 $ch=s(c+h)$，即 $s=ch/(c+h)$。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\quadInscribedTriangleSquare
+\caption{三角形中内接正方形的边长 $s=ch/(c+h)$（依据原书图 9.4.1 绘制）}
+\label{fig:ch09-inscribed-square}
+\end{figure}
+
+\begin{qexample}[直角三角形内接正方形]\label{ex:ch09-right-square}
+在直角三角形中，正方形有两种不同的内接位置，
+如原书图~9.4.2(a)、(b)。哪一种面积更大？
+设两直角边长为 $a,b$，斜边长为 $c$，
+从斜边作的高为 $h$。
+根据定理~\ref{thm:ch09-inscribed-square}，
+两正方形的边长分别为
+\[
+s_1=\frac{ch}{c+h},
+\qquad s_2=\frac{ab}{a+b}.
+\]
+又因 $ab=ch$，只需比较 $c+h$ 与 $a+b$。
+推论~\ref{cor:ch09-hypotenuse-altitude} 给出
+$(c+h)^2=(a+b)^2+h^2$，
+故 $c+h>a+b$，从而 $s_1<s_2$。
+因此原书图~9.4.2(b) 中的正方形面积较大。
+\end{qexample}
+
+\section{正方形的正方形剖分及相关图形}
+前面几节研究把正方形分割为三角形和四边形。
+现在反过来研究如何把一个正方形分割成
+若干互不重叠的小正方形。
+把一个正方形切分为小正方形，称为
+\textbf{正方形剖分}（squaring a square）。
+也可以研究矩形的正方形剖分。
+
+一个正方形若不包含更小的正方形剖分，则称为\textbf{简单的}（simple）；
+否则称为\textbf{复合的}（compound）。
+若每个小正方形的边长都不相同，则称为\textbf{完美的}（perfect）；
+若允许小正方形有相同边长，则称为\textbf{非完美的}（imperfect）。
+\textbf{阶}（order）指所用小正方形的个数。
+
+\begin{qtheorem}\label{thm:ch09-dissection-n}
+对任意整数 $n\ge6$，都可以将一个正方形剖分成恰好 $n$ 个正方形。
+\end{qtheorem}
+\begin{proof}
+使用关于 $n$ 的归纳法。
+原书图~9.5.1(a) 展示 $n=6,7,8$ 的起始构造。
+对任何一个已有的 $n=k$ 块剖分，
+将其中一块小正方形等分为四个更小的正方形，
+就把总块数增加 $3$，成为 $k+3$ 块。
+由起始的 $6,7,8$ 三种情况不断加 $3$，
+即可涵盖全部整数 $n\ge6$。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\quadSixSquareTiling
+\caption{六块正方形的基本剖分（依据原书图 9.5.1(a) 绘制）}
+\label{fig:ch09-six-square}
+\end{figure}
+
+图~9.5.2 所示是两种著名的\textbf{简单完美剖分}：
+一块 $32\times33$ 的矩形剖为九个互不全等的正方形；
+另一块 $61\times69$ 的矩形由九个小正方形剖成，
+其边长依次为 $2,5,7,9,16,25,28,33,36$。
+已知最小的简单完美正方形剖分需要 $21$ 块小正方形，
+其大正方形边长为 $112$。
+
+\begin{qexample}[三块相似矩形的完美剖分与塑性数]\label{ex:ch09-plastic}
+要把一个正方形剖成三个小正方形是不可能的，
+但却可以把它分为\textbf{三个彼此相似、并不全等的矩形}。
+原书图~9.5.3(a) 中，
+三个最短的边长记为 $a>b>c>0$。
+设三个矩形的长宽比为 $x$。相似条件给出
+\[
+\frac{a+b}{a}=\frac{a+b-c}{b}=\frac bc.
+\]
+令 $x=a/b$、$y=a/c$，则 $y/x=b/c$。
+根据最大和最小矩形的相似性有 $y=x+1$，
+另外两块较大矩形的相似性给出
+\[
+1+\frac1x=x+1-\frac{x}{x+1}.
+\]
+化简得三次方程
+\[
+x^3=x+1.
+\]
+其唯一实根
+\[
+\rho=\sqrt[3]{\frac12+\sqrt{\frac{23}{108}}}
++\sqrt[3]{\frac12-\sqrt{\frac{23}{108}}}
+\approx1.3247
+\]
+称为\textbf{塑性数}（plastic number）。
+令 $c=1$，
+由 $y=x+1=\rho^3$、$a/b=\rho$，
+得 $b=\rho^2$、$a=\rho^3$，
+如原书图~9.5.3(b)。
+由于 $\rho^3+\rho^2=\rho^5$ 且
+$\rho^3+\rho^2-1=\rho^4$，
+三块矩形的纵横比均为
+$\boxed{\rho^2\approx1.7549}$。
+塑性数与黄金比例类似，也在建筑设计中出现；
+荷兰建筑师汉斯·范德兰（Hans van der Laan，
+1904—1991）曾对其进行研究。
+\end{qexample}
+
+\begin{qexample}[根号矩形的自相似分割]
+设一个矩形的纵横比为 $\sqrt n:1$，
+且有 $n$ 个按比例缩小的矩形，
+可拼成原矩形，则称这种分割为\textbf{自相似剖分}。
+如原书图~9.5.4(a)，根号 $2$ 矩形被分成
+两个面积为原矩形 $1/2,1/4,1/8,\ldots$
+的小矩形，故
+\[
+\frac12+\frac14+\frac18+\cdots=1.
+\]
+图~9.5.4(b) 的根号 $3$ 矩形，
+小灰色矩形的面积依次为 $1/3,1/9,1/27,\ldots$，
+白色矩形也形成相似分割，所以
+\[
+\frac13+\frac19+\frac1{27}+\cdots=\frac12.
+\]
+这些图形既非简单剖分，也非完美剖分。
+\end{qexample}
+
+\begin{quote}
+\textbf{补丁拼布问题（The Patch Quilt Puzzle）。}
+这一趣题曾以不同名字出现于
+[Loyd, 1914] 和 [Dudeney, 1917] 等数学趣题集。
+问题要求把一个正方形分割为若干小正方形，
+使小正方形的边长依次为不同的整数，
+并且总面积恰好等于原正方形面积。
+原书图中展示了一个 $13\times13$ 的拼布构型
+及其由大小正方形组成的答案。
+\end{quote}
+% END ORIGINAL: chapters/ch09-s3-end-s5.tex
+% BEGIN ORIGINAL: chapters/ch09-s6-s7-challenges.tex
+% 原PDF物理第211—217页（印刷198—204页），含§9.6—9.7
+\section{勾股数}
+一个\textbf{勾股三元组}（Pythagorean triple）
+是满足 $a^2+b^2=c^2$ 的正整数有序三元组 $(a,b,c)$，
+其中 $a,b$ 是直角边长，$c$ 是斜边长。
+常见例子有 $(3,4,5)$ 和 $(5,12,13)$。
+以下定理把勾股三元组与偶数平方的分解联系起来。
+
+\begin{qtheorem}\label{thm:ch09-pythagorean-triples}
+勾股三元组与满足
+$n^2=2pq$ 的正整数 $n,p,q$
+的分解一一对应。
+对应关系为
+\[
+(a,b,c)=(n+p,n+q,n+p+q),
+\]
+反过来
+\[
+(n,p,q)=(a+b-c,c-b,c-a).
+\]
+\end{qtheorem}
+\begin{proof}
+参见原书图~9.6.1。
+把面积分别为 $a^2$ 与 $b^2$ 的正方形地毯
+重叠铺放于面积为 $c^2$ 的正方形区域，
+恰留下两个 $p\times q$ 的矩形空白，
+其总面积为 $2pq$。
+因此
+\[
+a^2+b^2=c^2
+\quad\Longleftrightarrow\quad n^2=2pq.
+\]
+再由图中的线段关系得到上述对应。
+\end{proof}
+
+\begin{qexample}[无限多组勾股数]\label{ex:ch09-infinite-triples}
+\textup{(i)} 因为
+\[
+(2k)^2=2\cdot 1\cdot 2k^2,
+\]
+对任意正整数 $k$，定理~\ref{thm:ch09-pythagorean-triples}
+给出
+\[
+(2k+1)^2+(2k^2+2k)^2=(2k^2+2k+1)^2.
+\]
+因此有无穷多组勾股三元组，其中斜边与一条直角边只相差 $1$。
+
+\textup{(ii)} 另一种分解为
+\[
+(2k)^2=2\cdot k^2\cdot2.
+\]
+故又得到
+\[
+(k^2+2k)^2+(k^2+2)^2=(k^2+2k+2)^2;
+\]
+由此可知有无穷多组勾股数，其中斜边比一条直角边长 $2$。
+\end{qexample}
+前一个例子的 $(3,4,5)$ 同时满足这两个系列（取 $k=1$）。
+它还具有一个有趣特点：三条边为连续整数。
+是否还有其他勾股三元组满足这一性质？
+参见第~11.3 节。
+
+\section{挑战题}
+以下是原书 §9.7 的十五道挑战题题面，书后解答另行译排。
+
+\begin{enumerate}[label=\textbf{9.\arabic*},leftmargin=2.9em,itemsep=.85em]
+\item 原书图~9.7.1 中三个全等正方形组成一个矩形，
+三个已标记的角分别为 $x,y,z$。
+证明\textbf{三个正方形定理}：$x+y=z$。
+\item 关于放大的韦克滕构型（原书图~9.3.9(a)）：
+
+\textup{(a)} 证明
+\[
+\begin{aligned}
+y^2-x^2&=3(a^2-b^2),&
+z^2-y^2&=3(b^2-c^2),\\
+x^2-z^2&=3(c^2-a^2),&
+x^2+y^2+z^2&=3(a^2+b^2+c^2).
+\end{aligned}
+\]
+\textup{(b)} 对图~9.3.9(b) 的直角三角形，
+证明 $x^2+y^2=5z^2$。
+\item \textbf{农夫沃泽尔的地产谜题}：
+原书图~9.7.2 展示农夫的三块正方形土地，
+面积分别为 $18,20,26$ 英亩。
+为了给地产修建环形围栏，他买下了
+三块地之间的三角形空地。
+根据图中的韦克滕构型求整块地产的总面积。
+\emph{提示：}图为韦克滕构型。
+\item 将放大韦克滕构型中三块外围大正方形
+最外侧的顶点相连，形成原书图~9.7.3
+浅灰色的三个\textbf{侧翼四边形}。
+证明每块侧翼四边形的面积等于中间深灰三角形面积的 $5$ 倍。
+\item 如原书图~9.7.4(a)，凸四边形的四边长为
+$a,b,c,d$、两条对角线长为 $p,q$、面积为 $K$，
+将它们用于放大的韦克滕构型（图 9.7.4(b)）。
+设四个灰色三角形面积为 $T_1,T_2,T_3,T_4$。
+证明
+\[
+\begin{aligned}
+\textup{(i)}\quad&T_1+T_2+T_3+T_4=2K,\\
+\textup{(ii)}\quad&
+x^2+y^2+z^2+w^2=
+4(a^2+b^2+c^2+d^2)-2(p^2+q^2).
+\end{aligned}
+\]
+\item 解释例~9.3.3 之后七巧板“消失面积”拼图
+看似矛盾的原因。
+\item 如原书图~9.7.5，在同半径的半圆和圆中各内接一个正方形。
+
+\textup{(a)} 两个正方形面积之比是多少？
+\emph{提示：}将公共半径设为 $\sqrt5$。
+
+\textup{(b)} 半圆直径上的点 $A,B,C$ 如图所示。
+证明 $AC/AB=\varphi$，即黄金比例。
+\item 原书图~9.7.6 是一个等腰直角三角形与其内接正方形。
+把正方形上边 $AB$ 向右延长，
+交三角形外接圆于点 $C$。
+证明 $AC/AB=\varphi$。
+\emph{提示：}取外接圆半径为 $3$。
+\item 在面积为 $K$ 的凸四边形 $ABCD$ 内任取一点 $O$，
+设 $O$ 到四顶点的距离依次为 $x,y,z,w$，
+如原书图~9.7.7。证明
+\[
+2K\le x^2+y^2+z^2+w^2,
+\]
+且等号成立当且仅当四边形为正方形且 $O$ 为其中心。
+\item 对给定四边长的简单四边形，圆内接四边形面积最大；
+而对给定的外接圆，证明所有内接的简单四边形中，
+正方形的面积最大。
+\item 如原书图~9.7.8，在单位正方形一角挖去
+边长为 $x$ 的小正方形，剩下 L 形白色区域。
+求 $x$，使余下区域的形心恰是小正方形
+与剩余区域公共的角点。
+\item 证明以下\textbf{正方形的面积判定}：
+边长依次为 $a,b,c,d$、面积为 $K$ 的简单四边形，
+是正方形当且仅当
+\[
+\boxed{2K=\sqrt[3]{(ab+cd)(ac+bd)(ad+bc)}}.
+\]
+请注意，由 $ab+cd\le(a^2+b^2+c^2+d^2)/2$
+及其两个对应不等式，可推出定理~9.2.1
+中给出的面积刻画。
+\item 用自相似剖分图说明
+\[
+\frac14+\frac1{16}+\frac1{64}+\cdots=\frac13.
+\]
+\emph{提示：}考虑单位正方形或根号 $4$ 矩形。
+\item 设有两类拼板：
+一种是两条直角边均长为 $1$ 的等腰直角三角形，
+另一种是边长为 $1$、内角为 $45^\circ$ 与 $135^\circ$ 的菱形，
+如原书图~9.7.9(a)。
+证明可用这两类拼板铺满一个正方形，
+使其左下角附近出现图~9.7.9(b) 所示图案。
+所需两类拼板各多少块？
+\emph{提示：}每块三角形面积为 $1/2$；
+每块菱形面积为 $\sqrt2/2$。
+\item \textbf{再访索菲·热尔曼恒等式。}
+挑战题~6.10 曾用丢番图平方和恒等式证明
+\[
+x^4+4a^4=(x^2+2ax+2a^2)(x^2-2ax+2a^2).
+\]
+现在用完成平方的几何方法再证明一次。
+\emph{提示：}大正方形边长为 $x^2+2a^2$。
+\end{enumerate}
+% END ORIGINAL: chapters/ch09-s6-s7-challenges.tex

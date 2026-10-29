@@ -30,3 +30,7 @@
 ## 2026-10-29｜PR #5 第6、7章紧凑入主稿
 
 第6章源驱动的3个章分片合订为 `chapters/ch06.tex`；第7章的5个章与挑战题图分片合订为 `chapters/ch07.tex`。两章首个正文片段仍各引用旧分支单独定义的 TikZ 图形，故原样添加 `figures/ch06-diagrams-round11.tex` 与 `figures/ch07-diagrams-round11.tex`，不删改正文嵌套 `\\input`。相对旧PR 10个活跃TeX源文件，进入主分支的仅4个；历史8个分片、两份依赖图形和两个旧driver Git SHA均在现有QA清单中可验证，编译入口现至第7章。第8—11章、书末题解及PDF数学/图形终校仍待后续。
+
+## 2026-10-29｜PR #5 第8—11章历史源紧凑回迁
+
+已将旧PR #5的第8章5份、第9章5份、第10章4份、第11章6份活跃TeX分片（共20份，包含正文与TikZ图稿）按旧driver调用顺序无损合订到 `chapters/ch08.tex` 至 `chapters/ch11.tex` 四份文件，并从 `main.tex` 顺序加载第1—11章。保留全部20个原Git Blob SHA、4个旧driver SHA和BEGIN/END原始片段；现有 `qa_figure_merge_manifest.json` 与 `qa_verify_figure_merge.py` 添加逐段精确还原、节数/标签/TikZ宏依赖检查。第8、9、10、11章分别7、7、6、5节。此为历史翻译稿结构迁移，不等于定理证明、原图与实际编译的出版级验收；PR #5书后解答、索引、参考文献、版权说明及附录尚待独立整理。
