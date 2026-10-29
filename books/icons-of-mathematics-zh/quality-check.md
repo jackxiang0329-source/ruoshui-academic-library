@@ -808,3 +808,8 @@
 - **术语与中文**：正文首选直角双曲线，纠正第5章异名；第19章定义句保留“亦称等轴双曲线”，不混淆同义词。各章沿用terminology.md中的勾股定理、塞瓦线、韦恩图、星形多边形等规范译名。仍需根据原著对全书非关键词术语与复杂证明进行人工逐字校验。
 - **排版**：确认主文件用官方ElegantBook4.7、A4版芯、段首两字缩进与中文页眉。新增静态脚本`tools/audit_chinese_publication.py`并接入CI，强制检查显式草稿语、错译名称、外部位图封面及缺图跳过风险。报告`qa/publication-editorial-audit.md#publication-round-02`。
 - **尚未通过**：缺481组实际PNG的完整候选PDF/图文终验，GitHub Actions尚无真实完整XeLaTeX三轮成功及A4逐页视觉结果；中文索引为原书页码，历史照片授权未审。**不能称五项要求均已到出版级终稿**。
+
+
+## 2026-10-29 可逆整理：出版、书末、语言、私有原图溯源四个PythonQA
+
+这四份原 `tools/audit_chinese_publication.py`、`tools/verify_backmatter.py`、`tools/verify_editorial.py`、`tools/verify_private_manifest.py` 归并至唯一 `tools/verify_source_archive.py`；保留全部原UTF-8文本/历史Git SHA和每项独立失败状态，4份变1份，净减3个物理文件。两份Icons专用Actions均添加归档完整性预检并改为按原文件名调用；缺图阻断器、原图提取器、TeX归档辅助及正式PDF版式检查保持实体文件不动。未获取新分支有效的GitHub Runner真实步骤结果前，此处只记录无损源码检查，不把图像、数学或XeLaTeX/PDF终验写成通过。
