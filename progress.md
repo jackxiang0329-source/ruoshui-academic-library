@@ -1,13 +1,13 @@
-# 物理翻译｜权威进度及续译断点（2026-10-30）
+# 物理翻译 · 权威进度与续译断点（2026-10-30）
 
-- 私有仓库：`jackxiang0329-source/ruoshui-physics-trans`；主分支 `main`。原著：Giampaolo Cicogna, *Exercises and Problems in Mathematical Methods of Physics*，Springer 2018，用户 PDF 188 页。
-- **第 1/6 批**：第 1 章 §1.1，习题 1.1—1.41 共 41 道及逐题独立译校补解，首轮 TeX 已入库。
-- **第 2/6 批**：第 1 章 §1.2，习题 1.42—1.132 共 91 道及逐题独立译校补解，首轮 TeX 已入库。
-- **第 3/6 批进行中**：第 2 章 §2.1—§2.3 的 **2.1—2.48 共 48 道**全部编号题及同号补解已首轮录入；第 3 章引言、§3.1 约定及 **3.1—3.7 共 7 道**也已录入并接入主 TeX。
-- **累计：187 道原题编号与 187 份同号独立译校解答**（132 + 48 + 7）；仅代表初录覆盖，不等于严格数学终审或原著答案完整译录。
-- **下一个断点：3.8**，原印第 77 页、PDF 第 85 页，继续傅里叶变换与格林函数。第 3/6 批规划继续到第三章前半部分。
-- 新增文件：`chapters/02-complex-integrals-c.tex`、`chapters/02-complex-conformal.tex`、`chapters/03-fourier-basics-a.tex`，以及对应 `solutions/*.tex`；均已加入 `main.tex`。题号完整性由 `scripts/check_coverage.py` 静态检查。
-- 本轮数学复核关切：2.34 的复对数/根式分支归一化与跳跃符号；2.47、2.48 双圆相切点对应无穷远的边界奇性；3.6 中特征指数平面与复频平面的共轭问题。之前的第一章 1.91、1.92、1.97、1.109、1.131 等问题仍在 `errata.md`。
-- 图 2.1—2.8 以及第 3 章要求作图的频谱和格林函数仍需完整重绘和视觉核对。原书书末 `Answers and Solutions` 也仍须第 5、6 批逐条忠实译录与核对。
-- 采用官方 ElegantBook 类文件和 A4 设置；**尚无成功 XeLaTeX 生成 PDF 的验证**。之前 GitHub Actions 在任何 steps 前失败，见 Issue #1。
-- 用户要求所有文件仅推送 GitHub，不生成本地交付文件。
+- 私有仓库：`jackxiang0329-source/ruoshui-physics-trans`；权威分支 `main`，只在 GitHub 中创建、保存和更新交付文件。
+- 原著 Giampaolo Cicogna, *Exercises and Problems in Mathematical Methods of Physics* (Springer, 2018)，用户原书 PDF 共 188 页。
+- **第 1/6 批**：第 1 章 1.1—1.41 共 41 题、41 份独立译校解答，源码已提交。
+- **第 2/6 批**：第 1 章 1.42—1.132 共 91 题、91 份独立译校解答，源码已提交。
+- **第 3/6 批进行中**：第 2 章 2.1—2.48 共 48 题及解析已经首轮覆盖；第 3 章引言、§3.1.1、§3.1.2 的 **3.1—3.21 共 21 题及解析** 已连续录入。新提交 3.8—3.15（8 题）、3.16—3.21（6 题）。
+- **累计首轮题号覆盖：201 道原题与 201 份同号译校补解**（第 1 章 132 + 第 2 章 48 + 第 3 章 21）。
+- 本轮新文件：`chapters/03-fourier-basics-b.tex`、`chapters/03-fourier-operators.tex`，及相应的 `solutions/` 文件；全部接入 `main.tex` 和静态覆盖脚本。
+- **下一断点：第三章 §3.2，习题 3.22（原印 p.85，PDF p.93）**，进入缓增分布与分布 Fourier 变换。
+- 已知新的来源疑点：**3.8(1)** 中同时对所有 $q$ 的正弦积分为零会要求偶函数，不能推出全 $L^2$ 稠密；固定 $q$ 的解读才成立。**3.12(4)** 原印图像为 $\beta\ne1$，OCR 丢失不等号；已按原印恢复。见 `errata.md`、`quality-check.md`。
+- 未验收的项目：早期数学终核争议，原书书末作者答案逐项忠实译录、图 2.1—2.8 与第 3 章曲线重绘、ElegantBook A4 PDF 的实际 XeLaTeX 构建/视觉检查。不得把源码入库或静态题号覆盖等同出版质量通过。
+- GitHub Actions 历史阻塞见 Issue #1；在跑通真实构建前，不能称 PDF 生成成功。

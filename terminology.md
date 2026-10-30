@@ -41,3 +41,8 @@
 | transfer function | 传递函数 | 时不变线性系统的 $\widehat G(\omega)$ |
 | causal Green function | 因果格林函数 | $G(t)=0$ 对 $t<0$ 成立 |
 | quasi-monochromatic | 准单色 | 以 $\omega_0$ 为中心的窄频谱 |
+
+| Parseval / Plancherel identity | 帕塞瓦尔 / 普朗歇雷尔恒等式 | 原书未酉归一化时带 $1/(2\pi)$ |
+| band-limited / low-pass filter | 带限 / 低通滤波器 | 频域投影 $\mathbf1_{[-a,a]}$ |
+| uncertainty principle | 不确定性原理 | 标准差定义、等号为 Gaussian |
+| Hermite functions / Hermite operator | 埃尔米特函数 / 埃尔米特算子 | 正号傅里叶酉变换特征值 $i^n$ |
