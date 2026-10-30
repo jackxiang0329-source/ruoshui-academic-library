@@ -10,6 +10,7 @@ questions = [
     "chapters/01-hilbert-fourier.tex",
     "chapters/01-linear-operators-a.tex",
     "chapters/01-linear-operators-b.tex",
+    "chapters/01-linear-operators-c.tex",
 ]
 solutions = [
     "solutions/01-hilbert-complete.tex",
@@ -17,9 +18,10 @@ solutions = [
     "solutions/01-linear-operators-a.tex",
     "solutions/01-linear-operators-b.tex",
     "solutions/01-linear-operators-c.tex",
+    "solutions/01-linear-operators-d.tex",
 ]
 main = (root / "main.tex").read_text(encoding="utf-8")
-expected = list(range(1, 74))
+expected = list(range(1, 83))
 for label, paths, macro in [("questions", questions, "Pb"), ("solutions", solutions, "Sol")]:
     found = []
     for p in paths:
@@ -33,4 +35,4 @@ for label, paths, macro in [("questions", questions, "Pb"), ("solutions", soluti
             sys.exit(f"FAIL: environment counts inconsistent in {p}")
     if found != expected:
         sys.exit(f"FAIL: {label} numbering {found}; expected {expected}")
-print("PASS: 73 consecutive unique original problem numbers and matching solutions; main.tex input and simple environment check.")
+print("PASS: 82 consecutive unique original problem numbers and matching solutions; main.tex input and simple environment check.")
