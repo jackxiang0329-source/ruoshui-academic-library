@@ -82,6 +82,11 @@ chapter3_questions = [
     "chapters/03-ode-greens-c.tex",
     "chapters/03-ode-greens-d.tex",
     "chapters/03-spatial-boundary-a.tex",
+    "chapters/03-linear-systems-a.tex",
+    "chapters/03-linear-systems-b.tex",
+    "chapters/03-pde-heat-a.tex",
+    "chapters/03-pde-wave-a.tex",
+    "chapters/03-pde-laplace-a.tex",
 ]
 chapter3_solutions = [
     "solutions/03-fourier-basics-a.tex",
@@ -110,11 +115,17 @@ chapter3_solutions = [
     "solutions/03-ode-greens-d1.tex",
     "solutions/03-ode-greens-d2.tex",
     "solutions/03-spatial-boundary-a.tex",
+    "solutions/03-linear-systems-a.tex",
+    "solutions/03-linear-systems-b.tex",
+    "solutions/03-linear-systems-c.tex",
+    "solutions/03-pde-heat-a.tex",
+    "solutions/03-pde-wave-a.tex",
+    "solutions/03-pde-laplace-a.tex",
 ]
 q1 = check(chapter1_questions, 1, "Pb", 132)
 s1 = check(chapter1_solutions, 1, "Sol", 132)
 q2 = check(chapter2_questions, 2, "Pb", 48)
 s2 = check(chapter2_solutions, 2, "Sol", 48)
-q3 = check(chapter3_questions, 3, "Pb", 89)
-s3 = check(chapter3_solutions, 3, "Sol", 89)
+q3 = check(chapter3_questions, 3, "Pb", 113)
+s3 = check(chapter3_solutions, 3, "Sol", 113)
 print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions.")
