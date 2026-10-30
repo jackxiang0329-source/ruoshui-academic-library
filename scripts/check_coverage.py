@@ -134,4 +134,16 @@ q2 = check(chapter2_questions, 2, "Pb", 48)
 s2 = check(chapter2_solutions, 2, "Sol", 48)
 q3 = check(chapter3_questions, 3, "Pb", 131)
 s3 = check(chapter3_solutions, 3, "Sol", 131)
-print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions.")
+
+chapter4_questions = [
+    "chapters/04-groups-basic-a.tex",
+    "chapters/04-groups-basic-b.tex",
+]
+chapter4_solutions = [
+    "solutions/04-groups-basic-a.tex",
+    "solutions/04-groups-basic-b.tex",
+]
+q4 = check(chapter4_questions, 4, "Pb", 12)
+s4 = check(chapter4_solutions, 4, "Sol", 12)
+
+print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions; Chapter 4 {q4} questions/{s4} solutions.")
