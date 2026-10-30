@@ -21,3 +21,18 @@
 | Laplace transform | 拉普拉斯变换 | |
 | Green function | 格林函数 | |
 | Lie algebra | 李代数 | |
+
+| spectrum / point spectrum | 谱 / 点谱 | 与全体特征值集合的区别 |
+| degeneracy / geometric multiplicity | 简并度 / 几何重数 | 原书按物理惯例使用 |
+| adjoint / Hermitian / self-adjoint | 伴随 / 对称（厄米）/ 自伴 | 无界算子须连定义域一起比较 |
+| normal operator | 正规算子 | $TT^*=T^*T$ |
+| compact operator | 紧算子 | 有界集的像相对紧 |
+| isometric / unitary | 等距 / 酉 | 等距不必满射 |
+| operator norm convergence | 算子范数收敛 | 区别强算子、弱算子收敛 |
+| strong / weak operator convergence | 强算子 / 弱算子收敛 | 依作用于向量与双重内积判别 |
+| maximal domain / range / kernel | 最大自然定义域 / 值域 / 核 | 避免遗漏无界算子的定义域 |
+| multiplication operator | 乘法算子 | $M_\varphi f=\varphi f$ |
+| essential range / essential supremum | 本性值域 / 本性上确界 | 忽略零测集 |
+| Dirichlet / Neumann boundary conditions | 狄利克雷 / 诺伊曼边界条件 | 函数值 / 法向导数 |
+| Sobolev space | 索博列夫空间 | 如 $H^1,H^2$ |
+| rank-one operator | 秩一算子 | $Tx=v\langle w,x\rangle$ |
