@@ -36,3 +36,8 @@
 | Dirichlet / Neumann boundary conditions | 狄利克雷 / 诺伊曼边界条件 | 函数值 / 法向导数 |
 | Sobolev space | 索博列夫空间 | 如 $H^1,H^2$ |
 | rank-one operator | 秩一算子 | $Tx=v\langle w,x\rangle$ |
+
+| Fourier transform / inverse transform | 傅里叶变换 / 傅里叶逆变换 | 本书正变换核 $e^{+i\omega t}$，逆变换核 $e^{-i\omega t}/(2\pi)$ |
+| transfer function | 传递函数 | 时不变线性系统的 $\widehat G(\omega)$ |
+| causal Green function | 因果格林函数 | $G(t)=0$ 对 $t<0$ 成立 |
+| quasi-monochromatic | 准单色 | 以 $\omega_0$ 为中心的窄频谱 |
