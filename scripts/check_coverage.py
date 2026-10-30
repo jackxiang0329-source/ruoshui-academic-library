@@ -71,6 +71,7 @@ chapter3_questions = [
     "chapters/03-distributions-a.tex",
     "chapters/03-distributions-b.tex",
     "chapters/03-distributions-c.tex",
+    "chapters/03-distributions-d.tex",
 ]
 chapter3_solutions = [
     "solutions/03-fourier-basics-a.tex",
@@ -79,11 +80,15 @@ chapter3_solutions = [
     "solutions/03-distributions-a.tex",
     "solutions/03-distributions-b.tex",
     "solutions/03-distributions-c.tex",
+    "solutions/03-distributions-d1.tex",
+    "solutions/03-distributions-d2.tex",
+    "solutions/03-distributions-d3.tex",
+    "solutions/03-distributions-d4.tex",
 ]
 q1 = check(chapter1_questions, 1, "Pb", 132)
 s1 = check(chapter1_solutions, 1, "Sol", 132)
 q2 = check(chapter2_questions, 2, "Pb", 48)
 s2 = check(chapter2_solutions, 2, "Sol", 48)
-q3 = check(chapter3_questions, 3, "Pb", 36)
-s3 = check(chapter3_solutions, 3, "Sol", 36)
+q3 = check(chapter3_questions, 3, "Pb", 42)
+s3 = check(chapter3_solutions, 3, "Sol", 42)
 print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions.")
