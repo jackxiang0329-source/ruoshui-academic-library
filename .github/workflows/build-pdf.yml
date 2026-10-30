@@ -1,0 +1,40 @@
+name: Build private physics translation PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.tex'
+      - 'elegantbook.cls'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: XeLaTeX (3 passes, strict)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_xelatex: true
+          args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check A4 page size and PDF text
+        run: |
+          test -s main.pdf
+          pdfinfo main.pdf | grep -E '^Pages:|^Page size:'
+          pdfinfo main.pdf | grep -q '595.28 x 841.89 pts'
+          pdftotext main.pdf - | grep -q '希尔伯特'
+      - name: Upload private PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-translation-draft-pdf
+          path: main.pdf
+          retention-days: 14
+          if-no-files-found: error
