@@ -1,0 +1,21 @@
+# 物理翻译｜物理数学方法：习题与问题
+
+中文译稿（私人学习研究项目）。原著：Giampaolo Cicogna, *Exercises and Problems in Mathematical Methods of Physics*, Springer, 2018, DOI: 10.1007/978-3-319-76165-7。
+
+> 本仓库为 **Private**。原著与翻译受版权约束，不经授权不得公开复制、发布、转载或发行；不收录原始 PDF。书中题号、页码、原始答案与译者展开的独立解析要明确区分。
+
+## 出版排版与交付
+
+- 官方 ElegantBook 4.7，A4，XeLaTeX，简体中文；不使用非官方同名替代类。
+- `main.tex` 为唯一权威整书入口，分章节 `\input`，每题保留原著编号。
+- Git 只保存可维护的 TeX/矢量图/质检材料；PDF 由 GitHub Actions 构建并作为受控 Artifact 保存，不存本地交付文件。
+- **六批翻译** 是内容推进的六次交付，**六类质检** 是独立验收维度，二者不能混淆。
+- 详细范围见 [六批计划](docs/six-pass-plan.md)、[进度](progress.md)、[质量检查](quality-check.md)、[术语](terminology.md) 和 [原书核对](source-audit.md)。
+
+## 编译
+
+在有 TeX Live、Noto CJK 字体和 XeLaTeX 的环境中：`latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex`。GitHub Actions 成功运行后到 Actions 页下载 PDF。**未成功运行前，不宣称 PDF 已验收。**
+
+## 项目约定
+
+继续工作前先读取 `AGENTS.md`、`progress.md` 与 `quality-check.md`，按真实仓库提交和核验断点前进。翻译包含正文、前言、题目、全部小问、原书答案、图表及参考文献；与原书不同的扩展推导必须标记为“译校补解”并复核。
