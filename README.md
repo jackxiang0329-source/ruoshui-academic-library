@@ -22,3 +22,7 @@
 
 ## 翻译与构建最新状态（2026-10-30）
 第 1 批已录入习题 1.1–1.41；第 2 批首轮已录入习题 1.42–1.132（91 道），附逐题中文补解。下一断点为第 2 章习题 2.1，参阅 [进度](progress.md) 与 [独立质检](quality-check.md)。GitHub Actions 发生 runner 执行前失败，[Issue #1](https://github.com/jackxiang0329-source/ruoshui-physics-trans/issues/1) 跟踪；不得把 TeX 源码入库等同正式 PDF 成功。
+
+
+## 第 3 批阶段更新
+已开始第 2 章复变量函数 §2.1，完成习题 2.1—2.20 的中文题干与译校补解，累计首轮 152 题，下一断点 **2.21**。详见 [progress.md](progress.md)；版权与 PDF 质量门槛不变。

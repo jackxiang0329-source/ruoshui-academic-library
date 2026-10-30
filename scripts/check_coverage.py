@@ -45,3 +45,18 @@ for label, paths, macro in [("questions", questions, "Pb"), ("solutions", soluti
     if found != expected:
         sys.exit(f"FAIL: {label} numbering {found}; expected {expected}")
 print("PASS: 132 consecutive unique original problem numbers and matching solutions; main.tex input and simple environment check.")
+
+# Chapter 2, partial delivery: verified sequential numbering in §2.1 (2.1–2.20)
+second_q = ['chapters/02-complex-analytic-a.tex','chapters/02-complex-analytic-b.tex']
+second_s = ['solutions/02-complex-analytic-a.tex','solutions/02-complex-analytic-b.tex']
+for label,paths,macro in [('questions',second_q,'Pb'),('solutions',second_s,'Sol')]:
+    nums=[]
+    for p in paths:
+        t=(root/p).read_text(encoding='utf-8')
+        if f'\\\\input{{{p}}}' not in main: sys.exit('Missing input: '+p)
+        nums += [int(m) for m in re.findall(r'\\\\'+macro+r'\\{2\\.(\\d+)\\}',t)]
+        begins=re.findall(r'\\\\begin\\{([a-zA-Z*]+)\\}',t)
+        ends=re.findall(r'\\\\end\\{([a-zA-Z*]+)\\}',t)
+        if sorted(begins)!=sorted(ends):sys.exit('Bad environment counts: '+p)
+    if nums!=list(range(1,21)):sys.exit(f'Bad chapter 2 {label} numbering: {nums}')
+print('PASS: Chapter 2 numbered questions and answers 2.1 through 2.20')
