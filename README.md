@@ -21,4 +21,4 @@
 继续工作前先读取 `AGENTS.md`、`progress.md` 与 `quality-check.md`，按真实仓库提交和核验断点前进。翻译包含正文、前言、题目、全部小问、原书答案、图表及参考文献；与原书不同的扩展推导必须标记为“译校补解”并复核。
 
 ## 翻译与构建最新状态（2026-10-30）
-第 1 批已录入习题 1.1–1.41；第 2 批已经录入习题 1.42–1.90（49 道），附逐题中文补解。下一断点为习题 1.91，参阅 [进度](progress.md) 与 [独立质检](quality-check.md)。GitHub Actions 发生 runner 执行前失败，[Issue #1](https://github.com/jackxiang0329-source/ruoshui-physics-trans/issues/1) 跟踪；不得把 TeX 源码入库等同正式 PDF 成功。
+第 1 批已录入习题 1.1–1.41；第 2 批首轮已录入习题 1.42–1.132（91 道），附逐题中文补解。下一断点为第 2 章习题 2.1，参阅 [进度](progress.md) 与 [独立质检](quality-check.md)。GitHub Actions 发生 runner 执行前失败，[Issue #1](https://github.com/jackxiang0329-source/ruoshui-physics-trans/issues/1) 跟踪；不得把 TeX 源码入库等同正式 PDF 成功。
