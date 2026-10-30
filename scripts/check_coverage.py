@@ -1,38 +1,36 @@
 #!/usr/bin/env python3
-"""Static coverage check: NOT a XeLaTeX or mathematical proof verification."""
+"""Only static structural QA. No claims about maths, compilation or PDF."""
 from pathlib import Path
 import re
 import sys
 
 root = Path(__file__).resolve().parent.parent
-question_files = [
-    root / "chapters/01-hilbert-complete.tex",
-    root / "chapters/01-hilbert-fourier.tex",
+questions = [
+    "chapters/01-hilbert-complete.tex",
+    "chapters/01-hilbert-fourier.tex",
+    "chapters/01-linear-operators-a.tex",
+    "chapters/01-linear-operators-b.tex",
 ]
-solution_files = [
-    root / "solutions/01-hilbert-complete.tex",
-    root / "solutions/01-hilbert-fourier.tex",
+solutions = [
+    "solutions/01-hilbert-complete.tex",
+    "solutions/01-hilbert-fourier.tex",
+    "solutions/01-linear-operators-a.tex",
+    "solutions/01-linear-operators-b.tex",
+    "solutions/01-linear-operators-c.tex",
 ]
 main = (root / "main.tex").read_text(encoding="utf-8")
-expected = list(range(1, 42))
-def collect(paths, macro):
-    text = "\n".join(p.read_text(encoding="utf-8") for p in paths)
-    return [int(x) for x in re.findall(r"\\" + macro + r"\{1\.(\d+)\}", text)]
-for label, paths, macro in [
-    ("questions", question_files, "Pb"),
-    ("solutions", solution_files, "Sol"),
-]:
-    found = collect(paths, macro)
-    if found != expected:
-        print(f"ERROR: {label} expected 1..41, found {found}", file=sys.stderr)
-        sys.exit(1)
+expected = list(range(1, 74))
+for label, paths, macro in [("questions", questions, "Pb"), ("solutions", solutions, "Sol")]:
+    found = []
     for p in paths:
-        if f"\\input{{{p.relative_to(root).as_posix()}}}" not in main:
-            sys.exit(f"ERROR: main.tex does not include {p}")
-for p in [*question_files, *solution_files]:
-    t = p.read_text(encoding="utf-8")
-    begins = re.findall(r"\\begin\{([A-Za-z*]+)\}", t)
-    ends = re.findall(r"\\end\{([A-Za-z*]+)\}", t)
-    if sorted(begins) != sorted(ends):
-        sys.exit(f"ERROR: environment counts differ in {p}")
-print("PASS: 41 numbered questions and 41 solutions; inputs and environment counts verified.")
+        source = (root / p).read_text(encoding="utf-8")
+        found += [int(n) for n in re.findall(r"\\" + macro + r"\{1\.(\d+)\}", source)]
+        if f"\\input{{{p}}}" not in main:
+            sys.exit(f"FAIL: main.tex missing input {p}")
+        begins = re.findall(r"\\begin\{([a-zA-Z*]+)\}", source)
+        ends = re.findall(r"\\end\{([a-zA-Z*]+)\}", source)
+        if sorted(begins) != sorted(ends):
+            sys.exit(f"FAIL: environment counts inconsistent in {p}")
+    if found != expected:
+        sys.exit(f"FAIL: {label} numbering {found}; expected {expected}")
+print("PASS: 73 consecutive unique original problem numbers and matching solutions; main.tex input and simple environment check.")
