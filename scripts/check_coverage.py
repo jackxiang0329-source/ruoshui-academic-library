@@ -35,12 +35,16 @@ chapter2_questions = [
     "chapters/02-complex-analytic-b.tex",
     "chapters/02-complex-integrals-a.tex",
     "chapters/02-complex-integrals-b.tex",
+    "chapters/02-complex-integrals-c.tex",
+    "chapters/02-complex-conformal.tex",
 ]
 chapter2_solutions = [
     "solutions/02-complex-analytic-a.tex",
     "solutions/02-complex-analytic-b.tex",
     "solutions/02-complex-integrals-a.tex",
     "solutions/02-complex-integrals-b.tex",
+    "solutions/02-complex-integrals-c.tex",
+    "solutions/02-complex-conformal.tex",
 ]
 
 def check(paths, chapter, command, count):
@@ -62,6 +66,6 @@ def check(paths, chapter, command, count):
 
 q1 = check(chapter1_questions, 1, "Pb", 132)
 s1 = check(chapter1_solutions, 1, "Sol", 132)
-q2 = check(chapter2_questions, 2, "Pb", 33)
-s2 = check(chapter2_solutions, 2, "Sol", 33)
+q2 = check(chapter2_questions, 2, "Pb", 48)
+s2 = check(chapter2_solutions, 2, "Sol", 48)
 print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions.")
