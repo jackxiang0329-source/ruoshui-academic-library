@@ -64,8 +64,12 @@ def check(paths, chapter, command, count):
         sys.exit(f"FAIL Chapter {chapter} {command} sequence: {found}; expected {expected}")
     return len(found)
 
+chapter3_questions = ["chapters/03-fourier-basics-a.tex"]
+chapter3_solutions = ["solutions/03-fourier-basics-a.tex"]
 q1 = check(chapter1_questions, 1, "Pb", 132)
 s1 = check(chapter1_solutions, 1, "Sol", 132)
 q2 = check(chapter2_questions, 2, "Pb", 48)
 s2 = check(chapter2_solutions, 2, "Sol", 48)
-print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions.")
+q3 = check(chapter3_questions, 3, "Pb", 7)
+s3 = check(chapter3_solutions, 3, "Sol", 7)
+print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions.")
