@@ -1,17 +1,14 @@
-# 物理翻译 · 权威进度与续译断点（2026-10-30）
+# 物理翻译 · 权威进度（2026-10-30）
 
-- 私有仓库：`jackxiang0329-source/ruoshui-physics-trans`；权威分支 `main`，只在 GitHub 中创建、保存和更新交付文件。
-- 原著 Giampaolo Cicogna, *Exercises and Problems in Mathematical Methods of Physics* (Springer, 2018)，用户原书 PDF 共 188 页。
-- **第 1/6 批**：第 1 章 1.1—1.41 共 41 题、41 份独立译校解答，源码已提交。
-- **第 2/6 批**：第 1 章 1.42—1.132 共 91 题、91 份独立译校解答，源码已提交。
-- **第 3/6 批进行中**：第 2 章 2.1—2.48 共 48 题及解析已经首轮覆盖；第 3 章引言、§3.1.1、§3.1.2 的 **3.1—3.42 共 42 题及解析**（其中 3.22—3.27 属于 §3.2 缓增分布） 已连续录入。本轮新提交 3.8—3.15（8 题）、3.16—3.21（6 题）及 3.22—3.27（6 题）。
-- **累计首轮题号覆盖：222 道原题与 222 份同号译校补解**（第 1 章 132 + 第 2 章 48 + 第 3 章 42）。
-- 本轮新文件：`chapters/03-fourier-basics-b.tex`、`chapters/03-fourier-operators.tex`、`chapters/03-distributions-a.tex`，及相应的 `solutions/` 文件；全部接入 `main.tex` 和静态覆盖脚本。
-- **下一断点：习题 3.43（原印 p.93，PDF p.101）**，继续缓增分布的 Fourier 正逆变换。
-- 已知新的来源疑点：**3.8(1)** 中同时对所有 $q$ 的正弦积分为零会要求偶函数，不能推出全 $L^2$ 稠密；固定 $q$ 的解读才成立。**3.12(4)** 原印图像为 $\beta\ne1$，OCR 丢失不等号；已按原印恢复。此外 **3.23(1)** 原印两组写法少一个归一化因子，分别趋于零和 δ；详见 `errata.md`、`quality-check.md`。
-- 未验收的项目：早期数学终核争议，原书书末作者答案逐项忠实译录、图 2.1—2.8 与第 3 章曲线重绘、ElegantBook A4 PDF 的实际 XeLaTeX 构建/视觉检查。不得把源码入库或静态题号覆盖等同出版质量通过。
-- GitHub Actions 历史阻塞见 Issue #1；在跑通真实构建前，不能称 PDF 生成成功。
-
-- 本轮新增：3.28—3.36 九道题及独立解析；四份源码已接入 main.tex，检查脚本覆盖至 3.36，后续仍须数学终审。
-
-- 续录 3.37—3.42 六道题及六份解析已提交，源码 chapters/03-distributions-d.tex 和 solutions/03-distributions-d1.tex 至 d4.tex 已连接到 main.tex；覆盖脚本更新至 3.42。下轮从 3.43 开始。数学终审仍未完成。
+- 唯一仓库：jackxiang0329-source/ruoshui-physics-trans，主分支 main；原著 Giampaolo Cicogna, *Exercises and Problems in Mathematical Methods of Physics* (Springer, 2018)，原始 PDF 188 页。
+- **第 1/6 批**：第 1 章 1.1—1.41（41 题），初录题干与独立译校补解。
+- **第 2/6 批**：第 1 章 1.42—1.132（91 题），初录题干与独立译校补解。
+- **第 3/6 批**：第 2 章 2.1—2.48（48 题）、第 3 章 3.1—3.42（42 题），计划页段的编号题已初录；非编号内容、图形、原书附录及 PDF 验收尚未完成。
+- **第 4/6 批正在进行**：第 3 章 3.43—3.70（28 题）初录完成，其中本轮 **3.58—3.70 新增 13 道题及同号解析**，原印 pp.98—103、PDF pp.106—111。
+- **累计首轮 250 道原书编号题、250 份对应独立译校补解**（第 1 章 132、第 2 章 48、第 3 章 70）；独立补解不等于作者书末原答案逐字译录。
+- **下一断点：3.71，原印 p.103 / PDF p.111。** 继续一阶 ODE、格林函数及后续拉普拉斯变换。
+- 本轮新增章节文件：chapters/03-distributions-h.tex、chapters/03-operators-cont.tex、chapters/03-ode-greens-a.tex；对应解答文件：solutions/03-distributions-h.tex、03-operators-cont-a.tex、03-operators-cont-b.tex、03-ode-greens-a.tex，均已通过 main.tex 引用。
+- 题号检测 scripts/check_coverage.py 现在以第 3 章 3.1—3.70 的 70 道题与 70 份解答为目标。
+- 来源校勘：3.62(1) 原印 Dirac 梳恒等式疑似差系数 2；3.63(2) 柯西核总质量为 π，趋近 πδ，需除以 π 才是标准 δ 核。详见 errata.md。
+- 未完成的质量门槛：早期数学争议的独立终审、原书书末作者答案逐条对照、原始图表/TikZ、实际 ElegantBook 4.7 A4 XeLaTeX 构建和 PDF 视觉检查。GitHub Actions 之前的 runner 阻塞见 Issue #1。不能将源码入库等同出版验收。
+- 只在 GitHub 推送文件，不生成本地交付版本。下轮先阅读 AGENTS.md、progress.md、quality-check.md。
