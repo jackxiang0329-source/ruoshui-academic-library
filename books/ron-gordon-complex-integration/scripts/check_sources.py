@@ -191,6 +191,23 @@ def main() -> int:
         if ROOT / image_file not in visited:
             errors.append(f"missing Chapter 6 vector figure: {image_file}")
 
+    # QC8: prevent duplicate printed figure numbers in Chapter 6.
+    for image_file in ("ch06-loglog-basic", "ch06-loglog-next",
+                       "ch06-stieltjes-error", "ch06-bessel-error",
+                       "ch06-bessel-peak", "ch06-tangent-error",
+                       "ch06-erf-error", "ch06-stieltjes-h", "ch06-dogbone"):
+        fig = ROOT / "figures" / (image_file + ".tex")
+        if fig.is_file():
+            fig_text = uncomment(fig.read_text(encoding="utf-8"))
+            if re.search(r"\\caption\{图\s*6\.\d+", fig_text):
+                errors.append(f"duplicated figure number in {fig}")
+            if re.search(r"\$[^$]*[α-ωΑ-Ω][^$]*\$", fig_text):
+                errors.append(f"raw Greek glyph inside math mode in {fig}")
+
+    chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
+    if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
+        errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
+
     epilogue = ROOT / "chapters/epilogue.tex"
     if epilogue not in visited:
         errors.append("Epilogue must be included from main.tex")
