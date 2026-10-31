@@ -85,6 +85,21 @@ for p in files:
         if not (root / name).is_file():
             problems.append(f"{relative}: missing input file: {name}")
 
+
+# A simplified source tree should contain no unreferenced reader-facing fragments.
+main_source = (root / "main.tex").read_text(encoding="utf-8")
+inputs = re.findall(r"\\input\{([^}]+)\}", main_source)
+input_paths = [name if name.endswith(".tex") else name + ".tex" for name in inputs]
+if len(input_paths) != len(set(input_paths)):
+    duplicates = sorted({name for name in input_paths if input_paths.count(name) > 1})
+    problems.append(f"main.tex: duplicate input paths: {duplicates}")
+content_dirs = ("chapters", "solutions", "appendices", "frontmatter")
+for folder in content_dirs:
+    for tex in sorted((root / folder).glob("*.tex")):
+        relative = tex.relative_to(root).as_posix()
+        if relative not in input_paths:
+            problems.append(f"main.tex: orphan manuscript content: {relative}")
+
 if problems:
     for problem in problems:
         print("FAIL:", problem)
