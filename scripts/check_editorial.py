@@ -11,11 +11,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BOOK_DIRS = ("chapters", "solutions", "appendices", "frontmatter")
+BOOK_DIRS = ("chapters", "solutions", "appendices", "frontmatter", "figures")
 DRAFT_PHRASES = re.compile(
-    r"草稿|旧中文|旧译稿|旧中文版|上一版|本轮|本批|下一断点|待补录|"
-    r"待终校|待复核|待核验|文字抽取|OCR|源页确认|版本说明|初录|"
-    r"译校|待独立终核|原著原印已高清核实|未完全解出"
+    r"草稿|初稿|旧稿|旧译稿|旧中文版|旧版|上一版|本轮|本批|下一轮|下一断点|"
+    r"待录|待补录|待核|待校|待终校|待终核|待终审|待复核|待核验|待独立终核|"
+    r"文字抽取|文字识别|PDF文本|OCR|源页确认|版本说明|初录|录入|校对记录|"
+    r"质检|批次|译校(?:提示|辨析|说明|补解)|原著原印已高清核实|未完全解出|"
+    r"未最终(?:确认|校对|验收)"
 )
 NONSTANDARD_TERMS = {
     "傅立叶": "傅里叶",
@@ -30,6 +32,39 @@ NONSTANDARD_TERMS = {
     "Dirichlet": "狄利克雷",
     "Parseval": "帕塞瓦尔",
     "Poisson": "泊松",
+    "Bessel": "贝塞尔",
+    "Sobolev": "索博列夫",
+    "Neumann": "诺伊曼",
+    "Fresnel": "菲涅耳",
+    "Riemann": "黎曼",
+    "Lebesgue": "勒贝格",
+    "Euler": "欧拉",
+    "Gaussian": "高斯",
+    "Hermite": "埃尔米特",
+    "Green": "格林",
+    "Bromwich": "布罗姆维奇",
+    "Cauchy": "柯西",
+    "Hankel": "汉克尔",
+    "Schur": "舒尔",
+    "Lorentz": "洛伦兹",
+    "Poincaré": "庞加莱",
+    "d'Alembert": "达朗贝尔",
+    "Hamiltonian": "哈密顿量",
+    "Hamilton": "哈密顿",
+    "Hermitian": "厄米",
+    "Zeeman": "塞曼",
+    "Stark": "斯塔克",
+    "Casimir": "卡西米尔",
+    "Runge": "龙格",
+    "Lenz": "楞次",
+    "Lie": "李",
+    "boost": "推动",
+    "Euclidean": "欧几里得",
+    "Abelian": "阿贝尔",
+    "Hamel": "哈梅尔",
+    "Killing": "基灵",
+    "Ado": "阿多",
+    "Coulomb": "库仑",
 }
 
 
@@ -58,7 +93,7 @@ def check() -> int:
             term_line = re.sub(
                 r"\\(?:input|include|includegraphics)\{[^{}]*\}", "", line
             )
-            for match in DRAFT_PHRASES.finditer(line):
+            for match in DRAFT_PHRASES.finditer(term_line):
                 findings.append(
                     (str(path.relative_to(ROOT)), line_number, "draft", match.group())
                 )

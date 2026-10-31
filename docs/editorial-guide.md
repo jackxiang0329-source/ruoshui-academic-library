@@ -29,7 +29,7 @@
 | Green function | 格林函数 | 固定译名 |
 | causal / anticausal | 因果 / 反因果 | 明确时间方向 |
 | transfer function | 传递函数 | 系统频域乘子 |
-| Kramers–Kronig relations | 克拉默斯—克勒尼希关系 | 与因果性和Hilbert变换相关 |
+| Kramers–Kronig relations | 克拉默斯—克勒尼希关系 | 与因果性和希尔伯特变换相关 |
 | Dirichlet / Neumann conditions | 狄利克雷 / 诺伊曼边界条件 | 分别为函数值和法向导数 |
 | d'Alembert equation | 达朗贝尔方程 | 一维波动方程 |
 | Poisson kernel | 泊松核 | 区别泊松方程 |
