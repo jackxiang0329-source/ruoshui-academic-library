@@ -26,10 +26,15 @@ def check_tex(path: pathlib.Path) -> list[str]:
                 break
     if depth != 0:
         errors.append(f"{path}: unbalanced TeX braces ({depth})")
-    opens = re.findall(r"\\begin\{([^}]+)\}", src)
-    closes = re.findall(r"\\end\{([^}]+)\}", src)
-    if opens != closes:
-        errors.append(f"{path}: environment order mismatch: {opens} vs {closes}")
+    stack: list[str] = []
+    for action, env in re.findall(r"\\(begin|end)\{([^}]+)\}", src):
+        if action == "begin":
+            stack.append(env)
+        elif not stack or stack.pop() != env:
+            errors.append(f"{path}: mismatched closing environment {env}")
+            break
+    if stack:
+        errors.append(f"{path}: unclosed environments: {stack}")
     return errors
 
 def main() -> int:
