@@ -88,6 +88,31 @@ for p in files:
 
 # A simplified source tree should contain no unreferenced reader-facing fragments.
 main_source = (root / "main.tex").read_text(encoding="utf-8")
+# Book navigation and chapter structure are content contracts, not just styling.
+book_inputs = [
+    "\\tableofcontents",
+    "\\input{frontmatter/preface.tex}",
+    "\\mainmatter",
+    "\\input{chapters/01-hilbert-complete.tex}",
+    "\\backmatter",
+    "\\input{solutions/01-hilbert-complete.tex}",
+    "\\input{appendices/author-answers-ch1.tex}",
+    "\\input{appendices/source-bibliography.tex}",
+    "\\input{appendices/original-publication-data.tex}",
+]
+actual_positions = [main_source.find(x) for x in book_inputs]
+if any(pos < 0 for pos in actual_positions) or actual_positions != sorted(actual_positions):
+    problems.append("main.tex: invalid Chinese reader-first book order")
+for chapter in range(1, 5):
+    path = root / f"appendices/author-answers-ch{chapter}.tex"
+    cn = ("一", "二", "三", "四")[chapter - 1]
+    section = rf"\section*{{第{cn}章}}"
+    toc_entry = rf"\addcontentsline{{toc}}{{section}}{{第{cn}章}}"
+    if section not in path.read_text(encoding="utf-8"):
+        problems.append(f"missing original-answer chapter heading: {path.name}")
+    if toc_entry not in path.read_text(encoding="utf-8"):
+        problems.append(f"missing original-answer TOC entry: {path.name}")
+
 inputs = re.findall(r"\\input\{([^}]+)\}", main_source)
 input_paths = [name if name.endswith(".tex") else name + ".tex" for name in inputs]
 if len(input_paths) != len(set(input_paths)):
