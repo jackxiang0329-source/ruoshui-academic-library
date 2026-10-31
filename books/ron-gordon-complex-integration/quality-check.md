@@ -58,3 +58,10 @@
 - **Q4 语言：** 新增译文使用完整中文行文和原编号。保留作者的叙述逻辑，在可疑原印之处有校勘说明；仍待出版语言审核及消除读者正文中的过程性校勘记录。
 - **Q5 PDF：** 本批没有可核实的完整 PDF 成功构建或字体嵌入/逐页渲染结果，不能标记完成。
 - **Q6 回归：** 通过 GitHub 远端逐文件回读和静态检查；7 个新片段已接入 main.tex，6 幅图源全部有输入。新增 Python 静态规则覆盖本批全部 134 个公式。仍需对整个文件树运行自动脚本和完整 XeLaTeX 构建。
+
+
+### 第六批最新 GitHub Actions 构建状态
+
+- [书稿构建 Run 41211587592](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41211587592)：discover 作业 failure、没有返回实际执行步骤；后续 build 作业 skipped。
+- [书目索引 Run 41211640954](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41211640954)：catalog 作业 failure，仍没有返回实际执行步骤。
+- 因未进入真正的 XeLaTeX 步骤，这些 CI 失败不构成 LaTeX 编译失败的证据；但同样不能宣布构建成功。Q5、Q6 仍为未通过。
