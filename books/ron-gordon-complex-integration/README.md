@@ -10,6 +10,7 @@
 - frontmatter/prologue.tex：序章，原 PDF 第 15 页，原书页码 xv。
 - chapters/ch01-01.tex：第一章第 1.1 节起始内容，原 PDF 第 18—22 页，覆盖至式 (1.14)。
 - chapters/ch01-01-cont.tex 至 chapters/ch01-problems.tex：第一章剩余中文翻译，原 PDF 第 22—40 页，至式 (1.102)，附章末四题、两幅 TikZ 图。
+- chapters/ch02-01-poles.tex 至 chapters/ch02-problems.tex：第二章中文翻译，原 PDF 第 41—64 页，公式 (2.1)–(2.82)，章末习题 2.1–2.4，附三幅 TikZ 围道示意图。
 
 ## 构建
 
