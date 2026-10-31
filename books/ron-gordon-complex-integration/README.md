@@ -19,6 +19,8 @@
 
 - chapters/ch05-00-fourier-foundations.tex 至 chapters/ch05-05-complex-erf-laplace-intro.tex：第五章第 6 批，原 PDF 153–188 页，公式 (5.1)–(5.134)，傅里叶变换、卷积、帕塞瓦尔、复解析性、泊松求和、复误差函数与拉普拉斯反演起始；原图 5.1–5.6 为 TikZ 矢量重绘。数学勘误另见 notes/errata.md。
 
+- chapters/ch05-06-laplace-ode-heat.tex 至 chapters/ch05-problems.tex：第 7/8 批，原 PDF 第 189–220 页，第五章公式 (5.135)–(5.268)、习题 5.1–5.15，原图 5.7–5.11 以 TikZ 矢量重绘；含拉普拉斯逆变换、热方程、双侧拉普拉斯、梅林变换及其卷积。数学修订与原印勘误详见 notes/errata.md；尚待整稿 XeLaTeX 与出版终审。
+
 ## 构建
 
 在此目录运行以下命令两次，以生成目录与交叉引用：
