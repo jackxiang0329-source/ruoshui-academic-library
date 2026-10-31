@@ -34,7 +34,7 @@
 
 ## 构建阻塞
 
-最近一次可查工作流：GitHub Actions #41188694153（https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41188694153），第 2 次尝试仍失败。GitHub Jobs 接口返回的构建任务没有执行步骤（steps: null），任务日志也不可用；因此该次失败发生在源码检查与 XeLaTeX 之前，不能据此判定 TeX 源码有错。待 runner 能正常启动后，必须重新运行 python3 scripts/check_coverage.py、严格编辑检查和完整 XeLaTeX 构建。
+最近一次可查工作流：GitHub Actions #41193476630（https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41193476630），第 2 次尝试仍失败。GitHub Jobs 接口返回的构建任务没有执行步骤（steps: null），任务日志也不可用；因此该次失败发生在源码检查与 XeLaTeX 之前，不能据此判定 TeX 源码有错。待 runner 能正常启动后，必须重新运行 python3 scripts/check_coverage.py、严格编辑检查和完整 XeLaTeX 构建。
 
 ## 发布原则
 
