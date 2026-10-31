@@ -109,7 +109,7 @@ def main() -> int:
         chapter_three_tags.extend(
             int(x) for x in re.findall(r"\\tag\{3\.(\d+)\}", src)
         )
-    expected_three = list(range(1, 131))
+    expected_three = list(range(1, 225))
     if sorted(chapter_three_tags) != expected_three:
         missing_three = sorted(set(expected_three) - set(chapter_three_tags))
         duplicates_three = sorted({x for x in chapter_three_tags
@@ -120,9 +120,19 @@ def main() -> int:
 
     for image_file in ("figures/ch03-keyhole.tex",
                        "figures/ch03-unit-positive.tex",
-                       "figures/ch03-unit-negative.tex"):
+                       "figures/ch03-unit-negative.tex",
+                       "figures/ch03-wedge.tex",
+                       "figures/ch03-dogbone-compact.tex",
+                       "figures/ch03-dogbone-full.tex"):
         if ROOT / image_file not in visited:
             errors.append(f"missing included Chapter 3 contour: {image_file}")
+
+    problems_three = ROOT / "chapters/ch03-problems.tex"
+    if problems_three not in visited:
+        errors.append("Chapter 3 problems file not included from main.tex")
+    elif not all(f"\\textbf{{3.{i}}}" in problems_three.read_text(encoding="utf-8")
+                 for i in range(1, 13)):
+        errors.append("Not all Chapter 3 problem numbers 3.1 to 3.12 appear")
 
     problems_two = ROOT / "chapters/ch02-problems.tex"
     if problems_two not in visited:
@@ -152,7 +162,7 @@ def main() -> int:
         return 1
     print(f"PASS: {len(visited)} TeX sources; Chapter 1: 102 equations, "
           "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
-          "3 drawings; Chapter 3 batch 3: 130 formulas and 3 drawings; "
+           "3 drawings; Chapter 3: 224 formulas, 12 problems, 6 drawings; "
           "balanced environments.")
     return 0
 
