@@ -16,26 +16,25 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-      - name: Install fonts
+      - name: Install PDF inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk poppler-utils
+          sudo apt-get install -y poppler-utils
       - name: Check coverage, math delimiters, TeX structure and source figures
         run: python3 scripts/check_coverage.py
       - name: Strict Chinese publication-language gate
         run: python3 scripts/check_editorial.py --strict
       - name: XeLaTeX (3 passes, strict)
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@v4
         with:
           root_file: main.tex
+          texlive_version: '2026'
+          os: debian
+          extra_system_packages: 'fonts-noto-cjk'
           latexmk_use_xelatex: true
           args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Check A4 page size and PDF text
-        run: |
-          test -s main.pdf
-          pdfinfo main.pdf | grep -E '^Pages:|^Page size:'
-          pdfinfo main.pdf | grep -q '595.28 x 841.89 pts'
-          pdftotext main.pdf - | grep -q '希尔伯特'
+      - name: Print PDF preflight (A4, fonts, text layer)
+        run: python3 scripts/check_pdf_preflight.py main.pdf
       - name: Publication-layout diagnostics (overfull boxes and embedded fonts)
         run: |
           test -s main.log
