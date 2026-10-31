@@ -247,7 +247,7 @@
 - **新增内容：** PDF251–258 完成第10章 §10.4.6 后半、§10.4.7–10.4.10（含长矩形、凹口、扇形围道）；259–261 完成 §10.5 高斯积分的留数法证明；262–264 完成 §10.6 全部18道习题。PDF265 空白。
 - **第11章：** PDF266–267 §11.1 域公理、§11.2 复函数洛必达法则；PDF268–276 §11.3 逐点/一致收敛、魏尔斯特拉斯 M 判别法、洛朗系数唯一性及第8、9章证明缺口补足；PDF277–279 §11.4 路径光滑性（3条路径的分段定义、图示和分析）。正文与例题已录入，源文无现成解答的习题不擅自虚构解答。
 - **书末：** PDF280 13条进一步阅读书目，PDF282–283 原著索引的中英术语和原著页码已录入；PDF281 空白。索引**仍指原书印刷页码**，不代表新编中文 PDF 的页码。
-- **新建10个可编辑 TeX 文件：** ch10-indented-contours-part2、ch10-indented-contours-part3、ch10-gaussian-integral、ch10-exercises、ch11-field-lhopital、ch11-uniform-examples、ch11-uniform-series、ch11-smoothness、backmatter/further-reading、backmatter/index-original-pages；全部通过远端回读验证。共约 **32,213** 个 UTF-16 字符（GitHub 返回字符串长度统计口径），含 **8个**新增 TikZ 环境。
+- **新建10个可编辑 TeX 文件：** ch10-indented-contours-part2、ch10-indented-contours-part3、ch10-gaussian-integral、ch10-exercises、ch11-field-lhopital、ch11-uniform-examples、ch11-uniform-series、ch11-smoothness、backmatter/further-reading、backmatter/index-original-pages；全部通过远端回读验证。共约 **32,213** 个 UTF-16 字符（GitHub 返回字符串长度统计口径），含 **10个**新增 TikZ 环境。
 - **主文件：** 已接入全部10个文件，并加载 multicol 支持双栏索引；仍待完整 XeLaTeX 编译。
 - **数学核对与勘误：** 10.4.6 的柯西主值与普通反常积分严格区分；10.4.8 的 \(\pi/\sin(\pi a)\)、10.4.10 的 \(\pi\sqrt3/9\) 和 10.5 的高斯积分结论局部核验。原 PDF269 的 11.3.3 尖峰函数疑似误排（第二段应为 \(2n-n^2x\) 才与图和积分相符）、PDF266 域公理缺 \(0\ne1\)、PDF277 路径参数 \(y/t\) 错字、PDF270–271 积分可积性前提已记入 errata.md。保留原书公式与译者注，未擅自改写为“原书正确版本”。
 - **静态质量检查：** 对新增10个 TeX 文件逐个执行 begin/end 环境栈、未转义花括号、美元数学模式偶数性检查；未发现不配对。静态检查**不能**代替 XeLaTeX 成功编译。
