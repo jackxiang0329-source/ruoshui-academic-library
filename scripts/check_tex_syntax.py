@@ -90,8 +90,8 @@ for p in files:
 main_source = (root / "main.tex").read_text(encoding="utf-8")
 # Book navigation and chapter structure are content contracts, not just styling.
 book_inputs = [
-    r"\tableofcontents",
     r"\input{frontmatter/preface.tex}",
+    r"\tableofcontents",
     r"\mainmatter",
     r"\input{chapters/01-hilbert-complete.tex}",
     r"\backmatter",
