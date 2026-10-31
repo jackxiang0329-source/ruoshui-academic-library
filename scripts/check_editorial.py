@@ -14,12 +14,22 @@ ROOT = Path(__file__).resolve().parent.parent
 BOOK_DIRS = ("chapters", "solutions", "appendices", "frontmatter")
 DRAFT_PHRASES = re.compile(
     r"草稿|旧中文|旧译稿|旧中文版|上一版|本轮|本批|下一断点|待补录|"
-    r"待终校|待复核|待核验|文字抽取|OCR|源页确认|版本说明|初录"
+    r"待终校|待复核|待核验|文字抽取|OCR|源页确认|版本说明|初录|"
+    r"译校|待独立终核|原著原印已高清核实|未完全解出"
 )
 NONSTANDARD_TERMS = {
     "傅立叶": "傅里叶",
     "Green氏函数": "格林函数",
     "海森堡氏群": "海森堡群",
+    "Fourier": "傅里叶",
+    "Laplace": "拉普拉斯",
+    "Hilbert": "希尔伯特",
+    "Schwartz": "施瓦茨",
+    "Plancherel": "普朗歇雷尔",
+    "Dirac": "狄拉克",
+    "Dirichlet": "狄利克雷",
+    "Parseval": "帕塞瓦尔",
+    "Poisson": "泊松",
 }
 
 
@@ -27,7 +37,7 @@ def manuscript_files() -> list[Path]:
     paths: list[Path] = []
     for folder in BOOK_DIRS:
         paths.extend(sorted((ROOT / folder).glob("*.tex")))
-    paths.extend([ROOT / "cover-design.tex", ROOT / "book-style.tex"])
+    paths.extend([ROOT / "main.tex", ROOT / "cover-design.tex", ROOT / "book-style.tex"])
     return paths
 
 
@@ -49,6 +59,9 @@ def check() -> int:
                     (str(path.relative_to(ROOT)), line_number, "draft", match.group())
                 )
             for variant, preferred in NONSTANDARD_TERMS.items():
+                # Keep author names and published titles in the original-language bibliography.
+                if path.name in {"source-bibliography.tex", "original-publication-data.tex"}:
+                    continue
                 if variant in line:
                     findings.append(
                         (
