@@ -73,9 +73,7 @@ chapter3_questions = [
     "chapters/03-pde-heat-a.tex",
     "chapters/03-pde-wave-a.tex",
     "chapters/03-pde-laplace-a.tex",
-    "chapters/03-laplace-a.tex",
-    "chapters/03-laplace-b.tex",
-    "chapters/03-laplace-c.tex",
+    "chapters/03-laplace.tex",
 ]
 chapter3_solutions = [
     "solutions/03-fourier-basics-a.tex",
@@ -91,9 +89,7 @@ chapter3_solutions = [
     "solutions/03-pde-heat-a.tex",
     "solutions/03-pde-wave-a.tex",
     "solutions/03-pde-laplace-a.tex",
-    "solutions/03-laplace-a.tex",
-    "solutions/03-laplace-b.tex",
-    "solutions/03-laplace-c.tex",
+    "solutions/03-laplace.tex",
 ]
 q1 = check(chapter1_questions, 1, "Pb", 132)
 s1 = check(chapter1_solutions, 1, "Sol", 132)
