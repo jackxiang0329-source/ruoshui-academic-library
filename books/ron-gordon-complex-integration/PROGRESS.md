@@ -37,6 +37,7 @@
 ## 本次源文件与构建核验（2026-10-31）
 
 - 经 GitHub 远端逐文件回读：已挂载的 11 份 TeX 源文件齐全，源文件引用及图文件引用可解析；章内公式编号 (1.1)—(1.102) 共 102 个，连续且无重复；原书四道习题已包含。
+- 两幅 TikZ 插图已用本地 XeLaTeX 试编译并渲染检查，图形与中文说明正常；这只验证图源，**不能代替整书 XeLaTeX 编译**。
 - 已配置独立 GitHub Actions XeLaTeX 构建：`.github/workflows/build-complex-integration.yml`。
 - 工作流运行 [41202993330](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41202993330) 返回 `failure`，查询到 job **没有启动任何 step**，无法凭此判断正文源码是否有 TeX 编译错误，也**没有获得可验收的整稿 PDF**。
 - 这里的「中文录入完成」指本批正文/原书公式/原书习题已录入 GitHub；不等于完成独立数学逐式复核、PDF 排印、版权授权或全部八批翻译。
