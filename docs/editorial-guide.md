@@ -73,6 +73,8 @@
 | Runge–Lenz vector | 龙格—楞次矢量 | 氢原子隐藏对称性 |
 | Zeeman / Stark effect | 塞曼效应 / 斯塔克效应 | 原子光谱 |
 | Hamel basis | 哈梅尔基 | 纯代数线性空间基 |
+| Minkowski spacetime | 闵可夫斯基时空 | 狭义相对论中的时空结构 |
+| Jordan–Chevalley decomposition | 若尔当—谢瓦莱分解 | 线性算子的加性与乘性分解 |
 | Killing form | 基灵型 | 李代数不变量 |
 | Ado's theorem | 阿多定理 | 有限维李代数的忠实矩阵表示 |
 | Jordan lemma / block | 若尔当引理 / 若尔当块 | 复积分与线性代数 |

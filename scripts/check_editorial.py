@@ -68,6 +68,8 @@ NONSTANDARD_TERMS = {
     "Jordan": "若尔当",
     "Weierstrass": "魏尔斯特拉斯",
     "Cayley": "凯莱",
+    "Minkowski": "闵可夫斯基",
+    "Chevalley": "谢瓦莱",
 }
 
 
