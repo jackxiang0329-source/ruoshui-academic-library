@@ -31,3 +31,10 @@
 6. **Q6 结构回归：** 完成新内容的 GitHub 远端回读、章节主文件引用与图源引用检查；本地未能访问远端仓库完整 Git 工作树，须依靠后续实际 runner 或 Git 工作树完成严格实编。
 
 下一断点为原 PDF 第 119 页，即第四章 *Cauchy Principal Value*，安排在第 5/8 批。
+
+
+### 最近一次 GitHub Actions 构建核验
+
+- [Build changed physics books / run 41207548357](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41207548357)：discover 作业失败，查询到 **0 个已启动步骤**；build 作业为 skipped，因此不能据此判断 LaTeX 源码可否编译。
+- [Check physics book catalog / run 41207569215](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41207569215)：catalog 作业报告 failure 且 **0 个已启动步骤**。
+- 结论：没有可用的本书整稿 PDF 实际构建与印前检查证据；请勿把 CI 失败自动归因为数学或 TeX 源码错误，也不能把静态检查通过当作 PDF 验收通过。
