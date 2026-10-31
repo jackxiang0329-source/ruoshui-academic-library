@@ -1,0 +1,59 @@
+# 中文书稿统一术语与编校规范
+
+## 学术术语（正式译名）
+
+| 英文名称 | 首选简体中文 | 说明 |
+|---|---|---|
+| Hilbert space | 希尔伯特空间 | 不简称H空间 |
+| complete system / basis | 完备系 / 基 | 有完备性不必为基 |
+| orthogonal / orthonormal system | 正交系 / 标准正交系 | “正交归一系”为同义表达 |
+| dense / closed subspace | 稠密子空间 / 闭子空间 | 分清闭包与闭性 |
+| domain / range / kernel | 定义域 / 值域 / 核 | 无界算子尤其注明定义域 |
+| adjoint operator | 伴随算子 | 不等于自伴 |
+| Hermitian / symmetric | 厄米（对称）算子 | 无界情形对称不一定自伴 |
+| self-adjoint | 自伴算子 | 连同定义域比较 |
+| normal / compact operator | 正规算子 / 紧算子 | 注意定义域与有界性 |
+| isometry / unitary operator | 等距映射 / 酉算子 | 酉映射应为满射 |
+| operator norm | 算子范数 | 不同于函数范数 |
+| strong / weak convergence | 强收敛 / 弱收敛 | 标注所用拓扑 |
+| spectrum / point spectrum | 谱 / 点谱 | 点谱由特征值组成 |
+| essential supremum | 本性上确界 | 忽略零测集 |
+| Fourier transform / series | 傅里叶变换 / 傅里叶级数 | 不使用傅立叶 |
+| Laplace transform | 拉普拉斯变换 | 与拉普拉斯方程区别 |
+| Parseval / Plancherel | 帕塞瓦尔 / 普朗歇雷尔 | 注意2π归一化 |
+| tempered distribution | 缓增分布 | 首次可注广义函数 |
+| Schwartz space | 施瓦茨空间 | 数学符号S |
+| principal value | 柯西主值 | PV |
+| Hadamard finite part | 阿达马有限部分 | 不同于主值 |
+| Dirac delta | 狄拉克δ分布 | 导数须标撇号 |
+| Green function | 格林函数 | 固定译名 |
+| causal / anticausal | 因果 / 反因果 | 明确时间方向 |
+| transfer function | 传递函数 | 系统频域乘子 |
+| Kramers–Kronig relations | 克拉默斯—克勒尼希关系 | 与因果性和Hilbert变换相关 |
+| Dirichlet / Neumann conditions | 狄利克雷 / 诺伊曼边界条件 | 分别为函数值和法向导数 |
+| d'Alembert equation | 达朗贝尔方程 | 一维波动方程 |
+| Poisson kernel | 泊松核 | 区别泊松方程 |
+| Sobolev space | 索博列夫空间 | 如H¹ |
+| Lie group / Lie algebra | 李群 / 李代数 | 代数直和不代表群直积 |
+| group representation | 群表示 | 忠实、不可约、酉分别说明 |
+| Schur's lemma | 舒尔引理 | 写明适用条件 |
+| character of representation | 表示的特征标 | 不要混淆特征值 |
+| Casimir operator | 卡西米尔算子 | 留意下标 |
+| Lorentz transformation / boost | 洛伦兹变换 / 沿某方向的洛伦兹变换（boost） | boost首次保留英文 |
+| rapidity | 快度 | 双曲反正切 |
+| Heisenberg group | 海森堡群 | 不是海森堡算子 |
+| Hamiltonian | 哈密顿量 / 哈密顿算子 | 按经典与量子语境 |
+| Runge–Lenz vector | 龙格—楞次矢量 | 量子时注意对称化 |
+| Zeeman / Stark effect | 塞曼效应 / 斯塔克效应 | 专业名词固定 |
+| degeneracy / multiplicity | 简并度 / 重数 | 物理与代数语境区分 |
+| Hermite polynomial / function | 埃尔米特多项式 / 埃尔米特函数 | 核对归一化 |
+
+## 中文读者与公式规范
+
+1. 采用简体中文规范标点与自然语序。定理和解答按“条件—思路—计算—结论”安排，首次出现术语可附英文，之后使用统一中文名。
+2. 傅里叶变换统一采用原书正号约定：正变换指数为 +iωt，逆变换为 −iωt 且带 1/(2π)。每个因子、δ分布、PV及平移符号都要遵从本约定。
+3. “存在”“任意”“当且仅当”及函数空间、定义域、极限拓扑必须明确，不将弱收敛与范数收敛混同。
+4. 阅读正文采用“习题 3.94”“解答 3.94”，不得出现“本轮”“旧版本”“草稿”“待核”“下一断点”等项目管理措辞。
+5. 原著确有错误时，保留原书印式并以中性“校勘说明”给出修正及证据，避免将独立更正冒充原作者答案；尚未定论的工作疑点只写在内部勘误。
+6. 公式一律使用LaTeX数学模式，长公式分行、图文不脱离、避免孤行寡行。A4双面版心要预留装订侧；阅读区不得显示技术模板名及构建版本。
+7. 章节、作者答案、数学解答的中文标点、空格、符号及变量书写应逐章整体回归；词表只提供规范，不能代替逐句审定。
