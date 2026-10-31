@@ -1,0 +1,46 @@
+name: Build Ron Gordon Complex Integration CN
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "books/ron-gordon-complex-integration/**"
+      - ".github/workflows/build-complex-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  complex-integration-pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out translation repository
+        uses: actions/checkout@v4
+
+      - name: Static check of source files
+        working-directory: books/ron-gordon-complex-integration
+        run: python3 scripts/check_sources.py
+
+      - name: Compile chapter translation with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/ron-gordon-complex-integration
+          texlive_version: "2026"
+          os: debian
+          extra_system_packages: "fonts-noto-cjk"
+          latexmk_use_xelatex: true
+          args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Verify compiled PDF is present
+        run: test -s books/ron-gordon-complex-integration/main.pdf
+
+      - name: Upload translation PDF for private reading
+        uses: actions/upload-artifact@v4
+        with:
+          name: ron-gordon-complex-integration-cn
+          path: books/ron-gordon-complex-integration/main.pdf
+          retention-days: 30
+          if-no-files-found: error
