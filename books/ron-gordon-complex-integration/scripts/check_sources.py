@@ -103,6 +103,27 @@ def main() -> int:
         errors.append(f"chapter 2 formula tags: missing={missing_two}, "
                       f"duplicates={duplicates_two}, unexpected={excess_two}")
 
+    chapter_three_tags: list[int] = []
+    for path in chapters:
+        src = uncomment(path.read_text(encoding="utf-8"))
+        chapter_three_tags.extend(
+            int(x) for x in re.findall(r"\\tag\{3\.(\d+)\}", src)
+        )
+    expected_three = list(range(1, 131))
+    if sorted(chapter_three_tags) != expected_three:
+        missing_three = sorted(set(expected_three) - set(chapter_three_tags))
+        duplicates_three = sorted({x for x in chapter_three_tags
+                                   if chapter_three_tags.count(x) > 1})
+        excess_three = sorted(set(chapter_three_tags) - set(expected_three))
+        errors.append(f"chapter 3 batch-3 tags: missing={missing_three}, "
+                      f"duplicates={duplicates_three}, unexpected={excess_three}")
+
+    for image_file in ("figures/ch03-keyhole.tex",
+                       "figures/ch03-unit-positive.tex",
+                       "figures/ch03-unit-negative.tex"):
+        if ROOT / image_file not in visited:
+            errors.append(f"missing included Chapter 3 contour: {image_file}")
+
     problems_two = ROOT / "chapters/ch02-problems.tex"
     if problems_two not in visited:
         errors.append("Chapter 2 problems file not included from main.tex")
@@ -131,7 +152,8 @@ def main() -> int:
         return 1
     print(f"PASS: {len(visited)} TeX sources; Chapter 1: 102 equations, "
           "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
-          "3 drawings; balanced environments.")
+          "3 drawings; Chapter 3 batch 3: 130 formulas and 3 drawings; "
+          "balanced environments.")
     return 0
 
 
