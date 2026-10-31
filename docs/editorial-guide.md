@@ -39,7 +39,7 @@
 | Schur's lemma | 舒尔引理 | 写明适用条件 |
 | character of representation | 表示的特征标 | 不要混淆特征值 |
 | Casimir operator | 卡西米尔算子 | 留意下标 |
-| Lorentz transformation / boost | 洛伦兹变换 / 沿某方向的洛伦兹变换（boost） | boost首次保留英文 |
+| Lorentz transformation / boost | 洛伦兹变换 / 洛伦兹推动 | 正文统一用中文；需要强调时首次括注英文 |
 | rapidity | 快度 | 双曲反正切 |
 | Heisenberg group | 海森堡群 | 不是海森堡算子 |
 | Hamiltonian | 哈密顿量 / 哈密顿算子 | 按经典与量子语境 |
@@ -62,6 +62,20 @@
 | Hermite operator / function | 埃尔米特算子 / 埃尔米特函数 | 谐振子与傅里叶变换 |
 | Green kernel | 格林核 | 与格林函数统一 |
 | Hankel contour | 汉克尔围道 | 复积分与反演公式 |
+| Schur's lemma | 舒尔引理 | 表示论 |
+| Lorentz boost | 洛伦兹推动 | 与空间旋转区分 |
+| Poincaré group / algebra | 庞加莱群 / 庞加莱李代数 | 洛伦兹群与时空平移的半直积 |
+| Euclidean group | 欧几里得群 | 刚体运动群 |
+| Abelian group | 阿贝尔群 | 交换群 |
+| Hermitian operator | 厄米算子 | 与自伴算子区别 |
+| Hamiltonian | 哈密顿量 / 哈密顿算子 | 按物理语境选择 |
+| Casimir operator | 卡西米尔算子 | 李代数表示 |
+| Runge–Lenz vector | 龙格—楞次矢量 | 氢原子隐藏对称性 |
+| Zeeman / Stark effect | 塞曼效应 / 斯塔克效应 | 原子光谱 |
+| Hamel basis | 哈梅尔基 | 纯代数线性空间基 |
+| Killing form | 基灵型 | 李代数不变量 |
+| Ado's theorem | 阿多定理 | 有限维李代数的忠实矩阵表示 |
+
 
 
 ## 中文读者与公式规范
