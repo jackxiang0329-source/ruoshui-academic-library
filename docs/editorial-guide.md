@@ -47,6 +47,9 @@
 | Zeeman / Stark effect | 塞曼效应 / 斯塔克效应 | 专业名词固定 |
 | degeneracy / multiplicity | 简并度 / 重数 | 物理与代数语境区分 |
 | Hermite polynomial / function | 埃尔米特多项式 / 埃尔米特函数 | 核对归一化 |
+| Sturm–Liouville theory | 施图姆—刘维尔理论 | 也用于边值本征值问题 |
+| Hellinger–Toeplitz theorem | 黑林格—特普利茨定理 | 处处定义的对称算子有界，注意定义域条件 |
+| Bromwich inversion formula | 布罗姆维奇反演公式 | 拉普拉斯反演积分 |
 
 ## 中文读者与公式规范
 
