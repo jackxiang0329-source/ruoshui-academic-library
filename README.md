@@ -17,7 +17,7 @@ Giampaolo Cicogna，*Exercises and Problems in Mathematical Methods of Physics*�
 
 编译：`latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex`。
 
-GitHub Actions运行 `.github/workflows/build-pdf.yml`，在XeLaTeX容器内配置中文字体，并通过 `scripts/check_pdf_preflight.py` 检查A4纸型、字体嵌入及中文文本层。只有实际编译和PDF逐页校样通过，才能宣称出版级排版已完成。
+GitHub Actions运行 `.github/workflows/build-pdf.yml`，在XeLaTeX容器内配置中文字体，并通过 `scripts/check_pdf_preflight.py` 逐页检查A4纸型，并检查字体嵌入及中文文本层。只有实际编译和PDF逐页校样通过，才能宣称出版级排版已完成。
 
 ## 阅读顺序
 

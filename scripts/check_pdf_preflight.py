@@ -33,8 +33,26 @@ def preflight(path: Path) -> None:
     # A4 is 210 x 297 mm: 595.276 x 841.890 points.
     if abs(width - 595.276) > 0.6 or abs(height - 841.890) > 0.6:
         raise ValueError(f"Expected upright A4, got {width:.2f} x {height:.2f} pt")
-    if int(pages.group(1)) < 30:
+    page_count = int(pages.group(1))
+    if page_count < 30:
         raise ValueError("PDF is unexpectedly short for this multi-chapter book")
+
+    # The cover and every interior page must have the same portrait A4 trim size.
+    page_info = run("pdfinfo", "-f", "1", "-l", str(page_count), "-box", str(path))
+    page_sizes = re.findall(
+        r"^Page\s+(\d+)\s+size:\s*([\d.]+) x ([\d.]+) pts",
+        page_info, re.M,
+    )
+    if len(page_sizes) != page_count:
+        raise ValueError(
+            f"Cannot verify A4 trim size on all pages ({len(page_sizes)}/{page_count})"
+        )
+    for number, width_text, height_text in page_sizes:
+        page_width, page_height = float(width_text), float(height_text)
+        if abs(page_width - 595.276) > 0.6 or abs(page_height - 841.890) > 0.6:
+            raise ValueError(
+                f"Page {number} is not portrait A4: {page_width:.2f} x {page_height:.2f} pt"
+            )
 
     fonts = run("pdffonts", str(path)).splitlines()
     embedded, unembedded, inspected = 0, [], 0
@@ -63,7 +81,7 @@ def preflight(path: Path) -> None:
         if label not in extracted:
             raise ValueError(f"Missing expected book content: {label}")
     print(
-        f"PASS PDF preflight: {pages.group(1)} A4 pages; "
+        f"PASS PDF preflight: {pages.group(1)} A4 pages checked individually; "
         f"{embedded} fonts embedded; searchable Chinese text."
     )
 
