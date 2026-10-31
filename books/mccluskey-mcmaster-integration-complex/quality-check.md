@@ -197,6 +197,8 @@
 - Check physics book catalog：GitHub Actions run 41239251315；catalog作业 completed/failure，runner_name为空、steps为空。
 - 不能从这种结果推断LaTeX源码编译成功，也不能直接判定源码编译失败。后续须获取真实runner日志并完成完整XeLaTeX编译与逐页PDF检查。
 
+**局部编译补充：** 本轮在隔离的最小 ctexart/XeLaTeX 探针中实际编译了路径图、正弦波图、分割围道图和环域扇区图的 TikZ 代码，XeLaTeX 返回 0 并生成1页测试PDF。这只验证所测 TikZ 片段，不代表7个章节文件或整书PDF已通过编译。
+
 ### 下一轮
 
 从原PDF第216页接续第10章 §10.1；不得重译215页。逐页审校本轮所有公式、原书脚注和图形，特别是9.1.1证明分区示意、9.2.5分割图与第10章三角函数图；并继续排查Actions环境故障。
