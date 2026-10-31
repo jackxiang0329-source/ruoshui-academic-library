@@ -9,12 +9,15 @@
 - frontmatter/preface.tex：作者前言，原 PDF 第 8—12 页，原书页码 vii—xi。
 - frontmatter/prologue.tex：序章，原 PDF 第 15 页，原书页码 xv。
 - chapters/ch01-01.tex：第一章第 1.1 节起始内容，原 PDF 第 18—22 页，覆盖至式 (1.14)。
+- chapters/ch01-01-cont.tex 至 chapters/ch01-problems.tex：第一章剩余中文翻译，原 PDF 第 22—40 页，至式 (1.102)，附章末四题、两幅 TikZ 图。
 
 ## 构建
 
 在此目录运行以下命令两次，以生成目录与交叉引用：
 
     xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+
+八批录入计划及实际状态见 PROGRESS.md。独立 CI 工作流在仓库 .github/workflows/build-complex-integration.yml 中。
 
 本目录采用 A4、ctexbook、XeLaTeX，所有公式保留可编辑 LaTeX。只有实际编译及 PDF 校验通过，才能宣称编译成功或达到出版级排版。
 
