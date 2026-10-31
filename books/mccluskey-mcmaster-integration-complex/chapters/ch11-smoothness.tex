@@ -1,0 +1,106 @@
+% 原 PDF 277--279 页：§11.4；三条路径与原图几何关系。
+\section{光滑性：分析的观点与几何的观点}
+复分析中反复出现的一个主题，是分析与几何之间的相互作用：它们常常以互补的视角揭示同一问题。不过，二者提供的信息并不总是完全一致。特别是，图形常常更适合提示应该做哪些分析，而不能完全替代分析过程。
+
+判定一条路径是否光滑就是一个例子。为使讨论具体，考虑下面的问题；它基本上重述了第 6 章习题 3。
+
+\subsection{例题}
+判断下列路径是否光滑：
+\begin{enumerate}
+\item
+\[
+\gamma_1(t)=
+\begin{cases}
+t-i,&0\le t\le2,\\
+2+(t-3)i,&2\le t\le4,\\
+6-t+i,&4\le t\le6,\\
+(7-t)i,&6\le t\le8;
+\end{cases}
+\]
+\item
+\[
+\gamma_2(t)=
+\begin{cases}
+1+2e^{-it},&-\pi\le t\le0,\\
+3-2it,&0\le t\le5/2;
+\end{cases}
+\]
+\item
+\[
+\gamma_3(t)=
+\begin{cases}
+1+2e^{-\pi it},&-1\le t\le0,\\
+3-it,&0\le t\le5.
+\end{cases}
+\]
+\end{enumerate}
+% 原 PDF 第277页第1题第三段印为 4<=y<=6；显系 t 的笔误，见 errata.md。
+
+\noindent\textbf{解}\quad
+\begin{enumerate}
+\item 对 $\gamma_1$，一幅清楚的草图已经足以得出确定结论。正方形轨迹的尖角意味着路径不可能光滑：每个尖角处运动方向突然改变，左右导数的辐角因而不可能相同。
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[->](-.5,0)--(3.6,0)node[right]{$\Re z$};
+\draw[->](0,-1.6)--(0,2)node[above]{$\Im z$};
+\draw[blue!70!black,very thick,->](0,-1)--(1.3,-1);
+\draw[blue!70!black,very thick](1.3,-1)--(2,-1)--(2,1)--(0,1)--(0,-1);
+\node[below left]at(0,-1){起点／终点};
+\node[below]at(2,-1){$2-i$};
+\node[right]at(2,1){$2+i$};
+\node[left]at(0,1){$i$};
+\node at(2.8,1.5){$\gamma_1$};
+\end{tikzpicture}
+\end{center}
+
+\item 对 $\gamma_2$，图像没有尖角。就轨迹的几何形状而言，它看上去是一条光滑路径；在半圆弧与直线相接的地方，运动方向并未发生突变，所以两侧导数的辐角相同。
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\draw[->](-1.9,0)--(4.5,0)node[right]{$\Re z$};
+\draw[->](0,-5.7)--(0,3)node[above]{$\Im z$};
+\draw[blue!70!black,very thick,->](-1,0)arc(180:95:2);
+\draw[blue!70!black,very thick](1,2)arc(90:0:2);
+\draw[blue!70!black,very thick,->](3,0)--(3,-3);
+\draw[blue!70!black,very thick](3,-3)--(3,-5);
+\node[below]at(-1,0){起点};
+\node[right]at(3,-5){终点};
+\node[right]at(3.4,1.8){$\gamma_2,\gamma_3$};
+\end{tikzpicture}
+\end{center}
+但分析定义要求我们更进一步，考察连接点两侧导数的\emph{模}，也就是运动速度。注意
+\[
+\gamma_2'(t)=
+\begin{cases}
+-2ie^{-it},&-\pi<t<0,\\
+-2i,&0<t<5/2.
+\end{cases}
+\]
+容易核实 $\gamma_2'(0)=-2i$，而且导函数在整个定义域上连续。因此 $\gamma_2$ 确实光滑。
+
+\item 现在考虑 $\gamma_3$。它的轨迹、起点、终点、运动方向，以及沿轨迹经过各点的次序，都与 $\gamma_2$ 完全一样。几何图形看不出二者的区别，因而会认为两条路径都光滑。
+
+然而，分析还要考察速度，而不只是方向。这时出现了关键差别：
+\[
+\gamma_3'(t)=
+\begin{cases}
+-2\pi i e^{-\pi it},&-1<t<0,\\
+-i,&0<t<5.
+\end{cases}
+\]
+因此
+\[
+\lim_{\substack{t\to0\\t<0}}\gamma_3'(t)
+=-2\pi i\ne-i
+=\lim_{\substack{t\to0\\t>0}}\gamma_3'(t).
+\]
+甚至不必考虑如何定义 $\gamma_3'(0)$，就知道其导函数不可能在定义域上连续。实际上，在半圆弧与末尾直线相接处，速度瞬间从每秒 $2\pi$ 个单位降到每秒 $1$ 个单位。因此 $\gamma_3$ 并不光滑，虽然单凭几何图像无法发现。
+\end{enumerate}
+
+为什么我们直到全书最后一页，才专门讨论分析与几何这两种基本工具之间的这一差别？原因很简单：\emph{对于积分，这个差别无关紧要。}本书的目的在于探索涉及复数的积分，实质上就是沿路径的积分。第 6 章（参见 6.6.18）强调过，路径积分不受行进速度影响。
+
+首先，如果需要沿 $\gamma_3$ 对连续函数 $f$ 积分，我们完全可以重新参数化半圆弧、直线段或二者，使速度匹配、路径变得光滑，而不改变积分结果。其次，这样做其实毫无必要，因为
+\[
+\boxed{\int_{\gamma_3}f
+=\int_{\text{半圆弧}}f+\int_{\text{直线段}}f,}
+\]
+右边的每一项本来就不受参数化方式的影响。就本书的主要目标而言，几何直观所提供的光滑性判断已经足够好，而且通常更容易使用。
