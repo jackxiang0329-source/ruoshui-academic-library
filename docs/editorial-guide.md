@@ -51,7 +51,7 @@
 | Hellinger–Toeplitz theorem | 黑林格—特普利茨定理 | 处处定义的对称算子有界，注意定义域条件 |
 | Bromwich inversion formula | 布罗姆维奇反演公式 | 拉普拉斯反演积分 |
 | Bessel function | 贝塞尔函数 | 区分阶数与第一、第二类 |
-| Bessel inequality | 贝塞尔不等式 | Hilbert 空间正交系 |
+| Bessel inequality | 贝塞尔不等式 | 希尔伯特空间正交系 |
 | Sobolev space | 索博列夫空间 | 如 $H^1$、$H^2$ |
 | Neumann series / condition | 诺伊曼级数 / 诺伊曼边界条件 | 按算子级数或边值问题语境 |
 | Fresnel integral | 菲涅耳积分 | 振荡积分 |
