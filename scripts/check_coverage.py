@@ -31,14 +31,12 @@ chapter1_solutions = [
     "solutions/01-linear-operators-i.tex",
 ]
 chapter2_questions = [
-    "chapters/02-complex-analytic-a.tex",
-    "chapters/02-complex-analytic-b.tex",
+    "chapters/02-complex-analytic.tex",
     "chapters/02-complex-integrals.tex",
     "chapters/02-complex-conformal.tex",
 ]
 chapter2_solutions = [
-    "solutions/02-complex-analytic-a.tex",
-    "solutions/02-complex-analytic-b.tex",
+    "solutions/02-complex-analytic.tex",
     "solutions/02-complex-integrals.tex",
     "solutions/02-complex-conformal.tex",
 ]
@@ -61,8 +59,7 @@ def check(paths, chapter, command, count):
     return len(found)
 
 chapter3_questions = [
-    "chapters/03-fourier-basics-a.tex",
-    "chapters/03-fourier-basics-b.tex",
+    "chapters/03-fourier-basics.tex",
     "chapters/03-fourier-operators.tex",
     "chapters/03-distributions.tex",
     "chapters/03-operators-cont.tex",
@@ -76,8 +73,7 @@ chapter3_questions = [
     "chapters/03-laplace.tex",
 ]
 chapter3_solutions = [
-    "solutions/03-fourier-basics-a.tex",
-    "solutions/03-fourier-basics-b.tex",
+    "solutions/03-fourier-basics.tex",
     "solutions/03-fourier-operators.tex",
     "solutions/03-distributions.tex",
     "solutions/03-operators-cont.tex",
