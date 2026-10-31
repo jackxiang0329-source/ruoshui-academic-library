@@ -214,3 +214,8 @@
 - 此轮通过 GitHub 远端逐文件回读，对 chapters/ 47份、solutions/ 59份、appendices/ 13份、frontmatter/ 2份、figures/ 8份以及 main.tex、cover-design.tex 共 **131份 TeX** 进行基础大括号、数学美元定界符与 begin/end 环境配对扫描；本轮这三类检查未发现异常。
 - 增加 scripts/check_tex_syntax.py：对全部 TeX 路径做简单注释过滤、未转义大括号和美元符号统计、常见数学环境定界符及 \\input 文件存在性检查，并通过 check_coverage.py 纳入 GitHub Actions 的静态审计步骤。
 - 警告：该脚本仅为词法近似检测，不能判定 TeX 宏展开、命令有效性、字体可用性、图形渲染、数学证明有效性，也不能替代 XeLaTeX 实际编译与 PDF 逐页核验；此前远端回读不等于 GitHub Actions 已执行脚本。
+## 2026-10-31 新一轮远端结构复查与 1.131 数学核验
+- **修复可编译性缺陷**：chapters/01-hilbert-fourier.tex 的圆盘调和函数通式在显示公式开头写了 \[，结尾却是单独的普通 ]。源 PDF p.24 上的数学公式无误，错误只在中文 TeX 定界符；已修复。此前“131份未发现基础结构问题”仅查大括号、美元和 begin/end 数量，不能推出 \[ 与 \] 已正确配对。
+- **本轮全仓复查**：修复后逐份从 GitHub 读取47份章节、59份独立解答、13份作者答案/书目附录、2份 frontmatter、8份 TikZ 图与2份根目录 TeX，共131份；此次检查 \[、\]、\(、\) 的有序匹配及 \begin/\end 的嵌套顺序，未查到第二项异常。扫描按前置反斜杠奇偶排除 LaTeX 换行间距命令引发的伪匹配，并将该改进写入 scripts/check_tex_syntax.py。
+- **1.131(1a) 原印核验**：PDF p.64／原印 p.54 同页确写 $L^2(0,1)$、$e_n=e^{inx}/\sqrt{2\pi}$，并称其为 orthonormal complete system。实际 $\|e_n\|_2^2=1/(2\pi)$、$\langle e_0,e_1\rangle=(e^i-1)/(2\pi i)\ne0$。该族尽管不正交归一，仍完备（零延拓到 $(0,2\pi)$ 再使用标准 Fourier 基证明）。原印保留，题面加译校注，独立解答给出严格证明，不能错误地称其“不完备”。
+- **验收边界**：上述结论只针对结构配对和指定数学问题；并非350题全部独立二次数学终审。增强脚本的 Actions 真正执行、ElegantBook XeLaTeX 构建及 A4 PDF 视觉验收，仍以真实 CI 运行结果为准。
