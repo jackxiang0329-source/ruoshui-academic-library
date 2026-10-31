@@ -146,13 +146,13 @@ def main() -> int:
     for path in chapters:
         src = uncomment(path.read_text(encoding="utf-8"))
         chapter_five_tags.extend(int(x) for x in re.findall(r"\\tag\{5\.(\d+)\}", src))
-    expected_five_batch_six = list(range(1, 135))
-    if sorted(chapter_five_tags) != expected_five_batch_six:
-        missing_five = sorted(set(expected_five_batch_six) - set(chapter_five_tags))
+    expected_five_complete = list(range(1, 269))
+    if sorted(chapter_five_tags) != expected_five_complete:
+        missing_five = sorted(set(expected_five_complete) - set(chapter_five_tags))
         duplicates_five = sorted({x for x in chapter_five_tags
                                   if chapter_five_tags.count(x) > 1})
-        excess_five = sorted(set(chapter_five_tags) - set(expected_five_batch_six))
-        errors.append(f"chapter 5 batch-6 tags: missing={missing_five}, "
+        excess_five = sorted(set(chapter_five_tags) - set(expected_five_complete))
+        errors.append(f"chapter 5 complete tags: missing={missing_five}, "
                       f"duplicates={duplicates_five}, unexpected={excess_five}")
 
     for image_file in ("figures/ch05-fourier-upper.tex",
@@ -163,6 +163,22 @@ def main() -> int:
                        "figures/ch05-poisson-strip.tex"):
         if ROOT / image_file not in visited:
             errors.append(f"missing included Chapter 5 contour: {image_file}")
+
+
+    problems_five = ROOT / "chapters/ch05-problems.tex"
+    if problems_five not in visited:
+        errors.append("Chapter 5 problem file not included from main.tex")
+    elif not all(f"\\textbf{{5.{i}}}" in problems_five.read_text(encoding="utf-8")
+                 for i in range(1, 16)):
+        errors.append("Chapter 5 problems 5.1 to 5.15 are not all present")
+
+    for image_file in ("figures/ch05-bromwich-no-branch.tex",
+                       "figures/ch05-bromwich-branch.tex",
+                       "figures/ch05-heat-curves.tex",
+                       "figures/ch05-two-branch.tex",
+                       "figures/ch05-mellin-cuts.tex"):
+        if ROOT / image_file not in visited:
+            errors.append(f"missing included Chapter 5 part-7 figure: {image_file}")
 
     problems_four = ROOT / "chapters/ch04-problems.tex"
     if problems_four not in visited:
@@ -216,7 +232,7 @@ def main() -> int:
           "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
            "3 drawings; Chapter 3: 224 formulas, 12 problems, 6 drawings; "
           "Chapter 4: 144 formulas, 9 problems, 5 drawings; "
-          "Chapter 5 batch 6: 134 formulas, 6 drawings; balanced environments.")
+          "Chapter 5: 268 formulas, 15 problems, 11 drawings; balanced environments.")
     return 0
 
 
