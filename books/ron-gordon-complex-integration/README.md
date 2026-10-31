@@ -16,6 +16,9 @@
 
 - chapters/ch04-01-removable-a.tex 至 chapters/ch04-problems.tex：第四章《柯西主值》，原 PDF 第 119–152 页，式 (4.1)–(4.144)，章末习题 4.1–4.9；原图 4.1–4.5 用 TikZ 重绘。Hilbert 变换部分涉及独立校勘，不得视为数学终审通过。
 
+
+- chapters/ch05-00-fourier-foundations.tex 至 chapters/ch05-05-complex-erf-laplace-intro.tex：第五章第 6 批，原 PDF 153–188 页，公式 (5.1)–(5.134)，傅里叶变换、卷积、帕塞瓦尔、复解析性、泊松求和、复误差函数与拉普拉斯反演起始；原图 5.1–5.6 为 TikZ 矢量重绘。数学勘误另见 notes/errata.md。
+
 ## 构建
 
 在此目录运行以下命令两次，以生成目录与交叉引用：
