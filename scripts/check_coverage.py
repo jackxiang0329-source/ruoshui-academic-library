@@ -157,3 +157,16 @@ q4 = check(chapter4_questions, 4, "Pb", 39)
 s4 = check(chapter4_solutions, 4, "Sol", 39)
 
 print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions; Chapter 4 {q4} questions/{s4} solutions.")
+
+
+# The original author's answer appendix is intentionally sparse:
+# do not treat its absence of a question number as a missing original answer.
+author_path = "appendices/author-answers-ch1-a.tex"
+if f"\\input{{{author_path}}}" not in main:
+    sys.exit("FAIL missing author answer appendix main.tex input")
+original = (root / author_path).read_text(encoding="utf-8")
+original_ids = [int(x) for x in re.findall(r"\\subsection\*\{作者答案（1\.(\d+)）\}", original)]
+expected_author_ids = [2,3,4,5,6,7,11,12,13,14,16,17,18,19,20,22,23,24,25]
+if original_ids != expected_author_ids:
+    sys.exit(f"FAIL original author answer entries: {original_ids}")
+print(f"PASS original Answers and Solutions entries in source pp.145–148: {len(original_ids)}")

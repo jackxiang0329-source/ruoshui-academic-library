@@ -11,3 +11,6 @@
 - 本轮新增：chapters/04-lie-a.tex、04-lie-b.tex、04-representations-a.tex、04-physics-symmetry-a.tex、04-physics-symmetry-b.tex，及 solutions/ 下 5 个同名对应文件，全部接入 main.tex；scripts/check_coverage.py 第四章目标更新至 4.1—4.39。
 - 重点勘误：4.21 原印称平面独立伸缩与旋转生成三维半单代数，实际闭包为四维 gl(2,R) 且非半单；4.23 原印“任一指数 >2 即不可能有限维闭合”有 D1,D3 二维反例；4.37 SO4 与 SU2×SU2 是李代数关系及二重覆盖而非群直积；4.39 U3 ≅ (SU3×U1)/Z3，原书写法需区分李代数与整体群。详见 errata.md、quality-check.md。
 - **验收尚缺**：原著书末答案、源图/TikZ 对照、英文非编号说明/脚注逐段核对、独立第二人数学校核、GitHub Actions 真正 XeLaTeX 构建和 ElegantBook 4.7 A4 PDF 逐页检查。不可将静态检查称为编译成功。
+
+- **本轮原作者答案附录已启动**：首段原印 pp.145—148／PDF pp.152—155，逐条译录原书实际提供的 19 个答案条目（1.2、1.3、1.4、1.5、1.6、1.7、1.11—1.14、1.16—1.20、1.22—1.25，跳过不存在的原书答案编号）。文件 appendices/author-answers-ch1-a.tex 与前述独立补解分离并接入 main.tex；专用检查代码已加入 scripts/check_coverage.py。**下一个真实断点：原书答案印刷 p.149／PDF p.156，起于原书答案 1.26。**
+- 该 19 条是作者答案条目，不属于 350 个编号题以外的新题，也不计为额外独立解答。作者答案仍有大量未译，原书图片、其他非编号内容、数学终审与 PDF 均未验收。

@@ -41,3 +41,7 @@
 
 ## 2026-10-31 第五批扩展（以本段为权威新状态）
 第 4 章 4.13—4.39 已追加 27 道题与 27 份独立译校解析；第四章 4.1—4.39 全部 39 对编号题首轮覆盖完毕。全书现为 **350 道编号题及 350 份同号独立译校补解**。**下一断点：原书 Answers and Solutions，PDF p.152／原印 p.145**。书末作者答案、原图、二次独立数学验算和 ElegantBook A4 XeLaTeX PDF 实际构建仍未完成。详见 progress.md、quality-check.md、errata.md。
+
+
+## 2026-10-31 原作者答案附录启动
+原书 *Answers and Solutions* 首批从原印 pp.145—148／PDF pp.152—155 译录 **19 个实际存在的答案条目**，置于 `appendices/author-answers-ch1-a.tex`；与此前 350 份独立解析严格分开。下一断点 **原书作者答案 1.26（PDF p.156）**。PDF 和出版级数学质检仍待完成。
