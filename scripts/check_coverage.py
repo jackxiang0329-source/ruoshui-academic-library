@@ -33,17 +33,13 @@ chapter1_solutions = [
 chapter2_questions = [
     "chapters/02-complex-analytic-a.tex",
     "chapters/02-complex-analytic-b.tex",
-    "chapters/02-complex-integrals-a.tex",
-    "chapters/02-complex-integrals-b.tex",
-    "chapters/02-complex-integrals-c.tex",
+    "chapters/02-complex-integrals.tex",
     "chapters/02-complex-conformal.tex",
 ]
 chapter2_solutions = [
     "solutions/02-complex-analytic-a.tex",
     "solutions/02-complex-analytic-b.tex",
-    "solutions/02-complex-integrals-a.tex",
-    "solutions/02-complex-integrals-b.tex",
-    "solutions/02-complex-integrals-c.tex",
+    "solutions/02-complex-integrals.tex",
     "solutions/02-complex-conformal.tex",
 ]
 
