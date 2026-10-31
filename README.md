@@ -10,14 +10,14 @@ Giampaolo Cicogna，*Exercises and Problems in Mathematical Methods of Physics*�
 |---|---|---|
 | 正文习题 | `chapters/` | 四章350道题 |
 | 详细解答 | `solutions/` | 350份同号独立解答 |
-| 原作者答案与书目 | `appendices/` | 272个不同答案题号、29条参考书目 |
+| 原作者答案与书目 | `appendices/` | 四章各一份答案文件（272个不同题号）及29条参考书目 |
 | 矢量线图 | `figures/` | 8张编号图的TikZ重绘 |
 | 原著前言等 | `frontmatter/` | 出版信息、前言 |
 | 版式 | `main.tex`、`book-style.tex`、`cover-design.tex` | ElegantBook 4.7、A4双面及矢量封面 |
 
 编译：`latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex`。
 
-GitHub Actions运行 `.github/workflows/build-pdf.yml`。在实际编译和PDF逐页校验通过之前，不能宣称出版级排版已完成。
+GitHub Actions运行 `.github/workflows/build-pdf.yml`，在XeLaTeX容器内配置中文字体，并通过 `scripts/check_pdf_preflight.py` 检查A4纸型、字体嵌入及中文文本层。只有实际编译和PDF逐页校样通过，才能宣称出版级排版已完成。
 
 ## 编辑与质检
 
