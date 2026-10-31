@@ -51,9 +51,13 @@ def check() -> int:
         for line_number, raw_line in enumerate(
             path.read_text(encoding="utf-8").splitlines(), start=1
         ):
-            line = raw_line.strip()
-            if not line or line.startswith("%"):
+            # Ignore comments and TeX input paths, not source text or mathematics.
+            line = re.split(r"(?<!\\)%", raw_line, maxsplit=1)[0].strip()
+            if not line:
                 continue
+            term_line = re.sub(
+                r"\\(?:input|include|includegraphics)\{[^{}]*\}", "", line
+            )
             for match in DRAFT_PHRASES.finditer(line):
                 findings.append(
                     (str(path.relative_to(ROOT)), line_number, "draft", match.group())
@@ -62,7 +66,7 @@ def check() -> int:
                 # Keep author names and published titles in the original-language bibliography.
                 if path.name in {"source-bibliography.tex", "original-publication-data.tex"}:
                     continue
-                if variant in line:
+                if variant in term_line:
                     findings.append(
                         (
                             str(path.relative_to(ROOT)),
