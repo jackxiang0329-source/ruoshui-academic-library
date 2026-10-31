@@ -8,8 +8,8 @@ Giampaolo Cicogna，*Exercises and Problems in Mathematical Methods of Physics*�
 
 | 部分 | 目录与入口 | 内容 |
 |---|---|---|
-| 正文习题 | `chapters/` | 四章350道题 |
-| 详细解答 | `solutions/` | 350份同号独立解答 |
+| 正文习题 | `chapters/` | 四章350道题，主题化源文件 |
+| 详细解答 | `solutions/` | 350份同号独立解答，主题化源文件 |
 | 作者答案、书目与原著资料 | `appendices/` | 四章各一份作者答案（272个题号）、29条文献和原著出版资料 |
 | 矢量线图 | `figures/` | 8张编号图的TikZ重绘 |
 | 前置材料 | `frontmatter/` | 编者说明与原著前言 |

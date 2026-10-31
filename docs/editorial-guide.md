@@ -33,7 +33,7 @@
 | Dirichlet / Neumann conditions | 狄利克雷 / 诺伊曼边界条件 | 分别为函数值和法向导数 |
 | d'Alembert equation | 达朗贝尔方程 | 一维波动方程 |
 | Poisson kernel | 泊松核 | 区别泊松方程 |
-| Sobolev space | 索博列夫空间 | 如H¹ |
+| Sobolev space | 索博列夫空间 | 如 $H^1$、$H^2$ |
 | Lie group / Lie algebra | 李群 / 李代数 | 代数直和不代表群直积 |
 | group representation | 群表示 | 忠实、不可约、酉分别说明 |
 | Schur's lemma | 舒尔引理 | 写明适用条件 |
@@ -52,7 +52,6 @@
 | Bromwich inversion formula | 布罗姆维奇反演公式 | 拉普拉斯反演积分 |
 | Bessel function | 贝塞尔函数 | 区分阶数与第一、第二类 |
 | Bessel inequality | 贝塞尔不等式 | 希尔伯特空间正交系 |
-| Sobolev space | 索博列夫空间 | 如 $H^1$、$H^2$ |
 | Volterra operator | 沃尔泰拉算子 | 积分算子；与 Volterra 积分方程统一 |
 | Neumann series / condition | 诺伊曼级数 / 诺伊曼边界条件 | 按算子级数或边值问题语境 |
 | Fresnel integral | 菲涅耳积分 | 振荡积分 |
@@ -67,16 +66,11 @@
 | Hermite operator / function | 埃尔米特算子 / 埃尔米特函数 | 谐振子与傅里叶变换 |
 | Green kernel | 格林核 | 与格林函数统一 |
 | Hankel contour | 汉克尔围道 | 复积分与反演公式 |
-| Schur's lemma | 舒尔引理 | 表示论 |
 | Lorentz boost | 洛伦兹推动 | 与空间旋转区分 |
 | Poincaré group / algebra | 庞加莱群 / 庞加莱李代数 | 洛伦兹群与时空平移的半直积 |
 | Euclidean group | 欧几里得群 | 刚体运动群 |
 | Abelian group | 阿贝尔群 | 交换群 |
 | Hermitian operator | 厄米算子 | 与自伴算子区别 |
-| Hamiltonian | 哈密顿量 / 哈密顿算子 | 按物理语境选择 |
-| Casimir operator | 卡西米尔算子 | 李代数表示 |
-| Runge–Lenz vector | 龙格—楞次矢量 | 氢原子隐藏对称性 |
-| Zeeman / Stark effect | 塞曼效应 / 斯塔克效应 | 原子光谱 |
 | Hamel basis | 哈梅尔基 | 纯代数线性空间基 |
 | Minkowski spacetime | 闵可夫斯基时空 | 狭义相对论中的时空结构 |
 | Jordan–Chevalley decomposition | 若尔当—谢瓦莱分解 | 线性算子的加性与乘性分解 |
@@ -88,7 +82,6 @@
 | Jordan lemma / block | 若尔当引理 / 若尔当块 | 复积分与线性代数 |
 | Weierstrass theorem / test | 魏尔斯特拉斯定理 / 魏尔斯特拉斯判别法 | 依分析语境区分 |
 | Cayley transform | 凯莱变换 | 复分析与群论 |
-| Hamel basis | 哈梅尔基 | 代数线性空间的基 |
 
 
 
