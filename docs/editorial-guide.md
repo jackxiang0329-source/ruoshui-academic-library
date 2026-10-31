@@ -50,6 +50,19 @@
 | Sturm–Liouville theory | 施图姆—刘维尔理论 | 也用于边值本征值问题 |
 | Hellinger–Toeplitz theorem | 黑林格—特普利茨定理 | 处处定义的对称算子有界，注意定义域条件 |
 | Bromwich inversion formula | 布罗姆维奇反演公式 | 拉普拉斯反演积分 |
+| Bessel function | 贝塞尔函数 | 区分阶数与第一、第二类 |
+| Bessel inequality | 贝塞尔不等式 | Hilbert 空间正交系 |
+| Sobolev space | 索博列夫空间 | 如 $H^1$、$H^2$ |
+| Neumann series / condition | 诺伊曼级数 / 诺伊曼边界条件 | 按算子级数或边值问题语境 |
+| Fresnel integral | 菲涅耳积分 | 振荡积分 |
+| Riemann sphere | 黎曼球面 | 复分析 |
+| Riemann–Lebesgue lemma | 黎曼—勒贝格引理 | 傅里叶分析 |
+| Cauchy–Schwarz inequality | 柯西—施瓦茨不等式 | 不等式名称 |
+| Euler reflection formula | 欧拉反射公式 | Gamma 函数 |
+| Hermite operator / function | 埃尔米特算子 / 埃尔米特函数 | 谐振子与傅里叶变换 |
+| Green kernel | 格林核 | 与格林函数统一 |
+| Hankel contour | 汉克尔围道 | 复积分与反演公式 |
+
 
 ## 中文读者与公式规范
 
