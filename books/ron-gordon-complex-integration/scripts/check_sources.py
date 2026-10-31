@@ -90,6 +90,30 @@ def main() -> int:
         errors.append(f"chapter 1 formula tags: missing={missing}, "
                       f"duplicates={duplicates}, unexpected={excess}")
 
+    chapter_two_tags: list[int] = []
+    for path in chapters:
+        src = uncomment(path.read_text(encoding="utf-8"))
+        chapter_two_tags.extend(int(x) for x in re.findall(r"\\tag\{2\.(\d+)\}", src))
+    expected_two = list(range(1, 83))
+    if sorted(chapter_two_tags) != expected_two:
+        missing_two = sorted(set(expected_two) - set(chapter_two_tags))
+        duplicates_two = sorted({x for x in chapter_two_tags
+                                 if chapter_two_tags.count(x) > 1})
+        excess_two = sorted(set(chapter_two_tags) - set(expected_two))
+        errors.append(f"chapter 2 formula tags: missing={missing_two}, "
+                      f"duplicates={duplicates_two}, unexpected={excess_two}")
+
+    problems_two = ROOT / "chapters/ch02-problems.tex"
+    if problems_two not in visited:
+        errors.append("Chapter 2 problems file not included from main.tex")
+    elif not all(f"\\textbf{{2.{i}}}" in problems_two.read_text(encoding="utf-8")
+                 for i in range(1, 5)):
+        errors.append("Not all Chapter 2 problem numbers 2.1 to 2.4 appear")
+    for img in ("figures/pole-contour.tex", "figures/branch-contour.tex",
+                "figures/mixed-contour.tex"):
+        if ROOT / img not in visited:
+            errors.append(f"missing included chapter 2 vector drawing: {img}")
+
     problems = ROOT / "chapters/ch01-problems.tex"
     if problems not in visited:
         errors.append("Chapter 1 problems file not included from main.tex")
@@ -105,8 +129,9 @@ def main() -> int:
         for error in errors:
             print("ERROR:", error, file=sys.stderr)
         return 1
-    print(f"PASS: {len(visited)} TeX sources; 102 chapter-1 formula tags; "
-          "4 original problems; both vector drawings; balanced environments.")
+    print(f"PASS: {len(visited)} TeX sources; Chapter 1: 102 equations, "
+          "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
+          "3 drawings; balanced environments.")
     return 0
 
 
