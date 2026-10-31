@@ -19,7 +19,7 @@
 
 ## 第 1/8 批：PDF p.001–024 逐页核查单（2026-10-31）
 
-本轮通过源 PDF 原生文本逐页提取并对照译文；PDF p.11–24 另全部渲染原页图像复看数学印式；高风险的 p.6、p.20、p.21 和跨批核对的原作者答案 p.155 另单页放大核验。对应 GitHub 文件包括 frontmatter/credits-and-contents.tex、frontmatter/preface.tex、chapters/01-hilbert-complete.tex、chapters/01-hilbert-fourier.tex、solutions/01-hilbert-complete.tex、solutions/01-hilbert-fourier.tex 及 appendices/author-answers-ch1-b.tex。
+本轮通过源 PDF 原生文本逐页提取并对照译文；PDF p.11–24 另全部渲染原页图像复看数学印式；高风险的 p.6、p.20、p.21 和跨批核对的原作者答案 p.155 另单页放大核验。对应 GitHub 文件包括 frontmatter/credits-and-contents.tex、frontmatter/preface.tex、chapters/01-hilbert-complete.tex、chapters/01-hilbert-fourier.tex、solutions/01-hilbert-complete.tex、solutions/01-hilbert-fourier.tex 及 appendices/author-answers-ch1.tex。
 
 | PDF 页 | 原印页/内容 | 本轮逐页对照结论 |
 |---|---|---|
