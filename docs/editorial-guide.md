@@ -75,6 +75,10 @@
 | Hamel basis | 哈梅尔基 | 纯代数线性空间基 |
 | Killing form | 基灵型 | 李代数不变量 |
 | Ado's theorem | 阿多定理 | 有限维李代数的忠实矩阵表示 |
+| Jordan lemma / block | 若尔当引理 / 若尔当块 | 复积分与线性代数 |
+| Weierstrass theorem / test | 魏尔斯特拉斯定理 / 魏尔斯特拉斯判别法 | 依分析语境区分 |
+| Cayley transform | 凯莱变换 | 复分析与群论 |
+| Hamel basis | 哈梅尔基 | 代数线性空间的基 |
 
 
 
