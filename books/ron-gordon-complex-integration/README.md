@@ -12,6 +12,7 @@
 - chapters/ch01-01-cont.tex 至 chapters/ch01-problems.tex：第一章剩余中文翻译，原 PDF 第 22—40 页，至式 (1.102)，附章末四题、两幅 TikZ 图。
 - chapters/ch02-01-poles.tex 至 chapters/ch02-problems.tex：第二章中文翻译，原 PDF 第 41—64 页，公式 (2.1)–(2.82)，章末习题 2.1–2.4，附三幅 TikZ 围道示意图。
 - chapters/ch03-01-halfline-a.tex 至 chapters/ch03-03-wedge-intro.tex：第三批中文翻译，原 PDF 第 65–91 页，公式 (3.1)–(3.130)；包含第 3.1、3.2 节和第 3.3 节起始，附三幅 TikZ 围道图。
+- chapters/ch03-03-wedge-rectangle.tex 至 chapters/ch03-problems.tex：第四批原 PDF 第 92–118 页，公式 (3.131)–(3.224)，第三章全部 12 道习题、图 3.4–3.6 的 TikZ 围道示意。第三章中文源码现已完整录入；数学逐式审校及 PDF 实际编译仍未完成。
 
 ## 构建
 
