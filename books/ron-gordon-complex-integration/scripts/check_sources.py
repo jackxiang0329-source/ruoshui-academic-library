@@ -141,6 +141,29 @@ def main() -> int:
         errors.append(f"chapter 4 formula tags: missing={missing_four}, "
                       f"duplicates={duplicates_four}, unexpected={excess_four}")
 
+
+    chapter_five_tags: list[int] = []
+    for path in chapters:
+        src = uncomment(path.read_text(encoding="utf-8"))
+        chapter_five_tags.extend(int(x) for x in re.findall(r"\\tag\{5\.(\d+)\}", src))
+    expected_five_batch_six = list(range(1, 135))
+    if sorted(chapter_five_tags) != expected_five_batch_six:
+        missing_five = sorted(set(expected_five_batch_six) - set(chapter_five_tags))
+        duplicates_five = sorted({x for x in chapter_five_tags
+                                  if chapter_five_tags.count(x) > 1})
+        excess_five = sorted(set(chapter_five_tags) - set(expected_five_batch_six))
+        errors.append(f"chapter 5 batch-6 tags: missing={missing_five}, "
+                      f"duplicates={duplicates_five}, unexpected={excess_five}")
+
+    for image_file in ("figures/ch05-fourier-upper.tex",
+                       "figures/ch05-fourier-lower.tex",
+                       "figures/ch05-fresnel-wedge.tex",
+                       "figures/ch05-pulses.tex",
+                       "figures/ch05-convolution.tex",
+                       "figures/ch05-poisson-strip.tex"):
+        if ROOT / image_file not in visited:
+            errors.append(f"missing included Chapter 5 contour: {image_file}")
+
     problems_four = ROOT / "chapters/ch04-problems.tex"
     if problems_four not in visited:
         errors.append("Chapter 4 problems file not included from main.tex")
@@ -193,7 +216,7 @@ def main() -> int:
           "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
            "3 drawings; Chapter 3: 224 formulas, 12 problems, 6 drawings; "
           "Chapter 4: 144 formulas, 9 problems, 5 drawings; "
-          "balanced environments.")
+          "Chapter 5 batch 6: 134 formulas, 6 drawings; balanced environments.")
     return 0
 
 
