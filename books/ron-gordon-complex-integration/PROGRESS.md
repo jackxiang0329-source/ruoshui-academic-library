@@ -33,3 +33,10 @@
 3. 任何时候以回读远端源文件确认提交；必须获得实际 XeLaTeX 构建结果后才可声称「已编译」。
 4. 本目录专用 workflow 与现有 Cicogna 译稿主工程完全分离。
 5. 原书版权与翻译权仍归权利人所有；此处是私人研究、校勘用途，不代表获得公开发行的授权。
+
+## 本次源文件与构建核验（2026-10-31）
+
+- 经 GitHub 远端逐文件回读：已挂载的 11 份 TeX 源文件齐全，源文件引用及图文件引用可解析；章内公式编号 (1.1)—(1.102) 共 102 个，连续且无重复；原书四道习题已包含。
+- 已配置独立 GitHub Actions XeLaTeX 构建：`.github/workflows/build-complex-integration.yml`。
+- 工作流运行 [41202993330](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41202993330) 返回 `failure`，查询到 job **没有启动任何 step**，无法凭此判断正文源码是否有 TeX 编译错误，也**没有获得可验收的整稿 PDF**。
+- 这里的「中文录入完成」指本批正文/原书公式/原书习题已录入 GitHub；不等于完成独立数学逐式复核、PDF 排印、版权授权或全部八批翻译。
