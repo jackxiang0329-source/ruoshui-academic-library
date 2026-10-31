@@ -77,6 +77,12 @@
 - **Q6 回归：** GitHub API 回读、公式号、图/章引用、TeX 环境和花括号配对均通过；脚本扩展提交至仓库。完整跑脚本及 XeLaTeX 编译仍待有实际可运行的源码树与构建环境。
 
 
+### 本批 GitHub Actions 实际状态
+
+- [Build changed physics books / run 41214439220](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41214439220)：discover 作业 **failure、0 个已执行步骤**；build 被跳过，说明未进入实际 XeLaTeX 编译。
+- [Check physics book catalog / run 41214591405](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41214591405)：catalog 作业 **failure、0 个已执行步骤**，未取得有效的脚本运行结果。
+- 当前不能根据这些记录断言 TeX 源码编译失败，更不能断言整书 PDF 已成功构建；Q5 维持未验收。构建环境或 GitHub Actions 作业启动权限是需另行排查的问题。
+
 ## 第八批及全书终稿源文件 Q1–Q6 状态（原 PDF 221–255）
 
 - **Q1 内容:** 第六章 (6.1)–(6.129) 及完整后记已录入，原书第六章不存在习题栏目；全书八批来源页码已连续覆盖。
