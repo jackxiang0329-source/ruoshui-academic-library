@@ -197,3 +197,8 @@
 | errata.md 补充 | ade4e52a4ed7afcc415ca072161037cfa481e3c7 |
 
 以上 SHA 均为实际写入 GitHub 返回的值，且新增文件与 main.tex 均已从远端回读。尚需完整 PDF 构建与数学终审。
+
+### 第五轮追加绘图与工作流状态
+
+- 第7章 §7.4.3 原围道及三个分割围道已按 PDF 161–162 页网格改绘为 TikZ，commit `134ebc54628db69578edf7dbd1779296a4cf63f9`；绿色星形区域阴影及其他图示仍待终审。
+- Actions 构建 run `41236697369`：discover failure（无 steps），build skipped；尚无整书 PDF 编译成功证据。
