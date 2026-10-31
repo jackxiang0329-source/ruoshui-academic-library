@@ -127,6 +127,35 @@ def main() -> int:
         if ROOT / image_file not in visited:
             errors.append(f"missing included Chapter 3 contour: {image_file}")
 
+
+    chapter_four_tags: list[int] = []
+    for path in chapters:
+        src = uncomment(path.read_text(encoding="utf-8"))
+        chapter_four_tags.extend(int(x) for x in re.findall(r"\\tag\{4\.(\d+)\}", src))
+    expected_four = list(range(1, 145))
+    if sorted(chapter_four_tags) != expected_four:
+        missing_four = sorted(set(expected_four) - set(chapter_four_tags))
+        duplicates_four = sorted({x for x in chapter_four_tags
+                                  if chapter_four_tags.count(x) > 1})
+        excess_four = sorted(set(chapter_four_tags) - set(expected_four))
+        errors.append(f"chapter 4 formula tags: missing={missing_four}, "
+                      f"duplicates={duplicates_four}, unexpected={excess_four}")
+
+    problems_four = ROOT / "chapters/ch04-problems.tex"
+    if problems_four not in visited:
+        errors.append("Chapter 4 problems file not included from main.tex")
+    elif not all(f"\\textbf{{4.{i}}}" in problems_four.read_text(encoding="utf-8")
+                 for i in range(1, 10)):
+        errors.append("Not all Chapter 4 problem numbers 4.1 to 4.9 appear")
+
+    for image_file in ("figures/ch04-two-cuts.tex",
+                       "figures/ch04-edge-dimple.tex",
+                       "figures/ch04-vertex-dimple.tex",
+                       "figures/ch04-hilbert-contour.tex",
+                       "figures/ch04-gaussian-wedge.tex"):
+        if ROOT / image_file not in visited:
+            errors.append(f"missing included Chapter 4 contour: {image_file}")
+
     problems_three = ROOT / "chapters/ch03-problems.tex"
     if problems_three not in visited:
         errors.append("Chapter 3 problems file not included from main.tex")
@@ -163,6 +192,7 @@ def main() -> int:
     print(f"PASS: {len(visited)} TeX sources; Chapter 1: 102 equations, "
           "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
            "3 drawings; Chapter 3: 224 formulas, 12 problems, 6 drawings; "
+          "Chapter 4: 144 formulas, 9 problems, 5 drawings; "
           "balanced environments.")
     return 0
 
