@@ -1,0 +1,38 @@
+# 《复积分：积分与求和的巧妙方法集萃》中文翻译
+
+**原著**：Ron Gordon, *Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums*, Springer Nature (2023)。ISBN 978-3-031-24228-1 (eBook)，DOI: 10.1007/978-3-031-24228-1。
+
+原 PDF 共 255 页（含封面及前置资料）。本目录独立于仓库现有的 Cicogna《物理数学方法：习题与问题》，不得覆盖根目录的 main.tex。
+
+## 已录入内容
+
+- frontmatter/preface.tex：作者前言，原 PDF 第 8—12 页，原书页码 vii—xi。
+- frontmatter/prologue.tex：序章，原 PDF 第 15 页，原书页码 xv。
+- chapters/ch01-01.tex：第一章第 1.1 节起始内容，原 PDF 第 18—22 页，覆盖至式 (1.14)。
+
+## 构建
+
+在此目录运行以下命令两次，以生成目录与交叉引用：
+
+    xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+
+本目录采用 A4、ctexbook、XeLaTeX，所有公式保留可编辑 LaTeX。只有实际编译及 PDF 校验通过，才能宣称编译成功或达到出版级排版。
+
+## 编辑与质检规范
+
+1. 逐段对照原 PDF；不得直接复制 OCR 损坏的公式、指数、求和号和上下标。
+2. 保留原书公式编号与术语；原印疑点另作校勘记录，不静默篡改原式。
+3. 每份章节源文件注明原 PDF 页码，并只将已核验的连续范围列为已完成。
+4. 读者正文不使用阶段性项目语言，进度只写此 README。
+5. 原 PDF 不上传 GitHub。本仓库为私人研究与校勘项目，未取得授权不得公开发行。
+
+## 原书目录
+
+1. 基础概念回顾（Review of Foundational Concepts）
+2. 定积分求值 I：留数定理及相关方法
+3. 定积分求值 II：多类积分的应用
+4. 柯西主值
+5. 积分变换
+6. 渐近方法
+
+本书与现有 Cicogna 译稿分别构建，互不干扰。
