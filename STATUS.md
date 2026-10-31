@@ -47,3 +47,12 @@
 - GitHub jobs接口两次返回的任务均无实际步骤（`steps: []`或`null`），任务日志不可用；因此尚未运行源码校验或XeLaTeX，不能把该失败归咎于书稿TeX错误。
 - [Issue #1](https://github.com/jackxiang0329-source/ruoshui-physics-trans/issues/1)持续跟踪Actions执行环境、配额/计费及runner分配等仓库级问题。待工作流确实执行后才能继续根据真实日志修复排版。
 - 主稿包含的章节、独立解答、原作者答案及前言TeX均已核实存在于实际`main.tex`引用列表；`scripts/check_tex_syntax.py`现也会拦截重复输入和未被主文件引用的孤立TeX内容。
+
+
+## 2026-10-31 中文阅读和术语实质修订
+
+- 中文目录置于前言之前；原著出版资料及原印目录移至书末 `appendices/original-publication-data.tex`，未删改原书资料。
+- 四章作者答案目录链接与页内锚点已改进；结构检查现在验证阅读顺序和所有正文TeX的引用关系。
+- 原作者答案中33处传统译校标签改为正式“校勘说明”；另9处纯内部核验/录入说明已移入 `docs/errata.md`。
+- 依据实际题文将 *Fourier、Hilbert、Schwartz、Plancherel、Green、Cauchy、Dirac、Hermite* 等专名逐处统一为中文，并消除由英文转换引起的多余中文空格。
+- 本轮不等于全书逐句独立语言审核。习题1.91(2)的最优逆算子范数仍有数学开放项；完整XeLaTeX作业还受GitHub Actions启动前失败影响，不宣称印刷验收通过。
