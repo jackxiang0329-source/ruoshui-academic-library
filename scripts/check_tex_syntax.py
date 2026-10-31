@@ -90,15 +90,15 @@ for p in files:
 main_source = (root / "main.tex").read_text(encoding="utf-8")
 # Book navigation and chapter structure are content contracts, not just styling.
 book_inputs = [
-    "\\tableofcontents",
-    "\\input{frontmatter/preface.tex}",
-    "\\mainmatter",
-    "\\input{chapters/01-hilbert-complete.tex}",
-    "\\backmatter",
-    "\\input{solutions/01-hilbert-complete.tex}",
-    "\\input{appendices/author-answers-ch1.tex}",
-    "\\input{appendices/source-bibliography.tex}",
-    "\\input{appendices/original-publication-data.tex}",
+    r"\\tableofcontents",
+    r"\\input{frontmatter/preface.tex}",
+    r"\\mainmatter",
+    r"\\input{chapters/01-hilbert-complete.tex}",
+    r"\\backmatter",
+    r"\\input{solutions/01-hilbert-complete.tex}",
+    r"\\input{appendices/author-answers-ch1.tex}",
+    r"\\input{appendices/source-bibliography.tex}",
+    r"\\input{appendices/original-publication-data.tex}",
 ]
 actual_positions = [main_source.find(x) for x in book_inputs]
 if any(pos < 0 for pos in actual_positions) or actual_positions != sorted(actual_positions):
