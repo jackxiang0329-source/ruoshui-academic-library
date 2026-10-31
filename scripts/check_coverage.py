@@ -184,3 +184,6 @@ print(f"PASS first author answer excerpts: {len(original_ids) + len(ids_b)} orig
 # Full sparse original-author-answer and bibliography coverage.
 import runpy
 runpy.run_path(str(root / 'scripts/check_author_answers.py'))
+
+# Original source numbered figures (static link check).
+runpy.run_path(str(root / 'scripts/check_source_figures.py'))
