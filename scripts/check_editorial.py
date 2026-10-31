@@ -79,6 +79,8 @@ NONSTANDARD_TERMS = {
     "Coulomb": "库仑",
     "Volterra": "沃尔泰拉",
     "Riesz": "里斯",
+    "Laurent": "洛朗",
+    "Taylor": "泰勒",
     "Jordan": "若尔当",
     "Weierstrass": "魏尔斯特拉斯",
     "Cayley": "凯莱",
