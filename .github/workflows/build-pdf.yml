@@ -34,6 +34,15 @@ jobs:
           pdfinfo main.pdf | grep -E '^Pages:|^Page size:'
           pdfinfo main.pdf | grep -q '595.28 x 841.89 pts'
           pdftotext main.pdf - | grep -q '希尔伯特'
+      - name: Publication-layout diagnostics (overfull boxes and embedded fonts)
+        run: |
+          test -s main.log
+          echo "=== Font embedding ==="
+          pdffonts main.pdf
+          if grep -E 'Overfull \\(hbox|vbox)' main.log; then
+            echo 'ERROR: overfull lines or boxes must be corrected before print approval.'
+            exit 1
+          fi
       - name: Upload private PDF artifact
         uses: actions/upload-artifact@v4
         with:
