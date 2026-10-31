@@ -1,0 +1,11 @@
+.PHONY: pdf check clean
+
+pdf: check
+	xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+	xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+
+check:
+	python3 scripts/check_sources.py
+
+clean:
+	rm -f main.aux main.log main.out main.toc main.synctex.gz
