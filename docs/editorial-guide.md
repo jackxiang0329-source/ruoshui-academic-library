@@ -53,6 +53,7 @@
 | Bessel function | 贝塞尔函数 | 区分阶数与第一、第二类 |
 | Bessel inequality | 贝塞尔不等式 | 希尔伯特空间正交系 |
 | Sobolev space | 索博列夫空间 | 如 $H^1$、$H^2$ |
+| Volterra operator | 沃尔泰拉算子 | 积分算子；与 Volterra 积分方程统一 |
 | Neumann series / condition | 诺伊曼级数 / 诺伊曼边界条件 | 按算子级数或边值问题语境 |
 | Fresnel integral | 菲涅耳积分 | 振荡积分 |
 | Riemann sphere | 黎曼球面 | 复分析 |
