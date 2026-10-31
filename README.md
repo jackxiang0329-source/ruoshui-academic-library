@@ -32,3 +32,7 @@ GitHub Actions运行 `.github/workflows/build-pdf.yml`，在XeLaTeX容器内配�
 - [来源与图示核验](docs/production-notes.md)
 
 精简重复报告与无效文件，但不因追求减少文件数删除重要的原题、数学证明、图示或版权说明。
+
+## 其他独立翻译项目
+
+- [Ron Gordon《复积分：积分与求和的巧妙方法集萃》](books/ron-gordon-complex-integration/README.md)：独立 XeLaTeX 工程。已从作者前言、序章及第一章起始部分开始录入；不影响本书既有 350 道习题和解答。
