@@ -165,6 +165,38 @@ def main() -> int:
             errors.append(f"missing included Chapter 5 contour: {image_file}")
 
 
+
+    chapter_six_tags: list[int] = []
+    for path in chapters:
+        src = uncomment(path.read_text(encoding="utf-8"))
+        chapter_six_tags.extend(int(n) for n in re.findall(r"\\tag\{6\.(\d+)\}", src))
+    expected_six = list(range(1, 130))
+    if sorted(chapter_six_tags) != expected_six:
+        missing_six = sorted(set(expected_six) - set(chapter_six_tags))
+        dup_six = sorted({n for n in chapter_six_tags
+                          if chapter_six_tags.count(n) > 1})
+        excess_six = sorted(set(chapter_six_tags) - set(expected_six))
+        errors.append(f"chapter 6 equation tags: missing={missing_six}, "
+                      f"duplicates={dup_six}, unexpected={excess_six}")
+
+    for image_file in ("figures/ch06-loglog-basic.tex",
+                       "figures/ch06-loglog-next.tex",
+                       "figures/ch06-stieltjes-error.tex",
+                       "figures/ch06-bessel-error.tex",
+                       "figures/ch06-bessel-peak.tex",
+                       "figures/ch06-tangent-error.tex",
+                       "figures/ch06-erf-error.tex",
+                       "figures/ch06-stieltjes-h.tex",
+                       "figures/ch06-dogbone.tex"):
+        if ROOT / image_file not in visited:
+            errors.append(f"missing Chapter 6 vector figure: {image_file}")
+
+    epilogue = ROOT / "chapters/epilogue.tex"
+    if epilogue not in visited:
+        errors.append("Epilogue must be included from main.tex")
+    elif "4\\pi\\operatorname{arccot}\\sqrt\\varphi" not in epilogue.read_text(encoding="utf-8"):
+        errors.append("Epilogue final golden-ratio result missing")
+
     problems_five = ROOT / "chapters/ch05-problems.tex"
     if problems_five not in visited:
         errors.append("Chapter 5 problem file not included from main.tex")
@@ -232,7 +264,7 @@ def main() -> int:
           "4 problems, 2 drawings; Chapter 2: 82 equations, 4 problems, "
            "3 drawings; Chapter 3: 224 formulas, 12 problems, 6 drawings; "
           "Chapter 4: 144 formulas, 9 problems, 5 drawings; "
-          "Chapter 5: 268 formulas, 15 problems, 11 drawings; balanced environments.")
+          "Chapter 5: 268 formulas, 15 problems, 11 drawings; Chapter 6: 129 formulas, 9 drawings; Epilogue; balanced environments.")
     return 0
 
 
