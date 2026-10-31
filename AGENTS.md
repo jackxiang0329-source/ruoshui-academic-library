@@ -1,11 +1,14 @@
-# 中文书稿维护规范
+# 物理译著项目长期维护约定
 
-1. 工作前阅读 `STATUS.md`、`docs/editorial-guide.md`、`docs/errata.md`；版权和用户当前指令优先。
-2. 正式入口为 `main.tex`，统一使用 `book-style.tex`、ElegantBook 4.7、A4双面及XeLaTeX。
-3. 保留四章350道习题及350份解答、272个不同的原作者答案题号、29条书目和8张图；不得为减少文件数丢失内容。
-4. 读者正文不要出现“草稿、本轮、旧稿、待录、待核、下一断点”等项目语言。数学纠错须用中性“校勘说明”区分作者原印与独立更正。
-5. 术语与中文语序遵循 `docs/editorial-guide.md`；不得以未经验证的全局替换改变数学含义。
-6. 图示用TikZ并核对原书；提交后回读远端，做题号、数学环境和实际XeLaTeX/PDF校样检查。
-7. 更新 `STATUS.md` 中的真实验收状态；详细逐页校勘保留在 `docs/eight-round-page-qa.md`。
-8. 未获版权授权不得公开发行，未有成功构建日志不得宣称PDF达到出版要求。
-9. 前言置于目录之前；原著出版资料与原印目录置于书末。四章原作者答案的目录锚点及主文件引用必须通过结构回归。
+本仓库按数学翻译仓库 ruoshui_math_tran 的逐书管理方式组织；所有新书在 books/<book-id>/ 下，仓库根目录不存单本书的 main.tex。
+
+1. 先读 README.md、CATALOG.md、docs/translation-workflow.md、目标书的 progress.md、quality-check.md、main.tex，核对真实 main 分支提交 SHA。
+2. 每本书保持独立的 TeX 文档类、版式和脚本；Cicogna 用 ElegantBook，Ron Gordon 当前用 ctexbook。没有实际复编，不为了形式一致强改文档类。
+3. 不删除数学内容、作者答案、插图、原始目录及勘误。维护内容时只编辑目标书，不影响其他书。
+4. 每次新增图书必须同批更新 books/catalog.json、CATALOG.md，并建立 README、进度与质量文件；运行跨书一致性检查。
+5. Q1覆盖、Q2数学、Q3图形、Q4术语与中文、Q5视觉与字体、Q6复编回归分别记录；没有实证不能标记完成。
+6. 要宣称PDF成功，必须有真实XeLaTeX编译文件、字体与页型检查。GitHub Runner 未启动的 failure 不等于源码错误。
+7. 读者正文不要残留过程性编辑语言；原印差异在勘误中说明。无授权不得公开发行译著。
+8. 仅改报告与进度不能算出版验收；构建脚本支持分书编译。
+
+新会话不依赖过往聊天：以GitHub文件和当前提交SHA为准。

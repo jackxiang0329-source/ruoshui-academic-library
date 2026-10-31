@@ -2,7 +2,7 @@
 
 **原著**：Ron Gordon, *Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums*, Springer Nature (2023)。ISBN 978-3-031-24228-1 (eBook)，DOI: 10.1007/978-3-031-24228-1。
 
-原 PDF 共 255 页（含封面及前置资料）。本目录独立于仓库现有的 Cicogna《物理数学方法：习题与问题》，不得覆盖根目录的 main.tex。
+原 PDF 共 255 页（含封面及前置资料）。本项目与 Cicogna 译稿均为 books/ 下独立项目，使用本书 main.tex 构建。
 
 ## 已录入内容
 
@@ -18,7 +18,7 @@
 
     xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
-八批录入计划及实际状态见 PROGRESS.md。独立 CI 工作流在仓库 .github/workflows/build-complex-integration.yml 中。
+八批录入计划及实际状态见 [progress.md](progress.md)，质量状态见 [quality-check.md](quality-check.md)。构建入口为仓库 .github/workflows/build-pdf.yml。
 
 本目录采用 A4、ctexbook、XeLaTeX，所有公式保留可编辑 LaTeX。只有实际编译及 PDF 校验通过，才能宣称编译成功或达到出版级排版。
 
@@ -27,7 +27,7 @@
 1. 逐段对照原 PDF；不得直接复制 OCR 损坏的公式、指数、求和号和上下标。
 2. 保留原书公式编号与术语；原印疑点另作校勘记录，不静默篡改原式。
 3. 每份章节源文件注明原 PDF 页码，并只将已核验的连续范围列为已完成。
-4. 读者正文不使用阶段性项目语言，进度只写此 README。
+4. 读者正文不使用阶段性项目语言，进度只写 progress.md 与 quality-check.md 等项目文件。
 5. 原 PDF 不上传 GitHub。本仓库为私人研究与校勘项目，未取得授权不得公开发行。
 
 ## 原书目录

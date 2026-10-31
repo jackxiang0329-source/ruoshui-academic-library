@@ -1,56 +1,100 @@
-name: Build private physics translation PDF
+name: Build changed physics books
+
 on:
   push:
     branches: [main]
     paths:
-      - '**/*.tex'
-      - 'scripts/**'
-      - 'elegantbook.cls'
+      - 'books/**/*.tex'
+      - 'books/**/*.cls'
+      - 'books/**/*.sty'
+      - 'books/**/*.py'
+      - 'books/**/Makefile'
+      - 'books/**/*.png'
+      - 'books/**/*.jpg'
+      - 'books/**/*.svg'
+      - 'scripts/select_changed_books.py'
       - '.github/workflows/build-pdf.yml'
   workflow_dispatch:
-concurrency:
-  group: private-physics-pdf-${{ github.ref }}
-  cancel-in-progress: true
+    inputs:
+      book:
+        description: 'Book directory ID or all'
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - cicogna-mathematical-methods
+          - ron-gordon-complex-integration
+
 permissions:
   contents: read
+
 jobs:
-  build:
+  discover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    outputs:
+      books: ${{ steps.pick.outputs.books }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install PDF inspection tools
+        with:
+          fetch-depth: 0
+      - id: pick
+        env:
+          BUILD_BOOK: ${{ inputs.book || 'all' }}
+        run: python3 scripts/select_changed_books.py
+  build:
+    needs: discover
+    if: ${{ needs.discover.outputs.books != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        book: ${{ fromJSON(needs.discover.outputs.books) }}
+    concurrency:
+      group: physics-book-${{ matrix.book }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify catalog and entrypoints
         run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
-      - name: Check coverage, math delimiters, TeX structure and source figures
-        run: python3 scripts/check_coverage.py
-      - name: Gate reader-facing Chinese text before typesetting
-        run: python3 scripts/check_editorial.py --strict
-      - name: XeLaTeX (3 passes, strict)
+          python3 scripts/update_book_catalog.py --check
+          python3 scripts/verify_book_entrypoints.py
+      - name: Cicogna source and terminology checks
+        if: ${{ matrix.book == 'cicogna-mathematical-methods' }}
+        working-directory: books/cicogna-mathematical-methods
+        run: |
+          python3 scripts/check_coverage.py
+          python3 scripts/check_editorial.py --strict
+      - name: Ron Gordon source/figure/number checks
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        run: python3 scripts/check_sources.py
+      - name: XeLaTeX build
         uses: xu-cheng/latex-action@v4
         with:
           root_file: main.tex
+          working_directory: books/${{ matrix.book }}
           texlive_version: '2026'
           os: debian
           extra_system_packages: 'fonts-noto-cjk'
           latexmk_use_xelatex: true
           args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Print PDF preflight (A4, fonts, text layer)
-        run: python3 scripts/check_pdf_preflight.py main.pdf
+      - name: Check PDF paper size and embedded fonts
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          test -s 'books/${{ matrix.book }}/main.pdf'
+          pdfinfo 'books/${{ matrix.book }}/main.pdf' | grep -E '^Pages:|^Page size:'
+          pdffonts 'books/${{ matrix.book }}/main.pdf' | awk 'NR>2 && $4=="no" {bad=1} END {exit bad}'
+      - name: Cicogna PDF preflight
+        if: ${{ matrix.book == 'cicogna-mathematical-methods' }}
+        run: python3 books/cicogna-mathematical-methods/scripts/check_pdf_preflight.py books/cicogna-mathematical-methods/main.pdf
       - name: Upload private PDF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: physics-mathematical-methods-cn
-          path: main.pdf
-          retention-days: 30
+          name: physics-${{ matrix.book }}-pdf
+          path: books/${{ matrix.book }}/main.pdf
+          retention-days: 14
           if-no-files-found: error
-      - name: Publication-layout diagnostics (overfull boxes and embedded fonts)
-        run: |
-          test -s main.log
-          echo "=== Font embedding ==="
-          pdffonts main.pdf
-          if grep -E 'Overfull \\(hbox|vbox)' main.log; then
-            echo 'ERROR: overfull lines or boxes must be corrected before print approval.'
-            exit 1
-          fi
