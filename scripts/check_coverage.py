@@ -96,15 +96,13 @@ s3 = check(chapter3_solutions, 3, "Sol", 131)
 
 chapter4_questions = [
     "chapters/04-groups-basic.tex",
-    "chapters/04-lie-a.tex",
-    "chapters/04-lie-b.tex",
+    "chapters/04-lie.tex",
     "chapters/04-representations-a.tex",
     "chapters/04-physics-symmetry.tex",
 ]
 chapter4_solutions = [
     "solutions/04-groups-basic.tex",
-    "solutions/04-lie-a.tex",
-    "solutions/04-lie-b.tex",
+    "solutions/04-lie.tex",
     "solutions/04-representations-a.tex",
     "solutions/04-physics-symmetry.tex",
 ]
