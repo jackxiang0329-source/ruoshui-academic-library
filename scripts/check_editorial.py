@@ -19,6 +19,18 @@ DRAFT_PHRASES = re.compile(
     r"质检|批次|译校(?:提示|辨析|说明|补解)|原著原印已高清核实|未完全解出|"
     r"未最终(?:确认|校对|验收)"
 )
+CJK_TERMS = (
+    r"希尔伯特|傅里叶|拉普拉斯|帕塞瓦尔|普朗歇雷尔|狄拉克|狄利克雷|诺伊曼|施瓦茨|"
+    r"贝塞尔|索博列夫|黎曼|勒贝格|欧拉|高斯|埃尔米特|格林|布罗姆维奇|柯西|汉克尔|"
+    r"舒尔|洛伦兹|庞加莱|达朗贝尔|哈密顿量|哈密顿|厄米|塞曼|斯塔克|卡西米尔|"
+    r"龙格—楞次|龙格|楞次|欧几里得|阿贝尔|哈梅尔|基灵|阿多|库仑|闵可夫斯基|"
+    r"谢瓦莱|若尔当—谢瓦莱|若尔当|魏尔斯特拉斯|凯莱|菲涅耳|施图姆—刘维尔|推动"
+)
+CJK_JOIN_GAPS = re.compile(
+    rf"(?:{CJK_TERMS})[ \\t]+(?=[\\u3400-\\u9fff])|"
+    rf"(?<=[\\u3400-\\u9fff])[ \\t]+(?:{CJK_TERMS})(?=[\\u3400-\\u9fff])"
+)
+
 NONSTANDARD_TERMS = {
     "傅立叶": "傅里叶",
     "Green氏函数": "格林函数",
@@ -115,6 +127,15 @@ def check() -> int:
                             f"{variant} -> {preferred}",
                         )
                     )
+            if CJK_JOIN_GAPS.search(term_line):
+                findings.append(
+                    (
+                        str(path.relative_to(ROOT)),
+                        line_number,
+                        "spacing",
+                        "Chinese technical term separated from adjacent Chinese text",
+                    )
+                )
     print(f"EDITORIAL: scanned {checked} manuscript TeX files")
     for path, line, kind, description in findings:
         print(f"EDITORIAL {kind}: {path}:{line}: {description}")
