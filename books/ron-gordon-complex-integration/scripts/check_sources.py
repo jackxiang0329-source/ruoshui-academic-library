@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Static structure check for the independent Ron Gordon Chinese TeX book."""
+"""Source coverage / TeX structural smoke check for Ron Gordon's translated book."""
 from __future__ import annotations
+
 import pathlib
 import re
 import sys
@@ -8,68 +9,106 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MAIN = ROOT / "main.tex"
 
-def strip_comments(src: str) -> str:
-    return "\n".join(re.split(r"(?<!\\)%", line, 1)[0]
-                     for line in src.splitlines())
 
-def check_tex(path: pathlib.Path) -> list[str]:
-    src = strip_comments(path.read_text(encoding="utf-8"))
-    errors: list[str] = []
+def uncomment(source: str) -> str:
+    return "\n".join(re.split(r"(?<!\\)%", ln, 1)[0]
+                     for ln in source.splitlines())
+
+
+def inputs(source: str) -> list[str]:
+    return re.findall(r"\\input\{([^}]+)\}", source)
+
+
+def check_one(path: pathlib.Path) -> list[str]:
+    source = uncomment(path.read_text(encoding="utf-8"))
+    bad: list[str] = []
+
     depth = 0
-    for char in src:
-        if char == "{":
+    for c in source:
+        if c == "{":
             depth += 1
-        elif char == "}":
+        if c == "}":
             depth -= 1
-            if depth < 0:
-                errors.append(f"{path}: unexpected closing brace")
-                break
+        if depth < 0:
+            bad.append(f"{path.relative_to(ROOT)}: stray closing brace")
+            break
     if depth != 0:
-        errors.append(f"{path}: unbalanced TeX braces ({depth})")
+        bad.append(f"{path.relative_to(ROOT)}: unbalanced braces ({depth})")
+
     stack: list[str] = []
-    for action, env in re.findall(r"\\(begin|end)\{([^}]+)\}", src):
+    for action, name in re.findall(r"\\(begin|end)\{([^}]+)\}", source):
         if action == "begin":
-            stack.append(env)
-        elif not stack or stack.pop() != env:
-            errors.append(f"{path}: mismatched closing environment {env}")
+            stack.append(name)
+        elif not stack or stack.pop() != name:
+            bad.append(f"{path.relative_to(ROOT)}: environment mismatch ({name})")
             break
     if stack:
-        errors.append(f"{path}: unclosed environments: {stack}")
-    return errors
+        bad.append(f"{path.relative_to(ROOT)}: unclosed environments {stack}")
+    if len(re.findall(r"(?<!\\)\$", source)) % 2:
+        bad.append(f"{path.relative_to(ROOT)}: unpaired inline math dollar")
+    return bad
+
 
 def main() -> int:
     errors: list[str] = []
     if not MAIN.is_file():
-        print("ERROR: main.tex missing", file=sys.stderr)
+        print("ERROR: main.tex does not exist", file=sys.stderr)
         return 1
-    main = strip_comments(MAIN.read_text(encoding="utf-8"))
-    refs = re.findall(r"\\input\{([^}]+)\}", main)
-    if len(refs) != len(set(refs)):
-        errors.append("duplicate \\input reference in main.tex")
-    sources = [MAIN]
-    for ref in refs:
-        path = ROOT / (ref if ref.endswith(".tex") else ref + ".tex")
+
+    visited: set[pathlib.Path] = set()
+    pending = [MAIN]
+    while pending:
+        path = pending.pop()
+        if path in visited:
+            continue
         if not path.is_file():
-            errors.append(f"referenced TeX file is missing: {ref}")
-        else:
-            sources.append(path)
-    for path in sources:
-        errors.extend(check_tex(path))
-    ch = ROOT / "chapters/ch01-01.tex"
-    if ch.is_file():
-        body = ch.read_text(encoding="utf-8")
-        numbers = re.findall(r"\\tag\{(1\.\d+)\}", body)
-        expected = [f"1.{n}" for n in range(1, 15)]
-        if numbers != expected:
-            errors.append(f"chapter formula numbers {numbers} != {expected}")
-    else:
-        errors.append("chapter 1 source missing")
+            errors.append(f"missing referenced file: {path}")
+            continue
+        if not path.resolve().is_relative_to(ROOT):
+            errors.append(f"input escapes project directory: {path}")
+            continue
+        visited.add(path)
+        source = uncomment(path.read_text(encoding="utf-8"))
+        references = inputs(source)
+        if len(references) != len(set(references)):
+            errors.append(f"duplicate input within {path}: {references}")
+        for ref in references:
+            input_path = ROOT / (ref if ref.endswith(".tex") else ref + ".tex")
+            pending.append(input_path)
+        errors.extend(check_one(path))
+
+    chapters = sorted(x for x in visited if x.relative_to(ROOT).parts[0] == "chapters")
+    chapter_tags: list[int] = []
+    for path in chapters:
+        src = uncomment(path.read_text(encoding="utf-8"))
+        chapter_tags.extend(int(x) for x in re.findall(r"\\tag\{1\.(\d+)\}", src))
+    expected = list(range(1, 103))
+    if sorted(chapter_tags) != expected:
+        missing = sorted(set(expected) - set(chapter_tags))
+        duplicates = sorted({x for x in chapter_tags if chapter_tags.count(x) > 1})
+        excess = sorted(set(chapter_tags) - set(expected))
+        errors.append(f"chapter 1 formula tags: missing={missing}, "
+                      f"duplicates={duplicates}, unexpected={excess}")
+
+    problems = ROOT / "chapters/ch01-problems.tex"
+    if problems not in visited:
+        errors.append("Chapter 1 problems file not included from main.tex")
+    elif not all(f"\\textbf{{1.{i}}}" in problems.read_text(encoding="utf-8")
+                 for i in range(1, 5)):
+        errors.append("Not all Chapter 1 problem numbers 1.1 to 1.4 appear")
+
+    for img in ("figures/lattice.tex", "figures/goat.tex"):
+        if ROOT / img not in visited:
+            errors.append(f"missing included vector drawing: {img}")
+
     if errors:
         for error in errors:
             print("ERROR:", error, file=sys.stderr)
         return 1
-    print(f"PASS: {len(sources)} TeX files; all main inputs exist; formula (1.1)--(1.14) sequential")
+    print(f"PASS: {len(visited)} TeX sources; 102 chapter-1 formula tags; "
+          "4 original problems; both vector drawings; balanced environments.")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
