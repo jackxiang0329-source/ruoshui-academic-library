@@ -7,7 +7,7 @@
 | 中文书名 | 英文原名 | 作者 | 方向 | 当前阶段 |
 |---|---|---|---|---|
 | [《物理数学方法：习题与问题》](books/cicogna-mathematical-methods/README.md) | *Exercises and Problems in Mathematical Methods of Physics* | Giampaolo Cicogna | 数学物理方法、泛函分析与复分析 | 主分支已录入四章350道习题及350份同号详解，并保存作者答案与参考文献。 |
-| [《复积分：积分与求和的巧妙方法集萃》](books/ron-gordon-complex-integration/README.md) | *Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums* | Ron Gordon | 复分析、积分计算与求和技巧 | 前置资料、第一章与第二章原PDF41–64页译文和习题已录入主稿；第三章尚未录入。 |
+| [《复积分：积分与求和的巧妙方法集萃》](books/ron-gordon-complex-integration/README.md) | *Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums* | Ron Gordon | 复分析、积分计算与求和技巧 | 前置资料、第一二章与第三批原PDF65–91页译文已录入主稿；第三章第3.3节余下内容及后续各章待续译。 |
 
 ## 分书详细资料
 
@@ -25,8 +25,8 @@
 
 - 原著作者：Ron Gordon；出版年：2023
 - 内容简介：涵盖复积分、留数与围道方法、积分变换和渐近方法的中文翻译工程。
-- 翻译进度：前置资料、第一章与第二章原PDF41–64页译文和习题已录入主稿；第三章尚未录入。
-- 质量状态：前两章公式编号及插图有专项静态检查；全书数学终审及PDF排版验收仍未完成。
+- 翻译进度：前置资料、第一二章与第三批原PDF65–91页译文已录入主稿；第三章第3.3节余下内容及后续各章待续译。
+- 质量状态：前三批314个公式编号及8幅图源已纳入静态检查，若干积分结果有数值抽检；全书数学终审及XeLaTeX/PDF排版验收未完成。
 - [源码入口](books/ron-gordon-complex-integration/README.md) · [进度](books/ron-gordon-complex-integration/progress.md) · [质检](books/ron-gordon-complex-integration/quality-check.md)
 - PDF：尚无已核实的仓库Release，成功构建后从Actions下载。
 - 说明：仅限私人研究与校勘；原著及翻译权归相应权利人。
