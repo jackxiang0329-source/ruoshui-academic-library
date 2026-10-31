@@ -40,3 +40,10 @@
 - 原作者答案从12个分段TeX合并为**4个按章文件**（另有1个书目文件）；逐章回读的答案题号分别为105、38、104、25，合计272，编号均严格递增，合并前后序列一致。主文件全部input路径存在，正文无孤立的章节、解答或附录TeX文件。
 - 构建流程升级为容器内安装Noto CJK字体，并加入 `scripts/check_pdf_preflight.py` 验证A4、嵌入字体与中文可搜索文本；严格编校词汇检查作为独立阻断关口。
 - ElegantBook模板保留不变，统一样式显式恢复真正双面书籍标志；上面的事项目前只具备源码和GitHub静态复核证据，**尚不能视为XeLaTeX整书编译及最终PDF出版验收通过**。
+
+## GitHub Actions实际复测（2026-10-31）
+
+- [run 41185731352](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41185731352) 原始尝试失败，本轮对失败任务调用了重新运行，**第2次尝试仍失败**。
+- GitHub jobs接口两次返回的任务均无实际步骤（`steps: []`或`null`），任务日志不可用；因此尚未运行源码校验或XeLaTeX，不能把该失败归咎于书稿TeX错误。
+- [Issue #1](https://github.com/jackxiang0329-source/ruoshui-physics-trans/issues/1)持续跟踪Actions执行环境、配额/计费及runner分配等仓库级问题。待工作流确实执行后才能继续根据真实日志修复排版。
+- 主稿包含的章节、独立解答、原作者答案及前言TeX均已核实存在于实际`main.tex`引用列表；`scripts/check_tex_syntax.py`现也会拦截重复输入和未被主文件引用的孤立TeX内容。
