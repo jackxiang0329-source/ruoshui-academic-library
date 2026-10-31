@@ -159,28 +159,7 @@ s4 = check(chapter4_solutions, 4, "Sol", 39)
 print(f"PASS: Chapter 1 {q1} questions/{s1} solutions; Chapter 2 {q2} questions/{s2} solutions; Chapter 3 {q3} questions/{s3} solutions; Chapter 4 {q4} questions/{s4} solutions.")
 
 
-# The original author's answer appendix is intentionally sparse:
-# do not treat its absence of a question number as a missing original answer.
-author_path = "appendices/author-answers-ch1-a.tex"
-if f"\\input{{{author_path}}}" not in main:
-    sys.exit("FAIL missing author answer appendix main.tex input")
-original = (root / author_path).read_text(encoding="utf-8")
-original_ids = [int(x) for x in re.findall(r"\\subsection\*\{作者答案（1\.(\d+)）\}", original)]
-expected_author_ids = [2,3,4,5,6,7,11,12,13,14,16,17,18,19,20,22,23,24,25]
-if original_ids != expected_author_ids:
-    sys.exit(f"FAIL original author answer entries: {original_ids}")
-print(f"PASS original Answers and Solutions entries in source pp.145–148: {len(original_ids)}")
-
-author_path_b = "appendices/author-answers-ch1-b.tex"
-if f"\\input{{{author_path_b}}}" not in main:
-    sys.exit("FAIL missing author answer appendix segment b main.tex input")
-author_b = (root / author_path_b).read_text(encoding="utf-8")
-ids_b = [int(x) for x in re.findall(r"\\subsection\*\{作者答案（1\.(\d+)）\}", author_b)]
-expected_b = [26,27,29,30,31,32,33,34,38,39,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58]
-if ids_b != expected_b:
-    sys.exit(f"FAIL author's original answer segment b entries: {ids_b}")
-print(f"PASS first author answer excerpts: {len(original_ids) + len(ids_b)} original entries")
-
+# Complete original-author answer index is checked by check_author_answers.py.
 # Full sparse original-author-answer and bibliography coverage.
 import runpy
 runpy.run_path(str(root / 'scripts/check_author_answers.py'))
