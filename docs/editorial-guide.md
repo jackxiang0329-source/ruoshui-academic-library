@@ -61,6 +61,7 @@
 | Cauchy–Schwarz inequality | 柯西—施瓦茨不等式 | 不等式名称 |
 | Euler reflection formula | 欧拉反射公式 | Gamma 函数 |
 | Lebesgue dominated convergence theorem | 勒贝格控制收敛定理 | 逐点收敛与可积控制函数 |
+| Riesz representation theorem | 里斯表示定理 | Hilbert 空间上的有界线性泛函表示 |
 | Hermite operator / function | 埃尔米特算子 / 埃尔米特函数 | 谐振子与傅里叶变换 |
 | Green kernel | 格林核 | 与格林函数统一 |
 | Hankel contour | 汉克尔围道 | 复积分与反演公式 |
