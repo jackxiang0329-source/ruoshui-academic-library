@@ -209,3 +209,8 @@
 - PDF p.18 原题 1.19(e) 清楚写 $\Omega=(0,\pi)\times(0,\infty)$，函数 $e^{-nx}\sin(ny)$。分离变量积分得 $\|e^{-nx}\sin(ny)\|_2^2=(1-e^{-2n\pi})(2n)^{-1}\int_0^\infty\sin^2(ny)dy=+\infty$；故不是指定空间的函数系，原书简答“否”必须附不适定说明，不能将原题悄悄改为别的坐标区间。
 - PDF p.22 原题 1.30 的 $v_n$ 支集、系数及 $f_1$ 已对照源页。其平方范数为 $n\pi/2$，$f_1$ 内积仅在奇数 $n$ 为 $2/n$；所以投影范数平方恰为 $7\zeta(3)/\pi<\pi=\|f_1\|_2^2$。原书作者附录声称 $Pf_1=f_1$ 与此矛盾。证明已同步作者译校注和独立解答。
 - 此二项为原书文本可读、数学上可复验的具体校勘；本轮不改变任何题号。
+
+## 2026-10-31 全部 TeX 源码结构巡检与持久化
+- 此轮通过 GitHub 远端逐文件回读，对 chapters/ 47份、solutions/ 59份、appendices/ 13份、frontmatter/ 2份、figures/ 8份以及 main.tex、cover-design.tex 共 **131份 TeX** 进行基础大括号、数学美元定界符与 begin/end 环境配对扫描；本轮这三类检查未发现异常。
+- 增加 scripts/check_tex_syntax.py：对全部 TeX 路径做简单注释过滤、未转义大括号和美元符号统计、常见数学环境定界符及 \\input 文件存在性检查，并通过 check_coverage.py 纳入 GitHub Actions 的静态审计步骤。
+- 警告：该脚本仅为词法近似检测，不能判定 TeX 宏展开、命令有效性、字体可用性、图形渲染、数学证明有效性，也不能替代 XeLaTeX 实际编译与 PDF 逐页核验；此前远端回读不等于 GitHub Actions 已执行脚本。

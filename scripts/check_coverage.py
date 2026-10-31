@@ -187,3 +187,6 @@ runpy.run_path(str(root / 'scripts/check_author_answers.py'))
 
 # Original source numbered figures (static link check).
 runpy.run_path(str(root / 'scripts/check_source_figures.py'))
+
+# Whole-repository TeX smoke test (not a compiler).
+runpy.run_path(str(root / 'scripts/check_tex_syntax.py'))
