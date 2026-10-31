@@ -26,7 +26,7 @@
 | 原书 PDF 188 页来源覆盖 | 已完成页级记录；见逐页核验台账 |
 | 350 道习题与 350 份解答的编号对应 | 静态覆盖检查已建立 |
 | 272 个原作者答案题号与 29 条参考文献 | 静态序列检查已建立 |
-| 中文术语与读者正文措辞 | 正在扩展自动扫描并逐章修订；尚未宣告全书人工终校完成 |
+| 中文术语与读者正文措辞 | 术语表、英文残留扫描和中文技术词空格检查已扩展，读者正文已逐章修订；全书人工终校尚未完成 |
 | 全部题目及作者答案的第二次数学独立证明 | 未完成；开放问题见 docs/errata.md |
 | XeLaTeX 整书编译 | 未通过可核实的成功构建 |
 | A4 PDF 字体、公式越界、图文位置和逐页视觉校样 | 尚未验收 |
@@ -34,7 +34,7 @@
 
 ## 构建阻塞
 
-最近一次可查工作流：GitHub Actions #41193476630（https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41193476630），第 2 次尝试仍失败。GitHub Jobs 接口返回的构建任务没有执行步骤（steps: null），任务日志也不可用；因此该次失败发生在源码检查与 XeLaTeX 之前，不能据此判定 TeX 源码有错。待 runner 能正常启动后，必须重新运行 python3 scripts/check_coverage.py、严格编辑检查和完整 XeLaTeX 构建。
+最近一次可查工作流：GitHub Actions #41194733109（https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41194733109）。已将 runner 固定为 ubuntu-24.04，并加入同分支构建串行控制；该次任务仍在执行任何步骤前失败（steps: null），没有可用日志。因此尚未进入源码检查或 XeLaTeX，不能据此判断 TeX 源码有错。待 GitHub runner 可正常启动后，必须重新运行 python3 scripts/check_coverage.py、严格编辑检查和完整 XeLaTeX 构建。
 
 ## 发布原则
 
