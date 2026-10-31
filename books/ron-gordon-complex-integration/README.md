@@ -21,6 +21,12 @@
 
 - chapters/ch05-06-laplace-ode-heat.tex 至 chapters/ch05-problems.tex：第 7/8 批，原 PDF 第 189–220 页，第五章公式 (5.135)–(5.268)、习题 5.1–5.15，原图 5.7–5.11 以 TikZ 矢量重绘；含拉普拉斯逆变换、热方程、双侧拉普拉斯、梅林变换及其卷积。数学修订与原印勘误详见 notes/errata.md；尚待整稿 XeLaTeX 与出版终审。
 
+
+- chapters/ch06-01-asymptotic-a.tex 至 chapters/ch06-06-euler-maclaurin-b.tex：第 8/8 批，原 PDF 第 221–252 页，原式 (6.1)–(6.129)，渐近展开、沃森引理、拉普拉斯方法、Mellin h 变换、欧拉–麦克劳林与 Stieltjes 常数；原图 6.1–6.9 均有 TikZ 源码。
+- chapters/epilogue.tex：原 PDF 第 253–255 页后记，含黄金比例相关八次多项式分解、留数计算和最终积分值；数值抽检与原印勘误详见 notes/errata.md。
+
+**八批全书中文源码录入完成：** 原著前言、序章、第一至第六章及后记均接入 main.tex；第一至第六章共 949 个原编号公式、36 幅 TikZ 图源。此状态只表示完整初译的源文件入库与静态编号覆盖，**不意味着已经完成严格数学终审、逐页原文对照、完整 XeLaTeX 编译或可出版 PDF 的质量验收**。后续改进阶段以 quality-check.md 中 Q1–Q6 为准。
+
 ## 构建
 
 在此目录运行以下命令两次，以生成目录与交叉引用：
