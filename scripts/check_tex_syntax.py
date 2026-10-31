@@ -49,15 +49,37 @@ for p in files:
         problems.append(f"{relative}: unbalanced braces (balance={depth}, premature_close={negative})")
     if dollars % 2:
         problems.append(f"{relative}: odd number of unescaped dollar delimiters")
-    starts = re.findall(r"\\begin\{([^}]+)\}", cleaned)
-    ends = re.findall(r"\\end\{([^}]+)\}", cleaned)
-    if sorted(starts) != sorted(ends):
-        problems.append(f"{relative}: LaTeX environment begin/end counts differ")
-    inline = [k for k in re.findall(r"(?<!\\)\\([\[\]()])", cleaned)]
-    if inline.count("[") != inline.count("]"):
-        problems.append(f"{relative}: display-math \\[ / \\] count differs")
-    if inline.count("(") != inline.count(")"):
-        problems.append(f"{relative}: inline-math \\( / \\) count differs")
+    # Match delimiters in order, not merely by frequency; ignore "\\" line breaks.
+    math_stack = []
+    for token in re.finditer(r"(\\+)([\[\]()])", cleaned):
+        if len(token.group(1)) % 2 == 0:
+            continue
+        symbol = token.group(2)
+        line_no = cleaned.count("\n", 0, token.start()) + 1
+        if symbol in ("[", "("):
+            math_stack.append((symbol, line_no))
+        else:
+            expected = "[" if symbol == "]" else "("
+            if not math_stack or math_stack[-1][0] != expected:
+                problems.append(f"{relative}:{line_no}: unexpected closing math delimiter \\{symbol}")
+            else:
+                math_stack.pop()
+    for symbol, line_no in math_stack:
+        problems.append(f"{relative}:{line_no}: unclosed math delimiter \\{symbol}")
+
+    # A sorted multiset cannot detect crossed or incorrectly nested environments.
+    env_stack = []
+    for token in re.finditer(r"\\(begin|end)\{([^}]+)\}", cleaned):
+        command, env = token.group(1), token.group(2)
+        line_no = cleaned.count("\n", 0, token.start()) + 1
+        if command == "begin":
+            env_stack.append((env, line_no))
+        elif not env_stack or env_stack[-1][0] != env:
+            problems.append(f"{relative}:{line_no}: unexpected \\end{{{env}}}")
+        else:
+            env_stack.pop()
+    for env, line_no in env_stack:
+        problems.append(f"{relative}:{line_no}: unclosed \\begin{{{env}}}")
     for include in re.findall(r"\\input\{([^}]+)\}", cleaned):
         name = include if include.endswith(".tex") else include + ".tex"
         if not (root / name).is_file():
