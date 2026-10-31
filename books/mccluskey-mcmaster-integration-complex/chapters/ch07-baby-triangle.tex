@@ -1,0 +1,148 @@
+% 原 PDF 152--158 页；第7章 7.1--7.3.1，中文初译。原图为可编辑TikZ示意，待逐图校验。
+\chapter{柯西定理（及其不同形式）}
+\section{引言}
+在 6.6.3 中，我们发现沿单位圆对 $z^{-1}$ 积分，结果并不是人们可能合理预期的零，而是 $2\pi i$。这与我们在实积分中一向信赖的经验形成鲜明对比：实函数从一点积分到同一点，结果总是零。这就提出了一系列问题，从表面的问题（为什么不为零？为什么恰好是 $2\pi i$？）到更一般、更值得思索的问题（对哪些函数、哪些闭围道，积分一定为零？若积分不为零，又怎样预测其值？）。本章研究统称为“柯西定理”的一组结论：它们分别保证在特定条件下，沿闭围道的积分为零。回忆：若函数在某开集的每一点都可导，就称它在该开集上\emph{正则}。
+
+\section{初等版柯西定理（Baby Cauchy）}
+首先要注意的结论非常初等，通常不算作柯西定理的一部分，但完全符合上述主题。
+
+\subsection{定理}
+设 $f$ 在包含闭围道 $\gamma$ 轨迹的某开集上正则，则
+\[
+ \boxed{\int_\gamma f'(z)\,dz=0.}
+\]
+\noindent\textbf{证明}\quad 设 $\gamma(a)$ 是 $\gamma$ 的起点（因此也是终点）。由微积分基本定理 6.6.6，
+\[
+ \int_\gamma f'(z)\,dz=f(\gamma(a))-f(\gamma(a))=0.
+\]
+下面立即从中推出一个有用的推论。
+
+\subsection{推论}
+设 $f$ 在以 $a$ 为圆心的某圆盘上正则，$\varepsilon>0$ 给定。则存在一个以 $a$ 为圆心的更小圆盘 $D$，使得对于任何位于 $D$ 内、且将 $a$ 包含在其轨迹上或内部的三角形围道 $\gamma$，都有
+\[
+ \boxed{\left|\int_\gamma f(z)\,dz\right|\le \frac{\varepsilon}{2}\bigl(L(\gamma)\bigr)^2.}
+\]
+这里 $L(\gamma)$ 表示围道长度。原书脚注指出：一旦严格定义“一点位于闭围道内部”，本论证基本也适用于一般闭围道，参见 7.5.1。
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\foreach \x in {0,5}{
+ \draw[thick] (\x,0)--(\x+3,0.2)--(\x+1.7,2.4)--cycle;
+}
+\fill (1.7,2.4) circle(2pt) node[above]{$a$};
+\node at (1.5,-.45){$a$ 在 $\gamma$ 的轨迹上};
+\fill (6.5,1) circle(2pt) node[right]{$a$};
+\node at (6.5,-.45){$a$ 在 $\gamma$ 内部};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{证明}\quad 因 $f$ 在 $a$ 处可导，
+\[
+ \frac{f(z)-f(a)}{z-a}-f'(a)\longrightarrow0\qquad(z\to a).
+\]
+令 $g(z)=(f(z)-f(a))/(z-a)-f'(a)$（$z\ne a$），并定义 $g(a)=0$，则 $g$ 连续。因此可选 $\delta>0$，使 $|z-a|<\delta$ 时 $|g(z)|<\varepsilon$。在圆盘 $D=D(a,\delta)$ 内，
+\[
+ f(z)=f(a)+(z-a)f'(a)+(z-a)g(z).
+\]
+对符合要求的三角形围道 $\gamma$ 积分，
+\[
+ \int_\gamma f(z)\,dz=
+ \int_\gamma f(a)\,dz+
+ \int_\gamma (z-a)f'(a)\,dz+
+ \int_\gamma(z-a)g(z)\,dz.
+\]
+前两项的被积函数显然是某些函数的导数，故由 7.2.1 均为零。对第三项，由于 $a$ 在三角形的边界上或内部，轨迹上每一点 $z$ 都满足
+$|z-a|\le L(\gamma)/2$，而 $|g(z)|<\varepsilon$。使用 6.6.16 的积分估计，得
+\[
+ \left|\int_\gamma(z-a)g(z)\,dz\right|
+ \le L(\gamma)\cdot\frac{L(\gamma)}2\cdot\varepsilon
+ =\frac{\varepsilon}{2}\bigl(L(\gamma)\bigr)^2,
+\]
+证毕。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[thick] (0,0)--(4,0)--(2.8,2.6)--cycle;
+\fill (0,0) circle(1.6pt) node[left]{$a$};
+\fill (3.1,1.95) circle(1.6pt) node[right]{$z$};
+\draw[dashed] (0,0)--(3.1,1.95) node[midway,above]{$|z-a|$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{说明}
+上述两个结论值得用较通俗的语言重述。
+\begin{enumerate}
+\item 任意导函数沿闭围道的积分都\emph{严格等于零}。
+\item 对一个正则函数，若三角形围道充分靠近某个可导点，则其积分的模可以小于预先指定的任意常数乘以围道长度的平方。
+\item 我们最终要证明：在适当意义下“正则”的函数沿闭围道的积分\emph{严格为零}。前两项正是迈向这一目标的步骤。
+\end{enumerate}
+
+\section{三角形围道情形}
+\subsection{柯西定理——三角形围道情形}
+设 $f$ 在包含三角形围道 $\Delta$ 及其内部的某开集上正则，则
+\[
+ \boxed{\int_\Delta f(z)\,dz=0.}
+\]
+\noindent\textbf{证明思路}\quad 证明并不难，但较长，先给出路线图：
+\begin{enumerate}
+\item 反设积分非零。
+\item 不断把三角形四等分，每次选出一个积分模相对较大的小三角形。
+\item 最终将某个小三角形放入足够小的圆盘中，从而可应用 7.2.2，得到相对极小的积分上界。
+\item 两种估计相矛盾，反设不能成立。
+\end{enumerate}
+下面落实这一思路。设
+\[
+ I=\left|\int_\Delta f(z)\,dz\right|>0.
+\]
+连接 $\Delta$ 三边中点，将其分成四个边长减半的小三角形 $\Delta',\Delta'',\Delta''',\Delta''''$。四个三角形按相同正向积分后相加，新增内边上的来回积分彼此抵消，总和就是沿 $\Delta$ 的原积分。由三角不等式，至少有一个小三角形（记作 $\Delta_1$）满足
+\[
+ \left|\int_{\Delta_1}f(z)\,dz\right|\ge \frac I4.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\coordinate (A) at (0,0);\coordinate (B) at (5,0);\coordinate (C) at (2.1,3.4);
+\coordinate (D) at (2.5,0);\coordinate (E) at (3.55,1.7);\coordinate (F) at (1.05,1.7);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[dashed] (D)--(E)--(F)--cycle;
+\node at (1.1,.5){$\Delta'$};\node at (3.8,.5){$\Delta''$};
+\node at (2.2,2.3){$\Delta'''$};\node at (2.45,1.15){$\Delta''''$};
+\end{tikzpicture}
+\end{center}
+对 $\Delta_1$ 重复上述操作，再取其中一个边长又减半的小三角形 $\Delta_2$，使
+\[
+ \left|\int_{\Delta_2}f(z)\,dz\right|\ge\left(\frac14\right)^2 I.
+\]
+如此归纳，得到无限嵌套的闭三角形
+\[
+ \Delta\supseteq\Delta_1\supseteq\Delta_2\supseteq\cdots
+\]
+满足每个正整数 $n$ 都有
+\[
+ \left|\int_{\Delta_n}f(z)\,dz\right|\ge\left(\frac14\right)^n I.
+\]
+由于它们构成嵌套闭集（参见 4.2.19），存在一点 $a$ 属于每一个 $\Delta_n$（包括其边界）。$f$ 在 $a$ 处正则，故对任意 $\varepsilon>0$，可按 7.2.2 选取圆盘 $D$。随着 $n$ 增大，$\Delta_n$ 的边长、直径都不断减半，故最终整个 $\Delta_n$ 落在 $D$ 内。于是
+\[
+ \left|\int_{\Delta_n}f(z)\,dz\right|
+ \le\frac{\varepsilon}{2}\bigl(L(\Delta_n)\bigr)^2.
+\]
+而 $L(\Delta_n)=2^{-n}L(\Delta)$，所以
+\[
+ \left|\int_{\Delta_n}f(z)\,dz\right|
+ \le\frac{\varepsilon}{2}\left(\frac14\right)^n\bigl(L(\Delta)\bigr)^2.
+\]
+与先前的下界合并并消去 $4^{-n}$，得到
+\[
+ I\le\frac{\varepsilon}{2}\bigl(L(\Delta)\bigr)^2.
+\]
+这对\emph{任意}正数 $\varepsilon$ 都成立，与 $I>0$ 矛盾。因此 $I=0$，定理得证。
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\draw[thick] (0,0)--(4.6,0)--(2.2,3.5)--cycle;
+\draw[blue,thick] (0,0)--(2.3,0)--(1.1,1.75)--cycle;
+\draw[blue,thick] (0,0)--(1.15,0)--(.55,.875)--cycle;
+\draw[blue,thick] (0,0)--(.575,0)--(.275,.4375)--cycle;
+\draw[dashed] (0,0) circle(.9);
+\fill (0,0) circle(1.5pt) node[below left]{$a$};
+\node at (-.7,.6){$D$};
+\end{tikzpicture}
+\end{center}
