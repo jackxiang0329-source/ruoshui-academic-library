@@ -9,13 +9,13 @@ import sys
 root = Path(__file__).resolve().parent.parent
 main = (root / "main.tex").read_text(encoding="utf-8")
 manifest = [
-    ("2-1", "02-complex-integrals-b.tex", "2.28"),
-    ("2-2", "02-complex-integrals-b.tex", "2.32"),
-    ("2-3", "02-complex-integrals-b.tex", "2.33"),
-    ("2-4", "02-complex-integrals-c.tex", "2.35"),
-    ("2-5", "02-complex-integrals-c.tex", "2.38"),
-    ("2-6", "02-complex-integrals-c.tex", "2.41"),
-    ("2-7", "02-complex-integrals-c.tex", "2.42"),
+    ("2-1", "02-complex-integrals.tex", "2.28"),
+    ("2-2", "02-complex-integrals.tex", "2.32"),
+    ("2-3", "02-complex-integrals.tex", "2.33"),
+    ("2-4", "02-complex-integrals.tex", "2.35"),
+    ("2-5", "02-complex-integrals.tex", "2.38"),
+    ("2-6", "02-complex-integrals.tex", "2.41"),
+    ("2-7", "02-complex-integrals.tex", "2.42"),
     ("2-8", "02-complex-conformal.tex", "2.44"),
 ]
 
