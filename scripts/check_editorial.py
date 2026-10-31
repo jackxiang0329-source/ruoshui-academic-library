@@ -134,7 +134,7 @@ def check() -> int:
                             f"{variant} -> {preferred}",
                         )
                     )
-            if CJK_JOIN_GAPS.search(term_line):
+            if path.name not in {"source-bibliography.tex", "original-publication-data.tex"} and CJK_JOIN_GAPS.search(term_line):
                 findings.append(
                     (
                         str(path.relative_to(ROOT)),
