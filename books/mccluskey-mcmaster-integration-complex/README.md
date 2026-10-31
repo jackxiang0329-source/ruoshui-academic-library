@@ -1,31 +1,36 @@
-# 《借助复数的积分：复分析初阶》中文翻译
+# 《借助复数的积分：复分析初阶》中文译稿与校勘
 
-**原著**：Aisling McCluskey、Brian McMaster, *Integration with Complex Numbers: A Primer on Complex Analysis*, Oxford University Press (2022)。ISBN 978-0-19-284607-5 / 978-0-19-284643-3；DOI 10.1093/oso/9780192846075.001.0001。
+原著：Aisling McCluskey、Brian McMaster，*Integration with Complex Numbers: A Primer on Complex Analysis*，Oxford University Press，2022。ISBN 978-0-19-284607-5（精装）/ 978-0-19-284643-3（平装）；DOI `10.1093/oso/9780192846075.001.0001`。
 
-原 PDF **283 页**，含前置资料、11 章、进一步阅读与索引。本书独立放在 `books/mccluskey-mcmaster-integration-complex/`，不覆盖其他译稿。
+## 当前真实状态（2026-10-31）
 
-## 已录入范围
+**11 章主体、进一步阅读和原著索引的中文 LaTeX 初译已入库；未通过全书数学终审、原图逐幅比对或整书 PDF 编译验收。** “八批完成”只表示按原书页码完成初译录入，不表示出版完成。
 
-- `frontmatter/preface.tex`：题献（PDF 第 6 页）、前言（PDF 第 8–9 页）、致授课教师（第 10 页）、致学生读者（第 11 页）中文初译。
-- `chapters/ch01-background-a.tex`：第 1 章《背景知识 A：集合、数列与级数》，原 PDF **第 14–23 页**（原书印刷页 1–10）；包含 1.1–1.4 节的中文初译、定义、定理和数学公式。
-- `chapters/ch02-what-are-complex-numbers.tex`、`chapters/ch02-complex-plane.tex`、`chapters/ch02-series-de-moivre.tex`、`chapters/ch02-exercises.tex`：第 2 章《复数是什么？》完整中文初译，原 PDF **第 24–53 页**，含 §2.1–2.5、17 道习题和可编辑 TikZ 图。
-- `chapters/ch03-background-b.tex`：第 3 章《背景知识 B：实函数及其极限》开头，原 PDF **第 54–56 页**，含 §3.1.1–3.1.3。
-- `errata.md`：原著习题 15(c) 明显错误、辐角约定等校勘记录。
-- `main.tex`：独立的 XeLaTeX/ctexbook 编译入口、中文封面与可生成目录，已连接上述章节。
+- 原始 PDF 共 283 页。已录入前置题献、前言及师生说明（PDF 6、8–11），第 1–11 章主体（PDF 14–264、266–279）、进一步阅读（280）、原著索引（282–283）；PDF 1、3、7、121、173、191、265、281 等留白/过渡页不应当作译文缺页。
+- PDF 2、4–5 的书名和版权信息在 `main.tex` 重新编排，PDF 12–13 的英文目录改为中文自动目录；**尚未逐项完成原版与中文版前置资料的映射终审**。
+- 全书按八批推进，批次的实际断点与源文件提交记录见 [progress.md](progress.md)。
+- [quality-check.md](quality-check.md) 记录 Q1–Q6 质量门槛；[errata.md](errata.md) 记录原书/译稿的数学与排印疑点。**未通过的门槛不得标为完成。**
 
-**尚待录入**：第 3 章 PDF 第 57 页起至第 11 章、书末进一步阅读与索引。第 2 章虽已初译入库，但尚未完成逐句终审、数学终审及整书 PDF 编译验收。**这不是全书译完或终审通过的声明。**
+## 源文件结构
 
-## 构建
+`main.tex` 为独立 XeLaTeX 入口，按原书顺序引入 `frontmatter/`、`chapters/`、`backmatter/` 中的中文可编辑 LaTeX 文件。图示使用 TikZ 初绘；部分图与原书尚不完全一致，不能视为出版级插图。
+
+`backmatter/index-original-pages.tex` 目前保留的是**英文原书印刷页码**，不是中文重排 PDF 的页码。正式交付前须重建中文索引与超链接。
+
+## 构建与验收
+
+在本目录执行：
 
 ```bash
-cd books/mccluskey-mcmaster-integration-complex
 latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ```
 
-章节中文译文应对照用户提供的英文 PDF 逐页复核，重点核对公式、附注、定理条件和数学记号。译文原有表述的删节与理解疑点，后续复核需补足，不能把文本录入等同于逐句审定。
+若未安装 `latexmk`，可使用 `xelatex` 至少两轮，并检查日志与最终 PDF。构建通过后仍须逐页检查公式、图、字体、分页、目录与交叉引用。此前 GitHub Actions 的 `discover` 作业未获得 runner/steps，后续 `build` 被跳过；**没有可据以宣称全书 PDF 已编译成功的证据**。
 
-质量门槛、后续断点见 [progress.md](progress.md)、[quality-check.md](quality-check.md) 与 [errata.md](errata.md)。
+## 数学终审的已确认重点
 
-**2026-10-31 第一轮说明：**本轮新增原 PDF 24–56 页的初译，下一断点是第 57 页 §3.1.4。GitHub Actions 的发现作业未启动实际编译步骤，故暂无可据以宣称编译通过的 PDF。
+- §11.3.16（原 PDF 276）原书将围道积分直接认作洛朗系数，漏写 `1/(2πi)`；中文译稿已恢复归一化并给出反例检验（见 [errata.md](errata.md)）。
+- §11.3.3（原 PDF 269）尖峰函数第二段疑似漏印 `n`；§11.1.1 域公理缺少 `0≠1`；均保留原著信息并作校勘说明。
+- 其他数学疑点、公式更正及其证据见勘误文件。逐句原文比对、全书公式独立核验、图表脚注复核、完整编译和视觉验收仍待完成。
 
-**权利说明：**版权与翻译权归原作者及出版社等权利人所有。此私人仓库译文仅作研究和校勘，未经许可不得公开发行。
+**权利说明：**原著版权与翻译权归相关权利人所有；本仓库的译稿仅供私人研究和校勘，未经授权不得公开出版或发行。
