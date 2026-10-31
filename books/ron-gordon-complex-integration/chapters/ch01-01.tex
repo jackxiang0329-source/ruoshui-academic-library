@@ -1,0 +1,158 @@
+% 原文：PDF 第 18--22 页，正文第 1--5 页，式 (1.1)--(1.14)。
+% 后续 1.1 节的其余部分将在相邻文件续录；本文件到式 (1.14) 止。
+\chapter{基础概念回顾}
+\noindent\textbf{摘要}\quad 在深入复积分之前，值得先花一些时间回顾实变量微积分的内容，包括数列与级数、黎曼积分、微积分基本定理、计算技巧、二重求和与二重积分、格林定理、解析函数以及柯西定理。
+
+\section{数列与级数}
+
+\subsection*{数列}
+
+在计算积分的诸多基础概念中，最朴素的便是数列。这里先讨论实数数列。要从和式构造积分，就需要考察数列各项之和，即级数。
+
+实数数列是一个从整数集（或其子集）到实数集的映射：
+\[
+ a:\Z\longrightarrow\R.
+\]
+数列通常采用与一般函数不同的记号。例如，可写成 $a_n$，其中 $n\in\Z$ 称为\emph{指标}；也常见 $a[n]$ 或 $a(n)$ 等写法。
+
+以下是一些以显式公式定义的数列：
+\[
+\begin{aligned}
+ a_n&=n,\\
+ a_n&=n!=\Gamma(n+1),\\
+ a_n&=
+ \begin{cases}
+  \cos\!\bigl(2^{n-1}\arccos(a_1)\bigr), & |a_1|\le1,\\
+  \cosh\!\bigl(2^{n-1}\operatorname{arccosh}(a_1)\bigr),& |a_1|>1,
+ \end{cases}\\
+ a_n&=(c_1+c_2n+c_3n^2)\,2^n.
+\end{aligned}
+\]
+
+以下则是隐式定义，或者说递推定义的数列：
+\[
+\begin{aligned}
+ a_{n+1}&=a_n+1, && a_0=0,\\
+ a_{n+1}&=na_n, && a_0=1,\\
+ a_{n+1}&=2a_n^2-1,\\
+ a_{n+1}&=6a_n-12a_{n-1}+8a_{n-2}.
+\end{aligned}
+\]
+
+数列中的数字按一定顺序排列，会呈现出不同的变化规律。有的数列随指标增加而增大，有的则减小，分别称为\emph{单调递增}数列和\emph{单调递减}数列。
+
+某些单调数列会在 $n$ 无限增大时收敛于一个极限，例如
+\[
+ a_n=\frac{1}{1+n^2},\qquad
+ a_n=\cos\!\left(\frac{\pi}{2n}\right).
+\]
+另一些数列则不收敛，而是发散，例如 $a_n=n$ 和 $a_n=n!$。
+
+\subsection*{级数}
+
+我们可以把\emph{级数}定义为对一个数列求和。对数列各项求和又会得到新的数列。例如，由数列 $a_k$ 定义
+\begin{equation}
+ A_n=\sum_{k=0}^{n}a_k .
+ \tag{1.1}
+\end{equation}
+这样的有限和也称为\emph{部分和}。以几何数列 $a_n=ar^n$ 为例，其部分和满足
+\begin{equation}
+ A_n=\sum_{k=0}^{n}a_k
+ =a\sum_{k=0}^{n}r^k
+ =a\,\frac{r^{n+1}-1}{r-1},\qquad r\ne1 .
+ \tag{1.2}
+\end{equation}
+
+还可以把无穷级数定义为部分和数列的极限，前提是这个极限存在。极限存在时称该无穷级数\emph{收敛}，不存在时则称其\emph{发散}。上面的几何级数在 $|r|<1$ 时收敛，其和为 $a/(1-r)$。利用极限的定义，可以证明
+\begin{equation}
+ \left|A_n-\frac{a}{1-r}\right|
+ =\left|\frac{ar^{n+1}}{1-r}\right|<\varepsilon .
+ \tag{1.3}
+\end{equation}
+对于任意 $\varepsilon>0$，只要 $n>N(\varepsilon)$ 且 $0<r<1$，便可以令
+\begin{equation}
+ N(\varepsilon)=
+ \frac{\log\!\left(\dfrac{\varepsilon(1-r)}{|a|}\right)}{\log r}-1
+ \quad (a\ne0).
+ \tag{1.4}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印式 (1.4) 的对数自变量写为 $\frac{a}{1-r}\varepsilon$，与式 (1.3) 的不等式推导不符。此处明确限定 $0<r<1$ 并据式 (1.3) 修正；对于一般的 $|r|<1$ 应取绝对值进行估计。\par}
+
+一旦有了极限的概念，就能把无穷级数视为项数趋于无穷时部分和的极限。因此，与数列类似，级数也分为收敛与发散两类。例如，上述几何级数在 $|r|<1$ 时收敛，其余情形发散。再看\emph{调和级数}：
+\begin{equation}
+ H_n=\sum_{k=1}^{n}\frac{1}{k}.
+ \tag{1.5}
+\end{equation}
+利用一个简单而有力的论证，就能证明它发散。把指标取为 $2^n$，将各项分组：
+\begin{align}
+H_{2^n}
+&=1+\frac12+\left(\frac13+\frac14\right)
+ +\left(\frac15+\cdots+\frac18\right)+\cdots
+ +\left(\frac{1}{2^{n-1}+1}+\cdots+\frac{1}{2^n}\right)\notag\\
+&>1+\frac12+
+ \left(\frac14+\frac14\right)+
+ \left(\frac18+\frac18+\frac18+\frac18\right)+\cdots\notag\\
+&\phantom{>}\quad+
+ \underbrace{\left(\frac{1}{2^n}+\cdots+\frac{1}{2^n}\right)}_{2^{n-1}\text{ 项}}\notag\\
+&=1+\underbrace{\frac12+\frac12+\cdots+\frac12}_{n\text{ 项}}
+ =1+\frac n2.
+ \tag{1.6}
+\end{align}
+于是原书给出如下下界：
+\begin{equation}
+ H_n>1+\frac12\log_2 n .
+ \tag{1.7}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}式 (1.6) 所示分组证明直接适用于指标 $2^n$；式 (1.7) 在 $n=1,2$ 时应为等号，严格大于号需限定 $n\ge3$。无论如何，式 (1.6) 已足以推出调和级数发散。\par}
+
+这个论证的巧妙之处不仅在于证明了调和级数发散，还揭示了其发散速度是对数级的。沿着这一思路，还可以证明
+\begin{equation}
+ H_n\sim\gamma+\log n,\qquad (n\to\infty),
+ \tag{1.8}
+\end{equation}
+其中 $\gamma\approx0.577216\ldots$ 为\emph{欧拉--马歇罗尼常数}。
+
+\subsection*{离散微积分基本定理}
+
+某些求和方法与积分的计算技巧存在完全对应的关系，反之亦然。我们把其中第一个方法称作\emph{离散微积分基本定理}。设有数列 $a_n$，要求部分和
+\begin{equation}
+ A_n=\sum_{k=0}^{n-1}a_k .
+ \tag{1.9}
+\end{equation}
+如果 $a_k$ 可以表示为另一个数列相邻两项之差，即
+$a_k=b_{k+1}-b_k$，那么
+\begin{align}
+ A_n
+ &=\sum_{k=0}^{n-1}(b_{k+1}-b_k)\notag\\
+ &=(b_1-b_0)+(b_2-b_1)+\cdots+(b_n-b_{n-1})\notag\\
+ &=b_n-b_0 .
+ \tag{1.10}
+\end{align}
+
+这种由差分项构成的和，称作\emph{裂项相消求和}（telescoping sum）。它的数值等于「反差分」数列 $b_k$ 在求和区间两个端点的差。因此，若能找到级数通项的反差分数列，就能精确求出和式。下面来看几个例子。
+
+首先计算
+\begin{equation}
+ S_N=\sum_{n=1}^{N}\arctan\frac{2}{n^2}.
+ \tag{1.11}
+\end{equation}
+它乍看很困难，实际上只是个经过伪装的简单问题，因为
+\begin{equation}
+ \arctan\frac{2}{n^2}
+ =\arctan(n+1)-\arctan(n-1).
+ \tag{1.12}
+\end{equation}
+于是得到裂项相消级数：
+\begin{align}
+ S_N
+ &=\arctan(N+1)+\arctan N-\arctan1-\arctan0\notag\\
+ &=\frac{3\pi}{4}-
+ \arctan\!\left(\frac{2N+1}{N^2+N-1}\right).
+ \tag{1.13}
+\end{align}
+令 $N\to\infty$，立即得到无穷级数的和：
+\begin{equation}
+ S=\sum_{n=1}^{\infty}\arctan\frac{2}{n^2}
+ =\frac{3\pi}{4}.
+ \tag{1.14}
+\end{equation}
