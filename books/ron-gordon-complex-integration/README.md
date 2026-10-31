@@ -14,6 +14,8 @@
 - chapters/ch03-01-halfline-a.tex 至 chapters/ch03-03-wedge-intro.tex：第三批中文翻译，原 PDF 第 65–91 页，公式 (3.1)–(3.130)；包含第 3.1、3.2 节和第 3.3 节起始，附三幅 TikZ 围道图。
 - chapters/ch03-03-wedge-rectangle.tex 至 chapters/ch03-problems.tex：第四批原 PDF 第 92–118 页，公式 (3.131)–(3.224)，第三章全部 12 道习题、图 3.4–3.6 的 TikZ 围道示意。第三章中文源码现已完整录入；数学逐式审校及 PDF 实际编译仍未完成。
 
+- chapters/ch04-01-removable-a.tex 至 chapters/ch04-problems.tex：第四章《柯西主值》，原 PDF 第 119–152 页，式 (4.1)–(4.144)，章末习题 4.1–4.9；原图 4.1–4.5 用 TikZ 重绘。Hilbert 变换部分涉及独立校勘，不得视为数学终审通过。
+
 ## 构建
 
 在此目录运行以下命令两次，以生成目录与交叉引用：
