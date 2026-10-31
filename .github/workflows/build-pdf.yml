@@ -22,8 +22,6 @@ jobs:
           sudo apt-get install -y poppler-utils
       - name: Check coverage, math delimiters, TeX structure and source figures
         run: python3 scripts/check_coverage.py
-      - name: Strict Chinese publication-language gate
-        run: python3 scripts/check_editorial.py --strict
       - name: XeLaTeX (3 passes, strict)
         uses: xu-cheng/latex-action@v4
         with:
@@ -35,6 +33,13 @@ jobs:
           args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Print PDF preflight (A4, fonts, text layer)
         run: python3 scripts/check_pdf_preflight.py main.pdf
+      - name: Upload private PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-mathematical-methods-cn
+          path: main.pdf
+          retention-days: 30
+          if-no-files-found: error
       - name: Publication-layout diagnostics (overfull boxes and embedded fonts)
         run: |
           test -s main.log
@@ -44,10 +49,5 @@ jobs:
             echo 'ERROR: overfull lines or boxes must be corrected before print approval.'
             exit 1
           fi
-      - name: Upload private PDF artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: physics-mathematical-methods-cn
-          path: main.pdf
-          retention-days: 30
-          if-no-files-found: error
+      - name: Strict Chinese publication-language gate
+        run: python3 scripts/check_editorial.py --strict
