@@ -25,6 +25,8 @@ jobs:
           sudo apt-get install -y poppler-utils
       - name: Check coverage, math delimiters, TeX structure and source figures
         run: python3 scripts/check_coverage.py
+      - name: Gate reader-facing Chinese text before typesetting
+        run: python3 scripts/check_editorial.py --strict
       - name: XeLaTeX (3 passes, strict)
         uses: xu-cheng/latex-action@v4
         with:
@@ -52,5 +54,3 @@ jobs:
             echo 'ERROR: overfull lines or boxes must be corrected before print approval.'
             exit 1
           fi
-      - name: Strict Chinese publication-language gate
-        run: python3 scripts/check_editorial.py --strict
