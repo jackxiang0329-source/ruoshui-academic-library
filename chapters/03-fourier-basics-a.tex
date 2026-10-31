@@ -1,36 +1,95 @@
 \chapter{傅里叶与拉普拉斯变换、分布}
 \section{$L^1(\R)$ 与 $L^2(\R)$ 中的傅里叶变换}
-原书约定：时间变量 $t\in\R$，频率变量 $\omega\in\R$；若自变量为空间坐标 $x$，频率变量常记作 $k=2\pi/\lambda$。无特定物理语境时也可用 $y$ 表示变换变量。
+本书对傅里叶变换的记号和定义采用了某种约定，但这种约定并非唯一。首先，待变换函数的自变量通常取为时间 $t\in\R$，相应地，变换后函数的自变量取为“频率” $\omega\in\R$。这样选择，是因为傅里叶变换具有鲜明的物理解释，即“频率分析”。下文常用的记号为
 \[
-\boxed{\widehat f(\omega)=\mathcal Ff(\omega)
-=\int_{-\infty}^{\infty}f(t)e^{i\omega t}\,dt},
+\mathcal F[f(t)]=\widehat f(\omega)=g(\omega).
+\]
+如果函数 $f$ 的自变量改为空间位置 $x\in\R$，其傅里叶变换则依赖于相应的物理变量 $k=2\pi/\lambda$，此时也可写成
+$\mathcal F[f(x)]=\widehat f(k)=g(k)$。
+不过，在不涉及特定物理解释、只讨论数学性质时，函数 $f(x)$ 的傅里叶变换自变量也记作 $k$、$\omega$，有时还用一般变量 $y\in\R$ 表示。
+
+对 $f(t)\in L^1(\R)$，本书采用的傅里叶变换定义为
+\[
+\boxed{\mathcal F[f(t)]=\widehat f(\omega)
+=\int_{-\infty}^{+\infty}f(t)e^{i\omega t}\,dt=g(\omega),}
+\]
+相应的逆变换为
+\[
+\boxed{\mathcal F^{-1}[g(\omega)]
+=\frac1{2\pi}\int_{-\infty}^{+\infty}
+g(\omega)e^{-i\omega t}\,d\omega=f(t).}
+\]
+
+傅里叶变换还可以采用其他定义：第一式中的因子 $e^{i\omega t}$ 可以改为 $e^{-i\omega t}$，同时第二式中的因子 $e^{-i\omega t}$ 也必须改为 $e^{i\omega t}$。第二个积分前的因子 $1/(2\pi)$ 也可以分配为两个 $1/\sqrt{2\pi}$，分别置于正变换和逆变换之前。众所周知，采用这种对称归一化（此时使用自变量 $x,y$）的变换
+\[
+\widetilde{\mathcal F}f(x)
+=\frac1{\sqrt{2\pi}}\int_{-\infty}^{+\infty}
+f(x)e^{ixy}\,dx=g(y),
 \qquad
-\boxed{f(t)=\mathcal F^{-1}\widehat f(t)
-=\frac1{2\pi}\int_{-\infty}^{\infty}
-\widehat f(\omega)e^{-i\omega t}\,d\omega}.
+\widetilde{\mathcal F}^{-1}g(y)
+=\frac1{\sqrt{2\pi}}\int_{-\infty}^{+\infty}
+g(y)e^{-ixy}\,dy=f(x)
 \]
-\textbf{符号约定极为重要：}本书正变换采用 $e^{+i\omega t}$，逆变换采用 $e^{-i\omega t}$。若使用另一常见的物理工程约定，导数与平移的乘子符号将一起改变。
-对 $L^2(\R)$，酉归一化为
-$\widetilde{\mathcal F}=(2\pi)^{-1/2}\mathcal F$，
-$\widetilde{\mathcal F}^{-1}=\sqrt{2\pi}\mathcal F^{-1}$；
-上述反演公式在一般 $L^2$ 数据上的严格意义是 $L^2$ 极限，而不是要求普通反常积分逐点存在。原书常省略对称截断或主值符号。
+在 Hilbert 空间 $L^2(\R)$ 中是酉算子。
 
-线性系统的输入 $a(t)$ 和输出 $b(t)$ 可由格林函数 $G$ 联系：
+注意：若 $f(t)\in L^2(\R)$ 但 $f\notin L^1(\R)$，原书给出的傅里叶变换积分应理解为关于无穷远处的柯西主值，即
 \[
-b(t)=\int_{-\infty}^{\infty}G(t,t')a(t')\,dt'.
+\widehat f(\omega)
+=P\int_{-\infty}^{+\infty}f(t)e^{i\omega t}\,dt
+=\lim_{T\to+\infty}\int_{-T}^{T}f(t)e^{i\omega t}\,dt.
 \]
-时间平移不变时，
-$b=G*a$，$\widehat b(\omega)=\widehat G(\omega)\widehat a(\omega)$。
-函数 $\widehat G$ 称为传递函数；输入为 Dirac $\delta$ 时输出就是 $G$。如果 $G(t)=0$ 对 $t<0$ 成立，称其为\emph{因果}格林函数，即输出不会先于输入出现。
+为简便起见，下文通常省略符号 $P$；逆傅里叶变换也有同样的说明。
+\noindent\textit{译校说明：}对一般 $L^2$ 函数，傅里叶变换的严格定义是由 $L^1\cap L^2$ 上的变换经 Plancherel 定理延拓得到的 $L^2$ 等价类；对称截断主值并非对每个 $L^2$ 函数都逐点存在。此处先忠实保留原作者的记号说明。
 
-一些常用变换（$\theta$ 为 Heaviside 函数）：
+本书将给出若干线性系统的例子。线性系统的特征是：施加一个“输入”后产生一个依赖于该输入的“输出”，且这种依赖是线性的。这种联系通常由线性微分方程表达，也可以更一般地通过指定格林函数来描述。若自变量为时间 $t$，把输入记为 $a=a(t)$，相应输出记为 $b=b(t)$，则可写为
 \[
-\mathcal F\bigl[\theta(\pm t)e^{\mp t}\bigr](\omega)
-=\frac1{1\mp i\omega},\qquad
-\mathcal F^{-1}[\mathbf1_{(-1,1)}](t)
-=\frac{\sin t}{\pi t}.
+b(t)=\int_{-\infty}^{+\infty}G(t,t')a(t')\,dt',
 \]
-这些公式将与平移定理、频率微分及 Jordan 引理结合使用。
+其中 $G=G(t,t')$ 为格林函数。许多情况下 $G=G(t-t')$，即系统具有“时间平移不变性”，此时
+\[
+b(t)=G*a(t)
+=\int_{-\infty}^{+\infty}G(t-t')a(t')\,dt'
+=\int_{-\infty}^{+\infty}G(\tau)a(t-\tau)\,d\tau.
+\]
+等价地，在频域中有
+\[
+\widehat b(\omega)=\widehat G(\omega)\widehat a(\omega),
+\]
+其中 $\widehat G(\omega)$ 有时称为传递函数。格林函数是输入 $a(t)=\delta(t)$（Dirac delta）时系统的输出；反过来，若 $G(t)=\delta(t)$，则对任意输入 $a(t)$ 都有 $b(t)=a(t)$。众所周知，若 $G(t)=0$ 对 $t<0$ 成立，则称格林函数为“因果的”。这保证任一时刻 $t$ 的输出 $b(t)$ 只依赖于过去时刻 $t'<t$ 的输入值。等价地，若存在某个时刻 $t_0$，使输入在所有 $t<t_0$ 时均为零，那么相应的解或输出在所有 $t<t_0$ 时也为零。换言之，输出不会“先于”输入出现。若自变量不是时间而是空间变量 $x$，参见习题 3.87 之前的说明。
+
+列出一些“基本”傅里叶变换及逆变换是很有用的。许多变换可以通过初等积分得到。例如，若
+\[
+f(t)=\theta(\pm t)e^{\mp t},\qquad
+\theta(t)=
+\begin{cases}
+0,&t<0,\\
+1,&t>0,
+\end{cases}
+\]
+则
+\[
+\widehat f(\omega)=\frac1{1\mp i\omega}.
+\]
+又如，若
+\[
+\widehat f(\omega)=
+\begin{cases}
+1,&|\omega|<1,\\
+0,&|\omega|>1,
+\end{cases}
+\]
+则
+\[
+f(t)=\frac{\sin t}{\pi t}.
+\]
+其他变换则需要使用 Jordan 引理，或者在某些情况下更简便地使用傅里叶反演定理。例如，利用上述变换，可以立即推出
+\[
+\mathcal F^{-1}\!\left[\frac1{\omega+i}\right]=\cdots,
+\qquad
+\mathcal F\!\left[\frac{\sin t}{t}\right]=\cdots.
+\]
+变换的初等性质，例如
+$\mathcal F[t^nf(t)]=\cdots$、平移定理等，也很有用。对有理函数作变换时，可以使用 Jordan 引理，也可以先将函数分解为若干简单分式之和。
 
 \subsection{基本性质和应用}
 \Pb{3.1}
