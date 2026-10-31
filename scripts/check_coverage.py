@@ -180,3 +180,7 @@ expected_b = [26,27,29,30,31,32,33,34,38,39,43,44,45,46,47,48,49,50,51,52,53,54,
 if ids_b != expected_b:
     sys.exit(f"FAIL author's original answer segment b entries: {ids_b}")
 print(f"PASS first author answer excerpts: {len(original_ids) + len(ids_b)} original entries")
+
+# Full sparse original-author-answer and bibliography coverage.
+import runpy
+runpy.run_path(str(root / 'scripts/check_author_answers.py'))
