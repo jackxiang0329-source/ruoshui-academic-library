@@ -27,8 +27,8 @@ CJK_TERMS = (
     r"谢瓦莱|若尔当—谢瓦莱|若尔当|魏尔斯特拉斯|凯莱|菲涅耳|施图姆—刘维尔|推动"
 )
 CJK_JOIN_GAPS = re.compile(
-    rf"(?:{CJK_TERMS})[ \\t]+(?=[\\u3400-\\u9fff])|"
-    rf"(?<=[\\u3400-\\u9fff])[ \\t]+(?:{CJK_TERMS})(?=[\\u3400-\\u9fff])"
+    rf"(?:{CJK_TERMS})[ \t]+(?=[\u3400-\u9fff])|"
+    rf"(?<=[\u3400-\u9fff])[ \t]+(?:{CJK_TERMS})(?=[\u3400-\u9fff])"
 )
 
 NONSTANDARD_TERMS = {
