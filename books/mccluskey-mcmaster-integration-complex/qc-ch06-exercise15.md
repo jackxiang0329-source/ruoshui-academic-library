@@ -93,9 +93,24 @@ x_t
 =U=\{(x,y):x>g(y)\}.}
 \]
 
-**步骤 4：证明 \(U\) 不存在任何星心。** 假设 \(c=(X,Y)\in U\) 是星心。对任意固定 \(y\)，取趋向右边界的内部点 \((g(y)+\varepsilon,y)\in U\)，并沿线段向 \(c\) 移动很短的距离。令 \(\varepsilon\downarrow0\)，使用 \(g\) 的可导性，沿线段在边界附近必须满足一阶切向的必要条件
+**步骤 4：证明 \(U\) 不存在任何星心。** 假设 \(c=(X,Y)\in U\) 是星心。固定任意实数 \(y\)，并对每个 \(\varepsilon>0\) 取
+\(p_\varepsilon=(g(y)+\varepsilon,y)\in U\)。星形性说明对每个 \(s\in[0,1]\)，
 \[
-X\ \ge\ g(y)+g'(y)(Y-y)\qquad\text{对所有实数 }y.
+q_{s,\varepsilon}=(1-s)c+s p_\varepsilon\in U.
+\]
+固定 \(s<1\) 并令 \(\varepsilon\downarrow0\)，由连续性得到
+\[
+h(s):=(1-s)X+s g(y)
+-g((1-s)Y+sy)\ge0.
+\]
+在 \(s=1\) 有 \(h(1)=0\)。因此左导数满足 \(h'(1)\le0\)。直接求导：
+\[
+h'(1)=-X+g(y)-g'(y)(y-Y)\le0,
+\]
+从而得到星心必须满足的必要条件
+\[
+X\ \ge\ g(y)+g'(y)(Y-y)
+\qquad\text{对所有实数 }y.
 \]
 然而令 \(y=(2k+1)\pi\to+\infty\)，此时
 \(\sin y=0,\cos y=-1\)，所以
