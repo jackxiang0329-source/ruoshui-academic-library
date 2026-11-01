@@ -65,6 +65,26 @@ for j in range(10):
  end=segments[j][1]; start=segments[(j+1)%10][0]
  assert abs(end-start)<1e-13,(j,end,start)
 
+# Six-piece branch-cut contours for a>b and coincident a=b.
+# Only the parameter a enters the cut center; the pole is either below it
+# and strictly excluded from the little circle, or coincident with it.
+for a,b,R,er in [(3.0,2.0,4.0,0.24),(2.0,2.0,4.0,0.24)]:
+ ea=0.1
+ assert ea<er<a and R>a+er
+ if a>b: assert er<a-b
+ d=sqrt(er*er-ea*ea); Y=sqrt(R*R-ea*ea)
+ alpha=asin(ea/er); eta=asin(ea/R)
+ six=[
+  (complex(-R,0),complex(R,0)),
+  (circ(0,R,0),circ(0,R,pi/2-eta)),
+  (complex(ea,Y),complex(ea,a+d)),
+  (circ(1j*a,er,pi/2-alpha),circ(1j*a,er,-3*pi/2+alpha)),
+  (complex(-ea,a+d),complex(-ea,Y)),
+  (circ(0,R,pi/2+eta),circ(0,R,pi))
+ ]
+ for j in range(6):
+  assert abs(six[j][1]-six[(j+1)%6][0])<1e-13,(a,j)
+
 # (2.79)+(2.80): the divergences cancel only after adding the pieces.
 for a,eps in [("0.7","0.05"),("2","0.01"),("2","0.002")]:
  a,e=mp.mpf(a),mp.mpf(eps)
@@ -89,5 +109,5 @@ assert "b\\in\\mathbb R\\setminus\\{0\\}" in P[2]
 assert "控制收敛定理" in P[2]
 assert "并非有限参数下的逐点等式" in P[2]
 assert all("**" not in s for s in P)
-print("PASS original PDF55-63: 46 numbered formulas, 10 contour junctions, "
+print("PASS original PDF55-63: 46 numbered formulas, 22 contour junctions, "
       "three regimes, a=0 and coincident cancellation")
