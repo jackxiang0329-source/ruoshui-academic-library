@@ -211,3 +211,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 - [洛朗原版两幅围道、$dz$误印及全52模块扫描的专项记录](qc-ch09-cut-and-52-structure-20261101.md)：§9.1.1的$Gamma_1$由误导性的双完整圆环改为实际切开的大块边界，$Gamma_2$小块边界和两条公共径向边均明确标方向；原书PDF194页两处变量$w$却误写微分$dz$已记录译者勘误。两图本地单页XeLaTeX/PNG与分段复积分绕数通过独立检查。
 - 新增[全书52个TeX模块结构回归](scripts/check_tex_structure_52.py)及[第9章切割围道绕数回归](scripts/check_ch09_cut_contours.py)，均进入GitHub Actions和[离线整书构建入口](scripts/build_and_verify_offline.sh)。当前全书所有52份章节文件已真实做过花括号、数学模式及环境匹配扫描；**最新完整中文11章PDF仍未构建并验收**。
+
+### 2026-11-01 第9章复极限严格证明及Python回归门禁升级
+
+[第9章§9.3.3数学证明与27项构建检查专项](qc-ch09-complex-limit-ci-preflight-20261101.md)：不再未经说明地将实变量洛必达法则用于复极限，改以复泰勒展开证明$\operatorname{Res}(\csc^2z,0)=0$；洛朗定理环域分割围道文字也明确为外弧逆时针、内弧顺时针。正式[第9章留数回归](scripts/check_ch09_residues.py)新增复数方向的渐近断言。[新增Python语法/CI-离线清单前置检查](scripts/check_qc_runner_manifest.py)已接入GitHub Actions和[备用离线全书构建](scripts/build_and_verify_offline.sh)。本轮实际验证远端27份前置脚本均存在、线上/离线检查项集合一致，局部证明XeLaTeX/A4/字体/PNG通过；**最新整书PDF尚无成功构建验收证据。**
