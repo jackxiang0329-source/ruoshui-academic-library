@@ -40,6 +40,17 @@ def main() -> int:
     if "A4" not in size:
         errors.append(f"incorrect paper size (expected A4): {size}")
 
+    # Manual source numbering uses amsmath \\tag on 949 formulas.  A PDF may
+    # look correct yet silently collapse all equation hyperlinks to one
+    # destination per chapter.  Verify the actual PDF named destinations.
+    destinations = run("pdfinfo", "-dests", str(pdf))
+    equation_destinations = set(re.findall(r'"equation\\.\\d+\\.\\d+"', destinations))
+    if len(equation_destinations) < 900:
+        errors.append(
+            f"collapsed or missing equation hyperlink destinations: "
+            f"{len(equation_destinations)} unique (expected at least 900)"
+        )
+
     font_report = run("pdffonts", str(pdf))
     # Poppler lines end with columns: emb, sub, uni, object ID, generation.
     font_lines = font_report.splitlines()[2:]
@@ -77,7 +88,7 @@ def main() -> int:
             if matches:
                 errors.append(f"{label}: {len(matches)} occurrence(s)")
 
-    print(f"Publication PDF preflight: {pages} pages; {size}; {embedded} embedded font records")
+    print(f"Publication PDF preflight: {pages} pages; {size}; {embedded} embedded font records; {len(equation_destinations)} unique equation destinations")
     if errors:
         for error in errors:
             print("FAIL:", error, file=sys.stderr)
