@@ -437,3 +437,11 @@
 - 新增独立 qc-second-review-ch11.md，进一步写出11.3.7一致极限连续的ε/3证明和11.3.3原印函数的面积对照；新建 scripts/check_ch11_math.py（标准库数学回归），并接入GitHub Actions。
 - **当前状态/不可虚报：**本轮没有得到包含第11章更改的新版**整本**GitHub PDF。最新若干工作流在discover阶段失败，build skipped；Actions 41285529829（重新运行第2次）仍失败在discover。此前成功的198页PDF对应旧的Git源码快照，不能直接覆盖本轮编译声明。
 - 出版终审仍需：第11章新增文字的整书排版页视觉核验、原著图逐幅精确比对、全书数学/文字的第三方终校及两套索引逐词定位。
+## 2026-11-01 书末书目/双索引的逐项来源核验和PDF来源校验
+
+- **英文原书直接依据：**原PDF第280页推荐文献13项、第281页空白、第282–283页原著主题索引，均已用PDF文本和页图核验。
+- \`further-reading.tex\`核对13条作者及顺序；\`index-original-pages.tex\`和\`index-chinese-pages.tex\`均逐行解析为153条主/子项目，153对同序、同名、同层级。原印页码高风险抽查：field axioms 253、l'Hôpital 254、Weierstrass M-test 259、smooth path 117、zero of a regular function 169、residue theorem 192。
+- **发现并修复具体术语歧义：**原著逆三角不等式相关2条英文名称分别为inverse/reverse triangle inequality（均原印p24），中文两份索引旧稿均重复输出“反三角不等式”。现同步明确英文原词，仍保留两条及原页码；没有合并原始索引。
+- **构建前自动质检：**新增scripts/check_backmatter.py，要求13条文献顺序、153条索引同序与原印页码合法、特定原书锚点不漂移、两条英文不等式索引不丢失，已在.github/workflows/build-pdf.yml中单独接入。当前GitHub runner未运行此新增步骤，不得虚报runner success。
+- **PDF来源真实性：**使用原先成功GitHub构建41281083753的zip中main.pdf字节直接核验：198页、1,074,510字节、SHA256 985fab5e52a7ccd7efe12955675e6555f8ab7d0d268fb2edf66e6c5a09ee7556；旧版中文版两索引页有160个有效范围内的内部链接，整本295个链接均无越界目标。注意此前某些“以构建SHA命名”的本地另存PDF字节不同，因此**唯一权威验收基线是从原始zip实际解出的main.pdf**，不能凭文件名推断哈希。
+- **仍需：**新HEAD整书XeLaTeX+字体+全页PDF视觉复核；完整153项原著英文索引逐字核对、逐词精确中文目标，以及13条参考文献外部数据库出版信息确认。源码匹配不等于出版终审。
