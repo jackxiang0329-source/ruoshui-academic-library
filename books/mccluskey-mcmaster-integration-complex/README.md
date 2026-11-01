@@ -82,7 +82,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - [§10.6 习题1–9：精确积分、复积分与收敛性](qc-ch10-exercises-01-09.md)
 - [§10.6 习题10–18：主值、多奇点、矩形及扇形积分](qc-ch10-exercises-10-18.md)
 
-两文件均基于原PDF第262–264页逐题核查，为**独立数学质检解答**，不属于原著自带答案或已获正式勘误。新建 \`scripts/check_ch10_math.py\` 并加入GitHub Actions，在整书XeLaTeX之前复核关键数值和留数。第17题的原书凹口矩形围道已完成独立重建证明；原配图仍需逐元素终审。第2–4章习题及全书出版级逐句、逐式、逐图审查尚待完成。
+两文件均基于原PDF第262–264页逐题核查，为**独立数学质检解答**，不属于原著自带答案或已获正式勘误。新建 `scripts/check_ch10_math.py` 并加入GitHub Actions，在整书XeLaTeX之前复核关键数值和留数。第17题的原书凹口矩形围道已完成独立重建证明；原配图仍需逐元素终审。第2–4章习题及全书出版级逐句、逐式、逐图审查尚待完成。
 
 ## 数学质检覆盖总账（2026-11-01）
 
@@ -135,7 +135,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 [第11章严格复审与勘误证明档](qc-second-review-ch11.md)以原PDF第266–279页为依据，新增洛朗双向级数的一致收敛双半径证明、交换积分/级数的可积性脚注、连续极限的独立练习证明及光滑路径的原书导数区间勘误。最后一章图中存在缝隙的双段圆弧已修为可编辑单条连续TikZ上半圆，本地独立XeLaTeX渲染通过。新增数学源文件回归 scripts/check_ch11_math.py 已接入工作流，但最新整书GitHub构建受discover失败阻碍，暂未重新发布包含上述更改的PDF。
 ### 书末原书来源核验（2026-11-01）
 
-[书目与双索引专项审校记录](qc-backmatter-bilingual-index.md)：原英文PDF第280页的13项参考文献、282–283页的153项主/子索引，两份中文TeX索引均按原著条目顺序保留。两条同译“反三角不等式”的原英文inverse/reverse triangle inequality已在两套索引分别加注英文，确保可以追溯原著p24而不合并条目。新增\`scripts/check_backmatter.py\`及GitHub Actions检查；由于最新runner在discover阶段失败，目前只能确认源码入库与旧构建附件，不宣称最新整书PDF通过。
+[书目与双索引专项审校记录](qc-backmatter-bilingual-index.md)：原英文PDF第280页的13项参考文献、282–283页的153项主/子索引，两份中文TeX索引均按原著条目顺序保留。两条同译“反三角不等式”的原英文inverse/reverse triangle inequality已在两套索引分别加注英文，确保可以追溯原著p24而不合并条目。新增`scripts/check_backmatter.py`及GitHub Actions检查；由于最新runner在discover阶段失败，目前只能确认源码入库与旧构建附件，不宣称最新整书PDF通过。
 
 ### 2026-11-01 §10.4–10.5 三组遗漏边界估计补严
 
@@ -227,3 +227,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第9章15道完整原创题解
 
 第9章§9.4全部15道原编号习题现有[可编辑原创中文全解](supplements/ch09-exercises-01-15-solutions.tex)与[数学及5页A4 PDF局部验收专项](qc-ch09-exercises-15-solutions-20261101.md)。15题逐题涵盖洛朗主要部分、奇点留数、多重绕行、三阶极点、半径阶梯、余切整数极点、本性奇点值域稠密证明；内外圆绕数和第8题相反符号留数均经独立数学回归。题解XeLaTeX本地真实编译5页、字体嵌入、5页逐页PNG检查；[新增回归](scripts/check_ch09_exercise_supplement_01_15.py)同步进入CI和离线构建。另据英文原PDF第211页确认第14题原文提示$z\\to b$笔误，实际应$z\\to a$，已在中文原题加注并进`errata.md`。累计第9章15道和第10章18道共**33/127道原编号章末题已新增完整原创题解**；完整主书稿PDF尚未通过终验。
+
+### 2026-11-01 任务方向纠正：原书逐页、逐式、逐图严格质检
+
+**此后优先工作不是编写新习题解答，而是英文原著与中文版TeX的精确校勘及出版级排版。** 从用户原PDF第1页重启，首批[英文原书1–23页逐页质检台账](qc-reset-frontmatter-ch01-20261101.md)已入库：补译版权页法律/出版信息、PDF15页$\Q$的定义性文字；十种区间以编号严格对齐的三线表重排，明确$a<b$与$\R$既开又闭；第1章数列有界性改为模长通用表述、$\eps$收敛式改简洁公式框。相关源码、回归脚本已在GitHub`main`更新，**局部A4 XeLaTeX两次、字体及PNG验收通过，正式11章整书PDF仍未验收**。第9、10章先前原创补充解析独立保留在`supplements`，不属于原书逐字逐式质检计数。后续从原PDF第24页第2章继续，必须逐个确认原图TikZ形状、位置、箭头、字符与正文推导。
