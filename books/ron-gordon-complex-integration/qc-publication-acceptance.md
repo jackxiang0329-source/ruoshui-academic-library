@@ -123,3 +123,12 @@ GitHub远端静态回读三图确认7×20、2×14、2×25组数据齐全，数�
 
 
 **第6/6批续修补记（同日）：** 解析器抽取过程出现过中间提交 `279b9be` 的源码拼接损坏，已在 `fe3d153d8acedfe18ec30c45bcaee5cad83eba2d` 实际重建并远端回读；当前以该修复版为准，不能把有损坏的中间提交判为编译可用。对应 [Actions 41285585689](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285585689) 仍是 discover 0步骤失败、build跳过，故 P5/P6 维持**未通过**。此次原著文件库读取确认英文PDF共255页、第一页为书名页、原PDF第251–252页有(6.119)–(6.124)公式，未因此重复认领第5/6批数学修正。
+
+
+## P6 本轮继续整改：印前锚点假阳性已堵住，整书仍未验（2026-11-01）
+
+原脚本虽能从PDF提取 `AMS.*` 与 `equation.*` 两种命名目标，合计大于900仍不足以证明公式超链接未塌缩。**已用真正的双轮XeLaTeX构造反例**：949个编号公式的合成 `ctexbook` 文档，在去掉公式计数器钩子后，`pdfinfo -dests` 仍有949个AMS目标，却仅有6个equation目标；原“数学目标总数≥900”门禁对此错误放行。正常钩子版同样949式则为AMS=949、equation=946。二者均是37页**测试PDF**，并不是正式中文译稿。
+
+已直接修改 `scripts/check_pdf_preflight.py`（commit `d2664fe8e077904caa17a16d65a71f0862729792`）：按实际54份远端章节源码分别统计949个 `\\tag`、946个 `equation` 和3个 `align`，再独立检查PDF中的AMS目标与equation目标是否各达到源码要求；不能使用另一类目标补足缺失。防回归脚本 `scripts/qc_six_fixes_round6_pdf_anchors.py` 同步加入“955个数学目标但equation链接已塌缩”必拒绝的负测试（commit `aea1dfb89015906f52ac47e39403cb5a10fc54bf`）。这是一项已完成的**实际验收代码修复**，但不是949个公式逐一证明或实际整书链接检查通过。
+
+**P5 未通过，P6 未通过。** 真实CI [41286607900](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286607900) 和 [41286631361](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286631361) 都在 `discover` 0步骤失败，后续 `build` 跳过；未获得新版152页XeLaTeX产物，不可能确认修复后的8处排版溢出是否全消、实际PDF字体/目录/每页视觉和公式锚点是否全部符合出版标准。P1–P4也没有全量终验完成证据；P7无发行权授权材料。旧八批历史记录未修改。
