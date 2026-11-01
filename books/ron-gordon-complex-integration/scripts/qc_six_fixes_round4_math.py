@@ -95,4 +95,26 @@ for eps in (mp.mpf(".1"),mp.mpf(".05"),mp.mpf(".025")):
     assert residual < 12*eps
     check_count += 1
 
+
+# Problem 5.2(d) PV Fourier: compute finite-range symmetric PV via
+# subtracting the singular constant, then bound/observe the tails.
+# The full infinite PV is pi/sqrt(3)*sgn(k)*exp(-ik)*sin(sqrt(3)k).
+root_minus=-1-mp.sqrt(3)
+root_plus=-1+mp.sqrt(3)
+L=mp.mpf(100)
+for kval in (".6","1.1","-.8"):
+    k=mp.mpf(kval)
+    def finite_pv(root):
+        fun=lambda x: (mp.exp(1j*k*root)*
+              mp.expm1(1j*k*(x-root))/(x-root)
+              if x!=root else 1j*k*mp.exp(1j*k*root))
+        knots=([-L,root,0,L] if root<0 else [-L,0,root,L])
+        return (mp.quad(fun,knots)
+           +mp.exp(1j*k*root)*mp.log(abs((L-root)/(L+root))))
+    val=(finite_pv(root_minus)-finite_pv(root_plus))/(2*mp.sqrt(3))
+    exact=(mp.pi/mp.sqrt(3)*mp.sign(k)
+           *mp.exp(-1j*k)*mp.sin(mp.sqrt(3)*k))
+    check(f"5.2(d) principal-value Fourier k={k}",
+          val,exact,"4e-4") # finite-window, not infinite-tail exact
+
 print("PASS",check_count,"independent comparisons/checks")
