@@ -81,6 +81,9 @@ contains_all(main, [
     "2021949554", "978-0-19-284607-5", "978-0-19-284643-3",
     "10.1093/oso/9780192846075.001.0001",
     "Fedor Selivanov/Shutterstock.com", r"\textcopyright",
+    "CPI Group (UK) Ltd", "CR0 4YY", "注册商标",
+    "经授权的复制权管理机构", "任何后续取得者附加相同限制",
+    "不对被引第三方网站上的材料承担责任",
     "未经授权不得公开出版、发行或传播",
 ], "main front matter")
 
