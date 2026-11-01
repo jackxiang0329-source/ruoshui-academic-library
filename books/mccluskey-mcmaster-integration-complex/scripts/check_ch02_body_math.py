@@ -47,10 +47,10 @@ for token in (
 ):
     check(token in ch21, "2.1 math picture label/viewport regression: " + token)
 
-check("译者注：这里讨论辐角及非退化相似三角形时须有" in ch22,
+check("辐角公式要求 $z\\ne0$、$w\\ne0$" in ch22,
       "Missing nonzero-argument restriction")
-check("$z\\ne0$ 且 $w\\ne0$" in ch22,
-      "Both factors must be nonzero to discuss their arguments")
+check("可能退化为共线三点" in ch22,
+      "Missing collinear-degenerate triangle geometry restriction")
 check("当 $z=0$ 时，级数只有常数项 $1$ 非零" in ch23,
       "Missing geometric-series zero exception")
 check("以下设 $0<|z|<1$" in ch23,
@@ -99,15 +99,55 @@ for marker in ("(2.9,-.25)","(-3.25,2.7)","(-.35,2.45)",
 # z far upper-right, wz higher and to the left of z. Red/blue
 # triangles are similar because P = W*Z/E under scale=1.5.
 E = 1.5
-W = 1.8+.9j
-Z = 3.3+2.7j
-P = 2.34+5.22j
+W = 1.8+.6j
+Z = 2.5+3.7j
+P = 1.52+5.44j
 check(abs(W*Z/E-P)<1e-12, "2.2 red similar triangle incorrectly scaled")
-check(0 < W.imag < Z.imag < P.imag and W.real < P.real < Z.real,
-      "2.2 multiplication diagram original ordering lost")
-for marker in ("(1.5,0)","(1.8,.9)","(3.3,2.7)","(2.34,5.22)",
+check(0 < W.imag < Z.imag < P.imag and P.real < Z.real,
+      "2.2 multiplication diagram original point order lost")
+for marker in ("(1.5,0)","(1.8,.6)","(2.5,3.7)","(1.52,5.44)",
                r"\draw[red!75!black,thick] (O)--(Z)--(P)--cycle"):
     check(marker in ch22, "2.2 multiplication TikZ changed: "+marker)
+
+# Both original printed pp27--28 figures show the SAME z and wz;
+# the illustrated angles agree with the complex product, not two ad hoc
+# independent drawings. SVG/TikZ angles are rounded to 0.001 degrees.
+theta_z = math.degrees(cmath.phase(Z))
+theta_w = math.degrees(cmath.phase(W))
+theta_p = math.degrees(cmath.phase(P))
+check(abs(theta_z+theta_w-theta_p)<1e-11,
+      "2.2 arg(wz)=arg w+arg z wrong for source example")
+for marker in (
+    "(Z) at (2.5,3.7)", "(P) at (1.52,5.44)",
+    "end angle=55.954", "end angle=74.389",
+    r"\draw[red!75!black,thick] (O)--(Z) (O)--(P) (Z)--(P)",
+):
+    check(marker in ch22, "2.2 paired argument figure not source-coherent: "+marker)
+check(abs(theta_z-55.954)<1e-3 and abs(theta_p-74.389)<1e-3,
+      "2.2 displayed argument arcs differ from exact complex point angles")
+
+# Source printed p24 has a BLUE solid right triangle, dashed projections
+# to both axes. The old Chinese drawing omitted all four projections.
+for marker in (
+    r"\draw[gray!70,dashed] (0,3.5)--(W) (0,1.3)--(Z)",
+    r"\draw[gray!70,dashed] (W)--(2,0) (Z)--(4.7,0)",
+    r"\draw[blue!75!black,thick] (W)--(2,1.3)--(Z)--cycle",
+):
+    check(marker in ch22, "2.2 right triangle source geometry changed: "+marker)
+w,z,p=(2+3.5j),(4.7+1.3j),(2+1.3j)
+check(abs((w-p).real)<1e-12 and abs((z-p).imag)<1e-12,
+      "2.2 right-angle legs are not perpendicular")
+
+# Concentric circles pass through w=(-1.4,4.7),z=(2,3)
+# EXACTLY: 24.05 and 13 are squares of their respective radii.
+check(abs(abs(-1.4+4.7j)**2-24.05)<1e-12,"2.2 outer radius incorrect")
+check(abs(abs(2+3j)**2-13)<1e-12,"2.2 inner radius incorrect")
+for marker in (
+    r"\pgfmathsetmacro{\outerradius}{sqrt(24.05)}",
+    r"\pgfmathsetmacro{\innerradius}{sqrt(13)}",
+    r"\draw[red!75!black,very thick] (\innerradius,0)--(\outerradius,0)",
+):
+    check(marker in ch22, "2.2 circle radius or radial difference regressed: "+marker)
 
 # Every point e^{2*pi*i*k/7} is a 7th root of 1; no duplicates.
 roots = [cmath.exp(2j*math.pi*k/7) for k in range(7)]
