@@ -35,6 +35,42 @@ for n in range(1, 5001):
     assert abs(1/(n**5*mp.sin(theta))) < 2/n**4
     assert abs(mp.cot(theta)/n**3) < 2/n**2
 
+
+# Part (c): quadratic-irrational cotangent reciprocity.
+# alpha=1+sqrt(2), alpha^{-1}=sqrt(2)-1; the two cotangent
+# pole-lattice sums become the same C because cot(pi(x+n))=cot(pi x).
+alpha = 1 + mp.sqrt(2)
+alpha_inv = 1/alpha
+assert abs(alpha_inv-(mp.sqrt(2)-1)) < mp.mpf("1e-80")
+assert abs(alpha**3-5*alpha+alpha_inv-alpha) < mp.mpf("1e-80")
+C_exact = P**3/(180*mp.sqrt(2))
+# The sum of the 4 pole families is 2*pi*(1+alpha^2)*C.
+# The residue of G(z)=pi^2 cot(pi z) cot(pi alpha z)/z^3 at
+# z=0 is -pi^4 alpha/45. Both parts must cancel.
+assert abs(
+    2*P*(1+alpha**2)*C_exact-P**4*alpha/45
+) < mp.mpf("1e-80")
+for n in range(1, 51):
+    assert abs(
+        mp.cot(P*alpha*n)-mp.cot(P*mp.sqrt(2)*n)
+    ) < mp.mpf("1e-70"), n
+    assert abs(
+        mp.cot(P*alpha_inv*n)-mp.cot(P*mp.sqrt(2)*n)
+    ) < mp.mpf("1e-70"), n
+
+# Independent direct finite sum at 100000 terms: the quadratic irrational
+# yields a provably convergent series but the tail is only algebraic, so
+# this is a check to ~1e-10, not a 90-digit numerical certification.
+import math
+partial_c = sum(
+    math.cos(math.pi*math.sqrt(2)*n)
+    /math.sin(math.pi*math.sqrt(2)*n)/n**3
+    for n in range(1, 100001)
+)
+assert abs(partial_c-float(C_exact)) < 1e-9, (
+    partial_c, float(C_exact)
+)
+
 root = Path(__file__).resolve().parents[1]
 path = root/"chapters/ch03-problems.tex"
 if path.is_file():
@@ -46,10 +82,13 @@ if path.is_file():
         r"\cot(\pi z)\coth(\pi z)",
         r"\frac{7\pi^4}{45}",
         r"\frac{7\pi^3}{180}",
+        r"\frac{\pi^3}{180\sqrt2}",
+        r"\cot(\pi\alpha n)",
+        "固定正距离",
         r"\oint_{\Gamma_N}",
         "绝对收敛",
         "收敛性证明",
         "非原书内容",
     ):
         assert required in proof, required
-print("PASS QC6: Exercise 3.11(a) exact 90-digit sum and 3.11(b,c) convergence")
+print("PASS QC6: original Exercise 3.11(a,c) exact, (b) convergence, 100000-term cot audit")
