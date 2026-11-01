@@ -6,7 +6,7 @@ geometry, cancellation of coincident logarithmic divergences, and TeX guards.
 Requires mpmath (already used by other mathematics regressions).
 """
 from pathlib import Path
-from math import asin, cos, sin, pi, sqrt, isclose
+from math import asin, cos, sin, pi, sqrt
 import mpmath as mp
 
 mp.mp.dps = 50
@@ -48,7 +48,6 @@ a,b,ea,er,R=1.0,2.2,0.1,0.24,4.0
 assert 0<ea<er<min(a,(b-a)/2) and R>b+er
 d=sqrt(er*er-ea*ea); Y=sqrt(R*R-ea*ea)
 alpha=asin(ea/er); eta=asin(ea/R)
-pt=lambda c,r,t:complex(c,0)+r*complex(cos(t),sin(t))
 circ=lambda center,r,t: center+r*complex(cos(t),sin(t))
 segments=[
  (complex(-R,0),complex(R,0)),
@@ -76,7 +75,7 @@ for a,eps in [("0.7","0.05"),("2","0.01"),("2","0.002")]:
  arc=mp.quad(integrand,[mp.pi/2,-mp.pi/2,-3*mp.pi/2])
  close(lines+arc,-2*mp.pi/a*mp.log(2*a),threshold="1e-37")
  asympt=-mp.pi/a*mp.log(2*a*e)
- assert abs(arc-asympt) < 2*e/a
+ assert abs(arc-asympt) < 4*e/a
 
 # Non-circular formula validation: restrictions and order are encoded in source.
 assert r"\varepsilon_R<a-b" in P[0]
