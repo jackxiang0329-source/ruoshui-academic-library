@@ -294,3 +294,17 @@
 - **原印证据：**原PDF第135页脚注“More precisely, path-connected”；第136页星形图$w$在星心$z_0$的左上方。作者定义的是道路连通而不是任意一般集合的拓扑连通，但在开子集$\mathbb C$中二者等价，故§6.5.4域定义不产生定理错误。
 - **翻译修订：**在原脚注增加必要的开集等价限定；旧中文可编辑TikZ把$w$画在右上、线段标签偏拥挤，现把$w$移至星心左上$(1.0,2.45)$并优化标签。星心$(1.6,1.6)$严格在多边形核内，计算8个内侧叉积最小$0.48>0$；$w$也在多边形内部，星形段合法。
 - **可视校验：**经本地独立单页XeLaTeX/PNG多轮试排；只证明所抽两幅目标图的局部排版通过，不代表全册PDF出版验收。完整记录见`qc-ch06-paths-star-source-20261101.md`。此项是**中文几何图优化和作者术语严格性说明**，不是出版社正式勘误。
+
+
+## Q-2026-11-01-11B：8.2.1 / 11.3.11 / 11.3.15 展开中心与圆周边界
+
+- **原PDF页证：**第176页§8.2.1原引理附加 $z\ne a$，但公式本身在 $z=a$ 仍成立，且§8.2.3对任意展开点使用；第273页§11.3.11仅说积分圆周半径小于收敛半径，未明确为正；第274–275页§11.3.15把 $t=|(z-a)/(w-a)|$ 称为正数，但 $z=a$ 时 $t=0$。
+- **正式修订：**`chapters/ch08-intro-taylor.tex`仅保留必要的 $w\ne a, |z-a|<|w-a|$，明确中心处仅第0项；`chapters/ch11-uniform-series.tex`规定 $0<r'<r$，并把比值范围写成 $0\le t<1$、单独处理 $t=0$。所有这些改动为假设/范围校勘，不改写原著定理的有效数学结论。
+- **独立复核：**新`scripts/check_ch11_power_series_boundary.py`使用复圆周周期积分核对 $e^z$ 的泰勒系数，以及 $e^z+z^{-3}+2z^{-1}$ 的正负洛朗系数，另以 75 项核对 $z=a$ 和一般内点的几何核恒等式。已在本地Python执行核心数值检测通过，脚本接入GitHub Actions和离线构建路径；**全仓库CI执行及最新整册PDF尚无验收证据**。详见`qc-ch08-ch11-series-endpoints-20261101.md`。
+
+## E-2026-11-01-BIB：原著第280页参考书《Real and Complex Analysis》作者首字母错误
+
+- **原始印刷：**“Rudin, R. Real and Complex Analysis. Walter Rudin Student Series in Advanced Mathematics (1985).”
+- **核查：**该书作者是 **Walter Rudin**，不是“Rudin, R.”。由 WorldCat OCLC 13093736、Google Books及相关书目记录独立确认。参见 https://search.worldcat.org/title/Real-and-complex-analysis/oclc/13093736 和 https://books.google.com/books/about/Real_and_Complex_Analysis.html?id=Z_fuAAAAMAAJ。
+- **译稿处理：**`backmatter/further-reading.tex`的作者改为 **Rudin, W.**，附译者书目校勘脚注保存原印“Rudin, R.”。原书的“1985”及系列标签因具体版本未核定，暂忠实保留而不编造出版年份。`scripts/check_backmatter.py`同步固定正确作者及原印勘误记录，同时保留13条书目和153项双索引的既有检查。
+- **证据等级：**作者姓名错误有英文原PDF与外部权威书目双重证据；年份/系列组合仅标注待核，不称其已确认错误或已取得官方勘误。
