@@ -80,4 +80,12 @@ for n,(fn,a,expected) in enumerate(cases,1):
     check(abs(actual-expected)<1e-7,
           f"independent contour residue {n}: {actual!r} != {expected!r}")
 
+# Original p.183 typo must not restrict analyticity of exp(1/z) to R.
+# The Laurent coefficient a_-1 is unchanged on any CCW centred circle
+# in the punctured complex plane, regardless of its positive radius.
+for radius in (0.3, 0.7, 1.5, 3.0):
+    res=true_residue(lambda z: cmath.exp(1/z), 0j, radius)
+    check(abs(res-1)<1e-9,
+          f"p183 exp(1/z) residue on complex circle r={radius}: {res}")
+
 print("Chapter 9 Laurent normalization, source values and ten contour residues: PASS")
