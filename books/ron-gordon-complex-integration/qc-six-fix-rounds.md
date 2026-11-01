@@ -131,3 +131,21 @@
 
 
 **本轮后续更正与最终远端回读：** 初次抽取解析函数的提交 `279b9be` 产生了不完整的 Python 文件拼接（中间提交不可用于构建）。已从 `9f7b75c` 的完整版本重建该模块，保留两类目标的解析逻辑及可复用函数，**实际修复提交 `fe3d153d8acedfe18ec30c45bcaee5cad83eba2d`**；远端读回确认文件为5,310字符，解析函数先于 `main()`，主程序与模块入口各仅一处，正则表达式完整。验收必须以 `fe3d153` 或更新的 `main` 为准，不可使用损坏的中间版本。对应 [run 41285585689](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285585689) 的 discover 仍为0步骤失败，build跳过，整书编译/新PDF没有通过证据。
+
+
+### 第6/6批续修：以源码公式环境逐项约束真实 PDF 链接（2026-11-01）
+
+**本轮新发现并实修的是上一版印前门禁的重大假阳性。** 先前的 `scripts/check_pdf_preflight.py` 虽已计入 `AMS.*`，却只要求数学目标总数不少于900。经本地**真实双轮 XeLaTeX**对照：撤掉 `\\AtBeginEnvironment{equation}{\\stepcounter{equation}}` 后，946个 equation 环境的PDF目标可塌缩到每章一个（合计6个）；但949个 `AMS.*` 目标依旧存在，总数955，旧门禁竟误判“通过”。只增加提示或只统计总目标都不足以修复此问题。
+
+**严格源码基数：** 已独立通过私有GitHub连接读取 `chapters/` 下54份TeX正文（包括习题与后记），去除普通注释后逐文件统计：全书949个 `\\tag`；其中946个 `equation` 环境与3个 `align` 环境。分章编号依次为102、82、224、144、268、129，合计949（第一章包含3个align，其余均为equation）。实测计数并非由历史质检结论直接照抄。
+
+**源码实质修改：** `scripts/check_pdf_preflight.py` 新增 `source_math_counts`，读取所有章节源码，计算实际编号与 equation 环境基数；新增 `math_anchor_failures`，分别验证真实PDF中的 `AMS.*` 数量不少于源码标签数、`equation.*` 数量不少于源码 equation 环境数，并拒绝源码编号不足949的情形，不能由两类目标总数掩盖某一类塌缩。已推送 commit **d2664fe8e077904caa17a16d65a71f0862729792**。原本 `math_destinations` 对真实 Poppler 行格式的解析保留。
+
+**防回归脚本** `scripts/qc_six_fixes_round6_pdf_anchors.py` 新增949 AMS +763 equation 的正常样例，以及949 AMS +6 equation（合计955数学目标，足以骗过旧门禁）的失效样例，强制后者触发 `collapsed equation destinations`；提交 **aea1dfb89015906f52ac47e39403cb5a10fc54bf**。
+
+**真实 XeLaTeX/PDF 对照（小样，不是全书成品）：**
+- 首次949个带标签公式的合成 `book` 文档，两轮编译后正常版 `AMS=949, equation=763`，无计数钩子版 `AMS=949, equation=6`，新门禁正确拒绝后者。
+- 为匹配实际54份章节TeX的946+3环境比例，又以中文版相同 `ctexbook`、`amsmath`、`etoolbox`、`hyperref`、A4字体设置重建949式合成文档，各双轮XeLaTeX。正常版真实 `pdfinfo -dests` 读得 `AMS=949, equation=946`，撤掉计数钩子版 `AMS=949, equation=6`；两个PDF都是37页的小样，**都不是尚未成功构建的152页译稿**。
+- 已远端回读两份修正脚本，前者新函数各一处、主函数及模块入口未损坏；实际验证包括源码数据读取和独立生成的PDF，不将模拟样例冒称全书验收。
+
+**CI 实况：** 对应源码提交 [Actions 41286607900](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286607900) 与回归提交 [Actions 41286631361](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286631361)，均在 `discover` 工作0步骤时失败，`build` 跳过。失败作业日志端点返回404 BlobNotFound，没有 XeLaTeX 错误日志可供归因。**本批修改已落实、真实全书 XeLaTeX/PDF 和949式逐式数学终审仍未通过；P1–P7不擅自改为通过。** 原著授权P7依然无证明；旧两轮八批记录未改。
