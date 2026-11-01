@@ -71,6 +71,19 @@ jobs:
         if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
         working-directory: books/ron-gordon-complex-integration
         run: python3 scripts/check_sources.py
+      - name: Ron Gordon full mathematical regression suite
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        shell: bash
+        run: |
+          python3 -m venv /tmp/ron-gordon-qc
+          /tmp/ron-gordon-qc/bin/python -m pip install --quiet mpmath
+          set -euo pipefail
+          for script in scripts/qc_*.py; do
+            echo "::group::Math QC $script"
+            /tmp/ron-gordon-qc/bin/python "$script"
+            echo "::endgroup::"
+          done
       - name: McCluskey-McMaster source and math regression checks
         if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
         working-directory: books/mccluskey-mcmaster-integration-complex
@@ -132,6 +145,16 @@ jobs:
       - name: Cicogna PDF preflight
         if: ${{ matrix.book == 'cicogna-mathematical-methods' }}
         run: python3 books/cicogna-mathematical-methods/scripts/check_pdf_preflight.py books/cicogna-mathematical-methods/main.pdf
+      - name: Preserve Ron Gordon PDF and XeLaTeX log on failed preflight
+        if: ${{ failure() && matrix.book == 'ron-gordon-complex-integration' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-ron-gordon-qc6-diagnostic
+          path: |
+            books/ron-gordon-complex-integration/main.pdf
+            books/ron-gordon-complex-integration/main.log
+          retention-days: 7
+          if-no-files-found: warn
       - name: Upload private PDF artifact
         uses: actions/upload-artifact@v4
         with:
