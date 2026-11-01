@@ -68,30 +68,56 @@ f:A\to B,\qquad g:B'\to C,\qquad B\subseteq B',
 \]
 
 \begin{center}
-\begin{tikzpicture}[>=stealth,scale=.9]
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (A) at (0,0) {$A$};
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (B) at (3,0) {$B$};
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (Bp) at (5.4,0) {$B'$};
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (C) at (8.4,0) {$C$};
-\draw[->,thick] (A.north east) to[bend left=20] node[above] {$f$} (B.north west);
-\draw[->,thick] (Bp.north east) to[bend left=20] node[above] {$g$} (C.north west);
-\node at (0,-.15) {$x$};
-\node at (3,-.15) {$f(x)$};
-\node at (5.4,-.15) {$y$};
-\node at (8.4,-.15) {$g(y)$};
+\begin{tikzpicture}[>=stealth,scale=.90,
+  setbox/.style={draw=black!75,ellipse,minimum width=1.25cm,minimum height=.86cm},
+  subset/.style={draw=gray!70,densely dotted,ellipse,minimum width=1.25cm,minimum height=.68cm},
+  arr/.style={->,red!75!black,thick}]
+% 原著 PDF 第56页共三格：f 的像、g 的定义域，以及复合映射。
+% B 是 B' 的子集，必须用嵌套椭圆表示，而非两只不相交的椭圆。
+\begin{scope}[yshift=5cm]
+ \draw[gray!55] (0,0) rectangle (9.5,2.25);
+ \node[setbox] (A1) at (1.45,.95) {};
+ \node[setbox,minimum width=2.0cm,minimum height=1.30cm] (B1) at (5.05,1.18) {};
+ \node[subset] at (5.30,1.18) {};
+ \fill (1.45,.95) circle (1.5pt) node[above right] {$x$};
+ \fill (5.30,1.18) circle (1.5pt) node[above right] {$f(x)$};
+ \node[below] at (1.45,.40) {$A$};
+ \node[below] at (4.55,.73) {$B'$};
+ \node[below] at (5.65,.94) {$B$};
+ \draw[arr] (1.95,1.37) to[out=65,in=155] node[above] {$f$} (5.10,1.18);
+\end{scope}
+\begin{scope}[yshift=2.5cm]
+ \draw[gray!55] (0,0) rectangle (9.5,2.25);
+ \node[setbox,minimum width=2.0cm,minimum height=1.30cm] at (3.2,1.16) {};
+ \node[subset] at (3.45,1.16) {};
+ \node[setbox] at (7.55,1.05) {};
+ \fill (3.45,1.16) circle (1.5pt) node[above right] {$y$};
+ \fill (7.55,1.05) circle (1.5pt) node[above right] {$g(y)$};
+ \node[below] at (2.85,.72) {$B'$};
+ \node[below] at (3.76,.94) {$B$};
+ \node[below] at (7.55,.50) {$C$};
+ \draw[arr] (4.10,1.55) to[out=35,in=135] node[above] {$g$} (7.12,1.40);
+\end{scope}
+\begin{scope}
+ \draw[gray!55] (0,0) rectangle (9.5,2.25);
+ \node[setbox] at (1.35,1.05) {};
+ \node[setbox,minimum width=2.0cm,minimum height=1.30cm] at (4.80,1.35) {};
+ \node[subset] at (5.05,1.35) {};
+ \node[setbox] at (8.05,1.12) {};
+ \fill (1.35,1.05) circle (1.5pt) node[above right] {$x$};
+ \fill (5.05,1.35) circle (1.5pt) node[above right] {$f(x)$};
+ \fill (8.05,1.12) circle (1.5pt) node[above right] {$g(f(x))$};
+ \node[below] at (1.35,.50) {$A$};
+ \node[below] at (4.40,.87) {$B'$};
+ \node[below] at (5.35,1.12) {$B$};
+ \node[below] at (8.05,.55) {$C$};
+ \draw[arr,densely dashed] (1.8,1.53) to[out=65,in=150] node[above] {$f$} (4.81,1.39);
+ \draw[arr,densely dashed] (5.55,1.69) to[out=35,in=135] node[above] {$g$} (7.67,1.47);
+ \draw[arr] (1.65,.62) to[out=-35,in=-145] node[below] {$g\circ f$} (7.72,.70);
+\end{scope}
 \end{tikzpicture}
 
-\begin{tikzpicture}[>=stealth,scale=.9]
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (A) at (0,0) {$A$};
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (B) at (3,0) {$B\subseteq B'$};
-\node[draw,ellipse,minimum width=1.25cm,minimum height=1.75cm] (C) at (6.3,0) {$C$};
-\draw[->,thick] (A.north east) to[bend left=18] node[above] {$f$} (B.north west);
-\draw[->,thick] (B.north east) to[bend left=18] node[above] {$g$} (C.north west);
-\draw[->,blue!75!black,thick] (A.south east) to[bend right=35] node[below] {$g\circ f$} (C.south west);
-\node at (0,-.15) {$x$};
-\node at (3,-.15) {$f(x)$};
-\node at (6.3,-.15) {$g(f(x))$};
-\end{tikzpicture}
+{\small 原书三格复合映射图：$f(A)\subseteq B\subseteq B'$，故 $g(f(x))$ 有意义。}
 \end{center}
 
 只要从不把某个函数应用于其定义域之外的数，这个思想自然可以推广到三个或更多函数的复合。
