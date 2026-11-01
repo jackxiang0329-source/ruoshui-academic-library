@@ -43,12 +43,21 @@ def named_formula_links(
         for page_no, page in enumerate(document, 1):
             for link in page.get_links():
                 target = link.get("nameddest")
-                if not isinstance(target, str) or not DEST_RE.fullmatch(target):
-                    continue
-                # The click rectangle covers the displayed equation number.
-                # Parentheses may be present or partially outside the box.
+                # Inspect the annotation text before filtering target namespace.
+                # Otherwise a real clickable (1.1) directed to chapter.1 (or
+                # to an external URL) silently disappears from the audit.
                 visible = page.get_textbox(link["from"])
                 numbers = NUMBER_RE.findall(visible)
+                is_ams = isinstance(target, str) and bool(DEST_RE.fullmatch(target))
+                if not is_ams:
+                    # Parenthesized numbers distinguish formula citations
+                    # from unparenthesized TOC subsection labels such as 1.1.
+                    if re.fullmatch(r"\s*\([1-6]\.\d+\)\s*", visible):
+                        issues.append(
+                            f"page {page_no}: formula-looking clickable text "
+                            f"{visible!r} has non-AMS destination {target!r}"
+                        )
+                    continue
                 if len(numbers) != 1:
                     issues.append(
                         f"page {page_no}: ambiguous formula link to {target}; "
