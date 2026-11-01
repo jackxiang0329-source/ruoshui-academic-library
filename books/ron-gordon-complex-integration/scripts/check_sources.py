@@ -578,6 +578,27 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_erf_bound.py").is_file():
         errors.append("QC6 (5.125) independent error bound regression missing")
 
+    # QC6 Exercise 3.2: explicit pole-avoiding semicircle proof,
+    # uniform tanh bound and 65-digit finite-radius verification.
+    problem_32 = ROOT / "chapters/ch03-problems.tex"
+    if problem_32 not in visited:
+        errors.append("QC6 Exercise 3.2 source missing from main.tex")
+    else:
+        chapter32 = problem_32.read_text(encoding="utf-8")
+        for required in (
+            "习题 3.2 完整围道估计",
+            r"R=2N\ge4",
+            r"\coth(\pi/2)",
+            r"\cos(\pi/8)",
+            r"\lim_{N\to\infty}A_{2N}",
+            r"2H_{N-1}+\frac1N",
+            "支配收敛定理",
+        ):
+            if required not in chapter32:
+                errors.append(f"QC6 Exercise 3.2 contour proof missing: {required}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex32_arc.py").is_file():
+        errors.append("QC6 Exercise 3.2 independent contour regression missing")
+
     # QC6 Chapter 3 exercise 3.1(c) Mellin/Fourier regression:
     # guard both exact log moments and the independent (i) verification.
     problems_3_1 = ROOT / "chapters/ch03-problems.tex"
