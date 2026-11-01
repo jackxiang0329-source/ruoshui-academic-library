@@ -578,6 +578,27 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_erf_bound.py").is_file():
         errors.append("QC6 (5.125) independent error bound regression missing")
 
+    # QC6 Exercise 3.1(a,b): exact log-contour recurrence,
+    # rational polynomial coefficients P3/P4/P5, independent Bernoulli check.
+    problem_31 = ROOT / "chapters/ch03-problems.tex"
+    if problem_31 not in visited:
+        errors.append("QC6 Exercise 3.1(a,b) source not included")
+    else:
+        text_31 = problem_31.read_text(encoding="utf-8")
+        for expected in (
+            "习题 3.1(a)、(b) 递推及通用多项式完整证明",
+            r"Q_m(\ell)",
+            r"\mathcal P_3(\ell)",
+            r"\mathcal P_4(\ell)",
+            r"\mathcal P_5(\ell)",
+            r"\frac{20\pi^2}{3}",
+            r"\frac{8\pi^4}{3}",
+        ):
+            if expected not in text_31:
+                errors.append(f"QC6 Exercise 3.1(a,b) algebra missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex31ab_polynomials.py").is_file():
+        errors.append("QC6 symbolic P3/P4/P5 recurrence missing")
+
     # QC6 Exercise 3.2: explicit pole-avoiding semicircle proof,
     # uniform tanh bound and 65-digit finite-radius verification.
     problem_32 = ROOT / "chapters/ch03-problems.tex"
