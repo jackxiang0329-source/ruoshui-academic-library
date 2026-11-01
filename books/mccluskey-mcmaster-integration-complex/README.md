@@ -142,3 +142,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 [独立数学审校：矩形、凹口矩形与高斯积分两侧衰减](qc-ch10-contour-decay.md)。根据原PDF第253、255及260–261页，为原著以“同理”略过的三条左边界分别补出具体可审计上界；原结论、作者原题和编号不变。新建scripts/check_ch10_contour_decay.py并接入数学CI。
 
 **GitHub-hosted runner当前无法开始执行步骤；备用构建：**在拥有完整仓库、TeX Live（XeLaTeX+latexmk）、Python3与Poppler的本地/WSL环境执行 `bash scripts/build_and_verify_offline.sh`。它会依次运行已入库的源码/数学质量检查、完整XeLaTeX、PDF纸张/字体/几何验收并输出实际SHA256；尚未有包含本批数学补证的最新整书成功构建，不要将旧PDF当成终稿。
+
+## 2026-11-01 新一轮前置资料与第1章终校推进
+
+- [本轮独立来源对照、数学复核和书目页整改档](qc-frontmatter-ch01-source-review.md)：已对照原PDF第2、4–6、8–11、14–23页，校正原著脚注4位置、幂级数收敛半径的严格数学注释和原版权页主要出版资料。
+- 新增 [前置资料/第1章静态回归脚本](scripts/check_frontmatter_ch01.py) 并挂入本书构建工作流；回读已核实源码，**尚无本批最新全书XeLaTeX成功产物**。旧198页PDF及其哈希属于此前快照。
+- 第2–10章127道编号习题两轮数学复核状态不变。下一阶段从原PDF第24页（第2章）开始正文逐节终校，并继续新版整书构建与逐页视觉验收。
