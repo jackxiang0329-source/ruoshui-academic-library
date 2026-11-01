@@ -484,3 +484,13 @@
 - 读取[Build changed physics books run 41291701375](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41291701375)：`discover` job 为failure，`steps=[]`；`build` job为skipped，同样没有steps。因此**新增第1–2章数学回归脚本、完整XeLaTeX及PDF字体/分页检查均未在该运行中执行**，不能将这种失败归因于TeX或新Python脚本。
 - 同时读取[Check physics book catalog run 41291790878](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41291790878)：`catalog` job为failure且`steps=[]`，在最初的书目脚本步骤前即未能启动。当前没有一份可确认包含最新正文修订的成功构建PDF。
 - 仓库主分支已经包含本轮两组新源码、文档和工作流提交；**GitHub提交成功、内容回读通过、自动化运行成功和最终PDF验收是四件不同的事情**。
+
+
+### 2026-11-01 第3–6章关键数学来源审校及正文修复（新增）
+
+- **Q1原书对位：**核查原PDF第54–74、76–97、98–120及122–147页的重点定义/公式/例题。第4章第96页原版图像明确显示§4.5 Q21分母为$z^2+5z+29$；正式读者版TeX此前误用了$\bar z$，**已实际更正**，邻题Q20(a)的真正共轭符号仍保留。原文逐字全页终审仍未完成。
+- **Q2数学：**第3章§3.5混合偏导增加连续性条件说明与明确反例；第4章§4.2.21极值取得补定义域非空前提；第5章§5.5.6比较判别法补局部可积性前提，并用非黎曼可积函数作逻辑反例。原书第5章CPV发散例、第6章两圆弧与三段折线独立复算一致。新增QC档见[3](qc-ch03-text-theorems-20261101.md)、[4](qc-ch04-source-math-corrections-20261101.md)、[5](qc-ch05-improper-cpv-review-20261101.md)、[6](qc-ch06-core-contours-20261101.md)。
+- **Q3图形：**第6章圆弧的起点/终点/方向与绕数、ML估计等数学几何语义核对；第3–6章全部图形与原著逐幅造型、标注和视觉分页对照**尚未完成**。
+- **Q4术语/译者处理：**重要修复和作者原印分别存证；对数学前提使用明确标记的译者脚注，不将补证冒称原文。
+- **源检查：**新增`scripts/check_ch03_ch05_final_audit.py`、`scripts/check_ch06_core_contours.py`并插入私有GitHub工作流；源文件回读与有限数值不替代数学证明。不能把脚本入库视为CI执行成功。
+- **Q5/Q6仍未验收：**此次修改了第3、4、5章正文TeX，必须实际产生最新HEAD的XeLaTeX、字体/分页/索引及逐页视觉证据才能升档。历史198页PDF是旧快照，不包含这些更改。
