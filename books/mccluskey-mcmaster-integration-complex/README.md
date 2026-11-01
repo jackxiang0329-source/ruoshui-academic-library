@@ -205,3 +205,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第8—11章级数积分边界和书目原印纠错
 
 本轮[完整专项质检](qc-ch08-ch11-series-endpoints-20261101.md)新增§8.2.1在展开中心$z=a$有效的几何核严谨化、§11.3.11的正圆周半径条件$0<r'<r$、§11.3.15的$0\le t<1$零比值证明。原著参考书目第280页“Rudin,R.”经WorldCat/Google Books确认作者应为Walter Rudin，现正式更正并保留原印脚注，年份待核。新[泰勒/洛朗系数和边界回归](scripts/check_ch11_power_series_boundary.py)在本地完成独立数学数值测试，并加入CI及离线整书构建。代表性新版公式/书目脚注已用本地独立XeLaTeX做A4单页烟雾编译、字体与PNG验证；**这不是完整最新书稿PDF，也不替代全页出版验收**。
+
+
+### 2026-11-01 第9章切割围道真实重绘与52份章节TeX结构质检
+
+- [洛朗原版两幅围道、$dz$误印及全52模块扫描的专项记录](qc-ch09-cut-and-52-structure-20261101.md)：§9.1.1的$Gamma_1$由误导性的双完整圆环改为实际切开的大块边界，$Gamma_2$小块边界和两条公共径向边均明确标方向；原书PDF194页两处变量$w$却误写微分$dz$已记录译者勘误。两图本地单页XeLaTeX/PNG与分段复积分绕数通过独立检查。
+- 新增[全书52个TeX模块结构回归](scripts/check_tex_structure_52.py)及[第9章切割围道绕数回归](scripts/check_ch09_cut_contours.py)，均进入GitHub Actions和[离线整书构建入口](scripts/build_and_verify_offline.sh)。当前全书所有52份章节文件已真实做过花括号、数学模式及环境匹配扫描；**最新完整中文11章PDF仍未构建并验收**。
