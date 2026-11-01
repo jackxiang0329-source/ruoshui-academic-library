@@ -599,6 +599,28 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex31ab_polynomials.py").is_file():
         errors.append("QC6 symbolic P3/P4/P5 recurrence missing")
 
+    # QC6 Exercise 3.9(a): branch-cut jump, the origin's two indentations,
+    # and a Stieltjes-sign proof that there are no other poles.
+    problem_39 = ROOT / "chapters/ch03-problems.tex"
+    if problem_39 not in visited:
+        errors.append("QC6 Exercise 3.9(a) source missing from main.tex")
+    else:
+        text_39 = problem_39.read_text(encoding="utf-8")
+        for expected in (
+            "习题 3.9(a) 支割线跳跃积分与唯一极点的完整解答",
+            r"\operatorname{artanh}(1/z)",
+            r"\operatorname{Im}q",
+            r"F_+(x)-F_-(x)",
+            r"-2\pi i",
+            r"\pi i+2\pi i I-2\pi i",
+            r"\frac12",
+            "Stieltjes",
+        ):
+            if expected not in text_39:
+                errors.append(f"QC6 Exercise 3.9(a) proof marker missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex39a.py").is_file():
+        errors.append("QC6 Exercise 3.9(a) independent branch-contour regression missing")
+
     # QC6 Exercise 3.6: branch-cut pole indentations and the real
     # boundary-value inversion formula for the dilogarithm.
     problem_36 = ROOT / "chapters/ch03-problems.tex"
