@@ -46,6 +46,17 @@ new = (1+1/q)*(a-b) - (1-1/q)*(
 assert abs(old-new) < mp.mpf("1e-55")
 checks += 1
 
+# The source (3.114) is a Cauchy principal value at sqrt(2)-1.
+# Symmetric exclusions converge linearly to the dilogarithm expression.
+pole = q-1
+integrand = lambda t: 8*t*t*mp.log(t)/(t**4-6*t*t+1)
+for eps0 in ("1e-5", "1e-6"):
+    eps = mp.mpf(eps0)
+    pv = mp.quad(integrand, [0, pole-eps]) + mp.quad(integrand, [pole+eps, 1])
+    assert abs(pv-new) < eps, (eps, pv, new)
+    checks += 1
+
+
 # Source-only regression: printed tags unchanged; internal hyperref
 # destination counter advances before every tagged equation environment.
 if (root/'main.tex').exists():
