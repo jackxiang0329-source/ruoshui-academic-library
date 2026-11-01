@@ -136,3 +136,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 书末原书来源核验（2026-11-01）
 
 [书目与双索引专项审校记录](qc-backmatter-bilingual-index.md)：原英文PDF第280页的13项参考文献、282–283页的153项主/子索引，两份中文TeX索引均按原著条目顺序保留。两条同译“反三角不等式”的原英文inverse/reverse triangle inequality已在两套索引分别加注英文，确保可以追溯原著p24而不合并条目。新增\`scripts/check_backmatter.py\`及GitHub Actions检查；由于最新runner在discover阶段失败，目前只能确认源码入库与旧构建附件，不宣称最新整书PDF通过。
+
+### 2026-11-01 §10.4–10.5 三组遗漏边界估计补严
+
+[独立数学审校：矩形、凹口矩形与高斯积分两侧衰减](qc-ch10-contour-decay.md)。根据原PDF第253、255及260–261页，为原著以“同理”略过的三条左边界分别补出具体可审计上界；原结论、作者原题和编号不变。新建scripts/check_ch10_contour_decay.py并接入数学CI。
+
+**GitHub-hosted runner当前无法开始执行步骤；备用构建：**在拥有完整仓库、TeX Live（XeLaTeX+latexmk）、Python3与Poppler的本地/WSL环境执行 `bash scripts/build_and_verify_offline.sh`。它会依次运行已入库的源码/数学质量检查、完整XeLaTeX、PDF纸张/字体/几何验收并输出实际SHA256；尚未有包含本批数学补证的最新整书成功构建，不要将旧PDF当成终稿。
