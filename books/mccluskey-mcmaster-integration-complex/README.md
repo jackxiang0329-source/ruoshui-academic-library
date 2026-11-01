@@ -173,3 +173,8 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第9章洛朗与留数新增数学核验
 
 [第9章洛朗定理、留数与可去奇点专项质检](qc-ch09-laurent-residues-20261101.md)已入库；复查九项原书留数和一项额外单极点示例留数，核对系数归一化$1/(2\pi i)$与第11章既有勘误一致。[10项独立数值回归](scripts/check_ch09_residues.py)已接入构建流程。全书最新TeX仍待真实XeLaTeX与逐页PDF视觉终校。
+
+
+### 2026-11-01 第10–11章补证回归一致性检查
+
+- [第10–11章专项跨章数学复审](qc-ch10-ch11-cross-chapter-20261101.md)与[复核脚本](scripts/check_ch10_ch11_crosschapter.py)已提交。校验Beta积分、§10.5左右高斯衰减、§11.3尖峰面积及洛朗系数、§11.4光滑路径；独立数值和前期正确公式一致，新增步骤已接入工作流。最新PDF仍须等真实XeLaTeX构建并进行人工全页终校，历史198页产物不能代替本轮改动。
