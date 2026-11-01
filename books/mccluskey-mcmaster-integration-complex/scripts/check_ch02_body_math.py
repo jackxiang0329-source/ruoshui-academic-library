@@ -44,8 +44,8 @@ check("当 $z=0$ 时，级数只有常数项 $1$ 非零" in ch23,
 check("以下设 $0<|z|<1$" in ch23,
       "Invalid geometric ratio test at z=0")
 check("$0/0$" in ch23, "Missing explicit ratio-test warning")
-check(r"\frac1{1-z^2}" in ex or r"\frac{1}{1-z^2}" in ex or "Exercises" in ex,
-      "Chapter 2 exercises missing expected reciprocal series or recognizable file")
+check(r"\section{习题}" in ex and r"\begin{enumerate}" in ex,
+      "Chapter 2 original numbered exercises section absent")
 
 # Two algebraic representations must agree.
 a, b = 3 - 0.5j, -7 + 6j
