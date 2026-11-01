@@ -220,6 +220,21 @@ def main() -> int:
         if "普通反常积分" not in text3 or "向 $+\\infty$ 发散" not in text3:
             errors.append("Chapter3 exercise 3.9(b) divergence warning missing")
 
+
+    # Second-cycle batch 6: prevent ctexbook Figure 5.x auto-numbering
+    # from being repeated by the handwritten "图 5.x" prefix.
+    for relative in (
+        "figures/ch05-fourier-upper.tex", "figures/ch05-fourier-lower.tex",
+        "figures/ch05-fresnel-wedge.tex", "figures/ch05-pulses.tex",
+        "figures/ch05-convolution.tex", "figures/ch05-poisson-strip.tex",
+    ):
+        diagram = ROOT / relative
+        if diagram not in visited:
+            errors.append(f"second-cycle batch6 missing diagram: {relative}")
+        elif re.search(r"\\caption\{\s*图\s*5\.[1-6](?:\s|\\quad|[：:])",
+                       diagram.read_text(encoding="utf-8")):
+            errors.append(f"second-cycle batch6 double caption number: {relative}")
+
     chapter_five_tags: list[int] = []
     for path in chapters:
         src = uncomment(path.read_text(encoding="utf-8"))
