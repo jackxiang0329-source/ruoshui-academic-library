@@ -445,3 +445,9 @@
 - **构建前自动质检：**新增scripts/check_backmatter.py，要求13条文献顺序、153条索引同序与原印页码合法、特定原书锚点不漂移、两条英文不等式索引不丢失，已在.github/workflows/build-pdf.yml中单独接入。当前GitHub runner未运行此新增步骤，不得虚报runner success。
 - **PDF来源真实性：**使用原先成功GitHub构建41281083753的zip中main.pdf字节直接核验：198页、1,074,510字节、SHA256 985fab5e52a7ccd7efe12955675e6555f8ab7d0d268fb2edf66e6c5a09ee7556；旧版中文版两索引页有160个有效范围内的内部链接，整本295个链接均无越界目标。注意此前某些“以构建SHA命名”的本地另存PDF字节不同，因此**唯一权威验收基线是从原始zip实际解出的main.pdf**，不能凭文件名推断哈希。
 - **仍需：**新HEAD整书XeLaTeX+字体+全页PDF视觉复核；完整153项原著英文索引逐字核对、逐词精确中文目标，以及13条参考文献外部数据库出版信息确认。源码匹配不等于出版终审。
+### 2026-11-01 完整源码后续构建受阻的独立诊断与版式基线
+
+- 当前Github Actions的discover和catalog作业均failure且steps=null；logs接口对它们返回BlobNotFound。**最小独立诊断工作流** .github/workflows/runner-provisioning-diagnostic.yml（Ubuntu 22.04，只有echo/uname/python3）运行[41287406735](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41287406735)仍failure且steps=null。这在完全不执行LaTeX和用户代码的情况下复现，因而**不能把失败归因于正文或新索引脚本**；仍无法根据本接口判断具体账户计费/配额/许可或GitHub平台根因。
+- 新增qc-pdf-provenance-and-layout-baseline-20261101.md：**真实源文件来自原始GitHub artifact zip中的main.pdf**，SHA256 985fab5e52a7ccd7efe12955675e6555f8ab7d0d268fb2edf66e6c5a09ee7556、1074510字节、198页A4，与部分以同运行ID命名的二次保存PDF实际字节不同。计数旧版PDF295个链接（292内部、3外部）、第195/196页中文索引内部跳转75+85=160，无越界坐标。
+- 旧版第146页（第9章末习题）及193页（第11章结束页）内容较少，尤其193页最后正文仅占页面上部。鉴于11.3.12的补证已改变后续页码，这属于**新版重新编译后的重点复查点**，不能在未编译新HEAD时直接宣称已修复。
+- 按原书第280–283页核对13条书目及两套153项索引；inverse/reverse triangle inequality英文原词已在两索引分别补入，源码一致性检查成功。相应回归scripts/check_backmatter.py已接入CI但尚无真实runner执行结果。
