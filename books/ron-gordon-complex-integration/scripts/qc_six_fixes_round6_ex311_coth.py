@@ -71,6 +71,36 @@ assert abs(partial_c-float(C_exact)) < 1e-9, (
     partial_c, float(C_exact)
 )
 
+
+# Part (b): csc-csc residue theorem on the same quadratic-irrational
+# pole lattice. The alternating residue signs cancel the integer shifts.
+B_exact = -17*mp.sqrt(2)*P**5/7560
+residue_zero = P**6 * (
+    mp.mpf(31)*(alpha**5+alpha_inv)/15120
+    + mp.mpf(7)*(alpha**3+alpha)/2160
+)
+assert abs(
+    2*P*(1+alpha**4)*B_exact + residue_zero
+) < mp.mpf("1e-75")
+for n in range(1, 51):
+    assert abs(
+        (-1)**n/mp.sin(P*alpha*n)
+        - 1/mp.sin(P*mp.sqrt(2)*n)
+    ) < mp.mpf("1e-70"), n
+    assert abs(
+        (-1)**n/mp.sin(P*alpha_inv*n)
+        - 1/mp.sin(P*mp.sqrt(2)*n)
+    ) < mp.mpf("1e-70"), n
+
+# Independent real-axis sum; it converges absolutely as O(n^-4).
+partial_b = sum(
+    1/(n**5*math.sin(math.pi*math.sqrt(2)*n))
+    for n in range(1, 10001)
+)
+assert abs(partial_b-float(B_exact)) < 1e-10, (
+    partial_b, float(B_exact)
+)
+
 root = Path(__file__).resolve().parents[1]
 path = root/"chapters/ch03-problems.tex"
 if path.is_file():
@@ -83,6 +113,8 @@ if path.is_file():
         r"\frac{7\pi^4}{45}",
         r"\frac{7\pi^3}{180}",
         r"\frac{\pi^3}{180\sqrt2}",
+        r"\frac{17\sqrt2\,\pi^5}{7560}",
+        r"\csc(\pi z)\csc(\pi\alpha z)",
         r"\cot(\pi\alpha n)",
         "固定正距离",
         r"\oint_{\Gamma_N}",
@@ -91,4 +123,4 @@ if path.is_file():
         "非原书内容",
     ):
         assert required in proof, required
-print("PASS QC6: original Exercise 3.11(a,c) exact, (b) convergence, 100000-term cot audit")
+print("PASS QC6: complete original Exercise 3.11(a,b,c) exact residue sums")
