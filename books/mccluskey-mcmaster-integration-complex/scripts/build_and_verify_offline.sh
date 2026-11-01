@@ -22,6 +22,8 @@ fi
 
 checks=(
   scripts/check_sources.py
+  scripts/check_tex_structure_52.py
+  scripts/check_ch09_cut_contours.py
   scripts/check_ch02_math.py
   scripts/check_ch03_ch04_math.py
   scripts/check_exercise_math.py
