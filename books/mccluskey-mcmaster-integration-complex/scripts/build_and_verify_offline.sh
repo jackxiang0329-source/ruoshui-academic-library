@@ -45,6 +45,7 @@ checks=(
   scripts/check_ch07_cauchy_examples.py
   scripts/check_ch08_taylor_zeros.py
   scripts/check_ch09_residues.py
+  scripts/check_ch09_exercise_supplement_01_15.py
   scripts/check_ch10_trigonometric_geometry.py
   scripts/check_ch10_exercise_supplement_01_09.py
   scripts/check_ch10_exercise_supplement_10_18.py
