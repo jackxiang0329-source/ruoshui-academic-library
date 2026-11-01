@@ -99,3 +99,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ## 第二轮独立复审（2026-11-01）
 
 [第2–4章45道习题第二轮数学与原文复审记录](qc-second-review-ch02-ch04.md)。已更正第4章习题6的原文函数（cos(iz)）、习题21的分母（z²+5z+29），并按原题要求重写习题19的序列论证。此复审并不代表第5–10章已完成第二轮复审。
+
+## 第二轮数学复审（2026-11-01，进行中）
+
+已开始对[127题首轮质检总账](exercise-qc-ledger.md)进行二次独立核验。[第一组复审记录](qc-second-pass-2026-11-01-round01.md)包含三项证明方法修复（第2章第6题尖锐模长、第4章第19题数列法和第22题非循环主对数证明）及第7–10章**26项独立精确留数**。这不表示全127道题完成二审。
+
+新增scripts/check_second_pass_math.py，利用标准Python直接验证独立围道数值积分和复极限，CI脚本只作为有界回归检查，不替代解析证明或原书逐页校对。
