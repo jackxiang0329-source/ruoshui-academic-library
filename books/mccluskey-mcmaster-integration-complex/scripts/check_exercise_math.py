@@ -59,6 +59,19 @@ def check() -> None:
                         *(-a*math.sin(t)+1j*b*math.cos(t)), 0, math.pi),
               1j*math.pi*a*b)
 
+    # Chapter 6 source fidelity: the printed original has y in this
+    # interval, while the parameterized path requires t; the translation
+    # must disclose the correction rather than call it an OCR issue.
+    ch06tex=(ROOT/"chapters/ch06-exercises.tex").read_text(encoding="utf-8")
+    errata=(ROOT/"errata.md").read_text(encoding="utf-8")
+    q15text=(ROOT/"qc-ch06-exercise15.md").read_text(encoding="utf-8")
+    if "原书此处将第三段参数区间误印为" not in ch06tex:
+        raise AssertionError("6.7 Q3 original y/t typo must be disclosed in translation")
+    if "不是OCR抽取错误" not in errata or "原 PDF 页图的实际印法" not in errata:
+        raise AssertionError("6.7 Q3 source erratum must distinguish printed typo from OCR")
+    if "固定 \u005cs<1" not in q15text or "h'(1)\u005c\u22640" not in q15text:
+        raise AssertionError("6.7 Q15(f) boundary derivative proof must be explicit")
+
     # Chapter 6 Q15(f): a finite deterministic sample of the star-hull
     # inequality, NOT a substitute for the complete mathematical proof.
     def g(y: float) -> float:
