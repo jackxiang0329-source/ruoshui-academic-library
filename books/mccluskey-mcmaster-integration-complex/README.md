@@ -153,3 +153,12 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 新一组：第2章正文公式与数学前提校订
 
 [第2章§2.1–§2.4原文公式、数学证明和图形质检](qc-ch02-body-source-math-20261101.md)已入库：核对原PDF第24–50页，复算代数式/几何式复数乘法、极坐标与三角不等式、复数级数、欧拉公式、棣莫弗与七次根；给零的辐角和z=0时相邻项比值补足明确的译者例外说明，修复已过时的源码注释。附[自动数学与几何回归脚本](scripts/check_ch02_body_math.py)，已接入工作流。新TeX尚未获得最新版整书编译/印前验收；本书仍不宜作为公开发行的出版成稿。
+
+
+### 2026-11-01 后续批次：第3–6章原版数学与公式复核
+
+- [第3章数列、导数及混合偏导](qc-ch03-text-theorems-20261101.md)：复核原PDF54–74页，增加交换混合偏导所需充分条件的明确译者注。
+- [第4章拓扑/CR及题干符号](qc-ch04-source-math-corrections-20261101.md)：实际修复正式TeX的§4.5 Q21 `z²+5\bar z+29` 误录为原书真实 `z²+5z+29`，并明确极值定理非空前提。
+- [第5章反常积分与CPV](qc-ch05-improper-cpv-review-20261101.md)：在直接比较判别法补充局部可积条件，独立核对主值与普通积分的不同。
+- [第6章围道积分代表例题](qc-ch06-core-contours-20261101.md)：核对原书短长两圆弧、复值参数积分、三段折线及ML估计的独立精确结果。
+- 两份新增回归脚本 `scripts/check_ch03_ch05_final_audit.py`、`scripts/check_ch06_core_contours.py` 已接入构建工作流；当前不得将脚本已入库等同GitHub runner已经执行或整书新版PDF通过，历史198页成功PDF仍为旧快照。
