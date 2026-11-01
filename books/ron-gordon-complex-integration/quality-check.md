@@ -261,3 +261,15 @@
 [旧版书稿构建run 41281844491](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41281844491)确实在Runner执行了`check_sources.py`、XeLaTeX/latexmk与PDF字体检查，产出152页A4 PDF；但`check_pdf_preflight.py`因8处超宽段落/公式失败，且PDF转换日志暴露约940次重复公式锚点。此次按日志实质重排6份中文源文件及`main.tex`，并为PDF增加900个以上唯一公式目的地的硬性检查；本地数学、LaTeX排版小样通过，远端文件已推送。
 
 [最新第6批构建run 41282936008](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41282936008)等在`discover` 0步骤时失败，`build`跳过，无法验证最新整书；不得把它说成XeLaTeX失败或成功。CI已配置执行所有`qc_*.py`脚本，但Runner未启动意味着**这些脚本尚未在最新完整工作树上执行**。数学专项的本地复跑、(3.114)主值和(5.123)/(5.124)数值比对详见`qc-six-fix-rounds.md`。Q5/Q6仍未验收；待恢复Runner后必须复编、保全PDF artifact、复核36图和全书逐页视觉。
+
+
+
+## 第二轮第三章习题 3.6(a,b) 专项完成（2026-11-01）
+
+- **Q1 原文：** 对照原著 PDF 第85、87、116页，核对式(3.96)、(3.109)及原题3.6(a,b)。
+- **Q2 数学：** 3.6(a)完整推导负实轴支割线单位圆围道，保留 \(z=-z_0\) 上下两侧的不同支值、两个顺时针小半圆和 \(z=+z_0\) 内部留数，导出(3.96)；3.6(b)由二重对数导数推出(3.109)的实部恒等式，并给出上下边界虚部 \(\pm\pi\log w\)，避免将实值关系误写成无条件复等式。70位数值回归分别覆盖8组 \(\alpha\)（误差<1e−45）及4组 \(w>1\)（边界值误差<2.9e−60）。
+- **Q4 中文：** 新增证明标明是译者补充而非原书原有答案，原题文字与编号未改。
+- **Q5 局部编译：** 与书稿一致的A4 ctexbook/11pt/字体/版心，两轮真实XeLaTeX生成2页样张；初次发现并修复 \operatorname{Log 未定义，最终无Overfull/Underfull、缺字或LaTeX错误，嵌入字体正常，渲染逐页目检通过。此为局部样张，不是全书构建。
+- **Q6 回归：** 新增 scripts/qc_six_fixes_round6_ex36.py，并在 scripts/check_sources.py 中增加习题3.6两个证明和脚本的防回归门禁。相关SHA见 qc-six-fix-rounds.md。
+- **总体验收状态不变：** P4只增加两个已严格推导子问，不能视为44题全量终审；P1–P7仍未达到全书出版终验。完整152页最新版XeLaTeX双轮、全回归、PDF印前和逐页视觉仍需Runner成功执行及正式artifact。
+
