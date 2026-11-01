@@ -83,8 +83,6 @@ for val in ("0.2","0.5","1.0","1.3"):
 # pp88--89, (3.121).  Also independently check the combined result.
 lhs=mp.quad(lambda x:x*mp.cos(x)/(1+mp.sin(x)**2),[0,mp.pi])
 almost(lhs,mp.log(rt+1)**2-mp.pi**2/4)
-assert not NUMERIC_ONLY or True
-
 if not NUMERIC_ONLY:
     files=[
       "chapters/ch03-01-halfline-a.tex",
@@ -95,7 +93,7 @@ if not NUMERIC_ONLY:
     ]
     sources=[(ROOT/p).read_text(encoding="utf-8") for p in files]
     merged="\n".join(sources)
-    for n in range(25,121):
+    for n in range(25,122):
         tag=rf"\tag{{3.{n}}}\label{{eq:3.{n}}}"
         assert merged.count(tag)==1,(n,merged.count(tag))
     assert r"H_N=\log N+\gamma+\frac{1}{2N}+O(N^{-2})" in sources[1]
@@ -120,5 +118,5 @@ if not NUMERIC_ONLY:
                  "figures/ch03-unit-negative.tex"):
         fig=(ROOT/file).read_text(encoding="utf-8")
         assert "sqrt(" in fig and r"\draw[" in fig,file
-print("PASS PDF70-89: 96 numbered equations, keyhole polynomials, "
+print("PASS PDF70-89: 97 numbered equations, keyhole polynomials, "
       "semicircle final value, unit-circle pole signs, PV and dilogarithm result")
