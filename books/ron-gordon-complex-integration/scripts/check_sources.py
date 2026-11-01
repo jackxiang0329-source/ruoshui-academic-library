@@ -77,6 +77,24 @@ def main() -> int:
             pending.append(input_path)
         errors.extend(check_one(path))
 
+
+    # 第二轮全书审校：此前遗漏了原著献词与致谢两节。
+    # 只统计公式的静态检查无法发现整页前置材料未录入的问题。
+    preliminary_files = (
+        "frontmatter/dedication.tex",
+        "frontmatter/preface.tex",
+        "frontmatter/acknowledgements.tex",
+        "frontmatter/prologue.tex",
+    )
+    main_source = uncomment(MAIN.read_text(encoding="utf-8"))
+    prelim_positions = []
+    for relative in preliminary_files:
+        if ROOT / relative not in visited:
+            errors.append(f"missing original front matter from master: {relative}")
+        prelim_positions.append(main_source.find(f"\\input{{{relative}}}"))
+    if all(pos >= 0 for pos in prelim_positions) and prelim_positions != sorted(prelim_positions):
+        errors.append("front matter input order differs from original book")
+
     chapters = sorted(x for x in visited if x.relative_to(ROOT).parts[0] == "chapters")
     chapter_tags: list[int] = []
     for path in chapters:
