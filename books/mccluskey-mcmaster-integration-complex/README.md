@@ -133,3 +133,6 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ## 第11章源文数学与插图专项审校（2026-11-01）
 
 [第11章严格复审与勘误证明档](qc-second-review-ch11.md)以原PDF第266–279页为依据，新增洛朗双向级数的一致收敛双半径证明、交换积分/级数的可积性脚注、连续极限的独立练习证明及光滑路径的原书导数区间勘误。最后一章图中存在缝隙的双段圆弧已修为可编辑单条连续TikZ上半圆，本地独立XeLaTeX渲染通过。新增数学源文件回归 scripts/check_ch11_math.py 已接入工作流，但最新整书GitHub构建受discover失败阻碍，暂未重新发布包含上述更改的PDF。
+### 书末原书来源核验（2026-11-01）
+
+[书目与双索引专项审校记录](qc-backmatter-bilingual-index.md)：原英文PDF第280页的13项参考文献、282–283页的153项主/子索引，两份中文TeX索引均按原著条目顺序保留。两条同译“反三角不等式”的原英文inverse/reverse triangle inequality已在两套索引分别加注英文，确保可以追溯原著p24而不合并条目。新增\`scripts/check_backmatter.py\`及GitHub Actions检查；由于最新runner在discover阶段失败，目前只能确认源码入库与旧构建附件，不宣称最新整书PDF通过。
