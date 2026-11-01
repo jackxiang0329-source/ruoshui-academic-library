@@ -1,21 +1,44 @@
-% Fig. 2.2: original schematic redrawn in TikZ.
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=1.05,>=Stealth,line cap=round]
-\draw[gray] (-3.25,0)--(3.25,0);
-\draw[gray,dashed] (0,1.25)--(0,3.2);
-\draw[gray] (0,-.12)--(0,1.25);
-\draw[thick] (-3,0)--(3,0) node[midway,below] {$\gamma_1$};
-\draw[thick] (3,0) arc (0:86.5:3);
-\draw[thick] (.18,3)--(.18,1.25) node[midway,right] {$\gamma_3$};
-\draw[thick] (.18,1.25) arc (9:-189:.18);
-\draw[thick] (-.18,1.25)--(-.18,3) node[midway,left] {$\gamma_5$};
-\draw[thick] (-.18,3) arc (93.5:180:3);
-\node at (2.12,2.4) {$\gamma_2$};
-\node at (-2.1,2.4) {$\gamma_6$};
-\node at (-.48,1.08) {$\gamma_4$};
-\fill (0,1.25) circle (1.5pt);
-\node[right] at (.25,1.15) {$i$};
-\node[right] at (.22,2.8) {$+\varepsilon_A$};
+% Fig. 2.2. Exact six-segment branch-cut contour, not a scan.
+% Both sets of endpoints are derived from epsA, epsR, outerR.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.03,>=Stealth,line cap=round,
+    contourline/.style={very thick,postaction={decorate},
+      decoration={markings,mark=at position 0.52 with {\arrow{Stealth}}}}]
+\pgfmathsetmacro{\epsA}{0.22}
+\pgfmathsetmacro{\epsR}{0.45}
+\pgfmathsetmacro{\outerR}{3.0}
+\pgfmathsetmacro{\branchY}{1.38}
+\pgfmathsetmacro{\topLegY}{\branchY+sqrt(\epsR*\epsR-\epsA*\epsA)}
+\pgfmathsetmacro{\outerLegY}{sqrt(\outerR*\outerR-\epsA*\epsA)}
+\pgfmathsetmacro{\deltaAngle}{asin(\epsA/\epsR)}
+\pgfmathsetmacro{\etaAngle}{asin(\epsA/\outerR)}
+\draw[gray!65,thin] (-3.22,0)--(3.22,0);
+\draw[gray!65,thin] (0,-0.13)--(0,1.33);
+\draw[gray!65,thin,dashed] (0,\branchY)--(0,3.22);
+\draw[contourline] (-\outerR,0)--(\outerR,0);
+\draw[contourline] (\outerR,0) arc[start angle=0,
+    end angle={90-\etaAngle},radius=\outerR];
+\draw[contourline] (\epsA,\outerLegY)--(\epsA,\topLegY);
+\draw[contourline] (\epsA,\topLegY) arc[start angle={90-\deltaAngle},
+    end angle={-270+\deltaAngle},radius=\epsR];
+\draw[contourline] (-\epsA,\topLegY)--(-\epsA,\outerLegY);
+\draw[contourline] (-\epsA,\outerLegY) arc[start angle={90+\etaAngle},
+    end angle=180,radius=\outerR];
+\fill (0,\branchY) circle (1.4pt);
+\node[anchor=east,inner sep=3pt] at (0,\branchY) {$i$};
+\node[below=2pt] at (0,0) {$0$};
+\node[below] at (-\outerR,0) {$-R$};
+\node[below] at (\outerR,0) {$R$};
+\node[below=1pt] at (-1.53,0) {$\gamma_1$};
+\node at (2.04,2.33) {$\gamma_2$};
+\node[anchor=west] at ({\epsA+0.09},2.38) {$\gamma_3$};
+\node at (0.83,1.08) {$\gamma_4$};
+\node[anchor=east] at ({-\epsA-0.09},2.38) {$\gamma_5$};
+\node at (-2.04,2.33) {$\gamma_6$};
+\node[anchor=west] at (0.39,1.60) {$\varepsilon_R$};
+\node[anchor=west] at ({\epsA+0.12},2.92) {$\varepsilon_A$};
 \end{tikzpicture}
-\caption{支点上方的支割线由两侧的绕行路径排除。}
-\label{fig:gordon-branch-contour}\end{figure}
+\caption{绕开支点 $z=i$ 及其上方支割线的六段围道（各段端点精确相接）。}
+\label{fig:gordon-branch-contour}
+\end{figure}
