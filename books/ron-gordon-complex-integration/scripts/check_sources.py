@@ -414,6 +414,41 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round2_figures.py").is_file():
         errors.append("six-fix phase2 direct 65-digit coordinate regression script missing")
 
+
+    # Six-fix batch3: mathematical repairs must remain in the formulas,
+    # not revert to a note while keeping an invalid equality.
+    integral_section = ROOT / "chapters/ch01-02-integrals.tex"
+    if integral_section not in visited:
+        errors.append("six-fix batch3 missing Chapter 1 integral section")
+    else:
+        t = integral_section.read_text(encoding="utf-8")
+        if (r"\lim_{r\uparrow1}\frac{\arctan r}{r}" not in t
+            or r"\sum_{m=0}^{\infty}(-1)^m r^{2m}x^{2m}" not in t):
+            errors.append("six-fix batch3 (1.56) rigorous Abel endpoint removed")
+    chirp_section = ROOT / "chapters/ch03-03-chirped.tex"
+    if chirp_section not in visited:
+        errors.append("six-fix batch3 missing (3.154) section")
+    else:
+        t = chirp_section.read_text(encoding="utf-8")
+        if (r"\sum_{\substack{\operatorname{Im}z_j>0" not in t
+            or r"\emph{在普通意义下发散}" not in t):
+            errors.append("six-fix batch3 (3.154) finite residue repair removed")
+    ch3_questions = ROOT / "chapters/ch03-problems.tex"
+    if ch3_questions not in visited:
+        errors.append("six-fix batch3 missing Chapter 3 questions")
+    else:
+        t = ch3_questions.read_text(encoding="utf-8")
+        for required in (
+            r"\operatorname{Li}_2(-\rho)", r"p>|q|",
+            r"n>m+1>0", r"\csc\theta\cot\theta",
+            r"\log(1+a^{-1})", r"\pi\log2",
+            r"\log^4x/(x-1)^2\to0",
+        ):
+            if required not in t:
+                errors.append(f"six-fix batch3 missing repaired exercise math: {required}")
+    if not (ROOT / "scripts/qc_six_fixes_round3_math.py").is_file():
+        errors.append("six-fix batch3 independent math regression missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
