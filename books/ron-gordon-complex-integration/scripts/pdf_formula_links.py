@@ -42,7 +42,10 @@ def check_clickable_equations(
         else:
             expected[(label, page)] += 1
 
-    root = ElementTree.fromstring(pdf_xml)
+    try:
+        root = ElementTree.fromstring(pdf_xml)
+    except ElementTree.ParseError as exc:
+        return [f"malformed Poppler clickable-link XML: {exc}"], 0
     actual: Counter[tuple[str, int]] = Counter()
     for link in root.iter("a"):
         label = "".join(link.itertext()).strip()
