@@ -47,6 +47,44 @@ for name in sources:
            f"main.tex missing input of {name}")
 
 has("ch03-background-b.tex", "§3.1.4 已接入 ch03-limits.tex")
+# Exact English original PDF p56 has THREE function-composition diagram panels,
+# and the inner set B must lie geometrically within the outer set B'.
+bfig=sources["ch03-background-b.tex"]
+insist(bfig.count(r"\begin{scope}") == 3,
+       "3.1.3 must restore all three source composition diagram panels")
+has("ch03-background-b.tex",
+    "原著 PDF 第56页共三格", "B 是 B' 的子集",
+    r"subset/.style={draw=gray!70,densely dotted,ellipse",
+    r"\node[above,font=\scriptsize] at (5.05,1.60) {$f(x)$};",
+    r"$g\circ f$")
+insist(bfig.count("rectangle (9.5,2.25)") == 3,
+       "3.1.3 each of the three original panels needs its own frame")
+# The book's printed 3.2.1 / 3.2.3 definitions suppress a necessary
+# accumulation-point hypothesis, despite mentioning it in 3.2.5 Note 5.
+has("ch03-limits.tex",
+    r"$p$ 是 $A$ 的一个\emph{聚点}",
+    r"0<|x-p|<\delta",
+    r"$p$ 是 $A$ 的聚点",
+    "极限失去唯一性",
+    "量词条件会空真")
+# When p is isolated from a domain, no punctured-domain sequence can
+# approach p. Without the repaired hypothesis ANY L would pass vacuously.
+sample_A=[0.]
+p=1.
+insist(not any(0<abs(x-p)<.5 for x in sample_A),
+       "isolated-domain limit counterexample no longer isolated")
+for L in (-3.,0.,2.,100.):
+    # An empty collection of qualifying sequences makes a universal
+    # statement true regardless of L: precisely why the hypothesis matters.
+    witnesses=[]
+    insist(all(abs(v-L)<.01 for v in witnesses),
+           "isolated-point vacuity counterexample inconsistent")
+# As a non-vacuous benchmark, the source 3.2.2 function has limit 3/20.
+for h in (.1,.01,.001,-.1,-.01,-.001):
+    x=2+h
+    value=(x*x+2*x+4)/(x**4+2*x**3+4*x*x+8*x+16)
+    insist(abs(value-3/20)<abs(h)/5,
+           "3.2.2 factored source function limit fails")
 insist("尚未录入" not in sources["ch03-background-b.tex"],
        "Chapter 3 has stale incomplete-translation metadata")
 has("ch03-limits.tex", r"\sqrt[3]{x}", r"\delta=\varepsilon^3",
