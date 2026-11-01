@@ -48,7 +48,7 @@ def main():
     # Chapter 4 Q16(b) Re(z^5) and harmonic coefficient values.
     for x,y in ((.2,.3),(-1.,2.)):
         close("4.5(16b) Re(z^5)",
-              (x+1j*y)**5 .real if False else ((x+1j*y)**5).real,
+              ((x+1j*y)**5).real,
               x**5-10*x**3*y*y+5*x*y**4)
     # Chapter 4 Q18: difference quotient along 0 and pi/4.
     def ratio(theta):
