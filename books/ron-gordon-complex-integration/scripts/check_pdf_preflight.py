@@ -2,7 +2,7 @@
 """Publication preflight for the compiled Ron Gordon Chinese translation.
 
 Usage: python3 scripts/check_pdf_preflight.py main.pdf [main.log]
-Requires Poppler's pdfinfo, pdffonts, pdftotext (installed in GitHub Actions).
+Requires Poppler's pdfinfo, pdffonts, pdftotext, pdftohtml (installed in GitHub Actions).
 This tests *actual PDF output*, unlike source-only check_sources.py.
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from pdf_formula_links import check_clickable_equations
 
 
 def run(*args: str) -> str:
@@ -201,6 +202,43 @@ def main() -> int:
         ]
         if invalid:
             errors.append(f"invalid formula label or PDF destination: {invalid[:10]}")
+
+    # P6: verify *actual clickable PDF annotations*, not merely named
+    # destinations or the LaTeX .aux labels. Poppler pdftohtml preserves
+    # link text and the physical destination page in its XML output.
+    chapter_dir = Path(__file__).resolve().parents[1] / "chapters"
+    source_refs = [
+        number
+        for chapter in sorted(chapter_dir.glob("*.tex"))
+        for number in re.findall(
+            r"\\eqref\{eq:([1-6]\.\d+)\}",
+            re.sub(
+                r"(?<!\\)%[^\n]*", "",
+                chapter.read_text(encoding="utf-8"),
+            ),
+        )
+    ]
+    if len(source_refs) < 90:
+        errors.append(
+            f"missing clickable equation citations in source: "
+            f"{len(source_refs)} (minimum 90)"
+        )
+    if aux.is_file():
+        try:
+            link_xml = run("pdftohtml", "-xml", "-hidden", "-stdout", str(pdf))
+            link_errors, verified = check_clickable_equations(
+                source_refs,
+                aux.read_text(encoding="utf-8", errors="replace"),
+                destinations,
+                link_xml,
+            )
+            errors.extend(link_errors)
+            print(
+                f"PDF clickable equation references: "
+                f"{verified}/{len(source_refs)} verified destinations"
+            )
+        except (RuntimeError, ValueError, OSError) as exc:
+            errors.append(f"actual PDF clickable-reference inspection failed: {exc}")
 
     font_report = run("pdffonts", str(pdf))
     # Poppler lines end with columns: emb, sub, uni, object ID, generation.
