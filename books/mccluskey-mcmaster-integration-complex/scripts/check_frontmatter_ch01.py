@@ -81,6 +81,8 @@ contains_all(main, [
     "2021949554", "978-0-19-284607-5", "978-0-19-284643-3",
     "10.1093/oso/9780192846075.001.0001",
     "Fedor Selivanov/Shutterstock.com", r"\textcopyright",
+    r"\mbox{Aisling McCluskey}",
+    "A Primer on Complex Analysis}," + "\\\\" + "\n" + r"\mbox{Aisling McCluskey}",
     "CPI Group (UK) Ltd", "CR0 4YY", "注册商标",
     "经授权的复制权管理机构", "任何后续取得者附加相同限制",
     "不对被引第三方网站上的材料承担责任",
