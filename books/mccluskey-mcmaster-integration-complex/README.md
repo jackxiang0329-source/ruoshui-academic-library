@@ -82,7 +82,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - [§10.6 习题1–9：精确积分、复积分与收敛性](qc-ch10-exercises-01-09.md)
 - [§10.6 习题10–18：主值、多奇点、矩形及扇形积分](qc-ch10-exercises-10-18.md)
 
-两文件均基于原PDF第262–264页逐题核查，为**独立数学质检解答**，不属于原著自带答案或已获正式勘误。新建 \`scripts/check_ch10_math.py\` 并加入GitHub Actions，在整书XeLaTeX之前复核关键数值和留数。第17题的原书围道凹口仍需逐图终审；第2–4章习题及全书出版级逐句、逐式、逐图审查尚待完成。
+两文件均基于原PDF第262–264页逐题核查，为**独立数学质检解答**，不属于原著自带答案或已获正式勘误。新建 \`scripts/check_ch10_math.py\` 并加入GitHub Actions，在整书XeLaTeX之前复核关键数值和留数。第17题的原书凹口矩形围道已完成独立重建证明；原配图仍需逐元素终审。第2–4章习题及全书出版级逐句、逐式、逐图审查尚待完成。
 
 ## 数学质检覆盖总账（2026-11-01）
 
@@ -105,3 +105,8 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 已开始对[127题首轮质检总账](exercise-qc-ledger.md)进行二次独立核验。[第一组复审记录](qc-second-pass-2026-11-01-round01.md)包含三项证明方法修复（第2章第6题尖锐模长、第4章第19题数列法和第22题非循环主对数证明）及第7–10章**26项独立精确留数**。这不表示全127道题完成二审。
 
 新增scripts/check_second_pass_math.py，利用标准Python直接验证独立围道数值积分和复极限，CI脚本只作为有界回归检查，不替代解析证明或原书逐页校对。
+
+
+## 第10章第二轮独立复审（2026-11-01）
+
+[第10章§10.6全部18道习题第二轮复审](qc-second-review-ch10.md)。本轮补严第14题倒数换元时对称挖孔端点差为O(ε)的证明，并已按原题矩形凹口完整重建第17题围道，确认向下顺时针半圆的贡献为−π²/2。新增第二轮回归检查已纳入GitHub Actions；这不代表其他章节127题全部通过二审。
