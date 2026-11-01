@@ -34,6 +34,13 @@ for a,b in [("3","2"),("1","2"),("2","2"),("0","2"),
  expected=2*mp.pi/abs(mp.mpf(b))*mp.log(abs(mp.mpf(a))+abs(mp.mpf(b)))
  close(v,expected)
 
+# Exceptional b=0: the unified formula is undefined, but |a|=1
+# gives a genuinely convergent integral with value 2*pi.
+special=2*mp.quad(lambda x:mp.log1p(x*x)/(x*x),[0,1,mp.inf])
+close(special,2*mp.pi)
+assert "|a|=1" in P[2]
+assert "2\pi" in P[2]
+
 # Two independent definite integrations check the exact printed (2.64).
 for a,b,eps in [("0.7","2","0.1"),("1","2","0.01"),
                 ("0.8","1.2","0.03")]:
