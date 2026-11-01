@@ -57,6 +57,36 @@ for m in range(6):
     }
     assert Q[m] == independent, (m, Q[m], independent)
 
+# Nontrivial independent numerical verification: f(x)=1/(1+x^3).
+# Compute every I_m (m=0..5) three ways:
+#   (1) residue formula using the formal Q_m coefficients above,
+#   (2) Mellin derivative pi/3*csc(pi*(1+s)/3),
+#   (3) direct real-axis log-moment quadrature.
+import mpmath as mp
+
+mp.mp.dps = 65
+pi = mp.pi
+roots = [mp.exp(1j*pi/3), mp.exp(1j*pi), mp.exp(5j*pi/3)]
+logs = [1j*pi/3, 1j*pi, 5j*pi/3]
+t = 2j*pi
+for m in range(6):
+    residue_sum = mp.fsum(
+        1/(3*z*z) * mp.fsum(
+            mp.mpf(c.numerator)/c.denominator * ell**a * t**b
+            for (a, b), c in Q[m].items()
+        ) for z, ell in zip(roots, logs)
+    )
+    from_residues = -residue_sum/(m+1)
+    from_mellin = mp.diff(
+        lambda s: pi/3*mp.csc(pi*(s+1)/3), 0, m
+    )
+    direct = mp.quad(
+        lambda x: mp.log(x)**m/(1+x**3),
+        [0, 1, 3, 20, mp.inf],
+    )
+    assert abs(from_residues-from_mellin) < mp.mpf("1e-55"), m
+    assert abs(from_residues-direct) < mp.mpf("1e-55"), m
+
 # Verify polynomial coefficients remain protected in the actual TeX chapter.
 root = Path(__file__).resolve().parents[1]
 chapter = root/"chapters/ch03-problems.tex"
