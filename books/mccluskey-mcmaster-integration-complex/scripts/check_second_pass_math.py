@@ -37,7 +37,18 @@ def verify():
     audit=(BASE/"qc-second-pass-2026-11-01-round01.md").read_text()
     if "43\\le|z^2-z+1|\\le73" not in qc2:
         raise AssertionError("Sharp Chapter 2 Q6 proof missing")
-    if "任取复数列" not in qc4 or "无需预先假定" not in qc4:
+    # Verify mathematical structure, not a specific translator's wording:
+    # concurrent editorial revisions may write either "任取" or "设任意".
+    sequence_proof = (
+        ("z_n" in qc4 and "w_n" in qc4)
+        and "w_n^4-w_n^2+1" in qc4
+        and ("任取复数列" in qc4 or "设任意序列" in qc4)
+    )
+    logarithm_proof = (
+        ("e^{w(h)}" in qc4 or "e^{W(h)}" in qc4)
+        and "无需预先假定" in qc4
+    )
+    if not sequence_proof or not logarithm_proof:
         raise AssertionError("Sequential proof or noncircular log proof missing")
     if "26项" not in audit:
         raise AssertionError("Second-pass audit index not found")
