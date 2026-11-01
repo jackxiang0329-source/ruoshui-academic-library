@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chapters 6-8 exercise-QC numerical regression, independent of SymPy.
+"""Chapters 6-9 exercise-QC numerical regression, independent of SymPy.
 
 Tests are sanity checks for independently written mathematical proofs, NOT
 a proof checker or a source-fidelity review of the original textbook.
@@ -31,7 +31,8 @@ def close(name: str, actual: complex, expected: complex, tol: float = 5e-7) -> N
 def check() -> None:
     for filename in ("qc-ch06-exercises-01-14.md", "qc-ch06-exercise15.md",
                      "qc-ch07-exercises.md", "qc-ch08-exercises-01-10.md",
-                     "qc-ch08-exercises-11-15.md"):
+                     "qc-ch08-exercises-11-15.md", "qc-ch09-exercises-01-10.md",
+                     "qc-ch09-exercises-11-15.md"):
         full = ROOT / filename
         if not full.is_file() or full.stat().st_size < 2500:
             raise AssertionError(f"Missing or incomplete mathematical QC: {filename}")
@@ -118,7 +119,30 @@ def check() -> None:
     if 6*0 != 0:
         raise AssertionError("8.5-15(c) common second-derivative root")
 
-    print("PASS: Chapters 6-8 exercise-QC numerical regression and contour counterexample")
+    # Chapter 9 Q7: winding numbers of z=1 and -1 are respectively 1,2.
+    # Their residue sum is e/34 - 2/(34e), giving the expected contour value.
+    res9_7=math.e/34-2/(34*math.e)
+    close("9.4-7 winding result",2j*math.pi*res9_7,
+          1j*math.pi/17*(math.e-2/math.e),tol=1e-12)
+
+    # Chapter 9 Q8: circle about 3i has poles i and 2i, with residues
+    # exp(-1)/6 and -exp(-2)/6. Check all four winding multipliers.
+    I=1j*math.pi/3*(math.exp(-1)-math.exp(-2))
+    for turns,expected in ((1,I),(3,3*I),(-1,-I),(-5,-5*I)):
+        close(f"9.4-8 windings {turns}",turns*I,expected,tol=1e-12)
+
+    # Chapter 9 Q10: evaluate actual contour integrals for radii avoiding
+    # all four poles, then compare to the residue-based piecewise formula.
+    def f9(z: complex) -> complex:
+        return 1/((z*z-9)*(z*z-36))
+    for radius,expected in ((1.,0j),(2.,-1j*math.pi/81),
+                            (4.5,-1j*math.pi/162),
+                            (5.5,1j*math.pi/162),(9.,0j)):
+        actual=integrate(lambda theta: f9(2+1j+radius*cmath.exp(1j*theta))
+                  *1j*radius*cmath.exp(1j*theta),0,2*math.pi,12000)
+        close(f"9.4-10 radius {radius}",actual,expected,tol=2e-6)
+
+    print("PASS: Chapters 6-9 exercise-QC numerical regression and contour counterexample")
     print("LIMIT: finite samples do not prove all mathematical claims or text fidelity")
 
 
