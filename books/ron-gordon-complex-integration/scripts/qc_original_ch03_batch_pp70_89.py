@@ -80,6 +80,62 @@ for val in ("0.2","0.5","1.0","1.3"):
     rhs97=mp.pi/(2*rt)*z0**alpha*mp.sin(mp.pi*alpha)-8*mp.sin(mp.pi*alpha/2)**2*principal
     almost(lhs97,rhs97,tol="1e-25")
 
+# Check every junction of the exact TikZ geometry in Figs 3.1--3.3.
+# Coordinates are the parameters printed in those three source figures;
+# arc endpoints are generated from their actual start and end angles.
+def tip(center,radius,angle):
+    return complex(center,0)+radius*complex(math.cos(angle),math.sin(angle))
+
+def joints(segments):
+    for i,(begin,end) in enumerate(segments):
+        next_begin=segments[(i+1)%len(segments)][0]
+        assert abs(end-next_begin)<1e-13,(i,end,next_begin)
+
+def circle_geom(y,outer,inner,pole=None,negative=False):
+    O=math.sqrt(outer*outer-y*y)
+    I=math.sqrt(inner*inner-y*y)
+    eta=math.asin(y/outer)
+    delta=math.asin(y/inner)
+    if pole is None:
+        joints([
+          (complex(I,y),complex(O,y)),
+          (tip(0,outer,eta),tip(0,outer,2*math.pi-eta)),
+          (complex(O,-y),complex(I,-y)),
+          (tip(0,inner,-delta),tip(0,inner,-2*math.pi+delta))
+        ])
+        return
+    pc,pr=pole
+    D=math.sqrt(pr*pr-y*y)
+    phi=math.asin(y/pr)
+    if not negative:
+        pieces=[
+          (tip(0,outer,eta),tip(0,outer,2*math.pi-eta)),
+          (complex(O,-y),complex(pc+D,-y)),
+          (tip(pc,pr,-phi),tip(pc,pr,-math.pi+phi)),
+          (complex(pc-D,-y),complex(I,-y)),
+          (tip(0,inner,-delta),tip(0,inner,-2*math.pi+delta)),
+          (complex(I,y),complex(pc-D,y)),
+          (tip(pc,pr,math.pi-phi),tip(pc,pr,phi)),
+          (complex(pc+D,y),complex(O,y))
+        ]
+    else:
+        pieces=[
+          (tip(0,outer,math.pi+eta),tip(0,outer,3*math.pi-eta)),
+          (complex(-O,y),complex(-pc-D,y)),
+          (tip(-pc,pr,math.pi-phi),tip(-pc,pr,phi)),
+          (complex(-pc+D,y),complex(-I,y)),
+          (tip(0,inner,math.pi-delta),tip(0,inner,-math.pi+delta)),
+          (complex(-I,-y),complex(-pc+D,-y)),
+          (tip(-pc,pr,-phi),tip(-pc,pr,-math.pi+phi)),
+          (complex(-pc-D,-y),complex(-O,-y))
+        ]
+    joints(pieces)
+    assert I<pc-D and pc+D<O
+
+circle_geom(.038,2.22,.30)
+circle_geom(.035,1.,.13,pole=(.52,.11))
+circle_geom(.035,1.,.13,pole=(.52,.11),negative=True)
+
 # pp88--89, (3.121).  Also independently check the combined result.
 lhs=mp.quad(lambda x:x*mp.cos(x)/(1+mp.sin(x)**2),[0,mp.pi])
 almost(lhs,mp.log(rt+1)**2-mp.pi**2/4)
@@ -118,5 +174,5 @@ if not NUMERIC_ONLY:
                  "figures/ch03-unit-negative.tex"):
         fig=(ROOT/file).read_text(encoding="utf-8")
         assert "sqrt(" in fig and r"\draw[" in fig,file
-print("PASS PDF70-89: 97 numbered equations, keyhole polynomials, "
+print("PASS PDF70-89: 97 numbered equations, 20 TikZ junctions, keyhole polynomials, "
       "semicircle final value, unit-circle pole signs, PV and dilogarithm result")
