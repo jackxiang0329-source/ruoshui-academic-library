@@ -10,6 +10,7 @@ check:
 	python3 scripts/qc_original_ch01_2d.py
 	python3 scripts/qc_original_ch01_analytic.py
 	python3 scripts/qc_original_ch02_pole_limits.py
+	python3 scripts/qc_original_ch02_residue_branch.py
 
 clean:
 	rm -f main.aux main.log main.out main.toc main.synctex.gz
