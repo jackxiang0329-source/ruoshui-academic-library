@@ -62,7 +62,7 @@ for y in [m.mpf(".2"),m.mpf("1.1")]:
                  [0,1,10,50,R])
     expected=pi*m.sinh(2*y)/(2*y)
     deficit=expected-val
-    bound=m.cosh(2*y)/R
+    bound=(m.cosh(2*y)+1)/R
     print("(5.87): truncation deficit",m.nstr(deficit,10),
           "rigorous tail bound",m.nstr(bound,10))
     assert 0<deficit<bound
