@@ -194,3 +194,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第10章原版插图终校增量及跨章索引复查
 
 [第10章原PDF图示、数学积分和160次索引跳转专项质检](qc-ch10-diagram-source-index-20261101.md)已入库：§10.1三幅直角三角形补有向角/正边长/半角奇点说明，§10.2两幅上半圆围道修补底边与圆弧接口、方向箭头和图签压线。两幅局部图在真实XeLaTeX/PNG第二次渲染中确认清晰。新增[带符号三角恒等式检查](scripts/check_ch10_trigonometric_geometry.py)、[两幅闭围道图和留数检查](scripts/check_ch10_semicircle_figures.py)，均进入GitHub Actions和离线整本检查。`scripts/check_backmatter.py`进一步从52个章文件重建11章60节编号，核对中文版主题索引160次跳转没有悬空引用。**整书新版PDF真实复编与全图人工终审仍需完成。**
+
+
+### 2026-11-01 第6章路径原图、星形域与离线质检完整性
+
+- [第6章原PDF129–137页数学与图形专项审校](qc-ch06-paths-star-source-20261101.md)：精确说明印刷页119折线路径自交点$2/5+8i/5$、参数差异；将连通与道路连通的术语限定补入译者脚注；按原书页123图把星形域的$w$由星心右上改为左上，局部standalone+XeLaTeX真实编译和PNG目视验证。
+- 新增[精确自交、多边形核、单位圆时间重参数化检查](scripts/check_ch06_paths_star_geometry.py)，纳入GitHub Actions与[备用完整构建](scripts/build_and_verify_offline.sh)。本轮逐一核查离线构建清单23份Python源文件均在私有GitHub存在，但**脚本路径可读≠脚本均已执行成功≠最新整书PDF已通过验收**。
