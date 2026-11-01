@@ -74,9 +74,10 @@ def main():
     # Keep the exact source distinctions from being silently regressed.
     q6text=(ROOT/"qc-ch04-exercises-01-10.md").read_text(encoding="utf-8")
     q21text=(ROOT/"qc-ch04-exercises-11-22.md").read_text(encoding="utf-8")
-    if "cos(iz)=\\\\cosh z" not in q6text:
+    q6_heading=next((line for line in q6text.splitlines() if line.startswith("## 6.")), "")
+    if "cos(iz)" not in q6_heading or "cosh z" not in q6_heading:
         raise AssertionError("4.5 Q6 must preserve the printed cos(i z)")
-    if "z^2+5z+29" not in q21text or "5\\\\bar z" in q21text:
+    if "z^2+5z+29" not in q21text or ("5"+chr(92)+"bar z") in q21text:
         raise AssertionError("4.5 Q21 must preserve the printed 5z")
     print("PASS Chapter 3-4 exercise numerical/algebraic regressions")
     print("LIMIT: mathematical proofs, source fidelity and full PDFs require separate review")
