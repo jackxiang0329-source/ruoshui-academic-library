@@ -43,3 +43,10 @@
 ## 5. 验收边界和下一断点
 
 本轮关注原著三个节号之间的**参数端点与证明前提一致性**，并非宣称第8、11章所有文字、原始插图已完成逐行终验。中文版全册11章及此前127道原编号章末习题的质检记录继续有效。新增的源码回归与手工数学验证不能代替最新HEAD完整XeLaTeX、最新双索引、字体嵌入和逐页图形排印验收。下一步应继续从原版逐页核验相邻§8.2、§11.3证明断点及后续数学图示，并独立处理GitHub Actions在runner启动前失败的构建问题。
+
+
+## 6. 最新本地XeLaTeX局部排版与参考书目校勘
+
+- 另查英文原PDF第280页“Suggestions for further or supplementary reading”第10项，确印 `Rudin, R. Real and Complex Analysis ... (1985)`。由 WorldCat OCLC 13093736、Google Books（McGraw-Hill第3版）核准实际作者为 **Walter Rudin**。已在`backmatter/further-reading.tex`更正为 **Rudin, W.**，以带来源的译者脚注保留原印错误。1985年份及系列未核定具体版本，未默改；13项推荐书目行数及`check_backmatter.py`原有双索引结构不变。
+- 用本地真实XeLaTeX编译一个独立`ctexart` A4单页：包含本轮§8.2.1、§11.3.11与§11.3.15关键中文版公式和中文脚注，以及经作者更正的Rudin参考书目条目。第一次直接编译成功；`pdfinfo`确认单页A4（595.28×841.89pt），`pdffonts`确认CJK Fandol及Latin/数学字体均实际嵌入。进一步导出PNG并人工查看，文本、行内公式、三条脚注均可辨认，未发现重叠或超出页界。
+- 这只证明**复写的代表性片段**本地TeX语法和版面能够工作；本批正式GitHub整书TeX最新HEAD与全书11章并未在当前环境完整编译、PDF未通过全页验收。这一证据界限在进度档及总质量档保持一致。
