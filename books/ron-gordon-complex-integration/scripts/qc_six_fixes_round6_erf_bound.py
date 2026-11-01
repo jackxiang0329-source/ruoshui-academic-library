@@ -83,6 +83,29 @@ for N in (12, 16, 20):
             N, x, y, error, poisson_upper, tail_upper
         )
 
+# Concrete counterexample to the original blanket 5e-17 absolute-error
+# claim. At x=0 use the continuous limit of (5.125), not 0/0.
+y = mp.mpf(3)
+N = 30
+approx_axis = 1j/mp.pi * (
+    y + 2*mp.fsum(
+        mp.exp(-mp.mpf(n)**2/4)*mp.sinh(n*y)/n
+        for n in range(1, N + 1)
+    )
+)
+observed_error = abs(mp.erf(3j)-approx_axis)
+first_tail_n = N + 1
+rho = mp.exp(y-(2*first_tail_n+1)/4)
+tail_upper = mp.exp(
+    -first_tail_n**2/4+first_tail_n*y
+)/(mp.pi*first_tail_n*(1-rho))
+assert tail_upper < mp.mpf("1.16e-66")
+assert observed_error-tail_upper > mp.mpf("5e-17")
+assert abs(observed_error-mp.mpf("3.9577450810861160886e-15")) < mp.mpf("1e-30")
+print("z=3i:", mp.nstr(observed_error, 24),
+      "tail<", mp.nstr(tail_upper, 7),
+      "refutes source's old uniform 5e-17 bound")
+
 root = Path(__file__).resolve().parents[1]
 source = root/"chapters/ch05-05-complex-erf-laplace-intro.tex"
 if source.is_file():
@@ -92,6 +115,7 @@ if source.is_file():
         r"\frac{2e^{-4\pi^2}}{1-e^{-12\pi^2}}",
         r"\int_0^{|y|}e^{u^2}",
         r"T_N(x,y)", r"2N+3",
+        r"3.9577450810861",
         "有限项计算还需",
     ):
         assert required in doc, required
