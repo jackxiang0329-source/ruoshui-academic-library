@@ -542,3 +542,11 @@
 
 - [Build changed physics books #41295821027](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295821027) 在本轮第7章源码修复及两种图形/数学回归接入后，仍显示`discover: failure, steps=0`，`build: skipped`。同样的状态见[41295798553](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295798553)。所以**GitHub未实际执行回归或XeLaTeX**，不能把流程红灯等同新版TeX或图示出错。
 - 两幅单独抽出的第7章图在本地XeLaTeX真实编译通过，且第二次PNG目检确认外边界逆时针箭头；此为部分Q3局部证据，不代表全书Q5/Q6。最新完整PDF需获得真实构建与完整逐页校样后方可验收。
+
+
+### 2026-11-01 第10章三角恒等式原图、两幅无穷半圆与全部索引引用复核
+
+- **Q1/Q2：**原PDF214–216页三幅参数示意核对、原PDF227/231页闭半圆原图核对；译者已说明$a,b$及$1-t^2,2t$只在非负时能直观看成普通边长。独立复算§10.1三项原题结果$\pi\sqrt3/9,\pi/6,\pi/6$以及§10.2两组留数与普通反常积分$17\pi/6$、$12\pi$，详细范围在[专项质检](qc-ch10-diagram-source-index-20261101.md)。
+- **Q3实际视觉：**两个中文半圆轮廓原有实轴与弧间0.1、0.2绘图单位的间隙，已补齐；第二图内$\gamma_K$标签从压线处移入空白区。使用本地独立`standalone`+XeLaTeX及PNG连续两次实编/目视，第二次确认闭合、箭头与图签可读；并不代表整书实际编译通过。
+- **回归：**新增`check_ch10_trigonometric_geometry.py`、`check_ch10_semicircle_figures.py`并接入线上工作流与离线脚本；`check_backmatter.py`新增索引目标存在性检查。现有52章文件模块、11章60个编号节、160个索引引用均实际从GitHub回读，没有悬空目标。
+- **Q4/Q5/Q6：**文字补条件与原作者原文作了译者注区分；**新版整书XeLaTeX、PDF全部页、嵌入字体、目录及双索引的最终输出仍未验收。**
