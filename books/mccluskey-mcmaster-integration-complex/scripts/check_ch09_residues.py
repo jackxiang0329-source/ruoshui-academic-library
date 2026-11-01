@@ -28,6 +28,21 @@ for marker in (r"\frac1{2\pi i}",r"\sum_{n=-\infty}^{\infty}",
 check(r"M\varepsilon^m" in part2, "removable singularity bound")
 check(r"\frac1{2\pi i}\int_K f(z)" in resid,
       "residue contour coefficient missing 1/(2pi i)")
+
+# §9.3.3 is a complex-variable limit. Its updated Taylor-based proof
+# avoids invoking the real-variable l'Hopital theorem without extension.
+for marker in (
+    r"\sin z-z\cos z=\frac{z^3}{3}+O(z^5)",
+    r"\frac{2z}{3}+O(z^3)\longrightarrow0",
+    "避免将实变量洛必达法则未经说明直接推广到复变量",
+):
+    check(marker in resid, "9.3.3 rigorous complex Taylor limit lost: "+marker)
+for z in (.05+.01j, .11+.07j, .2j, .3+.1j):
+    ratio=2*(cmath.sin(z)-z*cmath.cos(z))/(z*cmath.sin(z))
+    # Asymptotics: ratio = 2z/3 + O(z^3), not just a real-axis limit.
+    check(abs(ratio-2*z/3)<.06*abs(z)**3,
+          f"9.3.3 complex asymptotic expansion failed at z={z}")
+
 for marker in (r"-\frac1{24}",r"\operatorname{Res}(e^{1/z},0)=1",
                r"\frac i2",r"-\frac i2",r"-1/120",
                r"\frac e{54}"):
