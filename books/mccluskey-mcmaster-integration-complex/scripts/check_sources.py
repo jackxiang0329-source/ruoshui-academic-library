@@ -131,8 +131,33 @@ def main() -> int:
                 labels[value] = path
         refs.extend((path, m.group(1)) for m in REF.finditer(s))
     for path, value in refs:
+        # A macro definition such as \\hyperref[idxsec:#1]{\\pageref*{idxsec:#1}}
+        # contains a TeX parameter, not a literal cross-reference.
+        if "#" in value:
+            continue
         if value not in labels:
             problems.append(f"{path.name}: undefined reference {value}")
+    # Auto-labelled section destinations are created at TeX run time by
+    # the main.tex wrapper. Verify every index target against actual
+    # numbered section commands in source order, rather than rejecting
+    # macro parameter placeholders as undefined labels.
+    order = INPUT.findall(main_body) if (main_body := files.get(ROOT / "main.tex", "")) else []
+    chapter = section = 0
+    destinations = set()
+    for name in order:
+        source_path = ROOT / (name if name.endswith(".tex") else name + ".tex")
+        body = files.get(source_path, "")
+        for m in re.finditer(r"\\(?:chapter|section)\s*\{", body):
+            if body[m.start():].startswith(r"\chapter"):
+                chapter += 1
+                section = 0
+            else:
+                section += 1
+                destinations.add(f"{chapter}.{section}")
+    chinese_index = files.get(ROOT / "backmatter/index-chinese-pages.tex", "")
+    for dest in re.findall(r"\\idxpage\{([0-9]+\.[0-9]+)\}", chinese_index):
+        if dest not in destinations:
+            problems.append(f"Chinese index target idxsec:{dest} has no corresponding section")
     main_body = files.get(ROOT / "main.tex", "")
     if main_body.count(r"\documentclass") != 1 or main_body.count(r"\end{document}") != 1:
         problems.append("main.tex needs exactly one documentclass and end{document}")
