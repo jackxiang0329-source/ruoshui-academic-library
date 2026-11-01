@@ -570,7 +570,8 @@ def main() -> int:
         erf_src = erf_path.read_text(encoding="utf-8")
         for required in (
             r"E_{1/2}", r"\frac{2e^{-4\pi^2}}{1-e^{-12\pi^2}}",
-            r"\int_0^{|y|}e^{u^2}", "有限项计算还需",
+            r"\int_0^{|y|}e^{u^2}", r"T_N(x,y)",
+            r"(2N+3)/4", r"3.9577450810861",
         ):
             if required not in erf_src:
                 errors.append(f"QC6 (5.125) certified bound missing: {required}")
