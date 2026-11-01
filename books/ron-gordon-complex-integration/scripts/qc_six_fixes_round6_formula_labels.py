@@ -29,6 +29,7 @@ def audit() -> tuple[int, int]:
     labels: set[str] = set()
     references: set[str] = set()
     displays = 0
+    reference_uses = 0
     kinds = {"equation": 0, "align": 0}
     for path in files:
         source = strip_comments(path.read_text(encoding="utf-8"))
@@ -53,9 +54,14 @@ def audit() -> tuple[int, int]:
         assert len(TAG.findall(source)) == len(LABEL.findall(source)) == len(
             list(BLOCK.finditer(source))
         ), f"{path.name}: tag/label outside display environment"
+        eqrefs = EQREF.findall(source)
+        reference_uses += len(eqrefs)
         references.update(
-            f"eq:{chapter}.{index}" for chapter, index in EQREF.findall(source)
+            f"eq:{chapter}.{index}" for chapter, index in eqrefs
         )
+        # Explicit citations in prose must not remain plain, non-clickable text.
+        unlinked = re.findall(r"式\s*\(([1-6])\.(\d+)\)", source)
+        assert not unlinked, (path.name, unlinked[:12])
     assert displays == 949, displays
     assert kinds == {"equation": 946, "align": 3}, kinds
     for chapter, count in COUNTS.items():
@@ -63,6 +69,7 @@ def audit() -> tuple[int, int]:
             chapter, len(numbers[chapter]), count
         )
     assert references <= labels, sorted(references - labels)
+    assert reference_uses >= 90, f"only {reference_uses} clickable formula references"
     return displays, len(references)
 
 
