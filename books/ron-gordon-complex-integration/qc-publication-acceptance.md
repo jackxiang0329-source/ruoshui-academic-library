@@ -176,3 +176,12 @@ P1（255页逐句翻译核校）：未通过；P2（全949式严格逐一审查�
 **双轮XeLaTeX真实规模小样：** 同类ctexbook、hyperref和A4版心生成949式及90处 \eqref 的39页测试PDF，第二轮无未定义引用或Overfull；生成的 aux 有949条唯一公式label，真实pdfinfo有949个AMS/946个equation目标，PyMuPDF检查90个内部GoTo跳转且目标全部存在。这是**合成测试PDF**而非正式152页中文译书。既有PDF检查现要求实际main.aux和PDF内目标一一对应（代码提交 e8fe8930），不只验目标数。
 
 **出版状态：P5/P6仍未通过。** 近期GitHub Actions在Runner领取任务前即失败（discover为0执行步骤），本地github.com DNS也不可达，无法取得以最新949标签/90引用源码完整编译的正式中文书稿。因此实际成书的全部内链点击、历史8处溢出、嵌入字体、目录、页码、36图及逐页视觉仍需取得新版PDF后再核；P1–P4的全量终审及P7授权亦未闭环。绝不能把39页小样或代码提交标作出版终验成功，旧八批历史记录未改。
+
+
+## 第6/6批：可点击公式引用的真实目标页核验（2026-11-01）
+
+**新的P6实质验收代码已写入，但正式成书P6仍未通过。** 949个公式在LaTeX有 \tag+\label、编译后aux有AMS目标，并不能证明90处 \eqref 实际生成了可点击PDF注释，更不能证明跳转目标物理页正确。本轮新建 scripts/pdf_formula_links.py，通过已编译aux和真实 pdfinfo -dests 映射每个被引用公式的目标物理页，再使用 pdftohtml -xml 直接检查真实PDF可点击链接文本以及跳转的目标页。该检查已接入 scripts/check_pdf_preflight.py（commit 5fd49aec6e76d7262f18231ccf8c740de3cd1050），并由 scripts/qc_six_fixes_round6_pdf_clicks.py 以错误页、错误公式号、无效aux目标、缺少注释四种反例防回归（提交4916126d、23284551）。
+
+**实际测试范围与结果：** 对之前真实XeLaTeX双轮编译的39页949式合成校样，复用全部90个源 \eqref、949个aux标签和Poppler的PDF XML，逐一实测90/90条公式链接均指向自身公式的物理页；对四种被破坏的XML/aux数据逐项拒绝。Poppler pdftohtml 已随workflow的poppler-utils安装，运行无需新增第三方Python包。该39页PDF是**链接机制校样**，不是实际152页完整译书。
+
+**当前验收状态：** P5最新完整全数学回归+双轮XeLaTeX未通过，P6最新正式成书所有公式实际跳转、旧版8处溢出、36图版面、字体及逐页视觉未通过，P1–P4全量终审与P7版权授权也尚未闭环。最近GitHub Actions discover=0步骤失败，无法取得新版完整正式PDF；绝不把小样测试或验收脚本变更标为出版成功。旧八批历史记录未改。
