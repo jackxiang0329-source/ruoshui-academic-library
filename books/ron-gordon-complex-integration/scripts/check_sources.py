@@ -609,6 +609,8 @@ def main() -> int:
             r"\phi_{xx}+\phi_{yy}=0",
             "习题 3.11(a) 完整留数解答",
             r"\frac{7\pi^3}{180}",
+            r"\frac{17\sqrt2\,\pi^5}{7560}",
+            r"\frac{\pi^3}{180\sqrt2}",
             "收敛性证明",
         ):
             if required not in contents:
