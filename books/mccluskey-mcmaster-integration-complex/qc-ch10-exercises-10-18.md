@@ -103,14 +103,18 @@ H(z)=\frac{z^3e^{iz}}{(z^2+4)^2}
 =\frac2{7}\operatorname{CPV}\int_0^\infty
 \frac{t^2}{1-t^4}\,dt.
 \]
-分母在 \(t=1\) 有简单零点。使用**对称挖孔**的经典公式
-\(\operatorname{CPV}\int_0^\infty t^{p-1}/(1-t^q)\,dt
-=(\pi/q)\cot(\pi p/q)\)（本题 \(p=3,q=4\)）得到
+分母在 \(t=1\) 有简单零点。可以**不依赖外部主值公式**：把 \(t>1\) 的积分作 \(u=1/t\) 换元，与 \(t<1\) 部分配对。原变量中对称挖孔和倒数换元所造成的截断端点差趋于零，于是
 \[
-\boxed{
-\operatorname{CPV}\int_{-\infty}^{\infty}\frac{x^2}{2401-x^4}\,dx
-=-\frac{\pi}{14}.
-}
+\begin{aligned}
+\operatorname{CPV}\int_0^\infty\frac{t^2}{1-t^4}\,dt
+&=\int_0^1\left(\frac{t^2}{1-t^4}-\frac{1}{1-t^4}\right)\,dt\\
+&=-\int_0^1\frac{dt}{1+t^2}=-\frac{\pi}{4}.
+\end{aligned}
+\]
+从而
+\[
+\boxed{\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{x^2}{2401-x^4}\,dx=-\frac{\pi}{14}.}
 \]
 这里必须在 \(x=-7\) 与 \(x=7\) **分别对称挖孔**；通常的反常积分在两处均发散。已经直接数值挖孔检查该精确值，约 \(-0.224399475256414\)。
 
