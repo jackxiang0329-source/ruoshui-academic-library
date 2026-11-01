@@ -12,6 +12,7 @@ check:
 	python3 scripts/qc_original_ch02_pole_limits.py
 	python3 scripts/qc_original_ch02_residue_branch.py
 	python3 scripts/qc_original_ch02_mixed_three_cases.py
+	python3 scripts/qc_original_ch02_problems.py
 
 clean:
 	rm -f main.aux main.log main.out main.toc main.synctex.gz
