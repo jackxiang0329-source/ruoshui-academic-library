@@ -37,7 +37,7 @@ for needle in (
 for needle in (
     "星形集",
     r"\fill(1.6,1.6)circle",
-    r"\draw[thick](1.6,1.6)--(2.7,2.6)",
+    r"\draw[thick](1.6,1.6)--(1.0,2.45)",
     r"\gamma_{w,z}(t)=(1-t)w+tz",
     r"\gamma(t),&a\le t\le b",
     r"\beta(t-b+c),&b\le t\le b+d-c",
@@ -72,11 +72,26 @@ poly = [
     (3.2,3.), (1.5,2.6), (.3,3.3), (.8,1.8),
 ]
 centre = (1.6,1.6)
-dest = (2.7,2.6)
+dest = (1.0,2.45)
 def signed_area(a):
     return sum(p[0]*q[1]-q[0]*p[1] for p,q in
                zip(a,a[1:]+a[:1]))/2
 check(signed_area(poly)>4.9,"6.5 polygon orientation or vertices changed")
+def contains(poly,point):
+    """Point-in-open-polygon test, no third-party library required."""
+    x,y=point
+    hit=False
+    for (x0,y0),(x1,y1) in zip(poly,poly[1:]+poly[:1]):
+        if (y0>y)!=(y1>y):
+            boundary=x0+(x1-x0)*(y-y0)/(y1-y0)
+            if x<boundary:
+                hit=not hit
+    return hit
+
+check(contains(poly,dest), "6.5 diagram w is not in star domain")
+check(dest[0]<centre[0] and dest[1]>centre[1],
+      "6.5 original figure places w to the upper left of z0")
+
 for a,b in zip(poly,poly[1:]+poly[:1]):
     det=(b[0]-a[0])*(centre[1]-a[1])-(b[1]-a[1])*(centre[0]-a[0])
     check(det>0.45, "6.5 proposed star centre left polygon kernel")
