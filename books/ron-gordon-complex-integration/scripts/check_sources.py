@@ -169,6 +169,19 @@ def main() -> int:
             errors.append(f"missing included Chapter 3 contour: {image_file}")
 
 
+
+    # Second-cycle Chapter 3 typography regression: the document class
+    # already prints "图 3.x" before \caption, so do not repeat it by hand.
+    for relative in ("figures/ch03-keyhole.tex",
+                     "figures/ch03-unit-positive.tex",
+                     "figures/ch03-unit-negative.tex"):
+        path = ROOT / relative
+        if path not in visited:
+            errors.append(f"missing original Chapter 3 diagram: {relative}")
+        elif re.search(r"\\caption\{图\s*3\.[123](?:\s|\\quad|[：:])",
+                       path.read_text(encoding="utf-8")):
+            errors.append(f"duplicate manual Chapter 3 figure number: {relative}")
+
     chapter_four_tags: list[int] = []
     for path in chapters:
         src = uncomment(path.read_text(encoding="utf-8"))
