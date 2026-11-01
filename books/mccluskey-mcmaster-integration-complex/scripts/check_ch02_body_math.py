@@ -35,6 +35,18 @@ for text, count, label in (
     check(num == count, f"Expected {count} subsections in {label}, found {num}")
 
 check("尚未录入" not in ch21, "Obsolete 'untranslated' notice in 2.1")
+check("判别式为零的边界情况" in ch21
+      and r"$b^2-4ac=0$" in ch21
+      and r"$x=-b/(2a)$" in ch21,
+      "2.1 original quadratic formula overlooked zero discriminant")
+for token in (
+    "(-9.0,-2.7) rectangle (7.0,7.9)",
+    "(-20,-3.9) rectangle (8.5,24)",
+    r"\node[above left,font=\scriptsize] at (B)",
+    r"\node[below right,font=\scriptsize] at (A)",
+):
+    check(token in ch21, "2.1 math picture label/viewport regression: " + token)
+
 check("译者注：这里讨论辐角及非退化相似三角形时须有" in ch22,
       "Missing nonzero-argument restriction")
 check("$z\\ne0$ 且 $w\\ne0$" in ch22,
