@@ -120,4 +120,25 @@ for (x,y),(u,v) in zip(g3,g3[1:]+g3[:1]):
     assert_ok(orientation*cross>=-1e-10,
               "proposed G3 star center outside polygon kernel")
 
-print("Chapter 7 seven panels, singularity, decomposition and star-domain geometry: PASS")
+# §7.6.1: the original version of the editable outer Bezier figure
+# had the arrow in the clockwise direction, contradicting its text and the
+# source print. Ensure the three Bezier segments now run anticlockwise.
+general=(ROOT / "chapters/ch07-general-integral.tex").read_text(encoding="utf-8")
+bezier_source=(r"\draw[very thick,->] (0,1)..controls (.1,-.4) and (2,-1)"
+               r"..(4,0)..controls (6,1) and (6,3.4)..(3.8,3.6)"
+               r"..controls (1,4) and (-.6,3)..cycle;")
+assert_ok(bezier_source in general,
+          "7.6.1 outer Cauchy contour arrow reversed to clockwise again")
+def cubic(p0,p1,p2,p3,t):
+    t1=1-t
+    return tuple(t1**3*p0[j]+3*t1*t1*t*p1[j]
+                 +3*t1*t*t*p2[j]+t**3*p3[j] for j in (0,1))
+curve=[
+    ((0,1),(.1,-.4),(2,-1),(4,0)),
+    ((4,0),(6,1),(6,3.4),(3.8,3.6)),
+    ((3.8,3.6),(1,4),(-.6,3),(0,1)),
+]
+sampled=[cubic(*seg,k/100) for seg in curve for k in range(100)]
+assert_ok(area(sampled)>18, "Cauchy shrink-contour picture not anticlockwise")
+
+print("Chapter 7 seven panels and Cauchy-integral Bezier, singularity, decomposition and star-domain geometry: PASS")
