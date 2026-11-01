@@ -215,3 +215,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第9章复极限严格证明及Python回归门禁升级
 
 [第9章§9.3.3数学证明与27项构建检查专项](qc-ch09-complex-limit-ci-preflight-20261101.md)：不再未经说明地将实变量洛必达法则用于复极限，改以复泰勒展开证明$\operatorname{Res}(\csc^2z,0)=0$；洛朗定理环域分割围道文字也明确为外弧逆时针、内弧顺时针。正式[第9章留数回归](scripts/check_ch09_residues.py)新增复数方向的渐近断言。[新增Python语法/CI-离线清单前置检查](scripts/check_qc_runner_manifest.py)已接入GitHub Actions和[备用离线全书构建](scripts/build_and_verify_offline.sh)。本轮实际验证远端27份前置脚本均存在、线上/离线检查项集合一致，局部证明XeLaTeX/A4/字体/PNG通过；**最新整书PDF尚无成功构建验收证据。**
+
+### 2026-11-01 第9章原书复域笔误核查
+
+英文原PDF第196页（印刷183页）将$e^{1/z}$的复正则域误写为$\mathbb R\setminus\{0\}$；中文版原已正确写$\C\setminus\{0\}$，本轮新增原页码译者勘误和`check_ch09_residues.py`四半径圆积分回归，数值均核对留数$1$，独立A4 XeLaTeX/字体/PNG目检通过。详见[原图与数学审校证据](qc-ch09-original-domain-20261101.md)，不将局部单页视为整本书最新版PDF验收。
