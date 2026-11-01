@@ -40,4 +40,7 @@ missing_link = xml.replace('<text><a href="book.html#5">1.2</a></text>', '')
 errors, count = check_clickable_equations(source, aux, report, missing_link)
 assert errors and count == 2, (errors, count)
 
-print("PASS QC6: formula link checks reject wrong page, number, aux target or missing click")
+errors, count = check_clickable_equations(source, aux, report, "<broken")
+assert errors and "malformed" in errors[0] and count == 0
+
+print("PASS QC6: actual PDF click checks reject wrong page, number, aux, missing link, malformed XML")
