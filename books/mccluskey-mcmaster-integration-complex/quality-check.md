@@ -623,3 +623,11 @@
 - [PDF构建运行41307760144](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41307760144)（对应本次新增长半径复圆积分回归的Python源码提交）依然是`discover: failure; steps=0`、`build: skipped`。**该次没有真正运行新增脚本、XeLaTeX或整书PDF构建。**同时其他目录工作流也在最初步骤前失败，根因尚未从日志中查明。
 - 当前容器实际提供`git`、`xelatex`、`latexmk`、`pdfinfo`与`pdffonts`。但直接尝试`git ls-remote https://github.com/jackxiang0329-source/ruoshui-physics-trans.git HEAD`返回`Could not resolve host: github.com`，因此**无法从这一容器直接把私有GitHub最新版全部文件镜像为本地整册工作树**，也不能以过去的局部A4编译代替最新整册。通过已连接GitHub工具的正式源码修订、勘误和回归程序已远程回读核实。
 - 本轮唯一实际完成的XeLaTeX/PDF是第9章`e^{1/z}`复域勘误一句、完整注释与级数公式的独立1页A4烟雾校样，字体嵌入及PNG目视通过；四个复圆半径的留数数值积分在本地真正运行。**仍未通过整册Q5/Q6终审。**
+
+### 2026-11-01 第10章18道题独立解析与真实7页XeLaTeX/数学双重抽检
+
+- **Q1原题对位：**逐题读取原著PDF262–264页§10.6共18题并核对中文版章节原题，新增`supplements/ch10-exercises-01-09-solutions.tex`和`ch10-exercises-10-18-solutions.tex`，前后9+9道，独立标注“译者补充（非原著答案）”，不插入原作者正文。
+- **Q2严格性：**包括全部题号的具体结果与推导，区分绝对收敛、条件收敛、实轴有限极点处的CPV；特别第12、15题采用对称两侧积分消掉极点，再与解析留数比较；第14题$\pm7$双极点；第13题恰为零；第16—18题分别以矩形围道、挖凹口和$30^\\circ$扇形严谨计算。
+- **实际独立计算：**第2—9题8项积分数值检查通过；第10—18题以复留数、实积分/傅里叶/高斯独立复算。第12题数值误差约$1.2\\times10^{-9}$、第15题约$2.5\\times10^{-8}$，第16—18题误差在$10^{-11}$以内。新增`check_ch10_exercise_supplement_01_09.py`与`check_ch10_exercise_supplement_10_18.py`已接入线上/离线构建前检查。
+- **Q3真实排版：**两套正式TeX源码在本地真实XeLaTeX编译，分别输出3页、4页A4，合计7页逐页PNG目测并检查`pdfinfo`、`pdffonts`和编译日志，无明显压线、漏字或超版；另将两套独立PDF合成7页带两条章节书签的交付预览版。**此非完整版11章XeLaTeX或全书出版级验收。**
+- **Q4/Q5/Q6：**新增解析均属于单独编辑性内容，原著18题源文件原封保留；[专项质量记录](qc-ch10-exercises-18-solutions-20261101.md)与[增补目录](supplements/README.md)有明确证据级别。全书当前仍只有11章初译与此前127道题双轮题面校对记录，未把新解答扩大计算为“所有127题均有解析”。
