@@ -129,6 +129,9 @@ bezier_source=(r"\draw[very thick,->] (0,1)..controls (.1,-.4) and (2,-1)"
                r"..controls (1,4) and (-.6,3)..cycle;")
 assert_ok(bezier_source in general,
           "7.6.1 outer Cauchy contour arrow reversed to clockwise again")
+assert_ok(r"\draw[very thick,->] (4.68,.45)..controls (4.78,.54)"
+          r" and (4.85,.62)..(4.92,.70);" in general,
+          "7.6.1 needs a visible outer anticlockwise arrow in PDF rendering")
 def cubic(p0,p1,p2,p3,t):
     t1=1-t
     return tuple(t1**3*p0[j]+3*t1*t1*t*p1[j]
