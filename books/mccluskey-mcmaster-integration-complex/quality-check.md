@@ -509,3 +509,10 @@
 - **Q1/Q2：**原PDF192–211页的§9.1–§9.3核心公式对位；[第9章专项档](qc-ch09-laurent-residues-20261101.md)独立核对§9.2.3九个留数、§9.3.5一个留数，统一使用$1/(2\pi i)$。§9.1.6可去奇点的有界假设必须覆盖足够小的穿孔邻域；中文译文保留。旧127道原编号题不重复算作新增。
 - **测试：**新增`scripts/check_ch09_residues.py`，十个独立圆周数值积分与解析值误差均小于10⁻⁷，在本轮独立Python环境通过；脚本和工作流已入库，**未取得真实GitHub runner执行及新版整书PDF的成功证据**。
 - **Q3/Q4/Q5/Q6：**全量原图、逐句行文、排版、字体和最新PDF的人工视觉/干净复编仍未完成，本专项不冒充出版终审。
+
+
+#### 2026-11-01 本次第3–9章审校后真实CI状态（最新核查）
+
+- [构建运行41293614174](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41293614174)：`discover`作业`failure`，`steps=[]`，`build`作业`skipped`，所以这次**根本没有进入新增第3–9章数学回归、XeLaTeX、PDF验收或附件上传**；不能把此结果误诊为某条TeX公式不合法。
+- [书目检查41293662621](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41293662621)：`catalog`作业为`failure`且无执行步骤，故也不能宣称书目脚本已运行。
+- 本轮全部新增源码、专项数学档、回归脚本、工作流声明均已在GitHub `main`回读确认，但**当前HEAD还没有通过实际整书复编和人工PDF逐页质检**。此前成功编译的198页PDF只作为历史快照/视觉基线，不能充当本轮新版成品。
