@@ -69,9 +69,8 @@ def check() -> None:
         raise AssertionError("6.7 Q3 original y/t typo must be disclosed in translation")
     if "不是OCR抽取错误" not in errata or "原 PDF 页图的实际印法" not in errata:
         raise AssertionError("6.7 Q3 source erratum must distinguish printed typo from OCR")
-    if "固定 \u005cs<1" not in q15text or "h'(1)\u005c\u22640" not in q15text:
+    if "固定任意实数 y" not in q15text or "左导数满足" not in q15text or "h'(1)" not in q15text:
         raise AssertionError("6.7 Q15(f) boundary derivative proof must be explicit")
-
     # Chapter 6 Q15(f): a finite deterministic sample of the star-hull
     # inequality, NOT a substitute for the complete mathematical proof.
     def g(y: float) -> float:
