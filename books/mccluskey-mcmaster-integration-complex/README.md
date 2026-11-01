@@ -178,3 +178,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第10–11章补证回归一致性检查
 
 - [第10–11章专项跨章数学复审](qc-ch10-ch11-cross-chapter-20261101.md)与[复核脚本](scripts/check_ch10_ch11_crosschapter.py)已提交。校验Beta积分、§10.5左右高斯衰减、§11.3尖峰面积及洛朗系数、§11.4光滑路径；独立数值和前期正确公式一致，新增步骤已接入工作流。最新PDF仍须等真实XeLaTeX构建并进行人工全页终校，历史198页产物不能代替本轮改动。
+
+
+### 2026-11-01 第7章围道图修正与离线检验同步
+
+- [第7章§7.4.3/§7.6.1原图几何专项](qc-ch07-star-diagram-20261101.md)：英文原PDF162–163页红色奇点$0$与灰色纵轴的图示错位已在七张中文版TikZ图中修正，补充逆时针方向箭头；§7.6.1外边界Bézier反向而不改轨迹。使用独立几何方法验证三分区$4+7+8=19$及绿色区域星形性。
+- [新增第7章源图几何回归](scripts/check_ch07_diagram_geometry.py)已接入本书GitHub构建步骤；[离线全册构建脚本](scripts/build_and_verify_offline.sh)同步补足近期第1–11章新增8个回归文件的调用，避免备用验收漏查。本章原图数学语义已加强，但全书最新版PDF仍需实际编译和逐页视觉验收。
