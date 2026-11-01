@@ -73,6 +73,50 @@ def math_anchor_failures(
 
 
 
+
+def expected_equation_anchors(chapters: Path) -> set[str]:
+    """Predict hyperref names for every explicitly tagged equation environment.
+
+    This book increments the internal equation counter on entry to both
+    equation and align; \tag controls the printed label but not that counter.
+    Thus tagged equation (chapter.number) gets equation.chapter.(number+1).
+    Tagged align displays use AMS.* and consume a counter step.
+    """
+    expected: set[str] = set()
+    for path in sorted(chapters.glob("*.tex")):
+        source = re.sub(
+            r"(?<!\\)%[^\n]*", "", path.read_text(encoding="utf-8")
+        )
+        blocks = re.finditer(
+            r"\\begin\{(equation|align)\}(.*?)\\end\{\1\}", source, re.S
+        )
+        for block in blocks:
+            kind, contents = block.group(1, 2)
+            tags = re.findall(r"\\tag\{([1-6])\.(\d+)\}", contents)
+            if len(tags) != 1:
+                raise ValueError(
+                    f"{path.name}: expected one source tag in {kind}, "
+                    f"found {len(tags)}"
+                )
+            chapter, index = tags[0]
+            if kind == "equation":
+                expected.add(f"equation.{chapter}.{int(index) + 1}")
+    return expected
+
+
+def equation_anchor_mismatches(
+    actual: set[str], expected: set[str]
+) -> list[str]:
+    """Report missing individually expected equation destinations, not counts."""
+    missing = sorted(expected - actual)
+    if not missing:
+        return []
+    return [
+        f"{len(missing)} numbered equations lack expected PDF destinations "
+        f"(first 12: {', '.join(missing[:12])})"
+    ]
+
+
 def main() -> int:
     errors: list[str] = []
     if len(sys.argv) not in (2, 3):
@@ -112,6 +156,15 @@ def main() -> int:
     errors.extend(
         math_anchor_failures(equation_destinations, source_tags, source_equations)
     )
+    expected_names = expected_equation_anchors(
+        Path(__file__).resolve().parents[1] / "chapters"
+    )
+    if len(expected_names) != source_equations:
+        errors.append(
+            f"expected PDF equation anchors not bijective: "
+            f"{len(expected_names)} names / {source_equations} sources"
+        )
+    errors.extend(equation_anchor_mismatches(equation_destinations, expected_names))
 
     font_report = run("pdffonts", str(pdf))
     # Poppler lines end with columns: emb, sub, uni, object ID, generation.
