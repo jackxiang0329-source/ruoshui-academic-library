@@ -578,6 +578,24 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_erf_bound.py").is_file():
         errors.append("QC6 (5.125) independent error bound regression missing")
 
+    # QC6 Chapter 3 exercise 3.1(c) Mellin/Fourier regression:
+    # guard both exact log moments and the independent (i) verification.
+    problems_3_1 = ROOT / "chapters/ch03-problems.tex"
+    if problems_3_1 not in visited:
+        errors.append("QC6 original exercise 3.1(c) missing from main.tex")
+    else:
+        source_3_1 = problems_3_1.read_text(encoding="utf-8")
+        for expected in (
+            "习题 3.1(c) 双重严格解法",
+            r"\frac{\pi^3\beta(1-\beta^2)}",
+            r"\frac{\pi^5\beta(1-\beta^2)(7-3\beta^2)}",
+            "独立检验",
+        ):
+            if expected not in source_3_1:
+                errors.append(f"QC6 Exercise 3.1(c) proof missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex31c_mellin.py").is_file():
+        errors.append("QC6 exercise 3.1(c) numeric regression is missing")
+
     # QC6 Chapter 3 exercise 3.8 and 3.11 proof regression: these
     # must remain actual solved problems, not just errata annotations.
     chapter_three_problems = ROOT / "chapters/ch03-problems.tex"
