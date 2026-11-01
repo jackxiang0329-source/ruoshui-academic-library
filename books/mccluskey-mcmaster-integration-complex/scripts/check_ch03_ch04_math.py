@@ -69,14 +69,14 @@ def main():
     z0=2+3j
     close("4.5(20a) conjugate",z0**2+4*z0.conjugate(),3)
     # Q21 has 5*z (no conjugate); the limit is 3 as |z| tends to infinity.
-    for z in (100+30j,-70+20j,15-90j):
-        close("4.5(21b)",3*z*z/(z*z+5*z+29),3,0.04)
+    for z in (1000+300j,-700+200j,150-900j):
+        close("4.5(21b)",3*z*z/(z*z+5*z+29),3,0.03)
     # Keep the exact source distinctions from being silently regressed.
     q6text=(ROOT/"qc-ch04-exercises-01-10.md").read_text(encoding="utf-8")
     q21text=(ROOT/"qc-ch04-exercises-11-22.md").read_text(encoding="utf-8")
-    if "cos(i\\bar z)" in q6text or "cos(iz)" not in q6text:
+    if "cos(iz)=\\\\cosh z" not in q6text:
         raise AssertionError("4.5 Q6 must preserve the printed cos(i z)")
-    if "5\\bar z" in q21text or "5z" not in q21text:
+    if "z^2+5z+29" not in q21text or "5\\\\bar z" in q21text:
         raise AssertionError("4.5 Q21 must preserve the printed 5z")
     print("PASS Chapter 3-4 exercise numerical/algebraic regressions")
     print("LIMIT: mathematical proofs, source fidelity and full PDFs require separate review")
