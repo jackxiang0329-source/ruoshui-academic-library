@@ -35,15 +35,6 @@ for marker in (r"-\frac1{24}",r"\operatorname{Res}(e^{1/z},0)=1",
 
 # A separate trapezoidal numerical circle integral, normalized by 2pi*i.
 # For periodic analytic functions, convergence is exceptionally rapid.
-def circle_residue(fn, center=0j, radius=0.71, count=4096):
-    total=0j
-    for k in range(count):
-        theta=2*math.pi*k/count
-        z=center + radius*cmath.exp(1j*theta)
-        dz_dtheta=1j*radius*cmath.exp(1j*theta)
-        total += fn(z)*dz_dtheta
-    return total/count # (1/(2*pi*i))*(2*pi/count)*i factor => total/(i*count)
-
 def true_residue(fn, center=0j, radius=0.71):
     # Direct trapezoid integral: integral/(2pi i) = sum f(z) dz/dtheta /(i*N).
     count=4096
