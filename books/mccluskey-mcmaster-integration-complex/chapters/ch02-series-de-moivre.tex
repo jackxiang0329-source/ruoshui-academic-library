@@ -63,7 +63,7 @@ x_n\longrightarrow u\ \text{且}\ y_n\longrightarrow v.
 \item 收敛复数数列的每个子列都收敛，而且与原数列有相同的极限。
 \item 收敛复数数列必有界。
 \item \textbf{博尔查诺--魏尔斯特拉斯定理：}每个有界复数数列都存在收敛子列。
-\item \textbf{复数数列的极限运算法则：}收敛复数数列的和、积、商等的极限，与常识所预期的完全一致。例如，当 $n\to\infty$ 时若 $z_n\to L_1$、$w_n\to L_2$，则 $z_nw_n\to L_1L_2$。
+\item \textbf{复数数列的极限运算法则：}收敛复数数列的和、积，以及在分母极限非零时的商，其极限都遵守通常的运算法则。例如，当 $n\to\infty$ 时若 $z_n\to L_1$、$w_n\to L_2$，则 $z_nw_n\to L_1L_2$；若另有 $L_2\ne0$，则从某项起 $w_n\ne0$，且 $z_n/w_n\to L_1/L_2$。\footnote{译者严谨性说明：英文原著第43页将商的极限法则笼统归入“符合常识”的情形，实际必须补充\emph{分母极限不为零}的条件。本稿仅明确该前提，不更改原著命题的有效部分。}
 \end{enumerate}
 
 关于复数级数的基础理论，本可以说很多，但实际没有太大必要：除少数例外，它与实数级数的基础理论完全相同。我们只需强调若干要点：
@@ -120,14 +120,17 @@ b_0+b_1z+b_2z^2+b_3z^3+\cdots+b_nz^n+\cdots&=g(z).
 &\quad+(a_0b_2+a_1b_1+a_2b_0)z^2\\
 &\quad+(a_0b_3+a_1b_2+a_2b_1+a_3b_0)z^3+\cdots
 \end{align*}
-在该圆内也绝对收敛，而且和为 $f(z)g(z)$。
+在该圆内也绝对收敛，而且和为 $f(z)g(z)$。一般地，若记柯西乘积的系数为 $c_n$，则可用下式把展开中的全部对角项统一表示：
+\[
+\boxed{c_n=\sum_{k=0}^{n}a_kb_{n-k}\qquad(n=0,1,2,\ldots).}
+\]
 
 当两个幂级数使用不同变量时，乘法规则仍然成立。例如
 \[
 \sum_{n=0}^{\infty}a_nz^n=f(z),\qquad
 \sum_{n=0}^{\infty}b_nw^n=g(w),
 \]
-则乘积级数收敛到 $f(z)g(w)$。
+则乘积级数收敛到 $f(z)g(w)$。\footnote{译者数学说明：当变量分别为 $z,w$ 时，所得自然写法是双重级数 $\sum_{j,k\ge0}a_jb_kz^jw^k$，在两条原级数均绝对收敛的范围内绝对收敛并等于 $f(z)g(w)$；也可按 $j+k=n$ 分组为 $\sum_{n\ge0}\sum_{k=0}^n a_kb_{n-k}z^kw^{n-k}$。它不是一般意义下单一变量 $z$ 的幂级数。原书第45页这里只简述“同样的乘法形式”，故补明变量与求和次序。}
 
 \subsection{练习}
 取第 2.3.5 小节中 $\dfrac1{1-z}$ 的幂级数，以及 $\dfrac1{1+z}$ 的幂级数，求它们的柯西乘积。核实其和等于这两个函数的乘积，即
@@ -310,19 +313,30 @@ s^n=r,\qquad n\varphi=\theta+2m\pi
 这些数在以 $0$ 为圆心、半径 $\sqrt[n]{r}$ 的圆周上等间隔排列，相邻辐角之差为 $2\pi/n$（即整圈的 $1/n$）。因此，恰好有 $n$ 个互不相同的根：例如 $m=0,1,2,\ldots,n-1$ 给出的根两两不同；其他所有整数 $m$ 只会重复其中某个根。
 
 \begin{center}
-\begin{tikzpicture}[scale=.9]
-\draw[->] (-2.8,0)--(2.8,0);
-\draw[->] (0,-2.8)--(0,2.8);
-\draw[gray] (0,0) circle (2.2);
-\foreach \k in {0,...,6}{
-  \coordinate (P\k) at ({2.2*cos(10+360*\k/7)},{2.2*sin(10+360*\k/7)});
-  \fill (P\k) circle (1.5pt);
-  \node at ({2.55*cos(10+360*\k/7)},{2.55*sin(10+360*\k/7)}) {\scriptsize $w(\k)$};
+\begin{tikzpicture}[scale=.9,>=stealth]
+% 原PDF第50页的等角根与周期编号示意；n=10只用于画图。
+% 0、1、2、3、n-2、n-1 画辐条；中间四根以红点保留。
+\draw[gray!45] (-2.85,-2.9) rectangle (5.15,2.9);
+\draw[->,gray!80] (-2.55,0)--(2.6,0);
+\draw[->,gray!80] (0,-2.5)--(0,2.6);
+\draw[blue!75!black,thick] (0,0) circle (2.2);
+\foreach \k in {0,...,9}{
+  \coordinate (P\k) at ({2.2*cos(12+36*\k)},{2.2*sin(12+36*\k)});
+  \fill[red!75!black] (P\k) circle (1.8pt);
+}
+\foreach \k in {0,1,2,3,8,9}{
+  \draw[red!75!black,thin] (0,0)--(P\k);
 }
 \node[below left] at (0,0) {$0$};
+\node[right,font=\scriptsize] at (P0) {$w(0)=w(n)$};
+\node[above right,font=\scriptsize] at (P1) {$w(1)=w(n+1)$};
+\node[above,font=\scriptsize] at (P2) {$w(2)$};
+\node[above left,font=\scriptsize] at (P3) {$w(3)$};
+\node[below,font=\scriptsize] at (P8) {$w(n-2)$};
+\node[right,font=\scriptsize] at (P9) {$w(n-1)$};
 \end{tikzpicture}
 
-{\small 七次根的等角分布示意（$n=7$）。}
+{\small 单位圆周上根的等角分布及周期编号示意（此图以 $n=10$ 为例）。}
 \end{center}
 
 \subsection{命题（改写）}
