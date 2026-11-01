@@ -200,3 +200,8 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 - [第6章原PDF129–137页数学与图形专项审校](qc-ch06-paths-star-source-20261101.md)：精确说明印刷页119折线路径自交点$2/5+8i/5$、参数差异；将连通与道路连通的术语限定补入译者脚注；按原书页123图把星形域的$w$由星心右上改为左上，局部standalone+XeLaTeX真实编译和PNG目视验证。
 - 新增[精确自交、多边形核、单位圆时间重参数化检查](scripts/check_ch06_paths_star_geometry.py)，纳入GitHub Actions与[备用完整构建](scripts/build_and_verify_offline.sh)。本轮逐一核查离线构建清单23份Python源文件均在私有GitHub存在，但**脚本路径可读≠脚本均已执行成功≠最新整书PDF已通过验收**。
+
+
+### 2026-11-01 第8—11章级数积分边界和书目原印纠错
+
+本轮[完整专项质检](qc-ch08-ch11-series-endpoints-20261101.md)新增§8.2.1在展开中心$z=a$有效的几何核严谨化、§11.3.11的正圆周半径条件$0<r'<r$、§11.3.15的$0\le t<1$零比值证明。原著参考书目第280页“Rudin,R.”经WorldCat/Google Books确认作者应为Walter Rudin，现正式更正并保留原印脚注，年份待核。新[泰勒/洛朗系数和边界回归](scripts/check_ch11_power_series_boundary.py)在本地完成独立数学数值测试，并加入CI及离线整书构建。代表性新版公式/书目脚注已用本地独立XeLaTeX做A4单页烟雾编译、字体与PNG验证；**这不是完整最新书稿PDF，也不替代全页出版验收**。
