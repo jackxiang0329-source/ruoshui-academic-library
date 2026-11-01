@@ -599,6 +599,27 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex31ab_polynomials.py").is_file():
         errors.append("QC6 symbolic P3/P4/P5 recurrence missing")
 
+    # QC6 Exercise 3.7: exact all-order log-moment derivative recurrence,
+    # explicit second/third moments and endpoint-dominating functions.
+    problem_37 = ROOT / "chapters/ch03-problems.tex"
+    if problem_37 not in visited:
+        errors.append("QC6 Exercise 3.7 proof not included in main.tex")
+    else:
+        text_37 = problem_37.read_text(encoding="utf-8")
+        for expected in (
+            "习题 3.7 任意非负整数阶对数矩的递推闭式",
+            r"R_{k+1}(t)",
+            r"R_2(t)",
+            r"R_3(t)",
+            r"\log^2x",
+            r"\log^3x",
+            r"-1+\eta\le m\le n-1-\eta",
+        ):
+            if expected not in text_37:
+                errors.append(f"QC6 Exercise 3.7 proof missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex37.py").is_file():
+        errors.append("QC6 Exercise 3.7 polynomial/numerical regression missing")
+
     # QC6 Exercise 3.12: a fully oriented cotangent contour with a
     # branch-aware square root and a certified convergent example.
     problem_312 = ROOT / "chapters/ch03-problems.tex"
