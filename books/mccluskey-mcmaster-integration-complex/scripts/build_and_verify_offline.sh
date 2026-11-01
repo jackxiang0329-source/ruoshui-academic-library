@@ -36,6 +36,7 @@ checks=(
   scripts/check_ch02_body_math.py
   scripts/check_ch03_ch05_final_audit.py
   scripts/check_ch06_core_contours.py
+  scripts/check_ch06_paths_star_geometry.py
   scripts/check_ch07_diagram_geometry.py
   scripts/check_ch07_cauchy_examples.py
   scripts/check_ch08_taylor_zeros.py
