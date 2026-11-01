@@ -118,6 +118,9 @@ insist(dfig.count(r"\begin{tikzpicture}") == 5,
        "3.4 source pp53-57 requires five corresponding figure blocks")
 insist(dfig.count(r"\draw[gray!45]") == 5,
        "3.4 all five original figures need separate frames")
+has("ch03-differentiation.tex", r"\caption{标准导数}")
+insist(r"\caption{标准导数（表 3.1）}" not in dfig,
+       "3.4 table caption must not repeat the automatically generated Table 3.1 number")
 has("ch03-differentiation.tex",
     "A family of secants converging to the tangent at P.",
     r"\draw[thick] (.8,.146)--(5.4,3.458);",
