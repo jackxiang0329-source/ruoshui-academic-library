@@ -62,6 +62,47 @@ def main():
     entries={(name,page) for _,name,page in a}
     if not checks.issubset(entries):
         raise AssertionError("Original-print index anchors diverged from source pp282-283")
+    # A page link can be well-formed yet point at a section that does not
+    # exist. The book labels each numbered \section automatically in main.tex,
+    # so reconstruct the printed order across *all* included chapter files.
+    main_tex=(ROOT/"main.tex").read_text(encoding="utf-8")
+    chapter_inputs=re.findall(r"\\input\{chapters/([^}]+)\}", main_tex)
+    chapter_num=0
+    section_num=0
+    existing=set()
+    for tag in chapter_inputs:
+        path=ROOT/"chapters"/(tag+".tex")
+        src=path.read_text(encoding="utf-8")
+        # Drop full-line TeX comments but retain the order of commands.
+        src="\n".join(line for line in src.splitlines()
+                      if not line.lstrip().startswith("%"))
+        for marker in re.finditer(r"\\(chapter|section)\{", src):
+            if marker.group(1)=="chapter":
+                chapter_num+=1
+                section_num=0
+            else:
+                if chapter_num==0:
+                    raise AssertionError(f"Section before first chapter: {tag}")
+                section_num+=1
+                key=f"{chapter_num}.{section_num}"
+                if key in existing:
+                    raise AssertionError(f"Repeated section target {key}")
+                existing.add(key)
+    if chapter_num!=11 or len(chapter_inputs)!=52:
+        raise AssertionError(
+            f"Book structure changed: {chapter_num} chapters, "
+            f"{len(chapter_inputs)} source files")
+    linked=set(PAGE.findall(CHINESE))
+    dangling=linked-existing
+    if dangling:
+        raise AssertionError(
+            "Chinese topic index links to nonexistent sections: "
+            +", ".join(sorted(dangling)))
+    if len(existing)!=60:
+        raise AssertionError(
+            f"Unexpected number of numbered sections: {len(existing)}")
+    print(f"PASS 160 index citations resolve to actual chapter-section labels "
+          f"(distinct targets: {len(linked)}/{len(existing)})")
     print("PASS backmatter: 13 bibliographic entries, 153 paired index entries")
     print("PASS original printed-page anchors, distinct inverse/reverse inequality")
     print("LIMIT: final bibliography line-by-line human proofing and live PDF links unverified")
