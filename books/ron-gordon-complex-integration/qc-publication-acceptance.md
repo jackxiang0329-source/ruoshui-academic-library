@@ -188,3 +188,6 @@ P1（255页逐句翻译核校）：未通过；P2（全949式严格逐一审查�
 
 
 **QC6印前链接门禁补记（2026-11-01）：** 真实39页949式/90引用合成PDF再次验证90条点击目标页正确；额外加入损坏Poppler XML必须失败的负测试（1b6066f、4878bf0）。GitHub Actions失败构建的诊断工件现将main.pdf/main.log/main.aux/main.out/main.toc一并收集（a4c50e5），方便将来的正式PDF及aux一致性排查。当前依然没有以最新版main实编的完整中文书稿/PDF/P5-P6成功记录，因此P5、P6保持未通过；其他P1-P4、P7依原未通过状态。旧八批历史未改。
+
+
+**本轮CI再次核查（41295407101）：** [构建run 41295407101](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295407101) 的discover 0步骤失败，build跳过；[catalog run 41295472716](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295472716) 也在0步骤失败。说明仍缺最新整书编译与正式PDF证据，未能据此判定TeX或数学脚本好坏。P5、P6均未通过，旧八批历史不修改。
