@@ -101,7 +101,7 @@ def main():
     if len(existing)!=60:
         raise AssertionError(
             f"Unexpected number of numbered sections: {len(existing)}")
-    print(f"PASS 160 index citations resolve to actual chapter-section labels "
+    print(f"PASS {len(PAGE.findall(CHINESE))} index citations resolve to actual chapter-section labels "
           f"(distinct targets: {len(linked)}/{len(existing)})")
     print("PASS backmatter: 13 bibliographic entries, 153 paired index entries")
     print("PASS original printed-page anchors, distinct inverse/reverse inequality")
