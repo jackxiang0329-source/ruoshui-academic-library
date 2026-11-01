@@ -168,3 +168,8 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 - [第8章数学和原版页图专项审校](qc-ch08-source-taylor-zeros-20261101.md)：原PDF第183页证实$z\sin z$错误原印$-z^7/6!$；正确$-z^8/7!$已经在正式中文TeX并改以译者脚注说明。额外核对了两道高阶柯西积分的精确结果，以及收敛半径端点和恒等定理前提。
 - 新增 [第8章源数学回归脚本](scripts/check_ch08_taylor_zeros.py) 并纳入GitHub Actions。全书初译和127道原书编号习题两轮独立审校成果不变；最新第8章正文修改仍须整书真实编译和全部页面视觉验收。
+
+
+### 2026-11-01 第9章洛朗与留数新增数学核验
+
+[第9章洛朗定理、留数与可去奇点专项质检](qc-ch09-laurent-residues-20261101.md)已入库；复查九项原书留数和一项额外单极点示例留数，核对系数归一化$1/(2\pi i)$与第11章既有勘误一致。[10项独立数值回归](scripts/check_ch09_residues.py)已接入构建流程。全书最新TeX仍待真实XeLaTeX与逐页PDF视觉终校。
