@@ -578,6 +578,30 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_erf_bound.py").is_file():
         errors.append("QC6 (5.125) independent error bound regression missing")
 
+    # QC6 Chapter 3 exercise 3.8 and 3.11 proof regression: these
+    # must remain actual solved problems, not just errata annotations.
+    chapter_three_problems = ROOT / "chapters/ch03-problems.tex"
+    if chapter_three_problems not in visited:
+        errors.append("QC6 Chapter 3 exercises missing from main.tex")
+    else:
+        contents = chapter_three_problems.read_text(encoding="utf-8")
+        for required in (
+            "习题 3.8 补充完整解答",
+            r"\operatorname{Res}_{z=z_n}F(z)",
+            r"\phi_{xx}+\phi_{yy}=0",
+            "习题 3.11(a) 完整留数解答",
+            r"\frac{7\pi^3}{180}",
+            "收敛性证明",
+        ):
+            if required not in contents:
+                errors.append(f"QC6 original exercise solution missing: {required}")
+    for regression in (
+        "qc_six_fixes_round6_ex38_strip.py",
+        "qc_six_fixes_round6_ex311_coth.py",
+    ):
+        if not (ROOT / "scripts" / regression).is_file():
+            errors.append(f"QC6 Chapter 3 independent math regression missing: {regression}")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
