@@ -110,3 +110,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ## 第10章第二轮独立复审（2026-11-01）
 
 [第10章§10.6全部18道习题第二轮复审](qc-second-review-ch10.md)。本轮补严第14题倒数换元时对称挖孔端点差为O(ε)的证明，并已按原题矩形凹口完整重建第17题围道，确认向下顺时针半圆的贡献为−π²/2。新增第二轮回归检查已纳入GitHub Actions；这不代表其他章节127题全部通过二审。
+
+### 第7章 §7.4.3 插图整改（2026-11-01）
+
+对照原书PDF第161–163页，已补入此前遗漏的3幅绿色星形区域可编辑TikZ示意，保留对应围道及红色辅助线，并将读者版中的制作校勘提醒移到质检文档。每个绿色区域均经过围道包含性、星心及避开0的几何检查；尚不宣称全部原图像素级还原。新增 scripts/check_ch07_figure_geometry.py 并接入本书GitHub Actions。
