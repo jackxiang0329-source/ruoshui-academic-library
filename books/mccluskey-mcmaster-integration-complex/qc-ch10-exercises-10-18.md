@@ -214,9 +214,11 @@ e^{-z^2}=e^{-t^2 e^{i\pi/3}}
 -i\sin\frac{\sqrt3t^2}{2}\right).
 \]
 围道积分为0说明
-\(\int_0^\infty e^{-x^2}\,dx
-=e^{i\pi/6}\int_0^\infty e^{-t^2e^{i\pi/3}}\,dt\)；
-取实部即得题中恒等式。因此
+\[
+\int_0^\infty e^{-t^2e^{i\pi/3}}\,dt
+=e^{-i\pi/6}\int_0^\infty e^{-x^2}\,dx.
+\]
+**对这个已旋转到等号右侧的式子取实部**，才得到题中恒等式（不能直接对未移项的 \(e^{i\pi/6}\) 乘积取实部）。因此
 \[
 \boxed{
 \int_0^\infty e^{-t^2/2}
