@@ -604,3 +604,9 @@
 - **图文：**第9章洛朗$\Gamma_1,\Gamma_2$分割围道的正文改为“正向边界、外弧逆时针、内弧顺时针、公共径向边相反取向”，与之前重绘的可编辑TikZ及积分外圆减内圆相符。
 - **构建预检：**新`check_qc_runner_manifest.py`自动检查QA脚本AST语法、文件存在性及Actions/离线清单一致；两条路线均加入。实际从GitHub单独取回并确认27个检查文件存在、两份清单含27个相同的不同检查项；**门禁还没有在当前完整私有GitHub源码树中在线成功执行的证据，所有27个数学回归未因此自动变成“通过”。**
 - **Q5/Q6：**最新完整11章XeLaTeX、双索引、全书页图和PDF视觉出版验收仍未完成。不得将脚本路径核验、本地独立数值或局部一页XeLaTeX混写成整书终验。
+
+
+#### 2026-11-01 本轮第9章复极限与27项QA门禁后的CI状态
+
+- [Build changed physics books 41304035956](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41304035956) 的`discover`作业仍显示`failure`且**steps=0**；下游`build`作业`skipped`。即这次同样没有真正调用新Python AST门禁、数学回归或XeLaTeX。同期[书目目录流程41304117807](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41304117807)亦失败。仍没有充分日志区分GitHub账户额度、Runner资源供应或权限配置原因。
+- **可靠已验证：**四个非实数点的§9.3.3复泰勒渐近检验本地通过；局部中文数学证明XeLaTeX、A4、字体嵌入和PNG通过；GitHub与离线两份回归列表各自27项集合一致，远程逐个读取27份源码均存在。**未完成：**这些Python源的整套最新仓库`ast.parse`实际执行、全部27项数学运行成功及完整书稿PDF编译验收。因此Q5/Q6仍标记未通过。
