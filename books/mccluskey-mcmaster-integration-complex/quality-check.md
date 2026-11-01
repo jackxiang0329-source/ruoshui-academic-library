@@ -616,3 +616,10 @@
 - **原版Q1证据：**原著PDF第196页（印刷183页）§9.1.3例题2原图“regular on $\mathbb R\setminus\{0\}$”误把复域写成实域。中文版已有正确$\C\setminus\{0\}$，已补译者脚注及[专项记录](qc-ch09-original-domain-20261101.md)、[勘误总表](errata.md)，不重复改写原先正确的数学式。
 - **Q2：**独立16384节点周期复圆积分对$r=0.3,0.7,1.5,3.0$验证$\operatorname{Res}(e^{1/z},0)=1$，误差$<7\times10^{-15}$；`scripts/check_ch09_residues.py`同步补四半径及正确复域源码防回退。
 - **Q3/Q5局部排版：**完整一句、脚注和示范式以A4 XeLaTeX独立编译，字体嵌入、PNG目视无碰撞。**尚无整书最新HEAD完整XeLaTeX、全PDF页和全部27项数学脚本成功运行的证据。**
+
+
+#### 2026-11-01 第9章复域笔误修订后的构建执行状态
+
+- [PDF构建运行41307760144](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41307760144)（对应本次新增长半径复圆积分回归的Python源码提交）依然是`discover: failure; steps=0`、`build: skipped`。**该次没有真正运行新增脚本、XeLaTeX或整书PDF构建。**同时其他目录工作流也在最初步骤前失败，根因尚未从日志中查明。
+- 当前容器实际提供`git`、`xelatex`、`latexmk`、`pdfinfo`与`pdffonts`。但直接尝试`git ls-remote https://github.com/jackxiang0329-source/ruoshui-physics-trans.git HEAD`返回`Could not resolve host: github.com`，因此**无法从这一容器直接把私有GitHub最新版全部文件镜像为本地整册工作树**，也不能以过去的局部A4编译代替最新整册。通过已连接GitHub工具的正式源码修订、勘误和回归程序已远程回读核实。
+- 本轮唯一实际完成的XeLaTeX/PDF是第9章`e^{1/z}`复域勘误一句、完整注释与级数公式的独立1页A4烟雾校样，字体嵌入及PNG目视通过；四个复圆半径的留数数值积分在本地真正运行。**仍未通过整册Q5/Q6终审。**
