@@ -477,3 +477,10 @@
 - **Q3：**验证TikZ乘积三角形对应顶点坐标精确符合复乘法及七次根等分规律，但全章所有图片的原著造型、配色、标注、线宽和分页**尚未逐幅通过视觉终审**。
 - **Q4：**“原书已有内容”“译者补足的非零前提”“过期源码注释”分别处理；不混入原著作者文字或假称得到出版授权。
 - **Q5/Q6：**追加`scripts/check_ch02_body_math.py`与工作流步骤，GitHub源文件回读与有限数值核验属静态检查，**不是**最新HEAD整书XeLaTeX或人工PDF安全验收。尚待真实新构建及逐页校样。
+
+
+#### 2026-11-01 新增第1–2章审校后 GitHub Actions 实际状态
+
+- 读取[Build changed physics books run 41291701375](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41291701375)：`discover` job 为failure，`steps=[]`；`build` job为skipped，同样没有steps。因此**新增第1–2章数学回归脚本、完整XeLaTeX及PDF字体/分页检查均未在该运行中执行**，不能将这种失败归因于TeX或新Python脚本。
+- 同时读取[Check physics book catalog run 41291790878](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41291790878)：`catalog` job为failure且`steps=[]`，在最初的书目脚本步骤前即未能启动。当前没有一份可确认包含最新正文修订的成功构建PDF。
+- 仓库主分支已经包含本轮两组新源码、文档和工作流提交；**GitHub提交成功、内容回读通过、自动化运行成功和最终PDF验收是四件不同的事情**。
