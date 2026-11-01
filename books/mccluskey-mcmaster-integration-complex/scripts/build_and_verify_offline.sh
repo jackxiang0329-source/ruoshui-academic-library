@@ -21,6 +21,7 @@ if command -v git >/dev/null 2>&1; then
 fi
 
 checks=(
+  scripts/check_qc_runner_manifest.py
   scripts/check_sources.py
   scripts/check_tex_structure_52.py
   scripts/check_ch09_cut_contours.py
