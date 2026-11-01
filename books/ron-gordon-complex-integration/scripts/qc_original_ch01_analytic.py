@@ -47,7 +47,7 @@ def q(x, y):
     return (x*x*y/(x**4 + y*y)) if (x or y) else 0.0
 for slope in (-2, -1, 0, .5, 1, 3):
     assert abs(q(1e-7, slope*1e-7)) < 5e-7
-assert q(1e-4, 1e-8) == .5
+close(q(1e-4, 1e-8), .5, tol=1e-14)
 
 if "--math-only" not in sys.argv:
     root = Path(__file__).resolve().parents[1]
@@ -58,7 +58,7 @@ if "--math-only" not in sys.argv:
         assert tex.count(marker) == 1, marker
     for phrase in (
         "莫雷拉定理", "闭三角形", "在开集上解析",
-        "由式~\\eqref{eq:1.90}", r"\partial f/\partial x=0",
+        "使用式~\\eqref{eq:1.90}", r"\partial f/\partial x=0",
         r"z\overline z", "其所围闭区域", "逆时针定向",
         r"\oint_{|z|=1}f(z)\,\dd z=2\pi i",
     ):
