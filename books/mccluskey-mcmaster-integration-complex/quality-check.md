@@ -550,3 +550,9 @@
 - **Q3实际视觉：**两个中文半圆轮廓原有实轴与弧间0.1、0.2绘图单位的间隙，已补齐；第二图内$\gamma_K$标签从压线处移入空白区。使用本地独立`standalone`+XeLaTeX及PNG连续两次实编/目视，第二次确认闭合、箭头与图签可读；并不代表整书实际编译通过。
 - **回归：**新增`check_ch10_trigonometric_geometry.py`、`check_ch10_semicircle_figures.py`并接入线上工作流与离线脚本；`check_backmatter.py`新增索引目标存在性检查。现有52章文件模块、11章60个编号节、160个索引引用均实际从GitHub回读，没有悬空目标。
 - **Q4/Q5/Q6：**文字补条件与原作者原文作了译者注区分；**新版整书XeLaTeX、PDF全部页、嵌入字体、目录及双索引的最终输出仍未验收。**
+
+
+#### 2026-11-01 本轮第10章图形和160项索引专项后的GitHub构建状态
+
+- [Build changed physics books 运行41298228839](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41298228839) 返回`discover: failure`且`steps=[]`、`build: skipped`，仍未执行任何XeLaTeX或新增数学回归。因此不能将本次GitHub作业失败说成修订后的源码已编译报错，更不能把已入库脚本声称线上运行通过。
+- 仅第10章§10.2两张单独抽出的TikZ半圆图在本地XeLaTeX真实编译且PNG目视通过；原书三角与数值积分和索引源目标检查是独立部分QA。**最新全册PDF未重新产生，也未通过Q5/Q6整书验收。**
