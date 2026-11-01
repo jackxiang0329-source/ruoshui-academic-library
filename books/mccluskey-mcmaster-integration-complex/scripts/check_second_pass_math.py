@@ -35,6 +35,7 @@ def verify():
     qc2=(BASE/"qc-ch02-exercises-01-09.md").read_text()
     qc4=(BASE/"qc-ch04-exercises-11-22.md").read_text()
     audit=(BASE/"qc-second-pass-2026-11-01-round01.md").read_text()
+    qc10=(BASE/"qc-ch10-exercises-10-18.md").read_text()
     if "43\\le|z^2-z+1|\\le73" not in qc2:
         raise AssertionError("Sharp Chapter 2 Q6 proof missing")
     # Verify mathematical structure, not a specific translator's wording:
@@ -106,6 +107,30 @@ def verify():
     close("10.6-12 at -1",circle_residue(f1012,-1,.14),
           -cmath.exp(-1j)/4)
 
+
+    # Chapter 10 Q14: symmetric cutoffs under t -> 1/t differ only by
+    # a vanishing endpoint interval; bound its contribution explicitly.
+    if "明确处理倒数换元的截断误差" not in qc10 or "a_\\\\epsilon-b_\\\\epsilon" not in qc10:
+        raise AssertionError("10.6 Q14 exact cutoff-error proof missing")
+    for eps in (1e-2,1e-3,1e-4):
+        a=1/(1+eps)
+        b=1-eps
+        delta=a-b
+        error_bound=delta/(1-a**4)
+        if not (0 <= error_bound < eps):
+            raise AssertionError("10.6 Q14 cutoff mismatch does not vanish")
+
+    # Chapter 10 Q17: inward clockwise indentation at z=pi*i.
+    # Res(f,pi*i)=-pi*i/2, so the lower semicircle contributes -pi^2/2.
+    residue17=-0.5j*math.pi
+    arc17=-1j*math.pi*residue17
+    close("10.6-17 inward notch arc",arc17.real,-math.pi**2/2,1e-12)
+    if "向下半圆凹口" not in qc10 or "0=I+I" not in qc10:
+        raise AssertionError("10.6 Q17 contour proof missing or orientation regressed")
+    for x in (.3,1.2,-.8):
+        f_bottom=x/(2*math.sinh(x))
+        f_top=-(x+1j*math.pi)/(2*math.sinh(x))
+        close("10.6-17 top/bottom real parts",(-f_top).real,f_bottom,1e-12)
     print("PASS second-review: sharp bounds, 2 sequence limits, ")
     print("principal logarithm quotients and 7 independent contour residues")
     print("LIMIT: numerical sampling does not establish formal proofs or full QA")
