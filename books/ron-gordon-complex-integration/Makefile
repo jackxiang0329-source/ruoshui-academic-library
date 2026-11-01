@@ -6,6 +6,7 @@ pdf: check
 
 check:
 	python3 scripts/check_sources.py
+	python3 scripts/qc_original_ch01_integrals.py
 
 clean:
 	rm -f main.aux main.log main.out main.toc main.synctex.gz
