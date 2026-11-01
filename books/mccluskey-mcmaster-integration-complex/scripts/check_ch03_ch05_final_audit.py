@@ -90,6 +90,22 @@ insist("尚未录入" not in sources["ch03-background-b.tex"],
 has("ch03-limits.tex", r"\sqrt[3]{x}", r"\delta=\varepsilon^3",
     r"\frac{x^3-8}{x^5-32}")
 has("ch03-continuity.tex", "孤立点", r"\lim_{x\to p}f(x)=f(p)")
+# The original printed pp48/50/51 illustrate no limits and three ways
+# continuity can fail with separate framed sketches. Caption and p labels
+# must not overlap; one diagram must not invent a vertical coordinate axis.
+has("ch03-limits.tex",
+    r"\draw[gray!45] (-.70,-.65) rectangle (4.85,4.85)")
+insist(sources["ch03-limits.tex"].count(
+    "rectangle (4.85,4.85)") == 2,
+    "3.2.5 both no-limit sketches need original frames")
+has("ch03-continuity.tex",
+    "(-2.25,-.8) rectangle (2.85,3.55)",
+    "(-.7,-1.55) rectangle (4.7,4.85)",
+    r"\node[font=\scriptsize] at (2.2,-1.18) {$f$ 的图像}",
+    "(-4.45,-.80) rectangle (4.5,2.66)")
+insist(r"\draw[->] (-4,0)--(4,0);\draw[->] (0,-.3)--(0,2.3);" not in
+       sources["ch03-continuity.tex"],
+       "3.3 source third figure must have dashed p reference, not an invented y-axis")
 has("ch03-differentiation.tex", r"\frac{f(b)-f(a)}{b-a}",
     r"\lim_{\substack{x\to a\\x>a}}",
     r"\lim_{\substack{x\to b\\x<b}}")
