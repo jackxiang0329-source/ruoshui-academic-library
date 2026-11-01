@@ -711,3 +711,8 @@
 | Q6全书构建 | `ch03-background-b.tex`、`ch03-limits.tex`、`ch03-continuity.tex`及`check_ch03_ch05_final_audit.py`均在私有GitHub`main`远程回读验证已提交 | 未在完整工作树实际跑遍所有Python检查或XeLaTeX整册 |
 
 此批只涉及**确证的原版数学定义必要前提漏明与中文版TikZ/排印问题**；保留原本正确的例题与连续性结论，不因为发现的缺陷而重新编写无关题解。
+
+
+#### 2026-11-01 第3章 PDF54—65页修订后的托管构建状态
+- 最新对照的[Build changed physics books 41318131689](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41318131689)，对应本轮图形回归脚本提交，仍是`discover: failure; steps=0`及`build: skipped`。新加的第3章源校验**没有在这一次托管工作流里被实际执行**，也不存在据此生成的整书最新版PDF。
+- 本轮**确实在本地跑了**三个独立XeLaTeX图形探针：§3.1.3复合映射三格、§3.2.5双无极限反例、§3.3多幅连续性反例。三者生成单页A4 PDF/PNG，经历标签与纵轴错误的实际视觉修正，中文和数学字体已嵌入且目标校样无Overfull/Missing character。除此之外，整书正式Q5/Q6继续标记**未验收**。
