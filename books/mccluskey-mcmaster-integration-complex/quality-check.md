@@ -590,3 +590,9 @@
 - **Q2/Q3：**Γ1和Γ2分段轮廓通过本地实际XeLaTeX、PNG检查；独立复积分核验证明Γ1绕数0、Γ2绕数1、公共径向边求和抵消，积分数值残差约$10^{-13}$。新增`check_ch09_cut_contours.py`持久化防回退。
 - **全册静态实扫：**52个由main.tex实际引入的章节文件在GitHub逐一读取，未见未闭合花括号、数学定界符、环境或正文Markdown TODO。完整52模块结构回归`check_tex_structure_52.py`已入库，构建链同步。**静态扫描并不运行TeX宏引擎、数学证明及真实全册PDF**。
 - **验收限制：**GitHub旧作业多次在steps=0处失败，最新完整HEAD尚未通过Actions检查或本地整书XeLaTeX。保留Q5/Q6未通过状态，不能将上述单页实验写为全书排印验收。
+
+
+#### 2026-11-01 第9章分割围道和全52模块源码扫描后的最新托管构建检查
+
+- 本轮新的[PDF构建工作流运行41302861844](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41302861844)仍显示`discover: failure`、该作业`steps=0`、`build: skipped`。它在runner开始执行步骤之前就失败，**新加的两份全量/围道回归既未在该次GitHub作业里运行，也没有完整XeLaTeX产物**。本轮[书目目录工作流运行41303035157](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41303035157)也失败，证明并非只有本书PDF处理步骤显示异常；尚无足够信息归因于账户额度、runner调度或平台策略中的某一项。
+- 最新`main`可编辑第9章TikZ确已推送，且**同款分割围道在独立本地XeLaTeX最小文档实际编译、PNG渲染并独立复积分核对**；全52份正式章节TeX的实际远端源码结构扫描均未见花括号/环境/数学美元定界符不匹配。以上都不是完整正式`main.tex`的最新全书TeX/PDF视觉验收，因此Q5/Q6仍未通过。
