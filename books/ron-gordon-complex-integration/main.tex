@@ -3,6 +3,12 @@
 % 独立书稿入口，不修改仓库现有 Cicogna 译稿。
 \documentclass[UTF8,a4paper,11pt,oneside,openany]{ctexbook}
 \usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{etoolbox}
+% Printed source equation numbers use explicit \tag{...}. Keep the internal
+% hyperref equation destination counter advancing, or all 949 anchors
+% collapse to equation.<chapter>.1 and xdvipdfmx reports duplicates.
+\AtBeginEnvironment{equation}{\stepcounter{equation}}
+\AtBeginEnvironment{align}{\stepcounter{equation}}
 \usepackage{geometry,enumitem,booktabs,microtype,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
@@ -26,7 +32,11 @@
 \date{原著 Springer Nature，2023}
 \begin{document}
 \frontmatter
+% The ctexbook title page resets the roman page counter; suppress its
+% PDF page destination to avoid a duplicate page.i bookmark target.
+\hypersetup{pageanchor=false}
 \maketitle
+\hypersetup{pageanchor=true}
 \thispagestyle{empty}
 \vspace*{\fill}
 \noindent\textbf{原著：} Ron Gordon, \emph{Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums}, Springer, 2023.\\
