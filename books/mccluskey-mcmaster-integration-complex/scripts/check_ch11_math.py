@@ -24,7 +24,7 @@ def main():
     # Validate proof presence structurally without imposing prose word-for-word.
     if "译者补充证明" not in uniform or r"\rho_-" not in uniform or r"\rho_+" not in uniform:
         raise AssertionError("11.3.12 two-radius supplementary proof absent")
-    if "围道积分" not in uniform or "积分存在" not in uniform:
+    if "围道积分" not in uniform or "可积" not in uniform:
         raise AssertionError("11.3.9 integrability footnote absent")
     if r"-\frac{I_2}{2\pi i}" not in uniform:
         raise AssertionError("11.3.16 Laurent coefficient normalization lost")
