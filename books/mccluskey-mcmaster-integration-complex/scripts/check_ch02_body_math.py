@@ -160,4 +160,75 @@ for z in (0j, 0.15 + .25j, -0.5j):
     partial = sum(z**n for n in range(100))
     check(abs(partial - 1/(1-z)) < 1e-12, "2.3 geometric series discrepancy")
 
+
+# Original PDF p43 §2.3.4: the quotient law for convergent complex
+# sequences only applies when the denominator limit L_2 is nonzero.
+for marker in (
+    "分母极限非零", r"$L_2\ne0$", r"$z_n/w_n\to L_1/L_2$",
+):
+    check(marker in ch23, "2.3.4 quotient-limit precondition lost: "+marker)
+L1,L2 = 2+3j, 1-2j
+for n in (100,1000,10000):
+    zn = L1+(1-1j)/n
+    wn = L2+(2+1j)/n
+    check(abs(zn/wn-L1/L2)<10/n, "2.3.4 quotient limit test failed")
+
+# Original PDF p45 §2.3.6: for distinct variables the correct object
+# is a double sum, not an ordinary one-variable convolution alone.
+for marker in (
+    r"\sum_{j,k\ge0}a_jb_kz^jw^k",
+    r"\sum_{n\ge0}\sum_{k=0}^n a_kb_{n-k}z^kw^{n-k}",
+    r"\boxed{c_n=\sum_{k=0}^{n}a_kb_{n-k}",
+):
+    check(marker in ch23, "2.3.6 product indexed formula absent: "+marker)
+
+seq_a=[1,2,-1,3]
+seq_b=[2,-1,4]
+coeff=[sum(seq_a[k]*seq_b[n-k] for k in range(len(seq_a))
+           if 0<=n-k<len(seq_b))
+       for n in range(len(seq_a)+len(seq_b)-1)]
+for z in (0, .2+.3j, -.4j):
+    left=sum(v*z**n for n,v in enumerate(coeff))
+    right=sum(v*z**n for n,v in enumerate(seq_a))*sum(
+        v*z**n for n,v in enumerate(seq_b))
+    check(abs(left-right)<1e-12, "2.3.6 finite Cauchy coefficient regression")
+
+z,w=.3+.2j,-.2+.1j
+two_var=sum(z**j*w**k for j in range(32) for k in range(32))
+check(abs(two_var-1/((1-z)*(1-w)))<1e-12,
+      "2.3.6 bivariate absolutely convergent product regression")
+
+# PDF p50 root schematic: retains the repetition w(n)=w(0),
+# w(n+1)=w(1), the blue locus, red spokes and exactly 10 points
+# in this explicitly named illustrative case.
+for marker in (
+    "此图以 $n=10$ 为例",
+    r"$w(0)=w(n)$",
+    r"$w(1)=w(n+1)$",
+    r"\foreach \k in {0,...,9}",
+    r"\foreach \k in {0,1,2,3,8,9}",
+    r"\draw[blue!75!black,thick] (0,0) circle (2.2)",
+):
+    check(marker in ch23, "2.4.8 original root schematic regressed: "+marker)
+roots=[cmath.exp(1j*math.radians(12+36*k)) for k in range(10)]
+check(max(abs(roots[k]**10-cmath.exp(1j*math.radians(120)))
+          for k in range(10))<1e-12,
+      "2.4.8 displayed 10th roots do not have common 10th power")
+check(min(abs(roots[k]-roots[j]) for k in range(10)
+          for j in range(k))>0.61,
+      "2.4.8 root points not equiangular and distinct")
+for k in range(10):
+    check(abs(roots[k]-roots[k%10])<1e-14, "root periodic indexing")
+check(abs(roots[0]-roots[10%10])<1e-14
+      and abs(roots[1]-roots[11%10])<1e-14,
+      "2.4.8 periodic duplicate labels inconsistent")
+
+# The stated de Moivre 7-angle polynomial is a true identity for
+# both positive and negative angles; verify the precise coefficients.
+for angle in (-3.2,-1.8,-.8,0,.9,1.4,3.2):
+    c=math.cos(angle)
+    check(abs(math.cos(7*angle)
+              -(64*c**7-112*c**5+56*c**3-7*c))<4e-13,
+          "2.4.5 cos(7theta) polynomial coefficients incorrect")
+
 print("Chapter 2 source/zero-edge-case, TikZ multiplication and arithmetic checks: PASS")
