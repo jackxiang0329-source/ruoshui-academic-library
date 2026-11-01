@@ -664,6 +664,13 @@ def main() -> int:
 
     # QC6 Chapter 2 Exercises 2.2 and 2.3: both six-segment contours
     # need an outer radius that encloses the entire indentation circle.
+    for name, label in (
+        ("ch02-01-poles.tex", r"\label{tab:gordon-pole-segments}"),
+        ("ch02-02-branch-points.tex", r"\label{tab:gordon-branch-segments}"),
+    ):
+        tab_source = ROOT / "chapters" / name
+        if tab_source not in visited or label not in tab_source.read_text(encoding="utf-8"):
+            errors.append(f"Original-QC numbered contour table/label missing: {name}")
     for name in ("ch02-01-poles.tex", "ch02-02-branch-points.tex"):
         geometry_tex = ROOT / "chapters" / name
         if geometry_tex not in visited:
