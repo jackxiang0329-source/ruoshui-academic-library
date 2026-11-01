@@ -26,6 +26,10 @@ for marker in (r"\frac1{2\pi i}",r"\sum_{n=-\infty}^{\infty}",
                r"\frac{f(w)}{(w-a)^{n+1}}"):
     check(marker in part1, "Laurent coefficient normalization: "+marker)
 check(r"M\varepsilon^m" in part2, "removable singularity bound")
+check(r"$\C\setminus\{0\}$ 上正则" in part1,
+      "e^(1/z) complex regularity domain incorrectly rendered")
+check("将复平面误写为实数集" in part1,
+      "original printed PDF p196 R-vs-C typo correction note missing")
 check(r"\frac1{2\pi i}\int_K f(z)" in resid,
       "residue contour coefficient missing 1/(2pi i)")
 
