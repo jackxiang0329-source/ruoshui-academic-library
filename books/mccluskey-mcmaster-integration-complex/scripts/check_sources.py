@@ -68,8 +68,8 @@ def check_delimiters(path: Path, s: str) -> list[str]:
         problems.append(f"{path.name}: unclosed environments {env_stack!r}")
     for left, right in [(r"\[", r"\]"), (r"\(", r"\)")]:
         # Do not mistake LaTeX row spacing like \\\\[2pt] for display math.
-        actual_left = len(re.findall(r"(?<!\\\\)" + re.escape(left), s))
-        actual_right = len(re.findall(r"(?<!\\\\)" + re.escape(right), s))
+        actual_left = len(re.findall(r"(?<!\\)" + re.escape(left), s))
+        actual_right = len(re.findall(r"(?<!\\)" + re.escape(right), s))
         if actual_left != actual_right:
             problems.append(f"{path.name}: unmatched math delimiters {left} {right} ({actual_left}/{actual_right})")
     return problems
