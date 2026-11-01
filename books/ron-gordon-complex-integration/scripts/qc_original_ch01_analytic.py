@@ -37,9 +37,12 @@ close(trap_contour(lambda z: 2/z-1/(z-.5)), 2j*math.pi)
 # Rouche's example: the strict inequality really is 255 < 256.
 assert 15*2**4 + 7*2 + 1 == 255 < 256 == 2**8
 
-# f(z)=|z|^2 satisfies CR only at the origin, not on a neighborhood.
-assert (0.0, 0.0) == (0.0, 0.0)  # both partials of |z|^2 are 0 at 0
-assert 2*1 != 0  # u_x(1,0) != v_y(1,0)
+# f(z)=|z|^2 has Cauchy--Riemann residuals (2*x,2*y).
+# They vanish at 0 but not at (1,0), so it is not holomorphic near 0.
+def cr_residual(x, y):
+    return 2*x, 2*y
+assert cr_residual(0, 0) == (0, 0)
+assert cr_residual(1, 0) != (0, 0)
 
 # Agreement of derivatives along every fixed ray does not imply the full limit.
 # f(z) = z*x^2*y/(x^4+y^2); f(0)=0; f(z)/z follows q(x,y).
