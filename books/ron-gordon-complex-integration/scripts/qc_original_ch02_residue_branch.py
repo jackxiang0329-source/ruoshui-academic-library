@@ -47,7 +47,7 @@ assert "并不恰等于" in branch
 # Original PDF p50 incorrectly printed the second sqrt(-1) as -1.
 assert r"\e^{-i\pi/2}=-i" in branch
 assert "原书印刷错误" in branch
-assert cmath.exp(1j*math.pi/2)**2 == complex(-1, 1.2246467991473532e-16) or abs(cmath.exp(1j*math.pi/2)**2+1)<1e-14
+assert abs(cmath.exp(1j*math.pi/2)**2+1) < 1e-14
 assert abs(cmath.exp(-1j*math.pi/2)**2+1)<1e-14
 assert (-1)**2 != -1
 
@@ -72,7 +72,7 @@ assert 1/qprime_at_0 == 1
 for eps in (0.4, 0.1, 1e-3):
     value = 2*math.pi/(2+eps)
     assert value < math.pi
-    assert abs(value-math.pi) == math.pi*eps/(2+eps)
+    assert abs(abs(value-math.pi) - math.pi*eps/(2+eps)) < 1e-14
 assert abs(2*math.pi/(2+1e-7)-math.pi) < 1e-6
 
 # Rigorous large-arc bound: |log(1+z^2)| controls the argument, too.
