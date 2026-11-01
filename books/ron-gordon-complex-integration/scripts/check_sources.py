@@ -320,7 +320,7 @@ def main() -> int:
         errors.append("QC7 Mellin contour chapter missing")
     else:
         ms = uncomment(mellin_source.read_text(encoding="utf-8"))
-        if ms.count(r"=e^{i\pi(s+1)}") < 2 or "=e^{-i\\pi(s+1)}" in ms:
+        if ms.count(r"=e^{i\pi s}") < 4 or "=e^{-i\\pi(s+1)}" in ms or "=e^{i\\pi(s+1)}" in ms:
             errors.append("QC7 (5.245)/(5.251) inconsistent negative-cut phase")
         if r"-2\pi i\,e^{i\pi s}\int_1^\infty" not in ms:
             errors.append("QC7 (5.247) contour-jump sign regression")
