@@ -79,6 +79,8 @@ def main():
         raise AssertionError("4.5 Q6 must preserve the printed cos(i z)")
     if "z^2+5z+29" not in q21text or ("5"+chr(92)+"bar z") in q21text:
         raise AssertionError("4.5 Q21 must preserve the printed 5z")
+    if "按题意使用序列判别" not in q21text or "任意序列" not in q21text:
+        raise AssertionError("4.5 Q19 must remain sequence-based")
     print("PASS Chapter 3-4 exercise numerical/algebraic regressions")
     print("LIMIT: mathematical proofs, source fidelity and full PDFs require separate review")
 
