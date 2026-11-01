@@ -272,3 +272,9 @@
 - 新增 `scripts/check_sources.py`（源码层面检查与两项数学回归），在 `.github/workflows/build-pdf.yml` 中为本书加入执行步骤；修复 `\\[2pt]` 行距标记触发的假公式定界符警报。
 - 通过 GitHub 逐个回读并分组执行 **56份 TeX 文件** 的环境/括号/有效数学定界符静态检查，所查文件未发现不匹配；这不是完整 TeX 编译，也不是逐句校对通过。
 - 下一个最高优先级断点：在可用环境中实跑 `python3 scripts/check_sources.py` 及整书 XeLaTeX，诊断真实错误，获得 PDF 后再做字体、图形、页码和目录逐页验收。GitHub Actions runner 未启动的历史失败仍不可归因于 TeX 源码。
+
+## 2026-11-01：首次完整 XeLaTeX PDF 构建成功
+
+- GitHub Actions [41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958) 最终完成且 **success**；书目校验、入口检查、数学源码回归、XeLaTeX 整稿编译、PDF纸张/字体预检、私有 Artifact 上传均成功。
+- 产物：`physics-mccluskey-mcmaster-integration-complex-pdf`（Artifact ID **13069988516**），含可打开的 `main.pdf`，**196页 A4**；仓库设置的 Artifact 保留期14天。PDF已由本次会话实际提取，供用户下载检查。
+- **目前状态：全书初译源码录入完成+整稿编译成功；不是数学、插图和排版出版终审完成。** 后续优先逐页阅读中文PDF，查所有溢出/孤行/公式编号、重绘原图、重建中文索引，并持续对照原始 PDF。

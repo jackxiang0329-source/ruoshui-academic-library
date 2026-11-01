@@ -284,3 +284,10 @@
 - 书目修复后，工作流 [41272958425](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41272958425) 的 catalog job **success**，实际执行并通过 `python3 scripts/update_book_catalog.py --check`。
 - 本书完整构建尝试 [41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958)：discover success、Verify catalog and entrypoints success、McCluskey-McMaster source and math regression checks success（以上均有真实 runner step 状态）。
 - 最近一次读取该运行时，**XeLaTeX build 仍在进行**，PDF字体/纸张检查和 Artifact 上传尚未执行。最终是否成功必须以后续实际工作流结论为准，不能把先行步骤通过称为整书PDF已编译。
+
+## 2026-11-01 完整编译与PDF预检通过
+
+- **真实 GitHub Actions 成功：** [run 41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958) 最终 `completed/success`；`discover`、`Verify catalog and entrypoints`、`McCluskey-McMaster source and math regression checks`、`XeLaTeX build`、`Check PDF paper size and embedded fonts`、`Upload private PDF artifact` 均为 success。
+- **真实产物：** 私有 Artifact ID **13069988516**，文件 `main.pdf`；已实际下载、解压并在本地打开。中文完整构建 PDF **196页，A4**。PDF页可解析文本，未发现完全无可提取文字的页面。
+- **Q6：** 本次 GitHub runner 完整 XeLaTeX 编译和产物上传**已通过**；不代表数学终审已经完成。**Q5：** 基础纸张/字体嵌入检查已通过；只随机/分层抽查封面、目录、章节、末章、索引等10页，全部196页的逐页视觉校样仍待完成。
+- **Q1/Q2/Q3/Q4：** 原著283个PDF页面与中文内容的逐句、逐式、逐图、术语的完全一致性仍待独立出版级验收。索引仍是原书印刷页码，不可当作中文版页码。

@@ -2,7 +2,7 @@
 
 原著：Aisling McCluskey、Brian McMaster，*Integration with Complex Numbers: A Primer on Complex Analysis*，Oxford University Press，2022。ISBN 978-0-19-284607-5（精装）/ 978-0-19-284643-3（平装）；DOI `10.1093/oso/9780192846075.001.0001`。
 
-## 当前真实状态（2026-10-31）
+## 当前真实状态（2026-11-01）
 
 **11 章主体、进一步阅读和原著索引的中文 LaTeX 初译已入库；未通过全书数学终审、原图逐幅比对或整书 PDF 编译验收。** “八批完成”只表示按原书页码完成初译录入，不表示出版完成。
 
@@ -41,3 +41,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - 已对整书主入口、前后置资料及章节 TeX 文件实施分组静态检查：所检文件的环境、未转义花括号、有效数学定界符没有发现失配。此检查不等于 XeLaTeX 实际编译。
 - `scripts/check_sources.py` 是每次新增数学修订后需要执行的独立检查；GitHub 工作流已为本书添加调用。GitHub Runner 未成功启动时，这一步仍属于待执行状态。
 - 对原 PDF 第269–271页的核查、尖峰函数修正和积分假设补足见 `errata.md` 与 `quality-check.md`。
+
+## 首次整书成功构建（2026-11-01）
+
+- 已核实 GitHub Actions [41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958) 执行结果为 **success**；`discover`、书目/入口检查、本书源码数学回归、`XeLaTeX build`、PDF A4/字体检查及私有 Artifact 上传均通过。
+- 已从该运行的 `physics-mccluskey-mcmaster-integration-complex-pdf` Artifact（ID 13069988516）实际提取 `main.pdf`；中文版共 **196 页，A4**，下载需具有此私有仓库访问权限。该 Artifact 设置为保留14天，预计到2026-11-15；本聊天另提供独立下载的 PDF 文件。
+- 本次构建证明完整译稿可以成功编译，**不意味着原书283页已完成逐段逐式逐图的出版级校样**。已对封面、目录、章节及索引等10页进行初步视觉抽查，未覆盖全部196页；书末原著索引仍使用英文原版印刷页码。

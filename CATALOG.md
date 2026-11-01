@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | [《物理数学方法：习题与问题》](books/cicogna-mathematical-methods/README.md) | *Exercises and Problems in Mathematical Methods of Physics* | Giampaolo Cicogna | 数学物理方法、泛函分析与复分析 | 主分支已录入四章350道习题及350份同号详解，并保存作者答案与参考文献。 |
 | [《复积分：积分与求和的巧妙方法集萃》](books/ron-gordon-complex-integration/README.md) | *Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums* | Ron Gordon | 复分析、积分计算与求和技巧 | 八批全书中文 LaTeX 初译源码已录入，覆盖原 PDF 全255页：前言、序章、第1–6章及后记；尚待数学终审、XeLaTeX编译与出版级排版验收。 |
-| [《借助复数的积分：复分析初阶》](books/mccluskey-mcmaster-integration-complex/README.md) | *Integration with Complex Numbers: A Primer on Complex Analysis* | Aisling McCluskey、Brian McMaster | 复分析、复积分、留数定理与实积分 | 第1–11章、前言及书末资料的中文LaTeX初译已入库（原PDF共283页）；现进入全书逐式校勘与PDF验收阶段。 |
+| [《借助复数的积分：复分析初阶》](books/mccluskey-mcmaster-integration-complex/README.md) | *Integration with Complex Numbers: A Primer on Complex Analysis* | Aisling McCluskey、Brian McMaster | 复分析、复积分、留数定理与实积分 | 第1–11章和前后置材料已完成中文LaTeX初译录入；首次生成196页A4完整编译PDF，仍待出版终审。 |
 
 ## 分书详细资料
 
@@ -36,8 +36,8 @@
 
 - 原著作者：Aisling McCluskey、Brian McMaster；出版年：2022
 - 内容简介：以复数、复函数与路径积分为基础，逐步建立柯西理论、泰勒与洛朗展开、留数方法和实定积分求值技术。
-- 翻译进度：第1–11章、前言及书末资料的中文LaTeX初译已入库（原PDF共283页）；现进入全书逐式校勘与PDF验收阶段。
-- 质量状态：已纠正并记录部分原印数学差错、补全第11章关键证明条件；56份TeX经分组静态结构扫描无失配。全书逐句、逐图终审与整书XeLaTeX成功编译尚未完成。
+- 翻译进度：第1–11章和前后置材料已完成中文LaTeX初译录入；首次生成196页A4完整编译PDF，仍待出版终审。
+- 质量状态：GitHub Actions 41273000958 的书目、源码/数学回归、整书XeLaTeX、纸张字体预检、Artifact上传均通过；全书逐句逐式逐图终审和逐页视觉校样仍待完成。
 - [源码入口](books/mccluskey-mcmaster-integration-complex/README.md) · [进度](books/mccluskey-mcmaster-integration-complex/progress.md) · [质检](books/mccluskey-mcmaster-integration-complex/quality-check.md)
 - PDF：尚无已核实的仓库Release，成功构建后从Actions下载。
 - 说明：私人研究与校勘用途；原著及翻译权归权利人，未经许可不公开发行。
