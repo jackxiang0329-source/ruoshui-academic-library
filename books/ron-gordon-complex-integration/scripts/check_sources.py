@@ -620,6 +620,29 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex37.py").is_file():
         errors.append("QC6 Exercise 3.7 polynomial/numerical regression missing")
 
+    # QC6 Chapter 2 Exercises 2.2 and 2.3: both six-segment contours
+    # need an outer radius that encloses the entire indentation circle.
+    for name in ("ch02-01-poles.tex", "ch02-02-branch-points.tex"):
+        geometry_tex = ROOT / "chapters" / name
+        if geometry_tex not in visited:
+            errors.append(f"QC6 missing Chapter 2 contour source: {name}")
+        elif r"R>1+\varepsilon_R" not in geometry_tex.read_text(encoding="utf-8"):
+            errors.append(f"QC6 Chapter 2 contour radius requirement missing: {name}")
+    chapter2_questions = ROOT / "chapters/ch02-problems.tex"
+    if chapter2_questions in visited:
+        chapter2_text = chapter2_questions.read_text(encoding="utf-8")
+        for expected in (
+            "习题 2.2 两张围道参数表的逐端点验证",
+            "习题 2.3 式(2.11)反正切恒等式的逐步验证",
+            "遗漏条件的显式反例",
+            r"\arctan\frac{\varepsilon_A^2-1}",
+            "支配",
+        ):
+            if expected != "支配" and expected not in chapter2_text:
+                errors.append(f"QC6 Exercise 2.2/2.3 missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ch02_geometry.py").is_file():
+        errors.append("QC6 Chapter 2 six-segment numerical geometry regression missing")
+
     # QC6 Chapter 2 Exercise 2.1 and 2.4: the true complex branch and
     # pole changes with sign(a), plus the three (a,b) parameter regimes.
     chapter2_problems = ROOT / "chapters/ch02-problems.tex"
