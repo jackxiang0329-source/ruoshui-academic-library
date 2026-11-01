@@ -26,6 +26,7 @@ for pattern in (
     assert pattern in src, f"Chapter 9 cut-contour shape lost: {pattern}"
 assert src.count("red!75!black,->,thick") >= 8, "cut boundary arrows missing"
 assert "但微分却误排为 $dz$" in src, "original p.181 dw/dz misprint footnote removed"
+assert "正向边界" in src and "内侧圆弧顺时针" in src, "positive annular orientation caveat lost"
 
 # Γ1 is the complement of the narrow right-hand annular wedge (300 degrees).
 # Γ2 is the 60-degree right-hand wedge. The test point z=1.35 lies in
