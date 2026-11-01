@@ -43,9 +43,9 @@ def check(path, chinese_index=False):
     # Flag grossly underfilled interior pages (e.g., a lone final exercise
     # spilling onto its own A4 sheet). Front matter and the last index
     # pages are intentionally excluded.
-    text_pages=text.split("\\f")
-    sparse=[(i+1,len(re.sub(r"\\s+","",v))) for i,v in enumerate(text_pages[:count])
-            if 10<=i<count-4 and len(re.sub(r"\\s+","",v))<120]
+    text_pages=text.split("\f")
+    sparse=[(i+1,len(re.sub(r"\s+","",v))) for i,v in enumerate(text_pages[:count])
+            if 10<=i<count-4 and len(re.sub(r"\s+","",v))<120]
     if sparse:problems.append(f"Nearly empty interior pages: {sparse[:12]}")
     for name in ("第一章","第二章","第三章","第四章","第五章","第六章","第七章","第八章","第九章","第十章","第十一章"):
         if name not in text:problems.append("Missing chapter: "+name)
