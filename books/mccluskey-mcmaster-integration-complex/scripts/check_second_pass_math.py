@@ -110,7 +110,7 @@ def verify():
 
     # Chapter 10 Q14: symmetric cutoffs under t -> 1/t differ only by
     # a vanishing endpoint interval; bound its contribution explicitly.
-    if "明确处理倒数换元的截断误差" not in qc10 or "a_\\\\epsilon-b_\\\\epsilon" not in qc10:
+    if "明确处理倒数换元的截断误差" not in qc10 or ("a_"+chr(92)+"epsilon-b_"+chr(92)+"epsilon") not in qc10:
         raise AssertionError("10.6 Q14 exact cutoff-error proof missing")
     for eps in (1e-2,1e-3,1e-4):
         a=1/(1+eps)
