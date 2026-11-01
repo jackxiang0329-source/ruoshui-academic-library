@@ -599,6 +599,28 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex31ab_polynomials.py").is_file():
         errors.append("QC6 symbolic P3/P4/P5 recurrence missing")
 
+    # QC6 Exercise 3.6: branch-cut pole indentations and the real
+    # boundary-value inversion formula for the dilogarithm.
+    problem_36 = ROOT / "chapters/ch03-problems.tex"
+    if problem_36 not in visited:
+        errors.append("QC6 Exercise 3.6(a,b) source missing from main.tex")
+    else:
+        text_36 = problem_36.read_text(encoding="utf-8")
+        for expected in (
+            "习题 3.6(a) 负实轴支割线与双侧极点绕行的完整推导",
+            "习题 3.6(b) 二重对数反演关系的分支严格推导",
+            r"r_\pm",
+            r"I_{\rm cut}",
+            r"I_{\rm ind}",
+            r"\operatorname{Re}\operatorname{Li}_2(w\pm i0)",
+            r"\operatorname{Im}\operatorname{Li}_2(w\pm i0)",
+            r"\pm i\pi\log w",
+        ):
+            if expected not in text_36:
+                errors.append(f"QC6 Exercise 3.6 proof marker missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex36.py").is_file():
+        errors.append("QC6 Exercise 3.6 independent contour/dilog regression missing")
+
     # QC6 Exercise 3.2: explicit pole-avoiding semicircle proof,
     # uniform tanh bound and 65-digit finite-radius verification.
     problem_32 = ROOT / "chapters/ch03-problems.tex"
