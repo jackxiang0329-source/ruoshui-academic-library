@@ -516,3 +516,10 @@
 - [构建运行41293614174](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41293614174)：`discover`作业`failure`，`steps=[]`，`build`作业`skipped`，所以这次**根本没有进入新增第3–9章数学回归、XeLaTeX、PDF验收或附件上传**；不能把此结果误诊为某条TeX公式不合法。
 - [书目检查41293662621](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41293662621)：`catalog`作业为`failure`且无执行步骤，故也不能宣称书目脚本已运行。
 - 本轮全部新增源码、专项数学档、回归脚本、工作流声明均已在GitHub `main`回读确认，但**当前HEAD还没有通过实际整书复编和人工PDF逐页质检**。此前成功编译的198页PDF只作为历史快照/视觉基线，不能充当本轮新版成品。
+
+
+### 2026-11-01 第10–11章跨章一致性专项质量检查
+
+- **Q1/Q2：**[跨章数学报告](qc-ch10-ch11-cross-chapter-20261101.md)复核第10章三个不同收敛口径、§10.5左右斜边的分别衰减、第11章尖峰原印校勘、洛朗系数归一化及光滑路径左右导数；未发现本轮回读的已确认结论互相冲突。独立Python Simpson数值：高斯积分误差约$6×10^{-15}$；Beta积分$a=1/2$误差约$5.6×10^{-11}$；扇形积分误差约$2.4×10^{-15}$，并检验$g(z)-g(z+a)=e^{-z^2}$。
+- **回归脚本：**新增`scripts/check_ch10_ch11_crosschapter.py`和工作流步骤。上述独立数值结果不替代原文全部证明和源图审查；GitHub Runner尚未成功运行新增整套步骤。
+- **Q3/Q4/Q5/Q6：**全书插图逐幅对位、中文术语逐段终审、最新版XeLaTeX、完整PDF字体/索引/页面安全区和人工视觉校样仍属于未通过门槛。
