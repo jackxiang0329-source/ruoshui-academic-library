@@ -493,3 +493,17 @@ S(a)=-\int_0^\infty\tanh(\pi t)\operatorname{Im}\left(
 
 **严格验收边界：** 这是对两个具体原题的可复核数学补证、源文件提交和局部样张，不是949式逐一终审或全书PDF验收。正式最新版整书双轮XeLaTeX及所有回归脚本的CI运行仍待Runner真正启动，P1–P7不因本次局部结论变成完成；旧八批质检历史不修改。
 
+
+
+
+### QC6第三章续修：习题3.7对数矩的全阶闭式（2026-11-01）
+
+原题习题3.7在计算一次对数矩后还询问能否处理任意更高次幂。先前译稿只说可以形式上继续对参数求导，未给出统一可执行的计算法。本轮在真实 ch03-problems.tex 补入带收敛域 \(n>m+1>0\) 的全阶严格恒等式：对 \(k\in\mathbb Z_{\ge0}\)，令 \(\theta=\pi(m+1)/n\)，定义 \(R_0(t)=1,\ R_{k+1}(t)=-tR_k(t)-(1+t^2)R_k'(t)\)，则
+\[
+\int_0^\infty\frac{x^m(\log x)^k}{1+x^n}dx
+=\left(\frac\pi n\right)^{k+1}\csc\theta R_k(\cot\theta).
+\]
+明确列出 \(R_1=-t,\ R_2=1+2t^2,\ R_3=-t(5+6t^2)\)，并直接写出二次、三次对数矩的闭式。证明以Beta积分和参数微分为出发点，对紧子域 \(-1+\eta\le m\le n-1-\eta\) 给出两端独立可积支配，任何固定整数 \(k\) 都可合法换序；不能在原印不完整的 \(m>-1\) 约束缺失下使用。
+
+新增 scripts/qc_six_fixes_round6_ex37.py：纯Python精确整数系数递推至5阶，3组 \((n,m)=(3,0),(5,1),(2.5,-0.2)\) 各对 \(k=0,1,2,3\) 共12组实积分作60位 mpmath 独立核验，最大所测误差约 \(8.44\times10^{-46}\)，全低于 \(10^{-40}\)。A4 ctexbook/11pt/全书同版心数学公式一页双轮XeLaTeX局部样张实际通过，无Overfull、Missing character或LaTeX Error，渲染目检通过。正文提交 31a5fab2489cee53e1a484131949bc8d5956eb49，数值回归 b3cf5705b7af15605da4d88561183e4ba8aa6faa，check_sources.py 防回归 17ce6286d571a7d3b1fad2910adab4d2053aeffa。本轮不改变原书编号公式总数，不代替全书949式逐式独立审校和整稿PDF出版印前。
+
