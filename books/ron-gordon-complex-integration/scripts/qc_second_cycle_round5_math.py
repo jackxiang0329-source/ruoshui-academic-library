@@ -8,9 +8,8 @@ def check(tag, v, w, tol="1e-24"):
     assert error<m.mpf(tol),tag
 pi=m.pi
 # Invert the x>1 tail by x -> 1/t: PV pairs become ordinary (0,1) integrals.
-I=m.quad(lambda x:-2*m.log(x)/(1-x*x),[0,mp:=m.mpf(".5"),1])
+I=m.quad(lambda x:-2*m.log(x)/(1-x*x),[0,m.mpf(".5"),1])
 check("(4.26)",I,pi*pi/4)
-I=m.quad(lambda x:m.log(x)**2/(x*x-1)**2,[0,m.mpf(".5"),m.mpf("1.001"),2,100]) if False else None
 check("(4.47)",m.quad(lambda x:m.log(x)**2/(x*x-1)**2,[0,m.mpf(".5"),m.mpf(".9"),1,2,10,m.inf]),pi*pi/4)
 check("(4.48) PV",m.quad(lambda x:m.log(x)/(1-x*x),[0,m.mpf(".5"),1]),-pi*pi/8)
 check("(4.73)",m.quad(lambda x:m.log(x)*m.log(1+x)/(x*x-1),[0,m.mpf(".5"),1,2,10,m.inf]),m.mpf(7)/8*m.zeta(3)+pi*pi*m.log(2)/4)
