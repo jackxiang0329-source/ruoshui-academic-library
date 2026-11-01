@@ -64,15 +64,50 @@ a, b = 3 - 0.5j, -7 + 6j
 check(abs(a*b - (-18 + 21.5j)) < 1e-13, "2.1 complex product fails")
 check(abs((4-18j)*(2+9j) - 170) < 1e-13, "2.1 real-valued product fails")
 
-# The editable red similar triangle in 2.2.7 has TikZ coordinates:
-# 1=(1.5,0), w=(2.4,1.5), z=(2,1.1), wz=(2.1,3.76).
-# Normalize 1's graphical coordinate to one complex unit.
-w = complex(2.4, 1.5)/1.5
-z = complex(2.0, 1.1)/1.5
-wz_drawn = complex(2.1, 3.76)/1.5
-check(abs(w*z-wz_drawn) < 1e-12, "2.2 similar triangles inconsistent")
-for marker in ("(1.5,0)", "(2.4,1.5)", "(2.0,1.1)", "(2.1,3.76)"):
-    check(marker in ch22, "2.2 TikZ triangle changed: " + marker)
+# Original PDF pp33--34: both conjugate/modulus and polar-coordinate
+# diagrams include horizontal coordinate projection segments, plus properly
+# placed Re/Im labels inside the editable figure border.
+for marker in (
+    "(-1.95,-2.85) rectangle (5.45,3.55)",
+    r"\draw[gray!70] (0,2)--(Z)",
+    "(-2.2,-.9) rectangle (6.9,3.95)",
+    r"\draw[gray!65] (0,2.6)--(Z) (Z)--(4,0)",
+    r"\node[left] at (0,2.6) {$\operatorname{Im}(z)=y$}",
+):
+    check(marker in ch22, "2.2 coordinate-projection TikZ regressed: " + marker)
+
+# Original printed p.22: arctan(|y|/|x|) is only defined if x != 0,
+# and the reference angle on the imaginary axis is pi/2, not acute.
+check("$x\\ne0$" in ch22 and "参考角就是 $\\pi/2$" in ch22,
+      "2.2 coordinate-axis inverse-trig boundary case disappeared")
+check("可能退化为共线三点" in ch22,
+      "2.2 nondegenerate similar-triangle caveat disappeared")
+
+# Source p.26: parallelogram has z upper-left, w lower-right, their
+# sum slightly left of the imaginary axis; check vector addition exactly.
+W = complex(2.9,-.25)
+Z = complex(-3.25,2.7)
+S = complex(-.35,2.45)
+check(abs(W+Z-S) < 1e-12, "2.2 parallelogram does not represent w+z")
+check(Z.real < S.real < 0 < W.real,
+      "2.2 parallelogram no longer matches original source point order")
+for marker in ("(2.9,-.25)","(-3.25,2.7)","(-.35,2.45)",
+               "(Z)--(S)--(W)"):
+    check(marker in ch22, "2.2 parallelogram source geometry changed: "+marker)
+
+# Original p.27 fig: 1 at (1.5,0), w slightly above/right of 1,
+# z far upper-right, wz higher and to the left of z. Red/blue
+# triangles are similar because P = W*Z/E under scale=1.5.
+E = 1.5
+W = 1.8+.9j
+Z = 3.3+2.7j
+P = 2.34+5.22j
+check(abs(W*Z/E-P)<1e-12, "2.2 red similar triangle incorrectly scaled")
+check(0 < W.imag < Z.imag < P.imag and W.real < P.real < Z.real,
+      "2.2 multiplication diagram original ordering lost")
+for marker in ("(1.5,0)","(1.8,.9)","(3.3,2.7)","(2.34,5.22)",
+               r"\draw[red!75!black,thick] (O)--(Z)--(P)--cycle"):
+    check(marker in ch22, "2.2 multiplication TikZ changed: "+marker)
 
 # Every point e^{2*pi*i*k/7} is a 7th root of 1; no duplicates.
 roots = [cmath.exp(2j*math.pi*k/7) for k in range(7)]
