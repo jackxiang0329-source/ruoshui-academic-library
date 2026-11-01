@@ -59,7 +59,7 @@ contains_all(ch, [
     "第~1--4~类默认 $a<b$",
     r"\emph{第~9~类 $\R$ 同时是开集和闭集}",
     r"|a_n|\le K",
-    "为避免随后讨论复数数列时不产生歧义",
+    "以便随后讨论复数数列时不产生歧义",
 ], "ch1-pdf-pp15--19 exact corrections")
 table_block = ch.split(r"\begin{tabular}{@{}rll@{}}", 1)[1].split(r"\end{tabular}", 1)[0]
 interval_rows = re.findall(r"(?m)^\s*(?:[1-9]|10)\s+&\s+\$", table_block)
