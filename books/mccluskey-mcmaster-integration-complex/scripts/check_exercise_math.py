@@ -87,6 +87,14 @@ def check() -> None:
                 if xt+1e-9 < g(yt)+1/n:
                     raise AssertionError(f"6.7-15(f) star violation n={n} y={y} t={t}")
 
+    # Chapter 7 source fidelity: delta's quarter-circle parameter ends at
+    # t=1/2, and Q6(b) is centered at the origin, not at 2.
+    q7text=(ROOT/"qc-ch07-exercises.md").read_text(encoding="utf-8")
+    q7q2=q7text.split("## 2.",1)[1].split("## 3.",1)[0]
+    q7q6=q7text.split("## 6.",1)[1].split("## 7.",1)[0]
+    if "1/2" not in q7q2 or "C(0,1)" not in q7q6 or "C(2,1)" in q7q6:
+        raise AssertionError("Chapter 7 Q2/Q6 contour source details regressed")
+
     # Chapter 7: both real integrals obtained via star-domain contour deformation.
     close("7.7-2(d)",
           integrate(lambda t: (1+2*t**3)/(1+t*t-2*t**3+t**6),
