@@ -103,10 +103,8 @@ for src in (a, b):
 for marker in (
     "习题 2.2 两张围道参数表的逐端点验证",
     "习题 2.3 式(2.11)反正切恒等式的逐步验证",
-    r"\Gamma",  # Optional chapter-wide geometry labels need not be literal.
 ):
-    if marker != r"\Gamma":
-        assert marker in problems, marker
+    assert marker in problems, marker
 assert r"\arctan\frac{\varepsilon_A^2-1}" in problems
 assert "遗漏条件的显式反例" in problems
 print("PASS: both six-segment contours, exact (2.11), and invalid-radius regression")
