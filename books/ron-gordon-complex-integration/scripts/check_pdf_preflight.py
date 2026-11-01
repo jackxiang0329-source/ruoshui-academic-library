@@ -44,11 +44,24 @@ def main() -> int:
     # look correct yet silently collapse all equation hyperlinks to one
     # destination per chapter.  Verify the actual PDF named destinations.
     destinations = run("pdfinfo", "-dests", str(pdf))
-    equation_destinations = set(re.findall(r'"equation\.\d+\.\d+"', destinations))
+    # amsmath uses different anchor namespaces for tagged displays.
+    # equation yields equation.<chapter>.<counter>; align with manual \tag
+    # yields AMS.<counter>. The old equation-only test missed valid links.
+    destination_names = re.findall(
+        r'(?m)^\s*\d+\s+\[.*?\]\s+"([^"]+)"\s*$',
+        destinations,
+    )
+    equation_destinations = {
+        name for name in destination_names
+        if re.fullmatch(r"equation\.(?:\d+\.)*\d+|AMS\.\d+", name)
+    }
+    numbered_eq = sum(name.startswith("equation.") for name in equation_destinations)
+    numbered_ams = sum(name.startswith("AMS.") for name in equation_destinations)
     if len(equation_destinations) < 900:
         errors.append(
-            f"collapsed or missing equation hyperlink destinations: "
-            f"{len(equation_destinations)} unique (expected at least 900)"
+            "collapsed or missing math hyperlink destinations: "
+            f"{len(equation_destinations)} unique "
+            f"({numbered_eq} equation.*, {numbered_ams} AMS.*; expected at least 900)"
         )
 
     font_report = run("pdffonts", str(pdf))
@@ -88,7 +101,7 @@ def main() -> int:
             if matches:
                 errors.append(f"{label}: {len(matches)} occurrence(s)")
 
-    print(f"Publication PDF preflight: {pages} pages; {size}; {embedded} embedded font records; {len(equation_destinations)} unique equation destinations")
+    print(f"Publication PDF preflight: {pages} pages; {size}; {embedded} embedded font records; {len(equation_destinations)} unique math destinations ({numbered_eq} equation.*, {numbered_ams} AMS.*)")
     if errors:
         for error in errors:
             print("FAIL:", error, file=sys.stderr)
