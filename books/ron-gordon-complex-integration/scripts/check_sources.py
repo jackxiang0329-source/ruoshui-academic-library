@@ -297,6 +297,38 @@ def main() -> int:
             if re.search(r"\$[^$]*[α-ωΑ-Ω][^$]*\$", fig_text):
                 errors.append(f"raw Greek glyph inside math mode in {fig}")
 
+
+    # Second-cycle QC7: all five Chapter 5 back-half figure captions
+    # must leave numbering to the ctexbook figure counter.
+    for relative in ("figures/ch05-bromwich-no-branch.tex",
+                     "figures/ch05-bromwich-branch.tex",
+                     "figures/ch05-heat-curves.tex",
+                     "figures/ch05-two-branch.tex",
+                     "figures/ch05-mellin-cuts.tex"):
+        fp = ROOT / relative
+        if fp not in visited:
+            errors.append(f"QC7 missing Figure 5.7-5.11: {relative}")
+        elif re.search(r"\\caption\{\s*图\s*5\.(?:[7-9]|1[01])(?:\s|[：:])",
+                       fp.read_text(encoding="utf-8")):
+            errors.append(f"QC7 duplicated figure caption number: {relative}")
+
+    # With arg(z) in [0,2pi), both lips of the NEGATIVE cut have arg(z)=pi.
+    # Only log(1+z) jumps by +i*pi/-i*pi. This must not regress to the
+    # mathematically inconsistent original signs of (5.245)/(5.251).
+    mellin_source = ROOT / "chapters/ch05-11-mellin-log-powers.tex"
+    if mellin_source not in visited:
+        errors.append("QC7 Mellin contour chapter missing")
+    else:
+        ms = uncomment(mellin_source.read_text(encoding="utf-8"))
+        if ms.count(r"=e^{i\pi(s+1)}") < 2 or "=e^{-i\\pi(s+1)}" in ms:
+            errors.append("QC7 (5.245)/(5.251) inconsistent negative-cut phase")
+        if r"-2\pi i\,e^{i\pi s}\int_1^\infty" not in ms:
+            errors.append("QC7 (5.247) contour-jump sign regression")
+        if r"&=-4\pi i\,e^{i\pi s}\int_1^\infty" not in ms:
+            errors.append("QC7 (5.253) squared-log jump sign regression")
+    if not (ROOT / "scripts/qc_second_cycle_round7_math.py").is_file():
+        errors.append("QC7 independent Mellin branch regression script missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
