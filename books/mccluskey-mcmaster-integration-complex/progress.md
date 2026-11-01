@@ -429,3 +429,11 @@
 - 新建\`qc-backmatter-bilingual-index.md\`记录原书文献列表与索引页码核验，\`scripts/check_backmatter.py\`对13条、153对、锚点页码及中英双标签作可重复检查；已接入本书构建工作流 XeLaTeX 前的独立步骤。
 - **PDF旧快照复核：**从本地留存的成功GitHub Actions运行41281083753原始zip解出main.pdf，大小1,074,510字节，共198页A4，精确SHA256为985fab5e52a7ccd7efe12955675e6555f8ab7d0d268fb2edf66e6c5a09ee7556。其第195–196页中文版主题索引各有75、85个内部跳转，合计160个；整册有295个链接（含3个外链），无目标页码超出198页范围者。**上述数值只证实旧构建快照，不证实最新HEAD已重新编译。**
 - **CI实际阻碍持续：**最新GitHub Actions作业在discover/catalog阶段无法启动（返回failure且未提供执行步骤日志），因而本书XeLaTeX和新增书目检查没有获得真实runner通过记录。不能用脚本入库、本地源码解析或旧PDF替代最新整书构建成功。
+## 2026-11-01 本轮：原PDF书末对位、真实附件溯源及GitHub托管运行器故障隔离
+
+- **原著已核对：**完整PDF第280页13项文献、第281页留白、第282–283页原著英文索引；对应中文两份索引各153项，实际检查153对主/子项的次序、名称和层级，修正inverse/reverse triangle inequality两条独立原著词条的重复中文名称，保留原书印刷页24。
+- **自动回归：**新增scripts/check_backmatter.py检查13项文献、153对索引、原书关键原印页码和两个英文术语，接入.github/workflows/build-pdf.yml；并在源码结构上重新执行独立同等检查，13/13、153/153通过。因GitHub托管运行器当前未正常启动，不虚报此脚本已在runner上执行。
+- **原始成功PDF真溯源：**从运行41281083753的原始zip重新提取main.pdf：1,074,510字节、198页A4、SHA256为985fab5e52a7ccd7efe12955675e6555f8ab7d0d268fb2edf66e6c5a09ee7556。过往名称相近的另存PDF哈希可不同，不能凭命名断言与原附件逐字节相等。新增qc-pdf-provenance-and-layout-baseline-20261101.md记录198页、295个链接和版式基线。
+- **旧版版式两处待复核：**旧PDF第146页、第193页是正文偏稀疏的页面（其中第193页只有最后一小段正文），但本轮已增加第11章严格证明可能改变分页，因此不基于旧快照盲目修改分页。新版一旦能正式编译，应重新定位这两个区域。
+- **GitHub Actions 失败性质隔离：**两个现有工作流分别在discover/catalog、且没有执行任何steps时失败，日志API返回BlobNotFound；新建一次性最小runner-provisioning-diagnostic.yml使用ubuntu-22.04，仅运行echo/uname/python3，运行41287406735仍失败且steps=null。已在无LaTeX/无仓库脚本的最小实验中复现启动失败，因此当前无证据指向本书TeX代码。需在GitHub界面检查Actions可用性、运行器许可/额度或平台状态。
+- **本批全部源码已实际推送main并回读；未获得包含最新第11章/双索引修订的整书XeLaTeX产物**。下一批仍优先解决宿主runner可用性与完整PDF、逐页视觉终审。
