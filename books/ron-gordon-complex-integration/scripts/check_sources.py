@@ -121,6 +121,29 @@ def main() -> int:
         errors.append(f"chapter 2 formula tags: missing={missing_two}, "
                       f"duplicates={duplicates_two}, unexpected={excess_two}")
 
+
+    # Second audit cycle: finite contour segments must join exactly at
+    # the intersection of Re z = ±epsilon_A with |z|=R.
+    for relative, min_count in (
+        ("chapters/ch02-02-branch-points.tex", 4),
+        ("chapters/ch02-03-mixed-a-gt-b.tex", 2),
+        ("chapters/ch02-04-mixed-a-lt-b.tex", 2),
+        ("chapters/ch02-05-mixed-coincident.tex", 2),
+    ):
+        path = ROOT / relative
+        if path not in visited:
+            errors.append(f"second-cycle missing Chapter 2 source: {relative}")
+            continue
+        source = uncomment(path.read_text(encoding="utf-8"))
+        if source.count(r"\sqrt{R^2-\varepsilon_A^2}") < min_count:
+            errors.append(f"Chapter 2 outer-circle intersection regression: {relative}")
+    for relative in ("figures/pole-contour.tex", "figures/branch-contour.tex",
+                     "figures/mixed-contour.tex"):
+        path = ROOT / relative
+        if path in visited and re.search(
+                r"\\caption\{图\s*2\.[123]\s*[：:]", path.read_text(encoding="utf-8")):
+            errors.append(f"duplicate manually numbered Chapter 2 caption: {relative}")
+
     chapter_three_tags: list[int] = []
     for path in chapters:
         src = uncomment(path.read_text(encoding="utf-8"))
