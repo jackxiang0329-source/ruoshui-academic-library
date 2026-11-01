@@ -360,6 +360,31 @@ def main() -> int:
     if not (ROOT / "scripts/qc_prepress_ch06_gamma_figures.py").is_file():
         errors.append("prepress Chapter 6 gamma/figure numeric regression absent")
 
+
+    # Six-fix phase 1 (after the two eight-batch audits): figures 6.1–6.3
+    # must have calibrated logarithmic ticks, TWO distinct data traces,
+    # and a checked numerical regeneration script.
+    for rel, num, npts in (
+        ("figures/ch06-loglog-basic.tex", "6.1", 19),
+        ("figures/ch06-loglog-next.tex", "6.2", 19),
+        ("figures/ch06-stieltjes-error.tex", "6.3", 16),
+    ):
+        fig = ROOT / rel
+        if fig not in visited:
+            errors.append(f"six-fix phase1 missing Figure {num}: {rel}")
+            continue
+        src = fig.read_text(encoding="utf-8")
+        if r"\log_{10}x" not in src or "node[left,scale" not in src:
+            errors.append(f"six-fix phase1 Figure {num} uncalibrated axes")
+        traces = re.findall(
+            r"\\draw\[(?:blue|red)[^]]*\]\s*plot\[smooth\]\s*coordinates\s*\{([^}]*)\}",
+            src, re.S)
+        if len(traces) != 2 or any(len(re.findall(r"\([^()]+\)", t)) != npts
+                                    for t in traces):
+            errors.append(f"six-fix phase1 Figure {num} plot data count mismatch")
+    if not (ROOT / "scripts/qc_six_fixes_round1_figures.py").is_file():
+        errors.append("six-fix phase1 numeric figure audit script missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
