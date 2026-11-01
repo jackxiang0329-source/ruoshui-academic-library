@@ -120,3 +120,6 @@ GitHub远端静态回读三图确认7×20、2×14、2×25组数据齐全，数�
 **CI核查：** 修改触发的 [run 41285294523](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294523) 第1次与失败作业重试第2次均在 `discover` 0步骤时失败、`build` 未运行。没有实际的新 PDF artifact 或最终 XeLaTeX 日志可用，不将未运行的 `check_sources.py`、全部 `qc_*.py`、双轮 XeLaTeX、字体/溢出/锚点检查记为通过。P1–P4 的全量逐式/逐图/逐题及逐句终校未过；P7 授权证明未获得。旧八批记录未改。
 
 **后续可关闭条件：** 取得最新版 `main` 完整工作树并实际运行完整数学、源码、双轮 XeLaTeX 与 PDF preflight；逐页核验出版页、36图及949式交叉引用，再依证据更新 P5/P6。只做 CI 接线或书面说明不能替代完成。
+
+
+**第6/6批续修补记（同日）：** 解析器抽取过程出现过中间提交 `279b9be` 的源码拼接损坏，已在 `fe3d153d8acedfe18ec30c45bcaee5cad83eba2d` 实际重建并远端回读；当前以该修复版为准，不能把有损坏的中间提交判为编译可用。对应 [Actions 41285585689](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285585689) 仍是 discover 0步骤失败、build跳过，故 P5/P6 维持**未通过**。此次原著文件库读取确认英文PDF共255页、第一页为书名页、原PDF第251–252页有(6.119)–(6.124)公式，未因此重复认领第5/6批数学修正。
