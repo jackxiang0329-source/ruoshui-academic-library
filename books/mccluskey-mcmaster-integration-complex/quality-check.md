@@ -351,3 +351,9 @@
 - **数值交叉核验：**使用SymPy核验第2章复数幂、第3章四种二阶偏导、第4章函数极限与复对数、第10章有理积分/留数；用Python标准库的独立数值积分+留数实现第10章第2–18题（编号第1题为证明题，不作数值拟合）。第10章脚本最初在直接有限区间截断时发现尾部误差，已改为无穷区间变量代换与主值奇点消去，所有测试在本地通过。
 - **CI真实证据：**GitHub Actions run [41279118191](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41279118191) 中，本书的Chapter 2、Chapter 3–4、Chapter 10和QC ledger四项新检查均已记录为\`success\`。该运行的XeLaTeX与PDF后置验证最后读取时尚未完成；不能把数学回归步骤通过直接等同整本PDF重新编译成功。
 - **依然未完成：**全书每条定理和例题的独立数学复核、每幅图与原著对位比较、逐句翻译出版级终审、整书197页人工视觉逐页校样、第三方数学复审、正式出版社勘误核查。
+
+### 2026-11-01 全127题数学质检与整书PDF的真实构建复核
+- GitHub Actions https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41279118191 的本书子作业 build (mccluskey-mcmaster-integration-complex) 为 success。Chapter 2、Chapter 3-4、Chapter 6-9、Chapter 10 数学回归、127题覆盖账本、XeLaTeX、A4字体和全页PDF预检及私有附件上传均有真实 runner 成功记录。
+- 本书成功构建的Git提交为 36bae788088773d9564fed25d42e575f64d2fbe3，私有Artifact ID 13072860600。实际下载zip提取 main.pdf，PDF共有197页A4，SHA256为 2c903105b7be3305441a0eacf8c34ad3fbdd708cc6e5f5e5ec25bb3a72b72751。
+- 使用PyMuPDF逐页比较该次新PDF与上一已核验197页PDF，197/197页提取文字完全相同。本轮只新增独立质检文档和数学回归脚本，原书中文正文未被擅改。
+- 工作流其它书稿作业可能有独立失败，不能归因为本书失败；本书机器回归成功也不能当作127道题都通过第三方数学出版终审。
