@@ -620,6 +620,31 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex37.py").is_file():
         errors.append("QC6 Exercise 3.7 polynomial/numerical regression missing")
 
+    # QC6 Chapter 2 Exercise 2.1 and 2.4: the true complex branch and
+    # pole changes with sign(a), plus the three (a,b) parameter regimes.
+    chapter2_problems = ROOT / "chapters/ch02-problems.tex"
+    if chapter2_problems not in visited:
+        errors.append("QC6 Chapter 2 problems not included in main.tex")
+    else:
+        chapter2_source = chapter2_problems.read_text(encoding="utf-8")
+        for required in (
+            "习题 2.1 两种参数符号的上半平面留数证明",
+            "习题 2.4 两类积分的全参数严格求值",
+            r"R_+(z)",
+            r"R_-(z)",
+            r"\operatorname{Res}_{z=ib}R_-",
+            r"-\frac{\pi}{|a|}",
+            r"\log(a+b)-\frac{b}{a+b}",
+            r"\log(2b)-\frac12",
+            r"\frac2{a^2}",
+            "二阶极点",
+            "支点",
+        ):
+            if required not in chapter2_source:
+                errors.append(f"QC6 Chapter 2 exercise proof marker missing: {required}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ch02_ex21_ex24.py").is_file():
+        errors.append("QC6 Chapter 2 integral/residue independent regression missing")
+
     # QC6 Exercise 3.12: a fully oriented cotangent contour with a
     # branch-aware square root and a certified convergent example.
     problem_312 = ROOT / "chapters/ch03-problems.tex"
