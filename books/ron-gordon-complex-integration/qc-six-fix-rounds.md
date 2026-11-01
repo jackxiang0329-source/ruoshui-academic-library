@@ -121,10 +121,10 @@
 
 ### 第6/6批续修：PDF 数学锚点门禁纠错（2026-11-01）
 
-**本次定位的是可复现的验收程序缺陷，而非重复认领前五批数学整改。** 原 \`scripts/check_pdf_preflight.py\` 仅以正则 \`"equation\.\d+\.\d+"\` 统计 PDF 命名目标，漏掉手工 \`\tag\` 的 \`align\` 环境实际产生的 \`AMS.<n>\` 目标；因此即使整书锚点正确，也有被误报“不足900个”的风险。实际使用本地 XeLaTeX **双轮**编译 book 类最小样例（两个 equation、一个 align），Poppler \`pdfinfo -dests\` 返回 \`equation.0.2\`、\`equation.0.3\` 以及 \`AMS.1\`、\`AMS.2\`、\`AMS.4\`，另有 \`page.1\` 和 \`Doc-Start\`。这里的 \`AMS.*\` 有辅助目标，**不能把目标总数直接等同于已核准的公式数**。
+**本次定位的是可复现的验收程序缺陷，而非重复认领前五批数学整改。** 原 `scripts/check_pdf_preflight.py` 仅以正则 `"equation\.\d+\.\d+"` 统计 PDF 命名目标，漏掉手工 `\tag` 的 `align` 环境实际产生的 `AMS.<n>` 目标；因此即使整书锚点正确，也有被误报“不足900个”的风险。实际使用本地 XeLaTeX **双轮**编译 book 类最小样例（两个 equation、一个 align），Poppler `pdfinfo -dests` 返回 `equation.0.2`、`equation.0.3` 以及 `AMS.1`、`AMS.2`、`AMS.4`，另有 `page.1` 和 `Doc-Start`。这里的 `AMS.*` 有辅助目标，**不能把目标总数直接等同于已核准的公式数**。
 
-- **实际代码修正**：\`scripts/check_pdf_preflight.py\` 现在按真实 Poppler 行格式提取命名目标，并识别 \`equation.*\` 与 \`AMS.*\` 两种数学目标，分别报告数量，保留“数学目标总数少于900即拒绝”门禁。源码提交 \`9f7b75c7541c18da50eddaf7c9d092fff9ecf310\`；将解析逻辑抽取为可单测函数，提交 \`279b9be6a8f939b25bdf1894e00db588817776c9\`。
-- **新增防回归测试**：\`scripts/qc_six_fixes_round6_pdf_anchors.py\` 覆盖真实 Poppler 格式、6个塌缩目标的拒绝、700个 equation 与250个 AMS 混合目标以及过滤无关 \`page.*\`，提交 \`b476efa33f1ca456593f42e7c0db53beed60eb2e\`。本地按同一解析代码验证四组样例均通过（含上述 XeLaTeX 真PDF命名目标）；**新脚本在远端整仓 CI 的实际执行仍待恢复Runner**。
-- **远端读回/CI现实**：提交 \`9f7b75c\` 对应的 Actions [run 41285294523](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294523) 在 discover 作业0步骤即失败、build跳过；已调用失败作业重试并确认 attempt=2 仍为 discover 0步骤失败。独立 catalog [run 41285294554](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294554) 也是0步骤失败。这不构成源码/数学回归失败的证据，也没有新版PDF成功证据。
+- **实际代码修正**：`scripts/check_pdf_preflight.py` 现在按真实 Poppler 行格式提取命名目标，并识别 `equation.*` 与 `AMS.*` 两种数学目标，分别报告数量，保留“数学目标总数少于900即拒绝”门禁。源码提交 `9f7b75c7541c18da50eddaf7c9d092fff9ecf310`；将解析逻辑抽取为可单测函数，提交 `279b9be6a8f939b25bdf1894e00db588817776c9`。
+- **新增防回归测试**：`scripts/qc_six_fixes_round6_pdf_anchors.py` 覆盖真实 Poppler 格式、6个塌缩目标的拒绝、700个 equation 与250个 AMS 混合目标以及过滤无关 `page.*`，提交 `b476efa33f1ca456593f42e7c0db53beed60eb2e`。本地按同一解析代码验证四组样例均通过（含上述 XeLaTeX 真PDF命名目标）；**新脚本在远端整仓 CI 的实际执行仍待恢复Runner**。
+- **远端读回/CI现实**：提交 `9f7b75c` 对应的 Actions [run 41285294523](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294523) 在 discover 作业0步骤即失败、build跳过；已调用失败作业重试并确认 attempt=2 仍为 discover 0步骤失败。独立 catalog [run 41285294554](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294554) 也是0步骤失败。这不构成源码/数学回归失败的证据，也没有新版PDF成功证据。
 
 **本次验收结论：** 数学PDF锚点门禁的已证实误判缺陷已实改，不代表实际书稿拥有足量唯一数学锚点，更不代表 P5/P6 通过。最新版完整源码回归、数学脚本、两轮XeLaTeX、PDF目标/溢出/字体和逐页视觉终验**仍未通过/未取得可核验产物**；原版权授权 P7 仍未通过。旧八批历史记录保持原样。
