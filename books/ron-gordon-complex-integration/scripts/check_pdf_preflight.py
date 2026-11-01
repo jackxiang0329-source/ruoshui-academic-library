@@ -166,6 +166,42 @@ def main() -> int:
         )
     errors.extend(equation_anchor_mismatches(equation_destinations, expected_names))
 
+    # Source \tag -> compiled \label -> PDF target; count alone is insufficient.
+    aux = pdf.with_suffix(".aux")
+    if not aux.is_file():
+        errors.append(f"missing compiled formula-reference aux: {aux}")
+    else:
+        compiled = re.findall(
+            r'(?m)^\\newlabel\{eq:([1-6]\.\d+)\}'
+            r'\{\{\{([1-6]\.\d+)\}\}\{.*\{(AMS\.\d+)\}\{\}\}$',
+            aux.read_text(encoding="utf-8", errors="replace"),
+        )
+        names = [n for n, printed, target in compiled]
+        targets = [target for n, printed, target in compiled]
+        chapters_dir = Path(__file__).resolve().parents[1] / "chapters"
+        source_names = {
+            f"{ch}.{number}"
+            for tex in chapters_dir.glob("*.tex")
+            for ch, number in re.findall(
+                r"\\tag\{([1-6])\.(\d+)\}",
+                re.sub(r"(?<!\\)%[^\n]*", "", tex.read_text(encoding="utf-8")),
+            )
+        }
+        if len(compiled) != source_tags or set(names) != source_names:
+            errors.append(
+                f"formula aux does not match source: {len(compiled)} entries, "
+                f"{len(set(names))} distinct labels, {len(source_names)} source labels"
+            )
+        if len(set(names)) != len(names) or len(set(targets)) != len(targets):
+            errors.append("duplicate formula label or AMS destination in aux")
+        invalid = [
+            (n, printed, target)
+            for n, printed, target in compiled
+            if n != printed or target not in equation_destinations
+        ]
+        if invalid:
+            errors.append(f"invalid formula label or PDF destination: {invalid[:10]}")
+
     font_report = run("pdffonts", str(pdf))
     # Poppler lines end with columns: emb, sub, uni, object ID, generation.
     font_lines = font_report.splitlines()[2:]
