@@ -27,12 +27,14 @@ def main():
         raise AssertionError(f"Original p280 lists 13 titles, got {len(books)}")
     anchors=("Ahlfors, L.","Beck, M.","Churchill, R.","Dyer, R.",
              "Howie, J.","McCluskey, A.","Needham, T.","Norton, R.",
-             "Priestley, H.","Rudin, R.","Stein, E.","Stewart, I.",
+             "Priestley, H.","Rudin, W.","Stein, E.","Stewart, I.",
              "Yue Kuen Kwok.")
     for n,(line,anchor) in enumerate(zip(books,anchors),1):
         if anchor not in line:
             raise AssertionError(f"Bibliography entry {n} title/author order changed")
 
+    if "原著 PDF 第280页将作者误印为 Rudin, R." not in BIB:
+        raise AssertionError("Original source bibliography correction note missing")
     a=index_rows(PRINTED)
     b=index_rows(CHINESE)
     if len(a)!=153 or len(b)!=153:
