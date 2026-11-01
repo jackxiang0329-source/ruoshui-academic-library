@@ -45,6 +45,10 @@ def main():
               math.cos(x)*math.cosh(y)-1j*math.sin(x)*math.sinh(y))
     close("4.5(2) cosine 2",cmath.cos(1j*math.acosh(2)),2)
     close("4.5(2) sine 4i",cmath.sin(1j*math.asinh(4)),4j)
+    # Chapter 4 Q6: the printed source is cos(i z), not cos(i conjugate(z)).
+    # cos(i z)=cosh(z) is entire and satisfies CR everywhere.
+    for z in (.2+.7j,-2+.3j,1.1-1.4j):
+        close("4.5(6) cos(i z)=cosh(z)",cmath.cos(1j*z),cmath.cosh(z))
     # Chapter 4 Q16(b) Re(z^5) and harmonic coefficient values.
     for x,y in ((.2,.3),(-1.,2.)):
         close("4.5(16b) Re(z^5)",
@@ -63,7 +67,17 @@ def main():
         w=1j+eps*(1+1j)
         close("4.5(19b)",(w**6+1)/(w**4-1),-1.5,3e-5)
     z0=2+3j
-    close("4.5(20) conjugate",z0**2+4*z0.conjugate(),3)
+    close("4.5(20a) conjugate",z0**2+4*z0.conjugate(),3)
+    # Q21 has 5*z (no conjugate); the limit is 3 as |z| tends to infinity.
+    for z in (100+30j,-70+20j,15-90j):
+        close("4.5(21b)",3*z*z/(z*z+5*z+29),3,0.04)
+    # Keep the exact source distinctions from being silently regressed.
+    q6text=(ROOT/"qc-ch04-exercises-01-10.md").read_text(encoding="utf-8")
+    q21text=(ROOT/"qc-ch04-exercises-11-22.md").read_text(encoding="utf-8")
+    if "cos(i\\bar z)" in q6text or "cos(iz)" not in q6text:
+        raise AssertionError("4.5 Q6 must preserve the printed cos(i z)")
+    if "5\\bar z" in q21text or "5z" not in q21text:
+        raise AssertionError("4.5 Q21 must preserve the printed 5z")
     print("PASS Chapter 3-4 exercise numerical/algebraic regressions")
     print("LIMIT: mathematical proofs, source fidelity and full PDFs require separate review")
 
