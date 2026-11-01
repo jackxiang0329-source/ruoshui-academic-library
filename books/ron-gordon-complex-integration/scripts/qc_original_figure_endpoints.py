@@ -55,6 +55,20 @@ chk(p(0,0,R,90-e),(a,Y))
 chk(p(0,0,R,90+e),(-a,Y))
 assert s.count(r"\draw[contourline]")==6
 
+# Original Fig. 3.1: four-piece positive-axis keyhole, exact circular joins.
+s,n = load("ch03-keyhole.tex",
+    (r"360-\eta",r"-360+\delta",r"\outerX",r"\innerX"),4)
+R,r,h=(n(k) for k in ("outerR","innerR","lipY"))
+X=sqrt(R*R-h*h)
+U=sqrt(r*r-h*h)
+e=degrees(asin(h/R)); d=degrees(asin(h/r))
+assert R>r>h>0
+chk(p(0,0,R,e),(X,h))
+chk(p(0,0,R,360-e),(X,-h))
+chk(p(0,0,r,-d),(U,-h))
+chk(p(0,0,r,-360+d),(U,h))
+assert s.count(r"\draw[contourline]")==4
+
 for name,sign in (("ch03-unit-positive.tex",1),("ch03-unit-negative.tex",-1)):
     s,n=load(name,(r"\angleOuter",r"\angleInner",r"\anglePole",
                    r"\poleDx",r"\innerX",r"\outX"),8)
@@ -81,4 +95,4 @@ for name,sign in (("ch03-unit-positive.tex",1),("ch03-unit-negative.tex",-1)):
     assert s.count(r"\draw[contour]")==4
     assert s.count(r"\draw[very thick]")==4
     print("PASS",name,"8 precisely joined directed contour segments")
-print("PASS original figures 2.1, 2.2, 3.2, 3.3: all joins and angles")
+print("PASS original figures 2.1, 2.2, 3.1, 3.2, 3.3: exact joins and angles")
