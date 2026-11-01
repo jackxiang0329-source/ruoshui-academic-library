@@ -536,3 +536,9 @@
 
 - §7.4.3绿色星域、§7.6.1反转方向后的外层围道已用本地`standalone`+XeLaTeX实际编译单页并生成PNG；发现closed path末端`->`箭头未明显显示，增加右边界向上切向箭头后重新编译，箭头可辨且与原版§7.6图示同向。只对**两幅局部图**完成字体/形状/标注目视抽检，**整书PDF新HEAD仍未构建验收**。
 - 新增`scripts/check_ch07_cauchy_examples.py`：独立周期复数梯形法复算原书§7.6.4三道围道积分，其与解析式误差在$4×10^{-11}$以内；§7.6.5反例两圆积分与§7.4.3绕数亦验算通过。与新的七图几何脚本同时纳入GitHub Actions及备用离线构建。
+
+
+#### 2026-11-01 最新第7章局部修订后的GitHub Actions托管状态
+
+- [Build changed physics books #41295821027](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295821027) 在本轮第7章源码修复及两种图形/数学回归接入后，仍显示`discover: failure, steps=0`，`build: skipped`。同样的状态见[41295798553](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295798553)。所以**GitHub未实际执行回归或XeLaTeX**，不能把流程红灯等同新版TeX或图示出错。
+- 两幅单独抽出的第7章图在本地XeLaTeX真实编译通过，且第二次PNG目检确认外边界逆时针箭头；此为部分Q3局部证据，不代表全书Q5/Q6。最新完整PDF需获得真实构建与完整逐页校样后方可验收。
