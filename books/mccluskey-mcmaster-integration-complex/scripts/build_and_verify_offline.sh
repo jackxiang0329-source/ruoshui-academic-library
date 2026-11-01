@@ -37,6 +37,7 @@ checks=(
   scripts/check_ch03_ch05_final_audit.py
   scripts/check_ch06_core_contours.py
   scripts/check_ch07_diagram_geometry.py
+  scripts/check_ch07_cauchy_examples.py
   scripts/check_ch08_taylor_zeros.py
   scripts/check_ch09_residues.py
   scripts/check_ch10_ch11_crosschapter.py
