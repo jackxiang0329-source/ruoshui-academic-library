@@ -28,6 +28,7 @@ checks=(
   scripts/check_ch10_math.py
   scripts/check_ch10_contour_decay.py
   scripts/check_ch11_math.py
+  scripts/check_ch11_power_series_boundary.py
   scripts/check_qc_ledger.py
   scripts/check_second_pass_math.py
   scripts/check_ch07_figure_geometry.py
