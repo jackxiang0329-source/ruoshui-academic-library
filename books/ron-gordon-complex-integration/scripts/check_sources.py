@@ -642,6 +642,7 @@ def main() -> int:
     for figure, count in (
         ("pole-contour.tex", 6),
         ("branch-contour.tex", 6),
+        ("ch03-keyhole.tex", 4),
         ("ch03-unit-positive.tex", 8),
         ("ch03-unit-negative.tex", 8),
     ):
