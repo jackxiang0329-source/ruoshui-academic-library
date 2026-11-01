@@ -41,13 +41,36 @@ contains_all(ch, [
     r"\sum_{n=0}^{\infty}a_n(x-a)^n",
     r"\sin x", r"\cos x", r"e^x",
 ], "chapter-1")
-# First footnote (sequences), original author footnote no.4 restored;
-# distinct translator note is explicitly labelled.
-require(ch.count(r"\footnote{") == 3, "chapter-1 footnote count changed")
+# Original author's sequence/power-series footnotes retained; now four
+# notes including a distinct mathematical bound clarification for §1.3.4.
+require(ch.count(r"\footnote{") == 4, "chapter-1 footnote count changed")
 require("次数成了“无穷大”。" + r"\footnote{" in ch,
         "original power-series explanatory footnote displaced")
 require("译者注：严格地说，每一个实幂级数都有收敛半径" in ch,
         "translator's radius endpoint clarification missing")
+
+# Fresh original-PDF line-by-line reset: printed pp.2--4 have ten interval
+# types and the p.2 definition of rationals as quotients of integers.
+# Source uses a 3-column booktabs table, not ten ragged itemized equations.
+contains_all(ch, [
+    "有理数集（可写成两个整数之商，其中分母不为零）",
+    r"\begin{tabular}{@{}rll@{}}",
+    r"\toprule", r"\midrule", r"\bottomrule",
+    "第~1--4~类默认 $a<b$",
+    r"\emph{第~9~类 $\R$ 同时是开集和闭集}",
+    r"|a_n|\le K",
+    "为避免随后讨论复数数列时不产生歧义",
+], "ch1-pdf-pp15--19 exact corrections")
+table_block = ch.split(r"\begin{tabular}{@{}rll@{}}", 1)[1].split(r"\end{tabular}", 1)[0]
+interval_rows = re.findall(r"(?m)^\s*(?:[1-9]|10)\s+&\s+\$", table_block)
+require(len(interval_rows) == 10, f"interval table has {len(interval_rows)} rows, need 10")
+for i in range(1, 11):
+    require(re.search(r"(?m)^\s*" + str(i) + r"\s+&", table_block) is not None,
+            f"missing numbered interval type {i}")
+# The old p.4 statement '-K and K' is valid for reals; modulus form is the
+# correct formulation that also covers complex-valued convergent sequences.
+require(r"\item 每个收敛数列都是\emph{有界}的：" in ch,
+        "boundedness theorem moved or lost")
 
 contains_all(front, ["\\chapter*{题献}", "\\chapter*{前言}",
                      "\\chapter*{致授课教师}", "\\chapter*{致学生读者}",
