@@ -189,3 +189,8 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第7章图示复编烟雾检查及柯西积分回归
 
 第7章[原版图示与积分专项记录](qc-ch07-star-diagram-20261101.md)更新：绿色星域及柯西积分公式两幅图经**真实局部XeLaTeX+PNG**校样，闭Bézier箭头补显后复检通过；新增[柯西积分三例、原书§7.6.5反例与绕数复核脚本](scripts/check_ch07_cauchy_examples.py)。工作流和备用离线整书构建都包含此项。局部单页实验不能替代最新版完整198页左右的中文书稿PDF重新编译、审读。
+
+
+### 2026-11-01 第10章原版插图终校增量及跨章索引复查
+
+[第10章原PDF图示、数学积分和160次索引跳转专项质检](qc-ch10-diagram-source-index-20261101.md)已入库：§10.1三幅直角三角形补有向角/正边长/半角奇点说明，§10.2两幅上半圆围道修补底边与圆弧接口、方向箭头和图签压线。两幅局部图在真实XeLaTeX/PNG第二次渲染中确认清晰。新增[带符号三角恒等式检查](scripts/check_ch10_trigonometric_geometry.py)、[两幅闭围道图和留数检查](scripts/check_ch10_semicircle_figures.py)，均进入GitHub Actions和离线整本检查。`scripts/check_backmatter.py`进一步从52个章文件重建11章60节编号，核对中文版主题索引160次跳转没有悬空引用。**整书新版PDF真实复编与全图人工终审仍需完成。**
