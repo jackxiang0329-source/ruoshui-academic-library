@@ -77,7 +77,7 @@ jobs:
         shell: bash
         run: |
           python3 -m venv /tmp/ron-gordon-qc
-          /tmp/ron-gordon-qc/bin/python -m pip install --quiet mpmath
+          /tmp/ron-gordon-qc/bin/python -m pip install --quiet mpmath 'PyMuPDF==1.26.7'
           set -euo pipefail
           for script in scripts/qc_*.py; do
             echo "::group::Math QC $script"
@@ -186,6 +186,10 @@ jobs:
         if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
         working-directory: books/ron-gordon-complex-integration
         run: python3 scripts/check_pdf_preflight.py main.pdf main.log
+      - name: Ron Gordon exact AMS destination and clickable equation audit
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        run: /tmp/ron-gordon-qc/bin/python scripts/check_pdf_exact_links.py main.pdf main.aux
       - name: McCluskey-McMaster whole-PDF geometry and index preflight
         if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
         working-directory: books/mccluskey-mcmaster-integration-complex
