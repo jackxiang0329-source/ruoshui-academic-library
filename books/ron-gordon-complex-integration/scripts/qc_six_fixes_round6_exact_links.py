@@ -50,4 +50,35 @@ except ValueError:
 else:
     raise AssertionError("wrong printed formula did not raise ValueError")
 
-print("PASS QC6: exact AMS-target validation detects same-page wrong formula clicks")
+
+# Real PDF fixture: an additional clickable (1.1) leading to an external
+# destination must not be ignored simply because it is NOT an AMS link.
+# Meanwhile a TOC-style plain "1.1" is not a formula reference.
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import fitz
+from pdf_exact_links import named_formula_links
+
+with TemporaryDirectory(prefix="qc6-nonams-") as directory:
+    path = Path(directory) / "wrong-target.pdf"
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "See (1.1) and section 1.1")
+    formula_rect = page.search_for("(1.1)")[0]
+    toc_rect = page.search_for("1.1")[-1]
+    for rect in (formula_rect, toc_rect):
+        page.insert_link({
+            "kind": fitz.LINK_URI,
+            "from": rect,
+            "uri": "https://example.com",
+        })
+    doc.save(str(path))
+    doc.close()
+    links, problems = named_formula_links(path)
+    assert not links
+    assert len(problems) == 1 and "non-AMS" in problems[0], problems
+
+print("PASS QC6: same-page wrong AMS target, extra non-AMS formula link, "
+      "bad label, duplicate and missing-link regressions")
+
