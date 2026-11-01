@@ -490,6 +490,39 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round4_math.py").is_file():
         errors.append("six-fix batch4 independent mathematics regression missing")
 
+
+    # Six-fix round5: exact EM endpoint, alternating-sign and prepress copy.
+    em = ROOT / "chapters/ch06-05-euler-maclaurin-a.tex"
+    if em not in visited:
+        errors.append("six-fix round5 Chapter6 EM source missing")
+    else:
+        source = em.read_text(encoding="utf-8")
+        if (r"+\frac1{2(1+a^2)}+R_1(a)." not in source
+                or r"R_1(a)=O(a^{-4})" not in source):
+            errors.append("six-fix round5 (6.103)/(6.104) exact endpoint correction missing")
+        if r"R_1^{\mathrm{EM}}(n)" not in source:
+            errors.append("six-fix round5 (6.112) Raabe constant definition missing")
+    alt = ROOT / "chapters/ch06-06-euler-maclaurin-b.tex"
+    if alt not in visited:
+        errors.append("six-fix round5 alternating sum source missing")
+    else:
+        source = alt.read_text(encoding="utf-8")
+        if (r"S=\sum_{k=1}^{\infty}(-1)^{k+1}" not in source
+                or r"=\frac13\log^32-\gamma\log^22-2\gamma_1\log2" not in source):
+            errors.append("six-fix round5 (6.129) original S sign regression")
+    for name in (
+        "ch06-01-asymptotic-a.tex", "ch06-01-asymptotic-b.tex",
+        "ch06-02-htransform-intro.tex", "ch06-04-classic-integral.tex",
+        "ch06-05-euler-maclaurin-a.tex", "ch06-06-euler-maclaurin-b.tex"
+    ):
+        path = ROOT / "chapters" / name
+        if path in visited and re.search(
+            r"第八轮|出版终验补充|内部质检手段|此前关于系数尚待核实", path.read_text(encoding="utf-8")
+        ):
+            errors.append(f"six-fix round5 draft language still in Chapter6: {name}")
+    if not (ROOT / "scripts/qc_six_fixes_round5_math.py").is_file():
+        errors.append("six-fix round5 mathematical regression missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
