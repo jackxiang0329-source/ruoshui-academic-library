@@ -128,3 +128,6 @@
 - **远端读回/CI现实**：提交 `9f7b75c` 对应的 Actions [run 41285294523](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294523) 在 discover 作业0步骤即失败、build跳过；已调用失败作业重试并确认 attempt=2 仍为 discover 0步骤失败。独立 catalog [run 41285294554](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285294554) 也是0步骤失败。这不构成源码/数学回归失败的证据，也没有新版PDF成功证据。
 
 **本次验收结论：** 数学PDF锚点门禁的已证实误判缺陷已实改，不代表实际书稿拥有足量唯一数学锚点，更不代表 P5/P6 通过。最新版完整源码回归、数学脚本、两轮XeLaTeX、PDF目标/溢出/字体和逐页视觉终验**仍未通过/未取得可核验产物**；原版权授权 P7 仍未通过。旧八批历史记录保持原样。
+
+
+**本轮后续更正与最终远端回读：** 初次抽取解析函数的提交 `279b9be` 产生了不完整的 Python 文件拼接（中间提交不可用于构建）。已从 `9f7b75c` 的完整版本重建该模块，保留两类目标的解析逻辑及可复用函数，**实际修复提交 `fe3d153d8acedfe18ec30c45bcaee5cad83eba2d`**；远端读回确认文件为5,310字符，解析函数先于 `main()`，主程序与模块入口各仅一处，正则表达式完整。验收必须以 `fe3d153` 或更新的 `main` 为准，不可使用损坏的中间版本。对应 [run 41285585689](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41285585689) 的 discover 仍为0步骤失败，build跳过，整书编译/新PDF没有通过证据。
