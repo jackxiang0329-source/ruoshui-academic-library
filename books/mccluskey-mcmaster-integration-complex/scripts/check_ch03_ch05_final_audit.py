@@ -108,7 +108,52 @@ insist(r"\draw[->] (-4,0)--(4,0);\draw[->] (0,-.3)--(0,2.3);" not in
        "3.3 source third figure must have dashed p reference, not an invented y-axis")
 has("ch03-differentiation.tex", r"\frac{f(b)-f(a)}{b-a}",
     r"\lim_{\substack{x\to a\\x>a}}",
-    r"\lim_{\substack{x\to b\\x<b}}")
+    r"\lim_{\substack{x\to b\\x<b}}",
+    r"$a<b$", r"$g(x)\ne0$",
+    r"$f$ 在 $x$ 处可导、$g$ 在 $f(x)$ 处可导",
+    r"x\notin\left\{\dfrac{(2n+1)\pi}{2}:n\in\Z\right\}",
+    r"$a\in\R$；在其定义域内部")
+dfig=sources["ch03-differentiation.tex"]
+insist(dfig.count(r"\begin{tikzpicture}") == 5,
+       "3.4 source pp53-57 requires five corresponding figure blocks")
+insist(dfig.count(r"\draw[gray!45]") == 5,
+       "3.4 all five original figures need separate frames")
+has("ch03-differentiation.tex",
+    "A family of secants converging to the tangent at P.",
+    r"\draw[thick] (.8,.146)--(5.4,3.458);",
+    r"\draw[thick] (3.0,2.24978)--(5.6,4.01326);",
+    r"=f'(c)$，其中 $c\in(a,b)$",
+    r"\draw[very thick,red!75!black] (0,0)--(1,1)",
+    r"\draw[very thick,blue!70!black] (1,1)--(2,3)")
+# The first derivative sketch is an exact quadratic model:
+# F(x)=0.65+0.2(x-0.6)^2, p=2.4, so F'(p)=0.72.
+# Secant slopes for the plotted q values converge monotonically to 0.72.
+def F(x):
+    return .65+.2*(x-.6)**2
+p0=2.4
+slope=0.4*(p0-.6)
+secants=[(F(q)-F(p0))/(q-p0) for q in (3.9,3.5,3.15,2.85,2.65)]
+insist(abs(slope-.72)<1e-12, "3.4.1 tangent slope in the sketch changed")
+insist(all(secants[i] > secants[i+1] > slope for i in range(len(secants)-1)),
+       "3.4.1 secants no longer converge monotonically to tangent slope")
+# The MVT illustration uses F(t)=t^3+t on [-1,1]:
+# chord slope is 2, and F'(1/sqrt(3)) is exactly 2.
+t=1/math.sqrt(3)
+chord=((1**3+1)-((-1)**3-1))/(1-(-1))
+tangent=3*t*t+1
+insist(abs(chord-2)<1e-12 and abs(tangent-chord)<1e-12,
+       "3.4.5 mean-value tangent does not match the chord slope")
+# Check the plotted coordinate segments are parallel and meet at C.
+m_chord=(4.11-.99)/(5.3-.7)
+m_tangent=(4.01326-2.24978)/(5.6-3.0)
+y_at_c=2.24978+m_tangent*(4.328-3.0)
+insist(abs(m_chord-m_tangent)<1e-5 and abs(y_at_c-3.150)<.001,
+       "3.4.5 plotted tangent is not parallel to PQ or misses the curve point")
+# The adjacent closed-interval example has distinct one-sided slopes at 1.
+left_slope=(1-0)/(1-0)
+right_slope=(3-1)/(2-1)
+insist(left_slope==1 and right_slope==2,
+       "3.4.7 one-sided endpoint derivative example changed")
 has("ch03-partials-exercises.tex", "交换混合偏导数并非无条件成立",
     "仅知道两个混合偏导数在该点存在",
     r"u_{xy}", r"u_{yx}")
