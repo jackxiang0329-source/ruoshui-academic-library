@@ -610,3 +610,9 @@
 
 - [Build changed physics books 41304035956](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41304035956) 的`discover`作业仍显示`failure`且**steps=0**；下游`build`作业`skipped`。即这次同样没有真正调用新Python AST门禁、数学回归或XeLaTeX。同期[书目目录流程41304117807](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41304117807)亦失败。仍没有充分日志区分GitHub账户额度、Runner资源供应或权限配置原因。
 - **可靠已验证：**四个非实数点的§9.3.3复泰勒渐近检验本地通过；局部中文数学证明XeLaTeX、A4、字体嵌入和PNG通过；GitHub与离线两份回归列表各自27项集合一致，远程逐个读取27份源码均存在。**未完成：**这些Python源的整套最新仓库`ast.parse`实际执行、全部27项数学运行成功及完整书稿PDF编译验收。因此Q5/Q6仍标记未通过。
+
+### 2026-11-01 原书PDF第196页复分析区域符号审校
+
+- **原版Q1证据：**原著PDF第196页（印刷183页）§9.1.3例题2原图“regular on $\mathbb R\setminus\{0\}$”误把复域写成实域。中文版已有正确$\C\setminus\{0\}$，已补译者脚注及[专项记录](qc-ch09-original-domain-20261101.md)、[勘误总表](errata.md)，不重复改写原先正确的数学式。
+- **Q2：**独立16384节点周期复圆积分对$r=0.3,0.7,1.5,3.0$验证$\operatorname{Res}(e^{1/z},0)=1$，误差$<7\times10^{-15}$；`scripts/check_ch09_residues.py`同步补四半径及正确复域源码防回退。
+- **Q3/Q5局部排版：**完整一句、脚注和示范式以A4 XeLaTeX独立编译，字体嵌入、PNG目视无碰撞。**尚无整书最新HEAD完整XeLaTeX、全PDF页和全部27项数学脚本成功运行的证据。**
