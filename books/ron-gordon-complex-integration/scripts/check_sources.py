@@ -636,9 +636,8 @@ def main() -> int:
             "习题 2.3 式(2.11)反正切恒等式的逐步验证",
             "遗漏条件的显式反例",
             r"\arctan\frac{\varepsilon_A^2-1}",
-            "支配",
         ):
-            if expected != "支配" and expected not in chapter2_text:
+            if expected not in chapter2_text:
                 errors.append(f"QC6 Exercise 2.2/2.3 missing: {expected}")
     if not (ROOT / "scripts/qc_six_fixes_round6_ch02_geometry.py").is_file():
         errors.append("QC6 Chapter 2 six-segment numerical geometry regression missing")
