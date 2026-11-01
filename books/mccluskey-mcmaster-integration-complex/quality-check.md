@@ -564,3 +564,8 @@
 - **Q2数学：**本地用`fractions.Fraction`严格核验交点；对星形多边形有向面积4.945、星心内侧叉积最小0.48核验；新$w$在星域内，故段$[z_0,w]$在域内。新[来源与数学专项记录](qc-ch06-paths-star-source-20261101.md)明确书中图示坐标与原版的差别、假设和证据。
 - **Q3实际版式：**复制第6章两段目标可编辑TikZ，通过独立1页standalone+XeLaTeX编译并多轮PNG目检；按原图将$w$移至星心左上并给线段说明减少挤压。仅两幅局部图通过，不等于本书最新全PDF视觉验收。
 - **回归与构建完整性：**新增`check_ch06_paths_star_geometry.py`并加入工作流及离线整书检查清单；逐一用GitHub源码回读证明离线脚本所列**23个Python文件真实存在**，且本轮第6章校验所需TeX原文标记未丢失。**尚无CI在新HEAD真正执行全部23份脚本、整书编译和PDF全页验收的证明。**
+
+
+#### 2026-11-01 本轮第6章原图/数学专项后最新GitHub Actions状态
+- [Build changed physics books 41299817377](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41299817377)已返回`discover`作业`failure`且`steps=[]`，`build`作业`skipped`。这意味着截至此运行**没有执行数学回归、XeLaTeX或PDF导出**；不能由此断言TeX失败，也不能把旧版198页成功构建作为最新HEAD新成品。
+- 本轮通过的独立证据仅限原著PDF图文定位、精确有理数交点、多边形星心核判别、两幅真实局部XeLaTeX/PNG图形烟雾测试，以及远端23个质检文件的存在性和本轮脚本断言源标记核对。**23个脚本没有整套在线运行成功的证据，全册最新PDF尚未通过Q5/Q6验收。**
