@@ -184,3 +184,8 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 - [第7章§7.4.3/§7.6.1原图几何专项](qc-ch07-star-diagram-20261101.md)：英文原PDF162–163页红色奇点$0$与灰色纵轴的图示错位已在七张中文版TikZ图中修正，补充逆时针方向箭头；§7.6.1外边界Bézier反向而不改轨迹。使用独立几何方法验证三分区$4+7+8=19$及绿色区域星形性。
 - [新增第7章源图几何回归](scripts/check_ch07_diagram_geometry.py)已接入本书GitHub构建步骤；[离线全册构建脚本](scripts/build_and_verify_offline.sh)同步补足近期第1–11章新增8个回归文件的调用，避免备用验收漏查。本章原图数学语义已加强，但全书最新版PDF仍需实际编译和逐页视觉验收。
+
+
+### 2026-11-01 第7章图示复编烟雾检查及柯西积分回归
+
+第7章[原版图示与积分专项记录](qc-ch07-star-diagram-20261101.md)更新：绿色星域及柯西积分公式两幅图经**真实局部XeLaTeX+PNG**校样，闭Bézier箭头补显后复检通过；新增[柯西积分三例、原书§7.6.5反例与绕数复核脚本](scripts/check_ch07_cauchy_examples.py)。工作流和备用离线整书构建都包含此项。局部单页实验不能替代最新版完整198页左右的中文书稿PDF重新编译、审读。
