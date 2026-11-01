@@ -94,7 +94,7 @@ H(z)=\frac{z^3e^{iz}}{(z^2+4)^2}
 \]
 该积分没有实轴奇点，在无穷远处近似 \(\sin x/x\)，两侧条件收敛；不能仅因数值截断近似非零就否认解析结论。SymPy 对上述导数在 \(2i\) 的值独立验证为0。
 
-## 14. 两个实轴奇点的主值
+## 14. 两个实轴奇点的主值：明确处理倒数换元的截断误差
 
 令 \(x=7t\)，有
 \[
@@ -103,20 +103,44 @@ H(z)=\frac{z^3e^{iz}}{(z^2+4)^2}
 =\frac2{7}\operatorname{CPV}\int_0^\infty
 \frac{t^2}{1-t^4}\,dt.
 \]
-分母在 \(t=1\) 有简单零点。可以**不依赖外部主值公式**：把 \(t>1\) 的积分作 \(u=1/t\) 换元，与 \(t<1\) 部分配对。原变量中对称挖孔和倒数换元所造成的截断端点差趋于零，于是
+分母在 \(t=1\) 有简单零点。为严格保留原变量的对称挖孔，令
 \[
-\begin{aligned}
+I_\epsilon=\int_0^{1-\epsilon}\frac{t^2}{1-t^4}\,dt
++\int_{1+\epsilon}^{\infty}\frac{t^2}{1-t^4}\,dt.
+\]
+在第二项作 \(u=1/t\)，得到
+\[
+I_\epsilon=
+\int_0^{1-\epsilon}\frac{t^2}{1-t^4}\,dt
+-\int_0^{1/(1+\epsilon)}\frac{du}{1-u^4}.
+\]
+记 \(a_\epsilon=1/(1+\epsilon)\)、\(b_\epsilon=1-\epsilon\)，则
+\[
+a_\epsilon-b_\epsilon=\frac{\epsilon^2}{1+\epsilon}.
+\]
+于是
+\[
+I_\epsilon
+=-\int_0^{b_\epsilon}\frac{dt}{1+t^2}
+-\int_{b_\epsilon}^{a_\epsilon}\frac{du}{1-u^4}.
+\]
+第二项趋于零，因为
+\[
+0\le\int_{b_\epsilon}^{a_\epsilon}\frac{du}{1-u^4}
+\le\frac{a_\epsilon-b_\epsilon}{1-a_\epsilon^4}
+=O(\epsilon)\longrightarrow0.
+\]
+所以
+\[
 \operatorname{CPV}\int_0^\infty\frac{t^2}{1-t^4}\,dt
-&=\int_0^1\left(\frac{t^2}{1-t^4}-\frac{1}{1-t^4}\right)\,dt\\
-&=-\int_0^1\frac{dt}{1+t^2}=-\frac{\pi}{4}.
-\end{aligned}
+=-\int_0^1\frac{dt}{1+t^2}=-\frac{\pi}{4},
 \]
 从而
 \[
 \boxed{\operatorname{CPV}\int_{-\infty}^{\infty}
 \frac{x^2}{2401-x^4}\,dx=-\frac{\pi}{14}.}
 \]
-这里必须在 \(x=-7\) 与 \(x=7\) **分别对称挖孔**；通常的反常积分在两处均发散。已经直接数值挖孔检查该精确值，约 \(-0.224399475256414\)。
+这里必须在 \(x=-7\) 与 \(x=7\) **分别对称挖孔**；通常的反常积分在两处均发散。
 
 ## 15. 唯一实极点与另外两个上半平面极点
 
