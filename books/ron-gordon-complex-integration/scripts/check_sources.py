@@ -562,6 +562,21 @@ def main() -> int:
             errors.append(f"QC6 exact-domain regression script missing: {script}")
 
 
+    # QC6 (5.125): actual certified Poisson remainder, not merely a caveat.
+    erf_path = ROOT / "chapters/ch05-05-complex-erf-laplace-intro.tex"
+    if erf_path not in visited:
+        errors.append("QC6 missing complex-erf source for rigorous error bound")
+    else:
+        erf_src = erf_path.read_text(encoding="utf-8")
+        for required in (
+            r"E_{1/2}", r"\frac{2e^{-4\pi^2}}{1-e^{-12\pi^2}}",
+            r"\int_0^{|y|}e^{u^2}", "有限项计算还需",
+        ):
+            if required not in erf_src:
+                errors.append(f"QC6 (5.125) certified bound missing: {required}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_erf_bound.py").is_file():
+        errors.append("QC6 (5.125) independent error bound regression missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
