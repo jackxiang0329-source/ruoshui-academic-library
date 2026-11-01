@@ -599,6 +599,34 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex31ab_polynomials.py").is_file():
         errors.append("QC6 symbolic P3/P4/P5 recurrence missing")
 
+    # QC6 Exercise 3.12: a fully oriented cotangent contour with a
+    # branch-aware square root and a certified convergent example.
+    problem_312 = ROOT / "chapters/ch03-problems.tex"
+    if problem_312 not in visited:
+        errors.append("QC6 Exercise 3.12 source missing from main.tex")
+    else:
+        text_312 = problem_312.read_text(encoding="utf-8")
+        start_312 = text_312.find("习题 3.12 含支点级数的完整围道构造")
+        if start_312 < 0:
+            errors.append("QC6 Exercise 3.12 complete proof missing")
+        else:
+            section_312 = text_312[start_312:]
+            for expected in (
+                r"\delta>0",
+                r"[-ia,ia]",
+                r"\pi\cot(\pi z)",
+                r"\Gamma_{N,T}",
+                r"\sqrt{z^2+a^2}",
+                r"-\frac1{2\pi i}",
+                r"\tanh(\pi t)",
+                r"\frac1{2N^2}",
+                "非原书内容",
+            ):
+                if expected not in section_312:
+                    errors.append(f"QC6 Exercise 3.12 contour missing: {expected}")
+    if not (ROOT / "scripts/qc_six_fixes_round6_ex312.py").is_file():
+        errors.append("QC6 Exercise 3.12 residue/branch/tail regression missing")
+
     # QC6 Exercise 3.9(a): branch-cut jump, the origin's two indentations,
     # and a Stieltjes-sign proof that there are no other poles.
     problem_39 = ROOT / "chapters/ch03-problems.tex"
