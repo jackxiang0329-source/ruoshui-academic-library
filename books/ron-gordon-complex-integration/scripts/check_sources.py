@@ -523,6 +523,45 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round5_math.py").is_file():
         errors.append("six-fix round5 mathematical regression missing")
 
+    # QC6 publication regression: repair source formulas themselves,
+    # never accept a warning note while leaving an invalid printed equality.
+    def qc6_tagged_equation(filename: str, tag: str, required: str) -> None:
+        path = ROOT / "chapters" / filename
+        if path not in visited:
+            errors.append(f"QC6 tagged formula source missing: {filename}")
+            return
+        content = path.read_text(encoding="utf-8")
+        signature = r"\tag{" + tag + "}"
+        if content.count(signature) != 1:
+            errors.append(f"QC6 missing or duplicated numbered formula ({tag})")
+            return
+        pos = content.index(signature)
+        equation = content.rfind(r"\begin{equation}", 0, pos)
+        aligned = content.rfind(r"\begin{align}", 0, pos)
+        start = max(equation, aligned)
+        if start < 0 or required not in content[start:pos]:
+            errors.append(f"QC6 formula ({tag}) missing corrected maths: {required}")
+
+    qc6_tagged_equation(
+        "ch01-01.tex", "1.6", r"&\ge 1+\frac12+")
+    qc6_tagged_equation(
+        "ch01-01.tex", "1.7", r"\qquad n\ge3")
+    for numbered in ("1.41", "1.42"):
+        qc6_tagged_equation(
+            "ch01-01-cont.tex", numbered, r"\qquad r\in(-1,1)")
+    qc6_tagged_equation(
+        "ch01-01-cont.tex", "1.40", r"\qquad |r|<1")
+    qc6_tagged_equation(
+        "ch01-01-cont.tex", "1.47", r"\qquad a_k>-1")
+    qc6_tagged_equation(
+        "ch03-02-circle-c.tex", "3.109",
+        r"\operatorname{Re}\operatorname{Li}_2(w\pm i0)")
+    for script in ("qc_six_fixes_round6_harmonic.py",
+                   "qc_six_fixes_round6_domains.py"):
+        if not (ROOT / "scripts" / script).is_file():
+            errors.append(f"QC6 exact-domain regression script missing: {script}")
+
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
