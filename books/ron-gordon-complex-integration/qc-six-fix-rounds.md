@@ -149,3 +149,5 @@
 - 已远端回读两份修正脚本，前者新函数各一处、主函数及模块入口未损坏；实际验证包括源码数据读取和独立生成的PDF，不将模拟样例冒称全书验收。
 
 **CI 实况：** 对应源码提交 [Actions 41286607900](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286607900) 与回归提交 [Actions 41286631361](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286631361)，均在 `discover` 工作0步骤时失败，`build` 跳过。失败作业日志端点返回404 BlobNotFound，没有 XeLaTeX 错误日志可供归因。**本批修改已落实、真实全书 XeLaTeX/PDF 和949式逐式数学终审仍未通过；P1–P7不擅自改为通过。** 原著授权P7依然无证明；旧两轮八批记录未改。
+
+**第6/6批续修的重试证据补记：** 已对 [Actions run 41286631361](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41286631361) 执行失败作业重新运行；GitHub确认接收重试（attempt=2），但 `discover` 仍0步骤失败，`build` 继续跳过。此证据只能确认CI无法运行，不能据此认定最新源码有编译错误或已通过XeLaTeX。第6/6批状态维持“已修代码，整书PDF终验未通过”。
