@@ -199,3 +199,14 @@ T_N\le\frac{2e^{-x^2}}{\pi}\sum_{n=N+1}^{\infty}
 **仍未通过：** 最新正式main的整书两轮XeLaTeX、所有qc数学回归、949式/36图/44题全量终审和整书PDF视觉验收仍无通过证据；本地git访问私有GitHub域名DNS不可达，而新提交触发的GitHub Actions discover零步骤失败。P1–P7出版终验维持未通过；旧两轮八批历史记录不改。
 
 **本轮回读修复与CI复查（同日）：** 远端回读发现数值回归脚本仍断言已经被严格证明替换的旧提示字串，属于脚本假失败而非公式错误；已将断言改为新版正文真实标记，提交 30e211b8e7bab6ad8ef7e4c49750c71877b681e9。再次远端回读确认全部8个数学/文字标记均存在，第五章相关TeX的19个原编号保持、数学美元定界/花括号/环境配对静态通过。Actions run 41291127197 的 discover 作业失败且步骤列表为空，build 跳过；未取得新PDF或全套CI数值回归结果，不得标P5/P6通过。
+
+
+### 第6/6批续修：949式PDF锚点逐目标核验（不再只看计数）（2026-11-01）
+
+**发现新的验收门禁漏洞并实改：** 前版PDF检查虽然独立统计946个 equation.* 与949个 AMS.*，但只比较各类**总数**；若946个公式目标中某一个被错误替换为另一名称、总数不变，仍可能假报通过。现在直接以源文件手工 \tag{章.序号} 和公式环境类型构造每一条预期目标，逐目标与Poppler pdfinfo -dests 的实际命名目标比较；任何预期目标缺失均拒绝，并报告前12个具体缺失名称。已在 scripts/check_pdf_preflight.py 新增 expected_equation_anchors() 及 equation_anchor_mismatches()，源码提交 **af42abbf0a49fbb17f4b8b712fc23dfc5d3a13b2**。
+
+**方法前提已验证：** 主入口 main.tex 使用 \AtBeginEnvironment{equation}{\stepcounter{equation}} 和相同的 align 计数钩子；打印的手工 \tag{C.k} 不改变 hyperref 内部目标 equation.C.(k+1)。align 的带标签公式产生 AMS.* 目标并占一次计数。已从私有GitHub逐份回读54份章节TeX（含各章习题、后记），对去注释内容解析编号公式环境，**每个被识别环境恰好一条tag，不存在解析错配**；总计949个源标签，946个 equation、3个 align。逐章预期 equation 目标数量为99、82、224、144、268、129。新门禁由此生成946个**具体**预期目标，而不只是比较数量。
+
+**真实PDF对照及负测试：** 以前面按相同 ctexbook/amsmath/etoolbox/hyperref、A4规则双轮XeLaTeX生成的949式合成书样，运行相同Python解析逻辑与真实 pdfinfo -dests：正常版PDF的946个目标与从TeX自动导出的预期集合**完全相等（946/946）**；撤掉入口计数钩子的损坏版仅有6个 equation.*，缺失全部946个预期目标；另外在保持946个唯一名称不变时把 equation.2.19 替换成 equation.2.1900，准确识别唯一缺失的 equation.2.19。回归脚本 scripts/qc_six_fixes_round6_pdf_anchors.py 已新增临时TeX源码、align占位及同数量错误目标必须失败的负测试，并核对54份文件应有的分章数量，提交 **21b44ad740466543e6f57df77c9fe015af631587**。此为**真实合成PDF的目标核验**，不代表最新版正式译书PDF已通过。
+
+**CI和未通过项目：** GitHub Actions工作流已包含 scripts/qc_*.py 数学回归与整书XeLaTeX及PDF preflight，但最近Runner始终在 discover 作业0步骤失败，build跳过。当前容器对私有GitHub的DNS无法解析，尚不能直接clone完整仓库，未取得最新版152页整书双轮编译或正式PDF逐页印前成功证据。P5、P6及其他P1–P7保持**未通过**，旧八批历史记录不改。
