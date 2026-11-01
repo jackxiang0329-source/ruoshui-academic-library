@@ -449,6 +449,47 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round3_math.py").is_file():
         errors.append("six-fix batch3 independent math regression missing")
 
+
+    # Six-fix batch 4: textbook must contain the CORRECT regularized
+    # distribution formulas, including actual impulses and function classes.
+    def batch4_require(relative: str, required: tuple[str, ...]) -> None:
+        source = ROOT / relative
+        if source not in visited:
+            errors.append(f"six-fix batch4 unlinked source: {relative}")
+            return
+        body = source.read_text(encoding="utf-8")
+        for signature in required:
+            if signature not in body:
+                errors.append(f"six-fix batch4 repaired formula missing "
+                              f"{relative}: {signature}")
+
+    batch4_require("chapters/ch04-03-hilbert-b.tex", (
+        r"\tag{4.140}", r"\tag{4.141}", r"\tag{4.142}",
+        r"-Q_\varepsilon*Q_\varepsilon=P_{2\varepsilon}",
+        r"\lim_{\varepsilon\downarrow0}",
+        r"\varphi\in\mathcal S(\mathbb R)",
+    ))
+    batch4_require("chapters/ch05-09-bessel-two-branches.tex", (
+        r"\tag{5.226}", r"\tag{5.227}",
+        r"e^{-1/2}\delta(t-1)", r"\Theta(t-1)",
+    ))
+    batch4_require("chapters/ch05-01-convolution-b.tex", (
+        r"\tag{5.54}", r"\tag{5.63}",
+        r"\int_{|\omega|>\varepsilon}",
+        r"+O(\varepsilon)",
+    ))
+    batch4_require("chapters/ch05-problems.tex", (
+        r"\frac{\pi}{\sqrt3}\operatorname{sgn}(k)",
+        r"\operatorname{erfc}(|a|+|b|)",
+        r"\frac{\sqrt\pi}{|a|}", r"\mathcal S(\mathbb R)",
+        r"x^{-6/5}", r"\tag{5.268}",
+    ))
+    batch4_require("chapters/ch04-problems.tex", (
+        r"本章习题 4.1", r"原书题号误印为 1.1",
+    ))
+    if not (ROOT / "scripts/qc_six_fixes_round4_math.py").is_file():
+        errors.append("six-fix batch4 independent mathematics regression missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
