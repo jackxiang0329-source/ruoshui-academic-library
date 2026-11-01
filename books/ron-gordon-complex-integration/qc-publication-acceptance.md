@@ -191,3 +191,12 @@ P1（255页逐句翻译核校）：未通过；P2（全949式严格逐一审查�
 
 
 **本轮CI再次核查（41295407101）：** [构建run 41295407101](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295407101) 的discover 0步骤失败，build跳过；[catalog run 41295472716](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295472716) 也在0步骤失败。说明仍缺最新整书编译与正式PDF证据，未能据此判定TeX或数学脚本好坏。P5、P6均未通过，旧八批历史不修改。
+
+
+## 第6/6批：同页错公式跳转实测及精确PDF目标终验门禁（2026-11-01）
+
+**P6自动门禁的新增修复已完成，但正式P6仍未通过。** 旧检查用PDF物理页作为目标，只能证明公式号链接跳到正确页，无法检测同页相邻公式错链。在实际39页949式/90次公式引用的XeLaTeX测试PDF内，公式(1.1)与(1.2)同在物理第4页。将真实PDF第一条链接注释从AMS.2改到同页另一式AMS.3后，旧Poppler页码检查仍错误报告90/90通过；新PyMuPDF精确AMS目标检查检出缺少正确链接及额外错链。这是用真正PDF文件进行正反对照的验收证据，而非仅使用模拟数据。
+
+**现在新增的自动验收链：** 实际PDF点击矩形的可见编号→点击注释的精确AMS.N命名目标→编译aux的对应\newlabel→源码的\eqref引用。脚本pdf_exact_links.py、check_pdf_exact_links.py、qc_six_fixes_round6_exact_links.py均已推送main，且工作流fbfa4e38在Ron Gordon虚拟环境固定PyMuPDF 1.26.7并于Poppler预检后运行独立精确目标检查；同页错链、重复计数伪装、显示编号错误和缺失链接均可拒绝。具体SHA及本地测试见qc-six-fix-rounds.md最新节。
+
+**验收结论：** 新版P6验收逻辑和真实合成PDF实验通过；**真实整书P5/P6未通过**。对应Actions [41296177962](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41296177962)仍为discover零执行步骤失败，build跳过，最新版译稿尚未产出可核验的整书XeLaTeX/PDF。原先949式逐式数学终核、36图/44题全面终审、旧8处溢出、正式PDF逐页视觉及P7翻译发行许可仍不得提前标为完成。旧八批历史未改。
