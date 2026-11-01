@@ -4,7 +4,7 @@
 
 ## 当前真实状态（2026-11-01）
 
-**11 章主体、进一步阅读和原著索引的中文 LaTeX 初译已入库；未通过全书数学终审、原图逐幅比对或整书 PDF 编译验收。** “八批完成”只表示按原书页码完成初译录入，不表示出版完成。
+**11 章主体、进一步阅读和索引的中文 LaTeX 初译已入库，完整 XeLaTeX 编译已通过；全书数学终审、原图复核和逐页出版级视觉校样仍未完成。** “八批完成”只表示按原书页码完成初译录入，不表示出版完成。
 
 - 原始 PDF 共 283 页。已录入前置题献、前言及师生说明（PDF 6、8–11），第 1–11 章主体（PDF 14–264、266–279）、进一步阅读（280）、原著索引（282–283）；PDF 1、3、7、121、173、191、265、281 等留白/过渡页不应当作译文缺页。
 - PDF 2、4–5 的书名和版权信息在 `main.tex` 重新编排，PDF 12–13 的英文目录改为中文自动目录；**尚未逐项完成原版与中文版前置资料的映射终审**。
@@ -15,7 +15,7 @@
 
 `main.tex` 为独立 XeLaTeX 入口，按原书顺序引入 `frontmatter/`、`chapters/`、`backmatter/` 中的中文可编辑 LaTeX 文件。图示使用 TikZ 初绘；部分图与原书尚不完全一致，不能视为出版级插图。
 
-`backmatter/index-original-pages.tex` 目前保留的是**英文原书印刷页码**，不是中文重排 PDF 的页码。正式交付前须重建中文索引与超链接。
+`backmatter/index-original-pages.tex` 保留**英文原书印刷页码**，另已新增 `backmatter/index-chinese-pages.tex`，收录153条按节定位索引项目、160处动态链接页码。它按**小节起始页**定位，不等于逐词精确的终版索引。
 
 ## 构建与验收
 
@@ -26,13 +26,13 @@ python3 scripts/check_sources.py
 latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ```
 
-若未安装 `latexmk`，可使用 `xelatex` 至少两轮，并检查日志与最终 PDF。构建通过后仍须逐页检查公式、图、字体、分页、目录与交叉引用。此前 GitHub Actions 的 `discover` 作业未获得 runner/steps，后续 `build` 被跳过；**没有可据以宣称全书 PDF 已编译成功的证据**。
+若未安装 `latexmk`，可使用 `xelatex` 至少两轮，并检查日志与最终 PDF。构建通过后仍须逐页检查公式、图、字体、分页、目录与交叉引用。已在 GitHub Actions 中完成完整 XeLaTeX 编译、字体嵌入及 A4 纸张验证（见下方构建记录）。
 
 ## 数学终审的已确认重点
 
 - §11.3.16（原 PDF 276）原书将围道积分直接认作洛朗系数，漏写 `1/(2πi)`；中文译稿已恢复归一化并给出反例检验（见 [errata.md](errata.md)）。
 - §11.3.3（原 PDF 269）尖峰函数第二段原印 `2−n²x` 与面积结论冲突，现已在正文**明确标注译者修正**为 `2n−n²x`，同时保留原印及 SymPy 验算；§11.1.1 已增加 `0≠1` 的域公理译注；§11.3.6 已补足积分可积性前提和误差估计。
-- 其他数学疑点、公式更正及其证据见勘误文件。逐句原文比对、全书公式独立核验、图表脚注复核、完整编译和视觉验收仍待完成。
+- 其他数学疑点、公式更正及其证据见勘误文件。逐句原文比对、全书公式独立核验、图表脚注复核和视觉验收仍待完成。
 
 **权利说明：**原著版权与翻译权归相关权利人所有；本仓库的译稿仅供私人研究和校勘，未经授权不得公开出版或发行。
 
@@ -47,3 +47,10 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - 已核实 GitHub Actions [41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958) 执行结果为 **success**；`discover`、书目/入口检查、本书源码数学回归、`XeLaTeX build`、PDF A4/字体检查及私有 Artifact 上传均通过。
 - 已从该运行的 `physics-mccluskey-mcmaster-integration-complex-pdf` Artifact（ID 13069988516）实际提取 `main.pdf`；中文版共 **196 页，A4**，下载需具有此私有仓库访问权限。该 Artifact 设置为保留14天，预计到2026-11-15；本聊天另提供独立下载的 PDF 文件。
 - 本次构建证明完整译稿可以成功编译，**不意味着原书283页已完成逐段逐式逐图的出版级校样**。已对封面、目录、章节及索引等10页进行初步视觉抽查，未覆盖全部196页；书末原著索引仍使用英文原版印刷页码。
+
+## 2026-11-01 中文索引新版
+
+- GitHub Actions [41274194686](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41274194686) 已成功执行源码检查、XeLaTeX 整书编译、A4/字体检查与 PDF 私有附件上传。
+- 真实产物为**198页 A4**，最后四页分别为中文版主题导航和原著页码索引各两页；对四页索引进行了渲染检查，页眉正常。
+- 解析新版 PDF **55,418个词块**，边界均未超出纸张范围；两页新版索引含**160条可点击内部导航链接**。此项是页面几何和局部索引视觉预检，**不是**全书逐式数学终审。
+- 新增 `scripts/check_pdf_preflight.py` 和对应 GitHub Actions 步骤，供每次构建自动复核全部页面边界及索引存在性。
