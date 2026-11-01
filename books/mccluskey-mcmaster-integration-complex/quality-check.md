@@ -569,3 +569,11 @@
 #### 2026-11-01 本轮第6章原图/数学专项后最新GitHub Actions状态
 - [Build changed physics books 41299817377](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41299817377)已返回`discover`作业`failure`且`steps=[]`，`build`作业`skipped`。这意味着截至此运行**没有执行数学回归、XeLaTeX或PDF导出**；不能由此断言TeX失败，也不能把旧版198页成功构建作为最新HEAD新成品。
 - 本轮通过的独立证据仅限原著PDF图文定位、精确有理数交点、多边形星心核判别、两幅真实局部XeLaTeX/PNG图形烟雾测试，以及远端23个质检文件的存在性和本轮脚本断言源标记核对。**23个脚本没有整套在线运行成功的证据，全册最新PDF尚未通过Q5/Q6验收。**
+
+
+### 2026-11-01 第8—11章积分级数边界/书目审校与独立排版
+
+- **Q1原图/原印：**原PDF第176页§8.2.1几何核多余$z\ne a$，第273页§11.3.11积分圆周半径未明示正值，第274–275页§11.3.15称比值$t>0$但$z=a$时$t=0$；原PDF第280页Rudin作者误排为Rudin,R.。核对WorldCat与Google Books后改为W. Rudin并保留原印脚注，1985具体版本尚未验证。
+- **Q2实际数值：**`check_ch11_power_series_boundary.py`本地运行非退化多半径Cauchy系数、零比值$t=0$、Taylor与Laurent展开以及几何核一致性试验通过；正式脚本远端回读，并接入Actions和离线整书构建。回归测试的运行只能证明该小范围。
+- **Q3局部排版：**本地独立XeLaTeX编译代表性中文公式及书目脚注A4单页，`pdfinfo`、`pdffonts`及PNG目测确认页面A4、字体嵌入、无明显压线。不是完整正式书稿PDF。
+- **Q4/Q5/Q6：**所有解释性文字清楚标为译者校勘/书目核对；`qc-ch08-ch11-series-endpoints-20261101.md`详列原页证、端点计算和真实局部排印边界。**GitHub latest-head完整XeLaTeX、全书目录/双索引、PDF所有原图与页码仍未得到成功验收证据。**
