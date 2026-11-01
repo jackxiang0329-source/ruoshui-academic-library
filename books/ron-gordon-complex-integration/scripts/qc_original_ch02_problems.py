@@ -65,7 +65,7 @@ for a in [.7,1,2]:
 for phrase in ("习题 2.1","习题 2.2","习题 2.3","习题 2.4",
                r"\operatorname{Log}(z^2+a^2)",
                r"I_{\rm cut}(\rho)",r"I_{\rm arc}(\rho)",
-               "精确抵消","由割开区域的柯西定理",
+               "严格抵消","由割开区域的柯西定理",
                "始终"):
     assert phrase in tex, phrase
 assert r"\noindent{\footnotesize\textbf{习题" not in tex
