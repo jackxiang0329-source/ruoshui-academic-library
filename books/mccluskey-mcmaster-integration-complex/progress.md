@@ -278,3 +278,11 @@
 - GitHub Actions [41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958) 最终完成且 **success**；书目校验、入口检查、数学源码回归、XeLaTeX 整稿编译、PDF纸张/字体预检、私有 Artifact 上传均成功。
 - 产物：`physics-mccluskey-mcmaster-integration-complex-pdf`（Artifact ID **13069988516**），含可打开的 `main.pdf`，**196页 A4**；仓库设置的 Artifact 保留期14天。PDF已由本次会话实际提取，供用户下载检查。
 - **目前状态：全书初译源码录入完成+整稿编译成功；不是数学、插图和排版出版终审完成。** 后续优先逐页阅读中文PDF，查所有溢出/孤行/公式编号、重绘原图、重建中文索引，并持续对照原始 PDF。
+
+## 2026-11-01 全书索引重建及版式质量里程碑
+
+- 新增按中文版小节起始页定位的中文主题导航索引，与保留的英文原著印刷页码索引并列。中文导航 153 条主题记录、160 个动态跳转页码；不是逐词精确定位的终版索引。
+- GitHub Actions [41274194686](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41274194686) 整书编译、字体与A4检查、PDF上传全部成功。下载的校订版PDF为 **198页**（此前为196页），末四页为两种索引。
+- 本地独立扫描全册 55,418 个可提取词块的位置，无越出 PDF 边界者；对索引四页进行了目视抽查，页眉、链接和中文排版均存在且正常。
+- 新增可复现 `scripts/check_pdf_preflight.py`，并接入此书专属的 PDF 构建质量关卡；后续每次构建应核对该检查的实际执行结论。
+- 下一轮优先开展全198页的逐页人工视觉终审、逐图对照及数学全量独立复核；索引逐词精确化也需继续。初译及整书可编译已完成，但不能混同出版级完成。
