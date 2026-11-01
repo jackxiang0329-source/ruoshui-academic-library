@@ -577,3 +577,8 @@
 - **Q2实际数值：**`check_ch11_power_series_boundary.py`本地运行非退化多半径Cauchy系数、零比值$t=0$、Taylor与Laurent展开以及几何核一致性试验通过；正式脚本远端回读，并接入Actions和离线整书构建。回归测试的运行只能证明该小范围。
 - **Q3局部排版：**本地独立XeLaTeX编译代表性中文公式及书目脚注A4单页，`pdfinfo`、`pdffonts`及PNG目测确认页面A4、字体嵌入、无明显压线。不是完整正式书稿PDF。
 - **Q4/Q5/Q6：**所有解释性文字清楚标为译者校勘/书目核对；`qc-ch08-ch11-series-endpoints-20261101.md`详列原页证、端点计算和真实局部排印边界。**GitHub latest-head完整XeLaTeX、全书目录/双索引、PDF所有原图与页码仍未得到成功验收证据。**
+
+
+#### 2026-11-01 第8/11章公式与书目增量之后的GitHub构建状态
+- [Build changed physics books运行41301163425](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41301163425)仍是`discover: failure; steps=0`、`build: skipped`。这次失败发生在任何质检脚本/XeLaTeX执行前；不能据此判断源文件编译错误，也不能把新脚本接入CI说成它已在线运行通过。
+- 当前已实证通过的是单独本地Python数值测试，以及第8/11章代表公式与Rudin勘误脚注的**1页A4独立XeLaTeX**、PDF页面尺寸、嵌入字体、PNG目视烟雾检查。最新GitHub HEAD整书11章XeLaTeX与最终PDF全页视觉验收仍未完成，故Q5/Q6状态继续标记未通过。
