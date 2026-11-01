@@ -449,3 +449,20 @@ P_5(\ell)&=\ell^5-6\pi i\ell^4-10\pi^2\ell^3-8\pi^4\ell.
 Fraction精确有理数代数与独立Bernoulli母函数逐系数一致；另选f(x)=1/(1+x³)，对m=0,…,5的六个实轴对数矩分别使用具体复留数求和、Mellin函数导数和原积分三种方法交叉复核，65位精度差全部<1e−55。正文提交18749532614e6a7c6af5a6ec70d81953a43de414；回归提交570d5525ec06fa83f4ec52c6d7daba1160f68bd2、e168de3dc4c0db8dc5bfb898d8827233474dc3df。两轮真实A4 XeLaTeX单页校样通过，无Overfull、缺字、编译错误，已渲染审视。
 
 源码防回归 check_sources.py 提交a126b2719b4672917c83c8fa9c12bd107c59f789、a1fc40298c99e0cabc4e63f46dca067009aa3358。实际远端回读第三章习题TeX：所有新证明存在，环境配对、花括号、数学定界符平衡，没有新增带编号公式。最新相关Actions run 41302743955的discover job为0步骤failure、build skipped；未运行新版整书数学全回归和整书XeLaTeX，不能判P5/P6通过。P4仍只表示这三道原题子问获得完整求解，并非全44原题终核，P1–P7仍按未通过管理；旧八批历史不改。
+
+
+
+### 第6/6批续修：习题3.6(a,b)完整推导、分支复核与局部实编（2026-11-01）
+
+重新对照原著 PDF 第85、87、116页（书内页码69、71、100），完成原题习题3.6的两个子问，并把完整证明加入 chapters/ch03-problems.tex，未增加原书编号公式。
+
+**3.6(a)，推导式(3.96)：** 取负实轴为支割线，主辐角 \(-\pi<\arg z<\pi\)，令 \(F_\alpha(z)=z^{1+\alpha}/(z^4-6z^2+1)\)，\(z_0=\sqrt2-1\)。由 \(z=e^{ix}\) 把单位圆积分化为 \(J(\alpha)\)。变形围道时保留两条支割线边界值；在 \(z=-z_0\) 的上、下两侧分别计算留数，并分别计入两个顺时针小半圆。直边贡献是 \(-2i\sin(\pi\alpha)\operatorname{PV}\int_0^1 x^{1+\alpha}/(x^4-6x^2+1)\,dx\)，两小半圆贡献是 \(i\pi z_0^\alpha\cos(\pi\alpha)/(4\sqrt2)\)，内部极点 \(+z_0\) 的留数为 \(-z_0^\alpha/(8\sqrt2)\)。三项经留数定理合并，严格得到(3.96)右端中的 \((1+\cos\pi\alpha)\)。小原点圆贡献 \(O(\varepsilon^{2+\alpha})\)，故证明条件明确为实数 \(\alpha>-2\)。特别指出，不能漏掉支割线上极点的任一侧绕行，否则常数项的符号/系数会错。
+
+**3.6(b)，推导式(3.109)：** 从 \(\operatorname{Li}_2'(z)=-\operatorname{Log}(1-z)/z\) 出发，分别取 \(w>1\) 上、下边界，得到 \(\frac{d}{dw}\operatorname{Li}_2(w\pm i0)=-[\log(w-1)\mp i\pi]/w\)。对 \(H(w)=\operatorname{Re}\operatorname{Li}_2(w+i0)+\operatorname{Li}_2(1/w)+\frac12\log^2w\) 求导，三项精确抵消；由 \(w\downarrow1\) 的 \(\operatorname{Li}_2(1)=\pi^2/6\) 得常数 \(\pi^2/3\)。并同时推得两侧虚部 \(\pm\pi\log w\)，所以复边界值完整形式是实部加 \(\pm i\pi\log w\)，(3.109)必须明确取实部，不能写成不加分支限定的复数等式。
+
+**实际数值和排版证据：** 新增 scripts/qc_six_fixes_round6_ex36.py，mpmath 70位：对(3.96)取8个 \(\alpha=-0.4,0,0.2,0.7,1,1.3,1.7,2.1\)，先解析减去 \(c/(x-z_0)\) 再计算PV，和实轴余弦积分独立比较，绝对误差均小于 \(10^{-45}\)，最大约 \(8.4\times10^{-51}\)；对(3.109)取 \(w=1.1,2,5,12\)，同时比较 \(-\int_0^1\log|1-wt|/t\,dt\)、上下支割线的复 \(\operatorname{Li}_2\) 数值边界和反演公式，实部及虚部关系最大误差小于 \(2.9\times10^{-60}\)。局部采用与全书一致的A4、ctexbook、11pt、字体及版心，实际双轮XeLaTeX生成2页样张；首次编译发现新增的 \operatorname{Log} 命令写法未定义，已改为 \operatorname{operatorname{Log} 的正确形式并真实重编，最终两轮均无Overfull/Underfull、Missing character、LaTeX Error或Undefined control sequence，字体嵌入检查通过，2页均渲染目检。该PDF是2页证明校样，不是全书152页PDF。
+
+**远端提交：** 证明正文 cdb40d8fddcc1608a296649bd83f3a07615823dc；修复未定义TeX命令 558c8fd1fe06b075b2532549e8f34828023133ed；独立数学回归 c2842668a4a25bd2531b90813e325734d0c4432c；check_sources.py 正文和脚本存在性门禁 d335e3ce90f9758d09544ac579ac3eb13a8d22b0。原书原题和编号保留。
+
+**验收边界：** 这使原题3.6(a)、(b)从未解状态变为完整推导及局部数值复核；P4的全44题/全部子问仍未完成。P1–P3、P5–P7均未通过全量出版终验；最新整书CI仍需真实Runner执行、完整数学脚本回归、XeLaTeX双轮和正式PDF印前核验。不得以2页样张代替全书终验，旧八批历史不改。
+
