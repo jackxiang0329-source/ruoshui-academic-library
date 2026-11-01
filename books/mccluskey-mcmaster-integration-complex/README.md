@@ -60,3 +60,5 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - 本书新增 [第5章全部9道习题独立数学质检](qc-ch05-exercises.md)，原著第118–120页的题目不变，独立推导另存。尤其第5(c)题须分别对称截断两个内部简单极点，其CPV为 log(3/16)。
 - §7.6.5 关于围道积分独立性的原书引理已加严格的条件校勘和有效反例；原勘误反例中的逻辑问题亦已纠正。原著陈述及译者补正明确区分。
 - 增加内页稀疏/孤页自动检查，和原有A4、字体嵌入、全文字边界、目录/索引检测合用，仍需逐页人工视觉终校。
+
+- **2026-11-01 印前安全修正：** 首次缩成197页的PDF存在第131页正文贴底风险，已撤回强行扩页，改用局部列表间距。最终[GitHub Actions 41275618544](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41275618544) 真实通过新的纸底40pt安全区与孤页检查。用户应使用该次产物（Artifact **13071137289**，197页A4），而不是较早的贴底版本。
