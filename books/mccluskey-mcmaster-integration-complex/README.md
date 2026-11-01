@@ -223,3 +223,7 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ### 2026-11-01 第10章18题完整独立补充题解（可编辑TeX）
 
 本轮已经把原著§10.6 **18道原编号习题全部另外写出中文解析**，不更改原题面或冒充原书作者的答案。新增[第1—9题题解TeX](supplements/ch10-exercises-01-09-solutions.tex)和[第10—18题题解TeX](supplements/ch10-exercises-10-18-solutions.tex)，以及[复编命令/文档说明](supplements/README.md)。两份正式内容**真实本地XeLaTeX编译**成3+4页共7页A4中文PDF，字体嵌入且7页PNG逐页检查。第12、14、15题特别核验有限实极点CPV；第13题恰为零；第16—18题使用矩形、挖凹口与高斯扇形围道。两份[数学回归1—9](scripts/check_ch10_exercise_supplement_01_09.py)、[数学回归10—18](scripts/check_ch10_exercise_supplement_10_18.py)均已接入CI与离线检查；[18题完整质检档](qc-ch10-exercises-18-solutions-20261101.md)可复核计算。**该补充PDF不等于最新11章整书PDF，也不声称其余109题已有解析。**
+
+### 2026-11-01 第9章15道完整原创题解
+
+第9章§9.4全部15道原编号习题现有[可编辑原创中文全解](supplements/ch09-exercises-01-15-solutions.tex)与[数学及5页A4 PDF局部验收专项](qc-ch09-exercises-15-solutions-20261101.md)。15题逐题涵盖洛朗主要部分、奇点留数、多重绕行、三阶极点、半径阶梯、余切整数极点、本性奇点值域稠密证明；内外圆绕数和第8题相反符号留数均经独立数学回归。题解XeLaTeX本地真实编译5页、字体嵌入、5页逐页PNG检查；[新增回归](scripts/check_ch09_exercise_supplement_01_15.py)同步进入CI和离线构建。另据英文原PDF第211页确认第14题原文提示$z\\to b$笔误，实际应$z\\to a$，已在中文原题加注并进`errata.md`。累计第9章15道和第10章18道共**33/127道原编号章末题已新增完整原创题解**；完整主书稿PDF尚未通过终验。
