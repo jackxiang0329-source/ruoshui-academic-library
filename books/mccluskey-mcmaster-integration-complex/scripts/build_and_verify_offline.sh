@@ -40,6 +40,8 @@ checks=(
   scripts/check_ch07_cauchy_examples.py
   scripts/check_ch08_taylor_zeros.py
   scripts/check_ch09_residues.py
+  scripts/check_ch10_trigonometric_geometry.py
+  scripts/check_ch10_semicircle_figures.py
   scripts/check_ch10_ch11_crosschapter.py
 )
 for check in "${checks[@]}"; do
