@@ -56,6 +56,26 @@ check("当 $z=0$ 时，级数只有常数项 $1$ 非零" in ch23,
 check("以下设 $0<|z|<1$" in ch23,
       "Invalid geometric ratio test at z=0")
 check("$0/0$" in ch23, "Missing explicit ratio-test warning")
+# Original PDF p53 Ex.15(c) is mathematically FALSE as printed.
+# The corrected original-body wording uses the unit-root angles 2kπ/17;
+# it must keep the printed mistake visible in a translator erratum note.
+for marker in (
+    r"\sin\frac{2\pi}{17}+\sin\frac{4\pi}{17}",
+    r"\sin\frac{32\pi}{17}=0",
+    r"\cot(\pi/34)>0",
+    "编辑性修复",
+):
+    check(marker in ex, "Ex.15(c) printed-error editorial correction lost: "+marker)
+raw_sin_sum=sum(math.sin(k*math.pi/17) for k in range(1,17))
+corrected_sin_sum=sum(math.sin(2*k*math.pi/17) for k in range(1,17))
+cos_sum=sum(math.cos(k*math.pi/17) for k in range(1,17))
+check(abs(raw_sin_sum-1/math.tan(math.pi/34))<1e-12
+      and raw_sin_sum>10, "Ex.15(c) original erroneous claim not recognized")
+check(abs(corrected_sin_sum)<1e-12,
+      "Ex.15(c) editorial repaired unit-root sine sum incorrect")
+check(abs(cos_sum)<1e-12,
+      "Ex.15(d) originally correct cosine sum changed erroneously")
+
 check(r"\section{习题}" in ex and r"\begin{enumerate}" in ex,
       "Chapter 2 original numbered exercises section absent")
 
