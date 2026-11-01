@@ -36,6 +36,43 @@ def math_destinations(report: str) -> set[str]:
     }
 
 
+
+def source_math_counts(chapters: Path) -> tuple[int, int]:
+    """Count authored display tags and numbered equation environments."""
+    if not chapters.is_dir():
+        raise FileNotFoundError(f"missing source chapter directory: {chapters}")
+    tagged = equation_envs = 0
+    for path in sorted(chapters.glob("*.tex")):
+        # Skip ordinary TeX comments, but preserve escaped \% in prose.
+        source = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text(encoding="utf-8"))
+        tagged += len(re.findall(r"\\tag\{[1-6]\.\d+\}", source))
+        equation_envs += len(re.findall(r"\\begin\{equation\}", source))
+    return tagged, equation_envs
+
+
+def math_anchor_failures(
+    destinations: set[str], source_tags: int, source_equations: int
+) -> list[str]:
+    """Reject collapsed equation.* even when extra AMS.* hide the defect."""
+    equation_count = sum(name.startswith("equation.") for name in destinations)
+    ams_count = sum(name.startswith("AMS.") for name in destinations)
+    failures: list[str] = []
+    if len(destinations) < source_tags:
+        failures.append(
+            f"only {len(destinations)} unique math destinations for {source_tags} tags"
+        )
+    if ams_count < source_tags:
+        failures.append(
+            f"missing AMS tag destinations: {ams_count}/{source_tags}"
+        )
+    if equation_count < source_equations:
+        failures.append(
+            f"collapsed equation destinations: {equation_count}/{source_equations}"
+        )
+    return failures
+
+
+
 def main() -> int:
     errors: list[str] = []
     if len(sys.argv) not in (2, 3):
@@ -67,12 +104,14 @@ def main() -> int:
     equation_destinations = math_destinations(destinations)
     numbered_eq = sum(name.startswith("equation.") for name in equation_destinations)
     numbered_ams = sum(name.startswith("AMS.") for name in equation_destinations)
-    if len(equation_destinations) < 900:
-        errors.append(
-            "collapsed or missing math hyperlink destinations: "
-            f"{len(equation_destinations)} unique "
-            f"({numbered_eq} equation.*, {numbered_ams} AMS.*; expected at least 900)"
-        )
+    source_tags, source_equations = source_math_counts(
+        Path(__file__).resolve().parents[1] / "chapters"
+    )
+    if source_tags != 949:
+        errors.append(f"unexpected number of source formula tags: {source_tags}/949")
+    errors.extend(
+        math_anchor_failures(equation_destinations, source_tags, source_equations)
+    )
 
     font_report = run("pdffonts", str(pdf))
     # Poppler lines end with columns: emb, sub, uni, object ID, generation.
@@ -111,7 +150,7 @@ def main() -> int:
             if matches:
                 errors.append(f"{label}: {len(matches)} occurrence(s)")
 
-    print(f"Publication PDF preflight: {pages} pages; {size}; {embedded} embedded font records; {len(equation_destinations)} unique math destinations ({numbered_eq} equation.*, {numbered_ams} AMS.*)")
+    print(f"Publication PDF preflight: {pages} pages; {size}; {embedded} embedded font records; {len(equation_destinations)} math destinations ({numbered_eq}/{source_equations} equation.*, {numbered_ams}/{source_tags} AMS.*)")
     if errors:
         for error in errors:
             print("FAIL:", error, file=sys.stderr)
