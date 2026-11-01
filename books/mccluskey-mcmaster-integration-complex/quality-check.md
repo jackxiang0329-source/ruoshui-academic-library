@@ -278,3 +278,9 @@
 - 逐文件检查 `\begin`/`\end` 栈、未转义花括号及数学定界符是否失配；**所查56个文件未发现这三类结构问题**。首次检查第三章 `ch03-limits.tex` 时，原扫描误将 `\\[2pt]` 行距标记识别为 `\[` 数学定界符；已验证它并非源文件错误，并修复新提交的 Python 预检脚本中的误报。
 - 已接入 GitHub Actions 的本书独立预检查步骤，但 Runner 的真实执行结果仍待核实；此处的56文件扫描为当前会话通过连接器进行的静态分析，不得写成 `python3 scripts/check_sources.py` 在 CI 中已运行成功。
 - 本次按页图核实原 PDF 第269、270、271页并通过符号积分检查 §11.3.3，修正了原书印式造成的数学矛盾；§11.1.1、§11.3.6 的必要假设已用译注说明。其他章节的完整逐式数学检查、逐图比对、XeLaTeX 整书编译、PDF 视觉验收依旧未完成。
+
+### GitHub Actions 真实执行证据（2026-11-01）
+
+- 书目修复后，工作流 [41272958425](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41272958425) 的 catalog job **success**，实际执行并通过 `python3 scripts/update_book_catalog.py --check`。
+- 本书完整构建尝试 [41273000958](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41273000958)：discover success、Verify catalog and entrypoints success、McCluskey-McMaster source and math regression checks success（以上均有真实 runner step 状态）。
+- 最近一次读取该运行时，**XeLaTeX build 仍在进行**，PDF字体/纸张检查和 Artifact 上传尚未执行。最终是否成功必须以后续实际工作流结论为准，不能把先行步骤通过称为整书PDF已编译。
