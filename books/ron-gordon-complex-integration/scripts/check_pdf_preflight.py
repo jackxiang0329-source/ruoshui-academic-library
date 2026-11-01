@@ -44,7 +44,7 @@ def main() -> int:
     # look correct yet silently collapse all equation hyperlinks to one
     # destination per chapter.  Verify the actual PDF named destinations.
     destinations = run("pdfinfo", "-dests", str(pdf))
-    equation_destinations = set(re.findall(r'"equation\\.\\d+\\.\\d+"', destinations))
+    equation_destinations = set(re.findall(r'"equation\.\d+\.\d+"', destinations))
     if len(equation_destinations) < 900:
         errors.append(
             f"collapsed or missing equation hyperlink destinations: "
