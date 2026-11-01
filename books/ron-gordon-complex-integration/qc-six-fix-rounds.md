@@ -167,3 +167,5 @@
 新增回归：scripts/qc_six_fixes_round6_harmonic.py 提交 18166ab525ee0aa7d7405157afbb338d8cb011fb；scripts/qc_six_fixes_round6_domains.py 提交 75566bed675fe8494f7e76239a3499cdd2d817f9；scripts/check_sources.py 直接检查编号公式内有效条件，提交 fbe6d54f057bf503dfdb89a4548b3890d133609b。
 
 **真实验收边界：** 本轮7式源码修复已推送，但不代表全部949式数学终审。GitHub Actions持续在 discover 零步骤失败，本地私有仓库 git clone 仍因域名不可达，尚无最新版完整PDF、全套数学CI或整书双轮XeLaTeX成功证据。P1–P7均未完成终验；P5/P6旧版八处溢出及全书链接、P7发行授权等仍未闭环。旧八批历史记录未修改。
+
+**第6/6批印前小样追加修复（同日）：** 在使用与成书相同A4页边距的本地 `ctexbook` 单页双轮XeLaTeX并渲染目检时，发现原新修的式(1.47)若把全部实数条件塞进同一行，可能把公式编号排到下一行，即便LaTeX日志没有Overfull。已将所有 $a_k\in\mathbb R$ 且 $a_k>-1$ 的精确前提移至公式紧前正文，编号公式仍保留 $a_k>-1$ 关键条件，验证小样的(1.47)及编号现在同行、版心内无溢出。直接修改真正章节源码提交 **ba006aa3c8050e7137595baf4bcababa58bacb01**，原著分支严谨性仍保留。此为局部视觉修复，不是全部新版整书视觉终验。
