@@ -116,7 +116,7 @@ if source.is_file():
         r"\int_0^{|y|}e^{u^2}",
         r"T_N(x,y)", r"2N+3",
         r"3.9577450810861",
-        "有限项计算还需",
+        "实际计算若把",
     ):
         assert required in doc, required
 print("PASS QC6: exact Poisson bound (5 cases), finite-N bound (9 cases), 70 digits")
