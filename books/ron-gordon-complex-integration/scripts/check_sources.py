@@ -196,6 +196,30 @@ def main() -> int:
                       f"duplicates={duplicates_four}, unexpected={excess_four}")
 
 
+
+    # Second QC cycle, batches 4 and 5: captions are numbered automatically
+    # by ctexbook. Literal "图 3.x" or "图 4.x" inside caption duplicates it.
+    for rel in (
+        "figures/ch03-wedge.tex",
+        "figures/ch03-dogbone-compact.tex",
+        "figures/ch03-dogbone-full.tex",
+        "figures/ch04-two-cuts.tex",
+        "figures/ch04-edge-dimple.tex",
+        "figures/ch04-vertex-dimple.tex",
+        "figures/ch04-hilbert-contour.tex",
+        "figures/ch04-gaussian-wedge.tex",
+    ):
+        fp = ROOT / rel
+        if fp not in visited:
+            errors.append(f"missing QC4/5 figure: {rel}")
+        elif re.search(r"\\caption\{图\s*[34]\.\d+", fp.read_text(encoding="utf-8")):
+            errors.append(f"repeated manual figure number in caption: {rel}")
+    problems_three = ROOT / "chapters/ch03-problems.tex"
+    if problems_three in visited:
+        text3 = problems_three.read_text(encoding="utf-8")
+        if "普通反常积分" not in text3 or "向 $+\\infty$ 发散" not in text3:
+            errors.append("Chapter3 exercise 3.9(b) divergence warning missing")
+
     chapter_five_tags: list[int] = []
     for path in chapters:
         src = uncomment(path.read_text(encoding="utf-8"))
