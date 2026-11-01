@@ -92,7 +92,7 @@ def check() -> None:
     q7text=(ROOT/"qc-ch07-exercises.md").read_text(encoding="utf-8")
     q7q2=q7text.split("## 2.",1)[1].split("## 3.",1)[0]
     q7q6=q7text.split("## 6.",1)[1].split("## 7.",1)[0]
-    if "1/2" not in q7q2 or "C(0,1)" not in q7q6 or "C(2,1)" in q7q6:
+    if "1/2" not in q7q2 or "原题围道是" not in q7q6 or "C(0,1)" not in q7q6:
         raise AssertionError("Chapter 7 Q2/Q6 contour source details regressed")
 
     # Chapter 7: both real integrals obtained via star-domain contour deformation.
