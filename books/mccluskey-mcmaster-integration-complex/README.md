@@ -162,3 +162,9 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - [第5章反常积分与CPV](qc-ch05-improper-cpv-review-20261101.md)：在直接比较判别法补充局部可积条件，独立核对主值与普通积分的不同。
 - [第6章围道积分代表例题](qc-ch06-core-contours-20261101.md)：核对原书短长两圆弧、复值参数积分、三段折线及ML估计的独立精确结果。
 - 两份新增回归脚本 `scripts/check_ch03_ch05_final_audit.py`、`scripts/check_ch06_core_contours.py` 已接入构建工作流；当前不得将脚本已入库等同GitHub runner已经执行或整书新版PDF通过，历史198页成功PDF仍为旧快照。
+
+
+### 2026-11-01 新增第8章泰勒系数、零点与原印勘误
+
+- [第8章数学和原版页图专项审校](qc-ch08-source-taylor-zeros-20261101.md)：原PDF第183页证实$z\sin z$错误原印$-z^7/6!$；正确$-z^8/7!$已经在正式中文TeX并改以译者脚注说明。额外核对了两道高阶柯西积分的精确结果，以及收敛半径端点和恒等定理前提。
+- 新增 [第8章源数学回归脚本](scripts/check_ch08_taylor_zeros.py) 并纳入GitHub Actions。全书初译和127道原书编号习题两轮独立审校成果不变；最新第8章正文修改仍须整书真实编译和全部页面视觉验收。
