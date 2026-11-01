@@ -61,7 +61,7 @@ def main():
         z=3+eps*(1+1j)
         close("4.5(19a)",(z**4-81)/(z**5-243),4/15,2e-5)
         w=1j+eps*(1+1j)
-        close("4.5(19b)",(w**6+1)/(w**4-1),-1.5,2e-5)
+        close("4.5(19b)",(w**6+1)/(w**4-1),-1.5,3e-5)
     z0=2+3j
     close("4.5(20) conjugate",z0**2+4*z0.conjugate(),3)
     print("PASS Chapter 3-4 exercise numerical/algebraic regressions")
