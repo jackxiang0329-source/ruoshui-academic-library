@@ -6,8 +6,8 @@
 | Q2 数学正确性 | 六章共 949 个原印公式编号已做静态覆盖，重要闭式有数值与符号抽检；原印错误及译稿更正在 notes/errata.md | 949 个公式尚未全部逐式独立严审，不可宣称数学终审通过 |
 | Q3 图示 | 原图 1.1–6.9 共 36 幅 TikZ 图源已包含于正文；第六章 9 幅新增 | 还需按原 PDF 逐图校形、实编渲染与出版级视觉验收 |
 | Q4 中文与术语 | 六章、前言、序章、后记均有中文正文，章节结构和原编号可追踪，重要术语有注释 | 尚缺全书专业语言终校、统一排版和将过程性校勘移至勘误附录 |
-| Q5 排版 | GitHub历史作业在Runner步骤前失败；未查得可验收整书PDF | 未验收 |
-| Q6 回归 | scripts/check_sources.py 已扩展覆盖第六章 129 个公式、9 幅图及后记，前五章原检查仍保留；第八批远端回读 18 份 TeX 文件静态检查通过 | 完整运行远端脚本与 CI 编译、视觉检查仍待执行 |
+| Q5 排版 | 旧CI run 41281844491实际双轮XeLaTeX产出152页A4、30条嵌入字体；但P6报8处Overfull和大量重复PDF公式目标；已修源码但最新CI无Runner步骤 | **未验收** |
+| Q6 回归 | 旧CI的check_sources.py实际通过95份TeX、949式、44题、36图；第6批新增全套qc_*.py数学门禁和PDF目的地检查，最新版CI discover无Runner、尚未实跑 | **最新版完整回归未通过** |
 
 详见 [进度](progress.md) 和 [勘误](notes/errata.md)。私人研究及校勘用途；未经授权不得发行。
 
@@ -255,3 +255,9 @@
 本地58位mpmath的18个数学断言实际通过；验证脚本scripts/qc_six_fixes_round5_math.py与防回归规则scripts/check_sources.py入库。远端回读第六章七份公式源码加后记，(6.1)–(6.129)编号129个连续、无重号，基本TeX环境和括号静态配对通过。全部提交见qc-six-fix-rounds.md。
 
 **出版关卡仍未通过：** 未进行本次完整整书XeLaTeX双轮实编、真实PDF可视化终校，亦未得到全部949式逐式数学证明或全书逐句翻译终校证明；下一轮6/6专门处理跨章/实际编译/PDF验收。
+
+## 六批整改第6/6批：真实构建与排版回归（2026-11-01）
+
+[旧版书稿构建run 41281844491](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41281844491)确实在Runner执行了`check_sources.py`、XeLaTeX/latexmk与PDF字体检查，产出152页A4 PDF；但`check_pdf_preflight.py`因8处超宽段落/公式失败，且PDF转换日志暴露约940次重复公式锚点。此次按日志实质重排6份中文源文件及`main.tex`，并为PDF增加900个以上唯一公式目的地的硬性检查；本地数学、LaTeX排版小样通过，远端文件已推送。
+
+[最新第6批构建run 41282936008](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41282936008)等在`discover` 0步骤时失败，`build`跳过，无法验证最新整书；不得把它说成XeLaTeX失败或成功。CI已配置执行所有`qc_*.py`脚本，但Runner未启动意味着**这些脚本尚未在最新完整工作树上执行**。数学专项的本地复跑、(3.114)主值和(5.123)/(5.124)数值比对详见`qc-six-fix-rounds.md`。Q5/Q6仍未验收；待恢复Runner后必须复编、保全PDF artifact、复核36图和全书逐页视觉。
