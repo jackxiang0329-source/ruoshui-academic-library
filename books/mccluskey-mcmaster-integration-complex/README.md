@@ -62,3 +62,11 @@ latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 - 增加内页稀疏/孤页自动检查，和原有A4、字体嵌入、全文字边界、目录/索引检测合用，仍需逐页人工视觉终校。
 
 - **2026-11-01 印前安全修正：** 首次缩成197页的PDF存在第131页正文贴底风险，已撤回强行扩页，改用局部列表间距。最终[GitHub Actions 41275618544](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41275618544) 真实通过新的纸底40pt安全区与孤页检查。用户应使用该次产物（Artifact **13071137289**，197页A4），而不是较早的贴底版本。
+## 数学质检档案（新增第6–8章）
+
+以下为**不纳入初译正文的独立数学解答与检验**，便于下一轮按题回溯：
+- [第6章§6.7第1–14题](qc-ch06-exercises-01-14.md)及[第15题(a)–(f)](qc-ch06-exercise15.md)，对应原PDF第148–151页；
+- [第7章§7.7全部10题](qc-ch07-exercises.md)，对应原PDF第170–172页；
+- [第8章§8.5第1–10题](qc-ch08-exercises-01-10.md)及[第11–15题](qc-ch08-exercises-11-15.md)，对应原PDF第187–190页。
+
+当前本批新增共40道章末习题的独立数学复核；其论证在原著译文之外，**不冒充作者所附答案或出版社官方勘误**。新增 scripts/check_exercise_math.py 已接入私有GitHub Actions的数学回归步骤。正式出版仍需逐句、逐式、逐图终审和全书视觉校样。
