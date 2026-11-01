@@ -246,3 +246,16 @@ T_N\le\frac{2e^{-x^2}}{\pi}\sum_{n=N+1}^{\infty}
 
 
 **本轮最终CI现场核验（run 41295407101）：** 包含新版诊断工件路径的最近构建 [41295407101](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295407101) 已失败：discover 未分配Runner、0个步骤，build被跳过；不是公式编译失败的证据。随后台账提交 [41295472716](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295472716) 的catalog作业也为0步骤失败。因此本次新增的5种链接门禁负测可在本地及代码层核验，却**尚无GitHub CI运行脚本或正式新版成书的通过报告**。P5/P6及旧八批记录的结论不变。
+
+
+### 第6/6批续修：同一PDF页内的错公式跳转实证与精确AMS验收（2026-11-01）
+
+**本轮真实发现并修复了P6验收的一处假阳性。** 以前 scripts/pdf_formula_links.py 只比较(公式号,PDF物理目标页)，当两条公式同在一页时，链接到同页另一公式仍会通过。使用真实双轮XeLaTeX编译的39页949式/90条公式引用测试PDF：公式(1.1)和(1.2)均在物理第4页，其真实超链接AMS目标分别为AMS.2和AMS.3。本地直接用PyMuPDF的Page.update_link()将PDF第一个链接注释从AMS.2改为AMS.3、另存成可打开的新PDF。原有Poppler页码检验对此被实际篡改的PDF**错误报告90/90通过**；新版精确AMS检验正确拒绝，指出(1.1,AMS.2)缺失及(1.1,AMS.3)错误出现。这是**真实损坏PDF**对照，不只是内存中构造的错误集合。
+
+**具体源码与数学排印验收代码实际落地：**
+- scripts/pdf_exact_links.py 由PyMuPDF逐页读取PDF注释的精确nameddest=AMS.N及点击矩形内的可见公式编号，和XeLaTeX的aux中每条\newlabel的真实AMS命名目标一一比对，保留相同编号多次引用的重数；提交 **6d4fc3b50bcddeabc4f9314c06ff540429860fe6**。
+- scripts/qc_six_fixes_round6_exact_links.py 新增同页目标错链、重复正确点击掩盖缺项、错显示号、缺链接和错误编译式号的负测试；提交 **fdbc9816c3c325c01530636585923e0c7a393767**。
+- scripts/check_pdf_exact_links.py 在验收时对正式PDF、aux、全部54章源码的实际\eqref进行精确校验，失败即返回非零；提交 **a0f4043c670a6c95a3d13017d0aaa41b61821023**。
+- .github/workflows/build-pdf.yml 给Ron Gordon QC虚拟环境固定安装PyMuPDF==1.26.7，并在原有Poppler预检完成后接上真实精确目标校验；提交 **fbfa4e388e1849dac9a514627788ad41263ac708**。其他书稿的构建任务和旧两轮八批均未改变。
+
+**真实回归层级：** 本地原始39页PDF的90/90条AMS精确链接全部正常，篡改PDF同页错链被新验收正确拦截而旧页码门禁误放行；新Python模块及测试按源码复核。**不是**当前正式约152页译稿的通过记录。最新对应的[Actions run 41296177962](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41296177962)仍为discover无Runner/0执行步骤失败、build跳过；不能从此失败归因TeX或新脚本。P5/P6最新整书双轮XeLaTeX、949式正式PDF点击、8处旧排版溢出、36图及逐页印前校样仍未通过；P1–P4与P7亦未闭环。
