@@ -582,3 +582,11 @@
 #### 2026-11-01 第8/11章公式与书目增量之后的GitHub构建状态
 - [Build changed physics books运行41301163425](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41301163425)仍是`discover: failure; steps=0`、`build: skipped`。这次失败发生在任何质检脚本/XeLaTeX执行前；不能据此判断源文件编译错误，也不能把新脚本接入CI说成它已在线运行通过。
 - 当前已实证通过的是单独本地Python数值测试，以及第8/11章代表公式与Rudin勘误脚注的**1页A4独立XeLaTeX**、PDF页面尺寸、嵌入字体、PNG目视烟雾检查。最新GitHub HEAD整书11章XeLaTeX与最终PDF全页视觉验收仍未完成，故Q5/Q6状态继续标记未通过。
+
+
+### 2026-11-01 第9章原图分割边界、原印微分及全52个模块结构终查增量
+
+- **Q1：**原PDF193页第180印刷页原图真实显示两条共边反向的分割围道；旧中文版Γ1完整双圆缺少径向边，已以两条可编辑真实闭曲线重画。原PDF194页两个以$w$为变量的积分误印$dz$，后文同页正确$dw$；中文版追加原印区别脚注。见[专项数学、视觉和全册结构证据](qc-ch09-cut-and-52-structure-20261101.md)及[勘误](errata.md)。
+- **Q2/Q3：**Γ1和Γ2分段轮廓通过本地实际XeLaTeX、PNG检查；独立复积分核验证明Γ1绕数0、Γ2绕数1、公共径向边求和抵消，积分数值残差约$10^{-13}$。新增`check_ch09_cut_contours.py`持久化防回退。
+- **全册静态实扫：**52个由main.tex实际引入的章节文件在GitHub逐一读取，未见未闭合花括号、数学定界符、环境或正文Markdown TODO。完整52模块结构回归`check_tex_structure_52.py`已入库，构建链同步。**静态扫描并不运行TeX宏引擎、数学证明及真实全册PDF**。
+- **验收限制：**GitHub旧作业多次在steps=0处失败，最新完整HEAD尚未通过Actions检查或本地整书XeLaTeX。保留Q5/Q6未通过状态，不能将上述单页实验写为全书排印验收。
