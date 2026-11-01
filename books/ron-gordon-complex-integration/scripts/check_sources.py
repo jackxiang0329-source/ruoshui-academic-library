@@ -620,6 +620,48 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round6_ex37.py").is_file():
         errors.append("QC6 Exercise 3.7 polynomial/numerical regression missing")
 
+    # Original-book restart: math and TikZ quality gates (verified sites only).
+    first_chapter = ROOT / "chapters/ch01-01.tex"
+    if first_chapter not in visited:
+        errors.append("Original-QC Chapter 1 source is missing")
+    else:
+        ch01 = first_chapter.read_text(encoding="utf-8")
+        for marker in (
+            "原书数列示例校勘",
+            r"\operatorname{arccosh}(-a_1)",
+            r"a_1<-1,\ n=1",
+            r"a_1<-1,\ n\ge2",
+            r"a_{n+1}&=(n+1)a_n",
+            "若 $a=0$，则它是恒零级数",
+        ):
+            if marker not in ch01:
+                errors.append(f"Original-QC Chapter 1 erratum reverted: {marker}")
+    main_source = MAIN.read_text(encoding="utf-8")
+    if r"\usetikzlibrary{arrows.meta,calc,decorations.markings}" not in main_source:
+        errors.append("Original-QC TikZ contour direction-arrow dependency missing")
+    for figure, count in (
+        ("pole-contour.tex", 6),
+        ("branch-contour.tex", 6),
+        ("ch03-unit-positive.tex", 8),
+        ("ch03-unit-negative.tex", 8),
+    ):
+        fig = ROOT / "figures" / figure
+        if fig not in visited:
+            errors.append(f"Original-QC figure missing from main.tex: {figure}")
+            continue
+        text_fig = fig.read_text(encoding="utf-8")
+        for i in range(1, count+1):
+            if "{$\\gamma_" + str(i) + "$}" not in text_fig:
+                errors.append(f"Original-QC segment {i} missing: {figure}")
+        if r"\pgfmathsetmacro" not in text_fig or "start angle=" not in text_fig:
+            errors.append(f"Original-QC exact TikZ geometry missing: {figure}")
+    for regression in (
+        "qc_original_figure_endpoints.py",
+        "qc_original_ch01_sequences.py",
+    ):
+        if not (ROOT / "scripts" / regression).is_file():
+            errors.append(f"Original-QC mathematical regression script missing: {regression}")
+
     # QC6 Chapter 2 Exercises 2.2 and 2.3: both six-segment contours
     # need an outer radius that encloses the entire indentation circle.
     for name in ("ch02-01-poles.tex", "ch02-02-branch-points.tex"):
