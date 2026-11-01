@@ -243,3 +243,6 @@ T_N\le\frac{2e^{-x^2}}{\pi}\sum_{n=N+1}^{\infty}
 
 
 **第6/6批本轮防假通过补记（2026-11-01）：** 对新链接解析器增加损坏XML直接返回失败原因（commit 1b6066f113cfbade5d0a7d55920a1afc92fd94b2），回归脚本增加该第五种负测试（commit 4878bf01698da9c243afdeb305afe70b4d0c5399）。本地对真实39页合成PDF（949标签、90式引用、另6条目录链接）重跑端到端Poppler解析，验证90/90正确物理目标页，改页、改式号、坏aux、删链接、坏XML均被拒绝；同时做了Python语法检查。为等待Runner恢复后的真正整书P6诊断，工作流失败产物清单增加 main.aux、main.out、main.toc，与现有main.pdf/main.log一起保留（commit a4c50e509c89329be8a1a9a8648aaea31c7a1092）。这些是真实自动化代码与局部PDF测试，不是最新152页成书的P5/P6验收通过；原旧八批不变。
+
+
+**本轮最终CI现场核验（run 41295407101）：** 包含新版诊断工件路径的最近构建 [41295407101](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295407101) 已失败：discover 未分配Runner、0个步骤，build被跳过；不是公式编译失败的证据。随后台账提交 [41295472716](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41295472716) 的catalog作业也为0步骤失败。因此本次新增的5种链接门禁负测可在本地及代码层核验，却**尚无GitHub CI运行脚本或正式新版成书的通过报告**。P5/P6及旧八批记录的结论不变。
