@@ -329,6 +329,37 @@ def main() -> int:
     if not (ROOT / "scripts/qc_second_cycle_round7_math.py").is_file():
         errors.append("QC7 independent Mellin branch regression script missing")
 
+
+    # Publication-stage, after second-cycle 8/8: avoid regressing the
+    # exact constant for the log Gamma Euler-Maclaurin remainder (6.112).
+    gamma_section = ROOT / "chapters/ch06-05-euler-maclaurin-a.tex"
+    if gamma_section not in visited:
+        errors.append("prepress missing Chapter 6 Euler--Maclaurin section")
+    elif (r"R_1^{\mathrm{EM}}(n)" not in gamma_section.read_text(encoding="utf-8")
+          or r"-\frac12\log(2\pi)" not in gamma_section.read_text(encoding="utf-8")):
+        errors.append("prepress (6.112) Raabe lower-endpoint constant not defined")
+    # Figures 6.5 and 6.6 require real numerical abscissae, not
+    # arbitrary 0..5 display coordinates with no angular/log tick labels.
+    angular_figure = ROOT / "figures/ch06-bessel-peak.tex"
+    if angular_figure not in visited:
+        errors.append("prepress Figure 6.5 source missing")
+    else:
+        angle_source = angular_figure.read_text(encoding="utf-8")
+        if (r"2.500/0" not in angle_source or r"0.162/-3" not in angle_source
+                or r"densely dotted" not in angle_source):
+            errors.append("prepress Figure 6.5 theta-axis calibration missing")
+    tangent_figure = ROOT / "figures/ch06-tangent-error.tex"
+    if tangent_figure not in visited:
+        errors.append("prepress Figure 6.6 source missing")
+    else:
+        tangent_source = tangent_figure.read_text(encoding="utf-8")
+        if (r"\log_{10}n" not in tangent_source or
+                r"\log_{10}|\Delta_n|" not in tangent_source or
+                "5/(2n^5)" not in tangent_source):
+            errors.append("prepress Figure 6.6 logarithmic calibration missing")
+    if not (ROOT / "scripts/qc_prepress_ch06_gamma_figures.py").is_file():
+        errors.append("prepress Chapter 6 gamma/figure numeric regression absent")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
