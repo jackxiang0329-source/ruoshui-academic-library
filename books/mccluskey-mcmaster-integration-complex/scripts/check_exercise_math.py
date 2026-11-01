@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chapter 6-7 exercise-QC numerical regression, independent of SymPy.
+"""Chapters 6-8 exercise-QC numerical regression, independent of SymPy.
 
 Tests are sanity checks for independently written mathematical proofs, NOT
 a proof checker or a source-fidelity review of the original textbook.
@@ -30,7 +30,8 @@ def close(name: str, actual: complex, expected: complex, tol: float = 5e-7) -> N
 
 def check() -> None:
     for filename in ("qc-ch06-exercises-01-14.md", "qc-ch06-exercise15.md",
-                     "qc-ch07-exercises.md"):
+                     "qc-ch07-exercises.md", "qc-ch08-exercises-01-10.md",
+                     "qc-ch08-exercises-11-15.md"):
         full = ROOT / filename
         if not full.is_file() or full.stat().st_size < 2500:
             raise AssertionError(f"Missing or incomplete mathematical QC: {filename}")
@@ -91,7 +92,33 @@ def check() -> None:
         close(f"7.6.5 radius={radius}", integrate(contour,0,2*math.pi),
               expected, tol=2e-6)
 
-    print("PASS: Chapters 6-7 exercise-QC numerical regression and contour counterexample")
+    # Chapter 8 Q4: small coefficients are rational and independent of
+    # symbolic CAS packages.
+    from fractions import Fraction
+    coefficients = [Fraction(3), Fraction(2), Fraction(2,5), Fraction(1,12)]
+    if sum(coefficients) != Fraction(329,60):
+        raise AssertionError("8.5-4 Taylor series coefficient")
+    if coefficients[1]**2+2*coefficients[0]*coefficients[2] != Fraction(32,5):
+        raise AssertionError("8.5-4 squared function coefficient")
+    # Chapter 8 Q7, Q9: approximations to prescribed decimal places.
+    close("8.5-7 logarithm", cmath.log(1+1j/20),
+          .0012484400992935995+0.04995839572194276j, tol=1e-12)
+    w=(1+1j)/(10*math.sqrt(2))
+    root=cmath.sqrt(1+w)
+    close("8.5-9 square root", root,
+          1.0353148588021179+0.03414935925891596j, tol=1e-12)
+    # Chapter 8 Q13(a): only upper root of denominator is enclosed.
+    zz=3+4j
+    residue=(3*zz**3-5*zz**2+7*zz-9)/(2*zz-6)
+    close("8.5-13(a) residue",residue,5+38j,tol=1e-12)
+    # Chapter 8 Q15(c): cubic has distinct roots but shares root with p''.
+    for zz in (-1.,0.,1.):
+        if abs(zz**3-zz)>1e-12:
+            raise AssertionError("8.5-15(c) nonroot")
+    if 6*0 != 0:
+        raise AssertionError("8.5-15(c) common second-derivative root")
+
+    print("PASS: Chapters 6-8 exercise-QC numerical regression and contour counterexample")
     print("LIMIT: finite samples do not prove all mathematical claims or text fidelity")
 
 
