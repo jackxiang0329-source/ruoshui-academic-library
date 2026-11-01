@@ -93,4 +93,23 @@ for sx,sy in [(".3",".6"),("1.2","1.4")]:
 # (5.128) a simple Laplace transform.
 s=m.mpf("2.5")
 check("(5.128)",m.quad(lambda t:t*m.exp(-(2+s)*t),[0,m.inf]),1/(s+2)**2)
+
+# (5.115) p=7 lattice: compare with exact closed form using a proven
+# positive bound on BOTH omitted tails, 2 / (6 N^6).
+N=1400
+s7=1+2*m.fsum((m.sin(m.mpf(n))/n)**7 for n in range(1,N+1))
+closed7=5887*pi/11520+pi*(7-2*pi)**6/23040
+check("(5.115)",s7,closed7,str(2/(6*m.mpf(N)**6)))
+
+# (5.84) original s>1 integral against erfi(sqrt(x)).
+# The x<=100 truncation at s=1.3 is numerical; tolerance 1e-14
+# covers the exponentially decaying remainder.
+for s in (m.mpf("1.3"),m.mpf("2"),m.mpf("3")):
+    val=m.quad(lambda x:(m.sin(x)/x)*m.erfi(m.sqrt(x))*m.exp(-s*x),
+               [0,1,4,15,50,100])
+    R=m.sqrt((s-1)**2+1)
+    exact=m.log((1+R+m.sqrt(2*R-2*(s-1)))/
+                (1+R-m.sqrt(2*R-2*(s-1))))/2
+    check("(5.84), s="+str(s),val,exact,"1e-14")
+
 print("PASS:",checks,"independent numeric comparisons, plus two bounded-tail tests")
