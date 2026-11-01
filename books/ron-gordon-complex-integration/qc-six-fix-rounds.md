@@ -259,3 +259,6 @@ T_N\le\frac{2e^{-x^2}}{\pi}\sum_{n=N+1}^{\infty}
 - .github/workflows/build-pdf.yml 给Ron Gordon QC虚拟环境固定安装PyMuPDF==1.26.7，并在原有Poppler预检完成后接上真实精确目标校验；提交 **fbfa4e388e1849dac9a514627788ad41263ac708**。其他书稿的构建任务和旧两轮八批均未改变。
 
 **真实回归层级：** 本地原始39页PDF的90/90条AMS精确链接全部正常，篡改PDF同页错链被新验收正确拦截而旧页码门禁误放行；新Python模块及测试按源码复核。**不是**当前正式约152页译稿的通过记录。最新对应的[Actions run 41296177962](https://github.com/jackxiang0329-source/ruoshui-physics-trans/actions/runs/41296177962)仍为discover无Runner/0执行步骤失败、build跳过；不能从此失败归因TeX或新脚本。P5/P6最新整书双轮XeLaTeX、949式正式PDF点击、8处旧排版溢出、36图及逐页印前校样仍未通过；P1–P4与P7亦未闭环。
+
+
+**本轮CI重试事实：run 41296177962 attempt=2。** 已通过GitHub Actions正式请求重跑失败作业；API确认成功接收，最新读回为attempt=2，仍在discover 0步骤失败、build跳过。这说明本轮改动目前没有获得云端实际执行的通过或失败日志，不能据此将任何XeLaTeX、数学质量或PDF精确AMS门禁标为通过。前述真实PDF正反对照仅属于本地严谨复现。
