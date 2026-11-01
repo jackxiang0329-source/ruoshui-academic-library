@@ -93,6 +93,10 @@ jobs:
           test -s 'books/${{ matrix.book }}/main.pdf'
           pdfinfo 'books/${{ matrix.book }}/main.pdf' | grep -E '^Pages:|^Page size:'
           pdffonts 'books/${{ matrix.book }}/main.pdf' | awk 'NR>2 && $4=="no" {bad=1} END {exit bad}'
+      - name: McCluskey-McMaster whole-PDF geometry and index preflight
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_pdf_preflight.py main.pdf --require-chinese-index
       - name: Cicogna PDF preflight
         if: ${{ matrix.book == 'cicogna-mathematical-methods' }}
         run: python3 books/cicogna-mathematical-methods/scripts/check_pdf_preflight.py books/cicogna-mathematical-methods/main.pdf
