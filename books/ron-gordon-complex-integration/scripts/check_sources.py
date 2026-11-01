@@ -385,6 +385,35 @@ def main() -> int:
     if not (ROOT / "scripts/qc_six_fixes_round1_figures.py").is_file():
         errors.append("six-fix phase1 numeric figure audit script missing")
 
+
+    # Six-fix phase2: drawings must represent physical erfc temperature,
+    # true normalized erf-integral residual, and negative semilog approximation.
+    for relative, ncurves, npts, required in (
+        ("figures/ch05-heat-curves.tex", 7, 20,
+         (r"\log_{10}t", "2.9000", "0/0", "5.4500")),
+        ("figures/ch06-erf-error.tex", 2, 14,
+         (r"\log_{10}|R(M)|", r"9\sqrt3", "2.7768")),
+        ("figures/ch06-stieltjes-h.tex", 2, 25,
+         (r"\log_{10}x", "-.6/.35", "0.3956")),
+    ):
+        fp = ROOT / relative
+        if fp not in visited:
+            errors.append(f"six-fix phase2 missing original figure: {relative}")
+            continue
+        drawing = fp.read_text(encoding="utf-8")
+        traces = re.findall(
+            r"\\draw\[[^\]]+\]\s*plot(?:\[smooth\])?\s*coordinates\s*\{(.*?)\};",
+            drawing, re.S)
+        if len(traces) != ncurves or any(
+            len(re.findall(r"\(-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?\)", tr)) != npts
+            for tr in traces
+        ):
+            errors.append(f"six-fix phase2 figure curve count mismatch: {relative}")
+        if any(token not in drawing for token in required):
+            errors.append(f"six-fix phase2 figure axis/value labels missing: {relative}")
+    if not (ROOT / "scripts/qc_six_fixes_round2_figures.py").is_file():
+        errors.append("six-fix phase2 direct 65-digit coordinate regression script missing")
+
     chapter_six_a = ROOT / "chapters/ch06-01-asymptotic-a.tex"
     if chapter_six_a.is_file() and r"\frac{e^{-1/(4s)}}{2s}\operatorname{Re}" not in chapter_six_a.read_text(encoding="utf-8"):
         errors.append("QC8 (6.17) Gaussian factor 1/2 regression")
