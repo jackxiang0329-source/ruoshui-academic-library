@@ -127,6 +127,17 @@ def main():
     names=re.findall(r'\\input\{chapters/([^}]+)\}',tex)
     assert len(names)==52, f'expected 52 chapter TeX inputs, found {len(names)}'
     assert len(names)==len(set(names)), 'duplicate chapter source input'
+    chapter_order=[]
+    for name in names:
+        match=re.fullmatch(r'ch([0-9]{2})-[A-Za-z0-9_-]+',name)
+        assert match, f"Unexpected chapter module name {name}"
+        chapter_order.append(int(match.group(1)))
+    assert chapter_order==sorted(chapter_order), (
+        "main.tex includes modules out of source chapter order")
+    assert set(chapter_order)==set(range(1,12)), (
+        "one or more original chapter modules are absent")
+    # A physical page map counts no page twice; it is distinct from
+    # the printed page numbers (offset by historical front matter).
     chapters=sections=0
     for name in names:
         ch,se=audit(ROOT/'chapters'/(name+'.tex'))
