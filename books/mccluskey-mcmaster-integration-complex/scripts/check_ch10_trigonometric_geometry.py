@@ -33,6 +33,9 @@ check(r"\sqrt{a^2+b^2}\cos(\theta-\beta)" in c1,
 # Source PDF p213 has TWO distinct vertically stacked gray-bordered plots,
 # following the introductory p212 wave graph. A bare \vspace between two
 # TikZ pictures is not a paragraph break: preserve the real \par.
+check("原PDF212页：第一幅典型正弦波" in c1 and
+      "(-4.53,-2.43)rectangle(4.58,2.10)" in c1,
+      "10.1 p212 first framed original wave graph missing")
 check("原版PDF213页第一幅" in c1 and "原版PDF213页第二幅" in c1,
       "10.1 p213 two separate source graphs missing")
 check(r"\end{tikzpicture}\par\medskip" in c1,
