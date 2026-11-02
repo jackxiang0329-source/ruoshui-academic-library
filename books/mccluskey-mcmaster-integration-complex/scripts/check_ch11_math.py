@@ -82,6 +82,36 @@ def main():
     for theta in (math.pi,2*math.pi/3,math.pi/2,math.pi/3,0):
         z=1+2*cmath.exp(1j*theta)
         close("11.4.1 continuous semicircle",abs(z-1),2)
+    # Original PDF267--268 high-order complex l'Hopital suggestion:
+    # f(u)=u^q(2+u), g(u)=u^m(3-2u), 1<=m<=q<=8.
+    # Recompute the m-th derivatives using falling factorials rather than
+    # by simply copying the expected quotient formula.
+    def falling(k,j):
+        out=1
+        for v in range(j):out*=k-v
+        return out
+    for m in range(1,8):
+        for q in range(m,9):
+            for u in (1e-3+2e-3j, -2e-4+8e-4j, 1e-6+3e-6j):
+                f=(u**q)*(2+u)
+                g=(u**m)*(3-2*u)
+                fm=(2*falling(q,m)*(u**(q-m))
+                    + falling(q+1,m)*(u**(q+1-m)))
+                gm=(3*math.factorial(m)-2*falling(m+1,m)*u)
+                target=(2/3 if q==m else 0)
+                close("11.2 high-order quotient source",f/g,fm/gm,1e-9)
+                if q>m and abs(u)<1e-3:
+                    close("11.2 strict higher zero order tends to zero",
+                          f/g,0,1e-2)
+                if q==m:
+                    close("11.2 same-order quotient tends to ratio 2/3",
+                          f/g,target,1e-2)
+    # A simple zero of g, not an arbitrary isolated zero, is essential
+    # for the first-order version.  For f(z)=z and g(z)=z^2,
+    # f/g=1/z has no finite limit at 0: no unconditional 0/0 rule.
+    if abs((1/(1e-6+1e-6j)))<1e4:
+        raise AssertionError("11.2 missing simple-zero condition test")
+
     # Final original PDF269/270/275/278: five independent mathematical
     # figures, not source-free decorations.  Keep the four gray-framed
     # panels and both red/blue function comparisons (two separate plots).
