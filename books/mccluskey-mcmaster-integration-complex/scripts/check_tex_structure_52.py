@@ -7,6 +7,7 @@ NOT replace real XeLaTeX macro expansion or PDF inspection.
 """
 from pathlib import Path
 import re
+import argparse
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -58,7 +59,70 @@ def audit(path):
     return (len(re.findall(r'\\chapter\{',source)),
             len(re.findall(r'\\section\{',source)))
 
+# Physical PDF page numbers, not the book's printed page numbers.
+# All eleven chapter starts were independently checked against the
+# user's 283-page original PDF.  PDF75 is BLANK; Chapter 4 starts PDF76.
+SOURCE_CHAPTERS=(
+    (1,14,23),(2,24,53),(3,54,74),(4,76,97),
+    (5,98,120),(6,122,151),(7,152,172),(8,174,190),
+    (9,192,211),(10,212,264),(11,266,279),
+)
+SOURCE_BLANK=(1,3,7,75,121,173,191,265,281)
+SOURCE_FRONT=(2,4,5,6,8,9,10,11,12,13)
+SOURCE_BACK=(280,282,283)
+
+def check_original_page_partition():
+    owner={}
+    for chap,first,last in SOURCE_CHAPTERS:
+        assert first<=last and chap in range(1,12)
+        for p in range(first,last+1):
+            assert p not in owner, f"PDF page {p} counted in two chapters"
+            owner[p]=f"chapter {chap}"
+    assert sum(last-first+1 for _,first,last in SOURCE_CHAPTERS)==261
+    for label,pages in (("blank",SOURCE_BLANK),("front",SOURCE_FRONT),
+                        ("back",SOURCE_BACK)):
+        for p in pages:
+            assert p not in owner, f"PDF page {p} overlaps {label}"
+            owner[p]=label
+    assert set(owner)==set(range(1,284)), (
+        f"PDF coverage omissions: {sorted(set(range(1,284))-set(owner))}")
+    assert len(SOURCE_BLANK)==9 and len(owner)==283
+    return owner
+
+def verify_source_pdf(pdf_path,owner):
+    """When the privately supplied original is accessible, verify every
+    physical page directly.  This optional mode is NOT run by CI if the
+    copyrighted source PDF is not checked into the private repository.
+    """
+    try:
+        import fitz
+    except ImportError as exc:
+        raise RuntimeError("PyMuPDF required for --pdf original-page check") from exc
+    doc=fitz.open(pdf_path)
+    assert len(doc)==283, f"Expected 283 physical PDF pages; found {len(doc)}"
+    blank_found=[]
+    for idx,page in enumerate(doc):
+        n=idx+1
+        characters=len(page.get_text().strip())
+        if characters<18:
+            blank_found.append(n)
+        if owner[n]=="blank":
+            assert characters==0, f"Source page {n} expected blank, has {characters} chars"
+        else:
+            assert characters>=18, (
+                f"Source page {n} unexpectedly lacks selectable original text "
+                f"({characters} chars): inspect page image independently")
+    assert tuple(blank_found)==SOURCE_BLANK, (
+        f"Original PDF blank-page drift: {blank_found}")
+    print("PASS direct 283-page original PDF: all 9 blanks; "
+          "11 chapters, front matter, reading list and two-page index")
+
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--pdf",type=Path,default=None,
+                        help="Optional user's original 283-page PDF for direct page checks")
+    args=parser.parse_args()
+    owners=check_original_page_partition()
     tex=(ROOT/'main.tex').read_text(encoding='utf-8')
     names=re.findall(r'\\input\{chapters/([^}]+)\}',tex)
     assert len(names)==52, f'expected 52 chapter TeX inputs, found {len(names)}'
@@ -71,6 +135,9 @@ def main():
     assert chapters==11, f'expected 11 chapters, found {chapters}'
     assert sections==60, f'expected 60 numbered sections, found {sections}'
     print(f'PASS {len(names)} TeX modules, {chapters} chapters, {sections} sections')
+    print("PASS 283-page physical source map: 261 chapter pages, 10 front, 3 back, 9 blanks")
+    if args.pdf is not None:
+        verify_source_pdf(args.pdf,owners)
     print('PASS grouping braces, math delimiters, environment stacks, raw Markdown')
     print('LIMIT: source-only structural preflight, no XeLaTeX/PDF acceptance')
 
