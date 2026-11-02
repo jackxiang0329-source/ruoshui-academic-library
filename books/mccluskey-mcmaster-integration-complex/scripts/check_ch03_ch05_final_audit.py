@@ -181,6 +181,23 @@ has("ch05-principal-values.tex",
     r"\frac{dx}{x^3}",
     r"\frac5{72}")
 
+# p68 derivative-table and p69 mean-value geometry regression.
+has("ch03-differentiation.tex",
+    r"$a\in\R$；通常需 $x>0$",
+    r"若 $a<b$ 且 $f:[a,b]\to\R$",
+    r"f'(c)=\frac{f(b)-f(a)}{b-a}",
+    "(4.328,3.150)")
+from math import sqrt
+t=1/sqrt(3)
+x=3+2.3*t
+y=2.55+.78*(t**3+t)
+secant=(4.11-.99)/(5.3-.7)
+tangent=.78/2.3*(3*t*t+1)
+insist(abs(x-4.328)<.001 and abs(y-3.150)<.001,
+       "Chapter 3 MVT point label inconsistent with the plotted cubic")
+insist(abs(secant-tangent)<1e-12,
+       "Chapter 3 MVT tangent slope differs from secant slope")
+
 # Cross-partial counterexample from the independent mathematics report:
 # u(x,y)=xy(x²-y²)/(x²+y²) outside the origin, u(0,0)=0.
 # On the axes, u_x(0,y)=-y, u_y(x,0)=x (nonzero parameters).
