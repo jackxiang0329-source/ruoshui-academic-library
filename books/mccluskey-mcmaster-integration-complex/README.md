@@ -2,7 +2,7 @@
 
 原著：Aisling McCluskey、Brian McMaster，*Integration with Complex Numbers: A Primer on Complex Analysis*，Oxford University Press，2022。ISBN 978-0-19-284607-5（精装）/ 978-0-19-284643-3（平装）；DOI `10.1093/oso/9780192846075.001.0001`。
 
-## 当前真实状态（2026-11-01）
+## 当前状态与历史初版（更新至2026-11-02）
 
 **11 章主体、进一步阅读和索引的中文 LaTeX 初译已入库，完整 XeLaTeX 编译已通过；全书数学终审、原图复核和逐页出版级视觉校样仍未完成。** “八批完成”只表示按原书页码完成初译录入，不表示出版完成。
 
