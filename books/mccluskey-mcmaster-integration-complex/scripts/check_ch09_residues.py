@@ -100,6 +100,8 @@ for marker in (
     check(marker in part1,"9.1 p193-194 original annular source marker lost: "+marker)
 for marker in (
     "原PDF第204页", "原PDF第205页",
+    r"\draw[blue!75!black,thick](-1.73,.18)--(-1.70,2.07);",
+    r"\draw[blue!75!black,thick](-1.226,-.828)--(.08,-2.19);",
     "两条蓝色拼接线", "红箭头示抵消",
     "若 $\\Gamma$ 内没有奇点",
     r"\fill(-1.27,.86)circle(1.6pt);",
@@ -125,6 +127,11 @@ segments=[
     (-1.70+2.07j,-2.79+1.91j,-3.26+.20j,-2.71-1.71j)
 ]
 p=[z for seg in segments for z in bcurve(*seg)]
+# Both p204 connection starts are exact radius-0.63 points.
+check(abs(complex(-1.73,.18)-(-1.73-.45j))==.63,
+      "upper connection does not begin exactly on the small circle")
+check(abs(abs(complex(-1.226,-.828)-(-1.73-.45j))-.63)<1e-13,
+      "lower connection does not begin on the small circle")
 a=-1.73-.45j
 turn=sum(cmath.phase((p[(j+1)%len(p)]-a)/(p[j]-a))
          for j in range(len(p)))
