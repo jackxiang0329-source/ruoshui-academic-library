@@ -1,5 +1,9 @@
 # 翻译进度 / Integration with Complex Numbers
 
+
+**2026-11-02出版门禁更新：**已接收用户正式《质检要求(2).txt》，建立[出版终检准则](publication-acceptance-standard.md)及[第十八批修改闭环、数学复核、十二项终检表](qc-publication-editorial-revision-20261102.md)。正式第11章书稿已直接修订5处制作性文字及读者可见脚注，新增静态防退；局部A4 XeLaTeX成功。原书283页录入进度与出版终检不可混淆：最新整书PDF、目录双索引、封面、全部图和逐行数学/文字审核仍未验收。
+
+
 - 原著：Aisling McCluskey、Brian McMaster，Oxford University Press，2022。
 - 原始材料：用户提供的 `借助复数的积分：复分析初阶.pdf`，共 283 个 PDF 页面。
 - 页码约定：下表的页码均指 PDF 阅读器从 1 开始的页面，不是纸质书页脚页码。
