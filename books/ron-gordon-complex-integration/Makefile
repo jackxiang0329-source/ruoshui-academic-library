@@ -15,6 +15,7 @@ check:
 	python3 scripts/qc_original_ch02_problems.py
 	python3 scripts/qc_original_ch03_keyhole_intro.py
 	python3 scripts/qc_original_ch03_batch_pp70_89.py
+	python3 scripts/qc_original_ch03_batch_pp90_118.py
 
 clean:
 	rm -f main.aux main.log main.out main.toc main.synctex.gz
