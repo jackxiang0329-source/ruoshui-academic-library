@@ -118,6 +118,10 @@ def source_guards():
     require(r"\varepsilon_-,\varepsilon_+" in exercises
             and r"R\to\infty" in exercises,
             "Combined and double-pole CPV assumptions lost")
+    require(r"\caption{常用不定积分}" in intro and "常用不定积分（表5.1）" not in intro,
+            "Table 5.1 duplicate-caption regression")
+    require("(-.2,-.65) rectangle (5.35,3.05)" in intro,
+            "p99 source area frame and geometry missing")
     require(intro.count(r"\begin{tikzpicture}")==1,
             "p99 requires single area illustration")
     require(pv.count(r"\begin{tikzpicture}")==3,
