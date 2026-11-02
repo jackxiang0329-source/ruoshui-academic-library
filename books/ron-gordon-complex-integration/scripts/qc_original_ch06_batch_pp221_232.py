@@ -70,5 +70,6 @@ for path,src in [("a",a),("b",b)]:
         else:assert stack and stack.pop()==env,(path,env)
     assert not stack,(path,stack)
 assert "z^{-2/5}" in b and "z^{1/5}" in b and "z^{-3/5}" in b
-assert r"\frac1{2s}" in a and r"\frac{5}{2n^5}" not in a
+assert r"\frac{e^{-1/(4s)}}{2s}" in a
+assert r"\tfrac5{2n^5}" in b
 print("PASS original PDF221-232",count,"numeric checks and 44 numbered equations")
