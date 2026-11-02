@@ -88,4 +88,80 @@ for radius in (0.3, 0.7, 1.5, 3.0):
     check(abs(res-1)<1e-9,
           f"p183 exp(1/z) residue on complex circle r={radius}: {res}")
 
+
+# New original-PDF 193/204/205 page-verified figure invariants.
+for marker in (
+    "原PDF第193页初图",
+    r"\draw[red!70!black,densely dashed,thin](0,0)circle(2.74);",
+    r"\draw[blue!75!black,thick](90:1.36)--(90:2.20);",
+    r"\draw[blue!75!black,thick](10:1.36)--(10:2.20);",
+    "原著PDF第194页",
+):
+    check(marker in part1,"9.1 p193-194 original annular source marker lost: "+marker)
+for marker in (
+    "原PDF第204页", "原PDF第205页",
+    "两条蓝色拼接线", "红箭头示抵消",
+    "若 $\\Gamma$ 内没有奇点",
+    r"\fill(-1.27,.86)circle(1.6pt);",
+    r"\fill(1.40,-.53)circle(1.6pt);",
+    r"\draw[blue!70!black,thick](-1.5,1.5)--(-2.40,-1.333333);",
+):
+    check(marker in resid,"9.2 p204-205 source or no-pole proof branch lost: "+marker)
+
+def bcurve(a,b,c,d,n=100):
+    for k in range(n):
+        t=k/n
+        v=1-t
+        yield (v**3*a+3*v*v*t*b+3*v*t*t*c+t**3*d)
+# Replicate the actual NEW source's ordered cubic segments for Gamma.
+# This is independently numerically oriented rather than relying on a
+# written "anticlockwise" label or on a visually plausible arrow.
+segments=[
+    (-2.71-1.71j,-1.71-1.45j,-1.05-1.80j,.08-2.19j),
+    (.08-2.19j,1.10-1.76j,3.13-.02j,2.98+.92j),
+    (2.98+.92j,2.92+1.66j,2.08+2.20j,1.40+1.75j),
+    (1.40+1.75j,.80+.43j,.67+2.42j,.15+1.35j),
+    (.15+1.35j,-.66+.55j,-.93+2.32j,-1.70+2.07j),
+    (-1.70+2.07j,-2.79+1.91j,-3.26+.20j,-2.71-1.71j)
+]
+p=[z for seg in segments for z in bcurve(*seg)]
+a=-1.73-.45j
+turn=sum(cmath.phase((p[(j+1)%len(p)]-a)/(p[j]-a))
+         for j in range(len(p)))
+check(abs(turn-2*math.pi)<1e-9,
+      "9.2.4 printed irregular contour must be oriented CCW and enclose a once")
+# Given four non-crossing downward cuts from top boundary to lower
+# boundary, the five poles must be in five DISTINCT strips, not merely
+# all somewhere inside the outer curve.
+cuts=[
+    ((-1.5,1.5),(-2.4,-1.333333)),
+    ((-.8,1.6),(-1.2,-2)),
+    ((1,1.55),(.1,-2.7)),
+    ((2.65,1.5),(1.2,-2.2)),
+]
+poles=[(-2.35,.57),(-1.27,.86),(-.26,-1.28),
+       (1.40,-.53),(2.28,-.25)]
+def cut_side(pt,start,end):
+    x,y=start; u,v=end; X,Y=pt
+    return (u-x)*(Y-y)-(v-y)*(X-x)
+for k,z in enumerate(poles):
+    sides=[cut_side(z,*cut)>0 for cut in cuts]
+    check(sides==[True]*k+[False]*(4-k),
+          f"9.2.5 p205 pole {k} is in wrong cut region: {sides}")
+check(resid.count(r"\draw[blue!70!black,thick]")>=4,
+      "9.2.5 four source cutting segments lost")
+check(resid.count("red!80!black,->,thick")>=6,
+      "9.2.5 pairwise opposite red cut arrows lost")
+# Empty singularity set is a proper special case: the contour integral
+# of an entire function is zero and the empty sum is 0.
+check(abs(true_residue(lambda z:cmath.exp(z),0j,1.4))<1e-10,
+      "9.2.5 zero-singularity Cauchy case incorrect")
+# One and two simple enclosed poles, independently evaluated via real
+# CCW circle quadrature and compared against algebraic residues.
+f2=lambda z:1/(z-1)+1/(z+2)
+check(abs(true_residue(f2,1+0j,.3)-1)<1e-8,
+      "9.2.5 one enclosed pole wrong")
+check(abs(true_residue(f2,0j,4)-2)<1e-8,
+      "9.2.5 two enclosed poles wrong")
+
 print("Chapter 9 Laurent normalization, source values and ten contour residues: PASS")
