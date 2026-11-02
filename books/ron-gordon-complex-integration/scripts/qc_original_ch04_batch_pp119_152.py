@@ -118,7 +118,20 @@ for a,omega in [(mp.mpf("1"),mp.mpf(".3")),
     close("4.137 real",mp.re(F),mp.exp(-a*z*z))
     close("4.137 imaginary",mp.im(F),
           mp.exp(-a*z*z)*mp.erfi(mp.sqrt(a)*z))
+# (4.141) is a distributional Poisson-kernel limit, not a naive PV
+# equality. Its finite-epsilon identity must hold before taking the limit.
+for epsilon in (mp.mpf(".2"),mp.mpf("1")):
+    for x in (mp.mpf("0"),mp.mpf("1")):
+        def combined(t):
+            return -(t*(x-t))/(PI**2*(t*t+epsilon**2)
+                    *((x-t)**2+epsilon**2))
+        bounds=([-mp.inf,-5,0,5,mp.inf] if x==0 else
+                [-mp.inf,-5,0,x/2,5,mp.inf])
+        actual=mp.quad(combined,bounds)
+        expected=2*epsilon/(PI*(x*x+4*epsilon*epsilon))
+        close("4.141 "+str(epsilon)+" "+str(x),actual,expected)
+
 assert r"1+i\,\operatorname{erfi}" in src[4]
 assert r"\lim_{\varepsilon\downarrow0}" in src[5]
 print("PASS original PDF119-152: 144 formulas + 9 problems,"
-      " corrected two contour directions, 20 independent integral checks")
+      " corrected two contour directions, 24 independent integral checks")
