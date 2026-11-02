@@ -71,6 +71,16 @@ SOURCE_CHAPTERS=(
 # from the 283-page source PDF; the Chinese numbered-subsection counts
 # must agree in each chapter, not just in grand total. No new content added.
 SOURCE_SUBSECTIONS=(17,33,31,33,18,38,15,24,20,37,20)
+# Per-numbered-section original counts, including sections with ZERO
+# X.Y.Z entries (introductions/exercise-only sections).  Extracted from
+# all 283 original pages and matched to the ordered 52 Chinese modules.
+SOURCE_SECTION_SUBCOUNTS=(
+    (0,4,4,9), (7,9,8,9,0), (4,8,8,8,3,0),
+    (0,23,4,6,0), (1,0,2,1,7,7,0),
+    (0,8,5,3,4,18,0), (0,3,1,3,3,5,0),
+    (1,6,6,11,0), (10,5,5,0),
+    (11,8,7,10,1,0), (1,2,16,1)
+)
 SOURCE_BLANK=(1,3,7,75,121,173,191,265,281)
 SOURCE_FRONT=(2,4,5,6,8,9,10,11,12,13)
 SOURCE_BACK=(280,282,283)
@@ -127,10 +137,14 @@ def verify_source_pdf(pdf_path,owner):
         assert len(numbered)==SOURCE_SUBSECTIONS[chap-1], (
             f"Original PDF chapter {chap}: {len(numbered)} unique X.Y.Z "
             f"headings vs expected {SOURCE_SUBSECTIONS[chap-1]}")
-        for sec in set(a for a,b in numbered):
+        for sec,expected in enumerate(SOURCE_SECTION_SUBCOUNTS[chap-1],1):
             actual=sorted(b for a,b in numbered if a==sec)
-            assert actual==list(range(1,actual[-1]+1)), (
-                f"Source chapter {chap} section {sec}: missing numbered heading")
+            assert len(actual)==expected, (
+                f"Original PDF section {chap}.{sec} has {len(actual)} "
+                f"numbered entries, expected {expected}")
+            if actual:
+                assert actual==list(range(1,actual[-1]+1)), (
+                    f"Source section {chap}.{sec}: missing X.Y.Z sequence number")
     print("PASS direct 283-page original PDF: all 9 blanks; "
           "286 actual numbered headings; 11 chapters, front and back matter")
 
@@ -157,22 +171,35 @@ def main():
     # the printed page numbers (offset by historical front matter).
     chapters=sections=0
     translated_subsections=[0]*11
+    translated_per_section=[[] for _ in range(11)]
     for index,name in enumerate(names):
         chapter_path=ROOT/'chapters'/(name+'.tex')
         ch,se=audit(chapter_path)
         chapters+=ch
         sections+=se
         body=without_comments(chapter_path.read_text(encoding='utf-8'))
-        translated_subsections[chapter_order[index]-1]+=len(
-            re.findall(r'\\subsection\s*\{',body))
+        chapter_idx=chapter_order[index]-1
+        for token in re.finditer(r'\\(section|subsection)\s*\{',body):
+            if token.group(1)=="section":
+                translated_per_section[chapter_idx].append(0)
+            else:
+                assert translated_per_section[chapter_idx], (
+                    f"{name}: subsection appears before first numbered section")
+                translated_per_section[chapter_idx][-1]+=1
+                translated_subsections[chapter_idx]+=1
     assert tuple(translated_subsections)==SOURCE_SUBSECTIONS, (
         "Numbered original X.Y.Z entries vs Chinese subsection counts differ: "
         f"source={SOURCE_SUBSECTIONS}, Chinese={translated_subsections}")
-    assert sum(SOURCE_SUBSECTIONS)==286, "Original numbered-source map changed"
+    assert tuple(tuple(a) for a in translated_per_section)==SOURCE_SECTION_SUBCOUNTS, (
+        "Numbered original source subsection counts differ WITHIN a section: "
+        f"original={SOURCE_SECTION_SUBCOUNTS}, Chinese={translated_per_section}")
+    assert sum(SOURCE_SUBSECTIONS)==286 and (
+        sum(map(len,SOURCE_SECTION_SUBCOUNTS))==60), (
+        "Original 286 entries and 60 sections must be preserved")
     assert chapters==11, f'expected 11 chapters, found {chapters}'
     assert sections==60, f'expected 60 numbered sections, found {sections}'
     print(f'PASS {len(names)} TeX modules, {chapters} chapters, {sections} sections')
-    print("PASS 286 numbered X.Y.Z original statements across 11 chapters, matched to 286 Chinese subsections")
+    print("PASS 286 original X.Y.Z numbered statements aligned across ALL 60 sections and 11 chapters")
     print("PASS 283-page physical source map: 261 chapter pages, 10 front, 3 back, 9 blanks")
     if args.pdf is not None:
         verify_source_pdf(args.pdf,owners)
