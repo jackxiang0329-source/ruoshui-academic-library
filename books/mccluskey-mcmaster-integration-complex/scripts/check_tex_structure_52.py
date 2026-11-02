@@ -67,6 +67,10 @@ SOURCE_CHAPTERS=(
     (5,98,120),(6,122,151),(7,152,172),(8,174,190),
     (9,192,211),(10,212,264),(11,266,279),
 )
+# Independently extracted all unique numbered original statements X.Y.Z
+# from the 283-page source PDF; the Chinese numbered-subsection counts
+# must agree in each chapter, not just in grand total. No new content added.
+SOURCE_SUBSECTIONS=(17,33,31,33,18,38,15,24,20,37,20)
 SOURCE_BLANK=(1,3,7,75,121,173,191,265,281)
 SOURCE_FRONT=(2,4,5,6,8,9,10,11,12,13)
 SOURCE_BACK=(280,282,283)
@@ -139,13 +143,23 @@ def main():
     # A physical page map counts no page twice; it is distinct from
     # the printed page numbers (offset by historical front matter).
     chapters=sections=0
-    for name in names:
-        ch,se=audit(ROOT/'chapters'/(name+'.tex'))
+    translated_subsections=[0]*11
+    for index,name in enumerate(names):
+        chapter_path=ROOT/'chapters'/(name+'.tex')
+        ch,se=audit(chapter_path)
         chapters+=ch
         sections+=se
+        body=without_comments(chapter_path.read_text(encoding='utf-8'))
+        translated_subsections[chapter_order[index]-1]+=len(
+            re.findall(r'\\subsection\s*\{',body))
+    assert tuple(translated_subsections)==SOURCE_SUBSECTIONS, (
+        "Numbered original X.Y.Z entries vs Chinese subsection counts differ: "
+        f"source={SOURCE_SUBSECTIONS}, Chinese={translated_subsections}")
+    assert sum(SOURCE_SUBSECTIONS)==286, "Original numbered-source map changed"
     assert chapters==11, f'expected 11 chapters, found {chapters}'
     assert sections==60, f'expected 60 numbered sections, found {sections}'
     print(f'PASS {len(names)} TeX modules, {chapters} chapters, {sections} sections')
+    print("PASS 286 numbered X.Y.Z original statements across 11 chapters, matched to 286 Chinese subsections")
     print("PASS 283-page physical source map: 261 chapter pages, 10 front, 3 back, 9 blanks")
     if args.pdf is not None:
         verify_source_pdf(args.pdf,owners)
