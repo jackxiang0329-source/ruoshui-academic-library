@@ -722,3 +722,12 @@
 真实从私有仓库main读取全部52份正式章节TeX，94个TikZ环境，常见TeX begin/end、scope及段落环境逐份静态核对未见真失配；个别``\\[2pt]``类误报为分段公式换行间隔，不是显示公式开标记。升级scripts/check_tex_structure_52.py核对章号顺序/11章/60节和283页无遗漏无重复，提供--pdf模式读取真正原PDF。又重新用12,000等分Simpson并以SymPy导数分别检查§10.2.4六种原书有理函数，n≤4五收敛积分与原著值一致，n5对数发散；四条复杂原函数7点/条共28项导数绝对误差<7.1e−11。增强CI已有check_ch10_math.py，消除同一数组值直接相减的空数学测试，改负半轴独立积分。同步区分旧初版完整XeLaTeX编译与如今未完成的最新main实际全书编译，历史第4章习题6错误cos(iz)推断在quality-check已明确撤销。
 
 [全书第十六批实际来源和数学复核记录](qc-fullbook-source-structure-rational-regression-20261102.md)。**Q5/Q6最新版整书XeLaTeX、GitHub Actions最新31项全部真实成功、PDF每页和目录双索引终验仍未通过**；不能用源结构与数值试验代替出版级完稿。
+
+
+## 2026-11-02 第十七批：286项原著三级编号按60节全量核销、真数学与Actions根因定位
+
+英文原PDF283页，11章共60个编号节、286个唯一原版X.Y.Z条目；对52份GitHub中文TeX重新按实际section/subsection序列精确划段，**逐节**计数与源PDF完全相同，没有出现少录或将条目放错节的数量级错误。新增原PDF可选动态检查：在check_tex_structure_52.py的--pdf模式直接重新从用户源PDF提取/去重所有X.Y.Z编号、核60节分布及每节条号不缺号，同时核283页和9空白。默认仓库CI只验证版本化准确源表，不虚称能读未上传原著。离线全书入口新增ORIGINAL_PDF参数连接动态原书审查和原有31个前置数学测试、latexmk完整XeLaTeX与PDF字体/双索引预检。
+
+新发现旧check_ch10_math.py的§10.6习题13只用3/(2i)+i−2/(4i)=0做算术自消，没有检查真实x³sinx/(x⁴+8x²+16)。本批正式替换为源题幂次防退、F(z)=z³e^{iz}/(z²+4)²于2i的二阶极点导数（精确res0）、中心2i半径0.46的4000点复围道求积及原积分虚部比较，本地SymPy、独立中央差分和围道实算均为数值0。没有添加原书不存在的新题。
+
+首次真正读取GitHub Actions REST工作流与jobs：最近100次仓库工作流中34个Build changed physics books全部failure。run 41443063158和41444757713的discover 2—3秒失败、runner_id=0、steps空、build skipped；另独立目录catalog任务也同样零步骤失败。**目前阻断Q5/Q6的是托管runner未执行，不能据此推论数学脚本或XeLaTeX具体报错，也不能凭空定性GitHub账单/配额原因**。见[本轮逐节数学与Actions故障审计](qc-fullbook-286-source-entries-ci-blocker-20261102.md)。下一阶段必须真正恢复Actions runner，或在有私有仓库完整克隆的机器运行已更新离线入口，再继续最新版整书成品PDF逐页终验。
