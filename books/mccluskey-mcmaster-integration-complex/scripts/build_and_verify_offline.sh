@@ -58,6 +58,21 @@ for check in "${checks[@]}"; do
   python3 "$check"
 done
 
+# The original English PDF is copyrighted and deliberately is NOT stored
+# in this repository.  When the user provides its local path, verify all
+# 283 original pages, nine blanks and 286 X.Y.Z source entries by section.
+# Example: ORIGINAL_PDF=/mnt/data/files/source.pdf bash scripts/build_and_verify_offline.sh
+if [[ -n "${ORIGINAL_PDF:-}" ]]; then
+  if [[ ! -f "$ORIGINAL_PDF" ]]; then
+    echo "ORIGINAL_PDF does not exist: $ORIGINAL_PDF" >&2
+    exit 2
+  fi
+  echo "=== Direct original 283-page PDF source and 60-section audit ==="
+  python3 scripts/check_tex_structure_52.py --pdf "$ORIGINAL_PDF"
+else
+  echo "Original PDF not supplied: source-page/heading recheck is skipped; 283-page map and 286-entry manifest were checked."
+fi
+
 echo '=== Full Chinese book XeLaTeX (latexmk runs necessary passes) ==='
 latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
