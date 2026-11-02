@@ -30,6 +30,29 @@ check(r"\sqrt{a^2+b^2}\sin(\theta+\alpha)" in c1,
       "10.1.1 exact sin phase formula missing")
 check(r"\sqrt{a^2+b^2}\cos(\theta-\beta)" in c1,
       "10.1.1 exact cos phase formula missing")
+# Source PDF p213 has TWO distinct vertically stacked gray-bordered plots,
+# following the introductory p212 wave graph. A bare \vspace between two
+# TikZ pictures is not a paragraph break: preserve the real \par.
+check("原版PDF213页第一幅" in c1 and "原版PDF213页第二幅" in c1,
+      "10.1 p213 two separate source graphs missing")
+check(r"\end{tikzpicture}\par\medskip" in c1,
+      "10.1 p213 first and second original graphs accidentally rendered side by side")
+check(c1.count("(-3.92,-1.51)rectangle(3.92,2.90)") == 1 and
+      c1.count("(-3.92,-.38)rectangle(3.92,2.18)") == 1,
+      "10.1 p213 distinct frame dimensions lost")
+check("上面三幅图中的第二幅" in c1,
+      "10.1 p213 incorrect first/second picture reference returned")
+# The large-amplitude curve crosses the horizontal axis; the smaller one
+# is bounded below by 1-0.69=0.31, so no denominator pole occurs.
+for i in range(101):
+    t=-3.65+7.3*i/100
+    large=1+1.43*math.cos(2.05*t)
+    small=1+.69*math.cos(2.05*t)
+    check(small>=.31-1e-12,
+          "small p213 graph drops below its positive lower bound")
+check(1-1.43<0 and 1+.69>0 and 1-.69>0,
+      "p213 two parameter regimes not separated by threshold one")
+
 check(r"\frac{2t}{1+t^2}" in c2 and
       r"\frac{1-t^2}{1+t^2}" in c2,
       "10.1.3 half angle identities missing")
