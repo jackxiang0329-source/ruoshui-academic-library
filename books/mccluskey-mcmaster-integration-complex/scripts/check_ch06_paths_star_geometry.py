@@ -45,6 +45,46 @@ for needle in (
 ):
     check(needle in domains, "Chapter 6 combining/domains marker lost: "+needle)
 
+# Source p127: "injective on [a,b)" alone is NOT equivalent to
+# simple paths when an open path endpoint revisits an interior point.
+# Counterexample: [0,1/2] travels 0 -> 1, then a circle from 1 back to
+# 1 over [1/2,1]. 0 != 1 so the only repeated point is an interior time
+# t=1/2 and final time t=1, forbidden by the strict simple-path definition.
+assert abs(2*(.5) - (2+cmath.exp(1j*math.pi))) < 1e-12
+assert abs(2+cmath.exp(3j*math.pi)-1) < 1e-12
+assert 0j != (2+cmath.exp(3j*math.pi))
+check("若路径闭合" in paths and "并不足够" in paths,
+      "6.3 simple-path false equivalent injectivity source correction missing")
+# English original pp128--133 contains two reverse segments, two clockwise
+# direction diagrams, two revisiting-polylines, two winding diagrams,
+# one straight line, one self-crossing polyline, and one unit circle.
+check(paths.count(r"\begin{tikzpicture}") == 7,
+      "6.3 original path comparison/group diagrams not fully restored")
+for needle in (
+    "(-.65,-.60)rectangle(2.60,2.25)",
+    "(-1.85,-1.72)rectangle(1.85,1.80)",
+    r"\draw[very thick,red!65!black,<-]",
+    "逆时针三周", "顺时针五周",
+    "原PDF第131页原图起点z0在右上",
+    "(-3.5,-4.30)rectangle(5.5,5.25)",
+    "(-2.05,-2.08)rectangle(2.55,2.07)",
+):
+    check(needle in paths, "6.3 printed source geometry regressed: " + needle)
+# Original p133--137 also needs distinct gamma/beta colouring, two
+# reverse path diagrams, framed concatenation and two connected-set examples.
+check(domains.count(r"\begin{tikzpicture}") >= 6,
+      "6.4-6.5 lost a previously restored source illustration")
+for needle in (
+    r"\draw[very thick,blue!70!black,->]",
+    r"\draw[very thick,red!75!black,->]",
+    "原PDF第134页反向路径的两个对照灰框",
+    "原PDF第135页两幅",
+    "原PDF第137页",
+    "even odd rule",
+    r"\draw[blue!70!black,densely dotted,thick]",
+):
+    check(needle in domains, "6.4-6.5 original source panel missing: "+needle)
+
 # The four segments of the piecewise-smooth path in §6.3.5.
 vertices = [
     (F(-2),F(0)), (F(4),F(4)), (F(-2),F(4)),
