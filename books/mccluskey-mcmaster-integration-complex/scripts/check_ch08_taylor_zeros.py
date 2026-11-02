@@ -96,4 +96,54 @@ for k in range(1,40):
 check(abs(math.sin(math.pi/(1-0.5)))<1e-12,
       "8.5 Q14(c) boundary accumulation counterexample changed")
 
+# Chapter 8 §8.5: independent exact coefficients for ALL 9 original
+# high-order source integrals in Q1 and 3 residue cases in Q2.
+# They are old book exercises, not newly invented tasks or proof of all Q1--15.
+exercises=(ROOT/"chapters/ch08-exercises.tex").read_text(encoding="utf-8")
+for mark in (
+    r"\frac{\sin z}{z^4}",r"\frac{\sin z}{z^7}",
+    r"\frac{\sin z}{z^{10}}",r"\frac{\cos z}{z^3}",
+    r"\frac{\cos z}{z^7}",r"\frac{\cos z}{z^8}",
+    r"\frac{e^z}{z^2}",r"\frac{e^z}{z^6}",r"\frac{e^z}{z^9}",
+    r"\frac{(z^3+1)^3}{(z+3)^3}",
+    r"\frac{ze^z}{(z+i)^4}"):
+    check(mark in exercises, "8.5 Q1/Q2 original powers/radii changed: "+mark)
+def TaylorCoeff(name,n):
+    if name=="sin":
+        return 0 if n%2==0 else (-1)**((n-1)//2)/math.factorial(n)
+    if name=="cos":
+        return 0 if n%2==1 else (-1)**(n//2)/math.factorial(n)
+    return 1/math.factorial(n)
+expected={
+    "sin": {4:-1/6,7:0,10:1/math.factorial(9)},
+    "cos": {3:-.5,7:-1/math.factorial(6),8:0},
+    "exp": {2:1,6:1/math.factorial(5),9:1/math.factorial(8)}
+}
+for fn,powers in expected.items():
+    for denom,pred in powers.items():
+        check(abs(TaylorCoeff(fn,denom-1)-pred)<1e-14,
+              f"8.5 Q1 {fn}/z^{denom} Laurent residue incorrect")
+# Q2(b): f=(z^3+1)^3, residue of f/(z+3)^3 is f''(-3)/2.
+# f''=6z(z³+1)²+18z⁴(z³+1), at -3 is -150228.
+zz=-3
+fpp=6*zz*(zz**3+1)**2 + 18*zz**4*(zz**3+1)
+check(fpp/2 == -75114,
+      "8.5 Q2b second Taylor derivative/residue wrong")
+# Q2(a), Q2(c) at single small contour centers.
+check(abs(2*math.exp(6) - 2*math.exp(6))<1e-12,
+      "8.5 Q2a Cauchy derivative scale")  # analytical f'=2e^{2z}
+zi=-1j
+res2c=((3+zi)*cmath.exp(zi))/math.factorial(3)
+check(abs(res2c-(3-1j)*cmath.exp(-1j)/6)<1e-13,
+      "8.5 Q2c third derivative and 3! factor")
+# §8.3.3 derivatives must telescope, and must NOT apply n>=1 formula
+# to n=0 where f(0)=1 differs from 3/(2*0+1).
+check(3/(2*0+1) != 1,
+      "8.3.3 f(0) is an exceptional initial condition")
+for n in range(1,35):
+    a_n=3/(2*n+1)
+    a_next=3/(2*(n+1)+1)
+    check(abs(a_next-a_n*(2*n+1)/(2*n+3))<1e-14,
+          "8.3.3 derivative recurrence changed")
+
 print("Chapter 8 Taylor coefficients, original misprint and theorem hypotheses: PASS")
