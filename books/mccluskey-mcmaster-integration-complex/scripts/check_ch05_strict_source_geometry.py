@@ -79,7 +79,7 @@ def maths():
     R=100000
     for eps in (1e-3,1e-5):
         pv=(H4(-1-eps)-H4(-R))+(H4(R)-H4(-1+eps))
-        approximately(pv,0,1e-3)
+        approximately(pv,0,3*eps+2e-4)
     # 5.7(5): two independently excised poles; 0 and +/-1 not confused.
     H5=lambda x:math.log(abs(x**4-1))
     f5=lambda x:4*x**3/(x**4-1)
@@ -89,7 +89,7 @@ def maths():
         pv=(H5(-1-eps_minus)-H5(-3)
             +H5(1-eps_plus)-H5(-1+eps_minus)
             +H5(2)-H5(1+eps_plus))
-        approximately(pv,math.log(3/16),.003)
+        approximately(pv,math.log(3/16),1.6*(eps_minus+eps_plus)+1e-8)
     # 5.7(7) integral comparison only for 0<a<1.
     for a in (.2,.5,.8):
         require(a>0 and a<1 and a-2< -1,
