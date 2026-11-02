@@ -27,6 +27,7 @@ checks=(
   scripts/check_ch09_cut_contours.py
   scripts/check_ch02_math.py
   scripts/check_ch03_ch04_math.py
+  scripts/check_ch05_strict_source_geometry.py
   scripts/check_exercise_math.py
   scripts/check_ch10_math.py
   scripts/check_ch10_contour_decay.py
