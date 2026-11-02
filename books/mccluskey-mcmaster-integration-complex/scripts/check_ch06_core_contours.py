@@ -30,6 +30,25 @@ for marker in (r"\int_{\gamma_1}\frac{dz}{z}", "2.618i", "3.665i",
                r"\frac1{(z-a)^2}", r"20\,000\,000\,000\,000"):
     check(marker in contour, "chapter 6 contour source marker lost: " + marker)
 
+# Original printed PDF pp139 and 144 show different figures:
+# 6.6.5 has red 0->1->1+i->i steps inside a gray panel;
+# 6.6.11 has two separate gray panels with clockwise and CCW arcs.
+for needle in (
+    "原PDF第139页三段折线",
+    r"\draw[very thick,red!80!black,->](0,0)--(1,0)",
+    r"\draw[very thick,red!80!black,->](1,0)--(1,1)",
+    r"\draw[very thick,red!80!black,->](1,1)--(0,1)",
+    "(-.47,-.30)rectangle(1.45,1.41)",
+    "原PDF第144页分别有两幅灰框图",
+    "(-2.35,-2.25)rectangle(2.62,2.38)",
+    "(90:2)arc(90:-60:2)",
+    "(90:2)arc(90:300:2)",
+    r"\node[red!75!black,font=\scriptsize]at(1.20,.70){$\gamma_1$}",
+    r"\node[red!75!black,font=\scriptsize]at(-.90,.67){$\gamma_2$}",
+):
+    check(needle in contour,
+          "6.6 original red contour/double framed arcs source lost: " + needle)
+
 check("第二种建议的折线经过了一个函数无定义的点" in part1,
       "6.1 warning about the invalid path through zero was lost")
 
