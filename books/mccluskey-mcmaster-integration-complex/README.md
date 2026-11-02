@@ -1,5 +1,9 @@
 # 《借助复数的积分：复分析初阶》中文译稿与校勘
 
+
+**出版状态：严格质检中，未通过终检，不得标为定稿。** 自2026-11-02起，以[用户提供的出版终检准则](publication-acceptance-standard.md)作为统一硬性门槛；本次落实了[第十八批逐处修改、数学专项和12项终验记录](qc-publication-editorial-revision-20261102.md)。最新整书XeLaTeX、全页TikZ、目录/双索引、封面与逐字独立审核尚未验收。
+
+
 原著：Aisling McCluskey、Brian McMaster，*Integration with Complex Numbers: A Primer on Complex Analysis*，Oxford University Press，2022。ISBN 978-0-19-284607-5（精装）/ 978-0-19-284643-3（平装）；DOI `10.1093/oso/9780192846075.001.0001`。
 
 ## 当前状态与历史初版（更新至2026-11-02）
