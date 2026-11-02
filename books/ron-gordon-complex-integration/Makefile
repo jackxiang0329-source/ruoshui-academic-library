@@ -19,6 +19,7 @@ check:
 	python3 scripts/qc_original_ch03_problems_batch.py
 	python3 scripts/qc_original_ch04_batch_pp119_152.py
 	python3 scripts/qc_original_ch05_batch_pp153_195.py
+	python3 scripts/qc_original_ch05_batch_pp196_220.py
 
 clean:
 	rm -f main.aux main.log main.out main.toc main.synctex.gz
