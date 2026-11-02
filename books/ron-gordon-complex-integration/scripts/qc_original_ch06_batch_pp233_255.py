@@ -155,5 +155,13 @@ assert r"\frac{Q_-'(z)}{Q_-(z)}" in sources[5]
 assert r"\boxed{4\pi\operatorname{arccot}\sqrt\varphi}" in sources[5]
 for figure in ("ch06-stieltjes-h.tex","ch06-dogbone.tex"):
     assert (ROOT/"figures"/figure).is_file(),figure
+dogbone=(ROOT/"figures/ch06-dogbone.tex").read_text("utf-8")
+# A single continuous main stroke must connect the outer arcs, slit banks,
+# and both origin/one indentations: no detached full-circle outline.
+assert dogbone.count(r"\draw[very thick]")==1
+assert r"arc[start angle=0,end angle=180,radius=\R]" in dogbone
+assert r"arc[start angle=180,end angle=360,radius=\R]" in dogbone
+assert "arc[start angle=0,end angle=360" not in dogbone
+assert "150.945396" in dogbone and ".205912603" in dogbone
 print("PASS original PDF233-255: ",passed,
       "independent arithmetic assertions, 85 formulas, 2 figures, epilogue")
