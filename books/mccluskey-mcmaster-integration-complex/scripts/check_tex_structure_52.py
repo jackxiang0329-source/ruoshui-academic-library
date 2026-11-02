@@ -118,8 +118,21 @@ def verify_source_pdf(pdf_path,owner):
                 f"({characters} chars): inspect page image independently")
     assert tuple(blank_found)==SOURCE_BLANK, (
         f"Original PDF blank-page drift: {blank_found}")
+    # Independently enumerate numbered X.Y.Z headings actually printed in
+    # the English PDF, rather than trusting the versioned source table alone.
+    for chap,start,end in SOURCE_CHAPTERS:
+        original="\\n".join(doc[i-1].get_text() for i in range(start,end+1))
+        numbered=set((int(a),int(b)) for a,b in re.findall(
+            rf"(?m)^{chap}\\.(\\d+)\\.(\\d+)\\s+\\w+",original))
+        assert len(numbered)==SOURCE_SUBSECTIONS[chap-1], (
+            f"Original PDF chapter {chap}: {len(numbered)} unique X.Y.Z "
+            f"headings vs expected {SOURCE_SUBSECTIONS[chap-1]}")
+        for sec in set(a for a,b in numbered):
+            actual=sorted(b for a,b in numbered if a==sec)
+            assert actual==list(range(1,actual[-1]+1)), (
+                f"Source chapter {chap} section {sec}: missing numbered heading")
     print("PASS direct 283-page original PDF: all 9 blanks; "
-          "11 chapters, front matter, reading list and two-page index")
+          "286 actual numbered headings; 11 chapters, front and back matter")
 
 def main():
     parser=argparse.ArgumentParser()
