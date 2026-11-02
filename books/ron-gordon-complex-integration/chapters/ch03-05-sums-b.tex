@@ -83,7 +83,25 @@ S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3\sinh(\pi n)}.
 S=\sum_{n=1}^{\infty}\frac{1}{n^3\sin(\sqrt2\,\pi n)}.
 \tag{3.214}\label{eq:3.214}
 \end{equation}
-因为 $\sqrt2$ 是无理数，分母的正弦不会在正整数 $n$ 上等于零。首先考虑由标准余切求和公式启发的积分：
+因为 $\sqrt2$ 是无理数，分母的正弦不会在正整数 $n$ 上等于零。
+不过\emph{这还不足以证明级数收敛}，必须排除过小分母。
+对任意 $n\ge1$，取最接近 $\sqrt2\,n$ 的整数 $m$，
+则 $|2n^2-m^2|$ 是非零整数，故
+\[
+ \|\sqrt2\,n\|=|\sqrt2\,n-m|
+ =\frac{|2n^2-m^2|}{\sqrt2\,n+m}
+ \ge\frac1{4n}.
+\]
+由于 $|\sin(\pi t)|\ge2\|t\|$，得
+$|\sin(\sqrt2\,\pi n)|\ge1/(2n)$，从而
+\[
+ \sum_{n=1}^\infty\left|
+ \frac1{n^3\sin(\sqrt2\,\pi n)}
+ \right|\le 2\sum_{n=1}^\infty\frac1{n^2}<\infty.
+\]
+这是利用\emph{二次无理数的丢番图性质}建立的绝对收敛，
+不能仅由「$\sqrt2$ 无理」这一个事实推出。
+首先考虑由标准余切求和公式启发的积分：
 \begin{equation}
 \oint_C\frac{\pi\cot(\pi z)}{z^3\sin(\sqrt2\,\pi z)}\,\dd z .
 \tag{3.215}\label{eq:3.215}
@@ -100,18 +118,28 @@ S=\sum_{n=1}^{\infty}\frac{1}{n^3\sin(\sqrt2\,\pi n)}.
 \oint_C\frac{\pi\,\dd z}{z^3\sin(a\pi z)\sin(\pi z)} .
 \tag{3.217}\label{eq:3.217}
 \end{equation}
-用留数定理写出各组贡献：
+先假设 $a>0$ 且 $a$ 无理，使两组非零实极点
+$z=\pm n$ 与 $z=\pm n/a$ 不会重合。
+选择以原点为中心、半边长为 $R$ 的正向方形围道 $C_R$，
+并要求边界避开这两组极点。严格的\emph{有限围道}
+留数恒等式应写为
 \begin{equation}
-\begin{split}
-\frac{1}{2\pi i}\oint_C\frac{\pi\,\dd z}{z^3\sin(a\pi z)\sin(\pi z)}
-={}&2\sum_{n=1}^{\infty}\frac{(-1)^n}{n^3\sin(a\pi n)}\\
-&+2a^2\sum_{n=1}^{\infty}
-\frac{(-1)^n}{n^3\sin(\pi n/a)}
-+\operatorname{Res}_{z=0}
-\frac{\pi}{z^3\sin(a\pi z)\sin(\pi z)} .
-\end{split}
+\begin{aligned}
+&\frac{1}{2\pi i}\oint_{C_R}
+ \frac{\pi\,\dd z}{z^3\sin(a\pi z)\sin(\pi z)}\\
+&=2\sum_{1\le n<R}\frac{(-1)^n}{n^3\sin(a\pi n)}
+ +2a^2\sum_{1\le n<aR}
+   \frac{(-1)^n}{n^3\sin(\pi n/a)}\\
+&\quad+\operatorname{Res}_{z=0}
+ \frac{\pi}{z^3\sin(a\pi z)\sin(\pi z)} .
+\end{aligned}
 \tag{3.218}\label{eq:3.218}
 \end{equation}
+本式先只含\emph{有限留数和}；
+只有在适当参数下两组级数收敛、且围道积分有极限时，
+才可以让 $R\to\infty$。
+原印 (3.218) 将固定围道的左端直接等同两个无穷级数，
+对一般无理参数 $a$ 还没有足够收敛依据。
 目前还没有直接成功。不过，一个平凡的三角恒等式提供了突破：
 \begin{equation}
 (-1)^n\sin(a\pi n)
@@ -139,18 +167,23 @@ a^2\sum_{n=1}^{\infty}
 \tag{3.221}\label{eq:3.221}
 \end{equation}
 \noindent{\footnotesize\textbf{校勘说明：}本式原印使用双边求和，分母在 $n=0$ 无定义；即使去掉 $n=0$，双边和还应比对应的单边和多出因子 $2$。为与式~\eqref{eq:3.218}、(3.222) 的单边求和严格一致，这里将 (3.221) 的求和下标改为 $n\ge1$，并在独立勘误记录中说明。\par}
-故 (3.217) 终于成为
+故对 $a=\sqrt2-1$，可沿 $C_N$（半边长 $N+1/2$）
+令 $N\to\infty$。这条围道不会恰好穿过整数或 $n/a$ 极点；
+由于 $a$ 是二次无理数，在竖边上的 $\sin(\pi az)$
+有不小于常数乘以 $1/N$ 的模下界，横边则具有指数增长的
+正弦模下界。加上 $z^{-3}$ 及另一正弦因子，
+整个方形积分为 $O(N^{-1})\to0$，因此
 \begin{equation}
-\begin{split}
-\frac{1}{2\pi i}\oint_C
-\frac{\pi\,\dd z}
-{z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)}
-={}&2[1+(\sqrt2-1)^2]
-\sum_{n=1}^{\infty}
-\frac1{n^3\sin(\sqrt2\,\pi n)}\\
-&+\operatorname{Res}_{z=0}
-\frac{\pi}{z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)} .
-\end{split}
+\begin{aligned}
+&\lim_{N\to\infty}\frac{1}{2\pi i}
+ \oint_{C_N}\frac{\pi\,\dd z}
+ {z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)}\\
+&\quad=2[1+(\sqrt2-1)^2]
+ \sum_{n=1}^{\infty}
+ \frac1{n^3\sin(\sqrt2\,\pi n)}
+ +\operatorname{Res}_{z=0}
+ \frac{\pi}{z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)} .
+\end{aligned}
 \tag{3.222}\label{eq:3.222}
 \end{equation}
 作者把高阶极点留数的求取留给读者：
