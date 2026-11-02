@@ -117,12 +117,40 @@ def math_regression() -> list[str]:
     return problems
 
 
+
+# Reader-facing publication hygiene.  These rules apply ONLY after
+# comments have been removed by collect_files(); source editorial
+# evidence belongs in QC logs, not as a repository filename or an
+# unfilled production instruction in a printed paragraph.
+EDITORIAL_MARKERS = (
+    ("unfinished English production marker",
+     re.compile(r"(?<![A-Za-z])(?:TODO|FIXME|TBD|PLACEHOLDER)(?![A-Za-z])")),
+    ("unfinished Chinese production marker",
+     re.compile(r"(?:待补充|待核验|待修改|临时占位|此处插入|未完待续)")),
+    ("internal markdown QC path printed in book",
+     re.compile(r"(?<![\w/])(?:errata|quality-check|progress|README|qc-[\w-]+)\.md\b")),
+    ("unresolved TeX draft macro",
+     re.compile(r"\\(?:todo|missingfigure|draft)\b")),
+)
+
+def check_editorial_markers(path: Path, visible_tex: str) -> list[str]:
+    problems = []
+    for label, pattern in EDITORIAL_MARKERS:
+        for match in pattern.finditer(visible_tex):
+            line = visible_tex.count("\n", 0, match.start()) + 1
+            problems.append(
+                f"{path.name}: {label} at visible-text line {line}: {match.group(0)!r}"
+            )
+    return problems
+
+
 def main() -> int:
     files, problems = collect_files()
     labels: dict[str, Path] = {}
     refs: list[tuple[Path, str]] = []
     for path, s in files.items():
         problems.extend(check_delimiters(path, s))
+        problems.extend(check_editorial_markers(path, s))
         for m in LABEL.finditer(s):
             value = m.group(1)
             if value in labels:
