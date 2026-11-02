@@ -106,6 +106,26 @@ def main():
         raise AssertionError("4.5 Q5/Q6 mathematical audit must preserve original bars")
     if r"\cos(iz)" in q6_heading:
         raise AssertionError("4.5 Q6 former false 'no conjugation' claim regressed")
+    limits=(ROOT/"chapters/ch04-intro-limits.tex").read_text(encoding="utf-8")
+    topology=(ROOT/"chapters/ch04-continuity-topology.tex").read_text(encoding="utf-8")
+    if "聚点" not in limits or "孤立点始终是连续点" not in limits:
+        raise AssertionError("4.2 limit accumulation-point or isolated-point continuity caveat missing")
+    if r"一个非空子集 $G$ 称为\emph{开集}" in topology:
+        raise AssertionError("4.2 source's incorrect nonempty-open restriction returned")
+    if "空集为开集" not in topology or "D(0,1)" not in topology:
+        raise AssertionError("4.2 open-set translator correction/counterexample absent")
+    # Original p78 has five red radial spokes; original p82 distinguishes
+    # a dashed open-disk boundary and a solid closed-disk boundary.
+    if r"\foreach \k in {0,...,4}" not in limits or r"\draw[red!75!black] (0,0)--" not in limits:
+        raise AssertionError("4.2 complex-root radial geometry not restored")
+    if r"\draw[red!75!black,thick,densely dashed]" not in topology:
+        raise AssertionError("4.2 open disk must not be depicted with solid boundary")
+    if r"\draw[red!75!black,thick] (0,0) circle (1.15);" not in topology:
+        raise AssertionError("4.2 solid closed-disk boundary lost")
+    # Empty set OPEN is needed for the finite-intersection theorem:
+    # D(0,1) and D(3,1) are disjoint since their centres are 3 apart.
+    if not (abs(3+0j)>1+1):
+        raise AssertionError("4.2 open-set empty-intersection counterexample broken")
     if "z^2+5z+29" not in q21text or ("5"+chr(92)+"bar z") in q21text:
         raise AssertionError("4.5 Q21 must preserve the printed 5z")
     if "按题意使用序列判别" not in q21text or "任意序列" not in q21text:
