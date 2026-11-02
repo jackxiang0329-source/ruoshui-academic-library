@@ -92,7 +92,7 @@ for value in smaller:
 for n in range(1,12):
     insist(abs((B-A)/(2**n)) == abs(B-A)/(2**n),
            "7.3 triangle diameter no longer halves each iteration")
-insist(not any(all(x>=n for n in range(1,100)) for x in range(-100,100)),
+insist(not any(all(x>=n for n in range(1,101)) for x in range(-100,100)),
        "7.3 closed-but-noncompact intersection counterexample invalid")
 
 def circle_integral(center, radius, func, samples=4096):
