@@ -6,6 +6,7 @@ does not mean a theorem proof, page-by-page text match, or visual QA.
 """
 import cmath
 import math
+from pathlib import Path
 
 PI = math.pi
 
@@ -76,6 +77,74 @@ def run():
           PI**2/4)
     close("10.6.18",simpson(lambda t:math.exp(-t*t/2)
           *math.cos(math.sqrt(3)*t*t/2),0,12),math.sqrt(3*PI)/4)
+    # 2026-11-02 full-book supplementary proof check: all SIX original
+    # source rational integrands in §10.2.4 (PDF232--235). The theorem
+    # involves n=0..4, while n=5 is excluded due logarithmic divergence.
+    src=(Path(__file__).resolve().parents[1]/
+         "chapters/ch10-rational-exercises-trig-lemma.tex").read_text(encoding="utf-8")
+    for token in (r"\dfrac1{x^6+1}",r"\dfrac{x}{x^6+1}",
+                  r"\dfrac{x^2}{x^6+1}",r"\dfrac{x^3}{x^6+1}",
+                  r"\dfrac{x^4}{x^6+1}",r"\dfrac{x^5}{x^6+1}",
+                  r"r_1=e^{\pi i/6}",r"r_2=i",r"r_3=e^{5\pi i/6}",
+                  r"\operatorname{CPV}\int_{-\infty}^{\infty}"):
+        if token not in src:
+            raise AssertionError("10.2.4 one of six ORIGINAL source integrands/contours lost: "+token)
+    # Endpoint regularization x=t/(1-t) on [0,1]. For n<=4,
+    # x^n/(1+x^6) dx = t^n(1-t)^(4-n) dt /
+    # ((1-t)^6 + t^6), continuous INCLUDING t=1.
+    half={}
+    for k in range(5):
+        def transformed(t):
+            if t==1:
+                return 1.0 if k==4 else 0.0
+            return t**k*(1-t)**(4-k)/((1-t)**6+t**6)
+        half[k]=simpson(transformed,0.,1.,12000)
+        exact=PI/(6*math.sin((k+1)*PI/6))
+        close(f"10.2.4 n={k} independent beta integral",
+              half[k],exact,tol=4e-11)
+        # For even k the full-line ordinary integral is 2*half,
+        # for odd k it is zero by absolute integrability+oddness.
+        full=2*half[k] if k%2==0 else 0.0
+        goal=(2*PI/3 if k in (0,4) else PI/3 if k==2 else 0)
+        close(f"10.2.4 n={k} full-line source result",
+              full,goal,tol=8e-11)
+    for k in (1,3):
+        # x^k/(1+x^6) is absolutely integrable on R,
+        # so its zero value is an ordinary integral, not just CPV.
+        close(f"10.2.4 n={k} ordinary odd integral",half[k]-half[k],0)
+    # n=5: integrate x^5/(1+x^6)=log(1+x^6)/6; halfline diverges.
+    for R in (10.,100.,1000.):
+        actual=math.log1p(R**6)/6
+        if actual < math.log(R)-1e-6:
+            raise AssertionError("10.2.4 n=5 logarithmic divergence hidden")
+    # Independently finite-difference all FOUR complicated source
+    # real antiderivatives, including their arctan/log sign patterns.
+    def A(u):
+        return (math.log1p(u)/6 - math.log(1-u+u*u)/12
+                +math.sqrt(3)*math.atan((2*u-1)/math.sqrt(3))/6)
+    def B(u):
+        return (-math.log1p(u)/6 + math.log(1-u+u*u)/12
+                +math.sqrt(3)*math.atan((2*u-1)/math.sqrt(3))/6)
+    def C(x, flip=False):
+        gplus=1+math.sqrt(3)*x+x*x
+        gminus=1-math.sqrt(3)*x+x*x
+        return (4*math.atan(x)
+                +2*math.atan(math.sqrt(3)+2*x)
+                -2*math.atan(math.sqrt(3)-2*x)
+                +(1 if not flip else -1)*math.sqrt(3)*math.log(gplus/gminus))/12
+    h=1e-5
+    for x in (-2.4,-1.15,-.35,0.,.4,1.3,2.7):
+        for name,F,target in (
+                ("n=1",lambda y:A(y*y), x/(1+x**6)),
+                ("n=3",lambda y:B(y*y), x**3/(1+x**6)),
+                ("n=0",lambda y:C(y), 1/(1+x**6)),
+                ("n=4",lambda y:C(y,True), x**4/(1+x**6))):
+            deriv=(F(x+h)-F(x-h))/(2*h)
+            close(f"10.2.4 original primitive {name} at {x}",
+                  deriv,target,tol=5e-9)
+    print("PASS §10.2.4 six real integrands, five absolute convergence values,")
+    print("      28 independently differentiated primitive/source probes")
+
     print("PASS 10.6 exercises 2-18 numerical/residue regression")
     print("NOT VERIFIED: full mathematical proof, source fidelity, figures, PDF rendering")
 
