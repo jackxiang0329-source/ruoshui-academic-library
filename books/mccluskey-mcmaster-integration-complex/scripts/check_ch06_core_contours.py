@@ -33,6 +33,29 @@ for marker in (r"\int_{\gamma_1}\frac{dz}{z}", "2.618i", "3.665i",
 check("第二种建议的折线经过了一个函数无定义的点" in part1,
       "6.1 warning about the invalid path through zero was lost")
 
+# The original PDF pp123-124 contains THREE framed figures:
+# four different routes (red chord, blue via zero, green via 1+2i,
+# and black shorter arc), then separately the short and long arcs.
+check(part1.count(r"\begin{tikzpicture}") == 3,
+      "6.1 must preserve all three original p123-124 figures")
+for mark in (
+    "(90:2) arc (90:-60:2)",
+    "(90:2) arc (90:300:2)",
+    r"\draw[red!85!black,thick] (0,2)--(1,-1.7320508);",
+    r"\draw[blue!75!black,thick] (0,2)--(0,0)--(1,-1.7320508);",
+    r"\draw[green!55!black,thick] (0,2)--(1,2)--(1,-1.7320508);",
+    "(-2.28,-2.28) rectangle (2.28,2.28)"
+):
+    check(mark in part1, "6.1 original four-route/arc geometry missing: " + mark)
+# Four alternatives share the endpoint on |z|=2; only the blue one
+# crosses the pole at z=0, while the two arc integrals differ by 2pi i.
+z0 = complex(0,2)
+z1 = complex(1,-math.sqrt(3))
+check(abs(abs(z0)-2)<1e-12 and abs(abs(z1)-2)<1e-12,
+      "6.1 illustrated short/long arcs do not share radius two")
+check(abs(z1-2*cmath.exp(-1j*math.pi/3)) < 1e-12,
+      "6.1 endpoint angle must be -pi/3")
+
 def midpoint_complex(fn, a, b, count=4000):
     h = (b - a)/count
     return h*sum((fn(a + (k + 0.5)*h) for k in range(count)), 0j)
