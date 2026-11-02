@@ -124,9 +124,9 @@ for fn,powers in expected.items():
         check(abs(TaylorCoeff(fn,denom-1)-pred)<1e-14,
               f"8.5 Q1 {fn}/z^{denom} Laurent residue incorrect")
 # Q2(b): f=(z^3+1)^3, residue of f/(z+3)^3 is f''(-3)/2.
-# f''=6z(z³+1)²+18z⁴(z³+1), at -3 is -150228.
+# f''=18z(z³+1)²+54z⁴(z³+1), at -3 is -150228.
 zz=-3
-fpp=6*zz*(zz**3+1)**2 + 18*zz**4*(zz**3+1)
+fpp=18*zz*(zz**3+1)**2 + 54*zz**4*(zz**3+1)
 check(fpp/2 == -75114,
       "8.5 Q2b second Taylor derivative/residue wrong")
 # Q2(a), Q2(c) at single small contour centers.
