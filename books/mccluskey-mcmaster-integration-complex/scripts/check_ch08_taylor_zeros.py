@@ -130,10 +130,12 @@ fpp=18*zz*(zz**3+1)**2 + 54*zz**4*(zz**3+1)
 check(fpp/2 == -75114,
       "8.5 Q2b second Taylor derivative/residue wrong")
 # Q2(a), Q2(c) at single small contour centers.
-check(abs(2*math.exp(6) - 2*math.exp(6))<1e-12,
-      "8.5 Q2a Cauchy derivative scale")  # analytical f'=2e^{2z}
+h=1e-5
+derivative_at_3=(math.exp(2*(3+h))-math.exp(2*(3-h)))/(2*h)
+check(abs(derivative_at_3-2*math.exp(6))<1e-7,
+      "8.5 Q2a numerical derivative differs from 2e^6")
 zi=-1j
-res2c=((3+zi)*cmath.exp(zi))/math.factorial(3)
+res2c=cmath.exp(zi)*(zi/math.factorial(3)+1/math.factorial(2))
 check(abs(res2c-(3-1j)*cmath.exp(-1j)/6)<1e-13,
       "8.5 Q2c third derivative and 3! factor")
 # §8.3.3 derivatives must telescope, and must NOT apply n>=1 formula
