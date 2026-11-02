@@ -199,8 +199,29 @@ def main():
     if not (1.5<abs(complex(1.28,1.45))<2.39<2.96):
         raise AssertionError("11.3.16 source z wrongly placed outside annulus")
 
+    # Source PDF280 / 282-283: 13 bibliography entries; the bilingual
+    # original-page and Chinese-page indexes must carry identical term
+    # and subterm counts, with their pagination semantics kept separate.
+    bib=(ROOT/"backmatter/further-reading.tex").read_text(encoding="utf-8")
+    origidx=(ROOT/"backmatter/index-original-pages.tex").read_text(encoding="utf-8")
+    chinidx=(ROOT/"backmatter/index-chinese-pages.tex").read_text(encoding="utf-8")
+    if bib.count(r"\item ")!=13:
+        raise AssertionError("Original PDF280 bibliography must contain exactly 13 references")
+    for label,src in (("original",origidx),("Chinese",chinidx)):
+        if src.count(r"\idx{")!=103 or src.count(r"\subidx{")!=50:
+            raise AssertionError("PDF282-283 "+label+" index has missing/extra source topics")
+        for token in ("域公理","柯西留数定理","洛朗定理","一致收敛","魏尔斯特拉斯"):
+            if token not in src:
+                raise AssertionError(label+" index missing source term: "+token)
+    if chinidx.count(r"\idxpage{")!=160:
+        raise AssertionError("Chinese by-section index 160 page links changed")
+    if r"\idxpage{11.3}" not in chinidx or r"\idx{域公理}{253}" not in origidx:
+        raise AssertionError("Chapter 11 source-vs-Chinese index page semantics regressed")
+    if "Rudin, W." not in bib or "原著 PDF 第280页将作者误印为 Rudin, R." not in bib:
+        raise AssertionError("PDF280 Rudin original error/correction attribution missing")
+
     print("PASS ch11 mathematical+source checks: two Laurent radii, exact spike")
-    print("areas, correct derivative intervals and single continuous diagram")
+    print("areas, 5 source diagram panels, two oriented path parametrizations")
     print("LIMIT: independent symbolic proof and full PDF visual QA still separate")
 
 if __name__=="__main__":
