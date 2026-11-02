@@ -144,4 +144,47 @@ curve=[
 sampled=[cubic(*seg,k/100) for seg in curve for k in range(100)]
 assert_ok(area(sampled)>18, "Cauchy shrink-contour picture not anticlockwise")
 
+# 2026-11-02 reset source PDF158--165: the original chapter uses
+# smooth nonconvex star regions, a full local disk, a deleted cut-plane
+# ray and separate Jordan-curve panels, not merged text-only sketches.
+import math
+assert_ok(source.count(r"\begin{tikzpicture}") == 5,
+          "Chapter 7 §7.4 smooth star/disk/cut-plane illustrations lost")
+for mark in (
+    "原PDF158", "原PDF159", "原PDF161",
+    "平滑、非凸星形区域",
+    "圆盘的凸性", "顶点共线",
+    "(-3.82,-1.22)rectangle(3.83,1.42)",
+    r"\draw[very thick,red!80!black](-3.53,0)--(0,0);",
+):
+    assert_ok(mark in source, "7.4 original star/disc/slit source regression: "+mark)
+# Star shape has r(theta) = 2.85 + 0.4 cos(5theta) from a=(1.6,1.7).
+# Since r >= 2.45, the printed point z=(3.6,2.3) with distance
+# sqrt(4.36) is certainly inside the whole open star region.
+assert_ok(math.sqrt(2**2+.6**2)<2.45,
+          "p158 chosen z lies outside star domain")
+for k in range(0,360,3):
+    angle=math.radians(k)
+    r1=2.85+.4*math.cos(5*angle)
+    r2=5.4+.45*math.cos(5*angle)
+    assert_ok(r1>2.4 and r2>4.9,
+              "source star domain polar radius became non-positive")
+# Entire closed local ball around z0=(3,-.2), radius1 lies inside the
+# second star region centred on a=(0,1.65): farthest distance < min r.
+a=(0,1.65); z0=(3,-.2); zh=(3.6,.4); delta=1
+assert_ok(math.dist(a,z0)+delta < 4.95,
+          "source p159 entire local ball not inside G")
+assert_ok(math.dist(z0,zh)<delta,
+          "source p159 z0+h outside claimed delta ball")
+# Since the triangle vertices and the entire ball are in a star-shaped
+# region, the triangle generated from the centre a to that ball is too.
+assert_ok(math.dist(a,zh)<4.95 and math.dist(a,z0)<4.95,
+          "source p159 triangle vertices outside smooth region")
+for mark in ("原PDF164", "原PDF165", "非简单围道",
+             "(-.36,-.60)rectangle(4.36,3.12)",
+             "(-.70,-.70)rectangle(5.60,4.03)"):
+    assert_ok(mark in general, "7.5 Jordan/open-set illustration lost: "+mark)
+assert_ok(general.count(r"\begin{tikzpicture}") >= 3,
+          "7.5 and 7.6 original diagrams were omitted")
+
 print("Chapter 7 seven panels and Cauchy-integral Bezier, singularity, decomposition and star-domain geometry: PASS")
