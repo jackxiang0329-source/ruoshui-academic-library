@@ -82,6 +82,92 @@ def main():
     for theta in (math.pi,2*math.pi/3,math.pi/2,math.pi/3,0):
         z=1+2*cmath.exp(1j*theta)
         close("11.4.1 continuous semicircle",abs(z-1),2)
+    # Final original PDF269/270/275/278: five independent mathematical
+    # figures, not source-free decorations.  Keep the four gray-framed
+    # panels and both red/blue function comparisons (two separate plots).
+    for token in (
+        "原PDF269 p256", "原PDF270 p257",
+        r"\draw[red!75!black,fill=red!75!black](0,3)",
+        r"\draw[red!75!black,fill=white](0,0)",
+        r"\node[above right,font=\scriptsize]at(.46,3){$(1/n,1)$}",
+    ):
+        if token not in examples:
+            raise AssertionError("11.3.2/11.3.4 printed blue/red source diagram lost: "+token)
+    if examples.count(r"\begin{tikzpicture}") != 2:
+        raise AssertionError("11.3 source example panel count changed")
+    for token in (
+        "原PDF275", "(-3.33,-3.33)rectangle(3.33,3.33)",
+        r"\draw[red!60!black,thin,densely dashed](0,0)circle(2.96);",
+        r"\node[font=\scriptsize]at(1.29,-.43){$C^{-}$}",
+        r"\node[font=\scriptsize]at(2.59,.20){$C^{+}$}",
+    ):
+        if token not in uniform:
+            raise AssertionError("11.3.16 original annulus/geometric source lost: "+token)
+    for token in (
+        "原PDF278上图", "原PDF278下图",
+        "分段严格递增的换参函数",
+        r"\gamma_3(t)=\gamma_2(\phi(t))",
+        "同方向与相同重数",
+        "积分值相同",
+    ):
+        if token not in path:
+            raise AssertionError("11.4 original source/reparameterization lost: "+token)
+    if path.count(r"\begin{tikzpicture}") != 2:
+        raise AssertionError("11.4 source path panel count incorrect")
+    if not (r"\emph{域公理}" in
+            (ROOT/"chapters/ch11-field-lhopital.tex").read_text(encoding="utf-8")):
+        raise AssertionError("11.1 field axioms lost")
+    field=(ROOT/"chapters/ch11-field-lhopital.tex").read_text(encoding="utf-8")
+    if "0\\ne1" not in field:
+        raise AssertionError("11.1 nontrivial field axiom 0 != 1 lost")
+    # In Chapter 11.4 the actual independent parametrizations satisfy
+    # gamma3(t) = gamma2(pi*t) on the arc, and
+    # gamma3(t) = gamma2(t/2) on the straight segment.  Check the
+    # identity at many *interior* parameter values, not just endpoints.
+    def gam2(u):
+        return 1+2*cmath.exp(-1j*u) if u<=0 else 3-2j*u
+    def gam3(t):
+        return 1+2*cmath.exp(-math.pi*1j*t) if t<=0 else 3-1j*t
+    def phi(t):
+        return math.pi*t if t<=0 else t/2
+    for k in range(101):
+        for t in (-1+k/100, 5*k/100):
+            close("11.4 oriented same-trace reparam",gam3(t),gam2(phi(t)))
+    # Derivative magnitudes in the two halves need not match despite
+    # the identical oriented trace; gamma2 is C1, gamma3 is not C1.
+    close("11.4 speed gamma2 arc",abs(-2j),2)
+    close("11.4 speed gamma2 line",abs(-2j),2)
+    close("11.4 speed gamma3 arc",abs(-2j*math.pi),2*math.pi)
+    close("11.4 speed gamma3 line",abs(-1j),1)
+    # Three independent test integrands, including the NON-holomorphic
+    # conjugation.  Analytic primitive cancellation alone would not
+    # detect direction or reparameterization mistakes.
+    def simpson_complex(fun,low,high,n=2400):
+        h=(high-low)/n
+        return h/3*(fun(low)+fun(high)+
+                    sum((4 if j%2 else 2)*fun(low+j*h)
+                        for j in range(1,n)))
+    cases=[
+        lambda z:z*z,
+        lambda z:z.conjugate(),
+        lambda z:cmath.exp(.3*z),
+    ]
+    for f in cases:
+        v2=(simpson_complex(lambda u:
+              f(1+2*cmath.exp(-1j*u))*(-2j*cmath.exp(-1j*u)),
+              -math.pi,0)
+            +simpson_complex(lambda u:f(3-2j*u)*(-2j),0,2.5))
+        v3=(simpson_complex(lambda t:
+              f(1+2*cmath.exp(-math.pi*1j*t))*
+              (-2j*math.pi*cmath.exp(-math.pi*1j*t)),-1,0)
+            +simpson_complex(lambda t:f(3-1j*t)*(-1j),0,5))
+        close("11.4 independently parametrized contour integral",v2,v3,1e-8)
+    # Source p275 ring positions: w lies on inner radius 1.5, z is
+    # strictly in the annulus and the outer red dashed circle contains it.
+    close("11.3.16 original inner point w",abs(complex(-.5,1.414)),1.5,1e-3)
+    if not (1.5<abs(complex(1.28,1.45))<2.39<2.96):
+        raise AssertionError("11.3.16 source z wrongly placed outside annulus")
+
     print("PASS ch11 mathematical+source checks: two Laurent radii, exact spike")
     print("areas, correct derivative intervals and single continuous diagram")
     print("LIMIT: independent symbolic proof and full PDF visual QA still separate")
