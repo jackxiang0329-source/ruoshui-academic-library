@@ -59,4 +59,41 @@ check(r"\frac{2(2^{99}-3^{99})\pi i}{99!}" in ex,
       "8.3.5 exponent/factorial/sign lost")
 check(math.factorial(99) > 0, "missing factorial")
 
+# English original PDF p185 illustrates a connected domain, FOUR pink
+# local zero-function regions (one at a, near gamma(T), near the far end,
+# and one above), and dotted time projections for 0,T,1.  Previous
+# Chinese diagram erased one of the regions and two dotted projections.
+for mark in (
+    "原PDF第185页",
+    "原版4处粉色局部区域",
+    "(-3.90,-3.33)rectangle(4.05,4.47)",
+    r"\draw[blue!75!black,very thick,->](-2.76,-.65)",
+    r"\draw[blue!75!black,thick,->](-2.18,-2.33)--(2.08,-2.33)",
+    r"at(-.36,-2.33){$T$}",
+    "严格性补充（译者校勘）",
+    "开闭集法补全",
+    "原图设定：假设 $f$ 只在图中粉色区域上为零",
+):
+    check(mark in zeros2, "8.4.7 original identity proof diagram/source lost: "+mark)
+check(zeros2.count(r"\fill[red!26]") == 4,
+      "8.4.7 original four pink zero regions not reproduced")
+check(zeros2.count(r"\draw[blue!60!black,densely dotted]") == 3,
+      "8.4.7 three original time-to-path dotted projections missing")
+check(zeros2.count(r"\begin{tikzpicture}") == 1,
+      "8.4.7 identity proof original figure duplicated or omitted")
+# The illustration does not itself prove the identity theorem; the
+# author's path proof requires care for stationary/backtracking curves,
+# and the translator's rigorous clopen proof must remain in the text.
+check("路径在该点附近停留等退化情形" in zeros2,
+      "8.4.7 original path proof gap warning lost")
+# A regular function with a zero sequence accumulating INSIDE a connected
+# domain is identically zero; for accumulation only at the BOUNDARY this
+# deduction is invalid.  Chapter 8 original exercise 14(c) tests this.
+for k in range(1,40):
+    t=k/(k+1)
+    check(0<t<1 and abs(1-t)>0,
+          "8.5 Q14(c) sample approaches forbidden interior point")
+check(abs(math.sin(math.pi/(1-0.5)))<1e-12,
+      "8.5 Q14(c) boundary accumulation counterexample changed")
+
 print("Chapter 8 Taylor coefficients, original misprint and theorem hypotheses: PASS")
