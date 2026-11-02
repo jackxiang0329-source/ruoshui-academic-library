@@ -61,7 +61,29 @@ def run():
     direct12=(2j*PI*math.exp(-1)/4
              -1j*PI*(cmath.exp(1j)+cmath.exp(-1j))/4).imag/2
     close("10.6.12",direct12,PI/4*(math.exp(-1)-math.cos(1)),1e-12)
-    close("10.6.13 double pole",3/(2j)+1j-2/(4j),0j,1e-12)
+    # Q13 original integral: x³ sin x/(x⁴+8x²+16).
+    # Former check 3/(2i)+i-2/(4i)==0 was arithmetic only and did
+    # NOT involve the source integrand. Verify the actual double-pole
+    # residue of z³ e^{iz}/(z²+4)² at 2i by two different methods.
+    ch10_ex=(Path(__file__).resolve().parents[1]/
+             "chapters/ch10-exercises.tex").read_text(encoding="utf-8")
+    if r"\frac{x^3\sin x}{x^4+8x^2+16}" not in ch10_ex:
+        raise AssertionError("10.6 Q13 original integrand changed")
+    pole=2j
+    F=lambda z:z**3*cmath.exp(1j*z)/(z+2j)**2
+    # This is the double-pole residue F'(2i), not a formula imposed
+    # by an answer key.
+    h=2e-5
+    derivative=(F(pole+h)-F(pole-h))/(2*h)
+    close("10.6.13 independent finite derivative residue",derivative,0j,1e-8)
+    radius=.46
+    def residue_integrand(t):
+        z=pole+radius*cmath.exp(1j*t)
+        dz=1j*radius*cmath.exp(1j*t)
+        return z**3*cmath.exp(1j*z)/(z*z+4)**2*dz
+    res=simpson(residue_integrand,0,2*PI,4000)/(2j*PI)
+    close("10.6.13 actual enclosed-pole contour residue",res,0j,1e-9)
+    close("10.6.13 original sine integral", (2j*PI*res).imag,0,1e-8)
     # 10.6.14 PV, after pairing (0,1) with (1,infinity) by t->1/t.
     close("10.6.14",-2/7*simpson(lambda t:1/(1+t*t),0,1),-PI/14)
     def res15(a):
