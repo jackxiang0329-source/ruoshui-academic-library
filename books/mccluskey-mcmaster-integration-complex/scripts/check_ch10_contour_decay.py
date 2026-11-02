@@ -98,7 +98,9 @@ def main():
                    "向上绕行：两实极点排除在围道外部",
                    "arc[start angle=180,end angle=360,radius=.35]",
                    "arc[start angle=180,end angle=0,radius=.35]",
-                   "yshift=-7.00cm"):
+                   "yshift=-7.00cm",
+                   r"\emph{上图}", r"\emph{下图}",
+                   "围道内部的奇点集合不相同"):
         if marker not in c248:
             raise AssertionError("10.4.5 original two-panel inclusion/exclusion lost: "+marker)
     for marker in ("原PDF第255页",
