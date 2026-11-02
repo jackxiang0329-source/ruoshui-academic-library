@@ -99,13 +99,14 @@ def main():
                     + falling(q+1,m)*(u**(q+1-m)))
                 gm=(3*math.factorial(m)-2*falling(m+1,m)*u)
                 target=(2/3 if q==m else 0)
-                close("11.2 high-order quotient source",f/g,fm/gm,1e-9)
-                if q>m and abs(u)<1e-3:
-                    close("11.2 strict higher zero order tends to zero",
-                          f/g,0,1e-2)
-                if q==m:
-                    close("11.2 same-order quotient tends to ratio 2/3",
+                # The theorem equates LIMITS, not the two quotients
+                # pointwise.  Only compare each quotient separately with
+                # its predicted limiting value at small nonzero u.
+                if abs(u)<1e-3:
+                    close("11.2 high-order original quotient limit",
                           f/g,target,1e-2)
+                    close("11.2 high-order mth-derivative quotient limit",
+                          fm/gm,target,1e-2)
     # A simple zero of g, not an arbitrary isolated zero, is essential
     # for the first-order version.  For f(z)=z and g(z)=z^2,
     # f/g=1/z has no finite limit at 0: no unconditional 0/0 rule.
