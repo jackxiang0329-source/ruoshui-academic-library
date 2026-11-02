@@ -2,12 +2,19 @@
 \section{星形区域情形}
 并非所有围道都是三角形，因此需要远比 7.3.1 更一般的结论。回顾 6.5.2：若开集 $G$ 中存在一点 $a$，使得对每个 $z\in G$，整条线段 $[a,z]$ 都包含于 $G$，就称 $G$ 为\emph{星形区域}，$a$ 为\emph{星心}。
 \begin{center}
-\begin{tikzpicture}[scale=.85]
-\fill[gray!12] (0,0)--(2,1)--(3.8,.1)--(4.7,2)--(3.3,3.4)--(1.2,2.7)--(-.5,3.2)--cycle;
-\draw[thick] (0,0)--(2,1)--(3.8,.1)--(4.7,2)--(3.3,3.4)--(1.2,2.7)--(-.5,3.2)--cycle;
-\fill (1.6,1.7) circle(2pt) node[below]{$a$};
-\fill (3.6,2.3) circle(2pt) node[right]{$z$};
-\draw[dashed,thick] (1.6,1.7)--(3.6,2.3) node[midway,above]{$[a,z]$};
+\begin{tikzpicture}[scale=.68,>=stealth]
+% 原PDF158：平滑、非凸星形区域，保留星心至z的整条线段。
+\draw[gray!50,thin](-2.1,-2.1) rectangle (5.35,5.55);
+\fill[blue!7,domain=0:360,samples=170]
+ plot ({1.6+(2.85+.4*cos(5*\x))*cos(\x)},
+       {1.7+(2.85+.4*cos(5*\x))*sin(\x)}) --cycle;
+\draw[blue!70!black,densely dotted,thick,domain=0:360,samples=170]
+ plot ({1.6+(2.85+.4*cos(5*\x))*cos(\x)},
+       {1.7+(2.85+.4*cos(5*\x))*sin(\x)}) --cycle;
+\fill(1.6,1.7)circle(2pt)node[below left]{$a$};
+\fill(3.6,2.3)circle(2pt)node[right]{$z$};
+\draw[green!55!black,thick](1.6,1.7)--(3.6,2.3)
+ node[midway,above,font=\scriptsize]{$[a,z]$};
 \end{tikzpicture}
 \end{center}
 还应回忆实微积分基本定理证明的关键步骤：给定有界闭区间 $[a,b]$ 上的连续函数 $f$，构造一个函数 $F$，使 $F'=f$ 在 $(a,b)$ 上成立，然后证明 $f$ 的积分等于 $F(b)-F(a)$。现在将这一思路移入复平面（作必要调整），看看能得到什么。主要变化有两点：其一，用星形区域代替实区间；其二，起初就假设正则性，而不只是连续性。
@@ -21,14 +28,28 @@
 \]
 其中 $[a,z]$ 视为从 $a$ 走向 $z$ 的有向线段。任取 $z_0\in G$。$G$ 开，所以存在 $\delta>0$，使开圆盘 $B(z_0,\delta)$ 完全包含于 $G$。若 $0<|h|<\delta$，首先由圆盘的凸性可知短线段 $[z_0,z_0+h]\subset B(z_0,\delta)\subset G$。对这条短线段上任一点 $w$，再由 $a$ 是 $G$ 的星心，整个 $[a,w]$ 都位于 $G$；而这些线段的并恰好填满顶点为 $a,z_0,z_0+h$ 的三角形（及其边界）。因此该完整三角形确实包含于 $G$。若三个顶点不共线，便可以严格应用 7.3.1，沿三角形的积分为零；若三个顶点共线（特别是 $z_0=a$ 的退化情形），三条有向线段构成沿同一直线的往返路径，由反向积分变号和拼接公式 6.6.9—6.6.10，其积分仍为零。\footnote{译者校勘：原书将三个顶点构成的曲线一概称为三角形并直接套用 7.3.1。若 $z_0=a$ 或三点共线，三角形退化，须另由线段往返抵消说明。这不会改变原函数构造或后续结论。}
 \begin{center}
-\begin{tikzpicture}[scale=.8]
-\coordinate (a) at (1,3);\coordinate (z) at (5,0);\coordinate (zh) at (6,1);
-\draw[thick,->] (a)--(z);\draw[thick,->] (z)--(zh);\draw[thick,->] (zh)--(a);
-\draw[dashed] (z) circle(1.55);
-\fill (a) circle(2pt) node[above]{$a$};
-\fill (z) circle(2pt) node[below]{$z_0$};
-\fill (zh) circle(2pt) node[right]{$z_0+h$};
-\node at (4,-1.35){$B(z_0,\delta)$};
+\begin{tikzpicture}[scale=.55,>=stealth]
+% 原PDF159：星形区域内的三角形和绕z0的完整局部圆盘。
+\draw[gray!50,thin](-6.30,-4.45)rectangle(6.40,7.75);
+\fill[blue!6,domain=0:360,samples=170]
+ plot ({(5.4+.45*cos(5*\x))*cos(\x)},
+       {1.65+(5.4+.45*cos(5*\x))*sin(\x)})--cycle;
+\draw[blue!70!black,densely dotted,thick,domain=0:360,samples=170]
+ plot ({(5.4+.45*cos(5*\x))*cos(\x)},
+       {1.65+(5.4+.45*cos(5*\x))*sin(\x)})--cycle;
+\coordinate (a) at (0,1.65);
+\coordinate (z) at (3,-.2);
+\coordinate (zh) at (3.6,.4);
+\draw[red!65!black,densely dotted,thick](z)circle(1);
+\fill[green!10](a)--(z)--(zh)--cycle;
+\draw[green!50!black,thick,->](a)--(z);
+\draw[green!50!black,thick,->](z)--(zh);
+\draw[green!50!black,thick,->](zh)--(a);
+\fill(a)circle(2pt)node[above left]{$a$};
+\fill(z)circle(2pt)node[below]{$z_0$};
+\fill(zh)circle(2pt)node[right]{$z_0+h$};
+\node[red!70!black,font=\scriptsize]at(3,-1.5){$B(z_0,\delta)$};
+\node[blue!70!black]at(-3.0,5.4){$G$};
 \end{tikzpicture}
 \end{center}
 注意两条长边方向相反，且反向积分改变符号（6.6.9），所以
