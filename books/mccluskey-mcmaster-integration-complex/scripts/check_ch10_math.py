@@ -109,9 +109,17 @@ def run():
         close(f"10.2.4 n={k} full-line source result",
               full,goal,tol=8e-11)
     for k in (1,3):
-        # x^k/(1+x^6) is absolutely integrable on R,
-        # so its zero value is an ordinary integral, not just CPV.
-        close(f"10.2.4 n={k} ordinary odd integral",half[k]-half[k],0)
+        # Do an INDEPENDENT integration of the negative half-axis,
+        # rather than the vacuous identity half[k]-half[k]==0.
+        # x=-t/(1-t) yields the signed integrand below.
+        def negative_half(t):
+            if t==1:
+                return 0.0
+            return -t**k*(1-t)**(4-k)/((1-t)**6+t**6)
+        neg=simpson(negative_half,0.,1.,12000)
+        close(f"10.2.4 n={k} ordinary odd integral",half[k]+neg,0,tol=4e-11)
+        close(f"10.2.4 n={k} negative half-axis independently",
+              neg,-PI/(6*math.sin((k+1)*PI/6)),tol=4e-11)
     # n=5: integrate x^5/(1+x^6)=log(1+x^6)/6; halfline diverges.
     for R in (10.,100.,1000.):
         actual=math.log1p(R**6)/6
