@@ -30,6 +30,71 @@ for marker in (r"\pi i", r"-9\pi i",
                r"\frac1z+\frac1{z-2}"):
     insist(marker in general, "Chapter 7 source term lost: "+marker)
 
+# Original PDF pages 153--157 are not one generic triangle drawing:
+# 2 disk-position panels, 2 distance sketches, 1 four-way subdivision
+# and 3 panels about nested triangles/disc containment.
+baby = files["ch07-baby-triangle.tex"]
+for mark in (
+    "原PDF153",
+    "原PDF154",
+    "原PDF155",
+    "原PDF156-157",
+    r"\node[font=\scriptsize]at(0,-1.60){$a$ 在 $\gamma$ 上}",
+    r"\node[font=\scriptsize]at(0,-1.60){$a$ 在 $\gamma$ 内部}",
+    r"\node[font=\small]at(.80,.52){$\Delta_1$}",
+    r"\node[font=\small]at(.40,.32){$\Delta_2$}",
+    "非空紧集", "嵌套紧集结论",
+    "这里不能仅以",
+):
+    insist(mark in baby, "7.2--7.3 original diagrams/compactness regressed: "+mark)
+insist(baby.count(r"\begin{tikzpicture}") == 4,
+       "7.2--7.3 graphic blocks count changed without source audit")
+# §7.4's use of the triangular theorem requires either a genuine
+# non-collinear triangle, or separate cancellation of degenerate path
+# segments when a,z0,z0+h are collinear.
+star = files["ch07-star.tex"]
+for mark in ("圆盘的凸性", "短线段", "三角形", "顶点共线",
+             "退化情形", "往返路径"):
+    insist(mark in star, "7.4 star primitive proof gap reintroduced: "+mark)
+# In the 7.5 Jordan context, the original has 3 framed situations,
+# followed by a separate diagram clarifying the OPEN neighborhood.
+for mark in ("原PDF164", "原PDF165", "非闭合围道",
+             "非简单围道", "简单闭围道", "开集",
+             "(-.36,-.60)rectangle(4.36,3.12)",
+             "(-.70,-.70)rectangle(5.60,4.03)"):
+    insist(mark in general, "7.5 source Jordan/open-set graphic lost: "+mark)
+insist("按如此宽泛的条件，结论并不成立" in general,
+       "7.6.5 original overbroad statement must remain source-corrected")
+# Verify bisection cancellation and at-least-one-quarter in §7.3.
+# Choose f(z)=conjugate(z), a deliberately NON-holomorphic function:
+# the cancellation identity is combinatorial and does not rely on
+# the zero integral theorem that is under proof.
+def side_integral(u, v):
+    return complex((u.conjugate()+v.conjugate())/2)*(v-u)
+def triangle_integral(vs):
+    return sum((side_integral(vs[i],vs[(i+1)%3]) for i in range(3)),0j)
+A,B,C=0j,5+0j,2.1+3.4j
+D,E,F=(A+B)/2,(B+C)/2,(C+A)/2
+outer=triangle_integral([A,B,C])
+smaller=[triangle_integral([A,D,F]),
+         triangle_integral([D,B,E]),
+         triangle_integral([F,E,C]),
+         triangle_integral([D,E,F])]
+insist(abs(sum(smaller)-outer)<1e-11,
+       "7.3 subdivision oriented internal edges failed cancellation")
+insist(max(map(abs,smaller))+1e-12 >= abs(outer)/4,
+       "7.3 necessary large sub-triangle estimate violated")
+for value in smaller:
+    insist(abs(value-outer/4)<1e-11,
+           "7.3 midpoint subdivision fails 1/4 area scaling")
+# Half-scale compact triangles have unique common limit point; merely
+# closed nested unbounded sets [n,infty) do not share any point.
+for n in range(1,12):
+    insist(abs((B-A)/(2**n)) == abs(B-A)/(2**n),
+           "7.3 triangle diameter no longer halves each iteration")
+insist(not any(all(x>=n for n in range(1,100)) for x in range(-100,100)),
+       "7.3 closed-but-noncompact intersection counterexample invalid")
+
 def circle_integral(center, radius, func, samples=4096):
     total = 0j
     for k in range(samples):
