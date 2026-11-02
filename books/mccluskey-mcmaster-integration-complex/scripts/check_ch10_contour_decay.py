@@ -89,6 +89,74 @@ def main():
     numerical = integrate(integrand,0.0,1.0,n=8000).real
     close("10.4.10 sector result",numerical,PI*math.sqrt(3)/9,tol=1e-8)
 
+    # Source fidelity: English PDF248 has TWO original red contour panels,
+    # downward indentations enclose real-axis poles +/-1; upward ones exclude.
+    c248=(ROOT/"chapters/ch10-indented-contours-part1.tex").read_text()
+    c255=(ROOT/"chapters/ch10-indented-contours-part3.tex").read_text()
+    for marker in ("源PDF248页有两幅",
+                   "向下绕行：两实极点包含在围道内部",
+                   "向上绕行：两实极点排除在围道外部",
+                   "arc[start angle=180,end angle=360,radius=.35]",
+                   "arc[start angle=180,end angle=0,radius=.35]",
+                   "yshift=-7.00cm"):
+        if marker not in c248:
+            raise AssertionError("10.4.5 original two-panel inclusion/exclusion lost: "+marker)
+    for marker in ("原PDF第255页",
+                   "arc[start angle=180,end angle=0,radius=.38]",
+                   "arc[start angle=0,end angle=-180,radius=.38]",
+                   r"\draw[red!78!black,->,thick](3.6,1.07)--(3.6,1.77)",
+                   r"\node[red!78!black,font=\scriptsize]at(4.01,1.49){$\Gamma$}"):
+        if marker not in c255:
+            raise AssertionError("10.4.9 source p255 red rectangle/indents lost: "+marker)
+    # Calculate winding from the actual mathematical contours, not
+    # "looks counterclockwise" guesses. The segment path is traced
+    # from -K to K and then along the upper semicircle K -> -K.
+    def phase_winding(points, centre):
+        return sum(cmath.phase((v-centre)/(u-centre))
+                   for u,v in zip(points,points[1:]))/(2*PI)
+    def indented_p248(above,delta=.35,R=4,N=80):
+        p=[complex(-R,0)]
+        def line(q):
+            u=p[-1];p.extend(u+(q-u)*k/N for k in range(1,N+1))
+        def arc(c,r,u,v):
+            p.extend(c+r*cmath.exp(1j*(u+(v-u)*k/N))
+                     for k in range(1,N+1))
+        line(-1-delta)
+        arc(-1,delta,PI,0 if above else 2*PI)
+        line(1-delta)
+        arc(1,delta,PI,0 if above else 2*PI)
+        line(R);arc(0,R,0,PI)
+        return p
+    for above in (False,True):
+        path=indented_p248(above)
+        for pole in (-1,1):
+            target=0 if above else 1
+            close(f"10.4.5 source p248 winding {pole}, above={above}",
+                  phase_winding(path,pole),target,tol=1e-10)
+        close("10.4.5 source p248 upper i pole",
+              phase_winding(path,1j),1,tol=1e-10)
+        close("10.4.5 source p248 lower -i excluded",
+              phase_winding(path,-1j),0,tol=1e-10)
+    # English PDF255: bottom gap at 0 curves UP (away from bottom),
+    # top gap at pi*i curves DOWN (away from top), excluding BOTH poles.
+    def rectangle_p255(N=80,eps=.38,R=3.6,S=3.5,H=3.05):
+        p=[-S+0j]
+        def line(q):
+            u=p[-1];p.extend(u+(q-u)*k/N for k in range(1,N+1))
+        def arc(c,r,u,v):
+            p.extend(c+r*cmath.exp(1j*(u+(v-u)*k/N))
+                     for k in range(1,N+1))
+        line(-eps);arc(0,eps,PI,0);line(R)
+        line(R+1j*H);line(eps+1j*H)
+        arc(1j*H,eps,0,-PI);line(-S+1j*H);line(-S)
+        return p
+    contour=rectangle_p255()
+    for centre,target in ((0j,0),(3.05j,0),(1.5j,1),(1+1j,1),(5+1j,0)):
+        close(f"10.4.9 p255 contour winding at {centre}",
+              phase_winding(contour,centre),target,tol=1e-10)
+    print("PASS source pp248,255: two distinct indent modes, +/-1 inclusion,")
+    print("      zero/pi*i excluded by rectangular dents, CCW inner-domain winding")
+
     print("PASS Chapter 10.4.6-10.5: 3 Gaussian paired slants, 8 rectangle sides,")
     print("4 indented-rectangle left sides, CPV and sector value")
     print("Not a proof of source translation fidelity or whole-book PDF rendering.")
