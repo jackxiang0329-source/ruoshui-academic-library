@@ -76,7 +76,7 @@ def preflight() -> int:
                 if pages < 30:
                     errors.append(f"PDF only {pages} pages: likely not the complete book")
         else:
-            cautions.append("pdfinfo not available: page count was not independently checked")
+            errors.append("pdfinfo unavailable: page-count verification is required")
         fonts = call("pdffonts", PDF)
         if fonts:
             lines = fonts.splitlines()[2:]
@@ -92,7 +92,7 @@ def preflight() -> int:
             if checked == 0:
                 errors.append("pdffonts found no parseable embedded fonts")
         else:
-            cautions.append("pdffonts unavailable: font embedding not independently checked")
+            errors.append("pdffonts unavailable: font-embedding verification is required")
 
     # A static validator can never certify the user's all-pages visual and
     # mathematical proof requirements. Keep these checkpoints explicit.
