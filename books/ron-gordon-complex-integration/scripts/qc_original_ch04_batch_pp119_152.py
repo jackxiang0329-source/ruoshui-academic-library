@@ -60,6 +60,33 @@ c=(PI-eps)*1j
 d=0j
 assert mp.im(b)<mp.im(a) and mp.im(c)<mp.im(b) and mp.im(d)<mp.im(c)
 
+# Finite C_{R,epsilon} is a genuinely CLOSED 6-segment contour:
+# verify integral=0 before taking either large-R or small-epsilon limit.
+def edge_kernel(z):
+    return z*z/(1+mp.exp(z))
+
+for R,epsilon in ((mp.mpf(3),mp.mpf(".3")),
+                  (mp.mpf(6),mp.mpf(".1"))):
+    bottom=mp.quad(lambda x:edge_kernel(x),[0,R])
+    right=mp.quad(lambda y:1j*edge_kernel(R+1j*y),[0,2*PI])
+    top=-mp.quad(lambda x:edge_kernel(x+2j*PI),[0,R])
+    upper_left=1j*mp.quad(lambda y:edge_kernel(1j*y),[2*PI,PI+epsilon])
+    indentation=mp.quad(
+        lambda phi:1j*epsilon*mp.exp(1j*phi)
+          *edge_kernel(1j*PI+epsilon*mp.exp(1j*phi)),
+        [PI/2,0,-PI/2])
+    lower_left=1j*mp.quad(lambda y:edge_kernel(1j*y),[PI-epsilon,0])
+    assert abs(sum((bottom,right,top,upper_left,indentation,lower_left)))<mp.mpf("1e-29")
+
+# At finite epsilon, gamma4+gamma6 is NOT the full principal value;
+# it approaches the PV only as the omitted symmetric interval shrinks.
+pv_limit=4j*PI**3/3-4*PI**2*mp.log(2)
+for epsilon in (mp.mpf(".4"),mp.mpf(".1"),mp.mpf(".025")):
+    left=1j*(mp.quad(lambda y:edge_kernel(1j*y),[2*PI,PI+epsilon])
+              +mp.quad(lambda y:edge_kernel(1j*y),[PI-epsilon,0]))
+    gap=abs(left-pv_limit)
+    assert gap>epsilon and gap<17*epsilon
+
 # Original PDF pp124,128,133: direct integrals.
 close("4.26",mp.quad(lambda x:mp.log(x)/(x*x-1),
                      [0,mp.mpf(".5"),1,2,mp.inf]),PI**2/4)
