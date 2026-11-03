@@ -26,6 +26,20 @@ jobs:
         working-directory: books/ron-gordon-complex-integration
         run: make check
 
+  historic-regressions:
+    name: Run 23 previously omitted historical QC scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check mpmath
+      - name: Re-execute old mathematics, graphics and exercise regressions
+        working-directory: books/ron-gordon-complex-integration
+        run: make check-legacy
+
   full-book-xelatex:
     name: Compile the entire Chinese book twice and retain the PDF
     runs-on: ubuntu-latest
@@ -51,7 +65,7 @@ jobs:
   record-qc-results:
     name: Persist auditable outcomes of mathematics and full-book build
     if: always()
-    needs: [math-and-structure, full-book-xelatex]
+    needs: [math-and-structure, historic-regressions, full-book-xelatex]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -64,6 +78,7 @@ jobs:
         env:
           MATH_RESULT: ${{ needs.math-and-structure.result }}
           PDF_RESULT: ${{ needs.full-book-xelatex.result }}
+          HIST_RESULT: ${{ needs.historic-regressions.result }}
           SOURCE_SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -80,6 +95,7 @@ jobs:
             echo "- Workflow run: $SERVER_URL/$REPO/actions/runs/$RUN_ID"
             echo "- Mathematics / source checks: **$MATH_RESULT**"
             echo "- Full-book XeLaTeX: **$PDF_RESULT**"
+            echo "- Historical QC (23 scripts): **$HIST_RESULT**"
             echo "- Evidence: review job logs and main.pdf/main.log artifact."
             echo
             echo "This records GitHub job outcomes, not human sign-off on every PDF page."
