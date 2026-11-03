@@ -149,7 +149,8 @@ for name,src in zip(names,sources):
         else: assert stack and stack.pop()==env,(name,env)
     assert not stack,(name,stack)
 assert r"\sum_{n=0}^{N-1}" in sources[0] and r"O\!\left(x^{-\alpha-\beta N-1}\right)" in sources[0]
-assert "旧中文稿却误录" in sources[0]
+assert "适用范围：" in sources[0] and "前 $N$ 项" in sources[0]
+assert all(token not in sources[0] for token in ("旧中文稿", "本轮", "旧译稿"))
 assert "0<\operatorname{Re}z<1" in sources[1]
 assert r"\frac{Q_-'(z)}{Q_-(z)}" in sources[5]
 assert r"\boxed{4\pi\operatorname{arccot}\sqrt\varphi}" in sources[5]
