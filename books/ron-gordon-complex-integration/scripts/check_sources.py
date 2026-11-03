@@ -923,6 +923,28 @@ def main() -> int:
         if ROOT / img not in visited:
             errors.append(f"missing included vector drawing: {img}")
 
+    # CI audit, 2026-11-03: earlier check_sources verified the PRESENCE of
+    # 23 historic math/figure scripts but did not require make check to run
+    # any of them. Guard the execution coverage, not just file existence.
+    makefile = ROOT / "Makefile"
+    if not makefile.is_file():
+        errors.append("missing Makefile (cannot verify runnable CI suite)")
+    else:
+        own_source = pathlib.Path(__file__).read_text(encoding="utf-8")
+        referenced_qc = set(re.findall(r"qc_[a-zA-Z0-9_]+\.py", own_source))
+        make_source = makefile.read_text(encoding="utf-8")
+        executed_qc = set(re.findall(
+            r"^\s*python3\s+scripts/(qc_[a-zA-Z0-9_]+\.py)\s*$",
+            make_source, flags=re.MULTILINE
+        ))
+        for test_script in sorted(referenced_qc - executed_qc):
+            errors.append(f"historic QC is only present, not executed: {test_script}")
+        if not re.search(r"^pdf:\s+check-all\s*$", make_source, re.MULTILINE):
+            errors.append("make pdf does not demand check-all source+historic QA")
+        if not re.search(r"^check-all:\s+check\s+check-legacy\s*$",
+                         make_source, re.MULTILINE):
+            errors.append("check-all does not depend on both independent suites")
+
     if errors:
         for error in errors:
             print("ERROR:", error, file=sys.stderr)
