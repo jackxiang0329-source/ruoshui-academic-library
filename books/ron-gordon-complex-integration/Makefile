@@ -3,6 +3,7 @@
 pdf: check-all
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+	python3 scripts/qc_pdf_prepress.py
 
 check:
 	python3 scripts/check_sources.py
