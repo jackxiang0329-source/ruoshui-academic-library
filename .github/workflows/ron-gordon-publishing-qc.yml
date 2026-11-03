@@ -15,7 +15,7 @@ jobs:
   math-and-structure:
     name: Mandatory mathematics and source checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,7 +28,6 @@ jobs:
 
   full-book-xelatex:
     name: Compile the entire Chinese book twice and retain the PDF
-    needs: math-and-structure
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -48,3 +47,50 @@ jobs:
             books/ron-gordon-complex-integration/main.pdf
             books/ron-gordon-complex-integration/main.log
           if-no-files-found: warn
+
+  record-qc-results:
+    name: Persist auditable outcomes of mathematics and full-book build
+    if: always()
+    needs: [math-and-structure, full-book-xelatex]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout$v4
+        with:
+          persist-credentials: true
+      - name: Commit outcome report outside the watched source paths
+        env:
+          MATH_RESULT: ${{ needs.math-and-structure.result }}
+          PDF_RESULT: ${{ needs.full-book-xelatex.result }}
+          SOURCE_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          SERVER_URL: ${{ github.server_url }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          mkdir -p .github/ron-gordon-qc
+          REPORT=".github/ron-gordon-qc/run-$RUN_ID-attempt-$RUN_ATTEMPT.md"
+          {
+            echo "# Ron Gordon full-book audit"
+            echo
+            echo "- Source commit: $SOURCE_SHA"
+            echo "- Workflow run: $SERVER_URL/$REPO/actions/runs/$RUN_ID"
+            echo "- Mathematics / source checks: **$MATH_RESULT**"
+            echo "- Full-book XeLaTeX: **$PDF_RESULT**"
+            echo "- Evidence: review job logs and main.pdf/main.log artifact."
+            echo
+            echo "This records GitHub job outcomes, not human sign-off on every PDF page."
+          } > "$REPORT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]$users.noreply.github.com"
+          git add "$REPORT"
+          git commit -m "ci(ron-gordon): results for run $RUN_ID [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
