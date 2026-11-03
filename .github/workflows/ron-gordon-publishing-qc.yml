@@ -52,6 +52,10 @@ jobs:
           root_file: main.tex
           working_directory: books/ron-gordon-complex-integration
           latexmk_use_xelatex: true
+      - name: Strict PDF prepress checks on real full-book output
+        if: success()
+        working-directory: books/ron-gordon-complex-integration
+        run: python3 scripts/qc_pdf_prepress.py
       - name: Upload the complete PDF and LaTeX log
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,6 +64,7 @@ jobs:
           path: |
             books/ron-gordon-complex-integration/main.pdf
             books/ron-gordon-complex-integration/main.log
+            books/ron-gordon-complex-integration/prepress-summary.json
           if-no-files-found: warn
 
   record-qc-results:
