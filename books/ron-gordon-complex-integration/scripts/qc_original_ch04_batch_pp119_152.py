@@ -47,7 +47,10 @@ assert r"=i\int_{2\pi}^{\pi+\varepsilon}" in src[3]
 assert r"\int_{\pi/2}^{-\pi/2}" in src[3]  # gamma5 clockwise arc
 assert r"\int_{-\pi/2}^{\pi/2}" not in src[3]
 assert r"\int_{\gamma_4+\gamma_6}" in src[3]
-assert "旧译稿把" in src[3]
+assert "路径取向与极限" in src[3]
+assert r"\lim_{\varepsilon\downarrow0}\int_{\gamma_4+\gamma_6}" in src[3]
+assert r"\lim_{R\to\infty}\int_{\gamma_1+\gamma_3}" in src[3]
+assert r"\oint_{C_{R,\varepsilon}}" in src[3]
 # Three compatible orientations, using straight segment endpoints;
 # arc starts at +i*epsilon and ends at -i*epsilon.
 eps=mp.mpf("0.07")
