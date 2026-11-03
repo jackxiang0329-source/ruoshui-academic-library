@@ -109,7 +109,7 @@ qp=[1,4,10,4,1];qm=[1,-4,10,-4,1]
 assert multiply(qp,qm)==[1,0,4,0,70,0,4,0,1]
 dqp=[4,12,20,4];dqm=[4,-12,20,-4]
 difference=[x-y for x,y in zip(multiply(dqm,qp),multiply(dqp,qm))]
-assert difference==[0,8,0,-56,0,56,0,-8]
+assert difference==[-8,0,56,0,-56,0,8] # ascending z powers
 passed+=2
 phi=(1+mp.sqrt(5))/2
 theta=mp.atan(mp.sqrt(phi))
