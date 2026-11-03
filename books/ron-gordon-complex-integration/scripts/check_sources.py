@@ -945,6 +945,20 @@ def main() -> int:
                          make_source, re.MULTILINE):
             errors.append("check-all does not depend on both independent suites")
 
+    # Publication copyediting gate: old revision-history prose belongs in
+    # notes/errata.md and not in the pages offered to readers. Keep
+    # mathematical corrections themselves in the main text.
+    process_language = ("旧译稿", "旧中文稿", "本轮仅", "本批质检",
+                        "待核验", "TODO", "FIXME")
+    for chapter in chapters:
+        body = uncomment(chapter.read_text(encoding="utf-8"))
+        for phrase in process_language:
+            if phrase in body:
+                errors.append(
+                    f"publication draft-process phrase in "
+                    f"{chapter.relative_to(ROOT)}: {phrase}"
+                )
+
     if errors:
         for error in errors:
             print("ERROR:", error, file=sys.stderr)
