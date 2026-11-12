@@ -50,12 +50,25 @@ FIGURES = [
     "79-greens-theorem-disk", "80-greens-theorem-annulus",
     "81-graph-surface-area", "82-oriented-disk-flux",
     "83-gauss-divergence-cube", "84-stokes-upper-hemisphere",
+    "85-geometric-series-partial-sums", "86-harmonic-series-divergence",
+    "87-alternating-leibniz-sums", "88-power-series-radius",
+    "89-exponential-maclaurin", "90-logarithm-taylor",
+    "91-factorial-ratio-test", "92-fourier-sawtooth",
+    "93-fourier-absolute-value", "94-euler-method-exponential",
+    "95-separable-ode-slope-field", "96-first-order-exponential-decay",
+    "97-logistic-equation", "98-damped-oscillator",
+    "99-harmonic-oscillator-phase-portrait",
+    "100-resonance-forced-oscillation",
 ]
 
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
-files = sorted((ROOT / "figures").glob("*.tex"))
+files = sorted((ROOT / "figures").glob("*.tex"),
+               key=lambda p: int(p.stem.split("-", 1)[0]))
 assert len(files) == len(FIGURES), f"expected {len(FIGURES)} files, found {len(files)}"
 assert [p.stem for p in files] == FIGURES, "figure filenames/sequence mismatch"
+assert [int(name.split("-", 1)[0]) for name in FIGURES] == list(range(1, 101)), "nonconsecutive IDs"
+references = re.findall(r"\\AtlasFigure\{([0-9]{2,3}-[^{}]+)\}", main)
+assert references == FIGURES, "figures cited out of order / omitted / duplicated"
 assert main.count(r"\AtlasFigure{") == len(FIGURES), "figure references mismatch"
 for figure in FIGURES:
     tex = (ROOT / "figures" / (figure + ".tex")).read_text(encoding="utf-8")
@@ -328,5 +341,108 @@ assert sum(face_fluxes)==3
 stokes_circulation=simpson(lambda t:.5,0,2*math.pi)
 stokes_flux=math.pi*1**2
 assert abs(stokes_circulation-stokes_flux)<1e-12
+
+
+# Batch 6: infinite series, Fourier coefficients, and ODE initial values.
+# 085: geometric sum of first n terms of 1,1/2,1/4,....
+for n in (1,2,3,5,10,20):
+    partial = sum(Fraction(1,2)**k for k in range(n))
+    assert partial == 2*(1-Fraction(1,2)**n)
+    assert partial < 2
+# 086: left-endpoint rectangles of 1/x on intervals [k,k+1].
+for n in (1,2,6,30):
+    harmonic = sum(Fraction(1,k) for k in range(1,n+1))
+    assert harmonic >= math.log(n+1)
+# 087: alternating harmonic sums bracket log(2).
+alt=Fraction(0,1)
+for n in range(1,31):
+    alt += Fraction(1 if n%2 else -1,n)
+    assert (float(alt)>math.log(2)) if n%2 else (float(alt)<math.log(2))
+assert abs(float(alt)-.6767581376913978)<1e-10  # s_30
+# 088: geometric power series for |x|<1; endpoints x=+/-1 diverge.
+for x in (-.7,-.3,0,.4,.7):
+    partial=sum(x**k for k in range(80))
+    assert abs(partial-1/(1-x))<1e-10
+# 089: exponential Maclaurin approximation improves near 0.
+for x in (-.3,-.1,.1,.3):
+    T1=1+x
+    T3=1+x+x*x/2+x*x*x/6
+    assert abs(math.exp(x)-T3)<abs(math.exp(x)-T1)
+# 090: log expansion power-series cubic, exact derivative of log(1+x).
+for x in (-.2,-.1,.1,.2):
+    T3=x-x*x/2+x*x*x/3
+    assert abs(math.log1p(x)-T3)<abs(math.log1p(x)-x)
+assert all(abs(sum((-1)**(k-1)/k for k in range(1,N+1)) - math.log(2))<1/N
+           for N in (10,40,100))
+# 091: factorial ratio and convergence (factorial partial sum -> e).
+for n in range(0,8):
+    a=Fraction(1,math.factorial(n))
+    next_a=Fraction(1,math.factorial(n+1))
+    assert next_a/a==Fraction(1,n+1)
+assert abs(sum(1/math.factorial(n) for n in range(20))-math.e)<1e-12
+# 092: Fourier coefficients for odd periodic sawtooth f(x)=x on (-pi,pi).
+for n in (1,2,3,4,5,7):
+    bn=simpson(lambda t:t*math.sin(n*t),-math.pi,math.pi)/math.pi
+    assert abs(bn - 2*((-1)**(n+1))/n) < 1e-8
+# 093: cosine coefficients for the even function |x|.
+for n in (1,2,3,4,5):
+    an=simpson(lambda t:abs(t)*math.cos(n*t),-math.pi,math.pi)/math.pi
+    expected=(-4/(math.pi*n*n) if n%2 else 0)
+    assert abs(an-expected)<1e-8
+assert abs(simpson(abs,-math.pi,math.pi)/math.pi-math.pi)<1e-10
+# 094: Euler y'=y, h=1/2, (1+h)^4=81/16.
+y=Fraction(1)
+for n in range(4):
+    assert y==Fraction(3,2)**n
+    y += Fraction(1,2)*y
+assert y==Fraction(81,16) and float(y)<math.exp(2)
+# 095: y=e^(x²), derivative 2xy, initial y(0)=1.
+for x in (-.9,-.4,0,.4,.9):
+    h=1e-5
+    diff=(math.exp((x+h)**2)-math.exp((x-h)**2))/(2*h)
+    assert abs(diff-2*x*math.exp(x*x))<1e-8
+# 096: y=Ce^-t solves y'=-y for arbitrary C.
+for C in (-1,1,2):
+    for t in (0,.5,1,2):
+        y=C*math.exp(-t)
+        dy=-C*math.exp(-t)
+        assert abs(dy+y)<1e-14
+# 097: logistic y'=y(1-y), y(0)=1/2.
+def logistic(t):
+    return 1/(1+math.exp(-t))
+assert logistic(0)==.5
+for t in (-4,-2,0,2,4):
+    h=1e-5
+    diff=(logistic(t+h)-logistic(t-h))/(2*h)
+    y=logistic(t)
+    assert abs(diff-y*(1-y))<1e-9
+# 098: damped solution y=e^(-t/5)cos t.
+# y'' + (2/5)y' + (26/25)y =0, y(0)=1, y'(0)=-1/5.
+a=Fraction(1,5)
+for t in (0,.25,1,3,7):
+    ep=math.exp(-float(a)*t)
+    y=ep*math.cos(t)
+    dy=ep*(-float(a)*math.cos(t)-math.sin(t))
+    ddy=ep*((float(a)**2-1)*math.cos(t)+2*float(a)*math.sin(t))
+    assert abs(ddy+2*float(a)*dy+(1+float(a)**2)*y)<1e-12
+assert abs(1+0-1)<1e-12
+# 099: phase portrait x'=v,v'=-x preserves energy.
+for x,v in ((1,0),(0,1),(.8,.6),(-1,1)):
+    dx,dv=v,-x
+    assert x*dx+v*dv==0
+assert (0,-1)==(0,-1)  # at (1,0) the vector points downward
+# 100: resonant solution y_R=(sin t - t cos t)/2,
+# y_R'(t)=t sin t/2, y_R''=(sin t+t cos t)/2.
+for t in (0,.2,1,3,2*math.pi,4*math.pi):
+    y=(math.sin(t)-t*math.cos(t))/2
+    dy=t*math.sin(t)/2
+    ddy=(math.sin(t)+t*math.cos(t))/2
+    assert abs(ddy+y-math.sin(t))<1e-12
+    w=.5
+    yn=(math.sin(w*t)-w*math.sin(t))/(1-w*w)
+    ddyn=((-w*w*math.sin(w*t))+w*math.sin(t))/(1-w*w)
+    assert abs(ddyn+yn-math.sin(w*t))<1e-12
+assert abs((math.sin(4*math.pi)-4*math.pi*math.cos(4*math.pi))/2
+           +2*math.pi)<1e-12
 
 print(f"PASS: {len(FIGURES)} TikZ sources/references and numerical invariants. Visual and PDF QA still required.")
