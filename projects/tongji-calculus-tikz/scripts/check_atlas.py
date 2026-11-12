@@ -24,6 +24,15 @@ FIGURES = [
     "30-inflection-concavity", "31-curvature-osculating-circle",
     "32-maclaurin-sine", "33-taylor-exponential-remainder",
     "34-newton-iteration",
+    "35-antiderivative-family", "36-substitution-equal-areas",
+    "37-integration-by-parts", "38-riemann-left-sum",
+    "39-riemann-right-sum", "40-definite-integral-area",
+    "41-signed-integral-area", "42-fundamental-theorem-area",
+    "43-variable-upper-limit", "44-newton-leibniz-triangle",
+    "45-between-two-curves", "46-polar-cardioid-area",
+    "47-disk-method-revolution", "48-washer-method",
+    "49-cylindrical-shells", "50-arc-length-formula",
+    "51-improper-integral",
 ]
 
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
@@ -94,5 +103,61 @@ x1=x0-(x0*x0-2)/(2*x0)
 x2=x1-(x1*x1-2)/(2*x1)
 assert x1==Fraction(3,2) and x2==Fraction(17,12)
 assert abs(float(x2)-math.sqrt(2))<.003
+
+
+# Batch 3: independent rational values and numerical quadrature checks.
+def simpson(fun, lo, hi, n=2000):
+    assert n % 2 == 0
+    h=(hi-lo)/n
+    return (h/3)*(fun(lo)+fun(hi)
+        +4*sum(fun(lo+h*k) for k in range(1,n,2))
+        +2*sum(fun(lo+h*k) for k in range(2,n,2)))
+
+# F_C'=x, independent of the constant C.
+for x in (-1.75, -.65, .45, 1.65):
+    for C in (-.75, 0, .75):
+        h=1e-5
+        F=lambda z:z*z/2+C
+        assert abs((F(x+h)-F(x-h))/(2*h)-x)<1e-9
+
+# Substitution u=x², 0≤x,u≤1.
+E=math.e-1
+assert abs(simpson(lambda x:2*x*math.exp(x*x),0,1)-E)<1e-10
+assert abs(simpson(lambda u:math.exp(u),0,1)-E)<1e-10
+# Integration by parts: ∫_0^1 x e^x dx = 1.
+assert abs(simpson(lambda x:x*math.exp(x),0,1)-1)<1e-10
+
+# Riemann sums for f=x² on [0,2], six equal subdivisions.
+left=Fraction(1,3)*sum((Fraction(k,3))**2 for k in range(6))
+right=Fraction(1,3)*sum((Fraction(k,3))**2 for k in range(1,7))
+integral=Fraction(8,3)
+assert left==Fraction(55,27) and right==Fraction(91,27)
+assert left<integral<right
+# Signed and positive areas.
+assert (Fraction(4,1)-Fraction(2,3))==Fraction(10,3)
+pos=-(Fraction(1,4)-Fraction(1,2))
+neg=(Fraction(1,4)-Fraction(1,2))
+assert pos==Fraction(1,4) and neg==-Fraction(1,4) and pos+neg==0
+# A(x)=x³/3 at a=1.5 has derivative a².
+a=Fraction(3,2)
+assert a**3/3==Fraction(9,8) and a*a==Fraction(9,4)
+assert abs(((1-math.cos((1+1e-6)**2))-(1-math.cos((1-1e-6)**2)))/(2e-6)-2*math.sin(1))<1e-9
+assert Fraction(2*2,2)==2
+# Region between 2x and x².
+assert Fraction(2*2,1)-Fraction(2**3,3)==Fraction(4,3)
+# Polar cardioid area = 1/2∫_0^(2π) (1+cos θ)² dθ.
+m=7200
+polar_area=math.pi/m*sum((1+math.cos(2*math.pi*k/m))**2 for k in range(m))
+assert abs(polar_area-1.5*math.pi)<1e-10
+# Disk, washer, cylindrical shell.
+assert abs(math.pi*simpson(lambda x:x,0,2)-2*math.pi)<1e-11
+assert abs(math.pi*simpson(lambda x:4-x*x,0,2)-16*math.pi/3)<1e-11
+assert abs(2*math.pi*simpson(lambda x:x*(1-x*x),0,1)-math.pi/2)<1e-10
+# Length of y=x²/2 on [0,2].
+arc_exact=math.sqrt(5)+.5*math.log(2+math.sqrt(5))
+assert abs(simpson(lambda x:math.sqrt(1+x*x),0,2)-arc_exact)<1e-10
+# Improper ∫_1^∞ 1/x²: [1,6] gives 5/6 and tail 1/6.
+assert abs(simpson(lambda x:1/(x*x),1,6)-5/6)<1e-10
+assert Fraction(5,6)+Fraction(1,6)==1
 
 print(f"PASS: {len(FIGURES)} TikZ sources/references and numerical invariants. Visual and PDF QA still required.")
