@@ -33,6 +33,15 @@ FIGURES = [
     "47-disk-method-revolution", "48-washer-method",
     "49-cylindrical-shells", "50-arc-length-formula",
     "51-improper-integral",
+    "52-space-coordinate-point", "53-plane-intercepts",
+    "54-vector-dot-projection", "55-line-plane-intersection",
+    "56-sphere-plane-section", "57-ellipsoid-principal-sections",
+    "58-hyperbolic-paraboloid", "59-elliptic-paraboloid-level",
+    "60-circular-helix", "61-two-variable-limit-paths",
+    "62-partial-derivative-traces", "63-tangent-plane-paraboloid",
+    "64-gradient-level-curves", "65-directional-derivative",
+    "66-total-differential", "67-hessian-minimum-maximum",
+    "68-lagrange-multiplier",
 ]
 
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
@@ -159,5 +168,89 @@ assert abs(simpson(lambda x:math.sqrt(1+x*x),0,2)-arc_exact)<1e-10
 # Improper ∫_1^∞ 1/x²: [1,6] gives 5/6 and tail 1/6.
 assert abs(simpson(lambda x:1/(x*x),1,6)-5/6)<1e-10
 assert Fraction(5,6)+Fraction(1,6)==1
+
+
+# Batch 4: analytically exact coordinate, intersection and differential checks.
+# 52: P=(1,1,1) has xy-plane foot H=(1,1,0), vertical distance 1.
+P=(1,1,1)
+H=(1,1,0)
+assert sum((P[k]-H[k])**2 for k in range(3))==1
+# 53: the triangle vertices lie exactly on 2x+3y+6z=6.
+for x,y,z in ((3,0,0),(0,2,0),(0,0,1)):
+    assert 2*x+3*y+6*z==6
+# 54: a·b=4, projection onto b=(4/5)b, remaining vector orthogonal.
+vec_a=(2,1)
+vec_b=(1,2)
+dot=sum(vec_a[j]*vec_b[j] for j in range(2))
+proj=tuple(Fraction(dot,5)*v for v in vec_b)
+assert dot==4 and proj==(Fraction(4,5),Fraction(8,5))
+assert sum((Fraction(vec_a[j])-proj[j])*vec_b[j] for j in range(2))==0
+# 55: line (t,t,t) intersects plane z=1 iff t=1.
+assert (1,1,1)[2]==1 and all(abs(t-1)>0 for t in (-1,0,2))
+# 56: sphere radius 2 cut by z=1 gives circle of radius sqrt(3).
+for degrees in (0,30,75,120,210,330):
+    t=math.radians(degrees)
+    x,y,z=math.sqrt(3)*math.cos(t),math.sqrt(3)*math.sin(t),1
+    assert abs(x*x+y*y+z*z-4)<1e-12
+# 57: principal semi-axes and corresponding planar curves on ellipsoid.
+for degrees in (0,45,90,150,225,315):
+    t=math.radians(degrees)
+    for x,y,z in ((2*math.cos(t),math.sin(t),0),
+                  (2*math.cos(t),0,1.5*math.sin(t)),
+                  (0,math.cos(t),1.5*math.sin(t))):
+        assert abs(x*x/4+y*y+4*z*z/9-1)<1e-12
+# 58: z=(x²-y²)/2 contains both lines (t,t,0), (t,-t,0).
+for t in (-1.45,-.8,0,.7,1.45):
+    assert (t*t-t*t)/2==0
+    assert (t*t-(-t)*(-t))/2==0
+# 59: horizontal section z=1 has x²+y²=2 and r=sqrt(2).
+for degrees in (0,47,90,160,240,315):
+    t=math.radians(degrees)
+    x,y=math.sqrt(2)*math.cos(t),math.sqrt(2)*math.sin(t)
+    assert abs((x*x+y*y)/2-1)<1e-12
+# 60: two full turns on the unit cylinder and rise of 4.
+for k in range(9):
+    t=k*math.pi/2
+    assert abs(math.cos(t)**2+math.sin(t)**2-1)<1e-12
+assert abs(4*math.pi/math.pi-4)<1e-12
+# 61: along y=x and y=-x, the two-variable limits differ.
+for t in (-1,-.5,-.01,.01,.3,1):
+    assert abs((t*t)/(2*t*t)-.5)<1e-12
+    assert abs((-t*t)/(2*t*t)+.5)<1e-12
+# 62: two coordinate traces at P=(1,1,2) both have slope 2.
+h=1e-5
+assert abs((((1+h)**2+1)-((1-h)**2+1))/(2*h)-2)<1e-10
+assert abs(((1+(1+h)**2)-(1+(1-h)**2))/(2*h)-2)<1e-10
+# 63: tangent plane z=2x+2y-2 at P; paraboloid minus plane >=0.
+assert 1**2+1**2==2*1+2*1-2==2
+for x,y in ((.7,.7),(1,1),(1.3,1.3),(1.1,.6)):
+    gap=(x*x+y*y)-(2*x+2*y-2)
+    assert abs(gap-((x-1)**2+(y-1)**2))<1e-12 and gap>=-1e-12
+# 64: at (1,1) the gradient (2,2) is normal to x+y=2.
+assert 1*1+1*1==2 and 2*1+2*(-1)==0
+# 65: u=(3/5,4/5) is unit, directional derivative=14/5.
+u=(Fraction(3,5),Fraction(4,5))
+assert u[0]**2+u[1]**2==1
+assert 2*u[0]+2*u[1]==Fraction(14,5)
+# 66: linear differential 7/5, true change 33/20, remainder 1/4.
+dx,dy=Fraction(2,5),Fraction(3,10)
+differential=2*dx+2*dy
+true_change=(1+dx)**2+(1+dy)**2-2
+assert differential==Fraction(7,5)
+assert true_change==Fraction(33,20)
+assert true_change-differential==Fraction(1,4)==dx*dx+dy*dy
+# 67: Hessians of +/- (x²+y²) are +/- 2I.
+for sign in (1,-1):
+    H=((2*sign,0),(0,2*sign))
+    det=H[0][0]*H[1][1]-H[0][1]*H[1][0]
+    assert det==4 and (H[0][0]>0)==(sign==1)
+# 68: f=x+y on the unit circle reaches +/-sqrt(2) at +/- (1/sqrt2,...).
+for sign in (1,-1):
+    a=sign/math.sqrt(2)
+    assert abs(a*a+a*a-1)<1e-12
+    assert abs(a+a-sign*math.sqrt(2))<1e-12
+    grad_g=(2*a,2*a)
+    lam=sign/math.sqrt(2)
+    assert all(abs(lam*g-1)<1e-12 for g in grad_g)
 
 print(f"PASS: {len(FIGURES)} TikZ sources/references and numerical invariants. Visual and PDF QA still required.")
