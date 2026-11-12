@@ -15,3 +15,10 @@
 本仓库原始数据来自本地资料镜像；再次同步时请使用 [迁移对照](MIGRATION_2026-10-24.md) 的新目录，**不要直接从旧目录回灌覆盖新结构**。
 
 相关：[数学题库](https://github.com/jackxiang0329-source/math-problem-bank) · [数学 ZIP 成品](https://github.com/jackxiang0329-source/math-delivery-packs) · [图书翻译](https://github.com/jackxiang0329-source/math-book-translations) · [持续翻译源码](https://github.com/jackxiang0329-source/math_tran)
+
+
+## 原创数学讲义图谱（ElegantBook 4.7 + TikZ）
+
+- [同济版高等数学 · 100 幅图](projects/tongji-calculus-tikz/README.md)：已自翻译仓库移入，原有 100 幅源码、合订主稿、质检台账及编译工作流一并迁移。
+- [同济版线性代数 · 100 幅图](projects/tongji-linear-algebra-tikz/README.md)：规划六批，目前第 1/6 批 001—017 已录入，后续只在同一工程增量修改。
+- 两套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。
