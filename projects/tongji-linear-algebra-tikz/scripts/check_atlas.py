@@ -40,9 +40,26 @@ FIGURES = [
  "32-elementary-row-scaling",
  "33-elementary-row-addition",
  "34-reversed-inverse-product",
+ "35-rank-one-image-line",
+ "36-full-rank-parallelogram",
+ "37-rank-zero-collapse",
+ "38-rank-nullity-three-to-two",
+ "39-dependent-column-vectors",
+ "40-row-column-space-contrast",
+ "41-echelon-pivot-free-columns",
+ "42-nonzero-minor-determines-rank",
+ "43-homogeneous-kernel-line",
+ "44-homogeneous-kernel-plane",
+ "45-fundamental-solutions-two-parameters",
+ "46-nonhomogeneous-affine-line",
+ "47-nonhomogeneous-affine-plane",
+ "48-inconsistent-parallel-planes",
+ "49-two-planes-intersect-line",
+ "50-three-planes-unique-point",
+ "51-general-solution-particular-plus-kernel",
 ]
 nums = [int(s.split("-", 1)[0]) for s in FIGURES]
-assert nums == list(range(1, 35)), "IDs must be 01--34"
+assert nums == list(range(1, 52)), "IDs must be 01--51"
 files = sorted((ROOT / "figures").glob("*.tex"),
                key=lambda p: int(p.stem.split("-", 1)[0]))
 assert [p.stem for p in files] == FIGURES, "filesystem inventory mismatch"
@@ -196,4 +213,140 @@ assert mv(E,mv(S,e2))==(2,1)
 assert mv(Ei,(2,1))==(1,1)
 assert mv(Si,(1,1))==e2
 
-print("PASS: 34 complete TikZ sources, sequential refs and exact linear algebra checks.")
+
+# Batch 3: matrix rank, null spaces and consistency (exact rational checks).
+def rank(rows):
+    """Exact Gaussian-elimination rank over rational numbers."""
+    m = [[F(x) for x in row] for row in rows]
+    if not m:
+        return 0
+    nr, nc, pivot_row = len(m), len(m[0]), 0
+    for col in range(nc):
+        pivot = next((i for i in range(pivot_row, nr) if m[i][col]), None)
+        if pivot is None:
+            continue
+        m[pivot_row], m[pivot] = m[pivot], m[pivot_row]
+        val = m[pivot_row][col]
+        m[pivot_row] = [x / val for x in m[pivot_row]]
+        for j in range(nr):
+            if j != pivot_row:
+                fac = m[j][col]
+                m[j] = [m[j][k] - fac*m[pivot_row][k] for k in range(nc)]
+        pivot_row += 1
+        if pivot_row == nr:
+            break
+    return pivot_row
+
+def multiply(A, x):
+    return tuple(sum(F(a)*F(b) for a,b in zip(row,x)) for row in A)
+
+# 035 rank-one map: image is the diagonal, kernel the second coordinate axis.
+A35=((1,0),(1,0))
+assert rank(A35)==1
+assert multiply(A35,(F(3,2),F(5,2)))==(F(3,2),F(3,2))
+assert multiply(A35,(0,1))==(0,0)
+
+# 036 nonsingular map: determinant =1, full rank.
+A36=((1,1),(1,2))
+assert rank(A36)==2 and det(A36[0],A36[1])==1
+assert tuple(multiply(A36,p) for p in ((0,0),(1,0),(1,1),(0,1)))==(
+    (0,0),(1,1),(2,3),(1,2))
+
+# 037 zero matrix has image dimension 0 and nullity 2.
+A37=((0,0),(0,0))
+assert rank(A37)==0
+assert all(multiply(A37,p)==(0,0) for p in ((0,0),(1,0),(1,1),(-2,3)))
+
+# 038 R^3 -> R^2 has rank 2 and 1-dimensional null space.
+A38=((1,0,1),(0,1,1))
+assert rank(A38)==2 and 3-rank(A38)==1
+assert multiply(A38,(-1,-1,1))==(0,0)
+assert multiply(A38,(1,0,0))==(1,0)
+assert multiply(A38,(0,1,0))==(0,1)
+
+# 039 columns proportional.
+A39=((1,2),(2,4))
+assert rank(A39)==1
+assert tuple(row[1] for row in A39)==(2,4)
+assert tuple(row[0] for row in A39)==(1,2)
+
+# 040 row/column space lines differ, although both ranks 1.
+A40=((1,2),(3,6))
+assert rank(A40)==1
+assert (1,3)!=(1,2)
+assert (2,6)==(2*1,2*3)
+assert (3,6)==(3*1,3*2)
+
+# 041 RREF pivot columns 1 and 3, free columns 2 and 4.
+R41=((1,2,0,3),(0,0,1,-1),(0,0,0,0))
+assert rank(R41)==2
+for s,t in ((F(0),F(0)),(F(1),F(0)),(F(0),F(1)),
+            (F(2,3),F(-5,2))):
+    sol=(-2*s-3*t,s,t,t)
+    assert multiply(R41,sol)==(0,0,0)
+
+# 042 3x3 determinant zero but rank-2 minor equals +1.
+A42=((1,2,3),(2,4,6),(0,1,1))
+assert rank(A42)==2
+assert det((1,2),(0,1))==1
+
+# 043 kernel of [2,1] is the line t*(1,-2).
+for t in (F(-3,2),F(0),F(2,3)):
+    assert multiply(((2,1),),(t,-2*t))==(0,)
+
+# 044 kernel plane x+y+z=0 has 2 independent basis vectors.
+A44=((1,1,1),)
+u=(1,-1,0); v=(1,0,-1)
+assert rank(A44)==1 and multiply(A44,u)==multiply(A44,v)==(0,)
+assert rank((u,v))==2
+for s,t in ((1,0),(0,1),(2,-3)):
+    x=tuple(s*u[i]+t*v[i] for i in range(3))
+    assert multiply(A44,x)==(0,)
+
+# 045 rank 2 of 2x4 matrix, two free variables, exact basis.
+A45=((1,0,1,0),(0,1,0,1))
+xi1=(-1,0,1,0);xi2=(0,-1,0,1)
+assert rank(A45)==2 and rank((xi1,xi2))==2
+assert multiply(A45,xi1)==multiply(A45,xi2)==(0,0)
+for s,t in ((F(1),F(0)),(F(0),F(1)),(F(3,2),F(-2,3))):
+    x=(-s,-t,s,t)
+    assert multiply(A45,x)==(0,0)
+
+# 046 affine line: a particular solution plus kernel direction.
+A46=((1,1),)
+assert multiply(A46,(0,2))==(2,)
+assert multiply(A46,(1,-1))==(0,)
+for t in (F(0),F(1),F(-2),F(5,3)):
+    assert multiply(A46,(t,2-t))==(2,)
+
+# 047 affine plane and TikZ patch vertices.
+A47=((1,1,1),)
+p=(0,0,1);u=(1,0,-1);v=(0,1,-1)
+assert multiply(A47,p)==(1,)
+assert multiply(A47,u)==multiply(A47,v)==(0,)
+for x in ((0,0,1),(1,0,0),(1,1,-1),(0,1,0)):
+    assert multiply(A47,x)==(1,)
+
+# 048 two parallel disjoint planes.
+A48=((0,0,1),(0,0,1))
+assert rank(A48)==1
+assert rank(((0,0,1,0),(0,0,1,1)))==2
+
+# 049 x=1 and y=1 produce one-dimensional affine line.
+A49=((1,0,0),(0,1,0))
+assert rank(A49)==2
+for t in (F(-1),F(0),F(1),F(2)):
+    assert multiply(A49,(1,1,t))==(1,1)
+
+# 050 three coordinate planes intersect in unique point.
+A50=((1,0,0),(0,1,0),(0,0,1))
+assert rank(A50)==3 and multiply(A50,(1,2,1))==(1,2,1)
+
+# 051 every nonhomogeneous solution is particular + kernel.
+A51=((1,1),)
+p=(1,2);d=(1,-1)
+assert multiply(A51,p)==(3,) and multiply(A51,d)==(0,)
+for t in (F(-1),F(0),F(1),F(7,3)):
+    assert multiply(A51,tuple(p[i]+t*d[i] for i in range(2)))==(3,)
+
+print("PASS: 51 complete TikZ sources, sequential refs and exact linear algebra checks.")
