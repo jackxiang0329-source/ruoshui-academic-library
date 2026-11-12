@@ -2,8 +2,8 @@
 
 按同济版《高等数学》的知识结构，**独立创作**约 100 幅数学矢量示意图。它们不是特定版本原书的图号/页码逐张复刻；未对照特定版次原图之前，不声称“与原图完全一致”。
 
-- 模板：仓库现有官方 **ElegantBook 4.7**（\`../../templates/elegantbook/elegantbook.cls\`），A4/XeLaTeX。
-- 矢量绘图：TikZ；可选 PGFPlots 支持曲面图。每张图有独立 \`figures/*.tex\`，可以插入其他教材。
+- 模板：仓库现有官方 **ElegantBook 4.7**（`../../templates/elegantbook/elegantbook.cls`），A4/XeLaTeX。
+- 矢量绘图：TikZ；可选 PGFPlots 支持曲面图。每张图有独立 `figures/*.tex`，可以插入其他教材。
 - 本目录为**独立教学插图项目**，不改动既有译著，不假称同济版教材的授权翻印本。
 - 已录入：**第 1 批 17/17**；总进度 **17/100**。PDF 与视觉验收以实际 GitHub Actions 结果为准。
 
@@ -22,21 +22,21 @@
 
 在本目录执行：
 
-\`\`\`bash
-export TEXINPUTS="../../templates/elegantbook//:\${TEXINPUTS:-}"
+```bash
+export TEXINPUTS="../../templates/elegantbook//:${TEXINPUTS:-}"
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
-\`\`\`
+```
 
-或者在 GitHub Actions 中运行 \`Tongji calculus TikZ atlas\`。构建通过后可在工作流 Artifacts 中下载临时 PDF。**不将 PDF、ZIP 与 TeX 中间文件提交到 Git。**
+或者在 GitHub Actions 中运行 `Tongji calculus TikZ atlas`。构建通过后可在工作流 Artifacts 中下载临时 PDF。**不将 PDF、ZIP 与 TeX 中间文件提交到 Git。**
 
 ## 复用插图
 
-\`\`\`latex
+```latex
 % 在本项目 main.tex 中：
 \input{figures/11-squeeze-limit.tex}
-\`\`\`
+```
 
-独立复用时，应先定义本项目 \`main.tex\` 中的 \`atlasaxis\`、\`atlascurve\`、\`atlascontrast\`、\`atlasguide\` 样式及颜色。图形的数学含义、验算依据与待验项详见 [quality-check.md](quality-check.md)。
+独立复用时，应先定义本项目 `main.tex` 中的 `atlasaxis`、`atlascurve`、`atlascontrast`、`atlasguide` 样式及颜色。图形的数学含义、验算依据与待验项详见 [quality-check.md](quality-check.md)。
 
 ## 原始内容与核验边界
 
