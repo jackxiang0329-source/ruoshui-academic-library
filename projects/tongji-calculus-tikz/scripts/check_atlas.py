@@ -57,6 +57,19 @@ for figure in FIGURES:
     assert r"\includegraphics" not in tex, figure
     assert tex.count("{") == tex.count("}"), "unbalanced braces: " + figure
     assert tex.count(r"\begin{scope}") == tex.count(r"\end{scope}"), figure
+    assert tex.count(r"\begin{axis}") == tex.count(r"\end{axis}"), figure
+
+# The new PGFPlots surfaces use explicit, balanced 3D axes.
+pgfplots_figures = {
+    "58-hyperbolic-paraboloid": 1,
+    "59-elliptic-paraboloid-level": 1,
+    "63-tangent-plane-paraboloid": 1,
+    "67-hessian-minimum-maximum": 2,
+}
+for stem, expected_axes in pgfplots_figures.items():
+    code = (ROOT / "figures" / (stem + ".tex")).read_text(encoding="utf-8")
+    assert code.count(r"\begin{axis}") == expected_axes, stem
+assert r"\usepackage{pgfplots}" in main
 
 assert abs(math.cos(math.radians(38))**2 + math.sin(math.radians(38))**2 - 1) < 1e-12
 for x in (-1.4, -0.7, 0.2, 1.1):
