@@ -20,7 +20,7 @@ main = (ROOT / "main.tex").read_text(encoding="utf-8")
 files = sorted((ROOT / "figures").glob("*.tex"))
 assert len(files) == len(FIGURES), f"expected {len(FIGURES)} files, found {len(files)}"
 assert [p.stem for p in files] == FIGURES, "figure filenames/sequence mismatch"
-assert main.count(r"\AtlasFigure{") == len(FIGURES) + 1, "figure references mismatch (including macro definition)"
+assert main.count(r"\AtlasFigure{") == len(FIGURES), "figure references mismatch"
 for figure in FIGURES:
     tex = (ROOT / "figures" / (figure + ".tex")).read_text(encoding="utf-8")
     assert main.count(r"\AtlasFigure{" + figure + "}") == 1, figure
