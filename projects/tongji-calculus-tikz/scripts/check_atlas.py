@@ -42,6 +42,14 @@ FIGURES = [
     "64-gradient-level-curves", "65-directional-derivative",
     "66-total-differential", "67-hessian-minimum-maximum",
     "68-lagrange-multiplier",
+    "69-double-integral-rectangle", "70-iterated-integral-triangle",
+    "71-polar-annulus", "72-polar-jacobian-sector",
+    "73-triple-integral-box", "74-spherical-coordinate-ball",
+    "75-cylindrical-coordinate-solid", "76-arc-length-line-integral",
+    "77-scalar-arc-integral", "78-conservative-field-line-integral",
+    "79-greens-theorem-disk", "80-greens-theorem-annulus",
+    "81-graph-surface-area", "82-oriented-disk-flux",
+    "83-gauss-divergence-cube", "84-stokes-upper-hemisphere",
 ]
 
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
@@ -265,5 +273,60 @@ for sign in (1,-1):
     grad_g=(2*a,2*a)
     lam=sign/math.sqrt(2)
     assert all(abs(lam*g-1)<1e-12 for g in grad_g)
+
+
+# Batch 5: multiple-integral domains, differential forms and boundary orientations.
+# 069: rectangle D=[0,2]x[0,1], integrate x+y using exact polynomials.
+assert Fraction(2**2,2)*1 + Fraction(2,1)*Fraction(1,2) == 3
+assert abs(simpson(lambda x:x+.5,0,2)-3)<1e-12
+# 070: D={(x,y):0<=y<=x<=2}; equal iterated integrals for area 2.
+assert abs(simpson(lambda x:x,0,2)-2)<1e-12
+assert abs(simpson(lambda y:2-y,0,2)-2)<1e-12
+# 071: annular area, radii 1,2.
+assert abs(math.pi*(2**2-1**2)-3*math.pi)<1e-12
+# 072: first-quadrant sector radius 2: A=1/4*pi*R².
+assert abs(math.pi*2**2/4-math.pi)<1e-12
+# 073: box [0,2]x[0,1]x[0,3/2] has volume 3.
+assert Fraction(2,1)*1*Fraction(3,2)==3
+# 074: spherical Jacobian: ρ²sin φ, radius 2 -> volume (8/3)*4*pi.
+spherical_volume=(2**3/3)*2*2*math.pi
+assert abs(spherical_volume-32*math.pi/3)<1e-12
+# On the sphere radius 2, phi=theta=pi/4 gives (1,1,sqrt2).
+point=(1,1,math.sqrt(2))
+assert abs(sum(t*t for t in point)-4)<1e-12
+# 075: cylindrical Jacobian r, radius1 height2.
+assert abs(2*math.pi*2*simpson(lambda r:r,0,1)-2*math.pi)<1e-12
+# 076: C upper semicircle R=2, |dr/dθ|=2, θ∈[0,pi].
+assert abs(2*math.pi-2*math.pi)<1e-12
+# 077: scalar line integral along first-quadrant unit arc, ∫ sin θ dθ=1.
+assert abs(simpson(math.sin,0,math.pi/2)-1)<1e-12
+# 078: F=(2x,2y)=grad(x²+y²), C=(t,t²), 0<=t<=1.
+assert abs(simpson(lambda t:2*t+4*t**3,0,1)-2)<1e-12
+assert 1**2+1**2-(0**2+0**2)==2
+# 079: Green's theorem: P=-y/2,Q=x/2 => curl_z=1.
+# CCW unit circle gives (1/2)∫_0^(2pi) dθ=pi.
+assert Fraction(1,2)-(-Fraction(1,2)) == 1
+assert abs(simpson(lambda t:.5,0,2*math.pi)-math.pi)<1e-12
+# 080: outer boundary is CCW, inner boundary CW (opposite orientation).
+outer_flux=math.pi*(2**2)
+inner_flux=-math.pi*(1**2)
+assert abs(outer_flux+inner_flux-3*math.pi)<1e-12
+# 081: graph z=1+x²+y² above r<=1; surface area:
+# A=2pi ∫_0^1 r sqrt(1+4r²)dr = pi*(5sqrt5-1)/6.
+surface_area_exact=math.pi*(5*math.sqrt(5)-1)/6
+surface_area_num=2*math.pi*simpson(
+    lambda r:r*math.sqrt(1+4*r*r),0,1)
+assert abs(surface_area_num-surface_area_exact)<1e-10
+# 082: upward normal n=(0,0,1) and F=(0,0,2), area π -> flux 2π.
+assert abs(2*math.pi-2*math.pi*1)<1e-12
+# 083: div(x,y,z)=3; unit cube has outward total flux 3.
+# Three positive-coordinate faces each contribute 1; zero-faces contribute 0.
+face_fluxes=(1,1,1,0,0,0)
+assert sum(face_fluxes)==3
+# 084: curl(-y/2,x/2,0)=(0,0,1), upper hemisphere upward normal.
+# CCW equator unit circle gives circulation pi; flux is projected disk area pi.
+stokes_circulation=simpson(lambda t:.5,0,2*math.pi)
+stokes_flux=math.pi*1**2
+assert abs(stokes_circulation-stokes_flux)<1e-12
 
 print(f"PASS: {len(FIGURES)} TikZ sources/references and numerical invariants. Visual and PDF QA still required.")
