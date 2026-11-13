@@ -450,3 +450,307 @@ F\subseteq\bigcup_{i=1}^m G_{\alpha_i}.
 \]
 当 \((x,y)\to(u,u)\) 时，线段上的点一致趋于 \(u\)，故积分趋于 \(f'(u)\)。
 \end{proof}
+
+\chapter{多元函数微分学}
+\section{一阶偏导数与全微分}
+
+\sourcepage{23}
+\bookitem{定义}{2.1.1} 设 \(f\) 在 \(X_0\in\R^m\) 的邻域内有定义。若极限存在，则
+\[
+ \partial_i f(X_0)=\lim_{h\to0}\frac{f(X_0+h e_i)-f(X_0)}{h}
+\]
+称为 \(f\) 在 \(X_0\) 关于第 \(i\) 个变量的偏导数。二元函数常写为 \(f_x,f_y\)，三元函数另外写 \(f_z\)。若偏导在区域内每点存在，它本身就是该区域上的函数。
+对于曲面 \(z=f(x,y)\)，沿 \(y=y_0\)、\(x=x_0\) 截线的切向量分别为
+\((1,0,f_x(x_0,y_0))\)、\((0,1,f_y(x_0,y_0))\)。
+
+\begin{center}
+\begin{tikzpicture}[x={(1.0cm,-.25cm)},y={(.55cm,.42cm)},z={(0cm,.82cm)},>=stealth]
+ \draw[->] (0,0,0)--(4.5,0,0) node[right]{$x$};
+ \draw[->] (0,0,0)--(0,4,0) node[above right]{$y$};
+ \draw[->] (0,0,0)--(0,0,3.8) node[above]{$z$};
+ \node[below left] at (0,0,0) {$O$};
+ \draw[dashed] (2,0,0) node[below]{$x_0$}--(2,1.5,0)--(0,1.5,0) node[left]{$y_0$};
+ \draw[dashed] (2,1.5,0)--(2,1.5,2);
+ \draw[structurecolor,thick] (0.6,1.5,1.65) .. controls (1.35,1.5,1.71) and (1.65,1.5,1.79) .. (2,1.5,2)
+    .. controls (2.35,1.5,2.21) and (3.15,1.5,2.75) .. (3.8,1.5,3);
+ \draw[structurecolor,thick] (2,.25,1.55) .. controls (2,.8,1.65) and (2,1.15,1.85) .. (2,1.5,2)
+    .. controls (2,1.85,2.15) and (2,2.42,2.62) .. (2,3.05,2.85);
+ \draw[->,thick] (2,1.5,2)--(3.38,1.5,2.83) node[right]{$T_x$};
+ \draw[->,thick] (2,1.5,2)--(2,2.85,2.58) node[above left]{$T_y$};
+ \fill (2,1.5,2) circle (1.4pt) node[below right]{$M_0$};
+\end{tikzpicture}
+
+{\small 原图 2.1\quad 坐标截线及其切向量。}
+\end{center}
+
+\sourcepage{23--24}
+偏导数存在只能保证对应坐标截线连续。例如在 \(xy\ne0\) 时取 \(f=1\)，在两轴上取 \(f=0\)，则两偏导在原点都为零，函数却在原点不连续。
+
+\bookitem{定理}{2.1.1（分坐标中值公式）} 若 \(f_x,f_y\) 在 \(X_0=(x_0,y_0)\) 的开矩形邻域内存在，则对足够小的 \((h,k)\)，存在 \(\theta_1,\theta_2\in(0,1)\)，使
+\[
+ f(x_0+h,y_0+k)-f(x_0,y_0)
+ =h f_x(x_0+\theta_1h,y_0+k)+k f_y(x_0,y_0+\theta_2k).
+\]
+将增量拆为水平、竖直两段，分别应用一元中值定理。三个及更多变量同理，从新点逐个将坐标改回旧值。
+
+\bookitem{定义}{2.1.2} 若
+\(f(X_0+H)-f(X_0)=L(H)+o(\|H\|)\)，其中 \(L\) 为固定线性映射，则 \(f\) 在 \(X_0\) 可微，\(\dd f(X_0)=L\) 称为全微分。二元时写为 \(A\dd x+B\dd y\)，其中自变量的微分就是其增量。
+
+\bookitem{定理}{2.1.2} 可微蕴含连续，由线性映射的有界性得出。
+
+\bookitem{定理}{2.1.3} 若 \(f\) 在 \(X_0\) 可微，则各偏导数存在，且 \(L(H)=\sum_i\partial_i f(X_0)H_i\)。将增量限制在各坐标轴上即可求出线性项的各系数。因而 \(f(X_0)+L(H)\) 是 \(f(X_0+H)\) 的一阶近似。
+
+\bookitem{定理}{2.1.4} 若各偏导在邻域内存在且在 \(X_0\) 连续，则 \(f\) 在 \(X_0\) 可微。
+由分坐标中值公式，减去 \(\sum_i \partial_i f(X_0)H_i\) 后的余项是若干 \(H_i o(1)\) 之和，故为 \(o(\|H\|)\)。
+
+\sourcepage{24--25}
+偏导连续是充分条件。例取 \(f=r^2\sin(r^{-2})\)（\(r=\sqrt{x^2+y^2}>0\)），并置 \(f(0,0)=0\)。由 \(|f|\le r^2\) 可知它在原点可微，微分为零。
+例 2.1.9(3) 给出使偏导无界的点列。
+
+\bookitem{定理}{2.1.5（链式法则）} 设 \(f\) 在 \(X_0\) 可微，\(X_0=(\varphi(s_0,t_0),\psi(s_0,t_0))\)，内层映射在邻域内取值于 \(f\) 的定义域，且 \(\varphi,\psi\) 在 \((s_0,t_0)\) 存在所需偏导。则
+\[
+ (f\circ(\varphi,\psi))_s=f_x\varphi_s+f_y\psi_s,\qquad
+ (f\circ(\varphi,\psi))_t=f_x\varphi_t+f_y\psi_t .
+\]
+固定另一个参数，将内层的增量写成线性主项加高阶余项，再代入 \(f\) 的可微展开。
+只有外层偏导存在时，公式可能失败。例如 \(f(x,y)=xy/\sqrt{x^2+y^2}\) 在原点补零，两偏导为零，但 \(f(t,t)=|t|/\sqrt2\) 在 \(t=0\) 不可导。若改取原印反例的 \(x|y|/\sqrt{x^2+y^2}\)，则 \(f(t,t)=t/\sqrt2\)，导数存在却与链式公式的零值不符。
+
+\bookitem{定理}{2.1.6（线段中值公式）} 若 \(f\) 在包含线段 \(X_0+\tau H\)（\(0\le\tau\le1\)）的开集上可微，则存在 \(\theta\in(0,1)\) 使
+\[
+ f(X_0+H)-f(X_0)=\nabla f(X_0+\theta H)\cdot H.
+\]
+应用链式法则，再对 \(\tau\mapsto f(X_0+\tau H)\) 使用一元中值定理。
+在可微复合映射中仍可写 \(\dd f=f_x\dd x+f_y\dd y\)，其中 \(\dd x,\dd y\) 是内层函数的微分。
+
+\bookitem{定义}{2.1.3} 若 \(f:E\to\Omega\) 是连续双射，且 \(f^{-1}\) 也连续，则称 \(f\) 为同胚。
+
+\bookitem{定理}{2.1.6（Brouwer，原书同号）} 若 \(D\subset\R^2\) 是区域，\(f:D\to\R^2\) 连续且单射，则 \(f(D)\) 是区域，且 \(f:D\to f(D)\) 是同胚。
+
+\sourcepage{26}
+\bookitem{定义}{2.1.4} 对平面上的 \(C^1\) 变换 \((x,y)=(\varphi(u,v),\psi(u,v))\)，其 Jacobi 行列式为
+\[
+ \frac{\partial(x,y)}{\partial(u,v)}
+ =\det\begin{pmatrix}\varphi_u&\varphi_v\\\psi_u&\psi_v\end{pmatrix}.
+\]
+三元变换同样以各分量偏导构成 \(3\times3\) 矩阵。链式法则说明复合变换的导数矩阵相乘，故其 Jacobi 行列式是两行列式的乘积。
+
+\bookitem{例}{2.1.1}
+（1）若 \(f(x,y)=\arctan[(x+y)/(1-xy)]\)，则 \(f_x(0,0)=f_y(0,0)=1\)，因为坐标截线均为反正切函数。
+（2）若 \(f(x,y)=x+(y-1)\arcsin\sqrt{x/y}\)，则 \(f_x(x,1)=1\)（\(0<x<1\)），因为 \(f(x,1)=x\)。截线端点取相应单侧导数。
+（3）若 \(f(x,y)=xy\sin(1/r)\)，\(r=\sqrt{x^2+y^2}>0\)，则
+\[
+ f_x=y\sin(1/r)-\frac{x^2y}{r^3}\cos(1/r),\quad
+ f_y=x\sin(1/r)-\frac{xy^2}{r^3}\cos(1/r).
+\]
+若在原点补零，两偏导在该点均为零。
+
+\sourcepage{26--27}
+\bookitem{例}{2.1.2} 在各式有定义且可导的区域上证明以下恒等式。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(z=\frac{x-y}{x+y}\log(y/x)\)，则 \(xz_x+yz_y=0\)。
+\item 若 \(u=(x/y)^{z/y}\)，则 \(xu_x+yu_y+zu_z=0\)。
+\item 若 \(z=\arctan[(x^3+y^3)/(x-y)]\)，则 \(xz_x+yz_y=\sin(2z)\)。
+\item 若 \(z=f(\log x+1/y)\)，则 \(xz_x+y^2z_y=0\)。
+\end{enumerate}
+前两式将各变量同时乘 \(t>0\) 后函数不变，在 \(t=1\) 求导。第（3）式中的反正切输入 \(w\) 同时缩放后变为 \(t^2w\)，故左侧为 \(2w/(1+w^2)=\sin(2z)\)。第（4）式由 \(z_x=f'/x,\ z_y=-f'/y^2\) 得出。
+
+\bookitem{例}{2.1.3} 对以下复合函数求导，均在表达式有定义处计算。
+\begin{enumerate}[label=(\arabic*)]
+\item \(z=(x+2y)/(2x-y),\ x=e^t,\ y=e^{-t}\)。将 \(z\) 写为 \((e^{2t}+2)/(2e^{2t}-1)\)，得到 \(z'=-10/(2e^t-e^{-t})^2\)。
+\item \(z=\arctan(x+y),\ x=2s-t^2,\ y=s^2t\)。两偏导分别为
+\((2+2st)/(1+(x+y)^2)\)、\((s^2-2t)/(1+(x+y)^2)\)。
+\end{enumerate}
+\sourcepage{27--28}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item \(u=\arctan(xy/z),\ y=e^{ax},\ z=(ax+1)^2\)。先对 \(x e^{ax}/(ax+1)^2\) 求导，再乘反正切的导数，得
+\[
+ \frac{\mathrm du}{\mathrm dx}
+ =\frac{e^{ax}(ax+1)(a^2x^2+1)}
+ {x^2e^{2ax}+(ax+1)^4}.
+\]
+\end{enumerate}
+
+\bookitem{例}{2.1.4} 使用 \(x=r\cos\theta,\ y=r\sin\theta\) 换写下列方程。
+\begin{enumerate}[label=(\arabic*)]
+\item \((xy'-y)^2=2xy(1+(y')^2)\)，其中 \(y'=\mathrm dy/\mathrm dx\)。取 \(r=r(\theta)>0\) 并要求 \(x_\theta\ne0\)。有 \(xy_\theta-yx_\theta=r^2\)、\(x_\theta^2+y_\theta^2=r_\theta^2+r^2\)。两边乘 \(x_\theta^2\)，约去 \(r^2\)，得到
+\[
+ r^2=\sin(2\theta)\bigl(r_\theta^2+r^2\bigr).
+\]
+\item \(\dot x=y+kx(x^2+y^2),\ \dot y=-x+ky(x^2+y^2)\)。对 \(r>0\)，由
+\(r\dot r=x\dot x+y\dot y\)、\(r^2\dot\theta=x\dot y-y\dot x\)，得 \(\dot r=kr^3,\ \dot\theta=-1\)。原点是平衡点，角变量在那里无定义。
+\end{enumerate}
+
+\bookitem{例}{2.1.5}
+（1）若 \(a>b>1\)，则 \(a^{b^a}>b^{a^b}\)。
+（2）若 \(W=\det[x_j^{i-1}]_{i,j=1}^n\)，则 \(\sum_{j=1}^n\partial_j W=0\)。
+（3）若 \(F:(-1,1)\to\R^2\) 连续可微，\(F(0)=0\)、\(F'(0)\ne0\)，则 \(\|F(t)\|\) 在某个 \((0,\varepsilon)\) 上严格递增。
+\sourcepage{28--29}
+\begin{proof}
+（1）取两次对数，令 \(y=\log b>0,\ x=\log a/\log b>1\)，要证 \(\log x>y(xe^y-e^{xy})\)。函数 \(u(y)=xe^y-e^{xy}\) 对 \(y>0\) 严格递减，故 \(u(y)<x-1\)。若 \(u(y)\le0\) 则结论成立；若 \(u(y)>0\)，则 \(e^{(x-1)y}<x\)，所以 \(yu(y)<(x-1)y<\log x\)。
+
+（2）Vandermonde 乘积只依赖各差 \(x_j-x_i\)。给所有变量同时加 \(t\) 后 \(W\) 不变，对 \(t\) 求导即得。
+
+（3）有 \(F(t)/t\to F'(0)\)，且 \(F'(t)\to F'(0)\)。所以
+\[
+ \frac1{2t}\frac{\mathrm d}{\mathrm dt}\|F(t)\|^2
+ =\frac{F(t)}t\cdot F'(t)\longrightarrow\|F'(0)\|^2>0 .
+\]
+\end{proof}
+
+\bookitem{例}{2.1.6}
+（1）若 \(f(x,y_0)\) 在 \(x_0\) 连续，且 \(f_y\) 在 \((x_0,y_0)\) 的邻域内存在并有界，则 \(f\) 在该点连续。
+（2）在凸区域 \(D\subset\R^2\) 上，若 \(f_x,f_y\) 存在且绝对值均不超过 \(M\)，则 \(f\) 一致连续。
+（3）若 \(f:\R^2\to\R\) 为 Lipschitz 函数，且每个方向上的右侧差商
+\(\lim_{t\downarrow0}[f(tX)-f(0)]/t=g(X)\) 存在并且 \(g\) 线性，则 \(f\) 在原点可微，微分为 \(g\)。
+\sourcepage{29--30}
+\begin{proof}
+（1）分解增量，得 \(|f(x,y)-f(x_0,y_0)|\le M|y-y_0|+|f(x,y_0)-f(x_0,y_0)|\)。
+
+（2）若闭矩形包含在 \(D\) 中，分坐标中值公式给出
+\(|f(P)-f(Q)|\le M(|P_1-Q_1|+|P_2-Q_2|)\)。对任意 \(P,Q\in D\)，其线段紧且在开集 \(D\) 内，故可把线段等分得足够细，使相邻点张成的坐标矩形均包含在 \(D\) 中。各段坐标增量绝对值之和恰等于整段对应的绝对值，故同一界适用。这里无需假设 \(f\) 可微。
+
+若去掉凸性，取割线平面 \(D=\R^2\setminus\{(x,0):x\le0\}\)。令 \(u(x)=(\min(x,0))^2/(1+x^2)\)，在 \(y\ne0\) 时置 \(f(x,y)=u(x)\sgn y\)，在 \(D\) 内的 \(y=0\) 上置零。两偏导存在且有界，然而 \((-1,\pm1/n)\) 的距离趋零而函数值差恒为 \(1\)。
+
+\sourcepage{30--31}
+（3）在单位圆上，\(Q_t(U)=[f(tU)-f(0)]/t\) 有统一的 Lipschitz 常数。给定 \(\varepsilon\)，先取有限网，使 \(Q_t\) 和连续线性函数 \(g\) 在每个点与最近网点的差值之和小于 \(\varepsilon/2\)。再利用有限个网点的逐点收敛，把这些点的误差统一压到 \(\varepsilon/2\) 以内。因此 \(Q_t\to g\) 在单位圆上一致。令 \(t=\|X\|,\ U=X/\|X\|\)，即得可微展开。
+\end{proof}
+
+\bookitem{例}{2.1.7}
+（1）设 \(f\) 在开单位球内有偏导，且 \(|f_x|,|f_y|\le1\)，每个竖直截面上关于 \(z\) 连续，则 \(f\) 联合连续。固定内部一点，在其小盒子内先沿 \(x,y\) 移动，再用该点的竖直截面连续性，误差由 \(|\Delta x|+|\Delta y|+|f(x_0,y_0,z)-f(x_0,y_0,z_0)|\) 控制。
+（2）设 \(f\) 在闭单位圆盘连续，在其内部存在偏导，且 \(|f|\le1\)。则有内部点使 \(f_x^2+f_y^2\le16\)。
+\sourcepage{31--32}
+对第（2）问，令 \(G(X)=f(X)+2\|X\|^2\)。边界上 \(G\ge1\)，且 \(G(0)\le1\)，故最小值可在内部取到：若边界也取到全局最小且最小值为 \(1\)，原点同时为最小点。内部极小点的两偏导为零，故 \(\nabla f(X)=-4X\)。
+
+\bookitem{例}{2.1.8}
+（1）若区域 \(D\) 上 \(f_x=f_y=0\)，则 \(f\) 为常数。分坐标中值公式在每个小矩形内给出常值，连通性使局部常值成为全局常值。
+单个偏导为零只保证相应的局部结论。例取 \(D=\R^2\setminus\{(x,0):x\ge0\}\)，在 \(x>0,y>0\) 时取 \(f=x^3\)，其余取零。则 \(f_y=0\)，但同一正横坐标下的两侧函数值可以不同。交换坐标得到 \(f_x=0\) 的同类例子。若所有竖直截面均为区间，则 \(f_y=0\) 可推出 \(f\) 仅依赖 \(x\)。
+（2）若区域上两实函数 \(f,g\) 有偏导，满足 \(f_x=g_y,\ f_y=-g_x\) 及 \(f^2+g^2=1\)，则二者均为常数。
+\sourcepage{32--33}
+对单位模恒等式分别求偏导，代入前两个关系，得到 \(f g_y+g g_x=0\)、\(g g_y-f g_x=0\)。系数矩阵可逆，因为 \(f^2+g^2=1\)。故 \(g_x=g_y=0\)，再用（1）即得。
+
+\bookitem{例}{2.1.9} 判断下列函数的可微性。记 \(r=\sqrt{x^2+y^2}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item \(f=e^{-1/r^2}\) 在原点补零后可微，且微分为零，因为 \(e^{-1/r^2}/r\to0\)。
+\item \(f=x^{4/3}\sin(y/x)\) 在 \(x=0\) 补零后处处可微。在 \(x\ne0\) 处由常用求导法则可微。对点 \((0,y_0)\) 和增量 \((h,k)\)，有
+\[
+ |f(h,y_0+k)-f(0,y_0)|\le |h|^{4/3}
+ \le \|(h,k)\|^{4/3}.
+\]
+所以在整条 \(y\) 轴上的微分为零。
+\end{enumerate}
+\sourcepage{33--34}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item \(f=r^2\sin(1/r^2)\) 在原点补零后可微，微分为零，因为 \(|f|\le r^2\)。在非零点，
+\[
+ f_x=2x\sin(1/r^2)-\frac{2x}{r^2}\cos(1/r^2),
+\]
+\(f_y\) 同理。取 \(x=y=1/(2\sqrt{n\pi})\)，两偏导均为 \(-2\sqrt{n\pi}\)，故均在原点的任意邻域内无界。
+\end{enumerate}
+
+\bookitem{例}{2.1.10} 原点处的可微性。
+（1）\(f=xy/\sqrt{x^2+y^2}\) 在原点补零后连续，两偏导都为零，但沿 \(y=x\)，\(f/r=1/2\)，故不可微。连续性由 \(|xy|/r\le r/2\) 得出。两偏导在原点邻域内有界，例如非零点的 \(f_x=y^3/r^3\)，\(f_y=x^3/r^3\)。
+\sourcepage{34--35}
+（2）\(f=\sqrt[3]{xy}\) 的两偏导在原点都是零，但沿 \(x=y=t>0\) 有 \(f/r=1/(\sqrt2\,t^{1/3})\to+\infty\)，故不可微。
+
+\bookitem{例}{2.1.11}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(u=a^{xyz}\)（\(a>0\)），则 \(\dd u=u\log a(yz\dd x+xz\dd y+xy\dd z)\)。若 \(u=x^yy^zz^x\)（\(x,y,z>0\)），则
+\[
+ \frac{\dd u}{u}
+ =\left(\frac yx+\log z\right)\dd x+
+   \left(\frac zy+\log x\right)\dd y+
+   \left(\frac xz+\log y\right)\dd z.
+\]
+均可先取对数。
+\item 沿 \(x=t,\ y=t^2,\ z=t^3\)，可微函数 \(u=f(x,y,z)\) 满足
+\(\dd u=(f_x+2tf_y+3t^2f_z)\dd t\)。
+\item 若 \(x^2/a^2+y^2/b^2+z^2/c^2=1,\ lx+my+nz=0\)，则在正则点
+\[
+ (\dd x,\dd y,\dd z)\ \parallel\
+ \left(\frac{ny}{b^2}-\frac{mz}{c^2},
+       \frac{lz}{c^2}-\frac{nx}{a^2},
+       \frac{mx}{a^2}-\frac{ly}{b^2}\right).
+\]
+这是两约束的法向量 \((x/a^2,y/b^2,z/c^2)\)、\((l,m,n)\) 的叉积方向。仅在各分量相应非零时把它写为比例分式。
+\end{enumerate}
+\sourcepage{35--36}
+\begin{enumerate}[label=(\arabic*),start=4]
+\item 若同时满足 \(x^2/a^2+y^2/b^2+z^2/c^2=1\) 和
+\(x^2/(a^2+\lambda)+y^2/(b^2+\lambda)+z^2/(c^2+\lambda)=1\)，其中 \(\lambda\ne0\) 为固定参数，则在正则点且三个微分分量均非零时，
+\[
+ \frac{x(b^2-c^2)}{\dd x}+\frac{y(c^2-a^2)}{\dd y}
+ +\frac{z(a^2-b^2)}{\dd z}=0 .
+\]
+两约束的半梯度作叉积，第一分量为
+\(\lambda yz(c^2-b^2)/[b^2c^2(b^2+\lambda)(c^2+\lambda)]\)，其余循环换位。代入同一比例的切向量，式左边便是一个公共因子乘
+\(\sum_{\rm cyc}[x^2/a^2-x^2/(a^2+\lambda)]\)，故为零。此分式结论取 \(xyz\ne0\)；在正则点，若三个切向分量均非零，则叉积公式已蕴含此条件。
+\end{enumerate}
+
+\bookitem{例}{2.1.12}
+（1）若可微函数 \(f\) 使 \(f(y\dd x+x\dd y)=\dd g\)，且 \(g\) 有连续二阶偏导数，则 \(xf_x=yf_y\)。比较 \((yf)_y=(xf)_x\) 即得。
+（2）在曲线 \(x^2y^2+x^2+y^2=1\) 的 \(xy>0\) 部分，有
+\(\dd x/\sqrt{1-x^4}+\dd y/\sqrt{1-y^4}=0\)。
+（3）若 \(((x+ay)\dd x+y\dd y)/(x+y)^2\) 在 \(x+y\ne0\) 的一个非空开集上为全微分，则 \(a=2\)。
+\sourcepage{36--37}
+对（2），约束的微分为
+\[
+ x(1+y^2)\dd x+y(1+x^2)\dd y=0 .
+\]
+同号条件使两系数分别化为同一符号乘 \(\sqrt{1-y^4},\sqrt{1-x^4}\)，再除以两根式的乘积。
+对（3），比较两个系数的交叉偏导，得到 \((a-2)(x-y)=0\)，故 \(a=2\)；此时可取势函数 \(\log|x+y|+x/(x+y)\)。
+
+\bookitem{例}{2.1.13}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f_y(X_0)\) 存在，而 \(f_x\) 在 \(X_0\) 的邻域存在并在 \(X_0\) 连续，则 \(f\) 在 \(X_0\) 可微。
+\item 若 \(f\) 在原点连续，在其穿孔邻域可微，且 \(f_x,f_y\) 都趋于零，则 \(f\) 在原点可微。
+\item 若 \(g\) 在原点连续且 \(g(0)=0\)，则 \(f(x,y)=|x-y|g(x,y)\) 在原点可微。
+\end{enumerate}
+\sourcepage{37--38}
+\begin{enumerate}[label=(\arabic*),start=4]
+\item 若 \(f\) 在原点可微、\(f(0)=0\)，且 \(g\) 在原点连续，则 \(fg\) 在原点可微，\(\dd(fg)(0)=g(0)\dd f(0)\)。
+\end{enumerate}
+\begin{proof}
+（1）先以 \(f_x\) 的中值公式处理 \(f(x_0+h,y_0+k)-f(x_0,y_0+k)\)，所得系数为 \(f_x(X_0)+o(1)\)。余下沿固定竖线的增量为 \(k f_y(X_0)+o(|k|)\)，两者相加即得可微展开。
+
+（2）对 \(t\mapsto f(tX)\) 在 \([0,1]\) 用一元中值定理。其在零点只需连续，故
+\(|f(X)-f(0)|\le\|X\|\,\|\nabla f(\theta X)\|=o(\|X\|)\)。
+
+（3）\(|x-y|\le\sqrt2\|X\|\)，且 \(g(X)=o(1)\)，故微分为零。
+
+（4）有 \(f(X)=\dd f(0)[X]+o(\|X\|)\)、\(g(X)=g(0)+o(1)\)，相乘后即得结论。
+\end{proof}
+
+\sourcepage{39}
+\bookitem{例}{2.1.14}
+（1）若 \(u,v\) 可微，且 \(u_x=v_y,\ u_y=-v_x\)，则在 \(x=r\cos\theta,\ y=r\sin\theta,\ r>0\) 下，
+\[
+ u_r=\frac1r v_\theta,\qquad \frac1r u_\theta=-v_r .
+\]
+（2）若 \(f\) 与 \(\Phi=(\varphi,\psi)\) 在相应区域上可微，且 \(\Phi\) 的像包含于 \(f\) 的定义域，则 \(f\circ\Phi\) 可微。
+\begin{proof}
+（1）由链式法则，
+\[
+ u_r=u_x\cos\theta+u_y\sin\theta
+     =v_y\cos\theta-v_x\sin\theta=v_\theta/r .
+\]
+同理 \(u_\theta/r=-u_x\sin\theta+u_y\cos\theta=-v_r\)。
+
+（2）在给定点写 \(\Delta X=D\Phi\,H+o(\|H\|)\)，故 \(\|\Delta X\|=O(\|H\|)\)。把它代入 \(\Delta f=Df\,\Delta X+o(\|\Delta X\|)\)，得线性主项 \(Df\,D\Phi\,H\) 和 \(o(\|H\|)\) 的余量。这也包括 \(\Delta X=0\) 的情形。
+\end{proof}
+
+\sourcepage{39--40}
+\bookitem{例}{2.1.15}
+\begin{enumerate}[label=(\arabic*)]
+\item 存在 \(0<\theta<1\) 使 \(\cos(\pi\theta/2)+\sin(\pi(1-\theta)/2)=4/\pi\)。对 \(F(x,y)=\sin(\pi x)+\cos(\pi y)\)，在线段 \((0,-1/2)\) 到 \((1/2,0)\) 上应用定理 2.1.6。函数值增加 \(2\)，于是 \(2=(\pi/2)[\cos(\pi\theta/2)+\sin(\pi(1-\theta)/2)]\)。
+\item 若 \(f\in C^1(\R^2)\) 且 \(f_x=f_y\)，则 \(f(x,y)=g(x+y)\)，可取 \(g(s)=f(s,0)\)。固定 \(s\)，函数 \(y\mapsto f(s-y,y)\) 的导数恒为零。
+\item 若再有 \(f(x,0)>0\) 对所有 \(x\) 成立，则 \(f(x,y)>0\)，由（2）得出。
+\item 对 \(x,y,z>0\)，若 \(F(x,y,z)=f(u,v,w)\)，其中 \(u=\sqrt{yz}, v=\sqrt{xz}, w=\sqrt{xy}\)，则 \(xF_x+yF_y+zF_z=uf_u+vf_v+wf_w\)。因为把 \(x,y,z\) 同时乘 \(t>0\) 时，三个内变量也同时乘 \(t\)，对恒等式关于 \(t\) 在 \(1\) 处求导即可。
+\end{enumerate}
+
+\sourcepage{41}
+\bookitem{例}{2.1.16}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f(x,x^2)=1\) 且 \(f_y(x,y)=x^2+2y\)，则 \(f(x,y)=1+x^2y+y^2-2x^4\)。对固定 \(x\) 沿竖线积分得 \(f=x^2y+y^2+g(x)\)，再代入 \(y=x^2\)。
+\item 若 \(f\in C^1(\R^2)\)、\(f(x,x^2)=1\)、\(f_x(x,x^2)=x\)，则 \(f_y(x,x^2)=-1/2\)。对第一条恒等式求导可得 \(x+2x f_y(x,x^2)=0\)，当 \(x\ne0\) 可约去 \(x\)，在零点用连续性。
+\item 若 \(f\) 可微且 \(f(1,1)=1,\ f_x(1,1)=a,\ f_y(1,1)=b\)，设 \(F_1(x)=f(x,x),\ F_{n+1}(x)=f(x,F_n(x))\)。则 \(F_n(1)=1\)，\(d_n=F_n'(1)\) 满足 \(d_1=a+b,\ d_{n+1}=a+b d_n\)，从而 \(d_n=a\sum_{j=0}^{n-1}b^j+b^n\)。
+\end{enumerate}
