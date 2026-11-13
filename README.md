@@ -20,5 +20,6 @@
 ## 原创数学讲义图谱（ElegantBook 4.7 + TikZ）
 
 - [同济版高等数学 · 100 幅图](projects/tongji-calculus-tikz/README.md)：已自翻译仓库移入，原有 100 幅源码、合订主稿、质检台账及编译工作流一并迁移。
-- [同济版线性代数 · 100 幅图](projects/tongji-linear-algebra-tikz/README.md)：规划六批，目前第 1/6 批 001—017 已录入，后续只在同一工程增量修改。
-- 两套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。
+- [同济版线性代数 · 100 幅图](projects/tongji-linear-algebra-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- [概率论与数理统计 · TikZ 百图](projects/probability-statistics-tikz/README.md)：首批 001—017 已完成。
+- 三套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。
