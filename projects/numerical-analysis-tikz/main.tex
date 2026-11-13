@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=twocol,10pt]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{cxInk}{HTML}{26354B}
+\definecolor{cxTeal}{HTML}{13787F}
+\definecolor{cxCoral}{HTML}{B45342}
+\definecolor{cxMuted}{HTML}{66778A}
+\tikzset{
+  cxOutline/.style={draw=cxInk,line width=.65pt},
+  cxGrid/.style={draw=cxMuted!70,line width=.48pt},
+  cxAxis/.style={draw=cxInk,-{Stealth[length=2.1mm]},line width=.65pt},
+  cxMain/.style={draw=cxTeal,line width=1.08pt,line cap=round},
+  cxGuide/.style={cxGrid,dashed},
+  cxVector/.style={cxMain,-{Stealth[length=2.1mm]}},
+  cxAlt/.style={cxMain,draw=cxCoral}
+}
+\newcommand{\BookTitle}{数值分析·百幅图形讲义}
+\newcommand{\BookSubtitle}{原创 TikZ 图谱 · 完整合订本（001—100）}
+\newcommand{\BookEnglishTitle}{A TikZ Atlas of Numerical Analysis}
+\newcommand{\BookAuthor}{三千弱水}
+\newcommand{\CoverSeed}{20261113}
+\newcommand{\CoverStyle}{2}
+\newcommand{\CoverKicker}{数值分析 · 可视化图谱}
+\title{\BookTitle}
+\subtitle{\BookSubtitle}
+\author{\BookAuthor}
+\date{2026 年 11 月}
+\version{4.7}
+\hypersetup{pdftitle={数值分析·百幅图形讲义},pdfauthor={三千弱水},
+  pdfsubject={数值分析原创 TikZ 讲义图谱}}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\ifnum\value{figure}<100 0\fi\ifnum\value{figure}<10 0\fi\arabic{figure}}
+\renewcommand{\theHfigure}{\arabic{figure}}
+\newcommand{\AtlasFigure}[3]{%
+  \begin{figure}[H]
+    \centering
+    \input{figures/#1.tex}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{../../templates/elegantbook/cover-design.tex}
+\hypersetup{pageanchor=true}
+\frontmatter
+\begingroup
+\small
+\setlength{\cftbeforechapskip}{1pt}
+\tableofcontents
+\endgroup
+\mainmatter
+\chapter{浮点数与误差传播}
+\section{浮点格点与舍入}
+\AtlasFigure{001-binary-float-spacing}{取二进制三位有效数（含前导位），且指数范围覆盖图中区间。区间 $[1,2)$ 内格点间距为 $1/4$，$[2,4)$ 内为 $1/2$。图示相邻规格化数及跨越 $2$ 后的间距变化。}{001-binary-float-spacing}
+\AtlasFigure{002-nearest-rounding-cells}{沿用三位二进制有效数。在图示区间内，$\operatorname{fl}(x)$ 为阶梯函数，两个舍入分界点是 $9/8$ 与 $11/8$。平局取偶时，两个中点分别舍入到 $1$ 与 $3/2$，因为这两个格点的有效数末位是 $0$。}{002-nearest-rounding-cells}
+\clearpage
+\section{消去误差与问题的敏感性}
+\AtlasFigure{003-relative-error-near-zero}{若真值 $x>0$，且近似值 $\widehat x=x+10^{-3}$，则绝对误差恒为 $10^{-3}$，相对误差为 $10^{-3}/x$。图在双对数坐标中比较二者。相对误差在 $x=10^{-3}$ 时恰为 $1$，在 $x=0$ 处无定义。}{003-relative-error-near-zero}
+\AtlasFigure{004-cancellation-stable-rewrite}{当 $x>0$ 很小时，$g(x)=\sqrt{1+x}-1$ 可改写为 $x/(\sqrt{1+x}+1)$。图用十进制四位有效数逐步舍入，$\sqrt{1.0004}$ 舍入到 $1.000$，直接相减得到 $0$，有理化结果为 $2.000\times10^{-4}$。真值约为 $1.9998\times10^{-4}$。}{004-cancellation-stable-rewrite}
+\AtlasFigure{005-reciprocal-condition-number}{对 $f(x)=1/x$（$x>0$），绝对条件数为 $|f'(x)|=x^{-2}$，相对条件数为 $|xf'(x)/f(x)|=1$。图示双对数坐标中的两条直线，交于 $x=1$。}{005-reciprocal-condition-number}
+\chapter{误差阶与数值微分}
+\section{截断误差及收敛斜率}
+\AtlasFigure{006-loglog-convergence-orders}{若 $E(h)=Ch^p$，则 $\log_2E=\log_2 C+p\log_2 h$。图取 $C=1$，比较 $p=1$ 和 $p=2$。步长减半时，误差分别缩为原来的 $1/2$ 和 $1/4$。}{006-loglog-convergence-orders}
+\AtlasFigure{007-forward-centered-difference}{取 $f(x)=e^x$，比较 $x=0$ 处的前向差商 $(e^h-1)/h$ 与中心差商 $(e^h-e^{-h})/(2h)$，并与切线斜率 $1$ 对照。由泰勒展开，误差分别为 $h/2+O(h^2)$ 和 $h^2/6+O(h^4)$。图取 $h=1/2$。}{007-forward-centered-difference}
+\clearpage
+\section{舍入与截断的竞争}
+\AtlasFigure{008-step-size-error-balance}{模型 $E(h)=Ah+B/h$（$A,B>0$）描述前向差分中截断项与舍入项的量级竞争。图取 $A=1$、$B=10^{-8}$，在双对数坐标上画出两项及其和。最小值在 $h=10^{-4}$ 取得，此时两项相等。}{008-step-size-error-balance}
+\AtlasFigure{009-richardson-extrapolation-cancellation}{令 $D(h)=(e^h-1)/h$。由 $D(h)=1+h/2+h^2/6+O(h^3)$ 得 $R(h)=2D(h/2)-D(h)=1-h^2/12+O(h^3)$。图在 $h=2^{-n}$、$n=1,\ldots,5$ 上比较两种绝对误差。}{009-richardson-extrapolation-cancellation}
+\chapter{有区间保护的求根法}
+\section{二分法与误差上界}
+\AtlasFigure{010-bisection-sign-brackets}{对 $f(x)=x^2-2$，从 $[1,2]$ 开始。因为 $f(3/2)=1/4>0$，第一轮保留 $[1,3/2]$。再因 $f(5/4)=-7/16<0$，第二轮保留 $[5/4,3/2]$。竖虚线标出 $\sqrt2$。}{010-bisection-sign-brackets}
+\AtlasFigure{011-bisection-error-bound}{设初始区间长为 $1$，$m_n$ 是完成 $n$ 次二分后的区间中点，则 $|m_n-\alpha|\le 2^{-n-1}$。图取 $f(x)=x^2-2$、初区间 $[1,2]$，将实际误差与该上界画在同一对数坐标中。}{011-bisection-error-bound}
+\clearpage
+\section{弦线交点与区间保护}
+\AtlasFigure{012-false-position-chord}{从 $a=1,b=2$ 求 $x^2-2=0$。连接两端函数值，弦线为 $y=3x-4$，与横轴交于 $c=4/3$。因为 $f(c)=-2/9<0$，下一轮使用 $[c,b]$。}{012-false-position-chord}
+\chapter{开放型求根迭代}
+\section{牛顿法与割线法}
+\AtlasFigure{013-newton-tangent-step}{对 $f(x)=x^2-2$，从 $x_0=2$ 作切线 $y=4x-6$，得 $x_1=x_0-f(x_0)/f'(x_0)=3/2$。图以竖线表示从交点 $x_1$ 回到原曲线的下一次取值。}{013-newton-tangent-step}
+\AtlasFigure{014-secant-two-point-step}{对 $f(x)=x^2-2$，取 $x_0=2,x_1=3/2$。割线斜率是 $7/2$，与横轴交于 $x_2=10/7$。两起点的函数值同为正，这一步依旧有定义。}{014-secant-two-point-step}
+\clearpage
+\section{重根与不动点稳定性}
+\AtlasFigure{015-newton-multiple-root-correction}{对 $f(x)=(x-1)^3$，普通牛顿步为 $x_{n+1}=1+\frac23(x_n-1)$，误差按 $2/3$ 线性缩小。若已知重数为 $3$，改用 $x_{n+1}=x_n-3f(x_n)/f'(x_n)$，任意 $x_0\ne1$ 一步到根。图从 $x_0=2$ 开始，红线在收敛后保持在零误差。}{015-newton-multiple-root-correction}
+\AtlasFigure{016-fixed-point-cobweb-attract-repel}{比较 $g(x)=x/2$ 与 $g(x)=1.3x$，它们都以 $0$ 为不动点。取 $x_0=0.35$，左图迭代趋于 $0$，右图迭代逐步远离 $0$。红色蛛网从 $x_0$ 出发，竖向到 $y=g(x)$ 后水平回到 $y=x$。}{016-fixed-point-cobweb-attract-repel}
+\AtlasFigure{017-fixed-point-negative-slope}{取 $g(x)=-0.6x$，$x_0=1$。迭代 $x_n=(-0.6)^n$ 在 $0$ 两侧交替，绝对误差每步乘以 $0.6$。图展示前六次更新，并以虚线连接两侧包络的离散值。}{017-fixed-point-negative-slope}
+\chapter{多项式插值的构造}
+\section{节点条件与拉格朗日基}
+\AtlasFigure{018-polynomial-interpolant-through-nodes}{取节点 $(0,1),(1,2),(2,5)$。次数不超过 $2$ 的插值多项式是 $p_2(x)=1+x^2$。图同时画出 $p_2(x)+x(x-1)(x-2)$，它也经过这三个节点。唯一性成立于次数不超过 $2$ 的多项式空间。}{018-polynomial-interpolant-through-nodes}
+\AtlasFigure{019-lagrange-cardinal-basis}{对 $x_0=0,x_1=1,x_2=2$，基函数为 $\ell_0=(x-1)(x-2)/2$、$\ell_1=x(2-x)$、$\ell_2=x(x-1)/2$。它们满足 $\ell_j(x_i)=\delta_{ij}$，因此 $p_2(x)=\sum_{j=0}^2y_j\ell_j(x)$ 自动满足三个节点条件。}{019-lagrange-cardinal-basis}
+\clearpage
+\section{牛顿形式与差商}
+\AtlasFigure{020-newton-nested-interpolation}{数据 $(0,1),(1,2),(2,5)$ 给出 $p_1(x)=1+x$ 和 $p_2(x)=1+x+x(x-1)$。新增项 $x(x-1)$ 在旧节点为零，并把 $x=2$ 处的值从 $3$ 改为 $5$。}{020-newton-nested-interpolation}
+\AtlasFigure{021-divided-difference-triangle}{图列出节点 $0,1,3$ 上 $f(x)=x^2$ 的差商。相邻一阶差商是 $1,4$，二阶差商是 $(4-1)/(3-0)=1$。按左上方数据 $0,1,1$ 写成 $p_2(x)=0+x+x(x-1)=x^2$。}{021-divided-difference-triangle}
+\AtlasFigure{022-barycentric-evaluation}{取节点 $0,1,2$、数据 $1,2,5$，重心权重可取 $(1,-2,1)$。对非节点 $x$，有 $p_2(x)=\bigl[\sum_j w_jy_j/(x-x_j)\bigr]/\bigl[\sum_j w_j/(x-x_j)\bigr]$。图示在 $x=1/2$ 得 $5/4$。恰在节点处直接返回对应数据。}{022-barycentric-evaluation}
+\chapter{插值误差与节点选择}
+\section{节点积与等距插值振荡}
+\AtlasFigure{023-remainder-nodal-product}{在节点 $-1,0,1$ 上插值 $f(x)=x^3$，得 $p_2(x)=x$。误差恰为 $x(x^2-1)$。这也是一般余项 $f^{(3)}(\xi)(x+1)x(x-1)/3!$ 在本例中的结果。}{023-remainder-nodal-product}
+\AtlasFigure{024-runge-equispaced-degree-ten}{对龙格函数 $f(x)=1/(1+25x^2)$，在 $[-1,1]$ 取 11 个等距节点，构造次数至多 $10$ 的插值多项式。圆点标出节点。即使节点处完全吻合，靠近端点的区间仍可出现大幅偏差。}{024-runge-equispaced-degree-ten}
+\clearpage
+\section{切比雪夫节点与扰动放大}
+\AtlasFigure{025-chebyshev-node-clustering}{取 $x_j=\cos[(2j+1)\pi/22]$（$j=0,\ldots,10$）。上、下两行分别给出这 11 个切比雪夫根节点与 11 个等距节点。切比雪夫根节点向两端加密，且最外侧节点位于区间内部。}{025-chebyshev-node-clustering}
+\AtlasFigure{026-runge-node-error-comparison}{沿用同一个龙格函数和 11 个节点，比较两种插值的点态误差 $|f(x)-p_{10}(x)|$。在 4001 点均匀网格上，等距节点的最大取样误差约为 $1.92$，切比雪夫根节点约为 $0.109$。}{026-runge-node-error-comparison}
+\AtlasFigure{027-lebesgue-perturbation-amplification}{若每个数据误差满足 $|\delta y_j|\le\varepsilon$，则固定 $x$ 处的最坏插值误差为 $\varepsilon\Lambda(x)$，其中 $\Lambda(x)=\sum_j|\ell_j(x)|$。图用对数纵轴比较上述两组 11 节点。各自的节点上都有 $\Lambda=1$。}{027-lebesgue-perturbation-amplification}
+\chapter{分段插值与三次样条}
+\section{局部性与光滑拼接}
+\AtlasFigure{028-piecewise-linear-locality}{五个节点的横坐标为 $0,1,2,3,4$。只把 $x=2$ 处的值从 $0.55$ 改为 $1.18$，则两条折线只在 $[1,3]$ 内的相邻两段可能不同。差值为 $0.63$ 倍的帽函数 $\max(1-|x-2|,0)$。}{028-piecewise-linear-locality}
+\AtlasFigure{029-piecewise-linear-error-bound}{对 $f(x)=x^2$，在均匀网格的一个小区间 $[a,a+h]$ 上，线性插值 $I_hf$ 满足 $I_hf-f=(x-a)(a+h-x)$。图取 $a=0,h=1$，最大误差为 $h^2/4$，在中点取得。}{029-piecewise-linear-error-bound}
+\AtlasFigure{030-cubic-hermite-endpoint-slopes}{在 $[0,1]$ 上取 $p(0)=0,p(1)=1,p'(0)=1,p'(1)=0$。满足四个条件的三次多项式为 $p(x)=x+x^2-x^3$。虚线表示两端切线，右端切线水平。}{030-cubic-hermite-endpoint-slopes}
+\clearpage
+\section{端点条件、连续性与保形}
+\AtlasFigure{031-natural-clamped-spline-boundaries}{在 $(0,0),(1,1),(2,0)$ 上构造两条三次样条。自然样条取 $S''(0)=S''(2)=0$，夹持样条取 $S'(0)=S'(2)=0$。两条曲线均通过同一组节点。}{031-natural-clamped-spline-boundaries}
+\AtlasFigure{032-natural-spline-continuous-curvature}{对上图的自然样条，$S''(x)=-3x$（$0\le x\le1$），$S''(x)=3(x-2)$（$1\le x\le2$）。二阶导数在中间节点连续并取 $-3$，两端均为零。}{032-natural-spline-continuous-curvature}
+\AtlasFigure{033-pchip-plateau-shape-preservation}{对非减数据 $(0,0),(1,1),(2,1),(3,2)$，保形分段三次插值 PCHIP 在 $[1,2]$ 恰等于 $1$。对同一组数据，自然三次样条在平台区间的一部分高于 $1$，另一部分低于 $1$。右图放大平台区间，虚线标出平台高度。}{033-pchip-plateau-shape-preservation}
+\AtlasFigure{034-periodic-spline-endpoint-matching}{在 $x=0,\pi/2,\pi,3\pi/2,2\pi$ 处给出数据 $0,1,0,-1,0$。周期三次样条满足 $S^{(j)}(0)=S^{(j)}(2\pi)$（$j=0,1,2$）。图将同一周期在两端短距离延展，以显示拼接处。}{034-periodic-spline-endpoint-matching}
+\chapter{最小二乘与正交逼近}
+\section{残差、目标函数与加权}
+\AtlasFigure{035-linear-least-squares-residuals}{对数据 $(0,1),(1,2),(2,2),(3,4)$，最小化 $\sum_i(y_i-b-ax_i)^2$ 得 $\widehat y=0.9+0.9x$。图中红色线段表示带符号残差的长度，分别对应 $0.1,0.2,-0.7,0.4$。残差平方和为 $0.70$。}{035-linear-least-squares-residuals}
+\AtlasFigure{036-least-squares-objective-contours}{沿用上图数据，取横轴为斜率 $a$、纵轴为截距 $b$。令 $\alpha=a-0.9,\beta=b-0.9$，则 $J(a,b)=0.70+5\alpha^2+4(\beta+\tfrac32\alpha)^2$。图画出 $J-0.70=0.2,0.6,1.2$ 的等值线。}{036-least-squares-objective-contours}
+\AtlasFigure{037-weighted-least-squares-mean}{以常数 $c$ 拟合观测 $1,2,6$。等权时最优常数为 $3$，权重取 $1,1,4$ 时为 $4.5$。图以两条水平线标出结果。一般地，正权重下 $\sum_iw_i(y_i-c)^2$ 的最小点是加权平均。}{037-weighted-least-squares-mean}
+\clearpage
+\section{残差正交与函数空间投影}
+\AtlasFigure{038-least-squares-geometric-projection}{图以 $\mathbb R^2$ 中直线 $L=\operatorname{span}\{(2,1)\}$ 示意列空间。取 $\boldsymbol b=(1,3)$，正交投影为 $\widehat{\boldsymbol b}=(2,1)$，残差 $\boldsymbol r=(-1,2)$ 与 $L$ 垂直。一般满列秩情形满足 $A^\mathsf{T}(\boldsymbol b-A\widehat{\boldsymbol x})=0$。}{038-least-squares-geometric-projection}
+\AtlasFigure{039-legendre-projection-cubic}{在 $[-1,1]$ 上用次数至多 $1$ 的多项式逼近 $f(x)=x^3$，使 $\int_{-1}^{1}(f-p)^2dx$ 最小。由正交条件得 $p(x)=3x/5$，故残差为 $2P_3(x)/5$，其中 $P_3(x)=(5x^3-3x)/2$。}{039-legendre-projection-cubic}
+\AtlasFigure{040-orthogonal-expansion-energy}{取 $f=P_0+P_1+P_2$，其中 $P_j$ 为勒让德多项式。用前 $m+1$ 项投影，$m=0,1,2$ 时的平方误差依次为 $16/15,2/5,0$。图中分块分别表示被舍去的 $P_1$、$P_2$ 的平方范数。}{040-orthogonal-expansion-energy}
+\chapter{基本求积公式与收敛}
+\section{从面积模型到代数精度}
+\AtlasFigure{041-midpoint-trapezoid-convexity}{对 $f(x)=x^2$ 在 $[0,1]$ 求积，真值为 $1/3$。中点公式给出 $1/4$，梯形公式给出 $1/2$。图中的水平线与斜线分别是这两种面积模型的上边界。}{041-midpoint-trapezoid-convexity}
+\AtlasFigure{042-composite-trapezoid-panel-areas}{在 $[0,2]$ 上以 $h=1/2$ 求积 $f(x)=1/(1+x^2)$。复合梯形使用五个节点，端点各取半权，内部节点取全权。图用虚线标出分段边界。}{042-composite-trapezoid-panel-areas}
+\AtlasFigure{043-simpson-cubic-cancellation}{对 $f(x)=x^3$ 在 $[0,1]$ 上取节点 $0,1/2,1$，二次插值为 $p(x)=(3x^2-x)/2$。两条曲线不同，但 $f-p=x(x-\tfrac12)(x-1)$ 关于中点反对称，故辛普森公式的值与真积分同为 $1/4$。}{043-simpson-cubic-cancellation}
+\clearpage
+\section{误差阶、外推与单项式检验}
+\AtlasFigure{044-quadrature-convergence-log2}{对 $\int_0^1 e^x\,dx$，以 $h=2^{-k}$ 划分粗网格，比较复合梯形、复合中点及每段使用端点和中点的复合辛普森公式。图示 $k=1,\ldots,6$ 的 $\log_2$ 绝对误差。进入渐近区后，$k$ 每增一，二阶法约下降 $2$，四阶法约下降 $4$。}{044-quadrature-convergence-log2}
+\AtlasFigure{045-romberg-cancels-leading-order}{对 $\int_0^1 x^2dx$，$T(h)=1/3+h^2/6$。图画出 $h=1,1/2$ 的两个点，横轴为 $h^2$。直线外推至 $h^2=0$ 得 $1/3$，即 $(4T(1/2)-T(1))/3$。}{045-romberg-cancels-leading-order}
+\AtlasFigure{046-quadrature-degree-of-exactness}{逐项检验 $x^m$ 在 $[0,1]$ 的积分。图画出中点、梯形和辛普森公式的有符号误差 $Q_m-1/(m+1)$。中点和梯形的代数精度为 $1$，辛普森的代数精度为 $3$。}{046-quadrature-degree-of-exactness}
+\chapter{高斯求积与自适应积分}
+\section{求积节点、权重与区间映射}
+\AtlasFigure{047-gauss-legendre-two-node-exactness}{二点高斯–勒让德公式在 $[-1,1]$ 的节点为 $\pm1/\sqrt3$，两个权重均为 $1$。图用 $f(x)=x^2$ 示意，两个取样值均为 $1/3$，其加权和 $2/3$ 等于真积分。}{047-gauss-legendre-two-node-exactness}
+\AtlasFigure{048-gauss-affine-interval-map}{将二点高斯公式从 $[-1,1]$ 映到 $[2,6]$，令 $x=4+2t$。节点变为 $4\pm2/\sqrt3$，权重由 $1,1$ 变为 $2,2$。图中两条数轴按各自的单位标定。}{048-gauss-affine-interval-map}
+\clearpage
+\section{误差估计与局部加密}
+\AtlasFigure{049-adaptive-simpson-local-refinement}{对 $f(x)=1/[1+400(x-0.68)^2]$ 在 $[0,1]$ 做自适应辛普森求积。每次比较单段公式与等分后两段之和。初始容差参数取 $10^{-5}$，分裂时将局部容差平分。下方短竖线标出最终区间端点。}{049-adaptive-simpson-local-refinement}
+\AtlasFigure{050-simpson-richardson-error-estimator}{对 $\int_0^1x^4dx$，单段辛普森值为 $5/24$，等分后两段之和为 $77/384$。真值为 $1/5$。两次误差恰成 $16:1$，故细分误差为 $(S_{\mathrm{coarse}}-S_{\mathrm{fine}})/15=1/1920$。}{050-simpson-richardson-error-estimator}
+\AtlasFigure{051-adaptive-simpson-local-budget}{从容差参数 $\varepsilon$ 出发。若某区间的误差估计超过其局部预算，则二分并各分得一半。图中左支直接接受，右支继续分裂，最终三个叶区间的预算和仍为 $\varepsilon$。预算控制的是各段误差估计的总量。}{051-adaptive-simpson-local-budget}
+\chapter{线性方程组与直接消元}
+\section{方程的几何与主元选择}
+\AtlasFigure{052-near-parallel-linear-system}{比较方程组 $x+y=1,\ x+1.05y=b$ 在 $b=1$ 与 $b=1.05$ 时的解。第二条直线平移很小，交点却从 $(1,0)$ 移到 $(0,1)$。消去 $x$ 后得到 $0.05y=b-1$。}{052-near-parallel-linear-system}
+\AtlasFigure{053-gaussian-elimination-row-operation}{在增广矩阵中，将第 2 行减去第 1 行的两倍，得到上三角系统。原方程组为 $2x+y=3,\ 4x+3y=7$。图用竖线分隔系数和右端。}{053-gaussian-elimination-row-operation}
+\AtlasFigure{054-partial-pivoting-rounding}{对 $10^{-4}x+y=1,\ x+y=2$，使用十进制三位有效数、每步就近舍入。不换行时消元乘数为 $10^4$，回代得到 $(0,1)$。先交换两行时乘数为 $10^{-4}$，结果为 $(1,1)$。图示两条计算路径。}{054-partial-pivoting-rounding}
+\clearpage
+\section{三角分解、回代与正定性}
+\AtlasFigure{055-lu-factors-triangular-solves}{图 053 的消元例中的矩阵满足 $A=LU$。$L$ 的下三角项 $2$ 记录消元乘数。对右端 $(3,7)^\mathsf T$，先解 $Lz=b$ 得 $z=(3,1)^\mathsf T$，再解 $Ux=z$ 得 $x=(1,1)^\mathsf T$。}{055-lu-factors-triangular-solves}
+\AtlasFigure{056-cholesky-triangular-square-root}{对 $A=\left(\begin{smallmatrix}4&2\\2&3\end{smallmatrix}\right)$，首个对角元为正且行列式为 $8>0$。其 Cholesky 分解为 $A=LL^\mathsf T$，其中 $L_{11}=2,L_{21}=1,L_{22}=\sqrt2$。}{056-cholesky-triangular-square-root}
+\AtlasFigure{057-qr-orthogonal-columns}{取 $a_1=(3,1)^\mathsf T$、$a_2=(1,2)^\mathsf T$。$a_2$ 在 $a_1$ 方向上的投影是 $(3/2,1/2)^\mathsf T$，余量为 $(-1/2,3/2)^\mathsf T$。将 $a_1$ 与余量分别归一化即得到 $Q$ 的两列。}{057-qr-orthogonal-columns}
+\chapter{稀疏结构与误差度量}
+\section{稀疏消元与存储}
+\AtlasFigure{058-sparse-elimination-fill-in}{对角元取 $5$，星形图的每条边对应对称非零元 $-1$，其余非对角元为零。消去中心变量 $1$ 后，任意两个不同叶节点间产生新的非零元 $-1/5$。右图用红边标出新增耦合。}{058-sparse-elimination-fill-in}
+\AtlasFigure{059-tridiagonal-band-storage}{图示 $7\times7$ 三对角矩阵的非零位置。对一般 $n\times n$ 三对角矩阵（$n\ge2$），三条对角线最多含 $3n-2$ 个非零元。若各步主元非零，无换行消元只需沿次对角线逐项更新。}{059-tridiagonal-band-storage}
+\clearpage
+\section{残差、误差与条件数}
+\AtlasFigure{060-small-residual-large-solution-error}{取 $A=\operatorname{diag}(1,10^{-3})$、$b=(1,0)^\mathsf T$，真解为 $(1,0)^\mathsf T$。近似解 $(1,1)^\mathsf T$ 的相对二范数误差为 $1$，相对残差为 $10^{-3}$。此例恰好达到条件数上界。}{060-small-residual-large-solution-error}
+\AtlasFigure{061-linear-system-backward-error}{取 $A=\operatorname{diag}(1,10^{-3})$、$b=(1,0)^\mathsf T$ 和 $\widehat x=(1,1)^\mathsf T$。只允许改动右端时，唯一的改动为 $\Delta b=A\widehat x-b=(0,10^{-3})^\mathsf T$，相对二范数后向误差为 $10^{-3}$。图将第二坐标放大。}{061-linear-system-backward-error}
+\chapter{定常迭代与共轭梯度}
+\section{分量更新、谱半径与松弛}
+\AtlasFigure{062-jacobi-gauss-seidel-first-step}{对 $4x+y=5,\ x+3y=4$，从 $(0,0)$ 出发。雅可比第一步得到 $(5/4,4/3)$。高斯–赛德尔先算 $x_1=5/4$，再用它计算 $y_1=11/12$。真解为 $(1,1)$。}{062-jacobi-gauss-seidel-first-step}
+\AtlasFigure{063-stationary-iteration-spectral-radius}{定常迭代的误差满足 $e_{k+1}=Be_k$。对任意初始误差都收敛到零当且仅当 $\rho(B)<1$。上图系统的雅可比特征值为 $\pm1/\sqrt{12}$，高斯–赛德尔特征值为 $0,1/12$。图示单位圆和两组特征值。}{063-stationary-iteration-spectral-radius}
+\AtlasFigure{064-sor-relaxation-spectral-radius}{对上述 $2\times2$ 系统，比较 SOR 的 $\rho(B_\omega)$。$\omega=1$ 对应高斯–赛德尔，谱半径为 $1/12$。图中最小值在 $\omega_\star=2/(1+\sqrt{11/12})\approx1.022$，该点的谱半径为 $\omega_\star-1$。}{064-sor-relaxation-spectral-radius}
+\clearpage
+\section{能量、收敛曲线与预条件}
+\AtlasFigure{065-spd-quadratic-energy-contours}{对称正定时，$Ax=b$ 是 $J(x)=\tfrac12x^\mathsf TAx-b^\mathsf Tx$ 的唯一最小点。图取 $A=\left(\begin{smallmatrix}4&1\\1&2\end{smallmatrix}\right)$、$b=0$，画出能量 $1/2,1,2$ 的等值线。}{065-spd-quadratic-energy-contours}
+\AtlasFigure{066-jacobi-gauss-seidel-error-history}{对 $4x+y=5,\ x+3y=4$，从零初值比较 $\log_{10}\|x_k-x_\star\|_2$。图中高斯–赛德尔在第一步后每步缩小为 $1/12$。雅可比满足 $B_J^2=I/12$，每两步缩小为 $1/12$。}{066-jacobi-gauss-seidel-error-history}
+\AtlasFigure{067-conjugate-gradient-two-steps}{取 $A=\left(\begin{smallmatrix}4&1\\1&2\end{smallmatrix}\right)$、$b=(1,2)^\mathsf T$。精确算术下，从 $x^{(0)}=0$ 出发，共轭梯度先到 $x^{(1)}=(5/16,5/8)^\mathsf T$，再到 $x^{(2)}=(0,1)^\mathsf T$。两步位移满足 $d_0^\mathsf T A d_1=0$。}{067-conjugate-gradient-two-steps}
+\AtlasFigure{068-diagonal-preconditioning-energy}{取 $A=\left(\begin{smallmatrix}4&1\\1&25\end{smallmatrix}\right)$、$M=\operatorname{diag}(4,25)$。令 $x=M^{-1/2}z$、$B=M^{-1/2}AM^{-1/2}$，$B$ 的对角元为 $1$，非对角元为 $0.1$。左右分别画出 $x^\mathsf TAx=1$ 与 $z^\mathsf TBz=1$，使用相同坐标比例。}{068-diagonal-preconditioning-energy}
+\chapter{特征值的迭代计算}
+\section{方向迭代与瑞利商}
+\AtlasFigure{069-power-iteration-direction}{取 $A=\operatorname{diag}(3,1)$，从 $(1,1)^\mathsf T$ 的方向开始。每步乘 $A$ 并归一化，得到 $q_k=(3^k,1)^\mathsf T/\sqrt{9^k+1}$。图画出 $k=0,1,2,3$ 的单位向量，斜率每步缩小为原来的 $1/3$。}{069-power-iteration-direction}
+\AtlasFigure{070-rayleigh-quotient-angle-error}{仍取 $A=\operatorname{diag}(3,1)$，设 $q=(\cos\theta,\sin\theta)^\mathsf T$。瑞利商为 $\rho(q)=q^\mathsf TAq=3-2\sin^2\theta$。图将 $3-\rho(q)$ 与 $2\theta^2$ 对照，$\theta$ 以弧度计。}{070-rayleigh-quotient-angle-error}
+\AtlasFigure{071-power-angle-log-convergence}{沿用图 069 的矩阵和初向量。方向误差用 $\tan\theta_k$ 表示，恰为 $3^{-k}$。瑞利商误差为 $2/(9^k+1)$。图画出两者的 $\log_{10}$ 值，渐近斜率分别为 $-\log_{10}3$ 与 $-2\log_{10}3$。}{071-power-angle-log-convergence}
+\clearpage
+\section{移位反迭代与 QR 步}
+\AtlasFigure{072-shifted-inverse-selects-eigenvalue}{取 $A=\operatorname{diag}(1,4,7)$，移位 $\mu=3.5$。$(A-\mu I)^{-1}$ 的特征值依次为 $-2/5,2,2/7$。图画其模，第二个方向的模最大。若初向量在该方向有非零分量，归一化反迭代趋向该特征方向。}{072-shifted-inverse-selects-eigenvalue}
+\AtlasFigure{073-qr-similarity-off-diagonal}{取 $A_0=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$。每步作 $A_k=Q_kR_k$，令 $A_{k+1}=R_kQ_k=Q_k^\mathsf TA_kQ_k$，故谱始终为 $\{1,3\}$。图画出下三角元的绝对值，第一步由 $1$ 变为 $3/5$。}{073-qr-similarity-off-diagonal}
+\AtlasFigure{074-hessenberg-qr-reduction}{一般方阵可通过正交相似变换化为上 Hessenberg 矩阵 $H$，其中 $i>j+1$ 时 $h_{ij}=0$。图对比满矩阵的候选非零位置与约化后的结构。正交相似保持特征值，随后可利用该结构执行 QR 步。}{074-hessenberg-qr-reduction}
+\chapter{谱的位置与特征值敏感性}
+\section{圆盘定位与对称扰动}
+\AtlasFigure{075-gershgorin-disjoint-complex-disks}{取 $A=\left(\begin{smallmatrix}1&0.6&0\\-0.4&1&0\\0&0&3\end{smallmatrix}\right)$。按盖尔圆盘定理，行圆盘的中心为 $1$、半径为 $0.6$ 和 $0.4$ 的两个圆盘，第三个圆盘退化为点 $3$。特征值为 $1\pm i\sqrt{0.24}$ 与 $3$。左侧连通分量含两个特征值。}{075-gershgorin-disjoint-complex-disks}
+\AtlasFigure{076-weyl-symmetric-perturbation}{设 $A=\operatorname{diag}(1,3)$，$E(t)=\left(\begin{smallmatrix}0&t\\t&0\end{smallmatrix}\right)$，$0\le t\le1$。由于 $\|E(t)\|_2=t$，韦伊不等式给出 $|\lambda_j(A+E)-\lambda_j(A)|\le t$。两条实线为精确特征值，虚线为对应边界。}{076-weyl-symmetric-perturbation}
+\clearpage
+\section{非正规矩阵的谱扰动}
+\AtlasFigure{077-jordan-square-root-perturbation}{取 $A=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$，在左下角加入 $\varepsilon>0$。原来两个特征值都为 $0$，扰动后为 $\pm\sqrt\varepsilon$，而 $\|E\|_2=\varepsilon$。图比较正特征值的位移与扰动范数。}{077-jordan-square-root-perturbation}
+\AtlasFigure{078-bauer-fike-nonnormal-bound}{取 $A=\left(\begin{smallmatrix}1&3\\0&3\end{smallmatrix}\right)$，在左下角加入 $t\in[0,0.3]$。两个特征值为 $2\pm\sqrt{1+3t}$。取单位列特征向量组成 $V$，Bauer–Fike 定理给出到原谱的距离不超过 $\kappa_2(V)t$。图比较实际距离和上界。}{078-bauer-fike-nonnormal-bound}
+\chapter{奇异值分解与近似}
+\section{几何、尺度与条件数}
+\AtlasFigure{079-svd-unit-circle-to-ellipse}{取 $A=U\operatorname{diag}(2,0.7)$，其中 $U=\left(\begin{smallmatrix}0.8&-0.6\\0.6&0.8\end{smallmatrix}\right)$。单位圆在 $A$ 下变为椭圆，半轴长为 $2,0.7$，方向为 $U$ 的两列。虚线为原单位圆。}{079-svd-unit-circle-to-ellipse}
+\AtlasFigure{080-singular-values-directional-gain}{沿用图 079 的矩阵。对 $v=(\cos\theta,\sin\theta)^\mathsf T$，有 $\|Av\|_2=\sqrt{4\cos^2\theta+0.49\sin^2\theta}$。图示 $0\le\theta\le\pi$ 上的伸缩倍数。最大值为 $2$，最小值为 $0.7$，条件数为 $20/7$。}{080-singular-values-directional-gain}
+\AtlasFigure{081-small-singular-value-inverse-gain}{设 $A=\operatorname{diag}(2,0.1)$。右端扰动 $(0,10^{-2})^\mathsf T$ 导致解扰动 $(0,10^{-1})^\mathsf T$。上图画右端扰动，下图画解扰动。两条数轴共用比例，放大倍数为 $1/\sigma_{\min}=10$。}{081-small-singular-value-inverse-gain}
+\clearpage
+\section{低秩逼近、秩判定与截断}
+\AtlasFigure{082-svd-truncation-two-norms}{设奇异值依次为 $5,2,1,0.2$。保留前 $r$ 项得到最佳秩至多 $r$ 近似 $A_r$。图比较谱范数误差 $\sigma_{r+1}$ 与 Frobenius 范数误差 $\sqrt{\sum_{j>r}\sigma_j^2}$，$r=4$ 时两者均为零。}{082-svd-truncation-two-norms}
+\AtlasFigure{083-numerical-rank-threshold}{图示奇异值 $10,3,1,0.09,0.01,0.001$。定义阈值 $\tau$ 下的数值秩为 $\#\{j:\sigma_j>\tau\}$。当 $\tau=0.1$ 时得 $3$，当 $\tau=0.005$ 时得 $5$。纵轴为常用对数。}{083-numerical-rank-threshold}
+\AtlasFigure{084-truncated-svd-noise-amplification}{取 $A=\operatorname{diag}(1,0.01)$，真解 $(1,0)^\mathsf T$。含噪右端 $(1,\delta)^\mathsf T$ 直接求逆得到 $(1,100\delta)^\mathsf T$。取阈值 $0.05$ 的截断 SVD 得 $(1,0)^\mathsf T$。图比较两种解误差。}{084-truncated-svd-noise-amplification}
+\chapter{初值问题与单步法}
+\section{斜率场、欧拉步与中点斜率}
+\AtlasFigure{085-ivp-slope-field-unique-solution}{图示 $y'=y$ 的斜率场。两条曲线分别从 $y(0)=1$ 与 $y(0)=1/2$ 出发，解为 $e^t$ 与 $e^t/2$。同一点处的短线段和解曲线切线应具有相同斜率。}{085-ivp-slope-field-unique-solution}
+\AtlasFigure{086-forward-euler-tangent-polygon}{对 $y'=y,\ y(0)=1$，显式欧拉更新为 $y_{n+1}=y_n+hy_n$。取 $h=1/4$，四步后的值为 $(5/4)^4=625/256$。折线每一段的斜率等于该段左端的数值解。}{086-forward-euler-tangent-polygon}
+\AtlasFigure{087-explicit-midpoint-slope-transfer}{对 $y'=y,\ y(0)=1$ 取 $h=1$。先用起点斜率 $1$ 预测中点值 $3/2$，再用中点斜率 $3/2$ 从起点推进整步，得到 $y_1=5/2$。灰虚线给出精确解。}{087-explicit-midpoint-slope-transfer}
+\clearpage
+\section{四阶 Runge–Kutta 与误差传播}
+\AtlasFigure{088-rk4-stage-weights}{对 $y'=y,\ y(0)=1$ 取 $h=1$。经典 RK4 的四个斜率为 $1,3/2,7/4,11/4$，取样时刻依次为 $0,1/2,1/2,1$。按权重 $1,2,2,1$ 加权并除以 $6$ 后乘步长，得到 $y_1=65/24$。}{088-rk4-stage-weights}
+\AtlasFigure{089-ivp-global-convergence-orders}{对 $y'=y,\ y(0)=1$ 积分至 $t=1$，令 $h=2^{-k}$。图比较显式欧拉、显式中点和经典 RK4 的终点绝对误差。步长减半后，进入渐近区的误差比依次趋于 $1/2,1/4,1/16$。}{089-ivp-global-convergence-orders}
+\AtlasFigure{090-local-defect-global-error}{对 $y'=y$ 取显式欧拉法、$h=0.2$。局部一步缺陷由精确值 $e^{t_{n-1}}$ 出发，大小为 $d_n=e^{t_{n-1}}(e^h-1-h)$。全局误差从初值连续迭代，满足 $e_n=(1+h)e_{n-1}+d_n$、$e_0=0$。}{090-local-defect-global-error}
+\chapter{多步法与绝对稳定性}
+\section{历史信息与零稳定性}
+\AtlasFigure{091-adams-bashforth-slope-extrapolation}{设 $f_{n-1}=1,\ f_n=2$。以 $s=(t-t_n)/h$ 为横轴，线性斜率外推为 $2+s$。在 $s\in[0,1]$ 上积分，再乘 $h$，得到更新量 $h(3f_n-f_{n-1})/2=5h/2$。}{091-adams-bashforth-slope-extrapolation}
+\AtlasFigure{092-zero-stability-parasitic-alternation}{对 $y'=0$，中心两步格式给出 $y_{n+2}=y_n$。若起始误差为 $e_0=0,e_1=\varepsilon$，则偶步误差为零，奇步为 $\varepsilon$。特征多项式 $\xi^2-1$ 的两个根 $\pm1$ 都是单根，因此该例满足零稳定性的根条件。}{092-zero-stability-parasitic-alternation}
+\clearpage
+\section{绝对稳定域与刚性衰减}
+\AtlasFigure{093-euler-stability-disks}{对测试方程 $y'=\lambda y$，记 $z=h\lambda$，以 $|R(z)|\le1$ 定义稳定域。显式欧拉的 $R=1+z$，稳定域是 $|z+1|\le1$。隐式欧拉的 $R=(1-z)^{-1}$，稳定域是 $|z-1|\ge1$。图以箭头标明隐式欧拉取圆外。}{093-euler-stability-disks}
+\AtlasFigure{094-rk4-stability-region}{经典 RK4 的放大函数是 $R(z)=1+z+z^2/2+z^3/6+z^4/24$。着色区域是 $|R(z)|\le1$，虚线对照显式欧拉边界。沿负实轴可稳定到 $z\approx-2.7853$，沿虚轴可稳定到 $\pm2\sqrt2\,i$。}{094-rk4-stability-region}
+\AtlasFigure{095-stiff-test-equation-euler}{取 $y'=-100y,\ y(0)=1$、$h=0.03$。精确解快速衰减。显式欧拉放大因子为 $-2$，数值解交替增长。隐式欧拉放大因子为 $1/4$，数值解衰减。此图以标量快模态演示稳定性限制。}{095-stiff-test-equation-euler}
+\chapter{刚性、步长控制与长时间积分}
+\section{隐式阻尼与步长估计}
+\AtlasFigure{096-a-stable-l-stable-damping}{沿负实轴令 $z=-s$。隐式欧拉与隐式梯形法都具有 A 稳定性。前者的 $|R(-s)|=1/(1+s)$ 趋于零，具有 L 稳定性。后者的 $|R(-s)|=|(1-s/2)/(1+s/2)|$ 在 $s=2$ 为零，随后趋于 $1$。}{096-a-stable-l-stable-damping}
+\AtlasFigure{097-step-doubling-local-error}{对 $y'=y,\ y(0)=1$，用显式欧拉推进长度 $h$。一步得 $y_{\rm c}=1+h$，两半步得 $y_{\rm f}=(1+h/2)^2$。细结果的局部误差主项为 $h^2/4$，与 $y_{\rm f}-y_{\rm c}$ 相同。图对照精确局部误差和估计值。}{097-step-doubling-local-error}
+\AtlasFigure{098-two-timescale-stiff-system}{取 $u'=-u,\ v'=-100v$，初值均为 $1$。精确快模态在 $t=0.1$ 已降至 $e^{-10}$，慢模态仍为 $e^{-0.1}$。若用 $h=0.03$ 的显式欧拉，慢分量稳定衰减，但快分量的绝对值每步翻倍。}{098-two-timescale-stiff-system}
+\clearpage
+\section{误差控制与几何性质}
+\AtlasFigure{099-adaptive-step-size-accept-reject}{对 $y'=3y$，在每个起点用精确值 $e^{3t}$ 重置，比较一步欧拉与两半步欧拉，估计量 $D=e^{3t}(3h/2)^2$。超过 $10^{-4}$ 的试步被拒绝。图示局部步长控制，起点重置使误差累积与控制器的行为分开。}{099-adaptive-step-size-accept-reject}
+\AtlasFigure{100-symplectic-euler-oscillator}{对谐振子 $q'=p,\ p'=-q$，从 $(q,p)=(1,0)$ 出发，取 $h=0.15$、36 步。显式欧拉的每步能量乘以 $1+h^2$。先更新 $p$ 再更新 $q$ 的辛欧拉保持 $q^2+p^2-hqp$，相轨迹保持有界。}{100-symplectic-euler-oscillator}
+\end{document}

@@ -23,5 +23,10 @@
 - [同济版线性代数 · 100 幅图](projects/tongji-linear-algebra-tikz/README.md)：001—100 已合订，电子稿终检完成。
 - [概率论与数理统计 · TikZ 百图](projects/probability-statistics-tikz/README.md)：001—100 已合订，电子稿终检完成。
 - [解析几何 · TikZ 百图](projects/analytic-geometry-tikz/README.md)：001—100 已合订，电子稿终检完成。
-- [复变函数 · TikZ 百图](projects/complex-analysis-tikz/README.md)：第 1 批 001—017 已完成。
-- 五套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。
+- [复变函数 · TikZ 百图](projects/complex-analysis-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- [数理方程 · TikZ 百图](projects/math-physics-equations-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- [数值分析 · TikZ 百图](projects/numerical-analysis-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- [常微分方程 · TikZ 百图](projects/ordinary-differential-equations-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- [离散数学 · TikZ 百图](projects/discrete-mathematics-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- [运筹学与数学建模 · TikZ 百图](projects/operations-research-modeling-tikz/README.md)：001—100 已合订，电子稿终检完成。
+- 各套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。

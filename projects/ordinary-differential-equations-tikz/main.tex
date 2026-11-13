@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=twocol,10pt]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{cxInk}{HTML}{26354B}
+\definecolor{cxTeal}{HTML}{13787F}
+\definecolor{cxCoral}{HTML}{B45342}
+\definecolor{cxMuted}{HTML}{66778A}
+\tikzset{
+  cxOutline/.style={draw=cxInk,line width=.65pt},
+  cxGrid/.style={draw=cxMuted!70,line width=.48pt},
+  cxAxis/.style={draw=cxInk,-{Stealth[length=2.1mm]},line width=.65pt},
+  cxMain/.style={draw=cxTeal,line width=1.08pt,line cap=round},
+  cxGuide/.style={cxGrid,dashed},
+  cxVector/.style={cxMain,-{Stealth[length=2.1mm]}},
+  cxAlt/.style={cxMain,draw=cxCoral}
+}
+\newcommand{\BookTitle}{常微分方程·百幅图形讲义}
+\newcommand{\BookSubtitle}{原创 TikZ 图谱 · 完整合订本（001—100）}
+\newcommand{\BookEnglishTitle}{A TikZ Atlas of Ordinary Differential Equations}
+\newcommand{\BookAuthor}{三千弱水}
+\newcommand{\CoverSeed}{20261113}
+\newcommand{\CoverStyle}{3}
+\newcommand{\CoverKicker}{常微分方程 · 可视化图谱}
+\title{\BookTitle}
+\subtitle{\BookSubtitle}
+\author{\BookAuthor}
+\date{2026 年 11 月}
+\version{4.7}
+\hypersetup{pdftitle={常微分方程·百幅图形讲义},pdfauthor={三千弱水},
+  pdfsubject={常微分方程原创 TikZ 讲义图谱}}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\ifnum\value{figure}<100 0\fi\ifnum\value{figure}<10 0\fi\arabic{figure}}
+\renewcommand{\theHfigure}{\arabic{figure}}
+\newcommand{\AtlasFigure}[3]{%
+  \begin{figure}[H]
+    \centering
+    \input{figures/#1.tex}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{../../templates/elegantbook/cover-design.tex}
+\hypersetup{pageanchor=true}
+\frontmatter
+\begingroup
+\small
+\setlength{\cftbeforechapskip}{1pt}
+\tableofcontents
+\endgroup
+\mainmatter
+\chapter{方向场与初值问题}
+\section{切线方向与初值选解}
+\AtlasFigure{001-slope-field-parabolic-family}{对 $y'=t$，斜率只依赖于 $t$。图中每个短线段的斜率为所在点的横坐标，两条积分曲线为 $y=t^2/2$ 与 $y=t^2/2+0.6$，在 $t=0$ 处的切线均水平。}{001-slope-field-parabolic-family}
+\AtlasFigure{002-uniqueness-exponential-ordering}{对 $y'=y$，在 $t=0$ 分别指定 $y=1/2,1,3/2$，得到 $y=Ce^t$。三个解在同一时刻保持初值的大小次序。若两条解在某时刻相交，它们会给出同一个初值问题的两个解。}{002-uniqueness-exponential-ordering}
+\clearpage
+\section{唯一性失效与最大存在区间}
+\AtlasFigure{003-delayed-solutions-non-lipschitz}{对 $y'=2\sqrt{|y|},\ y(0)=0$，任取 $a\ge0$，令 $t\le a$ 时 $y=0$，$t>a$ 时 $y=(t-a)^2$。这些函数都满足方程。图取 $a=0,0.5,1$，并画出恒零解。}{003-delayed-solutions-non-lipschitz}
+\AtlasFigure{004-singular-coefficient-split-domain}{对 $y'=1/t$，取 $y(1)=0$ 时解为 $y=\ln t$，最大区间为 $(0,\infty)$。在负半轴可取 $y=\ln(-t)$，它满足同一个微分方程，但对应 $y(-1)=0$。图中虚线标出方程的奇点。}{004-singular-coefficient-split-domain}
+\chapter{分离变量与自治方程}
+\section{零解、平衡点与相线}
+\AtlasFigure{005-separable-zero-branch}{对 $y'=ty$，在 $y\ne0$ 的区间上分离变量得 $y=Ce^{t^2/2}$。恒零解也满足原方程。图取 $C=-1,0,1$，解的符号在整个存在区间上保持。}{005-separable-zero-branch}
+\AtlasFigure{006-logistic-phase-line}{对逻辑斯蒂方程 $y'=y(1-y)$，平衡点为 $0,1$。在 $y<0$ 和 $y>1$ 时导数为负，在 $0<y<1$ 时导数为正。箭头表示随时间增加的流向，$0$ 排斥，$1$ 吸引。}{006-logistic-phase-line}
+\AtlasFigure{007-logistic-trajectories-inflection}{对 $y'=y(1-y)$，正初值 $y_0$ 给出 $y(t)=[1+(1/y_0-1)e^{-t}]^{-1}$。图取 $y_0=0.2,0.6,1.45$。由 $y''=(1-2y)y'$，从 $0.2$ 出发的曲线在 $t=\ln4$、$y=1/2$ 处有拐点。}{007-logistic-trajectories-inflection}
+\clearpage
+\section{有限时间爆破与隐式解}
+\AtlasFigure{008-quadratic-finite-time-blowup}{对 $y'=y^2,\ y(0)=1$，解为 $y(t)=1/(1-t)$，最大区间为 $(-\infty,1)$。图仅画到 $t=0.86$，虚线标出 $t=1$。虽然右端函数处处光滑，解仍可在有限时刻趋于无穷。}{008-quadratic-finite-time-blowup}
+\AtlasFigure{009-implicit-solution-branches}{对 $y'=-t/y$（$y\ne0$），积分得 $t^2+y^2=C$。当 $C=1$ 时，$y(0)=1$ 和 $y(0)=-1$ 分别选取上、下半圆。两支的最大区间均为 $(-1,1)$。}{009-implicit-solution-branches}
+\chapter{一阶线性方程与变量代换}
+\section{积分因子、稳态与分段输入}
+\AtlasFigure{010-integrating-factor-product}{对 $y'+2y=1,\ y(0)=2$，乘以积分因子 $e^{2t}$ 得 $(e^{2t}y)'=e^{2t}$。解为 $y=1/2+(3/2)e^{-2t}$。图中虚线为稳态 $1/2$。}{010-integrating-factor-product}
+\AtlasFigure{011-linear-superposition-solution-difference}{对 $y'+y=t$，可取特解 $y_p=t-1$，通解为 $y_p+Ce^{-t}$。图取 $C=0,1,2$。在 $t=1$ 处用竖线标出相邻两曲线的间距，均为 $e^{-1}$。}{011-linear-superposition-solution-difference}
+\AtlasFigure{012-piecewise-input-linear-response}{设 $y'+y=u(t)$、$y(0)=0$，输入在 $t<1$ 时为零，在 $t>1$ 时为一。连续的分段解为 $t\le1$ 时 $y=0$，$t\ge1$ 时 $y=1-e^{-(t-1)}$。两侧导数分别趋于 $0$ 和 $1$。}{012-piecewise-input-linear-response}
+\clearpage
+\section{Bernoulli 方程与齐次型代换}
+\AtlasFigure{013-bernoulli-reciprocal-linearization}{在正解支上，$y'=y-y^2$ 作代换 $v=1/y$，得 $v'+v=1$。取 $y(0)=1/3$，则 $v=1+2e^{-t}$，$y=1/(1+2e^{-t})$。两条曲线在同一纵轴上绘制。}{013-bernoulli-reciprocal-linearization}
+\AtlasFigure{014-homogeneous-ratio-substitution}{在 $t>0$ 上，$y'=1+y/t$ 只依赖于 $y/t$。令 $v=y/t$，则 $tv'=1$，故 $y=t(\ln t+C)$。图取 $C=-1,0,1$，竖虚线标出 $t=1$，此处 $y(1)=C$。}{014-homogeneous-ratio-substitution}
+\chapter{恰当方程与降阶}
+\section{势函数等值线与积分因子}
+\AtlasFigure{015-exact-equation-level-curves}{对 $(2t+y)\,dt+(t+2y)\,dy=0$，势函数可取 $\Phi=t^2+ty+y^2$。图中三条等值线对应 $\Phi=1/4,1,2$，点 $(1,0)$ 处的切线斜率为 $-2$。}{015-exact-equation-level-curves}
+\AtlasFigure{016-integrating-factor-exact-level-curves}{原形式 $y\,dt+dy=0$ 的两个交叉偏导为 $1$ 与 $0$。乘以 $e^t$ 后得到 $d(e^ty)=0$，解为 $y=Ce^{-t}$。图画出 $C=-1,0,1$ 对应的等值线。}{016-integrating-factor-exact-level-curves}
+\clearpage
+\section{降阶与重建解曲线}
+\AtlasFigure{017-second-order-reduction-velocity-position}{对 $y''=-2y'$，给定 $y(0)=0,\ y'(0)=2$。令 $v=y'$ 得 $v'=-2v$，故 $v=2e^{-2t}$，再积分得 $y=1-e^{-2t}$。两曲线相交于 $t=(\ln3)/2$、函数值 $2/3$。}{017-second-order-reduction-velocity-position}
+\chapter{高阶线性方程与基解组}
+\section{初值、线性组合与 Wronski 行列式}
+\AtlasFigure{018-initial-data-basis}{方程 $y''+y=0$ 的通解为 $y(t)=a\cos t+b\sin t$，其中 $a=y(0)$、$b=y'(0)$。图示两个基解以及初值 $(1,1)$ 对应的和曲线。}{018-initial-data-basis}
+\AtlasFigure{019-wronskian-independence}{对 $y''-y=0$，取 $y_1=e^t,y_2=e^{-t}$。状态列为 $(y_i,y_i')^\mathsf T$。图在 $t=0$ 画出两列及其平行四边形，行列式 $W(0)=-2$，面积为 $2$。}{019-wronskian-independence}
+\AtlasFigure{020-abel-wronskian-decay}{取 $y''+2y'+2y=0$ 的基解 $e^{-t}\cos t,e^{-t}\sin t$。Abel 恒等式给出 $W'=-2W$。因为 $W(0)=1$，故 $W=e^{-2t}$。图将行列式和基解画在同一坐标系中。}{020-abel-wronskian-decay}
+\clearpage
+\section{特征根与常系数通解}
+\AtlasFigure{021-distinct-real-characteristic-roots}{方程 $y''+3y'+2y=0$ 的特征根为 $-1,-2$。解 $y=2e^{-t}-e^{-2t}$ 对应 $y(0)=1,y'(0)=0$。图分别画出两个带系数的模态和它们的和。}{021-distinct-real-characteristic-roots}
+\AtlasFigure{022-repeated-root-divided-difference}{对特征根 $-1$ 与 $-1+\varepsilon$，令 $v_\varepsilon(t)=[e^{(-1+\varepsilon)t}-e^{-t}]/\varepsilon$。当 $\varepsilon\to0$ 时，差商趋于 $te^{-t}$，它是重根 $-1$ 对应的第二基解。图取 $\varepsilon=0.5,0.2$。}{022-repeated-root-divided-difference}
+\AtlasFigure{023-complex-roots-damped-envelope}{方程 $y''+y'+\tfrac{17}{4}y=0$ 的根为 $-1/2\pm2i$。图示实解 $y=e^{-t/2}\cos(2t)$，其上下包络是 $\pm e^{-t/2}$，振荡周期尺度为 $\pi$。}{023-complex-roots-damped-envelope}
+\chapter{自由振动与能量}
+\section{阻尼分型与相轨迹}
+\AtlasFigure{024-damping-three-regimes}{对 $y''+2\zeta y'+y=0$，取 $y(0)=1,y'(0)=0$。图比较欠阻尼 $\zeta=1/4$、临界阻尼 $\zeta=1$ 和过阻尼 $\zeta=5/4$。临界解为 $(1+t)e^{-t}$，过阻尼解为 $(4e^{-t/2}-e^{-2t})/3$。}{024-damping-three-regimes}
+\AtlasFigure{025-undamped-energy-phase-ellipse}{对 $y''+4y=0$，令 $v=y'$。初值 $(y,v)=(1,0)$ 给出 $(\cos2t,-2\sin2t)$。能量 $E=(v^2+4y^2)/2$ 恒为 $2$，箭头标出在右端点的运动方向。}{025-undamped-energy-phase-ellipse}
+\AtlasFigure{026-damped-energy-loss}{取 $y''+0.64y'+y=0$、$y(0)=1,y'(0)=0$。令 $v=y'$，则 $E=(v^2+y^2)/2$ 满足 $E'=-0.64v^2$。图画出机械能及耗散速率 $0.64v^2$。}{026-damped-energy-loss}
+\clearpage
+\section{瞬态衰减与稳态响应}
+\AtlasFigure{027-transient-to-forced-steady-state}{对 $y''+2y'+2y=\cos t$，取零初位移与零初速度。稳态特解为 $(\cos t+2\sin t)/5$，瞬态为 $-e^{-t}(\cos t+3\sin t)/5$。图中总解逐渐贴近稳态曲线。}{027-transient-to-forced-steady-state}
+\AtlasFigure{028-undamped-resonance-linear-envelope}{对 $y''+y=\cos t$，零初值解为 $y=(t/2)\sin t$。包络 $\pm t/2$ 随时间线性张开。图只画有限时段，包络相切点满足 $\sin t=\pm1$。}{028-undamped-resonance-linear-envelope}
+\AtlasFigure{029-near-resonance-beat-envelope}{取 $y''+y=\cos(1.2t)$、零初值。解为 $[\cos(1.2t)-\cos t]/(1-1.2^2)$，也可写为 $(50/11)\sin(1.1t)\sin(0.1t)$。虚线是 $\pm(50/11)|\sin(0.1t)|$。}{029-near-resonance-beat-envelope}
+\chapter{受迫振动的频率响应}
+\section{振幅峰、相位滞后与功率}
+\AtlasFigure{030-forced-amplitude-resonance-peak}{对 $y''+2\zeta y'+y=\cos(\omega t)$，稳态振幅 $A=[(1-\omega^2)^2+(2\zeta\omega)^2]^{-1/2}$。取 $\zeta=0.2$，峰值在 $\omega=\sqrt{1-2\zeta^2}\approx0.959$。图以虚线标出无阻尼固有频率 $\omega=1$。}{030-forced-amplitude-resonance-peak}
+\AtlasFigure{031-forced-phase-lag-quadrant}{仍取 $\zeta=0.2$。稳态写为 $A\cos(\omega t-\phi)$，其中 $\phi=\operatorname{atan2}(0.4\omega,1-\omega^2)$。当 $\omega=1$，相位滞后为 $\pi/2$。当频率趋于无穷，滞后趋于 $\pi$。}{031-forced-phase-lag-quadrant}
+\AtlasFigure{032-forced-average-power}{仍取 $\zeta=0.2$。对周期稳态，输入功率的周期平均等于耗散功率 $0.2\omega^2 A(\omega)^2$。图示 $\omega>0$ 时的平均功率，其最大值在 $\omega=1$，为 $1.25$。}{032-forced-average-power}
+\clearpage
+\section{变参数与高阶重根}
+\AtlasFigure{033-variation-of-parameters-kernel}{对 $y''+y=f(t)$ 的零初值解，$y(t)=\int_0^t\sin(t-s)f(s)\,ds$。图取 $t=\pi,f(s)=1$，着色面积等于 $y(\pi)=2$，与显式解 $1-\cos t$ 一致。}{033-variation-of-parameters-kernel}
+\AtlasFigure{034-triple-root-three-mode-basis}{对 $(D+1)^3y=0$，令 $y=e^{-t}u$，则 $(D+1)^3y=e^{-t}u'''$。可取 $e^{-t},te^{-t},t^2e^{-t}/2$ 为基解。图示三条曲线，并用第三条的归一化使它在 $t=0$ 的二阶导数为 $1$。}{034-triple-root-three-mode-basis}
+\chapter{矩阵指数与线性系统}
+\section{从高阶方程到状态方程}
+\AtlasFigure{035-companion-state-oscillator}{令 $x=(y,y')^\mathsf T$，则 $y''+y=0$ 化为 $x'=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)x$。取 $x(0)=(1,0)^\mathsf T$，两分量分别为 $\cos t$ 与 $-\sin t$。图标出 $t=0$ 的状态分量。}{035-companion-state-oscillator}
+\AtlasFigure{036-eigenvector-modes-and-superposition}{取 $A=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)$、$x(0)=(2,0)^\mathsf T$。两模态是 $e^{-t}(1,1)^\mathsf T$ 和 $e^{-3t}(1,-1)^\mathsf T$。图中 $x_1=e^{-t}+e^{-3t}$，$x_2=e^{-t}-e^{-3t}$。}{036-eigenvector-modes-and-superposition}
+\AtlasFigure{037-jordan-nilpotent-shear}{取 $A=-I+N$，其中 $N=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$。因 $N^2=0$，有 $e^{tA}=e^{-t}(I+tN)$。从 $e_2=(0,1)^\mathsf T$ 出发，两个分量为 $te^{-t}$ 与 $e^{-t}$，在 $t=1$ 相等。}{037-jordan-nilpotent-shear}
+\clearpage
+\section{指数作用、相似变换与半群}
+\AtlasFigure{038-matrix-exponential-rotation-contraction}{取 $A=-\tfrac15 I+\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$。从 $(1,0)^\mathsf T$ 出发，解为 $e^{-t/5}(\cos t,\sin t)^\mathsf T$。图画 $0\le t\le2\pi$，实点依次为 $t=0,\pi/2,\pi,3\pi/2,2\pi$。}{038-matrix-exponential-rotation-contraction}
+\AtlasFigure{039-similarity-maps-modal-axes}{令 $x=Sz$，$S=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$。若 $z'=\operatorname{diag}(-1,-2)z$，则 $x'=Ax$，其中 $A=\left(\begin{smallmatrix}-1&-1\\0&-2\end{smallmatrix}\right)$。图示模态轴 $e_1,e_2$ 映为原坐标中的特征方向 $(1,0),(1,1)$。}{039-similarity-maps-modal-axes}
+\AtlasFigure{040-exponential-semigroup-orbit}{取 $A=\operatorname{diag}(-1,-2)$、$x(0)=(1,1)^\mathsf T$。状态满足 $x_2=x_1^2$。图标出 $t=0,1/2,1$。连续推进两次 $1/2$ 与直接推进一次 $1$ 得到同一状态。}{040-exponential-semigroup-orbit}
+\chapter{基本解矩阵与状态转移}
+\section{列解、归一化与体积变化}
+\AtlasFigure{041-fundamental-matrix-column-solutions}{取 $A=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$。因 $A^2=I$，有 $\Phi(t)=e^{tA}=I\cosh t+A\sinh t$。图画两列从 $e_1,e_2$ 出发的轨迹，分别满足 $x_1^2-x_2^2=1,-1$。}{041-fundamental-matrix-column-solutions}
+\AtlasFigure{042-fundamental-matrix-normalization}{设 $A=\operatorname{diag}(1,-1)$。取 $X(t)=\operatorname{diag}(2e^t,3e^{-t})$，则 $X(0)=\operatorname{diag}(2,3)$。归一化后 $\Phi(t,0)=X(t)X(0)^{-1}=\operatorname{diag}(e^t,e^{-t})$。图以 $t=0$ 时的两组列向量对照。}{042-fundamental-matrix-normalization}
+\AtlasFigure{043-liouville-area-contraction}{取 $A=\operatorname{diag}(-1,-2)$。图示单位正方形在 $t=0,1/2,1$ 的像。边长分别为 $e^{-t}$ 与 $e^{-2t}$，故面积为 $e^{-3t}$，与 $\det e^{tA}=e^{t\operatorname{tr}A}$ 一致。}{043-liouville-area-contraction}
+\clearpage
+\section{变系数与有序推进}
+\AtlasFigure{044-nonautonomous-transition-ratio}{取 $A(t)=\operatorname{diag}(t,-1)$。状态转移矩阵为 $\Phi(t,s)=\operatorname{diag}(e^{(t^2-s^2)/2},e^{-(t-s)})$。图对照从 $s=0$ 与 $s=1$ 出发的第一分量放大倍数。相同步长 $1/2$ 在两个起点产生不同结果。}{044-nonautonomous-transition-ratio}
+\AtlasFigure{045-noncommuting-ordered-shears}{令 $N_1=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$、$N_2=N_1^\mathsf T$。先用 $N_1$、后用 $N_2$ 各推进单位时间，总矩阵为 $(I+N_2)(I+N_1)$。从 $(1,1)^\mathsf T$ 出发终点是 $(2,3)$，交换次序则得 $(3,2)$。}{045-noncommuting-ordered-shears}
+\AtlasFigure{046-transition-matrix-shift-start}{对 $A(t)=\operatorname{diag}(0,2t)$，取 $X(t)=\operatorname{diag}(1,e^{t^2})$。从 $s$ 出发的转移矩阵是 $X(t)X(s)^{-1}$。图示第二个对角元在 $s=0,1/2,1$ 时的曲线，每条都从 $t=s$ 处的 $1$ 开始。}{046-transition-matrix-shift-start}
+\chapter{非齐次线性系统与长期行为}
+\section{输入响应与变常数公式}
+\AtlasFigure{047-constant-input-equilibrium-shift}{对 $x'=Ax+b$，取 $A=\operatorname{diag}(-1,-2)$、$b=(1,2)^\mathsf T$。平衡点为 $x_*=(1,1)^\mathsf T$。从零出发，$x(t)=(1-e^{-t},1-e^{-2t})^\mathsf T$。图比较两分量的趋近速度。}{047-constant-input-equilibrium-shift}
+\AtlasFigure{048-variation-constants-input-contributions}{取 $A=\operatorname{diag}(-1,-2)$、$b(t)=(1,1)^\mathsf T$、$x(0)=0$。图在 $t=2$ 画出两个积分核 $e^{-(2-s)}$ 和 $e^{-2(2-s)}$。各自的曲线下面积给出该时刻的分量 $x_1(2),x_2(2)$。}{048-variation-constants-input-contributions}
+\AtlasFigure{049-piecewise-linear-input-pulse}{取 $x_1'=-x_1+u,\ x_2'=-2x_2+u$，初值均为零。输入 $u=1$ 在 $0<t<1$，随后为零。图中两分量在 $t=1$ 连续，之后分别按 $e^{-(t-1)}$ 和 $e^{-2(t-1)}$ 衰减。}{049-piecewise-linear-input-pulse}
+\clearpage
+\section{非正规瞬态与周期推进}
+\AtlasFigure{050-nonnormal-transient-growth}{取 $A=\left(\begin{smallmatrix}-1&4\\0&-1\end{smallmatrix}\right)$、$x(0)=e_2$。解为 $e^{-t}(4t,1)^\mathsf T$，其范数在短时内可超过初值范数 $1$，最终趋于零。图同时画出范数和第一分量。}{050-nonnormal-transient-growth}
+\AtlasFigure{051-periodic-system-monodromy-multipliers}{设 $A(t)=\operatorname{diag}(-1+\cos(2\pi t),\,1/2)$，周期为 $1$，初值为 $(1,1)^\mathsf T$。整周期转移矩阵为 $\operatorname{diag}(e^{-1},e^{1/2})$。图以实点标出整周期取样，分别按两个乘子的幂变化。}{051-periodic-system-monodromy-multipliers}
+\addtocontents{toc}{\protect\columnbreak}
+\chapter{线性平面系统的相图}
+\section{结点、鞍点与分离轨道}
+\AtlasFigure{052-stable-node-parabolic-orbits}{对 $x'=-x,\ y'=-2y$，原点为稳定结点。除 $x=0$ 外，轨迹满足 $y=Cx^2$。图示 $C=\pm0.78$ 的四条半支。两轴均不变，$x$ 方向的衰减较慢。}{052-stable-node-parabolic-orbits}
+\AtlasFigure{053-unstable-node-reversed-time}{对 $x'=x,\ y'=2y$，原点为不稳定结点。图中曲线仍满足 $y=Cx^2$，但箭头沿时间增加的方向远离原点。此系统是图 052 的时间反向。}{053-unstable-node-reversed-time}
+\AtlasFigure{054-saddle-stable-unstable-axes}{对 $x'=-x,\ y'=y$，$x$ 轴为稳定流形，$y$ 轴为不稳定流形。一般轨迹满足 $xy=C$。沿时间增加，$|x|$ 缩小、$|y|$ 增大。}{054-saddle-stable-unstable-axes}
+\clearpage
+\section{中心、焦点与谱分类}
+\AtlasFigure{055-center-closed-orbit-orientation}{对 $x'=-y,\ y'=x$，有 $(x^2+y^2)'=0$。图画半径 $0.55,1.1$ 的轨道，箭头按逆时针方向。原点稳定，附近非零解周期均为 $2\pi$。}{055-center-closed-orbit-orientation}
+\AtlasFigure{056-stable-focus-spiral-decay}{对 $x'=-0.17x-y,\ y'=x-0.17y$，原点为稳定焦点。从 $(1.18,0)$ 出发，极坐标满足 $r'=-0.17r,\theta'=1$。图画 $0\le t\le 5\pi$ 的轨迹。}{056-stable-focus-spiral-decay}
+\AtlasFigure{057-trace-determinant-plane}{横轴为 $\tau=\operatorname{tr}A$，纵轴为 $\Delta=\det A$。$\Delta<0$ 为鞍点。$\Delta>0$ 时，判别式 $\tau^2-4\Delta$ 的符号区分实根与共轭复根，$\tau$ 的正负决定增长或衰减。正纵轴上有纯虚根。}{057-trace-determinant-plane}
+\chapter{零流线与非线性平衡点}
+\section{零流线交点与局部分类}
+\AtlasFigure{058-nonlinear-nullclines-three-crossings}{取 $x'=y,\ y'=x-x^3-y$。$x'=0$ 的零流线是 $y=0$，$y'=0$ 的零流线是 $y=x-x^3$。两线在 $(-1,0),(0,0),(1,0)$ 相交，恰是三个平衡点。}{058-nonlinear-nullclines-three-crossings}
+\AtlasFigure{059-double-well-equilibrium-spectra}{沿用图 058。Jacobi 矩阵为 $\left(\begin{smallmatrix}0&1\\1-3x^2&-1\end{smallmatrix}\right)$。原点的特征值为 $(-1\pm\sqrt5)/2$，两侧平衡点的特征值均为 $(-1\pm i\sqrt7)/2$。}{059-double-well-equilibrium-spectra}
+\AtlasFigure{060-linearization-nonlinear-nullcline-tangent}{对 $x'=y-x^2,\ y'=-x-y$，原点的两条零流线为 $y=x^2$ 和 $y=-x$。线性化把第一条换成其切线 $y=0$。线性化特征值为 $(-1\pm i\sqrt3)/2$，所以原点局部渐近稳定。}{060-linearization-nonlinear-nullcline-tangent}
+\clearpage
+\section{非双曲平衡点与不变集合}
+\AtlasFigure{061-same-linearization-opposite-stability}{比较 $x'=\pm x^3,\ y'=-y$。两系统在原点的 Jacobi 矩阵相同，特征值均为 $0,-1$。在不变轴 $y=0$ 上，负号系统趋向原点，正号系统远离原点。负号系统的原点渐近稳定，正号系统的原点不稳定。}{061-same-linearization-opposite-stability}
+\AtlasFigure{062-invariant-parabola-transverse-decay}{取 $x'=-x,\ y'=-3y+x^2$。令 $z=y-x^2$，则 $z'=-3z$。抛物线 $y=x^2$ 因此不变。图对照从 $x(0)=1$、$z(0)=0,\pm0.35$ 出发的三条轨迹。}{062-invariant-parabola-transverse-decay}
+\AtlasFigure{063-positively-invariant-rectangle}{取 $x'=1-x,\ y'=1-y$。在正方形 $[0,2]^2$ 的四条边上，速度的外法向分量均为 $-1$。图画出各边中点的速度，所有从方形内出发的解在正向时间均留在其中。}{063-positively-invariant-rectangle}
+\chapter{Lyapunov 方法与相图结构}
+\section{能量耗散与不变性原理}
+\AtlasFigure{064-lyapunov-level-curve-crossing}{对 $x'=y,\ y'=-x-0.38y$，取 $V=(x^2+y^2)/2$，则 $\dot V=-0.38y^2\le0$。灰虚线为能量等值圆，实线是从 $(1,0)$ 出发的轨迹，始终向更低能量层移动或瞬时与其相切。}{064-lyapunov-level-curve-crossing}
+\AtlasFigure{065-lasalle-zero-derivative-set}{沿用图 064。$\dot V=0$ 的集合是 $y=0$。在其中任取 $x\ne0$，速度为 $(0,-x)$，轨迹立即离开此集合。最大不变子集只有原点，由 LaSalle 不变性原理可得全局渐近稳定。}{065-lasalle-zero-derivative-set}
+\clearpage
+\section{分离轨道、同宿轨道与吸引域}
+\AtlasFigure{066-duffing-hamiltonian-separatrix}{对 $x'=y,\ y'=x-x^3$，守恒量为 $H=y^2/2-x^2/2+x^4/4$。$H=0$ 给出 $y=\pm x\sqrt{1-x^2/2}$ 所覆盖的双环，环在原点相接。两个环各是一条回到鞍点的同宿轨道连同鞍点。}{066-duffing-hamiltonian-separatrix}
+\AtlasFigure{067-basin-boundary-invariant-line}{取 $x'=x-x^3,\ y'=-y$。$x>0$ 的解趋于 $(1,0)$，$x<0$ 的解趋于 $(-1,0)$，$x=0$ 上的解趋于原点。图中纵轴是不变的吸引域分界。}{067-basin-boundary-invariant-line}
+\AtlasFigure{068-hamiltonian-energy-levels-two-wells}{沿用图 066 的守恒量。对 $H=-0.20,-0.08$，每个能量层在两侧各有一条闭轨道。图对照两个负能量层与 $H=0$ 的分离轨道。负能量轨道不能穿过 $x=0$，因为该处 $H=y^2/2\ge0$。}{068-hamiltonian-energy-levels-two-wells}
+\chapter{周期轨道与返回映射}
+\section{径向方程与极限环}
+\AtlasFigure{069-attracting-isolated-periodic-orbit}{考虑 $\dot r=0.16r(1-r^2)$、$\dot\theta=1$。圆 $r=1$ 是孤立的周期轨道，周期为 $2\pi$。图从 $r_0=0.42,1.46$ 出发，画到 $t=4\pi$。两条轨迹分别从内侧与外侧趋近极限环。}{069-attracting-isolated-periodic-orbit}
+\AtlasFigure{070-limit-cycle-radial-convergence}{沿用图 069。图比较 $r_0=0.42,1.46$ 时的半径。由于 $\dot r$ 在 $0<r<1$ 为正，在 $r>1$ 为负，两个半径单调趋于 $1$。同时 $\theta(t)=\theta_0+t$，相点沿周期轨道转动。}{070-limit-cycle-radial-convergence}
+\AtlasFigure{071-repelling-cycle-two-sided-motion}{对 $\dot r=0.16r(r^2-1)$、$\dot\theta=1$，圆 $r=1$ 仍是周期轨道。内侧半径随时间减小，外侧半径随时间增大。图只画有限时间，以免越过外侧轨迹的最大存在区间。}{071-repelling-cycle-two-sided-motion}
+\clearpage
+\section{横截面、首次返回与乘子}
+\AtlasFigure{072-poincare-section-successive-crossings}{沿用图 069，取正 $x$ 半轴为截面，按逆时针方向记录穿越。轨迹由 $r_0=1.48$ 出发，每隔 $2\pi$ 返回一次。右侧放大图用空心点和实点分别标出极限环的截点与第一次返回点。}{072-poincare-section-successive-crossings}
+\AtlasFigure{073-poincare-fixed-point-slope}{对图 072 的截面，返回映射 $P(r)=r/\sqrt{q+(1-q)r^2}$，其中 $q=e^{-0.64\pi}$。交点 $(1,1)$ 对应极限环，且 $P'(1)=q\approx0.134<1$，故它在截面上吸引附近返回点。}{073-poincare-fixed-point-slope}
+\AtlasFigure{074-poincare-return-error-decay}{从 $r_0=1.48$ 出发，令 $r_{n+1}=P(r_n)$。图用常用对数画出 $r_n-1$，并以经过首点、斜率为 $\log_{10}P'(1)$ 的虚线作对照。误差足够小时，相邻误差之比趋于 $P'(1)$。}{074-poincare-return-error-decay}
+\chapter{平面周期轨道的判据}
+\section{环域与散度}
+\AtlasFigure{075-trapping-annulus-periodic-orbit}{取图 069 的系统。环域 $0.65\le r\le1.35$ 正向不变，且其中没有平衡点。内边界的速度具有向外的径向分量，外边界的速度具有向内的径向分量。Poincaré–Bendixson 定理保证其中存在周期轨道，本例可直接认出 $r=1$。}{075-trapping-annulus-periodic-orbit}
+\AtlasFigure{076-bendixson-negative-divergence}{对 $x'=-x+y^3,\ y'=-2y$，散度恒为 $-3$。在整个平面上，Bendixson 判据排除非平凡周期轨道。图画四条由显式解得到的轨迹。}{076-bendixson-negative-divergence}
+\clearpage
+\section{闭轨族与孤立周期轨道}
+\AtlasFigure{077-lotka-volterra-closed-levels}{在正象限，$x'=x(1-y),\ y'=y(x-1)$ 保持 $H=x+y-\ln x-\ln y$。图画经过 $(1.30,1)$ 和 $(1.72,1)$ 的两个能量层。正象限内非平衡闭轨成族，每条附近还有其他闭轨。}{077-lotka-volterra-closed-levels}
+\AtlasFigure{078-van-der-pol-attracting-cycle}{取 $x'=y,\ y'=(1-x^2)y-x$。图画从 $(0.47,0)$ 与 $(2.42,0)$ 出发的有限时段轨迹。深色闭合曲线是充分演化后截取的一周期数值近似。其周期约为 $6.663$。}{078-van-der-pol-attracting-cycle}
+\chapter{一维平衡分岔}
+\section{鞍结、跨临界与叉形}
+\AtlasFigure{079-saddle-node-fold-equilibria}{对 $x'=\mu-x^2$，$\mu<0$ 无平衡点，$\mu>0$ 有 $x_*=\pm\sqrt\mu$。上支稳定，下支不稳定。图中实线为渐近稳定分支，虚线为不稳定分支，圆点标出分岔点。}{079-saddle-node-fold-equilibria}
+\AtlasFigure{080-transcritical-exchange-of-stability}{对 $x'=\mu x-x^2$，平衡分支为 $x_*=0,\mu$。$\mu<0$ 时零分支稳定，$\mu>0$ 时非零分支稳定。实线与虚线分别表示渐近稳定与不稳定。}{080-transcritical-exchange-of-stability}
+\AtlasFigure{081-supercritical-pitchfork-equilibria}{对 $x'=\mu x-x^3$，零分支始终存在。$\mu>0$ 时还出现 $x_*=\pm\sqrt\mu$ 两条渐近稳定支，零分支变为不稳定。图示三条分支的相接方式。}{081-supercritical-pitchfork-equilibria}
+\clearpage
+\section{Hopf 分岔与周期轨道分支}
+\AtlasFigure{082-supercritical-hopf-branch}{取 $\dot r=r(\mu-r^2),\ \dot\theta=1$。原点在 $\mu<0$ 时渐近稳定，在 $\mu>0$ 时不稳定。$\mu>0$ 出现半径 $r_*=\sqrt\mu$ 的吸引极限环，图中实线表示吸引支。}{082-supercritical-hopf-branch}
+\AtlasFigure{083-subcritical-hopf-branch}{取 $\dot r=r(\mu+r^2),\ \dot\theta=1$。$\mu<0$ 时原点渐近稳定，半径 $\sqrt{-\mu}$ 的极限环排斥附近轨迹。图中虚线表示排斥支。$\mu$ 增至零时，排斥环收缩到原点。}{083-subcritical-hopf-branch}
+\AtlasFigure{084-hopf-multipliers-and-radial-slope}{图对照超临界支与亚临界支的横向乘子。两种正规形在各自存在的环上，径向线性化均为 $\dot\eta=-2\mu\eta$。一周后乘子 $m=e^{-4\pi\mu}$。参数趋于零时，两支乘子都趋于 $1$，以空心点标出这一极限。}{084-hopf-multipliers-and-radial-slope}
+
+\chapter{边值问题、打靶法与特征值}
+\section{打靶参数与解的唯一性}
+\AtlasFigure{085-dirichlet-shooting-fan}{对 $-u''=1$，规定 $u(0)=u(1)=0$。设初始斜率为 $a$，则 $u_a(x)=ax-x^2/2$。只有 $a=1/2$ 的轨迹命中右端靶点 $(1,0)$，因此边值问题有唯一解。}{085-dirichlet-shooting-fan}
+\AtlasFigure{086-shooting-residual-and-conditioning}{图 085 的端点残差为 $F(a)=u_a(1)=a-1/2$。横轴上的实点是零点。若右端值改为 $\delta=0.15$，则解的初始斜率改为 $a=0.65$。两次斜率之差等于边值改变量，因为 $F'(a)=1$。}{086-shooting-residual-and-conditioning}
+\AtlasFigure{087-dirichlet-resonance-nonuniqueness}{对 $-u''-\pi^2u=0$，任意 $u(x)=c\sin(\pi x)$ 都满足 $u(0)=u(1)=0$。图画出三个振幅。此时打靶残差恒为零，初始斜率仍可自由取值。}{087-dirichlet-resonance-nonuniqueness}
+\clearpage
+\section{共振兼容性与 Sturm–Liouville 谱}
+\AtlasFigure{088-dirichlet-resonance-incompatible-forcing}{对 $-u''-\pi^2u=\sin(\pi x)$，满足 $u(0)=0$ 的解为 $u(x)=c\sin(\pi x)+x\cos(\pi x)/(2\pi)$。每条曲线都在 $x=1$ 到达 $-1/(2\pi)$，因此要求 $u(1)=0$ 时无解。空心点标出靶点。}{088-dirichlet-resonance-incompatible-forcing}
+\AtlasFigure{089-dirichlet-sturm-liouville-modes}{对 $-u''=\lambda u$ 与 $u(0)=u(1)=0$，有 $\lambda_n=n^2\pi^2$、$\phi_n(x)=\sin(n\pi x)$，其中 $n=1,2,\ldots$。图画前三个模态，$n$ 阶模态在开区间内有 $n-1$ 个零点。}{089-dirichlet-sturm-liouville-modes}
+\AtlasFigure{090-rayleigh-quotient-two-mode-mixture}{令 $v_\theta=\cos\theta\sin(\pi x)+\sin\theta\sin(2\pi x)$。将 $\int_0^1(v_\theta')^2\,dx$ 除以 $\int_0^1v_\theta^2\,dx$ 得 Rayleigh 商 $R(\theta)$。图示 $R/\pi^2=1+3\sin^2\theta$，从第一模态的 $1$ 升至第二模态的 $4$。}{090-rayleigh-quotient-two-mode-mixture}
+\chapter{格林函数与线性边值算子}
+\section{Dirichlet 核、斜率跳跃与叠加}
+\AtlasFigure{091-dirichlet-green-slices}{在 $[0,1]$ 上取 $L=-d^2/dx^2$ 和齐次 Dirichlet 边界条件。单位点源位于 $s$ 时，$G(x,s)=\min(x,s)[1-\max(x,s)]$。图画 $s=1/4,1/2,3/4$ 的三个切片。折点在 $x=s$。}{091-dirichlet-green-slices}
+\AtlasFigure{092-green-unit-derivative-jump}{取 $s=0.4$。在 $x<s$ 上 $G_x=0.6$，在 $x>s$ 上 $G_x=-0.4$。左右极限之差 $G_x(s^+,s)-G_x(s^-,s)=-1$，所以在分布意义下 $-G_{xx}=\delta_s$。空心点表示两侧极限。}{092-green-unit-derivative-jump}
+\AtlasFigure{093-green-forcing-superposition}{沿用图 091，有 $u(x)=\int_0^1G(x,s)f(s)\,ds$。对 $f(s)=1$，得 $u=x(1-x)/2$。对 $f(s)=2s$，得 $u=(x-x^3)/3$。两条响应都在端点为零，第二条的峰值向右移动。}{093-green-forcing-superposition}
+\clearpage
+\section{核的互易性与 Neumann 兼容性}
+\AtlasFigure{094-green-reciprocity-contours}{图画 $G(x,s)$ 在单位正方形中的三个等值线。由于 $G(x,s)=G(s,x)$，各等值线关于对角线 $x=s$ 对称。线的两个尖点在对角线上，对应 $x(1-x)=G$。}{094-green-reciprocity-contours}
+\AtlasFigure{095-neumann-green-mean-zero}{对 $L=-d^2/dx^2$ 与 $u'(0)=u'(1)=0$，载荷须满足 $\int_0^1f=0$，并可用 $\int_0^1u=0$ 固定加法常数。取 $G_N=(x^2+s^2)/2-\max(x,s)+1/3$，则 $-G_{N,xx}=\delta_s-1$。图画两个源点对应的切片。}{095-neumann-green-mean-zero}
+\chapter{比较方法、误差估计与变分}
+\section{上下解与 Grönwall 估计}
+\AtlasFigure{096-scalar-comparison-trapping}{取 $y'=y+\tfrac12\cos t$，$y(0)=0$。令 $\ell=1-e^t$，$h=e^t-1$。二者初值也为零，且 $\ell'\le \ell+\tfrac12\cos t$、$h'\ge h+\tfrac12\cos t$。标量比较给出 $\ell(t)\le y(t)\le h(t)$（$t\ge0$）。}{096-scalar-comparison-trapping}
+\AtlasFigure{097-gronwall-bound-vs-contraction}{比较 $y'=-y$ 与 $z'=-z+0.02$，令 $z(0)-y(0)=0.08$。实际差为 $d(t)=0.02+0.06e^{-t}$。用 Lipschitz 常数 $1$ 得 Grönwall 上界 $|d(t)|\le0.10e^t-0.02$，图用对数纵坐标比较两者。}{097-gronwall-bound-vs-contraction}
+\clearpage
+\section{Sturm 比较、Riccati 代换与能量最小化}
+\AtlasFigure{098-sturm-comparison-zero-interlacing}{在 $y''+q y=0$ 中，取 $q_1=\pi^2$ 与 $q_2=4\pi^2$。图画 $y_1=\sin(\pi x)$ 和 $y_2=\sin(2\pi x)$。在 $y_1$ 相邻零点之间，$y_2$ 各有一个内部零点，本例分别为 $1/2$ 和 $3/2$。}{098-sturm-comparison-zero-interlacing}
+\AtlasFigure{099-riccati-logarithmic-derivative-poles}{对 $y''+\pi^2y=0$，在 $y\ne0$ 处令 $w=y'/y$，得 $w'=-\pi^2-w^2$。当 $y=\sin(\pi x)$ 时，$w=\pi\cot(\pi x)$。图示 $0<x<1$ 内的一段，$w$ 由 $+\infty$ 单调降至 $-\infty$，且在 $x=1/2$ 过零。}{099-riccati-logarithmic-derivative-poles}
+\AtlasFigure{100-dirichlet-energy-minimum}{对零边值问题 $-u''=1$，定义 $J[v]=\int_0^1(\tfrac12(v')^2-v)\,dx$。令 $u_*=x(1-x)/2$，沿扰动 $v=u_*+a\sin(\pi x)$ 作图，得到 $J[v]-J[u_*]=\pi^2a^2/4$。一般零端点扰动 $w$ 的能量增量为 $\tfrac12\int_0^1(w')^2\,dx$。}{100-dirichlet-energy-minimum}
+\end{document}

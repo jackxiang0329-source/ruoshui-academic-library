@@ -1,0 +1,236 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=twocol,10pt]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{cxInk}{HTML}{26354B}
+\definecolor{cxTeal}{HTML}{13787F}
+\definecolor{cxCoral}{HTML}{B45342}
+\definecolor{cxMuted}{HTML}{66778A}
+\tikzset{
+  cxOutline/.style={draw=cxInk,line width=.65pt},
+  cxGrid/.style={draw=cxMuted!70,line width=.48pt},
+  cxAxis/.style={draw=cxInk,-{Stealth[length=2.1mm]},line width=.65pt},
+  cxMain/.style={draw=cxTeal,line width=1.08pt,line cap=round},
+  cxGuide/.style={cxGrid,dashed},
+  cxVector/.style={cxMain,-{Stealth[length=2.1mm]}},
+  cxAlt/.style={cxMain,draw=cxCoral}
+}
+\newcommand{\BookTitle}{数理方程·百幅图形讲义}
+\newcommand{\BookSubtitle}{原创 TikZ 图谱 · 完整合订本（001—100）}
+\newcommand{\BookEnglishTitle}{A TikZ Atlas of Equations of Mathematical Physics}
+\newcommand{\BookAuthor}{三千弱水}
+\newcommand{\CoverSeed}{20261113}
+\newcommand{\CoverStyle}{1}
+\newcommand{\CoverKicker}{数理方程 · 可视化图谱}
+\title{\BookTitle}
+\subtitle{\BookSubtitle}
+\author{\BookAuthor}
+\date{2026 年 11 月}
+\version{4.7}
+\hypersetup{pdftitle={数理方程·百幅图形讲义},pdfauthor={三千弱水},
+  pdfsubject={数理方程原创 TikZ 讲义图谱}}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\ifnum\value{figure}<100 0\fi\ifnum\value{figure}<10 0\fi\arabic{figure}}
+\renewcommand{\theHfigure}{\arabic{figure}}
+\newcommand{\AtlasFigure}[3]{%
+  \begin{figure}[H]
+    \centering
+    \input{figures/#1.tex}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{../../templates/elegantbook/cover-design.tex}
+\hypersetup{pageanchor=true}
+\frontmatter
+\begingroup
+\small
+\setlength{\cftbeforechapskip}{1pt}
+\tableofcontents
+\endgroup
+\mainmatter
+\chapter{方程类型与定解条件}
+\section{二阶方程的三种类型}
+\AtlasFigure{001-elliptic-laplace-level-curves}{对二阶主部 $A u_{xx}+2B u_{xy}+C u_{yy}$，以 $B^2-AC$ 的符号分类。拉普拉斯方程 $u_{xx}+u_{yy}=0$ 的判别式为 $-1$，属于椭圆型。图示其解 $u=x^2-y^2$ 的两组等值线 $u=\pm1$ 与零等值线 $y=\pm x$。}{001-elliptic-laplace-level-curves}
+\AtlasFigure{002-parabolic-time-slices}{把 $u_t=\kappa u_{xx}$（$\kappa>0$）看作 $(x,t)$ 上的二阶方程，其主部只有 $\kappa u_{xx}$，所以 $B^2-AC=0$，属于抛物型。特征方程 $\kappa(dt)^2=0$ 给出重合的特征方向，特征曲线为 $t=\text{常数}$。}{002-parabolic-time-slices}
+\AtlasFigure{003-hyperbolic-wave-characteristics}{对 $u_{tt}-c^2u_{xx}=0$（$c>0$），$(x,t)$ 坐标下有 $A=-c^2,B=0,C=1$，判别式为 $c^2>0$，属于双曲型。由 $(dx)^2-c^2(dt)^2=0$ 得两族特征线 $x-ct=\text{常数}$ 与 $x+ct=\text{常数}$。图按 $c=1$ 绘制。}{003-hyperbolic-wave-characteristics}
+\clearpage
+\section{热通量与边界数据}
+\AtlasFigure{004-heat-control-volume-flux}{在一维均质介质中，将体积热容归一为 $1$，取热通量 $q=-\kappa u_x$，其中 $q>0$ 表示向右。无热源时 $\frac{d}{dt}\int_a^b u\,dx=q(a,t)-q(b,t)$，由此得 $u_t=-q_x=\kappa u_{xx}$。图示两端 $q$ 都为正时的流向。}{004-heat-control-volume-flux}
+\AtlasFigure{005-dirichlet-endpoint-values}{狄利克雷条件直接给定 $u(0,t)=T_L$、$u(L,t)=T_R$。无热源稳态满足 $u_{xx}=0$，故 $u_s(x)=T_L+(T_R-T_L)x/L$。图示 $T_L<T_R$，实心点表示端点值已给定。}{005-dirichlet-endpoint-values}
+\AtlasFigure{006-neumann-insulated-endpoints}{在区间 $[0,L]$，左、右外法向导数分别为 $-u_x(0,t)$ 与 $u_x(L,t)$。两端绝热时，两者均为 $0$。图示满足该条件的一条温度剖面 $u=1+\tfrac12\cos(\pi x/L)$，两端切线均水平。}{006-neumann-insulated-endpoints}
+\AtlasFigure{007-robin-convective-flux}{在右端 $x=L$，外法向为正向。若环境温度为 $T_\infty$、导热系数为 $k>0$、换热系数为 $h>0$，对流换热条件为 $-k u_x(L,t)=h[u(L,t)-T_\infty]$。图取 $u(L,t)>T_\infty$，因此热量向右流出。}{007-robin-convective-flux}
+\chapter{一维波动方程}
+\section{行波与依赖区间}
+\AtlasFigure{008-right-moving-wave-profile}{若 $F$ 二阶可微，则 $u(x,t)=F(x-ct)$ 满足 $u_{tt}=c^2u_{xx}$。取 $F(s)=e^{-s^2}$、$c=1$，图示 $t=0$ 和 $t=2$ 的剖面。峰值位置从 $x=0$ 移到 $x=2$，峰高保持为 $1$。}{008-right-moving-wave-profile}
+\AtlasFigure{009-dalembert-domain-of-dependence}{在整条实线上，取初位移 $f\in C^2$、初速度 $g\in C^1$，则 $u(x,t)=\tfrac12[f(x-ct)+f(x+ct)]+\tfrac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds$。因此点 $P=(x_0,t_0)$ 的值只依赖初位移在区间两端的值及初速度在该区间的积分。图示 $c=1$、$t_0>0$。}{009-dalembert-domain-of-dependence}
+\AtlasFigure{010-compact-pulse-finite-propagation}{若初位移为零、初速度为 $g=\mathbf1_{[-1,1]}$，达朗贝尔公式给出广义解 $u(x,t)=\tfrac1{2c}\operatorname{length}([x-ct,x+ct]\cap[-1,1])$。因此 $|x|>1+ct$ 时 $u=0$。图按 $c=1$ 绘制，虚线内且 $t>0$ 的区域有 $u>0$。}{010-compact-pulse-finite-propagation}
+\clearpage
+\section{端点反射与驻波}
+\AtlasFigure{011-fixed-end-odd-reflection}{在半直线 $x\ge0$ 上，若入射波为 $F(x+ct)$，为满足固定端条件 $u(0,t)=0$，可取反射波 $-F(ct-x)$，使两项在端点恰好抵消。图示一个正脉冲到达固定端之前和反射之后的剖面，箭头标示传播方向。}{011-fixed-end-odd-reflection}
+\AtlasFigure{012-fixed-string-standing-modes}{在 $0\le x\le L$ 上，两端固定的分离模态为 $u_n(x,t)=\sin(n\pi x/L)\cos(cn\pi t/L)$，$n=1,2,3,\ldots$。图示 $t=0$ 的前三个模态。第 $n$ 个模态在 $x=jL/n$ 处有节点，其中 $j=0,\ldots,n$。}{012-fixed-string-standing-modes}
+\chapter{一维热传导方程}
+\section{分离模态与热核}
+\AtlasFigure{013-heat-eigenmode-decay}{在 $0<x<\pi$ 上取 $\kappa=1$ 和齐次狄利克雷条件。若初值为 $\sin x$，则 $u(x,t)=e^{-t}\sin x$。图示 $t=0,\ln2,\ln4$ 的温度剖面，峰值依次为 $1,1/2,1/4$。}{013-heat-eigenmode-decay}
+\AtlasFigure{014-heat-kernel-width-and-mass}{在整条实线上，热核为 $G(x,t)=(4\pi\kappa t)^{-1/2}e^{-x^2/(4\kappa t)}$，$t>0$。图取 $\kappa=1$、$t=1/4,1$。时间变为四倍时，标准差变为两倍，峰值变为一半，且两条曲线在整条实线上的积分均为 $1$。}{014-heat-kernel-width-and-mass}
+\clearpage
+\section{温度平滑、传播与稳态}
+\AtlasFigure{015-heat-smooths-step}{在整条实线上，若初温为 $u(x,0)=\mathbf1_{(0,\infty)}(x)$，则 $t>0$ 的解为 $u(x,t)=\tfrac12[1+\operatorname{erf}(x/(2\sqrt{\kappa t}))]$。图取 $\kappa=1$、$t=1/4$。过渡曲线在原点为 $1/2$，两端分别趋于 $0$ 和 $1$。}{015-heat-smooths-step}
+\AtlasFigure{016-heat-instantaneous-propagation}{若 $f\ge0$、$f\in L^1(\mathbb R)$ 且 $\int_{\mathbb R}f>0$，则对任何 $t>0$ 和 $x\in\mathbb R$，$u(x,t)=\int_{\mathbb R}G(x-y,t)f(y)\,dy>0$。图以 $f=\mathbf1_{[-1,1]}$、$\kappa=1$、$t=1/4$ 为例，标出支撑外的正值。}{016-heat-instantaneous-propagation}
+\AtlasFigure{017-heat-converges-to-steady-profile}{在 $[0,1]$ 上令 $\kappa=1$、$u(0,t)=0$、$u(1,t)=1$。若初温为 $x+\tfrac14\sin(\pi x)$，则解为 $u=x+\tfrac14 e^{-\pi^2t}\sin(\pi x)$，一致趋于稳态 $u_s=x$。图示 $t=0$、$t=(\ln2)/\pi^2$ 与稳态。}{017-heat-converges-to-steady-profile}
+\chapter{分离变量与本征值}
+\section{端点条件如何选出本征值}
+\AtlasFigure{018-dirichlet-shooting}{分离热方程 $u_t=\kappa u_{xx}$，取 $u=XT$，得到 $-X''=\lambda X$、$T'=-\kappa\lambda T$。在 $[0,1]$ 上规定 $X(0)=X(1)=0$。若 $\lambda=k^2>0$，从左端发出的正弦解在右端取零当且仅当 $k=n\pi$（$n=1,2,3,\ldots$）。图比较 $k=\pi/2,\pi,3\pi/2$。}{018-dirichlet-shooting}
+\AtlasFigure{019-mixed-endpoint-quarter-waves}{在 $[0,L]$ 上取 $X(0)=0$、$X'(L)=0$。本征函数为 $X_n(x)=\sin((n+\tfrac12)\pi x/L)$，$n=0,1,2,\ldots$。图示前两支模态，左端位移为零，右端切线水平。}{019-mixed-endpoint-quarter-waves}
+\AtlasFigure{020-neumann-zero-mode}{对 $X'(0)=X'(L)=0$，常数 $X_0=1$ 对应 $\lambda_0=0$，其余模态为 $X_n=\cos(n\pi x/L)$。热方程解的常数项是初温的平均值，非零模态按 $e^{-\kappa\lambda_n t}$ 衰减。图对比常数模态和第一余弦模态。}{020-neumann-zero-mode}
+\clearpage
+\section{罗宾谱与加权正交}
+\AtlasFigure{021-robin-eigenvalue-intersections}{对 $X(0)=0$、$X'(1)+X(1)=0$，正本征值写成 $\lambda=k^2$。代入 $X=\sin(kx)$ 后得 $k\cos k+\sin k=0$，即 $-k\cot k=1$。图示前两个交点，分别位于 $(\pi/2,\pi)$ 和 $(3\pi/2,2\pi)$。}{021-robin-eigenvalue-intersections}
+\AtlasFigure{022-sine-orthogonality-signed-areas}{在 $[0,L]$，$\sin(\pi x/L)\sin(2\pi x/L)$ 关于 $x=L/2$ 反对称，积分为零。一般地，$\int_0^L\sin(m\pi x/L)\sin(n\pi x/L)\,dx=0$（$m\ne n$），$m=n$ 时为 $L/2$，其中 $m,n$ 为正整数。}{022-sine-orthogonality-signed-areas}
+\AtlasFigure{023-weighted-sturm-liouville-coordinate}{令 $s=x+x^2/2$，$0\le x\le1$，则 $ds=(1+x)dx$、$S=s(1)=3/2$。在两端取零的条件下，$X_n(x)=\sin(n\pi s(x)/S)$ 是 $-[X'/(1+x)]'=\lambda(1+x)X$ 的本征函数，按权 $1+x$ 正交。图比较第二模态在 $s$ 与 $x$ 坐标中的内节点。}{023-weighted-sturm-liouville-coordinate}
+\chapter{傅里叶展开与收敛}
+\section{半区间延拓与系数}
+\AtlasFigure{024-odd-extension-for-sine-series}{把 $f(x)=x$（$0<x<1$）奇延拓到 $(-1,1)$，再作周期为 $2$ 的延拓。正弦系数为 $b_n=2\int_0^1x\sin(n\pi x)dx=2(-1)^{n+1}/(n\pi)$。在 $x=\pm1$ 处，级数收敛到左右极限的平均值 $0$。}{024-odd-extension-for-sine-series}
+\AtlasFigure{025-even-extension-for-cosine-series}{同样把 $f(x)=x$（$0\le x\le1$）作偶延拓和周期 $2$ 延拓，得到折线。常数项为 $1/2$，第 $n$ 个余弦系数为 $a_n=2[(-1)^n-1]/(n\pi)^2$。所有正弦系数为零，非零余弦项只出现在奇数 $n$。}{025-even-extension-for-cosine-series}
+\AtlasFigure{026-fourier-projection-geometry}{对实值 $f\in L^2(0,L)$，令 $e_n=\sqrt{2/L}\sin(n\pi x/L)$。投影 $P_Nf=\sum_{n=1}^N\langle f,e_n\rangle e_n$，余项与前 $N$ 个基函数都正交。图示 $N=2$ 时的抽象几何关系。}{026-fourier-projection-geometry}
+\clearpage
+\section{跃点、吉布斯现象与能量}
+\AtlasFigure{027-fourier-gibbs-square-wave}{取周期 $2\pi$ 的方波 $f(x)=\operatorname{sgn}(\sin x)$，画出前 $M=3,15$ 个非零项 $S_M(x)=\tfrac4\pi\sum_{j=0}^{M-1}\sin((2j+1)x)/(2j+1)$。原点两侧的超调峰向跃点靠近，峰高相对跃幅的极限约为 $8.95\%$，而 $S_M(0)=0$。}{027-fourier-gibbs-square-wave}
+\AtlasFigure{028-parseval-spectrum-energy}{在 $(0,1)$ 上取 $f=\sin(\pi x)+\tfrac12\sin(2\pi x)+\tfrac14\sin(3\pi x)$。三个模态的能量分别为 $1/2,1/8,1/32$，合计 $\|f\|_2^2=21/32$。图中柱高是能量，等于相应正弦系数的平方乘以 $1/2$。}{028-parseval-spectrum-energy}
+\AtlasFigure{029-heat-selective-frequency-decay}{在 $(0,\pi)$ 上，齐次狄利克雷热方程的初值若为 $\sin x+\sin3x$，且 $\kappa=1$，则 $u=e^{-t}\sin x+e^{-9t}\sin3x$。第三模态与第一模态的振幅之比为 $e^{-8t}$。图取 $t=0$ 和 $t=(\ln2)/8$，比值由 $1$ 变为 $1/2$。}{029-heat-selective-frequency-decay}
+\chapter{本征展开的边值问题}
+\section{热方程的模态与边界提升}
+\AtlasFigure{030-insulated-mean-temperature}{在 $[0,1]$ 上取 $\kappa=1$ 和齐次诺伊曼条件。若 $u(x,0)=1+\tfrac12\cos(\pi x)-\tfrac14\cos(2\pi x)$，则两余弦项分别乘 $e^{-\pi^2t}$、$e^{-4\pi^2t}$。图示初值、$t=(\ln2)/\pi^2$ 和稳态 $1$，平均值始终是 $1$。}{030-insulated-mean-temperature}
+\AtlasFigure{031-boundary-lift-forced-heat}{对 $u_t=u_{xx}$，设 $u(0,t)=0$、$u(1,t)=t$。取边界提升函数 $\ell(x,t)=tx$，令 $v=u-\ell$，则 $v(0,t)=v(1,t)=0$、$v_t=v_{xx}-x$。左图是两个时刻的提升函数，右图是变换后方程中的源项。}{031-boundary-lift-forced-heat}
+\AtlasFigure{032-forced-mode-duhamel}{若 $a'(t)+\lambda a(t)=q(t)$、$a(0)=0$，则 $a(t)=\int_0^t e^{-\lambda(t-s)}q(s)\,ds$。图取 $q(s)=1$、$\lambda=1$、$t=2$，着色面积为 $1-e^{-2}$，较早的源项受到更强的指数衰减。}{032-forced-mode-duhamel}
+\clearpage
+\section{波动与矩形域的分离展开}
+\AtlasFigure{033-wave-mode-amplitudes}{在 $[0,1]$ 上取 $c=1$，固定两端。若 $u(x,0)=\sin(\pi x)+\tfrac12\sin(2\pi x)$、$u_t(x,0)=0$，则两个模态的时间系数为 $\cos(\pi t)$ 与 $\tfrac12\cos(2\pi t)$。图示时间系数，第二模态的频率是第一模态的两倍。}{033-wave-mode-amplitudes}
+\AtlasFigure{034-rectangular-mode-nodal-lines}{对边长 $a,b$ 的固定矩形膜，空间模态为 $X_{mn}=\sin(m\pi x/a)\sin(n\pi y/b)$。图取 $(m,n)=(2,3)$，内部节点线为 $x=a/2$、$y=b/3$ 和 $y=2b/3$，相邻小矩形内的位移符号相反。}{034-rectangular-mode-nodal-lines}
+\chapter{拉普拉斯方程与泊松方程}
+\section{调和函数的圆平均与极坐标形式}
+\AtlasFigure{035-harmonic-mean-value}{若 $u$ 在闭圆盘的邻域内调和，则 $u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+r(\cos\theta,\sin\theta))\,d\theta$。以 $u=x^2-y^2$、$a=(1,0)$ 为例，圆周取值为 $1+2r\cos\theta+r^2\cos2\theta$，平均值为 $1$。}{035-harmonic-mean-value}
+\AtlasFigure{036-annulus-logarithmic-solution}{在圆环 $1<r<2$ 上，径向调和函数满足 $(ru')'=0$。取 $u(1)=0$、$u(2)=1$，得 $u(r)=\ln r/\ln2$。图中三条圆周为 $r=1,\sqrt2,2$，对应温度 $0,1/2,1$。}{036-annulus-logarithmic-solution}
+\AtlasFigure{037-harmonic-cubic-polar-sectors}{函数 $u=r^3\cos3\theta=x^3-3xy^2$ 满足 $\Delta u=0$。在圆盘内，零集由 $\theta=\pi/6+k\pi/3$（$k=0,\ldots,5$）的六条射线组成。相邻扇区内，$u$ 的符号相反。}{037-harmonic-cubic-polar-sectors}
+\clearpage
+\section{泊松方程的源项与通量}
+\AtlasFigure{038-poisson-disk-constant-source}{在单位圆盘求解 $-\Delta u=4$、$u|_{r=1}=0$，得到 $u=1-r^2$。左图为等值圆，右图为从圆心到边界的径向剖面。最大值为 $u(0)=1$。}{038-poisson-disk-constant-source}
+\AtlasFigure{039-poisson-rectangular-source}{在单位正方形取 $u=x(1-x)y(1-y)$，则四边均有 $u=0$，且 $-\Delta u=2[x(1-x)+y(1-y)]$。图示中线 $y=1/2$ 及该线上的剖面 $u(x,1/2)=x(1-x)/4$。}{039-poisson-rectangular-source}
+\AtlasFigure{040-poisson-divergence-flux}{由散度定理，若 $-\Delta u=f$，则 $\int_\Omega f\,dA=\int_{\partial\Omega}(-\nabla u)\cdot n\,ds$。对单位圆盘上的 $u=1-r^2$，有 $f=4$，边界外向通量密度为 $2$，两种积分都等于 $4\pi$。}{040-poisson-divergence-flux}
+\chapter{最大值原理与定解问题}
+\section{边界控制内部极值}
+\AtlasFigure{041-maximum-principle-linear}{在单位圆盘上，$u(x,y)=x$ 是调和函数。它的等值线是竖直线段，最大值 $1$ 和最小值 $-1$ 分别在 $(1,0)$ 和 $(-1,0)$ 取得。内部每一点满足 $-1<u<1$。}{041-maximum-principle-linear}
+\AtlasFigure{042-strong-principle-mean-rigidity}{设 $u$ 在连通域内调和，并在内点 $a$ 取全域最大值 $M$。对任意充分小的半径，圆周上 $u\le M$，其平均值却等于 $u(a)=M$。连续性迫使每条这样的圆周上 $u\equiv M$。因此取最大值的点集既开又闭，故 $u\equiv M$。}{042-strong-principle-mean-rigidity}
+\AtlasFigure{043-poisson-sign-comparison}{在有界域内，设 $u,v$ 在内部二阶连续可微、在闭域连续。若 $-\Delta u\ge-\Delta v$，且 $u\ge v$ 在边界成立，则 $u\ge v$ 在内部也成立。例中单位圆盘上取 $u=1-r^2$、$v=0$，两者边值相同，但 $-\Delta u=4>-\Delta v=0$，故 $u>v$ 于内部。}{043-poisson-sign-comparison}
+\clearpage
+\section{唯一性与边界相容条件}
+\AtlasFigure{044-dirichlet-stability-envelope}{在有界域内，若 $u,v$ 均调和且在闭域上连续，边界上 $|u-v|\le\varepsilon$，则闭域上也有 $|u-v|\le\varepsilon$。对 $u-v$ 和 $v-u$ 分别应用最大值原理即可。令 $\varepsilon=0$ 得到同一边界数据的唯一性。}{044-dirichlet-stability-envelope}
+\AtlasFigure{045-neumann-compatibility}{若 $\Delta u=f$、$\partial_nu=g$，则 $\int_\Omega f\,dA=\int_{\partial\Omega}g\,ds$ 是必要条件。例中单位圆盘取 $u=r^2$，有 $f=4$、$g=2$，两侧等于 $4\pi$。加任意常数仍给出同一组源项和边界数据。}{045-neumann-compatibility}
+\chapter{圆盘边值问题与泊松核}
+\section{角向模态与内部衰减}
+\AtlasFigure{046-disk-first-fourier-mode}{单位圆上的狄利克雷数据 $g(\theta)=\cos\theta$ 给出圆盘内的调和解 $u(r,\theta)=r\cos\theta$。左图标出正负半圆，右图比较边界和内圆 $r=1/2$ 上的角向剖面。}{046-disk-first-fourier-mode}
+\AtlasFigure{047-disk-high-modes-radial-decay}{单位圆盘上，边界模态 $\cos(n\theta)$ 的调和延拓为 $r^n\cos(n\theta)$。图沿 $\theta=0$ 比较 $n=1,2,4$，半径 $r=1/2$ 处的值分别为 $1/2,1/4,1/16$。$n=0$ 对应恒定的平均值。}{047-disk-high-modes-radial-decay}
+\AtlasFigure{048-disk-poisson-kernel}{单位圆盘内，$u(r,\theta)=\tfrac1{2\pi}\int_{-\pi}^{\pi}P_r(\theta-\phi)g(\phi)\,d\phi$，其中 $P_r(t)=(1-r^2)/(1-2r\cos t+r^2)$。$P_r>0$，且整周平均为 $1$。图比较 $r=0,1/2,4/5$。}{048-disk-poisson-kernel}
+\clearpage
+\section{边界弧的权重与矩形域解}
+\AtlasFigure{049-harmonic-measure-semicircle}{单位圆的右半圆上取边值 $1$，左半圆上取 $0$。内部解是右半圆的泊松权重。沿正实轴有 $u(r,0)=\tfrac12+\tfrac2\pi\arctan r$，$0\le r<1$，从圆心的 $1/2$ 增至趋近右端时的 $1$。}{049-harmonic-measure-semicircle}
+\AtlasFigure{050-laplace-rectangle-top-mode}{在 $0<x<1,\ 0<y<1$ 的正方形内解 $\Delta u=0$，令三边为零，顶边 $u(x,1)=\sin(\pi x)$。分离变量得 $u=\sin(\pi x)\sinh(\pi y)/\sinh\pi$。图比较顶边与中线 $y=1/2$ 的剖面。}{050-laplace-rectangle-top-mode}
+\AtlasFigure{051-laplace-rectangle-mode-filter}{在单位正方形，顶边的 $sin(n\pi x)$ 数据对应内部因子 $A_n(y)=\sinh(n\pi y)/\sinh(n\pi)$，其余三边为零。图示 $n=1,2,3$ 的归一化因子。对 $0<y<1$，模态阶数越高，$A_n(y)$ 越小。}{051-laplace-rectangle-mode-filter}
+\chapter{基本解与点源}
+\section{点源、通量与狄拉克分布}
+\AtlasFigure{052-logarithmic-fundamental-solution}{取算子 $-\Delta$。二维基本解为 $\Phi_2(r)=-\ln r/(2\pi)$，在 $r>0$ 上调和，并满足 $-\Delta\Phi_2=\delta_0$。图示以原点为中心的圆周，径向外通量密度为 $-\partial_r\Phi_2=1/(2\pi r)$，故任意半径的圆周上总通量都是 $1$。}{052-logarithmic-fundamental-solution}
+\AtlasFigure{053-inverse-radius-fundamental-solution}{在三维，$\Phi_3(r)=1/(4\pi r)$ 满足 $-\Delta\Phi_3=\delta_0$。以点源为中心的球面上，通量密度为 $1/(4\pi r^2)$，乘以球面积 $4\pi r^2$ 后得到总通量 $1$。右图画出 $4\pi\Phi_3(r)=1/r$ 的径向剖面。}{053-inverse-radius-fundamental-solution}
+\AtlasFigure{054-delta-rectangular-approximation}{令 $\delta_\varepsilon(x)=\mathbf1_{[-\varepsilon,\varepsilon]}(x)/(2\varepsilon)$。其积分恒为 $1$。对任意光滑紧支撑的测试函数 $\varphi$，$\int\delta_\varepsilon(x)\varphi(x)\,dx\to\varphi(0)$，故 $\delta_\varepsilon$ 在分布意义下趋于 $\delta_0$。图示宽度减半而高度倍增。}{054-delta-rectangular-approximation}
+\clearpage
+\section{卷积解与有限区间的格林函数}
+\AtlasFigure{055-one-dimensional-volume-potential}{在实线上取 $-u''=\mathbf1_{[-1,1]}$。用基本解 $\Phi_1(x)=-|x|/2$ 卷积得到特解 $u(x)=-(1+x^2)/2$（$|x|\le1$）和 $u(x)=-|x|$（$|x|\ge1$）。函数值与一阶导数在 $x=\pm1$ 连续。}{055-one-dimensional-volume-potential}
+\AtlasFigure{056-punctured-domain-inner-normal}{在 $\Omega\setminus\overline{B_\varepsilon(\xi)}$ 上应用格林恒等式时，小圆边界的外法向为 $-e_r$。对二维基本解，$\partial_n\Phi_2=1/(2\pi\varepsilon)$。若 $v$ 在 $\xi$ 附近连续，则小圆上的 $\int v\partial_n\Phi_2\,ds\to v(\xi)$。}{056-punctured-domain-inner-normal}
+\AtlasFigure{057-interval-dirichlet-green-function}{在 $(0,1)$ 上，$-d^2/dx^2$ 的零狄利克雷格林函数为 $G(x,\xi)=\min(x,\xi)[1-\max(x,\xi)]$。图取 $\xi=1/3$。折线在源点连续，斜率由 $1-\xi$ 变为 $-\xi$，故 $-G_{xx}=\delta_\xi$。}{057-interval-dirichlet-green-function}
+\chapter{格林函数与镜像法}
+\section{互易性和半平面镜像}
+\AtlasFigure{058-interval-green-reciprocity}{区间格林函数满足 $G(x,\xi)=G(\xi,x)$。图分别以 $1/4$ 和 $3/4$ 为源点绘制两条折线，在交换后的观测点均得到 $G(3/4,1/4)=G(1/4,3/4)=1/16$。}{058-interval-green-reciprocity}
+\AtlasFigure{059-upper-half-plane-dirichlet-image}{在上半平面取源点 $\xi=(0,a)$（$a>0$），反射点为 $\xi^*=(0,-a)$。零狄利克雷格林函数为 $G_D(x,\xi)=\Phi_2(|x-\xi|)-\Phi_2(|x-\xi^*|)$。边界点 $q$ 到两点等距，因此 $G_D(q,\xi)=0$。}{059-upper-half-plane-dirichlet-image}
+\AtlasFigure{060-upper-half-plane-neumann-image}{上半平面内，取 $G_N(x,\xi)=\Phi_2(|x-\xi|)+\Phi_2(|x-\xi^*|)$。它满足 $-\Delta_x G_N=\delta_\xi$，且直线边界上 $\partial_nG_N=0$。该构造允许对数增长，当 $|x|	o\infty$ 时，该函数等于 $-\ln|x|/\pi+o(1)$。}{060-upper-half-plane-neumann-image}
+\clearpage
+\section{圆反演、圆盘格林函数与正性}
+\AtlasFigure{061-kelvin-inversion-circle-identity}{对单位圆内的非零源点 $\xi$，取反演点 $\xi^*=\xi/|\xi|^2$。任意单位圆上的 $q$ 满足 $|q-\xi|=|\xi|\,|q-\xi^*|$。图取 $|\xi|=1/2$，故 $|\xi^*|=2$。}{061-kelvin-inversion-circle-identity}
+\AtlasFigure{062-disk-green-source-at-center}{在单位圆盘，源点在圆心时，零狄利克雷格林函数为 $G(x,0)=-\ln|x|/(2\pi)$。它在边界为零、在内部为正，并在 $x\to0$ 时趋于 $+\infty$。左图显示同心等值线，右图为 $2\pi G$ 的径向剖面。}{062-disk-green-source-at-center}
+\AtlasFigure{063-disk-green-off-center-positivity}{把平面记成复数坐标。对 $|\xi|<1$，$G(z,\xi)=\tfrac1{2\pi}\ln\left|\frac{1-\bar\xi z}{z-\xi}\right|$。在 $|z|=1$ 时分子、分母等模；在盘内，分子模的平方比分母模的平方大 $(1-|z|^2)(1-|\xi|^2)$，所以对盘内 $z\ne\xi$ 有 $G>0$。图取 $\xi=1/2$，画两条 $G$ 的等值圆。}{063-disk-green-off-center-positivity}
+\chapter{积分表示与边界核}
+\section{区间上的体源与端点数据}
+\AtlasFigure{064-interval-green-integral-area}{若 $-u''=1$，且 $u(0)=u(1)=0$，则 $u(x)=\int_0^1 G(x,\xi)\,d\xi$。固定 $x=1/4$，视 $\xi$ 为积分变量，被积函数为底长 $1$、高 $3/16$ 的三角形，所以 $u(1/4)=3/32$。一般地，$u(x)=x(1-x)/2$。}{064-interval-green-integral-area}
+\AtlasFigure{065-interval-boundary-weights}{若 $-u''=f$，$u(0)=\alpha$、$u(1)=\beta$，则 $u(x)=(1-x)\alpha+x\beta+\int_0^1G(x,\xi)f(\xi)\,d\xi$。图示两端点的权重 $1-x$ 和 $x$，它们都非负，且相加为 $1$。}{065-interval-boundary-weights}
+\AtlasFigure{066-green-volume-boundary-representation}{对足够光滑的有界域，设 $-\Delta u=f$、$u=g$ 于边界。令 $G$ 为 $-\Delta$ 的零狄利克雷格林函数，则 $u(x)=\int_\Omega G(x,\xi)f(\xi)\,d\xi-\int_{\partial\Omega}g(q)\partial_{n_q}G(x,q)\,ds_q$。图以 $\xi$ 表示域内积分点、$q$ 表示边界积分点。}{066-green-volume-boundary-representation}
+\clearpage
+\section{上半平面的泊松积分}
+\AtlasFigure{067-half-plane-poisson-kernel-width}{对上半平面零边值格林函数取边界负外法向导数，得到 $P_y(s)=\frac1\pi\frac{y}{s^2+y^2}$（$y>0$）。图比较 $y=1/2,1$。两条曲线在整条实线上的积分均为 $1$，半高点分别在 $s=\pm1/2$ 和 $s=\pm1$。}{067-half-plane-poisson-kernel-width}
+\AtlasFigure{068-half-plane-boundary-segment-weight}{上半平面的边值在 $[-1,1]$ 上为 $1$、其余处为 $0$。对观察点 $(x,y)$，$u(x,y)=\frac1\pi\bigl[\arctan((1-x)/y)-\arctan((-1-x)/y)\bigr]$。方括号等于该线段在观察点张开的角 $\omega$。在 $(0,1)$，张角为 $\pi/2$，故 $u=1/2$。}{068-half-plane-boundary-segment-weight}
+\chapter{高维波动与传播}
+\section{依赖区域与惠更斯原理}
+\AtlasFigure{069-backward-wave-cone}{对波动方程 $u_{tt}=c^2\Delta u$，时空点 $(x_0,t_0)$ 的后向依赖锥满足 $|x-x_0|\le c(t_0-t)$、$0\le t\le t_0$。图为通过 $x_0$ 的一条空间直线与时间轴所成平面内的截面，横坐标为沿该直线的有向位移 $s$，绘图取 $c=1$。}{069-backward-wave-cone}
+\AtlasFigure{070-kirchhoff-spherical-average}{在 $\mathbb R^3$ 中取零初位移和光滑初速度 $g$。基尔霍夫公式给出 $u(x,t)=\frac{1}{4\pi c^2t}\int_{|y-x|=ct}g(y)\,dS_y$（$t>0$），即球面平均值乘以 $t$。取 $g\equiv1$ 时得到 $u=t$。}{070-kirchhoff-spherical-average}
+\AtlasFigure{071-poisson-wave-disk-average}{在 $\mathbb R^2$ 中取零初位移和光滑初速度 $g$，则 $u(x,t)=\frac{1}{2\pi c}\int_{|y-x|<ct}\frac{g(y)}{\sqrt{c^2t^2-|y-x|^2}}\,dA_y$。核在圆周附近增大，其奇性可积。取 $g\equiv1$ 仍得到 $u=t$。}{071-poisson-wave-disk-average}
+\clearpage
+\section{球面行波与矩形膜}
+\AtlasFigure{072-radial-wave-reduction}{三维径向解 $u(r,t)$ 在 $r>0$ 时满足 $u_{tt}=c^2(u_{rr}+2u_r/r)$。令 $v=ru$，得 $v_{tt}=c^2v_{rr}$。离开原点的出射波可写成 $u=F(r-ct)/r$。图示脉冲向外移动，标出的特征线 $r=ct$ 上振幅按 $1/r$ 减小。}{072-radial-wave-reduction}
+\AtlasFigure{073-square-membrane-degenerate-modes}{单位正方形膜固定四边时，$X_{mn}=\sin(m\pi x)\sin(n\pi y)$ 的角频率为 $c\pi\sqrt{m^2+n^2}$。$(m,n)=(1,2),(2,1)$ 的频率相同，内部节点分别为 $y=1/2$ 与 $x=1/2$。任意非零线性组合仍是同一频率的空间模态。}{073-square-membrane-degenerate-modes}
+\AtlasFigure{074-plane-wave-phase-fronts}{令 $u(x,t)=\cos(k\cdot x-\omega t)$，其中 $k\ne0$、$\omega=c|k|>0$。等相位条件 $k\cdot x=\omega t+\text{常数}$ 给出一族平行超平面。图在二维截面上画出三条同相位线，其间距为 $2\pi/|k|$，并沿 $k$ 方向以速度 $c$ 移动。}{074-plane-wave-phase-fronts}
+\chapter{高维扩散与边界}
+\section{热核、协方差与长时尺度}
+\AtlasFigure{075-two-dimensional-heat-kernel}{二维自由热核为 $G(x,y,t)=(4\pi\kappa t)^{-1}\exp[-(x^2+y^2)/(4\kappa t)]$。图取 $\kappa=1$，比较 $t=1/4$ 与 $t=1$ 的径向剖面。相对峰值降到同一比例时，较晚剖面的半径是较早的两倍，峰高是较早的四分之一。}{075-two-dimensional-heat-kernel}
+\AtlasFigure{076-anisotropic-diffusion-ellipses}{对 $u_t=\kappa_xu_{xx}+\kappa_yu_{yy}$（$\kappa_x,\kappa_y>0$），自由热核的等值线满足 $x^2/\kappa_x+y^2/\kappa_y=\text{常数}$。图取 $\kappa_x=4\kappa_y$，因此水平半轴长度为竖直半轴的两倍。}{076-anisotropic-diffusion-ellipses}
+\AtlasFigure{077-diffusion-second-moment}{对于热核 $G_t$，每个坐标的二阶矩为 $2\kappa t$。若初始质量密度 $f\ge0$ 的积分为 $1$ 且二阶矩有限，则 $G_t*f$ 的均值保持不变，任一坐标的方差为 $\sigma_0^2+2\kappa t$。图取 $\sigma_0^2=1$、$\kappa=1/2$。}{077-diffusion-second-moment}
+\clearpage
+\section{吸收、绝热与二维模态衰减}
+\AtlasFigure{078-heat-half-space-image}{设 $H=\{x_d>0\}$，$\xi\in H$，$\xi^*$ 是关于 $x_d=0$ 的反射点。对自由热核 $G_t$，取 $G_t(x-\xi)-G_t(x-\xi^*)$ 实现零温边界，取两项之和实现绝热边界。图示边界点 $q$ 到两点等距。}{078-heat-half-space-image}
+\AtlasFigure{079-heat-mass-boundary-flux}{若 $u_t=\kappa\Delta u$，则 $\frac{d}{dt}\int_\Omega u\,dx=\kappa\int_{\partial\Omega}\partial_nu\,dS$。绝热边界使总量恒定。若在连通有界光滑域取零温边界，初值非负且非零，则正时刻向外流失热量，边界处的 $\partial_nu$ 为负。图中指数曲线对应单位正方形内的单模态初温 $\sin(\pi x)\sin(\pi y)$，横轴为 $\tau=2\kappa\pi^2t$。}{079-heat-mass-boundary-flux}
+\AtlasFigure{080-rectangular-heat-eigenvalue-decay}{单位正方形四边取零温。初值若为 $\sin(m\pi x)\sin(n\pi y)$，则解等于该模态乘以 $e^{-\kappa\pi^2(m^2+n^2)t}$。图用 $\tau=\kappa\pi^2t$，比较 $(1,1)$、$(1,2)$、$(2,2)$ 的振幅。}{080-rectangular-heat-eigenvalue-decay}
+\chapter{亥姆霍兹方程与定频波}
+\section{从时间谐振到空间本征问题}
+\AtlasFigure{081-time-harmonic-complex-amplitude}{取 $u(x,t)=\operatorname{Re}[U(x)e^{-i\omega t}]$，其中 $\omega>0$、$k=\omega/c$，得到 $\Delta U+k^2U=0$。图固定一个空间点，取 $U=1+i$，画出旋转向量 $Ue^{-i\omega t}$在 $t=0$、$t=\pi/(2\omega)$ 两个时刻的位置。}{081-time-harmonic-complex-amplitude}
+\AtlasFigure{082-helmholtz-interval-resonant-wavenumbers}{区间 $(0,L)$ 上，$U''+k^2U=0$、$U(0)=U(L)=0$ 有非零解的正波数是 $k_n=n\pi/L$。图用无量纲波数 $kL$ 展示前三个允许值，连续曲线为满足左端条件的试探解在右端的值 $\sin(kL)$。}{082-helmholtz-interval-resonant-wavenumbers}
+\clearpage
+\section{出射辐射与截止模态}
+\AtlasFigure{083-outgoing-spherical-helmholtz-wave}{采用 $e^{-i\omega t}$ 的时间约定时，三维出射基本解为 $G_k(r)=e^{ikr}/(4\pi r)$（$k>0$），满足 $(-\Delta-k^2)G_k=\delta_0$。图用无量纲横轴 $kr$，将实部乘以 $4\pi/k$ 后绘制，虚线为包络。等相位面随时间向外移动。}{083-outgoing-spherical-helmholtz-wave}
+\AtlasFigure{084-waveguide-cutoff-propagation-decay}{二维条形波导 $0<y<a$ 的两侧取零狄利克雷条件。设 $U=X(x)\sin(n\pi y/a)$，则 $X''+[k^2-(n\pi/a)^2]X=0$。高于截止时有行波，低于截止时，向正方向有界的解呈指数衰减。恰在截止时 $X''=0$。}{084-waveguide-cutoff-propagation-decay}
+\chapter{贝塞尔函数与圆形区域}
+\section{径向方程、原点行为与零点}
+\AtlasFigure{085-bessel-first-kind-orders}{设 $(\Delta+k^2)u=0$，取 $u=R(r)\cos(m\theta)$、$k>0$，令 $\rho=kr$，得 $\rho^2R_{\rho\rho}+\rho R_\rho+(\rho^2-m^2)R=0$。图比较正则解 $J_0,J_1,J_2$。在 $\rho=0$ 处，$J_0(0)=1$，$J_1(0)=J_2(0)=0$。}{085-bessel-first-kind-orders}
+\AtlasFigure{086-bessel-origin-regularity}{零阶贝塞尔方程的两个独立解为 $J_0,Y_0$。当 $\rho\downarrow0$ 时，$J_0(\rho)\to1$，$Y_0(\rho)=\frac2\pi[\log(\rho/2)+\gamma]+o(1)$，其中 $\gamma$ 是欧拉常数。若物理解在圆心有界，径向系数中的 $Y_0$ 项须为零。}{086-bessel-origin-regularity}
+\AtlasFigure{087-bessel-dirichlet-zero-selection}{半径为 $a$ 的固定边界要求 $R(a)=0$。轴对称正则模态为 $R(r)=J_0(kr)$，故 $ka=j_{0,n}$，其中 $j_{0,n}$ 是 $J_0$ 的第 $n$ 个正零点。图标出前三个正零点，依次约为 $2.4048,5.5201,8.6537$。}{087-bessel-dirichlet-zero-selection}
+\clearpage
+\section{径向正交、圆膜节点与修正方程}
+\AtlasFigure{088-bessel-radial-weight}{在单位圆盘，令 $R_n(r)=J_0(j_{0,n}r)$。$R_1,R_2$ 满足 $\int_0^1 rR_1R_2\,dr=0$。图中曲线为 $rR_1R_2$，两块阴影的有向面积相消，分界点为 $j_{0,1}/j_{0,2}$。}{088-bessel-radial-weight}
+\AtlasFigure{089-circular-membrane-nodal-pattern}{单位圆膜的空间模态 $J_2(j_{2,2}r)\cos(2\theta)$ 在 $r=j_{2,1}/j_{2,2}$ 处有一条内节圆，在 $\theta=\pi/4,3\pi/4$ 两条直径上为零。图中颜色及正负号表示该空间模态的符号，外圆周固定。}{089-circular-membrane-nodal-pattern}
+\AtlasFigure{090-modified-bessel-sign-change}{分离 $(\Delta-\mu^2)u=0$（$\mu>0$）的轴对称解，令 $\rho=\mu r$，得到 $\rho^2R_{\rho\rho}+\rho R_\rho-\rho^2R=0$。图画出 $I_0,K_0$ 的正值。含原点时可取正则支 $I_0$，若在外域要求无穷远衰减，可取 $K_0$。}{090-modified-bessel-sign-change}
+\chapter{勒让德函数与球面模态}
+\section{低阶多项式、正交与缔合函数}
+\AtlasFigure{091-legendre-first-polynomials}{对轴对称球面本征问题，令 $x=\cos\theta$，其中 $\theta$ 是极角，得到 $[(1-x^2)P_\ell']'+\ell(\ell+1)P_\ell=0$。图示 $P_0=1$、$P_1=x$、$P_2=(3x^2-1)/2$、$P_3=(5x^3-3x)/2$，四条曲线均在 $x=1$ 处取 $1$。}{091-legendre-first-polynomials}
+\AtlasFigure{092-legendre-orthogonality-measure}{$x=\cos\theta$ 将 $\sin\theta\,d\theta$ 化为 $-dx$，因而轴对称球面正交化为 $\int_{-1}^1P_\ell P_m\,dx=\frac{2}{2\ell+1}\delta_{\ell m}$。图画出 $P_0P_2=P_2$ 的有向面积，正、负部分的总面积相等。}{092-legendre-orthogonality-measure}
+\AtlasFigure{093-associated-legendre-polar-angle}{带有方位因子 $e^{im\varphi}$ 的球面模态，极角因子是缔合勒让德函数。图取 $\ell=2,m=1$，采用含 $(-1)^m$ 的约定，$P_2^1(\cos\theta)=-3\cos\theta\sin\theta$。极角 $\theta$ 从北极的 $0$ 增至南极的 $\pi$。}{093-associated-legendre-polar-angle}
+\clearpage
+\section{球面节点与球内外径向解}
+\AtlasFigure{094-zonal-harmonic-nodal-latitudes}{轴对称二阶球面模态可取 $P_2(\cos\theta)$。它在 $\cos\theta=\pm1/\sqrt3$ 两条纬线上为零，两极附近为正，赤道附近为负。图示通过极轴的子午面截面，虚线标出两条节纬线在截面中的高度。}{094-zonal-harmonic-nodal-latitudes}
+\AtlasFigure{095-spherical-interior-exterior-mode}{在 $r=a$ 处给定 $u=P_2(\cos\theta)$。拉普拉斯方程的球内正则解为 $(r/a)^2P_2(\cos\theta)$，球外衰减解为 $(a/r)^3P_2(\cos\theta)$。图画出两个解的径向因子，分别在各自区域内取值。}{095-spherical-interior-exterior-mode}
+\chapter{典型边值问题}
+\section{圆盘冷却与圆环本征值}
+\AtlasFigure{096-disk-heat-dirichlet-first-mode}{单位圆盘边界保持零温，初温为 $J_0(j_{0,1}r)$。解为 $e^{-\tau}J_0(j_{0,1}r)$，其中 $\tau=\kappa j_{0,1}^2 t$、$\kappa>0$。图示 $\tau=0,\log 2,\log 4$ 的剖面，中心温度依次为 $1,1/2,1/4$，圆周始终为零。}{096-disk-heat-dirichlet-first-mode}
+\AtlasFigure{097-disk-heat-neumann-radial-mode}{单位圆盘绝热时，轴对称非恒定模态满足 $J_0'(k)=0$，即 $J_1(k)=0$。取首个正零点 $k=j_{1,1}$，初温为 $1+0.7J_0(kr)$，则 $u=1+0.7e^{-\tau}J_0(kr)$，$\tau=\kappa k^2t$。图中两条剖面的面积平均均为 $1$，圆周处切线水平。}{097-disk-heat-neumann-radial-mode}
+\AtlasFigure{098-annulus-bessel-boundary-determinant}{取圆环 $a<r<1$，两条边界均固定。轴对称径向解为 $AJ_0(kr)+BY_0(kr)$，非零解要求 $J_0(ka)Y_0(k)-Y_0(ka)J_0(k)=0$。图取 $a=0.45$，画出最小正根 $k\approx 5.6676$ 的径向模态并将峰值归一。}{098-annulus-bessel-boundary-determinant}
+\clearpage
+\section{球面边界数据与模态时间演化}
+\AtlasFigure{099-ball-robin-dipole-response}{单位球内 $\Delta u=0$，在球面规定 $\partial_r u+h u=\cos\theta$，其中 $h>0$。有界解为 $u=r\cos\theta/(1+h)=z/(1+h)$。图在极轴上比较 $h=1,3$ 的剖面，北极值分别为 $1/2,1/4$。}{099-ball-robin-dipole-response}
+\AtlasFigure{100-same-eigenmode-three-equations}{设 $-\Delta\phi=\lambda\phi$（$\lambda>0$）且 $\phi$ 满足齐次边界。取 $u=A\phi$，热方程初值 $u(0)=\phi$ 给出 $A=e^{-\kappa\lambda t}$，波动方程加上零初速度给出 $A=\cos(c\sqrt\lambda\,t)$，泊松方程 $-\Delta u=\lambda\phi$ 给出静态振幅 $1$。前两条曲线分别以 $\tau=\kappa\lambda t$ 和 $\tau=c\sqrt\lambda\,t$ 为横坐标。}{100-same-eigenmode-three-equations}
+\end{document}
