@@ -3,12 +3,12 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import asin, comb, erf, exp, factorial, isclose, log, pi, sqrt
+from math import asin, comb, erf, exp, factorial, gamma, isclose, log, pi, sqrt
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 84
+EXPECTED_COUNT = 100
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 references = re.findall(r"(?m)^\\ProbFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\ProbFigure.+\}\{([^{}]+)\}$", main)
@@ -369,5 +369,103 @@ centers = [F(row.split("/")[1]) for row in rows]
 assert len(centers) == 10
 assert [i for i,c in enumerate(centers, 1) if abs(c) > F(196, 100)] == [3, 8]
 assert [f"{z*4/sqrt(n):.3f}" for n in (25, 100, 400)] == ["1.568", "0.784", "0.392"]
+
+# 085--090: normal critical values, error probabilities and power.
+def normal_cdf(x):
+    return (1+erf(x/sqrt(2)))/2
+
+c = 1.6448536269514722
+assert isclose(normal_cdf(c), .95, abs_tol=1e-13)
+assert isclose(2*(1-normal_cdf(z)), .05, abs_tol=1e-13)
+assert f"{1-normal_cdf(2.20):.4f}" == "0.0139"
+assert f"{normal_cdf(c-2.5):.3f}" == "0.196"
+power_figure = (ROOT / "figures/088-power-as-function-of-effect.tex").read_text()
+power_plot = re.search(r"plot coordinates \{([^}]+)\}", power_figure).group(1)
+for x, y in re.findall(r"\(([\d.]+),([\d.]+)\)", power_plot):
+    assert f"{normal_cdf(float(x)-c):.6f}" == y
+assert normal_cdf(c-c) == .5
+for cut, alpha, beta in (
+        (1.282, "0.100", "0.112"), (1.645, "0.050", "0.196"),
+        (2.326, "0.010", "0.431")):
+    assert f"{1-normal_cdf(cut):.3f}" == alpha
+    assert f"{normal_cdf(cut-2.5):.3f}" == beta
+power_bar_source = (ROOT / "figures/090-power-and-sample-size.tex").read_text()
+bars = re.search(r"in \{([^}]+)\}", power_bar_source.split(r"\foreach \x/\n")[1]).group(1)
+for i, bar in enumerate(bars.split(","), 1):
+    index, sample_size, height, label = bar.split("/")
+    expected = normal_cdf(.3*sqrt(int(sample_size))-c)
+    assert int(index) == i
+    assert f"{expected:.6f}" == height and f"{expected:.3f}" == label
+
+# 091--094: integrate symmetric t densities independently of the displayed rounding.
+def t_two_sided(statistic, df):
+    density_factor = gamma((df+1)/2)/(sqrt(df*pi)*gamma(df/2))
+    def density(x):
+        return density_factor*(1+x*x/df)**(-(df+1)/2)
+    steps = 1024
+    step = abs(statistic)/steps
+    weighted_sum = density(0)+density(abs(statistic))
+    weighted_sum += sum((4 if k % 2 else 2)*density(k*step) for k in range(1,steps))
+    return 1-2*step*weighted_sum/3
+
+assert f"{t_two_sided(2*sqrt(10)/3,9):.4f}" == "0.0643"
+assert isclose(t_two_sided(2.2621571628540993,9), .05, abs_tol=1e-10)
+assert isclose(gamma(5)/(sqrt(9*pi)*gamma(4.5)), .3880349, abs_tol=1e-8)
+a, b = F(4,10), F(9,12)
+welch_df = (a+b)**2/(a*a/9+b*b/11)
+assert f"{float(welch_df):.2f}" == "19.19"
+assert f"{t_two_sided(3/sqrt(a+b),welch_df):.4f}" == "0.0114"
+before, after = (8,9,11,8,10), (9,11,13,10,13)
+differences = [y-x for x,y in zip(before,after)]
+assert differences == [1,2,2,2,3]
+assert sum(differences)/5 == 2
+assert sum((d-2)**2 for d in differences)/4 == .5
+assert f"{t_two_sided(sqrt(40),4):.4f}" == "0.0032"
+assert abs(10-8)/(2/3) > t8 > abs(10-9)/(2/3)
+
+# 095--096: Pearson sum and upper tail from the chi-square CDF.
+observed = (18,24,26,32)
+contributions = [F((o-25)**2,25) for o in observed]
+assert sum(observed) == 100
+assert contributions == [F(49,25),F(1,25),F(1,25),F(49,25)]
+assert sum(contributions) == 4
+def chi_three_tail(x):
+    return 1-erf(sqrt(x/2))+sqrt(2*x/pi)*exp(-x/2)
+assert f"{chi_three_tail(4):.4f}" == "0.2615"
+assert isclose(chi_three_tail(7.81473), .05, abs_tol=1e-7)
+
+# 097--100: normal equations, profiled SSE, and pointwise intervals.
+xs, ys = range(5), (1,4,3,6,6)
+xbar, ybar = F(sum(xs),5), F(sum(ys),5)
+sxx = sum((x-xbar)**2 for x in xs)
+sxy = sum((x-xbar)*(y-ybar) for x,y in zip(xs,ys))
+slope = sxy/sxx
+intercept = ybar-slope*xbar
+assert (xbar,ybar,sxx,sxy,intercept,slope) == (2,4,10,12,F(8,5),F(6,5))
+residuals = [y-intercept-slope*x for x,y in zip(xs,ys)]
+assert sum(residuals) == sum(x*e for x,e in zip(xs,residuals)) == 0
+sse = sum(e*e for e in residuals)
+assert sse == F(18,5)
+for b in (0,1,2):
+    a = ybar-b*xbar
+    assert sum((y-a-b*x)**2 for x,y in zip(xs,ys)) == sse+sxx*(b-slope)**2
+curve_x = range(-2,3)
+assert sum(x*(x*x-2) for x in curve_x) == 0
+assert [x*x-2 for x in curve_x] == [2,-1,-2,-1,2]
+s2 = sse/3
+assert s2 == F(6,5)
+t3 = 3.182446305284263
+assert isclose(t_two_sided(t3,3), .05, abs_tol=1e-10)
+band_figure = (ROOT / "figures/100-mean-response-and-prediction-interval.tex").read_text()
+band_paths = re.findall(r"plot coordinates \{([^}]+)\}", band_figure)
+assert len(band_paths) == 4
+for path, (extra, sign) in zip(band_paths, ((1,1),(1,-1),(0,1),(0,-1))):
+    pairs = re.findall(r"\(([\d.]+),(-?[\d.]+)\)", path)
+    axis = range(41) if sign == 1 else range(40,-1,-1)
+    assert [x for x,y in pairs] == [f"{i/10:.1f}" for i in axis]
+    for x, y in pairs:
+        x = F(x)
+        half_width = t3*sqrt(s2*(extra+F(1,5)+(x-xbar)**2/sxx))
+        assert f"{intercept+slope*x+sign*half_width:.5f}" == y
 
 print(f"PASS: {EXPECTED_COUNT} TikZ sources, ordered unique references, and probability checks.")
