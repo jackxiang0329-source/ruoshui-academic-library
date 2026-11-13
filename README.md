@@ -23,4 +23,5 @@
 - [同济版线性代数 · 100 幅图](projects/tongji-linear-algebra-tikz/README.md)：001—100 已合订，电子稿终检完成。
 - [概率论与数理统计 · TikZ 百图](projects/probability-statistics-tikz/README.md)：001—100 已合订，电子稿终检完成。
 - [解析几何 · TikZ 百图](projects/analytic-geometry-tikz/README.md)：001—100 已合订，电子稿终检完成。
-- 四套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。
+- [复变函数 · TikZ 百图](projects/complex-analysis-tikz/README.md)：第 1 批 001—017 已完成。
+- 五套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。
