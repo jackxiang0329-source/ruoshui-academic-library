@@ -74,6 +74,22 @@ FIGURES = [
  "66-orthogonal-projection-onto-a-plane",
  "67-gram-schmidt-in-two-dimensions",
  "68-gram-schmidt-in-three-dimensions",
+ "69-positive-eigenvalue-stretch",
+ "70-negative-eigenvalue-reversal",
+ "71-zero-eigenvalue-and-kernel",
+ "72-shear-eigendirection",
+ "73-characteristic-polynomial-roots",
+ "74-triangular-spectrum",
+ "75-repeated-eigenvalue-full-eigenspace",
+ "76-repeated-eigenvalue-deficient-eigenspace",
+ "77-rotation-no-real-eigenvectors",
+ "78-distinct-eigenvalues-independent",
+ "79-invariant-eigenlines",
+ "80-similarity-commuting-diagram",
+ "81-similar-matrices-same-spectrum",
+ "82-diagonalization-eigenvector-columns",
+ "83-diagonalization-geometric-action",
+ "84-powers-via-diagonalization",
 ]
 nums = [int(s.split("-", 1)[0]) for s in FIGURES]
 assert nums == list(range(1, len(FIGURES) + 1)), "IDs must be consecutive"
@@ -465,5 +481,80 @@ assert u2 == (F(1, 2), -F(1, 2), 1) and u3 == (F(1, 3), -F(1, 3), -F(1, 3))
 assert dot(u1, u2) == dot(u1, u3) == dot(u2, u3) == 0
 assert tuple(dot(u, u) for u in (u1, u2, u3)) == (2, F(3, 2), F(1, 3))
 assert rank((a1, a2, a3)) == rank((u1, u2, u3)) == 3  # 068
+
+# 069--084: exact eigenpairs, characteristic polynomials, and similarity.
+def eigenpair(A, v, eigenvalue):
+    return any(v) and multiply(A, v) == combine((eigenvalue,), v)
+
+
+def characteristic_2(A):
+    """Coefficients of det(tI - A), from highest to lowest degree."""
+    return (1, -(A[0][0] + A[1][1]), det(*A))
+
+
+A = ((2, 0), (F(1, 2), 1))
+v = (F(8, 5), F(4, 5))
+assert eigenpair(A, v, 2) and multiply(A, v) == (F(16, 5), F(8, 5))  # 069
+A = ((-2, 0), (-F(3, 2), 1))
+v = (F(5, 4), F(5, 8))
+assert eigenpair(A, v, -2) and multiply(A, v) == (-F(5, 2), -F(5, 4))  # 070
+
+A = ((1, 1), (0, 0))
+assert rank(A) == 1 and eigenpair(A, (1, -1), 0)  # 071
+A = ((1, 1), (0, 1))
+v = (F(11, 20), F(3, 2))
+assert eigenpair(A, (F(33, 20), 0), 1)
+assert multiply(A, v) == (F(41, 20), F(3, 2))
+assert det(v, multiply(A, v)) == -F(9, 4)  # 072
+
+A = ((1, 2), (2, 1))
+assert characteristic_2(A) == (1, -2, -3)
+assert eigenpair(A, (1, -1), -1) and eigenpair(A, (1, 1), 3)  # 073
+T = ((2, 1, -3), (0, -1, 4), (0, 0, 2))
+assert all(T[i][j] == 0 for i in range(3) for j in range(i))
+a, b, c = (T[i][i] for i in range(3))
+assert (1, -(a + b + c), a*b + b*c + c*a, -a*b*c) == (1, -3, 0, 4)  # 074
+
+scalar = ((2, 0), (0, 2))
+deficient = ((2, 1), (0, 2))
+assert characteristic_2(scalar) == characteristic_2(deficient) == (1, -4, 4)
+shifted = tuple(tuple(a - 2*b for a, b in zip(row, eye))
+                for row, eye in zip(scalar, I))
+assert 2 - rank(shifted) == 2  # 075
+shifted = tuple(tuple(a - 2*b for a, b in zip(row, eye))
+                for row, eye in zip(deficient, I))
+assert 2 - rank(shifted) == 1 and eigenpair(deficient, (1, 0), 2)
+assert multiply(deficient, (0, 1)) == (1, 2)  # 076
+
+rotation = ((0, -1), (1, 0))
+v = (1, F(3, 4))
+assert characteristic_2(rotation) == (1, 0, 1)
+assert multiply(rotation, v) == (-F(3, 4), 1)
+assert dot(v, multiply(rotation, v)) == 0  # 077
+
+u, v = (F(31, 20), F(11, 20)), (-F(11, 20), F(27, 20))
+assert det(u, v) == F(479, 200)  # 078: displayed basis geometry
+
+A = ((3, -2), (0, 1))
+p1, p2 = (1, 1), (1, 0)
+assert eigenpair(A, p1, 1) and eigenpair(A, p2, 3)
+v = (2, F(5, 4))
+assert multiply(A, v) == (F(7, 2), F(5, 4))  # 079
+P = tuple(zip(p1, p2))
+P_inv = ((0, 1), (1, -1))
+D = ((1, 0), (0, 3))
+assert mm(P, P_inv) == mm(P_inv, P) == I
+assert mm(P, D) == mm(A, P) and mm(mm(P_inv, A), P) == D  # 080
+assert characteristic_2(A) == characteristic_2(D) == (1, -4, 3)  # 081
+assert det(*P) == -1 and mm(mm(P, D), P_inv) == A  # 082
+
+v = combine((1, 1), p1, p2)
+assert v == (2, 1) and multiply(A, v) == combine((1, 3), p1, p2) == (4, 1)  # 083
+power = I
+for k in range(8):
+    diagonal_power = ((1, 0), (0, 3**k))
+    assert power == mm(mm(P, diagonal_power), P_inv)
+    assert multiply(power, v) == (1 + 3**k, 1)
+    power = mm(A, power)  # 084
 
 print(f"PASS: {len(FIGURES)} complete TikZ sources, sequential refs and exact linear algebra checks.")
