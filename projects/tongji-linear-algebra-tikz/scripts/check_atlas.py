@@ -90,9 +90,25 @@ FIGURES = [
  "82-diagonalization-eigenvector-columns",
  "83-diagonalization-geometric-action",
  "84-powers-via-diagonalization",
+ "85-orthogonal-matrix-columns",
+ "86-orthogonal-preserves-inner-product",
+ "87-orthogonal-orientation",
+ "88-symmetric-eigenvectors-orthogonal",
+ "89-orthogonal-diagonalization",
+ "90-spectral-components",
+ "91-cross-term-symmetric-matrix",
+ "92-rotated-principal-axes",
+ "93-positive-definite-ellipses",
+ "94-positive-semidefinite-lines",
+ "95-indefinite-hyperbola",
+ "96-negative-definite-surface",
+ "97-sylvester-leading-minors",
+ "98-congruence-completing-square",
+ "99-inertia-under-congruence",
+ "100-unit-circle-rayleigh-extrema",
 ]
 nums = [int(s.split("-", 1)[0]) for s in FIGURES]
-assert nums == list(range(1, len(FIGURES) + 1)), "IDs must be consecutive"
+assert nums == list(range(1, 101)), "Atlas must contain every figure from 001 to 100"
 files = sorted((ROOT / "figures").glob("*.tex"),
                key=lambda p: int(p.stem.split("-", 1)[0]))
 assert [p.stem for p in files] == FIGURES, "filesystem inventory mismatch"
@@ -556,5 +572,77 @@ for k in range(8):
     assert power == mm(mm(P, diagonal_power), P_inv)
     assert multiply(power, v) == (1 + 3**k, 1)
     power = mm(A, power)  # 084
+
+# 085--100: orthogonality, spectral decomposition and quadratic forms.
+q1 = (F(3, 5), F(4, 5))
+q2 = (-F(4, 5), F(3, 5))
+Q = tuple(zip(q1, q2))
+Qt = tuple(zip(*Q))
+assert mm(Qt, Q) == I and (dot(q1, q1), dot(q1, q2), dot(q2, q2)) == (1, 0, 1)  # 085
+
+u, v = (2, 0), (1, 1)
+Qu, Qv = mv(Q, u), mv(Q, v)
+assert Qu == (F(6, 5), F(8, 5)) and Qv == (-F(1, 5), F(7, 5))
+assert dot(Qu, Qv) == dot(u, v) == 2
+assert dot(Qu, Qu) == dot(u, u) == 4 and dot(Qv, Qv) == dot(v, v) == 2  # 086
+S = mm(Q, ((1, 0), (0, -1)))
+assert mm(tuple(zip(*S)), S) == I and det(*Q) == -det(*S) == 1
+u, v = (F(3, 2), 0), (0, 1)
+assert det(mv(Q, u), mv(Q, v)) == -det(mv(S, u), mv(S, v)) == F(3, 2)
+assert F(abs(det(u, v)), 2) == F(3, 4)  # 087
+
+A = ((F(73, 25), -F(36, 25)), (-F(36, 25), F(52, 25)))
+D = ((1, 0), (0, 4))
+assert A == tuple(zip(*A)) and eigenpair(A, q1, 1) and eigenpair(A, q2, 4)  # 088
+assert mm(mm(Qt, A), Q) == D and mm(mm(Q, D), Qt) == A  # 089
+x = (2, 1)
+x1, x2 = project(x, q1), project(x, q2)
+assert x1 == (F(6, 5), F(8, 5)) and x2 == (F(4, 5), -F(3, 5))
+assert dot(x1, x2) == 0 and combine((1, 1), x1, x2) == x
+assert combine((1, 4), x1, x2) == mv(A, x) == (F(22, 5), -F(4, 5))  # 090
+
+def quadratic(matrix, x):
+    return dot(x, multiply(matrix, x))
+
+
+B = ((2, 1), (1, 2))
+assert (B[0][0], B[0][1] + B[1][0], B[1][1]) == (2, 2, 2)  # 091
+# U is the orthogonal change of basis multiplied by sqrt(2).
+U = ((1, -1), (1, 1))
+Ut = tuple(zip(*U))
+assert mm(Ut, U) == ((2, 0), (0, 2))
+assert mm(mm(Ut, B), U) == ((6, 0), (0, 2))  # 092
+for level in (1, 2):
+    axis_squares = (F(level, 3), F(level))
+    assert (3 * axis_squares[0], axis_squares[1]) == (level, level)  # 093
+
+B_semidefinite = ((1, 1), (1, 1))
+assert characteristic_2(B_semidefinite) == (1, -2, 0)
+for t in (-2, 0, F(3, 4)):
+    assert quadratic(B_semidefinite, (t, -t)) == 0
+    assert all(quadratic(B_semidefinite, (t, level - t)) == 1 for level in (-1, 1))  # 094
+B_indefinite = ((1, 0), (0, -1))
+assert quadratic(B_indefinite, (1, 0)) == 1 and quadratic(B_indefinite, (0, 1)) == -1
+for t in (-2, 0, F(3, 4)):
+    assert all(quadratic(B_indefinite, (t, sign*t)) == 0 for sign in (-1, 1))  # 095
+
+B_negative = ((-1, 0), (0, -2))
+assert characteristic_2(B_negative) == (1, 3, 2)
+for level in (1, 2):
+    assert B_negative[0][0] * level == B_negative[1][1] * F(level, 2) == -level
+assert quadratic(B_negative, (F(3, 4), 0)) == -F(9, 16)  # 096
+assert B[0][0] == 2 and det(*B) == 3  # 097
+
+P = ((1, -F(1, 2)), (0, 1))
+assert det(*P) == 1 and mm(mm(tuple(zip(*P)), B), P) == ((2, 0), (0, F(3, 2)))  # 098
+inertia = ((1, 0, 0), (0, -1, 0), (0, 0, 0))
+scaled = ((2, 0, 0), (0, 3, 0), (0, 0, 1))
+assert rank(scaled) == 3
+assert tuple(tuple(dot(col, multiply(inertia, right)) for right in zip(*scaled))
+             for col in zip(*scaled)) == ((4, 0, 0), (0, -9, 0), (0, 0, 0))  # 099
+
+for sign in (-1, 1):
+    assert quadratic(A, combine((sign,), q1)) == 1
+    assert quadratic(A, combine((sign,), q2)) == 4  # 100
 
 print(f"PASS: {len(FIGURES)} complete TikZ sources, sequential refs and exact linear algebra checks.")

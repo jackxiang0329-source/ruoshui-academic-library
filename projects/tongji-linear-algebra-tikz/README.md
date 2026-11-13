@@ -4,31 +4,31 @@
 
 以同济版《线性代数》的核心知识体系为主线，使用 ElegantBook 4.7、TikZ 和 PGFPlots 绘制 **100 幅原创、可编辑、可复编译的数学图形**。独立目录与已迁入同一讲义仓库的高等数学百图项目并列。此作品并非指定版次教材原图的逐幅复刻。
 
-## 六批绘制计划
+## 六批完成记录
 
 | 批次 | 图号 | 内容 | 状态 |
 |---|---|---|---|
-| 第 1/6 批 | 001—017 | 行列式有向面积、线性方程组、矩阵几何变换、消元 | **17/17 源码已提交，本地 8 页 PDF 编译通过，印前终检待完成** |
+| 第 1/6 批 | 001—017 | 行列式有向面积、线性方程组、矩阵几何变换、消元 | **17/17 已完成，首批预览为 8 页** |
 | 第 2/6 批 | 018—034 | 矩阵运算、伴随矩阵、逆矩阵及其几何性质 | **17/17 已提交；本地 XeLaTeX 成功编译，累计 34 图 / 14 页 PDF** |
 | 第 3/6 批 | 035—051 | 秩、行/列空间、齐次与非齐次方程组、增广矩阵相容性 | **17/17 已提交；累计 51 图，本地 XeLaTeX 成功编译 20 页 PDF，完成逐页初审** |
 | 第 4/6 批 | 052—068 | 向量组、线性相关、基、坐标表示与正交化 | **17/17 已完成，累计 68 图 / 25 页 PDF，完成本批复核** |
 | 第 5/6 批 | 069—084 | 特征值、特征向量、相似、对角化 | **16/16 已完成，累计 84 图 / 29 页 PDF，完成本批复核** |
-| 第 6/6 批 | 085—100 | 二次型、实对称矩阵、正交变换、综合图例 | 待开始 |
+| 第 6/6 批 | 085—100 | 实对称矩阵、正交变换、二次型、综合图例 | **16/16 已完成，100 图已合订并完成电子稿终检** |
 
 ## 构建与数学核查
 
-主稿：main.tex。独立图形：figures/01-*.tex 至 figures/84-*.tex。数学脚本：scripts/check_atlas.py。质检台账：quality-check.md。共用模板：../../templates/elegantbook/。
+主稿：main.tex。独立图形：figures/01-*.tex 至 figures/100-*.tex。数学脚本：scripts/check_atlas.py。质检台账：quality-check.md。共用模板：../../templates/elegantbook/。
 
 从本项目目录运行：
 
     python3 scripts/check_atlas.py
-    TEXINPUTS=".:../../templates/elegantbook//:" latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+    TEXINPUTS=".:../../templates/elegantbook//:" latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
-需要 XeLaTeX、TikZ、PGFPlots、ElegantBook 4.7，以及 Noto CJK 字体或 Fandol 字体。GitHub Actions 工作流文件为 .github/workflows/tongji-linear-algebra-tikz.yml，构建成功时上传 PDF 作为 CI 产物。
+需要 XeLaTeX、TikZ、PGFPlots、ElegantBook 4.7，以及 Noto CJK 字体或 Fandol 字体。此讲义无文献引用，构建命令跳过 BibTeX 和 Biber。GitHub Actions 工作流文件为 .github/workflows/tongji-linear-algebra-tikz.yml，构建成功时上传 PDF 作为 CI 产物。
 
 ## 质量标准
 
-每图必须同时核验公式、初值与边界、图形坐标和箭头、矩阵乘法顺序、源文件编号与图注、XeLaTeX 编译结果、PDF 页面文字/图形裁切。第一批源码已完成数学及结构检查，XeLaTeX 本地实际编译成功并生成 8 页 PDF，17 个图注和页面文字边界已核对；细小标签的印前放大审校、特定教材版次对应与 GitHub Actions 远端构建状态仍须独立核实。
+每图核对公式、坐标、图例与图注，并对合订 PDF 检查图号、内部跳转、文字边界和实际渲染。电子稿终检的检查项目、结果与历次修订见 [质检台账](quality-check.md)。
 
 ## 第 2 批进展
 
@@ -45,3 +45,7 @@
 ## 第 5 批（069—084）
 
 2026-11-13：第十三章讲解特征值、特征空间和重数，第十四章以特征基串联相似变换、几何伸缩和矩阵幂。第 075—076 图对照两个有相同特征多项式的矩阵，解释几何重数为何不同。精确算术核验和本地 XeLaTeX 编译通过，累计 84 图、29 页 A4 矢量 PDF。新增图位于 PDF 第 26—29 页，对应正文第 24—27 页。逐图复核见 [质检台账](quality-check.md)。
+
+## 第 6 批（085—100）与全书终检
+
+2026-11-13：第十五章讲解正交变换的不变量、实对称矩阵的正交对角化和谱分解。第十六章用主轴、等值线、配方和单位圆约束极值讲解二次型。全书共 16 章、100 幅图，合订 PDF 为 35 页 A4。PDF 图号与源文件编号统一为 001—100。逐图推导和电子稿终检结果见质检台账。
