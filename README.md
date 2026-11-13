@@ -22,5 +22,5 @@
 - [同济版高等数学 · 100 幅图](projects/tongji-calculus-tikz/README.md)：已自翻译仓库移入，原有 100 幅源码、合订主稿、质检台账及编译工作流一并迁移。
 - [同济版线性代数 · 100 幅图](projects/tongji-linear-algebra-tikz/README.md)：001—100 已合订，电子稿终检完成。
 - [概率论与数理统计 · TikZ 百图](projects/probability-statistics-tikz/README.md)：001—100 已合订，电子稿终检完成。
-- [解析几何 · TikZ 百图](projects/analytic-geometry-tikz/README.md)：前三批 001—051 已完成。
+- [解析几何 · TikZ 百图](projects/analytic-geometry-tikz/README.md)：前四批 001—068 已完成。
 - 四套图谱共用 [ElegantBook 4.7 模板](templates/elegantbook/elegantbook.cls)，各自独立编译和执行质量检查。

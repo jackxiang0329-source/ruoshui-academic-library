@@ -2,7 +2,7 @@
 """Check the figure inventory and recompute the atlas's geometric examples."""
 from fractions import Fraction
 from itertools import product
-from math import cos, isclose, pi, sin, sqrt
+from math import cos, cosh, isclose, pi, sin, sinh, sqrt
 from pathlib import Path
 import re
 
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 figures = re.findall(r"(?m)^\\GeometryFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\GeometryFigure.+\}\{([^{}]+)\}$", main)
-assert [int(name[:3]) for name in figures] == list(range(1, 52))
+assert [int(name[:3]) for name in figures] == list(range(1, 69))
 assert len(labels) == len(set(labels)) == len(figures)
 assert sorted(p.stem for p in (ROOT / "figures").glob("*.tex")) == figures
 for name in figures:
@@ -200,5 +200,78 @@ for X, Y in ((-2,0),(2,0),(0,-1),(0,1)):
     x = 1+(X-Y)/sqrt(2)
     y = 2+(X+Y)/sqrt(2)
     assert isclose(quadratic(x-1,y-2), 8)
+
+# 052--057: hyperbola focal data, asymptotes, tangent, and rotation.
+p = (5, Fraction(16, 3))
+def hyperbola_form(x, y):
+    return x*x/9-y*y/16
+
+assert hyperbola_form(*p) == 1
+d1, d2 = sub(p, (-5, 0)), sub(p, (5, 0))
+assert dot(d1, d1) == Fraction(34, 3)**2
+assert dot(d2, d2) == Fraction(16, 3)**2
+assert Fraction(34, 3)-Fraction(16, 3) == 6
+assert 5**2 == 3**2+4**2
+for x, y in product((-3, 3), (-4, 4)):
+    assert hyperbola_form(x, y) == 0
+for x in (10, 100, 1000):
+    gap = Fraction(4, 3)*(x-sqrt(x*x-9))
+    assert isclose(gap, 12/(x+sqrt(x*x-9)), rel_tol=1e-9)
+    assert 0 < gap < 12/x
+assert hyperbola_form(3, 0) == hyperbola_form(-3, 0) == 1
+assert hyperbola_form(0, 4) == hyperbola_form(0, -4) == -1
+assert dot(p, (5, -3)) == 9
+assert dot((5, -3), (3, 5)) == 0
+assert (Fraction(2*p[0], 9), -p[1]/8) == scale((5, -3), Fraction(2, 9))
+e = Fraction(5, 3)
+assert 3/e == Fraction(9, 5)
+assert Fraction(5-3, 1)/(3-3/e) == e
+for X, Y in ((2,-2), (-2,2), (1,-4), (4,-1)):
+    assert Fraction((X-Y)**2-(X+Y)**2, 2) == -2*X*Y == 8
+
+# 058--063: parabola distance, chord, translation, and reflected ray.
+p = (4, 4)
+assert dot(sub(p, (1, 0)), sub(p, (1, 0))) == (p[0]+1)**2 == 25
+assert [y for y in (-3,-2,-1,0,1,2,3) if y*y == 4] == [-2, 2]
+assert 2-(-2) == 4
+assert add((2,1), (1,0)) == (3,1)
+for x in (-2,0,4,9):
+    assert (Fraction(x,2)+2)**2-4*x == Fraction((x-4)**2,4)
+d, n = (-1,0), (-1,2)
+reflected = sub(d, scale(n, Fraction(2*dot(d,n), dot(n,n))))
+assert reflected == scale(sub((1,0), p), Fraction(1,5))
+assert dot(reflected, reflected) == 1
+for x in (1,2,3):
+    assert sqrt(8*x)>sqrt(4*x)
+
+# 064--068: classification, reductions, and plotted loci.
+def focus_directrix_rhs(x, e):
+    return e**2*(x+1)**2-(x-1)**2
+
+for x in (Fraction(1,3), 3):
+    assert focus_directrix_rhs(x, Fraction(1,2)) == 0
+for x in (Fraction(-1,5), -5):
+    assert focus_directrix_rhs(x, Fraction(3,2)) == 0
+for t in (-.7,-.2,0,.4,.7):
+    for s in (-1,1):
+        x, y = s*3*cosh(t), 4*sinh(t)
+        assert isclose(hyperbola_form(x,y), 1, abs_tol=1e-12)
+        assert isclose(hyperbola_form(3*sinh(t), s*4*cosh(t)), -1, abs_tol=1e-12)
+    x, y = -13/5+12/5*cosh(t), 6/sqrt(5)*sinh(t)
+    assert isclose(focus_directrix_rhs(x, 1.5), y*y, abs_tol=1e-12)
+    x, y = 5/3+4/3*cos(t), 2/sqrt(3)*sin(t)
+    assert isclose(focus_directrix_rhs(x, .5), y*y, abs_tol=1e-12)
+for x,y in ((0,0),(1,1),(-2,2),(3,-3)):
+    assert x*x-y*y == (x-y)*(x+y) == 0
+    assert (x*x+y*y==0) == (x==y==0)
+for y in (-3,-1,0,1,3):
+    assert (y*y==1) == (y in (-1,1))
+    assert (y*y==0) == (y==0)
+    assert y*y!=-1
+for u in (Fraction(1,2), 1, 2, -1, -2):
+    x, y = 1+u, -1+2/u
+    assert x*y+x-y == 3
+    assert isclose(((x-1+y+1)/sqrt(2))**2-((y+1-(x-1))/sqrt(2))**2, 4)
+assert [B*B-4*A*C for A,B,C in ((1,0,4),(0,0,1),(1,0,-4))] == [-16,0,16]
 
 print(f"PASS: {len(figures)} ordered editable TikZ figures and geometric checks.")
