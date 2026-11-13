@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the figure inventory and recompute the first batch's geometry."""
+"""Check the figure inventory and recompute the atlas's geometric examples."""
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 figures = re.findall(r"(?m)^\\GeometryFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\GeometryFigure.+\}\{([^{}]+)\}$", main)
-assert [int(name[:3]) for name in figures] == list(range(1, 18))
+assert [int(name[:3]) for name in figures] == list(range(1, 35))
 assert len(labels) == len(set(labels)) == len(figures)
 assert sorted(p.stem for p in (ROOT / "figures").glob("*.tex")) == figures
 for name in figures:
@@ -70,5 +70,61 @@ assert sub((1, 1, 3), (1, 1, 0)) == scale((0, 0, 1), 3)
 ab = (0, 0, 2)
 assert dot(ab, (1, 0, 0)) == dot(ab, (0, 1, 0)) == 0
 assert dot(ab, ab) == 4
+
+# 018--024: parametric lines and their relative positions.
+p0, u = (1, Fraction(-2, 5), Fraction(13, 10)), (2, 1, 1)
+line18 = (ROOT / "figures/018-parametric-line.tex").read_text()
+point_data = re.search(r"\\foreach \\x/\\y/\\z/\\label in \{(.+)\} \{", line18).group(1)
+for t, match in zip((-1, 0, 1, 2), re.finditer(r"(-?[\d.]+)/(-?[\d.]+)/(-?[\d.]+)/\{[^}]+\}", point_data), strict=True):
+    assert tuple(map(Fraction, match.groups())) == add(p0, scale(u, t))
+for t in (-2, 0, 3):
+    x, y, z = add((1, 0, 0), scale((0, 2, 1), t))
+    assert x == 1 and y == 2*z
+n1, n2 = (0, 1, 0), (1, 0, 0)
+assert cross(n1, n2) == (0, 0, -1)
+assert dot((0, 0, 1), n1) == dot((0, 0, 1), n2) == 0
+u, v = (-1, 0, 0), (1, 1, 0)
+assert dot(u, v) < 0 and Fraction(dot(u, v)**2, dot(u, u)*dot(v, v)) == Fraction(1, 2)
+assert add((0, 1, 1), (1, 1, 0)) == add((0, 3, 1), (1, -1, 0)) == (1, 2, 1)
+assert cross((1, 1, 0), (1, -1, 0)) != (0, 0, 0)
+u, v = (1, 0, 0), (2, 0, 0)
+assert cross(u, v) == cross((Fraction(12, 5), 0, 0), u) == (0, 0, 0)
+assert cross((0, 2, 0), u) != (0, 0, 0)
+assert dot((1, 1, 2), cross((1, 0, 0), (0, 1, 0))) == 2
+
+# 025--030: plane equations, intersection direction, and plane angle.
+p0, n = (0, 0, 2), (0, 0, 1)
+assert dot(sub((1, Fraction(-4, 5), 2), p0), n) == 0
+n = cross((2, 0, 0), (0, 2, 2))
+assert n == (0, -4, 4)
+assert dot(n, (2, 0, 0)) == dot(n, (0, 2, 2)) == 0
+for axis, intercept in enumerate((2, 3, 4)):
+    vertex = tuple(intercept if i == axis else 0 for i in range(3))
+    assert dot(vertex, (Fraction(1, 2), Fraction(1, 3), Fraction(1, 4))) == 1
+assert dot(sub((0, 0, 2), (0, 0, 0)), (0, 0, 1)) == 2
+assert scale((0, 0, 1), 2) == (0, 0, 2)
+assert cross((0, 1, 0), (0, 0, 1)) == (1, 0, 0)
+for x in (-2, 0, 3):
+    point = (x, 0, 1)
+    assert dot(point, (0, 1, 0)) == 0 and dot(point, (0, 0, 1)) == 1
+n1, n2 = (0, 0, 1), (0, -1, 1)
+assert cross(n1, n2) == (1, 0, 0)
+assert Fraction(dot(n1, n2)**2, dot(n1, n1)*dot(n2, n2)) == Fraction(1, 2)
+
+# 031--034: line-plane incidence, inclination, and orthogonal projection.
+n = (0, 0, 1)
+assert dot((0, 0, 1), n) != 0
+assert dot((1, 0, 0), n) == 0
+assert [dot(p, n) for p in ((0, 0, 1), (0, 0, 0))] == [1, 0]
+p0, u = (0, 0, 2), (1, 0, -1)
+t = Fraction(-dot(p0, n), dot(u, n))
+assert t == 2 and add(p0, scale(u, t)) == (2, 0, 0)
+u = (1, 0, 1)
+assert Fraction(dot(u, n)**2, dot(u, u)*dot(n, n)) == Fraction(1, 2)
+for t in (0, 1, Fraction(-1, 2)):
+    point = (3*t, t, 1+Fraction(3, 2)*t)
+    foot = sub(point, scale(n, dot(point, n)))
+    assert foot == (3*t, t, 0)
+    assert cross(sub(point, foot), n) == (0, 0, 0)
 
 print(f"PASS: {len(figures)} ordered editable TikZ figures and geometric checks.")
