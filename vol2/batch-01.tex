@@ -1,0 +1,187 @@
+\chapter{定积分}
+\section{定积分的概念、可积函数及其初等性质}
+\subsection{定积分的概念}
+\sourcepage{1}
+设 \(f\colon[a,b]\to\R\)，先取 \(a<b\)。一个分划及其模记为
+\[
+\Delta:\quad a=x_0<x_1<\cdots<x_n=b,\qquad
+\Delta x_i=x_i-x_{i-1},\qquad \|\Delta\|=\max_{1\le i\le n}\Delta x_i .
+\]
+每个子区间取一点 \(\xi_i\in[x_{i-1},x_i]\)，得到 Riemann 和
+\[
+S_\Delta(f,\xi)=\sum_{i=1}^n f(\xi_i)\Delta x_i .
+\]
+
+\bookitem{定义}{1.1.1} 若存在 \(J\in\R\)，使每个 \(\varepsilon>0\) 都对应某个
+\(\delta>0\)，对所有 \(\|\Delta\|<\delta\) 的分划及任意插点组都有
+\(\lvert S_\Delta(f,\xi)-J\rvert<\varepsilon\)，则称 \(f\) 在 \([a,b]\) 上 Riemann 可积，记 \(J=\int_a^b f(x)\dd x\)。约定
+\[
+\int_a^a f(x)\dd x=0,\qquad
+\int_b^a f(x)\dd x=-\int_a^b f(x)\dd x .
+\]
+
+\bookitem{定理}{1.1.1} Riemann 积分若存在，其值唯一。
+若 \(J,J'\) 均符合定义，给定 \(\varepsilon>0\) 同时选取一个充分细的分划，可得 \(|J-J'|<2\varepsilon\)，故 \(J=J'\)。
+
+\bookitem{定理}{1.1.2} \(f\) 在 \([a,b]\) 上可积，则 \(f\) 有界。区间退化为单点时结论直接成立。
+对非退化区间，固定一个足够细的分划，使所有插点组产生的积分和都落在长度为 \(2\) 的有界区间中。固定某个子区间外的插点，只改变该子区间内的插点，得到 \(f\) 在该子区间的振幅至多为 \(2/\Delta x_i\)。有限个子区间共同覆盖 \([a,b]\)。
+
+有界性本身不能保证可积。Dirichlet 函数 \(D=\mathbf{1}_{\Q}\) 在每个非退化区间中既取 \(1\) 又取 \(0\)，选取不同插点可使积分和恒等于 \(b-a\) 或 \(0\)。
+
+\bookitem{例}{1.1.1} （1）设 \(f\) 在 \([0,1]\) 上可积且 \(\int_0^1 f>0\)，证明存在 \(0\le\alpha<\beta\le1\)，使 \(f\) 在 \([\alpha,\beta]\) 上处处为正。
+
+\sourcepage{2}
+（2）设 \(f\) 在 \([a,b]\) 上有界，\(\alpha>0\)。求
+\[
+\lim_{\|\Delta\|\to0}\sum_{i=1}^n f(\xi_i)(\Delta x_i)^{1+\alpha}.
+\]
+\begin{proof}
+（1）若每个非退化子区间都含有 \(f\le0\) 的点，就可在任意分划的每段上选取这样的插点，使积分和不大于零。取极限得 \(\int_0^1 f\le0\)，矛盾。
+
+（2）取 \(M\ge\sup_{x\in[a,b]}|f(x)|\)。则绝对值不超过
+\[
+M\|\Delta\|^\alpha\sum_i\Delta x_i=M(b-a)\|\Delta\|^\alpha,
+\]
+故极限为 \(0\)。
+\end{proof}
+
+\subsection{可积函数类}
+\bookitem{定义}{1.1.2} 对有界函数 \(f\)，记
+\(M_i=\sup_{x\in[x_{i-1},x_i]}f(x)\)，
+\(m_i=\inf_{x\in[x_{i-1},x_i]}f(x)\)。Darboux 上和、下和分别为
+\[
+U(f,\Delta)=\sum_i M_i\Delta x_i,\qquad
+L(f,\Delta)=\sum_i m_i\Delta x_i.
+\]
+\bookitem{引理}{1.1.1} 对同一分划及任意插点，
+\(L(f,\Delta)\le S_\Delta(f,\xi)\le U(f,\Delta)\)。加细分划使上和不增、下和不减。
+\bookitem{定义}{1.1.3} Darboux 上积分为 \(U^*(f)=\inf_\Delta U(f,\Delta)\)，下积分为 \(L_*(f)=\sup_\Delta L(f,\Delta)\)。
+任意两个分划有公共加细，因此对任意分划 \(\Delta\)，
+\[
+L(f,\Delta)\le L_*(f)\le U^*(f)\le U(f,\Delta).
+\]
+
+\sourcepage{3}
+\bookitem{定理}{1.1.3} 对任意有界 \(f\)，当 \(\|\Delta\|\to0\) 时，\(U(f,\Delta)\to U^*(f)\)，且 \(L(f,\Delta)\to L_*(f)\)。
+\begin{proof}
+取 \(\Delta_0\) 使 \(U(f,\Delta_0)<U^*(f)+\varepsilon/2\)。
+设 \(|f|\le M\)，\(\Delta_0\) 有 \(k\) 个内部分点。在 \(\Delta\) 中加入这些点时，上和只在至多 \(k\) 个子区间发生变化，总改变量不超过 \(2Mk\|\Delta\|\)。于是
+\[
+U^*(f)\le U(f,\Delta)<U^*(f)+\varepsilon/2+2Mk\|\Delta\|.
+\]
+下和对 \(-f\) 使用同一论证即可。
+\end{proof}
+
+\bookitem{定理}{1.1.4} 有界函数 Riemann 可积当且仅当 \(U^*(f)=L_*(f)\)，其共同值为定积分。
+\begin{proof}
+若两值相等，定理 1.1.3 和引理 1.1.1 夹逼全部积分和。反之，对固定分划分别让各插点处函数值任意逼近该段的上确界或下确界。可积性使充分细分划的上下和都任意接近同一积分值。
+\end{proof}
+
+\bookitem{定理}{1.1.5（Riemann 判别）}
+记 \(\omega_i=M_i-m_i=\sup_{x,y\in[x_{i-1},x_i]}|f(x)-f(y)|\)。对有界函数，可积性等价于对任意 \(\varepsilon>0\) 存在分划满足
+\[
+U(f,\Delta)-L(f,\Delta)=\sum_i\omega_i\Delta x_i<\varepsilon .
+\]
+也等价于对任意 \(\varepsilon>0\)，所有充分细的分划均满足该不等式。连续函数和单调函数都满足此条件：前者用一致连续性，后者把振幅和估为
+\(\|\Delta\|\lvert f(b)-f(a)\rvert\)。
+
+\bookitem{定理}{1.1.6（Du Bois-Reymond 判别）} 有界 \(f\) 可积当且仅当对任意 \(\varepsilon,\sigma>0\)，存在分划使振幅 \(\omega_i\ge\varepsilon\) 的子区间总长小于 \(\sigma\)。
+\begin{proof}
+必要性由 \(\varepsilon\sum_{\omega_i\ge\varepsilon}\Delta x_i\le\sum_i\omega_i\Delta x_i\) 得到。充分性由
+\(\sum_i\omega_i\Delta x_i\le\varepsilon(b-a)+2M\sigma\) 得到，其中 \(M\) 是 \(|f|\) 的上界。作为推论，有界且只有有限个间断点的函数可积。可用短小区间覆盖这些点，在其余有限个闭区间上利用一致连续性。
+\end{proof}
+
+\bookitem{例}{1.1.2} （1）设 \(f(x)=x\)（\(x\in\Q\)），\(f(x)=0\)（\(x\notin\Q\)）。求其在任意 \([a,b]\) 上的 Darboux 上、下积分。
+\par
+（2）若 \(f\in C([0,1])\)，且对每个分划 \(\Delta\) 均有 \(L(f,\Delta)=C\)，证明 \(f\equiv C\)。
+
+\sourcepage{3--4}
+\begin{proof}
+（1）每个非退化子区间 \([x_{i-1},x_i]\) 内有理点和无理点均稠密，故
+\[
+M_i=\max(x_i,0),\qquad m_i=\min(x_{i-1},0).
+\]
+令 \(x_+=\max(x,0)\)，\(x_-=\min(x,0)\)，则 \(U(f,\Delta)\) 是 \(x_+\) 的上和，而 \(L(f,\Delta)\) 是 \(x_-\) 的下和。由连续性得到
+\[
+U^*(f)=\frac{b_+^2-a_+^2}{2},\qquad
+L_*(f)=\frac{b_-^2-a_-^2}{2}.
+\]
+当 \(0\le a<b\) 时，下积分为零，上积分为 \((b^2-a^2)/2\)。
+此时等距分划步长为 \((b-a)/n\)，故上和为
+\((b^2-a^2)/2+(b-a)^2/(2n)\)。
+
+（2）用只有一个子区间的分划得 \(C=\min_{[0,1]}f\)。任意非退化闭子区间都可作为某个分划的子区间。每个子区间的最小值 \(m_i\ge C\)，而
+\(\sum_i(m_i-C)\Delta x_i=0\)，所以 \(m_i=C\)。故取值 \(C\) 的点稠密，结合连续性得 \(f\equiv C\)。
+\end{proof}
+
+\bookitem{例}{1.1.3} 以下三个函数在 \(x>0\) 分别定义为
+\(\sin(1/x)\)、\(1/x-1/\sin x\) 和 \(\log x\log(1+x)\)，在 \(x=0\) 均取 \(0\)。证明它们在 \([0,1]\) 上可积。
+\begin{proof}
+第一项有界且只有 \(0\) 可能间断。第二项在 \(0\) 附近可写成
+\((\sin x-x)/(x\sin x)=O(x)\)，因此延拓后连续。第三项满足
+\(|\log x\log(1+x)|\le x|\log x|\to0\)，延拓后也连续。
+\end{proof}
+
+\bookitem{例}{1.1.4} 证明下列函数在 \([0,1]\) 上可积。
+\begin{enumerate}[label=(\arabic*)]
+\item \(f(x)=1/x-\lfloor1/x\rfloor\)（\(x>0\)），\(f(0)=0\)。
+\item \(f(x)=\sgn(\sin(\pi/x))\)（\(x>0\)），\(f(0)\) 任取有限实数。
+\item \(R(x)=1/q\)（\(x=p/q\in(0,1]\) 为既约分数），在无理点及 \(0\) 取 \(0\)。
+\end{enumerate}
+
+\sourcepage{4--5}
+\begin{proof}
+（1）和（2）均有界，在每个 \([\delta,1]\)（\(0<\delta<1\)）中只有有限个可能的间断点 \(1/k\)。给定 \(\varepsilon>0\)，先使 \([0,\delta]\) 对上下和之差的贡献至多 \(2M\delta<\varepsilon/2\)，再在 \([\delta,1]\) 上取分划，使贡献小于 \(\varepsilon/2\)。
+
+（3）固定 \(\varepsilon,\sigma>0\)。满足 \(R(x)\ge\varepsilon/2\) 的点只有有限个。设这样的点有 \(k\) 个。每点至多落在两个分划子区间内，取足够细的分划使 \(2k\|\Delta\|<\sigma\)。其余子区间的振幅至多为 \(\varepsilon/2<\varepsilon\)，于是应用定理 1.1.6。
+\end{proof}
+
+\bookitem{例}{1.1.5} 设 \(f\in R([a,b])\)，其中 \(R([a,b])\) 表示 Riemann 可积函数全体。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(h(x)=\inf_{t\in[a,x]}f(t)\) 与 \(H(x)=\sup_{t\in[a,x]}f(t)\) 都可积。
+\item 若 \(f\in R([0,1])\)，证明
+\(I_n=n^{-1}\sum_{j=1}^{n-1}(-1)^{j-1}f(j/n)\to0\)。
+\end{enumerate}
+\begin{proof}
+（1）\(h\) 单调不增，\(H\) 单调不减，两者有界。
+（2）按相邻两项配对，令 \(m=\lfloor(n-1)/2\rfloor\)。每对两点属于等距分划的同一个子区间 \([(2i-1)/n,2i/n]\)，未配对项至多一个。因此
+\[
+|I_n|\le\frac1n\sum_{i=1}^m\omega_{2i}(f)+\frac{\|f\|_\infty}{n}
+\le U(f,\Delta_n)-L(f,\Delta_n)+\frac{\|f\|_\infty}{n}\to0 .
+\]
+\end{proof}
+
+\bookitem{例}{1.1.6} （1）若对任意 \(\varepsilon>0\)，\(f\) 都可以由可积函数 \(g\) 在一致误差 \(\varepsilon\) 内逼近，则 \(f\) 可积。
+\par
+（2）证明 \(|f|\) 与 \(f^2\) 的 Riemann 可积性等价。
+
+\sourcepage{5--6}
+\begin{proof}
+（1）先知 \(f\) 有界，再由 \(\omega_i(f)\le 2\varepsilon+\omega_i(g)\) 得结论。
+（2）若 \(|f|\) 可积，则 \(|f|\le M\) 且 \(\omega_i(f^2)\le 2M\omega_i(|f|)\)。
+若 \(f^2\) 可积，则 \(|f|\) 有界。由非负数 \(u,v\) 满足 \((u-v)^2\le|u^2-v^2|\)，得到
+\[
+\begin{aligned}
+\sum_i\omega_i(|f|)\Delta x_i
+ &\le\sum_i\sqrt{\omega_i(f^2)}\Delta x_i\\
+ &\le\sqrt{\sum_i\omega_i(f^2)\Delta x_i}\,\sqrt{b-a}.
+\end{aligned}
+\]
+右端可任意小，故 \(|f|\) 可积。
+\end{proof}
+
+\bookitem{例}{1.1.7} 设 \(f\) 在 \([a,b]\) 上有界，且对每个 \(0<\delta<b-a\)，在 \([a+\delta,b]\) 上可积。证明它在 \([a,b]\) 上可积。
+\begin{proof}
+取 \(\delta\) 使 \(2\|f\|_\infty\delta<\varepsilon/2\)，再在 \([a+\delta,b]\) 上取分划使上下和之差小于 \(\varepsilon/2\)，最后加入 \([a,a+\delta]\)。
+\end{proof}
+
+\bookitem{例}{1.1.8} 若 \(f\in C([0,1])\) 且 \(f>0\)，则
+\[
+\left(\int_0^1\frac{\dd x}{f(x)}\right)^{-1}
+\le\exp\left(\int_0^1\log f(x)\dd x\right)
+\le\int_0^1 f(x)\dd x .
+\]
+\begin{proof}
+在 \(x_k=k/n\) 处对正数 \(f(x_k)\) 应用调和、几何、算术平均不等式。几何平均数等于
+\(\exp(n^{-1}\sum_{k=1}^n\log f(x_k))\)。三个连续被积函数的等距 Riemann 和均收敛到相应积分，且 \(\int_0^1 1/f>0\)，故可取极限。
+\end{proof}
