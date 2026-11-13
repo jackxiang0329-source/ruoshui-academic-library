@@ -57,15 +57,36 @@ FIGURES = [
  "49-two-planes-intersect-line",
  "50-three-planes-unique-point",
  "51-general-solution-particular-plus-kernel",
+ "52-vector-addition-parallelogram",
+ "53-negative-vector-multiple",
+ "54-dependence-by-sum",
+ "55-independence-in-the-plane",
+ "56-span-of-one-vector",
+ "57-span-of-two-vectors-in-space",
+ "58-redundant-generator-and-basis",
+ "59-pivot-columns-from-original-matrix",
+ "60-coordinates-in-an-oblique-basis",
+ "61-change-of-coordinates",
+ "62-dot-product-and-angle",
+ "63-perpendicular-vectors",
+ "64-normalizing-a-vector",
+ "65-orthogonal-projection-onto-a-line",
+ "66-orthogonal-projection-onto-a-plane",
+ "67-gram-schmidt-in-two-dimensions",
+ "68-gram-schmidt-in-three-dimensions",
 ]
 nums = [int(s.split("-", 1)[0]) for s in FIGURES]
-assert nums == list(range(1, 52)), "IDs must be 01--51"
+assert nums == list(range(1, len(FIGURES) + 1)), "IDs must be consecutive"
 files = sorted((ROOT / "figures").glob("*.tex"),
                key=lambda p: int(p.stem.split("-", 1)[0]))
 assert [p.stem for p in files] == FIGURES, "filesystem inventory mismatch"
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 references = re.findall(r"\\AtlasFigure\{([^{}]+)\}", main)
 assert references == FIGURES, "master figure references out of order"
+labels = re.findall(r"\}\{([^{}]+)\}$", "\n".join(
+    line for line in main.splitlines() if line.startswith(r"\AtlasFigure{")
+), flags=re.M)
+assert len(labels) == len(set(labels)) == len(FIGURES), "duplicate or missing labels"
 for file in files:
     s = file.read_text(encoding="utf-8")
     assert s.count(r"\begin{tikzpicture}") == 1, file.name
@@ -349,4 +370,100 @@ assert multiply(A51,p)==(3,) and multiply(A51,d)==(0,)
 for t in (F(-1),F(0),F(1),F(7,3)):
     assert multiply(A51,tuple(p[i]+t*d[i] for i in range(2)))==(3,)
 
-print("PASS: 51 complete TikZ sources, sequential refs and exact linear algebra checks.")
+# 052--061: exact linear combinations, basis selection and coordinate changes.
+def combine(coefficients, *vectors):
+    """Return a linear combination of vectors with equal dimensions."""
+    return tuple(sum(c * x for c, x in zip(coefficients, column))
+                 for column in zip(*vectors))
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def project(v, u):
+    return combine((F(dot(v, u), dot(u, u)),), u)
+
+
+u, v = (2, F(1, 2)), (F(1, 2), F(3, 2))
+assert combine((1, 1), u, v) == (F(5, 2), 2)  # 052
+
+u = (F(3, 2), F(3, 4))
+w = combine((-2,), u)
+assert w == (-3, -F(3, 2)) and dot(w, w) == 4 * dot(u, u)  # 053
+
+a, b, c = (F(3, 2), 0), (F(1, 2), F(3, 2)), (2, F(3, 2))
+assert combine((1, 1, -1), a, b, c) == (0, 0)  # 054
+assert det((2, 1), (-1, 1)) == 3  # 055
+assert rank(((2, 1),)) == 1 and dot((2, 1), (1, -2)) == 0  # 056
+
+u, v = (1, 0, 1), (0, 1, 0)
+assert rank((u, v)) == 2 and all(dot(w, (1, 0, -1)) == 0 for w in (u, v))
+assert combine((F(7, 5), -F(4, 5)), u, v) == (F(7, 5), -F(4, 5), F(7, 5))
+for s, t in ((-F(13, 20), -F(11, 10)), (F(17, 10), -F(11, 10)),
+             (F(17, 10), F(3, 2)), (-F(13, 20), F(3, 2))):
+    assert combine((s, t), u, v) == (s, t, s)  # 057: patch corners
+
+u, v = (F(8, 5), F(2, 5)), (F(2, 5), F(13, 10))
+w = (2, F(17, 10))
+assert combine((1, 1), u, v) == w and det(u, v) == F(48, 25)  # 058
+
+A = ((1, 2, 0), (1, 2, 1), (0, 0, 1))
+R = (A[0], combine((1, -1), A[1], A[0]), combine((1, -1, 1), A[2], A[1], A[0]))
+assert R == ((1, 2, 0), (0, 0, 1), (0, 0, 0))
+assert [next(i for i, x in enumerate(row, 1) if x) for row in R if any(row)] == [1, 3]
+a1, a2, a3 = zip(*A)
+assert rank((a1, a3)) == rank(A) == 2 and combine((2,), a1) == a2  # 059
+
+basis_b = ((2, 1), (1, 2))
+basis_c = ((2, 3), (1, 3))
+assert det(*basis_b) == det(*basis_c) == 3
+assert mv(basis_b, (2, 1)) == (5, 4)  # 060
+to_b, to_c = ((1, 1), (0, 1)), ((1, -1), (0, 1))
+assert mm(basis_b, to_b) == basis_c and mm(basis_c, to_c) == basis_b
+assert mm(to_b, to_c) == mm(to_c, to_b) == I
+assert mv(to_b, (1, 2)) == (3, 2) and mv(to_c, (3, 2)) == (1, 2)
+assert mv(basis_c, (1, 2)) == mv(basis_b, (3, 2)) == (8, 7)  # 061
+
+# 062--068: inner products, orthogonal projections and Gram--Schmidt.
+a, b = (4, 0), (3, 4)
+assert (dot(a, a), dot(b, b), dot(a, b)) == (16, 25, 12)
+assert F(dot(a, b), 4 * 5) == F(3, 5)  # 062
+u, v = (1, 2), (-2, 1)
+assert dot(u, v) == 0 and dot(u, u) == dot(v, v) == 5  # 063
+u = (-3, 4)
+q = combine((F(1, 5),), u)
+assert dot(u, u) == 25 and dot(q, q) == 1 and q == (-F(3, 5), F(4, 5))  # 064
+
+v, u = (1, 3), (2, 1)
+p = project(v, u)
+r = combine((1, -1), v, p)
+assert p == (2, 1) and r == (-1, 2) and dot(r, u) == 0  # 065
+assert det(u, p) == 0
+
+v, p = (2, 1, 2), (2, 1, 0)
+r = combine((1, -1), v, p)
+assert p[2] == 0 and r == (0, 0, 2)
+assert dot(r, (1, 0, 0)) == dot(r, (0, 1, 0)) == 0  # 066
+assert project(v, (0, 0, 1)) == r
+
+a1, a2 = (1, 1), (0, 2)
+p21 = project(a2, a1)
+u2 = combine((1, -1), a2, p21)
+assert p21 == (1, 1) and u2 == (-1, 1) and dot(a1, u2) == 0
+assert rank((a1, a2)) == rank((a1, u2)) == 2  # 067
+
+a1, a2, a3 = (1, 1, 0), (1, 0, 1), (1, 0, 0)
+u1 = a1
+p21 = project(a2, u1)
+u2 = combine((1, -1), a2, p21)
+p31, p32 = project(a3, u1), project(a3, u2)
+u3 = combine((1, -1, -1), a3, p31, p32)
+assert p21 == p31 == (F(1, 2), F(1, 2), 0)
+assert p32 == (F(1, 6), -F(1, 6), F(1, 3))
+assert u2 == (F(1, 2), -F(1, 2), 1) and u3 == (F(1, 3), -F(1, 3), -F(1, 3))
+assert dot(u1, u2) == dot(u1, u3) == dot(u2, u3) == 0
+assert tuple(dot(u, u) for u in (u1, u2, u3)) == (2, F(3, 2), F(1, 3))
+assert rank((a1, a2, a3)) == rank((u1, u2, u3)) == 3  # 068
+
+print(f"PASS: {len(FIGURES)} complete TikZ sources, sequential refs and exact linear algebra checks.")
