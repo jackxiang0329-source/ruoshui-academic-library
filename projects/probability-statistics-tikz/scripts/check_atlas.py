@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Check the first 17 figures and the numerical examples used in their labels."""
+"""Check the atlas source inventory and the numerical examples used in its labels."""
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import comb
+from math import comb, erf, exp, factorial, isclose, log, pi, sqrt
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 17
+EXPECTED_COUNT = 34
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 references = re.findall(r"(?m)^\\ProbFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\ProbFigure.+\}\{([^{}]+)\}$", main)
@@ -85,4 +85,61 @@ assert tuple(F(subsets[k], sum(subsets.values())) for k in range(4)) == hypergeo
 p = F(1, 3)
 geometric = [p * (1 - p) ** (k - 1) for k in range(1, 6)]
 assert geometric[:2] == [F(1, 3), F(2, 9)] and 1 - sum(geometric) == F(2, 3) ** 5  # 017
+
+# 018--021: Poisson probabilities and discrete/mixed distribution functions.
+poisson_weights = [F(2**k, factorial(k)) for k in range(9)]
+assert [k for k, w in enumerate(poisson_weights) if w == max(poisson_weights)] == [1, 2]
+assert all(poisson_weights[k+1] / poisson_weights[k] == F(2, k+1) for k in range(8))
+assert F(2, 9) < 1  # All later consecutive ratios are smaller still.
+
+plot_values = (ROOT / "figures/019-poisson-binomial-approximation.tex").read_text()
+plot_rows = re.search(r"\\foreach \\k/\\c/\\d in \{([^}]+)\}", plot_values)[1]
+for row in plot_rows.split(","):
+    k, coefficient, divisor = row.split("/")
+    k = int(k)
+    assert F(coefficient) == comb(20, k) * F(1, 10) ** k
+    assert int(divisor) == factorial(k)
+binomial_20 = [comb(20, k) * F(1, 10)**k * F(9, 10)**(20-k) for k in range(21)]
+assert sum(binomial_20) == 1 and sum(k * p for k, p in enumerate(binomial_20)) == 2
+assert round(float(binomial_20[0]), 4) == 0.1216 and round(exp(-2), 4) == 0.1353
+
+jumps = [F(coin_counts[k], 4) for k in range(3)]
+assert tuple(sum(jumps[:k]) for k in range(4)) == (0, F(1, 4), F(3, 4), 1)
+atom, mixed_slope = F(3, 10), F(7, 20)
+assert atom + 2 * mixed_slope == 1 and mixed_slope * 2 == 1 - atom
+
+# 022--024: density normalization, interval probability and accumulation.
+assert F(3, 4)**2 - F(1, 4)**2 == F(1, 2)
+assert F(1, 2)**2 == F(1, 4)
+assert (3-1) * F(1, 2) == 1
+assert F(2-1, 3-1) == F(1, 2)
+
+# 025--030: named continuous distributions.
+tail = exp(-2)
+plotted_area = exp(-2) - exp(-2*3.05)
+assert 0 < plotted_area < tail and round(tail, 4) == 0.1353
+assert isclose(plotted_area + exp(-2*3.05), tail)
+for s, t in ((0, 0), (1, 2), (.5, 3)):
+    assert isclose(exp(-(s+t)) / exp(-s), exp(-t))
+standard_peak = 1 / sqrt(2*pi)
+assert isclose(1 / (2*sqrt(2*pi)), standard_peak/2)
+assert round(erf(1/sqrt(2)), 4) == 0.6827
+assert [(x-10)/2 for x in (8, 10, 12)] == [-1, 0, 1]
+assert factorial(2)/2 == 1  # Integral of x^2 e^{-x}/2 on [0, infinity).
+assert [x*(2-x) for x in (1, 2, 3)] == [1, 0, -3]  # Signs of Gamma(3,1) density derivative.
+
+# 031--034: support, mass preservation, both inverse branches, and quantiles.
+assert [2*x+1 for x in (0, 1)] == [1, 3]
+assert (3-1) * F(1, 2) == 1
+for y in (F(1, 4), F(1, 2), F(3, 4)):
+    assert isclose(exp(-2*(-log(float(y)))), float(y**2))
+for root in (F(1, 4), F(1, 2), F(3, 5)):
+    y = root**2
+    assert (-root)**2 == root**2 == y
+    assert (root - (-root))*F(1, 2) == root
+for u in (F(1, 4), F(1, 2), F(3, 4)):
+    quantile = -.5*log(1-u)
+    assert isclose(1-exp(-2*quantile), u)
+assert isclose(-.5*log(1-F(3, 4)), log(2))
+
 print(f"PASS: {EXPECTED_COUNT} TikZ sources, ordered unique references, and probability checks.")
