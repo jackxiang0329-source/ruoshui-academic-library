@@ -1,12 +1,13 @@
 # 三千弱水 · 数学讲义与笔记
 
-- [百图讲义](#百图讲义) · 10 套 ElegantBook 4.7 + TikZ 讲义
+- [百图讲义](#百图讲义) · 11 套 ElegantBook 4.7 + TikZ 讲义
 - [专题笔记与资料](notes/README.md) · 9 个专题、工作记录与目录迁移对照
 
 ## 百图讲义
 
 | 讲义 | 源码 |
 | --- | --- |
+| 初等数学 | [001–100](projects/elementary-mathematics-tikz/README.md) |
 | 同济版高等数学 | [001–100](projects/tongji-calculus-tikz/README.md) |
 | 同济版线性代数 | [001–100](projects/tongji-linear-algebra-tikz/README.md) |
 | 概率论与数理统计 | [001–100](projects/probability-statistics-tikz/README.md) |
