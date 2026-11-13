@@ -4,11 +4,13 @@
 
 参考数学翻译仓库 ruoshui_math_tran 的逐书管理方案，全部项目在 books/ 中独立维护。仓库为私人研究与校勘项目。
 
-## 三个独立项目
+## 独立图书项目
 
 1. [Giampaolo Cicogna《物理数学方法：习题与问题》](books/cicogna-mathematical-methods/README.md) — 四章350题、350份详解。
 2. [Ron Gordon《复积分：积分与求和的巧妙方法集萃》](books/ron-gordon-complex-integration/README.md) — 逐章翻译中。
 3. [McCluskey、McMaster《借助复数的积分：复分析初阶》](books/mccluskey-mcmaster-integration-complex/README.md) — 第一章中文初稿已录入。
+
+4. [艾萨克·牛顿《自然哲学的数学原理》](books/newton-principia-zh/README.md) — 赵振江译本重排，第50轮扫描一校续至原 PDF 第445页。
 
 ## 仓库布局
 
