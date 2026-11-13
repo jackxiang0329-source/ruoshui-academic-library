@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 51
+EXPECTED_COUNT = 68
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 references = re.findall(r"(?m)^\\ProbFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\ProbFigure.+\}\{([^{}]+)\}$", main)
@@ -191,5 +191,89 @@ for s in (0, F(2, 3), 1, F(29, 20), 2, 3):
     overlap = max(0, min(1, s) - max(0, s-1))
     assert overlap == max(0, min(s, 2-s))
 assert F(1, 2) * 2 * 1 == 1  # area under the convolution density
+
+
+# 052--057: weighted moments, including linearity and conditional expectation.
+def mean(values, probabilities):
+    return sum(x*p for x, p in zip(values, probabilities))
+
+
+def variance(values, probabilities):
+    mu = mean(values, probabilities)
+    return sum((x-mu)**2*p for x, p in zip(values, probabilities))
+
+
+half_weights = (F(1, 2), F(1, 2))
+third_weights = (F(1, 3),) * 3
+assert mean((0, 2), (F(1, 4), F(3, 4))) == F(3, 2)
+assert F(1, 4)*F(3, 2) == F(3, 4)*F(1, 2)
+assert F(2, 3)*(1**3-0**3) == F(2, 3)  # integral of 2x²
+assert mean((1, 1), half_weights) == 2*mean((0, 1), half_weights) == 1
+assert mean((-1, 1), half_weights) == mean((-2, 2), half_weights) == 0
+assert (variance((-1, 1), half_weights), variance((-2, 2), half_weights)) == (1, 4)
+assert mean((-1, 1, 3), third_weights) == 1
+assert variance((-1, 1, 3), third_weights) == 4*variance((-1, 0, 1), third_weights) == F(8, 3)
+conditional_means = tuple(row[1] for row in conditional_rows)
+assert mean(conditional_means, marginal_x) == marginal_y[1] == F(5, 8)
+
+# 058--062: centered products, correlation, and the variance decomposition.
+mu_x, mu_y = marginal_x[1], marginal_y[1]
+covariance = sum((x-mu_x)*(y-mu_y)*joint_table[x][y] for x, y in product(range(2), repeat=2))
+assert covariance == joint_table[1][1]-mu_x*mu_y == F(7, 64)
+var_x = variance((-2, -1, 1, 2), (F(1, 4),)*4)
+assert var_x == F(5, 2) and (var_x/var_x, -var_x/var_x) == (1, -1)
+assert mean((-1, 0, 1), third_weights) == mean(tuple(x**3 for x in (-1, 0, 1)), third_weights) == 0
+assert F(1, 3)*F(1, 3) != F(1, 3)  # P(X=0)P(Y=0) differs from the joint probability.
+for sign, expected in ((1, 4), (-1, 0)):
+    assert 1+1+2*sign == variance((-(1+sign), 1+sign), half_weights) == expected
+within = mean(tuple(p*(1-p) for p in conditional_means), marginal_x)
+between = variance(conditional_means, marginal_x)
+assert within == F(176, 960) and between == F(49, 960)
+assert within + between == mu_y*(1-mu_y) == F(15, 64)
+
+# 063--068: probability bounds, binomial tails, and continuity correction.
+assert all(F(int(x >= 2)) <= x/2 for x in (F(0), F(1), F(2), F(5)))
+weights = (F(1, 8), F(3, 4), F(1, 8))
+assert mean((-2, 0, 2), weights) == 0 and variance((-2, 0, 2), weights) == 1
+assert weights[0]+weights[2] == F(1, 4)
+for n, display in ((10, "0.1094"), (20, "0.0414"), (40, "0.0064")):
+    tail = sum(F(comb(n, k), 2**n) for k in range(n+1)
+               if abs(F(k, n)-F(1, 2)) > F(1, 5))
+    assert f"{float(tail):.4f}" == display
+    assert tail <= F(1, 4)/(n*F(1, 5)**2)
+path_source = (ROOT / "figures/066-bernoulli-running-mean.tex").read_text()
+observations = re.findall(r"Bernoulli observations: ([01]+)", path_source)
+coordinates = re.findall(r"plot coordinates \{([^}]+)\}", path_source)
+assert len(observations) == len(coordinates) == 2
+for bits, series in zip(observations, coordinates):
+    assert len(bits) == 80
+    expected = " ".join(f"({n},{bits[:n].count('1')/n:.6f})" for n in range(1, 81))
+    assert series == expected
+clt_source = (ROOT / "figures/067-clt-standardized-binomial.tex").read_text()
+clt_panels = re.findall(r"\\begin\{scope\}(.+?)\\end\{scope\}", clt_source, re.S)
+assert len(clt_panels) == 2
+for n, panel in zip((6, 36), clt_panels):
+    probabilities = [comb(n,k)*F(1,3)**k*F(2,3)**(n-k) for k in range(n+1)]
+    assert sum(probabilities) == 1
+    assert mean(range(n+1), probabilities) == F(n, 3)
+    assert variance(range(n+1), probabilities) == F(2*n, 9)
+    sigma = sqrt(2*n/9)
+    expected_bars = []
+    plotted_mass = F(0)
+    for k, probability in enumerate(probabilities):
+        center = (k-n/3)/sigma
+        height = float(probability)*sigma
+        if height >= .00004:
+            expected_bars.append((f"{center-.5/sigma:.6f}", f"{center+.5/sigma:.6f}", f"{height:.6f}"))
+            plotted_mass += probability
+    bars = re.findall(r"\((-?[\d.]+),0\) rectangle \((-?[\d.]+),([\d.]+)\)", panel)
+    assert bars == expected_bars
+    assert 1-plotted_mass < F(1, 50000)
+exact = sum(F(comb(40,k), 2**40) for k in range(17, 24))
+normal = erf(3.5/sqrt(20))
+uncorrected = erf(3/sqrt(20))
+assert f"{float(exact):.4f}" == "0.7318"
+assert f"{normal:.4f}" == "0.7316" and f"{uncorrected:.4f}" == "0.6572"
+assert abs(float(exact) - normal) < abs(float(exact) - uncorrected)
 
 print(f"PASS: {EXPECTED_COUNT} TikZ sources, ordered unique references, and probability checks.")
