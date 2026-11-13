@@ -40,8 +40,8 @@ assert {p for p in corners if sum(p)==6}=={(4,2),(2,4)}
 u,v,w=1,0,2
 assert u+w>=3 and v+w>=2 and 4*u+4*v+6*w==16
 check_curve(11,0,(0,10),(0,22),lambda b: min(3*b,2*b+4,20))
-check_curve(13,0,(0,4),(7,21),lambda c: 2*c+8)
-check_curve(13,1,(0,4),(7,21),lambda c: 4*c+4)
+check_curve(13,0,(0,4),(0,22),lambda c: 2*c+8,width=4,height=22)
+check_curve(13,1,(0,4),(0,22),lambda c: 4*c+4,width=4,height=22)
 integer=[(x,y) for x,y in product(range(5),repeat=2) if 2*(x+y)<=7]
 assert len(integer)==10 and max(3*x+2*y for x,y in integer)==9
 assert max(3*x+2*y for x,y in [(0,0),(3,0),(3,F(1,2)),(0,F(7,2))])==10
