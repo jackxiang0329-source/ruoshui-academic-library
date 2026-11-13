@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 34
+EXPECTED_COUNT = 51
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 references = re.findall(r"(?m)^\\ProbFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\ProbFigure.+\}\{([^{}]+)\}$", main)
@@ -141,5 +141,55 @@ for u in (F(1, 4), F(1, 2), F(3, 4)):
     quantile = -.5*log(1-u)
     assert isclose(1-exp(-2*quantile), u)
 assert isclose(-.5*log(1-F(3, 4)), log(2))
+
+
+# 035--040: count joint outcomes, sum rows/columns, and normalize.
+assert F(sum(y > x for x, y in dice_outcomes), len(dice_outcomes)) == F(5, 12)
+joint_table = ((F(1, 4), F(1, 8)), (F(1, 8), F(1, 2)))
+marginal_x = tuple(map(sum, joint_table))
+marginal_y = tuple(map(sum, zip(*joint_table)))
+assert marginal_x == marginal_y == (F(3, 8), F(5, 8))
+assert sum(marginal_x) == sum(marginal_y) == 1
+assert (0, joint_table[0][0], sum(joint_table[0])) == (0, F(1, 4), F(3, 8))
+conditional_rows = tuple(tuple(p/m for p in row) for row, m in zip(joint_table, marginal_x))
+assert conditional_rows == ((F(2, 3), F(1, 3)), (F(1, 5), F(4, 5)))
+independent = tuple(tuple(px * py for py in (F(1, 2), F(1, 2))) for px in (F(2, 3), F(1, 3)))
+assert independent == ((F(1, 3), F(1, 3)), (F(1, 6), F(1, 6)))
+uniform = ((F(1, 4), F(1, 4)), (F(1, 4), F(1, 4)))
+diagonal = ((F(1, 2), 0), (0, F(1, 2)))
+assert uniform != diagonal
+for table in (uniform, diagonal):
+    assert tuple(map(sum, table)) == tuple(map(sum, zip(*table))) == (F(1, 2), F(1, 2))
+
+# 041--047: integrate over the triangular support, then check conditioning.
+assert 2 * area == 1
+rectangle_area = F(1, 2) * F(3, 4)
+removed_area = F(1, 2) * (F(1, 2) + F(3, 4) - 1)**2
+polygon = ((0, 0), (F(1, 2), 0), (F(1, 2), F(1, 2)), (F(1, 4), F(3, 4)), (0, F(3, 4)))
+twice_polygon_area = sum(x1*y2 - x2*y1 for (x1, y1), (x2, y2) in
+                         zip(polygon, polygon[1:] + polygon[:1]))
+assert 2*(rectangle_area - removed_area) == twice_polygon_area == F(11, 16)
+
+for x, length, height in ((F(1, 4), F(3, 4), F(4, 3)), (F(3, 4), F(1, 4), 4)):
+    assert length == 1-x and 2 / (2*length) == height and length*height == 1
+assert F(1, 2) * 2 == 1  # area under the marginal density
+threshold = F(3, 5)
+assert (1-threshold)**2 == F(4, 25)
+assert 2*threshold > 1 and (1-threshold)**4 > 0
+# A diagonal of the unit square is covered by n squares of total area 1/n.
+for n in (2, 10, 100):
+    assert n*F(1, n)**2 == F(1, n)
+
+# 048--051: extremal events and convolution.
+for t in (0, F(3, 5), 1):
+    assert 2*t-t*t == 1-(1-t)**2
+    assert 0 <= t*t <= 1-(1-t)**2 <= 1
+sums = Counter(x+y for x, y in product(range(2), range(3)))
+assert sums == {0: 1, 1: 2, 2: 2, 3: 1}
+assert F(sums[2], sum(sums.values())) == F(1, 3)
+for s in (0, F(2, 3), 1, F(29, 20), 2, 3):
+    overlap = max(0, min(1, s) - max(0, s-1))
+    assert overlap == max(0, min(s, 2-s))
+assert F(1, 2) * 2 * 1 == 1  # area under the convolution density
 
 print(f"PASS: {EXPECTED_COUNT} TikZ sources, ordered unique references, and probability checks.")
