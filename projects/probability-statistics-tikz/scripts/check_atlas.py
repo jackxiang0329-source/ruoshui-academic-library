@@ -3,12 +3,12 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import comb, erf, exp, factorial, isclose, log, pi, sqrt
+from math import asin, comb, erf, exp, factorial, isclose, log, pi, sqrt
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 68
+EXPECTED_COUNT = 84
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 references = re.findall(r"(?m)^\\ProbFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\ProbFigure.+\}\{([^{}]+)\}$", main)
@@ -275,5 +275,99 @@ uncorrected = erf(3/sqrt(20))
 assert f"{float(exact):.4f}" == "0.7318"
 assert f"{normal:.4f}" == "0.7316" and f"{uncorrected:.4f}" == "0.6572"
 assert abs(float(exact) - normal) < abs(float(exact) - uncorrected)
+
+# 069--071: pushforward law, normal standard error, and residual degrees of freedom.
+samples = list(product((0, 1), repeat=2))
+sample_mean_counts = Counter(F(sum(s), 2) for s in samples)
+assert sample_mean_counts == {F(0): 1, F(1, 2): 2, F(1): 1}
+assert [sqrt(4/n) for n in (4, 16)] == [1, .5]
+for n in (4, 16):
+    scale = sqrt(4/n)
+    assert isclose(1/(scale*sqrt(2*pi)), sqrt(n)/(2*sqrt(2*pi)))
+for vector in ((1, 0, -1), (0, -1, 1)):
+    assert sum(vector) == 0
+# The first two coordinates of the two directions form an invertible diagonal matrix.
+assert 1*(-1) != 0
+
+# 072--074: closed forms for the distribution examples.
+def chi_squared_even_cdf(x, df):
+    """Finite gamma sum for positive x and positive even degrees of freedom."""
+    half = x/2
+    return 1-exp(-half)*sum(half**k/factorial(k) for k in range(df//2))
+
+def chi_squared_even_density(x, df):
+    half = x/2
+    return exp(-half)*half**(df//2-1)/(2*factorial(df//2-1))
+
+for x in (0, 1, 4, 12):
+    assert isclose(chi_squared_even_density(x, 2), .5*exp(-x/2))
+    assert isclose(chi_squared_even_density(x, 6), x*x*exp(-x/2)/16)
+u = 3/sqrt(3**2+3)
+t3_tail = 1 - 2*(asin(u)+u*sqrt(1-u*u))/pi
+normal_tail = 1-erf(3/sqrt(2))
+assert f"{t3_tail:.5f}" == "0.05767" and f"{normal_tail:.5f}" == "0.00270"
+# For F(4,8), transform B~Beta(2,4) by x=2B/(1-B).
+for x in (.1, .4, 1, 5):
+    beta_coordinate = x/(x+2)
+    jacobian = 2/(x+2)**2
+    assert isclose(20*beta_coordinate*(1-beta_coordinate)**3*jacobian, 5*x/(1+x/2)**6)
+mode = F(2, 5)
+assert 1/mode - 3/(1+mode/2) == 0
+
+# 075--079: exact moments, likelihood and consistency by direct enumeration.
+theta = F(1)
+for values, bias, spread, mse in (
+        ((0, 2), 0, 1, 1),
+        ((F(5, 4), F(7, 4)), F(1, 2), F(1, 16), F(5, 16))):
+    weights = (F(1, 2), F(1, 2))
+    assert mean(values, weights)-theta == bias
+    assert variance(values, weights) == spread
+    assert mean([(v-theta)**2 for v in values], weights) == mse == spread+bias**2
+residual_sums = [sum((v-F(sum(sample), 2))**2 for v in sample) for sample in samples]
+assert Counter(residual_sums) == {F(0): 2, F(1, 2): 2}
+assert sum(residual_sums)/4 == F(1, 4)
+assert sum(residual_sums)/8 == F(1, 8)
+assert 1/F(2) == F(1, 2)
+p_hat = F(3, 5)
+assert 3/p_hat - 2/(1-p_hat) == 0
+assert p_hat**3*(1-p_hat)**2 == F(3456, 100000)
+p = F(7, 10)
+for n in (2, 5, 10, 25, 50):
+    masses = [comb(n,k)*p**k*(1-p)**(n-k) for k in range(n+1)]
+    assert sum(masses) == 1
+    estimates = [F(k,n) for k in range(n+1)]
+    smoothed = [F(k+1,n+2) for k in range(n+1)]
+    assert mean([(e-p)**2 for e in estimates], masses) == F(21, 100)/n
+    assert mean([(e-p)**2 for e in smoothed], masses) == (n*F(21, 100)+F(16, 100))/(n+2)**2
+
+# 080--084: pivot probabilities, interval endpoints, and graphical coverage.
+z = 1.959963984540054
+assert isclose(erf(z/sqrt(2)), .95, abs_tol=1e-13)
+assert [f"{10+sign*z*4/sqrt(16):.2f}" for sign in (-1, 1)] == ["8.04", "11.96"]
+t8 = 2.306004135204166
+u = t8/sqrt(8+t8**2)
+def t8_integral(u):
+    return u - u**3 + 3*u**5/5 - u**7/7
+assert isclose(t8_integral(u)/t8_integral(1), .95, abs_tol=1e-11)
+assert [f"{10+sign*t8*2/sqrt(9):.3f}" for sign in (-1, 1)] == ["8.463", "11.537"]
+assert [f"{10+sign*z*2/sqrt(9):.4f}" for sign in (-1, 1)] == ["8.6934", "11.3066"]
+q_low, q_high = 2.17973, 17.53455
+assert isclose(chi_squared_even_cdf(q_low, 8), .025, abs_tol=4e-8)
+assert isclose(chi_squared_even_cdf(q_high, 8), .975, abs_tol=4e-8)
+assert 8/q_high < 8/q_low
+chi_figure = (ROOT / "figures/082-chi-square-variance-interval.tex").read_text()
+plots = re.findall(r"plot coordinates \{([^}]+)\}", chi_figure)
+assert len(plots) == 2
+for coordinates in plots:
+    data = [(float(x), float(y)) for x,y in re.findall(r"\(([\d.]+),([\d.]+)\)", coordinates)]
+    assert len(data) >= 75 and all(a[0] < b[0] for a,b in zip(data, data[1:]))
+    for x,y in data:
+        assert isclose(y, chi_squared_even_density(x, 8), abs_tol=1e-7), (x,y)
+coverage_figure = (ROOT / "figures/083-repeated-confidence-interval-coverage.tex").read_text()
+rows = re.search(r"\\row/\\center in \{([^}]+)\}", coverage_figure).group(1).split(",")
+centers = [F(row.split("/")[1]) for row in rows]
+assert len(centers) == 10
+assert [i for i,c in enumerate(centers, 1) if abs(c) > F(196, 100)] == [3, 8]
+assert [f"{z*4/sqrt(n):.3f}" for n in (25, 100, 400)] == ["1.568", "0.784", "0.392"]
 
 print(f"PASS: {EXPECTED_COUNT} TikZ sources, ordered unique references, and probability checks.")
