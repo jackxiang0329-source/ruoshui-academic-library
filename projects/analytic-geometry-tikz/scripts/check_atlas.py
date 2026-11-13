@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 figures = re.findall(r"(?m)^\\GeometryFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\GeometryFigure.+\}\{([^{}]+)\}$", main)
-assert [int(name[:3]) for name in figures] == list(range(1, 69))
+assert [int(name[:3]) for name in figures] == list(range(1, 85))
 assert len(labels) == len(set(labels)) == len(figures)
 assert sorted(p.stem for p in (ROOT / "figures").glob("*.tex")) == figures
 for name in figures:
@@ -273,5 +273,64 @@ for u in (Fraction(1,2), 1, 2, -1, -2):
     assert x*y+x-y == 3
     assert isclose(((x-1+y+1)/sqrt(2))**2-((y+1-(x-1))/sqrt(2))**2, 4)
 assert [B*B-4*A*C for A,B,C in ((1,0,4),(0,0,1),(1,0,-4))] == [-16,0,16]
+
+# 069--073: generators and sections of cylinders and cones.
+for theta in (0, pi/6, pi/2, 2*pi/3, pi):
+    c, s = cos(theta), sin(theta)
+    for h in (-1.7, -.5, 0, 1, 1.5):
+        x, y, z = 2*c, 2*s, h
+        assert isclose(x*x+y*y, 4)
+        assert sub((x,y,z), (x,y,0)) == (0,0,h)
+        x, y, z = c, c*c/2, h
+        assert isclose(2*y, x*x)
+        assert sub((x,y,z), (x,y,0)) == (0,0,h)
+        x, y, z = 2*c+h, s, h
+        assert isclose((x-z)**2/4+y*y, 1)
+        assert all(isclose(v, w, abs_tol=1e-12)
+                   for v,w in zip(sub((x,y,z), (2*c,s,0)), (h,0,h)))
+        assert isclose((h*c)**2+(h*s)**2, h*h, abs_tol=1e-12)
+        assert isclose((2*h*c)**2/4+(h*s)**2, h*h, abs_tol=1e-12)
+assert [(2*h,h) for h in (Fraction(1,2),1,Fraction(3,2))] == [(1,Fraction(1,2)),(2,1),(3,Fraction(3,2))]
+
+# 074--079: rotational substitution and elliptic sections.
+for theta in (0, pi/6, pi/2, 2*pi/3, pi):
+    c, s = cos(theta), sin(theta)
+    for h in (-1,-.75,0,.4,.75,1):
+        r = sqrt(4-h*h)
+        assert isclose((r*c)**2+(r*s)**2+h*h, 4)
+        u = sqrt(1-h*h)
+        assert isclose((3*u*c)**2/9+(2*u*s)**2/4+h*h, 1)
+        r = sqrt(1+h*h)
+        assert isclose((r*c)**2+(r*s)**2-h*h, 1)
+    for h in (0,.3,.8,1.4,2.05):
+        r = sqrt(2*h)
+        assert isclose(((r*c)**2+(r*s)**2)/2, h, abs_tol=1e-12)
+    for t in (-2,-1,0,1,2):
+        assert isclose(((t*c)**2+(t*s)**2)/2, t*t/2, abs_tol=1e-12)
+        r, z = 3+cos(t), sin(t)
+        x, y = r*c, r*s
+        assert isclose((sqrt(x*x+y*y)-3)**2+z*z, 1)
+assert sqrt(4-1) == sqrt(3)
+assert {3+cos(t) for t in (0,pi)} == {2,4}
+assert 1-1.1**2 < 0
+
+# 080--084: straight rulings, separated sheets, and saddle sections.
+for t in (-1.35,-1,0,1,1.35):
+    for theta in (0, pi/6, pi/2, 2*pi/3, pi):
+        c, s = cos(theta), sin(theta)
+        for sign in (-1,1):
+            x, y, z = c-t*s, s+t*c, sign*t
+            assert isclose(x*x+y*y-z*z, 1)
+            h = sign*sqrt(1+t*t)
+            assert isclose(h*h-(t*c)**2-(t*s)**2, 1)
+    assert isclose(cosh(t)**2-sinh(t)**2, 1)
+    assert isclose(sinh(t)**2-cosh(t)**2, -1)
+for h in (.35,.8,1.4,2.05):
+    assert isclose((2*sqrt(h))**2/4, h)
+    assert isclose(sqrt(h)**2, h)
+assert (1.28**2-1)>0 and (1**2-1)==0 and (.75**2-1)<0
+for t in (-1,0,1):
+    assert (t*t-0**2) == t*t and (0**2-t*t) == -t*t
+    assert t*t-t*t == t*t-(-t)**2 == 0
 
 print(f"PASS: {len(figures)} ordered editable TikZ figures and geometric checks.")
