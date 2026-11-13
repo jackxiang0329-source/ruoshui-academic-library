@@ -1,5 +1,6 @@
 # 三千弱水 · 数学讲义与笔记
 
+- [《数学千图：从数与形到模型》](projects/collected-atlases/README.md) · 11 套百图讲义的总合订本
 - [百图讲义](#百图讲义) · 11 套 ElegantBook 4.7 + TikZ 讲义
 - [专题笔记与资料](notes/README.md) · 9 个专题、工作记录与目录迁移对照
 
