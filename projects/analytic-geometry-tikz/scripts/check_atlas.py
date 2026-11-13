@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 figures = re.findall(r"(?m)^\\GeometryFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\GeometryFigure.+\}\{([^{}]+)\}$", main)
-assert [int(name[:3]) for name in figures] == list(range(1, 85))
+assert [int(name[:3]) for name in figures] == list(range(1, 101))
 assert len(labels) == len(set(labels)) == len(figures)
 assert sorted(p.stem for p in (ROOT / "figures").glob("*.tex")) == figures
 for name in figures:
@@ -332,5 +332,71 @@ assert (1.28**2-1)>0 and (1**2-1)==0 and (.75**2-1)<0
 for t in (-1,0,1):
     assert (t*t-0**2) == t*t and (0**2-t*t) == -t*t
     assert t*t-t*t == t*t-(-t)**2 == 0
+
+# 085--089: parameters, projections, tangent, and the cusp.
+def helix(t, radius):
+    return radius*cos(t), radius*sin(t), t/pi
+
+for t in (0, pi/4, pi/2, pi, 2*pi, 4*pi):
+    x, y, z = helix(t, 2)
+    xx, yy, zz = helix(t+2*pi, 2)
+    assert isclose(x*x+y*y, 4)
+    assert isclose(xx,x,abs_tol=1e-12) and isclose(yy,y,abs_tol=1e-12)
+    assert isclose(zz-z,2)
+    x, y, z = helix(t,1)
+    assert isclose(x*x+y*y,1) and isclose(x,cos(pi*z),abs_tol=1e-12)
+
+for t in (-2,-1,0,1,2):
+    x,y,z = t,t*t,t**3
+    assert y == x*x and z == x*y
+assert cross((-1,1,-1),(1,1,1)) == (2,0,-2)
+assert dot((2,4,8),(2,0,-2)) != 0
+h = 1e-5
+assert isclose((cos(h)-cos(-h))/(2*h),0,abs_tol=1e-9)
+assert isclose((sin(h)-sin(-h))/(2*h),1) and (h-(-h))/(2*h) == 1
+for t in (Fraction(-1,4),Fraction(1,4),Fraction(1,2)):
+    assert (t**3)/(t*t)==t
+assert (2*0,3*0**2,0)==(0,0,0)
+
+# 090--095: plane sections and two-surface intersections.
+assert 9-1**2 == 8
+assert dot((1,0,1),(1,0,1)) == 2
+assert dot((1,0,1),(0,1,0)) == dot((1,0,1),(1,0,-1)) == 0
+assert [4-h*h for h in (1,2,Fraction(5,2))] == [3,0,Fraction(-9,4)]
+for theta in (0,pi/7,pi/4,pi/2,pi,3*pi/2):
+    c,s=cos(theta),sin(theta)
+    x,y,z=1+sqrt(7/2)*s,sqrt(7)*c,1-sqrt(7/2)*s
+    assert isclose(x+z,2) and isclose(dot((x,y,z),(x,y,z)),9)
+    x,y,z=2*c,2*s,2*c
+    assert isclose(x*x+y*y,4) and x==z
+    for sign in (-1,1):
+        z=sign*sqrt(5)
+        assert isclose(x*x+y*y+z*z,9)
+        z=sign*y
+        assert isclose(x*x+z*z,4)
+assert dot((2,0,2),(0,2,0))==0 and dot((2,0,2),(2,0,2))==8
+
+# 096--100: tangent plane, perpendicular foot, plane pencil and reconstruction.
+for x,y in ((1,1),(0,0),(2,-1),(Fraction(61,100),Fraction(139,100))):
+    assert x*x+y*y-(2*x+2*y-2)==(x-1)**2+(y-1)**2
+p,h,n=(3,0,1),(1,0,-1),(1,0,1)
+assert dot(h,n)==0 and sub(p,h)==scale(n,2)
+assert dot(sub(p,h),sub(p,h))==8
+for a,b in ((1,0),(0,1),(1,1),(-1,2)):
+    for z in (-2,0,1):
+        assert dot((a,b,0),(0,0,z))==0
+    assert dot((a,b,0),(-b,a,0))==0
+for u,v in product((Fraction(-8,5),-1,0,1,Fraction(8,5)),repeat=2):
+    x,y=(u+v)/2,(u-v)/2
+    assert x*x-y*y==u*v
+    if u==v==1:
+        assert (x,y,u*v)==(1,0,1)
+for t in (0,pi/4,pi/2,pi,3*pi/2):
+    x,y,z=cos(t),sin(t),cos(t)**2
+    assert isclose(x*x+y*y,1) and isclose(z,x*x)
+    assert 0<=z<=1
+assert {(round(cos(t)),round(sin(t)),round(cos(t)**2)) for t in (0,pi/2,pi,3*pi/2)} == {
+    (1,0,1),(-1,0,1),(0,1,0),(0,-1,0)
+}
 
 print(f"PASS: {len(figures)} ordered editable TikZ figures and geometric checks.")
