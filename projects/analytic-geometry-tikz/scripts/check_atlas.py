@@ -2,6 +2,7 @@
 """Check the figure inventory and recompute the atlas's geometric examples."""
 from fractions import Fraction
 from itertools import product
+from math import cos, isclose, pi, sin, sqrt
 from pathlib import Path
 import re
 
@@ -9,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
 figures = re.findall(r"(?m)^\\GeometryFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\GeometryFigure.+\}\{([^{}]+)\}$", main)
-assert [int(name[:3]) for name in figures] == list(range(1, 35))
+assert [int(name[:3]) for name in figures] == list(range(1, 52))
 assert len(labels) == len(set(labels)) == len(figures)
 assert sorted(p.stem for p in (ROOT / "figures").glob("*.tex")) == figures
 for name in figures:
@@ -126,5 +127,78 @@ for t in (0, 1, Fraction(-1, 2)):
     foot = sub(point, scale(n, dot(point, n)))
     assert foot == (3*t, t, 0)
     assert cross(sub(point, foot), n) == (0, 0, 0)
+
+# 035--039: translations, rotations, and polar coordinates.
+assert sub((5, 3), (2, 1)) == (3, 2)
+# Work in units of 1/sqrt(2) for the rotated basis.
+new_x, new_y = (1, 1), (-1, 1)
+assert dot(new_x, new_y) == 0
+assert dot(new_x, new_x) == dot(new_y, new_y) == 2
+assert add(scale(new_x, 2), new_y) == (1, 3)
+
+def quadratic(x, y):
+    return 5*x*x-6*x*y+5*y*y
+
+def rotated_quadratic(X, Y):
+    return quadratic(X-Y, X+Y)/2
+
+assert [rotated_quadratic(*p) for p in ((1,0), (0,1), (1,1))] == [2, 8, 10]
+assert [rotated_quadratic(*p) for p in ((-2,0), (2,0), (0,-1), (0,1))] == [8]*4
+assert dot((3, 4), (3, 4)) == 25
+assert add(scale((3, 4), Fraction(1, 5)), (0, 0)) == (Fraction(3,5), Fraction(4,5))
+# Polar circle, evaluated with the doubled-angle identities.
+for theta in (0, pi/6, pi/3, pi/2, -pi/2, -pi/4):
+    r = 2*cos(theta)
+    x, y = r*cos(theta), r*sin(theta)
+    assert isclose(x, 1+cos(2*theta), abs_tol=1e-12)
+    assert isclose(y, sin(2*theta), abs_tol=1e-12)
+    assert isclose((x-1)**2+y*y, 1)
+
+# 040--044: standard circle equations, tangent, chord, radical axis.
+for x, y in ((5,-1),(-1,-1),(2,-4),(2,2),(0,0)):
+    assert (x-2)**2+(y+1)**2-9 == x*x+y*y-4*x+2*y-4
+a, b, p = (-2,0), (2,2), (2,0)
+assert scale(add(a, b), Fraction(1, 2)) == (0,1)
+assert dot(sub(a, (0,1)), sub(a, (0,1))) == 5
+assert dot(sub(p, a), sub(p, b)) == 0
+p = (3,4)
+assert dot(p, p) == 25 and dot(p, (4,-3)) == 0
+for x, y in ((Fraction(-4,5),Fraction(137,20)),(7,1)):
+    assert 3*x+4*y == 25
+assert dot((-4,3), (-4,3)) == dot((4,3), (4,3)) == 25
+assert scale(add((-4,3), (4,3)), Fraction(1,2)) == (0,3)
+assert dot((0,3), (8,0)) == 0
+for x in (-1,2,4):
+    assert x*x-(x-4)**2 == 8*x-16
+assert 25-2**2 == 25-(2-4)**2 == 21
+
+# 045--051: focus distances, eccentricity, tangent and affine images.
+p = (3, Fraction(16,5))
+def ellipse_eq(x, y):
+    return Fraction(x*x,25)+Fraction(y*y,16)
+assert ellipse_eq(*p) == 1
+d1, d2 = sub(p, (-3,0)), sub(p, (3,0))
+assert dot(d1, d1) == Fraction(34,5)**2
+assert dot(d2, d2) == Fraction(16,5)**2
+assert Fraction(34,5)+Fraction(16,5) == 10
+assert 5**2-4**2 == 3**2
+for e, b_over_a in ((0,1),(Fraction(3,5),Fraction(4,5)),(Fraction(4,5),Fraction(3,5))):
+    assert e**2+b_over_a**2 == 1
+gradient = (2*p[0]/25, 2*p[1]/16)
+assert dot(gradient, (5,-3)) == 0
+assert dot(p, (3,5)) == 25
+directrix = 5/Fraction(3,5)
+assert directrix == Fraction(25,3)
+assert dot(sub((0,4), (3,0)), sub((0,4), (3,0))) == 25
+assert 5/directrix == Fraction(3,5)
+u, v = .5, sqrt(3)/2
+assert isclose(u*u+v*v, 1)
+assert isclose((3*u)**2/9+(2*v)**2/4, 1)
+for x, y in ((0,0),(1,2),(3,-5)):
+    assert quadratic(x-1,y-2)-8 == quadratic(x,y)+2*x-14*y+5
+for X, Y in ((-2,0),(2,0),(0,-1),(0,1)):
+    x = 1+(X-Y)/sqrt(2)
+    y = 2+(X+Y)/sqrt(2)
+    assert isclose(quadratic(x-1,y-2), 8)
 
 print(f"PASS: {len(figures)} ordered editable TikZ figures and geometric checks.")
