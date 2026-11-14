@@ -1,5 +1,7 @@
 # 三千弱水 · 数学翻译与排版仓库
 
+**主要入口** · [双语书目](CATALOG.md) · [图书项目](books/README.md) · [翻译流程](docs/translation-workflow.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+
 📚 **[数学译著中英双语目录（按中文书名、作者、学科查找）](CATALOG.md)**｜[图书元数据](books/catalog.json)
 
 **历史译稿恢复公告（2026-10-27）**：已将 `math-book-translations` 的 **14 本历史译稿恢复至私有主分支 `main`**，与原有 10 本合计 **24 本**。可查看 [统一书目](CATALOG.md) 和 [696/714 原始文件 SHA 核验、18 份 PDF/ZIP 缺件与恢复说明](docs/legacy-books-branch-status.md)。14 本仍全部保留 `.migration-pending`，不代表数学、编译或版权验收通过；[历史迁移分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) 和 [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40) 保留用于溯源，但请勿直接以旧分支覆盖最新 `main`。
