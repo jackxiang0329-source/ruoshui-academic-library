@@ -14,7 +14,7 @@
 
 ## 专题习题集
 
-[《高等数学分析高难度习题集》](advanced-analysis-1000/)收录 20 章、1000 道习题。可直接阅读 [PDF](advanced-analysis-1000/高等数学分析高难度习题集.pdf)，或使用 [LaTeX 源码](advanced-analysis-1000/main.tex)编译。
+[《数学分析习题集：中高难度1000例》](advanced-analysis-1000/)收录 20 章、1000 道习题。可直接阅读 [PDF](advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf)，或使用 [LaTeX 源码](advanced-analysis-1000/main.tex)编译。
 
 ## 编译
 
