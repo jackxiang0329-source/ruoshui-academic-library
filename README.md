@@ -12,6 +12,10 @@
 
 [18 批页码与进度](PROGRESS.md) · [勘误和验证依据](ERRATA.md)
 
+## 专题习题集
+
+[《高等数学分析高难度习题集》](advanced-analysis-1000/)收录 20 章、1000 道习题。可直接阅读 [PDF](advanced-analysis-1000/高等数学分析高难度习题集.pdf)，或使用 [LaTeX 源码](advanced-analysis-1000/main.tex)编译。
+
 ## 编译
 
 使用 TeX Live 2026（XeLaTeX、latexmk、ElegantBook 4.7 和中文语言包）。若使用由 tlmgr 管理的 TeX Live，可安装缺少的组件。
