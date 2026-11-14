@@ -1,14 +1,14 @@
 # 数学分析仓库
 
-**主要入口** · [第一册](vol1/main.tex) · [第二册](vol2/main.tex) · [第三册](vol3/main.tex) · [勘误](ERRATA.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
-
 周民强编著《数学分析习题演练》第二版（科学出版社，第一、二册 2010 年，第三册 2012 年）的 LaTeX 排版与勘误。三册分别编译，使用 [ElegantBook 4.7](https://ctan.org/pkg/elegantbook) 中文模式。原书题号用于跨版本定位。
+
+**主要入口** · [第一册](vol1/main.tex) · [第二册](vol2/main.tex) · [第三册](vol3/main.tex) · [勘误](ERRATA.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
 
 | 册 | 编译入口 | 当前录入范围 | 批次 |
 | --- | --- | --- | --- |
-| 第一册 | [vol1/main.tex](vol1/main.tex) | 第 1–3 章，原书第 1–150 页 | 前 3 批完成 |
-| 第二册 | [vol2/main.tex](vol2/main.tex) | 第 1 章及第 2 章的 §2.1，原书第 1–140 页 | 第 1 批完成，第 2 批进行中 |
-| 第三册 | [vol3/main.tex](vol3/main.tex) | 第 1–3 章及第 4 章至例 4.2.3，原书第 1–155 页 | 第 1 批完成，第 2 批进行中 |
+| 第一册 | [vol1/main.tex](vol1/main.tex) | 第 1–4 章，原书第 1–185 页 | 前 4 批完成 |
+| 第二册 | [vol2/main.tex](vol2/main.tex) | 第 1–2 章，原书第 1–160 页 | 前 2 批完成 |
+| 第三册 | [vol3/main.tex](vol3/main.tex) | 第 1–4 章，原书第 1–170 页 | 前 2 批完成 |
 
 [18 批页码与进度](PROGRESS.md) · [勘误和验证依据](ERRATA.md)
 
