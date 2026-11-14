@@ -1,5 +1,7 @@
 # 三千弱水 · 物理图书翻译与排版仓库
 
+**主要入口** · [双语书目](CATALOG.md) · [图书项目](books/README.md) · [翻译流程](docs/translation-workflow.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+
 📚 **[中英双语图书目录](CATALOG.md)** · [机器可读书目](books/catalog.json)
 
 参考数学翻译仓库 ruoshui_math_tran 的逐书管理方案，全部项目在 books/ 中独立维护。仓库为私人研究与校勘项目。
