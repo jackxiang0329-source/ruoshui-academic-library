@@ -76,6 +76,19 @@
 左侧为单调有界的部分和，让 $N\to\infty$ 即得。
 \end{lecturesolution}
 
+\lecturesection{15.1.1 端点不相等时的系数反求}
+
+\begin{lectureproblem}{命题 15.1.2 注的反求公式}{81}{92}
+设 $f$ 在 $[-\pi,\pi]$ 上绝对连续。记 $a_n,b_n$ 为 $f$ 的 Fourier 系数，$A_n,B_n$ 为 $f'$ 的 Fourier 系数，余弦常数项按 $A_0/2$ 书写。由 $f'$ 的系数反求 $f$ 的非常数系数。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $d=f(\pi)-f(-\pi)$。由绝对连续函数的微积分基本定理，$A_0=d/\pi$。令 $h(x)=f(x)-A_0x/2$，则 $h(\pi)=h(-\pi)$，且 $h'=f'-A_0/2$ 在非零频率处的系数仍为 $A_n,B_n$。分部积分给出 $h$ 的系数 $-B_n/n$、$A_n/n$。线性项的余弦系数为零，由分部积分，其第 $n$ 个正弦系数为 $-(-1)^n A_0/n$。相加得
+\[
+ a_n=-\frac{B_n}{n},\qquad b_n=\frac{A_n-(-1)^n A_0}{n}\quad(n\ge1).
+\]
+常数系数 $a_0$ 仍须由 $\pi^{-1}\int_{-\pi}^{\pi} f$ 确定。给 $f$ 加任意常数不改变 $f'$，说明无法由 $f'$ 单独确定 $a_0$。
+\end{lecturesolution}
+
 \lecturesection{15.1.4 Fourier 系数的例题}
 
 \begin{lectureproblem}{例题 15.1.1}{84}{95}
@@ -341,6 +354,64 @@ $\sin((n+\tfrac12)t)=\sin(nt)\cos(t/2)+\cos(nt)\sin(t/2)$，
  \sin((N+\tfrac12)t)\dd t .
 \]
 分段光滑保证分子在 $t=0^+$ 为 $O(t)$，故商在零点附近有界，其他区间亦可积。写末因子为 $\sin(Nt)\cos(t/2)+\cos(Nt)\sin(t/2)$，对两项用 Riemann--Lebesgue 引理，差趋零。若 $g$ 在 $x$ 连续，该和为 $f'(x)$；在跳点则取左右极限的平均。
+\end{lecturesolution}
+
+\lecturesection{15.2 节 Fejér 核的定量估计与唯一性}
+
+\begin{lectureproblem}{命题 15.2.1 的局部平均条件}{92}{103}
+设 $f\in L^1[-\pi,\pi]$，作周期延拓。若某点 $x$ 和实数 $A$ 满足 $\int_{-h}^h|f(x-t)-A|\,\dd t=o(h)$，证明其 Fejér 平均在该点趋于 $A$。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $S_j$ 表示第 $j$ 个 Fourier 部分和，记 $\sigma_N=N^{-1}\sum_{j=0}^{N-1}S_j$。其卷积核满足
+\[
+ K_N(t)=\frac1N\left(\frac{\sin(Nt/2)}{\sin(t/2)}\right)^2,\qquad
+ \frac1{2\pi}\int_{-\pi}^{\pi}K_N(t)\dd t=1.
+\]
+在 $2\pi\mathbb Z$ 上按连续性补值。用有限几何和估计得 $K_N\le N$；在 $0<|t|\le\pi$ 时，由 $\sin(|t|/2)\ge |t|/\pi$ 还得 $K_N(t)\le \pi^2/(Nt^2)$。
+
+令 $g(t)=|f(x-t)-A|$，$H(h)=\int_{-h}^h g(t)\dd t$。给定 $\varepsilon>0$，取固定的 $\delta\in(0,\pi)$，使 $H(h)\le\varepsilon h$ 对 $0<h\le\delta$ 成立。当 $1/N<\delta$ 时，$|t|\le1/N$ 一段对 $\int gK_N$ 的贡献至多为 $NH(1/N)\le\varepsilon$。在每个满足 $2^j/N<\delta$ 的环段
+\[
+ \frac{2^j}{N}<|t|\le\min(2^{j+1}/N,\delta)
+\]
+上，贡献至多为 $(\pi^2N/4^j)\varepsilon(2^{j+1}/N)$。对 $j\ge0$ 求和，得到 $4\pi^2\varepsilon$。余下 $\delta<|t|\le\pi$ 的贡献至多为 $\pi^2\|g\|_1/(N\delta^2)\to0$。由卷积公式，$|\sigma_N(x)-A|$ 不超过 $\int gK_N/(2\pi)$。令 $\varepsilon\downarrow0$ 即得所求。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.4 的 Hölder 一致误差}{92--94}{103--105}
+若 $f$ 为 $2\pi$ 周期函数，且 $|f(x+t)-f(x)|\le L|t|^\alpha$（$|t|\le\pi$，$0<\alpha\le1$），估计其 Fejér 平均 $\sigma_N$ 的一致误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+利用核的积分归一化和上界 $K_N(t)\le\min(N,\pi^2/(Nt^2))$，对每点得到
+\[
+ |\sigma_N(x)-f(x)|\le\frac L\pi\left[
+ N\int_0^{1/N}t^\alpha\,\dd t+
+ \frac{\pi^2}{N}\int_{1/N}^{\pi}t^{\alpha-2}\,\dd t\right].
+\]
+第一项为 $N^{-\alpha}/(1+\alpha)$。若 $0<\alpha<1$，第二项至多为 $\pi^2N^{-\alpha}/(1-\alpha)$。若 $\alpha=1$，第二项为 $(\pi^2/N)\ln(\pi N)$。所以误差分别为 $O(N^{-\alpha})$ 和 $O((1+\ln N)/N)$，常数与 $x$ 无关。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.4 的 Hölder 误差下界}{92--94}{103--105}
+对任意 $0<\alpha\le1$ 给出 Hölder 指数为 $\alpha$ 的周期函数，使 Fejér 一致误差达到前述估计的量级。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $f(t)=|t|^\alpha$（$|t|\le\pi$），再作周期延拓。它等于点到 $2\pi\mathbb Z$ 的距离的 $\alpha$ 次幂。距离函数为 $1$-Lipschitz，而 $|a^\alpha-b^\alpha|\le|a-b|^\alpha$ 对 $a,b\ge0$ 成立，故 $f$ 满足所需正则性。$f(0)=0$，由 $\sin(t/2)\le t/2$ 得
+\[
+ \sigma_N(0)=\frac1{\pi N}\int_0^\pi
+  \frac{t^\alpha\sin^2(Nt/2)}{\sin^2(t/2)}\,\dd t
+ \ge \frac{2^{\alpha+1}}{\pi N^\alpha}
+       \int_0^{N\pi/2} u^{\alpha-2}\sin^2 u\,\dd u .
+\]
+当 $0<\alpha<1$ 时，只保留区间 $[\pi/4,\pi/2]$ 的正积分，已给出常数倍的 $N^{-\alpha}$。当 $\alpha=1$ 时，对 $1\le k<\lfloor N/2\rfloor$，区间 $[k\pi,(k+1)\pi]$ 上的积分至少为 $(\pi/2)/[(k+1)\pi]=1/[2(k+1)]$。求和得到至少为常数倍的 $\ln N/N$。因上一附问已有上界，两个量级均得到验证。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.3 的可积函数唯一性}{93}{104}
+证明可积周期函数若有相同的 Fourier 系数，则几乎处处相等。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $h$ 为两函数之差。非负归一化的 Fejér 核使卷积平均满足 $\|\sigma_N(h)\|_{L^1}\le\|h\|_{L^1}$，这由周期换元和 Fubini 定理得到。任给 $\varepsilon>0$，取三角多项式 $P$ 使 $\|h-P\|_{L^1}<\varepsilon$，其存在性见本节后续关于 $L^1$ 逼近的参考题。对固定多项式，$\sigma_N(P)\to P$ 一致，因为每个频率 $k$ 的乘子最终为 $1-|k|/N$。因此
+\[
+ \|\sigma_N(h)-h\|_{L^1}\le2\varepsilon+\|\sigma_N(P)-P\|_{L^1}.
+\]
+令 $N\to\infty$ 再令 $\varepsilon\downarrow0$，得 $L^1$ 收敛。由于 $h$ 的全部系数为零，每个 $\sigma_N(h)$ 恒为零，于是 $\|h\|_{L^1}=0$，结论成立。
 \end{lecturesolution}
 
 \lecturesection{15.2.2 Gibbs 现象的移动点极限}

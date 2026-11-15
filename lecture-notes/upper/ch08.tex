@@ -474,7 +474,11 @@ $p=0$ 时至多两根。由 $x\mapsto-x$ 可只讨论 $p>0$。在 $(-\infty,0)$�
 设 $f$ 定义在区间 $I$ 上。证明 $f$ 凸当且仅当对任意 $x_1<x_2<x_3$，三条割线斜率满足 $k_{12}\le k_{13}\le k_{23}$，其中 $k_{ij}=(f(x_j)-f(x_i))/(x_j-x_i)$。说明严格凸时的判据。
 \end{lectureproblem}
 \begin{lecturesolution}
-写 $x_2=(1-\lambda)x_1+\lambda x_3$，$\lambda=(x_2-x_1)/(x_3-x_1)\in(0,1)$。凸性在三点上的不等式 $f(x_2)\le(1-\lambda)f(x_1)+\lambda f(x_3)$，整理后等价于 $k_{12}\le k_{13}$。又 $k_{13}=\lambda k_{12}+(1-\lambda)k_{23}$，故它也等价于 $k_{13}\le k_{23}$。上述等价对严格不等式同样成立。
+写 $x_2=(1-\lambda)x_1+\lambda x_3$，$\lambda=(x_2-x_1)/(x_3-x_1)\in(0,1)$。凸性在三点上的不等式 $f(x_2)\le(1-\lambda)f(x_1)+\lambda f(x_3)$，整理后等价于 $k_{12}\le k_{13}$。又因 $x_3-x_1=(x_2-x_1)+(x_3-x_2)$，有
+\[
+ k_{13}=\lambda k_{12}+(1-\lambda)k_{23}.
+\]
+这里的权重分别是两小区间长度占总长度的比例，都严格为正，所以 $k_{12}\le k_{13}$ 与 $k_{13}\le k_{23}$ 等价；两式同时严格也等价于严格凸性。
 \end{lecturesolution}
 
 \begin{lectureproblem}{命题 8.4.2}{245--246}{262--263}
@@ -517,6 +521,28 @@ $p=0$ 时至多两根。由 $x\mapsto-x$ 可只讨论 $p>0$。在 $(-\infty,0)$�
 \end{lectureproblem}
 \begin{lecturesolution}
 当 $n=1$ 时为等式。归纳时令 $s=\sum_{i<n}\lambda_i$、$y=\sum_{i<n}(\lambda_i/s)x_i$。由两点凸性及归纳假设，$f(sy+\lambda_nx_n)\le s f(y)+\lambda_n f(x_n)\le\sum_i\lambda_i f(x_i)$。严格凸时，第二步取等要求前 $n-1$ 个点相同，而第一步取等要求 $y=x_n$。两步合并，恰在全部 $x_i$ 相同时取等。这个证明也适用于原书命题所取的二阶可微情形。
+\end{lecturesolution}
+
+\lecturesection{8.4 凸函数单侧导数的进一步性质}
+
+\begin{lectureproblem}{命题 8.4.3 的单侧连续性}{245--246}{262--263}
+设 $f$ 是开区间 $I$ 上的实值凸函数。证明其右导数 $f'_+$ 右连续，左导数 $f'_-$ 左连续，并确定它们从另一侧趋近各点时的极限。
+\end{lectureproblem}
+\begin{lecturesolution}
+由割线斜率判据，记 $s(x,y)=(f(y)-f(x))/(y-x)$（$x<y$），则 $f'_+(x)=\inf_{y>x}s(x,y)$，$f'_-(x)=\sup_{y<x}s(y,x)$。同时 $f'_+(x)\le f'_-(y)\le f'_+(y)$。固定 $x$，对任意 $z>x$ 和 $x<y<z$，有 $f'_+(y)\le s(y,z)$。令 $y\downarrow x$，用凸函数在内点连续，再对 $z>x$ 取下确界，得 $\lim_{y\downarrow x}f'_+(y)\le f'_+(x)$，反向不等式由单调性给出。同一极限下，夹在 $f'_+(x)$ 与 $f'_+(y)$ 之间的 $f'_-(y)$ 也趋于 $f'_+(x)$。应用于 $t\mapsto f(-t)$，得到 $\lim_{y\uparrow x}f'_-(y)=\lim_{y\uparrow x}f'_+(y)=f'_-(x)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 8.4.3 的不可导点与稠密例子}{245--246}{262--263}
+证明开区间上凸函数的不可导点至多可数，并构造在每个有理点不可导、在每个无理点可导的凸函数。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $x$ 为不可导点，则开区间 $(f'_-(x),f'_+(x))$ 非空。对 $x<y$，这两个区间由 $f'_+(x)\le f'_-(y)$ 分离。为每个非空区间挑选固定枚举中第一个落在其内的有理数，便得到到 $\mathbb Q$ 的单射。
+
+反过来，将全体有理数无重复地枚举为 $r_j$，设
+\[
+ f(x)=\sum_{j\ge1}2^{-j}\bigl(|x-r_j|-|r_j|\bigr).
+\]
+每项在 $|x|\le R$ 上绝对值至多 $R2^{-j}$，故级数局部一致收敛；对有限和的凸性不等式取极限，得 $f$ 凸。每项差商的绝对值至多 $2^{-j}$，可以先统一控制尾部再逐项取左右极限。若 $x\notin\mathbb Q$，所有项的两导数相同。若 $x=r_j$，二者只有第 $j$ 项不同，右导数比左导数大 $2^{1-j}$。
 \end{lecturesolution}
 
 \lecturesection{8.4.2 练习题}
@@ -1072,6 +1098,62 @@ $f(x)-(x+3)/4=-(x-1)(x^2+4x+1)/(4(1+x^2))$，故这些点位于直线 $y=(x+3)/4
  x_{n+1}-\xi=\frac{f''(\theta_n)}{2f'(x_n)}(x_n-\xi)^2>0 .
 \]
 故迭代严格递减而以下界 $\xi$ 为下界。若极限为 $L$，由连续性和 $f'(L)>0$ 在递推式取极限得 $f(L)=0$，即 $L=\xi$。因 $\theta_n\to\xi$，平方误差比趋于 $f''(\xi)/(2f'(\xi))>0$，所以收敛阶恰为二阶。
+\end{lecturesolution}
+
+\lecturesection{8.7.2 Newton 法的对称充分条件}
+
+\begin{lectureproblem}{命题 8.7.1 前的对称情形}{269}{286}
+设 $f\in C^2[a,b]$，两端函数值异号，$f'$、$f''$ 分别在整个区间上不变号且处处非零。从满足 $f(x_0)f''(x_0)>0$ 的端点启动 Newton 迭代。证明迭代单调收敛到唯一根，且误差的绝对值具有二阶收敛速度。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $f'<0$，以 $-f$ 代替 $f$，则 $f/f'$ 及 $ff''$ 均不变，因此只需讨论 $f'>0$。若此时 $f''>0$，题设指定右端点为初值，直接应用命题 8.7.1。若 $f''<0$，则左端点为初值。令 $g(t)=-f(a+b-t)$。于是 $g'(t)=f'(a+b-t)>0$、$g''(t)=-f''(a+b-t)>0$，且 $g(a)<0<g(b)$。对 $g$ 从 $b$ 开始应用命题 8.7.1。因 Newton 更新 $N_g(t)=a+b-N_f(a+b-t)$，反射后的迭代从 $a$ 单调递增到 $f$ 的根。反射保持绝对误差，故二阶收敛速度也保留。在两种情形中，误差平方比的极限都是 $|f''(\xi)/(2f'(\xi))|>0$。
+\end{lecturesolution}
+
+\lecturesection{8.7.2 Newton 迭代的精确误差与退化}
+
+\begin{lectureproblem}{命题 8.7.1 注 2 的先验和事后估计}{270--271}{287--288}
+沿用命题 8.7.1 的假设。令 $m=\min_{[a,b]}f'>0$、$M=\max_{[a,b]}f''>0$，$c=M/(2m)$。给出误差的先验界、只用相邻两次迭代值的事后界，并说明何时可以改从一个较晚的迭代点估计。
+\end{lectureproblem}
+\begin{lecturesolution}
+由定理证明中的中值点公式，误差 $e_j=x_j-\xi\ge0$ 满足 $e_{j+1}\le c e_j^2$。因此任取起算下标 $k$，归纳得
+\[
+ e_{k+j}\le c^{-1}(ce_k)^{2^j}\qquad(j\ge0).
+\]
+若 $c(b-a)<1$，可直接用 $e_0\le b-a$ 得到只依赖区间长度的先验界。若这个条件不成立，收敛性仍给出充分大的 $k$ 使 $ce_k<1$。可用弦斜率下界 $m$ 得到可计算的证书 $e_k\le|f(x_k)|/m$，进而检查能否从 $k$ 启动上述估计。
+
+当 $k\ge1$，在 $x_{k-1}$ 对 $f(x_k)$ 展开到一次项。前两项因 Newton 公式恰好抵消，故 $|f(x_k)|\le(M/2)|x_k-x_{k-1}|^2$。结合误差证书，有 $e_k\le c|x_k-x_{k-1}|^2$，即所求事后界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 8.7.4 的精确误差公式}{271}{288}
+设 $A>0$。对开平方迭代 $x_{n+1}=(x_n+A/x_n)/2$，求由任意正初值 $x_0$ 导出的显式公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $r=\sqrt A$，令 $q=(x_0-r)/(x_0+r)$，则 $|q|<1$。由
+\[
+ \frac{x_{n+1}-r}{x_{n+1}+r}
+ =\frac{(x_n-r)^2}{(x_n+r)^2}
+\]
+可知第 $n$ 步的比值为 $q^{2^n}$。解出
+\[
+ x_n=r\frac{1+q^{2^n}}{1-q^{2^n}},\qquad
+ x_n-r=\frac{2r q^{2^n}}{1-q^{2^n}}.
+\]
+分母始终非零。$q=0$ 时为常值列。$q\ne0$ 时，从 $n=1$ 起始终正误差且递减至零，并有 $x_n-r\sim2r|q|^{2^n}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 8.7.1 注 1 的重根与修正迭代}{270}{287}
+设 $f(x)=(x-\xi)^m g(x)$，其中整数 $m\ge2$、$g\in C^2$ 且 $g(\xi)\ne0$。比较普通 Newton 法和 $x\mapsto x-mf(x)/f'(x)$ 在根附近的收敛速度。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $e=x-\xi$。在足够小的去心邻域，$m g(x)+e g'(x)$ 与 $g(x)$ 均非零，所以两种迭代有定义。普通迭代的误差满足
+\[
+ e_{\rm new}=e\left(1-\frac{g(x)}{m g(x)+e g'(x)}\right).
+\]
+括号趋于 $1-1/m\in(0,1)$，故可在一个小邻域把它界在两个正数之间且上界小于 $1$。于是非零误差不换号，迭代保持在邻域并收敛，误差比的极限为 $1-1/m$。修正法则给
+\[
+ e_{\rm new}=e^2\frac{g'(x)}{m g(x)+e g'(x)}.
+\]
+右端系数局部有界，故进一步缩小邻域可保证每次误差绝对值至少减半，且始终保持在邻域。若某步恰到根即停止。否则误差为至少二阶，误差平方比的绝对值趋于 $|g'(\xi)/(m g(\xi))|$，在 $g'(\xi)\ne0$ 时阶恰为二。
 \end{lecturesolution}
 
 \lecturesection{8.7.3 练习题}

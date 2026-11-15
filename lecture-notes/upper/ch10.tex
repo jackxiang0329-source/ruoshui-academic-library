@@ -196,6 +196,15 @@ $0\le f\le1$ 且所有下和为零。对任意整数 $N\ge1$，分母 $q\le N$ �
 在 $[0,1]$ 取 $f\equiv1$、$g(x)=x(1-x)$。两个端点上 $g=0$，所以对每个 $\xi\in[0,1]$，$g(0)\int_0^\xi f+g(1)\int_\xi^1f=0$。但 $\int_0^1fg=1/6$。
 \end{lecturesolution}
 
+\lecturesection{10.2.2 积分中值定理的附问}
+
+\begin{lectureproblem}{例题 10.2.2 注的可积反例}{308}{325}
+若把例题 10.2.2 中 $f$ 连续改为 $f$ 只须 Riemann 可积，举例说明仍不能保证存在内点 $\xi$ 使 $\int_a^b fg=f(\xi)\int_a^b g$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $[a,b]=[0,1]$、$g=1$。令 $f(x)=0$（$0\le x<1/2$）、$f(x)=1$（$1/2\le x\le1$）。只有一个间断点，故 $f$ 可积，且 $\int fg=1/2$，而 $f(\xi)\int g\in\{0,1\}$。问题在于积分得到的加权平均落在值域的空隙中。若 $f$ 同时有原函数，则它作为导函数具有 Darboux 性质，原书第一组参考题第 11 题给出此时的完整结论。
+\end{lecturesolution}
+
 \lecturesection{10.2 定积分性质例题}
 
 \begin{lectureproblem}{例题 10.2.1}{307}{324}
@@ -243,7 +252,62 @@ $0\le f\le1$ 且所有下和为零。对任意整数 $N\ge1$，分母 $q\le N$ �
 左右两端的长度因子均趋于 $1$，再令 $\varepsilon\downarrow0$。
 \end{lecturesolution}
 
-原书例题 10.2.6、10.2.7（印刷第 313 页）分别见下册例题 16.3.2 与本章第二组参考题第 4 题。
+\lecturesection{10.2 Riemann 振荡积分与周期平均}
+
+\begin{lectureproblem}{例题 10.2.6}{313}{330}
+若 $f$ 在 $[a,b]$ 上 Riemann 可积，证明 $\int_a^b f(x)\sin(px)\dd x$ 与 $\int_a^b f(x)\cos(px)\dd x$ 均在 $p\to+\infty$ 时趋零。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定 $\varepsilon>0$，取一个分割使 $f$ 的 Darboux 上、下和之差小于 $\varepsilon$。各小区间上选取介于上、下界之间的常数，得到阶梯函数 $s=\sum_{j=1}^m c_j\mathbf 1_{I_j}$，使 $\int_a^b |f-s|<\varepsilon$。对 $p>0$，有
+\[
+ \left|\int_a^b f(x)e^{ipx}\dd x\right|
+ \le \int_a^b|f-s|\dd x+\frac{2}{p}\sum_{j=1}^m |c_j|,
+\]
+因为在每个区间上可取原函数 $e^{ipx}/(ip)$。先固定分割令 $p\to+\infty$，再令 $\varepsilon\downarrow0$，得复积分趋零，取实部和虚部即得结论。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{例题 10.2.7}{313}{330}
+若 $f$ 在 $[a,b]$ 上 Riemann 可积，$g$ 以 $T>0$ 为周期且在 $[0,T]$ 上 Riemann 可积，证明 $\int_a^b f(x)g(px)\dd x\to T^{-1}(\int_0^Tg)(\int_a^b f)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $m=T^{-1}\int_0^T g$，$G(y)=\int_0^y(g(t)-m)\dd t$，负的 $y$ 按有向积分理解。任取 $y$，对 $[y,y+T]$ 分割并用周期性平移得到 $\int_y^{y+T}(g-m)=0$，故 $G$ 周期且有界。对每个 $[c,d]\subseteq[a,b]$，
+\[
+ \left|\int_c^d (g(px)-m)\dd x\right|
+ =\frac{|G(pd)-G(pc)|}{p}\le\frac{2\|G\|_\infty}{p}.
+\]
+由线性性，任意固定的有限阶梯函数 $s$ 乘以 $g(px)-m$ 的积分趋零。取 $\int|f-s|<\varepsilon$，则用 $f$ 换回 $s$ 的误差至多为 $\varepsilon\|g-m\|_\infty$，且与 $p$ 无关。再令 $\varepsilon\downarrow0$ 即得。也可直接参见 10.5.2 第二组第 4 题。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{例题 10.2.6 与 10.2.7 的绝对可积推广}{313}{330}
+证明若 $f$ 是在区间 $I$ 上绝对可积的广义 Riemann 可积函数，以上两个极限仍成立。允许 $I$ 为无界区间。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定 $\varepsilon>0$，由绝对可积性可取一个有限闭区间并 $J\subset I$，避开反常端点，使 $\int_{I\setminus J}|f|<\varepsilon$；若存在有限个内奇点，也可在 $J$ 中避开其小邻域。其上 $f$ 常义可积。对 $g$ 及其平均值 $m$，有
+\[
+ \left|\int_I f(x)(g(px)-m)\dd x
+       -\int_J f(x)(g(px)-m)\dd x\right|
+ \le \varepsilon\|g-m\|_\infty .
+\]
+在 $J$ 的各段用上一题，固定 $J$ 先令 $p\to+\infty$，再令 $\varepsilon\downarrow0$。正弦和余弦分别取作均值为零的周期函数 $g$ 即得第一个极限。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{例题 10.2.7 的分段光滑误差界}{313}{330}
+沿用例题的周期函数 $g$ 和均值 $m$。若 $f$ 在有限分割 $a=t_0<\cdots<t_k=b$ 的各段分别有 $C^1$ 延拓 $f_j$，允许在分点跳跃，给出积分误差的 $O(p^{-1})$ 上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+沿用有界原函数 $G$。在每个小区间上 $G(px)$ 绝对连续，其几乎处处导数为 $p(g(px)-m)$。分部积分后把相邻区间的边界项合并，得
+\[
+ \left|\int_a^b f(x)(g(px)-m)\dd x\right|
+ \le \frac{\|G\|_\infty}{p}\left(
+ |f_1(a)|+|f_k(b)|
+ +\sum_{j=1}^{k-1}|f_j(t_j)-f_{j+1}(t_j)|
+ +\sum_{j=1}^k\int_{t_{j-1}}^{t_j}|f_j'(x)|\dd x\right).
+\]
+分点处 $f$ 的单点值对积分无影响，边界项使用相应段的单侧延拓值。对 $f=1$、$[a,b]=[0,1]$ 和 $g(t)=\sin t$，误差为 $(1-\cos p)/p$，所以沿 $p=(2j+1)\pi$ 为 $2/p$。一般不能把该估计改成 $o(p^{-1})$。
+\end{lecturesolution}
 
 \lecturesection{10.2 定积分性质例题的附问}
 
