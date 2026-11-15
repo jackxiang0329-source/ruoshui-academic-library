@@ -83,6 +83,7 @@
  &&(12)\ \int_0^1(1-x)^{u-1}\,\mathrm dx.
 \end{aligned}
 \]
+各题参数依次为：$(1)\ a\in\mathbb R$；$(2)\ y\ge y_0>0$；$(3)\ t>0$；$(4)\ \alpha\ge0$；$(5)\ y\in\mathbb R$；$(6)\ t\ge t_0>0$ 以及 $t>0$；$(7)\ u\in[0,1]$；$(8)\ \alpha>0$；$(9)\ x>0$；$(10)\ 0<\alpha<1$；$(11)\ |t|<1/2$；$(12)\ u\ge a>0$ 以及 $u>0$。
 \end{lectureproblem}
 \begin{lecturesolution}
 下文对阻尼函数 $w\ge0$ 非增且趋零的情形，使用分部积分给出的 Dirichlet 尾部界：若振荡因子从任一点起的原积分绝对值至多 $C$，则从 $L$ 起的尾积分绝对值至多 $Cw(L)$。
@@ -129,18 +130,54 @@
 \lecturesection{23.2.6 练习题}
 
 \begin{lectureproblem}{23.2.6 第 1 题}{295}{306}
-设 $F(x)=\int_a^\infty f(x,y)\mathrm dy$ 在 $x_0$ 的邻域存在。若 $f_x$ 存在、它的广义积分在该邻域一致收敛，且 $f_x(x,y)\to f_x(x_0,y)$ 在每个有限 $y$ 区间上一致，证明 $F'(x_0)=\int_a^\infty f_x(x_0,y)\mathrm dy$。
+设 $F(x)=\int_a^\infty f(x,y)\,\mathrm dy$ 在 $x_0$ 的邻域存在。若 $f_x$ 存在、它的广义积分在该邻域一致收敛，且 $f_x(x,y)\to f_x(x_0,y)$ 在每个有限 $y$ 区间上一致，检验是否必有 $F'(x_0)=\int_a^\infty f_x(x_0,y)\,\mathrm dy$。
 \end{lectureproblem}
 \begin{lecturesolution}
-记 $F_B(x)=\int_a^B f(x,y)\mathrm dy$、$G_B(x)=\int_a^B f_x(x,y)\mathrm dy$。对固定 $B$，一元中值定理与题设的局部一致连续性给出 $F_B'(x_0)=G_B(x_0)$。
- 
-为使尾差商也趋零，按本节有限截断上可交换微分与积分的常规前提处理。例如，若 $f_x$ 在有限矩形上连续，这一前提由正常含参积分求导定理给出；在每个紧参数区间上，若 $f_x$ 有关于 $y$ 的可积控制函数，也可由差商的支配收敛得到。给定 $\varepsilon>0$，由一致 Cauchy 判据选择 $B$，使对所有 $C>B$ 与邻域内的 $x$ 都有 $|G_C(x)-G_B(x)|<\varepsilon$。此时 $(F_C-F_B)'=G_C-G_B$，故中值定理给
+\textbf{原条件的反例。}
+取 $x_0=a=0$。先构造一列 $C^1$ 阶梯近似 $H_j$（$j\ge1$）。在标准三分 Cantor 构造的第 $j$ 步，从每个保留区间中删去中间三分之一，共删去 $2^{j-1}$ 个开区间。在每个这样的开区间内放置一个非负连续凸起，支撑紧含于该区间、积分为 $2^{1-j}$。令 $H_j(t)$ 为这些凸起之和从 $-\infty$ 到 $t$ 的积分。于是 $H_j$ 在 $t\le0$ 时为 $0$，在 $t\ge1$ 时为 $1$。$H_j'$ 与 $H_i'$ 在 $j\ne i$ 时的非零集合互不相交。在第 $j-1$ 步的每个保留区间上，$H_j$ 与 $H_{j+1}$ 的总增量都为 $2^{1-j}$，起止值也相同，故
 \[
- |(F_C-F_B)(x)-(F_C-F_B)(x_0)|\le\varepsilon |x-x_0|.
+ \|H_{j+1}-H_j\|_\infty\le 2^{1-j}.
 \]
-令 $C\to\infty$，得到 $F-F_B$ 的差商亦有同一界。再利用 $F_B'(x_0)=G_B(x_0)$ 和 $|G_B(x_0)-\int_a^\infty f_x(x_0,y)\mathrm dy|\le\varepsilon$，所求差商与目标值的差的上极限至多为 $2\varepsilon$，令 $\varepsilon\downarrow0$ 即得。
- 
-题面只明写了 $x\to x_0$ 时在每个有限 $y$ 区间上的一致性。这足以对各 $F_B$ 在 $x_0$ 处求导；上面关于邻域内 $F_C-F_B$ 的中值定理步骤使用了额外的有限截断换序前提。
+所以 $H_j$ 一致收敛到连续函数 $H$，且 $H(0)=0$、$H(1)=1$。
+
+记 $b_k=4^{-k}$，对每个 $k\ge1$ 定义 $A_{k,0}=0$ 以及
+\[
+ A_{k,j}(x)=b_k\bigl[H_j(x/b_k-1)-H_j(x/b_k-2)\bigr]
+ \qquad(j\ge1).
+\]
+它们都支撑在 $[b_k,3b_k]$，这些区间两两不交。对固定的 $x$，至多有一个 $j$ 使 $A_{k,j}'(x)\ne0$，因为两次平移后的过渡区间不重叠，同一过渡区间内不同 $j$ 的导数也不重叠。记 $M_j=\|H_j'\|_\infty$，则 $\|A_{k,j}'\|_\infty\le M_j$。又有 $\|A_{k,1}\|_\infty\le b_k$ 和 $\|A_{k,j}-A_{k,j-1}\|_\infty\le 2^{3-j}b_k$（$j\ge2$）。
+
+接着在 $y$ 区间 $[k,k+1]$ 内构造相互错开的权函数。先将其分成 $P_{k,0}$ 个等长区间。第 $j$ 步把每个尚保留的区间等分为 $N_{k,j}$ 个小区间，在每个小区间中删除居中的开段，删段占小区间长度的 $r_j=(j+1)^{-2}$。令 $E_{k,j}$ 为第 $j$ 步删段的并，$|E_{k,j}|=r_j\prod_{i=1}^{j-1}(1-r_i)$ 为这些删段的总长度。定义连续权函数 $\varphi_{k,j}$，在每条删段上取端点为零、中点高度为 $2/|E_{k,j}|$ 的线性帐篷，在其余点取零。这样每一步的权函数总质量为 $1$，且不同步的权函数的非零集合互不相交。由于 $\prod_{i=1}^{j-1}(1-(i+1)^{-2})=(j+1)/(2j)$，有 $\|\varphi_{k,j}\|_\infty\le4(j+1)^2$。第 $j-1$ 步保留的 $P_{k,j-1}$ 个区间等长，其中每一个同时得到 $\varphi_{k,j}$ 和 $\varphi_{k,j+1}$ 各 $1/P_{k,j-1}$ 的质量。两者在这些区间外均为零，故对任意 $t\in[k,k+1]$，
+\[
+ \left|\int_k^t(\varphi_{k,j}-\varphi_{k,j+1})\,\mathrm dy\right|
+ \le P_{k,j-1}^{-1}.
+\]
+取 $P_{k,0}$ 和各 $N_{k,j}$ 充分大，使 $M_j/P_{k,j-1}\le2^{-k}$ 对每个 $j$ 成立。这可逐步选取，因为 $P_{k,j}=2N_{k,j}P_{k,j-1}$，而整列 $M_j$ 已经确定。
+
+令 $f=0$ 于 $0\le y<1$，在 $[k,k+1]$ 定义
+\[
+ f(x,y)=\sum_{j\ge1}\bigl(A_{k,j}(x)-A_{k,j-1}(x)\bigr)\varphi_{k,j}(y).
+\]
+公共端点处两边均为零。对每个 $y$，和式至多一项非零，所以 $f_x$ 处处存在。对有限的 $y$ 区间，只有有限个 $k$，当 $x$ 充分靠近零时这些 $k$ 对应的 $A_{k,j}$ 都在 $x$ 的邻域恒零。因此 $f_x(x,y)\to f_x(0,y)=0$ 在每个有限 $y$ 区间上一致。
+
+在每个 $y$ 块内，级数的各项由可求和的 $O(b_k j^2 2^{-j})$ 一致控制，故其和联合连续，且可以逐项积分，得到 $\int_k^{k+1} f(x,y)\,\mathrm dy=\lim_j A_{k,j}(x)$。对于固定 $x$，若有某个 $A_{k,j}'(x)\ne0$，该块的 $f_x(x,\cdot)$ 恰为 $A_{k,j}'(x)(\varphi_{k,j}-\varphi_{k,j+1})$；否则整块为零。故每块的完整积分为零，每块从左端到任意截断点的积分绝对值至多 $2^{-k}$。特别地，对 $B\in[k,k+1]$，
+\[
+ \sup_{x\in\mathbb R}\left|\int_0^B f_x(x,y)\,\mathrm dy\right|\le2^{-k}.
+\]
+这就验证了 $\int_0^\infty f_x$ 一致收敛到零。
+
+对任何 $x$，$f(x,\cdot)$ 至多在一个 $y$ 块非零，因此 $F(x)$ 存在。由完整块的积分公式，$F(2b_k)=b_k$，而 $F(0)=F(b_k)=0$。沿 $2b_k$ 和 $b_k$ 趋向零时，对应差商分别为 $1/2$ 和 $0$，故 $F$ 在零点不可导。
+
+\textbf{补充条件后的证明。}
+可另假设 $f_x$ 在参数邻域与任一有限 $y$ 闭区间构成的矩形上连续。记
+\[
+ F_B(x)=\int_a^B f(x,y)\,\mathrm dy,\qquad G_B(x)=\int_a^B f_x(x,y)\,\mathrm dy.
+\]
+有限截断求导得 $F_B'=G_B$。给定 $\varepsilon>0$，由一致 Cauchy 判据取 $B$ 足够大，使对 $C>B$ 及邻域内的 $x$ 都有 $|G_C(x)-G_B(x)|\le\varepsilon$。由中值定理，
+\[
+ |(F_C-F_B)(x)-(F_C-F_B)(x_0)|\le\varepsilon|x-x_0|.
+\]
+令 $C\to\infty$，得到 $F-F_B$ 的差商也有同一界。$F_B$ 的差商趋于 $G_B(x_0)$，而 $G_B(x_0)$ 与 $\int_a^\infty f_x(x_0,y)\,\mathrm dy$ 相差至多 $\varepsilon$，故原差商与目标值之差的绝对值上极限至多为 $2\varepsilon$。令 $\varepsilon\downarrow0$ 即得公式。
 \end{lecturesolution}
 
 \begin{lectureproblem}{23.2.6 第 2 题}{295}{306}
