@@ -12,6 +12,10 @@
 
 [18 批录入页码与进度](PROGRESS.md) · [已核实的勘误与复核断点](ERRATA.md)
 
+## 《数学分析习题课讲义（第 2 版）》
+
+谢惠民等编、高等教育出版社出版的上下册习题解析，沿用 ElegantBook 中文模式。可查看[编译入口、录入进度及题面核验](lecture-notes/)。
+
 ## 专题习题集
 
 [《数学分析习题集：中高难度1000例》](advanced-analysis-1000/)收录 20 章、1000 道习题。可直接阅读 [PDF](advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf)，或使用 [LaTeX 源码](advanced-analysis-1000/main.tex)编译。
