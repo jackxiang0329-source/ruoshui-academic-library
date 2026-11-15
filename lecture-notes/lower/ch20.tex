@@ -473,6 +473,48 @@ $F=-e^{x+y}/(\partial(x,y)/\partial(u,v))$，其中 $x,y$ 写成 $u,v$ 的局部
 记 $p=(x,y,z)^{\mathsf T}$，导数矩阵为 $r^{-2}(I-2pp^{\mathsf T}/r^2)$。括号内沿 $p$ 的特征值为 $-1$，在其正交平面为 $1,1$，故行列式为 $-r^{-6}$。
 \end{lecturesolution}
 
+\lecturesection{20.4 隐函数与整体逆映射}
+
+\begin{lectureproblem}{命题 20.4.1}{202}{213}
+设 $F$ 在 $(a,b)\times\mathbb R$ 连续，对第二变量可微且 $F_y\ge m>0$。证明对每个 $x$ 恰有一个 $y=u(x)$ 使 $F(x,y)=0$，并证明 $u$ 连续。
+\end{lectureproblem}
+\begin{lecturesolution}
+固定 $x$，中值定理给 $y_2>y_1$ 时 $F(x,y_2)-F(x,y_1)\ge m(y_2-y_1)$。故 $F(x,\cdot)$ 严格递增，在两个无穷端分别趋于正、负无穷，从而有唯一零点。固定 $x_0$，再次利用斜率下界比较 $u(x_0)$ 与 $u(x)$，得
+\[
+ m|u(x)-u(x_0)|\le|F(x,u(x_0))-F(x,u(x))|
+                 =|F(x,u(x_0))|.
+\]
+右端随 $x\to x_0$ 趋于 $|F(x_0,u(x_0))|=0$，故 $u$ 连续。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 20.4.2}{203}{214}
+设 $D\subseteq\mathbb R^n$ 开，$f\in C^1(D,\mathbb R^n)$ 且 $\det Df$ 处处非零。证明 $f(D)$ 开。若 $f$ 单射，证明 $f^{-1}:f(D)\to D$ 为 $C^1$，并写出导数。
+\end{lectureproblem}
+\begin{lecturesolution}
+对每个 $x_0\in D$ 应用局部逆映射定理，得其邻域映到包含 $f(x_0)$ 的开邻域。故每个像点都是内点，$f(D)$ 开。若 $f$ 单射，整体逆在这些开邻域上恰等于相应局部逆，因此为 $C^1$，且由链式法则
+\[
+ D(f^{-1})(y)=[Df(f^{-1}(y))]^{-1}.
+\]
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 20.4.3}{203}{214}
+设 $F:\mathbb R^n\to\mathbb R^n$ 为 $C^1$，$DF$ 处处可逆，且 $\|(DF(x))^{-1}\|\le M$ 对所有 $x$ 成立。证明 $F$ 为全局 $C^1$ 微分同胚。
+\end{lectureproblem}
+\begin{lecturesolution}
+每条分段 $C^1$ 的像空间路径 $\gamma$，从任一已知原像出发均能唯一提升为路径 $x$。确实，局部逆给出唯一的局部延续，且 $\|x'(t)\|\le M\|\gamma'(t)\|$。若最大延续区间有有限右端点，积分此估计可知提升在端点处为 Cauchy 并有极限；该极限由连续性映到正确的像点，再用局部逆即可延续，故提升存在至终点。对连接 $F(x_0)$ 和任意 $y$ 的线段提升，得到 $F$ 满射。
+
+若 $F(x_1)=F(x_2)=y$，将从 $x_1$ 到 $x_2$ 的线段经 $F$ 得到基于 $y$ 的环路 $\gamma$。取直线同伦 $\gamma_s(t)=(1-s)\gamma(t)+sy$。每条路径从 $x_1$ 唯一提升。提升终点随 $s$ 连续：对任意固定的 $s_0$，沿其提升取有限个有局部逆的邻域，细分时间使每段路径落在一张逆映射图内，且相邻图在连接点附近给出同一局部逆。由一致连续性，当 $s$ 充分靠近 $s_0$，可逐段使用这些逆图，连接点仍在重合邻域，终点因而连续。所有终点均在离散的纤维 $F^{-1}(y)$，故在连通的参数区间上恒定。环路的提升终点为 $x_2$，常值路径的为 $x_1$，所以 $x_1=x_2$。全局逆的可微性由命题 20.4.2。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 20.4.4}{203}{214}
+设 $F:\mathbb R^n\to\mathbb R^n$ 为 $C^1$ 且 $DF$ 处处可逆。证明它是全局 $C^1$ 微分同胚，当且仅当 $|F(x)|\to\infty$ 当 $|x|\to\infty$。
+\end{lectureproblem}
+\begin{lecturesolution}
+若有全局逆，则紧集在 $F$ 下的原像是其经连续逆映射的像，故紧。若所述极限失效，会有发散到无穷的序列落在某个闭球的原像，矛盾。
+
+反之，该极限保证每个紧集的原像闭且有界，因而紧。任一分段 $C^1$ 路径的局部提升始终落在其紧像的原像内。此紧集上 $\|(DF)^{-1}\|$ 连续且有统一上界，所以命题 20.4.3 的路径延续证明可以逐条使用，得到满射。同一命题的环路同伦证明也适用，因为每条同伦路径都有完整的唯一提升，而提升终点在局部逆下连续。因此 $F$ 单射，再用局部逆映射定理得结论。
+\end{lecturesolution}
+
 \lecturesection{20.5.1 二阶微分算子的换元例题}
 
 \begin{lectureproblem}{例题 20.5.1}{204--205}{215--216}

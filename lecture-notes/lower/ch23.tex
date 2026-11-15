@@ -1,5 +1,51 @@
 \chapter{含参变量积分}
 
+\lecturesection{23.1 含参常义积分的基本命题}
+
+\begin{lectureproblem}{命题 23.1.1}{279}{290}
+设每个 $f(\cdot,t)$ 在 $[a,b]$ 上 Riemann 可积，且当 $t\to t_0$ 时一致趋于 $g$。证明 $g$ 可积，且 $\lim_{t\to t_0}\int_a^b f(x,t)\dd x=\int_a^b g(x)\dd x$。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定误差，先取一个足够靠近 $t_0$ 的 $t$，使统一误差 $e=\sup_x|f(x,t)-g(x)|$ 足够小。$g$ 在每段的振幅不超过 $f(\cdot,t)$ 在该段的振幅加 $2e$，再选使后一函数上下和之差小的分割，即得 $g$ 可积。由积分估计 $|\int_a^b f(\cdot,t)-\int_a^b g|\le(b-a)e$ 立即得到极限。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.1.2}{279}{290}
+若 $f$ 在 $[a,b]\times[c,d]$ 连续，证明 $\Phi(t)=\int_a^b f(x,t)\dd x$ 连续。
+\end{lectureproblem}
+\begin{lecturesolution}
+紧矩形上的连续函数一致连续，故 $f(\cdot,t)$ 当 $t\to t_0$ 一致趋于 $f(\cdot,t_0)$，对端点取相应单侧极限。应用命题 23.1.1。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.1.3}{279}{290}
+设 $f$ 在闭矩形 $[a,b]\times[c,d]$ 连续。证明两个次序的累次积分相等。
+\end{lectureproblem}
+\begin{lecturesolution}
+把两个区间分别作分割，在每段选代表点 $x_i,t_j$。固定 $t$ 时，$x$ 向积分的标记和误差绝对值不超过 $(b-a)$ 乘 $f$ 在该网格尺度下的统一连续模，因此该误差对 $t$ 一致趋零。对 $t$ 再取细分割，则累次积分趋于双重和 $\sum_{i,j}f(x_i,t_j)\Delta x_i\Delta t_j$ 的极限。交换 $x,t$ 的作用完全同理，得到同一组双重和，所以两累次积分相等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.1.4}{280}{291}
+若 $f,f_t$ 在闭矩形 $[a,b]\times[c,d]$ 连续，证明 $\Phi(t)=\int_a^b f(x,t)\dd x$ 可导，且 $\Phi'(t)=\int_a^b f_t(x,t)\dd x$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $h\ne0$ 且 $t,t+h$ 均在参数区间内，由基本定理，
+\[
+ \frac{f(x,t+h)-f(x,t)}h=\int_0^1 f_t(x,t+sh)\dd s.
+\]
+连续的 $f_t$ 在紧矩形一致连续，故差商对 $x$ 一致趋于 $f_t(x,t)$。由命题 23.1.1 积分可与此极限交换。端点时取单侧导数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.1.5}{280}{291}
+若 $f,f_t$ 在闭矩形上连续，且可微的 $\alpha,\beta$ 取值于 $[a,b]$，求 $\Phi(t)=\int_{\alpha(t)}^{\beta(t)}f(x,t)\dd x$ 的导数。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $H(y,t)=\int_a^y f(x,t)\dd x$。对第一变量由基本定理有 $H_y=f$，对第二变量由命题 23.1.4 有 $H_t(y,t)=\int_a^y f_t(x,t)\dd x$。两偏导连续，所以链式法则用于 $H(\beta(t),t)-H(\alpha(t),t)$，得到
+\[
+ \Phi'(t)=f(\beta(t),t)\beta'(t)-f(\alpha(t),t)\alpha'(t)
+          +\int_{\alpha(t)}^{\beta(t)} f_t(x,t)\dd x .
+\]
+若积分限恰为端点，相应 $y$ 向差商取单侧；也可直接把 $\Phi(t+h)-\Phi(t)$ 拆成固定区间差及两小端段，端段平均值由连续性趋于端点函数值。
+\end{lecturesolution}
+
 \lecturesection{23.1 含参变量常义积分例题}
 
 \begin{lectureproblem}{例题 23.1.1}{280--281}{291--292}
@@ -240,6 +286,47 @@
 \end{lectureproblem}
 \begin{lecturesolution}
 每个固定 $x>0$ 的积分为 $1$，但从 $L$ 到无穷的尾积分为 $e^{-x L}$。它在 $x>0$ 的上确界恒为 $1$，不能随 $L$ 增大趋零。
+\end{lecturesolution}
+
+\lecturesection{23.2 含参广义积分的基本命题}
+
+\begin{lectureproblem}{命题 23.2.1}{290}{301}
+设 $f$ 在 $[a,\infty)\times[\alpha,\beta]$ 连续，且 $\int_a^\infty f(x,t)\dd x$ 关于 $t$ 一致收敛。证明其积分函数连续。
+\end{lectureproblem}
+\begin{lecturesolution}
+各有限截断积分 $\Phi_R(t)=\int_a^R f(x,t)\dd x$ 由命题 23.1.2 连续。广义积分的一致收敛正是 $\Phi_R$ 一致趋于 $\Phi$，取整数递增截断即可直接应用连续函数的一致极限定理。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.2.2}{291}{302}
+设 $f,f_t$ 在 $[a,\infty)\times[\alpha,\beta]$ 连续，$\int_a^\infty f(x,t)\dd x$ 对每个 $t$ 收敛，且 $\int_a^\infty f_t(x,t)\dd x$ 关于 $t$ 一致收敛。证明前一个积分函数可导，导数等于后一个积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\Phi_R(t)=\int_a^R f(x,t)\dd x$，$\Psi_R(t)=\int_a^R f_t(x,t)\dd x$。有限截断上 $\Phi_R'=\Psi_R$。固定 $t_0$，由基本定理 $\Phi_R(t)=\Phi_R(t_0)+\int_{t_0}^t\Psi_R(s)\dd s$。令 $R\to\infty$，第一项收敛，积分项因 $\Psi_R\to\Psi$ 一致而可换序。$\Psi$ 也由一致收敛而连续。所得等式 $\Phi(t)=\Phi(t_0)+\int_{t_0}^t\Psi(s)\dd s$ 再应用基本定理，便给 $\Phi'=\Psi$。同一证明表明只需在某个 $t_0$ 知道第一个积分收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.2.3 第一种情形}{291}{302}
+设 $f$ 在 $[a,\infty)\times[\alpha,\beta]$ 连续，$\int_a^\infty f(x,t)\dd x$ 在参数区间上一致收敛。证明可交换 $t$ 的常义积分和 $x$ 的广义积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+在每个截断矩形上用命题 23.1.3，得
+\[
+ \int_\alpha^\beta\!\left(\int_a^R f(x,t)\dd x\right)\dd t
+ =\int_a^R\!\left(\int_\alpha^\beta f(x,t)\dd t\right)\dd x .
+\]
+左侧的一致收敛允许把极限取进有限积分，所得有限值就是右侧的广义极限，因此右侧存在且两者相等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 23.2.3 第二种情形}{291}{302}
+设 $f$ 在 $[a,\infty)\times[c,\infty)$ 连续。两个方向的内层积分分别对另一变量的每个有界区间一致收敛。若至少一个以 $|f|$ 为被积函数的累次广义积分有限，证明两个以 $f$ 为被积函数的累次广义积分存在且相等。
+\end{lectureproblem}
+\begin{lecturesolution}
+设已知有限的方向为 $\int_a^\infty\int_c^\infty|f|\dd t\dd x$，并记其 $x\ge R$ 的外层尾积分为 $E(R)$。于是 $E(R)\to0$。令
+\[
+ I(R,S)=\int_a^R\!\int_c^S f(x,t)\dd t\dd x .
+\]
+在有限矩形上可以交换积分。对任意 $R_2\ge R_1$ 和任意 $S\ge c$，有 $|I(R_2,S)-I(R_1,S)|\le E(R_1)$。对固定 $R$，由 $t$ 向内积分在 $[a,R]$ 上一致收敛，$I(R,S)$ 随 $S\to\infty$ 趋于 $J(R)=\int_a^R(\int_c^\infty f\dd t)\dd x$。让 $S\to\infty$，同一个尾界证明 $J(R)$ 收敛到某个 $L$。
+
+对固定 $S$，利用另一方向的局部一致收敛，$I(R,S)$ 随 $R\to\infty$ 趋于 $K(S)=\int_c^S(\int_a^\infty f\dd x)\dd t$。因此 $|K(S)-I(R,S)|\le E(R)$。给定误差，先取 $R$ 使 $E(R)$ 和 $|J(R)-L|$ 都小，再取 $S$ 使 $|I(R,S)-J(R)|$ 小，即得 $K(S)\to L$。若已知有限的是另一方向的绝对积分，交换变量即可。
 \end{lecturesolution}
 
 \lecturesection{23.2.5 含参广义积分计算例题}
