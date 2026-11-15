@@ -510,6 +510,97 @@ $\sqrt x$ 严格递增，故积分 $\int_0^n\sqrt x\,\mathrm dx=2n\sqrt n/3$ 严
 将每段上的 $f''$ 替换为任意介点值后，误差乘 $n^2$ 至多为 $\sum_k\omega(f'',I_k)/(24n)\to0$。所得和趋于 $\frac1{24}\int_0^1 f''=(f'(1)-f'(0))/24$。
 \end{lecturesolution}
 
+\lecturesection{11.4 积分法的极限与证明}
+
+\begin{lectureproblem}{例题 11.4.1}{361}{378}
+用积分法求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n1/(n+k)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+改写为 $\frac1n\sum_{k=1}^n(1+k/n)^{-1}$，这是连续函数 $x\mapsto(1+x)^{-1}$ 在 $[0,1]$ 上按等分右端点取样的 Riemann 和。因此极限为 $\int_0^1(1+x)^{-1}\dd x=\ln2$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 11.4.2}{361--362}{378--379}
+用对数的积分估计证明 $\displaystyle\lim_{n\to\infty}\sqrt[n]{n!}/n=1/e$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $\ln x$ 在 $[1,n]$ 上递增，有
+\[
+ \ln(n!)-\ln n\ \le\ \int_1^n\ln x\,\dd x
+ =n\ln n-n+1\ \le\ \ln(n!).
+\]
+所以 $(\ln n!)/n-\ln n$ 介于 $-1+1/n$ 和 $-1+(1+\ln n)/n$ 之间，故趋于 $-1$。取指数即得。该估计也说明直接写成 $\ln x$ 在 $[0,1]$ 上的等分右端点和时，需单独处理 $0$ 处的广义积分。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 11.4.3}{362}{379}
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n(1+k/n)\sin(k\pi/n^2)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $1\le k\le n$ 的整个范围，用 $|\sin t-t|\le |t|^3/6$ 得 $\big|\sin(k\pi/n^2)-k\pi/n^2\big|\le\pi^3/(6n^3)$。加权后所有余项的绝对和至多 $\pi^3/(3n^2)\to0$。主项和为 $\frac{\pi}{n}\sum_{k=1}^n(k/n)(1+k/n)$，趋于 $\pi\int_0^1x(1+x)\dd x=5\pi/6$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 11.4.1}{362--363}{379--380}
+证明 Wallis 公式
+\[
+ \lim_{n\to\infty}\frac1{2n+1}
+ \left(\frac{(2n)!!}{(2n-1)!!}\right)^{\!2}=\frac\pi2.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $I_j=\int_0^{\pi/2}\sin^j x\dd x$，由正弦在内点取值于 $(0,1)$ 得 $I_{2n+2}<I_{2n+1}<I_{2n}$。例题 10.4.9 给出 $I_{2n+2}/I_{2n}=(2n+1)/(2n+2)$，故 $I_{2n+1}/I_{2n}\to1$。再由同一例题的双阶乘表达式，
+\[
+ \frac{I_{2n+1}}{I_{2n}}=
+ \frac{2}{\pi(2n+1)}
+ \left(\frac{(2n)!!}{(2n-1)!!}\right)^{\!2}.
+\]
+取极限得证。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 11.4.2}{364--365}{381--382}
+证明 Stirling 渐近公式 $n!\sim\sqrt{2\pi n}(n/e)^n$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $a_n=n!e^n/n^{n+1/2}$。直接计算并在 $1/n=0$ 附近展开对数，
+\[
+ \ln(a_{n+1}/a_n)=1-(n+\tfrac12)\ln(1+1/n)=O(n^{-2}).
+\]
+故 $\ln a_n$ 趋于有限实数，$a_n$ 趋于某个 $A>0$。整理定义得
+\[
+ \frac{a_n^2}{a_{2n}}=
+ \sqrt{\frac2n}\,\frac{2^{2n}(n!)^2}{(2n)!}
+ =\sqrt{\frac2n}\,\frac{(2n)!!}{(2n-1)!!}.
+\]
+由命题 11.4.1，右侧趋于 $\sqrt{2\pi}$，左侧趋于 $A$，故 $A=\sqrt{2\pi}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 11.4.3}{365--366}{382--383}
+设 $f$ 在包含 $x_0,x$ 的区间上为 $C^{n+1}$。证明 Taylor 公式的积分型余项为
+\[
+ R_n(x)=\frac1{n!}\int_{x_0}^x f^{(n+1)}(t)(x-t)^n\dd t.
+\]
+
+\end{lectureproblem}
+\begin{lecturesolution}
+记右侧为 $J_n$，其中积分带方向。$J_0=f(x)-f(x_0)$。当 $n\ge1$ 时，对 $J_n$ 分部积分，令 $f^{(n+1)}(t)\dd t=\dd f^{(n)}(t)$，得到
+\[
+ J_n=-\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n
+     +\frac1{(n-1)!}\int_{x_0}^x f^{(n)}(t)(x-t)^{n-1}\dd t .
+\]
+末项即 $J_{n-1}$，递推即得 $J_n=f(x)-\sum_{k=0}^n f^{(k)}(x_0)(x-x_0)^k/k!$。这个推导也适用于 $x<x_0$；若 $x=x_0$，余项为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 11.4.4}{367--368}{384--385}
+用定积分证明 $\pi$ 为无理数。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $\pi=a/b$，其中 $a,b$ 为正整数，令 $f_n(x)=x^n(a-bx)^n/n!$。它从 $x^n$ 开始，各系数乘以 $n!$ 均为整数，故各阶导数在 $0$ 处取整数值。又 $f_n(\pi-x)=f_n(x)$，所以各阶导数在 $\pi$ 处也取整数值。设 $F_n=\sum_{j=0}^n(-1)^jf_n^{(2j)}$，由次数为 $2n$，有 $F_n''+F_n=f_n$。于是
+\[
+ \int_0^\pi f_n(x)\sin x\dd x
+ =\bigl[F_n'(x)\sin x-F_n(x)\cos x\bigr]_0^\pi
+ =F_n(\pi)+F_n(0)
+\]
+为整数。但被积函数在开区间内为正，且 $f_n(x)\le(a\pi)^n/n!$，后者随 $n\to\infty$ 趋零。故充分大时该积分严格介于 $0$ 与 $1$ 之间，矛盾。
+\end{lecturesolution}
+
 \lecturesection{11.4.5 练习题}
 
 \begin{lectureproblem}{11.4.5 第 1 题}{368}{385}
