@@ -269,7 +269,7 @@ $f'(x)=-4x-2x\sin(1/x)+\cos(1/x)$。取 $x=\pm1/(n\pi)$，则导数等于 $-4x+(
 可导函数的单调性与其导数的单调性是否相互推出？
 \end{lectureproblem}
 \begin{lecturesolution}
-两个方向都不成立。$f(x)=2x+\sin x$ 的导数恒正，却因余弦振荡而非单调。$f(x)=x^2$ 的导数 $2x$ 严格递增，但 $f$ 在全实线上非单调。
+两个方向都不成立。$f(x)=2x+\sin x$ 严格递增，因为 $f'(x)=2+\cos x\ge1$；但 $f'$ 随余弦振荡，在实轴上并非单调。$f(x)=x^2$ 的导数 $2x$ 严格递增，但 $f$ 在全实线上非单调。
 \end{lecturesolution}
 
 \begin{lectureproblem}{8.2.2 第 2 题}{238}{255}
@@ -319,6 +319,26 @@ $f'(x)=-4x-2x\sin(1/x)+\cos(1/x)$。取 $x=\pm1/(n\pi)$，则导数等于 $-4x+(
 \end{lectureproblem}
 \begin{lecturesolution}
 有 $xf'(x)=2/\pi-1+2x^2/(1+x^2)$，从负值严格增到正值，故 $f$ 先严格减、后严格增。$f(0^+)=+\infty$、$f(1)=0$，故在后半段严格负，下降段由介值定理恰有一根。
+\end{lecturesolution}
+
+\lecturesection{8.3 驻点、二阶判别与端点最值}
+
+\begin{lectureproblem}{8.3 节首第 2 至 4 条}{238--239}{255--256}
+证明连续函数在某内点两边反向单调时该点为局部极值。若在该点二阶可导、$f'(c)=0$、$f''(c)\ne0$，判定其严格极值类型。
+\end{lectureproblem}
+\begin{lecturesolution}
+若左邻域非减而右邻域非增，由两侧单调性和在 $c$ 连续，可知附近所有值均不超过 $f(c)$，故为局部极大。左非增、右非减时取极小。若两侧都严格单调，则比较先取介于给定点与 $c$ 之间的点，可得极值严格。二阶情形由 Peano 公式得到
+\[
+ f(c+h)-f(c)=\tfrac12f''(c)h^2+o(h^2).
+\]
+对充分小的非零 $h$，差值与 $f''(c)$ 同号，所以正值给严格极小，负值给严格极大。只有 $f'(c)=0$ 不足以判定，例如 $f(x)=x^3$ 在零点。
+\end{lecturesolution}
+
+\begin{lectureproblem}{8.3 节首第 8 至 9 条}{239}{256}
+说明闭区间上的连续函数取得全局最大、最小值时，如何缩小寻找最值的候选点。相同做法在半开区间上有什么限制？
+\end{lectureproblem}
+\begin{lecturesolution}
+在闭区间上连续保证最值存在。若最值不在端点，则它是内点局部极值；若该点可导，由 Fermat 定理其导数为零。因此候选点为两端点、内部驻点及不可导点。若区间半开，一旦最值取得，达到最值的点仍在属于定义域的端点或上述内部候选点中；但半开区间上的连续函数不一定取得最值。例如 $f(x)=x$ 在 $[0,1)$ 上有最小值 $0$，上确界 $1$ 却没有取到。
 \end{lecturesolution}
 
 \lecturesection{8.3 节首思考题}
@@ -965,6 +985,30 @@ $f(x)-(x+3)/4=-(x-1)(x^2+4x+1)/(4(1+x^2))$，故这些点位于直线 $y=(x+3)/4
 
 (6) 对 $a>0,t\ge0$，径向距离为 $a\sqrt{1+t^2}$，极角可连续取为 $t-\arctan t$。二者在 $t>0$ 均严格递增，故由 $(a,0)$ 向外绕行；速度为 $at(\cos t,\sin t)$。若还取 $t<0$，另一支关于横轴镜像。第五、六幅以 $a=1$ 作图。
 \lecturegraphsparametric
+\end{lecturesolution}
+
+\lecturesection{8.7.1 收敛阶与误差量级}
+
+\begin{lectureproblem}{8.7.1 公式（8.19）至（8.21）的线性情形}{264--265}{281--282}
+设正误差 $e_n\to0$，且 $e_{n+1}/e_n\to\rho>0$。证明 $\rho\le1$。在 $0<\rho<1$ 时，证明有达到 $10^{-m}$ 精度的线性迭代次数界，并说明 $\rho=1$ 时为何不能推出同样的估计。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $\rho>1$，则从某一步起相邻误差比恒大于某个 $q>1$，所以误差不会趋零。若 $0<\rho<1$，取 $\rho<q<1$，则对某个 $N$ 有 $e_{N+j}\le e_Nq^j$。取 $j\ge0$ 且 $j\ge (m\log10+\log e_N)/(-\log q)$ 即可保证精度；固定迭代和初值时，这是 $O(m)$ 的次数上界。若比值从某一步起恒等于 $\rho$，同一递推给出几何公式的等号。一般只知比值趋于 $\rho$ 时，由
+\[
+ \log e_n=\log e_0+\sum_{k=0}^{n-1}\log(e_{k+1}/e_k)
+\]
+和 Cesàro 平均可得 $n^{-1}\log e_n\to\log\rho$。若 $\rho=1$，例如 $e_n=1/(n+1)$，比值趋于 $1$，但达到 $10^{-m}$ 要求 $n+1\ge10^m$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{8.7.1 公式（8.19）的高阶情形}{264}{281}
+设 $e_n>0$、$e_n\to0$，且最终有 $c e_n^p\le e_{n+1}\le C e_n^p$，其中 $0<c\le C$、$p>1$。证明 $\log(1/e_n)$ 的量级为 $p^n$，并给出迭代次数的量级。
+\end{lectureproblem}
+\begin{lecturesolution}
+取足够大的 $N$，使 $v_0=C^{1/(p-1)}e_N<1$，并使双边估计从 $N$ 起成立。令 $v_j=C^{1/(p-1)}e_{N+j}$、$u_j=c^{1/(p-1)}e_{N+j}$，则 $v_{j+1}\le v_j^p$ 且 $u_{j+1}\ge u_j^p$，其中 $0<u_0\le v_0<1$。归纳给出
+\[
+ C^{-1/(p-1)}v_0^{p^j}\ \ge\ e_{N+j}\ \ge\ c^{-1/(p-1)}u_0^{p^j}.
+\]
+取负对数，得到 $\log(1/e_{N+j})$ 夹在两个正倍数的 $p^j$ 加固定常数之间。因此对充分大的 $m$，达到 $10^{-m}$ 所需的步数为 $\log_p m+O(1)$。若只知原估计的上界，仍有相应的迭代次数上界。
 \end{lecturesolution}
 
 \lecturesection{8.7 数值迭代的收敛速度}
