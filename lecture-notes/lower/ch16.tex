@@ -1,5 +1,89 @@
 \chapter{无穷级数的应用}
 
+\lecturesection{16.1.2 积分计算的例题}
+
+\begin{lectureproblem}{例题 16.1.1}{108--109}{119--120}
+将第二类完全椭圆积分 $E(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2\theta}\,\dd\theta$（$0<k<1$）展开为幂级数。对于半轴 $a>b>0$、离心率 $\varepsilon=\sqrt{a^2-b^2}/a$ 的椭圆，用该展开估计近似周长 $s_1=\frac\pi2(a+b+\sqrt{2a^2+2b^2})$ 的误差，并检验原书给出的另外两个近似。
+\end{lectureproblem}
+\begin{lecturesolution}
+由二项式级数，
+\[
+ (1-u)^{1/2}=1-\sum_{n=1}^\infty
+ \frac{(2n-1)!!}{(2n)!!(2n-1)}u^n.
+\]
+取 $u=k^2\sin^2\theta$，因 $0\le u\le k^2<1$，级数绝对且一致收敛，可以逐项积分。对正弦偶次幂积分逐次分部积分，得到 $\int_0^{\pi/2}\sin^{2n}\theta\,\dd\theta=\frac\pi2(2n-1)!!/(2n)!!$，于是
+\[
+ E(k)=\frac\pi2\left(1-\sum_{n=1}^\infty
+ \frac{1}{2n-1}\left[\frac{(2n-1)!!}{(2n)!!}\right]^2 k^{2n}\right).
+\]
+以 $(a\cos\theta,b\sin\theta)$ 参数化并作互余换元，得到真实周长 $s=4aE(\varepsilon)$。令 $q=\varepsilon^2$，则
+\[
+ \frac{s}{2\pi a}
+ =1-\frac q4-\frac{3q^2}{64}-\frac{5q^3}{256}
+  -\frac{175q^4}{16384}-\frac{441q^5}{65536}
+  -\frac{4851q^6}{1048576}+O(q^7).
+\]
+由 $b/a=\sqrt{1-q}$ 可将 $s_1/(2\pi a)$ 写成 $[1+\sqrt{1-q}+2\sqrt{1-q/2}]/4$。另两个近似分别为 $s_2=\pi[3(a+b)/2-\sqrt{ab}]$ 和 $s_3=3s_1/8+5s_2/8$。其中 $s_2/(2\pi a)=3(1+\sqrt{1-q})/4-(1-q)^{1/4}/2$。对两个式子在 $q=0$ 用二项式展开并相减，得到
+\[
+ \begin{aligned}
+ \frac{s_1-s}{2\pi a}
+ &=-\frac{5q^4}{16384}-\frac{35q^5}{65536}
+    -\frac{693q^6}{1048576}+O(q^7),\\
+ \frac{s_2-s}{2\pi a}
+ &=\frac{3q^4}{16384}+\frac{21q^5}{65536}
+    +\frac{427q^6}{1048576}+O(q^7).
+ \end{aligned}
+\]
+上述幂级数在 $|q|<1$ 收敛，故截断后的余项阶数有效。取 $3/8$ 和 $5/8$ 加权，$q^4$ 与 $q^5$ 的系数同时抵消，得 $(s_3-s)/(2\pi a)=7q^6/1048576+O(q^7)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 16.1.2}{109}{120}
+利用 $(1+x^2/n)^{-n}\to e^{-x^2}$ 及 Wallis 公式计算高斯积分 $\int_0^\infty e^{-x^2}\,\dd x$。
+\end{lectureproblem}
+\begin{lecturesolution}
+给 $n$ 个 $1+x^2/n$ 与一个 $1$ 应用算术、几何平均值不等式，得
+\[
+ (1+x^2/n)^n\le (1+x^2/(n+1))^{n+1}.
+\]
+于是 $0\le (1+x^2/n)^{-n}\le (1+x^2)^{-1}$，而右端在 $[0,\infty)$ 上可积。支配收敛定理允许交换积分与极限。以 $x=\sqrt n\tan t$ 换元，并将上限取极限，得
+\[
+ \int_0^\infty (1+x^2/n)^{-n}\,\dd x
+ =\sqrt n\int_0^{\pi/2}\cos^{2n-2}t\,\dd t
+ =\frac{\pi\sqrt n}{2}\frac{(2n-3)!!}{(2n-2)!!}.
+\]
+这里约定 $(-1)!!=0!!=1$。
+由 Wallis 公式，$(2m-1)!!/(2m)!!\sim1/\sqrt{\pi m}$。令 $m=n-1\to\infty$，所得极限为 $\sqrt\pi/2$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 16.1.3}{109--110}{120--121}
+当 $0<p<1$ 时，计算 Euler 积分 $I(p)=\int_0^\infty\frac{\dd x}{x^p(1+x)}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $1$ 处分割，再对尾段换元 $x=1/t$，可将 $I(p)$ 写成 $\int_0^1 (x^{-p}+x^{p-1})/(1+x)\,\dd x$。在 $0<x<1$ 处展开 $1/(1+x)$ 的有限几何和。乘以 $x^{-p}+x^{p-1}$ 后，积分余项的绝对值不超过
+\[
+ \int_0^1(x^{N+1-p}+x^{N+p})\,\dd x
+ =\frac1{N+2-p}+\frac1{N+1+p}\longrightarrow0.
+\]
+逐项积分并将分母为 $n-p$ 与 $n+p$ 的项配对，得到
+\[
+ I(p)=\frac1p+\sum_{n=1}^\infty(-1)^n\frac{2p}{p^2-n^2}.
+\]
+为了求和，在 $[-\pi,\pi]$ 上对 $\cos(pt)$ 作 $2\pi$ 周期延拓。它连续且分段光滑，Fourier 级数在 $t=0$ 处收敛到 $1$。积化和差给出其常数项 $\sin(\pi p)/(\pi p)$ 与第 $n\ge1$ 个余弦系数 $(-1)^n2p\sin(\pi p)/[\pi(p^2-n^2)]$。在 $t=0$ 处代入并除以 $\sin(\pi p)/\pi$，即得 $I(p)=\pi/\sin(\pi p)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 16.1.4}{110--111}{121--122}
+对 $x>0$，用广义积分的极限证明 $\displaystyle\Gamma(x)=\lim_{n\to\infty}\frac{n!n^x}{x(x+1)\cdots(x+n)}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $K_n(t)=(1-t/n)^n$（$0\le t\le n$），并在 $t>n$ 取为 $0$。由 $1-u\le e^{-u}$，$0\le K_n(t)\le e^{-t}$，且固定 $t$ 时 $K_n(t)\to e^{-t}$。因 $t^{x-1}e^{-t}$ 在 $(0,\infty)$ 上可积，支配收敛给出
+\[
+ \Gamma(x)=\lim_{n\to\infty}
+ \int_0^n t^{x-1}(1-t/n)^n\,\dd t
+ =\lim_{n\to\infty} n^x B(x,n+1).
+\]
+最后一式用了 $t=nu$。从 $B(x,1)=1/x$ 出发，对 $B(x,n+1)=\int_0^1u^{x-1}(1-u)^n\,\dd u$ 分部积分，有 $B(x,n+1)=(n/x)B(x+1,n)$。边界项消失是因为 $x>0$、$n\ge1$。反复使用该式便得到题设乘积。
+\end{lecturesolution}
+
 \lecturesection{16.1.3 练习题}
 
 \begin{lectureproblem}{16.1.3 第 1 题}{111}{122}
