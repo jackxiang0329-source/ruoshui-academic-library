@@ -9,7 +9,7 @@
 
 ## 编译
 
-沿用仓库的 ElegantBook 4.7 中文模式及封面。配置好 XeLaTeX、latexmk、中文语言包及 ElegantBook 后，在仓库根目录运行：
+沿用仓库的 ElegantBook 4.7 中文模式及封面。上册作图题使用随 TeX 源码编译的 PGFPlots 矢量图。配置好 XeLaTeX、latexmk、中文语言包、ElegantBook 与 PGFPlots 后，在仓库根目录运行：
 
     make lectures-upper
     make lectures-lower
