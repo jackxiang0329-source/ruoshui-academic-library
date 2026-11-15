@@ -1,5 +1,42 @@
 \chapter{Fourier 级数}
 
+\lecturesection{15.1.4 Fourier 系数的例题}
+
+\begin{lectureproblem}{例题 15.1.1}{84}{95}
+证明三角多项式 $P(x)=A_0+\sum_{k=1}^N(A_k\cos kx+B_k\sin kx)$ 的 Fourier 级数就是它自身。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $[-\pi,\pi]$ 上，常数与各非零频率正交，正弦和余弦也两两正交。对 $k\ge1$，有
+\[
+ \int_{-\pi}^{\pi}\cos^2(kx)\dd x
+ =\int_{-\pi}^{\pi}\sin^2(kx)\dd x=\pi.
+\]
+逐项代入 Fourier 系数积分，得 $a_0=2A_0$，$1\le k\le N$ 时 $a_k=A_k,b_k=B_k$，而 $k>N$ 时两系数皆为零。因此级数与原多项式逐项相同。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 15.1.2}{84--85}{95--96}
+求 $x^3$ 在 $(-\pi,\pi)$ 上的 Fourier 级数，说明周期延拓后在端点的收敛值。
+\end{lectureproblem}
+\begin{lecturesolution}
+由奇性，余弦系数和常数项为零。记 $I_j(n)=\int_0^\pi x^j\sin(nx)\dd x$。分部积分给 $I_1(n)=-(-1)^n\pi/n$，以及
+\[
+ I_3(n)=-\frac{(-1)^n\pi^3}{n}-\frac6{n^2}I_1(n).
+\]
+于是 $b_n=2I_3(n)/\pi=(-1)^{n-1}(2\pi^2/n-12/n^3)$。周期延拓分段光滑，由 Dirichlet 收敛定理，开区间内和为 $x^3$，端点收敛于两侧极限的平均 $0$，与正弦项在端点逐项为零一致。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 15.1.3}{85}{96}
+给定 $(0,\pi/2)$ 上绝对可积的函数 $f$，将它延拓到 $(-\pi,\pi)$，使 Fourier 级数只含 $\cos((2k-1)x)$ 项。
+\end{lectureproblem}
+\begin{lecturesolution}
+先在 $(\pi/2,\pi)$ 上设 $F(x)=-f(\pi-x)$，并在 $(0,\pi/2)$ 上令 $F=f$，再对负半轴作偶延拓，例外的单点可置零。反射和偶延拓保持绝对可积性，偶性使所有正弦系数为零。对整数 $n\ge0$，把正半轴的后半段换元，得到
+\[
+ \int_0^\pi F(x)\cos(nx)\dd x=
+  [1-(-1)^n]\int_0^{\pi/2}f(x)\cos(nx)\dd x .
+\]
+故所有偶频率和常数项都为零。
+\end{lecturesolution}
+
 \lecturesection{15.1.5 练习题}
 
 \begin{lectureproblem}{15.1.5 第 1 题}{85}{96}
@@ -91,6 +128,63 @@ $c_k(f\sin x)=[c_{k-1}(f)-c_{k+1}(f)]/(2i)$。每一频率只取原级数相邻�
 a_n=-\frac1n\int_0^1 f'(x)G(nx)\dd x .
 \]
 因此 $|a_n|\le \|G\|_\infty\int_0^1|f'|/n$，平方后可求和。
+\end{lecturesolution}
+
+\lecturesection{15.2.2 至 15.2.6 收敛与系数反演的例题}
+
+\begin{lectureproblem}{例题 15.2.1}{90}{101}
+令 $S_n(x)=\sum_{k=1}^n\sin(kx)/k$，$S(x)=(\pi-x)/2$（$0<x\le\pi$）。证明 $\max_{0<x\le\pi}(S_n(x)-S(x))$ 的极限为 $\int_0^\pi(\sin t)/t\,\dd t-\pi/2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $E_n=S_n-S$，并用右极限在 $0$ 处补成 $E_n(0)=-\pi/2$。写 $N=n+1/2$，则
+\[
+ E_n'(x)=\frac{\sin(Nx)}{2\sin(x/2)}\qquad(0<x<\pi).
+\]
+令 $h=\pi/N$。第一个局部极大点是 $h$。从该点起，导数在后续长度为 $h$ 的区间先负后正地交替。权 $1/[2\sin(x/2)]$ 在 $(0,\pi]$ 递减，故每个完整的负半波与随后一个正半波的积分之和非正：将正半波左移 $h$ 后，正弦绝对值相同而权更大。若正半波在 $\pi$ 被截断，其积分只会更小。于是后续各极大值及右端点值均不超过 $E_n(h)$。
+\[
+ E_n(h)=-\frac{\pi}{2}+\int_0^\pi
+       \frac{\sin t}{2N\sin(t/(2N))}\dd t .
+\]
+把被积式写成 $(\sin t/t)[(t/(2N))/\sin(t/(2N))]$，在 $[0,\pi]$ 上按连续延拓理解；方括号一致趋于 $1$，故得到所求极限。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 15.2.2}{98}{109}
+利用 Parseval 等式求 $\sum_{n\ge1}n^{-4}$ 与 $\sum_{n\ge1}n^{-6}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $Z_j=\sum_{n=1}^\infty n^{-j}$。两次分部积分给 $x^2$ 的 Fourier 级数
+\[
+ x^2=\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos(nx).
+\]
+周期延拓连续且分段光滑，故在 $x=\pi$ 也取等号，得 $Z_2=\pi^2/6$。对 $x^2$ 用 Parseval 得 $2\pi^4/5=2\pi^4/9+16Z_4$，从而 $Z_4=\pi^4/90$。由例题 15.1.2 给出的 $x^3$ 系数，再用 Parseval 得
+\[
+ 2\pi^6/7=4\pi^4Z_2-48\pi^2Z_4+144Z_6 .
+\]
+代入已知值，解得 $Z_6=\pi^6/945$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 15.2.3}{99--100}{110--111}
+设 $b_n\downarrow0$ 且 $\sum_{n\ge1}b_n/n<\infty$。证明 $f(x)=\sum_{n\ge1}b_n\sin(nx)$ 在 $[-\pi,\pi]$ 上可积且绝对可积，允许在 $0$ 处按广义积分理解。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 Dirichlet 判别法，级数在离开 $0$ 的闭子区间上一致收敛。对 $\pi/(k+1)\le x\le\pi/k$，前 $k$ 项绝对值不超过 $B_k=\sum_{j=1}^k b_j$。任意连续一段的正弦和的绝对值不超过 $1/\sin(x/2)$，由几何和公式得出。对尾项作 Abel 变换，用 $\sin(x/2)\ge x/\pi$，知
+\[
+ \left|\sum_{j>k}b_j\sin(jx)\right|\le (k+1)b_{k+1}.
+\]
+故该小区间上 $|f|$ 的积分至多为 $\pi[B_k/(k(k+1))+b_{k+1}/k]$。由于各项非负，可对级数换序，
+$\sum_{k\ge1}B_k/[k(k+1)]=\sum_{j\ge1}b_j/j<\infty$。又 $\sum b_{k+1}/k\le\sum b_k/k$，故 $|f|$ 在 $(0,\pi]$ 可积，奇性给出负半轴的结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 15.2.4}{100}{111}
+设 $b_n$ 单调趋于 $0$，且 $f(x)=\sum_{n\ge1}b_n\sin(nx)$ 在 $[-\pi,\pi]$ 上可积（可允许在 $0$ 处分侧广义收敛）。证明此正弦级数是 $f$ 的 Fourier 级数。
+\end{lectureproblem}
+\begin{lecturesolution}
+由单调性可在必要时同时把 $f,b_n$ 取负，化为 $b_n\downarrow0$。奇性给出 $a_n=0$。固定整数 $n\ge1$，对 $0<x\le\pi$，几何和公式及 $\sin(x/2)\ge x/\pi$ 给出
+\[
+ \left|\sin(nx)\sum_{k=p}^{q}\sin(kx)\right|
+ \le\frac{|\sin(nx)|}{\sin(x/2)}\le n\pi .
+\]
+$x=0$ 时有限和乘积为零。因而 Abel 变换将从 $p$ 到 $q$ 的加权和一致控制在 $n\pi b_p$ 内，$\sum_k b_k\sin(kx)\sin(nx)$ 在 $[0,\pi]$ 一致收敛并可逐项积分。正交性给出 $\int_0^\pi f(x)\sin(nx)\dd x=(\pi/2)b_n$。所以 $b_n=(2/\pi)\int_0^\pi f(x)\sin(nx)\dd x$。
 \end{lecturesolution}
 
 \lecturesection{15.2.7 练习题}
