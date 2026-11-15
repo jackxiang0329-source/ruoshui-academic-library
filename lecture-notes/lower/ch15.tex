@@ -1,5 +1,81 @@
 \chapter{Fourier 级数}
 
+\lecturesection{15.1.1 至 15.1.3 Fourier 系数与最佳平方逼近}
+
+\begin{lectureproblem}{命题 15.1.1}{79--80}{90--91}
+证明一致收敛的三角级数必是它的和函数的 Fourier 级数。
+\end{lectureproblem}
+\begin{lecturesolution}
+将部分和乘以 $1$、$\cos kx$、$\sin kx$ 后仍一致收敛，因此可在 $[-\pi,\pi]$ 上取积分极限。对 $n\ge k$，三角函数的正交关系使所得归一化积分恰等于原级数的相应系数。故每个系数都是和函数的 Euler--Fourier 系数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.1.2}{80--81}{91--92}
+设 $f$ 为连续的 $2\pi$ 周期函数，除有限点外可导，$f'$ 可积且绝对可积。证明 $f'$ 的常数系数为零，余弦及正弦系数依次为 $nb_n$、$-na_n$，其中 $a_n,b_n$ 是 $f$ 的 Fourier 系数。
+\end{lectureproblem}
+\begin{lecturesolution}
+在各正常区间截去异常端点的小邻域，作分部积分后令截断点趋于端点。涉及 $f'$ 的积分由绝对可积性收敛，涉及 $f$ 的边界项由连续性取极限，内缘的项两两抵消，外缘的项因周期性抵消。因此
+\[
+ \int_{-\pi}^{\pi}f'(x)\dd x=0,\qquad
+ \int_{-\pi}^{\pi}f'\cos(nx)=n\int_{-\pi}^{\pi}f\sin(nx),\qquad
+ \int_{-\pi}^{\pi}f'\sin(nx)=-n\int_{-\pi}^{\pi}f\cos(nx).
+\]
+后两式除以 $\pi$ 即得。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.1.3}{81}{92}
+设 $f$ 为可积且绝对可积的 $2\pi$ 周期函数，证明 $a_n,b_n\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $c_n=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x)e^{-inx}\dd x$。一个区间的示性函数与 $e^{-inx}$ 积分的绝对值不超过 $2/n$，故一切有限阶梯函数的系数趋零。取阶梯函数 $s$ 使 $\|f-s\|_1$ 任意小：对常义 Riemann 积分，用有限分割的上下和之差作近似；对绝对收敛的广义积分，先截去奇点邻域，以其绝对积分控制误差，再在剩余紧区间作近似。系数差由 $\|f-s\|_1/(2\pi)$ 控制，故 $c_n\to0$。对实函数用 $a_n=2\operatorname{Re}c_n$、$b_n=-2\operatorname{Im}c_n$ 即得。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.1.4}{81}{92}
+设 $f$ 为 $2\pi$ 周期函数，$f^{(k)}$ 处处连续，$f^{(k+1)}$ 除有限点外存在且可积、绝对可积。证明 $a_n,b_n=o(n^{-k-1})$。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $c_n(f)$ 记复 Fourier 系数。由周期性，各阶已存在的导数亦周期。前 $k$ 次分部积分得到 $c_n(f^{(k)})=(in)^k c_n(f)$。再对 $f^{(k)}$ 使用命题 15.1.2 的分段论证，得到
+\[
+ c_n(f^{(k+1)})=(in)^{k+1}c_n(f).
+\]
+命题 15.1.3 说明左侧趋零，故 $n^{k+1}c_n(f)\to0$。分别取实、虚部即得所求。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.1.5}{81--82}{92--93}
+设 $0<\alpha\le1$，且 $2\pi$ 周期函数满足 $|f(x+h)-f(x)|\le L|h|^\alpha$。证明 $a_n,b_n=O(n^{-\alpha})$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记复系数为 $c_n$，取 $h=\pi/n$。换元且利用周期性，$f(x+h)$ 的第 $n$ 个复系数为 $e^{inh}c_n=-c_n$。相减得
+\[
+ 2|c_n|\le\frac1{2\pi}\int_{-\pi}^{\pi}|f(x+h)-f(x)|\dd x
+ \le L(\pi/n)^\alpha .
+\]
+分别取实、虚部即可。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.1.6}{83}{94}
+设 $f$ 平方可积，证明其 Fourier 部分和 $S_N$ 是次数不超过 $N$ 的三角多项式中唯一的最佳均方逼近。
+\end{lectureproblem}
+\begin{lecturesolution}
+归一化内积取 $\langle u,v\rangle=\pi^{-1}\int_{-\pi}^{\pi}uv$。由系数公式，$f-S_N$ 与 $1,\cos nx,\sin nx$（$1\le n\le N$）均正交。因此对任意候选 $P$，
+\[
+ \|f-P\|^2=\|f-S_N\|^2+\|S_N-P\|^2 .
+\]
+后项为零等价于连续的三角多项式 $S_N-P$ 恒零，故得到最优性和唯一性。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.1.7}{83}{94}
+证明平方可积实函数的 Fourier 系数满足 Bessel 不等式。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $f-S_N$ 与 $S_N$ 正交，
+\[
+ \frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2)
+ =\|S_N\|^2=\|f\|^2-\|f-S_N\|^2\le\|f\|^2,
+ \qquad \|f\|^2=\frac1\pi\int_{-\pi}^{\pi}|f|^2 .
+\]
+左侧为单调有界的部分和，让 $N\to\infty$ 即得。
+\end{lecturesolution}
+
 \lecturesection{15.1.4 Fourier 系数的例题}
 
 \begin{lectureproblem}{例题 15.1.1}{84}{95}
@@ -128,6 +204,110 @@ $c_k(f\sin x)=[c_{k-1}(f)-c_{k+1}(f)]/(2i)$。每一频率只取原级数相邻�
 a_n=-\frac1n\int_0^1 f'(x)G(nx)\dd x .
 \]
 因此 $|a_n|\le \|G\|_\infty\int_0^1|f'|/n$，平方后可求和。
+\end{lecturesolution}
+
+\lecturesection{15.2 Fejér 定理、Parseval 等式与逐项运算}
+
+\begin{lectureproblem}{命题 15.2.1}{91--93}{102--104}
+设 $f$ 是绝对可积的 $2\pi$ 周期函数，在 $x$ 有有限的两个单侧极限。证明其 Fourier 部分和的 Cesàro 平均趋于 $\tfrac12[f(x-)+f(x+)]$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\sigma_N=N^{-1}\sum_{j=0}^{N-1}S_j$。有限求和给出 $\sigma_N(x)=(2\pi)^{-1}\int_{-\pi}^{\pi} f(x-t)K_N(t)\dd t$，其中
+\[
+ K_N(t)=\frac1N\left|\sum_{j=0}^{N-1}e^{ijt}\right|^2
+       =\frac{\sin^2(Nt/2)}{N\sin^2(t/2)} .
+\]
+第一式展开时第 $n$ 个指数项的系数为 $1-|n|/N$（$|n|<N$），正是 Cesàro 平均的权重。因此 $K_N$ 偶、非负，且归一化总质量为 $1$。任取 $0<\delta<\pi$，在 $\delta\le|t|\le\pi$ 上，$K_N(t)\le[N\sin^2(\delta/2)]^{-1}$。令 $L=[f(x-)+f(x+)]/2$，由偶性把误差写成
+\[
+ \frac{1}{2\pi}\int_0^\pi [f(x-t)+f(x+t)-2L]K_N(t)\dd t .
+\]
+在 $0<t<\delta$ 由两个单侧极限使括号任意小；在 $\delta\le t\le\pi$，其绝对积分有限，乘核的上界后趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.2}{93}{104}
+设周期函数 $f$ 绝对可积，在 $x$ 连续或有第一类间断。若 Fourier 级数在 $x$ 处收敛，证明其和等于两个单侧极限的平均。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $S_j(x)\to s$，对其平均先把前有限项与余项分开。有限项的贡献除以 $N$ 后趋零，尾项与 $s$ 的距离可一致小于任意 $\varepsilon$，所以平均也趋于 $s$。由命题 15.2.1，$s=[f(x-)+f(x+)]/2$；连续时这就是 $f(x)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.3}{93}{104}
+证明连续的 $2\pi$ 周期函数由其 Fourier 系数唯一确定。
+\end{lectureproblem}
+\begin{lecturesolution}
+若两个函数的系数相同，差 $h$ 的全部系数为零。其 Fourier 部分和及 Cesàro 平均均恒零。在任意 $x$，命题 15.2.1 使 Cesàro 平均趋于连续函数的点值 $h(x)$，故 $h\equiv0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.4}{93--94}{104--105}
+证明连续 $2\pi$ 周期函数的 Fourier 部分和的 Cesàro 平均一致收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+连续周期函数在实轴上一致连续且有界。对给定 $\varepsilon>0$ 取 $0<\delta<\pi$ 使所有 $x$ 及 $|t|<\delta$ 都有 $|f(x-t)-f(x)|<\varepsilon/2$。利用 Fejér 核的总质量，在近处所得误差至多 $\varepsilon/2$；在 $\delta\le |t|\le\pi$ 处，用核的上界估得误差至多 $2\|f\|_\infty/[N\sin^2(\delta/2)]$。两界均与 $x$ 无关。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.5}{94--95}{105--106}
+证明平方可积实函数的 Parseval 等式。
+\end{lectureproblem}
+\begin{lecturesolution}
+先证三角多项式在均方范数下稠密。对有界 Riemann 可积函数，以阶梯函数作 $L^1$ 近似，并保持阶梯值有共同界，于是 $L^2$ 误差的平方可由常数倍的 $L^1$ 误差控制。对广义积分，先截去奇点邻域，使 $|f|^2$ 的尾部积分任意小；若采用 Lebesgue 积分，先截断函数，再用简单函数近似，并利用测度正则性将各示性集近似为有限个区间的并。这都归结为有界阶梯函数。将阶梯函数在各跳点及周期接缝的短区间上线性连接，保持有界，所得连续周期函数的均方误差可任意小。最后用命题 15.2.4 一致近似连续周期函数。
+
+由命题 15.1.6，$S_N$ 的误差至多为任意次数不超过 $N$ 的三角多项式的误差，故 $\|f-S_N\|\to0$。在命题 15.1.7 的正交恒等式中取极限，即得
+\[
+ \frac1\pi\int_{-\pi}^{\pi}|f|^2=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2).
+\]
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.6}{95}{106}
+证明三角函数系在平方可积函数空间中完备。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $f$ 与三角函数系各项均正交，则所有 Fourier 系数为零。由 Parseval 等式，$\int|f|^2=0$，即 $f=0$ 几乎处处。如果 $f$ 连续，任一点非零都会由连续性产生一段正的平方积分，故此时处处为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.7}{95}{106}
+设实函数 $f,g$ 平方可积，其 Fourier 系数分别为 $a_n,b_n$ 与 $\alpha_n,\beta_n$。证明对应的 Parseval 内积公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+分别对 $f+g$ 与 $f-g$ 使用 Parseval 等式，再相减除以 $4$，得
+\[
+ \frac1\pi\int_{-\pi}^{\pi} f g
+ =\frac{a_0\alpha_0}{2}+\sum_{n=1}^\infty(a_n\alpha_n+b_n\beta_n).
+\]
+由两组系数均平方可和，Cauchy--Schwarz 不等式保证右端级数绝对收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.8}{96}{107}
+设 $f$ 连续且 $2\pi$ 周期，除有限点外可导，$f'$ 可积且平方可积。证明 $f$ 的 Fourier 级数绝对且一致收敛于 $f$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $f'$ 应用命题 15.1.2 和 Bessel 不等式，有 $\sum_{n\ge1}n^2(a_n^2+b_n^2)<\infty$。由 Cauchy--Schwarz 不等式及 $\sum n^{-2}<\infty$，得到 $\sum_{n\ge1}(|a_n|+|b_n|)<\infty$。故级数绝对且一致收敛，其连续和函数与 $f$ 有同样的系数（命题 15.1.1）。由命题 15.2.3，和函数为 $f$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.9}{96--97}{107--108}
+设 $f$ 为可积且绝对可积的 $2\pi$ 周期函数。证明其 Fourier 级数可逐项在任意有限区间积分，由 $f-a_0/2$ 得到的周期原函数的 Fourier 级数一致收敛，并证明 $\sum_{n\ge1} b_n/n$ 收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $F(x)=\int_0^x(f(t)-a_0/2)\dd t$，它连续且周期。记 $G_N(u)=\sum_{n=1}^N\sin(nu)/n$。此核有与 $u,N$ 无关的界：将 $u$ 模 $2\pi$ 归到 $[-\pi,\pi]$（零点时核为零），先在 $n\le m=\max(1,\lfloor1/|u|\rfloor)$ 上用 $|\sin(nu)|/n\le |u|$，再在 $n>m$ 上用 Abel 分部求和及几何级数部分和的界 $1/|\sin(u/2)|$。尾段的界至多 $2/[(m+1)|\sin(u/2)|]$，也是常数阶。
+
+由系数公式，
+\[
+ H_N(x)=\sum_{n=1}^N\frac{a_n\sin(nx)-b_n\cos(nx)}{n}
+       =\frac1\pi\int_{-\pi}^{\pi} f(t)G_N(x-t)\dd t .
+\]
+因此算子 $f\mapsto H_N$ 从 $L^1$ 到一致范数有公共界。三角多项式在 $L^1$ 稠密：先作阶梯近似，平滑连接各分点及周期接缝，再用 Fejér 定理；广义积分的奇点邻域先截去。对固定三角多项式 $P$，$H_N[P]$ 在 $N$ 超过次数时固定。用公共界控制 $f-P$，可知 $H_N[f]$ 一致柯西。对 $P$ 有 $H_N[P](x)-H_N[P](0)=\int_0^x(P-a_0(P)/2)$；右侧在 $[-\pi,\pi]$ 的误差至多 $2\|f-P\|_1$，所以一致极限满足 $\lim_N[H_N(x)-H_N(0)]=F(x)$，再延拓到实轴。取两点相减给出逐项积分。又 $H_N(0)=-\sum_{n=1}^N b_n/n$ 收敛，把 $F$ 写成常数项加 $\lim_N H_N$；由命题 15.1.1，此即 $F$ 的 Fourier 展开。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 15.2.10}{97--98}{108--109}
+设 $f$ 连续且 $2\pi$ 周期，除有限点外可导，$f'$ 分段光滑。证明对 $f$ 的 Fourier 级数逐项求导后，级数在 $x$ 处的和是 $\tfrac12[f'(x-)+f'(x+)]$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由命题 15.1.2，逐项求导所得正是 $g=f'$ 的 Fourier 级数。设 $L=[g(x-)+g(x+)]/2$，Dirichlet 核的偶性和总积分给出其部分和与 $L$ 的差为
+\[
+ \frac{1}{2\pi}\int_0^\pi
+ \frac{g(x-t)+g(x+t)-2L}{\sin(t/2)}
+ \sin((N+\tfrac12)t)\dd t .
+\]
+分段光滑保证分子在 $t=0^+$ 为 $O(t)$，故商在零点附近有界，其他区间亦可积。写末因子为 $\sin(Nt)\cos(t/2)+\cos(Nt)\sin(t/2)$，对两项用 Riemann--Lebesgue 引理，差趋零。若 $g$ 在 $x$ 连续，该和为 $f'(x)$；在跳点则取左右极限的平均。
 \end{lecturesolution}
 
 \lecturesection{15.2.2 至 15.2.6 收敛与系数反演的例题}

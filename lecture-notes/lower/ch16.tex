@@ -1,5 +1,21 @@
 \chapter{无穷级数的应用}
 
+\lecturesection{16.1.1 无穷区间上的积分与极限交换}
+
+\begin{lectureproblem}{命题 16.1.1}{106--107}{117--118}
+设连续函数 $f_n$ 在 $[a,\infty)$ 上随 $n$ 单调趋于连续函数 $f$，这些函数的广义积分均收敛。证明 $\lim_n\int_a^\infty f_n=\int_a^\infty f$。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $f_n\downarrow f$，另一方向取负号。则 $0\le f_n-f\le f_1-f$，且 $\int_a^\infty(f_1-f)$ 收敛。给定 $\varepsilon>0$，先取 $R$ 使 $\int_R^\infty(f_1-f)<\varepsilon/2$。由 Dini 定理，$f_n\to f$ 在 $[a,R]$ 一致，故再取 $n$ 足够大使 $\int_a^R(f_n-f)<\varepsilon/2$。整个积分差小于 $\varepsilon$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 16.1.2}{107}{118}
+设 $f_n\to f$ 在 $[a,\infty)$ 上内闭一致，$f_n$ 局部可积，且 $\int_a^\infty f_n$ 对 $n$ 一致满足广义积分的柯西判据。证明 $\int_a^\infty f$ 存在，且可交换极限与该积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+在有限区间上一致收敛，故 $f$ 局部可积。任给 $\varepsilon>0$，取 $R$ 使任何 $v>u\ge R$ 上的 $|\int_u^v f_n|<\varepsilon$ 对所有 $n$ 成立。在固定的 $[u,v]$ 上令 $n\to\infty$，得 $|\int_u^v f|\le\varepsilon$，故广义积分存在。对两组在 $R$ 处截断的尾积分分别取 $v\to\infty$，界均不超过 $\varepsilon$。在 $[a,R]$ 上积分之差趋零，三项估计即得交换公式。
+\end{lecturesolution}
+
 \lecturesection{16.1.2 积分计算的例题}
 
 \begin{lectureproblem}{例题 16.1.1}{108--109}{119--120}
@@ -362,6 +378,52 @@ $\frac{x}{1-x}[(1-x^n)^{-1}-(1-x^{n+1})^{-1}]$。
 \end{lectureproblem}
 \begin{lecturesolution}
 写 $Q_{-1}=1,\ Q_n=\prod_{j=0}^n(1+x^{2^j})^{-1}$。第 $n$ 项恰为 $Q_{n-1}-Q_n$。每个乘积因子小于 $1/2$，所以 $Q_n\to0$，级数和为 $1$。
+\end{lecturesolution}
+
+\lecturesection{16.3.1 至 16.3.3 连续函数与阶跃函数的逼近}
+
+\begin{lectureproblem}{命题 16.3.1}{119--125}{130--136}
+证明闭区间上的连续函数可以用多项式一致逼近，要求写出 Bernstein 多项式误差估计。
+\end{lectureproblem}
+\begin{lecturesolution}
+仿射变换后设区间为 $[0,1]$。令 $p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}$，并置 $B_nf(x)=\sum_{k=0}^n p_{n,k}(x)f(k/n)$。二项式公式给出 $\sum p_{n,k}=1$；用 $k\binom nk=n\binom{n-1}{k-1}$ 及对应的 $k(k-1)$ 恒等式得到
+\[
+ \sum_{k=0}^n p_{n,k}(x)(k/n-x)^2=\frac{x(1-x)}n.
+\]
+给定 $\varepsilon>0$，取 $\delta>0$ 使 $|u-v|<\delta$ 时 $|f(u)-f(v)|<\varepsilon/2$。在 $|k/n-x|<\delta$ 的部分误差至多 $\varepsilon/2$；其余项的权重总和至多 $x(1-x)/(n\delta^2)$，故误差至多 $\varepsilon/2+2\|f\|_\infty/(4n\delta^2)$，一致趋于所需精度。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 16.3.2}{120}{131}
+证明连续的 $2\pi$ 周期函数可用三角多项式在实轴上一致逼近。
+\end{lectureproblem}
+\begin{lecturesolution}
+其 Fourier 部分和的 Cesàro 平均 $\sigma_N$ 是次数至多 $N-1$ 的三角多项式。由 Fejér 核估计，在 $|t|<\delta$ 的积分误差受全轴上一致连续性控制，而在 $|t|\ge\delta$ 的部分不超过 $2\|f\|_\infty/(N\sin^2(\delta/2))$，故 $\|\sigma_N-f\|_\infty\to0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 16.3.3}{122}{133}
+设 $f$ 连续且有紧支撑。若 $K_n\ge0$、$\int_{\mathbb R}K_n=1$，且每个 $\delta>0$ 都有 $\int_{|t|\ge\delta}K_n(t)\dd t\to0$，证明 $f*K_n$ 一致收敛于 $f$。
+\end{lectureproblem}
+\begin{lecturesolution}
+紧支撑连续函数有界且在实轴上一致连续。故对任意 $\varepsilon>0$ 可取 $\delta>0$，使所有 $x$ 和 $|t|<\delta$ 满足 $|f(x-t)-f(x)|<\varepsilon$。由归一化与非负性，
+\[
+ |(f*K_n)(x)-f(x)|\le \varepsilon+
+ 2\|f\|_\infty\int_{|t|\ge\delta}K_n(t)\dd t .
+\]
+右端与 $x$ 无关，取上极限，再令 $\varepsilon\downarrow0$ 即得。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 16.3.4}{125--126}{136--137}
+令 $Q_n(x)=(1-x^n)^{2^n}$。证明对 $0<\delta<1/2$，$Q_n$ 在 $[0,\delta]$ 一致趋于 $1$，在 $[1-\delta,1]$ 一致趋于 $0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $x\le\delta$，Bernoulli 不等式给 $0\le1-Q_n(x)\le2^nx^n\le(2\delta)^n$。对 $x\ge1-\delta$，由 $1-u\le e^{-u}$ 得 $0\le Q_n(x)\le e^{-(2(1-\delta))^n}$。前界的底数小于 $1$，后界中的底数大于 $1$，故均趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 16.3.5}{126}{137}
+令 $P_n(x)=Q_n((1-x)/2)$。证明对任意 $0<\delta<1$，$P_n$ 在 $\delta\le|x|\le1$ 上一致逼近单位阶跃函数。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $\eta=(1-\delta)/2\in(0,1/2)$。若 $x\in[\delta,1]$，则 $(1-x)/2\in[0,\eta]$；若 $x\in[-1,-\delta]$，则 $(1-x)/2\in[1-\eta,1]$。由命题 16.3.4，两侧分别一致趋于 $1$ 和 $0$。在跳点处 $P_n(0)=(1-2^{-n})^{2^n}\to e^{-1}$，这也解释了结论避开零点。
 \end{lecturesolution}
 
 \lecturesection{16.3.5 多项式逼近的应用}
