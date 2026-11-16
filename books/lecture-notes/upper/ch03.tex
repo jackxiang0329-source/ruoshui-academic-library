@@ -429,6 +429,236 @@ $\sum_{k=2}^n\sin(kx)/[k(k+\sin(kx))]$ 都构成 Cauchy 数列。
 由 Cauchy 准则有极限 $r$，连续性给出 $r=T(r)$。若 $s=T(s)$，则 $|s-r|\le q|s-r|$，故 $s=r$。令 $m\to\infty$ 还得到同样的误差上界。
 \end{lecturesolution}
 
+\lecturesection{3.4 柯西判据的定量与稀疏形式}
+
+\begin{lectureproblem}{以尾部直径控制误差（延伸）}{75--76}{92--93}
+对实数列定义 $D_N=\sup_{m,n\ge N}|x_m-x_n|$，允许无穷。证明收敛等价于 $D_N\to0$；若极限为 $L$，比较 $D_N$ 与 $E_N=\sup_{n\ge N}|x_n-L|$。
+\end{lectureproblem}
+\begin{lecturesolution}
+$D_N$ 非增。若数列收敛，三角不等式给 $D_N\le2E_N\to0$。反之 $D_N\to0$ 正是柯西条件，故有实极限。固定 $n\ge N$ 后令 $m\to\infty$，得 $|x_n-L|\le D_N$，故 $E_N\le D_N\le2E_N$。取首项 $1$、其余为零，$N=1$ 时达到左边的等号；取前两项 $1,-1$、其余为零，则达到右边的等号。
+\end{lecturesolution}
+
+\begin{lectureproblem}{只考察相邻分块的柯西准则（延伸）}{75--76}{92--93}
+取正整数递增列 $n_j\to\infty$，定义 $A_j=\sup_{n_j\le n\le n_{j+1}}|x_n-x_{n_j}|$。证明 $x_n$ 收敛当且仅当 $x_{n_j}$ 收敛且 $A_j\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+必要性由任一收敛列的子列收敛及尾部直径趋零得到。反之，若 $x_{n_j}\to L$，给定 $n\ge n_1$，取 $j$ 使 $n_j\le n<n_{j+1}$；当 $n\to\infty$ 时 $j\to\infty$。此时 $|x_n-L|\le A_j+|x_{n_j}-L|\to0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{可和的二进分块误差（延伸）}{76--77}{93--94}
+设 $A_j=\max_{2^j\le n\le2^{j+1}}|x_n-x_{2^j}|$（$j\ge0$）。若 $\sum_j A_j<\infty$，证明 $x_n$ 收敛并为第 $j$ 块上的误差给出统一界。
+\end{lectureproblem}
+\begin{lecturesolution}
+相邻块起点差的绝对值不超过 $A_j$，故若 $i>j$，则 $|x_{2^i}-x_{2^j}|\le\sum_{k=j}^{i-1}A_k$，由柯西判据块起点有极限 $L$。令 $i\to\infty$ 得起点误差不超过 $\sum_{k\ge j}A_k$。故在第 $j$ 块有 $|x_n-L|\le A_j+\sum_{k\ge j}A_k\le2\sum_{k\ge j}A_k$，右侧趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{倍数窗口误差趋零仍可能发散（延伸）}{77}{94}
+构造发散实数列，使得对每个固定 $\lambda>1$，都有 $\max_{n\le m\le\lambda n}|x_m-x_n|\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $x_n=\ln\ln(n+2)$，它趋于正无穷。若 $n\le m\le\lambda n$，有 $m+2\le\lambda(n+2)$，故
+\[
+ 0\le x_m-x_n
+ \le \ln\left(1+\frac{\ln\lambda}{\ln(n+2)}\right)\to0 .
+\]
+对同一窗口内所有 $m$ 都成立，故最大值也趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{任意预定的短窗口检验均不充分（延伸）}{75--77}{92--94}
+给定任意函数 $h:\mathbb N\to\mathbb N$。构造趋于正无穷的非减数列，使
+$\max_{n\le m\le n+h(n)}|x_m-x_n|\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $N_1=1$ 并递推选 $N_{j+1}> \max_{1\le n\le N_j}(n+h(n))$，同时令 $N_{j+1}>N_j$。令 $x_n=\sum_{i=1}^j1/i$ 于 $N_j\le n<N_{j+1}$。若 $n$ 在第 $j$ 块，则 $n+h(n)<N_{j+2}$，所以相应窗口至多跨入下一块，增量至多 $1/(j+1)$。当 $n$ 趋于无穷，块号也趋无穷，故满足所需性质，同时各块的数值由调和级数发散而趋无穷。
+\end{lecturesolution}
+
+\begin{lectureproblem}{跳步误差的幂次临界值（延伸）}{79--80}{96--97}
+给定 $\alpha>0$。若 $|x_{n+p}-x_n|\le C p/n^\alpha$ 对所有 $n,p\ge1$ 成立，判定哪些 $\alpha$ 能保证任意这样的数列收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $\alpha>1$，取 $p=1$ 后沿相邻项求和，得到 $|x_m-x_n|\le C\sum_{k=n}^{m-1}k^{-\alpha}$，尾和一致趋零。若 $0<\alpha\le1$，取 $x_n=\sum_{k=1}^n1/k$，有 $|x_{n+p}-x_n|\le p/n\le p/n^\alpha$，但 $x_n$ 发散。因此临界区间为 $\alpha>1$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{相邻差平方可和与非收敛（延伸）}{79--80}{96--97}
+证明 $\sum_n|x_{n+1}-x_n|^2<\infty$ 不保证收敛；若改为 $\sum_n n^{1+\delta}|x_{n+1}-x_n|^2<\infty$，其中 $\delta>0$，证明收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+调和部分和的相邻差为 $1/(n+1)$，故平方可和，而部分和发散。对第二条件，设 $A_n=\sum_{k\ge n}k^{1+\delta}|x_{k+1}-x_k|^2$。Cauchy 不等式给
+\[
+ |x_m-x_n|^2\le A_n\sum_{k\ge n}k^{-1-\delta}\qquad(m>n).
+\]
+右端趋零，故为柯西数列。若极限为 $L$，令 $m\to\infty$，还得到 $|x_n-L|=o(n^{-\delta/2})$，其中用到 $A_n\to0$ 与积分比较给出的 $O(n^{-\delta})$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{临界平方权仍可发散（延伸）}{79--80}{96--97}
+给出发散实数列，使 $\sum_n n|x_{n+1}-x_n|^2<\infty$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $x_2=0$，从 $n=2$ 起取 $x_{n+1}-x_n=1/(n\ln n)$，并任取 $x_1$。由积分比较，$\sum_{n\ge2}1/(n\ln n)$ 发散，而 $\sum_{n\ge2}1/[n(\ln n)^2]$ 收敛，因为相应积分以 $u=\ln x$ 换元后分别为 $\int u^{-1}\,\dd u$ 和 $\int u^{-2}\,\dd u$。故数列发散但满足平方权条件。
+\end{lecturesolution}
+
+\begin{lectureproblem}{以稀疏锚点逼近全列（延伸）}{75--76}{92--93}
+设存在严格递增列 $(n_j)$，使 $(x_{n_j})$ 收敛，且对每个 $\varepsilon>0$，从某项起每个 $x_n$ 都能与某个 $x_{n_j}$ 相距小于 $\varepsilon$，其中 $n_j\ge n$。证明全列收敛。若去掉 $n_j\ge n$，举出反例。
+\end{lectureproblem}
+\begin{lecturesolution}
+设子列极限为 $L$。给定 $\varepsilon>0$，当 $n$ 足够大，所有满足 $n_j\ge n$ 的子列项都有 $|x_{n_j}-L|<\varepsilon$，同时按题设可选一个使 $|x_n-x_{n_j}|<\varepsilon$，故 $|x_n-L|<2\varepsilon$。若去掉下标条件，取 $x_n=0$ 于偶数下标、$x_n=1$ 于奇数下标，再取子列下标 $1,2,4,6,\ldots$。子列收敛，且它包含每个可能的值，但全列不收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{收敛列的绝对可和子列差（延伸）}{75--76}{92--93}
+设 $x_n\to L$，给定正数列 $(\eta_j)$ 且 $\sum_j\eta_j<\infty$。选严格递增子列，使各相邻差满足 $|x_{n_{j+1}}-x_{n_j}|\le\eta_j$。仅有这样的子列能否保证原列收敛？
+\end{lectureproblem}
+\begin{lecturesolution}
+先令 $\eta_0=\eta_1$。依次选 $n_j>n_{j-1}$（$j=1$ 时只需 $n_1\ge1$），满足 $|x_{n_j}-L|\le\frac12\min(\eta_{j-1},\eta_j)$。收敛性保证可选，两相邻误差相加不超过 $\eta_j$。反过来，这种子列自己由差可和而收敛，但原列可以取 $x_n=(-1)^n$，其偶数下标子列相邻差恒为零，原列发散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{截断数列与尾部有界性（延伸）}{75}{92}
+记 $P_M(x)=\max(-M,\min(x,M))$。设 $(x_n)$ 有界，且对每个正整数 $M$，$(P_M(x_n))$ 都是柯西数列。证明 $(x_n)$ 是柯西数列。给出删去有界性的反例。
+\end{lectureproblem}
+\begin{lecturesolution}
+若全列有界，取整数 $M\ge\sup_n|x_n|$，则 $P_M(x_n)=x_n$，由题设即得。若不要求有界，取 $x_n=n$。对每个固定 $M$，截断列从第 $M$ 项起恒等于 $M$，所以是柯西数列，而 $(x_n)$ 本身并非柯西数列。
+\end{lecturesolution}
+
+\begin{lectureproblem}{加权望远镜尾项的高阶衰减（延伸）}{76--77}{93--94}
+若 $b_k=b+c/k+O(k^{-2})$，证明
+\[
+ \sum_{k>n}\frac{b_k}{k(k+1)}
+ =\frac{b}{n+1}+\frac{c}{2n^2}+O(n^{-3}).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+常数项的权重和恰为 $1/(n+1)$。一次修正项对应 $\sum_{k>n}1/[k^2(k+1)]$；其中 $1/[k^2(k+1)]=k^{-3}+O(k^{-4})$。由积分夹逼，$\sum_{k>n}k^{-3}=1/(2n^2)+O(n^{-3})$，而 $\sum_{k>n}k^{-4}=O(n^{-3})$。最后题设的 $O(k^{-2})$ 乘权后至多为 $O(k^{-4})$，将三部分相加得到结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{周期权减去均值后的尾项（延伸）}{76--77}{93--94}
+设实数列 $b_k$ 以正整数 $r$ 为周期，均值为 $\bar b$。证明 $(n+1)\sum_{k>n}b_k/[k(k+1)]=\bar b+O(n^{-1})$。
+\end{lectureproblem}
+\begin{lecturesolution}
+置 $c_k=b_k-\bar b$，每整周期之和为零，因此从 $n+1$ 起的任意部分和均被与 $n$ 无关的常数 $M$ 控制。令 $w_k=1/[k(k+1)]$，$A_k=\sum_{i=n+1}^k c_i$。分部求和给
+\[
+ \left|\sum_{k=n+1}^m c_kw_k\right|
+ \le M\left(w_m+\sum_{k=n+1}^{m-1}(w_k-w_{k+1})\right)=Mw_{n+1}.
+\]
+令 $m\to\infty$ 后乘 $n+1$ 即得误差 $O(n^{-1})$，均值项由权重望远镜求和得到。
+\end{lecturesolution}
+
+
+\lecturesection{3.4 Kepler 方程的误差与临界参数}
+
+以下记 $F_q(x)=x-q\sin x$。
+
+\begin{lectureproblem}{用方程残差直接控制根误差（延伸）}{80}{97}
+设 $0<q<1$，$F_q(r)=a$。证明对任意实数 $x$ 有
+\[
+ (1-q)|x-r|\le|F_q(x)-a|\le(1+q)|x-r|,
+\]
+并说明两个常数在统一估计中均为最优。
+\end{lectureproblem}
+\begin{lecturesolution}
+由于 $1-q\le F_q'(t)=1-q\cos t\le1+q$，中值定理给出两边界。取 $r=0$、$a=0$ 并令 $x\to0$，比值趋于 $F_q'(0)=1-q$，故左系数不可增大。取 $r=\pi$、$a=\pi$ 并令 $x\to\pi$，比值趋于 $1+q$，故右系数不可减小。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Kepler 根对两个参数的统一扰动界（延伸）}{80}{97}
+设 $q,q'\in[0,Q]$，$Q<1$，且 $F_q(r)=a$、$F_{q'}(r')=a'$。证明 $|r-r'|\le (|a-a'|+|q-q'|)/(1-Q)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+用 $F_q'$ 的下界 $1-Q$，有 $(1-Q)|r'-r|\le|F_q(r')-F_q(r)|$。而 $F_q(r')=a'+(q'-q)\sin r'$，代入后由 $|\sin r'|\le1$ 得结论。特别地，这一界对于 $a,a'$ 的任意实值都适用。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Kepler 根对右端的曲率（延伸）}{80}{97}
+固定 $0<q<1$，以 $r(a)$ 表示 $F_q(x)=a$ 的唯一根。求 $r'$、$r''$，并判断它在 $0<a<\pi$ 上的单调性和凹凸性。
+\end{lectureproblem}
+\begin{lecturesolution}
+$F_q'>0$ 且 $F_q(x)-x$ 有界，故 $F_q$ 是从实轴到实轴的严格递增双射。反函数定理及求导得
+\[
+ r'(a)=\frac{1}{1-q\cos r(a)},\qquad
+ r''(a)=-\frac{q\sin r(a)}{(1-q\cos r(a))^3}.
+\]
+又 $F_q(0)=0$、$F_q(\pi)=\pi$，所以在 $0<a<\pi$ 有 $0<r(a)<\pi$。此时一阶导数正、二阶导数负，故严格递增且严格凹。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Kepler 根的奇对称与周期平移（延伸）}{80}{97}
+证明 $r(-a)=-r(a)$ 和 $r(a+2\pi)=r(a)+2\pi$。再证明 $r(a)>a$ 于 $0<a<\pi$ 成立，且在 $[\pi,2\pi]$ 上反向。
+\end{lectureproblem}
+\begin{lecturesolution}
+$F_q$ 为奇函数，且 $F_q(x+2\pi)=F_q(x)+2\pi$，应用根的唯一性即得两个恒等式。$F_q$ 把 $[0,\pi]$ 与 $[\pi,2\pi]$ 分别单调映到自身。因此在第一段的内部 $r(a)-a=q\sin r(a)>0$，在第二段内部则小于零；第二段两个端点处等号成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{从两端夹住 Kepler 根的单调迭代（延伸）}{80}{97}
+设 $0<a<\pi/2$，$0<q<1$，且 $a+q\le\pi/2$。以 $a$ 和 $a+q$ 分别为初值作 $x_{n+1}=a+q\sin x_n$，证明两列分别递增、递减并趋于同一根，给出夹区间长度的上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+$T(x)=a+q\sin x$ 将 $[a,a+q]$ 映入自身，并在该区间上非减。两个端点的首次迭代分别不小于左端、不大于右端；由非减性递推得到两列单调且有序。每步把两列项之差至多乘 $q$，初始宽度为 $q$，故第 $n$ 次迭代后不超过 $q^{n+1}$（$n=0$ 对应初始值）。两列的极限相同，由连续性知为方程根；每一步都夹住它。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Kepler 迭代的小扰动与噪声上界（延伸）}{80}{97}
+设 $0<q<1$，计算值满足 $y_{n+1}=a+q\sin y_n+e_n$。证明 $e_n\to0$ 时 $y_n$ 趋于原方程根 $r$；若 $\limsup|e_n|\le\eta$，则 $\limsup|y_n-r|\le\eta/(1-q)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+置 $d_n=|y_n-r|$，则 $d_{n+1}\le qd_n+|e_n|$。给定 $\varepsilon>0$，选 $N$ 使 $n\ge N$ 时 $|e_n|\le\eta+\varepsilon$。迭代得
+\[
+ d_{N+k}\le q^k d_N+(\eta+\varepsilon)\sum_{j=0}^{k-1}q^j.
+\]
+先取上极限，再令 $\varepsilon\downarrow0$ 得上界。取 $\eta=0$ 时即得收敛到 $r$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Kepler 根在小偏心率时的二阶展开（延伸）}{80}{97}
+对固定实数 $a$，求 $q\downarrow0$ 时 $r(a,q)$ 至二阶的展开，并验证余项对所有实数 $a$ 一致。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\Delta=r-a$，由 $\Delta=q\sin(a+\Delta)$ 知 $|\Delta|\le q$。因正弦导数绝对值不超过 $1$，先得 $\Delta=q\sin a+O(q^2)$，常数不依赖 $a$。Taylor 公式及 $|\sin'' x|\le1$ 给
+$\sin(a+\Delta)=\sin a+\Delta\cos a+O(\Delta^2)$。代入前式即得
+\[
+ r=a+q\sin a+q^2\sin a\cos a+O(q^3),
+\]
+其中所有余项估计均对 $a$ 一致。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Kepler 根随偏心率变化的方向（延伸）}{80}{97}
+固定右端 $a$。求 $r(a,q)$ 在 $0<q<1$ 上关于 $q$ 的导数，并判定随 $q$ 增长的方向。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $1-q\cos r>0$ 可用隐函数定理，对 $r-q\sin r=a$ 求导得
+$\partial r/\partial q=\sin r/(1-q\cos r)$。由于 $F_q(k\pi)=k\pi$ 且严格递增，若 $a\in(k\pi,(k+1)\pi)$，则 $r$ 同处该区间，导数符号为 $(-1)^k$。故偶数 $k$ 的区间内严格随 $q$ 增长，奇数 $k$ 的区间内严格随 $q$ 减少；若 $a=k\pi$，根恒为 $a$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{临界偏心率下根和迭代仍然收敛（延伸）}{80}{97}
+令 $q=1$。证明对每个实数 $a$，方程 $x-\sin x=a$ 有唯一实根，且任意实初值作 $x_{n+1}=a+\sin x_n$ 均收敛到它。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $x<y$，$\int_x^y(1-\cos t)\,\dd t>0$，因为被积函数连续非负且在任一非退化区间上并非恒零。因此 $F_1$ 严格递增，又 $F_1(x)-x$ 有界，故存在唯一根 $r$。对 $x\ne r$，同理有
+$|\sin x-\sin r|\le\int_{\min(x,r)}^{\max(x,r)}|\cos t|\,\dd t<|x-r|$，
+所以 $d_n=|x_n-r|$ 非增，趋于某 $d\ge0$。若 $d>0$，从有界的 $(x_n)$ 中取子列趋于 $u$，则 $|u-r|=d$。连续性又给 $|\sin u-\sin r|=d$，与严格不等式矛盾，故 $d=0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{临界 Kepler 根在零点的立方根尺度（延伸）}{80}{97}
+令 $r(a)$ 满足 $r(a)-\sin r(a)=a$。证明 $a\to0$ 时 $r(a)\sim\sqrt[3]{6a}$，并说明任何大于 $1/3$ 的局部 Hölder 指数都不可能。
+\end{lectureproblem}
+\begin{lecturesolution}
+$F_1$ 严格递增、连续且过原点。给定 $\delta>0$，若 $|a|<F_1(\delta)$，由奇性和单调性有 $|r(a)|<\delta$，故 $r(a)\to0$。Taylor 公式给 $F_1(r)=r^3/6+O(r^5)$，所以非零 $a$ 对应的 $r$ 同号且 $6a/r^3\to1$，取实立方根即得等价式。若 $|r(a)|\le C|a|^\alpha$ 在零点邻域内成立且 $\alpha>1/3$，该等价式使比值趋于无穷，矛盾。
+\end{lecturesolution}
+
+\begin{lectureproblem}{临界 Kepler 反函数的统一局部连续模（延伸）}{80}{97}
+证明存在常数 $C$，使 $F_1^{-1}$ 对满足 $|a-b|\le1-2\sin(1/2)$ 的实数 $a,b$ 有 $|F_1^{-1}(a)-F_1^{-1}(b)|\le C|a-b|^{1/3}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $y>x$、$h=y-x$。当 $0<h\le1$，由正弦差公式得
+$F_1(y)-F_1(x)\ge h-2\sin(h/2)$。函数 $(h-2\sin(h/2))/h^3$ 在 $(0,1]$ 正且连续，并在 $0$ 有正极限 $1/24$，故有正下界 $c$。当 $h>1$，严格单调性及同一估计于 $[x,x+1]$ 给 $F_1(y)-F_1(x)>1-2\sin(1/2)$。于是题设保证根之差不超过 $1$；在该范围内 $ch^3\le |a-b|$，取 $C=c^{-1/3}$ 即可。
+\end{lecturesolution}
+
+\begin{lectureproblem}{超临界偏心率下的三个零点（延伸）}{80}{97}
+设 $1<q<\pi$。证明 $x-q\sin x=0$ 恰有三个实根，并判断以 $x\mapsto q\sin x$ 迭代时零根的局部稳定性。
+\end{lectureproblem}
+\begin{lecturesolution}
+正根满足 $x=q\sin x\le q<\pi$，所以只能在 $(0,\pi)$。函数 $\sin x/x$ 在该区间从 $1$ 严格减至 $0$，因为 $\sin x-x\cos x$ 从 $0$ 起以导数 $x\sin x>0$ 增加。故它恰在一个点取 $1/q$。再由奇性和零根，共三个。由于 $q\sin x/x\to q>1$，存在 $\lambda>1$ 和 $\delta>0$，使 $0<|x|<\delta$ 时 $|q\sin x|\ge\lambda |x|$。所以任意这样的非零初值若一直留在该邻域，模长会至少几何增长，矛盾；零根局部不稳定。
+\end{lecturesolution}
+
+\begin{lectureproblem}{临界 Kepler 方程的参数趋近估计（延伸）}{80}{97}
+设 $0<q<1$，$r_q$ 满足 $F_q(r_q)=a$，$r_1$ 满足 $F_1(r_1)=a$。证明 $q\uparrow1$ 时 $|r_q-r_1|=O((1-q)^{1/3})$，且估计对 $a\in\mathbb R$ 一致。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $F_1(r_q)=a-(1-q)\sin r_q$，得到 $|F_1(r_q)-F_1(r_1)|\le1-q$ 对 $a$ 一致。当 $q$ 充分接近 $1$，该上界不超过 $1-2\sin(1/2)$，可对 $F_1^{-1}$ 使用临界连续模，得 $|r_q-r_1|\le C(1-q)^{1/3}$。常数由 $F_1$ 在单位距离以下的统一三次下界给出。
+\end{lecturesolution}
+
 \lecturesection{3.5.1 有限子覆盖的假设}
 
 \begin{lectureproblem}{3.5.1 覆盖定理的反例}{81}{98}

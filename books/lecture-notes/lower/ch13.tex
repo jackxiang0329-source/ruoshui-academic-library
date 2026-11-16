@@ -537,7 +537,7 @@ $\int_n^\infty f= f(n)/2+\sum_{k>n} f(k)+O(n^{-p-1})$，整理即得。
 \end{lectureproblem}
 \begin{lecturesolution}
 因 $a_n\to0$，充分大的 $n$ 满足 $0<a_n<1$，故 $a_n^p\le a_n$。
-一般实数指数下，负底数的实数幂未必有定义。即使限定为有定义的整数幂也不能保证成立。例如 $p=2$，取 $a_n=(-1)^n/\sqrt n$，原级数收敛而 $\sum a_n^2=\sum 1/n$ 发散。若保留绝对收敛假设，则对 $\sum |a_n|^p$ 可沿用第一部分的比较。
+允许负项时，$a_n^p$ 对一般实数 $p$ 未必有实数定义。即使把 $p$ 限为任一固定整数 $p\ge2$，结论也可以失败。令 $s_k=k^{-1/p}$，第 $k$ 个三项块取 $s_k,s_k,-2s_k$。原级数在块末的部分和为零，块中的部分和绝对值至多 $2s_k\to0$，故收敛。取 $p$ 次幂后每块的和为 $[2+(-2)^p]/k$，系数非零，故块末的部分和发散。对任意实数 $p>1$，若考察定义良好的 $\sum |a_n|^p$，取 $a_n=(-1)^n n^{-1/p}$ 同样给出反例。若保留绝对收敛假设，则从某项起 $|a_n|^p\le|a_n|$，故 $\sum|a_n|^p$ 收敛。
 \end{lecturesolution}
 
 \begin{lectureproblem}{13.2.5 第 8 题}{18}{29}
@@ -630,6 +630,251 @@ Taylor 展开给出 $\sin x/x=1-x^2/6+O(x^4)$，进而
 =\frac13+O(x^2).
 \]
 于是 $(a_{n+1}^{-2}-a_n^{-2})\to1/3$。对 $a_n^{-2}$ 与 $n$ 使用 Stolz 定理得 $a_n^{-2}/n\to1/3$，即 $a_n\sim\sqrt{3/n}$。固定实数 $p$ 时，$a_n^p\sim3^{p/2}n^{-p/2}$，由 $p$ 级数判别，恰在 $p>2$ 时收敛。
+\end{lecturesolution}
+
+\lecturesection{13.2 正项级数的分块与凝聚界}
+
+\begin{lectureproblem}{任意整数底的凝聚余和（延伸）}{9--11}{20--22}
+设 $a_n\ge0$ 非增，整数 $b\ge2$。以 $C_J=\sum_{j\ge J}b^ja_{b^j}$ 表示凝聚余和。证明
+\[
+ \frac{b-1}{b}C_{J+1}\le\sum_{n\ge b^J}a_n\le(b-1)C_J.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+第 $j$ 块 $b^j\le n<b^{j+1}$ 有 $(b-1)b^j$ 项，单项介于 $a_{b^{j+1}}$ 和 $a_{b^j}$ 之间。对每块求和再累加，左界为 $(b-1)\sum_{j\ge J}b^ja_{b^{j+1}}=(b-1)C_{J+1}/b$。先对有限块证明后再取单调极限，故两边暂取扩充实数也成立。由有限首项不影响敛散可推出原级数和凝聚级数同敛散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非等比端点的凝聚判别（延伸）}{9--11}{20--22}
+设 $a_n\ge0$ 非增，$m_0<m_1<\cdots$ 是正整数，$\ell_j=m_{j+1}-m_j$。若 $\ell_j\le C\ell_{j-1}$ 对 $j\ge1$ 成立，证明 $\sum_j\ell_j a_{m_j}$ 与 $\sum_n a_n$ 同敛散。
+\end{lectureproblem}
+\begin{lecturesolution}
+第 $j$ 块之和至多 $\ell_j a_{m_j}$，所以凝聚级数收敛推出原级数收敛。反向在第 $j-1$ 块有 $a_n\ge a_{m_j}$，从而
+$\ell_j a_{m_j}\le C\ell_{j-1}a_{m_j}\le C\sum_{n=m_{j-1}}^{m_j-1}a_n$。求和即可估计凝聚级数的尾部，$\ell_0a_{m_0}$ 只是一个有限项。
+\end{lecturesolution}
+
+\begin{lectureproblem}{块长相对块首下标无界时的凝聚反例（延伸）}{9--11}{20--22}
+设 $m_j,\ell_j$ 如上。若 $\ell_j/m_j$ 无界，构造非增非负且可和的 $a_n$，使 $\sum_j\ell_j a_{m_j}$ 发散。
+\end{lectureproblem}
+\begin{lecturesolution}
+因每个有限下标处比值有限，可取严格递增 $j_k$ 使 $\ell_{j_k}/m_{j_k}\ge2^k$。定义
+$a_n=\sum_{k\ge1}2^{-k}m_{j_k}^{-1}\mathbf1_{\{n\le m_{j_k}\}}$。各项非负且关于 $n$ 非增。对每个 $k$，相应阶跃列的总和为 $2^{-k}$，非负项交换求和得 $\sum_n a_n=1$。但 $\ell_{j_k}a_{m_{j_k}}\ge 2^{-k}\ell_{j_k}/m_{j_k}\ge1$，所以凝聚级数发散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非增可和数列的通项余量界（延伸）}{17--19}{28--30}
+设 $a_n\ge0$ 非增且 $\sum_n a_n<\infty$。证明
+$n a_n\le2\sum_{k=\lfloor n/2\rfloor+1}^{n}a_k$，从而 $n a_n\to0$。证明反向不成立。
+\end{lectureproblem}
+\begin{lecturesolution}
+右侧的和至少包含 $n/2$ 个不小于 $a_n$ 的项，乘 $2$ 即得。因为 $\lfloor n/2\rfloor\to\infty$，右侧由收敛级数的尾量控制，故趋零。反向取 $a_n=1/[(n+1)\ln(n+1)]$。它非增且 $n a_n\to0$，但其连续推广的积分以 $u=\ln(x+1)$ 换元发散，故级数发散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{块平均可控时的非单调凝聚（延伸）}{9--11}{20--22}
+令 $a_n\ge0$，设存在 $c,C>0$，使每个二进块 $2^j\le n<2^{j+1}$ 内都有 $ca_{2^j}\le a_n\le Ca_{2^j}$。证明即使 $(a_n)$ 不单调，仍可使用二进凝聚判别。
+\end{lectureproblem}
+\begin{lecturesolution}
+对第 $j$ 块的 $2^j$ 项求和，从而
+$c\,2^j a_{2^j}\le\sum_{n=2^j}^{2^{j+1}-1}a_n\le C\,2^j a_{2^j}$。非负项的原部分和可用块末部分和判断是否有界。因此同凝聚级数的有限和比较可得同敛散。上下估计分别需要两个方向的逐项可比性。
+\end{lecturesolution}
+
+\begin{lectureproblem}{去掉单调性后的双向凝聚反例（延伸）}{9--11}{20--22}
+对任意正项级数，二进凝聚与原级数可能不同敛散。构造两个方向的例子，均要求 $a_n\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+第一例取 $a_n=1/n$ 于 $n=2^j$，其余取 $1/n^2$。原级数收敛，因为二进点的和是几何级数，而其余点由平方倒数控制。凝聚项恒为 $1$。第二例取 $a_n=1/n^2$ 于 $n=2^j$，其余取 $1/n$。因二进点的调和子和有限，删去这部分后的调和和仍发散，故原级数发散；凝聚项为 $2^{-j}$，可和。两个数列都由 $1/n$ 控制，故趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二进块和具有几何比时的总尾量（延伸）}{9--11}{20--22}
+设 $a_n>0$，$B_j=\sum_{n=2^j}^{2^{j+1}-1}a_n$，且 $B_{j+1}/B_j\to q$，其中 $0\le q<1$。证明 $\sum_{n\ge2^J}a_n\sim B_J/(1-q)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+选 $q<r<1$。从足够大的 $J$ 起，$B_{J+k}/B_J\le r^k$ 对所有 $k\ge0$ 成立，故级数收敛。对每个固定 $k$，该比值由 $k$ 个相邻比相乘，趋于 $q^k$，其中 $k=0$ 时为 $1$。先对固定 $K$ 求和，再以 $\sum_{k>K}r^k$ 对余项一致估计，得到 $\sum_{k\ge0}B_{J+k}/B_J\to1/(1-q)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{按二进块判断对数尺度增长（延伸）}{9--11}{20--22}
+设 $a_n\ge0$ 且二进块和 $B_j=\sum_{n=2^j}^{2^{j+1}-1}a_n$ 趋于有限值 $L$。证明 $(\sum_{n\le N}a_n)/\ln N\to L/\ln2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $J$ 满足 $2^J\le N<2^{J+1}$。由非负性，前 $N$ 项和介于 $\sum_{j<J}B_j$ 与 $\sum_{j\le J}B_j$。除以 $J$，两边由 Cesàro 平均收敛到 $L$。另一方面 $\ln N/J$ 介于 $\ln2$ 与 $(1+1/J)\ln2$ 之间，故商趋所需极限。$L=0$ 时同一夹逼有效。
+\end{lecturesolution}
+
+\begin{lectureproblem}{子节点总重与收敛阈值（延伸）}{18}{29}
+设 $b\ge2$ 是整数，$(a_n)$ 的各项非负且 $a_1>0$。第 $0$ 层只含下标 $1$，每个下标 $n$ 的 $b$ 个子节点编号为 $bn-b+2,\ldots,bn+1$。若在第 $j$ 层每个节点的子节点权和等于 $r_j a_n$，判定 $\sum_n a_n$ 的敛散。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $n=1,2,\ldots$ 依次变化时，子节点的编号块互不相交且连续覆盖 $2,3,\ldots$。每个非根节点有唯一且编号更小的父节点，所以由反复退到父节点可知每个正整数都恰在一层。令 $B_j$ 为第 $j$ 层的权和，逐项相加得 $B_0=a_1$、$B_{j+1}=r_jB_j$，故
+\[
+ \sum_{n\ge1}a_n=a_1\sum_{j\ge0}\prod_{i=0}^{j-1}r_i ,
+\]
+空积为 $1$。因项非负，等式允许正无穷。这给出充要条件，例如 $r_j$ 为固定非负常数 $r$ 时恰在 $r<1$ 收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{树状正项级数临界乘积的判别（延伸）}{18}{29}
+设二进层和 $B_j>0$ 满足 $B_{j+1}/B_j=1-\alpha/(j+1)+O((j+1)^{-1-\eta})$，其中 $\eta>0$。求原正项级数的敛散阈值。
+\end{lectureproblem}
+\begin{lecturesolution}
+取对数并用 $\ln(1+t)=t+O(t^2)$ 得
+$\ln(B_{j+1}/B_j)=-\alpha/(j+1)+O((j+1)^{-1-\min(1,\eta)})$。自固定下标起求和，余项绝对可和；又调和和减对数有极限，故 $\ln B_j+\alpha\ln(j+1)$ 有有限极限，$B_j\sim C(j+1)^{-\alpha}$（$C>0$）。由正项级数可任意按层分组，故原级数在且仅在 $\alpha>1$ 时收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{按等比分块的根值判别（延伸）}{8--11}{19--22}
+设 $a_n>0$，块和 $B_j=\sum_{n=b^j}^{b^{j+1}-1}a_n$，其中 $b\ge2$ 为整数。证明 $\limsup_n a_n^{1/n}=\limsup_j M_j$，其中 $M_j=\max_{b^j\le n<b^{j+1}}a_n^{1/n}$。若 $\limsup_j M_j<1$，给出块和的几何上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+每个正整数在且仅在一个块，而所有晚块的并恰为原列的一个尾部，所以两者有相同上极限。若选 $\limsup_j M_j<r<1$，充分大 $j$ 后有 $a_n\le r^n$ 于整块，从而
+$B_j\le r^{b^j}/(1-r)$。特别地，因 $b^j\ge j$，这些块和可由可和的几何列控制，且给出更快的直接块界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{次指数项的块尾量（延伸）}{17--18}{28--29}
+证明对 $c>0$，
+\[
+ \sum_{n>N}e^{-c\sqrt n}\sim \frac{2}{c}\sqrt N\,e^{-c\sqrt N}.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+$f(x)=e^{-c\sqrt x}$ 为下降函数，余和夹在 $\int_{N+1}^\infty f$ 与 $\int_N^\infty f$ 之间。用 $u=\sqrt x$ 后积分为
+$2e^{-c\sqrt N}(\sqrt N/c+1/c^2)$，由分部积分得到。两个边界相差至多 $f(N)$，与积分之比为 $O(N^{-1/2})$，故得等价式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{相邻块信息与块内通项的区别（延伸）}{18--19}{29--30}
+构造收敛的严格正项级数，使二进块和 $B_j$ 精确等于 $2^{-j}$，但 $n a_n$ 的上极限为 $1$，下极限为 $0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $a_1=1$。在第 $j\ge1$ 块，把 $2^{-2j}$ 平均分给除首项外的 $2^j-1$ 个下标，再令 $a_{2^j}=2^{-j}-2^{-2j}>0$。块和如题，故总和有限。在首项下标上 $n a_n=1-2^{-j}\to1$，其余下标满足 $0<n a_n<2^{j+1}2^{-2j}/(2^j-1)\to0$。这两个部分覆盖所有大下标，故上下极限如所求。
+\end{lecturesolution}
+
+
+\lecturesection{13.2 正项级数的临界比较与精确余项}
+
+\begin{lectureproblem}{加权相邻比的收敛与发散判据（延伸）}{8--9}{19--20}
+设 $a_n,p_n>0$，令 $K_n=p_na_n/a_{n+1}-p_{n+1}$。证明 $K_n$ 最终有正常数下界时 $\sum a_n$ 收敛；若 $K_n$ 最终非正且 $\sum1/p_n$ 发散，则 $\sum a_n$ 发散。
+\end{lectureproblem}
+\begin{lecturesolution}
+恒等式 $p_na_n-p_{n+1}a_{n+1}=K_na_{n+1}$。若 $K_n\ge c>0$ 于 $n\ge N$ 成立，求和得 $c\sum_{n=N}^M a_{n+1}\le p_Na_N-p_{M+1}a_{M+1}\le p_Na_N$，故收敛。若 $K_n\le0$ 于 $n\ge N$ 成立，$p_na_n$ 从 $N$ 起非减，故 $a_n\ge p_Na_N/p_n$。此时由比较判别知发散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{用精确余和刻画加权判别的存在性（延伸）}{8--9}{19--20}
+设 $a_n>0$。证明 $\sum a_n$ 收敛当且仅当存在 $p_n>0$，使 $p_na_n/a_{n+1}-p_{n+1}=1$ 对所有 $n\ge1$ 成立。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $\sum a_n$ 收敛，令 $p_n=(\sum_{k>n}a_k)/a_n$，则 $p_na_n-p_{n+1}a_{n+1}=a_{n+1}$，故所求成立。反向将给定等式乘以 $a_{n+1}$ 以后，从 $n=1$ 求和至 $M$，得 $\sum_{n=2}^{M+1}a_n=p_1a_1-p_{M+1}a_{M+1}<p_1a_1$。由非负性，级数必收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{相邻对数比误差的可和判别（延伸）}{8--9}{19--20}
+设 $a_n,b_n>0$，且
+\[
+ \sum_n\left|\ln\frac{a_n}{a_{n+1}}-\ln\frac{b_n}{b_{n+1}}\right|<\infty .
+\]
+证明 $a_n/b_n\to C>0$，并给出该比值相对极限的误差界。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $u_n=\ln(a_n/b_n)$，则题设即 $\sum|u_n-u_{n+1}|<\infty$，故 $u_n\to U\in\mathbb R$。设 $E_n=\sum_{k\ge n}|u_k-u_{k+1}|$，望远镜求和给 $|u_n-U|\le E_n$。取 $C=e^U$，有 $e^{-E_n}\le a_n/(C b_n)\le e^{E_n}$。由于 $E_n\to0$，结论成立；特别地两级数同敛散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{相邻比二阶展开给出通项校正（延伸）}{8--9}{19--20}
+若 $a_n>0$ 且
+\[
+ a_n/a_{n+1}=1+\mu/n+\nu/n^2+O(n^{-2-\eta}),\qquad\eta>0,
+\]
+求 $a_n$ 的首个相对校正项。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $\theta=\min(\eta,1)$，令 $v_n=n^\mu a_n$。用 Taylor 公式得
+\[
+ \ln(v_n/v_{n+1})
+ =\frac{\nu-\mu(\mu-1)/2}{n^2}+O(n^{-2-\theta}).
+\]
+这里从 $\ln(a_n/a_{n+1})$ 减去 $\mu\ln(1+1/n)$，一次项相消。对数差可和，故 $v_n\to C>0$。设 $D=\nu-\mu(\mu-1)/2$，把上式从 $n$ 求和至无穷，并用 $\sum_{k\ge n}k^{-2}=1/n+O(n^{-2})$，得 $\ln(v_n/C)=D/n+O(n^{-1-\theta})$。取指数即 $a_n=C n^{-\mu}(1+D/n+O(n^{-1-\theta}))$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{多层对数临界表的有限深度公式（延伸）}{8--10}{19--21}
+固定整数 $m\ge1$，令 $L_0(x)=x$、$L_{j+1}(x)=\ln L_j(x)$，只取使各项均大于 $1$ 的 $x$。判定
+\[
+ \sum_{n\ge N}\frac{1}{L_0(n)\cdots L_{m-1}(n)L_m(n)^p}
+\]
+的敛散，其中 $p\in\mathbb R$。
+\end{lectureproblem}
+\begin{lecturesolution}
+连续被积函数为 $L_m'(x)L_m(x)^{-p}$。其对数导数等于
+$-\sum_{j=0}^{m-1}L_j'(x)/L_j(x)-p L_m'(x)/L_m(x)$。和中 $j=0$ 项为 $-1/x$，最后一项为 $o(1/x)$，所以最终递减。用 $u=L_m(x)$ 换元，广义积分化为 $\int u^{-p}\,\dd u$。由积分判别，恰在 $p>1$ 时收敛；有限起始项不改变结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{多层对数模型的余和与边界增长（延伸）}{9--10}{20--21}
+仍取 $b_n=L_m'(n)L_m(n)^{-p}$。当 $p>1$ 时求 $\sum_{n>N}b_n$ 的等价量，当 $p\le1$ 时求前缀和的发散主项。
+\end{lectureproblem}
+\begin{lecturesolution}
+连续推广最终递减，所以收敛时尾和介于从 $N+1$ 与从 $N$ 起的两条积分尾之间。换元得从 $N$ 起的积分为 $L_m(N)^{1-p}/(p-1)$；由于 $L_m(N+1)/L_m(N)\to1$，两条积分尾等价。发散时，从固定下标起的前缀和与对应积分之差有界，由单调矩形夹逼即可得到。若 $p<1$，积分主项是 $L_m(N)^{1-p}/(1-p)$；若 $p=1$，主项是 $\ln L_m(N)$。二者均趋无穷，故有界差不影响等价式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{有限层相邻比临界量的统一比较（延伸）}{8--9}{19--20}
+沿用迭代对数 $L_j$，令 $P_j(x)=\prod_{i=0}^j L_i(x)$。设 $m\ge1$ 且 $a_n>0$，记
+\[
+ D_n=P_m(n)\left(\frac{a_n}{a_{n+1}}-1-\sum_{j=0}^{m-1}\frac{1}{P_j(n)}\right).
+\]
+证明 $\liminf D_n>1$ 时收敛，$\limsup D_n<1$ 时发散。
+\end{lectureproblem}
+\begin{lecturesolution}
+比较项取 $b_n=1/[P_{m-1}(n)L_m(n)^p]$。记 $H(x)=\ln(P_{m-1}(x)L_m(x)^p)$，则
+$H'(x)=\sum_{j=0}^{m-1}P_j(x)^{-1}+pP_m(x)^{-1}$。各 $L_j$ 最终大于 $1$，且 $P_j'/P_j=\sum_{i=0}^j1/P_i=O(1/x)$，故 $H''=O(x^{-2})$。用中值估计和指数展开，$b_n/b_{n+1}=1+H'(n)+O(n^{-2})$。固定 $m$ 时 $P_m(n)/n^2\to0$（每个 $L_j$（$j\ge1$）至多为 $\ln n$），所以比较项的 $D_n\to p$。若下极限大于 $1$，选 $p$ 严格介于两者，则 $a_n/a_{n+1}\ge b_n/b_{n+1}$ 最终成立，故 $a_n/b_n$ 最终非增，收敛由比较得出。若上极限小于 $1$，选其与 $1$ 之间的 $p$，不等式反向，$a_n/b_n$ 最终非减且有正下界，由模型发散推出结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{相邻比误差给出的发散主项（延伸）}{17--19}{28--30}
+设 $a_n>0$ 且 $a_n/a_{n+1}=1+\mu/n+O(n^{-1-\eta})$，其中 $\eta>0$，$\mu\le1$。精确到首项估计 $\sum_{n\le N}a_n$。
+\end{lectureproblem}
+\begin{lecturesolution}
+归一化 $v_n=n^\mu a_n$，取对数得 $\ln(v_n/v_{n+1})=O(n^{-1-\min(\eta,1)})$，所以 $v_n\to C>0$。若 $\mu<1$，由 Stolz 定理，$\sum_{n\le N}n^{-\mu}/N^{1-\mu}\to 1/(1-\mu)$：分母差由中值定理等价于 $(1-\mu)N^{-\mu}$，分子差为 $(N+1)^{-\mu}\sim N^{-\mu}$。若 $\mu=1$，用积分比较得调和和等价于 $\ln N$。将 $a_n\sim Cn^{-\mu}$ 的相对误差在充分晚的前缀上夹逼，有限前缀除以发散量趋零，故所得主项分别为 $CN^{1-\mu}/(1-\mu)$ 和 $C\ln N$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{由方程迭代得到临界对数校正（延伸）}{19}{30}
+设 $0<a_1<\pi/2$ 且 $a_{n+1}=\sin a_n$。证明存在常数 $C$，使
+\[
+ a_n^{-2}=\frac n3+\frac15\ln n+C+o(1).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+由原题的收敛分析知 $b_n=a_n^{-2}\sim n/3$。从 $\sin x/x=1-x^2/6+x^4/120+O(x^6)$ 得
+$(\sin x/x)^{-2}=1+x^2/3+x^4/15+O(x^6)$，故 $b_{n+1}-b_n=1/3+1/(15b_n)+O(b_n^{-2})$。先利用 $1/b_n=O(1/n)$ 求和，得 $b_n=n/3+O(\ln n)$，代回则 $1/b_n=3/n+O((\ln n)/n^2)$。因此
+\[
+ b_{n+1}-b_n-\frac13-\frac1{5n}
+ =O((\ln n)/n^2).
+\]
+右端绝对可和，故 $b_n-n/3$ 减去相应调和和的 $1/5$ 倍后有有限极限。调和和与 $\ln n$ 之差有极限，再吸收到 $C$ 中即得所求。
+\end{lecturesolution}
+
+\begin{lectureproblem}{正弦递推的临界平方部分和（延伸）}{19}{30}
+设 $a_n$ 同上。证明 $\sum_{k=1}^N a_k^2-3\ln N$ 有有限极限。
+\end{lectureproblem}
+\begin{lecturesolution}
+由上题，$a_k^{-2}=k/3+O(\ln k)$，且与 $k/3$ 的比趋于 $1$。取倒数得 $a_k^2=3/k+O((\ln k)/k^2)$，因此 $\sum(a_k^2-3/k)$ 绝对收敛。再由 $H_N-\ln N$ 有有限极限，可得结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{原项同阶与余和同阶的不可逆性（延伸）}{17--18}{28--29}
+构造两个收敛的严格正项级数，使它们的余和之比趋于 $1$，但通项之比不存在极限。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $b_n=n^{-2}$，$a_n=(1+\frac12(-1)^n)b_n$。两列严格为正且可和。由交错级数尾估计，
+$|\sum_{k>N}(a_k-b_k)|\le 1/[2(N+1)^2]$。另一方面 $\sum_{k>N}b_k\ge\int_{N+1}^\infty x^{-2}\,\dd x=1/(N+1)$。除以后一余和，差的相对值至多 $1/[2(N+1)]\to0$。但通项比的两个奇偶子列分别恒为 $1/2$ 和 $3/2$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{发散前缀同阶的不可逆性（延伸）}{17--18}{28--29}
+构造两个发散的非增正项级数，使部分和之比趋于 $1$，但通项比沿两个子列趋于不同值。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $b_n=1/n$。当 $2^j\le n<2^{j+1}$ 时令 $a_n=(\ln2)2^{-j}$。它非增且每个二进块的和恰为 $\ln2$，故由块和夹逼 $\sum_{n\le N}a_n=\ln N+O(1)$，与调和部分和等价。但 $a_{2^j}/b_{2^j}=\ln2$，而 $a_{2^{j+1}-1}/b_{2^{j+1}-1}=(2-2^{-j})\ln2\to 2\ln2$。因此通项比不收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{将收敛级数的余和当作积分分割（延伸）}{19}{30}
+设 $a_n>0$、$\sum a_n<\infty$，$R_n=\sum_{k>n}a_k$。若 $a_n/R_{n-1}\to0$，证明对任意固定 $p>0$，
+\[
+ \sum_{k>n}\frac{a_k}{R_{k-1}^{1-p}}\sim \frac{R_n^p}{p}.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $t_k=a_k/R_{k-1}$。则
+\[
+ \frac{R_{k-1}^p-R_k^p}{a_kR_{k-1}^{p-1}}
+ =\frac{1-(1-t_k)^p}{t_k}\longrightarrow p.
+\]
+对充分大的 $k$，该比介于 $p-\varepsilon$ 与 $p+\varepsilon$（取 $0<\varepsilon<p$）。从 $k=n+1$ 起先作有限求和，分子差之和望远镜相消；再令上限趋于无穷，因 $R_k\to0$，分子总和为 $R_n^p$。故目标余和介于 $R_n^p/(p+\varepsilon)$ 和 $R_n^p/(p-\varepsilon)$。令 $\varepsilon\downarrow0$ 即得。
 \end{lecturesolution}
 
 \lecturesection{13.3.1 绝对收敛与柯西准则}
