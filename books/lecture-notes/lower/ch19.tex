@@ -189,9 +189,11 @@ $|f(x,y)-f(0,0)|\le M|x|+|f_y(0,0)|\,|y|+o(|y|)=O(r)$。
 \lecturesection{19.2.1 全微分给出的切平面与高阶微分}
 
 \begin{lectureproblem}{19.2.1 切平面和相切误差}{171}{182}
-设 $f$ 在 $p=(a,b)$ 可微。写出 $z=f(x,y)$ 在对应点的切平面，证明曲面点到该平面的距离为 $o(\|(x,y)-p\|)$，并说明平面的唯一性。
+设 $f$ 在 $p=(a,b)$ 可微。先求图像曲面 $z=f(x,y)$ 在固定 $y=b$ 与固定 $x=a$ 两个截面中的切向量，再写出相应切平面，证明曲面点到平面的距离为 $o(\|(x,y)-p\|)$，并说明平面的唯一性。
 \end{lectureproblem}
 \begin{lecturesolution}
+在固定 $y=b$ 的截面，用 $s\mapsto(a+s,b,f(a+s,b))$ 作参数化，导数为 $(1,0,f_x(p))$。在固定 $x=a$ 的截面，参数化 $s\mapsto(a,b+s,f(a,b+s))$ 给出 $(0,1,f_y(p))$。由固定的坐标可直接核对：沿 $x$ 的截线用 $f_x$，沿 $y$ 的截线用 $f_y$。公开转录所标出的两处分量对调，可用 $f(x,y)=x+2y$ 检出。两切向量张成过曲面点的平面。
+ 
 由可微性，令 $h=(x-a,y-b)$，有 $f(p+h)-f(p)=\nabla f(p)\cdot h+r(h)$，其中 $r(h)=o(\|h\|)$。过 $(p,f(p))$ 的平面 $z-f(p)=\nabla f(p)\cdot h$ 的法向为 $(f_x(p),f_y(p),-1)$，故距离为 $|r(h)|/\sqrt{1+\|\nabla f(p)\|^2}$，符合要求。若另一平面的非零法向为 $(A,B,C)$，其距离条件分别沿 $h=(t,0),(0,t)$ 给出 $A+Cf_x(p)=B+Cf_y(p)=0$。若 $C=0$，三者全零，矛盾。故其法向与给出的法向平行，两平面重合。
 \end{lecturesolution}
 
@@ -1118,14 +1120,24 @@ $u$ 沿水平、竖直截面连续且无零点，故符号可沿两段折线传�
 \end{lecturesolution}
 
 \begin{lectureproblem}{19.5.2 第 8 题}{187}{198}
-推导非零因子之积及商的相对误差的一阶估计。
+设若干实值可微因子在给定点均非零，并在自变量有微小扰动时计算它们的相对误差。分别用一阶展开和对数微分，说明积的带符号相对误差如何相加。再说明同时有分母因子时怎样处理符号及误差上界。
 \end{lectureproblem}
 \begin{lecturesolution}
-若各因子的带符号相对误差为 $\delta_i$，积的相对误差是 $\prod_i(1+\delta_i)-1=\sum_i\delta_i+O(\max_i|\delta_i|^2)$。若各因子可微，也可从 $\mathrm d\ln|f_i|=\mathrm df_i/f_i$ 求得同一一阶项。对于分式 $\prod_i f_i/\prod_j g_j$，对数微分给
+在基点 $p$ 记 $\delta_i=[f_i(p+h)-f_i(p)]/f_i(p)$，分母因子的对应量记为 $\eta_j$。由于各因子在 $p$ 可微且非零，这些量均为 $O(\|h\|)$。令 $\varepsilon=\max_{i,j}(|\delta_i|,|\eta_j|)$。只讨论有限多个因子，且 $h$ 够小时分母因子保持非零。
+ 
+对积 $P=\prod_i f_i$，准确的相对误差为 $\prod_i(1+\delta_i)-1$。展开有限乘积，一次项是 $\sum_i\delta_i$，其余均至少含两个误差因子，故为 $O(\varepsilon^2)$。若 $F=P/\prod_jg_j$，则
 \[
- \frac{\mathrm dF}{F}=\sum_i\frac{\mathrm df_i}{f_i}-\sum_j\frac{\mathrm dg_j}{g_j}.
+ \frac{F(p+h)-F(p)}{F(p)}
+ =\prod_i(1+\delta_i)\prod_j(1+\eta_j)^{-1}-1
+ =\sum_i\delta_i-\sum_j\eta_j+O(\varepsilon^2).
 \]
-即分母因子的带符号误差应扣除；估计误差绝对值时，各项绝对值相加是一阶上界。
+最后一步用了 $(1+\eta)^{-1}=1-\eta+O(\eta^2)$，在 $|\eta|\le1/2$ 时余项有统一界。
+ 
+也可对 $\ln|F|=\sum_i\ln|f_i|-\sum_j\ln|g_j|$ 求全微分，得到
+\[
+ \frac{\dd F}{F}=\sum_i\frac{\dd f_i}{f_i}-\sum_j\frac{\dd g_j}{g_j}.
+\]
+用各因子在 $p$ 的一阶展开即可得到同一线性项。分母的带符号误差取负号。若要估计误差绝对值，则一阶上界为 $\sum_i|\delta_i|+\sum_j|\eta_j|$，并保留二阶余项。
 \end{lecturesolution}
 
 \begin{lectureproblem}{19.5.2 第 9 题}{187}{198}
