@@ -1248,6 +1248,261 @@ $n^\alpha[f(\lambda/n)-B_nf(\lambda/n)]\to\lambda^\alpha-\mathbb E X^\alpha>0$�
 写 $d(t)=\operatorname{dist}(t,\mathbb Z)$，则 $W(x)=\sum_{k\ge0}2^{-k}d(2^kx)$。有 $d(t)+\tfrac12d(2t)\le1/2$：利用周期及对称性只需取 $0\le t\le1/2$；在 $[0,1/4]$ 该和为 $2t$，在 $[1/4,1/2]$ 为 $1/2$。将级数每相邻两项分成一组，得 $W(x)\le\frac12\sum_{j\ge0}4^{-j}=2/3$。对 $x=1/3$，每个 $2^kx$ 到整数的距离都是 $1/3$，故达到 $2/3$。所有项非负，而 $x=0$ 时各项为零，故最小值为零。
 \end{lecturesolution}
 
+\lecturesection{16.4 二进锯齿级数的自相似性和积分}
+
+以下记 $d(t)=\operatorname{dist}(t,\mathbb Z)$。原书的二进锯齿级数可写为
+\[
+ T(x)=\sum_{k=0}^{\infty}2^{-k}d(2^kx).
+\]
+
+\begin{lectureproblem}{锯齿级数的函数方程与唯一性（延伸）}{132--133}{143--144}
+证明 $T$ 是函数方程 $F(x)=d(x)+\frac12F(2x)$ 的唯一有界实函数解，并求迭代 $m$ 步的余项。
+\end{lectureproblem}
+\begin{lecturesolution}
+逐次将同一等式代入右端可得
+\[
+ F(x)=\sum_{k=0}^{m-1}2^{-k}d(2^kx)+2^{-m}F(2^mx).
+\]
+有界性保证最后一项一致趋零，故有界解只能是 $T$。反过来，定义级数由 $d\le1/2$ 一致收敛，将首项分离便验证方程。特别地，若以有界初值 $F_0$ 作迭代 $F_{n+1}(x)=d(x)+\frac12F_n(2x)$，作差并归纳得 $\|F_m-T\|_\infty\le2^{-m}\|F_0-T\|_\infty$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二进小区间上的精确缩放式（延伸）}{132--133}{143--144}
+取 $m\ge1$，$I=[a,a+2^{-m}]$，其中 $a=j2^{-m}$。用两端点确定的割线和 $T$ 本身表示 $T$ 在 $I$ 上的取值。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\delta=2^{-m}$，$x=a+\delta u$，$0\le u\le1$。对 $k<m$，第 $k$ 项的所有折点在间距 $2^{-k-1}$ 的网格上，因而该项在 $I$ 上仿射。对 $k\ge m$，$2^ka$ 为整数，故尾和等于 $\delta T(u)$。尾和在 $u=0,1$ 都为零，所以仿射部分恰为两端点的插值。于是
+\[
+ T(a+\delta u)=(1-u)T(a)+uT(a+\delta)+\delta T(u).
+\]
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数的二进位割线斜率（延伸）}{132--133}{143--144}
+在 $[0,1]$ 的一个第 $m$ 级二进小区间中，设内部点的前 $m$ 位二进数字为 $\epsilon_1,\ldots,\epsilon_m$。用这些数字表示两端点的割线斜率，并给出斜率的计数公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+第 $k$ 项 $2^{-k}d(2^kx)$ 的斜率是 $+1$ 或 $-1$，取决于 $\{2^kx\}$ 位于半单位区间的哪一半，也就是 $\epsilon_{k+1}$ 为 $0$ 或 $1$。所有 $k\ge m$ 的项在区间两端为零。因此割线斜率为
+\[
+ S_m=\sum_{j=1}^m(1-2\epsilon_j).
+\]
+全部 $2^m$ 个区间的前 $m$ 位遍历所有二进字，故斜率 $m-2r$ 出现 $\binom mr$ 次（$0\le r\le m$）。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二进尺度上的精确连续模（延伸）}{132--133}{143--144}
+对 $m\ge1$ 求 $\sup_{|h|\le2^{-m},\,x\in\mathbb R}|T(x+h)-T(x)|$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $\delta=2^{-m}$。当 $|h|=\delta$，每个 $k\ge m$ 的项因周期性增量为零，前 $m$ 项各是 $1$-Lipschitz，故差至多 $m\delta$。还须处理较短的增量。对任意 $u,v$，由距离到整数的三角不等式 $d(u+v)\le d(u)+d(v)$ 得 $T(u+v)\le T(u)+T(v)$。又 $T$ 为偶函数，故 $|T(x+h)-T(x)|\le T(|h|)$。当 $0\le t\le\delta$，前 $m$ 项都等于 $t$，缩放式给 $T(t)=mt+\delta T(t/\delta)$。因此连续模等于
+\[
+ \delta\max_{0\le u\le1}\{mu+T(u)\}.
+\]
+这个最大值一般严格大于 $m$，因为取 $u=1-2^{-n}$，由对称性有 $T(u)=n2^{-n}$，取 $n>m$ 即得严格性。下面给出精确值。记 $M_j=\max_{[0,1]}(ju+T(u))$。对 $j\ge0$，由 $T(1-u)=T(u)$，最大值可在右半区间取得。令 $u=(1+v)/2$，函数方程给出 $M_j=(j+1+M_{j-1})/2$（$j\ge1$）。以已有的 $M_0=2/3$ 递推，得 $M_j=j+(2/3)2^{-j}$。故所求为 $m2^{-m}+(2/3)4^{-m}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二进锯齿级数的全部最大值点（延伸）}{132--133}{143--144}
+刻画 $T$ 在 $[0,1]$ 上取最大值的位置。
+\end{lectureproblem}
+\begin{lecturesolution}
+按相邻两项配对，令 $B(t)=d(t)+\frac12d(2t)$。在一个周期上，$B(t)\le1/2$，等号当且仅当 $\{t\}\in[1/4,3/4]$：在 $[0,1/4]$ 为 $2t$，在 $[1/4,1/2]$ 为 $1/2$，其余由对称性得到。既然所有组的损失非负，达到 $2/3$ 等价于 $\{4^jx\}\in[1/4,3/4]$ 对每个 $j\ge0$ 成立。满足此条件的 $x$ 不能是四进有穷小数，因为某次迭代将得到零。因此取唯一的四进展开，条件恰好要求每位数字均为 $1$ 或 $2$。反之这样的展开各次小数部分都位于所给区间，故达到最大值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数超过任意二进割线的面积（延伸）}{132--133}{143--144}
+记 $L_I$ 为 $T$ 在第 $m$ 级二进小区间 $I$ 的两端割线。求 $\int_I(T-L_I)$，继而求 $2^m$ 等分的复合梯形公式误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+一致收敛容许逐项积分，而周期性给出 $\int_0^1 d(2^kx)\,\dd x=\int_0^1d(x)\,\dd x=1/4$，故 $\int_0^1T=1/2$。精确缩放式给 $T-L_I=\delta T(u)$，$\dd x=\delta\,\dd u$，其中 $\delta=2^{-m}$，所以每格面积差为 $\delta^2/2$。梯形和等于所有割线的积分之和，故积分减梯形和为 $2^m\delta^2/2=2^{-m-1}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数的复合中点和恰等于积分（延伸）}{132--133}{143--144}
+证明在 $[0,1]$ 作任意第 $m$ 级二进等分时，$T$ 的复合中点和都等于其积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+在一格上，仿射割线的中点值等于该格平均值。对割线以上的部分，缩放式给中点超额为 $\delta T(1/2)=\delta/2$，因为 $T(1/2)=1/2$。该部分的格内平均值为 $\delta\int_0^1T=\delta/2$，也等于中点值。两部分相加即知每格的中点公式精确，求和得到结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数在二进格点的一侧余项（延伸）}{132--133}{143--144}
+证明 $T(h)=h\log_2(1/h)+O(h)$（$h\downarrow0$），并写出任一二进有理点左右增量的对应首项。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $m=\lfloor\log_2(1/h)\rfloor$，则 $2^{-(m+1)}<h\le2^{-m}$。前 $m$ 项均等于 $h$，尾和介于 $0$ 与 $2^{-m}<2h$ 之间，故 $T(h)=mh+O(h)$，得到所求。若 $a=j2^{-M}$，则从第 $M$ 项起的增量恰等于 $2^{-M}T(2^M h)$，由周期性及 $T(0)=0$ 得到。前 $M$ 项的增量至多 $M|h|$。结合 $T$ 的偶性可得
+\[
+ T(a+h)-T(a)=|h|\log_2(1/|h|)+O_a(|h|).
+\]
+此式同时给出右差商趋正无穷、左差商趋负无穷的定量阶。
+\end{lecturesolution}
+
+\begin{lectureproblem}{一般系数下的锯齿项正交与方差（延伸）}{132--133}{143--144}
+设实数列 $(a_k)$ 绝对可和，$F(x)=\sum_{k\ge0}a_kd(2^kx)$。求 $F$ 在 $[0,1]$ 上的平均值和中心二阶矩。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $D(t)=d(t)-1/4$，则 $D(t+\frac12)=-D(t)$，且 $\int_0^1D=0$。若 $k<j$，平移 $x\mapsto x+2^{-k-1}$ 将 $D(2^kx)$ 变号而保持 $D(2^jx)$，乘积又是 $1$ 周期函数，故其积分为零。每个 $D(2^kx)$ 的平方积分都等于
+\[
+ 2\int_0^{1/2}(t-1/4)^2\,\dd t=1/48.
+\]
+先求有限和的平均值和中心二阶矩，再由一致收敛与一致有界性取极限，得平均值 $\sum_ka_k/4$、中心二阶矩 $\sum_ka_k^2/48$。特别地，$T$ 的中心二阶矩为 $1/36$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数的 Fourier 系数（延伸）}{132--133}{143--144}
+设 $F(x)=\sum_{k\ge0}a_kd(2^kx)$，其中 $\sum_k|a_k|<\infty$。求 $\widehat F(n)=\int_0^1F(x)e^{-2\pi i nx}\,\dd x$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $d(1-x)=d(x)$，对 $n\ne0$，
+\[
+ \widehat d(n)=2\int_0^{1/2}t\cos(2\pi nt)\,\dd t
+ =\frac{(-1)^n-1}{2\pi^2n^2},
+\]
+其中第二步用分部积分。将 $[0,1]$ 等分成 $2^k$ 段并换元，$d(2^kx)$ 的第 $n$ 个系数在 $2^k\nmid n$ 时为零（相位因子之和为零），否则为 $\widehat d(n/2^k)$。逐项积分由一致收敛保证。将非零整数写为 $n=2^jm$，$m$ 为奇数，则只有 $k=j$ 的项贡献，故 $\widehat F(n)=-a_j/(\pi^2m^2)$；零频系数为 $\sum_ka_k/4$。
+\end{lecturesolution}
+
+\lecturesection{16.4 加权锯齿级数的正则性}
+
+令 $0<r<1$，记 $T_r(x)=\sum_{k\ge0}r^kd(2^kx)$，级数在实轴一致收敛。
+
+\begin{lectureproblem}{加权锯齿级数的 Lipschitz 判别（延伸）}{132--133}{143--144}
+证明 $T_r$ 在实轴上是 Lipschitz 函数当且仅当 $r<1/2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $r<1/2$，第 $k$ 项的 Lipschitz 常数为 $(2r)^k$，对这些常数求和给出统一上界 $1/(1-2r)$。反之令 $h=2^{-m}$，则 $T_r(0)=0$，且 $T_r(h)/h=\sum_{k=0}^{m-1}(2r)^k$，因为前 $m$ 项的自变量在 $[0,1/2]$，其余的为整数。若 $r\ge1/2$，这些比值无界，排除 Lipschitz 性。
+\end{lecturesolution}
+
+\begin{lectureproblem}{大权重时的最优 Hölder 指数（延伸）}{132--133}{143--144}
+设 $1/2<r<1$，求 $T_r$ 的最优全轴 Hölder 指数。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $\alpha=-\log_2r\in(0,1)$。给定 $0<|h|\le1$，取 $m$ 使 $2^{-m-1}<|h|\le2^{-m}$。前 $m$ 项增量至多 $|h|\sum_{k<m}(2r)^k\le r^m/(2r-1)$，尾和增量至多 $r^m/[2(1-r)]$。因 $r^m=2^{-\alpha m}\le2^\alpha |h|^\alpha$，得到所需界。$|h|>1$ 的情形用有界性补足。再令 $h=2^{-m}$，则 $T_r(h)\ge h(2r)^{m-1}=r^m/(2r)$，因此任何大于 $\alpha$ 的指数均无法给出零点邻域的一致常数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{小权重时非格点的逐项求导（延伸）}{132--133}{143--144}
+设 $0<r<1/2$，证明 $T_r$ 在每个非二进有理点可导，并用二进数字给出导数。
+\end{lectureproblem}
+\begin{lecturesolution}
+各项折点均为二进有理数，故在该点 $x$ 每项可导。第 $k$ 项的差商绝对值不超过 $(2r)^k$，这些界可和。对固定截断取 $h\to0$，差商尾和及导数级数尾和均由同一可和尾界控制；再令截断趋无穷，得到
+\[
+ T_r'(x)=\sum_{k\ge0}(2r)^k(1-2\epsilon_{k+1}),
+\]
+其中 $\epsilon_j$ 为 $x$ 的小数部分的二进位。导数各项的符号来自 $d$ 在每周期前半段递增、后半段递减。
+\end{lecturesolution}
+
+\begin{lectureproblem}{小权重时格点导数跳跃的抵消（延伸）}{132--133}{143--144}
+设 $0<r<1/2$，$x=j2^{-M}$，其中 $j$ 为奇数、$M\ge1$。求 $T_r'(x+)-T_r'(x-)$，并讨论整数点。
+\end{lectureproblem}
+\begin{lecturesolution}
+仍用可和的 Lipschitz 常数控制差商尾和，故可对各项求单侧导数再相加。对 $k<M-1$ 没有折点。对 $k=M-1$，自变量是半整数，斜率从 $(2r)^{M-1}$ 跳至其负值；对 $k\ge M$，自变量是整数，斜率从 $-(2r)^k$ 跳至 $(2r)^k$。所以跳跃为
+\[
+ -2(2r)^{M-1}+\frac{2(2r)^M}{1-2r}
+ =2(2r)^{M-1}\frac{4r-1}{1-2r}.
+\]
+因此这些格点恰在 $r=1/4$ 时可导。若 $x$ 为整数，则各项都在周期最低点，左右导数分别为 $-1/(1-2r)$ 与 $1/(1-2r)$，始终不相等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{临界抵消权重的分段二次公式（延伸）}{132--133}{143--144}
+求 $T_{1/4}$ 在整个实轴上的显式表达式。
+\end{lectureproblem}
+\begin{lecturesolution}
+级数分离首项后给 $T_{1/4}(x)=d(x)+\frac14 T_{1/4}(2x)$。此方程在有界函数中解唯一：两解之差 $H$ 满足 $|H(x)|=4^{-n}|H(2^nx)|\to0$。令 $P(x)=2\{x\}(1-\{x\})$。对 $0\le x<1/2$，$d(x)=x$，容易展开得到 $x+\frac14P(2x)=2x(1-x)$；$x=1/2$ 时直接代入。对 $1/2<x<1$，以 $1-x$ 代换并用 $d(-t)=d(t)$、$P(-t)=P(t)$ 及周期性得相同等式，所有实数再由周期性覆盖。因此 $T_{1/4}=P$。
+\end{lecturesolution}
+
+\lecturesection{16.4 二进分割上的变差与逼近误差}
+
+\begin{lectureproblem}{二进多边形的坡度绝对平均（延伸）}{132--133}{143--144}
+令 $P_m$ 为对 $T$ 在第 $m$ 级二进节点的线性插值。证明其总变差 $V_m$ 满足
+\[
+ V_m=m2^{1-m}\binom{m-1}{\lfloor(m-1)/2\rfloor}
+ \qquad (m\ge1),
+\]
+并由此说明 $T$ 的总变差无穷。
+\end{lectureproblem}
+\begin{lecturesolution}
+各格斜率为 $m-2r$，出现 $\binom mr$ 次，故 $V_m=2^{-m}\sum_{r=0}^m |m-2r|\binom mr$。由对称性该和为 $2\sum_{r=0}^s(m-2r)\binom mr$，$s=\lfloor(m-1)/2\rfloor$。用
+\[
+ (m-2r)\binom mr
+ =m\left(\binom{m-1}{r}-\binom{m-1}{r-1}\right)
+\]
+（$r=0$ 时第二项取零）求和即得公式。由 Stirling 公式，$V_m\sim\sqrt{2m/\pi}\to\infty$。由于 $P_m$ 与 $T$ 在节点相同，$V_m$ 恰是 $T$ 的该分割变差和，故全变差无穷。
+\end{lecturesolution}
+
+\begin{lectureproblem}{小权重下的最优 Lipschitz 常数（延伸）}{132--133}{143--144}
+对 $0<r<1/2$，求 $T_r$ 的最小 Lipschitz 常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+对各项 Lipschitz 常数求和得上界 $1/(1-2r)$。对 $h=2^{-m}$，有
+\[
+ \frac{|T_r(h)-T_r(0)|}{h}=\sum_{k=0}^{m-1}(2r)^k.
+\]
+令 $m\to\infty$ 得任何 Lipschitz 常数都至少为该上界，故其最优。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数的二进平方变差（延伸）}{132--133}{143--144}
+记 $x_j=j2^{-m}$。精确计算 $\sum_{j=0}^{2^m-1}(T(x_{j+1})-T(x_j))^2$，并求其极限。
+\end{lectureproblem}
+\begin{lecturesolution}
+每格增量为 $2^{-m}S_m$，其中 $S_m=\sum_{\ell=1}^m(1-2\epsilon_\ell)$。遍历全部长度为 $m$ 的二进字时，$S_m^2$ 中每个平方项均为 $1$，不同位的交叉项在翻转其中一位的配对下抵消。因此平方变差和为 $2^{-2m}\cdot 2^m m=m2^{-m}\to0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数在任意分割上的幂次变差（延伸）}{132--133}{143--144}
+给定 $p>1$，证明 $\sum_j|T(x_j)-T(x_{j-1})|^p$ 在 $[0,1]$ 的所有分割上有共同有限上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $1/p<\alpha<1$。由连续模界 $|T(x+h)-T(x)|=O(|h|\ln(1/|h|))$（$h\to0$）及有界性，存在 $C$ 使 $0<|h|\le1$ 时有 $|T(x+h)-T(x)|\le C|h|^\alpha$。令 $\delta_j=x_j-x_{j-1}$，则
+\[
+ \sum_j|T(x_j)-T(x_{j-1})|^p
+ \le C^p\sum_j\delta_j^{\alpha p}\le C^p\sum_j\delta_j=C^p,
+\]
+其中 $\alpha p>1$ 且 $\delta_j\le1$。设分割的网格大小为 $h$，则 $\sum_j\delta_j^{\alpha p}\le h^{\alpha p-1}$，所以该和式随网格趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数的线性插值误差范数（延伸）}{132--133}{143--144}
+令 $P_m$ 为 $T$ 的第 $m$ 级二进插值。求 $T-P_m$ 的一致范数及其在 $[0,1]$ 上的平方积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+每格的精确缩放式给出 $T-P_m=2^{-m}T(u)$（$0\le u\le1$）。因 $\max T=2/3$，一致范数为 $(2/3)2^{-m}$。由平均值 $1/2$ 及中心二阶矩 $1/36$ 得 $\int_0^1T^2=1/4+1/36=5/18$。各格换元后再求和，平方积分为 $4^{-m}\int_0^1T(u)^2\,\dd u=(5/18)4^{-m}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{从二进采样恢复锯齿级数系数（延伸）}{132--133}{143--144}
+设 $F(x)=\sum_{k\ge0}a_kd(2^kx)$，其中 $\sum_k|a_k|<\infty$。说明只用 $F(2^{-m})$（$m\ge0$）如何确定每个 $a_k$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $x=2^{-m}$，$k<m$ 时有 $d(2^kx)=2^{k-m}$，$k\ge m$ 的项为零。故 $2^mF(2^{-m})=\sum_{k=0}^{m-1}2^ka_k$，$m=0$ 时两边也皆为零。相邻两个采样公式相减得到
+\[
+ a_m=2F(2^{-m-1})-F(2^{-m})\qquad(m\ge0).
+\]
+因此，对两个这样的函数只要全部采样相同，其系数及函数都相同。
+\end{lecturesolution}
+
+\begin{lectureproblem}{有理点上的锯齿级数可以有限求值（延伸）}{132--133}{143--144}
+证明 $T(p/q)$ 对每个整数 $p$ 和正整数 $q$ 都是有理数，并给出只需有限项的公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+模 $q$ 的余数 $r_k\equiv 2^kp$ 经确定性递推 $r_{k+1}\equiv2r_k$，故必最终周期。取前段长度 $s$ 和周期长度 $\ell\ge1$，则 $d(2^kp/q)$ 自 $k=s$ 起也以 $\ell$ 为周期。按周期分组并求几何级数，
+\[
+ T(p/q)=\sum_{k=0}^{s-1}2^{-k}d(2^kp/q)
+ +\frac{\sum_{k=s}^{s+\ell-1}2^{-k}d(2^kp/q)}{1-2^{-\ell}}.
+\]
+所有项均有理，结论随之成立。$q=1$ 时可取 $s=0,\ell=1$，得值为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿级数最大值点集的几何性质（延伸）}{132--133}{143--144}
+证明 $T$ 在 $[0,1]$ 的最大值点构成非空完美集，且可由总长度任意小的有限区间族覆盖。
+\end{lectureproblem}
+\begin{lecturesolution}
+该点集由四进位全部属于 $\{1,2\}$ 的数构成。它非空，且是连续函数的一个闭水平集。对其中任一点，改变任意远的一位并保持其余位不动，仍在该集合内，且所得点有别于原来的点，并趋于该点，故集合无孤立点。固定前 $m$ 位的数全在一个长度为 $4^{-m}$ 的四进闭区间中；共有 $2^m$ 种允许前缀，故总覆盖长度至多 $2^{-m}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{锯齿权的零均值截断误差（延伸）}{132--133}{143--144}
+设 $F(x)=\sum_{k\ge0}a_kd(2^kx)$，其中 $\sum_k|a_k|<\infty$。在
+\[
+ F_m(x)=\sum_{k<m}a_kd(2^kx)+c
+\]
+中选择常数 $c$，使 $\int_0^1|F-F_m|^2$ 最小，并求该最小值。
+\end{lectureproblem}
+\begin{lecturesolution}
+记尾和为 $H$。恒等式
+\[
+ \int_0^1 |H-c|^2=\int_0^1|H-\bar H|^2+(\bar H-c)^2,
+ \qquad \bar H=\int_0^1H,
+\]
+来自交叉项的积分为零。因此最优常数唯一，等于 $\bar H=\sum_{k\ge m}a_k/4$。由中心化后的锯齿项两两正交及各自平方积分 $1/48$，先取有限截断再由一致收敛取极限，得最小值为 $\sum_{k\ge m}a_k^2/48$。
+\end{lecturesolution}
+
 \lecturesection{16.5.2 参考题}
 
 \begin{lectureproblem}{16.5.2 第 1 题}{134--135}{145--146}
