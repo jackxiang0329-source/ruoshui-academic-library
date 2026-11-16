@@ -5,7 +5,7 @@
 - [阅读题解 PDF（第二轮复核版）](solutions.pdf) · [LaTeX 主稿](main.tex)
 - [录入进度与原页定位](PROGRESS.md) · [勘误及限定条件](ERRATA.md)
 
-本批同版文字层核对及补证已纳入 LaTeX 源码。当前 PDF 为提交 `43d38fe` 的编译版本。
+题面核对及后续补证详见[录入进度](PROGRESS.md)。当前 PDF 为提交 `43d38fe` 的编译版本。
 
 ## 编译
 
