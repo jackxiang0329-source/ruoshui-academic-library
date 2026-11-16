@@ -904,6 +904,105 @@ $\|f-g\|_2^2=\|f-A_df\|_2^2+\|A_df-g\|_2^2$。
 $\|f-S_Nf\|_2^2=2\sum_{k>N}k^{-2}$。用相邻整数端点作积分比较，该和为 $2/N+O(N^{-2})$。因此均方误差的平方根渐近于 $\sqrt{2/N}$，单独修改周期接缝处的值不影响结论。
 \end{lecturesolution}
 
+\lecturesection{15.2 正核逼近、频率再现与高阶误差}
+
+\begin{lectureproblem}{平方 Fejér 核的精确归一化（延伸）}{92--94}{103--105}
+以 $K_N(t)=N^{-1}[\sin(Nt/2)/\sin(t/2)]^2$ 为 Fejér 核，$N\ge1$。求 $c_N=(2\pi)^{-1}\int_{-\pi}^{\pi}K_N^2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+Fejér 核的复 Fourier 系数为 $(1-|k|/N)_+$。由有限和正交性，
+$c_N=1+2\sum_{k=1}^{N-1}(1-k/N)^2=1+2N^{-2}\sum_{j=1}^{N-1}j^2$。代入平方和公式得 $c_N=(2N^2+1)/(3N)$，包括 $N=1$ 的空和。
+\end{lecturesolution}
+
+\begin{lectureproblem}{平方 Fejér 核的一阶绝对矩（延伸）}{92--94}{103--105}
+令 $J_N=K_N^2/c_N$，使其归一化积分等于一。证明
+$(2\pi)^{-1}\int_{-\pi}^{\pi}|t|J_N(t)\dd t=O(N^{-1})$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $0<|t|\le\pi$，可用 $K_N(t)\le\min\{N,\pi^2/(Nt^2)\}$。又 $c_N\ge2N/3$，故 $J_N(t)\le C\min\{N,(N^3t^4)^{-1}\}$，其中 $C$ 为绝对常数。以 $|t|=1/N$ 分段，近段由 $N\int_0^{1/N}t\dd t$ 控制，远段由 $N^{-3}\int_{1/N}^{\pi}t^{-3}\dd t$ 控制，两项都是 $O(1/N)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{平方 Fejér 核实现 Lipschitz 的无对数逼近（延伸）}{92--94}{103--105}
+设 $f$ 为 $2\pi$ 周期的 $L$-Lipschitz 函数。用 $J_N=K_N^2/c_N$ 构造次数至多 $2N-2$ 的三角多项式，并证明其一致误差为 $O(L/N)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+以归一化圆周积分定义 $P_N=f*J_N$。核是次数至多 $2N-2$ 的三角多项式，故卷积也有该次数。由积分质量一，误差逐点至多为 $L(2\pi)^{-1}\int |t|J_N(t)\dd t$。平方核的一阶绝对矩是 $O(1/N)$，从而得到所求，常数与 $f,N$ 无关。
+\end{lecturesolution}
+
+\begin{lectureproblem}{平方 Fejér 逼近阶的一致下界（延伸）}{92--94}{103--105}
+令 $f(t)$ 为 $t$ 到 $2\pi\mathbb Z$ 的距离。证明以平方核 $J_N$ 逼近它时，零点误差至少是某个正的绝对常数乘 $N^{-1}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $t\in[1/(2N),1/N]$ 上，$Nt/2\in[1/4,1/2]$，故 $\sin(Nt/2)$ 有正下界，而 $\sin(t/2)\le t/2\le1/(2N)$。因此 $K_N(t)\ge cN$。又 $c_N\le N$，可得 $J_N(t)\ge c^2N$。此处 $f(-t)=t$，且 $f(0)=0$。只在这个小区间积分，就得到 $(f*J_N)(0)-f(0)\ge c' N\int_{1/(2N)}^{1/N}t\dd t=c''/N$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{平方 Fejér 核对二阶光滑函数的误差（延伸）}{92--94}{103--105}
+设 $f$ 是 $2\pi$ 周期 $C^2$ 函数。证明 $\|f*J_N-f\|_\infty\le C\|f''\|_\infty/N^2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+核 $J_N$ 为偶函数，且积分质量为一，因而误差可写成核对
+$[f(x+t)+f(x-t)-2f(x)]/2$ 的积分。该二阶差分的绝对值至多 $t^2\|f''\|_\infty$，由两次 Taylor 余项即得。用 $J_N(t)\le C\min\{N,N^{-3}|t|^{-4}\}$，近段二阶矩为 $O(N\cdot N^{-3})$，远段由 $N^{-3}\int_{1/N}^{\pi} t^{-2}\dd t=O(N^{-2})$ 控制，故结论成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二倍 Fejér 差的低频再现（延伸）}{92--94}{103--105}
+定义 $V_N=2\sigma_{2N}-\sigma_N$，其中 $\sigma_N$ 的 Fourier 乘子为 $(1-|k|/N)_+$。证明 $V_N$ 再现次数至多 $N$ 的三角多项式，且 $\|V_N f\|_\infty\le3\|f\|_\infty$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $|k|\le N$，新乘子 $2(1-|k|/(2N))-(1-|k|/N)=1$，边界 $|k|=N$ 也成立。其余频率中，$N<|k|<2N$ 的乘子为 $2-|k|/N$，更高的为零。Fejér 正核归一化给 $\|\sigma_n\|_{\infty\to\infty}\le1$，故三角不等式给 $\|V_N\|\le3$。再现性与该界合起来保证 $\|V_Nf-f\|_\infty\le4\inf_{\deg P\le N}\|f-P\|_\infty$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非负卷积核的精确再现障碍（延伸）}{92--94}{103--105}
+设连续非负周期核 $K$ 的归一化积分为一。证明卷积 $f\mapsto K*f$ 不可能精确再现 $e^{ikt}$，其中 $k$ 为任一非零整数。
+\end{lectureproblem}
+\begin{lecturesolution}
+若精确再现，则 $K$ 的第 $k$ 个 Fourier 系数为一，故 $\int_{-\pi}^{\pi}K(t)(1-\cos kt)\dd t=0$。被积函数非负且连续，只能处处为零。但是 $K$ 在某个开区间严格正，而 $1-\cos kt$ 的零点是离散的，不能包含整个开区间，矛盾。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Fejér 平均的分数阶均方界（延伸）}{93--95}{104--106}
+设周期平方可积函数 $f$ 的复 Fourier 系数是 $c_k$，且 $\sum_k|k|^{2s}|c_k|^2<\infty$，其中 $0<s\le1$。证明归一化均方误差范数不超过 $N^{-s}(\sum_k|k|^{2s}|c_k|^2)^{1/2}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+第 $k$ 项的 Fejér 误差乘子是 $\min\{|k|/N,1\}$。对所有 $u\ge0$，在 $0<s\le1$ 时有 $\min(u,1)\le u^s$。对每项平方后求和，再用 Parseval 等式开方即得。取仅含频率 $N$ 的单项 $f(t)=e^{iNt}$，得到常数恰为一。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Fejér 算子的有限维逆与范数（延伸）}{93--95}{104--106}
+在次数至多 $m<N$ 的三角多项式空间上，以归一化 $L^2$ 范数度量。证明 $\sigma_N$ 可逆并求其逆算子范数。
+\end{lectureproblem}
+\begin{lecturesolution}
+复指数构成正交归一基，$\sigma_N$ 在其中对角化。保留的特征值 $1-|k|/N$ 全部正，最小为 $1-m/N$，所以逆算子使每个系数乘 $(1-|k|/N)^{-1}$。由 Parseval 范数上界为 $N/(N-m)$，取 $e^{imt}$ 即达。若 $m\ge N$，频率 $N$ 被消去，因而不可逆。
+\end{lecturesolution}
+
+\begin{lectureproblem}{偶正核卷积的能量下降恒等式（延伸）}{93--95}{104--106}
+设 $K\ge0$ 为偶的连续周期核，归一化积分一，$f$ 为实周期平方可积函数。证明
+$\langle f,f-K*f\rangle=\tfrac12\int K(t)\|f(\cdot)-f(\cdot-t)\|_2^2\dd t/(2\pi)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对每个 $t$ 展开平方，两个平方积分都等于 $\|f\|_2^2$，交叉项为 $-2\langle f,f(\cdot-t)\rangle$。乘 $K(t)$ 再积分，用 Cauchy--Schwarz 及核的有限积分可作 Fubini 换序。于是右端就是 $\|f\|_2^2-\langle f,K*f\rangle$。特别地，对 $K_N$，若能量差为零，由误差乘子对每个非零频率严格正，可知 $f$ 几乎处处为常数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{卷积平均对凸积分泛函的收缩（延伸）}{92--95}{103--106}
+设实 $f$ 为连续周期函数，$K$ 为连续且处处正的归一化周期核。若 $\Phi$ 连续且严格凸，证明 $\int\Phi(K*f)\le\int\Phi(f)$，并判定等号。
+\end{lectureproblem}
+\begin{lecturesolution}
+对每点 $x$，把 $K(t)\dd t/(2\pi)$ 当作概率权，用 Jensen 不等式得 $\Phi((K*f)(x))\le(K*(\Phi\circ f))(x)$。对 $x$ 积分，再用周期换元知右侧的积分等于 $\int\Phi(f)$。若 $f$ 非常值，则对每个 $x$，连续函数 $t\mapsto f(x-t)$ 取两个分隔的值域区间，且各自对应的邻域均有正权，故严格凸给严格不等。常值函数取等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{稳定低频再现算子的误差传递（延伸）}{93--95}{104--106}
+用 $V_N=2\sigma_{2N}-\sigma_N$，证明对任意 $L$-Lipschitz 周期函数有 $\|V_N f-f\|_\infty=O(L/N)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $n=\lfloor N/2\rfloor+1$，则平方核逼近 $P=f*J_n$ 的次数至多 $2n-2\le N$、误差至多 $CL/n$。由于 $V_N P=P$，有 $\|V_N f-f\|_\infty\le(\|V_N\|+1)\|f-P\|_\infty\le4CL/n$。再由 $n\ge N/2$ 得所需。这样利用再现性可以把正核的逼近率传递给不必非负的核。
+\end{lecturesolution}
+
+\begin{lectureproblem}{平方 Fejér 核的精确一频误差（延伸）}{92--94}{103--105}
+以 $J_N=K_N^2/c_N$ 为平方 Fejér 核。证明 $\|\cos-\cos*J_N\|_\infty=3/(2N^2+1)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $a_k=(1-|k|/N)_+$。平方核的一阶 Fourier 系数为 $c_N^{-1}\sum_k a_k a_{k-1}$。由 $\sum a_k^2=c_N$，该系数与一的差为
+$1-c_N^{-1}\sum_k a_k a_{k-1}=(2c_N)^{-1}\sum_k(a_k-a_{k-1})^2$。
+序列从零升至一再降至零，共有 $2N$ 个大小为 $1/N$ 的非零差，故该差等于 $1/(Nc_N)=3/(2N^2+1)$。核偶，因此对 $\cos$ 的卷积只乘这个实的一阶系数，取一致范数便得结论。
+\end{lecturesolution}
+
 \lecturesection{15.2.7 练习题}
 
 \begin{lectureproblem}{15.2.7 第 1 题}{101}{112}
