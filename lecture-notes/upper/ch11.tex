@@ -782,6 +782,106 @@ $P\ge0$，且 $\int_0^h P(x)\,\dd x=h^5/720$，由积分中值定理，余项等
 圆锥是一个半径为零的情形。对整球取两极截面，得到 $4\pi R^3/3$。
 \end{lecturesolution}
 
+\lecturesection{11.3.2 求积公式的误差符号、系数与加速}
+
+\begin{lectureproblem}{公式 (11.22) 左端的逐区间恒等式}{356--357}{373--374}
+设 $x_j=a+jh$，$j=0,\ldots,n$，$x_n=b$，且 $f\in C^1[a,b]$。补出 Euler--Maclaurin 推导中从周期的 $B_1$ 项到梯形误差的逐区间计算。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $[x_{j-1},x_j]$ 上把 $B_1$ 的局部表达取为 $(x-x_{j-1})/h-1/2$，并在该段两端分别用此线性函数的单侧值。一次分部积分给
+\[
+ h\int_{x_{j-1}}^{x_j}B_1\!\left(\frac{x-x_{j-1}}h\right)f'(x)\,\dd x
+ =\frac h2\bigl(f(x_{j-1})+f(x_j)\bigr)-\int_{x_{j-1}}^{x_j}f .
+\]
+在各段相加即是 $T_h-\int_a^b f$；每个内节点在相邻两段各贡献一半权重。$B_1$ 的周期延拓在节点的取值可能与某个单侧值不同，改变这些有限点的取值不影响积分；分部积分时必须用每段的线性表达。
+\end{lecturesolution}
+
+\begin{lectureproblem}{矩形公式的二阶误差常数（延伸）}{357}{374}
+令 $m=(a+b)/2$，$h=b-a>0$。证明 $f\in C^2[a,b]$ 时 $\int_a^b f-hf(m)=h^3 f''(\xi)/24$，其中 $\xi\in[a,b]$，并验证常数最优。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $x\ge m$ 写 Taylor 积分余项为 $\int_m^x(x-t)f''(t)\dd t$，对 $x\le m$ 将有向积分改写成 $\int_x^m(t-x)f''(t)\dd t$。线性项对称相消。交换有限三角形区域上的积分次序后，误差等于 $\int_a^bK(t)f''(t)\dd t$，其中左半段 $K(t)=(t-a)^2/2$，右半段 $K(t)=(b-t)^2/2$。$K\ge0$ 且 $\int K=h^3/24$，由加权积分中值定理即得。取 $f(t)=t^2/2$ 时，误差等于 $h^3/24$，故以 $\|f''\|_\infty$ 衡量误差时常数最优。
+\end{lecturesolution}
+
+\begin{lectureproblem}{任意网格的复合梯形误差（延伸）}{357}{374}
+设 $a=x_0<\cdots<x_n=b$，$h_j=x_j-x_{j-1}$，$f\in C^2[a,b]$。证明复合梯形误差 $T-\int_a^b f=\frac1{12}(\sum_j h_j^3)f''(\xi)$，并给出最大步长误差界。
+\end{lectureproblem}
+\begin{lecturesolution}
+例题 11.3.4 用在各段上给出误差 $h_j^3 f''(\xi_j)/12$。以 $h_j^3/\sum_i h_i^3$ 作权求平均，该平均值介于 $f''$ 在全段的最小值与最大值之间。由连续性存在 $\xi$ 使 $f''(\xi)$ 等于此平均值。又 $\sum_j h_j^3\le(\max_j h_j)^2(b-a)$，故误差绝对值不超过 $(b-a)(\max_j h_j)^2\|f''\|_\infty/12$。二次函数验证固定网格的 $\sum_j h_j^3/12$ 不能改小。
+\end{lecturesolution}
+
+\begin{lectureproblem}{凸函数在二分网格上的两侧夹逼（延伸）}{357--358}{374--375}
+对连续凸函数 $f$ 及等距网格，设 $M_h,T_h$ 为复合中点值和梯形值。证明细化一步有 $M_h\le M_{h/2}\le\int f\le T_{h/2}\le T_h$。
+\end{lectureproblem}
+\begin{lecturesolution}
+设一个父区间为 $[u,v]$。其中心是两个子区间中心的平均，故凸性给出父中点面积不超过两个子中点面积之和。又中心函数值不超过两端函数值的平均，所以同一父区间的子梯形面积之和不超过父梯形面积。对任一小段，弦在图像上方；对称两点 $m-t,m+t$ 的函数值平均不低于 $f(m)$。两式分别积分，给出该段上梯形面积为上界、中点面积为下界。各段求和即得整条不等式，且随网格尺寸趋零，两种求积都由 Riemann 积分定义趋于 $\int f$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{梯形、中点与 Simpson 公式的组合}{357--358}{374--375}
+补出正文中由矩形公式和梯形公式组合得到 Simpson 公式的系数，并解释二阶误差如何相消。
+\end{lectureproblem}
+\begin{lecturesolution}
+在一段上令步长为 $h$，则 $T_{h/2}=(T_h+M_h)/2$。当组合 $aT_h+bM_h$ 对常数精确时，$a+b=1$；当对二次函数也精确时，由其二阶导数为常数，两项的误差分别为 $h^3f''/12$ 和 $-h^3f''/24$，所以 $2a-b=0$。故 $a=1/3,b=2/3$，所得公式为 $(T_h+2M_h)/3=(4T_{h/2}-T_h)/3$，恰是每段两端权重 $h/6$、中点权重 $2h/3$ 的 Simpson 公式。奇次中心幂因对称而精确。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Simpson 与修正梯形的异向误差（延伸）}{357--358}{374--375}
+设 $f\in C^4[a,b]$ 且 $f^{(4)}\ge0$，证明带导数修正的梯形值和 Simpson 值分居积分两侧，并判定取等。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $h=b-a$，带修正的梯形值为 $C=T_h-h^2[f'(b)-f'(a)]/12$。例题 11.3.5 给出 $\int f-C=\int_a^b (x-a)^2(x-b)^2 f^{(4)}(x)\dd x/24\ge0$。对 Simpson 值 $S$，其误差 $S-\int f$ 有非负核：在右半段，令 $d=(b-a)/2$、$y=b-x$，该核为 $y^3(4d-3y)/72$；左半段由对称得到。两核在开区间都严格为正，故若任一端点不等式取等，由 $f^{(4)}$ 连续、非负得 $f^{(4)}=0$，即 $f$ 为次数至多三的多项式。反之这种多项式两边均取等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二分 Simpson 的六阶外推（延伸）}{358}{375}
+设 $S_1$ 是 $[a,b]$ 上一次 Simpson 值，$S_2$ 是对两半分别应用后求和的值。证明 $(16S_2-S_1)/15$ 对五次以下多项式精确，对 $C^6$ 函数给出常数明确的误差界。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $f$ 为四次多项式时，四阶导数恒定，单区间 Simpson 误差为 $h^5f^{(4)}/2880$，其中 $h=b-a$。二分后两段误差之和变为原来的 $1/16$，故上述组合消去四次误差；对三次及以下原公式已经精确。以区间中点为原点，五次幂的积分和两个 Simpson 值皆因对称为零。故所有次数至多五的多项式均精确。Taylor 五次截断后，余项 $r$ 在全段满足 $\|r\|_\infty\le(h/2)^6\|f^{(6)}\|_\infty/720$。$S_1,S_2$ 各为总权重 $h$ 的正权求和，因此外推与积分之差绝对值不超过 $(32h/15)\|r\|_\infty$，即不超过 $h^7\|f^{(6)}\|_\infty/21600$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{两节点求积的唯一性与四次误差（延伸）}{358}{375}
+在 $[-1,1]$ 上，求所有对三次及以下多项式都精确的两个不同节点的实权求积公式，并检验其对 $x^4$ 的误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+设节点 $s,t$，则 $p(x)=(x-s)(x-t)$ 与 $xp(x)$ 的求积值均为零。由精确性可得 $\int_{-1}^1p=2/3+2st=0$ 及 $\int_{-1}^1 xp=-2(s+t)/3=0$。故 $s,t$ 为 $\pm1/\sqrt3$。对 $1,x$ 的矩方程确定两个权重都为 $1$。反过来，对常数和二次幂回代可知精确，奇次幂由对称精确。对 $x^4$，求积为 $2/9$，积分为 $2/5$，积分减求积的误差为 $8/45$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{带等距三分节点的三次精确公式（延伸）}{358}{375}
+在 $[a,b]$ 的两个端点和两个三等分点上构造对次数至多三的多项式精确的求积公式。它对四次多项式是否仍精确？
+\end{lectureproblem}
+\begin{lecturesolution}
+先在线性变换后的 $[-1,1]$ 上取节点 $-1,-1/3,1/3,1$，由对称取两端权重 $A$、两个内点权重 $B$。对 $1,x^2$ 匹配积分得 $A+B=1$、$A+B/9=1/3$，故 $A=1/4,B=3/4$。对两个奇次幂自动精确。变回原区间后，两端和两内点的权重依次为 $(b-a)(1,3,3,1)/8$。在 $[-1,1]$ 对 $x^4$ 的求积为 $14/27$，与积分 $2/5$ 不等。各节点互异，三次 Lagrange 基函数还表明给定节点时权重唯一。
+\end{lecturesolution}
+
+\begin{lectureproblem}{长短轴平均值固定时的椭圆周长二阶项（延伸）}{355--356}{372--373}
+设椭圆的半轴为 $a=r(1+\varepsilon),b=r(1-\varepsilon)$，其中 $r>0$ 且 $|\varepsilon|<1$。证明周长等于 $2\pi r(1+\varepsilon^2/4+O(\varepsilon^4))$。
+\end{lectureproblem}
+\begin{lecturesolution}
+将周长除以 $4r$，积分表达为 $\int_0^{\pi/2}\sqrt{1-2\varepsilon\cos(2t)+\varepsilon^2}\dd t$。当 $|\varepsilon|\le1/4$，根号内不小于 $(1-|\varepsilon|)^2$，故对 $\varepsilon$ 的四阶导数在这个紧矩形上有界。设 $c=\cos(2t)$，根号的零阶、一阶、二阶 Taylor 项依次为 $1,-c\varepsilon,(1-c^2)\varepsilon^2/2$。由于 $t\mapsto\pi/2-t$ 将 $\varepsilon$ 替换为其相反数，积分是偶函数，一阶和三阶的积分系数为零。又 $\int_0^{\pi/2}(1-c^2)\dd t=\pi/4$。积分并乘回 $4r$ 即得展开，余项的 $O$ 常数与 $r$ 无关。
+\end{lecturesolution}
+
+\begin{lectureproblem}{同相端点的首项近似方向（延伸）}{355}{372}
+设 $w\in C^2[a,b]$，$a<b$ 均为 $2\pi$ 的整数倍。证明在 $w''\ge0$ 时 $\int_a^bw(x)\sin x\,\dd x\le w(a)-w(b)$，并写出取等条件。
+\end{lectureproblem}
+\begin{lecturesolution}
+先用 $-\cos x$ 分部积分，再用 $\sin x$ 分部积分。为了判断余项的符号，等价地在第二步使用 $\cos x-1$，其在两端都为零。直接计算得
+\[
+ \int_a^b w(x)\sin x\,\dd x
+ =w(a)-w(b)-\int_a^b (1-\cos x)w''(x)\,\dd x .
+\]
+因核非负，结论成立。若取等，则 $w''$ 在开集 $\{x:\cos x\ne1\}$ 上为零；由连续性，在全段为零，所以 $w$ 为仿射函数。反之仿射函数显然取等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 11.3.4 注的微分中值证法}{357}{374}
+补出原书关于引入上限积分的说明。用 Rolle 定理给出梯形误差的中值形式。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $F(x)=\int_0^x f(t)\dd t$，取三次多项式 $P$ 使 $P(0)=F(0)$、$P(h)=F(h)$、$P'(0)=f(0)$、$P'(h)=f(h)$。具体地，写 $P(x)=F(0)+f(0)x+A x^2+B x^3$，由 $h$ 处的两个条件解得
+\[
+ 6B=\frac{12}{h^3}\left(\frac h2[f(0)+f(h)]-\int_0^h f\right).
+\]
+令 $G=F-P$。$G$ 在两端为零，故 $G'$ 在某个内点也为零；加上 $G'(0)=G'(h)=0$，两次应用 Rolle 定理可得 $G''$ 的两个不同内点零点。再用一次 Rolle 定理得 $G'''(\xi)=0$，其中 $0<\xi<h$。因 $G'''=f''-6B$，代入上式即得结论。
+\end{lecturesolution}
+
 \lecturesection{11.3.3 练习题}
 
 \begin{lectureproblem}{11.3.3 第 1 题}{359}{376}
