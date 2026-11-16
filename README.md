@@ -1,12 +1,23 @@
 # 三千弱水 · 数学分析
 
-| 查找 | 入口 |
-| --- | --- |
-| 习题集与讲义 | [书目、分册、勘误和编译命令](books/) |
-| 数学分析译著 | [Rudin、卓里奇、Aksoy、Pólya–Szegő 等 9 套书稿](translations/) |
-| 高校课程题库 | [北大、清华历年试卷、专题题解和课程作业](exams/) |
-| 专题讲义与图谱 | [数列上下极限、高等数学百图、复变函数百图及专题译稿](topics/) |
-| 大学生竞赛辅导 | [《全国大学生数学竞赛辅导教程 · 数学分析篇》](training/undergraduate-contest/) |
-| PDF 与 ZIP | [教材、竞赛训练和微积分专题下载](resources/) |
+## 习题集与讲义
 
-[跨仓库迁移记录](docs/migration-2026-11-16.md) · [LaTeX 编译与排查](docs/build.md) · [全部 GitHub 仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+| 书目 | 分册源码 | 录入与复核 |
+| --- | --- | --- |
+| [周民强《数学分析习题演练》](books/exercise-drills/) | [第一册](books/exercise-drills/vol1/main.tex) · [第二册](books/exercise-drills/vol2/main.tex) · [第三册](books/exercise-drills/vol3/main.tex) | [录入进度](books/exercise-drills/PROGRESS.md) · [原书勘误](books/exercise-drills/ERRATA.md) · [复核范围](books/exercise-drills/ERRATA.md#复核范围) |
+| [谢惠民等《数学分析习题课讲义》](books/lecture-notes/) | [上册](books/lecture-notes/upper/main.tex) · [下册](books/lecture-notes/lower/main.tex) | [录入进度](books/lecture-notes/PROGRESS.md) · [勘误与待核项](books/lecture-notes/ERRATA.md) |
+| [《数学分析习题集：中高难度1000例》](books/advanced-analysis-1000/) | [LaTeX](books/advanced-analysis-1000/main.tex) · [PDF](books/advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) | [编译说明](books/advanced-analysis-1000/README.md) |
+
+[书目与补充练习](books/) · [LaTeX 编译](docs/build.md)
+
+## 课程题库与专题
+
+| 资料 | 入口 |
+| --- | --- |
+| 北大、清华课程题库 | [历年试卷与专题题解](exams/pku-thu-calculus/) · [课程作业与考题](exams/pku-thu-coursework/) |
+| 数学分析译著 | [9 套译著、主稿与质检记录](translations/) |
+| 专题讲义与图谱 | [数列上下极限](topics/sequence-limsup-liminf/) · [同济高等数学百图](topics/tongji-calculus-tikz/) · [复变函数百图](topics/complex-analysis-tikz/) · [开放问题](topics/open-analysis-and-number-theory/) |
+| 大学生竞赛 | [数学分析辅导教程](training/undergraduate-contest/) · [竞赛训练资料](resources/#竞赛训练) |
+| 成品下载 | [按教材、微积分专题与竞赛查找 PDF／ZIP](resources/) |
+
+[跨仓库迁移与来源](docs/migration-2026-11-16.md) · [全部 GitHub 仓库](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)

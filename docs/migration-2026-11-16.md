@@ -13,6 +13,15 @@
 
 《数学分析习题演练》《数学分析习题课讲义》和《数学分析习题集：中高难度1000例》从本仓库旧根目录整理至 [books/](../books/)。北大、清华资料分为两个独立工程，题号、来源台账与排版入口各自维护。
 
-[成品索引](../resources/)中的 14 份 PDF/ZIP 可从交付归档的固定提交下载。考研、高考和竞赛整套试卷中的微积分章节随原套题维护。跨学科《数学千图》合订本留在讲义仓库，引用本仓库的高等数学与复变函数图源。
+[成品索引](../resources/)同时列出本库成品与交付归档。考研、高考和竞赛整套试卷中的微积分章节随原套题维护。跨学科《数学千图》合订本留在讲义仓库，引用本仓库的高等数学与复变函数图源。
 
 归集后修复了高校微积分题库的两处 CSV 引号及试卷题目锚点计数。上述四个文件的原始 Blob 可在[迁移提交](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/1db999365a454bc9d613816c1d97c2eba3cc4625)查看。
+
+## 补充迁移
+
+| 来源 | 文件数 | 去向 |
+| --- | ---: | --- |
+| [数学交付归档](https://github.com/jackxiang0329-source/math-delivery-packs/tree/04cc74e3602526c43262edb247ef8585fa978a84) | 5 | [教材与竞赛训练的 PDF、ZIP](../resources/) |
+| [考研数学历史归档](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/tree/978aaabe15752f3fe43def9eab813ae005f322a0) | 4 | [反函数与极限补充练习的源码及核验记录](../books/calculus-reference-exercises/) |
+
+[补充迁移清单](migration-followup-2026-11-16.tsv)记录每个文件的原路径、源提交及 Git Blob SHA。仍由交付归档提供的文件见[下载索引](../resources/)。补充练习的题干与原归档 PDF 的同版关系待核，先按参考练习保存。
