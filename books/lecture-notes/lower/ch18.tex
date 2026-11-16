@@ -511,6 +511,117 @@ $|p_j-p|\le |T_jp_j-T_jp|+|T_jp-Tp|\le q|p_j-p|+|T_jp-Tp|$，
 压缩定理保证 $x_j\to p$。因 $T(p)=p$，该误差比就是 $T$ 在 $p$ 与 $x_j$ 之间差商的绝对值，趋于 $|T'(p)|$。当 $T'(p)=0$ 时，在一个足够小的闭邻域以 $M$ 表示 $|T''|$ 的上界。充分大的 $j$ 都落在该邻域，Taylor 公式给 $|x_{j+1}-p|\le (M/2)|x_j-p|^2$。若迭代实际到达 $p$，从该步起误差恒为零，平方界仍成立。
 \end{lecturesolution}
 
+\lecturesection{18.2 压缩迭代的组合、扰动与参数估计}
+
+\begin{lectureproblem}{放松迭代的最优统一收缩系数（延伸）}{161}{172}
+设 $T$ 是欧氏空间中非空闭凸集上的 $q$-压缩自映射，$0\le q<1$。对 $0<\lambda\le1$，求 $S=(1-\lambda)I+\lambda T$ 的最优统一压缩界，并说明其不动点。
+\end{lectureproblem}
+\begin{lecturesolution}
+凸性给 $S$ 为自映射，三角不等式给 $|Sx-Sy|\le(1-\lambda+\lambda q)|x-y|$。在实轴取 $T(x)=qx$ 达到此常数。又 $Sx=x$ 等价于 $Tx=x$，所以它与 $T$ 有同一个唯一不动点。
+\end{lecturesolution}
+
+\begin{lectureproblem}{过松弛参数下的统一充分范围（延伸）}{161}{172}
+设 $T$ 是全空间上的 $q$-压缩映射。对 $\lambda>1$，求保证 $(1-\lambda)I+\lambda T$ 对所有此类 $T$ 都严格压缩的范围。
+\end{lectureproblem}
+\begin{lecturesolution}
+由三角不等式，上界为 $\lambda-1+\lambda q$，在 $T(x)=-qx$ 时达到，因而严格压缩恰当 $1<\lambda<2/(1+q)$。在临界值，这个例子的迭代恰为 $x\mapsto-x$，除零点外形成两点交替；超过临界值则该例的非零轨道发散。
+\end{lecturesolution}
+
+\begin{lectureproblem}{可变步长放松收敛的充要条件（延伸）}{161}{172}
+设 $T$ 是欧氏空间中非空闭凸集上的 $q$-压缩自映射，$0\le q<1$，$0<\lambda_n\le1$。判定何时所有此类映射的迭代
+$x_{n+1}=(1-\lambda_n)x_n+\lambda_n Tx_n$ 都趋于不动点。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $q>0$ 时所求条件为 $\sum_n\lambda_n=\infty$；当 $q=0$ 时还允许存在某步 $\lambda_n=1$。事实上，记不动点为 $p$，误差每步至多乘 $1-(1-q)\lambda_n$。由 $1-t\le e^{-t}$ 得
+\[
+ \|x_n-p\|\le\|x_0-p\|\exp\!\left[-(1-q)\sum_{k<n}\lambda_k\right].
+\]
+这证明级数发散时的收敛。在 $q=0$ 且某步 $\lambda_n=1$ 的情形，该步误差直接变为零。反过来，若 $\sum_n\lambda_n<\infty$ 且没有零因子，在实轴取 $T(x)=qx$ 和非零初值，则迭代误差恰为初值误差乘相应的有限乘积。置 $t_n=(1-q)\lambda_n$，则 $t_n\to0$，利用 $0\le-\ln(1-t_n)\le2t_n$ 对充分大的 $n$ 成立，可知乘积趋于严格正数，所以迭代不趋于不动点。
+\end{lecturesolution}
+
+\begin{lectureproblem}{矩阵加权范数中的迭代收敛（延伸）}{161}{172}
+设线性映射的各分量满足 $|(Ax)_i|\le\sum_j m_{ij}|x_j|$，其中 $m_{ij}\ge0$。若有 $w_i>0$ 及 $q<1$ 使 $\sum_jm_{ij}w_j\le q w_i$，证明任意仿射迭代 $x_{n+1}=Ax_n+b$ 收敛到唯一不动点。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $\|x\|_w=\max_i |x_i|/w_i$ 定义范数。分量上界直接给 $\|Ax\|_w\le q\|x\|_w$。这一范数与欧氏范数等价，空间完备。对 $Ax+b$ 应用压缩映射原理得到不动点 $p$，且 $\|x_n-p\|_w\le q^n\|x_0-p\|_w$。由于 $\|x\|_2\le(\sum_iw_i^2)^{1/2}\|x\|_w$，同样得到欧氏误差控制。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非线性三角迭代的分量误差（延伸）}{161}{172}
+设 $T(x,y)=(F(x),G(x,y))$ 是 $\mathbb R^d	imes\mathbb R^m$ 的自映射，$F$ 的 Lipschitz 常数为 $q<1$；$G$ 对 $x,y$ 分别有常数 $L,s$，$s<1$。证明存在唯一不动点，并估计第二坐标的迭代误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+先解出 $F$ 的唯一不动点 $x_*$，再解 $y\mapsto G(x_*,y)$ 的唯一不动点 $y_*$。由 $|x_n-x_*|\le q^n|x_0-x_*|$，第二坐标误差满足 $d_{n+1}\le sd_n+Lq^n|x_0-x_*|$。归纳得
+$d_n\le s^nd_0+L|x_0-x_*|\sum_{j=0}^{n-1}s^{n-1-j}q^j$。
+若 $q\ne s$，和为 $(s^n-q^n)/(s-q)$；若 $q=s>0$，它为 $nq^{n-1}$。两者均趋零。若 $q=s=0$，第二步后误差为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{平方可和迭代误差的整体估计（延伸）}{161}{172}
+设 $d_{n+1}\le qd_n+\eta_n$，其中 $d_n,\eta_n\ge0$、$0\le q<1$，且 $\sum_n\eta_n^2<\infty$。证明 $\sum_n d_n^2<\infty$ 并给显式界。
+\end{lectureproblem}
+\begin{lecturesolution}
+归纳得 $d_n\le q^nd_0+\sum_{j<n}q^{n-1-j}\eta_j$。在 $\ell^2$ 范数中，后一列是 $\eta$ 的各次平移乘 $q^k$ 后之和。平移保持其范数，三角不等式给有限部分范数至多 $\|\eta\|_2/(1-q)$；借助非负性逐项递增求极限，得到同一界。初值列的范数为 $d_0/\sqrt{1-q^2}$，相加即得 $\|d\|_2$ 的上界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{误差衰减率与压缩率的临界匹配（延伸）}{161}{172}
+设 $d_{n+1}\le qd_n+C\rho^n$，其中 $0<q,\rho<1$。分别在 $q\ne\rho$ 和 $q=\rho$ 时给出收敛速度，并说明临界因子能否删去。
+\end{lectureproblem}
+\begin{lecturesolution}
+反复代入得 $d_n\le q^nd_0+C\sum_{k=0}^{n-1}q^{n-1-k}\rho^k$。若 $q\ne\rho$，求等比和得到 $O(\max(q,\rho)^n)$。若 $q=\rho$，和恰为 $nq^{n-1}$，所以一般为 $O(nq^n)$。取等号递推 $x_{n+1}=qx_n+Cq^n$、$x_0=0$，恰得 $C n q^{n-1}$，故不能统一省掉因子 $n$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{局部压缩的闭球残差判据（延伸）}{161}{172}
+设 $T$ 在闭球 $\overline B(a,R)$ 上有 Lipschitz 常数 $q<1$，且 $\|T(a)-a\|\le(1-q)R$。证明闭球上有唯一不动点，并给出它到球心的距离界。
+\end{lectureproblem}
+\begin{lecturesolution}
+对球内任一点 $x$，有 $\|T(x)-a\|\le q\|x-a\|+\|T(a)-a\|\le R$，所以它确为闭球自映射。由压缩定理得 $p$。比较 $p$ 和 $a$ 给 $\|p-a\|\le\|T(a)-a\|/(1-q)$。例取实轴上 $a=0$、$T(x)=qx+(1-q)R$，不动点是 $R$，说明残差等号允许根在边界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{一致压缩下不动点的二阶参数公式（延伸）}{161}{172}
+设 $T(s,x)$ 为 $C^2$，标量参数 $s$，且关于 $x\in\mathbb R^d$ 一致压缩。若 $p(s)=T(s,p(s))$，求 $p''(s)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由于 $\|T_x\|\le q<1$，矩阵 $I-T_x$ 可逆。对 $x-T(s,x)=0$ 用隐函数定理，结合不动点唯一性知 $p$ 为 $C^2$。一阶有 $(I-T_x)p'=T_s$，再求导得到
+\[
+ (I-T_x)p''=T_{ss}+2T_{sx}p'+T_{xx}[p',p'] .
+\]
+各导数均在 $(s,p(s))$ 处取值，乘以 $(I-T_x)^{-1}$ 即为显式二阶公式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{不动点参数估计的最佳全局因子（延伸）}{161}{172}
+设 $T_s$ 是欧氏空间的同一非空闭子集上的自映射，具有共同压缩常数 $q<1$。固定 $0<\alpha\le1$，假设对参数有 $\|T_s(x)-T_t(x)\|\le L|s-t|^\alpha$。求不动点映射的 Hölder 上界，并证明系数最优。
+\end{lectureproblem}
+\begin{lecturesolution}
+比较 $p_s=T_s(p_s)$ 与 $p_t=T_t(p_t)$，先插入 $T_s(p_t)$，得 $(1-q)\|p_s-p_t\|\le L|s-t|^\alpha$。对 $0<\alpha\le1$，在 $s\ge0$、实轴 $x$ 上取 $T_s(x)=qx+Ls^\alpha$。由 $u\mapsto u^\alpha$ 的次可加性（由凹性和在零点取零得到），有 $|s^\alpha-t^\alpha|\le|s-t|^\alpha$，参数条件成立，而不动点 $p_s=Ls^\alpha/(1-q)$ 在 $t=0$ 时取等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{两映射交换时的公共不动点（延伸）}{160--161}{171--172}
+设 $T$ 是非空闭集 $K$ 上的压缩自映射，$S:K\to K$ 只满足 $ST=TS$。证明存在唯一公共不动点，并说明是否需要 $S$ 连续。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $T$ 的唯一不动点为 $p$。由交换关系 $T(Sp)=S(Tp)=Sp$，故 $Sp$ 也是 $T$ 的不动点，唯一性给 $Sp=p$。任何公共不动点自然是 $T$ 的不动点，因此唯一。证明中没有对 $S$ 取极限，所以不需要其连续。
+\end{lecturesolution}
+
+\begin{lectureproblem}{只在紧集上逐点缩距的固定点（延伸）}{160--161}{171--172}
+设非空紧集 $K$ 及映射 $T:K\to K$ 满足 $\|Tx-Ty\|<\|x-y\|$ 对所有 $x\ne y$ 成立。即使没有小于一的统一 Lipschitz 常数，也证明它有唯一不动点且迭代收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+缩距给 $T$ 的连续性，故 $r(x)=\|x-Tx\|$ 在紧集取得最小值。若最小值在 $x$ 处严格正，则 $r(Tx)=\|Tx-T^2x\|<r(x)$，矛盾。故有不动点 $p$，唯一性由严格缩距得到。对任意轨道，$\|T^nx-p\|$ 非增趋于 $\ell$。由紧性取 $T^{n_j}x\to y$，则 $\|y-p\|=\ell$，同时由连续性 $\|Ty-p\|=\ell$。若 $\ell>0$，与严格缩距矛盾，所以 $\ell=0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{紧集严格缩距迭代可仅有幂次速度（延伸）}{160--161}{171--172}
+取 $p>0$，在 $[0,1]$ 定义 $T(x)=x/(1+x^p)^{1/p}$。证明它严格缩短不同点之间的距离，求从 $x_0>0$ 开始的轨道，并判断是否存在小于一的统一 Lipschitz 常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+映射保持 $[0,1]$。对 $x>0$，有 $T'(x)=(1+x^p)^{-1/p-1}\in(0,1)$。任意不同点之间的开区间都位于 $(0,1)$，故中值定理给严格缩距。另一方面 $T(x)/x\to1$ 当 $x\downarrow0$，所以统一 Lipschitz 常数至少为一。零点是不动点，正初值的迭代恒正，且 $x_{n+1}^{-p}=x_n^{-p}+1$，于是 $x_n=(x_0^{-p}+n)^{-1/p}$。因此 $x_n\sim n^{-1/p}$，对每个 $0<q<1$ 都有 $x_n/q^n\to+\infty$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{迭代对幂次衰减误差的一阶响应（延伸）}{161}{172}
+设 $0<q<1$、$\alpha>0$、$C\ne0$，$\eta_k\sim C(k+1)^{-\alpha}$。对任意实初值，求 $x_{n+1}=qx_n+\eta_n$ 的首项渐近式。
+\end{lectureproblem}
+\begin{lecturesolution}
+展开为 $x_n=q^nx_0+\sum_{j=0}^{n-1}q^j\eta_{n-1-j}$。对固定 $j$，有 $n^\alpha\eta_{n-1-j}\to C$。取 $B$ 使 $|\eta_k|\le B(k+1)^{-\alpha}$。当 $j\le n/2$ 时，$n^\alpha|\eta_{n-1-j}|\le 2^\alpha B$；先对有限个 $j$ 取极限，再用几何尾和控制其余项。对 $j>n/2$，整段的绝对值在乘上 $n^\alpha$ 后至多为 $Bn^\alpha q^{\lfloor n/2\rfloor}/(1-q)$，趋于零。初值项也在同一归一化下趋零。因此 $n^\alpha x_n\to C\sum_{j\ge0}q^j=C/(1-q)$。
+\end{lecturesolution}
+
 \lecturesection{18.2.5 练习题}
 
 \begin{lectureproblem}{18.2.5 第 1 题}{161}{172}
