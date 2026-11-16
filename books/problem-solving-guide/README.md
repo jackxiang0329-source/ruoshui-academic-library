@@ -5,7 +5,7 @@
 - [阅读题解 PDF（128 页）](solutions.pdf) · [LaTeX 主稿](main.tex)
 - [录入进度与原页定位](PROGRESS.md) · [勘误及限定条件](ERRATA.md)
 
-PDF 由同目录 LaTeX 源码编译。七章 508 个题号均与源码一致，保留题源页码与章节书签。
+现有 128 页 PDF 由提交 `acc3f0c` 的 LaTeX 源码编译，含七章 508 题及章节书签。本目录的 LaTeX 源码另含后续 12 题的复核修订，待下次编译同步至 PDF。
 
 ## 编译
 
