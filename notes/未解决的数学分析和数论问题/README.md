@@ -1,50 +1,5 @@
-# 《未解决的数学分析和数论问题》翻译项目
+# 未解决的数学分析和数论问题
 
-## 项目说明
+请在[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/open-analysis-and-number-theory)阅读、编译或维护。
 
-本目录是《未解决的数学分析和数论问题》的中文翻译排版项目，模板复用自《分析学中的若干问题及其历史》翻译项目（elegantbook + XeLaTeX + MiKTeX）。
-
-## 目录结构
-
-| 文件 | 说明 |
-|------|------|
-| `未解决的数学分析和数论问题.tex` | 编译主文件，含主体内容、排版设置与附录 |
-| [共享旧版模板](../../templates/elegantbook-legacy/) | 文档类及封面绘图 |
-| `翻译质检规范.md` | 翻译质量检查规范（公式、推导、术语、标点、中文习惯、排版六类） |
-
-## 内容结构
-
-- 第 1 章《分析与偏微分方程中的七十五个问题》（据 V. Maz'ya 2018 年论文）：
-  基本记号、Sobolev 空间、积分算子、线性椭圆算子、非线性椭圆算子、抛物/双曲/一般算子、定常 Stokes 与 Navier--Stokes、表面波理论、杂项
-- 第 2 章《数论中的若干未解决问题》（据 Klee \& Wagon《平面几何与数论中的新旧未解决问题》）
-
-问题环境为 `\begin{problem}[可选标题]...\end{problem}`，按节编号（如"问题 1.2.1"）。
-
-## 编译方式
-
-```
-xelatex 未解决的数学分析和数论问题.tex
-xelatex 未解决的数学分析和数论问题.tex
-```
-
-需编译两次以生成目录。
-
-## 章节录入规范
-
-每章按以下结构录入：
-
-```latex
-\chapter{章标题}
-\section{节标题}
-
-正文中文叙述，短公式用 $...$ 行内，含 \sum/\int/\frac 的大公式用 \[...\] 显示。
-定理用 \begin{theorem}{定理名}{label} ... \end{theorem}
-证明用 \begin{proof} ... \end{proof}
-```
-
-## 待办
-
-- [x] 录入主体内容（75 个分析与 PDE 问题 + 数论问题）
-- [ ] 补充原著信息（作者、出版社、年份）
-- [ ] 撰写译者序（替换占位文本）
-- [ ] 翻译作者序言
+[迁移前源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/1eeffd58be8b3dbd4814f92b8f3ba7af740cef23/notes/%E6%9C%AA%E8%A7%A3%E5%86%B3%E7%9A%84%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E5%92%8C%E6%95%B0%E8%AE%BA%E9%97%AE%E9%A2%98)

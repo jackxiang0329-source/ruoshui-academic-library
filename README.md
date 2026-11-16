@@ -11,18 +11,18 @@
 | 讲义 | 源码 |
 | --- | --- |
 | 初等数学 | [001–100](projects/elementary-mathematics-tikz/README.md) |
-| 同济版高等数学 | [001–100](projects/tongji-calculus-tikz/README.md) |
+| 同济版高等数学 | [001–100](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/tongji-calculus-tikz) |
 | 同济版线性代数 | [001–100](projects/tongji-linear-algebra-tikz/README.md) |
 | 概率论与数理统计 | [001–100](projects/probability-statistics-tikz/README.md) |
 | 解析几何 | [001–100](projects/analytic-geometry-tikz/README.md) |
-| 复变函数 | [001–100](projects/complex-analysis-tikz/README.md) |
+| 复变函数 | [001–100](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/complex-analysis-tikz) |
 | 数理方程 | [001–100](projects/math-physics-equations-tikz/README.md) |
 | 数值分析 | [001–100](projects/numerical-analysis-tikz/README.md) |
 | 常微分方程 | [001–100](projects/ordinary-differential-equations-tikz/README.md) |
 | 离散数学 | [001–100](projects/discrete-mathematics-tikz/README.md) |
 | 运筹学与数学建模 | [001–100](projects/operations-research-modeling-tikz/README.md) |
 
-每套讲义的主稿、可编辑 TikZ 图、编译说明和逐图质检均在各自的项目目录内，统一使用 [ElegantBook 4.7 模板](templates/elegantbook/)。
+各套讲义的入口链接到主稿、可编辑 TikZ 图、编译说明和逐图质检，统一使用 [ElegantBook 4.7 模板](templates/elegantbook/)。
 
 ## 相关仓库
 

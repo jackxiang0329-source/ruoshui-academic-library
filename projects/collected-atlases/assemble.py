@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Collect the existing TikZ atlases under a shared XeLaTeX master."""
+import argparse
 import json
+import os
 import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+MOVED_VOLUMES = {"tongji-calculus-tikz", "complex-analysis-tikz"}
 VOLUMES = [
     ("elementary-mathematics-tikz", "初等数学", "从数轴与代数关系出发，读懂函数图像、几何构造和初等概率。"),
     ("analytic-geometry-tikz", "解析几何", "用向量、方程和投影描述直线、平面、二次曲面与空间轨迹。"),
@@ -45,6 +48,17 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--analysis-root", type=Path,
+        default=HERE.parents[2] / "ruoshui-math-analysis",
+        help="checkout containing topics/tongji-calculus-tikz and topics/complex-analysis-tikz",
+    )
+    args = parser.parse_args()
+    analysis_topics = args.analysis_root.resolve() / "topics"
+    for slug in sorted(MOVED_VOLUMES):
+        if not (analysis_topics / slug / "main.tex").is_file():
+            parser.error(f"missing {slug} source in {analysis_topics}; set --analysis-root")
     built = HERE / "_generated"
     built.mkdir(exist_ok=True)
     metadata = []
@@ -52,7 +66,8 @@ def main():
     edits = []
     volumes_tex = []
     for volume, (slug, title, blurb) in enumerate(VOLUMES, 1):
-        source = HERE.parent / slug
+        source = (analysis_topics if slug in MOVED_VOLUMES else HERE.parent) / slug
+        source_from_here = Path(os.path.relpath(source, HERE)).as_posix()
         tex = (source / "main.tex").read_text(encoding="utf-8")
         preamble = tex[tex.index(r"\definecolor"):tex.index(r"\newcommand{\BookTitle}")]
         manuscript = tex.split(r"\mainmatter", 1)[1].split(r"\end{document}", 1)[0]
@@ -126,7 +141,7 @@ def main():
                 return rf"\hyperlink{{fig:{volume}-{formatted_number(target)}}}{{{formatted_number(target)}}}"
             caption = FIGURE_REF.sub(lambda m: link(labels[m.group(1)]), caption)
             caption = NUMBER_REF.sub(lambda m: "图~" + link(int(m.group(1))), caption)
-            book.append(rf"\AtlasFigure{{{formatted_number(n)}}}{{../{slug}/figures/{file}.tex}}{{{caption}}}")
+            book.append(rf"\AtlasFigure{{{formatted_number(n)}}}{{{source_from_here}/figures/{file}.tex}}{{{caption}}}")
             figure_metadata.append({"number": n, "file": file, "original": original,
                                     "caption": caption, "review": review[n]})
         metadata[-1]["figures"] = figure_metadata
