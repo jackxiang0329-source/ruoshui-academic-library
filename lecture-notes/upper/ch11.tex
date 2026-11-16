@@ -314,6 +314,21 @@ $p=1$ 时逐点用三角不等式再积分；取等恰在 $fg\ge0$ 几乎处处�
 若有零范数则等号成立。对任意变号组合却无普遍反向式，在 $[0,1]$ 取 $f\equiv1,g\equiv-1$，左侧为零，右侧为 $2$。
 \end{lecturesolution}
 
+\lecturesection{11.2 积分 Schwarz 的离散证明}
+
+\begin{lectureproblem}{11.2 Schwarz 不等式的原书证 2}{347}{364}
+设 $f,g$ 在 $[a,b]$ 上 Riemann 可积。由离散 Cauchy--Schwarz 不等式和等距分划证明积分 Schwarz 不等式。
+\end{lectureproblem}
+\begin{lecturesolution}
+在等距分划每一格 $I_i$ 取点 $\xi_i$，记 $h=(b-a)/N$。对向量 $(\sqrt h\,f(\xi_i))$ 与 $(\sqrt h\,g(\xi_i))$ 用离散不等式，得到
+\[
+ \left(h\sum_{i=1}^N f(\xi_i)g(\xi_i)\right)^2
+ \le \left(h\sum_{i=1}^N f(\xi_i)^2\right)
+     \left(h\sum_{i=1}^N g(\xi_i)^2\right).
+\]
+Riemann 可积函数之积仍可积，网格宽度趋零时三个和均收敛到相应积分。取极限即得 $(\int_a^b fg)^2\le(\int_a^b f^2)(\int_a^b g^2)$。等距分划的归一化与原书的 $1/N$ 写法一致，因为两边都乘了 $(b-a)^2$。
+\end{lecturesolution}
+
 \lecturesection{11.2.1 至 11.2.4 积分不等式的例题}
 
 \begin{lectureproblem}{例题 11.2.1}{344--345}{361--362}
@@ -585,6 +600,49 @@ $P\ge0$，且 $\int_0^h P(x)\,\dd x=h^5/720$，由积分中值定理，余项等
 两因子都非负，故总积分非负。若积分为零，则由连续性及开半周期内 $\sin t>0$，每一周期都有 $w(t)=w(t+\pi)$ 对整个闭半周期成立。特别地在半周期的两个端点均取等，再由单调性得到 $w$ 在整个周期上恒定；相邻周期共用端点，故在全段恒定。反之常函数积分为零。取 $w(x)=1/x$ 以及 $m=50,n=100$，原积分严格为正。
 \end{lecturesolution}
 
+\lecturesection{11.3.2 抛物线求积的误差}
+
+\begin{lectureproblem}{命题 11.3.1 的二阶修正特例}{356--358}{373--375}
+设 $h=(b-a)/N$，$f\in C^6[a,b]$，$T_h$ 为复合梯形求积。给出 Euler--Maclaurin 公式取 $m=2$ 时的各项及余项，补全例题 11.3.5 后的留证。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $[g]_a^b=g(b)-g(a)$。沿每个长为 $h$ 的小区间，用 $B_j'=jB_{j-1}$ 作与例题 11.3.5 相同的分部积分。偶阶的端值为 $B_2(0)=1/6$、$B_4(0)=-1/30$、$B_6(0)=1/42$；偶阶在两端相等，奇阶 $3,5$ 在两端为零。相邻小区间的公共端点抵消，余下
+\[
+ T_h-\int_a^b f
+ =\frac{h^2}{12}[f']_a^b-\frac{h^4}{720}[f^{(3)}]_a^b
+   +\frac{h^6}{720}\int_a^b w(x)f^{(6)}(x)\dd x ,
+\]
+其中 $w(x)=B_6(0)-B_6(\{(x-a)/h\})$。写 $t=\{(x-a)/h\}$，直接展开给
+\[
+ w=t^2(1-t)^2\bigl(\tfrac12+t(1-t)\bigr)\ge0.
+\]
+又因 $\int_0^1 B_6(t)\dd t=0$，$\int_a^b w(x)\dd x=(b-a)/42$。因此最后一项等于 $(b-a)h^6 f^{(6)}(\xi)/30240$，某个 $\xi\in[a,b]$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 11.3.6 的 Simpson 误差（延伸）}{358}{375}
+设 $f\in C^4[a,b]$，$a<b$。求单区间 Simpson 公式的误差，并写出等距复合情形的整体界。
+\end{lectureproblem}
+\begin{lecturesolution}
+先在 $[0,1]$ 令 $L(g)=[g(0)+4g(1/2)+g(1)]/6-\int_0^1g$。因 $L$ 消去三次及以下多项式，Taylor 积分余项和换序给
+\[
+ L(g)=\int_0^1 K(t)g^{(4)}(t)\dd t,\qquad
+ K(t)=L\bigl((\,\cdot-t)_+^3/6\bigr).
+\]
+直接计算得 $K(t)=t^3(2-3t)/72$（$0\le t\le1/2$），而 $K(t)=K(1-t)$（$1/2\le t\le1$）。核非负。取 $g(x)=x^4$，有 $\int_0^1K=L(g)/24=1/2880$。由积分中值定理和线性缩放，单区间误差为 $(b-a)^5 f^{(4)}(\xi)/2880$（求积值减积分值）。等分为 $N$ 个长度为 $h=(b-a)/N$ 的面板，每个面板使用自身中点，求和得整体绝对误差不超过 $(b-a)h^4\|f^{(4)}\|_\infty/2880$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 11.3.6 注的截面求积}{358}{375}
+证明 Simpson 截面公式对球、直圆锥以及底面平行的直圆台完全精确，并说明直圆台的体积公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+设两截面间轴向距离为 $H>0$。球在垂直于轴的截面上的面积是 $\pi(R^2-t^2)$（$t$ 从球心所在横截面量起，$|t|\le R$）。圆锥及圆台的截面半径沿轴线性变化，故面积是 $t$ 的至多二次多项式。以上均满足例题 11.3.6 的精确性条件。设圆台上下底半径为 $r_0,r_1\ge0$，中截面半径为 $(r_0+r_1)/2$，所以
+\[
+ V=\frac{\pi H}{6}\bigl[r_0^2+(r_0+r_1)^2+r_1^2\bigr]
+  =\frac{\pi H}{3}(r_0^2+r_0r_1+r_1^2).
+\]
+圆锥是一个半径为零的情形。对整球取两极截面，得到 $4\pi R^3/3$。
+\end{lecturesolution}
+
 \lecturesection{11.3.3 练习题}
 
 \begin{lectureproblem}{11.3.3 第 1 题}{359}{376}
@@ -820,6 +878,42 @@ $\sqrt x$ 严格递增，故积分 $\int_0^n\sqrt x\,\mathrm dx=2n\sqrt n/3$ 严
  \binom{2n}{n}\sim\frac{4^n}{\sqrt{\pi n}}.
 \]
 由正弦幂积分的递推式，$I_{2n}=\pi/(2R_n)$，于是 $\sqrt{2n}\,I_{2n}\to\sqrt{\pi/2}$。再用 $I_{2n+2}\le I_{2n+1}\le I_{2n}$，并注意相邻下标的平方根之比趋于 $1$，得到对全部整数 $m$ 均有 $\sqrt m\,I_m\to\sqrt{\pi/2}$。
+\end{lecturesolution}
+
+\lecturesection{11.4.2 Stirling 公式的进一步余项}
+
+\begin{lectureproblem}{11.4.2 公式（11.31）的前两项余量}{363--365}{380--382}
+令 $r_n=\ln(n!)-(n+\tfrac12)\ln n+n-\tfrac12\ln(2\pi)$。补证
+\[
+ 0<r_n-\left(\frac{1}{12n}-\frac{1}{360n^3}\right)<\frac{1}{1260n^5}
+ \qquad(n\ge1).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $z=1/(2n+1)$。由几何级数积分，
+\[
+ r_n-r_{n+1}=(n+\tfrac12)\ln(1+1/n)-1
+             =\sum_{j=1}^{\infty}\frac{z^{2j}}{2j+1}.
+\]
+记 $T(n)=1/(12n)-1/(360n^3)$，把 $n=(1-z)/(2z)$、$n+1=(1+z)/(2z)$ 代入，得
+\[
+ T(n)-T(n+1)=\frac{z^2}{3(1-z^2)}
+             -\frac{2z^4(3+z^2)}{45(1-z^2)^3}.
+\]
+右侧 $z^{2j}$ 的系数（$j\ge1$）为 $t_j=1/3-2(j-1)(2j-1)/45$。由通分，
+\[
+ \frac{1}{2j+1}-t_j=\frac{8(j-1)(j-2)(j+2)}{45(2j+1)}.
+\]
+对 $j=1,2$ 为零，对 $j\ge3$ 严格为正。再令 $U(n)=1/(1260n^5)$，则
+\[
+ U(n)-U(n+1)=\frac{16z^6(5+10z^2+z^4)}{315(1-z^2)^5}.
+\]
+对 $j\ge3$，其 $z^{2j}$ 的系数为 $u_j=8(j-1)(j-2)(2j-3)(2j-1)/945$。该系数与上一个差的比值为
+\[
+ \frac{(2j-3)(2j-1)(2j+1)}{21(j+2)}.
+\]
+它在 $j=3$ 等于 $1$，对 $j>3$ 严格大于 $1$，因为 $(2j-3)/(j+2)$ 以及其余两个正因子都严格增加。因此对 $0<z<1$ 有
+$0<(r_n-r_{n+1})-(T(n)-T(n+1))<U(n)-U(n+1)$。由基本 Stirling 公式 $r_n\to0$，而 $T(n),U(n)$ 也趋零；从 $n$ 向后求和，严格性由首个差项保证。
 \end{lecturesolution}
 
 \lecturesection{11.4.3 Taylor 积分余项的中值与误差}
