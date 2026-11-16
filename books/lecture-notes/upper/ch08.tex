@@ -1502,6 +1502,128 @@ $a_{2n}=2n\sin\theta/(1+\cos\theta)=2a_nb_n/(a_n+b_n)$。同时 $a_{2n}b_n=2n^2(
 系数非零，故对充分小的非零 $e$ 有 $0<|e_{\rm new}|\le C|e|^3\le |e|/2$。归纳知迭代始终留在邻域、误差不为零并趋零。于是 $|e_{\rm new}|/|e|^3\to |f^{(3)}(\xi)/(3f'(\xi))|>0$，阶恰为三。
 \end{lecturesolution}
 
+\lecturesection{8.7 Newton 法的误差阶、区间保护与迭代变体}
+
+\begin{lectureproblem}{单根附近任意首个非线性项的 Newton 误差（延伸）}{269--270}{286--287}
+设 $r$ 是单根，$f\in C^p$（$p\ge2$），$f^{(j)}(r)=0$（$2\le j<p$）、$f^{(p)}(r)\ne0$。求 Newton 误差的首项并证明其收敛阶。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $e=x-r$、$a=f'(r)\ne0$、$b=f^{(p)}(r)/p!$。Taylor 展开分别给 $f(r+e)=ae+be^p+o(e^p)$ 与 $f'(r+e)=a+pb e^{p-1}+o(e^{p-1})$。故
+\[
+ e_{\rm new}=(ef'(r+e)-f(r+e))/f'(r+e)
+             =\frac{(p-1)b}{a}e^p+o(e^p).
+\]
+系数非零，所以充分小的非零误差下一步仍非零且绝对值至多减半；归纳知迭代收敛并且阶恰为 $p$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{根位于切线与弦交点之间（延伸）}{269--270}{286--287}
+设 $f\in C^2[a,b]$、$f'>0$、$f''\ge0$，且 $f(a)<0<f(b)$，根为 $r$。任取 $u<r<v$，证明弦的零点 $s$ 和从右端出发的 Newton 点 $n$ 满足 $u<s\le r\le n<v$。
+\end{lectureproblem}
+\begin{lecturesolution}
+弦是斜率正的仿射函数，在 $u,v$ 处异号。因凸性，弦在 $r$ 处不低于 $f(r)=0$，故其零点 $s\le r$。在 $v$ 处取切线，凸性使切线在 $r$ 处不高于零；因切线斜率正且在 $v$ 处为正，故其零点 $n$ 满足 $r\le n<v$。严格凸时，弦与切线在内根处的上述差都严格，故 $s<r<n$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{切线与弦联合夹逼的宽度估计（延伸）}{269--270}{286--287}
+沿用单调凸函数的异号区间。用弦零点和右端切线零点更新两端。若 $m\le f'$、$0\le f''\le M$，证明新区间宽度不超过 $M(v-u)^2/(2m)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+切线在 $r$ 处的负值绝对值至多 $M(v-r)^2/2$，除以其斜率（至少 $m$）得到 $n-r\le M(v-r)^2/(2m)$。弦在 $r$ 处的正值等于两端围绕 $r$ 作一次 Taylor 展开后的余项之加权平均，因为线性项抵消。加权后可用 $M(r-u)(v-r)/2$ 控制弦在 $r$ 处的值，因此 $r-s\le M(r-u)(v-r)/(2m)$。两界相加至多 $M(v-r)(v-u)/(2m)$，即得结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{保留异号区间的 Newton 二分混合法（延伸）}{269--270}{286--287}
+对连续且异号的初始区间，设每步任选一个 Newton 候选点。若候选在当前区间的中间一半就采用，否则用中点。证明只要计算中没有恰好找到零点，算法也必逼近某个根。
+\end{lectureproblem}
+\begin{lecturesolution}
+Newton 候选不存在时同样采用中点。每次按函数值符号保留两端仍异号的子区间；由于所取点离两端各至少为旧宽的四分之一，新宽不超过旧宽的 $3/4$。由闭区间套定理，所有区间交于一点 $r$，两端趋于 $r$。连续性及端值异号给 $f(r)^2\le0$，故 $f(r)=0$。使用的候选点也属于旧区间，随宽度一起趋于 $r$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Newton 更新中的阻尼与局部误差比（延伸）}{269--270}{286--287}
+设 $r$ 为单根、$f\in C^2$，迭代为 $x\mapsto x-\lambda f(x)/f'(x)$。证明 $0<\lambda<2$ 时局部收敛，并区分 $\lambda=1$ 和 $\lambda\ne1$ 的误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $e=x-r$。Taylor 展开给 $f/f'=e-f''(r)e^2/(2f'(r))+o(e^2)$，故新误差为 $(1-\lambda)e+\lambda f''(r)e^2/(2f'(r))+o(e^2)$。因 $|1-\lambda|<1$，靠近根可令新误差模至多为 $q|e|$（某个 $q<1$），于是局部收敛。当 $\lambda\ne1$，充分小的非零误差不会一步变零，绝对误差比趋于 $|1-\lambda|>0$。当 $\lambda=1$，收敛至少二阶；若 $f''(r)\ne0$，误差平方比趋于 $|f''(r)/(2f'(r))|$，恰为二阶。
+\end{lecturesolution}
+
+\begin{lectureproblem}{舍入误差下 Newton 迭代的稳定半径（延伸）}{270--271}{287--288}
+设精确 Newton 映射在 $|x-r|\le R$ 上满足 $|N(x)-r|\le C|x-r|^2$，其中 $CR\le1/2$。若实际迭代从 $|x_0-r|\le R$ 出发，满足 $x_{k+1}=N(x_k)+\epsilon_k$，且 $|\epsilon_k|\le\eta\le R/2$，给出误差界和极限上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+只要 $|e_k|=|x_k-r|\le R$，则 $|e_{k+1}|\le C|e_k|^2+\eta\le |e_k|/2+\eta\le R$，故从该邻域出发始终可用估计。迭代线性不等式得到 $|e_k|\le2^{-k}|e_0|+2\eta(1-2^{-k})$，故上极限不超过 $2\eta$。若逐步舍入误差趋零，对任给上界 $\eta'>0$ 可从充分靠后的下标重新估计，得上极限不超过 $2\eta'$，所以恢复到根的收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Halley 公式的三阶误差系数（延伸）}{269--270}{286--287}
+设 $r$ 为单根、$f\in C^3$。对
+$H(x)=x-2f(x)f'(x)/(2f'(x)^2-f(x)f''(x))$，
+求 $H(r+e)-r$ 的三阶系数，并给出恰为三阶的条件。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $a=f'(r)$、$b=f''(r)/2$、$c=f^{(3)}(r)/6$。展开得 $2f'^2-ff''=2a^2+6ab e+(6b^2+6ac)e^2+o(e^2)$，而 $2ff'=2a^2e+6ab e^2+(4b^2+8ac)e^3+o(e^3)$。用 $e$ 乘第一式再减第二式，除以第一式，得到
+\[
+ H(r+e)-r=\left(\frac{b^2}{a^2}-\frac ca\right)e^3+o(e^3).
+\]
+分母在邻域非零，故充分靠近时收缩并至少三阶。所写系数不为零时，小的非零误差不会一步归零，收敛阶恰为三。
+\end{lecturesolution}
+
+\begin{lectureproblem}{割线一步误差的二点乘积（延伸）}{269--270}{286--287}
+设 $f\in C^2$、$f(r)=0$、$f'(r)\ne0$。用两个互异点 $x,y$ 作割线并记其零点为 $S(x,y)$。求 $x,y$ 同时趋于 $r$ 时 $(S(x,y)-r)/[(x-r)(y-r)]$ 的极限，其中 $x,y\ne r$。
+\end{lectureproblem}
+\begin{lecturesolution}
+仿射插值 $L$ 的斜率为 $f[x,y]=(f(y)-f(x))/(y-x)$，趋于 $f'(r)$，因而小邻域内非零。用次数二的插值余项（或两次 Rolle 定理），
+$0=f(r)=L(r)+(r-x)(r-y)f''(\xi)/2$，
+其中 $\xi$ 在三点的凸包内。又 $L(r)=f[x,y](r-S(x,y))$，故所求比值为 $f''(\xi)/(2f[x,y])$，极限即 $f''(r)/(2f'(r))$。这也给出对任意两点相对间距有效的统一乘积误差界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{导数近似带来的 Newton 误差阶上限（延伸）}{269--270}{286--287}
+设 $f\in C^2$ 有单根 $r$，近似导数 $D(x)$ 满足 $D(x)-f'(x)=O(|x-r|^\alpha)$，$\alpha>0$。证明迭代 $x\mapsto x-f(x)/D(x)$ 的局部误差是 $O(|x-r|^{1+\min(\alpha,1)})$，并给出 $0<\alpha<1$ 时的取阶例。
+\end{lectureproblem}
+\begin{lecturesolution}
+小邻域内 $D(x)$、$f'(x)$ 都离零有正下界。将近似一步与精确 Newton 一步相减，差为
+\[
+ \frac{f(x)(D(x)-f'(x))}{D(x)f'(x)}=O(|x-r|^{1+\alpha}).
+\]
+精确一步误差是 $O(|x-r|^2)$，两界相加即得。所得指数大于一，故小邻域内迭代留在原邻域并收敛。取 $r=0$、$f(x)=x$、$D(x)=1+|x|^\alpha$，一步误差为 $x|x|^\alpha/(1+|x|^\alpha)$，绝对值与 $|x|^{1+\alpha}$ 等价。
+\end{lecturesolution}
+
+\begin{lectureproblem}{立方根 Newton 迭代的全正轴初值（延伸）}{270--271}{287--288}
+设 $A>0$、$r=A^{1/3}$。证明从任意 $x_0>0$ 出发，$x_{k+1}=(2x_k+A/x_k^2)/3$ 都趋于 $r$，并求误差平方比。
+\end{lectureproblem}
+\begin{lecturesolution}
+直接因式分解得 $x_{k+1}-r=(x_k-r)^2(2x_k+r)/(3x_k^2)\ge0$。除非某步取等而成为常值，从第一步起 $x_k>r$。此时 $x_{k+1}-x_k=(A-x_k^3)/(3x_k^2)<0$，故递减且下界为 $r$；取极限并代回，唯一正极限为 $r$。由首个恒等式得误差平方比趋于 $1/r$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{残差停止准则的最优常数（延伸）}{269--270}{286--287}
+设 $f(r)=0$，在包含 $x,r$ 的区间上有 $0<m\le f'\le M$。给出用 $|f(x)|$ 夹住 $|x-r|$ 的双侧界，并判断常数是否最优。
+\end{lectureproblem}
+\begin{lecturesolution}
+中值定理给 $|f(x)|=f'(\xi)|x-r|$。于是 $|f(x)|/M\le|x-r|\le |f(x)|/m$。在给定类中分别取 $f(x)=M(x-r)$ 或 $f(x)=m(x-r)$，可以在每个不同于根的点达到相应一侧，故常数都不可统一改进。若拟保证绝对根误差至多为 $\tau$，检查 $|f(x)|\le m\tau$ 已足够。
+\end{lecturesolution}
+
+\begin{lectureproblem}{凸函数从根左侧启动 Newton 的过冲（延伸）}{269--270}{286--287}
+设 $f\in C^2[a,b]$、$f'>0$、$f''>0$ 且 $f(a)<0<f(b)$。若从 $x_0<r$ 开始且 $N(x_0)\le b$，证明迭代收敛到根 $r$。说明为何须控制首次过冲。
+\end{lectureproblem}
+\begin{lecturesolution}
+严格凸使 $x_0$ 处切线在 $r$ 的值小于 $f(r)=0$。切线斜率为正，故其零点 $N(x_0)>r$。若仍在 $[a,b]$，从该点起每次更新均位于根与当前点之间，因为右侧切线在根处负、当前点处正，故单调递减并由代回更新式收敛到唯一根。超出定义域则下一步可能无法取值。例如在 $[0,2]$ 上取 $f(x)=e^{2x}-e^2$、$x_0=0$，有 $N(0)=(e^2-1)/2>2$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{构造具有吸引二周期的 Newton 映射（延伸）}{269--270}{286--287}
+给任意 $p<q$，构造三次多项式，使 Newton 更新交换 $p,q$，且从 $p$ 或 $q$ 附近出发，偶数步和奇数步分别趋于这个二周期的两个点。
+\end{lectureproblem}
+\begin{lecturesolution}
+先取 $P(t)=t^3-2t+2$，其 Newton 映射 $N$ 满足 $N(0)=1$、$N(1)=0$。在 $P'\ne0$ 处有 $N'=PP''/(P')^2$，故 $N'(0)=0$。在包含 $0$ 或 $1$ 的充分小邻域内，$N^2=N\circ N$ 有定义，且 $(N^2)'$ 在两个周期点都为零。由连续性和中值定理，$N^2$ 在每个充分小的闭邻域中距该固定点的误差至多减半，故偶数步趋回起始侧的周期点，奇数步由 $N$ 连续趋于另一点。最后作仿射换元 $f(x)=P((x-p)/(q-p))$，Newton 映射在此换元下共轭，得到所求。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{式（8.28）后略述的多元 Newton 线性化}{269}{286}
+设 $F:U\subset\mathbb R^d\to\mathbb R^d$ 为 $C^2$，$F(a)=0$，且 $DF(a)$ 可逆。补全原书的多元线性化，证明从充分靠近 $a$ 的初值出发，Newton 迭代至少二阶收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $x$ 处对未知修正量 $h$ 保留一次项，解 $F(x)+DF(x)h=0$，得 $x_{\rm new}=x-DF(x)^{-1}F(x)$。选一个以 $a$ 为心并含于 $U$ 的小闭球，使 $DF$ 处处可逆且 $\|DF^{-1}\|\le M$，另令 $\|D^2F\|\le L$。从 $x$ 到 $a$ 的积分余项给
+\[
+ 0=F(a)=F(x)+DF(x)(a-x)+R,\qquad |R|\le L|a-x|^2/2.
+\]
+所以 $x_{\rm new}-a=DF(x)^{-1}R$，误差模至多 $ML|x-a|^2/2$。将闭球缩至该系数乘半径不超过 $1/2$，即可归纳每步都有定义，且误差至多减半，故收敛到 $a$，二阶误差界也随之成立。
+\end{lecturesolution}
+
 \lecturesection{8.7.3 练习题}
 
 \begin{lectureproblem}{8.7.3 第 1 题}{272}{289}

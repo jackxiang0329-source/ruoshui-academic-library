@@ -559,6 +559,15 @@ $\mathbf1_{E\cup F}+\mathbf1_{E\cap F}=\mathbf1_E+\mathbf1_F$，再按该区间�
 若每个 $K_n$ 都有点在 $U$ 外，则 $K_n\setminus U$ 是同一紧区间中的递减非空紧集，必有公共点。该点在 $K$ 中而不在 $U$，矛盾。因此某个 $K_N\subset U$，其后亦然。特别地，若 $K=\varnothing$，取 $U=\varnothing$ 得充分靠后的 $K_n$ 已为空，故其中所有有限区间并的长度均为零。这里的紧性是加强条件，原命题允许 $A_n$ 非闭，才需要有限闭区间的长度逼近。
 \end{lecturesolution}
 
+\lecturesection{14.2 阶梯逼近与 Darboux 上下积分}
+
+\begin{lectureproblem}{公式（14.9）对任意有界函数的证明}{55}{66}
+补全原书关于 Darboux 下积分的说明。设 $f$ 在 $[a,b]$ 上有界，证明其下积分恰为所有满足 $s\le f$ 的阶梯函数 $s$ 的积分上确界，且不要求 $f$ 可积。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定一个分割，在每段开区间以 $f$ 在该闭段上的下确界为 $s$ 的值，分点取 $\inf_{[a,b]} f$。则 $s\le f$，且 $\int s$ 等于该分割的下和，所以阶梯积分的上确界不小于下积分。反过来，给定 $s\le f$，取包含 $s$ 全部断点的分割。在每小段的开区间上 $s$ 取常值；分点处的值可能妨碍直接比较闭段下和。用总长度小于 $\delta$ 的有限小区间盖住各分点，在剩余各段上的闭区间内有 $f\ge s$。细分到这些区间的端点后，新的下和至少为 $\int s-\delta(\|f\|_\infty+\|s\|_\infty)$。令 $\delta\downarrow0$，得下积分不小于 $\int s$。两向合并即得。对 $-f$ 应用这一定理，还得到上积分等于所有阶梯上界之积分的下确界。
+\end{lecturesolution}
+
 \lecturesection{14.2.4 练习题}
 
 \begin{lectureproblem}{14.2.4 第 1 题}{58}{69}
@@ -907,6 +916,120 @@ Wallis 递推给 $c_n=(2/\pi)\int_0^{\pi/2}\sin^{2n}t\dd t$。先对有限部分
 \]
 有限几何求和时舍去的末项绝对积分不超过相应的调和通项，故取极限合法。由于
 $0\le1/(1+t)-1/2\le(1-t)/2$，该积分与 $1/(2N)$ 之差不超过 $1/[2N(N+1)]$，因而余项为 $(-1)^{N+1}/(2N)+O(N^{-2})$。导数级数的和在 $x=1$ 等于左导数 $\ln2$。
+\end{lecturesolution}
+
+\lecturesection{14.3 Abel 平均、端点误差与系数反推}
+
+\begin{lectureproblem}{算术平均收敛推出 Abel 平均收敛（延伸）}{62--63}{73--74}
+设级数部分和为 $s_n=\sum_{k=0}^n a_k$，且 $C_n=(n+1)^{-1}\sum_{j=0}^n s_j\to S$。证明 $\sum_{n\ge0}a_n r^n\to S$（$r\uparrow1$）。
+\end{lectureproblem}
+\begin{lecturesolution}
+因 $C_n$ 有界，$s_n=(n+1)C_n-nC_{n-1}=O(n+1)$，故 $a_n$ 也至多线性增长。对 $0\le r<1$ 两次应用差分恒等式，得
+\[
+ \sum_{n\ge0}a_nr^n=(1-r)^2\sum_{n\ge0}(n+1)C_n r^n.
+\]
+各次求和绝对收敛。右边的非负权和为一，任意有限前缀的权重在 $r\uparrow1$ 时趋零。对剩余项用 $C_n-S$ 的统一小界，得结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Abel 平均的对数端点系数（延伸）}{62--63}{73--74}
+设 $s_n=S+c/(n+1)+O((n+1)^{-1-\eta})$（$\eta>0$）。求对应 Abel 平均与 $S$ 之差直至 $O(1-r)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $A(r)=(1-r)\sum_{n\ge0}s_n r^n$。误差项系数绝对可和，乘以 $1-r$ 后贡献 $O(1-r)$。又 $\sum_{n\ge0}r^n/(n+1)=-\ln(1-r)/r$，由几何级数积分得到。因此
+$A(r)-S=c(1-r)\ln(1/(1-r))+O(1-r)$，
+其中由 $1/r=1+O(1-r)$ 引入的误差是 $o(1-r)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{端点幂误差的 Gamma 系数（延伸）}{62--63}{73--74}
+设 $0<\alpha<1$，且 $s_n-S=c(n+1)^{-\alpha}+o((n+1)^{-\alpha})$。证明 Abel 平均 $A(r)$ 满足 $(A(r)-S)/(1-r)^\alpha\to c\Gamma(1-\alpha)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+置 $t=-\ln r$，则 $t\sim1-r$。用 $k=n+1$ 改写，得到
+\[
+ t^{1-\alpha}\sum_{n\ge0}(n+1)^{-\alpha}r^n
+ =e^t t\sum_{k\ge1}(kt)^{-\alpha}e^{-kt}
+ \longrightarrow \int_0^\infty u^{-\alpha}e^{-u}\dd u .
+\]
+正被积函数递减，对每段长 $t$ 的区间使用左右端点，整个和夹在从 $t$ 与从 $0$ 起的积分之间。零端可积，故极限成立。$o$ 项在有限前缀乘 $1-r$ 后除以 $(1-r)^\alpha$ 趋零；尾项可由任意小常数乘模型系数控制。故得到所述系数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{端点差值归一化后的导数余量（延伸）}{62--63}{73--74}
+设 $S=\sum_{n\ge0} a_n$ 存在，且 $\sum_{n\ge1}n|a_n|<\infty$。证明 $[S-\sum a_n r^n]/(1-r)\to\sum_{n\ge1} n a_n$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由绝对收敛，可以逐项计算差值。因 $(1-r^n)/(1-r)=1+r+\cdots+r^{n-1}$，在 $0\le r<1$ 上它不超过 $n$，且当 $r\uparrow1$ 趋于 $n$。各项被可和数列 $n|a_n|$ 支配，故可交换极限和求和，得到结论。该论证也直接给出展开中余项为 $o(1-r)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二阶可和矩给出的端点二阶展开（延伸）}{62--63}{73--74}
+令 $A(r)=\sum_{n\ge0} a_n r^n$，假设 $\sum_{n\ge1}n^2|a_n|<\infty$。求 $r\uparrow1$ 时 $A(r)$ 的二阶展开。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $0<r<1$ 以 $h=1-r$，Taylor 公式给
+$r^n=1-nh+\tfrac12n(n-1)h^2\xi_n^{n-2}$（$n\ge2$, $\xi_n\in(r,1)$），$n=0,1$ 无余项。每个固定的 $n$ 有 $\xi_n^{n-2}\to1$，统一以 $1$ 控制。所以
+\[
+ A(1-h)=A(1)-h\sum_n n a_n
+ +\tfrac{h^2}{2}\sum_n n(n-1)a_n+o(h^2),
+\]
+其中正规化后的求和用 $n(n-1)|a_n|/2$ 支配。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非负系数有限径向导数的逆命题（延伸）}{62--63}{73--74}
+设 $a_n\ge0$、$S=\sum a_n<\infty$。证明 $[S-A(r)]/(1-r)$ 递增趋于 $\sum_{n\ge1}n a_n$，允许极限为无穷。
+\end{lectureproblem}
+\begin{lecturesolution}
+差商等于 $\sum_{n\ge1}a_n(1+\cdots+r^{n-1})$，各非负项随 $r$ 递增，故整体递增。对固定 $N$ 可取前 $N$ 项并令 $r\uparrow1$，得到极限至少为 $\sum_{n=1}^N n a_n$。反向由各项不超过 $na_n$ 即得。于是端点具有有限左导数，恰当一阶矩有限。
+\end{lecturesolution}
+
+\begin{lectureproblem}{正负两个端点的 Abel 极限与奇偶拆分（延伸）}{62--63}{73--74}
+设 $A(x)=\sum_{n\ge0}a_n x^n$ 在 $|x|<1$ 收敛，且 $A(r)\to L_+$、$A(-r)\to L_-$（$r\uparrow1$）。求偶子级数与奇子级数在各自用 $t^j$ 作权时的 Abel 极限。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $t=r^2\in(0,1)$，偶式 $E(t)=\sum_{j\ge0}a_{2j}t^j$ 等于 $(A(r)+A(-r))/2$，奇式 $O(t)=\sum_{j\ge0}a_{2j+1}t^j$ 等于 $(A(r)-A(-r))/(2r)$。绝对收敛使拆分合法。令 $r\uparrow1$ 得两极限分别为 $(L_++L_-)/2$ 和 $(L_+-L_-)/2$。反之由 $A(\pm r)=E(r^2)\pm rO(r^2)$ 恢复两个端点值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{幂级数平方平均在圆周半径下的判别（延伸）}{58--59}{69--70}
+设 $A(z)=\sum_{n\ge0}a_nz^n$ 在 $|z|<1$ 收敛。证明
+$\sup_{0<r<1}(2\pi)^{-1}\int_0^{2\pi}|A(re^{it})|^2\dd t=\sum_{n\ge0}|a_n|^2$，
+允许无穷。
+\end{lectureproblem}
+\begin{lecturesolution}
+固定 $r<1$ 后级数绝对一致收敛。对有限部分和用复指数正交性，再取一致极限，得到
+\[
+ \frac{1}{2\pi}\int_0^{2\pi}|A(re^{it})|^2\dd t=\sum_n |a_n|^2r^{2n}.
+\]
+它随 $r$ 非减且不超过平方和。另一方面，对任意有限前缀，先用下界再令 $r\uparrow1$ 得所取上确界不小于该部分平方和。取遍前缀即得相等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{由半径上的积分控制单个系数（延伸）}{58--59}{69--70}
+设 $A(z)=\sum a_nz^n$ 在单位圆盘内收敛。若对全部 $0<r<1$ 和 $t\in\mathbb R$ 有 $|A(re^{it})|\le M(1-r)^{-\beta}$，其中 $\beta>0$，证明 $a_n=O((n+1)^\beta)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对固定 $r$，以 $e^{-int}$ 乘 $A(re^{it})$ 后做圆周平均。由绝对一致收敛及正交性，所取平均恰为 $a_n r^n$，故 $|a_n|\le M r^{-n}(1-r)^{-\beta}$。对 $n\ge1$ 选 $r=n/(n+1)$，则 $r^{-n}\le e$，所以 $|a_n|\le eM(n+1)^\beta$；$n=0$ 可直接用固定半径估计。
+\end{lecturesolution}
+
+\begin{lectureproblem}{卷积系数的分点估计（延伸）}{58--59}{69--70}
+设 $p,q>1$，$|a_n|\le A/(n+1)^p$、$|b_n|\le B/(n+1)^q$。证明卷积 $c_n=\sum_{j=0}^na_jb_{n-j}$ 满足 $c_n=O((n+1)^{-\min(p,q)})$。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $j\le n/2$，有 $(n-j+1)^{-q}\le 2^q(n+1)^{-q}$。这一段的卷积绝对值和不超过 $AB\,2^q\zeta(p)(n+1)^{-q}$。当 $j>n/2$，交换因子角色，用 $(j+1)^{-p}\le2^p(n+1)^{-p}$ 控制，得到 $AB\,2^p\zeta(q)(n+1)^{-p}$。两式合并得结论。取一个系数列仅在第零项非零，另一个恰按较慢的幂衰减，便可验证指数不能统一提高。
+\end{lecturesolution}
+
+\begin{lectureproblem}{有限角域内的非切向 Abel 连续性（延伸）}{58--59}{69--70}
+设数项级数 $\sum a_n$ 收敛到 $S$。证明当 $z\to1$、$|z|<1$ 且 $|1-z|\le C(1-|z|)$ 时，$\sum a_n z^n\to S$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $s_n=\sum_{j=0}^n a_j$。因 $s_n$ 有界，有限差分恒等式可绝对取极限，给
+$\sum a_n z^n-S=(1-z)\sum_{n\ge0}(s_n-S)z^n$。
+前 $N$ 项乘 $1-z$ 后趋零。尾和的绝对值至多为
+$|1-z|\,|z|^N\sup_{n\ge N}|s_n-S|/(1-|z|)$，
+由角域限制不超过 $C\sup_{n\ge N}|s_n-S|$。先取 $N$ 足够大，再令 $z\to1$，即得所需。
+\end{lecturesolution}
+
+\begin{lectureproblem}{卷积在绝对可和权下的相消极限（延伸）}{58--59}{69--70}
+设 $\sum|a_n|<\infty$，$b_n\to B$。证明卷积系数 $c_n=\sum_{j=0}^n a_jb_{n-j}$ 趋于 $B\sum a_n$，并说明当 $\sum a_n=0$ 时的含义。
+\end{lectureproblem}
+\begin{lecturesolution}
+固定 $N$ 后，对 $j\le N$ 的有限和逐项令 $n\to\infty$，得到 $B\sum_{j\le N}a_j$。对 $j>N$ 的尾和，用有界数列 $b_n$ 的上界乘 $\sum_{j>N}|a_j|$ 统一控制。再令 $N\to\infty$ 得结论。因此当 $\sum a_n=0$ 时，生成函数乘积的系数趋零，即使 $B\ne0$ 且 $b_n$ 本身不趋零。证明也允许复系数。
 \end{lecturesolution}
 
 \lecturesection{14.3.4 练习题}

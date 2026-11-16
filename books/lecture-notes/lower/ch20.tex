@@ -944,6 +944,123 @@ $F=-e^{x+y}/(\partial(x,y)/\partial(u,v))$，其中 $x,y$ 写成 $u,v$ 的局部
 设 $F(x)=x/\sqrt{1+\|x\|^2}$。沿 $x$ 方向的导数特征值为 $(1+\|x\|^2)^{-3/2}$，垂直于 $x$ 的方向为 $(1+\|x\|^2)^{-1/2}$，在 $0$ 处为恒等，故导数处处可逆。对所有 $\|y\|<1$，直接代入得唯一反解 $x=y/\sqrt{1-\|y\|^2}$；对 $\|y\|\ge1$ 无解，因为 $\|F(x)\|=\|x\|/\sqrt{1+\|x\|^2}<1$。当 $\|x\|\to\infty$ 时该像的范数趋于 $1$，而非 $+\infty$。例如一条由原点通向球面点的径向像路径，其逆像在到达球面前发散到无穷。
 \end{lecturesolution}
 
+\lecturesection{20.4 整体逆映射的增长、纤维与保号}
+
+\begin{lectureproblem}{逆 Jacobian 的径向积分判据（延伸）}{203}{214}
+设 $F:\mathbb R^d\to\mathbb R^d$ 为 $C^1$，导数处处可逆。记
+$m(r)=\min_{|x|\le r}\|DF(x)^{-1}\|^{-1}$。
+证明若 $\int_0^\infty m(r)\dd r=\infty$，则 $F$ 是全局 $C^1$ 微分同胚。
+\end{lectureproblem}
+\begin{lecturesolution}
+$m$ 正且非增，由紧球上连续函数取最小值得到；也可把最小写成在固定单位球上对 $x=r u$ 取最小，故 $m$ 连续。沿任一分段 $C^1$ 像路径 $\gamma$，局部逆提升 $x(t)$ 满足 $|x'|\le|\gamma'|/m(|x|)$。设 $M(s)=\int_0^s m(r)\dd r$。路径范数 $|x(t)|$ 局部绝对连续，几乎处处的导数绝对值至多 $|x'|$，故
+\[
+ M(|x(t)|)-M(|x(0)|)\le\int_0^t|\gamma'(s)|\dd s.
+\]
+由 $M$ 无界，整个局部提升落在有界球内。该球上 $m$ 有正下界，故提升在有限端点为 Cauchy，局部逆可继续延拓。由此，每条这样的路径均可唯一提升到终点。提升线段给满射，提升基于同一点的环路及其直线收缩，按命题 20.4.3 的局部逆分段论证，提升终点连续地留在离散纤维，故恒定，得到单射。局部逆因而拼成全局 $C^1$ 逆。
+\end{lecturesolution}
+
+\begin{lectureproblem}{由 Jacobian 对称部分的正下界推出整体可逆（延伸）}{203}{214}
+设 $F\in C^1(\mathbb R^d,\mathbb R^d)$，并有 $v^{\mathsf T}DF(x)v\ge m|v|^2$（$m>0$）。证明它是全局 $C^1$ 微分同胚，且逆映射为 $1/m$-Lipschitz。
+\end{lectureproblem}
+\begin{lecturesolution}
+沿线段积分给
+$(F(x)-F(y))\cdot(x-y)\ge m|x-y|^2$，由 Cauchy--Schwarz 得 $|F(x)-F(y)|\ge m|x-y|$。故单射，且 $|F(x)|\ge m|x|-|F(0)|$。取 $v\ne0$ 可知 $DF(x)v\ne0$，所以局部逆成立、像开。若像点列收敛，其原像由双点下界为 Cauchy，极限经连续映射给出极限像点，故像也闭。由全空间连通，像为全空间，局部逆拼成全局 $C^1$ 逆，双点下界给所需 Lipschitz 界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{沿线段成立的径向强制增长（延伸）}{203}{214}
+设 $F$ 全空间 $C^1$、导数处处可逆，并且 $v^{\mathsf T}DF(x)v\ge c(1+|x|)^{-p}|v|^2$，其中 $c>0,\ p\ge0$。证明 $p\le1$ 时它是全局微分同胚，并给出 $p>1$ 时不满射的例子。
+\end{lectureproblem}
+\begin{lecturesolution}
+取单位向量 $e$，沿 $x=re$ 积分得 $(F(re)-F(0))\cdot e\ge c\int_0^r(1+t)^{-p}\dd t$。当 $p\le1$，下界一致趋于无穷，所以 $|F(x)|\to\infty$，由整体逆判据得所求。当 $p>1$，一维取
+$G(x)=\int_0^x(1+|t|)^{-p}\dd t$，
+它为 $C^1$、导数处处正且值域有界。高维令 $F(x)=(G(x_1),x_2,\dots,x_d)$，其导数的二次型也满足题设（可取 $c=1$），但第一分量值域仍有界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非线性扰动下整体逆的一致估计（延伸）}{196--203}{207--214}
+设 $A$ 是可逆线性映射，并有 $|Av|\ge m|v|$。$g:\mathbb R^d\to\mathbb R^d$ 是 $L$-Lipschitz，$L<m$。证明 $F(x)=Ax+g(x)$ 是全局双 Lipschitz 同胚，并给出求逆的迭代误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+双点差的上下界分别为 $(m-L)|x-y|$ 与 $(\|A\|+L)|x-y|$。对给定 $b$，求解等价于 $x=A^{-1}(b-g(x))$。右端的 Lipschitz 常数 $q\le L/m<1$，由完备空间上的压缩映射原理，有唯一不动点，故 $F$ 满射。用该迭代，步差满足 $|x_{j+1}-x_j|\le q^j|x_1-x_0|$（取 $q=L/m$），把从 $j=k$ 到无穷的步差相加得 $|x_k-F^{-1}(b)|\le q^k|x_1-x_0|/(1-q)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{整体逆映射对有界扰动的最优稳定常数（延伸）}{202--203}{213--214}
+设 $F,G:\mathbb R^d\to\mathbb R^d$ 都是同胚，且 $|F(x)-F(y)|\ge m|x-y|$。若 $\sup_x|F(x)-G(x)|\le\varepsilon$，估计两逆映射的一致距离并证明常数最优。
+\end{lectureproblem}
+\begin{lecturesolution}
+固定 $b$，置 $x=F^{-1}(b),y=G^{-1}(b)$。则
+$m|x-y|\le|F(x)-F(y)|=|G(y)-F(y)|\le\varepsilon$，所以逆映射一致距离至多 $\varepsilon/m$。取 $F(x)=mx$、$G(x)=mx+v$、$|v|=\varepsilon$，两逆之差恒为 $v/m$（按 $F^{-1}-G^{-1}$ 的次序），达到上界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{局部可逆映射的紧纤维与局部层数（延伸）}{202--203}{213--214}
+设 $D\subset\mathbb R^d$、$V\subset\mathbb R^d$ 为开集、$V$ 连通，$F:D\to V$ 局部 $C^1$ 可逆，且紧集原像在 $D$ 中紧，$D$ 非空。证明 $F$ 满射，每个纤维有限且大小恒定。
+\end{lectureproblem}
+\begin{lecturesolution}
+局部逆使像开。若 $F(x_j)\to y\in V$，收敛列及其极限组成紧集，原像紧使 $x_j$ 有一个收敛于 $D$ 内的子列，由连续性 $y$ 在像中。像非空且在连通 $V$ 中开闭，故满射。单点原像紧而各点孤立，因此有限。对固定 $y$，在其有限原像周围选取两两不交的局部逆邻域；将像邻域相交，保证每个邻域恰贡献一个原像。若没有更小的邻域排除其余原像，可取 $y_j\to y$ 及落在这些邻域之外的原像 $x_j$。紧性给子列趋于 $y$ 的一个原像，该极限又在某个所选开邻域内，矛盾。故纤维数在 $y$ 附近恒定，连通性使其在 $V$ 上恒定。
+\end{lecturesolution}
+
+\begin{lectureproblem}{去心平面上有限层局部逆的显式反例（延伸）}{202--203}{213--214}
+对整数 $k\ge2$，证明 $z\mapsto z^k$ 从 $\mathbb C\setminus\{0\}$ 到自身处处局部可逆且紧集原像紧，并求每个纤维的点数。
+\end{lectureproblem}
+\begin{lecturesolution}
+实导数在 $z\ne0$ 是复乘法 $h\mapsto kz^{k-1}h$，行列式为 $k^2|z|^{2k-2}>0$。若紧集 $K$ 在去心平面中，则其模长有正下界和有限上界，原像模长也被相应的 $k$ 次根夹住。原像在该闭环内为闭集，所以紧。写给定非零值为 $r e^{i\theta}$，其全部原像为 $r^{1/k}e^{i(\theta+2\pi j)/k}$，$0\le j<k$，两两不同。这个例子说明上一条的常层数可以大于一。
+\end{lecturesolution}
+
+\begin{lectureproblem}{径向微分同胚的充分必要条件（延伸）}{203}{214}
+设 $h\in C^1[0,\infty)$、$h(0)=0$，且 $h'(r)>0$ 对所有 $r\ge0$ 成立。定义 $F(0)=0$、$F(x)=h(|x|)x/|x|$（$x\ne0$）。判定它何时是全空间微分同胚，并求 Jacobian。
+\end{lectureproblem}
+\begin{lecturesolution}
+在原点有 $h(r)=h'(0)r+o(r)$，所以 $DF(0)=h'(0)I$。在 $r>0$，导数在径向的特征值为 $h'(r)$，在正交方向为 $h(r)/r$。二者都趋于 $h'(0)$（当 $r\downarrow0$），故 $F$ 为 $C^1$，且 $\det DF=h'(r)(h(r)/r)^{d-1}$，原点取 $h'(0)^d$。$F$ 保持方向，模长变为严格递增的 $h(r)$，故单射。值域是半径 $\lim_{r\to\infty}h(r)$ 的开球，允许半径无穷。因此恰在此极限无穷时是全空间微分同胚，由局部逆定理知逆为 $C^1$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{三角结构整体逆的先后解法（延伸）}{202--203}{213--214}
+设 $F:\mathbb R^d\to\mathbb R^d$ 是 $C^1$ 三角映射，$F_i$ 只依赖 $x_1,\dots,x_i$。若每个 $\partial_{x_i}F_i\ge m_i>0$，证明 $F$ 是全局微分同胚，无需对其他偏导数作估计。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定像点 $y$，首先由 $F_1(x_1)=y_1$ 解出唯一 $x_1$，因为一维严格正的斜率下界保证严格递增且两端无界。固定已解出的 $x_1,\dots,x_{i-1}$，同样从 $F_i=y_i$ 解出唯一的 $x_i$。归纳得到所有坐标，故 $F$ 双射。Jacobian 为下三角，其行列式是正的对角线因子之积，局部 $C^1$ 逆存在并在全空间拼合为整体逆。
+\end{lecturesolution}
+
+\begin{lectureproblem}{有限竖条根分支的端点退出判据（延伸）}{202}{213}
+设 $F$ 在开矩形 $I\times(c,d)$ 连续，每条竖截面严格递增。证明可解的横坐标集是开的。若一个连通分支的端点 $x_*$ 仍在 $I$ 内，证明根在 $x\to x_*$ 沿该分支时必须趋于 $c$ 或 $d$（假定 $c,d$ 有限）。
+\end{lectureproblem}
+\begin{lecturesolution}
+根上下足够近的两个内点有严格异号值，连续性使邻近横坐标仍严格异号，故可解集开，且重做这两个夹点也证明根 $u(x)$ 连续。若沿分支有一列根落在某紧子区间 $[c+\delta,d-\delta]$，取收敛子列并用 $F$ 连续性得在 $x_*$ 也有根。此时开性及根唯一性使分支跨过 $x_*$，矛盾。因此趋近端点时 $u(x)$ 最终只在任意给定的两个窄端邻域的并中。由于端点附近的横坐标仍成区间，$u$ 连续，不能在两个不连通的邻域间切换。随着窄带缩小，极限必是同一个竖端点。
+\end{lecturesolution}
+
+\begin{lectureproblem}{统一强制增长下的参数逆映射（延伸）}{202--203}{213--214}
+设 $F:[0,1]\times\mathbb R^d\to\mathbb R^d$ 连续。对固定 $t$ 的 $F_t$ 均为全局同胚，并且 $|F_t(x)|\to\infty$ 当 $|x|\to\infty$，对 $t$ 一致。证明 $(t,y)\mapsto F_t^{-1}(y)$ 连续。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $(t_j,y_j)\to(t,y)$，则 $y_j$ 有界，一致强制增长使 $x_j=F_{t_j}^{-1}(y_j)$ 有界。任意收敛子列的极限 $x$ 都由联合连续性满足 $F_t(x)=y$，故等于唯一的 $F_t^{-1}(y)$。若全列不趋于此点，可取始终离该点一固定正距离的子列，在有界性下又有收敛子列，矛盾。于是逆关于参数与像点联合连续。
+\end{lecturesolution}
+
+\begin{lectureproblem}{整体反函数最优 Lipschitz 常数的精确公式（延伸）}{203}{214}
+设 $F$ 为全空间 $C^1$ 微分同胚。证明其反函数的最佳 Lipschitz 常数等于 $\sup_x\|DF(x)^{-1}\|$，允许无穷。
+\end{lectureproblem}
+\begin{lecturesolution}
+由局部反函数求导，对 $G=F^{-1}$ 有 $DG(F(x))=DF(x)^{-1}$。若上确界为有限 $M$，沿任意像空间线段积分得 $|G(y)-G(z)|\le M|y-z|$。反过来，任何可用常数 $L$ 都控制任一点沿任意单位方向的差商，取极限得 $\|DG(y)\|\le L$。于是 $L$ 不能小于所给上确界，后者无穷时也就不存在有限全局常数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{整体反函数的二阶范数及其取等极限（延伸）}{196--203}{207--214}
+设 $F$ 是全空间 $C^2$ 微分同胚，$\sup_x\|DF(x)^{-1}\|\le M$、$\sup_x\|D^2F(x)\|\le L$。证明其逆 $G$ 满足 $\sup_y\|D^2G(y)\|\le LM^3$，并用一维函数说明系数 $1$ 不可统一减小。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $F\circ G=I$ 求二阶导，得到
+\[
+ D^2G(y)[u,v]=-DF(G(y))^{-1}D^2F(G(y))[DG(y)u,DG(y)v].
+\]
+三个逆导数因子各由 $M$ 控制，故有上界。对 $L,M>0$，取 $0<\varepsilon<1$ 并在一维令
+$F'(x)=M^{-1}+\varepsilon[1+\sin(Lx/\varepsilon)]$。
+取 $F(0)=0$，则它严格增加、两端无界，为全局微分同胚。此时 $\sup1/F'=M$、$\sup|F''|=L$，而在 $x=0$，逆的二阶导数绝对值为 $L/(M^{-1}+\varepsilon)^3$，随 $\varepsilon\downarrow0$ 趋于 $LM^3$。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{全局可逆性不由 Jacobian 行列式下界保证（延伸）}{202--203}{213--214}
+构造在平面上 Jacobian 行列式恒为一的局部微分同胚，其像恰为右半平面，并确定它是否单射。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $F(x,y)=(e^x,e^{-x}y)$。导数为下三角矩阵，对角线分别是 $e^x,e^{-x}$，故行列式为一。其第一分量严格正。给定任意 $u>0$ 与 $v\in\mathbb R$，方程的唯一解是 $x=\ln u,y=uv$，所以它单射且像恰是右半平面。沿 $(-n,0)$，像 $(e^{-n},0)$ 趋于边界点，故模长增长条件失效。同时该线上逆 Jacobian 的范数至少为 $e^n$，说明仅控制行列式无法控制逆导数范数。
+\end{lecturesolution}
+
 \lecturesection{20.5.1 二阶微分算子的换元例题}
 
 \begin{lectureproblem}{例题 20.5.1}{204--205}{215--216}
