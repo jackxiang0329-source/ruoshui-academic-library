@@ -46,6 +46,24 @@
 取 $[a,\infty)=[0,\infty)$，并定义 $f_n(x)=\max(1-|x-(n+1)|,0)$。每个函数支撑在 $[n,n+2]$，在任何固定有界区间上从某个下标起恒为零，所以内闭一致趋于 $0$。但每个三角形的面积都为 $1$，即 $\int_0^\infty f_n=1$。同时取尾区间 $[n,n+2]$，可见尾积分一致趋零的条件恰在这里失败。
 \end{lecturesolution}
 
+\lecturesection{16.1 一致尾控制的等价与边界}
+
+\begin{lectureproblem}{命题 16.1.2 的两类一致性等价}{107}{118}
+设各 $f_n$ 局部可积、$\int_a^\infty f_n$ 存在，且 $f_n\to f$ 在每个 $[a,R]$ 上一致。证明以下两条件等价：尾积分对 $n$ 一致满足 Cauchy 判据；$\int_a^R f_n\to\int_a^R f$ 对全部 $R\ge a$ 一致。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $F_n(R)=\int_a^R f_n$、$F(R)=\int_a^R f$。若有一致尾控制，给定 $\varepsilon>0$，选 $R_0$ 使 $R\ge R_0$ 时 $|F_n(R)-F_n(R_0)|\le\varepsilon$ 对所有 $n$ 成立。对固定 $R$ 令 $n\to\infty$，同一估计对 $F$ 也成立。于是 $R\ge R_0$ 时，差 $|F_n(R)-F(R)|$ 至多为 $|F_n(R_0)-F(R_0)|+2\varepsilon$；在 $[a,R_0]$ 上，上确界误差至多为 $(R_0-a)\sup_{[a,R_0]}|f_n-f|\to0$。故得一致收敛。
+
+反之，若 $F_n\to F$ 一致，选 $n_0$ 使 $\sup_R|F_n(R)-F(R)|<\varepsilon/6$ 对 $n\ge n_0$ 成立。选尾端使 $|F_{n_0}(v)-F_{n_0}(u)|<\varepsilon/3$ 对所有 $v>u$ 在该尾端成立。则 $|F(v)-F(u)|<2\varepsilon/3$，故所有 $n\ge n_0$ 的尾差小于 $\varepsilon$。再将尾端增大，以兼顾有限多个 $n<n_0$，即得一致 Cauchy 判据。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 16.1.2 的全区间一致收敛反例}{107}{118}
+构造 $[0,\infty)$ 上的连续非负函数列，证明即使 $f_n\to0$ 在整个半轴上一致，广义积分也可能不趋于零。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $g(t)=\max(1-|t-1|,0)$，取 $f_n(x)=n^{-1}g(x/n)$。则 $0\le f_n\le1/n$，故一致趋零。由 $t=x/n$，$\int_0^\infty f_n(x)\dd x=\int_0^2g(t)\dd t=1$。而 $\int_n^{2n} f_n(x)\dd x=1/2$，明确给出一致尾控制失效的区间。
+\end{lecturesolution}
+
 \lecturesection{16.1.2 积分计算的例题}
 
 \begin{lectureproblem}{例题 16.1.1}{108--109}{119--120}
@@ -578,6 +596,29 @@ $2^n\ln(1-x_n^n)=-2^nx_n^n+O_M(2^{-n})$。所以 $Q_n(x_n)\to\exp(-e^{2y})$，�
 给定 $\varepsilon>0$，取细分点 $0=x_0<\cdots<x_m=1$，使任一小段内 $f$ 的振幅小于 $\varepsilon/3$。以 $c_j=f(x_j)-f(x_{j-1})$（$1\le j<m$）为阶跃系数，令 $T=f(0)+\sum_{j=1}^{m-1}c_j H(x-x_j)$，取 $H(0)=1$，则 $\|T-f\|_\infty<\varepsilon/3$ 且各 $|c_j|<\varepsilon/3$。
 
 取 $\delta>0$ 使内点 $x_j$ 的 $\delta$ 邻域互不相交，并取 $n$ 使 $\delta\le |t|\le1$ 时 $|P_n(t)-H(t)|<\varepsilon/[3(1+\sum_j|c_j|)]$，其中 $0\le P_n\le1$ 是命题中的多项式。对每个 $x\in[0,1]$，至多一个 $j$ 使 $|x-x_j|<\delta$。这一项的误差至多 $|c_j|$，其余项的误差和小于 $\varepsilon/3$。故用 $P_n$ 替换 $H$ 后得到误差小于 $\varepsilon$ 的多项式。
+\end{lecturesolution}
+
+\lecturesection{16.3 Bernstein 算子的形状与误差}
+
+\begin{lectureproblem}{16.3.1 Bernstein 逼近的单调性与凸性}{124--125}{135--136}
+设 $B_nf$ 是连续函数 $f:[0,1]\to\mathbb R$ 的 Bernstein 多项式。证明 $f$ 递增时 $B_nf$ 递增，$f$ 凸时 $B_nf$ 凸且 $B_nf\ge f$。此处递增允许相等。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}$，并令超出指标范围的权为零。直接求导可得
+$p_{n,k}'=n(p_{n-1,k-1}-p_{n-1,k})$。把相邻项合并，得到
+$(B_nf)'=n\sum_{k=0}^{n-1}[f((k+1)/n)-f(k/n)]p_{n-1,k}$。若 $f$ 递增，每个差分均非负。再求导一次，得到 $n(n-1)$ 乘以步长为 $1/n$ 的二阶前向差分以 $p_{n-2,k}$ 为权的和。凸性使这些差分非负，故 $n\ge2$ 时 $B_nf$ 凸；$n=1$ 时它是仿射函数。最后由权归一、$\sum(k/n)p_{n,k}=x$ 和 Jensen 不等式，有 $f(x)\le B_nf(x)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{16.3.1 Bernstein 二阶误差的统一极限}{124--125}{135--136}
+设 $f\in C^2[0,1]$。证明 $n(B_nf-f)$ 一致收敛到函数 $x\mapsto x(1-x)f''(x)/2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $K$ 服从参数为 $n,x$ 的二项分布，$T=K/n-x$。有 $\mathbb ET=0$、$\mathbb ET^2=x(1-x)/n$。把 $nT$ 写成 $n$ 个独立零均值、绝对值至多为 $1$ 的变量之和。四次方的期望中只保留单项四次方或两项各二次方，故 $\mathbb ET^4\le[n+6\binom n2]/n^4\le3/n^2$，对 $x$ 一致。Taylor 积分余项给出
+\[
+ |f(x+T)-f(x)-f'(x)T-f''(x)T^2/2|
+ \le \tfrac12 |T|^2\omega_{f''}(|T|),
+\]
+其中 $\omega_{f''}$ 为 $f''$ 的连续模。对 $|T|\le\delta$ 的部分，期望乘 $n$ 后至多为 $\omega_{f''}(\delta)/8$；对其余部分，用 $T^2\mathbf1_{|T|>\delta}\le T^4/\delta^2$，得上界 $3\|f''\|_\infty/(n\delta^2)$。先令 $n\to\infty$，再令 $\delta\downarrow0$，即得一致极限。
 \end{lecturesolution}
 
 \lecturesection{16.3.1 正核的构造与集中性}

@@ -282,6 +282,47 @@ $|\sin a_n-\sin a|\le2|\sin((a_n-a)/2)|\le|a_n-a|\to0$。
 对 $n\ge2$ 有 $a_n=S_n-S_{n-1}$。若 $S_n\to S$，两个相邻部分和同趋于 $S$，所以 $a_n\to0$。逆命题不成立，例如 $a_n=1/n$，其二进制分块从第 $2^j+1$ 项到第 $2^{j+1}$ 项每块至少为 $1/2$，故部分和无界。
 \end{lecturesolution}
 
+\lecturesection{2.2 振荡数列与临界递推的附问}
+
+\begin{lectureproblem}{例题 2.2.7 的三项振荡下界}{23}{40}
+证明对任意实数 $t$，$\sin(t-1),\sin t,\sin(t+1)$ 的最大值与最小值之差有一个与 $t$ 无关的正下界。
+\end{lectureproblem}
+\begin{lecturesolution}
+设三项的振幅为 $D$。由差角公式，$2\sin1\,|\cos t|=|\sin(t+1)-\sin(t-1)|\le D$。由和角公式，$2(1-\cos1)|\sin t|=|2\sin t-\sin(t+1)-\sin(t-1)|\le2D$。将两式分别除以其系数，平方相加，得
+\[
+ D\ge \left((2\sin1)^{-2}+(1-\cos1)^{-2}\right)^{-1/2}>0.
+\]
+取 $t=n$，任意远的尾段仍包含具有这一振幅的三个相邻项，因此 Cauchy 条件不成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 2.2.8 的收敛参数及误差比}{24}{41}
+将递推 $x_1=c/2$、$x_{n+1}=(c+x_n^2)/2$ 的参数限制改为 $0<c<1$。求极限与相邻误差之比的极限，并验证误差具有非零的几何主项。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $r=1-\sqrt{1-c}\in(0,1)$，则 $c=2r-r^2$，故 $0<x_1=r-r^2/2<r$。对 $0<x_n<r$，有 $x_{n+1}<r$，且由
+$x_{n+1}-x_n=(r-x_n)(2-r-x_n)/2>0$ 知 $x_n$ 递增。其极限是 $[0,r]$ 内唯一的不动点 $r$。
+记 $e_n=r-x_n$，则 $e_{n+1}=r e_n(1-e_n/(2r))$。所以 $e_n\le e_1r^{n-1}$，且 $e_{n+1}/e_n\to r$。迭代该恒等式得
+\[
+ \frac{e_n}{r^{n-1}}=e_1\prod_{j=1}^{n-1}\left(1-\frac{e_j}{2r}\right).
+\]
+各因子在 $(1/2,1)$ 内，且 $\sum_j e_j<\infty$。因为 $|\ln(1-u)|\le2u$ 对 $0\le u\le1/2$ 成立，乘积的对数收敛为有限实数，故上式极限严格为正。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 2.2.8 的临界参数}{24}{41}
+设 $x_1=1/2$、$x_{n+1}=(1+x_n^2)/2$，证明存在常数 $C$ 使
+\[
+ (1-x_n)^{-1}=\frac n2+\frac12\ln n+C+O\left(\frac{\ln n}{n}\right).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $e_n=1-x_n$。由 $e_{n+1}=e_n(1-e_n/2)$，$0<e_n\le1/2$ 且递减，极限代回递推只能为零。令 $u_n=1/e_n$，则
+\[
+ u_{n+1}-u_n=\frac1{2-e_n}=\frac12+\frac{e_n}{4}+O(e_n^2).
+\]
+差分至少为 $1/2$，故 $e_n=O(n^{-1})$。求和得到 $u_n=n/2+O(\ln n)$，于是 $e_n=2/n+O(\ln n/n^2)$。代回差分式，得到
+$u_{n+1}-u_n=1/2+1/(2n)+O(\ln n/n^2)$。而 $\ln(n+1)-\ln n=1/n+O(n^{-2})$，所以 $u_n-n/2-(\ln n)/2$ 的差分可以绝对求和，尾和为 $O(\ln n/n)$。其极限就是所求 $C$。
+\end{lecturesolution}
+
 \lecturesection{2.2 节调和数列证明中的练习}
 
 \begin{lectureproblem}{2.2 节例 2.2.6 证明一的附问}{22}{39}
@@ -845,6 +886,36 @@ $(H_{n+1}-\ln(n+1))-(H_n-\ln n)<0$。又对每个 $1\le k\le n$，$\int_k^{k+1}\
 \end{lectureproblem}
 \begin{lecturesolution}
 记 $H_n=\sum_{k=1}^n 1/k$。由 Euler 常数的定义，$H_n-\ln n$ 与 $H_{2n}-\ln(2n)$ 同趋于 $\gamma$。两式相减得 $H_{2n}-H_n-\ln2\to0$，故极限为 $\ln2$。同题的积分法见例题 11.4.1。
+\end{lecturesolution}
+
+\lecturesection{2.5 调和和式的误差与阶乘极限另证}
+
+\begin{lectureproblem}{命题 2.5.6 后的 Euler 常数近似式}{44}{61}
+设 $H_n=\sum_{k=1}^n1/k$、$\gamma=\lim_{n\to\infty}(H_n-\ln n)$。证明
+\[
+ H_n=\ln n+\gamma+\frac1{2n}-\frac1{12n^2}+O(n^{-4}).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $A_n=H_n-\ln n-1/(2n)+1/(12n^2)$，$t=1/n$。由 Taylor 展开，$H_{n+1}-H_n-\ln(1+t)=t/(1+t)-\ln(1+t)=-t^2/2+2t^3/3-3t^4/4+O(t^5)$。另外
+\[
+ \frac{1}{2n}-\frac{1}{2(n+1)}=t^2/2-t^3/2+t^4/2+O(t^5),
+ \qquad
+ \frac{1}{12(n+1)^2}-\frac{1}{12n^2}=-t^3/6+t^4/4+O(t^5).
+\]
+相加得 $A_{n+1}-A_n=O(n^{-5})$。由于 $A_n\to\gamma$，对差分从 $n$ 求和至无穷得到 $A_n-\gamma=O(n^{-4})$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 2.5.3 的乘积平均法}{44}{61}
+按原书的相邻比思路，先证明正数列的相邻比趋于 $L\in[0,+\infty]$ 时，$n$ 次根也趋于 $L$；再应用于 $a_n=n^n/n!$。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $r_k=a_{k+1}/a_k$。若 $0<L<\infty$，任取 $0<\alpha<L<\beta$，令 $N$ 使 $\alpha\le r_k\le\beta$ 对 $k\ge N$ 成立。连乘并开方得
+\[
+ a_N^{1/n}\alpha^{(n-N)/n}\le a_n^{1/n}\le a_N^{1/n}\beta^{(n-N)/n}.
+\]
+令 $n\to\infty$，再令 $\alpha,\beta$ 逼近 $L$ 即得有限正极限。若 $L=0$，保留对任意 $\beta>0$ 的上界；若 $L=+\infty$，保留对任意 $\alpha>0$ 的下界。
+对本题有 $r_n=(1+1/n)^n\to e$，故 $n/(n!)^{1/n}=a_n^{1/n}\to e$。
 \end{lecturesolution}
 
 \lecturesection{2.5.5 练习题}
