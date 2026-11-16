@@ -9,7 +9,10 @@
 | 《习题演练》三册 | `make` |
 | 《习题演练》单册 | `make vol1`、`make vol2` 或 `make vol3` |
 | 《习题课讲义》 | `make lectures-upper` 或 `make lectures-lower` |
+| 《数学分析解题指南》 | `make problem-solving-guide` |
 | 《中高难度1000例》 | `make advanced` |
+
+《数学分析解题指南》使用仓库中的 ElegantBook 4.7，并需要 TeX Gyre Termes X 字体（由 `newtx` 提供）、Liberation Sans、`biblatex`、`bbding` 和 `adforn`。
 
 默认输出为 `build/<目标>/main.pdf`。译著及课程题库各自附有编译与核验说明。
 

@@ -27,3 +27,8 @@ atlas-complex:
 	cd topics/complex-analysis-tikz && python3 scripts/check_atlas.py
 	cd topics/complex-analysis-tikz && TEXINPUTS=".:../../templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
 		-outdir=../../build/$@ main.tex
+
+.PHONY: problem-solving-guide
+problem-solving-guide:
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=build/$@ books/problem-solving-guide/main.tex
