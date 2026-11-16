@@ -1088,6 +1088,147 @@ $f(x)=C[1+2\sum_{k\ge1}\rho^k\cos kx]$。
 逐项采样给 $T_N(\theta)=\sum_{\ell\in\mathbb Z}c_{\ell N}e^{i\ell N\theta}$，因原级数绝对一致收敛而合法。对 $\theta$ 积分只留常数项 $c_0$。再对非零频率和应用 Parseval，归一化均方误差为 $\sum_{\ell\ne0}|c_{\ell N}|^2$。因此平移后的平均无偏，而均方误差精确由非零混叠系数决定。
 \end{lecturesolution}
 
+\lecturesection{11.3 带端点求积与误差核}
+
+\begin{lectureproblem}{原书万能公式的二阶积分恒等式}{358}{375}
+设 $a<b$ 且 $f\in C^2[a,b]$，记 $m=(a+b)/2$。分别用分部积分表达 $h f(m)-\int_a^b f$ 和 $h[f(a)+f(b)]/2-\int_a^b f$，其中 $h=b-a$。由两式直接验证 Simpson 组合对三次多项式精确。
+\end{lectureproblem}
+\begin{lecturesolution}
+对梯形值，分部积分给核 $(x-a)(b-x)/2$。对中点值，在 $[a,m]$ 用核 $-(x-a)^2/2$，在 $[m,b]$ 用 $-(b-x)^2/2$。各段分部积分两次，$m$ 处的 $f'(m)$ 项抵消，$f(m)$ 项合成 $hf(m)$，其余给 $-\int f$。两核都关于 $m$ 对称，其质量分别是 $h^3/12$、$-h^3/24$。Simpson 值是梯形值的 $1/3$ 加中点值的 $2/3$，所以组合核对常量的积分为零；由对称性，对 $x-m$ 的积分也为零。三次以下多项式的二阶导数至多一次，故求积精确。
+\end{lecturesolution}
+
+\begin{lectureproblem}{固定左端点的带权 Radau 求积（延伸）}{357--358}{374--375}
+设 $w$ 是非退化区间 $[a,b]$ 上严格正的连续权。证明存在唯一含 $a$ 的 $n$ 节点求积公式，使次数至多 $2n-2$ 的多项式精确，并证明权重均严格正。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $(x-a)w(x)$ 为权，取 $n-1$ 次首一正交多项式 $p$。若其开区间变号根不足 $n-1$ 个，乘上以这些根构成的多项式，则乘积不变号且非零，积分与正交性矛盾。因此其根为互异内点。加上 $a$ 得节点，用 Lagrange 基的带权积分定义权重。任一待积多项式除以 $(x-a)p(x)$，商的次数小于 $n-1$，故商乘节点多项式的积分与求积值皆零。余式由插值精确。反向，精确性强制内点多项式满足同一正交条件，所以节点唯一，权也唯一。对每个基函数平方使用精确性，其次数为 $2n-2$ 且节点值只在对应节点为 $1$，所以相应权重为严格正的平方积分。$n=1$ 时 $p=1$，公式为只在 $a$ 求值，精确到常数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{三节点左端点求积的具体系数（延伸）}{357--358}{374--375}
+在 $[-1,1]$ 上，求带左端点、对四次以下多项式精确的三节点公式，并计算其对五次幂的误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $1+x$ 为权，设内点多项式为 $p=x^2+Ax+B$。比较 $\int(1+x)p=0$ 与 $\int x(1+x)p=0$，得 $A=-2/5$、$B=-1/5$，根为 $(1\pm\sqrt6)/5$。将它们按从小到大记为 $u,v$。对 $1,x,x^2$ 匹配矩，解得左端权 $2/9$、$u$ 权 $(16+\sqrt6)/18$、$v$ 权 $(16-\sqrt6)/18$。由一般公式，四次以下确实精确。又 $(1+x)p^2$ 为首一五次多项式，在所有节点为零，故五次幂的积分减求积等于 $\int_{-1}^1(1+x)p^2$。将 $p=x^2-2x/5-1/5$ 代入展开积分，得 $8/75$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{单端点求积的奇阶余项与符号（延伸）}{357--358}{374--375}
+沿用含左端点的 $n$ 节点带权求积。若 $f\in C^{2n-1}[a,b]$，给出余项的中值式，并判定 $f^{(2n-1)}\ge0$ 时的符号和取等。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $H$ 匹配左端函数值及其余节点的函数值和一阶导数，共 $2n-1$ 个数据。齐次条件迫使 $H$ 被次数 $2n-1$ 的 $\omega(x)=(x-a)p(x)^2$ 整除，故在次数至多 $2n-2$ 的空间内插值唯一存在。对非节点 $x$，从 $f-H$ 减去其在 $x$ 的值乘 $\omega/\omega(x)$，按重零点用 Rolle 定理得到
+\[
+ f(x)-H(x)=\frac{f^{(2n-1)}(\xi_x)}{(2n-1)!}\omega(x).
+\]
+因为 $Q(f)=Q(H)=\int wH$，而 $w\omega\ge0$，积分误差介于最高阶导数的最小、最大值乘 $\int w\omega/(2n-1)!$ 之间。连续性给某一 $\xi\in[a,b]$ 的中值式。若最高阶导数非负，误差非负；若误差为零，则 $f-H$ 连续非负且带权积分为零，故处处为零，恰等价于 $f$ 为次数不超过 $2n-2$ 的多项式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{从右端点求积得到双边夹逼（延伸）}{357--358}{374--375}
+对同一正连续权，分别使用含左、右端点的 $n$ 节点公式 $Q_L,Q_R$。若 $f^{(2n-1)}\ge0$，证明 $Q_L(f)\le\int wf\le Q_R(f)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+左侧来自上一题。右侧可令 $x=a+b-y$ 并同时反射权函数。含右端点的公式由反射后含左端点的公式唯一确定。反射的函数 $g(y)=f(a+b-y)$ 的 $2n-1$ 阶导数非正，所以其积分减左侧求积非正。换回即得右侧。只要该阶导数非恒零，两侧均严格，由上一题的取等刻画得到。
+\end{lecturesolution}
+
+\begin{lectureproblem}{三点 Simpson 在不同步长下的首项与定量误差（延伸）}{357--358}{374--375}
+设 $f\in C^5[a,b]$。对任意网格 $a=x_0<\cdots<x_N=b$，在每段用 Simpson 公式。以 $m_j$、$h_j$ 记各段中点与长度，写出首项总和和显式余量。
+\end{lectureproblem}
+\begin{lecturesolution}
+第 $j$ 段的非负误差核积分为 $h_j^5/2880$。由中值定理，该段的四阶导数与其中点值之差至多为 $(h_j/2)M_5$，其中 $M_5=\|f^{(5)}\|_\infty$。将这项差乘以误差核后积分，再对各段相加。记复合求积值为 $Q(f)$，得到
+\[
+ Q(f)-\int_a^b f=\sum_j \frac{h_j^5}{2880}f^{(4)}(m_j)+E,
+ \qquad |E|\le\frac{\|f^{(5)}\|_\infty}{5760}\sum_j h_j^6 .
+\]该结论不要求各步长相同。
+\end{lecturesolution}
+
+\begin{lectureproblem}{光滑性不足时的 Simpson 连续模估计（延伸）}{357--358}{374--375}
+设 $f\in C^3[a,b]$，以 $\omega_3(\delta)$ 表示 $f^{(3)}$ 的连续模。给出等长面板步长 $h$ 下的复合 Simpson 误差界，并推出 $o(h^3)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在每段中点作三次 Taylor 展开，用积分余项得
+$|f(x)-T_3(x)|\le |x-m|^3\omega_3(h/2)/6$。
+由于公式对 $T_3$ 精确，而且正权总和为 $h$，误差绝对值不超过 $2h$ 乘余项上确界，即 $h^4\omega_3(h/2)/24$。将 $(b-a)/h$ 段的估计相加，得到 $(b-a)h^3\omega_3(h/2)/24$。因 $f^{(3)}$ 一致连续，模量趋于零，所求为 $o(h^3)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{带权梯形误差的端点投影表示（延伸）}{356--358}{373--375}
+设 $w\ge0$ 连续。令 $Q(f)=\int_a^b w(x)L_f(x)\dd x$，其中 $L_f$ 是在两端插值的线性函数。设 $a<b$。对 $f\in C^2[a,b]$，写出 $Q(f)-\int wf$ 的非负核并给出最优范数常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+令
+\[
+ G(x,t)=\frac{(\min(x,t)-a)(b-\max(x,t))}{b-a}.
+\]
+对 $t\in[a,x]$ 与 $t\in[x,b]$ 分段积分分部，得 $L_f(x)-f(x)=\int_a^b G(x,t)f''(t)\dd t$。$G\ge0$，连续性允许交换积分，所以核为 $K(t)=\int_a^b w(x)G(x,t)\dd x$。对 $f=x^2/2$，$L_f-f=(x-a)(b-x)/2$，于是 $\int K=\int_a^b w(x)(x-a)(b-x)\dd x/2$。这给出 $\|f''\|_\infty$ 的精确系数，且由该二次函数达到。
+\end{lecturesolution}
+
+\begin{lectureproblem}{分段不等距的最坏 Simpson 误差（延伸）}{357--358}{374--375}
+对 $a=x_0<\cdots<x_N=b$，设 $h_j=x_j-x_{j-1}$。当 $\|f^{(4)}\|_\infty\le1$ 时求复合 Simpson 的最坏绝对误差，并在固定 $N$ 下求最优网格。
+\end{lectureproblem}
+\begin{lecturesolution}
+每段误差核非负，质量为 $h_j^5/2880$，故最坏值至多为 $\sum_jh_j^5/2880$。取 $f=x^4/24$ 令所有段同时取上界，因此该值精确。由于 $t^5$ 在正半轴严格凸，Jensen 不等式给 $\sum h_j^5\ge (b-a)^5/N^4$，且等号仅当所有 $h_j$ 相同，所以最优网格唯一。
+\end{lecturesolution}
+
+\begin{lectureproblem}{二分外推的六阶首项系数（延伸）}{358}{375}
+在长度 $h$ 的区间上，记 $S_1,S_2$ 为单段和二等分的 Simpson 值。对 $f\in C^6$，求 $(16S_2-S_1)/15-\int f$ 在以中点 $m$ 为中心、$h\downarrow0$ 时的首项。
+\end{lectureproblem}
+\begin{lecturesolution}
+组合消去次数至多五的多项式，见同节的外推题。归一化到 $[-1,1]$ 后，直接把两层 Simpson 权合并得到五点权
+\[
+ \frac1{45}(7,32,12,32,7).
+\]对 $u^6$，求积减积分为 $1/21$。令 $x=m+(h/2)u$，六阶 Taylor 余项在 $|u|\le1$ 一致为 $o(h^6)$，误差泛函因缩放再乘 $h/2$，所以结果为
+$h^7 f^{(6)}(m)/(2^7\cdot 21\cdot 6!)+o(h^7)$。
+若六阶导数为零，仍得到 $o(h^7)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{外推权中出现负值的精确例（延伸）}{358}{375}
+比较 $[-1,1]$ 上七个及九个等距节点的插值求积。求七点公式的权重，证明它对七次多项式也精确，并给出九点公式对某个非负多项式产生负求积值的例子。
+\end{lectureproblem}
+\begin{lecturesolution}
+节点的低次 Lagrange 基确定权重唯一，故反射迫使权重对称。记 $\pm1,\pm2/3,\pm1/3,0$ 的权分别为 $A,B,C,D$。将 $1,x^2,x^4,x^6$ 的矩代入，得到
+\[
+ (A,B,C,D)=(41,216,27,272)/420 .
+\]
+因此这组权均正，七次项由奇性精确。要得到负权，改用九个等距节点 $j/4$（$-4\le j\le4$），对次数至多八作插值求积。其中心权为
+$\int_{-1}^1\prod_{j=1}^4(x^2-j^2/16)/\prod_{j=1}^4(-j^2/16)\dd x=-908/2835$。
+取中心节点的 Lagrange 基平方作为非负函数，其求积值恰是负的中心权。
+\end{lecturesolution}
+
+\begin{lectureproblem}{周期等距取样经过半步相移后的精确抵消（延伸）}{357--358}{374--375}
+设 $f$ 有绝对收敛的 $2\pi$ 周期 Fourier 展开。记 $T_N(\theta)$ 为从相位 $\theta$ 开始的周期梯形平均。证明
+$\tfrac12[T_N(0)+T_N(\pi/N)]=T_{2N}(0)$，
+并说明相差半步所消去的频率。
+\end{lectureproblem}
+\begin{lecturesolution}
+两组节点分别是细网格 $\pi j/N$ 的偶、奇下标，所以两平均的等权组合就是细网格平均。在频域中，单独的 $T_N$ 只留下 $k=\ell N$ 的频率，第二组在这些频率上的相位因子为 $(-1)^\ell$。故奇数 $\ell$ 恰被抵消，偶数 $\ell$ 全部保留，与 $T_{2N}$ 的公式一致。绝对收敛允许逐项取样求和。
+\end{lecturesolution}
+
+\begin{lectureproblem}{余弦采样下周期误差的同阶下界（延伸）}{357--358}{374--375}
+设 $M>0$，整数 $m\ge2$。在 $\|f^{(m)}\|_\infty\le M$ 的 $C^m$ 实周期函数类中，证明 $N$ 点等距周期梯形误差的最坏阶为 $N^{-m}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+已知混叠系数满足 $|c_k|\le\|f^{(m)}\|_1/(2\pi|k|^m)\le M/|k|^m$，故误差至多 $2M\zeta(m)N^{-m}$。取随 $N$ 变化的 $f_N(x)=MN^{-m}\cos(Nx)$。它的最高阶导数范数恰为 $M$，真实平均为零，全部样本均为 $MN^{-m}$，故最坏误差至少是 $MN^{-m}$。这给出同阶上下界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{过采样时的离散正交与平方积分（延伸）}{357--358}{374--375}
+设 $P(\theta)=\sum_{|k|\le m}c_ke^{ik\theta}$。求能够对所有此类 $P$ 都精确计算 $|P|^2$ 周期平均的最小等距采样数 $N$。
+\end{lectureproblem}
+\begin{lecturesolution}
+展开平方后只出现 $|k-\ell|\le2m$ 的频率。若 $N>2m$，只有零频率是 $N$ 的倍数，所以离散平均等于连续平均 $\sum_{|k|\le m}|c_k|^2$。若 $1\le N\le2m$，取整数 $k,\ell\in[-m,m]$ 使 $k-\ell=N$，并令 $P=e^{ik\theta}+e^{i\ell\theta}$。真实平方平均为 $2$，等距网格从零开始时平方平均为 $4$，故失败。若相位固定为 $\theta_0$，给第二项乘以 $e^{iN\theta_0}$ 后同样得到反例。因此最小数为 $2m+1$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非周期端点差导致周期采样的首项偏差（延伸）}{356--357}{373--374}
+设 $f\in C^2[a,b]$，$h=(b-a)/N$。用左端规则 $L_h=h\sum_{j=0}^{N-1}f(a+jh)$，求误差的一阶项，并给出明确的二阶控制。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $T_h$ 记复合梯形值。端点权相减得到
+$L_h-T_h=h[f(a)-f(b)]/2$。
+每段梯形误差由非负核积分估计为 $h^3\|f''\|_\infty/12$，故
+\[
+ \left|L_h-\int_a^b f-\frac h2[f(a)-f(b)]\right|
+     \le (b-a)h^2\|f''\|_\infty/12.
+\]
+若端点值不同，线性主项成立，因而不能直接套用周期梯形的高阶结论。取线性 $f$ 时二阶项为零，主项精确。
+\end{lecturesolution}
+
 \lecturesection{11.3.3 练习题}
 
 \begin{lectureproblem}{11.3.3 第 1 题}{359}{376}

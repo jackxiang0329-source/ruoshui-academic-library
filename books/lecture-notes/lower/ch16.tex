@@ -64,6 +64,126 @@
 设 $g(t)=\max(1-|t-1|,0)$，取 $f_n(x)=n^{-1}g(x/n)$。则 $0\le f_n\le1/n$，故一致趋零。由 $t=x/n$，$\int_0^\infty f_n(x)\dd x=\int_0^2g(t)\dd t=1$。而 $\int_n^{2n} f_n(x)\dd x=1/2$，明确给出一致尾控制失效的区间。
 \end{lecturesolution}
 
+\lecturesection{16.1 函数项级数逐项积分的条件与误差}
+
+\begin{lectureproblem}{第 107 页附注的函数项级数换序补证}{107}{118}
+设每个 $u_j$ 在 $[a,\infty)$ 局部 Riemann 可积，其广义积分收敛，且 $S_N=\sum_{j\le N}u_j$ 在每个内闭区间上一致收敛到 $S$。证明若 $S_N$ 的广义积分对 $N$ 一致满足尾积分 Cauchy 判据，则 $\int_a^\infty S=\sum_j\int_a^\infty u_j$，允许条件收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+在固定 $[u,v]$ 上可交换一致极限与积分，因此 $|\int_u^v S|$ 继承所有 $S_N$ 的一致尾界。这给出 $\int_a^\infty S$ 的收敛。分割于 $R$，则 $\int_a^R(S-S_N)\to0$，而两个广义尾积分的差可由各自的一致尾界控制。先取 $R$ 使尾界任意小，再令 $N\to\infty$，得到 $\int S_N\to\int S$。各有限和可逐项积分，故得到所求级数的收敛及其值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{绝对积分可求和时的换序与双重截断（延伸）}{106--107}{117--118}
+设 $u_j$ 局部可积、级数在每个有限区间上一致收敛，且 $\sum_j\int_a^\infty|u_j|=M<\infty$。证明逐项积分成立，并给出同时截去空间和级数两部分的误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $S$ 为和函数。对任意有限区间 $[v,w]$，先对有限和用三角不等式，再由局部一致取极限，得
+\[
+ \int_v^w|S|\le\sum_j\int_v^w|u_j|.
+\]令 $w\to\infty$，单调性给绝对可积性。用同一估计对 $\sum_{j>N}u_j$，得 $\int|S-S_N|\le\sum_{j>N}\int|u_j|$，右端趋零。这证明换序，并有
+\[
+ \left|\int_a^\infty S-\int_a^R S_N\right|
+ \le\sum_{j>N}\int_a^\infty|u_j|+\sum_{j\le N}\int_R^\infty|u_j| .
+\]
+第二项还可放宽为对所有 $j$ 求和。给定精度先截去大的 $j$，再对有限个 $j$ 增大 $R$，可知这后一上界也趋零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{无穷区间上积分泛函的加权一致范数（延伸）}{107}{118}
+给正的连续权 $w$ 且 $\int_a^\infty w<\infty$。在满足 $\|f\|_w=\sup_{x\ge a}|f(x)|/w(x)<\infty$ 的连续函数中，求 $f\mapsto\int f$ 的算子范数，并判定实函数的取等者。
+\end{lectureproblem}
+\begin{lecturesolution}
+逐点有 $|f|\le\|f\|_w w$，故范数至多 $\int w$。取 $f=w$ 达到上界。若非零 $f$ 取等，须同时满足 $\int|f|=\|f\|_w\int w$ 和 $|\int f|=\int|f|$。由连续非负差积分为零，第一式要求 $|f|=\|f\|_w w$ 处处成立。权严格正，连续性使 $f$ 全程同号，因此恰为 $w$ 的非零实常数倍；零函数也满足等式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非可积权不能统一控制积分（延伸）}{107}{118}
+若 $w>0$ 连续且 $\int_a^\infty w=+\infty$，构造连续紧支撑 $f_n$，使 $\|f_n\|_w\to0$ 但 $\int_a^\infty f_n=1$。
+\end{lectureproblem}
+\begin{lecturesolution}
+选 $R_n>a$ 使 $\int_a^{R_n}w\ge n$。取分段线性 $0\le\chi_n\le1$，在 $[a,R_n]$ 恒为一，至 $R_n+1$ 线性降为零，之后恒零。令 $M_n=\int_a^\infty w\chi_n\ge n$、$f_n=w\chi_n/M_n$。所得连续且支撑有界，积分等于一，而加权一致范数至多 $1/n$。这与可积权情形的算子界给出互相对应的结果。
+\end{lecturesolution}
+
+\begin{lectureproblem}{非负积分收敛与一致尾控制的等价（延伸）}{106--107}{117--118}
+设 $f_n,f\ge0$ 连续、各积分有限，$f_n\to f$ 局部一致。证明 $\int f_n\to\int f$ 当且仅当 $\sup_n\int_R^\infty f_n\to0$，并推出这两条件等价于 $\int|f_n-f|\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+一致尾界结合 $f$ 自身尾部小和有限段一致收敛，立刻给出 $\int|f_n-f|\to0$，进而总质量收敛。反之，给定 $\varepsilon$ 先固定 $R$ 使 $\int_R^\infty f<\varepsilon$。由有限段收敛和总质量收敛，$\int_R^\infty f_n\to\int_R^\infty f$，故充分大的 $n$ 尾量皆小于 $2\varepsilon$。再增大 $R$ 同时压低有限个剩余指标的尾量。由非负性，已处理的尾量不会随 $R$ 增加而变大。这给出对全部 $n$ 的一致结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{有符号积分的总质量不足以识别尾部（延伸）}{107}{118}
+构造连续紧支撑函数列 $f_n$，在任何有限区间最终为零，且 $\int f_n=0$ 恒成立，但尾积分关于 $n$ 的一致 Cauchy 条件以及 $\int|f_n|\to0$ 都失败。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $\phi(t)=\max(1-|t-1|,0)$，在 $[0,2]$ 之外按零，面积为一。令 $f_n(x)=\phi(x-n)-\phi(x-2n-3)$（$x\ge0$）。两块不交，质量恰抵消，故积分为零，而 $\int|f_n|=2$。在 $[n,n+2]$ 上仅有正块，积分恒为一；对任意尾阈值都可选大 $n$ 令整个区间落在其后，故一致 Cauchy 失败。
+\end{lecturesolution}
+
+\begin{lectureproblem}{统一控制导数积分推出一致尾衰减（延伸）}{107}{118}
+设 $f_n\in C^1[a,\infty)$，$f_n(x)\to0$ 当 $x\to\infty$（对每个 $n$ 分别成立），且存在非负连续 $g$ 使 $|f_n'|\le g$ 和 $\int_a^\infty(x-a)g(x)\dd x<\infty$。证明 $\sup_n\int_R^\infty|f_n|\to0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对每个 $f_n$ 在 $[x,B]$ 用微积分基本定理，再让 $B\to\infty$，得到 $|f_n(x)|\le\int_x^\infty g(t)\dd t$。后者有限，因为 $g$ 局部连续且在远处被可积的 $(t-a)g(t)$ 控制。对非负函数的积分换序给
+\[
+ \int_R^\infty |f_n(x)|\dd x\le\int_R^\infty (t-R)g(t)\dd t
+ \le\int_R^\infty(t-a)g(t)\dd t .
+\]
+令 $R\to\infty$ 即得，所有界均与 $n$ 无关。
+\end{lecturesolution}
+
+\begin{lectureproblem}{振荡移频与变差权的统一尾积分（延伸）}{107}{118}
+设 $w\in C^1[a,\infty)$、$w(x)\to0$ 且 $\int_a^\infty|w'|<\infty$。当 $|\lambda|\ge\lambda_0>0$ 时，证明 $w(x)\sin(\lambda x+\theta)$ 的广义积分对 $\lambda,\theta$ 一致收敛，并给出尾界。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $[u,v]$ 对正弦取原函数 $-\cos(\lambda x+\theta)/\lambda$，分部积分给绝对值不超过
+$\lambda_0^{-1}(|w(u)|+|w(v)|+\int_u^v |w'|)$。
+当 $v\ge u\ge R$ 时，前两项由 $2\sup_{x\ge R}|w(x)|$ 控制，末项由 $\int_R^\infty|w'|$ 控制，均趋零。取 $v\to\infty$ 还得 $u$ 后的尾和绝对值不超过 $(|w(u)|+\int_u^\infty|w'|)/\lambda_0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{低频趋零时的条件积分反例（延伸）}{107}{118}
+令 $f_\lambda(x)=\sin(\lambda x)/x$（$x>0$），在 $x=0$ 以 $\lambda$ 补值。证明 $\lambda\downarrow0$ 时在每个有限区间上一致趋零，但积分不趋于零。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $|\sin(\lambda x)|\le\lambda x$，甚至有全局界 $|f_\lambda|\le\lambda$。对每个 $\lambda>0$，在有限区间换元 $t=\lambda x$，取无穷极限，广义积分均等于上册第 12 章的 Dirichlet 积分 $\pi/2$。一致尾控制失败也可直接见于：固定 $0<c<d<\pi$，取区间 $[c/\lambda,d/\lambda]$，其上的积分等于 $\int_c^d\sin t/t\dd t>0$，且左端随 $\lambda\downarrow0$ 趋无穷。
+\end{lecturesolution}
+
+\begin{lectureproblem}{条件收敛尾和在指数阻尼下的稳定性（延伸）}{107}{118}
+若 $f$ 局部可积且 $\int_a^\infty f$ 收敛，证明 $I(\lambda)=\int_a^\infty e^{-\lambda(x-a)}f(x)\dd x$ 对 $\lambda>0$ 存在，并且 $\lambda\downarrow0$ 时趋于原积分。允许 $\int|f|=\infty$。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $F_u(v)=\int_u^v f$。对 $a\le u<v$ 分部积分（$F_u$ 为绝对连续函数）得阻尼尾积分的绝对值至多
+\[
+ \sup_{s\ge u}|F_u(s)|
+ \left(e^{-\lambda(v-a)}+\int_u^v\lambda e^{-\lambda(t-a)}\dd t\right)
+ =e^{-\lambda(u-a)}\sup_{s\ge u}|F_u(s)|.
+\]
+原积分的 Cauchy 判据使上界对全部 $\lambda\ge0$ 一致趋零，故各积分存在。固定有限截断后阻尼因子一致趋于一，再凭统一尾界解除截断，得到连续性。
+\end{lecturesolution}
+
+\begin{lectureproblem}{阻尼积分首阶差的充分条件（延伸）}{107}{118}
+在上题的条件下另设 $\int_a^\infty(x-a)|f(x)|\dd x<\infty$。证明
+$\lim_{\lambda\downarrow0}[I(\lambda)-I(0)]/\lambda=-\int_a^\infty(x-a)f(x)\dd x$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $u=x-a\ge0$ 有 $|(e^{-\lambda u}-1)/\lambda|\le u$，且该商逐点趋于 $-u$。乘 $|f|$ 后用加权绝对可积作支配，即可交换极限与积分。若只愿用广义 Riemann 积分，在有限截断上该商一致趋于 $-u$，其后的积分差绝对值不超过 $2\int_R^\infty u|f|$，同样得到结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{双向无穷积分中的两侧独立条件（延伸）}{106--107}{117--118}
+设 $f_n$ 在全轴局部可积且局部一致趋于 $f$。将命题 16.1.2 推广为全轴公式，说明只一致控制对称截断为何不足以得到全轴通常广义积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+固定截点零，分别对 $f_n(x)$ 与 $f_n(-x)$ 在 $[0,\infty)$ 用命题 16.1.2。只要任意远右以及任意远左的区间积分各自一致满足 Cauchy 判据，两个半轴积分都收敛并可分别换极限，故可相加。反例取 $f_n=f=x/(1+x^2)$。每个对称截断积分都恒为零，差值自然也为零，但两侧积分分别趋于正、负无穷，故全轴通常广义积分无定义。
+\end{lecturesolution}
+
+\begin{lectureproblem}{可积支配下局部误差和尾界的平衡（延伸）}{107}{118}
+设 $|f_n-f|\le \min(\varepsilon_n,C(1+x)^{-p})$（$x\ge0$），其中 $p>1$、$C>0$、$\varepsilon_n\downarrow0$。在只有该约束时，求 $\int_0^\infty|f_n-f|$ 的精确统一上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $0<\varepsilon_n\le C$，两界交于 $1+x=(C/\varepsilon_n)^{1/p}=:A$。积上界函数，得到
+\[
+ \varepsilon_n(A-1)+\frac{C}{p-1}A^{1-p}
+ =\frac{p}{p-1}C^{1/p}\varepsilon_n^{1-1/p}-\varepsilon_n .
+\]
+若 $\varepsilon_n>C$，直接用幂权积分得 $C/(p-1)$。取 $f=0$、$f_n$ 为两个连续上界的逐点最小值，恰好达到所给常数，故速率和首项系数均不可统一改进。
+\end{lecturesolution}
+
 \lecturesection{16.1.2 积分计算的例题}
 
 \begin{lectureproblem}{例题 16.1.1}{108--109}{119--120}
