@@ -9,7 +9,10 @@ EXAMS = ROOT / "exams"
 
 def rows(filename):
     with (EXAMS / filename).open(encoding="utf-8-sig", newline="") as fh:
-        return list(csv.DictReader(fh))
+        reader = csv.DictReader(fh, strict=True)
+        data = list(reader)
+        assert all(None not in row and None not in row.values() for row in data), filename
+        return data
 
 def main():
     catalog = rows("catalog.csv")

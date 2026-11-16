@@ -87,14 +87,16 @@ def main() -> None:
     require(count(r"\\end\{document\}", main_tex) == 1, "missing document end")
     require(r"\newcommand{\problem}[3]{\begin{exbox}{专题 #1" in main_tex,
             "topic labels must not imply unverifiable PKU authorship")
+    division_anchors = {
+        "bk-topics": "01-topics-foundations.tex",
+        "bk-thu": "03-exams-historical.tex",
+        "bk-pku": "04-exams-current.tex",
+        "bk-appendix": "04-exams-current.tex",
+    }
     require(all(r"\hypertarget{" + anchor + "}{}" in clean[name]
-                for name, anchor in (("01-topics-foundations.tex", "bk-topics"),
-                                      ("03-exams-historical.tex", "bk-thu"),
-                                      ("04-exams-current.tex", "bk-pku"),
-                                      ("04-exams-current.tex", "bk-appendix"))),
+                for anchor, name in division_anchors.items()),
             "missing division navigation destination")
-    require(all(r"\hyperlink{" + anchor + "}" in main_tex for anchor in
-                ("bk-topics", "bk-thu", "bk-pku", "bk-appendix")),
+    require(all(r"\hyperlink{" + anchor + "}" in main_tex for anchor in division_anchors),
             "missing quick-navigation link")
 
     inputs = re.findall(r"\\input\{([^}]+)\}", main_tex)
@@ -128,8 +130,9 @@ def main() -> None:
             "duplicate LaTeX labels")
     require(all(n == 1 for n in Counter(anchors).values()),
             "duplicate exam hypertargets")
-    require(len(anchors) == exam_questions,
-            f"exam anchors {len(anchors)} != {exam_questions}")
+    exam_anchors = set(anchors) - division_anchors.keys()
+    require(len(exam_anchors) == exam_questions,
+            f"exam anchors {len(exam_anchors)} != {exam_questions}")
 
     source_qa3 = ROOT / "meta" / "qa3_pku_course_staff_source_pdf_audit_2026-10-30.json"
     if source_qa3.exists():
@@ -147,7 +150,7 @@ def main() -> None:
     print(
         "PASS: five-file LaTeX structural preflight; "
         f"{topic_questions} topic Q+A, {exam_questions} exam Q+A, "
-        f"{len(labels)} unique labels, {len(anchors)} unique anchors. "
+        f"{len(labels)} unique labels, {len(exam_anchors)} unique exam anchors. "
         "This does NOT certify PDF compilation, original exam authenticity, "
         "or mathematical correctness."
     )
