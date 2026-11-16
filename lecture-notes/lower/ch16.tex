@@ -148,6 +148,31 @@
 最后一式用了 $t=nu$。从 $B(x,1)=1/x$ 出发，对 $B(x,n+1)=\int_0^1u^{x-1}(1-u)^n\,\dd u$ 分部积分，有 $B(x,n+1)=(n/x)B(x+1,n)$。边界项消失是因为 $x>0$、$n\ge1$。反复使用该式便得到题设乘积。
 \end{lecturesolution}
 
+\lecturesection{16.1 Gaussian 近似与 Gamma 积分的截断界}
+
+\begin{lectureproblem}{例题 16.1.2 的积分近似速度（延伸）}{109}{120}
+令 $J_n=\int_0^\infty(1+x^2/n)^{-n}\dd x$。证明 $n(J_n-\sqrt\pi/2)\to3\sqrt\pi/16$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $A_n=x^2-n\ln(1+x^2/n)\ge0$。由 $0\le u-\ln(1+u)\le u^2/2$，有 $A_n\le x^4/(2n)$。因此
+\[
+ 0\le n[(1+x^2/n)^{-n}-e^{-x^2}]
+ \le (x^4/2)(1+x^2/n)^{-n}.
+\]
+这里用了 $1-e^{-A_n}\le A_n$。由例题中的单调性，当 $n\ge3$ 时右边不超过 $(x^4/2)(1+x^2/3)^{-3}$，在无穷端为 $O(x^{-2})$，零端也可积。对每个固定 $x$，Taylor 展开给 $nA_n\to x^4/2$，所以左边差值乘 $n$ 趋于 $(x^4/2)e^{-x^2}$。由可积控制可取积分极限。两次分部积分给 $\frac12\int_0^\infty x^4e^{-x^2}\dd x=3\sqrt\pi/16$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 16.1.4 的统一截断（延伸）}{110--111}{121--122}
+证明 Euler--Gauss 近似 $G_n(s)=n!n^s/[s(s+1)\cdots(s+n)]$ 关于任意紧正参数区间 $[a,b]$ 一致收敛到 $\Gamma(s)$，且误差为 $O_{a,b}(n^{-1})$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由例题，$G_n(s)=\int_0^n t^{s-1}(1-t/n)^n\dd t$。当 $0\le t\le n/2$，令 $u=t/n$，有
+$0\le -\ln(1-u)-u=\int_0^u v/(1-v)\dd v\le u^2$。故
+$0\le e^{-t}-(1-t/n)^n\le e^{-t}t^2/n$。
+$t>n/2$ 时，将截断核在 $t>n$ 处定义为零，差始终不超过 $e^{-t}$，于是其积分可由额外权 $2t/n$ 乘 $e^{-t}$ 控制。因为 $t^{s-1}\le t^{a-1}+t^{b-1}$，两部分的误差和不超过
+$n^{-1}\int_0^\infty(t^{a-1}+t^{b-1})(t^2+2t)e^{-t}\dd t$，所以估计与 $s$ 无关。
+\end{lecturesolution}
+
 \lecturesection{16.1.2 Euler 积分的参数附问}
 
 \begin{lectureproblem}{例题 16.1.3 注的幂函数换元}{110}{121}
@@ -839,6 +864,24 @@ $S_n$ 为奇多项式，且在 $[-1,1]$ 上 $|S_n|\le1$。在 $\delta\le x\le1$�
 令 $\delta_m=b^{-m}$，$k_m=\lfloor x/\delta_m\rfloor$。取右侧网格区间 $[(k_m+1)\delta_m,(k_m+2)\delta_m]$，以及左侧网格区间 $[(k_m-1)\delta_m,k_m\delta_m]$。每个区间两端都在所选半轴上，到 $x$ 的距离不超过 $2\delta_m$。若某侧有限导数存在，将该侧两端各写成以 $x$ 为基点的一阶展开，误差为 $o(\delta_m)$，故那侧的两端割线斜率应收敛到该导数。但间隔 $\delta_m$ 的相邻格点上的尾项消去和奇偶性证明与上一题完全相同，故这两个割线斜率序列都无有限极限。
 
 若 $x=k b^{-M}$，对 $n>M$ 有 $\tau(b^nx)=0$。给定 $N>M$，当 $0<|h|<b^{-N}$ 时，$M<n\le N$ 的每项增量为 $|h|$，后续各项增量非负。前 $M$ 项的总增量绝对值不超过 $M|h|$，因为每项均为 $1$-Lipschitz。故总增量至少 $(N-2M)|h|$。让 $N$ 任意大，即得该点的右差商趋 $+\infty$、左差商趋 $-\infty$。
+\end{lecturesolution}
+
+\lecturesection{16.4 锯齿级数的一致连续模}
+
+\begin{lectureproblem}{命题 16.4.1 的连续模上界（延伸）}{132--133}{143--144}
+设偶整数 $b\ge2$，$W_b(x)=\sum_{n\ge1}b^{-n}\operatorname{dist}(b^n x,2\mathbb Z)$。证明 $|W_b(x+h)-W_b(x)|=O_b(|h|\ln(1/|h|))$，对 $x$ 一致，并检验这个量级在 $x=0$ 可以达到。
+\end{lectureproblem}
+\begin{lecturesolution}
+取整数 $m$ 使 $b^{-m-1}<|h|\le b^{-m}$。前 $m$ 项每项的增量不超过 $|h|$（距离函数是 $1$-Lipschitz）；尾项增量总和至多 $\sum_{n>m}b^{-n}=b^{-m}/(b-1)=O_b(|h|)$，因为每个距离值在 $[0,1]$。故总差不超过 $m|h|+O_b(|h|)$。在 $x=0$ 取 $h=b^{-m}$，前 $m$ 项各为 $h$，后面各项为零，因为 $b^{n-m}$ 是偶整数。因此 $W_b(h)-W_b(0)=m h$，达到所述量级。
+\end{lecturesolution}
+
+\lecturesection{16.4 二进锯齿级数的最大值}
+
+\begin{lectureproblem}{命题 16.4.1 的二项分组上界（延伸）}{132--133}{143--144}
+对 $W(x)=\sum_{n\ge1}2^{-n}\operatorname{dist}(2^nx,2\mathbb Z)$，求它在一周期上的最大值和最小值，各给出一个达到位置。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $d(t)=\operatorname{dist}(t,\mathbb Z)$，则 $W(x)=\sum_{k\ge0}2^{-k}d(2^kx)$。有 $d(t)+\tfrac12d(2t)\le1/2$：利用周期及对称性只需取 $0\le t\le1/2$；在 $[0,1/4]$ 该和为 $2t$，在 $[1/4,1/2]$ 为 $1/2$。将级数每相邻两项分成一组，得 $W(x)\le\frac12\sum_{j\ge0}4^{-j}=2/3$。对 $x=1/3$，每个 $2^kx$ 到整数的距离都是 $1/3$，故达到 $2/3$。所有项非负，而 $x=0$ 时各项为零，故最小值为零。
 \end{lecturesolution}
 
 \lecturesection{16.5.2 参考题}
