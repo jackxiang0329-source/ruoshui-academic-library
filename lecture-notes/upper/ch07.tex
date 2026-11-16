@@ -229,6 +229,17 @@
 各 $t_j$ 落在不相交的开区间，因而互异。将 $k_j/f'(t_j)=x_j-x_{j-1}$ 相加便得 $1$。
 \end{lecturesolution}
 
+\lecturesection{7.1 二阶插值公式的 Cauchy 证明}
+
+\begin{lectureproblem}{例题 7.1.3 的证 2 及中点退化}{196--197}{213--214}
+按原书以 $(t-a)(t-b)$ 为分母，用 Cauchy 中值定理证明 $2f(x)/[(x-a)(x-b)]=f''(\xi)$。设 $f\in C[a,b]$、在 $(a,b)$ 二阶可导，且 $f(a)=f(b)=0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $c=(a+b)/2$、$G(t)=(t-a)(t-b)$。分别在 $[a,x]$、$[x,b]$ 用 Cauchy 定理的交叉乘积形式，得 $u<x<v$，满足
+$2f(x)(u-c)=G(x)f'(u)$、$2f(x)(v-c)=G(x)f'(v)$。此处 $G(x)\ne0$，所以把两式相减即可得到
+$2f(x)/G(x)=[f'(v)-f'(u)]/(v-u)$，全程无需除以 $u-c$ 或 $v-c$。再在 $[u,v]$ 对 $f'$ 用 Lagrange 定理，得结论。即使某一个中值点等于 $c$，交叉乘积形式也允许原样使用。
+\end{lecturesolution}
+
 \lecturesection{7.1.3 中值点位置的高阶推广}
 
 \begin{lectureproblem}{例题 7.1.4 的 Lagrange 余项中值点}{197--198}{214--215}
@@ -461,6 +472,21 @@ $f(x)-x$ 在 $1/2$ 为正，在 $1$ 为负，由介值定理存在 $\eta$。函�
 设 $T_n-P$ 展开后的最低非零项为 $c(x-a)^k$，则充分靠近时 $|T_n(x)-P(x)|\ge |c||x-a|^k/2$。令 $R=f-T_n$，由 Peano 余项得 $R=o(|x-a|^n)$，从而 $R=o(|x-a|^k)$。因此在充分小的去心邻域内，$2|R|<|T_n-P|$，由反三角不等式得 $|f-P|\ge|T_n-P|-|R|>|R|$。邻域大小可依赖 $P$。
 \end{lecturesolution}
 
+\lecturesection{7.2 Lagrange 余项的展开点条件}
+
+\begin{lectureproblem}{命题 7.2.3 注的展开点条件}{205--206}{222--223}
+设 $n\ge1$。证明 Lagrange 余项只需 $f$ 在包含 $a$ 和 $x$ 的开区间 $n$ 次可导，且 $f^{(n+1)}$ 在 $a$、$x$ 之间存在，允许 $f^{(n+1)}(a)$ 不存在。给出恰好如此的例子。
+\end{lectureproblem}
+\begin{lecturesolution}
+不妨令 $a<x$，另一方向可反向取坐标。取
+$H(t)=f(t)-T_n(t)-[f(x)-T_n(x)]((t-a)/(x-a))^{n+1}$。
+有 $H(a)=H(x)=0$，且 $H^{(j)}(a)=0$（$1\le j\le n$）。连续使用 $n$ 次 Rolle 定理，得到 $c_n\in(a,x)$ 使 $H^{(n)}(c_n)=0$。这 $n$ 步只对 $H$ 至 $H^{(n-1)}$ 使用端点连续性，而它们都在 $a$ 可导。
+
+最后不必假定 $H^{(n)}$ 在 $a$ 连续。反设 $H^{(n+1)}$ 在 $(a,c_n)$ 无零点。由导数的 Darboux 性质，它在该区间严格同号，故 $H^{(n)}$ 在 $(a,c_n]$ 严格单调。若严格递增，任取 $u\in(a,c_n)$，则 $H^{(n)}(t)<H^{(n)}(u)<0$ 对 $a<t<u$ 成立。对 $H^{(n-1)}$ 在 $[a,a+h]$ 用中值定理（$0<h<u-a$），所得差商小于这个固定的负数，与 $H^{(n)}(a)=0$ 矛盾。严格递减时将不等号反向，同样矛盾。因此存在 $\xi$ 使 $H^{(n+1)}(\xi)=0$，代入得公式。$x=a$ 时余项为零。
+
+例如 $f(t)=|t-a|^{n+1/2}$。逐阶用差商可知它在 $a$ 的前 $n$ 阶导数均为零，第 $n$ 阶导数在 $a$ 两侧的绝对值为正常数乘 $|t-a|^{1/2}$，故下一阶差商无有限极限，而在 $a$ 外它光滑。
+\end{lecturesolution}
+
 \lecturesection{7.2.1 Taylor 多项式的导数数据}
 
 \begin{lectureproblem}{7.2.1 公式（7.21）的直接核对}{204}{221}
@@ -580,6 +606,25 @@ $\ln(1+x)/x=\int_0^1 (1+tx)^{-1}\dd t$ 在原点附近光滑补为 $1$，所以�
 令 $m=(a+b)/2$、$h=(b-a)/2$，并记左侧除以 $h^2$ 的值为 $C$。设 $g(x)=f(x)-C(x-m)^2/2$，则 $g(a)-2g(m)+g(b)=0$，因此 $[a,m]$ 与 $[m,b]$ 上的平均斜率相同。两次使用中值定理，在 $(a,m)$ 与 $(m,b)$ 各得一点使 $g'$ 等于共同斜率。再在两点之间对 $g'$ 用 Rolle 定理，得 $g''(\xi)=0$，即 $f''(\xi)=C$。
 \end{lecturesolution}
 
+\lecturesection{7.2 反正弦的反演与全阶系数}
+
+\begin{lectureproblem}{例题 7.2.1 的解 2}{209--210}{226--227}
+不对反正弦的导数积分，从 $\sin(\arcsin x)=x$ 求 $\arcsin x$ 的三次与五次系数。
+\end{lectureproblem}
+\begin{lecturesolution}
+反正弦在零点附近光滑且为奇函数，一阶导数在零点为 $1$。故令 $y=\arcsin x=x+Ax^3+Bx^5+O(x^7)$，则
+$y^3=x^3+3Ax^5+O(x^7)$、$y^5=x^5+O(x^7)$。代入
+$x=\sin y=y-y^3/6+y^5/120+O(y^7)$，比较系数，得到 $A=1/6$、$B=A/2-1/120=3/40$。因为 $y=O(x)$，代入中的各余项阶数都保持有效。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 7.2.1 注的全阶反正弦展开}{210}{227}
+写出 $\arcsin x$ 在 $0$ 附近的一般 Maclaurin 系数，并证明其级数在 $x=\pm1$ 仍收敛到对应的函数值。
+\end{lectureproblem}
+\begin{lecturesolution}
+将 $(1-u)^{-1/2}=\sum_{k\ge0}4^{-k}\binom{2k}{k}u^k$ 代入 $u=x^2$。在任何 $[-r,r]$（$r<1$）上一致收敛，可以从 $0$ 到 $x$ 逐项积分，得到
+$\arcsin x=\sum_{k\ge0}4^{-k}\binom{2k}{k}x^{2k+1}/(2k+1)$。因此偶数阶导数为零，且 $2k+1$ 阶导数为 $((2k-1)!!)^2$，约定 $(-1)!!=1$。在 $x\uparrow1$ 时，所有项非负且逐项单调增大。任意有限部分和在 $1$ 处不超过 $\pi/2$，故端点级数收敛。它的和又不小于每个 $x\in(0,1)$ 上的和，令 $x\uparrow1$ 得其和至少为 $\pi/2$，所以恰等于 $\pi/2$。负端点由奇性得到。
+\end{lecturesolution}
+
 \lecturesection{7.2.2 三次根展开的待定系数法}
 
 \begin{lectureproblem}{例题 7.2.2 解 2 的系数核验与六阶项}{211}{228}
@@ -664,6 +709,15 @@ $2-\cos x=1+x^2/2-x^4/24+x^6/720+O(x^8)$ 比较，得
  \sum_{k=1}^n k^p=\frac{B_{p+1}(n+1)-B_{p+1}(1)}{p+1}.
 \]
 对 $p=2$，由 $B_0=1,B_1=-1/2,B_2=1/6,B_3=0$ 得 $B_3(z)=z^3-3z^2/2+z/2$，代入化简为 $n(n+1)(2n+1)/6$。
+\end{lecturesolution}
+
+\lecturesection{7.2 反正弦级数在端点的截断量}
+
+\begin{lectureproblem}{例题 7.2.1 的端点余项主项（延伸）}{210}{227}
+记 $c_k=4^{-k}\binom{2k}{k}/(2k+1)$。求 $\arcsin 1-\sum_{k=0}^n c_k$ 的渐近等价式，并判断在整个 $[-1,1]$ 上何处达到最大绝对截断误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 Wallis 公式（或 Stirling 公式），$4^{-k}\binom{2k}{k}\sim1/\sqrt{\pi k}$，故 $c_k\sim1/(2\sqrt\pi,k^{3/2})$。正项等价可直接传递到尾和，因为对任意固定的相对误差，所有充分靠后的项都满足同一双侧估计。由积分比较，$\sum_{k>n}k^{-3/2}\sim2n^{-1/2}$，所以所求余量与 $1/\sqrt{\pi n}$ 等价。对 $|x|\le1$，误差为 $\sum_{k>n}c_kx^{2k+1}$，其绝对值由 $x=1$ 时的正项尾和控制；若 $|x|<1$，第一尾项已严格变小。故最大绝对误差恰在 $x=\pm1$ 取得。
 \end{lecturesolution}
 
 \lecturesection{7.2.4 练习题}
