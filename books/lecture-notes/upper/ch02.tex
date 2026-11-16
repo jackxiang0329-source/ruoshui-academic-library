@@ -539,6 +539,79 @@ $u_{n+1}-u_n=1/2+1/(2n)+O(\ln n/n^2)$。而 $\ln(n+1)-\ln n=1/n+O(n^{-2})$，所
 因为 $3<n+1$，且每个 $(k+1)!\le(n+1)k!$。又 $A_n\ge1$，故自第三项起严格递减，并存在有限极限 $L$。由 $A_{n+1}=1+A_n/(n+1)$ 得 $L=1$。另见例题 2.2.4 的夹逼法及例题 2.4.1 的 Stolz 法。
 \end{lecturesolution}
 
+\lecturesection{2.3 算术几何平均的积分公式与迭代误差}
+
+\begin{lectureproblem}{例题 2.3.5 注的 Gauss 积分公式}{29}{46}
+设 $a,b>0$，记算术几何平均为 $M(a,b)$。补证明
+\[
+ \frac{1}{M(a,b)}=\frac2\pi\int_0^{\pi/2}
+        \frac{\dd t}{\sqrt{a^2\cos^2t+b^2\sin^2t}} .
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $I(a,b)=\int_0^\infty \dd x/\sqrt{(x^2+a^2)(x^2+b^2)}$。该积分在零处有界，远端为 $O(x^{-2})$。作 $x=a\tan t$ 得题中积分（两系数次序可由 $t\mapsto\pi/2-t$ 交换）。再令 $u=x-ab/x$。这是从正半轴到实轴的递增双射，且
+\[
+ \sqrt{(x^2+a^2)(x^2+b^2)}=x\sqrt{u^2+(a+b)^2},
+ \qquad \frac{\dd x}{x}=\frac{\dd u}{\sqrt{u^2+4ab}} .
+\]
+因此用偶对称并令 $u=2v$ 得到 $I(a,b)=I((a+b)/2,\sqrt{ab})$。在反复迭代所得参数 $(a_n,b_n)$ 上，此积分保持相同。两参数都趋向正数 $M(a,b)$，在有限角区间上被积函数由 $1/\min(a,b)$ 控制，故积分趋于 $\pi/[2M(a,b)]$。各次无穷区间换元均可先在有限截段做，再取两端极限。
+\end{lecturesolution}
+
+\begin{lectureproblem}{算术几何平均的区间宽度与平方收敛（延伸）}{29}{46}
+设 $a_0>b_0>0$，令 $d_n=a_n-b_n$。给出 $d_{n+1}$ 的精确递推和渐近误差常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+由递推式，
+\[
+ d_{n+1}=\frac{(\sqrt{a_n}-\sqrt{b_n})^2}{2}
+ =\frac{d_n^2}{2(\sqrt{a_n}+\sqrt{b_n})^2}.
+\]
+因此 $d_{n+1}\le d_n^2/(8b_0)$。又因 $a_n,b_n$ 都趋于 $M>0$，有 $d_{n+1}/d_n^2\to1/(8M)$。该宽度为正；从任一时刻 $j$ 若 $d_j<8b_0$，归纳可得 $d_{j+k}\le8b_0(d_j/(8b_0))^{2^k}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{用算术端点和几何端点夹逼共同极限（延伸）}{29}{46}
+设 $a_0>b_0>0$，证明两端点到 $M=M(a_0,b_0)$ 的误差渐近相等，并求算术端点的平方收敛常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $e_n=a_n-M$、$f_n=M-b_n$。由 $a_{n+1}=(a_n+b_n)/2$ 有 $e_n-f_n=2e_{n+1}$。而 $0\le e_{n+1}\le d_{n+1}=O(d_n^2)$，$e_n+f_n=d_n$，故 $e_n=d_n/2+O(d_n^2)$，$f_n$ 也有此展开。再用 $d_{n+1}/d_n^2\to1/(8M)$，得 $e_{n+1}/e_n^2\to1/(4M)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{算术几何平均的单调性与齐次性（延伸）}{29}{46}
+证明 $M(a,b)$ 对每个正参数严格递增，且 $M(ta,tb)=tM(a,b)$ 对 $t>0$ 成立。
+\end{lectureproblem}
+\begin{lecturesolution}
+两个迭代分量均为一次齐次函数，所以迭代及极限都保持这一关系。对于严格单调性，固定 $b>0$ 并增大 $a$，原书积分表示中的分母在 $0<t<\pi/2$ 内严格增大，因此积分严格减小。取倒数即得 $M$ 严格增大。交换 $a,b$ 后作角度反射，得到第二个变量的同样结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{调和平均给出的下界与误差（延伸）}{29}{46}
+设 $a,b>0$。证明 $2ab/(a+b)\le M(a,b)\le(a+b)/2$，并比较严格性。
+\end{lectureproblem}
+\begin{lecturesolution}
+递推第一步给 $\sqrt{ab}\le M(a,b)\le(a+b)/2$。而 $a+b\ge2\sqrt{ab}$，故 $2ab/(a+b)\le\sqrt{ab}$。当 $a\ne b$ 时，调和平均严格小于几何平均，且第二次迭代的算术端点严格小于第一次的算术端点，故所求双边均严格。若 $a=b$，三者相等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{接近相等参数时的算术几何平均展开（延伸）}{29}{46}
+设 $c>0$、$|\varepsilon|<1$。求 $M(c(1+\varepsilon),c(1-\varepsilon))$ 在 $\varepsilon=0$ 的二阶展开，给出四阶余量。
+\end{lectureproblem}
+\begin{lecturesolution}
+用齐次性除以 $c$。第一次迭代把参数送到 $(1,\sqrt{1-\varepsilon^2})$。令其差为 $d=1-\sqrt{1-\varepsilon^2}=\varepsilon^2/2+O(\varepsilon^4)$。再迭代一次后的算术端点为 $1-d/2$，新宽度由平方递推知为 $O(d^2)$，这里几何端点在 $\varepsilon$ 足够小时有统一正下界。故共同极限是 $1-d/2+O(d^2)=1-\varepsilon^2/4+O(\varepsilon^4)$。最后乘回 $c$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{比值临界为一时的多项式阶（延伸）}{28}{45}
+设 $a_n>0$，且 $a_{n+1}/a_n=1-\alpha/n+O(n^{-1-\delta})$，其中 $\alpha\in\mathbb R,\delta>0$。证明存在 $C>0$ 使 $a_n\sim Cn^{-\alpha}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由于比值趋于 $1$，在尾部用对数 Taylor 公式得
+$\ln(a_{n+1}/a_n)=-\alpha/n+O(n^{-1-\min(\delta,1)})$。另一方面 $\alpha\ln(1+1/n)=\alpha/n+O(n^{-2})$。相加可知 $\ln((n+1)^\alpha a_{n+1})-\ln(n^\alpha a_n)$ 的绝对和有限。故后一个对数数列收敛到有限值，取指数即得结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{调和段和的梯形夹逼（延伸）}{28}{45}
+令 $u_n=\sum_{k=n+1}^{2n}1/k$。证明 $\ln2-u_n=1/(4n)+O(n^{-2})$，并说明误差为何为正。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $f(t)=(1+t)^{-1}$，$u_n$ 是 $[0,1]$ 上步长 $h=1/n$ 的右端点和。因 $f$ 严格递减，它严格小于积分 $\ln2$。同一网格梯形值 $T_n$ 满足 $T_n-u_n=h[f(0)-f(1)]/2=1/(4n)$。由单段梯形公式，误差绝对值不超过 $n h^3\|f''\|_\infty/12=O(n^{-2})$。两式相减即得。
+\end{lecturesolution}
+
 \lecturesection{2.3.2 练习题}
 
 \begin{lectureproblem}{2.3.2 第 1 题}{30}{47}
