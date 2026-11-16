@@ -235,14 +235,24 @@ $|f(x,y)-f(0,0)|\le M|x|+|f_y(0,0)|\,|y|+o(|y|)=O(r)$。
 若 $f_x(x_0,y_0)$ 存在，且 $f_y$ 在该点的邻域存在并在该点连续，证明 $f$ 在该点可微。
 \end{lectureproblem}
 \begin{lecturesolution}
-将增量拆为 $f(x_0+h,y_0)-f(x_0,y_0)$ 和 $f(x_0+h,y_0+k)-f(x_0+h,y_0)$。首项为 $f_x(x_0,y_0)h+o(|h|)$。当 $k\ne0$，末项由中值定理为 $k f_y(x_0+h,y_0+\theta k)$，其中 $0<\theta<1$，故为 $k f_y(x_0,y_0)+o(|k|)$；$k=0$ 时末项为零。两余项之和为 $o(\sqrt{h^2+k^2})$。
+记 $p=(x_0,y_0)$，$r=\sqrt{h^2+k^2}$。先在水平截面 $y=y_0$ 上移动，再在竖直截面 $x=x_0+h$ 上移动。第一项由 $f_x(p)$ 存在可写成 $hf_x(p)+|h|\alpha(h)$，其中 $\alpha(h)\to0$，并约定 $h=0$ 时该余项为零。若 $k\ne0$，第二项由一元中值定理写成 $k f_y(x_0+h,y_0+\theta k)$，其中 $0<\theta<1$；若 $k=0$，第二项为零。因此
+\[
+ f(p+(h,k))-f(p)-hf_x(p)-kf_y(p)
+ =|h|\alpha(h)+k\bigl[f_y(x_0+h,y_0+\theta k)-f_y(p)\bigr],
+\]
+最后一项在 $k=0$ 时按零计。中间点到 $p$ 的距离不超过 $r$，所以由 $f_y$ 在 $p$ 连续，方括号趋于零，与 $\theta$ 如何选择无关。两项除以 $r$ 后均趋于零，故 $f$ 在 $p$ 可微。
+
+只要求两个偏导存在甚至有界，还不足以推出可微。令 $f(x,y)=xy/\sqrt{x^2+y^2}$，在原点补为零。两原点偏导都为零，非零处有 $f_x=y^3/(x^2+y^2)^{3/2}$、$f_y=x^3/(x^2+y^2)^{3/2}$，均有界。但沿 $y=x\ne0$，$f(x,y)/r=1/2$，所以不能以零线性映射作全微分。
 \end{lecturesolution}
 
 \begin{lectureproblem}{19.2.3 第 5 题}{174}{185}
 若可微函数在开矩形内的全微分恒为零，证明它在矩形上取常值。
 \end{lectureproblem}
 \begin{lecturesolution}
-两偏导数均为零。给定两点，可经一条水平和一条竖直线段连通，且线段都在矩形内。对两个一元截面分别用中值定理，函数值沿各段不变。
+两偏导都为零。任取矩形中的 $p=(x_1,y_1)$ 与 $q=(x_2,y_2)$，中间点 $(x_2,y_1)$ 及连接所用的水平、竖直线段都在矩形内。对两个一元截面应用中值定理，得
+$f(x_1,y_1)=f(x_2,y_1)=f(x_2,y_2)$。
+
+由同一论证，在任意开定义域内，每一点附近都可取包含于定义域的小矩形，因而 $f$ 局部常值。若开域连通，固定一点的等值集合与其补集都相对开，所以 $f$ 在整个开域常值。若开域不连通，结论限于各连通分支。
 \end{lecturesolution}
 
 \lecturesection{19.2.4 练习题}
@@ -853,7 +863,10 @@ $u_{xx}=\varphi''(x+at)+\psi''(x-at)$，而 $u_{tt}=a^2\varphi''(x+at)+a^2\psi''
 设 $F:G\subseteq\mathbb R^n\to\mathbb R^m$ 为开集上的可微映射，且线段 $[x,y]\subset G$、$x\ne y$。证明对每个 $a\in\mathbb R^m$，存在该线段的内点 $z$ 使 $a\cdot(F(y)-F(x))=a\cdot(JF(z)(y-x))$。
 \end{lectureproblem}
 \begin{lecturesolution}
-在 $[0,1]$ 上考察实值函数 $q(t)=a\cdot F(x+t(y-x))$。它连续且在 $(0,1)$ 可导，$q'(t)=a\cdot(JF(x+t(y-x))(y-x))$。一元中值定理给出 $q(1)-q(0)=q'(\theta)$，其中 $0<\theta<1$。取 $z=x+\theta(y-x)$ 即可，$z$ 一般依赖于方向 $a$。
+固定投影向量 $a$，令 $\gamma(t)=x+t(y-x)$，$q(t)=a\cdot F(\gamma(t))$（$0\le t\le1$）。因为整条线段在开定义域内，$q$ 在闭区间连续，在内部可导。链式法则给
+$q'(t)=a\cdot(JF(\gamma(t))(y-x))$。由一元中值定理，某 $\theta\in(0,1)$ 满足 $q(1)-q(0)=q'(\theta)$，取 $z=\gamma(\theta)$ 即得所求。若 $a=0$，任意内点均可。
+
+量词的顺序是给定 $a$ 后选 $z$。若要求同一 $z$ 对所有 $a$ 成立，就能用标准基向量逐一检验，推出向量恒等式 $F(y)-F(x)=JF(z)(y-x)$。对此，取 $F(t)=(\cos t,\sin t)$、$x=0$、$y=2\pi$，左侧为零而右侧模长为 $2\pi$，故一般没有这样的公共内点。
 \end{lecturesolution}
 
 \begin{lectureproblem}{例题 19.4.2}{183}{194}
@@ -919,7 +932,13 @@ $u_{xx}=\varphi''(x+at)+\psi''(x-at)$，而 $u_{tt}=a^2\varphi''(x+at)+a^2\psi''
 设 $F=(u,v)\in C^1(\mathbb R^2)$ 且 $\|F(p)-F(q)\|^2\ge C\|p-q\|^2$，$C>0$。证明 $\det JF$ 处处非零。
 \end{lectureproblem}
 \begin{lecturesolution}
-固定 $p$ 及向量 $h$，取 $q=p+th$，两边除以 $t^2$ 再令 $t\to0$，得到 $\|JF(p)h\|^2\ge C\|h\|^2$。因而 $JF(p)$ 的核只有零向量，作为方阵必可逆。
+固定 $p$ 与向量 $h$，取 $q=p+th$、$t\ne0$。把题设不等式除以 $t^2$，得
+\[
+ \left\|\frac{F(p+th)-F(p)}t\right\|^2\ge C\|h\|^2 .
+\]
+令 $t\to0$，由可微性得 $\|JF(p)h\|^2\ge C\|h\|^2$。若 $JF(p)h=0$，只可能有 $h=0$。由于 $JF(p)$ 是二阶方阵，核为零即意味着可逆，故行列式非零。
+
+还可得到统一的定量下界。设 $J=JF(p)$，上述估计表明 $J^{\mathsf T}J$ 的两个特征值都至少为 $C$。它的行列式是 $(\det J)^2$，所以 $|\det J|\ge C$。若 $F(p)=\sqrt C\,p$，则全局假设与行列式界都取等。
 \end{lecturesolution}
 
 \lecturesection{19.5.1 高阶混合偏导的例题}
