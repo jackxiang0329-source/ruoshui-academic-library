@@ -55,15 +55,20 @@ jobs:
         run: python3 scripts/update_book_catalog.py --check
       - name: Test legacy migration inventory invariants
         run: python3 -m unittest discover -s scripts -p 'test_legacy_migration.py'
+      - name: Check out the historical restoration snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: df02b82d6e39830b2903d99bf10e27538dbc94f3
+          path: legacy-restore
       - name: Verify legacy inventory and per-book publication gates
         run: |
           if [ -f docs/legacy-translation-archive-2026-10-26.json ]; then
-            python3 scripts/verify_legacy_migration.py
+            python3 scripts/verify_legacy_migration.py --root legacy-restore
           else
             echo 'Legacy consolidation inventory absent on this branch; no migration to audit.'
           fi
       - name: Verify all copied legacy file bytes against Git blob SHA
-        run: python3 scripts/verify_legacy_migration.py --verify-blobs-only
+        run: python3 scripts/verify_legacy_migration.py --verify-blobs-only --root legacy-restore
       - name: Test recursive LaTeX dependency scanner
         run: python3 -m unittest discover -s scripts -p 'test_legacy_tex_dependencies.py'
       - name: Verify migrated TeX dependencies (static, no PDF publication)
@@ -71,7 +76,7 @@ jobs:
         run: |
           if [ -f docs/legacy-translation-archive-2026-10-26.json ]; then
             python3 scripts/audit_legacy_tex_dependencies.py \
-              --output legacy-tex-dependency-report.json --strict
+              --root legacy-restore --output legacy-tex-dependency-report.json --strict
           else
             echo 'No legacy migration inventory in this branch; skip dependency scan.'
           fi

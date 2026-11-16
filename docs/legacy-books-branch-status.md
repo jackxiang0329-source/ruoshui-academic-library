@@ -2,7 +2,7 @@
 
 > **私有源码归档，不是出版验收。** 2026-10-27已将原先只存在于迁移分支的14本图书纳入主分支main，并保留全部待审核标记`.migration-pending`。原有10本图书的近期TeX合并内容未覆盖。
 
-- [恢复提交 df02b82](https://github.com/jackxiang0329-source/ruoshui_math_tran/commit/df02b82d6e39830b2903d99bf10e27538dbc94f3)；主分支[24本总目录](../CATALOG.md)。
+- [恢复提交 df02b82](https://github.com/jackxiang0329-source/ruoshui_math_tran/commit/df02b82d6e39830b2903d99bf10e27538dbc94f3)；[当时的24本总目录](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/b90c7400a468e656c205e7123c0497ecf50203f4/CATALOG.md)。
 - 旧来源`jackxiang0329-source/math-book-translations`，原main SHA `29622c68b3ad863a770ca1708da4d4cf383732af`。
 - 14本共714个历史来源文件；已迁的**696份原始文件Git SHA全部相符**；**18份历史PDF/ZIP仍未迁入**，不应声称恢复完成。
 - 旧来源仓库API当前返回404，尚不能区分删除、改名或权限失效；原始完整Git提交历史没有并入main。

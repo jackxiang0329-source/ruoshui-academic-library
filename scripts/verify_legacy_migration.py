@@ -7,6 +7,7 @@ Run: python3 scripts/verify_legacy_migration.py
 """
 from __future__ import annotations
 
+import argparse
 import json
 import hashlib
 import re
@@ -212,7 +213,7 @@ def git_blob_sha(path: Path) -> str:
     return digest.hexdigest()
 
 
-def verify_copied_legacy_blobs() -> int:
+def verify_copied_legacy_blobs(root: Path = ROOT) -> int:
     if not MANIFEST.is_file():
         print("Legacy manifest absent on this branch: skipped.")
         return 0
@@ -243,7 +244,7 @@ def verify_copied_legacy_blobs() -> int:
 
         expected_sha = item["blob_sha"]
         status = item["status"]
-        target = ROOT.joinpath(*relpath.parts)
+        target = root.joinpath(*relpath.parts)
         if status == "copied_verified":
             present += 1
             if not target.is_file():
@@ -268,7 +269,7 @@ def verify_copied_legacy_blobs() -> int:
         raise ValueError(f"Unique source projects mismatch: {len(book_ids)}")
     for book in sorted(book_ids):
         for rel in (".migration-pending", "main.tex", "README.md", "progress.md", "quality-check.md"):
-            if not (ROOT / "books" / book / rel).is_file():
+            if not (root / "books" / book / rel).is_file():
                 failures.append(f"MISSING PROJECT GATE/FILE books/{book}/{rel}")
 
     if failures:
@@ -285,18 +286,20 @@ def verify_copied_legacy_blobs() -> int:
 
 
 def main() -> int:
-    if len(sys.argv) > 1:
-        if sys.argv[1:] != ["--verify-blobs-only"]:
-            raise ValueError(f"Unknown arguments: {sys.argv[1:]}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-blobs-only", action="store_true")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    if args.verify_blobs_only:
         try:
-            return verify_copied_legacy_blobs()
+            return verify_copied_legacy_blobs(args.root)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             print(f"Legacy SHA audit error: {exc}", file=sys.stderr)
             return 1
     try:
         inv = load_manifest("inventory")
         manifest = load_manifest("blobs")
-        print(audit(ROOT, inv, manifest))
+        print(audit(args.root, inv, manifest))
         return 0
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"Legacy inventory cross-check failed: {exc}", file=sys.stderr)

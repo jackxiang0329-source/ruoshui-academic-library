@@ -212,13 +212,14 @@ def audit(root: Path, inventory: dict) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, help="Write audit JSON for CI artifact")
     parser.add_argument("--strict", action="store_true",
                         help="Fail on missing literal paths or absent release gates")
     args = parser.parse_args()
     try:
         inv = load_manifest("inventory")
-        report = audit(ROOT, inv)
+        report = audit(args.root, inv)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",

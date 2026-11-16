@@ -1,15 +1,14 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-10-27。本目录只列出 GitHub 私有仓库 `ruoshui_math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-10-27。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：24 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：15 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
 | 中文书名（点击进入工程） | 英文原名 | 原著作者 | 领域 | 当前阶段 |
 |---|---|---|---|---|
 | [《数学可视化：用图像理解数学》](books/math-made-visual-cn/) | *Math Made Visual: Creating Images for Understanding Mathematics* | Claudi Alsina、Roger B. Nelsen | 数学可视化与几何 | 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。 |
-| [《通俗易懂的高等数学》](books/mooculus-calculus-zh/) | *MOOCULUS: Calculus* | Jim Fowler、Bart Snapp | 微积分 | 第0—15章和参考答案已入主分支；六轮144页基线成品质检已记录完成，仍持续校订。 |
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
 | [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/) | *Icons of Mathematics: An Exploration of Twenty Key Images* | Claudi Alsina、Roger B. Nelsen | 几何图示证明与数学可视化 | 20章正文、158道挑战题与158道解答已初译；参考文献160条及作者简介入稿，原书索引经双栏勘误为354条并已完成中英对照首轮翻译；正式中文版页码索引待完成。 |
@@ -18,19 +17,11 @@
 | [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/) | *Mathematical Proofs: A Transition to Advanced Mathematics* | Gary Chartrand、Albert D. Polimeni、Ping Zhang | 数学逻辑、集合论与证明方法 | 第10轮书末材料已初录：前言及第0—19章正文中文初译、567条原著奇数题答案/提示已接入；16条参考文献、33条出处、80条符号索引及原著5页主题索引已录入。全书数学与PDF终审仍未通过。 |
 | [《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》](books/slinko-algebra-for-applications-zh/) | *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression* | Arkadii Slinko | 应用代数、数论与信息安全 | 第6/6轮源级覆盖已完成：376页原著卷首、正文、作者原印题解、26条参考文献及4页术语索引均已录入中文LaTeX工程；正式出版终验仍待完成。 |
 | [《一学期概率论教程》](books/misiewicz-probability-zh/) | *A One-Semester Course on Probability* | Jolanta Misiewicz | 概率论、测度论与随机变量 | 第6/6批源码初译已入库：第1—9章、习题题干至375、作者提示及书后资料。PDF尚未验收。 |
-| [《实分析与复分析基础》](books/aksoy-real-complex-analysis-zh/) | *Fundamentals of Real and Complex Analysis* | Asuman Güven Aksoy | 实分析、复分析与测度论 | 旧译著库的224个原始源码文件已完整迁入主分支 main（未验收）（额外增加统一入口适配文件）；尚未完成整书出版级复编和数学终验。 |
 | [《伽罗瓦理论导论》](books/hernandez-laszlo-galois-theory-zh/) | *Introduction to Galois Theory* | David Hernandez、Yves Laszlo | 抽象代数、域论与伽罗瓦理论 | 旧译著库的78个原始源码文件已完整迁入主分支 main（未验收）；全书数学终审与正式PDF验收仍未完成。 |
-| [《分析学中的若干问题及其历史》](books/garding-history-of-analysis-zh/) | *Some Points of Analysis and Their History* | Lars Gärding | 数学分析、分析学史 | 旧仓库 5 个原始文件已全部复制，文件与原目录 Git Tree SHA 完全一致；新增统一 main.tex 入口及迁移说明。旧 PDF 未在目标仓库重新构建。 |
-| [《数学分析原理》](books/rudin-principles-analysis-zh/) | *Principles of Mathematical Analysis* | Walter Rudin | 实分析、数学分析与高等微积分 | 原仓库23份原始文件中20份已迁入并核验 SHA；余下两份 PDF 和一份 ZIP 留存原仓库。 |
-| [《卓里奇《数学分析 I》习题翻译与详细解答》](books/zorich-analysis-solutions-zh/) | *Mathematical Analysis I: Chinese Exercise Solutions* | Vladimir A. Zorich | 数学分析习题与严格证明 | 独立译解 TeX 源稿1/1无损迁入；旧库原有3份大 PDF 暂未迁入。 |
-| [《数学分析中的问题与定理》](books/polya-problems-and-theorems-analysis-zh/) | *Problems and Theorems in Analysis* | George Pólya、Gábor Szegő | 数学分析、复分析、数论与习题证明 | 来源123份文件中的120份非大PDF文件已经无损迁入；合订本与两册的3份大型PDF仍保留在旧仓库，未完成全文件迁移。 |
 | [《哥德巴赫猜想：选论》](books/goldbach-conjecture-essays-zh/) | *Goldbach's Problem: Selected Topics* | Michael Th. Rassias | 解析数论与哥德巴赫问题 | 18/19 份原始文件已复制并逐项验证 Git SHA；大 PDF 仍留旧仓库，未完成全部文件迁移。 |
-| [《数学分析中的极限、级数、连分数与积分》](books/analysis-limits-series-integrals-zh/) | *Limits, Series, Continued Fractions and Integrals in Mathematical Analysis* | 原著作者待核实 | 数学分析、级数、连分数及积分 | 原始文件 9/11 无损复制、SHA 一致；两份大型 PDF 仍留原仓库。 |
-| [《数学分析习题集》](books/biler-analysis-exercises-zh/) | *Problems in Mathematical Analysis* | Piotr Biler、Alfred Witkowski | 数学分析习题、解答与证明 | 旧库 25 份原始文件中 24 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《数论中未解决的问题》](books/unsolved-number-theory-problems-zh/) | *Unsolved Problems in Number Theory* | Richard K. Guy | 数论、开放问题 | 旧库 29 份原始文件中 28 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《未解决的数学问题选编》](books/unsolved-mathematical-problems-zh/) | *A Selection of Unsolved Problems in Mathematics: A Compendium of Open Questions* | 编选者待核实 | 数学开放问题、研究题选编 | 旧库 6 份原始文件中 5 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《未解决的数论及几何问题》](books/unsolved-number-theory-geometry-zh/) | *Old and New Unsolved Problems in Plane Geometry and Number Theory* | Victor Klee、Stan Wagon | 平面几何、数论、开放问题 | 旧库 53 份原始文件中 52 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
-| [《精进数学分析能力》](books/furdui-refine-analysis-zh/) | *Sharpening Mathematical Analysis Skills* | Alina Sîntămărian、Ovidiu Furdui | 数学分析、习题、解答 | 旧库 84 份原始文件中 83 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/) | *Задачи студенческих математических олимпиад с указаниями и решениями* | 贝尔科维奇、费季、什雷科夫 | 大学数学竞赛、俄语译稿 | 旧库 30 份原始文件中 29 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 
 ## 二、逐书介绍与资源
@@ -51,23 +42,7 @@
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-math-made-visual-cn-latest)
 **说明：** Release PDF 对应已发布版本；具体构建状态以 Actions 为准。
 
-### 2. 《通俗易懂的高等数学》
-
-**英文原名：** *MOOCULUS: Calculus*（2014）  
-**原著作者：** Jim Fowler、Bart Snapp  
-**学科方向：** 微积分
-
-**内容简介：** 面向微积分初学者，覆盖函数、极限、连续性、导数、求导法则、最优化、线性近似、原函数、定积分及其应用；中文工程含第0—15章与参考答案。
-
-**翻译进度：** 第0—15章和参考答案已入主分支；六轮144页基线成品质检已记录完成，仍持续校订。
-
-**质检说明：** 六轮成品质检完成；习题数量对应核对不等于612道习题的全部解法均已独立证明，专项复核需继续看最新报告。
-
-**源文件：** [本书工程](books/mooculus-calculus-zh/) · [进度台账](books/mooculus-calculus-zh/README.md) · [质检记录](books/mooculus-calculus-zh/qa/strict-rounds-1-6.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)
-**说明：** 原著采用CC BY-NC-SA 3.0；请保留仓库中原署名、许可与修订说明。
-
-### 3. 《四边形的宝库》
+### 2. 《四边形的宝库》
 
 **英文原名：** *A Cornucopia of Quadrilaterals*（2020）  
 **原著作者：** Claudi Alsina、Roger B. Nelsen  
@@ -84,7 +59,7 @@
 **尚未合并的续译：** [工作 PR](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/5)
 **说明：** Release 是 main 的历史构建；第5/6批初译只在未合并的PR #5中，下一断点为原PDF物理第272页。
 
-### 4. 《证明：一本长篇数学教科书》
+### 3. 《证明：一本长篇数学教科书》
 
 **英文原名：** *Proofs: A Long-Form Mathematics Textbook*  
 **原著作者：** Jay Cummings  
@@ -100,7 +75,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 当前没有经核实的该书Release；成品PDF须待Actions实际构建通过后提供。
 
-### 5. 《数学图标：二十个关键图像的探索》
+### 4. 《数学图标：二十个关键图像的探索》
 
 **英文原名：** *Icons of Mathematics: An Exploration of Twenty Key Images*（2011）  
 **原著作者：** Claudi Alsina、Roger B. Nelsen  
@@ -116,7 +91,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 2026-10-23私有GitHub main已更新frontmatter/cover-tikz.tex、ch01/ch05/ch06.tex、tools/audit_chinese_publication.py、check-icons-backmatter.yml及出版规范报告qa/publication-polish-2026-10-23.md；只把有证据的过程性文字清除，保留原作者引文和数学题目中的正常表述。仍须解决481原图接入与实际XeLaTeX、索引及全书人工逐页审读。
 
-### 6. 《数学小品（第一卷、第二卷合订本）》
+### 5. 《数学小品（第一卷、第二卷合订本）》
 
 **英文原名：** *Mathematical Tapas: Volume 1 (for Undergraduates) and Volume 2 (From Undergraduate to Graduate Level)*  
 **原著作者：** Jean-Baptiste Hiriart-Urruty  
@@ -132,7 +107,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 本轮推送chapters/volume1-problems-315-333.tex第317题完整Lewy–Liouville证明和局部反例，更新chapters/volume1-original-answers-296-319.tex作者Comment，新增qa/verify_volume1_317.py并接入.github/workflows/build-pdf.yml，且更新quality-check.md、errata.md、progress.md、qa-six-dimensions.md和README。此项是证明债务结清，不是新增原书作者错误；下一优先事项为真实Actions日志、PDF构建、长证明及图形综合验收。
 
-### 7. 《数学太空漫游：21世纪的立体几何》
+### 6. 《数学太空漫游：21世纪的立体几何》
 
 **英文原名：** *A Mathematical Space Odyssey: Solid Geometry in the 21st Century*（2015）  
 **原著作者：** Claudi Alsina、Roger B. Nelsen  
@@ -148,7 +123,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源码存于私有仓库，保留原始来源；当前无核实的正式PDF Release，未表示取得公开出版授权。
 
-### 8. 《数学证明：向高等数学过渡》
+### 7. 《数学证明：向高等数学过渡》
 
 **英文原名：** *Mathematical Proofs: A Transition to Advanced Mathematics*（2018）  
 **原著作者：** Gary Chartrand、Albert D. Polimeni、Ping Zhang  
@@ -164,7 +139,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 基于用户上传的622页第四版PDF；原著译稿仅存放私有仓库，不上传原书PDF；第16—19章为本PDF所附在线章节。
 
-### 9. 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》
+### 8. 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》
 
 **英文原名：** *Algebra for Applications: Cryptography, Secret Sharing, Error-Correcting, Fingerprinting, Compression*（2020）  
 **原著作者：** Arkadii Slinko  
@@ -180,7 +155,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 原著Springer 2020年第二版、376页PDF；源文件位于私有仓库，未提交受版权保护的原版PDF。PDF以远端Actions实际结果为准。
 
-### 10. 《一学期概率论教程》
+### 9. 《一学期概率论教程》
 
 **英文原名：** *A One-Semester Course on Probability*（2025）  
 **原著作者：** Jolanta Misiewicz  
@@ -196,23 +171,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 私有ElegantBook研读译稿；需进一步核验公式、排版与授权。
 
-### 11. 《实分析与复分析基础》
-
-**英文原名：** *Fundamentals of Real and Complex Analysis*（2024）  
-**原著作者：** Asuman Güven Aksoy  
-**学科方向：** 实分析、复分析与测度论
-
-**内容简介：** 实分析与复分析中文译排工程，含独立 TeX 主稿、插图源码、中文术语、勘误、数学核验和出版质检记录。
-
-**翻译进度：** 旧译著库的224个原始源码文件已完整迁入主分支 main（未验收）（额外增加统一入口适配文件）；尚未完成整书出版级复编和数学终验。
-
-**质检说明：** 已逐文件对比224个Git blob SHA，原稿迁移前后全部一致；文件迁移验证不能替代XeLaTeX整书编译、数学独立复核及版权授权。
-
-**源文件：** [本书工程](books/aksoy-real-complex-analysis-zh/) · [进度台账](books/aksoy-real-complex-analysis-zh/PROGRESS.md) · [质检记录](books/aksoy-real-complex-analysis-zh/QUALITY_PUBLICATION_PASS04_20261026.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 历史来源：math-book-translations/图书翻译/实分析与复分析基础【Aksoy】；原版源目录Git Tree为635288b69c167ba85c953c669ddc67a96ee712f1；没有迁移原仓库的Git提交历史，原仓库保持不变。
-
-### 12. 《伽罗瓦理论导论》
+### 10. 《伽罗瓦理论导论》
 
 **英文原名：** *Introduction to Galois Theory*（2024）  
 **原著作者：** David Hernandez、Yves Laszlo  
@@ -228,71 +187,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 历史来源：math-book-translations/图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】；原版源目录Git Tree为18e749ea20dc7ae5e7dfa080cbb8fd3a2bd9b513；原仓库保持不变。
 
-### 13. 《分析学中的若干问题及其历史》
-
-**英文原名：** *Some Points of Analysis and Their History*  
-**原著作者：** Lars Gärding  
-**学科方向：** 数学分析、分析学史
-
-**内容简介：** Lars Gärding 数学分析史主题著作的中文译排工程，包含独立 XeLaTeX 稿、历史 PDF、排版类与翻译质检规范。
-
-**翻译进度：** 旧仓库 5 个原始文件已全部复制，文件与原目录 Git Tree SHA 完全一致；新增统一 main.tex 入口及迁移说明。旧 PDF 未在目标仓库重新构建。
-
-**质检说明：** 仅通过文件完整性和 Git 哈希核验；数学证明、中文出版语言、旧 PDF 视觉验收、LaTeX 复编和版权核查仍待完成。
-
-**源文件：** [本书工程](books/garding-history-of-analysis-zh/) · [进度台账](books/garding-history-of-analysis-zh/progress.md) · [质检记录](books/garding-history-of-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 原仓库来源：math-book-translations/图书翻译/分析的历史及若干问题；原目录 Git Tree SHA 4985f9368a8cbc82cd17c09b08be0bb8bbad308a。原工程内水印和编辑用语需在出版前另行检查。
-
-### 14. 《数学分析原理》
-
-**英文原名：** *Principles of Mathematical Analysis*  
-**原著作者：** Walter Rudin  
-**学科方向：** 实分析、数学分析与高等微积分
-
-**内容简介：** Rudin 第三版《数学分析原理》中文译排工程，包含按章划分的 TeX、数学术语及历史资料。
-
-**翻译进度：** 原仓库23份原始文件中20份已迁入并核验 SHA；余下两份 PDF 和一份 ZIP 留存原仓库。
-
-**质检说明：** 已完成20份原始文件级 SHA 核验；数学终审、旧版 PDF/ZIP 复编与版权审核仍未完成。
-
-**源文件：** [本书工程](books/rudin-principles-analysis-zh/) · [进度台账](books/rudin-principles-analysis-zh/progress.md) · [质检记录](books/rudin-principles-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 历史编辑记录已一并补齐并原样保留于私有主分支 main（未验收）；原版PDF、译稿PDF和归档ZIP仍在旧库。
-
-### 15. 《卓里奇《数学分析 I》习题翻译与详细解答》
-
-**英文原名：** *Mathematical Analysis I: Chinese Exercise Solutions*  
-**原著作者：** Vladimir A. Zorich  
-**学科方向：** 数学分析习题与严格证明
-
-**内容简介：** 基于卓里奇《数学分析 I》习题编写的中文译解 TeX 工程，主体为一份独立的习题解析源码。
-
-**翻译进度：** 独立译解 TeX 源稿1/1无损迁入；旧库原有3份大 PDF 暂未迁入。
-
-**质检说明：** TeX 源文件原始Git SHA保持一致；整书 XeLaTeX、数学逐题严审、PDF检查和版权许可仍未验收。
-
-**源文件：** [本书工程](books/zorich-analysis-solutions-zh/) · [进度台账](books/zorich-analysis-solutions-zh/progress.md) · [质检记录](books/zorich-analysis-solutions-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 旧来源 math-book-translations/图书翻译/zorich；属于教材配套习题译解，并非《数学分析 I/II》两卷原著教材全文翻译。3个大PDF继续由旧仓库保管。
-
-### 16. 《数学分析中的问题与定理》
-
-**英文原名：** *Problems and Theorems in Analysis*  
-**原著作者：** George Pólya、Gábor Szegő  
-**学科方向：** 数学分析、复分析、数论与习题证明
-
-**内容简介：** 保留第一卷、第二卷和合订本三套独立 TeX 编排结构及章节、插图、质检素材。
-
-**翻译进度：** 来源123份文件中的120份非大PDF文件已经无损迁入；合订本与两册的3份大型PDF仍保留在旧仓库，未完成全文件迁移。
-
-**质检说明：** 已验证120/120份迁入文件路径及Git SHA一致，未重新验证XeLaTeX整书编译、PDF对应版本、数学答案与出版许可。
-
-**源文件：** [本书工程](books/polya-problems-and-theorems-analysis-zh/) · [进度台账](books/polya-problems-and-theorems-analysis-zh/progress.md) · [质检记录](books/polya-problems-and-theorems-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 旧来源 math-book-translations/图书翻译/数学分析中的问题与定理【波利亚】；3份超大PDF暂未迁移。三种版本TeX仍分别位于合订本、第一册、第二册目录。
-
-### 17. 《哥德巴赫猜想：选论》
+### 11. 《哥德巴赫猜想：选论》
 
 **英文原名：** *Goldbach's Problem: Selected Topics*（2017）  
 **原著作者：** Michael Th. Rassias  
@@ -308,39 +203,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 原项目位于 math-book-translations/图书翻译/哥德巴赫猜想：选论，旧 PDF 原样留存；受 .migration-pending 门禁保护。
 
-### 18. 《数学分析中的极限、级数、连分数与积分》
-
-**英文原名：** *Limits, Series, Continued Fractions and Integrals in Mathematical Analysis*  
-**原著作者：** 原著作者待核实  
-**学科方向：** 数学分析、级数、连分数及积分
-
-**内容简介：** 独立 TeX 译稿及技术材料，保留公式、提取文档与工作脚本。
-
-**翻译进度：** 原始文件 9/11 无损复制、SHA 一致；两份大型 PDF 仍留原仓库。
-
-**质检说明：** 仅源文件哈希验收；真实 XeLaTeX 编译、数学质检、图文出版排印与传播权限均尚未验收。
-
-**源文件：** [本书工程](books/analysis-limits-series-integrals-zh/) · [进度台账](books/analysis-limits-series-integrals-zh/progress.md) · [质检记录](books/analysis-limits-series-integrals-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 旧库原文件的完整原文及 PDF 保持原位；作者元数据未核实，不能凭目录名臆测。
-
-### 19. 《数学分析习题集》
-
-**英文原名：** *Problems in Mathematical Analysis*  
-**原著作者：** Piotr Biler、Alfred Witkowski  
-**学科方向：** 数学分析习题、解答与证明
-
-**内容简介：** 保留原译排工程的分章习题、解答、前言、索引、封面和排版类。
-
-**翻译进度：** 旧库 25 份原始文件中 24 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。
-
-**质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
-
-**源文件：** [本书工程](books/biler-analysis-exercises-zh/) · [进度台账](books/biler-analysis-exercises-zh/progress.md) · [质检记录](books/biler-analysis-exercises-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 源目录：math-book-translations/图书翻译/数学分析习题集【Piotr Biler】；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
-
-### 20. 《数论中未解决的问题》
+### 12. 《数论中未解决的问题》
 
 **英文原名：** *Unsolved Problems in Number Theory*  
 **原著作者：** Richard K. Guy  
@@ -356,7 +219,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/数论中未解决的问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
-### 21. 《未解决的数学问题选编》
+### 13. 《未解决的数学问题选编》
 
 **英文原名：** *A Selection of Unsolved Problems in Mathematics: A Compendium of Open Questions*  
 **原著作者：** 编选者待核实  
@@ -372,7 +235,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/未解决的数学问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
-### 22. 《未解决的数论及几何问题》
+### 14. 《未解决的数论及几何问题》
 
 **英文原名：** *Old and New Unsolved Problems in Plane Geometry and Number Theory*  
 **原著作者：** Victor Klee、Stan Wagon  
@@ -388,23 +251,7 @@
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/未解决的数论及几何问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
-### 23. 《精进数学分析能力》
-
-**英文原名：** *Sharpening Mathematical Analysis Skills*  
-**原著作者：** Alina Sîntămărian、Ovidiu Furdui  
-**学科方向：** 数学分析、习题、解答
-
-**内容简介：** 保留理论与习题、原书第九至十五章解答、参考文献、封面与独立译排结构。
-
-**翻译进度：** 旧库 84 份原始文件中 83 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。
-
-**质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
-
-**源文件：** [本书工程](books/furdui-refine-analysis-zh/) · [进度台账](books/furdui-refine-analysis-zh/progress.md) · [质检记录](books/furdui-refine-analysis-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 源目录：math-book-translations/图书翻译/精进数学分析能力【Ovidiu Furdui】；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
-
-### 24. 《大学生数学奥林匹克竞赛题集》
+### 15. 《大学生数学奥林匹克竞赛题集》
 
 **英文原名：** *Задачи студенческих математических олимпиад с указаниями и решениями*  
 **原著作者：** 贝尔科维奇、费季、什雷科夫  

@@ -2,9 +2,11 @@
 
 **主要入口** · [双语书目](CATALOG.md) · [图书项目](books/README.md) · [翻译流程](docs/translation-workflow.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
 
+数学分析相关的 9 套译著现于[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)维护，旧项目路径保留导航和迁移前快照入口。
+
 📚 **[数学译著中英双语目录（按中文书名、作者、学科查找）](CATALOG.md)**｜[图书元数据](books/catalog.json)
 
-**历史译稿恢复公告（2026-10-27）**：已将 `math-book-translations` 的 **14 本历史译稿恢复至私有主分支 `main`**，与原有 10 本合计 **24 本**。可查看 [统一书目](CATALOG.md) 和 [696/714 原始文件 SHA 核验、18 份 PDF/ZIP 缺件与恢复说明](docs/legacy-books-branch-status.md)。14 本仍全部保留 `.migration-pending`，不代表数学、编译或版权验收通过；[历史迁移分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) 和 [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40) 保留用于溯源，但请勿直接以旧分支覆盖最新 `main`。
+**历史译稿恢复公告（2026-10-27）**：已将 `math-book-translations` 的 **14 本历史译稿恢复至私有主分支 `main`**，与原有 10 本当时合计 **24 本**。请查看 [当时书目](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/b90c7400a468e656c205e7123c0497ecf50203f4/CATALOG.md) 和 [696/714 原始文件 SHA 核验、18 份 PDF/ZIP 缺件与恢复说明](docs/legacy-books-branch-status.md)。14 本仍全部保留 `.migration-pending`，不代表数学、编译或版权验收通过；[历史迁移分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) 和 [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40) 保留用于溯源，但请勿直接以旧分支覆盖最新 `main`。
 
 书目索引含现有译著的中英文书名、原著作者、内容简介、翻译与质检进度、源码和 PDF/PR 链接。新书录入 `books/catalog.json` 后运行 `python3 scripts/update_book_catalog.py` 更新目录；独立 CI 检查索引与图书文件夹的一致性。
 
@@ -42,7 +44,7 @@
 1. 从 `templates/elegantbook/` 复制文件到 `books/<book-id>/`（book-id 仅使用英文字母、数字、短横线和下划线）。
 2. 将该书 `main.tex` 与已完成的章节、原始插图放入对应目录。
 3. 每轮对话只提交改过的章节与质检记录，不上传整书 PDF 或 ZIP。
-4. 提交到 `main` 后，GitHub Actions 自动编译本次改动的书籍。成功后会更新对应 Release 的 PDF（`mooculus-calculus-zh` 使用独立的六轮数学质检工作流，暂由 Actions 产物提供 PDF）。
+4. 提交到 `main` 后，GitHub Actions 自动编译本次改动的书籍。成功后会更新对应 Release 的 PDF。
 5. 点击仓库的 `Actions` 查看编译日志，点击 `Releases` 获取已发布书籍的最新 PDF。已有 Release 的书籍，新的临时 Actions PDF 保留 3 天；尚无 Release 的书籍暂保留 14 天。连续提交时自动取消同书过时的构建任务。
 
 ## 固定下载入口
@@ -65,7 +67,6 @@
 - **仓库规则**：先读 [AGENTS.md](AGENTS.md)，再读 [增量翻译工作流](docs/translation-workflow.md)。
 - **续译质检**：从目标书 `progress.md` 与 `quality-check.md` 查找最后已核验的页/题及 commit；只修改变化章节。
 - **减少无效构建**：普通书籍的 `progress.md`、质检 Markdown 报告更新不触发重编；修改 TeX / 图形 / 构建脚本才重编。Actions 手动触发时可指定 `book`（留空或 `all` 为全部普通书）。
-- **分书管控**：`mooculus-calculus-zh` 使用独立严格质检工作流，不被普通增量编译绕过。
 - 即使删掉此聊天，仓库中的规则与进度依然保留；新对话应先读取以上文件，不能假定自动继承旧聊天记忆。
 
 

@@ -54,6 +54,7 @@ def validate(data):
     unlisted = sorted(
         p.name for p in book_root.iterdir()
         if p.is_dir() and not p.name.startswith(".") and p.name not in ids
+        and not (p / ".moved-to-math-analysis").is_file()
     )
     if unlisted:
         raise ValueError(f"Book projects missing from index: {', '.join(unlisted)}")
@@ -69,7 +70,7 @@ def render(data):
     lines = [
         "# 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog",
         "",
-        f"> 最后核对：{date}。本目录只列出 GitHub 私有仓库 `ruoshui_math_tran` 中已存在的图书工程。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。",
+        f"> 最后核对：{date}。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。",
         "",
         f"**当前收录：{len(books)} 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。",
         "",

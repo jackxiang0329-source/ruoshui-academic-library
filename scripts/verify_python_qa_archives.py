@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free integrity gate for all 127 byte-exact archived QA programs.
+"""Dependency-free integrity gate for the remaining 94 byte-exact archived QA programs.
 
 This gate invokes each archive's existing --verify-only entrypoint and never
 executes its mathematical tests, reads original copyrighted PDFs, or builds
@@ -9,7 +9,6 @@ byte size; some also AST-parse originals. The return code is authoritative.
 Usage:
   python3 scripts/verify_python_qa_archives.py
   python3 scripts/verify_python_qa_archives.py --list
-  python3 scripts/verify_python_qa_archives.py --only books/mooculus-calculus-zh/qa_remaining_archive.py
   python3 scripts/verify_python_qa_archives.py --self-test
 """
 from __future__ import annotations
@@ -24,9 +23,6 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 # Path -> number of original SHA-checked scripts, NOT source/PDF validations.
 ARCHIVES = {
-    "books/aksoy-real-complex-analysis-zh/qa_sixpass_01_05_archive.py": 5,
-    "books/aksoy-real-complex-analysis-zh/qa_sixpass_05_followups.py": 10,
-    "books/aksoy-real-complex-analysis-zh/qa_sixpass_06_archive.py": 3,
     "books/icons-of-mathematics-zh/tools/verify_source_archive.py": 4,
     "books/math-made-visual-cn/validate_source_and_figures_archive.py": 6,
     "books/math-made-visual-cn/validate_strict_math_archive.py": 5,
@@ -39,16 +35,13 @@ ARCHIVES = {
     "books/mathematical-tapas-zh/qa/verify_volume1_batches.py": 8,
     "books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py": 6,
     "books/mathematical-tapas-zh/qa/verify_volume2_batches.py": 13,
-    "books/mooculus-calculus-zh/qa_math_post6_archive.py": 3,
-    "books/mooculus-calculus-zh/qa_math_rounds.py": 6,
-    "books/mooculus-calculus-zh/qa_remaining_archive.py": 6,
     "books/proofs-long-form-zh/qa/verify_chapters_archive.py": 12,
     "books/slinko-algebra-for-applications-zh/qa/audit_ch11_math_archive.py": 4,
     "books/slinko-algebra-for-applications-zh/qa/audit_eight_pass_archive.py": 8,
     "books/slinko-algebra-for-applications-zh/qa/audit_six_round_archive.py": 6,
 }
-EXPECTED_ARCHIVES = 22
-EXPECTED_ORIGINALS = 127
+EXPECTED_ARCHIVES = 16
+EXPECTED_ORIGINALS = 94
 
 
 def validate_manifest() -> None:

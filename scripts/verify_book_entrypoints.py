@@ -100,7 +100,7 @@ def check_markdown_links(book):
 def main():
     if not ROOT.is_dir():
         raise SystemExit("books directory missing")
-    books = sorted(p for p in ROOT.iterdir() if p.is_dir())
+    books = sorted(p for p in ROOT.iterdir() if p.is_dir() and not (p / '.moved-to-math-analysis').is_file())
     if not books:
         raise SystemExit("No book projects found")
     results = [check_book(book) for book in books]

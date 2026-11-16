@@ -14,19 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOKS = ROOT / "books"
 # book, merged module, input driver, exact old inputs, (path, git_sha, utf8_size)
 GROUPS = (
-    ("biler-analysis-exercises-zh", "chapters/frontmatter-combined.tex",
-     "content.tex", ("chapters/frontmatter.tex", "chapters/translator.tex", "chapters/preface.tex"),
-     (
-       ("chapters/frontmatter.tex", "1811544c552e670580852c10d379279ccc049dff", 15614),
-       ("chapters/translator.tex", "06243f10988e09da3e11e07e74492a24a438be34", 4093),
-       ("chapters/preface.tex", "2b43f2b2d8155d990d5f3fc95213d900db5c7e01", 2933),
-     )),
-    ("biler-analysis-exercises-zh", "chapters/backmatter-combined.tex",
-     "content.tex", ("chapters/bibliography.tex", "chapters/index.tex"),
-     (
-       ("chapters/bibliography.tex", "a96cf2f70062cb9a2c1486a030f564bc95523c67", 11262),
-       ("chapters/index.tex", "e17370af124ec8141f47cff764428c466a46ff14", 12630),
-     )),
     ("berkovich-math-olympiad-zh", "chapters/frontmatter-combined.tex",
      "Berkovich.tex", ("chapters/preface_trans", "chapters/intro_trans", "chapters/advice_trans"),
      (
@@ -61,11 +48,6 @@ def assert_driver(book: Path, new_path: str, driver: str,
         old = name.removesuffix(".tex")
         assert not re.search(r"\\input\s*\{" + re.escape(old) + r"(?:\.tex)?\}", body), (
             "Old input still in driver", book.name, name)
-    if driver == "content.tex" and book.name == "biler-analysis-exercises-zh":
-        tokens = re.findall(r"(?m)^\\input\{([^}]+)\}", body)
-        assert tokens[0] == "chapters/frontmatter-combined.tex"
-        assert tokens[-1] == "chapters/backmatter-combined.tex"
-        assert len(tokens) == 12, ("Biler expected 12 content inputs", tokens)
     if driver == "Berkovich.tex":
         tokens = re.findall(r"(?m)^\\input\{([^}]+)\}", body)
         assert tokens[0] == "chapters/frontmatter-combined"
@@ -113,7 +95,7 @@ def verify() -> tuple[int, int]:
 
 if __name__ == "__main__":
     originals, bundles = verify()
-    assert (originals, bundles) == (13, 4)
+    assert (originals, bundles) == (8, 2)
     print(f"PASS: {originals} original TeX Git blobs preserved exactly in "
-          f"{bundles} bundles; 9 net TeX files removed; inputs checked")
+          f"{bundles} bundles; 6 net TeX files removed; inputs checked")
     print("LIMIT: no mathematical proof, translation, XeLaTeX or PDF verification")
