@@ -795,11 +795,11 @@ $\int_0^\infty |f(u)|\int_u^\infty e^{-st}\dd t\dd u=s^{-1}\int_0^\infty e^{-su}
 对任何 $x$，$f(x,\cdot)$ 至多在一个 $y$ 块非零，因此 $F(x)$ 存在。由完整块的积分公式，$F(2b_k)=b_k$，而 $F(0)=F(b_k)=0$。沿 $2b_k$ 和 $b_k$ 趋向零时，对应差商分别为 $1/2$ 和 $0$，故 $F$ 在零点不可导。
 
 \textbf{补充条件后的证明。}
-可另假设 $f_x$ 在参数邻域与任一有限 $y$ 闭区间构成的矩形上连续。记
+可另假设 $f_x$ 在固定参数邻域与任一有限 $y$ 区间构成的矩形上有界，并沿用各有限截断的 Riemann 可积性假设。这包括 $f_x$ 在各闭截断矩形上连续的情形。记
 \[
  F_B(x)=\int_a^B f(x,y)\,\mathrm dy,\qquad G_B(x)=\int_a^B f_x(x,y)\,\mathrm dy.
 \]
-有限截断求导得 $F_B'=G_B$。给定 $\varepsilon>0$，由一致 Cauchy 判据取 $B$ 足够大，使对 $C>B$ 及邻域内的 $x$ 都有 $|G_C(x)-G_B(x)|\le\varepsilon$。由中值定理，
+对固定的 $x$ 和有限的 $B$，逐点差商由中值定理以该矩形上的 $|f_x|$ 上界控制，且随增量趋零逐点趋于 $f_x(x,y)$。各差商和极限在 $[a,B]$ 都 Riemann 可积，其 Riemann 积分等于 Lebesgue 积分，故支配收敛给 $F_B'=G_B$。给定 $\varepsilon>0$，由一致 Cauchy 判据取 $B$ 足够大，使对 $C>B$ 及邻域内的 $x$ 都有 $|G_C(x)-G_B(x)|\le\varepsilon$。由中值定理，
 \[
  |(F_C-F_B)(x)-(F_C-F_B)(x_0)|\le\varepsilon|x-x_0|.
 \]
@@ -824,18 +824,30 @@ $\int_0^\infty |f(u)|\int_u^\infty e^{-st}\dd t\dd u=s^{-1}\int_0^\infty e^{-su}
 设 $F(x)=\int_1^\infty xe^{-yx}\,\mathrm dy/y$（$x\ge0$）。证明它连续，并在 $x>0$ 可在积分号下求导。
 \end{lectureproblem}
 \begin{lecturesolution}
-对任意 $x\ge0$、$y\ge1$，有 $xe^{-yx}\le1/(ey)$，故原被积函数 以 $1/(ey^2)$ 控制，由支配收敛得连续性，包括零点。对 $0<\eta\le x\le R$，偏导 $e^{-yx}(1/y-x)$ 由 $e^{-\eta y}(1+R)$ 控制，可在积分号下求导。因此
+当 $x\ge0$、$y\ge1$ 时，由 $t e^{-t}\le1/e$（$t\ge0$），有 $xe^{-yx}/y\le1/(ey^2)$。这个可积的统一上界给出在 $[0,\infty)$ 上的连续性，包括 $F(0)=0$。对任意 $0<\eta<R$，在参数区间 $[\eta,R]$ 上，偏导 $e^{-yx}(1/y-x)$ 由 $(1+R)e^{-\eta y}$ 控制。故当 $x>0$ 时可以在积分号下求导，得到
 \[
- F'(x)=\int_1^\infty e^{-xy}(1/y-x)\,\mathrm dy
-      =\int_x^\infty e^{-u}\,\mathrm du/u-e^{-x}\qquad(x>0).
+ F'(x)=\int_1^\infty e^{-xy}(1/y-x)\,\dd y
+      =\int_x^\infty\frac{e^{-u}}u\,\dd u-e^{-x}.
 \]
+第一项用 $u=xy$ 换元，第二项直接积分。
+
+零点的连续性与正参数的可导性之间还有一个端点差别。对 $0<x<1$，直接换元后有
+\[
+ \frac{F(x)-F(0)}x
+ =\int_x^\infty \frac{e^{-u}}u\,\dd u
+ =\ln\frac1x+\int_x^1\frac{e^{-u}-1}{u}\,\dd u
+                 +\int_1^\infty\frac{e^{-u}}u\,\dd u .
+\]
+中间一项有界，因为 $0\le1-e^{-u}\le u$。故右差商趋于 $+\infty$，在零点没有有限的右导数。
 \end{lecturesolution}
 
 \begin{lectureproblem}{23.2.6 第 5 题}{295}{306}
 证明 $F(\alpha)=\int_0^\pi\sin x\,[x^\alpha(\pi-x)^{2-\alpha}]^{-1}\,\mathrm dx$ 在 $0<\alpha<2$ 连续。
 \end{lectureproblem}
 \begin{lecturesolution}
-在任意紧参数区间 $0<a\le\alpha\le b<2$ 上，$x$ 近零时用 $\sin x\le x$ 得统一界 $C x^{1-b}$，$x$ 近 $\pi$ 时用 $\sin x\le\pi-x$ 得统一界 $C(\pi-x)^{a-1}$。两幂指数均大于 $-1$。内闭区间上被积函数 联合连续有界，由支配收敛即得结论。
+固定紧参数区间 $0<a\le\alpha\le b<2$。取 $0<\delta<\min(1,\pi/2)$。当 $0<x<\delta$，$\sin x\le x$ 且 $\pi-x$ 保持在一个远离零的闭区间内，故被积函数不超过 $C x^{1-b}$。当 $0<\pi-x<\delta$，由 $\sin x\le\pi-x$，同理得到上界 $C(\pi-x)^{a-1}$。这里 $C$ 可统一选取。两端从距离 $\delta$ 处截去的积分分别被 $C\delta^{2-b}/(2-b)$ 和 $C\delta^a/a$ 控制。在中间闭区间上，被积函数关于参数一致连续。先缩小两端误差，再在中间段取参数极限，便得 $F$ 在 $(0,2)$ 上连续。
+
+对于固定实数 $\alpha$，被积函数在两端分别等价于 $\pi^{\alpha-2}x^{1-\alpha}$ 与 $\pi^{-\alpha}(\pi-x)^{\alpha-1}$。因此 $0<\alpha<2$ 也正是广义积分有限的范围。
 \end{lecturesolution}
 
 \begin{lectureproblem}{23.2.6 第 6 题}{295}{306}
@@ -849,13 +861,22 @@ $\int_0^\infty |f(u)|\int_u^\infty e^{-st}\dd t\dd u=s^{-1}\int_0^\infty e^{-su}
 分别计算 $(\sin x/x)^2$ 的全轴积分、$\sin^3x/x$ 的半轴积分、$x^2e^{-\alpha x^2}$ 的半轴积分（$\alpha>0$），以及 $e^{-(ax^2+bx+c)}$ 的全轴积分（$a>0$）。
 \end{lectureproblem}
 \begin{lecturesolution}
-(1) 偶性与分部积分给 $2\int_0^\infty\sin^2x/x^2\,\mathrm dx=2\int_0^\infty\sin(2x)/x\,\mathrm dx=\pi$。边界项 $\sin^2x/x$ 在两端趋零。
- 
-(2) $\sin^3x=(3\sin x-\sin3x)/4$。两个非零正频率的 Dirichlet 积分均为 $\pi/2$，故结果为 $\pi/4$。
- 
-(3) 对 $\int_0^\infty e^{-\alpha x^2}\mathrm dx=\sqrt\pi/(2\sqrt\alpha)$ 求导并变号，得 $\sqrt\pi/(4\alpha^{3/2})$。在每个紧正参数区间内，偏导可用 $x^2e^{-a_0x^2}$ 控制，其中 $a_0$ 是该区间左端点。
- 
-(4) 配方成 $a(x+b/(2a))^2+c-b^2/(4a)$，再平移缩放，高斯积分给 $\sqrt{\pi/a}\,e^{b^2/(4a)-c}$。
+(1) 被积函数为偶函数，零点可连续补值 $1$，远端由 $x^{-2}$ 控制，因而绝对可积。在正半轴的有限截断区间上分部积分，边界项 $-\sin^2x/x$ 在零端和远端都趋零。于是
+\[
+ \int_{\mathbb R}\left(\frac{\sin x}{x}\right)^2\,\dd x
+ =2\int_0^\infty\frac{\sin(2x)}x\,\dd x=\pi .
+\]
+
+(2) 零端 $|\sin^3x|/x=O(x^2)$。用 $\sin^3x=(3\sin x-\sin3x)/4$，两个非零正频率上的 Dirichlet 积分都为 $\pi/2$，故结果为 $\pi/4$。在每个周期内取 $|\sin x|\ge1/2$ 的固定宽度子区间，其绝对积分与调和级数比较发散，所以这里是条件收敛。
+
+(3) 由变量缩放，高斯积分为 $\int_0^\infty e^{-\alpha x^2}\,\dd x=\sqrt\pi/(2\sqrt\alpha)$。给定 $\alpha>0$，在包含它的紧正参数区间上，偏导的绝对值可用 $x^2e^{-a_0x^2}$ 控制，其中 $a_0>0$ 是区间左端点。积分号下求导并变号，得 $\sqrt\pi/(4\alpha^{3/2})$。
+
+(4) 因 $a>0$，配方后令 $t=\sqrt a(x+b/(2a))$，此变量严格递增并遍历全实轴，故
+\[
+ \int_{\mathbb R}e^{-(ax^2+bx+c)}\,\dd x
+ =\frac{e^{b^2/(4a)-c}}{\sqrt a}\int_{\mathbb R}e^{-t^2}\,\dd t
+ =\sqrt{\frac\pi a}\,e^{b^2/(4a)-c}.
+\]
 \end{lecturesolution}
 
 \begin{lectureproblem}{23.2.6 第 8 题}{295}{306}
@@ -878,25 +899,38 @@ $\int_0^\infty |f(u)|\int_u^\infty e^{-st}\dd t\dd u=s^{-1}\int_0^\infty e^{-su}
 用积分号下积分计算 $\int_0^\infty\arctan(\alpha x)\,\mathrm dx/[x(1+x^2)]$（$\alpha\ge0$）和 $J=\int_0^\infty\cos(\beta x)\,\mathrm dx/(x^2+a^2)$（$a>0$）。
 \end{lectureproblem}
 \begin{lecturesolution}
-第一式利用 $\arctan(\alpha x)/x=\int_0^\alpha(1+y^2x^2)^{-1}\mathrm dy$，非负性允许交换次序，故由上一题的内积分得 $\pi\ln(1+\alpha)/2$。
- 
-第二式用 $(a^2+x^2)^{-1}=\int_0^\infty e^{-t(a^2+x^2)}\mathrm dt$。绝对积分由 $\int_0^\infty(a^2+x^2)^{-1}\mathrm dx<\infty$ 控制，故可交换。用第 11 题的高斯余弦积分，
+第一式中，$\arctan(\alpha x)/x=\int_0^\alpha (1+y^2x^2)^{-1}\,\dd y$。对有限 $x$ 截断先交换次序。被积函数非负，且乘上 $(1+x^2)^{-1}$ 后的尾积分不超过 $\alpha\int_R^\infty(1+x^2)^{-1}\,\dd x$，故可令截断趋于无穷。再用上一题算出的内积分，得 $\int_0^\alpha \pi/[2(1+y)]\,\dd y=\pi\ln(1+\alpha)/2$。
+
+第二式用 $(a^2+x^2)^{-1}=\int_0^\infty e^{-t(a^2+x^2)}\,\dd t$。因为 $\int_0^\infty\int_0^\infty e^{-t(a^2+x^2)}\,\dd t\,\dd x=\pi/(2a)$，由绝对可积性可以交换次序。用第 11 题的高斯余弦积分并缩放 $x$，得
 \[
  J=\frac{\sqrt\pi}{2}\int_0^\infty t^{-1/2}
-                e^{-a^2t-\beta^2/(4t)}\,\mathrm dt .
+                e^{-a^2t-\beta^2/(4t)}\,\dd t .
 \]
-令 $u=a\sqrt t$、$c=a|\beta|/2$，得 $J=\frac{\sqrt\pi}{a}K(c)$，其中 $K(c)=\int_0^\infty e^{-u^2-c^2/u^2}\mathrm du$。当 $c>0$，对紧正参数区间使用两端的指数衰减，积分号下求导并令 $v=c/u$，得 $K'(c)=-2K(c)$。由支配收敛，$K(0)=\sqrt\pi/2$，故 $J=\frac{\pi}{2a}e^{-a|\beta|}$。若原分母参数为负，把 $a$ 替换为其绝对值；参数为零时原积分在零端发散。
+令 $u=a\sqrt t$、$c=a|\beta|/2$，得 $J=\frac{\sqrt\pi}{a}K(c)$，其中 $K(c)=\int_0^\infty e^{-u^2-c^2/u^2}\,\dd u$。在任意紧正参数区间 $[c_0,c_1]$ 上，偏导的绝对值至多为 $2c_1u^{-2}e^{-u^2-c_0^2/u^2}$，此函数在两端均可积。因此对 $c>0$ 求导并令 $v=c/u$，得到
+\[
+ K'(c)=-2c\int_0^\infty u^{-2}e^{-u^2-c^2/u^2}\,\dd u
+       =-2\int_0^\infty e^{-v^2-c^2/v^2}\,\dd v=-2K(c).
+\]
+由 $e^{-u^2}$ 控制可令 $c\downarrow0$，得 $K(0)=\sqrt\pi/2$。解方程给出 $J=\frac{\pi}{2a}e^{-a|\beta|}$。若分母参数允许为负，则把 $a$ 替换为其绝对值。参数为零时，因 $\cos(\beta x)\to1$，原积分在零端发散。
 \end{lecturesolution}
 
 \begin{lectureproblem}{23.2.6 第 10 题}{296}{307}
 计算 $I(\alpha)=\int_0^1\ln(1-\alpha^2x^2)\,\mathrm dx/\sqrt{1-x^2}$，其中 $|\alpha|\le1$。
 \end{lectureproblem}
 \begin{lecturesolution}
-置 $x=\sin t$。对 $|\alpha|<1$，令 $\beta=\alpha^2$，并写 $1-\beta\sin^2t=(1-\beta/2)[1+\beta\cos(2t)/(2-\beta)]$。令 $u=2t$ 后用 23.1.3 第 1 题，化简得
+置 $x=\sin t$，令 $\beta=\alpha^2$。对 $|\alpha|<1$，可写成
 \[
- I(\alpha)=\pi\ln\frac{1+\sqrt{1-\alpha^2}}{2}.
+ 1-\beta\sin^2 t=M(1+k\cos 2t),\qquad M=1-\frac\beta2,\qquad
+ k=\frac{\beta}{2-\beta}\in[0,1).
 \]
-当 $|\alpha|\uparrow1$，$-\ln(1-\alpha^2\sin^2t)\le-2\ln\cos t$，后者在 $\pi/2$ 附近只有可积的对数奇性。故闭端点也成立。
+对第二因子令 $u=2t$，由 23.1.3 第 1 题可知
+\[
+ I(\alpha)=\frac\pi2\ln M+\frac\pi2\ln\frac{1+\sqrt{1-k^2}}2
+          =\pi\ln\frac{1+\sqrt{1-\alpha^2}}{2},
+\]
+其中合并对数用到了 $M(1+\sqrt{1-k^2})/2=(1+\sqrt{1-\beta})^2/4$。
+
+当 $|\alpha|\uparrow1$ 时，$0\le-\ln(1-\alpha^2\sin^2t)\le-2\ln\cos t$。由于 $\cos t\sim\pi/2-t$，右侧在 $\pi/2$ 附近可积，故端点的积分存在，且可由区间内部取极限，得 $I(1)=I(-1)=-\pi\ln2$。
 \end{lecturesolution}
 
 \begin{lectureproblem}{23.2.6 第 11 题}{296}{307}
@@ -970,7 +1004,11 @@ $a,b$ 任取，故结论在整个正半轴成立。由于 $\Gamma''(s)>0$，$\Ga
 \[
  R_N(x)=\frac{x^{s-1}e^{-Nx}}{e^x-1}\le x^{s-2}e^{-Nx}.
 \]
-因此 $\int_0^\infty R_N(x)\,\dd x\le N^{1-s}\Gamma(s-1)\to0$。对有限和可逐项积分，且以 $u=nx$ 换元得 $\int_0^\infty x^{s-1}e^{-nx}\,\dd x=n^{-s}\Gamma(s)$。让 $N\to\infty$ 即得结论。
+为判定收敛性，先取 $N=1$。第一项 $x^{s-1}e^{-x}$ 可积，余项由 $x^{s-2}e^{-x}$ 控制，在零端因 $s>1$ 可积，在无穷端因指数衰减可积。对任意 $N\ge1$，再用 $u=Nx$ 得
+\[
+ 0\le\int_0^\infty R_N(x)\,\dd x\le N^{1-s}\Gamma(s-1)\longrightarrow0 .
+\]
+有限和可逐项积分，且以 $u=nx$ 换元得 $\int_0^\infty x^{s-1}e^{-nx}\,\dd x=n^{-s}\Gamma(s)$。取 $N\to\infty$ 得结论。
 
 原证明声称对每个 $s>1$ 该级数在 $[0,\infty)$ 一致收敛。取 $x=1/N$，则 $R_N(1/N)\sim e^{-1}N^{2-s}$，当 $1<s\le2$ 时不趋零，故在 $(0,\infty)$ 上就已经不一致。对于 $s>2$，单项的最大值为 $[(s-1)/(en)]^{s-1}$，这时才可由 Weierstrass 判别法得到一致收敛。
 \end{lecturesolution}

@@ -84,7 +84,9 @@
 设 $f\in C(0,1]$、$f(0+)=+\infty$，并令 $f_n(x)=\min\{f(x),n\}$。证明 $\int_0^1 f$ 收敛当且仅当 $\lim_n\int_0^1 f_n$ 为有限数。
 \end{lectureproblem}
 \begin{lecturesolution}
-因为 $f$ 在零点附近为正、其余内闭区间上有界，存在常数 $K\ge0$ 使 $f+K\ge0$，同时 $f_n+K$ 非负并逐点单调趋于 $f+K$。每个 $f_n$ 在零点可连续补值 $n$。单调收敛定理给 $\lim_n\int_0^1(f_n+K)=\int_0^1(f+K)$，允许右侧无穷。由于只有零端可能出现奇性且近端 $f$ 为正，该非负积分有限恰当原广义积分收敛。
+由零端的极限和其余闭子区间上的连续性，可取 $K\ge0$ 使 $f+K\ge0$。记 $g=f+K$、$g_n=f_n+K$。每个 $g_n$ 在零点可连续补值 $n+K$，且 $0\le g_n\le g_{n+1}\le g$。设 $L=\lim_n\int_0^1g_n$，允许 $L=+\infty$，并记 $I=\lim_{\delta\downarrow0}\int_\delta^1 g$。对每个 $n$ 先在 $[\delta,1]$ 上比较，再令 $\delta\downarrow0$，得 $\int_0^1g_n\le I$，故 $L\le I$。
+
+反过来，固定 $\delta>0$。因 $f$ 在 $[\delta,1]$ 有界，$n$ 足够大时 $g_n=g$ 于此区间。由 $g_n\ge0$ 得 $\int_\delta^1g\le L$，再令 $\delta\downarrow0$ 即得 $I\le L$。因此两个极限相等，即使它们为 $+\infty$ 也成立。减去常数的积分 $K$，便得到原题所要求的有限性等价。
 \end{lecturesolution}
 
 \begin{lectureproblem}{12.1.3 第 4 题}{378}{395}
@@ -98,13 +100,22 @@
 设 $f$ 局部可积，且在正、负无穷的有限极限分别为 $A,B$。对 $a>0$，证明 $\int_{\mathbb R}[f(x+a)-f(x)]\,\mathrm dx$ 收敛并求值。
 \end{lectureproblem}
 \begin{lecturesolution}
-对 $R>a$，
+对 $R>a$，在两个有限截断区间分别换元，有
 \[
- \int_0^R[f(x+a)-f(x)]\,\mathrm dx
- =\int_R^{R+a}f-\int_0^a f .
+ \begin{aligned}
+ \int_0^R[f(x+a)-f(x)]\,\dd x
+ &=\int_R^{R+a}f(t)\,\dd t-\int_0^a f(t)\,\dd t,\\
+ \int_{-R}^0[f(x+a)-f(x)]\,\dd x
+ &=\int_0^a f(t)\,\dd t-\int_{-R}^{-R+a}f(t)\,\dd t.
+ \end{aligned}
 \]
-第一项趋于 $aA$。负半轴截断同理，
-$\int_{-R}^0[f(x+a)-f(x)]\,\mathrm dx=\int_0^a f-\int_{-R}^{-R+a} f$，趋于 $\int_0^a f-aB$。两个单侧积分各自存在，合值 $a(A-B)$。
+两端长度均为 $a$。例如 $|\int_R^{R+a} f-aA|\le a\sup_{R\le t\le R+a}|f(t)-A|\to0$，负端同理趋于 $aB$。所以两个单侧积分分别有限，合值为 $a(A-B)$。
+
+有限端点极限本身不能保证绝对收敛。取 $f(x)=0$（$x<0$）、$f(x)=\sin(\pi x/a)/(1+x)$（$x\ge0$），则 $A=B=0$，但在正半轴
+\[
+ |f(x+a)-f(x)|=|\sin(\pi x/a)|\left(\frac1{1+x+a}+\frac1{1+x}\right).
+\]
+在每个周期内取正弦绝对值至少为 $1/2$ 的固定宽度子区间，与调和级数比较，绝对积分发散。
 \end{lecturesolution}
 
 \begin{lectureproblem}{12.1.3 第 6 题}{378}{395}
@@ -485,13 +496,19 @@ $g_\infty\int_R^\infty f-\int_R^\infty V_Rg'$，后一项绝对收敛。取模�
 求 $\int_0^\infty x\ln x/(1+x^2)^2\,\dd x$，并说明为何分部积分后的两项不能分别取极限。
 \end{lectureproblem}
 \begin{lecturesolution}
-两个端点的绝对值可分别用 $x|\ln x|$ 与 $x^{-3}\ln x$ 控制。换元 $x=1/t$ 将 $[1,\infty)$ 上的积分化为 $(0,1]$ 上积分的相反数，故结果为零。
+两个端点的绝对值可分别用 $x|\ln x|$ 与 $x^{-3}\ln x$ 控制。倒数换元 $x=1/t$ 将 $[1,\infty)$ 上的积分化为 $(0,1]$ 上积分的相反数，故积分为零。
 
-若在截断区间分部积分，端点项与剩余积分都含有零端的对数发散，因此须先合并再取极限。具体地，例题 9.1.5 的原函数也可写为
+若分部积分采用 $-1/[2(1+x^2)]$ 作为 $x/(1+x^2)^2$ 的一个原函数，则对 $0<\varepsilon<R$ 有
+\[
+ \int_\varepsilon^R\frac{x\ln x}{(1+x^2)^2}\,\dd x
+ =\left[-\frac{\ln x}{2(1+x^2)}\right]_\varepsilon^R
+     +\frac12\int_\varepsilon^R\frac{\dd x}{x(1+x^2)} .
+\]
+当 $\varepsilon\downarrow0$ 时，边界项和后一个积分分别趋于 $-\infty$ 和 $+\infty$。先用 $1/[x(1+x^2)]=1/x-x/(1+x^2)$ 积分并合并边界项，整个右侧等于 $F(R)-F(\varepsilon)$，其中
 \[
  F(x)=\frac{x^2\ln x}{2(1+x^2)}-\frac14\ln(1+x^2).
 \]
-它在零端趋于 $0$。在远端将其写成 $-\ln x/[2(1+x^2)]-\ln(1+x^{-2})/4$，也趋于 $0$。这给出同一积分值。
+在零端 $x^2\ln x\to0$，故 $F(0+)=0$。在远端，将其改写为 $-\ln x/[2(1+x^2)]-\ln(1+x^{-2})/4$，也趋于零。这样分部积分在截断区间上成立，并给出相同结果。
 \end{lecturesolution}
 
 \begin{lectureproblem}{例题 12.3.4}{390}{407}
@@ -795,9 +812,17 @@ $\lim M_{n,j}=\tfrac12\Gamma(j+1/2)$。特别地 $M_{n,0}\to\sqrt\pi/2$，再由
 说明反射或换元在广义积分中的适用条件，并推广 $\int_0^\infty \ln x\,(1+x^2)^{-1}\mathrm dx=0$。
 \end{lectureproblem}
 \begin{lecturesolution}
-在截断的正常积分上先换元，再取原来各个端点或内奇点分别要求的单侧极限。若换元反转两个奇端，须确认两端分别收敛；只有对称主值存在时，只能以保留相应截断关系的方式变换主值。
- 
-具体地，若 $f$ 局部可积且 $\int_0^1f$ 收敛，同时 $f(1/x)=-x^2 f(x)$ 对 $x>0$ 成立，则换元给 $\int_1^R f(x)\mathrm dx=-\int_{1/R}^1 f(t)\mathrm dt$。所以无限端也收敛且两端相加为零。更一般地，当 $h$ 是反向的正则双射、交换两个奇端，且 $f(h(t))|h'(t)|=-f(t)$，同一论证成立。例题取 $h(t)=1/t$，且零端由对数可积即知收敛。
+广义积分的换元先在正常的截断区间上使用，再让截断端分别趋向每个奇端。换元若交换两个奇端，在一个端点使用的截断极限就变为在另一个端点取极限。若积分是 Cauchy 主值，则需要保留两个截断之间的约束。例如在 $(-1,1)$ 上对 $1/x$ 截去 $(-\varepsilon,\lambda\varepsilon)$，其中 $\lambda>0$，两部分之和为 $-\ln\lambda$。取 $\lambda=1$ 才是原来的对称截断。
+
+具体地，若 $f$ 局部可积且 $\int_0^1 f$ 收敛，同时 $f(1/t)=-t^2 f(t)$ 对 $t>0$ 成立，则对 $R>1$ 有
+\[
+ \int_1^R f(x)\,\dd x
+ =\int_{1/R}^1 f(1/t)t^{-2}\,\dd t
+ =-\int_{1/R}^1 f(t)\,\dd t .
+\]
+由于零端收敛，右侧存在极限，因而无限端也收敛，两端相加为零。取 $f(x)=\ln x/(1+x^2)$，零端以 $|\ln x|$ 控制，即得例题。
+
+更一般地，设 $h:(a,b)\to(a,b)$ 是 $C^1$ 严格递减双射，$h'<0$ 且 $f(h(t))|h'(t)|=-f(t)$。取其唯一不动点 $c$。存在性由 $h$ 在两端的极限及连续性给出，唯一性由严格递减性给出。对 $c<v<b$，换元得到 $\int_c^v f=-\int_{h(v)}^c f$。因此只要其中一个端点的单侧积分收敛，另一个也收敛，和为零。
 \end{lecturesolution}
 
 \begin{lectureproblem}{12.3.3 第 2 题}{394}{411}
@@ -911,17 +936,17 @@ $\lim M_{n,j}=\tfrac12\Gamma(j+1/2)$。特别地 $M_{n,0}\to\sqrt\pi/2$，再由
 \end{lectureproblem}
 \begin{lecturesolution}
 记 $\int_0^\infty\sin(cx)\,\mathrm dx/x=\pi/2$（$c>0$）。
- 
-(1) 分部积分化为 $\int_0^\infty\sin(2x)\mathrm dx/x=\pi/2$。
- 
+
+(1) 在 $[\varepsilon,R]$ 上分部积分。边界项 $-\sin^2x/x$ 在两端都趋零，故原积分化为 $\int_0^\infty\sin(2x)\,\dd x/x=\pi/2$。原被积函数零端有界、远端为 $O(x^{-2})$，因此绝对可积。
+
 (2) 同样分部，导数 $(\sin^4x)'=\sin2x-\frac12\sin4x$，故值为 $\pi/4$。
- 
+
 (3) 分部两次，得 $\frac13\int_0^\infty(\cos2x-\cos4x)\,\mathrm dx/x^2$。再分部得到 $\frac13\int_0^\infty(-2\sin2x+4\sin4x)\,\mathrm dx/x=\pi/3$。各次在零端的边界项由 $\sin x=O(x)$ 或 $\cos2x-\cos4x=O(x^2)$ 消失，在无限端由分母幂消失。
- 
+
 (4) 分部后得 $\frac12\int_0^\infty(1-\cos x)\mathrm dx/x^2$，再次分部得 $\frac12\int_0^\infty\sin x\,\mathrm dx/x=\pi/4$。边界项由零端 Taylor 展开及无限端衰减消失。
- 
+
 (5) 零点与 $\pi$ 处均可连续补值，原式绝对可积。拆为 $\pi^{-1}[\sin x/(x-\pi)-\sin x/x]$。两项按两端分别有条件收敛。平移第一项并用 $\sin(u+\pi)=-\sin u$，两项全轴积分依次为 $-\pi$、$\pi$，所以结果为 $-2$。
- 
+
 (6) 用 $u=x^2$ 即为 Dirichlet 积分的一半，结果 $\pi/4$。
 \end{lecturesolution}
 
@@ -1213,7 +1238,7 @@ $f\ge0$，可从任意 $A>\max(a,0)$ 起讨论。若 $f$ 可积，$Rf(R)\le2\int
 若连续 $f$ 在半轴平方可积、$g(x)=\int_0^xf(t)\mathrm dt$，证明 $\int_0^\infty g(x)^2/x^2\,\mathrm dx\le 4\int_0^\infty f^2$。
 \end{lectureproblem}
 \begin{lecturesolution}
-在 $[0,R]$ 对 $g^2/x^2$ 分部积分，因 $g(x)=O(x)$，零端边界消失。远端边界为 $-g(R)^2/R\le0$。故记 $A_R=\int_0^R g^2/x^2$，有
+连续性给出 $g(x)=O(x)$（$x\downarrow0$），故 $A_R=\int_0^R g^2/x^2$ 是有限的。先在 $[\varepsilon,R]$ 对 $g^2/x^2$ 分部积分，再令 $\varepsilon\downarrow0$。零端的 $g(\varepsilon)^2/\varepsilon$ 趋零，积分中出现的 $(g/x)f$ 在零端有界。远端边界为 $-g(R)^2/R\le0$，所以
 \[
  A_R\le2\int_0^R (g/x)f\le2 A_R^{1/2}\left(\int_0^R f^2\right)^{1/2}.
 \]
@@ -1260,20 +1285,36 @@ $f\ge0$，可从任意 $A>\max(a,0)$ 起讨论。若 $f$ 可积，$Rf(R)\le2\int
 若有理函数 $P/Q$ 在全实轴上的广义积分收敛，证明该积分等于 $2\pi i$ 乘其上半平面极点的留数和，并写出简单极点的留数。
 \end{lectureproblem}
 \begin{lecturesolution}
-先约去公因子。真正的实极点会使某个单侧广义积分发散，因而没有实极点。无穷处按首项比较，单侧积分收敛要求 $\deg Q\ge\deg P+2$（零函数直接成立），故在大上半圆弧上为 $O(R^{-2})$。按留数定理，对由 $[-R,R]$ 与上半圆组成的正向闭路积分。圆弧长度为 $\pi R$，其贡献趋零；直径上的积分趋于原积分。因此得到所求。留数是部分分式中 $(z-z_k)^{-1}$ 的系数；若 $z_k$ 是 $Q$ 的单根，留数为 $\lim_{z\to z_k}(z-z_k)P(z)/Q(z)=P(z_k)/Q'(z_k)$。
+先约去公因子。若非零有理函数在某实点有阶数 $m\ge1$ 的极点，则沿实轴从该点右侧趋近时，乘以距该点的 $m$ 次幂所得值趋于非零常数。即使系数允许为复数，也可乘一个模为 $1$ 的常数使该首项系数为正实数，此时实部的积分由幂函数比较必发散，故收敛假设排除实极点。
+
+同样在正无穷端，非零有理函数与其首项 $cx^{\deg P-\deg Q}$ 等价。普通单侧收敛迫使 $\deg Q\ge\deg P+2$。取大半径 $R$，使所有有限极点都落在圆周以内，并使在上半圆弧上 $|P(z)/Q(z)|\le C R^{-2}$。此界来自分子、分母各自的最高次项，且对圆周上的方向一致。积分路径先沿直径从 $-R$ 到 $R$，再顺正向沿上半圆回到 $-R$。由留数定理，闭路积分是 $2\pi i$ 乘以上半平面极点的留数和，而圆弧积分的绝对值不超过 $\pi C/R$。令 $R\to\infty$，直径积分凭两个单侧极限趋于原值，结论成立。零函数的结论直接成立。
+
+留数是 Laurent 展开中 $(z-z_k)^{-1}$ 的系数。若 $z_k$ 是约分后 $Q$ 的单根，留数为
+\[
+ \lim_{z\to z_k}(z-z_k)\frac{P(z)}{Q(z)}=\frac{P(z_k)}{Q'(z_k)}.
+\]
 \end{lecturesolution}
 
 \begin{lectureproblem}{12.5.2 第二组第 8 题}{402}{419}
 求 $\int_\mathbb R x^{2m}/(1+x^{2n})\,\mathrm dx$（$0\le m,\ 2m+1<2n$），并用它计算 $\int_0^\infty x^{50}/(1+x^{100})\,\mathrm dx$ 和 $\int_0^\infty (x^{30}+1)/(1+x^{60})\,\mathrm dx$，其中 $m,n$ 为整数、$n\ge1$。
 \end{lectureproblem}
 \begin{lecturesolution}
-记 $k=2m+1$、$z_j=e^{i(2j+1)\pi/(2n)}$，$j=0,\ldots,n-1$，为上半平面极点。留数为 $-z_j^k/(2n)$，因为 $z_j^{2n}=-1$。几何和给
+令 $k=2m+1$，则 $1\le k<2n$ 且 $k$ 为奇数。在远处被积函数为 $O(|x|^{-2})$，在实轴上无极点，故绝对收敛。上半平面的 $n$ 个简单极点为 $z_j=\exp(i(2j+1)\pi/(2n))$，$j=0,\ldots,n-1$。由 $z_j^{2n}=-1$，留数是
+\[
+ \frac{z_j^{2m}}{2n z_j^{2n-1}}=-\frac{z_j^k}{2n}.
+\]
+设 $\theta=k\pi/(2n)$，则 $0<\theta<\pi$。几何和给
 \[
  \sum_{j=0}^{n-1}z_j^k
- = e^{ik\pi/(2n)}\frac{1-e^{ik\pi}}{1-e^{ik\pi/n}}
- = i\csc\frac{k\pi}{2n}.
+ = e^{i\theta}\frac{1-e^{ik\pi}}{1-e^{2i\theta}}
+ =\frac{i}{\sin\theta}.
 \]
-故由上一题，原值为 $(\pi/n)\csc[(2m+1)\pi/(2n)]$。取 $m=0$ 即给首个公式。半轴各为偶函数全轴积分的二分之一，代入参数得第一式 $\frac\pi{100}\csc(51\pi/100)$，第二式 $\frac\pi{60}[\csc(31\pi/60)+\csc(\pi/60)]$。
+由上一题的留数公式，原值为 $(\pi/n)\csc[(2m+1)\pi/(2n)]$。
+
+这两个有理函数都是偶函数，半轴积分为全轴积分的一半。第一式用 $(m,n)=(25,50)$，得 $\pi\csc(51\pi/100)/100$。第二式先按分子两项拆开，再分别用 $(m,n)=(15,30)$ 与 $(0,30)$，得
+\[
+ \frac{\pi}{60}\left[\csc\frac{31\pi}{60}+\csc\frac{\pi}{60}\right].
+\]
 \end{lecturesolution}
 
 \begin{lectureproblem}{12.5.2 第二组第 9 题}{402}{419}
