@@ -810,6 +810,105 @@ Weierstrass 判别法能否证明幂级数在收敛域内每个闭区间上一�
 取 $a_n=(-1)^n$（$n\ge0$）。当 $0\le r<1$，其 Abel 函数为 $(1+r)^{-1}$，径向极限是 $1/2$，原级数部分和却交替取 $1$ 和 $0$。对非负项，若 Abel 极限为 $L$，固定 $N$，由 $\sum_{n=0}^Na_nr^n\le\sum_{n\ge0}a_nr^n$ 令 $r\uparrow1$，得各部分和至多 $L$。它们单调，故有有限和 $S\le L$。反向由 $r^n\le1$ 得 $\sum a_nr^n\le S$，令 $r\uparrow1$ 即得 $L=S$。
 \end{lecturesolution}
 
+\lecturesection{14.3 幂级数的系数估计与端点反推}
+
+\begin{lectureproblem}{例题 14.3.3 方法 2 的错位求和}{61}{72}
+依照原书方法 2，不逐项微分或积分，求 $\sum_{n\ge1}(2n+1)x^{2n}/2^{n+1}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+置 $y=x^2/2$。若 $|x|\ge\sqrt2$，通项不趋零；以下设 $|y|<1$。记 $S_N=\sum_{n=1}^N(n+1/2)y^n$。直接相减可得
+\[
+ (1-y)S_N=\tfrac32 y+\sum_{n=2}^Ny^n-(N+\tfrac12)y^{N+1}.
+\]
+最后一项趋零，故令 $N\to\infty$ 得 $S=(3y-y^2)/[2(1-y)^2]$，还原即 $x^2(6-x^2)/[2(2-x^2)^2]$。这一有限式也说明移项时没有遗漏末项。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 14.3.2 的系数常数（延伸）}{60--61}{71--72}
+设 $\alpha,\beta,\gamma>0$，$d=\gamma-\alpha-\beta$。求 $c_n=(\alpha)_n(\beta)_n/[n!(\gamma)_n]$ 的渐近式中 $n^{-1-d}$ 的准确系数。
+\end{lectureproblem}
+\begin{lecturesolution}
+Gamma 递推给
+$c_n=C\,\Gamma(n+\alpha)\Gamma(n+\beta)/[\Gamma(n+1)\Gamma(n+\gamma)]$，其中 $C=\Gamma(\gamma)/[\Gamma(\alpha)\Gamma(\beta)]$。由 Stirling 公式，对固定 $r>0$ 有
+$\Gamma(n+r)\sim\sqrt{2\pi}\,n^{n+r-1/2}e^{-n}$，因为 $(1+r/n)^{n+r-1/2}e^{-r}\to1$。在商中公共因子相消，剩下幂为 $n^{\alpha+\beta-\gamma-1}$，故 $c_n\sim Cn^{-1-d}$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{超几何级数的积分表示（延伸）}{60--61}{71--72}
+设 $\alpha,\beta>0$、$\gamma>\beta$。用 Beta 型积分表示例题 14.3.2 的和函数，并由所得表达式算出 $x=1$ 时的值（假定 $\gamma>\alpha+\beta$）。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $|x|<1$，$(1-xt)^{-\alpha}=\sum_{n\ge0}(\alpha)_n(xt)^n/n!$ 在 $0\le t\le1$ 绝对一致收敛。乘以可积权 $t^{\beta-1}(1-t)^{\gamma-\beta-1}$ 后逐项积分，利用
+$B(\beta+n,\gamma-\beta)/B(\beta,\gamma-\beta)=(\beta)_n/(\gamma)_n$，得到
+\[
+ S(x)=\frac{\int_0^1 t^{\beta-1}(1-t)^{\gamma-\beta-1}(1-xt)^{-\alpha}\dd t}
+ {B(\beta,\gamma-\beta)}.
+\]
+令 $x\uparrow1$，各系数非负可用单调极限，右边以 $x=1$ 时可积的函数控制，故
+$S(1)=B(\beta,\gamma-\alpha-\beta)/B(\beta,\gamma-\beta)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{两次逐项积分的端点模（延伸）}{61--62}{72--73}
+令 $S(x)=\sum_{n\ge2}(-1)^n x^n/[n(n-1)]$。给出 $x=-1$ 附近的精确增量，判断该端点处 Lipschitz 性和 Hölder 性。
+\end{lectureproblem}
+\begin{lecturesolution}
+由例题 14.3.4，$S(-1+h)-S(-1)=h\ln h-h$（$0<h\le1$）。故右差商趋于 $-\infty$，不能在该端点附近取有限 Lipschitz 常数。若 $0<u<v\le1$，由 $S'(-1+t)=\ln t$ 且 $-\ln t$ 递减，有
+\[
+ |S(-1+v)-S(-1+u)|\le \int_0^{v-u}(-\ln t)\dd t
+ =(v-u)[1-\ln(v-u)] .
+\]
+$u=0$ 时也成立。对任意固定 $0<\theta<1$，$d^{1-\theta}(1-\ln d)$ 在 $0<d\le1$ 有界，所以近端点每个这样的 Hölder 指数均可用。
+\end{lecturesolution}
+
+\begin{lectureproblem}{交错二项式端点的精确余项（延伸）}{62}{73}
+令 $c_0=1$、$c_n=(2n-1)!!/(2n)!!$。求 $R_N=\sum_{n>N}(-1)^n c_n$ 的积分表达式，并证明 $R_N\sim(-1)^{N+1}/(2\sqrt{\pi N})$，即相应比值趋于 $1$。
+\end{lectureproblem}
+\begin{lecturesolution}
+Wallis 递推给 $c_n=(2/\pi)\int_0^{\pi/2}\sin^{2n}t\dd t$。先对有限部分和用几何求和；剩余最后一项趋于零，因为其绝对积分由 $c_j$ 控制。于是
+\[
+ R_N=\frac{2(-1)^{N+1}}\pi\int_0^{\pi/2}
+ \frac{\sin^{2N+2}t}{1+\sin^2t}\dd t.
+\]
+归一化权 $\sin^{2N+2}t/\int\sin^{2N+2}t$ 集中于 $\pi/2$：任意固定 $\delta>0$ 下，远离该端点的质量分子指数衰减，而总积分由 Wallis 渐近式知量级为 $N^{-1/2}$。因此有界连续函数 $1/(1+\sin^2t)$ 的加权平均趋于其端点值 $1/2$，再用 $c_{N+1}\sim(\pi N)^{-1/2}$ 即得。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Abel 端点反推的显式余量（延伸）}{62--63}{73--74}
+设 $S(x)=\sum_{n\ge0}a_nx^n$ 在 $0<x<1$ 收敛，$A=\lim_{x\uparrow1}S(x)$ 存在，且 $|a_n|\le C n^{-1-\delta}$（$n\ge1$），$0<\delta<1$。给出 $S(1-1/N)$ 到 $A$ 的误差量级。
+\end{lectureproblem}
+\begin{lecturesolution}
+系数绝对可和，故端点和等于 $A$。令 $r=1-1/N$（$N\ge2$），利用 $1-r^n\le\min(n/N,1)$ 得
+\[
+ |A-S(r)|\le\frac CN\sum_{n\le N}n^{-\delta}
+             +C\sum_{n>N}n^{-1-\delta}=O(N^{-\delta}).
+\]
+最后一步分别用相应的幂积分比较。取 $a_n=n^{-1-\delta}$ 时，在 $N<n\le2N$ 上 $r^n\le e^{-1}$，故差至少为 $(1-e^{-1})N(2N)^{-1-\delta}$，显示一般不能改进该量级。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Abel 可求和未必通常收敛（延伸）}{62--63}{73--74}
+给出一个幂级数在 $x\uparrow1$ 时有有限极限，但端点级数发散的例子，并指出命题 14.3.4 的哪一条件失效。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $a_n=(-1)^n$（$n\ge0$）。$0<x<1$ 时和为 $1/(1+x)$，故 Abel 极限为 $1/2$。然而端点的部分和交替取 $1$ 与 $0$，所以通常发散；这里 $na_n$ 从不趋零。事实上该例连端点级数通项趋零的必要条件都不满足。
+\end{lecturesolution}
+
+\begin{lectureproblem}{端点有界不能代替 Abel 极限（延伸）}{62--63}{73--74}
+构造实系数幂级数，使 $na_n\to0$，且 $S(x)$ 在 $0\le x<1$ 有界，但端点级数不收敛。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $s_n=\sin(\ln\ln(n+3))$，取 $a_0=s_0$、$a_n=s_n-s_{n-1}$（$n\ge1$）。由中值定理，$|a_n|\le 1/[(n+2)\ln(n+2)]$，故 $na_n\to0$。部分和为 $s_n$。相位 $\ln\ln(n+3)$ 单调无界且相邻差趋零，依次越过 $\pi/2+2k\pi$ 与 $3\pi/2+2k\pi$ 时的误差趋零，故 $s_n$ 有分别趋于 $\pm1$ 的子列。对 $0\le x<1$，求和恒等式 $S(x)=(1-x)\sum_{n\ge0}s_n x^n$ 给 $|S(x)|\le1$。由于端点级数不收敛，命题 14.3.4 反过来表明 $S$ 在 $1$ 处没有有限极限。
+\end{lecturesolution}
+
+\begin{lectureproblem}{两次逐项积分的正端导数尾项（延伸）}{61--62}{72--73}
+令 $S(x)=\sum_{n\ge2}(-1)^n x^n/[n(n-1)]$。证明一阶导数级数在 $[0,1]$ 一致收敛，求其在 $x=1$ 时从第 $N+1$ 项起的精确余项及首项。
+\end{lectureproblem}
+\begin{lecturesolution}
+第 $n$ 项求导后为 $(-1)^nx^{n-1}/(n-1)$。其绝对值随 $n\ge2$ 递减，对 $[0,1]$ 上所有 $x$ 均至多 $1/(n-1)$，故交错余项估计给一致收敛。有限求和后积分，或直接用 $1/k=\int_0^1t^{k-1}\dd t$，可得 $x=1$ 处从 $n=N+1$ 起的余项为
+\[
+ \sum_{k=N}^\infty \frac{(-1)^{k+1}}k
+ =(-1)^{N+1}\int_0^1\frac{t^{N-1}}{1+t}\dd t.
+\]
+有限几何求和时舍去的末项绝对积分不超过相应的调和通项，故取极限合法。由于
+$0\le1/(1+t)-1/2\le(1-t)/2$，该积分与 $1/(2N)$ 之差不超过 $1/[2N(N+1)]$，因而余项为 $(-1)^{N+1}/(2N)+O(N^{-2})$。导数级数的和在 $x=1$ 等于左导数 $\ln2$。
+\end{lecturesolution}
+
 \lecturesection{14.3.4 练习题}
 
 \begin{lectureproblem}{14.3.4 第 1 题}{63}{74}
