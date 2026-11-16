@@ -14,3 +14,5 @@
     make problem-solving-guide
 
 输出为 `build/problem-solving-guide/main.pdf`。参见[依赖与编译说明](../../docs/build.md)。
+
+第 3.1.15(2) 题采用 [Chebyshev 二项微分判别定理](https://encyclopediaofmath.org/wiki/Differential_binomial) 判定初等可积性。
