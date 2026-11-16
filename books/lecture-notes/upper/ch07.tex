@@ -921,6 +921,118 @@ $\sqrt{2\varepsilon}(1+\varepsilon/12+O(\varepsilon^2))$。
 取 $f(x)=x^4+x^5|\sin(1/x)|$（$x\ne0$）、$f(0)=0$。差 $f(x)-x^4=O(|x|^5)=o(|x|^4)$，给出四阶 Peano 型多项式逼近。对每个 $x_k=1/(k\pi)$，$\sin(1/x)$ 有简单零点；因此绝对值项的两个斜率相反且非零，乘以非零因子 $x_k^5$ 后尖点仍存在。$f$ 在这些点连一阶导数都不存在，故在从零开始的任何正区间内都不满足五阶 Lagrange 余项的通常可微假设。
 \end{lecturesolution}
 
+\lecturesection{7.2 Taylor 余项与缩小区间上的最优逼近}
+
+\begin{lectureproblem}{移动展开点给出的加权余项族（延伸）}{207}{224}
+设 $n\ge0$，$h\ne0$，$f$ 在连接 $a$ 与 $a+h$ 的闭段上为 $C^{n+1}$。记 $R=f(a+h)-T_n(a+h)$，其中 $T_n$ 为 $f$ 在 $a$ 的 $n$ 阶 Taylor 多项式。对任意 $\lambda>0$，证明存在 $0<\xi<1$ 使
+\[
+ R=\frac{h^{n+1}}{\lambda n!}(1-\xi)^{n+1-\lambda}f^{(n+1)}(a+\xi h).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $P(t)=\sum_{j=0}^n f^{(j)}(a+th)[h(1-t)]^j/j!$。由相邻项抵消，
+$P'(t)=h^{n+1}(1-t)^nf^{(n+1)}(a+th)/n!$。
+在 $[0,1]$ 对 $P$ 和 $(1-t)^\lambda$ 应用 Cauchy 中值定理，分母导数在内点非零，且辅助函数的端点增量等于 $-1$。代入即得。$\lambda=1$ 与 $\lambda=n+1$ 分别给出 Cauchy 和 Lagrange 余项，此参数化也涵盖 $h<0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Taylor 余项的核平均与严格取值（延伸）}{205--207}{222--224}
+沿用上一题的 $f,h,R$。将 $(n+1)!R/h^{n+1}$ 写成 $f^{(n+1)}$ 在线段上的概率平均，并判定何时等于该导数的最大值或最小值。
+\end{lectureproblem}
+\begin{lecturesolution}
+对上一题的 $P'$ 积分，得到
+\[
+ \frac{(n+1)!R}{h^{n+1}}
+   =\int_0^1 (n+1)(1-t)^n f^{(n+1)}(a+th)\dd t .
+\]
+核积分为 $1$，且在 $[0,1)$ 严格正。若导数在该段不是常值，则它与最大值有严格差距的相对开子段含正长度，这段使平均严格小于最大值。对最小值同理。导数为常值时两等号都成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{Chebyshev 多项式的首项极值（延伸）}{207--208}{224--225}
+令 $C_m(\cos\theta)=\cos(m\theta)$，$m\ge1$。证明它是首项系数 $2^{m-1}$ 的 $m$ 次多项式，求 $[-1,1]$ 上实首一 $m$ 次多项式的一致范数的最小值，并证明取等者唯一。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 $C_0=1$、$C_1=x$ 和 $C_{m+1}=2xC_m-C_{m-1}$ 归纳得首项系数。置 $Q=2^{1-m}C_m$，$M=2^{1-m}$；它在 $x_j=\cos(j\pi/m)$ 取值 $(-1)^jM$，而范数恰为 $M$。若另一实首一多项式 $P$ 满足 $\|P\|_\infty\le M$，令 $D=P-Q$，其次数至多 $m-1$，且 $(-1)^jD(x_j)\le0$。由 Lagrange 插值，$D$ 的 $x^m$ 系数为
+\[
+ \sum_{j=0}^m \frac{D(x_j)}{\prod_{k\ne j}(x_j-x_k)}=0 .
+\]
+节点递减，分母符号为 $(-1)^j$，故各项均非正，只能各自为零。于是 $D$ 在 $m+1$ 个点为零，恒等于零。由此范数最小且唯一。
+\end{lecturesolution}
+
+\begin{lectureproblem}{缩小区间上最佳一致误差的首项（延伸）}{207--208}{224--225}
+设 $f\in C^m$ 于 $a$ 邻域，$m\ge1$，且 $\gamma=f^{(m)}(a)/m!\ne0$。设 $E_h$ 为 $[a-h,a+h]$ 上用至多 $m-1$ 次实多项式逼近 $f$ 的一致误差的下确界。求 $E_h$ 的首项。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 Peano 余项，
+$f(a+hu)-T_{m-1}(a+hu)=\gamma h^m u^m+o(h^m)$，
+其中 $|u|\le1$ 一致，因为原余项是 $o(|x-a|^m)$。减去 $T_{m-1}$ 再按 $x=a+hu$ 缩放时，候选多项式仍遍历全部次数至多 $m-1$ 的多项式。一致范数到同一线性空间的距离之差，不超过被逼近函数之间的一致范数。对 $u^m$，此距离恰为首一 $m$ 次多项式的一致范数的最小值 $2^{1-m}$。所以 $E_h=|\gamma|2^{1-m}h^m+o(h^m)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{图 7.6 指数函数的相邻截断误差次序}{208}{225}
+对 $T_m(x)=\sum_{k=0}^m x^k/k!$，比较 $\exp(x)-T_m(x)$ 在 $x>0$ 与 $x<0$ 时的符号。证明对 $|x|\le1$，固定 $x\ne0$ 时，误差绝对值随 $m=0,1,\ldots$ 严格减小。
+\end{lectureproblem}
+\begin{lecturesolution}
+积分余项给
+\[
+ \exp(x)-T_m(x)=\frac{x^{m+1}}{m!}\int_0^1 (1-t)^m e^{tx}\dd t .
+\]
+积分严格正，故 $x>0$ 时误差为正，$x<0$ 时符号为 $(-1)^{m+1}$。再比较相邻公式，误差绝对值之比为
+\[
+ \frac{|x|}{m+1}
+ \frac{\int_0^1(1-t)^{m+1}e^{tx}\dd t}
+      {\int_0^1(1-t)^m e^{tx}\dd t} .
+\]
+后一个比值严格小于一，因为在 $0<t<1$ 上乘子 $1-t<1$。于是 $0<|x|\le1$ 时整体比值严格小于一。$x=0$ 时所有误差都为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{缩放后的近最优余项多项式唯一极限（延伸）}{207--208}{224--225}
+沿用 $\gamma\ne0$ 的 $m$ 阶设定。若 $P_h$ 的一致误差为 $E_h+o(h^m)$，证明缩放后的误差函数
+$[f(a+hu)-P_h(a+hu)]/(\gamma h^m)$
+一致趋于 $2^{1-m}C_m(u)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由 Peano 展开，缩放误差等于首一多项式 $Q_h(u)=u^m+[T_{m-1}(a+hu)-P_h(a+hu)]/(\gamma h^m)$ 加一致的 $o(1)$。由已求首项，$\|Q_h\|_\infty\to 2^{1-m}$。在任取的 $m+1$ 个不同节点处，$Q_h$ 的值均有界，故由固定节点的插值公式，各系数也有界。若断言不成立，可取一列 $h\downarrow0$，使其距离候选极限有正下界，再抽取系数收敛的子列。极限首一且范数最小，依据唯一性只能为 $2^{1-m}C_m$，与该下界矛盾。
+\end{lecturesolution}
+
+\begin{lectureproblem}{区间上最优插值节点的恒定系数（延伸）}{207--208}{224--225}
+设 $f\in C^m[-1,1]$、$m\ge1$。对 $m$ 个互异节点 $x_1,\ldots,x_m\in[-1,1]$ 作 $m-1$ 次 Lagrange 插值。求只依赖 $\|f^{(m)}\|_\infty$ 的一致余项界，并使其中的系数在所有节点选法中最小。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\omega(x)=\prod_j(x-x_j)$。对 $x$ 不在节点时，从 $f-P$ 减去 $[f(x)-P(x)]\omega/\omega(x)$，所得函数具有 $m+1$ 个不同的零点。反复用 Rolle 定理，得到 $f(x)-P(x)=f^{(m)}(\xi)\omega(x)/m!$，在节点处误差本来为零。界为 $\|f^{(m)}\|_\infty\|\omega\|_\infty/m!$，对 $f(x)=x^m$ 取等。首一多项式极值表明最优 $\omega=2^{1-m}C_m$，其 $m$ 个根 $\cos((2j-1)\pi/(2m))$ 均互异且在区间内，所以最优系数为 $2^{1-m}/m!$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{缩小区间中的最佳二乘误差（延伸）}{207--208}{224--225}
+沿用 $f(a+hu)-T_{m-1}(a+hu)=\gamma h^m u^m+o(h^m)$，$\gamma\ne0$。在 $[a-h,a+h]$ 上，用次数不超过 $m-1$ 的实多项式逼近 $f$，求最小 $L^2$ 误差的主项。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $L_m=(2^m m!)^{-1}(\dd/\dd u)^m(u^2-1)^m$，其首项系数为 $\kappa_m=2^{-m}\binom{2m}{m}$。分部积分 $m$ 次，因 $(u^2-1)^m$ 在两端均有 $m$ 重零点，$L_m$ 与所有低次多项式正交。故 $u^m$ 到低次多项式空间的距离为 $\|L_m\|_2/\kappa_m$。再用同样的分部积分，
+\[
+ \|L_m\|_2^2=\frac{\kappa_m}{2^m}\int_{-1}^1(1-u^2)^m\dd u
+             =\frac{2}{2m+1}.
+\]
+末等式可由积分递推 $I_m=2m\,I_{m-1}/(2m+1)$、$I_0=2$ 验证。换元贡献 $h^{1/2}$，而一致 $o(h^m)$ 也给出归一化区间上的 $L^2$ 小量。所求渐近等于 $|\gamma|h^{m+1/2}\sqrt{2/(2m+1)}/\kappa_m$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{两个尺度下 Taylor 余项的首项消去（延伸）}{205--208}{222--225}
+设 $R(h)=f(a+h)-T_n(a+h)$，且 $f\in C^{n+2}$。固定 $\lambda>0$、$\lambda\ne1$，求 $R(h)-\lambda^{-(n+1)}R(\lambda h)$ 的 $h^{n+2}$ 阶主项。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $c_j=f^{(j)}(a)/j!$。Peano 公式给 $R(h)=c_{n+1}h^{n+1}+c_{n+2}h^{n+2}+o(|h|^{n+2})$。在固定尺度 $\lambda$ 下，代入后的余项仍为 $o(|h|^{n+2})$。两式相减，$n+1$ 次项恰抵消，剩下 $(1-\lambda)c_{n+2}h^{n+2}+o(|h|^{n+2})$。若 $c_{n+2}=0$，结论给出 $o(|h|^{n+2})$，无需将零系数解释为等价量。
+\end{lecturesolution}
+
+\begin{lectureproblem}{两端二重节点的 Hermite 插值余项（延伸）}{205--208}{222--225}
+在非退化区间 $[a,b]$ 两端同时匹配 $f$ 和 $f'$，设 $f\in C^4[a,b]$。证明三次插值的一致误差至多为 $(b-a)^4\|f^{(4)}\|_\infty/384$，并检验常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+齐次插值条件要求三次多项式同时在两端有二重根，只能为零；四维线性空间上的四个数据因此唯一可解。对内点 $x$，以 $\omega(t)=(t-a)^2(t-b)^2$ 修正 $f-P$，使修正后的函数在 $x$ 也为零。该函数的一阶导数在两端以及 $(a,x),(x,b)$ 内各有一零，共四零；继续逐次用 Rolle 定理得到某点的四阶导数为零。因此 $f(x)-P(x)=f^{(4)}(\xi)\omega(x)/4!$。因 $(x-a)(b-x)$ 的最大值为 $(b-a)^2/4$，得到所求。在 $f=\omega$ 时，插值为零且中点取等，故常数最优。
+\end{lecturesolution}
+
+\begin{lectureproblem}{偶对称外推的二阶与四阶校验（延伸）}{205--208}{222--225}
+对 $f\in C^6$ 定义 $A(h)=[f(a+h)+f(a-h)]/2$。组合 $A(h)$ 与 $A(h/2)$，消去二次误差，再求四次误差的确切系数。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $A(h)=f(a)+f''(a)h^2/2+f^{(4)}(a)h^4/24+O(h^6)$，因为奇次项全部相消。保持常数项并消去二次项的唯一线性组合是 $(4A(h/2)-A(h))/3$。其四次系数为 $(4/16-1)f^{(4)}(a)/(3\cdot24)=-f^{(4)}(a)/96$。取 $f(x)=(x-a)^4$ 可验证此项通常不消失。
+\end{lecturesolution}
+
 \lecturesection{7.2.4 练习题}
 
 \begin{lectureproblem}{7.2.4 第 1 题}{218}{235}
