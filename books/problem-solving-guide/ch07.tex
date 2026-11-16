@@ -5,7 +5,7 @@
 求实数 $c$ 的范围，使 $\mathrm e^x+\mathrm e^{-x}\le2\mathrm e^{cx^2}$ 对所有实数 $x$ 成立。
 \end{lectureproblem}
 \begin{lecturesolution}
-等价于 $\ln\cosh x\le cx^2$。在零点有 $\ln\cosh x=x^2/2+o(x^2)$，故须有 $c\ge1/2$。对 $x\ge0$，由 $(\tanh x)'=\operatorname{sech}^2x\le1$、$\tanh 0=0$，得 $\tanh x\le x$。积分得到 $\ln\cosh x\le x^2/2$，再由偶性推广到全轴。因此 $c\ge1/2$ 充分。
+等价于 $\ln\cosh x\le cx^2$。在零点有 $\ln\cosh x=x^2/2+o(x^2)$，故须有 $c\ge1/2$。因 $(\tanh x)'=1/\cosh^2x<1$ 在 $x>0$ 成立，且 $\tanh0=0$，中值定理给出 $\tanh x<x$（$x>0$）。积分得到 $\ln\cosh x<x^2/2$（$x>0$），再由偶性推广到 $x<0$。因此 $c\ge1/2$ 充分，所有允许的 $c$ 都只在 $x=0$ 取等。
 \end{lecturesolution}
 
 \begin{lectureproblem}{7.2}{415}{426}
@@ -14,7 +14,7 @@ $f'(\xi)=[f(\xi)-f(a)]/(b-a)$。
 \end{lectureproblem}
 \begin{lecturesolution}
 若只保证 $c=a$，原命题不成立。取 $a=0,b=1,f(x)=x^2$，则等式变成 $2\xi=\xi^2$，无 $(0,1)$ 内解。
-若有 $c>a$，设 $g(x)=\mathrm e^{-(x-a)/(b-a)}(f(x)-f(a))$，则 $g(a)=0$，且所求等价于 $g'(\xi)=0$。若 $g(c)=0$，对 $[a,c]$ 用 Rolle 定理。若 $g(c)\ne0$，中值定理给某点 $\eta\in(a,c)$ 的 $g'(\eta)$ 与 $g(c)$ 同号，而 $g'(c)=-g(c)/(b-a)$ 与它异号。由 $g'$ 连续，在 $(\eta,c)$ 必有零点。这个证明也适用于 $c=b$。
+若有 $c>a$，设 $g(x)=\mathrm e^{-(x-a)/(b-a)}(f(x)-f(a))$，则 $g(a)=0$，且所求等价于 $g'(\xi)=0$。若 $g(c)=0$，对 $[a,c]$ 用 Rolle 定理。若 $g(c)>0$，则 $g'(c)=-g(c)/(b-a)<0$（$c=b$ 时用左导数），故有 $u\in(a,c)$ 使 $g(u)>g(c)>g(a)$。于是 $g$ 在 $[a,c]$ 上的最大值在内部取得，Fermat 定理给出所需的零导数。若 $g(c)<0$，对 $-g$ 用同样的极值论证。这也说明充分情形只需闭区间上连续、内部可导，并在 $c=b$ 时有相应的左导数。
 \end{lecturesolution}
 
 \begin{lectureproblem}{7.3}{415}{426}
@@ -65,7 +65,7 @@ $(4\sqrt y/\pi)\int_0^\infty s^2/(1+s^4)\dd s$。
 设 $I_n=\int_1^{1+1/n}\sqrt{1+x^n}\dd x$。证明 $I_n\to0$，并求 $\lim_{n\to\infty}nI_n$。
 \end{lectureproblem}
 \begin{lecturesolution}
-令 $x=1+t/n$，则 $nI_n=\int_0^1\sqrt{1+(1+t/n)^n}\dd t$。在 $0\le t\le1$ 有 $(1+t/n)^n\le\mathrm e^t\le\mathrm e$，故 $I_n\le\sqrt{1+\mathrm e}/n\to0$。逐点取极限并用该常数控制，得到
+令 $x=1+t/n$，则 $nI_n=\int_0^1\sqrt{1+(1+t/n)^n}\dd t$。在 $0\le t\le1$ 有 $(1+t/n)^n\le\mathrm e^t\le\mathrm e$，故 $I_n\le\sqrt{1+\mathrm e}/n\to0$。由 $0\le u-\log(1+u)\le u^2/2$（将 $v/(1+v)\le v$ 从 $0$ 积到 $u$），得 $0\le t-n\log(1+t/n)\le1/(2n)$。指数函数和 $v\mapsto\sqrt{1+v}$ 在相应的闭区间上一致连续，故被积函数在 $[0,1]$ 上一致收敛，可以在 Riemann 积分中取极限，得到
 $\lim nI_n=\int_0^1\sqrt{1+\mathrm e^t}\dd t$。
 用 $v=\sqrt{1+\mathrm e^t}$，有 $\dd t=2v/(v^2-1)\dd v$。令 $U=\sqrt{1+\mathrm e}$，积分为
 \[
@@ -163,9 +163,15 @@ $\Phi(t)=\int_{\R}f(x)|x-t|^{-a}\dd x$ 绝对收敛且关于 $t$ 连续。
  \le\|f\|_2\left(\int_{|u|\ge1}|u|^{-2a}\dd u\right)^{1/2}<\infty ,
 \]
 因为 $2a>1$。
-固定 $t_0$，取 $0<\delta<1/2$。当 $|t-t_0|<\delta$，两积分在 $|x-t_0|<2\delta$ 上的绝对值都可用
-$2M(3\delta)^{1-a}/(1-a)$ 控制，其中 $M$ 是 $|x-t_0|\le1$ 上 $|f|$ 的上界。在补集上，
-$|x-t|^{-a}\le2^a|x-t_0|^{-a}$，乘 $|f(x)|$ 后对固定 $\delta$ 可积，由 Cauchy--Schwarz 或分离紧部分、尾部得到。该补集上核对 $t$ 连续，控制收敛得到积分收敛。再令 $\delta\downarrow0$，局部小段一致趋零，故 $\Phi(t)\to\Phi(t_0)$。
+固定 $t_0$，取 $0<\delta<1/3$。当 $|t-t_0|<\delta$，两积分在 $|x-t_0|<2\delta$ 上的绝对值都可用
+$2M(3\delta)^{1-a}/(1-a)$ 控制，其中 $M$ 是 $|x-t_0|\le1$ 上 $|f|$ 的上界。
+对其余的 $x$，从 $t_0$ 到 $t$ 的每个 $s$ 都满足 $|x-s|\ge |x-t_0|/2$。对 $s\mapsto|x-s|^{-a}$ 用中值定理，得
+\[
+ \bigl||x-t|^{-a}-|x-t_0|^{-a}\bigr|
+ \le a2^{a+1}|t-t_0|\,|x-t_0|^{-a-1}.
+\]
+在 $|x-t_0|\ge2\delta$ 上，右端乘 $|f(x)|$ 后的积分由 Cauchy--Schwarz 控制在
+$a2^{a+1}|t-t_0|\|f\|_2\bigl(\int_{|u|\ge2\delta}|u|^{-2a-2}\dd u\bigr)^{1/2}$ 以内。对固定 $\delta$，它随 $t\to t_0$ 趋于零。因此 $\limsup_{t\to t_0}|\Phi(t)-\Phi(t_0)|\le4M(3\delta)^{1-a}/(1-a)$。令 $\delta\downarrow0$ 即得连续性。
 \end{lecturesolution}
 
 \begin{lectureproblem}{7.18}{416}{427}
