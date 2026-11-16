@@ -1,17 +1,17 @@
 # 数学分析译著
 
-| 书名 | 原名 | 作者 | 工程 |
-| --- | --- | --- | --- |
-| 通俗易懂的高等数学 | MOOCULUS: Calculus | Jim Fowler、Bart Snapp | [源码与质检记录](mooculus-calculus-zh/) |
-| 实分析与复分析基础 | Fundamentals of Real and Complex Analysis | Asuman Güven Aksoy | [源码与质检记录](aksoy-real-complex-analysis-zh/) |
-| 分析学中的若干问题及其历史 | Some Points of Analysis and Their History | Lars Gärding | [源码与质检记录](garding-history-of-analysis-zh/) |
-| 数学分析原理 | Principles of Mathematical Analysis | Walter Rudin | [源码与质检记录](rudin-principles-analysis-zh/) |
-| 卓里奇《数学分析 I》习题翻译与详细解答 | Mathematical Analysis I: Chinese Exercise Solutions | Vladimir A. Zorich | [源码与质检记录](zorich-analysis-solutions-zh/) |
-| 数学分析中的问题与定理 | Problems and Theorems in Analysis | George Pólya、Gábor Szegő | [源码与质检记录](polya-problems-and-theorems-analysis-zh/) |
-| 数学分析中的极限、级数、连分数与积分 | Limits, Series, Continued Fractions and Integrals in Mathematical Analysis | 原著作者待核实 | [源码与质检记录](analysis-limits-series-integrals-zh/) |
-| 数学分析习题集 | Problems in Mathematical Analysis | Piotr Biler、Alfred Witkowski | [源码与质检记录](biler-analysis-exercises-zh/) |
-| 精进数学分析能力 | Sharpening Mathematical Analysis Skills | Alina Sîntămărian、Ovidiu Furdui | [源码与质检记录](furdui-refine-analysis-zh/) |
+| 中文书名 | 作者 | 入口 |
+| --- | --- | --- |
+| 通俗易懂的高等数学 | Jim Fowler、Bart Snapp | [工程](mooculus-calculus-zh/) · [主稿](mooculus-calculus-zh/main.tex) · [进度](mooculus-calculus-zh/README.md) · [质检](mooculus-calculus-zh/qa/qa-history-combined.md) |
+| 实分析与复分析基础 | Asuman Güven Aksoy | [工程](aksoy-real-complex-analysis-zh/) · [主稿](aksoy-real-complex-analysis-zh/main.tex) · [进度](aksoy-real-complex-analysis-zh/PROGRESS.md) · [质检](aksoy-real-complex-analysis-zh/QUALITY_AUDIT_COMPLETE_ARCHIVE.md) |
+| 分析学中的若干问题及其历史 | Lars Gärding | [工程](garding-history-of-analysis-zh/) · [主稿](garding-history-of-analysis-zh/main.tex) · [进度](garding-history-of-analysis-zh/progress.md) · [质检](garding-history-of-analysis-zh/quality-check.md) |
+| 数学分析原理 | Walter Rudin | [工程](rudin-principles-analysis-zh/) · [主稿](rudin-principles-analysis-zh/main.tex) · [进度](rudin-principles-analysis-zh/progress.md) · [质检](rudin-principles-analysis-zh/quality-check.md) |
+| 卓里奇《数学分析 I》习题翻译与详细解答 | Vladimir A. Zorich | [工程](zorich-analysis-solutions-zh/) · [主稿](zorich-analysis-solutions-zh/main.tex) · [进度](zorich-analysis-solutions-zh/progress.md) · [质检](zorich-analysis-solutions-zh/quality-check.md) |
+| 数学分析中的问题与定理 | George Pólya、Gábor Szegő | [工程](polya-problems-and-theorems-analysis-zh/) · [主稿](polya-problems-and-theorems-analysis-zh/main.tex) · [进度](polya-problems-and-theorems-analysis-zh/progress.md) · [质检](polya-problems-and-theorems-analysis-zh/quality-check.md) |
+| 数学分析中的极限、级数、连分数与积分 | 原著作者待核实 | [工程](analysis-limits-series-integrals-zh/) · [主稿](analysis-limits-series-integrals-zh/main.tex) · [进度](analysis-limits-series-integrals-zh/progress.md) · [质检](analysis-limits-series-integrals-zh/quality-check.md) |
+| 数学分析习题集 | Piotr Biler、Alfred Witkowski | [工程](biler-analysis-exercises-zh/) · [主稿](biler-analysis-exercises-zh/main.tex) · [进度](biler-analysis-exercises-zh/progress.md) · [质检](biler-analysis-exercises-zh/quality-check.md) |
+| 精进数学分析能力 | Alina Sîntămărian、Ovidiu Furdui | [工程](furdui-refine-analysis-zh/) · [主稿](furdui-refine-analysis-zh/main.tex) · [进度](furdui-refine-analysis-zh/progress.md) · [质检](furdui-refine-analysis-zh/quality-check.md) |
 
-各书的录入范围、构建命令和数学审核状态见项目说明及台账。[双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
+[双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
-带 `.migration-pending` 的项目沿用原来的出版验收状态和门槛。历史提交及文件校验值见[迁移记录](../docs/migration-2026-11-16.md)。
+带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions)。

@@ -1,0 +1,43 @@
+name: Complex analysis TikZ atlas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'topics/complex-analysis-tikz/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/complex-analysis-tikz.yml'
+  pull_request:
+    paths:
+      - 'topics/complex-analysis-tikz/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/complex-analysis-tikz.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check inventory, source references, and mathematical invariants
+        run: python3 topics/complex-analysis-tikz/scripts/check_atlas.py
+      - name: Build atlas using official ElegantBook 4.7 and XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: ".:../../templates/elegantbook//:"
+        with:
+          root_file: main.tex
+          working_directory: topics/complex-analysis-tikz
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Upload vector PDF proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: complex-analysis-tikz-vector-proof
+          path: topics/complex-analysis-tikz/main.pdf
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,22 @@
+# LaTeX 编译
+
+## 习题集与讲义
+
+书籍使用 XeLaTeX、latexmk 与 ElegantBook 中文模式。在由 tlmgr 管理的 TeX Live 中可安装 `collection-xetex collection-langchinese elegantbook newtx pgfplots`。
+
+| 目标 | 命令 |
+| --- | --- |
+| 《习题演练》三册 | `make` |
+| 《习题演练》单册 | `make vol1`、`make vol2` 或 `make vol3` |
+| 《习题课讲义》 | `make lectures-upper` 或 `make lectures-lower` |
+| 《中高难度1000例》 | `make advanced` |
+
+默认输出为 `build/<目标>/main.pdf`。译著及课程题库各自附有编译与核验说明。
+
+
+## 译著和专题
+
+- 译著按 [书目](../translations/) 进入对应目录。项目说明中的编译参数、字体和验收条件随书维护。
+- 课程题库的主稿、检查脚本和命令见 [高校课程题库](../exams/)。
+- 两套百图可分别从根目录执行 `make atlas-calculus`、`make atlas-complex`。命令先运行逐图检查，再生成 PDF。
+- 《未解决的数学分析和数论问题》随附历史模板和已有 PDF，见 [专题说明](../topics/open-analysis-and-number-theory/)。

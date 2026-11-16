@@ -16,3 +16,14 @@ $(LECTURES): lectures-%:
 advanced:
 	cd books/advanced-analysis-1000 && latexmk -xelatex \
 		-interaction=nonstopmode -halt-on-error -outdir=../../build/$@ main.tex
+
+.PHONY: atlas-calculus atlas-complex
+atlas-calculus:
+	cd topics/tongji-calculus-tikz && python3 scripts/check_atlas.py
+	cd topics/tongji-calculus-tikz && TEXINPUTS=".:../../templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=../../build/$@ main.tex
+
+atlas-complex:
+	cd topics/complex-analysis-tikz && python3 scripts/check_atlas.py
+	cd topics/complex-analysis-tikz && TEXINPUTS=".:../../templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=../../build/$@ main.tex

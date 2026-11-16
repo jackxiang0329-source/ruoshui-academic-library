@@ -1,0 +1,911 @@
+% !TeX program = xelatex
+% ============================================================
+% 《未解决的数学分析和数论问题》翻译稿
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 未解决的数学分析和数论问题.tex
+%   xelatex 未解决的数学分析和数论问题.tex
+% 原著: （待补充，如 Unsolved Problems in Mathematical Analysis and Number Theory）
+% 模板来源: 《分析学中的若干问题及其历史》翻译项目
+% ============================================================
+\makeatletter
+\def\input@path{{../../templates/elegantbook-legacy/}}
+\makeatother
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{三千弱水}
+\date{\today}
+\zhtitle{未解决的数学分析和数论问题}
+\zhend{翻译稿}
+\entitle{Unsolved Problems in Mathematical Analysis and Number Theory}
+\enend{Translation}
+\email{1511246666@qq.com}
+\version{1.0}
+\myquote{数学是科学的皇后，数论是数学的皇后。}
+
+% -------- 问题环境（主体内容用） --------
+% 兼容源码 \begin{problem}[可选标题] 形式，按 section 编号
+\newtheorem{problem}{问题}[section]
+
+% -------- 源码所需常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\capop}{\operatorname{cap}}
+\newcommand{\supp}{\operatorname{supp}}
+\renewcommand{\div}{\operatorname{div}}
+
+% -------- 额外宏包 --------
+% elegantbook 已加载 newtxmath/newtxtext（含 amsmath），无需重复
+% 全文水印（eso-pic 直接绘制，颜色混合实现透明）
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \put(0,0){%
+    \parbox[b][\paperheight][c]{\paperwidth}{%
+      \centering
+      \rotatebox{45}{%
+        \color{gray!18}\fontsize{30}{36}\selectfont 公众号：学习资料杂货铺}}}}
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}  % \resizebox 缩放超宽公式
+% physics 包与 newtxmath 的 \Bbbk 冲突，仅手定义几个常用宏
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 修复页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+% 去掉 \em 避免 CJK 斜体问题
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+% 使用原生目录（自动带页码）
+\setcounter{tocdepth}{0}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+% -------- Part（部分）样式，与模板 green 配色一致 --------
+\titleformat{\part}[display]
+  {\bfseries\Huge}
+  {\filcenter\color{main}\Large 第\chinese{part}部分}
+  {1ex}
+  {\color{main}\bfseries\Huge\filcenter}
+\titlespacing*{\part}{0pt}{2\baselineskip}{2\baselineskip}
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 译者序
+% ============================================================
+\chapter*{译者序}
+\markboth{译者序}{}
+
+\begingroup\footnotesize
+
+\setlength{\parskip}{0.25em}
+
+数学中未解决的问题，历来是这门学科最富魅力的部分。它们像一座座尚未登顶的山峰，既标示着人类认识的边界，也指引着后来者前行的方向。本书汇集了分析学与数论两大领域中一批具有代表性的未解决问题，既有当代数学家的最新提问，也有流传百年的经典猜想，读者可以从中一窥数学前沿的概貌，感受数学研究的脉动。
+
+本书的主体由两部分构成。第一部分是著名数学家 Vladimir~G.~Maz'ya 在 2018 年发表的一篇论文中所收集的七十五个问题，涉及函数论、泛函分析、线性与非线性偏微分方程、积分算子、表面波理论等众多分支。Maz'ya 是当代最杰出的分析学家之一，他的贡献横跨容度理论、非线性位势理论、椭圆方程的正则性与渐近理论等多个方向，解决了诸如 Arnold 的斜导数问题、Fritz John 的浸没体振荡问题等一系列著名难题。因此，他提出的这七十五个问题，本身就是一个分量极重的问题清单：每一个问题的背后，都凝聚着深刻的数学洞察，都指向某个尚未被人类完全理解的结构。这些问题大多难度极高，需要研究者具备扎实的分析功底与敏锐的直觉，但它们同时也是一份难得的“研究地图”，为有志于分析学研究的读者提供了丰富的选题资源。
+
+第二部分选自 Klee 与 Wagon 的著作《平面几何与数论中的新旧未解决问题》，聚焦数论中的若干经典未解之谜。从哥德巴赫猜想、孪生素数猜想，到完美长方体问题、奇完全数问题，再到 Collatz 猜想与黎曼假设，这些问题大多有着悠久的历史与通俗的表述，却历经数百年而未获解决。它们以极简的形式承载着极深的困难，是数论这门“最古老也最年轻”的学科最生动的注脚。把这些经典问题与 Maz'ya 的分析学问题并列呈现，恰好体现了数学的统一性：分析学与数论看似分属不同领域，其核心难题却常常互相交织、互相启发——例如黎曼 zeta 函数的零点分布，既是解析数论的核心对象，又与谱理论、调和分析乃至物理中的量子混沌现象有着千丝万缕的联系。
+
+翻译本书的初衷，源于我长期以来的一个心愿：把分散于论文、讲义与各类文献中的未解决问题加以整理，形成一份结构清晰、便于检索的中文资料。未解决的问题不同于已经定论的定理，它们没有一个“标准答案”，其表述也往往随研究进展而不断修正。因此，在整理过程中，我特别注重保留问题的原始出处与当前研究状态：对于已经取得进展甚至得到解决的问题，尽量注明解决者与时间，使读者能够追踪问题的来龙去脉；对于仍然完全开放的问题，则忠实呈现其原始表述，并附上必要的数学背景说明，帮助读者理解问题为何困难、难在何处。
+
+在排版与翻译上，我沿用了此前翻译工作的成熟流程：以 XeLaTeX 配合 elegantbook 模板进行排版，保证中文与公式的协调美观；以“人机协作”的方式完成翻译与校对——先由大语言模型对英文材料进行初译，再由我逐句核对、修正术语、润色文字。数学翻译的难点在于术语的统一与表述的精确，一个细微的措辞差异，有时就会改变问题的含义，因此对每一处术语我都反复推敲，力求既符合中文数学界的通行译法，又保持原文的严谨。公式方面，则严格按照数学排版的规范处理，所有独立公式居中排版，关键结论以方框突出，以方便读者阅读与引用。
+
+本书的读者对象，是已经具备一定数学基础、希望了解数学前沿问题或寻找研究方向的本科生、研究生及数学爱好者。对于初学者，建议先阅读问题所处的章节引言与基本记号部分，了解相关背景后再进入具体问题；对于专业研究者，则可直接查阅自己关心的问题条目，书末附有的参考文献与状态标注，可以作为进一步研究的起点。当然，由于未解决问题本身的开放性，书中对问题状态的描述必然有其时效性：随着研究的推进，一些今天看来仍然开放的问题，可能在不久的将来就被攻克。这恰恰是数学的生命力所在——本书所记录的，正是数学正在生长的部分。
+
+由于本人学识有限，书中翻译与整理难免存在疏漏与不妥之处，恳请读者批评指正。若您对书中任何问题的表述、出处或研究状态有更准确的信息，或对数学分析、数论中的其他未解决问题有独到的见解，都欢迎与我交流探讨。
+
+最后，谨向各位读者致以诚挚的感谢。数学的传承，正是通过一代代人对着这些未解决问题皓首穷经、前赴后继而实现的。愿这本小书能够成为您数学旅途中的一份参考，也愿您在探索这些未解之谜的过程中，体会到数学那种“知其不可而为之”的独特美感。
+
+\begin{flushright}
+译者：三千弱水\\[0.3em]
+邮箱：1511246666@qq.com\\[0.3em]
+2026年8月
+\end{flushright}
+
+\endgroup
+
+% ============================================================
+% 正文：原 content.tex 已并入本主稿
+% ============================================================
+% --- BEGIN content.tex ---
+% ============================================================
+% 主体内容：数学未解决问题汇编
+% 来源：V. Maz'ya（2018）论文（75 个分析与 PDE 问题）
+%       Klee--Wagon《平面几何与数论中的新旧未解决问题》（数论部分）
+% 环境 problem 已在主文件定义（\newtheorem{problem}{问题}[section]）
+% ============================================================
+
+\chapter{分析与偏微分方程中的七十五个问题}
+
+\section*{关于作者：Vladimir G.~Maz'ya}
+
+Vladimir Gil'levich Maz'ya（1937 年至今），当代最杰出的数学家之一。
+
+\subsection*{生平与教育}
+
+Maz'ya 于 1937 年 12 月 31 日出生在列宁格勒（今圣彼得堡）的一个犹太家庭。他的童年正值二战最艰难的时期：父亲于 1941 年 12 月在前线阵亡，四位祖父母均在列宁格勒围困期间去世。Maz'ya 幸运地在围城期间撤离了列宁格勒。
+
+战后，Maz'ya 以金牌成绩中学毕业，多次在市级数学和物理奥赛中获奖。1955 年，他进入列宁格勒国立大学数学力学系。大学期间便展现出非凡才华——在一次传统奥林匹克竞赛中，他独立解出了所有大一和大二的问题，令评委惊叹不已。数学家 Gohberg 后来回忆，教授 S.~G.~Mikhlin 因此邀请这位天才青年到家中，成为其学术生涯的重要引路人。
+
+1960 年，Maz'ya 从列宁格勒大学毕业，随后于 1962 年在莫斯科大学获得副博士学位（Candidate degree，相当于 Ph.D.）。1965 年，他在列宁格勒国立大学获得科学博士学位（D.Sc.）。
+
+\subsection*{学术生涯}
+
+毕业后，Maz'ya 被任命为列宁格勒大学数学力学研究所初级研究员。1964 年晋升为高级研究员。1968 年起，他同时在列宁格勒船舶建造学院担任数学教授。1986 年，他被任命为苏联科学院列宁格勒工程研究所数理模型实验室主任。
+
+1990 年后，Maz'ya 移居瑞典，担任林雪平大学教授至今。他也曾在俄罗斯人民友谊大学任教。
+
+\subsection*{主要学术贡献}
+
+在超过 60 年的学术生涯中，Maz'ya 发表了 500多篇论文，撰写了 40余部专著，被誉为“我们这个时代最杰出的分析学家之一”和“享有世界声誉的杰出数学家”。他的主要贡献包括：
+
+\begin{enumerate}
+\item \textbf{Sobolev 空间与容度理论（1960 年代）}：发现了 Sobolev 不等式与等周/等容度不等式之间的深刻等价性，这一工作成为现代函数空间理论的基石之一。
+
+\item \textbf{对 Hilbert 第 19、20 问题的反例（1968 年）}：构造了与 Hilbert 两个著名问题相关的反例，对椭圆型方程正则性理论产生了深远影响。
+
+\item \textbf{求解多个著名难题}：
+\begin{itemize}
+\item 与 Yuri Burago 合作，解决了 Riesz 与 Sz\H{o}kefalvi-Nagy 于 1955 年提出的调和位势理论问题；
+\item 解决了 Vladimir Arnold 提出的斜导数边值问题；
+\item 解决了 Fritz John 关于浸没体中流体振荡问题（1950 年提出）；
+\item 与 Mikhail Shubin 解决了 Gelfand 提出的 Schr\"odinger 算子谱理论问题；
+\item 与 Victor Havin 解决了 Mergelyan 提出的调和逼近问题。
+\end{itemize}
+
+\item \textbf{其它开创性工作}：发展了容度理论、非线性位势理论、任意阶椭圆方程的渐近与定性理论、不适定问题理论、分段光滑边界区域边值问题理论；引入了“近似逼近”（Approximate Approximation）概念，为快速数值方法提供了全新途径。
+\end{enumerate}
+
+\subsection*{主要荣誉与奖项}
+
+\begin{itemize}
+\item 1962 年：列宁格勒数学会“青年数学家奖”（首位获奖者）
+\item 1990 年：德国罗斯托克大学荣誉博士
+\item 1999 年：洪堡研究奖
+\item 2001 年：爱丁堡皇家学会通讯会士
+\item 2002 年：瑞典皇家科学院院士
+\item 2003 年：法国科学院 Verdaguer 奖
+\item 2004 年：乌普萨拉皇家科学会 Celsius 金质奖章
+\item 2009 年：伦敦数学会高级 Whitehead 奖
+\item 2012 年：美国数学学会会士
+\item 2013 年：格鲁吉亚国家科学院外籍院士
+\end{itemize}
+
+\subsection*{总结}
+
+Vladimir Maz'ya 以其解决被公认为不可解的问题而著称。他的名字几乎与数学分析和偏微分方程领域中每一个重要分支都联系在一起。从 Sobolev 空间的奠基性工作到对多个世纪难题的攻克，从线性到非线性问题，从理论分析到数值方法，Maz'ya 的学术版图之广阔、贡献之深刻，在当代数学家中极为罕见。尽管他未曾获得菲尔兹奖，但他所获的众多国际顶级奖项和院士头衔，以及多个国家为他举办的学术会议（1993 年京都、1998 年罗斯托克、2008 年罗马和斯德哥尔摩、2013 年利物浦、2018 年罗马等），充分证明了他在国际数学界的崇高地位。
+
+\section*{引言}
+
+V.~Maz'ya 在 2018 年的论文中收集了如下问题，涵盖函数论、泛函分析、线性和非线性偏微分方程等领域。
+
+\section{基本记号}
+
+域 $\Omega$ 指 $\R^n$ 中的开连通集，边界 $\partial\Omega$。\\
+$B_r(x)$ 表示以 $x$ 为心、$r$ 为半径的开球，$v_n$ 为单位球体积。\\
+$\nabla_l u=\{D^\alpha u\}_{|\alpha|=l}$，$\nabla=\nabla_1$。\\
+$L^{l,p}(\Omega)$ 为满足 $\nabla_l u\in L^p(\Omega)$ 的分布空间，范数为
+\[
+\|\nabla_l u\|_{L^p(\Omega)}+\|u\|_{L^p(\omega)},
+\]
+其中 $\omega\Subset\Omega$ 且 $\dist(\partial\omega,\partial\Omega)>0$。
+
+\section{Sobolev 空间}
+
+\begin{problem}[分数周长的等周常数]
+设 $\alpha\in(0,1)$，定义分数周长
+\[
+P_\alpha(\Omega)=\int_\Omega\int_{\R^n\setminus\Omega}\frac{dx\,dy}{|x-y|^{n+\alpha}}.
+\]
+已知等周不等式
+\[
+P_\alpha(\Omega)\le C\,H_{n-1}(\partial\Omega)^{\frac{n-\alpha}{n-1}}
+\]
+中的最佳常数 $C$ 与泛函不等式中的常数相同。求 $C$ 的确切值。
+\end{problem}
+
+\begin{problem}[强容度不等式]
+设 $\capop(F,L^{l,p}(\Omega))$ 为相对容度。问：对哪些区域 $\Omega$ 成立
+\[
+\int_0^\infty \capop(\{x:|u(x)|\ge t\},L^{l,p}(\Omega))\,d(t^p)
+\le c\,\|u\|_{L^{l,p}(\Omega)}^p,\quad \forall u\in C^\infty(\Omega).
+\]
+给出 $\Omega$ 的充要条件或充分条件。
+\end{problem}
+
+\begin{problem}[任意区域的迹刻画]
+设 $\Omega$ 为任意区域。猜想：$\phi\in L^{1,p}(\Omega)$ 的迹当且仅当存在 $\rho\in C(\Omega)\cap L^p(\Omega)$ 使得对拟所有边界点 $x',x''$ 及连接它们的弧 $\gamma\subset\Omega$，
+\[
+|\phi(x')-\phi(x'')|\le \int_\gamma \rho(x)|dx|.
+\]
+验证此“极值长度”刻画。
+\end{problem}
+
+\begin{problem}[嵌入分布空间]
+设 $L_0^{l,p}(\Omega,\mu)$ 为 $C_0^\infty(\Omega)$ 在范数 $\|\nabla_l u\|_{L^p}+\|u\|_{L^p(\mu)}$ 下的完备化。给出 $\mu$ 使
+\[
+L_0^{l,p}(\Omega,\mu)\hookrightarrow [C_0^\infty(\Omega)]'
+\]
+成立的充要条件。
+\end{problem}
+
+\begin{problem}[Jordan 域中的逼近]
+Lewis 证明：若 $\Omega$ 为平面 Jordan 域，则 $C^\infty(\overline{\Omega})$ 在 $L^{1,p}(\Omega)$ 中稠密。问：对 $l>1$，$L^\infty(\Omega)\cap L^{l,p}(\Omega)$ 是否在 $L^{l,p}(\Omega)$ 中稠密？
+\end{problem}
+
+\begin{problem}[角域延拓的最小范数]
+设 $A_\alpha=\{z\in\C:0<\arg z<\alpha\}$，求从 $W^{1,2}(A_\alpha)$ 到 $W^{1,2}(\R^2)$ 的延拓算子的最小范数（已知对 $L^{1,2}$ 范数的结果为 $\max\{\sqrt{\alpha/(2\pi-\alpha)},\sqrt{(2\pi-\alpha)/\alpha}\}$）。
+\end{problem}
+
+\begin{problem}[迹不等式的最佳常数]
+设 $B_1\subset\R^n$，$F\subset\overline{B_1}$，对 $u\in C^{0,1}(\overline{B_1})$ 且 $u|_F=0$，已知
+\[
+\int_{\partial B_1}|u|^2\,d\omega \le \frac{c_n}{\capop(F)}\int_{B_1}|\nabla u|^2\,dx,
+\]
+其中 $c_n=2(n-1)n v_n$。求 $c_n$ 的最佳值。
+\end{problem}
+
+\begin{problem}[容度距离的 Hardy 不等式]
+定义容度距离
+\[
+d_\alpha(x)=\inf\{r>0:\capop(B_r(x)\setminus\Omega)\ge \alpha \capop(B_r)\}.
+\]
+证明对任意 $\Omega$，有
+\[
+\int_\Omega \frac{|u|^2}{d_\alpha(x)^2}\,dx \le C\int_\Omega |\nabla u|^2\,dx,\quad u\in C_0^\infty(\Omega).
+\]
+\end{problem}
+
+\begin{problem}[无散度场的不确定性原理]
+对 $\operatorname{div}\mathbf{u}=0$，求常数 $C$ 使
+\[
+\left(\int_{\R^n}|\mathbf{u}|^2\right)^2
+\le C\left(\int_{\R^n}|x|^2|\mathbf{u}|^2\right)\left(\int_{\R^n}|\nabla\mathbf{u}|^2\right)
+\]
+成立，并推广至 $L^p$ 情形。
+
+\textbf{\color{main}解决状态}：\textcolor{teal}{已解决}。2023 年发表的一篇论文明确解决了 Maz'ya 开放问题中关于无散度向量场（solenoidal）的 $L^2$ 版本不确定性原理（Maz'ya 原文问题 9）。
+\end{problem}
+
+\begin{problem}[各向异性 Riesz 位势的范数表示]
+对 $p\ne2$，寻找类似
+\[
+\|D^{\mathbf{l}}u\|_{L^p} = \left(\int |u(x+z)-u(x)|^2 \left(\sum |z_i|^{l_i}\right)^{-\delta} dz\right)^{1/2}
+\]
+的范数表示（其中 $\delta=2+\sum l_i^{-1}$）。
+\end{problem}
+
+\begin{problem}[二阶 Hardy 不等式的最佳常数]
+设 $p\ge1$，$\gamma\ne1-2/p$，求 $C(p,\gamma)$ 使
+\[
+\int_{\R^2}|\nabla\psi|^p |x|^{p(\gamma-1)}\,dx
+\le C(p,\gamma)\int_{\R^2}\left(\psi_{x_1x_1}^2+2\psi_{x_1x_2}^2+\psi_{x_2x_2}^2\right)^{p/2}|x|^{p\gamma}\,dx
+\]
+对 $\psi\in C_0^\infty(\R^2)$（若 $\gamma<1-2/p$ 则 $\nabla\psi(0)=0$）成立。
+\end{problem}
+
+\begin{problem}[非正测度的迹不等式]
+设 $\sigma$ 为 $\partial\Omega$ 上的实测度（可为分布），$n>p>1$。给出充要条件使
+\[
+\inf_{c\in\R}\int_{\partial\Omega}|u-c|^p\,d\sigma
+\le C\int_\Omega|\nabla u|^p\,dx,\quad \forall u\in C^\infty(\overline{\Omega}).
+\]
+\end{problem}
+
+\begin{problem}[交为 Banach 代数的区域]
+刻画区域 $\Omega$，使得 $L^{l,p}(\Omega)\cap L^\infty(\Omega)$ 在逐点乘法下成为 Banach 代数。
+\end{problem}
+
+\section{积分算子}
+
+\begin{problem}[可化为一维的多维积分方程]
+发展积分方程
+\[
+\lambda u(x)-\int_\Omega \frac{u(y)}{\phi(x)-\psi(y)}\,dy=f(x)
+\]
+的可解性理论（利用余面积公式可化为一维）。
+\end{problem}
+
+\begin{problem}[振荡奇异积分算子的 $L^p$ 估计]
+设算子 $A$ 的符号为 $\omega\mapsto e^{i\lambda\phi(\omega)}$，$\phi$ 光滑。证明或否定
+\[
+\|A\|_{L^p\to L^p}\le c|\lambda|^{(n-1)|1/2-1/p|},\quad 1<p<\infty.
+\]
+\end{problem}
+
+\begin{problem}[调和双层位势的 Fredholm 半径]
+对 $C(\partial\mathcal{D})$ 上的调和双层位势，给出其 Fredholm 半径的几何表示。
+\end{problem}
+
+\begin{problem}[尖点区域的边界积分方程]
+发展多维区域（带内尖和外尖）的位势理论边界积分方程。
+\end{problem}
+
+\begin{problem}[边界积分方程中的最小正则性]
+在尽可能少的边界正则性假设下，在 Sobolev 空间 $L^{l,p}(\partial\Omega)$ 中建立经典边界积分方程的可解性。
+\end{problem}
+
+\begin{problem}[近接触粒子的渐近]
+以粒子间距为小参数，求满足边界积分方程的调和、弹性和水动力学位势密度的渐近表示。
+\end{problem}
+
+\begin{problem}[非经典极大算子的有界性]
+是否存在 Banach 空间 $B$，使得尖锐极大算子 $M^\sharp$ 与 $M^\diamond$ 一个有界而另一个无界？
+\end{problem}
+
+\begin{problem}[Fourier $p$-容度和位势]
+对紧集 $K$，定义 Fourier $p$-容度
+\[
+\inf\{\|\mathcal{F}u\|_{L^p}:u\in C_0^\infty,\ u\ge1\ \text{在 }K\text{ 上}\}.
+\]
+给出其几何上下估计，并发展 Fourier $p$-位势理论。
+\end{problem}
+
+\section{线性椭圆算子}
+
+\begin{problem}[可积 Laplacian 的积分不等式]
+证明或推广：对所有 $u\in C_0^\infty(\R^n)$，
+\[
+\left|\int_{\R^n}\Phi(\nabla u)\,dx\right|^{\frac{n-1}{n}}
+\le C\int_{\R^n}|\Delta u|\,dx
+\]
+成立当且仅当 $\int_{\partial B_1}\Phi(x)\,d\omega_x=0$（$\Phi$ 正齐次 $n/(n-1)$）。
+\end{problem}
+
+\begin{problem}[边界点的 Hölder 正则性与算子的无关性]
+设 $O\in\partial\Omega$ 为关于一致椭圆算子 $L=\div(A\nabla)$ 的 Hölder 正则点。证明或否定此性质不依赖于 $L$。
+\end{problem}
+
+\begin{problem}[Laplace Cauchy 问题的唯一性]
+设 $u$ 在 $\R_+^{n+1}$ 调和，Dirichlet 数据在原点无限阶为零，且法向导数满足 $|\partial_t u(p)|\le h(|p|)$（$h\downarrow0$）。给出 $h$ 使 $u\equiv0$ 的充要条件；并推广到一般光滑域和二阶椭圆算子。
+\end{problem}
+
+\begin{problem}[复系数 De Giorgi--Nash 定理]
+对 $n=3,4$，证明或否定一致椭圆方程（复系数）的弱解局部 Hölder 连续。
+\end{problem}
+
+\begin{problem}[Hölder 图区域上的边值问题]
+将 Lipschitz 图区域上的边值问题理论推广到 Hölder 图区域。
+\end{problem}
+
+\begin{problem}[平面 Jordan 区域中的高阶方程]
+对任意有界 Jordan 区域 $\Omega\subset\R^2$，证明强椭圆算子 $L_{2m}(D)$ 的 Dirichlet 问题变分解在 $\overline{\Omega}$ 上连续且满足与 $\Omega$ 无关的先验估计。
+\end{problem}
+
+\begin{problem}[立方体容度位势的 Hölder 指数]
+描述 $n$ 维单位立方体调和容度位势的 Hölder 指数 $\alpha(n)$ 当 $n\to\infty$ 时的渐近。
+\end{problem}
+
+\begin{problem}[弱 Lipschitz 区域上的椭圆方程]
+已知 Lipschitz 图区域的椭圆方程结果是否对任意弱 Lipschitz 区域成立？
+\end{problem}
+
+\begin{problem}[加权 Laplacian 的自伴性]
+设 $\rho>0$，$L^2(\rho)$ 加权空间。问：算子 $\rho^{-1}\Delta$ 自伴的充分必要条件是什么？已知必要条件 $\int_{\R^n\setminus F}\rho=\infty$ 对所有有限调和容度的闭集 $F$ 成立，但可能不充分。
+\end{problem}
+
+\begin{problem}[平面 $C^1$ 区域的 Dirichlet Laplacian 延拓]
+将关于平面 $C^1$ 区域中 Laplacian 闭包、Friedrichs 延拓等自伴性及指标的结果推广到一般椭圆算子和高维情形。
+\end{problem}
+
+\begin{problem}[多调和 Green 函数的点态上界]
+设 $G_m$ 为 $\Delta^m$ 的 Green 函数（零 Dirichlet 条件），$n>2m$。证明或否定
+\[
+|G_m(x,y)|\le \frac{c(m,n)}{|x-y|^{n-2m}},\quad x,y\in\Omega,
+\]
+其中常数与 $\Omega$ 无关。
+
+\textbf{\color{main}解决状态}：\textcolor{orange}{部分解决}。2023 年的一篇会议论文为任意半径的球体这一特殊情形提供了该点态估计的简洁证明；另有一篇 2023 年硕士论文声称其主要贡献是“部分解决”此问题（Maz'ya 原文问题 32）。
+\end{problem}
+
+\begin{problem}[任意区域中多调和方程解的有界性]
+设 $n\ge 2m+3$（或 $m=2,n\ge8$），证明 $\Delta^m u=f$（$f\in C_0^\infty$）的零 Dirichlet 变分解属于 $L^\infty$。
+\end{problem}
+
+\begin{problem}[多调和容度位势的上界]
+对 $m$-调和容度位势 $U_F$，在更高维度证明 $0<U_F(x)<2$，并问常数 $2$ 是否最佳。
+\end{problem}
+
+\begin{problem}[多调和容度的次可加性]
+证明或否定 $\capop_m$ 是上次可加的。
+\end{problem}
+
+\begin{problem}[调和函数法向导数的 Hopf 型判据]
+设边界在原点附近为 Lipschitz 图 $x_n=\phi(x')$，且 $\omega(r)=\sup_{|x'|<r}|\nabla\phi|$ 满足 $\int_0^\delta \omega^2/r\,dr<\infty$。证明：若调和函数在原点取最小值，则其内法向导数为正，当且仅当 $\int_{|\xi|<\delta}\phi(\xi)\,d\xi/|\xi|^n<\infty$。
+\end{problem}
+
+\begin{problem}[扰动多调和算子的本质谱]
+设 $L=(-\Delta)^m+q(x)$，$q\ge0$，$2m\le n$。证明：要么 $L$ 的本质谱为 $[0,\infty)$，要么 $0$ 不属于谱。
+\end{problem}
+
+\begin{problem}[含低阶项 Green 函数的奇性]
+给出系数 $b_i,c$ 的条件，使 $Lu+b_i\partial_i u+cu$ 的 Green 函数仍等价于 $|x-y|^{2-n}$。
+\end{problem}
+
+\begin{problem}[一般退化斜导数问题]
+描述解在向量场 $l$ 的切触点附近的渐近行为，特别是进入/退出点；并获得强解的正则性。
+\end{problem}
+
+\begin{problem}[斜导数问题的矩阵推广]
+对向量值函数和矩阵系数，发展非椭圆情形下的可解性理论。
+\end{problem}
+
+\begin{problem}[内尖点区域的加权估计]
+对 $n\le 2m+1$，获得 $2m$ 阶椭圆方程 Dirichlet 问题解的二阶导数的双边加权估计。
+\end{problem}
+
+\begin{problem}[任意区域中 Lamé 系统的乘性不等式]
+设 $\mathcal{L}u=-\Delta u-\alpha\nabla\div u$，$1<q<3$，$p=q/(q-1)$。证明或否定对任意 $\alpha>-1$ 有
+\[
+\|u\|_{L^\infty(\Omega)}\le C\|\mathcal{L}u\|_{L^p}^{1/2}\|\nabla u\|_{L^q}^{1/2},\quad u\in C_0^\infty(\Omega).
+\]
+\end{problem}
+
+\begin{problem}[Lamé 算子的 $L^p$-耗散性]
+对二维情形已知充要条件（涉及 $\nu$）。问三维情形下同一条件是否充分？
+\end{problem}
+
+\begin{problem}[非 Lipschitz 锥顶点处 Lamé 系统的最大值原理]
+对 $\nu>1/2$，证明广义最大值原理 $\|u\|_{C(\overline{\Omega})}\le C\|g\|_{C(\partial\Omega)}$。
+\end{problem}
+
+\begin{problem}[拉力问题位移向量的有界性]
+对非 Lipschitz 锥顶点的三维区域，证明 Neumann 问题（线性弹性）解 $u\in L^\infty(\Omega)$。
+\end{problem}
+
+\begin{problem}[Martin 拓扑与 Euclid 拓扑的比较]
+若 $\partial\Omega$ 局部为 Lipschitz 图，证明 Martin 拓扑与 Euclid 拓扑在边界上一致。
+\end{problem}
+
+\section{非线性椭圆算子}
+
+\begin{problem}[高阶非线性方程的锥奇性]
+对高阶非线性方程 $\sum_{|\alpha|\le m}\partial^\alpha(a_\alpha(\nabla_m u))=0$（$a_\alpha$ 正齐次），求类似 $u\sim C|x|^\lambda\psi(x/|x|)$ 的渐近。
+\end{problem}
+
+\begin{problem}[无穷 Dirichlet 数据的非线性问题]
+设 $Q(x,\xi)>0$ 关于 $\xi$ 为 $p$ 次齐次。证明存在唯一 $\lambda>0$ 使
+\[
+\Delta_p u+Q(x,\nabla u)+\lambda=0,\quad u|_{\partial\Omega}=-\infty
+\]
+在相差常数下可解。
+\end{problem}
+
+\begin{problem}[Riccati 方程 Neumann 问题解的奇性]
+在二次型不一定正定时，描述
+\[
+\Delta u+a u_x^2+2b u_xu_y+c u_y^2=0,\quad \partial_n u|_{\partial\Omega}=0
+\]
+解的渐近行为。
+\end{problem}
+
+\begin{problem}[奇异 Dirichlet 问题的正解]
+对 $\Delta u-\lambda u^k=0$，在角点区域中研究正解（在 $\partial\Omega\setminus\{O\}$ 为零）的存在性、唯一性和正则性。
+\end{problem}
+
+\begin{problem}[锥中正的 $p$-调和函数]
+证明锥中正的 $p$-调和函数（边界为零）必为 $C|x|^\lambda\psi(x/|x|)$。
+
+\textbf{\color{main}解决状态}：\textcolor{teal}{已解决}。根据 zbMath 对 Maz'ya 论文的官方评审，该问题已由 M.~Fraas 与 Y.~Pinchover 于 2011 年发表的论文肯定性地解决（Maz'ya 原文问题 51）。
+\end{problem}
+
+\begin{problem}[$p$-Laplace 方程的 Phragmén--Lindelöf 原理]
+证明：若能量积分发散，则
+\[
+\|u\|_{L^p(B_\delta\setminus B_r)}
+\ge \frac{c(\delta)}{r^{(n-p)/(p-1)}}\exp\left(c\int_r^\delta \frac{\capop_p(B_\rho\setminus\Omega)}{\capop_p(B_\rho)}\frac{d\rho}{\rho}\right).
+\]
+\end{problem}
+
+\begin{problem}[非线性椭圆系统的孤立奇性]
+某非线性椭圆系统的解 $(\cos\log r,\sin\log r)$（原论文编号 (6.7)）是否为其在原点唯一的孤立奇点类型？
+\end{problem}
+
+\begin{problem}[Riccati 方程的 Poisson 型解]
+设 $\Delta u+\alpha u_x^2+\beta u_y^2=0$，$u|_{\partial\Omega\setminus\{O\}}=0$。证明要么 $u\equiv0$，要么 $u$ 有对数奇性且依赖于任意常数。
+\end{problem}
+
+\section{抛物、双曲和一般算子}
+
+\begin{problem}[半线性抛物方程解在无穷远的行为]
+对 $\partial_t u-\Delta u=\nabla u\,A(x)\nabla u$（$A$ 正定），证明解要么指数衰减，要么在离边界正距离处表现为 $t$。若 $A$ 非正定，情况如何？
+\end{problem}
+
+\begin{problem}[热方程相关的测度不等式]
+对柱体 $\Omega\times(0,T)$，刻画测度 $\mu$ 使
+\[
+\int u^2\,d\mu \le C\left(\int |\nabla_x u|^2 + \sup_t\int u^2(\cdot,t)\right)
+\]
+成立，并推广到含 $\|\partial_t u\|_{L^{-1,2}}$ 的版本。
+\end{problem}
+
+\begin{problem}[波动算子极大域的迹空间]
+对 $\square=\partial_t^2-\Delta_x$，描述其在 $L^2(\Omega)$ 中极大算子定义域函数的边界迹（已知半空间情形为 $B^{1/2,2}$）。
+\end{problem}
+
+\begin{problem}[非线性双曲算子的特征问题]
+将线性情形下初始曲面具有特征点时的适定性结果推广到非线性双曲算子。
+\end{problem}
+
+\begin{problem}[含 $t$ 依赖系数的极大算子迹]
+设 $P$ 为 $t$ 的一阶微分算子且系数依赖 $t$，描述 $P_{\max}$ 定义域函数在 $t=0$ 上的迹。
+\end{problem}
+
+\begin{problem}[微分算子在 Sobolev 对偶中的刻画]
+对算子 $u\mapsto a(x)\partial_n u:W^{2,2}(\R^n)\to L^2$，给出 $a$ 使有界成立的充要条件（已知若 $a$ 与 $x_n$ 无关，判据为 $\sup r^{3-n}\int_{|x'-y'|<r}a(x')dx'<\infty$）。
+\end{problem}
+
+\begin{problem}[常系数算子 $L^p$ 适定性]
+Hörmander 证明了对有界域和常系数算子，有 $\|u\|_{L^2}\le C\|L(D)u\|_{L^2}$。问对 $L^p$ 是否成立？
+\end{problem}
+
+\begin{problem}[无界区域的 $L^p$ 适定性]
+刻画区域 $\Omega$，使 $\|u\|_{L^p(\Omega)}\le C\|L(D)u\|_{L^p(\Omega)}$ 对 $u\in C_0^\infty(\Omega)$ 成立（对特定算子如 $\Delta-1,\Delta,\square,\partial_t-\Delta$ 给出判据）。
+\end{problem}
+
+\section{定常 Stokes 和 Navier--Stokes}
+
+\begin{problem}[$n$ 维 Dirichlet--Stokes 的 Hölder 正则性]
+设 $\Omega$ 为 $n$ 维多面体，边界数据 $g\in C^{0,\alpha}$，证明变分解 $v\in C^{0,\beta}(\overline{\Omega})$。
+\end{problem}
+
+\begin{problem}[凸区域中流体力学解的可微性]
+将二维凸区域中 Stokes 和 Navier--Stokes 系统解的 Lipschitz 正则性（$f\in L^q,q>2$）推广至三维（$q>3$）。
+\end{problem}
+
+\begin{problem}[任意三维区域中 Stokes 解的有界性]
+证明任意有界三维区域中 Stokes 系统 Dirichlet 问题的变分解有界。
+\end{problem}
+
+\begin{problem}[Dirichlet--Stokes 预解式的 $L^p$ 估计]
+（1）对凸区域证明 $\|R_\lambda\|_{L^p\to L^p}\le c/|\lambda|$；\\
+（2）对具有凹二面角（开口 $\alpha>\pi$）的区域，证明该估计在 $|1/p-1/2|<\pi/(2\alpha)$ 时成立。
+\end{problem}
+
+\begin{problem}[Navier--Stokes 定常解的非唯一性]
+对小粘性大数据，构造 Dirichlet 问题多解的例子。
+\end{problem}
+
+\section{表面波理论}
+
+\begin{problem}[Neumann--Kelvin 问题的 Fredholm 性]
+验证：若在部分水线 $L$ 上（外法线与 $x$ 轴夹角不大于 $\pi/2$）补充 $\partial u/\partial x$ 的值，则问题变为 Fredholm。
+\end{problem}
+
+\begin{problem}[二维浸没圆柱体的 Kelvin--Neumann 问题]
+对一般区域和所有 $\nu$，证明唯一可解性。
+\end{problem}
+
+\begin{problem}[浸没体水波问题的反例]
+构造连通区域，表明为保证可解性，对区域的某些限制是必要的。
+\end{problem}
+
+\begin{problem}[无散度向量场的 Sharp Hardy--Leray 不等式]
+对一般（非轴对称）无散度场，求相应不等式（原论文编号 (9.5)）中的最佳常数。
+\end{problem}
+
+\section{杂项}
+
+\begin{problem}[修正 Riemann zeta 函数的亚纯延拓]
+研究算子 $d/dt+A$（$A$ 为单位圆上的积分算子）的基本解，它关联到 $f(z)=\sum_{n\ge1}\exp(-z\sum_{k\le n}1/k)$，证明其可亚纯延拓并研究性质。
+
+\textbf{\color{main}解决状态}：\textcolor{gray}{状态不明}。该问题在 MathOverflow 等数学社区上引起过讨论，表明其受到关注，但尚未找到已被解决的明确证据（Maz'ya 原文问题 72）。
+\end{problem}
+
+\begin{problem}[有限 Dirichlet 积分解析函数的唯一性判据]
+设 $f$ 在单位圆盘解析，$\int |f'|^p<\infty$，在集合 $E\subset\partial U$ 上径向趋于 $0$。证明条件
+\[
+\sum_{\delta\in\Delta}|\delta|\log\frac{|\delta|}{c(\delta)}=-\infty
+\]
+（其中 $\Delta$ 为 $E$ 的覆盖弧族）是 $f\equiv0$ 的充分条件。
+\end{problem}
+
+\begin{problem}[混合迭代方法的推广]
+将求解椭圆边值问题的混合迭代方法推广到传输问题和多结构问题，并给出收敛性分析。
+\end{problem}
+
+\begin{problem}[多结构的渐近优化]
+建立由不同维数区域组成的多结构（体、杆、板）的优化问题数学框架，并研究可解性。
+\end{problem}
+
+\chapter{数论中的若干未解决问题}
+
+（选自 Klee \& Wagon 的《平面几何与数论中的新旧未解决问题》）
+
+\begin{problem}[Euler 猜想的高次推广]
+是否存在五个六次幂之和等于另一六次幂？
+\end{problem}
+
+\begin{problem}[完美长方体]
+是否存在整数边长 $x,y,z$，使得面对角线和体对角线 $\sqrt{x^2+y^2}$，$\sqrt{x^2+z^2}$，$\sqrt{y^2+z^2}$，$\sqrt{x^2+y^2+z^2}$ 全为整数？
+\end{problem}
+
+\begin{problem}[奇分母单位分数的贪心算法]
+对奇数分母 $q$，贪心算法（每次取最小奇数分母使部分和小于目标）是否总在有限步停止？
+\end{problem}
+
+\begin{problem}[奇完全数与偶完全数的无穷性]
+（1）是否存在奇完全数？（2）是否存在无穷多个偶完全数？
+\end{problem}
+
+\begin{problem}[Riemann 假设的等价形式]
+是否可找到常数 $C$，使得对所有 $x$，
+\[
+\left|\pi(x)-\int_0^x \frac{dt}{\log t}\right| \le C\sqrt{x}\log x
+\]
+成立？
+（这是 Riemann 假设的一个常见形式。）
+\end{problem}
+
+\begin{problem}[整数分解的多项式时间算法]
+是否存在分解 $N$ 为素数因子的多项式时间算法（步数 $\le C(\log N)^k$）？
+\end{problem}
+
+\begin{problem}[Collatz 猜想]
+是否存在正整数使 $3n+1$ 迭代过程永远不回到 $1$？
+\end{problem}
+
+\begin{problem}[Hilbert 第十问题的有理数版本]
+是否存在算法判定整系数多项式方程是否有有理数解？
+（此问题包含 Fermat 大定理等。）
+\end{problem}
+
+\begin{problem}[$\pi$ 小数展开的均匀性]
+是否 $\pi$ 的小数展开中每个数字（或给定数字串）出现的频率相同？例如，$7$ 的出现频率是否为 $10\%$？
+\end{problem}
+
+\begin{problem}[$\pi/e$，$\pi+e$，$\pi e$ 的有理性]
+$\pi/e$ 是否为有理数？$\pi+e$ 或 $\pi e$ 呢？
+\end{problem}
+
+\begin{problem}[$\sqrt2$ 的快速算法]
+是否存在算法计算 $\sqrt2$ 的前 $n$ 位，工作量与 $n$ 成正比？
+\end{problem}
+
+\begin{problem}[奇数 $\zeta$ 值的无理性]
+对 $k=3$ 已知 $\zeta(3)$ 无理。问 $\zeta(5)$ 是否无理？更一般地，$\zeta(2m+1)$ 是否无理？
+\end{problem}
+% --- END content.tex ---
+
+% ============================================================
+% 附录：涟水中专第三次月考修订版试卷（放文档最后）
+% ============================================================
+% --- BEGIN content_exam.tex ---
+% ============================================================
+% 附录：涟水中等专业学校 2023-2024 学年度第二学期第三次月考试卷
+% 《数学》试卷（修订版）
+% 本文被主文件在末尾通过 \input 引入，复用主文件的环境与宏
+% ============================================================
+\chapter*{涟水中等专业学校 2023—2024 学年度第二学期第三次月考试卷}
+\markboth{数学试卷（第三次月考·修订版）}{}
+
+\begin{center}
+{\Large \textbf{《数学》试卷（修订版）}}\\[0.5em]
+{\large （时间：80 分钟 \quad 满分：120 分）}
+\end{center}
+
+\vspace{1em}
+
+\section*{一、填空题（共 8 小题，每题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 不能表示为两个素数之和的、大于 $2$ 的最小偶数为\underline{\hspace{3cm}}。
+
+\item \textbf{最小}的不能表示为 $n^2+1$（$n\in\Z^+$）形式的素数为\underline{\hspace{3cm}}。\\
+（注：此处取“最小”，否则问题依赖于未证明的 Landau 猜想。）
+
+\item 在平面上任给 $n$（$n\ge2$）个点 $A_1,A_2,\dots,A_n$，其中任意两点间的距离不超过 $1$，则
+\[
+\max\min_{1\le i<j\le n}A_iA_j=\underline{\hspace{3cm}}.
+\]
+
+\item 若关于 $x,y,z$ 的方程
+\[
+\frac1n=\frac1x+\frac1y+\frac1z
+\]
+无正整数解，则正整数 $n$ 的最小值为\underline{\hspace{3cm}}。\\
+（注：此处为完整方程。）
+
+\item 记
+\[
+\sigma(n)=\sum_{d\mid n}d,
+\]
+则满足 $\sigma(n)=2n$ 的最小奇数为\underline{\hspace{3cm}}。
+
+\item 已知 $f(x)\in\Z[x]$，且对\textbf{所有}正整数 $n$，均有
+\[
+f(e+n)=0,
+\]
+则 $\deg f(x)=$\underline{\hspace{3cm}}。\\
+（注：此处要求对所有正整数 $n$ 成立。）
+
+\item 记 $p_n$ 表示从小到大第 $n$ 个素数，则所有满足
+\[
+p_{n+1}-p_n=2
+\]
+的正整数 $n$ 的和为\underline{\hspace{3cm}}。
+
+\item 给定正整数 $m$，若平面上任意 $n$ 个点中必有 $m$ 个点构成一个凸 $m$ 边形的 $m$ 个顶点，则 $n$ 的最小值（记为 $N(m)$）为\underline{\hspace{3cm}}。
+\end{enumerate}
+
+\section*{二、解答题（共 3 小题）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item（本题 16 分）证明：
+\[
+\int_0^1\left(\sum_{k=1}^n e^{2\pi ikx}\right)^2\left(\sum_{k=1}^n e^{-2\pi ikx}\right)dx=0.
+\]
+
+\item（本题 20 分）对任意正整数 $n$，定义
+\[
+f(n)=
+\begin{cases}
+3n+1, & \text{当 } n \text{ 为奇数},\\
+\frac{n}{2}, & \text{当 } n \text{ 为偶数}.
+\end{cases}
+\]
+对任意给定的正整数 $n$，试求最小的正整数 $k$，使得 $f^{(k)}(n)=1$。
+
+\item（本题 20 分）记
+\[
+\zeta(s)=\sum_{n=1}^\infty\frac1{n^s}\quad(s\in\C),
+\]
+证明：$\zeta(s)$ 的\textbf{非平凡}零点都有实部\textbf{$\frac12$}。\\
+（注：此处讨论的是非平凡零点，实部取 $\frac12$。）
+\end{enumerate}
+
+\newpage
+\section*{附：各题数学背景与参考文献}
+
+\subsection*{第 1 题 —— 哥德巴赫猜想（Goldbach's Conjecture）}
+\begin{itemize}
+\item \textbf{数学本质}：每个大于 $2$ 的偶数均可表示为两个素数之和。若猜想成立，则不存在这样的偶数；若猜想不成立，则存在一个最小反例。
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{未解决}}（验证至 $4\times10^{18}$ 均成立）。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Vinogradov, I.~M. (1937). \textit{Representation of an odd number as a sum of three primes}.
+\item Chen, J.~R. (1973). \textit{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}.
+\item Helfgott, H.~A. (2013). \textit{The ternary Goldbach conjecture}（三元情形已证明）.
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 2 题 —— 最小不能表示为 $n^2+1$ 的素数}
+\begin{itemize}
+\item \textbf{数学本质}：逐一检验：$2=1^2+1$，$3$ 不能，$5=2^2+1$，故最小为 $3$。
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{已解决}}（答案为 $3$，属于初等检查）。
+\item \textbf{参考文献}：无需专门文献，属基本数论练习。
+\end{itemize}
+
+\subsection*{第 3 题 —— 平面最大最小距离问题（Tammes 问题变体）}
+\begin{itemize}
+\item \textbf{数学本质}：在直径不超过 $1$ 的平面点集中，最大化最小两点距离，等价于在半径为 $1/2$ 的圆内放置 $n$ 个点使最小距离最大。
+\item \textbf{当前状态}：对 $n=3,4,5$ 有精确值；对一般 $n$ \textcolor{teal}{\textbf{未完全解决}}，属离散几何与球面编码难题。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Tammes, P.~M.~L. (1930). \textit{On the origin of the crystal structure of a regular arrangement of spheres}.
+\item Fejes T\'oth, L. (1953). \textit{Lagerungen in der Ebene, auf der Kugel und im Raum}.
+\item Erd\H{o}s, P. \& Moser, L. (1959). \textit{On the representation of directed graphs as unions of orderings}.
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 4 题 —— 埃及分数方程 $\frac1n=\frac1x+\frac1y+\frac1z$}
+\begin{itemize}
+\item \textbf{数学本质}：对任意正整数 $n$，取 $x=y=z=3n$，则 $\frac1{3n}+\frac1{3n}+\frac1{3n}=\frac1n$。因此\textbf{对所有 $n$ 均有正整数解}，故“无正整数解”的 $n$ 不存在。
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{已解决}}（属于平凡构造），并非未解决问题。
+\item \textbf{参考文献}：埃及分数基础理论（Fibonacci, 1202；现代数论教材第一章）。
+\end{itemize}
+
+\subsection*{第 5 题 —— 奇完全数问题（Odd Perfect Number Problem）}
+\begin{itemize}
+\item \textbf{数学本质}：是否存在奇数 $n$ 使得所有正因子之和 $\sigma(n)=2n$？
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{未解决}}。已知若存在必大于 $10^{1500}$，且满足诸多严格条件。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Euler, L. \textit{De numeris amicibilibus}.
+\item Touchard, J. (1953). \textit{On prime numbers and perfect numbers}.
+\item Ochem, P. \& Rao, M. (2012). \textit{Odd perfect numbers are greater than $10^{1500}$}.
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 6 题 —— 整系数多项式与超越数 $e+n$}
+\begin{itemize}
+\item \textbf{数学本质}：若 $f\in\Z[x]$ 且对所有正整数 $n$ 有 $f(e+n)=0$，则 $f$ 有无限多个零点，只能为零多项式，因此次数无定义（或记为 $-\infty$）。若只对某个固定 $n$，则因 $e+n$ 为超越数，不可能为非零整系数多项式的根。
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{题目本身为逻辑陷阱，非标准数学问题}}（答案为：不存在非零多项式，次数未定义）。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Hermite, C. (1873). \textit{Sur la fonction exponentielle}（$e$ 的超越性证明）.
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 7 题 —— 孪生素数猜想（Twin Prime Conjecture）}
+\begin{itemize}
+\item \textbf{数学本质}：是否存在无穷多个素数 $p$ 使得 $p+2$ 也是素数？若无穷多，则和为发散；若有限，则和为某个未知有限整数。
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{未解决}}。张益唐（2013）证明存在无穷多对差值小于 $7000$ 万的素数对，后改进至 $246$，但尚未降至 $2$。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Landau, E. (1912). \textit{\"Uber einige ungel\"oste Probleme der elementaren Zahlentheorie}.
+\item Zhang, Y. (2014). \textit{Bounded gaps between primes}. Annals of Mathematics.
+\item Maynard, J. (2015). \textit{Small gaps between primes}. Annals of Mathematics.
+\item Polymath 8 project (2014).
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 8 题 —— Erd\H{o}s--Szekeres 问题（幸福结局问题）}
+\begin{itemize}
+\item \textbf{数学本质}：求最小整数 $N(m)$，使任意 $N(m)$ 个点（无三点共线）中必含凸 $m$ 边形顶点。
+\item \textbf{当前状态}：$N(3)=3,\ N(4)=5,\ N(5)=9,\ N(6)=17$ 已知；对一般 $m\ge7$ \textcolor{teal}{\textbf{未完全解决}}。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Erd\H{o}s, P. \& Szekeres, G. (1935). \textit{A combinatorial problem in geometry}. Compositio Mathematica.
+\item Szekeres, G. \& Peters, L. (2006). \textit{Computer solution to the 17-point Erd\H{o}s--Szekeres problem}.
+\item Balko, M. \& Valtr, P. (2017). \textit{On the Erd\H{o}s--Szekeres conjecture}.
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 9 题 —— 三角多项式积分}
+\begin{itemize}
+\item \textbf{数学本质}：利用傅里叶正交性 $\int_0^1 e^{2\pi i(a-b)x}dx=\delta_{a,b}$，展开后所有项抵消或仅常数项贡献，结果为 $0$。
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{已解决}}（标准计算题）。
+\item \textbf{参考文献}：任何数学分析/傅里叶级数教材（如 Stein \& Shakarchi \textit{Fourier Analysis}）。
+\end{itemize}
+
+\subsection*{第 10 题 —— Collatz 猜想（$3n+1$ 问题）}
+\begin{itemize}
+\item \textbf{数学本质}：对任意正整数，迭代 $n\to 3n+1$（奇）或 $n\to n/2$（偶），是否最终到达 $1$？
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{未解决}}。验证至 $2^{68}$ 均成立，陶哲轩（2019）证明“几乎所有”轨道有界，但全称命题未证。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Collatz, L. (1937). 原始提出。
+\item Lagarias, J.~C. (1985, 2010). \textit{The $3x+1$ problem and its generalizations}.
+\item Tao, T. (2019). \textit{Almost all orbits of the Collatz map attain almost bounded values}. arXiv.
+\end{itemize}
+\end{itemize}
+
+\subsection*{第 11 题 —— 黎曼猜想（Riemann Hypothesis）}
+\begin{itemize}
+\item \textbf{数学本质}：黎曼 zeta 函数的所有非平凡零点是否都位于直线 $\Re(s)=1/2$ 上？
+\item \textbf{当前状态}：\textcolor{teal}{\textbf{未解决}}（克雷数学研究所七大千禧年难题之一）。
+\item \textbf{参考文献}：
+\begin{itemize}
+\item Riemann, B. (1859). \textit{\"Uber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse}.
+\item Hardy, G.~H. (1914). \textit{Sur les z\'eros de la fonction $\zeta(s)$ de Riemann}.
+\item Titchmarsh, E.~C. (1986). \textit{The Theory of the Riemann Zeta Function}.
+\item Bombieri, E. (2000). \textit{The Riemann Hypothesis}. Clay Mathematics Institute.
+\end{itemize}
+\end{itemize}
+
+\vspace{1em}
+\noindent\textbf{全卷最终状态汇总}：
+\begin{itemize}
+\item \textcolor{red}{\textbf{世界级未解难题}}：第 1、5、7、10、11 题（共 5 题）。
+\item \textcolor{orange}{\textbf{一般情形未解 / 部分已知}}：第 3、8 题（共 2 题）。
+\item \textcolor{teal}{\textbf{已解决}}（含修正后平凡构造、逻辑陷阱或常规计算）：第 2、4、6、9 题（共 4 题）。
+\end{itemize}
+% --- END content_exam.tex ---
+
+% ============================================================
+% 参考文献（按需）
+% ============================================================
+
+\end{document}

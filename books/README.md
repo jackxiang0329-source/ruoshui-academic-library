@@ -1,0 +1,11 @@
+# 习题集与讲义
+
+| 项目 | 阅读与维护 |
+| --- | --- |
+| 周民强《数学分析习题演练》（第 2 版） | [第一册](exercise-drills/vol1/main.tex) · [第二册](exercise-drills/vol2/main.tex) · [第三册](exercise-drills/vol3/main.tex) · [进度](exercise-drills/PROGRESS.md) · [勘误](exercise-drills/ERRATA.md) |
+| 谢惠民等《数学分析习题课讲义》（第 2 版） | [上册](lecture-notes/upper/main.tex) · [下册](lecture-notes/lower/main.tex) · [进度](lecture-notes/PROGRESS.md) · [勘误](lecture-notes/ERRATA.md) |
+| 《数学分析习题集：中高难度1000例》 | [LaTeX](advanced-analysis-1000/main.tex) · [PDF](advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) · [编译说明](advanced-analysis-1000/README.md) |
+
+《习题演练》三册分别编译，题号沿用原书。《习题课讲义》保留原小节、题号和页码。两套书共用 [封面与排版素材](common/)。
+
+从仓库根目录执行 [编译命令](../docs/build.md#习题集与讲义)。
