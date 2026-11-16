@@ -32,3 +32,8 @@ atlas-complex:
 problem-solving-guide:
 	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
 		-outdir=build/$@ books/problem-solving-guide/main.tex
+
+.PHONY: problem-solving-essence
+problem-solving-essence:
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=build/$@ books/problem-solving-essence/main.tex
