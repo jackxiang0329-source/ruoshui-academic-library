@@ -811,6 +811,73 @@ $S_n$ 为奇多项式，且在 $[-1,1]$ 上 $|S_n|\le1$。在 $\delta\le x\le1$�
 给定 $\varepsilon>0$，由 Riemann 判据选分割，使上下和之差小于 $\varepsilon$。各小区间上选一个介于上下界的常数，得到有限阶梯函数 $g$，满足 $\int_a^b|f-g|<\varepsilon$。换掉 $f$ 所生的积分误差对所有 $p$ 均小于 $\varepsilon$。对每个小区间，正弦或余弦在其上的积分绝对值至多 $2/p$；乘各段的有限常数再求有限和，故 $g$ 的积分趋零。于是两个积分的绝对值上极限都不超过任意的 $\varepsilon$，结论成立。
 \end{lecturesolution}
 
+\lecturesection{16.3 正线性逼近与核的定量估计}
+
+\begin{lectureproblem}{16.3.2 注 2 的 Korovkin 方法}{125}{136}
+补出原书提到的函数论方法。设 $L_n:C[0,1]\to C[0,1]$ 为正线性算子，且 $L_n$ 在 $1,t,t^2$ 上一致趋于恒等作用，证明对每个连续 $f$ 都有 $L_nf\to f$ 一致成立。
+\end{lectureproblem}
+\begin{lecturesolution}
+由一致连续性，对任意 $\varepsilon>0$ 可取 $\delta>0$ 使
+$|f(t)-f(x)|\le\varepsilon+C(t-x)^2$ 对所有 $x,t$ 成立，其中 $C=2\|f\|_\infty/\delta^2$。固定 $x$，由正线性，
+\[
+ |(L_nf)(x)-f(x)(L_n1)(x)|
+ \le\varepsilon(L_n1)(x)+C(L_n[(t-x)^2])(x).
+\]
+最后一项由 $L_n(t^2)-2xL_n(t)+x^2L_n1$ 表示，按三个测试函数的假设一致趋于零。又 $L_n1$ 一致趋于 $1$，故待估误差的上极限至多 $\varepsilon$。取 $\varepsilon\downarrow0$ 即得结论。对 Bernstein 算子，三个测试结果分别是 $1,x,x^2+x(1-x)/n$，故此法可直接推出其一致逼近。
+\end{lecturesolution}
+
+\begin{lectureproblem}{16.3.2 Bernstein 权的指数集中（延伸）}{124--125}{135--136}
+对 $n$ 次独立、成功概率为 $x$ 的 Bernoulli 试验，令 $K$ 为成功次数。证明 $\Pr(|K/n-x|\ge\delta)\le 2e^{-2n\delta^2}$，其中 $\delta>0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+若 $X$ 是单次试验的指示量，令 $\psi(s)=\ln\mathbb E e^{s(X-x)}$。有 $\psi(0)=\psi'(0)=0$，且 $\psi''(s)=p_s(1-p_s)\le1/4$，其中 $p_s=xe^s/(1-x+xe^s)$。故 $\psi(s)\le s^2/8$ 对所有实 $s$ 成立，$x=0,1$ 时也成立。独立性和 Markov 不等式给
+$\Pr(K-nx\ge n\delta)\le \exp(n s^2/8-sn\delta)$ 对 $s>0$ 成立。取 $s=4\delta$ 得 $e^{-2n\delta^2}$。对 $nx-K$ 使用同一计算，合并两侧即得所求。
+\end{lecturesolution}
+
+\begin{lectureproblem}{16.3.2 Bernstein 算子的 Hölder 误差（延伸）}{124--125}{135--136}
+若 $|f(s)-f(t)|\le L|s-t|^\alpha$，$0<\alpha\le1$，用二项权的二阶矩估计 $B_nf-f$，并核对仿射函数的情形。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $K$ 服从参数为 $n,x$ 的二项分布。则
+\[
+ |B_nf(x)-f(x)|\le L\mathbb E|K/n-x|^\alpha
+ \le L\left(\frac{x(1-x)}n\right)^{\alpha/2}.
+\]
+第二步对凹函数 $u^{\alpha/2}$ 应用 Jensen 不等式，并用 $\mathbb E(K/n-x)^2=x(1-x)/n$。取 $x(1-x)\le1/4$，得统一界 $L/(4n)^{\alpha/2}$。若 $f$ 仿射，由 $\mathbb E(K/n)=x$ 可知 $B_nf=f$ 恰好成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{16.3.2 Bernstein 近似的导数一致收敛（延伸）}{124--125}{135--136}
+对 $f\in C^1[0,1]$，证明 $(B_nf)'\to f'$ 一致，并说明端点的导数意义。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $p_{m,k}$ 为通常的二项权。对 $n\ge2$，
+\[
+ (B_nf)'(x)=\sum_{k=0}^{n-1}
+ \left[n\int_{k/n}^{(k+1)/n} f'(s)\dd s\right]p_{n-1,k}(x).
+\]
+区间 $[k/n,(k+1)/n]$ 内各点与 $k/(n-1)$ 的距离至多 $1/n$。因此该式与 $B_{n-1}(f')(x)$ 的差一致不超过 $\omega_{f'}(1/n)$，由 $f'$ 的连续性趋于零。再用 $B_{n-1}f'\to f'$ 一致，得到结论。在 $0,1$ 处比较时，$f'$ 取相应单侧导数；多项式的导数在端点直接取值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{16.3.1 Landau 核的二阶矩（延伸）}{121}{132}
+设 $K_n(t)=(1-t^2)^n/Z_n$ 于 $|t|\le1$，在其余点为零，$Z_n$ 为归一化积分。求 $\int t^2K_n(t)\dd t$，并用它估计 Hölder 函数的卷积逼近误差。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $[-1,1]$ 上积分 $(t(1-t^2)^{n+1})'$，端点项为零。将导数整理成 $(1-t^2)^n[1-(2n+3)t^2]$，得二阶矩恰为 $(2n+3)^{-1}$。若 $f$ 在 $\R$ 上满足指数 $\alpha\in(0,1]$、常数为 $L$ 的 Hölder 条件，则
+\[
+ |(f*K_n)(x)-f(x)|
+ \le L\int |t|^\alpha K_n(t)\dd t
+ \le L(2n+3)^{-\alpha/2},
+\]
+末步为归一化正权下的 Jensen 不等式。卷积只需 $f$ 在每个有限区间上有界，所给 Hölder 条件已保证这一点。
+\end{lecturesolution}
+
+\begin{lectureproblem}{16.3.1 Landau 核的对称二阶逼近（延伸）}{121}{132}
+若 $f\in C^2(\R)$，且 $f''$ 有界一致连续，证明 $(2n+3)(f*K_n-f)\to f''/2$ 一致。
+\end{lectureproblem}
+\begin{lecturesolution}
+偶核使 Taylor 展开的一次项积分为零。二阶项为 $f''(x)/[2(2n+3)]$。余项绝对值至多 $\tfrac12t^2\omega_{f''}(|t|)$。对 $|t|\le\delta$，乘 $2n+3$ 再积分至多为 $\omega_{f''}(\delta)/2$。对 $|t|>\delta$，以 $t^2\le t^4/\delta^2$ 估计。积分 $(t^3(1-t^2)^{n+1})'$ 得四阶矩 $3/[(2n+3)(2n+5)]$，所以这部分趋零。先令 $n\to\infty$，再令 $\delta\downarrow0$，得全实轴上的统一结论。
+\end{lecturesolution}
+
 \lecturesection{16.3.6 练习题}
 
 \begin{lectureproblem}{16.3.6 第 1 题}{130}{141}
