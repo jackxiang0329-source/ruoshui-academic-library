@@ -805,14 +805,35 @@ $\frac{x}{1-x}[(1-x^n)^{-1}-(1-x^{n+1})^{-1}]$。
 令 $Q_n(x)=(1-x^n)^{2^n}$。证明对 $0<\delta<1/2$，$Q_n$ 在 $[0,\delta]$ 一致趋于 $1$，在 $[1-\delta,1]$ 一致趋于 $0$。
 \end{lectureproblem}
 \begin{lecturesolution}
-对 $x\le\delta$，Bernoulli 不等式给 $0\le1-Q_n(x)\le2^nx^n\le(2\delta)^n$。对 $x\ge1-\delta$，由 $1-u\le e^{-u}$ 得 $0\le Q_n(x)\le e^{-(2(1-\delta))^n}$。前界的底数小于 $1$，后界中的底数大于 $1$，故均趋零。
+对 $0\le x\le\delta$，由 Bernoulli 不等式，
+\[
+ 0\le1-Q_n(x)\le 2^nx^n\le(2\delta)^n.
+\]
+对 $1-\delta\le x\le1$，利用 $1-u\le e^{-u}$，
+\[
+ 0\le Q_n(x)\le \exp\bigl(-(2x)^n\bigr)\le \exp\bigl(-(2(1-\delta))^n\bigr).
+\]
+因为 $2\delta<1<2(1-\delta)$，两个上界均趋于零。任意固定的 $x<1/2$ 或 $x>1/2$ 都可选取相应的 $\delta$，故点态极限分别为 $1$ 或 $0$。在临界点，
+\[
+ 2^n\ln(1-2^{-n})=-1+O(2^{-n}),\qquad
+ Q_n(1/2)=e^{-1}+O(2^{-n}).
+\]
+公开转录中出现指数 $2n$。若使用这一指数，同一 Bernoulli 估计给 $0\le1-(1-x^n)^{2n}\le2nx^n\to0$ 于每个固定的 $0\le x<1$，因此在 $x=1-\delta$ 处无法得到所述极限，临界点也会趋于 $1$。
 \end{lecturesolution}
 
 \begin{lectureproblem}{命题 16.3.5}{126}{137}
 令 $P_n(x)=Q_n((1-x)/2)$。证明对任意 $0<\delta<1$，$P_n$ 在 $\delta\le|x|\le1$ 上一致逼近单位阶跃函数。
 \end{lectureproblem}
 \begin{lecturesolution}
-令 $\eta=(1-\delta)/2\in(0,1/2)$。若 $x\in[\delta,1]$，则 $(1-x)/2\in[0,\eta]$；若 $x\in[-1,-\delta]$，则 $(1-x)/2\in[1-\eta,1]$。由命题 16.3.4，两侧分别一致趋于 $1$ 和 $0$。在跳点处 $P_n(0)=(1-2^{-n})^{2^n}\to e^{-1}$，这也解释了结论避开零点。
+按单位阶跃函数取 $H(x)=0$ 于 $x<0$，$H(x)=1$ 于 $x\ge0$。若 $\delta\le x\le1$，则 $0\le(1-x)/2\le(1-\delta)/2$，由命题 16.3.4 的 Bernoulli 估计得
+\[
+ 0\le 1-P_n(x)\le(1-\delta)^n.
+\]
+若 $-1\le x\le-\delta$，则 $(1+\delta)/2\le(1-x)/2\le1$，由指数估计得
+\[
+ 0\le P_n(x)\le\exp\bigl(-(1+\delta)^n\bigr).
+\]
+两段误差各有与 $x$ 无关且趋零的上界，得到所求一致收敛。在 $x=0$ 处，$P_n(0)\to e^{-1}\ne H(0)$。若将阶跃函数在零点重设为 $e^{-1}$，则 $P_n$ 在 $[-1,1]$ 上处处点态收敛于重设后的函数，但在任何横跨零点的区间上仍不一致收敛，因为连续函数的一致极限必须连续。
 \end{lecturesolution}
 
 \lecturesection{16.3 Bernstein 权的集中与初等逼近}
@@ -855,9 +876,22 @@ $2^n\ln(1-x_n^n)=-2^nx_n^n+O_M(2^{-n})$。所以 $Q_n(x_n)\to\exp(-e^{2y})$，�
 只用命题 16.3.5 的阶跃函数逼近，证明每个 $f\in C[0,1]$ 都可以用多项式一致逼近。
 \end{lectureproblem}
 \begin{lecturesolution}
-给定 $\varepsilon>0$，取细分点 $0=x_0<\cdots<x_m=1$，使任一小段内 $f$ 的振幅小于 $\varepsilon/3$。以 $c_j=f(x_j)-f(x_{j-1})$（$1\le j<m$）为阶跃系数，令 $T=f(0)+\sum_{j=1}^{m-1}c_j H(x-x_j)$，取 $H(0)=1$，则 $\|T-f\|_\infty<\varepsilon/3$ 且各 $|c_j|<\varepsilon/3$。
+给定 $\varepsilon>0$，由一致连续性取整数 $m\ge2$，使 $|f(x)-f(y)|<\varepsilon/3$ 当 $|x-y|\le1/m$。设 $x_j=j/m$、$c_j=f(x_j)-f(x_{j-1})$（$1\le j<m$），并取
+\[
+ T(x)=f(0)+\sum_{j=1}^{m-1}c_jH(x-x_j),\qquad H(0)=1.
+\]
+在 $[x_j,x_{j+1})$ 上 $T(x)=f(x_j)$，而 $T(1)=f(x_{m-1})$。所以 $\|T-f\|_\infty\le\varepsilon/3$，且 $\max_j|c_j|<\varepsilon/3$。
 
-取 $\delta>0$ 使内点 $x_j$ 的 $\delta$ 邻域互不相交，并取 $n$ 使 $\delta\le |t|\le1$ 时 $|P_n(t)-H(t)|<\varepsilon/[3(1+\sum_j|c_j|)]$，其中 $0\le P_n\le1$ 是命题中的多项式。对每个 $x\in[0,1]$，至多一个 $j$ 使 $|x-x_j|<\delta$。这一项的误差至多 $|c_j|$，其余项的误差和小于 $\varepsilon/3$。故用 $P_n$ 替换 $H$ 后得到误差小于 $\varepsilon$ 的多项式。
+令 $\delta=1/(3m)$、$C=\sum_{j=1}^{m-1}|c_j|$。记
+\[
+ E_n=\max\left\{(1-\delta)^n,\exp\bigl(-(1+\delta)^n\bigr)\right\}.
+\]
+取 $n$ 充分大，使 $CE_n<\varepsilon/3$，这也包含 $C=0$ 的情形。由命题 16.3.5 的两个估计，对 $\delta\le|t|\le1$ 有 $|P_n(t)-H(t)|\le E_n$。定义多项式
+\[
+ A_n(x)=f(0)+\sum_{j=1}^{m-1}c_jP_n(x-x_j).
+\]
+每个 $x\in[0,1]$ 至多落入一个 $(x_j-\delta,x_j+\delta)$，且所有 $x-x_j$ 都属于 $[-1,1]$。对于可能存在的近跳点一项，因 $0\le P_n,H\le1$，误差至多为 $|c_j|$。其余项的误差和至多为 $CE_n$。于是
+$\|A_n-f\|_\infty\le\varepsilon/3+\max_j|c_j|+CE_n<\varepsilon$，从而得到闭区间上的一致逼近。
 \end{lecturesolution}
 
 \lecturesection{16.3 Bernstein 算子的形状与误差}
@@ -1165,7 +1199,19 @@ $n^\alpha[f(\lambda/n)-B_nf(\lambda/n)]\to\lambda^\alpha-\mathbb E X^\alpha>0$�
 设 $f$ 在 $[a,b]$ 上 Riemann 可积。对每个 $\varepsilon>0$，构造多项式 $p\le f\le P$，使 $\int_a^b(P-p)<\varepsilon$。
 \end{lectureproblem}
 \begin{lecturesolution}
-非退化时先取一个分割，使 $f$ 的 Darboux 上下和之差小于 $\varepsilon/3$。取 $M>\sup |f|$。在每个分段上以其上确界作为上包络、下确界作为下包络，但在分点附近用连续线段将上包络抬至 $M$、下包络降至 $-M$，并在分点取这些共同值。线段在该分段始终位于对应确界的外侧，故仍包住 $f$。令修改小区间总长足够小，使间隙积分增加少于 $\varepsilon/3$，得到连续包络 $u\ge f\ge l$。用多项式一致逼近 $u,l$，误差小于 $\eta$，再分别加、减 $\eta$，使最终积分增加小于 $4\eta(b-a)<\varepsilon/3$。退化区间可直接选常值多项式。
+若 $a=b$，取 $p=P=f(a)$ 即可。设 $a<b$，并取 $M>\sup_{[a,b]}|f|$。由 Riemann 可积性，存在分割 $a=x_0<\cdots<x_m=b$，使
+\[
+ \sum_{i=1}^m(M_i-m_i)(x_i-x_{i-1})<\varepsilon/3,
+\]
+其中 $M_i$、$m_i$ 分别为 $f$ 在闭区间 $[x_{i-1},x_i]$ 上的上、下确界。选 $\delta>0$ 小于每段长度的一半，且使 $2(m-1)\delta\cdot 2M<\varepsilon/3$。在每段远离内分点的部分令 $u=M_i$、$\ell=m_i$。在每个内分点 $x_i$ 令 $u(x_i)=M$、$\ell(x_i)=-M$，并在其左右宽度为 $\delta$ 的区间内线性衔接。两端 $a,b$ 保持所在段的常值。
+
+则 $u,\ell$ 连续，且对每段一直有 $u\ge M_i$、$\ell\le m_i$，所以 $\ell\le f\le u$ 逐点成立。被修改区域的总长为 $2(m-1)\delta$，而其中 $0\le u-\ell\le2M$。因此 $\int_a^b(u-\ell)\,\dd x<2\varepsilon/3$。
+
+由 Weierstrass 逼近定理，取多项式 $U,L$，使 $\|U-u\|_\infty<\eta$、$\|L-\ell\|_\infty<\eta$，其中 $0<\eta<\varepsilon/[12(b-a)]$。令 $P=U+\eta$、$p=L-\eta$，则 $p\le\ell\le f\le u\le P$，而
+\[
+ \int_a^b(P-p)\,\dd x
+ \le \int_a^b(u-\ell)\,\dd x+4\eta(b-a)<\varepsilon .
+\]
 \end{lecturesolution}
 
 \begin{lectureproblem}{16.3.6 第 4 题}{130}{141}
