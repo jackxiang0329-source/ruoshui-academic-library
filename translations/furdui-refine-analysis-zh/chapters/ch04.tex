@@ -1,0 +1,962 @@
+% --- BEGIN ORIGINAL ch04.tex ---
+% ============================================================
+% 第 4 章 导数及其应用（Derivatives and Applications）
+% 4.1 节 开胃菜（Apéritif）：题 4.1–4.10
+% 含 Euler 公式与 de Moivre 公式两个宝石框
+% ============================================================
+\chapter{导数及其应用}
+
+\begin{quote}
+良师相伴，乃得其学。
+\begin{flushright}
+——古希腊谚语
+\end{flushright}
+\end{quote}
+
+本章讨论导数及其应用。本章收录的问题覆盖数学分析的经典主题：函数 $n$ 阶导数的计算、Leibniz 公式、Taylor 公式、单变量函数的极值点，以及分析学的非标准主题，如广义 Leibniz 公式、特殊微分方程，以及含特殊函数 Maclaurin 余项的奇异级数的计算。
+
+\section{开胃菜}
+
+\problink{pr}{4.1}设 $h\colon\R\to\R$，$h(x)=x^{3}-3x$。确定 $J=h(I)$，其中 $I=(1,\infty)$。证明函数 $f\colon I\to J$，$f(x)=h(x)$ 是双射。设 $g$ 为 $f$ 的逆函数。计算 $g'(2)$ 与 $g''(2)$。
+
+\problink{pr}{4.2}设 $a\in\R$。求所有可导函数 $f\colon\R\to\R$，使得对一切 $x\in\R$ 与 $y\in\R^{*}$，有
+\[
+f(x+y)=f(x)+ay.
+\]
+
+\problink{pr}{4.3}\hyperlink{bib.113}{[113]}求所有在 $0$ 处可导、且 $f'(0)=1$ 的函数 $f\colon\R\to\R$，使得
+\[
+f(2x)=2f^{2}(x)-4f(x)+3,\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.4}设 $f(x)=x(x+1)\cdots(x+2021)$，且设 $g=f\circ f\circ f$。计算 $g'(0)$。
+
+\problink{pr}{4.5}\textbf{抛物线与其两条切线所确定的两个区域之面积。}设 $(x_0,y_0)$，$x_0\neq 0$，为抛物线 $y=ax^{2}$（$a>0$）图形上的一点。抛物线在 $(x_0,y_0)$ 处的切线与 $x$ 轴相交于点 $(x_1,0)$。证明：由抛物线在 $(x_0,y_0)$ 处的切线、抛物线与竖直线 $x=x_1$ 所围成的区域的面积，等于由抛物线、$x$ 轴与竖直线 $x=x_1$ 所围成的区域的面积。（参见图 4.1。）
+
+\problink{pr}{4.6}证明
+\[
+(1+x)^{1-x}\leq 1+x-x^{2},\qquad \forall x\in[0,1].
+\]
+
+\problink{pr}{4.7}设 $n\in\N$。计算：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $1+x+2x^{2}+3x^{3}+\cdots+nx^{n}$，$x\in\R$;
+  \item $1+2^{2}x+3^{2}x^{2}+\cdots+n^{2}x^{n-1}$，$x\in\R$;
+  \item $2+3\cdot 2x+4\cdot 3x^{2}+\cdots+n(n-1)x^{n-2}$，$x\in\R$.
+\end{enumerate}
+
+\problink{pr}{4.8}\textbf{两个不等式与一个含 $\e$ 的极限。}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明
+  \[
+  \frac{\e}{2n+2}<\e-\left(1+\frac{1}{n}\right)^{n}<\frac{\e}{2n+1},\qquad \forall n\geq 1.
+  \]
+  \item 计算
+  \[
+  \lim_{n\to\infty}n\left(\e-\left(1+\frac{1}{n}\right)^{n}\right).
+  \]
+\end{enumerate}
+
+\problink{pr}{4.9}设 $(x_n)_{n\geq 1}$ 为如下定义的序列：$x_n=1+\dfrac{1}{2}+\cdots+\dfrac{1}{n}-\ln n$，并设 $\gamma=\displaystyle\lim_{n\to\infty}x_n$。证明
+\[
+\frac{1}{2n+1}<x_n-\gamma<\frac{1}{2n},\qquad \forall n\geq 1.
+\]
+
+\prob{pr}{4.10}\hyperlink{bib.18}{[18]}\textbf{带导数的恒等式。}检验：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\dfrac{(fg)''}{fg}=\dfrac{f''}{f}+\dfrac{g''}{g}+2\dfrac{f'}{f}\cdot\dfrac{g'}{g}$;
+  \item $\dfrac{(f/g)''}{f/g}=\dfrac{f''}{f}-\dfrac{g''}{g}-2\dfrac{(f/g)'}{f/g}\cdot\dfrac{g'}{g}$.
+\end{enumerate}
+
+作为瑰宝，我们记录数学分析中两个惊人公式的证明。
+
+\begin{center}
+\textbf{(a) Euler 公式 $e^{\i x}=\cos x+\i\sin x$，$\forall x\in\R$.}
+\end{center}
+
+设 $f\colon\R\to\C$，$f(x)=\e^{\i x}-\cos x-\i\sin x$。我们有 $f'(x)=\i f(x)$，从而
+\[
+\left(\e^{-\i x}f(x)\right)'=0\implies \e^{-\i x}f(x)=C,\quad C\in\C.
+\]
+由此得到 $f(x)=C\e^{\i x}$，$C\in\C$。由于 $f(0)=0$，故 $C=0$，从而 $f(x)=0$，对一切 $x\in\R$ 成立。
+\hfill$\blacksquare$
+
+\begin{center}
+\textbf{(b) \hyperlink{bib.127}{[127]} de Moivre 公式\quad 若 $x\in\R$ 且 $n\in\Z$，则}
+\[
+(\cos x+\i\sin x)^{n}=\cos(nx)+\i\sin(nx).
+\]
+\end{center}
+
+由于公式对 $n=0$ 成立，我们只考虑 $n\neq 0$ 的情形。设 $f\colon\R\to\C$，$f(x)=\cos x+\i\sin x$。我们需要证明 $f^{n}(x)=f(nx)$，或等价地 $f(nx)f^{n}(-x)=1$。利用 $f'(x)=\i f(x)$，我们有
+\begin{align*}
+\left(f(nx)f^{n}(-x)\right)'&=nf^{n-1}(-x)\left(f'(nx)f(-x)-f(nx)f'(-x)\right)\\
+&=\i\cdot n\cdot f^{n-1}(-x)\left[f(nx)f(-x)-f(nx)f(-x)\right]=0.
+\end{align*}
+由此可得 $f(nx)f^{n}(-x)=C$，$C\in\C$，对一切 $x\in\R$ 成立。当 $x=0$ 时，$C=f^{n+1}(0)=1$。因此，对一切 $x\in\R$，$f(nx)f^{n}(-x)=1$。
+\hfill$\blacksquare$
+% --- END ORIGINAL ch04.tex ---
+
+% --- BEGIN ORIGINAL ch04b.tex ---
+% ============================================================
+% 第 4 章 导数及其应用（续）
+% 4.2 节 积分方程：题 4.11–4.17
+% 4.3 节 微分方程：题 4.18–4.32
+% ============================================================
+\section{积分方程}
+
+\problink{pr}{4.11}求所有连续函数 $f\colon\R\to\R$，满足方程
+\[
+f(x)=x+\int_{0}^{x}\e^{-t}f(x-t)\,\dd t,\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.12}设 $a\in\R$。求所有连续函数 $f\colon\R\to\R$，满足方程：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(x)=a+\displaystyle\int_{0}^{x}\sin t\,f(x-t)\,\dd t$，$\forall x\in\R$;
+  \item $f(x)=a-\displaystyle\int_{0}^{x}\sin t\,f(x-t)\,\dd t$，$\forall x\in\R$.
+\end{enumerate}
+
+\problink{pr}{4.13}求所有连续函数 $f\colon\R\to\R$，满足方程：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(-x)=1+\displaystyle\int_{0}^{x}\e^{-t}f(x-t)\,\dd t$，$\forall x\in\R$;
+  \item $f(-x)=x+\displaystyle\int_{0}^{x}\e^{-t}f(x-t)\,\dd t$，$\forall x\in\R$;
+  \item $f(-x)=\sin x+\displaystyle\int_{0}^{x}\e^{-t}f(x-t)\,\dd t$，$\forall x\in\R$.
+\end{enumerate}
+
+\problink{pr}{4.14}求所有连续函数 $f\colon\R\to\R$，满足方程：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item \hyperlink{bib.70}{[70]} $f(-x)=1+\displaystyle\int_{0}^{x}\sin t\,f(x-t)\,\dd t$，$\forall x\in\R$;
+  \item \hyperlink{bib.78}{[78]} $f(-x)=x+\displaystyle\int_{0}^{x}\sin t\,f(x-t)\,\dd t$，$\forall x\in\R$.
+\end{enumerate}
+
+\problink{pr}{4.15}设 $a\in\R$。求所有连续函数 $f\colon\R\to\R$，满足方程：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(-x)=a-\displaystyle\int_{0}^{x}\sin t\,f(x-t)\,\dd t$，$\forall x\in\R$;
+  \item $f(-x)=x-\displaystyle\int_{0}^{x}\sin t\,f(x-t)\,\dd t$，$\forall x\in\R$.
+\end{enumerate}
+
+\problink{pr}{4.16}设 $a\in\R$。求所有连续函数 $f\colon\R\to\R$，满足方程
+\[
+f(x)=a-\int_{0}^{x}\cos t\,f(x-t)\,\dd t,\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.17}设 $a\in\R$。求所有连续函数 $f\colon\R\to\R$，满足方程：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(x)-\displaystyle\int_{0}^{x}t\,f(x-t)\,\dd t=a$，$\forall x\in\R$;
+  \item $f(x)+\displaystyle\int_{0}^{x}t\,f(x-t)\,\dd t=a$，$\forall x\in\R$;
+  \item $f(-x)+\displaystyle\int_{0}^{x}t\,f(x-t)\,\dd t=a$，$\forall x\in\R$.
+\end{enumerate}
+
+\section{微分方程}
+
+\problink{pr}{4.18}\textbf{Vasile Pop 的问题。}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求所有可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f'(x)-2xf(-x)=x,\qquad \forall x\in\R.
+  \]
+  \item 求所有可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f'(x)+2xf(-x)=x,\qquad \forall x\in\R.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.19}\hyperlink{bib.52}{[52]}求所有可导函数 $f\colon\R\to\R$，满足方程
+\[
+xf'(x)+f(-x)=x^{2},\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.20}\hyperlink{bib.38}{[38]}设 $k\in\N$。求所有可导函数 $f\colon\R\to\R$，满足方程
+\[
+xf'(x)+kf(-x)=x^{2},\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.21}\textbf{一个 Cauchy 问题。}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求所有可导函数 $f\colon(0,\infty)\to(0,\infty)$，且 $f(1)=\sqrt{2}$，使得
+  \[
+  f'\left(\frac{1}{x}\right)=\frac{1}{f(x)},\qquad \forall x>0.
+  \]
+  \item 求所有可导函数 $f\colon(0,\infty)\to(0,\infty)$，且 $f(1)=2$，使得
+  \[
+  f'\left(\frac{1}{x}\right)=\frac{1}{f(x)},\qquad \forall x>0.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.22}设 $a,b>0$。求所有可导函数 $f\colon(0,\infty)\to(0,\infty)$，使得\footnote{当 $b=1$ 时，即得到 2005 年 Putnam 竞赛的 B--3 题。}
+\[
+f'\left(\frac{a}{x}\right)=\frac{bx}{f(x)},\qquad \forall x>0.
+\]
+
+\problink{pr}{4.23}[A. Sînt\u{a}m\u{a}rian，2016]求所有可导函数 $f\colon[-1,1]\to(0,\infty)$，使得
+\[
+f'(\sin x)=\frac{\sin x}{f(\cos x)},\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.24}[A. Sînt\u{a}m\u{a}rian，2016]求所有可导函数 $f\colon(0,\frac{\pi}{2})\to(0,\infty)$，使得
+\[
+f'(\arctan x)=\frac{1}{f\left(\arctan\frac{1}{x}\right)},\qquad \forall x>0.
+\]
+
+\problink{pr}{4.25}求所有连续函数 $f\colon\R\to\R$，满足方程
+\[
+\int_{x-y}^{x+y}f(t)\,\dd t=f(x)f(y),\qquad \forall x,y\in\R.
+\]
+
+\problink{pr}{4.26}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求所有非恒定可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f(x+y)-f(x-y)=2f'(x)f(y),\qquad \forall x,y\in\R.
+  \]
+  \item 求所有非恒定可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f(x+y)-f(x-y)=2f'(x)f'(y),\qquad \forall x,y\in\R.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.27}\textbf{一个用于级数计算的微分方程。}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求所有可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f'(x)-f(x)=x\e^{x},\qquad \forall x\in\R.
+  \]
+  \item 计算
+  \[
+  \sum_{n=1}^{\infty}n\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right).
+  \]
+\end{enumerate}
+
+\prob{pr}{4.28}\textbf{用于某些级数计算的其他微分方程。}设 $k\geq 0$ 为整数。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求所有可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f'(x)-f(x)=\frac{x^{k}}{k!}\e^{x},\qquad \forall x\in\R.
+  \]
+  \item 证明
+  \[
+  \sum_{n=k}^{\infty}\mathrm{C}_{n}^{k}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{x^{k+1}}{(k+1)!}\e^{x}.
+  \]
+  \item 求所有可导函数 $f\colon\R\to\R$，满足方程
+  \[
+  f'(x)-f(x)=\frac{x^{k}}{k!}(x+k)\e^{x},\qquad \forall x\in\R.
+  \]
+  \item 证明
+  \[
+  \sum_{n=k}^{\infty}n\,\mathrm{C}_{n}^{k}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=
+  \begin{cases}
+  \dfrac{x^{2}}{2}\e^{x}, & \text{若 } k=0,\\[3mm]
+  \left(\dfrac{x^{k+1}}{(k-1)!(k+1)}+\dfrac{x^{k+2}}{k!(k+2)}\right)\e^{x}, & \text{若 } k\geq 1.
+  \end{cases}
+  \]
+\end{enumerate}
+
+\problink{pr}{4.29}设 $x\in\R$。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明
+  \[
+  \sum_{n=1}^{\infty}\left(\frac{x^{n}}{n!}-\frac{x^{n+1}}{(n+1)!}+\frac{x^{n+2}}{(n+2)!}-\cdots\right)=\sinh x.
+  \]
+  特别地，当 $x=1$ 时，我们得到级数
+  \[
+  \sum_{n=1}^{\infty}\left(\frac{1}{n!}-\frac{1}{(n+1)!}+\frac{1}{(n+2)!}-\cdots\right)=\sinh 1.
+  \]
+  \item 证明
+  \[
+  \sum_{n=1}^{\infty}\left(\frac{x^{n}}{n!}-2\frac{x^{n+1}}{(n+1)!}+3\frac{x^{n+2}}{(n+2)!}-\cdots\right)=\frac{1}{2}\left(\sinh x+x\e^{-x}\right).
+  \]
+  特别地，当 $x=1$ 时，我们得到级数
+  \[
+  \sum_{n=1}^{\infty}\left(\frac{1}{n!}-\frac{2}{(n+1)!}+\frac{3}{(n+2)!}-\cdots\right)=\frac{\cosh 1}{2}.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.30}设 $x\in\R$。证明
+\[
+\sum_{n=1}^{\infty}n\left(\frac{x^{n}}{n!}-\frac{x^{n+1}}{(n+1)!}+\frac{x^{n+2}}{(n+2)!}-\cdots\right)=\frac{\sinh x}{2}+\frac{x\e^{x}}{2}.
+\]
+特别地，当 $x=1$ 时，我们得到级数
+\[
+\sum_{n=1}^{\infty}n\left(\frac{1}{n!}-\frac{1}{(n+1)!}+\frac{1}{(n+2)!}-\cdots\right)=\frac{3\e-\e^{-1}}{4}.
+\]
+
+\problink{pr}{4.31}\hyperlink{bib.54}{[54]}\textbf{一个指数级数的行为。}设 $k\in\N$。证明
+\[
+\lim_{x\to\infty}\e^{-x}\sum_{n=k}^{\infty}(-1)^{n}\mathrm{C}_{n}^{k}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{(-1)^{k}}{2^{k+1}}.
+\]
+
+\problink{pr}{4.32}设 $x\in\R$。证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\sum_{n=1}^{\infty}\left\lfloor\frac{n}{2}\right\rfloor\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{1}{4}\sinh x+\frac{1}{4}(x^{2}-x)\e^{x}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}(-1)^{n}\left\lfloor\frac{n}{2}\right\rfloor\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{1}{2}x\cosh x-\frac{1}{2}\sinh x$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\left\lfloor\frac{(-1)^{n}n}{2}\right\rfloor\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=-\frac{x}{2}\sinh x$;
+  \item $\displaystyle\sum_{n=1}^{\infty}(-1)^{\lfloor\frac{n}{2}\rfloor}\left\lfloor\frac{n}{2}\right\rfloor\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{1}{2}\left(\sin x+\cos x+x\sin x-\e^{x}\right)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}(-1)^{\lfloor\frac{n}{2}\rfloor}n\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\left(x+\frac{1}{2}\right)\sin x+\cos x-\frac{\e^{x}}{2}$.
+\end{enumerate}
+% --- END ORIGINAL ch04b.tex ---
+
+% --- BEGIN ORIGINAL ch04c.tex ---
+% ============================================================
+% 第 4 章 导数及其应用（续）
+% 4.4 节 高阶导数：题 4.33–4.57
+% 含 Leibniz 公式、广义 Leibniz 公式理论框及多项式导数不等式宝石框
+% ============================================================
+\section{高阶导数}
+
+\problink{pr}{4.33}\textbf{高阶导数。}设 $a,b\in\R$，且 $a\neq 0$。证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R\setminus\left\{-\dfrac{b}{a}\right\}\to\R$，$f(x)=\dfrac{1}{ax+b}$，有
+  \[
+  f^{(n)}(x)=\frac{(-1)^{n}a^{n}n!}{(ax+b)^{n+1}},\qquad n\geq 0;
+  \]
+  \item $f\colon\left(-\dfrac{b}{|a|},\infty\right)\to\R$，$f(x)=\ln(|a|x+b)$，有
+  \[
+  f^{(n)}(x)=\frac{(-1)^{n-1}|a|^{n}(n-1)!}{(|a|x+b)^{n}},\qquad n\in\N;
+  \]
+  \item $f\colon\R\to\R$，$f(x)=\sin(ax+b)$，有
+  \[
+  f^{(n)}(x)=a^{n}\sin\left(ax+b+\frac{n\pi}{2}\right),\qquad n\geq 0;
+  \]
+  \item $f\colon\R\to\R$，$f(x)=\cos(ax+b)$，有
+  \[
+  f^{(n)}(x)=a^{n}\cos\left(ax+b+\frac{n\pi}{2}\right),\qquad n\geq 0;
+  \]
+  \item $f\colon\R\to\R$，$f(x)=\e^{ax+b}$，有
+  \[
+  f^{(n)}(x)=a^{n}\e^{ax+b},\qquad n\geq 0.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.34}\textbf{消遣。}证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\sin x$ 不是多项式函数；
+  \item $\e^{x}$ 不是多项式函数；
+  \item $\e^{x}$ 不是有理函数。
+\end{enumerate}
+
+\problink{pr}{4.35}设 $f$ 为实系数多项式，且对一切 $x\in\R$ 有 $f(x)\geq 0$。设
+\[
+g(x)=f(x)+f'(x)+f''(x)+\cdots
+\]
+证明：对一切 $x\in\R$，有 $g(x)\geq 0$。
+
+\begin{center}
+\textbf{一个含多项式导函数的不等式}
+\end{center}
+设 $p$ 为实系数、实根的多项式。则下述不等式成立：
+\[
+p'^{2}(x)\geq p(x)p''(x),\qquad \forall x\in\R.
+\]
+\textbf{证明。}设 $x_1,x_2,\ldots,x_n$ 为 $p$ 的互异实根，其重数分别为 $k_1,k_2,\ldots,k_n$。若 $x=x_i$ 是 $p$ 的根，则不等式成立。我们假定 $x$ 不是 $p$ 的根。我们有
+\[
+\frac{p'(x)}{p(x)}=\sum_{i=1}^{n}\frac{k_i}{x-x_i},
+\]
+求导得
+\[
+\frac{p''(x)p(x)-p'^{2}(x)}{p^{2}(x)}=-\sum_{i=1}^{n}\frac{k_i}{(x-x_i)^{2}},
+\]
+于是要证的不等式随之成立。
+\hfill$\blacksquare$
+
+\problink{pr}{4.36}\textbf{特殊微分方程。}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(x)=\sum_{n=1}^{\infty}f^{(n)}(x),\qquad \forall x\in(-R,R).
+  \]
+  \item 求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(x)=\sum_{n=1}^{\infty}(-1)^{n}f^{(n)}(x),\qquad \forall x\in(-R,R).
+  \]
+  \item 设 $a\in\R^{*}$。求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(x)=\sum_{n=1}^{\infty}a^{n}f^{(n)}(x),\qquad \forall x\in(-R,R).
+  \]
+  \item 求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(x)=\sum_{n=1}^{\infty}n f^{(n)}(x),\qquad \forall x\in(-R,R).
+  \]
+  \item 求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(x)=\sum_{n=1}^{\infty}f^{(2n-1)}(x),\qquad \forall x\in(-R,R).
+  \]
+  \item 求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(x)=\sum_{n=1}^{\infty}f^{(2n)}(x),\qquad \forall x\in(-R,R).
+  \]
+  \item 求所有函数 $f\in C^{\infty}((-R,R),\R)$，$R\in(0,\infty]$，使得
+  \[
+  f(-x)=\sum_{n=1}^{\infty}f^{(2n)}(x),\qquad \forall x\in(-R,R).
+  \]
+\end{enumerate}
+
+\problink{pr}{4.37}计算下列函数的 $n$ 阶导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R\setminus\{-1\}\to\R$，$f(x)=\dfrac{3x}{1+x}$;
+  \item $f\colon\R\setminus\left\{-3,\dfrac{1}{2}\right\}\to\R$，$f(x)=\dfrac{1}{2x^{2}+5x-3}$;
+  \item $f\colon(0,\infty)\to\R$，$f(x)=\dfrac{1+x}{\sqrt{x}}$;
+  \item $f\colon\R^{*}\to\R$，$f(x)=\dfrac{1+x}{\sqrt[3]{x}}$;
+  \item $f\colon\R\to\R$，$f(x)=\sin^{2}x$;
+  \item $f\colon\R\to\R$，$f(x)=\cos^{2}x$;
+  \item $f\colon\R\to\R$，$f(x)=\sin^{3}x$;
+  \item $f\colon\R\to\R$，$f(x)=\cos^{3}x$;
+  \item $f\colon\R\to\R$，$f(x)=\sinh x$;
+  \item $f\colon\R\to\R$，$f(x)=\cosh x$.
+\end{enumerate}
+
+\problink{pr}{4.38}设 $f\colon\R\to\R$ 为如下定义的函数：$f(x)=\sin^{4}x+\cos^{4}x$。证明
+\[
+f^{(n)}(x)=4^{n-1}\cos\left(4x+\frac{n\pi}{2}\right),\qquad n\in\N.
+\]
+
+\problink{pr}{4.39}[M. Tena，2011]设 $f,g\colon\R\to\R$，$f(x)=\e^{x}\sin x$，$g(x)=\e^{x}\cos x$。证明：对一切整数 $n\geq 0$ 与 $x\in\R$，有
+\[
+\left(f^{(n)}(x)\right)^{2}+\left(g^{(n)}(x)\right)^{2}=2^{n}\e^{2x}.
+\]
+
+\begin{quote}
+\textbf{注记 4.1.}若 $f(x)=\e^{-x}\sin x$，$g(x)=\e^{-x}\cos x$，则对一切整数 $n\geq 0$ 与 $x\in\R$，有
+\[
+\left(f^{(n)}(x)\right)^{2}+\left(g^{(n)}(x)\right)^{2}=2^{n}\e^{-2x}.
+\]
+\end{quote}
+
+\problink{pr}{4.40}\textbf{含导数的级数。}设 $k\in\N$ 且 $f\colon\R\to\R$，$f(x)=\dfrac{1}{1+x^{2}}$。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item \hyperlink{bib.5}{[5]} 证明
+  \[
+  \sum_{n=0}^{\infty}\left(\frac{f^{(4n)}(1)}{(4n)!}+\frac{f^{(2n)}(1)}{(2n)!}\right)=1.
+  \]
+  \item \hyperlink{bib.34}{[34]} 证明
+  \[
+  \sum_{n=0}^{\infty}\frac{f^{(2kn)}(1)}{(2kn)!}=\frac{2^{k-1}\left(2^{k}-\cos\frac{k\pi}{2}+\sin\frac{k\pi}{2}\right)}{2^{2k}-2^{k+1}\cos\frac{k\pi}{2}+1}.
+  \]
+\end{enumerate}
+
+\textbf{Leibniz 公式。}设 $n\geq 0$ 为整数，$a,b\in\R$，$a<b$，且 $f,g\colon(a,b)\to\R$ 在 $(a,b)$ 上 $n$ 次可导。则
+\[
+(f\cdot g)^{(n)}(x)=\sum_{k=0}^{n}\mathrm{C}_{n}^{k}f^{(n-k)}(x)g^{(k)}(x),\qquad x\in(a,b).
+\]
+
+\problink{pr}{4.41}计算下列函数的 $n$ 阶导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R\to\R$，$f(x)=(x^{2}-3x-1)\e^{2x}$;
+  \item $f\colon\R\to\R$，$f(x)=\dfrac{x-1}{\e^{x}}$;
+  \item $f\colon\R\to\R$，$f(x)=\e^{ax}\cos(bx+c)$，$a,b,c\in\R$.
+\end{enumerate}
+
+\problink{pr}{4.42}设 $n\geq 0$ 为整数，$f,g\colon\R\to\R$，$f(x)=x\sin x$，$g(x)=x\cos x$。求解方程
+\[
+f^{(2n)}(x)+g^{(2n+1)}(x)=(-1)^{n}\sin x.
+\]
+
+\problink{pr}{4.43}设 $f\colon(-1,\infty)\to\R$，$f(x)=\ln^{2}(x+1)$。证明：对一切 $n\in\N$，$n\geq 2$，有
+\[
+f^{(n)}(x)=\frac{2(-1)^{n-1}(n-1)!\left(\ln(x+1)-\left(1+\dfrac{1}{2}+\dfrac{1}{3}+\cdots+\dfrac{1}{n-1}\right)\right)}{(x+1)^{n}}.
+\]
+
+\problink{pr}{4.44}设 $f\colon(0,\infty)\to\R$，$f(x)=\dfrac{\ln x}{x}$。证明
+\[
+f^{(n)}(x)=\frac{(-1)^{n-1}n!}{x^{n+1}}\left(1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}-\ln x\right),\qquad n\in\N.
+\]
+
+\problink{pr}{4.45}设 $n\in\N$ 且 $f\colon(0,\infty)\to\R$，$f(x)=x^{n}\ln x$。证明
+\[
+f^{(n)}(x)=n!\left(1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}+\ln x\right).
+\]
+
+\problink{pr}{4.46}设 $f\colon(0,\infty)\to\R$，$f(x)=\dfrac{(1+x)^{2}-\ln x}{x}$。证明
+\[
+f^{(n)}(x)=\frac{(-1)^{n}n!}{x^{n+1}}\left(1+1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}-\ln x\right),\qquad n\geq 2.
+\]
+
+\problink{pr}{4.47}设 $n\in\N$ 且 $f\colon\R^{*}\to\R$，$f(x)=x^{n-1}\e^{\frac{1}{x}}$。证明
+\[
+f^{(n)}(x)=(-1)^{n}\frac{f(x)}{x^{2n}}.
+\]
+
+\problink{pr}{4.48}设 $f\colon[-1,1]\to\R$，$f(x)=\arcsin^{2}x$。计算 $f^{(n)}(0)$。
+
+\problink{pr}{4.49}设 $f,g,h\colon\R\to\R$ 为函数
+\[
+f(x)=\frac{1}{1+x^{2}},\qquad g(x)=\arctan x,\qquad h(x)=g^{2}(x).
+\]
+计算 $f^{(n)}(0)$、$g^{(n)}(0)$ 与 $h^{(n)}(0)$。
+
+\problink{pr}{4.50}设 $f\colon\R\setminus\{-1\}\to\R$，$f(x)=\dfrac{1}{1+x^{3}}$。计算 $f^{(n)}(0)$。
+
+\problink{pr}{4.51}设 $f\colon\R\to\R$，$f(x)=\dfrac{1}{x^{2}+x+1}$。计算 $f^{(n)}\left(-\dfrac{1}{2}\right)$。
+
+\problink{pr}{4.52}设 $f\colon(-\infty,1)\to\R$，$f(x)=\ln(1-x^{3})$。计算 $f^{(n)}(0)$。
+
+\problink{pr}{4.53}\textbf{$n$ 阶导数的极限。}证明：
+\begin{itemize}[nosep]
+  \item $\displaystyle\lim_{n\to\infty}n\left(\frac{\e^{x}-\e^{a}}{x-a}\right)^{(n)}=\e^{x}$，$x,a\in\R$，$x\neq a$;
+  \item $\displaystyle\lim_{n\to\infty}(-1)^{n-1}n\left(\frac{\sin x}{x}\right)^{(2n+1)}=\frac{\sin x}{2}$，$x\in\R^{*}$;
+  \item $\displaystyle\lim_{n\to\infty}(-1)^{n}n\left(\frac{\sin x}{x}\right)^{(2n)}=\frac{\cos x}{2}$，$x\in\R^{*}$;
+  \item $\displaystyle\lim_{n\to\infty}(-1)^{n}n\left(\frac{1-\cos x}{x}\right)^{(2n)}=\frac{\sin x}{2}$，$x\in\R^{*}$;
+  \item $\displaystyle\lim_{n\to\infty}(-1)^{n-1}n\left(\frac{1-\cos x}{x}\right)^{(2n-1)}=\frac{\cos x}{2}$，$x\in\R^{*}$;
+  \item $\displaystyle\lim_{n\to\infty}\frac{(-1)^{n}(1+x)^{n}}{(n-1)!}\left(\frac{\ln(1+x)}{x}\right)^{(n)}=1$，$x\in(-1,1)$，$x\neq 0$.
+\end{itemize}
+
+\begin{quote}
+\textbf{注记 4.2.}当第一个极限中 $a=0$ 时，即为 M. Ivan 于 2018 年在每年于罗马尼亚举办的 Traian Lalescu 全国大学生竞赛 A 部分第 4 题(b) 中给出的问题 \hyperlink{bib.110}{[110]}。
+\end{quote}
+
+\textbf{广义 Leibniz 公式。}设 $a,b\in\R$，$a<b$，$m\geq 1$ 为整数，且 $f_1,f_2,\ldots,f_m\colon(a,b)\to\R$ 在 $(a,b)$ 上 $n$ 次可导。则
+\[
+(f_1f_2\cdots f_m)^{(n)}(x)=\sum_{\substack{k_1+k_2+\cdots+k_m=n\\ k_1,k_2,\ldots,k_m\geq 0}}\frac{n!}{k_1!\,k_2!\cdots k_m!}f_1^{(k_1)}(x)f_2^{(k_2)}(x)\cdots f_m^{(k_m)}(x),
+\]
+其中的求和遍历所有满足 $k_1+k_2+\cdots+k_m=n$ 的整数 $m$ 元组 $(k_1,k_2,\ldots,k_m)$，$k_1,k_2,\ldots,k_m\geq 0$。
+
+特别地，当 $m=2$ 时，即得经典 Leibniz 公式：
+\[
+(f_1\cdot f_2)^{(n)}(x)=\sum_{k_1+k_2=n}\frac{n!}{k_1!\,k_2!}f_1^{(k_1)}(x)f_2^{(k_2)}(x)=\sum_{k_1=0}^{n}\mathrm{C}_{n}^{k_1}f_1^{(k_1)}(x)f_2^{(n-k_1)}(x).
+\]
+
+\problink{pr}{4.54}\hyperlink{bib.69}{[69]}设 $n\in\N$ 且 $f_n\colon\R\to\R$，$f_n(x)=\sin x\sin(2x)\cdots\sin(nx)$。证明 $f_n^{(n)}(0)=(n!)^{2}$。
+
+\problink{pr}{4.55}设 $n\in\N$ 且 $g_n\colon\R\to\R$，$g_n(x)=\cos x\cos(2x)\cdots\cos(nx)$。计算 $g_n^{(n)}(0)$。
+
+\problink{pr}{4.56}设 $n\in\N$ 且 $f_n\colon\R\to\R$，$f_n(x)=\sinh x\sinh(2x)\cdots\sinh(nx)$。计算 $f_n^{(n)}(0)$。
+
+\problink{pr}{4.57}设 $n\in\N$ 且 $g_n\colon\R\to\R$，$g_n(x)=\cosh x\cosh(2x)\cdots\cosh(nx)$。计算 $g_n^{(n)}(0)$。
+% --- END ORIGINAL ch04c.tex ---
+
+% --- BEGIN ORIGINAL ch04d.tex ---
+% ============================================================
+% 第 4 章 导数及其应用（续）
+% 4.5 节 Taylor 公式：题 4.58–4.67
+% 4.6 节 含函数 f 的 Maclaurin 余项的级数：题 4.68–4.79
+% 含 Taylor 公式理论框、宝石框（Maclaurin 余项级数公式）
+% ============================================================
+\section{Taylor 公式}
+
+\textbf{Taylor 公式。}设 $I\subseteq\R$ 为开区间，$f\colon I\to\R$ 在 $I$ 上 $n+1$ 次可导。则对一切 $x_0,x\in I$，$x\neq x_0$，存在 $\theta_{x_0,x}\in(0,1)$，使得对应于函数 $f$ 与点 $x_0$ 的 $n$ 阶 Taylor 公式成立：
+\[
+f(x)=(T_nf)(x)+(R_nf)(x),
+\]
+其中
+\[
+(T_nf)(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}
+\]
+是对应于函数 $f$ 与点 $x_0$ 的 $n$ 次 Taylor 多项式，而
+\[
+(R_nf)(x)=\frac{f^{(n+1)}(x_0+\theta_{x_0,x}(x-x_0))}{(n+1)!}(x-x_0)^{n+1}
+\]
+是对应于函数 $f$ 与点 $x_0$ 的 $n$ 阶余项（Lagrange 形式余项）。
+
+我们提及 Taylor 公式的三个特殊情形。
+
+\textbf{I.} 若 $x_0=0\in I$，则我们得到对应于函数 $f$ 的 $n$ 阶 Maclaurin 公式：
+\[
+f(x)=(M_nf)(x)+(R_nf)(x),
+\]
+其中
+\[
+(M_nf)(x)=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}x^{k}
+\]
+是对应于函数 $f$ 的 $n$ 次 Maclaurin 多项式，而
+\[
+(R_nf)(x)=\frac{f^{(n+1)}(\theta_x x)}{(n+1)!}x^{n+1}
+\]
+是对应于函数 $f$ 的 $n$ 阶余项。
+
+\textbf{II.} 若 $f\colon\R\to\R$ 为 $n$ 次多项式函数且 $x_0\in\R$，则
+\[
+f(x)=(T_nf)(x),\qquad \forall x\in\R.
+\]
+
+\textbf{III.} 若 $n=0$，则我们得到 Lagrange 中值定理：
+\[
+f(x)=f(x_0)+f'(x_0+\theta_{x_0,x}(x-x_0))(x-x_0).
+\]
+
+\textbf{含积分形式余项的 Taylor 公式。}设 $I$ 为开区间且 $f\in C^{n+1}(I,\R)$。则对一切 $x_0,x\in I$，有
+\[
+f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}+\int_{x_0}^{x}\frac{(x-t)^{n}}{n!}f^{(n+1)}(t)\,\dd t.
+\]
+
+\problink{pr}{4.58}在下列情形中，写出对应于函数 $f$ 与点 $x_0$ 的 $n$ 阶 Taylor 公式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon(-3,\infty)\to\R$，$f(x)=\dfrac{1}{x+3}$，$x_0=-1$;
+  \item $f\colon\R\to\R$，$f(x)=\e^{2x-1}$，$x_0=2$;
+  \item $f\colon\R\to\R$，$f(x)=\sin(3x)$，$x_0=\dfrac{\pi}{2}$;
+  \item $f\colon\R\to\R$，$f(x)=\cosh(x-1)$，$x_0=1$.
+\end{enumerate}
+
+\problink{pr}{4.59}将下列函数写成 $x$ 的幂的形式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R\to\R$，$f(x)=(x-1)^{3}(x+5)^{2}$;
+  \item $f\colon\R\to\R$，$f(x)=(x+1)^{2}(x-9)(x+2)$，不展开括号。
+\end{enumerate}
+
+\problink{pr}{4.60}将函数 $f\colon\R\to\R$，$f(x)=x^{5}-5x^{4}+10x^{3}-7x^{2}-x+3$ 写成 $x-1$ 的幂的形式。
+
+\problink{pr}{4.61}将函数 $f\colon\R\to\R$，$f(x)=x^{5}+5x^{4}+3x^{3}-11x^{2}-16x-7$ 写成 $x+1$ 的幂的形式。
+
+\problink{pr}{4.62}写出对应于函数 $f$ 的 $n$ 次 Maclaurin 多项式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon(-1,\infty)\to\R$，$f(x)=\dfrac{1}{x^{2}+4x+3}$;
+  \item $f\colon[-1,\infty)\to\R$，$f(x)=\sqrt{x+1}$;
+  \item $f\colon(-\infty,1)\to\R$，$f(x)=\ln\dfrac{x-1}{x-2}$.
+\end{enumerate}
+
+\problink{pr}{4.63}\textbf{初等函数的 $n$ 阶 Maclaurin 公式。}写出对应于函数 $f$ 的 $n$ 阶 Maclaurin 公式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R\to\R$，$f(x)=\e^{x}$;
+  \item $f\colon\R\to\R$，$f(x)=\sin x$;
+  \item $f\colon\R\to\R$，$f(x)=\cos x$;
+  \item $f\colon(-1,\infty)\to\R$，$f(x)=(1+x)^{\alpha}$，$\alpha\in\R$;
+  \item $f\colon(-1,\infty)\to\R$，$f(x)=\ln(1+x)$;
+  \item $f\colon\R\to\R$，$f(x)=\sinh x$;
+  \item $f\colon\R\to\R$，$f(x)=\cosh x$.
+\end{enumerate}
+
+\problink{pr}{4.64}设 $n\in\N$。证明
+\[
+1+\frac{x}{1!}+\frac{x^{2}}{2!}+\cdots+\frac{x^{2n}}{(2n)!}>0,\qquad \forall x\in\R.
+\]
+
+\problink{pr}{4.65}\textbf{无理数。}证明 $\e$、$\e^{-1}$、$\e^{\sqrt{2}}$、$\sin 1$ 与 $\cos 1$ 都是无理数。
+
+\problink{pr}{4.66}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明
+  \[
+  \sum_{n=1}^{\infty}\frac{n^{3}}{n!}=5\e.
+  \]
+  \item 设 $f$ 为具有 Maclaurin 级数展开、且收敛半径 $R>1$ 的函数。证明
+  \[
+  \sum_{n=1}^{\infty}\frac{n^{3}}{n!}f^{(n)}(0)=f'(1)+3f''(1)+f'''(1).
+  \]
+\end{enumerate}
+
+\problink{pr}{4.67}设 $f\colon\R\to\R$ 为二次可导函数，且 $f$、$f'$、$f''$ 在 $\R$ 上连续。若 $f(0)=1$，$f'(0)=0$，$f''(0)=p$，则证明
+\[
+\lim_{n\to\infty}\left(f\left(\frac{x}{\sqrt{n}}\right)\right)^{n}=\e^{p\frac{x^{2}}{2}}.
+\]
+
+\section[含函数 f 的 Maclaurin 余项的级数]{含函数 $f$ 的 Maclaurin 余项的级数}
+
+\problink{pr}{4.68}[2019 年 4 月 19 日]
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明
+  \[
+  \sum_{n=1}^{\infty}\left(\frac{x^{n}}{n}+\frac{x^{n+1}}{n+1}+\frac{x^{n+2}}{n+2}+\cdots\right)=\frac{x}{1-x},\qquad x\in[-1,1).
+  \]
+  \item 设 $f$ 为具有 Maclaurin 级数展开 $f(x)=\displaystyle\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^{n}$（$|x|<R$）的函数。证明
+  \[
+  \sum_{n=1}^{\infty}\left(\frac{f^{(n)}(0)}{n!}x^{n}+\frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}+\cdots\right)=xf'(x),\qquad |x|<R.
+  \]
+  \item 设 $f$ 为具有 Maclaurin 级数展开 $f(x)=\displaystyle\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^{n}$（$|x|<R$）的函数。证明
+  \[
+  \sum_{n=0}^{\infty}a^{n}\left(\frac{f^{(n)}(0)}{n!}x^{n}+\frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}+\cdots\right)=\frac{f(x)-af(ax)}{1-a},
+  \]
+  其中 $a\neq 1$，$|ax|<R$.
+\end{enumerate}
+
+\problink{pr}{4.69}设 $x\in\R$。证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\int_{0}^{x}\frac{(x-t)^{n}}{n!}\e^{t}\,\dd t=\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}$，$\forall n\geq 0$;
+  \item $\displaystyle\sum_{n=0}^{\infty}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=x\e^{x}$;
+  \item $\displaystyle\sum_{n=0}^{\infty}(-1)^{n}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\sinh x$.
+\end{enumerate}
+
+\problink{pr}{4.70}\textbf{含函数 $f$ 的 Maclaurin 余项的级数。}设 $f$ 为具有 Maclaurin 级数展开、收敛半径为 $R\in(0,\infty]$ 的函数。证明：对 $|x|<R$，有
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\sum_{n=1}^{\infty}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)=xf'(x)-f(x)+f(0)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}n\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)=\frac{x^{2}}{2}f''(x)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}n^{2}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)=\frac{x^{3}}{3}f'''(x)+\frac{x^{2}}{2}f''(x)$.
+\end{enumerate}
+特别地，当 $f(x)=\mathrm{Li}_k(x)$（$k\in\N$，$k\geq 2$）且 $x\in[-1,1]$ 时，我们得到多重对数级数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\sum_{n=1}^{\infty}\left(\mathrm{Li}_k(x)-x-\frac{x^{2}}{2^{k}}-\cdots-\frac{x^{n}}{n^{k}}\right)=\mathrm{Li}_{k-1}(x)-\mathrm{Li}_k(x)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}n\left(\mathrm{Li}_k(x)-x-\frac{x^{2}}{2^{k}}-\cdots-\frac{x^{n}}{n^{k}}\right)=\frac{\mathrm{Li}_{k-2}(x)}{2}-\frac{\mathrm{Li}_{k-1}(x)}{2}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}n^{2}\left(\mathrm{Li}_k(x)-x-\frac{x^{2}}{2^{k}}-\cdots-\frac{x^{n}}{n^{k}}\right)=\frac{\mathrm{Li}_{k-3}(x)}{3}-\frac{\mathrm{Li}_{k-2}(x)}{2}+\frac{\mathrm{Li}_{k-1}(x)}{6}$.
+\end{enumerate}
+当 $x=1$ 时，上述公式化为：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\sum_{n=1}^{\infty}\left(\zeta(k)-1-\frac{1}{2^{k}}-\cdots-\frac{1}{n^{k}}\right)=\zeta(k-1)-\zeta(k)$，$k>2$;
+  \item $\displaystyle\sum_{n=1}^{\infty}n\left(\zeta(k)-1-\frac{1}{2^{k}}-\cdots-\frac{1}{n^{k}}\right)=\frac{\zeta(k-2)}{2}-\frac{\zeta(k-1)}{2}$，$k>3$;
+  \item $\displaystyle\sum_{n=1}^{\infty}n^{2}\left(\zeta(k)-1-\frac{1}{2^{k}}-\cdots-\frac{1}{n^{k}}\right)=\frac{\zeta(k-3)}{3}-\frac{\zeta(k-2)}{2}+\frac{\zeta(k-1)}{6}$，$k>4$.
+\end{enumerate}
+
+\problink{pr}{4.71}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明
+  \[
+  (-1)\cdot 1^{2}+(-1)^{2}\cdot 2^{2}+\cdots+(-1)^{n}\cdot n^{2}=(-1)^{n}\frac{n(n+1)}{2},\qquad n\geq 1.
+  \]
+  \item 证明
+  \[
+  \sum_{n=1}^{\infty}(-1)^{n-1}n^{2}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{x^{2}}{2}\e^{-x},\qquad x\in\R.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.72}设 $x\in\R$。证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\sum_{n=0}^{\infty}\cos\frac{n\pi}{2}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{1}{2}\left(\sin x-\cos x+\e^{x}\right)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\sin\frac{n\pi}{2}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{1}{2}\left(-\sin x-\cos x+\e^{x}\right)$.
+\end{enumerate}
+\textbf{一个推广。}设 $f$ 为具有 Maclaurin 级数展开、收敛半径为 $R$ 的函数，且设 $x\in\R$，$|x|<R$。证明
+\[
+\sum_{n=0}^{\infty}\cos\frac{n\pi}{2}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)
+=\frac{f(x)}{2}+\frac{f(x\i)-f(-x\i)}{4\i}-\frac{f(x\i)+f(-x\i)}{4}
+\]
+且
+\[
+\sum_{n=1}^{\infty}\sin\frac{n\pi}{2}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)
+=\frac{f(x)}{2}-\frac{f(x\i)-f(-x\i)}{4\i}-\frac{f(x\i)+f(-x\i)}{4}.
+\]
+
+作为瑰宝，我们记录一个含函数 $f$ 的 Maclaurin 余项的惊人级数公式的证明。
+
+\begin{center}
+\textbf{一个含函数 $f$ 的 Maclaurin 余项的级数公式}
+\end{center}
+设 $f$ 为具有 Maclaurin 级数展开、收敛半径 $R=\infty$ 的函数。则
+\[
+\sum_{n=0}^{\infty}2^{n}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)=f(2x)-f(x),
+\]
+对一切 $x\in\R$ 成立。
+
+\textbf{证明。}我们有
+\begin{align*}
+S(x)&=\sum_{n=0}^{\infty}2^{n}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)\\
+&=f(x)-f(0)+\sum_{n=1}^{\infty}2^{n}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)\\
+&=f(x)-f(0)+\sum_{m=0}^{\infty}2^{m+1}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(m+1)}(0)}{(m+1)!}x^{m+1}\right)\\
+&=f(x)-f(0)+2\sum_{m=0}^{\infty}2^{m}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(m)}(0)}{m!}x^{m}\right)\\
+&\qquad-\sum_{m=0}^{\infty}\frac{f^{(m+1)}(0)}{(m+1)!}(2x)^{m+1}\\
+&=f(x)-f(0)+2S(x)-(f(2x)-f(0)),
+\end{align*}
+由此得到 $S(x)=f(2x)-f(x)$。
+\hfill$\blacksquare$
+
+\problink{pr}{4.73}设 $x\in\R$。证明下列级数绝对收敛，并求其和：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item \hyperlink{bib.44}{[44]} $\displaystyle\sum_{n=0}^{\infty}3^{n}\left(\sin x-x+\frac{1}{3!}x^{3}-\cdots-\frac{\sin\frac{n\pi}{2}}{n!}x^{n}\right)=\sin x\cos(2x)$;
+  \item \hyperlink{bib.41}{[41]} $\displaystyle\sum_{n=0}^{\infty}3^{n}\left(\cos x-1+\frac{1}{2!}x^{2}-\cdots-\frac{\cos\frac{n\pi}{2}}{n!}x^{n}\right)=-\sin x\sin(2x)$.
+\end{enumerate}
+
+\problink{pr}{4.74}设 $f$ 为具有 Maclaurin 级数展开、收敛半径为 $R$ 的函数，且设 $k\geq 0$。证明
+\[
+\sum_{n=k}^{\infty}\mathrm{C}_{n}^{k}f^{(n)}(0)\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=\frac{1}{k!}\int_{0}^{x}\e^{x-t}t^{k}f^{(k)}(t)\,\dd t,\qquad |x|<R.
+\]
+
+\problink{pr}{4.75}设 $f$ 为具有 Maclaurin 级数展开、收敛半径为 $R$ 的函数。计算
+\[
+\sum_{n=1}^{\infty}(-1)^{n}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right),\qquad |x|<R.
+\]
+
+\problink{pr}{4.76}设 $x\in\R$。证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item \hyperlink{bib.86}{[86]} $\displaystyle\sum_{n=1}^{\infty}(-1)^{\lfloor\frac{n}{2}\rfloor}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n}}{n!}\right)=1-\cos x$;
+  \item $\displaystyle\sum_{n=1}^{\infty}(-1)^{\lfloor\frac{n}{2}\rfloor}\left(\e^{x}-1-\frac{x}{1!}-\frac{x^{2}}{2!}-\cdots-\frac{x^{n-1}}{(n-1)!}\right)=\sin x$.
+\end{enumerate}
+\textbf{一个推广。}设 $f$ 为具有 Maclaurin 级数展开、收敛半径为 $R$ 的函数。证明：对 $|x|<R$，有
+\[
+\sum_{n=1}^{\infty}(-1)^{\lfloor\frac{n}{2}\rfloor}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)=f(0)-\frac{f(x\i)+f(-x\i)}{2}
+\]
+且
+\[
+\sum_{n=1}^{\infty}(-1)^{\lfloor\frac{n}{2}\rfloor}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n-1)}(0)}{(n-1)!}x^{n-1}\right)=\frac{f(x\i)-f(-x\i)}{2\i}.
+\]
+
+\problink{pr}{4.77}\textbf{一个壮观的 Maclaurin 级数。}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 设 $k,n\in\N$，$n\geq k$。证明
+  \[
+  \mathrm{C}_{k}^{k}+\mathrm{C}_{k}^{k+1}+\cdots+\mathrm{C}_{k}^{n}=\mathrm{C}_{k+1}^{n+1}.
+  \]
+  \item 设 $k\geq 0$ 为整数，$f$ 为具有 Maclaurin 级数展开、收敛半径 $R\in(0,\infty]$ 的函数。证明：对 $|x|<R$，有
+  \[
+  \sum_{n=k}^{\infty}\mathrm{C}_{n}^{k}\left(f(x)-f(0)-\frac{f'(0)}{1!}x-\frac{f''(0)}{2!}x^{2}-\cdots-\frac{f^{(n)}(0)}{n!}x^{n}\right)=\frac{f^{(k+1)}(x)}{(k+1)!}x^{k+1}.
+  \]
+\end{enumerate}
+
+\problink{pr}{4.78}设 $n\in\N$，$T_n(x)=\displaystyle\sum_{k=1}^{n}(-1)^{k-1}\frac{x^{2k-1}}{(2k-1)!}$ 为对应于正弦函数的 $2n-1$ 次 Maclaurin 多项式，并设
+\[
+I_n=\int_{0}^{\infty}\frac{T_n(x)-\sin x}{x^{2n+1}}\,\dd x.
+\]
+证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $I_n=-\dfrac{1}{2n(2n-1)}I_{n-1}$，$n\geq 1$;
+  \item $I_n=\dfrac{(-1)^{n-1}}{2(2n)!}\pi$.
+\end{enumerate}
+
+\problink{pr}{4.79}[O. Furdui，Traian Lalescu 全国大学生竞赛第 3 题，2015]\footnote{此题于 2015 年在罗马尼亚 Bra\c{s}ov 举行的第 8 届 Traian Lalescu 全国大学生竞赛 B 部分中给出。}设 $n\geq 0$ 为整数，$T_{2n}(x)=\displaystyle\sum_{k=1}^{n+1}(-1)^{k-1}\frac{x^{2k-2}}{(2k-2)!}$ 为对应于余弦函数的 $2n$ 次 Maclaurin 多项式，并设
+\[
+I_n=\int_{0}^{\infty}\frac{T_{2n}(x)-\cos x}{x^{2n+2}}\,\dd x.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明 $I_n=-\dfrac{1}{2n(2n+1)}I_{n-1}$，$n\geq 1$.
+  \item 计算 $I_n$.
+\end{enumerate}
+% --- END ORIGINAL ch04d.tex ---
+
+% --- BEGIN ORIGINAL ch04e.tex ---
+% ============================================================
+% 第 4 章 导数及其应用（续）
+% 4.7 节 含分数部分函数的级数：题 4.80–4.82
+% 4.8 节 单变量函数的极值：题 4.83–4.90
+% 含条件不等式宝石框、Maclaurin 不等式邀请 I 与 II
+% ============================================================
+\section{含分数部分函数的级数}
+
+\problink{pr}{4.80}证明
+\[
+\lim_{n\to\infty}\{n!\e\}=0
+\qquad\text{且}\qquad
+\lim_{n\to\infty}n\{n!\e\}=1,
+\]
+其中 $\{a\}$ 为实数 $a$ 的分数部分。
+
+\textbf{邀请：计算含取整函数与分数部分函数的级数。}
+
+\problink{pr}{4.81}\hyperlink{bib.59}{[59]}证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{n!\e\}}{n!}=\sum_{n=1}^{\infty}\left(\e-1-\frac{1}{1!}-\frac{1}{2!}-\cdots-\frac{1}{n!}\right)=1$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{(2n)!\e\}}{(2n)!}=\sum_{n=1}^{\infty}\left(\e-1-\frac{1}{1!}-\frac{1}{2!}-\cdots-\frac{1}{(2n)!}\right)=1-\frac{\cosh 1}{2}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{(2n-1)!\e\}}{(2n-1)!}=\sum_{n=1}^{\infty}\left(\e-1-\frac{1}{1!}-\frac{1}{2!}-\cdots-\frac{1}{(2n-1)!}\right)=\frac{\cosh 1}{2}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}(-1)^{n}\frac{\{n!\e\}}{n!}=\sum_{n=1}^{\infty}(-1)^{n}\left(\e-1-\frac{1}{1!}-\frac{1}{2!}-\cdots-\frac{1}{n!}\right)=1-\cosh 1$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{n!\e\}}{n!}x^{n}=\e^{x}-\frac{\e^{x}}{x-1}+1$，$x\neq 1$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\lfloor n!\e\rfloor}{n!}x^{n}=\frac{\e^{x}}{1-x}-1$，$x\in(-1,1)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\left\lfloor\frac{n!}{\e}\right\rfloor}{n!}=\frac{\e}{2}-\frac{3}{2\e}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\left\lfloor\frac{n!}{\e}\right\rfloor}{n!}x^{n}=\frac{x}{\e(1-x)}+\frac{\e^{x}}{2}+\frac{x+1}{x-1}\cdot\frac{\e^{-x}}{2}$，$x\neq 1$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\left\{\frac{n!}{\e}\right\}}{n!}x^{n}=-\frac{1}{2}\left(\e^{x}+\frac{x+1}{x-1}\e^{-x}\right)$，$x\in[-1,1)$;
+  \item $\displaystyle\sum_{n=1}^{\infty}(-1)^{n}\{n!\e\}=1-\e+\ln 2+\int_{0}^{1}\e^{x}\ln(2-x)\,\dd x$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{n!\e\}}{n}=\int_{0}^{1}\frac{\e^{x}-1}{x}\,\dd x$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\left(\{n!\e\}-\frac{1}{n+1}\right)=2-\e+\int_{0}^{1}\frac{\e^{x}-1}{x}\,\dd x$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{(2n-1)!\sinh 1\}}{(2n-1)!}=\frac{1}{2\e}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{(2n)!\cosh 1\}}{(2n)!}=1-\cosh 1+\frac{\sinh 1}{2}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{(2n)!\cos 1\}}{(2n)!}=\frac{\cosh 1}{2}-\frac{\cos 1}{2}-\frac{\sin 1}{2}$;
+  \item $\displaystyle\sum_{n=1}^{\infty}\frac{\{(2n-1)!\sin 1\}}{(2n-1)!}=\frac{\cos 1}{2}+\frac{\sinh 1}{2}$.
+\end{enumerate}
+
+\problink{pr}{4.82}\hyperlink{bib.59}{[59]}设 $k\geq 0$ 为整数。证明
+\[
+\sum_{n=1}^{\infty}\frac{\{(n+k)!\e\}}{n!}=\frac{\e}{k+1}-k!\left(\e-1-\frac{1}{1!}-\cdots-\frac{1}{k!}\right).
+\]
+
+\section{单变量函数的极值}
+
+\textbf{单变量函数的局部极值点。}设 $I\subseteq\R$ 为开区间，$n\in\N$，$n\geq 2$，$f\colon I\to\R$ 在 $I$ 上 $n$ 次可导，且 $x_0\in I$ 满足
+\[
+f'(x_0)=f''(x_0)=\cdots=f^{(n-1)}(x_0)=0,\qquad f^{(n)}(x_0)\neq 0.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 若 $n$ 为偶数，则 $x_0$ 是 $f$ 的局部极值点，具体如下：若 $f^{(n)}(x_0)>0$，则 $x_0$ 是 $f$ 的局部极小点；若 $f^{(n)}(x_0)<0$，则 $x_0$ 是 $f$ 的局部极大点。
+  \item 若 $n$ 为奇数，则 $x_0$ 不是 $f$ 的局部极值点，它是拐点。
+\end{enumerate}
+
+\problink{pr}{4.83}求：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 函数 $f\colon\R\to\R$，$f(x)=8\sin x+15\cos x$ 的最小值与最大值；
+  \item 函数 $f\colon\R\to\R$，$f(x)=\sinh x-\dfrac{\cosh^{2}x-1}{2}$ 的最大值；
+  \item 函数 $f\colon(-\infty,0)\to\R$，$f(x)=\arctan^{2}x-\dfrac{\pi}{2}\arctan\dfrac{1}{x}$ 的最小值；
+  \item 函数 $f\colon\R\to\R$，$f(x)=x(x+5)(x+10)(x+15)$ 的最小值。
+\end{enumerate}
+
+\problink{pr}{4.84}求函数 $f\colon\R\to\R$，$f(x)=x^{5}-x$ 在集合 $C=\{x\in\R\mid x^{4}+4\leq 5x^{2}\}$ 上的最小值与最大值。
+
+\problink{pr}{4.85}求下列函数的局部极值点与局部极值：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R\to\R$，$f(x)=\dfrac{x}{x^{2}+1}$;
+  \item $f\colon\R\to\R$，$f(x)=\dfrac{x^{2}}{x^{4}+1}$;
+  \item $f\colon\R\to\R$，$f(x)=3x^{5}-15x^{4}-25x^{3}+1$;
+  \item $f\colon\R\to\R$，$f(x)=x^{6}-16x^{3}-1$;
+  \item $f\colon\R\to\R$，$f(x)=x\e^{-x^{2}}$;
+  \item $f\colon\R\to\R$，$f(x)=x^{2}\e^{-x^{2}}$;
+  \item $f\colon\R\to\R$，$f(x)=\cosh(3x)$;
+  \item $f\colon(0,\infty)\to\R$，$f(x)=x\ln^{2}x$;
+  \item $f\colon(0,\infty)\to\R$，$f(x)=x^{x}$;
+  \item $f\colon\R\to\R$，$f(x)=\e^{x}\cos x$;
+  \item $f\colon\R\to\R$，$f(x)=\arctan\left(x\e^{x}\right)$;
+  \item $f\colon\R\to\R$，$f(x)=2\sin x+x^{2}+\pi x$;
+  \item $f\colon\R\to\R$，$f(x)=2\sin x-x^{2}-\pi x$.
+\end{enumerate}
+
+\problink{pr}{4.86}求点 $(0,33)$ 到抛物线 $x=4y^{2}$ 的距离。
+
+\problink{pr}{4.87}设 $b\in\R$。求点 $(0,b)$ 到抛物线 $x^{2}=4y$ 的距离。
+
+\problink{pr}{4.88}[A. Dobo\c{s}an，1978]设 $a,b,c\in\R$，且 $ab<0$。若 $m$ 与 $M$ 是 $f\colon\R\to\R$，$f(x)=ax^{5}+bx^{3}+c$ 的局部最小值与局部最大值，则
+\[
+M+m=2c\qquad\text{且}\qquad Mm=\frac{108b^{5}}{3125a^{3}}+c^{2}.
+\]
+
+作为瑰宝，我们记录一个二元条件不等式的证明。
+
+\begin{center}
+\textbf{一颗含条件不等式的瑰宝}
+\end{center}
+若 $x,y\geq 0$ 且 $x+y=2$，则 $x^{2}+xy+y^{2}\geq 3$。
+\textbf{证明.}设 $x=1+\alpha$，$y=1-\alpha$，$\alpha\in[0,1]$。我们有
+\[
+x^{2}+xy+y^{2}=(1+\alpha)^{2}+1-\alpha^{2}+(1-\alpha)^{2}=3+\alpha^{2}\geq 3,
+\]
+等号当且仅当 $x=y=1$ 时取得。
+\hfill$\blacksquare$
+
+\problink{pr}{4.89}设 $n\in\N$ 且 $x,y\geq 0$，$x+y=2$。证明 $x^{n}-xy+y^{n}\geq 1$。
+
+\prob{pr}{4.90}\textbf{开放问题。}设 $a,b\in\R$，$a^{2}+b^{2}\neq 0$。求：
+\begin{itemize}[nosep]
+  \item $\displaystyle\max_{x\in\R}\{\sin(ax)+\sin(bx)\}$;
+  \item $\displaystyle\max_{x\in\R}\{\sin(ax)+\cos(bx)\}$.
+\end{itemize}
+
+\textbf{邀请：Maclaurin 不等式。}
+
+\textbf{I.} 设 $k\in\N$，$f$ 为具有 Maclaurin 级数展开、收敛半径 $R\in\{1,\infty\}$ 的函数。若 $f^{(n)}(0)\geq 0$，$\forall n\geq 0$，则
+\[
+f\left(\frac{x^{2k+2}}{2k+2}\right)-2f\left(\frac{x^{2k+1}}{2k+1}\right)+f\left(\frac{x^{2k}}{2k}\right)\geq 0,\qquad \forall x\in(-R,R).
+\]
+\textbf{证明.}计算表明
+\[
+f\left(\frac{x^{2k+2}}{2k+2}\right)-2f\left(\frac{x^{2k+1}}{2k+1}\right)+f\left(\frac{x^{2k}}{2k}\right)
+=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^{2kn}\left(\frac{x^{2n}}{(2k+2)^{n}}-2\frac{x^{n}}{(2k+1)^{n}}+\frac{1}{(2k)^{n}}\right).
+\]
+记 $x^{n}=t$，并观察到
+\[
+\frac{t^{2}}{(2k+2)^{n}}-\frac{2t}{(2k+1)^{n}}+\frac{1}{(2k)^{n}}>0,\qquad \forall t\in\R.
+\]
+这源于二次函数的判别式 $\Delta<0$。
+\hfill$\blacksquare$
+
+\textbf{$k=1$ 的情形。}若 $f$ 为具有 Maclaurin 级数展开、收敛半径 $R\in\{1,\infty\}$ 的函数，且 $f^{(n)}(0)\geq 0$，$\forall n\geq 0$，则
+\[
+f\left(\frac{x^{4}}{4}\right)-2f\left(\frac{x^{3}}{3}\right)+f\left(\frac{x^{2}}{2}\right)\geq 0,\qquad \forall x\in(-R,R).
+\]
+\textbf{应用.}下列不等式成立：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\e^{\frac{x^{4}}{4}}-2\e^{\frac{x^{3}}{3}}+\e^{\frac{x^{2}}{2}}\geq 0$，$\forall x\in\R$;
+  \item $\cosh\left(\dfrac{x^{4}}{4}\right)-2\cosh\left(\dfrac{x^{3}}{3}\right)+\cosh\left(\dfrac{x^{2}}{2}\right)\geq 0$，$\forall x\in\R$;
+  \item $\dfrac{2}{4-x^{4}}-\dfrac{3}{3-x^{3}}+\dfrac{1}{2-x^{2}}\geq 0$，$\forall x\in[-1,1]$;
+  \item $\dfrac{2^{2n-1}}{(4-x^{4})^{n}}-\dfrac{3^{n}}{(3-x^{3})^{n}}+\dfrac{2^{n-1}}{(2-x^{2})^{n}}\geq 0$，$\forall x\in[-1,1]$，$n\in\N$;
+  \item $\left(1-\dfrac{x^{4}}{4}\right)\left(1-\dfrac{x^{2}}{2}\right)\leq\left(1-\dfrac{x^{3}}{3}\right)^{2}$，$\forall x\in[-1,1]$;
+  \item $\left(1-\dfrac{x^{2k+2}}{2k+2}\right)\left(1-\dfrac{x^{2k}}{2k}\right)\leq\left(1-\dfrac{x^{2k+1}}{2k+1}\right)^{2}$，$\forall x\in[-1,1]$，$k\in\N$.
+\end{enumerate}
+
+\textbf{II.} 设 $f$ 为具有 Maclaurin 级数展开、收敛半径 $R\in\{1,\infty\}$ 的函数。若 $f^{(n)}(0)\geq 0$，$\forall n\geq 0$，则
+\[
+f\left(x^{6}\right)-4f\left(x^{5}\right)+6f\left(x^{4}\right)-4f\left(x^{3}\right)+f\left(x^{2}\right)\geq 0,\qquad \forall x\in(-R,R).
+\]
+\textbf{证明.}计算表明
+\[
+f\left(x^{6}\right)-4f\left(x^{5}\right)+6f\left(x^{4}\right)-4f\left(x^{3}\right)+f\left(x^{2}\right)
+=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^{2n}\left(x^{n}-1\right)^{4}\geq 0,
+\]
+等号当 $x=0$ 或 $x=1$ 时取得。
+\hfill$\blacksquare$
+
+\textbf{应用.}我们考虑 $f$ 分别取 $\e^{x}$、$\cosh x$、$\dfrac{1}{1-x}$、$\ln(1-x)$ 的特定情形，可得下列不等式成立：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item [g] [V. Brayman，2020] $\e^{x^{6}}-4\e^{x^{5}}+6\e^{x^{4}}-4\e^{x^{3}}+\e^{x^{2}}\geq 0$，$\forall x\in\R$;
+  \item [h] $\cosh(x^{6})-4\cosh(x^{5})+6\cosh(x^{4})-4\cosh(x^{3})+\cosh(x^{2})\geq 0$，$\forall x\in\R$;
+  \item [i] $\dfrac{1}{1-x^{6}}-\dfrac{4}{1-x^{5}}+\dfrac{6}{1-x^{4}}-\dfrac{4}{1-x^{3}}+\dfrac{1}{1-x^{2}}\geq 0$，$\forall x\in(-1,1)$;
+  \item [j] $(1-x^{2})(1-x^{4})^{6}(1-x^{6})\leq(1-x^{3})^{4}(1-x^{5})^{4}$，$\forall x\in[-1,1]$.
+\end{enumerate}
+\textbf{一个挑战.}证明不等式 (j) 对一切 $x\in\R$ 成立。
+% --- END ORIGINAL ch04e.tex ---

@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+% ============================================================
+% 《数学分析习题集》(Problems in Mathematical Analysis)
+% Piotr Biler, Alfred Witkowski 著
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 数学分析习题集【Piotr Biler】.tex
+%   xelatex 数学分析习题集【Piotr Biler】.tex
+% 模板: elegantbook 4.7 (lang=cn, scheme=chinese)
+% 内容: 由 content.tex 录入，content.tex \input{chapters/ch0N.tex}
+% 录入规范: 短公式(<20字符)一律行内 $...$ 与中文同行；≥20 字符
+% 单独一行的公式统一居中。
+% 习题编号沿用原书"章号.题号"形式 (1.1, 1.2, ..., 2.1, ...)
+% ============================================================
+\documentclass[lang=cn,scheme=chinese,10pt,green]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{数学分析习题集}
+\subtitle{Problems in Mathematical Analysis}
+\author{三千弱水}
+\institute{}
+\date{\today}
+\version{1.0}
+\bioinfo{原书作者}{Piotr Biler, Alfred Witkowski}
+\cover{cover.jpg}
+\logo{logo-blue.png}
+
+\extrainfo{本书翻译仅用于个人学习交流，不作任何商业用途。}
+
+% 调整封面色块
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\T}{\mathbb{T}}   % 圆周群
+\newcommand{\Sp}{\mathbb{S}}  % 球面
+\newcommand{\e}{\mathrm{e}}   % Euler 常数
+\newcommand{\iunit}{\mathrm{i}} % 虚数单位
+\renewcommand{\i}{\mathrm{i}} % 虚数单位 (避免与 dotless i 冲突)
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{stmaryrd}   % \llbracket, \rrbracket
+\usepackage{graphicx}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{eso-pic}    % 水印
+
+\usepackage{hyperref}
+% -------- 超链接外观 --------
+% 电子版保留全部跳转功能，但去掉红/绿边框与彩色文字，符合纸质出版观感。
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfstartview=FitH,
+  pdftitle={数学分析习题集},
+  pdfauthor={Piotr Biler, Alfred Witkowski},
+  pdfsubject={Problems in Mathematical Analysis},
+  pdfkeywords={数学分析, 习题集, Problems, Mathematical Analysis}
+}
+
+% -------- 题号锚点命令（双向交叉引用） --------
+% \prob{N.M}     ：题目编号。若该题在"参考答案"中有解，编号即为可点击链接，
+%                  点击跳至对应答案；无答案的题退化为普通加粗编号。
+% \ansp{N.M}     ：答案编号，始终可点击，跳回对应题目。
+% \hintp{N.M}    ：提示编号（备用）。
+% 说明：这里用 \hypertarget / \hyperlink 而非 \phantomsection，
+%       不会递增 section 计数器，因此不会触发 "Counter too large"。
+\newcommand{\prob}[1]{\hypertarget{prob:#1}{\textbf{#1.}}}
+\newcommand{\problink}[1]{\hypertarget{prob:#1}{\textbf{\hyperlink{ans:#1}{#1.}}}}
+\newcommand{\ansp}[1]{\hypertarget{ans:#1}{\textbf{\hyperlink{prob:#1}{#1.}}}}
+\newcommand{\hintp}[1]{\hypertarget{hint:#1}{\textbf{#1.}}}
+
+% -------- 全文水印 --------
+% 用 eso-pic 铺在页面底层；gray!16 混合出浅灰，
+% 打印淡、复印后仍可辨识来源。封面页由 \ClearShipoutPicture 控制跳过。
+\newcommand{\wmtext}{公众号：学习资料杂货铺}
+\AddToShipoutPictureBG{%
+  \AtPageCenter{%
+    \makebox(0,0){%
+      \rotatebox{45}{\scalebox{2.4}{\color{gray!16}\kaishu \wmtext}}%
+    }%
+  }%
+}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+% 模板默认提供 \logo 命令；\@logo 不存在是正常情况（maketitle 通过 \ifcsname 检测），无需修补。
+
+% -------- 页眉与章标题编号 --------
+% 奇偶页页眉统一显示"当前章节"，翻到任意一页都能看出身处哪一章/哪一节。
+% （原方案为：偶数页显示章、奇数页显示节。但本书多数章内没有 \section，
+%   奇数页会一直沿用上一章残留的 \rightmark，出现"章不对节"的错乱，故统一用 \leftmark。）
+% 注：\chaptername 里若直接用 \thechapter，页眉会显示"第 7 章"（阿拉伯数字），
+%     与正文"第七章"不一致。这里改用 ctex 的 \CTEXthechapter（章标题同源的中文数字）。
+%     坑记录：\zhnum/\zhnumber 要传"计数器名"，传 \arabic{chapter} 会报
+%     "is not a LaTeX counter"；传 chapter 名虽不报错，但 \markboth 内部用
+%     \protected@xdef 展开，\zhnumber 被保护到 shipout 才执行，结果成了"第零章"。
+%     \CTEXthechapter 在本 ctex 版本未定义。故改用完全可展开的 \ifcase 直接映射。
+\newcommand{\chapcn}{%
+  \ifcase\arabic{chapter}零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\else 零\fi}
+\renewcommand{\chaptername}{第\chapcn 章}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{第\chapcn 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[ER,OL]{\color{main}\nouppercase\leftmark}
+
+% -------- 目录设置 --------
+% 只列到 section；参考答案各章分节用 \section*（不进目录），
+% 目录中仅保留一条"参考答案"，避免十条平级条目堆叠。
+\setcounter{tocdepth}{1}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+% 修复 elegantbook 4.7 在含中文时 cftchapnumwidth 计算溢出
+\setlength{\cftchapnumwidth}{3.5em}
+\makeatother
+
+\begin{document}
+
+\maketitle
+
+% -------- 修复 elegantbook 4.7 的页码 bug --------
+% \maketitle 内部执行了 \pagenumbering{Alph} 且从不恢复，
+% 导致全书页码用大写字母编号；\Alph 最多只到 26 (Z)，
+% 正文超过 26 页就会报 "Counter too large"。
+% 这里在封面之后立即改回：前言/目录用 Roman，正文用 arabic。
+\pagenumbering{Roman}
+
+\buildtoc
+
+% ============================================================
+% 正文内容（content.tex）
+% ============================================================
+\input{content.tex}
+
+\end{document}

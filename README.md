@@ -1,30 +1,36 @@
-# 数学分析仓库
+# 三千弱水 · 数学分析
 
-周民强编著《数学分析习题演练》第二版（科学出版社，第一、二册 2010 年，第三册 2012 年）的 LaTeX 排版、原书勘误与整理稿复核。三册分别编译，使用 [ElegantBook 4.7](https://ctan.org/pkg/elegantbook) 中文模式。原书题号用于跨版本定位。
+## 书籍与讲义
 
-**主要入口** · [第一册](vol1/main.tex) · [第二册](vol2/main.tex) · [第三册](vol3/main.tex) · [勘误](ERRATA.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+| 项目 | 阅读与维护 |
+| --- | --- |
+| 周民强《数学分析习题演练》（第 2 版） | [第一册](books/exercise-drills/vol1/main.tex) · [第二册](books/exercise-drills/vol2/main.tex) · [第三册](books/exercise-drills/vol3/main.tex) · [进度](books/exercise-drills/PROGRESS.md) · [勘误](books/exercise-drills/ERRATA.md) |
+| 谢惠民等《数学分析习题课讲义》（第 2 版） | [上册](books/lecture-notes/upper/main.tex) · [下册](books/lecture-notes/lower/main.tex) · [进度](books/lecture-notes/PROGRESS.md) · [勘误](books/lecture-notes/ERRATA.md) |
+| 《数学分析习题集：中高难度1000例》 | [LaTeX](books/advanced-analysis-1000/main.tex) · [PDF](books/advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) · [编译说明](books/advanced-analysis-1000/README.md) |
 
-| 册 | 编译入口 | 当前录入范围 | 批次 |
-| --- | --- | --- | --- |
-| 第一册 | [vol1/main.tex](vol1/main.tex) | 第 1–6 章及补记，原书第 1–355 页 | 全册完成 |
-| 第二册 | [vol2/main.tex](vol2/main.tex) | 第 1–6 章及补记，原书第 1–428 页 | 全册完成 |
-| 第三册 | [vol3/main.tex](vol3/main.tex) | 第 1–8 章及 72 道补充练习与解答，原书第 1–423 页 | 全册完成 |
+《习题演练》三册分别编译，题号沿用原书。《习题课讲义》保留原小节、题号和页码。两套书共用 [封面与排版素材](books/common/)。
 
-[18 批录入页码与进度](PROGRESS.md) · [已核实的勘误与复核断点](ERRATA.md)
+## 专题与扩展资料
 
-## 《数学分析习题课讲义（第 2 版）》
+| 入口 | 内容 |
+| --- | --- |
+| [数学分析译著](translations/) | Rudin、卓里奇、Pólya–Szegő、Biler 等 9 套书稿 |
+| [高校课程试题](exams/) | 北大、清华相关历年试卷、专题题解与课程作业 |
+| [专题笔记](topics/sequence-limsup-liminf/) | 数列上下极限讲义与源码 |
+| [全国大学生数学竞赛辅导](training/undergraduate-contest/) | 《数学分析篇》 |
+| [教材、PDF 与 ZIP 索引](resources/) | 教材成品、竞赛训练及微积分专题 |
 
-谢惠民等编、高等教育出版社出版的上下册习题解析，沿用 ElegantBook 中文模式。可查看[编译入口、录入进度及题面核验](lecture-notes/)。
-
-## 专题习题集
-
-[《数学分析习题集：中高难度1000例》](advanced-analysis-1000/)收录 20 章、1000 道习题。可直接阅读 [PDF](advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf)，或使用 [LaTeX 源码](advanced-analysis-1000/main.tex)编译。
+[迁移记录与校验清单](docs/migration-2026-11-16.md) · [全部 GitHub 仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
 
 ## 编译
 
-使用 TeX Live 2026（XeLaTeX、latexmk、ElegantBook 4.7 和中文语言包）。若使用由 tlmgr 管理的 TeX Live，可安装缺少的组件。
+书籍使用 XeLaTeX、latexmk 与 ElegantBook 中文模式。在由 tlmgr 管理的 TeX Live 中可安装 `collection-xetex collection-langchinese elegantbook newtx pgfplots`。
 
-    tlmgr install collection-xetex collection-langchinese elegantbook newtx
-    make
+| 目标 | 命令 |
+| --- | --- |
+| 《习题演练》三册 | `make` |
+| 《习题演练》单册 | `make vol1`、`make vol2` 或 `make vol3` |
+| 《习题课讲义》 | `make lectures-upper` 或 `make lectures-lower` |
+| 《中高难度1000例》 | `make advanced` |
 
-单册可用 `make vol1`、`make vol2` 或 `make vol3`。输出位于 `build/vol1/main.pdf` 等目录。章节源码由对应的 `main.tex` 引入，扫描件是逐页复核的原书来源。
+默认输出为 `build/<目标>/main.pdf`。译著及课程题库各自附有编译与核验说明。

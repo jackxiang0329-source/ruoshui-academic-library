@@ -1,0 +1,525 @@
+% !TeX program = xelatex
+\documentclass{elegantbook}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\newcommand{\ls}{\limsup\limits_{n\to\infty}}
+\newcommand{\li}{\liminf\limits_{n\to\infty}}
+\newcommand{\ER}{\overline{\mathbb R}}
+\newcommand{\CL}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bb}{\mathbb}
+\title{数学分析中的数列上下极限}
+\author{}
+\date{2026年10月}
+
+\AddToShipoutPictureBG{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=45,scale=3.0,text=elegantgray!18,font=\itshape] at (current page.center) {公众号：三千弱水杂谈};
+\end{tikzpicture}%
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[elegantpaper] (current page.south west) rectangle (current page.north east);
+  \fill[elegantnavy] ($(current page.north west)+(0,-3.35cm)$)
+    rectangle ($(current page.north east)+(0,-18.05cm)$);
+  % Restrained geometrical motif; all principal texts are centered on the page.
+  \foreach \r in {1.0,1.6,2.2,2.8,3.4,4.0}{
+    \draw[white,opacity=.065,line width=.7pt]
+      ($(current page.north east)+(-1.45,-13.8)$) circle (\r cm);
+  }
+  \draw[elegantgold,line width=1.4pt]
+    ($(current page.north)+(-5.4,-5.5)$) -- ($(current page.north)+(5.4,-5.5)$);
+  \node[text=white,font=\bfseries\zihao{1},align=center]
+    at ($(current page.north)+(0,-9.00cm)$) {数学分析中的};
+  \node[text=white,font=\bfseries\zihao{0},align=center]
+    at ($(current page.north)+(0,-11.25cm)$) {数列上下极限};
+  \draw[elegantteal!85!white,line width=3pt]
+    ($(current page.north)+(-1.1,-13.25)$) -- ($(current page.north)+(1.1,-13.25)$);
+  \node[text=white!82,font=\Large,align=center]
+    at ($(current page.north)+(0,-14.72cm)$) {讲\quad 义};
+  \draw[elegantgold,line width=1.4pt]
+    ($(current page.north)+(-5.4,-16.45)$) -- ($(current page.north)+(5.4,-16.45)$);
+  \node[text=elegantgray,font=\large]
+    at ($(current page.north)+(0,-20.25cm)$) {2026 年 10 月};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\tableofcontents
+\mainmatter
+\chapter{定义、尾集与子列}
+\section{上下极限的定义}
+设 $x_n\in\bb R$，令
+\[
+S_n=\sup\{x_k:k\ge n\},\qquad I_n=\inf\{x_k:k\ge n\},
+\]
+其中上下确界可取扩展实数。因为 $S_n\ge S_{n+1}$ 且 $I_n\le I_{n+1}$，故二者在 $\ER$ 中的极限总存在。定义
+\begin{keyidea}[title={定义：数列上极限与下极限}]
+\[
+\boxed{\ls x_n=\lim_{n\to\infty}S_n=\inf_{n\ge1}\sup_{k\ge n}x_k},\qquad
+\boxed{\li x_n=\lim_{n\to\infty}I_n=\sup_{n\ge1}\inf_{k\ge n}x_k}.
+\]
+特别地，$\li x_n\le\ls x_n$，并且这两个量始终属于 $\ER$。
+\end{keyidea}
+这里“极限存在”均指\emph{扩展实数意义}下存在，不必是有限实数极限。例如 $x_n=n$ 的上下极限均为 $+\infty$；$x_n=(-1)^n n$ 的下、上极限分别为 $-\infty$、$+\infty$。
+\begin{center}
+\begin{tikzpicture}[x=.67cm,y=.75cm]
+\draw[->,elegantgray] (0,-2.35)--(0,2.4) node[above] {$x_n$};
+\draw[->,elegantgray] (0,0)--(13.7,0) node[right] {$n$};
+\draw[elegantteal,very thick] (1,1.95)--(3,1.95)--(3,1.73)--(6,1.73)--(6,1.49)--(9,1.49)--(9,1.29)--(12.8,1.29);
+\draw[elegantgold,very thick] (1,-1.98)--(4,-1.98)--(4,-1.7)--(7,-1.7)--(7,-1.46)--(10,-1.46)--(10,-1.3)--(12.8,-1.3);
+\foreach \x/\y in {1.2/1.89,2/-1.92,2.9/1.81,3.8/-1.81,4.7/1.6,5.6/-1.6,6.5/1.4,7.4/-1.41,8.3/1.38,9.2/-1.35,10.1/1.25,11/-1.27,11.9/1.23,12.7/-1.24}{\fill[elegantnavy] (\x,\y) circle (2pt);}
+\node[elegantteal,anchor=west] at (1,2.22) {$S_n$ 递减};
+\node[elegantgold!85!black,anchor=west] at (1,-2.19) {$I_n$ 递增};
+\end{tikzpicture}
+\end{center}
+\section{扩展实数意义的子列极限}
+称 $x_{n_j}\to+\infty$ 是一个\emph{扩展实数子列极限}，如果对每个 $M\in\bb R$，最终有 $x_{n_j}>M$；对 $-\infty$ 同理。记
+\[\CL(x)=\bigl\{\ell\in\ER:\exists n_1<n_2<\cdots,\ x_{n_j}\to\ell\bigr\}.\]
+\begin{theorem}[上下极限的子列刻画]\label{thm:subseq}
+对任何实数列，都有
+\[
+\boxed{\ls x_n=\max\CL(x),\qquad\li x_n=\min\CL(x)}.
+\]
+换言之，极端的两个子列极限\emph{可以取到}，其余一切扩展实数子列极限都在它们之间。
+\end{theorem}
+\begin{proof}
+令 $A=\lim S_n$，并约定 $n_0=0$。若 $A$ 有限，则 $S_n$ 从某处起为有限实数。递归选取 $N_j>n_{j-1}$，使 $N_j\ge j$、$|S_{N_j}-A|<1/j$；由上确界的定义，可选 $n_j\ge N_j$ 满足 $S_{N_j}-1/j<x_{n_j}\le S_{N_j}$，于是 $x_{n_j}\to A$。
+
+若 $A=+\infty$，则每个尾集均无上界（否则 $S_n$ 从该处起有界，不可能极限为 $+\infty$），递归选 $n_j>n_{j-1}$ 使 $x_{n_j}>j$。若 $A=-\infty$，由 $x_n\le S_n\to-\infty$ 可知整个数列趋于 $-\infty$。因此 $A\in\CL(x)$。对任一 $x_{n_j}\to\ell\in\ER$，固定 $N$ 时从某处起 $n_j\ge N$，故 $x_{n_j}\le S_N$，令 $j\to\infty$ 得 $\ell\le S_N$；再令 $N\to\infty$ 得 $\ell\le A$。所以 $A$ 是最大子列极限。
+
+下极限结论将 $x_n$ 换成 $-x_n$ 得到。\end{proof}
+\begin{caution}[title={无穷子列极限}]
+仅考虑有限收敛子列不足以刻画一切实数列。例如 $x_n=n$ 没有有限收敛子列，但其上下极限均为 $+\infty$。
+\end{caution}
+\section{若干基本等价条件}
+\begin{property}[达到极端子列极限的充要条件]
+对 $A\in\ER$，$\ls x_n=A$ 当且仅当：存在子列 $x_{n_j}\to A$，且每一个在 $\ER$ 中收敛的子列，其极限不超过 $A$。下极限为 $B$ 时，将“不超过”换成“不小于”。
+\end{property}
+\begin{proof}由定理 \ref{thm:subseq} 立即得到必要性。反过来，$A$ 本身是子列极限，且没有比 $A$ 更大的子列极限，故它等于最大子列极限，即上极限。下极限同理。\end{proof}
+\begin{property}[有限上、下极限的 $\eps$ 判别]\label{prop:eps}
+设 $A\in\bb R$。则 $\ls x_n=A$ 当且仅当对每个 $\eps>0$：
+\begin{enumerate}
+\item 存在 $N$，使 $n\ge N$ 时 $x_n<A+\eps$；
+\item 对每个 $N$，存在 $n\ge N$，使 $x_n>A-\eps$。
+\end{enumerate}
+相应地，$\li x_n=B\in\bb R$ 当且仅当 $x_n>B-\eps$ 最终成立，并且 $x_n<B+\eps$ 在每个尾部至少出现一次。
+\end{property}
+\begin{proof}
+当 $S_n\downarrow A$ 时，充分大的 $S_N<A+\eps$，于是首条件成立；又因 $S_N\ge A>A-\eps$，上确界性质确保尾部有项超过 $A-\eps$。反过来，首条件保证 $\lim S_n\le A+\eps$，第二条件保证每个 $S_N\ge A-\eps$，故 $A-\eps\le\lim S_n\le A+\eps$。令 $\eps\downarrow0$。下极限由应用于 $-x_n$ 的同一论证得到。\end{proof}
+\begin{property}[普通收敛的判别]
+对于 $L\in\bb R$，
+\[\boxed{x_n\to L\quad\Longleftrightarrow\quad\li x_n=\ls x_n=L}.\]
+若等式两端取值为 $+\infty$ 或 $-\infty$，结论对应的是\emph{发散到无穷}而非实数收敛。
+\end{property}
+\begin{proof}若 $x_n\to L$，每个尾集最终包含在 $(L-\eps,L+\eps)$ 中，故 $S_n,I_n\to L$。反之，由 $I_n\le x_n\le S_n$ 以及夹逼定理知 $x_n\to L$。\end{proof}
+\chapter{比较、四则运算与绝对值}
+\section{符号、常数与序关系}
+\begin{property}[取负号交换上下极限]
+对任何实数列，
+\[\ls(-x_n)=-\li x_n,\qquad\li(-x_n)=-\ls x_n.\]
+\end{property}
+\begin{proof}对每个 $n$，$\sup_{k\ge n}(-x_k)=-\inf_{k\ge n}x_k$，取极限即可。\end{proof}
+\begin{property}[常数倍]
+对 $c>0$，$\ls(cx_n)=c\ls x_n$、$\li(cx_n)=c\li x_n$；对 $c<0$，
+\[\ls(cx_n)=c\li x_n,\qquad\li(cx_n)=c\ls x_n.\]
+对 $c=0$，两个值均为 $0$。当 $c=0$ 时应直接计算，而不使用 $0\cdot(\pm\infty)$。
+\end{property}
+\begin{proof}常数正倍乘可从上、下确界提出；负倍乘另由性质 4 完成。$c=0$ 时数列恒为零。\end{proof}
+\begin{property}[常数平移]
+对任何 $c\in\bb R$，
+\[\ls(x_n+c)=\ls x_n+c,\qquad\li(x_n+c)=\li x_n+c.\]
+\end{property}
+\begin{proof}每个尾集平移不改变上下确界的差值，且扩展实数加有限实数始终有定义。\end{proof}
+\begin{property}[序保持]
+若从某项起 $x_n\le y_n$，则
+\[\ls x_n\le\ls y_n,\qquad\li x_n\le\li y_n.\]
+\end{property}
+\begin{proof}对所有足够大的 $N$，同时有 $\sup_{k\ge N}x_k\le\sup_{k\ge N}y_k$ 和 $\inf_{k\ge N}x_k\le\inf_{k\ge N}y_k$；取极限即得。\end{proof}
+\section{和与积}
+\begin{lemma}[小扰动稳定性]
+若 $e_n\to0$，则 $\ls(x_n+e_n)=\ls x_n$ 且 $\li(x_n+e_n)=\li x_n$；原列\emph{无须有界}。
+\end{lemma}
+\begin{proof}任取 $\eps>0$，最终有 $x_n-\eps\le x_n+e_n\le x_n+\eps$。由性质 6、7 的序保持与平移公式，$\ls x_n-\eps\le\ls(x_n+e_n)\le\ls x_n+\eps$；当 $\ls x_n$ 无穷时可直接使用两侧同为该无穷端点的事实。下极限同理。\end{proof}
+\begin{property}[加上收敛数列]
+若 $a_n\to c\in\bb R$，则对任何实数列 $b_n$，
+\[\ls(a_n+b_n)=c+\ls b_n,\qquad\li(a_n+b_n)=c+\li b_n.\]
+\end{property}
+\begin{proof}因为 $a_n+b_n=(b_n+c)+(a_n-c)$ 且 $a_n-c\to0$，先用小扰动稳定性，再用平移公式。\end{proof}
+\begin{property}[和式不等式]\label{prop:sum}
+若 $x_n,y_n$ 均有界，则
+\[\begin{aligned}
+\ls(x_n+y_n)&\le\ls x_n+\ls y_n,\\
+\li(x_n+y_n)&\ge\li x_n+\li y_n.
+\end{aligned}\]
+进一步记 $A_x=\ls x_n,\ B_x=\li x_n$（$y$ 同理），则有
+\begin{align*}
+A_x+B_y&\le\ls(x_n+y_n)\le A_x+A_y,\\
+B_x+B_y&\le\li(x_n+y_n)\le B_x+A_y.
+\end{align*}
+\end{property}
+\begin{proof}令 $S_N^x=\sup_{k\ge N}x_k$，$S_N^y$ 同理。逐项 $x_k+y_k\le S_N^x+S_N^y$，故 $\sup_{k\ge N}(x_k+y_k)\le S_N^x+S_N^y$。令 $N\to\infty$ 得第一不等式；对 $-x_n,-y_n$ 应用它，便得下极限不等式。设 $z_n=x_n+y_n$。利用刚证明的上极限次可加性，
+$A_x=\ls(z_n-y_n)\le\ls z_n-B_y$，从而 $A_x+B_y\le\ls z_n$。
+再由 $B_x=\li(z_n-y_n)\ge\li z_n-A_y$，可得 $\li z_n\le B_x+A_y$。
+由于此处假定 $x_n,y_n$ 有界，所涉及的上下极限均为有限实数，因此上述运算均有意义。\end{proof}
+\begin{example}[不能将不等号擅自改成等号]
+取 $x_n=(-1)^n$、$y_n=-(-1)^n$，两者上极限都是 $1$，而 $x_n+y_n\equiv0$，上极限为 $0<2$。
+\end{example}
+\begin{property}[收敛因子与乘积的上下极限]
+若 $a_n\to a\ne0$，而 $b_n$ 为任意实数列，则当 $a>0$ 时
+\[\ls(a_nb_n)=a\ls b_n,\qquad\li(a_nb_n)=a\li b_n;\]
+当 $a<0$ 时
+\[\ls(a_nb_n)=a\li b_n,\qquad\li(a_nb_n)=a\ls b_n.\]
+上述各式在扩展实数意义下成立。若 $a=0$ 且 $b_n$ 有界，则 $a_nb_n\to0$。
+\end{property}
+\begin{proof}
+先设 $a>0$。若 $b_{n_j}\to\ell\in\ER$，则由 $a_{n_j}\to a>0$ 可得
+$a_{n_j}b_{n_j}\to a\ell$（此处 $\ell=\pm\infty$ 也成立）。反之，若
+$a_{n_j}b_{n_j}\to h\in\ER$，由于 $1/a_{n_j}\to1/a>0$，
+有 $b_{n_j}\to h/a$。所以乘积数列的扩展实数子列极限集恰是
+原列 $b_n$ 的子列极限集乘以 $a$；其最大、最小元给出所需等式。
+若 $a<0$，对 $-a_n\to-a>0$ 应用上述结论，再利用取负号交换上下极限的性质。
+最后，若 $a=0$ 且 $b_n$ 有界，乘积趋于零。\end{proof}
+\begin{property}[非负乘积不等式]
+若 $x_n,y_n$ 均非负且有界，则
+\[\boxed{\ls(x_ny_n)\le(\ls x_n)(\ls y_n)},\qquad
+\boxed{\li(x_ny_n)\ge(\li x_n)(\li y_n)}.\]
+\end{property}
+\begin{proof}对每个尾集有 $0\le I_N^x\le x_k\le S_N^x$ 和 $0\le I_N^y\le y_k\le S_N^y$，因而 $I_N^xI_N^y\le x_ky_k\le S_N^xS_N^y$。取尾部上、下确界，再令 $N\to\infty$，所有量均有限，乘法连续，结论成立。\end{proof}
+\begin{property}[倒数交换上、下极限]
+若 $x_n>0$，则在 $[0,+\infty]$ 中约定 $1/0=+\infty$、$1/(+\infty)=0$，有
+\[\boxed{\ls\frac1{x_n}=\frac1{\li x_n}},\qquad
+\boxed{\li\frac1{x_n}=\frac1{\ls x_n}}.\]
+不要求 $x_n$ 有界，也不要求它最终远离零。
+\end{property}
+\begin{proof}
+倒数映射 $u\mapsto1/u$ 在扩展半轴 $[0,+\infty]$ 上严格递减且连续，
+其中端点按题设约定解释。对每个 $N$，有
+\[
+\sup_{k\ge N}\frac1{x_k}=\frac1{\inf_{k\ge N}x_k},\qquad
+\inf_{k\ge N}\frac1{x_k}=\frac1{\sup_{k\ge N}x_k}.
+\]
+先取尾部上、下确界，再令 $N\to\infty$，由连续性得到两个等式。\end{proof}
+\begin{property}[非负商的双侧估计]\label{prop:quotient}
+若 $0\le x_n\le M$ 且 $0<m\le y_n\le M'$（最终成立），则
+\[
+\boxed{\frac{\li x_n}{\ls y_n}\le\li\frac{x_n}{y_n}
+\le\ls\frac{x_n}{y_n}\le\frac{\ls x_n}{\li y_n}}.
+\]
+\end{property}
+\begin{proof}对充分大的 $N$，$x_k\ge I_N^x\ge0$、$y_k\le S_N^y$，故 $x_k/y_k\ge I_N^x/S_N^y$；同理 $x_k/y_k\le S_N^x/I_N^y$。于是
+\[\frac{I_N^x}{S_N^y}\le\inf_{k\ge N}\frac{x_k}{y_k}\le\sup_{k\ge N}\frac{x_k}{y_k}\le\frac{S_N^x}{I_N^y}.\]
+令 $N\to\infty$。由于 $y_n\ge m$，分母极限均严格为正。\end{proof}
+\begin{caution}[title={本章运算法则的范围}]
+任意数列可以直接做取负、正倍乘、平移和单调比较；一般的加法不等式使用有界列，乘积不等式使用有界\emph{非负}列，倒数与商还需分母最终严格远离零。不能在无附加条件时直接写成“$\ls(x_n+y_n)=\ls x_n+\ls y_n$”。
+\end{caution}
+\chapter{尾确界公式、子列与连续映射}
+\section{上下极限的尾部计算式}
+\begin{property}[计算式]\label{prop:tails}
+任意实数列均满足
+\[
+\boxed{\ls x_n=\inf_{N\ge1}\sup_{k\ge N}x_k},\qquad
+\boxed{\li x_n=\sup_{N\ge1}\inf_{k\ge N}x_k}.
+\]
+\end{property}
+\begin{proof}尾部上确界单调不增、下确界单调不减，故两式成立。定理 \ref{thm:subseq} 说明它们又等价于极端子列极限的刻画。\end{proof}
+\begin{example}[有界振荡数列]
+令 $x_n=(-1)^n+1/n$。偶数子列趋于 $1$，奇数子列趋于 $-1$；而任一子列极限只可能为这两者之一，故 $\ls x_n=1$，$\li x_n=-1$。
+\end{example}
+\section{绝对值与任意子列}
+\begin{property}[绝对值上界]\label{prop:abs}
+若 $x_n$ 有界，则
+\[
+\boxed{\bigl|\ls x_n\bigr|\le\ls|x_n|},\qquad
+\boxed{\bigl|\li x_n\bigr|\ge\li|x_n|}.
+\]
+事实上有更精确的等式
+\[
+\boxed{\ls|x_n|=\max\bigl\{|\ls x_n|,|\li x_n|\bigr\}}.
+\]
+\end{property}
+\begin{proof}
+因为 $x_n$ 有界，玻尔查诺--魏尔斯特拉斯定理保证其有限子列极限集合 $C$ 非空。进一步，若 $c_j\in C$ 且 $c_j\to c$，可递归取递增下标 $n_j$ 满足 $|x_{n_j}-c_j|<1/j$，从而 $x_{n_j}\to c$，故 $C$ 闭。它是有界闭集，因此紧，其最大、最小元分别为 $A=\ls x_n$、$B=\li x_n$。由绝对值函数连续，$|x_n|$ 的子列极限集合恰好是 $\{|c|:c\in C\}$。由于 $B\le c\le A$，必有 $|c|\le\max\{|A|,|B|\}$，同时 $A,B\in C$，于是最大绝对值恰为该数。第一个不等式随之成立。另一方面，$\li|x_n|=\min_{c\in C}|c|\le|B|=|\li x_n|$，得到第二个不等式。
+\end{proof}
+
+\begin{property}[任意子列的范围]
+对原列的任意子列 $x_{n_j}$，
+\[
+\boxed{\li x_n\le\liminf_{j\to\infty}x_{n_j}
+\le\limsup_{j\to\infty}x_{n_j}\le\ls x_n}.
+\]
+此结论在扩展实数意义下亦成立。
+\end{property}
+\begin{proof}
+给定 $N$，由于 $n_j\to\infty$，可选 $J$ 使 $j\ge J$ 时 $n_j\ge N$。于是
+\[
+\inf_{k\ge N}x_k\le\inf_{j\ge J}x_{n_j}
+\le\sup_{j\ge J}x_{n_j}\le\sup_{k\ge N}x_k.
+\]
+令 $J\to\infty$ 得 $\inf_{k\ge N}x_k\le\liminf_j x_{n_j}\le\limsup_j x_{n_j}\le\sup_{k\ge N}x_k$；再令 $N\to\infty$ 即得。\end{proof}
+\section{连续单调映射与逆向结论}
+\begin{lemma}[连续函数与子列极限集合]
+若 $x_n\in[a,b]$，$f:[a,b]\to\bb R$ 连续，且 $C$ 为 $x_n$ 的有限子列极限集，那么 $f(x_n)$ 的子列极限集恰为 $f(C)$。
+\end{lemma}
+\begin{proof}
+若 $c\in C$，取 $x_{n_j}\to c$，由连续性得 $f(x_{n_j})\to f(c)$，故 $f(C)$ 属于像列的子列极限集。反向地，若 $f(x_{n_j})\to d$，因 $[a,b]$ 紧，存在进一步子列 $x_{n_{j_k}}\to c\in C$，于是 $f(x_{n_{j_k}})\to f(c)$。原像列子列已收敛到 $d$，故 $d=f(c)$。\end{proof}
+\begin{property}[连续单调映射]\label{prop:map}
+设 $x_n$ 有界，$f$ 在一个包含全部 $x_n$ 的闭区间上连续。记 $A=\ls x_n$，$B=\li x_n$。
+\begin{enumerate}
+\item 若 $f$ 单调不减，则 $\ls f(x_n)=f(A)$，$\li f(x_n)=f(B)$。
+\item 若 $f$ 单调不增，则 $\ls f(x_n)=f(B)$，$\li f(x_n)=f(A)$。
+\end{enumerate}
+这里允许函数具有常值区间，不需要严格单调。
+\end{property}
+\begin{proof}令 $C$ 为 $x_n$ 的非空紧子列极限集。前述引理说明 $f(x_n)$ 的子列极限集恰为 $f(C)$。若 $f$ 非减，则对所有 $c\in C$ 有 $f(B)\le f(c)\le f(A)$，且 $A,B\in C$，故 $\max f(C)=f(A)$、$\min f(C)=f(B)$。非增时不等号方向反过来，最大、最小对应交换。\end{proof}
+\begin{property}[连续单调映射的逆命题]\label{prop:inverse}
+设 $x_n\in[a,b]$，$f:[a,b]\to\bb R$ 连续\emph{严格单调}，且 $u,v\in[a,b]$。
+\begin{enumerate}
+\item 若 $f$ 严格递增，并且
+\[\ls f(x_n)=f(u),\qquad\li f(x_n)=f(v),\]
+则 $\ls x_n=u$、$\li x_n=v$。
+\item 若 $f$ 严格递减，并且
+\[\ls f(x_n)=f(v),\qquad\li f(x_n)=f(u),\]
+则 $\ls x_n=u$、$\li x_n=v$。
+\end{enumerate}
+\end{property}
+\begin{proof}连续严格单调函数把区间 $[a,b]$ 双射到区间 $f([a,b])$，其反函数仍连续且严格单调。把性质 17 应用于 $f^{-1}$ 与数列 $f(x_n)$：严格递增时上下不交换，递减时交换，即得上述结论。\end{proof}
+\begin{example}[为什么“单调”不够？]
+令 $f\equiv0$，$x_n=(-1)^n$，$u=v=0$。则 $\ls f(x_n)=\li f(x_n)=f(0)=0$，却有 $\ls x_n=1$、$\li x_n=-1$。故非严格单调情形下，不能据此恢复原数列的上下极限。
+\end{example}
+
+\chapter{根值、比值与斯托尔茨公式}
+\section{一个关于切萨罗平均的引理}
+\begin{lemma}[切萨罗上下极限夹逼]\label{lem:cesaro}
+对任何实数列 $u_n$，令 $v_n=(u_1+\cdots+u_n)/n$，则在扩展实数意义下
+\[
+\boxed{\li u_n\le\li v_n\le\ls v_n\le\ls u_n}.
+\]
+\end{lemma}
+\begin{proof}
+令 $U=\ls u_n$。若 $U=+\infty$，右端不等式显然。若 $U<+\infty$（可为 $-\infty$），任取实数 $c>U$（当 $U=-\infty$ 时可取任意 $c\in\bb R$），存在 $N$ 使 $u_k\le c$ 对所有 $k\ge N$ 成立。故
+\[
+ v_n=\frac{\sum_{k=1}^{N-1}u_k+\sum_{k=N}^{n}u_k}{n}
+ \le c+\frac{\sum_{k=1}^{N-1}(u_k-c)}{n}.
+\]
+令 $n\to\infty$ 得 $\ls v_n\le c$；令 $c\downarrow U$，或在 $U=-\infty$ 时让 $c\to-\infty$，上界成立。将此结论应用于 $-u_n$，由性质 4 得 $\li v_n\ge\li u_n$。中间不等式恒真。\end{proof}
+\section{根值与相邻项比值}
+\begin{property}[根值与相邻比值]\label{prop:rootratio}
+设 $a_n>0$，$r_n=a_{n+1}/a_n>0$。则
+\[
+\boxed{\li r_n\ \le\ \li\sqrt[n]{a_n}\ \le\ 
+\ls\sqrt[n]{a_n}\ \le\ \ls r_n}.
+\]
+上下极限可取 $0$、$+\infty$。
+\end{property}
+\begin{proof}
+令 $u_1=\log a_1$，对 $k\ge2$ 令 $u_k=\log(a_k/a_{k-1})$，则恒等式
+\[
+\log a_n=\sum_{k=1}^{n}u_k,\qquad
+\log\sqrt[n]{a_n}=\frac1n\sum_{k=1}^{n}u_k.
+\]
+由引理 \ref{lem:cesaro}，
+\[\liminf u_n\le\liminf\frac1n\sum_{k=1}^{n}u_k\le
+\limsup\frac1n\sum_{k=1}^{n}u_k\le\limsup u_n.\]
+$u_n$ 在 $n\ge2$ 时是 $\log r_{n-1}$，去掉有限前项以及平移下标都不改变上下极限。因指数函数在 $[-\infty,+\infty]$ 上经 $e^{-\infty}=0$、$e^{+\infty}=+\infty$ 连续严格递增地延拓，并且对正数列 $b_n$ 有 $\limsup b_n=\exp(\limsup\log b_n)$ 及下极限对应式，逐边取指数得到结论。\end{proof}
+\begin{example}[根值收敛但比值不收敛]\label{ex:rootnotratio}
+取 $a_n=e^{(-1)^n}>0$。那么
+\[\sqrt[n]{a_n}=e^{(-1)^n/n}\longrightarrow1,\qquad
+\frac{a_{n+1}}{a_n}=e^{-2(-1)^n}\in\{e^{-2},e^2\},\]
+比值没有极限。这说明根值数列收敛并不保证相邻比值数列收敛。
+\end{example}
+
+\section{广义斯托尔茨—切萨罗不等式}
+\begin{property}[分母趋于正无穷]\label{prop:stolzinf}
+设 $y_n$ 严格递增且 $y_n\to+\infty$，$x_n$ 为任意实数列。令
+\[d_n=\frac{x_{n+1}-x_n}{y_{n+1}-y_n}.\]
+则
+\[
+\boxed{\li d_n\le\li\frac{x_n}{y_n}\le
+\ls\frac{x_n}{y_n}\le\ls d_n}.
+\]
+由于 $y_n	o+\infty$，故充分大时 $y_n>0$，于是 $x_n/y_n$ 从某项起总有定义。
+\end{property}
+\begin{proof}
+由于 $w_k=y_{k+1}-y_k>0$，对于任意 $n>N$，
+\[
+x_n=x_N+\sum_{k=N}^{n-1}w_kd_k,\qquad
+y_n=y_N+\sum_{k=N}^{n-1}w_k.
+\]
+设 $D=\ls d_n$。若 $D=+\infty$，右端上界显然；否则对任意 $c>D$（$D=-\infty$ 时 $c$ 可为任意实数），由上下极限定义，某个 $N$ 之后 $d_k\le c$。进而
+\[
+x_n\le x_N+c(y_n-y_N),\qquad
+\frac{x_n}{y_n}\le c+\frac{x_N-cy_N}{y_n}
+\quad(n\gg1,\ y_n>0).
+\]
+因 $y_n\to+\infty$，得到 $\ls(x_n/y_n)\le c$。当 $D$ 有限令 $c\downarrow D$，当 $D=-\infty$ 令 $c\to-\infty$，均得 $\ls(x_n/y_n)\le\ls d_n$。对数列 $-x_n$ 重复此论证，结合上下极限的取负关系，得到 $\li d_n\le\li(x_n/y_n)$。中间关系恒真。\end{proof}
+\begin{example}[反方向不能使用斯托尔茨]
+令 $y_n=n$、$x_n=n+(-1)^n$，则
+\[\frac{x_n}{y_n}=1+\frac{(-1)^n}{n}\to1,\quad
+\frac{x_{n+1}-x_n}{y_{n+1}-y_n}=1-2(-1)^n\in\{-1,3\}.\]
+因此商列可以收敛，而差商列未必收敛。\end{example}
+
+\begin{property}[零比零型]\label{prop:stolz0}
+若 $x_n\to0$，$y_n\to0$ 且 $y_n$\emph{严格递减}，定义 $d_n=(x_{n+1}-x_n)/(y_{n+1}-y_n)$，则
+\[
+\boxed{\li d_n\le\li\frac{x_n}{y_n}\le
+\ls\frac{x_n}{y_n}\le\ls d_n}.
+\]
+\end{property}
+\begin{proof}
+严格递减且趋于 $0$ 蕴含 $y_n>0$ 对一切充分大的 $n$ 成立；忽略有限前项后可视为处处为正。令 $w_k=y_k-y_{k+1}>0$。由于 $x_n\to0$ 且 $y_n\to0$，望远镜求和给出
+\[
+x_n=\sum_{k=n}^{\infty}(x_k-x_{k+1})=\sum_{k=n}^{\infty}w_kd_k,
+\qquad y_n=\sum_{k=n}^{\infty}w_k.
+\]
+设 $D=\ls d_n$。当 $D<+\infty$ 时，对每个 $c>D$（$D=-\infty$ 时 $c$ 任意），充分大 $n$ 之后所有 $d_k\le c$。因此 $x_n=\sum_{k=n}^{\infty}w_kd_k\le c\sum_{k=n}^{\infty}w_k=cy_n$，从而 $x_n/y_n\le c$。令 $c$ 下降到 $D$（或下降到 $-\infty$），即得上界；$D=+\infty$ 时上界自动成立。对 $-x_n$ 重复可得下界，中间不等式恒真。无须预先假设 $d_n$ 或 $x_n/y_n$ 收敛。\end{proof}
+\section{有限个子列划分}
+\begin{property}[二子列划分]\label{prop:split2}
+将 $\bb N$ 划分成两个无穷下标集合 $I,J$，各自按递增次序排列成子列 $x^I,x^J$。则
+\[
+\ls x_n=\max\{\limsup x^I,\limsup x^J\},\qquad
+\li x_n=\min\{\liminf x^I,\liminf x^J\}.
+\]
+\end{property}
+\begin{proof}
+记 $S_N^I=\sup\{x_k:k\in I,k\ge N\}$、$S_N^J$ 同理。两集合都无限，故每个尾部非空，且
+\[\sup_{k\ge N}x_k=\max\{S_N^I,S_N^J\}.\]
+两侧令 $N\to\infty$，由于 $\max$ 是有限个扩展实数的保序连续运算，得到上极限公式；下确界满足对应的 $\min$ 公式，得到下极限公式。\end{proof}
+\begin{property}[有限多子列划分]\label{prop:splitm}
+若 $\bb N$ 划分为有限个（例如 $m$ 个）无穷下标集合 $I_1,\ldots,I_m$，对应子列 $x^{(j)}$，则
+\[
+\boxed{\ls x_n=\max_{1\le j\le m}\limsup x^{(j)}},\qquad
+\boxed{\li x_n=\min_{1\le j\le m}\liminf x^{(j)}}.
+\]
+因此至少存在一个分块达到原列的上极限，也至少存在一个（可不同的）分块达到下极限。
+\end{property}
+\begin{proof}
+对每个 $N$，有限分割保证
+\[S_N=\max_{1\le j\le m}\sup\{x_k:k\in I_j,\ k\ge N\}.\]
+令 $N\to\infty$，利用\emph{有限}个单调尾确界极限与最大值可交换，得到第一个等式；用尾部下确界与有限最小值得第二式。因为有限个数总有最大、最小，便存在达到端点的分块。\end{proof}
+\begin{caution}[title={子列极限集与导集}]
+数列的子列极限集不一定等于其值域的导集。例如 $x_n\equiv1$ 的子列极限集为 $\{1\}$，而单点集 $\{1\}$ 的导集为空。
+\end{caution}
+\begin{example}[奇偶子列]
+若 $x_n=(-1)^n+1/n$，则偶数子列趋于 $1$，奇数子列趋于 $-1$。因此由性质 22 可立即求得
+\[\ls x_n=\max\{1,-1\}=1,\quad\li x_n=\min\{1,-1\}=-1.\]
+\end{example}
+\chapter{教材习题}
+\section{第 4 题：根值上极限与指数比较}
+\begin{exercise}[第 4 题]\label{ex:q4}
+设 $\{a_n\}$ 为正数列。证明
+\[
+\boxed{\ls\sqrt[n]{a_n}\le1\quad\Longleftrightarrow\quad
+\forall\ell>1,\ \lim_{n\to\infty}\frac{a_n}{\ell^n}=0.}
+\]
+\end{exercise}
+\begin{proof}[解]
+\textbf{必要性。}假设 $\ls\sqrt[n]{a_n}\le1$。任取 $\ell>1$，可选实数 $q$ 使
+\[1<q<\ell.\]
+因为 $q>\ls\sqrt[n]{a_n}$，根据上极限的尾部判别法（无论上极限取值 $0$ 还是有限不超过 $1$），存在 $N$，对一切 $n\ge N$ 均有 $\sqrt[n]{a_n}<q$。于是
+\[
+0<\frac{a_n}{\ell^n}=\left(\frac{\sqrt[n]{a_n}}{\ell}\right)^n
+\le\left(\frac q\ell\right)^n\xrightarrow[n\to\infty]{}0,
+\]
+其中 $0<q/\ell<1$，利用夹逼定理可得结论。
+
+\textbf{充分性。}反过来假设对每个 $\ell>1$ 都有 $a_n/\ell^n\to0$。固定这样的 $\ell$，因为比值最终小于 $1$，所以存在 $N(\ell)$，对 $n\ge N(\ell)$ 有
+\[
+\frac{a_n}{\ell^n}<1\quad\Longrightarrow\quad
+\sqrt[n]{a_n}<\ell.
+\]
+故 $\ls\sqrt[n]{a_n}\le\ell$。上述结论对\emph{任意} $\ell>1$ 成立，令 $\ell\downarrow1$，得到
+\[\boxed{\ls\sqrt[n]{a_n}\le1}.\]
+两方向均得证。
+\end{proof}
+\begin{proofnote}
+\textbf{量词。}“对所有 $\ell>1$”不能弱化为“存在一个 $\ell>1$”。例如 $a_n=2^n$ 满足 $a_n/3^n\to0$，却有 $\ls\sqrt[n]{a_n}=2>1$。
+
+\textbf{条件。}这里只需 $a_n>0$（若允许 $a_n\ge0$ 结论同样成立）；完全不要求 $a_n$ 单调、收敛或有界。
+\end{proofnote}
+\section{第 5 题：根值—比值四项不等式}
+\begin{exercise}[第 5 题]\label{ex:q5}
+设 $\{a_n\}$ 为正数列。证明
+\[
+\boxed{\li\frac{a_{n+1}}{a_n}\le\li\sqrt[n]{a_n}
+\le\ls\sqrt[n]{a_n}\le\ls\frac{a_{n+1}}{a_n}.}
+\]
+\end{exercise}
+\begin{proof}[解]
+设 $r_n=a_{n+1}/a_n>0$。定义
+\[u_1=\log a_1,\qquad u_k=\log\frac{a_k}{a_{k-1}}\quad(k\ge2).\]
+由于 $a_k>0$，所有对数均有意义，且望远镜求和给出
+\[
+\sum_{k=1}^{n}u_k=\log a_n,
+\qquad \frac1n\sum_{k=1}^{n}u_k=\log\sqrt[n]{a_n}.
+\]
+由于无需假定 $r_n$ 收敛，根据引理 \ref{lem:cesaro}，在 $[-\infty,+\infty]$ 中
+\[
+\li u_n\le\li\left(\frac1n\sum_{k=1}^{n}u_k\right)
+\le\ls\left(\frac1n\sum_{k=1}^{n}u_k\right)\le\ls u_n.
+\]
+同时由 $u_k=\log r_{k-1}$（$k\ge2$），去掉有限个初项并平移下标得
+\[
+\li u_n=\li\log r_n,\qquad\ls u_n=\ls\log r_n.
+\]
+指数函数在扩展实数端点按 $e^{-\infty}=0$、$e^{+\infty}=+\infty$ 连续延拓，且严格递增。将上述四项逐一取指数，便有
+\[
+\li r_n\le\li\sqrt[n]{a_n}
+\le\ls\sqrt[n]{a_n}\le\ls r_n.
+\]
+上式对比值下极限为 $0$ 或上极限为 $+\infty$ 的情形仍然成立。
+\end{proof}
+\begin{proofnote}
+\textbf{另证。}若 $R=\ls r_n<+\infty$，对每个 $q>R$，存在 $N$ 使 $r_k\le q$（$k\ge N$）；因此 $a_n\le a_Nq^{n-N}$，即
+\[\sqrt[n]{a_n}\le q\left(\frac{a_N}{q^N}\right)^{1/n}\longrightarrow q\quad(q>0).\]
+当 $R=0$ 时仍可对任意 $q>0$ 运用该估计。令 $q\downarrow R$ 即得最右侧不等式；若 $R=+\infty$ 则它显然成立。最左侧不等式可对每个 $0<q<\li r_n$ 运用 $r_k\ge q$ 得到，若下极限为零则左端不等式显然成立。中间关系是上下极限的一般性质。
+\end{proofnote}
+\begin{caution}[title={注意}]
+\begin{enumerate}
+\item 只证明“比值极限存在时根值极限相同”，便误以为已经证明了四项上下极限不等式；这是不够的。
+\item 在不知 $r_n$ 收敛的情况下写 $\lim\sqrt[n]{a_n}=\lim r_n$；右端可能根本不存在。例 \ref{ex:rootnotratio} 已给反例。
+\end{enumerate}
+\end{caution}
+\paragraph{两题的联系}
+若 $a_n>0$ 且 $\ls(a_{n+1}/a_n)\le1$，
+则第 5 题给出 $\ls\sqrt[n]{a_n}\le1$，再由第 4 题可知
+$\lim_{n\to\infty}a_n/\ell^n=0$ 对每个 $\ell>1$ 成立。
+反向推理一般不成立：取 $a_n=e^{(-1)^n}$，根值趋于 $1$，
+但相邻比值的上极限为 $e^2>1$。
+
+\chapter{补充习题}
+\begin{exercise}[奇偶子列]
+求 $x_n=(-1)^n+3/n$ 的上、下极限，并说明它是否收敛。
+\end{exercise}
+\begin{proof}[解]偶数项趋于 $1$，奇数项趋于 $-1$，故上极限为 $1$、下极限为 $-1$。两者不相等，所以不收敛。\end{proof}
+\begin{exercise}[和式严格不等式]
+构造两个有界数列，使其和的上极限严格小于各自上极限之和。
+\end{exercise}
+\begin{proof}[解]取 $x_n=(-1)^n$ 和 $y_n=-(-1)^n$。二者上极限分别为 $1$，和恒为零。\end{proof}
+\begin{exercise}[带负系数的乘法]
+已知 $a_n\to3$，$b_n$ 有界且 $\li b_n=-2$，计算 $\ls(-2a_nb_n)$。
+\end{exercise}
+\begin{proof}[解]因 $-2a_n\to-6$ 且 $b_n$ 有界，由性质 10 的负常数推广，$\ls(-2a_nb_n)=-6\li b_n=12$。\end{proof}
+\begin{exercise}[根值与比值]
+若 $a_n>0$，$a_{n+1}/a_n\to5$，证明 $\sqrt[n]{a_n}\to5$。
+\end{exercise}
+\begin{proof}[解]根值—比值四项不等式的左右两端都等于 $5$，夹逼得根值上下极限同为 $5$，由性质 3 得出收敛。\end{proof}
+\begin{exercise}[无界子列的正确处理]
+计算 $x_n=(-1)^n n$ 的上下极限；解释为什么仅取有限收敛子列会失败。
+\end{exercise}
+\begin{proof}[解]偶数项趋于 $+\infty$，奇数项趋于 $-\infty$，因此上极限为 $+\infty$、下极限为 $-\infty$。该数列不存在任何有限极限的子列，若仅以有限收敛子列定义上下极限，则两端点无从定义。\end{proof}
+\backmatter
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{enumerate}[label={[\arabic*]},leftmargin=3em]
+\item 唐建国，刘幸茹．利用子列极限证明数列上下极限的性质[J]．惠州学院学报，2019，39(3)：1--12．
+\item 华东师范大学数学系．数学分析（上、下册）[M]．第 3 版．北京：高等教育出版社，2008．
+\item 陈纪修，於崇华，金路．数学分析（上、下册）[M]．第 2 版．北京：高等教育出版社，2004．
+\item 楼红卫．上下极限视角下的斯托尔茨公式和罗必塔法则[J]．大学数学，2017，33(1)：96--99．
+\end{enumerate}
+\end{document}
