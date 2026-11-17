@@ -1,5 +1,7 @@
 # 《数学分析题解精粹》第三版习题解析
 
+[当前推进与断点](../../docs/CONTINUE.md) · [2026-11-18 证明校读](REVIEW-2026-11-18.md)
+
 采用仓库中的官方 ElegantBook 4.7、A4、XeLaTeX，与《数学分析习题课讲义》共用 `books/lecture-notes/layout.tex`。唯一主文件为 `main.tex`，分章源码为 `ch01.tex` 至 `ch10.tex` 及 `appendix.tex`。
 
 正文 1055 道编号题，附录两套模拟试题 25 道，共 1080 道。第 1–776 题已有本轮及前序的扫描复核记录，完整进度见 [PROGRESS.md](PROGRESS.md)，构建和审校状态见 [quality-check.md](quality-check.md)。

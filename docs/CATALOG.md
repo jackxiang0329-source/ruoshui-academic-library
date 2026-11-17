@@ -1,0 +1,60 @@
+# 数学分析项目目录
+
+[返回首页](../README.md) · [当前推进与断点](CONTINUE.md) · [维护约定](repository-organization.md)
+
+此表按 Git 跟踪文件生成。题量与数学审校状态请读各项目进度；PDF 存在不表示与当前源码同步。
+
+## 习题集与讲义
+
+| 项目 | 入口 | 维护文件 | 迁移标记 |
+| --- | --- | --- | --- |
+| [数学分析习题集：中高难度1000例](../books/advanced-analysis-1000/) | [说明](../books/advanced-analysis-1000/README.md) · [主稿](../books/advanced-analysis-1000/main.tex) · [PDF](../books/advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) |  | — |
+| [高等数学补充练习](../books/calculus-reference-exercises/) | [说明](../books/calculus-reference-exercises/README.md) · [主稿](../books/calculus-reference-exercises/main.tex) |  | — |
+| [数学分析习题演练](../books/exercise-drills/) | [说明](../books/exercise-drills/README.md) · [vol1](../books/exercise-drills/vol1/main.tex) · [vol2](../books/exercise-drills/vol2/main.tex) · [vol3](../books/exercise-drills/vol3/main.tex) | [ERRATA.md](../books/exercise-drills/ERRATA.md) · [PROGRESS.md](../books/exercise-drills/PROGRESS.md) | — |
+| [数学分析习题课讲义](../books/lecture-notes/) | [说明](../books/lecture-notes/README.md) · [lower](../books/lecture-notes/lower/main.tex) · [upper](../books/lecture-notes/upper/main.tex) | [ERRATA.md](../books/lecture-notes/ERRATA.md) · [PROGRESS.md](../books/lecture-notes/PROGRESS.md) | — |
+| [数学分析题解精粹](../books/problem-solving-essence/) | [说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [quality-check.md](../books/problem-solving-essence/quality-check.md) | — |
+| [数学分析解题指南](../books/problem-solving-guide/) | [说明](../books/problem-solving-guide/README.md) · [主稿](../books/problem-solving-guide/main.tex) · [PDF](../books/problem-solving-guide/solutions.pdf) | [ERRATA.md](../books/problem-solving-guide/ERRATA.md) · [PROGRESS.md](../books/problem-solving-guide/PROGRESS.md) · [QC-ACCEPTANCE.md](../books/problem-solving-guide/QC-ACCEPTANCE.md) | — |
+| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) | — |
+
+## 译著
+
+| 项目 | 入口 | 维护文件 | 迁移标记 |
+| --- | --- | --- | --- |
+| [aksoy-real-complex-analysis-zh](../translations/aksoy-real-complex-analysis-zh/) | [说明](../translations/aksoy-real-complex-analysis-zh/README.md) · [主稿](../translations/aksoy-real-complex-analysis-zh/main.tex) | [ERRATA.md](../translations/aksoy-real-complex-analysis-zh/ERRATA.md) · [PROGRESS.md](../translations/aksoy-real-complex-analysis-zh/PROGRESS.md) · [progress.md](../translations/aksoy-real-complex-analysis-zh/progress.md) · [quality-check.md](../translations/aksoy-real-complex-analysis-zh/quality-check.md) | 迁移待核 |
+| [analysis-limits-series-integrals-zh](../translations/analysis-limits-series-integrals-zh/) | [说明](../translations/analysis-limits-series-integrals-zh/README.md) · [主稿](../translations/analysis-limits-series-integrals-zh/main.tex) | [progress.md](../translations/analysis-limits-series-integrals-zh/progress.md) · [quality-check.md](../translations/analysis-limits-series-integrals-zh/quality-check.md) | 迁移待核 |
+| [biler-analysis-exercises-zh](../translations/biler-analysis-exercises-zh/) | [说明](../translations/biler-analysis-exercises-zh/README.md) · [主稿](../translations/biler-analysis-exercises-zh/main.tex) | [progress.md](../translations/biler-analysis-exercises-zh/progress.md) · [quality-check.md](../translations/biler-analysis-exercises-zh/quality-check.md) | 迁移待核 |
+| [furdui-refine-analysis-zh](../translations/furdui-refine-analysis-zh/) | [说明](../translations/furdui-refine-analysis-zh/README.md) · [主稿](../translations/furdui-refine-analysis-zh/main.tex) | [progress.md](../translations/furdui-refine-analysis-zh/progress.md) · [quality-check.md](../translations/furdui-refine-analysis-zh/quality-check.md) | 迁移待核 |
+| [garding-history-of-analysis-zh](../translations/garding-history-of-analysis-zh/) | [说明](../translations/garding-history-of-analysis-zh/README.md) · [主稿](../translations/garding-history-of-analysis-zh/main.tex) · [PDF](../translations/garding-history-of-analysis-zh/分析的历史及若干问题.pdf) | [progress.md](../translations/garding-history-of-analysis-zh/progress.md) · [quality-check.md](../translations/garding-history-of-analysis-zh/quality-check.md) | 迁移待核 |
+| [mooculus-calculus-zh](../translations/mooculus-calculus-zh/) | [说明](../translations/mooculus-calculus-zh/README.md) · [主稿](../translations/mooculus-calculus-zh/main.tex) |  | — |
+| [polya-problems-and-theorems-analysis-zh](../translations/polya-problems-and-theorems-analysis-zh/) | [说明](../translations/polya-problems-and-theorems-analysis-zh/README.md) · [主稿](../translations/polya-problems-and-theorems-analysis-zh/main.tex) | [progress.md](../translations/polya-problems-and-theorems-analysis-zh/progress.md) · [quality-check.md](../translations/polya-problems-and-theorems-analysis-zh/quality-check.md) | 迁移待核 |
+| [rudin-principles-analysis-zh](../translations/rudin-principles-analysis-zh/) | [说明](../translations/rudin-principles-analysis-zh/README.md) · [主稿](../translations/rudin-principles-analysis-zh/main.tex) | [progress.md](../translations/rudin-principles-analysis-zh/progress.md) · [quality-check.md](../translations/rudin-principles-analysis-zh/quality-check.md) | 迁移待核 |
+| [zorich-analysis-solutions-zh](../translations/zorich-analysis-solutions-zh/) | [说明](../translations/zorich-analysis-solutions-zh/README.md) · [主稿](../translations/zorich-analysis-solutions-zh/main.tex) | [progress.md](../translations/zorich-analysis-solutions-zh/progress.md) · [quality-check.md](../translations/zorich-analysis-solutions-zh/quality-check.md) | 迁移待核 |
+
+## 高校课程题库
+
+| 项目 | 入口 | 维护文件 | 迁移标记 |
+| --- | --- | --- | --- |
+| [pku-thu-calculus](../exams/pku-thu-calculus/) | [说明](../exams/pku-thu-calculus/README.md) |  | — |
+| [pku-thu-coursework](../exams/pku-thu-coursework/) | [说明](../exams/pku-thu-coursework/README.md) |  | — |
+
+## 专题与图谱
+
+| 项目 | 入口 | 维护文件 | 迁移标记 |
+| --- | --- | --- | --- |
+| [complex-analysis-tikz](../topics/complex-analysis-tikz/) | [说明](../topics/complex-analysis-tikz/README.md) · [主稿](../topics/complex-analysis-tikz/main.tex) | [quality-check.md](../topics/complex-analysis-tikz/quality-check.md) | — |
+| [open-analysis-and-number-theory](../topics/open-analysis-and-number-theory/) | [说明](../topics/open-analysis-and-number-theory/README.md) · [PDF](../topics/open-analysis-and-number-theory/未解决的数学分析和数论问题.pdf) |  | — |
+| [sequence-limsup-liminf](../topics/sequence-limsup-liminf/) | [说明](../topics/sequence-limsup-liminf/README.md) · [PDF](../topics/sequence-limsup-liminf/数学分析中的数列上下极限.pdf) |  | — |
+| [tongji-calculus-tikz](../topics/tongji-calculus-tikz/) | [说明](../topics/tongji-calculus-tikz/README.md) · [主稿](../topics/tongji-calculus-tikz/main.tex) | [quality-check.md](../topics/tongji-calculus-tikz/quality-check.md) | — |
+
+## 竞赛训练
+
+| 项目 | 入口 | 维护文件 | 迁移标记 |
+| --- | --- | --- | --- |
+| [undergraduate-contest](../training/undergraduate-contest/) | [说明](../training/undergraduate-contest/README.md) |  | — |
+
+## 成品与公共素材
+
+- [PDF、ZIP 与成品资料](../resources/README.md)
+- [共用封面与排版素材](../books/common/)
+- [排版模板](../templates/)
+- [编译说明](build.md)
