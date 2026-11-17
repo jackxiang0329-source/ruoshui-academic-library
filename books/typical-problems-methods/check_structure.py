@@ -95,7 +95,8 @@ for section, count, filename in (("6.1", 23, "scan-audit-ch06-01.csv"),
                                   ("7.1", 35, "scan-audit-ch07-01.csv"),
                                   ("7.2", 32, "scan-audit-ch07-02.csv"),
                                   ("7.3", 22, "scan-audit-ch07-03.csv"),
-                                  ("7.4", 25, "scan-audit-ch07-04.csv")):
+                                  ("7.4", 25, "scan-audit-ch07-04.csv"),
+                                  ("7.5", 12, "scan-audit-ch07-05.csv")):
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
         scan_rows = list(csv.DictReader(stream))
     if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
