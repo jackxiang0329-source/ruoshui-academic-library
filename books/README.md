@@ -5,6 +5,7 @@
 | 周民强《数学分析习题演练》（第 2 版） | [第一册](exercise-drills/vol1/main.tex) · [第二册](exercise-drills/vol2/main.tex) · [第三册](exercise-drills/vol3/main.tex) · [进度](exercise-drills/PROGRESS.md) · [勘误](exercise-drills/ERRATA.md) |
 | 谢惠民等《数学分析习题课讲义》（第 2 版） | [上册](lecture-notes/upper/main.tex) · [下册](lecture-notes/lower/main.tex) · [进度](lecture-notes/PROGRESS.md) · [勘误](lecture-notes/ERRATA.md) |
 | 林源渠、方企勤《数学分析解题指南》 | [LaTeX](problem-solving-guide/main.tex) · [PDF](problem-solving-guide/solutions.pdf) · [进度](problem-solving-guide/PROGRESS.md) · [勘误](problem-solving-guide/ERRATA.md) |
+| 裴礼文《数学分析中的典型问题与方法》（第 3 版） | [LaTeX](typical-problems-methods/main.tex) · [PDF](typical-problems-methods/solutions.pdf) · [进度](typical-problems-methods/PROGRESS.md) · [勘误](typical-problems-methods/ERRATA.md) |
 | 《数学分析习题集：中高难度1000例》 | [LaTeX](advanced-analysis-1000/main.tex) · [PDF](advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) · [编译说明](advanced-analysis-1000/README.md) |
 | 《高等数学补充练习》 | [30 道参考练习及解析](calculus-reference-exercises/) · [LaTeX](calculus-reference-exercises/main.tex) · [来源核验](calculus-reference-exercises/qa.json) |
 

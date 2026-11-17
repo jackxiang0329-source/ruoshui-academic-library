@@ -37,3 +37,8 @@ problem-solving-guide:
 problem-solving-essence:
 	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
 		-outdir=build/$@ books/problem-solving-essence/main.tex
+
+.PHONY: typical-problems-methods
+typical-problems-methods:
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=build/$@ books/typical-problems-methods/main.tex

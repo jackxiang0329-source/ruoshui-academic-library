@@ -11,9 +11,10 @@
 | 《习题课讲义》 | `make lectures-upper` 或 `make lectures-lower` |
 | 《数学分析解题指南》 | `make problem-solving-guide` |
 | 《数学分析题解精粹》 | `make problem-solving-essence` |
+| 《数学分析中的典型问题与方法》 | `make typical-problems-methods` |
 | 《中高难度1000例》 | `make advanced` |
 
-《数学分析解题指南》和《数学分析题解精粹》使用仓库中的 ElegantBook 4.7，并需要 TeX Gyre Termes X 字体（由 `newtx` 提供）、Liberation Sans、`biblatex`、`bbding` 和 `adforn`。
+《数学分析解题指南》《数学分析题解精粹》和《数学分析中的典型问题与方法》使用仓库中的 ElegantBook 4.7，并需要 TeX Gyre Termes X 字体（由 `newtx` 提供）、Liberation Sans、`biblatex`、`bbding` 和 `adforn`。
 
 默认输出为 `build/<目标>/main.pdf`。译著及课程题库各自附有编译与核验说明。
 
