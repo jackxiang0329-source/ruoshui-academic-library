@@ -1,21 +1,21 @@
 # 数学分析：当前推进与下一断点
 
-更新：2026-11-18（北京时间）。本批基线：`ccb7d6a6e283f7db71a908cdefe2abba652cc365`。
+更新：2026-11-18（北京时间）。本批基线：`9683961c5b0a9bd802e34a6971454aa3a30fedc6`。
 
 | 书目 | 已有题解 | 本批完成 | 下一断点 |
 | --- | ---: | --- | --- |
-| [数学分析题解精粹](../books/problem-solving-essence/) | 1080 | 881–893共13题；明确888正则性及方向含义，补887条件，第八章来源核对齐备 | **894（第九章）** |
-| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | 1330 | 7.1.1–7.1.15共15题及全部小问；确认7.1.6题指数，补显式尾界，区分原题和附加讨论 | **7.1.16** |
+| [数学分析题解精粹](../books/problem-solving-essence/) | 1080 | 894–913共20题；明确898一一换元与复合函数，补906积分次序说明 | **914** |
+| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | 1330 | 7.1.16–7.1.35共20题及全部小问；补定义域、量词及存在性，§7.1单元题来源核对齐备 | **7.2.1** |
 
-本批28道既有大题，新增题号0。裴礼文第六章114道单元题及本节前15题共129条来源映射，另保留2道正文题映射。§7.1的16–35题尚待来源核对，未审正文也继续保留待核状态。
+本批40道既有大题，新增题号0。裴礼文第六章114道单元题及§7.1全部35道单元题，共149条来源映射；另保留2道正文题映射。未审正文仍待核，不能将单元题完成混称为正文全部完成。
 
 ## 当前证据
 
-- [881–893逐题记录](../books/problem-solving-essence/QA-CH08-881-893.md)与[13行映射](../books/problem-solving-essence/scan-audit-ch08-881-893.csv)。精粹211–893累计683条映射，第八章777–893已覆盖。
-- [§7.1第1–15题记录](../books/typical-problems-methods/QA-CH07-01-01-15.md)与[15行映射](../books/typical-problems-methods/scan-audit-ch07-01-01-15.csv)。
-- [计算记录](math-check-881-893-pei71.json)：31项精确恒等式、14项45位精度数值抽查均通过。数值抽查不能替代全称证明、合法换序与一致收敛论证。
-- 两书题解配对、计数和已审范围的来源页码检查通过。总题量分别1080与1330，不以重复质检增加题量。
-- [前批精粹861–880](../books/problem-solving-essence/QA-CH08-861-880.md)、[前批裴礼文§6.1](../books/typical-problems-methods/QA-CH06-01.md)保留作历史。
+- [894–913逐题记录](../books/problem-solving-essence/QA-CH09-894-913.md)与[20行映射](../books/problem-solving-essence/scan-audit-ch09-894-913.csv)。精粹211–913累计703条映射。
+- [§7.1第16–35题记录](../books/typical-problems-methods/QA-CH07-01-16-35.md)、[本批20行映射](../books/typical-problems-methods/scan-audit-ch07-01-16-35.csv)及[全节35行总表](../books/typical-problems-methods/scan-audit-ch07-01.csv)。总表与两批明细、TeX全部来源标记自动核对。
+- [计算记录](math-check-894-913-pei71-end.json)：33项精确等式、19项45位精度数值抽查均通过。有限数值不替代全称证明、一致收敛及合法换序。
+- 两书题解配对、计数及已审范围来源页码检查通过；总题量保持1080与1330。
+- [前批精粹881–893](../books/problem-solving-essence/QA-CH08-881-893.md)、[前批裴礼文7.1.1–15](../books/typical-problems-methods/QA-CH07-01-01-15.md)保留作历史。
 
 ## 持续质检规则
 

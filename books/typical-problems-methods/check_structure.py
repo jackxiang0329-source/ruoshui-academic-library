@@ -92,7 +92,7 @@ for section, count, filename in (("6.1", 23, "scan-audit-ch06-01.csv"),
                                   ("6.3", 37, "scan-audit-ch06-03.csv"),
                                   ("6.4", 25, "scan-audit-ch06-04.csv"),
                                   ("6.5", 5, "scan-audit-ch06-05.csv"),
-                                  ("7.1", 15, "scan-audit-ch07-01-01-15.csv")):
+                                  ("7.1", 35, "scan-audit-ch07-01.csv")):
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
         scan_rows = list(csv.DictReader(stream))
     if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
@@ -106,6 +106,13 @@ for section, count, filename in (("6.1", 23, "scan-audit-ch06-01.csv"),
         errors.append(f"section {section} TeX source-page markers differ from the scan crosswalk")
     if any(int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20 for row in scan_rows):
         errors.append(f"section {section} printed/PDF page offset is inconsistent")
+    if section == "7.1":
+        chunks = []
+        for chunk_name in ("scan-audit-ch07-01-01-15.csv", "scan-audit-ch07-01-16-35.csv"):
+            with (ROOT / chunk_name).open(encoding="utf-8", newline="") as stream:
+                chunks.extend(csv.DictReader(stream))
+        if chunks != scan_rows:
+            errors.append("section 7.1 canonical scan map differs from its two batch records")
     reviewed_scan_entries += len(scan_rows)
 with (ROOT / "scan-audit-ch06-05-body.csv").open(encoding="utf-8", newline="") as stream:
     body_rows = list(csv.DictReader(stream))
