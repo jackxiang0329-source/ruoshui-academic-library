@@ -88,7 +88,8 @@ if dict(totals) != declared:
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
 for section, count, filename in (("6.2", 24, "scan-audit-ch06-02.csv"),
-                                  ("6.3", 37, "scan-audit-ch06-03.csv")):
+                                  ("6.3", 37, "scan-audit-ch06-03.csv"),
+                                  ("6.4", 25, "scan-audit-ch06-04.csv")):
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
         scan_rows = list(csv.DictReader(stream))
     if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
