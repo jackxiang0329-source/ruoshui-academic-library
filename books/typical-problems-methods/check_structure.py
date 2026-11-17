@@ -131,17 +131,18 @@ for row in body_rows:
 report["reviewed_body_scan_entries"] = len(body_rows)
 
 chapter_seven = (ROOT / "ch07.tex").read_text(encoding="utf-8")
-chapter_seven_sections = re.split(r"\\lecturesection\{(\d+\.\d+) [^}]+\}", chapter_seven)
-reviewed_sections = {"7.1", "7.2", "7.3", "7.4", "7.5"}
+chapter_sections = re.split(r"\\lecturesection\{(\d+\.\d+) [^}]+\}", chapter_six + "\n" + chapter_seven)
+reviewed_sections = {"6.3", "6.4", "7.1", "7.2", "7.3", "7.4", "7.5"}
 body_md_titles = [
     (section, title)
-    for section, contents in zip(chapter_seven_sections[1::2], chapter_seven_sections[2::2])
+    for section, contents in zip(chapter_sections[1::2], chapter_sections[2::2])
     if section in reviewed_sections
     for title in re.findall(r"\\begin\{peiproblem\}\{([^}\n]+)\}", contents)
     if not re.fullmatch(r"\d+\.\d+\.\d+", title)
 ]
 body_md_rows = []
 for filename in (
+    "md-audit-ch06-03-04-body.csv",
     "md-audit-ch07-01-body.csv",
     "md-audit-ch07-02-03-body.csv",
     "md-audit-ch07-04-05-body.csv",
@@ -149,9 +150,9 @@ for filename in (
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
         body_md_rows.extend(csv.DictReader(stream))
 if [(row["小节"], row["题号"]) for row in body_md_rows] != body_md_titles:
-    errors.append("section 7.1–7.5 body Markdown crosswalk differs from the TeX inventory")
+    errors.append("body Markdown crosswalk differs from the TeX inventory")
 if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in body_md_rows):
-    errors.append("section 7.1–7.5 body Markdown crosswalk has an invalid line range")
+    errors.append("body Markdown crosswalk has an invalid line range")
 report["reviewed_body_md_entries"] = len(body_md_rows)
 report.update({"reviewed_scan_entries": reviewed_scan_entries, "totals": dict(totals), "sections": len(seen_sections), "errors": errors,
                "status": "passed" if not errors else "failed"})
