@@ -226,10 +226,17 @@ $\frac n2\int_{-1}^1 f(x)\varphi_n(x)\dd x\to f(0)$。
 \end{lecturesolution}
 
 \begin{peiproblem}{4.2.2}
-分别证明 $f(x)=\operatorname{sgn}(\sin(\pi/x))$ 和 $g(x)=1/x-\lfloor1/x\rfloor$ 在补定义 $f(0)=g(0)=0$ 后于 $[0,1]$ Riemann 可积。
+分别用 Darboux 准则与间断点的覆盖判据，证明下列函数在 $[0,1]$ 上 Riemann 可积。两者在 $x=0$ 均定义为 $0$。
+\begin{parts}
+\item $f(x)=\operatorname{sgn}(\sin(\pi/x))$（$0<x\le1$）。
+\item $g(x)=1/x-\lfloor1/x\rfloor$（$0<x\le1$）。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-两函数均有界。对任意 $\delta>0$，它们在 $[\delta,1]$ 只有有限多个可能的间断点，故该段可积；$[0,\delta]$ 对 Darboux 上、下和之差的贡献不超过 $2\delta$。令 $\delta\downarrow0$ 即得。也可直接观察两者的间断点集包含于 $\{0\}\cup\{1/n:n\ge1\}$，再用 Lebesgue 判据。
+两函数的值均在 $[-1,1]$。第一问的间断只能发生在 $\sin(\pi/x)=0$ 处或 $0$；第二问的间断只能发生在 $1/x$ 为整数处或 $0$。两者的间断点集均包含于 $E=\{0\}\cup\{1/n:n\ge1\}$。
+\par\textbf{方法一（Darboux 准则）}\quad 任给 $\varepsilon>0$，取 $0<\delta<\min(1,\varepsilon/4)$。在 $[\delta,1]$ 上只有有限个可能的间断点，故该段 Riemann 可积，取分划使这段的上、下和之差小于 $\varepsilon/2$。补上区间 $[0,\delta]$ 后，上、下和之差至多再增加 $2\delta<\varepsilon/2$。
+
+\textbf{方法二（间断点覆盖）}\quad 取 $N$ 使 $1/(N+1)<\varepsilon/4$。以一个相对开区间 $[0,\varepsilon/4)$ 覆盖 $0$ 及所有 $n>N$ 的点，再用 $N$ 个总长小于 $\varepsilon/2$ 的开区间分别覆盖 $1,1/2,\ldots,1/N$。故 $E$ 可由总长任意小的开区间覆盖，两个有界函数都满足 Riemann 可积的间断点判据。
 \end{lecturesolution}
 
 \begin{peiproblem}{4.2.3}
@@ -541,10 +548,31 @@ F(x)=\int_a^x f(t)\dd t+\int_b^x\frac{\dd t}{f(t)}.
 
 \begin{peiproblem}{4.3.28}
 设 $f\in C[a,b]$。证明 $f$ 为凸函数当且仅当，对每个 $[x-h,x+h]\subseteq[a,b]$ 且 $h>0$，
-$f(x)\le(2h)^{-1}\int_{x-h}^{x+h} f(t)\dd t$。
+\[
+ f(x)\le \frac{1}{2h}\int_{x-h}^{x+h} f(t)\dd t.
+\]
+并说明能否通过对 $hf(x)\le \frac12\int_{-h}^h f(x+t)\dd t$ 的两端直接求导来证明充分性。
 \end{peiproblem}
 \begin{lecturesolution}
-凸性给出 $2f(x)\le f(x-t)+f(x+t)$，对 $0\le t\le h$ 积分即可。反之，任取 $[c,d]\subseteq[a,b]$，令 $L$ 为 $f$ 在该段的弦。若 $f-L$ 有正值，取充分小的 $\varepsilon>0$，使 $G(x)=f(x)-L(x)+\varepsilon(x-c)(x-d)$ 仍有正值。它两端为零，故在某内点 $x$ 达到正最大值。但对任意足够小的 $h>0$，$G$ 的中心平均比 $G(x)$ 至少大 $\varepsilon h^2/3$，矛盾。因此 $f$ 处处不高于任意对应弦。
+若 $f$ 凸，则 $2f(x)\le f(x-t)+f(x+t)$。在 $0\le t\le h$ 上积分即得所求。
+
+反之，任取 $[c,d]\subseteq[a,b]$，$c<d$，以 $L$ 表示连接端点 $(c,f(c)),(d,f(d))$ 的仿射函数。若某内点处 $f-L>0$，取足够小的 $\varepsilon>0$，使
+\[
+ G(t)=f(t)-L(t)+\varepsilon(t-c)(t-d)
+\]
+在该点仍为正。由于 $G(c)=G(d)=0$，$G$ 在某内点 $x_*$ 取得正的最大值。对任意 $0<h<\min(x_*-c,d-x_*)$，仿射项在区间上的中心平均等于它在 $x_*$ 的值，二次项的中心平均则比它在 $x_*$ 的值大 $\varepsilon h^2/3$。利用题设得
+\[
+ \frac1{2h}\int_{x_*-h}^{x_*+h}G(t)\dd t
+ \ge G(x_*)+\frac{\varepsilon h^2}{3}>G(x_*),
+\]
+与 $G(x_*)$ 为最大值矛盾。因此 $f$ 在每个 $[c,d]$ 上都不高于对应的弦，即为凸函数。
+
+对两个函数之间的不等式直接求导，通常不能保持大小关系。以固定中心 $x=0$ 为例，取 $f(t)=t^2-\frac32t^4$。对 $0<h\le1$ 有
+\[
+ hf(0)=0\le \frac{h^3}{3}-\frac{3h^5}{10}
+       =\frac12\int_{-h}^h f(t)\dd t.
+\]
+然而右端关于 $h$ 的导数为 $h^2-\frac32h^4$，当 $\sqrt{2/3}<h<1$ 时为负。这个例子说明固定中心下的求导步骤无效。
 \end{lecturesolution}
 
 \begin{peiproblem}{4.3.29}

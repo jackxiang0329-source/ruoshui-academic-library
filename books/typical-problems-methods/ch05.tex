@@ -484,14 +484,33 @@ $(n-m+1)^2\le(\sum_{k=m}^n a_k)(\sum_{k=m}^n1/a_k)$。
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.3}
-对 $x\in[-1,1]$，令 $D_n=\int_0^1(1-t^2)^n\dd t$，$f_n(x)=D_n^{-1}\int_0^x(1-t^2)^n\dd t$，$g_n(x)=\int_0^xf_n(t)\dd t$。证明 $f_n$ 在 $[-1,-\varepsilon]\cup[\varepsilon,1]$ 上一致趋于 $\operatorname{sgn}x$（$0<\varepsilon<1$），且 $g_n$ 在 $[-1,1]$ 上一致趋于 $|x|$。
+对 $x\in[-1,1]$，令
+\[
+ D_n=\int_0^1(1-t^2)^n\dd t,\qquad
+ f_n(x)=D_n^{-1}\int_0^x(1-t^2)^n\dd t,\qquad
+ g_n(x)=\int_0^x f_n(t)\dd t.
+\]
+\begin{parts}
+\item 固定 $0<\varepsilon<1$，证明 $f_n$ 在 $[-1,-\varepsilon]\cup[\varepsilon,1]$ 上一致趋于 $\operatorname{sgn} x$。
+\item 证明 $g_n$ 在 $[-1,1]$ 上一致趋于 $|x|$。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-对 $x\ge\varepsilon$，有 $D_n\ge(\varepsilon/2)(1-\varepsilon^2/4)^n$，而 $\int_x^1(1-t^2)^n\dd t\le(1-\varepsilon^2)^n$。两者之比一致趋于零。$f_n$ 为奇函数，故负半段亦然。又 $|f_n|\le1$，因此对任意 $|x|\le1$，
+\begin{parts}
+\item $D_n>0$。积分核为偶函数，故 $f_n$ 是奇函数，只需在 $[\varepsilon,1]$ 估计。由 $D_n\ge(\varepsilon/2)(1-\varepsilon^2/4)^n$，可得当 $x\ge\varepsilon$ 时
 \[
- |g_n(x)-|x||\le\int_0^1 |f_n(t)-1|\dd t .
+ 0\le 1-f_n(x)=\frac{\int_x^1(1-t^2)^n\dd t}{D_n}
+ \le \frac{2}{\varepsilon}\left(\frac{1-\varepsilon^2}{1-\varepsilon^2/4}\right)^n.
 \]
-把右端在 $\varepsilon$ 处分开，前段不超过 $\varepsilon$，后段因一致收敛而趋零，再令 $\varepsilon\downarrow0$。若照 OCR 把幂误作二阶导数，则会得到 $f_n(x)=x$，原结论不成立。
+括号内的比值严格小于 $1$。
+\item $g_n$ 是偶函数，且 $0\le f_n(t)\le1$ 对 $t\in[0,1]$ 成立。于是
+\[
+ \sup_{|x|\le1}|g_n(x)-|x||\le \int_0^1(1-f_n(t))\dd t
+ \le \varepsilon+\sup_{\varepsilon\le t\le1}(1-f_n(t)).
+\]
+先令 $n\to\infty$，再令 $\varepsilon\downarrow0$，得到一致收敛。
+\end{parts}
+若把 OCR 上标误作二阶导数，核将恒为 $-2$，于是 $f_n(x)=x$、$g_n(x)=x^2/2$，两问结论均不成立。
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.4}
@@ -652,15 +671,24 @@ $\int_0^1 f_n=n/(n+1)-n/(2n+1)\to1/2$。
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.25}
-令 $f_n(x)=n^kxe^{-nx}$，$k\in\R$。判定在 $[0,1]$ 上逐点收敛、一致收敛及可交换极限与积分的参数范围。
+令 $f_n(x)=n^kxe^{-nx}$，其中 $k\in\R$、$x\in[0,1]$。分别确定 $k$ 的范围，使下列性质成立。
+\begin{parts}
+\item $f_n$ 在 $[0,1]$ 上逐点收敛。
+\item $f_n$ 在 $[0,1]$ 上一致收敛。
+\item $\lim_{n\to\infty}\int_0^1 f_n(x)\dd x=\int_0^1\lim_{n\to\infty}f_n(x)\dd x$。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-对任意 $k$ 和固定 $x>0$，指数衰减快于幂增长，故 $f_n(x)\to0$，在 $0$ 也成立。最大值为 $n^{k-1}/e$，在 $x=1/n$ 取得，所以恰在 $k<1$ 时一致收敛。最后
+\begin{parts}
+\item 当 $x=0$ 时恒为零；固定 $x>0$ 后，$e^{-nx}$ 的衰减快于任何幂的增长。故任意 $k\in\R$ 都有逐点极限 $0$。
+\item 因 $f'_n(x)=n^ke^{-nx}(1-nx)$，最大值在 $x=1/n$ 取到，包括 $n=1$ 时的端点。因此 $\sup_{x\in[0,1]}|f_n(x)|=n^{k-1}/e$，恰在 $k<1$ 时趋零。
+\item 作代换 $u=nx$ 并分部积分，
 \[
- \int_0^1 f_n(x)\dd x=n^{k-2}\int_0^n u e^{-u}\dd u
- =n^{k-2}[1-(n+1)e^{-n}].
+ \int_0^1 f_n(x)\dd x=n^{k-2}\int_0^n ue^{-u}\dd u
+                     =n^{k-2}\bigl[1-(n+1)e^{-n}\bigr].
 \]
-它在 $k<2$ 时趋零，$k=2$ 时趋 $1$，$k>2$ 时趋 $+\infty$。因此恰在 $k<2$ 时可交换。
+括号内趋于 $1$。所以左端在 $k<2$ 时趋零，在 $k=2$ 时趋于 $1$，在 $k>2$ 时趋于 $+\infty$。右端恒为零，故恰在 $k<2$ 时可交换。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.26}
@@ -822,10 +850,21 @@ $\frac1{k!}\int_0^\infty t^k e^{-(k+1)t}\dd t=(k+1)^{-k-1}$，后式由反复分
 \lecturesection{5.3 幂级数}
 
 \begin{peiproblem}{5.3.1}
-求 $\sum_{n\ge1}(2^n\ln n/n)x^n$ 的收敛半径、端点敛散性及一致收敛范围。
+对幂级数 $\sum_{n\ge1}(2^n\ln n/n)x^n$ 解答下列各问。
+\begin{parts}
+\item 求收敛半径。
+\item 判断两个端点的敛散性。
+\item 确定它在哪些区间上一致收敛。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-由根值公式，$R=1/2$。在 $x=1/2$，通项最终不小于 $1/n$，故发散；在 $-1/2$，$\ln n/n$ 最终递减趋零，故交错收敛。在 $[-1/2,0]$，交错余项统一不超过 $\ln(N+1)/(N+1)$（$N$ 充分大）。在 $[0,c]$（$c<1/2$）可用绝对优级数。反之，任何趋近 $1/2$ 的子集上，都可先在 $1/2$ 选取任意靠后的有限尾块使其和超过 $1$，再以尾块的连续性否定一致收敛。因此在非空 $E\subset[-1/2,1/2)$ 一致收敛当且仅当 $\sup E<1/2$。
+\begin{parts}
+\item 由 $\ln((\ln n)/n)/n\to0$ 得 $((\ln n)/n)^{1/n}\to1$，根值公式给出 $R=1/2$。
+\item 在 $x=1/2$，通项为 $(\ln n)/n$，最终不小于 $1/n$，因此发散。在 $x=-1/2$，绝对值相同，但为交错级数，且 $(\ln n)/n$ 最终递减趋零，故条件收敛。逐点收敛域为 $[-1/2,1/2)$。
+\item 在 $[-1/2,0]$，写 $u=-2x\in[0,1]$，则通项为 $(-1)^nu^n(\ln n)/n$。绝对值从充分大的下标起递减，余项统一不超过 $\ln(N+1)/(N+1)$。任取 $0\le c<1/2$，在 $[0,c]$ 上可用 $(2c)^n$ 控制通项。
+
+反之，若非空集合 $E\subseteq[-1/2,1/2)$ 满足 $\sup E=1/2$，给定任意 $N$，可选 $N<r\le s$ 使第 $r$ 至第 $s$ 项在 $1/2$ 处的和大于 $1$。有限尾和连续，所以在 $E$ 中某点处也大于 $1$，违反一致 Cauchy 准则。因此在 $E$ 上一致收敛的充要条件是 $\sup E<1/2$，这也覆盖题问中的区间。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{5.3.2}
@@ -1190,11 +1229,30 @@ $|1+re^{ix}|^2=(1-r)^2+4r\cos^2(x/2)$，故对数绝对值由 $C+|\ln\cos(x/2)|$
 \end{lecturesolution}
 
 \begin{peiproblem}{5.4.15}
-设 $0\le\alpha\le\pi$，$f(x)=1$ 当 $|x|\le\alpha$，否则在 $[-\pi,\pi]$ 为零。求 Fourier 级数，并求 $\sum_{n\ge1}\sin^2(n\alpha)/n^2$ 和 $\sum_{n\ge1}\cos^2(n\alpha)/n^2$。
+设 $0\le\alpha\le\pi$。在 $[-\pi,\pi]$ 上定义 $f(x)$ 为 $1$（$|x|\le\alpha$）或 $0$（$|x|>\alpha$），并作 $2\pi$ 周期延拓。
+\begin{parts}
+\item 写出 $f$ 的 Fourier 级数及其在跳点的和。
+\item 用 Parseval 等式求 $\sum_{n\ge1}\sin^2(n\alpha)/n^2$。
+\item 求 $\sum_{n\ge1}\cos^2(n\alpha)/n^2$。可用 $\sum_{n\ge1}n^{-2}=\pi^2/6$。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-由偶性，常数项为 $\alpha/\pi$，且 $a_n=2\sin(n\alpha)/(n\pi)$、$b_n=0$（$n\ge1$）。Parseval 等式给出
-$2\alpha/\pi=2\alpha^2/\pi^2+(4/\pi^2)\sum_{n\ge1}\sin^2(n\alpha)/n^2$，故第一和为 $\alpha(\pi-\alpha)/2$。第二和等于 $\pi^2/6$ 减第一和，即 $(\pi^2-3\pi\alpha+3\alpha^2)/6$。端点参数 $\alpha=0,\pi$ 与公式相容。
+\begin{parts}
+\item 函数为偶函数，故 $b_n=0$。由积分得 $a_0=2\alpha/\pi$、$a_n=2\sin(n\alpha)/(n\pi)$（$n\ge1$），所以
+\[
+ f(x)\sim\frac{\alpha}{\pi}
+      +\frac{2}{\pi}\sum_{n=1}^{\infty}\frac{\sin(n\alpha)}{n}\cos(nx).
+\]
+当 $0<\alpha<\pi$ 时，Dirichlet 收敛定理给出跳点 $\pm\alpha$ 及其周期平移处的和为 $1/2$，其余各点的和等于 $f(x)$。$\alpha=0$ 时函数仅在孤立点非零，级数恒为零；$\alpha=\pi$ 时它恒为 $1$，级数也恒为 $1$。
+\item $f^2=f$，故 Parseval 等式为
+\[
+ \frac{2\alpha}{\pi}
+  =\frac{2\alpha^2}{\pi^2}+\frac{4}{\pi^2}
+    \sum_{n=1}^\infty\frac{\sin^2(n\alpha)}{n^2}.
+\]
+解得所求为 $\alpha(\pi-\alpha)/2$，包括两个端点参数。
+\item 由 $\cos^2(n\alpha)=1-\sin^2(n\alpha)$，将上一问结果从 $\pi^2/6$ 中减去，得 $(\pi^2-3\pi\alpha+3\alpha^2)/6$。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{5.4.16}
