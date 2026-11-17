@@ -1,21 +1,21 @@
 # 数学分析：当前推进与下一断点
 
-更新：2026-11-18（北京时间）。本批基线：`10d9ea2dc6f15fa0ba062aa42f0742425bebc34a`。
+更新：2026-11-18（北京时间）。本批基线：`ca18103b78a1cc3c4af0873e51f51263678feb8c`。
 
 | 书目 | 已有题解 | 本批完成 | 下一断点 |
 | --- | ---: | --- | --- |
-| [数学分析题解精粹](../books/problem-solving-essence/) | 1080 | 836–860共25题及全部小问，补题面非退化条件、可微性和变换定义域 | **861** |
-| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | 1330 | §6.5五道单元题及两道正文题，明确固定方向和二阶方向导数适用范围 | **6.1.1起补来源核对，随后7.1.1** |
+| [数学分析题解精粹](../books/problem-solving-essence/) | 1080 | 861–880共20题，补871的上确界、定义参数，复核全部证明 | **881** |
+| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | 1330 | §6.1全部23题补来源核对，恢复原题与推广的区分，纠正无据的OCR归因 | **7.1.1** |
 
-本批32道既有大题，新增题号0。§6.1的23道单元题及其他未审正文例题继续保留待核状态，不将第六章标记为来源核对全部完成。
+本批43道既有大题，新增题号0。裴礼文第六章114道单元题来源映射至此齐备，另保留2道正文题映射；27道正文题尚未全部完成来源核对，不把单元题完成混称全章完成。
 
 ## 当前证据
 
-- [836–860逐题记录](../books/problem-solving-essence/QA-CH08-836-860.md)与[25行映射](../books/problem-solving-essence/scan-audit-ch08-836-860.csv)。
-- [§6.5逐题记录](../books/typical-problems-methods/QA-CH06-05.md)、[5行单元映射](../books/typical-problems-methods/scan-audit-ch06-05.csv)及[2行正文映射](../books/typical-problems-methods/scan-audit-ch06-05-body.csv)。
-- [34项精确计算](math-check-836-860-pei65.json)通过；计算只验证局部等式，不替代全称证明。
-- 两书题解配对与计数通过；精粹211–860累计650条来源映射；裴礼文6.2–6.5累计91条单元映射，另检查本批2条正文映射。
-- 原书838、858、6.5.2及正文例6.5.1的错误在现稿已正确处理，本批确认保留，与新增修改分开记录。
+- [861–880逐题记录](../books/problem-solving-essence/QA-CH08-861-880.md)与[20行映射](../books/problem-solving-essence/scan-audit-ch08-861-880.csv)。
+- [§6.1逐题记录](../books/typical-problems-methods/QA-CH06-01.md)与[23行映射](../books/typical-problems-methods/scan-audit-ch06-01.csv)。已额外核对其引用的正文例2.1.6、2.1.7原页。
+- [49项精确计算](math-check-861-880-pei61.json)通过；计算验证局部等式和具体反例，不替代全称证明。
+- 两书题解配对与计数通过；精粹211–880累计670条来源映射；裴礼文6.1–6.5累计114条单元映射，另检查2条正文映射。
+- [前批精粹836–860](../books/problem-solving-essence/QA-CH08-836-860.md)、[前批裴礼文§6.5](../books/typical-problems-methods/QA-CH06-05.md)保留作历史。
 
 ## 持续质检规则
 
