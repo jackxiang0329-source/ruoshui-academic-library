@@ -98,10 +98,21 @@ $2(A-1/3)^2+(2/3)B^2+\int_{-1}^1(t^2-1/3)^2\dd t$。唯一极小点为 $A=1/3,B=
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.8}
-若 $\int_0^\infty f(x)\dd x$ 在 $0$ 与 $\infty$ 两端分别收敛，证明 $\lim_{\alpha\downarrow0}\int_0^\infty e^{-\alpha x}f(x)\dd x=\int_0^\infty f(x)\dd x$。
+设 $f$ 在 $(0,\infty)$ 的每个紧区间上 Riemann 可积，且 $\int_0^\infty f(x)\dd x$ 在两端各自收敛。证明
+\[
+ \lim_{\alpha\downarrow0}\int_0^\infty e^{-\alpha x}f(x)\dd x
+ =\int_0^\infty f(x)\dd x .
+\]
 \end{peiproblem}
 \begin{lecturesolution}
-由原积分的 Cauchy 条件，对靠近任一奇端点的所有子区间，其 $f$ 的积分均任意小。在这些区间上，$e^{-\alpha x}$ 非增且介于 $0,1$，第二积分中值定理使乘权积分的绝对值不超过一个未加权子区间积分的统一上界。因此乘权积分两端关于 $\alpha\ge0$ 一致收敛。远离两个端点的闭区间上权重一致趋于 $1$，先截断再取极限即得。
+任取 $0<u<v<\infty$，令 $H_u(t)=\int_u^t f(x)\dd x$。连续权重的分部积分给出
+\[
+ \int_u^v e^{-\alpha x}f(x)\dd x
+ =e^{-\alpha v}H_u(v)+\alpha\int_u^v e^{-\alpha t}H_u(t)\dd t .
+\]
+这一积分分部公式也适用于 Riemann 可积的 $f$，因为其变上限积分是绝对连续函数。在 $\alpha\ge0$ 时，等式右端系数的绝对值之和（含积分权重的积分）恰为 $e^{-\alpha u}\le1$。故加权积分绝对值不超过 $\sup_{u\le t\le v}|H_u(t)|$。
+
+由原积分在两端各自满足 Cauchy 准则，当 $[u,v]$ 落在任一足够短的零端区间或足够远的无穷尾部时，此上界任意小，且与 $\alpha$ 无关。因此两端的加权积分一致收敛。固定一个内闭区间 $[\delta,R]$，其上 $e^{-\alpha x}\to1$ 一致，故可在截断积分中取极限。最后将 $\delta\downarrow0$、$R\to\infty$，两端误差分别由此前的 Cauchy 界控制。
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.9}
@@ -147,26 +158,58 @@ $2(A-1/3)^2+(2/3)B^2+\int_{-1}^1(t^2-1/3)^2\dd t$。唯一极小点为 $A=1/3,B=
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.14}
-设 $f_n\in C[a,\infty)$，$\int_a^\infty f_n(x)\dd x$ 对 $n$ 一致收敛。若 $f_n\to f$ 在每个有限区间 $[a,M]$ 一致，证明 $\int_a^\infty f$ 收敛且 $\int_a^\infty f_n\to\int_a^\infty f$。
+设 $f_n\in C[a,\infty)$，$\int_a^\infty f_n(x)\dd x$ 对 $n$ 一致收敛，并且 $f_n\to f$ 在每个 $[a,M]$ 上一致。证明 $\int_a^\infty f$ 收敛，且
+\[
+ \lim_{n\to\infty}\int_a^\infty f_n(x)\dd x=\int_a^\infty f(x)\dd x.
+\]
+判断把有限区间上的一致收敛改为逐点收敛后结论是否保持。
 \end{peiproblem}
 \begin{lecturesolution}
-由尾部一致 Cauchy 条件，对每个 $\varepsilon>0$，所有充分靠后的有限段 $[A,B]$ 均满足 $|\int_A^B f_n|<\varepsilon$，且对所有 $n$ 成立。对固定 $A,B$ 让 $n\to\infty$，由有限区间上一致收敛，得 $|\int_A^B f|\le\varepsilon$，故极限函数的反常积分收敛。比较两积分时，在 $[a,A]$ 由一致收敛令误差趋零，两个尾积分的绝对值均可控制到 $\varepsilon$。
+给定 $\varepsilon>0$，尾部一致收敛给出 $A>a$，使任意 $A\le u<v<\infty$ 及任意 $n$ 都满足 $|\int_u^v f_n|<\varepsilon/4$。对固定的 $u,v$，有限区间的一致收敛允许令 $n\to\infty$，得到 $|\int_u^v f|\le\varepsilon/4$。因此 $f$ 的反常积分收敛，且 $f$ 与各 $f_n$ 在 $[A,\infty)$ 的积分绝对值均不超过 $\varepsilon/4$。再取 $n$ 充分大使 $\sup_{[a,A]}|f_n-f|<\varepsilon/[2(A-a)]$，三段误差相加即得所求。
 
-若 OCR 只读作逐点收敛，结论不成立。例如在 $[0,\infty)$ 取 $f_n(x)=n^2x(1-nx)_+$，其中 $u_+=\max(u,0)$。这些函数连续，逐点趋零且支集包含于 $[0,1]$，但每个积分都等于 $1/6$。
+若只知逐点收敛，取 $a=0$，$f_n(x)=n^2x(1-nx)_+$，其中 $s_+=\max(s,0)$。它们连续，支集包含在 $[0,1/n]$，故无穷尾一致为零且 $f_n\to0$ 逐点。换元 $u=nx$ 得每个积分均为 $\int_0^1u(1-u)\dd u=1/6$，所以积分不能交换极限。
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.15}
-设 $f_n(x)=x/(1+n^3x^3)$（$x\ge0$）。证明 $f_n\to0$ 一致，且 $\int_0^\infty f_n\to0$。
+令 $f_n(x)=x/(1+n^3x^3)$（$x\ge0$）。
+\begin{parts}
+\item 证明 $f_n\to0$ 在 $[0,\infty)$ 上一致，并求其精确的上确界。
+\item 证明 $\int_0^\infty f_n\to0$，并计算各项积分。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-令 $u=nx$。因 $u/(1+u^3)\le1$（分 $u\le1$、$u\ge1$ 即得），故 $|f_n|\le1/n$。同一换元给出 $\int_0^\infty f_n=n^{-2}\int_0^\infty u/(1+u^3)\dd u$；后者的固定积分在无穷端由 $u^{-2}$ 控制，故结果趋零。
+置 $u=nx$，则 $f_n(x)=n^{-1}u/(1+u^3)$。
+\begin{parts}
+\item 函数 $u/(1+u^3)$ 的导数为 $(1-2u^3)/(1+u^3)^2$，故最大值在 $u=2^{-1/3}$ 取得，等于 $2^{2/3}/3$。因此 $\sup_{x\ge0}|f_n(x)|=2^{2/3}/(3n)\to0$。
+\item 换元同时给出积分的尺度因子 $n^{-2}$。在固定积分中再置 $v=u^3$，得到
+\[
+ \int_0^\infty f_n(x)\dd x
+ =\frac1{3n^2}\int_0^\infty\frac{v^{2/3-1}}{1+v}\dd v
+ =\frac{2\pi}{3\sqrt3\,n^2}.
+\]
+最后一步用 $B(2/3,1/3)=\pi/\sin(2\pi/3)$，两个参数均为正，故积分收敛。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.16}
-设 $f$ 在 $[0,\infty)$ 每个闭有界子区间可积。讨论 $F(x)=\int_0^\infty f(t)\sin(xt)\dd t$ 的连续性：（1）$f$ 绝对可积；（2）$f$ 最终单调并趋于零。
+设 $f:[0,\infty)\to\R$ 局部 Riemann 可积，记 $F(x)=\int_0^\infty f(t)\sin(xt)\dd t$。分别讨论以下两种条件下 $F$ 的存在性和连续性。
+\begin{parts}
+\item $\int_0^\infty |f(t)|\dd t<\infty$。
+\item $f$ 最终单调且 $f(t)\to0$。
+\end{parts}
 \end{peiproblem}
+\Needspace{4\baselineskip}
 \begin{lecturesolution}
-第一种情形由 $|f(t)|$ 作优函数，故在全轴连续；且利用 $|\sin((x+h)t)-\sin(xt)|\le\min(2,|ht|)$ 可知一致连续。第二种情形，对每个 $|x|\ge a>0$，正弦原函数差的统一界为 $2/a$，故在远离零的参数区间一致收敛并连续。在 $0$ 未必连续：取 $f(t)=1$ 当 $0\le t\le1$，$f(t)=1/t$ 当 $t\ge1$。对 $x\downarrow0$，前段积分趋零，后段化为 $\int_x^\infty \sin u/u\,\dd u\to\pi/2$（见本节 Dirichlet 积分正文留题），而 $F(0)=0$。
+\begin{parts}
+\item 积分对每个 $x$ 绝对收敛。由
+\[
+ |F(x+h)-F(x)|\le \int_0^\infty|f(t)|\min(2,|h|t)\dd t
+\]
+和支配收敛，右端随 $h\to0$ 趋于零，且界与 $x$ 无关，故 $F$ 在实轴上一致连续。
+\item 对任意 $a>0$，当 $|x|\ge a$ 时，正弦函数在任意有限区间上的积分绝对值至多为 $2/a$。结合 $f$ 尾部单调趋零，一致 Dirichlet 判别法给出反常积分在 $|x|\ge a$ 上一致收敛。有限截断积分对 $x$ 连续，故 $F$ 在每个非零点连续；$F(0)=0$。它为奇函数。
+
+在 $0$ 处的连续性未必成立。例如取 $f(t)=1$（$0\le t\le1$）、$f(t)=1/t$（$t\ge1$）。当 $x\downarrow0$，$[0,1]$ 上的积分趋零；尾部换元 $u=xt$，得到 $\int_x^\infty\sin u/u\dd u\to\pi/2$，见本节 Dirichlet 积分留题。由奇性，左极限为 $-\pi/2$，与 $F(0)=0$ 均不同。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.17}
@@ -286,12 +329,21 @@ $F'(x)=-\int_e^\infty t^{-x}\ln t\cos t\,\dd t$，且连续。
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.30}
-计算 Fresnel 积分 $\int_0^\infty\sin(x^2)\dd x$ 及 $\int_0^\infty\cos(x^2)\dd x$。
+计算 Fresnel 积分。
+\begin{parts}
+\item $\displaystyle\int_0^\infty\sin(x^2)\dd x$。
+\item $\displaystyle\int_0^\infty\cos(x^2)\dd x$。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-用 $u=x^2$，加在一起成为 $\tfrac12\int_0^\infty u^{-1/2}e^{iu}\dd u$。零端可积，无穷端由 Dirichlet 判别收敛。将其乘以阻尼权重 $e^{-\varepsilon u}$，用 7.1.8 的一致尾部估计可在 $\varepsilon\downarrow0$ 时去掉阻尼。
+换元 $u=x^2$ 后，第一、二问依次成为
+\[
+ \frac12\int_0^\infty u^{-1/2}\sin u\dd u,qquad
+ \frac12\int_0^\infty u^{-1/2}\cos u\dd u .
+\]
+两积分在零端绝对收敛，无穷端由 Dirichlet 判别收敛。对本节正文补证“振荡积分的阻尼换序”取 $m=1/2$、$\alpha=1$，由 $\Gamma(1/2)=\sqrt\pi$ 和 $\sin(\pi/4)=\cos(\pi/4)=1/\sqrt2$，可得两问都等于 $\sqrt{\pi/8}$。
 
-对 $\operatorname{Re}z>0$，$G(z)=\int_0^\infty e^{-z x^2}\dd x$ 在每个紧子集可在积分号下求导。分部积分给 $G'(z)=-G(z)/(2z)$，故 $G(z)\sqrt z$ 为常数，平方根取右半平面的主支，由 $G(1)=\sqrt\pi/2$ 定常数。于是阻尼积分为 $G(\varepsilon-i)$，极限为 $(\sqrt\pi/2)e^{i\pi/4}$。取实部、虚部，两个积分均为 $\sqrt{\pi/8}$。
+另一种计算使用复参数 Gaussian 积分。对 $\operatorname{Re} z>0$ 令 $G(z)=\int_0^\infty e^{-zx^2}\dd x$，在右半平面的任一紧子集，$|e^{-zx^2}|$ 与 $|x^2e^{-zx^2}|$ 可分别用 $e^{-cx^2}$、$x^2e^{-cx^2}$ 控制，其中 $c>0$。故可在积分号下求导，对 $xe^{-zx^2}$ 作分部积分得 $G'=-G/(2z)$。右半平面上取平方根主支，得到 $G(z)\sqrt z=G(1)=\sqrt\pi/2$。令 $z=\eta-i$ 并取 $\eta\downarrow0$，按 7.1.8 去掉换元 $u=x^2$ 后的阻尼 $e^{-\eta u}$，所得复极限为 $(\sqrt\pi/2)e^{i\pi/4}$，虚部与实部分别给出第（1）、（2）问。
 \end{lecturesolution}
 
 \begin{peiproblem}{7.1.31}
@@ -400,6 +452,82 @@ $\partial_\beta G_\alpha=\int_0^\infty e^{-\alpha x}\cos(\beta x)\dd x=\alpha/(\
 \end{peiproblem}
 \begin{lecturesolution}
 取 $A=(1+\sqrt{1-\lambda^2})/2$、$r=-\lambda/(2A)$。则 $|r|<1$ 且 $1+\lambda\cos x=A(1-2r\cos x+r^2)$。用 7.1.3 第 2 问，结果为 $\pi\ln A$。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文补证（振荡积分的阻尼换序）}
+设 $0<m<1$、$\alpha\in\R$。利用 Gamma 积分计算
+\[
+ C_m(\alpha)=\int_0^\infty\frac{\cos(\alpha x)}{x^m}\dd x,\qquad
+ S_m(\alpha)=\int_0^\infty\frac{\sin(\alpha x)}{x^m}\dd x.
+\]
+说明无阻尼时能否直接用绝对可积的换序定理。
+\end{peiproblem}
+\begin{lecturesolution}
+当 $\alpha=0$ 时，余弦积分在无穷端发散而正弦积分恒为零。以下设 $\alpha\ne0$。两积分在零端由 $x^{-m}$ 控制，无穷端由 Dirichlet 判别收敛。Gamma 积分换元给出
+\[
+ x^{-m}=\frac1{\Gamma(m)}\int_0^\infty t^{m-1}e^{-tx}\dd t
+ \qquad(x>0).
+\]
+若直接代入且对联合被积函数取绝对值，由非负积分换序，所得二重积分分别等于 $\int_0^\infty x^{-m}|\cos(\alpha x)|\dd x$ 与其正弦版本。每一周期都有固定长度的子段使绝对值至少为 $1/2$，而 $m<1$，故两者都发散。
+
+先引入 $e^{-\eta x}$，其中 $\eta>0$。此时联合绝对积分至多为 $\int_0^\infty e^{-\eta x}x^{-m}\dd x<\infty$，Fubini 定理允许换序。先积分 $x$ 后，两个结果分别为
+\[
+ \frac1{\Gamma(m)}\int_0^\infty
+       \frac{t^{m-1}(t+\eta)}{(t+\eta)^2+\alpha^2}\dd t,qquad
+ \frac1{\Gamma(m)}\int_0^\infty
+       \frac{t^{m-1}\alpha}{(t+\eta)^2+\alpha^2}\dd t.
+\]
+在 $0<t\le1$，两被积项的绝对值均有常数倍 $t^{m-1}$ 的优界；在 $t\ge1$，分别用 $t^{m-2}$ 与 $|\alpha|t^{m-3}$ 控制。故可令 $\eta\downarrow0$，左端也可由 7.1.8 去掉阻尼。再以 $t=|\alpha|u$ 和 $v=u^2$ 换元，应用 $B(s,1-s)=\pi/\sin(\pi s)$，得到
+\[
+ C_m(\alpha)=\frac{\pi|\alpha|^{m-1}}{2\Gamma(m)\cos(\pi m/2)},\qquad
+ S_m(\alpha)=\frac{\pi\operatorname{sgn}(\alpha)|\alpha|^{m-1}}
+                   {2\Gamma(m)\sin(\pi m/2)}.
+\]
+\end{lecturesolution}
+
+\begin{peiproblem}{正文补证（含根式的 Euler 积分）}
+设实数 $p>0$，讨论 $I_p=\int_0^1(1-x^p)^{-1/p}\dd x$ 的收敛性，并在收敛时计算其值。
+\end{peiproblem}
+\begin{lecturesolution}
+在 $0$ 附近被积函数连续有界。由于 $\lim_{x\uparrow1}(1-x^p)/(1-x)=p>0$，被积函数在 $1$ 附近与 $p^{-1/p}(1-x)^{-1/p}$ 等价。因此 $I_p$ 恰在 $p>1$ 时收敛。对该范围作 $t=x^p$，得到
+\[
+ I_p=\frac1p\int_0^1 t^{1/p-1}(1-t)^{-1/p}\dd t
+    =\frac1p B(1/p,1-1/p)=\frac{\pi}{p\sin(\pi/p)}.
+\]
+两个 Beta 参数都严格为正。$p=1$ 时为对数型发散；$0<p<1$ 时为幂次型发散。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文留题（Beta 积分的参数求导）}
+设 $0<p<1$。严格证明可以对 $I(p)=\int_0^\infty x^{p-1}/(1+x)\dd x$ 在积分号下求导，并求
+\[
+ \int_0^\infty\frac{x^{p-1}\ln x}{1+x}\dd x .
+\]
+\end{peiproblem}
+\begin{lecturesolution}
+取包含 $p$ 于内部的紧区间 $[a,b]\subset(0,1)$。对 $s\in[a,b]$，参数导数的绝对值在 $0<x<1$ 时至多为 $x^{a-1}|\ln x|$，在 $x\ge1$ 时至多为 $x^{b-2}\ln x$。两优函数分别在所用区间上可积，可由 $x=e^{-t}$ 和 $x=e^t$ 直接验证。参数差商也被相同函数控制，故可在积分号下求导。
+
+令 $t=x/(1+x)$，则 $I(p)=B(p,1-p)=\pi/\sin(\pi p)$，由此所求积分为
+\[
+ I'(p)=-\frac{\pi^2\cos(\pi p)}{\sin^2(\pi p)}.
+\]
+当 $p=1/2$ 时积分为零，也可由 $x\mapsto1/x$ 后两段相消验证。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文留题（对数差商的积分换序）}
+设 $0<p,q<1$。用积分号下求积分的方法计算
+\[
+ J(p,q)=\int_0^\infty\frac{x^{p-1}-x^{q-1}}{(1+x)\ln x}\dd x,
+\]
+并说明 $x=1$ 处如何补值。
+\end{peiproblem}
+\begin{lecturesolution}
+对 $x>0$ 且 $x\ne1$，分子除以 $\ln x$ 等于定向积分 $\int_q^p x^{s-1}\dd s$。由该表示，原被积函数在 $x=1$ 连续补值为 $(p-q)/2$。取 $a=\min(p,q)$、$b=\max(p,q)$，对 $s\in[a,b]$，$x^{s-1}/(1+x)$ 在小于 $1$ 时由 $x^{a-1}$ 控制，在大于 $1$ 时由 $x^{b-2}$ 控制，均可积。故定向积分可以换序，$p=q$ 时也直接成立。用 Beta 积分，
+\[
+ J(p,q)=\int_q^p B(s,1-s)\dd s
+       =\int_q^p \frac{\pi\dd s}{\sin(\pi s)}
+       =\ln\frac{\tan(\pi p/2)}{\tan(\pi q/2)} .
+\]
+两个正切都为正，无须在商上取绝对值。
 \end{lecturesolution}
 
 \lecturesection{7.2 重积分}
@@ -513,15 +641,35 @@ R\iint_{u^2+v^2\le R^2} v^2\dd u\dd v
 \end{lecturesolution}
 
 \begin{peiproblem}{7.2.9}
-令 $D=[0,1]^2$。求 $A=\iint_D|xy-1/4|\dd x\dd y$。若 $f\in C(D)$ 满足 $\iint_D f=0,\ \iint_Dxyf=1$，证明某点 $|f|\ge1/A$。
+令 $D=[0,1]^2$。
+\begin{parts}
+\item 求 $A=\iint_D|xy-1/4|\dd x\dd y$。
+\item 若 $f\in C(D)$ 满足 $\iint_D f=0$、$\iint_Dxy f=1$，证明某点 $|f|\ge1/A$。进一步求 $\max_D|f|$ 在所有这类 $f$ 中的下确界。
+\end{parts}
 \end{peiproblem}
+\Needspace{4\baselineskip}
 \begin{lecturesolution}
-置 $c=1/4$，因为 $\iint_D(xy-c)=0$，有 $A=2\iint_D(c-xy)_+$。对 $x>0$ 先令 $u=xy$，换序后得到
+\begin{parts}
+\item 记 $Z=xy$、$c=1/4$，因为 $\iint_D(Z-c)=0$，有 $A=2\iint_D(c-Z)_+$。对 $x>0$ 令 $u=xy$，再对非负被积函数换序，得
 \[
  A=2\int_0^c(c-u)(-\ln u)\dd u
    =c^2(3/2-\ln c)=3/32+\ln2/8.
 \]
-又 $1=|\iint_D(xy-c)f|\le A\max_D|f|$，由连续性最大值可达。
+\item 由两个积分条件，$1=\iint_D(Z-c)f\le A\max_D|f|$。紧性保证最大值能取到。
+
+求最优下界时，可以把 $c$ 换成 $Z$ 的中位数。对 $0<s<1$，直接按 $x\le s$ 与 $x>s$ 分段得
+\[
+ \operatorname{area}\{Z\le s\}=s+\int_s^1\frac{s}{x}\dd x=s(1-\ln s).
+\]
+它连续严格递增，由 $0$ 走到 $1$，故存在唯一 $m\in(0,1)$，使 $m(1-\ln m)=1/2$。水平集 $Z=m$ 的面积为零。设 $B=\iint_D|Z-m|$，则同样有 $\max_D|f|\ge1/B$，而由第（1）问中分段积分的一般式，
+\[
+ B=\frac14-m+2\int_0^m(m-u)(-\ln u)\dd u
+  =\frac14-m+m^2(3/2-\ln m).
+\]
+
+为证明这个界最优，令 $g_j=\max(-1,\min(1,j(Z-m)))$，并令 $h_j=g_j-\iint_D g_j$。由两侧面积各半，支配收敛给出 $\iint_Dg_j\to0$；同时
+$\iint_D Z h_j=\iint_D (Z-m)h_j\to B$。对充分大的 $j$，取 $f_j=h_j/\iint_D Zh_j$，两个积分条件均满足，且 $\limsup_j\max_D|f_j|\le1/B$。故下确界为 $1/B$。若某个连续 $f$ 取到此界，等号要求在 $Z>m$ 与 $Z<m$ 上分别恒为 $1/B$ 与 $-1/B$，沿对角线趋于 $(\sqrt m,\sqrt m)$ 即违背连续性。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{7.2.10}
@@ -1480,14 +1628,20 @@ u\frac{\cos(\mathbf r,\mathbf n)}{r^2}+
 \end{lecturesolution}
 
 \begin{peiproblem}{7.4.24}
-设 $L^+$ 是有向正则分片光滑闭曲线，$\theta$ 是正向切向量与 $\mathbf F=(P,Q,R)$ 的夹角。证明
+设 $L^+$ 是有向、正则且分片光滑的闭曲线，$\mathbf F=(P,Q,R)$ 沿 $L$ 连续。记 $\theta$ 为非零的 $\mathbf F$ 与单位正向切向量的夹角。证明
 \[
-\oint_{L^+}P\dd x+Q\dd y+R\dd z
-=\int_L\sqrt{P^2+Q^2+R^2}\cos\theta\,\dd s .
+ \oint_{L^+}P\dd x+Q\dd y+R\dd z
+ =\int_L\sqrt{P^2+Q^2+R^2}\cos\theta\,\dd s .
 \]
+说明在零场点以及反转曲线定向时右端应如何理解。
 \end{peiproblem}
 \begin{lecturesolution}
-用弧长参数，$\dd\mathbf r=\mathbf T\dd s$，其中 $\mathbf T$ 是单位正向切向量。逐点应用 $\mathbf F\cdot\mathbf T=|\mathbf F|\cos\theta$；当 $\mathbf F=0$ 时右侧被积函数取零。逐片积分得式。
+在任一正向参数段 $\mathbf r(t)$ 上，$\dd s=|\mathbf r'(t)|\dd t$ 且 $\mathbf T=\mathbf r'(t)/|\mathbf r'(t)|$。因此该段的有向线积分为
+\[
+ \int \mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\dd t
+ =\int \mathbf F\cdot\mathbf T\,\dd s.
+\]
+逐片相加，并在 $\mathbf F\ne0$ 时使用 $\mathbf F\cdot\mathbf T=|\mathbf F|\cos\theta$。在零场点直接把被积函数定义为 $0$；有限个分片端点处的切向选取不改变积分。反向时 $\dd s$ 保持不变、$\mathbf T$ 变号，所以两端同时变号。若把角度误作与无向切线的锐角，余弦的符号会丢失，公式一般不再成立。
 \end{lecturesolution}
 
 \begin{peiproblem}{7.4.25}
@@ -1517,6 +1671,27 @@ u\frac{\cos(\mathbf r,\mathbf n)}{r^2}+
 固定 $0<h<a$，用高度 $h$ 的圆盘截取锥体下部。由第一问，底面、侧面和顶盘的通量之和为零。底面通量为零，另两项非负，故顶盘上的 $|\nabla u|^2$ 积分为零。由连续性 $\nabla u$ 在各截面为零，再从底面零值沿竖直线积分得 $u=0$，并由连续性延伸到锥顶。此证明只用到了侧面的通量非负，题设的侧面零导数条件可省。
 \item 两个具有相同右端、相同底面初值和相同侧面数据的解相减，得到第二问的齐次情形。因此两解之差恒为零。由上一步，即使只指定相同的底面初值，锥体内的唯一性仍成立。
 \end{parts}
+\end{lecturesolution}
+
+\begin{peiproblem}{正文推广题（任意空间维数的波动方程）}
+设 $n\ge1$、$c,T>0$、$x_0\in\R^n$，在时空锥体
+$0\le t\le T,\ |x-x_0|\le c(T-t)$ 的邻域设 $u\in C^2$。若在锥体内 $u_{tt}=c^2\Delta_xu$，且底球上 $u(x,0)=u_t(x,0)=0$，证明 $u$ 在整个锥体为零，并说明波速 $c$ 如何决定所需的初值范围。
+\end{peiproblem}
+\begin{lecturesolution}
+在 $(x,t)$ 空间取通量场
+\[
+ \mathbf E=(-2c^2u_t\nabla_xu,\ u_t^2+c^2|\nabla_xu|^2).
+\]
+乘积法则给出 $\operatorname{div}\mathbf E=2u_t(u_{tt}-c^2\Delta_xu)=0$。固定 $0<h<T$，在 $0\le t\le h$ 的截锥上用 Gauss 公式。底球上的 $u_t$ 与空间梯度均为零，故底面通量为零。顶球朝上，通量密度为 $u_t^2+c^2|\nabla_xu|^2$。
+
+侧面是 $|x-x_0|+ct=cT$，外法向为 $(\mathbf e_r,c)/\sqrt{1+c^2}$，其中 $\mathbf e_r=(x-x_0)/|x-x_0|$。写 $u_r=\nabla_xu\cdot\mathbf e_r$ 及 $\nabla_\tau u=\nabla_xu-u_r\mathbf e_r$，则侧面通量密度为
+\[
+\mathbf E\cdot\mathbf n
+ =\frac{c}{\sqrt{1+c^2}}\left[(u_t-cu_r)^2+c^2|\nabla_\tau u|^2\right]\ge0 .
+\]
+总通量为零，故顶球的能量积分为零。由于被积函数连续且非负，$u_t$ 与 $\nabla_xu$ 在每个顶球上均为零。由底面零值沿竖直线积分得 $u=0$，再由连续性得到锥顶处 $u(x_0,T)=0$。
+
+对同一方程的两个解取差可知，确定锥顶处的值只需给定底球 $|x-x_0|\le cT$ 上的一致初值。速度为 $c$ 时，同一时长 $T$ 对应的底球半径是 $cT$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文练习（单位球面的纬度积分）}

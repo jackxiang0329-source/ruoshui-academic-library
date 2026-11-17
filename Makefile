@@ -40,5 +40,5 @@ problem-solving-essence:
 
 .PHONY: typical-problems-methods
 typical-problems-methods:
-	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) -bibtex \
 		-outdir=build/$@ books/typical-problems-methods/main.tex

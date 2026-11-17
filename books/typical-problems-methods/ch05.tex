@@ -133,17 +133,31 @@ $y_{n+1}-y_n=1/3+O(x_n^2)\to1/3$。将差分取算术平均得 $y_n/n\to1/3$，�
 \end{lecturesolution}
 
 \begin{peiproblem}{5.1.17}
-设 $a_n>0$、$\sum a_n<\infty$，令 $r_n=\sum_{k=n}^{\infty}a_k$。证明 $\sum a_n/r_n$ 发散而 $\sum a_n/\sqrt{r_n}$ 收敛。
+设 $a_n>0$、$\sum a_n<\infty$，令 $r_n=\sum_{k=n}^{\infty}a_k$。
+\begin{parts}
+\item 证明 $\sum a_n/r_n$ 发散。
+\item 证明 $\sum a_n/\sqrt{r_n}$ 收敛。
+\end{parts}
+补充确定 $\sum a_n/r_n^\beta$ 收敛的全部实参数 $\beta$。
 \end{peiproblem}
 \begin{lecturesolution}
-对任意 $m$，因 $r_n\le r_m$（$n\ge m$），$\sum_{n=m}^N a_n/r_n\ge r_m^{-1}\sum_{n=m}^N a_n\to1$。任意靠后的有限尾和都可超过 $1/2$，故由 Cauchy 准则发散。另一方面，
+$r_n>0$ 且 $r_n\downarrow0$，有 $a_n=r_n-r_{n+1}$。
+\begin{parts}
+\item 对任意 $N\ge m$，因为 $r_n\le r_m$，
 \[
- \frac{a_n}{\sqrt{r_n}}=
- (\sqrt{r_n}-\sqrt{r_{n+1}})
- \left(1+\sqrt{\frac{r_{n+1}}{r_n}}\right)
- \le2(\sqrt{r_n}-\sqrt{r_{n+1}}).
+ \sum_{n=m}^N\frac{a_n}{r_n}\ge\frac1{r_m}\sum_{n=m}^N a_n
+ =1-\frac{r_{N+1}}{r_m}.
 \]
-右端求和为 $2\sqrt{r_1}$，故收敛。
+让 $N\to\infty$，任意靠后的尾和都能超过 $1/2$，由 Cauchy 准则得发散。
+\item 有 $a_n/\sqrt{r_n}=(\sqrt{r_n}-\sqrt{r_{n+1}})(1+\sqrt{r_{n+1}/r_n})$，不超过 $2(\sqrt{r_n}-\sqrt{r_{n+1}})$。对右端作望远镜求和，总和为 $2\sqrt{r_1}$。
+\end{parts}
+一般地，当 $0<\beta<1$ 时，
+\[
+ \frac{a_n}{r_n^\beta}\le\int_{r_{n+1}}^{r_n}t^{-\beta}\dd t,
+ \qquad
+ \sum_{n\ge1}\frac{a_n}{r_n^\beta}\le\frac{r_1^{1-\beta}}{1-\beta}.
+\]
+当 $\beta\le0$ 时，乘数 $r_n^{-\beta}$ 有界，因此也收敛。当 $\beta\ge1$ 且 $n$ 足够大时，$0<r_n\le1$，所以 $r_n^{-\beta}\ge r_n^{-1}$，由第（1）问得发散。综上，收敛恰在 $\beta<1$ 时成立。
 \end{lecturesolution}
 
 \begin{peiproblem}{5.1.18}
@@ -598,10 +612,23 @@ $(n-m+1)^2\le(\sum_{k=m}^n a_k)(\sum_{k=m}^n1/a_k)$。
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.15}
-设 $x\in[0,1]$，证明 $u_n(x)=(1+x/n)^n$ 对 $n$ 非减，并证明 $\sum_{n\ge1}(-1)^nu_n(x)/n$ 一致收敛。
+设 $x\in[0,1]$，令 $u_n(x)=(1+x/n)^n$。
+\begin{parts}
+\item 证明 $u_n(x)$ 对 $n$ 单调不减。
+\item 证明 $\sum_{n\ge1}(-1)^nu_n(x)/n$ 在 $[0,1]$ 上一致收敛。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-对 $n$ 个 $1+x/n$ 与一个 $1$ 应用算术平均与几何平均不等式，得 $u_n(x)^{1/(n+1)}\le1+x/(n+1)$，即单调性。又由 $\ln(1+t)\le t$ 得 $u_n(x)\le e^x\le e$。$\sum(-1)^n/n$ 收敛，故可用一致 Abel 判别法。具体地，若其任一有限尾和绝对值至多 $\varepsilon$，分部求和后乘 $u_n$ 的尾和绝对值至多 $2e\varepsilon$，界与 $x$ 无关。
+\begin{parts}
+\item 对 $n$ 个 $1+x/n$ 和一个 $1$ 应用算术平均与几何平均不等式，得到
+$u_n(x)^{1/(n+1)}\le1+x/(n+1)$，即 $u_n(x)\le u_{n+1}(x)$。当 $x=0$ 时为等号，$x>0$ 时严格。
+\item 由 $\ln(1+t)\le t$ 得 $u_n(x)\le e^x\le e$。设 $N\ge m$，并令 $A_k=\sum_{n=m}^k(-1)^n/n$。交错和满足 $|A_k|\le1/m$。Abel 分部求和给出
+\[
+ \sum_{n=m}^N\frac{(-1)^n u_n(x)}n
+ =A_Nu_N(x)+\sum_{k=m}^{N-1}A_k\bigl(u_k(x)-u_{k+1}(x)\bigr).
+\]
+由第（1）问，差的绝对值可望远镜求和，所以左端绝对值不超过 $(2u_N(x)-u_m(x))/m\le2e/m$。一致 Cauchy 准则即给出结论。对每个 $x$，绝对值级数因 $u_n(x)\ge1$ 而发散。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.16}
@@ -656,10 +683,22 @@ $\int_0^A (N+1)xe^{-(N+1)x}\dd x\le (N+1)^{-1}\int_0^\infty u e^{-u}\dd u=(N+1)^
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.23}
-设 $a_k\in(0,1)$ 两两不同。证明 $f(x)=\sum_{k\ge1}2^{-k}|x-a_k|$ 在 $(0,1)$ 连续，并找出其不可微点。
+设 $a_k\in(0,1)$ 两两不同，$f(x)=\sum_{k\ge1}2^{-k}|x-a_k|$。
+\begin{parts}
+\item 证明 $f$ 在 $(0,1)$ 连续。
+\item 证明 $f$ 的不可微点恰为各 $a_k$，并求这些点左右导数的差。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-因各项不超过 $2^{-k}$，级数一致收敛，和连续。固定 $x$，任一项的差商绝对值不超过 $2^{-k}$，故对左右极限都可将差商的极限与求和交换：有限项各自取极限，无穷尾始终用 $\sum_{k>K}2^{-k}$ 控制。当 $x\notin\{a_k\}$，所有项的左右导数相同，故 $f$ 可微。当 $x=a_j$，仅第 $j$ 项的左右导数不同，右导数比左导数大 $2^{1-j}$，故不可微。
+\begin{parts}
+\item 各项绝对值至多为 $2^{-k}$，故连续项级数在 $[0,1]$ 上一致收敛，和函数连续。又每项的 Lipschitz 常数为 $2^{-k}$，故 $|f(x)-f(y)|\le|x-y|$。
+\item 固定 $x\in(0,1)$，第 $k$ 项的差商绝对值不超过 $2^{-k}$。对有限项逐项取左右极限，无穷尾以 $\sum_{k>K}2^{-k}$ 一致控制，故
+\[
+ f'_{\pm}(x)=\sum_{a_k\ne x}2^{-k}\operatorname{sgn}(x-a_k)
+             \ \pm\sum_{a_k=x}2^{-k}.
+\]
+当 $x$ 不在所给点列中，两侧相等。若 $x=a_j$，第二个和只含一项，右导数比左导数大 $2^{1-j}>0$，故不可微。这个论证也适用于点列在区间内稠密的情形。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{5.2.24}
@@ -868,12 +907,19 @@ $\frac1{k!}\int_0^\infty t^k e^{-(k+1)t}\dd t=(k+1)^{-k-1}$，后式由反复分
 \end{lecturesolution}
 
 \begin{peiproblem}{5.3.2}
-设 $\sum a_n x^n,\sum b_n x^n$ 的收敛半径为 $R_1,R_2$。确定由两个半径可以推出的 $\sum(a_n+b_n)x^n$ 和 $\sum a_nb_nx^n$ 的收敛半径结论。
+设 $\sum a_n x^n$ 与 $\sum b_n x^n$ 的收敛半径分别为 $R_1,R_2\in[0,\infty]$。
+\begin{parts}
+\item 根据 $R_1,R_2$，确定 $\sum(a_n+b_n)x^n$ 的可能收敛半径。
+\item 根据 $R_1,R_2$，确定逐项乘积级数 $\sum a_nb_nx^n$ 的可能收敛半径。
+\end{parts}
 \end{peiproblem}
 \begin{lecturesolution}
-相加所得半径至少为 $\min(R_1,R_2)$。若 $R_1<R_2$，在任意 $R_1<|x|<R_2$ 若和也收敛，从和减去第二个级数会推出第一个收敛，矛盾，故半径为 $R_1$。反向同理。相等时可能因抵消而变大，例如 $a_n=1,b_n=-1$ 时半径从 $1$ 变为无穷，而 $a_n=b_n=1$ 时仍为 $1$。
+\begin{parts}
+\item 和级数的半径至少为 $\min(R_1,R_2)$。若 $R_1<R_2$，取任意 $R_1<|x|<R_2$。设和级数在此收敛，则减去收敛的第二级数可得第一级数收敛，矛盾，所以半径恰为 $R_1$。反向同理。若 $R_1=R_2=R$，取 $b_n=a_n$ 可得半径 $R$。若目标半径 $S>R$，取一个半径为 $S$ 的级数 $\sum c_nx^n$，并令 $b_n=c_n-a_n$，由前面的不同半径情形，$\sum b_nx^n$ 的半径为 $R$，两级数之和的半径为 $S$。
+\item 当 $R_1,R_2>0$，取 $0<r_i<R_i$，两列 $|a_n|r_1^n$、$|b_n|r_2^n$ 均有界。故乘积级数在 $|x|<r_1r_2$ 绝对收敛。若有一个 $R_i=\infty$，这就给出乘积半径为 $\infty$。若两者均有限且正，下界为 $R_1R_2$，并且每个 $S\in[R_1R_2,\infty]$ 都可取得。具体地，取 $a_n=R_1^{-n}$（$n$ 奇）及 $a_n=0$（$n$ 偶）；令 $b_n=R_2^{-n}$（$n$ 偶），在奇数下标上令 $b_n=(R_1/S)^n$，$S=\infty$ 时取零。根值公式给出两个原半径恰为 $R_1,R_2$，乘积半径为 $S$。
 
-对逐项相乘，当 $0<R_i\le\infty$，任取 $r_i<R_i$ 且 $r_i>0$，则 $|a_n|r_1^n$、$|b_n|r_2^n$ 均有界，故在 $|x|<r_1r_2$ 绝对收敛。从而半径至少为 $R_1R_2$。两半径都有限且正时，取 $a_n=R_1^{-n},b_n=R_2^{-n}$ 可取等；分别将奇数、偶数下标置零则两原半径不变，乘积级数却恒为零。半径之一为零且另一有限时只有平凡下界 $0$；若一个为零、另一个为无穷，乘积 $0\cdot\infty$ 无定义，且半径不定。例如取 $a_n=n!$，对 $n\ge1$ 分别取 $b_n=1/\sqrt{n!},\,1/n!,\,1/(n!)^2$，乘积半径依次为 $0,1,\infty$。
+若 $R_1=0$，任取目标半径 $S\in[0,\infty]$。令 $a_n=n!$、$b_n=0$（奇数下标）。在偶数下标上，令 $b_n$ 分别取 $n!$、$R_2^{-n}$、$1/n!$，对应 $R_2=0$、$0<R_2<\infty$、$R_2=\infty$。取一个仅含偶次项且半径为 $S$ 的级数 $\sum c_nx^n$，在偶数下标上令 $a_n=c_n/b_n$。这样，第一个半径由奇数项保证为零，第二个半径由偶数项保证为 $R_2$，乘积恰为 $\sum c_nx^n$。若 $R_2=0$ 则交换两列亦可。因此有零半径时乘积半径没有进一步限制。
+\end{parts}
 \end{lecturesolution}
 
 \begin{peiproblem}{5.3.3}
