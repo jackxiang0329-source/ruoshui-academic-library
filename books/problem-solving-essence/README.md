@@ -1,10 +1,12 @@
 # 《数学分析题解精粹》第三版习题解析
 
+[最新逐题质检](QA-CH08-777-798.md)：本批完成第 777–798 题原页与证明核对，下一题为 799。本次修改尚未重编 PDF。
+
 [当前推进与断点](../../docs/CONTINUE.md) · [2026-11-18 证明校读](REVIEW-2026-11-18.md)
 
 采用仓库中的官方 ElegantBook 4.7、A4、XeLaTeX，与《数学分析习题课讲义》共用 `books/lecture-notes/layout.tex`。唯一主文件为 `main.tex`，分章源码为 `ch01.tex` 至 `ch10.tex` 及 `appendix.tex`。
 
-正文 1055 道编号题，附录两套模拟试题 25 道，共 1080 道。第 1–776 题已有本轮及前序的扫描复核记录，完整进度见 [PROGRESS.md](PROGRESS.md)，构建和审校状态见 [quality-check.md](quality-check.md)。
+正文 1055 道编号题，附录两套模拟试题 25 道，共 1080 道。第 1–798 题已有本轮及前序的扫描复核记录，完整进度见 [PROGRESS.md](PROGRESS.md)，构建和审校状态见 [quality-check.md](quality-check.md)。
 
 ## 构建
 
@@ -24,3 +26,4 @@ make problem-solving-essence
     python3 books/problem-solving-essence/verify_ch06_ch07_math.py
 
 后三条需要 SymPy，用于复算第 300–776 题中的选定恒等式、积分、渐近系数和端点值。完整的逐题定位见 [录入进度](PROGRESS.md)。
+

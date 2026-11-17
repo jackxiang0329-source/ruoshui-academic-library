@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check repository transcription structure; this does not certify proofs or OCR fidelity."""
 import hashlib
+import csv
 import json
 import re
 import sys
@@ -84,10 +85,26 @@ if declared["numbered"] + declared["body"] != declared["total"]:
     errors.append("declared inventory total is not the sum of its parts")
 if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
-report.update({"totals": dict(totals), "sections": len(seen_sections), "errors": errors,
+with (ROOT / "scan-audit-ch06-02.csv").open(encoding="utf-8", newline="") as stream:
+    scan_rows = list(csv.DictReader(stream))
+scan_ids = [row["题号"] for row in scan_rows]
+if scan_ids != [f"6.2.{n}" for n in range(1, 25)]:
+    errors.append("section 6.2 scan crosswalk must cover exactly problems 1–24 in order")
+chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
+scan_markers = re.findall(
+    r"\\begin\{peiproblem\}\{(6\.2\.\d+)\}\s*\\peisourcepage\{(\d+)\}\{(\d+)\}",
+    chapter_six,
+)
+crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in scan_rows]
+if scan_markers != crosswalk:
+    errors.append("section 6.2 TeX source-page markers differ from the scan crosswalk")
+if any(int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20 for row in scan_rows):
+    errors.append("section 6.2 printed/PDF page offset is inconsistent")
+report.update({"reviewed_scan_entries": len(scan_rows), "totals": dict(totals), "sections": len(seen_sections), "errors": errors,
                "status": "passed" if not errors else "failed"})
 output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
 if len(sys.argv) > 1:
     Path(sys.argv[1]).write_text(output, encoding="utf-8")
 print(output, end="")
 raise SystemExit(bool(errors))
+
