@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Check repository transcription structure; this does not certify proofs or OCR fidelity."""
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+errors = []
+report = {"scope": "TeX structure and declared coverage, not mathematical certification", "chapters": []}
+progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
+expected = {}
+for section, count, extra in re.findall(
+    r"^\| (\d+\.\d+) \|[^\n]*?已录入 (\d+) 题(?:，另含正文题 (\d+) 道)?", progress, re.M
+):
+    expected[section] = (int(count), int(extra or 0))
+seen_sections = set()
+all_numbered = []
+totals = Counter()
+
+for chapter in range(1, 8):
+    path = ROOT / f"ch{chapter:02d}.tex"
+    raw = path.read_bytes()
+    source = raw.decode("utf-8")
+    source = re.sub(r"(?<!\\)%[^\n]*", "", source)
+    ids = re.findall(r"\\begin\{peiproblem\}\{([^}\n]+)\}", source)
+    numbered = [item for item in ids if re.fullmatch(r"\d+\.\d+\.\d+", item)]
+    all_numbered.extend(numbered)
+    # Each complete problem must be followed by exactly one nonempty solution.
+    units = re.split(r"(?=\\begin\{peiproblem\})", source)[1:]
+    for index, unit in enumerate(units):
+        problem_end = unit.find(r"\end{peiproblem}")
+        solutions = re.findall(r"\\begin\{lecturesolution\}(.*?)\\end\{lecturesolution\}", unit, re.S)
+        if problem_end < 0 or len(solutions) != 1 or not solutions[0].strip():
+            errors.append(f"{path.name}: problem {index + 1} lacks one complete nonempty solution")
+        if unit.find(r"\begin{lecturesolution}") < problem_end:
+            errors.append(f"{path.name}: solution precedes problem end at item {index + 1}")
+    # Nested environment pairs must agree, not merely have equal totals.
+    stack = []
+    for match in re.finditer(r"\\(begin|end)\{([^}]+)\}", source):
+        action, env = match.groups()
+        if action == "begin":
+            stack.append(env)
+        elif not stack or stack.pop() != env:
+            errors.append(f"{path.name}: mismatched environment ending {env}")
+    if stack:
+        errors.append(f"{path.name}: unclosed environments {stack}")
+    if source.count(r"\[") != source.count(r"\]"):
+        errors.append(f"{path.name}: unbalanced display math delimiters")
+    if re.search(r"(?<!\\)\b(?:qquad|quad|varepsilon|infty)\b", source):
+        errors.append(f"{path.name}: possible missing TeX command backslash")
+    if re.search(r"TODO|FIXME|待补解析|证明略", source):
+        errors.append(f"{path.name}: unresolved draft marker")
+    sections = re.split(r"\\lecturesection\{(\d+\.\d+) [^}]+\}", source)
+    for section, body in zip(sections[1::2], sections[2::2]):
+        seen_sections.add(section)
+        section_ids = re.findall(r"\\begin\{peiproblem\}\{([^}\n]+)\}", body)
+        numbered_ids = [item for item in section_ids if re.fullmatch(r"\d+\.\d+\.\d+", item)]
+        if section not in expected:
+            errors.append(f"{path.name}: undeclared section {section}")
+            continue
+        count, extra = expected[section]
+        wanted = [f"{section}.{n}" for n in range(1, count + 1)]
+        if numbered_ids != wanted:
+            errors.append(f"{path.name}: missing, reordered, or unexpected numbered problem in {section}")
+        if len(section_ids) - len(numbered_ids) != extra:
+            errors.append(f"{path.name}: body-problem count differs from PROGRESS in {section}")
+    record = {"file": path.name, "sha256": hashlib.sha256(raw).hexdigest(),
+              "numbered": len(numbered), "body": len(ids) - len(numbered), "total": len(ids)}
+    report["chapters"].append(record)
+    totals.update({key: record[key] for key in ("numbered", "body", "total")})
+
+if seen_sections != set(expected):
+    errors.append("chapter sections differ from the progress inventory")
+if len(all_numbered) != len(set(all_numbered)):
+    errors.append("duplicate numbered problem IDs")
+declared_match = re.search(r"累计\s*(\d+)\s*道编号题及\s*(\d+)\s*道正文[^\n]*?共\s*(\d+)\s*道", progress)
+if not declared_match:
+    raise SystemExit("PROGRESS.md is missing its numbered/body/total inventory")
+declared = dict(zip(("numbered", "body", "total"), map(int, declared_match.groups())))
+if declared["numbered"] + declared["body"] != declared["total"]:
+    errors.append("declared inventory total is not the sum of its parts")
+if dict(totals) != declared:
+    errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
+report.update({"totals": dict(totals), "sections": len(seen_sections), "errors": errors,
+               "status": "passed" if not errors else "failed"})
+output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+if len(sys.argv) > 1:
+    Path(sys.argv[1]).write_text(output, encoding="utf-8")
+print(output, end="")
+raise SystemExit(bool(errors))
