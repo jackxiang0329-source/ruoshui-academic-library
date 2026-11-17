@@ -80,6 +80,7 @@ assert all(int(pdf) == int(printed) + 7 for _, printed, pdf in appendix_locators
 assert all(536 <= int(row["原书解答起页"]) <= int(row["原书解答止页"]) <= 541 for row in appendix_rows)
 
 check_scan(scan, 1, 30, "scan-audit-ch01-second-01-30.csv")
+check_scan(scan, 31, 60, "scan-audit-ch01-ch02-second-31-60.csv")
 check_scan(scan, 211, 299, "scan-audit-ch03.csv")
 check_scan(scan, 300, 419, "scan-audit-ch04-300-419.csv")
 check_scan(scan, 420, 508, "scan-audit-ch04-ch05-420-508.csv")
@@ -100,6 +101,6 @@ check_scan(scan, 987, 1006, "scan-audit-ch10-987-1006.csv")
 check_scan(scan, 1007, 1055, "scan-audit-ch10-1007-1055.csv")
 assert [number for number, _, _ in scan] == list(range(1, 1056))
 print("PASS: 1055 numbered problems and 25 appendix problems, each paired with a solution.")
-print("PASS: 30 second-pass entries (problems 1–30).")
+print("PASS: 60 second-pass entries (problems 1–60).")
 print("PASS: 845 scan crosswalk entries (problems 211–1055) and 25 appendix crosswalk entries.")
 
