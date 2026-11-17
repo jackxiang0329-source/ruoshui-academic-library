@@ -130,18 +130,25 @@ for row in body_rows:
         errors.append("section 6.5 body crosswalk mismatch: " + row["题号"])
 report["reviewed_body_scan_entries"] = len(body_rows)
 
+chapter_five = (ROOT / "ch05.tex").read_text(encoding="utf-8")
 chapter_seven = (ROOT / "ch07.tex").read_text(encoding="utf-8")
-chapter_sections = re.split(r"\\lecturesection\{(\d+\.\d+) [^}]+\}", chapter_six + "\n" + chapter_seven)
-reviewed_sections = {"6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "7.3", "7.4", "7.5"}
-body_md_titles = [
-    (section, title)
-    for section, contents in zip(chapter_sections[1::2], chapter_sections[2::2])
-    if section in reviewed_sections
-    for title in re.findall(r"\\begin\{peiproblem\}\{([^}\n]+)\}", contents)
-    if not re.fullmatch(r"\d+\.\d+\.\d+", title)
-]
+chapter_sections = re.split(
+    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_five, chapter_six, chapter_seven))
+)
+reviewed_sections = {"5.4", "6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "7.3", "7.4", "7.5"}
+reviewed_prefix_lengths = {"5.4": 17}
+body_md_titles = []
+for section, contents in zip(chapter_sections[1::2], chapter_sections[2::2]):
+    if section not in reviewed_sections:
+        continue
+    titles = [
+        title for title in re.findall(r"\\begin\{peiproblem\}\{([^}\n]+)\}", contents)
+        if not re.fullmatch(r"\d+\.\d+\.\d+", title)
+    ]
+    body_md_titles.extend((section, title) for title in titles[:reviewed_prefix_lengths.get(section)])
 body_md_rows = []
 for filename in (
+    "md-audit-ch05-04-body-01-16.csv",
     "md-audit-ch06-01-02-body.csv",
     "md-audit-ch06-03-04-body.csv",
     "md-audit-ch07-01-body.csv",
