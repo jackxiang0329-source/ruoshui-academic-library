@@ -197,12 +197,24 @@ $\frac n2\int_{-1}^1 f(x)\varphi_n(x)\dd x\to f(0)$。
 \lecturesection{4.2 定积分的可积性}
 
 \begin{peiproblem}{正文练习（§4.2，二阶导数估计）}
-设 $f$ 在 $[0,a]$ 二次可微，$f(0)=f'(0)=f'(a)=0$，$f(a)=1$。记 $g(x)=\min(x,a-x)$。在 $|f''|\le1$ 时证明 $f'\le g$，且至少在一点严格，进而推出 $a>2$。判断只有 $f''\le1$ 时结论是否仍成立。
+设 $f$ 在 $[0,a]$ 二次可微，$f(0)=f'(0)=f'(a)=0$，$f(a)=1$。记 $g(x)=\min(x,a-x)$。在 $|f''|\le1$ 时证明 $f'\le g$，且至少在一点严格，进而推出 $a>2$。判断只有 $f''\le1$ 时原结论是否成立，并分别确定这两种约束下 $a$ 的可行范围。
 \end{peiproblem}
 \begin{lecturesolution}
 分别从两个端点对 $f'$ 用中值定理，有 $f'(x)\le x$ 和 $f'(x)\le a-x$。若处处等于 $g$，则 $f'$ 在 $a/2$ 不可微，故至少在一点严格。因 $f'$ 连续，存在正长度的区间使 $f'<g$，积分得 $1<\int_0^a g=a^2/4$，故 $a>2$。
 
+要验证 $a>2$ 均可行，对任意这样的 $a$ 取光滑函数
+\[
+ g_\delta(x)=\sqrt{(a/2)^2+\delta^2}-\sqrt{(x-a/2)^2+\delta^2},\qquad \delta>0.
+\]
+它在两端为零且 $|g_\delta'|\le1$。当 $\delta\downarrow0$ 时，$g_\delta$ 一致趋于 $g$，故其积分趋于 $a^2/4>1$。取足够小的 $\delta$，使 $J=\int_0^a g_\delta>1$，令 $f(x)=J^{-1}\int_0^x g_\delta(t)\dd t$，即满足所有条件。
+
 若只有 $f''\le1$，在 $[0,2]$ 取 $f(x)=x^2/2-x^4/16$，则 $f(2)=1$、$f'(0)=f'(2)=0$，且 $f''(x)=1-3x^2/4\le1$。此时 $a=2$，并且 $f'(3/2)=21/32>g(3/2)=1/2$。
+
+单侧条件仍给出 $f'(x)\le x$。在 $x=a$ 处有 $f'(a)=0<a$，由连续性在一个正长度区间上保持严格，故 $1=\int_0^a f'<a^2/2$，必须有 $a>\sqrt2$。反过来，给定 $a>\sqrt2$，取 $p=(a^2+2)/(a^2-2)>1$，置
+\[
+ f(x)=\int_0^x\!\left(t-\frac{t^p}{a^{p-1}}\right)\dd t .
+\]
+则 $f'(0)=f'(a)=0$，且 $f''(x)=1-p(x/a)^{p-1}\le1$（端点取单侧导数）。又 $f(a)=a^2(1/2-1/(p+1))=1$，故单侧约束的可行范围恰为 $a>\sqrt2$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文练习（§4.2，端点取样）}
@@ -613,10 +625,17 @@ $H(s)=\int_s^{s+1}f$ 为连续函数，因为 $|H(s)-H(t)|\le2\|f\|_\infty|s-t|$
 \end{lecturesolution}
 
 \begin{peiproblem}{4.3.31}
-设 $f$ 在 $[0,1]$ Riemann 可积。若对每个两两不相交的有限闭区间族 $[a_i,b_i]\subseteq[0,1]$ 都有 $\bigl|\sum_i\int_{a_i}^{b_i}f\bigr|\le1$，证明 $\int_0^1|f|\le2$。
+设 $f$ 在 $[0,1]$ Riemann 可积。若对每个两两不相交的有限闭区间族 $[a_i,b_i]\subseteq[0,1]$ 都有 $\bigl|\sum_i\int_{a_i}^{b_i}f\bigr|\le1$，证明 $\int_0^1|f|\le2$，并判断常数 $2$ 是否可改小。
 \end{peiproblem}
 \begin{lecturesolution}
-任取分划及标记点 $\xi_i$。选出 $f(\xi_i)>0$ 的各小段。相接的段先合并，故这些段上的积分和不超过 $1$。这与 $\sum_i f_+(\xi_i)\Delta x_i$ 的差至多 $\sum_i\omega_i(f)\Delta x_i$。取网格趋零，得 $\int_0^1 f_+\le1$；对 $-f$ 重复得 $\int_0^1 f_-\le1$。由 $|f|=f_++f_-$ 即得。
+记 $f_+=\max(f,0)$、$f_-=\max(-f,0)$，它们均为 Riemann 可积。任取分划 $P$ 及标记点 $\xi_i$。选出 $f(\xi_i)>0$ 的各小段，并把端点相接的段合并成两两不交的闭区间。积分的可加性及题设保证所选小段上的积分和不超过 $1$。在每个所选小段上，
+\[
+ \left|\int_{x_{i-1}}^{x_i} f-f(\xi_i)(x_i-x_{i-1})\right|
+ \le \omega_i(f)(x_i-x_{i-1}).
+\]
+其余小段的 $f_+$ 取样贡献为零。故 $\sum_i f_+(\xi_i)\Delta x_i\le1+\sum_i\omega_i(f)\Delta x_i$，取网格趋零得 $\int_0^1 f_+\le1$。对 $-f$ 重复即得 $\int_0^1 f_-\le1$，相加得所求。
+
+取 $f=2$ 于 $[0,1/2)$、$f=-2$ 于 $[1/2,1]$。对任意所给区间族，正贡献与负贡献的绝对值都在 $[0,1]$，故积分和的绝对值至多 $1$。而 $\int_0^1|f|=2$，常数可取等。
 \end{lecturesolution}
 
 \begin{peiproblem}{4.3.32}
