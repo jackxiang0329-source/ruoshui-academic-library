@@ -1,0 +1,24 @@
+# 《数学分析题解精粹》第三版习题解析
+
+采用仓库中的官方 ElegantBook 4.7、A4、XeLaTeX，与《数学分析习题课讲义》共用 `books/lecture-notes/layout.tex`。唯一主文件为 `main.tex`，分章源码为 `ch01.tex` 至 `ch10.tex` 及 `appendix.tex`。
+
+正文 1055 道编号题，附录两套模拟试题 25 道，共 1080 道。第 1–776 题已有本轮及前序的扫描复核记录，完整进度见 [PROGRESS.md](PROGRESS.md)，构建和审校状态见 [quality-check.md](quality-check.md)。
+
+## 构建
+
+依照仓库 `docs/build.md` 安装完整的TeX Live中文与XeLaTeX依赖、newtx字体、Liberation Sans、biblatex、bbding和adforn。在仓库根目录运行：
+
+```sh
+make problem-solving-essence
+```
+
+输出为 `build/problem-solving-essence/main.pdf`。本目录的 `solutions.pdf` 为实际编译后更新的受控阅读版本。若只安装了不完整的TeX树，还需正确建立文件名数据库及XeLaTeX格式；不能以静态检查冒充编译成功。
+
+## 核验
+
+    python3 books/problem-solving-essence/check_source.py
+    python3 books/problem-solving-essence/verify_ch04_math.py
+    python3 books/problem-solving-essence/verify_ch04_ch05_math.py
+    python3 books/problem-solving-essence/verify_ch06_ch07_math.py
+
+后三条需要 SymPy，用于复算第 300–776 题中的选定恒等式、积分、渐近系数和端点值。完整的逐题定位见 [录入进度](PROGRESS.md)。

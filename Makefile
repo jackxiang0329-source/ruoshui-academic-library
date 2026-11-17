@@ -35,10 +35,10 @@ problem-solving-guide:
 
 .PHONY: problem-solving-essence
 problem-solving-essence:
-	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) -bibtex \
 		-outdir=build/$@ books/problem-solving-essence/main.tex
 
 .PHONY: typical-problems-methods
 typical-problems-methods:
-	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) -bibtex \
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
 		-outdir=build/$@ books/typical-problems-methods/main.tex

@@ -1,35 +1,79 @@
-"""Check numbered coverage and the chapter-three scan crosswalk (not proof correctness)."""
+"""Verify numbered coverage, paired solutions, and the reviewed scan crosswalks."""
 from pathlib import Path
 import csv
 import re
 
-root = Path(__file__).resolve().parent
-numbers = []
+ROOT = Path(__file__).resolve().parent
+PROBLEM_EVENTS = re.compile(
+    r"^\\begin\{essence(?:scan)?problem\}\{([^}]+)\}|^\\begin\{(lecturesolution)\}",
+    re.MULTILINE,
+)
+SCAN_LOCATORS = re.compile(r"\\begin\{essencescanproblem\}\{(\d+)\}\{(\d+)\}\{(\d+)\}")
+
+
+def check_section(path):
+    text = path.read_text(encoding="utf-8")
+    events = PROBLEM_EVENTS.findall(text)
+    assert len(events) % 2 == 0, f"Unpaired problem or solution in {path.name}"
+    numbers = []
+    for problem, solution in zip(events[::2], events[1::2]):
+        number, problem_kind = problem
+        assert number and not problem_kind and solution == ("", "lecturesolution"), (
+            f"Expected each problem to have exactly one solution in {path.name}: "
+            f"{problem!r} followed by {solution!r}"
+        )
+        numbers.append(number)
+
+    stack = []
+    for match in re.finditer(r"\\(begin|end)\{([^}]+)\}", text):
+        kind, environment = match.groups()
+        if kind == "begin":
+            stack.append(environment)
+        else:
+            assert stack and stack.pop() == environment, (
+                f"Environment mismatch in {path.name} at character {match.start()}"
+            )
+    assert not stack, f"Unclosed environments in {path.name}: {stack}"
+    assert "\ufffd" not in text, f"Encoding replacement character in {path.name}"
+    return text, numbers
+
+
+def check_scan(counted, first, last, filename):
+    locators = [row for row in counted if first <= row[0] <= last]
+    assert [number for number, _, _ in locators] == list(range(first, last + 1))
+    assert all(pdf_page == printed + 7 for _, printed, pdf_page in locators)
+    printed_pages = [printed for _, printed, _ in locators]
+    assert printed_pages == sorted(printed_pages)
+    with (ROOT / filename).open(encoding="utf-8", newline="") as file:
+        rows = csv.DictReader(file)
+        crosswalk = [
+            (int(row["题号"]), int(row["原书题头页"]), int(row["整本PDF题头页"]))
+            for row in rows
+        ]
+    assert crosswalk == locators, f"Scan crosswalk differs from TeX: {filename}"
+
+
+body = []
+scan = []
 for chapter in range(1, 11):
-    text = (root / f'ch{chapter:02}.tex').read_text()
-    ids = re.findall(r'\\begin\{essence(?:scan)?problem\}\{(\d+)\}', text)
-    numbers.extend(map(int, ids))
-assert numbers == list(range(1, 1056)), 'Numbered body coverage/order changed'
+    text, numbers = check_section(ROOT / f"ch{chapter:02}.tex")
+    body.extend(map(int, numbers))
+    scan.extend(tuple(map(int, row)) for row in SCAN_LOCATORS.findall(text))
+assert body == list(range(1, 1056)), "Numbered body coverage or order changed"
 
-text = (root / 'ch03.tex').read_text()
-locators = [(int(n), int(p), int(q)) for n, p, q in re.findall(
-    r'\\begin\{essencescanproblem\}\{(\d+)\}\{(\d+)\}\{(\d+)\}', text)]
-assert [n for n, _, _ in locators] == list(range(211, 300))
-assert all(q == p + 7 for _, p, q in locators)
-assert all(locators[i][1] <= locators[i+1][1] for i in range(88))
-with (root / 'scan-audit-ch03.csv').open(newline='') as f:
-    rows = list(csv.DictReader(f))
-assert [(int(r['题号']), int(r['原书题头页']), int(r['整本PDF题头页'])) for r in rows] == locators
+_, appendix = check_section(ROOT / "appendix.tex")
+assert appendix == [
+    f"模拟{exam}第 {number} 题"
+    for exam, total in (("一", 12), ("二", 13))
+    for number in range(1, total + 1)
+], "Appendix problem coverage or order changed"
 
-stack = []
-for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', text):
-    kind, env = m.groups()
-    if kind == 'begin':
-        stack.append(env)
-    else:
-        assert stack and stack.pop() == env, f'Environment mismatch at {m.start()}'
-assert not stack
-assert text.count('\\begin{lecturesolution}') == 89
-assert '\ufffd' not in text
-assert not re.search(r'\\begin\{essenceproblem\}', text)
-print('PASS: body 1–1055; chapter 3 has 89 ordered scan locators and solutions; CSV crosswalk and environments match.')
+check_scan(scan, 211, 299, "scan-audit-ch03.csv")
+check_scan(scan, 300, 419, "scan-audit-ch04-300-419.csv")
+check_scan(scan, 420, 508, "scan-audit-ch04-ch05-420-508.csv")
+check_scan(scan, 509, 577, "scan-audit-ch06-509-577.csv")
+check_scan(scan, 578, 648, "scan-audit-ch06-578-648.csv")
+check_scan(scan, 649, 776, "scan-audit-ch07-649-776.csv")
+assert [number for number, _, _ in scan] == list(range(1, 1056))
+print("PASS: 1055 numbered problems and 25 appendix problems, each paired with a solution.")
+print("PASS: 566 scan crosswalk entries (problems 211–776).")
