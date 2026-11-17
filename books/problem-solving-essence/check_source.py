@@ -61,12 +61,23 @@ for chapter in range(1, 11):
     scan.extend(tuple(map(int, row)) for row in SCAN_LOCATORS.findall(text))
 assert body == list(range(1, 1056)), "Numbered body coverage or order changed"
 
-_, appendix = check_section(ROOT / "appendix.tex")
+appendix_text, appendix = check_section(ROOT / "appendix.tex")
 assert appendix == [
     f"模拟{exam}第 {number} 题"
     for exam, total in (("一", 12), ("二", 13))
     for number in range(1, total + 1)
 ], "Appendix problem coverage or order changed"
+
+appendix_locators = re.findall(
+    r"\\begin\{essencescanproblem\}\{(模拟[^}]+)\}\{(\d+)\}\{(\d+)\}", appendix_text
+)
+assert [label for label, _, _ in appendix_locators] == appendix
+with (ROOT / "scan-audit-appendix.csv").open(encoding="utf-8", newline="") as stream:
+    appendix_rows = list(csv.DictReader(stream))
+    appendix_crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in appendix_rows]
+assert appendix_crosswalk == appendix_locators, "Appendix scan crosswalk differs from TeX"
+assert all(int(pdf) == int(printed) + 7 for _, printed, pdf in appendix_locators)
+assert all(536 <= int(row["原书解答起页"]) <= int(row["原书解答止页"]) <= 541 for row in appendix_rows)
 
 check_scan(scan, 211, 299, "scan-audit-ch03.csv")
 check_scan(scan, 300, 419, "scan-audit-ch04-300-419.csv")
@@ -88,5 +99,5 @@ check_scan(scan, 987, 1006, "scan-audit-ch10-987-1006.csv")
 check_scan(scan, 1007, 1055, "scan-audit-ch10-1007-1055.csv")
 assert [number for number, _, _ in scan] == list(range(1, 1056))
 print("PASS: 1055 numbered problems and 25 appendix problems, each paired with a solution.")
-print("PASS: 845 scan crosswalk entries (problems 211–1055).")
+print("PASS: 845 scan crosswalk entries (problems 211–1055) and 25 appendix crosswalk entries.")
 
