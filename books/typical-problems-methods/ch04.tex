@@ -185,6 +185,13 @@ $\frac n2\int_{-1}^1 f(x)\varphi_n(x)\dd x\to f(0)$。
 非负核 $K_n=n\varphi_n/2$ 的总质量为 $(1-e^{-n})/2+n/(2(n+1))\to1$。固定 $0<\delta<1$，在左尾 $[-1,-\delta]$ 的质量不超过 $e^{-n\delta}/2$，在右尾 $[\delta,1]$ 的质量不超过 $(1-\delta)^{n+1}/2$。积分中减去 $f(0)$ 后，由零点连续性使 $|f(x)-f(0)|$ 在 $(-\delta,\delta)$ 任意小，由有界性和尾部质量控制其余部分。故 $\int K_n(f-f(0))\to0$，加回 $f(0)$ 乘以总质量的项，即得结论。
 \end{lecturesolution}
 
+\begin{peiproblem}{正文练习（交错取样和的一致连续证明）}
+设 $f\in C[0,1]$。用一致连续性证明 $\frac1n\sum_{k=1}^{n-1}(-1)^{k+1}f(k/n)\to0$。
+\end{peiproblem}
+\begin{lecturesolution}
+将相邻的正负项配成对。每一对贡献的绝对值至多为 $\omega_f(1/n)/n$，这里 $\omega_f$ 是连续模数。配对数不超过 $n/2$，最多剩一项，贡献绝对值至多 $\|f\|_\infty/n$。故原和绝对值不超过 $\omega_f(1/n)/2+\|f\|_\infty/n$，由一致连续性趋零。
+\end{lecturesolution}
+
 \lecturesection{4.2 定积分的可积性}
 
 \begin{peiproblem}{正文练习（§4.2，二阶导数估计）}
@@ -197,10 +204,12 @@ $\frac n2\int_{-1}^1 f(x)\varphi_n(x)\dd x\to f(0)$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文练习（§4.2，端点取样）}
-设 $f$ 有界。若对任意网格趋零的分划，各小段的标记任选其两个端点之一时，积分和都趋于 $I$，直接用积分定义证明 $f$ Riemann 可积且积分为 $I$。
+设 $f$ 在 $[a,b]$ 上取有限实值。若对任意网格趋零的分划，各小段的标记任选其两个端点之一时，积分和都趋于 $I$，直接用积分定义证明 $f$ Riemann 可积且积分为 $I$。
 \end{peiproblem}
 \begin{lecturesolution}
-任取带标记分划 $a=x_0<\dots<x_n=b$，标记为 $\xi_i\in[x_{i-1},x_i]$。若标记位于第 $i$ 段内部，就在 $\xi_i$ 处分割该段，并在所得两段都用 $\xi_i$ 作标记；若已为端点则保留。新分划的网格不超过原网格，而且每一项 $f(\xi_i)(x_i-x_{i-1})$ 按长度分拆后总和不变。故任意带标记分划的和都由所给端点和收敛条件控制。这就是 Riemann 积分的定义。
+任取带标记分划 $a=x_0<\dots<x_n=b$，标记为 $\xi_i\in[x_{i-1},x_i]$。若标记位于第 $i$ 段内部，就在 $\xi_i$ 处分割该段，并在所得两段都用 $\xi_i$ 作标记；若已为端点则保留。新分划的网格不超过原网格，而且每一项 $f(\xi_i)(x_i-x_{i-1})$ 按长度分拆后总和不变。故任意带标记分划的和都由所给端点和收敛条件控制。
+
+若积分定义预先要求有界性，该条件也能从已知推出。固定一个足够细的分划，使其任意标记所得积分和与 $I$ 的误差均小于 $1$。只改变一个小段内的标记，由两积分和之差得该段的振幅至多为 $2$ 除以该段长度；取有限个小段合并即知 $f$ 有界。因此 Riemann 积分存在且等于 $I$。
 \end{lecturesolution}
 
 \begin{peiproblem}{4.2.1}
@@ -1082,4 +1091,16 @@ $\binom{n}{k}/\binom{n-1}{k}=n/(n-k)$（$0\le k\le n-1$），
  =\frac{\dd y}{y^2+2}.
 \]
 故两积分之和为 $\int_{\R}(y^2+2)^{-1}\dd y=\pi/\sqrt2$，取一半即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文留题（半轴上的周期平均）}
+设 $f$ 在 $[a,\infty)$ 上局部 Riemann 可积且 $\int_a^\infty|f|<\infty$。设 $g$ 为 $T$ 周期函数，在一周期上 Riemann 可积，记其平均为 $\mu=T^{-1}\int_0^T g$。证明
+\[
+\int_a^\infty f(x)g(nx)\dd x\longrightarrow\mu\int_a^\infty f(x)\dd x .
+\]
+\end{peiproblem}
+\begin{lecturesolution}
+令 $h=g-\mu$。其原函数 $H(t)=\int_0^t h(s)\dd s$ 为有界周期函数。对任意有限区间 $[u,v]$，有 $\int_u^v h(nx)\dd x=[H(nv)-H(nu)]/n\to0$，因而对有限阶梯函数代替 $f$ 的情形也成立。
+
+固定 $A>a$。由 Darboux 判据，可用阶梯函数 $p$ 使 $\int_a^A|f-p|$ 任意小。于是 $|\int_a^A(f-p)h(nx)\dd x|\le\|h\|_\infty\int_a^A|f-p|$，结合阶梯函数情形，证明有限段的积分趋零。余下半轴上，误差统一不超过 $\|h\|_\infty\int_A^\infty|f|$，令 $A$ 足够大使其任意小，即得结论。这里周期性还保证 $h$ 在全轴有界，所以原积分绝对收敛。
 \end{lecturesolution}
