@@ -91,14 +91,16 @@ for section, count, filename in (("6.1", 23, "scan-audit-ch06-01.csv"),
                                   ("6.2", 24, "scan-audit-ch06-02.csv"),
                                   ("6.3", 37, "scan-audit-ch06-03.csv"),
                                   ("6.4", 25, "scan-audit-ch06-04.csv"),
-                                  ("6.5", 5, "scan-audit-ch06-05.csv")):
+                                  ("6.5", 5, "scan-audit-ch06-05.csv"),
+                                  ("7.1", 15, "scan-audit-ch07-01-01-15.csv")):
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
         scan_rows = list(csv.DictReader(stream))
     if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
         errors.append(f"section {section} scan crosswalk must cover exactly problems 1–{count} in order")
     scan_markers = re.findall(
         r"\\begin\{peiproblem\}\{(" + re.escape(section) +
-        r"\.\d+)\}\s*\\peisourcepage\{(\d+)\}\{(\d+)\}", chapter_six)
+        r"\.\d+)\}\s*\\peisourcepage\{(\d+)\}\{(\d+)\}",
+        (ROOT / ("ch" + section.split(".")[0].zfill(2) + ".tex")).read_text(encoding="utf-8"))
     crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in scan_rows]
     if scan_markers != crosswalk:
         errors.append(f"section {section} TeX source-page markers differ from the scan crosswalk")
