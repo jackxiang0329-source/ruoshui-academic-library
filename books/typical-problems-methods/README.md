@@ -4,9 +4,9 @@
 
 - [LaTeX 主文件](main.tex) · [第 1 章](ch01.tex) · [第 2 章](ch02.tex) · [第 3 章](ch03.tex) · [第 4 章](ch04.tex) · [第 5 章](ch05.tex) · [第 6 章](ch06.tex) · [第 7 章](ch07.tex) · [题解 PDF](solutions.pdf)
 - [录入进度与 OCR 定位](PROGRESS.md) · [题面与解析勘误](ERRATA.md)
-- [§5.3 幂级数续录](SOURCE-CHECK-CH05-03.md) · [§5.2 函数项级数续录](SOURCE-CHECK-CH05-02.md) · [§5.1 数项级数续录](SOURCE-CHECK-CH05-01.md) · [§4.4–§4.5 续录与扫描核对](SOURCE-CHECK-CH04-04-05.md) · [§4.3 定积分续录与扫描核对](SOURCE-CHECK-CH04-03.md) · [导数综合与定积分续录](SOURCE-CHECK-CH03-04.md) · [第 3 章续录与扫描核对](SOURCE-CHECK-CH03.md) · [前批补录与扫描核对](SOURCE-CHECK-2026-11-17.md) · [上轮质检记录](QA-2026-11-17.md) · [结构核验结果](structure-report.json) · [覆盖检查脚本](check_structure.py)
+- [§5.4 Fourier 级数续录](SOURCE-CHECK-CH05-04.md) · [§5.3 幂级数续录](SOURCE-CHECK-CH05-03.md) · [§5.2 函数项级数续录](SOURCE-CHECK-CH05-02.md) · [§5.1 数项级数续录](SOURCE-CHECK-CH05-01.md) · [§4.4–§4.5 续录与扫描核对](SOURCE-CHECK-CH04-04-05.md) · [§4.3 定积分续录与扫描核对](SOURCE-CHECK-CH04-03.md) · [导数综合与定积分续录](SOURCE-CHECK-CH03-04.md) · [第 3 章续录与扫描核对](SOURCE-CHECK-CH03.md) · [前批补录与扫描核对](SOURCE-CHECK-2026-11-17.md) · [上轮质检记录](QA-2026-11-17.md) · [结构核验结果](structure-report.json) · [覆盖检查脚本](check_structure.py)
 
-全书 7 章的单元练习均已录入，共 694 道编号题及 580 道正文练习、思考、类题、应用题与例题补证，均附解析。
+全书 7 章的单元练习均已录入，共 694 道编号题及 636 道正文练习、思考、类题、应用题与例题补证，均附解析。
 
 在仓库根目录运行以下命令。
 
