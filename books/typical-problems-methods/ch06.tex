@@ -1,0 +1,1077 @@
+\chapter{多元函数微分学}
+\lecturesection{6.1 欧氏空间、多元函数的极限与连续}
+
+\begin{peiproblem}{6.1.1}
+设 $\ell$ 是 $\R^m$ 中的单位向量，$\theta_i$ 是它与第 $i$ 个标准基向量 $e_i$ 的夹角。证明 $\ell=(\cos\theta_1,\ldots,\cos\theta_m)$。
+\end{peiproblem}
+\begin{lecturesolution}
+第 $i$ 个坐标是 $\ell\cdot e_i=|\ell||e_i|\cos\theta_i=\cos\theta_i$，故各坐标均相同。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.2}
+设 $x,y\in\R^m$。当二者均非零时，记其夹角为 $\theta$。证明余弦公式 $|x-y|^2=|x|^2+|y|^2-2|x||y|\cos\theta$，并证明正交时的勾股公式 $|x+y|^2=|x|^2+|y|^2$。
+\end{peiproblem}
+\begin{lecturesolution}
+展开内积 $(x-y)\cdot(x-y)$，再代入 $x\cdot y=|x||y|\cos\theta$。另有 $|x+y|^2=|x|^2+|y|^2+2x\cdot y$，在 $x\cdot y=0$ 时即为勾股公式，含零向量的情形。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.3}
+设 $G_1,G_2\subseteq\R^m$ 是不相交的开集。证明 $G_1\cap\overline{G_2}=\varnothing$。
+\end{peiproblem}
+\begin{lecturesolution}
+每个 $x\in G_1$ 都有包含于 $G_1$ 的开球邻域，该球与 $G_2$ 不交。按闭包的邻域刻画，$x\notin\overline{G_2}$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.4}
+设 $E\subseteq\R^m$，$E'$ 是 $E$ 的聚点集。证明 $E'$ 闭。
+\end{peiproblem}
+\begin{lecturesolution}
+若 $x\notin E'$，存在 $r>0$ 使 $B(x,r)\cap E\subseteq\{x\}$。任取该球中异于 $x$ 的 $y$，在 $y$ 处取小球，包含于 $B(x,r)$ 且避开 $x$，于是该球不含 $E$ 中的点。因此整个 $B(x,r)$ 都不含 $E'$ 中的点，补集开。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.5}
+若 $A,B\subseteq\R^m$ 为不相交的开集，证明 $\partial(A\cup B)=\partial A\cup\partial B$。
+\end{peiproblem}
+\begin{lecturesolution}
+因 $A,B$ 都开，$\partial(A\cup B)=(\overline A\cup\overline B)\setminus(A\cup B)$。由 6.1.3 互换使用可知 $\overline A\cap B=\overline B\cap A=\varnothing$，故右端等于 $(\overline A\setminus A)\cup(\overline B\setminus B)$，即所求。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.6}
+若 $A,B\subseteq\R^m$ 为不相交的有界闭集，证明它们分别包含在两个不相交的开集中。
+\end{peiproblem}
+\begin{lecturesolution}
+空集情形显然。否则 $A\times B$ 紧，故 $|a-b|$ 可取最小值 $d>0$，正性来自不相交。以 $A$ 中各点为中心作半径 $d/3$ 的开球并取并集，得到 $W$；同理构造 $V$。若 $x\in W\cap V$，某 $a,b$ 满足 $|a-x|,|b-x|<d/3$，与 $|a-b|\ge d$ 矛盾。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.7}
+设 $P_0$ 为 $S\subseteq\R^2$ 的内点，$P_1$ 为其外点。证明线段 $P_0P_1$ 至少包含一个 $\partial S$ 中的点。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $P(t)=(1-t)P_0+tP_1$。若线段不遇边界，则 $[0,1]$ 被 $P^{-1}(\operatorname{int}S)$ 和 $P^{-1}(\operatorname{int}S^c)$ 分割为两个非空、不交的相对开集。因二者分别含 $0,1$，这与区间的连通性矛盾。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.8}
+求下列极限或说明不存在的理由。
+\begin{parts}
+\item $\displaystyle\lim_{x,y\to+\infty}(x^2+y^2)e^{-(x+y)}$。
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{\sqrt{1+x+y}-1}$。
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\arctan(x^3+y^3)}{x^2+y^2}$。
+\end{parts}
+\end{peiproblem}
+\begin{lecturesolution}
+\begin{parts}
+\item 拆成 $x^2e^{-x}e^{-y}+y^2e^{-y}e^{-x}$，两项均趋零。
+\item 有理化后为 $[xy/(x+y)](\sqrt{1+x+y}+1)$。沿 $y=x$ 趋零，沿 $y=-x+x^2$ 有 $xy/(x+y)=x-1$，所以趋于 $-2$。这两条路径在非零的小 $x$ 处都属于定义域，故极限不存在。
+\item 利用 $|\arctan t|\le|t|$ 及 $|x|^3+|y|^3\le\max(|x|,|y|)(x^2+y^2)$，商的绝对值趋零。
+\end{parts}
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.9}
+令 $f(x,y)=x\sin(1/y)+y\sin(1/x)$ 当 $xy\ne0$，在两坐标轴上取 $0$。讨论在原点的二重极限与两种累次极限。
+\end{peiproblem}
+\begin{lecturesolution}
+$|f|\le |x|+|y|$，所以二重极限为零。固定 $x\ne0$ 时，若令 $y\to0$，第二项趋零，而第一项可沿两列趋零的正 $y$ 分别等于 $x,-x$，故内层极限不存在。交换坐标同理，两个累次极限均不存在。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.10}
+讨论二重极限与两种累次极限的关系，给出可推出相等的条件和相应反例。
+\end{peiproblem}
+\begin{lecturesolution}
+设二重极限为 $A$。若对充分接近 $x_0$ 的每个 $x\ne x_0$，内层极限 $g(x)=\lim_{y\to y_0}f(x,y)$ 存在，则由二重极限的定义，在充分小的去心矩形上有 $|f-A|<\varepsilon/2$。固定其中的 $x$，令 $y\to y_0$ 得 $|g(x)-A|\le\varepsilon/2$，于是累次极限为 $A$。另一顺序同理。没有内层存在的条件，6.1.9 已给出反例。
+
+反过来，以原点为例，$xy/(x^2+y^2)$ 的两个累次极限都是零，但沿 $y=x$ 的极限为 $1/2$，二重极限不存在。$x^2/(x^2+y^2)$ 的两个累次极限依次为 $1$ 和 $0$，说明二者也可能不等。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.11}
+设 $f$ 定义于开单位圆盘，$f(x,0)$ 在 $x=0$ 连续，且偏导数 $f_y$ 在圆盘内存在并有界。证明 $f$ 在原点连续。
+\end{peiproblem}
+\begin{lecturesolution}
+设 $|f_y|\le M$。对固定的 $x$，在连接 $(x,0)$ 与 $(x,y)$ 的竖直线段用中值定理，得 $|f(x,y)-f(x,0)|\le M|y|$。再加上 $|f(x,0)-f(0,0)|\to0$，即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.12}
+设 $K\subseteq\R^2$ 有界且闭，$f:K\to\R$ 连续。证明 $f(K)$ 的任意序列有收敛子列，其极限也在 $f(K)$。
+\end{peiproblem}
+\begin{lecturesolution}
+对每项 $u_n\in f(K)$，选 $p_n\in K$ 使 $f(p_n)=u_n$。由紧性存在 $p_{n_j}\to p\in K$，所以 $u_{n_j}\to f(p)$。原 OCR 所写“值域为 $\R$”与紧集上连续函数有界相矛盾，应区别到达空间 $\R$ 和实际值域 $f(K)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.13}
+设 $f$ 在 $[-a,a]\times[-b,b]$ 分别对两变量连续，$a,b>0$，且 $f(0,0)=0$。对固定 $x$，$f(x,y)$ 关于 $y$ 严格递减。证明在 $x=0$ 的某邻域，对每个 $x$ 都有唯一 $y\in(-b,b)$ 使 $f(x,y)=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+由严格单调性，$f(0,-b)>0>f(0,b)$。对两条边上的函数分别用关于 $x$ 的连续性，知两符号在充分小的 $|x|$ 时保持。固定这样的 $x$，用关于 $y$ 的介值定理得到零点，再用严格单调性保证唯一。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.14}
+设 $f$ 在 $[a,b]^3$ 连续，$\varphi(x)=\max_{y\in[a,b]}\min_{z\in[a,b]}f(x,y,z)$。证明 $\varphi$ 连续。
+\end{peiproblem}
+\begin{lecturesolution}
+对同一紧集上的两个连续函数 $p,q$，有 $|\min p-\min q|\le\sup|p-q|$，最大值亦然，因为逐点 $q-\|p-q\|_\infty\le p\le q+\|p-q\|_\infty$。先对 $z$ 使用此估计，由 $f$ 的一致连续性知内层最小值是连续的 $(x,y)$ 函数，外层最大值因而存在。再对 $y$ 使用同一估计，得
+$|\varphi(x)-\varphi(x')|\le\sup_{y,z}|f(x,y,z)-f(x',y,z)|\to0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.15}
+设 $f:\R^n\to\R$ 连续，当 $x\ne0$ 时 $f(x)>0$，且 $f(cx)=cf(x)$ 对 $c>0$ 成立。证明存在 $a,b>0$，使 $a|x|\le f(x)\le b|x|$。
+\end{peiproblem}
+\begin{lecturesolution}
+取 $x=0,c=2$ 知 $f(0)=0$。连续函数 $f$ 在单位球面上的最小值 $a$ 和最大值 $b$ 均存在且为正。对 $x\ne0$，利用 $f(x)=|x|f(x/|x|)$ 即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.16}
+证明任意实 $n\times n$ 矩阵 $A$ 都满足 $|Ax|\le C|x|$（$x\in\R^n$），其中 $C>0$ 与 $x$ 无关。
+\end{peiproblem}
+\begin{lecturesolution}
+对每行应用 Cauchy--Schwarz 得 $(\sum_j a_{ij}x_j)^2\le(\sum_j a_{ij}^2)|x|^2$。累加后开方，可取 $C=1+(\sum_{i,j}a_{ij}^2)^{1/2}$。原题的可逆性并非必要。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.17}
+设 $f:\R^n\to\R$ 连续、非负且仅在 $0$ 为零，满足 $f(\lambda x)=|\lambda|f(x)$ 及 $f(x+y)\le f(x)+f(y)$。证明 $f$ 与欧氏范数有双侧常数比较，且 $f$ 为 Lipschitz 函数。
+\end{peiproblem}
+\begin{lecturesolution}
+由 6.1.15 得 $a|x|\le f(x)\le b|x|$。三角不等式给出 $f(x)-f(y)\le f(x-y)$；交换 $x,y$，再用 $f(y-x)=f(x-y)$，得 $|f(x)-f(y)|\le b|x-y|$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.18}
+若 $f:\R^n\to\R$ 连续，证明 $\{x:f(x)=0\}$ 闭。
+\end{peiproblem}
+\begin{lecturesolution}
+任一零点序列若收敛于 $x$，则连续性使 $f(x)=\lim 0=0$，故集合包含其所有序列极限。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.19}
+将例 2.1.7 推广到 $\R^n$：证明 $f:\R^n\to\R$ 连续当且仅当对每个 $c\in\R$，$\{f>c\}$ 与 $\{f<c\}$ 都是开集。
+\end{peiproblem}
+\begin{lecturesolution}
+必要性由连续性与严格不等式直接得到。反之，对 $p\in\R^n$ 和 $\varepsilon>0$，集合 $\{f>f(p)-\varepsilon\}\cap\{f<f(p)+\varepsilon\}$ 是含 $p$ 的开集，故包含一个 $p$ 的邻域。该邻域上 $|f-f(p)|<\varepsilon$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.20}
+将例 2.1.6 推广到 $f:\R^n\to\R^m$：证明 $f$ 连续当且仅当任意开集的原像为开集。
+\end{peiproblem}
+\begin{lecturesolution}
+若 $f$ 连续且 $f(p)\in U$，取 $B(f(p),\varepsilon)\subseteq U$。连续性给出包含于 $f^{-1}(U)$ 的 $p$ 的邻域，故原像开。反向对任意 $\varepsilon>0$，将假设用于 $B(f(p),\varepsilon)$，其原像为含 $p$ 的开集，这正给出在 $p$ 连续。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.21}
+设实函数 $f$ 在 $x_0\in\R^n$ 附近有界。记 $M_\delta=\sup_{|x-x_0|<\delta}f(x)$、$m_\delta=\inf_{|x-x_0|<\delta}f(x)$。证明振幅 $\omega_f(x_0)=\lim_{\delta\downarrow0}(M_\delta-m_\delta)$ 存在，且 $f$ 在 $x_0$ 连续当且仅当振幅为零。
+\end{peiproblem}
+\begin{lecturesolution}
+随 $\delta\downarrow0$，非负差 $M_\delta-m_\delta$ 单调不增，故有有限极限。若 $f$ 连续，小球内 $\sup|f(x)-f(x_0)|$ 可任意小，故振幅为零。反之，小球含 $x_0$，于是 $|f(x)-f(x_0)|\le M_\delta-m_\delta$，该界趋零即为连续性。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.22}
+设 $E\subseteq\R^n$，$f:E\to\R$ 一致连续。证明 $f$ 唯一地连续延拓到 $\overline E$ 上，且其延拓仍一致连续。
+\end{peiproblem}
+\begin{lecturesolution}
+对 $p\in\overline E$，取 $x_k\in E$ 趋于 $p$。由一致连续性，$(f(x_k))$ 是 Cauchy 列；交错放置两条趋向 $p$ 的序列，知极限与选择无关，定义为 $F(p)$。对给定 $\varepsilon>0$，取原函数以 $\varepsilon/2$ 为误差的统一距离 $\delta$。若 $|p-q|<\delta/2$，分别用 $E$ 中点列逼近 $p,q$，则充分靠后的两点相距小于 $\delta$，故取极限有 $|F(p)-F(q)|\le\varepsilon/2$。因此 $F$ 一致连续。任何连续延拓都必须在稠密集 $E$ 的趋近序列上取得同一极限，故唯一。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.1.23}
+若 $f:\R^n\to\R$ 连续，且 $\lim_{|x|\to\infty}f(x)=L\in\R$，证明 $f$ 一致连续。
+\end{peiproblem}
+\begin{lecturesolution}
+给定 $\varepsilon>0$，取 $R$ 使 $|x|\ge R$ 时 $|f(x)-L|<\varepsilon/2$。在闭球 $\overline B(0,R+1)$，由紧性取一致连续的距离 $\delta$，并令 $\delta\le1$。对 $|x-y|<\delta$，若二者都在 $R$ 外，分别以 $L$ 比较；若至少一个在半径 $R$ 的球内，则二者都在半径 $R+1$ 的闭球内，由紧集上的统一估计得结论。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（路径判别）}
+设 $f$ 在 $p_0\in\R^2$ 的一个去心圆盘有定义，沿每条趋于 $p_0$ 的连续路径均有极限 $A$。证明 $\lim_{p\to p_0}f(p)=A$。
+\end{peiproblem}
+\begin{lecturesolution}
+若不成立，存在 $\varepsilon>0$ 和 $p_j\to p_0$（$p_j\ne p_0$），使 $|f(p_j)-A|\ge\varepsilon$。丢掉有限初项，使各点在给定圆盘内。用不经圆心的折线或圆弧将 $p_j$ 与 $p_{j+1}$ 连在半径 $\max(|p_j-p_0|,|p_{j+1}-p_0|)$ 的去心闭圆盘内，并把连接段依次参数化在 $[1/(j+1),1/j]$ 上。所得路径在 $t\downarrow0$ 时趋于 $p_0$，而沿 $t=1/j$ 不趋于 $A$，矛盾。这一判据需要允许所有连续路径，仅检验直线不够。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（Jacobi 行列式与整体单射）}
+判断下述命题是否成立：凸开集上 $C^1$ 映射 $T:\R^n\supset D\to\R^n$ 的 Jacobi 行列式处处非零，则 $T$ 为单射。
+\end{peiproblem}
+\begin{lecturesolution}
+对 $n=2$，取 $D=\R^2$，$T(x,y)=(e^x\cos y,e^x\sin y)$，其 Jacobi 行列式为 $e^{2x}>0$，却有 $T(x,y+2\pi)=T(x,y)$。处处非零只由反函数定理推出局部可逆。一个可保证整体单射的充分条件是每点每个非零 $v$ 都有 $v^\mathsf{T}DT\,v>0$：对 $p\ne q$，沿线段积分，得 $(p-q)\cdot[T(p)-T(q)]>0$。
+\end{lecturesolution}
+
+
+\begin{peiproblem}{正文留题（欧氏范数与最大范数）}
+证明 $x\in\R^m$ 时 $\max_i|x_i|\le|x|\le\sqrt m\max_i|x_i|$。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $M=\max_i|x_i|$，则平方和至少包含一项 $M^2$，每项又不超过 $M^2$，所以 $M^2\le\sum_i x_i^2\le mM^2$。开平方即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文留题（连续性的其他等价刻画）}
+对 $D\subseteq\R^n$ 上的实函数，证明连续性等价于邻域刻画、序列刻画、任意开集的原像相对开，以及集合 $\{f\ge c\}$ 和 $\{f\le c\}$ 对每个 $c$ 都相对闭。说明坐标逐项逼近与欧氏范数逼近等价。
+\end{peiproblem}
+\begin{lecturesolution}
+上一题的范数估计说明欧氏球与坐标盒彼此包含某个相应大小的邻域，故两种逼近方式等价。用开球作邻域得到连续性的邻域刻画，再按 6.1.20 的论证在相对拓扑中得开集原像刻画。由连续性，任意收敛序列的函数值收敛到相应函数值；若在某点不连续，可逐一在半径 $1/n$ 内选反例，否定序列刻画。最后，$\{f\ge c\}$ 与 $\{f<c\}$、$\{f\le c\}$ 与 $\{f>c\}$ 分别互为在 $D$ 中的补集。因此两类截集相对闭等价于所有严格上、下水平集相对开，而后者由 6.1.19 的同一邻域证明等价于连续。
+\end{lecturesolution}
+
+\lecturesection{6.2 多元函数的偏导数}
+
+\begin{peiproblem}{6.2.1}
+设 $u=f(r,r\cos\theta)$，$f\in C^2$。求 $u_r,u_\theta,u_{r\theta}$。
+\end{peiproblem}
+\begin{lecturesolution}
+以 $f_i,f_{ij}$ 记对自身变量的偏导，均在 $(r,r\cos\theta)$ 取值。链式法则给出
+\[
+ u_r=f_1+\cos\theta f_2,\qquad u_\theta=-r\sin\theta f_2,
+ \qquad u_{r\theta}=-\sin\theta(f_2+r f_{21}+r\cos\theta f_{22}).
+\]
+最后一式由 $u_\theta$ 对 $r$ 求导得到。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.2}
+若 $u=f(x-y,y-z,z-x)$，$f\in C^2$，求 $u_{xx},u_{yz}$。
+\end{peiproblem}
+\begin{lecturesolution}
+复合后的三个微分算子关于 $f$ 分别为 $\partial_1-\partial_3$、$-\partial_1+\partial_2$、$-\partial_2+\partial_3$。展开并用混合偏导可交换，得
+$u_{xx}=f_{11}-2f_{13}+f_{33}$，$u_{yz}=f_{12}-f_{13}-f_{22}+f_{23}$，各偏导在内层映射所得点取值。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.3}
+设 $u=xyz e^{x+y+z}$。求 $\partial_x^p\partial_y^q\partial_z^r u$（$p,q,r$ 为非负整数）。
+\end{peiproblem}
+\begin{lecturesolution}
+因 $(t e^t)^{(k)}=(t+k)e^t$，将 $u$ 写为 $(xe^x)(ye^y)(ze^z)$ 得导数为 $(x+p)(y+q)(z+r)e^{x+y+z}$。若按 OCR 字面保留 $e^{y+2z}$，则由同一乘积法则得 $(\partial_x^p x)(y+q)(2^r z+r2^{r-1})e^{y+2z}$，此时 $p\ge2$ 的各式确为零。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.4}
+设 $u=f(x^2+y^2+z^2)$，$f$ 可微，且 $3x+2y^2+z^3=6xyz$。在 $(1,1,1)$，分别保持 $y$、$z$ 不变，求曲面上 $u$ 对 $x$ 的偏导。
+\end{peiproblem}
+\begin{lecturesolution}
+记 $G=3x+2y^2+z^3-6xyz$。在给定点 $(G_x,G_y,G_z)=(-3,-2,-3)$。保持 $y$ 不变时，隐函数定理给出 $z_x=-G_x/G_z=-1$，故 $u_x=2f'(3)(1+z_x)=0$。保持 $z$ 不变时，$y_x=-G_x/G_y=-3/2$，故 $u_x=2f'(3)(1+y_x)=-f'(3)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.5}
+令 $z=f(x,y)$，$u=x+ay,v=x-ay$，其中 $a\ne0$，$f\in C^2$。求 $z_{uv}$。
+\end{peiproblem}
+\begin{lecturesolution}
+反解为 $x=(u+v)/2,y=(u-v)/(2a)$。因此 $\partial_u=(\partial_x+a^{-1}\partial_y)/2$，$\partial_v=(\partial_x-a^{-1}\partial_y)/2$。混合项相消，得 $z_{uv}=(f_{xx}-a^{-2}f_{yy})/4$。$a=0$ 时两新变量相同，不能作为独立坐标。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.6}
+设 $u=f(x,y)$，$y,z$ 由 $g(x,y,z)=0,h(x,z)=0$ 局部确定。假定所涉函数为 $C^1$，且 $h_zg_y\ne0$。求 $\dd u/\dd x$。
+\end{peiproblem}
+\begin{lecturesolution}
+对未知量 $(y,z)$ 的 Jacobi 行列式为 $g_yh_z$，所以局部可微隐函数存在。由 $z'=-h_x/h_z$、$y'=-(g_x+g_z z')/g_y$，得到
+$\dd u/\dd x=f_x-f_y g_x/g_y+f_y g_z h_x/(g_yh_z)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.7}
+设 $y=f(x,z), F(x,y,z)=0$，$f,F\in C^1$，且 $D=F_z+F_y f_z\ne0$。求局部隐函数 $y(x),z(x)$ 的导数。
+\end{peiproblem}
+\begin{lecturesolution}
+代入消去 $y$，令 $H(x,z)=F(x,f(x,z),z)$，有 $H_z=D$，$H_x=F_x+F_yf_x$。由隐函数定理 $z'=-(F_x+F_y f_x)/D$，再由 $y'=f_x+f_z z'$ 得 $y'=(f_xF_z-f_zF_x)/D$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.8}
+设 $F_1,F_2,F_3$ 可微，令 $V(t)=(F_1(t),F_2(t),F_3(t))^\mathsf{T}$，$A=\det[V(x_1),V(x_2),V(x_3)]$，其中 $x_3=x_3(x_2)$ 由 $x_2^2+x_3+\sin(x_2 x_3)=1$ 所定。求 $A_{x_1},A_{x_2}$ 在 $(x_1,x_2,x_3)=(0,1,0)$ 的值。
+\end{peiproblem}
+\begin{lecturesolution}
+隐式方程左端在该点对 $x_2,x_3$ 的偏导均为 $2$，故 $x_3'(1)=-1$。行列式按列的多线性求导给出
+\[
+ A_{x_1}=\det[V'(0),V(1),V(0)],\qquad
+ A_{x_2}=\det[V(0),V'(1),V(0)]+\det[V(0),V(1),-V'(0)].
+\]
+第二式第一项因首末两列相同而为零，但在一般点求导时不能省略这一项。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.9}
+设 $\varphi,\psi\in C^2$，$u=x\varphi(x+y)+y\psi(x+y)$。证明 $u_{xx}-2u_{xy}+u_{yy}=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+置 $D=\partial_x-\partial_y$。因 $D(x+y)=0$，有 $Du=\varphi(x+y)-\psi(x+y)$，于是 $D^2u=0$，展开即所需式。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.10}
+设 $u=u(x,y,z)$、$\varphi$ 可微，且 $\varphi(u^2-x^2,u^2-y^2,u^2-z^2)=0$。在 $uxyz\ne0$ 且 $\varphi_1+\varphi_2+\varphi_3\ne0$ 处，证明 $u_x/x+u_y/y+u_z/z=1/u$。
+\end{peiproblem}
+\begin{lecturesolution}
+记 $S=\varphi_1+\varphi_2+\varphi_3$。分别求偏导得 $u u_x S=x\varphi_1$、$u u_y S=y\varphi_2$、$u u_z S=z\varphi_3$。除以相应的非零坐标后相加，得 $u S(u_x/x+u_y/y+u_z/z)=S$。一般不能省略对 $S$ 的非零条件，反例是 $\varphi\equiv0,u\equiv1$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.11}
+设 $u,v,w\in C^2$，$W(u,v,w)$ 为三者的 Wronski 行列式。证明在 $u\ne0$处有 $W(u,v,w)=u^3 W(1,v/u,w/u)$。
+\end{peiproblem}
+\begin{lecturesolution}
+置 $p=v/u,q=w/u$。由乘积求导，$W(u,up,uq)$ 的矩阵等于下三角矩阵
+$\left(\begin{smallmatrix}u&0&0\\u'&u&0\\u''&2u'&u\end{smallmatrix}\right)$
+乘以 $W(1,p,q)$ 的矩阵。前一矩阵行列式为 $u^3$，取乘积的行列式即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.12}
+设 $f,g,w\in C^2$，且 $f_u=g_v,f_v=-g_u$，$w_{xx}+w_{yy}=0$。证明 $fg$ 及 $W(u,v)=w(f(u,v),g(u,v))$ 都关于 $(u,v)$ 调和。
+\end{peiproblem}
+\begin{lecturesolution}
+混合偏导可交换，故 $\Delta f=g_{vu}-g_{uv}=0$，同理 $\Delta g=0$。另有 $\nabla f\cdot\nabla g=0$、$|\nabla f|^2=|\nabla g|^2$。于是 $\Delta(fg)=g\Delta f+2\nabla f\cdot\nabla g+f\Delta g=0$；对 $W$ 逐项用链式法则，剩下 $|\nabla f|^2(w_{xx}+w_{yy})=0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.13}
+设 $u\in C^2,F\in C^1$，$F(u_x,u_y)=0$，且 $\nabla F(u_x,u_y)\ne0$。证明 $u_{xx}u_{yy}-u_{xy}^2=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+将恒等式分别对 $x,y$ 求偏导，得 $D^2u\,\nabla F(u_x,u_y)=0$。因该核向量非零，Hessian 行列式为零，展开即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.14}
+以 $u=x+y,v=1/x+1/y$ 为新变量，变换方程 $x^2 z_{xx}-(x^2+y^2)z_{xy}+y^2z_{yy}=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+在 $xy\ne0$ 且 $x^2\ne y^2$ 时，变换的 Jacobi 行列式 $x^{-2}-y^{-2}$ 非零，故可作局部换元。写 $z=Z(u,v)$。链式法则给出
+\[
+ z_{xx}=Z_{uu}-2x^{-2}Z_{uv}+x^{-4}Z_{vv}+2x^{-3}Z_v,\quad
+ z_{xy}=Z_{uu}-(x^{-2}+y^{-2})Z_{uv}+x^{-2}y^{-2}Z_{vv}.
+\]
+$z_{yy}$ 由第一式中 $x$ 换为 $y$ 得到。代回后 $Z_{uu},Z_{vv}$ 的系数消失，$Z_{uv}$ 的系数为 $(x^2+y^2)^2/(x^2y^2)-4$。因 $uv=(x+y)^2/(xy)$，所求方程为 $uv(uv-4)Z_{uv}+2v Z_v=0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.15}
+在 $y>0$ 时，以 $u=x-2\sqrt y,v=x+2\sqrt y$ 变换 $z_{xx}-y z_{yy}=\tfrac12 z_y$。
+\end{peiproblem}
+\begin{lecturesolution}
+换元在 $y>0$ 可逆。写 $z=Z(u,v)$，记 $D=-\partial_u+\partial_v$。有 $\partial_x=\partial_u+\partial_v$，$z_y=y^{-1/2}DZ$，$y z_{yy}=D^2Z-\tfrac12 z_y$。故原式等价于 $[(\partial_u+\partial_v)^2-D^2]Z=4Z_{uv}=0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.16}
+设 $u=x+ay,v=x-ay$，$a\ne0$。证明对 $C^2$ 函数 $z$，$a^2 z_{xx}-z_{yy}=4a^2 z_{uv}$。
+\end{peiproblem}
+\begin{lecturesolution}
+在新坐标中 $\partial_x=\partial_u+\partial_v,\partial_y=a(\partial_u-\partial_v)$。平方后作差，纯二阶项抵消，剩下 $4a^2 \partial_u\partial_v$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.17}
+设 $u(x)=f(r)$，$r=(\sum_{i=1}^n x_i^2)^{1/2}>0$，$f\in C^2$。证明 $\sum_i u_{x_i x_i}=f''(r)+(n-1)f'(r)/r$。
+\end{peiproblem}
+\begin{lecturesolution}
+有 $r_{x_i}=x_i/r$，$r_{x_ix_i}=1/r-x_i^2/r^3$。由链式法则
+$u_{x_ix_i}=f''(r)x_i^2/r^2+f'(r)(1/r-x_i^2/r^3)$，求和即得。此表达式逐点适用于 $r>0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.18}
+设 $u\in C^2(I\times J)$ 在开矩形上处处非零。证明存在一元函数 $f,g$ 使 $u(x,y)=f(x)g(y)$，当且仅当 $uu_{xy}=u_xu_y$。
+\end{peiproblem}
+\begin{lecturesolution}
+若 $u=fg$，因恒不为零，可通过固定一个变量选取可微的因子，直接求导给出恒等式。反之，$v=\ln|u|$ 满足 $v_{xy}=0$，所以 $v_x(x,y)$ 与 $y$ 无关。固定 $(x_0,y_0)\in I\times J$，对 $x$ 积分，得
+$v(x,y)=v(x,y_0)+v(x_0,y)-v(x_0,y_0)$。因 $u$ 在矩形上符号恒定，指数化后可写成 $u(x,y)=u(x,y_0)u(x_0,y)/u(x_0,y_0)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.19}
+在 $xy\ne0$ 处，以 $u=y/x,v=xy$ 为自变量、$w=x+y+z$ 为因变量，变换 $x^2z_{xx}+2xyz_{xy}+y^2z_{yy}=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+新坐标的 Jacobi 行列式为 $-2y/x\ne0$。令 $D=x\partial_x+y\partial_y$，原算子为 $D^2-D$，它消去一次函数 $x+y$，故可作用于 $w$。因 $Du=0,Dv=2v$，有 $D=2v\partial_v$。于是换为 $4v^2 w_{vv}+2v w_v=0$，等价于 $2v w_{vv}+w_v=0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.20}
+令 $f(x,y)=x^2y^2/(x^2+y^2)^{3/2}$（非原点），$f(0,0)=0$。证明原点处连续、不可微。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $\rho=\sqrt{x^2+y^2}$，$0\le f\le\rho/4$，故连续。沿两轴 $f=0$，故两个偏导都为零。若可微则 $f=o(\rho)$，但沿 $y=x\ne0$ 有 $f/\rho=1/4$，矛盾。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.21}
+令 $f(x,y)=(x^2+y^2)^\alpha\sin(1/(x^2+y^2))$（非原点），$f(0,0)=0$。求原点处可微的参数 $\alpha$。
+\end{peiproblem}
+\begin{lecturesolution}
+若 $\alpha>1/2$，则 $|f|/\rho\le\rho^{2\alpha-1}\to0$，故微分为零。反之，在正 $x$ 轴差商为 $x^{2\alpha-1}\sin(1/x^2)$，对趋零的两列使正弦分别为 $0$ 与 $1$。若 $\alpha\le1/2$，这两列不能有共同有限极限，故 $f_x(0,0)$ 不存在，进而不可微。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.22}
+设 $f(x,y)=g(x,y)\sin(1/\sqrt{x^2+y^2})$（非原点），$f(0,0)=0$。证明：若 $g(0,0)=0$ 且 $g$ 在原点可微、微分为零，则 $f$ 亦然；若 $g$ 在原点有偏导数且 $f$ 在原点可微，证明 $\dd f(0,0)=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+第一问由 $g=o(\rho)$ 及 $|f|\le|g|$ 即得。第二问沿正 $x$ 轴取 $x_k=1/(k\pi)$，使 $f(x_k,0)=0$。因 $f_x(0,0)$ 存在，差商在该列为零，故偏导必为零。同理 $f_y(0,0)=0$，由可微性得微分为零。这一部分实际上无须用 $g$ 的偏导存在。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.23}
+设 $g$ 在 $p$ 可微，$g(p)=0$，且 $f(x)\to A$（$x\to p$）。证明 $fg$ 在 $p$ 可微，并求其微分。
+\end{peiproblem}
+\begin{lecturesolution}
+写 $g(p+h)=Dg(p)h+o(|h|)$，故 $g(p+h)=O(|h|)$。于是
+$f(p+h)g(p+h)=A Dg(p)h+o(|h|)$。在 $p$ 的函数值为零，故微分为 $A Dg(p)$，无需额外假设 $g=O(|h|)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.2.24}
+设 $f_x,f_y$ 在 $p$ 的邻域存在。在该邻域除 $p$ 外，$f_{xy}=(f_x)_y$ 存在且 $f_{xy}\to L$（点趋于 $p$ 时）。证明 $f_{xy}(p), f_{yx}(p)$ 都存在并等于 $L$。
+\end{peiproblem}
+\begin{lecturesolution}
+平移令 $p=(0,0)$。对充分小的非零 $h,k$，定义
+$R=f(h,k)-f(h,0)-f(0,k)+f(0,0)$。
+先在 $x$ 方向对 $f(x,k)-f(x,0)$ 用中值定理，得 $R/h=f_x(\xi,k)-f_x(\xi,0)$，其中 $\xi$ 严格介于 $0,h$ 之间。因 $\xi\ne0$，可再在 $y$ 方向用中值定理，得 $R/(hk)=f_{xy}(\xi,\eta)$，其中 $\eta$ 介于 $0,k$ 之间。这给出对所有充分小的非零 $h,k$ 的统一估计 $|R/(hk)-L|<\varepsilon$。固定 $k$ 先令 $h\to0$，再令 $k\to0$，得到 $f_{xy}(0,0)=L$；交换取极限顺序，得到 $f_{yx}(0,0)=L$。结合已知极限，$f_{xy}$ 也在 $p$ 连续。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（抛物线上的偏导）}
+设 $f\in C^2$ 满足 $f(x,x^2)=x^2$、$f_x(x,x^2)=4x$、$f_{xx}(x,x^2)=2x^2 f_{yy}(x,x^2)$。对 $x\ne0$ 求 $4f_y-f_{xx}+x^2f_{yy}$ 在 $(x,x^2)$ 处的值，并判定假设能否在零点邻域同时成立。
+\end{peiproblem}
+\begin{lecturesolution}
+对第一式求导得 $4x+2x f_y=2x$，故 $f_y=-1$。沿曲线再求导，得 $f_{xy}+2x f_{yy}=0$。对第二式求导得 $f_{xx}+2x f_{xy}=4$。合并第三个已知条件，得到 $x^2 f_{yy}=-2$、$f_{xx}=-4$，故所求值为 $-2$。由于 $f_{yy}$ 将沿曲线在零点附近无界，假设不可能在含零点的 $C^2$ 邻域内同时成立。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（双曲型方程的换元）}
+令 $u=x+2y,v=x+ay$。求使 $2z_{xx}+z_{xy}-z_{yy}=0$ 可化为 $Z_{uv}=0$ 的 $a$，并给出通解。
+\end{peiproblem}
+\begin{lecturesolution}
+代入 $\partial_x=\partial_u+\partial_v,\partial_y=2\partial_u+a\partial_v$，纯 $u$ 项消去，剩下 $(6-3a)Z_{uv}+(2+a-a^2)Z_{vv}=0$。要求变换非退化，故 $a\ne2$，于是 $a=-1$，混合项系数为 $9$。在新坐标的矩形上通解为 $Z(u,v)=P(u)+Q(v)$，因此 $z=P(x+2y)+Q(x-y)$，$P,Q$ 任意二次连续可微。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（梯度趋零推出可微）}
+设 $f:\R^n\to\R$ 在原点连续，在去心邻域可微，且 $\partial_i f(x)\to0$（$i=1,\ldots,n$）。证明 $f$ 在原点可微。
+\end{peiproblem}
+\begin{lecturesolution}
+对非零小向量 $h$，函数 $t\mapsto f(th)$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导。由中值定理，$f(h)-f(0)=\nabla f(th)\cdot h$ 对某 $0<t<1$ 成立。故 $|f(h)-f(0)|/|h|\le|\nabla f(th)|\to0$，微分为零。
+\end{lecturesolution}
+
+\lecturesection{6.3 多元 Taylor 公式、凸函数、几何应用与极值}
+
+\begin{peiproblem}{6.3.1}
+求 $f(x,y)=y^{2^x}$ 在 $(1,1)$ 的二阶 Taylor 展开。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $h=x-1,k=y-1,\rho=\sqrt{h^2+k^2}$。由 $2^x=2+2h\ln2+O(h^2)$ 及 $\ln(1+k)=k-k^2/2+O(k^3)$，知 $2^x\ln y=2k+2hk\ln2-k^2+O(\rho^3)$。指数化得 $f=1+2k+2hk\ln2+k^2+O(\rho^3)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.2}
+求 $e^x\cos y$ 在原点至四阶的 Peano 展开。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $\rho=(x^2+y^2)^{1/2}$。相乘一元展开并保留总次数不超过四的项，得到
+\[
+ 1+x+\frac{x^2-y^2}{2}+\frac{x^3-3xy^2}{6}
+ +\frac{x^4-6x^2y^2+y^4}{24}+O(\rho^5).
+\]
+因 $O(\rho^5)=o(\rho^4)$，即所求。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.3}
+求 $f(x,y)=2x^2-xy+y^2$ 在 $(1,-2)$ 处的 Taylor 展开。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $h=x-1,k=y+2$。直接代入得 $f=8+6h-5k+2h^2-hk+k^2$。因 $f$ 是二次多项式，余项恒为零。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.4}
+求 $\arctan((1+x+y)/(1-x+y))$ 在原点至二阶的近似多项式。
+\end{peiproblem}
+\begin{lecturesolution}
+在原点充分小的邻域，由正切加法公式及同属反正切主值范围，有
+$\arctan((1+x+y)/(1-x+y))=\pi/4+\arctan(x/(1+y))$。又 $x/(1+y)=x-xy+O(\rho^3)$，$\arctan t=t+O(t^3)$，故展开为 $\pi/4+x-xy+O(\rho^3)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.5}
+求 $f(x,y)=\int_0^1(1+x)^{t^2y}\dd t$ 的 Maclaurin 展开中最先出现的三个非零单项式。
+\end{peiproblem}
+\begin{lecturesolution}
+在 $|x|<1/2$ 记 $s=t^2y\ln(1+x)$。一致于 $0\le t\le1$ 有
+$s=t^2xy-\tfrac12t^2x^2y+O(\rho^4)$ 且 $s=O(\rho^2)$，故 $e^s=1+t^2xy-\tfrac12t^2x^2y+O(\rho^4)$。积分得 $1+xy/3-x^2y/6+O(\rho^4)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.6}
+设 $z^3-2xz+y=0$ 在 $(x,y,z)=(1,1,1)$ 附近确定 $z=z(x,y)$。求其关于 $x-1,y-1$ 的常数项、一次和二次项。
+\end{peiproblem}
+\begin{lecturesolution}
+左端对 $z$ 的偏导在该点为 $1$，故隐函数解析。令 $h=x-1,k=y-1,w=z-1$。方程变成
+$w-2h+k+3w^2-2hw+w^3=0$。按总次数比较，一次项 $L=2h-k$，二次项 $Q=2hL-3L^2$，故
+$z=1+2h-k-8h^2+10hk-3k^2+O(\rho^3)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.7}
+求 $e^z-z+xy=3$ 在 $(2,1,0)$ 处的切平面。
+\end{peiproblem}
+\begin{lecturesolution}
+梯度在该点为 $(1,2,0)\ne0$，故切平面为 $(x-2)+2(y-1)=0$，即 $x+2y=4$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.8}
+求过直线 $10x+2y-2z=27,\ x+y-z=0$ 且与曲面 $3x^2+y^2-z^2=27$ 相切的平面。
+\end{peiproblem}
+\begin{lecturesolution}
+平面束除 $x+y-z=0$ 外写为 $(10+k)x+(2+k)(y-z)=27$。设在 $P$ 相切，曲面的切平面法向可取 $(3P_x,P_y,-P_z)$，以此法向写的切平面常数是 $27$。所考察的平面常数也为 $27$，故法向量须相等，即 $P_x=(10+k)/3,P_y=P_z=2+k$。代入曲面得 $(10+k)^2=81$，所以 $k=-1,-19$。两解分别为 $9x+y-z=27$、$9x+17y-17z=-27$。遗漏的平面过原点，但任一切平面按上述法向的常数为 $27$，故不相切。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.9}
+若平面 $\ell x+my+nz=p$ 与椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 相切，证明 $a^2\ell^2+b^2m^2+c^2n^2=p^2$。
+\end{peiproblem}
+\begin{lecturesolution}
+将椭球以 $(x,y,z)=(aX,bY,cZ)$ 化为单位球。原平面变成 $(a\ell,bm,cn)\cdot(X,Y,Z)=p$，可逆线性变换保持相切。它到球心的距离必须为 $1$，平方即得。法向个别分量为零并不影响论证。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.10}
+设 $a\ne0$，证明曲面 $xyz=a^2$ 在任一点的切平面与三坐标平面围成的四面体体积为定值。
+\end{peiproblem}
+\begin{lecturesolution}
+在 $P=(p,q,r)$，切平面为 $x/p+y/q+z/r=3$。三轴截距为 $3p,3q,3r$，体积为 $|27pqr|/6=9a^2/2$，各坐标的正负不影响体积。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.11}
+在曲面 $\sqrt x+\sqrt y+\sqrt z=\sqrt a$（$a>0$）的内点 $p,q,r>0$ 取切平面，证明其三轴截距之和为常量。
+\end{peiproblem}
+\begin{lecturesolution}
+切平面为 $x/\sqrt p+y/\sqrt q+z/\sqrt r=\sqrt a$。截距之和为 $\sqrt a(\sqrt p+\sqrt q+\sqrt r)=a$。若切点某一坐标为零，则应另行定义边界处的切平面，且切平面可能包含坐标轴，三有限截距的表述不能直接沿用。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.12}
+求曲线 $(t,-t^2,t^3)$ 上平行于平面 $x+2y+z=4$ 的切线。
+\end{peiproblem}
+\begin{lecturesolution}
+切向量 $(1,-2t,3t^2)$ 与平面法向量 $(1,2,1)$ 垂直恰当 $1-4t+3t^2=0$，即 $t=1$ 或 $1/3$。切线分别为
+\[
+ (1,-1,1)+s(1,-2,3),\qquad
+ (1/3,-1/9,1/27)+s(3,-2,1),\quad s\in\R .
+\]
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.13}
+求交线 $x^2+y^2+z^2=6,\ x+y+z=0$ 在 $P=(1,-2,1)$ 处的切线与法平面。
+\end{peiproblem}
+\begin{lecturesolution}
+两曲面法向分别可取 $(1,-2,1),(1,1,1)$，叉积与 $(-1,0,1)$ 平行且非零。故切线为 $P+t(-1,0,1)$，法平面为 $x-z=0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.14}
+求椭球面 $3x^2+y^2+z^2=16$ 与球面 $x^2+y^2+z^2=14$ 在 $P=(-1,2,3)$ 的锐交角。
+\end{peiproblem}
+\begin{lecturesolution}
+交角为两切平面法向间的锐角。可取法向 $(-3,2,3),(-1,2,3)$，内积为 $16$，范数积为 $\sqrt{22\cdot14}$，故交角为 $\arccos(8/\sqrt{77})$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.15}
+在 $x^2+2y^2+3z^2+2xy+2xz+4yz=8$ 上，求切平面平行于坐标平面的点。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $X=(x,y,z)^\mathsf{T}$、$A=\left(\begin{smallmatrix}1&1&1\\1&2&2\\1&2&3\end{smallmatrix}\right)$，曲面为 $X^\mathsf{T}AX=8$。$A$ 可逆，故法向为非零的 $AX$。平行于某一坐标平面恰当 $AX=t e_i$（$t\ne0$）。以
+$A^{-1}=\left(\begin{smallmatrix}2&-1&0\\-1&2&-1\\0&-1&1\end{smallmatrix}\right)$
+代入 $t^2 e_i^\mathsf{T}A^{-1}e_i=8$，得到
+\[
+ \pm(4,-2,0),\qquad \pm(-2,4,-2),\qquad \pm(0,-2\sqrt2,2\sqrt2).
+\]
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.16}
+求椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 上同一法向量与三条坐标轴正向成等角的点，并说明按无向轴取锐角时的结果。
+\end{peiproblem}
+\begin{lecturesolution}
+法线方向向量为 $(x/a^2,y/b^2,z/c^2)$。若角取与无向坐标轴的锐角，三分量须等绝对值。代入椭球，得到
+\[
+ (x,y,z)=\frac{(\pm a^2,\pm b^2,\pm c^2)}{\sqrt{a^2+b^2+c^2}},
+\]
+符号独立。若要求同一法向量与三个正半轴的有向夹角相等，则其分量须相等，只有三符号全同的两点。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.17}
+证明锥面 $z=xf(y/x)$ 在 $x\ne0$ 的光滑点的切平面过顶点。
+\end{peiproblem}
+\begin{lecturesolution}
+记 $g(x,y)=xf(y/x)$。微分后直接得到 $xg_x+yg_y=g$。在 $(p,q,g(p,q))$ 的切平面为 $z-g(p,q)=g_x(p,q)(x-p)+g_y(p,q)(y-q)$，由恒等式消去常数项，故过原点。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.18}
+求椭球面 $x^2+y^2+z^2-xy=1$ 在三个坐标平面上的正投影。
+\end{peiproblem}
+\begin{lecturesolution}
+投到 $xy$ 平面时，$z^2=1-x^2-y^2+xy$ 有实根恰当 $x^2+y^2-xy\le1$。投到 $xz$ 平面时，对 $y$ 配方成 $(y-x/2)^2+3x^2/4+z^2=1$，故投影为 $3x^2/4+z^2\le1$。交换 $x,y$ 可得 $yz$ 平面的投影 $3y^2/4+z^2\le1$。三者均含内部。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.19}
+设 $P$ 是 $f(x,y)$ 的内点局部极小值，且 $f_{xx},f_{yy}$ 在 $P$ 存在，证明 $f_{xx}(P)+f_{yy}(P)\ge0$。
+\end{peiproblem}
+\begin{lecturesolution}
+沿两坐标方向分别限制到一元函数，它们都在相应内点有极小值。由一元二阶必要条件，$f_{xx}(P),f_{yy}(P)\ge0$，相加即得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.20}
+设 $f$ 在有界闭区域 $D$ 连续、在内部 $C^2$，且 $f_{xx}+f_{yy}=0$、$f_{xx}\ne0$ 在内部成立。证明最大、最小值均只能在边界取得。
+\end{peiproblem}
+\begin{lecturesolution}
+紧性保证全局极值存在。若内点取得极小，两纯二阶偏导都非负。其和为零，故二者均为零，矛盾。极大情形对 $-f$ 用同一论证。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.21}
+求曲面 $z=xy-1$ 上距原点最近的点。
+\end{peiproblem}
+\begin{lecturesolution}
+平方距离
+$x^2+y^2+(xy-1)^2=1+(x-y)^2+x^2y^2\ge1$。等号要求 $x=y$ 且 $xy=0$，故唯一最近点为 $(0,0,-1)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.22}
+求 $x+2y=1$ 与 $x^2+2y^2+z^2=1$ 的交线上距原点最近的点。
+\end{peiproblem}
+\begin{lecturesolution}
+由两约束得 $x=1-2y,\ z^2=4y-6y^2$，故 $0\le y\le2/3$，且该区间每个 $y$ 都可实现。平方距离为 $1-y^2$，恰在 $y=2/3$ 最小。最近点为 $(-1/3,2/3,0)$，距离为 $\sqrt5/3$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.23}
+给定 $n$ 个平面点 $P_1,\ldots,P_n$，求使到各点距离平方和最小的点。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $\overline P=n^{-1}\sum_i P_i$。展开平方得
+$\sum_i |P-P_i|^2=n|P-\overline P|^2+\sum_i |P_i-\overline P|^2$，交叉项因 $\sum_i(P_i-\overline P)=0$ 消失。唯一最小点是 $\overline P$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.24}
+求原点到 $z=x^2+y^2$ 与 $x+y+z=1$ 交线的最近和最远距离。
+\end{peiproblem}
+\begin{lecturesolution}
+由 $x+y=1-z$ 得 $(1-z)^2\le2(x^2+y^2)=2z$，反之当此不等式成立，可取 $(x-y)^2=2z-(1-z)^2$ 构造交线上点。故 $z\in[2-\sqrt3,2+\sqrt3]$。平方距离为 $z+z^2$，在该区间严格递增。所求距离为 $\sqrt{9-5\sqrt3}$、$\sqrt{9+5\sqrt3}$，端点对应 $x=y=(1-z)/2$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.25}
+对固定实数 $k$，求 $ky^3+zx$ 在 $x^2+y^2+z^2=1,\ z\ge0$ 上的最大与最小值。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $t=|y|\in[0,1]$。有
+$ky^3+zx\le |k|t^3+(1-t^2)/2\le |k|t^2+(1-t^2)/2\le\max(|k|,1/2)$。
+$t=0$ 取 $x=z=1/\sqrt2$ 可得 $1/2$；$t=1$ 取 $y=\pm1$ 的适当符号可得 $|k|$，故上界可取。映射 $(x,y,z)\mapsto(-x,-y,z)$ 变目标函数符号，故最小值为相反数。若 $k$ 也允许无界变化，则两个全局极值都不存在。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.26}
+求 $x^2-y^2+2xy$ 在闭单位圆盘上的最大与最小值。
+\end{peiproblem}
+\begin{lecturesolution}
+二次型矩阵为 $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$，特征值为 $\pm\sqrt2$。在正交单位特征基下写成 $\sqrt2(u^2-v^2)$，其中 $u^2+v^2\le1$。最大、最小值为 $\pm\sqrt2$，在对应的单位特征向量及其相反向量处取得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.27}
+在第一象限的线段 $x+y=\pi/2$ 上求 $\cos x\cos y$ 的最大值与取值点。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $y=\pi/2-x$，目标成为 $\tfrac12\sin(2x)$，其中 $0\le x\le\pi/2$。最大值为 $1/2$，恰在 $x=y=\pi/4$ 取得。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.28}
+求直线 $4x+3y=16$ 与椭圆 $18x^2+5y^2=45$ 的最短距离。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $X=\sqrt{18}x,Y=\sqrt5y$。由 Cauchy--Schwarz，
+$\max(4x+3y)=\sqrt{45}\sqrt{16/18+9/5}=11$，相应平行取向使等号成立。椭圆上 $4x+3y<16$，到直线的距离为 $(16-4x-3y)/5$，故最短距离为 $1$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.29}
+证明光滑正则曲面 $F=0$ 上距原点最近的点 $P$ 的法线经过原点。
+\end{peiproblem}
+\begin{lecturesolution}
+若 $P=0$ 显然。否则距离平方沿曲面在 $P$ 取极小，故其微分在所有切向量 $v$ 上为零，即 $2P\cdot v=0$。因此 $P$ 平行于曲面法向，法线 $P+tP$ 经过原点。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.30}
+用导数证明同周长的三角形中，等边三角形面积最大。
+\end{peiproblem}
+\begin{lecturesolution}
+设半周长为 $s$、边长为 $a,b,c$。Heron 公式把面积平方写为 $suvw$，其中 $u=s-a,v=s-b,w=s-c>0$ 且 $u+v+w=s$。乘积在闭单纯形上取最大，边界为零而内部有正值，故最大点在内部。对 $\ln u+\ln v+\ln w$ 作约束微分得 $1/u=1/v=1/w$，因此唯一最大时 $a=b=c$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.31}
+在 $x^2+y^2+z^2/4=1$ 的第一卦限内部，求使切平面的三个轴截距平方和最小的点。
+\end{peiproblem}
+\begin{lecturesolution}
+设切点为 $(p,q,r)$，截距为 $1/p,1/q,4/r$。置 $u=p^2,v=q^2,w=r^2/4$，则 $u+v+w=1$，所求和为 $1/u+1/v+4/w$。由 Cauchy--Schwarz，下界为 $(1+1+2)^2=16$，恰当 $u:v:w=1:1:2$ 取等。故唯一切点是 $(1/2,1/2,\sqrt2)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.32}
+当 $0<x,y<\pi$ 时，证明 $\sin x\sin y\sin(x+y)\le3\sqrt3/8$，并求等号条件。
+\end{peiproblem}
+\begin{lecturesolution}
+若 $x+y\ge\pi$，左端非正。否则置 $z=\pi-x-y>0$，有 $\sin(x+y)=\sin z$。函数 $\ln\sin t$ 在 $(0,\pi)$ 严格凹，故三角的对数和至多 $3\ln\sin(\pi/3)$。指数化得上界，恰在 $x=y=z=\pi/3$ 取等。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.33}
+用极值法证明：若 $n\ge1,\ x,y\ge0$，则 $(x^n+y^n)/2\ge[(x+y)/2]^n$。
+\end{peiproblem}
+\begin{lecturesolution}
+$n=1$ 或 $x+y=0$ 时为等式。否则固定 $s=x+y>0$，令 $g(t)=t^n+(s-t)^n$ 于 $[0,s]$。当 $n>1$，$g'$ 在 $t<s/2$ 为负，在 $t>s/2$ 为正，故最小值为 $2(s/2)^n$，仅在 $x=y$ 取到。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.34}
+用条件极值法证明 $n^{-1}\sum_i x_i^2\ge(n^{-1}\sum_i x_i)^2$。
+\end{peiproblem}
+\begin{lecturesolution}
+固定 $\sum_i x_i=a$，在该闭仿射超平面上 $\sum_i x_i^2$ 随 $|x|\to\infty$ 趋于无穷，故可在一个充分大的闭球内取得全局最小。约束梯度非零，Lagrange 条件给出 $2x_i=\lambda$ 对每个 $i$ 成立，故唯一最小点为 $x_i=a/n$。代入即得，包含题设正数情形。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.35}
+证明正数 $a_1,\ldots,a_n$ 的调和平均不超过其几何平均。
+\end{peiproblem}
+\begin{lecturesolution}
+由算术与几何平均不等式，$n^{-1}\sum_i a_i^{-1}\ge(\prod_i a_i^{-1})^{1/n}$。两端取倒数即得，等号恰当各 $a_i$ 相等。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.36}
+证明 $e^y+x\ln x-x-xy\ge0$，其中 $x\ge1,y\ge0$。
+\end{peiproblem}
+\begin{lecturesolution}
+固定 $x$，左端关于 $y$ 严格凸，导数为 $e^y-x$。在 $y=\ln x\ge0$ 取最小值零，且仅此处取等。若按 OCR 字面把 $e^y$ 改为 $e^x$，取 $x=1,y=3$ 时左端为 $e-4<0$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.3.37}
+用费马原理推出两种均匀介质之间的折射定律。设传播速率为 $v_1,v_2>0$，两端点距平界面分别为 $a,b>0$，其投影相距 $\ell$。
+\end{peiproblem}
+\begin{lecturesolution}
+若折射点偏离两投影的连线，垂直投影到该连线可同时缩短两段，故最短时间的折射点在该线上。以从第一投影向第二投影的坐标 $x$ 表示折射点，时间为
+\[
+ T(x)=\frac{\sqrt{a^2+x^2}}{v_1}
+      +\frac{\sqrt{b^2+(\ell-x)^2}}{v_2}.
+\]
+它严格凸且在无穷远趋于无穷；$\ell>0$ 时 $T'(0)<0<T'(\ell)$，唯一最小点在 $(0,\ell)$。在该点 $T'=0$，由直角三角形得到
+$\sin\alpha/v_1=\sin\beta/v_2$，其中角度相对于界面法线测量。$\ell=0$ 时两角均为零，该式仍成立。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习 1（算术平均与几何平均）}
+用 Lagrange 乘数法证明非负数的几何平均不超过其算术平均。
+\end{peiproblem}
+\begin{lecturesolution}
+固定和 $s>0$。乘积在闭单纯形上达到最大，边界为零，而各数均等时乘积为正，因此最大点在内部。极大化乘积的对数给出 $1/x_i=\lambda$ 对每个 $i$ 成立，故 $x_i=s/n$，即所求。和为零时各数均零，等号也成立。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习 2（单位乘积与平均值）}
+证明 $\prod_i u_i=1$ 且 $u_i\ge0$ 时 $\sum_i u_i\ge n$，并说明它与算术平均不等式等价。
+\end{peiproblem}
+\begin{lecturesolution}
+由几何平均为 $1$ 直接得到该结论，等号仅当 $u_i=1$。反之，对正数 $x_i$，以它们的几何平均 $G$ 归一化，即取 $u_i=x_i/G$，得到 $\sum x_i\ge nG$。有零因子时 $G=0$，不等式直接成立。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（单项式水平曲面）}
+设 $S=\{(x,y,z):xy^2z^3=1\}$。证明它是正则曲面，给出 $(1,1,1)$ 附近的参数式，判断连通性与紧性，并求最近于原点的点集。
+\end{peiproblem}
+\begin{lecturesolution}
+在 $S$ 上 $x,y,z$ 均非零，方程左侧对 $x$ 的偏导 $y^2z^3$ 非零，可用 $(y^{-2}z^{-3},y,z)$ 参数化。参数域为 $y,z\ne0$，与 $S$ 双向连续对应，故恰有四个连通分支。曲面闭而无界（如固定 $z=1$ 令 $y\downarrow0$），故不紧。
+
+令 $U=x^2,V=y^2,W=z^2$，则 $UV^2W^3=1$。对 $U,V/2,V/2,W/3,W/3,W/3$ 用等权平均不等式，知平方距离在 $U:V:W=1:2:3$ 时且仅此时最小。由约束得 $U=(2^2 3^3)^{-1/6}$，$V=2U,W=3U$。故最近点为 $(\varepsilon\sqrt U,\eta\sqrt{2U},\varepsilon\sqrt{3U})$，其中 $\varepsilon,\eta=\pm1$ 独立。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（实对称矩阵的 Rayleigh 商）}
+证明实对称矩阵 $A$ 的二次型 $X^\mathsf{T}AX$ 在单位球面的最大值为最大特征值。
+\end{peiproblem}
+\begin{lecturesolution}
+用正交特征基表示 $X$，得 $X^\mathsf{T}AX=\sum_i\lambda_i c_i^2$，其中 $\sum_i c_i^2=1$。此凸组合不超过最大特征值，并可在该特征值的单位特征向量上取得。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（曲面上最远点对）}
+设 $S$ 为紧正则曲面，$P_1,P_2$ 是相距最远的两个不同点。证明两点处的切平面互相平行，且垂直于 $P_1P_2$。
+\end{peiproblem}
+\begin{lecturesolution}
+固定 $P_2$，平方距离在 $P_1$ 对任一切向量 $v_1$ 的导数为 $2(P_1-P_2)\cdot v_1=0$，因为 $P_1$ 是曲面上的极大点。固定 $P_1$ 对 $P_2$ 同理。故两切平面的法向均平行于非零向量 $P_1-P_2$。
+\end{lecturesolution}
+
+
+\begin{peiproblem}{正文留题（直线限制的极值）}
+证明 $f(x,y)=(y-x^2)(y-2x^2)$ 在过原点的每条直线的限制上都在原点有严格局部极小值，但作为二元函数在原点无极值。
+\end{peiproblem}
+\begin{lecturesolution}
+在直线 $(x,y)=(at,bt)$ 上，$f=t^2(b-a^2t)(b-2a^2t)$。若 $b\ne0$，两括号在小 $|t|$ 时同号；若 $b=0$，则 $a\ne0$，$f=2a^4t^4$。故每条直线中除原点外充分近的点函数值都为正。但沿 $y=3x^2/2$，有 $f=-x^4/4<0$。结合沿直线的正值知道原点既非极小也非极大。
+\end{lecturesolution}
+
+\lecturesection{6.4 隐函数存在定理及函数相关}
+
+\begin{peiproblem}{6.4.1}
+证明 $(x,y)\mapsto((e^x+1)\sin y,(e^x-1)\cos y)$ 在每个 $x>0$ 的点附近有 $C^1$ 反函数。
+\end{peiproblem}
+\begin{lecturesolution}
+Jacobi 行列式为
+$-e^x[(e^x-1)\sin^2 y+(e^x+1)\cos^2 y]$。当 $x>0$ 时括号严格为正，因此由反函数定理即得结论。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.2}
+设 $F=uy+vx+w+x^2$、$G=uvw+x+y+1$。在 $(u,v,w,x,y)=(2,1,0,-1,0)$ 附近证明 $F=G=0$ 可解出唯一的局部函数 $(x,y)$，并求它们对 $(u,v,w)$ 的 Jacobi 矩阵。
+\end{peiproblem}
+\begin{lecturesolution}
+在给定点两式均为零，且对 $(x,y)$ 的 Jacobi 矩阵为 $\left(\begin{smallmatrix}-1&2\\1&1\end{smallmatrix}\right)$，行列式为 $-3$。故由隐函数定理存在唯一近点分支。对恒等式全微分，得 $-\dd x+2\dd y=\dd v-\dd w$、$\dd x+\dd y=-2\dd w$。解得
+\[
+ \frac{\partial(x,y)}{\partial(u,v,w)}
+ =\begin{pmatrix}0&-1/3&-1\\0&1/3&-1\end{pmatrix}.
+\]
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.3}
+设 $(f,g)$ 在开集 $G\subseteq\R^2$ 上为 $C^1$，Jacobi 行列式处处非零。证明任意紧集 $D\subset G$ 内的共同零点至多有限。
+\end{peiproblem}
+\begin{lecturesolution}
+若零点无穷多，取互异零点序列，在紧集内有收敛子列。由连续性极限也是零点，但由反函数定理该点有一个邻域，在该邻域 $(f,g)$ 单射，因而只有一个零点，矛盾。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.4}
+给定 $F(x,y,z)=G(x,y,z)=0$ 及一点 $P$。说明使方程在 $P$ 附近定义正则交线的充分条件，求切向，给出切线平行 $z$ 轴的判据，并写出原偏导表示的弧长公式及适用条件。
+\end{peiproblem}
+\begin{lecturesolution}
+设 $F,G\in C^1$，两者在 $P$ 为零且 $N=\nabla F\times\nabla G\ne0$。某个 $2\times2$ 子式非零，按隐函数定理以剩余坐标作参数，得到正则局部交线。因切向与两梯度正交，故平行于 $N$。切线平行 $z$ 轴恰当 $N_x=N_y=0,N_z\ne0$；等价地 $F_z=G_z=0$ 且 $\partial(F,G)/\partial(x,y)\ne0$。
+
+若一段交线能表示为 $x=x(z),y=y(z)$，由切向的第三分量为 $1$，知参数速度为 $N/N_z$，故弧长为
+\[
+ \int_{\min(z_0,z_1)}^{\max(z_0,z_1)}
+     \frac{|\nabla F\times\nabla G|}{|F_xG_y-F_yG_x|}\,\dd z .
+\]
+要求该段由同一 $C^1$ 分支覆盖且 $N_z$ 在该段非零。若非零分量改变，可按别的坐标分段积分。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.5}
+设 $F\in C^2$，$F(P)=0$，$F_x(P)=0$、$F_y(P)>0$、$F_{xx}(P)<0$。证明其局部隐函数 $y=y(x)$ 在 $x_0$ 有严格局部极小。
+\end{peiproblem}
+\begin{lecturesolution}
+由隐函数定理可解出 $C^2$ 的 $y$。一次微分得 $y'(x_0)=0$。二次微分时含 $y'$ 的项消失，于是
+\[
+ y''(x_0)=-\frac{F_{xx}(P)}{F_y(P)}>0.
+\]
+二阶充分条件给出严格极小。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.6}
+设 $\varphi$ 在闭矩形 $|x-x_0|,|y-y_0|\le\Delta$ 连续，且对 $y$ 的偏导存在并满足 $|\varphi_y|\le\lambda<1$，$|\varphi|<(1-\lambda)\Delta$。证明迭代 $y_{n+1}(x)=y_0+\varphi(x,y_n(x))$ 自常值 $y_0$ 出发，一致趋于其中唯一的连续解。
+\end{peiproblem}
+\begin{lecturesolution}
+该映射把 $[y_0-\Delta,y_0+\Delta]$ 映入自身。对固定 $x$，中值定理给出压缩常数 $\lambda$，故相邻两次迭代的差不超过 $\lambda^n(1-\lambda)\Delta$，与 $x$ 无关。于是序列一致 Cauchy；因各次迭代连续，极限连续且由取极限满足方程。任意两个解的逐点差不超过自身乘 $\lambda$，故在该矩形内唯一。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.7}
+设 $X$ 为非空完备度量空间，$f:X\to X$ 连续，$d(f^n(x),f^n(y))\le a_nd(x,y)$，其中 $a_n>0,\ \sum_{n\ge1}a_n<\infty$。证明 $f$ 有唯一不动点。
+\end{peiproblem}
+\begin{lecturesolution}
+固定 $x\in X$。相邻迭代满足 $d(f^{n+1}(x),f^n(x))\le a_n d(f(x),x)$。相加并用级数收敛，知迭代是 Cauchy 列，故收敛于 $\xi$，连续性给出 $f(\xi)=\xi$。若两点不动，则其距离不超过该距离乘任意 $a_n$，因 $a_n\to0$，两点相同。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.8}
+设 $f$ 连续，$\varphi$ 在 $(c,d)$ 连续非减。说明 $\varphi(y)=f(x)$ 在给定的 $x$ 区间定义唯一 $y$ 的条件，并讨论 $\sin y+\sinh y=x$ 与 $e^{-y}=-\sin^2x$。
+\end{peiproblem}
+\begin{lecturesolution}
+对每个 $x$，必要且充分的是 $f(x)$ 落在 $\varphi$ 的值域内且该值的水平集只有一点。特别地，若 $\varphi$ 严格递增，只需值域包含，且 $y=\varphi^{-1}\circ f$ 连续。第一例的左端导数为 $\cos y+\cosh y>0$，且在两端趋于 $\pm\infty$，故每个实 $x$ 都有唯一实解。第二例左端恒正，右端非正，故无实解。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.9}
+设 $\varphi(0)=0$ 且 $\varphi\in C^1(-a,a)$、$|\varphi'|\le k<1$。证明 $x=y+\varphi(y)$ 在零点附近有唯一可微的反函数 $y(x)$，且 $y(0)=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+$H(y)=y+\varphi(y)$ 满足 $H(0)=0,\ H'\ge1-k>0$。故 $H$ 在整个定义区间严格递增，且零点附近由反函数定理有 $C^1$ 逆函数，取值在 $(-a,a)$ 内也无第二解。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.10}
+方程 $xy+z\ln y+e^{x^2}=1$ 在 $(0,1,1)$ 附近能否分别解出 $x,y,z$ 作为另两变量的函数？
+\end{peiproblem}
+\begin{lecturesolution}
+令 $F=xy+z\ln y+e^{x^2}-1$。在给定点 $F_x=F_y=1$，因此可分别解出 $x=x(y,z)$ 和 $y=y(x,z)$。若固定 $(x,y)=(0,1)$，则任意邻近 $1$ 的 $z$ 都满足方程，故不能唯一解出 $z=z(x,y)$。若 OCR 的指数 $xx$ 原为 $xz$，则 $F_x=2,F_y=1$，同样得到上述判断。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.11}
+设 $k\ne0$，$\varphi$ 可微、以 $\omega>0$ 为周期，且 $|\varphi'|<|k|$。证明 $x=ky+\varphi(y)$ 唯一确定 $y=x/k+\psi(x)$，其中 $|k|\omega$ 是 $\psi$ 的周期。
+\end{peiproblem}
+\begin{lecturesolution}
+因为 $k+\varphi'(y)$ 始终与 $k$ 同号，且 $\varphi$ 由连续周期性有界，$H(y)=ky+\varphi(y)$ 严格单调并满射 $\R$。又 $H(y+\omega)=H(y)+k\omega$，故逆函数满足 $y(x+k\omega)=y(x)+\omega$。减去 $(x+k\omega)/k$，得 $\psi$ 以 $k\omega$ 为平移周期，因此 $|k|\omega$ 也是周期。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.12}
+设 $F:\R^n\times\R^m\to\R^m$ 为 $C^1$，$D_yF$ 在所考察的零点可逆，$y=y(x)$ 为局部隐函数。求 $Dy$；在 $n=m$ 时求其行列式。
+\end{peiproblem}
+\begin{lecturesolution}
+由链式法则 $D_xF+D_yF\,Dy=0$，故 $Dy=-(D_yF)^{-1}D_xF$，其中 $F$ 的导数在 $(x,y(x))$ 取值。若 $n=m$，取行列式得 $\det Dy=(-1)^n\det(D_xF)/\det(D_yF)$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.13}
+设 $n\ge2$。对 $\R^n$ 的球坐标 $x_j=r(\prod_{i<j}\sin\theta_i)\cos\theta_j$（$j<n$），$x_n=r\prod_{i<n}\sin\theta_i$，证明 $x_j^2+\cdots+x_n^2=r^2\prod_{i<j}\sin^2\theta_i$，并求按 $(r,\theta_1,\ldots,\theta_{n-1})$ 排列的 Jacobi 行列式。
+\end{peiproblem}
+\begin{lecturesolution}
+平方和从末项倒推，每次使用 $\sin^2 t+\cos^2 t=1$。当 $n\ge3$，用余下角的单位球坐标 $Y\in\R^{n-1}$ 表示整个映射：
+\[
+ X=r(\cos\theta_1,\sin\theta_1\,Y).
+\]
+导数矩阵的前两列在向量 $(1,0),(0,Y)$ 下的系数行列式为 $r$。其余列的首分量均为零，末 $n-1$ 个分量为 $r\sin\theta_1$ 乘上 $Y$ 的相应角导数。因此
+\[
+ J_n(r,\theta_1,\ldots)=r(r\sin\theta_1)^{n-2}J_{n-1}(1,\theta_2,\ldots).
+\]
+二维极坐标的行列式为 $r$，归纳得
+\[
+ J=r^{n-1}\prod_{i=1}^{n-2}(\sin\theta_i)^{n-1-i}.
+\]
+此式也说明在球坐标的极点和零半径处不能用反函数定理。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.14}
+设 $\varphi\in C^2$ 且二次齐次。证明 $D^2\varphi(X)X=\nabla\varphi(X)$；若 Hessian 在所考察点可逆，以 $U=\nabla\varphi(X)$ 为局部坐标，证明 $\psi(U)=\varphi(X(U))$ 满足 $\nabla_U\psi=X$。说明二维情形与高维推广。
+\end{peiproblem}
+\begin{lecturesolution}
+对 $\varphi(tX)=t^2\varphi(X)$ 在 $t=1$ 求导，得 $X\cdot\nabla\varphi=2\varphi$。对 $X$ 再求梯度即 $D^2\varphi(X)X=\nabla\varphi(X)$，逐分量写出就是二维的两条偏导恒等式。若 Hessian $H$ 可逆，梯度映射可局部反解，且 $DX(U)=H^{-1}$。由链式法则及对称性，$\nabla_U\psi=(H^{-1})^\mathsf{T}\nabla_X\varphi=X$。论证在任意有限维成立。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.15}
+设 $Q=ax^2+2bxy+cy^2+2dx+2ey+f$，且
+$\Delta=\det\left(\begin{smallmatrix}a&b&d\\b&c&e\\d&e&f\end{smallmatrix}\right)\ne0$。在 $Q=0$ 能局部解为 $y=y(x)$ 且 $Q_y\ne0$ 的弧段，证明 $\dd^3[(y'')^{-2/3}]/\dd x^3=0$。
+\end{peiproblem}
+\begin{lecturesolution}
+置 $A=ax+by+d,\ B=bx+cy+e$。由隐式求导，
+$y'=-A/B,\ y''=-(aB^2-2bAB+cA^2)/B^3$。直接展开有
+\[
+ aB^2-2bAB+cA^2=(ac-b^2)Q-\Delta .
+\]
+故在曲线上 $y''=\Delta/B^3\ne0$。以实立方根理解该分数幂，$(y'')^{-2/3}=B^2/|\Delta|^{2/3}$。而在 $Q=0$ 时
+\[
+ B^2=(b^2-ac)x^2+2(be-cd)x+e^2-cf .
+\]
+所得为二次或更低次多项式，其三阶导数为零。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.16}
+设 $e^{u/x}\cos(v/y)=x/\sqrt2$、$e^{u/x}\sin(v/y)=y/\sqrt2$。核对 OCR 所给点 $(x,y,u,v)=(1,1,0,0)$，并在对应的主值分支上求一、二阶全微分。
+\end{peiproblem}
+\begin{lecturesolution}
+原给点不在方程组的解集上。固定 $x=y=1$，平方和给出 $u=0$，再由正余弦得主值 $v=\pi/4$。在该点附近 $x,y>0$，局部解为
+\[
+ u=\frac{x}{2}\ln\frac{x^2+y^2}{2},\qquad v=y\arctan(y/x).
+\]
+令 $h=x-1,k=y-1$，二阶展开为
+\[
+ \begin{aligned}
+ u&=(h+k)/2+h^2/2+o(h^2+k^2),\\
+ v&=\pi/4-h/2+(\pi/4+1/2)k+(h-k)^2/4+o(h^2+k^2).
+ \end{aligned}
+\]
+因而 $\dd u=(\dd x+\dd y)/2$、$\dd^2u=(\dd x)^2$，以及
+\[
+ \dd v=-\tfrac12\dd x+(\pi/4+\tfrac12)\dd y,\qquad
+ \dd^2v=\tfrac12(\dd x-\dd y)^2.
+\]
+若要使基点的角变量为零，可改用 $\widetilde v=v-\pi y/4$，这时只须从 $\dd v$ 减去 $\pi\dd y/4$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.17}
+设 $u=f(x,y,z)$，且 $g(x,y,z)=h(x,y,z)=0$ 局部定义 $y(x),z(x)$。假定有关函数为 $C^1$，$J=\partial(g,h)/\partial(y,z)\ne0$。求 $\dd u/\dd x$。
+\end{peiproblem}
+\begin{lecturesolution}
+对两约束求导，得到以 $y',z'$ 为未知量、系数矩阵为 $D_{(y,z)}(g,h)$ 的线性方程组，右端为 $-(g_x,h_x)^\mathsf{T}$。用 Cramer 法则得
+\[
+ y'=\frac{\partial(g,h)/\partial(z,x)}{J},\qquad
+ z'=\frac{\partial(g,h)/\partial(x,y)}{J}.
+\]
+因而 $\dd u/\dd x=f_x+f_y y'+f_z z'$，各偏导在隐函数所在点取值。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.18}
+设闭区域 $D\subset\R^2$ 有分段正则光滑的闭曲线边界。变换 $T$ 在 $D$ 的开邻域为 $C^1$，在 $D$ 上单射且 Jacobi 行列式非零。证明 $T(D)$ 为相应闭区域，其边界为 $T(\partial D)$ 且仍分段正则光滑。
+\end{peiproblem}
+\begin{lecturesolution}
+由紧性和单射性，$T:D\to T(D)$ 是同胚，$T(D)$ 紧。反函数定理表明每个内点的像仍为内点。若 $p\in\partial D$，取 $p$ 的小邻域 $U$，使 $T$ 在其中可逆。紧集 $D\setminus U$ 的像不含 $T(p)$，故在 $T(p)$ 的充分小邻域内，来自 $D$ 的像只能由 $U$ 中点产生。取 $U$ 中的外部点趋于 $p$，其像在 $T(D)$ 外并趋向 $T(p)$，故 $T(p)$ 为边界点。于是边界恰为 $T(\partial D)$。作用于每条正则边界弧，链式法则给出速度 $DT(\gamma)\gamma'$，因 $DT$ 可逆而保持非零，闭合端点关系由连续性保持。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.19}
+设实函数 $f_i\in C[a,b]$，$a<b$。证明它们线性无关当且仅当 Gram 行列式 $\det(\int_a^b f_i f_j)\ne0$。
+\end{peiproblem}
+\begin{lecturesolution}
+记 $G_{ij}=\int_a^b f_i f_j$。任意向量 $c$ 满足 $c^\mathsf{T}Gc=\int_a^b(\sum_i c_i f_i)^2$。若函数线性相关，则非零的关系系数向量在 $G$ 的核中。反之若 $Gc=0$ 且 $c\ne0$，上式积分为零，由连续非负性，$\sum_i c_i f_i$ 处处为零，故函数线性相关。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.20}
+证明线性相关的 $n$ 个一元函数的 Wronski 行列式恒为零，假定所需导数均存在。
+\end{peiproblem}
+\begin{lecturesolution}
+线性相关给出不全为零的常系数 $c_i$ 使 $\sum_i c_i\varphi_i=0$。这条关系对 $x$ 从零阶求到 $n-1$ 阶，得到 Wronski 矩阵乘向量 $c$ 恒为零，故行列式恒为零。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.21}
+证明 $x=r\cos\theta\cos\varphi,\ y=r\cos\theta\sin\varphi,\ z=r\sin\theta$ 在正则球坐标区内函数独立。
+\end{peiproblem}
+\begin{lecturesolution}
+三列偏导两两正交，长度依次为 $1,r,r|\cos\theta|$，故 Jacobi 行列式的绝对值为 $r^2|\cos\theta|$。当 $r>0,\cos\theta\ne0$ 时它非零，三函数在该点附近可以作为独立坐标。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.22}
+讨论两组函数是否函数相关。
+\begin{parts}
+\item $(x-y)/(x-z),\ (y-z)/(y-x),\ (z-x)/(z-y)$。
+\item $x/(1-x-y-z),\ y/(1-x-y-z),\ z/(1-x-y-z)$。
+\end{parts}
+\end{peiproblem}
+\begin{lecturesolution}
+第一组在定义域内的乘积恒等于 $-1$，故函数相关。这也直接否定原提示中的非零 Jacobi 行列式。第二组记为 $(u,v,w)$，由 $1+u+v+w=1/(1-x-y-z)$，可反解
+$(x,y,z)=(u,v,w)/(1+u+v+w)$。正、反变换在各自定义域均光滑，因此第二组为独立坐标。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.23}
+设 $W=(u,v):\R^2\to\R^2$ 可微，且存在 $C>0$ 使 $|W(P)-W(Q)|\ge C|P-Q|$ 对任意两点成立。证明 $DW(P)$ 处处可逆。
+\end{peiproblem}
+\begin{lecturesolution}
+固定 $P$ 和向量 $h$，将不等式用于 $P$ 与 $P+th$，除以 $|t|$ 并令 $t\to0$，得 $|DW(P)h|\ge C|h|$。故线性映射的核为零，方阵必可逆。不能把有限增量等同于某个固定点的全微分。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.24}
+设 $(u,v)$ 是 $(x,y,z)$ 的 $C^1$ 函数，而 $(x,y,z)$ 是 $(s,t)$ 的 $C^1$ 函数。证明
+\[
+ \frac{\partial(u,v)}{\partial(s,t)}=
+ \frac{\partial(u,v)}{\partial(x,y)}\frac{\partial(x,y)}{\partial(s,t)}
+ +\frac{\partial(u,v)}{\partial(y,z)}\frac{\partial(y,z)}{\partial(s,t)}
+ +\frac{\partial(u,v)}{\partial(z,x)}\frac{\partial(z,x)}{\partial(s,t)} .
+\]
+\end{peiproblem}
+\begin{lecturesolution}
+链式法则给出 $D_{(s,t)}(u,v)=D_{(x,y,z)}(u,v)D_{(s,t)}(x,y,z)$。对 $2\times3$ 与 $3\times2$ 的矩阵乘积用 Cauchy--Binet 公式，行列式是按 $\{x,y\},\{y,z\},\{x,z\}$ 所选二阶子式的乘积之和。将最后一项两子式中的 $(x,z)$ 同时反序，两个负号相消，得到题中排列。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.4.25}
+证明 $x^2y^3+(|x|+1)y-5=0$ 对每个 $x\in\R$ 确定唯一的 $y=f(x)$，求其极值。
+\end{peiproblem}
+\begin{lecturesolution}
+对固定 $x$，左端关于 $y$ 严格递增，导数为 $3x^2y^2+|x|+1>0$，且在 $y=0$ 为负、$y\to+\infty$ 时趋正无穷，故唯一根为正。根仅依赖于 $|x|$。对于任意 $t_2>t_1\ge0$，把 $f(t_1)>0$ 代入参数为 $t_2$ 的式子，左端严格增大，因此 $f(t_2)<f(t_1)$。故唯一极大与全局最大为 $f(0)=5$。又 $0<f(x)\le5/(1+|x|)$，故下确界为零，不取得，也没有局部极小。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（全轴上的隐函数）}
+证明 $2-\sin x+y^3e^{-y}=0$ 对每个实数 $x$ 有唯一实根 $y=y(x)$，且 $y$ 为 $C^1$。
+\end{peiproblem}
+\begin{lecturesolution}
+$2-\sin x$ 恒为正，故根只能在 $y<0$。$y^3e^{-y}$ 在 $(-\infty,0)$ 严格递增，从 $-\infty$ 到 $0$，因其导数为 $y^2(3-y)e^{-y}>0$。故根唯一且在每点满足隐函数定理的非退化条件；唯一性将各局部分支拼接为全轴上的 $C^1$ 函数。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（含积分的隐方程）}
+设 $f\in C^1$，$f(0,1)=0$，$f_y(0,1)\ne0$。证明 $f(x,\int_0^t\sin s\dd s)=0$ 在 $(x,t)=(0,\pi/2)$ 附近唯一确定 $t=\varphi(x)$，求 $\varphi'(0)$。
+\end{peiproblem}
+\begin{lecturesolution}
+令 $F(x,t)=f(x,1-\cos t)$。在基点 $F_t=f_y(0,1)\ne0$，故由隐函数定理，$\varphi'(0)=-f_x(0,1)/f_y(0,1)$。OCR 中若只要求 $f_x(0,1)\ne0$，原结论不成立，例如 $f(x,y)=x$。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（隐函数的二阶展开）}
+证明 $x+y^2/2+z/2+\sin z=0$ 在原点附近定义唯一的 $z=z(x,y)$，并求其二阶 Peano 展开。
+\end{peiproblem}
+\begin{lecturesolution}
+左端对 $z$ 的偏导在原点为 $3/2$，故由隐函数定理有唯一光滑分支。它满足 $z=O(\rho)$，其中 $\rho=\sqrt{x^2+y^2}$。代入 $\sin z=z+O(z^3)$，得 $z=-2x/3-y^2/3+O(\rho^3)$。
+\end{lecturesolution}
+
+\lecturesection{6.5 方向导数与梯度}
+
+\begin{peiproblem}{6.5.1}
+求 $f(x,y)=\ln(x^2+y^2)$ 在 $P\ne0$ 沿其等位线两单位法向的方向导数。
+\end{peiproblem}
+\begin{lecturesolution}
+等位线是半径 $r=|P|$ 的圆。$\nabla f(P)=2P/r^2$，故沿外单位法向 $P/r$ 的导数为 $2/r$，沿内单位法向为 $-2/r$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.5.2}
+设 $f(x,y)=1-x^2/a^2-y^2/b^2$，$a,b>0$。求它在 $P=(a/\sqrt2,b/\sqrt2)$ 沿椭圆 $f=0$ 的内单位法向的方向导数。
+\end{peiproblem}
+\begin{lecturesolution}
+$\nabla f(P)=-\sqrt2(1/a,1/b)$，指向 $f>0$ 的内部，故内单位法向为 $\nabla f/|\nabla f|$。方向导数为 $|\nabla f(P)|=\sqrt{2(a^2+b^2)}/(ab)>0$。外单位法向才给相反的负值。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.5.3}
+设 $f$ 二次可微，单位方向 $\ell=(\cos\alpha,\cos\beta,\cos\gamma)$。求二阶方向导数。
+\end{peiproblem}
+\begin{lecturesolution}
+将 $t\mapsto f(P+t\ell)$ 连续求导两次，得 $D_\ell^2 f(P)=\ell^\mathsf{T}D^2f(P)\ell$。亦即 $\sum_i f_{ii}\ell_i^2+2\sum_{i<j}f_{ij}\ell_i\ell_j$，偏导均在 $P$ 取值。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.5.4}
+设 $f$ 二次可微，$\ell_1,\ell_2,\ell_3$ 组成正交单位基。证明 $\sum_i(D_{\ell_i}f)^2=|\nabla f|^2$ 及 $\sum_i D_{\ell_i}^2 f=\Delta f$。
+\end{peiproblem}
+\begin{lecturesolution}
+因为 $D_{\ell_i}f=\nabla f\cdot\ell_i$，平方和就是梯度在正交单位基下的范数平方。令 $Q$ 为以 $\ell_i$ 作列的正交矩阵，则二阶和为 $\operatorname{tr}(Q^\mathsf{T}D^2f Q)=\operatorname{tr}(D^2f)$，即 $\Delta f$。
+\end{lecturesolution}
+
+\begin{peiproblem}{6.5.5}
+求 $f=x+y+z$ 在单位球面点 $P$ 沿外单位法向的导数，并求其最大值、最小值和零值点集。
+\end{peiproblem}
+\begin{lecturesolution}
+外单位法向为 $P$，故导数为 $(1,1,1)\cdot P$。由 Cauchy--Schwarz，最大值 $\sqrt3$、最小值 $-\sqrt3$ 分别在 $P=\pm(1,1,1)/\sqrt3$ 取得。零值点集是球面与平面 $x+y+z=0$ 的交圆。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文练习（方向导数存在与连续性）}
+设 $f(x,y)=x^2y/(x^4+y^2)$ 当 $(x,y)\ne(0,0)$，且 $f(0,0)=0$。讨论原点处各方向导数与连续性。
+\end{peiproblem}
+\begin{lecturesolution}
+沿单位方向 $(a,b)$，若 $b=0$，函数在线上恒为零。若 $b\ne0$，差商为 $a^2b/(t^2a^4+b^2)$，当 $t\to0$ 时趋于 $a^2/b$。因此所有方向导数都存在。但沿 $y=x^2$（$x\ne0$）函数恒为 $1/2$，故在原点不连续。
+\end{lecturesolution}
+
+\begin{peiproblem}{正文留题（单侧方向导数与可微性）}
+设 $f(x,y)=xy/\sqrt{x^2+y^2}$ 当 $(x,y)\ne(0,0)$，且原点取零。核对原点处沿各单位方向的单侧、双侧方向导数，并判断可微性。
+\end{peiproblem}
+\begin{lecturesolution}
+沿单位方向 $(a,b)$，$f(ta,tb)=|t|ab$。所以右差商极限为 $ab$，左差商极限为 $-ab$。按正文给出的双侧定义，方向导数仅当 $ab=0$ 时存在；若改用单侧定义，则所有方向都有导数。沿两轴的偏导均为零，但沿 $(a,b)=(1,1)/\sqrt2$ 有 $f(ta,tb)/|t|=1/2$，故 $f$ 在原点不可微。
+\end{lecturesolution}

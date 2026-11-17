@@ -2,7 +2,7 @@
 
 据裴礼文著《数学分析中的典型问题与方法》第 3 版（高等教育出版社，2021 年）整理。题面沿用原书编号，各小问保留在原大题内，题面后紧接完整解析。版式采用仓库的 ElegantBook 4.7、讲义的青色题框、解析样式及共用封面。
 
-- [LaTeX 主文件](main.tex) · [第 1 章](ch01.tex) · [第 2 章](ch02.tex) · [第 3 章](ch03.tex) · [第 4 章](ch04.tex) · [第 5 章](ch05.tex) · [题解 PDF](solutions.pdf)
+- [LaTeX 主文件](main.tex) · [第 1 章](ch01.tex) · [第 2 章](ch02.tex) · [第 3 章](ch03.tex) · [第 4 章](ch04.tex) · [第 5 章](ch05.tex) · [第 6 章](ch06.tex) · [题解 PDF](solutions.pdf)
 - [录入进度与 OCR 定位](PROGRESS.md) · [题面与解析勘误](ERRATA.md)
 
 在仓库根目录运行：
