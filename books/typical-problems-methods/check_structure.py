@@ -89,7 +89,8 @@ chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
 for section, count, filename in (("6.2", 24, "scan-audit-ch06-02.csv"),
                                   ("6.3", 37, "scan-audit-ch06-03.csv"),
-                                  ("6.4", 25, "scan-audit-ch06-04.csv")):
+                                  ("6.4", 25, "scan-audit-ch06-04.csv"),
+                                  ("6.5", 5, "scan-audit-ch06-05.csv")):
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
         scan_rows = list(csv.DictReader(stream))
     if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
@@ -103,6 +104,13 @@ for section, count, filename in (("6.2", 24, "scan-audit-ch06-02.csv"),
     if any(int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20 for row in scan_rows):
         errors.append(f"section {section} printed/PDF page offset is inconsistent")
     reviewed_scan_entries += len(scan_rows)
+with (ROOT / "scan-audit-ch06-05-body.csv").open(encoding="utf-8", newline="") as stream:
+    body_rows = list(csv.DictReader(stream))
+for row in body_rows:
+    marker = "\\begin{peiproblem}{" + row["题号"] + "}\n\\peisourcepage{" + row["原书题头页"] + "}{" + row["整本PDF题头页"] + "}"
+    if marker not in chapter_six or int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20:
+        errors.append("section 6.5 body crosswalk mismatch: " + row["题号"])
+report["reviewed_body_scan_entries"] = len(body_rows)
 report.update({"reviewed_scan_entries": reviewed_scan_entries, "totals": dict(totals), "sections": len(seen_sections), "errors": errors,
                "status": "passed" if not errors else "failed"})
 output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"

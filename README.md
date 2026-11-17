@@ -1,6 +1,6 @@
 # 三千弱水 · 数学分析
 
-[当前推进与下一断点](docs/CONTINUE.md) · [全仓库项目目录](docs/CATALOG.md) · [整理说明](docs/repository-organization.md)
+[本批32题逐题质检与下一断点](docs/CONTINUE.md) · [全仓库项目目录](docs/CATALOG.md) · [整理说明](docs/repository-organization.md)
 
 ## 习题集与讲义
 
@@ -26,3 +26,4 @@
 | 成品下载 | [按教材、微积分专题与竞赛查找 PDF／ZIP](resources/) |
 
 [跨仓库迁移与来源](docs/migration-2026-11-16.md) · [全部 GitHub 仓库](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+
