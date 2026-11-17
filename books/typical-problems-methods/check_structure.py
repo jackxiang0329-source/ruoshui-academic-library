@@ -85,22 +85,24 @@ if declared["numbered"] + declared["body"] != declared["total"]:
     errors.append("declared inventory total is not the sum of its parts")
 if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
-with (ROOT / "scan-audit-ch06-02.csv").open(encoding="utf-8", newline="") as stream:
-    scan_rows = list(csv.DictReader(stream))
-scan_ids = [row["题号"] for row in scan_rows]
-if scan_ids != [f"6.2.{n}" for n in range(1, 25)]:
-    errors.append("section 6.2 scan crosswalk must cover exactly problems 1–24 in order")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
-scan_markers = re.findall(
-    r"\\begin\{peiproblem\}\{(6\.2\.\d+)\}\s*\\peisourcepage\{(\d+)\}\{(\d+)\}",
-    chapter_six,
-)
-crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in scan_rows]
-if scan_markers != crosswalk:
-    errors.append("section 6.2 TeX source-page markers differ from the scan crosswalk")
-if any(int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20 for row in scan_rows):
-    errors.append("section 6.2 printed/PDF page offset is inconsistent")
-report.update({"reviewed_scan_entries": len(scan_rows), "totals": dict(totals), "sections": len(seen_sections), "errors": errors,
+reviewed_scan_entries = 0
+for section, count, filename in (("6.2", 24, "scan-audit-ch06-02.csv"),
+                                  ("6.3", 37, "scan-audit-ch06-03.csv")):
+    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+        scan_rows = list(csv.DictReader(stream))
+    if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
+        errors.append(f"section {section} scan crosswalk must cover exactly problems 1–{count} in order")
+    scan_markers = re.findall(
+        r"\\begin\{peiproblem\}\{(" + re.escape(section) +
+        r"\.\d+)\}\s*\\peisourcepage\{(\d+)\}\{(\d+)\}", chapter_six)
+    crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in scan_rows]
+    if scan_markers != crosswalk:
+        errors.append(f"section {section} TeX source-page markers differ from the scan crosswalk")
+    if any(int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20 for row in scan_rows):
+        errors.append(f"section {section} printed/PDF page offset is inconsistent")
+    reviewed_scan_entries += len(scan_rows)
+report.update({"reviewed_scan_entries": reviewed_scan_entries, "totals": dict(totals), "sections": len(seen_sections), "errors": errors,
                "status": "passed" if not errors else "failed"})
 output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
 if len(sys.argv) > 1:
