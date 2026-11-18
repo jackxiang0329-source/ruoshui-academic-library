@@ -118,7 +118,7 @@ s\int_1^{N+1}\lfloor x\rfloor x^{-s-1}\,\dd x
 S_n=\frac1{n\ln n}-\frac1{n(\ln n)^2}
 +O\!\left(\frac1{n(\ln n)^3}\right).
 \]
-因此 \(n(\ln n)^2[S_n-1/(n\ln n)]\to-1\)，而题给余项要求此极限为 \(0\)。
+因此 \(n(\ln n)^2[S_n-1/(n\ln n)]\to-1\)，故首项后的全部误差不能写成 \(o(1/[n(\ln n)^2])\)。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{659}{322}{329}
@@ -225,6 +225,8 @@ S_n=\frac1{n\ln n}-\frac1{n(\ln n)^2}
 \end{essencescanproblem}
 \begin{lecturesolution}
 由连续性及 \(f(x)=x\cdot[f(x)/x]\to0\)，有 \(f(0)=0\)，进而 \(f'(0)=0\)。记 \(M=\max_{[-1,1]}|f''|\)。泰勒公式给出 \(|f(1/n)|\le M/(2n^2)\)，故绝对收敛。
+
+二阶可导性只需在零点有保证。若在零点有二阶 Peano 展开，由 \(f(0)=f'(0)=0\) 即有 \(f(x)=f''(0)x^2/2+o(x^2)\)，同样可比较求和。仅有一阶连续可微则不够。例如在 \(0<|x|\le1\) 上令 \(f(x)=x/\ln(e/|x|)\)，并令 \(f(0)=0\)。该函数在零点的导数为零，去心处的导数 \(1/\ln(e/|x|)+1/\ln^2(e/|x|)\) 也趋零，但 \(f(1/n)=1/[n(1+\ln n)]\)，对应级数发散。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{671}{326}{333}
@@ -449,6 +451,12 @@ F(x)=e^x\sum_{j=0}^\infty f^{(j)}(0).
 \end{essencescanproblem}
 \begin{lecturesolution}
 令 \(F(x)=\int_0^1\cos(x+t)\,\dd t=\sin(x+1)-\sin x\)。对每个分段 \(t\in[(k-1)/n,k/n]\)，由余弦的导数绝对值不超过 \(1\)，有 \(|\cos(x+k/n)-\cos(x+t)|\le k/n-t\)。积分再求和给出 \(\|f_n-F\|_\infty\le1/(2n)\)，与 \(x\) 无关。
+
+误差的主项可直接求出。记 \(E_n(x)=f_n(x)-F(x)\)。对任意 \(t\in[(k-1)/n,k/n]\) 作一阶 Taylor 展开，余项绝对值不超过 \((k/n-t)^2/2\)。在各段积分再求和，得到
+\[
+ E_n(x)=\frac{\cos(x+1)-\cos x}{2n}+O(n^{-2})
+\]
+在 \(x\in\mathbb R\) 上一致成立。这里一阶项可用该段右端的导数 \(-\sin(x+k/n)\) 乘积分 \(\int_{(k-1)/n}^{k/n}(k/n-t)\,\dd t\) 表示，再用同样的矩形估计把导数和换为导数积分。因此 \(\|f_n-F\|_\infty=\sin(1/2)/n+O(n^{-2})\)。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{696}{338}{345}
@@ -513,6 +521,8 @@ F(x)=e^x\sum_{j=0}^\infty f^{(j)}(0).
 \end{essencescanproblem}
 \begin{lecturesolution}
 左端是两等比级数之差，和为 \(1/(1-x)-1/(2-x)=1/(2-3x+x^2)\)。右侧公比 \(r=(3x-x^2)/2\) 非负，且 \(1-r=(1-x)(2-x)/2>0\)。求和得 \(1/[2(1-r)]\)，与左侧相同。
+
+若把参数放到整个实轴，两侧同时收敛的范围是 \(((3-\sqrt{17})/2,1)\)。左侧要求 \(|x|<1\)，因为其系数趋于 \(1\)。在这个范围内，右侧的上界 \(r<1\) 自动成立，下界 \(r>-1\) 等价于 \(x>(3-\sqrt{17})/2\)。取到左边界时右侧各项的幅度固定为 \(1/2\)，因此发散。同一有理式在两侧同时收敛的区间上恒等。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{703}{342}{349}
@@ -556,6 +566,8 @@ F(x)=e^x\sum_{j=0}^\infty f^{(j)}(0).
  +O\!\left(\frac{\ln n}{n^2}\right).
 \]
 误差可求和，因此 \(x_n^{-2}=n/3+\frac15\ln n+O(1)\)。裴书例 1.5.19 的较小初值范围采用相同的主项计算。
+
+实际上 \(x_n^{-2}-n/3-\frac15\ln n\) 有有限极限。因为上一差分式中的误差项绝对可和，且 \(\sum_{k=1}^{n-1}1/k-\ln n\) 有有限极限，累加即得。对临界指数 \(p=2\) 也有 \(\sum_{k=1}^n x_k^2-3\ln n\) 收敛到有限常数，这沿用 \(x_k^2-3/k=O((\ln k)/k^2)\) 的可求和估计。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{706}{344}{351}
@@ -578,6 +590,12 @@ F(x)=e^x\sum_{j=0}^\infty f^{(j)}(0).
 对 \(x\in[a,b]\)，\(x+t\) 与 \(x+k/n\) 同在 \([a,b+1]\)。定义 \(F(x)=\int_0^1 f(x+t)\,\dd t\)。将积分分段，在第 \(k\) 段比较 \(f(x+k/n)\) 和 \(f(x+t)\)，两点距离不超过 \(1/n\)。因此 \(\|f_n-F\|_{\infty,[a,b]}\) 至多为 \(f\) 在 \([a,b+1]\) 上距离不超过 \(1/n\) 的振幅，由一致连续性趋零。
 
 若 \(f\) 在实轴上一致连续，同一估计对全部 \(x\) 也成立。仅有连续性时不可这样推广。例如 \(f(x)=x^2\) 时，\(F(x)=x^2+x+1/3\)，而 \(f_n(x)-F(x)=-x/n-1/(2n)+1/(6n^2)\)，对每个固定 \(n\) 都在实轴上无界。
+
+若 \(f\) 还有连续导数，则同一分段比较给出更精确的局部一致估计
+\[
+ f_n(x)-F(x)=\frac{f(x)-f(x+1)}{2n}+o(1/n).
+\]
+在第 \(k\) 段，以左端 \(u=x+k/n\) 为基点写 \(f(u+s)=f(u)+sf'(u)+R(u,s)\)。当 \(0\le s\le1/n\) 时，余项满足 \(|R(u,s)|\le s\omega_{f'}(1/n)\)，其中连续模取于 \([a,b+1]\)。积分相加后一阶项为导数左端矩形和的 \(-1/(2n)\) 倍，其一致极限系数为 \(-\frac12\int_0^1 f'(x+t)\,\dd t\)。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{708}{345}{352}
@@ -608,6 +626,12 @@ F(x)=e^x\sum_{j=0}^\infty f^{(j)}(0).
 \end{essencescanproblem}
 \begin{lecturesolution}
 设 \(M=\|f\|_\infty\)。归纳证明 \(|f_n(x)|\le M(1-x)^{n-1}/(n-1)!\)。在归纳步中，积分 \(\int_x^1(1-t)^{n-1}\,\dd t=(1-x)^n/n\) 给出下一阶估计。故可用 \(\sum M/(n-1)!\) 作优级数，得到绝对且一致收敛。
+
+还可直接求和。对 \(n\ge2\)，反复积分或有限三角形换序给出
+\[
+ f_n(x)=\int_x^1\frac{(t-x)^{n-2}}{(n-2)!}f(t)\,\dd t.
+\]
+各项由阶乘优级数控制，逐项积分求和得到 \(\sum_{n\ge1}f_n(x)=f(x)+\int_x^1 e^{t-x}f(t)\,\dd t\)。其中独立的 \(f(x)\) 是题设的首项。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{711}{347}{354}
@@ -630,6 +654,12 @@ F(x)=e^x\sum_{j=0}^\infty f^{(j)}(0).
  =\sum_{k=1}^\infty\int_{(2k-1)t}^{2kt} -h'(u)\,\dd u .
 \]
 令 \(g=-h'\)，则 \(g\ge0\)、\(\int_0^\infty g=1/4\)，且 \(\int_0^\infty|g'|<\infty\)，因为 \(h',h''=O(e^{-u})\)。两段宽为 \(t\) 的相邻积分之差绝对值至多为 \(t\int_{(2k-2)t}^{2kt}|g'(u)|\,\dd u\)。故上式与 \(\frac12\int_0^\infty g=1/8\) 的差趋零。由 \(f\) 连续至 \(1\)，再用单侧中值定理得 \(f'_-(1)=1/8\)。
+
+该端点也可从右侧接续。对 \(x>1\)，每项满足
+\[
+ \frac{x^n}{n(1+x^n)}=\frac1n-\frac{x^{-n}}{n(1+x^{-n})},
+\]
+故级数收敛，且 \(f(x)+f(1/x)=\ln2\)。由这条恒等式和已证的 \(f'_-(1)=1/8\)，右差商也趋于 \(1/8\)。对 \(x>1\) 求导有 \(f'(x)=x^{-2}f'(1/x)\)，所以导函数从两侧都连续延伸到 \(1\)。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{713}{348}{355}
@@ -1221,6 +1251,8 @@ a_n(|f|)&=\frac2\pi\int_0^\pi x\cos(nx)\,\dd x
 故 \(f\) 的展开为 \(\sum_{n\ge1}b_n(f)\sin(nx)\)，在 \((-\pi,\pi)\) 内等于 \(x\)，在 \(\pm\pi\) 处和为 \(0\)。若在开区间上一致收敛，则一致柯西不等式由有限部分和的连续性延伸至闭区间，和函数在闭区间上连续。但其在 \(\pi\) 左侧趋于 \(\pi\)，而在 \(\pi\) 为零，矛盾。
 
 \(|f|\) 的展开为 \(\pi/2+\sum_{n\ge1}a_n(|f|)\cos(nx)\)。由系数的平方倒数界，级数在实轴上一致收敛，和为 \(|x|\) 的连续周期延拓，在 \(\pm\pi\) 处取 \(\pi\)，与原函数在这些点的指定值无关。
+
+所以后一余弦级数在全实轴上一致收敛到连续的周期函数。它在整个闭区间上等于原来赋值的 \(|f|\)，当且仅当 \(|f(\pi)|=\pi\)（周期性给出 \(f(-\pi)=f(\pi)\)）。对前一正弦级数，每个部分和在 \(\pi\) 处为零，而和函数在开区间内为 \(x\)，因此开区间上的上确界误差至少为 \(\pi\)。
 \end{lecturesolution}
 
 \begin{essencescanproblem}{769}{378}{385}
@@ -1356,4 +1388,6 @@ K_N(u)=\frac1N\left|\sum_{k=0}^{N-1}e^{\mathrm{i}ku}\right|^2.
  F(0)-F(x)=\frac1{2\pi}\int_{-\pi}^{\pi}[f(t+x)-f(t)]^2\,\dd t.
 \]
 与 \(F\) 的一致收敛展开比较，左边等于 \(\sum_{n\ge1}(a_n^2+b_n^2)(1-\cos(nx))\)。这两个表达式都给出 \(F(x)\le F(0)\)。
+
+上界取等恰当 \(f(t+x)=f(t)\) 几乎处处。也可从谱式看出，当任一 \(a_n^2+b_n^2>0\) 时，必须有 \(nx\in2\pi\mathbb Z\)，且这些条件合起来也充分。若 \(f\) 连续，则几乎处处相等推出逐点相等。对一般 Riemann 可积的 \(f\)，例如只在 \(2\pi\mathbb Z\) 上取值 \(1\)、其余点取零，所有系数都为零，虽然函数并非对每个平移都逐点不变。
 \end{lecturesolution}
