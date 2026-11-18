@@ -1,10 +1,10 @@
 # 数学分析当前进度与续审断点
 
-2026-11-19（北京时间）。本批基线 `0a8fb82a0d29d8968c149317e5c95b55209bf182`。
+2026-11-19（北京时间）。本批基线 `8278ecc3db0e37329a846f2a8cc1229b3ff7dc39`。
 
 | 书目 | 本批逐题复核 | 已有题解 | 续审断点 |
 | --- | --- | ---: | --- |
-| [数学分析题解精粹](../books/problem-solving-essence/) | [第 649–798 题交叉复核](../books/problem-solving-essence/QA-CH07-CH08-CROSS-CHECK-649-798.md) | 1080 | 全书已二校，交叉复核续至**第八章第 2 节第 799 题** |
-| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [§1.3、§1.4](../books/typical-problems-methods/QA-CH01-03-04-COMPLETE.md)，补录 30 道编号正文例题与 4 道补证 | 1468 | **§1.2** |
+| [数学分析题解精粹](../books/problem-solving-essence/) | [第 799–998 题交叉复核](../books/problem-solving-essence/QA-CH08-CH10-CROSS-CHECK-799-998.md)，修订 17 道 | 1080 | **第十章第二型曲线积分与曲面积分第 999 题** |
+| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [§1.2、§1.1 的 33 道既有题](../books/typical-problems-methods/QA-CH01-01-02-MD-REVIEW.md)，修订 6 道 | 1468 | 第一章各节已有逐题复核记录，后续从 **§6.1 正文来源**接续 |
 
-本批复核 189 道既有题及其全部小问，修订其中 43 道。另补录并核验 30 道编号正文例题及 4 道公式补证，共推进 223 个条目。以 Markdown 质检记录及勘误定位，并核裴书 §1.3、§1.4 的原印页码。题号、结构、页码映射及两书本地 XeLaTeX 编译通过。
+本批以现有 Markdown 记录为对照，共复核 **233 道**及全部小问，实际修订 **23 道**。旧题头中的原书页码沿用现有映射。两书结构检查通过。
