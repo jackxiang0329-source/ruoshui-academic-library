@@ -86,8 +86,18 @@ if declared["numbered"] + declared["body"] != declared["total"]:
 if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
+def pdf_page(printed_page):
+    # The source PDF inserts a divider after printed page 100.
+    printed = int(printed_page)
+    return printed + (19 if printed <= 100 else 20)
+
+
 reviewed_scan_entries = 0
-for section, count, filename in (("2.4", 12, "scan-audit-ch02-04.csv"),
+for section, count, filename in (("1.8", 5, "scan-audit-ch01-08.csv"),
+                                  ("2.1", 29, "scan-audit-ch02-01.csv"),
+                                  ("2.2", 26, "scan-audit-ch02-02.csv"),
+                                  ("2.3", 2, "scan-audit-ch02-03.csv"),
+                                  ("2.4", 12, "scan-audit-ch02-04.csv"),
                                   ("3.1", 22, "scan-audit-ch03-01.csv"),
                                   ("3.2", 36, "scan-audit-ch03-02.csv"),
                                   ("3.3", 11, "scan-audit-ch03-03.csv"),
@@ -123,7 +133,7 @@ for section, count, filename in (("2.4", 12, "scan-audit-ch02-04.csv"),
     crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in scan_rows]
     if scan_markers != crosswalk:
         errors.append(f"section {section} TeX source-page markers differ from the scan crosswalk")
-    if any(int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20 for row in scan_rows):
+    if any(int(row["整本PDF题头页"]) != pdf_page(row["原书题头页"]) for row in scan_rows):
         errors.append(f"section {section} printed/PDF page offset is inconsistent")
     split_crosswalks = {
         "7.1": ("scan-audit-ch07-01-01-15.csv", "scan-audit-ch07-01-16-35.csv"),
@@ -141,17 +151,18 @@ with (ROOT / "scan-audit-ch06-05-body.csv").open(encoding="utf-8", newline="") a
     body_rows = list(csv.DictReader(stream))
 for row in body_rows:
     marker = "\\begin{peiproblem}{" + row["题号"] + "}\n\\peisourcepage{" + row["原书题头页"] + "}{" + row["整本PDF题头页"] + "}"
-    if marker not in chapter_six or int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20:
+    if marker not in chapter_six or int(row["整本PDF题头页"]) != pdf_page(row["原书题头页"]):
         errors.append("section 6.5 body crosswalk mismatch: " + row["题号"])
 report["reviewed_body_scan_entries"] = len(body_rows)
 
+chapter_one = (ROOT / "ch01.tex").read_text(encoding="utf-8")
 chapter_two = (ROOT / "ch02.tex").read_text(encoding="utf-8")
 chapter_three = (ROOT / "ch03.tex").read_text(encoding="utf-8")
 chapter_four = (ROOT / "ch04.tex").read_text(encoding="utf-8")
 chapter_five = (ROOT / "ch05.tex").read_text(encoding="utf-8")
 chapter_seven = (ROOT / "ch07.tex").read_text(encoding="utf-8")
 chapter_sections = re.split(
-    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_two, chapter_three, chapter_four, chapter_five, chapter_six, chapter_seven))
+    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_one, chapter_two, chapter_three, chapter_four, chapter_five, chapter_six, chapter_seven))
 )
 reviewed_sections = {"5.4", "6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "7.3", "7.4", "7.5"}
 reviewed_prefix_lengths = {"5.4": 17}
@@ -182,6 +193,10 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("1.8", 0, None, "scan-audit-ch01-08-body.csv"),
+    ("2.1", 0, None, "scan-audit-ch02-01-body.csv"),
+    ("2.2", 0, None, "scan-audit-ch02-02-body.csv"),
+    ("2.3", 0, None, "scan-audit-ch02-03-body.csv"),
     ("2.4", 0, None, "scan-audit-ch02-04-body.csv"),
     ("3.1", 0, None, "scan-audit-ch03-01-body.csv"),
     ("3.2", 0, None, "scan-audit-ch03-02-body.csv"),
@@ -217,7 +232,7 @@ for section, start, stop, filename in (
     crosswalk = [
         (row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in body_scan_rows
     ]
-    original_example_count = {"2.4": 8, "3.1": 21, "3.2": 34}.get(section)
+    original_example_count = {"1.8": 6, "2.1": 24, "2.2": 12, "2.4": 8, "3.1": 21, "3.2": 34}.get(section)
     if original_example_count is not None:
         example_pattern = r"^正文(?:例题[^（]*|补证)（例 " + re.escape(section) + r"\.(\d+)，"
         example_numbers = [
@@ -228,7 +243,7 @@ for section, start, stop, filename in (
     if crosswalk != markers[start:stop]:
         errors.append(f"section {section} body scan crosswalk differs from the TeX inventory")
     if any(
-        int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20
+        int(row["整本PDF题头页"]) != pdf_page(row["原书题头页"])
         or int(row.get("原书结束页", row["原书题头页"])) < int(row["原书题头页"])
         for row in body_scan_rows
     ):
