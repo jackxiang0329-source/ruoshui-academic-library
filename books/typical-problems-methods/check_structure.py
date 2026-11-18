@@ -87,7 +87,10 @@ if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
-for section, count, filename in (("4.3", 33, "scan-audit-ch04-03.csv"),
+for section, count, filename in (("3.5", 13, "scan-audit-ch03-05.csv"),
+                                  ("4.1", 11, "scan-audit-ch04-01.csv"),
+                                  ("4.2", 7, "scan-audit-ch04-02.csv"),
+                                  ("4.3", 33, "scan-audit-ch04-03.csv"),
                                   ("4.4", 13, "scan-audit-ch04-04.csv"),
                                   ("4.5", 18, "scan-audit-ch04-05.csv"),
                                   ("5.1", 32, "scan-audit-ch05-01.csv"),
@@ -137,11 +140,12 @@ for row in body_rows:
         errors.append("section 6.5 body crosswalk mismatch: " + row["题号"])
 report["reviewed_body_scan_entries"] = len(body_rows)
 
+chapter_three = (ROOT / "ch03.tex").read_text(encoding="utf-8")
 chapter_four = (ROOT / "ch04.tex").read_text(encoding="utf-8")
 chapter_five = (ROOT / "ch05.tex").read_text(encoding="utf-8")
 chapter_seven = (ROOT / "ch07.tex").read_text(encoding="utf-8")
 chapter_sections = re.split(
-    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_four, chapter_five, chapter_six, chapter_seven))
+    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_three, chapter_four, chapter_five, chapter_six, chapter_seven))
 )
 reviewed_sections = {"5.4", "6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "7.3", "7.4", "7.5"}
 reviewed_prefix_lengths = {"5.4": 17}
@@ -172,6 +176,9 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("3.5", 0, None, "scan-audit-ch03-05-body.csv"),
+    ("4.1", 0, None, "scan-audit-ch04-01-body.csv"),
+    ("4.2", 0, None, "scan-audit-ch04-02-body.csv"),
     ("4.3", 0, None, "scan-audit-ch04-03-body.csv"),
     ("4.4", 0, None, "scan-audit-ch04-04-body.csv"),
     ("4.5", 0, 27, "scan-audit-ch04-05-body-01-24.csv"),
