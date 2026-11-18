@@ -93,7 +93,9 @@ def pdf_page(printed_page):
 
 
 reviewed_scan_entries = 0
-for section, count, filename in (("1.5", 27, "scan-audit-ch01-05.csv"),
+for section, count, filename in (("1.3", 26, "scan-audit-ch01-03.csv"),
+                                  ("1.4", 9, "scan-audit-ch01-04.csv"),
+                                  ("1.5", 27, "scan-audit-ch01-05.csv"),
                                   ("1.6", 10, "scan-audit-ch01-06.csv"),
                                   ("1.7", 1, "scan-audit-ch01-07.csv"),
                                   ("1.8", 5, "scan-audit-ch01-08.csv"),
@@ -196,6 +198,8 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("1.3", 0, None, "scan-audit-ch01-03-body.csv"),
+    ("1.4", 0, None, "scan-audit-ch01-04-body.csv"),
     ("1.5", 0, None, "scan-audit-ch01-05-body.csv"),
     ("1.6", 0, None, "scan-audit-ch01-06-body.csv"),
     ("1.7", 0, None, "scan-audit-ch01-07-body.csv"),
@@ -238,7 +242,7 @@ for section, start, stop, filename in (
     crosswalk = [
         (row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in body_scan_rows
     ]
-    original_example_count = {"1.5": 23, "1.6": 9, "1.7": 4, "1.8": 6, "2.1": 24, "2.2": 12, "2.4": 8, "3.1": 21, "3.2": 34}.get(section)
+    original_example_count = {"1.3": 24, "1.4": 6, "1.5": 23, "1.6": 9, "1.7": 4, "1.8": 6, "2.1": 24, "2.2": 12, "2.4": 8, "3.1": 21, "3.2": 34}.get(section)
     if original_example_count is not None:
         example_pattern = r"^正文(?:例题[^（]*|补证)（例 " + re.escape(section) + r"\.(\d+)，"
         example_numbers = [
