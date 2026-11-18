@@ -1,29 +1,26 @@
 # 线性代数习题集：中高难度1000例
 
-全书 20 章，每章 50 题，沿用《数学分析习题集：中高难度1000例》的 A4 封面、目录、页眉、章节题框和水印。内容包括子空间与秩、谱与标准形、内积与二次型、奇异值与张量、数值方法、有限域与线性系统。每章有 10 个专题题型的四种参数版本，以及 10 道独立补充题。
+质检修订版，20 章，每章 50 题。**200 个题族各有 4 道参数与变式题，另有 200 道补充题。** 保留原 A4 封面、交互目录和章节题框。公众号署名移至前言的版本说明。
 
-## 编译
+- [习题册 PDF](线性代数习题集：中高难度1000例.pdf)
+- [提示与要点 PDF](线性代数习题集：提示与要点.pdf) · 400 条，按题号覆盖全书
+- [题族与参数表](docs/families.csv) · 参数含义、题号与追加的变式
+- [题号索引](docs/exercises.csv) · 题型、难度、前置知识、参考用时及提示条目
+- [审读记录与专题参考](docs/review.md)
 
-安装带有 XeLaTeX、latexmk、xeCJK、TikZ、tcolorbox、AMS-LaTeX、mathtools、fancyhdr 和 titlesec 的 TeX Live，也可使用包含这些宏包的 MacTeX 或 MiKTeX。中文字体优先使用 Noto CJK，缺少时使用 TeX Live 的 Fandol 字体。TikZ 图形直接由 LaTeX 绘制。
+## 编译与校验
 
-在仓库根目录执行：
-
-~~~sh
-make
-~~~
-
-也可直接执行：
+编译需 XeLaTeX、latexmk、xeCJK、Unicode Math、Latin Modern Math、TikZ、tcolorbox、AMS-LaTeX、mathtools、fancyhdr、titlesec 和 multicol。中文优先使用 Noto CJK，缺少时使用 TeX Live 自带的 Fandol。可用带上述宏包和字体的 TeX Live、MacTeX 或 MiKTeX。
 
 ~~~sh
-latexmk -xelatex -no-shell-escape -halt-on-error -outdir=build main.tex
+make               # 编译两册
+make pdf           # 仅编译习题册
+make hints         # 仅编译提示册
+make check         # 编译并检查两册，需要 Python 3、Poppler 和 PyMuPDF
 ~~~
 
-成品为 build/main.pdf。安装 Python 3 和 Poppler 后，执行 make check 可同时核验源文件与 PDF 内题号。
+生成文件为 build/main.pdf 与 build/hints.pdf。也可在仓库根目录分别对 main.tex、hints.tex 运行 latexmk -xelatex -outdir=build。
 
-## 源文件
+## 源码结构
 
-- main.tex 是编译入口，包含前言和各章的引用。
-- bookstyle.tex 定义封面、题框、水印、页眉与目录样式。
-- contents.tex 定义目录的专题分组，页码由 LaTeX 引用解析。
-- chapters/01.tex 至 chapters/20.tex 为可直接编辑的逐章题目。
-- tools/check.py 检查每章题量、全书编号、重复题面和编译日志。
+chapters/01.tex 至 chapters/20.tex 是逐章题面。guide/chapters/01.tex 至 guide/chapters/20.tex 是逐章提示及标签，两册共用其中的题型、题族标题和前置知识。preamble.tex 与 bookstyle.tex 保存字体和版式。contents.tex 保存目录的专题分组，页码和跳转由 LaTeX 引用解析。每题的难度及参考用时为编排估计。

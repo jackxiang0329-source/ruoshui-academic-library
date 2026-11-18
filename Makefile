@@ -1,12 +1,18 @@
-.DEFAULT_GOAL := pdf
+.DEFAULT_GOAL := all
+LATEXMK = latexmk -xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error -outdir=build
 
-.PHONY: pdf check clean
+.PHONY: all pdf hints check clean
+
+all: pdf hints
 
 pdf:
-	latexmk -xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error -outdir=build main.tex
+	$(LATEXMK) main.tex
 
-check: pdf
-	python3 tools/check.py build/main.pdf
+hints:
+	$(LATEXMK) hints.tex
+
+check: all
+	python3 tools/check.py build/main.pdf build/hints.pdf
 
 clean:
-	latexmk -C -outdir=build main.tex
+	latexmk -C -outdir=build main.tex hints.tex
