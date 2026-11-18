@@ -1,10 +1,10 @@
 # 数学分析当前进度与续审断点
 
-2026-11-19（北京时间）。本批基线 `33409aad6dac4f385e0b47aff51314838651d9cc`。
+2026-11-19（北京时间）。本批基线 `9c419ac64b3731d109965b6fac89c2b86463fd34`。
 
 | 书目 | 本批逐题复核 | 已有题解 | 续审断点 |
 | --- | --- | ---: | --- |
-| [数学分析题解精粹](../books/problem-solving-essence/) | [第 300–484 题交叉复核](../books/problem-solving-essence/QA-CH04-CROSS-CHECK-300-484.md) | 1080 | 全书已二校，交叉复核续至**第五章第 485 题** |
-| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [§1.6、§1.7](../books/typical-problems-methods/QA-CH01-06-07-COMPLETE.md)，补录 15 道正文题 | 1411 | **§1.5 递推形式的极限** |
+| [数学分析题解精粹](../books/problem-solving-essence/) | [第 485–648 题交叉复核](../books/problem-solving-essence/QA-CH05-CH06-CROSS-CHECK-485-648.md) | 1080 | 全书已二校，交叉复核续至**第七章第 649 题** |
+| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [§1.5 递推形式的极限](../books/typical-problems-methods/QA-CH01-05-COMPLETE.md)，补录 23 道正文例题 | 1434 | **§1.4** |
 
-本批复核 198 道既有题及其全部小问，修订其中 27 道的题面或解析，另补录并核验 15 道正文例题与辨析。既有题以 Markdown 质检记录与勘误定位，缺录或歧义处核原书印刷页。两书的结构、题号、页码核对及本地 XeLaTeX 编译均通过。仓库现有的 `solutions.pdf` 尚未纳入本轮改动。
+本批共核 220 道题及其小问，包括 197 道既有题和 23 道补录例题。修订既有题 28 道。以 Markdown 质检记录和勘误定位题目，同时核对裴书 §1.5 的原印页码及正文例题。两书的结构、题号、页码核对及本地 XeLaTeX 编译均通过。
