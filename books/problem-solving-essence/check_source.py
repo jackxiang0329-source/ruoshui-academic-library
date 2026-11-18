@@ -72,12 +72,17 @@ appendix_locators = re.findall(
     r"\\begin\{essencescanproblem\}\{(模拟[^}]+)\}\{(\d+)\}\{(\d+)\}", appendix_text
 )
 assert [label for label, _, _ in appendix_locators] == appendix
-with (ROOT / "scan-audit-appendix.csv").open(encoding="utf-8", newline="") as stream:
-    appendix_rows = list(csv.DictReader(stream))
-    appendix_crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in appendix_rows]
-assert appendix_crosswalk == appendix_locators, "Appendix scan crosswalk differs from TeX"
 assert all(int(pdf) == int(printed) + 7 for _, printed, pdf in appendix_locators)
-assert all(536 <= int(row["原书解答起页"]) <= int(row["原书解答止页"]) <= 541 for row in appendix_rows)
+appendix_solution_pages = []
+for filename in ("scan-audit-appendix.csv", "scan-audit-appendix-second.csv"):
+    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+        appendix_rows = list(csv.DictReader(stream))
+    crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in appendix_rows]
+    assert crosswalk == appendix_locators, f"Appendix scan crosswalk differs from TeX: {filename}"
+    pages = [(int(row["原书解答起页"]), int(row["原书解答止页"])) for row in appendix_rows]
+    assert all(536 <= start <= stop <= 541 for start, stop in pages)
+    appendix_solution_pages.append(pages)
+assert appendix_solution_pages[0] == appendix_solution_pages[1], "Appendix solution pages differ between audits"
 
 check_scan(scan, 1, 30, "scan-audit-ch01-second-01-30.csv")
 check_scan(scan, 31, 60, "scan-audit-ch01-ch02-second-31-60.csv")
@@ -104,6 +109,7 @@ check_scan(scan, 485, 577, "scan-audit-ch05-ch06-second-485-577.csv")
 check_scan(scan, 578, 674, "scan-audit-ch06-ch07-second-578-674.csv")
 check_scan(scan, 675, 776, "scan-audit-ch07-second-675-776.csv")
 check_scan(scan, 777, 893, "scan-audit-ch08-second-777-893.csv")
+check_scan(scan, 894, 1055, "scan-audit-ch09-ch10-second-894-1055.csv")
 check_scan(scan, 300, 419, "scan-audit-ch04-300-419.csv")
 check_scan(scan, 420, 508, "scan-audit-ch04-ch05-420-508.csv")
 check_scan(scan, 509, 577, "scan-audit-ch06-509-577.csv")
@@ -123,6 +129,6 @@ check_scan(scan, 987, 1006, "scan-audit-ch10-987-1006.csv")
 check_scan(scan, 1007, 1055, "scan-audit-ch10-1007-1055.csv")
 assert [number for number, _, _ in scan] == list(range(1, 1056))
 print("PASS: 1055 numbered problems and 25 appendix problems, each paired with a solution.")
-print("PASS: 893 second-pass entries (problems 1–893).")
+print("PASS: 1080 second-pass entries (problems 1–1055 and 25 appendix problems).")
 print("PASS: 845 scan crosswalk entries (problems 211–1055) and 25 appendix crosswalk entries.")
 
