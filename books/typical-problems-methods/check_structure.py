@@ -87,7 +87,8 @@ if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
-for section, count, filename in (("5.1", 32, "scan-audit-ch05-01.csv"),
+for section, count, filename in (("4.5", 18, "scan-audit-ch04-05.csv"),
+                                  ("5.1", 32, "scan-audit-ch05-01.csv"),
                                   ("5.2", 30, "scan-audit-ch05-02.csv"),
                                   ("5.3", 15, "scan-audit-ch05-03.csv"),
                                   ("5.4", 18, "scan-audit-ch05-04.csv"),
@@ -134,10 +135,11 @@ for row in body_rows:
         errors.append("section 6.5 body crosswalk mismatch: " + row["题号"])
 report["reviewed_body_scan_entries"] = len(body_rows)
 
+chapter_four = (ROOT / "ch04.tex").read_text(encoding="utf-8")
 chapter_five = (ROOT / "ch05.tex").read_text(encoding="utf-8")
 chapter_seven = (ROOT / "ch07.tex").read_text(encoding="utf-8")
 chapter_sections = re.split(
-    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_five, chapter_six, chapter_seven))
+    r"\\lecturesection\{(\d+\.\d+) [^}]+\}", "\n".join((chapter_four, chapter_five, chapter_six, chapter_seven))
 )
 reviewed_sections = {"5.4", "6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "7.3", "7.4", "7.5"}
 reviewed_prefix_lengths = {"5.4": 17}
@@ -168,6 +170,7 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("4.5", 0, 27, "scan-audit-ch04-05-body-01-24.csv"),
     ("5.1", 0, 37, "scan-audit-ch05-01-body-01-26.csv"),
     ("5.1", 37, None, "scan-audit-ch05-01-body-27-57.csv"),
     ("5.2", 0, 15, "scan-audit-ch05-02-body-01-14.csv"),
