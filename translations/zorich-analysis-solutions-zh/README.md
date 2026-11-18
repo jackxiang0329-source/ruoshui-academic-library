@@ -17,6 +17,6 @@ TEXINPUTS=".:../../templates/elegantbook//:${TEXINPUTS:-}:" \
 
 ## 审校进度
 
-第一至第五章及 §6.1.4 累计 **169 道原书编号题**已校订。续做从 **第一卷 §6.2.4 第 1 题**（印刷第 359 页）开始。见[进度](progress.md)和[逐题质检](quality-check.md)。
+第一卷已累计校订 **221 道原书编号题**，完成第一至第七章及 §8.3.4、§8.4.7。续做从 **第一卷 §8.5.5 第 1 题**（印刷第 494 页）开始。见[进度](progress.md)和[逐题质检](quality-check.md)。
 
 旧仓库[历史目录](https://github.com/jackxiang0329-source/math-book-translations/tree/main/%E5%9B%BE%E4%B9%A6%E7%BF%BB%E8%AF%91/zorich)的原稿 Git blob SHA 为 `a7d58b81cd6e6bc8b0724acffa9f0c55a3dbbad9`。两卷教材 PDF 和历史译解 PDF 尚未迁入。其余章节的数学审校、PDF 出版验收与外部传播授权待核。
