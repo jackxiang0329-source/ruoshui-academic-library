@@ -167,6 +167,7 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("5.2", 0, 15, "scan-audit-ch05-02-body-01-14.csv"),
     ("5.3", 0, 16, "scan-audit-ch05-03-body-01-16.csv"),
     ("5.3", 16, 32, "scan-audit-ch05-03-body-17-29.csv"),
     ("5.3", 32, None, "scan-audit-ch05-03-body-30-46.csv"),
