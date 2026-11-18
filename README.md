@@ -1,6 +1,6 @@
 # 三千弱水 · 数学分析
 
-[本批32题逐题质检与下一断点](docs/CONTINUE.md) · [全仓库项目目录](docs/CATALOG.md) · [整理说明](docs/repository-organization.md)
+[本批29题逐题质检与下一断点](docs/CONTINUE.md) · [全仓库项目目录](docs/CATALOG.md) · [整理说明](docs/repository-organization.md)
 
 ## 习题集与讲义
 

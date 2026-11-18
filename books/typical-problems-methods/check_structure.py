@@ -168,6 +168,7 @@ report["reviewed_body_md_entries"] = len(body_md_rows)
 for section, start, stop, filename in (
     ("5.3", 0, 16, "scan-audit-ch05-03-body-01-16.csv"),
     ("5.3", 16, 32, "scan-audit-ch05-03-body-17-29.csv"),
+    ("5.3", 32, None, "scan-audit-ch05-03-body-30-46.csv"),
     ("5.4", reviewed_prefix_lengths["5.4"], None, "scan-audit-ch05-04-body-17-32.csv"),
 ):
     with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
