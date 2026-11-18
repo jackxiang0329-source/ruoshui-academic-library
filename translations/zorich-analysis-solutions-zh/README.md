@@ -1,22 +1,25 @@
-# 卓里奇《数学分析 I》课后习题详解
+# 卓里奇《数学分析》课后习题详解
 
-依据 Vladimir A. Zorich [《Mathematical Analysis I》Springer 英文第 2 版](https://doi.org/10.1007/978-3-662-48792-1) 整理中文题解。
+依据 Vladimir A. Zorich 的 Springer 英文第 2 版整理两卷中文题解。[第一卷原著](https://doi.org/10.1007/978-3-662-48792-1) · [第二卷原著](https://doi.org/10.1007/978-3-662-48993-2)
+
+| 卷 | 编译入口 | 题解源码 | 审校进度 |
+| --- | --- | --- | --- |
+| 第一卷 | [main.tex](main.tex) | [zorich_solutions.tex](zorich_solutions.tex) | 第 1–8 章 29 组 245 道 |
+| 第二卷 | [main-ii.tex](main-ii.tex) | [zorich_solutions_ii.tex](zorich_solutions_ii.tex) | 第 9 章 7 组 30 道 |
+
+下一题是 **第二卷 §10.1.4 第 1 题**（印刷第 48 页）。第一卷书末期中考试题、编者补充练习及第二卷后续章另待审校。见[进度](progress.md)与[逐题质检](quality-check.md)。
 
 ## 编译
 
-本目录的 [main.tex](main.tex) 使用仓库共用的 ElegantBook 4.7。[frontmatter.tex](frontmatter.tex) 包含编写说明、总目录和符号表。[zorich_solutions.tex](zorich_solutions.tex) 为唯一题解稿。封面矢量图直接由 `main.tex` 绘制，无外部图片依赖。
+两卷共用 ElegantBook 4.7 与 `main.tex` 内的布局定义。第二卷从 `main-ii.tex` 指定书名、书前页和正文；第一卷仍可用原入口直接编译。封面为内嵌 TikZ 矢量图。
 
-从本目录运行：
+在本目录运行以下命令。编译单册时只保留相应的文件名。
 
 ```sh
 TEXINPUTS=".:../../templates/elegantbook//:${TEXINPUTS:-}:" \
-  latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error main.tex
+  latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error main.tex main-ii.tex
 ```
 
-需要 XeLaTeX、CTeX 中文字体、ElegantBook 所需的 LaTeX 套件（包括 `biblatex`、`bbding`、`adforn`），以及 `newtx` 提供的 TeX Gyre Termes X 和系统字体 Liberation Sans。若直接调用 XeLaTeX，使用同样的 `TEXINPUTS` 设置，并连续运行直至目录和书签稳定。
-
-## 审校进度
-
-第一卷已累计校订 **221 道原书编号题**，完成第一至第七章及 §8.3.4、§8.4.7。续做从 **第一卷 §8.5.5 第 1 题**（印刷第 494 页）开始。见[进度](progress.md)和[逐题质检](quality-check.md)。
+需要 XeLaTeX、CTeX 中文字体、ElegantBook 所需套件（含 `biblatex`、`bbding`、`adforn`）、`newtx` 提供的 TeX Gyre Termes X 与 Liberation Sans。直接调用 XeLaTeX 时沿用相同的 `TEXINPUTS`，复编至目录和书签稳定。
 
 旧仓库[历史目录](https://github.com/jackxiang0329-source/math-book-translations/tree/main/%E5%9B%BE%E4%B9%A6%E7%BF%BB%E8%AF%91/zorich)的原稿 Git blob SHA 为 `a7d58b81cd6e6bc8b0724acffa9f0c55a3dbbad9`。两卷教材 PDF 和历史译解 PDF 尚未迁入。其余章节的数学审校、PDF 出版验收与外部传播授权待核。
