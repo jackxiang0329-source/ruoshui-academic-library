@@ -5,9 +5,9 @@
 | 卷 | 编译入口 | 题解源码 | 审校进度 |
 | --- | --- | --- | --- |
 | 第一卷 | [main.tex](main.tex) | [zorich_solutions.tex](zorich_solutions.tex) | 第 1–8 章 29 组 245 道 |
-| 第二卷 | [main-ii.tex](main-ii.tex) | [zorich_solutions_ii.tex](zorich_solutions_ii.tex) | 第 9 章 7 组 30 道 |
+| 第二卷 | [main-ii.tex](main-ii.tex) | [zorich_solutions_ii.tex](zorich_solutions_ii.tex) | 第 9–10 章及 §11.4.3 累计 89 道 |
 
-下一题是 **第二卷 §10.1.4 第 1 题**（印刷第 48 页）。第一卷书末期中考试题、编者补充练习及第二卷后续章另待审校。见[进度](progress.md)与[逐题质检](quality-check.md)。
+下一题是 **第二卷 §11.5.8 第 1 题**（印刷第 149 页）。第一卷书末期中考试题、编者补充练习及第二卷后续章另待审校。见[进度](progress.md)与[逐题质检](quality-check.md)。
 
 ## 编译
 
