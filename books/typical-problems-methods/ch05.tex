@@ -495,10 +495,10 @@ $0\le\varepsilon_k\le k^{-3}-(k+1)^{-3}$。
 
 \begin{peiproblem}{正文练习 1（Taylor 展开判别）}
 \peisourcepage{407}{427}
-设 $f\in C^2[-1,1]$ 且 $f(x)/x\to0$，证明 $\sum_{n\ge1} f(1/n)$ 绝对收敛。
+设 $f\in C^2[-1,1]$ 且 $\lim_{x\to0}f(x)/x=0$，证明 $\sum_{n\ge1} f(1/n)$ 绝对收敛。
 \end{peiproblem}
 \begin{lecturesolution}
-由连续性得 $f(0)=0$，再由所给极限得 $f'(0)=0$。Taylor 定理给出 $|f(1/n)|\le\|f''\|_\infty/(2n^2)$。
+由连续性得 $f(0)=0$，再由所给极限得 $f'(0)=0$。Taylor 定理给出 $|f(1/n)|\le\|f''\|_\infty/(2n^2)$，与收敛的 $\sum n^{-2}$ 比较即得绝对收敛。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文练习 2（压缩迭代与绝对收敛）}
@@ -511,16 +511,23 @@ $0\le\varepsilon_k\le k^{-3}-(k+1)^{-3}$。
 
 \begin{peiproblem}{正文例题（例 5.1.35，Abel 变换及判别法）}
 \peisourcepage{408}{428}
-设 $A_n=\sum_{k=1}^n a_k$、$A_0=0$。写出 $\sum_{k=n+1}^m a_kb_k$ 和 $\sum_{k=1}^m a_kb_k$ 的 Abel 变换公式，并在 $|A_k|\le M$、$b_k$ 单调时给出估计。若 $b_k$ 单调趋向零，给出相应的更强估计。由此证明 Abel 和 Dirichlet 判别法。
+设 $A_n=\sum_{k=1}^n a_k$、$A_0=0$。写出 $\sum_{k=n+1}^m a_kb_k$ 和 $\sum_{k=1}^m a_kb_k$ 的 Abel 变换公式。设 $|A_k|\le M$，分别在 $b_k$ 单调，以及 $b_k$ 非负不增或非正不减时给出两式的估计。由此证明 Abel 和 Dirichlet 判别法。
 \end{peiproblem}
 \begin{lecturesolution}
 把 $a_k$ 写为 $A_k-A_{k-1}$ 并重排有限和得
 \begin{align*}
  \sum_{k=n+1}^m a_kb_k
  &=-A_n b_{n+1}+\sum_{k=n+1}^{m-1}A_k(b_k-b_{k+1})+A_m b_m,\\
- \sum_{k=1}^m a_kb_k&=A_1 b_1+\sum_{k=2}^m(A_k-A_{k-1})b_k.
+ \sum_{k=1}^m a_kb_k
+ &=A_1 b_1+\sum_{k=2}^m(A_k-A_{k-1})b_k\\
+ &=\sum_{k=1}^{m-1}A_k(b_k-b_{k+1})+A_m b_m.
 \end{align*}
-单调性给出 $\sum_{k=n+1}^{m-1}|b_k-b_{k+1}|=|b_{n+1}-b_m|$，故第一式的绝对值不超过 $2M(|b_{n+1}|+|b_m|)$。若 $b_k$ 始终非负不增或非正不减，上界可取 $2M|b_{n+1}|$。令 $n=0$，由于 $A_0=0$，普通单调情形的上界为 $M(|b_1|+2|b_m|)$，上述同号情形的上界为 $M|b_1|$。
+单调性给出 $\sum_{k=n+1}^{m-1}|b_k-b_{k+1}|=|b_{n+1}-b_m|$，故第一式的绝对值不超过
+\[
+ M\bigl(|b_{n+1}|+|b_{n+1}-b_m|+|b_m|\bigr)
+ \le 2M(|b_{n+1}|+|b_m|).
+\]
+若 $b_k$ 非负不增或非正不减，则 $|b_{n+1}-b_m|=|b_{n+1}|-|b_m|$，上界可取 $2M|b_{n+1}|$。自首项起求和时，$A_0=0$ 使第一个边界项消失。此时先得上界 $M(|b_1-b_m|+|b_m|)$，从而普通单调情形的上界为 $M(|b_1|+2|b_m|)$，上述同号情形的上界为 $M|b_1|$。
 
 若 $b_k$ 单调趋于零，即由尾和估计和 Cauchy 准则得到 Dirichlet 判别法。若 $\sum a_k$ 收敛而 $b_k$ 单调有界，给定 $\varepsilon>0$，当 $n$ 足够大时 $|\sum_{j=n+1}^k a_j|<\varepsilon$ 对所有 $k>n$ 成立。对这一段用上述公式，取 $\sum_{j=n+1}^k a_j$ 为新的部分和，初值为零。记 $L=\sup |b_k|$，加权尾和绝对值不超过 $3L\varepsilon$，从而得到 Abel 判别法。
 \end{lecturesolution}
@@ -530,13 +537,13 @@ $0\le\varepsilon_k\le k^{-3}-(k+1)^{-3}$。
 设 $H_n=\sum_{k=1}^n1/k$，讨论 $\sum_{n\ge1} H_n\sin(nx)/n$ 对实数 $x$ 的敛散性。
 \end{peiproblem}
 \begin{lecturesolution}
-当 $x\in2\pi\mathbb Z$ 时每项为零。否则由有限几何和公式，$\sum_{n=1}^N\sin(nx)$ 对 $N$ 有界。又 $H_n/n\to0$（因 $H_n\le1+\ln n$），且
+当 $x\in2\pi\mathbb Z$ 时每项为零。否则由有限几何和公式，$\left|\sum_{n=1}^N\sin(nx)\right|\le 2/|1-\mathrm e^{ix}|$。又 $H_n/n\to0$（因 $H_n\le1+\ln n$），且
 $H_n/n-H_{n+1}/(n+1)=[H_n-n/(n+1)]/[n(n+1)]>0$。Dirichlet 判别法给出所有 $x$ 上的收敛。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文练习 2（Abel 变换之后）}
 \peisourcepage{410}{430}
-设 $\alpha>\beta>0$，有界单调数列 $b_n$ 满足 $\alpha a_{n+1}+\beta a_n=b_n$。证明 $a_n$ 收敛。
+设 $(a_n)$、$(b_n)$ 为有界数列，$\alpha>\beta>0$，且 $\alpha a_{n+1}+\beta a_n=b_n$（$n\ge1$）。若 $(b_n)$ 单调，证明 $(a_n)$ 收敛。
 \end{peiproblem}
 \begin{lecturesolution}
 设 $b_n\to B$，令 $u_n=a_n-B/(\alpha+\beta)$。于是 $u_{n+1}=-qu_n+(b_n-B)/\alpha$，其中 $q=\beta/\alpha<1$。对任意 $\varepsilon>0$，选 $N$ 使 $n\ge N$ 时后一项绝对值至多 $(1-q)\varepsilon$。迭代得 $|u_n|\le q^{n-N}|u_N|+\varepsilon$。先令 $n\to\infty$，再令 $\varepsilon\downarrow0$，得 $a_n\to B/(\alpha+\beta)$，因而 $|a_n|$ 也收敛。
@@ -567,11 +574,11 @@ $\sum_{k=1}^N a_k b_k=A_Nb_N-\sum_{k=1}^{N-1}A_k(b_{k+1}-b_k)$。边界项有极
 
 \begin{peiproblem}{正文练习（部分和与差商）}
 \peisourcepage{411}{431}
-设 $a_n>0$、$\sum a_n=1$，$A_n=\sum_{k=1}^n a_k$，$c\ne0$。求
-$\lim_{n\to\infty}(e^{A_n}-e^{A_{n-1}})/(A_n^c-A_{n-1}^c)$。
+设 $a_n>0$、$\sum a_n=1$，$A_n=\sum_{k=1}^n a_k$。求
+$\lim_{n\to\infty}(\mathrm e^{A_n}-\mathrm e^{A_{n-1}})/(A_n^{\mathrm e}-A_{n-1}^{\mathrm e})$。
 \end{peiproblem}
 \begin{lecturesolution}
-从 $n=2$ 起 $0<A_{n-1}<A_n\le1$，可用 Cauchy 中值定理，将差商写成 $e^\xi/(c\xi^{c-1})$，其中 $A_{n-1}<\xi<A_n$。因 $\xi\to1$，极限为 $e/c$。$c=0$ 时原商无定义。
+从 $n=2$ 起 $0<A_{n-1}<A_n<1$。对 $\mathrm e^t$ 与 $t^{\mathrm e}$ 在 $[A_{n-1},A_n]$ 上应用 Cauchy 中值定理，将差商写成 $\mathrm e^{\xi_n}/(\mathrm e\,\xi_n^{\mathrm e-1})$，其中 $A_{n-1}<\xi_n<A_n$。因为 $A_n\to1$，夹逼得到 $\xi_n\to1$，故极限为 $1$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文例题（例 5.1.37，平方根调和和的常数项）}
@@ -609,10 +616,14 @@ $\lim_{n\to\infty}(e^{A_n}-e^{A_{n-1}})/(A_n^c-A_{n-1}^c)$。
 
 \begin{peiproblem}{正文练习（近似单调条件）}
 \peisourcepage{412}{432}
-设 $a_n>0$，$\sum a_n$ 收敛。判断若 $a_k\le100a_n$ 对所有 $n>k$ 是否可满足，并证明在改为 $a_n\le100a_k$ 后有 $na_n\to0$。
+设 $a_n>0$，$\sum a_n$ 收敛。说明原印条件 $a_k\le100a_n$ 对所有 $n>k$ 成立为何无法满足。证明若只对 $k<n\le2k$ 要求该不等式，则 $na_n\to0$。
 \end{peiproblem}
 \begin{lecturesolution}
-原方向固定 $k=1$ 便给出正下界，与 $a_n\to0$ 矛盾。改用 $a_n\le100a_k$ 后，令 $m=\lceil n/2\rceil$。从 $m\le k<n$ 累加，得 $(n-m)a_n\le100\sum_{k=m}^{n-1}a_k\to0$，且 $(n-m)/n\to1/2$。
+固定 $k=1$，原条件给出 $a_n\ge a_1/100$（$n>1$），与 $a_n\to0$ 矛盾。按修改后的下标范围，对 $j=n+1,\ldots,2n$ 有 $a_n\le100a_j$，故
+\[
+ 0\le na_n\le100\sum_{j=n+1}^{2n}a_j\longrightarrow0.
+\]
+右端极限来自收敛级数的尾和。修改后的条件可以满足，例如 $a_n=n^{-2}$，此时当 $k<n\le2k$ 有 $a_k/a_n\le4$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文例题（例 5.1.40，线性加权的平均值）}
@@ -640,12 +651,10 @@ $(n-m+1)^2\le(\sum_{k=m}^n a_k)(\sum_{k=m}^n1/a_k)$。
 
 \begin{peiproblem}{正文例题（例 5.1.41，相邻差的单调性与倒数差）}
 \peisourcepage{413}{433}
-设 $a_n>0$ 且 $\sum a_n$ 收敛。原题要求由 $|a_n-a_{n+1}|$ 不增推出 $a_n\downarrow0$，且 $1/a_{n+1}-1/a_n\to+\infty$。判断原命题，并证明把条件改为 $a_n-a_{n+1}$ 不增后的命题。
+设 $a_n>0$ 且 $\sum a_n$ 收敛。若数列 $(a_n-a_{n+1})$ 不增，证明 $a_n\downarrow0$，且 $1/a_{n+1}-1/a_n\to+\infty$。
 \end{peiproblem}
 \begin{lecturesolution}
-令 $t_k=2^{-k}$，取 $a_{3k-2}=t_k$、$a_{3k-1}=9t_k/4$、$a_{3k}=5t_k/4$（$k\ge1$）。各块三项的和为 $9t_k/2$，故总和收敛。三个连续相邻差的绝对值依次为 $5t_k/4,t_k,3t_k/4$，而下一块首差为 $5t_k/8$，故全体绝对差严格递减。每一块的头两项却递增，对应的倒数差为 $-5/(9t_k)$，从而原题的两个结论均失效。
-
-若 $d_n=a_n-a_{n+1}$ 不增，由 $a_n\to0$ 得 $d_n\to0$，故 $d_n\ge0$。若某项 $d_n=0$，以后各项全为零，$a_n$ 的正性与趋零性矛盾。因此 $d_n>0$。有限差平方求和并令上限趋于无穷得到
+记 $d_n=a_n-a_{n+1}$。由 $a_n\to0$ 得 $d_n\to0$，且 $d_n$ 不增，故 $d_n\ge0$。若某项 $d_n=0$，以后各差 $d_k$ 全为零，数列 $(a_k)$ 自该项起为正常数，与趋零性矛盾。因此 $d_n>0$。有限差平方求和并令上限趋于无穷得到
 \[
  a_n^2=\sum_{k=n}^{\infty} d_k(a_k+a_{k+1})
  \le d_n\sum_{k=n}^{\infty}(a_k+a_{k+1}).
@@ -678,17 +687,12 @@ $S_n^-=(S_n-A_n)/2$。分母最终为负，且 $S_n/A_n\to0$，所以比值趋�
  \lim_{n\to\infty}\frac{a_2+a_4+\cdots+a_{2n}}
                          {a_1+a_3+\cdots+a_{2n-1}}=1.
 \]
-若只要求 $|a_n|$ 为正的非增数列、$\sum a_n=+\infty$，结论是否成立？
 \end{peiproblem}
 \begin{lecturesolution}
 令 $O_n=\sum_{k=1}^n a_{2k-1}$、$E_n=\sum_{k=1}^n a_{2k}$。单调性给出
 $O_n\ge E_n\ge O_{n+1}-a_1\ge O_n-a_1$。
 又 $2O_n\ge O_n+E_n=\sum_{k=1}^{2n}a_k\to+\infty$，
 故 $0\le1-E_n/O_n\le a_1/O_n\to0$。
-
-扫描原题中单调性写在绝对值上，但此条件不足。取
-$a_{2k-1}=1/k$、$a_{2k}=(-1)^k/k$。此时 $|a_{2k-1}|=|a_{2k}|=1/k$，
-$O_n\to+\infty$ 而 $E_n$ 收敛，所以原级数发散至 $+\infty$，但 $E_n/O_n\to0$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文练习（条件收敛的正负部分）}
@@ -698,7 +702,6 @@ $O_n\to+\infty$ 而 $E_n$ 收敛，所以原级数发散至 $+\infty$，但 $E_n
  \frac{\sum_{k=1}^n (|a_k\sin k|+a_k\sin k)}
       {\sum_{k=1}^n (|a_k\sin k|-a_k\sin k)}\to1.
 \]
-若仅有 $|a_n|\downarrow0$，判断原结论是否仍成立。
 \end{peiproblem}
 \begin{lecturesolution}
 由有限几何和公式，$\sin k$ 的部分和有界，故 $\sum a_k\sin k$ 由 Dirichlet 判别法收敛。设
@@ -707,11 +710,6 @@ $O_n\to+\infty$ 而 $E_n$ 收敛，所以原级数发散至 $+\infty$，但 $E_n
  \qquad S_n=\sum_{k=1}^n a_k\sin k.
 \]
 因 $A_n\to\infty$ 且 $S_n$ 有界，分母最终为正，而比值为 $(1+S_n/A_n)/(1-S_n/A_n)\to1$。
-
-扫描原题写的是 $|a_n|\downarrow0$。仅凭这个条件不能推出结论：
-取 $a_n=\operatorname{sgn}(\sin n)/n$（正整数 $n$ 都满足 $\sin n\ne0$）。
-由例 5.1.42，$\sum|\sin n|/n=+\infty$，此时 $a_n\sin n=|a_n\sin n|$，
-所以级数发散，且所给比值的分母恒为零。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文例题补证（例 5.1.44，发散级数部分和的小数部分）}
@@ -752,7 +750,7 @@ $S_n=\sum_{j=1}^n a_j$。证明小数部分 $S_n-\lfloor S_n\rfloor$ 在 $[0,1]$
 举出一个通项趋零但发散的交错级数。
 \end{peiproblem}
 \begin{lecturesolution}
-取奇数项 $(2k-1)^{-2}$、偶数项 $-(2k)^{-1}$。两种通项均趋于零。偶数位置的部分和等于收敛的奇数正项子级数的部分和减去半个调和部分和，故趋于 $-\infty$。
+取奇数项 $(2k-1)^{-2}$、偶数项 $-(2k)^{-1}$。两种通项均趋于零。偶数位置的部分和等于收敛的奇数正项子级数的部分和减去半个调和部分和，故趋于 $-\infty$。紧随其后的奇数位置部分和只多一项 $(2k+1)^{-2}\to0$，故全体部分和趋于 $-\infty$。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文例题（例 5.1.48，立方后发散的收敛级数）}
@@ -760,7 +758,7 @@ $S_n=\sum_{j=1}^n a_j$。证明小数部分 $S_n-\lfloor S_n\rfloor$ 在 $[0,1]$
 构造收敛的实项级数 $\sum a_n$，使 $\sum a_n^3$ 发散。
 \end{peiproblem}
 \begin{lecturesolution}
-依次排列三项块 $(2t_k,-t_k,-t_k)$，其中 $t_k=k^{-1/3}$。每块总和为零，各块内的部分和至多为 $2t_k\to0$，故 $\sum a_n=0$。立方后的第 $k$ 块和为 $(8-1-1)t_k^3=6/k$，故组末部分和趋于 $+\infty$。
+依次排列三项块 $(2t_k,-t_k,-t_k)$，其中 $t_k=k^{-1/3}$。每块总和为零，各块内的部分和在 $0$ 与 $2t_k$ 之间，故全体部分和趋于 $0$。立方后的第 $k$ 块和为 $(8-1-1)t_k^3=6/k$，故组末部分和趋于 $+\infty$，立方级数发散。
 \end{lecturesolution}
 
 \begin{peiproblem}{正文例题（例 5.1.49，用零列检验绝对收敛）}
@@ -790,7 +788,7 @@ $S_n=\sum_{j=1}^n a_j$。证明小数部分 $S_n-\lfloor S_n\rfloor$ 在 $[0,1]$
 设 $a>0$，$f$ 在 $[a,\infty)$ 的每个有限闭子区间上 Riemann 可积。证明 $\int_a^\infty |f(x)|\dd x<\infty$ 当且仅当对每个严格递增且趋于无穷的分割 $x_0=a,x_1,x_2,\ldots$，级数 $\sum_{j\ge0}\int_{x_j}^{x_{j+1}}f(x)\dd x$ 绝对收敛。
 \end{peiproblem}
 \begin{lecturesolution}
-必要性由 $|\int_{x_j}^{x_{j+1}}f|\le\int_{x_j}^{x_{j+1}}|f|$ 逐项求和得到。证充分性时，将半轴分成 $J_m=[a+m,a+m+1]$（$m\ge0$）。在每个 $J_m$ 取有限分割，使 $\sum_I \omega_I(f)|I|<2^{-m-2}$，其中 $\omega_I(f)=\sup_I f-\inf_I f$，可积性保证有这样的分割。任取 $c\in f(I)$，则
+必要性由 $|\int_{x_j}^{x_{j+1}}f|\le\int_{x_j}^{x_{j+1}}|f|$ 逐项求和得到。证充分性时，将半轴分成 $J_m=[a+m,a+m+1]$（$m\ge0$）。由 Riemann 可积性，每个 $J_m$ 都有有限分割，使上、下 Darboux 和之差 $\sum_I \omega_I(f)|I|<2^{-m-2}$，其中 $\omega_I(f)=\sup_I f-\inf_I f$，$I$ 遍历分割的小区间。任取 $c\in f(I)$，则
 \[
  \int_I |f|\le |c|\,|I|+\omega_I(f)|I|,\qquad
  \left|\int_I f\right|\ge |c|\,|I|-\omega_I(f)|I|.
@@ -808,13 +806,13 @@ $S_n=\sum_{j=1}^n a_j$。证明小数部分 $S_n-\lfloor S_n\rfloor$ 在 $[0,1]$
 
 \begin{peiproblem}{正文例题（例 5.1.52，带周期奇点的指数积分）}
 \peisourcepage{421}{441}
-令 $E=\{x>0:\sin x>0\}$。求
+令 $E$ 为下列被积函数在正半轴上的实数定义域。确定 $E$ 并计算
 \[
  \int_E e^{-x/2}\frac{|\sin x-\cos x|}{\sqrt{\sin x}}\dd x.
 \]
 \end{peiproblem}
 \begin{lecturesolution}
-$E$ 是 $(2k\pi,(2k+1)\pi)$（$k\ge0$）的并。每一段的端点奇性至多为距端点的负二分之一次幂，故段内积分收敛。令 $t=x-2k\pi$，第 $k$ 段等于首段积分乘 $e^{-k\pi}$。在 $(0,\pi)$ 内令 $G(t)=2e^{-t/2}\sqrt{\sin t}$，则
+实数平方根且分母非零要求 $\sin x>0$，故 $E$ 是 $(2k\pi,(2k+1)\pi)$（$k\ge0$）的并。每一段的端点奇性至多为距端点的负二分之一次幂，故段内积分收敛。令 $t=x-2k\pi$，第 $k$ 段等于首段积分乘 $e^{-k\pi}$。在 $(0,\pi)$ 内令 $G(t)=2e^{-t/2}\sqrt{\sin t}$，则
 \[
  G'(t)=e^{-t/2}\frac{\cos t-\sin t}{\sqrt{\sin t}}.
 \]
