@@ -87,7 +87,9 @@ if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
-for section, count, filename in (("3.5", 13, "scan-audit-ch03-05.csv"),
+for section, count, filename in (("3.3", 11, "scan-audit-ch03-03.csv"),
+                                  ("3.4", 23, "scan-audit-ch03-04.csv"),
+                                  ("3.5", 13, "scan-audit-ch03-05.csv"),
                                   ("4.1", 11, "scan-audit-ch04-01.csv"),
                                   ("4.2", 7, "scan-audit-ch04-02.csv"),
                                   ("4.3", 33, "scan-audit-ch04-03.csv"),
@@ -176,6 +178,8 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("3.3", 0, None, "scan-audit-ch03-03-body.csv"),
+    ("3.4", 0, None, "scan-audit-ch03-04-body.csv"),
     ("3.5", 0, None, "scan-audit-ch03-05-body.csv"),
     ("4.1", 0, None, "scan-audit-ch04-01-body.csv"),
     ("4.2", 0, None, "scan-audit-ch04-02-body.csv"),
