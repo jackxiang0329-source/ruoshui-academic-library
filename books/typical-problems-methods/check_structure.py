@@ -87,7 +87,8 @@ if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
-for section, count, filename in (("3.3", 11, "scan-audit-ch03-03.csv"),
+for section, count, filename in (("3.2", 36, "scan-audit-ch03-02.csv"),
+                                  ("3.3", 11, "scan-audit-ch03-03.csv"),
                                   ("3.4", 23, "scan-audit-ch03-04.csv"),
                                   ("3.5", 13, "scan-audit-ch03-05.csv"),
                                   ("4.1", 11, "scan-audit-ch04-01.csv"),
@@ -178,6 +179,7 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
 for section, start, stop, filename in (
+    ("3.2", 0, None, "scan-audit-ch03-02-body.csv"),
     ("3.3", 0, None, "scan-audit-ch03-03-body.csv"),
     ("3.4", 0, None, "scan-audit-ch03-04-body.csv"),
     ("3.5", 0, None, "scan-audit-ch03-05-body.csv"),
@@ -210,6 +212,13 @@ for section, start, stop, filename in (
     crosswalk = [
         (row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in body_scan_rows
     ]
+    if section == "3.2":
+        example_numbers = [
+            int(number) for title, _, _ in markers
+            for number in re.findall(r"^正文(?:例题[^（]*|补证)（例 3\.2\.(\d+)，", title)
+        ]
+        if example_numbers != list(range(1, 35)):
+            errors.append("section 3.2 must cover original examples 1–34 in order")
     if crosswalk != markers[start:stop]:
         errors.append(f"section {section} body scan crosswalk differs from the TeX inventory")
     if any(
