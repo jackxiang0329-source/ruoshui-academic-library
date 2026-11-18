@@ -165,28 +165,32 @@ if any(not 1 <= int(row["OCR起始行"]) <= int(row["OCR结束行"]) for row in 
     errors.append("body Markdown crosswalk has an invalid line range")
 report["reviewed_body_md_entries"] = len(body_md_rows)
 
-with (ROOT / "scan-audit-ch05-04-body-17-32.csv").open(encoding="utf-8", newline="") as stream:
-    later_body_rows = list(csv.DictReader(stream))
-section_54 = next(
-    contents for section, contents in zip(chapter_sections[1::2], chapter_sections[2::2])
-    if section == "5.4"
-)
-section_54_markers = re.findall(
-    r"\\begin\{peiproblem\}\{(正文[^}\n]+)\}\n\\peisourcepage\{(\d+)\}\{(\d+)\}",
-    section_54,
-)
-later_body_markers = [
-    (row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in later_body_rows
-]
-if later_body_markers != section_54_markers[reviewed_prefix_lengths["5.4"]:]:
-    errors.append("section 5.4 body scan crosswalk differs from the TeX inventory")
-if any(
-    int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20
-    or int(row["原书结束页"]) < int(row["原书题头页"])
-    for row in later_body_rows
+for section, start, stop, filename in (
+    ("5.3", 0, 16, "scan-audit-ch05-03-body-01-16.csv"),
+    ("5.4", reviewed_prefix_lengths["5.4"], None, "scan-audit-ch05-04-body-17-32.csv"),
 ):
-    errors.append("section 5.4 body scan crosswalk has an invalid page range")
-report["reviewed_body_scan_entries"] += len(later_body_rows)
+    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+        body_scan_rows = list(csv.DictReader(stream))
+    contents = next(
+        body for number, body in zip(chapter_sections[1::2], chapter_sections[2::2])
+        if number == section
+    )
+    markers = re.findall(
+        r"\\begin\{peiproblem\}\{(正文[^}\n]+)\}\n\\peisourcepage\{(\d+)\}\{(\d+)\}",
+        contents,
+    )
+    crosswalk = [
+        (row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in body_scan_rows
+    ]
+    if crosswalk != markers[start:stop]:
+        errors.append(f"section {section} body scan crosswalk differs from the TeX inventory")
+    if any(
+        int(row["整本PDF题头页"]) != int(row["原书题头页"]) + 20
+        or int(row["原书结束页"]) < int(row["原书题头页"])
+        for row in body_scan_rows
+    ):
+        errors.append(f"section {section} body scan crosswalk has an invalid page range")
+    report["reviewed_body_scan_entries"] += len(body_scan_rows)
 
 report.update({"reviewed_scan_entries": reviewed_scan_entries, "totals": dict(totals), "sections": len(seen_sections), "errors": errors,
                "status": "passed" if not errors else "failed"})
