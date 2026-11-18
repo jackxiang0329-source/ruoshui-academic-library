@@ -87,7 +87,8 @@ if dict(totals) != declared:
     errors.append(f"inventory changed: expected {declared}, found {dict(totals)}")
 chapter_six = (ROOT / "ch06.tex").read_text(encoding="utf-8")
 reviewed_scan_entries = 0
-for section, count, filename in (("5.2", 30, "scan-audit-ch05-02.csv"),
+for section, count, filename in (("5.1", 32, "scan-audit-ch05-01.csv"),
+                                  ("5.2", 30, "scan-audit-ch05-02.csv"),
                                   ("5.3", 15, "scan-audit-ch05-03.csv"),
                                   ("5.4", 18, "scan-audit-ch05-04.csv"),
                                   ("6.1", 23, "scan-audit-ch06-01.csv"),
