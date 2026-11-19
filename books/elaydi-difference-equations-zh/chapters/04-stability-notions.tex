@@ -1,0 +1,158 @@
+\section{稳定性的概念}
+
+考虑向量差分方程
+\begin{equation*}
+ x(n+1)=f(n,x(n)),\qquad x(n_0)=x_0,
+ \tag{4.2.1}\label{e:4.2.1}
+\end{equation*}
+其中 $x(n)\in\mathbb R^k$，$f:\mathbb Z_{\ge0}\times\mathbb R^k\to\mathbb R^k$ 对 $x$ 连续。若右端不显含 $n$，则称方程为\emph{自治的}或\emph{时不变的}。若存在正整数 $N$，使所有定义域内的 $(n,x)$ 满足 $f(n+N,x)=f(n,x)$，则称方程为\emph{周期的}。
+
+若对所有相关时刻 $n$ 都有 $f(n,x^*)=x^*$，则 $x^*$ 为平衡点。取 $y(n)=x(n)-x^*$，可将平衡点移到原点：
+\begin{equation*}
+ y(n+1)=f(n,y(n)+x^*)-x^*=g(n,y(n)).
+ \tag{4.2.2}\label{e:4.2.2}
+\end{equation*}
+在新坐标中，$x=x^*$ 对应于零解 $y=0$。以下可视计算方便决定是否平移坐标。第 3 章已经处理 $f(n,x)=A(n)x$ 时解的存在唯一性。此处同样从初值逐步迭代即可得到唯一的前向解（习题 4.2 第 9 题）。
+
+\paragraph{定义 4.2}
+设 $x(n,n_0,x_0)$ 是 \eqref{e:4.2.1} 的解。
+\begin{enumerate}[label=(\roman*)]
+ \item 若给定 $\varepsilon>0$ 和 $n_0\ge0$，存在 $\delta=\delta(\varepsilon,n_0)>0$，使得当 $\|x_0-x^*\|<\delta$ 时，对所有 $n\ge n_0$ 都有 $\|x(n,n_0,x_0)-x^*\|<\varepsilon$，则称 $x^*$ \emph{稳定}（S）。若 $\delta$ 可取为与 $n_0$ 无关，则称\emph{一致稳定}（US）。稳定性不成立时称\emph{不稳定}。
+ \item 若对每个 $n_0$ 存在 $\mu=\mu(n_0)>0$，使得从 $\|x_0-x^*\|<\mu$ 出发的解趋于 $x^*$，则称 $x^*$ \emph{有吸引性}（A）。若存在共同的半径 $\mu>0$，且每给 $\varepsilon>0$，都能选取只依赖于 $\varepsilon$ 的整数 $N$，使得当 $\|x_0-x^*\|<\mu$、$n\ge n_0+N$ 时都有 $\|x(n,n_0,x_0)-x^*\|<\varepsilon$，则称\emph{有一致吸引性}（UA）。\footnote{仅要求吸引半径与初始时刻无关，还不足以保证收敛所需的步数一致。本稿以原书随后给出的定量条件为准。}
+ \item 稳定且有吸引性称\emph{渐近稳定}（AS）。一致稳定且有一致吸引性称\emph{一致渐近稳定}（UAS）。
+ \item 若存在 $\delta>0,M>0$ 和 $0<\eta<1$，使对 $\|x_0-x^*\|<\delta$ 及所有 $n\ge n_0\ge0$ 都有
+ \[
+  \|x(n,n_0,x_0)-x^*\|\le M\|x_0-x^*\|\eta^{n-n_0},
+ \]
+ 则称 $x^*$ \emph{指数稳定}（ES）。
+ \item 若存在常数 $M>0$，使 $\|x(n,n_0,x_0)\|\le M$ 对所有 $n\ge n_0$ 成立，则称这条解\emph{有界}。该常数可以依赖于所选的解。
+\end{enumerate}
+若吸引范围为整个空间，称相应的吸引性或渐近稳定性是全局的。说全局一致吸引时，通常在每个有界初值集上要求一致的进入时间；若在（iv）中指数估计能对任意初值成立，则称全局指数稳定。图 \ref{fig:e-stable-phase} 忽略时间轴，只画出初值在 $\delta$ 邻域中的一条轨道及其所在的 $\varepsilon$ 邻域，这种图称为相图。图 \ref{fig:e-stable-time} 把时间作为第三坐标。图 \ref{fig:e-uniform-time} 示意一致渐近稳定：经过一致可选的步数后，所有允许的轨道都进入给定的 $\varepsilon$ 邻域并保持在内。图 \ref{fig:e-stability-order} 汇总这些概念之间的蕴含关系。
+\input{figures/04-stability-notions.tex}
+
+这些箭头一般不能反向。对于一些特殊系统则有等价关系。例如，对线性系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),
+ \tag{4.2.3}\label{e:4.2.3}
+\end{equation*}
+一致渐近稳定等价于指数稳定（见 §4.3）。对自治系统
+\begin{equation*}
+ x(n+1)=f(x(n)),
+ \tag{4.2.4}\label{e:4.2.4}
+\end{equation*}
+有下列结论。
+
+\paragraph{定理 4.3}
+对自治系统的平衡点 $x^*$，稳定与一致稳定等价，渐近稳定与一致渐近稳定等价。一致吸引蕴含吸引。仅有吸引性时，吸引半径可取为与初始时刻无关；达到给定精度所需的步数未必能对所有允许的初值一致选取。\footnote{原书的第三条按吸引半径给出等价结论。采用定义 4.2 的定量条件时需要区分半径和进入时间。例 4.5 给出了吸引点不能取一致进入时间的情形。}
+
+\emph{证明.} 由自治性和唯一性，对于任意 $n_0,m_0$ 与 $j\ge0$，从同一 $x_0$ 出发后第 $j$ 步的状态相同。因此初始时刻不影响稳定半径或吸引半径的选取。若 $x^*$ 渐近稳定，取一个闭球 $K$ 包含于吸引邻域。对给定 $\varepsilon$，由稳定性选一个较小的进入球，使从其中出发的轨道始终在 $\varepsilon$ 邻域内。$K$ 中每个点都在有限步后进入该小球，且由有限次迭代的连续性，该点的某个邻域在同一步也进入小球。用有限个这样的邻域覆盖 $K$，取所对应步数的最大值即得一致吸引。反向蕴含直接来自定义。\hfill$\square$
+
+以下例子说明上述概念。
+\begin{enumerate}
+ \item 标量方程 $x(n+1)=x(n)$ 的解恒等于 $x_0$，故零解一致稳定，但不具有吸引性。
+ \item 标量方程 $x(n+1)=a(n)x(n)$ 的解为
+ \begin{equation*}
+  x(n,n_0,x_0)=\left(\prod_{i=n_0}^{n-1}a(i)\right)x_0.
+  \tag{4.2.5}\label{e:4.2.5}
+ \end{equation*}
+ 规定空积为 $1$。于是有下列四条判据。
+ \begin{enumerate}[label=(\roman*)]
+  \item 稳定当且仅当，对每个 $n_0$ 存在 $M(n_0)$ 使所有 $n\ge n_0$ 满足
+  \begin{equation*}
+   \left|\prod_{i=n_0}^{n-1}a(i)\right|\le M(n_0).
+   \tag{4.2.6}\label{e:4.2.6}
+  \end{equation*}
+  例如 $a(i)=1+\eta^i$、$0<\eta<1$ 时，由 $1+u\le e^u$，
+  \[
+   \prod_{i=n_0}^{n-1}(1+\eta^i)\le\exp\left(\sum_{i=n_0}^{\infty}\eta^i\right)
+   =\exp\left(\frac{\eta^{n_0}}{1-\eta}\right).
+  \]
+  取 $\delta=\varepsilon/(2M(n_0))$ 即可。事实上这个界还可统一取为 $\exp(1/(1-\eta))$。
+  \item 一致稳定当且仅当存在与 $n_0$ 无关的常数 $M>0$，使
+  \begin{equation*}
+   \left|\prod_{i=n_0}^{n-1}a(i)\right|\le M\qquad(n\ge n_0).
+   \tag{4.2.7}\label{e:4.2.7}
+  \end{equation*}
+  若 $a(i)=\sin(i+1)$，可取 $M=1$。
+  \item 渐近稳定当且仅当对每个 $n_0$ 有
+  \begin{equation*}
+   \lim_{n\to\infty}\left|\prod_{i=n_0}^{n-1}a(i)\right|=0.
+   \tag{4.2.8}\label{e:4.2.8}
+  \end{equation*}
+  取 $a(i)=(i+1)/(i+2)$，则 $x(n,n_0,x_0)=(n_0+1)x_0/(n+1)$。零解是全局渐近稳定且一致稳定的，但不是一致渐近稳定的（见习题 4.2 第 6 题）。
+  \item 一致渐近稳定（等价于指数稳定）当且仅当存在 $M>0$ 和 $0<\eta<1$，使
+  \begin{equation*}
+   \left|\prod_{i=n_0}^{n-1}a(i)\right|\le M\eta^{n-n_0}\qquad(n\ge n_0).
+   \tag{4.2.9}\label{e:4.2.9}
+  \end{equation*}
+  例如 $a(i)=1/i$（$i\ge1$）满足此条件（见习题 4.2 第 8 题）。
+ \end{enumerate}
+\end{enumerate}
+
+下面两个例子展示稳定但非一致稳定，以及有吸引性但不稳定的情形。第二例由 Bernd Aulbach 教授提供。
+
+\paragraph{例 4.4}
+考虑 $x(n+1)=\tfrac{n+1}{2}[x(n)]^2$。逐次代入得
+\[
+ x(n,n_0,x_0)=x_0^{2^{n-n_0}}
+ \prod_{j=n_0}^{n-1}\left(\frac{j+1}{2}\right)^{2^{n-1-j}}.
+\]
+若置 $u(n)=(n+1)|x(n)|$，则 $u(n+1)=\frac{n+2}{2(n+1)}u(n)^2\le u(n)^2$。因此 $u(n_0)<1$ 时有 $x(n)\to0$。取 $\delta=\min(1,\varepsilon)/(n_0+1)$，则从 $|x_0|<\delta$ 出发一直有 $|x(n)|<\varepsilon$，故零解稳定。对任意拟取的共同半径 $\delta>0$，选择 $|x_0|=\delta/2$，并取足够大的 $n_0$，可使第一步 $|x(n_0+1)|\ge1$，故零解非一致稳定。同样可使 $u(n_0)>2$，此时 $u(n+1)/2\ge (u(n)/2)^2$，解不趋于零，所以也不存在统一的吸引半径。
+
+\paragraph{例 4.5}
+在极坐标中考虑
+\[
+ r(n+1)=\sqrt{r(n)},\qquad
+ \theta(n+1)=\sqrt{2\pi\theta(n)},\qquad r>0,quad 0\le\theta<2\pi.
+\]
+角度按圆周识别。若 $r_0=r(0)$、$\theta_0=\theta(0)$，则
+\[
+ r(n)=r_0^{2^{-n}},\qquad
+ \theta(n)=(2\pi)^{1-2^{-n}}\theta_0^{2^{-n}}.
+\]
+半径趋于 $1$。若 $\theta_0=0$，角度恒为零；若 $0<\theta_0<2\pi$，轨道沿逆时针方向转动且角度趋于 $2\pi$，所以在平面中也趋于 $(1,0)$。然而取 $r_0=1$ 和 $\theta_0=2\pi\,2^{-2^m}$，则第 $m$ 步到达角度 $\pi$。初值可任意接近平衡点，却能在任意晚的指定时刻到达其对侧。因此该点有吸引性但不稳定，也没有一致吸引性（图 \ref{fig:e-unstable-attractor}）。
+
+一维连续映射没有这种吸引而不稳定的平衡点（定理 4.7）。若允许不连续，便可以构造下例。
+
+\paragraph{例 4.6}
+对 $\mu>0$，令
+\[
+ G_\mu(x)=\begin{cases}-2x,&x<\mu,\\0,&x\ge\mu.\end{cases}
+\]
+考察 $x(n+1)=G_\mu(x(n))$。当 $x_0\ne0$ 时，设 $j$ 为最小的非负整数，使 $(-2)^jx_0\ge\mu$。这样的 $j$ 存在，因为正号的项沿交替序列无界增长。在 $0\le n\le j$ 时有 $x(n)=(-2)^nx_0$，以后恒为零。若 $x_0=0$，解始终为零。可见零点吸引所有初值。不过，只要 $x_0\ne0$，便至少有一步的状态达到 $\mu$，所以零点不稳定（图 \ref{fig:e-discontinuous-stability}）。\footnote{原书分段通项仅检查前一步，漏掉可能在更早时已达到阈值的情形。这里改用首次到达时刻。}
+\input{figures/04-stability-examples.tex}
+\FloatBarrier
+
+\paragraph{定理 4.7（文献 [132]）}
+实直线上的连续映射不能有一个有吸引性而不稳定的固定点。下述判据无需映射可微。
+
+\paragraph{定理 4.8（文献 [135]）}
+连续映射 $f$ 的固定点 $x^*$ 渐近稳定，当且仅当存在含 $x^*$ 的开区间 $(a,b)$，使
+\[
+ f^2(x)>x\quad(a<x<x^*),\qquad f^2(x)<x\quad(x^*<x<b).
+\]
+证明见附录 C。
+
+\emph{定理 4.7 的全局吸引情形.} 若 $x^*$ 全局吸引，则 $f^2(x)=x$ 只有解 $x^*$。连续函数 $f^2(x)-x$ 在 $x^*$ 两侧分别具有固定符号。若在左侧为负，则从 $x_0<x^*$ 出发的偶数次迭代严格下降，不可能趋于 $x^*$；若在右侧为正，同理得到严格上升的偶数次迭代。故左侧必为正，右侧必为负，由定理 4.8 得到渐近稳定。\hfill$\square$
+
+\subsection*{第 4.2 节习题}
+\addcontentsline{toc}{subsection}{第 4.2 节习题}
+\begin{enumerate}
+ \item 对 $x(n+1)=ax(n)$ 证明：（i）若 $|a|<1$，零解一致渐近稳定；（ii）若 $|a|=1$，零解一致稳定；（iii）若 $|a|>1$，零解不稳定。
+ \item （a）证明 $x(n+1)=a(n)x(n)$ 的零解稳定当且仅当 \eqref{e:4.2.6} 成立。（b）证明 $x(n+1)=(1+\eta^n)x(n)$（$0<\eta<1$）的零解稳定。
+ \item （a）证明 $x(n+1)=a(n)x(n)$ 的零解一致稳定当且仅当 \eqref{e:4.2.7} 成立。（b）证明 $x(n+1)=\sin(n+1)x(n)$ 的零解一致稳定。
+ \item 证明 $x(n+1)=\frac{n+1}{n+2}x(n)$ 的零解渐近稳定。
+ \item 证明 $x(n+1)=a(n)x(n)$ 的零解渐近稳定当且仅当 \eqref{e:4.2.8} 成立。
+ \item 证明第 4 题方程的零解非一致渐近稳定。
+ \item 证明 $x(n+1)=a(n)x(n)$ 的零解一致渐近稳定当且仅当 \eqref{e:4.2.9} 对某些 $M>0$ 与 $0<\eta<1$ 成立。
+ \item 证明 $x(n+1)=x(n)/n$（$n\ge1$）的零解一致渐近稳定。
+ \item 证明 \eqref{e:4.2.1} 的前向解存在且唯一。
+ \item 对以下系统，证明零解全局吸引但不稳定。在原点令两个增量均为零：
+ \[
+ \begin{aligned}
+  x(n+1)&=x(n)+\frac{x(n)^2[y(n)-x(n)]+y(n)^5}{[x(n)^2+y(n)^2]+[x(n)^2+y(n)^2]^3},\\
+  y(n+1)&=y(n)+\frac{y(n)^2[y(n)-2x(n)]}{[x(n)^2+y(n)^2]+[x(n)^2+y(n)^2]^3}.
+ \end{aligned}
+ \]
+ \item 在单位圆上令 $r(n+1)=1$、$\theta(n+1)=\sqrt{2\pi\theta(n)}$（$0\le\theta<2\pi$）。证明固定点 $(1,0)$ 全局吸引但不稳定。
+\end{enumerate}

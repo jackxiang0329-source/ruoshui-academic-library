@@ -77,3 +77,10 @@
 | Neumann series | Neumann 级数 |
 | tridiagonal Toeplitz matrix | 三对角 Toeplitz 矩阵 |
 | induced operator norm | 诱导算子范数 |
+| uniformly stable | 一致稳定 |
+| uniformly attracting | 有一致吸引性 |
+| uniformly asymptotically stable | 一致渐近稳定 |
+| exponentially stable | 指数稳定 |
+| phase portrait | 相图 |
+| stable subspace / unstable subspace | 稳定子空间 / 不稳定子空间 |
+| hyperbolic matrix | 双曲矩阵 |

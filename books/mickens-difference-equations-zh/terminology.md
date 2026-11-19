@@ -64,3 +64,7 @@
 | partial fraction expansion | 部分分式展开 |
 | reduced rational function | 已约分的有理函数 |
 | simultaneous difference equations | 联立差分方程 |
+| symbolic method | 符号法 |
+| separation of variables | 分离变量法 |
+| separation constant | 分离常数 |
+| repeated operator factor | 重算子因子 |
