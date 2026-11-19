@@ -128,3 +128,9 @@
 | characteristic coordinate | 特征坐标 |
 | absorption time | 吸收时间 |
 | transmission capacity | 传输容量 |
+| falling factorial power | 降阶乘幂 |
+| indicial equation | 指标方程 |
+| reflection formula | 反射公式 |
+| digamma function | Digamma 函数 |
+| Euler–Mascheroni constant | Euler–Mascheroni 常数 |
+| principal branch | 主分支 |

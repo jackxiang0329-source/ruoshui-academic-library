@@ -141,3 +141,9 @@
 | continued fraction | 连分数 |
 | approximant | 逼近分数 |
 | fundamental recurrence formula | 基本递推公式 |
+| equivalent continued fractions | 等价连分数 |
+| regular continued fraction | 正规连分数 |
+| monic polynomial | 首一多项式 |
+| weight function | 权函数 |
+| three-term recurrence | 三项递推 |
+| ultraspherical polynomial | 超球面多项式 |
