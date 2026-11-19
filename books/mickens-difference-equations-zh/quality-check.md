@@ -276,3 +276,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-19/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `b979754ee24004538fa603630a80568e8d57ca93fa616ecb493cea45e6a71390`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-19) 指向编译所用源码提交 `20acb6936f0d4fba564cd1ebaa8676ba4fb7da56`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44588826552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十批译稿校核
+
+- 对照原印第 348–369、371–376 页，验证习题 7.1–7.177 的编号和章内引用，核对式 (8.1)–(8.50)，含子式 8.5a、8.5b。
+- 用二阶 Taylor 多项式核实习题 7.26 的 Newton 修正式，用精确有理数核实习题 7.163 的比较方向。捕食–猎物习题 7.128、接种习题 7.148 和期望局数习题 7.165 的符号或缺项均在正文注明依据。
+- 用特征方程验证两个离散分离解及常系数重根项。对带混合偏导的波动方程作符号代入，校正式 (8.46) 的线性项与式 (8.49) 的时间指数。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 234 页 A4 PDF。核对新增页面、数学公式和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-20/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `36365596e3e987f82a64a82f41672eaa61ae0f0ffc40c5988a220010251f6b53`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-20) 指向编译所用源码提交 `c6657e873d189536adda8eca6377574a0020bb69`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44621507552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

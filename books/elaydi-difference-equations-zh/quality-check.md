@@ -278,3 +278,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-19/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `208711b7cabbec7c7ae0fd6722aa3689697479ae6f12717b288f57f87fc0bee7`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-19) 指向编译所用源码提交 `20acb6936f0d4fba564cd1ebaa8676ba4fb7da56`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44588826552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十批译稿校核
+
+- 对照原印第 382–395、397–400 页，核对 33 个公式编号、14 道习题和 3 道专题。用压缩条件核对定理 8.40，逆向构造在和式中使用给定解。定理 8.41 保留绝对误差结论，推论 8.43 补充按特征根模缩放所需的加权可和条件。
+- 代入例 8.50 的两个特征方向，核实矩阵左上元应为 −1。核查引理 8.54–8.55 的固定最大分量与上极限论证，并用伴随矩阵特征向量的首分量恢复定理 8.9 中带符号的标量比值。
+- 用 Möbius 矩阵乘积及有理数样例验证连分数分子分母递推、行列式恒等式和望远镜求和。区分迭代中间分母为零和最终极限的定义。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 195 页 A4 PDF。核对新增页面、数学公式和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-20/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `32eb365290a45fee0c8f74301595b71e983b1b08b2b0a818b66d23397e281c11`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-20) 指向编译所用源码提交 `c6657e873d189536adda8eca6377574a0020bb69`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44621507552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
