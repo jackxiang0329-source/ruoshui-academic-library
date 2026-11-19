@@ -100,3 +100,9 @@
 - 核对二阶稳定性判据与特征根位置。振荡按两种符号均反复出现理解，区别于逐项交替。Riccati 变换注明分母的适用区间，Pielou 例题区分正初值、零初值及参数范围。
 - 对赌徒破产概率、国民收入递推和信道容量作精确递推或符号核验。第 2.7 节习题 5 恢复期望局数递推的常数项，习题 18 恢复中点差商的分母 \(2h\)。消息计数注明空前缀对初值的影响。
 - 用 ElegantBook 4.7 和 XeLaTeX 编译为 67 页 A4 PDF，核查新增公式、图表、习题及版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第六批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-06/elaydi-difference-equations-zh.pdf)，SHA-256 为 `24c75a4b3915bba47f788b9fe34840d56512c3b11fc943d5b1bc77e350790efe`，与发布附件的摘要一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-06) 对应源码提交 `4fd33566515146ae9a70e2f1418ed83b1810867c`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44458586899) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。
