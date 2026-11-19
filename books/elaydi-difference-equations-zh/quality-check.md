@@ -265,3 +265,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-18/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `dacfa45cd4d0d12d822bf35a9ad4dc0d33437458724c1610ea6dde46cf04af5a`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-18) 指向编译所用源码提交 `312d807ab57adaf52cf1b1eac7beeff758780a91`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44582984726) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十九批译稿校核
+
+- 对照原印第 360–382 页，核对 §§8.4–8.6 的 69 个公式编号、33 道习题和图 8.1–8.2。保留例 8.26 所印的递推，按实际极限矩阵复算其特征多项式与特征向量。
+- 验证式 (8.4.22) 的乘积上限、式 (8.4.25) 的相似变换、定理 8.34 中平方根的符号，以及式 (8.5.16) 的整数计数。对习题 8.5 第 10 题按常值解反例订正结论。
+- 从 Birkhoff–Adams 定理的系数比较重新求出 c_i(1)，用符号展开验证两种 Apéry 渐近解的一次项。逐项检查 Laguerre 共轭解的组合和共同前因子。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 187 页 A4 PDF。核对新增页面、图表和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十九批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-19/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `208711b7cabbec7c7ae0fd6722aa3689697479ae6f12717b288f57f87fc0bee7`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-19) 指向编译所用源码提交 `20acb6936f0d4fba564cd1ebaa8676ba4fb7da56`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44588826552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

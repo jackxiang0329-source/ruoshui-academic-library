@@ -263,3 +263,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-18/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `22ec4d9e50bad6af591b855ab285fd4e2fb4e434945b2f0cee953de49b0f6f53`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-18) 指向编译所用源码提交 `312d807ab57adaf52cf1b1eac7beeff758780a91`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44582984726) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十九批译稿校核
+
+- 对照原印第 322–348 页，核对式 (7.560)–(7.667)（原书跳过 7.599，7.629 含 a、b）、图 7.34–7.35、表 7.3–7.4。按前两式补回红细胞递推式 (7.563) 的 f，并由 Jacobian 复算通气反馈及流行波的特征方程。
+- 按离散轨道核对简单流行病模型的峰值位置，区分流行波线性化的等幅振荡与非线性稳定性。复算城乡迁移矩阵的总量与偏差模态。
+- 用有理数验证破产概率的边界条件和递推式，复算表 7.3 全部 25 个概率及公平游戏的精确期望 0。独立枚举表 7.4 的全部信号串。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 220 页 A4 PDF。核对新增页面、图表和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十九批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-19/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `b979754ee24004538fa603630a80568e8d57ca93fa616ecb493cea45e6a71390`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-19) 指向编译所用源码提交 `20acb6936f0d4fba564cd1ebaa8676ba4fb7da56`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44588826552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

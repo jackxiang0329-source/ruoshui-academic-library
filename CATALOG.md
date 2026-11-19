@@ -23,8 +23,8 @@
 | [《未解决的数学问题选编》](books/unsolved-mathematical-problems-zh/) | *A Selection of Unsolved Problems in Mathematics: A Compendium of Open Questions* | 编选者待核实 | 数学开放问题、研究题选编 | 旧库 6 份原始文件中 5 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《未解决的数论及几何问题》](books/unsolved-number-theory-geometry-zh/) | *Old and New Unsolved Problems in Plane Geometry and Number Theory* | Victor Klee、Stan Wagon | 平面几何、数论、开放问题 | 旧库 53 份原始文件中 52 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/) | *Задачи студенческих математических олимпиад с указаниями и решениями* | 贝尔科维奇、费季、什雷科夫 | 大学数学竞赛、俄语译稿 | 旧库 30 份原始文件中 29 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
-| [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1–7 章已译完，第 8 章译至 §8.3。第十八批新增 §§8.2–8.3 和 34 道编号习题，累积 PDF 175 页。 |
-| [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–6 章已译完，第 7 章译至 §7.10.2。第十八批新增 §7.9 及种群与捕捞模型，重绘 7 幅编号图，累积 PDF 208 页。 |
+| [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1–7 章已译完，第 8 章译至 §8.6。第十九批新增 §§8.4–8.6、33 道习题和 2 幅编号图，累积 PDF 187 页。 |
+| [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–6 章已译完，第 7 章译至 §7.11。第十九批补齐生物科学余节和社会科学五小节，新增 2 幅图和 2 张表，累积 PDF 220 页。 |
 
 ## 二、逐书介绍与资源
 
@@ -277,13 +277,13 @@
 
 **内容简介：** 以一阶差分方程和离散动力系统为起点，讨论线性方程、稳定性、振荡、渐近分析、控制理论与应用。
 
-**翻译进度：** 第三版第 1–7 章已译完，第 8 章译至 §8.3。第十八批新增 §§8.2–8.3 和 34 道编号习题，累积 PDF 175 页。
+**翻译进度：** 第三版第 1–7 章已译完，第 8 章译至 §8.6。第十九批新增 §§8.4–8.6、33 道习题和 2 幅编号图，累积 PDF 187 页。
 
-**质检说明：** 完成第十八批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
+**质检说明：** 完成第十九批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
 
 **源文件：** [本书工程](books/elaydi-difference-equations-zh/) · [进度台账](books/elaydi-difference-equations-zh/progress.md) · [质检记录](books/elaydi-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-18/elaydi-difference-equations-zh.pdf)
-**说明：** 第三版，Springer。正文从原印第 360 页 §8.4「高阶差分方程」续译。
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-19/elaydi-difference-equations-zh.pdf)
+**说明：** 第三版，Springer。正文从原印第 382 页 §8.7「非线性差分方程」续译。
 
 ### 17. 《差分方程：理论、应用与进阶专题》
 
@@ -293,13 +293,13 @@
 
 **内容简介：** 从差分学与常差分方程出发，介绍线性与非线性递推、偏差分方程、模型应用及进阶专题。
 
-**翻译进度：** 第三版第 1–6 章已译完，第 7 章译至 §7.10.2。第十八批新增 §7.9 及种群与捕捞模型，重绘 7 幅编号图，累积 PDF 208 页。
+**翻译进度：** 第三版第 1–6 章已译完，第 7 章译至 §7.11。第十九批补齐生物科学余节和社会科学五小节，新增 2 幅图和 2 张表，累积 PDF 220 页。
 
-**质检说明：** 完成第十八批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
+**质检说明：** 完成第十九批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
 
 **源文件：** [本书工程](books/mickens-difference-equations-zh/) · [进度台账](books/mickens-difference-equations-zh/progress.md) · [质检记录](books/mickens-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-18/mickens-difference-equations-zh.pdf)
-**说明：** 第三版，CRC Press。正文从原印第 322 页 §7.10.3「红细胞生成」续译。
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-19/mickens-difference-equations-zh.pdf)
+**说明：** 第三版，CRC Press。正文从原印第 348 页 §7.12「其他应用」续译。
 
 ## 三、后续新增图书的维护方法
 
