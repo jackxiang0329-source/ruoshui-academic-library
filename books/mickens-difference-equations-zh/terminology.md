@@ -46,3 +46,10 @@
 | variation of constants | 常数变易法 |
 | reduction of order | 降阶 |
 | operator factorization | 算子分解 |
+| Sturm–Liouville difference equation | Sturm–Liouville 差分方程 |
+| separated boundary conditions | 分离边界条件 |
+| weight function | 权函数 |
+| eigenvalue / eigenfunction | 特征值 / 特征函数 |
+| orthonormal set | 标准正交组 |
+| characteristic equation / characteristic root | 特征方程 / 特征根 |
+| multiplicity | 重数 |

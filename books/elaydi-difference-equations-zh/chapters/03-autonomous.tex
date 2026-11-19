@@ -1,0 +1,234 @@
+\chapter{线性差分方程组}\label{e:ch3}
+
+上一章研究了只含一个自变量和一个因变量的线性差分方程。实际问题中经常有多个因变量，因此本章讨论由两个或更多因变量组成的一阶差分方程组。这类方程组可用于描述竞争物种的种群变化、相互作用物体的运动，以及控制系统、神经系统和电路中的离散过程。我们还将把第 2 章的高阶线性差分方程化为一阶方程组。这个变换对边值和振荡问题未必简化求解，在稳定性理论中却很有用，参见 [3]、[79]、[87]。
+
+\section{自治（时不变）系统}\label{e:autonomous-systems}
+
+考察由 $k$ 个线性方程组成的系统
+\[
+ x_i(n+1)=a_{i1}x_1(n)+a_{i2}x_2(n)+\cdots+a_{ik}x_k(n),
+ \qquad i=1,\ldots,k.
+\]
+将分量合成列向量，可写成
+\begin{equation*}
+ x(n+1)=Ax(n),
+ \tag{3.1.1}\label{e:autonomous-system}
+\end{equation*}
+其中 $x(n)=(x_1(n),\ldots,x_k(n))^{\mathsf T}\in\mathbb R^k$，$A=(a_{ij})$ 是 $k\times k$ 实非奇异矩阵，$\mathsf T$ 表示转置。由于 $A$ 不随 $n$ 变化，这个系统是自治的，也称时不变系统。非自治（时变）系统将在第 3.2 节讨论。
+
+给定某一 $n_0\ge0$ 处的初值 $x(n_0)=x_0$，便得到初值问题。逐步迭代（或代入检验）即得解
+\begin{equation*}
+ x(n,n_0,x_0)=A^{n-n_0}x_0,\qquad n\ge n_0,
+ \tag{3.1.2}\label{e:autonomous-initial-solution}
+\end{equation*}
+其中 $A^0=I$，$I$ 是 $k\times k$ 单位矩阵。特别地，$x(n_0,n_0,x_0)=x_0$。若 $n_0=0$，可简写为 $x(n,x_0)$ 或 $x(n)$。一般地令 $y(m)=x(n_0+m)$，则系统化为
+\begin{align*}
+ y(m+1)&=Ay(m), &\tag{3.1.3}\label{e:autonomous-shifted}\\
+ y(m)&=A^my(0),\qquad y(0)=x(n_0). &\tag{3.1.4}\label{e:autonomous-shifted-solution}
+\end{align*}
+可见将起始指标平移至 $0$ 不失一般性。相应的常系数微分方程初值问题 $x'(t)=Ax(t)$、$x(t_0)=x_0$ 的解是 $x(t)=e^{A(t-t_0)}x_0$。
+
+\subsection{Putzer 算法的离散形式}
+
+在微分方程中，可用 Putzer 算法计算 $e^{At}$。下面构造计算 $A^n$ 的对应算法。先回顾所需的矩阵知识。记 $\mathbb C$ 为复数域。实矩阵 $A$ 的一个特征值，是使某个非零 $\xi\in\mathbb C^k$ 满足 $A\xi=\lambda\xi$ 的数 $\lambda$，即
+\begin{equation*}
+ (A-\lambda I)\xi=0.
+ \tag{3.1.5}\label{e:eigenvector}
+\end{equation*}
+有非零解的充要条件是 $\det(A-\lambda I)=0$。令 $p(\lambda)=\det(\lambda I-A)$，则特征方程是
+\begin{equation*}
+ p(\lambda)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_{k-1}\lambda+a_k=0.
+ \tag{3.1.6}\label{e:matrix-characteristic-equation}
+\end{equation*}
+若按代数重数列出特征值 $\lambda_1,\ldots,\lambda_k$，则
+\begin{equation*}
+ p(\lambda)=\prod_{j=1}^k(\lambda-\lambda_j).
+ \tag{3.1.7}\label{e:matrix-characteristic-factors}
+\end{equation*}
+
+\medskip\noindent\textbf{定理 3.1（Cayley–Hamilton 定理）}\quad
+每个方阵都满足自己的特征方程。也就是说，
+\begin{align*}
+ p(A)&=\prod_{j=1}^k(A-\lambda_jI)=0,
+   &\tag{3.1.8}\label{e:cayley-hamilton-factors}\\
+ A^k+a_1A^{k-1}+a_2A^{k-2}+\cdots+a_kI&=0.
+   &\tag{3.1.9}\label{e:cayley-hamilton-equation}
+\end{align*}
+
+\subsection{矩阵幂 \texorpdfstring{$A^n$}{A 的 n 次幂} 的算法}
+
+设 $A$ 是 $k\times k$ 实矩阵。我们寻找表示
+\begin{equation*}
+ A^n=\sum_{j=1}^s u_j(n)M(j-1),
+ \tag{3.1.10}\label{e:putzer-ansatz}
+\end{equation*}
+其中 $u_j(n)$ 为待定标量函数，矩阵 $M(j)$ 按下式定义：
+\begin{equation*}
+ M(j)=(A-\lambda_jI)M(j-1),\qquad M(0)=I.
+ \tag{3.1.11}\label{e:putzer-matrix-recurrence}
+\end{equation*}
+展开递推得
+\begin{equation*}
+ M(j)=(A-\lambda_jI)\cdots(A-\lambda_1I)
+      =\prod_{i=1}^j(A-\lambda_iI),\qquad 1\le j\le k.
+ \tag{3.1.12}\label{e:putzer-matrix-product}
+\end{equation*}
+各因子都是 $A$ 的多项式，因而可以交换。由 Cayley–Hamilton 定理，$M(k)=0$，继续乘上同类因子仍为零。由此采用
+\begin{equation*}
+ A^n=\sum_{j=1}^k u_j(n)M(j-1).
+ \tag{3.1.13}\label{e:putzer-expansion}
+\end{equation*}
+在 $n=0$ 时，应满足
+\begin{equation*}
+ I=u_1(0)I+u_2(0)M(1)+\cdots+u_k(0)M(k-1).
+ \tag{3.1.14}\label{e:putzer-initial-matrix}
+\end{equation*}
+可以选择
+\begin{equation*}
+ u_1(0)=1,\qquad u_2(0)=\cdots=u_k(0)=0.
+ \tag{3.1.15}\label{e:putzer-initial-data}
+\end{equation*}
+从 $A^{n+1}=AA^n$ 和 $AM(j-1)=M(j)+\lambda_jM(j-1)$ 得到
+\begin{equation*}
+ \sum_{j=1}^k u_j(n+1)M(j-1)=
+ \sum_{j=1}^k u_j(n)[M(j)+\lambda_jM(j-1)].
+ \tag{3.1.16}\label{e:putzer-coefficients}
+\end{equation*}
+在右端重排各项，令左端每个 $M(j-1)$ 前的系数与之相同，可取
+\begin{equation*}
+ \begin{aligned}
+ u_1(n+1)&=\lambda_1u_1(n),& u_1(0)&=1,\\
+ u_j(n+1)&=\lambda_j u_j(n)+u_{j-1}(n),& u_j(0)&=0,\quad j=2,\ldots,k.
+ \end{aligned}
+ \tag{3.1.17}\label{e:putzer-scalar-recurrence}
+\end{equation*}
+这组选择的充分性不要求矩阵 $M(j)$ 线性无关。由一阶差分方程公式得到
+\begin{equation*}
+ u_1(n)=\lambda_1^n,\qquad
+ u_j(n)=\sum_{i=0}^{n-1}\lambda_j^{\,n-1-i}u_{j-1}(i),
+ \quad j=2,\ldots,k.
+ \tag{3.1.18}\label{e:putzer-scalar-solution}
+\end{equation*}
+式 \eqref{e:putzer-matrix-product} 和 \eqref{e:putzer-scalar-solution} 给出计算 $A^n$ 的 Putzer 算法。进一步的讨论和其他算法见 Elaydi 与 Harris [46]。
+
+\medskip\noindent\textbf{例 3.2}\quad 求 $A^n$，其中
+$A=\begin{pmatrix}0&1&1\\-2&3&1\\-3&1&4\end{pmatrix}$。
+
+\noindent\textbf{解}\quad 展开 $\det(\lambda I-A)$ 得
+$p(\lambda)=\lambda^3-7\lambda^2+16\lambda-12=(\lambda-2)^2(\lambda-3)$。
+取 $\lambda_1=\lambda_2=2,\ \lambda_3=3$，则
+\[
+ M(0)=I,\quad M(1)=A-2I=\begin{pmatrix}-2&1&1\\-2&1&1\\-3&1&2\end{pmatrix},
+ \quad M(2)=(A-2I)^2=\begin{pmatrix}-1&0&1\\-1&0&1\\-2&0&2\end{pmatrix}.
+\]
+于是 $u_1(n)=2^n$，$u_2(n)=\sum_{i=0}^{n-1}2^{n-1-i}2^i=n2^{n-1}$，
+\[
+ u_3(n)=\sum_{i=0}^{n-1}3^{n-1-i}i2^{i-1}
+ =\frac{3^{n-1}}2\sum_{i=0}^{n-1}i(2/3)^i
+ =3^n-2^n-n2^{n-1}.
+\]
+最后一步用表 1.1 中的有限和。利用式 \eqref{e:putzer-expansion}，记 $a=2^n$、$b=n2^{n-1}$、$c=3^n$，得到
+\[
+ A^n=aI+bM(1)+(c-a-b)M(2)
+ =\begin{pmatrix}
+ 2a-c-b&b&c-a\\
+ a-c-b&a+b&c-a\\
+ 2a-2c-b&b&2c-a
+ \end{pmatrix}.
+\]
+\noindent\textit{译注。} 原印 $u_1(n)$ 写作 $4^n$，矩阵幂的左上角也有误。此处按特征值与矩阵乘法订正。
+
+\medskip\noindent\textbf{例 3.3}\quad 求 $x(n+1)=Ax(n)$ 的解，其中
+$A=\begin{pmatrix}4&1&2\\0&2&-4\\0&1&6\end{pmatrix}$。
+
+\noindent\textbf{解}\quad 特征行列式 $\det(A-\lambda I)=(4-\lambda)(\lambda-4)^2$，故三个特征值都为 $4$。有
+\[
+ M(0)=I,\qquad M(1)=A-4I=\begin{pmatrix}0&1&2\\0&-2&-4\\0&1&2\end{pmatrix},
+ \qquad M(2)=M(1)^2=0.
+\]
+式 \eqref{e:putzer-scalar-solution} 给出
+$u_1(n)=4^n$、$u_2(n)=n4^{n-1}$ 和
+$u_3(n)=4^{n-2}\sum_{i=0}^{n-1}i=\tfrac12 n(n-1)4^{n-2}$。
+因 $M(2)=0$，只保留前两项。记 $a=4^n,\ b=n4^{n-1}$，则
+\[
+ A^n=\begin{pmatrix}a&b&2b\\0&a-2b&-4b\\0&b&a+2b\end{pmatrix},
+ \qquad
+ x(n)=\begin{pmatrix}
+ a x_1(0)+b x_2(0)+2b x_3(0)\\
+ (a-2b)x_2(0)-4b x_3(0)\\
+ b x_2(0)+(a+2b)x_3(0)
+ \end{pmatrix}.
+\]
+\FloatBarrier
+
+\subsection*{第 3.1 节习题}
+\addcontentsline{toc}{subsection}{第 3.1 节习题}
+
+第 1 至 4 题用离散 Putzer 算法计算 $A^n$。
+\begin{enumerate}[label=\arabic*.]
+\item $A=\begin{pmatrix}1&1\\-2&4\end{pmatrix}$。
+\item $A=\begin{pmatrix}-1&2\\3&0\end{pmatrix}$。
+\item $A=\begin{pmatrix}1&2&-1\\0&1&0\\4&-4&5\end{pmatrix}$。
+\item $A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$。
+\item 求解
+ \[
+ \begin{aligned}
+ x_1(n+1)&=-x_1(n)+x_2(n), &x_1(0)&=1,\\
+ x_2(n+1)&=2x_2(n),        &x_2(0)&=2.
+ \end{aligned}
+ \]
+\item 求解 $x_1(n+1)=x_2(n)$，$x_2(n+1)=x_3(n)$，
+ $x_3(n+1)=2x_1(n)-x_2(n)+x_3(n)$。
+\item 求解 $x(n+1)=Ax(n)$，其中
+ $A=\begin{pmatrix}1&-2&-2\\0&0&-1\\0&2&3\end{pmatrix}$，
+ $x(0)=(1,1,0)^{\mathsf T}$。
+\item 求解 $x(n+1)=Ax(n)$，其中
+ $A=\begin{pmatrix}1&3&0&0\\0&2&1&-1\\0&0&2&0\\0&0&0&3\end{pmatrix}$。
+\item 验证 $A=\begin{pmatrix}2&-1\\1&3\end{pmatrix}$ 满足自身的特征方程。
+\item 记 $\rho(A)=\max\{|\lambda|:\lambda\text{ 是 }A\text{ 的特征值}\}$，并设 $\rho(A)=\rho_0<\beta$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $|u_j(n)|\le\beta^n/(\beta-\rho_0)^{j-1}$，$j=1,\ldots,k$。
+ \item 若 $\rho_0<1$，证明 $u_j(n)\to0$，并推出 $A^n\to0$。
+ \item 若 $0<\alpha<\min|\lambda|$，考察能否仅由此条件给出 $|u_j(n)|$ 的正下界。当所有特征值均为大于 $\alpha$ 的正实数时，建立一个下界。
+ \end{enumerate}
+ \footnote{原印（a）的分母缺少与 $j$ 有关的幂次。（c）若不限制特征值的符号，求和可能相消，如 $\lambda_1=-\lambda_2$ 时 $u_2(2)=0$。}
+\item 设 $A$ 有 $k$ 个互不相同的特征值 $\lambda_j$，特征多项式为 $p(\lambda)$。对 $n\ge k$ 作带余除法 $\lambda^n=p(\lambda)q(\lambda)+r(\lambda)$，其中 $\deg r\le k-1$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $A^n=r(A)=a_0I+a_1A+\cdots+a_{k-1}A^{k-1}$。
+ \item 证明 $r(\lambda_j)=\lambda_j^n$，$j=1,\ldots,k$。
+ \item 用（b）确定各 $a_j$。
+ \end{enumerate}
+\item 把第 11 题的方法推广到有重根的情形。
+\item 用第 12 题的方法求下列矩阵的幂：
+ \[
+ \text{（i） }\begin{pmatrix}1&1\\-2&4\end{pmatrix},
+ \qquad
+ \text{（ii） }\begin{pmatrix}1&2&-1\\1&0&1\\4&-4&5\end{pmatrix}.
+ \]
+\item 用第 12 题的方法计算 $\begin{pmatrix}4&1&2\\0&2&-4\\0&1&6\end{pmatrix}^{n}$。
+\item 考察图 \ref{fig:e-triangle-averaging} 中的直角三角形。
+ 取 $p(0)=(0,0)$、$p(1)=(1/2,1/2)$、$p(2)=(1/2,0)$，
+ 后续点由 $p(n+3)=\tfrac12[p(n)+p(n+1)]$（$n\ge0$）确定。
+ \begin{enumerate}[label=(\alph*)]
+ \item 对 $p(n)=(x(n),y(n))$ 的两个分量，分别将其递推改写为 $z(n+1)=Az(n)$。
+ \item 求 $\lim_{n\to\infty}p(n)$。
+ \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=5.1cm,y=4.05cm,font=\small]
+  \draw[elaydi axis] (-.065,0)--(1.14,0) node[right] {\(x\)};
+  \draw[elaydi axis] (0,-.065)--(0,1.16) node[above] {\(y\)};
+  \draw[elaydi diag] (0,1)--(1,0);
+  \node[left] at (0,1) {\((0,1)\)};
+  \node[below] at (1,0) {\((1,0)\)};
+  \fill (0,0) circle (1.3pt) node[below left] {\(p_0\)};
+  \fill[blue!70!black] (.5,.5) circle (1.3pt) node[above right] {\(p_1\)};
+  \fill[blue!70!black] (.5,0) circle (1.3pt) node[below] {\(p_2\)};
+  \fill[blue!70!black] (.25,.25) circle (1.3pt) node[above left] {\(p_3\)};
+  \fill[blue!70!black] (.5,.25) circle (1.3pt) node[right] {\(p_4\)};
+ \end{tikzpicture}
+ \caption{用前两点的中点构造后续点。}\label{fig:e-triangle-averaging}
+\end{figure}
+\FloatBarrier

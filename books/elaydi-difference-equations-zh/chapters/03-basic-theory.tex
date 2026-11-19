@@ -1,0 +1,290 @@
+\section{基本理论}
+
+考虑系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),\tag{3.2.1}\label{e:3.2.1}
+\end{equation*}
+其中 $A(n)=(a_{ij}(n))$ 对每个 $n$ 都是 $k\times k$ 可逆矩阵。这是非自治的（即时变的）齐次线性差分系统。相应的非齐次系统为
+\begin{equation*}
+ y(n+1)=A(n)y(n)+g(n),\qquad g(n)\in\mathbb R^k.\tag{3.2.2}\label{e:3.2.2}
+\end{equation*}
+
+\paragraph{定理 3.4}
+对任意 $x_0\in\mathbb R^k$ 和 $n_0\ge0$，方程 \eqref{e:3.2.1} 在 $n\ge n_0$ 上有唯一满足 $x(n_0,n_0,x_0)=x_0$ 的解 $x(n,n_0,x_0)$。
+
+\emph{证明.} 逐步代入得到 $x(n_0+1,n_0,x_0)=A(n_0)x_0$ 和 $x(n_0+2,n_0,x_0)=A(n_0+1)A(n_0)x_0$。归纳可得唯一的解
+\begin{equation*}
+ x(n,n_0,x_0)=\biggl(\prod_{i=n_0}^{n-1}A(i)\biggr)x_0,\tag{3.2.3}\label{e:3.2.3}
+\end{equation*}
+其中矩阵按 $A(n-1)A(n-2)\cdots A(n_0)$ 的次序相乘，$n=n_0$ 时的空积为 $I$。\hfill$\square$
+
+\paragraph{定义 3.5}
+若 $\sum_{i=1}^k c_i x_i(n)=0$ 对所有 $n\ge n_0$ 成立必有 $c_i=0$（$1\le i\le k$），便称 \eqref{e:3.2.1} 的解 $x_1(n),\ldots,x_k(n)$ 在 $n\ge n_0$ 上线性无关。
+
+把 $k$ 个解作为列排成矩阵 $\Phi(n)=[x_1(n),\ldots,x_k(n)]$。由
+\[
+ \Phi(n+1)=[A(n)x_1(n),\ldots,A(n)x_k(n)]=A(n)\Phi(n)
+\]
+可见 $\Phi(n)$ 满足矩阵差分方程
+\begin{equation*}
+ \Phi(n+1)=A(n)\Phi(n).\tag{3.2.4}\label{e:3.2.4}
+\end{equation*}
+这些解线性无关，当且仅当 $\Phi(n)$ 对每个 $n\ge n_0$ 都可逆。事实上，任一时刻的线性组合若为零，由定理 3.4 及各步矩阵的可逆性，它在整个区间上都为零。
+
+\paragraph{定义 3.6}
+满足 \eqref{e:3.2.4} 且对每个 $n\ge n_0$ 都可逆的矩阵 $\Phi(n)$ 称为系统 \eqref{e:3.2.1} 的\emph{基本矩阵}。
+
+若 $\Phi(n)$ 是基本矩阵且 $C$ 是任一常可逆矩阵，则 $\Phi(n)C$ 也是基本矩阵（习题 3.2 第 6 题）。基本矩阵有无穷多个，其中
+\[
+ \Phi(n)=\prod_{i=n_0}^{n-1}A(i),\qquad \Phi(n_0)=I
+\]
+是一个已知的基本矩阵（习题 3.2 第 5 题）。在 $A(n)\equiv A$ 的自治情形下，$\Phi(n)=A^{n-n_0}$；若 $n_0=0$，就有 $\Phi(n)=A^n$，可以使用 Putzer 算法求它。
+
+\paragraph{定理 3.7}
+矩阵方程 \eqref{e:3.2.4} 有唯一满足 $\Psi(n_0)=I$ 的解 $\Psi(n)$。
+
+\emph{证明.} 将矩阵方程按列看成 $k$ 个系统。对第 $i$ 列取第 $i$ 个标准基向量作为初值，由定理 3.4 分别得到唯一的列解，将这些列解排成的矩阵即为 $\Psi(n)$。\hfill$\square$
+
+从任一个基本矩阵 $\Phi(n)$ 出发，$\Phi(n)\Phi(n_0)^{-1}$ 就是上述解，记为 $\Phi(n,n_0)$，称为\emph{状态转移矩阵}。一般地，记 $\Phi(n,m)=\Phi(n)\Phi(m)^{-1}$。它关于 $n$ 满足 $\Phi(n+1,m)=A(n)\Phi(n,m)$（习题 3.2 第 2 题）。读者可证明下列关系（第 3 题）
+\[
+ \Phi(n,m)^{-1}=\Phi(m,n),\qquad
+ \Phi(n,m)=\Phi(n,r)\Phi(r,m),\qquad
+ \Phi(n,m)=\prod_{i=m}^{n-1}A(i)\quad(n\ge m).
+\]
+
+\paragraph{推论 3.8}
+满足 $x(n_0,n_0,x_0)=x_0$ 的唯一解为
+\begin{equation*}
+ x(n,n_0,x_0)=\Phi(n,n_0)x_0.\tag{3.2.5}\label{e:3.2.5}
+\end{equation*}
+
+判断列解是否线性无关，只需检验初始时刻的列向量。
+
+\paragraph{引理 3.9（Abel 公式）}
+对任意 $n\ge n_0\ge0$，有
+\begin{equation*}
+ \det\Phi(n)=\biggl(\prod_{i=n_0}^{n-1}\det A(i)\biggr)\det\Phi(n_0).
+ \tag{3.2.6}\label{e:3.2.6}
+\end{equation*}
+
+\emph{证明.} 对 \eqref{e:3.2.4} 两边取行列式，得到标量递推式 $\det\Phi(n+1)=\det A(n)\det\Phi(n)$。迭代便得到 \eqref{e:3.2.6}。\hfill$\square$
+
+\paragraph{推论 3.10}
+若 $A(n)\equiv A$，则
+\begin{equation*}
+ \det\Phi(n)=(\det A)^{n-n_0}\det\Phi(n_0).\tag{3.2.7}\label{e:3.2.7}
+\end{equation*}
+\emph{证明.} 直接应用 \eqref{e:3.2.6}。\hfill$\square$
+
+\paragraph{推论 3.11}
+方程 \eqref{e:3.2.4} 的解 $\Phi(n)$ 对每个 $n\ge n_0$ 都可逆，当且仅当 $\Phi(n_0)$ 可逆。
+
+\emph{证明.} 在 \eqref{e:3.2.6} 中，各因子 $\det A(i)$ 均非零。\hfill$\square$
+
+\paragraph{推论 3.12}
+解 $x_1(n),\ldots,x_k(n)$ 在 $n\ge n_0$ 上线性无关，当且仅当 $\Phi(n_0)$ 可逆。
+
+\emph{证明.} 由推论 3.11 和定义 3.5 后的判据立即得到。\hfill$\square$
+
+\paragraph{定理 3.13}
+系统 \eqref{e:3.2.1} 在 $n\ge n_0$ 上有 $k$ 个线性无关的解。
+
+\emph{证明.} 记 $e_i$ 为第 $i$ 个标准基向量。由定理 3.4，分别求出满足 $x(n_0,n_0,e_i)=e_i$ 的解，再用这些解构成矩阵 $\Phi(n)$。由于 $\Phi(n_0)=I$，推论 3.12 给出所需的线性无关性。\hfill$\square$
+
+\paragraph{线性原理}
+系统 \eqref{e:3.2.1} 的解对加法和数乘封闭。若 $x_1,x_2$ 是解且 $c\in\mathbb R$，则 $x_1+x_2$ 和 $cx_1$ 也是解。
+
+\emph{证明.} 设 $x(n)=x_1(n)+x_2(n)$，则
+\[
+ x(n+1)=A(n)x_1(n)+A(n)x_2(n)=A(n)x(n).
+\]
+数乘同理。因此，任意有限个解的线性组合仍是解。\hfill$\square$
+
+\paragraph{定义 3.14}
+设 $x_1,\ldots,x_k$ 是 $k$ 个线性无关的解。系统 \eqref{e:3.2.1} 的\emph{通解}为
+\begin{equation*}
+ x(n)=\sum_{i=1}^k c_i x_i(n),\qquad c_i\in\mathbb R.\tag{3.2.8}\label{e:3.2.8}
+\end{equation*}
+也可写成
+\begin{equation*}
+ x(n)=\Phi(n)c,\qquad c=(c_1,\ldots,c_k)^\mathsf T.\tag{3.2.9}\label{e:3.2.9}
+\end{equation*}
+系数全零时得到零解。所有解在加法和数乘下构成 $k$ 维向量空间，任一组基本解都是一组基。事实上，对于初值 $x(n_0)=x_0$，取 $c=\Phi(n_0)^{-1}x_0$ 即可。\footnote{原书在定义 3.14 中排除了系数全零的情形。这里将零解纳入通解，以与随后关于解空间的陈述一致。}
+
+下文转向非齐次系统。满足 \eqref{e:3.2.2} 的任一向量序列 $y_p(n)$ 都称为一个\emph{特解}。
+
+\paragraph{定理 3.15}
+系统 \eqref{e:3.2.2} 的任一解都可写成
+\begin{equation*}
+ y(n)=\Phi(n)c+y_p(n),\tag{3.2.10}\label{e:3.2.10}
+\end{equation*}
+其中 $c$ 为常向量，$y_p(n)$ 为任一给定特解。
+
+\emph{证明.} 从 $y$ 的递推式减去 $y_p$ 的递推式，得到
+\[
+ (y-y_p)(n+1)=A(n)(y-y_p)(n).
+\]
+故 $y-y_p$ 是齐次系统的解，由 \eqref{e:3.2.9} 可写成 $\Phi(n)c$。\hfill$\square$
+
+\paragraph{引理 3.16}
+系统 \eqref{e:3.2.2} 有满足 $y_p(n_0)=0$ 的特解
+\[
+ y_p(n)=\sum_{r=n_0}^{n-1}\Phi(n,r+1)g(r).
+\]
+
+\emph{证明.} 分出 $r=n$ 的项，并使用 $\Phi(n+1,r+1)=A(n)\Phi(n,r+1)$，得
+\[
+ y_p(n+1)=\sum_{r=n_0}^{n-1}A(n)\Phi(n,r+1)g(r)+\Phi(n+1,n+1)g(n)
+ =A(n)y_p(n)+g(n).
+\]
+在 $n=n_0$ 时求和为空，因而 $y_p(n_0)=0$。\hfill$\square$
+
+\paragraph{定理 3.17（常数变易公式）}
+初值问题
+\begin{equation*}
+ y(n+1)=A(n)y(n)+g(n),\qquad y(n_0)=y_0,\tag{3.2.11}\label{e:3.2.11}
+\end{equation*}
+有唯一解
+\begin{equation*}
+ y(n,n_0,y_0)=\Phi(n,n_0)y_0+\sum_{r=n_0}^{n-1}\Phi(n,r+1)g(r),\tag{3.2.12}\label{e:3.2.12}
+\end{equation*}
+亦即
+\begin{equation*}
+ y(n,n_0,y_0)=
+ \biggl(\prod_{i=n_0}^{n-1}A(i)\biggr)y_0+
+ \sum_{r=n_0}^{n-1}\biggl(\prod_{i=r+1}^{n-1}A(i)\biggr)g(r).\tag{3.2.13}\label{e:3.2.13}
+\end{equation*}
+
+\emph{证明.} 引理 3.16 给出零初值特解，定理 3.15 和推论 3.8 给出其余的齐次项。\hfill$\square$
+
+\paragraph{推论 3.18}
+若 $A(n)\equiv A$，则 \eqref{e:3.2.11} 的解为
+\begin{equation*}
+ y(n,n_0,y_0)=A^{n-n_0}y_0+\sum_{r=n_0}^{n-1}A^{n-r-1}g(r).
+ \tag{3.2.14}\label{e:3.2.14}
+\end{equation*}
+
+\paragraph{例 3.19}
+求解 $y(n+1)=Ay(n)+g(n)$，其中
+\[
+ A=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad
+ g(n)=\binom n1,\qquad y(0)=\binom10.
+\]
+
+\emph{解.} 用 Putzer 算法可得 $A^n=\bigl(\begin{smallmatrix}2^n&n2^{n-1}\\0&2^n\end{smallmatrix}\bigr)$。代入 \eqref{e:3.2.14}，有
+\begin{align*}
+ y(n)
+ &=\binom{2^n}{0}+\sum_{r=0}^{n-1}
+ \begin{pmatrix}2^{n-r-1}&(n-r-1)2^{n-r-2}\\0&2^{n-r-1}\end{pmatrix}\binom r1\\
+ &=\binom{2^n}{0}+\sum_{r=0}^{n-1}
+ \binom{(n+r-1)2^{n-r-2}}{2^{n-r-1}}
+ =\binom{2^n+n2^{n-1}-n}{2^n-1}.
+\end{align*}
+这里使用了 $\sum_{r=0}^{n-1}a^r=(1-a^n)/(1-a)$ 与对其求导得到的
+$\sum_{r=1}^{n-1}ra^r=a[1-na^{n-1}+(n-1)a^n]/(1-a)^2$（$a\ne1$）。\footnote{原书例 3.19 的加权等比求和及末式有误。此处的结果代回两个分量的递推式，并满足 $y(0)=(1,0)^\mathsf T$。}
+
+现在把 $k$ 阶标量方程改写成 $k$ 维一阶系统。考虑
+\begin{equation*}
+ y(n+k)+p_1(n)y(n+k-1)+\cdots+p_k(n)y(n)=g(n).
+ \tag{3.2.15}\label{e:3.2.15}
+\end{equation*}
+令 $z_i(n)=y(n+i-1)$（$1\le i\le k$），并取列向量 $z(n)=(z_1(n),\ldots,z_k(n))^\mathsf T$。则
+\[
+ z_i(n+1)=z_{i+1}(n)\quad(1\le i<k),\qquad
+ z_k(n+1)=g(n)-\sum_{i=1}^k p_{k+1-i}(n)z_i(n).
+\]
+写成矩阵形式就是
+\begin{equation*}
+ z(n+1)=A(n)z(n)+h(n),\tag{3.2.16}\label{e:3.2.16}
+\end{equation*}
+其中 $h(n)=(0,\ldots,0,g(n))^\mathsf T$，且
+\begin{equation*}
+ A(n)=\begin{pmatrix}
+ 0&1&0&\cdots&0\\
+ 0&0&1&\cdots&0\\
+ \vdots&\vdots&\ddots&\ddots&\vdots\\
+ 0&0&\cdots&0&1\\
+ -p_k(n)&-p_{k-1}(n)&\cdots&-p_2(n)&-p_1(n)
+ \end{pmatrix}.
+ \tag{3.2.17}\label{e:3.2.17}
+\end{equation*}
+$A(n)$ 称为 \eqref{e:3.2.15} 的\emph{伴随矩阵}。当 $g(n)=0$ 时得到齐次系统
+\begin{equation*}
+ z(n+1)=A(n)z(n).\tag{3.2.18}\label{e:3.2.18}
+\end{equation*}
+相应的 $k$ 阶常系数齐次方程
+\begin{equation*}
+ x(n+k)+p_1x(n+k-1)+p_2x(n+k-2)+\cdots+p_kx(n)=0
+ \tag{3.2.19}\label{e:3.2.19}
+\end{equation*}
+等价于
+\begin{equation*}
+ z(n+1)=Az(n),\tag{3.2.20}\label{e:3.2.20}
+\end{equation*}
+此时 \eqref{e:3.2.17} 中的系数 $p_i$ 都是常数。用 $k$ 个标量基本解构造对应的 $k$ 个列解，得到基本矩阵 $\Phi(n)$，其行列式等于这些标量解的 Casoratian 行列式（习题 3.2 第 14 题）。矩阵 $A$ 的特征方程为
+\[
+ \lambda^k+p_1\lambda^{k-1}+p_2\lambda^{k-2}+\cdots+p_{k-1}\lambda+p_k=0
+\]
+（习题 3.2 第 13 题），恰好和式 (2.3.2) 一致。因此，$A$ 的特征值也是标量方程的特征根。
+
+\subsection*{习题 3.2}
+
+\begin{enumerate}
+ \item 设 $\Phi_1(n),\Phi_2(n)$ 是系统 \eqref{e:3.2.1} 的两个基本矩阵。证明对任意 $n_0\ge0$，有
+ $\Phi_1(n)\Phi_1(n_0)^{-1}=\Phi_2(n)\Phi_2(n_0)^{-1}$。
+ \item 设 $\Phi(n,m)$ 是系统 \eqref{e:3.2.1} 的状态转移矩阵。证明
+ \begin{enumerate}[label=(\roman*)]
+  \item $\Phi(n+1,m)=A(n)\Phi(n,m)$。
+  \item $\Phi(n,m+1)=\Phi(n,m)A(m)^{-1}$。
+ \end{enumerate}
+ \item 对系统 \eqref{e:3.2.1} 的状态转移矩阵 $\Phi(n,m)$，证明
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 $A(n)\equiv A$，则 $\Phi(n,m)=A^{n-m}$。
+  \item $\Phi(n,m)=\Phi(n,r)\Phi(r,m)$。
+  \item $\Phi(n,m)^{-1}=\Phi(m,n)$。
+  \item 对 $n\ge m$，有 $\Phi(n,m)=\prod_{i=m}^{n-1}A(i)$。
+ \end{enumerate}
+ \item 设 $\Phi(n)$ 是系统 \eqref{e:3.2.1} 的基本矩阵。证明 $\Phi(n)$ 的每一列都是该系统的解。
+ \item 证明 $\Phi(n)=\prod_{i=n_0}^{n-1}A(i)$ 是系统 \eqref{e:3.2.1} 的基本矩阵。
+ \item 证明若 $\Phi(n)$ 是系统 \eqref{e:3.2.1} 的基本矩阵，且 $C$ 为常可逆矩阵，则 $\Phi(n)C$ 也是基本矩阵。
+ \item 证明若 $\Phi_1(n),\Phi_2(n)$ 都是系统 \eqref{e:3.2.1} 的基本矩阵，则存在常可逆矩阵 $C$ 使 $\Phi_2(n)=\Phi_1(n)C$。
+ \item 求解系统
+ \[
+  \begin{aligned}
+   y_1(n+1)&=y_2(n),\\
+   y_2(n+1)&=y_3(n)+2,\\
+   y_3(n+1)&=y_1(n)+2y_3(n)+n^2.
+  \end{aligned}
+ \]
+ \item 求解系统
+ \[
+  \begin{aligned}
+   y_1(n+1)&=2y_1(n)+3y_2(n)+1,\\
+   y_2(n+1)&=y_1(n)+4y_2(n),\\
+   y_1(0)&=0,\qquad y_2(0)=-1.
+  \end{aligned}
+ \]
+ \item 求解 $y(n+1)=Ay(n)+g(n)$，其中
+ \[
+  A=\begin{pmatrix}2&2&-2\\0&3&1\\0&1&3\end{pmatrix},\qquad
+  g(n)=\begin{pmatrix}1\\n\\n^2\end{pmatrix}.
+ \]
+ \item 证明系统 \eqref{e:3.2.18} 中的 $\det A(n)=(-1)^k p_k(n)$。
+ \item 若 $\Phi(n)$ 是 \eqref{e:3.2.18} 的基本矩阵，证明
+ \[
+  \det\Phi(n)=(-1)^{k(n-n_0)}
+  \biggl(\prod_{i=n_0}^{n-1}p_k(i)\biggr)\det\Phi(n_0).
+ \]
+ \item 用归纳法证明：把 \eqref{e:3.2.17} 的系数 $p_i(n)$ 换成常数 $p_i$ 得到矩阵 $A$，其特征方程为
+ \[
+  \lambda^k+p_1\lambda^{k-1}+p_2\lambda^{k-2}+\cdots+p_{k-1}\lambda+p_k=0.
+ \]
+ \item 设 $W(n)$ 是 \eqref{e:3.2.15} 在 $g(n)=0$ 时一组基本解的 Casoratian 行列式。证明存在 \eqref{e:3.2.18} 的基本矩阵 $\Phi(n)$ 使 $W(n)=\det\Phi(n)$。
+ \item[\textnormal{15.}] \textit{对第 15 至 19 题，用差分系统的方法求解。}\par
+ $x(n+2)+8x(n+1)+12x(n)=0$。
+ \setcounter{enumi}{15}
+ \item $x(n+2)-16x(n)=0$。
+ \item $y(n+2)-5y(n+1)+4y(n)=4^n$。
+ \item $\Delta^2y(n)=16$。
+ \item $\Delta^2x(n)+\Delta x(n)-x(n)=0$。
+\end{enumerate}

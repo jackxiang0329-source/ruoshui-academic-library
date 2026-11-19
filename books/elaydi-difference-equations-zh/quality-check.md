@@ -106,3 +106,10 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-06/elaydi-difference-equations-zh.pdf)，SHA-256 为 `24c75a4b3915bba47f788b9fe34840d56512c3b11fc943d5b1bc77e350790efe`，与发布附件的摘要一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-06) 对应源码提交 `4fd33566515146ae9a70e2f1418ed83b1810867c`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44458586899) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。
+
+## 第七批译稿校核
+
+- 对照原印第 117–135 页，校核第 3 章导言、§§3.1–3.2、38 个编号公式、例 3.2、3.3、3.19，图 3.1 和 34 道习题。
+- 用精确矩阵幂核对例 3.2。依递推重算第 3.1 节第 15 题图中的两个迭代点。第 10 题订正 Putzer 系数的上界，说明非正特征值间可能相消。
+- 按有序乘积核对状态转移矩阵与 Abel 公式。定义 3.14 纳入零解。重算例 3.19 的有限和，并将结果代回递推式核验。
+- 使用 ElegantBook 4.7 和 XeLaTeX 编译为 76 页 A4 PDF，逐页查看新增内容。最终日志无缺字、未解析引用、重复锚点或盒溢出。

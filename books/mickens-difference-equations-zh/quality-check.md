@@ -107,3 +107,10 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-06/mickens-difference-equations-zh.pdf)，SHA-256 为 `44aa45053a69409cb8dac096dac1b1eed2cc6d4c60dd154fed57426b5df8d111`，与发布附件的摘要一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-06) 对应源码提交 `4fd33566515146ae9a70e2f1418ed83b1810867c`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44458586899) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。
+
+## 第七批译稿校核
+
+- 对照原印第 105–115、117–127 页，校核 §3.6、习题 3.12–3.14、章末注释与参考文献及 §§4.1–4.2。检查式 (3.169)–(3.218)、(4.1)–(4.90)（含 4.15、4.33 各两条子式）、定理 4.1–4.3 和 15 个例题。
+- §3.6 引入逐点乘子，订正相关系数与下标，并写明保证权内积正定、边界值可消去的条件。用有限三对角矩阵验证例 A 的特征值及例 B、C 的离散正弦正交性与归一化。
+- §4.2 补足重根组间独立性的论证。订正例 J 的四次方程根并逐一代入验证，例 K 的条件改为保证两特征根互异的条件。
+- 使用 ElegantBook 4.7 和 XeLaTeX 编译为 90 页 A4 PDF，逐页查看新增内容。最终日志无缺字、未解析引用、重复锚点或盒溢出。

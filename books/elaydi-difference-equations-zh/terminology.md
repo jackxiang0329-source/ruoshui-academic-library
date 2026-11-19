@@ -58,3 +58,8 @@
 | gambler’s ruin | 赌徒破产 |
 | marginal propensity to consume | 边际消费倾向 |
 | channel capacity | 信道容量 |
+| Putzer algorithm | Putzer 算法 |
+| fundamental matrix | 基本矩阵 |
+| state transition matrix | 状态转移矩阵 |
+| companion matrix | 伴随矩阵 |
+| Abel’s formula | Abel 公式 |
