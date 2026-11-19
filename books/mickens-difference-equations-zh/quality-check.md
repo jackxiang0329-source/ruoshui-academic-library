@@ -159,3 +159,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-10/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `258ab881824d77ca72e5b8d37cab00ec2e5cd65ea09684791907a50d7e396f21`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-10) 指向编译所用源码提交 `74e62a91e36e44c19f8b37132eb952743f6cf856`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44528689773) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
+
+## 第十一批译稿校核
+
+- 对照原印第 184–193 页及第 195–196 页，核对 (5.152)–(5.215)、(6.1)–(6.12)、10 个例题及 4 道新增编号习题。将先前录入的习题 5.1–5.12 移到原书对应的第 5 章章末。
+- 用多项式精确回代验证 §5.5 例 A–C，并说明多项式逆算子成立的非零常数项条件。例 E 按输入与输出所在的两条格线订正 (5.193)–(5.195)，习题 5.15 按实际递推订正求和式。
+- 在 §5.6 例 A、B 中将解代回两条原方程。例 B 的 (5.213) 右端订正为 k+2，(5.215) 的 v 补入常数 −7/9。§6.2 补明非线性齐次方程的乘子可逐步选择及零值分支。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 136 页 A4 PDF，检查新增页的公式、交叉引用和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十一批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-11/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `96b8732ab3aaff8f6a09495c3b72c7f65ed0964f263e49b2e19f474bdeac9434`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-11) 指向编译所用源码提交 `7f95f3ec46670447a3801dd001764a2b74577e1f`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44536566741) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。

@@ -158,3 +158,17 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-10/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `0dc1e06602cb7873571878c41118d5e06636473e19fd87ab8ab0c7a612e04009`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-10) 指向编译所用源码提交 `74e62a91e36e44c19f8b37132eb952743f6cf856`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44528689773) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
+
+## 第十一批译稿校核
+
+- 对照原印第 194–218 页，核对 18 个编号公式、24 道习题、图 4.8–4.26。按原书编号重绘插图，离散相图的圆点为实际迭代点。
+- 精确计算例 4.18、4.19 的相似变换，订正例 4.19 原坐标初值的符号。核对例 4.26、4.28 的 Lyapunov 变差，例 4.28 改用两步严格变差。
+- 用轨道相邻两步的同极限论证补足定理 4.20。为定理 4.24 补明轨道闭包须留在定义域的条件。
+- 给出无理角倍增轨道不稠密的二进制反例和稠密判据，对应修订习题 4.5 第 8 题。第 13 题用趋向非零平衡点的反例检验原题假设。通过相邻幂的望远镜求和建立 Lyapunov 方程解的唯一性，修正推论 4.31 的存在条件及第 15 题的谱上界。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 110 页 A4 PDF，检查新增页的公式、交叉引用和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十一批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-11/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `c6991f243515ab1aef98158c57f06690649b785498b8e0cdda832256eee25b51`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-11) 指向编译所用源码提交 `7f95f3ec46670447a3801dd001764a2b74577e1f`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44536566741) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。
