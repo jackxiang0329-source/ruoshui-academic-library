@@ -28,3 +28,13 @@
 | hyperbolic equilibrium point | 双曲平衡点 |
 | Schwarzian derivative | Schwarzian 导数 |
 | semiasymptotically stable | 半渐近稳定 |
+| periodic point / eventually periodic point | 周期点 / 最终周期点 |
+| cycle / periodic orbit | 周期轨道 |
+| tent map | 帐篷映射 |
+| attracting / repelling | 吸引 / 排斥 |
+| bifurcation / period doubling | 分岔 / 倍周期分岔 |
+| attractor / basin of attraction | 吸引子 / 吸引盆 |
+| immediate basin of attraction | 直接吸引盆 |
+| stable set | 稳定集 |
+| forward asymptotic | 前向渐近 |
+| positively invariant | 正向不变 |

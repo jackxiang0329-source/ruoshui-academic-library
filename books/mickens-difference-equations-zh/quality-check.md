@@ -66,3 +66,10 @@
 - [累积译稿（35 页）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-03/mickens-difference-equations-zh.pdf)。
 - 对应源码提交 `e0e7c6c88593b0297aa4a7a142adedc209dc21f2`。远端附件已核对摘要 `sha256:1450a51af1983c8e4d06907382546c7a3202ffa3826dd1960d89855cc7692b7f`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44450936614) 的发现步骤失败，编译步骤跳过。经独立复编的 PDF 已上传至私有预发布。
+
+## 第四批译稿校核
+
+- 第 2 章 §§2.1–2.7 正文已译至原印第 64 页，图 2.4 跨原印第 65–66 页。完成 18 个分节例题和图 2.1–2.4，核对式 (2.1)–(2.122) 及 (2.85)、(2.86) 各自的子式 a、b。
+- 核对 Bernoulli 定义差分与幂的展开，修正 \(k^3\) 和 \(k^4\) 展开的常数项。核查变系数递推在零系数下的有限和形式，并说明 Gamma 表达式与原递推式在奇异指标的适用范围。
+- 用递推代入核查连分式例 B、Prym 函数级数及右端为多项式时的阶乘幂化简。第 2.7 节几何作法中的水平移线仍给出 \(y_1\)，须再向曲线作竖线得到 \(y_2\)，已按递推关系改正。
+- 用 ElegantBook 4.7、XeLaTeX 和 A4 版式复编为 49 页累积译稿。检查了新增页的公式、阶梯图、编号和版面，编译日志无缺字、未解析或重复定义的引用及盒溢出。

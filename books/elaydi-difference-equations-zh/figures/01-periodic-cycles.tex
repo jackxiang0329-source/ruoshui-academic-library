@@ -1,0 +1,209 @@
+% 图 1.25–1.37：以映射及迭代公式重绘。
+\pgfmathdeclarefunction{elLogistic}{2}{\pgfmathparse{#1*#2*(1-#2)}}
+\pgfmathdeclarefunction{elLogisticA}{1}{\pgfmathparse{elLogistic(3.43,#1)}}
+\pgfmathdeclarefunction{elLogisticB}{1}{\pgfmathparse{elLogisticA(elLogisticA(#1))}}
+\pgfmathdeclarefunction{elLogisticLow}{1}{\pgfmathparse{elLogistic(.83,#1)}}
+\pgfmathdeclarefunction{elLogisticMid}{1}{\pgfmathparse{elLogistic(2.7,#1)}}
+\pgfmathdeclarefunction{elLogisticHigh}{1}{\pgfmathparse{elLogistic(3.35,#1)}}
+\pgfmathdeclarefunction{elTent}{1}{\pgfmathparse{1-abs(2*#1-1)}}
+\pgfmathdeclarefunction{elTentB}{1}{\pgfmathparse{elTent(elTent(#1))}}
+\pgfmathdeclarefunction{elNinthRoot}{1}{\pgfmathparse{sign(#1)*abs(#1)^(1/9)}}
+
+\newcommand{\ElaydiCycleAxes}[1]{%
+ \draw[elaydi axis] (-.03,0)--(1.14,0) node[right] {\(x(n)\)};
+ \draw[elaydi axis] (0,-.03)--(0,1.12) node[above] {\(x(n+#1)\)};
+ \draw[elaydi diag] (0,0)--(1.03,1.03);
+ \draw (1,.014)--(1,-.014) node[below] {\(1\)};
+}
+\newcommand{\ElaydiCycleWebSteps}[3]{%
+ \draw[gray!80!black] (#2,0)--(#2,#2);
+ \foreach \step [remember=\nextx as \prevx (initially #2)] in {1,...,#3} {
+  \pgfmathsetmacro{\nextx}{#1(\prevx)}
+  \draw[elaydi web] (\prevx,\prevx)--(\prevx,\nextx)--(\nextx,\nextx);
+ }%
+}
+\newcommand{\ElaydiLogisticGraph}[6]{%
+ \begin{tikzpicture}[x=4.52cm,y=3.05cm,font=\scriptsize]
+  \ElaydiCycleAxes{#1}
+  \draw[elaydi map] plot[domain=0:1,samples=97] (\x,{#2(\x)});
+  \foreach \a in {#3} {
+   \fill (\a,\a) circle (1.15pt);
+  }
+  \ifnum#5>0
+   \ElaydiCycleWebSteps{#2}{#4}{#5}
+   \node[below] at (#4,0) {\(x_0\)};
+  \fi
+  #6
+ \end{tikzpicture}%
+}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}\centering
+  \ElaydiLogisticGraph{2}{elLogisticB}{0,.444580,.708455,.846965}{0}{0}{}
+  \caption{\(f^2\) 的四个不动点，其中 \(f(x)=3.43x(1-x)\)。}
+  \label{fig:e-logistic-square-fixed}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}\centering
+  \ElaydiLogisticGraph{1}{elLogisticA}{0,.708455}{.3}{17}{}
+  \caption{\(x_0=0.3\) 的轨道趋于 \(f\) 的 2 周期轨道。}
+  \label{fig:e-logistic-cycle-web}
+ \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \ElaydiLogisticGraph{2}{elLogisticB}{.444580}{.35}{14}{%
+  \draw[densely dashed] (.444580,0)--(.444580,.444580);
+  \node[below right] at (.444580,0) {\(x^*\)};
+ }
+ \caption{\(x^*\approx0.445\) 作为 \(f^2\) 的不动点渐近稳定。}
+ \label{fig:e-logistic-square-web}
+\end{figure}
+
+\newcommand{\ElaydiTentCycleFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \begin{tikzpicture}[x=4.52cm,y=3.05cm,font=\scriptsize]
+    \ElaydiCycleAxes{2}
+    \draw[elaydi map] (0,0)--(.25,1)--(.5,0)--(.75,1)--(1,0);
+    \fill (0,0) circle (1.15pt);
+    \foreach \p/\t in {.4/{0.4},{2/3}/{2/3},.8/{0.8}} {
+      \draw[densely dashed] ({\p},0)--({\p},{\p});
+      \fill ({\p},{\p}) circle (1.15pt);
+      \node[below] at ({\p},0) {\(\t\)};
+    }
+   \end{tikzpicture}
+   \caption{\(T^2\) 的不动点。}\label{fig:e-tent-square-fixed}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \begin{tikzpicture}[x=4.52cm,y=3.05cm,font=\scriptsize]
+    \ElaydiCycleAxes{2}
+    \draw[elaydi map] (0,0)--(.25,1)--(.5,0)--(.75,1)--(1,0);
+    \ElaydiCycleWebSteps{elTentB}{.796}{5}
+    \fill (.8,.8) circle (1.15pt);
+    \draw[densely dashed] (.8,0)--(.8,.8);
+    \node[below] at (.8,0) {\(x^*\)};
+   \end{tikzpicture}
+   \caption{\(x^*=0.8\) 作为 \(T^2\) 的不动点不稳定。}
+   \label{fig:e-tent-square-web}
+  \end{minipage}
+ \end{figure}
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=5.7cm,y=3.2cm,font=\small]
+   \ElaydiCycleAxes{3}
+   \draw[elaydi map]
+    (0,0)--(.125,1)--(.25,0)--(.375,1)--(.5,0)--(.625,1)--(.75,0)--(.875,1)--(1,0);
+   \foreach \p in {0,2/9,2/7,4/9,4/7,2/3,6/7,8/9} {
+    \fill ({\p},{\p}) circle (1.15pt);
+   }
+  \end{tikzpicture}
+  \caption{\(T^3\) 的不动点。}\label{fig:e-tent-cube-fixed}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiLogisticFixedFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \ElaydiLogisticGraph{1}{elLogisticLow}{0}{.88}{7}{}
+   \caption{\(0<\mu<1\) 时 \(0\) 渐近稳定。}
+   \label{fig:e-logistic-zero-stable}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \ElaydiLogisticGraph{1}{elLogisticMid}{0,.62963}{.14}{10}{%
+    \node[below] at (.62963,0) {\(x^*\)};
+   }
+   \caption{\(\mu=2.7\) 时 \(0\) 不稳定，\(x^*\) 渐近稳定。}
+   \label{fig:e-logistic-positive-stable}
+  \end{minipage}
+ \end{figure}
+ \begin{figure}[htbp]
+  \centering
+  \ElaydiLogisticGraph{1}{elLogisticHigh}{0,.70149}{.67}{14}{%
+   \node[below right] at (.70149,0) {\(x^*\)};
+  }
+  \caption{\(\mu=3.35>3\) 时 \(x^*\) 不稳定。}
+  \label{fig:e-logistic-positive-unstable}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiBifurcationFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.22cm,y=3.75cm,font=\small]
+   \pgfmathsetmacro{\flip}{1+sqrt(6)}
+   \draw[elaydi axis] (0,0)--(4.12,0) node[right] {\(\mu\)};
+   \draw[elaydi axis] (0,0)--(0,1.12) node[above] {\(x\)};
+   \draw (0,1)--++(-.043,0) node[left] {\(1\)};
+   \draw[elaydi map] (0,0)--(1,0);
+   \draw[elaydi map] plot[domain=1:3,samples=100] (\x,{1-1/\x});
+   \draw[elaydi map,dashed] plot[domain=3:4,samples=60] (\x,{1-1/\x});
+   \foreach \sgn in {-1,1} {
+    \draw[elaydi map] plot[domain=0:{sqrt(\flip-3)},samples=85]
+      ({3+\x^2},{(4+\x^2+\sgn*\x*sqrt(4+\x^2))/(2*(3+\x^2))});
+    \draw[elaydi map,dashed] plot[domain=\flip:4,samples=75]
+      (\x,{(1+\x+\sgn*sqrt((\x-3)*(\x+1)))/(2*\x)});
+   }
+   \foreach \p/\t in {1/1,3/3,\flip/{1+\sqrt6}} {
+    \draw[gray] (\p,.014)--(\p,-.014) node[below] {\(\t\)};
+   }
+  \end{tikzpicture}
+  \caption{\(\{F_\mu\}\) 的部分分岔图。实线表示吸引分支，虚线表示已失去稳定性的分支。}
+  \label{fig:e-logistic-partial-bifurcation}
+ \end{figure}
+ \begin{figure}[htbp]
+  \centering
+  % x_0=1/2；mu=j/500 (j=0,...,2000)，保留 n=200,...,500；无平滑。
+  \begin{tikzpicture}[x=2.58cm,y=5.06cm,font=\small]
+   \node[anchor=south west,inner sep=0] at (0,0)
+    {\includegraphics[width=10.32cm,height=5.06cm]{figures/01-logistic-bifurcation.png}};
+   \draw[elaydi axis] (0,0)--(4.17,0) node[right] {\(\mu\)};
+   \draw[elaydi axis] (0,0)--(0,1.07) node[above] {\(x\)};
+   \foreach \k in {0,1,2,3,4} \draw (\k,0)--++(0,-.018) node[below] {\(\k\)};
+   \draw (0,.5)--++(-.035,0) node[left] {\(0.5\)};
+   \draw (0,1)--++(-.035,0) node[left] {\(1\)};
+  \end{tikzpicture}
+  \caption{\(F_\mu\) 的分岔图。}\label{fig:e-logistic-bifurcation}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiPiecewiseBasinFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.09cm,y=.77cm,font=\small]
+   \draw[elaydi axis] (-2.35,0)--(4.55,0) node[right] {\(x\)};
+   \draw[elaydi axis] (0,-.36)--(0,4.6) node[above] {\(g(x)\)};
+   \draw[elaydi diag] (0,0)--(4.16,4.16) node[right] {\(y=x\)};
+   \draw[elaydi map] plot[domain=-2:1,samples=75] (\x,{\x*\x});
+   \draw[elaydi map] plot[domain=1:4,samples=75] (\x,{3*sqrt(\x)-2});
+   \foreach \p in {-2,-1,1,4} {
+    \draw (\p,-.05)--(\p,.05) node[below=3pt] {\(\p\)};
+   }
+   \foreach \p in {0,1,4} {\fill (\p,\p) circle (1.3pt);}
+   \draw[blue!65!black,densely dashed] (-1,0)--(-1,1) (1,0)--(1,1) (4,0)--(4,4);
+  \end{tikzpicture}
+  \caption{\(W^s(0)=(-1,1)\)，\(W^s(4)=[-2,-1)\cup(1,4]\)，\(B(4)=(1,4]\)。}
+  \label{fig:e-basin-piecewise}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiCubeRootBasinFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.29cm,y=1.85cm,font=\small]
+   \draw[elaydi axis] (-1.38,0)--(1.45,0) node[right] {\(x(n)\)};
+   \draw[elaydi axis] (0,-1.32)--(0,1.46) node[above] {\(x(n+2)\)};
+   \draw[elaydi diag] (-1.28,-1.28)--(1.28,1.28);
+   \draw[elaydi map] plot[domain=-1.031:1.031,samples=135] ({\x^9},\x);
+   \ElaydiCycleWebSteps{elNinthRoot}{-.43}{5}
+   \ElaydiCycleWebSteps{elNinthRoot}{.43}{5}
+   \foreach \p in {-1,0,1} {\fill (\p,\p) circle (1.2pt);}
+   \foreach \p in {-1,1} \draw[densely dashed] (\p,\p)--(\p,0) node[below] {\(\p\)};
+  \end{tikzpicture}
+  \caption{\(f^2(x)=x^{1/9}\) 的阶梯图，原映射为 \(f(x)=-x^{1/3}\)。}
+  \label{fig:e-basin-cube-root}
+ \end{figure}%
+}

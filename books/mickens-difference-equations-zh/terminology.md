@@ -25,3 +25,12 @@
 | definite sum | 定和 |
 | indefinite sum | 不定和 |
 | Abel transformation | Abel 变换 |
+| general solution / particular solution | 通解 / 特解 |
+| homogeneous / inhomogeneous equation | 齐次 / 非齐次方程 |
+| Bernoulli number / Bernoulli polynomial | Bernoulli 数 / Bernoulli 多项式 |
+| generating function | 生成函数 |
+| continued fraction | 连分式 |
+| Prym function | Prym 函数 |
+| entire / meromorphic function | 整函数 / 亚纯函数 |
+| fixed point | 不动点 |
+| geometrical methods | 几何方法 |
