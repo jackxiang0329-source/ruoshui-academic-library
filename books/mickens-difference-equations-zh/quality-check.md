@@ -315,3 +315,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-22/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `311a78820c44b00b305e5c4a55eff3057eac4a7db686bf45546b2277a472d40c`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-22) 指向编译所用源码提交 `5d73c9e6046a7563bc36e139b4415cdc948c56ae`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44634873969) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十三批译稿校核
+
+- 原著覆盖与术语。对照原印第 415–435 页，核对 §§8.9–8.10 共 19 个小节及 201 个公式锚点。统一平移不变性、尺度不变性、相位函数与第一类完全椭圆积分。
+- 数学核对。检查反射方程的退化条件、复合方程定义域、Pexider 族的常值与零解、积分型方程的符号及 D’Alembert 连续解的光滑性。对复合、反射、倒数、中点和积分方程逐式代入。
+- 数学核对。对照 Jacobi 函数微分恒等式，区分 cn 与 sn 的方程，按链式法则复核相位变量方程。用正负 Fourier 频率重新推导 Bessel 展开并用多个参数代入核对，订正式 (8.537) 奇谐波的系数符号。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 271 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十三批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-23/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `cba1699f145ba4b937b7a77ff33e3566636bc4827f6fd56c4af0bf00f31a77f7`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-23) 指向编译所用源码提交 `cbea1e8fefb6950298bdfa7b5d9942a8c96289dd`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44641014290) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

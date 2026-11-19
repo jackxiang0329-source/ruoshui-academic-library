@@ -317,3 +317,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-22/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `f80b445a23fca9c65e0efb8a8d3c79cad109d188d161fc470aba0cfe72455080`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-22) 指向编译所用源码提交 `5d73c9e6046a7563bc36e139b4415cdc948c56ae`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44634873969) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十三批译稿校核
+
+- 原著覆盖与术语。对照原印第 446–456 页，核对 12 个公式编号、16 道习题、定义与定理序列。统一能观性、能观标准形、对偶系统与可构造性。
+- 数学核对。定理 10.13 改为满列秩的单射论证。按矩阵指数复算例 10.15 增广模型的第三列和能观行列式，并核对例 10.14 的两个秩判据。由核与像的对偶关系验证可构造性判据。核对习题 7、11、12、16 的多输出和可逆性条件。
+- 图形核对。逐一对应图 10.6–10.10 与原书第 446–452 页，复核延迟、反馈、输出分支、对偶箭头和正文交叉引用。用 TikZ 重绘并检查编译图题与跨页位置。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 219 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十三批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-23/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `d5aae7a5653a1ac6d99b23d5adc7bead9d1595bd3032f638ce9f124930f5fbb4`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-23) 指向编译所用源码提交 `cbea1e8fefb6950298bdfa7b5d9942a8c96289dd`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44641014290) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
