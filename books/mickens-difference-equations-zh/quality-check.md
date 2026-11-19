@@ -250,3 +250,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-17/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `03c3eaf817fe1a2621eb64afc4b0b520db11977bcda567bf047f9b1b58eead76`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-17) 指向编译所用源码提交 `7c38a995d13b2501609ce9f055d36b5cddc0ec42`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44579529386) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十八批译稿校核
+
+- 对照原印第 303–322 页，核对式 (7.486)–(7.559)（含 7.488a、7.488b）及图 7.27–7.33。用初值和平衡方程核实 Richardson 模型，并把离散轨道的退出条件表述为首次出现非正分量。
+- 用符号运算验证双曲线、直线及抛物线三个不变量。图 7.27 按式 (7.501)、(7.505) 标出整数步点，图 7.28–7.33 按方程重绘。
+- 订正式 (7.537) 中 b/h 的不等号。用对称性和 Logistic 共轭核实式 (7.558)–(7.559) 的上界为 1−F̄⁽¹⁾(h)，并补明临界捕捞量的单侧稳定性和区间端点。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 208 页 A4 PDF。检查新增页面、图注和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十八批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-18/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `22ec4d9e50bad6af591b855ab285fd4e2fb4e434945b2f0cee953de49b0f6f53`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-18) 指向编译所用源码提交 `312d807ab57adaf52cf1b1eac7beeff758780a91`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44582984726) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

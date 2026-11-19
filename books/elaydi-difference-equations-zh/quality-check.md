@@ -252,3 +252,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-17/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `cda08ba3ee592a96f2ded4315b07d8b79203b3073abf9b34842269896c78fa0b`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-17) 指向编译所用源码提交 `7c38a995d13b2501609ce9f055d36b5cddc0ec42`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44579529386) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十八批译稿校核
+
+- 对照原印第 340–360 页，校核 §§8.2–8.3 的 45 个公式编号和 34 道习题。区分庞加莱定理的最终零解、两个佩龙定理的假设，以及同模根时两支相邻项比值。
+- 用代换 z(n)=ny(n) 和符号代入核实例 8.16 的第二个解为 (−2)^n/n。核实习题 8.2 第 8 题的两个解，订正第 11 题下界的减号及第 18 题的渐近关系。
+- 核对普通二分性的前向、后向估计及常数变易公式的压缩条件。例 8.22 用每两步乘积 3/4 更正原书两处极限。对照页图确认例 8.24 的扰动矩阵元为 2^(−n)。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 175 页 A4 PDF。检查新增页面、图注和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十八批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-18/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `dacfa45cd4d0d12d822bf35a9ad4dc0d33437458724c1610ea6dde46cf04af5a`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-18) 指向编译所用源码提交 `312d807ab57adaf52cf1b1eac7beeff758780a91`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44582984726) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
