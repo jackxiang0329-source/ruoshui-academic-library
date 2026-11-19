@@ -11,4 +11,4 @@
 
 ## 三种考研题源
 
-[考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计登记并复核 1074 条，本批新增 152 条（含 6 条复试回忆）。三份资料各自的页码、题量和续录断点见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)。
+[考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计登记并复核 1187 条，本批新增 113 道，涵盖《考点解析》第 6 章、博士家园北大及南京大学专卷、刘博雷和伊平本多元微分与二次型。中科院三处缺题经复查仍待异本补全。各题源的页码、题量和续录断点见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)。
