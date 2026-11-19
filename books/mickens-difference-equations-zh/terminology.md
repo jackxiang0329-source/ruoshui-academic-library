@@ -87,3 +87,10 @@
 | slow time | 慢时间 |
 | semistability | 半稳定性 |
 | second iterate | 二次迭代 |
+| period-doubling bifurcation | 倍周期分岔 |
+| least period | 最小周期 |
+| topologically transitive | 拓扑传递 |
+| sensitive dependence on initial conditions | 敏感依赖于初始条件 |
+| unimodal map | 单峰映射 |
+| tent map | 帐篷映射 |
+| topological conjugacy | 拓扑共轭 |

@@ -1,0 +1,128 @@
+% 原书印页 291–295，上传 PDF 第 307–311 页，至 §6.4 之前。
+\section{卷积型 Volterra 差分方程：标量情形}
+
+本节用到复分析的一些基础知识 [20]。卷积型的 Volterra 差分方程形如
+\begin{equation*}\tag{6.3.1}\label{e:6.3.1}
+ x(n+1)=Ax(n)+\sum_{j=0}^nB(n-j)x(j),
+\end{equation*}
+其中 $A\in\mathbb R$，核 $B$ 是定义在非负整数集上的实值序列。这是 Volterra 积分微分方程
+\begin{equation*}\tag{6.3.2}\label{e:6.3.2}
+ x'(t)=Ax(t)+\int_0^t B(t-s)x(s)\,\mathrm ds
+\end{equation*}
+的离散对应形式。连续方程常用作种群动力学模型。两式所描述的系统中，未来状态既取决于当前状态，也取决于过去的各状态，故有时称为\emph{遗传系统}。给定 $x(0)=x_0$，由 \eqref{e:6.3.1} 可逐步确定解 $x(n,x_0)$。其唯一性留作习题 6.3 第 8 题证明。
+
+利用卷积记号，\eqref{e:6.3.1} 改写为
+\begin{equation*}\tag{6.3.3}\label{e:6.3.3}
+ x(n+1)=Ax(n)+(B*x)(n).
+\end{equation*}
+对两边形式地作 $Z$ 变换，得到 $z\widetilde x(z)-zx(0)=A\widetilde x(z)+\widetilde B(z)\widetilde x(z)$，故
+\begin{equation*}\tag{6.3.4}\label{e:6.3.4}
+ \widetilde x(z)=\frac{zx(0)}{z-A-\widetilde B(z)}.
+\end{equation*}
+若 $\widetilde B$ 的收敛半径有限，则右端在无穷远处展开得到的系数满足 \eqref{e:6.3.1}，由唯一性可知该展开确为 $\widetilde x$。令
+\begin{equation*}\tag{6.3.5}\label{e:6.3.5}
+ g(z)=z-A-\widetilde B(z).
+\end{equation*}
+$g$ 在稳定性分析中起着类似于第 2 章特征多项式的作用，不过它可能有无穷多个零点。
+
+\paragraph{定义 6.12}
+设 $E$ 是由所有实或复数序列 $x=(x(0),x(1),\ldots)$ 构成的空间。以下三个范数分别定义在取值有限的子空间上：
+\[
+ \|x\|_1=\sum_{j=0}^{\infty}|x(j)|,\qquad
+ \|x\|_2=\left(\sum_{j=0}^{\infty}|x(j)|^2\right)^{1/2},\qquad
+ \|x\|_\infty=\sup_{j\ge0}|x(j)|.
+\]
+相应的赋范空间记为 $\ell^1,\ell^2,\ell^\infty$。有 $\ell^1\subset\ell^2\subset\ell^\infty$，见第 6 题。
+
+\paragraph{定义 6.13}
+复函数 $g$ 若在一个开区域内处处复可微，则称它在该区域内解析。
+
+\paragraph{定理 6.14}
+若 $x\in\ell^1$，则：
+\begin{enumerate}[label=(\roman*)]
+ \item $\widetilde x(z)$ 在 $|z|>1$ 解析，并连续延伸至 $|z|\ge1$。
+ \item 在 $|z|\ge1$ 上有 $|\widetilde x(z)|\le\|x\|_1$。
+\end{enumerate}
+\textbf{证明。}\enspace 因为 $|x(j)z^{-j}|\le |x(j)|$，由一致收敛判别法，级数在 $|z|\ge1$ 一致收敛。在开区域 $|z|>1$ 内，局部一致收敛的解析函数级数仍解析。(ii) 由三角不等式得到，详见第 9 题。 \hfill$\square$
+
+原文把 $\ell^1$ 条件下的收敛半径写成恰为 $1$，将单位圆上的连续性写为解析性，并印反了 (ii) 中的不等号。这里的结论只给出收敛半径至多为 $1$。
+
+\paragraph{引理 6.15（[39]）}
+若 $\widetilde B$ 的收敛半径有限，则 $g$ 的零点全在某个圆盘 $|z|<c$ 内。若 $g$ 还在包含 $|z|\ge1$ 的区域内解析，则 $g$ 在 $|z|\ge1$ 只有有限个零点。
+
+\textbf{证明。}\enspace 假设 $g$ 有零点序列 $\{z_i\}$ 满足 $|z_i|\to\infty$。则
+\begin{equation*}\tag{6.3.6}\label{e:6.3.6}
+ |z_i-A|=|\widetilde B(z_i)|\le\sum_{j=0}^{\infty}|B(j)||z_i|^{-j}.
+\end{equation*}
+无穷远处右边趋于 $|B(0)|$，左边趋于无穷，矛盾。因此零点集合有界。若 $g$ 在包含 $|z|\ge1$ 的区域内解析，则该区域内的零点不可能在紧环域 $1\le|z|\le c$ 中聚集，因为 $g(z)\sim z$ 表明 $g$ 不恒为零。 \hfill$\square$
+
+例如，若 $\widetilde B$ 的收敛半径 $R_B<1$，则满足后一条件。下文在使用单位圆上的留数及移动积分路径时采用此假设。
+
+把 \eqref{e:6.3.4} 写为
+\begin{equation*}\tag{6.3.7}\label{e:6.3.7}
+ \widetilde x(z)=x(0)z\,g(z)^{-1}.
+\end{equation*}
+由 \eqref{e:6.2.7}，在充分大的正向圆周 $\gamma$ 上有
+\begin{equation*}\tag{6.3.8}\label{e:6.3.8}
+ x(n)=\frac1{2\pi\mathrm i}\oint_\gamma x(0)z^n g(z)^{-1}\,\mathrm dz.
+\end{equation*}
+若被积函数在圆内亚纯，其值为
+\begin{equation*}\tag{6.3.9}\label{e:6.3.9}
+ x(n)=\sum_{z_r\text{ 在 }\gamma\text{ 内}}\operatorname{Res}_{z=z_r}[x(0)z^n g(z)^{-1}],
+\end{equation*}
+其中计入被积函数的所有极点。在 $R_B<1$ 的一般情形，取 $R_B<\rho<1$，使 $|z|=\rho$ 不经过 $g$ 的零点。对 $\gamma$ 和小圆之间的环域应用留数定理，可把 $x(n)$ 写成有限个留数与小圆积分之和。小圆积分的绝对值不超过 $C|x(0)|\rho^n$，常数 $C$ 与 $n$ 无关。
+
+每个被跨越的极点 $z_r$ 对应一项 $p_r(n)z_r^n$，因此
+\begin{equation*}\tag{6.3.10}\label{e:6.3.10}
+ x(n)=\sum_r p_r(n)z_r^n+O(|x(0)|\rho^n).
+\end{equation*}
+若 $z_r$ 是 $g$ 的 $k$ 重零点，则 $p_r$ 的次数至多为 $k-1$。确切地说，设 $g(z)^{-1}=\sum_{\ell=-k}^{\infty}g_\ell(z-z_r)^\ell$，把 $z^n$ 在 $z_r$ 处作二项式展开后，$(z-z_r)^{-1}$ 的系数为
+\begin{equation*}\tag{6.3.11}\label{e:6.3.11}
+ \sum_{i=0}^{\min(n,k-1)}g_{-i-1}\binom ni z_r^{n-i}.
+\end{equation*}
+乘以 $x(0)$ 即得留数。这也说明 $z_r\ne0$ 时多项式的最高次项来自 $g_{-k}\ne0$。对原点的极点需直接取留数；在 \eqref{e:6.3.10} 的环域表示中，原点已经留在小圆内。
+
+\paragraph{定理 6.16（[39]）}
+设 $R_B<1$。方程 \eqref{e:6.3.1} 的零解一致稳定，当且仅当
+\begin{enumerate}[label=(\alph*)]
+ \item $z-A-\widetilde B(z)\ne0$ 对所有 $|z|>1$ 成立；
+ \item 对每个满足 $g(z_r)=0$、$|z_r|=1$ 的 $z_r$，$z^ng(z)^{-1}$ 在 $z_r$ 的留数关于 $n$ 有界。
+\end{enumerate}
+\textbf{证明。}\enspace 由 \eqref{e:6.3.10}，位于单位圆内的留数项随 $n$ 趋于零，位于单位圆上的留数项按 (b) 有界，小圆积分也有界。因此有 $|x(n)|\le L|x(0)|$，其中 $L$ 与 $n$ 无关。必要性留作第 10 题。 \hfill$\square$
+
+由 \eqref{e:6.3.11}，条件 (b) 等价于单位圆上的零点均为单根，证明留作第 11 题。
+
+\paragraph{定理 6.17（[39]）}
+设 $R_B<1$。方程 \eqref{e:6.3.1} 的零解一致渐近稳定，当且仅当
+\begin{equation*}\tag{6.3.12}\label{e:6.3.12}
+ z-A-\widetilde B(z)\ne0,\qquad |z|\ge1.
+\end{equation*}
+证明留作第 12 题。充分性由 \eqref{e:6.3.10} 立即得到；必要性可以取 $x(0)=1$，利用 \eqref{e:6.1.11} 排除单位圆上的零点。具体地，对 $|\zeta|=1$，把终值公式用于 $\zeta^{-n}x(n)$，若 $x(n)\to0$，则 $(s-1)\widetilde x(s\zeta)\to0$（$s\downarrow1$）。若 $g(\zeta)=0$，由于 $g$ 在 $\zeta$ 处解析且 $\widetilde x(z)=z/g(z)$，该极限不能为零。
+
+\emph{译注。}当 $B\in\ell^1$ 时，闭单位圆上的非零条件仍是充分条件。设 $w=z^{-1}$，令 $D(w)=1-Aw-w\sum_{j\ge0}B(j)w^j$。若 $D$ 在闭单位圆盘无零点，由 Wiener 引理，$1/D$ 的 Taylor 系数绝对可和，故解趋于零。反之，$x(n)\to0$ 时其变换在 $|z|>1$ 解析，因而排除外部零点。若 $g(\zeta)=0$ 且 $|\zeta|=1$，则
+\[
+ \frac{g(s\zeta)-g(\zeta)}{s-1}
+ =\zeta+\sum_{j\ge0} B(j)\zeta^{-j}\frac{1-s^{-j}}{s-1}.
+\]
+这里的右端不一定有界，因此仅凭径向终值不能排除一般的边界零点。事实上，对只有 $\ell^1$ 条件的核，零解趋于零未必能推出闭单位圆无零点。例如取 $0<\alpha<1$、$D(w)=(1-w)^\alpha$，把其绝对可和的非恒定系数写入 $-w\sum_jB(j)w^j$（取 $A=0$）。则 $D(1)=0$，但 $1/D$ 的系数为 $\Gamma(n+\alpha)/[\Gamma(\alpha)\Gamma(n+1)]=O(n^{\alpha-1})$，仍趋于零。闭盘非零在这一较弱假设下是充分条件。
+
+\subsection*{习题 6.3}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 解 $x(n+1)=2x(n)+\sum_{r=0}^n2^{n-r}x(r)$，并判断零解的稳定性。
+ \item 解 $x(n+1)=-\tfrac12x(n)+\sum_{r=0}^n3^{r-n}x(r)$，并判断零解的稳定性。
+ \item 利用定理 6.16、6.17 的极点分析，判断第 1、2 题的零解稳定性。第 1 题的核增长，使 $R_B<1$ 的假设不成立，应直接考察有理式 \eqref{e:6.3.4} 的极点。
+ \item 不求出通解，判断 $x(n+1)=-\tfrac14 x(n)+\sum_{r=0}^{n}(1/2)^{r-n}x(r)$ 的零解稳定性。
+ \item 由 $Z$ 变换判断 $x(n+1)=2x(n)-12\sum_{r=0}^{n}(n-r)x(r)$ 的零解稳定性。这一题的核也不满足 $R_B<1$，可使用 \eqref{e:6.3.4} 的有理形式。
+ \item 证明 $\ell^1\subset\ell^2\subset\ell^\infty$。
+ \item 设 $x,y\in\ell^1$，证明 $x*y\in\ell^1$。
+ \begin{enumerate}[label=(\roman*)]
+  \item 令 $a=\sum_{j\ge0}x(j)$、$b=\sum_{j\ge0}y(j)$、$c(n)=\sum_{j=0}^{n}x(n-j)y(j)$。证明 $\sum_{n\ge0}c(n)=ab$。
+  \item 证明 $\sum_{n\ge0}|c(n)|\le(\sum_{j\ge0}|x(j)|)(\sum_{j\ge0}|y(j)|)$。可先对非负项求和，以建立 (i) 中所需的绝对收敛。
+ \end{enumerate}
+ \item 证明 \eqref{e:6.3.1} 解的唯一性：若两个解在 $n=0$ 取值相同，则对一切 $n\ge0$ 相等。
+ \item 若 $x\in\ell^1$，证明对 $|z|\ge1$ 有 $|\widetilde x(z)|\le\|x\|_1$。
+ \item[\textsuperscript{*}10.]\setcounter{enumi}{10} 在定理 6.16 的核假设下，设零解一致稳定，证明 (a)、(b)。可先由有界性排除外部极点，再用 $|\widetilde x(s\zeta)|=O((s-1)^{-1})$（$s\downarrow1,\,|\zeta|=1$）限制边界极点的阶数。
+ \item 证明定理 6.16(b) 等价于单位圆上的零点为单根。
+ \item[\textsuperscript{*}12.] 证明定理 6.17。
+\end{enumerate}

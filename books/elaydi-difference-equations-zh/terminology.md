@@ -102,3 +102,10 @@
 | unit impulse sequence | 单位冲激序列 |
 | initial value / final value theorem | 初值定理 / 终值定理 |
 | convolution | 卷积 |
+| inverse Z-transform | 逆 Z 变换 |
+| inversion integral method | 反演积分法 |
+| simple pole / repeated pole | 单极点 / 重极点 |
+| residue | 留数 |
+| ladder network | 梯形电路 |
+| convolution-type Volterra difference equation | 卷积型 Volterra 差分方程 |
+| Lyapunov functional | Lyapunov 泛函 |
