@@ -72,3 +72,7 @@
 | resonance | 共振 |
 | simultaneous shift | 同步移位 |
 | fixed branch | 固定分支 |
+| Riccati equation | Riccati 方程 |
+| Clairaut equation | Clairaut 方程 |
+| homogeneous coordinates | 齐次坐标 |
+| projective parameter | 射影参数 |

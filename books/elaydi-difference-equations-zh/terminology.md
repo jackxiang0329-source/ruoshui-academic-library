@@ -89,3 +89,8 @@
 | positively invariant set | 正向不变集 |
 | LaSalle’s invariance principle | LaSalle 不变性原理 |
 | Liapunov equation | Lyapunov 方程 |
+| linear approximation | 线性近似 |
+| discrete Gronwall inequality | 离散 Gronwall 不等式 |
+| parasitoid | 拟寄生物 |
+| inherent net reproductive number | 内禀净繁殖数 |
+| fully synchronous orbit | 完全同步轨道 |
