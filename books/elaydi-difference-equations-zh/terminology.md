@@ -84,3 +84,8 @@
 | phase portrait | 相图 |
 | stable subspace / unstable subspace | 稳定子空间 / 不稳定子空间 |
 | hyperbolic matrix | 双曲矩阵 |
+| phase space analysis | 相空间分析 |
+| positive limit set | 正向极限集 |
+| positively invariant set | 正向不变集 |
+| LaSalle’s invariance principle | LaSalle 不变性原理 |
+| Liapunov equation | Lyapunov 方程 |

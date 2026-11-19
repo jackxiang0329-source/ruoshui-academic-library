@@ -68,3 +68,7 @@
 | separation of variables | 分离变量法 |
 | separation constant | 分离常数 |
 | repeated operator factor | 重算子因子 |
+| inverse operator | 逆算子 |
+| resonance | 共振 |
+| simultaneous shift | 同步移位 |
+| fixed branch | 固定分支 |
