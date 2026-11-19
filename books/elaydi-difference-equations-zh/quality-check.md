@@ -72,3 +72,9 @@
 - 用符号展开核对二次迭代的因式分解、2 周期乘子及 Logistic 映射与二次族的共轭。用 7 个参数点的内部初值网格核查吸引盆收敛，译文给出不变区间上的证明。
 - 译注说明了例图中渐近趋近与有限步进入周期的差别、倍周期分岔的索引、第 1.7 节习题的公式引用和参数方向，以及定理 1.30 的局部吸引假设。
 - 用 ElegantBook 4.7、XeLaTeX 和 A4 版式复编为 38 页累积译稿。检查了新增页的图表、编号和版面，编译日志无缺字、未解析或重复定义的引用及盒溢出。
+
+### 第四批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-04/elaydi-difference-equations-zh.pdf)，SHA-256 为 `b746ba00658917767229001eeda1898130d60d70a8cfff2e7589a5c1ec831aa5`。仓库预发布附件的摘要与本地成品一致。
+- [发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-04) 对应源码提交 `4dd6ccc216f6f2ae731f8a28b0333f2cf595bca7`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44453402139) 的 `discover` 作业没有执行步骤记录，结论为失败，`build` 被跳过。预发布附件来自上述本地 XeLaTeX 编译。

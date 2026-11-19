@@ -23,8 +23,8 @@
 | [《未解决的数学问题选编》](books/unsolved-mathematical-problems-zh/) | *A Selection of Unsolved Problems in Mathematics: A Compendium of Open Questions* | 编选者待核实 | 数学开放问题、研究题选编 | 旧库 6 份原始文件中 5 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《未解决的数论及几何问题》](books/unsolved-number-theory-geometry-zh/) | *Old and New Unsolved Problems in Plane Geometry and Number Theory* | Victor Klee、Stan Wagon | 平面几何、数论、开放问题 | 旧库 53 份原始文件中 52 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/) | *Задачи студенческих математических олимпиад с указаниями и решениями* | 贝尔科维奇、费季、什雷科夫 | 大学数学竞赛、俄语译稿 | 旧库 30 份原始文件中 29 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
-| [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版译至 §1.5，含三版前言、符号表及四组习题共 57 题。 |
-| [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版译完第 1 章，含献辞、前言、32 个分节例题、20 道章末习题和章末注释。 |
+| [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1 章已译完，含三版前言、符号表与 106 道习题。第四批新增 §§1.6–1.8、13 幅图和表 1.4，累积 PDF 38 页。 |
+| [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1 章已译完，第 2 章译至 §2.7。第四批新增 18 个分节例题和 4 幅图，累积 PDF 49 页。 |
 
 ## 二、逐书介绍与资源
 
@@ -277,13 +277,13 @@
 
 **内容简介：** 以一阶差分方程和离散动力系统为起点，讨论线性方程、稳定性、振荡、渐近分析、控制理论与应用。
 
-**翻译进度：** 第三版译至 §1.5，含三版前言、符号表及四组习题共 57 题。
+**翻译进度：** 第三版第 1 章已译完，含三版前言、符号表与 106 道习题。第四批新增 §§1.6–1.8、13 幅图和表 1.4，累积 PDF 38 页。
 
-**质检说明：** 第三批已校录原文、公式、图表与术语，已复编并核验私有预发布 PDF。
+**质检说明：** 第四批校录原文、公式、图表与术语。独立 XeLaTeX 编译、编号及版面检查通过，私有预发布附件摘要已核验。
 
 **源文件：** [本书工程](books/elaydi-difference-equations-zh/) · [进度台账](books/elaydi-difference-equations-zh/progress.md) · [质检记录](books/elaydi-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-03/elaydi-difference-equations-zh.pdf)
-**说明：** 第三版，Springer。正文从原印第 35 页 §1.6 续译。
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-04/elaydi-difference-equations-zh.pdf)
+**说明：** 第三版，Springer。正文从原印第 57 页第 2 章「高阶线性差分方程」及 §2.1 续译。
 
 ### 17. 《差分方程：理论、应用与进阶专题》
 
@@ -293,13 +293,13 @@
 
 **内容简介：** 从差分学与常差分方程出发，介绍线性与非线性递推、偏差分方程、模型应用及进阶专题。
 
-**翻译进度：** 第三版译完第 1 章，含献辞、前言、32 个分节例题、20 道章末习题和章末注释。
+**翻译进度：** 第三版第 1 章已译完，第 2 章译至 §2.7。第四批新增 18 个分节例题和 4 幅图，累积 PDF 49 页。
 
-**质检说明：** 第三批已校录原文、公式、图表与术语，已复编并核验私有预发布 PDF。
+**质检说明：** 第四批校录原文、公式、图表与术语。独立 XeLaTeX 编译、编号及版面检查通过，私有预发布附件摘要已核验。
 
 **源文件：** [本书工程](books/mickens-difference-equations-zh/) · [进度台账](books/mickens-difference-equations-zh/progress.md) · [质检记录](books/mickens-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-03/mickens-difference-equations-zh.pdf)
-**说明：** 第三版，CRC Press。正文从原印第 45 页第 2 章续译。
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-04/mickens-difference-equations-zh.pdf)
+**说明：** 第三版，CRC Press。正文从原印第 64 页 §2.8「一般一阶方程的展开方法」续译。
 
 ## 三、后续新增图书的维护方法
 

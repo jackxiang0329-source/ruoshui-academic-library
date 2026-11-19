@@ -73,3 +73,9 @@
 - 核对 Bernoulli 定义差分与幂的展开，修正 \(k^3\) 和 \(k^4\) 展开的常数项。核查变系数递推在零系数下的有限和形式，并说明 Gamma 表达式与原递推式在奇异指标的适用范围。
 - 用递推代入核查连分式例 B、Prym 函数级数及右端为多项式时的阶乘幂化简。第 2.7 节几何作法中的水平移线仍给出 \(y_1\)，须再向曲线作竖线得到 \(y_2\)，已按递推关系改正。
 - 用 ElegantBook 4.7、XeLaTeX 和 A4 版式复编为 49 页累积译稿。检查了新增页的公式、阶梯图、编号和版面，编译日志无缺字、未解析或重复定义的引用及盒溢出。
+
+### 第四批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-04/mickens-difference-equations-zh.pdf)，SHA-256 为 `95b306eb43f139e03eb2f70e72c6a13ffc968bd8bc737cf93f774fbb1a4b3358`。仓库预发布附件的摘要与本地成品一致。
+- [发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-04) 对应源码提交 `4dd6ccc216f6f2ae731f8a28b0333f2cf595bca7`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44453402139) 的 `discover` 作业没有执行步骤记录，结论为失败，`build` 被跳过。预发布附件来自上述本地 XeLaTeX 编译。
