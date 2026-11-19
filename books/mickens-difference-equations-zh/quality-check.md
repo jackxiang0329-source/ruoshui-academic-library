@@ -120,3 +120,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-07/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `8c2e7b553ab233ac0a44e6641e279964052d486c10d87ef89129975f186044fe`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-07) 指向编译所用源码提交 `284a3a22ef307f3a1d431777d8cc577305bea40b`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44460692401) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 独立编译和核验。
+
+## 第八批译稿校核
+
+- 对照原印第 127–146 页正文及第 160–163 页相关习题和注释，核查式 (4.91)–(4.246)（含 4.131、4.239 各两条子式）、定理 4.4–4.9′、18 个例题和习题 4.1–4.10。
+- §4.3 补明 Casoratian 行列式非零的适用区间。§4.5 按各底数的重数选择共振因子，订正例 D 的符号和近似系数，并将重算的特解代入原方程。
+- §4.6 核对下降阶乘差分并订正式 (4.200)–(4.201) 的分母，明确算子逆表示选取特解。在例 E 中将原印的 `-7/9` 改为 `-7/18`，并用符号运算核对该例及其余算子法例题的递推残差。
+- 使用 ElegantBook 4.7 和 XeLaTeX 编译为 105 页 A4 PDF，检查新增页的定理、公式、习题和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第八批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-08/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `8b9b42a7f4907507b32e2114c96ff48dc0e5991868d28246bd510b15d0492708`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-08) 指向编译所用源码提交 `fa8d1daf7559b6e3e866040e27293b9d28ae85b2`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44463230687) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。

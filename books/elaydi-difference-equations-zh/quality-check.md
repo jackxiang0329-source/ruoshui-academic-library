@@ -119,3 +119,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-07/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `9c117c120fc03c0a9d8a201118b73edd7230f6dd5a81adeede6759ee40d3aca5`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-07) 指向编译所用源码提交 `284a3a22ef307f3a1d431777d8cc577305bea40b`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44460692401) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 独立编译和核验。
+
+## 第八批译稿校核
+
+- 对照原印第 135–159 页，核查 §§3.3–3.4、28 个编号公式、6 个例题、32 道习题及子题。
+- 用精确矩阵计算核对例 3.21 的逆矩阵、例 3.22 的特征向量、例 3.25 的 Jordan 链和例 3.26 的显式递推解。引理 3.27 写明另一块不含同一特征值的条件，习题 3.3 第 23 题明确广义 Vandermonde 矩阵的归一化。
+- 重算例 3.34–3.35 的单周期矩阵和乘子。引理 3.32 区分固定的矩阵开方与所有可能的 Floquet 指数。推论 3.33 及习题 3.4 第 8 题补明反周期条件。
+- 使用 ElegantBook 4.7 和 XeLaTeX 编译为 84 页 A4 PDF，检查新增页的公式、交叉引用和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第八批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-08/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `27365ff9c99fe339450eca25e2fe119a8ba5244a9b0434cc4c98a8eef376b2ec`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-08) 指向编译所用源码提交 `fa8d1daf7559b6e3e866040e27293b9d28ae85b2`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44463230687) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
