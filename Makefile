@@ -42,3 +42,8 @@ problem-solving-essence:
 typical-problems-methods:
 	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) -bibtex \
 		-outdir=build/$@ books/typical-problems-methods/main.tex
+
+.PHONY: graduate-entrance-problems
+graduate-entrance-problems:
+	TEXINPUTS="exams/:books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=build/$@ exams/graduate-entrance-problems/main.tex

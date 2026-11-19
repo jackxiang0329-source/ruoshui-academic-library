@@ -30,10 +30,11 @@
 | [rudin-principles-analysis-zh](../translations/rudin-principles-analysis-zh/) | [说明](../translations/rudin-principles-analysis-zh/README.md) · [主稿](../translations/rudin-principles-analysis-zh/main.tex) | [progress.md](../translations/rudin-principles-analysis-zh/progress.md) · [quality-check.md](../translations/rudin-principles-analysis-zh/quality-check.md) | 迁移待核 |
 | [zorich-analysis-solutions-zh](../translations/zorich-analysis-solutions-zh/) | [说明](../translations/zorich-analysis-solutions-zh/README.md) · [主稿](../translations/zorich-analysis-solutions-zh/main.tex) | [progress.md](../translations/zorich-analysis-solutions-zh/progress.md) · [quality-check.md](../translations/zorich-analysis-solutions-zh/quality-check.md) | 迁移待核 |
 
-## 高校课程题库
+## 高校试题与题解
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
 | --- | --- | --- | --- |
+| [考研数学分析与高等代数真题及解析](../exams/graduate-entrance-problems/) | [说明](../exams/graduate-entrance-problems/README.md) · [主稿](../exams/graduate-entrance-problems/main.tex) · [PDF](../exams/graduate-entrance-problems/solutions.pdf) | [ERRATA.md](../exams/graduate-entrance-problems/ERRATA.md) · [PROGRESS.md](../exams/graduate-entrance-problems/PROGRESS.md) | — |
 | [pku-thu-calculus](../exams/pku-thu-calculus/) | [说明](../exams/pku-thu-calculus/README.md) |  | — |
 | [pku-thu-coursework](../exams/pku-thu-coursework/) | [说明](../exams/pku-thu-coursework/README.md) |  | — |
 

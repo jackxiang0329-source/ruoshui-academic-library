@@ -7,7 +7,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
-    'books': '习题集与讲义', 'translations': '译著', 'exams': '高校课程题库',
+    'books': '习题集与讲义', 'translations': '译著', 'exams': '高校试题与题解',
     'topics': '专题与图谱', 'training': '竞赛训练',
 }
 NAMES = {
@@ -16,6 +16,7 @@ NAMES = {
     'typical-problems-methods': '数学分析中的典型问题与方法',
     'advanced-analysis-1000': '数学分析习题集：中高难度1000例',
     'calculus-reference-exercises': '高等数学补充练习',
+    'graduate-entrance-problems': '考研数学分析与高等代数真题及解析',
 }
 
 

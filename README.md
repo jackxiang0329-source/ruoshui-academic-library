@@ -19,6 +19,7 @@
 
 | 资料 | 入口 |
 | --- | --- |
+| 考研数学分析与高等代数 | [三本资料的真题、解析与进度](exams/graduate-entrance-problems/) |
 | 北大、清华课程题库 | [历年试卷与专题题解](exams/pku-thu-calculus/) · [课程作业与考题](exams/pku-thu-coursework/) |
 | 数学分析译著 | [9 套译著、主稿与质检记录](translations/) |
 | 专题讲义与图谱 | [数列上下极限](topics/sequence-limsup-liminf/) · [同济高等数学百图](topics/tongji-calculus-tikz/) · [复变函数百图](topics/complex-analysis-tikz/) · [开放问题](topics/open-analysis-and-number-theory/) |
@@ -26,4 +27,3 @@
 | 成品下载 | [按教材、微积分专题与竞赛查找 PDF／ZIP](resources/) |
 
 [跨仓库迁移与来源](docs/migration-2026-11-16.md) · [全部 GitHub 仓库](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
-
