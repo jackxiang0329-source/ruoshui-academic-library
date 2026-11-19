@@ -116,3 +116,10 @@
 | net birthrate | 净繁殖倍数 |
 | carrying capacity | 环境容纳量 |
 | constant harvesting | 恒定捕捞 |
+| homeostasis | 稳态调节 |
+| ventilation volume | 通气量 |
+| susceptibles / infectives / removed | 易感者 / 传染者 / 移出者 |
+| rural–urban migration | 城乡人口迁移 |
+| gambler’s ruin | 赌徒破产 |
+| transition probability | 转移概率 |
+| message string | 信号串 |

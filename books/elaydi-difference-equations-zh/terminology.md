@@ -127,3 +127,10 @@
 | ordinary dichotomy | 普通二分性 |
 | perturbed diagonal system | 扰动对角系统 |
 | discrete Levinson theorem | 离散 Levinson 定理 |
+| minimal solution | 极小解 |
+| dominant solution | 占优解 |
+| recessive solution | 衰退解 |
+| Newton–Puiseux diagram | Newton–Puiseux 图 |
+| normal solution | 正规解 |
+| subnormal solution | 次正规解 |
+| indicial equation | 指标方程 |

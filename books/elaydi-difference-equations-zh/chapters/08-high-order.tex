@@ -1,0 +1,253 @@
+% 原书印页 360–369，上传 PDF 第 374–383 页，至 §8.5 之前。
+\section{高阶差分方程}
+
+现在讨论形如
+\begin{equation*}\tag{8.4.1}\label{e:8.4.1}
+ y(n+k)+(a_1+p_1(n))y(n+k-1)+\cdots+(a_k+p_k(n))y(n)=0
+\end{equation*}
+的 $k$ 阶标量差分方程，其中 $a_i\in\mathbb R$，$p_i(n)$ 为实序列。按第 3 章的方法，可以将它化为 $k$ 维一阶系统。在 $p_i(n)\to0$ 时，这类系统属于渐近常系数系统
+\begin{equation*}\tag{8.4.2}\label{e:8.4.2}
+ y(n+1)=[A+B(n)]y(n),
+\end{equation*}
+其中 $A$ 是常值 $k\times k$ 矩阵，可以有非零的非对角元。这个框架也容纳了并非来自标量方程的一阶系统。下面第一个渐近结果是定理 8.23 的推论。
+
+\paragraph{定理 8.25［9］}
+设 $A$ 有 $k$ 个线性无关的特征向量 $\xi_1,\ldots,\xi_k$，对应的特征值 $\lambda_1,\ldots,\lambda_k$ 均非零。若 $B(n)$ 满足 \eqref{e:8.3.16}，则系统 \eqref{e:8.4.2} 在充分大的整数上有基本解组 $y_i$，使
+\begin{equation*}\tag{8.4.3}\label{e:8.4.3}
+ y_i(n)=[\xi_i+o(1)]\lambda_i^n,\qquad 1\le i\le k.
+\end{equation*}
+
+\textit{证明。}
+作变换
+\begin{equation*}\tag{8.4.4}\label{e:8.4.4}
+ y=Tz,
+\end{equation*}
+其中
+\begin{equation*}\tag{8.4.5}\label{e:8.4.5}
+ T=(\xi_1,\xi_2,\ldots,\xi_k).
+\end{equation*}
+把 $Tz(n+1)=[A+B(n)]Tz(n)$ 左乘 $T^{-1}$，得
+\begin{equation*}\tag{8.4.6}\label{e:8.4.6}
+ z(n+1)=[D+\widetilde B(n)]z(n),
+\end{equation*}
+这里 $D=T^{-1}AT=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，$\widetilde B(n)=T^{-1}B(n)T$。常值对角元自动满足条件（L），而 $\widetilde B$ 也满足 \eqref{e:8.3.16}。应用定理 8.23，乘回 $T$ 并调整常数，得 \eqref{e:8.4.3}。
+
+\paragraph{例 8.26}
+求系统
+\begin{equation*}\tag{8.4.7}\label{e:8.4.7}
+ y(n+1)=[A+B(n)]y(n)
+\end{equation*}
+的基本解组的渐近估计，其中
+\[
+ A=\begin{pmatrix}2&2&1\\1&3&1\\1&2&1\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}
+       1/n^2+1&0&(0.5)^n\\
+       0&(0.2)^n&0\\
+       \mathrm e^{-n}&0&(\log n)/n^2
+      \end{pmatrix}.
+\]
+\textit{解。}
+按题中的矩阵，$B(n)$ 的左上角趋于 1。将这一常数移入常矩阵，令 $A_*=A+E_{11}$、$B_*(n)=B(n)-E_{11}$，其中 $E_{11}$ 只有左上角元素为 1。此时 $\sum_n\|B_*(n)\|<\infty$。$A_*$ 的特征多项式为 $\lambda^3-7\lambda^2+10\lambda-2$，三个根分别位于 $(0,1)$、$(1,2)$ 和 $(5,6)$。对任一根 $\lambda_i$，可取
+\[
+ \xi_i=(\lambda_i-1,\lambda_i-2,\lambda_i^2-6\lambda_i+7)^{\mathsf T}.
+\]
+由定理 8.25，基本解组满足 $y_i(n)=(\xi_i+o(1))\lambda_i^n$。
+\textit{译注。}原书解答所列特征值 $5,1,1$ 与题中矩阵不符。这里保留原题的 $A+B(n)$，按其实际极限矩阵重算。
+
+接下来把定理 8.25 用于标量方程。
+
+\paragraph{推论 8.27}
+设多项式
+\begin{equation*}\tag{8.4.8}\label{e:8.4.8}
+ p(\lambda)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_k
+\end{equation*}
+有互异的非零根 $\lambda_1,\ldots,\lambda_k$，且
+\begin{equation*}\tag{8.4.9}\label{e:8.4.9}
+ \sum_{n=1}^{\infty}|p_i(n)|<\infty,\qquad 1\le i\le k.
+\end{equation*}
+则 \eqref{e:8.4.1} 有一组解 $y_1,\ldots,y_k$，使
+\begin{equation*}\tag{8.4.10}\label{e:8.4.10}
+ y_i(n)=[1+o(1)]\lambda_i^n.
+\end{equation*}
+
+\textit{证明。}令 $z(n)=(y(n),y(n+1),\ldots,y(n+k-1))^{\mathsf T}$，则 \eqref{e:8.4.1} 等价于
+\begin{equation*}\tag{8.4.11}\label{e:8.4.11}
+ z(n+1)=[A+B(n)]z(n),
+\end{equation*}
+其中
+\[
+ A=\begin{pmatrix}
+     0&1&\cdots&0\\
+     \vdots&\ddots&\ddots&\vdots\\
+     0&\cdots&0&1\\
+     -a_k&-a_{k-1}&\cdots&-a_1
+    \end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}
+     0&\cdots&0\\
+     \vdots&&\vdots\\
+     -p_k(n)&\cdots&-p_1(n)
+    \end{pmatrix}.
+\]
+$A$ 的特征多项式为 \eqref{e:8.4.8}，与 $\lambda_i$ 对应的特征向量可取 $\xi_i=(1,\lambda_i,\ldots,\lambda_i^{k-1})^{\mathsf T}$。由 \eqref{e:8.4.9}，定理 8.25 的可求和条件成立。对得到的 $z_i(n)=(\xi_i+o(1))\lambda_i^n$ 取第一分量即得结论。
+
+\paragraph{例 8.28}
+求
+\[
+ y(n+3)-(2+\mathrm e^{-n-2})y(n+2)
+ -\left(1+\frac1{n^2+1}\right)y(n+1)+2y(n)=0
+\]
+的基本解的渐近估计。特征方程 $\lambda^3-2\lambda^2-\lambda+2=0$ 的根为 $2,1,-1$。扰动系数 $p_1(n)=-\mathrm e^{-n-2}$、$p_2(n)=-1/(n^2+1)$、$p_3(n)=0$ 都满足 \eqref{e:8.4.9}，故由推论 8.27 可取
+\[
+ y_1(n)=[1+o(1)]2^n,\qquad
+ y_2(n)=1+o(1),\qquad y_3(n)=[1+o(1)](-1)^n.
+\]
+推论 8.27 归功于 Evgrafov。只要方程系数趋近极限的速度足够快，每个非零单根都可实现为一个基本解的指数因子。
+
+当特征根全部相同时，要用更强的可求和条件。Coffman［22］得到了如下结果。
+
+\paragraph{定理 8.29}
+设 \eqref{e:8.4.8} 有 $k$ 重根 1，且
+\begin{equation*}\tag{8.4.12}\label{e:8.4.12}
+ \sum_{n=1}^{\infty}n^{k-1}|p_i(n)|<\infty,\qquad 1\le i\le k.
+\end{equation*}
+则 \eqref{e:8.4.1} 有 $k$ 个解 $y_1,\ldots,y_k$，满足
+\begin{equation*}\tag{8.4.13}\label{e:8.4.13}
+ y_i(n)=n^{i-1}[1+o(1)],\qquad n\to\infty.
+\end{equation*}
+Coffman 的结果还给出了逐阶差分的估计。若将第 $i$ 个解归一化为 $\binom n{i-1}+o(n^{i-1})$，则其 $m$ 阶前向差分在 $0\le m\le i-1$ 时为 $\binom n{i-1-m}+o(n^{i-1-m})$，在 $i\le m\le k-1$ 时为 $o(n^{i-1-m})$。这里的下标与 \eqref{e:8.4.13} 一致。
+
+对任意非零 $k$ 重根 $\mu$，特征方程可写为
+\begin{equation*}\tag{8.4.14}\label{e:8.4.14}
+ (\lambda-\mu)^k=0.
+\end{equation*}
+在 \eqref{e:8.4.1} 中令 $y(n)=\mu^nx(n)$，除以 $\mu^{n+k}$，得
+\begin{equation*}\tag{8.4.15}\label{e:8.4.15}
+ \begin{aligned}x(n+k)&+\frac{a_1+p_1(n)}{\mu}x(n+k-1)\\&+\cdots+\frac{a_k+p_k(n)}{\mu^k}x(n)=0.\end{aligned}
+\end{equation*}
+新方程的特征多项式为 $\mu^{-k}p(\mu\lambda)=(\lambda-1)^k$，而 $p_i(n)/\mu^i$ 仍满足 \eqref{e:8.4.12}。因此可将定理 8.29 用于 $x(n)$。
+
+\paragraph{推论 8.30}
+若 \eqref{e:8.4.8} 有非零 $k$ 重根 $\mu$，且 \eqref{e:8.4.12} 成立，则 \eqref{e:8.4.1} 有 $k$ 个解满足
+\begin{equation*}\tag{8.4.16}\label{e:8.4.16}
+ y_i(n)=n^{i-1}[1+o(1)]\mu^n,\qquad 1\le i\le k.
+\end{equation*}
+
+\paragraph{例 8.31}
+考察
+\[
+ y(n+3)-(6+\mathrm e^{-n-2})y(n+2)
+ +\left(12-\frac1{(n+1)^4}\right)y(n+1)-8y(n)=0.
+\]
+其特征方程为 $(\lambda-2)^3=0$。扰动 $-\mathrm e^{-n-2}$、$-1/(n+1)^4$ 和 0 都满足 \eqref{e:8.4.12}，故可取基本解分别渐近于 $2^n$、$n2^n$、$n^22^n$。
+
+\paragraph{例 8.32}
+考虑方程
+\begin{equation*}\tag{8.4.17}\label{e:8.4.17}
+ x(n+2)+p_1(n)x(n+1)+p_2(n)x(n)=0.
+\end{equation*}
+设 $p_1(n)$ 在所讨论的尾部无零点，并且极限
+\begin{equation*}\tag{8.4.18}\label{e:8.4.18}
+ \lim_{n\to\infty}\frac{4p_2(n)}{p_1(n)p_1(n-1)}=p
+\end{equation*}
+存在。记
+\begin{equation*}\tag{8.4.19}\label{e:8.4.19}
+ \alpha(n)=\frac{4p_2(n)}{p_1(n)p_1(n-1)}-p.
+\end{equation*}
+若 $p<1$、$p\ne0$，且
+\begin{equation*}\tag{8.4.20}\label{e:8.4.20}
+ \sum_{j=n_0}^{\infty}|\alpha(j)|<\infty,
+\end{equation*}
+则对 $\nu=\sqrt{1-p}$，可取两个解 $x_-,x_+$，使
+\begin{equation*}\tag{8.4.21}\label{e:8.4.21}
+ x_{\pm}(n)\sim\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1\pm\nu\mp\frac{\alpha(j)}{2\nu}\right).
+\end{equation*}
+这里选取 $n_0$ 充分大，保证乘积中的因子非零。由初值可以调整任一解的整体倍数。
+
+\textit{解。}
+作变量代换
+\begin{equation*}\tag{8.4.22}\label{e:8.4.22}
+ x(n)=\left(-\tfrac12\right)^n\left(\prod_{j=n_0}^{n-2}p_1(j)\right)y(n).
+\end{equation*}
+换元因子的相邻项之比为 $-p_1(n-1)/2$，故
+\begin{equation*}\tag{8.4.23}\label{e:8.4.23}
+ y(n+2)-2y(n+1)+[p+\alpha(n)]y(n)=0.
+\end{equation*}
+令 $z(n)=(y(n),y(n+1))^{\mathsf T}$，则
+\begin{equation*}\tag{8.4.24}\label{e:8.4.24}
+ z(n+1)=\begin{pmatrix}0&1\\\nu^2-1-\alpha(n)&2\end{pmatrix}z(n).
+\end{equation*}
+进一步令 $z(n)=Tu(n)$，其中 $T=\bigl(\begin{smallmatrix}1&1\\1-\nu&1+\nu\end{smallmatrix}\bigr)$，就有
+\begin{equation*}\tag{8.4.25}\label{e:8.4.25}
+ u(n+1)=\begin{pmatrix}1-\nu+\alpha(n)/(2\nu)&\alpha(n)/(2\nu)\\-\alpha(n)/(2\nu)&1+\nu-\alpha(n)/(2\nu)\end{pmatrix}u(n).
+\end{equation*}
+写成
+\begin{equation*}\tag{8.4.26}\label{e:8.4.26}
+ u(n+1)=[D(n)+B(n)]u(n),
+\end{equation*}
+其中 $D(n)$ 是 \eqref{e:8.4.25} 中的对角部分，$B(n)$ 是非对角部分。两个对角元的极限非零且模不同，所以条件（L）成立。由 \eqref{e:8.4.20}，$B(n)$ 满足 \eqref{e:8.3.16}。定理 8.23 给出分别沿两个坐标方向的基本解。因为 $T$ 的第一行是 $(1,1)$，从 $z=Tu$ 的第一分量就得到 $y$ 的两个乘积渐近式。最后代回 \eqref{e:8.4.22}，得
+\begin{equation*}\tag{8.4.27}\label{e:8.4.27}
+ x_-(n)\sim\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1-\nu+\frac{\alpha(j)}{2\nu}\right),
+\end{equation*}
+以及
+\begin{equation*}\tag{8.4.28}\label{e:8.4.28}
+ x_+(n)\sim\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1+\nu-\frac{\alpha(j)}{2\nu}\right).
+\end{equation*}
+\textit{译注。}这里统一用下标的符号对应根 $1\pm\nu$。式 \eqref{e:8.4.21} 中 $p_1$ 的乘积上限依换元式取 $n-2$，与 \eqref{e:8.4.27}、\eqref{e:8.4.28} 一致。
+
+\subsection*{习题 8.4}
+
+第 1–4 题求系统 $y(n+1)=[A+B(n)]y(n)$ 的基本解组的渐近估计。第 5–10 题研究所给方程的解的渐近行为。
+\begin{enumerate}[label=\arabic*.]
+ \item $A=\operatorname{diag}(2,3)$，$B(n)=\begin{pmatrix}\mathrm e^{-n}&0\\(n+1)^{-2}&(0.1)^n\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&6\\5&2\end{pmatrix}$，$B(n)=\begin{pmatrix}0&\mathrm e^{-n-1}\\2^{-n}&n/\mathrm e^n\end{pmatrix}$。
+ \item $A=\operatorname{diag}(-1,1,4)$，且
+ \[
+ B(n)=\begin{pmatrix}3^{-n}&0&2^{-n}\\\sin(n)/(n+1)^2&0&0\\0&\mathrm e^{-n}&1/(n+1)^3\end{pmatrix}.
+ \]
+ \item
+ \[
+ A=\begin{pmatrix}5&4&2\\4&5&2\\2&2&2\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}0&(0.2)^n&0\\(0.1)^n&0&\mathrm e^{-n^2}\\0&1/(n^2+1)&0\end{pmatrix}.
+ \]
+ \item $y(n+2)-(5+\mathrm e^{-n})y(n+1)+\bigl(6-1/(n+1)^2\bigr)y(n)=0$。
+ \item $y(n+2)-(4+n\mathrm e^{-n})y(n)=0$。
+ \item $y(n+2)+(4+n\mathrm e^{-n})y(n)=0$。
+ \item $y(n+3)-6y(n+2)+(11+\mathrm e^{-n}\sin n)y(n+1)-6y(n)=0$。
+ \item $y(n+3)-(3+2^{-n})y(n+2)+3y(n+1)-y(n)=0$。
+ \item $y(n+3)-15y(n+2)+75y(n+1)-(125+(0.1)^n)y(n)=0$。
+ \item 仿照对较小模态的推导，验证 \eqref{e:8.4.28}。
+ \item[\textbf{*12.}] 考虑
+\begin{equation*}\tag{8.4.29}\label{e:8.4.29}
+ x(n+2)+p_1(n)x(n+1)+p_2(n)x(n)=0,
+\end{equation*}
+ 其中 $p_1(n)$ 在尾部非零。设 \eqref{e:8.4.18} 成立，且 $\sum_{n=n_0}^{\infty}|\alpha(n)|<\infty$，这里
+\begin{equation*}\tag{8.4.30}\label{e:8.4.30}
+ \alpha(n)=\frac{4p_2(n)}{p_1(n)p_1(n-1)}-p.
+\end{equation*}
+ 若 $p\ne0,1$，证明存在两个解，使
+ \[
+ x_{\pm}(n)\sim\left(-\tfrac12\right)^n\left(\prod_{j=n_0}^{n-2}p_1(j)\right)(1\pm\nu)^n,
+ \qquad \nu=\sqrt{1-p}.
+ \]
+ \setcounter{enumi}{12}
+ \item 在上一题中令 $p=1$，并把可求和条件改为 $\sum_{n=n_0}^{\infty}n|\alpha(n)|<\infty$。证明存在两个解，分别满足
+ \[
+ x_1(n)\sim(-1/2)^n\prod_{j=n_0}^{n-2}p_1(j),\qquad x_2(n)\sim n(-1/2)^n\prod_{j=n_0}^{n-2}p_1(j).
+ \]
+ \item 考虑 \eqref{e:8.4.29}，假设 $p_1(n)$ 在尾部非零，且 $\alpha(n)=4p_2(n)/[p_1(n)p_1(n-1)]\to0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 用 $x(n)=(-1/2)^n\bigl(\prod_{j=n_0}^{n-2}p_1(j)\bigr)z(n)$，将方程化为 $z(n+2)-2z(n+1)+\alpha(n)z(n)=0$。
+  \item 若 $\alpha(n)$ 在尾部非零且绝对可和，证明存在解 $x_1(n)\sim(-1)^n\prod_{j=n_0}^{n-2}p_1(j)$，以及对每个 $0<\nu<1$ 都满足 $x_2(n)=o(\nu^n|x_1(n)|)$ 的独立解。
+ \end{enumerate}
+ \textit{译注。}(a) 的系数依代换补上因子 4。(b) 的非零条件用于佩龙定理，绝对可和条件用于把比值估计加强为所列渐近等价。
+ \item[\textbf{*15.}] 对满足 \eqref{e:8.4.18} 的方程 \eqref{e:8.4.17}，若 $p>1$，证明 \eqref{e:8.4.21} 在下列条件下仍成立：
+\begin{equation*}\tag{8.4.31}\label{e:8.4.31}
+ \sum_{j=n_0}^{\infty}j|\alpha(j)|<\infty.
+\end{equation*}
+ \item[\textbf{*16.}] 在例 8.32 中，把 \eqref{e:8.4.20} 换为
+\begin{equation*}\tag{8.4.32}\label{e:8.4.32}
+ \sum_{j=n_0}^{\infty}|\alpha(j)|^{\sigma}<\infty,\qquad 1\le\sigma\le2.
+\end{equation*}
+ 证明 \eqref{e:8.4.21} 仍成立。
+ \item[\textbf{*17.}] 若把 \eqref{e:8.4.32} 换为 $\sum_{j=n_0}^{\infty}|\alpha(j)|^\sigma j^{\tau-1}<\infty$，其中 $1\le\sigma\le2$、$\tau>\sigma$，证明第 16 题的结论仍成立。
+\end{enumerate}
