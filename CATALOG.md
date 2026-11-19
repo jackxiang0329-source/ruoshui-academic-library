@@ -1,6 +1,6 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-11-19。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-11-20。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
 **当前收录：17 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
@@ -23,8 +23,8 @@
 | [《未解决的数学问题选编》](books/unsolved-mathematical-problems-zh/) | *A Selection of Unsolved Problems in Mathematics: A Compendium of Open Questions* | 编选者待核实 | 数学开放问题、研究题选编 | 旧库 6 份原始文件中 5 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《未解决的数论及几何问题》](books/unsolved-number-theory-geometry-zh/) | *Old and New Unsolved Problems in Plane Geometry and Number Theory* | Victor Klee、Stan Wagon | 平面几何、数论、开放问题 | 旧库 53 份原始文件中 52 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/) | *Задачи студенческих математических олимпиад с указаниями и решениями* | 贝尔科维奇、费季、什雷科夫 | 大学数学竞赛、俄语译稿 | 旧库 30 份原始文件中 29 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
-| [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1–5 章已译完，第 6 章译至 §6.1。第十四批新增 §§5.4–5.5、第 6 章导言与 §6.1、41 道编号习题和 3 幅图，累积 PDF 140 页。 |
-| [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–6 章已译完，第 7 章译至 §7.4。第十四批新增 §§7.3–7.4 与 3 幅图，累积 PDF 170 页。 |
+| [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1–5 章已译完，第 6 章译至 §6.4。第十五批新增 §§6.2–6.4、35 道编号习题和 3 幅重绘图，累积 PDF 148 页。 |
+| [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–6 章已译完，第 7 章译至 §7.5。第十五批新增 Logistic 方程全节及 8 幅编号图，累积 PDF 178 页。 |
 
 ## 二、逐书介绍与资源
 
@@ -277,13 +277,13 @@
 
 **内容简介：** 以一阶差分方程和离散动力系统为起点，讨论线性方程、稳定性、振荡、渐近分析、控制理论与应用。
 
-**翻译进度：** 第三版第 1–5 章已译完，第 6 章译至 §6.1。第十四批新增 §§5.4–5.5、第 6 章导言与 §6.1、41 道编号习题和 3 幅图，累积 PDF 140 页。
+**翻译进度：** 第三版第 1–5 章已译完，第 6 章译至 §6.4。第十五批新增 §§6.2–6.4、35 道编号习题和 3 幅重绘图，累积 PDF 148 页。
 
-**质检说明：** 完成第十四批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
+**质检说明：** 完成第十五批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
 
 **源文件：** [本书工程](books/elaydi-difference-equations-zh/) · [进度台账](books/elaydi-difference-equations-zh/progress.md) · [质检记录](books/elaydi-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-14/elaydi-difference-equations-zh.pdf)
-**说明：** 第三版，Springer。正文从原印第 282 页 §6.2「逆 Z 变换与差分方程的解」续译。
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-15/elaydi-difference-equations-zh.pdf)
+**说明：** 第三版，Springer。正文从原印第 299 页 §6.5「Volterra 系统」续译。
 
 ### 17. 《差分方程：理论、应用与进阶专题》
 
@@ -293,13 +293,13 @@
 
 **内容简介：** 从差分学与常差分方程出发，介绍线性与非线性递推、偏差分方程、模型应用及进阶专题。
 
-**翻译进度：** 第三版第 1–6 章已译完，第 7 章译至 §7.4。第十四批新增 §§7.3–7.4 与 3 幅图，累积 PDF 170 页。
+**翻译进度：** 第三版第 1–6 章已译完，第 7 章译至 §7.5。第十五批新增 Logistic 方程全节及 8 幅编号图，累积 PDF 178 页。
 
-**质检说明：** 完成第十四批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
+**质检说明：** 完成第十五批原文、数学推导和版面核对，XeLaTeX 编译通过，私有预发布附件与编译产物的 SHA-256 一致。
 
 **源文件：** [本书工程](books/mickens-difference-equations-zh/) · [进度台账](books/mickens-difference-equations-zh/progress.md) · [质检记录](books/mickens-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-14/mickens-difference-equations-zh.pdf)
-**说明：** 第三版，CRC Press。正文从原印第 250 页 §7.5「Logistic 方程」续译。
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-15/mickens-difference-equations-zh.pdf)
+**说明：** 第三版，CRC Press。正文从原印第 265 页 §7.6「微分方程的数值积分」续译。
 
 ## 三、后续新增图书的维护方法
 

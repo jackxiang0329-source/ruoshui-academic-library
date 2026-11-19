@@ -211,3 +211,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-14/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `3f7d97464ed02e53173a1cc2d81abf849dc300aa2118748900c9542ba083e11a`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-14) 指向编译所用源码提交 `66f2b42ba3c4bb35ae76258011b15fdef0e0a8e7`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44560502012) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件已由本地 XeLaTeX 编译和核验。
+
+## 第十五批译稿校核
+
+- 对照原印第 250–265 页，核对 39 个编号公式、图 7.7–7.14 和 6 条参考资料。精确展开二次迭代，核对正不动点在参数为 3 时的偏差方程及 2 周期乘子。
+- 以 100 位十进制精度计算到第 6000 步，核对图 7.10、7.13 的示例周期。对图 7.12 的参数 3.58，最后 1000 步内间隔 16 步的最大绝对差约为 0.1184，译稿按数值观察表述。图 7.11 用 361 个参数重算分岔点云，图 7.14 的两条轨道从给定初值重算。
+- 对照 [Li 与 Yorke 的论文](https://doi.org/10.1080/00029890.1975.11994008) 订正周期三定理的下极限条件。由三角恒等式订正式 (7.300)，以帐篷映射的满射区间论证 Logistic 映射在参数为 4 时的初值敏感性。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 178 页 A4 PDF。查看新增页面，核对公式、图号和交叉引用。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十五批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-15/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `35750965e529d7100434bd941e092b1cfc717f3691e3cc264b41605553b96ed4`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-15) 指向编译所用源码提交 `631c079a87ad1f027f1a85ebda4b5e4cfcc4d96e`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44566476677) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。两份发布附件由本地 XeLaTeX 编译并核验。

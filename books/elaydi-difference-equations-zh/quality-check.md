@@ -212,3 +212,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-14/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `2e7e8989ea150eb1ae3cfd5c05027d034f27cb034551fca2b466ffcc48ec293b`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-14) 指向编译所用源码提交 `66f2b42ba3c4bb35ae76258011b15fdef0e0a8e7`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44560502012) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件已由本地 XeLaTeX 编译和核验。
+
+## 第十五批译稿校核
+
+- 对照原印第 282–299 页，核对 32 个编号公式、35 道编号习题和图 6.4–6.6。以长除法核对例 6.6 的系数，按题定初值重算例 6.8 的部分分式，以符号计算代回递推；核对例 6.9 的复系数相位和例 6.10 两处极点的留数。
+- 从网孔电流方程核对梯形电路的首端符号和末端条件。订正定理 6.14 中关于解析域和模上界的表述，在定理 6.16、6.17 补明留数论证所用的核收敛半径条件及余项，给出仅有绝对可和条件时边界零点仍可伴随解趋零的反例。
+- 核对定理 6.19 的 Rouché 圆盘与定理 6.20 的历史项消去。用二阶特征根检验习题 6.4 第 11 题的反例。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 148 页 A4 PDF。查看新增页面，核对公式、图号和交叉引用。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十五批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-15/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `9786f9caf9c30b516d8c76b7318f1635d44533dd4fd1a608c36068d9063fc517`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-15) 指向编译所用源码提交 `631c079a87ad1f027f1a85ebda4b5e4cfcc4d96e`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44566476677) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。两份发布附件由本地 XeLaTeX 编译并核验。
