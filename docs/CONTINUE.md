@@ -11,4 +11,4 @@
 
 ## 三种考研题源
 
-[考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计录入并复核 476 题，本批新增 132 题。三份资料各自的页码、题量和续录断点见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)。
+[考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计录入并复核 608 题，本批新增 132 题。三份资料各自的页码、题量和续录断点见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)。
