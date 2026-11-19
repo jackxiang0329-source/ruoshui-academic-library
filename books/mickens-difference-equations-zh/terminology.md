@@ -81,3 +81,9 @@
 | Stirling series | Stirling 级数 |
 | order of convergence | 收敛阶 |
 | Newton's method | Newton 法 |
+| perturbation method | 摄动方法 |
+| secular term | 久期项 |
+| slowly varying amplitude and phase | 缓变振幅与相位 |
+| slow time | 慢时间 |
+| semistability | 半稳定性 |
+| second iterate | 二次迭代 |

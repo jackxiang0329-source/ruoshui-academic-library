@@ -98,3 +98,7 @@
 | Schur–Cohn criterion | Schur–Cohn 判据 |
 | Gershgorin disk | Gershgorin 圆盘 |
 | simple characteristic root | 单特征根 |
+| convergence region / radius of convergence | 收敛域 / 收敛半径 |
+| unit impulse sequence | 单位冲激序列 |
+| initial value / final value theorem | 初值定理 / 终值定理 |
+| convolution | 卷积 |
