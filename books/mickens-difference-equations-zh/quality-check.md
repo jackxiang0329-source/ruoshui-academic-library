@@ -302,3 +302,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-21/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `a851737d463a7f5fab3866c514b3b386e1576c3a7351f2b36e5998ebc5f65a7f`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-21) 指向编译所用源码提交 `6311ea25554a4b5956a82df728eb446b27c40839`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44624885920) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十二批译稿校核
+
+- 对照原印第 394–415 页，核对 180 个公式锚点和表 8.1–8.2。验证第二类 Stirling 数给出的差分算子幂展开，核对差分原函数的周期自由项及有理函数算例。
+- 将五个混合方程例题的解代回核验。补出例 A 的共振情形、例 B 的 Clairaut 包络解、例 C 的二重根解，并按初值和原递推校核例 D、E。
+- 用平均算子定义核对 Euler 多项式和交错和式，经分部积分恢复 Fourier 展开的反周期、归一化和相位。由对数幂级数验证原书 Euler 数显式公式，复算到 E18。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 258 页 A4 PDF。核对新增页面、数学公式和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十二批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-22/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `311a78820c44b00b305e5c4a55eff3057eac4a7db686bf45546b2277a472d40c`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-22) 指向编译所用源码提交 `5d73c9e6046a7563bc36e139b4415cdc948c56ae`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44634873969) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
