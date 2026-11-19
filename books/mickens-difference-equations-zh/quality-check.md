@@ -9,7 +9,7 @@
 | Q3 图表 | 本批范围内无编号图表。 |
 | Q4 语言术语 | 对照原著检查下标、定义与语义。主要译名见[术语表](terminology.md)。 |
 | Q5 版式 | 使用 ElegantBook 4.7、A4、XeLaTeX，检查 14 页 PDF 的封面、章节、目录、公式、页码及版面。 |
-| Q6 构建 | [编译入口](main.tex)经三遍 XeLaTeX 稳定交叉引用，并在不含辅助文件的目录中独立复编。远端构建状态见仓库 Actions。 |
+| Q6 构建 | [编译入口](main.tex)经三遍 XeLaTeX 稳定交叉引用，并在不含辅助文件的目录中独立复编。 |
 
 ## 原印与译排说明
 
@@ -17,3 +17,9 @@
 - 印页 4 式 (1.20) 最后一个分母印作 \(\Delta\)。相邻式 (1.23) 和数值格式都使用 \(\Delta t\)，本稿据此写为 \(\Delta t\)。
 - 印页 8 式 (1.48) 的末项应为 \(y_{k+n}\)。译校注也说明消元所得关系须非平凡且确实包含首尾两项，方能定为 \(n\) 阶。
 - 印页 13 式 (1.85)、(1.86)、(1.91) 原印漏写任意多项式的首项系数 \(a_0\)。若 \(f(r)=2r+2\)，乘积 \(r+1\) 就少了因子 2。译文恢复系数并作注。
+
+## 首批 PDF
+
+- [预发布下载](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/mickens-difference-equations-zh.pdf)
+- 对应源码提交 `5103144d8979ed38a7b39bc797625a0aaf641602`，PDF 的摘要为 `sha256:f4ca117dcd7274ef14620a83a00d3a5d1a8633961405bf04697b099f047d3703`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44442595459) 在进入 XeLaTeX 前失败。经独立复编的 PDF 通过私有仓库预发布交付，已核对远端附件摘要。

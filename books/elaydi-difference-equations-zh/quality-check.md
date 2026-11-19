@@ -9,7 +9,7 @@
 | Q3 图表 | 对照前言图的 10 个节点、9 条有向边，以及表 1.1 的 7 行公式与表 1.2 的 11 项数值。表 1.2 保留原印精度。 |
 | Q4 语言术语 | 对照原著校读。各版前言保留该版章号，主要译名见[术语表](terminology.md)。 |
 | Q5 版式 | 使用 ElegantBook 4.7、A4、XeLaTeX，检查 13 页 PDF 的封面、章节、目录、公式、页码及版面。 |
-| Q6 构建 | [编译入口](main.tex)经三遍 XeLaTeX 稳定交叉引用，并在不含辅助文件的目录中独立复编。远端构建状态见仓库 Actions。 |
+| Q6 构建 | [编译入口](main.tex)经三遍 XeLaTeX 稳定交叉引用，并在不含辅助文件的目录中独立复编。 |
 
 ## 原印与译排说明
 
@@ -17,3 +17,9 @@
 - 印页 4 例 1.1 题面原印 \(n>0\)，但例解的非齐次和从 \(k=0\) 开始。正文注明递推起点 \(n=0\)。
 - 印页 6 例 1.3 的极限式要求 \(0<p\le1\)，计算采用表中隐含的初值 \(D(0)=D_0\)。例 1.4 保留递推式的 \(g(n)\)，中文明确其支付时点为第 \(n+1\) 次结算。
 - 印页 8 习题 5(c) 的 Gamma 比值按题给积分定义要求 \(x>n-1\)。习题 6 保留原题并加译校注。平面 \(x=0,\ y=0,\ x+y=1\) 把空间分成 7 个区域，三个坐标平面分成 8 个区域，却都符合原题条件。
+
+## 首批 PDF
+
+- [预发布下载](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/elaydi-difference-equations-zh.pdf)
+- 对应源码提交 `5103144d8979ed38a7b39bc797625a0aaf641602`，PDF 的摘要为 `sha256:74edfd44ec981b03c290155536a9c3f43d230cfcdf25c5bc34a82a5ddeba380b`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44442595459) 在进入 XeLaTeX 前失败。经独立复编的 PDF 通过私有仓库预发布交付，已核对远端附件摘要。

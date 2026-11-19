@@ -2,7 +2,7 @@
 
 Ronald E. Mickens 著，*Difference Equations: Theory, Applications and Advanced Topics*，CRC Press，2015 年，电子版 ISBN 978-1-4822-3079-6。
 
-[翻译主稿](main.tex) · [翻译进度](progress.md) · [校核记录](quality-check.md) · [术语表](terminology.md)
+[首批译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/mickens-difference-equations-zh.pdf) · [翻译主稿](main.tex) · [翻译进度](progress.md) · [校核记录](quality-check.md) · [术语表](terminology.md)
 
 使用 TeX Live 的 XeLaTeX 编译。安装中文字体 Noto CJK 或 TeX Live Fandol，并在本目录运行：
 
