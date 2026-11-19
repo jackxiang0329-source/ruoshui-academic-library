@@ -53,3 +53,8 @@
 | orthonormal set | 标准正交组 |
 | characteristic equation / characteristic root | 特征方程 / 特征根 |
 | multiplicity | 重数 |
+| family / finite family | 函数族 / 有限函数族 |
+| nullifying operator | 零化算子 |
+| method of undetermined coefficients | 待定系数法 |
+| antidifference | 反差分 |
+| falling factorial | 下降阶乘 |

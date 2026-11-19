@@ -63,3 +63,10 @@
 | state transition matrix | 状态转移矩阵 |
 | companion matrix | 伴随矩阵 |
 | Abel’s formula | Abel 公式 |
+| Jordan canonical form | Jordan 标准形 |
+| Jordan block / Jordan chain | Jordan 块 / Jordan 链 |
+| generalized eigenvector | 广义特征向量 |
+| algebraic / geometric multiplicity | 代数重数 / 几何重数 |
+| semisimple eigenvalue | 半单特征值 |
+| monodromy matrix | 单周期矩阵 |
+| Floquet exponent / Floquet multiplier | Floquet 指数 / Floquet 乘子 |

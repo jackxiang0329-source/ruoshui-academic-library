@@ -1,0 +1,287 @@
+\section{Jordan 标准形：再论自治（时不变）系统}
+
+矩阵的 Jordan 标准形在自治系统的理论和计算中都很重要。本节介绍 Jordan 标准形，并由此导出计算基本矩阵的方法。
+
+\subsection{可对角化矩阵}
+
+如果存在可逆矩阵 $P$ 使 $P^{-1}AP=B$，就说两个 $k\times k$ 矩阵 $A,B$ \emph{相似}。相似矩阵有相同的特征值（习题 3.3 第 14 题）。如果 $A$ 相似于对角矩阵 $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，就说 $A$ \emph{可对角化}。$D$ 的对角元素正是 $A$ 的特征值。只有一部分矩阵可对角化，但对这部分矩阵，求幂尤为直接。由 $P^{-1}AP=D$ 得 $A=PDP^{-1}$，从而
+\begin{equation*}
+ A^n=PD^nP^{-1}=P\operatorname{diag}(\lambda_1^n,\ldots,\lambda_k^n)P^{-1}.
+ \tag{3.3.1}\label{e:3.3.1}
+\end{equation*}
+对于系统
+\begin{equation*}
+ x(n+1)=Ax(n),
+ \tag{3.3.2}\label{e:3.3.2}
+\end{equation*}
+也可以选取一个较简单的基本矩阵
+\begin{equation*}
+ \Phi(n)=A^nP=P\operatorname{diag}(\lambda_1^n,\ldots,\lambda_k^n).
+ \tag{3.3.3}\label{e:3.3.3}
+\end{equation*}
+由于 $\Phi(0)=P$，有
+\begin{equation*}
+ A^n=\Phi(n)\Phi(0)^{-1}.
+ \tag{3.3.4}\label{e:3.3.4}
+\end{equation*}
+
+为求出 $P$，把它写成列向量组成的矩阵 $[\xi_1,\ldots,\xi_k]$。由 $AP=PD$ 逐列比较，得到 $A\xi_i=\lambda_i\xi_i$（习题 3.3 第 15 题）。$P$ 可逆，故这些特征向量线性无关。反过来，若能选出 $k$ 个线性无关的特征向量，以它们为列构成 $P$，也就有 $AP=PD$。
+
+\paragraph{定理 3.20}
+$k\times k$ 矩阵可对角化，当且仅当它有 $k$ 个线性无关的特征向量。
+
+因此，找到 $k$ 个线性无关的特征向量后，便可写出
+\begin{equation*}
+ \Phi(n)=[\lambda_1^n\xi_1,\ldots,\lambda_k^n\xi_k].
+ \tag{3.3.5}\label{e:3.3.5}
+\end{equation*}
+每一列都是 \eqref{e:3.3.2} 的一个解。它们的线性组合给出通解
+\begin{equation*}
+ x(n)=c_1\lambda_1^n\xi_1+\cdots+c_k\lambda_k^n\xi_k.
+ \tag{3.3.6}\label{e:3.3.6}
+\end{equation*}
+
+\paragraph{例 3.21}
+求系统 $x(n+1)=Ax(n)$ 的通解，其中 $A=\bigl(\begin{smallmatrix}2&2&1\\1&3&1\\1&2&2\end{smallmatrix}\bigr)$。
+
+\emph{解.} 展开 $\det(A-\lambda I)=0$，得到 $(\lambda-1)^2(\lambda-5)=0$。取 $\lambda_1=5$、$\lambda_2=\lambda_3=1$。解 $(A-5I)\xi=0$，可取 $\xi_1=(1,1,1)^\mathsf T$。当 $\lambda=1$ 时，$A-I$ 的三行均为 $(1,2,1)$，因而只需解 $x_1+2x_2+x_3=0$。依次取 $(x_1,x_2)=(1,0),(0,1)$，得到 $\xi_2=(1,0,-1)^\mathsf T$ 和 $\xi_3=(0,1,-2)^\mathsf T$。这两个向量也可以换成该特征空间的其他基。由 \eqref{e:3.3.6} 得
+\begin{equation*}
+ x(n)=c_1 5^n\xi_1+c_2\xi_2+c_3\xi_3
+ =\begin{pmatrix}c_1 5^n+c_2\\c_1 5^n+c_3\\c_1 5^n-c_2-2c_3\end{pmatrix}.
+ \tag{3.3.7}\label{e:3.3.7}
+\end{equation*}
+若给定 $x(0)=(0,1,0)^\mathsf T$，代入 $n=0$ 得 $c_1+c_2=0$、$c_1+c_3=1$、$c_1-c_2-2c_3=0$。解得 $(c_1,c_2,c_3)=(1/2,-1/2,1/2)$。故
+\[
+ x(n)=\frac12\begin{pmatrix}5^n-1\\5^n+1\\5^n-1\end{pmatrix}.
+\]
+也可直接使用 $x(n)=\Phi(n)\Phi(0)^{-1}x(0)$，其中
+\[
+ \Phi(n)=\begin{pmatrix}5^n&1&0\\5^n&0&1\\5^n&-1&-2\end{pmatrix},
+ \qquad \Phi(0)^{-1}=\frac14\begin{pmatrix}1&2&1\\3&-2&-1\\-1&2&-1\end{pmatrix}.
+\]
+后一矩阵乘 $x(0)$ 即为上述常数向量。
+
+若实矩阵 $A$ 有非实特征值 $\lambda=\alpha+\mathrm i\beta$，则 $\overline\lambda$ 也是特征值，且与 $\lambda$ 的特征向量 $\xi$ 对应，$\overline\xi$ 是 $\overline\lambda$ 的特征向量。设 $\xi=\xi_1+\mathrm i\xi_2$，其中 $\xi_1,\xi_2$ 为实向量。取 $r=\sqrt{\alpha^2+\beta^2}$ 和 $\theta=\arg\lambda$，则复解可写为
+\[
+ \lambda^n\xi
+ =r^n[\cos(n\theta)+\mathrm i\sin(n\theta)](\xi_1+\mathrm i\xi_2)
+ =u(n)+\mathrm i v(n),
+\]
+其中
+\[
+ \begin{aligned}
+ u(n)&=r^n[\cos(n\theta)\xi_1-\sin(n\theta)\xi_2],\\
+ v(n)&=r^n[\sin(n\theta)\xi_1+\cos(n\theta)\xi_2].
+ \end{aligned}
+\]
+由于 $A$ 为实矩阵，分别取递推式的实部和虚部可知 $u,v$ 都是解。$\xi_1,\xi_2$ 线性无关，否则 $\xi$ 为实向量的复数倍，$A$ 便会将该实向量乘上一个非实特征值。因此 $u,v$ 也是线性无关的（习题 3.3 第 7 题），可用来替代这一对共轭复解。
+
+\paragraph{例 3.22}
+求系统 $x(n+1)=Ax(n)$ 的通解，其中 $A=\bigl(\begin{smallmatrix}1&-5\\1&-1\end{smallmatrix}\bigr)$。
+
+\emph{解.} 特征值为 $2\mathrm i$ 和 $-2\mathrm i$。相应的特征向量可取 $\xi=(1+2\mathrm i,1)^\mathsf T$ 和 $\overline\xi$。\footnote{原书所列向量的分量与特征值不匹配。由第二行直接得到 $\xi_1=(1+2\mathrm i)\xi_2$，代回第一行即可验证。}
+令 $C_n=\cos(n\pi/2)$，$S_n=\sin(n\pi/2)$。将 $(2\mathrm i)^n\xi$ 分解为实部和虚部，得到
+\[
+ u(n)=2^n\binom{C_n-2S_n}{C_n},\qquad
+ v(n)=2^n\binom{2C_n+S_n}{S_n}.
+\]
+因而通解为
+\[
+ x(n)=2^n\binom{(c_1+2c_2)C_n+(c_2-2c_1)S_n}{c_1 C_n+c_2 S_n}.
+\]
+
+$k\times k$ 矩阵有 $k$ 个互异特征值时，在包含其特征值的域上可对角化（习题 3.3 第 20 题）。即使有重根，只要矩阵正规，也可在复数域上对角化（见文献 [111]）。正规矩阵满足 $A^*A=AA^*$，实矩阵的 $A^*$ 就是 $A^\mathsf T$。实对称矩阵、实反对称矩阵和酉矩阵均为正规矩阵。
+
+\subsection{Jordan 标准形}
+
+当有重特征值且线性无关的特征向量不足 $k$ 个时，$A$ 不可对角化。例如，
+\[
+ \begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad
+ \begin{pmatrix}2&0&0\\0&2&1\\0&0&2\end{pmatrix},\qquad
+ \begin{pmatrix}2&0&0&0\\0&3&0&0\\0&0&4&1\\0&0&0&4\end{pmatrix}
+\]
+都不可对角化。这时可设 $P^{-1}AP=J$，其中
+\begin{equation*}
+ J=\operatorname{diag}(J_1,J_2,\ldots,J_r),\qquad 1\le r\le k,
+ \tag{3.3.8}\label{e:3.3.8}
+\end{equation*}
+且每个 $J_i$ 都是形如
+\begin{equation*}
+ J_i=\begin{pmatrix}
+ \lambda_i&1&0&\cdots&0\\
+ 0&\lambda_i&1&\ddots&\vdots\\
+ \vdots&\ddots&\ddots&\ddots&0\\
+ \vdots&&\ddots&\lambda_i&1\\
+ 0&\cdots&\cdots&0&\lambda_i
+ \end{pmatrix}
+ \tag{3.3.9}\label{e:3.3.9}
+\end{equation*}
+的 \emph{Jordan 块}。一阶块只有一个元素 $\lambda_i$。
+
+\paragraph{定理 3.23（Jordan 标准形）}
+在复数域上，任一 $k\times k$ 矩阵 $A$ 都相似于式 \eqref{e:3.3.8} 中的 Jordan 矩阵，其中 $J_i$ 为 \eqref{e:3.3.9} 形式的 $s_i\times s_i$ 矩阵，且 $\sum_{i=1}^r s_i=k$。
+
+对应于同一个特征值 $\lambda$ 的 Jordan 块的个数称为该特征值的\emph{几何重数}，也就是相应特征空间的维数。$\lambda$ 在特征多项式中作为根的重数称为\emph{代数重数}。代数重数为 $1$ 的特征值称为\emph{单特征值}。若几何重数等于代数重数，即相应 Jordan 块都是一阶的，则称其为\emph{半单特征值}。例如，令 $J_s(\lambda)$ 表示特征值为 $\lambda$ 的 $s$ 阶 Jordan 块，$\operatorname{diag}(3,2,2,J_2(5))$ 有单特征值 $3$、重数为 $2$ 的半单特征值 $2$，而重数为 $2$ 的特征值 $5$ 的几何重数为 $1$。
+
+若 $3\times3$ 矩阵只有特征值 $5$，考虑块的排列顺序，有下列四种写法。表中的 $e_j$ 为第 $j$ 个标准基向量；(b) 与 (c) 只相差块的排列。
+\[
+ \begin{array}{c|c|c|c}
+ &J&\text{各块尺寸}&\lambda=5\text{ 的特征空间的一组基}\\ \hline
+ \text{(a)}&\operatorname{diag}(5,5,5)&1,1,1&e_1,e_2,e_3\\
+ \text{(b)}&\operatorname{diag}(J_2(5),5)&2,1&e_1,e_3\\
+ \text{(c)}&\operatorname{diag}(5,J_2(5))&1,2&e_1,e_2\\
+ \text{(d)}&J_3(5)&3&e_1
+ \end{array}
+\]
+对应的几何重数分别为 $3,2,2,1$。在单个 Jordan 块的坐标内，特征空间由 $e_1$ 张成。因此 $J$ 的全部特征空间合起来的一组基由各块的首坐标向量组成，即
+\[
+ e_1,e_{s_1+1},e_{s_1+s_2+1},\ldots,e_{s_1+\cdots+s_{r-1}+1}.
+\]
+
+由 $P^{-1}AP=J$ 得
+\begin{equation*}
+ AP=PJ.
+ \tag{3.3.10}\label{e:3.3.10}
+\end{equation*}
+设 $P=[\xi_1,\ldots,\xi_k]$，比较式 \eqref{e:3.3.10} 的前 $s_1$ 列，得到
+\begin{equation*}
+ A\xi_1=\lambda_1\xi_1,\qquad
+ A\xi_i=\lambda_1\xi_i+\xi_{i-1}\quad(2\le i\le s_1).
+ \tag{3.3.11}\label{e:3.3.11}
+\end{equation*}
+$\xi_1,\ldots,\xi_{s_1}$ 组成一条 \emph{Jordan 链}。其中 $\xi_1$ 是普通特征向量，其余称为\emph{广义特征向量}，满足
+\begin{equation*}
+ (A-\lambda_1 I)\xi_i=\xi_{i-1},\qquad i=2,\ldots,s_1.
+ \tag{3.3.12}\label{e:3.3.12}
+\end{equation*}
+对第 $m$ 块，用 $\xi_{m,i}$ 表示链中第 $i$ 个向量，同理有
+\begin{equation*}
+ (A-\lambda_m I)\xi_{m,i}=\xi_{m,i-1},\qquad i=2,\ldots,s_m.
+ \tag{3.3.13}\label{e:3.3.13}
+\end{equation*}
+构造链时，必须选取能向后续接到所需长度的首向量。例 3.25 说明任取一个特征向量未必能接出广义特征向量。
+
+由 $A=PJP^{-1}$，有 $A^n=PJ^nP^{-1}$，其中 $J^n=\operatorname{diag}(J_1^n,\ldots,J_r^n)$。写 $J_i=\lambda_i I+N_i$，则 $N_i$ 在第一条超对角线上为 $1$，其余元素为 $0$，且 $N_i^{s_i}=0$。由于两项可交换，二项式公式给出
+\begin{equation*}
+ J_i^n=(\lambda_i I+N_i)^n
+ =\sum_{q=0}^{\min(n,s_i-1)}\binom nq\lambda_i^{\,n-q}N_i^q.
+ \tag{3.3.14}\label{e:3.3.14}
+\end{equation*}
+其中 $N_i^0=I$。第 $q$ 条超对角线（$q=0$ 为主对角线）上的各项均为 $\binom nq\lambda_i^{n-q}$，在 $q>n$ 时为 $0$。这个写法也适用于 $\lambda_i=0$，此时指数为零的项取 $1$。
+
+系统 \eqref{e:3.3.2} 的通解为
+\begin{equation*}
+ x(n)=A^n c=PJ^n\widehat c,\qquad \widehat c=P^{-1}c.
+ \tag{3.3.15}\label{e:3.3.15}
+\end{equation*}
+若 $A$ 可逆，取 $\Phi(n)=PJ^n$ 即为基本矩阵。对 $n\ge n_0$，初值的前向传播由 $\Phi(n,n_0)=PJ^{n-n_0}P^{-1}$ 给出，故 $x(n,n_0,x_0)=PJ^{n-n_0}P^{-1}x_0$。此式对奇异 $A$ 也成立。
+
+\paragraph{推论 3.24}
+设 $A$ 是 $k\times k$ 矩阵。当且仅当它的所有特征值都满足 $|\lambda|<1$ 时，$A^n\to0$（证明见习题 3.3 第 21 题）。由 $x(n)=A^nx(0)$ 可知，此时系统 \eqref{e:3.3.2} 的一切解都趋于零向量。
+
+\paragraph{例 3.25}
+求 $x(n+1)=Ax(n)$ 的通解，其中 $A=\bigl(\begin{smallmatrix}4&1&2\\0&2&-4\\0&1&6\end{smallmatrix}\bigr)$。
+
+\emph{解.} 沿用例 3.3，特征值 $4$ 的代数重数为 $3$。解 $(A-4I)d=0$ 得 $d_2+2d_3=0$。可取 $\xi_1=(0,-2,1)^\mathsf T$、$\xi_2=(1,-2,1)^\mathsf T$。因为 $A-4I$ 的像由 $\xi_2$ 张成，方程 $(A-4I)\xi_3=\xi_1$ 无解，而方程 $(A-4I)\xi_3=\xi_2$ 只要求 $a_2+2a_3=1$。取 $\xi_3=(0,-1,1)^\mathsf T$，则
+\[
+ P=\begin{pmatrix}0&1&0\\-2&-2&-1\\1&1&1\end{pmatrix},\qquad
+ J=\begin{pmatrix}4&0&0\\0&4&1\\0&0&4\end{pmatrix}.
+\]
+令 $a=4^n$、$b=n4^{n-1}$。由 \eqref{e:3.3.14}，$J^n=\bigl(\begin{smallmatrix}a&0&0\\0&a&b\\0&0&a\end{smallmatrix}\bigr)$。因此
+\[
+ x(n)=PJ^n\widehat c
+ =\begin{pmatrix}0&a&b\\-2a&-2a&-2b-a\\a&a&b+a\end{pmatrix}
+ \begin{pmatrix}\widehat c_1\\\widehat c_2\\\widehat c_3\end{pmatrix}.
+\]
+第三行首项由 $4^n\xi_1$ 得到，为 $+4^n$。原书印作 $-4^n$。
+
+\paragraph{例 3.26}
+求解 $x(n+1)=Ax(n)$，其中
+\[
+ A=\begin{pmatrix}3/2&1/2&1/2\\1/2&5/2&-1/2\\0&1&2\end{pmatrix},
+ \qquad x(0)=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+
+\emph{解.} 特征值 $2$ 的代数重数为 $3$，几何重数为 $1$。取 $\xi_1=(1,0,1)^\mathsf T$。由 $(A-2I)\xi_2=\xi_1$ 与 $(A-2I)\xi_3=\xi_2$，可取 $\xi_2=(1,1,2)^\mathsf T$、$\xi_3=(1,2,1)^\mathsf T$。相应矩阵为
+\[
+ P=\begin{pmatrix}1&1&1\\0&1&2\\1&2&1\end{pmatrix},\qquad
+ J^n=\begin{pmatrix}
+ 2^n&n2^{n-1}&\binom n2 2^{n-2}\\
+ 0&2^n&n2^{n-1}\\
+ 0&0&2^n
+ \end{pmatrix}.
+\]
+解 $P\widehat c=x(0)$ 得 $\widehat c=(1/2,0,1/2)^\mathsf T$。代入 $x(n)=PJ^n\widehat c$ 得
+\[
+ x(n)=2^{n-4}\begin{pmatrix}n^2+3n+16\\4n+16\\n^2+7n+16\end{pmatrix}.
+\]
+
+\subsection{分块对角矩阵}
+
+若 $\lambda$ 的代数重数为 $m$，其广义特征空间由方程
+\begin{equation*}
+ (A-\lambda I)^m\xi=0
+ \tag{3.3.16}\label{e:3.3.16}
+\end{equation*}
+给出。先求 $\ker(A-\lambda I)$，再考察 $\ker(A-\lambda I)^2$ 等逐级扩大的核。若要构造 Jordan 链，还需满足 \eqref{e:3.3.12} 的逐级关系。由 $A=PJP^{-1}$ 可知 $A$ 和 $J$ 的特征值相同，且 $A$ 的（广义）特征向量 $\xi$ 对应于 $J$ 的（广义）特征向量 $P^{-1}\xi$。下面说明分块对角结构何以简化计算。
+
+\paragraph{引理 3.27}
+设 $C=\operatorname{diag}(A,B)$，其中 $A$ 为 $r$ 阶矩阵、$B$ 为 $s$ 阶矩阵，且 $r+s=k$。
+\begin{enumerate}[label=(\roman*)]
+ \item 若 $\lambda$ 是 $A$ 的特征值，则它也是 $C$ 的特征值。$A$ 的对应（广义）特征向量 $v$ 给出 $C$ 的向量 $(v,0)^\mathsf T$。若 $\lambda$ 不是 $B$ 的特征值，则 $C$ 的所有对应（广义）特征向量均为此形。
+ \item 若 $\lambda$ 是 $B$ 的特征值，则它也是 $C$ 的特征值。$B$ 的对应（广义）特征向量 $w$ 给出 $C$ 的向量 $(0,w)^\mathsf T$。若 $\lambda$ 不是 $A$ 的特征值，则 $C$ 的所有对应（广义）特征向量均为此形。
+\end{enumerate}
+
+\emph{证明.} 若 $Av=\lambda v$，则 $C\binom v0=\lambda\binom v0$。对任意整数 $j\ge1$，有
+\[
+ (C-\lambda I)^j\binom vw
+ =\binom{(A-\lambda I_r)^jv}{(B-\lambda I_s)^j w}.
+\]
+故两块对应的核可分别计算。若 $B-\lambda I_s$ 可逆，第二个方程只能给出 $w=0$；第二条同理。若 $\lambda$ 同时属于两块，两块的广义特征空间都要计入。\hfill$\square$\footnote{原书证明中直接断言另一块仅有零解，此处写明其所需条件。}
+
+\subsection*{第 3.3 节习题}
+\addcontentsline{toc}{subsection}{第 3.3 节习题}
+
+第 1 至 6 题应用 \eqref{e:3.3.6} 求解 $x(n+1)=Ax(n)$。若给定初值，求满足该初值的解。
+\begin{enumerate}
+ \item $A=\begin{pmatrix}2&-1\\0&4\end{pmatrix}$，$x(0)=\binom12$。
+ \item $A=\begin{pmatrix}1&0\\1&2\end{pmatrix}$。
+ \item $A=\begin{pmatrix}2&3&0\\4&3&0\\0&0&6\end{pmatrix}$，$x(0)=(0,1,0)^\mathsf T$。
+ \item $A=\begin{pmatrix}2&-1&0\\0&4&0\\2&5&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&0&1\\1&2&3\\0&0&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&1&0\\-1&1&0\\1&0&1\end{pmatrix}$，$x(0)=(1,0,1)^\mathsf T$。
+ \item 设 $A$ 为实矩阵，$x(n)=\lambda^n\xi=u(n)+\mathrm i v(n)$ 是由非实特征值 $\lambda$ 及其特征向量 $\xi$ 构成的解。证明 $u,v$ 是 \eqref{e:3.3.2} 的两个线性无关的实解。\footnote{原题把结论用于任意复解，但实解乘以复常数即可成为反例。这里恢复正文构造共轭复解时的条件。}
+ \item 利用第 7 题求基本矩阵，其中
+ \[
+  A=\begin{pmatrix}1&1&0&1\\-1&1&0&1\\0&0&2&1\\0&0&-1&2\end{pmatrix}.
+ \]
+ \item 利用第 7 题求基本矩阵，其中 $A=\begin{pmatrix}1&1&0\\-1&1&0\\1&0&1\end{pmatrix}$。
+ \item 对以下矩阵求特征值，并找出相应的特征向量和广义特征向量。
+ \begin{enumerate}[label=(\alph*)]
+  \item $A=\begin{pmatrix}3&1\\0&3\end{pmatrix}$。
+  \item $A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$。
+  \item $A=\begin{pmatrix}4&2&3\\-1/2&2&0\\0&0&3\end{pmatrix}$。
+  \item $A=\begin{pmatrix}2&0&0&0\\0&2&1&0\\0&0&2&1\\0&0&0&2\end{pmatrix}$。
+ \end{enumerate}
+ \item 利用 Jordan 标准形求第 10 题各矩阵的 $A^n$。
+ \item 利用 Jordan 标准形求解 $x(n+1)=Ax(n)$，其中 $A=\begin{pmatrix}3&2&1\\-1&3&2\\1&-3&-2\end{pmatrix}$。
+ \item 利用 Jordan 标准形求解 $x(n+1)=Ax(n)$，其中 $A=\begin{pmatrix}3&2&3\\-1/2&1&0\\0&0&2\end{pmatrix}$。
+ \item 设 $A$ 与 $B$ 相似，$P^{-1}AP=B$。证明：
+ \begin{enumerate}[label=(\roman*)]
+  \item $A$ 与 $B$ 有相同的特征值。
+  \item 若 $\xi$ 是 $B$ 的特征向量，则 $P\xi$ 是 $A$ 的特征向量。
+ \end{enumerate}
+ \item 设 $P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，其中 $P=[\xi_1,\ldots,\xi_k]$ 可逆。证明 $\xi_j$ 是 $A$ 对应于 $\lambda_j$ 的特征向量。
+ \item 设 $4\times4$ 矩阵 $A$ 的特征值 $3$ 的代数重数为 $4$。写出它所有可能的 Jordan 标准形（块排列不同者可视为同一形）。
+ \item 证明 $(PJP^{-1})^n=PJ^nP^{-1}$。
+ \item 若 $\lambda$ 是 $A$ 的特征值，$\xi$ 是相应的特征向量，证明 $\lambda^n\xi$ 是 \eqref{e:3.3.2} 的解。
+ \item 设 $A=\lambda I+N$ 为 Jordan 块，其中 $N$ 只在第一条超对角线上取值 $1$。证明对任意 $\alpha>0$，$A$ 与 $B=\lambda I+\alpha N$ 相似。
+ \item 用数学归纳法证明：若 $k\times k$ 矩阵 $A$ 有 $k$ 个互异特征值，则
+ \begin{enumerate}[label=(\roman*)]
+  \item $A$ 有 $k$ 个线性无关的特征向量。
+  \item $A$ 可对角化。
+ \end{enumerate}
+ \item 证明推论 3.24。
+ \item 考虑式 \eqref{e:3.2.17} 中系数为常数的伴随矩阵 $A$。假设其特征值为互异实数 $\lambda_1,\ldots,\lambda_k$。令 $V_{ij}=\lambda_j^{i-1}$，即 $V$ 为 Vandermonde 矩阵。证明 $V^{-1}AV$ 为对角矩阵。
+ \item 考虑同一个伴随矩阵 $A$，设互异特征值 $\lambda_1,\ldots,\lambda_r$ 的代数重数分别为 $m_1,\ldots,m_r$，且 $\sum_i m_i=k$。令 $v(t)=(1,t,\ldots,t^{k-1})^\mathsf T$，以 $v^{(j)}(\lambda_i)/j!$（$0\le j<m_i$）依各特征值分组作为 $V$ 的列。证明 $V^{-1}AV$ 为 \eqref{e:3.3.8} 所示的 Jordan 标准形。\footnote{这里明确使用按阶乘归一化的广义 Vandermonde 列，使每条 Jordan 链上的超对角元素为 $1$；原书误将伴随矩阵的出处指向式 (3.3.16)。}
+\end{enumerate}
