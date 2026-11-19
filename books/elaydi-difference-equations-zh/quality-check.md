@@ -113,3 +113,9 @@
 - 用精确矩阵幂核对例 3.2。依递推重算第 3.1 节第 15 题图中的两个迭代点。第 10 题订正 Putzer 系数的上界，说明非正特征值间可能相消。
 - 按有序乘积核对状态转移矩阵与 Abel 公式。定义 3.14 纳入零解。重算例 3.19 的有限和，并将结果代回递推式核验。
 - 使用 ElegantBook 4.7 和 XeLaTeX 编译为 76 页 A4 PDF，逐页查看新增内容。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第七批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-07/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `9c117c120fc03c0a9d8a201118b73edd7230f6dd5a81adeede6759ee40d3aca5`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-07) 指向编译所用源码提交 `284a3a22ef307f3a1d431777d8cc577305bea40b`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44460692401) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 独立编译和核验。

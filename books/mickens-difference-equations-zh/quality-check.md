@@ -114,3 +114,9 @@
 - §3.6 引入逐点乘子，订正相关系数与下标，并写明保证权内积正定、边界值可消去的条件。用有限三对角矩阵验证例 A 的特征值及例 B、C 的离散正弦正交性与归一化。
 - §4.2 补足重根组间独立性的论证。订正例 J 的四次方程根并逐一代入验证，例 K 的条件改为保证两特征根互异的条件。
 - 使用 ElegantBook 4.7 和 XeLaTeX 编译为 90 页 A4 PDF，逐页查看新增内容。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第七批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-07/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `8c2e7b553ab233ac0a44e6641e279964052d486c10d87ef89129975f186044fe`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-07) 指向编译所用源码提交 `284a3a22ef307f3a1d431777d8cc577305bea40b`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44460692401) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 独立编译和核验。
