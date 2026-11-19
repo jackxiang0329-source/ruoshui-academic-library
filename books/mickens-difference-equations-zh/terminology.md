@@ -15,3 +15,8 @@
 | identity operator | 恒等算子 |
 | existence and uniqueness theorem | 存在唯一性定理 |
 | exact discretization | 精确离散化 |
+| Leibniz theorem for differences | 差分的 Leibniz 定理 |
+| differences of zero | 零的差分 |
+| falling factorial | 下降阶乘 |
+| factorial polynomial | 阶乘多项式 |
+| Stirling numbers of the first / second kind | 第一类 / 第二类 Stirling 数 |

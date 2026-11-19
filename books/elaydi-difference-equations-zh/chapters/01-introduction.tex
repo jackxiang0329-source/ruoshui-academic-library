@@ -286,3 +286,270 @@
   \item 若一块动物骨骼中的碳-14 剩余原有量的 \(70\%\)，求这块骨骼的年代。
  \end{enumerate}
 \end{enumerate}
+
+% §1.3 原书 pp. 9–20，上传 PDF pp. 27–38。
+\input{figures/01-equilibria.tex}
+\section{平衡点}
+平衡点（平衡状态）的概念在研究任何物理系统的动力学时都很重要。在生物学、经济学、物理学、工程学等许多应用中，人们希望给定系统的所有状态（解）都趋于它的平衡状态（平衡点）。这正是稳定性理论研究的内容，对科学家和工程师都极为重要。下面给出平衡点的正式定义。
+
+\medskip\noindent\textbf{定义 1.5}\quad 若 \(f\) 的定义域中的点 \(x^*\) 是 \(f\) 的不动点，即 \(f(x^*)=x^*\)，则称 \(x^*\) 为 \eqref{e:aut} 的平衡点。
+
+换言之，\(x(n)\equiv x^*\) 是 \eqref{e:aut} 的一个常值解。因为若取 \(x(0)=x^*\)，则 \(x(1)=f(x^*)=x^*\)，\(x(2)=f(x(1))=f(x^*)=x^*\)，依此类推。
+
+从图形上看，平衡点就是 \(f\) 的图像与对角线 \(y=x\) 交点的横坐标，见图 \ref{fig:e-cube} 和图 \ref{fig:e-parabola}。例如，方程
+\[
+ x(n+1)=x(n)^3
+\]
+有三个平衡点，这里 \(f(x)=x^3\)。为求这些点，令 \(f(x^*)=x^*\)，即解 \(x^3=x\)，得到三个平衡点 \(-1,0,1\)（图 \ref{fig:e-cube}）。图 \ref{fig:e-parabola} 给出另一个例子，此时 \(f(x)=x^2-x+1\)，对应差分方程为
+\[
+ x(n+1)=x(n)^2-x(n)+1.
+\]
+令 \(x^2-x+1=x\)，得到唯一的平衡点 \(1\)。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiCubePlot
+  \caption{\(f(x)=x^3\) 的不动点。}\label{fig:e-cube}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiParabolaPlot
+  \caption{\(f(x)=x^2-x+1\) 的不动点。}\label{fig:e-parabola}
+ \end{minipage}
+\end{figure}
+
+差分方程中有一种现象，在解具有唯一性的微分方程中不会出现\footnote{译校注：原书没有明确给出这一限定。若常微分方程在平衡点处的初值问题不具有局部唯一性，非平衡解也可能在有限时间到达平衡点。}。差分方程的解可以从非平衡点出发，经有限次迭代后到达某个平衡点。换言之，一个非平衡状态可能在有限时间内进入平衡状态。这引出下面的定义。
+
+\medskip\noindent\textbf{定义 1.6}\quad 设 \(x\) 在 \(f\) 的定义域内。若存在正整数 \(r\) 和 \eqref{e:aut} 的平衡点 \(x^*\)，使得 \(f^r(x)=x^*\)、\(f^{r-1}(x)\ne x^*\)，则称 \(x\) 为最终到达平衡点的点（最终不动点）。
+
+\medskip\noindent\textbf{例 1.7（帐篷映射）}\quad 考察方程 \(x(n+1)=T(x(n))\)（图 \ref{fig:e-tent}），其中
+\[
+ T(x)=
+ \begin{cases}
+  2x,&0\le x\le \tfrac12,\\
+  2(1-x),&\tfrac12<x\le1.
+ \end{cases}
+\]
+它有两个平衡点 \(0\) 和 \(2/3\)（见图 \ref{fig:e-tent}）。用代数方法寻找最终不动点则没有这么简单。若 \(x(0)=1/4\)，则 \(x(1)=1/2\)、\(x(2)=1\)、\(x(3)=0\)，故 \(1/4\) 是一个最终不动点。请读者证明，若 \(x=k/2^n\)，其中 \(k,n\) 为正整数，且 \(0<k/2^n\le1\)，则 \(x\) 是最终不动点（第 1.3 节习题第 15 题）。
+
+\begin{figure}[htbp]
+ \centering \ElaydiTentPlot
+ \caption{帐篷映射的平衡点。}\label{fig:e-tent}
+\end{figure}
+
+研究动力系统的主要目标之一，是分析它的解在平衡点附近的行为。这构成了稳定性理论。下面引入几个关于稳定性的基本定义。
+
+\medskip\noindent\textbf{定义 1.8}
+\begin{enumerate}[label=(\alph*)]
+ \item 若对每个 \(\varepsilon>0\)，都存在 \(\delta>0\)，使得 \(\lvert x_0-x^*\rvert<\delta\) 蕴含对所有 \(n>0\) 均有 \(\lvert f^n(x_0)-x^*\rvert<\varepsilon\)，则称 \eqref{e:aut} 的平衡点 \(x^*\) 是稳定的（图 \ref{fig:e-stable}）。否则称为不稳定的（图 \ref{fig:e-unstable}）。
+ \item 若存在 \(\eta>0\)，使得
+ \[
+  \lvert x(0)-x^*\rvert<\eta\quad\Longrightarrow\quad
+  \lim_{n\to\infty}x(n)=x^*,
+ \]
+ 则称 \(x^*\) 是吸引的。若该结论对所有初值都成立（\(\eta=\infty\)），则称 \(x^*\) 为全局吸引点，或称 \(x^*\) 是全局吸引的。
+ \item 若 \(x^*\) 既稳定又吸引，则称其为渐近稳定的平衡点（图 \ref{fig:e-asymptotic}）。若吸引范围为整个定义域（\(\eta=\infty\)），则称 \(x^*\) 是全局渐近稳定的（图 \ref{fig:e-global}）。
+\end{enumerate}
+
+\begin{figure}[htbp]
+ \centering \ElaydiStablePlot
+ \caption{稳定的 \(x^*\)。若 \(\lvert x(0)-x^*\rvert<\delta\)，则对所有 \(n>0\) 都有 \(\lvert x(n)-x^*\rvert<\varepsilon\)。}\label{fig:e-stable}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiUnstablePlot
+ \caption{不稳定的 \(x^*\)。存在 \(\varepsilon>0\)，使得不论把初始邻域取多小，其中总有一个 \(x(0)\) 和某个时刻 \(N\)，满足 \(\lvert x(N)-x^*\rvert\ge\varepsilon\)。}\label{fig:e-unstable}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiAsymptoticPlot
+ \caption{渐近稳定的 \(x^*\)。\(x^*\) 稳定，且初值在它的 \(\eta\) 邻域内时，\(\lim_{n\to\infty}x(n)=x^*\)。}\label{fig:e-asymptotic}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiGlobalPlot
+ \caption{全局渐近稳定的 \(x^*\)。\(x^*\) 稳定，且对所有初值 \(x(0)\) 都有 \(\lim_{n\to\infty}x(n)=x^*\)。}\label{fig:e-global}
+\end{figure}
+
+在许多情况下，直接由上述定义判定平衡点的稳定性几乎行不通。即便 \eqref{e:aut} 看似简单，也不一定能求得闭式解。本节介绍几种简单而有效的图解方法，帮助理解 \eqref{e:aut} 的解在平衡点附近的行为。本节的绘图用一台掌上计算器即可完成。
+
+\subsection{阶梯图（蛛网图）}
+下面详细介绍另一种重要的图解方法，用于分析 \eqref{e:aut} 的平衡点及周期点的稳定性。由于 \(x(n+1)=f(x(n))\)，可在坐标为 \((x(n),x(n+1))\) 的平面上画出 \(f\) 的图像。给定 \(x(0)=x_0\)，过 \(x_0\) 作竖线，使其与 \(f\) 的图像交于 \((x_0,x(1))\)，便定出 \(x(1)\)。接着，从 \((x_0,x(1))\) 作水平线，与对角线 \(y=x\) 相交于 \((x(1),x(1))\)。从 \((x(1),x(1))\) 作竖线，与 \(f\) 的图像交于 \((x(1),x(2))\)。不断重复这一过程，即可求得所有 \(n>0\) 时的 \(x(n)\)。
+
+\medskip\noindent\textbf{例 1.9（Logistic 方程）}\quad 设 \(y(n)\) 是时刻 \(n\) 的种群规模。如果 \(\mu\) 是相邻两代之间的增长倍数，则可考虑下列数学模型：
+\begin{equation*}
+ y(n+1)=\mu y(n),\qquad \mu>0. \tag{1.3.1}\label{e:population-linear}
+\end{equation*}
+若初始种群规模为 \(y(0)=y_0>0\)，直接迭代得 \eqref{e:population-linear} 的解为
+\begin{equation*}
+ y(n)=\mu^n y_0. \tag{1.3.2}\label{e:population-linear-solution}
+\end{equation*}
+若 \(\mu>1\)，则 \(y(n)\) 不断增长，且 \(\lim_{n\to\infty}y(n)=+\infty\)。若 \(\mu=1\)，则对所有 \(n>0\) 有 \(y(n)=y_0\)，即种群规模将一直保持不变。若 \(0<\mu<1\)，则 \(\lim_{n\to\infty}y(n)=0\)，种群最终趋于灭绝。
+
+不过，对于大多数物种，上述几种情形都不符合种群增长直至某个上限的过程。可用资源有限，个体会为争取这些资源发生竞争。假定竞争强度与个体间发生相互作用的数目成正比，用 \(y(n)^2\) 来刻画。更合理的模型可取比例常数 \(b>0\)，写成
+\begin{equation*}
+ y(n+1)=\mu y(n)-by(n)^2. \tag{1.3.3}\label{e:competition}
+\end{equation*}
+在 \eqref{e:competition} 中令 \(x(n)=(b/\mu)y(n)\)，得到
+\begin{equation*}
+ x(n+1)=\mu x(n)(1-x(n))=f(x(n)). \tag{1.3.4}\label{e:logistic}
+\end{equation*}
+这是最简单的非线性一阶差分方程之一，通常称为（离散）Logistic 方程。除某些特殊的 \(\mu\) 外，\eqref{e:logistic} 没有可用的闭式解。这条方程形式简单，却有相当丰富、复杂的动力学。为求平衡点，令 \(f(x^*)=\mu x^*(1-x^*)=x^*\)，得到 \(x^*=0\) 和 \(x^*=(\mu-1)/\mu\)（\(\mu=1\) 时二者重合）。
+
+图 \ref{fig:e-logistic} 给出了 \(\mu=2.5\)、\(x(0)=0.1\) 时 \((x(n),x(n+1))\) 的阶梯图。此时有两个平衡点：\(x^*=0\) 不稳定，而 \(x^*=0.6\) 渐近稳定。
+
+\begin{figure}[htbp]
+ \centering \ElaydiLogisticPlot
+ \caption{\(\mu=2.5\) 时的阶梯图。}\label{fig:e-logistic}
+\end{figure}
+
+\medskip\noindent\textbf{例 1.10（蛛网现象，经济学应用）}\quad 这里研究某种商品的定价。记 \(S(n)\) 为第 \(n\) 期的供给量，\(D(n)\) 为第 \(n\) 期的需求量，\(p(n)\) 为第 \(n\) 期的单位价格。
+
+为简便起见，假设 \(D(n)\) 只依赖于 \(p(n)\)，且为其仿射函数：
+\begin{equation*}
+ D(n)=-m_dp(n)+b_d,\qquad m_d>0,\quad b_d>0. \tag{1.3.5}\label{e:demand}
+\end{equation*}
+这条曲线称为价格—需求曲线。常数 \(m_d\) 表示消费者对价格的敏感程度。再假设价格—供给曲线把任何一期的供给量与前一期的价格联系起来，即
+\begin{equation*}
+ S(n+1)=m_sp(n)+b_s,\qquad m_s>0,\quad b_s>0. \tag{1.3.6}\label{e:supply}
+\end{equation*}
+常数 \(m_s\) 表示供给者对价格的敏感程度。需求曲线斜率为负，因为价格每提高一单位，需求量就减少 \(m_d\) 单位。相应地，价格每提高一单位，供给量增加 \(m_s\) 单位，因而供给曲线斜率为正。
+
+第三个假设是市场价格使需求量和供给量相等，即 \(D(n+1)=S(n+1)\)。于是
+\[
+ -m_dp(n+1)+b_d=m_sp(n)+b_s,
+\]
+即
+\begin{equation*}
+ p(n+1)=Ap(n)+B=f(p(n)), \tag{1.3.7}\label{e:price-recurrence}
+\end{equation*}
+其中
+\begin{equation*}
+ A=-\frac{m_s}{m_d},\qquad B=\frac{b_d-b_s}{m_d}. \tag{1.3.8}\label{e:price-coefficients}
+\end{equation*}
+这是一个一阶线性差分方程。经济学中，均衡价格 \(p^*\) 是供给曲线 \(S(n+1)\) 与需求曲线 \(D(n)\) 交点处的价格，两条曲线均以同一个价格 \(p(n)\) 为横坐标。又因为 \(p^*\) 是 \eqref{e:price-recurrence} 中 \(f\) 的唯一不动点，所以 \(p^*=B/(1-A)\)（这个证明留作第 1.3 节习题第 6 题）。\(A\) 是供给曲线与需求曲线的斜率之比，故它决定价格序列的行为。需要考虑三种情形：
+\begin{enumerate}[label=(\alph*)]
+ \item \(-1<A<0\)；
+ \item \(A=-1\)；
+ \item \(A<-1\)。
+\end{enumerate}
+仍用阶梯图来表示这三种情形。
+\begin{enumerate}[label=(\roman*)]
+ \item 在情形（a）中，价格交替出现在均衡价格 \(p^*\) 的上、下两侧，并收敛到 \(p^*\)。经济学上称 \(p^*\) 为“稳定的”，数学上称其为“渐近稳定的”（图 \ref{fig:e-price-converges}）。
+ \item 在情形（b）中，价格最多在两个值之间振荡。若 \(p(0)=p_0\)，则 \(p(1)=-p_0+B\)、\(p(2)=p_0\)。因此，平衡点 \(p^*\) 是稳定的（图 \ref{fig:e-price-stable}）。
+ \item 在情形（c）中，只要初始价格不等于 \(p^*\)，价格就会一直在 \(p^*\) 两侧交替，并逐步远离它。因此，平衡点不稳定（图 \ref{fig:e-price-unstable}）。
+\end{enumerate}
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiPricePlot{-.48}{.17}{5}{-.12}
+  \caption{渐近稳定的均衡价格。}\label{fig:e-price-converges}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiPricePlot{-1}{.24}{4}{-.12}
+  \caption{稳定的均衡价格。}\label{fig:e-price-stable}
+ \end{minipage}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiPricePlot{-1.8}{.47}{3}{-.63}
+ \caption{不稳定的均衡价格。}\label{fig:e-price-unstable}
+\end{figure}
+给定 \(p(0)=p_0\)，\eqref{e:price-recurrence} 的一个显式解为
+\begin{equation*}
+ p(n)=\left(p_0-\frac{B}{1-A}\right)A^n+\frac{B}{1-A}.
+ \tag{1.3.9}\label{e:price-explicit}
+\end{equation*}
+见第 1.3 节习题第 9 题。由这个显式解，可以把上述结论表述如下。
+
+\subsection{经济学中的蛛网定理}
+若供给者对价格的敏感程度低于消费者，即 \(m_s<m_d\)，则市场是稳定的。若供给者比消费者对价格更敏感，则市场是不稳定的。
+
+也可以借助 Maple 等计算机代数系统求出闭式解 \eqref{e:price-explicit}。在 Maple 中输入：
+\begin{verbatim}
+rsolve({p(n+1)=a*p(n)+b,p(0)=p0},p(n));
+\end{verbatim}
+
+\subsection*{第 1.3 节习题}
+\addcontentsline{toc}{subsection}{第 1.3 节习题}
+\begin{enumerate}[label=\arabic*.]
+ \item 考察方程 \(x(n+1)=f(x(n))\)，其中 \(f(0)=0\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(x(n)\equiv0\) 是该方程的一个解。
+  \item 说明下面的 \((n,x(n))\) 图所示的函数不可能是该方程的解。
+  \begin{center}\ElaydiExercisePlot\end{center}
+ \end{enumerate}
+ \item （计算正数平方根的 Newton 法）方程 \(x^2=a\) 可以写成 \(x=\tfrac12(x+a/x)\)。这种形式引出 Newton 迭代：
+ \[
+  x(n+1)=\frac12\left(x(n)+\frac{a}{x(n)}\right).
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明该差分方程有两个平衡点 \(-\sqrt a\) 和 \(\sqrt a\)。
+  \item 取 \(a=3\)，分别以 \(x(0)=1\) 和 \(x(0)=-1\) 为初值画出阶梯图。
+  \item 从（b）中可以得出什么结论？
+ \end{enumerate}
+ \item （Pielou 的 Logistic 方程）E. C. Pielou［119］把下列方程称为离散 Logistic 方程：
+ \[
+  x(n+1)=\frac{\alpha x(n)}{1+\beta x(n)},\qquad \alpha>1,\quad\beta>0.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 求正平衡点。
+  \item 取 \(\alpha=2,\beta=1\)，用阶梯图说明这个正平衡点是渐近稳定的。
+ \end{enumerate}
+ \item 求下列方程的平衡点，并判断其稳定性：
+ \[
+  x(n+1)=5-\frac{6}{x(n)}.
+ \]
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 在 \eqref{e:logistic} 中分别取 \(\mu=0.5,3,3.3\)，画出阶梯图。从这些图中可以得出什么结论？
+  \item 判断这些 \(\mu\) 值是否会产生最小周期为 \(2\) 的周期解。
+ \end{enumerate}
+ \item （蛛网现象，见 \eqref{e:price-recurrence}）经济学家把需求函数 \(D(n)\) 与供给函数 \(S(n+1)\) 相等时的价格称为商品的均衡价格 \(p^*\)。两函数分别见 \eqref{e:demand} 与 \eqref{e:supply}。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(p^*=B/(1-A)\)，其中 \(A,B\) 由 \eqref{e:price-coefficients} 给出。
+  \item 令 \(m_s=2,\ b_s=3,\ m_d=1,\ b_d=15\)，求 \(p^*\)，并为 \(p(0)=2\) 画出阶梯图。
+ \end{enumerate}
+ \item 续第 6 题。经济学家使用另一种阶梯图，步骤如下。
+ \begin{enumerate}[label=(\roman*)]
+  \item 用横轴表示价格 \(p(n)\)，用纵轴表示 \(S(n+1)\) 或 \(D(n)\)。画出供给线、需求线，求交点对应的价格 \(p^*\)。
+  \item 从 \(p(0)=2\) 出发，竖直移到供给线，求得 \(S(1)\)，再水平移到需求线以得到 \(D(1)\)（因为 \(D(1)=S(1)\)），由此在价格轴上定出 \(p(1)\)。沿 \(p(1)\) 正上方的供给线求得 \(S(2)\)，再水平移到需求线得到 \(D(2)=S(2)\)，依此类推。
+  \item \(p^*\) 是否稳定？
+ \end{enumerate}
+ \item 对下列两组参数重做第 6、7 题：
+ \begin{enumerate}[label=(\alph*)]
+  \item \(m_s=m_d=2,\ b_d=10,\ b_s=2\)；
+  \item \(m_s=1,\ m_d=2,\ b_d=14,\ b_s=2\)。
+ \end{enumerate}
+ \item 验证 \eqref{e:price-explicit} 是 \eqref{e:price-recurrence} 的解。
+ \item 利用 \eqref{e:price-explicit} 说明：
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 \(-1<A<0\)，则 \(\lim_{n\to\infty}p(n)=B/(1-A)\)。
+  \item 若 \(A<-1\) 且 \(p_0\ne p^*\)，则 \(p(n)\) 无界。
+  \item 若 \(A=-1\)，则 \(p(n)\) 至多取两个值：
+  \[
+   p(n)=\begin{cases}
+    p(0),&n\text{ 为偶数},\\
+    p(1)=B-p_0,&n\text{ 为奇数}.
+   \end{cases}
+  \]
+ \end{enumerate}
+ \Needspace{15\baselineskip}
+ \item 设供给与需求方程为 \(D(n)=-2p(n)+3\) 和 \(S(n+1)=p(n)^2+1\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 假定市场价格使供给量与需求量相等，求联系 \(p(n+1)\) 与 \(p(n)\) 的差分方程。
+  \item 求该方程的正平衡值。
+  \item 用阶梯图判断这个正平衡值的稳定性。
+ \end{enumerate}
+ \item 考虑以下 Baker 映射：
+ \[
+  B(x)=\begin{cases}
+   2x,&0\le x\le\tfrac12,\\
+   2x-1,&\tfrac12<x\le1.
+  \end{cases}
+ \]
+ \begin{enumerate}[label=(\roman*)]
+  \item 在 \([0,1]\) 上画出 \(B(x)\) 的图像。
+  \item 证明 \(x\in[0,1]\) 是最终不动点，当且仅当 \(x=k/2^n\)，其中 \(k,n\) 为正整数且 \(1\le k\le2^n-1\)。\footnote{原书注：\([0,1)\) 中能写为 \(k/2^n\) 的数称为二进有理数，其中 \(k,n\) 为非负整数且 \(0\le k\le2^n-1\)。按定义 1.6，\(0\) 与 \(1\) 本来就是不动点，故第（ii）小题取 \(0<k/2^n<1\)。原书小题把 \(k\) 称为正整数，同时给下界 \(0\)，该处按定义统一。}
+ \end{enumerate}
+ \item 求方程 \(x(n+1)=f(x(n))\) 的不动点和最终不动点，其中 \(f(x)=x^2\)。
+ \item 求例 1.7 中帐篷映射的一个最终不动点，要求不能写成 \(k/2^n\) 的形式。
+ \item 考虑例 1.7 中的帐篷映射。证明若 \(x=k/2^n\)，其中 \(k,n\) 为正整数且 \(0<k/2^n\le1\)，则 \(x\) 是最终不动点。
+\end{enumerate}
+\FloatBarrier

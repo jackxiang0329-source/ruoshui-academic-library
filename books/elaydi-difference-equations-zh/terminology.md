@@ -17,3 +17,8 @@
 | factorial polynomial | 阶乘多项式 |
 | Casoratian | Casoratian 行列式 |
 | limit set | 极限集 |
+| asymptotically stable | 渐近稳定 |
+| global attractor | 全局吸引点 |
+| eventually fixed point | 最终不动点 |
+| stair step / cobweb diagram | 阶梯图 / 蛛网图 |
+| dyadic rational | 二进有理数 |
