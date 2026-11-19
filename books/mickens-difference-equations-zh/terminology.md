@@ -134,3 +134,10 @@
 | digamma function | Digamma 函数 |
 | Euler–Mascheroni constant | Euler–Mascheroni 常数 |
 | principal branch | 主分支 |
+| symbolic calculus | 符号演算 |
+| central mean operator | 中心平均算子 |
+| anti-periodic extension | 反周期延拓 |
+| Stirling number of the second kind | 第二类 Stirling 数 |
+| mixed differential and difference equation | 微分与差分混合方程 |
+| Appell sequence | Appell 序列 |
+| Euler number | Euler 数 |

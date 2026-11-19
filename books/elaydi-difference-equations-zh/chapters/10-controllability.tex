@@ -1,0 +1,264 @@
+% 原书印页 432–445，上传 PDF 第 445–458 页。
+\section{能控性}
+
+本节研究能否恰当选择控制量，在有限步内把系统从任意初始状态转移到任意目标状态。1960 年前，变换方法是控制系统分析与设计的主要工具，这类方法现称为经典控制理论。1960 年，R.~E. Kalman [77] 引入状态空间方法，奠定了现代控制理论的基础。矩阵逐渐取代 $Z$ 变换、Laplace 变换等工具，成为现代控制理论的主要数学手段，见文献 [88]、[108]、[142]。
+
+\paragraph{定义 10.2}
+若对任意初始时刻 $n_0$、初始状态 $x(n_0)=x_0$ 及目标状态 $x_f$，均存在有限时刻 $N>n_0$ 和控制序列 $u(n_0),\ldots,u(N-1)$ 使 $x(N)=x_f$，则称系统 \eqref{e:10.1.3} 完全能控，简称能控。有些书也称之为完全可达。由于 \eqref{e:10.1.3} 由 $A,B$ 决定，也可谈论矩阵对 $(A,B)$ 的能控性。系统时不变，以下可取 $n_0=0$。
+
+\paragraph{例 10.3}
+考虑
+\[
+ x_1(n+1)=a_{11}x_1(n)+a_{12}x_2(n)+bu(n),\qquad
+ x_2(n+1)=a_{22}x_2(n).
+\]
+这里
+\[
+ A=\begin{pmatrix}a_{11}&a_{12}\\0&a_{22}\end{pmatrix},
+ \qquad B=\begin{pmatrix}b\\0\end{pmatrix}.
+\]
+由于 $x_2(n)=a_{22}^nx_2(0)$ 完全由第二个方程决定，控制对它不起作用，故系统并非完全能控。这一点可直接看出。对于更复杂的系统，需要一般判据。
+
+把下列 $k\times km$ 矩阵定义为 \eqref{e:10.1.3} 的能控矩阵：
+\begin{equation*}\tag{10.2.1}\label{e:10.2.1}
+ W=[B,\ AB,\ A^2B,\ \ldots,\ A^{k-1}B].
+\end{equation*}
+
+\paragraph{定理 10.4}
+系统 \eqref{e:10.1.3} 完全能控，当且仅当 $\operatorname{rank}W=k$。
+
+在单输入情形，$B$ 退化为 $k$ 维列向量 $b$，$W=[b,Ab,\ldots,A^{k-1}b]$ 是方阵。此时判据等价于 $W$ 非奇异。多输入时，只需从 $km$ 列中选出 $k$ 列线性无关的向量。
+
+\paragraph{例 10.5}
+设 $y_1(n+1)=ay_1(n)+by_2(n)$，$y_2(n+1)=cy_1(n)+dy_2(n)+u(n)$，其中 $ad-bc\ne0$。此时
+\[
+ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ B=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+ W=[B,AB]=\begin{pmatrix}0&b\\1&d\end{pmatrix}.
+\]
+因此系统完全能控，当且仅当 $b\ne0$。
+
+\paragraph{引理 10.6}
+记 $W(N)=[B,AB,\ldots,A^{N-1}B]$，则每个 $N\ge k$ 都有 $\operatorname{rank}W(N)=\operatorname{rank}W$。
+
+\textit{证明一。}若某一步有 $\operatorname{rank}W(r+1)=\operatorname{rank}W(r)$，则 $A^rB$ 的各列都属于 $W(r)$ 的列空间，故可取 $m\times m$ 矩阵 $M_i$，使
+\begin{equation*}\tag{10.2.2}\label{e:10.2.2}
+ A^rB=BM_0+ABM_1+\cdots+A^{r-1}BM_{r-1}.
+\end{equation*}
+左乘 $A$ 即知 $A^{r+1}B$ 的列也在同一列空间内。如是反复，秩从此保持不变。若 $B=0$，结论直接成立。否则从 $W(1)$ 的秩至少为 1 开始，在停止增长前每次至少增加 1，且秩最多为 $k$，故在第 $k$ 步前后至迟已达到其最终值。
+
+\textit{证明二。}设 $A$ 的特征多项式为 $\lambda^k+p_1\lambda^{k-1}+\cdots+p_k$，写 $q_i=-p_i$。Cayley–Hamilton 定理给出
+\begin{align*}
+ A^k&=\sum_{i=1}^k q_i A^{k-i},\tag{10.2.3}\label{e:10.2.3}\\
+ A^kB&=\sum_{i=1}^k q_i A^{k-i}B.\tag{10.2.4}\label{e:10.2.4}
+\end{align*}
+因此加入 $A^kB$ 不改变列空间。再左乘 $A$ 可处理每个更高次幂，故 $\operatorname{rank}W(N)=\operatorname{rank}W$。
+
+\textit{定理 10.4 的证明。}由常数变易公式 \eqref{e:3.2.14}，在第 $k$ 步有
+\begin{equation*}\tag{10.2.5}\label{e:10.2.5}
+ \begin{aligned}
+ x(k)-A^kx(0)
+ &=\sum_{r=0}^{k-1}A^{k-r-1}Bu(r)=W\overline u(k),\\
+ \overline u(k)&=(u(k-1)^\mathsf T,\ldots,u(0)^\mathsf T)^\mathsf T\in\mathbb R^{km}.
+ \end{aligned}
+\end{equation*}
+若 $\operatorname{rank}W=k$，则 $W$ 的列空间是 $\mathbb R^k$，对于任给 $x_0,x_f$，总能解出使 $x_f-A^kx_0=W\overline u(k)$ 的控制，故充分性成立。
+
+反之，若 $\operatorname{rank}W<k$，取 $\xi\notin\operatorname{range}W$。对于任何 $N\ge1$，由引理 10.6 和 $W(N)$ 的列空间随 $N$ 递增，$\operatorname{range}W(N)\subseteq\operatorname{range}W$。从 $x(0)=0$ 出发，第 $N$ 步的状态 $x(N)=W(N)\overline u(N)$ 必在该列空间内，故不可能到达 $\xi$。这与完全能控矛盾。
+
+\paragraph{说明 10.7}
+若对每个初态均能在有限步内转移到零状态，则称系统能控到原点。完全能控蕴含这一性质。在连续时间系统中，两种概念相同，见文献 [75]。对于离散系统，$A$ 非奇异时两者等价（见习题 13），而 $A$ 奇异时可能不同。
+
+\paragraph{例 10.8}
+设 $x(n+1)=Ax(n)+Bu(n)$，其中
+\begin{equation*}\tag{10.2.6}\label{e:10.2.6}
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad B=\begin{pmatrix}1\\0\end{pmatrix}.
+\end{equation*}
+若 $x(0)=(x_{01},x_{02})^\mathsf T$，则 $x(1)=(x_{02}+u(0),0)^\mathsf T$。取 $u(0)=-x_{02}$ 可在一步内到达原点。然而 $AB=0$，$\operatorname{rank}[B,AB]=1<2$，所以定理 10.4 表明该系统并非完全能控。
+
+\paragraph{例 10.9}
+设 $A=\bigl(\begin{smallmatrix}0&1\\2&-1\end{smallmatrix}\bigr)$，
+$B=(1,1)^\mathsf T$。此时 $AB=B$，$W(1),W(2)$ 的秩均为 1，故系统并非完全能控。不过，从 $(1,2)^\mathsf T$ 出发，取 $u(0)=u(1)=-2$，可在第二步到达 $(-4,0)^\mathsf T$。
+
+\paragraph{例 10.10（弹簧与阻尼连接的小车）}
+图~\ref{fig:e-10-5} 中，质量为 $m$ 的小车通过弹性连接件连在墙上。运动方程为
+\begin{equation*}\tag{10.2.7}\label{e:10.2.7}
+ m\ddot x+b\dot x+kx=u,
+\end{equation*}
+其中 $k,b$ 分别为刚度和阻尼系数，$u$ 为外力。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,-.45)--(0,1.22);
+  \foreach \y in {-.38,-.15,.08,.31,.54,.77,1.00,1.21}
+   \draw (-.18,\y-.16)--(0,\y);
+  \draw (0,.79)--(.34,.79);
+  \draw[decorate,decoration={zigzag,segment length=4mm,amplitude=1.6mm}] (.34,.79)--(2.0,.79);
+  \draw (2.0,.79)--(2.55,.79);
+  \node[above] at (1.2,.96) {$k$};
+  \draw (0,.24)--(.93,.24) (.93,.09)--(.93,.39);
+  \draw (1.5,.03)--(.68,.03) (.68,.45)--(1.5,.45)--(1.5,.03);
+  \draw (1.5,.24)--(2.55,.24);
+  \node[below] at (1.13,-.04) {$b$};
+  \draw[thick] (2.55,0) rectangle (3.8,1.05);
+  \node at (3.175,.53) {$m$};
+  \draw (2.83,-.15) circle (.15) (3.52,-.15) circle (.15);
+  \draw[->] (3.8,.53)--(5,.53) node[right] {$u$};
+  \draw[->] (2.55,1.38)--(3.8,1.38) node[right] {$x$};
+ \end{tikzpicture}
+ \caption{小车通过弹簧和阻尼器与墙相连。}
+ \label{fig:e-10-5}
+\end{figure}
+
+以 $v=\dot x$ 为第二个状态变量，得
+\begin{equation*}\tag{10.2.8}\label{e:10.2.8}
+ \begin{pmatrix}\dot x\\\dot v\end{pmatrix}
+ =\underbrace{\begin{pmatrix}0&1\\-k/m&-b/m\end{pmatrix}}_{\widehat A}
+ \begin{pmatrix}x\\v\end{pmatrix}
+ +\underbrace{\begin{pmatrix}0\\1/m\end{pmatrix}}_{\widehat B}u.
+\end{equation*}
+离散模型的 $A,B$ 由 \eqref{e:10.1.9} 给出。若 $\widehat A$ 可对角化，则可取非奇异矩阵 $P$，使
+\begin{align*}
+ \widehat A&=P\Lambda P^{-1},\tag{10.2.9}\label{e:10.2.9}\\
+ \Lambda&=\operatorname{diag}(\lambda_1,\ldots,\lambda_k).\tag{10.2.10}\label{e:10.2.10}
+\end{align*}
+由矩阵指数的幂级数，$e^{\widehat A T}=P e^{\Lambda T}P^{-1}$，其中
+$e^{\Lambda T}=\operatorname{diag}(e^{\lambda_1 T},\ldots,e^{\lambda_k T})$。
+
+在小车模型中取 $m=1,k=2,b=3$，则 $\widehat A=\bigl(\begin{smallmatrix}0&1\\-2&-3\end{smallmatrix}\bigr)$、$\widehat B=(0,1)^\mathsf T$。可取 $\Lambda=\operatorname{diag}(-1,-2)$，$P=\bigl(\begin{smallmatrix}1&1\\-1&-2\end{smallmatrix}\bigr)$。设 $r=e^{-T}$，得到
+\[
+ A=\begin{pmatrix}
+ 2r-r^2&r-r^2\\ -2r+2r^2&-r+2r^2
+ \end{pmatrix},
+ \qquad B=\int_0^T e^{\widehat A s}\widehat B\,\mathrm ds
+ =\begin{pmatrix}(1-r)^2/2\\ r-r^2\end{pmatrix}.
+\]
+在特征坐标中 $P^{-1}B=(1-r,-(1-r^2)/2)^\mathsf T$，而 $P^{-1}AP=\operatorname{diag}(r,r^2)$。于是
+\[
+ \det[B,AB]=-\tfrac12 r(1-r)^2(1-r^2).
+\]
+该式对每个正采样周期 $T$ 均非零，因此小车模型完全能控。这里按精确零阶保持重新计算了输入矩阵和行列式。
+
+\FloatBarrier
+\subsection{能控标准形}
+
+考虑二阶差分方程 $z(n+2)+p_1z(n+1)+p_2z(n)=u(n)$。如 §3.2 所述，以 $x(n)=(z(n),z(n+1))^\mathsf T$ 可写成 $x(n+1)=Ax(n)+Bu(n)$，其中
+\[
+ A=\begin{pmatrix}0&1\\-p_2&-p_1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+ W(2)=\begin{pmatrix}0&1\\1&-p_1\end{pmatrix}.
+\]
+不论 $p_1,p_2$ 如何取，秩总为 2，故完全能控。推广到 $k$ 阶方程，
+\begin{equation*}\tag{10.2.11}\label{e:10.2.11}
+ z(n+k)+p_1 z(n+k-1)+\cdots+p_k z(n)=u(n).
+\end{equation*}
+在 $x(n)=(z(n),\ldots,z(n+k-1))^\mathsf T$ 中，$B=e_k$，$A$ 的上超对角线为 1，最后一行为 $(-p_k,-p_{k-1},\ldots,-p_1)$，其余元素为 0。向量 $A^jB$ 的第一个非零元素位于第 $k-j$ 行且等于 1（$0\le j<k$），其后的分量由 $p_i$ 决定。因此反转能控矩阵的列次序便得到对角元均为 1 的下三角矩阵，能控矩阵有满秩。
+
+反之，设单输入系统完全能控。其能控矩阵 $W=[b,Ab,\ldots,A^{k-1}b]$ 非奇异，把 $W^{-1}$ 的行向量记为 $w_1,\ldots,w_k$。若
+\begin{equation*}\tag{10.2.12}\label{e:10.2.12}
+ a_1w_k+a_2w_kA+\cdots+a_kw_kA^{k-1}=0,
+\end{equation*}
+右乘 $b$ 得
+\begin{equation*}\tag{10.2.13}\label{e:10.2.13}
+ a_1w_kb+a_2w_kAb+\cdots+a_kw_kA^{k-1}b=0.
+\end{equation*}
+由于 $W^{-1}W=I$，有 $w_kA^jb=0$（$0\le j<k-1$），$w_kA^{k-1}b=1$，故 $a_k=0$。依次在 \eqref{e:10.2.12} 右乘 $Ab,A^2b,\ldots$，可得其余 $a_i$ 均为零。于是以 $w_kA^j$（$0\le j<k$）为行的矩阵 $P$ 非奇异。作坐标变换
+\begin{align*}
+ z(n)&=Px(n),\tag{10.2.14}\label{e:10.2.14}\\
+ z(n+1)&=\widehat A z(n)+\widehat b u(n),\tag{10.2.15}\label{e:10.2.15}\\
+ \widehat A&=PAP^{-1},\qquad\widehat b=Pb.\tag{10.2.16}\label{e:10.2.16}
+\end{align*}
+可见 $\widehat b=e_k$。$PA$ 的前 $k-1$ 行是 $P$ 的第 2 至第 $k$ 行，所以 $\widehat A$ 前 $k-1$ 行在上超对角线上为 1，其余为零。若 $A$ 的特征多项式为 $\lambda^k+p_1\lambda^{k-1}+\cdots+p_k$，则
+$w_kA^k=-p_1w_kA^{k-1}-\cdots-p_kw_k$。这给出 $\widehat A$ 的最后一行 $(-p_k,-p_{k-1},\ldots,-p_1)$。由相似性，两矩阵具有相同的特征多项式。
+
+\paragraph{定理 10.11}
+单输入系统 $x(n+1)=Ax(n)+bu(n)$ 完全能控，当且仅当它等价于形如 \eqref{e:10.2.11} 的 $k$ 阶标量差分方程。
+
+系统 \eqref{e:10.2.15} 是一种能控标准形。工程中常用的另一种形式通过 $x(n)=W z(n)$ 得到。习题 20 要求证明相应的矩阵对为
+\begin{equation*}\tag{10.2.17}\label{e:10.2.17}
+ \widetilde A=\begin{pmatrix}
+ 0&0&\cdots&0&-p_k\\
+ 1&0&\cdots&0&-p_{k-1}\\
+ 0&1&\ddots&\vdots&\vdots\\
+ \vdots&\ddots&\ddots&0&-p_2\\
+ 0&\cdots&0&1&-p_1
+ \end{pmatrix},\qquad
+ \widetilde b=e_1 .
+\end{equation*}
+这里 $\widetilde A e_j=e_{j+1}$（$j<k$），最后一列由特征多项式确定。
+
+\subsection*{习题 10.1 与 10.2}
+
+第 1–6 题，判断系统 $x(n+1)=Ax(n)+Bu(n)$ 是否完全能控。
+\begin{enumerate}
+ \item $A=\bigl(\begin{smallmatrix}-2&2\\1&-1\end{smallmatrix}\bigr)$，
+ $B=(1,0)^\mathsf T$。
+ \item $A=\bigl(\begin{smallmatrix}-1&0\\0&-2\end{smallmatrix}\bigr)$，
+ $B=(2,3)^\mathsf T$。
+ \item $A=\bigl(\begin{smallmatrix}-1&0\\0&-2\end{smallmatrix}\bigr)$，
+ $B=(2,0)^\mathsf T$。
+ \item 设
+ \[
+ A=\begin{pmatrix}
+ -2&1&0&0&0\\0&-2&1&0&0\\0&0&-2&0&0\\0&0&0&-5&1\\0&0&0&0&-5
+ \end{pmatrix},\qquad
+ B=\begin{pmatrix}0&1\\0&0\\3&0\\0&0\\2&1\end{pmatrix}.
+ \]
+ \item 取与第 4 题相同的 $A$，令 $B=\bigl(\begin{smallmatrix}0&1\\3&0\\0&0\\2&1\\0&0\end{smallmatrix}\bigr)$。
+ \item $A=\bigl(\begin{smallmatrix}A_{11}&A_{12}\\0&A_{22}\end{smallmatrix}\bigr)$，
+ $B=\bigl(\begin{smallmatrix}B_1\\0\end{smallmatrix}\bigr)$。
+ 设 $A_{11},A_{12},A_{22},B_1$ 的大小分别为 $r\times r,r\times s,s\times s,r\times m$，且 $r+s=k$。
+\end{enumerate}
+若存在正整数 $N$ 与控制 $u(0),\ldots,u(N-1)$，使从 $x_0$ 出发的状态满足 $x(N)=x_f$，则称 $x_f$ 可从 $x_0$ 到达。
+\begin{enumerate}
+ \setcounter{enumi}{6}
+ \item 证明 $x_f$ 可从 $x_0$ 在 $N$ 步到达，当且仅当 $x_f-A^Nx_0\in\operatorname{range}W(N)$。
+ \item 设
+ \[
+ A=\begin{pmatrix}1&2&-1\\0&1&0\\1&-4&3\end{pmatrix},
+ \qquad B=\begin{pmatrix}0\\0\\1\end{pmatrix}.
+ \]
+ 求 $\mathbb R^3$ 中从原点可到达的向量所构成子空间的一组基。
+ \item 设 $A=\bigl(\begin{smallmatrix}-1&-1\\2&-4\end{smallmatrix}\bigr)$。求使系统并非完全能控的 $B\in\mathbb R^2$。
+ \item 对方程
+ \[
+ \begin{aligned}
+ x_1(n+1)&=a_{11}x_1(n)+a_{12}x_2(n)+u(n),\\
+ x_2(n+1)&=a_{21}x_1(n)+a_{22}x_2(n)-u(n),
+ \end{aligned}
+ \]
+ 求其能控的充要条件。
+ \item 对 $A=(a_{ij})_{1\le i,j\le2}$、$B=(1,1)^\mathsf T$，求完全能控的充要条件。
+ \item 考虑
+ \[
+ \begin{aligned}
+ x_1(n+1)&=x_2(n)+u_1(n)+u_2(n),\\
+ x_2(n+1)&=x_3(n)+u_1(n)-u_2(n),\\
+ x_3(n+1)&=u_1(n).
+ \end{aligned}
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明系统在两步内完全能控。
+  \item 若 $u_2(n)\equiv0$，证明系统在三步内完全能控。
+  \item 若 $u_1(n)\equiv0$，证明系统并非完全能控。
+ \end{enumerate}
+ \item 对 \eqref{e:10.1.3}，证明若 $A$ 非奇异，则完全能控与能控到原点等价。
+ \item 证明 $U=WW^\mathsf T$ 正定，当且仅当能控矩阵 $W$ 的秩为 $k$。
+ \item 记 $r=\operatorname{rank}B$。证明若 $[B,AB,\ldots,A^{k-r}B]$ 有秩 $k$，则 \eqref{e:10.1.3} 完全能控。
+ \item 设 $\phi(\lambda)=\lambda^d+a_1\lambda^{d-1}+\cdots+a_d$ 是使 $\phi(A)=0$ 的次数最低的首一多项式，称为 $A$ 的最小多项式，因此 $d\le k$。记 $r=\operatorname{rank}B$、$q=\min(d-1,k-r)$。证明 $(A,B)$ 完全能控当且仅当 $\operatorname{rank}[B,AB,\ldots,A^qB]=k$。原书的上标 $d-r$ 对一般多输入系统不适用。
+ \item 给定 $k\times k$ 矩阵 $A$ 和 $k\times m$ 矩阵 $B$，证明下列结论。
+ \begin{enumerate}[label=(\roman*)]
+  \item 若 $(A,B)$ 完全能控，则任取 $m\times k$ 矩阵 $C$，$(A+BC,B)$ 完全能控。
+  \item 若某个 $C_0$ 使 $(A+BC_0,B)$ 完全能控，则任取同样大小的 $C$，$(A+BC,B)$ 完全能控。
+ \end{enumerate}
+ \item 设 $A$ 有 $k$ 个线性无关的特征向量 $\xi_i$，令 $P=[\xi_1,\ldots,\xi_k]$。证明 $(A,B)$ 完全能控，当且仅当按每个不同特征值分组后，$P^{-1}B$ 的各行组均有满行秩。特征值两两不同时，该条件简化为 $P^{-1}B$ 没有全零行。
+ \item 设 $P^{-1}AP=J$ 为 Jordan 标准形（采用上超对角线为 1 的约定）。证明 $(A,B)$ 完全能控，当且仅当对每个特征值，将与该特征值的各 Jordan 块末行对应的 $P^{-1}B$ 的行合在一起，所得矩阵有满行秩。单输入时同一特征值只能有一个 Jordan 块，且对应分量须非零。
+ \item 设单输入系统 $x(n+1)=Ax(n)+bu(n)$ 完全能控，$W$ 为其能控矩阵。用 $x(n)=Wz(n)$ 将系统化成 $z(n+1)=\widetilde A z(n)+\widetilde b u(n)$，证明所得矩阵和向量由 \eqref{e:10.2.17} 给出。
+ \item 对 $A=\bigl(\begin{smallmatrix}1&0.6\\0&0.4\end{smallmatrix}\bigr)$、
+ $B=(0.4,0.6)^\mathsf T$，令 $R(N)$ 为从原点出发、在 $|u(j)|\le1$（$0\le j<N$）的约束下恰好 $N$ 步可到达的状态集。
+ \begin{enumerate}[label=(\alph*)]
+  \item 求 $R(1)$ 并作图。
+  \item 求 $R(2)$ 并作图。
+ \end{enumerate}
+\end{enumerate}

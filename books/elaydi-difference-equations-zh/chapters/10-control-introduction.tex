@@ -1,0 +1,121 @@
+% 原书印页 429–432，上传 PDF 第 442–445 页，至 §10.2 之前。
+\chapter{控制理论}
+\section{引言}
+
+控制理论已成为工程师、数学家和其他领域研究者的重要工具。控制问题的例子包括使飞行器登陆月球、调节国民经济、制造机器人及遏制流行病传播。文献 [6]、[75]、[96] 讨论连续控制理论，本章介绍离散控制理论。
+
+可用齐次差分系统表示待控制的物理系统：
+\begin{equation*}\tag{10.1.1}\label{e:10.1.1}
+ x(n+1)=Ax(n),
+\end{equation*}
+其中 $A$ 是 $k\times k$ 矩阵。第 3、4 章已详细研究了这类方程，在此称之为无控系统。为了使系统按预定方式运行，可引入强迫项 $u(n)$，称为控制，得到非齐次受控系统
+\begin{equation*}\tag{10.1.2}\label{e:10.1.2}
+ x(n+1)=Ax(n)+u(n).
+\end{equation*}
+在 \eqref{e:10.1.2} 中，控制量可直接作用于每个状态分量 $x_1(n),\ldots,x_k(n)$。许多应用不具备这一条件。例如，遏制流行病时难以直接改变每个状态变量。又如，经济学家希望利用税率、货币供应量和银行贷款利率来调节通胀，几个控制量只能通过特定渠道影响经济状态。因而可采用模型
+\begin{equation*}\tag{10.1.3}\label{e:10.1.3}
+ x(n+1)=Ax(n)+Bu(n),
+\end{equation*}
+其中 $B$ 是 $k\times m$ 的输入矩阵，$u(n)$ 是 $m$ 维列向量，其分量 $u_1(n),\ldots,u_m(n)$ 是 $m$ 个控制变量，这里通常取 $m\le k$。
+
+工程中常以框图表示系统。图~\ref{fig:e-10-1} 和图~\ref{fig:e-10-2} 给出无控与受控系统。在双边 $Z$ 变换下，一个单位的延迟对应乘以 $z^{-1}$。使用单边 $Z$ 变换时，若将初始状态单独计入，也可用该符号表示延迟环节，如图~\ref{fig:e-10-3}。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=12mm,minimum height=6mm}]
+  \node[block] (delay) at (0,0) {$z^{-1}$};
+  \node[block] (a) at (0,-1.05) {$A$};
+  \draw[->] (a.west) -| (-2.25,0) -- node[above] {$x(n+1)$} (delay.west);
+  \draw[->] (delay.east) -- node[above] {$x(n)$} (2.25,0) |- (a.east);
+ \end{tikzpicture}
+ \caption{无控系统。}
+ \label{fig:e-10-1}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=11mm,minimum height=6mm}]
+  \node[block] (b) at (-2.65,0) {$B$};
+  \node[draw,circle,inner sep=1.4pt] (sum) at (-1.5,0) {$+$};
+  \node[block] (delay) at (0.9,0) {$z^{-1}$};
+  \node[block] (a) at (0.9,-1.07) {$A$};
+  \draw[->] (-4.2,0) -- node[above] {$u(n)$} (b.west);
+  \draw[->] (b.east) -- (sum.west);
+  \draw[->] (sum.east) -- node[above] {$x(n+1)$} (delay.west);
+  \draw[->] (delay.east) -- node[above] {$x(n)$} (3.2,0) |- (a.east);
+  \draw[->] (a.west) -| (sum.south);
+ \end{tikzpicture}
+ \caption{受控系统。}
+ \label{fig:e-10-2}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \node[draw,minimum width=12mm,minimum height=7mm] (delay) at (0,0) {$z^{-1}$};
+  \draw[->] (-2.6,0) -- node[above] {$x(n+1)$}
+   node[below] {$z\widetilde x(z)$} (delay.west);
+  \draw[->] (delay.east) -- node[above] {$x(n)$}
+   node[below] {$\widetilde x(z)$} (2.6,0);
+ \end{tikzpicture}
+ \caption{双边 $Z$ 变换下的单位延迟。}
+ \label{fig:e-10-3}
+\end{figure}
+
+\subsection{连续系统的离散等价模型}
+
+离散控制方法的一个主要用途是控制由微分方程描述的连续系统。因为许多物理系统以微分方程建模，而数字计算机用序列执行控制律，所以常先求待控制系统的等价差分模型。图~\ref{fig:e-10-4} 表示一种常用的接口。令 $\Sigma_c$ 的状态为 $x(t)$、输入为 $u(t)$，满足
+\begin{equation*}\tag{10.1.4}\label{e:10.1.4}
+ \dot x(t)=\widehat A x(t)+\widehat B u(t).
+\end{equation*}
+以下按常系数情形推导。原书在此式将 $\widehat A$ 写成 $\widehat A(t)$，但后续矩阵指数公式只对常系数按原形式成立。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=11mm,minimum height=8mm}]
+  \node[block] (hold) at (-3.1,0) {$H_T$};
+  \node[block,align=center] (plant) at (0,0) {连续系统 $\Sigma_c$};
+  \node[block] (sample) at (3.1,0) {$S_T$};
+  \draw[->] (-5,0) -- node[above] {$u(k)$} (hold.west);
+  \draw[->] (hold.east) -- node[above] {$u(t)$} (plant.west);
+  \draw[->] (plant.east) -- node[above] {$x(t)$} (sample.west);
+  \draw[->] (sample.east) -- node[above] {$x(k)$} (5,0);
+  \draw[dashed] (-3.93,-.67) rectangle (3.93,.99);
+  \node[below] at (0,-.68) {离散系统 $\Sigma_d$};
+ \end{tikzpicture}
+ \caption{带理想采样器和零阶保持器的连续系统。}
+ \label{fig:e-10-4}
+\end{figure}
+
+理想采样器 $S_T$ 以周期 $T>0$ 从 $x(t)$ 取样：
+\begin{equation*}\tag{10.1.5}\label{e:10.1.5}
+ x(k)=x(kT).
+\end{equation*}
+零阶保持器 $H_T$ 将离散输入保持成分段常值信号：
+\begin{equation*}\tag{10.1.6}\label{e:10.1.6}
+ u(t)=u(k),\qquad kT\le t<(k+1)T.
+\end{equation*}
+从 $x(kT)$ 出发的常数变易公式为
+\begin{equation*}\tag{10.1.7}\label{e:10.1.7}
+ x(t)=e^{\widehat A(t-kT)}x(kT)
+ +\int_{kT}^t e^{\widehat A(t-\tau)}\widehat B u(\tau)\,\mathrm d\tau .
+\end{equation*}
+在 $t=(k+1)T$ 处取状态并利用保持假设，得虚线框所示的离散系统
+\begin{equation*}\tag{10.1.8}\label{e:10.1.8}
+ x(k+1)=Ax(k)+Bu(k),
+\end{equation*}
+其中
+\begin{equation*}\tag{10.1.9}\label{e:10.1.9}
+ A=e^{\widehat A T},\qquad
+ B=\int_0^T e^{\widehat A s}\widehat B\,\mathrm ds .
+\end{equation*}
+\textit{译注。}将 $t=kT$ 代入 \eqref{e:10.1.7} 可核对初值项的指数。原书把 \eqref{e:10.1.9} 的积分写成 $T e^{\widehat A T}\widehat B$，这是取右端点的矩形近似，一般与零阶保持的精确输入矩阵不同。
+
+\paragraph{例 10.1（直流电动机）}
+以电枢电流 $u$ 控制的直流电动机可用
+\[
+ \dot x(t)=-\frac{x(t)}{\tau}+\frac K{\tau}u(t)
+\]
+建模，其中 $x$ 为角速度，$K,\tau$ 为常数，$\tau>0$。由 \eqref{e:10.1.8}–\eqref{e:10.1.9}，其等价离散模型为 $x(k+1)=Ax(k)+Bu(k)$，其中
+\[
+ A=e^{-T/\tau},\qquad B=K(1-e^{-T/\tau}).
+\]
+\FloatBarrier

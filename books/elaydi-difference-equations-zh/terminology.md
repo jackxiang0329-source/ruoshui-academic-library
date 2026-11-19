@@ -147,3 +147,11 @@
 | weight function | 权函数 |
 | three-term recurrence | 三项递推 |
 | ultraspherical polynomial | 超球面多项式 |
+| associated polynomials | 伴随多项式 |
+| Nevai class | Nevai 类 |
+| regularized hypergeometric function | 正则化超几何函数 |
+| zero-order hold | 零阶保持 |
+| ideal sampler | 理想采样器 |
+| controllability matrix | 能控矩阵 |
+| controllability to the origin | 能控到原点 |
+| controllable canonical form | 能控标准形 |
