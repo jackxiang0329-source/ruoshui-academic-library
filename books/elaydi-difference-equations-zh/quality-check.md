@@ -132,3 +132,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-08/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `27365ff9c99fe339450eca25e2fe119a8ba5244a9b0434cc4c98a8eef376b2ec`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-08) 指向编译所用源码提交 `fa8d1daf7559b6e3e866040e27293b9d28ae85b2`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44463230687) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
+
+## 第九批译稿校核
+
+- 对照原印第 159–176 页，核查 §3.5、第 4 章导言与 §4.1，含 26 个编号公式、21 道习题、图 3.2–3.5、图 4.1 及表 4.1。
+- 核算例 3.37 的转移矩阵、平稳分布及例 3.38 的吸收概率。列随机约定下用列和确定两国贸易模型的稳定性，并补明条件。
+- 重算例 3.40 的三对角矩阵特征值与稳定参数范围，订正逆矩阵末行首项，核验稳态温度为 12.5、15、17.5 摄氏度。对习题 3.5 第 13 题保留任意初始内点温度。
+- 核对上传 PDF 的实际页序，订正进度表中第 2 章起的页序。用 ElegantBook 4.7 和 XeLaTeX 编译为 91 页 A4 PDF，检查新增页的图表、公式和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第九批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-09/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `5551ed8cebc53bb6b38cee779871dbb45f075667396250712b2261d365123b72`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-09) 指向编译所用源码提交 `8cd164406a38bf4aa51145bbf8fbe35032eb0174`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44525932116) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。

@@ -133,3 +133,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-08/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `8b9b42a7f4907507b32e2114c96ff48dc0e5991868d28246bd510b15d0492708`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-08) 指向编译所用源码提交 `fa8d1daf7559b6e3e866040e27293b9d28ae85b2`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44463230687) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
+
+## 第九批译稿校核
+
+- 对照原印第 146–165、167–169 页，核查 §§4.7–4.8、§5.1、定理 4.10–4.18、习题 4.11–4.18、10 个例题和表 4.1。
+- 以正负指标移位核对单边变换的初值项。用交错序列说明原印终值定理的条件不足，改用差分绝对可和的条件；最小递推阶数由约分后的 F(z)/z 的分母判定。订正表 4.1 第一行和习题 4.15 的指数。
+- 对例 E、F 的部分分式和例 4.8.2、4.8.4 的联立方程做符号代入，订正例 4.8.2 中 v_k 的常数项并补录例 4.8.4 的共振情形。核对第 5 章两个移位算子及原书的带撇号公式。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 116 页 A4 PDF，检查新增页的公式、交叉引用和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第九批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-09/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `8723c963195c0933b11804cf8f275f1f6f5fffae29940afc57c719a2d87bf774`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-09) 指向编译所用源码提交 `8cd164406a38bf4aa51145bbf8fbe35032eb0174`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44525932116) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
