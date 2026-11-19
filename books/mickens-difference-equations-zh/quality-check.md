@@ -39,3 +39,9 @@
 - 印页 21 式 (1.159) 的首下标按式 (1.158) 改为 \(-m\)。印页 23 式 (1.175) 的 \(a-bk\) 改为 \(a+bk\)，使被减项等于原序列在 \(k\) 处的值。
 - 印页 22 式 (1.167) 中，\(k^4\) 展开式的 \(k^{(3)},k^{(2)}\) 系数应为 \(6,7\)，\(k^5\) 展开式的 \(k^{(4)},k^{(2)}\) 系数应为 \(10,15\)。相应更正例 1.7.3 的两处计算，式 (1.201) 经重新展开为 \(k^{(5)}+6k^{(4)}+3k^{(3)}-8k^{(2)}-k^{(1)}+10\)。同时删去式 (1.200) 误印的额外因子 \(k\)。
 - 印页 26–27 式 (1.206) 的末下标改为 \(i\)，式 (1.208) 的求和下标改为 \(i\)。两处均可由比较同次幂系数直接核验。
+
+### 第二批 PDF
+
+- [累积译稿（24 页）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-02/mickens-difference-equations-zh.pdf)。
+- 对应源码提交 `bfc0329e15d181f7223fccdfc0f9de38d46fd68a`。远端附件已核对摘要 `sha256:af61bf79d6a093390016d71c182fc4bae6fd3d371bac506313796c868b7b2e4a`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44448534644) 的发现步骤失败，编译步骤跳过。经独立复编的 PDF 已上传至私有预发布。

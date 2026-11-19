@@ -38,3 +38,9 @@
 - 图 1.4 的原图注误把比较的中心写成 \(x(n)\)，按图和定义改为 \(x^*\)。图 1.5 的图注按不稳定定义表明每个足够小邻域中存在反例初值。
 - 例 1.9 的指数增长需要正初值，且 \(\mu=1\) 时列出的两个代数平衡值重合。习题 10(b) 补出 \(p_0\ne p^*\)，以排除常值解。
 - 习题 12 原印同时给 \(k>0\) 与 \(0\le k\)。按定义 1.6，端点 \(0,1\) 均已是不动点；小题 (ii) 的二进有理数应位于 \((0,1)\)。
+
+### 第二批 PDF
+
+- [累积译稿（20 页）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-02/elaydi-difference-equations-zh.pdf)。
+- 对应源码提交 `bfc0329e15d181f7223fccdfc0f9de38d46fd68a`。远端附件已核对摘要 `sha256:8acdf053ebed7491d532ae01f179ade3a5d28c2fa40ecd5ff9c560514dd605e6`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44448534644) 的发现步骤失败，编译步骤跳过。经独立复编的 PDF 已上传至私有预发布。

@@ -2,7 +2,7 @@
 
 Saber Elaydi 著，*An Introduction to Difference Equations*，Springer，2005 年，ISBN 0-387-23059-9。
 
-[首批译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/elaydi-difference-equations-zh.pdf) · [翻译主稿](main.tex) · [翻译进度](progress.md) · [校核记录](quality-check.md) · [术语表](terminology.md)
+[第二批累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-02/elaydi-difference-equations-zh.pdf) · [首批译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/elaydi-difference-equations-zh.pdf) · [翻译主稿](main.tex) · [翻译进度](progress.md) · [校核记录](quality-check.md) · [术语表](terminology.md)
 
 使用 TeX Live 的 XeLaTeX 编译。安装中文字体 Noto CJK 或 TeX Live Fandol，并在本目录运行：
 

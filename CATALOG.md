@@ -279,10 +279,10 @@
 
 **翻译进度：** 第三版译至 §1.3，含三版前言、符号表及两组习题共 30 题。
 
-**质检说明：** 第二批已完成原文、公式、术语与排版校核。首批预发布及逐批审校记录可查。
+**质检说明：** 第二批已完成译文、数学公式、术语和排版校核，已复编并核验私有预发布 PDF。
 
 **源文件：** [本书工程](books/elaydi-difference-equations-zh/) · [进度台账](books/elaydi-difference-equations-zh/progress.md) · [质检记录](books/elaydi-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/elaydi-difference-equations-zh.pdf)
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-02/elaydi-difference-equations-zh.pdf)
 **说明：** 第三版，Springer。正文从原印第 20 页 §1.4 续译。
 
 ### 17. 《差分方程：理论、应用与进阶专题》
@@ -295,10 +295,10 @@
 
 **翻译进度：** 第三版译至 §1.7，含献辞、前言、24 个分节例题及式 (1.1)–(1.213)。
 
-**质检说明：** 第二批已完成原文、公式、术语与排版校核。首批预发布及逐批审校记录可查。
+**质检说明：** 第二批已完成译文、数学公式、术语和排版校核，已复编并核验私有预发布 PDF。
 
 **源文件：** [本书工程](books/mickens-difference-equations-zh/) · [进度台账](books/mickens-difference-equations-zh/progress.md) · [质检记录](books/mickens-difference-equations-zh/quality-check.md)
-**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-01/mickens-difference-equations-zh.pdf)
+**PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-02/mickens-difference-equations-zh.pdf)
 **说明：** 第三版，CRC Press。正文从原印第 27 页 §1.8 续译。
 
 ## 三、后续新增图书的维护方法
