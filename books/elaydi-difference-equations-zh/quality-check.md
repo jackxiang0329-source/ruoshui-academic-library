@@ -172,3 +172,17 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-11/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `c6991f243515ab1aef98158c57f06690649b785498b8e0cdda832256eee25b51`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-11) 指向编译所用源码提交 `7f95f3ec46670447a3801dd001764a2b74577e1f`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44536566741) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。
+
+## 第十二批译稿校核
+
+- 对照原印第 219–243 页，核对 62 个编号公式、13 道习题、两个开放问题及图 4.27–4.33。图 4.31 按两个单位圆不等式绘出。
+- 区分逐时刻可微与一致小量，补回离散 Gronwall 估计和定理 4.33 的前因子 M，补充首次离开球的论证。定理 4.38(ii) 使用膨胀子空间及锥不变性，消除对 Lyapunov 方程可解性的依赖。
+- 精确复核例 4.39 和 Nicholson–Bailey 模型的 Jacobian、两年龄组模型的二次型变差及经济周期模型的缩放和线性稳定区域。
+- 由 LPA 模型复合三次核对同步平面映射，据正平衡点的 Jacobian 给出近分岔的两种严格条件，并区分完全同步轨道的吸引性与坐标平面内的横向稳定性。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 122 页 A4 PDF。逐页查看新增部分，并检查公式、图号及交叉引用。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十二批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-12/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `4a9139f03aad9e86662249638a0f78b0ac7b4254e31e7900685592b88fd40beb`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-12) 指向编译所用源码提交 `0ed6aa7ff2ed873953282e7c92cf29335c370396`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44543420043) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。

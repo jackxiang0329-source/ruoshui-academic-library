@@ -172,3 +172,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-11/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `96b8732ab3aaff8f6a09495c3b72c7f65ed0964f263e49b2e19f474bdeac9434`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-11) 指向编译所用源码提交 `7f95f3ec46670447a3801dd001764a2b74577e1f`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44536566741) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。
+
+## 第十二批译稿校核
+
+- 对照原印第 196–212 页，核对 (6.13)–(6.146)，其中 (6.85) 和 (6.86) 各有两个子式。核对 15 个例题、第 6 章 21 道习题及注释。
+- 用精确回代检验 Riccati 线性化与二根公式，订正式 (6.37) 分母，列出重根、降阶和原分式分母为零时的适用条件。Clairaut 例题补明逐步分支的解。
+- 补明非线性代换的值域、平方根符号与各步选支条件，订正式 (6.105) 的正弦项。偏差分 Riccati 型方程组用齐次坐标幂与逐步归一化比较，核对格线解和退化情形。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 147 页 A4 PDF。逐页查看新增部分，并检查公式、图号及交叉引用。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十二批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-12/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `c30bcff0393db1f29d0e251dc67607c7a217d205c026ea93dd412c39f34e4e29`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-12) 指向编译所用源码提交 `0ed6aa7ff2ed873953282e7c92cf29335c370396`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44543420043) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。
