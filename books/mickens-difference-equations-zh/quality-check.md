@@ -60,3 +60,9 @@
 - 定理 1.5 原假设不足以保证级数变换收敛。译校注给出 \(a_k=(-1)^k,\ x=1/2\) 的反例及绝对换序的充分条件。
 - 表 1.2 第 5 项补出下端点，因为负阶时该项可以非零。第 9 项把误印的两个余弦改为两个正弦。表 1.1 的分母条件以及第 1.20 题的收敛范围已补明。
 - 第 1.1 题补出交圆的一般位置条件，第 1.11 题说明 Taylor 展开的适用性，第 1.16(b) 的求和下标由 \(1\) 改为 \(i\)。
+
+### 第三批 PDF
+
+- [累积译稿（35 页）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-03/mickens-difference-equations-zh.pdf)。
+- 对应源码提交 `e0e7c6c88593b0297aa4a7a142adedc209dc21f2`。远端附件已核对摘要 `sha256:1450a51af1983c8e4d06907382546c7a3202ffa3826dd1960d89855cc7692b7f`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44450936614) 的发现步骤失败，编译步骤跳过。经独立复编的 PDF 已上传至私有预发布。

@@ -58,3 +58,9 @@
 - 式 (1.4.3) 明确以时间节点 \(t_0+nh\) 代入自治或非自治方程，随后关于平衡点保留于自治情形。例 1.12 中，平衡点及趋近结论补出相应参数和初值范围。超过混沌起始阈值时仍有周期窗口。图 1.24 左侧初值按横轴和迭代方向标成 \(-2.9\)。
 - 定理 1.13 的稳定性证明令 \(\delta\) 同时不超过 \(J\) 的半径，使归纳收缩成立。第（ii）部分的题号应为 §1.5 第 10 题。定理 1.15、1.16 明确采用邻域内的三阶连续可微性。
 - §1.5 第 9 题的二重根须作连续延拓，第 11 题的第二个式号应为 (1.5.4)。第 15 题按邻域定义说明单侧初值和对所有迭代步的要求。
+
+### 第三批 PDF
+
+- [累积译稿（27 页）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-03/elaydi-difference-equations-zh.pdf)。
+- 对应源码提交 `e0e7c6c88593b0297aa4a7a142adedc209dc21f2`。远端附件已核对摘要 `sha256:cd83254490c775a3491b0f3867b2931d5076aa5c4d6848f203af9a1be7f551ec`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44450936614) 的发现步骤失败，编译步骤跳过。经独立复编的 PDF 已上传至私有预发布。
