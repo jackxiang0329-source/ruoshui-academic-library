@@ -1,0 +1,204 @@
+% 原书第 245–251 页，上传 PDF 第 261–267 页。
+\chapter{高阶标量差分方程}
+
+第 4 章考察了线性和非线性差分系统的定性行为。本章转向高阶标量差分方程。虽然标量差分方程可以改写成一阶系统，直接处理标量方程往往更方便。反过来，一般的差分系统未必能化成一条标量方程，故标量方程的结论不一定能推广到系统。这一区别贯穿全章。
+
+§5.1 给出 $k$ 阶标量差分方程零解稳定性的显式充要条件，所用工具包括 Schur--Cohn 判据及 Levin、May、Kuruklis、Dannan 和 Elaydi 提出的方法。§5.2 借助估计矩阵特征值位置的 Gershgorin 定理，给出易于计算的渐近稳定充分条件。前两版用复分析中的 Rouché 定理得到这些结论；本版的证明不要求复分析背景，并更直接地显示特征根的位置。§5.3 用线性化处理非线性方程。§5.4 汇集非线性标量方程的全局稳定性结果，讨论这些结论能否推广到系统。§5.5 讨论幼虫不取食卵的拟谷盗 LPA 模型及一个蚊虫种群模型。
+
+\section{线性标量方程}
+
+考察 $k$ 阶差分方程
+\begin{equation*}\tag{5.1.1}\label{e:5.1.1}
+ x(n+k)+p_1x(n+k-1)+\cdots+p_kx(n)=0 ,
+\end{equation*}
+其中 $p_i$ 均为实数。其特征多项式为
+\begin{equation*}\tag{5.1.2}\label{e:5.1.2}
+ p(\lambda)=\lambda^k+p_1\lambda^{k-1}+\cdots+p_k .
+\end{equation*}
+由推论 2.24，零解渐近稳定当且仅当所有特征根满足 $|\lambda|<1$。零解稳定当且仅当所有根满足 $|\lambda|\le1$，且单位圆上的根均为单根。特别是，若单位圆上有重根，则零解不稳定。
+
+Schur--Cohn 判据给出多项式的所有根位于开单位圆盘内的充要条件。它也适用于系统
+\begin{equation*}\tag{5.1.3}\label{e:5.1.3}
+ x(n+1)=Ax(n),
+\end{equation*}
+此时以 $A$ 的特征多项式作为 $p$，判断系统的零解是否渐近稳定。
+
+先介绍判据所用的矩阵。给定方阵 $B=(b_{ij})$，依次同时删去首行、末行及首列、末列所得的各阶非空矩阵，连同 $B$ 自身，称为它的内核矩阵。例如，$3$ 阶矩阵内侧是 $(b_{22})$，$4$ 阶矩阵内侧是指标为 $2,3$ 的主子矩阵；$5$ 阶矩阵依次取指标 $2,3,4$ 和指标 $3$。若每个内核矩阵的行列式都为正，称 $B$ 内核行列式全正。
+
+\paragraph{定理 5.1（Schur--Cohn 判据，[74]）}
+\eqref{e:5.1.2} 的所有根位于开单位圆盘内，当且仅当下列条件同时成立。
+\begin{enumerate}[label=(\roman*)]
+ \item $p(1)>0$。
+ \item $(-1)^kp(-1)>0$。
+ \item 两个 $(k-1)$ 阶矩阵 $B_{k-1}^{\pm}=L\pm H$ 的内核行列式均全正，其中
+ \[
+ L_{ij}=\begin{cases}p_{i-j},&i\ge j,\\0,&i<j,\end{cases}
+ \qquad
+ H_{ij}=\begin{cases}p_{2k-i-j},&i+j\ge k,\\0,&i+j<k,\end{cases}
+ \quad p_0=1 .
+ \]
+\end{enumerate}
+
+低阶情形可以写成简单的系数不等式。对二阶方程
+\begin{equation*}\tag{5.1.4}\label{e:5.1.4}
+ x(n+2)+p_1x(n+1)+p_2x(n)=0 ,
+\end{equation*}
+特征多项式为
+\begin{equation*}\tag{5.1.5}\label{e:5.1.5}
+ p(\lambda)=\lambda^2+p_1\lambda+p_2 .
+\end{equation*}
+相应条件是
+\begin{equation*}\tag{5.1.6}\label{e:5.1.6}
+ p(1)=1+p_1+p_2>0,
+\end{equation*}
+\begin{equation*}\tag{5.1.7}\label{e:5.1.7}
+ p(-1)=1-p_1+p_2>0,
+\end{equation*}
+\begin{equation*}\tag{5.1.8}\label{e:5.1.8}
+ B_1^\pm=1\pm p_2>0.
+\end{equation*}
+前两式合为 $1+p_2>|p_1|$，所以第三式只再要求 $p_2<1$。因此零解渐近稳定当且仅当
+\begin{equation*}\tag{5.1.9}\label{e:5.1.9}
+ |p_1|<1+p_2<2.
+\end{equation*}
+
+对三阶方程
+\begin{equation*}\tag{5.1.10}\label{e:5.1.10}
+ x(n+3)+p_1x(n+2)+p_2x(n+1)+p_3x(n)=0,
+\end{equation*}
+特征方程为
+\begin{equation*}\tag{5.1.11}\label{e:5.1.11}
+ \lambda^3+p_1\lambda^2+p_2\lambda+p_3=0 .
+\end{equation*}
+首先要求
+\begin{equation*}\tag{5.1.12}\label{e:5.1.12}
+ 1+p_1+p_2+p_3>0,
+\end{equation*}
+\begin{equation*}\tag{5.1.13}\label{e:5.1.13}
+ 1-p_1+p_2-p_3>0.
+\end{equation*}
+又 $\det B_2^+=\det\begin{pmatrix}1&p_3\\p_1+p_3&1+p_2\end{pmatrix}>0$，所以
+\begin{equation*}\tag{5.1.14}\label{e:5.1.14}
+ 1+p_2-p_1p_3-p_3^2>0.
+\end{equation*}
+另一方面，
+\begin{equation*}\tag{5.1.15}\label{e:5.1.15}
+ \det B_2^-=\det\begin{pmatrix}1&-p_3\\p_1-p_3&1-p_2\end{pmatrix}>0,
+\end{equation*}
+也就是
+\begin{equation*}\tag{5.1.16}\label{e:5.1.16}
+ 1-p_2+p_1p_3-p_3^2>0.
+\end{equation*}
+合并即得三阶方程零解渐近稳定的充要条件
+\begin{equation*}\tag{5.1.17}\label{e:5.1.17}
+ |p_1+p_3|<1+p_2,\qquad |p_2-p_1p_3|<1-p_3^2.
+\end{equation*}
+
+方程阶数增高时，计算内核行列式所需的工作也增多。Levin 和 May 用另一种方法处理了特殊的时滞方程
+\begin{equation*}\tag{5.1.18}\label{e:5.1.18}
+ x(n+1)-x(n)+q x(n-k)=0 ,
+\end{equation*}
+或等价地
+\begin{equation*}\tag{5.1.19}\label{e:5.1.19}
+ x(n+k+1)-x(n+k)+q x(n)=0 .
+\end{equation*}
+\paragraph{定理 5.2（Levin--May，[90]）}
+对整数 $k\ge1$，\eqref{e:5.1.18} 的零解渐近稳定，当且仅当
+\begin{equation*}\tag{5.1.20}\label{e:5.1.20}
+ 0<q<2\cos\frac{k\pi}{2k+1}.
+\end{equation*}
+附录 E 给出证明；下文也从 Kuruklis 的一般结果推出这一判据。
+
+考察
+\begin{equation*}\tag{5.1.21}\label{e:5.1.21}
+ x(n+1)-ax(n)+bx(n-k)=0,\qquad n\in\mathbb Z_+.
+\end{equation*}
+\paragraph{定理 5.3（Kuruklis，[86]）}
+设 $a>0$、$b\in\mathbb R$，$k$ 为正整数。零解渐近稳定当且仅当 $a<(k+1)/k$，且满足相应条件：
+\begin{enumerate}[label=(\roman*)]
+ \item $k$ 为奇数时，$a-1<b<\sqrt{a^2+1-2a\cos\phi}$；
+ \item $k$ 为偶数时，$|b-a|<1$ 且 $|b|<\sqrt{a^2+1-2a\cos\phi}$。
+\end{enumerate}
+这里 $\phi\in(0,\pi/(k+1))$ 满足 $\sin(k\phi)/\sin((k+1)\phi)=1/a$。若 $a=0$，直接由 $\lambda^{k+1}+b=0$ 得到 $|b|<1$。若 $a<0$，作 $x(n)=(-1)^n u(n)$，将参数 $(a,b)$ 变为 $(-a,(-1)^{k+1}b)$。图~\ref{fig:elaydi-5.1} 据此给出奇、偶阶时滞的示例。
+
+\input{figures/05-delay-domain.tex}
+
+\textbf{定理 5.2 的证明。} 令 $a=1$。$k$ 为奇数时，判据为
+\begin{equation*}\tag{5.1.22}\label{e:5.1.22}
+ 0<b<\sqrt{2-2\cos\phi},
+\end{equation*}
+而 $k$ 为偶数时，判据为
+\begin{equation*}\tag{5.1.23}\label{e:5.1.23}
+ |b-1|<1,\qquad |b|<\sqrt{2-2\cos\phi}.
+\end{equation*}
+两种情形中 $\phi$ 都满足
+\begin{equation*}\tag{5.1.24}\label{e:5.1.24}
+ \sin(k\phi)/\sin((k+1)\phi)=1 .
+\end{equation*}
+因为 $0<\phi<\pi/(k+1)$，故 $\sqrt{2-2\cos\phi}<2$。上述两种条件都归结为
+\begin{equation*}\tag{5.1.25}\label{e:5.1.25}
+ 0<b<\sqrt{2-2\cos\phi},
+\end{equation*}
+再写成
+\begin{equation*}\tag{5.1.26}\label{e:5.1.26}
+ 0<b<2\sin(\phi/2).
+\end{equation*}
+由 \eqref{e:5.1.24} 可得
+\begin{equation*}\tag{5.1.27}\label{e:5.1.27}
+ k\phi+(k+1)\phi=(2j+1)\pi,
+\end{equation*}
+或
+\begin{equation*}\tag{5.1.28}\label{e:5.1.28}
+ k\phi=(k+1)\phi+2j\pi,\qquad j\in\mathbb Z.
+\end{equation*}
+给定角度区间排除第二式，并迫使第一式中 $j=0$。因此 $\phi=\pi/(2k+1)$。原印的 $\pi/2$ 在此订正。由于 $\sin[\pi/(4k+2)]=\cos[k\pi/(2k+1)]$，以 $q$ 代 $b$ 即得定理 5.2。 \hfill$\square$
+
+Dannan [28] 研究了更一般的方程
+\begin{equation*}\tag{5.1.29}\label{e:5.1.29}
+ x(n+k)+a x(n)+b x(n-\ell)=0,\qquad n\in\mathbb Z_+,
+\end{equation*}
+其中 $k,\ell\ge1$。在下面三个判据中，$a=0$ 时都直接化为 $|b|<1$。
+
+\paragraph{定理 5.4}
+设 $k>1$、$\ell\ge1$ 是互素的奇整数。若 $a\ne0$，零解渐近稳定当且仅当 $|a|<1$ 且
+\begin{equation*}\tag{5.1.30}\label{e:5.1.30}
+ |a|-1<b<\min_{\theta\in S}\sqrt{1+a^2-2|a|\cos(k\theta)} ,
+\end{equation*}
+其中 $S$ 是下式在 $(0,\pi)$ 内分母非零的解集：
+\begin{equation*}\tag{5.1.31}\label{e:5.1.31}
+ \frac{1}{|a|}=\frac{\sin(\ell\theta)}{\sin((\ell+k)\theta)} .
+\end{equation*}
+
+\paragraph{定理 5.5}
+设 $\ell\ge1$ 为奇整数、$k$ 为偶整数，且 $k,\ell$ 互素。对 $a\ne0$，零解渐近稳定当且仅当满足下列对应条件：
+\begin{equation*}\tag{5.1.32}\label{e:5.1.32}
+ |b|<1-|a|,\qquad -1<a<0 ,
+\end{equation*}
+\begin{equation*}\tag{5.1.33}\label{e:5.1.33}
+ |b|<\min_{\theta\in S^*}\sqrt{1+a^2+2a\cos(k\theta)},\qquad 0<a<1 ,
+\end{equation*}
+其中 $S^*$ 是下式在 $(0,\pi)$ 内分母非零的解集：
+\begin{equation*}\tag{5.1.34}\label{e:5.1.34}
+ -\frac1a=\frac{\sin(\ell\theta)}{\sin((\ell+k)\theta)} .
+\end{equation*}
+
+\paragraph{定理 5.6}
+设 $\ell$ 为偶整数、$k>1$ 为奇整数，且 $k,\ell$ 互素。对 $a\ne0$，零解渐近稳定当且仅当满足相应条件：
+\begin{equation*}\tag{5.1.35}\label{e:5.1.35}
+ |a|-1<b<\min_{\theta\in S}\sqrt{1+a^2-2|a|\cos(k\theta)},\qquad -1<a<0 ,
+\end{equation*}
+\begin{equation*}\tag{5.1.36}\label{e:5.1.36}
+ a-1<-b<\min_{\theta\in S}\sqrt{1+a^2-2a\cos(k\theta)},\qquad 0<a<1 ,
+\end{equation*}
+其中 $S$ 与定理 5.4 中的定义相同。
+
+\paragraph{说明}
+若 $k,\ell$ 不互素，写成 $k=s\widetilde k$、$\ell=s\widetilde\ell$，其中 $\widetilde k,\widetilde\ell$ 互素。原方程的零解渐近稳定与下列约化方程的零解渐近稳定等价：
+\begin{equation*}\tag{5.1.37}\label{e:5.1.37}
+ x(n+\widetilde k)+a x(n)+b x(n-\widetilde\ell)=0 .
+\end{equation*}
+习题 5.1 与 5.2 的第 5 题要求证明这一点。
+
+\paragraph{例 5.7}
+考察 $x(n+25)+a x(n)+b x(n-15)=0$（$n\ge0$）。代入 $\lambda^n$ 得特征多项式 $\lambda^{40}+a\lambda^{15}+b$。令 $z=\lambda^5$，化为 $z^8+a z^3+b$。由于 $\widetilde k=5$、$\widetilde\ell=3$ 均为奇数，适用定理 5.4。原印把中间项指数写成 $25$，互换了两个约化指标，并误指了定理 5.5。因此判据中的余弦是 $\cos(5\theta)$，而 $S$ 由 $\sin(3\theta)/\sin(8\theta)=1/|a|$ 确定。
+取 $a=0.6$，数值求得取到最小值的角约为 $1.214752515$，故稳定区间为 $-0.4<b<0.431530640$（上端为近似值）。这也可用约化多项式的根核对。

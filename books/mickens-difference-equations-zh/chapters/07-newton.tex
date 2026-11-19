@@ -1,0 +1,175 @@
+% 原书第 228–234 页，上传 PDF 第 252–258 页。
+\subsection{Newton 法}
+
+设要计算连续函数在给定 $x$ 处的值
+\begin{equation}\label{m:7.113.eq}
+ y=f(x).
+\end{equation}
+例如 $f(x)=\sqrt{x}$ 或 $f(x)=1/x$。实际计算中，可以构造一条逐步逼近精确值的数列 $(y_k)$，使
+\begin{equation}\label{m:7.114.eq}
+ \lim_{k\to\infty}y_k=y .
+\end{equation}
+先把 \eqref{m:7.113.eq} 写成隐式关系
+\begin{equation}\label{m:7.115.eq}
+ F(x,y)=0 .
+\end{equation}
+同一函数值通常有许多种隐式表示，可据此构造不同的迭代方法。例如
+\begin{equation}\label{m:7.116.eq}
+ y=\sqrt{x},\qquad x>0,
+\end{equation}
+可以在正根附近由以下任一关系确定：
+\begin{equation}\label{m:7.117.eq}
+ \begin{aligned} F_1(x,y)&=y-\sqrt{x}=0,\\ F_2(x,y)&=y^2-x=0,\\ F_3(x,y)&=\frac{x}{y^2}-1=0.\end{aligned}
+\end{equation}
+设 $y_k$ 是第 $k$ 次近似。对第二个变量用中值定理，得到
+\begin{equation}\label{m:7.118.eq}
+ F(x,y_k)=F(x,y_k)-F(x,y)=(y_k-y)F_y(x,\bar y_k),
+\end{equation}
+其中 $\bar y_k$ 在 $y_k$ 与 $y$ 之间。若分母非零，则
+\begin{equation}\label{m:7.119.eq}
+ y=y_k-\frac{F(x,y_k)}{F_y(x,\bar y_k)},
+\end{equation}
+这里
+\begin{equation}\label{m:7.120.eq}
+ F_y(x,\bar y_k)=\frac{\partial F}{\partial y}(x,\bar y_k).
+\end{equation}
+由于 $\bar y_k$ 未知，以 $y_k$ 替换它，再用 $y_{k+1}$ 表示所得近似，得到
+\begin{equation}\label{m:7.121.eq}
+ y_{k+1}=y_k-\frac{F(x,y_k)}{F_y(x,y_k)}\equiv\Phi(x,y_k).
+\end{equation}
+这就是 Newton 法。它最初用于计算方程 $f(x)=0$ 的根。
+
+对于 \eqref{m:7.113.eq}，有四个问题：怎样构造合适的迭代函数 $\Phi$？迭代是否收敛至 $y$？若收敛，速度如何？怎样选初值 $y_0$？同一个 $f$ 的不同隐式表示，有时能给出收敛速度不同的迭代。
+
+先给出收敛速度的定义。若在 $y$ 的邻域内，生成的误差满足
+\begin{equation}\label{m:7.122.eq}
+ |y_{k+1}-y|\le C|y_k-y|^p ,
+\end{equation}
+其中 $p\ge1$，且 $p=1$ 时取 $C<1$，则称迭代至少有 $p$ 阶局部收敛速度。要用此估计保证收敛，可以要求它对邻域内每一次迭代统一成立。对 $p>1$ 再缩小邻域，使 $C|y_k-y|^{p-1}<1$。此时从该邻域出发，误差逐步减小且趋于零。
+
+设 $\Phi(x,y)=y$，$\Phi$ 可作相应阶数的 Taylor 展开，并且
+\begin{equation}\label{m:7.123.eq}
+ \Phi^{(r)}(x,y)=\frac{\partial^r\Phi}{\partial y^r}(x,y)=0\quad(1\le r<p),\qquad \Phi^{(p)}(x,y)\ne0 .
+\end{equation}
+则
+\begin{equation}\label{m:7.124.eq}
+ y_{k+1}=\Phi(x,y)+\frac{\Phi^{(p)}(x,y)}{p!}(y_k-y)^p+O(|y_k-y|^{p+1}),
+\end{equation}
+对收敛而尚未恰好达到 $y$ 的数列有
+\begin{equation}\label{m:7.125.eq}
+ \lim_{k\to\infty}\frac{y_{k+1}-y}{(y_k-y)^p}=\frac{\Phi^{(p)}(x,y)}{p!}.
+\end{equation}
+当 $p\ge2$ 时，由局部误差界可得收敛；$p=1$ 的线性收敛要求
+\begin{equation}\label{m:7.126.eq}
+ |\Phi^{(1)}(x,y)|<1 .
+\end{equation}
+参见 §2.8。对 Newton 迭代，若 $F(x,y)=0$ 且 $F_y(x,y)\ne0$，直接求导可得
+\begin{equation}\label{m:7.127.eq}
+ \Phi(x,y)=y,\qquad \Phi_y(x,y)=0,\qquad \Phi_{yy}(x,y)=\frac{F_{yy}(x,y)}{F_y(x,y)}.
+\end{equation}
+所以在通常的光滑性条件下，从足够近的初值出发，Newton 法至少二次收敛。若 $F_{yy}(x,y)=0$，收敛阶还可能提高。初值究竟可取自多大的范围，须结合具体迭代考察。
+
+作为应用，计算正数 $x$ 的 $m$ 次方根。取
+\begin{equation}\label{m:7.128.eq}
+ F(x,y)=y^m-x=0,\qquad x>0 ,
+\end{equation}
+其中 $m\ne0$ 且有关幂及导数有定义，便得到
+\begin{equation}\label{m:7.129.eq}
+ y_{k+1}=\frac{m-1}{m}y_k+\frac{x}{m y_k^{m-1}} .
+\end{equation}
+先取 $m=-1$ 计算倒数，迭代简化为
+\begin{equation}\label{m:7.130.eq}
+ y_{k+1}=y_k(2-xy_k).
+\end{equation}
+可用 §2.7 的几何法分析这个差分方程，参见图~\ref{fig:mickens-7.2}。
+
+\input{figures/07-reciprocal.tex}
+
+映射的不动点是 $0$ 和 $1/x$。前者不稳定，后者局部渐近稳定。吸引到 $1/x$ 的初值恰好满足
+\begin{equation}\label{m:7.131.eq}
+ 0<y_0<2/x ,
+\end{equation}
+即
+\begin{equation}\label{m:7.132.eq}
+ \lim_{k\to\infty}y_k=1/x\qquad(0<y_0<2/x).
+\end{equation}
+若还排除 $y_0=1/x$，则第一步后的迭代值严格递增：
+\begin{equation}\label{m:7.133.eq}
+ y_1<y_2<y_3<\cdots<1/x .
+\end{equation}
+$y_0=1/x$ 时整列恒定。若 $y_0=0$ 或 $2/x$，则轨道从第一步起恒为零；若 $y_0<0$ 或 $y_0>2/x$，则趋于负无穷。原印漏列了两个端点及不动初值这三种情形。
+
+也可由精确解得到这些结论。因为
+\begin{equation}\label{m:7.134.eq}
+ \frac1x-y_{k+1}=\frac1x-2y_k+xy_k^2=x(1/x-y_k)^2 ,
+\end{equation}
+令
+\begin{equation}\label{m:7.135.eq}
+ z_k=1/x-y_k ,
+\end{equation}
+得到
+\begin{equation}\label{m:7.136.eq}
+ z_{k+1}=xz_k^2 .
+\end{equation}
+用 §6.5 的方法解得
+\begin{equation}\label{m:7.137.eq}
+ z_k=\frac1x-y_k=\frac1x(1-xy_0)^{2^k}.
+\end{equation}
+因此 $y_k$ 收敛至 $1/x$ 当且仅当
+\begin{equation}\label{m:7.138.eq}
+ |1-xy_0|<1,
+\end{equation}
+亦即
+\begin{equation}\label{m:7.139.eq}
+ 0<xy_0<2.
+\end{equation}
+这正是几何分析得到的条件。
+
+可以利用二进制归一化选择初值。把 $x$ 写成
+\begin{equation}\label{m:7.140.eq}
+ x=2^j x_1,\qquad j\in\mathbb Z ,
+\end{equation}
+其中
+\begin{equation}\label{m:7.141.eq}
+ \tfrac12\le x_1<1.
+\end{equation}
+选
+\begin{equation}\label{m:7.142.eq}
+ y_0=2^{-j},
+\end{equation}
+则
+\begin{equation}\label{m:7.143.eq}
+ xy_0=(2^j x_1)2^{-j}=x_1,
+\end{equation}
+所以
+\begin{equation}\label{m:7.144.eq}
+ \tfrac12\le xy_0<1 .
+\end{equation}
+迭代必然收敛，而且由 \eqref{m:7.137.eq} 及 $1/x\le2y_0$ 得到
+\begin{equation}\label{m:7.145.eq}
+ 0\le \frac1x-y_k\le2y_0\left(\tfrac12\right)^{2^k}.
+\end{equation}
+这说明有效精度提高得很快。
+
+接着求正数 $x$ 的平方根。令 $m=2$，得到
+\begin{equation}\label{m:7.146.eq}
+ y_{k+1}=\tfrac12(y_k+x/y_k).
+\end{equation}
+图~\ref{fig:mickens-7.3} 示意这个映射。只要 $y_k\ne0$，$y_{k+1}$ 与 $y_k$ 同号。不动点为 $\sqrt{x}$ 与 $-\sqrt{x}$，二者都局部渐近稳定。
+
+\input{figures/07-square-root.tex}
+
+对 $y_0>0$，算术平均与几何平均的不等式给出 $y_1\ge\sqrt{x}$。在 $y_k\ge\sqrt{x}$ 时，有 $\sqrt{x}\le y_{k+1}\le y_k$，故序列从第一步起单调收敛至正不动点：
+\begin{equation}\label{m:7.147.eq}
+ \lim_{k\to\infty}y_k=+\sqrt{x},\qquad y_0>0.
+\end{equation}
+映射为奇函数，因此
+\begin{equation}\label{m:7.148.eq}
+ \lim_{k\to\infty}y_k=-\sqrt{x},\qquad y_0<0.
+\end{equation}
+初值 $0$ 使迭代式无定义。
+
+\paragraph{参考资料}
+关于中值定理，可参阅 A. E. Taylor 和 W. R. Mann 的 \textit{Advanced Calculus}（第 3 版，Wiley，New York，1982）。关于计算数学，可参阅 B. P. Demidovich 和 I. A. Maron 的 \textit{Computational Mathematics}（Mir，Moscow，1981），其第 3、4、13 章讨论 Newton 法及非线性方程组。求根所用的 Newton 法与其他迭代方法的理论见 J. Stoer 和 R. Bulirsch 的 \textit{Introduction to Numerical Analysis}（Springer-Verlag，New York，1980）。
+
+\FloatBarrier

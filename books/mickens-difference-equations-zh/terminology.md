@@ -76,3 +76,8 @@
 | Clairaut equation | Clairaut 方程 |
 | homogeneous coordinates | 齐次坐标 |
 | projective parameter | 射影参数 |
+| repeating decimal | 循环小数 |
+| Chebyshev polynomial | Chebyshev 多项式 |
+| Stirling series | Stirling 级数 |
+| order of convergence | 收敛阶 |
+| Newton's method | Newton 法 |

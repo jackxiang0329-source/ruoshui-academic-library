@@ -94,3 +94,7 @@
 | parasitoid | 拟寄生物 |
 | inherent net reproductive number | 内禀净繁殖数 |
 | fully synchronous orbit | 完全同步轨道 |
+| scalar difference equation | 标量差分方程 |
+| Schur–Cohn criterion | Schur–Cohn 判据 |
+| Gershgorin disk | Gershgorin 圆盘 |
+| simple characteristic root | 单特征根 |
