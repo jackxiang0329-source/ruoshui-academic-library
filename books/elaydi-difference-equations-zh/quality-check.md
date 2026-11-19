@@ -225,3 +225,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-15/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `9786f9caf9c30b516d8c76b7318f1635d44533dd4fd1a608c36068d9063fc517`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-15) 指向编译所用源码提交 `631c079a87ad1f027f1a85ebda4b5e4cfcc4d96e`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44566476677) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。两份发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十六批译稿校核
+
+- 对照原印第 299–311、313–319 页，核对 37 个编号公式、35 道编号习题、表 6.1 的 27 项变换对及图 6.7。以逐项求导查验表中的立方幂序列与降阶乘，以特征多项式核验正、负时滞指标下的临界值。
+- 定理 6.21 区分只假设绝对可和时的充分性与核在单位圆邻域内解析时的必要性。订正定理 6.24 的列和及求和指标，核对例 6.25 的分母 z−1 和定理 6.26 中的历史泛函差分。
+- 给出基本矩阵逐时刻可能奇异的反例，订正常数变易公式的右移因子为 z 的负一次幂，并用不交换的矩阵核逐步复核。习题 6.6 第 11 题的三分量强迫项与二维矩阵不相容，译稿注明保留前两项。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 158 页 A4 PDF。查看新增页面，核对公式、图表编号与交叉引用。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十六批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-16/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `09fc8b1901f67eafdce323fb0c707833187e72843a102480c40ccc82b04543fc`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-16) 指向编译所用源码提交 `bb29cd56e749c108356cd8f0a57e1378cb410df8`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44574809602) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

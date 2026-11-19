@@ -224,3 +224,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-15/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `35750965e529d7100434bd941e092b1cfc717f3691e3cc264b41605553b96ed4`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-15) 指向编译所用源码提交 `631c079a87ad1f027f1a85ebda4b5e4cfcc4d96e`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44566476677) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。两份发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十六批译稿校核
+
+- 对照原印第 265–288 页，核对 114 个编号公式、图 7.15–7.23 和两节共 24 条参考资料。重算衰减方程的中心差分轨道，图 7.17 采用正文的步长 0.1，并明确启动值恰消去发散模态的例外。
+- 图 7.19 从同一启动值重算双精度与 110 位十进制轨道。在步长 0.1 时，第 400 步的高精度值仍近于 1，双精度轨道已出现明显的交替偏差。关于混沌轨道的证明见 [Ushiki 的论文](https://doi.org/10.1016/0167-2789(82)90044-6)。
+- 核对非局部 Logistic 格式的闭式解与一致误差估计、式 (7.372) 的指数及迎风格式的网格平移。复核二级反应、溶解递推的不变区间，校验固定端温条件下热格式的正弦模态放大因子。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 191 页 A4 PDF。查看新增页面，核对公式、图表编号与交叉引用。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十六批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-16/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `548806a90c2bdc3815c4f0463730fe9a2dfb6fa633603a7ac9172ba1cae1456c`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-16) 指向编译所用源码提交 `bb29cd56e749c108356cd8f0a57e1378cb410df8`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44574809602) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
