@@ -2,12 +2,12 @@
 
 依据 Vladimir A. Zorich 的 Springer 英文第 2 版整理两卷中文题解。[第一卷原著](https://doi.org/10.1007/978-3-662-48792-1) · [第二卷原著](https://doi.org/10.1007/978-3-662-48993-2)
 
-| 卷 | 编译入口 | 题解源码 | 审校进度 |
+| 卷 | 编译入口 | 题解源码 | 题量 |
 | --- | --- | --- | --- |
-| 第一卷 | [main.tex](main.tex) | [zorich_solutions.tex](zorich_solutions.tex) | 第 1–8 章 246 道，期中考试 46 道，附录 24 道，共 316 道原书题，另有 30 道编者补充。已完成本轮逐题复核 |
-| 第二卷 | [main-ii.tex](main-ii.tex) | [zorich_solutions_ii.tex](zorich_solutions_ii.tex) | 第 9–19 章 376 道，卷末与附录 37 道，共 413 道。已完成本轮逐题复核 |
+| 第一卷 | [main.tex](main.tex) | [zorich_solutions.tex](zorich_solutions.tex) | 第 1–8 章 246 道，期中考试 46 道，附录 24 道，共 316 道原书题，另有 30 道编者补充 |
+| 第二卷 | [main-ii.tex](main-ii.tex) | [zorich_solutions_ii.tex](zorich_solutions_ii.tex) | 第 9–19 章 376 道，卷末与附录 37 道，共 413 道 |
 
-两卷共收录 **729 道原书编号习题**，涵盖第 1–19 章 **622 道**、卷末及附录 **107 道**。另有 **30 道**已复核的编者补充练习，总计 **759 道题解**。参见[进度](progress.md)与[逐题质检](quality-check.md)。
+两卷共收录 **729 道原书编号习题**，涵盖第 1–19 章 **622 道**、卷末及附录 **107 道**。另有 **30 道**已复核的编者补充练习，总计 **759 道题解**。本轮完成两卷原书题号对账并续审 13 道题的证明。第二卷 §10.7.1 第 8 题 (c) 中，$k>1$ 且定义域不完备的情形仍待核定。参见[进度](progress.md)与[逐题质检](quality-check.md)。
 
 ## 编译
 
