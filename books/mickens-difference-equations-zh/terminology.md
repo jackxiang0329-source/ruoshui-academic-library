@@ -94,3 +94,11 @@
 | unimodal map | 单峰映射 |
 | tent map | 帐篷映射 |
 | topological conjugacy | 拓扑共轭 |
+| forward / backward Euler scheme | 前向 / 后向 Euler 格式 |
+| centered difference | 中心差分 |
+| nonlocal discretization | 非局部离散 |
+| spatial upwind scheme | 空间迎风格式 |
+| time scale / time constant | 时间尺度 / 时间常数 |
+| dissolution rate | 溶解速率 |
+| thermal diffusivity | 热扩散系数 |
+| discrete maximum principle | 离散最大值原理 |

@@ -1,0 +1,185 @@
+% 原书印页 299–305，上传 PDF 第 315–321 页，至 §6.6 之前。
+\section{Volterra 系统}
+
+本节考察卷积型 Volterra 系统
+\begin{equation*}\tag{6.5.1}\label{e:6.5.1}
+ x(n+1)=Ax(n)+\sum_{j=0}^n B(n-j)x(j).
+\end{equation*}
+这里 $A=(a_{ij})$ 和各个 $B(n)=(b_{ij}(n))$ 都是 $k\times k$ 实矩阵，$x(n)\in\mathbb R^k$。本节的稳定性定理假设核绝对可和，即 $\sum_{n\ge0}\|B(n)\|<\infty$。向量和矩阵的 $Z$ 变换按分量定义，例如
+\[
+ Z[x(n)]=\bigl(Z[x_1(n)],\ldots,Z[x_k(n)]\bigr)^{\mathsf T},
+ \qquad Z[B(n)]=\bigl(Z[b_{ij}(n)]\bigr)_{i,j}.
+\]
+标量变换的规则相应成立；在乘积和卷积中须保留矩阵因子的次序。对 \eqref{e:6.5.1} 作变换，有
+\[
+ z\widetilde x(z)-zx(0)=A\widetilde x(z)+\widetilde B(z)\widetilde x(z),
+\]
+从而在充分大的 $|z|$ 上
+\begin{equation*}\tag{6.5.2}\label{e:6.5.2}
+ \widetilde x(z)=[zI-A-\widetilde B(z)]^{-1}zx(0).
+\end{equation*}
+
+\paragraph{定理 6.21（[39]）}
+若 $\widetilde B$ 的收敛半径小于 $1$，则零解一致渐近稳定的充要条件为
+\begin{equation*}\tag{6.5.3}\label{e:6.5.3}
+ \det[zI-A-\widetilde B(z)]\ne0,\qquad |z|\ge1.
+\end{equation*}
+若只假设 $B$ 绝对可和，\eqref{e:6.5.3} 仍为充分条件。这里与 §6.3 一样，稳定性针对从零时刻给定的初值，估计应对初值一致。
+
+\textbf{证明。} 令 $w=z^{-1}$，$D(w)=I-Aw-w\sum_{j\ge0}B(j)w^j$。条件 \eqref{e:6.5.3} 等价于 $D$ 在闭单位圆盘内可逆，其中 $D(0)=I$。若核的收敛半径小于 $1$，则 $D^{-1}$ 在一个半径严格大于 $1$ 的圆盘内解析，其 Taylor 系数由 Cauchy 估计指数衰减。若 $B$ 只绝对可和，可以对 $\det D$ 应用 Wiener 引理，再乘以伴随矩阵，得到 $D^{-1}$ 的系数绝对可和。两种情形都由 \eqref{e:6.5.2} 推出一致渐近稳定。
+
+在核的收敛半径小于 $1$ 时，若 $D(w_0)$ 奇异且 $|w_0|\le1$，则 $D^{-1}$ 至少一个元素在 $w_0$ 有极点。若 $|w_0|<1$，这与响应系数有界相矛盾；若 $|w_0|=1$，则沿 $w=rw_0$、$r\uparrow1$，该元素乘以 $1-r$ 不可能趋于零，与其系数趋于零时的 Abel 终值公式矛盾。故 \eqref{e:6.5.3} 必要。仅有绝对可和条件时，§6.3 的标量反例已说明必要性未必成立。 \hfill$\square$
+
+为导出显式的判据，先介绍一个特征值引理。
+
+\paragraph{引理 6.22（[14]）}
+设 $G=(g_{ij})$ 是 $k$ 阶矩阵，$k\ge2$，且 $z_0$ 为其特征值。用 $\sum_r'$ 表示略去当前对角元的求和。则存在不同的行指标 $i,j$，使得
+\[
+ |z_0-g_{ii}|\,|z_0-g_{jj}|\le
+ \left(\sum_{r\ne i}|g_{ir}|\right)\left(\sum_{r\ne j}|g_{jr}|\right).
+\]
+也存在不同的列指标 $t,s$，使得
+\[
+ |z_0-g_{tt}|\,|z_0-g_{ss}|\le
+ \left(\sum_{r\ne t}|g_{rt}|\right)\left(\sum_{r\ne s}|g_{rs}|\right).
+\]
+第一式可取特征向量中绝对值最大的两个分量，从对应的两行方程相乘得到。若只有一个分量非零，则相应的 $z_0$ 就是该对角元，乘积为零。应用于转置矩阵即得第二式。
+
+记 $\beta_{ij}=\sum_{n\ge0}|b_{ij}(n)|$。
+
+\paragraph{定理 6.23（[39]）}
+若下列任一条件成立，则 \eqref{e:6.5.1} 的零解一致渐近稳定：
+\begin{enumerate}[label=(\roman*)]
+ \item 每一行都满足 $\sum_{j=1}^k(|a_{ij}|+\beta_{ij})<1$；
+ \item 每一列都满足 $\sum_{i=1}^k(|a_{ij}|+\beta_{ij})<1$。
+\end{enumerate}
+\textbf{证明。} 证 (i)。若存在 $|z_0|\ge1$ 使行列式为零，则 $z_0$ 是 $G=A+\widetilde B(z_0)$ 的特征值。$k=1$ 时直接由绝对值估计排除这种可能。$k\ge2$ 时，引理 6.22 给出
+\begin{equation*}\tag{6.5.4}\label{e:6.5.4}
+ \begin{aligned}|z_0-a_{ii}-\widetilde b_{ii}(z_0)|\,|z_0-a_{jj}-\widetilde b_{jj}(z_0)|\\ {}\le\left(\sum_{r\ne i}|a_{ir}+\widetilde b_{ir}(z_0)|\right)\left(\sum_{r\ne j}|a_{jr}+\widetilde b_{jr}(z_0)|\right).\end{aligned}
+\end{equation*}
+另一方面，
+\[
+ |z_0-a_{ii}-\widetilde b_{ii}(z_0)|
+ \ge1-|a_{ii}|-\beta_{ii}
+ >\sum_{r\ne i}(|a_{ir}|+\beta_{ir}),
+\]
+对第 $j$ 行也有同样的不等式。由于 $|a_{ir}+\widetilde b_{ir}(z_0)|\le |a_{ir}|+\beta_{ir}$，相乘便与 \eqref{e:6.5.4} 矛盾。由定理 6.21 的充分性得结论。(ii) 对 $G^{\mathsf T}$ 使用同样的估计即可。 \hfill$\square$
+
+对于非严格的列和条件，可以改用 Lyapunov 泛函。
+
+\paragraph{定理 6.24（[39]）}
+若对每个 $j=1,\ldots,k$，
+\begin{equation*}\tag{6.5.5}\label{e:6.5.5}
+ \sum_{i=1}^k\bigl(|a_{ij}|+\beta_{ij}\bigr)\le1,
+\end{equation*}
+则 \eqref{e:6.5.1} 的零解一致稳定。
+
+\textbf{证明。} 令
+\[
+ V_n=\sum_{i=1}^k\left[|x_i(n)|+
+     \sum_{j=1}^k\sum_{r=0}^{n-1}\sum_{s=n}^{\infty}
+       |b_{ij}(s-r)|\,|x_j(r)|\right].
+\]
+在 $V_{n+1}-V_n$ 中，使用三角不等式并约去 $r<n$ 的历史项，得
+\begin{equation*}\tag{6.5.6}\label{e:6.5.6}
+ \begin{aligned}\Delta V_n\le{}&\sum_{i,j=1}^k |a_{ij}|\,|x_j(n)|-\sum_{i=1}^k|x_i(n)|\\ &+\sum_{i,j=1}^k\sum_{s=n}^{\infty}|b_{ij}(s-n)|\,|x_j(n)|.\end{aligned}
+\end{equation*}
+交换前后两项的哑指标 $i,j$，也可以直接按 $|x_j(n)|$ 合并为
+\[
+ \Delta V_n\le
+ \sum_{j=1}^k\left[\sum_{i=1}^k(|a_{ij}|+\beta_{ij})-1\right]|x_j(n)|\le0.
+\]
+故 $\|x(n)\|_1\le V_n\le V_0=\|x(0)\|_1$。 \hfill$\square$
+
+\paragraph{例 6.25（流行病模型，[89]）}
+设 $x(n)$ 表示第 $n$ 天易感者所占比例，$a(j)>0$ 是描述传播历史的非负核。原书考察的模型为
+\begin{equation*}\tag{6.5.7}\label{e:6.5.7}
+ \ln\frac1{x(n+1)}=\sum_{j=0}^n [1+\varepsilon-x(n-j)]a(j),
+\end{equation*}
+其中 $\varepsilon>0$ 很小。令 $x(n)=\exp[-y(n)]$ 并换用求和指标，得到
+\begin{equation*}\tag{6.5.8}\label{e:6.5.8}
+ y(n+1)=\sum_{j=0}^n a(n-j)[1+\varepsilon-\mathrm e^{-y(j)}].
+\end{equation*}
+对于 $0<x(0)\le1$，有 $y(0)\ge0$，由递推可知 $y(n)\ge0$。初期 $x(n)$ 接近 $1$，相应的 $y(n)$ 接近零。把 $\mathrm e^{-y(j)}$ 线性近似为 $1-y(j)$，并取 $y(0)=0$，得
+\begin{equation*}\tag{6.5.9}\label{e:6.5.9}
+ y(n+1)=\sum_{j=0}^n a(n-j)[\varepsilon+y(j)],\qquad y(0)=0.
+\end{equation*}
+对两边作 $Z$ 变换，得到 $z\widetilde y(z)=\widetilde a(z)[\varepsilon z/(z-1)+\widetilde y(z)]$，从而
+\begin{equation*}\tag{6.5.10}\label{e:6.5.10}
+ \widetilde y(z)=\frac{\varepsilon z\widetilde a(z)}{(z-1)[z-\widetilde a(z)]}.
+\end{equation*}
+分母中的 $z-1$ 来自常值序列的变换，原书此处误印为 $z+1$。若 $a(n)=ca^n$，则 $\widetilde a(z)=cz/(z-a)$。在 $a+c\ne1$ 的情形，
+\[
+ \widetilde y(z)=\frac{\varepsilon cz}{(z-1)(z-a-c)}
+ =\frac{\varepsilon c}{1-a-c}
+   \left(\frac{z}{z-1}-\frac{z}{z-a-c}\right),
+\]
+于是
+\begin{equation*}\tag{6.5.11}\label{e:6.5.11}
+ y(n)=\frac{\varepsilon c}{1-a-c}[1-(a+c)^n].
+\end{equation*}
+若 $0<a+c<1$，则 $y(n)$ 趋于 $\varepsilon c/(1-a-c)$。在线性近似适用的范围内，这给出偏离全体易感状态的幅度，且该幅度随 $\varepsilon$ 减小而减小。
+
+现在回到非线性方程 \eqref{e:6.5.8}。记 $\widehat y(n)$ 为初值 $\widehat y(0)=0$ 的解。下面是 Kocić 与 Ladas 的结论 [80]。
+
+\paragraph{定理 6.26}
+若 $S=\sum_{n\ge0}a(n)<1$，则在非负初值的范围内，$\widehat y(n)$ 是 \eqref{e:6.5.8} 的全局渐近稳定解。
+
+\textbf{证明。} 令 $u(n)=y(n)-\widehat y(n)$。两式相减得到
+\begin{equation*}\tag{6.5.12}\label{e:6.5.12}
+ u(n+1)=\sum_{j=0}^n a(n-j)\mathrm e^{-\widehat y(j)}[1-\mathrm e^{-u(j)}].
+\end{equation*}
+由 $u(0)\ge0$ 和归纳法，$u(n)\ge0$。取历史泛函
+\begin{equation*}\tag{6.5.13}\label{e:6.5.13}
+ V_n=\frac1{1-S}\left[u(n)+\sum_{r=0}^{n-1}\sum_{s=n}^{\infty}a(s-r)u(r)\right].
+\end{equation*}
+因为 $\widehat y(j)\ge0$、$0\le1-\mathrm e^{-u(j)}\le u(j)$，计算差分并约去历史项得到
+\[
+ \Delta V_n\le\frac1{1-S}\left[\sum_{s=n}^{\infty}a(s-n)-1\right]u(n)=-u(n).
+\]
+于是 $0\le u(n)\le(1-S)V_n\le u(0)$，且 $\sum_{n\ge0}u(n)\le V_0$。这同时给出稳定性与 $u(n)\to0$。原书援引定理 4.20 的 Volterra 版本；上述望远镜求和直接给出了所需的结论。 \hfill$\square$
+
+\subsection*{习题 6.5}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 证明
+ \[
+ \sum_{i,j=1}^k\sum_{s=n}^{\infty}|b_{ij}(s-n)|\,|x_j(n)|
+ =\sum_{i,j=1}^k\sum_{s=n}^{\infty}|b_{ji}(s-n)|\,|x_i(n)|.
+ \]
+ \item[] 第 2–6 题判断零解的一致稳定性及一致渐近稳定性。若核不绝对可和，可直接使用有理变换。
+ \item $x(n+1)=\sum_{j=0}^nB(n-j)x(j)$，其中
+ $B(n)=\begin{pmatrix}\mathrm e^{-n}&1\\0&\mathrm e^{-n}\end{pmatrix}$。
+ \item $x(n+1)=Ax(n)+\sum_{j=0}^nB(n-j)x(j)$，其中
+ \[
+ A=\begin{pmatrix}0&1/5\\1/3&1/4\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}4^{-n-1}&0\\0&3^{-n-1}\end{pmatrix}.
+ \]
+ \item $x(n+1)=\sum_{j=0}^nB(n-j)x(j)$，其中
+ $B(n)=\begin{pmatrix}-1&4^{-n-1}\\0&3^{-n-1}\end{pmatrix}$。
+ \item $x(n+1)=\sum_{j=0}^nB(n-j)x(j)$，其中
+ $B(n)=\begin{pmatrix}2^{-n-1}&\mathrm e^{-n-1}\\0&5^{-n-1}\end{pmatrix}$。
+ \item[\textsuperscript{*}6.]\setcounter{enumi}{6} 已知 [14]：若实矩阵 $G=(g_{ij})$ 的对角元均为正，且对一切 $i\ne j$ 有
+ \[
+ g_{ii}g_{jj}>\left(\sum_{r\ne i}|g_{ir}|\right)
+               \left(\sum_{r\ne j}|g_{jr}|\right),
+ \]
+ 则 $\det G>0$。设 $\nu_{ij}=\sum_{n\ge0}b_{ij}(n)$，并假设
+ \[
+ \begin{aligned}
+ &a_{ii}+\nu_{ii}>1\quad (1\le i\le k),\\
+ &(a_{ii}+\nu_{ii}-1)(a_{jj}+\nu_{jj}-1)\\
+ &\qquad>\left(\sum_{r\ne i}|a_{ir}+\nu_{ir}|\right)
+         \left(\sum_{r\ne j}|a_{jr}+\nu_{jr}|\right)\quad(i\ne j).
+ \end{aligned}
+ \]
+ 第二个条件补回原题漏排的第二行非对角和。证明：(a) 若 $k$ 为奇数，\eqref{e:6.5.1} 的零解非渐近稳定；(b) 若 $k$ 为偶数，零解可能渐近稳定，也可能不渐近稳定。可采用定理 6.21 所说明的解析假设。
+ \item[\textsuperscript{*}7.]\setcounter{enumi}{7} （原书列为开放问题。）在每个 $a_{ii}+\nu_{ii}\le1$ 的条件下，讨论 \eqref{e:6.5.1} 零解的稳定性。接着考察以有界过去历史为初始数据的无限时滞系统
+\begin{equation*}\tag{6.5.14}\label{e:6.5.14}
+ x(n+1)=Ax(n)+\sum_{\ell=0}^{\infty}B(\ell)x(n-\ell).
+\end{equation*}
+ 这里用非负时滞 $\ell$ 表示原书意指的无限历史。
+ \item 仿照定理 6.23，为 \eqref{e:6.5.14} 的零解给出渐近稳定的判据。原题误指流行病模型的编号，此处按无限时滞系统订正。
+ \item 仿照定理 6.24，为 \eqref{e:6.5.14} 的零解给出一致稳定的判据。
+ \item 用类似定理 6.24 的 Lyapunov 泛函方法证明定理 6.23。
+\end{enumerate}

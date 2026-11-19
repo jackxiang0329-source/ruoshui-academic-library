@@ -1,0 +1,123 @@
+% 原书印页 265–270，上传 PDF 第 289–294 页，至 §7.6.2 之前。
+\section{微分方程的数值积分}
+
+许多动力系统的数学模型采用微分方程。除线性常系数方程等特殊情形外，其解通常无法用有限个初等函数表示，因此常用有限差分方程来构造数值解。本节探讨从微分方程建立差分模型时的几个问题。
+
+基本任务是把连续系统改写成离散系统。这种改写有多种选择。以一阶常微分方程为例：
+\begin{equation}\label{m:7.308.eq}
+ \frac{\mathrm dy}{\mathrm dt}=f(y,t).
+\end{equation}
+一种离散规则为
+\begin{equation}\label{m:7.309.eq}
+ \begin{aligned}t&\longmapsto t_k=hk,\quad h=\Delta t,\\ y(t)&\longmapsto y_k=y(t_k),\\[1pt] \frac{\mathrm dy}{\mathrm dt}&\longmapsto\frac{y_{k+1}-y_k}{h},\\ f(y,t)&\longmapsto f(y_k,t_k).\end{aligned}
+\end{equation}
+这里的导数用前向差分表示，对应前向 Euler 格式。也可改用以下表达式：
+\begin{equation}\label{m:7.310.eq}
+ \frac{\mathrm dy}{\mathrm dt}\longmapsto\begin{cases}(y_k-y_{k-1})/h,&\text{后向 Euler},\\ (y_{k+1}-y_{k-1})/(2h),&\text{中心差分}.\end{cases}
+\end{equation}
+更一般地，分母可选为步长的函数：
+\begin{equation}\label{m:7.311.eq}
+ \frac{\mathrm dy}{\mathrm dt}\longmapsto\begin{cases}(y_{k+1}-y_k)/\phi(h),\\ (y_k-y_{k-1})/\phi(h),\\ (y_{k+1}-y_{k-1})/[2\phi(h)],\end{cases}
+\end{equation}
+其中
+\begin{equation}\label{m:7.312.eq}
+ \phi(h)=h+O(h^2)\qquad (h\to0).
+\end{equation}
+这给导数的离散表示留下了很大的选择空间。若 \eqref{m:7.308.eq} 含有 $y^2$，还可以采用以下不同的表示：
+\begin{equation}\label{m:7.313.eq}
+ y^2\longmapsto\begin{cases}y_k^2,\\y_{k+1}y_k,\\y_{k+1}^2,\\(y_{k+1}^2+y_{k+1}y_k+y_k^2)/3.\end{cases}
+\end{equation}
+例如，用 \eqref{m:7.309.eq} 离散 \eqref{m:7.308.eq} 得
+\begin{equation}\label{m:7.314.eq}
+ \frac{y_{k+1}-y_k}{h}=f(y_k,hk),
+\end{equation}
+其结构为
+\begin{equation}\label{m:7.315.eq}
+ y_{k+1}=g(y_k,k,h).
+\end{equation}
+若 $f$ 本身还依赖参数 $\lambda_1,\ldots,\lambda_n$，则离散模型的参数还要加入 $h$。随着步长变化，差分解可能出现原微分方程中没有的定性行为。本节把这类由离散化引起的异常行为称为数值不稳定现象；在各个例子中会具体说明它的含义。
+
+以下依次为衰减方程、Logistic 微分方程和单向波动方程建立有限差分模型。重点是比较各格式的定性性质。章末所列参考资料提供了适用于常微分方程和偏微分方程的数值积分方法。
+
+\subsection{衰减方程}
+
+考察
+\begin{equation}\label{m:7.316.eq}
+ \frac{\mathrm dy}{\mathrm dt}=-\lambda y,\qquad y(0)=y_0,\quad \lambda>0 .
+\end{equation}
+令 $\bar t=\lambda t$，再省略横线，得到无量纲方程
+\begin{equation}\label{m:7.317.eq}
+ \frac{\mathrm dy}{\mathrm dt}=-y,\qquad y(0)=y_0.
+\end{equation}
+其精确解为
+\begin{equation}\label{m:7.318.eq}
+ y(t)=y_0\mathrm e^{-t}.
+\end{equation}
+当 $y_0\ne0$ 时，解保持初值的符号，绝对值单调减小并趋于零，见图~\ref{fig:mickens-7.15}。
+
+\input{figures/07-decay-continuous.tex}
+
+有三种基本的离散格式：
+\begin{equation}\label{m:7.319.eq}
+ \frac{y_{k+1}-y_k}{h}=-y_k\qquad\text{（前向 Euler）},
+\end{equation}
+\begin{equation}\label{m:7.320.eq}
+ \frac{y_k-y_{k-1}}h=-y_k\qquad\text{（后向 Euler）},
+\end{equation}
+\begin{equation}\label{m:7.321.eq}
+ \frac{y_{k+1}-y_{k-1}}{2h}=-y_k\qquad\text{（中心差分）}.
+\end{equation}
+这三个方程都是线性常系数差分方程，可以直接比较步长 $h$ 对解的影响。
+
+前向 Euler 格式可写为
+\begin{equation}\label{m:7.322.eq}
+ y_{k+1}=(1-h)y_k,
+\end{equation}
+其解为
+\begin{equation}\label{m:7.323.eq}
+ y_k=y_0(1-h)^k .
+\end{equation}
+图~\ref{fig:mickens-7.16} 列出不同步长下的轨道。对非零初值，只有
+\begin{equation}\label{m:7.324.eq}
+ 0<h<1
+\end{equation}
+时，解始终保号，且绝对值逐步衰减而不在有限步触及零。$h=1$ 时一步到零；$1<h<2$ 时仍衰减，但符号交替；$h=2$ 时交替而等幅；$h>2$ 时交替且增长。
+
+\input{figures/07-decay-forward.tex}
+
+后向 Euler 格式的解为
+\begin{equation}\label{m:7.325.eq}
+ y_k=y_0\left(\frac1{1+h}\right)^k .
+\end{equation}
+对任意 $h>0$，此解与 \eqref{m:7.318.eq} 具有相同的保号和衰减性质。
+
+中心差分格式可写为
+\begin{equation}\label{m:7.326.eq}
+ y_{k+1}+2hy_k-y_{k-1}=0.
+\end{equation}
+通解为
+\begin{equation}\label{m:7.327.eq}
+ y_k=A(r_+)^k+B(r_-)^k,
+\end{equation}
+其中 $r_\pm$ 满足特征方程
+\begin{equation}\label{m:7.328.eq}
+ r^2+2hr-1=0,
+\end{equation}
+即
+\begin{equation}\label{m:7.329.eq}
+ r_\pm=-h\pm\sqrt{1+h^2}.
+\end{equation}
+中心差分给出二阶递推，而前向和后向 Euler 只给出一阶递推，因此这里需要两个初值。已知 $y_0$ 时，可用前向 Euler 或后向 Euler 先计算第一步：
+\begin{equation}\label{m:7.330.eq}
+ y_1=y_0(1-h)\qquad\text{或}\qquad y_1=\frac{y_0}{1+h}.
+\end{equation}
+由 \eqref{m:7.329.eq} 还可得
+\begin{equation}\label{m:7.331.eq}
+ r_-<0,\qquad |r_-|>1\qquad(h>0).
+\end{equation}
+当 $B\ne0$ 时，解最终符号交替且绝对值无界。若恰取 $y_1=r_+y_0$，则 $B=0$，只剩衰减模态。此时 $r_+=\exp[-\operatorname{arsinh}(h)]$，每步的指数衰减率与精确解在小步长下相符。一般的一步启动会激发额外模态，原书关于任意初值都发散的说法应作上述限定。
+
+图~\ref{fig:mickens-7.17} 取 $y_0=1$、$h=0.1$，以 Euler 法给定 $y_1$。原书正文和图题所列步长不同，这里按正文数值重算。这个例子表明，改变离散导数的表示可能改变递推的阶数，从而产生原方程中没有的解分量。
+
+\input{figures/07-decay-centered.tex}
+\FloatBarrier

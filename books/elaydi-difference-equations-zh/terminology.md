@@ -109,3 +109,9 @@
 | ladder network | 梯形电路 |
 | convolution-type Volterra difference equation | 卷积型 Volterra 差分方程 |
 | Lyapunov functional | Lyapunov 泛函 |
+| Volterra system | Volterra 系统 |
+| resolvent matrix | 解算子矩阵 |
+| bilinear transformation | 双线性变换 |
+| oscillatory solution | 振动解 |
+| eventually positive / negative | 最终恒正 / 最终恒负 |
+| limit superior / limit inferior | 上极限 / 下极限 |

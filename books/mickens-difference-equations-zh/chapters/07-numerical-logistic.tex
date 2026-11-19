@@ -1,0 +1,140 @@
+% 原书印页 270–275，上传 PDF 第 294–299 页，至 §7.6.3 之前。
+\subsection{Logistic 微分方程}
+
+Logistic 微分方程及初值为
+\begin{equation}\label{m:7.332.eq}
+ \frac{\mathrm dy}{\mathrm dt}=y(1-y),\qquad y(0)=y_0.
+\end{equation}
+其精确解为
+\begin{equation}\label{m:7.333.eq}
+ y(t)=\frac{y_0}{y_0+(1-y_0)\mathrm e^{-t}},
+\end{equation}
+在分母非零的时间区间内成立。它有两个常值解 $y^{(1)}=0$、$y^{(2)}=1$，前者不稳定，后者局部渐近稳定。若 $0<y_0<1$，则解单调增向 $1$；若 $y_0>1$，则单调减向 $1$。图~\ref{fig:mickens-7.18} 给出典型轨道。
+
+\input{figures/07-logistic-continuous.tex}
+
+对导数使用前向 Euler 格式，得到
+\begin{equation}\label{m:7.334.eq}
+ \frac{y_{k+1}-y_k}{h}=y_k(1-y_k).
+\end{equation}
+作变换
+\begin{equation}\label{m:7.335.eq}
+ x_k=\frac h{1+h}y_k,\qquad \mu=1+h,
+\end{equation}
+可把 \eqref{m:7.334.eq} 化为
+\begin{equation}\label{m:7.336.eq}
+ x_{k+1}=\mu x_k(1-x_k).
+\end{equation}
+这正是 §7.5 讨论的 Logistic 差分方程。步长 $h$ 因而可以通过 $\mu$ 改变离散轨道的定性行为。
+
+\eqref{m:7.334.eq} 的不动点仍为 $0,1$。在 $0$ 附近令
+\begin{equation}\label{m:7.337.eq}
+ y_k=y^{(1)}+\epsilon_k.
+\end{equation}
+线性化给出
+\begin{equation}\label{m:7.338.eq}
+ \epsilon_{k+1}=(1+h)\epsilon_k,
+\end{equation}
+因而
+\begin{equation}\label{m:7.339.eq}
+ \epsilon_k=\epsilon_0(1+h)^k.
+\end{equation}
+故对每个 $h>0$，$0$ 都不稳定。在 $1$ 附近令
+\begin{equation}\label{m:7.340.eq}
+ y_k=y^{(2)}+\eta_k.
+\end{equation}
+线性化得到
+\begin{equation}\label{m:7.341.eq}
+ \eta_{k+1}=(1-h)\eta_k,
+\end{equation}
+其解为
+\begin{equation}\label{m:7.342.eq}
+ \eta_k=\eta_0(1-h)^k.
+\end{equation}
+要使小偏差保持原有方向并单调变小，线性乘子必须满足
+\begin{equation}\label{m:7.343.eq}
+ 0<1-h<1,
+\end{equation}
+也就是
+\begin{equation}\label{m:7.344.eq}
+ 0<h<1.
+\end{equation}
+在此范围内，充分靠近 $1$ 的非线性轨道也在不穿过 $1$ 的情况下单调趋向 $1$。若只要求线性乘子严格在单位圆内，则条件为 $0<h<2$。当 $1<h<2$ 时，小偏差交替变号，但仍衰减。$h=1$ 时实际偏差满足 $\eta_{k+1}=-\eta_k^2$；$h=2$ 对应 §7.5 的首次倍周期临界点。
+
+现在改用中心差分：
+\begin{equation}\label{m:7.345.eq}
+ \frac{y_{k+1}-y_{k-1}}{2h}=y_k(1-y_k).
+\end{equation}
+它仍有常值解 $0,1$。在 $0$ 附近，
+\begin{equation}\label{m:7.346.eq}
+ y_k=0+\epsilon_k,
+\end{equation}
+线性项满足
+\begin{equation}\label{m:7.347.eq}
+ \epsilon_{k+1}-2h\epsilon_k-\epsilon_{k-1}=0,
+\end{equation}
+故
+\begin{equation}\label{m:7.348.eq}
+ \epsilon_k=A(r_+)^k+B(r_-)^k,
+\end{equation}
+其中
+\begin{equation}\label{m:7.349.eq}
+ r_\pm=h\pm\sqrt{1+h^2}.
+\end{equation}
+因为 $r_+>1$，只要 $h>0$，不动点 $0$ 就不稳定。类似地，在 $1$ 附近令
+\begin{equation}\label{m:7.350.eq}
+ y_k=1+\eta_k,
+\end{equation}
+线性化给出
+\begin{equation}\label{m:7.351.eq}
+ \eta_{k+1}+2h\eta_k-\eta_{k-1}=0,
+\end{equation}
+其解为
+\begin{equation}\label{m:7.352.eq}
+ \eta_k=C(s_+)^k+D(s_-)^k,
+\end{equation}
+其中
+\begin{equation}\label{m:7.353.eq}
+ s_\pm=-h\pm\sqrt{1+h^2}.
+\end{equation}
+由于 $|s_-|>1$，不动点 $1$ 对每个 $h>0$ 也都不稳定。这与连续模型在 $1$ 附近的行为不同。式 \eqref{m:7.351.eq} 已补上原书漏排的下标。
+
+图~\ref{fig:mickens-7.19} 取 $y_0=0.5$，以 $y_1=y_0+hy_0(1-y_0)$ 启动。两图分别用 $h=0.1$ 和 $h=0.5$。中心差分递推可写成平面映射。有关其混沌轨道的证明，见本节末 Ushiki 的论文。这两图展示具体初值的数值轨道。图 (a) 用 110 位十进制运算时，算到第 $400$ 步仍近于 $1$；用双精度运算则已出现明显的交替偏差。两条曲线的差异体现了不稳定模态对计算误差的放大。
+
+\input{figures/07-logistic-centered.tex}
+
+两种格式都在同一时间层取 $y^2\mapsto y_k^2$。现在考虑跨时间层的表示
+\begin{equation}\label{m:7.354.eq}
+ y^2\longmapsto y_{k+1}y_k .
+\end{equation}
+用前向差分表示导数，并相应离散右端，得到
+\begin{equation}\label{m:7.355.eq}
+ \frac{y_{k+1}-y_k}{h}=y_k(1-y_{k+1}).
+\end{equation}
+解出下一项为
+\begin{equation}\label{m:7.356.eq}
+ y_{k+1}=\frac{(1+h)y_k}{1+hy_k}.
+\end{equation}
+从图~\ref{fig:mickens-7.20} 可见，对 $h>0$，$0$ 不稳定而 $1$ 渐近稳定。对正初值，作倒数代换
+\begin{equation}\label{m:7.357.eq}
+ y_k=u_k^{-1},
+\end{equation}
+可化为线性方程
+\begin{equation}\label{m:7.358.eq}
+ u_{k+1}-\frac1{1+h}u_k=\frac h{1+h}.
+\end{equation}
+反代得到
+\begin{equation}\label{m:7.359.eq}
+ y_k=\frac{y_0}{y_0+(1-y_0)(1+h)^{-k}}.
+\end{equation}
+特别地，$0<y_0<1$ 的解递增至 $1$，而 $y_0>1$ 的解递减至 $1$。另有常值解 $y_k=0$。
+
+\input{figures/07-logistic-nonlocal.tex}
+
+把 \eqref{m:7.333.eq} 在 $t_k=hk$ 的值与 \eqref{m:7.359.eq} 比较，有
+\begin{equation}\label{m:7.360.eq}
+ |y(t_k)-y_k|=O(h)\qquad(h\to0).
+\end{equation}
+对于固定的 $y_0>0$，该界还可取为关于 $k\ge0$ 的一致估计。事实上，$(1+h)^{-k}=\exp[-t_k\log(1+h)/h]$，而 $\log(1+h)/h=1+O(h)$。在正的指数率 $c$ 远离零时，$\sup_{t\ge0}t\exp(-ct)$ 有界。由中值定理，两个指数项之差一致为 $O(h)$；两个分式的分母又都有正下界 $\min\{1,y_0\}$。因此在非负初值的范围内，非局部格式对任意步长保留了上述定性性质，小步长时也能逼近连续解的数值。
+
+\FloatBarrier
