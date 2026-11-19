@@ -6,8 +6,8 @@
 
 | 题源 | 源码 |
 | --- | --- |
-| 《研究生入学考试考点解析与真题详解·数学分析》 | [数列极限考点 1](fecit-ch01.tex) · [考点 2](fecit-ch01-point02.tex) · [考点 3](fecit-ch01-point03.tex) |
-| 博士家园《数学分析与高等代数考研真题详解》（2010 版） | [中科院 2000 年两科](forum-cas-2000.tex) · [2001 年](forum-cas-2001.tex) · [2002 年](forum-cas-2002.tex) · [2003 年](forum-cas-2003.tex) · [2004 年](forum-cas-2004.tex) |
-| 刘博雷、伊平《数学分析与高等代数考研要点与真题精解》 | [极限](liu-yi-ch01.tex) · [极限续录](liu-yi-ch01-continued.tex) · [连续性](liu-yi-ch02.tex) · [带余除法与整除](liu-yi-ch08.tex) · [最大公因式](liu-yi-ch08-gcd.tex) |
+| 《研究生入学考试考点解析与真题详解·数学分析》 | [数列极限考点 1](fecit-ch01.tex) · [考点 2](fecit-ch01-point02.tex) · [考点 3](fecit-ch01-point03.tex) · [考点 4](fecit-ch01-point04.tex) · [函数极限](fecit-ch02.tex) |
+| 博士家园《数学分析与高等代数考研真题详解》（2010 版） | [中科院 2000 年两科](forum-cas-2000.tex) · [2001 年](forum-cas-2001.tex) · [2002 年](forum-cas-2002.tex) · [2003 年](forum-cas-2003.tex) · [2004 年](forum-cas-2004.tex) · [2005 年](forum-cas-2005.tex) · [2006 年](forum-cas-2006.tex) |
+| 刘博雷、伊平《数学分析与高等代数考研要点与真题精解》 | [极限](liu-yi-ch01.tex) · [极限续录](liu-yi-ch01-continued.tex) · [连续性](liu-yi-ch02.tex) · [连续性续录](liu-yi-ch02-continuity-continued.tex) · [一致连续性](liu-yi-ch02-uniform.tex) · [带余除法与整除](liu-yi-ch08.tex) · [最大公因式](liu-yi-ch08-gcd.tex) · [重因式与根](liu-yi-ch08-roots.tex) · [因式分解](liu-yi-ch08-factorization.tex) |
 
 在仓库根目录运行 `make graduate-entrance-problems`，生成 `build/graduate-entrance-problems/main.pdf`。编译依赖见[全仓库构建说明](../../docs/build.md)。
