@@ -4,10 +4,10 @@
 
 | 卷 | 编译入口 | 题解源码 | 审校进度 |
 | --- | --- | --- | --- |
-| 第一卷 | [main.tex](main.tex) | [zorich_solutions.tex](zorich_solutions.tex) | 第 1–8 章 29 组 245 道 |
+| 第一卷 | [main.tex](main.tex) | [zorich_solutions.tex](zorich_solutions.tex) | 第 1–8 章 245 道，期中考试 46 道，附录 24 道，共 315 道原书题，另有 30 道编者补充 |
 | 第二卷 | [main-ii.tex](main-ii.tex) | [zorich_solutions_ii.tex](zorich_solutions_ii.tex) | 第 9–19 章 376 道，卷末与附录 37 道，共 413 道 |
 
-全项目现有 **658 道** 经核题解，其中两卷第 1–19 章 **621 道**，第二卷卷末与附录 **37 道**。下一轮从**第一卷卷末期中考试题第 1 节**（原书印刷第 545 页）接做，既有编者补充练习也待审校。参见[进度](progress.md)与[逐题质检](quality-check.md)。
+两卷共收录 **728 道原书编号习题**，涵盖第 1–19 章 **621 道**、卷末及附录 **107 道**。另有 **30 道**已复核的编者补充练习，总计 **758 道题解**。参见[进度](progress.md)与[逐题质检](quality-check.md)。
 
 ## 编译
 
