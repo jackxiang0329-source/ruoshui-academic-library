@@ -289,3 +289,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-20/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `36365596e3e987f82a64a82f41672eaa61ae0f0ffc40c5988a220010251f6b53`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-20) 指向编译所用源码提交 `c6657e873d189536adda8eca6377574a0020bb69`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44621507552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十一批译稿校核
+
+- 对照原印第 377–394 页，核对式 (8.51)–(8.202) 及子式，共 160 个公式锚点。
+- 将 Gamma 比值代回 Cauchy–Euler 递推和离散 Black–Scholes 稳态方程，核对 Beta 函数递推。用有限乘积和控制收敛补足 Gamma 函数 Euler 乘积的证明。
+- 重建 Digamma 求和示例的部分分式并验证相等。核对 Lambert W 的 Taylor 系数与实分支，用代入检查隐式方程的两个实根。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 246 页 A4 PDF。核对新增页面、数学公式和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十一批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-21/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `a851737d463a7f5fab3866c514b3b386e1576c3a7351f2b36e5998ebc5f65a7f`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-21) 指向编译所用源码提交 `6311ea25554a4b5956a82df728eb446b27c40839`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44624885920) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

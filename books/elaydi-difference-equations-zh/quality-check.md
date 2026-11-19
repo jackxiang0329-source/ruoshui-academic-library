@@ -291,3 +291,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-20/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `32eb365290a45fee0c8f74301595b71e983b1b08b2b0a818b66d23397e281c11`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-20) 指向编译所用源码提交 `c6657e873d189536adda8eca6377574a0020bb69`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44621507552) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十一批译稿校核
+
+- 对照原印第 400–421 页，核对 57 个公式编号与 42 道习题，按等价变换的系数规范核对收敛分式及其行列式恒等式。
+- 按广义连分数分子分母的索引核实 Pincherle 定理的非零初值条件与极小解的构造，核对尾连分数公式的分母条件。
+- 核对无穷级数与连分数之间的符号、偶次 zeta 级数的权重，以及丢番图方程的同余式。用低次多项式验证 Jacobi 端点与递推系数、Gegenbauer 归一化及 Christoffel–Darboux 公式。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 204 页 A4 PDF。核对新增页面、数学公式和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十一批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-21/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `40ea074416c14d17d454952b1693591a792ad4e9d6db2661382e20e593a156ce`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-21) 指向编译所用源码提交 `6311ea25554a4b5956a82df728eb446b27c40839`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44624885920) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
