@@ -115,3 +115,9 @@
 | oscillatory solution | 振动解 |
 | eventually positive / negative | 最终恒正 / 最终恒负 |
 | limit superior / limit inferior | 上极限 / 下极限 |
+| self-adjoint second-order equation | 自伴二阶方程 |
+| generalized zero | 广义零点 |
+| Sturm separation theorem | Sturm 分离定理 |
+| Riccati transformation | Riccati 变换 |
+| asymptotic equivalence | 渐近等价 |
+| exponential integral | 指数积分 |

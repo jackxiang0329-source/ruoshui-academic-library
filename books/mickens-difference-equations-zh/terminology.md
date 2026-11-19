@@ -102,3 +102,10 @@
 | dissolution rate | 溶解速率 |
 | thermal diffusivity | 热扩散系数 |
 | discrete maximum principle | 离散最大值原理 |
+| simple interest / compound interest | 单利 / 复利 |
+| amortization factor | 摊还因子 |
+| labor–management negotiations | 劳资谈判 |
+| market clearing | 市场出清 |
+| cobweb model | 蛛网模型 |
+| marginal propensity to consume | 边际消费倾向 |
+| acceleration principle | 加速原理 |
