@@ -87,3 +87,9 @@
 - 例 C 用 \(y_k^2\) 的精确递推核查对数修正项，同时给出余项阶数与负初值情况。例 D 判别正初值大于 1 的收敛轨道，并以 \(y_0=1/2\) 展示可能进入负分支。例 E 按 \(2v_{k+1}=v_k\) 统一解的下标。
 - 图 2.5–2.11 按方程用 TikZ 重绘，标示实分支、渐近线或示例迭代，保留原图号。
 - ElegantBook 4.7 与 XeLaTeX 的 A4 累积稿为 60 页。核对新增公式、图号及新增页版面，最终日志无缺字、未解析引用、重复锚点与溢出。
+
+### 第五批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-05/mickens-difference-equations-zh.pdf)，SHA-256 为 `769669d817b832d8aadd81320dec861eba814271aca78bbbe8f28471fd31b690`，与发布附件的摘要一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-05) 对应源码提交 `4a9d1a7bd5b283834076e01843109bb6619dc834`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44455711089) 中 `discover` 失败且未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。

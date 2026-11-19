@@ -86,3 +86,9 @@
 - 将反差分的线性明确为固定零初值时的性质。例 2.16 按系数无奇点的区间 \(n\ge2\) 检验基本解组。式 (2.2.18) 保留任意初值对应的常数，再说明原式的归一化。
 - 引理 2.22 的由同一特征根构造的行列式矩阵按二项式系数还原为单位下三角矩阵，式 (2.3.9) 的乘积取不同根的指标。习题 2.3 第 13 题的参数符号按归一化方程订正。
 - ElegantBook 4.7 与 XeLaTeX 的 A4 累积稿为 52 页。核对新增公式、图表编号及新增页版面，最终日志无缺字、未解析引用、重复锚点与溢出。
+
+### 第五批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-05/elaydi-difference-equations-zh.pdf)，SHA-256 为 `d83c8e769294b06a377151db37af94cd24f8ac94f2569b70f64f47b691006062`，与发布附件的摘要一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-05) 对应源码提交 `4a9d1a7bd5b283834076e01843109bb6619dc834`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44455711089) 中 `discover` 失败且未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。
