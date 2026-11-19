@@ -1,0 +1,116 @@
+% 原书印页 382–387，上传 PDF 第 396–401 页，至 §8.8 之前。
+\section{非线性差分方程}
+
+考虑带非线性扰动的系统
+\begin{equation*}\tag{8.7.1}\label{e:8.7.1}
+ y(n+1)=A(n)y(n)+f(n,y(n))
+\end{equation*}
+及相应的无扰动系统
+\begin{equation*}\tag{8.7.2}\label{e:8.7.2}
+ x(n+1)=A(n)x(n).
+\end{equation*}
+这里 $A(n)$ 是 $\mathbb Z_+$ 上的可逆 $k\times k$ 矩阵，$f$ 从 $\mathbb Z_+\times\mathbb R^k$ 到 $\mathbb R^k$，对状态变量连续。设 $\Phi(n)$ 是 \eqref{e:8.7.2} 的基本矩阵。为了将定理 8.19 的常数变易公式推广到 \eqref{e:8.7.1}，先把普通二分性的定义扩展到一般的矩阵。
+
+\paragraph{定义 8.39}
+若存在投影矩阵 $P$ 和常数 $M>0$，使
+\begin{equation*}\tag{8.7.3}\label{e:8.7.3}
+ \begin{aligned}\|\Phi(n)P\Phi^{-1}(m)\|&\le M,\quad n_0\le m\le n,\\\|\Phi(n)(I-P)\Phi^{-1}(m)\|&\le M,\quad n_0\le n\le m,\end{aligned}
+\end{equation*}
+则称系统 \eqref{e:8.7.2} 具有\emph{普通二分性}。若 $A(n)$ 是对角矩阵，取由坐标集合决定的投影 $P$，则 $\Phi_1(n)=\Phi(n)P$、$\Phi_2(n)=\Phi(n)(I-P)$，这就是定义 8.17 的情形。
+
+\paragraph{定理 8.40［44，121，131］}
+设 \eqref{e:8.7.2} 具有普通二分性，且
+\begin{equation*}\tag{8.7.4}\label{e:8.7.4}
+ \sum_{j=n_0}^{\infty}|f(j,0)|<\infty.
+\end{equation*}
+若还存在 $\gamma(n)\ge0$，使
+\begin{equation*}\tag{8.7.5}\label{e:8.7.5}
+ |f(n,x)-f(n,y)|\le\gamma(n)|x-y|,\qquad \sum_{j=n_0}^{\infty}\gamma(j)<\infty,
+\end{equation*}
+则在充分大的起点 $n_0$ 上，\eqref{e:8.7.2} 的每个有界解 $x(n)$ 都对应于 \eqref{e:8.7.1} 的一个有界解 $y(n)$，使
+\begin{equation*}\tag{8.7.6}\label{e:8.7.6}
+ \begin{aligned}y(n)={}&x(n)+\sum_{j=n_0}^{n-1}\Phi(n)P\Phi^{-1}(j+1)f(j,y(j))\\&-\sum_{j=n}^{\infty}\Phi(n)(I-P)\Phi^{-1}(j+1)f(j,y(j)).\end{aligned}
+\end{equation*}
+反过来，\eqref{e:8.7.1} 的每个有界解 $y$ 都可通过这个等式给出 \eqref{e:8.7.2} 的有界解 $x$。
+
+\textit{证明。}沿用定理 8.19 的逐次逼近法。给定有界解 $x$，取 $y_1=x$，并令
+\begin{equation*}\tag{8.7.7}\label{e:8.7.7}
+ \begin{aligned}y_{i+1}(n)={}&x(n)+\sum_{j=n_0}^{n-1}\Phi(n)P\Phi^{-1}(j+1)f(j,y_i(j))\\&-\sum_{j=n}^{\infty}\Phi(n)(I-P)\Phi^{-1}(j+1)f(j,y_i(j)).\end{aligned}
+\end{equation*}
+设 $|x(n)|\le c_1$。若第 $i$ 项满足 $|y_i(n)|\le c_i$，由二分估计及 Lipschitz 条件，
+\[
+ |y_{i+1}(n)|\le c_1+M\left(c_i\sum_{j=n_0}^{\infty}\gamma(j)
+                                  +\sum_{j=n_0}^{\infty}|f(j,0)|\right).
+\]
+因此每个 $y_i$ 均有界。选取起点使 $M\sum_{j\ge n_0}\gamma(j)<1$ 后，式 \eqref{e:8.7.7} 右端作为有界序列空间上的映射是压缩的，故 $y_i$ 一致收敛到满足 \eqref{e:8.7.6} 的有界序列。用 $\Phi(n+1)=A(n)\Phi(n)$ 比较相邻两式，即得 \eqref{e:8.7.1}。
+
+反过来，给定 $y$，把 \eqref{e:8.7.6} 中的两个和式连同各自符号记为 $u(n)$。由于 $y$ 有界且 $\sum_j|f(j,y(j))|<\infty$，$u$ 有界，并满足 $u(n+1)-A(n)u(n)=f(n,y(n))$。相减可知 $x=y-u$ 满足 \eqref{e:8.7.2}。\textit{译注。}反向构造的和式须使用给定解 $y$ 中的 $f(j,y(j))$，才能消去非线性项。
+
+\paragraph{定理 8.41［44］}
+在定理 8.40 的条件下，若 $\Phi(n)P\to0$，则对每个有界解 $x$，其对应的有界解 $y$ 满足
+\begin{equation*}\tag{8.7.8}\label{e:8.7.8}
+ y(n)=x(n)+o(1).
+\end{equation*}
+证明与定理 8.20 类似，见习题 7。这里是绝对误差结论。若 $x(n)\to0$，要得到相对误差 $o(|x(n)|)$，还须控制扰动与 $x$ 的衰减尺度。
+
+\paragraph{例 8.42}
+考察系统
+\begin{equation*}\tag{8.7.9}\label{e:8.7.9}
+ \begin{pmatrix}y_1(n+1)\\y_2(n+1)\end{pmatrix}=\begin{pmatrix}3&0\\0&1/2\end{pmatrix}\begin{pmatrix}y_1(n)\\y_2(n)\end{pmatrix}+\frac1{n^2}\begin{pmatrix}\sin y_1(n)\\1-\cos y_2(n)\end{pmatrix},\qquad n\ge1.
+\end{equation*}
+这里 $f(n,0)=0$。在欧氏范数下，对 $x=(x_1,x_2)^{\mathsf T}$、$y=(y_1,y_2)^{\mathsf T}$，
+\begin{equation*}\tag{8.7.10}\label{e:8.7.10}
+ |f(n,x)-f(n,y)|=\frac1{n^2}\sqrt{(\sin x_1-\sin y_1)^2+(\cos x_2-\cos y_2)^2}.
+\end{equation*}
+由中值定理，各平方项分别不超过 $|x_1-y_1|^2$ 和 $|x_2-y_2|^2$，故 Lipschitz 系数可取 $1/n^2$。取 $\Phi(n)=\operatorname{diag}(3^n,2^{-n})$、$P=\operatorname{diag}(0,1)$，则 $\Phi(n)P\to0$，与 $2^{-n}e_2$ 对应的解满足 $y(n)=2^{-n}e_2+o(1)$。
+进一步在方程中令 $y(n)=2^{-n}z(n)$，则无扰动矩阵变为 $\operatorname{diag}(6,1)$。此时取 $P=0$，并且缩放后的扰动在原点仍为零，Lipschitz 系数为 $2/n^2$。对常值解 $z=e_2$ 再用定理 8.41，得到 $y(n)=2^{-n}(e_2+o(1))$。
+
+\paragraph{推论 8.43}
+考虑 $k$ 阶非线性方程
+\begin{equation*}\tag{8.7.11}\label{e:8.7.11}
+ \begin{aligned}y(n+k)&+(a_1+p_1(n))y(n+k-1)+\cdots+(a_k+p_k(n))y(n)\\&=f(n,y(n)).\end{aligned}
+\end{equation*}
+设特征多项式 $\lambda^k+a_1\lambda^{k-1}+\cdots+a_k$ 的根互异且非零，且对每个 $j$ 有 $\sum_n|p_j(n)|<\infty$。再假定 \eqref{e:8.7.4} 和 \eqref{e:8.7.5} 成立。对每个实根 $\lambda_j$，若 $\rho=|\lambda_j|\le1$ 且
+\[
+ \sum_{n\ge n_0}\rho^{-n}|f(n,0)|<\infty,
+\]
+则 \eqref{e:8.7.11} 有解 $y_j(n)\sim\lambda_j^n$。若在复状态空间上假定同样的 Lipschitz 条件，结论也适用于非实根。
+
+\textit{证明。}将方程写成一阶系统。由推论 8.27，无扰动系统有渐近基本解组，对应标量首分量 $x_j(n)\sim\lambda_j^n$。以 $\rho^n$ 为尺度缩放整个系统。由基本解组的渐近形式，缩放系统中模小于 1 的模态给出满足衰减条件的投影，模不小于 1 的模态具有有界的后向传播矩阵。缩放后的扰动在原点的值为 $\rho^{-n-1}f(n,0)$，Lipschitz 系数为 $\gamma(n)/\rho$。对对应的有界无扰动解应用定理 8.41，再换回原变量，便有 $y_j(n)=x_j(n)+o(\rho^n)$。
+\textit{译注。}原书直接从绝对误差推出相对误差。这里加入上述加权可和条件，以保证换入相应衰减尺度后仍可应用定理。
+
+\paragraph{例 8.44}
+求方程
+\begin{equation*}\tag{8.7.12}\label{e:8.7.12}
+ y(n+2)-\tfrac32y(n+1)+\tfrac12y(n)=\frac{\mathrm e^{-n}}{1+y(n)^2}
+\end{equation*}
+的渐近解。特征多项式 $\lambda^2-3\lambda/2+1/2$ 的根为 1 和 $1/2$。函数 $u\mapsto(1+u^2)^{-1}$ 的导数绝对值不超过 1，故可取 $\gamma(n)=\mathrm e^{-n}$。在 $\rho=1$ 或 $1/2$ 下，$\sum_n\rho^{-n}|f(n,0)|=\sum_n(1/(\rho\mathrm e))^n$ 都收敛。因此存在两个解，分别满足 $y_1(n)\sim1$ 和 $y_2(n)\sim2^{-n}$。
+
+\subsection*{习题 8.7}
+
+第 1–3 题研究 $y(n+1)=A(n)y(n)+f(n,y(n))$ 的解的渐近行为。
+\begin{enumerate}[label=\arabic*.]
+ \item $A(n)=\operatorname{diag}(1/2,1/(n+2))$，$f(n,y)=(\mathrm e^{-n}\cos y_1,0)^{\mathsf T}$。
+ \item $A(n)=\begin{pmatrix}2&3\\3&-1\end{pmatrix}$，$f(n,y)=(n^{-3},0)^{\mathsf T}$。
+ \item $A(n)=\begin{pmatrix}3&2\\2&1\end{pmatrix}$，$f(n,y)=(y_1n\mathrm e^{-n},y_2\mathrm e^{-n})^{\mathsf T}$。
+ \item 研究方程
+ \[
+  y(n+2)+\left(\tfrac32+n^{-2}\right)y(n+1)-(1+\mathrm e^{-n})y(n)
+  =\frac{\sin y(n)}{n^2}
+ \]
+ 的解的渐近行为。
+ \item 研究 $y(n+2)-4y(n+1)+3y(n)=1/(n^2+y(n)^2)$（$n\ge1$）的解的渐近行为。
+ \item 研究 $y(n+2)+(1+\mathrm e^{-n})y(n)=\mathrm e^{-n}$ 的解的渐近行为。
+ \item 证明定理 8.41。
+ \item 研究 $\Delta^2y(n)+\mathrm e^{-n}y(n)^3=0$ 的解的渐近行为。
+ \item 研究 $\Delta^2y(n)-n^{-2}|y(n)|^{1/2}=0$ 的解的渐近行为。
+ \item 研究 $\Delta^2y(n)+n^{-2}y(n)^{1/3}=0$ 的解的渐近行为。
+ \item 在本题和第 12 题中，考察
+\begin{equation*}\tag{8.7.13}\label{e:8.7.13}
+ x(n+1)=f(x(n)),
+\end{equation*}
+ 其中 $f(0)=0$，$0<|f'(0)|<1$，$f'$ 在 0 处连续。证明存在 $\delta>0$、$0<\alpha<1$，使每个满足 $|x(0)|<\delta$ 的解均有 $|x(n)|\le\alpha^n|x(0)|$。
+ \item 再设 $f''$ 在 0 的某个邻域内有界，且 $|f'(x)|<1$。证明对足够小的非零初值，$x(n)\sim c\,x(0)f'(0)^n$，其中非零常数 $c$ 可依赖于 $x(0)$。
+ \item 求 $x(n+1)=x(n)/(1+x(n))$、$x(0)=0.1$ 的渐近表示。\textit{译注。}这里 $f'(0)=1$，可对递推取倒数求解。
+ \item 求 $u(n+1)=u(n)+1/u(n)$ 从实非零初值出发的渐近表示。
+\end{enumerate}

@@ -123,3 +123,8 @@
 | gambler’s ruin | 赌徒破产 |
 | transition probability | 转移概率 |
 | message string | 信号串 |
+| glottochronology | 语言年代学 |
+| generalized separation of variables | 广义分离变量法 |
+| characteristic coordinate | 特征坐标 |
+| absorption time | 吸收时间 |
+| transmission capacity | 传输容量 |

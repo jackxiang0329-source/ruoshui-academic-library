@@ -134,3 +134,10 @@
 | normal solution | 正规解 |
 | subnormal solution | 次正规解 |
 | indicial equation | 指标方程 |
+| nonlinear perturbation | 非线性扰动 |
+| index for maximum property | 最大分量指标性质 |
+| ergodic Poincaré type | 遍历庞加莱型 |
+| strong Poincaré type | 强庞加莱型 |
+| continued fraction | 连分数 |
+| approximant | 逼近分数 |
+| fundamental recurrence formula | 基本递推公式 |
