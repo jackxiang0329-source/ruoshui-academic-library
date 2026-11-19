@@ -121,3 +121,9 @@
 | Riccati transformation | Riccati 变换 |
 | asymptotic equivalence | 渐近等价 |
 | exponential integral | 指数积分 |
+| Poincaré type | 庞加莱型 |
+| null sequence | 零序列 |
+| infinite product | 无穷乘积 |
+| ordinary dichotomy | 普通二分性 |
+| perturbed diagonal system | 扰动对角系统 |
+| discrete Levinson theorem | 离散 Levinson 定理 |

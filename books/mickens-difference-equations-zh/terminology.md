@@ -109,3 +109,10 @@
 | cobweb model | 蛛网模型 |
 | marginal propensity to consume | 边际消费倾向 |
 | acceleration principle | 加速原理 |
+| arms race | 军备竞赛 |
+| fatigue coefficient | 疲劳系数 |
+| hyperbolic law | 双曲线律 |
+| compartment model | 区室模型 |
+| net birthrate | 净繁殖倍数 |
+| carrying capacity | 环境容纳量 |
+| constant harvesting | 恒定捕捞 |
