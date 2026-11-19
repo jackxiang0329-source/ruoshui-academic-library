@@ -146,3 +146,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-09/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `8723c963195c0933b11804cf8f275f1f6f5fffae29940afc57c719a2d87bf774`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-09) 指向编译所用源码提交 `8cd164406a38bf4aa51145bbf8fbe35032eb0174`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44525932116) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
+
+## 第十批译稿校核
+
+- 对照原印第 169–184 页的 §§5.2–5.4 和第 191 页的习题 5.1–5.12。核对公式 (5.16)–(5.151)，其中 (5.128) 分为两个子式。
+- 核对移位算子的分解条件、半整数格线上的取值范围及分离解的适用范围。订正式 (5.23)、(5.31) 的幂次和式 (5.92) 的二次项。
+- 用符号回代检验代表性递推和格线解，在变量分离法与 Laplace 变换法中补齐 p = q 时的二重根通解。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 128 页 A4 PDF，检查新增页的公式、交叉引用和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-10/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `258ab881824d77ca72e5b8d37cab00ec2e5cd65ea09684791907a50d7e396f21`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-10) 指向编译所用源码提交 `74e62a91e36e44c19f8b37132eb952743f6cf856`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44528689773) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。

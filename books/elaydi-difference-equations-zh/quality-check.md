@@ -145,3 +145,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-09/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `5551ed8cebc53bb6b38cee779871dbb45f075667396250712b2261d365123b72`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-09) 指向编译所用源码提交 `8cd164406a38bf4aa51145bbf8fbe35032eb0174`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44525932116) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
+
+## 第十批译稿校核
+
+- 对照原印第 176–194 页中 §§4.2–4.3，核对 28 个编号公式、26 道习题和图 4.2–4.7。用 TikZ 重绘六幅示意图。
+- 区分吸引半径与进入时间的一致性，在定理 4.3 的证明中用紧性和稳定性建立统一进入时间，并补明例 4.5 的收敛时间为何不一致。
+- 核对线性系统稳定性判据与矩阵乘积。重算例 4.17 的单周期矩阵，订正其对角元为 1/4 和 9/4。标注习题 4.3 第 5 题中周期判据的适用范围。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 100 页 A4 PDF，检查新增页的公式、交叉引用和版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-10/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `0dc1e06602cb7873571878c41118d5e06636473e19fd87ab8ab0c7a612e04009`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-10) 指向编译所用源码提交 `74e62a91e36e44c19f8b37132eb952743f6cf856`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44528689773) 中 `discover` 失败，未记录作业步骤，`build` 被跳过。两册附件均由本地 XeLaTeX 编译和核验。
