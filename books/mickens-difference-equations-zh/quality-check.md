@@ -198,3 +198,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-13/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `c9ea0e0ac5882ede57829b406895f11d116f3ef32eeb414692b7bc4fe08587dd`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-13) 指向编译所用源码提交 `61c31f9ee42c21c4e7fec2d2cebca312a8b99322`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44549461740) 的 `discover` 作业失败，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十四批译稿校核
+
+- 对照原印第 234–250 页，核对式 (7.149)–(7.268) 及其子编号，共 124 个显示公式编号，重绘图 7.4–7.6。
+- 依据谐波对差分算子的特征值，代回三次振子的一阶修正，订正式 (7.183) 的双曲余弦为余弦，并明确形式展开所需的非共振条件。
+- 以符号求导核验 van der Pol 模型的振幅方程解，将式 (7.215) 写成主阶振幅的极限与相应振荡表达式。用二次复合展开核验乘子为 $-1$ 时的三阶判别式。用 Cayley–Hamilton 定理核对耦合系统的标量递推。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 170 页 A4 PDF。查看全部新增页面，核对公式编号、图号和引用。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十四批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-14/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `3f7d97464ed02e53173a1cc2d81abf849dc300aa2118748900c9542ba083e11a`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-14) 指向编译所用源码提交 `66f2b42ba3c4bb35ae76258011b15fdef0e0a8e7`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44560502012) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件已由本地 XeLaTeX 编译和核验。

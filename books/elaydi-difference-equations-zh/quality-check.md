@@ -199,3 +199,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-13/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `9513cb9adbe65b99b706f65c328425af78d96858f4781433087af9144dc3ca14`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-13) 指向编译所用源码提交 `61c31f9ee42c21c4e7fec2d2cebca312a8b99322`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44549461740) 的 `discover` 作业失败，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十四批译稿校核
+
+- 对照原印第 261–282 页，核对 34 个编号公式、41 道编号习题及图 6.1–6.3。图 6.3 的 12 个离散取值逐点对照原书。
+- 按证明所需的不等式方向订正定理 5.17 的非减条件，为定理 5.20 补明连续自映射及紧区间条件。以凸组合计算修正 Beverton–Holt 模型在 $r>1$ 且 $rlpha\le1$ 时的全局收敛，直接核验例 5.21 不穿过平衡点的误差恒等式及定理 5.27 的 Jury 条件。
+- 订正 $Z[na^n]$ 的收敛域及正弦的指数表达式，用 Abel 定理补全终值公式的适用条件。用 Laurent 系数检查习题 6.1 第 8、9、14 和 22 题的起始项、求和边界和初值提取式。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 140 页 A4 PDF。查看全部新增页面，核对公式编号、图号和引用。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十四批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-14/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `2e7e8989ea150eb1ae3cfd5c05027d034f27cb034551fca2b466ffcc48ec293b`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-14) 指向编译所用源码提交 `66f2b42ba3c4bb35ae76258011b15fdef0e0a8e7`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44560502012) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件已由本地 XeLaTeX 编译和核验。
