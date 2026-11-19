@@ -553,3 +553,364 @@ rsolve({p(n+1)=a*p(n)+b,p(0)=p0},p(n));
  \item 考虑例 1.7 中的帐篷映射。证明若 \(x=k/2^n\)，其中 \(k,n\) 为正整数且 \(0<k/2^n\le1\)，则 \(x\) 是最终不动点。
 \end{enumerate}
 \FloatBarrier
+
+% §1.4 原书 pp. 20–27，上传 PDF pp. 38–45。
+\input{figures/01-numerical-stability.tex}
+\section{微分方程的数值解}
+微分方程广泛用于建立物理现象和人工系统的数学模型。这类模型描述连续演化的种群或物体，时间或自变量取值于实数集的某个子集。差分方程则描述离散演化的种群或物体，时间或自变量取值于整数集的某个子集。很多时候无法直接求解给定的微分方程，这时需要用数值格式近似其解。数值格式给出相应的差分方程，便于用图形计算器或计算机求解。下面介绍两种简单的数值格式。我们先从最早的数值方法之一 Euler 法说起。
+
+\subsection{Euler 法}
+考虑一阶微分方程
+\begin{equation*}
+ \dot x(t)=g(t,x(t)),\qquad x(t_0)=x_0,\qquad t_0\le t\le b.
+ \tag{1.4.1}\label{e:ode}
+\end{equation*}
+将区间 \([t_0,b]\) 等分为 \(N\) 个子区间。每个子区间的长度称为该方法的步长，记为 \(h=(b-t_0)/N\)。由此定义节点 \(t_0,t_1,\ldots,t_N\)，其中 \(t_j=t_0+jh\)。Euler 法用
+\[
+ \frac{x(t+h)-x(t)}{h}
+\]
+近似 \(\dot x(t)\)。将此近似代入 \eqref{e:ode}，并把所得关系作为递推格式，写成 \(x(t+h)=x(t)+hg(t,x(t))\)。取 \(t=t_0+nh\)，得到
+\begin{equation*}
+ x[t_0+(n+1)h]=x(t_0+nh)+hg[t_0+nh,x(t_0+nh)],
+ \quad n=0,\ldots,N-1.
+ \tag{1.4.2}\label{e:euler-time}
+\end{equation*}
+改用差分方程记法，把节点 \(t_0+nh\) 处的数值近似记为 \(x(n)\)，便得到
+\begin{equation*}
+ x(n+1)=x(n)+hg[t_0+nh,x(n)].
+ \tag{1.4.3}\label{e:euler}
+\end{equation*}
+式 \eqref{e:euler} 定义了 Euler 算法，用来近似 \eqref{e:ode} 的解在各节点处的值。对自治情形 \(g(t,x)=g(x)\)，\(x^*\) 是 \eqref{e:euler} 的平衡点，当且仅当 \(g(x^*)=0\)。因此，自治微分方程和对应的 Euler 差分方程有相同的平衡点。
+
+\medskip\noindent\textbf{例 1.11}\quad 用 Euler 法求解下列微分方程：
+\[
+ \dot x(t)=0.7x(t)^2+0.7,\qquad x(0)=1,\qquad t\in[0,1]\quad\text{(DE)}.
+\]
+这里 DE 表示微分方程。分离变量得到 \(\frac{1}{0.7}\frac{dx}{x^2+1}=dt\)，从而 \(\arctan x(t)=0.7t+c\)。由 \(x(0)=1\) 知 \(c=\pi/4\)，所以精确解为 \(x(t)=\tan(0.7t+\pi/4)\)。相应的 Euler 差分方程为
+\[
+ x(n+1)=x(n)+0.7h[x(n)^2+1],\qquad x(0)=1\quad(\Delta\mathrm E).
+\]
+这里 \(\Delta\mathrm E\) 表示差分方程。表 \ref{t:euler} 列出 \(h=0.2\) 和 \(h=0.1\) 时的 Euler 近似以及精确解的值。图 \ref{fig:e-euler} 把各节点的近似值按时间 \(t\) 标出。在该例中，步长越小，近似效果越好。
+
+\begin{table}[htbp]
+ \centering
+ \caption{例 1.11 的 Euler 近似与精确值。}\label{t:euler}
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ \(n\) & \(t\) & Euler（\(h=0.2\)） & Euler（\(h=0.1\)） & 精确值 \(x(t)\) \\
+ \midrule
+ 0&0   &1     &1     &1\\
+ 1&0.1 &      &1.14  &1.150\\
+ 2&0.2 &1.28  &1.301 &1.328\\
+ 3&0.3 &      &1.489 &1.542\\
+ 4&0.4 &1.649 &1.715 &1.807\\
+ 5&0.5 &      &1.991 &2.150\\
+ 6&0.6 &2.170 &2.338 &2.614\\
+ 7&0.7 &      &2.791 &3.286\\
+ 8&0.8 &2.969 &3.406 &4.361\\
+ 9&0.9 &      &4.288 &6.383\\
+ 10&1  &4.343 &5.645 &11.681\\
+ \bottomrule
+ \end{tabular}
+ \par\smallskip{\footnotesize \(n\) 对应表中 \(0.1\) 的时间网格。表中近似数沿用原书。逐步采用全精度时，Euler 列与原表最多相差约 \(0.00125\)。}
+\end{table}
+\begin{figure}[htbp]
+ \centering \ElaydiEulerPlot
+ \caption{例 1.11 的精确解和两种步长的 Euler 近似。}\label{fig:e-euler}
+\end{figure}
+
+\medskip\noindent\textbf{例 1.12}\quad 考虑 Logistic 微分方程
+\[
+ \dot x(t)=ax(t)(1-x(t)),\qquad x(0)=x_0.
+\]
+当 \(a\ne0\) 时，令 \(\dot x(t)=0\)，得 \(ax(1-x)=0\)，于是有两个平衡点（常值解）\(x_1^*=0\) 和 \(x_2^*=1\)。先考虑 \(0<x_0<1\)，用分离变量法求精确解：
+\[
+ \frac{dx}{x(1-x)}=a\,dt,\qquad
+ \frac{dx}{x}+\frac{dx}{1-x}=a\,dt,\qquad
+ \ln\frac{x}{1-x}=at+c.
+\]
+因此，若 \(b=e^c\)，则 \(x/(1-x)=be^{at}\)，从而 \(x(t)=be^{at}/(1+be^{at})\)。由 \(x(0)=x_0=b/(1+b)\)，得 \(b=x_0/(1-x_0)\)。代入后得到
+\[
+ x(t)=\frac{x_0e^{at}}{1-x_0+x_0e^{at}}
+     =\frac{x_0e^{at}}{1+x_0(e^{at}-1)}.
+\]
+这一公式也适用于分母非零的其他初值和时刻。若 \(a>0\)，所有 \(x_0>0\) 的解趋于平衡点 \(x_2^*=1\)（图 \ref{fig:e-ode-grow}）。若 \(a<0\)，所有 \(x_0<1\) 的解趋于 \(x_1^*=0\)（图 \ref{fig:e-ode-decay}）。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiOdeGrow
+  \caption{\(a>0\) 时，\(x_0>0\) 的解趋于 \(1\)。}\label{fig:e-ode-grow}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiOdeDecay
+  \caption{\(a<0\) 时，\(x_0<1\) 的解趋于 \(0\)。}\label{fig:e-ode-decay}
+ \end{minipage}
+\end{figure}
+
+现在对 Logistic 微分方程应用 Euler 法。相应差分方程为
+\[
+ x(n+1)=x(n)+ha\,x(n)(1-x(n)),\qquad x(0)=x_0.
+\]
+当 \(a\ne0\) 时，这个差分方程同样有两个平衡点 \(0,1\)。若 \(1+ha\ne0\)，令 \(y(n)=\frac{ha}{1+ha}x(n)\)，得到
+\[
+ y(n+1)=\mu y(n)(1-y(n)),\qquad
+ y(0)=\frac{ha}{1+ha}x(0),\qquad \mu=1+ha.
+\]
+对应的平衡点为 \(y_1^*=0\) 和 \(y_2^*=(\mu-1)/\mu=ha/(1+ha)\)，分别对应 \(x_1^*=0\) 和 \(x_2^*=1\)。由蛛网图可见，当 \(1<\mu<3\)（\(0<ha<2\)）时，初值 \(y_0\in(0,1)\) 的解趋于 \(y_2^*=ha/(1+ha)\)（图 \ref{fig:e-euler-web-stable}）。当 \(0<\mu<1\)（\(-1<ha<0\)）时，初值 \(y_0\in(0,1)\) 的解趋于 \(y_1^*=0\)（图 \ref{fig:e-euler-web-zero}）。当 \(\mu>3\)（\(ha>2\)）时，\((0,1)\) 中几乎所有初值对应的解都不趋向这两个平衡点。到后面的章节将看到，当 \(\mu\) 超过约 \(3.57\)（\(ha\) 超过约 \(2.57\)）时，可以出现混沌行为（图 \ref{fig:e-euler-web-chaos}）。%
+\footnote{译校注：原书在此写成超过该阈值即出现混沌，实际在其上方也存在周期窗口。原书还将吸引平衡点 \(0\) 误记为 \(y_2^*\)，现统一为 \(y_1^*\)。}
+下一小节研究另一种在不少情形下有效的数值格式［100］。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiLogisticWeb{2.7}{.13}{8}
+  \caption{\(0<ha<2\) 的示例。}\label{fig:e-euler-web-stable}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiLogisticWeb{.7}{.22}{5}
+  \caption{\(-1<ha<0\) 的示例。}\label{fig:e-euler-web-zero}
+ \end{minipage}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiLogisticWeb{3.9}{.13}{15}
+ \caption{\(ha>2.57\) 的示例。}\label{fig:e-euler-web-chaos}
+\end{figure}
+
+\subsection{一种非标准格式}
+仍考虑 Logistic 微分方程。若把 Euler 法中的 \(x(n)^2\) 换成 \(x(n)x(n+1)\)，则得到
+\[
+ x(n+1)=x(n)+ha\,x(n)-ha\,x(n)x(n+1).
+\]
+化简为有理差分方程
+\[
+ x(n+1)=\frac{(1+ha)x(n)}{1+ha\,x(n)}
+       =\frac{\alpha x(n)}{1+\beta x(n)},\qquad
+ \alpha=1+ha,\quad\beta=\alpha-1=ha .
+\]
+当 \(a>0\) 时，这个方程有两个平衡点 \(x_1^*=0\) 和 \(x_2^*=1\)。从蛛网图（图 \ref{fig:e-nonstandard}）可见，当 \(\alpha>1\) 且初值 \(x(0)>0\) 时，\(\lim_{n\to\infty}x(n)=1\)。由于 \(h>0\)，\(\alpha>1\) 当且仅当 \(a>0\)。因此，只要 \(a>0\)，任意正步长下由正初值出发的解都趋于 \(x_2^*=1\)，与微分方程的相应解一致。
+
+\begin{figure}[htbp]
+ \centering \ElaydiRationalWeb
+ \caption{\(\alpha=1+ha,\ \beta=\alpha-1=ha\) 的非标准格式。}\label{fig:e-nonstandard}
+\end{figure}
+
+\subsection*{第 1.4 节习题}
+\addcontentsline{toc}{subsection}{第 1.4 节习题}
+对第 1–5 题完成以下三项。
+\begin{enumerate}[label=(\alph*)]
+ \item 求相应的差分方程。
+ \item 画出 \((n,y(n))\) 图。
+ \item 如可能，求微分方程的精确解，并将其图像画在（b）的同一张图上，按 \(t=nh\) 对齐横坐标。
+\end{enumerate}
+\begin{enumerate}[label=\arabic*.]
+ \item \(\dot y=-y^2,\quad y(0)=1,\quad 0\le t\le1,\quad h=0.2,0.1\)。
+ \item \(\dot y=-y+y^4,\quad y(0)=1,\quad 0\le t\le1,\quad h=0.25\)。
+ \item \(\dot y=-y+1,\quad y(0)=2,\quad 0\le t\le1,\quad h=0.25\)。
+ \item \(\dot y=y(1-y),\quad y(0)=0.1,\quad 0\le t\le1,\quad h=0.25\)。
+ \item \(\dot y=y^2+2,\quad y(0)=1/4,\quad 0\le t\le1,\quad h=0.25\)。
+ \item 用非标准数值法求第 1 题微分方程所对应的差分方程。
+ \item 用非标准数值法重做第 4 题，并与 Euler 法所得结果比较。
+ \item 用非标准数值法重做第 5 题，并与 Euler 法所得结果比较。
+ \item 分别用 Euler 法和一种非标准方法对下列微分方程作离散化：
+ \[
+  \dot y(t)=y^2+t,\qquad y(0)=1,\qquad 0\le t\le1,\qquad h=0.2 .
+ \]
+ 画出两种方法的 \(n\) 与 \(y(n)\) 的关系图，猜测哪一种方法给出的近似更好。
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 在 \([0,1]\) 上以步长 \(h=0.25\) 使用 Euler 法，对微分方程 \(dy/dt=2t+y,\ y(0)=1\)，求 \(t=0.5\) 时 \(y\) 的近似值。
+  \item 将（a）的结果与精确值比较。
+ \end{enumerate}
+ \item 对第 10 题的微分方程，证明差分方程
+ \[
+  y(n+1)=y(n)+\tfrac12h[\dot y(n)+\dot y(n+1)]
+ \]
+ 给出更好的近似。这里 \(\dot y(n)\) 表示将第 \(n\) 个节点及其数值代入微分方程右端。此法有时称为修正 Euler 法。
+\end{enumerate}
+\FloatBarrier
+
+% §1.5 原书 pp. 27–35，上传 PDF pp. 45–53。
+\section{平衡点渐近稳定性的判据}
+下面给出判定平衡点渐近稳定性的一个简明判据。本节主要使用以下定理。
+
+\medskip\noindent\textbf{定理 1.13}\quad 设 \(x^*\) 是差分方程
+\begin{equation*}
+ x(n+1)=f(x(n))
+ \tag{1.5.1}\label{e:linearization-map}
+\end{equation*}
+的一个平衡点，且 \(f\) 在 \(x^*\) 的一个邻域内连续可微。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(\lvert f'(x^*)\rvert<1\)，则 \(x^*\) 渐近稳定。
+ \item 若 \(\lvert f'(x^*)\rvert>1\)，则 \(x^*\) 不稳定。
+\end{enumerate}
+
+\noindent\textbf{证明（i）}\quad 取 \(\lvert f'(x^*)\rvert<M<1\)。存在包含 \(x^*\) 的区间 \(J=(x^*-\gamma,x^*+\gamma)\)，使 \(\lvert f'(x)\rvert\le M\) 对 \(x\in J\) 均成立。否则对充分大的每个 \(n\)，在 \(I_n=(x^*-1/n,x^*+1/n)\) 中可取 \(x_n\) 使 \(\lvert f'(x_n)\rvert>M\)。由于 \(x_n\to x^*\)，导数的连续性给出 \(M\le\lim_{n\to\infty}\lvert f'(x_n)\rvert=\lvert f'(x^*)\rvert<M\)，矛盾。
+
+对 \(x(0)\in J\)，有 \(\lvert x(1)-x^*\rvert=\lvert f(x(0))-f(x^*)\rvert\)。由中值定理，存在介于 \(x(0)\) 和 \(x^*\) 之间的 \(\xi\)，使
+\[
+ \lvert f(x(0))-f(x^*)\rvert=\lvert f'(\xi)\rvert\,\lvert x(0)-x^*\rvert
+ \le M\lvert x(0)-x^*\rvert.
+\]
+故
+\begin{equation*}
+ \lvert x(1)-x^*\rvert\le M\lvert x(0)-x^*\rvert .
+ \tag{1.5.2}\label{e:contraction-step}
+\end{equation*}
+由于 \(M<1\)，\eqref{e:contraction-step} 表明 \(x(1)\) 仍在 \(J\) 内。归纳可得 \(\lvert x(n)-x^*\rvert\le M^n\lvert x(0)-x^*\rvert\)。给定 \(\varepsilon>0\)，取 \(\delta=\min\{\gamma,\varepsilon/(2M)\}\)。若 \(\lvert x(0)-x^*\rvert<\delta\)，则对所有 \(n>0\) 都有 \(\lvert x(n)-x^*\rvert<\varepsilon\)，这说明 \(x^*\) 稳定。又对任何 \(x(0)\in J\)，上式给出 \(x(n)\to x^*\)，因此 \(x^*\) 渐近稳定。\hfill\(\square\)
+
+第（ii）部分的证明留作第 1.5 节第 10 题。
+
+\noindent\textbf{注}\quad 动力系统文献中，若 \(\lvert f'(x^*)\rvert\ne1\)，则称平衡点 \(x^*\) 是双曲的。
+
+\medskip\noindent\textbf{例 1.14（Newton--Raphson 法）}\quad Newton--Raphson 法是求方程 \(g(x)=0\) 的根的著名数值方法之一，其中 \(g\) 连续可微。求零点 \(x^*\) 的 Newton 迭代为
+\begin{equation*}
+ x(n+1)=x(n)-\frac{g(x(n))}{g'(x(n))}.
+ \tag{1.5.3}\label{e:newton}
+\end{equation*}
+\(x(0)=x_0\) 是对根的初始猜测。记 \(f(x)=x-g(x)/g'(x)\)。当 \(g'(x^*)\ne0\) 时，\(g\) 的零点 \(x^*\) 也是 \eqref{e:newton} 的平衡点。若 \(g\) 在 \(x^*\) 邻域内二阶连续可微，则
+\[
+ \lvert f'(x^*)\rvert
+ =\left|1-\frac{[g'(x^*)]^2-g(x^*)g''(x^*)}{[g'(x^*)]^2}\right|
+ =0,
+\]
+因为 \(g(x^*)=0\)。由定理 1.13，只要 \(x_0\) 足够接近 \(x^*\)，就有 \(x(n)\to x^*\)。
+
+\begin{figure}[htbp]
+ \centering \ElaydiNewtonPlot
+ \caption{Newton 法。}\label{fig:e-newton}
+\end{figure}
+
+定理 1.13 没有涵盖 \(\lvert f'(x^*)\rvert=1\) 的非双曲情形。此时需要进一步分析平衡点 \(x^*\) 的稳定性，先讨论 \(f'(x^*)=1\) 的情形。
+
+\medskip\noindent\textbf{定理 1.15}\quad 设 \(x^*\) 是 \eqref{e:linearization-map} 的平衡点，\(f'(x^*)=1\)，且 \(f\) 在其邻域内三阶连续可微。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(f''(x^*)\ne0\)，则 \(x^*\) 不稳定。
+ \item 若 \(f''(x^*)=0,\ f'''(x^*)>0\)，则 \(x^*\) 不稳定。
+ \item 若 \(f''(x^*)=0,\ f'''(x^*)<0\)，则 \(x^*\) 渐近稳定。
+\end{enumerate}
+\noindent\textbf{证明（i）}\quad 当 \(f''(x^*)>0\) 时，曲线 \(y=f(x)\) 在平衡点附近向上弯曲。若 \(f''(x^*)<0\)，则向下弯曲。若 \(f''(x^*)>0\)，则在右侧的一小段区间 \(I=(x^*,x^*+\varepsilon)\) 上有 \(f'(x)>1\)。由中值定理，\(f(x)>x\) 对 \(x\in I\) 成立。从 \(I\) 内出发的迭代若始终留在一个更小的右邻域内，便会单调增加并收敛到该邻域闭包中的另一个不动点。这与 \(f(x)>x\) 矛盾，因此 \(x^*\) 不稳定。若 \(f''(x^*)<0\)，则 \(f'(x)>1\) 在左侧的小区间 \(I=(x^*-\varepsilon,x^*)\) 上成立。类似地，从该侧出发的迭代向左离开，故 \(x^*\) 仍不稳定。\hfill\(\square\)
+
+各情形的蛛网图见图 \ref{fig:e-qplus} 至图 \ref{fig:e-cminus}。第（ii）、（iii）部分的证明留作第 1.5 节第 14 题。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{2}{.44}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{不稳定。\(f''(x^*)>0\)，左侧半稳定。}\label{fig:e-qplus}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{2}{-.44}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{不稳定。\(f''(x^*)<0\)，右侧半稳定。}\label{fig:e-qminus}
+ \end{minipage}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{3}{.7}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{不稳定。\(f'(x^*)=1,\ f''(x^*)=0,\ f'''(x^*)>0\)。}\label{fig:e-cplus}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{3}{-.7}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{渐近稳定。\(f'(x^*)=1,\ f''(x^*)=0,\ f'''(x^*)<0\)。}\label{fig:e-cminus}
+ \end{minipage}
+\end{figure}
+
+下面借助上述结果讨论 \(f'(x^*)=-1\) 的情形。先介绍函数 \(f\) 的 Schwarzian 导数：
+\[
+ Sf(x)=\frac{f'''(x)}{f'(x)}-\frac32\left[\frac{f''(x)}{f'(x)}\right]^2
+ \qquad (f'(x)\ne0).
+\]
+注意，如果 \(f'(x^*)=-1\)，则 \(Sf(x^*)=-f'''(x^*)-\tfrac32[f''(x^*)]^2\)。
+
+\medskip\noindent\textbf{定理 1.16}\quad 设 \(x^*\) 是 \eqref{e:aut} 的平衡点，\(f'(x^*)=-1\)，且 \(f\) 在其邻域内三阶连续可微。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(Sf(x^*)<0\)，则 \(x^*\) 渐近稳定。
+ \item 若 \(Sf(x^*)>0\)，则 \(x^*\) 不稳定。
+\end{enumerate}
+\noindent\textbf{证明}\quad 考察方程
+\begin{equation*}
+ y(n+1)=g(y(n)),\qquad g(y)=f^2(y).
+ \tag{1.5.4}\label{e:second-iterate}
+\end{equation*}
+有两点值得注意。第一，\eqref{e:aut} 的平衡点 \(x^*\) 也是 \eqref{e:second-iterate} 的平衡点。第二，如果 \(x^*\) 对 \eqref{e:second-iterate} 渐近稳定（或不稳定），则它对 \eqref{e:aut} 同样如此。为什么？见第 1.5 节第 12 题。
+
+由链式法则，\(g'(y)=f'(f(y))f'(y)\)，所以 \(g'(x^*)=[f'(x^*)]^2=1\)，从而可用定理 1.15。再求二阶导数，
+\[
+ g''(y)=[f'(y)]^2 f''(f(y))+f'(f(y))f''(y).
+\]
+于是 \(g''(x^*)=0\)。由定理 1.15 的（ii）、（iii），可用 \(g'''(x^*)\) 的符号判定相应的稳定性。再用一次链式法则可得
+\begin{equation*}
+ g'''(x^*)=-2f'''(x^*)-3[f''(x^*)]^2 .
+ \tag{1.5.5}\label{e:schwarzian-second}
+\end{equation*}
+具体推导留作第 13 题。右端等于 \(2Sf(x^*)\)，于是第（i）、（ii）部分成立。\hfill\(\square\)
+
+\medskip\noindent\textbf{例 1.17}\quad 对差分方程 \(x(n+1)=x(n)^2+3x(n)\)，求平衡点并判定其稳定性。
+
+\noindent\textbf{解}\quad 平衡点是 \(0\) 与 \(-2\)，且 \(f'(x)=2x+3\)。由于 \(f'(0)=3\)，由定理 1.13 可知 \(0\) 不稳定。又 \(f'(-2)=-1\)，由 \eqref{e:schwarzian-second} 得到 \(g'''(-2)=-2f'''(-2)-3[f''(-2)]^2=-12<0\)。定理 1.16 表明 \(-2\) 渐近稳定。蛛网图见图 \ref{fig:e-quadratic-example}。
+
+\begin{figure}[htbp]
+ \centering \ElaydiQuadraticWeb
+ \caption{\(x(n+1)=x(n)^2+3x(n)\) 的阶梯图。}\label{fig:e-quadratic-example}
+\end{figure}
+
+\noindent\textbf{注}\quad 上例的结果可推广到一般二次映射 \(Q(x)=ax^2+bx+c\)，其中 \(a\ne0\)。设 \(x^*\) 是 \(Q\) 的平衡点，即 \(Q(x^*)=x^*\)。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(Q'(x^*)=-1\)，则由定理 1.16，\(x^*\) 渐近稳定。在此情形中，\(Q\) 有两个平衡点
+ \[
+  x_1^*=\frac{1-b-\sqrt{(b-1)^2-4ac}}{2a},\qquad
+  x_2^*=\frac{1-b+\sqrt{(b-1)^2-4ac}}{2a}.
+ \]
+ 当 \((b-1)^2=4ac+4\) 时，\(Q'(x_1^*)=-1\)，且 \(Q'(x_2^*)\ne-1\)。由此 \(x_1^*\) 渐近稳定。见第 8 题。
+ \item 若 \(Q'(x^*)=1\)，由定理 1.15 知 \(x^*\) 不稳定。此时只有一个平衡点 \(x^*=(1-b)/(2a)\)。因此，当 \((b-1)^2=4ac\) 时，\(x^*\) 不稳定。
+\end{enumerate}
+
+\noindent\textbf{注}
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(f'(x^*)=1\) 且 \(f''(x^*)=f'''(x^*)=0\)，定理 1.15 无法判定稳定性。例如，映射 \(f(x)=x+(x-1)^4\) 在不动点 \(x^*=1\) 处有 \(f'(x^*)=1,\ f''(x^*)=f'''(x^*)=0\)，但 \(f^{(4)}(x^*)=24>0\)。这里 \(f^{(4)}\) 表示四阶导数。
+ \item 若 \(f'(x^*)=-1\) 且 \(Sf(x^*)=0\)，定理 1.16 无法判定稳定性。例如 \(f(x)=-x+2x^2-4x^3\)，在不动点 \(x^*=0\) 处有 \(f'(x^*)=-1,\ Sf(x^*)=0\)。
+\end{enumerate}
+附录 A 介绍 Dannan、Elaydi 和 Ponomarenko 于 2003 年建立的一般理论［30］，并将判定上述两个例子中不动点的稳定性。
+
+\subsection*{第 1.5 节习题}
+\addcontentsline{toc}{subsection}{第 1.5 节习题}
+第 1–7 题求平衡点，并用定理 1.13、1.15、1.16 判定其稳定性。
+\begin{enumerate}[label=\arabic*.]
+ \item \(x(n+1)=\tfrac12[x(n)^3+x(n)]\)。
+ \item \(x(n+1)=x(n)^2+\tfrac18\)。
+ \item \(x(n+1)=\arctan x(n)\)。
+ \item \(x(n+1)=x(n)^2\)。
+ \item \(x(n+1)=x(n)^3+x(n)\)。
+ \item \(x(n+1)=\dfrac{\alpha x(n)}{1+\beta x(n)},\quad\alpha>1,\ \beta>0\)。
+ \item \(x(n+1)=-x(n)^3-x(n)\)。
+ \item 设 \(Q(x)=ax^2+bx+c,\ a\ne0\)，且 \(x^*\) 是 \(Q\) 的不动点。证明：
+ \begin{enumerate}[label=(\roman*)]
+  \item 若 \(Q'(x^*)=-1\)，则 \(x^*\) 渐近稳定。再证明上文对应注（i）的其余结论。
+  \item 若 \(Q'(x^*)=1\)，则 \(x^*\) 不稳定。再证明上文对应注（ii）的其余结论。
+ \end{enumerate}
+ \item 在 \eqref{e:newton} 中，设 \(g\) 在 \(x^*\) 附近二阶连续可微，且 \(g(x^*)=g'(x^*)=0,\ g''(x^*)\ne0\)。证明将 Newton 映射在 \(x^*\) 处连续延拓后，\(x^*\) 是其平衡点。%
+ \footnote{译校注：原式在这个二重根处的商为 \(0/0\)，须先连续延拓。}
+ \item 证明定理 1.13 的第（ii）部分。
+ \item 证明若 \(x^*\) 是 \eqref{e:linearization-map} 的平衡点，则它也是 \eqref{e:second-iterate} 的平衡点。说明反命题一般不成立。对哪类映射 \(f\)，反命题成立？
+ \item 证明若 \eqref{e:linearization-map} 的平衡点 \(x^*\) 对 \eqref{e:second-iterate} 渐近稳定（或不稳定），则对 \eqref{e:aut} 也渐近稳定（或不稳定）。
+ \item 验证公式 \eqref{e:schwarzian-second}。
+ \item 证明定理 1.15 的第（ii）、（iii）部分。
+ \item （半稳定的定义）设 \(x^*\) 是 \(x(n+1)=f(x(n))\) 的平衡点。若对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得 \(0<x(0)-x^*<\delta\) 时，对所有 \(n\ge0\) 有 \(\lvert x(n)-x^*\rvert<\varepsilon\)，则称 \(x^*\) 从右侧半稳定。左侧半稳定类似定义。若此外还存在 \(\eta>0\)，使 \(0<x(0)-x^*<\eta\)（左侧取 \(0<x^*-x(0)<\eta\)）时都有 \(x(n)\to x^*\)，则相应地称 \(x^*\) 从右侧（或左侧）半渐近稳定。
+
+ 设 \(f'(x^*)=1\) 且 \(f''(x^*)\ne0\)。证明：
+ \begin{enumerate}[label=(\roman*)]
+  \item \(f''(x^*)<0\) 时，\(x^*\) 从右侧半渐近稳定。
+  \item \(f''(x^*)>0\) 时，\(x^*\) 从左侧半渐近稳定。
+ \end{enumerate}
+ \item 判定平衡点 \(x^*=0\) 从哪一侧半渐近稳定。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(x(n+1)=x(n)^3+x(n)^2+x(n)\)。
+  \item \(x(n+1)=x(n)^3-x(n)^2+x(n)\)。
+ \end{enumerate}
+\end{enumerate}
+\FloatBarrier

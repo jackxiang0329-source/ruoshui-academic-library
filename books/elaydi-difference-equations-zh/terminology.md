@@ -22,3 +22,9 @@
 | eventually fixed point | 最终不动点 |
 | stair step / cobweb diagram | 阶梯图 / 蛛网图 |
 | dyadic rational | 二进有理数 |
+| step size | 步长 |
+| Euler’s method | Euler 法 |
+| nonstandard scheme | 非标准格式 |
+| hyperbolic equilibrium point | 双曲平衡点 |
+| Schwarzian derivative | Schwarzian 导数 |
+| semiasymptotically stable | 半渐近稳定 |

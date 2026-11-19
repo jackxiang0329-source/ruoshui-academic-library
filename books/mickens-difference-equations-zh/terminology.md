@@ -20,3 +20,8 @@
 | falling factorial | 下降阶乘 |
 | factorial polynomial | 阶乘多项式 |
 | Stirling numbers of the first / second kind | 第一类 / 第二类 Stirling 数 |
+| antidifference | 反差分 |
+| summation by parts | 分部求和 |
+| definite sum | 定和 |
+| indefinite sum | 不定和 |
+| Abel transformation | Abel 变换 |
