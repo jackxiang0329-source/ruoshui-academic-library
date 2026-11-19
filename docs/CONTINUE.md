@@ -11,4 +11,4 @@
 
 ## 三种考研题源
 
-[考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计登记并复核 1187 条，本批新增 113 道，涵盖《考点解析》第 6 章、博士家园北大及南京大学专卷、刘博雷和伊平本多元微分与二次型。中科院三处缺题经复查仍待异本补全。各题源的页码、题量和续录断点见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)。
+[考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计登记 1573 条。本批新增 120 条，覆盖《考点解析》第 7 章定积分考点余题、武汉大学 2003–2005 年卷，以及刘博雷、伊平本线性变换 §14.2.1 第 1–20 题。中科院 2007 年数分第 9 题增补双向索引，其余三处缺题待核。详见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)与[勘误](../exams/graduate-entrance-problems/ERRATA.md)。
