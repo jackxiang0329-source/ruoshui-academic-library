@@ -141,3 +141,9 @@
 | mixed differential and difference equation | 微分与差分混合方程 |
 | Appell sequence | Appell 序列 |
 | Euler number | Euler 数 |
+| functional equation | 函数方程 |
+| translation invariance | 平移不变性 |
+| scale invariance | 尺度不变性 |
+| phase function | 相位函数 |
+| Jacobi elliptic function | Jacobi 椭圆函数 |
+| complete elliptic integral of the first kind | 第一类完全椭圆积分 |

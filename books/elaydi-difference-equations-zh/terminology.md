@@ -155,3 +155,8 @@
 | controllability matrix | 能控矩阵 |
 | controllability to the origin | 能控到原点 |
 | controllable canonical form | 能控标准形 |
+| observability | 能观性 |
+| observability matrix | 能观矩阵 |
+| observability canonical form | 能观标准形 |
+| dual system | 对偶系统 |
+| constructibility | 可构造性 |

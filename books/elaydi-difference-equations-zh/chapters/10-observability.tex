@@ -1,0 +1,289 @@
+% 原书印页 446–456，上传 PDF 第 459–469 页。
+\section{能观性}
+
+上一节中，系统的可观测输出就是状态 $x(n)$，见图~\ref{fig:e-10-6}。实际系统的状态常不能直接测量，只能测得与它有关的输出 $y(n)$。这类系统的数学模型为
+\begin{equation*}\tag{10.3.1}\label{e:10.3.1}
+ \begin{aligned}x(n+1)&=Ax(n)+Bu(n),\\ y(n)&=Cx(n),\end{aligned}
+\end{equation*}
+其中 $A,B,C$ 分别是 $k\times k$、$k\times m$、$r\times k$ 的矩阵，输入 $u(n)$ 为 $m$ 维向量，输出 $y(n)$ 为 $r$ 维向量，见图~\ref{fig:e-10-7}。
+
+{%
+\newcommand{\obsoutputdiagram}[1]{%
+ \begin{tikzpicture}[>=Stealth,box/.style={draw,minimum width=9mm,minimum height=5mm}]
+  \node[box] (b) at (-3,0) {$B$};
+  \node[draw,circle,inner sep=1pt] (p) at (-2,0) {$+$};
+  \node[box] (z) at (0,0) {$z^{-1}$};
+  \node[box] (a) at (0,-.83) {$A$};
+  \draw[->] (-4.5,0) -- node[above] {$u(n)$} (b.west);
+  \draw[->] (b) -- (p);
+  \draw[->] (p) -- node[above] {$x(n+1)$} (z);
+  \coordinate (x) at (1.85,0);
+  \draw (z.east) -- node[above] {$x(n)$} (x);
+  \draw[->] (x) |- (a.east);
+  \draw[->] (a.west) -| (p.south);
+  #1
+ \end{tikzpicture}%
+}
+\begin{figure}[htbp]
+ \centering
+ \obsoutputdiagram{\draw[->] (x) -- (4.3,0) node[right] {$y(n)$};}
+ \caption{输出等于状态，即 $y(n)=x(n)$。}
+ \label{fig:e-10-6}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \obsoutputdiagram{%
+  \node[box] (c) at (2.9,0) {$C$};
+  \draw[->] (x) -- (c.west);
+  \draw[->] (c.east) -- (4.3,0) node[right] {$y(n)$};}
+ \caption{输入–输出系统 $y(n)=Cx(n)$。}
+ \label{fig:e-10-7}
+\end{figure}
+}
+
+能观性的基本含义是利用可测输出和已知输入恢复未测状态。若对每个 $n_0\ge0$ 均存在有限的 $N>n_0$，使得从 $n_0$ 到 $N$ 的输入和输出足以唯一确定 $x(n_0)$，则称 \eqref{e:10.3.1} 完全能观。
+
+\paragraph{例 10.12}
+图~\ref{fig:e-10-8} 的系统为
+\[
+ \begin{aligned}
+ x_1(n+1)&=a_1x_1(n)+b_1u(n),\\
+ x_2(n+1)&=a_2x_2(n)+b_2u(n),\\
+ y(n)&=x_1(n).
+ \end{aligned}
+\]
+输出只由已知输入与 $x_1(0)$ 决定，无法从中确定 $x_2(0)$，故系统不完全能观。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,box/.style={draw,minimum width=9mm,minimum height=5mm}]
+  \coordinate (u) at (-4.3,.9);
+  \node[left] at (u) {$u(n)$};
+  \foreach \j/\y in {1/.9,2/-.74}{
+   \node[box] (b\j) at (-3,\y) {$b_\j$};
+   \node[draw,circle,inner sep=1pt] (p\j) at (-1.94,\y) {$+$};
+   \node[box] (z\j) at (.3,\y) {$z^{-1}$};
+   \node[box,below=4mm of z\j] (a\j) {$a_\j$};
+   \coordinate (x\j) at (2.27,\y);
+   \draw[->] (u) |- (b\j.west);
+   \draw[->] (b\j) -- (p\j);
+   \draw[->] (p\j) -- node[above] {$x_\j(n+1)$} (z\j);
+   \draw[->] (z\j.east) -- node[above] {$x_\j(n)$} (x\j) |- (a\j.east);
+   \draw[->] (a\j.west) -| (p\j.south);
+  }
+  \draw[->] (x1) -- (3.5,.9) node[right] {$y(n)$};
+ \end{tikzpicture}
+ \caption{只有第一个状态分量能观测到的系统。}
+ \label{fig:e-10-8}
+\end{figure}
+
+由常数变易公式 \eqref{e:3.2.14}，
+\[
+ y(n)=CA^{n-n_0}x(n_0)+\sum_{j=n_0}^{n-1}CA^{n-j-1}Bu(j).
+\]
+和式的各项均可由已知输入计算，因此可以从输出中扣去。判别能观性时，只需研究零输入模型。
+
+\paragraph{定理 10.13}
+系统 \eqref{e:10.3.1} 完全能观，当且仅当 $rk\times k$ 的能观矩阵
+\begin{equation*}\tag{10.3.2}\label{e:10.3.2}
+ V=\begin{pmatrix}C\\CA\\CA^2\\\vdots\\CA^{k-1}\end{pmatrix}
+\end{equation*}
+的秩为 $k$。
+
+\textit{证明。}取 $n_0=0$，设 $x(0)=x_0$。由常数变易公式，
+\begin{equation*}\tag{10.3.3}\label{e:10.3.3}
+ y(n)=C\left(A^nx_0+\sum_{j=0}^{n-1}A^{n-j-1}Bu(j)\right).
+\end{equation*}
+令
+\begin{equation*}\tag{10.3.4}\label{e:10.3.4}
+ \widehat y(n)=y(n)-\sum_{j=0}^{n-1}CA^{n-j-1}Bu(j),
+\end{equation*}
+则
+\begin{equation*}\tag{10.3.5}\label{e:10.3.5}
+ \widehat y(n)=CA^n x_0.
+\end{equation*}
+将 $n=0,\ldots,k-1$ 的等式依次叠置，得
+\begin{equation*}\tag{10.3.6}\label{e:10.3.6}
+ \begin{pmatrix}\widehat y(0)\\\widehat y(1)\\\vdots\\\widehat y(k-1)\end{pmatrix}=\begin{pmatrix}C\\CA\\\vdots\\CA^{k-1}\end{pmatrix}x_0 .
+\end{equation*}
+若 $\operatorname{rank}V=k$，则 $V$ 的核为零，因此真实观测数据恰好确定一个初态。原书将 $\operatorname{range}V$ 误写为 $\mathbb R^k$，此处用的是满列秩。
+
+反之，记前 $N$ 次观测对应的矩阵为
+\begin{equation*}\tag{10.3.7}\label{e:10.3.7}
+ V(N)=\begin{pmatrix}C\\CA\\\vdots\\CA^{N-1}\end{pmatrix}=\bigl[C^\mathsf T,A^\mathsf T C^\mathsf T,\ldots,(A^\mathsf T)^{N-1}C^\mathsf T\bigr]^\mathsf T .
+\end{equation*}
+将引理 10.6 应用于右侧转置后的分块矩阵，得 $\operatorname{rank}V(N)=\operatorname{rank}V$（$N\ge k$）。若有限个观测足以确定初态，则对应的 $V(N)$ 有满列秩，进而 $V$ 有满列秩。证毕。
+
+这里 $B$ 不影响能观性，所以可直接讨论矩阵对 $(A,C)$。
+
+\paragraph{重看例 10.12}
+这里 $A=\operatorname{diag}(a_1,a_2)$、$B=(b_1,b_2)^\mathsf T$、$C=(1,0)$，故
+$V=\bigl(\begin{smallmatrix}1&0\\a_1&0\end{smallmatrix}\bigr)$ 的秩为 1，与直接分析一致。原书把该例的回引编号印成 10.3。
+
+\paragraph{例 10.14}
+图~\ref{fig:e-10-9} 所示模型为
+\[
+ \begin{aligned}
+ x_1(n+1)&=x_2(n),\\
+ x_2(n+1)&=-x_1(n)+2x_2(n)+u(n),\\
+ y(n)&=c_1x_1(n)+c_2x_2(n).
+ \end{aligned}
+\]
+于是 $A=\bigl(\begin{smallmatrix}0&1\\-1&2\end{smallmatrix}\bigr)$、
+$B=(0,1)^\mathsf T$、$C=(c_1,c_2)$ 且
+\[
+ V=\begin{pmatrix}c_1&c_2\\-c_2&c_1+2c_2\end{pmatrix}.
+\]
+把第一列加至第二列后，第二列的两个元素均为 $c_1+c_2$。故 $\det V=(c_1+c_2)^2$，系统完全能观的充要条件为 $c_1+c_2\ne0$。此外 $[B,AB]$ 的行列式为 $-1$，故系统完全能控。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,box/.style={draw,minimum width=9mm,minimum height=5mm}]
+  \node[draw,circle,inner sep=1pt] (p) at (-3.8,0) {$+$};
+  \node[box] (d2) at (-1.9,0) {$z^{-1}$};
+  \node[box] (d1) at (.35,0) {$z^{-1}$};
+  \node[box] (c1) at (2.05,0) {$c_1$};
+  \node[box] (c2) at (2.05,.92) {$c_2$};
+  \node[draw,circle,inner sep=1pt] (s) at (3.15,0) {$+$};
+  \node[box] (a2) at (-1.9,-.68) {$2$};
+  \node[box] (a1) at (-1.9,-1.35) {$-1$};
+  \draw[->] (-5,0) -- node[above] {$u(n)$} (p);
+  \draw[->] (p) -- node[above] {$x_2(n+1)$} (d2);
+  \draw[->] (d2) -- node[above] {$x_2(n)$} (d1);
+  \draw[->] (d1) -- node[above] {$x_1(n)$} (c1);
+  \draw[->] (-.75,0) |- (c2.west);
+  \draw[->] (c2.east) -| (s.north);
+  \draw[->] (c1) -- (s);
+  \draw[->] (s) -- (4.3,0) node[right] {$y(n)$};
+  \draw[->] (-.75,0) |- (a2.east);
+  \draw[->] (1.21,0) |- (a1.east);
+  \draw[->] (a2.west) -- (-3.8,-.68) -- (p.south);
+  \draw (a1.west) -| (-3.8,-.68);
+ \end{tikzpicture}
+ \caption{例 10.14 的系统，当 $c_1+c_2\ne0$ 时完全能观且完全能控。}
+ \label{fig:e-10-9}
+\end{figure}
+
+\paragraph{例 10.15（由位置恢复恒力）}
+例 10.10 用外力 $u$ 控制小车。反过来，若外力是未知常数，能否从位置观测中求出它？在 \eqref{e:10.2.8} 中增加 $\dot u=0$，得到
+\[
+ \frac{\mathrm d}{\mathrm dt}\begin{pmatrix}x\\v\\u\end{pmatrix}
+ =\begin{pmatrix}0&1&0\\-k/m&-b/m&1/m\\0&0&0\end{pmatrix}
+ \begin{pmatrix}x\\v\\u\end{pmatrix},\qquad
+ y=\begin{pmatrix}1&0&0\end{pmatrix}\begin{pmatrix}x\\v\\u\end{pmatrix}.
+\]
+取 $m=1,k=2,b=3$。连续状态矩阵 $\widehat A=P\Lambda P^{-1}$，其中
+\[
+ \Lambda=\operatorname{diag}(-1,-2,0),\qquad
+ P=\begin{pmatrix}1&1&1\\-1&-2&0\\0&0&2\end{pmatrix}.
+\]
+记 $r=e^{-T}$。计算 $A=e^{\widehat A T}=P e^{\Lambda T}P^{-1}$ 得
+\[
+ A=\begin{pmatrix}
+ 2r-r^2&r-r^2&(1-r)^2/2\\
+ -2r+2r^2&-r+2r^2&r-r^2\\
+ 0&0&1
+ \end{pmatrix}.
+\]
+由 $A^2=e^{2\widehat A T}$，
+\[
+ V=\begin{pmatrix}
+ 1&0&0\\
+ 2r-r^2&r-r^2&(1-r)^2/2\\
+ 2r^2-r^4&r^2-r^4&(1-r^2)^2/2
+ \end{pmatrix}.
+\]
+其行列式为 $r(1-r)^2(1-r^2)/2$，对每个 $T>0$ 均非零。因此从三次连续采样的位置可以恢复完整状态，包括未知恒力。矩阵指数的第三列及行列式已按对角化重算。
+
+\paragraph{定义 10.16}
+系统 \eqref{e:10.3.1} 的对偶系统为
+\begin{equation*}\tag{10.3.8}\label{e:10.3.8}
+ \begin{aligned}x(n+1)&=A^\mathsf T x(n)+C^\mathsf T u(n),\\ y(n)&=B^\mathsf T x(n).\end{aligned}
+\end{equation*}
+对偶的能控矩阵是 $V^\mathsf T$，其能观矩阵为原系统能控矩阵的转置。由于矩阵同其转置的秩相同，得到以下结果。
+
+\paragraph{定理 10.17（对偶原理）}
+系统 \eqref{e:10.3.1} 完全能控，当且仅当其对偶系统完全能观。
+
+与能控到原点对偶的性质称为可构造性。若存在正整数 $N$，使输入 $u(0),\ldots,u(N-1)$ 与输出 $y(0),\ldots,y(N-1)$ 足以确定终态 $x(N)$，则称系统可构造。给定输入后，产生相同输出的任意两个初态之差在 $\ker V(N)$ 内，终态之差为 $A^N$ 作用于该初态之差。因此可构造性等价于 $\ker V(N)\subseteq\ker A^N$。取正交补，得到
+$\operatorname{range}((A^\mathsf T)^N)\subseteq\operatorname{range}(V(N)^\mathsf T)$，正是对偶系统能控到原点的条件。完全能观必蕴含可构造，因为确定初态后即可递推到终态。若 $A$ 非奇异，则终态也唯一确定初态，两性质等价。见图~\ref{fig:e-10-10}。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \node (a) at (-2.6,0) {完全能控};
+  \node (b) at (2.6,0) {能控到原点};
+  \node (c) at (-2.6,-1.6) {完全能观};
+  \node (d) at (2.6,-1.6) {可构造};
+  \draw[->] (a.east) to[bend left=12] (b.west);
+  \draw[->] (b.west) to[bend left=12] node[below] {$\det A\ne0$} (a.east);
+  \draw[->] (c.east) to[bend left=12] (d.west);
+  \draw[->] (d.west) to[bend left=12] node[below] {$\det A\ne0$} (c.east);
+  \draw[<->] (a) -- node[left] {对偶} (c);
+  \draw[<->] (b) -- node[right] {对偶} (d);
+ \end{tikzpicture}
+ \caption{能控性、能观性与可构造性的关系。}
+ \label{fig:e-10-10}
+\end{figure}
+
+\paragraph{例 10.18}
+例 10.8 的对偶系统有
+$A=\bigl(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\bigr)$、
+$B=(1,0)^\mathsf T$、$C=(1,0)$。
+$V=\bigl(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\bigr)$ 的秩为 1，故系统不完全能观。不过，由 $x_1(1)=y(1)$、$x_1(2)=u(1)$、$x_2(2)=x_1(1)$，可确定 $x(2)$，所以系统可构造。
+
+\subsection{能观标准形}
+
+设单输入、单输出系统
+\begin{equation*}\tag{10.3.9}\label{e:10.3.9}
+ x(n+1)=Ax(n)+bu(n),\qquad y(n)=Cx(n)
+\end{equation*}
+完全能观，其中 $b$ 为 $k$ 维列向量，$C$ 为 $k$ 维行向量。能观矩阵 $V$ 是非奇异方阵。类似 §10.2，可以构造两种能观标准形。先令 $z(n)=Vx(n)$，得到
+\begin{equation*}\tag{10.3.10}\label{e:10.3.10}
+ z(n+1)=\overline A z(n)+\overline b u(n),\qquad y(n)=\overline c z(n),
+\end{equation*}
+其中 $p_1,\ldots,p_k$ 为 $A$ 的特征多项式系数，并且
+\begin{equation*}\tag{10.3.11}\label{e:10.3.11}
+ \overline A=\begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\ddots&\ddots&\vdots\\0&0&0&\cdots&1\\-p_k&-p_{k-1}&-p_{k-2}&\cdots&-p_1\end{pmatrix},\quad \overline c=e_1^\mathsf T,\qquad\overline b=Vb.
+\end{equation*}
+验证留作习题 10。将对偶系统化成输入为 $e_k$ 的能控标准形 \eqref{e:10.2.15}，再取转置，便得到另一种能观标准形：
+\begin{equation*}\tag{10.3.12}\label{e:10.3.12}
+ \widetilde A=\begin{pmatrix}0&0&\cdots&0&-p_k\\1&0&\cdots&0&-p_{k-1}\\0&1&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&-p_2\\0&\cdots&0&1&-p_1\end{pmatrix},\qquad \widetilde c=e_k^\mathsf T.
+\end{equation*}
+
+\subsection*{习题 10.3}
+\begin{enumerate}
+ \item 对 \eqref{e:10.3.1}，令 $A=\bigl(\begin{smallmatrix}0&1\\2&-1\end{smallmatrix}\bigr)$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 $C=(0,2)$，证明 $(A,C)$ 能观。取零输入，若 $y(0)=a,y(1)=b$，求 $x(0)$。
+  \item 若 $C=(2,1)$，证明 $(A,C)$ 不完全能观。
+ \end{enumerate}
+ \item 判定下列矩阵对的能观性：
+ \[
+ A=\begin{pmatrix}0&1&0\\0&0&1\\-1/4&1/4&1\end{pmatrix},
+ \qquad C=\begin{pmatrix}2&-3&-2\\2&3&1\end{pmatrix}.
+ \]
+ \item 设 $A=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$、$B=(1,1)^\mathsf T$、$C=(1,0)$。求系统既完全能控又完全能观时 $a,b,c,d$ 满足的条件。
+ \item 判定下列矩阵对的能观性：
+ \[
+ A=\begin{pmatrix}2&1&0&0&0\\0&2&1&0&0\\0&0&2&0&0\\0&0&0&-3&1\\0&0&0&0&-3\end{pmatrix},
+ \qquad C=\begin{pmatrix}1&1&1&0&1\\0&1&1&1&0\end{pmatrix}.
+ \]
+ \item 取第 4 题的 $A$，令 $C=\bigl(\begin{smallmatrix}1&1&1&0&1\\0&1&1&0&0\end{smallmatrix}\bigr)$，判定 $(A,C)$ 的能观性。
+ \item 设 $A=\bigl(\begin{smallmatrix}A_{11}&0\\A_{21}&A_{22}\end{smallmatrix}\bigr)$，$C=(C_1\ \ 0)$。设各块大小分别为 $r\times r$、$m\times r$、$m\times m$ 和 $p\times r$，且 $m>0$。证明该系统不完全能观。
+ \item 设 $A$ 的最小多项式次数为 $d$，$C$ 的秩为 $r$，并令 $q=\min(d-1,k-r)$。证明完全能观等价于纵向叠置 $C,CA,\ldots,CA^q$ 所得矩阵的秩为 $k$。原书给出的上标 $d-r$ 在多输出时一般不成立。
+ \item 证明完全能观等价于 $V^\mathsf T V$ 正定。
+ \item 设 $z(n+k)+p_1z(n+k-1)+\cdots+p_kz(n)=u(n)$，$y(n)=cz(n)$。证明若 $c\ne0$，则系统完全能观。
+ \item 验证 $z(n)=Vx(n)$ 给出 \eqref{e:10.3.11} 中的能观标准形。
+ \item 若 $P^{-1}AP$ 为对角矩阵，证明完全能观等价于 $CP$ 按每个特征值所取的列组均有满列秩。若特征值互异，只需检查 $CP$ 没有全零列。
+ \item 若 $P^{-1}AP$ 为上超对角线取 1 的 Jordan 标准形，证明完全能观等价于下列条件：对每个特征值，$CP$ 中对应其各 Jordan 块首列的列组均有满列秩。对单输出，这要求每个特征值恰有一个 Jordan 块，且对应首列非零。
+ \item 设 $P$ 非奇异。证明若 $(A,C)$ 完全能观，则 $(P^{-1}AP,CP)$ 也完全能观。
+ \item 证明若 $A$ 非奇异，则完全能观性与可构造性等价。
+ \item 设 \eqref{e:10.3.1} 完全能观且 $C$ 是行向量。记 $M=[C^\mathsf T,A^\mathsf T C^\mathsf T,\ldots,(A^\mathsf T)^{k-1}C^\mathsf T]$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $M^\mathsf T A(M^\mathsf T)^{-1}$ 是 \eqref{e:10.3.11} 中由特征多项式系数确定的伴随矩阵。
+  \item 令 $\widetilde x=M^\mathsf T x$，写出相应标准形及其对偶的能控标准形，由此推出完全能观对 $C$ 的一个必要条件。
+ \end{enumerate}
+ \item 设 $A$ 非奇异，$C$ 为行向量。证明零输入系统完全能观，当且仅当以 $C,CA^{-1},\ldots,CA^{-k+1}$ 为行的矩阵非奇异。
+\end{enumerate}
