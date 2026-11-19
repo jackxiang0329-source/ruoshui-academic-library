@@ -1,0 +1,288 @@
+\chapter{一阶差分方程的动力学}
+
+% 原书 pp. 1–2，上传 PDF pp. 19–20。
+\section{引言}
+差分方程通常描述某种现象随时间的演化。例如，若某个种群的世代是离散的，则第 \(n+1\) 代的规模 \(x(n+1)\) 是第 \(n\) 代的规模 \(x(n)\) 的函数。这一关系可表示成差分方程
+\begin{equation*}
+ x(n+1)=f(x(n)). \tag{1.1.1}\label{e:aut}
+\end{equation*}
+也可以换一个角度看这个问题。从一点 \(x_0\) 出发，可生成序列
+\[
+ x_0,\quad f(x_0),\quad f(f(x_0)),\quad f(f(f(x_0))),\quad\ldots .
+\]
+为简便起见，约定 \(f^2(x_0)=f(f(x_0))\)、\(f^3(x_0)=f(f(f(x_0)))\)，依此类推。称 \(f(x_0)\) 为 \(x_0\) 在 \(f\) 下的一次迭代，称 \(f^2(x_0)\) 为二次迭代。一般地，\(f^n(x_0)\) 为 \(n\) 次迭代。定义 \(f^0(x_0)=x_0\)，所有正向迭代组成的集合 \(\{f^n(x_0):n\ge0\}\) 称为 \(x_0\) 的正向轨道，记作 \(O(x_0)\)。这种迭代过程是离散动力系统的一个例子。令 \(x(n)=f^n(x_0)\)，则
+\[
+ x(n+1)=f^{n+1}(x_0)=f[f^n(x_0)]=f(x(n)),
+\]
+从而回到方程 \eqref{e:aut}。注意 \(x(0)=f^0(x_0)=x_0\)。
+
+例如，取 \(f(x)=x^2\)、\(x_0=0.6\)。为求迭代序列 \(\{f^n(x_0)\}\)，在计算器中输入 \(0.6\)，再反复按平方键，得到
+\[
+ 0.6,\quad 0.36,\quad 0.1296,\quad 0.01679616,\quad\ldots .
+\]
+再按几次，读者就会相信 \(f^n(0.6)\) 趋于 \(0\)。请验证：对所有 \(x_0\in(0,1)\)，当 \(n\to\infty\) 时 \(f^n(x_0)\to0\)；若 \(x_0\notin[-1,1]\)，则 \(f^n(x_0)\to+\infty\)。显然，对所有正整数 \(n\)，有 \(f^n(0)=0\)、\(f^n(1)=1\)，且 \(f^n(-1)=1\)。
+
+由此可见，差分方程和离散动力系统是同一个问题的两个方面。例如，数学家谈到差分方程时通常指它的分析理论，谈到离散动力系统时则往往着眼于它的几何和拓扑性质。
+
+若把 \eqref{e:aut} 中的 \(f\) 换成二元函数 \(g\colon\mathbb Z_+\times\mathbb R\to\mathbb R\)，其中 \(\mathbb Z_+\) 是非负整数集，\(\mathbb R\) 是实数集，则得到
+\begin{equation*}
+ x(n+1)=g(n,x(n)). \tag{1.1.2}\label{e:nona}
+\end{equation*}
+称 \eqref{e:nona} 为非自治或时变方程，称 \eqref{e:aut} 为自治或时不变方程。研究 \eqref{e:nona} 要复杂得多，难以直接套用一阶方程的离散动力系统理论。给定初始条件 \(x(n_0)=x_0\)，则在 \(n\ge n_0\) 时，\eqref{e:nona} 有唯一解 \(x(n)\equiv x(n,n_0,x_0)\)，满足 \(x(n_0,n_0,x_0)=x_0\)。迭代即可得到这一结论：
+\begin{align*}
+ x(n_0+1,n_0,x_0)&=g(n_0,x(n_0))=g(n_0,x_0),\\
+ x(n_0+2,n_0,x_0)&=g(n_0+1,x(n_0+1))=g(n_0+1,g(n_0,x_0)),\\
+ x(n_0+3,n_0,x_0)&=g(n_0+2,x(n_0+2))\\
+ &=g[n_0+2,g(n_0+1,g(n_0,x_0))].
+\end{align*}
+依次类推，对 \(n>n_0\)，有 \(x(n,n_0,x_0)=g[n-1,x(n-1,n_0,x_0)]\)。
+
+% 原书 pp. 2–9，上传 PDF pp. 20–27；止于 §1.3 之前。
+\section{一阶线性差分方程}
+本节考察 \eqref{e:aut} 和 \eqref{e:nona} 最简单的特例，即线性方程。典型的一阶齐次线性方程为
+\begin{equation*}
+ x(n+1)=a(n)x(n),\qquad x(n_0)=x_0,\qquad n\ge n_0\ge0,
+ \tag{1.2.1}\label{e:hom}
+\end{equation*}
+相应的非齐次方程为
+\begin{equation*}
+ y(n+1)=a(n)y(n)+g(n),\qquad y(n_0)=y_0,\qquad n\ge n_0\ge0,
+ \tag{1.2.2}\label{e:inhom}
+\end{equation*}
+其中两式均假设 \(a(n)\ne0\)，且 \(a(n)\)、\(g(n)\) 是在 \(n\ge n_0\ge0\) 时定义的实值函数。
+
+简单迭代即可求出 \eqref{e:hom} 的解：
+\begin{align*}
+ x(n_0+1)&=a(n_0)x(n_0)=a(n_0)x_0,\\
+ x(n_0+2)&=a(n_0+1)x(n_0+1)=a(n_0+1)a(n_0)x_0,\\
+ x(n_0+3)&=a(n_0+2)x(n_0+2)=a(n_0+2)a(n_0+1)a(n_0)x_0.
+\end{align*}
+由归纳法可得 \(x(n)=a(n-1)a(n-2)\cdots a(n_0)x_0\)，即
+\begin{equation*}
+ x(n)=\left(\prod_{i=n_0}^{n-1}a(i)\right)x_0.
+ \tag{1.2.3}\label{e:product}
+\end{equation*}
+非齐次方程 \eqref{e:inhom} 的唯一解可如下求出：
+\begin{align*}
+ y(n_0+1)&=a(n_0)y_0+g(n_0),\\
+ y(n_0+2)&=a(n_0+1)y(n_0+1)+g(n_0+1)\\
+ &=a(n_0+1)a(n_0)y_0+a(n_0+1)g(n_0)+g(n_0+1).
+\end{align*}
+现在用归纳法证明，对所有 \(n\ge n_0\)，有
+\begin{equation*}
+ y(n)=\left(\prod_{i=n_0}^{n-1}a(i)\right)y_0
+   +\sum_{r=n_0}^{n-1}\left(\prod_{i=r+1}^{n-1}a(i)\right)g(r).
+ \tag{1.2.4}\label{e:sum}
+\end{equation*}
+当 \(n=n_0\) 时，右端等于 \(y_0\)。假设公式在 \(n=k\) 时成立。由 \eqref{e:inhom} 得 \(y(k+1)=a(k)y(k)+g(k)\)，代入 \eqref{e:sum} 得
+\begin{align*}
+ y(k+1)&=a(k)\left(\prod_{i=n_0}^{k-1}a(i)\right)y_0
+ +a(k)\sum_{r=n_0}^{k-1}\left(\prod_{i=r+1}^{k-1}a(i)\right)g(r)+g(k)\\
+ &=\left(\prod_{i=n_0}^{k}a(i)\right)y_0
+ +\sum_{r=n_0}^{k-1}\left(\prod_{i=r+1}^{k}a(i)\right)g(r)
+ +\left(\prod_{i=k+1}^{k}a(i)\right)g(k)\\
+ &=\left(\prod_{i=n_0}^{k}a(i)\right)y_0
+ +\sum_{r=n_0}^{k}\left(\prod_{i=r+1}^{k}a(i)\right)g(r).
+\end{align*}
+这里约定空积 \(\prod_{i=k+1}^{k}a(i)=1\)，空和 \(\sum_{i=k+1}^{k}a(i)=0\)。因此 \eqref{e:sum} 对所有 \(n\ge n_0\) 成立。
+
+\subsection{两个重要特例}
+在许多应用中，\eqref{e:inhom} 的两个特例很重要。第一个方程为
+\begin{equation*}
+ y(n+1)=ay(n)+g(n),\qquad y(0)=y_0.
+ \tag{1.2.5}\label{e:constant}
+\end{equation*}
+利用 \eqref{e:sum} 可得
+\begin{equation*}
+ y(n)=a^ny_0+\sum_{k=0}^{n-1}a^{n-k-1}g(k).
+ \tag{1.2.6}\label{e:constant-sol}
+\end{equation*}
+第二个方程为
+\begin{equation*}
+ y(n+1)=ay(n)+b,\qquad y(0)=y_0.
+ \tag{1.2.7}\label{e:affine}
+\end{equation*}
+由 \eqref{e:constant-sol} 得
+\begin{equation*}
+ y(n)=
+ \begin{cases}
+ a^ny_0+b\dfrac{a^n-1}{a-1},&a\ne1,\\[4pt]
+ y_0+bn,&a=1.
+ \end{cases}
+ \tag{1.2.8}\label{e:affine-sol}
+\end{equation*}
+
+注意，微分方程 \(dx/dt=ax(t)\)、\(x(0)=x_0\) 的解为 \(x(t)=e^{at}x_0\)。非齐次微分方程
+\[
+ \frac{dy}{dt}=ay(t)+g(t),\qquad y(0)=y_0,
+\]
+的解为
+\[
+ y(t)=e^{at}y_0+\int_0^t e^{a(t-s)}g(s)\,ds.
+\]
+因此，微分方程中的指数项 \(e^{at}\) 对应差分方程中的 \(a^n\)，积分 \(\int_0^t e^{a(t-s)}g(s)\,ds\) 对应求和 \(\sum_{k=0}^{n-1}a^{n-k-1}g(k)\)。下面举例练习这些公式。
+
+\medskip\noindent\textbf{例 1.1}\quad 求解方程
+\[
+ y(n+1)=(n+1)y(n)+2^n(n+1)!,\qquad y(0)=1,\qquad n\ge0.
+\]
+\emph{译校注：原书题面印作 \(n>0\)，解答由 \(n=0\) 开始递推。此处按解答写作 \(n\ge0\)。}
+
+\noindent\textbf{解}\quad
+\begin{align*}
+ y(n)&=\prod_{i=0}^{n-1}(i+1)
+ +\sum_{k=0}^{n-1}\left(\prod_{i=k+1}^{n-1}(i+1)\right)2^k(k+1)!\\
+ &=n!+\sum_{k=0}^{n-1}n!\,2^k
+ =2^n n!\qquad\text{（见表 \ref{t:sums}）。}
+\end{align*}
+
+\begin{table}[htbp]
+\centering
+\caption{有限和}\label{t:sums}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cll@{}}
+\toprule
+编号 & 求和式 & 有限和的值 \\
+\midrule
+1 & \(\displaystyle\sum_{k=1}^n k\) & \(\dfrac{n(n+1)}2\) \\[1em]
+2 & \(\displaystyle\sum_{k=1}^n k^2\) & \(\dfrac{n(n+1)(2n+1)}6\) \\[1em]
+3 & \(\displaystyle\sum_{k=1}^n k^3\) & \(\left(\dfrac{n(n+1)}2\right)^2\) \\[1em]
+4 & \(\displaystyle\sum_{k=1}^n k^4\) & \(\dfrac{n(6n^4+15n^3+10n^2-1)}{30}\) \\[1em]
+5 & \(\displaystyle\sum_{k=0}^{n-1}a^k\) & \((a^n-1)/(a-1)\)（\(a\ne1\)）；\(n\)（\(a=1\)） \\[1em]
+6 & \(\displaystyle\sum_{k=1}^{n-1}a^k\) & \((a^n-a)/(a-1)\)（\(a\ne1\)）；\(n-1\)（\(a=1\)） \\[1em]
+7 & \(\displaystyle\sum_{k=1}^n ka^k\)，\(a\ne1\)
+ & \(\dfrac{(a-1)(n+1)a^{n+1}-a^{n+2}+a}{(a-1)^2}\) \\[1em]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{例 1.2}\quad 求方程 \(x(n+1)=2x(n)+3^n\)、\(x(1)=0.5\) 的解。
+
+\noindent\textbf{解}\quad 由 \eqref{e:constant-sol}（初始时刻改为 \(1\)），得
+\begin{align*}
+ x(n)&=\left(\tfrac12\right)2^{n-1}+\sum_{k=1}^{n-1}2^{n-k-1}3^k\\
+ &=2^{n-2}+2^{n-1}\sum_{k=1}^{n-1}\left(\tfrac32\right)^k\\
+ &=2^{n-2}+2^{n-1}\frac{\tfrac32[(\tfrac32)^{n-1}-1]}{\tfrac32-1}\\
+ &=3^n-5\cdot2^{n-2}.
+\end{align*}
+
+\medskip\noindent\textbf{例 1.3}\quad 每隔四小时给药一次。记 \(D(n)\) 为第 \(n\) 个时段的血液中药量。在每个时段内，身体会清除药量中的固定比例 \(p\)。若每次给药量为 \(D_0\)，求 \(D(n)\) 和 \(\lim_{n\to\infty}D(n)\)。
+
+\noindent\textbf{解}\quad 首先建立方程。第 \(n+1\) 次给药后的体内药量等于第 \(n\) 次给药后的药量减去被清除的 \(pD(n)\)，再加上新给的剂量 \(D_0\)。因此
+\[
+ D(n+1)=(1-p)D(n)+D_0.
+\]
+取初次给药后 \(D(0)=D_0\)。用 \eqref{e:affine-sol} 解得
+\[
+ D(n)=\left(D_0-\frac{D_0}{p}\right)(1-p)^n+\frac{D_0}{p}.
+\]
+因此，当 \(0<p\le1\) 时，
+\begin{equation*}
+ \lim_{n\to\infty}D(n)=\frac{D_0}{p}.
+ \tag{1.2.9}\label{e:drug}
+\end{equation*}
+取 \(D_0=2\,\mathrm{cm}^3\)、\(p=0.25\)。原方程成为
+\[
+ D(n+1)=0.75D(n)+2,\qquad D(0)=2.
+\]
+表 \ref{t:drug} 给出 \(0\le n\le10\) 时 \(D(n)\) 的值。由 \eqref{e:drug} 知 \(\lim_{n\to\infty}D(n)=8\)，其中 \(D^*=8\,\mathrm{cm}^3\) 为体内药量的平衡值。下一个例子取自金融领域。
+
+\begin{table}[htbp]
+\centering
+\caption{\(D(n)\) 的值}\label{t:drug}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+\(n\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\(D(n)\) & 2 & 3.5 & 4.62 & 5.47 & 6.1 & 6.58 & 6.93 & 7.2 & 7.4 & 7.55 & 7.66\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize 表中小数按原书所列精度保留。}
+\end{table}
+
+\medskip\noindent\textbf{例 1.4（分期偿还）}\quad 分期偿还是通过一系列定期付款还清贷款的过程。每次付款一部分用于支付利息，一部分用于减少未偿本金。
+
+设 \(p(n)\) 为第 \(n\) 次付款后的未偿本金，每一还款周期的复利利率为 \(r\)。记 \(g(n)\) 为从第 \(n\) 次到第 \(n+1\) 次结算时的付款额。第 \(n+1\) 次付款后的未偿本金 \(p(n+1)\) 等于第 \(n\) 次付款后的 \(p(n)\)，加上第 \(n+1\) 个周期的利息 \(rp(n)\)，再减去本周期的付款 \(g(n)\)。于是
+\[
+ p(n+1)=p(n)+rp(n)-g(n),
+\]
+即
+\begin{equation*}
+ p(n+1)=(1+r)p(n)-g(n),\qquad p(0)=p_0,
+ \tag{1.2.10}\label{e:loan}
+\end{equation*}
+其中 \(p_0\) 为初始债务。由 \eqref{e:constant-sol} 得
+\begin{equation*}
+ p(n)=(1+r)^np_0-\sum_{k=0}^{n-1}(1+r)^{n-k-1}g(k).
+ \tag{1.2.11}\label{e:loan-sol}
+\end{equation*}
+实际中，付款额 \(g(n)\) 往往固定，设为 \(T\)。此时（\(r\ne0\)），
+\begin{equation*}
+ p(n)=(1+r)^np_0-\bigl((1+r)^n-1\bigr)\frac{T}{r}.
+ \tag{1.2.12}\label{e:loan-flat}
+\end{equation*}
+如果恰在 \(n\) 次付款后还清贷款，每月应付多少 \(T\)？由 \(p(n)=0\) 及 \eqref{e:loan-flat} 可得
+\[
+ T=p_0\frac{r}{1-(1+r)^{-n}}.
+\]
+
+\subsection*{第 1.1 节与第 1.2 节习题}
+\addcontentsline{toc}{subsection}{第 1.1 节与第 1.2 节习题}
+\begin{enumerate}[label=\arabic*.]
+ \item 求下列各差分方程的解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(x(n+1)-(n+1)x(n)=0,\quad x(0)=c\)。
+  \item \(x(n+1)-3^nx(n)=0,\quad x(0)=c\)。
+  \item \(x(n+1)-e^{2n}x(n)=0,\quad x(0)=c\)。
+  \item \(x(n+1)-\dfrac{n+1}{n}x(n)=0,\quad n\ge1,\quad x(1)=c\)。
+ \end{enumerate}
+ \item 求下列各差分方程的通解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y(n+1)-\tfrac12y(n)=2,\quad y(0)=c\)。
+  \item \(y(n+1)-\dfrac{n+1}{n}y(n)=4,\quad y(1)=c\)。
+ \end{enumerate}
+ \item 求下列各差分方程的通解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y(n+1)-(n+1)y(n)=2^n(n+1)!,\quad y(0)=c\)。
+  \item \(y(n+1)=y(n)+e^n,\quad y(0)=c\)。
+ \end{enumerate}
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 平面上有 \(n\) 条直线，其中任意两条相交，且任意三条不共点。列出描述区域个数的差分方程。
+  \item 解（a）小题所得差分方程，求出区域个数。
+ \end{enumerate}
+ \item Gamma 函数定义为 \(\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt\)，\(x>0\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(\Gamma(x+1)=x\Gamma(x)\) 且 \(\Gamma(1)=1\)。
+  \item 若 \(n\) 为正整数，证明 \(\Gamma(n+1)=n!\)。
+  \item 证明 \(x^{(n)}=x(x-1)\cdots(x-n+1)=\dfrac{\Gamma(x+1)}{\Gamma(x-n+1)}\)。（按题中给出的积分定义，取 \(x>n-1\)。）
+ \end{enumerate}
+ \item 三维空间被 \(n\) 个两两不平行且任意四个不共点的平面分割。
+ \begin{enumerate}[label=(\alph*)]
+  \item 列出描述区域个数的差分方程。
+  \item 求这些区域的个数。
+ \end{enumerate}
+ \emph{译校注：按原书题面翻译。区域数随平面配置而变；若题意为一般位置，还须要求任意三个平面相交于唯一一点。}
+ \item 验证 \eqref{e:constant-sol}。
+ \item 验证 \eqref{e:affine-sol}。
+ \item 一笔 \(12\,000\) 美元的债务在每月末等额偿还 \(380\) 美元。最后一次付完 \(380\) 美元后，再隔一个月支付一笔不足 \(380\) 美元的尾款。若年利率为 \(12\%\) 并按月计复利，编制还款表，列出所需各笔付款。
+ \item 一笔 \(80\,000\) 美元的贷款按月等额偿还。若利率为 \(10\%\) 并按月计复利，求在 30 年内还清贷款所需的月还款额。
+ \item 在每个固定周期末，向银行存入固定金额 \(T\)。银行每期支付利息，利率为 \(r\)。记 \(A(n)\) 为 \(n\) 期后的银行存款总额。
+ \begin{enumerate}[label=(\alph*)]
+  \item 列出描述 \(A(n)\) 的差分方程。
+  \item 设 \(A(0)=0\)、\(T=200\) 美元、\(r=0.008\)，解（a）小题所得方程。
+ \end{enumerate}
+ \item 测得某物体温度为 \(110\,^\circ\mathrm{F}\)。观察发现，每两小时物体温度的改变量等于上一时段末温度与室温之差的 \(-0.3\) 倍。室温为 \(70\,^\circ\mathrm{F}\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 列出描述 \(n\) 个时段后的物体温度 \(T(n)\) 的差分方程。
+  \item 求 \(T(n)\)。
+ \end{enumerate}
+ \item 假定可按 \(8\%\) 的利率获得 30 年期住房抵押贷款。若每月能偿还 \(1\,000\) 美元，最多可贷到多少？
+ \item 镭以每年 \(0.04\%\) 的速率衰减。求其半衰期。放射性物质的半衰期指其衰减至原有量一半所需的时间。
+ \item （碳定年法）据观察，动植物活着时，体内碳-14 的比例与大气中的相同。动植物死亡后，组织中的碳-14 开始以速率 \(r\) 衰减。
+ \begin{enumerate}[label=(\alph*)]
+  \item 已知碳-14 的半衰期为 \(5\,700\) 年，求 \(r\)。
+  \item 若一块动物骨骼中的碳-14 剩余原有量的 \(70\%\)，求这块骨骼的年代。
+ \end{enumerate}
+\end{enumerate}

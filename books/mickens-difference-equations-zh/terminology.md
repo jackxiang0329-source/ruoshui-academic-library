@@ -1,0 +1,17 @@
+# 术语表
+
+| 英文 | 译名 |
+|---|---|
+| difference calculus | 差分学 |
+| ordinary difference equation | 常差分方程 |
+| partial difference equation | 偏差分方程 |
+| recurrence relation | 递推关系 |
+| initial condition | 初始条件 |
+| order | 阶数 |
+| forward-Euler scheme | 向前 Euler 格式 |
+| power-series solution | 幂级数解 |
+| difference operator | 差分算子 |
+| shift operator | 移位算子 |
+| identity operator | 恒等算子 |
+| existence and uniqueness theorem | 存在唯一性定理 |
+| exact discretization | 精确离散化 |
