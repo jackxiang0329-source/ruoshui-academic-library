@@ -185,3 +185,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-12/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `c30bcff0393db1f29d0e251dc67607c7a217d205c026ea93dd412c39f34e4e29`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-12) 指向编译所用源码提交 `0ed6aa7ff2ed873953282e7c92cf29335c370396`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44543420043) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。
+
+## 第十三批译稿校核
+
+- 对照原印第 213–234 页，核对 (7.1)–(7.148)，其中 (7.17) 有四个子式。核对参考书目、图 7.1–7.3，用精确分数和递推核验循环小数及 Fibonacci 恒等式。
+- 通过特征方程、递推和符号展开核对 Chebyshev 多项式的归一化与例题，订正 (7.63)–(7.64)、(7.75)–(7.76)。逐阶核验 Stirling 除法公式及系数，补足比值极限与幂因子的推导。
+- 逐步检查 Newton 倒数迭代的精确误差公式及端点、定点、发散初值。补足平方根迭代对正负初值的单调收敛论证。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 160 页 A4 PDF。查看新增页并核对公式、图号和交叉引用，最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十三批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-13/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `c9ea0e0ac5882ede57829b406895f11d116f3ef32eeb414692b7bc4fe08587dd`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-13) 指向编译所用源码提交 `61c31f9ee42c21c4e7fec2d2cebca312a8b99322`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44549461740) 的 `discover` 作业失败，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

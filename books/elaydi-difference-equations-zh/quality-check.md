@@ -186,3 +186,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-12/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `4a9139f03aad9e86662249638a0f78b0ac7b4254e31e7900685592b88fd40beb`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-12) 指向编译所用源码提交 `0ed6aa7ff2ed873953282e7c92cf29335c370396`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44543420043) 的 `discover` 作业失败，未记录作业步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译和核验。
+
+## 第十三批译稿校核
+
+- 对照原印第 245–261 页，核对 59 个编号公式、22 道习题及图 5.1–5.2。以 5600 个数值样本将 Schur–Cohn 判据的内层行列式条件与直接求根比较，并校验 Levin–May 临界根。
+- 订正例 5.7 的特征多项式中间项指数及约化后的方程，用原式与约化式的特征根核对稳定区间。订正习题 5.1、5.2 第 4 题的参数上界。
+- 说明线性化在单位圆边界上不能判定非线性稳定性。给出习题 5.3 第 10 题在 a=0、A>b>1 时不存在正下界的反例。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 131 页 A4 PDF。查看新增页并核对公式、图号和交叉引用，最终日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十三批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-13/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `9513cb9adbe65b99b706f65c328425af78d96858f4781433087af9144dc3ca14`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-13) 指向编译所用源码提交 `61c31f9ee42c21c4e7fec2d2cebca312a8b99322`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44549461740) 的 `discover` 作业失败，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
