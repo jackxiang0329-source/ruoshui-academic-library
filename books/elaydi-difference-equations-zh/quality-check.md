@@ -238,3 +238,17 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-16/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `09fc8b1901f67eafdce323fb0c707833187e72843a102480c40ccc82b04543fc`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-16) 指向编译所用源码提交 `bb29cd56e749c108356cd8f0a57e1378cb410df8`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44574809602) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十七批译稿校核
+
+- 对照原印第 320–333、335–340 页，核对 32 个编号公式与 40 道编号习题。逐项代回自伴方程的 Riccati 变换和例 7.17 的系数乘积。
+- 为定理 7.16 补明 b 最终恒正，附常系数反例。订正引理 7.11 关于 Riccati 正解的量词。对习题 7.2 第 11 题用精确有理数检验两个交替比值给出的反例，并把上极限条件改为下极限条件。
+- 核对引理 7.20 的乘积恰有与时滞相同的因子数，补上取上极限所用的尾部估计及定理 7.19 排除正特征根的论证。
+- 订正习题 8.1 第 10 题中的量级界，明列第 12 题所需的右连续性，并把第 15 题的指数由常数改为积分变量。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 166 页 A4 PDF。检查新增页面和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十七批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-17/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `cda08ba3ee592a96f2ded4315b07d8b79203b3073abf9b34842269896c78fa0b`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-17) 指向编译所用源码提交 `7c38a995d13b2501609ce9f055d36b5cddc0ec42`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44579529386) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

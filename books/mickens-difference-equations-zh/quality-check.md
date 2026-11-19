@@ -237,3 +237,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-16/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `548806a90c2bdc3815c4f0463730fe9a2dfb6fa633603a7ac9172ba1cae1456c`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-16) 指向编译所用源码提交 `bb29cd56e749c108356cd8f0a57e1378cb410df8`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44574809602) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第十七批译稿校核
+
+- 对照原印第 288–302 页正文及印页 303–304 上的图 7.26，核对 64 个编号公式、表 7.1–7.2 与图 7.24–7.26。用十进制逐行复算两张金额表，按分结算摊还，末期调为 2,638.00 美元以结清本金。
+- 从付款递推核对式 (7.427) 的负号，从初值核对式 (7.444)–(7.446) 的谈判系数。用精确有理数逐步代入衰减、等幅及扩张三类递推，核验式 (7.456) 的常数项是均衡价。
+- 独立复算 Samuelson 的收入、投资与消费数据，使用模型可确定的最早时点分别开始作图。核对式 (7.477) 在给出 M0、M1 后从 k=0 起递推。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 198 页 A4 PDF。检查新增页面和跨页位置。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第十七批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-17/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `03c3eaf817fe1a2621eb64afc4b0b520db11977bcda567bf047f9b1b58eead76`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-17) 指向编译所用源码提交 `7c38a995d13b2501609ce9f055d36b5cddc0ec42`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44579529386) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
