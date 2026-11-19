@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+EVIDENCE = ROOT / "qa" / "evidence"
 errors = []
 report = {"scope": "TeX structure and declared coverage, not mathematical certification", "chapters": []}
 progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
@@ -127,7 +128,7 @@ for section, count, filename in (("1.3", 26, "scan-audit-ch01-03.csv"),
                                   ("7.3", 22, "scan-audit-ch07-03.csv"),
                                   ("7.4", 25, "scan-audit-ch07-04.csv"),
                                   ("7.5", 12, "scan-audit-ch07-05.csv")):
-    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as stream:
         scan_rows = list(csv.DictReader(stream))
     if [row["题号"] for row in scan_rows] != [f"{section}.{n}" for n in range(1, count + 1)]:
         errors.append(f"section {section} scan crosswalk must cover exactly problems 1–{count} in order")
@@ -147,12 +148,12 @@ for section, count, filename in (("1.3", 26, "scan-audit-ch01-03.csv"),
     if section in split_crosswalks:
         chunks = []
         for chunk_name in split_crosswalks[section]:
-            with (ROOT / chunk_name).open(encoding="utf-8", newline="") as stream:
+            with (EVIDENCE / chunk_name).open(encoding="utf-8", newline="") as stream:
                 chunks.extend(csv.DictReader(stream))
         if chunks != scan_rows:
             errors.append(f"section {section} canonical scan map differs from its two batch records")
     reviewed_scan_entries += len(scan_rows)
-with (ROOT / "scan-audit-ch06-05-body.csv").open(encoding="utf-8", newline="") as stream:
+with (EVIDENCE / "scan-audit-ch06-05-body.csv").open(encoding="utf-8", newline="") as stream:
     body_rows = list(csv.DictReader(stream))
 for row in body_rows:
     marker = "\\begin{peiproblem}{" + row["题号"] + "}\n\\peisourcepage{" + row["原书题头页"] + "}{" + row["整本PDF题头页"] + "}"
@@ -189,7 +190,7 @@ for filename in (
     "md-audit-ch07-02-03-body.csv",
     "md-audit-ch07-04-05-body.csv",
 ):
-    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as stream:
         body_md_rows.extend(csv.DictReader(stream))
 if [(row["小节"], row["题号"]) for row in body_md_rows] != body_md_titles:
     errors.append("body Markdown crosswalk differs from the TeX inventory")
@@ -229,7 +230,7 @@ for section, start, stop, filename in (
     ("5.3", 32, None, "scan-audit-ch05-03-body-30-46.csv"),
     ("5.4", reviewed_prefix_lengths["5.4"], None, "scan-audit-ch05-04-body-17-32.csv"),
 ):
-    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as stream:
         body_scan_rows = list(csv.DictReader(stream))
     contents = next(
         body for number, body in zip(chapter_sections[1::2], chapter_sections[2::2])

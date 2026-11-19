@@ -44,7 +44,7 @@
 
 | 文件 | 位置 |
 | --- | --- |
-| [全国大学生数学竞赛辅导教程：数学分析篇（综合版）.md](../training/undergraduate-contest/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.md) | 本仓库 |
+| [全国大学生数学竞赛辅导教程：数学分析篇（综合版）.md](../topics/undergraduate-contest/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.md) | 本仓库 |
 | [全国大学生数学竞赛辅导教程：数学分析篇（综合版）.pdf](https://github.com/jackxiang0329-source/math-delivery-packs/blob/8d6a9c8fece1cc0e1132d9e8d8993f2660846141/%E8%87%AA%E7%BC%96%E6%95%99%E6%9D%90/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.pdf) | 交付归档 |
 
 交付归档链接固定到已核对的 Git 提交，便于查找原始版本。

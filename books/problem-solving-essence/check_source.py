@@ -4,6 +4,7 @@ import csv
 import re
 
 ROOT = Path(__file__).resolve().parent
+EVIDENCE = ROOT / "qa" / "evidence"
 PROBLEM_EVENTS = re.compile(
     r"^\\begin\{essence(?:scan)?problem\}\{([^}]+)\}|^\\begin\{(lecturesolution)\}",
     re.MULTILINE,
@@ -44,7 +45,7 @@ def check_scan(counted, first, last, filename):
     assert all(pdf_page == printed + 7 for _, printed, pdf_page in locators)
     printed_pages = [printed for _, printed, _ in locators]
     assert printed_pages == sorted(printed_pages)
-    with (ROOT / filename).open(encoding="utf-8", newline="") as file:
+    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as file:
         rows = csv.DictReader(file)
         crosswalk = [
             (int(row["题号"]), int(row["原书题头页"]), int(row["整本PDF题头页"]))
@@ -79,7 +80,7 @@ for filename in (
     "scan-audit-appendix-second.csv",
     "scan-audit-appendix-third.csv",
 ):
-    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as stream:
         appendix_rows = list(csv.DictReader(stream))
     crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in appendix_rows]
     assert crosswalk == appendix_locators, f"Appendix scan crosswalk differs from TeX: {filename}"

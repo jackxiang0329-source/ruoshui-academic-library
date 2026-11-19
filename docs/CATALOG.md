@@ -12,9 +12,9 @@
 | [高等数学补充练习](../books/calculus-reference-exercises/) | [说明](../books/calculus-reference-exercises/README.md) · [主稿](../books/calculus-reference-exercises/main.tex) |  | — |
 | [数学分析习题演练](../books/exercise-drills/) | [说明](../books/exercise-drills/README.md) · [vol1](../books/exercise-drills/vol1/main.tex) · [vol2](../books/exercise-drills/vol2/main.tex) · [vol3](../books/exercise-drills/vol3/main.tex) | [ERRATA.md](../books/exercise-drills/ERRATA.md) · [PROGRESS.md](../books/exercise-drills/PROGRESS.md) | — |
 | [数学分析习题课讲义](../books/lecture-notes/) | [说明](../books/lecture-notes/README.md) · [lower](../books/lecture-notes/lower/main.tex) · [upper](../books/lecture-notes/upper/main.tex) | [ERRATA.md](../books/lecture-notes/ERRATA.md) · [PROGRESS.md](../books/lecture-notes/PROGRESS.md) | — |
-| [数学分析题解精粹](../books/problem-solving-essence/) | [说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [quality-check.md](../books/problem-solving-essence/quality-check.md) | — |
+| [数学分析题解精粹](../books/problem-solving-essence/) | [说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [质检档案](../books/problem-solving-essence/qa/) | — |
 | [数学分析解题指南](../books/problem-solving-guide/) | [说明](../books/problem-solving-guide/README.md) · [主稿](../books/problem-solving-guide/main.tex) · [PDF](../books/problem-solving-guide/solutions.pdf) | [ERRATA.md](../books/problem-solving-guide/ERRATA.md) · [PROGRESS.md](../books/problem-solving-guide/PROGRESS.md) · [QC-ACCEPTANCE.md](../books/problem-solving-guide/QC-ACCEPTANCE.md) | — |
-| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) | — |
+| [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) · [质检档案](../books/typical-problems-methods/qa/) | — |
 
 ## 译著
 
@@ -38,7 +38,7 @@
 | [pku-thu-calculus](../exams/pku-thu-calculus/) | [说明](../exams/pku-thu-calculus/README.md) |  | — |
 | [pku-thu-coursework](../exams/pku-thu-coursework/) | [说明](../exams/pku-thu-coursework/README.md) |  | — |
 
-## 专题与图谱
+## 专题、图谱与竞赛
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
 | --- | --- | --- | --- |
@@ -46,12 +46,7 @@
 | [open-analysis-and-number-theory](../topics/open-analysis-and-number-theory/) | [说明](../topics/open-analysis-and-number-theory/README.md) · [PDF](../topics/open-analysis-and-number-theory/未解决的数学分析和数论问题.pdf) |  | — |
 | [sequence-limsup-liminf](../topics/sequence-limsup-liminf/) | [说明](../topics/sequence-limsup-liminf/README.md) · [PDF](../topics/sequence-limsup-liminf/数学分析中的数列上下极限.pdf) |  | — |
 | [tongji-calculus-tikz](../topics/tongji-calculus-tikz/) | [说明](../topics/tongji-calculus-tikz/README.md) · [主稿](../topics/tongji-calculus-tikz/main.tex) | [quality-check.md](../topics/tongji-calculus-tikz/quality-check.md) | — |
-
-## 竞赛训练
-
-| 项目 | 入口 | 维护文件 | 迁移标记 |
-| --- | --- | --- | --- |
-| [undergraduate-contest](../training/undergraduate-contest/) | [说明](../training/undergraduate-contest/README.md) |  | — |
+| [大学生数学竞赛辅导教程](../topics/undergraduate-contest/) | [说明](../topics/undergraduate-contest/README.md) |  | — |
 
 ## 成品与公共素材
 

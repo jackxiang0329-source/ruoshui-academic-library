@@ -8,7 +8,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
     'books': '习题集与讲义', 'translations': '译著', 'exams': '高校试题与题解',
-    'topics': '专题与图谱', 'training': '竞赛训练',
+    'topics': '专题、图谱与竞赛',
 }
 NAMES = {
     'exercise-drills': '数学分析习题演练', 'lecture-notes': '数学分析习题课讲义',
@@ -16,6 +16,7 @@ NAMES = {
     'typical-problems-methods': '数学分析中的典型问题与方法',
     'advanced-analysis-1000': '数学分析习题集：中高难度1000例',
     'calculus-reference-exercises': '高等数学补充练习',
+    'undergraduate-contest': '大学生数学竞赛辅导教程',
     'graduate-entrance-problems': '考研数学分析与高等代数真题及解析',
 }
 
@@ -45,10 +46,13 @@ def render(paths):
                     links.append(f'[PDF](../{p})')
             maintain = [p for p in own if p.count('/') == base.count('/') + 1 and
                         Path(p).name in ('PROGRESS.md', 'progress.md', 'ERRATA.md', 'quality-check.md', 'QC-ACCEPTANCE.md')]
+            maintenance_links = [f'[{Path(p).name}](../{p})' for p in maintain]
+            if base + '/qa/README.md' in tracked:
+                maintenance_links.append(f'[质检档案](../{base}/qa/)')
             state = '迁移待核' if base + '/.migration-pending' in tracked else '—'
             label = NAMES.get(name, name)
             lines.append(f'| [{label}](../{base}/) | ' + ' · '.join(links or [f'[目录](../{base}/)']) +
-                         ' | ' + ' · '.join(f'[{Path(p).name}](../{p})' for p in maintain) + f' | {state} |')
+                         ' | ' + ' · '.join(maintenance_links) + f' | {state} |')
         lines.append('')
     lines += ['## 成品与公共素材', '',
               '- [PDF、ZIP 与成品资料](../resources/README.md)',
