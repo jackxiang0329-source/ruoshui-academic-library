@@ -1,0 +1,55 @@
+% 图 2.3–2.4 从特征根对应的离散序列采点绘制。
+\newcommand{\ElaydiLimitSamples}[2]{%
+ \begin{tikzpicture}[x=.56cm,y=.68cm,font=\scriptsize]
+  \draw[elaydi axis] (-.2,0)--(8.64,0) node[right] {\(n\)};
+  \draw[elaydi axis] (0,-1.63)--(0,1.9) node[above] {\(y(n)\)};
+  \foreach \j in {0,...,8} {
+   \pgfmathsetmacro{\point}{#1}
+   \fill[blue!68!black] (\j,\point) circle (1.23pt);
+  }
+  \node at (4.3,-1.94) {#2};
+ \end{tikzpicture}%
+}
+\newcommand{\ElaydiRealRootFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \ElaydiLimitSamples{.23*1.27^\j}{（1）\(\lambda_1=1.27\)}\hspace{7mm}
+  \ElaydiLimitSamples{.82}{（2）\(\lambda_1=1\)}
+
+  \smallskip
+  \ElaydiLimitSamples{1.36*.73^\j}{（3）\(\lambda_1=0.73\)}\hspace{7mm}
+  \ElaydiLimitSamples{1.36*(-.73)^\j}{（4）\(\lambda_1=-0.73\)}
+
+  \smallskip
+  \ElaydiLimitSamples{.82*(-1)^\j}{（5）\(\lambda_1=-1\)}\hspace{7mm}
+  \ElaydiLimitSamples{.23*(-1.27)^\j}{（6）\(\lambda_1=-1.27\)}
+  \caption{实特征根对应的序列 \(a_1\lambda_1^n\)。}
+  \label{fig:e-real-roots-limits}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiComplexRootFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \ElaydiLimitSamples{.52*1.15^\j*cos(52*\j)}{（1）\(r=1.15\)}\hspace{7mm}
+  \ElaydiLimitSamples{1.05*cos(52*\j)}{（2）\(r=1\)}
+
+  \smallskip
+  \ElaydiLimitSamples{1.4*.77^\j*cos(52*\j)}{（3）\(r=0.77\)}\hspace{7mm}
+  \begin{tikzpicture}[x=1.46cm,y=1.05cm,font=\scriptsize]
+   \draw[elaydi axis] (-1.26,0)--(1.42,0) node[right] {\(\operatorname{Re}z\)};
+   \draw[elaydi axis] (0,-1.17)--(0,1.35) node[above] {\(\operatorname{Im}z\)};
+   \draw[elaydi diag,dashed] plot[domain=0:360,samples=72] ({cos(\x)},{sin(\x)});
+   \foreach \modulus/\idx in {1.15/1,1/2,.77/3} {
+    \foreach \angle in {-52,52} {
+     \fill[blue!68!black] ({\modulus*cos(\angle)},{\modulus*sin(\angle)})
+       circle (1.2pt);
+    }
+    \node[right] at ({\modulus*cos(52)},{\modulus*sin(52)}) {\(\idx\)};
+   }
+   \node at (0,-1.28) {共轭根的位置};
+  \end{tikzpicture}
+  \caption{共轭复特征根对应的振荡。左侧与上方绘制实解采样，右下为对应的共轭根。}
+  \label{fig:e-complex-roots-limits}
+ \end{figure}%
+}

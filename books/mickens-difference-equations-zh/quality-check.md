@@ -93,3 +93,11 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-05/mickens-difference-equations-zh.pdf)，SHA-256 为 `769669d817b832d8aadd81320dec861eba814271aca78bbbe8f28471fd31b690`，与发布附件的摘要一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-05) 对应源码提交 `4a9d1a7bd5b283834076e01843109bb6619dc834`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44455711089) 中 `discover` 失败且未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。
+
+## 第六批译稿校核
+
+- 原印第 83–104 页 §§3.1–3.5 已译，含式 (3.1)–(3.168)、定理 3.1–3.12 和 12 个分节例题。另译原印第 111–114 页中与已译分节对应的习题 3.1–3.11。
+- 定理 3.6 对任意函数的逆命题不成立。译稿保留编号，给出错开支集的两个线性无关序列，并证明对同一齐次方程的解成立的判据。
+- 用不同起始指标核查 Casoratian 行列式的递推与符号。核对常数变易法各例的递推残差，重算例 A 的有限和及例 C 的求和端点。
+- 从式 (3.121) 独立解出降阶后的一阶方程，订正式 (3.122)–(3.125) 的归一化因子与乘积下标。连分式从比值递推重建，注明遇零时回到原方程。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 77 页 A4 PDF，核查新增公式、定理、习题及版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。

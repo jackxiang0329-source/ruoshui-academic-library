@@ -48,3 +48,13 @@
 | characteristic equation / characteristic root | 特征方程 / 特征根 |
 | generalized Vandermonde determinant | 广义 Vandermonde 行列式 |
 | golden mean | 黄金比 |
+| forcing term | 强迫项 |
+| complementary solution / particular solution | 齐次通解（补解） / 特解 |
+| annihilator | 零化算子 |
+| method of undetermined coefficients | 待定系数法 |
+| variation of constants | 常数变易法 |
+| dominant characteristic root | 主导特征根 |
+| Riccati equation | Riccati 方程 |
+| gambler’s ruin | 赌徒破产 |
+| marginal propensity to consume | 边际消费倾向 |
+| channel capacity | 信道容量 |

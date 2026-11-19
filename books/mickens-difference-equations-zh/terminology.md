@@ -40,3 +40,9 @@
 | asymptote | 渐近线 |
 | ordinary point / regular singular point | 常点 / 正则奇点 |
 | irregular singular point | 非正则奇点 |
+| fundamental set of solutions | 基本解组 |
+| Casoratian / Casorati determinant | Casoratian 行列式 / Casorati 行列式 |
+| principle of superposition | 叠加原理 |
+| variation of constants | 常数变易法 |
+| reduction of order | 降阶 |
+| operator factorization | 算子分解 |

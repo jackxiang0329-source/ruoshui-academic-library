@@ -1,0 +1,227 @@
+\section{可化为线性方程的非线性差分方程}\label{e:linearizable-equations}
+
+大多数非线性差分方程很难显式求解。少数特殊类型可以借助变量代换化为线性方程。本节介绍几类常见的变换。
+
+\medskip\noindent\textbf{第一类\quad Riccati 型方程。}
+考察
+\begin{equation*}
+ x(n+1)x(n)+p(n)x(n+1)+q(n)x(n)=0.
+ \tag{2.6.1}\label{e:riccati-hom}
+\end{equation*}
+在 $x(n),x(n+1)$ 非零的区间令 $z(n)=1/x(n)$，得到
+\begin{equation*}
+ q(n)z(n+1)+p(n)z(n)+1=0.
+ \tag{2.6.2}\label{e:riccati-reciprocal}
+\end{equation*}
+零解不能由这一变换得到，但直接代入原式可见它也是解。对于非齐次方程
+\begin{equation*}
+ y(n+1)y(n)+p(n)y(n+1)+q(n)y(n)=g(n),
+ \tag{2.6.3}\label{e:riccati-nonhom}
+\end{equation*}
+则采用不同的变换。在相关分母非零时，令
+$y(n)=z(n+1)/z(n)-p(n)$，代入得
+\[
+ z(n+2)+[q(n)-p(n+1)]z(n+1)-[g(n)+p(n)q(n)]z(n)=0.
+\]
+
+\medskip\noindent\textbf{例 2.39（Pielou Logistic 方程）}\quad
+种群增长的一个常用连续模型是 Verhulst–Pearl 方程
+\begin{equation*}
+ x'(t)=x(t)[a-bx(t)],\qquad a,b>0.
+ \tag{2.6.4}\label{e:verhulst-pearl}
+\end{equation*}
+这里 $x(t)$ 为时刻 $t$ 的种群规模。若资源充足且个体间没有相互影响，$a$ 是种群的单位个体增长率；$-bx(t)^2$ 表示拥挤与资源有限造成的增长损失。对非零种群轨道，可将解写成
+\[
+ x(t)=\frac{a/b}{1+C e^{-at}},
+\]
+其中 $C$ 由初值确定。于是
+\[
+ x(t+1)=\frac{a/b}{1+C e^{-a(t+1)}}
+       =\frac{e^a(a/b)}{(1+C e^{-at})+(e^a-1)}.
+\]
+分子、分母同除以 $1+C e^{-at}$，得到一步采样形式
+\begin{equation*}
+ x(n+1)=\frac{\alpha x(n)}{1+\beta x(n)},\qquad
+ \alpha=e^a,\quad \beta=\frac ba(e^a-1).
+ \tag{2.6.5}\label{e:pielou}
+\end{equation*}
+这称为 Pielou Logistic 方程。它属于 Riccati 型。对正初值令 $x(n)=1/z(n)$，得到
+\[
+ z(n+1)=\frac1\alpha z(n)+\frac\beta\alpha.
+\]
+记 $c=z(0)$，其解为
+\[
+ z(n)=
+ \begin{cases}
+ \displaystyle\left(c-\frac{\beta}{\alpha-1}\right)\alpha^{-n}
+              +\frac{\beta}{\alpha-1},&\alpha\ne1,\\[4pt]
+ c+\beta n,&\alpha=1.
+ \end{cases}
+\]
+所以
+\[
+ x(n)=
+ \begin{cases}
+ \displaystyle\frac{\alpha^n(\alpha-1)}
+                    {\beta\alpha^n+c(\alpha-1)-\beta},&\alpha\ne1,\\[5pt]
+ \displaystyle\frac1{c+\beta n},&\alpha=1.
+ \end{cases}
+\]
+当 $\alpha>1$、$\beta>0$ 时，对所有 $x(0)>0$，解趋于 $(\alpha-1)/\beta$，这个正平衡点在正半轴上全局渐近稳定。对于一般模型参数 $0<\alpha\le1$、$\beta>0$，所有正解趋于零。初值为零的轨道恒为零。图 \ref{fig:e-pielou-cobweb} 给出 $\alpha=3,\ \beta=1,\ x(0)=0.5$ 的图解。
+
+\noindent\textit{译注。} 原书把所有 $\alpha\ne1$ 的正初值极限都写成 $(\alpha-1)/\beta$。连续模型导出的参数确有 $\alpha>1$；将参数推广至 $0<\alpha<1$ 时，应直接由 $z(n)$ 的表达式得出上述零极限。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=2.28cm,y=1.58cm,font=\small]
+  \draw[elaydi axis] (0,0)--(3.18,0) node[right] {\(x(n)\)};
+  \draw[elaydi axis] (0,0)--(0,3.0) node[above] {\(x(n+1)\)};
+  \draw[elaydi diag] (0,0)--(2.82,2.82) node[right] {\(y=x\)};
+  \draw[elaydi map] plot[domain=0:2.96,samples=70] (\x,{3*\x/(1+\x)});
+  \draw[densely dashed] (2,0)--(2,2);
+  \fill[blue!68!black] (2,2) circle (1.45pt);
+  \node[below] at (2,0) {\(2\)};
+  \node[below] at (.5,0) {\(0.5\)};
+  \draw[elaydi web] (.5,0)--(.5,1)--(1,1)--(1,1.5)--(1.5,1.5)
+     --(1.5,1.8)--(1.8,1.8)--(1.8,1.928571)--(1.928571,1.928571);
+ \end{tikzpicture}
+ \caption{Pielou Logistic 方程的阶梯图。初值 \(0.5\) 产生趋于平衡点 \(2\) 的轨道。}
+ \label{fig:e-pielou-cobweb}
+\end{figure}
+
+\medskip\noindent\textbf{第二类\quad 一般 Riccati 型方程。}
+考虑
+\begin{equation*}
+ x(n+1)=\frac{a(n)x(n)+b(n)}{c(n)x(n)+d(n)},
+ \tag{2.6.6}\label{e:general-riccati}
+\end{equation*}
+其中对 $n\ge0$，有 $c(n)\ne0$ 且 $a(n)d(n)-b(n)c(n)\ne0$。令
+\begin{equation*}
+ c(n)x(n)+d(n)=\frac{y(n+1)}{y(n)}.
+ \tag{2.6.7}\label{e:riccati-ratio}
+\end{equation*}
+把 $x(n)=y(n+1)/[c(n)y(n)]-d(n)/c(n)$ 及其移位式代入式 \eqref{e:general-riccati}，得
+\[
+ \frac{y(n+2)}{c(n+1)y(n+1)}-\frac{d(n+1)}{c(n+1)}
+ =
+ \frac{\frac{a(n)y(n+1)}{c(n)y(n)}-\frac{a(n)d(n)}{c(n)}+b(n)}
+      {y(n+1)/y(n)}.
+\]
+整理得线性初值问题
+\begin{equation*}
+ \begin{aligned}
+ y(n+2)+p_1(n)y(n+1)+p_2(n)y(n)&=0,\\
+ y(0)=1,\qquad y(1)&=c(0)x(0)+d(0),
+ \end{aligned}
+ \tag{2.6.8}\label{e:riccati-linear}
+\end{equation*}
+其中
+\[
+ \begin{aligned}
+ p_1(n)&=-\frac{c(n)d(n+1)+a(n)c(n+1)}{c(n)},\\
+ p_2(n)&=[a(n)d(n)-b(n)c(n)]\frac{c(n+1)}{c(n)}.
+ \end{aligned}
+\]
+求得 $y$ 后，用式 \eqref{e:riccati-ratio} 恢复 $x$，取原递推式各步分母非零的指标。
+
+\medskip\noindent\textbf{例 2.40}\quad 求解 $x(n+1)=[2x(n)+3]/[3x(n)+2]$。
+
+\noindent\textbf{解}\quad 这里 $a=2,\ b=3,\ c=3,\ d=2$，且 $ad-bc=-5\ne0$。令
+\begin{equation*}
+ 3x(n)+2=\frac{y(n+1)}{y(n)}.
+ \tag{2.6.9}\label{e:riccati-example-ratio}
+\end{equation*}
+式 \eqref{e:riccati-linear} 给出 $y(n+2)-4y(n+1)-5y(n)=0$，
+$y(0)=1,\ y(1)=3x(0)+2$。特征根为 $5,-1$，故
+\begin{equation*}
+ y(n)=c_1 5^n+c_2(-1)^n,\qquad
+ c_1=\frac{1+x(0)}2,\quad c_2=\frac{1-x(0)}2.
+ \tag{2.6.10}\label{e:riccati-example-solution}
+\end{equation*}
+从式 \eqref{e:riccati-example-ratio} 得
+\[
+ x(n)=\frac{y(n+1)}{3y(n)}-\frac23
+     =\frac{c_1 5^n-c_2(-1)^n}{c_1 5^n+c_2(-1)^n}.
+\]
+若 $c_1\ne0$，亦可写成 $[5^n-c(-1)^n]/[5^n+c(-1)^n]$，其中 $c=c_2/c_1$。若 $c_1=0$，则 $x(n)=-1$。
+\footnote{原印将这里的比值 $c=c_2/c_1$ 颠倒。用未约去 $c_1$ 的式子也能涵盖 $x(0)=-1$ 的常值解。}
+
+\medskip\noindent\textbf{第三类\quad 只依赖相邻项比值的方程。}
+对于形如 $f(x(n+1)/x(n),n)=0$ 的方程，可令 $z(n)=x(n+1)/x(n)$。先在每个 $n$ 求解代数方程 $f(z(n),n)=0$，再用 $x(n+1)=z(n)x(n)$ 恢复原序列。
+
+\medskip\noindent\textbf{例 2.41}\quad 求解
+\begin{equation*}
+ x(n+1)^2-3x(n+1)x(n)+2x(n)^2=0.
+ \tag{2.6.11}\label{e:ratio-polynomial}
+\end{equation*}
+
+\noindent\textbf{解}\quad 当 $x(n)\ne0$，两边除以 $x(n)^2$，得
+\begin{equation*}
+ \left(\frac{x(n+1)}{x(n)}\right)^2-3\frac{x(n+1)}{x(n)}+2=0.
+ \tag{2.6.12}\label{e:ratio-quadratic}
+\end{equation*}
+令 $z(n)=x(n+1)/x(n)$，则 $(z(n)-2)(z(n)-1)=0$。每一步可独立选择 $x(n+1)=2x(n)$ 或 $x(n+1)=x(n)$。因此，当 $x(0)=x_0\ne0$ 时，有无穷多个解，依次取 $x_0,2x_0,2^2x_0,\ldots$，在各值上可停留任意步，也可一直停在某个值上。\footnote{这一解法由慕尼黑工业大学的 Sebastian Pancratz 提供。}
+当 $x_0=0$ 时，原式给出唯一的零解。
+
+\medskip\noindent\textbf{第四类\quad 乘积与幂的方程。}
+考察正数值的方程
+\begin{equation*}
+ [y(n+k)]^{r_1}[y(n+k-1)]^{r_2}\cdots[y(n)]^{r_{k+1}}=g(n),
+ \qquad y(n)>0,\quad g(n)>0.
+ \tag{2.6.13}\label{e:log-product}
+\end{equation*}
+令 $z(n)=\ln y(n)$，取对数即得线性方程
+\begin{equation*}
+ r_1z(n+k)+r_2z(n+k-1)+\cdots+r_{k+1}z(n)=\ln g(n).
+ \tag{2.6.14}\label{e:log-linear}
+\end{equation*}
+
+\medskip\noindent\textbf{例 2.42}\quad 求解
+\begin{equation*}
+ x(n+2)=\frac{x(n+1)^2}{x(n)^2}.
+ \tag{2.6.15}\label{e:log-iterated-example}
+\end{equation*}
+\noindent\textbf{解}\quad 对正初值取 $z(n)=\ln x(n)$，得到 $z(n+2)-2z(n+1)+2z(n)=0$。其特征根为 $1\pm i$，故
+\[
+ z(n)=2^{n/2}[c_1\cos(n\pi/4)+c_2\sin(n\pi/4)].
+\]
+因此
+\[
+ x(n)=\exp\!\left(2^{n/2}[c_1\cos(n\pi/4)+c_2\sin(n\pi/4)]\right).
+\]
+若允许非零实初值，初始两项也可取负；这时用 $z(n)=\ln|x(n)|$ 求绝对值，$n\ge2$ 的所有项均为正。
+
+\subsection*{第 2.6 节习题}
+\addcontentsline{toc}{subsection}{第 2.6 节习题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 求 $y(n+1)^2-2y(n+1)y(n)-3y(n)^2=0$ 的通解。
+\item 解 $y(n+1)^2-(2+n)y(n+1)y(n)+2ny(n)^2=0$。
+\item 解 $y(n+1)y(n)-y(n+1)+y(n)=0$。
+\item 解 $y(n+1)y(n)-\tfrac23 y(n+1)+\tfrac16 y(n)=\tfrac5{18}$。
+\item 解 $y(n+1)=5-6/y(n)$。
+\item 解 $x(n+1)=[x(n)+a]/[x(n)+1]$，其中 $a>0$ 且 $a\ne1$。
+\item 解 $x(n+1)=x(n)^2$。
+\item 解 Logistic 方程 $x(n+1)=2x(n)[1-x(n)]$。
+\item 解 Logistic 方程 $x(n+1)=4x(n)[1-x(n)]$。
+\item 解 $x(n+1)=\tfrac12[x(n)-a/x(n)]$，其中 $a>0$。
+\item 解 $y(n+2)=y(n+1)^3/y(n)^2$。
+\item 解 $x(n+1)=[2x(n)+4]/[x(n)-1]$。
+\item 解 $y(n+1)=[2-y(n)^2]/[2(1-y(n))]$。
+\item 解 $x(n+1)=2x(n)/[x(n)+3]$。
+\item 解 $y(n+1)=2y(n)\sqrt{1-y(n)^2}$。
+\item 求 $f(x)=0$ 的试位法使用下列割线交点公式：
+ \[
+ x(n+1)=
+ \frac{x(n-1)f(x(n))-x(n)f(x(n-1))}
+      {f(x(n))-f(x(n-1))}.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+ \item 对 $f(x)=x^2$，在原式有定义的条件下证明，它可化为
+ \[
+ x(n+1)=\frac{x(n-1)x(n)}{x(n-1)+x(n)}.
+ \]
+ \item 在（a）的化简递推式中取 $x(1)=x(2)=1$，证明其解为 $x(n)=1/F(n)$，其中 $F(n)$ 是第 $n$ 个 Fibonacci 数。
+ \end{enumerate}
+\end{enumerate}
+\FloatBarrier

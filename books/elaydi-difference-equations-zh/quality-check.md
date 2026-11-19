@@ -92,3 +92,11 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-05/elaydi-difference-equations-zh.pdf)，SHA-256 为 `d83c8e769294b06a377151db37af94cd24f8ac94f2569b70f64f47b691006062`，与发布附件的摘要一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-05) 对应源码提交 `4a9d1a7bd5b283834076e01843109bb6619dc834`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44455711089) 中 `discover` 失败且未记录作业步骤，`build` 被跳过。附件由本地 XeLaTeX 编译并核验。
+
+## 第六批译稿校核
+
+- 原印第 83–116 页 §§2.4–2.7 已译，含 80 个编号公式、69 道习题、图 2.2–2.10 和表 2.3。第 2 章齐备。
+- 以代入检验核对待定系数法的三个例题。第 2.4 节第 19 题补上求和式中漏印的强迫项，第 20 题恢复指数因子所乘的括号。
+- 核对二阶稳定性判据与特征根位置。振荡按两种符号均反复出现理解，区别于逐项交替。Riccati 变换注明分母的适用区间，Pielou 例题区分正初值、零初值及参数范围。
+- 对赌徒破产概率、国民收入递推和信道容量作精确递推或符号核验。第 2.7 节习题 5 恢复期望局数递推的常数项，习题 18 恢复中点差商的分母 \(2h\)。消息计数注明空前缀对初值的影响。
+- 用 ElegantBook 4.7 和 XeLaTeX 编译为 67 页 A4 PDF，核查新增公式、图表、习题及版面。最终日志无缺字、未解析引用、重复锚点或盒溢出。
