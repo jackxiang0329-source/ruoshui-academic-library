@@ -1,0 +1,107 @@
+% 图 2.5–2.11：按递推公式重绘实分支及阶梯线。
+\tikzset{mickens asymptote/.style={gray!75!black,densely dashed,thin}}
+
+\newcommand{\MickensExpRational}[3]{%
+ \begin{tikzpicture}[x=.84cm,y=.65cm,font=\scriptsize]
+  \draw[mickens geometry axis] (-4.15,0)--(4.22,0) node[right] {\(y_k\)};
+  \draw[mickens geometry axis] (0,-4.42)--(0,5.02) node[above] {\(y_{k+1}\)};
+  \begin{scope}
+   \clip (-4.03,-4.34) rectangle (4.03,4.85);
+   \draw[mickens geometry diag] (-4.05,-4.05)--(4.1,4.1);
+   \draw[mickens asymptote] plot[domain=-4.05:4.05,samples=25] (\x,{#2});
+   \draw[mickens geometry map] plot[domain=-4.05:-.13,samples=110] (\x,{#1});
+   \draw[mickens geometry map] plot[domain=.13:4.05,samples=110] (\x,{#1});
+   #3
+  \end{scope}
+ \end{tikzpicture}%
+}
+
+\newcommand{\MickensExpFigureA}{%
+ \begin{figure}[htbp]
+  \centering
+  \MickensExpRational{2*\x+1/\x}{2*\x}{}
+  \caption{\(y_ky_{k+1}=2y_k^2+1\)。虚线是斜渐近线 \(y_{k+1}=2y_k\)。}
+  \label{fig:m:2.5}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpAffine}[3]{%
+ \begin{tikzpicture}[x=.79cm,y=.79cm,font=\scriptsize]
+  \draw[mickens geometry axis] (-1.22,0)--(3.34,0) node[right] {\(y_k\)};
+  \draw[mickens geometry axis] (0,-1.22)--(0,3.36) node[above] {\(y_{k+1}\)};
+  \begin{scope}
+   \clip (-1.18,-1.18) rectangle (3.18,3.18);
+   \draw[mickens geometry diag] (-1.18,-1.18)--(3.18,3.18);
+   \draw[mickens geometry map] (-1.18,{1-2.18*(#1)})--(3.18,{1+2.18*(#1)});
+   \draw[gray!80] (#2,0)--(#2,#2);
+   \foreach \i in {1,...,#3} {
+    \pgfmathsetmacro{\leftstep}{1+((#1)^(\i-1))*(#2-1)}
+    \pgfmathsetmacro{\rightstep}{1+(#1)*(\leftstep-1)}
+    \draw[mickens geometry direction]
+      (\leftstep,\leftstep)--(\leftstep,\rightstep)--(\rightstep,\rightstep);
+   }
+  \end{scope}
+  \fill (1,1) circle (1.2pt);
+  \node[above left] at (1,1) {\((1,1)\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\MickensExpFiguresB}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.32\linewidth}\centering
+   \MickensExpAffine{1/3}{2.7}{4}
+   \caption{\(3y_{k+1}=y_k+2\)。}\label{fig:m:2.6}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.32\linewidth}\centering
+   \MickensExpAffine{2}{1.25}{3}
+   \caption{\(y_{k+1}=2y_k-1\)。}\label{fig:m:2.7}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.32\linewidth}\centering
+   \MickensExpAffine{-2}{1.125}{4}
+   \caption{\(y_{k+1}=-2y_k+3\)。}\label{fig:m:2.8}
+  \end{minipage}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpFigureC}{%
+ \begin{figure}[htbp]
+  \centering
+  \MickensExpRational{\x+1/\x}{\x}{}
+  \caption{\(y_{k+1}=y_k+1/y_k\)。}\label{fig:m:2.9}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpFigureD}{%
+ \begin{figure}[htbp]
+  \centering
+  \MickensExpRational{\x/2+2-3/(2*\x)}{\x/2+2}{%
+   \foreach \p in {1,3} {
+    \fill (\p,\p) circle (1.25pt);
+    \node[below right] at (\p,\p) {\((\p,\p)\)};
+   }
+   \draw[mickens geometry direction] (.5,.5)--(.5,-.75)--(-.75,-.75);
+  }
+  \caption{\(2y_ky_{k+1}=y_k^2+4y_k-3\)。例如 \(y_0=1/2\) 时，\(y_1=-3/4\)。}
+  \label{fig:m:2.10}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpFigureE}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.54cm,y=1.31cm,font=\scriptsize]
+   \draw[mickens geometry axis] (-.27,0)--(3.8,0) node[right] {\(y_k\)};
+   \draw[mickens geometry axis] (0,-1.8)--(0,2.3) node[above] {\(y_{k+1}\)};
+   \draw[mickens geometry diag] (-.23,-.23)--(2.19,2.19);
+   \draw[mickens geometry map] plot[domain=0:1.87,samples=83] ({\x*\x},\x);
+   \draw[mickens geometry map,dashed] plot[domain=0:1.73,samples=83] ({\x*\x},{-\x});
+   \foreach \p in {0,1} {\fill (\p,\p) circle (1.25pt);}
+   \node[below right] at (1,1) {\((1,1)\)};
+   \foreach \a/\b in {1.6/1.26491,1.26491/1.12468,1.12468/1.06051}
+    \draw[mickens geometry direction] (\a,\a)--(\a,\b)--(\b,\b);
+  \end{tikzpicture}
+  \caption{\(y_{k+1}^2=y_k\)。实数正轨道沿实线分支迭代。}
+  \label{fig:m:2.11}
+ \end{figure}%
+}

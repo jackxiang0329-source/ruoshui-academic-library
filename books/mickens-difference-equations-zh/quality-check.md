@@ -79,3 +79,11 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-04/mickens-difference-equations-zh.pdf)，SHA-256 为 `95b306eb43f139e03eb2f70e72c6a13ffc968bd8bc737cf93f774fbb1a4b3358`。仓库预发布附件的摘要与本地成品一致。
 - [发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-04) 对应源码提交 `4dd6ccc216f6f2ae731f8a28b0333f2cf595bca7`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44453402139) 的 `discover` 作业没有执行步骤记录，结论为失败，`build` 被跳过。预发布附件来自上述本地 XeLaTeX 编译。
+
+## 第五批译稿校核
+
+- 原印第 64–82 页的 §2.8、例 A–E、式 (2.123)–(2.219)、图 2.5–2.11、24 道章末习题及注释与参考文献已译。第 2 章完整。
+- 将展开代回函数方程，符号核查式 (2.140) 的二至四阶系数、式 (2.153) 的三阶系数及例 A、D、E 的渐近式。校正 (2.153) 的三阶系数和例 D 式 (2.198) 的末项幂次。
+- 例 C 用 \(y_k^2\) 的精确递推核查对数修正项，同时给出余项阶数与负初值情况。例 D 判别正初值大于 1 的收敛轨道，并以 \(y_0=1/2\) 展示可能进入负分支。例 E 按 \(2v_{k+1}=v_k\) 统一解的下标。
+- 图 2.5–2.11 按方程用 TikZ 重绘，标示实分支、渐近线或示例迭代，保留原图号。
+- ElegantBook 4.7 与 XeLaTeX 的 A4 累积稿为 60 页。核对新增公式、图号及新增页版面，最终日志无缺字、未解析引用、重复锚点与溢出。

@@ -38,3 +38,13 @@
 | stable set | 稳定集 |
 | forward asymptotic | 前向渐近 |
 | positively invariant | 正向不变 |
+| difference calculus | 差分学 |
+| shift operator / identity operator | 移位算子 / 恒等算子 |
+| antidifference | 反差分 |
+| summation by parts | 分部求和 |
+| Stirling number of the second kind | 第二类 Stirling 数 |
+| fundamental set of solutions | 基本解组 |
+| superposition principle | 叠加原理 |
+| characteristic equation / characteristic root | 特征方程 / 特征根 |
+| generalized Vandermonde determinant | 广义 Vandermonde 行列式 |
+| golden mean | 黄金比 |

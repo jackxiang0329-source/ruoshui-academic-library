@@ -34,3 +34,9 @@
 | entire / meromorphic function | 整函数 / 亚纯函数 |
 | fixed point | 不动点 |
 | geometrical methods | 几何方法 |
+| asymptotic expansion / asymptotic series | 渐近展开 / 渐近级数 |
+| dominant asymptotic behavior | 主导渐近行为 |
+| correction term | 修正项 |
+| asymptote | 渐近线 |
+| ordinary point / regular singular point | 常点 / 正则奇点 |
+| irregular singular point | 非正则奇点 |

@@ -78,3 +78,11 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-04/elaydi-difference-equations-zh.pdf)，SHA-256 为 `b746ba00658917767229001eeda1898130d60d70a8cfff2e7589a5c1ec831aa5`。仓库预发布附件的摘要与本地成品一致。
 - [发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-04) 对应源码提交 `4dd6ccc216f6f2ae731f8a28b0333f2cf595bca7`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44453402139) 的 `discover` 作业没有执行步骤记录，结论为失败，`build` 被跳过。预发布附件来自上述本地 XeLaTeX 编译。
+
+## 第五批译稿校核
+
+- 原印第 57–82 页的第 2 章导言与 §§2.1–2.3 已译，含 55 个编号公式、8 个例题、55 道习题、图 2.1、表 2.1–2.2。
+- 代入核对下降阶乘降阶公式、第二类 Stirling 数、Fibonacci 表和例 2.6 的各项。用行列式直接重算例 2.12、2.17，并用三组重根与重数核验式 (2.3.9) 的归一化。
+- 将反差分的线性明确为固定零初值时的性质。例 2.16 按系数无奇点的区间 \(n\ge2\) 检验基本解组。式 (2.2.18) 保留任意初值对应的常数，再说明原式的归一化。
+- 引理 2.22 的由同一特征根构造的行列式矩阵按二项式系数还原为单位下三角矩阵，式 (2.3.9) 的乘积取不同根的指标。习题 2.3 第 13 题的参数符号按归一化方程订正。
+- ElegantBook 4.7 与 XeLaTeX 的 A4 累积稿为 52 页。核对新增公式、图表编号及新增页版面，最终日志无缺字、未解析引用、重复锚点与溢出。

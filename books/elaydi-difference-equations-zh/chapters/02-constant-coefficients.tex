@@ -1,0 +1,286 @@
+\section{常系数线性齐次方程}\label{e:linear-constant}
+
+考察 $k$ 阶差分方程
+\begin{equation*}
+ x(n+k)+p_1x(n+k-1)+p_2x(n+k-2)+\cdots+p_kx(n)=0,
+ \tag{2.3.1}\label{e:constant-homogeneous}
+\end{equation*}
+其中各 $p_i$ 为常数，且 $p_k\ne0$。目标是求出一组基本解，进而得到式 \eqref{e:constant-homogeneous} 的通解。设解形如 $\lambda^n$，其中 $\lambda$ 可为复数。代入式 \eqref{e:constant-homogeneous}，得到
+\begin{equation*}
+ \lambda^k+p_1\lambda^{k-1}+\cdots+p_k=0.
+ \tag{2.3.2}\label{e:characteristic-equation}
+\end{equation*}
+这称为式 \eqref{e:constant-homogeneous} 的\textbf{特征方程}，其根称为\textbf{特征根}。由于 $p_k\ne0$，各特征根都非零。为什么？见本节习题第 19 题。
+
+\medskip\noindent\textbf{情形（a）\quad 特征根两两不同。}
+设特征根为 $\lambda_1,\ldots,\lambda_k$。为证明 $\{\lambda_1^n,\ldots,\lambda_k^n\}$ 构成基本解组，由定理 2.15，只需证明其 Casoratian 行列式 $W(0)\ne0$。此时
+\begin{equation*}
+ W(0)=\det\begin{pmatrix}
+  1&1&\cdots&1\\
+  \lambda_1&\lambda_2&\cdots&\lambda_k\\
+  \lambda_1^2&\lambda_2^2&\cdots&\lambda_k^2\\
+  \vdots&\vdots&\ddots&\vdots\\
+  \lambda_1^{k-1}&\lambda_2^{k-1}&\cdots&\lambda_k^{k-1}
+ \end{pmatrix}.
+ \tag{2.3.3}\label{e:vandermonde}
+\end{equation*}
+这是 Vandermonde 行列式。用数学归纳法可证明
+\begin{equation*}
+ W(0)=\prod_{1\le i<j\le k}(\lambda_j-\lambda_i).
+ \tag{2.3.4}\label{e:vandermonde-product}
+\end{equation*}
+证明留作本节习题第 20 题。因为特征根两两不同，故 $W(0)\ne0$，所给各解构成基本解组。因此通解为
+\begin{equation*}
+ x(n)=\sum_{i=1}^k a_i\lambda_i^n,\qquad a_i\in\mathbb C.
+ \tag{2.3.5}\label{e:distinct-root-solution}
+\end{equation*}
+
+\medskip\noindent\textbf{情形（b）\quad 有重特征根。}
+设互不相同的特征根为 $\lambda_1,\ldots,\lambda_r$，重数分别为 $m_1,\ldots,m_r$，且 $\sum_{i=1}^r m_i=k$。用移位算子 $E$，将式 \eqref{e:constant-homogeneous} 改写为
+\begin{equation*}
+ (E-\lambda_1)^{m_1}(E-\lambda_2)^{m_2}\cdots(E-\lambda_r)^{m_r}x(n)=0.
+ \tag{2.3.6}\label{e:factored-shift}
+\end{equation*}
+一个重要观察是，若 $\psi_s(n)$ 是
+\begin{equation*}
+ (E-\lambda_i)^{m_i}x(n)=0
+ \tag{2.3.7}\label{e:single-root}
+\end{equation*}
+的解，则它也是式 \eqref{e:factored-shift} 的解。因为各因子都是 $E$ 的多项式，可以交换次序，先施加 $(E-\lambda_i)^{m_i}$ 就得到零。下一步分别求出各因子的基本解组，再证明其并集构成原方程的基本解组。
+
+\medskip\noindent\textbf{引理 2.22}\quad 下列集合是式 \eqref{e:single-root} 的基本解组：
+\[
+ G_i=\left\{\lambda_i^n,\ \binom n1\lambda_i^{n-1},\
+         \binom n2\lambda_i^{n-2},\ \ldots,\
+         \binom n{m_i-1}\lambda_i^{n-m_i+1}\right\},
+ \qquad \binom n j=\frac{n^{(j)}}{j!}.
+\]
+
+\noindent\textbf{证明}\quad 先看该集合的 Casoratian 行列式。因为当 $j>n\ge0$ 时 $\binom n j=0$，而 $\binom n n=1$，在 $n=0$ 处其矩阵为单位下三角矩阵：
+\[
+ W(0)=\det\begin{pmatrix}
+ 1&0&\cdots&0\\
+ \lambda_i&1&\cdots&0\\
+ \lambda_i^2&2\lambda_i&\cdots&0\\
+ \vdots&\vdots&\ddots&\vdots\\
+ \lambda_i^{m_i-1}&(m_i-1)\lambda_i^{m_i-2}&\cdots&1
+ \end{pmatrix}=1.
+\]
+再验证每个序列是解。由式 \eqref{e:exponential-shift}，当 $0\le j<m_i$ 时，
+\[
+ \begin{aligned}
+ (E-\lambda_i)^{m_i}\left[\binom n j\lambda_i^{n-j}\right]
+ &=\lambda_i^{n-j}(\lambda_i E-\lambda_i I)^{m_i}\binom n j\\
+ &=\lambda_i^{n+m_i-j}\Delta^{m_i}\binom n j=0,
+ \end{aligned}
+\]
+最后一步由式 \eqref{e:diff-polynomial-zero} 得到。由定理 2.15 即知 $G_i$ 是基本解组。 \hfill$\square$
+
+\noindent\textit{译注。} 原书在引理的行列式末项印有额外阶乘因子。按给定序列，末项是 $\binom{m_i-1}{m_i-1}\lambda_i^0=1$。
+
+\medskip\noindent\textbf{定理 2.23}\quad $G=\bigcup_{i=1}^r G_i$ 是式 \eqref{e:factored-shift} 的基本解组。
+
+\noindent\textbf{证明}\quad 由上面的观察，$G$ 中各序列均为解。按根的次序将各 $G_i$ 依次作为列块，块内按 $j=0,\ldots,m_i-1$ 排列。$G$ 在 $n=0$ 处的 Casoratian 行列式为
+\begin{equation*}
+ W(0)=
+ \det\left[\binom{\ell}{j}\lambda_i^{\ell-j}\right]_{
+ \substack{0\le \ell\le k-1\\(i,j):\,1\le i\le r,\ 0\le j<m_i}}.
+ \tag{2.3.8}\label{e:confluent-vandermonde}
+\end{equation*}
+这称为广义 Vandermonde 行列式（见附录 B）。可证明 [76]
+\begin{equation*}
+ W(0)=\prod_{1\le i<j\le r}(\lambda_j-\lambda_i)^{m_im_j}.
+ \tag{2.3.9}\label{e:confluent-product}
+\end{equation*}
+因 $\lambda_i\ne\lambda_j$（$i\ne j$），有 $W(0)\ne0$。由推论 2.14 与定理 2.15，$G$ 是基本解组。 \hfill$\square$
+
+\medskip\noindent\textbf{推论 2.24}\quad 式 \eqref{e:factored-shift} 的通解为
+\begin{equation*}
+ x(n)=\sum_{i=1}^r\lambda_i^n
+        \bigl(a_{i0}+a_{i1}n+a_{i2}n^2+\cdots+a_{i,m_i-1}n^{m_i-1}\bigr).
+ \tag{2.3.10}\label{e:repeated-root-solution}
+\end{equation*}
+
+\noindent\textbf{证明}\quad 由引理 2.22 和定理 2.23 得到。对固定 $i$，去掉非零常数因子 $\lambda_i^{-j}$ 后，$\binom n j$ 与同次数范围内的幂 $n^j$ 张成同一多项式空间。 \hfill$\square$
+
+\medskip\noindent\textbf{例 2.25}\quad 求解
+\[
+ x(n+3)-7x(n+2)+16x(n+1)-12x(n)=0,\qquad
+ x(0)=0,\quad x(1)=1,\quad x(2)=1.
+\]
+
+\noindent\textbf{解}\quad 特征方程为 $r^3-7r^2+16r-12=0$，根为 $2$（二重根）与 $3$（单根）。因此通解为
+$x(n)=a_0 2^n+a_1n2^n+b_1 3^n$。代入初值得
+\[
+ a_0+b_1=0,\qquad 2a_0+2a_1+3b_1=1,\qquad
+ 4a_0+8a_1+9b_1=1.
+\]
+解得 $a_0=3,\ a_1=2,\ b_1=-3$。所求解为 $x(n)=3\cdot2^n+2n2^n-3^{n+1}$。
+
+\medskip\noindent\textbf{例 2.26（复特征根）}\quad 设实系数方程
+$x(n+2)+p_1x(n+1)+p_2x(n)=0$ 有共轭复根 $\alpha\pm i\beta$，
+其中 $\beta\ne0$。它的复通解为
+\[
+ x(n)=c_1(\alpha+i\beta)^n+c_2(\alpha-i\beta)^n.
+\]
+令 $r=\sqrt{\alpha^2+\beta^2}$，取 $\theta$ 为 $\alpha+i\beta$ 的一个辐角，于是 $\alpha=r\cos\theta$，$\beta=r\sin\theta$。由 de Moivre 公式，\footnote{$[r(\cos\theta+i\sin\theta)]^n=r^n(\cos n\theta+i\sin n\theta)$。}
+\begin{equation*}
+ \begin{aligned}
+ x(n)&=r^n[(c_1+c_2)\cos n\theta+i(c_1-c_2)\sin n\theta]\\
+     &=r^n[a_1\cos n\theta+a_2\sin n\theta],
+ \end{aligned}
+ \tag{2.3.11}\label{e:complex-characteristic}
+\end{equation*}
+其中 $a_1=c_1+c_2$，$a_2=i(c_1-c_2)$。对于实解，可令 $c_2=\overline{c_1}$，于是 $a_1,a_2$ 为实数。若 $A=\sqrt{a_1^2+a_2^2}\ne0$，令 $\cos\omega=a_1/A$，$\sin\omega=a_2/A$，则
+\begin{equation*}
+ x(n)=Ar^n\cos(n\theta-\omega).
+ \tag{2.3.12}\label{e:amplitude-phase}
+\end{equation*}
+当 $A=0$ 时，与任意相位搭配即给出零解。
+
+\medskip\noindent\textbf{例 2.27（Fibonacci 数列与兔子问题）}\quad
+Leonardo di Pisa（通常称 Fibonacci）于 1202 年在《Liber abaci》中提出以下问题。初始有一对成年兔子。每对兔子年满两个月进入繁殖期，此后每个月生下一对兔子。一年后总共有多少对？见图 \ref{fig:e-fibonacci-rabbits}。
+
+\input{figures/02-fibonacci-rabbits.tex}
+
+表 \ref{tab:e-rabbits} 列出每个月末的兔子对数。第一个月末，最初的一对生下一对，合计两对。第二个月末仍只有最初的一对繁殖，合计三对。第三个月末，最初的两对均已能繁殖，合计五对。按此继续可得全表。设 $R(n)$ 为第 $n$ 个月末的对数，则
+\[
+ R(n+2)=R(n+1)+R(n),\qquad R(0)=1,\quad R(1)=2,\quad 0\le n\le10.
+\]
+
+\begin{table}[htbp]
+ \centering
+ \caption{各月末的兔子对数。}\label{tab:e-rabbits}
+ \small
+ \setlength{\tabcolsep}{4.2pt}
+ \begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+  \toprule
+  月份 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+  \midrule
+  对数 & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55 & 89 & 144 & 233 & 377\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+这是下列 Fibonacci 数列的一个移位：
+\begin{equation*}
+ F(n+2)=F(n+1)+F(n),\qquad F(0)=0,\quad F(1)=1,\quad n\ge0.
+ \tag{2.3.13}\label{e:fibonacci}
+\end{equation*}
+具体而言，$R(n)=F(n+2)$。从 $F(2)$ 到 $F(14)$ 的各项为
+$1,2,3,5,8,13,21,34,55,89,144,233,377$，也就是兔子问题中的对数。
+
+式 \eqref{e:fibonacci} 的特征方程为 $\lambda^2-\lambda-1=0$，根为
+$\alpha=(1+\sqrt5)/2$ 与 $\beta=(1-\sqrt5)/2$。
+所以通解为
+\begin{equation*}
+ F(n)=a_1\left(\frac{1+\sqrt5}{2}\right)^n
+      +a_2\left(\frac{1-\sqrt5}{2}\right)^n.
+ \tag{2.3.14}\label{e:fibonacci-general}
+\end{equation*}
+由初值 $F(0)=0,F(1)=1$，求得 $a_1=1/\sqrt5,\ a_2=-1/\sqrt5$，于是
+\begin{equation*}
+ F(n)=\frac1{\sqrt5}\left[
+        \left(\frac{1+\sqrt5}{2}\right)^n-
+        \left(\frac{1-\sqrt5}{2}\right)^n\right]
+     =\frac{\alpha^n-\beta^n}{\sqrt5}.
+ \tag{2.3.15}\label{e:binet}
+\end{equation*}
+相邻项之比趋于 $\alpha\approx1.618$（见本节习题第 15 题）。这个数称为黄金比，人们通常认为边长比为这个数的矩形较为悦目。Fibonacci 数列具有许多有趣的性质，甚至有专门讨论它的期刊 \textit{The Fibonacci Quarterly}。
+\FloatBarrier
+
+\subsection*{第 2.3 节习题}
+\addcontentsline{toc}{subsection}{第 2.3 节习题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 分别求以所给表达式为解的齐次差分方程。
+ \begin{enumerate}[label=(\alph*)]
+ \item $2^{n-1}-5^{n+1}$。
+ \item $3\cos(n\pi/2)-\sin(n\pi/2)$。
+ \item $(n+2)5^n\sin(n\pi/4)$。
+ \item $(c_1+c_2n+c_3n^2)7^n$。
+ \item $1+3n-5n^2+6n^3$。
+ \end{enumerate}
+\item 求一个生成数列 $1,2,5,12,29,\ldots$ 的二阶常系数线性齐次差分方程，并写出相应的解。
+\end{enumerate}
+第 3 至 8 题求差分方程的通解。
+\begin{enumerate}[label=\arabic*.,start=3]
+\item $x(n+2)-16x(n)=0$。
+\item $x(n+2)+16x(n)=0$。
+\item $(E-3)^2(E^2+4)x(n)=0$。
+\item $\Delta^3x(n)=0$。
+\item $(E^2+2)^2x(n)=0$。
+\item $x(n+2)-6x(n+1)+14x(n)=0$。
+\item 在例 2.26 中，验证 $x_1(n)=r^n\cos n\theta$ 与 $x_2(n)=r^n\sin n\theta$ 是所给方程的两个线性无关解。
+\item 定义积分
+ \[
+ I_k(\varphi)=\int_0^\pi
+       \frac{\cos(k\theta)-\cos(k\varphi)}{\cos\theta-\cos\varphi}\,d\theta,
+       \qquad k=0,1,2,\ldots,\quad \varphi\in\mathbb R.
+ \]
+ 被积函数在分母为零处按连续延拓理解。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $I_{n+2}(\varphi)-2\cos\varphi\,I_{n+1}(\varphi)+I_n(\varphi)=0$，
+ 且 $I_0(\varphi)=0$，$I_1(\varphi)=\pi$。
+ \item 求解上述差分方程，给出 $I_n(\varphi)$。
+ \end{enumerate}
+\item 对 $|x|<1$，定义第一类和第二类 Chebyshev 多项式分别为
+ \[
+ T_n(x)=\cos(n\arccos x),\qquad
+ U_n(x)=\frac{\sin[(n+1)\arccos x]}{\sqrt{1-x^2}}.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $T_{n+2}(x)-2xT_{n+1}(x)+T_n(x)=0$，
+ 且 $T_0(x)=1,\ T_1(x)=x$。
+ \item 通过求解（a）的差分方程得到 $T_n(x)$。
+ \item 证明 $U_{n+2}(x)-2xU_{n+1}(x)+U_n(x)=0$，
+ 且 $U_0(x)=1,\ U_1(x)=2x$。
+ \item 写出数列 $T_n(x)$ 与 $U_n(x)$ 各自的前三项。
+ \item 证明 $T_n(\cos\theta)=\cos n\theta$ 与
+ $U_n(\cos\theta)=\sin[(n+1)\theta]/\sin\theta$，其中 $0<\theta<\pi$。
+ \end{enumerate}
+\item 证明当 $|s|<1$ 时，$x(n+2)-2sx(n+1)+x(n)=0$ 的通解为
+ $x(n)=c_1T_n(s)+c_2U_n(s)$。
+\item 证明当 $p_2>0$ 且 $p_1^2<4p_2$ 时，$x(n+2)+p_1x(n+1)+p_2x(n)=0$ 的通解为
+ $x(n)=r^n[c_1T_n(s)+c_2U_{n-1}(s)]$，其中
+ $r=\sqrt{p_2}$，$s=-p_1/(2\sqrt{p_2})$，取 $U_{-1}(s)=0$。
+ \footnote{原书的 $s$ 漏了负号。以 $x(n)=r^n z(n)$ 代入后，归一化方程的中间系数为 $p_1/r=-2s$。}
+\item Lucas 数 $L_n$ 由 $L_{n+2}=L_{n+1}+L_n$（$n\ge0$）及 $L_0=2,L_1=1$ 定义。求解此差分方程。
+\item 证明 $\lim_{n\to\infty}F(n+1)/F(n)=(1+\sqrt5)/2$。
+\item 证明相邻的 Fibonacci 数 $F(n)$ 和 $F(n+1)$ 互素。
+\item 完成下列各题。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $F(n)$ 是最接近 $\dfrac1{\sqrt5}\bigl(\dfrac{1+\sqrt5}2\bigr)^n$ 的整数。
+ \item 用（a）的结果求 $F(17),F(18),F(19)$。
+ \end{enumerate}
+\stepcounter{enumi}
+\item[*18.] 记 $x\equiv a\pmod p$ 表示存在整数 $m$ 使得 $x=mp+a$。设 $p>5$ 为素数。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $F(p)\equiv 5^{(p-1)/2}\pmod p$。
+ \item 证明 $F(p)\equiv\pm1\pmod p$。
+ \end{enumerate}
+\item 证明若式 \eqref{e:constant-homogeneous} 的 $p_k\ne0$，则不存在零特征根。
+\item 证明 Vandermonde 行列式 \eqref{e:vandermonde} 等于
+ $\prod_{1\le i<j\le k}(\lambda_j-\lambda_i)$。
+\item 求 $n\times n$ 三对角行列式
+ \[
+ D(n)=\begin{vmatrix}
+ b&a&0&\cdots&0\\
+ a&b&a&\ddots&\vdots\\
+ 0&a&\ddots&\ddots&0\\
+ \vdots&\ddots&\ddots&b&a\\
+ 0&\cdots&0&a&b
+ \end{vmatrix}.
+ \]
+\item 求 $n\times n$ 三对角行列式
+ \[
+ \begin{vmatrix}
+ a&b&0&\cdots&0\\
+ c&a&b&\ddots&\vdots\\
+ 0&c&\ddots&\ddots&0\\
+ \vdots&\ddots&\ddots&a&b\\
+ 0&\cdots&0&c&a
+ \end{vmatrix}.
+ \]
+\end{enumerate}
+\FloatBarrier
