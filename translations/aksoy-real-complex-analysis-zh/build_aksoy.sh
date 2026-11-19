@@ -8,11 +8,11 @@ mkdir -p build
 # Stage M-12: full recursive source graph check before expensive compilation.
 # Node is optional for older local machines; GitHub Actions always runs this gate.
 command -v node >/dev/null 2>&1 || { echo "ERROR: Node.js required for publication gates" >&2; exit 127; }
-node qa_aksoy_consolidation.js | tee build/tex-consolidation-audit.json
-node qa_aksoy_problem330_bundle.js | tee build/problem330-blob-audit.log
-node qa_post8_build_gate12.js | tee build/gate12-preflight.json
-node qa_publication_gate13.js --strict | tee build/gate13-publication-audit.json
-node qa_terminology_publication.js --strict | tee build/terminology-publication-audit.json
+node qa/scripts/qa_aksoy_consolidation.js | tee build/tex-consolidation-audit.json
+node qa/scripts/qa_aksoy_problem330_bundle.js | tee build/problem330-blob-audit.log
+node qa/scripts/qa_post8_build_gate12.js | tee build/gate12-preflight.json
+node qa/scripts/qa_publication_gate13.js --strict | tee build/gate13-publication-audit.json
+node qa/scripts/qa_terminology_publication.js --strict | tee build/terminology-publication-audit.json
 
 command -v xelatex >/dev/null || { echo "ERROR: xelatex is not installed" >&2; exit 127; }
 command -v python3 >/dev/null || { echo "ERROR: python3 is not installed" >&2; exit 127; }
@@ -44,7 +44,7 @@ for n in 1 2 3; do
 done
 
 test -s build/aksoy_main.pdf || { echo "ERROR: PDF missing or empty" >&2; exit 1; }
-python3 qa_pdf_publication.py build/aksoy_main.pdf | tee build/pdf-publication-audit.json
+python3 qa/scripts/qa_pdf_publication.py build/aksoy_main.pdf | tee build/pdf-publication-audit.json
 echo "========== PDF verification =========="
 if command -v pdfinfo >/dev/null; then
   pdfinfo build/aksoy_main.pdf | grep -E '^(Pages|Page size|File size):'
