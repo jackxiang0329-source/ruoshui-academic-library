@@ -58,3 +58,9 @@
 | method of undetermined coefficients | 待定系数法 |
 | antidifference | 反差分 |
 | falling factorial | 下降阶乘 |
+| unilateral z-transform | 单边 z 变换 |
+| initial-value / final-value theorem | 初值定理 / 终值定理 |
+| convolution | 卷积 |
+| partial fraction expansion | 部分分式展开 |
+| reduced rational function | 已约分的有理函数 |
+| simultaneous difference equations | 联立差分方程 |

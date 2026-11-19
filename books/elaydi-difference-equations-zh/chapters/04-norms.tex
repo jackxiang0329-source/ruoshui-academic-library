@@ -1,0 +1,96 @@
+\chapter{稳定性理论}
+
+第 1 章研究了一阶差分方程的稳定性。本章研究 $k$ 维一阶差分系统。第 3 章说明，这种系统足以涵盖任意阶的差分方程。这里希望在不显式求解的情况下了解解的定性行为。实际问题中常遇到难以求显式解的非线性方程，这使得定性分析尤为重要。
+
+本章把 Liapunov [93]、Perron [114] 等人为微分方程发展的方法用于差分方程。第 4.1 节介绍向量与矩阵的范数。第 4.2 节定义若干稳定性概念，并给出简单例子。第 4.3 节研究自治与非自治线性系统的稳定性，并涉及稳定流形定理。第 4.4 节用相空间分析研究平面线性系统的几何性质。第 4.5 节介绍 Liapunov 直接法的基本理论，第 4.6 节用线性近似法讨论非线性系统的稳定性。第 4.7 节考察种群动力学模型与一个商业模型。Liapunov 理论的文献众多，本章介绍直接法时限于自治方程。
+
+\section{矩阵范数}
+
+\paragraph{定义 4.1}
+向量空间 $V$ 上的实值函数 $\|\cdot\|$ 若满足下列条件，就称为\emph{范数}：
+\begin{enumerate}[label=(\roman*)]
+ \item $\|x\|\ge0$，且 $\|x\|=0$ 当且仅当 $x=0$。
+ \item $\|\alpha x\|=|\alpha|\|x\|$，对任意 $x\in V$ 及标量 $\alpha$ 成立。
+ \item $\|x+y\|\le\|x\|+\|y\|$，对任意 $x,y\in V$ 成立。
+\end{enumerate}
+
+$\mathbb R^k$ 上最常用的三种范数是 $\ell^1$ 范数 $\|x\|_1=\sum_i|x_i|$、$\ell^\infty$ 范数 $\|x\|_\infty=\max_i|x_i|$ 和欧氏范数 $\|x\|_2=(\sum_i x_i^2)^{1/2}$。图 \ref{fig:e-unit-circles} 显示二维情形下的单位圆。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \shift/\norm in {0/1,3.4/\infty,6.8/2} {
+   \begin{scope}[xshift=\shift cm]
+    \draw[->,gray!75] (-1.31,0)--(1.31,0);
+    \draw[->,gray!75] (0,-1.29)--(0,1.31);
+    \node[below] at (0,-1.38) {$\|x\|_{\norm}=1$};
+   \end{scope}
+  }
+  \draw[blue!70!black,thick] (0,1)--(1,0)--(0,-1)--(-1,0)--cycle;
+  \draw[blue!70!black,thick] (2.4,-1) rectangle (4.4,1);
+  \draw[blue!70!black,thick] (6.8,0) circle (1cm);
+ \end{tikzpicture}
+ \caption{三种范数下的单位圆。}
+ \label{fig:e-unit-circles}
+\end{figure}
+
+$\mathbb R^k$ 上的任意两个范数都是等价的。若 $\|\cdot\|,\|\cdot\|'$ 是两个范数，则存在正数 $\alpha,\beta$ 使
+\[
+ \alpha\|x\|\le\|x\|'\le\beta\|x\|\qquad (x\in\mathbb R^k).
+\]
+因此，对 $\mathbb R^k$ 中的序列 $x_n$，$\|x_n\|\to0$ 当且仅当 $\|x_n\|'\to0$。
+
+每个向量范数诱导一个 $k\times k$ 矩阵 $A$ 的\emph{算子范数}：
+\begin{equation*}
+ \|A\|=\max_{x\ne0}\frac{\|Ax\|}{\|x\|}.
+ \tag{4.1.1}\label{e:4.1.1}
+\end{equation*}
+将 $x$ 归一化即可得到
+\begin{equation*}
+ \|A\|=\max_{\|x\|\le1}\|Ax\|=\max_{\|x\|=1}\|Ax\|.
+ \tag{4.1.2}\label{e:4.1.2}
+\end{equation*}
+极值存在，因为单位球面在有限维空间中紧。对上述三种范数，计算式见表 \ref{tab:e-vector-matrix-norms}。证明可参阅文献 [85]。
+
+\begin{table}[htbp]
+ \centering
+ \caption{向量范数及其诱导的矩阵范数。}
+ \label{tab:e-vector-matrix-norms}
+ \renewcommand{\arraystretch}{1.45}
+ \begin{tabular}{cll}
+  \toprule
+  范数 & $\|x\|$ & $\|A\|$\\
+  \midrule
+  $\ell^1$ & $\displaystyle\sum_{i=1}^k|x_i|$
+   & $\displaystyle\max_j\sum_{i=1}^k|a_{ij}|$（最大绝对列和）\\
+  $\ell^\infty$ & $\displaystyle\max_i|x_i|$
+   & $\displaystyle\max_i\sum_{j=1}^k|a_{ij}|$（最大绝对行和）\\
+  $\ell^2$ & $\displaystyle\left(\sum_{i=1}^k x_i^2\right)^{1/2}$
+   & $\sqrt{\rho(A^\mathsf T A)}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+写 $\rho(A)=\max\{|\lambda|:\lambda\text{ 是 }A\text{ 的特征值}\}$，称为 $A$ 的\emph{谱半径}。对任意诱导算子范数，都有（习题 4.1 第 5 题）
+\begin{equation*}
+ \rho(A)\le\|A\|.
+ \tag{4.1.3}\label{e:4.1.3}
+\end{equation*}
+
+\subsection*{第 4.1 节习题}
+\addcontentsline{toc}{subsection}{第 4.1 节习题}
+\begin{enumerate}
+ \item 对下列各矩阵，求 $\|A\|_1,\|A\|_\infty,\|A\|_2$ 和 $\rho(A)$：
+ \[
+ \text{(a) }\begin{pmatrix}2&1\\1&2\end{pmatrix}\qquad
+ \text{(b) }\begin{pmatrix}1&1&2\\0&2&-1\\0&3&0\end{pmatrix}\qquad
+ \text{(c) }\begin{pmatrix}2&1&0\\0&2&0\\0&3&4\end{pmatrix}.
+ \]
+ \item 举一矩阵 $A$，使 $\rho(A)$ 不等于 $\|A\|_\infty,\|A\|_1,\|A\|_2$ 中的任何一个。
+ \item 令 $A=\begin{pmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}$。证明对每个 $\varepsilon>0$，都存在可逆对角矩阵 $D$，使 $\|D^{-1}AD\|\le|\lambda|+\varepsilon$ 对 $\ell^1$ 和 $\ell^\infty$ 所诱导的算子范数同时成立。
+ \item 将第 3 题推广到任意 $k\times k$ 的 Jordan 矩阵 $\operatorname{diag}(J_1,\ldots,J_r)$。
+ \item 证明 $\rho(A)\le\|A\|$ 对任意诱导算子范数成立。
+ \item 证明任意两个范数 $\|\cdot\|$、$\|\cdot\|'$ 都存在上述等价常数 $\alpha,\beta>0$。
+ \item 由第 6 题推得，对任意序列 $x(n)$，$\|x(n)\|\to0$ 当且仅当 $\|x(n)\|'\to0$。
+\end{enumerate}
+\FloatBarrier

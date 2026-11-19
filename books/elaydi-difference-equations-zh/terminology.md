@@ -70,3 +70,10 @@
 | semisimple eigenvalue | 半单特征值 |
 | monodromy matrix | 单周期矩阵 |
 | Floquet exponent / Floquet multiplier | Floquet 指数 / Floquet 乘子 |
+| transition matrix | 转移矩阵 |
+| stochastic matrix | 随机矩阵（本书采用列随机约定） |
+| regular Markov chain | 正则 Markov 链 |
+| absorbing / transient state | 吸收状态 / 暂态 |
+| Neumann series | Neumann 级数 |
+| tridiagonal Toeplitz matrix | 三对角 Toeplitz 矩阵 |
+| induced operator norm | 诱导算子范数 |
