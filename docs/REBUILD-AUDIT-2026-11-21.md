@@ -83,3 +83,7 @@
 重新读取 `chapters/01.tex` 至 `chapters/20.tex`：**1000 个不重复题号，连续为 1–1000**。按去空白、替换数字及少量 TeX 格式规范化的口径，得到 **469 个不同题面、531 个冗余归一题面、190 个重复组（151 组四题，39 组三题）**。这只是严格文本近似，不能把“469”直接当作经独立专家认证的题型数量。四份独立证明 TeX 共列出 **28 个不重复题号**，均能在正文章节中找到；提示册四份附录均已引用，28 题的 CSV 类型都已更新为独立证明。
 
 数学终审、XeLaTeX 实编译、PDF 逐页校核及跨全部数学仓库的语义去重仍**未完成**。当前版本不得标记为正式完成全部 500 道独立替换。
+
+## GitHub Actions 运行记录
+
+本轮新增 [Proof source QA](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/workflows/proof-source-qa.yml) 工作流。首次运行 [#1](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/44833876685) 显示为 `completed / failure`。连接器未能取得可读的 job 日志与有效步骤明细，因此**失败根因尚不能确认**；现有 1000 题题号与 28 证明覆盖的静态读取核对，与 GitHub Actions 的自动测试通过是两回事，不应混淆。
