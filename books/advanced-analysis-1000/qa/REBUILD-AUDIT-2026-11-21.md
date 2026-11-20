@@ -1,73 +1,67 @@
-# 2026-11-21：数学分析 1000 题差异与难度初筛
+# 高等数学／数学分析 1000 题：独立证明重构审计
+> 2026-11-21 · 当前 GitHub main 结构快照；数字不代表学术独立终审通过
 
-## 审计范围及局限
+## 数量及实际核对
 
-从 `books/advanced-analysis-1000/main.tex` 中读取所有 `bookexercise` / `supplementexercise` 环境：
+- `books/advanced-analysis-1000/main.tex` 仍含 1000 个连续且互异的题号 `1–1000`。
+- 前后五份独立证明源码累计 **33 道**原位重构题，题号无冲突，均能在主册找到对应题面且被 `main.tex` 的附录 `\input` 引入。
+- 按数字参数归一、去空白与少量 TeX 符号规范化，1000 道题仍是 **1000 条字面不同的归一文本**。但这不能排除数学意义上的重复，也不代表后半部分都达到高难度要求。
+- 本轮增加 8 道：`526,535,540,545,546,547,548,550`；其余 25 道来自此前几批。
+- 已修复第 506 题出现的 `$1$` 文字错误；检查脚本现支持核对 33 题证明的入口、环境和编号。
 
-- 题号总数：**1000**。
-- 以数字归一、去空白及少量 TeX 格式规范化为规则，直接完全相同的归一化题面：**0 对**；归一后的不同文本 **1000** 条。
-- **0 对严格文本重复并不意味着 1000 道都彼此数学独立，也不意味着全部满足高难度门槛。** 例如此前第 523 题仅要求计算两个无穷级数，第 527、528 题也属于相对直接的敛散判别，明显不符合整套证明集的高难度定位。
+## 33 道独立证明索引
 
-## 第一批原位修订
+| 题号 | 重构专题 | 完整 LaTeX 证明 |
+|---:|---|---|
+| 504 | Dirichlet 同时逼近及无穷多个逼近分母 | [源文件](independent-proofs-2026-11-21-batch3a.tex) |
+| 505 | Schwartz 函数的 Poisson 求和公式 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 506 | 无理旋转的 Weyl 等分布 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 508 | Fekete 引理与组合语言的熵极限 | [源文件](independent-proofs-2026-11-21-batch3a.tex) |
+| 516 | Hausdorff 矩确定性与弱收敛判据 | [源文件](independent-proofs-2026-11-21-batch3a.tex) |
+| 521 | Jacobi theta 函数的模变换与小参数渐近 | [源文件](independent-proofs-2026-11-21-batch3b.tex) |
+| 523 | 条件收敛级数的重排 | [源文件](independent-proofs-523-527-528-532.tex) |
+| 524 | Hardy–Littlewood 极大不等式与 Lebesgue 微分定理 | [源文件](independent-proofs-2026-11-21-batch3b.tex) |
+| 526 | Ekeland 变分原理的构造性证明 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 527 | 傅里叶正弦级数的紧区间一致收敛 | [源文件](independent-proofs-523-527-528-532.tex) |
+| 528 | 有界部分和与全纯 Dirichlet 级数 | [源文件](independent-proofs-523-527-528-532.tex) |
+| 529 | 一维 Portmanteau 定理与分布函数收敛 | [源文件](independent-proofs-2026-11-21-batch3b.tex) |
+| 530 | 紧致可数空间的孤立点与完美集基数 | [源文件](independent-proofs-2026-11-21-batch3a.tex) |
+| 532 | 无条件收敛的维数分界 | [源文件](independent-proofs-523-527-528-532.tex) |
+| 533 | Poincaré 重返定理的非可逆测度论证明 | [源文件](independent-proofs-2026-11-21-batch3b.tex) |
+| 535 | Gaussian 核矩阵的严格正定性 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 538 | Helly 单调函数选列与有界变差推广 | [源文件](independent-proofs-2026-11-21-batch3a.tex) |
+| 540 | Kolmogorov 最大不等式与带权强大数律 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 543 | 二阶 van der Corput 振荡积分引理 | [源文件](independent-proofs-2026-11-21-batch3b.tex) |
+| 545 | 平方可积核算子的紧性与自伴判据 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 546 | 一维 Sobolev–Morrey 紧嵌入及端点反例 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 547 | Cantor 函数：几乎处处零导数却非绝对连续 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 548 | Log-sum-exp 的 Fenchel 对偶与概率单纯形 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 549 | Euler Gamma 函数的 Legendre 倍增公式 | [源文件](independent-proofs-2026-11-21-batch3b.tex) |
+| 550 | Lagrange–Bürmann 反演公式与 Catalan 数 | [源文件](independent-proofs-2026-11-21-batch4.tex) |
+| 551 | 单调数列的 Tauber 型密度定理 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 552 | Euler–Maclaurin 的二阶余项与调和数 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 553 | 非驻相振荡积分的边界渐近式 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 556 | Laplace 方法的非退化内点极大值 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 561 | 一致可积性与依测度收敛的强收敛 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 562 | Arzelà–Ascoli 定理的双向证明 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 584 | Poisson 核的调和延拓与一致边界收敛 | [源文件](independent-proofs-2026-11-21-batch2.tex) |
+| 599 | Borel 定理：任意无穷阶 Taylor 数据的光滑实现 | [源文件](independent-proofs-2026-11-21-batch3a.tex) |
 
-| 题号 | 新任务 | 数学方法 |
-|---|---|---|
-| 523 | 条件收敛级数的重排：任意广义极限与无界振荡 | 正负项分拆、阈值穿越与超调误差 |
-| 527 | 正弦级数紧区间一致收敛，但非全区间一致收敛 | Abel 变换、Dirichlet 核、复对数边界 |
-| 528 | 有界部分和生成的全纯 Dirichlet 级数 | 复参数的一致 Abel 分部求和、逐项微分 |
-| 532 | 无条件收敛在有限维与无限维 Hilbert 空间的差异 | 无条件 Cauchy 准则、有限维坐标分解、正交级数 |
+## 相关数学仓库参考
 
-题面已写入 `main.tex`，证明完整源码为 `qa/independent-proofs-523-527-528-532.tex`，每题均与原来仅计算或直接判别的题目不同。题号保持不变。
+- [数学分析大学生竞赛专题](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/undergraduate-contest)：完整性、稳定性、Fourier、Tauber、变分与积分估计的证明能力；
+- [数学专题归档](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive)：极限、积分、组合与构造方法；
+- [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes)：上下极限、功能分析等专题；
+- [考研数学仓库](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan)：证明题假设检验与反例思路；
+- [线性代数证明题仓库](https://github.com/jackxiang0329-source/ruoshui-linear-algebra)：谱、有限维算子与凸分析跨界方法。
 
-## 跨库主题参考
+以上是参考过的部分仓库主题，不是“已经对所有仓库里的每道数学题做完对比”。为避免版权与出处不明风险，仅用于启发新证明机制，未将受版权保护的题库内容整题复制。需要正式引用的题目仍应逐条登记具体出处、版本、页码与许可状态。
 
-可在以下已连接的数学资料中寻找**经合法使用许可允许参考的命题主题**，并独立设计命题与证明，不能简单整题复制：
+## 质量门槛与未完成事项
 
-- [数学分析题解精粹](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/books/problem-solving-essence)及[数学分析习题课讲义](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/books/lecture-notes)：极限、连续性、微分与积分、高难度分析证明。
-- [考研数学仓库](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan)：考研证明题的假设检查、反例构造。
-- [大学竞赛与数学资料归档](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive)：不等式、构造、极值与泛化思路。
-- [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes)：几何或线性代数跨学科视角。
-- [线性代数习题集](https://github.com/jackxiang0329-source/ruoshui-linear-algebra)：谱与泛函分析的交叉证明。
+1. 每个新题号应具有不同的核心证明机制；参数改变、重复换阶数不计数。
+2. 必须检查退化情形、换序和极限合法性、最佳常数、等号条件、反例、域或紧性假设，不能仅有题目没有解析。
+3. 用 `python3 books/advanced-analysis-1000/qa/check_source.py` 可以做源码静态一致性检查，但它**不能自动证明数学正确性**。
+4. 现有 PDF 仍是旧版，**没有完成最新 33 题的 XeLaTeX 实编译与逐页视觉核对**；跨所有数学仓库的全量语义等价检查及独立数学专家审稿也未完成。
 
-## 验收不合格时的处理原则
-
-发现命题无解、条件缺失、错误极限、证明跳步或与已有题数学等价时，继续修订或替换对应题号，**不因已有 LaTeX 文本便算作“已质检”**。
-
-本轮只完成 4 题的编辑自检，未进行全库人工语义去重、独立学术审稿、XeLaTeX 编译及 PDF 逐页验收；仓库原 PDF 仍为旧版。目标是逐号提升有效证明题的数量，不以单纯 1000 个编号代替品质。
-
-## 第二批：2026-11-21 九个不同证明机制的严格替换
-
-| 题号 | 新专题 | 数学证明方法 |
-|---|---|---|
-| 505 | Schwartz 类 Poisson 求和 | 周期化、傅里叶系数与绝对一致收敛 |
-| 506 | 无理旋转的 Weyl 等分布 | 几何级数、三角多项式一致逼近 |
-| 551 | 单调 Tauber 密度定理 | 可变区间端点的上下夹逼 |
-| 552 | Euler–Maclaurin 二阶余项 | 周期 Bernoulli 多项式分部积分 |
-| 553 | 非驻相振荡积分 | 两次分部积分及一致常数 |
-| 556 | Laplace 非退化极大点渐近 | 局部二次展开与控制收敛 |
-| 561 | 一致可积与依测度收敛 | 异常集分解及反例 |
-| 562 | Arzelà–Ascoli 紧性双向论证 | 有限网及稠密集对角子列 |
-| 584 | Poisson 核的调和延拓 | 近似恒等核与局部一致导数控制 |
-
-题面已经在 `main.tex` 原位替换，附录引用了完整证明文件 `qa/independent-proofs-2026-11-21-batch2.tex`，保持 1000 个原题号不变。至今累计 13 道高数／数学分析题完成独立重构；其余题目尚需进行跨库数学语义去重及分级审查，**不能因为文本去重结果为 0 就声称已完成独立性审查**。PDF 仍为旧文件，当前尚未实编译、逐页排版验收或外部学术终审。
-
-## 最新第三批：新增十二道独立命题（2026-11-21）
-
-| 题号 | 原位重构专题 | 独立证明结构 |
-|---|---|---|
-| 504 | Dirichlet 同时逼近 | 多维抽屉原理与无理分母不重复 |
-| 508 | Fekete 引理和组合熵 | 次可加极限与固定余数估计 |
-| 516 | Hausdorff 矩的唯一性 | 多项式一致逼近与有限测度唯一性 |
-| 521 | Jacobi theta 模变换 | Gaussian Fourier 与 Poisson 周期化 |
-| 524 | Hardy–Littlewood 极大不等式 | Vitali 选择及 Lebesgue 微分 |
-| 529 | Portmanteau 分布函数判别 | 紧尾、连续点与阶梯逼近 |
-| 530 | Baire 完美集论证 | 稠密完备度量与 Cantor 嵌入 |
-| 533 | Poincaré 重返 | 保测逆像互斥与零测度排除 |
-| 538 | Helly 选列 | 有理稠密对角化与 BV 分解 |
-| 543 | van der Corput 二阶引理 | 导数零点附近长度及振荡分部积分 |
-| 549 | Gamma 倍增公式 | Beta–Gamma 二维换元与全纯延拓 |
-| 599 | Borel 任意 Taylor jets | 尺度压缩的光滑截断函数级数 |
-
-第三批 A 的六道证明在 [`qa/independent-proofs-2026-11-21-batch3a.tex`](independent-proofs-2026-11-21-batch3a.tex)，第三批 B 的六道证明在 [`qa/independent-proofs-2026-11-21-batch3b.tex`](independent-proofs-2026-11-21-batch3b.tex)，并已由 `main.tex` 的附录引用。前两批 13 题加本次 12 题，累计 **25 道**独立重构题保留原题号。
-
-经重新扫描 `main.tex`，共解析出 **1000 个互不重复且严格递增的题号 1–1000**；四份完整证明 TeX 中共出现 **25 个互不重复的题号**，这些编号全都在主册正文出现，且已被 `main.tex` 引入。第 506 题的 `$1$` LaTeX 替换错误已修正。以上属于源码结构、命题文字与已有手写证明的编辑核验；**未完成逐题跨库数学等价去重、证明的外部数学审稿、新版 PDF 的 XeLaTeX 实编译及逐页视觉检查**。不能将已替换 25 题等同于剩余 475 道都已达到“不同、难且正确”的目标。
+本审计只陈述已经直接推送到 GitHub 的题面、解析源码及其可静态验证的关联，不把“33 道已提交”写成“新补的 500 道已全部正确”。

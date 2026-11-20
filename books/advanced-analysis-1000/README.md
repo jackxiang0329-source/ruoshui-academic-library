@@ -8,6 +8,8 @@
 - [第二批独立证明（9 题）](qa/independent-proofs-2026-11-21-batch2.tex) · Poisson 求和、Weyl 等分布、单调 Tauber 定理、Euler–Maclaurin、非驻相法、Laplace 渐近、Vitali、一致紧性、Poisson 调和延拓。
 - [第三批独立证明 A（6 题）](qa/independent-proofs-2026-11-21-batch3a.tex) · 同时丢番图逼近、Fekete 引理、Hausdorff 矩、Baire 完美集、Helly 选列与 Borel 任意 jets。
 - [第三批独立证明 B（6 题）](qa/independent-proofs-2026-11-21-batch3b.tex) · theta 模变换、Hardy–Littlewood 极大不等式、Portmanteau、Poincaré 重返、van der Corput 二阶引理及 Gamma 倍增。
+
+- [最新 33 道证明／1000 题结构核验报告](qa/REBUILD-AUDIT-2026-11-21.md) · 明确区分题号连续性、证明关联、数学正确性和编译状态。
 - [第四批独立证明（8 题）](qa/independent-proofs-2026-11-21-batch4.tex) · Ekeland 变分原理、Gaussian 严格正定、Kolmogorov 强大数律、Hilbert–Schmidt 紧算子、Sobolev 紧性、Cantor 函数、Fenchel 对偶与 Lagrange 反演。
 
 
