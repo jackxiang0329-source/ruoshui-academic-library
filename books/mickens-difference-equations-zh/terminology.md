@@ -157,3 +157,8 @@
 | fractional power damping | 分数幂阻尼 |
 | discrete Hamiltonian | 离散 Hamilton 函数 |
 | time reversal | 时间反演 |
+| discrete Euler–Lagrange equation | 离散 Euler–Lagrange 方程 |
+| symplectic integrator | 辛积分子 |
+| sub-equation | 子方程 |
+| combined Numerov–Mickens scheme | Numerov–Mickens 组合格式 |
+| Schrödinger-type difference equation | Schrödinger 型差分方程 |

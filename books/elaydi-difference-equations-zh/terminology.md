@@ -171,3 +171,5 @@
 | principal negative orbit | 主负向轨道 |
 | topological conjugacy | 拓扑共轭 |
 | unit-circle crossing | 单位圆穿越 |
+| convergent of a continued fraction | 连分式的收敛分数 |
+| fundamental solution of Pell’s equation | Pell 方程的基本正解 |
