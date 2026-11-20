@@ -3,8 +3,8 @@
 ## 本轮实际完成
 
 - 全书仍是 1–1000 号、20 章 × 50 题，未新加虚假题号。
-- 已将 **第 511–520 题以及 561–962 范围内每章两题，共 28 题** 从仅改变矩阵阶数的同题族练习原位替换为不同的高级证明任务。
-- 已新增逐题完整证明 `guide/independent-proofs-511-515.tex`、`guide/independent-proofs-516-520.tex`、`guide/independent-proofs-cross-chapters-a.tex` 和 `guide/independent-proofs-cross-chapters-b.tex`，同步修订 `hints.tex`、`guide-common.tex`、`docs/exercises.csv`、`docs/families.csv` 与前言；原题族提示不再错误关联这二十八题。
+- 已将 **第 511–520 题以及 561–962 范围内每章四题，共 46 题** 从仅改变矩阵阶数的同题族练习原位替换为不同的高级证明任务。
+- 已新增逐题完整证明 `guide/independent-proofs-511-515.tex`、`guide/independent-proofs-516-520.tex`、`guide/independent-proofs-cross-chapters-a.tex` 和 `guide/independent-proofs-cross-chapters-b.tex`，同步修订 `hints.tex`、`guide-common.tex`、`docs/exercises.csv`、`docs/families.csv` 与前言；原题族提示不再错误关联这四十六题。
 - **以下结构审计为程序化文本归一统计，不等于专家判断数学内容已正确或已全量去重。**
 
 ## 全章扫描结果（GitHub main，当前版本）
@@ -12,12 +12,12 @@
 | 指标 | 数值 | 定义 |
 |---|---:|---|
 | 题号数量 | 1000 | 从 `chapters/01.tex` 至 `chapters/20.tex` 解析题环境 |
-| 数字参数归一后的不同题面 | 469 | 将独立数字替换为占位符、去除空格、合并部分数学格式之后的完整题面文本 |
-| 可直接检出的重复冗余题面 | 531 | 归一题面重复组内除首题外的数量 |
-| 归一重复组 | 190 | 其中 151 组各四题、39 组各三题 |
-| 按原书题族编排统计的未重构升阶变式 | 572 | 200 个首题 + 572 个同题族变式，另有 200 个补充题与新 28 个独立题 |
+| 数字参数归一后的不同题面 | 486 | 将独立数字替换为占位符、去除空格、合并部分数学格式之后的完整题面文本 |
+| 可直接检出的重复冗余题面 | 514 | 归一题面重复组内除首题外的数量 |
+| 归一重复组 | 190 | 其中 151 组各四题、22 组各三题、17 组各两题 |
+| 按原书题族编排统计的未重构升阶变式 | 554 | 200 个首题 + 554 个同题族变式，另有 200 个补充题与新 46 个独立题 |
 
-**不能把 531 和 572 说成相同指标。** 531 为严格归一字面重复的冗余数；572 是按原题族归属计数的待重构参数变式。有些变式增加了额外问法，未被严格字面规则识别。572 也不等于 572 道必定数学等价，仍要逐题判断。
+**不能把 514 和 554 说成相同指标。** 514 为严格归一字面重复的冗余数；554 是按原题族归属计数的待重构参数变式。有些变式增加了额外问法，未被严格字面规则识别。554 也不等于 554 道必定数学等价，仍要逐题判断。
 
 ## 已替换题与不同证明机制
 
@@ -76,14 +76,22 @@
 - [数学分析高校试题](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/exams)
 - [跨库统一索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
 
-本轮为首批，尚未完成剩余 572 道变式的独立替换。
+本轮为首批，尚未完成剩余 554 道变式的独立替换。
 
 ## 本次最终静态复核（2026-11-21）
 
-重新读取 `chapters/01.tex` 至 `chapters/20.tex`：**1000 个不重复题号，连续为 1–1000**。按去空白、替换数字及少量 TeX 格式规范化的口径，得到 **469 个不同题面、531 个冗余归一题面、190 个重复组（151 组四题，39 组三题）**。这只是严格文本近似，不能把“469”直接当作经独立专家认证的题型数量。四份独立证明 TeX 共列出 **28 个不重复题号**，均能在正文章节中找到；提示册四份附录均已引用，28 题的 CSV 类型都已更新为独立证明。
+重新读取 `chapters/01.tex` 至 `chapters/20.tex`：**1000 个不重复题号，连续为 1–1000**。按去空白、替换数字及少量 TeX 格式规范化的口径，得到 **486 个不同题面、514 个冗余归一题面、190 个重复组（151 组四题、22 组三题、17 组两题）**。这只是严格文本近似，不能把“469”直接当作经独立专家认证的题型数量。六份独立证明 TeX 共列出 **46 个不重复题号**，均能在正文章节中找到；提示册四份附录均已引用，28 题的 CSV 类型都已更新为独立证明。
 
 数学终审、XeLaTeX 实编译、PDF 逐页校核及跨全部数学仓库的语义去重仍**未完成**。当前版本不得标记为正式完成全部 500 道独立替换。
 
 ## GitHub Actions 运行记录
 
 本轮新增 [Proof source QA](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/workflows/proof-source-qa.yml) 工作流。首次运行 [#1](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/44833876685) 显示为 `completed / failure`。连接器未能取得可读的 job 日志与有效步骤明细，因此**失败根因尚不能确认**；现有 1000 题题号与 28 证明覆盖的静态读取核对，与 GitHub Actions 的自动测试通过是两回事，不应混淆。
+
+## 第三、四组新增 18 道证明及关联核验
+
+新增题号为 `571, 572, 621, 622, 671, 672, 721, 722, 771, 772, 821, 822, 871, 872, 921, 922, 971, 972`；两份源码分别为 [`guide/independent-proofs-cross-chapters-c.tex`](../guide/independent-proofs-cross-chapters-c.tex) 和 [`guide/independent-proofs-cross-chapters-d.tex`](../guide/independent-proofs-cross-chapters-d.tex)。依次涉及矩阵几何平均及对数、SVD 外幂范数与谱扰动、正规矩阵酉轨道及特殊酉群、外幂迹与 Plücker、Chebyshev 与 GMRES、图随机游走与生成树灵敏度、辛正则对易及 Williamson、有限域 Fourier 与线性化多项式、Lie 括号与非正规瞬态增长等全新任务。
+
+对 `chapters/01.tex`–`chapters/20.tex` 重新按题环境解析：**1000 道、1–1000 连续且无重复题号**；规范化文本 **486 类、514 个冗余题面、190 个重复组**。所有 46 道重构题号均有对应的六份证明附录标题；`hints.tex` 已逐份引用，CSV 里 46 条记录均标记为“独立重构／证明／三星”，`docs/families.csv` 的 200 个原题族剩余 754 个不同题号且不包含新题。第 17–02 题族的参数列曾与剩余题号不一致，已经修正。
+
+此统计是源码结构与归一化字面审核，未验证题目间是否存在不同表述但数学等价的情况；**数学命题正确性、外部独立审稿、实际 XeLaTeX 编译、现有 PDF 文件与排版以及其他数学仓库的全量内容比对均仍有未完成项**。GitHub Actions 之前的运行仍返回失败，不能被算作自动验收通过。
