@@ -135,5 +135,5 @@
 ### 第30批：原著英汉章节目录对照与跨页符号表
 
 - 底本 Elaydi 第三版上传 PDF 第 12–16 页：译录 **61 个一级节标题**，逐条保留英文原标题、节号与原著印页（仅选一级节，非三级小节）。新增 `frontmatter/original-contents-concordance.tex` 并接入 ElegantBook。
-- 原书印页 xxi–xxii 的 37? 项符号列表布局改由 `longtable` 跨页排版，以降低正文前置页原单页 `tabular` 越界风险；不改变原数学符号含义。
+- 原书印页 xxi–xxii 的 39 项符号列表布局改由 `longtable` 跨页排版，以降低正文前置页原单页 `tabular` 越界风险；不改变原数学符号含义。
 - 本次只新增目录的结构性翻译和排版修订；已译正文章节保持不变。GitHub Actions 若仍未启动具体步骤，无法据此判断 PDF 编译通过。

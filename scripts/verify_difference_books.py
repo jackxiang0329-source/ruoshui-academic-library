@@ -76,6 +76,12 @@ def check() -> None:
         s = (b / "frontmatter" / "original-contents-concordance.tex").read_text(encoding="utf-8")
         found = sum(bool(re.match(r"^\\d+\\.\\d+\\s*&", line)) for line in s.splitlines())
         require(found == expected, f"{b.name}: expected {expected} main section rows, got {found}")
+        require(s.count(r"\\begin{longtable}") == 1 and s.count(r"\\end{longtable}") == 1,
+                f"{b.name}: original contents longtable unbalanced")
+        # Only the original printed section numbers should occupy the first table column.
+        numbers = [line.split("&", 1)[0].strip() for line in s.splitlines()
+                   if re.match(r"^\\d+\\.\\d+\\s*&", line)]
+        require(len(set(numbers)) == len(numbers), f"{b.name}: duplicated section IDs")
     print(f"Elaydi: 61 sections + 702 original-index entries; Mickens: 71 sections, {figures} figures, {tables} tables")
     print("Source-map check passed; actual XeLaTeX and PDF QA still required")
 
