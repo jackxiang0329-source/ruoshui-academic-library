@@ -18,8 +18,21 @@ def parse_exercises() -> list[tuple[str, str, str, str]]:
     records = []
     for volume, filename, expected_count in SOURCE:
         src = (ROOT / filename).read_text(encoding="utf-8")
-        if src.count(r"\[") != src.count(r"\]"):
-            raise ValueError(f"{filename}: display math delimiters do not balance")
+        # Ignore LaTeX row breaks such as \\[2pt]: the second backslash
+        # must not be mistaken for the \[ display-math opening token.
+        displays = re.finditer(r"(?<!\\)\\\[|(?<!\\)\\\]", src)
+        display_depth = 0
+        for mark in displays:
+            if mark.group() == r"\[":
+                if display_depth:
+                    raise ValueError(f"{filename}: nested display opening at {mark.start()}")
+                display_depth = 1
+            else:
+                if not display_depth:
+                    raise ValueError(f"{filename}: display closing without opening at {mark.start()}")
+                display_depth = 0
+        if display_depth:
+            raise ValueError(f"{filename}: unclosed display math")
         section = None
         index = 0
         count = 0
