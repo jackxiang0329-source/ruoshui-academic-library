@@ -83,7 +83,12 @@ def main() -> None:
     require(len(families) == 200, "expected 200 legacy proof families")
     family_numbers: list[int] = []
     for r in families:
-        family_numbers.extend(int(s) for s in r["题号（按参数递增）"].split(","))
+        numbers = [int(s) for s in r["题号（按参数递增）"].split(",")]
+        parameters = [s.strip() for s in r["基准参数 n"].split(",")]
+        require(len(numbers) == len(parameters),
+                f"Family {r['题族']}: {len(numbers)} exercise IDs but "
+                f"{len(parameters)} parameter values")
+        family_numbers.extend(numbers)
     require(len(family_numbers) == len(set(family_numbers)),
             "multiple family entries mention the same exercise")
     require(not (RECONSTRUCTED & set(family_numbers)),
