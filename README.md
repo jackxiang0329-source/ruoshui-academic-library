@@ -21,7 +21,8 @@
 make               # 编译两册
 make pdf           # 仅编译习题册
 make hints         # 仅编译提示册
-make check         # 编译并检查两册，需要 Python 3、Poppler 和 PyMuPDF
+make source-qa     # 只验证题号、独立证明覆盖、原题族和 CSV 元信息；不需要 TeX 环境
+make check         # 先运行 source-qa，再编译并检查两册，需要 Python 3、Poppler 和 PyMuPDF
 ~~~
 
 生成文件为 build/main.pdf 与 build/hints.pdf。也可在仓库根目录分别对 main.tex、hints.tex 运行 latexmk -xelatex -outdir=build。
@@ -29,3 +30,7 @@ make check         # 编译并检查两册，需要 Python 3、Poppler 和 PyMuP
 ## 源码结构
 
 chapters/01.tex 至 chapters/20.tex 是逐章题面。guide/chapters/01.tex 至 guide/chapters/20.tex 是原题族提示及标签；已替换的 28 道题另有独立证明附录。两册通过统一索引关联题号和原题族提示；独立重构题的题型、难度、题源信息另行登记。preamble.tex 与 bookstyle.tex 保存字体和版式。contents.tex 保存目录的专题分组，页码和跳转由 LaTeX 引用解析。每题的难度及参考用时为编排估计。
+
+## 防重复静态检查
+
+[检查脚本](tools/check_independent_proofs.py) 对 20 章的 1000 个题号、28 道已独立重构题的证明正文、原题族剩余 772 个题号、200 道补充题及索引进行结构核对。可执行 `make source-qa`。该脚本只进行语法与文本结构检查，**不证明题目数学意义独立、证明逻辑正确或 PDF 排版合格**。GitHub Actions 自动运行配置尚未建立为已验证状态。
