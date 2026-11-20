@@ -3,8 +3,8 @@
 ## 本轮实际完成
 
 - 全书仍是 1–1000 号、20 章 × 50 题，未新加虚假题号。
-- 已将 **第 511–520 题以及 561–962 范围内每章四题，共 46 题** 从仅改变矩阵阶数的同题族练习原位替换为不同的高级证明任务。
-- 已新增逐题完整证明 `guide/independent-proofs-511-515.tex`、`guide/independent-proofs-516-520.tex`、`guide/independent-proofs-cross-chapters-a.tex` 和 `guide/independent-proofs-cross-chapters-b.tex`，同步修订 `hints.tex`、`guide-common.tex`、`docs/exercises.csv`、`docs/families.csv` 与前言；原题族提示不再错误关联这四十六题。
+- 已将 **第 511–520 题以及第 12–20 章每章四题，共 46 题** 从仅改变矩阵阶数的同题族练习原位替换为不同的高级证明任务。
+- 已新增逐题完整证明 `guide/independent-proofs-511-515.tex`、`guide/independent-proofs-516-520.tex`、`guide/independent-proofs-cross-chapters-a.tex`、`guide/independent-proofs-cross-chapters-b.tex`、`guide/independent-proofs-cross-chapters-c.tex` 和 `guide/independent-proofs-cross-chapters-d.tex`，同步修订 `hints.tex`、`guide-common.tex`、`docs/exercises.csv`、`docs/families.csv` 与前言；原题族提示不再错误关联这四十六题。
 - **以下结构审计为程序化文本归一统计，不等于专家判断数学内容已正确或已全量去重。**
 
 ## 全章扫描结果（GitHub main，当前版本）
@@ -80,13 +80,13 @@
 
 ## 本次最终静态复核（2026-11-21）
 
-重新读取 `chapters/01.tex` 至 `chapters/20.tex`：**1000 个不重复题号，连续为 1–1000**。按去空白、替换数字及少量 TeX 格式规范化的口径，得到 **486 个不同题面、514 个冗余归一题面、190 个重复组（151 组四题、22 组三题、17 组两题）**。这只是严格文本近似，不能把“469”直接当作经独立专家认证的题型数量。六份独立证明 TeX 共列出 **46 个不重复题号**，均能在正文章节中找到；提示册四份附录均已引用，28 题的 CSV 类型都已更新为独立证明。
+重新读取 `chapters/01.tex` 至 `chapters/20.tex`：**1000 个不重复题号，连续为 1–1000**。按去空白、替换数字及少量 TeX 格式规范化的口径，得到 **486 个不同题面、514 个冗余归一题面、190 个重复组（151 组四题、22 组三题、17 组两题）**。这只是严格文本近似，不能把“486”直接当作经独立专家认证的题型数量。六份独立证明 TeX 共列出 **46 个不重复题号**，均能在正文章节中找到；提示册六份附录均已引用，46 题的 CSV 类型都已更新为独立证明。
 
 数学终审、XeLaTeX 实编译、PDF 逐页校核及跨全部数学仓库的语义去重仍**未完成**。当前版本不得标记为正式完成全部 500 道独立替换。
 
 ## GitHub Actions 运行记录
 
-本轮新增 [Proof source QA](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/workflows/proof-source-qa.yml) 工作流。首次运行 [#1](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/44833876685) 显示为 `completed / failure`。连接器未能取得可读的 job 日志与有效步骤明细，因此**失败根因尚不能确认**；现有 1000 题题号与 28 证明覆盖的静态读取核对，与 GitHub Actions 的自动测试通过是两回事，不应混淆。
+本轮新增 [Proof source QA](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/workflows/proof-source-qa.yml) 工作流。首次运行 [#1](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/44833876685) 显示为 `completed / failure`。连接器未能取得可读的 job 日志与有效步骤明细，因此**失败根因尚不能确认**；现有 1000 题题号与 46 证明覆盖的静态读取核对，与 GitHub Actions 的自动测试通过是两回事，不应混淆。
 
 ## 第三、四组新增 18 道证明及关联核验
 
