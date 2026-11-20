@@ -356,3 +356,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-25/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `76811daa61de1f4e88817024fb820e3bfab942fc9b1ecc8a026a6b8ff4d70258`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-25) 指向编译所用源码提交 `9dff3bc84ae4da19510d1e7d7a7e5bf7af85b718`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44722386094) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十六批译稿校核
+
+- 原著覆盖与术语。逐组对照原印第 503–516 页、上传 PDF 第 511–524 页的选答与提示，按原题号匹配 46 组共 194 条，核对第 1–10 章的公式和术语。
+- 数学核对。复算逐月利息、Casoratian 行列式、非齐次递推特解及矩阵幂，检验例题的初值。用部分分式和回代核查逆 Z 变换与 Volterra 方程，复算状态能观矩阵、逆向求得的初态和观测器极点。明确非线性二次分支、二周期乘子的临界情形和 Pell 方程解的取法。
+- 版面范围。原书本部分无图表。检查答案分组、矩阵和含多个小问的跨页位置，保留原题号，译文中标明经回代证实的原印差异。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 248 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十六批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-26/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `b3ebf50438221045827bfa9681bee404569d63dc00f0b3fcf44750a7ecba0b86`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-26) 指向编译所用源码提交 `f91eee14b2a4f66b2a7c418f67d50a16d2e77db3`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44726520061) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

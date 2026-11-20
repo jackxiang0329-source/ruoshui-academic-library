@@ -354,3 +354,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-25/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `71fff357f1649c0f9533f622a5922d10e6d7f8db05b7e46f0cad33032b73bf02`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-25) 指向编译所用源码提交 `9dff3bc84ae4da19510d1e7d7a7e5bf7af85b718`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44722386094) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十六批译稿校核
+
+- 原著覆盖与术语。对照原印第 480–514 页、上传 PDF 第 504–538 页，核对 211 个公式标号、习题 9.1–9.43 及 33 条参考文献，统一离散 Euler–Lagrange 方程、辛积分和子方程术语。
+- 数学核对。重新推导三种非多项式势能的差商，对终点求导核查 Duffing 型和 Hénon–Heiles 系统的动量，区分辛结构与能量守恒。用链式法则验证 Airy 变换，逐阶回代复核 Schrödinger 型差分方程的渐近系数与组合格式。
+- 数学核对。用定常基本解验证变系数与常系数 Black–Scholes 空间格式，计算 Taylor 极限，修正全离散常系数更新中两个含 G1 项的符号，并检验周期网格交替模态的放大因子。本批原书范围无插图、表格。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 318 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十六批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-26/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `44fe615943261e14a8fbdc8f0267ece0638665f4b44ab94500ba9f2758862451`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-26) 指向编译所用源码提交 `f91eee14b2a4f66b2a7c418f67d50a16d2e77db3`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44726520061) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
