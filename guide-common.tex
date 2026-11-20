@@ -26,11 +26,15 @@
   #1{\guidenumber{0}}%
   \ifnum\value{guideslot}<11
     \ifnum\value{guidechapter}=11
-      \ifnum\value{guideslot}>10
+      % This chapter's second block (511--520) is independent.
+    \else
+      \ifnum\value{guidechapter}>11
+        \ifnum\value{guideslot}>2
+          \enspace #1{\guidenumber{10}}%
+        \fi
+      \else
         \enspace #1{\guidenumber{10}}%
       \fi
-    \else
-      \enspace #1{\guidenumber{10}}%
     \fi
     \enspace #1{\guidenumber{20}}%
     \enspace #1{\guidenumber{30}}%
@@ -49,15 +53,43 @@
   \expandafter\gdef\csname guidetype:\arabic{guidechapter}:\arabic{guideslot}\endcsname{#2}%
   \expandafter\gdef\csname guidegrade:\arabic{guidechapter}:\arabic{guideslot}\endcsname{#3}%
 }
+% Independent proof questions require their own book labels, not former family tags.
+\newcommand{\ruoshuiindependent}[1]{%
+  \expandafter\gdef\csname ruoshui:independent:#1\endcsname{1}%
+}
+\ruoshuiindependent{511}
+\ruoshuiindependent{512}
+\ruoshuiindependent{513}
+\ruoshuiindependent{514}
+\ruoshuiindependent{515}
+\ruoshuiindependent{516}
+\ruoshuiindependent{517}
+\ruoshuiindependent{518}
+\ruoshuiindependent{519}
+\ruoshuiindependent{520}
+\ruoshuiindependent{561}
+\ruoshuiindependent{562}
+\ruoshuiindependent{611}
+\ruoshuiindependent{612}
+\ruoshuiindependent{661}
+\ruoshuiindependent{662}
+\ruoshuiindependent{711}
+\ruoshuiindependent{712}
+\ruoshuiindependent{761}
+\ruoshuiindependent{762}
+\ruoshuiindependent{811}
+\ruoshuiindependent{812}
+\ruoshuiindependent{861}
+\ruoshuiindependent{862}
+\ruoshuiindependent{911}
+\ruoshuiindependent{912}
+\ruoshuiindependent{961}
+\ruoshuiindependent{962}
 \newcommand{\exercisecategory}[1]{%
-  \ifnum#1>510\relax
-    \ifnum#1<521\relax 证明\else
-      \csname guidetype:\exercisechapter{#1}:\exerciseslot{#1}\endcsname\fi
-  \else\csname guidetype:\exercisechapter{#1}:\exerciseslot{#1}\endcsname\fi
+  \ifcsname ruoshui:independent:#1\endcsname 证明%
+  \else \csname guidetype:\exercisechapter{#1}:\exerciseslot{#1}\endcsname\fi
 }
 \newcommand{\exercisegrade}[1]{%
-  \ifnum#1>510\relax
-    \ifnum#1<521\relax 3\else
-      \csname guidegrade:\exercisechapter{#1}:\exerciseslot{#1}\endcsname\fi
-  \else\csname guidegrade:\exercisechapter{#1}:\exerciseslot{#1}\endcsname\fi
+  \ifcsname ruoshui:independent:#1\endcsname 3%
+  \else \csname guidegrade:\exercisechapter{#1}:\exerciseslot{#1}\endcsname\fi
 }
