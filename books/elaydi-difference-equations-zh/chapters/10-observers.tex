@@ -1,0 +1,236 @@
+% 原书印页 467–475，上传 PDF 第 480–488 页。
+\section{观测器}
+
+定理 10.19 给出了镇定反馈 $u(n)=-Kx(n)$，但它要求知道全部状态变量。许多实际系统只能测量部分状态，这时可由已有的测量值估计完整状态。再考虑
+\begin{equation*}\tag{10.5.1}\label{e:10.5.1}
+ \begin{aligned}x(n+1)&=Ax(n)+Bu(n),\\y(n)&=Cx(n).\end{aligned}
+\end{equation*}
+为估计 $k$ 维状态 $x(n)$，构造图~\ref{fig:e-10-13} 所示的 $k$ 维观测器
+\begin{equation*}\tag{10.5.2}\label{e:10.5.2}
+ z(n+1)=Az(n)+E[y(n)-Cz(n)]+Bu(n),
+\end{equation*}
+其中待定的增益 $E$ 为 $k\times r$ 矩阵。把上式整理为
+\begin{equation*}\tag{10.5.3}\label{e:10.5.3}
+ z(n+1)=(A-EC)z(n)+Ey(n)+Bu(n).
+\end{equation*}
+右侧所需的输入 $u(n)$、测量值 $y(n)$ 均可取得，故可递推计算 $z(n)$。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,font=\small,block/.style={draw,minimum width=7mm,minimum height=5mm},sum/.style={draw,circle,inner sep=1pt}]
+  \node[sum] (plant) at (-5.75,0) {$+$};
+  \node[block] (pd) at (-4.15,0) {$z^{-1}$};
+  \node[block] (pc) at (-2.78,0) {$C$};
+  \node[block] (pa) at (-4.15,-.83) {$A$};
+  \node[block] (pb) at (-5.75,.95) {$B$};
+  \node[sum] (err) at (-1.52,0) {$+$};
+  \node[block] (e) at (-.55,0) {$E$};
+  \node[sum] (s) at (.48,0) {$+$};
+  \node[block] (d) at (2.14,0) {$z^{-1}$};
+  \node[block] (a) at (2.14,-.83) {$A$};
+  \node[block] (c) at (2.14,-1.55) {$C$};
+  \node[block] (b) at (.48,.95) {$B$};
+  \coordinate (u) at (-5.75,1.65);
+  \node[left] at (u) {$u(n)$};
+  \fill (u) circle (1pt);
+  \draw[->] (u) -- (pb.north);
+  \draw[->] (u) -| (b.north);
+  \draw[->] (pb) -- (plant);
+  \draw[->] (plant) -- node[above] {$x(n+1)$} (pd);
+  \draw[->] (pd) -- node[above] {$x(n)$} (pc);
+  \fill (-3.5,0) circle (1pt);
+  \draw[->] (-3.5,0) |- (pa.east);
+  \draw[->] (pa.west) -| (plant.south);
+  \draw[->] (pc) -- node[above] {$y(n)$} (err);
+  \draw[->] (err) -- (e);
+  \draw[->] (e) -- (s);
+  \draw[->] (b) -- (s);
+  \draw[->] (s) -- node[above] {$z(n+1)$} (d);
+  \draw[->] (d.east) -- node[above] {$z(n)$} (4,0);
+  \fill (3,0) circle (1pt);
+  \fill (3.42,0) circle (1pt);
+  \draw[->] (3,0) |- (a.east);
+  \draw[->] (a.west) -| (s.south);
+  \draw[->] (3.42,0) |- (c.east);
+  \draw[->] (c.west) -| node[pos=.89,left] {$-$} (err.south);
+ \end{tikzpicture}
+ \caption{由系统输入和输出构造全阶观测器。}
+ \label{fig:e-10-13}
+\end{figure}
+
+希望估计误差 $e(n)=z(n)-x(n)$ 趋于零。用 \eqref{e:10.5.2} 减去 \eqref{e:10.5.1} 的状态方程，再代入 $y(n)=Cx(n)$，得到
+\begin{equation*}\tag{10.5.4}\label{e:10.5.4}
+ e(n+1)=(A-EC)e(n).
+\end{equation*}
+只要 $A-EC$ 的特征值在单位圆内，误差便趋于零。下面给出选择 $E$ 的充分条件。
+
+\paragraph{定理 10.26}
+若系统 \eqref{e:10.5.1} 完全能观，则可构造观测器 \eqref{e:10.5.2}，使 $A-EC$ 的特征值按代数重数取任意对共轭封闭的 $k$ 个复数。特别地，可以使 $z(n)-x(n)\to0$。
+
+\textit{证明。}由 §10.3 的对偶性，$(A^\mathsf T,C^\mathsf T)$ 完全能控。对它应用定理 10.19，便可选取 $E^\mathsf T$ 配置 $A^\mathsf T-C^\mathsf T E^\mathsf T$ 的谱。转置不改变特征多项式，故所求成立。将所有极点置于单位圆内，再由推论 3.24 即知 $e(n)\to0$。证毕。
+
+\subsection{特征值分离定理}
+
+设 \eqref{e:10.5.1} 同时完全能控且完全能观。若状态可直接取得，可由定理 10.19 选取增益 $K$，配置 $A-BK$ 的谱。另一方面，可由定理 10.26 选择观测器增益 $E$，配置 $A-EC$ 的谱。实际控制使用可计算的估计 $z(n)$：
+\begin{equation*}\tag{10.5.5}\label{e:10.5.5}
+ u(n)=-Kz(n).
+\end{equation*}
+于是组合系统为
+\[
+ \begin{aligned}
+ x(n+1)&=Ax(n)-BKz(n),\\
+ z(n+1)&=(A-EC)z(n)+ECx(n)-BKz(n).
+ \end{aligned}
+\]
+由两式相减仍得 $e(n+1)=(A-EC)e(n)$。由于 $z(n)=x(n)+e(n)$，在 $(x,e)$ 坐标中，
+\[
+ x(n+1)=(A-BK)x(n)-BKe(n),\qquad e(n+1)=(A-EC)e(n).
+\]
+原书在这一项把 $-BK$ 印成 $BK$。组合矩阵的正确形式为
+\[
+ \mathcal A=\begin{pmatrix}A-BK&-BK\\0&A-EC\end{pmatrix}.
+\]
+由于它是分块上三角矩阵，其特征多项式等于两个对角块的特征多项式之积。误差项的符号并不影响这一分解。
+
+\paragraph{定理 10.27（特征值分离定理）}
+考虑系统 \eqref{e:10.5.1}、观测器 \eqref{e:10.5.3} 和反馈 \eqref{e:10.5.5}。组合系统的特征多项式等于 $A-BK$ 与 $A-EC$ 的特征多项式之积。若原系统完全能控、完全能观，则这两个因子的极点可各自任意配置，实增益要求各自的目标谱对共轭封闭。
+
+\paragraph{例 10.28}
+设
+\[
+ A=\begin{pmatrix}0&-1/4\\1&-1\end{pmatrix},\qquad B=\begin{pmatrix}0\\1\end{pmatrix},\qquad C=(0,1).
+\]
+设计观测器，使 $A-EC$ 的特征值为 $(1\pm\mathrm i)/2$。能观矩阵
+$V=\bigl(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\bigr)$ 满秩。令 $E=(E_1,E_2)^\mathsf T$，直接计算其特征方程：
+\begin{equation*}\tag{10.5.6}\label{e:10.5.6}
+ \det(\lambda I-A+EC)=\lambda^2+(1+E_2)\lambda+E_1+\tfrac14=0.
+\end{equation*}
+目标方程是
+\begin{equation*}\tag{10.5.7}\label{e:10.5.7}
+ (\lambda-\tfrac12-\tfrac12\mathrm i)(\lambda-\tfrac12+\tfrac12\mathrm i)=\lambda^2-\lambda+\tfrac12=0 .
+\end{equation*}
+比较系数得到 $E=(1/4,-2)^\mathsf T$。
+
+\paragraph{例 10.29（磁悬浮小球）}
+图~\ref{fig:e-10-14} 中质量为 $m$ 的金属球由电磁铁产生的磁场悬浮。运动方程为
+\begin{equation*}\tag{10.5.8}\label{e:10.5.8}
+ m\ddot x_t=mg-k\frac{u_t^2}{x_t},
+\end{equation*}
+其中 $x_t$ 为球离电磁铁的距离，$u_t$ 为电磁铁的驱动电流，$g$ 为重力加速度，$k$ 由电磁铁的性质决定。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[gray!23] (-.44,0) rectangle (.44,1.51);
+  \draw[thick] (-.44,1.51)--(-.44,0)--(.44,0)--(.44,1.51);
+  \draw[dashed] (-.44,1.51)--(-.44,1.77) (.44,1.51)--(.44,1.77);
+  \draw[thick] (1.6,1.35)--(-.44,1.35)
+    .. controls (-.68,1.35) and (-.68,1.13) .. (-.44,1.13)
+    --(.44,1.13) .. controls (.68,1.13) and (.68,.91) .. (.44,.91)
+    --(-.44,.91) .. controls (-.68,.91) and (-.68,.69) .. (-.44,.69)
+    --(.44,.69) .. controls (.68,.69) and (.68,.47) .. (.44,.47)
+    --(-.44,.47) .. controls (-.68,.47) and (-.68,.25) .. (-.44,.25)
+    --(1.6,.25);
+  \draw[thick] (1.6,1.35)--(1.6,1.04) (1.6,.56)--(1.6,.25);
+  \draw[thick] (1.6,.8) circle (.24);
+  \draw[->] (1.6,.65)--(1.6,.95) node[pos=.5,right=7pt] {$u_t$};
+  \draw[thick,fill=gray!25] (0,-.74) circle (.25);
+  \node[right] at (.26,-.74) {$m$};
+  \draw[densely dashed] (-1.03,0)--(-.44,0) (-1.03,-.49)--(0,-.49);
+  \draw[<->] (-1,0)--(-1,-.49) node[midway,left] {$x_t$};
+ \end{tikzpicture}
+ \caption{电磁铁下方悬浮的金属球。}
+ \label{fig:e-10-14}
+\end{figure}
+
+平衡点可取 $x_t=x_0=1$、$u_t=u_0=\sqrt{mg/k}$。令 $x=x_t-x_0$、$u=u_t-u_0$。对 \eqref{e:10.5.8} 的右端分别关于位置和电流求导，再除以 $m$，得线性化
+\[
+ \ddot x=gx-2\sqrt{kg/m}\,u .
+\]
+原书把位置项系数写成 $g/k$。按所给方程与平衡点，正确的一般位置系数为 $g/x_0$。设 $v=\dot x$，记 $a=\sqrt g$、$b=2\sqrt{kg/m}$，则
+\[
+ \begin{pmatrix}\dot x\\\dot v\end{pmatrix}
+ =\widehat A\begin{pmatrix}x\\v\end{pmatrix}+\widehat B u,\qquad
+ \widehat A=\begin{pmatrix}0&1\\a^2&0\end{pmatrix},\qquad
+ \widehat B=\begin{pmatrix}0\\-b\end{pmatrix}.
+\]
+例如用 $P=\bigl(\begin{smallmatrix}1&1\\a&-a\end{smallmatrix}\bigr)$ 可将 $\widehat A$ 对角化为 $\operatorname{diag}(a,-a)$。令 $c=\cosh(aT)$、$s=\sinh(aT)$，按 \eqref{e:10.1.9} 的精确零阶保持离散化，
+\[
+ A=\begin{pmatrix}c&s/a\\as&c\end{pmatrix},\qquad
+ B=\int_0^T e^{\widehat A\tau}\widehat B\,\mathrm d\tau
+ =-b\begin{pmatrix}(c-1)/a^2\\s/a\end{pmatrix}.
+\]
+原书在这里再次用了右端点近似 $T e^{\widehat A T}\widehat B$。由 $c^2-s^2=1$，直接计算得
+$\det[B,AB]=-2b^2s(c-1)/a^3\ne0$（$T>0$），故离散系统完全能控。若测量位置偏差 $y=x$，则 $C=(1,0)$，
+\[
+ \det\begin{pmatrix}C\\CA\end{pmatrix}=s/a>0 ,
+\]
+故系统完全能观。
+
+取 $m=k=0.1$、$g=10$、$T=0.01$。按上述模型重算得到
+\[
+ A\approx\begin{pmatrix}1.00050004&0.01000167\\0.10001667&1.00050004\end{pmatrix},\qquad
+ B\approx\begin{pmatrix}-0.00031625\\-0.06325609\end{pmatrix}.
+\]
+开环极点为 $e^{\pm aT}$，其中 $e^{aT}>1$。为将闭环极点配置为 $\pm1/2$，令 $p(\lambda)=\lambda^2-1/4$，用 Ackermann 公式得到
+\[
+ K=e_2^\mathsf T [B,AB]^{-1}p(A)\approx(-1187.33645,-25.69713).
+\]
+为使观测器极点为 $\pm1/4$，设 $E=(E_1,E_2)^\mathsf T$。由
+\[
+ \det(\lambda I-A+EC)
+ =\lambda^2+(E_1-2c)\lambda+1-cE_1+(s/a)E_2
+\]
+匹配 $\lambda^2-1/16$，得
+\[
+ E_1=2c,\qquad E_2=(2c^2-1-1/16)/(s/a),\qquad
+ E\approx(2.00100008,93.93441016)^\mathsf T.
+\]
+分离定理保证，采用上述精确增益构造组合系统后，其极点为 $\pm1/2,\pm1/4$，均在单位圆内。
+
+\subsection*{习题 10.5}
+
+第 1–4 题给出目标极点，判断能否构造观测器，并在可能时配置 $A-EC$ 的谱。
+\begin{enumerate}
+ \item $A=\bigl(\begin{smallmatrix}1&1\\0&-1\end{smallmatrix}\bigr)$、$C=(1,1)$，极点为 $1/2,-1/4$。
+ \item $A=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$、$C=(0,1)$，极点为 $1/2\pm\mathrm i/4$。
+ \item $A=\bigl(\begin{smallmatrix}1&0&0\\0&0&1\\0&1&0\end{smallmatrix}\bigr)$、$C=(0,1,0)$，极点为 $1/2,1/4\pm\mathrm i/4$。需考虑未能观测的模态。
+ \item $A=\bigl(\begin{smallmatrix}0&1&0\\0&-1&1\\0&0&-1\end{smallmatrix}\bigr)$、
+ $C=\bigl(\begin{smallmatrix}0&1&0\\1&0&1\end{smallmatrix}\bigr)$，极点为 $1/2,-1/4,-1/2$。
+ \item \textbf{降阶观测器。}考虑完全能观的系统
+\begin{equation*}\tag{10.5.9}\label{e:10.5.9}
+ x(n+1)=Ax(n)+Bu(n),\qquad y(n)=Cx(n).
+\end{equation*}
+ 设 $r\times k$ 矩阵 $C$ 有满行秩。选择 $(k-r)\times k$ 矩阵 $H$，使 $P=\bigl(\begin{smallmatrix}H\\C\end{smallmatrix}\bigr)$ 非奇异。令
+\begin{equation*}\tag{10.5.10}\label{e:10.5.10}
+ \overline x(n)=Px(n)=\begin{pmatrix}w(n)\\y(n)\end{pmatrix},
+\end{equation*}
+ 其中 $w$ 为 $k-r$ 维向量，$y$ 为 $r$ 维输出。
+ \begin{enumerate}[label=(\alph*)]
+  \item 用坐标变换 \eqref{e:10.5.10} 证明
+\begin{equation*}\tag{10.5.11}\label{e:10.5.11}
+ \begin{pmatrix}w(n+1)\\y(n+1)\end{pmatrix}=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}\begin{pmatrix}w(n)\\y(n)\end{pmatrix}+\begin{pmatrix}B_1\\B_2\end{pmatrix}u(n).
+\end{equation*}
+  \item 用任意 $(k-r)\times r$ 矩阵 $E$ 乘 \eqref{e:10.5.11} 的第二个分块方程，再从第一个分块方程减去结果，证明
+  \[
+   \begin{aligned}
+   w(n+1)-Ey(n+1)
+   &=(A_{11}-EA_{21})[w(n)-Ey(n)]\\
+   &\quad+[A_{11}E-EA_{21}E+A_{12}-EA_{22}]y(n)+(B_1-EB_2)u(n).
+   \end{aligned}
+  \]
+  \item 令 $v(n)=w(n)-Ey(n)$，写出 $v(n)$ 所满足的方程。
+  \item 说明可取下列 $k-r$ 维系统作为一般情况下的降阶观测器，
+\begin{equation*}\tag{10.5.12}\label{e:10.5.12}
+ \begin{aligned}z(n+1)&=(A_{11}-EA_{21})z(n)\\&\quad+[A_{11}E-EA_{21}E+A_{12}-EA_{22}]y(n)+(B_1-EB_2)u(n).\end{aligned}
+\end{equation*}
+  其中 $z$ 估计 $v$，从而 $z+Ey$ 估计 $w$。原书在后两小问把同一矩阵交替写作 $E$ 和 $F$，这里统一为 $E$。
+  \item 令 $e(n)=z(n)-v(n)$，证明
+\begin{equation*}\tag{10.5.13}\label{e:10.5.13}
+ e(n+1)=(A_{11}-EA_{21})e(n).
+\end{equation*}
+ \end{enumerate}
+ \item 证明若 \eqref{e:10.5.9} 完全能观，则矩阵对 $(A_{11},A_{21})$ 完全能观。
+ \item 对降阶观测器证明相应的特征值分离定理。
+ \item 考虑 $x_1(n+1)=x_2(n)$、$x_2(n+1)=-x_1(n)+2x_2(n)+u(n)$、$y(n)=x_1(n)$。构造一个极点为零的一维观测器。
+\end{enumerate}

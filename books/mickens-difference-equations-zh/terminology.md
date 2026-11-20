@@ -147,3 +147,9 @@
 | phase function | 相位函数 |
 | Jacobi elliptic function | Jacobi 椭圆函数 |
 | complete elliptic integral of the first kind | 第一类完全椭圆积分 |
+| exact difference scheme | 精确差分格式 |
+| same general solution | 具有相同的通解 |
+| denominator function | 分母函数 |
+| nonstandard finite difference scheme | 非标准有限差分格式 |
+| damped harmonic oscillator | 阻尼简谐振子 |
+| reaction–advection equation | 带反应项的输运方程 |

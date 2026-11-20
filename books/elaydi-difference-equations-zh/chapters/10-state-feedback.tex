@@ -1,0 +1,268 @@
+% 原书印页 457–467，上传 PDF 第 470–480 页，至 §10.5 之前。
+\section{状态反馈镇定（极点配置）}
+
+从汽车制动到中央空调，反馈控制在日常生活中有许多用途。工程师使用反馈已有很长历史，而状态反馈镇定的系统研究始于 20 世纪 60 年代，见文献 [3]、[4]。其基本思想是直接测量状态向量 $x(n)$，再据此调整控制 $u(n)$。图~\ref{fig:e-10-11} 所示开环时不变系统为
+\begin{equation*}\tag{10.4.1}\label{e:10.4.1}
+ x(n+1)=Ax(n)+Bu(n),
+\end{equation*}
+其中 $A$ 为 $k\times k$ 矩阵，$B$ 为 $k\times m$ 矩阵。施加线性反馈 $u(n)=-Kx(n)$，其中 $K$ 是 $m\times k$ 实矩阵，称为状态反馈增益矩阵。将它代入 \eqref{e:10.4.1}，得图~\ref{fig:e-10-12} 所示闭环系统
+\begin{equation*}\tag{10.4.2}\label{e:10.4.2}
+ x(n+1)=Ax(n)-BKx(n)=(A-BK)x(n).
+\end{equation*}
+
+{%
+\newcommand{\statefeedbackdiagram}[1]{%
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=10mm,minimum height=5mm}]
+  \coordinate (u) at (-4.5,0);
+  \node[block] (b) at (-3,0) {$B$};
+  \node[draw,circle,inner sep=1pt] (sum) at (-1.9,0) {$+$};
+  \node[block] (delay) at (.45,0) {$z^{-1}$};
+  \node[block] (a) at (.45,-.8) {$A$};
+  \coordinate (state) at (3.15,0);
+  \draw[->] (u) -- node[above] {$u(n)$} (b.west);
+  \draw[->] (b) -- (sum);
+  \draw[->] (sum) -- node[above] {$x(n+1)$} (delay);
+  \draw[->] (delay.east) -- node[above] {$x(n)$} (4.1,0);
+  \draw[->] (state) |- (a.east);
+  \draw[->] (a.west) -| (sum.south);
+  #1
+ \end{tikzpicture}%
+}
+\begin{figure}[htbp]
+ \centering
+ \statefeedbackdiagram{}
+ \caption{开环系统。}
+ \label{fig:e-10-11}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \statefeedbackdiagram{%
+  \node[block] (gain) at (.45,-1.58) {$-K$};
+  \draw[->] (3.75,0) |- (gain.east);
+  \draw[->] (gain.west) -| (u);}
+ \caption{采用状态反馈 $u(n)=-Kx(n)$ 的闭环系统。}
+ \label{fig:e-10-12}
+\end{figure}
+}
+
+选择合适的 $K$，可使闭环系统呈现预先指定的性质。例如，要使原系统的零解渐近稳定，应使 $A-BK$ 的全部特征值位于单位圆内部。
+
+\paragraph{定理 10.19}
+矩阵对 $(A,B)$ 完全能控，当且仅当对任意共轭封闭的 $k$ 元复数多重集 $\Lambda=\{\mu_1,\ldots,\mu_k\}$，都存在实矩阵 $K$，使 $A-BK$ 的谱按代数重数恰为 $\Lambda$。
+
+\textit{单输入情形的充分性。}设 $m=1$。记
+\[
+ \det(\lambda I-A)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_k,\qquad
+ \prod_{i=1}^k(\lambda-\mu_i)=\lambda^k+b_1\lambda^{k-1}+\cdots+b_k .
+\]
+令 $T=WM$，其中 $W=[B,AB,\ldots,A^{k-1}B]$ 为满秩能控矩阵，并取
+\[
+ M=\begin{pmatrix}
+ a_{k-1}&a_{k-2}&\cdots&a_1&1\\
+ a_{k-2}&a_{k-3}&\cdots&1&0\\
+ \vdots&\vdots&\cdot^{\mkern1mu\cdot^{\mkern1mu\cdot}}&\vdots&\vdots\\
+ a_1&1&\cdots&0&0\\
+ 1&0&\cdots&0&0
+ \end{pmatrix}.
+\]
+上式按反对角线为 1 填充，当 $k=1$ 时取 $M=(1)$。由习题 12，
+\begin{equation*}\tag{10.4.3}\label{e:10.4.3}
+ \overline A=T^{-1}AT=\begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\ddots&\ddots&\vdots\\0&0&0&\cdots&1\\-a_k&-a_{k-1}&-a_{k-2}&\cdots&-a_1\end{pmatrix},\qquad \overline B=T^{-1}B=e_k.
+\end{equation*}
+作变换 $x(n)=T\overline x(n)$，得
+\begin{equation*}\tag{10.4.4}\label{e:10.4.4}
+ \overline x(n+1)=(\overline A-\overline B\overline K)\overline x(n),
+\end{equation*}
+其中
+\begin{equation*}\tag{10.4.5}\label{e:10.4.5}
+ \overline K=KT .
+\end{equation*}
+选取
+\begin{equation*}\tag{10.4.6}\label{e:10.4.6}
+ \overline K=(b_k-a_k,\ b_{k-1}-a_{k-1},\ldots,b_1-a_1).
+\end{equation*}
+矩阵 $\overline B\overline K$ 除最后一行外全为零，因此减去它恰好把伴随矩阵的最后一行改为 $(-b_k,\ldots,-b_1)$。由
+$\overline A-\overline B\overline K=T^{-1}(A-BK)T$，
+\[
+ \det(\lambda I-A+BK)
+ =\det(\lambda I-\overline A+\overline B\overline K)
+ =\lambda^k+b_1\lambda^{k-1}+\cdots+b_k .
+\]
+所以取 $K=(b_k-a_k,\ldots,b_1-a_1)T^{-1}$ 即可。
+
+\paragraph{例 10.20}
+设
+\[
+ A=\begin{pmatrix}1&-3\\4&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+求使闭环极点为 $1/2$ 和 $1/4$ 的状态反馈增益 $K$。
+
+\textit{解法一。}开环特征多项式为 $\lambda^2-3\lambda+14$，故 $a_1=-3$、$a_2=14$。目标特征多项式为
+\begin{equation*}\tag{10.4.7}\label{e:10.4.7}
+ (\lambda-\tfrac12)(\lambda-\tfrac14)=\lambda^2-\tfrac34\lambda+\tfrac18 .
+\end{equation*}
+所以 $b_1=-3/4$、$b_2=1/8$。计算得
+\[
+ W=\begin{pmatrix}1&-2\\1&6\end{pmatrix},\qquad
+ M=\begin{pmatrix}-3&1\\1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}-5&1\\3&1\end{pmatrix},\qquad
+ T^{-1}=-\tfrac18\begin{pmatrix}1&-1\\-3&-5\end{pmatrix}.
+\]
+代入 $K=(b_2-a_2,b_1-a_1)T^{-1}$，得到 $K=(165/64,-21/64)$。
+
+\textit{解法二。}令 $K=(k_1,k_2)$，直接计算
+\begin{equation*}\tag{10.4.8}\label{e:10.4.8}
+ \begin{aligned}\det(\lambda I-A+BK)&=\begin{vmatrix}\lambda-1+k_1&3+k_2\\-4+k_1&\lambda-2+k_2\end{vmatrix}\\&=\lambda^2-(3-k_1-k_2)\lambda+14-5k_1+3k_2 .\end{aligned}
+\end{equation*}
+比较 \eqref{e:10.4.7} 的系数，得 $3-k_1-k_2=3/4$ 及 $14-5k_1+3k_2=1/8$，解出同一个 $K$。
+
+一般的多输入情形需要以下引理。
+
+\paragraph{引理 10.21}
+若 $(A,B)$ 完全能控，则对 $B$ 的每个非零列 $b_i$，均存在 $K_i$，使 $(A-BK_i,b_i)$ 完全能控。
+
+\textit{证明。}固定 $b_i$，令 $v_1=b_i$。设已选线性无关的 $v_1,\ldots,v_j$，且 $v_{\ell+1}=Av_\ell+Bu_\ell$（$\ell<j$）。若 $j<k$，记 $S=\operatorname{span}(v_1,\ldots,v_j)$。若不存在 $u_j$ 使 $Av_j+Bu_j\notin S$，则由 $u_j=0$ 并取两输入之差，得到 $Av_j\in S$ 且 $\operatorname{range}B\subseteq S$。再由 $Av_\ell=v_{\ell+1}-Bu_\ell$ 得 $AS\subseteq S$。这将迫使 $\operatorname{range}W\subseteq S$，与完全能控矛盾。因此总能选出 $v_{j+1}$ 扩大线性无关组，直至得到一组基。定义 $K_i v_\ell=-u_\ell$（$\ell<k$），并任取 $K_iv_k$。这样 $(A-BK_i)^{\ell-1}b_i=v_\ell$，故单输入对完全能控。这个构造补足了原书逐列拼接基向量时的论证。
+
+\textit{定理 10.19 的多输入证明。}取非零列 $b_1$，按引理找到 $K_1$，使 $(A-BK_1,b_1)$ 完全能控。由单输入情形，可取行向量 $\xi$，使 $A-BK_1-b_1\xi$ 的特征值恰为 $\Lambda$。若 $\overline K$ 的第一行是 $\xi$、其余各行全为零，则 $K=K_1+\overline K$ 满足所求。
+
+为证明必要性，先选 $K_0$ 使 $A-BK_0$ 的谱全部位于单位圆内，再选 $K_*$ 使 $A-BK_*$ 的谱为 $k$ 个不同的 $k$ 次单位根。前者的幂趋于零，后者的 $k$ 次幂等于 $I$。若 $\xi^\mathsf T A^nB=0$ 对所有 $n\ge0$ 成立，则逐个消去 $BK$ 项得到
+\[
+ \xi^\mathsf T(A-BK)^n=\xi^\mathsf TA^n
+\]
+对任意 $K$ 成立。例如先用 $\xi^\mathsf T B=0$ 除去最左侧的反馈项，下一步用 $\xi^\mathsf T AB=0$，以此类推。令 $n=kr$ 并比较 $K_0,K_*$，得
+$\xi^\mathsf T[(A-BK_0)^{kr}-I]=0$。令 $r\to\infty$ 得 $\xi=0$。由引理 10.6，$W$ 的列空间也等于所有 $A^nB$ 的列的张成空间，故 $W$ 满秩。证毕。
+
+若存在 $u(n)=-Kx(n)$ 使闭环零解渐近稳定，则称原系统\emph{可镇定}。等价地，存在 $K$ 使 $A-BK$ 的全部特征值都在单位圆内。
+
+\paragraph{推论 10.22}
+完全能控的系统 \eqref{e:10.4.1} 可镇定。
+
+不可完全能控的系统有时也可镇定，以下给出判别的思路。
+
+\paragraph{例 10.23}
+考虑
+\[
+ A=\begin{pmatrix}0&a&b\\1&d&e\\0&0&h\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&\beta_1\\0&\beta_2\\0&0\end{pmatrix}.
+\]
+将 $A,B$ 按前两个状态与第三个状态分块，得
+\[
+ A_{11}=\begin{pmatrix}0&a\\1&d\end{pmatrix},\quad A_{12}=\begin{pmatrix}b\\e\end{pmatrix},
+ \quad A_{22}=(h),\quad B_1=\begin{pmatrix}1&\beta_1\\0&\beta_2\end{pmatrix}.
+\]
+设 $x=(y^\mathsf T,z)^\mathsf T$，则
+\[
+ y(n+1)=A_{11}y(n)+A_{12}z(n)+B_1u(n),\qquad z(n+1)=A_{22}z(n).
+\]
+$B_1$ 的第一列和它被 $A_{11}$ 作用一次所得的向量分别是两个坐标向量，故 $(A_{11},B_1)$ 完全能控。选择 $\overline K$ 使 $A_{11}-B_1\overline K$ 稳定。取 $K=[\overline K,\ 0]$，得
+\[
+ A-BK=\begin{pmatrix}A_{11}-B_1\overline K&A_{12}\\0&h\end{pmatrix}.
+\]
+该矩阵稳定的充要条件是 $|h|<1$。
+
+一般地，可从 $W$ 的列中取出能控子空间的一组基，并扩充为 $\mathbb R^k$ 的一组基。以这些基向量为列组成 $P$，令 $x=Py$。由于能控子空间在 $A$ 下不变且包含 $\operatorname{range}B$，变换后的系统具有
+\[
+ \overline A=\begin{pmatrix}A_{11}&A_{12}\\0&A_{22}\end{pmatrix},\qquad
+ \overline B=\begin{pmatrix}B_1\\0\end{pmatrix}
+\]
+的结构，且 $(A_{11},B_1)$ 能控。任意反馈只改变上面的分块。因此系统可镇定当且仅当不可控部分 $A_{22}$ 稳定，见习题 8。
+
+\subsection{非线性系统的反馈镇定}
+考虑
+\begin{equation*}\tag{10.4.9}\label{e:10.4.9}
+ x(n+1)=f(x(n),u(n)),\qquad f:\mathbb R^k\times\mathbb R^m\to\mathbb R^k.
+\end{equation*}
+选择反馈
+\begin{equation*}\tag{10.4.10}\label{e:10.4.10}
+ u(n)=h(x(n))
+\end{equation*}
+的目标是使闭环系统
+\begin{equation*}\tag{10.4.11}\label{e:10.4.11}
+ x(n+1)=f(x(n),h(x(n)))
+\end{equation*}
+的平衡点 $0$ 局部渐近稳定。假设 $f(0,0)=0$，且 $f$ 连续可微。记 $A=D_xf(0,0)$、$B=D_uf(0,0)$。
+
+\paragraph{定理 10.24}
+若 $(A,B)$ 能控，则 \eqref{e:10.4.9} 可镇定。使线性部分稳定的反馈 $u(n)=-Kx(n)$ 也能使原点在非线性系统中局部渐近稳定。
+
+\textit{证明。}由能控性可取 $K$ 使线性系统 $y(n+1)=Ay(n)+Bv(n)$ 在反馈 $v(n)=-Ky(n)$ 下渐近稳定。在非线性系统中令 $g(x)=f(x,-Kx)$，则
+\begin{equation*}\tag{10.4.12}\label{e:10.4.12}
+ x(n+1)=g(x(n)),\qquad Dg(0)=A-BK.
+\end{equation*}
+线性化系统
+\begin{equation*}\tag{10.4.13}\label{e:10.4.13}
+ y(n+1)=(A-BK)y(n)
+\end{equation*}
+的零解渐近稳定。由定理 4.20，\eqref{e:10.4.12} 的零解也局部渐近稳定。证毕。
+
+\paragraph{例 10.25}
+考虑
+\[
+ x_1(n+1)=2\sin x_1(n)+x_2(n)+u_1(n),\qquad
+ x_2(n+1)=x_1(n)^2-x_2(n)-u_2(n).
+\]
+求一个镇定反馈。令 $u_1=u_2=u$，用同一个标量控制，线性部分为
+\[
+ A=\begin{pmatrix}2&1\\0&-1\end{pmatrix},\qquad B=\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+$[B,AB]$ 的行列式为 2，故线性部分能控。要求闭环极点为 $1/2,1/10$，由
+\[
+ \det(\lambda I-A+BK)=\lambda^2-(1-k_1+k_2)\lambda-2+2k_2
+\]
+得到 $K=(57/40,41/40)$。因此 $u_1(n)=u_2(n)=-(57x_1(n)+41x_2(n))/40$ 可使原点局部渐近稳定。原书给出的增益虽也使闭环谱位于单位圆内，但不产生文中指定的两个极点。
+
+\subsection*{习题 10.4}
+第 1–3 题，求一个使系统 $(A,B)$ 稳定的反馈增益矩阵 $K$。
+\begin{enumerate}
+ \item $A=\bigl(\begin{smallmatrix}0&1\\-0.16&-1\end{smallmatrix}\bigr)$，$B=(0,1)^\mathsf T$。
+ \item $A=\bigl(\begin{smallmatrix}2&1&1\\-2&1&0\\-2&-1&0\end{smallmatrix}\bigr)$，
+ $B=\bigl(\begin{smallmatrix}0&1\\1&0\\0&-2\end{smallmatrix}\bigr)$。
+ \item $A=\bigl(\begin{smallmatrix}0&1&0\\0&0&1\\-2&1&3\end{smallmatrix}\bigr)$，
+ $B=(0,0,1)^\mathsf T$。
+ \item 设 $A=\bigl(\begin{smallmatrix}1&-1&2\\0&1/2&1\\1/2&-1/2&1\end{smallmatrix}\bigr)$。分别求使 $(A,B)$ 能控和可镇定的矩阵 $B$ 的条件。
+ \item 考虑二阶方程 $x(n+2)+a_1x(n+1)+a_2x(n)=u(n)$。求一个状态反馈 $u(n)=c_1x(n)+c_2x(n+1)$，使系统稳定。
+ \item 当 $A$ 为 $3\times3$、$B$ 为 $3\times2$ 时，给出将系统 $x(n+1)=Ax(n)+Bu(n)$ 分解成能控部分与不可控部分的算法。
+ \item 将第 6 题推广到 $A$ 为 $k\times k$、$B$ 为 $k\times r$ 的情形。
+ \item[$*8.$] 证明 $(A,B)$ 可镇定当且仅当不可控部分渐近稳定。
+ \setcounter{enumi}{8}
+ \item \textbf{有限拍响应。}若 $A-BK$ 的特征值全为零，则闭环系统的解在有限步内到达零状态。设 $A$ 为非奇异的 $3\times3$ 矩阵、$B$ 为 $3$ 维列向量，并且 $(A,B)$ 完全能控。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明给出有限拍响应的反馈矩阵为
+  \[
+   K=(1,0,0)[\xi_1,\xi_2,\xi_3]^{-1},\quad
+   \xi_1=A^{-1}B,\quad \xi_2=A^{-2}B,\quad \xi_3=A^{-3}B.
+  \]
+  \item 证明 $(A-BK)\xi_1=0$、$(A-BK)\xi_2=\xi_1$、$(A-BK)\xi_3=\xi_2$。
+ \end{enumerate}
+ \item \textbf{Ackermann 公式。}设单输入对 $(A,B)$ 完全能控，且目标谱 $\Lambda=\{\mu_1,\ldots,\mu_k\}$ 对共轭封闭。证明状态反馈增益可取
+ \[
+ K=e_k^\mathsf T[B,AB,\ldots,A^{k-1}B]^{-1}p(A),\qquad
+ p(\lambda)=\prod_{j=1}^k(\lambda-\mu_j).
+ \]
+ \item 设 $\Lambda$ 为对共轭封闭的 $k$ 个复数所成多重集。证明若 $(A,C)$ 完全能观，则存在 $L$ 使 $A-LC$ 的谱为 $\Lambda$。
+ \item 验证式 \eqref{e:10.4.3}。
+ \item 求下列系统的镇定反馈：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=3x_1(n)+x_2(n)^2-\operatorname{sat}(2x_2(n)+u(n)),\\
+ x_2(n+1)&=\sin x_1(n)-x_2(n)+u(n),
+ \end{aligned}
+ \qquad
+ \operatorname{sat}(y)=
+ \begin{cases}
+ y,&|y|\le1,\\
+ \operatorname{sgn}(y),&|y|>1.
+ \end{cases}
+ \]
+ \item 求下列系统的镇定反馈：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=2x_1(n)+x_2(n)+x_3(n)^3+u_1(n)+2u_2(n),\\
+ x_2(n+1)&=x_1(n)^2+\sin x_2(n)+x_2(n)^2+u_1(n)^2+u_2(n),\\
+ x_3(n+1)&=x_1(n)^4+x_2(n)^3+\tfrac12x_3(n)+u_1(n).
+ \end{aligned}
+ \]
+ \item （研究题）求时变系统 $x(n+1)=A(n)x(n)+B(n)u(n)$ 可镇定的充分条件。
+ \item （研究题）将第 15 题推广到时变非线性系统。
+\end{enumerate}

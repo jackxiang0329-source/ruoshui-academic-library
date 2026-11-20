@@ -160,3 +160,10 @@
 | observability canonical form | 能观标准形 |
 | dual system | 对偶系统 |
 | constructibility | 可构造性 |
+| state feedback | 状态反馈 |
+| pole placement | 极点配置 |
+| stabilizability | 可镇定性 |
+| deadbeat response | 有限拍响应 |
+| state observer | 状态观测器 |
+| reduced-order observer | 降阶观测器 |
+| eigenvalue separation theorem | 特征值分离定理 |
