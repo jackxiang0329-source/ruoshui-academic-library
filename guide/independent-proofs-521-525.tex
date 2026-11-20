@@ -1,0 +1,103 @@
+% 五道原位重构证明；仅完成源码级一致性检查，数学外审与 PDF 编译未完成。
+\chapter*{独立重构证明：第 521--525 题}
+\addcontentsline{toc}{chapter}{独立重构证明：第 521--525 题}
+
+\section*{第 521 题：全部主子式与奇异半正定判别}
+\paragraph{证明}
+若 $A\succeq0$，则每个主子矩阵均半正定，其行列式非负。
+反之，设所有非空主子式非负。对任意非空指标集 $I$ 及 $t>0$，有
+\[
+\det(A_I+tI)=\sum_{J\subseteq I}t^{|I|-|J|}\det A_J>0,
+\quad\det A_\varnothing=1.
+\]
+尤其 $A+tI$ 的所有顺序主子式严格为正。
+Sylvester 判别法给出 $A+tI\succ0$；令 $t\downarrow0$
+即得 $A\succeq0$，无须可逆性。
+若 $a_{ii}=0$，对 $j\ne i$ 的二阶主子式
+$0\le a_{ii}a_{jj}-a_{ij}^2=-a_{ij}^2$，
+故 $a_{ij}=0$。矩阵 $\operatorname{diag}(0,-1)$
+的顺序主子式均为 $0$，但不是半正定矩阵。
+
+\section*{第 522 题：奇异块半正定矩阵的收缩分解}
+\paragraph{证明}
+记 $M=\begin{psmallmatrix}P&B\\B^{\mathsf T}&Q\end{psmallmatrix}$。
+若 $M\succeq0$ 且 $u\in\ker P$，
+则 $(u,0)^{\mathsf T}M(u,0)=0$，从 $M\succeq0$
+的平方根分解得到 $M(u,0)=0$，所以 $B^{\mathsf T}u=0$。
+类似地 $B(\ker Q)=0$。
+设 $P^{\dagger/2}$、$Q^{\dagger/2}$ 为半正定平方根的
+Moore--Penrose 逆。定义
+$K=P^{\dagger/2}BQ^{\dagger/2}$。
+上述核关系表明两侧的正交值域投影不改变 $B$，
+故 $B=P^{1/2}KQ^{1/2}$。
+对 $s\in\operatorname{ran}P,t\in\operatorname{ran}Q$，
+把 $(P^{\dagger/2}s,Q^{\dagger/2}t)$ 代入 $M$
+的非负二次型，得
+$\|s\|^2+2s^{\mathsf T}Kt+\|t\|^2\ge0$。
+用 $\lambda s$ 代换并检查判别式，
+有 $|s^{\mathsf T}Kt|\le\|s\|\|t\|$。
+$K$ 在这两个值域的正交补上为零，因此 $\|K\|_2\le1$。
+反向令 $s=P^{1/2}x,t=Q^{1/2}y$，
+\[
+(x,y)^{\mathsf T}M(x,y)
+=\|s\|^2+2s^{\mathsf T}Kt+\|t\|^2
+\ge(\|s\|-\|t\|)^2\ge0.
+\]
+所以 $M\succeq0$，奇异对角块也已覆盖。
+
+\section*{第 523 题：半正定锥的极射线与最小秩一分解}
+\paragraph{证明}
+若 $X=uu^{\mathsf T}$，$u\ne0$，且 $X=Y+Z$、
+$Y,Z\succeq0$，对每个 $v\perp u$ 有
+$0=v^{\mathsf T}Xv=v^{\mathsf T}Yv+v^{\mathsf T}Zv$。
+两项皆非负，故分别为零；半正定平方根分解
+推出 $Yv=Zv=0$。由对称性，$Y,Z$ 的值域均包含于
+$\operatorname{span}\{u\}$，因此 $Y=\alpha X$、
+$Z=\beta X$，其中 $\alpha,\beta\ge0$。
+若 $\operatorname{rank}X=r\ge2$，
+谱分解 $X=\sum_{j=1}^r\lambda_j u_ju_j^{\mathsf T}$
+的第一项与余下项都是半正定矩阵，
+但均非 $X$ 的倍数，故对应射线不极端。
+该分解具有 $r$ 项；$k$ 个秩一矩阵之和的秩至多为 $k$，
+因此不可能少于 $r$ 项。
+
+\section*{第 524 题：半正定锥上的最优投影和非扩张性}
+\paragraph{证明}
+令 $A_-=(-A)_+$。有 $A=A_+-A_-$、
+$A_\pm\succeq0$ 与 $\operatorname{tr}(A_+A_-)=0$。
+对任意 $X\succeq0$，$\operatorname{tr}(XA_-)\ge0$，
+故
+\[
+\|A-X\|_F^2=\|A_-\|_F^2+\|A_+-X\|_F^2
++2\operatorname{tr}(XA_-)\ge\|A_-\|_F^2.
+\]
+在 $X=A_+$ 取等；等号迫使 $X=A_+$，故唯一。
+再由 $A-A_+=-A_-$，对任何 $X\succeq0$ 有
+$\langle A-A_+,X-A_+\rangle_F=-\operatorname{tr}(A_-X)\le0$。
+分别在 $A$ 的式子中取 $X=B_+$，
+在 $B$ 的式子中取 $X=A_+$，相加得
+\[
+\|A_+-B_+\|_F^2
+\le\langle A-B,A_+-B_+\rangle_F
+\le\|A-B\|_F\|A_+-B_+\|_F.
+\]
+若第二因子非零则约去，零时结论显然。
+
+\section*{第 525 题：外幂诱导型的惯性和 Witt 指数}
+\paragraph{证明}
+题中行列式表达式在 $u,v$ 上双线性且交替，
+在 $x,y$ 上也如此；由外积的泛性质唯一诱导出
+$\bigwedge^2V$ 上的对称双线性型，故良定义。
+取 $Q$ 的 Sylvester 标准基 $e_1,\ldots,e_n$，
+其中 $Q(e_i,e_j)=\varepsilon_i\delta_{ij}$，
+前 $p$ 个 $\varepsilon_i=1$、后 $q$ 个为 $-1$。
+对基向量 $e_i\wedge e_j$（$i<j$），诱导型的
+Gram 矩阵为对角阵，主对角元为
+$\varepsilon_i\varepsilon_j\ne0$。
+正元数恰为 $P=\binom p2+\binom q2$，
+负元数恰为 $N=pq$，所以非退化且惯性如题。
+全迷向子空间投影到正、负特征空间均为单射，
+故维数至多 $\min(P,N)$；以正负单位向量成对相加
+可构造同维数的全迷向子空间。
+因此 Witt 指数为 $\min(P,N)$。
+若 $p=0$ 或 $q=0$，诱导型正定，结论仍成立。
