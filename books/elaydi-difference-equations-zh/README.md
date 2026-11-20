@@ -36,3 +36,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 第30批新增 [原著章节目录英汉对照](frontmatter/original-contents-concordance.tex)（61 个一级节）；跨页符号表已改用 `longtable`，保留 ElegantBook 主稿。
+
+
+## 第30批：可复现的完整 ElegantBook 编译
+
+当 GitHub Actions 无法启动执行步骤时，可从仓库根目录使用 Python、完整 TeX Live 和 XeLaTeX 构建，`python scripts/build_difference_books.py`。脚本先检查 2 本书的源码引用，逐本运行 `latexmk -xelatex`，并验证 PDF 为至少 100 页的 A4 纵向文件，产生 `builds/full-elegantbook.pdf` 和 SHA-256 校验值。需安装 `pdfinfo`（Poppler）或 `pypdf`。只有需要将实际编译并验收的文件提交至 GitHub 时，才在干净的 `main` 分支运行 `python scripts/build_difference_books.py --push`。该脚本不会绕过编译或把临时预览冒充全书 PDF。

@@ -138,3 +138,9 @@
 - 底本 Mickens 第三版上传 PDF 第 9–18 页：对照译录 **71 个一级节标题**（从 §1.1 至 §9.7），保留英文节名、原书节号与原著印页，补上前批没有单独对照的一般节目录。原书 §7.10、§7.11、§8.10、§8.11 以及 §4.6 本批已单独核查并录入。
 - 新增 `frontmatter/original-contents-concordance.tex`，接入 ElegantBook 主稿；该对照不替代中文译稿的 `\\tableofcontents`。
 - Q1 仅为章节目次对照，三级小节及例题仍需在原著/正文检索；需通过 XeLaTeX 整书编译才可交付新 PDF。
+
+
+### 第30批完整 PDF 可复现编译后备方案
+
+- 新增 `scripts/build_difference_books.py`：利用仓库既有 ElegantBook 4.7 类文件和 XeLaTeX 复编两书，核验 PDF 完整性、最小页数、A4 页面尺寸及 SHA-256，必要时经明确 `--push` 将两本 PDF 及校验和提交并推送 GitHub。
+- 源码构建工具已推送，但当前连接未实际产生完整 PDF；此前 Actions 作业执行步骤为空且状态失败，故不得把后备编译脚本的存在写作 PDF 已发布。

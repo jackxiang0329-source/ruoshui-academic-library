@@ -137,3 +137,9 @@
 - 底本 Elaydi 第三版上传 PDF 第 12–16 页：译录 **61 个一级节标题**，逐条保留英文原标题、节号与原著印页（仅选一级节，非三级小节）。新增 `frontmatter/original-contents-concordance.tex` 并接入 ElegantBook。
 - 原书印页 xxi–xxii 的 39 项符号列表布局改由 `longtable` 跨页排版，以降低正文前置页原单页 `tabular` 越界风险；不改变原数学符号含义。
 - 本次只新增目录的结构性翻译和排版修订；已译正文章节保持不变。GitHub Actions 若仍未启动具体步骤，无法据此判断 PDF 编译通过。
+
+
+### 第30批完整 PDF 可复现编译后备方案
+
+- 新增 `scripts/build_difference_books.py`：利用仓库既有 ElegantBook 4.7 类文件和 XeLaTeX 复编两书，核验 PDF 完整性、最小页数、A4 页面尺寸及 SHA-256，必要时经明确 `--push` 将两本 PDF 及校验和提交并推送 GitHub。
+- 源码构建工具已推送，但当前连接未实际产生完整 PDF；此前 Actions 作业执行步骤为空且状态失败，故不得把后备编译脚本的存在写作 PDF 已发布。
