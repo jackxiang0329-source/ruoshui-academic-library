@@ -22,10 +22,12 @@ PROOFS = (
     ROOT / "qa/independent-proofs-2026-11-21-batch2.tex",
     ROOT / "qa/independent-proofs-2026-11-21-batch3a.tex",
     ROOT / "qa/independent-proofs-2026-11-21-batch3b.tex",
+    ROOT / "qa/independent-proofs-2026-11-21-batch4.tex",
 )
 EXPECTED = {
     504, 505, 506, 508, 516, 521, 523, 524, 527, 528, 529, 530,
     532, 533, 538, 543, 549, 551, 552, 553, 556, 561, 562, 584, 599,
+    526, 535, 540, 545, 546, 547, 548, 550,
 }
 EXERCISE = re.compile(
     r"\\begin\{(bookexercise|supplementexercise)\}\{(\d+)\}"
