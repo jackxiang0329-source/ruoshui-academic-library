@@ -343,3 +343,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-24/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `ea6db053e3dfdcc7e0171808906cfdb41468009de38330d6b208495a3b1ca0b0`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-24) 指向编译所用源码提交 `ca7734f68f067b6398c3f34a2b3e8be20ace09d2`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44717298879) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十五批译稿校核
+
+- 原著覆盖与术语。对照原印第 477–501 页的附录 A–G，核对 25 个公式编号、四幅图和一张八行递推系数表。结合第 1、4、5、9 章统一术语与引用。
+- 数学核对。用交换关系证明二次迭代首个非线性项为奇数阶，复算 May 模型的三阶导数、例 A.6 的一阶导数与广义 Vandermonde 行列式。用端点二周期反例修正定理 C.3，补足推论 C.4 及定理 4.8 的不变区间证明。复核 Levin–May 判据的单位圆穿越方向，并验证 Gegenbauer、Laguerre 递推与 Leibniz 展开。
+- 图表核对。按原图重绘图 D.1–D.3 与 E.1，核对不变流形的切向关系、箭头、共轭交换图、根的位置和交叉引用。附录 F 表中校正 Laguerre 的系数分拆和 Charlier 的离散正交支撑。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 237 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十五批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-25/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `76811daa61de1f4e88817024fb820e3bfab942fc9b1ecc8a026a6b8ff4d70258`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-25) 指向编译所用源码提交 `9dff3bc84ae4da19510d1e7d7a7e5bf7af85b718`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44722386094) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

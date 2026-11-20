@@ -341,3 +341,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-24/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `3aa1a27c02a474da5efcb8de4f52772d65cddd70ad2fe76d6c2f0cb2284893f4`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-24) 指向编译所用源码提交 `ca7734f68f067b6398c3f34a2b3e8be20ace09d2`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44717298879) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十五批译稿校核
+
+- 原著覆盖与术语。对照原印第 459–479 页，核对第 9 章引言、§§9.1–9.4 及 §9.5 至 §9.5.2 的 178 个公式标号（含带字母的子式编号）。统一分数幂阻尼、保非负格式与离散 Hamilton 函数。
+- 数学核对。以符号展开验证 Reluga 矩阵行列式、非负伴随矩阵和总量精确更新。核算分数幂的前三个奇谐波及有限步长的包络衰减，把平均停止时刻与原始差分轨道区分。代入 Lambert W 定义检查 Michaelis–Menten 的流映射及其极限。
+- 数学核对。通过 Jacobi 加法公式和数值采样检查两种 Duffing 递推，补正原印时间缩放与正弦加法式。以符号因式分解核查保能量格式、反演对称和高次势能差分，说明转向点情形。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 298 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十五批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-25/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `71fff357f1649c0f9533f622a5922d10e6d7f8db05b7e46f0cad33032b73bf02`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-25) 指向编译所用源码提交 `9dff3bc84ae4da19510d1e7d7a7e5bf7af85b718`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44722386094) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
