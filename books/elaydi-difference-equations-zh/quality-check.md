@@ -330,3 +330,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-23/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `d5aae7a5653a1ac6d99b23d5adc7bead9d1595bd3032f638ce9f124930f5fbb4`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-23) 指向编译所用源码提交 `cbea1e8fefb6950298bdfa7b5d9942a8c96289dd`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44641014290) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十四批译稿校核
+
+- 原著覆盖与术语。对照原印第 457–475 页，核对 §§10.4–10.5 的 26 个公式编号和 24 道习题，统一极点配置、可镇定性、全阶与降阶观测器、特征值分离定理。
+- 数学核对。验证能控标准形的坐标变换，补足引理 10.21 的逐步构造，代入核对例 10.20 和 10.25 的闭环极点。根据误差坐标复核分离矩阵的非对角块，复算例 10.29 磁悬浮模型的线性化、零阶保持输入矩阵以及控制与观测极点。
+- 图形核对。按原图重绘图 10.11–10.14，检查状态反馈符号、观测器的校正通道、延迟和电磁铁示意图。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 226 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十四批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-24/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `ea6db053e3dfdcc7e0171808906cfdb41468009de38330d6b208495a3b1ca0b0`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-24) 指向编译所用源码提交 `ca7734f68f067b6398c3f34a2b3e8be20ace09d2`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44717298879) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。

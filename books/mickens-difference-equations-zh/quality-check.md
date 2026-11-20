@@ -328,3 +328,16 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-23/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `cba1699f145ba4b937b7a77ff33e3566636bc4827f6fd56c4af0bf00f31a77f7`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-23) 指向编译所用源码提交 `cbea1e8fefb6950298bdfa7b5d9942a8c96289dd`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44641014290) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十四批译稿校核
+
+- 原著覆盖与术语。对照原印第 435–458 页，核对 §8.11 的 8 个小节和 97 个公式编号、文献说明及习题 8.1–8.66。统一精确差分格式、分母函数及非标准有限差分格式。
+- 数学核对。用精确流映射检查 Logistic 步进式和输运反应项，区分简谐振子共振取样时的相容初值与一般差分解。用欠阻尼、临界阻尼和过阻尼三个情形的矩阵指数复算式 (8.588)，并核对非线性扩散的有理解族。
+- 习题核对。检查原有章节的公式交叉引用，复核习题 8.40(b) 的阶乘、8.46(d) 的行列式下标和 8.62 的分母函数极限。
+- 排版与构建。对应源码在清洁构建目录经 ElegantBook 4.7 与 XeLaTeX 多轮编译为 283 页 A4 PDF。逐页检查本批译入页面，核对中文、公式、图号与页码。最终 XeLaTeX 日志无缺字、未解析引用、重复锚点或盒溢出。
+
+### 第二十四批 PDF
+
+- [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-24/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `3aa1a27c02a474da5efcb8de4f52772d65cddd70ad2fe76d6c2f0cb2284893f4`，与发布附件一致。
+- [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-24) 指向编译所用源码提交 `ca7734f68f067b6398c3f34a2b3e8be20ace09d2`。
+- [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44717298879) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
