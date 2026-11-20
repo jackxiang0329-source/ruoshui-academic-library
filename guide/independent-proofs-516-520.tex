@@ -1,0 +1,184 @@
+% 2026-11-21：第 516--520 题独立证明与跨专题综合论证。
+\chapter*{独立重构证明：第 516--520 题}
+\addcontentsline{toc}{chapter}{独立重构证明：第 516--520 题}
+
+\section*{第 516 题：对称矩阵空间的 Sylvester 算子}
+给定 $A=A^{\mathsf T}\in M_n(\mathbb R)$，在配备 Frobenius 内积的
+实对称矩阵空间 $\operatorname{Sym}_n(\mathbb R)$ 上定义
+$\mathcal L_A(X)=AX+XA$。设 $A$ 的特征值为
+$\lambda_1,\ldots,\lambda_n$（计重数）。
+证明 $\mathcal L_A$ 自伴，且其正、负、零惯性分别由
+所有 $1\le i\le j\le n$ 的 $\lambda_i+\lambda_j$ 的符号个数决定。
+证明 $AX+XA=C$ 对所有实对称 $C$ 唯一有实对称解的充要条件，
+并构造 $A$ 可逆而 $\mathcal L_A$ 奇异的例子。
+
+\paragraph{证明}
+对实对称 $X,Y$，利用迹的循环不变性，
+\[
+\langle\mathcal L_A(X),Y\rangle_F
+=\operatorname{tr}((AX+XA)Y)
+=\operatorname{tr}(X(AY+YA))
+=\langle X,\mathcal L_A(Y)\rangle_F .
+\]
+故 $\mathcal L_A$ 自伴。取正交矩阵 $U$ 使
+$U^{\mathsf T}AU=D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。
+在 $X\mapsto U^{\mathsf T}XU$ 这个保持 Frobenius 内积的同构下，
+$\mathcal L_A$ 化为 $\mathcal L_D$。
+$\operatorname{Sym}_n$ 的一组正交基是
+$E_{ii}$（$1\le i\le n$）及
+$(E_{ij}+E_{ji})/\sqrt2$（$i<j$）。
+对角基是特征值为 $2\lambda_i$ 的特征向量，
+非对角基的特征值为 $\lambda_i+\lambda_j$。
+所以正、负、零惯性精确等于全部无序下标对
+$(i,j)$、$i\le j$ 的两两特征值和的符号个数。
+全部这些和非零当且仅当 $\mathcal L_A$ 可逆，
+也就等价于对所有对称 $C$ 唯一可解。
+若 $A=\operatorname{diag}(1,-1)$，则 $A$ 可逆，
+但 $\lambda_1+\lambda_2=0$，
+$E_{12}+E_{21}$ 是 $\mathcal L_A$ 的非零核向量。证毕。
+
+\section*{第 517 题：Kronecker 积的完整惯性}
+设 $A=A^{\mathsf T}\in M_m(\mathbb R)$ 与
+$B=B^{\mathsf T}\in M_n(\mathbb R)$。
+若它们的惯性依次为 $(p_A,q_A,z_A)$、
+$(p_B,q_B,z_B)$，证明
+\[
+\begin{aligned}
+\nu_+(A\otimes B)&=p_Ap_B+q_Aq_B,\\
+\nu_-(A\otimes B)&=p_Aq_B+q_Ap_B,\\
+\nu_0(A\otimes B)&=mn-(p_A+q_A)(p_B+q_B).
+\end{aligned}
+\]
+要求处理一个因子奇异的情形，并说明结果不依赖特征值的绝对值。
+
+\paragraph{证明}
+由实对称谱定理，存在正交矩阵 $U,V$，
+使 $U^{\mathsf T}AU=D_A$、$V^{\mathsf T}BV=D_B$
+均为实对角阵。Kronecker 积的乘法恒等式给出
+\[
+(U\otimes V)^{\mathsf T}(A\otimes B)(U\otimes V)
+=D_A\otimes D_B.
+\]
+右端为对角阵，其 $mn$ 个对角元恰是
+$\alpha_i\beta_j$，其中 $\alpha_i$、$\beta_j$
+分别遍历 $A,B$ 的特征值。积为正的情况
+只有正正和负负，共 $p_Ap_B+q_Aq_B$ 个；
+积为负的情况只有正负与负正，共
+$p_Aq_B+q_Ap_B$ 个；其余均为零。
+因此上述三个公式同时成立，并直接处理零特征值。
+由于只使用特征值符号与重数，改变任何非零特征值的绝对值
+不会改变惯性。证毕。
+
+\section*{第 518 题：Cauchy 核的严格正定性与行列式}
+给定两两不同的正实数 $x_1,\ldots,x_n$，
+定义实对称矩阵 $M_{ij}=1/(x_i+x_j)$。
+证明 $M$ 严格正定，并证明
+\[
+\det M=\frac{\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)^2}
+{\displaystyle\prod_{i,j=1}^n(x_i+x_j)}.
+\]
+指出若允许两个 $x_i$ 相等会发生什么。
+
+\paragraph{证明}
+利用 $x_i+x_j>0$，写为 Gram 积分矩阵：
+\[
+c^{\mathsf T}Mc
+=\int_0^\infty\left(\sum_{i=1}^n c_i e^{-x_i t}\right)^2dt
+\ge0.
+\]
+若积分等于零，则连续的指数和恒等为零。
+在 $t=0$ 处连续微分 $k=0,\ldots,n-1$ 次，
+得到 $\sum_i c_i(-x_i)^k=0$。
+因各 $x_i$ 两两不同，Vandermonde 行列式非零，故
+$c_1=\cdots=c_n=0$；严格正定得证。
+为求行列式，先对独立变量 $x_1,\ldots,x_n$、
+$y_1,\ldots,y_n$ 考虑
+\[
+D=\det\left(\frac1{x_i+y_j}\right)
+\prod_{i,j}(x_i+y_j).
+\]
+$D$ 是多项式，分别交换任意两个 $x_i$ 或两个 $y_j$
+都会变号，故被
+$\prod_{i<j}(x_j-x_i)(y_j-y_i)$ 整除。
+两者的总次数均为 $n(n-1)$，所以其商为常数。
+令 $x_n\to-y_n$，行列式按最后一行展开，
+只有与最后一列配对的含极点项留下；
+在余项取极限并消去两边公共因子，得到该常数
+与 $n-1$ 阶的常数相同。$n=1$ 时常数为 $1$，
+归纳可知对所有 $n$ 都是 $1$。
+因此得到一般的 Cauchy 行列式公式。
+令 $y_j=x_j$ 即得所求闭式。
+若两个 $x_i$ 相同，则相应两行相等，矩阵奇异，
+也可由上述行列式的分子直接看出。证毕。
+
+\section*{第 519 题：Lorentz 锥上的反向三角不等式}
+在 $\mathbb R^{1+d}$ 中定义不定二次型
+$Q(t,x)=t^2-\|x\|_2^2$ 与相关双线性型
+$B((t,x),(s,y))=ts-x\cdot y$。
+称 $t>\|x\|_2$ 的向量为未来向的类时向量。
+对任意两未来类时向量 $u,v$，证明
+\[
+B(u,v)\ge\sqrt{Q(u)Q(v)},\qquad
+\sqrt{Q(u+v)}\ge\sqrt{Q(u)}+\sqrt{Q(v)}.
+\]
+证明两式的取等条件都是 $u,v$ 为正比例向量。
+
+\paragraph{证明}
+先固定未来类时 $u=(t,x)$。
+若 $w=(s,y)$ 满足 $B(u,w)=0$，
+则 $s=(x\cdot y)/t$，所以
+\[
+Q(w)=\frac{(x\cdot y)^2}{t^2}-\|y\|^2
+\le-\left(1-\frac{\|x\|^2}{t^2}\right)\|y\|^2\le0.
+\]
+等号仅在 $w=0$ 时成立。
+令 $\widehat u=u/\sqrt{Q(u)}$，
+将 $v$ 分解为
+$v=a\widehat u+w$，其中
+$a=B(\widehat u,v)$、$B(\widehat u,w)=0$。
+两向量都未来类时，从
+$ts-x\cdot y>ts-\|x\|\|y\|>0$ 得 $a>0$。
+于是
+\[
+Q(v)=a^2+Q(w)\le a^2,\qquad
+B(u,v)=\sqrt{Q(u)}\,a\ge\sqrt{Q(u)Q(v)}.
+\]
+等号恰在 $w=0$，即 $v=a\widehat u$，从而二者正比例时成立。
+再展开
+$Q(u+v)=Q(u)+2B(u,v)+Q(v)$，
+由上式得到反向三角不等式；因所有平方根正且严格增，
+第二式取等也与第一式完全相同。证毕。
+
+\section*{第 520 题：最大正定子空间与严格收缩算子}
+在 $\mathbb R^p\oplus\mathbb R^q$ 上取
+$Q(x,y)=\|x\|^2-\|y\|^2$。
+对线性算子 $T:\mathbb R^p\to\mathbb R^q$，
+证明 $Q$ 在图空间
+$W_T=\{(x,Tx):x\in\mathbb R^p\}$ 上的惯性，
+由 $T$ 的全部 $p$ 个奇异值（包括必要的零值）
+相对 $1$ 的大小完全决定。
+进一步证明任一维数为 $p$ 的正定子空间
+必唯一表示为 $W_T$，其中 $\|T\|_2<1$；
+反过来任意此类严格收缩都给出最大维数的正定子空间。
+
+\paragraph{证明}
+在 $x$ 坐标下，$Q|_{W_T}$ 等于
+\[
+Q(x,Tx)=x^{\mathsf T}(I_p-T^{\mathsf T}T)x.
+\]
+由奇异值分解，$T^{\mathsf T}T$ 的特征值为
+$\sigma_1^2,\ldots,\sigma_p^2$（不足的补零），
+故限制型的正、负、零惯性分别是
+$\#\{\sigma_i<1\}$、$\#\{\sigma_i>1\}$ 与
+$\#\{\sigma_i=1\}$。
+现在设 $W$ 是任意 $p$ 维正定子空间。
+坐标投影 $\pi_x:W\to\mathbb R^p$ 是单射：
+若 $(0,y)\in W$ 非零，则 $Q(0,y)=-\|y\|^2<0$，
+与正定性矛盾。因源、目标同为 $p$ 维，投影为同构，
+所以存在唯一线性算子 $T$ 使 $W=W_T$。
+$Q|_W$ 正定当且仅当
+$I_p-T^{\mathsf T}T\succ0$，
+即所有 $\sigma_i<1$，等价于 $\|T\|_2<1$。
+反之该条件使 $Q|_{W_T}$ 正定。
+最后，任意正定子空间向第一坐标投影均单射，
+维数至多为 $p$，故上述图空间确为最大维数。证毕。
