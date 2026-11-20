@@ -33,4 +33,4 @@ chapters/01.tex 至 chapters/20.tex 是逐章题面。guide/chapters/01.tex 至 
 
 ## 防重复静态检查
 
-[检查脚本](tools/check_independent_proofs.py) 对 20 章的 1000 个题号、28 道已独立重构题的证明正文、原题族剩余 772 个题号、200 道补充题及索引进行结构核对。可执行 `make source-qa`。该脚本只进行语法与文本结构检查，**不证明题目数学意义独立、证明逻辑正确或 PDF 排版合格**。GitHub Actions 自动运行配置尚未建立为已验证状态。
+[检查脚本](tools/check_independent_proofs.py) 对 20 章的 1000 个题号、28 道已独立重构题的证明正文、原题族剩余 772 个题号、200 道补充题及索引进行结构核对。可执行 `make source-qa`。该脚本只进行语法与文本结构检查，**不证明题目数学意义独立、证明逻辑正确或 PDF 排版合格**。已新增 GitHub Actions 工作流 `.github/workflows/proof-source-qa.yml`。首个运行产生了失败结论，因日志暂时不可读取，**不能将其记为通过**；源码检查逻辑与仓库其他结构修改需在 Actions 恢复后继续验收。
