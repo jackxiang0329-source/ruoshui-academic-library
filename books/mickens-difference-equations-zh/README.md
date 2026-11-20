@@ -25,3 +25,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 - [原著出版信息](frontmatter/bibliographic-note.tex)；[原著图表目录（中文译录）](frontmatter/original-figure-table-lists.tex)，其中图 54 项、表 9 项，均保留原著印页。
 - 图表目录补全不等于图形视觉校验通过；两书的 [独立 ElegantBook 编译流程](../../.github/workflows/build-difference-books.yml) 必须实际运行成功后方可将 PDF 标作本轮完整成果。
+
+
+第30批新增 [原著章节目录英汉对照](frontmatter/original-contents-concordance.tex)（71 个一级节），保留原著印页及英语题名；主稿仍为 ElegantBook。

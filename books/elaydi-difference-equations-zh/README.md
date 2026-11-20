@@ -33,3 +33,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [原著书目信息](frontmatter/bibliographic-note.tex) 已按原著第三版版权页补入 ElegantBook 主稿。
 - [中英对照主题索引](chapters/index-zh-english.tex) 共 702 条，684 条有中文初译/标注；余 18 条专名暂留原文。
 - 两本书的 [独立 ElegantBook 编译流程](../../.github/workflows/build-difference-books.yml) 支持每次 push 后编译正式完整 PDF，只有工作流成功才视为已构建。
+
+
+第30批新增 [原著章节目录英汉对照](frontmatter/original-contents-concordance.tex)（61 个一级节）；跨页符号表已改用 `longtable`，保留 ElegantBook 主稿。

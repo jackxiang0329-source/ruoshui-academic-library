@@ -131,3 +131,10 @@
 - 按原著 PDF 第 19–21 页，补录图目录 **54 项**、表目录 **9 项**，逐项保留原图/表编号及英文版印页页码；译成规范中文图题。新增 `frontmatter/original-figure-table-lists.tex`，接入 ElegantBook 主稿。图表目录仅用于原著对应关系，并不冒充正文重绘插图的验收。
 - 按原著 PDF 第 2–6 页，译入数学专著丛书信息、编辑人名、2015年 CRC Press/Taylor & Francis 出版记录和电子版 ISBN；新增 `frontmatter/bibliographic-note.tex` 并接入主稿。
 - 原始 PDF 图7.27等小字条件仍需与书页图像逐一确认；不能仅凭图录核定所有插图真实绘制和排版无误。
+
+
+### 第30批：原著英汉章节目录对照
+
+- 底本 Mickens 第三版上传 PDF 第 9–18 页：对照译录 **71 个一级节标题**（从 §1.1 至 §9.7），保留英文节名、原书节号与原著印页，补上前批没有单独对照的一般节目录。原书 §7.10、§7.11、§8.10、§8.11 以及 §4.6 本批已单独核查并录入。
+- 新增 `frontmatter/original-contents-concordance.tex`，接入 ElegantBook 主稿；该对照不替代中文译稿的 `\\tableofcontents`。
+- Q1 仅为章节目次对照，三级小节及例题仍需在原著/正文检索；需通过 XeLaTeX 整书编译才可交付新 PDF。

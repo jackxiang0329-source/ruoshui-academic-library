@@ -51,6 +51,8 @@ def check() -> None:
         main = (book / "main.tex").read_text(encoding="utf-8")
         require(r"{elegantbook}" in main, f"{book.name}: not ElegantBook")
         require((book / "elegantbook.cls").is_file(), f"{book.name}: missing class")
+        require(r"\input{frontmatter/original-contents-concordance.tex}" in main,
+                f"{book.name}: missing original contents concordance")
         require(r"\input{frontmatter/bibliographic-note.tex}" in main,
                 f"{book.name}: missing colophon")
         visited = walk_inputs(book)
@@ -70,7 +72,11 @@ def check() -> None:
     tables = count_catalogue_rows(chunks[2])
     require((figures, tables) == (54, 9),
             f"Mickens original catalogue row counts {(figures, tables)}")
-    print(f"Elaydi: 702 original-index entries; Mickens: {figures} figures, {tables} tables")
+    for b, expected in [(E, 61), (M, 71)]:
+        s = (b / "frontmatter" / "original-contents-concordance.tex").read_text(encoding="utf-8")
+        found = sum(bool(re.match(r"^\\d+\\.\\d+\\s*&", line)) for line in s.splitlines())
+        require(found == expected, f"{b.name}: expected {expected} main section rows, got {found}")
+    print(f"Elaydi: 61 sections + 702 original-index entries; Mickens: 71 sections, {figures} figures, {tables} tables")
     print("Source-map check passed; actual XeLaTeX and PDF QA still required")
 
 
