@@ -22,9 +22,13 @@ BOOKS = ("elaydi-difference-equations-zh", "mickens-difference-equations-zh")
 
 def command(*parts: str, cwd: Path = ROOT, env: dict | None = None) -> str:
     done = subprocess.run(
-        list(parts), cwd=cwd, env=env, check=True, text=True,
+        list(parts), cwd=cwd, env=env, check=False, text=True,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace"
     )
+    if done.returncode:
+        print("Command failed: " + " ".join(parts), file=sys.stderr)
+        print("\\n".join(done.stdout.splitlines()[-100:]), file=sys.stderr)
+        raise subprocess.CalledProcessError(done.returncode, parts)
     return done.stdout
 
 
@@ -117,7 +121,7 @@ def main() -> None:
         print(f"  {path.relative_to(ROOT)}")
     if args.push:
         relative = [str(p.relative_to(ROOT)) for p in paths]
-        command("git", "add", "--", *relative)
+        command("git", "add", "-f", "--", *relative)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
             command(
                 "git", "commit", "-m",
