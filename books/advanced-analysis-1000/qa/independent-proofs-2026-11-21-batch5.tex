@@ -1,0 +1,90 @@
+% 新增三道独立重构：第 539、544、560 题。数学外审与新版 PDF 未完成。
+\chapter*{高等数学独立证明：第五批}
+
+\section*{第 539 题：Bernstein 定量逼近与最佳阶}
+\paragraph{证明}
+若 $K_n\sim\operatorname{Bin}(n,x)$，则
+$B_nf(x)=\mathbb E f(K_n/n)$，且
+$\mathbb E(K_n/n)=x$、$\operatorname{Var}(K_n/n)=x(1-x)/n$。
+由 Lipschitz 性及 Cauchy--Schwarz 不等式，
+\[
+|B_nf(x)-f(x)|\le L\mathbb E|K_n/n-x|
+\le L\sqrt{x(1-x)/n}\le L/(2\sqrt n).
+\]
+取 $f(t)=|t-\tfrac12|$、$x=\tfrac12$，
+记 $Z_n=2(K_n-n/2)/\sqrt n$，
+由中心极限定理 $Z_n\Rightarrow Z\sim N(0,1)$。
+而 $\mathbb EZ_n^2=1$，所以对任意 $M>0$，
+\[
+\sup_n\mathbb E\bigl[|Z_n|\mathbf1_{\{|Z_n|>M\}}\bigr]
+\le\sup_n\mathbb EZ_n^2/M=1/M.
+\]
+故 $\{|Z_n|\}$ 一致可积。先对有界连续截断函数应用弱收敛，
+再令 $M\to\infty$，得到
+$\mathbb E|Z_n|\to\mathbb E|Z|=\sqrt{2/\pi}$。
+因此
+$\sqrt n B_nf(1/2)=\tfrac12\mathbb E|Z_n|
+\to1/\sqrt{2\pi}$，说明统一误差阶不可优于 $n^{-1/2}$。
+
+\section*{第 544 题：Fejér 核逼近恒等与 $L^p$ 收敛}
+\paragraph{证明}
+由模平方定义 $F_N\ge0$。展开等比级数，
+\[
+F_N(t)=\sum_{j=-N}^{N}\left(1-\frac{|j|}{N+1}\right)e^{ijt},
+\quad\frac1{2\pi}\int_{-\pi}^{\pi}F_N(t)\,dt=1.
+\]
+当 $0<\delta\le|t|\le\pi$ 时，
+\[
+F_N(t)=\frac{\sin^2((N+1)t/2)}
+{(N+1)\sin^2(t/2)}
+\le\frac1{(N+1)\sin^2(\delta/2)}.
+\]
+故归一化核在 $|t|\ge\delta$ 的质量趋零。
+连续周期 $f$ 一致连续；把
+$\sigma_Nf(x)-f(x)$ 的积分分拆为 $|t|<\delta$
+与其补集，可使第一部分任意小，而第二部分绝对值
+不超过 $2\|f\|_\infty$ 乘以趋零的核质量。
+从而 $\|\sigma_Nf-f\|_\infty\to0$。
+对 $1\le p<\infty$，周期平移 $\tau_tf(x)=f(x-t)$
+在 $L^p(\mathbb T)$ 中范数连续：
+先对连续函数验证，再以连续函数稠密性及
+$\|\tau_t\|_{p\to p}=1$ 推广。
+由 Minkowski 积分不等式，
+\[
+\|\sigma_Nf-f\|_p
+\le\frac1{2\pi}\int_{-\pi}^{\pi}
+F_N(t)\|\tau_tf-f\|_p\,dt.
+\]
+近零部分由平移连续性控制，远离零部分至多
+$2\|f\|_p$ 乘以趋零的核质量，故极限为零。
+
+\section*{第 560 题：Lusin 定理的紧集构造}
+\paragraph{证明}
+选择有限值简单函数 $s_n$ 使 $s_n\to f$ 几乎处处：
+例如先把 $f$ 截断到 $[-n,n]$，再以网格 $1/n$ 取整。
+给定 $\varepsilon>0$，由 Egorov 定理存在可测集合
+$E$，使 $m([0,1]\setminus E)<\varepsilon/4$
+且 $s_n\to f$ 在 $E$ 上一致收敛。
+内正则性允许选择紧集 $K_0\subset E$，
+满足 $m(E\setminus K_0)<\varepsilon/4$。
+每个 $s_n$ 仅取有限个值，
+在 $K_0$ 上的各个互不相交的级集合
+记为 $E_{n,1},\dots,E_{n,r_n}$。
+利用内正则性从每个级集合取紧子集 $C_{n,j}$，
+安排
+\[
+m\!\left(K_0\setminus\bigcup_{j=1}^{r_n}C_{n,j}\right)
+<\varepsilon/2^{n+2}.
+\]
+令 $K_n=\bigcup_{j}C_{n,j}$、$K=\bigcap_{n\ge1}K_n$。
+各 $K_n$ 均为 $K_0$ 中的紧集，所以 $K$ 紧且
+\[
+m([0,1]\setminus K)
+<\varepsilon/4+\varepsilon/4+
+\sum_{n\ge1}\varepsilon/2^{n+2}<\varepsilon.
+\]
+对固定 $n$，$K_n$ 是有限个两两不交紧集之并，
+$s_n$ 在每一块上常值，因此 $s_n|_{K_n}$ 连续；
+故 $s_n|_K$ 连续。
+又 $s_n\to f$ 在 $K\subset E$ 一致收敛，
+因而 $f|_K$ 是连续函数的一致极限，结论成立。
