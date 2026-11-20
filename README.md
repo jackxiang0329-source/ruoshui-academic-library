@@ -15,7 +15,7 @@
 - [第 12--20 章跨章节第四组证明](guide/independent-proofs-cross-chapters-d.tex)
 - [第 12--20 章跨章节第五组证明](guide/independent-proofs-cross-chapters-e.tex)
 - [第 12--20 章跨章节第六组证明](guide/independent-proofs-cross-chapters-f.tex)
-- [全章重复结构量化报告](docs/REBUILD-AUDIT-2026-11-21.md)
+- [最新 64 道独立证明／503 种归一题面审计清单](docs/REBUILD-AUDIT-2026-11-21.md)
 
 ## 编译与校验
 
@@ -46,3 +46,5 @@ chapters/01.tex 至 chapters/20.tex 是逐章题面。guide/chapters/01.tex 至 
 ## 2026-11-21 新增独立证明（第三轮）
 
 原位重构第 `581–582`、`631–632`、`681–682`、`731–732`、`781–782`、`831–832`、`881–882`、`931–932`、`981–982` 题，共 18 道。新增证法涵盖 Minkowski 行列式、Moore–Penrose 秩稳定、核范数软阈值、酉扩张、Hodge 星算子、外幂 Jordan 型、Davis–Kahan 型残差角估计、电阻度量、Kirchhoff 指数、辛 Cayley 变换、量子协方差、有限域 Gauss 和、Riesz 谱投影及最优能量控制。题面、独立证明、旧题族映射、难度标签和 QA 编码均已同步入库。此状态不代表数学独立终审或 XeLaTeX、PDF 已通过。
+
+当前归一化重复概况：503 种不同归一题面、497 个冗余位置，旧题族还需复核 536 个升阶参数变式。以上为字面结构统计，不代表 1000 道数学命题彼此独立或已通过数学终审。
