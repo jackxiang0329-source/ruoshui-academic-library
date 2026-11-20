@@ -19,3 +19,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [A4 PDF 增量预览](builds/batch27-incremental-ctexbook.pdf)（15 页，仅本批内容；临时 `ctexbook` 编译，**不是**ElegantBook全书累积构建）
 
 原有 `main.tex` 已将本批 `.tex` 接入；需在完整仓库及其 `elegantbook.cls` 环境中执行 XeLaTeX 生成新的累积书稿。GitHub Actions 结果独立核验。
+
+
+## 第二十八批：原著主题索引
+
+- [中英对照索引源码](chapters/index-zh-english.tex)：原书印页 531–539，共 702 条英文原词索引，645 条附中文初译；其余词目保留英文待译校。
+- 已接入 `main.tex`（ElegantBook 4.7 / XeLaTeX），并明确区分**原书印页**与中文 PDF 页码。原始索引的符号、数字、断行仍待最终图文复审。
+- 本次尚没有验收通过的完整 ElegantBook PDF；若 GitHub Actions 未运行成功，不应将此前增量 `ctexbook` 预览当作本次成品。

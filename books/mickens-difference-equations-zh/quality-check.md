@@ -376,3 +376,9 @@
 - 限制：本地增量校阅PDF XeLaTeX 编译通过，但使用临时 ctexbook 入口。仓库 ElegantBook 4.7 全书构建及GitHub Actions 尚未复验，仍属未终审译稿。
 
 第二十七批书目核验：原印 523–526 页的 57 条，分组为16+41。与附录译稿合并为12页 A4 XeLaTeX 增量 ctexbook PDF；无数学证明的出版级终验结论。书目中的作者名、英文题名与出版社按原著保留，断行恢复还应人工复审，仓库 ElegantBook 全书PDF尚未重新编译。
+
+
+## 第二十八批构建前结构核验（2026-11-21）
+
+- 实际核对 `main.tex` 与 `chapters/03-second-order.tex`：Sturm--Liouville §3.6 由章节内嵌套 `\\input` 接入，未发现该节因入口遗漏而脱离整书。
+- 用户提供的原著末尾为 57 条参考文献，没有另行列出的主题索引。当前终审重点为前置信息、数学抽查、语言与 XeLaTeX 全书复编；既有 GitHub Actions 失败，未取得本批新的正式 PDF 通过证据。

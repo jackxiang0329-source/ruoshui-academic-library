@@ -118,3 +118,9 @@
 第二十七批已译完原书印页 515–522 的附录 A–H，参考文献印页 523–526 尚待录入。全文符号与文献题录将在累积 ElegantBook 编译后复核。独立增量校阅PDF基于临时 ctexbook，不得标作 ElegantBook 全书成品。
 
 第二十七批第二阶段：按原印 pp.523–526 整理全部 57 条书目，一般理论 16 条，应用与进阶专题 41 条。至此原著第 1–9 章、附录 A–H 及书末文献条目均已入译稿，正文术语及书目终审仍未完成。对应源码 [参考书目](chapters/bibliography-original.tex)；[增量 PDF（ctexbook 预览，不是整书 ElegantBook 版）](builds/batch27-incremental-ctexbook.pdf)，A4 12 页，SHA-256 `c07bc7a5660c33686b289629e6c6ddd4b06bd35f00180816103d42dce3681bf8`。
+
+
+### 第二十八批对照检查（2026-11-21）
+
+- 按用户提供的 Mickens 第三版，原书印页 523–526（上传 PDF 第 547–550 页）为参考书目，之后文件至 PDF 第 551 页结束。该底本未见单独主题索引，故不虚构索引内容；第 27 批书目源码仍为最新译入内容。
+- 用 `main.tex` 和第 3 章文件的实际嵌套 `\\input` 核对：§3.6 位于 `chapters/03-second-order.tex` 内对 `03-sturm-liouville.tex` 的引用，不是漏载章节。下一断点为前置版面/书目逐项核查与 ElegantBook 累积 PDF 构建。
