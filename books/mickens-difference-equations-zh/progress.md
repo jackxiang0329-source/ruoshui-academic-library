@@ -124,3 +124,10 @@
 
 - 按用户提供的 Mickens 第三版，原书印页 523–526（上传 PDF 第 547–550 页）为参考书目，之后文件至 PDF 第 551 页结束。该底本未见单独主题索引，故不虚构索引内容；第 27 批书目源码仍为最新译入内容。
 - 用 `main.tex` 和第 3 章文件的实际嵌套 `\\input` 核对：§3.6 位于 `chapters/03-second-order.tex` 内对 `03-sturm-liouville.tex` 的引用，不是漏载章节。下一断点为前置版面/书目逐项核查与 ElegantBook 累积 PDF 构建。
+
+
+### 2026-11-21，第29批：译入原著图表目录与版权页信息
+
+- 按原著 PDF 第 19–21 页，补录图目录 **54 项**、表目录 **9 项**，逐项保留原图/表编号及英文版印页页码；译成规范中文图题。新增 `frontmatter/original-figure-table-lists.tex`，接入 ElegantBook 主稿。图表目录仅用于原著对应关系，并不冒充正文重绘插图的验收。
+- 按原著 PDF 第 2–6 页，译入数学专著丛书信息、编辑人名、2015年 CRC Press/Taylor & Francis 出版记录和电子版 ISBN；新增 `frontmatter/bibliographic-note.tex` 并接入主稿。
+- 原始 PDF 图7.27等小字条件仍需与书页图像逐一确认；不能仅凭图录核定所有插图真实绘制和排版无误。

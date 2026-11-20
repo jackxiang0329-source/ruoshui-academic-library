@@ -19,3 +19,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [A4 PDF 增量预览](builds/batch27-incremental-ctexbook.pdf)（12 页，仅本批内容；临时 `ctexbook` 编译，**不是**ElegantBook全书累积构建）
 
 原有 `main.tex` 已接入本批源码；依原仓库 `elegantbook.cls` 构建累积书稿的远端 Actions 仍需成功运行及QA确认。
+
+
+## 第29批更新
+
+- [原著出版信息](frontmatter/bibliographic-note.tex)；[原著图表目录（中文译录）](frontmatter/original-figure-table-lists.tex)，其中图 54 项、表 9 项，均保留原著印页。
+- 图表目录补全不等于图形视觉校验通过；两书的 [独立 ElegantBook 编译流程](../../.github/workflows/build-difference-books.yml) 必须实际运行成功后方可将 PDF 标作本轮完整成果。

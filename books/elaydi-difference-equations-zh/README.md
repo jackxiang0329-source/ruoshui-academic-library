@@ -26,3 +26,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - [中英对照索引源码](chapters/index-zh-english.tex)：原书印页 531–539，共 702 条英文原词索引，645 条附中文初译；其余词目保留英文待译校。
 - 已接入 `main.tex`（ElegantBook 4.7 / XeLaTeX），并明确区分**原书印页**与中文 PDF 页码。原始索引的符号、数字、断行仍待最终图文复审。
 - 本次尚没有验收通过的完整 ElegantBook PDF；若 GitHub Actions 未运行成功，不应将此前增量 `ctexbook` 预览当作本次成品。
+
+
+## 第29批更新
+
+- [原著书目信息](frontmatter/bibliographic-note.tex) 已按原著第三版版权页补入 ElegantBook 主稿。
+- [中英对照主题索引](chapters/index-zh-english.tex) 共 702 条，684 条有中文初译/标注；余 18 条专名暂留原文。
+- 两本书的 [独立 ElegantBook 编译流程](../../.github/workflows/build-difference-books.yml) 支持每次 push 后编译正式完整 PDF，只有工作流成功才视为已构建。
