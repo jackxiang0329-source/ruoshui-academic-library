@@ -11,3 +11,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 原著印页与上传 PDF 页序见进度台账。正文保留原书编号。
+
+## 第二十七批增量材料
+
+- [Maple 程序中文译校](chapters/maple-programs.tex)（印页 517–522，程序需 Maple 实机验收）
+- [参考文献 148 条](chapters/references-original.tex)（印页 523–529，原文题录保留）
+- [A4 PDF 增量预览](builds/batch27-incremental-ctexbook.pdf)（15 页，仅本批内容；临时 `ctexbook` 编译，**不是**ElegantBook全书累积构建）
+
+原有 `main.tex` 已将本批 `.tex` 接入；需在完整仓库及其 `elegantbook.cls` 环境中执行 XeLaTeX 生成新的累积书稿。GitHub Actions 结果独立核验。

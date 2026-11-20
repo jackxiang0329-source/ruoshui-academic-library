@@ -116,3 +116,5 @@
 | 515–522 | 539–546 | 附录 A–H：代数、三角、Taylor/复合展开、级数判别、部分分式、Vandermonde 行列式、数列、Gamma 与数学归纳法，含勘误 | [附录](chapters/appendix-useful-relations.tex) |
 
 第二十七批已译完原书印页 515–522 的附录 A–H，参考文献印页 523–526 尚待录入。全文符号与文献题录将在累积 ElegantBook 编译后复核。独立增量校阅PDF基于临时 ctexbook，不得标作 ElegantBook 全书成品。
+
+第二十七批第二阶段：按原印 pp.523–526 整理全部 57 条书目，一般理论 16 条，应用与进阶专题 41 条。至此原著第 1–9 章、附录 A–H 及书末文献条目均已入译稿，正文术语及书目终审仍未完成。对应源码 [参考书目](chapters/bibliography-original.tex)；[增量 PDF（ctexbook 预览，不是整书 ElegantBook 版）](builds/batch27-incremental-ctexbook.pdf)，A4 12 页，SHA-256 `c07bc7a5660c33686b289629e6c6ddd4b06bd35f00180816103d42dce3681bf8`。

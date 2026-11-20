@@ -111,3 +111,5 @@
 | 517–522 | 525–530 | Maple 程序：\texttt{rsolve}、蛛网图、分岔图、四初始点相图，含原印笔误译校注；源文件已接入 ElegantBook 正稿 | [Maple 程序](chapters/maple-programs.tex) |
 
 第二十七批新增 Maple 程序部分（原印 pp.517–522）。尚余原印 pp.523–529 参考文献与 pp.530–538 主题索引。程序已作数学回代与代码静态检查；当前环境无 Maple 执行器，功能与绘图需要单独验收。本批本地增量校阅PDF使用 ctexbook 临时入口；ElegantBook 全书累积版和远端 Actions 尚未验收。
+
+第二十七批第二阶段：按原印 pp.523–529 整理全部 148 条英文原著参考文献，编号连续、独立增量PDF为 A4 15 页。文献题录保留原语种，未逐条校订原印拼写。对应源码 [参考文献](chapters/references-original.tex)；[增量 PDF（ctexbook 预览，不是整书 ElegantBook 版）](builds/batch27-incremental-ctexbook.pdf)，SHA-256 `bdd0cb9801b1d1064244cf48868dd5c75dae5d58c3b9d91bf324dc2adf9a3673`。原书尚余印页 pp.530–538 主题索引。

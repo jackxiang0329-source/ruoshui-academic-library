@@ -11,3 +11,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 原著印页与上传 PDF 页序见进度台账。正文保留原书编号。
+
+## 第二十七批增量材料
+
+- [原著附录 A–H 中文译稿](chapters/appendix-useful-relations.tex)（印页 515–522）
+- [参考书目 57 条](chapters/bibliography-original.tex)（印页 523–526）
+- [A4 PDF 增量预览](builds/batch27-incremental-ctexbook.pdf)（12 页，仅本批内容；临时 `ctexbook` 编译，**不是**ElegantBook全书累积构建）
+
+原有 `main.tex` 已接入本批源码；依原仓库 `elegantbook.cls` 构建累积书稿的远端 Actions 仍需成功运行及QA确认。
