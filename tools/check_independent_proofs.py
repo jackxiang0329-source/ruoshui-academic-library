@@ -18,6 +18,8 @@ PROOFS = [
     ROOT / "guide/independent-proofs-516-520.tex",
     ROOT / "guide/independent-proofs-cross-chapters-a.tex",
     ROOT / "guide/independent-proofs-cross-chapters-b.tex",
+    ROOT / "guide/independent-proofs-cross-chapters-c.tex",
+    ROOT / "guide/independent-proofs-cross-chapters-d.tex",
 ]
 START = re.compile(r"\\begin\{(bookexercise|supplementexercise)\}\{(\d+)\}")
 COMPLETE = re.compile(
@@ -28,7 +30,7 @@ HEADING = re.compile(r"\\section\*\{第\s*(\d+)\s*题")
 RECONSTRUCTED = set(range(511, 521))
 for chapter in range(12, 21):
     first = (chapter - 1) * 50
-    RECONSTRUCTED.update((first + 11, first + 12))
+    RECONSTRUCTED.update((first + 11, first + 12, first + 21, first + 22))
 
 
 def require(condition: bool, message: str) -> None:
@@ -93,7 +95,7 @@ def main() -> None:
         supplement_candidates.update(range(chapter * 50 + 41, chapter * 50 + 51))
     require(set(family_numbers) == family_candidates - RECONSTRUCTED,
             "legacy family members are missing or outdated")
-    require(len(family_numbers) == 772, "unexpected original-family count")
+    require(len(family_numbers) == 754, "unexpected original-family count")
     require(all(kinds[i] == "supplementexercise" for i in supplement_candidates),
             "supplement environment changed")
     # This normalization is deliberately only a surface heuristic, not semantic QA.
