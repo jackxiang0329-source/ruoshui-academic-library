@@ -30,8 +30,11 @@ jobs:
           book='books/${{ matrix.book }}'
           test -f "$book/main.tex"
           test -f "$book/elegantbook.cls"
-          grep -Fq '\\documentclass[lang=cn' "$book/main.tex"
+          grep -Fq '\documentclass[lang=cn' "$book/main.tex"
           grep -Fq '{elegantbook}' "$book/main.tex"
+      - name: Check both book source maps
+        shell: bash
+        run: python3 scripts/verify_difference_books.py
       - name: Compile full book with ElegantBook and XeLaTeX
         uses: xu-cheng/latex-action@v4
         with:
@@ -70,7 +73,7 @@ jobs:
           set -euo pipefail
           book="${{ matrix.book }}"
           cp "books/$book/main.pdf" "$book.pdf"
-          cp "books/$book/main.pdf.sha256" "$book.pdf.sha256"
+          sha256sum "$book.pdf" > "$book.pdf.sha256"
           tag="book-$book-latest"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$book.pdf" "$book.pdf.sha256" --clobber

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Structure guard for the two difference-equation ElegantBook translations.
+
+Only verifies source completeness on disk. PDF build/visual checks are separate.
+"""
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+E = ROOT / "books" / "elaydi-difference-equations-zh"
+M = ROOT / "books" / "mickens-difference-equations-zh"
+
+
+def require(cond: bool, message: str) -> None:
+    if not cond:
+        raise AssertionError(message)
+
+
+def walk_inputs(book: Path) -> set[Path]:
+    visited: set[Path] = set()
+    stack = [book / "main.tex"]
+    while stack:
+        current = stack.pop()
+        require(current.is_file(), f"Missing TeX input: {current}")
+        if current in visited:
+            continue
+        visited.add(current)
+        content = current.read_text(encoding="utf-8")
+        for raw in content.splitlines():
+            row = raw.split("%", 1)[0]  # direct \input statements only
+            for match in re.finditer(r"\\(?:input|include)\{([^}]+)\}", row):
+                target = match.group(1)
+                if "\\" in target or "#" in target:
+                    continue  # computed path; let XeLaTeX validate
+                p = (book / target).with_suffix(".tex") if not target.endswith(".tex") else book / target
+                if p.is_file() and p != current:
+                    stack.append(p)
+                elif target.startswith(("chapters/", "frontmatter/", "figures/")):
+                    require(False, f"Missing source {target} referenced by {current}")
+    return visited
+
+
+def count_catalogue_rows(s: str) -> int:
+    return sum(1 for line in s.splitlines()
+               if re.match(r"^(?:[0-9]+\.)+[0-9]+(?:\([a-z]\))?\s*&\s*", line))
+
+
+def check() -> None:
+    for book in (E, M):
+        main = (book / "main.tex").read_text(encoding="utf-8")
+        require(r"{elegantbook}" in main, f"{book.name}: not ElegantBook")
+        require((book / "elegantbook.cls").is_file(), f"{book.name}: missing class")
+        require(r"\input{frontmatter/bibliographic-note.tex}" in main,
+                f"{book.name}: missing colophon")
+        visited = walk_inputs(book)
+        print(f"{book.name}: {len(visited)} reachable TeX inputs")
+    e = (E / "chapters" / "index-zh-english.tex").read_text(encoding="utf-8")
+    n = sum(line.startswith(r"\noindent\hangindent=") for line in e.splitlines())
+    require(n == 702, f"Elaydi index row count {n} != 702")
+    require(e.count(r"\textit{(") >= 684, "Elaydi source/Chinese term associations absent")
+    require(r"\begin{multicols}{2}" in e and r"\end{multicols}" in e,
+            "Elaydi index columns missing")
+    mmain = (M / "main.tex").read_text(encoding="utf-8")
+    require(r"\usepackage{longtable}" in mmain, "Mickens longtable package absent")
+    cat = (M / "frontmatter" / "original-figure-table-lists.tex").read_text(encoding="utf-8")
+    chunks = cat.split(r"\begin{longtable}")
+    require(len(chunks) == 3, "Expected separate original figure/table lists")
+    figures = count_catalogue_rows(chunks[1])
+    tables = count_catalogue_rows(chunks[2])
+    require((figures, tables) == (54, 9),
+            f"Mickens original catalogue row counts {(figures, tables)}")
+    print(f"Elaydi: 702 original-index entries; Mickens: {figures} figures, {tables} tables")
+    print("Source-map check passed; actual XeLaTeX and PDF QA still required")
+
+
+if __name__ == "__main__":
+    try:
+        check()
+    except (AssertionError, OSError, UnicodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
