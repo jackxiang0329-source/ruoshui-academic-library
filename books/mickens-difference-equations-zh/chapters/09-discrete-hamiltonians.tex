@@ -1,0 +1,266 @@
+% 原书印页 474–479，上传 PDF 第 498–503 页，至 §9.5.3 之前。
+\section{离散 Hamilton 系统}
+
+一个单自由度（DOF）的 Hamilton 系统可由微分方程
+\begin{equation*}\tag{9.128}\label{m:9.128.eq}
+ \ddot x=f(x)
+\end{equation*}
+描述，其中 $\dot x=\mathrm dx/\mathrm dt$，$f$ 为力函数。令
+\begin{equation*}\tag{9.129}\label{m:9.129.eq}
+ y=\frac{\mathrm dx}{\mathrm dt}.
+\end{equation*}
+在 $y\ne0$ 的轨道段上，可将 $y$ 局部视为 $x$ 的函数，并写出
+\begin{equation*}\tag{9.130}\label{m:9.130.eq}
+ \ddot x=\frac{\mathrm d^2x}{\mathrm dt^2}
+        =y\frac{\mathrm dy}{\mathrm dx}.
+\end{equation*}
+积分得到 \eqref{m:9.128.eq} 的第一积分
+\begin{equation*}\tag{9.131}\label{m:9.131.eq}
+ H(x,y)=\frac{y^2}2+V(x)=\text{常数},
+\end{equation*}
+其中
+\begin{equation*}\tag{9.132}\label{m:9.132.eq}
+ V(x)=-\int^x f(z)\,\mathrm dz .
+\end{equation*}
+$H$ 是与 \eqref{m:9.128.eq} 对应的 Hamilton 函数，动能与势能分别为
+\begin{equation*}\tag{9.133}\label{m:9.133.eq}
+ \mathrm{KE}=\frac{y^2}2,\qquad \mathrm{PE}=V(x).
+\end{equation*}
+总能量
+\begin{equation*}\tag{9.134}\label{m:9.134.eq}
+ E=\mathrm{KE}+\mathrm{PE}
+\end{equation*}
+为常数，亦即
+\begin{equation*}\tag{9.135}\label{m:9.135.eq}
+ H(x,y)=E .
+\end{equation*}
+对 Hamilton 函数关于时间求导，得到
+\begin{equation*}\tag{9.136}\label{m:9.136.eq}
+ \frac{\mathrm d}{\mathrm dt}H(x,y)=\frac{\mathrm dE}{\mathrm dt}=0
+\end{equation*}
+以及
+\begin{equation*}\tag{9.137}\label{m:9.137.eq}
+ \begin{aligned}
+ \frac{\mathrm dH}{\mathrm dt}
+ &=\frac{\partial H}{\partial y}\frac{\mathrm dy}{\mathrm dt}
+    +\frac{\partial H}{\partial x}\frac{\mathrm dx}{\mathrm dt}\\
+ &=y\left(\frac{\mathrm dy}{\mathrm dt}+\frac{\mathrm dV}{\mathrm dx}\right)
+ =y\left(\ddot x+\frac{\mathrm dV}{\mathrm dx}\right).
+ \end{aligned}
+\end{equation*}
+由 \eqref{m:9.132.eq}，沿运动方程该式恒为零，包括 $y=0$ 的时刻。反过来，在 $y\ne0$ 处从守恒式可恢复运动方程，而对孤立的转向点可用连续性延拓。若轨道始终静止，仍需用 $f(x)=0$ 验证平衡。
+
+离散时间的单自由度系统应满足什么样的对应关系？考虑替换
+\begin{equation*}\tag{9.138}\label{m:9.138.eq}
+ \begin{aligned}
+ t&\longmapsto t_k=kh,\qquad h=\Delta t,\\
+ x(t)&\longmapsto x_k,\qquad
+ y(t)=\frac{\mathrm dx(t)}{\mathrm dt}\longmapsto y_k,\\
+ H(x,y)&\longmapsto \overline H(x_k,y_k).
+ \end{aligned}
+\end{equation*}
+此时如何选取 $y_k$ 和 $\overline H$？下文沿用 $H$ 记离散 Hamilton 函数，并用具体例子说明几种构造方法。
+
+\subsection{一个主要困难}
+考虑 §9.4 的 Duffing 方程
+\begin{equation*}\tag{9.139}\label{m:9.139.eq}
+ \ddot x+ax+bx^3=0 .
+\end{equation*}
+其 Hamilton 函数为
+\begin{equation*}\tag{9.140}\label{m:9.140.eq}
+ H(x,y)=\frac{y^2}2+\frac a2x^2+\frac b4x^4=E .
+\end{equation*}
+四次项系数由积分得到 $b/4$，原书误印为 $b/a$。一种直接离散方式是
+\begin{equation*}\tag{9.141}\label{m:9.141.eq}
+ \frac{x_{k+1}-2x_k+x_{k-1}}{h^2}+ax_k+bx_k^3=0 .
+\end{equation*}
+改写为
+\begin{equation*}\tag{9.142}\label{m:9.142.eq}
+ \frac{(x_{k+1}-x_k)-(x_k-x_{k-1})}{h^2}=-ax_k-bx_k^3 .
+\end{equation*}
+这里使用了
+\begin{equation*}\tag{9.143}\label{m:9.143.eq}
+ y=\dot x\longmapsto\frac{x_k-x_{k-1}}h .
+\end{equation*}
+将 \eqref{m:9.142.eq} 乘以
+\begin{equation*}\tag{9.144}\label{m:9.144.eq}
+ (x_{k+1}-x_k)+(x_k-x_{k-1})=x_{k+1}-x_{k-1}
+\end{equation*}
+并整理，得
+\begin{equation*}\tag{9.145}\label{m:9.145.eq}
+ \begin{aligned}
+ \frac{(x_{k+1}-x_k)^2}{h^2}+ax_{k+1}x_k+bx_{k+1}x_k^3\\
+&\qquad=\frac{(x_k-x_{k-1})^2}{h^2}+ax_kx_{k-1}+bx_{k-1}x_k^3 .
+ \end{aligned}
+\end{equation*}
+由于两边的三次因子都取在第 $k$ 个节点，两边第三项无法由同一函数平移一个指标得到。因此，这个恒等式无法直接写成 \eqref{m:9.140.eq} 的两点能量守恒式。在线性情形 $b=0$，这一障碍消失。
+
+若写离散 Hamilton 函数为 $H(x_k,p_k)$，并取
+\begin{equation*}\tag{9.146}\label{m:9.146.eq}
+ p_k=\frac{x_k-x_{k-1}}{\phi(h)},\qquad
+ \phi(h)=h+O(h^2),
+\end{equation*}
+其中所选步长使 $\phi(h)\ne0$，则可以记为 $H(x_k,x_{k-1})$，省略对 $h$ 的依赖。我们要求
+\begin{equation*}\tag{9.147}\label{m:9.147.eq}
+ H(x_{k+1},x_k)=H(x_k,x_{k-1}),
+\end{equation*}
+等价地，
+\begin{equation*}\tag{9.148}\label{m:9.148.eq}
+ \Delta H(x_k,x_{k-1})=0 .
+\end{equation*}
+下面说明，如何离散化能量函数中的整数次幂，使构造出的差分格式满足守恒条件。
+
+\subsection{Mickens 的 Hamilton 函数构造}
+再次考察 \eqref{m:9.139.eq} 及其 Hamilton 函数 \eqref{m:9.140.eq}。若还要求时间反演时的对称性，可在构造中令能量的各项在
+\begin{equation*}\tag{9.149}\label{m:9.149.eq}
+ k\longleftrightarrow k-1
+\end{equation*}
+下不变。这里对称性是额外选取的构造条件。对动能及两项势能，一种做法是
+\begin{equation*}\tag{9.150}\label{m:9.150.eq}
+ y^2=\left(\frac{\mathrm dx}{\mathrm dt}\right)^2
+ \longmapsto\left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2,
+\end{equation*}
+\begin{equation*}\tag{9.151}\label{m:9.151.eq}
+ x^2\longmapsto x_k x_{k-1},
+\end{equation*}
+\begin{equation*}\tag{9.152}\label{m:9.152.eq}
+ x^4\longmapsto x_k^2 x_{k-1}^2 .
+\end{equation*}
+后两式是最简形式。还可用更一般的对称齐次多项式
+\begin{equation*}\tag{9.153}\label{m:9.153.eq}
+ x^2\longmapsto
+ \frac{a_1x_k^2+b_1x_k x_{k-1}+a_1x_{k-1}^2}{2a_1+b_1}
+\end{equation*}
+以及
+\begin{equation*}\tag{9.154}\label{m:9.154.eq}
+ x^4\longmapsto
+ \frac{a_2(x_k^4+x_{k-1}^4)+b_2(x_k^3x_{k-1}+x_k x_{k-1}^3)
+       +c_2x_k^2 x_{k-1}^2}{2a_2+2b_2+c_2},
+\end{equation*}
+其中分母非零，归一化使两个节点取同一值 $x$ 时恰为 $x^2$ 或 $x^4$。式 \eqref{m:9.154.eq} 中与 $x_k^3x_{k-1}$ 对应的对称项应为 $x_kx_{k-1}^3$。
+
+由 \eqref{m:9.150.eq}–\eqref{m:9.152.eq}，最简离散 Hamilton 函数为
+\begin{equation*}\tag{9.155}\label{m:9.155.eq}
+ H(x_k,x_{k-1})=\frac12\left(\frac{x_k-x_{k-1}}\phi\right)^2
+                +\frac a2x_k x_{k-1}+\frac b4 x_k^2 x_{k-1}^2 .
+\end{equation*}
+逐项求前向差分。动能项给出
+\begin{equation*}\tag{9.156}\label{m:9.156.eq}
+ \begin{aligned}
+ \Delta\!\left[\frac12\left(\frac{x_k-x_{k-1}}\phi\right)^2\right]
+ &=\frac{(x_{k+1}-x_k)^2-(x_k-x_{k-1})^2}{2\phi^2}\\
+ &=\frac{x_{k+1}-x_{k-1}}2
+   \frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2}.
+ \end{aligned}
+\end{equation*}
+二次项和四次项分别给出
+\begin{equation*}\tag{9.157}\label{m:9.157.eq}
+ \Delta\!\left(\frac a2 x_k x_{k-1}\right)
+   =\frac{x_{k+1}-x_{k-1}}2\, ax_k
+\end{equation*}
+和
+\begin{equation*}\tag{9.158}\label{m:9.158.eq}
+ \begin{aligned}
+ \Delta\!\left(\frac b4x_k^2 x_{k-1}^2\right)
+ &=\frac b4(x_{k+1}^2x_k^2-x_k^2x_{k-1}^2)\\
+ &=\frac{x_{k+1}-x_{k-1}}2\,
+     b\frac{x_{k+1}+x_{k-1}}2x_k^2 .
+ \end{aligned}
+\end{equation*}
+相加可提取公因子 $(x_{k+1}-x_{k-1})/2$。令剩余因子为零，得到离散运动方程
+\begin{equation*}\tag{9.159}\label{m:9.159.eq}
+ \frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2(h)}+ax_k+
+ b\frac{x_{k+1}+x_{k-1}}2x_k^2=0 .
+\end{equation*}
+此式保证 $\Delta H=0$。当 $x_{k+1}=x_{k-1}$ 时，单有守恒恒等式不足以推出 \eqref{m:9.159.eq}，此时用因式分解后的多项式定义格式。运动方程的三项分别采用中心差分
+\begin{equation*}\tag{9.160}\label{m:9.160.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}\longmapsto
+ \frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2(h)},
+\end{equation*}
+当前节点的值
+\begin{equation*}\tag{9.161}\label{m:9.161.eq}
+ x\longmapsto x_k
+\end{equation*}
+和跨三个节点的非局部表示
+\begin{equation*}\tag{9.162}\label{m:9.162.eq}
+ x^3\longmapsto\frac{x_{k+1}+x_{k-1}}2 x_k^2 .
+\end{equation*}
+式 \eqref{m:9.159.eq} 在时间反演
+\begin{equation*}\tag{9.163}\label{m:9.163.eq}
+ k+1\longleftrightarrow k-1
+\end{equation*}
+下不变。这源于 $H(u,v)=H(v,u)$。若记运动方程所用的商为
+\begin{equation*}\tag{9.164}\label{m:9.164.eq}
+ \mathcal E(x_{k+1},x_k,x_{k-1})
+ =\frac{H(x_{k+1},x_k)-H(x_k,x_{k-1})}{x_{k+1}-x_{k-1}},
+\end{equation*}
+则交换首尾两点后有
+\begin{equation*}\tag{9.165}\label{m:9.165.eq}
+ \begin{aligned}
+ \mathcal E(x_{k-1},x_k,x_{k+1})
+ &=\frac{H(x_{k-1},x_k)-H(x_k,x_{k+1})}{x_{k-1}-x_{k+1}}\\
+ &=\frac{H(x_{k+1},x_k)-H(x_k,x_{k-1})}{x_{k+1}-x_{k-1}}
+ =\mathcal E(x_{k+1},x_k,x_{k-1}).
+ \end{aligned}
+\end{equation*}
+
+为完整起见，再考虑含 $1,x,x^2,x^3,x^4$ 的 Hamilton 函数
+\begin{equation*}\tag{9.166}\label{m:9.166.eq}
+ H(x,p)=\frac{p^2}2+a_0+a_1x+\frac b2x^2+\frac c3x^3+\frac d4x^4,\qquad p=\dot x .
+\end{equation*}
+其中动能、二次项和四次项可按上述最简形式处理。其余各项可取
+\begin{equation*}\tag{9.167}\label{m:9.167.eq}
+ a_0\longmapsto a_0,\quad
+ x\longmapsto\frac{x_k+x_{k-1}}2,\quad
+ \frac{x^3}3\longmapsto\frac13\frac{x_k^2x_{k-1}+x_kx_{k-1}^2}2 .
+\end{equation*}
+逐项取差分得
+\begin{equation*}\tag{9.168}\label{m:9.168.eq}
+ \begin{aligned}
+ \Delta a_0&=0,\\
+ \Delta\!\left(\frac{x_k+x_{k-1}}2\right)&=\frac{x_{k+1}-x_{k-1}}2,\\
+ \Delta\!\left(\frac{x_k^2x_{k-1}+x_kx_{k-1}^2}{6}\right)
+ &=\frac{x_{k+1}-x_{k-1}}2\,\frac{x_{k+1}+x_k+x_{k-1}}3\,x_k .
+ \end{aligned}
+\end{equation*}
+所以对应于 \eqref{m:9.166.eq}，离散 Hamilton 函数为
+\begin{equation*}\tag{9.169}\label{m:9.169.eq}
+ \begin{aligned}
+ H(x_k,x_{k-1})={}&\frac12\left(\frac{x_k-x_{k-1}}\phi\right)^2
+   +a_0+a_1\frac{x_k+x_{k-1}}2+\frac b2 x_k x_{k-1}\\
+ &+\frac c3\,\frac{x_k^2x_{k-1}+x_kx_{k-1}^2}2
+   +\frac d4 x_k^2x_{k-1}^2 .
+ \end{aligned}
+\end{equation*}
+对应的运动方程是
+\begin{equation*}\tag{9.170}\label{m:9.170.eq}
+ \begin{aligned}
+ &\frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2}+a_1+bx_k\\
+ &\quad+c\frac{x_{k+1}+x_k+x_{k-1}}3x_k
+         +d\frac{x_{k+1}+x_{k-1}}2x_k^2=0 .
+ \end{aligned}
+\end{equation*}
+
+该方法也能推广到势能中的 $n$ 次项，$n\ge5$。偶次 $n=2m$ 的最简表示为
+\begin{equation*}\tag{9.171}\label{m:9.171.eq}
+ \frac{x^n}n=\frac{x^m x^m}{2m}\longmapsto
+              \frac{x_k^m x_{k-1}^m}{2m}.
+\end{equation*}
+奇次 $n=2m+1$ 时取
+\begin{equation*}\tag{9.172}\label{m:9.172.eq}
+ \frac{x^n}n=\frac{x^{m+1}x^m+x^m x^{m+1}}{2(2m+1)}
+ \longmapsto \frac{x_k^{m+1}x_{k-1}^m+x_k^m x_{k-1}^{m+1}}{2(2m+1)}.
+\end{equation*}
+记 $S_j(u,v)=\sum_{i=0}^j u^{j-i}v^i$，则 $u^{j+1}-v^{j+1}=(u-v)S_j(u,v)$。应用 $\Delta$ 后，偶次项给出
+\begin{equation*}\tag{9.173}\label{m:9.173.eq}
+ \Delta\!\left(\frac{x_k^m x_{k-1}^m}{2m}\right)
+ =\frac{x_{k+1}-x_{k-1}}2\, \frac{x_k^m}{m}S_{m-1}(x_{k+1},x_{k-1}).
+\end{equation*}
+奇次项给出
+\begin{equation*}\tag{9.174}\label{m:9.174.eq}
+ \begin{aligned}
+ &\Delta\!\left(\frac{x_k^{m+1}x_{k-1}^{m}+x_k^m x_{k-1}^{m+1}}{2(2m+1)}\right)\\
+ &\quad=\frac{x_{k+1}-x_{k-1}}2\,\frac{x_k^m}{2m+1}
+ \bigl[S_m(x_{k+1},x_{k-1})+x_k S_{m-1}(x_{k+1},x_{k-1})\bigr].
+ \end{aligned}
+\end{equation*}

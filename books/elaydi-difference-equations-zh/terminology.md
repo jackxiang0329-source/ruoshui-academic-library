@@ -167,3 +167,7 @@
 | state observer | 状态观测器 |
 | reduced-order observer | 降阶观测器 |
 | eigenvalue separation theorem | 特征值分离定理 |
+| confluent Vandermonde matrix | 广义 Vandermonde 矩阵 |
+| principal negative orbit | 主负向轨道 |
+| topological conjugacy | 拓扑共轭 |
+| unit-circle crossing | 单位圆穿越 |

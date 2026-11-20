@@ -1,0 +1,151 @@
+% 原书印页 466–469，上传 PDF 第 490–493 页，至 §9.4 之前。
+\section{Michaelis–Menten 方程的精确有限差分表示}
+
+在自然科学和工程建模中，经常遇到形式为
+\begin{equation*}\tag{9.59}\label{m:9.59.eq}
+ \frac{\mathrm dx}{\mathrm dt}=-\frac{ax^n}{1+bx^n},\qquad x(0)=x_0>0
+\end{equation*}
+的微分方程，其中 $a,b\ge0$，$n$ 为正整数。特别重要的是 $n=1$ 的情形，即 Michaelis–Menten（M–M）方程
+\begin{equation*}\tag{9.60}\label{m:9.60.eq}
+ \frac{\mathrm dx}{\mathrm dt}=-\frac{ax}{1+bx},\qquad x(0)=x_0>0 .
+\end{equation*}
+本节构造 M–M 方程的精确有限差分格式，并简述如何将结果推广到含有 M–M 函数
+\begin{equation*}\tag{9.61}\label{m:9.61.eq}
+ f(x)=\frac{ax}{1+bx}
+\end{equation*}
+的更复杂模型。
+
+\subsection{M–M 方程的精确解}
+式 \eqref{m:9.60.eq} 可分离变量：
+\begin{equation*}\tag{9.62}\label{m:9.62.eq}
+ \frac{1+bx}{x}\,\mathrm dx=-a\,\mathrm dt .
+\end{equation*}
+在一般的初始条件
+\begin{equation*}\tag{9.63}\label{m:9.63.eq}
+ x(t_0)=x_0
+\end{equation*}
+下，积分得
+\begin{equation*}\tag{9.64}\label{m:9.64.eq}
+ \ln x(t)+bx(t)+at=\ln x_0+bx_0+at_0.
+\end{equation*}
+一般的 $b>0$ 情形不能用关于 $a,b,t_0,x_0,t$ 的初等函数显式表示，却可使用 §8.5 的 Lambert $W$ 函数。其定义关系为
+\begin{equation*}\tag{9.65}\label{m:9.65.eq}
+ W(z)e^{W(z)}=z.
+\end{equation*}
+因此，方程
+\begin{equation*}\tag{9.66}\label{m:9.66.eq}
+ \ln(A+Bx)+Cx=\ln D
+\end{equation*}
+在 $B,C\ne0$、$D>0$ 时可化为
+\begin{equation*}\tag{9.67}\label{m:9.67.eq}
+ x=\frac1C W\!\left(\frac{CD}{B}\exp\!\left(\frac{AC}{B}\right)\right)-\frac AB,
+\end{equation*}
+其中应选满足 $A+Bx>0$ 的实分支。事实上，令 $q=C(x+A/B)$，取指数后即得 $qe^q=(CD/B)e^{AC/B}$。
+
+对 \eqref{m:9.64.eq}，取 $b>0$ 并比较两式，得到
+\begin{equation*}\tag{9.68a}\label{m:9.68a.eq}
+ A=0,\qquad B=1,\qquad C=b,
+\end{equation*}
+\begin{equation*}\tag{9.68b}\label{m:9.68b.eq}
+ \ln D=\ln x_0+bx_0+a(t_0-t),
+\end{equation*}
+即
+\begin{equation*}\tag{9.69}\label{m:9.69.eq}
+ D=x_0e^{bx_0+a(t_0-t)} .
+\end{equation*}
+所以精确解为
+\begin{equation*}\tag{9.70}\label{m:9.70.eq}
+ x(t)=\frac1b W_0\!\left(bx_0e^{bx_0-a(t-t_0)}\right).
+\end{equation*}
+这里 $W_0$ 为在正实轴上取正值的分支。时间指数来自 \eqref{m:9.69.eq}，属于 $W_0$ 的自变量。原书该式将它排在了函数外。
+
+当 $b=0$ 时，方程 \eqref{m:9.60.eq} 简化为
+\begin{equation*}\tag{9.71}\label{m:9.71.eq}
+ \frac{\mathrm dx}{\mathrm dt}=-ax,
+\end{equation*}
+解为
+\begin{equation*}\tag{9.72}\label{m:9.72.eq}
+ x(t)=x_0e^{-a(t-t_0)} .
+\end{equation*}
+用展开
+\begin{equation*}\tag{9.73}\label{m:9.73.eq}
+ W_0(z)=z-z^2+O(z^3),\qquad |z|\ll1,
+\end{equation*}
+可验证 \eqref{m:9.70.eq} 有正确的极限
+\begin{equation*}\tag{9.74}\label{m:9.74.eq}
+ \lim_{b\to0^+}x(t)=x_0e^{-a(t-t_0)}.
+\end{equation*}
+
+\subsection{精确有限差分格式}
+§8.11 说明，若初值问题
+\begin{equation*}\tag{9.75}\label{m:9.75.eq}
+ \frac{\mathrm dx}{\mathrm dt}=F(x),\qquad x(t_0)=x_0
+\end{equation*}
+的解为
+\begin{equation*}\tag{9.76}\label{m:9.76.eq}
+ x(t)=\phi(x_0,t_0,t),
+\end{equation*}
+则精确有限差分格式为
+\begin{equation*}\tag{9.77}\label{m:9.77.eq}
+ x_{k+1}=\phi(x_k,t_k,t_{k+1}),
+\end{equation*}
+其中可取 $t_0=0$、$t_k=kh$、$h=\Delta t$，并记 $x_k=x(t_k)$。对 M–M 方程，利用 \eqref{m:9.70.eq} 得到
+\begin{equation*}\tag{9.78}\label{m:9.78.eq}
+ x_{k+1}=\frac1b W_0\!\left(bx_k e^{bx_k-ah}\right).
+\end{equation*}
+两边减 $x_k$，再除以满足
+\begin{equation*}\tag{9.79}\label{m:9.79.eq}
+ \phi=h+O(h^2)
+\end{equation*}
+的分母函数，得到
+\begin{equation*}\tag{9.80}\label{m:9.80.eq}
+ \frac{x_{k+1}-x_k}{\phi}=\frac{W_0(bx_k e^{bx_k-ah})-bx_k}{b\phi}.
+\end{equation*}
+为了选定 $\phi$，考虑线性方程 \eqref{m:9.71.eq} 的精确格式
+\begin{equation*}\tag{9.81}\label{m:9.81.eq}
+ \frac{x_{k+1}-x_k}{(1-e^{-ah})/a}=-ax_k .
+\end{equation*}
+相应地设
+\begin{equation*}\tag{9.82}\label{m:9.82.eq}
+ \phi(h,a)=\frac{1-e^{-ah}}a\quad(a>0),\qquad \phi(h,0)=h.
+\end{equation*}
+综上，Michaelis–Menten 方程的精确差分形式为
+\begin{equation*}\tag{9.83}\label{m:9.83.eq}
+ \frac{x_{k+1}-x_k}{\phi(h,a)}=
+       \frac{W_0(bx_k e^{bx_k-ah})-bx_k}{b\phi(h,a)} .
+\end{equation*}
+这里 $b=0$ 时用 \eqref{m:9.81.eq} 的连续延拓，$a=0$ 时格式给出 $x_{k+1}=x_k$。
+
+\subsection{讨论}
+对照 \eqref{m:9.60.eq} 与 \eqref{m:9.83.eq}，有
+\begin{equation*}\tag{9.84}\label{m:9.84.eq}
+ t\longmapsto t_k=kh,\qquad
+ x(t)\longmapsto x_k,\qquad
+ \frac{\mathrm dx}{\mathrm dt}\longmapsto
+ \frac{x_{k+1}-x_k}{\phi(h,a)}.
+\end{equation*}
+由于微分方程写成 $\dot x=-f(x)$，故正函数 $f$ 的离散替换为
+\begin{equation*}\tag{9.85}\label{m:9.85.eq}
+ \frac{ax}{1+bx}\longmapsto
+ \frac{bx_k-W_0(bx_k e^{bx_k-ah})}{b\phi(h,a)}.
+\end{equation*}
+原书的右端对应的是 $-f$。分母函数 $\phi(h,a)$ 只取决于以下展开中的线性项：
+\begin{equation*}\tag{9.86}\label{m:9.86.eq}
+ f(x)=\frac{ax}{1+bx}=ax[1-bx+O(b^2x^2)]=ax+\cdots .
+\end{equation*}
+用 $W$ 函数构造这一替换，需要利用精确解的特殊结构，按常规数值积分规则难以直接得到。
+
+Chapwanya、Lubuma 与 Mickens（2013）把这里的结果推广到含 M–M 型项的偏微分方程，例如反应–扩散方程
+\begin{equation*}\tag{9.87}\label{m:9.87.eq}
+ \frac{\partial u}{\partial t}=-\frac{au}{1+bu}+\frac{\partial^2u}{\partial x^2},
+\end{equation*}
+带反应项的输运方程
+\begin{equation*}\tag{9.88}\label{m:9.88.eq}
+ \frac{\partial u}{\partial t}+d\frac{\partial u}{\partial x}=-\frac{au}{1+bu},
+\end{equation*}
+以及输运–反应–扩散方程
+\begin{equation*}\tag{9.89}\label{m:9.89.eq}
+ \frac{\partial u}{\partial t}+d\frac{\partial u}{\partial x}
+   =-\frac{au}{1+bu}+\frac{\partial^2u}{\partial x^2},
+\end{equation*}
+其中 $d$ 为常数。在这些推广中，有限差分格式通常只能近似连续解。构造的重点是保持非负性，即初值和边界数据非负时，得到的离散解也非负。

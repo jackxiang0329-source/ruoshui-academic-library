@@ -153,3 +153,7 @@
 | nonstandard finite difference scheme | 非标准有限差分格式 |
 | damped harmonic oscillator | 阻尼简谐振子 |
 | reaction–advection equation | 带反应项的输运方程 |
+| positivity-preserving scheme | 保非负差分格式 |
+| fractional power damping | 分数幂阻尼 |
+| discrete Hamiltonian | 离散 Hamilton 函数 |
+| time reversal | 时间反演 |
