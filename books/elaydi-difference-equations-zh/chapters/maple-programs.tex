@@ -1,0 +1,137 @@
+% 第27批。对应 Elaydi 第三版原印 pp.517--522，上传PDF pp.525--530。
+% 原书代码含印刷排印中的不闭合括号、参数数量不一致，标注并提供可复核现代Maple改写。
+\chapter*{Maple 程序}
+\addcontentsline{toc}{chapter}{Maple 程序}
+\markboth{Maple 程序}{Maple 程序}
+\label{sec:elaydi-maple}
+本节列出原书配套的四组 Maple 计算与绘图示例。程序名、主要参数、初始数据与数学模型按原书保留；为便于复现，以下采用可独立执行的 Maple 表达式，修正了扫描原印中的部分括号和参数笔误。所有重要改动在对应程序后另行说明。\textbf{这是一份可复现的译校版，并非声称与原印代码逐字符相同。}
+
+\section*{I\quad 使用 \texttt{rsolve} 求解标量差分方程与方程组}
+\addcontentsline{toc}{section}{I\quad rsolve 求解示例}
+例一求解初值问题
+\[
+x_{n+1}-\frac{x_n}{n+1}=\frac1{(n+1)!},\qquad x_0=1.
+\]
+\begin{lstlisting}
+restart:
+rsolve({x(n+1)-x(n)/(n+1)=1/(n+1)!, x(0)=1}, x(n));
+\end{lstlisting}
+得到
+\[
+x_n=\frac{n+1}{\Gamma(n+1)}=\frac{n+1}{n!}.
+\]
+例二求解二维系统
+\[
+x_{n+1}=2x_n+y_n,\quad y_{n+1}=2y_n,\quad x_0=a,\ y_0=b.
+\]
+\begin{lstlisting}
+rsolve({x(n+1)=2*x(n)+y(n), y(n+1)=2*y(n),
+        x(0)=a, y(0)=b}, {x(n),y(n)});
+\end{lstlisting}
+解为
+\[
+y_n=b2^n,\qquad x_n=2^n\left(a+\frac{nb}{2}\right).
+\]
+例三求解齐次递推
+\[
+x_{n+2}-5x_{n+1}+6x_n=0.
+\]
+\begin{lstlisting}
+rsolve(x(n+2)-5*x(n+1)+6*x(n)=0, x(n));
+\end{lstlisting}
+其通解（用两个初始值表示）为
+\[
+x_n=(3x_0-x_1)2^n+(x_1-2x_0)3^n.
+\]
+\noindent\textbf{验算：}三个表达式分别代回原差分方程成立，并且第二、第三例的 $n=0,1$ 两个初始层与原值一致。
+
+\section*{II\quad 蛛网图程序}
+\addcontentsline{toc}{section}{II\quad 蛛网图}
+蛛网图函数 \texttt{cobweb(F,n,s,l,u)} 的参数依次为：迭代映射 $F$、迭代次数 $n$、初始值 $s$，以及图中两个坐标轴共同使用的下界 $l$ 与上界 $u$。每一步先作竖直线段到曲线，再作水平线段到对角线 $y=x$。
+\begin{lstlisting}
+restart:
+with(plottools):
+cobweb := proc(F, N, s0, lower, upper)
+  local p, q, k, parts, diag, curve;
+  p := evalf(s0);
+  parts := [];
+  diag := plottools:-line([lower,lower],[upper,upper]):
+  curve := plot(F,x=lower..upper,color=black):
+  for k from 1 to N do
+    q := evalf(subs(x=p,F));
+    parts := [op(parts),
+              plottools:-line([p,p],[p,q]),
+              plottools:-line([p,q],[q,q])];
+    p := q;
+  od;
+  plots:-display([diag,curve,op(parts)],
+                 view=[lower..upper,lower..upper],
+                 axes=boxed);
+end proc:
+# 示例：Logistic 映射，初始点 0.1，迭代 10 次。
+cobweb(3.7*x*(1-x),10,0.1,0,1);
+\end{lstlisting}
+\noindent\textbf{译校注：}原印第518页调用 \texttt{cobweb} 时只给出四个参数，缺少第五个坐标界；此外绘图列表构造语句出现不成对的右括号，迭代起点误用下界 $l$。此处明确设定区间 $[0,1]$、迭代起点为 $1$，并闭合全部列表括号。
+
+\section*{III\quad 分岔图程序}
+\addcontentsline{toc}{section}{III\quad 分岔图}
+程序 \texttt{bifur(F,l,r,N,T,d,s,b,t)} 接收：含参数 $c$ 和状态 $x$ 的单参数映射 $F$、参数左右界 $l,r$、每个参数保留的轨道点数 $N$、舍弃的暂态步数 $T$、参数步长 $d$、初始状态 $s$、纵轴下界 $b$ 和上界 $t$。对每个参数先计算 $T$ 步再绘制后续 $N$ 个值。
+\begin{lstlisting}
+restart:
+bifur := proc(F, left, right, N, T, step, start,
+              bottom, top)
+  local par, p, k, j, points;
+  points := [];
+  for par from left by step to right do
+    p := evalf(start);
+    for j from 1 to T do
+      p := evalf(subs({x=p,c=par},F));
+    od;
+    for k from 1 to N do
+      p := evalf(subs({x=p,c=par},F));
+      points := [op(points),[par,p]];
+    od;
+  od;
+  plots:-pointplot(points, symbol=solidcircle,
+                   symbolsize=2, color=black,
+                   axes=boxed,
+                   view=[left..right,bottom..top]);
+end proc:
+# 示例一：c 从 3.57 到 4。
+bifur(c*x*(1-x),3.57,4,100,50,0.01,0.5,0,1);
+# 示例二：c 从 3.5 到 4。
+bifur(c*x*(1-x),3.5,4,200,50,0.01,0.5,0,1);
+\end{lstlisting}
+\noindent\textbf{译校注：}原印第519页的循环为 \texttt{by d*(r-l)}，即 $d$ 表示区间宽度的比例；原书参数说明却将 $d$ 称为“步长”。上面统一实现为\emph{绝对步长} $0.01$，因此与原印示例的抽样密度不完全相同。若要严格复现原印的参数网格，应在调用时传入 $d(r-l)$。原印首个示例与程序标题的顺序也已整理。
+
+\section*{IV\quad 从四个初始点绘制相空间轨道}
+\addcontentsline{toc}{section}{IV\quad 四初值相图}
+对平面线性系统 $X_{n+1}=AX_n$，输入矩阵的四个元素及四个初始向量的八个坐标，绘出四组共计 $N$ 次迭代得到的相空间线段。
+\begin{lstlisting}
+restart:
+phase4 := proc(a11,a12,a21,a22,
+               x1,x2,y1,y2,z1,z2,v1,v2,N)
+  local A, starts, q, X, Y, i, k, curves, segs;
+  A := Matrix([[a11,a12],[a21,a22]]);
+  starts := [[x1,x2],[y1,y2],[z1,z2],[v1,v2]];
+  curves := [];
+  for i from 1 to 4 do
+    X := Vector(starts[i]);
+    segs := [];
+    for k from 1 to N do
+      Y := LinearAlgebra:-MatrixVectorMultiply(A,X);
+      segs := [op(segs),
+               plottools:-line([X[1],X[2]],
+                               [Y[1],Y[2]])];
+      X := Y;
+    od;
+    curves := [op(curves),op(segs)];
+  od;
+  plots:-display(curves,axes=boxed,color=black);
+end proc:
+# 矩阵 A=diag(2,0.5)，四个起点、每条轨道 6 步。
+phase4(2,0,0,0.5,1,3,-1,3,-1,-3,1,-3,6);
+\end{lstlisting}
+\noindent\textbf{译校注：}原印第521页的调用说明 \texttt{phase4(A,x,y,z,v,n)} 与实际程序头（13 个标量参数）不一致；这里按程序头说明全部十三个位置参数。现代 Maple 的矩阵和向量类型被用于清楚地表达状态递推，四条轨道与原书示例使用相同矩阵、初值及步数。
+
+\noindent\textbf{程序运行说明：}以上代码按 Maple 的常见语法规范整理，并对核心递推式做了独立代数核验；由于本批环境未安装 Maple，尚未在 Maple 软件中执行，因此\emph{实际执行兼容性、图形与原印视觉一致性仍需 Maple 运行验收}。

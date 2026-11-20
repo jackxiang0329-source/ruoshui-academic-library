@@ -369,3 +369,9 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-26/elaydi-difference-equations-zh.pdf) 的 SHA-256 为 `b3ebf50438221045827bfa9681bee404569d63dc00f0b3fcf44750a7ecba0b86`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-26) 指向编译所用源码提交 `f91eee14b2a4f66b2a7c418f67d50a16d2e77db3`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44726520061) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十七批新增内容（2026-11-21）
+
+- 原著范围：印页 517–522 / 上传PDF 525–530，Maple 程序的四组示例。保留原始数学模型，整理为独立程序，并标明与原印之间的差异。
+- 质检：精确回代三条 rsolve 结果；纠正蛛网图的缺失参数、括号和迭代起点；分岔图采用绝对参数步长并明确与原印相对步长的不同；四初值相图按照13位置参数调用。
+- 已知限制：未安装 Maple，未能实际执行绘图；本地独立增量校阅稿已用 XeLaTeX 编译，但它使用临时 ctexbook 入口而非仓库原版 ElegantBook 类。GitHub Actions 正稿构建与累积PDF尚未验证，不得宣称本批已完成全书出版验收。

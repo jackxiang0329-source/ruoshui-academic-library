@@ -367,3 +367,10 @@
 - [累积译稿 PDF](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-26/mickens-difference-equations-zh.pdf) 的 SHA-256 为 `44fe615943261e14a8fbdc8f0267ece0638665f4b44ab94500ba9f2758862451`，与发布附件一致。
 - [预发布标签](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/difference-equations-zh-batch-26) 指向编译所用源码提交 `f91eee14b2a4f66b2a7c418f67d50a16d2e77db3`。
 - [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44726520061) 的 `discover` 作业失败，未记录步骤，`build` 被跳过。发布附件由本地 XeLaTeX 编译并核验。
+
+## 第二十七批新增内容（2026-11-21）
+
+- 原著范围：印页 515–522 / 上传PDF 539–546，附录 A–H 的全部数学关系与说明。
+- 核心勘误：A.2 最后一条三次和差因式分解，B.1 正弦指数分子，C.1 Taylor 展开缺少解析/余项假设，C.3 比值判别缺少绝对值与非零条件，D 简单根指标及 G(ix) 排印差异。
+- 数学核验：二项式展开、和差角公式、三角降幂、部分分式重根求导、Vandermonde 行列式的符号、Gamma 延拓区间等按标准恒等式重算。
+- 限制：本地增量校阅PDF XeLaTeX 编译通过，但使用临时 ctexbook 入口。仓库 ElegantBook 4.7 全书构建及GitHub Actions 尚未复验，仍属未终审译稿。
