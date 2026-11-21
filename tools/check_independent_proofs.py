@@ -26,6 +26,7 @@ PROOFS = [
     ROOT / "guide/independent-proofs-703-714.tex",
     ROOT / "guide/independent-proofs-753-764.tex",
     ROOT / "guide/independent-proofs-803-807.tex",
+    ROOT / "guide/independent-proofs-808-814.tex",
     ROOT / "guide/independent-proofs-cross-chapters-a.tex",
     ROOT / "guide/independent-proofs-cross-chapters-b.tex",
     ROOT / "guide/independent-proofs-cross-chapters-c.tex",
@@ -39,7 +40,7 @@ COMPLETE = re.compile(
     r"(?P<body>.*?)\\end\{\1\}", re.S
 )
 HEADING = re.compile(r"\\section\*\{第\s*(\d+)\s*题")
-RECONSTRUCTED = set(range(511, 541)) | set(range(553, 561)) | {563, 564} | set(range(603, 611)) | {613, 614} | set(range(653, 661)) | {663, 664} | set(range(703, 711)) | {713, 714} | set(range(753, 761)) | {763, 764} | set(range(803, 808))
+RECONSTRUCTED = set(range(511, 541)) | set(range(553, 561)) | {563, 564} | set(range(603, 611)) | {613, 614} | set(range(653, 661)) | {663, 664} | set(range(703, 711)) | {713, 714} | set(range(753, 761)) | {763, 764} | set(range(803, 808)) | set(range(808, 811)) | {813, 814}
 for chapter in range(12, 21):
     first = (chapter - 1) * 50
     RECONSTRUCTED.update((first + 11, first + 12, first + 21, first + 22, first + 31, first + 32))
@@ -112,7 +113,7 @@ def main() -> None:
         supplement_candidates.update(range(chapter * 50 + 41, chapter * 50 + 51))
     require(set(family_numbers) == family_candidates - RECONSTRUCTED,
             "legacy family members are missing or outdated")
-    require(len(family_numbers) == 661, "unexpected original-family count")
+    require(len(family_numbers) == 656, "unexpected original-family count")
     require(all(kinds[i] == "supplementexercise" for i in supplement_candidates),
             "supplement environment changed")
     # This normalization is deliberately only a surface heuristic, not semantic QA.
