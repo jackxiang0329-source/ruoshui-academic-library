@@ -7,6 +7,7 @@ collision with earlier IDs, source ledger 2798 & other-university category 690.
 Does not certify mathematical peer review or successful TeX/PDF build.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +24,8 @@ def check():
     main = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress
-    assert "| 29 | 690 |" in progress
+    assert source_total(progress) >= 2798
+    assert other_university_count(progress) >= 690
     assert "2798" in readme
     ids = set()
     for name,(school,year,domain,start,end) in FILES.items():

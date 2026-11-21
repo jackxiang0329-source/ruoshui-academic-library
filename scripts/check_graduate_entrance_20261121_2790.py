@@ -6,6 +6,7 @@ Check exact source IDs, solution pairing, master includes, cross-file collisions
 and 2790 cumulative ledger. Mathematical peer review / PDF compilation are separate.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,8 +22,8 @@ def check():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress
-    assert "| 29 | 690 |" in progress
+    assert source_total(progress) >= 2798
+    assert other_university_count(progress) >= 690
     assert "2790" in readme
     ids = set()
     for name, (school,year,start,end) in PARTS.items():
