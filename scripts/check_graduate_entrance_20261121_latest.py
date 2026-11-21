@@ -29,8 +29,8 @@ SEND = re.compile(r"\\end\{examsolution\}")
 
 def run() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **63** | **1974** | |" in progress, (
-        "latest ledger not reconciled to 1974"
+    assert "| **合计** | | **56** | **2030** | |" in progress, (
+        "latest ledger not reconciled to 2030"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     labels: set[str] = set()
@@ -62,7 +62,7 @@ def run() -> None:
         "the malformed 2015 paper II must remain uncounted pending a legible alternate source"
     )
     print("OK: 63 source-located problems, 63 solutions, 7 source files, unique labels.")
-    print("Ledger: 1911 original-source entries + 63 verified intake = 1974.")
+    print("Ledger: 1911 + 63 + 56 = 2030 original-source entries.")
     print("Structural checks do not replace mathematical/source review or XeLaTeX build.")
 
 
