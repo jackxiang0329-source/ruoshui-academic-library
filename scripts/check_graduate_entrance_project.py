@@ -16,7 +16,6 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 import re
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMS = ROOT / "exams" / "graduate-entrance-problems"
@@ -89,7 +88,7 @@ def check_zju_2007_recovery() -> None:
         found = PROBLEM.findall(data)
         assert found == [f"forum:zju:2007:analysis:{i}" for i in range(start, stop)], filename
         assert main.count(r"\input{graduate-entrance-problems/" + filename + "}") == 1
-        assert "第三方" in data or "非官方" in data, filename
+        assert any(mark in data for mark in ("第三方", "非官方", "不是已认证", "个人题解")), filename
     print("PASS: ZJU 2007 8 major questions retain third-party-source distinction")
 
 
