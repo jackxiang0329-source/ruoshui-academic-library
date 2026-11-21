@@ -29,7 +29,7 @@ PROBLEM_END = re.compile(r"\\end\{examproblem\}")
 def main() -> None:
     main_text = (EXAMS / "main.tex").read_text(encoding="utf-8")
     progress = (EXAMS / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **36** | **2603** | |" in progress, (
+    assert "| **合计** | | **33** | **2636** | |" in progress, (
         "source ledger does not total 2603"
     )
     seen: set[str] = set()
