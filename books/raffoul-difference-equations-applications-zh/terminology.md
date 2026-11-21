@@ -37,3 +37,18 @@
 | amortization of a loan | 贷款分期偿还 | 例2.6 |
 | Newton's law of cooling | Newton冷却定律 | 例2.7 |
 | Tower of Hanoi | 汉诺塔 | 例2.8 |
+
+## 第二章§2.1.3—§2.4术语
+
+| 英文 | 中文 | 用法 |
+|---|---|---|
+| period-doubling bifurcation | 倍周期分岔 | Logistic映射 |
+| bifurcation diagram | 分岔图 | 原图2.4 |
+| transient behavior | 暂态行为 | 数值轨道 |
+| variation of parameters | 参数变分法 | §2.2 |
+| product factor | 乘积因子 | 离散积分因子 |
+| fundamental set of solutions | 基本解组 | §2.3 |
+| Casoratian | Casoratian行列式 | 离散Wronskian |
+| higher-order difference equation | 高阶差分方程 | §2.3 |
+| characteristic equation | 特征方程 | §2.4 |
+| distinct real roots | 互异实根 | §2.4.1 |
