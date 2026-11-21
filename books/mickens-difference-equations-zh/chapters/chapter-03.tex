@@ -909,7 +909,263 @@ $A,B$ 为任意常数。可由右端的差分验证求和值，再用 $k=0$ 时�
  y_k=(k-1)!\left[A\sum_{i=1}^{k-1}\frac{(-1)^i}{i}+B\right],
 \end{equation}
 其中 $A,B$ 是任意常数。
-\input{chapters/03-sturm-liouville.tex}
+
+% ===== BEGIN chapters/03-sturm-liouville.tex =====
+\section{Sturm--Liouville 差分方程}
+
+考虑二阶线性齐次差分方程
+\begin{equation}\label{m:3.169.eq}
+ A_k y_{k+1}+B_k y_k+C_k y_{k-1}=0,
+\end{equation}
+其中 $A_k,B_k,C_k$ 为已知的 $k$ 的函数。在 $A_k C_k\ne0$ 的区间上，选取适当的 $p_k,s_k$，可将它写成
+\begin{equation}\label{m:3.170.eq}
+ \Delta(p_{k-1}\Delta y_{k-1})+s_k y_k=0.
+\end{equation}
+展开 \eqref{m:3.170.eq} 得
+\begin{equation}\label{m:3.171.eq}
+ p_k y_{k+1}-(p_k+p_{k-1}-s_k)y_k+p_{k-1}y_{k-1}=0.
+\end{equation}
+将 \eqref{m:3.169.eq} 乘以非零因子 $\mu_k$ 后比较系数，得到\footnote{原书直接令 $p_k=A_k$ 且 $p_{k-1}=C_k$。当 $A_{k-1}\ne C_k$ 时，这两个条件无法同时成立，故此处引入逐点乘子。}
+\begin{equation}\label{m:3.172.eq}
+ p_k=\mu_k A_k,\qquad p_k+p_{k-1}-s_k=-\mu_k B_k,\qquad
+ p_{k-1}=\mu_k C_k.
+\end{equation}
+第一式除以第三式给出
+\begin{equation}\label{m:3.173.eq}
+ p_k=\frac{A_k}{C_k}p_{k-1}.
+\end{equation}
+由
+\begin{equation}\label{m:3.174.eq}
+ \mu_k=\frac{p_k}{A_k}=\frac{p_{k-1}}{C_k}
+\end{equation}
+进一步得到
+\begin{equation}\label{m:3.175.eq}
+ s_k=p_k+p_{k-1}+\frac{B_k}{A_k}p_k.
+\end{equation}
+任取非零初始值，便可用 \eqref{m:3.173.eq} 确定 $p_k$，再求出 $s_k$。改变该初值只会将两者同时乘以一个非零常数，方程的解不受影响。
+
+设 $s_k$ 具有如下形式
+\begin{equation}\label{m:3.176.eq}
+ s_k=q_k+\lambda r_k,
+\end{equation}
+其中 $\lambda$ 与 $k$ 无关。于是 \eqref{m:3.170.eq} 化为
+\begin{equation}\label{m:3.177.eq}
+ \Delta(p_{k-1}\Delta y_{k-1})+(q_k+\lambda r_k)y_k=0,
+ \qquad 1\le k\le N.
+\end{equation}
+这就是 Sturm--Liouville 差分方程。给定分离边界条件
+\begin{equation}\label{m:3.178.eq}
+ a_0y_0+a_1y_1=0,\qquad a_Ny_N+a_{N+1}y_{N+1}=0,
+\end{equation}
+其中每端的一对系数不同时为零。\footnote{内点范围取 $1\le k\le N$，与原书后续求和及例 A 一致。}
+方程 \eqref{m:3.177.eq} 连同边界条件 \eqref{m:3.178.eq} 构成一个 Sturm--Liouville 系统。边值问题要求找出满足这组条件的非零解。
+
+通常只有当 $\lambda$ 取特定值时，边值问题才有非零解。这些特征值记为 $\lambda_i$，相应的\emph{特征函数}记为 $\phi_{i,k}$。下文假定 $p_k,q_k,r_k$ 及边界系数均为实数，且 $r_k>0$。同时取 $a_0a_{N+1}\ne0$，使边界值 $y_0,y_{N+1}$ 可由内点值表示，非零解因而必有非零的内点值。
+
+\paragraph{结论 1}
+若 $\lambda_m\ne\lambda_n$，则相应的特征函数满足正交关系
+\begin{equation}\label{m:3.179.eq}
+ \sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}=0.
+\end{equation}
+由定义，
+\begin{equation}\label{m:3.180.eq}
+ \Delta(p_{k-1}\Delta\phi_{m,k-1})+(q_k+\lambda_m r_k)\phi_{m,k}=0,
+\end{equation}
+\begin{equation}\label{m:3.181.eq}
+ \Delta(p_{k-1}\Delta\phi_{n,k-1})+(q_k+\lambda_n r_k)\phi_{n,k}=0.
+\end{equation}
+分别乘以 $\phi_{n,k}$ 与 $\phi_{m,k}$，相减后对 $k=1,\ldots,N$ 求和，得到
+\begin{equation}\label{m:3.182.eq}
+ \begin{aligned}
+ (\lambda_m-\lambda_n)\sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}
+ &=\sum_{k=1}^N\phi_{m,k}\Delta(p_{k-1}\Delta\phi_{n,k-1})\\
+ &\quad-\sum_{k=1}^N\phi_{n,k}\Delta(p_{k-1}\Delta\phi_{m,k-1}).
+ \end{aligned}
+\end{equation}
+分部求和后，右端只剩两端的边界项
+\begin{equation}\label{m:3.183.eq}
+ \begin{aligned}
+ (\lambda_m-\lambda_n)\sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}
+ &=p_N(\phi_{m,N}\phi_{n,N+1}-\phi_{n,N}\phi_{m,N+1})\\
+ &\quad-p_0(\phi_{m,0}\phi_{n,1}-\phi_{n,0}\phi_{m,1}).
+ \end{aligned}
+\end{equation}
+边界条件给出
+\begin{equation}\label{m:3.184.eq}
+ \begin{aligned}
+ a_0\phi_{m,0}+a_1\phi_{m,1}&=0,&
+ a_N\phi_{m,N}+a_{N+1}\phi_{m,N+1}&=0,\\
+ a_0\phi_{n,0}+a_1\phi_{n,1}&=0,&
+ a_N\phi_{n,N}+a_{N+1}\phi_{n,N+1}&=0.
+ \end{aligned}
+\end{equation}
+两端对应的二阶行列式均为零，因为每端的两个向量都在同一个一维子空间内。换言之，
+\begin{equation}\label{m:3.185.eq}
+ \begin{aligned}
+ \phi_{m,0}\phi_{n,1}-\phi_{n,0}\phi_{m,1}&=0,\\
+ \phi_{m,N}\phi_{n,N+1}-\phi_{n,N}\phi_{m,N+1}&=0.
+ \end{aligned}
+\end{equation}
+因此
+\begin{equation}\label{m:3.186.eq}
+ (\lambda_m-\lambda_n)\sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}=0.
+\end{equation}
+由于 $\lambda_m\ne\lambda_n$，有
+\begin{equation}\label{m:3.187.eq}
+ \sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}=0.
+\end{equation}
+这表示特征函数关于权函数 $r_k$ 正交。对于实的非零特征函数，其加权平方范数
+\begin{equation}\label{m:3.188.eq}
+ \sum_{k=1}^N r_k\phi_{n,k}^{\,2}
+\end{equation}
+严格大于零，可将正交的实特征函数归一化，使
+\begin{equation}\label{m:3.189.eq}
+ \sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}=\delta_{m,n}.
+\end{equation}
+这里 $\delta_{m,n}$ 在 $m=n$ 时为 $1$，否则为 $0$。换言之，向量 $(\sqrt{r_k}\,\phi_{n,k})_{k=1}^N$ 构成通常内积下的标准正交组。
+
+\paragraph{结论 2}
+在上述实系数及正权条件下，特征值为实数。设 $\lambda_m,\phi_{m,k}$ 是一组特征值和特征函数，星号表示复共轭。由实系数条件可得
+\begin{equation}\label{m:3.190.eq}
+ \Delta(p_{k-1}\Delta\phi_{m,k-1})+(q_k+\lambda_m r_k)\phi_{m,k}=0,
+\end{equation}
+\begin{equation}\label{m:3.191.eq}
+ \Delta(p_{k-1}\Delta\phi^*_{m,k-1})+(q_k+\lambda_m^*r_k)\phi^*_{m,k}=0.
+\end{equation}
+分别乘以 $\phi^*_{m,k}$ 与 $\phi_{m,k}$，相减并求和。由于两者满足同一实边界条件，边界项抵消，故
+\begin{equation}\label{m:3.192.eq}
+ (\lambda_m-\lambda_m^*)\sum_{k=1}^N r_k|\phi_{m,k}|^2=0.
+\end{equation}
+求和严格为正，因而
+\begin{equation}\label{m:3.193.eq}
+ \lambda_m-\lambda_m^*=0.
+\end{equation}
+特征值为实数，特征函数也可以选成实的，因为其实部和虚部均满足同一个实系数边值问题，且至少有一个非零。
+
+\paragraph{结论 3}
+关于正权 $r_k$ 正交的非零实函数 $\phi_{m,k}$ 和 $\phi_{n,k}$，在 $1\le k\le N$ 上线性无关。设
+\begin{equation}\label{m:3.194.eq}
+ c_1\phi_{m,k}+c_2\phi_{n,k}=0.
+\end{equation}
+两边乘以 $r_k\phi_{m,k}$ 后求和得
+\begin{equation}\label{m:3.195.eq}
+ c_1\sum_{k=1}^N r_k\phi_{m,k}^{\,2}+
+ c_2\sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}=0.
+\end{equation}
+若特征函数满足 \eqref{m:3.189.eq}，则上式为
+\begin{equation}\label{m:3.196.eq}
+ c_1\cdot 1+c_2\delta_{m,n}=0.
+\end{equation}
+当 $m\ne n$ 时必有 $c_1=0$，再由 \eqref{m:3.194.eq} 得到 $c_2=0$。同样的论证适用于任意有限个相互正交的非零函数。
+
+若不同的标号对应同一特征值，就出现\emph{简并}。因 \eqref{m:3.186.eq} 中 $\lambda_m-\lambda_n=0$，独立的特征函数可能不正交，但可在该特征空间中进行正交化。设 $\phi_{n_1,k}$ 与 $\phi_{n_2,k}$ 是同一特征值的两个线性无关的实特征函数。先将第一个归一化，
+\begin{equation}\label{m:3.197.eq}
+ \sum_{k=1}^N r_k\phi_{n_1,k}^{\,2}=1.
+\end{equation}
+再令
+\begin{equation}\label{m:3.198.eq}
+ \widetilde\phi_k=\alpha\phi_{n_1,k}+\beta\phi_{n_2,k}
+\end{equation}
+并要求
+\begin{equation}\label{m:3.199.eq}
+ \sum_{k=1}^N r_k\widetilde\phi_k^{\,2}=1,
+\end{equation}
+\begin{equation}\label{m:3.200.eq}
+ \sum_{k=1}^N r_k\phi_{n_1,k}\widetilde\phi_k=0.
+\end{equation}
+具体地，从 $\phi_{n_2,k}$ 中减去它在 $\phi_{n_1,k}$ 上的加权正交投影，再将所得非零函数归一化。$\widetilde\phi_k$ 和 $\phi_{n_1,k}$ 仍对应同一个特征值。对更高维的特征空间可以重复这一过程。
+
+当 $a_0a_{N+1}\ne0$ 时，将边界值代入 \eqref{m:3.177.eq}，所得内点问题可写成 $Lu=\lambda Ru$，其中 $u=(y_1,\dots,y_N)^\mathsf T$，$R=\operatorname{diag}(r_1,\dots,r_N)$，$L$ 是实对称三对角矩阵。边界条件只修改首尾的对角项，内点间相邻的非对角项为 $-p_k$。因此 $R^{-1/2}LR^{-1/2}$ 是实对称矩阵，按重数共有 $N$ 个实特征值。其标准正交特征向量经 $R^{-1/2}$ 变换后给出 $N$ 个按权 $r_k$ 标准正交的特征函数。
+
+这些特征函数在内点上完备。给定 $f_1,\ldots,f_N$，边界值可由 \eqref{m:3.178.eq} 补出，且内点值有唯一展开
+\begin{equation}\label{m:3.201.eq}
+ f_k=\sum_{n=1}^N c_n\phi_{n,k},\qquad k=1,2,\ldots,N.
+\end{equation}
+将两边乘以 $r_k\phi_{m,k}$ 后求和，再用归一化条件 \eqref{m:3.189.eq} 得到
+\begin{equation}\label{m:3.202.eq}
+ \sum_{k=1}^N r_k\phi_{m,k}f_k
+ =\sum_{n=1}^N c_n\sum_{k=1}^N r_k\phi_{m,k}\phi_{n,k}
+ =\sum_{n=1}^N c_n\delta_{m,n}=c_m.
+\end{equation}
+
+\subsection{例 A}
+
+考虑 Sturm--Liouville 系统
+\begin{equation}\label{m:3.203.eq}
+ \Delta^2y_{k-1}+\lambda y_k=0,
+\end{equation}
+\begin{equation}\label{m:3.204.eq}
+ y_0=0,\qquad y_{N+1}=0.
+\end{equation}
+这里 $p_{k-1}=1,\ q_k=0,\ r_k=1$，且 $a_0=a_{N+1}=1$、$a_1=a_N=0$。令
+\begin{equation}\label{m:3.205.eq}
+ 2-\lambda=2\cos\theta,
+\end{equation}
+则 \eqref{m:3.203.eq} 化为
+\begin{equation}\label{m:3.206.eq}
+ y_{k+1}-2\cos\theta\,y_k+y_{k-1}=0.
+\end{equation}
+取 $0<\theta<\pi$，通解为
+\begin{equation}\label{m:3.207.eq}
+ y_k=c_1\cos(k\theta)+c_2\sin(k\theta).
+\end{equation}
+由 $y_0=0$ 得 $c_1=0$。非零解满足 $c_2\ne0$，由 $y_{N+1}=0$ 得
+\begin{equation}\label{m:3.208.eq}
+ \sin((N+1)\theta)=0.
+\end{equation}
+故
+\begin{equation}\label{m:3.209.eq}
+ \theta=\frac{n\pi}{N+1},\qquad n=1,2,\ldots,N.
+\end{equation}
+由 \eqref{m:3.205.eq} 得到 $N$ 个互异的特征值
+\begin{equation}\label{m:3.210.eq}
+ \lambda_n=2\left[1-\cos\left(\frac{n\pi}{N+1}\right)\right]
+ =4\sin^2\left(\frac{n\pi}{2(N+1)}\right).
+\end{equation}
+相应的特征函数是
+\begin{equation}\label{m:3.211.eq}
+ \phi_{n,k}=\sin\left(\frac{kn\pi}{N+1}\right),\qquad n=1,2,\ldots,N.
+\end{equation}
+内点问题只有 $N$ 个特征值（按重数计），因此这些特征值已穷尽全谱。
+
+\subsection{例 B}
+
+给定定义在 $1\le k\le N$ 上的函数 $f_k$，求它关于 \eqref{m:3.211.eq} 中特征函数的展开系数。由 \eqref{m:3.201.eq}，
+\begin{equation}\label{m:3.212.eq}
+ f_k=\sum_{m=1}^N c_m\sin\left(\frac{m\pi k}{N+1}\right).
+\end{equation}
+由于这些特征函数正交而尚未归一化，
+\begin{equation}\label{m:3.213.eq}
+ c_m=\frac{\displaystyle\sum_{k=1}^N f_k\sin\left(\frac{m\pi k}{N+1}\right)}
+ {\displaystyle\sum_{k=1}^N\sin^2\left(\frac{m\pi k}{N+1}\right)}.
+\end{equation}
+由 $\sin^2 t=(1-\cos(2t))/2$ 及单位根的几何求和式可得
+\begin{equation}\label{m:3.214.eq}
+ \sum_{k=1}^N\sin^2\left(\frac{m\pi k}{N+1}\right)=\frac{N+1}{2}.
+\end{equation}
+于是
+\begin{equation}\label{m:3.215.eq}
+ c_m=\frac{2}{N+1}\sum_{k=1}^N f_k\sin\left(\frac{m\pi k}{N+1}\right).
+\end{equation}
+
+\subsection{例 C}
+
+取 $1\le r\le N$，求在第 $r$ 个内点取值为 $1$、其余各点取值为 $0$ 的函数的展开。记
+\begin{equation}\label{m:3.216.eq}
+ f_k=\delta_{k,r}.
+\end{equation}
+由 \eqref{m:3.215.eq} 可得
+\begin{equation}\label{m:3.217.eq}
+ c_m=\frac{2}{N+1}\sum_{k=1}^N\delta_{k,r}\sin\left(\frac{m\pi k}{N+1}\right)
+ =\frac{2}{N+1}\sin\left(\frac{m\pi r}{N+1}\right).
+\end{equation}
+所以该函数的特征函数展开为
+\begin{equation}\label{m:3.218.eq}
+ f_k=\frac{2}{N+1}\sum_{m=1}^N
+ \sin\left(\frac{m\pi r}{N+1}\right)\sin\left(\frac{m\pi k}{N+1}\right).
+\end{equation}
+% ===== END chapters/03-sturm-liouville.tex =====
+
 
 \subsection*{第 3 章习题}
 \addcontentsline{toc}{subsection}{第 3 章习题}
