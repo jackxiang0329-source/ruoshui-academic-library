@@ -37,4 +37,4 @@ TEXINPUTS=".:../../templates/elegantbook//:${TEXINPUTS:-}:" \
 
 ## 另著《数学分析与自然科学问题》（2011）
 
-新增独立附册：[§2.7 全部 10 道课后习题与详解](natural-sciences-2011/README.md)，含 [TeX 源码](natural-sciences-2011/solutions.tex)、[独立 ElegantBook 主文件](natural-sciences-2011/main.tex) 与 [质检记录](natural-sciences-2011/quality-check.md)。这本书不是原《Mathematical Analysis》第一、二卷，不纳入现有 759 道习题及其 95 个题组、CSV 质检台账。原书第 5 题已标出量纲错误。
+独立附册：[2011 年原著 §2.7 的 10 道正式课后习题解答及 218 道编者原创拓展（合计 228 道）](natural-sciences-2011/README.md)，含 [原题 TeX 解答](natural-sciences-2011/solutions.tex)、[A–L 原创专题](natural-sciences-2011/README.md)、[独立 ElegantBook 主文件](natural-sciences-2011/main.tex)、[原创 218 道逐题进度台账](natural-sciences-2011/qa/extension-ledger.csv) 与 [质检记录](natural-sciences-2011/quality-check.md)。这本书不是原《Mathematical Analysis》第一、二卷，不纳入现有 759 道习题及其 95 个题组、CSV 质检台账。原书第 5 题已标出量纲错误。
