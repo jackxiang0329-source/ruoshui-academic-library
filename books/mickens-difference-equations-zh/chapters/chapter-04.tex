@@ -1,0 +1,2139 @@
+% 第 04 章，历史源码顺序合并。
+
+% ===== BEGIN chapters/04-constant-coefficients.tex =====
+\chapter{常系数线性差分方程}
+
+\section{引言}
+
+本章讨论 $n$ 阶常系数线性差分方程
+\begin{equation}\label{m:4.1.eq}
+ y_{k+n}+a_1y_{k+n-1}+a_2y_{k+n-2}+\cdots+a_ny_k=R_k,
+\end{equation}
+其中 $a_1,\ldots,a_n$ 是常数，$a_n\ne0$，$R_k$ 是 $k$ 的已知函数。若 $R_k=0$，得到齐次方程
+\begin{equation}\label{m:4.2.eq}
+ y_{k+n}+a_1y_{k+n-1}+a_2y_{k+n-2}+\cdots+a_ny_k=0.
+\end{equation}
+否则 \eqref{m:4.1.eq} 为非齐次方程。
+
+由第 3 章可知，齐次方程 \eqref{m:4.2.eq} 有由 $n$ 个线性无关的解 $y_k^{(i)}$（$i=1,\ldots,n$）构成的基本解组，其通解为
+\begin{equation}\label{m:4.3.eq}
+ y_k^{(H)}=c_1 y_k^{(1)}+c_2 y_k^{(2)}+\cdots+c_n y_k^{(n)},
+\end{equation}
+其中 $c_1,\ldots,c_n$ 是任意常数。非齐次方程的通解为该齐次通解与任一特解 $y_k^{(P)}$ 之和
+\begin{equation}\label{m:4.4.eq}
+ y_k=y_k^{(H)}+y_k^{(P)}.
+\end{equation}
+本章介绍求解 \eqref{m:4.2.eq} 和 \eqref{m:4.1.eq} 的方法。
+
+\section{齐次方程}
+
+使用移位算子 $E$，可将 \eqref{m:4.2.eq} 写成
+\begin{equation}\label{m:4.5.eq}
+ f(E)y_k=0,
+\end{equation}
+其中
+\begin{equation}\label{m:4.6.eq}
+ f(E)=E^n+a_1E^{n-1}+a_2E^{n-2}+\cdots+a_{n-1}E+a_n.
+\end{equation}
+
+\paragraph{定义}
+与 \eqref{m:4.2.eq}（或 \eqref{m:4.5.eq}）关联的\emph{特征方程}为
+\begin{equation}\label{m:4.7.eq}
+ f(r)=r^n+a_1r^{n-1}+a_2r^{n-2}+\cdots+a_{n-1}r+a_n=0.
+\end{equation}
+$n$ 次多项式 $f(r)$ 有 $n$ 个根（按重数计），记为 $r_1,\ldots,r_n$。于是特征方程也可写为
+\begin{equation}\label{m:4.8.eq}
+ f(r)=\prod_{i=1}^n(r-r_i)=(r-r_1)(r-r_2)\cdots(r-r_n)=0.
+\end{equation}
+
+\begin{theorem}{}{characteristic-root}
+若 $r_i$ 是特征方程 \eqref{m:4.7.eq} 的任一根，则
+\begin{equation}\label{m:4.9.eq}
+ y_k=r_i^k
+\end{equation}
+是齐次方程 \eqref{m:4.2.eq} 的一个解。
+\end{theorem}
+
+\begin{proof}
+将 \eqref{m:4.9.eq} 代入 \eqref{m:4.2.eq} 的左端，得到
+\begin{equation}\label{m:4.10.eq}
+ \begin{aligned}
+ r_i^{k+n}+a_1r_i^{k+n-1}+\cdots+a_{n-1}r_i^{k+1}+a_nr_i^k
+ &=r_i^k(r_i^n+a_1r_i^{n-1}+\cdots+a_n)\\
+ &=r_i^kf(r_i)=0.
+ \end{aligned}
+\end{equation}
+因此 $r_i^k$ 确为一个解。
+\end{proof}
+
+\begin{theorem}{}{distinct-characteristic-roots}
+若特征方程的 $n$ 个根互异，则一个基本解组为
+\begin{equation}\label{m:4.11.eq}
+ y_k^{(i)}=r_i^k,\qquad i=1,2,\ldots,n.
+\end{equation}
+\end{theorem}
+
+直接可知，在互异根情形下，齐次方程 \eqref{m:4.2.eq} 的通解为
+\begin{equation}\label{m:4.12.eq}
+ y_k=c_1y_k^{(1)}+c_2y_k^{(2)}+\cdots+c_ny_k^{(n)},
+\end{equation}
+其中 $c_i$ 为任意常数。
+
+\begin{proof}[定理 4.2 的证明]
+由定理 4.1，$y_k^{(i)}=r_i^k$ 都是解。将这些解作为列，构成 Casoratian 行列式
+\begin{equation}\label{m:4.13.eq}
+ \begin{aligned}
+ C(k)&=
+ \begin{vmatrix}
+  r_1^k&r_2^k&\cdots&r_n^k\\
+  r_1^{k+1}&r_2^{k+1}&\cdots&r_n^{k+1}\\
+  \vdots&\vdots&\ddots&\vdots\\
+  r_1^{k+n-1}&r_2^{k+n-1}&\cdots&r_n^{k+n-1}
+ \end{vmatrix}\\
+ &=
+ \left(\prod_{i=1}^n r_i\right)^k
+ \begin{vmatrix}
+  1&1&\cdots&1\\
+  r_1&r_2&\cdots&r_n\\
+  \vdots&\vdots&\ddots&\vdots\\
+  r_1^{n-1}&r_2^{n-1}&\cdots&r_n^{n-1}
+ \end{vmatrix}\\
+ &=
+ \left(\prod_{i=1}^n r_i\right)^k\prod_{1\le m<\ell\le n}(r_\ell-r_m).
+ \end{aligned}
+\end{equation}
+最后一步使用了 Vandermonde 行列式公式。$a_n\ne0$ 保证根均非零，互异性保证每个差 $r_\ell-r_m$ 均非零，因此 $C(k)\ne0$。这些解线性无关，故构成基本解组。
+\end{proof}
+
+再考虑有重根的情形。设互异的根 $r_1,r_2,\ldots,r_\ell$ 的重数依次为 $m_1,m_2,\ldots,m_\ell$，满足
+\begin{equation}\label{m:4.14.eq}
+ m_1+m_2+\cdots+m_\ell=n.
+\end{equation}
+则差分方程和特征方程分别为
+\begin{subequations}\label{m:4.15.eq}
+\begin{align}
+ (E-r_1)^{m_1}(E-r_2)^{m_2}\cdots(E-r_\ell)^{m_\ell}y_k&=0,\label{m:4.15a.eq}\\
+ (r-r_1)^{m_1}(r-r_2)^{m_2}\cdots(r-r_\ell)^{m_\ell}&=0.\label{m:4.15b.eq}
+\end{align}
+\end{subequations}
+只需先分别研究
+\begin{equation}\label{m:4.16.eq}
+ (E-r_i)^{m_i}y_k=0,\qquad i=1,2,\ldots,\ell.
+\end{equation}
+由于这些算子都是 $E$ 的多项式，彼此可交换，\eqref{m:4.16.eq} 的解也是 \eqref{m:4.15a.eq} 的解。
+
+首先，对 $r\ne0$，
+\begin{equation}\label{m:4.17.eq}
+ (E-r)y_k=y_{k+1}-ry_k
+ =r^{k+1}\left(\frac{y_{k+1}}{r^{k+1}}-\frac{y_k}{r^k}\right)
+ =r^{k+1}\Delta\left(\frac{y_k}{r^k}\right).
+\end{equation}
+再作用一次，
+\begin{equation}\label{m:4.18.eq}
+ (E-r)^2y_k=r^{k+2}\Delta\left[
+ \frac{1}{r^{k+1}}r^{k+1}\Delta\left(\frac{y_k}{r^k}\right)\right]
+ =r^{k+2}\Delta^2\left(\frac{y_k}{r^k}\right).
+\end{equation}
+由同样的计算及归纳，对任意正整数 $m$ 都有
+\begin{equation}\label{m:4.19.eq}
+ (E-r)^my_k=r^{k+m}\Delta^m\left(\frac{y_k}{r^k}\right).
+\end{equation}
+其次，方程
+\begin{equation}\label{m:4.20.eq}
+ \Delta^my_k=0
+\end{equation}
+的通解是次数至多为 $m-1$ 的多项式
+\begin{equation}\label{m:4.21.eq}
+ y_k=A_1+A_2 k+\cdots+A_m k^{m-1}.
+\end{equation}
+每做一次差分，非恒定多项式的次数降一。上式给出了 $m$ 个独立的多项式解，与递推式的 $m$ 个初值相对应。因此 \eqref{m:4.16.eq} 的通解为
+\begin{equation}\label{m:4.22.eq}
+ y_k^{(i)}=r_i^k(A_1+A_2 k+\cdots+A_{m_i}k^{m_i-1}).
+\end{equation}
+在包含至少 $m_i$ 个不同整数的指标区间上，$1,k,\ldots,k^{m_i-1}$ 线性无关，因为一个次数至多为 $m_i-1$ 的非零多项式至多有 $m_i-1$ 个零点。乘以处处非零的 $r_i^k$ 后仍线性无关。
+
+不同根对应的解组合在一起仍线性无关。若其线性组合为零，固定 $i$ 并作用算子 $\prod_{j\ne i}(E-r_j)^{m_j}$，则只留下第 $i$ 组的项。在第 $i$ 组的空间中，$(E-r_i)^{m_i}=0$，而对 $j\ne i$，$E-r_j=(r_i-r_j)I+(E-r_i)$ 可逆，因为它是非零常数乘单位算子加幂零算子。故留下的第 $i$ 组线性组合也必为零。对各组依次应用这一论证，得到 $n$ 个线性无关的解。因此 \eqref{m:4.15a.eq} 的通解为
+\begin{equation}\label{m:4.23.eq}
+ y_k=y_k^{(1)}+y_k^{(2)}+\cdots+y_k^{(\ell)},
+\end{equation}
+每一项均由 \eqref{m:4.22.eq} 给出，并独立选取其常数。
+
+\begin{theorem}{}{repeated-characteristic-roots}
+设
+\begin{equation}\label{m:4.24.eq}
+ y_{k+n}+a_1y_{k+n-1}+\cdots+a_{n-1}y_{k+1}+a_n y_k=0
+\end{equation}
+为 $n$ 阶常系数线性差分方程，且 $a_n\ne0$。设特征方程
+\begin{equation}\label{m:4.25.eq}
+ r^n+a_1r^{n-1}+\cdots+a_{n-1}r+a_n=0
+\end{equation}
+的互异根为 $r_1,\ldots,r_\ell$，重数分别为 $m_1,\ldots,m_\ell$，即
+\begin{equation}\label{m:4.26.eq}
+ m_1+m_2+\cdots+m_\ell=n.
+\end{equation}
+则 \eqref{m:4.24.eq} 的通解为
+\begin{equation}\label{m:4.27.eq}
+ y_k=\sum_{i=1}^{\ell}r_i^k
+ \bigl(A_1^{(i)}+A_2^{(i)}k+\cdots+A_{m_i}^{(i)}k^{m_i-1}\bigr),
+\end{equation}
+其中所有 $A_j^{(i)}$ 均为任意常数。
+\end{theorem}
+
+\subsection{例 A}
+
+将方程
+\begin{equation}\label{m:4.28.eq}
+ y_{k+2}-7y_{k+1}+6y_k=0
+\end{equation}
+写为
+\begin{equation}\label{m:4.29.eq}
+ (E^2-7E+6)y_k=(E-6)(E-1)y_k=0.
+\end{equation}
+特征方程
+\begin{equation}\label{m:4.30.eq}
+ f(r)=r^2-7r+6=(r-6)(r-1)=0
+\end{equation}
+有两根 $r_1=6,r_2=1$。两个基本解为
+\begin{equation}\label{m:4.31.eq}
+ y_k^{(1)}=6^k,\qquad y_k^{(2)}=1.
+\end{equation}
+所以通解为
+\begin{equation}\label{m:4.32.eq}
+ y_k=c_1 6^k+c_2,
+\end{equation}
+其中 $c_1,c_2$ 为任意常数。
+
+\subsection{例 B}
+
+二阶方程
+\begin{subequations}\label{m:4.33.eq}
+\begin{equation}\label{m:4.33a.eq}
+ y_{k+2}-y_k=0
+\end{equation}
+的特征方程为
+\begin{equation}\label{m:4.33b.eq}
+ r^2-1=(r-1)(r+1)=0.
+\end{equation}
+\end{subequations}
+两根为 $r_1=1,r_2=-1$，基本解为
+\begin{equation}\label{m:4.34.eq}
+ y_k^{(1)}=1,\qquad y_k^{(2)}=(-1)^k.
+\end{equation}
+故通解为
+\begin{equation}\label{m:4.35.eq}
+ y_k=c_1+c_2(-1)^k,
+\end{equation}
+其中 $c_1,c_2$ 为任意常数。
+
+\subsection{例 C}
+
+方程
+\begin{equation}\label{m:4.36.eq}
+ y_{k+2}-6y_{k+1}+9y_k=0
+\end{equation}
+的特征方程为
+\begin{equation}\label{m:4.37.eq}
+ r^2-6r+9=(r-3)^2=0.
+\end{equation}
+它有二重根 $r_1=r_2=3$，相应的两个基本解为
+\begin{equation}\label{m:4.38.eq}
+ y_k^{(1)}=3^k,\qquad y_k^{(2)}=k3^k.
+\end{equation}
+故通解为
+\begin{equation}\label{m:4.39.eq}
+ y_k=(c_1+c_2k)3^k,
+\end{equation}
+其中 $c_1,c_2$ 为任意常数。
+
+\subsection{例 D}
+
+Fibonacci 差分方程为
+\begin{equation}\label{m:4.40.eq}
+ y_{k+2}=y_{k+1}+y_k.
+\end{equation}
+Fibonacci 数列是满足 $y_0=0,y_1=1$ 的解。特征方程
+\begin{equation}\label{m:4.41.eq}
+ r^2-r-1=0
+\end{equation}
+有两根
+\begin{equation}\label{m:4.42.eq}
+ r_1=\frac{1+\sqrt{5}}{2},\qquad r_2=\frac{1-\sqrt{5}}{2}.
+\end{equation}
+于是 \eqref{m:4.40.eq} 的通解为
+\begin{equation}\label{m:4.43.eq}
+ y_k=c_1\left(\frac{1+\sqrt{5}}2\right)^k
+ +c_2\left(\frac{1-\sqrt{5}}2\right)^k.
+\end{equation}
+把初值代入，得
+\begin{equation}\label{m:4.44.eq}
+ \begin{aligned}
+ y_0&=c_1+c_2=0,\\
+ y_1&=c_1\frac{1+\sqrt{5}}2+c_2\frac{1-\sqrt{5}}2=1.
+ \end{aligned}
+\end{equation}
+解得 $c_1=-c_2=1/\sqrt{5}$，故 Fibonacci 数列的通项为
+\begin{equation}\label{m:4.45.eq}
+ y_k=\frac1{\sqrt{5}}\left[
+ \left(\frac{1+\sqrt{5}}2\right)^k-\left(\frac{1-\sqrt{5}}2\right)^k\right].
+\end{equation}
+其前几项为 $0,1,1,2,3,5,8,13,21,34,\ldots$。
+
+\subsection{例 E}
+
+三阶差分方程
+\begin{equation}\label{m:4.46.eq}
+ y_{k+3}+y_{k+2}-8y_{k+1}-12y_k=0
+\end{equation}
+的特征方程可分解为
+\begin{equation}\label{m:4.47.eq}
+ r^3+r^2-8r-12=(r-3)(r+2)^2=0.
+\end{equation}
+其根为 $r_1=3,r_2=r_3=-2$，对应的基本解组为
+\begin{equation}\label{m:4.48.eq}
+ y_k^{(1)}=3^k,\qquad y_k^{(2)}=(-2)^k,\qquad y_k^{(3)}=k(-2)^k.
+\end{equation}
+故通解为
+\begin{equation}\label{m:4.49.eq}
+ y_k=c_1 3^k+(c_2+c_3k)(-2)^k,
+\end{equation}
+其中 $c_1,c_2,c_3$ 为任意常数。
+
+\subsection{例 F}
+
+方程
+\begin{equation}\label{m:4.50.eq}
+ y_{k+3}+y_{k+2}-y_{k+1}-y_k=0
+\end{equation}
+的特征方程为
+\begin{equation}\label{m:4.51.eq}
+ r^3+r^2-r-1=(r-1)(r+1)^2=0.
+\end{equation}
+根为 $r_1=1,r_2=r_3=-1$。基本解为
+\begin{equation}\label{m:4.52.eq}
+ y_k^{(1)}=1,\qquad y_k^{(2)}=(-1)^k,\qquad y_k^{(3)}=k(-1)^k.
+\end{equation}
+通解为
+\begin{equation}\label{m:4.53.eq}
+ y_k=c_1+(c_2+c_3k)(-1)^k.
+\end{equation}
+
+\subsection{例 G}
+
+方程
+\begin{equation}\label{m:4.54.eq}
+ \Delta^my_k=0
+\end{equation}
+用移位算子 $E$ 可写为
+\begin{equation}\label{m:4.55.eq}
+ (E-1)^my_k=0.
+\end{equation}
+特征方程 $(r-1)^m=0$ 只有根 $1$，重数为 $m$，即
+\begin{equation}\label{m:4.56.eq}
+ r_1=r_2=\cdots=r_m=1.
+\end{equation}
+故 \eqref{m:4.54.eq} 的通解为
+\begin{equation}\label{m:4.57.eq}
+ y_k=c_1+c_2k+\cdots+c_m k^{m-1},
+\end{equation}
+其中 $m$ 个常数可任意选取。
+
+\subsection{例 H}
+
+考虑二阶差分方程
+\begin{equation}\label{m:4.58.eq}
+ y_{k+2}-2y_{k+1}+2y_k=0.
+\end{equation}
+特征方程
+\begin{equation}\label{m:4.59.eq}
+ r^2-2r+2=0
+\end{equation}
+有两个共轭复根
+\begin{equation}\label{m:4.60.eq}
+ r_1=1+\mathrm i,\qquad r_2=1-\mathrm i,
+\end{equation}
+其中 $\mathrm i^2=-1$。它们可写成指数形式
+\begin{equation}\label{m:4.61.eq}
+ r_1=\sqrt{2}\,e^{\mathrm i\pi/4}=r_2^*.
+\end{equation}
+相应的共轭复基本解满足
+\begin{equation}\label{m:4.62.eq}
+ y_k^{(1)}=2^{k/2}e^{\mathrm i\pi k/4}=(y_k^{(2)})^*.
+\end{equation}
+利用
+\begin{equation}\label{m:4.63.eq}
+ e^{\pm\mathrm i\theta}=\cos\theta\pm\mathrm i\sin\theta
+\end{equation}
+取适当的线性组合，得到实基本解组
+\begin{equation}\label{m:4.64.eq}
+ y_k^{(1)}=2^{k/2}\cos\left(\frac{\pi k}{4}\right),\qquad
+ y_k^{(2)}=2^{k/2}\sin\left(\frac{\pi k}{4}\right).
+\end{equation}
+故 \eqref{m:4.58.eq} 的通解为
+\begin{equation}\label{m:4.65.eq}
+ y_k=c_1 2^{k/2}\cos\left(\frac{\pi k}{4}\right)
+ +c_2 2^{k/2}\sin\left(\frac{\pi k}{4}\right).
+\end{equation}
+
+一般地，实系数方程的特征方程中，非实根都成共轭对出现。对一对单根 $r_1,r_2$，基本解可以写为
+\begin{equation}\label{m:4.66.eq}
+ y_k^{(1)}=r_1^k=(y_k^{(2)})^*,
+\end{equation}
+也可用实形式
+\begin{equation}\label{m:4.67.eq}
+ y_k^{(1)}=R^k\cos(k\theta),\qquad y_k^{(2)}=R^k\sin(k\theta),
+\end{equation}
+其中
+\begin{equation}\label{m:4.68.eq}
+ r_1=r_2^*=a+\mathrm ib=Re^{\mathrm i\theta},\qquad
+ R=\sqrt{a^2+b^2},\quad \theta=\arg(a+\mathrm ib).
+\end{equation}
+若这对共轭根的重数均为 $m$，对应的 $2m$ 个基本解为
+\begin{equation}\label{m:4.69.eq}
+ y_k^{(j)}=k^{j-1}r_1^k=(y_k^{(m+j)})^*,
+ \qquad j=1,2,\ldots,m.
+\end{equation}
+等价的实形式为
+\begin{equation}\label{m:4.70.eq}
+ \begin{aligned}
+ y_k^{(j)}&=k^{j-1}R^k\cos(k\theta),\\
+ y_k^{(m+j)}&=k^{j-1}R^k\sin(k\theta),\qquad j=1,2,\ldots,m.
+ \end{aligned}
+\end{equation}
+
+\subsection{例 I}
+
+方程
+\begin{equation}\label{m:4.71.eq}
+ y_{k+4}-y_k=0
+\end{equation}
+的特征方程为
+\begin{equation}\label{m:4.72.eq}
+ r^4-1=(r^2+1)(r^2-1)=(r+\mathrm i)(r-\mathrm i)(r+1)(r-1)=0.
+\end{equation}
+其根为 $-\mathrm i,+\mathrm i,-1,+1$。由于 $e^{\pm\mathrm i\pi/2}=\pm\mathrm i$，基本解为
+\begin{equation}\label{m:4.73.eq}
+ \begin{aligned}
+ y_k^{(1)}&=e^{-\mathrm i\pi k/2}, & y_k^{(2)}&=e^{\mathrm i\pi k/2},\\
+ y_k^{(3)}&=(-1)^k, & y_k^{(4)}&=1.
+ \end{aligned}
+\end{equation}
+前两个解也可替换成实基本解
+\begin{equation}\label{m:4.74.eq}
+ y_k^{(1)}=\cos\left(\frac{\pi k}{2}\right),\qquad
+ y_k^{(2)}=\sin\left(\frac{\pi k}{2}\right).
+\end{equation}
+因此 \eqref{m:4.71.eq} 的通解为
+\begin{equation}\label{m:4.75.eq}
+ y_k=c_1\cos\left(\frac{\pi k}{2}\right)+c_2\sin\left(\frac{\pi k}{2}\right)
+ +c_3(-1)^k+c_4,
+\end{equation}
+其中 $c_1,\ldots,c_4$ 为任意常数。
+
+\subsection{例 J}
+
+考虑四阶方程
+\begin{equation}\label{m:4.76.eq}
+ y_{k+4}+y_k=0.
+\end{equation}
+特征方程为
+\begin{equation}\label{m:4.77.eq}
+ r^4+1=(r^2+\mathrm i)(r^2-\mathrm i)=0.
+\end{equation}
+由第一个因子得到
+\begin{equation}\label{m:4.78.eq}
+ r_1=e^{-\mathrm i\pi/4},\qquad r_2=e^{3\mathrm i\pi/4},
+\end{equation}
+由第二个因子得到
+\begin{equation}\label{m:4.79.eq}
+ r_3=e^{\mathrm i\pi/4},\qquad r_4=e^{-3\mathrm i\pi/4}.
+\end{equation}
+由于 $r_1=r_3^*$、$r_2=r_4^*$，可选取实基本解\footnote{原书式 (4.78) 与 (4.79) 有重复根和指数符号错误。此处各根分别满足 $r^2=-\mathrm i$ 与 $r^2=\mathrm i$。}
+\begin{equation}\label{m:4.80.eq}
+ \begin{aligned}
+ y_k^{(1)}&=\cos(\pi k/4), & y_k^{(2)}&=\sin(\pi k/4),\\
+ y_k^{(3)}&=\cos(3\pi k/4), & y_k^{(4)}&=\sin(3\pi k/4).
+ \end{aligned}
+\end{equation}
+故 \eqref{m:4.76.eq} 的通解为
+\begin{equation}\label{m:4.81.eq}
+ \begin{aligned}
+ y_k={}&c_1\cos(\pi k/4)+c_2\sin(\pi k/4)\\
+ &+c_3\cos(3\pi k/4)+c_4\sin(3\pi k/4),
+ \end{aligned}
+\end{equation}
+其中 $c_1,\ldots,c_4$ 为任意常数。
+
+\subsection{例 K}
+
+设 $\phi$ 为实常数，考虑
+\begin{equation}\label{m:4.82.eq}
+ y_{k+1}-2\cos\phi\,y_k+y_{k-1}=0,\qquad \sin\phi\ne0.
+\end{equation}
+此处的条件保证以下两个根互异。\footnote{原书写作 $\cos\phi\ne0$，所需的互异根条件是 $\sin\phi\ne0$。当 $\sin\phi=0$ 时，应对根 $r=\cos\phi$ 使用重根公式。}
+特征方程
+\begin{equation}\label{m:4.83.eq}
+ r^2-2\cos\phi\,r+1=0
+\end{equation}
+的两根为
+\begin{equation}\label{m:4.84.eq}
+ r_\pm=\cos\phi\pm\mathrm i\sin\phi=e^{\pm\mathrm i\phi}.
+\end{equation}
+于是基本解可取为
+\begin{equation}\label{m:4.85.eq}
+ y_k^{(1)}=\cos(\phi k),\qquad y_k^{(2)}=\sin(\phi k).
+\end{equation}
+通解为
+\begin{equation}\label{m:4.86.eq}
+ y_k=c_1\cos(\phi k)+c_2\sin(\phi k),
+\end{equation}
+其中 $c_1,c_2$ 为任意常数。
+
+\subsection{例 L}
+
+设某九阶差分方程的特征根为
+\begin{equation}\label{m:4.87.eq}
+ \begin{aligned}
+ r_1=r_2=r_3&=6,\qquad r_4=-1,\qquad r_5=\tfrac12,\\
+ r_6=r_7=r_8^*=r_9^*&=-\tfrac12+\tfrac{\sqrt3}{2}\mathrm i.
+ \end{aligned}
+\end{equation}
+它的一个基本解组为
+\begin{equation}\label{m:4.88.eq}
+ \begin{aligned}
+ y_k^{(1)}&=6^k,& y_k^{(2)}&=k6^k,& y_k^{(3)}&=k^2 6^k,\\
+ y_k^{(4)}&=(-1)^k,& y_k^{(5)}&=2^{-k},\\
+ y_k^{(6)}&=\cos(2\pi k/3),& y_k^{(7)}&=k\cos(2\pi k/3),\\
+ y_k^{(8)}&=\sin(2\pi k/3),& y_k^{(9)}&=k\sin(2\pi k/3).
+ \end{aligned}
+\end{equation}
+最后两行使用了
+\begin{equation}\label{m:4.89.eq}
+ -\frac12\pm\frac{\sqrt3}{2}\mathrm i
+ =\cos\theta\pm\mathrm i\sin\theta=e^{\pm\mathrm i\theta},
+ \qquad \theta=\frac{2\pi}{3}.
+\end{equation}
+因此此九阶差分方程的通解为
+\begin{equation}\label{m:4.90.eq}
+ \begin{aligned}
+ y_k={}&(c_1+c_2 k+c_3 k^2)6^k+c_4(-1)^k+c_5 2^{-k}\\
+ &+(c_6+c_7 k)\cos(2\pi k/3)+(c_8+c_9 k)\sin(2\pi k/3),
+ \end{aligned}
+\end{equation}
+其中 $c_1,\ldots,c_9$ 为任意常数。
+% ===== END chapters/04-constant-coefficients.tex =====
+
+% ===== BEGIN chapters/04-construction.tex =====
+\section{构造具有指定解的差分方程}
+
+给定 $n$ 个线性无关的序列 $y_k^{(1)},\ldots,y_k^{(n)}$，可以构造行列式方程
+\begin{equation}\label{m:4.91.eq}
+ \begin{vmatrix}
+ y_k&y_k^{(1)}&y_k^{(2)}&\cdots&y_k^{(n)}\\
+ y_{k+1}&y_{k+1}^{(1)}&y_{k+1}^{(2)}&\cdots&y_{k+1}^{(n)}\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ y_{k+n}&y_{k+n}^{(1)}&y_{k+n}^{(2)}&\cdots&y_{k+n}^{(n)}
+ \end{vmatrix}=0.
+\end{equation}
+沿第一列展开就得到一个线性齐次差分关系。将任意一个 $y_k^{(i)}$ 代入，行列式有两列相同，故它是该关系的解。在这些序列的 Casoratian 行列式 $C(k)$ 处处非零的区间上，$y_{k+n}$ 的系数非零，可以逐步向前递推，此时给定的 $n$ 个解构成基本解组。若要求同一区间上也可反向递推，还需要相应的 $C(k+1)$ 非零。\footnote{一般序列的线性无关性本身不能保证逐点的 Casoratian 行列式非零。这里将构造线性关系和构造通常意义下的 $n$ 阶递推区分开。}
+
+\subsection{例 A}
+
+构造一个以
+\begin{equation}\label{m:4.92.eq}
+ y_k=e^{-hk},\qquad h\text{ 为常数}
+\end{equation}
+为解的一阶差分方程。所需的行列式为
+\begin{equation}\label{m:4.93.eq}
+ \begin{vmatrix}y_k&e^{-hk}\\y_{k+1}&e^{-h(k+1)}\end{vmatrix}
+ =e^{-hk}\begin{vmatrix}y_k&1\\y_{k+1}&e^{-h}\end{vmatrix}=0.
+\end{equation}
+由此得到
+\begin{equation}\label{m:4.94.eq}
+ y_{k+1}-e^{-h}y_k=0.
+\end{equation}
+直接递推可得通解
+\begin{equation}\label{m:4.95.eq}
+ y_k=ce^{-hk},
+\end{equation}
+其中 $c$ 为任意常数。
+
+\subsection{例 B}
+
+对于两个线性无关的函数
+\begin{equation}\label{m:4.96.eq}
+ y_k^{(1)}=1,\qquad y_k^{(2)}=3^k,
+\end{equation}
+利用
+\begin{equation}\label{m:4.97.eq}
+ \begin{vmatrix}y_k&1&3^k\\y_{k+1}&1&3^{k+1}\\y_{k+2}&1&3^{k+2}\end{vmatrix}
+ =3^k\begin{vmatrix}y_k&1&1\\y_{k+1}&1&3\\y_{k+2}&1&9\end{vmatrix}=0
+\end{equation}
+可得二阶方程
+\begin{equation}\label{m:4.98.eq}
+ y_{k+2}-4y_{k+1}+3y_k=0.
+\end{equation}
+
+\subsection{例 C}
+
+设 $\phi$ 为实常数且 $\sin\phi\ne0$。下列两个函数线性无关
+\begin{equation}\label{m:4.99.eq}
+ y_k^{(1)}=e^{\mathrm i\phi k},\qquad y_k^{(2)}=e^{-\mathrm i\phi k}.
+\end{equation}
+将它们代入构造式，复指数中的公共因子相消，得到
+\begin{equation}\label{m:4.100.eq}
+ \begin{vmatrix}
+ y_k&1&1\\
+ y_{k+1}&e^{\mathrm i\phi}&e^{-\mathrm i\phi}\\
+ y_{k+2}&e^{2\mathrm i\phi}&e^{-2\mathrm i\phi}
+ \end{vmatrix}
+ =-2\mathrm i\sin\phi\,\bigl[y_{k+2}-2\cos\phi\,y_{k+1}+y_k\bigr].
+\end{equation}
+令该行列式为零，得所需的方程
+\begin{equation}\label{m:4.101.eq}
+ y_{k+2}-2\cos\phi\,y_{k+1}+y_k=0.
+\end{equation}
+
+\subsection{例 D}
+
+若给定
+\begin{equation}\label{m:4.102.eq}
+ y_k^{(1)}=k,\qquad y_k^{(2)}=e^{-hk},
+\end{equation}
+则用下列行列式构造二阶方程
+\begin{equation}\label{m:4.103.eq}
+ \begin{vmatrix}
+ y_k&k&e^{-hk}\\
+ y_{k+1}&k+1&e^{-h(k+1)}\\
+ y_{k+2}&k+2&e^{-h(k+2)}
+ \end{vmatrix}=0.
+\end{equation}
+展开并化简得
+\begin{equation}\label{m:4.104.eq}
+ \begin{aligned}
+ &[k(1-e^{-h})+1]y_{k+2}-[k(1-e^{-2h})+2]y_{k+1}\\
+ &\qquad+e^{-h}[k(1-e^{-h})+2-e^{-h}]y_k=0.
+ \end{aligned}
+\end{equation}
+例如当 $h\ge0$ 且 $k\ge0$ 时，首项系数处处非零。对其他参数，构成基本解组的区间须避开该系数为零的点。
+
+\subsection{例 E}
+
+对基本解组
+\begin{equation}\label{m:4.105.eq}
+ y_k^{(1)}=k!,\qquad y_k^{(2)}=1,
+\end{equation}
+有
+\begin{equation}\label{m:4.106.eq}
+ \begin{vmatrix}
+ y_k&k!&1\\
+ y_{k+1}&(k+1)!&1\\
+ y_{k+2}&(k+2)!&1
+ \end{vmatrix}
+ =k!\begin{vmatrix}
+ y_k&1&1\\
+ y_{k+1}&k+1&1\\
+ y_{k+2}&(k+2)(k+1)&1
+ \end{vmatrix}=0.
+\end{equation}
+因此
+\begin{equation}\label{m:4.107.eq}
+ ky_{k+2}-(k^2+3k+1)y_{k+1}+(k+1)^2y_k=0.
+\end{equation}
+在 $k\ge1$ 时为通常的二阶递推式，在 $k=0$ 只给出约束 $y_1=y_0$。
+
+\section{线性差分方程与微分方程的关系}
+
+考虑 $n$ 阶常系数线性齐次微分方程
+\begin{equation}\label{m:4.108.eq}
+ D^n y(x)+a_1D^{n-1}y(x)+\cdots+a_n y(x)=0,
+\end{equation}
+其中 $D=\mathrm d/\mathrm dx$，$a_i$ 为常数且 $a_n\ne0$。用同一组系数构成差分方程
+\begin{equation}\label{m:4.109.eq}
+ y_{k+n}+a_1y_{k+n-1}+\cdots+a_n y_k=0.
+\end{equation}
+下面的定理给出两个方程的解之间的关系。
+
+\begin{theorem}{}{differential-difference}
+设重复根 $r_1,\ldots,r_\ell$ 的重数为 $n_1,\ldots,n_\ell$，记 $M=\sum_{i=1}^{\ell}n_i$，并把剩余的单根记作 $r_{M+1},\ldots,r_n$。微分方程 \eqref{m:4.108.eq} 的通解为
+\begin{equation}\label{m:4.110.eq}
+ y(x)=\sum_{i=1}^{\ell}e^{r_i x}\sum_{j=0}^{n_i-1}c_{i,j+1}x^j
+ +\sum_{j=M+1}^{n}c_j e^{r_j x},
+\end{equation}
+其中所有常数可任意选取。这些根来自特征方程
+\begin{equation}\label{m:4.111.eq}
+ r^n+a_1r^{n-1}+\cdots+a_n=0.
+\end{equation}
+对应的差分方程 \eqref{m:4.109.eq} 的通解由
+\begin{equation}\label{m:4.112.eq}
+ y_k=D^k y(x)\big|_{x=0},\qquad k\ge0
+\end{equation}
+给出，也可写为
+\begin{equation}\label{m:4.113.eq}
+ y_k=\sum_{i=1}^{\ell}r_i^k\left(c_{i,1}+\sum_{m=1}^{n_i-1}\gamma_{i,m}k^m\right)
+ +\sum_{j=M+1}^{n} c_j r_j^k.
+\end{equation}
+各 $\gamma_{i,m}$ 可独立任取。
+\end{theorem}
+
+\begin{proof}
+对 \eqref{m:4.108.eq} 两边求 $k$ 阶导数，然后在 $x=0$ 处取值，即得到 \eqref{m:4.109.eq} 与 \eqref{m:4.112.eq}。反过来，任给 $n$ 个初项 $y_0,\ldots,y_{n-1}$，可将它们作为微分方程的前 $n$ 个导数初值，因此这个对应给出全部差分方程解。
+
+具体地，记 $(k)_j=k(k-1)\cdots(k-j+1)$，且 $(k)_0=1$。由乘积求导法则，$D^k(x^je^{rx})|_{x=0}=(k)_j r^{k-j}$，其中 $j>k$ 时结果为零。由于 $a_n\ne0$，各根 $r$ 都非零。把下降阶乘换成普通幂即得到 \eqref{m:4.113.eq}。变换为三角形且对角元素非零，故相应系数仍可独立任取。
+\end{proof}
+
+选 $x=0$ 只为便于取值。取任何固定的 $x_0$ 并改用该处的导数初值，同样给出差分方程的全部解。
+
+\subsection{例 A}
+
+二阶微分方程
+\begin{equation}\label{m:4.114.eq}
+ \frac{\mathrm d^2y}{\mathrm dx^2}-3\frac{\mathrm dy}{\mathrm dx}+2y=0
+\end{equation}
+的通解为
+\begin{equation}\label{m:4.115.eq}
+ y(x)=c_1e^x+c_2e^{2x}.
+\end{equation}
+对应的差分方程是
+\begin{equation}\label{m:4.116.eq}
+ y_{k+2}-3y_{k+1}+2y_k=0.
+\end{equation}
+特征方程 $r^2-3r+2=0$ 的两根为 $1,2$，所以通解为
+\begin{equation}\label{m:4.117.eq}
+ y_k=A+B2^k.
+\end{equation}
+也可由 \eqref{m:4.115.eq} 计算
+\begin{equation}\label{m:4.118.eq}
+ D^ky(x)=\frac{\mathrm d^k}{\mathrm dx^k}(c_1e^x+c_2e^{2x})
+ =c_1e^x+c_2 2^k e^{2x}.
+\end{equation}
+取 $x=0$，得
+\begin{equation}\label{m:4.119.eq}
+ y_k=c_1+c_2 2^k,
+\end{equation}
+与 \eqref{m:4.117.eq} 一致。
+
+\subsection{例 B}
+
+微分方程
+\begin{equation}\label{m:4.120.eq}
+ \frac{\mathrm d^2 y}{\mathrm dx^2}-2\frac{\mathrm dy}{\mathrm dx}+y=0
+\end{equation}
+的通解为
+\begin{equation}\label{m:4.121.eq}
+ y(x)=(c_1+c_2x)e^x.
+\end{equation}
+相应的差分方程为
+\begin{equation}\label{m:4.122.eq}
+ y_{k+2}-2y_{k+1}+y_k=0.
+\end{equation}
+根据 Leibniz 乘积求导法则，
+\begin{equation}\label{m:4.123.eq}
+ D^k y(x)=c_1e^x+c_2(xe^x+ke^x).
+\end{equation}
+从而通解为
+\begin{equation}\label{m:4.124.eq}
+ y_k=D^k y(0)=c_1+c_2 k.
+\end{equation}
+% ===== END chapters/04-construction.tex =====
+
+% ===== BEGIN chapters/04-undetermined.tex =====
+\section{非齐次方程：待定系数法}
+
+考虑 $n$ 阶常系数线性非齐次差分方程
+\begin{equation}\label{m:4.125.eq}
+ y_{k+n}+a_1y_{k+n-1}+\cdots+a_ny_k=R_k,\qquad a_n\ne0.
+\end{equation}
+本节假定 $R_k$ 是下列形式的项的线性组合
+\begin{equation}\label{m:4.126.eq}
+ a^k,\qquad e^{bk},\qquad \sin(ck),\qquad \cos(ck),\qquad k^\ell,
+\end{equation}
+其中 $a,b,c$ 为常数，$\ell$ 为非负整数，也允许这些形式的乘积，例如
+\begin{equation}\label{m:4.127.eq}
+ a^k\sin(ck),\qquad k^\ell e^{bk},\qquad a^k k^\ell\cos(ck).
+\end{equation}
+借助复指数，这些项都可视为形如 $k^\ell a^k$（$a$ 可为复数）的项或它们的线性组合。下面讨论指数项时取 $a\ne0$。
+
+\paragraph{定义}
+若 $R_k$ 及其各次移位 $E^m R_k$（$m=1,2,\ldots$）都是某组函数的线性组合，则称该函数组为 $R_k$ 的一个\emph{函数族}。只含有限个成员时称为\emph{有限函数族}。
+
+例如，
+\begin{equation}\label{m:4.128.eq}
+ E^m a^k=a^m a^k
+\end{equation}
+表明 $a^k$ 的函数族可取 $[a^k]$。对于幂函数，
+\begin{equation}\label{m:4.129.eq}
+ E^m k^\ell=(k+m)^\ell,
+\end{equation}
+故可取 $[1,k,\ldots,k^\ell]$。由三角和角公式，$\sin(ck)$ 或 $\cos(ck)$ 的函数族可取 $[\cos(ck),\sin(ck)]$。两个项相乘时，两族成员的乘积张成该乘积各次移位所落入的空间。比如 $k^\ell a^k$ 的有限函数族为 $[a^k,ka^k,\ldots,k^\ell a^k]$，而 $k^\ell\cos(ck)$ 可取从 $\cos(ck)$ 到 $k^\ell\cos(ck)$、以及从 $\sin(ck)$ 到 $k^\ell\sin(ck)$ 的两组成员。若遇到恒零或线性相关成员，只需保留一组基。
+
+\paragraph{定义}
+若移位算子 $E$ 的某个非零多项式 $g(E)$ 满足
+\begin{equation}\label{m:4.130.eq}
+ g(E)R_k=0,
+\end{equation}
+则称 $g(E)$ 为 $R_k$ 的一个\emph{零化算子}。例如，对 $k^\ell a^k$ 可用 $(E-a)^{\ell+1}$，见 \eqref{m:4.19.eq}。
+
+若 $g(E)$ 是 \eqref{m:4.125.eq} 右端的零化算子，则将其作用于等式两边，得到
+\begin{subequations}\label{m:4.131.eq}
+\begin{align}
+ g(E)f(E)y_k&=0,\label{m:4.131a.eq}\\
+ f(E)&=E^n+a_1 E^{n-1}+\cdots+a_n.\label{m:4.131b.eq}
+\end{align}
+\end{subequations}
+因此原非齐次方程的解包含在这个高阶齐次方程的通解中。
+
+设 $f(r)=0$ 有 $n$ 个根（按重数计）$r_1,\ldots,r_n$。令
+\begin{equation}\label{m:4.132.eq}
+ y_k^{(H)}=c_1y_k^{(1)}+c_2y_k^{(2)}+\cdots+c_ny_k^{(n)},
+\end{equation}
+其中 $y_k^{(1)},\ldots,y_k^{(n)}$ 是如下方程的基本解组
+\begin{equation}\label{m:4.133.eq}
+ f(E)y_k=0.
+\end{equation}
+若 $g(s)=0$ 的根为 $s_1,\ldots,s_t$（按重数计），则 \eqref{m:4.131a.eq} 的特征根包括这两组根，其通解在 $y_k^{(H)}$ 以外还有 $t$ 项
+\begin{equation}\label{m:4.134.eq}
+ D_1v_k^{(1)}+D_2v_k^{(2)}+\cdots+D_tv_k^{(t)}.
+\end{equation}
+任取一组补出这些维数的基函数，就可把特解设为
+\begin{equation}\label{m:4.135.eq}
+ y_k^{(P)}=D_1v_k^{(1)}+D_2v_k^{(2)}+\cdots+D_tv_k^{(t)}.
+\end{equation}
+代回原方程，比较相同函数的系数即可确定 $D_1,\ldots,D_t$。
+
+\paragraph{情形 I：两组根互不重合}
+此时 \eqref{m:4.135.eq} 也是如下方程的通解
+\begin{equation}\label{m:4.136.eq}
+ g(E)y_k=0.
+\end{equation}
+用右端各项的有限函数族即可写出试探解。若选用恰好零化这些项的算子，则这些函数在去掉线性相关成员后就构成 \eqref{m:4.136.eq} 的基本解组。
+
+\paragraph{情形 II：两组根有重合}
+同一个根在乘积 $g(r)f(r)$ 中的重数等于两处重数之和。写出 \eqref{m:4.131a.eq} 的基本解，再去掉已属齐次解组的项，剩下的就是特解的试探基。
+
+具体而言，先将右端按不同的指数底数分组，把同一底数的项合成 $P(k)a^k$。若 $\deg P=\ell$，且 $a$ 在 $f(r)$ 中的重数为 $s$（不为根时 $s=0$），便对这一组取 $k^s a^k$ 乘一个次数至多为 $\ell$ 的待定多项式。实系数问题中，共轭复根的两组可以合并成相应的正弦、余弦形式。将各组试探式相加，代回方程并比较系数。\footnote{原书概述写作将整个函数族乘同一次幂。右端含多个底数而各底数重数不同时，应逐个底数处理。}
+
+\subsection{例 A}
+
+方程
+\begin{equation}\label{m:4.137.eq}
+ y_{k+2}-5y_{k+1}+6y_k=2+4k
+\end{equation}
+的特征方程为
+\begin{equation}\label{m:4.138.eq}
+ r^2-5r+6=(r-3)(r-2)=0.
+\end{equation}
+相应的齐次通解为
+\begin{equation}\label{m:4.139.eq}
+ y_k^{(H)}=c_1 3^k+c_2 2^k.
+\end{equation}
+右端的合并函数族为 $[1,k]$，其中底数 $1$ 不与任何特征根重合，因此设
+\begin{equation}\label{m:4.140.eq}
+ y_k^{(P)}=A+Bk.
+\end{equation}
+代入得到
+\begin{equation}\label{m:4.141.eq}
+ A+B(k+2)-5[A+B(k+1)]+6(A+Bk)=2+4k.
+\end{equation}
+比较常数项与 $k$ 的系数，有
+\begin{equation}\label{m:4.142.eq}
+ 2A-3B=2,\qquad 2B=4.
+\end{equation}
+故
+\begin{equation}\label{m:4.143.eq}
+ A=4,\qquad B=2.
+\end{equation}
+一个特解是
+\begin{equation}\label{m:4.144.eq}
+ y_k^{(P)}=4+2k,
+\end{equation}
+从而通解为
+\begin{equation}\label{m:4.145.eq}
+ y_k=c_1 3^k+c_2 2^k+4+2k.
+\end{equation}
+
+\subsection{例 B}
+
+考虑
+\begin{equation}\label{m:4.146.eq}
+ y_{k+2}-6y_{k+1}+8y_k=2+3k^2-5\cdot3^k.
+\end{equation}
+特征方程为
+\begin{equation}\label{m:4.147.eq}
+ r^2-6r+8=(r-2)(r-4)=0,
+\end{equation}
+因而
+\begin{equation}\label{m:4.148.eq}
+ y_k^{(H)}=c_1 2^k+c_2 4^k.
+\end{equation}
+右端各项的函数族为
+\begin{equation}\label{m:4.149.eq}
+ 2\longmapsto[1],\qquad k^2\longmapsto[1,k,k^2],\qquad
+ 3^k\longmapsto[3^k].
+\end{equation}
+合并后为 $[1,k,k^2,3^k]$，底数 $1$ 和 $3$ 都不是特征根，故取
+\begin{equation}\label{m:4.150.eq}
+ y_k^{(P)}=A+Bk+Ck^2+D3^k.
+\end{equation}
+代回原方程，整理得
+\begin{equation}\label{m:4.151.eq}
+ \begin{aligned}
+ &(3A-4B-2C)+(3B-8C)k+3Ck^2-D3^k\\
+ &\qquad=2+3k^2-5\cdot3^k.
+ \end{aligned}
+\end{equation}
+比较系数，解
+\begin{equation}\label{m:4.152.eq}
+ 3A-4B-2C=2,\quad 3B-8C=0,\quad 3C=3,\quad D=5,
+\end{equation}
+得到
+\begin{equation}\label{m:4.153.eq}
+ A=\frac{44}{9},\qquad B=\frac83,\qquad C=1,\qquad D=5.
+\end{equation}
+因此特解和通解分别为
+\begin{equation}\label{m:4.154.eq}
+ y_k^{(P)}=\frac{44}{9}+\frac83 k+k^2+5\cdot3^k,
+\end{equation}
+\begin{equation}\label{m:4.155.eq}
+ y_k=c_1 2^k+c_2 4^k+\frac{44}{9}+\frac83 k+k^2+5\cdot3^k.
+\end{equation}
+
+\subsection{例 C}
+
+方程
+\begin{equation}\label{m:4.156.eq}
+ y_{k+2}-4y_{k+1}+3y_k=k4^k
+\end{equation}
+的齐次通解为
+\begin{equation}\label{m:4.157.eq}
+ y_k^{(H)}=c_1+c_2 3^k.
+\end{equation}
+右端的函数族 $[4^k,k4^k]$ 所对应的底数 $4$ 不与特征根重合，因此设
+\begin{equation}\label{m:4.158.eq}
+ y_k^{(P)}=(A+Bk)4^k.
+\end{equation}
+代入得到
+\begin{equation}\label{m:4.159.eq}
+ (3A+16B)4^k+3Bk4^k=k4^k,
+\end{equation}
+故
+\begin{equation}\label{m:4.160.eq}
+ 3A+16B=0,\qquad 3B=1.
+\end{equation}
+解得
+\begin{equation}\label{m:4.161.eq}
+ A=-\frac{16}{9},\qquad B=\frac13.
+\end{equation}
+特解为
+\begin{equation}\label{m:4.162.eq}
+ y_k^{(P)}=-\frac{16}{9}4^k+\frac13 k4^k,
+\end{equation}
+所以通解为
+\begin{equation}\label{m:4.163.eq}
+ y_k=c_1+c_2 3^k-\frac{16-3k}{9}\,4^k.
+\end{equation}
+
+\subsection{例 D}
+
+二阶方程
+\begin{equation}\label{m:4.164.eq}
+ y_{k+2}-3y_{k+1}+2y_k=2\sin(3k)
+\end{equation}
+的齐次通解为
+\begin{equation}\label{m:4.165.eq}
+ y_k^{(H)}=c_1+c_2 2^k.
+\end{equation}
+右端的函数族为 $[\sin(3k),\cos(3k)]$，对应的共轭底数 $e^{\pm3\mathrm i}$ 都不是特征根。设
+\begin{equation}\label{m:4.166.eq}
+ y_k^{(P)}=A\sin(3k)+B\cos(3k).
+\end{equation}
+根据和角公式
+\begin{equation}\label{m:4.167.eq}
+ \begin{aligned}
+ \sin(\theta_1+\theta_2)&=\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2,\\
+ \cos(\theta_1+\theta_2)&=\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2,
+ \end{aligned}
+\end{equation}
+记 $p=\cos 6-3\cos 3+2$、$q=\sin 6-3\sin 3$。将试探式代入得到
+\begin{equation}\label{m:4.168.eq}
+ (pA-qB)\sin(3k)+(qA+pB)\cos(3k)=2\sin(3k).
+\end{equation}
+比较系数，有
+\begin{equation}\label{m:4.169.eq}
+ pA-qB=2,\qquad qA+pB=0.
+\end{equation}
+以弧度计算三角函数，
+\begin{equation}\label{m:4.170.eq}
+ \begin{aligned}
+ \cos 3&\approx-0.989992,&\sin 3&\approx0.141120,\\
+ \cos 6&\approx0.960170,&\sin 6&\approx-0.279415.
+ \end{aligned}
+\end{equation}
+因此\footnote{原书式 (4.169) 第二式的正弦项符号与式 (4.168) 不一致，式 (4.170) 的近似值也有误。这里用精确表达式求解，再计算近似值。}
+\begin{equation}\label{m:4.171.eq}
+ A=\frac{2p}{p^2+q^2}\approx0.332589,\qquad
+ B=-\frac{2q}{p^2+q^2}\approx0.039415.
+\end{equation}
+由此得到特解
+\begin{equation}\label{m:4.172.eq}
+ y_k^{(P)}=\frac{2}{p^2+q^2}[p\sin(3k)-q\cos(3k)]
+\end{equation}
+及通解
+\begin{equation}\label{m:4.173.eq}
+ y_k=c_1+c_2 2^k+\frac{2}{p^2+q^2}[p\sin(3k)-q\cos(3k)].
+\end{equation}
+
+\subsection{例 E}
+
+考虑三阶方程
+\begin{equation}\label{m:4.174.eq}
+ y_{k+3}-7y_{k+2}+16y_{k+1}-12y_k=k2^k.
+\end{equation}
+特征方程为
+\begin{equation}\label{m:4.175.eq}
+ r^3-7r^2+16r-12=(r-2)^2(r-3)=0,
+\end{equation}
+相应的齐次通解是
+\begin{equation}\label{m:4.176.eq}
+ y_k^{(H)}=(c_1+c_2k)2^k+c_3 3^k.
+\end{equation}
+右端的函数族为 $[2^k,k2^k]$。其底数 $2$ 是二重根，故把该组的每个成员乘以 $k^2$，得到 $[k^2 2^k,k^3 2^k]$。设
+\begin{equation}\label{m:4.177.eq}
+ y_k^{(P)}=(Ak^2+Bk^3)2^k.
+\end{equation}
+代入 \eqref{m:4.174.eq} 得
+\begin{equation}\label{m:4.178.eq}
+ (-8A+24B)2^k-24Bk2^k=k2^k.
+\end{equation}
+比较系数，有
+\begin{equation}\label{m:4.179.eq}
+ 8A-24B=0,\qquad -24B=1.
+\end{equation}
+于是
+\begin{equation}\label{m:4.180.eq}
+ A=-\frac18,\qquad B=-\frac1{24}.
+\end{equation}
+一个特解为
+\begin{equation}\label{m:4.181.eq}
+ y_k^{(P)}=-\frac{(3+k)k^2 2^k}{24},
+\end{equation}
+所以通解为
+\begin{equation}\label{m:4.182.eq}
+ y_k=(c_1+c_2 k)2^k+c_3 3^k-\frac{(3+k)k^2 2^k}{24}.
+\end{equation}
+% ===== END chapters/04-undetermined.tex =====
+
+% ===== BEGIN chapters/04-operator-methods.tex =====
+\section{非齐次方程：算子法}
+
+算子法是求常系数线性非齐次差分方程特解的另一种方法。将方程写成
+\begin{equation}\label{m:4.183.eq}
+ f(E)y_k=R_k,
+\end{equation}
+把一个特解记为
+\begin{equation}\label{m:4.184.eq}
+ y_k^{(P)}=f(E)^{-1}R_k.
+\end{equation}
+这里的逆算子记号表示选取一个原像，即 $f(E)y_k^{(P)}=R_k$。不同的选取可以相差一个齐次解。以下先说明移位算子对指数序列的作用。
+
+\begin{theorem}{}{operator-exponential}
+设 $f(E)$ 为 $E$ 的多项式，则
+\begin{equation}\label{m:4.185.eq}
+ f(E)a^k=f(a)a^k.
+\end{equation}
+\end{theorem}
+\begin{proof}
+以首项系数为 $1$ 的多项式
+\begin{equation}\label{m:4.186.eq}
+ f(E)=E^n+a_1E^{n-1}+\cdots+a_n
+\end{equation}
+为例，有
+\begin{equation}\label{m:4.187.eq}
+ \begin{aligned}
+ f(E)a^k&=a^{k+n}+a_1a^{k+n-1}+\cdots+a_n a^k\\
+ &=a^k(a^n+a_1a^{n-1}+\cdots+a_n)=a^kf(a).
+ \end{aligned}
+\end{equation}
+一般多项式的计算相同。
+\end{proof}
+
+\begin{theorem}{}{operator-exponential-factor}
+设 $F_k$ 为 $k$ 的函数，$f(E)$ 为 $E$ 的多项式，则
+\begin{equation}\label{m:4.188.eq}
+ f(E)(a^kF_k)=a^kf(aE)F_k.
+\end{equation}
+\end{theorem}
+\begin{proof}
+沿用 \eqref{m:4.186.eq} 的写法，逐项移位得
+\begin{equation}\label{m:4.189.eq}
+ \begin{aligned}
+ f(E)(a^kF_k)
+ &=a^{k+n}F_{k+n}+a_1a^{k+n-1}F_{k+n-1}+\cdots+a_na^k F_k\\
+ &=a^k[(aE)^n+a_1(aE)^{n-1}+\cdots+a_n]F_k
+ =a^kf(aE)F_k.
+ \end{aligned}
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{operator-exponential-forward-difference}
+设 $F_k$ 为 $k$ 的函数。对正整数 $m$，有
+\begin{equation}\label{m:4.190.eq}
+ (E-a)^m(a^kF_k)=a^{k+m}(E-1)^mF_k=a^{k+m}\Delta^mF_k.
+\end{equation}
+\end{theorem}
+\begin{proof}
+在定理 4.6 中取 $f(E)=(E-a)^m$ 即得。
+\end{proof}
+
+以下记 $k^{(j)}=k(k-1)\cdots(k-j+1)$，且 $k^{(0)}=1$。运用该记号时，$a\ne0$。
+
+\begin{theorem}{}{operator-resonant-antidifference}
+对 $m=1,2,\ldots$，可以选取
+\begin{equation}\label{m:4.191.eq}
+ (E-a)^{-m}a^k=\frac{k^{(m)}a^{k-m}}{m!}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+当 $m=1$ 时，可以取
+\begin{equation}\label{m:4.192.eq}
+ (E-a)^{-1}a^k=ka^{k-1}=\frac{k^{(1)}a^{k-1}}{1!},
+\end{equation}
+因为
+\begin{equation}\label{m:4.193.eq}
+ (E-a)(ka^{k-1})=a^k.
+\end{equation}
+设对 $m=p$ 已得到
+\begin{equation}\label{m:4.194.eq}
+ (E-a)^{-p}a^k=\frac{k^{(p)}a^{k-p}}{p!}.
+\end{equation}
+要再取一次原像，可以写成
+\begin{equation}\label{m:4.195.eq}
+ (E-a)^{-(p+1)}a^k=(E-a)^{-1}\left(\frac{k^{(p)}a^{k-p}}{p!}\right).
+\end{equation}
+令右端为
+\begin{equation}\label{m:4.196.eq}
+ a^k V_k=(E-a)^{-1}\left(\frac{k^{(p)}a^{k-p}}{p!}\right).
+\end{equation}
+作用 $E-a$，得到
+\begin{equation}\label{m:4.197.eq}
+ (E-a)(a^k V_k)=\frac{k^{(p)}a^{k-p}}{p!}.
+\end{equation}
+左端等于 $a^{k+1}(V_{k+1}-V_k)$，故
+\begin{equation}\label{m:4.198.eq}
+ a^{k+1}(V_{k+1}-V_k)=\frac{k^{(p)}a^{k-p}}{p!},
+\end{equation}
+即
+\begin{equation}\label{m:4.199.eq}
+ \Delta V_k=\frac{k^{(p)}a^{-p-1}}{p!}.
+\end{equation}
+由 $\Delta k^{(p+1)}=(p+1)k^{(p)}$，可取
+\begin{equation}\label{m:4.200.eq}
+ V_k=\frac{k^{(p+1)}a^{-p-1}}{(p+1)!}.
+\end{equation}
+代回便有
+\begin{equation}\label{m:4.201.eq}
+ (E-a)^{-(p+1)}a^k=a^kV_k=\frac{k^{(p+1)}a^{k-p-1}}{(p+1)!},
+\end{equation}
+完成归纳。\footnote{原书式 (4.200)–(4.201) 的阶乘分母有误，由下降阶乘的差分公式统一为 $(p+1)!$。}
+\end{proof}
+
+\begin{theorem}{}{operator-nonresonant}
+若 $f(a)\ne0$，可以选取
+\begin{equation}\label{m:4.202.eq}
+ f(E)^{-1}a^k=\frac{a^k}{f(a)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+由定理 4.5，
+\begin{equation}\label{m:4.203.eq}
+ f(E)a^k=f(a)a^k.
+\end{equation}
+在 $a^k$ 张成的一维空间内，$f(E)$ 是乘以 $f(a)$ 的可逆映射。在该空间上取逆，有
+\begin{equation}\label{m:4.204.eq}
+ f(E)^{-1}f(E)a^k=f(a)f(E)^{-1}a^k,
+\end{equation}
+即
+\begin{equation}\label{m:4.205.eq}
+ a^k=f(a)f(E)^{-1}a^k.
+\end{equation}
+除以 $f(a)$ 即得结论。
+\end{proof}
+
+\paragraph{定理 4.9$'$}
+若 $a\ne0$，且 $f(E)=(E-a)^m g(E)$、$g(a)\ne0$，则可取
+\begin{equation}\label{m:4.206.eq}
+ f(E)^{-1}a^k=\frac{a^{k-m} k^{(m)}}{g(a)m!}.
+\end{equation}
+将分子中的 $k^{(m)}$ 换成 $k^m$，也得到一个特解。
+
+\emph{证明.} 先令 $g(E)^{-1}$ 在 $a^k$ 的张成空间上取逆，再使用定理 4.8。各因子在正向作用时可交换，故可选
+\begin{equation}\label{m:4.207.eq}
+ \begin{aligned}
+ f(E)^{-1}a^k
+ &=(E-a)^{-m}\left(\frac{a^k}{g(a)}\right)\\
+ &=\frac{a^{k-m}}{g(a)}\,\Delta^{-m}1
+ =\frac{a^{k-m}k^{(m)}}{g(a)m!}.
+ \end{aligned}
+\end{equation}
+由于 $k^m-k^{(m)}$ 的次数小于 $m$，换成普通幂时，改变量被 $(E-a)^m$ 消去。\hfill$\square$
+
+\paragraph{结论 1}
+设 $P_k$ 是次数为 $m$ 的多项式，且 $f(1)\ne0$。令
+\begin{equation}\label{m:4.208.eq}
+ u_k=f(E)^{-1}P_k.
+\end{equation}
+因为
+\begin{equation}\label{m:4.209.eq}
+ \Delta^{m+1}P_k=0,
+\end{equation}
+可将
+\begin{equation}\label{m:4.210.eq}
+ \frac1{f(E)}=\frac1{f(1+\Delta)}
+\end{equation}
+形式展开为
+\begin{equation}\label{m:4.211.eq}
+ \frac1{f(1+\Delta)}=\frac1{f(1)}+b_1\Delta+b_2\Delta^2+\cdots .
+\end{equation}
+在次数至多为 $m$ 的多项式空间上，$\Delta$ 是幂零算子，因此只需要保留至 $\Delta^m$，即
+\begin{equation}\label{m:4.212.eq}
+ u_k=\bigl[f(1)^{-1}+b_1\Delta+\cdots+b_m\Delta^m\bigr]P_k.
+\end{equation}
+
+\paragraph{结论 2}
+设 $P_k$ 是次数为 $m$ 的多项式，$a\ne0$。设
+\begin{equation}\label{m:4.213.eq}
+ w_k=f(E)^{-1}(a^kP_k).
+\end{equation}
+可以选取相容的原像，使
+\begin{equation}\label{m:4.214.eq}
+ f(E)^{-1}(a^kP_k)=a^k f(aE)^{-1}P_k.
+\end{equation}
+事实上，对左端作用 $f(E)$，按定义有
+\begin{equation}\label{m:4.215.eq}
+ f(E)\bigl[f(E)^{-1}(a^kP_k)\bigr]=a^kP_k.
+\end{equation}
+对右端应用定理 4.6，同样有
+\begin{equation}\label{m:4.216.eq}
+ f(E)\bigl[a^k f(aE)^{-1}P_k\bigr]
+ =a^k f(aE)\bigl[f(aE)^{-1}P_k\bigr]=a^kP_k.
+\end{equation}
+若 $f(a)\ne0$，令 $E=1+\Delta$，按结论 1 的方法得到
+\begin{equation}\label{m:4.217.eq}
+ \begin{aligned}
+ w_k&=a^k[f(a+a\Delta)]^{-1}P_k\\
+ &=a^k\bigl[f(a)^{-1}+b_1\Delta+\cdots+b_m\Delta^m\bigr]P_k.
+ \end{aligned}
+\end{equation}
+这里 $b_j$ 来自 $1/f(a+at)$ 按 $t$ 的展开。若 $f(a)=0$，须先分离 $\Delta$ 的幂并取相应次数的反差分。实际计算尤其适合右端由有限个 $k^m a^k$ 型项组成的方程。以下例题说明算法。
+
+\subsection{例 A}
+
+考虑
+\begin{equation}\label{m:4.218.eq}
+ y_{k+2}-y_{k+1}-2y_k=6.
+\end{equation}
+算子形式为 $(E+1)(E-2)y_k=6$，故齐次通解为
+\begin{equation}\label{m:4.219.eq}
+ y_k^{(H)}=c_1(-1)^k+c_2 2^k.
+\end{equation}
+一个特解为
+\begin{equation}\label{m:4.220.eq}
+ y_k^{(P)}=[(E+1)(E-2)]^{-1}6.
+\end{equation}
+按 \eqref{m:4.212.eq} 对常数项计算，
+\begin{equation}\label{m:4.221.eq}
+ y_k^{(P)}=\frac{6}{(1+1)(1-2)}=-3.
+\end{equation}
+所以通解为
+\begin{equation}\label{m:4.222.eq}
+ y_k=c_1(-1)^k+c_2 2^k-3.
+\end{equation}
+
+\subsection{例 B}
+
+方程
+\begin{equation}\label{m:4.223.eq}
+ y_{k+2}-3y_{k+1}+2y_k=(E-1)(E-2)y_k=1
+\end{equation}
+有齐次通解
+\begin{equation}\label{m:4.224.eq}
+ y_k^{(H)}=c_1+c_2 2^k.
+\end{equation}
+$f(r)=(r-1)(r-2)$ 在 $r=1$ 有单根。由定理 4.9$'$，
+\begin{equation}\label{m:4.225.eq}
+ y_k^{(P)}=[(E-1)(E-2)]^{-1}1=\frac{k}{1-2}=-k.
+\end{equation}
+于是
+\begin{equation}\label{m:4.226.eq}
+ y_k=c_1+c_2 2^k-k.
+\end{equation}
+
+\subsection{例 C}
+
+方程
+\begin{equation}\label{m:4.227.eq}
+ y_{k+2}-5y_{k+1}+6y_k=3^k
+\end{equation}
+可写成
+\begin{equation}\label{m:4.228.eq}
+ f(E)y_k=(E-2)(E-3)y_k=3^k.
+\end{equation}
+依次取原像得到
+\begin{equation}\label{m:4.229.eq}
+ y_k^{(P)}=(E-3)^{-1}(E-2)^{-1}3^k.
+\end{equation}
+底数 $3$ 是单根，根据定理 4.9$'$，
+\begin{equation}\label{m:4.230.eq}
+ y_k^{(P)}=\frac{k3^{k-1}}{3-2}=k3^{k-1}.
+\end{equation}
+通解为
+\begin{equation}\label{m:4.231.eq}
+ y_k=c_1 2^k+c_2 3^k+k3^{k-1}.
+\end{equation}
+
+\subsection{例 D}
+
+考虑 $(E-2)^2y_k=2^k$。齐次通解为
+\begin{equation}\label{m:4.232.eq}
+ y_k^{(H)}=(c_1+c_2k)2^k.
+\end{equation}
+由定理 4.9$'$ 取 $m=2$、$g(E)=1$，并在分子中采用普通幂，得
+\begin{equation}\label{m:4.233.eq}
+ y_k^{(P)}=(E-2)^{-2}2^k=\frac{2^{k-2}k^2}{2!}=\frac{k^2 2^k}{8}.
+\end{equation}
+于是
+\begin{equation}\label{m:4.234.eq}
+ y_k=(c_1+c_2k)2^k+\frac{k^2 2^k}{8}.
+\end{equation}
+
+\subsection{例 E}
+
+第三阶方程
+\begin{equation}\label{m:4.235.eq}
+ y_{k+3}-y_{k+2}-4y_{k+1}+4y_k=1+k+2^k
+\end{equation}
+可写成
+\begin{equation}\label{m:4.236.eq}
+ f(E)y_k=(E-1)(E-2)(E+2)y_k=1+k+2^k.
+\end{equation}
+因此
+\begin{equation}\label{m:4.237.eq}
+ y_k^{(H)}=c_1+c_2 2^k+c_3(-2)^k.
+\end{equation}
+分别对 $1+k$ 与 $2^k$ 求特解。利用 $E=1+\Delta$，因 $1+k$ 的二阶差分为零，反差分之前只需保留到 $\Delta$ 项。具体计算为
+\begin{equation}\label{m:4.238.eq}
+ \begin{aligned}
+ f(E)^{-1}(1+k)
+ &=-\tfrac13\Delta^{-1}(1-\Delta)^{-1}
+ (1+\tfrac13\Delta)^{-1}(1+k)\\
+ &=-\tfrac13\Delta^{-1}(1+\tfrac23\Delta)(1+k)
+ =-\tfrac13\Delta^{-1}(\tfrac53+k)\\
+ &=-\tfrac13\bigl[\tfrac53 k+\tfrac12 k(k-1)\bigr]
+ =-\tfrac7{18} k-\tfrac16 k^2.
+ \end{aligned}
+\end{equation}
+因此一次项的系数为 $-7/18$。原书将 $-5/9+1/6$ 误算成了 $-7/9$。对 $2^k$ 应用定理 4.9$'$，有
+\begin{subequations}\label{m:4.239.eq}
+\begin{align}
+ [(E-2)(E-1)(E+2)]^{-1}2^k
+ &=\frac{k2^{k-1}}{(2-1)(2+2)}=\frac{k2^k}{8},\label{m:4.239a.eq}\\
+ y_k^{(P)}&=-\frac7{18} k-\frac{k^2}{6}+\frac{k2^k}{8}.\label{m:4.239b.eq}
+\end{align}
+\end{subequations}
+故通解为
+\begin{equation}\label{m:4.240.eq}
+ y_k=c_1+c_2 2^k+c_3(-2)^k-\frac7{18} k-\frac{k^2}{6}+\frac{k2^k}{8}.
+\end{equation}
+
+\subsection{例 F}
+
+设
+\begin{equation}\label{m:4.241.eq}
+ f(E)y_k=(E-2)(E-3)y_k=(5-k+k^2)4^k.
+\end{equation}
+齐次通解为
+\begin{equation}\label{m:4.242.eq}
+ y_k^{(H)}=c_1 2^k+c_2 3^k.
+\end{equation}
+为确定特解，写成
+\begin{equation}\label{m:4.243.eq}
+ y_k^{(P)}=[(E-2)(E-3)]^{-1}\bigl[(5-k+k^2)4^k\bigr].
+\end{equation}
+利用 \eqref{m:4.214.eq} 得
+\begin{equation}\label{m:4.244.eq}
+ y_k^{(P)}=4^k[(4E-2)(4E-3)]^{-1}(5-k+k^2).
+\end{equation}
+令 $E=1+\Delta$，则 $(4E-2)(4E-3)=2(1+6\Delta+8\Delta^2)$。展开逆算子，因 $\Delta(5-k+k^2)=2k$、$\Delta^2(5-k+k^2)=2$，有
+\begin{equation}\label{m:4.245.eq}
+ \begin{aligned}
+ y_k^{(P)}
+ &=\tfrac12\,4^k(1+6\Delta+8\Delta^2)^{-1}(5-k+k^2)\\
+ &=\tfrac12\,4^k(1-6\Delta+28\Delta^2)(5-k+k^2)\\
+ &=\tfrac12\,4^k[5-k+k^2-6(2k)+28(2)]
+ =\tfrac12\,4^k(61-13k+k^2).
+ \end{aligned}
+\end{equation}
+于是通解为
+\begin{equation}\label{m:4.246.eq}
+ y_k=c_1 2^k+c_2 3^k+\tfrac12\,4^k(61-13k+k^2).
+\end{equation}
+% ===== END chapters/04-operator-methods.tex =====
+
+% ===== BEGIN chapters/04-z-transform.tex =====
+\section{\texorpdfstring{$z$}{z} 变换法}
+
+$z$ 变换把离散变量 $k$ 的函数变为连续变换变量 $z$ 的函数。它可以把常系数线性差分方程变成代数方程，再用熟悉的代数方法求解。
+
+\paragraph{定义}
+设序列 $y_k$ 在 $k<0$ 时取零值。它的单边 \emph{$z$ 变换}定义为
+\begin{equation}\label{m:4.247.eq}
+ Z(y_k)=\sum_{k=0}^{\infty} y_k z^{-k}.
+\end{equation}
+此处 $Z$ 表示变换，$z$ 是变换变量。这个级数可以理解为关于 $z^{-1}$ 的形式幂级数，此时只做代数运算；也可以在收敛域上理解为 $z$ 的复函数。在本节所用的情形中，取常数 $C>0,c>0$ 使
+\begin{equation}\label{m:4.248.eq}
+ |y_k|\le Cc^k.
+\end{equation}
+与几何级数比较可知，级数在
+\begin{equation}\label{m:4.249.eq}
+ |z|>c
+\end{equation}
+时绝对收敛。下面八条定理给出变换的主要性质。熟悉 Laplace 变换的读者可以对照两种变换在常系数问题中的作用。
+
+\begin{theorem}{}{z-linearity}
+对常数 $A,B$ 以及负下标处为零的序列 $y,w$，有
+\begin{equation}\label{m:4.250.eq}
+ Z(Ay_k+Bw_k)=AZ(y_k)+BZ(w_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+在共同收敛域内拆分级数，或者逐项比较形式级数，得到
+\begin{equation}\label{m:4.251.eq}
+ \sum_{k\ge0}(Ay_k+Bw_k)z^{-k}
+ =A\sum_{k\ge0}y_kz^{-k}+B\sum_{k\ge0}w_kz^{-k}.
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{z-forward-shift}
+若整数 $n>0$，则
+\begin{equation}\label{m:4.252.eq}
+ Z(y_{k+n})=z^n Z(y_k)-\sum_{m=0}^{n-1} y_m z^{n-m}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+令 $m=k+n$，则
+\begin{equation}\label{m:4.253.eq}
+ \sum_{k\ge0}y_{k+n}z^{-k}
+ =z^n\sum_{m\ge n}y_m z^{-m}
+ =z^n\left[Z(y_k)-\sum_{m=0}^{n-1}y_mz^{-m}\right].
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{z-backward-shift}
+若整数 $n>0$ 且 $y_k=0$（$k<0$），则
+\begin{equation}\label{m:4.254.eq}
+ Z(y_{k-n})=z^{-n}Z(y_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+先将变换写成
+\begin{equation}\label{m:4.255.eq}
+ Z(y_{k-n})=z^{-n}\sum_{k\ge0}y_{k-n}z^{-(k-n)}.
+\end{equation}
+换标 $j=k-n$ 得
+\begin{equation}\label{m:4.256.eq}
+ Z(y_{k-n})=z^{-n}\sum_{j=-n}^{\infty}y_jz^{-j}.
+\end{equation}
+因负下标处为零，
+\begin{equation}\label{m:4.257.eq}
+ Z(y_{k-n})=z^{-n}\sum_{j=0}^{\infty}y_jz^{-j}=z^{-n}Z(y_k).
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{z-partial-sum}
+序列的部分和的变换为
+\begin{equation}\label{m:4.258.eq}
+ Z\left(\sum_{i=0}^k y_i\right)=\frac{z}{z-1}Z(y_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+令
+\begin{equation}\label{m:4.259.eq}
+ g_k=\sum_{i=0}^k y_i,
+\end{equation}
+则
+\begin{equation}\label{m:4.260.eq}
+ g_{k-1}=\sum_{i=0}^{k-1}y_i
+\end{equation}
+（$g_{-1}=0$），因而
+\begin{equation}\label{m:4.261.eq}
+ y_k=g_k-g_{k-1}.
+\end{equation}
+应用定理 4.12，有
+\begin{equation}\label{m:4.262.eq}
+ Z(y_k)=(1-z^{-1})Z(g_k).
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{z-index-product}
+乘以指标 $k$ 对应于变换后求导：
+\begin{equation}\label{m:4.263.eq}
+ Z(ky_k)=-z\frac{\mathrm d}{\mathrm dz}Z(y_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+在收敛域内部（或按形式级数）逐项求导即得
+\begin{equation}\label{m:4.264.eq}
+ \sum_{k\ge0} ky_kz^{-k}=-z\sum_{k\ge0} y_k\frac{\mathrm d}{\mathrm dz}z^{-k}.
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{z-spatial-scaling}
+记
+\begin{equation}\label{m:4.265.eq}
+ F(z)=Z(y_k).
+\end{equation}
+若 $a\ne0$，则
+\begin{equation}\label{m:4.266.eq}
+ Z(a^ky_k)=F(z/a).
+\end{equation}
+\end{theorem}
+\begin{proof}
+由定义，
+\begin{equation}\label{m:4.267.eq}
+ \sum_{k\ge0} a^ky_k z^{-k}=\sum_{k\ge0} y_k (z/a)^{-k}=F(z/a).
+\end{equation}
+\end{proof}
+
+\begin{theorem}{}{z-initial-value}
+若 $F(z)=Z(y_k)$ 在充分大的 $|z|$ 处收敛，则初值满足
+\begin{equation}\label{m:4.268.eq}
+ y_0=\lim_{z\to\infty}F(z).
+\end{equation}
+\end{theorem}
+\begin{proof}
+以 $z^{-1}$ 为变量，
+\begin{equation}\label{m:4.269.eq}
+ F(z)=y_0+y_1 z^{-1}+y_2 z^{-2}+\cdots.
+\end{equation}
+令 $z^{-1}\to0$，得到常数项 $y_0$。
+\end{proof}
+
+\begin{theorem}{}{z-final-value}
+若差分序列 $y_{k+1}-y_k$ 绝对可和，则 $y_k$ 有极限，并且
+\begin{equation}\label{m:4.270.eq}
+ \lim_{k\to\infty}y_k=\lim_{z\downarrow1}(z-1)F(z).
+\end{equation}
+\end{theorem}
+\begin{proof}
+由差分绝对可和，原序列有界，故 $F(z)$ 在 $|z|>1$ 上可写为
+\begin{equation}\label{m:4.271.eq}
+ F(z)=\lim_{n\to\infty}\sum_{k=0}^n y_k z^{-k}.
+\end{equation}
+对差分也有
+\begin{equation}\label{m:4.272.eq}
+ Z(y_{k+1}-y_k)=\sum_{k=0}^{\infty}(y_{k+1}-y_k)z^{-k}.
+\end{equation}
+由定理 4.11，
+\begin{equation}\label{m:4.273.eq}
+ (z-1)F(z)-zy_0=\sum_{k=0}^{\infty}(y_{k+1}-y_k)z^{-k}.
+\end{equation}
+令实数 $z\downarrow1$。右侧各项由可和序列 $|y_{k+1}-y_k|$ 控制，故可逐项取极限。于是
+\begin{equation}\label{m:4.274.eq}
+ \lim_{z\downarrow1}(z-1)F(z)-y_0
+ =\lim_{n\to\infty}\sum_{k=0}^n(y_{k+1}-y_k)
+ =\lim_{n\to\infty} y_{n+1}-y_0,
+\end{equation}
+即
+\begin{equation}\label{m:4.275.eq}
+ \lim_{z\downarrow1}(z-1)F(z)=\lim_{k\to\infty}y_k.
+\end{equation}
+\end{proof}
+若 $F$ 为有理函数，且除可能在 $z=1$ 处的单极点外，其所有极点均严格位于单位圆内，则部分分式给出常数项与衰减项，差分绝对可和。\footnote{原书仅要求 $(z-1)F(z)$ 在实半轴 $z\ge1$ 上解析。对 $y_k=(-1)^k$，该条件成立，但序列不收敛。上面的条件保证了证明中交换求和与取极限的步骤。}
+
+表 \ref{tab:m-z-pairs} 给出常用变换对。一般而言，$k^m a^k$ 的有限线性组合的变换是有理函数。表中三角函数可通过复指数分解求得。第一行的变换可由几何级数或例 A 求出，分子为 $z$。
+
+\begin{table}[htbp]
+ \centering
+ \caption{常用的 $z$ 变换对。}
+ \label{tab:m-z-pairs}
+ \renewcommand{\arraystretch}{1.55}
+ \begin{tabular}{rcc}
+  \toprule
+  编号 & $y_k$ & $F(z)=Z(y_k)$\\
+  \midrule
+  1 & $1$ & $\dfrac{z}{z-1}$\\
+  2 & $k$ & $\dfrac{z}{(z-1)^2}$\\
+  3 & $k^2$ & $\dfrac{z(z+1)}{(z-1)^3}$\\
+  4 & $a^k$ & $\dfrac{z}{z-a}$\\
+  5 & $ka^k$ & $\dfrac{az}{(z-a)^2}$\\
+  6 & $k^2a^k$ & $\dfrac{az(z+a)}{(z-a)^3}$\\
+  7 & $\sin(ak)$ & $\dfrac{z\sin a}{z^2-2z\cos a+1}$\\
+  8 & $\cos(ak)$ & $\dfrac{z^2-z\cos a}{z^2-2z\cos a+1}$\\
+  9 & $b^k\sin(ak)$ & $\dfrac{bz\sin a}{z^2-2bz\cos a+b^2}$\\
+  10 & $b^k\cos(ak)$ & $\dfrac{z^2-bz\cos a}{z^2-2bz\cos a+b^2}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{定义}
+若 $F(z)$ 是两个多项式的商，则称其为\emph{有理函数}。把分母首项归一化后，非零 $F$ 可写作
+\begin{equation}\label{m:4.276.eq}
+ F(z)=\frac{b_0z^m+b_1z^{m-1}+\cdots+b_m}
+ {z^n+a_1z^{n-1}+\cdots+a_n},\qquad b_0\ne0.
+\end{equation}
+若 $m\le n$，称其为\emph{真式或等次有理函数}；若 $m<n$，则称为\emph{严格真分式}。若分子与分母互素，则称其已约分。已约分时的分母次数称为该有理函数的次数。
+
+\begin{theorem}{}{z-rational-recurrence}
+对非零序列 $y_0,y_1,\ldots$，其 $z$ 变换是分子次数不超过分母次数的有理函数，当且仅当序列满足某个常系数线性齐次递推。将 $F(z)/z$ 约分后，分母的次数等于此类递推可取的最小阶数 $n$，相应的递推为
+\begin{equation}\label{m:4.277.eq}
+ y_{k+n}+a_1y_{k+n-1}+\cdots+a_ny_k=0,\qquad k\ge0.
+\end{equation}
+这里允许分母的常数项为零；相应递推仍从 $k=0$ 起算。零序列可以单独视为阶数零的情形。
+\end{theorem}
+\begin{proof}
+设 $Q(z)$ 为 $F(z)/z$ 约分后的首一分母。由于 $Q(z)F(z)$ 是 $z$ 的倍数，把 $F$ 写为
+\begin{equation}\label{m:4.278.eq}
+ F(z)=\frac{b_0z^n+b_1z^{n-1}+\cdots+b_{n-1}z}
+ {z^n+a_1z^{n-1}+\cdots+a_n}
+ =y_0+y_1 z^{-1}+y_2 z^{-2}+\cdots.
+\end{equation}
+乘以分母多项式，得
+\begin{equation}\label{m:4.279.eq}
+ \sum_{j=0}^{n-1} b_j z^{n-j}
+ =\left(\sum_{i=0}^n a_i z^{n-i}\right)
+  \left(\sum_{k\ge0} y_k z^{-k}\right),\qquad a_0=1.
+\end{equation}
+比较正次幂和非正次幂的系数，有
+\begin{subequations}\label{m:4.280.eq}
+\begin{align}
+ b_j&=\sum_{i=0}^{j} a_i y_{j-i}\quad(0\le j<n),\qquad b_n=0,\label{m:4.280a.eq}\\
+ 0&=\sum_{i=0}^{n} a_i y_{k+n-i}\quad(k\ge0).\label{m:4.280b.eq}
+\end{align}
+\end{subequations}
+反过来，任一从 $k=0$ 起成立的递推都使其递推多项式乘上 $F(z)$ 后只剩正次幂。因此 $F(z)/z$ 的约分分母整除该递推多项式。取此分母就能得到最小阶的递推。\footnote{原书按 $F(z)$ 的分母次数判断，并漏掉式 (4.279) 中常数项的条件。比如 $y_0=1,y_k=0$（$k>0$）有 $F(z)=1$，但从 $k=0$ 起的最小递推是 $y_{k+1}=0$，阶数为 $1$。}
+\end{proof}
+
+将 $z$ 变换用于差分方程时，先逐项变换，再解关于 $F(z)$ 的代数方程，最后求逆变换。可用积分、变换表、关于 $z^{-1}$ 的幂级数或部分分式求逆。有理函数的情形下，部分分式通常最直接。
+
+考虑常系数非齐次方程
+\begin{equation}\label{m:4.281.eq}
+ y_{k+n}+a_1y_{k+n-1}+\cdots+a_n y_k=R_k.
+\end{equation}
+写成
+\begin{equation}\label{m:4.282.eq}
+ \sum_{i=0}^n a_i y_{k+n-i}=R_k,\qquad a_0=1.
+\end{equation}
+由定理 4.11，
+\begin{equation}\label{m:4.283.eq}
+ Z(y_{k+n-i})=z^{n-i}F(z)-\sum_{p=0}^{n-i-1}y_p z^{n-i-p}.
+\end{equation}
+当 $i=n$ 时求和为空。记
+\begin{equation}\label{m:4.284.eq}
+ G(z)=Z(R_k).
+\end{equation}
+逐项变换得到
+\begin{equation}\label{m:4.285.eq}
+ \sum_{i=0}^n a_i\left(z^{n-i}F(z)-\sum_{p=0}^{n-i-1}y_p z^{n-i-p}\right)=G(z).
+\end{equation}
+故
+\begin{equation}\label{m:4.286.eq}
+ F(z)=\frac{G(z)+\displaystyle\sum_{i=0}^n a_i\sum_{p=0}^{n-i-1}y_p z^{n-i-p}}
+ {z^n+a_1z^{n-1}+\cdots+a_n}.
+\end{equation}
+分母是特征多项式。若 $R_k$ 由指数、多项式、正弦和余弦及其乘积线性组合而成，则 $G$ 和 $F$ 都是有理函数。部分分式逆变换后，所得解以 $n$ 个初值 $y_0,\ldots,y_{n-1}$ 表示。
+
+\subsection{例 A}
+对 $y_k=1$，求和得
+\begin{equation}\label{m:4.287.eq}
+ Z(1)=1+z^{-1}+z^{-2}+\cdots=\frac1{1-z^{-1}}=\frac z{z-1},
+ \qquad |z|>1.
+\end{equation}
+
+\subsection{例 B}
+对常数 $a$，有
+\begin{equation}\label{m:4.288.eq}
+ Z(a^k)=1+az^{-1}+a^2 z^{-2}+\cdots=\frac z{z-a},\qquad |z|>|a|.
+\end{equation}
+
+\subsection{例 C}
+设 $y_0=4,y_1=-1,y_2=2$，其余 $y_k=0$。则
+\begin{equation}\label{m:4.289.eq}
+ F(z)=4-z^{-1}+2z^{-2}=\frac{4z^2-z+2}{z^2}.
+\end{equation}
+
+\subsection{例 D}
+对 $y_k=k$，有
+\begin{equation}\label{m:4.290.eq}
+ F(z)=z^{-1}+2z^{-2}+3z^{-3}+\cdots=z^{-1}(1+2z^{-1}+3z^{-2}+\cdots).
+\end{equation}
+利用
+\begin{equation}\label{m:4.291.eq}
+ (1-x)^{-2}=1+2x+3x^2+4x^3+\cdots,\qquad |x|<1,
+\end{equation}
+得到
+\begin{equation}\label{m:4.292.eq}
+ F(z)=z^{-1}(1-z^{-1})^{-2},
+\end{equation}
+即
+\begin{equation}\label{m:4.293.eq}
+ Z(k)=\frac{z}{(z-1)^2}.
+\end{equation}
+
+\subsection{例 E}
+考虑一阶方程
+\begin{equation}\label{m:4.294.eq}
+ y_{k+1}-ay_k=R_k.
+\end{equation}
+变换得
+\begin{equation}\label{m:4.295.eq}
+ zF(z)-zy_0-aF(z)=G(z),\qquad G(z)=Z(R_k),
+\end{equation}
+故
+\begin{equation}\label{m:4.296.eq}
+ F(z)=\frac{G(z)+zy_0}{z-a}.
+\end{equation}
+若 $R_k=0$，则
+\begin{equation}\label{m:4.297.eq}
+ F(z)=\frac{y_0 z}{z-a},
+\end{equation}
+由表 \ref{tab:m-z-pairs}，方程
+\begin{equation}\label{m:4.298.eq}
+ y_{k+1}-ay_k=0
+\end{equation}
+的解为
+\begin{equation}\label{m:4.299.eq}
+ y_k=y_0a^k.
+\end{equation}
+初值 $y_0$ 可任意选取。若 $R_k=1$、$a\ne1$，则
+\begin{equation}\label{m:4.300.eq}
+ F(z)=\frac{z/(z-1)+zy_0}{z-a}
+ =\frac{y_0z^2+(1-y_0)z}{(z-1)(z-a)},
+\end{equation}
+这里
+\begin{equation}\label{m:4.301.eq}
+ G(z)=\frac{z}{z-1}.
+\end{equation}
+令
+\begin{equation}\label{m:4.302.eq}
+ \frac{F(z)}z=\frac A{z-1}+\frac B{z-a}
+ =\frac{z(A+B)-(aA+B)}{(z-1)(z-a)}.
+\end{equation}
+比较系数，
+\begin{equation}\label{m:4.303.eq}
+ A+B=y_0,\qquad aA+B=y_0-1.
+\end{equation}
+解得
+\begin{equation}\label{m:4.304.eq}
+ A=\frac1{1-a},\qquad B=y_0-\frac1{1-a}.
+\end{equation}
+因此
+\begin{equation}\label{m:4.305.eq}
+ F(z)=\frac1{1-a}\frac z{z-1}+\left(y_0-\frac1{1-a}\right)\frac z{z-a},
+\end{equation}
+逆变换为
+\begin{equation}\label{m:4.306.eq}
+ y_k=\frac1{1-a}+\left(y_0-\frac1{1-a}\right)a^k.
+\end{equation}
+这就是
+\begin{equation}\label{m:4.307.eq}
+ y_{k+1}-ay_k=1
+\end{equation}
+的通解。最后取 $R_k=b^k$、$b\ne a$。有
+\begin{equation}\label{m:4.308.eq}
+ G(z)=\frac z{z-b},
+\end{equation}
+因此
+\begin{equation}\label{m:4.309.eq}
+ F(z)=\frac{z/(z-b)+zy_0}{z-a},
+\end{equation}
+即
+\begin{equation}\label{m:4.310.eq}
+ \frac{F(z)}z=\frac{y_0z+1-by_0}{(z-a)(z-b)}.
+\end{equation}
+分解后得
+\begin{equation}\label{m:4.311.eq}
+ F(z)=\frac1{b-a}\frac z{z-b}+\left(y_0-\frac1{b-a}\right)\frac z{z-a}.
+\end{equation}
+逆变换给出
+\begin{equation}\label{m:4.312.eq}
+ y_k=\frac{b^k}{b-a}+\left(y_0-\frac1{b-a}\right)a^k.
+\end{equation}
+式 \eqref{m:4.305.eq} 的第一项分母和式 \eqref{m:4.311.eq} 的左端已依部分分式计算订正。
+
+\subsection{例 F}
+对二阶方程
+\begin{equation}\label{m:4.313.eq}
+ y_{k+2}+a_1 y_{k+1}+a_2 y_k=R_k
+\end{equation}
+逐项变换，得到
+\begin{equation}\label{m:4.314.eq}
+ [z^2F-z^2y_0-zy_1]+a_1[zF-zy_0]+a_2F=G(z).
+\end{equation}
+因此
+\begin{equation}\label{m:4.315.eq}
+ F(z)=\frac{G(z)+y_0z^2+(a_1y_0+y_1)z}{z^2+a_1z+a_2}.
+\end{equation}
+取 $a_1=0,a_2=-4,R_k=0$，即
+\begin{equation}\label{m:4.316.eq}
+ y_{k+2}-4y_k=0.
+\end{equation}
+有
+\begin{equation}\label{m:4.317.eq}
+ \frac{F(z)}z=\frac{zy_0+y_1}{(z+2)(z-2)}
+ =\frac{2y_0-y_1}{4(z+2)}+\frac{2y_0+y_1}{4(z-2)}.
+\end{equation}
+由此得到
+\begin{equation}\label{m:4.318.eq}
+ y_k=\frac{2y_0-y_1}{4}(-2)^k+\frac{2y_0+y_1}{4}2^k.
+\end{equation}
+再考虑
+\begin{equation}\label{m:4.319.eq}
+ y_{k+2}+4y_{k+1}+3y_k=2^k.
+\end{equation}
+此时 $a_1=4,a_2=3$，且
+\begin{equation}\label{m:4.320.eq}
+ G(z)=\frac z{z-2}.
+\end{equation}
+由 \eqref{m:4.315.eq}，
+\begin{equation}\label{m:4.321.eq}
+ \frac{F(z)}z=\frac{y_0(z+4)+y_1}{(z+1)(z+3)}
+ +\frac1{(z-2)(z+1)(z+3)}.
+\end{equation}
+各部分分式为
+\begin{align}
+ \frac1{(z+1)(z+3)}&=\frac1{2(z+1)}-\frac1{2(z+3)},\label{m:4.322.eq}\\
+ \frac{z+4}{(z+1)(z+3)}&=\frac3{2(z+1)}-\frac1{2(z+3)},\label{m:4.323.eq}\\
+ \frac1{(z-2)(z+1)(z+3)}&=\frac1{15(z-2)}-\frac1{6(z+1)}+\frac1{10(z+3)}.\label{m:4.324.eq}
+\end{align}
+所以
+\begin{equation}\label{m:4.325.eq}
+ \frac{F(z)}z=\frac{3y_1+9y_0-1}{6(z+1)}
+ +\frac{1-5y_0-5y_1}{10(z+3)}+\frac1{15(z-2)}.
+\end{equation}
+逆变换得到
+\begin{equation}\label{m:4.326.eq}
+ y_k=\frac{3y_1+9y_0-1}{6}(-1)^k
+ +\frac{1-5y_0-5y_1}{10}(-3)^k+\frac{2^k}{15}.
+\end{equation}
+\FloatBarrier
+% ===== END chapters/04-z-transform.tex =====
+
+% ===== BEGIN chapters/04-systems.tex =====
+\section{联立差分方程}
+
+本节讨论常系数联立差分方程。这样的系统自然出现于标量高阶方程的改写中。例如，$n$ 阶方程
+\begin{equation}\label{m:4.327.eq}
+ y_{k+n}+a_1y_{k+n-1}+\cdots+a_{n-1}y_{k+1}+a_n y_k=R_k
+\end{equation}
+可用 $y_j(k)=y_{k+j-1}$ 改写为
+\begin{equation}\label{m:4.328.eq}
+ \begin{aligned}
+ Ey_j(k)&=y_{j+1}(k)\qquad(1\le j<n),\\
+ Ey_n(k)&+a_1 y_n(k)+\cdots+a_{n-1}y_2(k)+a_ny_1(k)=R_k.
+ \end{aligned}
+\end{equation}
+这里集中讨论两个未知序列的情况，方法也可以推广到多个未知量。
+
+设给定
+\begin{equation}\label{m:4.329.eq}
+ \begin{aligned}
+ \phi_1(E)u_k+\psi_1(E)v_k&=F_k,\\
+ \phi_2(E)u_k+\psi_2(E)v_k&=G_k,
+ \end{aligned}
+\end{equation}
+其中 $\phi_1,\phi_2,\psi_1,\psi_2$ 都是移位算子的多项式，$F_k,G_k$ 已知。第一式乘 $\phi_2(E)$，第二式乘 $\phi_1(E)$，再相减。由于这些算子两两可交换，得到
+\begin{equation}\label{m:4.330.eq}
+ [\phi_2(E)\psi_1(E)-\phi_1(E)\psi_2(E)]v_k=\phi_2(E)F_k-\phi_1(E)G_k.
+\end{equation}
+同理可消去 $v_k$，得到
+\begin{equation}\label{m:4.331.eq}
+ [\phi_2(E)\psi_1(E)-\phi_1(E)\psi_2(E)]u_k=\psi_1(E)G_k-\psi_2(E)F_k.
+\end{equation}
+令 $f=\phi_2\psi_1-\phi_1\psi_2$。当 $f$ 是 $n$ 次非零多项式时，这两个标量方程阶数均为 $n$。假设特征方程
+\begin{equation}\label{m:4.332.eq}
+ f(r)=\phi_2(r)\psi_1(r)-\phi_1(r)\psi_2(r)=0
+\end{equation}
+的根 $r_1,\ldots,r_n$ 互异且非零。存在重根时，按第 4.2 节在响应中加入相应的 $k$ 的幂。消元所得方程的解分别为
+\begin{align}
+ v_k&=c_1r_1^k+\cdots+c_n r_n^k+V_k,\label{m:4.333.eq}\\
+ u_k&=\bar c_1r_1^k+\cdots+\bar c_n r_n^k+U_k.\label{m:4.334.eq}
+\end{align}
+$U_k,V_k$ 应组成原方程组的一个特解。可以先求一个分量再回代，或在各自求出后联立检查。\footnote{消元式是原系统的必要条件。从两个消元式各自任选特解，未必得到原系统的特解。}
+
+若 $(U_k,V_k)$ 已选好，将 \eqref{m:4.333.eq}–\eqref{m:4.334.eq} 代回 \eqref{m:4.329.eq} 的第一式，得到
+\begin{equation}\label{m:4.335.eq}
+ \sum_{i=1}^n\bigl[\bar c_i\phi_1(r_i)+c_i\psi_1(r_i)\bigr]r_i^k=0.
+\end{equation}
+互异指数序列线性无关。当 $\phi_1(r_i)\ne0$ 时，得到
+\begin{equation}\label{m:4.336.eq}
+ \bar c_i=-\frac{\psi_1(r_i)}{\phi_1(r_i)}c_i.
+\end{equation}
+该关系也满足第二式，因为 $f(r_i)=0$。若某根处 $\phi_1(r_i)=0$，应直接解该根对应的两个齐次线性约束，用其中的非零系数消元。对于 $f$ 的单根，系数矩阵的秩为 $1$：若四个系数均为零，则两项乘积均在该根处至少二阶消失。因此每个单根仍给出一个独立常数，共有 $n$ 个。
+
+\subsection{例 A}
+考虑
+\begin{equation}\label{m:4.337.eq}
+ \begin{aligned}
+ (4E-17)u_k+(E-4)v_k&=0,\\
+ (2E-1)u_k+(E-2)v_k&=0.
+ \end{aligned}
+\end{equation}
+对 $v_k$ 消元得到
+\begin{equation}\label{m:4.338.eq}
+ (E^2-8E+15)v_k=(E-3)(E-5)v_k=0,
+\end{equation}
+所以
+\begin{equation}\label{m:4.339.eq}
+ v_k=c_1 3^k+c_2 5^k.
+\end{equation}
+由 \eqref{m:4.336.eq}，得到系数和对应分量
+\begin{subequations}\label{m:4.340.eq}
+\begin{align}
+ \bar c_1&=-c_1/5,\qquad \bar c_2=-c_2/3,\label{m:4.340a.eq}\\
+ u_k&=-\tfrac15 c_1 3^k-\tfrac13 c_2 5^k.\label{m:4.340b.eq}
+\end{align}
+\end{subequations}
+
+\subsection{例 B}
+对系统
+\begin{equation}\label{m:4.341.eq}
+ \begin{aligned}
+ (E-3)u_k+v_k&=k,\\
+ 3u_k+(E-5)v_k&=4^k,
+ \end{aligned}
+\end{equation}
+先消去 $v_k$，给出
+\begin{equation}\label{m:4.342.eq}
+ (E^2-8E+12)u_k=1-4k-4^k.
+\end{equation}
+其通解为
+\begin{equation}\label{m:4.343.eq}
+ u_k=c_1 2^k+c_2 6^k+4^{k-1}-\tfrac45 k-\tfrac{19}{25}.
+\end{equation}
+由第一式回代，
+\begin{equation}\label{m:4.344.eq}
+ \begin{aligned}
+ v_k&=-(E-3)u_k+k\\
+ &=c_1 2^k-3c_2 6^k-4^{k-1}-\tfrac35 k-\tfrac{18}{25}.
+ \end{aligned}
+\end{equation}
+这给出了原方程组的通解。\footnote{原书式 (4.344) 的常数误印为 $-34/25$。直接代入第一式给出 $-18/25$。}
+
+\subsection{例 C}
+考虑
+\begin{equation}\label{m:4.345.eq}
+ \begin{aligned}
+ (2E-3)u_k+5v_k&=2,\\
+ 2u_k+(E-2)v_k&=7.
+ \end{aligned}
+\end{equation}
+消去 $v_k$ 后，
+\begin{equation}\label{m:4.346.eq}
+ (2E^2-7E-4)u_k=-37.
+\end{equation}
+因此
+\begin{equation}\label{m:4.347.eq}
+ u_k=c_1(-1/2)^k+c_2 4^k+37/9.
+\end{equation}
+由 \eqref{m:4.345.eq} 第一式，
+\begin{equation}\label{m:4.348.eq}
+ v_k=\tfrac25-\tfrac15(2E-3)u_k
+ =\tfrac{11}9+\tfrac45c_1(-1/2)^k-c_2 4^k.
+\end{equation}
+
+\subsection{例 D}
+考虑系统
+\begin{equation}\label{m:4.349.eq}
+ \begin{aligned}
+ (E-1)u_k+2Ev_k&=0,\\
+ -2u_k+(E-1)v_k&=a^k.
+ \end{aligned}
+\end{equation}
+消去 $u_k$ 得
+\begin{equation}\label{m:4.350.eq}
+ (E+1)^2v_k=(a-1)a^k.
+\end{equation}
+若 $a\ne-1$，则
+\begin{equation}\label{m:4.351.eq}
+ v_k=(c_1+c_2 k)(-1)^k+\frac{a-1}{(a+1)^2}a^k.
+\end{equation}
+再由第二式求得
+\begin{equation}\label{m:4.352.eq}
+ u_k=\tfrac12(E-1)v_k-\tfrac12 a^k.
+\end{equation}
+将 \eqref{m:4.351.eq} 代入得
+\begin{equation}\label{m:4.353.eq}
+ u_k=-\tfrac12(2c_1+c_2+2c_2 k)(-1)^k-\frac{2a^{k+1}}{(a+1)^2}.
+\end{equation}
+若 $a=-1$，右端与二重根共振。此时可取 $v_k=[c_1+c_2 k-k(k-1)](-1)^k$，并用 \eqref{m:4.352.eq} 得到 $u_k$。
+% ===== END chapters/04-systems.tex =====
+
+% ===== BEGIN chapters/04-exercises.tex =====
+\Needspace{7\baselineskip}
+\subsection*{第 4 章习题}
+\addcontentsline{toc}{subsection}{第 4 章习题}
+
+\noindent\textbf{第 4.2 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*]
+ \item 对下列差分方程，写出特征方程，并根据其根确定通解。
+ \begin{enumerate}[label=(\alph*)]
+  \item $y_{k+2}-9y_{k+1}+20y_k=0$。
+  \item $y_{k+4}-16y_k=0$。
+  \item $y_{k+4}+16y_k=0$。
+  \item $y_{k+1}-2\sin\phi\, y_k+y_{k-1}=0$。
+  \item $y_{k+2}=(y_{k+1}+y_k)/2$。
+  \item $2y_{k+3}-7y_{k+2}+5y_{k+1}+2y_k=0$。
+  \item $y_{k+2}=-(y_{k+1}+y_k)/2$。
+  \item $y_{k+2}+y_k+y_{k-1}=0$。
+  \item $y_{k+3}-5y_{k+2}+8y_{k+1}-4y_k=0$。
+  \item $(E-1)^2(E+1)^3(E-\mathrm i)^2(E+\mathrm i)^2y_k=0$。
+ \end{enumerate}
+ \item 将第 4.1(j) 题的方程展开，写出完整的差分方程。
+ \item 求 $\displaystyle\Delta^m\left(\frac{y_{k+1}+y_{k+2}}{2}\right)=0$ 的通解。
+\end{enumerate}
+
+\noindent\textbf{第 4.3 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*,start=4]
+ \item 构造以各组给定的线性无关序列为解的差分方程。参数应使所列序列线性无关。
+ \begin{enumerate}[label=(\alph*)]
+  \item $1,\ k$。
+  \item $\cos(\phi k),\ \sin(\phi k)$。
+  \item $e^{-hk},\ e^{hk}$，$h$ 为常数。
+  \item $1,\ (-1)^k,\ k(-1)^k$。
+  \item $k,\ e^{-\mathrm i\phi k},\ e^{\mathrm i\phi k}$，$\phi$ 为常数。
+  \item $\mathrm i^k,\ (-\mathrm i)^k$，$\mathrm i^2=-1$。
+  \item $e^{-ak}\cos(bk),\ e^{-ak}\sin(bk)$，$a,b$ 为常数。
+ \end{enumerate}
+\end{enumerate}
+
+\noindent\textbf{第 4.4 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*,start=5]
+ \item 求与下列微分方程对应的差分方程。
+ \begin{enumerate}[label=(\alph*)]
+  \item $D^2y+y=0$。
+  \item $D^4y+2D^2y+y=0$。
+  \item $D^2y+2\epsilon Dy+y=0$，$\epsilon>0$。
+  \item $D^2y-Dy-y=0$。
+  \item $D^m y=0$。
+ \end{enumerate}
+ \item 求与下列差分方程对应的微分方程。
+ \begin{enumerate}[label=(\alph*)]
+  \item $y_{k+2}-2y_{k+1}-2y_k=0$。
+  \item $y_{k+3}+y_{k+2}-y_{k+1}-y_k=0$。
+  \item $y_{k+2}=y_{k+1}+y_k$。
+  \item $y_{k+1}-2\cos\phi\,y_k+y_{k-1}=0$，$\cos\phi\ne0$。
+  \item $y_{k+4}+y_k=0$。
+  \item $\Delta^m y_k=0$。
+ \end{enumerate}
+\end{enumerate}
+
+\noindent\textbf{第 4.5 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*,start=7]
+ \item 求下列函数的函数族。
+ \begin{enumerate}[label=(\alph*)]
+  \item $k^m a^k e^{bk}$。
+  \item $k^m e^{bk}\cos(ak)$。
+  \item $k^m e^{bk}\sin(ak)$。
+ \end{enumerate}
+ \item 求下列非齐次差分方程的通解。
+ \begin{enumerate}[label=(\alph*)]
+  \item $y_{k+2}-5y_{k+1}+6y_k=3k^2+5^k$。
+  \item $y_{k+1}-2\cos\phi\,y_k+y_{k-1}=\cos(bk)$。
+  \item $y_{k+1}-2\cos\phi\,y_k+y_{k-1}=e^{-bk}$。
+  \item $y_{k+2}-2y_{k+1}+y_k=5+k^3$。
+  \item $y_{k+2}-y_{k-1}=k\cdot4^k$。
+  \item $y_{k+4}-6y_{k+2}+9y_k=1-k^2+k\cdot3^k$。
+  \item $y_{k+2}-y_{k+1}-y_k=1+k-2^k$。
+  \item $y_{k+2}-y_{k+1}+y_k=(1/3)^k+\cos(bk)$。
+  \item $y_{k+4}-y_k=e^{-ak}\cos(bk)$。
+  \item $\Delta^2 y_{k-1}+2\epsilon\Delta y_k+y_k=e^{-ak}\cos(bk)+1$。
+ \end{enumerate}
+\end{enumerate}
+
+\noindent\textbf{第 4.6 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*,start=9]
+ \item 用算子法求第 4.8 题各非齐次差分方程的一个特解。
+ \item 设 $f(x)$ 为 $n$ 次多项式，且 $R_k$ 有有限函数族。对于 $n$ 阶线性方程 $f(E)y_k=R_k$，当 $R_k$ 取何种形式时，用算子法比用待定系数法更便于计算？
+\end{enumerate}
+
+\noindent\textbf{第 4.7 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*,start=11]
+ \item 计算下列各序列的 $z$ 变换。
+ \begin{enumerate}[label=(\alph*)]
+  \item $y_k=k^3$。
+  \item $y_k=A+Bk+Ck^3$，其中 $A,B,C$ 为常数。
+  \item $y_k=e^{-ak}$，$a>0$。
+  \item $y_k=e^{-ak}\cos(bk)$。
+  \item $y_k=k^2 a^k$。
+  \item $y_k=k^n a^k$。
+ \end{enumerate}
+ \item 求与下列各 $z$ 变换对应的序列。
+ \begin{enumerate}[label=(\alph*)]
+  \item $F(z)=\dfrac{2}{z-1}-\dfrac{4z(z+1)}{(z-1)^3}$。
+  \item $F(z)=\dfrac{z}{z^2+4}$。
+  \item $F(z)=\dfrac{4z}{z-5}+\dfrac{z}{(z-2)^2}$。
+  \item $F(z)=\dfrac{-z^4+2z^3-3z^2+4z-5}{z^4}$。
+  \item $F(z)=\dfrac{5z^8-1}{z^{10}}$。
+ \end{enumerate}
+ \item 设 $f_k,g_k$ 为两个序列，定义其卷积
+ \[
+ y_k=(f*g)_k=\sum_{i=0}^k f_{k-i}g_i=\sum_{i=0}^k f_i g_{k-i}.
+ \]
+ 证明 $Z(y_k)=Z(f_k)Z(g_k)$。
+ \item 设 $a$ 为常数、$R_k$ 已知。用 $z$ 变换求解 $y_{k+1}-ay_k=R_k$，证明
+ \[
+ y_k=y_0a^k+\sum_{i=1}^k a^{i-1}R_{k-i}.
+ \]
+ \item 设 $A,B$ 为常数，$y_0,y_1$ 与序列 $R_k$ 已知。证明 $y_{k+2}+Ay_{k+1}+By_k=R_k$ 的解为
+ \[
+ y_k=y_0\Gamma_k+(y_1+Ay_0)\Gamma_{k-1}+\sum_{i=0}^k \Gamma_{i-2}R_{k-i}.
+ \]
+ 其中 $r_1,r_2$ 是 $z^2+Az+B=0$ 的根，$\Gamma_{-2}=\Gamma_{-1}=0$，对 $k\ge0$ 定义
+ \[
+ \Gamma_k=\begin{cases}
+ (r_1^{k+1}-r_2^{k+1})/(r_1-r_2),& r_1\ne r_2,\\
+ (k+1)r_1^k,&r_1=r_2.
+ \end{cases}
+ \]
+ \footnote{原印第一种情形的第二项指数误为 $k+2$。由部分分式或令 $k=0,1$ 可核对，正确指数为 $k+1$。}
+ \item 利用习题 4.12 和 4.13 所用的逆变换与卷积方法，求解下列方程。
+ \begin{enumerate}[label=(\alph*)]
+  \item $y_{k+1}+y_k=1+k$。
+  \item $y_{k+1}-y_k=1+k$。
+  \item $y_{k+1}-2y_k=ke^{-bk}$。
+  \item $y_{k+1}+3y_k=\cos(bk)$。
+  \item $y_{k+2}-y_k=k$。
+  \item $y_{k+2}-3y_{k+1}+2y_k=1$。
+  \item $y_{k+2}-5y_{k+1}+6y_k=3^k$。
+  \item $y_{k+2}-y_{k+1}-y_k=k$。
+ \end{enumerate}
+\end{enumerate}
+
+\noindent\textbf{第 4.8 节}
+\begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=*,start=17]
+ \item 求解下列联立差分方程组。
+ \begin{enumerate}[label=(\alph*)]
+  \item $\begin{cases}(E^2-8)u_k+2Ev_k=0,\\Eu_k-(E^2-2)v_k=0.\end{cases}$
+  \item $\begin{cases}(E-4)u_k-3v_k=1,\\Eu_k+(E+1)v_k=k.\end{cases}$
+  \item $\begin{cases}(2E-4)u_k-v_k=2,\\u_k+(2E-6)v_k=3k.\end{cases}$
+  \item $\begin{cases}(E^2-8)u_k+2Ev_k=a^k,\\-Eu_k+(E^2-2)v_k=a^{-k},\end{cases}$ 其中 $a\ne0$。
+ \end{enumerate}
+ \item 考虑由 $n$ 个未知序列组成的一阶线性系统 $y_{k+1}=Ay_k+R_k$，其中 $A=(a_{ij})$ 为常矩阵，且
+ \[
+ y_k=(y_1(k),\ldots,y_n(k))^\mathsf T,\qquad
+ R_k=(R_1(k),\ldots,R_n(k))^\mathsf T.
+ \]
+ 给定 $y_0$，用归纳法证明
+ \[
+ y_k=A^k y_0+\sum_{i=0}^{k-1}A^i R_{k-i-1}.
+ \]
+\end{enumerate}
+
+\subsection*{注释与参考文献}
+\addcontentsline{toc}{subsection}{注释与参考文献}
+
+\noindent\textbf{第 4.4 节}\quad 本节主要结果基于 David Zeitlin 的论文，载于 \emph{American Mathematical Monthly}，第 68 卷，第 369 页（1961）。另见 R. B. Potts，\emph{American Mathematical Monthly}，第 89 卷，第 407 页（1982）。
+
+\noindent\textbf{第 4.6 节}\quad 关于用算子法求常系数线性差分方程的解，详见 Levy 与 Lessman（1961）的第 4 章。Richardson（1954）也介绍了算子法及其应用。
+
+\noindent\textbf{第 4.7 节}\quad Bishop（1975）的第 V、VI 章和 Jury（1964）详述了 $z$ 变换的理论及应用。
+% ===== END chapters/04-exercises.tex =====
