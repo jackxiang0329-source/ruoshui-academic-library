@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-现阶段：**献辞与前言、原著第1章（PDF物理页17—57）已完成逐页初译；第2章§2.1及§2.1.2（PDF物理页58—72，止于§2.1.3之前）已初译**；第一章14个例题、35道练习、定理及证明、公式和两张表已进入XeLaTeX源码。严格数学终审及完整PDF视觉验收尚未完成；第2章其余部分、第3—7章、附录、文献与索引仍未翻译。
+当前初译：献辞、前言、完整第1章及第2章至原PDF物理第105页（§2.4.1例2.13）。第一章35道习题和第二章习题2.1—2.23均已录入。图2.3—2.6尚未准确复绘；XeLaTeX、PDF视觉、完整数学终审均未验收。严格数学终审及完整PDF视觉验收尚未完成；第2章其余部分、第3—7章、附录、文献与索引仍未翻译。
 
 ## 源码唯一入口及文件
 
@@ -22,4 +22,15 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第76页§2.1.3剩余的图2.3及后续内容。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第106页例2.14 Fibonacci兔子繁殖模型。
+
+## 本轮新增的权威章节文件（PDF物理76—105页）
+
+- `chapters/chapter-02-part-21-logistic-cont.tex`：Logistic模型及分岔；
+- `chapters/chapter-02-part-21-exercises.tex`：习题2.4—2.16；
+- `chapters/chapter-02-part-22.tex`：参数变分法、定理、证明与例题；
+- `chapters/chapter-02-part-22-exercises.tex`：习题2.17—2.20；
+- `chapters/chapter-02-part-23.tex`、`chapters/chapter-02-part-23-cont.tex`：高阶差分方程及习题2.21—2.23；
+- `chapters/chapter-02-part-24.tex`：常系数方程与互异实根定理。
+
+原印数学疑点有独立推导，见 `errata.md`；图形和构建状态见 `figure-audit.md`、`quality-check.md`。本书仍在私有仓库按章增量维护。
