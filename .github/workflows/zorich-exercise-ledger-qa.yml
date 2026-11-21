@@ -1,0 +1,32 @@
+name: Zorich exercise registry QA (structure only)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "translations/zorich-analysis-solutions-zh/**"
+      - ".github/workflows/zorich-exercise-ledger-qa.yml"
+  pull_request:
+    paths:
+      - "translations/zorich-analysis-solutions-zh/**"
+      - ".github/workflows/zorich-exercise-ledger-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    name: Verify 759 exercise headings and audit ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run structural QA
+        run: python3 translations/zorich-analysis-solutions-zh/qa/check_exercise_ledger.py
+      - name: Clarify scope
+        run: |
+          echo "This check validates the exercise registry, ordering, section structure,"
+          echo "display delimiters and the unresolved-issue flag."
+          echo "It does NOT prove mathematical correctness or build a PDF."
