@@ -25,6 +25,11 @@ def evidence_open(name):
     )
     return io.StringIO(item["text"], newline="")
 
+
+# Full bundle integrity, including source reports not used by current QA checks.
+for _source_name in _EVIDENCE:
+    evidence_open(_source_name).close()
+
 PROBLEM_EVENTS = re.compile(
     r"^\\begin\{essence(?:scan)?problem\}\{([^}]+)\}|^\\begin\{(lecturesolution)\}",
     re.MULTILINE,
