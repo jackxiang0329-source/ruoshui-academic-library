@@ -61,7 +61,7 @@ def check():
     doc = LEDGER.read_text(encoding="utf-8")
     for page in range(127, 190):
         assert re.search(rf"^\| {page} \|", doc, re.M), (page, "missing page row")
-    assert "**105**" in doc and "本次新增0" in doc
+    assert "105个既有来源一级题号" in doc and "本次新增0" in doc
     assert "2010高等代数与解析几何" in doc
 
     analysis06 = (BASE / "forum-pku-2006-analysis.tex").read_text(encoding="utf-8")
