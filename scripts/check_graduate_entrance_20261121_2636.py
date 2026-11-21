@@ -45,7 +45,7 @@ def balanced_braces(s: str) -> bool:
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **14** | **2650** | |" in progress
+    assert "| **合计** | | **47** | **2697** | |" in progress
     maintex = (BASE / "main.tex").read_text(encoding="utf-8")
     found: set[str] = set()
     for name, n in FILES.items():
