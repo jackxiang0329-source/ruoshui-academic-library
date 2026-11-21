@@ -114,6 +114,26 @@ def check_structure() -> None:
     if 10 + total_extensions != 228:
         raise AssertionError("total count mismatch")
 
+    # Every original companion problem must have an explicit unreviewed ledger row.
+    extension_ledger = ROOT / "qa" / "extension-ledger.csv"
+    with extension_ledger.open(encoding="utf-8", newline="") as fh:
+        extension_rows = list(csv.DictReader(fh))
+    expected_ids = [
+        f"{group}-{number:02d}"
+        for group, (_path, amount, _label) in GROUPS.items()
+        for number in range(1, amount + 1)
+    ]
+    observed_ids = [row["problem_id"] for row in extension_rows]
+    if observed_ids != expected_ids:
+        raise AssertionError("original companion registry does not match A-L source numbering")
+    for row in extension_rows:
+        group = row["problem_id"].split("-")[0]
+        if (row["source_tex"] != GROUPS[group][0]
+                or row["provenance"] != "编者原创"
+                or row["solution_status"] != "已录入题解"
+                or row["independent_review_status"] != "待独立数学终验"):
+            raise AssertionError(f"incorrect provenance or QA status: {row['problem_id']}")
+
     ledger = ROOT / "qa" / "book-exercise-ledger.csv"
     with ledger.open(encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh)
@@ -245,5 +265,5 @@ if __name__ == "__main__":
         print("STRUCTURE QA FAIL:", exc, file=sys.stderr)
         sys.exit(1)
     print("STRUCTURE QA PASS: 10 actual book exercises (13 source slots), "
-          "218 original companion problems (A-L) = 228 problems overall. "
+          "218 original companion problems (A-L) = 228 problems overall, 218 review ledger rows. "
           "No claim of independent mathematical or PDF certification.")
