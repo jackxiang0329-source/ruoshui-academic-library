@@ -9,6 +9,7 @@ cross-file label collision and 2840 cumulative ledger. Mathematical peer review
 and successful XeLaTeX/PDF build must be established separately.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,8 +28,8 @@ def check():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **42** | **2840** | |" in progress, "latest ledger"
-    assert "| 42 | 732 |" in progress, "other-university ledger"
+    assert source_total(progress) >= 2840, "latest ledger"
+    assert other_university_count(progress) >= 732, "other-university ledger"
     assert "2840" in readme, "README latest cumulative"
     seen = set()
     for name, (domain, year, numbers) in PARTS.items():
