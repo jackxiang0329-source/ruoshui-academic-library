@@ -1,47 +1,38 @@
-# 卓里奇《数学分析与自然科学问题》2011：原书习题全解与原创拓展
+# 卓里奇《数学分析与自然科学问题》：原书习题全解与原创深化
 
-本附册仍位于此前卓里奇《数学分析》课后习题解析项目目录中，不另建仓库。原书信息：Vladimir Zorich, *Mathematical Analysis of Problems in the Natural Sciences*, Springer 2011, DOI 10.1007/978-3-642-14813-2。
+仓库：jackxiang0329-source/ruoshui-math-analysis。所在目录：translations/zorich-analysis-solutions-zh/natural-sciences-2011。它与该仓库原先的《Mathematical Analysis》第一、二卷（759 道习题与独立质检台账）并列存放，不改变旧有题号。
 
-## 实际覆盖范围
+原著：Vladimir Zorich, *Mathematical Analysis of Problems in the Natural Sciences*, Springer, 2011，DOI 10.1007/978-3-642-14813-2。按上传的 148 页 PDF 对照，原书正式编号的 Exercises 位于 Part I Chapter 2 §2.7，印刷页 16–18（PDF 第 29–31 页），共有 10 道大题，第 6 题含 (a)–(d) 四问。
 
-| 类别 | 题数 | 状态 |
-| --- | ---: | --- |
-| 原著 Part I §2.7 编号习题 1–10 | **10** | 中文解答稿已录入，第 6 题 (a)–(d) 均独立处理，共 13 个单元 |
-| 编者原创拓展 A：量纲、流体与湍流 | **12** | A-01–A-12 各有详解 |
-| 编者原创拓展 B：高维几何、信号与信息论 | **14** | B-01–B-14 各有详解 |
-| 编者原创拓展 C：热力学与接触几何 | **16** | C-01–C-16 各有详解 |
-| **合计** | **52** | 原书 10 道 + 明确标记的原创拓展 42 道 |
+## 2026-11-21 累计题解
 
-依据所提供的 148 页 PDF，原书唯一独立列出的课后习题章节为 Part I Chapter 2 §2.7（印刷页 16–18，PDF 第 29–31 页）。其余正文含讲解实例和研究讨论，并没有第二套独立标号的 Exercises 习题。因此，42 道新题绝不冒充原著原题。原《Mathematical Analysis》第一、二卷现有的 759 道及其质检台账也不因此变动。
+| 系列 | 类型 | 数量 | 主体文件 |
+| --- | --- | ---: | --- |
+| 2011 原著 §2.7 | 原书课后习题 | 10 大题（13 个解答单元） | [solutions.tex](solutions.tex) |
+| A | 原创：量纲分析与湍流 | 12 | [extensions-part-i.tex](extensions-part-i.tex) |
+| B | 原创：高维与通信 | 14 | [extensions-part-ii.tex](extensions-part-ii.tex) |
+| C | 原创：热力学与接触几何 | 16 | [extensions-part-iii.tex](extensions-part-iii.tex) |
+| D | **本轮原创：相似律、扩散、连续介质** | **20** | [extensions-part-iv.tex](extensions-part-iv.tex) |
+| E | **本轮原创：概率集中、信息与编码** | **18** | [extensions-part-v.tex](extensions-part-v.tex) |
+| F | **本轮原创：热力学稳定性、接触几何** | **18** | [extensions-part-vi.tex](extensions-part-vi.tex) |
+| **总数** | **原书 10 + 原创 98** | **108 道** | [main.tex](main.tex) |
 
-## 项目文件
+本轮新增 **56 道有独立解答的原创深化题**，且统一在标题中标注“深化 D/E/F”。原书其余章节是讲解实例与学术论述，并无另外独立编号的课后题清单；**不能把原创 98 道说成卓里奇原著的题目**。
 
-- [main.tex](main.tex)：整册 ElegantBook 主文件，按原书 10 道、原创 A、B、C 四部分编排。
-- [solutions.tex](solutions.tex)：原书编号习题的中文问题要旨、推导和特殊勘误。
-- [extensions-part-i.tex](extensions-part-i.tex)：原创 A 系列 12 题。
-- [extensions-part-ii.tex](extensions-part-ii.tex)：原创 B 系列 14 题。
-- [extensions-part-iii.tex](extensions-part-iii.tex)：原创 C 系列 16 题。
-- [source-map.md](source-map.md)：原著章节主题与原创新题逐组对应。
-- [quality-check.md](quality-check.md)：数学假设、发现的问题与审校边界。
-- [progress.md](progress.md)：本附册的状态快照。
-- [qa/check_companion.py](qa/check_companion.py)：核对 10+42 题编号、解答段、TeX 结构和部分数值。
-- [Makefile](Makefile)：在仓库环境中进行 QA 和 XeLaTeX 编译。
+## 目录及验证
 
-## 编译与 QA
+- [main.tex](main.tex)：完整 ElegantBook 入口，加载原著题解与 A–F 六组原创题。
+- [source-map.md](source-map.md)：原著有关章节与原创专题对照，区分背景来源与题目来源。
+- [quality-check.md](quality-check.md)：原书勘误、数学前提与审核边界。
+- [progress.md](progress.md)：实际录入数量及未完成审校项。
+- [qa/check_companion.py](qa/check_companion.py)：题号、解答段、源文件、TeX 基础定界和若干数值恒等式核查。
+- [Makefile](Makefile)：make qa 和 make pdf，后者需本仓库共用 ElegantBook 类、CTeX、XeLaTeX、latexmk 等环境。
+- [自动源文件 QA 工作流](../../../.github/workflows/zorich-natural-sciences-qa.yml)：GitHub Actions 结构检查。
 
-在此目录内运行 Python 3 的结构检查：
+## 确认过的特殊问题
 
-    python3 qa/check_companion.py
+- 原书第 5 题印刷式带密度系数，右端量纲为质量流率，但题面称速度；原著题解单列勘误，并推导体积流量、质量流率、平均速度。
+- 黑体辐射必须区分按频率与按波长的两个谱峰，且真正无量纲变量为 hν/(k_BT)。
+- 原书的自然单位使用 h，不能直接替换为约化 Planck 常数 hbar 而沿用相同数值。
 
-或使用 Makefile：
-
-    make qa
-    make pdf
-
-后者依赖仓库已有 templates/elegantbook、XeLaTeX、CTeX 中文字体及 latexmk。GitHub Actions 中另设相应的自动结构与数值检查工作流。**目前没有经实测通过的 PDF 编译、逐页视觉审校或第三方独立数学证明终验记录**；不可把自动检查当作出版级验收。
-
-## 重要勘误
-
-原书 §2.7 第 5 题的原式右端是 **质量流率** 而不是文字中所称的速度；题解还分别推导体积流率和平均速度。第 9 题须区分频率谱和波长谱的峰值。第 10 题明确使用 Planck 常数 h，而不是约化常数 hbar。
-
-为避免复制受版权保护的教材正文，本附册仅给出简短中文问题要旨、原创数学推导、独立编拟的拓展练习。来源页码以用户自己的 PDF 为准。
+源文件已经提交并逐项核对存在性，不代表完成**独立数学终验**。此前 GitHub Actions 曾报告失败，日志接口没有提供可追踪的错误原因；须依据后续真实运行结果确认 CI。XeLaTeX 编译、PDF 逐页视觉审查及全部 108 道的第二人学术核验尚无已完成证据。题面只写简短中文问题要旨与原创解答，不复制整本受版权保护的英文教材。
