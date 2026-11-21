@@ -22,7 +22,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 def main():
     master = (ROOT / "main.tex").read_text(encoding="utf-8")
     progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **68** | **2102** | |" in progress
+    assert "| **合计** | | **56** | **2158** | |" in progress
     labels = set()
     total = 0
     for filename, (prefix, n) in EXPECTED.items():
@@ -45,7 +45,7 @@ def main():
             continue
         other = set(START.findall(texfile.read_text(encoding="utf-8")))
         assert not labels.intersection(other), (texfile.name, "conflicting labels")
-    print("OK: 54 scan-located problems, 54 solutions, 7 unique TeX files from historical 54-item batch; latest ledger 2102.")
+    print("OK: 54 scan-located problems, 54 solutions, 7 unique TeX files from historical 54-item batch; latest ledger 2158.")
 
 if __name__ == "__main__":
     main()
