@@ -22,8 +22,8 @@ def check() -> None:
     main = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **13** | **2782** | |" in progress
-    assert "| 13 | 674 |" in progress, "other universities count"
+    assert "| **合计** | | **21** | **2790** | |" in progress
+    assert "| 21 | 682 |" in progress, "other universities count"
     assert "2782" in readme, "README count"
     ids = set()
     for name, (a, b) in FILES.items():
