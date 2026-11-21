@@ -44,9 +44,9 @@ def main() -> None:
         conflicts = set(BEGIN.findall(file.read_text(encoding="utf-8"))) & set(new_labels)
         assert not conflicts, f"label collision in {file}: {sorted(conflicts)}"
     progress = (EXAMS / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **56** | **2030** | |" in progress, "latest source-count ledger mismatches 2030"
+    assert "| **合计** | | **60** | **2034** | |" in progress, "latest source-count ledger mismatches 2034"
     assert "累计 1573 条" in progress, "batch 12 running total not corrected"
-    print("OK: 24 unique original problems with 24 solutions; source count now 2030 (24 original exercises excluded).")
+    print("OK: 24 unique original problems with 24 solutions; source count now 2034 (24 original exercises excluded).")
 
 
 if __name__ == "__main__":
