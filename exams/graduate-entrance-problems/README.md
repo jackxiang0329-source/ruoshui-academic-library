@@ -2,6 +2,18 @@
 
 [ElegantBook 主稿](main.tex) · [排版 PDF](solutions.pdf) · [录入进度](PROGRESS.md) · [原书勘误](ERRATA.md)
 
+## 当前最新结果：1974 条原书题（2026-11-21）
+
+本轮追加 **63 道**（含每道全部小问的独立解析），使原书条目数由 1911 变为 **1974**。此段是最新状态，正文后面的 1783、1857、1904、1911 均是历史时点。
+
+- 《考点解析》：[第 9 章考点 3 第 5–13 题](fecit-ch09-point03-05-13.tex) · [第 14–26 题](fecit-ch09-point03-14-26.tex) · [第 10 章考点 1 第 1–8 题](fecit-ch10-point01-01-08.tex) · [第 9–17 题](fecit-ch10-point01-09-17.tex) · [第 18–29 题](fecit-ch10-point01-18-29.tex)，共 **51 道**。
+- 博士家园各院校专卷：[武汉大学 2015 数学分析第 1、3、4、5、6 大题](forum-whu-2015-analysis-verified-except-ii.tex)，共 **5 大题**。原卷第 2 大题印式疑似缺变量，不计入已核题量，等待不同异本。
+- 刘博雷、伊平：[§16.2.1 第 23 题及 §16.2.2 第 1–6 题](liu-yi-ch16-bilinear-23-and-01-06.tex)，共 **7 道**，已到本 PDF 高等代数最后小节末题。
+
+全部七份新 `.tex` 已通过 [主稿](main.tex) 接入 ElegantBook，并在 [CI 配置](../../.github/workflows/graduate-entrance-problems.yml) 添加结构检查。构建成功与 PDF 是否同步须以 GitHub Actions 的实际结果为准。
+
+更多信息见[录入进度](PROGRESS.md)、[原书勘误](ERRATA.md)。
+
 按三份上传资料的题号、院校和年份整理。PDF 页从文件第一页起按 1 计数，书页按原书印刷页码。题面以数学内容为准重述，解析独立撰写。相同题面若见于不同年份或不同题号，保留各自出处并在需要时互相链接。
 
 | 题源 | 源码 |
@@ -16,7 +28,7 @@
 [反常积分与参数积分 A01–A12](original-supplement-2026-11-21-analysis.tex) ·
 [高等代数与 Jordan 理论 B01–B12](original-supplement-2026-11-21-algebra.tex)。
 两份 LaTeX 均已纳入主稿，但**不冒充任何书本或学校原题**；
-三份原始资料的当前已核条数为 **1911**，待核断点见 [PROGRESS.md](PROGRESS.md)。
+三份原始资料的当前已核条数为 **1974**，待核断点见 [PROGRESS.md](PROGRESS.md)。
 
 在仓库根目录运行 `make graduate-entrance-problems`，生成 `build/graduate-entrance-problems/main.pdf`。编译依赖见[全仓库构建说明](../../docs/build.md)。
 
