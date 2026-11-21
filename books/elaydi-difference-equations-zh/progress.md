@@ -69,16 +69,16 @@
 | 446–456 | 459–469 | §10.3 能观矩阵、对偶性、可构造性与能观标准形，式 (10.3.1)–(10.3.12)、图 10.6–10.10 和 16 道习题 | [能观性](chapters/chapter-10.tex) |
 | 457–467（至 §10.5 之前） | 470–480 | §10.4 极点配置、反馈镇定与增益构造，式 (10.4.1)–(10.4.13)、图 10.11–10.12 与 16 道习题 | [状态反馈镇定](chapters/chapter-10.tex) |
 | 467–475 | 480–488 | §10.5 全阶与降阶观测器、特征值分离定理，式 (10.5.1)–(10.5.13)、图 10.13–10.14 与 8 道习题 | [观测器](chapters/chapter-10.tex) |
-| 477–480 | 489–492 | 非双曲不动点、Taylor 判据、二次迭代及 May 模型 | [附录 A](chapters/appendix-a-nonhyperbolic.tex) |
-| 481–482 | 493–494 | 广义 Vandermonde 矩阵与重根合并行列式 | [附录 B](chapters/appendix-b-vandermonde.tex) |
-| 483–485 | 495–497 | 区间迭代的收敛、二周期判据及不可微映射的稳定性 | [附录 C](chapters/appendix-c-continuous-maps.tex) |
-| 487–490 | 498–501 | 稳定与不稳定流形、拓扑共轭、图 D.1–D.3 | [附录 D](chapters/appendix-d-invariant-manifolds.tex) |
-| 491–497 | 502–508 | Levin–May 定理、单位圆穿越及图 E.1 | [附录 E](chapters/appendix-e-levin-may.tex) |
-| 499 | 509 | 八类经典正交多项式及其递推系数表 | [附录 F](chapters/appendix-f-orthogonal-polynomials.tex) |
-| 501 | 510 | 二项式恒等式、Leibniz 公式及 Jacobi 权函数乘积的高阶导数 | [附录 G](chapters/appendix-g-identities.tex) |
-| 503–507（至第 3.1 节习题答案之前） | 511–515 | 第 1–2 章选答与提示 | [译稿](chapters/answers-chapters-01-02.tex) |
-| 507–511（自第 3.1 节习题答案起） | 515–519 | 第 3–5 章选答与提示 | [译稿](chapters/answers-chapters-03-05.tex) |
-| 512–516 | 520–524 | 第 6–10 章选答与提示 | [译稿](chapters/answers-chapters-06-10.tex) |
+| 477–480 | 489–492 | 非双曲不动点、Taylor 判据、二次迭代及 May 模型 | [附录 A](chapters/appendices.tex) |
+| 481–482 | 493–494 | 广义 Vandermonde 矩阵与重根合并行列式 | [附录 B](chapters/appendices.tex) |
+| 483–485 | 495–497 | 区间迭代的收敛、二周期判据及不可微映射的稳定性 | [附录 C](chapters/appendices.tex) |
+| 487–490 | 498–501 | 稳定与不稳定流形、拓扑共轭、图 D.1–D.3 | [附录 D](chapters/appendices.tex) |
+| 491–497 | 502–508 | Levin–May 定理、单位圆穿越及图 E.1 | [附录 E](chapters/appendices.tex) |
+| 499 | 509 | 八类经典正交多项式及其递推系数表 | [附录 F](chapters/appendices.tex) |
+| 501 | 510 | 二项式恒等式、Leibniz 公式及 Jacobi 权函数乘积的高阶导数 | [附录 G](chapters/appendices.tex) |
+| 503–507（至第 3.1 节习题答案之前） | 511–515 | 第 1–2 章选答与提示 | [译稿](chapters/answers.tex) |
+| 507–511（自第 3.1 节习题答案起） | 515–519 | 第 3–5 章选答与提示 | [译稿](chapters/answers.tex) |
+| 512–516 | 520–524 | 第 6–10 章选答与提示 | [译稿](chapters/answers.tex) |
 
 第 1–10 章正文、章内习题、附录 A–G，以及「部分习题的答案与提示」全部 46 组、194 条均已译完。下一起点为原书印页 517（上传 PDF 第 525 页）「Maple 程序」。原书整本目录、系列页、出版信息页及其他书末材料仍待译入。译稿目录由 LaTeX 按已译内容生成。
 
