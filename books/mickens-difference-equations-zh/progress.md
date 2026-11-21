@@ -76,16 +76,16 @@
 | 435–447（至章末说明之前） | 459–471 | §8.11 八小节常微分与偏微分方程精确离散化，式 (8.541)–(8.637) | [精确离散化](chapters/chapter-08.tex) |
 | 447–449 | 471–473 | 第 8 章说明与参考文献 | [第 8 章说明与参考文献](chapters/chapter-08.tex) |
 | 450–458 | 474–482 | 第 8 章习题 8.1–8.66 | [第 8 章习题](chapters/chapter-08.tex) |
-| 459–461 | 483–485 | 第 9 章引言、§9.1 Reluga 模型的保非负格式与总量守恒结构 | [Reluga 模型](chapters/09-reluga.tex) |
-| 462–465 | 486–489 | §9.2 分数幂阻尼振子的 Fourier 展开和慢变振幅 | [分数幂阻尼](chapters/09-fractional-damping.tex) |
-| 466–469（至 §9.4 之前） | 490–493 | §9.3 Michaelis–Menten 方程的 Lambert W 精确格式 | [Michaelis–Menten 方程](chapters/09-michaelis-menten.tex) |
-| 469–473 | 493–497 | §9.4 Duffing 方程与 Jacobi 函数的精确采样递推 | [离散 Duffing 方程](chapters/09-duffing.tex) |
-| 474–479 | 498–503 | §9.5 导言、§§9.5.1–9.5.2 离散 Hamilton 函数及多项式势能 | [离散 Hamilton 系统](chapters/09-discrete-hamiltonians.tex) |
-| 480–489 | 504–513 | §§9.5.3–9.5.5 非多项式势能、辛 Hamilton 原理和讨论 | [译稿](chapters/09-discrete-hamiltonians-continued.tex) |
-| 490–499（至 §9.7 之前） | 514–523 | §9.6 Schrödinger 型差分方程、四种格式及其渐近展开 | [译稿](chapters/09-schrodinger-asymptotics.tex) |
-| 499–507 | 523–531 | §9.7 Black–Scholes 方程、定常精确格式及全离散 | [译稿](chapters/09-black-scholes.tex) |
-| 508–511（至文献说明前） | 532–535 | 第 9 章习题 9.1–9.43 | [译稿](chapters/09-exercises.tex) |
-| 511–514 | 535–538 | 第 9 章说明与参考文献，共 33 条 | [译稿](chapters/09-notes.tex) |
+| 459–461 | 483–485 | 第 9 章引言、§9.1 Reluga 模型的保非负格式与总量守恒结构 | [Reluga 模型](chapters/chapter-09.tex) |
+| 462–465 | 486–489 | §9.2 分数幂阻尼振子的 Fourier 展开和慢变振幅 | [分数幂阻尼](chapters/chapter-09.tex) |
+| 466–469（至 §9.4 之前） | 490–493 | §9.3 Michaelis–Menten 方程的 Lambert W 精确格式 | [Michaelis–Menten 方程](chapters/chapter-09.tex) |
+| 469–473 | 493–497 | §9.4 Duffing 方程与 Jacobi 函数的精确采样递推 | [离散 Duffing 方程](chapters/chapter-09.tex) |
+| 474–479 | 498–503 | §9.5 导言、§§9.5.1–9.5.2 离散 Hamilton 函数及多项式势能 | [离散 Hamilton 系统](chapters/chapter-09.tex) |
+| 480–489 | 504–513 | §§9.5.3–9.5.5 非多项式势能、辛 Hamilton 原理和讨论 | [译稿](chapters/chapter-09.tex) |
+| 490–499（至 §9.7 之前） | 514–523 | §9.6 Schrödinger 型差分方程、四种格式及其渐近展开 | [译稿](chapters/chapter-09.tex) |
+| 499–507 | 523–531 | §9.7 Black–Scholes 方程、定常精确格式及全离散 | [译稿](chapters/chapter-09.tex) |
+| 508–511（至文献说明前） | 532–535 | 第 9 章习题 9.1–9.43 | [译稿](chapters/chapter-09.tex) |
+| 511–514 | 535–538 | 第 9 章说明与参考文献，共 33 条 | [译稿](chapters/chapter-09.tex) |
 
 第 1–9 章正文、章末习题及文献说明已译完。下一起点为原书印页 515（上传 PDF 第 539 页）附录「常用数学关系式」。系列页、出版信息页、原书整本目录与图表目录及其他书末材料仍待译入。译稿目录由 LaTeX 按已译内容生成。
 

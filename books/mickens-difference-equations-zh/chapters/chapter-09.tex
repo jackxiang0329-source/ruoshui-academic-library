@@ -1,0 +1,2237 @@
+% 第9章完整合并，保留原有分节、公式标签与习题。
+
+% ===== BEGIN chapters/09-reluga.tex =====
+% 原书印页 459–461，上传 PDF 第 483–485 页。
+\chapter{进阶应用}
+
+本章介绍若干应用，并讨论差分方程在自然科学、工程科学和社会科学建模中的作用。贯穿全章的是如何构造微分方程的有限差分表示，以及在某些情形下如何求取可靠的近似解。除 §9.7 的 Black–Scholes 方程外，其余结果均已发表于同行评审期刊。
+
+\section{Reluga \(x\)–\(y\)–\(z\) 模型的有限差分格式}
+Reluga 模型由三个耦合微分方程构成：
+\begin{equation*}\tag{9.1}\label{m:9.1.eq}
+ \frac{\mathrm dx}{\mathrm dt}=\mu(1-x)+xy-xz,
+\end{equation*}
+\begin{equation*}\tag{9.2}\label{m:9.2.eq}
+ \frac{\mathrm dy}{\mathrm dt}=\mu(1-y)+yz-xy,
+\end{equation*}
+\begin{equation*}\tag{9.3}\label{m:9.3.eq}
+ \frac{\mathrm dz}{\mathrm dt}=\mu(1-z)+xz-yz.
+\end{equation*}
+有意义的状态 $x,y,z$ 非负，参数 $\mu\ge0$。将三个方程相加，可得
+\begin{equation*}\tag{9.4}\label{m:9.4.eq}
+ \frac{\mathrm dM}{\mathrm dt}=\mu(3-M),\qquad M=x+y+z.
+\end{equation*}
+非负正交体在前向时间下不变。事实上，每个分量的方程均可写成 $\dot x=\mu+q(t)x$ 的形式，使用积分因子即可证明
+\begin{equation*}\tag{9.5}\label{m:9.5.eq}
+ x(0)=x_0\ge0,\quad y(0)=y_0\ge0,\quad z(0)=z_0\ge0
+ \quad\Longrightarrow\quad x(t),y(t),z(t)\ge0 \quad(t\ge0).
+\end{equation*}
+总量方程的解为
+\begin{equation*}\tag{9.6}\label{m:9.6.eq}
+ M(t)=3+(M_0-3)e^{-\mu t},\qquad M_0=x_0+y_0+z_0.
+\end{equation*}
+总量的有界性也使非负解能延拓到所有 $t\ge0$。
+
+由 §8.11，精确复现 \eqref{m:9.6.eq} 的有限差分格式可写成
+\begin{equation*}\tag{9.7}\label{m:9.7.eq}
+ \frac{M_{k+1}-M_k}{\phi(h,\mu)}=\mu(3-M_{k+1}),
+\end{equation*}
+其中分母函数为
+\begin{equation*}\tag{9.8}\label{m:9.8.eq}
+ \phi(h,\mu)=\frac{e^{\mu h}-1}{\mu}\quad(\mu>0),\qquad \phi(h,0)=h
+\end{equation*}
+且
+\begin{equation*}\tag{9.9}\label{m:9.9.eq}
+ t\longmapsto t_k=kh,\qquad M(t)\longmapsto M_k,\qquad h=\Delta t>0.
+\end{equation*}
+
+现在要为三个分量构造差分格式，使它们相加还原 \eqref{m:9.7.eq}，并继承 \eqref{m:9.5.eq} 的非负性，即
+\begin{equation*}\tag{9.10}\label{m:9.10.eq}
+ x_0,y_0,z_0\ge0\quad\Longrightarrow\quad x_k,y_k,z_k\ge0\quad(k\ge0).
+\end{equation*}
+首先，每个导数需用同一分母函数离散化：
+\begin{equation*}\tag{9.11}\label{m:9.11.eq}
+ \frac{\mathrm dx}{\mathrm dt}\longmapsto\frac{x_{k+1}-x_k}{\phi},\qquad
+ \frac{\mathrm dy}{\mathrm dt}\longmapsto\frac{y_{k+1}-y_k}{\phi},\qquad
+ \frac{\mathrm dz}{\mathrm dt}\longmapsto\frac{z_{k+1}-z_k}{\phi}.
+\end{equation*}
+其次，同一个乘积在不同方程中符号相反时，应采用相同的离散化。例如将 $xz$ 在两个方程中都替换为 $x_{k+1}z_k$。以下格式满足这一要求：
+\begin{equation*}\tag{9.12a}\label{m:9.12a.eq}
+ \frac{x_{k+1}-x_k}{\phi}=\mu(1-x_{k+1})+x_k y_{k+1}-x_{k+1}z_k,
+\end{equation*}
+\begin{equation*}\tag{9.12b}\label{m:9.12b.eq}
+ \frac{y_{k+1}-y_k}{\phi}=\mu(1-y_{k+1})+y_k z_{k+1}-x_k y_{k+1},
+\end{equation*}
+\begin{equation*}\tag{9.12c}\label{m:9.12c.eq}
+ \frac{z_{k+1}-z_k}{\phi}=\mu(1-z_{k+1})+x_{k+1}z_k-y_k z_{k+1}.
+\end{equation*}
+式 \eqref{m:9.12b.eq} 最后一项中的 $y_{k+1}$ 使 $xy$ 项相消，原书误印作 $z_{k+1}$。上述三式可写成
+\begin{equation*}\tag{9.13}\label{m:9.13.eq}
+ AX=D,
+\end{equation*}
+其中
+\begin{equation*}\tag{9.14}\label{m:9.14.eq}
+ X=\begin{pmatrix}x_{k+1}\\y_{k+1}\\z_{k+1}\end{pmatrix},\quad
+ D=\begin{pmatrix}d_1\\d_2\\d_3\end{pmatrix},\quad
+ A=\begin{pmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{pmatrix}.
+\end{equation*}
+将新时刻分量移到左边后，正确的系数是
+\begin{equation*}\tag{9.15}\label{m:9.15.eq}
+ \begin{aligned}
+ a_1&=1+\mu\phi+\phi z_k,& b_1&=-\phi x_k,& c_1&=0,\\
+ a_2&=0,& b_2&=1+\mu\phi+\phi x_k,& c_2&=-\phi y_k,\\
+ a_3&=-\phi z_k,& b_3&=0,& c_3&=1+\mu\phi+\phi y_k .
+ \end{aligned}
+\end{equation*}
+右端为
+\begin{equation*}\tag{9.16}\label{m:9.16.eq}
+ d_1=x_k+\mu\phi,\qquad d_2=y_k+\mu\phi,\qquad d_3=z_k+\mu\phi .
+\end{equation*}
+直接求行列式，得到
+\begin{equation*}\tag{9.17}\label{m:9.17.eq}
+ \det A=\beta^3+\phi\beta^2(x_k+y_k+z_k)
+             +\beta\phi^2(x_k y_k+y_k z_k+x_k z_k),
+\end{equation*}
+其中
+\begin{equation*}\tag{9.18}\label{m:9.18.eq}
+ \beta=1+\mu\phi=e^{\mu h}.
+\end{equation*}
+若 $x_k,y_k,z_k\ge0$，则 $\det A>0$，可由伴随矩阵求出下一时刻的状态：
+\begin{equation*}\tag{9.19}\label{m:9.19.eq}
+ X=\frac{1}{\det A}\begin{pmatrix}
+  b_2c_3&-b_1c_3&b_1c_2\\
+  a_3c_2&a_1c_3&-a_1c_2\\
+  -a_3b_2&a_3b_1&a_1b_2
+ \end{pmatrix}D.
+\end{equation*}
+由 \eqref{m:9.15.eq} 可知伴随矩阵的各元素非负，而 $D$ 也非负。因此
+\begin{equation*}\tag{9.20}\label{m:9.20.eq}
+ x_k,y_k,z_k\ge0\quad\Longrightarrow\quad x_{k+1},y_{k+1},z_{k+1}\ge0.
+\end{equation*}
+从而归纳得到 \eqref{m:9.10.eq}。伴随矩阵的符号按更正后的系数写出。
+
+将 \eqref{m:9.12a.eq}–\eqref{m:9.12c.eq} 相加并定义
+\begin{equation*}\tag{9.21}\label{m:9.21.eq}
+ M_k=x_k+y_k+z_k ,
+\end{equation*}
+便得到 \eqref{m:9.7.eq}。值得注意的是，三个方程对新时刻 $x_{k+1},y_{k+1},z_{k+1}$ 仍为线性，所以可以直接解出新状态。总量 $M_k$ 的更新是精确的，而各分量一般只近似连续解。本例的构造依据是总量的精确演化式和非负性要求。
+% ===== END chapters/09-reluga.tex =====
+
+% ===== BEGIN chapters/09-fractional-damping.tex =====
+% 原书印页 462–465，上传 PDF 第 486–489 页。
+\section{离散时间分数幂阻尼振子}
+
+线性阻尼振子通常只能在无限时间内趋于静止，非线性阻尼则可能使运动在有限时间内停止。这与某些受扰物理系统在有限时间内回复静止的观测相符。本节用 §7.3.2 的离散慢变振幅与相位法考察
+\begin{equation*}\tag{9.22}\label{m:9.22.eq}
+ \ddot x+x=-\epsilon(\dot x)^{1/3},
+\end{equation*}
+其中 $\dot x=\mathrm dx/\mathrm dt$、$\ddot x=\mathrm d^2x/\mathrm dt^2$，并假定
+\begin{equation*}\tag{9.23}\label{m:9.23.eq}
+ 0<\epsilon\ll1 .
+\end{equation*}
+阻尼力取决于速度的实立方根，
+\begin{equation*}\tag{9.24}\label{m:9.24.eq}
+ f(\dot x)=-\epsilon(\dot x)^{1/3},
+\end{equation*}
+有别于通常的线性阻尼力
+\begin{equation*}\tag{9.25}\label{m:9.25.eq}
+ f(\dot x)=-\epsilon\dot x .
+\end{equation*}
+
+\subsection{预备结果}
+当 \eqref{m:9.23.eq} 成立时，对振幅与相位作一阶平均可得近似
+\begin{equation*}\tag{9.26}\label{m:9.26.eq}
+ x(t)\simeq
+ \begin{cases}
+  a_0\left((t^*-t)/t^*\right)^{3/2}\cos(t+\varphi_0),&0\le t\le t^*,\\
+  0,&t>t^*,
+ \end{cases}
+\end{equation*}
+其中初始振幅 $a_0>0$、初相位 $\varphi_0$ 为常数，停止时刻的近似值为
+\begin{equation*}\tag{9.27}\label{m:9.27.eq}
+ t^*=\frac{3a_0^{2/3}}{2c_0\epsilon},\qquad c_0=0.579797633\ldots .
+\end{equation*}
+这个分段表示在连接处连续，振幅在 $[0,t^*]$ 内减小，并在其后取零。因此，在这一阶近似下，可用初始振幅 $a_0$ 和阻尼系数 $\epsilon$ 估计振荡持续时间。$a_0=0$ 时静止解可直接写成 $x=0$。
+
+用此时间除以无阻尼周期，可估计振荡次数 $N$：
+\begin{equation*}\tag{9.28}\label{m:9.28.eq}
+ N\simeq\frac{t^*}{T}\simeq\frac{3a_0^{2/3}}{4\pi c_0\epsilon},
+\end{equation*}
+其中弱阻尼下的周期在这一阶为
+\begin{equation*}\tag{9.29}\label{m:9.29.eq}
+ T=2\pi+O(\epsilon).
+\end{equation*}
+
+\subsection{分数幂的 Fourier 展开}
+下一节要用到
+\begin{equation*}\tag{9.30}\label{m:9.30.eq}
+ H(\theta)=(c_1\cos\theta+c_2\sin\theta)^{1/3}
+\end{equation*}
+的 Fourier 展开，其中 $c_1,c_2$ 为任意常数。由加法公式
+\begin{equation*}\tag{9.31}\label{m:9.31.eq}
+ \sin(\theta+\varphi)=\sin\varphi\cos\theta+\cos\varphi\sin\theta
+\end{equation*}
+得到
+\begin{equation*}\tag{9.32}\label{m:9.32.eq}
+ D\sin(\theta+\varphi)=(D\sin\varphi)\cos\theta+(D\cos\varphi)\sin\theta
+ =c_1\cos\theta+c_2\sin\theta
+\end{equation*}
+所需的条件
+\begin{equation*}\tag{9.33}\label{m:9.33.eq}
+ c_1=D\sin\varphi,\qquad c_2=D\cos\varphi .
+\end{equation*}
+取
+\begin{equation*}\tag{9.34}\label{m:9.34.eq}
+ D=\sqrt{c_1^2+c_2^2}.
+\end{equation*}
+若 $D=0$，则 $H=0$。否则可取
+\begin{equation*}\tag{9.35}\label{m:9.35.eq}
+ \varphi=\operatorname{atan2}(c_1,c_2)\pmod {2\pi},
+\end{equation*}
+其中 $\operatorname{atan2}(y,x)$ 取平面向量 $(x,y)$ 的辐角，以便同时满足 \eqref{m:9.33.eq}。原书直接用反正弦、反余弦主值会遗漏象限条件。定义
+\begin{equation*}\tag{9.36}\label{m:9.36.eq}
+ \psi=\theta+\varphi .
+\end{equation*}
+则
+\begin{equation*}\tag{9.37}\label{m:9.37.eq}
+ H(\theta)=(c_1^2+c_2^2)^{1/6}(\sin\psi)^{1/3}.
+\end{equation*}
+Mickens 得到的 Fourier 展开为
+\begin{equation*}\tag{9.38}\label{m:9.38.eq}
+ (\sin\psi)^{1/3}
+ =a_1\bigl(\sin\psi+\tfrac15\sin3\psi+\tfrac1{10}\sin5\psi+\cdots\bigr),
+\end{equation*}
+其中
+\begin{equation*}\tag{9.39}\label{m:9.39.eq}
+ a_1=\frac{2}{\pi}\int_0^\pi(\sin u)^{4/3}\,\mathrm du
+     =1.15959526696\ldots .
+\end{equation*}
+结合 \eqref{m:9.37.eq}，可写成
+\begin{equation*}\tag{9.40}\label{m:9.40.eq}
+ (c_1\cos\theta+c_2\sin\theta)^{1/3}
+ =\frac{a_1}{(c_1^2+c_2^2)^{1/3}}\bigl[c_1\cos\theta+c_2\sin\theta+\mathrm{HOH}\bigr],
+\end{equation*}
+其中 $\mathrm{HOH}$ 表示高阶谐波项。
+
+\subsection{计算}
+参考 §7.3，特别是 §7.3.2，采用下列有限差分格式：
+\begin{equation*}\tag{9.41}\label{m:9.41.eq}
+ L_k x_k\equiv\frac{x_{k+1}-2x_k+x_{k-1}}{4\sin^2(h/2)}+x_k
+ =-\epsilon\left[\frac{x_k-x_{k-1}}{2\sin(h/2)}\right]^{1/3},
+\end{equation*}
+其中 $0<h\ll1$。假设展开
+\begin{equation*}\tag{9.42}\label{m:9.42.eq}
+ x_k=x(k,s,\epsilon)=x_0(k,s)+\epsilon x_1(k,s)+O(\epsilon^2),
+\end{equation*}
+并引入慢变量
+\begin{equation*}\tag{9.43}\label{m:9.43.eq}
+ k=0,1,2,\ldots,\qquad s=\epsilon k .
+\end{equation*}
+固定 $s$ 时，主阶方程为
+\begin{equation*}\tag{9.44}\label{m:9.44.eq}
+ L_k x_0(k,s)=0 ,
+\end{equation*}
+其解为
+\begin{equation*}\tag{9.45}\label{m:9.45.eq}
+ x_0(k,s)=A(s)\cos(hk)+B(s)\sin(hk) .
+\end{equation*}
+这里 $A(s),B(s)$ 尚待确定。
+
+按 §7.3.2 的方法，将 $x_0(k\pm1,s\pm\epsilon)$ 对慢变量展开，并消除一阶方程中的基频项。使用 \eqref{m:9.40.eq}，取 $h$ 的最低阶项后得到
+\begin{equation*}\tag{9.46a}\label{m:9.46a.eq}
+ \frac2h\frac{\mathrm dA}{\mathrm ds}
+   +\frac{a_1 A}{(A^2+B^2)^{1/3}}=0 ,
+\end{equation*}
+\begin{equation*}\tag{9.46b}\label{m:9.46b.eq}
+ \frac2h\frac{\mathrm dB}{\mathrm ds}
+   +\frac{a_1 B}{(A^2+B^2)^{1/3}}=0 .
+\end{equation*}
+这里 $h=\Delta t$、$t_k=hk$。所用的小步长展开包括
+\begin{equation*}\tag{9.47}\label{m:9.47.eq}
+ \sin h=h+O(h^3),\qquad 1-\cos h=\tfrac12h^2+O(h^4).
+\end{equation*}
+分别将前两式乘以 $A,B$ 后相加，得
+\begin{equation*}\tag{9.48}\label{m:9.48.eq}
+ \frac{\mathrm dD}{\mathrm ds}+(a_1h)D^{2/3}=0 ,
+\end{equation*}
+其中此处的 $D$ 表示振幅平方，
+\begin{equation*}\tag{9.49}\label{m:9.49.eq}
+ D(s)=A(s)^2+B(s)^2.
+\end{equation*}
+置 $D(0)=D_0=A(0)^2+B(0)^2$。在 $D>0$ 时积分 \eqref{m:9.48.eq}，再接上静止解，可得
+\begin{equation*}\tag{9.50}\label{m:9.50.eq}
+ D(s)=
+ \begin{cases}
+  [D_0^{1/3}-(a_1h/3)s]^3,&0\le s\le s^*,\\
+  0,&s>s^* ,
+ \end{cases}
+\end{equation*}
+其中
+\begin{equation*}\tag{9.51}\label{m:9.51.eq}
+ s^*=\frac{3D_0^{1/3}}{a_1h}.
+\end{equation*}
+若初始条件为
+\begin{equation*}\tag{9.52}\label{m:9.52.eq}
+ A(0)=a_0,\qquad B(0)=0 ,
+\end{equation*}
+则 $B$ 在这一阶保持为零，$A=\sqrt D$。于是 $x_k$ 的近似为
+\begin{equation*}\tag{9.53}\label{m:9.53.eq}
+ x_k\simeq
+ \begin{cases}
+  [a_0^{2/3}-(a_1\epsilon/3)t_k]^{3/2}\cos t_k,&0\le t_k\le\bar t^*,\\
+  0,&t_k>\bar t^* ,
+ \end{cases}
+\end{equation*}
+其中
+\begin{equation*}\tag{9.54}\label{m:9.54.eq}
+ \bar t^*=\frac{3a_0^{2/3}}{a_1\epsilon}.
+\end{equation*}
+式 \eqref{m:9.53.eq} 的指数 $3/2$ 来自 $\sqrt D$，原书误印为 $2/3$。在这里用到了
+\begin{equation*}\tag{9.55}\label{m:9.55.eq}
+ (a_1h/3)s=(a_1h/3)(\epsilon k)=(a_1\epsilon/3)t_k.
+\end{equation*}
+因
+\begin{equation*}\tag{9.56}\label{m:9.56.eq}
+ a_1=2c_0 ,
+\end{equation*}
+所以
+\begin{equation*}\tag{9.57}\label{m:9.57.eq}
+ \bar t^*=\frac{3a_0^{2/3}}{a_1\epsilon}=\frac{3a_0^{2/3}}{2c_0\epsilon}=t^* .
+\end{equation*}
+对相同的初始相位，\eqref{m:9.26.eq} 与 \eqref{m:9.53.eq} 在所取平均阶次有相同的振幅停止时刻。
+
+\subsection{讨论}
+原书据此提出对连续与离散解的形式比较
+\begin{equation*}\tag{9.58}\label{m:9.58.eq}
+ x(t_k)=x_k+O(\epsilon)+O(h^2).
+\end{equation*}
+这个比较利用了主阶振幅的一致性。若在基频投影中保留后向差分产生的半步相移，振幅平方的衰减系数为 $2a_1\sin(h/2)=a_1h+O(h^3)$，而慢相位在物理时间尺度上仍可能有 $O(h)$ 的累计偏差。因此 \eqref{m:9.58.eq} 的 $O(h^2)$ 不能直接用于完整轨道的统一误差界。计算所确定的是平均包络的有限时停止，未经平均的差分轨道是否恰好在有限整数步进入静止状态，需要另行判定。
+% ===== END chapters/09-fractional-damping.tex =====
+
+% ===== BEGIN chapters/09-michaelis-menten.tex =====
+% 原书印页 466–469，上传 PDF 第 490–493 页，至 §9.4 之前。
+\section{Michaelis–Menten 方程的精确有限差分表示}
+
+在自然科学和工程建模中，经常遇到形式为
+\begin{equation*}\tag{9.59}\label{m:9.59.eq}
+ \frac{\mathrm dx}{\mathrm dt}=-\frac{ax^n}{1+bx^n},\qquad x(0)=x_0>0
+\end{equation*}
+的微分方程，其中 $a,b\ge0$，$n$ 为正整数。特别重要的是 $n=1$ 的情形，即 Michaelis–Menten（M–M）方程
+\begin{equation*}\tag{9.60}\label{m:9.60.eq}
+ \frac{\mathrm dx}{\mathrm dt}=-\frac{ax}{1+bx},\qquad x(0)=x_0>0 .
+\end{equation*}
+本节构造 M–M 方程的精确有限差分格式，并简述如何将结果推广到含有 M–M 函数
+\begin{equation*}\tag{9.61}\label{m:9.61.eq}
+ f(x)=\frac{ax}{1+bx}
+\end{equation*}
+的更复杂模型。
+
+\subsection{M–M 方程的精确解}
+式 \eqref{m:9.60.eq} 可分离变量：
+\begin{equation*}\tag{9.62}\label{m:9.62.eq}
+ \frac{1+bx}{x}\,\mathrm dx=-a\,\mathrm dt .
+\end{equation*}
+在一般的初始条件
+\begin{equation*}\tag{9.63}\label{m:9.63.eq}
+ x(t_0)=x_0
+\end{equation*}
+下，积分得
+\begin{equation*}\tag{9.64}\label{m:9.64.eq}
+ \ln x(t)+bx(t)+at=\ln x_0+bx_0+at_0.
+\end{equation*}
+一般的 $b>0$ 情形不能用关于 $a,b,t_0,x_0,t$ 的初等函数显式表示，却可使用 §8.5 的 Lambert $W$ 函数。其定义关系为
+\begin{equation*}\tag{9.65}\label{m:9.65.eq}
+ W(z)e^{W(z)}=z.
+\end{equation*}
+因此，方程
+\begin{equation*}\tag{9.66}\label{m:9.66.eq}
+ \ln(A+Bx)+Cx=\ln D
+\end{equation*}
+在 $B,C\ne0$、$D>0$ 时可化为
+\begin{equation*}\tag{9.67}\label{m:9.67.eq}
+ x=\frac1C W\!\left(\frac{CD}{B}\exp\!\left(\frac{AC}{B}\right)\right)-\frac AB,
+\end{equation*}
+其中应选满足 $A+Bx>0$ 的实分支。事实上，令 $q=C(x+A/B)$，取指数后即得 $qe^q=(CD/B)e^{AC/B}$。
+
+对 \eqref{m:9.64.eq}，取 $b>0$ 并比较两式，得到
+\begin{equation*}\tag{9.68a}\label{m:9.68a.eq}
+ A=0,\qquad B=1,\qquad C=b,
+\end{equation*}
+\begin{equation*}\tag{9.68b}\label{m:9.68b.eq}
+ \ln D=\ln x_0+bx_0+a(t_0-t),
+\end{equation*}
+即
+\begin{equation*}\tag{9.69}\label{m:9.69.eq}
+ D=x_0e^{bx_0+a(t_0-t)} .
+\end{equation*}
+所以精确解为
+\begin{equation*}\tag{9.70}\label{m:9.70.eq}
+ x(t)=\frac1b W_0\!\left(bx_0e^{bx_0-a(t-t_0)}\right).
+\end{equation*}
+这里 $W_0$ 为在正实轴上取正值的分支。时间指数来自 \eqref{m:9.69.eq}，属于 $W_0$ 的自变量。原书该式将它排在了函数外。
+
+当 $b=0$ 时，方程 \eqref{m:9.60.eq} 简化为
+\begin{equation*}\tag{9.71}\label{m:9.71.eq}
+ \frac{\mathrm dx}{\mathrm dt}=-ax,
+\end{equation*}
+解为
+\begin{equation*}\tag{9.72}\label{m:9.72.eq}
+ x(t)=x_0e^{-a(t-t_0)} .
+\end{equation*}
+用展开
+\begin{equation*}\tag{9.73}\label{m:9.73.eq}
+ W_0(z)=z-z^2+O(z^3),\qquad |z|\ll1,
+\end{equation*}
+可验证 \eqref{m:9.70.eq} 有正确的极限
+\begin{equation*}\tag{9.74}\label{m:9.74.eq}
+ \lim_{b\to0^+}x(t)=x_0e^{-a(t-t_0)}.
+\end{equation*}
+
+\subsection{精确有限差分格式}
+§8.11 说明，若初值问题
+\begin{equation*}\tag{9.75}\label{m:9.75.eq}
+ \frac{\mathrm dx}{\mathrm dt}=F(x),\qquad x(t_0)=x_0
+\end{equation*}
+的解为
+\begin{equation*}\tag{9.76}\label{m:9.76.eq}
+ x(t)=\phi(x_0,t_0,t),
+\end{equation*}
+则精确有限差分格式为
+\begin{equation*}\tag{9.77}\label{m:9.77.eq}
+ x_{k+1}=\phi(x_k,t_k,t_{k+1}),
+\end{equation*}
+其中可取 $t_0=0$、$t_k=kh$、$h=\Delta t$，并记 $x_k=x(t_k)$。对 M–M 方程，利用 \eqref{m:9.70.eq} 得到
+\begin{equation*}\tag{9.78}\label{m:9.78.eq}
+ x_{k+1}=\frac1b W_0\!\left(bx_k e^{bx_k-ah}\right).
+\end{equation*}
+两边减 $x_k$，再除以满足
+\begin{equation*}\tag{9.79}\label{m:9.79.eq}
+ \phi=h+O(h^2)
+\end{equation*}
+的分母函数，得到
+\begin{equation*}\tag{9.80}\label{m:9.80.eq}
+ \frac{x_{k+1}-x_k}{\phi}=\frac{W_0(bx_k e^{bx_k-ah})-bx_k}{b\phi}.
+\end{equation*}
+为了选定 $\phi$，考虑线性方程 \eqref{m:9.71.eq} 的精确格式
+\begin{equation*}\tag{9.81}\label{m:9.81.eq}
+ \frac{x_{k+1}-x_k}{(1-e^{-ah})/a}=-ax_k .
+\end{equation*}
+相应地设
+\begin{equation*}\tag{9.82}\label{m:9.82.eq}
+ \phi(h,a)=\frac{1-e^{-ah}}a\quad(a>0),\qquad \phi(h,0)=h.
+\end{equation*}
+综上，Michaelis–Menten 方程的精确差分形式为
+\begin{equation*}\tag{9.83}\label{m:9.83.eq}
+ \frac{x_{k+1}-x_k}{\phi(h,a)}=
+       \frac{W_0(bx_k e^{bx_k-ah})-bx_k}{b\phi(h,a)} .
+\end{equation*}
+这里 $b=0$ 时用 \eqref{m:9.81.eq} 的连续延拓，$a=0$ 时格式给出 $x_{k+1}=x_k$。
+
+\subsection{讨论}
+对照 \eqref{m:9.60.eq} 与 \eqref{m:9.83.eq}，有
+\begin{equation*}\tag{9.84}\label{m:9.84.eq}
+ t\longmapsto t_k=kh,\qquad
+ x(t)\longmapsto x_k,\qquad
+ \frac{\mathrm dx}{\mathrm dt}\longmapsto
+ \frac{x_{k+1}-x_k}{\phi(h,a)}.
+\end{equation*}
+由于微分方程写成 $\dot x=-f(x)$，故正函数 $f$ 的离散替换为
+\begin{equation*}\tag{9.85}\label{m:9.85.eq}
+ \frac{ax}{1+bx}\longmapsto
+ \frac{bx_k-W_0(bx_k e^{bx_k-ah})}{b\phi(h,a)}.
+\end{equation*}
+原书的右端对应的是 $-f$。分母函数 $\phi(h,a)$ 只取决于以下展开中的线性项：
+\begin{equation*}\tag{9.86}\label{m:9.86.eq}
+ f(x)=\frac{ax}{1+bx}=ax[1-bx+O(b^2x^2)]=ax+\cdots .
+\end{equation*}
+用 $W$ 函数构造这一替换，需要利用精确解的特殊结构，按常规数值积分规则难以直接得到。
+
+Chapwanya、Lubuma 与 Mickens（2013）把这里的结果推广到含 M–M 型项的偏微分方程，例如反应–扩散方程
+\begin{equation*}\tag{9.87}\label{m:9.87.eq}
+ \frac{\partial u}{\partial t}=-\frac{au}{1+bu}+\frac{\partial^2u}{\partial x^2},
+\end{equation*}
+带反应项的输运方程
+\begin{equation*}\tag{9.88}\label{m:9.88.eq}
+ \frac{\partial u}{\partial t}+d\frac{\partial u}{\partial x}=-\frac{au}{1+bu},
+\end{equation*}
+以及输运–反应–扩散方程
+\begin{equation*}\tag{9.89}\label{m:9.89.eq}
+ \frac{\partial u}{\partial t}+d\frac{\partial u}{\partial x}
+   =-\frac{au}{1+bu}+\frac{\partial^2u}{\partial x^2},
+\end{equation*}
+其中 $d$ 为常数。在这些推广中，有限差分格式通常只能近似连续解。构造的重点是保持非负性，即初值和边界数据非负时，得到的离散解也非负。
+% ===== END chapters/09-michaelis-menten.tex =====
+
+% ===== BEGIN chapters/09-duffing.tex =====
+% 原书印页 469–473，上传 PDF 第 493–497 页。
+\section{离散 Duffing 方程}
+
+Jacobi 椭圆函数 $\operatorname{cn}(t,k)$、$\operatorname{sn}(t,k)$ 除了依赖自变量 $t$ 外，还依赖模数 $k$，其中
+\begin{equation*}\tag{9.90}\label{m:9.90.eq}
+ 0\le k^2\le1.
+\end{equation*}
+这些函数在 $k^2<1$ 时关于 $t$ 周期，$k^2=1$ 是退化极限。见 §8.10.1。适当缩放它们，可以给出 Duffing 方程
+\begin{equation*}\tag{9.91}\label{m:9.91.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}+ax+bx^3=0
+\end{equation*}
+的解。特别是，Jacobi 余弦分支可对应于
+\begin{equation*}\tag{9.92}\label{m:9.92.eq}
+ x(0)=1,\qquad x'(0)=0,\qquad a>0,\ b>0,
+\end{equation*}
+而 Jacobi 正弦分支对应于形如
+\begin{equation*}\tag{9.93}\label{m:9.93.eq}
+ x(0)=0,\qquad x'(0)=1,\qquad a>0,\ b<0
+\end{equation*}
+的归一化初值，但还需满足后文的振幅限制。Duffing 方程是二阶常系数非线性方程，有许多科学和工程应用，可视为简谐振子
+\begin{equation*}\tag{9.94}\label{m:9.94.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}+ax=0,\qquad a>0
+\end{equation*}
+的自然推广。关于方程及应用的详细论述，可参见 Kovacic 和 Brennan（2011）所编的文集。本节构造与 Jacobi 余弦解、正弦解对应的精确差分格式。
+
+\subsection{Duffing 微分方程的缩放}
+作线性变换
+\begin{equation*}\tag{9.95}\label{m:9.95.eq}
+ x(t)=Au(\bar t),\qquad t=T\bar t,
+\end{equation*}
+其中 $A\ne0$ 和 $T>0$ 是缩放参数。代入 \eqref{m:9.91.eq}，得到
+\begin{equation*}\tag{9.96}\label{m:9.96.eq}
+ \frac{\mathrm d^2u}{\mathrm d\bar t^2}+(aT^2)u+(bT^2A^2)u^3=0 .
+\end{equation*}
+把 $u,\bar t$ 分别改记为 $x,t$，得缩放后的方程
+\begin{equation*}\tag{9.97}\label{m:9.97.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}+(aT^2)x+(bT^2A^2)x^3=0 .
+\end{equation*}
+这里把 $a,b$ 视为给定系数。通过初值确定 $A$，再将 $T$ 与参数 $k^2$ 联系起来。
+
+\subsection{Jacobi 余弦函数的精确离散化}
+Jacobi 余弦的加法定理为
+\begin{equation*}\tag{9.98}\label{m:9.98.eq}
+ \operatorname{cn}(u+v)=
+ \frac{\operatorname{cn}u\operatorname{cn}v
+       -\operatorname{sn}u\operatorname{dn}u\operatorname{sn}v\operatorname{dn}v}
+      {1-k^2(\operatorname{sn}u)^2(\operatorname{sn}v)^2}.
+\end{equation*}
+为简洁起见，下文在函数的记号中略去模数 $k$。定义
+\begin{equation*}\tag{9.99}\label{m:9.99.eq}
+ t_n=hn,\qquad h=\Delta t,\qquad x_n=\operatorname{cn}(t_n),\qquad n=0,1,2,\ldots .
+\end{equation*}
+将 \eqref{m:9.98.eq} 对 $v=\pm h$ 的两式相加，得
+\begin{equation*}\tag{9.100}\label{m:9.100.eq}
+ x_{n+1}+x_{n-1}=\frac{2(\operatorname{cn}h)x_n}
+                      {1-k^2(\operatorname{sn}h)^2(1-x_n^2)},
+\end{equation*}
+这里已使用
+\begin{equation*}\tag{9.101}\label{m:9.101.eq}
+ [\operatorname{sn}(t_n)]^2=1-[\operatorname{cn}(t_n)]^2=1-x_n^2.
+\end{equation*}
+将分子中的因子改写成
+\begin{equation*}\tag{9.102}\label{m:9.102.eq}
+ (\operatorname{cn}h)x_n=x_n-(1-\operatorname{cn}h)x_n .
+\end{equation*}
+两端同减 $2x_n$，整理后得到
+\begin{equation*}\tag{9.103}\label{m:9.103.eq}
+ \begin{aligned}
+ &\frac{x_{n+1}-2x_n+x_{n-1}}{(\operatorname{sn}h)^2}
+ +2\left[\frac{1-\operatorname{cn}h}{(\operatorname{sn}h)^2}x_n
+               -k^2\frac{x_{n+1}+x_{n-1}}2\right]\\
+ &\qquad +2k^2\frac{x_{n+1}+x_{n-1}}2x_n^2=0 .
+ \end{aligned}
+\end{equation*}
+这是以 $x_n=\operatorname{cn}(t_n,k)$ 为解的二阶非线性差分方程。差商形式要求 $\operatorname{sn}h\ne0$。为确定对应的微分方程，取极限
+\begin{equation*}\tag{9.104}\label{m:9.104.eq}
+ h\to0,\qquad n\to\infty,\qquad t=hn\ \text{固定}.
+\end{equation*}
+使用
+\begin{equation*}\tag{9.105}\label{m:9.105.eq}
+ \operatorname{sn}h=h+O(h^3),\qquad
+ \operatorname{cn}h=1-\tfrac12h^2+O(h^4)
+\end{equation*}
+可得
+\begin{equation*}\tag{9.106}\label{m:9.106.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}+(1-2k^2)x+2k^2x^3=0 .
+\end{equation*}
+与 \eqref{m:9.97.eq} 比较，得到
+\begin{equation*}\tag{9.107}\label{m:9.107.eq}
+ 1-2k^2=aT^2,\qquad 2k^2=bT^2A^2,
+\end{equation*}
+于是
+\begin{equation*}\tag{9.108}\label{m:9.108.eq}
+ T^2=\frac1{a+bA^2},\qquad
+ k^2=\frac{bA^2}{2(a+bA^2)} .
+\end{equation*}
+若 $a>0,b\ge0$，有
+\begin{equation*}\tag{9.109}\label{m:9.109.eq}
+ 0\le k^2<\tfrac12 .
+\end{equation*}
+回到原来的时间变量后，满足 $x(0)=A$、$x'(0)=0$ 的 \eqref{m:9.91.eq} 的解是
+\begin{equation*}\tag{9.110}\label{m:9.110.eq}
+ x(t)=A\operatorname{cn}(t/T,k).
+\end{equation*}
+原书漏写了时间缩放 $1/T$。
+
+\subsection{Jacobi 正弦函数的精确离散化}
+对 Jacobi 正弦，从加法定理
+\begin{equation*}\tag{9.111}\label{m:9.111.eq}
+ \operatorname{sn}(u+v)=
+ \frac{\operatorname{sn}u\operatorname{cn}v\operatorname{dn}v
+       +\operatorname{sn}v\operatorname{cn}u\operatorname{dn}u}
+      {1-k^2(\operatorname{sn}u)^2(\operatorname{sn}v)^2}
+\end{equation*}
+出发。第二项使用 $\operatorname{cn}u$，原书误印为 $\operatorname{cn}v$。另有
+\begin{equation*}\tag{9.112}\label{m:9.112.eq}
+ (\operatorname{dn}u)^2=1-k^2(\operatorname{sn}u)^2
+\end{equation*}
+以及
+\begin{equation*}\tag{9.113}\label{m:9.113.eq}
+ \operatorname{dn}h=1-\tfrac12k^2h^2+O(h^4).
+\end{equation*}
+沿用上一节的方法，可得 $x_n=\operatorname{sn}(t_n,k)$ 所满足的二阶非线性差分方程
+\begin{equation*}\tag{9.114}\label{m:9.114.eq}
+ \begin{aligned}
+ &\frac{x_{n+1}-2x_n+x_{n-1}}{(\operatorname{sn}h)^2}
+ +2\frac{1-(\operatorname{cn}h)(\operatorname{dn}h)}
+          {(\operatorname{sn}h)^2}x_n\\
+ &\qquad -2k^2\frac{x_{n+1}+x_{n-1}}2x_n^2=0 .
+ \end{aligned}
+\end{equation*}
+相应的微分方程为
+\begin{equation*}\tag{9.115}\label{m:9.115.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}+(1+k^2)x-2k^2x^3=0.
+\end{equation*}
+比较 \eqref{m:9.97.eq} 与 \eqref{m:9.115.eq} 得
+\begin{equation*}\tag{9.116}\label{m:9.116.eq}
+ 1+k^2=aT^2,\qquad -2k^2=bT^2A^2 .
+\end{equation*}
+对 $k^2>0$，这些等式要求
+\begin{equation*}\tag{9.117}\label{m:9.117.eq}
+ a>0,\qquad b<0 .
+\end{equation*}
+解得
+\begin{equation*}\tag{9.118}\label{m:9.118.eq}
+ T^2=\frac2{2a-|b|A^2},\qquad k^2=\frac{|b|A^2}{2a-|b|A^2}.
+\end{equation*}
+当 $0<k^2<1$ 时，振幅须满足
+\begin{equation*}\tag{9.119}\label{m:9.119.eq}
+ 0<|A|<\sqrt{\frac a{|b|}},\qquad a>0,\ b<0.
+\end{equation*}
+物理时间中的解为 $A\operatorname{sn}(t/T,k)$，其初速度为 $A/T$。若指定初速度为 $1$，则还需令 $A/T=1$ 并检查 \eqref{m:9.119.eq}。在严格周期的情形，这要求 $a^2>2|b|$。
+
+\subsection{讨论}
+我们已分别为 $\operatorname{cn}(t_n,k)$ 和 $\operatorname{sn}(t_n,k)$ 构造了精确差分方程。两种格式有以下特点。
+
+\begin{enumerate}[label=(\roman*)]
+ \item 由 \eqref{m:9.103.eq}、\eqref{m:9.114.eq} 可见，一阶导数可以取如下离散形式：
+ \begin{equation*}\tag{9.120}\label{m:9.120.eq}
+  \frac{\mathrm dx}{\mathrm dt}\longmapsto
+  \frac{x_{n+1}-x_n}{\operatorname{sn}h}.
+ \end{equation*}
+ 常规前向差分则为
+ \begin{equation*}\tag{9.121}\label{m:9.121.eq}
+  \frac{\mathrm dx}{\mathrm dt}\longmapsto\frac{x_{n+1}-x_n}{h}.
+ \end{equation*}
+ \item 相应的二阶导数为
+ \begin{equation*}\tag{9.122}\label{m:9.122.eq}
+  \frac{\mathrm d^2x}{\mathrm dt^2}\longmapsto
+  \frac{\Delta}{\operatorname{sn}h}\frac{\nabla}{\operatorname{sn}h}x_n
+  =\frac{x_{n+1}-2x_n+x_{n-1}}{(\operatorname{sn}h)^2},
+ \end{equation*}
+ 其中前向、后向差分算子分别为
+ \begin{equation*}\tag{9.123}\label{m:9.123.eq}
+  \Delta f_n=f_{n+1}-f_n,\qquad \nabla f_n=f_n-f_{n-1}.
+ \end{equation*}
+ \item Jacobi 余弦和正弦的离散式中，线性项分别采用下列形式。这里列出的是二阶差分式中线性部分的一半：
+ \begin{equation*}\tag{9.124}\label{m:9.124.eq}
+  \begin{cases}
+   \dfrac{1-\operatorname{cn}h}{(\operatorname{sn}h)^2}x_n
+           -k^2\dfrac{x_{n+1}+x_{n-1}}2,&\operatorname{cn}\text{ 分支},\\[6pt]
+   \dfrac{1-(\operatorname{cn}h)(\operatorname{dn}h)}
+         {(\operatorname{sn}h)^2}x_n,&\operatorname{sn}\text{ 分支}.
+  \end{cases}
+ \end{equation*}
+ \item 非线性立方项采用
+ \begin{equation*}\tag{9.125}\label{m:9.125.eq}
+  x^3\longmapsto\frac{x_{n+1}+x_{n-1}}2 x_n^2 .
+ \end{equation*}
+ \item 完整的离散格式在
+ \begin{equation*}\tag{9.126}\label{m:9.126.eq}
+  (n+1)\longleftrightarrow(n-1)
+ \end{equation*}
+ 下不变。这与 Duffing 方程的时间反演不变性
+ \begin{equation*}\tag{9.127}\label{m:9.127.eq}
+  t\longmapsto-t
+ \end{equation*}
+ 相对应。
+ \item 式 \eqref{m:9.103.eq} 和 \eqref{m:9.114.eq} 可用于数值计算。两式对 $x_{n+1}$ 都是线性的。当该项系数非零时，从 $x_0,x_1$ 可依次显式求出 $x_n$（$n\ge2$）。对 $k^2<1$ 的精确采样轨道，相应系数乘以 $(\operatorname{sn}h)^2$ 后是 $1-k^2(\operatorname{sn}h)^2(1-x_n^2)$（余弦）或 $1-k^2(\operatorname{sn}h)^2x_n^2$（正弦），均严格为正。
+\end{enumerate}
+% ===== END chapters/09-duffing.tex =====
+
+% ===== BEGIN chapters/09-discrete-hamiltonians.tex =====
+% 原书印页 474–479，上传 PDF 第 498–503 页，至 §9.5.3 之前。
+\section{离散 Hamilton 系统}
+
+一个单自由度（DOF）的 Hamilton 系统可由微分方程
+\begin{equation*}\tag{9.128}\label{m:9.128.eq}
+ \ddot x=f(x)
+\end{equation*}
+描述，其中 $\dot x=\mathrm dx/\mathrm dt$，$f$ 为力函数。令
+\begin{equation*}\tag{9.129}\label{m:9.129.eq}
+ y=\frac{\mathrm dx}{\mathrm dt}.
+\end{equation*}
+在 $y\ne0$ 的轨道段上，可将 $y$ 局部视为 $x$ 的函数，并写出
+\begin{equation*}\tag{9.130}\label{m:9.130.eq}
+ \ddot x=\frac{\mathrm d^2x}{\mathrm dt^2}
+        =y\frac{\mathrm dy}{\mathrm dx}.
+\end{equation*}
+积分得到 \eqref{m:9.128.eq} 的第一积分
+\begin{equation*}\tag{9.131}\label{m:9.131.eq}
+ H(x,y)=\frac{y^2}2+V(x)=\text{常数},
+\end{equation*}
+其中
+\begin{equation*}\tag{9.132}\label{m:9.132.eq}
+ V(x)=-\int^x f(z)\,\mathrm dz .
+\end{equation*}
+$H$ 是与 \eqref{m:9.128.eq} 对应的 Hamilton 函数，动能与势能分别为
+\begin{equation*}\tag{9.133}\label{m:9.133.eq}
+ \mathrm{KE}=\frac{y^2}2,\qquad \mathrm{PE}=V(x).
+\end{equation*}
+总能量
+\begin{equation*}\tag{9.134}\label{m:9.134.eq}
+ E=\mathrm{KE}+\mathrm{PE}
+\end{equation*}
+为常数，亦即
+\begin{equation*}\tag{9.135}\label{m:9.135.eq}
+ H(x,y)=E .
+\end{equation*}
+对 Hamilton 函数关于时间求导，得到
+\begin{equation*}\tag{9.136}\label{m:9.136.eq}
+ \frac{\mathrm d}{\mathrm dt}H(x,y)=\frac{\mathrm dE}{\mathrm dt}=0
+\end{equation*}
+以及
+\begin{equation*}\tag{9.137}\label{m:9.137.eq}
+ \begin{aligned}
+ \frac{\mathrm dH}{\mathrm dt}
+ &=\frac{\partial H}{\partial y}\frac{\mathrm dy}{\mathrm dt}
+    +\frac{\partial H}{\partial x}\frac{\mathrm dx}{\mathrm dt}\\
+ &=y\left(\frac{\mathrm dy}{\mathrm dt}+\frac{\mathrm dV}{\mathrm dx}\right)
+ =y\left(\ddot x+\frac{\mathrm dV}{\mathrm dx}\right).
+ \end{aligned}
+\end{equation*}
+由 \eqref{m:9.132.eq}，沿运动方程该式恒为零，包括 $y=0$ 的时刻。反过来，在 $y\ne0$ 处从守恒式可恢复运动方程，而对孤立的转向点可用连续性延拓。若轨道始终静止，仍需用 $f(x)=0$ 验证平衡。
+
+离散时间的单自由度系统应满足什么样的对应关系？考虑替换
+\begin{equation*}\tag{9.138}\label{m:9.138.eq}
+ \begin{aligned}
+ t&\longmapsto t_k=kh,\qquad h=\Delta t,\\
+ x(t)&\longmapsto x_k,\qquad
+ y(t)=\frac{\mathrm dx(t)}{\mathrm dt}\longmapsto y_k,\\
+ H(x,y)&\longmapsto \overline H(x_k,y_k).
+ \end{aligned}
+\end{equation*}
+此时如何选取 $y_k$ 和 $\overline H$？下文沿用 $H$ 记离散 Hamilton 函数，并用具体例子说明几种构造方法。
+
+\subsection{一个主要困难}
+考虑 §9.4 的 Duffing 方程
+\begin{equation*}\tag{9.139}\label{m:9.139.eq}
+ \ddot x+ax+bx^3=0 .
+\end{equation*}
+其 Hamilton 函数为
+\begin{equation*}\tag{9.140}\label{m:9.140.eq}
+ H(x,y)=\frac{y^2}2+\frac a2x^2+\frac b4x^4=E .
+\end{equation*}
+四次项系数由积分得到 $b/4$，原书误印为 $b/a$。一种直接离散方式是
+\begin{equation*}\tag{9.141}\label{m:9.141.eq}
+ \frac{x_{k+1}-2x_k+x_{k-1}}{h^2}+ax_k+bx_k^3=0 .
+\end{equation*}
+改写为
+\begin{equation*}\tag{9.142}\label{m:9.142.eq}
+ \frac{(x_{k+1}-x_k)-(x_k-x_{k-1})}{h^2}=-ax_k-bx_k^3 .
+\end{equation*}
+这里使用了
+\begin{equation*}\tag{9.143}\label{m:9.143.eq}
+ y=\dot x\longmapsto\frac{x_k-x_{k-1}}h .
+\end{equation*}
+将 \eqref{m:9.142.eq} 乘以
+\begin{equation*}\tag{9.144}\label{m:9.144.eq}
+ (x_{k+1}-x_k)+(x_k-x_{k-1})=x_{k+1}-x_{k-1}
+\end{equation*}
+并整理，得
+\begin{equation*}\tag{9.145}\label{m:9.145.eq}
+ \begin{aligned}
+ \frac{(x_{k+1}-x_k)^2}{h^2}+ax_{k+1}x_k+bx_{k+1}x_k^3\\
+&\qquad=\frac{(x_k-x_{k-1})^2}{h^2}+ax_kx_{k-1}+bx_{k-1}x_k^3 .
+ \end{aligned}
+\end{equation*}
+由于两边的三次因子都取在第 $k$ 个节点，两边第三项无法由同一函数平移一个指标得到。因此，这个恒等式无法直接写成 \eqref{m:9.140.eq} 的两点能量守恒式。在线性情形 $b=0$，这一障碍消失。
+
+若写离散 Hamilton 函数为 $H(x_k,p_k)$，并取
+\begin{equation*}\tag{9.146}\label{m:9.146.eq}
+ p_k=\frac{x_k-x_{k-1}}{\phi(h)},\qquad
+ \phi(h)=h+O(h^2),
+\end{equation*}
+其中所选步长使 $\phi(h)\ne0$，则可以记为 $H(x_k,x_{k-1})$，省略对 $h$ 的依赖。我们要求
+\begin{equation*}\tag{9.147}\label{m:9.147.eq}
+ H(x_{k+1},x_k)=H(x_k,x_{k-1}),
+\end{equation*}
+等价地，
+\begin{equation*}\tag{9.148}\label{m:9.148.eq}
+ \Delta H(x_k,x_{k-1})=0 .
+\end{equation*}
+下面说明，如何离散化能量函数中的整数次幂，使构造出的差分格式满足守恒条件。
+
+\subsection{Mickens 的 Hamilton 函数构造}
+再次考察 \eqref{m:9.139.eq} 及其 Hamilton 函数 \eqref{m:9.140.eq}。若还要求时间反演时的对称性，可在构造中令能量的各项在
+\begin{equation*}\tag{9.149}\label{m:9.149.eq}
+ k\longleftrightarrow k-1
+\end{equation*}
+下不变。这里对称性是额外选取的构造条件。对动能及两项势能，一种做法是
+\begin{equation*}\tag{9.150}\label{m:9.150.eq}
+ y^2=\left(\frac{\mathrm dx}{\mathrm dt}\right)^2
+ \longmapsto\left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2,
+\end{equation*}
+\begin{equation*}\tag{9.151}\label{m:9.151.eq}
+ x^2\longmapsto x_k x_{k-1},
+\end{equation*}
+\begin{equation*}\tag{9.152}\label{m:9.152.eq}
+ x^4\longmapsto x_k^2 x_{k-1}^2 .
+\end{equation*}
+后两式是最简形式。还可用更一般的对称齐次多项式
+\begin{equation*}\tag{9.153}\label{m:9.153.eq}
+ x^2\longmapsto
+ \frac{a_1x_k^2+b_1x_k x_{k-1}+a_1x_{k-1}^2}{2a_1+b_1}
+\end{equation*}
+以及
+\begin{equation*}\tag{9.154}\label{m:9.154.eq}
+ x^4\longmapsto
+ \frac{a_2(x_k^4+x_{k-1}^4)+b_2(x_k^3x_{k-1}+x_k x_{k-1}^3)
+       +c_2x_k^2 x_{k-1}^2}{2a_2+2b_2+c_2},
+\end{equation*}
+其中分母非零，归一化使两个节点取同一值 $x$ 时恰为 $x^2$ 或 $x^4$。式 \eqref{m:9.154.eq} 中与 $x_k^3x_{k-1}$ 对应的对称项应为 $x_kx_{k-1}^3$。
+
+由 \eqref{m:9.150.eq}–\eqref{m:9.152.eq}，最简离散 Hamilton 函数为
+\begin{equation*}\tag{9.155}\label{m:9.155.eq}
+ H(x_k,x_{k-1})=\frac12\left(\frac{x_k-x_{k-1}}\phi\right)^2
+                +\frac a2x_k x_{k-1}+\frac b4 x_k^2 x_{k-1}^2 .
+\end{equation*}
+逐项求前向差分。动能项给出
+\begin{equation*}\tag{9.156}\label{m:9.156.eq}
+ \begin{aligned}
+ \Delta\!\left[\frac12\left(\frac{x_k-x_{k-1}}\phi\right)^2\right]
+ &=\frac{(x_{k+1}-x_k)^2-(x_k-x_{k-1})^2}{2\phi^2}\\
+ &=\frac{x_{k+1}-x_{k-1}}2
+   \frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2}.
+ \end{aligned}
+\end{equation*}
+二次项和四次项分别给出
+\begin{equation*}\tag{9.157}\label{m:9.157.eq}
+ \Delta\!\left(\frac a2 x_k x_{k-1}\right)
+   =\frac{x_{k+1}-x_{k-1}}2\, ax_k
+\end{equation*}
+和
+\begin{equation*}\tag{9.158}\label{m:9.158.eq}
+ \begin{aligned}
+ \Delta\!\left(\frac b4x_k^2 x_{k-1}^2\right)
+ &=\frac b4(x_{k+1}^2x_k^2-x_k^2x_{k-1}^2)\\
+ &=\frac{x_{k+1}-x_{k-1}}2\,
+     b\frac{x_{k+1}+x_{k-1}}2x_k^2 .
+ \end{aligned}
+\end{equation*}
+相加可提取公因子 $(x_{k+1}-x_{k-1})/2$。令剩余因子为零，得到离散运动方程
+\begin{equation*}\tag{9.159}\label{m:9.159.eq}
+ \frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2(h)}+ax_k+
+ b\frac{x_{k+1}+x_{k-1}}2x_k^2=0 .
+\end{equation*}
+此式保证 $\Delta H=0$。当 $x_{k+1}=x_{k-1}$ 时，单有守恒恒等式不足以推出 \eqref{m:9.159.eq}，此时用因式分解后的多项式定义格式。运动方程的三项分别采用中心差分
+\begin{equation*}\tag{9.160}\label{m:9.160.eq}
+ \frac{\mathrm d^2x}{\mathrm dt^2}\longmapsto
+ \frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2(h)},
+\end{equation*}
+当前节点的值
+\begin{equation*}\tag{9.161}\label{m:9.161.eq}
+ x\longmapsto x_k
+\end{equation*}
+和跨三个节点的非局部表示
+\begin{equation*}\tag{9.162}\label{m:9.162.eq}
+ x^3\longmapsto\frac{x_{k+1}+x_{k-1}}2 x_k^2 .
+\end{equation*}
+式 \eqref{m:9.159.eq} 在时间反演
+\begin{equation*}\tag{9.163}\label{m:9.163.eq}
+ k+1\longleftrightarrow k-1
+\end{equation*}
+下不变。这源于 $H(u,v)=H(v,u)$。若记运动方程所用的商为
+\begin{equation*}\tag{9.164}\label{m:9.164.eq}
+ \mathcal E(x_{k+1},x_k,x_{k-1})
+ =\frac{H(x_{k+1},x_k)-H(x_k,x_{k-1})}{x_{k+1}-x_{k-1}},
+\end{equation*}
+则交换首尾两点后有
+\begin{equation*}\tag{9.165}\label{m:9.165.eq}
+ \begin{aligned}
+ \mathcal E(x_{k-1},x_k,x_{k+1})
+ &=\frac{H(x_{k-1},x_k)-H(x_k,x_{k+1})}{x_{k-1}-x_{k+1}}\\
+ &=\frac{H(x_{k+1},x_k)-H(x_k,x_{k-1})}{x_{k+1}-x_{k-1}}
+ =\mathcal E(x_{k+1},x_k,x_{k-1}).
+ \end{aligned}
+\end{equation*}
+
+为完整起见，再考虑含 $1,x,x^2,x^3,x^4$ 的 Hamilton 函数
+\begin{equation*}\tag{9.166}\label{m:9.166.eq}
+ H(x,p)=\frac{p^2}2+a_0+a_1x+\frac b2x^2+\frac c3x^3+\frac d4x^4,\qquad p=\dot x .
+\end{equation*}
+其中动能、二次项和四次项可按上述最简形式处理。其余各项可取
+\begin{equation*}\tag{9.167}\label{m:9.167.eq}
+ a_0\longmapsto a_0,\quad
+ x\longmapsto\frac{x_k+x_{k-1}}2,\quad
+ \frac{x^3}3\longmapsto\frac13\frac{x_k^2x_{k-1}+x_kx_{k-1}^2}2 .
+\end{equation*}
+逐项取差分得
+\begin{equation*}\tag{9.168}\label{m:9.168.eq}
+ \begin{aligned}
+ \Delta a_0&=0,\\
+ \Delta\!\left(\frac{x_k+x_{k-1}}2\right)&=\frac{x_{k+1}-x_{k-1}}2,\\
+ \Delta\!\left(\frac{x_k^2x_{k-1}+x_kx_{k-1}^2}{6}\right)
+ &=\frac{x_{k+1}-x_{k-1}}2\,\frac{x_{k+1}+x_k+x_{k-1}}3\,x_k .
+ \end{aligned}
+\end{equation*}
+所以对应于 \eqref{m:9.166.eq}，离散 Hamilton 函数为
+\begin{equation*}\tag{9.169}\label{m:9.169.eq}
+ \begin{aligned}
+ H(x_k,x_{k-1})={}&\frac12\left(\frac{x_k-x_{k-1}}\phi\right)^2
+   +a_0+a_1\frac{x_k+x_{k-1}}2+\frac b2 x_k x_{k-1}\\
+ &+\frac c3\,\frac{x_k^2x_{k-1}+x_kx_{k-1}^2}2
+   +\frac d4 x_k^2x_{k-1}^2 .
+ \end{aligned}
+\end{equation*}
+对应的运动方程是
+\begin{equation*}\tag{9.170}\label{m:9.170.eq}
+ \begin{aligned}
+ &\frac{x_{k+1}-2x_k+x_{k-1}}{\phi^2}+a_1+bx_k\\
+ &\quad+c\frac{x_{k+1}+x_k+x_{k-1}}3x_k
+         +d\frac{x_{k+1}+x_{k-1}}2x_k^2=0 .
+ \end{aligned}
+\end{equation*}
+
+该方法也能推广到势能中的 $n$ 次项，$n\ge5$。偶次 $n=2m$ 的最简表示为
+\begin{equation*}\tag{9.171}\label{m:9.171.eq}
+ \frac{x^n}n=\frac{x^m x^m}{2m}\longmapsto
+              \frac{x_k^m x_{k-1}^m}{2m}.
+\end{equation*}
+奇次 $n=2m+1$ 时取
+\begin{equation*}\tag{9.172}\label{m:9.172.eq}
+ \frac{x^n}n=\frac{x^{m+1}x^m+x^m x^{m+1}}{2(2m+1)}
+ \longmapsto \frac{x_k^{m+1}x_{k-1}^m+x_k^m x_{k-1}^{m+1}}{2(2m+1)}.
+\end{equation*}
+记 $S_j(u,v)=\sum_{i=0}^j u^{j-i}v^i$，则 $u^{j+1}-v^{j+1}=(u-v)S_j(u,v)$。应用 $\Delta$ 后，偶次项给出
+\begin{equation*}\tag{9.173}\label{m:9.173.eq}
+ \Delta\!\left(\frac{x_k^m x_{k-1}^m}{2m}\right)
+ =\frac{x_{k+1}-x_{k-1}}2\, \frac{x_k^m}{m}S_{m-1}(x_{k+1},x_{k-1}).
+\end{equation*}
+奇次项给出
+\begin{equation*}\tag{9.174}\label{m:9.174.eq}
+ \begin{aligned}
+ &\Delta\!\left(\frac{x_k^{m+1}x_{k-1}^{m}+x_k^m x_{k-1}^{m+1}}{2(2m+1)}\right)\\
+ &\quad=\frac{x_{k+1}-x_{k-1}}2\,\frac{x_k^m}{2m+1}
+ \bigl[S_m(x_{k+1},x_{k-1})+x_k S_{m-1}(x_{k+1},x_{k-1})\bigr].
+ \end{aligned}
+\end{equation*}
+% ===== END chapters/09-discrete-hamiltonians.tex =====
+
+% ===== BEGIN chapters/09-discrete-hamiltonians-continued.tex =====
+% 原书印页 480–489，对应上传 PDF 第 504–513 页，止于 §9.6 之前。
+\subsection{势能中的非多项式项}
+上一节的构造也可用于含非多项式势能的系统。下面用三个例子说明。各式中假定 $\phi(h)\ne0$，并在势能及其差商有定义的区域内计算。
+
+\subsubsection*{有理势能}
+有理势能
+\begin{equation*}\tag{9.175}\label{m:9.175.eq}
+  V(x)=-\frac1{1+x^2}
+\end{equation*}
+对应于 Hamilton 函数
+\begin{equation*}\tag{9.176}\label{m:9.176.eq}
+  H(x,p)=\frac{p^2}2-\frac1{1+x^2}
+\end{equation*}
+和运动方程
+\begin{equation*}\tag{9.177}\label{m:9.177.eq}
+  \ddot x=-\frac{2x}{(1+x^2)^2}.
+\end{equation*}
+将势能离散为
+\begin{equation*}\tag{9.178}\label{m:9.178.eq}
+  V(x_k,x_{k-1})=-\frac1{1+x_k x_{k-1}},
+\end{equation*}
+可见 $V(x_k,x_{k-1})=V(x_{k-1},x_k)$。应用 $\Delta$ 算子并通分，得
+\begin{equation*}\tag{9.179}\label{m:9.179.eq}
+  \begin{aligned}
+ \Delta V&=-\frac1{1+x_{k+1}x_k}+\frac1{1+x_k x_{k-1}}\\
+ &=\frac{x_{k+1}-x_{k-1}}2\,
+ \frac{2x_k}{(1+x_{k+1}x_k)(1+x_k x_{k-1})}.
+ \end{aligned}
+\end{equation*}
+由能量差的因式分解可取运动方程
+\begin{equation*}\tag{9.180}\label{m:9.180.eq}
+  \frac{x_{k+1}-2x_k+x_{k-1}}{\phi(h)^2}
+ =-\frac{2x_k}{(1+x_{k+1}x_k)(1+x_kx_{k-1})}.
+\end{equation*}
+左端的分母是 $\phi(h)^2$，与动能的差分 \eqref{m:9.156.eq} 一致。式 \eqref{m:9.177.eq} 右端的分母在网格上用非局部形式
+\begin{equation*}\tag{9.181}\label{m:9.181.eq}
+  (1+x^2)^2\longmapsto(1+x_{k+1}x_k)(1+x_kx_{k-1})
+\end{equation*}
+表示。格式在 $k+1\leftrightarrow k-1$ 下不变。
+
+\subsubsection*{对数势能}
+设
+\begin{equation*}\tag{9.182}\label{m:9.182.eq}
+  V(x)=\ln|x|,\qquad x\ne0.
+\end{equation*}
+相应的 Hamilton 函数与运动方程为
+\begin{equation*}\tag{9.183}\label{m:9.183.eq}
+  H(x,p)=\frac{p^2}2+\ln|x|,\qquad \ddot x=-1/x.
+\end{equation*}
+为说明力的表达式，从
+\begin{equation*}\tag{9.184}\label{m:9.184.eq}
+  F(x)=-\frac{\mathrm dV}{\mathrm dx}
+\end{equation*}
+出发。利用
+\begin{equation*}\tag{9.185}\label{m:9.185.eq}
+  |x|=x\operatorname{sgn}x,\qquad
+\end{equation*}
+其中
+\begin{equation*}\tag{9.186}\label{m:9.186.eq}
+  \operatorname{sgn}x=
+ \begin{cases}1,&x>0,\\0,&x=0,\\-1,&x<0,\end{cases}
+\end{equation*}
+可在两个半轴上直接求导：
+\begin{equation*}\tag{9.187}\label{m:9.187.eq}
+  -\frac{\mathrm d}{\mathrm dx}\ln|x|=
+ \begin{cases}-(\ln x)',&x>0,\\-(\ln(-x))',&x<0.\end{cases}
+\end{equation*}
+原书试图通过对符号函数求导处理原点。在分布意义下，正确的关系是
+\begin{equation*}\tag{9.188}\label{m:9.188.eq}
+  (\operatorname{sgn}x)'=2\delta_0 .
+\end{equation*}
+这里 Dirac 分布 $\delta_0$ 的定义为
+\begin{equation*}\tag{9.189}\label{m:9.189.eq}
+  \langle\delta_0,\eta\rangle=\eta(0)
+ \qquad(\eta\in C_c^\infty(\mathbb R)).
+\end{equation*}
+它无法与 $1/\operatorname{sgn}x$ 作原书所列的相除。因此，力在势能的定义域内直接由 \eqref{m:9.187.eq} 给出
+\begin{equation*}\tag{9.190}\label{m:9.190.eq}
+  F(x)=-1/x\qquad(x\ne0),
+\end{equation*}
+而原点是奇点：
+\begin{equation*}\tag{9.191}\label{m:9.191.eq}
+  \lim_{x\to0^-}F(x)=+\infty,\qquad\lim_{x\to0^+}F(x)=-\infty.
+\end{equation*}
+离散势能取
+\begin{equation*}\tag{9.192}\label{m:9.192.eq}
+  V(x_k,x_{k-1})=\ln\sqrt{|x_k||x_{k-1}|}
+ =\tfrac12\ln(|x_k||x_{k-1}|).
+\end{equation*}
+其差分为
+\begin{equation*}\tag{9.193}\label{m:9.193.eq}
+  \begin{aligned}
+ \Delta V&=\tfrac12\left[\ln(|x_{k+1}||x_k|)-\ln(|x_k||x_{k-1}|)\right]\\
+ &=\tfrac12(\ln|x_{k+1}|-\ln|x_{k-1}|)\\
+ &=\frac{x_{k+1}-x_{k-1}}2
+   \frac{\ln|x_{k+1}|-\ln|x_{k-1}|}{x_{k+1}-x_{k-1}}.
+ \end{aligned}
+\end{equation*}
+相应的离散 Hamilton 函数与运动方程为
+\begin{equation*}\tag{9.194a}\label{m:9.194a.eq}
+  H(x_k,x_{k-1})=\frac12\left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2+
+ \tfrac12\ln(|x_k||x_{k-1}|)
+\end{equation*}
+与
+\begin{equation*}\tag{9.194b}\label{m:9.194b.eq}
+  \frac{x_{k+1}-2x_k+x_{k-1}}{\phi(h)^2}
+ =-\frac{\ln|x_{k+1}|-\ln|x_{k-1}|}{x_{k+1}-x_{k-1}} .
+\end{equation*}
+右端采用如下离散导数：
+\begin{equation*}\tag{9.195}\label{m:9.195.eq}
+  \frac{\mathrm d}{\mathrm dx}\ln|x|\longmapsto
+ \frac{\ln|x_{k+1}|-\ln|x_{k-1}|}{x_{k+1}-x_{k-1}} .
+\end{equation*}
+若首尾节点相等且非零，按连续延拓取其导数 $1/x_{k+1}$。两端点在同一半轴上并趋于 $x\ne0$ 时，差商趋于 $1/x$。
+
+\subsubsection*{绝对值的倒数势能}
+这里考虑
+\begin{equation*}\tag{9.196}\label{m:9.196.eq}
+  V(x)=-\frac1{|x|}=-\frac1{x\operatorname{sgn}x},\qquad x\ne0.
+\end{equation*}
+在每个半轴上，$\operatorname{sgn}x$ 为常数，故
+\begin{equation*}\tag{9.197}\label{m:9.197.eq}
+  F(x)=-\frac{\mathrm dV}{\mathrm dx}=
+ -\frac{\operatorname{sgn}x}{|x|^2},
+\end{equation*}
+也就是
+\begin{equation*}\tag{9.198}\label{m:9.198.eq}
+  F(x)=-\frac1{|x|x}.
+\end{equation*}
+同上一例，求导只在势能的定义域内进行，原点不参与计算。相应的 Hamilton 函数及运动方程为
+\begin{equation*}\tag{9.199}\label{m:9.199.eq}
+  H(x,p)=\frac{p^2}2-\frac1{|x|},
+\end{equation*}
+\begin{equation*}\tag{9.200}\label{m:9.200.eq}
+  \ddot x=-\frac1{|x|x}.
+\end{equation*}
+取对称的离散势能
+\begin{equation*}\tag{9.201}\label{m:9.201.eq}
+  V(x_k,x_{k-1})=-\frac12\left(\frac1{|x_k|}+\frac1{|x_{k-1}|}\right).
+\end{equation*}
+于是
+\begin{equation*}\tag{9.202}\label{m:9.202.eq}
+  \begin{aligned}
+ \Delta V&=-\tfrac12\left(\frac1{|x_{k+1}|}-\frac1{|x_{k-1}|}\right)\\
+ &=\frac{x_{k+1}-x_{k-1}}2
+ \frac{|x_{k+1}|-|x_{k-1}|}{x_{k+1}-x_{k-1}}\,
+ \frac1{|x_{k+1}||x_{k-1}|}.
+ \end{aligned}
+\end{equation*}
+由此得到离散 Hamilton 函数
+\begin{equation*}\tag{9.203}\label{m:9.203.eq}
+  H(x_k,x_{k-1})=\frac12\left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2
+ -\frac12\left(\frac1{|x_k|}+\frac1{|x_{k-1}|}\right)
+\end{equation*}
+和运动方程
+\begin{equation*}\tag{9.204}\label{m:9.204.eq}
+  \frac{x_{k+1}-2x_k+x_{k-1}}{\phi(h)^2}=
+ -\frac{|x_{k+1}|-|x_{k-1}|}{x_{k+1}-x_{k-1}}\,
+   \frac1{|x_{k+1}||x_{k-1}|}.
+\end{equation*}
+对照 \eqref{m:9.200.eq} 可见
+\begin{equation*}\tag{9.205}\label{m:9.205.eq}
+  \frac1{|x|x}=\frac{\operatorname{sgn}x}{x^2}
+ \longmapsto
+ \frac{|x_{k+1}|-|x_{k-1}|}{x_{k+1}-x_{k-1}}\,
+ \frac1{|x_{k+1}||x_{k-1}|}.
+\end{equation*}
+由于
+\begin{equation*}\tag{9.206}\label{m:9.206.eq}
+  \frac{\mathrm d|x|}{\mathrm dx}=\operatorname{sgn}x\qquad(x\ne0),
+\end{equation*}
+符号函数可用
+\begin{equation*}\tag{9.207}\label{m:9.207.eq}
+  \operatorname{sgn}x\longmapsto
+ \frac{|x_{k+1}|-|x_{k-1}|}{x_{k+1}-x_{k-1}}
+\end{equation*}
+离散表示。首尾节点重合且非零时，按连续延拓取该共同节点的符号。
+
+\subsection{辛 Hamilton 原理}
+构造离散 Hamilton 系统的另一种方法是辛积分法。本节的讨论，特别是辛积分子的构造，依据 Hairer 等（2002）§VI.6 与 Mickens（2005）。连续系统的 Hamilton 函数为
+\begin{equation*}\tag{9.208}\label{m:9.208.eq}
+  H(x,p)=\mathrm{KE}+\mathrm{PE}=p^2/2+V(x),
+\end{equation*}
+而 Lagrange 函数为
+\begin{equation*}\tag{9.209}\label{m:9.209.eq}
+  L(x,p)=\mathrm{KE}-\mathrm{PE}=p^2/2-V(x).
+\end{equation*}
+依照前面的离散方法，可取两点的 Lagrange 函数
+\begin{equation*}\tag{9.210}\label{m:9.210.eq}
+  L(x,p)\longmapsto L(x_k,x_{k-1}),
+\end{equation*}
+且令其满足
+\begin{equation*}\tag{9.211}\label{m:9.211.eq}
+  L(x_k,x_{k-1})=L(x_{k-1},x_k).
+\end{equation*}
+为使离散 Lagrange 函数与一个时间步上的作用量具有相同量纲，取
+\begin{equation*}\tag{9.212}\label{m:9.212.eq}
+  L_h(x_k,x_{k-1})=hL(x_k,x_{k-1}).
+\end{equation*}
+对离散作用量在内部节点 $x_k$ 求变分，得到离散 Euler–Lagrange 方程
+\begin{equation*}\tag{9.213}\label{m:9.213.eq}
+  \frac{\partial L_h(x_{k-1},x_k)}{\partial x_k}
+ +\frac{\partial L_h(x_k,x_{k+1})}{\partial x_k}=0.
+\end{equation*}
+在离散 Legendre 变换正则，即混合导数非退化的区域，这一方程给出辛映射。下面以简谐振子为例：
+\begin{equation*}\tag{9.214}\label{m:9.214.eq}
+  \ddot x+x=0.
+\end{equation*}
+其 Lagrange 函数为
+\begin{equation*}\tag{9.215}\label{m:9.215.eq}
+  L(x,p)=p^2/2-x^2/2.
+\end{equation*}
+对二次势能使用乘积替换，得
+\begin{equation*}\tag{9.216}\label{m:9.216.eq}
+  L_h(x_k,x_{k-1})=\frac h2\left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2
+                   -\frac h2 x_k x_{k-1}.
+\end{equation*}
+于是 \eqref{m:9.213.eq} 两项分别为
+\begin{equation*}\tag{9.217a}\label{m:9.217a.eq}
+  \frac{\partial L_h(x_{k-1},x_k)}{\partial x_k}
+ =\frac{h(x_k-x_{k-1})}{\phi(h)^2}-\frac h2x_{k-1},
+\end{equation*}
+\begin{equation*}\tag{9.217b}\label{m:9.217b.eq}
+  \frac{\partial L_h(x_k,x_{k+1})}{\partial x_k}
+ =-\frac{h(x_{k+1}-x_k)}{\phi(h)^2}-\frac h2x_{k+1}.
+\end{equation*}
+令其和为零，得到
+\begin{equation*}\tag{9.218}\label{m:9.218.eq}
+  \frac{x_{k+1}-2x_k+x_{k-1}}{\phi(h)^2}
+ +\frac{x_{k+1}+x_{k-1}}2=0.
+\end{equation*}
+辛格式用首尾节点的平均值表示 $x$，Mickens 格式用 $x_k$。两式均在 $k+1\leftrightarrow k-1$ 下不变。
+
+连续动量为 $p=\dot x$。在辛方法中，按终点变量定义离散动量：
+\begin{equation*}\tag{9.219}\label{m:9.219.eq}
+  p_k=\frac{\partial L_h(x_k,x_{k-1})}{\partial x_k}.
+\end{equation*}
+对
+\begin{equation*}\tag{9.220}\label{m:9.220.eq}
+  L_h(x_k,x_{k-1})=\frac h2\left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2
+                   -hV(x_k,x_{k-1})
+\end{equation*}
+求导，得
+\begin{equation*}\tag{9.221}\label{m:9.221.eq}
+  p_k=\frac{x_k-x_{k-1}}{D(h)}-h\frac{\partial V(x_k,x_{k-1})}{\partial x_k},
+\end{equation*}
+其中
+\begin{equation*}\tag{9.222}\label{m:9.222.eq}
+  D(h)=\frac{\phi(h)^2}{h}.
+\end{equation*}
+由 $\phi(h)=h+O(h^2)$，得到
+\begin{equation*}\tag{9.223}\label{m:9.223.eq}
+  D(h)=h+O(h^2).
+\end{equation*}
+因此，两种构造的分母函数分别为
+\begin{equation*}\tag{9.224}\label{m:9.224.eq}
+  \text{Mickens 方法：}\ \phi(h),\qquad
+ \text{辛方法：}\ D(h)=\phi(h)^2/h.
+\end{equation*}
+离散动量里的速度部分分别取
+\begin{equation*}\tag{9.225}\label{m:9.225.eq}
+  \frac{\mathrm dx}{\mathrm dt}\longmapsto
+ \begin{cases}
+ (x_k-x_{k-1})/\phi(h),&\text{Mickens 方法},\\
+ (x_k-x_{k-1})/D(h),&\text{辛方法}.
+ \end{cases}
+\end{equation*}
+两者采用相同的二阶差分表示
+\begin{equation*}\tag{9.226}\label{m:9.226.eq}
+  \frac{\mathrm d^2x}{\mathrm dt^2}\longmapsto
+ \frac{x_{k+1}-2x_k+x_{k-1}}{\phi(h)^2}.
+\end{equation*}
+由 \eqref{m:9.221.eq}，辛方法的动量还含势能梯度项。当 $\phi(h)=h$ 时，有
+\begin{equation*}\tag{9.227}\label{m:9.227.eq}
+  p_k^{\mathrm{sym}}=p_k^{\mathrm{Mickens}}-
+                  h\frac{\partial V(x_k,x_{k-1})}{\partial x_k}.
+\end{equation*}
+简谐振子的离散势能为
+\begin{equation*}\tag{9.228}\label{m:9.228.eq}
+  V(x_k,x_{k-1})=\tfrac12 x_kx_{k-1},
+\end{equation*}
+从而
+\begin{equation*}\tag{9.229}\label{m:9.229.eq}
+  p_k=\frac{x_k-x_{k-1}}{D(h)}-\tfrac h2 x_{k-1}.
+\end{equation*}
+下面用两个系统说明辛方法。与 Mickens 的最简构造相比，这一方法可产生更复杂的离散方程。
+
+\subsubsection*{Duffing 型系统}
+考虑广义 Duffing 方程
+\begin{equation*}\tag{9.230}\label{m:9.230.eq}
+  \ddot x+\omega^2x+fx^2+gx^3=0,
+\end{equation*}
+其 Lagrange 函数为
+\begin{equation*}\tag{9.231}\label{m:9.231.eq}
+  L(x,p)=\tfrac12p^2-\tfrac12\omega^2x^2-\tfrac13fx^3-\tfrac14gx^4 .
+\end{equation*}
+记 $u=x_k,v=x_{k-1}$。将各次幂作对称替换：
+\begin{equation*}\tag{9.232a}\label{m:9.232a.eq}
+  x^2\longmapsto Q_2(u,v)=\frac{a(u^2+v^2)+buv}{2a+b},
+\end{equation*}
+\begin{equation*}\tag{9.232b}\label{m:9.232b.eq}
+  x^3\longmapsto Q_3(u,v)=
+ \frac{a_1(u^3+v^3)+b_1(u^2v+uv^2)}{2(a_1+b_1)},
+\end{equation*}
+\begin{equation*}\tag{9.232c}\label{m:9.232c.eq}
+  x^4\longmapsto Q_4(u,v)=
+ \frac{a_2(u^4+v^4)+b_2(u^3v+uv^3)+c_2u^2v^2}{2a_2+2b_2+c_2}.
+\end{equation*}
+各系数均非负，且各分母非零。立方项按 $Q_3(u,u)=u^3$ 归一化，分母应为 $2(a_1+b_1)$。记 $w=x_{k+1}$。将 \eqref{m:9.213.eq} 展开，可得
+\begin{equation*}\tag{9.233}\label{m:9.233.eq}
+  \begin{aligned}
+ 0={}&\frac{w-2u+v}{\phi(h)^2}+\omega^2\frac{4au+b(w+v)}{2(2a+b)}\\
+ &+f\frac{6a_1u^2+b_1[w^2+v^2+2u(w+v)]}{6(a_1+b_1)}\\
+ &+g\frac{8a_2u^3+b_2[w^3+v^3+3u^2(w+v)]+2c_2u(w^2+v^2)}
+              {4(2a_2+2b_2+c_2)} .
+ \end{aligned}
+\end{equation*}
+离散动量则由 \eqref{m:9.219.eq} 求得
+\begin{equation*}\tag{9.234}\label{m:9.234.eq}
+  \begin{aligned}
+ p_k={}&\frac{u-v}{D(h)}-\frac{\omega^2h}{2}\frac{2au+bv}{2a+b}\\
+ &-\frac{fh}{3}\frac{3a_1u^2+b_1(2uv+v^2)}{2(a_1+b_1)}\\
+ &-\frac{gh}{4}
+   \frac{4a_2u^3+b_2(3u^2v+v^3)+2c_2uv^2}{2a_2+2b_2+c_2}.
+ \end{aligned}
+\end{equation*}
+势能梯度均按终点 $u=x_k$ 求导。给定 $v,u$ 后，利用 \eqref{m:9.233.eq} 确定 $w$。一般情况下，该式对 $w$ 为三次方程，还需选择和连续极限相容的局部解支，这使数值计算更复杂。
+
+\subsubsection*{Hénon–Heiles 系统}
+Hénon–Heiles 方程是一个重要的耦合动力系统模型，其 Lagrange 函数为
+\begin{equation*}\tag{9.235}\label{m:9.235.eq}
+  L(x,\dot x;y,\dot y)
+ =\tfrac12(\dot x^2+\dot y^2)-\tfrac12(x^2+y^2)+\tfrac13y^3-x^2y.
+\end{equation*}
+相应的运动方程为
+\begin{equation*}\tag{9.236}\label{m:9.236.eq}
+  \ddot x+x+2xy=0,\qquad \ddot y+y-y^2+x^2=0.
+\end{equation*}
+可取如下离散 Lagrange 函数：
+\begin{equation*}\tag{9.237}\label{m:9.237.eq}
+  \begin{aligned}
+ L_h(x_k,x_{k-1};y_k,y_{k-1})={}&
+ \frac h2\left[
+ \left(\frac{x_k-x_{k-1}}{\phi(h)}\right)^2+
+ \left(\frac{y_k-y_{k-1}}{\phi(h)}\right)^2
+ \right]\\
+ &-\tfrac h2(x_kx_{k-1}+y_ky_{k-1})
+  +\tfrac h6(y_k^2 y_{k-1}+y_k y_{k-1}^2)\\
+ &-\tfrac h2 x_k x_{k-1}(y_k+y_{k-1}).
+ \end{aligned}
+\end{equation*}
+对 $x_k$ 的变分方程为
+\begin{equation*}\tag{9.238}\label{m:9.238.eq}
+  \frac{\partial L_h(x_{k-1},x_k;y_{k-1},y_k)}{\partial x_k}
+ +\frac{\partial L_h(x_k,x_{k+1};y_k,y_{k+1})}{\partial x_k}=0.
+\end{equation*}
+另一条方程由
+\begin{equation*}\tag{9.239}\label{m:9.239.eq}
+  \frac{\partial}{\partial x_k}\longmapsto\frac{\partial}{\partial y_k}
+\end{equation*}
+得到。展开以上两式，可得
+\begin{equation*}\tag{9.240}\label{m:9.240.eq}
+  \begin{aligned}
+ 0={}&\frac{x_{k+1}-2x_k+x_{k-1}}{\phi(h)^2}+\frac{x_{k+1}+x_{k-1}}{2}\\
+ &+x_{k+1}\frac{y_{k+1}+y_k}{2}
+  +x_{k-1}\frac{y_k+y_{k-1}}{2},
+ \end{aligned}
+\end{equation*}
+以及
+\begin{equation*}\tag{9.241}\label{m:9.241.eq}
+  \begin{aligned}
+ 0={}&\frac{y_{k+1}-2y_k+y_{k-1}}{\phi(h)^2}+\frac{y_{k+1}+y_{k-1}}2\\
+ &-\frac{y_{k+1}^2+2y_k(y_{k+1}+y_{k-1})+y_{k-1}^2}{6}
+   +x_k\frac{x_{k+1}+x_{k-1}}2 .
+ \end{aligned}
+\end{equation*}
+两个动量分别为
+\begin{equation*}\tag{9.242}\label{m:9.242.eq}
+  p_k^{(x)}=\frac{x_k-x_{k-1}}{D(h)}
+           -\frac h2(1+y_k+y_{k-1})x_{k-1},
+\end{equation*}
+\begin{equation*}\tag{9.243}\label{m:9.243.eq}
+  p_k^{(y)}=\frac{y_k-y_{k-1}}{D(h)}-\frac h2y_{k-1}
+          +\frac h6(2y_k y_{k-1}+y_{k-1}^2)-\frac h2 x_kx_{k-1},
+\end{equation*}
+其中 $D(h)=\phi(h)^2/h$。这两个表达式是把 \eqref{m:9.237.eq} 对终点变量分别求导得到的，与原书印出的符号和下标有所不同。
+
+\subsection{讨论}
+本节给出构造离散 Hamilton 系统的两种方法。Mickens 方法直接令离散能量沿轨道守恒，并在选取离散 Hamilton 函数时施加对称性
+\begin{equation*}\tag{9.244}\label{m:9.244.eq}
+  H(x_k,x_{k-1})=H(x_{k-1},x_k).
+\end{equation*}
+由此构造的运动方程在 $k+1\leftrightarrow k-1$ 下不变，对应于连续保守方程的时间反演 $t\mapsto-t$。使用对称两点 Lagrange 函数的辛方法也给出反演不变的方程。在正则条件下它保持辛结构，一般不能由此推出原 Hamilton 函数严格不变。原书把两种方法的保持性质都称为能量守恒，须区分。
+
+两种方法都能采用非局部势能替换，例如 $x^2\mapsto x_kx_{k-1}$，但分别从离散能量与离散作用量出发。它们的离散动量公式不同，分母 $\phi(h)$ 和 $\phi(h)^2/h$ 相关而通常不同。势能梯度的差异还会使动量相差 $O(h)$ 的项。上述例子中，Mickens 最简构造的运动方程较易计算。选择数值方法时，应根据具体问题与计算目的确定所需保持的结构。
+% ===== END chapters/09-discrete-hamiltonians-continued.tex =====
+
+% ===== BEGIN chapters/09-schrodinger-asymptotics.tex =====
+% 原书印页 490–499，对应上传 PDF 第 514–523 页，止于 §9.7 之前。
+\section{Schrödinger 型差分方程的渐近解}
+
+Schrödinger 型微分方程具有形式
+\begin{equation*}\tag{9.245}\label{m:9.245.eq}
+  y''(x)+f(x)y(x)=0,\qquad y'=\mathrm dy/\mathrm dx .
+\end{equation*}
+其名称来自原子物理中的定态 Schrödinger 方程
+\begin{equation*}\tag{9.246}\label{m:9.246.eq}
+  -\frac{\hbar^2}{2m}\phi''(x)+V(x)\phi(x)=E\phi(x).
+\end{equation*}
+事实上，作对应
+\begin{equation*}\tag{9.247}\label{m:9.247.eq}
+  \phi(x)\longmapsto y(x),\qquad \frac{2m}{\hbar^2}[E-V(x)]\longmapsto f(x)
+\end{equation*}
+即可得到 \eqref{m:9.245.eq}。
+
+一般二阶线性方程
+\begin{equation*}\tag{9.248}\label{m:9.248.eq}
+  y''(x)+p(x)y'(x)+q(x)y(x)=0
+\end{equation*}
+也能化为
+\begin{equation*}\tag{9.249}\label{m:9.249.eq}
+  u''(x)+Q(x)u(x)=0,
+\end{equation*}
+其中
+\begin{equation*}\tag{9.250}\label{m:9.250.eq}
+  Q(x)=q(x)-\tfrac12 p'(x)-\tfrac14p(x)^2.
+\end{equation*}
+所用的变量代换是
+\begin{equation*}\tag{9.251}\label{m:9.251.eq}
+  y(x)=u(x)e^{-I(x)},
+\end{equation*}
+且
+\begin{equation*}\tag{9.252}\label{m:9.252.eq}
+  I(x)=\tfrac12\int^x p(\bar x)\,\mathrm d\bar x .
+\end{equation*}
+例如，Bessel 方程
+\begin{equation*}\tag{9.253}\label{m:9.253.eq}
+  y''(x)+\frac1x y'(x)+\left(1-\frac{n^2}{x^2}\right)y(x)=0
+\end{equation*}
+对应
+\begin{equation*}\tag{9.254}\label{m:9.254.eq}
+  p(x)=1/x,\qquad q(x)=1-n^2/x^2 .
+\end{equation*}
+在不跨过原点的区间内可取
+\begin{equation*}\tag{9.255}\label{m:9.255.eq}
+  I(x)=\tfrac12\int^x\frac{\mathrm d\bar x}{\bar x}=\tfrac12\ln|x|,
+\end{equation*}
+于是
+\begin{equation*}\tag{9.256}\label{m:9.256.eq}
+  e^{-I(x)}=1/\sqrt{|x|},
+\end{equation*}
+从而
+\begin{equation*}\tag{9.257}\label{m:9.257.eq}
+  y(x)=u(x)/\sqrt{|x|}.
+\end{equation*}
+变换后 $u(x)$ 满足
+\begin{equation*}\tag{9.258}\label{m:9.258.eq}
+  u''(x)+\left(1+\frac{1-4n^2}{4x^2}\right)u(x)=0.
+\end{equation*}
+原书漏印了方括号后的因子 $u(x)$。
+
+再以 Airy 方程为例：
+\begin{equation*}\tag{9.259}\label{m:9.259.eq}
+  y''(x)+xy(x)=0.
+\end{equation*}
+在 $x>0$ 上，令
+\begin{equation*}\tag{9.260}\label{m:9.260.eq}
+  s=\tfrac23 x^{3/2},\qquad w(s)=x^{1/4}y(x).
+\end{equation*}
+两次应用链式法则，得到
+\begin{equation*}\tag{9.261}\label{m:9.261.eq}
+  \frac{\mathrm d^2w}{\mathrm ds^2}+\left(1+\frac{5}{36s^2}\right)w(s)=0.
+\end{equation*}
+这里 $5/(36s^2)=5/(16x^3)$，来自对 $x^{-1/4}$ 求二阶导数。原书把该系数印作 $1/18$。
+
+两个例子都可归约到单参数方程
+\begin{equation*}\tag{9.262}\label{m:9.262.eq}
+  y''(x)+\left(1+\frac{\beta}{x^2}\right)y(x)=0,
+\end{equation*}
+其中 Bessel 情形的 $\beta=(1-4n^2)/4$，Airy 情形的 $\beta=5/36$。在科学和工程问题中，常需研究解在 $x$ 大时的行为。以 \eqref{m:9.258.eq} 的 $n=0$ 情形为例，将 $u(x)$ 改记为 $y(x)$：
+\begin{equation*}\tag{9.263}\label{m:9.263.eq}
+  y''(x)+\left(1+\frac1{4x^2}\right)y(x)=0.
+\end{equation*}
+其大 $x$ 的渐近展开为
+\begin{equation*}\tag{9.264}\label{m:9.264.eq}
+  \begin{aligned}
+ y(x)={}&A\left(\sin x-\frac{\cos x}{8x}-\frac{9\sin x}{2(8x)^2}\right)\\
+       &+B\left(\cos x+\frac{\sin x}{8x}-\frac{9\cos x}{2(8x)^2}\right)
+         +O(x^{-3}).
+ \end{aligned}
+\end{equation*}
+从物理上说，若该系统有特征长度 $L$，这里的“大 $x$”意味着
+\begin{equation*}\tag{9.265}\label{m:9.265.eq}
+  x\gg L.
+\end{equation*}
+
+本节先简述 \eqref{m:9.245.eq} 的四种差分格式，重点考察
+\begin{equation*}\tag{9.266}\label{m:9.266.eq}
+  f(x)=1+\frac1{4x^2}.
+\end{equation*}
+在网格
+\begin{equation*}\tag{9.267}\label{m:9.267.eq}
+  x_k=hk,\qquad h=\Delta x>0,\qquad y(x)\longmapsto y_k
+\end{equation*}
+上，对 $k\ge1$ 有
+\begin{equation*}\tag{9.268}\label{m:9.268.eq}
+  f(x)\longmapsto f_k=1+\frac1{4h^2k^2}.
+\end{equation*}
+本例在 $x=0$ 奇异，格式只在所需的各个节点均避开原点时使用。随后给出求差分解渐近展开的方法，并比较四种格式在大 $x_k$ 时的行为。
+
+\subsection{四种有限差分格式}
+最简单的差分格式是
+\begin{equation*}\tag{9.269}\label{m:9.269.eq}
+  \frac{y_{k+1}-2y_k+y_{k-1}}{h^2}+f_k y_k=0.
+\end{equation*}
+这里作了替换
+\begin{equation*}\tag{9.270}\label{m:9.270.eq}
+  \begin{aligned}
+ y(x)&\longmapsto y_k,\qquad f(x)\longmapsto f_k=f(x_k),\\
+ y''(x)&\longmapsto (y_{k+1}-2y_k+y_{k-1})/h^2 .
+ \end{aligned}
+\end{equation*}
+称此为标准（S）格式，也可写成
+\begin{equation*}\tag{9.271}\label{m:9.271.eq}
+  y_{k+1}+y_{k-1}=2(1-\tfrac12h^2 f_k)y_k .
+\end{equation*}
+第二种为 Numerov（N）格式。记 $\gamma_k=1+h^2 f_k/12$，则
+\begin{equation*}\tag{9.272}\label{m:9.272.eq}
+  \gamma_{k+1}y_{k+1}+\gamma_{k-1}y_{k-1}
+  =2(1-\tfrac5{12}h^2 f_k)y_k,
+\end{equation*}
+这等价于
+\begin{equation*}\tag{9.273}\label{m:9.273.eq}
+  \frac{y_{k+1}-2y_k+y_{k-1}}{h^2}
+ +\tfrac1{12}(f_{k+1}y_{k+1}+10f_k y_k+f_{k-1}y_{k-1})=0 .
+\end{equation*}
+在该格式中，$f(x)y(x)$ 采用跨三个网格点的非局部表示
+\begin{equation*}\tag{9.274}\label{m:9.274.eq}
+  f(x)y(x)\longmapsto
+ \tfrac1{12}(f_{k+1}y_{k+1}+10f_k y_k+f_{k-1}y_{k-1}).
+\end{equation*}
+第三种为 Mickens–Ramadhani（MR）格式：
+\begin{equation*}\tag{9.275}\label{m:9.275.eq}
+  \frac{y_{k+1}-2y_k+y_{k-1}}{(4/f_k)\sin^2(h\sqrt{f_k}/2)}
+ +f_k y_k=0.
+\end{equation*}
+其构造从常系数方程
+\begin{equation*}\tag{9.276}\label{m:9.276.eq}
+  y''(x)+fy(x)=0
+\end{equation*}
+出发。对 $f>0$，该方程的采样值满足
+\begin{equation*}\tag{9.277}\label{m:9.277.eq}
+  \frac{y_{k+1}-2y_k+y_{k-1}}{(4/f)\sin^2(h\sqrt f/2)}
+ +f y_k=0.
+\end{equation*}
+在非退化步长下，这是精确差分格式。分母为零时应回到余弦递推，并按 §8.11 处理相容初值。将常数 $f$ 换成节点值 $f_k$ 就得到 \eqref{m:9.275.eq}，还可写为
+\begin{equation*}\tag{9.278}\label{m:9.278.eq}
+  y_{k+1}+y_{k-1}=2\cos(h\sqrt{f_k})y_k .
+\end{equation*}
+Chen 等（1993）进一步给出 Numerov–Mickens 组合（CNM）格式：
+\begin{equation*}\tag{9.279}\label{m:9.279.eq}
+  \gamma_{k+1}y_{k+1}+\gamma_{k-1}y_{k-1}
+ =2\cos(h\sqrt{f_k})\,\gamma_k y_k .
+\end{equation*}
+右端以同一个 $\gamma_k=1+h^2 f_k/12$ 加权，使它在 $f$ 为常数时退化为精确余弦递推。原书左端重复了 $y_{k+1}$，右端权重也与后面的渐近计算不符。把 \eqref{m:9.279.eq} 整理成
+\begin{equation*}\tag{9.280}\label{m:9.280.eq}
+  \begin{aligned}
+ y_{k+1}+y_{k-1}={}&2\cos(h\sqrt{f_k})y_k\\
+ &-\tfrac{h^2}{12}\bigl[f_{k+1}y_{k+1}+f_{k-1}y_{k-1}
+       -2\cos(h\sqrt{f_k})f_k y_k\bigr].
+ \end{aligned}
+\end{equation*}
+四种格式对网格项的处理方式各不相同。
+
+\subsection{差分方程的渐近计算}
+标准格式和 MR 格式直接具有形式
+\begin{equation*}\tag{9.281}\label{m:9.281.eq}
+  y_{k+1}+y_{k-1}=2\sigma_k y_k .
+\end{equation*}
+对于 N 与 CNM，先在 $\gamma_k\ne0$ 的节点取新未知量 $Y_k=\gamma_k y_k$，对应方程即为 \eqref{m:9.281.eq} 的形式。以下仍用 $y_k$ 表示这个标准形中的未知量。设
+\begin{equation*}\tag{9.282}\label{m:9.282.eq}
+  \sigma_k=A_0+\frac{A_1}{k}+\frac{A_2}{k^2}+\frac{A_3}{k^3}+O(k^{-4}),
+\end{equation*}
+形式解设为
+\begin{equation*}\tag{9.283}\label{m:9.283.eq}
+  y_k=k^\theta e^{B_0 k}
+ \left(1+\frac{B_1}{k}+\frac{B_2}{k^2}+\frac{B_3}{k^3}+O(k^{-4})\right).
+\end{equation*}
+待定的 $\theta,B_0,B_1,B_2,B_3$ 可以为复数。首先使用二项式展开
+\begin{equation*}\tag{9.284}\label{m:9.284.eq}
+  \begin{aligned}
+ (k\pm1)^n=k^n\biggl(1&\pm\frac n k+\frac{n(n-1)}{2k^2}\\
+              &\pm\frac{n(n-1)(n-2)}{6k^3}+O(k^{-4})\biggr).
+ \end{aligned}
+\end{equation*}
+为简写，令 $q_2=\theta(\theta-1)/2$，$q_3=\theta(\theta-1)(\theta-2)/6$。将 $k$ 替为 $k+1$，得
+\begin{equation*}\tag{9.285}\label{m:9.285.eq}
+  \begin{aligned}
+ \frac{y_{k+1}}{k^\theta e^{B_0(k+1)}}={}&1+\frac{B_1+\theta}{k}
+ +\frac{B_2+(\theta-1)B_1+q_2}{k^2}\\
+ &+\frac{B_3+(\theta-2)B_2+(1-\theta+q_2)B_1+q_3}{k^3}
+  +O(k^{-4}).
+ \end{aligned}
+\end{equation*}
+同样，
+\begin{equation*}\tag{9.286}\label{m:9.286.eq}
+  \begin{aligned}
+ \frac{y_{k-1}}{k^\theta e^{B_0(k-1)}}={}&1+\frac{B_1-\theta}{k}
+ +\frac{B_2-(\theta-1)B_1+q_2}{k^2}\\
+ &+\frac{B_3-(\theta-2)B_2+(1-\theta+q_2)B_1-q_3}{k^3}
+  +O(k^{-4}).
+ \end{aligned}
+\end{equation*}
+右端乘积为
+\begin{equation*}\tag{9.287}\label{m:9.287.eq}
+  \begin{aligned}
+ \frac{2\sigma_k y_k}{2k^\theta e^{B_0k}}={}&
+ A_0+\frac{A_0B_1+A_1}{k}+\frac{A_0B_2+A_1B_1+A_2}{k^2}\\
+ &+\frac{A_0B_3+A_1 B_2+A_2B_1+A_3}{k^3}+O(k^{-4}).
+ \end{aligned}
+\end{equation*}
+三阶项中出现 $A_0B_3$ 和 $A_2B_1$，原书分别误写为 $A_0A_3$ 和 $A_2A_1$。逐阶配平得到
+\begin{equation*}\tag{9.288}\label{m:9.288.eq}
+  e^{B_0}+e^{-B_0}=2A_0,
+\end{equation*}
+\begin{equation*}\tag{9.289}\label{m:9.289.eq}
+  e^{B_0}(B_1+\theta)+e^{-B_0}(B_1-\theta)=2(A_0B_1+A_1),
+\end{equation*}
+\begin{equation*}\tag{9.290}\label{m:9.290.eq}
+  \cosh(B_0)(B_2+q_2)+\sinh(B_0)(\theta-1)B_1
+ =A_0B_2+A_1B_1+A_2,
+\end{equation*}
+以及
+\begin{equation*}\tag{9.291}\label{m:9.291.eq}
+  \begin{aligned}
+ &\cosh(B_0)[B_3+(1-\theta+q_2)B_1]
+      +\sinh(B_0)[(\theta-2)B_2+q_3]\\
+ &\qquad = A_0B_3+A_1B_2+A_2B_1+A_3 .
+ \end{aligned}
+\end{equation*}
+令 $C=\cosh B_0$、$S=\sinh B_0$。当 $A_0^2\ne1$ 时，两个特征根不同，$S\ne0$。由上列各式依次得
+\begin{equation*}\tag{9.292}\label{m:9.292.eq}
+  e^{B_0}=A_0\pm\sqrt{A_0^2-1},
+ \qquad B_0=\log\!\left(A_0\pm\sqrt{A_0^2-1}\right),
+\end{equation*}
+\begin{equation*}\tag{9.293}\label{m:9.293.eq}
+  \theta=A_1/S,
+\end{equation*}
+\begin{equation*}\tag{9.294}\label{m:9.294.eq}
+  B_1=\frac{Cq_2-A_2}{S},
+\end{equation*}
+\begin{equation*}\tag{9.295}\label{m:9.295.eq}
+  B_2=\frac{[C(1-\theta+q_2)-A_2]B_1+Sq_3-A_3}{2S}.
+\end{equation*}
+式 \eqref{m:9.294.eq} 中 $A_2$ 的符号，以及 \eqref{m:9.295.eq} 的三阶项，都以 \eqref{m:9.290.eq}、\eqref{m:9.291.eq} 为准。两个特征根各给出一种形式展开。重根 $A_0=\pm1$ 不能套用上述除以 $S$ 的公式。
+
+当 $A_1=0$ 时，$\theta=0$，于是系数化为
+\begin{equation*}\tag{9.296}\label{m:9.296.eq}
+  \sigma_k=A_0+\frac{A_2}{k^2}+\frac{A_3}{k^3}+O(k^{-4}).
+\end{equation*}
+在原子物理中，$A_1/k$ 对应 Coulomb 势的 $1/x$ 量级。下例取 $A_1=0$，两特征根为互异单位复数。用两支截断式组成近似基本矩阵，其行列式远离零，单步残差为 $O(k^{-4})$。从无穷远反向校正，累积尾误差为 $O(\sum_{j\ge k}j^{-4})=O(k^{-3})$，故两支展开均可实现。
+
+\subsection{一个例子}
+考察方程
+\begin{equation*}\tag{9.297}\label{m:9.297.eq}
+  y''(x)+\left(1+\frac1{4x^2}\right)y(x)=0
+\end{equation*}
+（见 \eqref{m:9.263.eq}）。这里
+\begin{equation*}\tag{9.298}\label{m:9.298.eq}
+  f(x)=1+\frac1{4x^2},
+\end{equation*}
+从而
+\begin{equation*}\tag{9.299}\label{m:9.299.eq}
+  f_k=f(hk)=1+\frac1{4h^2k^2}.
+\end{equation*}
+先计算 MR 格式：
+\begin{equation*}\tag{9.300}\label{m:9.300.eq}
+  y_{k+1}+y_{k-1}=2\cos\!\left(h\sqrt{1+\frac1{4h^2k^2}}\right)y_k .
+\end{equation*}
+于是
+\begin{equation*}\tag{9.301}\label{m:9.301.eq}
+  \sigma_k=\cos\!\left(h\sqrt{1+\frac1{4h^2k^2}}\right).
+\end{equation*}
+固定 $h$，在大 $k$ 时展开：
+\begin{equation*}\tag{9.302}\label{m:9.302.eq}
+  2\sigma_k=2\cos h-\frac{\sin h}{4h}\frac1{k^2}+O(k^{-4}).
+\end{equation*}
+因此
+\begin{equation*}\tag{9.303}\label{m:9.303.eq}
+  A_0=\cos h,\qquad A_1=A_3=0,\qquad A_2=-\frac{\sin h}{8h}.
+\end{equation*}
+若 $0<h<\pi$，选择 $B_0=\mathrm i h$ 的分支。代入 \eqref{m:9.292.eq}–\eqref{m:9.295.eq}，得
+\begin{equation*}\tag{9.304a}\label{m:9.304a.eq}
+  \theta=0,\qquad B_0=\mathrm i h,\qquad B_1=-\frac{\mathrm i}{8h},
+\end{equation*}
+\begin{equation*}\tag{9.304b}\label{m:9.304b.eq}
+  B_2=-\frac{\cos h+\sin h/(8h)}{16h\sin h}.
+\end{equation*}
+另一个分支是共轭支。令 $x_k=hk$，取实部和虚部的线性组合，得到
+\begin{equation*}\tag{9.305}\label{m:9.305.eq}
+  \begin{aligned}
+ y_k^{(\mathrm{MR})}={}&A\left[\sin x_k-\frac{\cos x_k}{8x_k}
+                  -\alpha(h)\frac{9\sin x_k}{2(8x_k)^2}\right]\\
+ &+B\left[\cos x_k+\frac{\sin x_k}{8x_k}
+                  -\alpha(h)\frac{9\cos x_k}{2(8x_k)^2}\right]+O(x_k^{-3}),
+ \end{aligned}
+\end{equation*}
+其中
+\begin{equation*}\tag{9.306}\label{m:9.306.eq}
+  \alpha(h)=\frac{8h}{9\sin h}\left(\cos h+\frac{\sin h}{8h}\right),
+\end{equation*}
+故
+\begin{equation*}\tag{9.307}\label{m:9.307.eq}
+  \lim_{h\to0}\alpha(h)=1 .
+\end{equation*}
+其余三个格式可作类似计算。对标准格式，$0<h<2$ 时，
+\begin{equation*}\tag{9.308}\label{m:9.308.eq}
+  \begin{aligned}
+ y_k^{(\mathrm S)}={}&A\left[\sin(\varphi x_k)
+                -\beta\frac{\cos(\varphi x_k)}{8x_k}\right]\\
+ &+B\left[\cos(\varphi x_k)
+                +\beta\frac{\sin(\varphi x_k)}{8x_k}\right]+O(x_k^{-2}),
+ \end{aligned}
+\end{equation*}
+其中
+\begin{equation*}\tag{9.309}\label{m:9.309.eq}
+  \varphi=\frac1h\arccos(1-h^2/2)
+\end{equation*}
+以及
+\begin{equation*}\tag{9.310}\label{m:9.310.eq}
+  \beta=\frac{h}{\sin(\varphi h)}=\frac1{\sqrt{1-h^2/4}}.
+\end{equation*}
+用 $\arccos$ 选取正确的相角分支，覆盖 $1-h^2/2<0$ 的步长。由展开可得
+\begin{equation*}\tag{9.311}\label{m:9.311.eq}
+  \lim_{h\to0}\varphi=1,\qquad\lim_{h\to0}\beta=1.
+\end{equation*}
+对 Numerov 格式，$0<h<\sqrt6$ 时，
+\begin{equation*}\tag{9.312}\label{m:9.312.eq}
+  \begin{aligned}
+ y_k^{(\mathrm N)}={}&A\left[\sin(\overline B_0x_k)
+                -\overline B_1\frac{\cos(\overline B_0x_k)}{8x_k}\right]\\
+ &+B\left[\cos(\overline B_0x_k)
+                +\overline B_1\frac{\sin(\overline B_0x_k)}{8x_k}\right]
+   +O(x_k^{-2}),
+ \end{aligned}
+\end{equation*}
+其中
+\begin{equation*}\tag{9.313}\label{m:9.313.eq}
+  \overline B_0=\frac1h\arccos\!\left(\frac{1-5h^2/12}{1+h^2/12}\right)
+\end{equation*}
+和
+\begin{equation*}\tag{9.314}\label{m:9.314.eq}
+  \overline B_1=
+ \frac{2h[\cos(\overline B_0h)+5]}{(12+h^2)\sin(\overline B_0h)}
+ =\frac{h}{(1+h^2/12)^2\sin(\overline B_0h)} .
+\end{equation*}
+这由标准形系数 $\sigma_k=(1-5h^2 f_k/12)/\gamma_k$ 展开得到。还原到 $y_k$ 时除以 $\gamma_k$，其常数因子并入 $A,B$，而 $k^{-1}$ 项不变。原书在 \eqref{m:9.312.eq} 的一阶修正项中多乘了 $9/2$。有
+\begin{equation*}\tag{9.315}\label{m:9.315.eq}
+  \lim_{h\to0}\overline B_0=1,\qquad \lim_{h\to0}\overline B_1=1.
+\end{equation*}
+对 CNM 格式，在 $0<h<\pi$ 时得到
+\begin{equation*}\tag{9.316}\label{m:9.316.eq}
+  \begin{aligned}
+ y_k^{(\mathrm{CNM})}={}&A\left[\sin x_k-\frac{\cos x_k}{8x_k}
+                   -\overline B_2\frac{9\sin x_k}{2(8x_k)^2}\right]\\
+ &+B\left[\cos x_k+\frac{\sin x_k}{8x_k}
+                   -\overline B_2\frac{9\cos x_k}{2(8x_k)^2}\right]
+   +O(x_k^{-3}),
+ \end{aligned}
+\end{equation*}
+其中
+\begin{equation*}\tag{9.317}\label{m:9.317.eq}
+  \overline B_2=
+ \frac{2}{9}\left(4h\cot h+\frac12+\frac{4h^2}{3(1+h^2/12)}\right).
+\end{equation*}
+事实上，加权未知量 $Y_k$ 满足 MR 递推，而
+$\gamma_k=1+h^2/12+1/(48k^2)$。除以这个权重恰好增加式 \eqref{m:9.317.eq} 中与 $h^2/(1+h^2/12)$ 成正比的项。因此
+\begin{equation*}\tag{9.318}\label{m:9.318.eq}
+  \lim_{h\to0}\overline B_2=1 .
+\end{equation*}
+当 $h\to0$ 且以 $x_k=hk$ 作为比较变量时，四种表达式中已算出的系数分别趋于连续展开 \eqref{m:9.264.eq} 的对应系数，可写为
+\begin{equation*}\tag{9.319}\label{m:9.319.eq}
+  \left.
+ \begin{pmatrix}
+ y_k^{(\mathrm S)}\\ y_k^{(\mathrm{MR})}\\ y_k^{(\mathrm N)}\\ y_k^{(\mathrm{CNM})}
+ \end{pmatrix}
+ \right\}\quad
+ \text{所列渐近项随 $h\to0$ 逐项趋于 \eqref{m:9.264.eq} 的对应项。}
+\end{equation*}
+标准和 Numerov 格式仅列至 $x_k^{-1}$，这一比较也只取到该阶。固定 $h$ 时，MR 和 CNM 的振荡频率与 $x_k^{-1}$ 项已同连续展开一致。固定步长下的渐近余项估计本身不提供任意有限区间上的步长收敛结论。
+
+\subsection{评述}
+本节主要介绍了计算 Schrödinger 型差分方程渐近解的方法，同时说明了离散格式的选择如何影响振荡相位和振幅修正。四种格式构造有别，但在有限的固定步长下所得的大 $x_k$ 展开仍具有共同的结构，因为它们都用来近似同一个连续方程。
+% ===== END chapters/09-schrodinger-asymptotics.tex =====
+
+% ===== BEGIN chapters/09-black-scholes.tex =====
+% 原书印页 499–507，对应上传 PDF 第 523–531 页，止于第 9 章习题之前。
+\section{Black–Scholes 方程}
+
+Black–Scholes（B–S）方程为
+\begin{equation*}\tag{9.320}\label{m:9.320.eq}
+  u_t=Dx^2u_{xx}+rxu_x-ru,\qquad u=u(x,t).
+\end{equation*}
+其中 $D,r$ 为非负常数，本节取 $x>0$。原书在输运项中误印了时间偏导。对 $D>0$，该方程时间一阶、空间二阶。其定常形式为 Euler 型常微分方程
+\begin{equation*}\tag{9.321}\label{m:9.321.eq}
+  Dx^2u''+rxu'-ru=0,\qquad u=u(x),
+\end{equation*}
+见 §8.3。从结构上看，B–S 方程属于线性反应–输运–扩散方程，也可化为热方程
+\begin{equation*}\tag{9.322}\label{m:9.322.eq}
+  w_t=w_{xx}.
+\end{equation*}
+热方程是自然科学和工程建模中的基本模型。B–S 方程在数学金融中的意义，是把某些衍生品的定价问题归结为偏微分方程问题。本节介绍它的几种等价形式，并构造相应的有限差分格式。
+
+\subsection{Black–Scholes 方程的几种形式}
+
+\subsubsection*{变系数形式}
+式 \eqref{m:9.320.eq} 可以写成
+\begin{equation*}\tag{9.323}\label{m:9.323.eq}
+  u_t=a_0(x)u_{xx}+a_1(x)u_x+a_2(x)u,
+\end{equation*}
+其中
+\begin{equation*}\tag{9.324}\label{m:9.324.eq}
+  a_0(x)=Dx^2,\qquad a_1(x)=rx,\qquad a_2(x)=-r .
+\end{equation*}
+这里 $a_1(x)=rx$，原书误写为 $ru$。将此形式记为 B–S(VC)。
+
+\subsubsection*{常系数形式}
+考虑二阶线性常微分方程
+\begin{equation*}\tag{9.325}\label{m:9.325.eq}
+  a_0 x^2 y''+a_1 x y'+a_2y=0,
+\end{equation*}
+其中 $a_0,a_1,a_2$ 是常数。置
+\begin{equation*}\tag{9.326}\label{m:9.326.eq}
+  x=e^\xi,\qquad \xi=\ln x,\qquad Y(\xi)=y(e^\xi).
+\end{equation*}
+由链式法则，
+\begin{equation*}\tag{9.327}\label{m:9.327.eq}
+  \frac{\mathrm dy}{\mathrm dx}=\frac1x\,\frac{\mathrm dY}{\mathrm d\xi},
+ \qquad x\frac{\mathrm dy}{\mathrm dx}=\frac{\mathrm dY}{\mathrm d\xi},
+\end{equation*}
+从而
+\begin{equation*}\tag{9.328}\label{m:9.328.eq}
+  x^2\frac{\mathrm d^2y}{\mathrm dx^2}
+ =\frac{\mathrm d^2Y}{\mathrm d\xi^2}-\frac{\mathrm dY}{\mathrm d\xi}.
+\end{equation*}
+代入得到
+\begin{equation*}\tag{9.329}\label{m:9.329.eq}
+  a_0Y''+(a_1-a_0)Y'+a_2Y=0.
+\end{equation*}
+同样，若令 $U(\xi,t)=u(e^\xi,t)$，由 \eqref{m:9.320.eq} 得常系数方程
+\begin{equation*}\tag{9.330}\label{m:9.330.eq}
+  U_t=DU_{\xi\xi}+(r-D)U_\xi-rU .
+\end{equation*}
+将此形式记为 B–S(CC)。
+
+\subsubsection*{热方程形式}
+在 $D>0$ 时，令 $s=Dt$、$z=\xi+(r-D)t$、$U(\xi,t)=e^{-rt}w(z,s)$。代入 \eqref{m:9.330.eq}，消去反应与输运项，得到
+\begin{equation*}\tag{9.331}\label{m:9.331.eq}
+  w_s=w_{zz}.
+\end{equation*}
+关于这类变换的进一步讨论见 Zhu 等（2004）第 32–33 页。若 $D=0$，不作这一时间缩放。
+
+\subsection{定常 Black–Scholes 方程的精确有限差分格式}
+为构造同时离散时间和空间的方程，先处理定常情形。以下用于配合反应项的归一化取 $D>0$、$r>0$。
+
+\subsubsection*{定常 B–S(VC)}
+定常变系数方程是
+\begin{equation*}\tag{9.332}\label{m:9.332.eq}
+  Dx^2 y''+rx y'-ry=0 .
+\end{equation*}
+两支线性无关的解为
+\begin{equation*}\tag{9.333}\label{m:9.333.eq}
+  y^{(1)}(x)=x,\qquad y^{(2)}(x)=x^{-r/D},
+\end{equation*}
+可见于 §8.3。为复现两支解的网格采样，令
+\begin{equation*}\tag{9.334}\label{m:9.334.eq}
+  \det\begin{pmatrix}
+ y_{m+1}&y_m&y_{m-1}\\
+ y^{(1)}_{m+1}&y^{(1)}_m&y^{(1)}_{m-1}\\
+ y^{(2)}_{m+1}&y^{(2)}_m&y^{(2)}_{m-1}
+ \end{pmatrix}=0,
+\end{equation*}
+其中
+\begin{equation*}\tag{9.335}\label{m:9.335.eq}
+  y^{(1)}_m=y^{(1)}(x_m),\qquad
+ y^{(2)}_m=y^{(2)}(x_m),\qquad x_m=hm,\quad h=\Delta x>0.
+\end{equation*}
+只在各空间节点正的地方使用三点格式。利用
+\begin{equation*}\tag{9.336}\label{m:9.336.eq}
+  y_{m+1}=(\Delta+1)y_m,\qquad
+ y_{m+2}=(\Delta^2+2\Delta+1)y_m,
+\end{equation*}
+将 \eqref{m:9.334.eq} 的指标增加一位并展开行列式，得到
+\begin{equation*}\tag{9.337}\label{m:9.337.eq}
+  A_m(\Delta^2+2\Delta+1)y_m-B_m(\Delta+1)y_m+C_my_m=0,
+\end{equation*}
+即
+\begin{equation*}\tag{9.338}\label{m:9.338.eq}
+  A_m\Delta^2y_m+(2A_m-B_m)\Delta y_m+(A_m-B_m+C_m)y_m=0.
+\end{equation*}
+在去掉三个余子式共有的因子后，系数为
+\begin{equation*}\tag{9.339a}\label{m:9.339a.eq}
+  A_m=\frac{m+1}{m^\delta}-\frac{m}{(m+1)^\delta}>0,
+\end{equation*}
+\begin{equation*}\tag{9.339b}\label{m:9.339b.eq}
+  B_m=\frac{m+2}{m^\delta}-\frac{m}{(m+2)^\delta}>0,
+\end{equation*}
+\begin{equation*}\tag{9.339c}\label{m:9.339c.eq}
+  C_m=\frac{m+2}{(m+1)^\delta}-\frac{m+1}{(m+2)^\delta}>0,
+\end{equation*}
+\begin{equation*}\tag{9.339d}\label{m:9.339d.eq}
+  \delta=\frac rD.
+\end{equation*}
+由 $A_m>0$，两支采样值张成该二阶递推的解空间。为把结构写成与 \eqref{m:9.332.eq} 相似的形式，记 $Q_m=B_m-A_m-C_m$。它等于 $m^{-\delta}-2(m+1)^{-\delta}+(m+2)^{-\delta}$，由严格凸性知 $Q_m>0$。用 $r/Q_m$ 乘 \eqref{m:9.338.eq}，得到
+\begin{equation*}\tag{9.340}\label{m:9.340.eq}
+  \frac{rA_m}{Q_m}\Delta^2 y_m+
+ \frac{r(2A_m-B_m)}{Q_m}\Delta y_m-ry_m=0.
+\end{equation*}
+将首项中的 $r$ 写为 $D\delta$，有
+\begin{equation*}\tag{9.341}\label{m:9.341.eq}
+  D\frac{\delta A_m}{Q_m}\Delta^2y_m+
+ r\frac{2A_m-B_m}{Q_m}\Delta y_m-ry_m=0.
+\end{equation*}
+把指标换为 $m-1$，得
+\begin{equation*}\tag{9.342}\label{m:9.342.eq}
+  \begin{aligned}
+ &D\frac{\delta A_{m-1}}{Q_{m-1}}(y_{m+1}-2y_m+y_{m-1})\\
+ &\qquad+r\frac{2A_{m-1}-B_{m-1}}{Q_{m-1}}(y_m-y_{m-1})-ry_{m-1}=0.
+ \end{aligned}
+\end{equation*}
+再把两阶差分分别除以 $h^2$ 与 $h$，并把相应的因子移入系数：
+\begin{equation*}\tag{9.343}\label{m:9.343.eq}
+  \begin{aligned}
+ &D\frac{\delta h^2 A_{m-1}}{Q_{m-1}}\frac{y_{m+1}-2y_m+y_{m-1}}{h^2}\\
+ &\qquad+r\frac{h(2A_{m-1}-B_{m-1})}{Q_{m-1}}\frac{y_m-y_{m-1}}h
+   -ry_{m-1}=0 .
+ \end{aligned}
+\end{equation*}
+这里
+\begin{equation*}\tag{9.344a}\label{m:9.344a.eq}
+  \frac{\delta h^2 A_{m-1}}{Q_{m-1}}\longrightarrow x^2,
+\end{equation*}
+\begin{equation*}\tag{9.344b}\label{m:9.344b.eq}
+  \frac{h(2A_{m-1}-B_{m-1})}{Q_{m-1}}\longrightarrow x
+\end{equation*}
+在下列极限下成立：
+\begin{equation*}\tag{9.344c}\label{m:9.344c.eq}
+  h\to0,\qquad m\to\infty,\qquad hm=x>0\ \text{固定}.
+\end{equation*}
+具体地，$A_j\sim(\delta+1)j^{-\delta}$，$Q_j\sim\delta(\delta+1)j^{-\delta-2}$。又因 $y_m=m$ 已是 \eqref{m:9.338.eq} 的精确解，故 $(2A_j-B_j)/Q_j=j$。若 $r=0$，可直接用未除以 $Q_m$ 的 \eqref{m:9.338.eq}，定常采样为仿射序列。
+
+\subsubsection*{定常 B–S(CC)}
+现考虑
+\begin{equation*}\tag{9.345}\label{m:9.345.eq}
+  Dy''+(r-D)y'-ry=0,
+\end{equation*}
+它来自 \eqref{m:9.330.eq}。两支线性无关的解是
+\begin{equation*}\tag{9.346}\label{m:9.346.eq}
+  y^{(1)}(x)=e^x,\qquad y^{(2)}(x)=e^{-(r/D)x}.
+\end{equation*}
+Roeger 与 Mickens（2013）由此得到精确差分格式
+\begin{equation*}\tag{9.347}\label{m:9.347.eq}
+  (E-e^h)(E-e^{-(r/D)h})y_m=0,
+\end{equation*}
+其中 $Ey_m=y_{m+1}$。置
+\begin{equation*}\tag{9.348}\label{m:9.348.eq}
+  \beta=rh/D,
+\end{equation*}
+则 \eqref{m:9.347.eq} 可写为
+\begin{equation*}\tag{9.349}\label{m:9.349.eq}
+  [E^2-(e^h+e^{-\beta})E+e^{h-\beta}]y_m=0,
+\end{equation*}
+即
+\begin{equation*}\tag{9.350}\label{m:9.350.eq}
+  y_{m+2}-(e^h+e^{-\beta})y_{m+1}+e^{h-\beta}y_m=0 .
+\end{equation*}
+利用
+\begin{equation*}\tag{9.351}\label{m:9.351.eq}
+  y_{m+1}=(\Delta+1)y_m,\qquad y_{m+2}=(\Delta^2+2\Delta+1)y_m
+\end{equation*}
+及记号
+\begin{equation*}\tag{9.352a}\label{m:9.352a.eq}
+  G_1(h,\beta)=2-(e^h+e^{-\beta}),
+\end{equation*}
+\begin{equation*}\tag{9.352b}\label{m:9.352b.eq}
+  G_2(h,\beta)=1+e^{h-\beta}-(e^h+e^{-\beta})
+            =(e^h-1)(e^{-\beta}-1),
+\end{equation*}
+可把 \eqref{m:9.350.eq} 写为
+\begin{equation*}\tag{9.353}\label{m:9.353.eq}
+  \Delta^2 y_m+G_1\Delta y_m+G_2y_m=0.
+\end{equation*}
+对 $r>0$，取与 \eqref{m:9.345.eq} 一致的归一化：
+\begin{equation*}\tag{9.354}\label{m:9.354.eq}
+  \frac{-rh^2}{G_2}\frac{\Delta^2y_m}{h^2}
+ +\frac{-rG_1h}{G_2}\frac{\Delta y_m}{h}-ry_m=0 .
+\end{equation*}
+由指数函数的展开，得
+\begin{equation*}\tag{9.355}\label{m:9.355.eq}
+  \lim_{h\to0}\frac{-rh^2}{G_2}=D,\qquad
+ \lim_{h\to0}\frac{-rG_1h}{G_2}=r-D.
+\end{equation*}
+这样表述也涵盖 $r=D$，无需像原书那样除以 $r-D$。在 $x_m=hm$ 固定且 $h\to0$ 时，格式与 \eqref{m:9.345.eq} 一致。对 $r=0$，直接保留 \eqref{m:9.350.eq}。精确性来自两个不同的特征根 $e^h$ 与 $e^{-\beta}$ 正好给出原方程的全部采样解。
+
+\subsection{Black–Scholes 方程的全离散化}
+以下用子方程法构造时间与空间均离散的格式。对一个含 $n\ge3$ 项的方程，从中取至多 $n-1$ 项组成的方程称为子方程。例如
+\begin{equation*}\tag{9.356}\label{m:9.356.eq}
+  u_t+au_x=bu_{xx}
+\end{equation*}
+有子方程
+\begin{equation*}\tag{9.357}\label{m:9.357.eq}
+  u_t+au_x=0,\qquad u_t=bu_{xx},\qquad au_x=bu_{xx}.
+\end{equation*}
+该方法先找出两个有公共项的子方程的离散格式，能求出精确格式时优先使用它。然后使公共项采用相容的表示，把两式合并起来。对 \eqref{m:9.356.eq}，可从 \eqref{m:9.357.eq} 的第一和第三式入手，协调公共项 $au_x$ 的表示。详见 Mickens（1994）。
+
+\subsubsection*{Black–Scholes 子方程}
+两个待离散的方程是
+\begin{equation*}\tag{9.358}\label{m:9.358.eq}
+  \text{B--S(VC)}:\quad u_t=Dx^2u_{xx}+rxu_x-ru,
+\end{equation*}
+\begin{equation*}\tag{9.359}\label{m:9.359.eq}
+  \text{B--S(CC)}:\quad u_t=Du_{xx}+(r-D)u_x-ru.
+\end{equation*}
+对前者选子方程
+\begin{equation*}\tag{9.360}\label{m:9.360.eq}
+  u_t=-ru,\qquad Dx^2u_{xx}+rxu_x-ru=0,
+\end{equation*}
+对后者选
+\begin{equation*}\tag{9.361}\label{m:9.361.eq}
+  u_t=-ru,\qquad Du_{xx}+(r-D)u_x-ru=0.
+\end{equation*}
+定常子方程的精确格式如上节所述。对时间子方程
+\begin{equation*}\tag{9.362}\label{m:9.362.eq}
+  u_t=-ru
+\end{equation*}
+则可取精确格式
+\begin{equation*}\tag{9.363}\label{m:9.363.eq}
+  \frac{u_{k+1}-u_k}{\phi(\Delta t,r)}=-ru_{k+1},
+\end{equation*}
+其中
+\begin{equation*}\tag{9.364}\label{m:9.364.eq}
+  \phi(\Delta t,r)=\frac{e^{r\Delta t}-1}{r}\ (r>0),
+ \qquad \phi(\Delta t,0)=\Delta t .
+\end{equation*}
+
+\subsubsection*{B–S(VC) 的全离散格式}
+将 \eqref{m:9.340.eq} 与 \eqref{m:9.363.eq} 结合，扩散及输运部分取旧时间层，反应项取新时间层。消去相关因子后得到
+\begin{equation*}\tag{9.365}\label{m:9.365.eq}
+  \begin{aligned}
+ \frac{u_m^{k+1}-u_m^k}{\phi(\Delta t,r)}
+ &=\frac{rA_m}{Q_m}(u_{m+2}^k-2u_{m+1}^k+u_m^k)\\
+ &\quad+\frac{r(2A_m-B_m)}{Q_m}(u_{m+1}^k-u_m^k)-ru_m^{k+1}.
+ \end{aligned}
+\end{equation*}
+这里的记号是
+\begin{equation*}\tag{9.366}\label{m:9.366.eq}
+  t_k=k\Delta t,\qquad x_m=m\Delta x,\qquad u(x_m,t_k)\longmapsto u_m^k.
+\end{equation*}
+令
+\begin{equation*}\tag{9.367}\label{m:9.367.eq}
+  \phi_1(\Delta t,r)=r\phi(\Delta t,r)=e^{r\Delta t}-1 .
+\end{equation*}
+解出 $u_m^{k+1}$，得
+\begin{equation*}\tag{9.368}\label{m:9.368.eq}
+  \begin{aligned}
+ u_m^{k+1}={}&e^{-r\Delta t}u_m^k\\
+    &+\frac{1-e^{-r\Delta t}}{Q_m}
+     [A_m u_{m+2}^k-B_m u_{m+1}^k+(B_m-A_m)u_m^k] .
+ \end{aligned}
+\end{equation*}
+这便是子方程法为 B–S(VC) 给出的全离散格式。
+
+\subsubsection*{B–S(CC) 的全离散格式}
+同样，结合 \eqref{m:9.354.eq} 与 \eqref{m:9.363.eq}，得到
+\begin{equation*}\tag{9.369}\label{m:9.369.eq}
+  \frac{u_m^{k+1}-u_m^k}{\phi(\Delta t,r)}
+ =\frac{-r}{G_2}\Delta^2u_m^k+\frac{-rG_1}{G_2}\Delta u_m^k-ru_m^{k+1}.
+\end{equation*}
+解出新时间层：
+\begin{equation*}\tag{9.370}\label{m:9.370.eq}
+  \begin{aligned}
+ u_m^{k+1}={}&e^{-r\Delta t}u_m^k\\
+  &-\frac{1-e^{-r\Delta t}}{G_2}
+   [u_{m+2}^k+(G_1-2)u_{m+1}^k+(1-G_1)u_m^k].
+ \end{aligned}
+\end{equation*}
+括号内按 $\Delta^2u_m^k+G_1\Delta u_m^k$ 展开，原书把两个含 $G_1$ 的符号写反。
+
+\subsection{讨论}
+两种全离散格式有以下共同点及差异。
+\begin{enumerate}[label=(\roman*)]
+ \item 时间导数的替换相同：
+\begin{equation*}\tag{9.371}\label{m:9.371.eq}
+  u_t\longmapsto\frac{u_m^{k+1}-u_m^k}{\phi(\Delta t,r)},\qquad
+ \phi(\Delta t,r)=\frac{e^{r\Delta t}-1}{r}\quad(r>0).
+\end{equation*}
+ 这是因为反应项均为 $-ru$，其特征时间尺度为
+\begin{equation*}\tag{9.372}\label{m:9.372.eq}
+  T=1/r .
+\end{equation*}
+ \item 相应地，两格式右端的第一项均为
+\begin{equation*}\tag{9.373}\label{m:9.373.eq}
+  u_m^{k+1}=e^{-r\Delta t}u_m^k+\cdots .
+\end{equation*}
+ \item 在空间变量上，B–S(VC) 具有尺度不变性。取 $\lambda>0$，有
+\begin{equation*}\tag{9.374}\label{m:9.374.eq}
+  (\lambda x)\frac{\partial}{\partial(\lambda x)}=x\frac{\partial}{\partial x},
+ \qquad
+ (\lambda x)^2\frac{\partial^2}{\partial(\lambda x)^2}
+     =x^2\frac{\partial^2}{\partial x^2}.
+\end{equation*}
+ 因此保持这种对称性的 \eqref{m:9.368.eq} 不显含 $\Delta x$。B–S(CC) 的 \eqref{m:9.370.eq} 则通过 $G_1,G_2$ 依赖 $\Delta x$。
+ \item 两式都对未知量线性，可用旧层的 $u_m^k,u_{m+1}^k,u_{m+2}^k$ 算出新层的 $u_m^{k+1}$。变系数格式的系数由 $D,r,\Delta t$ 确定，常系数格式的系数还需 $\Delta x$。
+ \item 子方程的精确性并不自动传递给完整方程。由 \eqref{m:9.370.eq} 还可看到，若将常系数格式直接用于周期网格，交替模态 $(-1)^m$ 的单步放大因子大于 1，因为 $4-2G_1>-G_2>0$。这些离散式的稳定性和实际用途须另行检验。
+\end{enumerate}
+本节给出了变系数和常系数两种 Black–Scholes 方程的子方程构造。对具体问题是否适用，还取决于时间推进的稳定性以及所给的初值和边界条件。
+% ===== END chapters/09-black-scholes.tex =====
+
+% ===== BEGIN chapters/09-exercises.tex =====
+% 原书印页 508–511，对应上传 PDF 第 532–535 页，止于文献说明之前。
+\section*{第 9 章习题}
+\addcontentsline{toc}{section}{第 9 章习题}
+
+\subsection*{§9.1 Reluga 模型}
+\begin{enumerate}[label=9.\arabic*.,start=1,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.1} 推导式 \eqref{m:9.6.eq}。
+ \item\label{prob:mickens-9.2} 证明 \eqref{m:9.7.eq} 是 \eqref{m:9.4.eq} 的精确有限差分格式。
+ \item\label{prob:mickens-9.3} 计算 $\det A$，验证 \eqref{m:9.17.eq}。
+ \item\label{prob:mickens-9.4} 用 \eqref{m:9.19.eq} 证明
+ \[
+ x_0,y_0,z_0\ge0\quad\Longrightarrow\quad x_k,y_k,z_k\ge0\quad(k\ge0).
+ \]
+ 提示：用数学归纳法。
+\end{enumerate}
+
+\subsection*{§9.2 分数幂阻尼振子}
+\begin{enumerate}[label=9.\arabic*.,start=5,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.5} 说明为什么 \eqref{m:9.28.eq} 能估计振幅衰减至零以前的振荡次数。
+ \item\label{prob:mickens-9.6} 推导 \eqref{m:9.34.eq} 与 \eqref{m:9.35.eq}，再用它们推导 \eqref{m:9.40.eq}。
+ \item\label{prob:mickens-9.7} 在所述条件下，证明 $A(s),B(s)$ 满足 \eqref{m:9.46a.eq} 与 \eqref{m:9.46b.eq}。
+ \item\label{prob:mickens-9.8} 讨论 \eqref{m:9.58.eq} 作为形式比较的依据，并指出保留半步相移时这一比较有何限制。
+\end{enumerate}
+
+\subsection*{§9.3 Michaelis–Menten 方程}
+\begin{enumerate}[label=9.\arabic*.,start=9,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.9} 证明 \eqref{m:9.64.eq} 给出 \eqref{m:9.60.eq} 的解。
+ \item\label{prob:mickens-9.10} 用 \eqref{m:9.73.eq} 推导 \eqref{m:9.74.eq}。
+ \item\label{prob:mickens-9.11} 推导式 \eqref{m:9.78.eq}。
+ \item\label{prob:mickens-9.12} M–M 方程可采用如下有限差分格式：
+ \[
+ \frac{x_{k+1}-x_k}{\phi}=-\frac{ax_{k+1}}{1+bx_k},\qquad x_0>0.
+ \]
+ 研究这种离散化的性质，并讨论分母函数 $\phi$ 的可选形式。
+ \item\label{prob:mickens-9.13} 当 $n=2$ 时，\eqref{m:9.59.eq} 化为
+ \[
+ \frac{\mathrm dx}{\mathrm dt}=-\frac{ax^2}{1+bx^2},
+ \qquad x(t_0)=x_0>0 .
+ \]
+ 求精确解，并验证精确差分格式为
+ \[
+ \frac{x_{k+1}-x_k}{h}=-\frac{ax_kx_{k+1}}{1+bx_kx_{k+1}}.
+ \]
+ \item\label{prob:mickens-9.14} 分析下列微分方程，并试着构造它的精确离散化：
+ \[
+ \frac{\mathrm dx}{\mathrm dt}=-\frac{ax}{1+bx^2}.
+ \]
+\end{enumerate}
+
+\subsection*{§9.4 离散 Duffing 方程}
+\begin{enumerate}[label=9.\arabic*.,start=15,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.15} 当 $a<0,b<0$ 时，证明在整个实时间轴上定义且有界的 Duffing 方程解只有零解。原题的断言须排除零解，并明确所考察的时间区间。
+ \item\label{prob:mickens-9.16} 若用 Duffing 方程描述非线性振子，\eqref{m:9.95.eq} 中的 $A,T$ 各有何物理意义？
+ \item\label{prob:mickens-9.17} 补全式 \eqref{m:9.103.eq} 的推导。
+ \item\label{prob:mickens-9.18} 证明对 \eqref{m:9.103.eq} 作 \eqref{m:9.104.eq} 所示的极限，可以得到 \eqref{m:9.106.eq}。
+ \item\label{prob:mickens-9.19} 在 $a>0,b>0$ 时，证明 \eqref{m:9.109.eq}。
+ \item\label{prob:mickens-9.20} 根据本节所得结果，讨论下列格式作为 Duffing 方程的离散化各有何优缺点：
+ \begin{enumerate}[label=(\alph*)]
+  \item $\dfrac{x_{n+1}-2x_n+x_{n-1}}{h^2}+ax_n+bx_n^3=0$。
+  \item $\dfrac{x_{n+1}-2x_n+x_{n-1}}{h^2}+ax_n+b\,\dfrac{x_{n+1}+x_{n-1}}2\,x_n^2=0$。
+  \item $\dfrac{x_{n+2}-2x_{n+1}+x_n}{h^2}+ax_n+b\,\dfrac{x_{n+1}+x_{n-1}}2\,x_n^2=0$。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{§9.5 离散 Hamilton 系统}
+\begin{enumerate}[label=9.\arabic*.,start=21,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.21} 由 \eqref{m:9.139.eq} 推导 \eqref{m:9.140.eq}。
+ \item\label{prob:mickens-9.22} 由 \eqref{m:9.142.eq} 推导 \eqref{m:9.145.eq}。
+ \item\label{prob:mickens-9.23} 说明为什么守恒的离散 Hamilton 函数应满足 \eqref{m:9.147.eq}。
+ \item\label{prob:mickens-9.24} 对 \eqref{m:9.156.eq}–\eqref{m:9.158.eq} 左端各表达式求差分，以验证所给右端。
+ \item\label{prob:mickens-9.25} 说明为什么 \eqref{m:9.164.eq} 的商可以用来构造运动方程，并讨论首尾节点重合的情形。
+ \item\label{prob:mickens-9.26} 说明为什么计算 \eqref{m:9.190.eq} 与 \eqref{m:9.197.eq} 时，可分别在两个开半轴上求导。讨论原书引入的 Dirac 分布项为何不能用于原点处的力。
+ \item\label{prob:mickens-9.27} 在 \eqref{m:9.212.eq} 的定义中，为什么要乘时间步长 $h$？
+ \item\label{prob:mickens-9.28} 在 \eqref{m:9.222.eq} 中取
+ \[
+ \phi(h,\lambda)=\frac{1-e^{-\lambda h}}{\lambda}\quad(\lambda\ne0),
+ \qquad \phi(h,0)=h .
+ \]
+ 证明对固定的 $\lambda$，$\phi(h,\lambda)=h+O(|\lambda|h^2)$，且 $D(h,\lambda)=h+O(|\lambda|h^2)$。
+ \item\label{prob:mickens-9.29} 说明为何对二次、三次、四次幂的对称齐次替换可写成 \eqref{m:9.232a.eq}–\eqref{m:9.232c.eq} 的形式。
+ \item\label{prob:mickens-9.30} 推导 \eqref{m:9.233.eq} 与 \eqref{m:9.234.eq}。
+\end{enumerate}
+
+\subsection*{§9.6 Schrödinger 型方程}
+\begin{enumerate}[label=9.\arabic*.,start=31,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.31} 补全计算，验证通过 \eqref{m:9.251.eq} 与 \eqref{m:9.252.eq} 的变量代换，可以将 \eqref{m:9.248.eq} 化成 \eqref{m:9.249.eq}。
+ \item\label{prob:mickens-9.32} 当 $f_k<0$ 时，Mickens–Ramadhani 格式是否仍适用？参见 \eqref{m:9.277.eq}。提示：取负常数 $f_k=-\Omega^2$。
+ \item\label{prob:mickens-9.33} 说明为什么可以对 $y_k$ 采用 \eqref{m:9.283.eq} 的渐近形式。
+ \item\label{prob:mickens-9.34} 验证 \eqref{m:9.284.eq}–\eqref{m:9.287.eq}。
+ \item\label{prob:mickens-9.35} 推导 \eqref{m:9.292.eq}–\eqref{m:9.295.eq} 中 $\theta,B_0,B_1,B_2$ 的公式。
+ \item\label{prob:mickens-9.36} 推导 $2\sigma_k$ 的渐近表示 \eqref{m:9.302.eq}。
+ \item\label{prob:mickens-9.37} 推导 $y_k^{(\mathrm S)}$、$y_k^{(\mathrm N)}$ 与 $y_k^{(\mathrm{CNM})}$ 的渐近展开。
+\end{enumerate}
+
+\subsection*{§9.7 Black–Scholes 方程}
+\begin{enumerate}[label=9.\arabic*.,start=38,leftmargin=*,align=left]
+ \item\label{prob:mickens-9.38} 推导 \eqref{m:9.327.eq} 与 \eqref{m:9.328.eq}。
+ \item\label{prob:mickens-9.39} 证明 $y_{m+1}=(\Delta+1)y_m$，$y_{m+2}=(\Delta^2+2\Delta+1)y_m$。
+ \item\label{prob:mickens-9.40} 在 \eqref{m:9.344c.eq} 的条件下，证明 \eqref{m:9.344a.eq} 与 \eqref{m:9.344b.eq} 所给的极限。
+ \item\label{prob:mickens-9.41} 证明 \eqref{m:9.355.eq}。
+ \item\label{prob:mickens-9.42} 求下列偏微分方程可能的子方程：
+ \[
+ u_t+auu_x=Du_{xx}+\lambda u(1-u).
+ \]
+ \item\label{prob:mickens-9.43} 由 \eqref{m:9.365.eq} 推导 \eqref{m:9.368.eq}，再由 \eqref{m:9.369.eq} 推导 \eqref{m:9.370.eq}。
+\end{enumerate}
+% ===== END chapters/09-exercises.tex =====
+
+% ===== BEGIN chapters/09-notes.tex =====
+% 原书印页 511–514，对应上传 PDF 第 535–538 页，自章末文献说明起。
+\section*{第 9 章说明与参考文献}
+\addcontentsline{toc}{section}{第 9 章说明与参考文献}
+
+\paragraph{§9.1}
+本节概述文献 (1)。非负性要求及其数学后果见文献 (2) 附录 A。
+\begin{enumerate}[label=(\arabic*)]
+ \item R. E. Mickens, \textit{A Note on a Non-Standard Finite Difference Scheme for the Reluga \(x\)–\(y\)–\(z\) Model}, \emph{Journal of Difference Equations and Applications} 16 (2010), 1501–1504.
+ \item H. R. Thieme, \emph{Mathematics in Population Biology}（Princeton University Press，Princeton, NJ，2003）。
+\end{enumerate}
+
+\paragraph{§9.2}
+本节以文献 (1) 为基础。非线性阻尼与耗散力另见文献 (2)。
+\begin{enumerate}[label=(\arabic*)]
+ \item R. E. Mickens, \textit{Calculation of Order \(\epsilon\) Dynamics for an NSFD Discretization of a Cube-Root Damped Oscillator}, \emph{Journal of Difference Equations and Applications}，DOI 按原书作 \texttt{10.1080/102361.2013.822866}。
+ \item R. E. Mickens and K. Oyedeji, \textit{Investigation of Power-Law Damping/Dissipative Forces}, arXiv:1405.4062，\url{https://arxiv.org/abs/1405.4062}。
+\end{enumerate}
+
+\paragraph{§9.3}
+本节结果以文献 (1)、(2) 为基础，相关论文还有文献 (3)。文献 (4)–(7) 讨论了 Michaelis–Menten 型方程的推导及其应用。
+\begin{enumerate}[label=(\arabic*)]
+ \item R. E. Mickens, \textit{An Exact Discretization of Michaelis–Menton Type Population Equations}, \emph{Journal of Biological Dynamics}, DOI \texttt{10.1080/17513758.2010.515690}.
+ \item M. Chapwanya, J. M.-S. Lubuma, and R. E. Mickens, \textit{Nonstandard Finite Difference Schemes for Michaelis–Menton Type Reaction-Diffusion Equations}, \emph{Numerical Methods for Partial Differential Equations} 29 (2013), 337–360, DOI \texttt{10.1002/num.21733}.
+ \item M. Chapwanya, J. M.-S. Lubuma, and R. E. Mickens, \emph{Computers and Mathematics with Applications}.\\ DOI \texttt{10.1016/j.camwa.2011.12.058}.
+ \item R. M. Anderson and R. M. May, \emph{Population Biology of Infectious Diseases}（Springer-Verlag，Berlin，1982）。
+ \item L. Edelstein-Keshet, \emph{Mathematical Models in Biology}（McGraw-Hill，New York，1976）。
+ \item J. D. Murray, \emph{Mathematical Biology}（Springer-Verlag，Berlin，1989）。
+ \item R. E. Weston and H. A. Schwartz, \emph{Chemical Kinetics}（Prentice-Hall，Englewood Cliffs, NJ，1972）。
+\end{enumerate}
+
+\paragraph{§9.4}
+Jacobi 正弦与余弦函数的一般性质、数学关系和应用，见文献 (1)–(3)。Duffing 方程的物理来源及其应用详见文献 (4)。
+\begin{enumerate}[label=(\arabic*)]
+ \item P. F. Byrd and M. D. Friedman, \emph{Handbook of Elliptic Integrals for Engineers and Physicists}（Springer-Verlag，Berlin，1954）。
+ \item N. W. McLachlan, \emph{Ordinary Non-Linear Differential Equations in Engineering and Physical Sciences}，第 2 版（Oxford University Press，New York，1958），特别参见 §3.20。
+ \item F. W. J. Olver, D. W. Lozier, R. F. Boisvert, and C. W. Clark, \emph{NIST Handbook of Mathematical Functions}（Cambridge University Press，New York，2010），见 §§22.6(i)、22.8(i)、22.10(i)、22.13(iii)。
+ \item I. Kovacic and M. J. Brennan 编，\emph{The Duffing Equation: Nonlinear Oscillators and Their Behavior}（Wiley，Chichester，2011）。
+\end{enumerate}
+
+\paragraph{§9.5}
+文献 (1)–(4) 是本节的主要参考资料。文献 (4)、(5) 讨论和应用了辛数值积分技术。Mickens 的非标准有限差分（NSFD）方法可参见文献 (6)。
+\begin{enumerate}[label=(\arabic*)]
+ \item R. E. Mickens, \textit{A Difference-Equation Model of the Duffing Equation}, \emph{Journal of Sound and Vibration} 130 (1989), 509–512.
+ \item R. E. Mickens, \textit{Construction of Finite-Difference Scheme that Exactly Conserves Energy for a Mixed Parity Oscillatory}, \emph{Journal of Sound and Vibration} 172 (1994), 142–144.
+ \item R. E. Mickens, \textit{A Non-Standard Finite-Difference Scheme for Conservative Oscillators}, \emph{Journal of Sound and Vibration} 240 (2001).
+ \item R. E. Mickens, \textit{A Numerical Integration Technique for Conservative Oscillators Combining Nonstandard Finite-Difference Methods with a Hamilton's Principle}, \emph{Journal of Sound and Vibration} 285 (2005).
+ \item E. Hairer, C. Lubich, and G. Wanner, \emph{Geometric Numerical Integration}（Springer，Berlin，2002），见 §VI.6。
+ \item R. E. Mickens, \emph{Nonstandard Finite Difference Models of Differential Equations}（World Scientific，Singapore，1994）。
+\end{enumerate}
+
+\paragraph{§9.6}
+微分方程的渐近解、如何消去一阶导数项及 Liouville–Green 变换，见文献 (1)、(2)。线性差分方程的渐近理论见文献 (3)–(5)。文献 (6) 对线性与非线性的差分、微分方程的渐近方法作了综合介绍。
+\begin{enumerate}[label=(\arabic*)]
+ \item J. D. Murray, \emph{Asymptotic Analysis}（Springer-Verlag，New York，1984）。
+ \item R. E. Mickens, \emph{Mathematical Methods for the Natural and Engineering Sciences}（World Scientific，Singapore，2004）。
+ \item G. D. Birkhoff and W. J. Trjizinsky, \textit{Analytic Theory of Singular Difference Equations}, \emph{Acta Mathematica} 60 (1932), 1–89.
+ \item R. B. Dingle and G. J. Morgan, \textit{WKB Methods for Difference Equations I, II}, \emph{Applied Scientific Research} 18 (1967), 221–237, 237–245.
+ \item J. Wimp, \emph{Computation and Recurrence Relations}（Pitman，Marshfield, MA，1984），见附录 B。
+ \item C. M. Bender and S. A. Orszag, \emph{Advanced Mathematical Methods for Scientists and Engineers}（McGraw-Hill，New York，1978）。
+\end{enumerate}
+
+\paragraph{§9.7}
+Black–Scholes 方程的两篇原始论文是文献 (1)、(2)。该方程的推导和数值积分，尤其是有限差分方法，见文献 (3)、(4)。常系数线性微分方程的精确差分构造与分析见文献 (5)、(6)。子方程法和若干应用见 §9.5 的文献 (6)。
+\begin{enumerate}[label=(\arabic*)]
+ \item R. C. Merton, \textit{Theory of Rational Option Pricing}, \emph{Bell Journal of Economics and Management Sciences} 4 (1973), 141–183.
+ \item F. Black and M. Scholes, \textit{The Pricing of Options and Corporate Liabilities}, \emph{Journal of Political Economy} 81 (1973), 637–654.
+ \item P. Wilmott, S. Howison, and J. Dewynne, \emph{The Mathematics of Financial Derivatives}（Cambridge University Press，New York，2002）。
+ \item Y.-L. Zhu, X. Wu, and I.-L. Chern, \emph{Derivative Securities and Difference Methods}（Springer，New York，2004）。
+ \item R. B. Potts, \textit{Differential and Difference Equations}, \emph{American Mathematical Monthly} 89 (1982), 402–407.
+ \item L.-I. W. Roeger and R. E. Mickens, \textit{Exact Finite Difference Schemes for Linear Differential Equations with Constant Coefficients}, \emph{Journal of Difference Equations and Applications} (2013), DOI \texttt{10.1080/10236198.2013.771635}.
+\end{enumerate}
+% ===== END chapters/09-notes.tex =====
