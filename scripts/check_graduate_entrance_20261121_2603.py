@@ -38,7 +38,7 @@ def braces_balanced(source: str) -> bool:
 
 def main():
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **47** | **2697** | |" in ledger, (
+    assert "| **合计** | | **48** | **2745** | |" in ledger, (
         "Current cumulative ledger must be 2603"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")
