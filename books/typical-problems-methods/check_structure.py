@@ -27,6 +27,11 @@ def evidence_open(name):
     )
     return io.StringIO(record["text"], newline="")
 
+
+# Full bundle integrity, including source reports not used by current QA checks.
+for _source_name in _EVIDENCE:
+    evidence_open(_source_name).close()
+
 errors = []
 report = {"scope": "TeX structure and declared coverage, not mathematical certification", "chapters": []}
 progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
