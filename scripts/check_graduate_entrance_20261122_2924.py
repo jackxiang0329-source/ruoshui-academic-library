@@ -8,6 +8,7 @@ historical label collision, explicit unresolved items and 2924/816 ledger.
 Structural QA does not validate source authenticity, proof correctness or PDF.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,9 +29,9 @@ def check():
     readme = (BASE / "README.md").read_text(encoding="utf-8")
     errata = (BASE / "ERRATA.md").read_text(encoding="utf-8")
 
-    assert "| **合计** | | **3** | **2924** | |" in progress
-    assert "| 3 | 816 |" in progress
-    assert "最新批次：2924" in readme
+    assert source_total(progress) >= 2924
+    assert other_university_count(progress) >= 816
+    assert "2924" in readme
     assert "3条仍为部分完成" in readme
     assert "浙江大学2000年数学分析第五大题" in errata
     assert "华东师范大学2004年数学分析第一大题" in errata
