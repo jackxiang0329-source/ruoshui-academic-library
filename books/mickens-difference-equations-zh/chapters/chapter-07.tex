@@ -2345,3 +2345,1581 @@ Riggs 讨论了分室模型、扩散、化学动力学和流体流动等问题�
 
 \FloatBarrier
 % ===== END chapters/07-interest.tex =====
+
+
+% ===== BEGIN chapters/07-wage-negotiations.tex =====
+% 原书印页 292–294，上传 PDF 第 316–318 页，至 §7.8.3 之前。
+\subsection{劳资谈判}
+
+考虑一个工资谈判模型。劳方最初要求的年薪是 $L_0$，资方最初开出的年薪为 $M_0$，设 $L_0>M_0$。每一轮，双方根据上一轮的差额修订报价。资方把上一轮的报价提高差额的 $\alpha$ 倍，劳方把上一轮的要求降低差额的 $\beta$ 倍。
+
+令 $M_k,L_k$ 分别表示第 $k$ 轮的资方报价与劳方要求。于是
+\begin{equation}\label{m:7.435.eq}
+ \begin{aligned}M_{k+1}&=M_k+\alpha(L_k-M_k),\\L_{k+1}&=L_k-\beta(L_k-M_k),\end{aligned}
+\end{equation}
+其中
+\begin{equation}\label{m:7.436.eq}
+ 0<\alpha<1,\qquad 0<\beta<1.
+\end{equation}
+改写为
+\begin{equation}\label{m:7.437.eq}
+ \begin{aligned}M_{k+1}&=(1-\alpha)M_k+\alpha L_k,\\L_{k+1}&=\beta M_k+(1-\beta)L_k.\end{aligned}
+\end{equation}
+消去 $L_k$，得
+\begin{equation}\label{m:7.438.eq}
+ M_{k+2}-(2-\alpha-\beta)M_{k+1}+(1-\alpha-\beta)M_k=0.
+\end{equation}
+特征方程为
+\begin{equation}\label{m:7.439.eq}
+ r^2-(2-\alpha-\beta)r+1-\alpha-\beta=0,
+\end{equation}
+其根为
+\begin{equation}\label{m:7.440.eq}
+ r_1=1,\qquad r_2=1-\alpha-\beta.
+\end{equation}
+因此
+\begin{equation}\label{m:7.441.eq}
+ M_k=A+B(1-\alpha-\beta)^k,
+\end{equation}
+其中 $A,B$ 待定。当 $1-\alpha-\beta=0$ 时，$k=0$ 的幂按 $1$ 计，此后该模态为零。由 \eqref{m:7.437.eq} 第一式，
+\begin{equation}\label{m:7.442.eq}
+ L_k=\frac1\alpha M_{k+1}-\frac{1-\alpha}{\alpha}M_k.
+\end{equation}
+代入 \eqref{m:7.441.eq}，得
+\begin{equation}\label{m:7.443.eq}
+ L_k=A-\frac{\beta}{\alpha}B(1-\alpha-\beta)^k.
+\end{equation}
+初值条件给出
+\begin{equation}\label{m:7.444.eq}
+ A+B=M_0,\qquad A-\frac{\beta}{\alpha}B=L_0.
+\end{equation}
+解得
+\begin{equation}\label{m:7.445.eq}
+ A=\frac{\alpha L_0+\beta M_0}{\alpha+\beta},\qquad B=-\frac{\alpha(L_0-M_0)}{\alpha+\beta}.
+\end{equation}
+也可直接验证 $\beta M_k+\alpha L_k$ 在谈判中保持不变。由于 $L_0>M_0$，有 $B<0$，并且
+\begin{equation}\label{m:7.446.eq}
+ \begin{aligned} M_k&=\frac{\alpha L_0+\beta M_0}{\alpha+\beta}-\frac{\alpha(L_0-M_0)}{\alpha+\beta}(1-\alpha-\beta)^k,\\ L_k&=\frac{\alpha L_0+\beta M_0}{\alpha+\beta}+\frac{\beta(L_0-M_0)}{\alpha+\beta}(1-\alpha-\beta)^k.\end{aligned}
+\end{equation}
+于是，如果希望资方报价逐轮严格升高、劳方要求逐轮严格降低，应有
+\begin{equation}\label{m:7.447.eq}
+ 0<\alpha+\beta<1.
+\end{equation}
+若 $\alpha+\beta=1$，双方在一轮后即达成一致；若 $1<\alpha+\beta<2$，两条报价序列交替越过极限并趋于一致。由于 \eqref{m:7.436.eq} 给出 $|1-\alpha-\beta|<1$，在这三种情形下最终工资都是
+\begin{equation}\label{m:7.448.eq}
+ w=\lim_{k\to\infty}M_k=\lim_{k\to\infty}L_k=\frac{\alpha L_0+\beta M_0}{\alpha+\beta},
+\end{equation}
+且由加权平均知
+\begin{equation}\label{m:7.449.eq}
+ M_0<w<L_0.
+\end{equation}
+
+\paragraph{参考资料}
+本模型基于 D. G. Luenberger，\emph{Introduction to Dynamic Systems: Theory, Models and Applications}（Wiley，1979）第 125 页的一道习题。
+% ===== END chapters/07-wage-negotiations.tex =====
+
+% ===== BEGIN chapters/07-cobweb.tex =====
+% 原书印页 294–299，上传 PDF 第 318–323 页。
+\subsection{蛛网模型}
+
+某些商品的产量和价格会反复波动。以玉米为例，农户往往依据当前价格决定播种面积。如果现价较高，并且农户预期价格维持在这一水平，种植面积就会增加。次年收成上市后，供给量可能超过需求量，价格随即回落，农户也会减少种植面积。再下一年的产量若不足，价格又会回升，由此产生新一轮波动。
+
+以一期为一年，记 $D_k$ 为第 $k$ 期需求量，$S_k$ 为供给量，$p_k$ 为单位商品的价格。模型采用以下三个假设。
+\begin{enumerate}[label=(\arabic*)]
+ \item 需求量由购买时的价格决定：
+\begin{equation}\label{m:7.450.eq}
+ D_k=g(p_k).
+\end{equation}
+ \item 由于生产有时滞，当期供给量由上一期价格决定：
+\begin{equation}\label{m:7.451.eq}
+ S_k=h(p_{k-1}).
+\end{equation}
+ \item 当期成交价格使给定的供给量与需求量相等：
+\begin{equation}\label{m:7.452.eq}
+ S_k=D_k.
+\end{equation}
+\end{enumerate}
+
+例如，设需求与供给都是价格的线性函数：
+\begin{equation}\label{m:7.453.eq}
+ D_k=d_0-ap_k,\qquad S_k=-s_0+bp_{k-1},
+\end{equation}
+其中 $d_0,a,s_0,b$ 通常都为正。图~\ref{fig:mickens-7.24} 画出这两条直线。价格越高，消费者通常买得越少，故需求曲线的斜率为 $-a$；即使价格为零，需求也有限，等于 $d_0$。农户预期售价越高，通常越愿意增加种植量，因此供给曲线斜率为 $b$。价格 $\underline p=s_0/b$ 是线性供给量为零的阈值。若预期售价低于该阈值，种植收入不足以弥补肥料、土地税和设备等成本。需求线的横截距为 $\bar d=d_0/a$，在这个价格处需求量为零。线性函数在产生负数量时只作数学延拓；实际解释限于数量非负的价区。两条直线的交点给出均衡价格 $p^*$。
+
+\input{figures/07-cobweb-lines.tex}
+
+将 \eqref{m:7.453.eq} 代入市场出清条件，得
+\begin{equation}\label{m:7.454.eq}
+ -s_0+bp_{k-1}=d_0-ap_k,
+\end{equation}
+即
+\begin{equation}\label{m:7.455.eq}
+ p_{k+1}+\frac ba p_k=\frac{d_0+s_0}{a}.
+\end{equation}
+给定初始价格 $p_0$，该一阶递推的解为
+\begin{equation}\label{m:7.456.eq}
+ p_k=\frac{d_0+s_0}{a+b}+\left(p_0-\frac{d_0+s_0}{a+b}\right)\left(-\frac ba\right)^k.
+\end{equation}
+原书在这个解的常数项及初始偏差中把 $a+b$ 印成了 $a$。令
+\begin{equation}\label{m:7.457.eq}
+ p^*=p_{k+1}=p_k
+\end{equation}
+并代入 \eqref{m:7.455.eq}，即可核验均衡价格为
+\begin{equation}\label{m:7.458.eq}
+ p^*=\frac{d_0+s_0}{a+b}.
+\end{equation}
+
+令价格偏差的乘子 $A=-b/a$。若 $p_0=p^*$，价格始终不变；否则分为三种情形。
+\begin{enumerate}[label=(\roman*)]
+ \item $-1<A<0$ 时，偏差交替变号且绝对值递减，价格趋于 $p^*$。
+ \item $A=-1$ 时，价格在 $p_0$ 和
+\begin{equation}\label{m:7.459.eq}
+ p_1=-p_0+2\frac{d_0+s_0}{a+b}
+\end{equation}
+ 之间来回变化。
+ \item $A<-1$ 时，偏差交替变号且绝对值增长。发散的线性轨道可能离开实际价区。
+\end{enumerate}
+因此线性模型中，非均衡初值向均衡收敛的条件是 $b<a$，即供给量对价格的敏感程度小于需求量对价格的敏感程度。
+
+图~\ref{fig:mickens-7.25} 用几何方法展示这一过程。从价格 $p_0$ 沿竖直方向到供给线，读得下一期供给量 $S_1$；再沿水平方向到需求线，按 $S_1=D_1$ 确定新价格 $p_1$。继续在两线之间交替作竖直线和水平线，即得折线轨道。当 $b<a$ 时，它向交点收缩；当 $b=a$ 时，它形成闭合矩形；当 $b>a$ 时，它向外扩张。
+
+\input{figures/07-cobweb-trajectories.tex}
+
+作为具体例子，设
+\begin{equation}\label{m:7.460.eq}
+ D_k=1-p_k,\qquad S_k=-0.05+\tfrac12p_{k-1}.
+\end{equation}
+此时
+\begin{equation}\label{m:7.461.eq}
+ d_0=1,\qquad a=1,\qquad s_0=0.05,\qquad b=0.5,
+\end{equation}
+从而
+\begin{equation}\label{m:7.462.eq}
+ A=-0.5,\qquad p^*=0.7,\qquad\underline p=0.1 .
+\end{equation}
+例如，若价格以美元每蒲式耳计，数量以百万吨计，则价格趋向每蒲式耳 $0.70$ 美元。零价格处需求量为 100 万吨，价格达到每蒲式耳 $1.00$ 美元时需求量为零；最低供给阈值为每蒲式耳 $0.10$ 美元。均衡供给量和需求量均为 30 万吨。
+
+现在考虑非线性的需求和供给。由三个模型假设，
+\begin{equation}\label{m:7.463.eq}
+ g(p_k)=h(p_{k-1}),
+\end{equation}
+且均衡价格满足
+\begin{equation}\label{m:7.464.eq}
+ g(p^*)=h(p^*).
+\end{equation}
+令
+\begin{equation}\label{m:7.465.eq}
+ p_k=p^*+\epsilon_k .
+\end{equation}
+在 $p^*$ 处展开两边，得到
+\begin{equation}\label{m:7.466.eq}
+ g(p^*)+g'(p^*)\epsilon_k+\cdots=h(p^*)+h'(p^*)\epsilon_{k-1}+\cdots .
+\end{equation}
+若两函数在均衡附近连续可微，且 $g'(p^*)\ne0$，则局部价格更新可写成 $g^{-1}\circ h$。取线性项并平移下标，得
+\begin{equation}\label{m:7.467.eq}
+ \epsilon_{k+1}=\frac{h'(p^*)}{g'(p^*)}\epsilon_k .
+\end{equation}
+因此
+\begin{equation}\label{m:7.468.eq}
+ |h'(p^*)|<|g'(p^*)|
+\end{equation}
+是均衡局部渐近稳定的充分条件；反向严格不等式给出不稳定。若两者绝对值相等，线性化无法判定，须进一步考察非线性项。
+
+\paragraph{参考资料}
+\begin{enumerate}
+ \item M. Ezekiel，“The Cobweb Theorem”，\emph{Quarterly Journal of Economics} 52（1938），255–280。
+ \item N. S. Buchanan，“A Reconsideration of the Cobweb Theorem”，\emph{Journal of Political Economy} 47（1939），67–81。
+ \item J. M. Henderson 与 R. E. Quandt，\emph{Microeconomic Theory: A Mathematical Approach}，第 2 版，McGraw--Hill，1971。
+\end{enumerate}
+
+\FloatBarrier
+% ===== END chapters/07-cobweb.tex =====
+
+% ===== BEGIN chapters/07-national-income.tex =====
+% 原书印页 300–302，上传 PDF 第 324–326 页。
+% 图 7.26(a) 位于原书印页 303，(b)–(c) 位于印页 304。
+\subsection{国民收入模型}
+
+记第 $k$ 季度的国民收入为 $M_k$。模型把它分成消费支出 $C_k$、私人投资 $I_k$ 和政府支出 $G_k$ 三部分：
+\begin{equation}\label{m:7.469.eq}
+ M_k=C_k+I_k+G_k .
+\end{equation}
+Samuelson 用三条假设描述这些量之间的关系。第一，当季消费与前一季度的国民收入成正比。第二，当季诱发的私人投资与当季消费相对上一季度的增加量成正比，这称为加速原理。第三，每季的政府支出相同。
+
+第一条假设写成
+\begin{equation}\label{m:7.470.eq}
+ C_k=\alpha M_{k-1},
+\end{equation}
+其中 $\alpha$ 为\emph{边际消费倾向}，表示人们平均把收入的一个固定比例用于消费。假定
+\begin{equation}\label{m:7.471.eq}
+ 0<\alpha<1.
+\end{equation}
+第二条假设写成
+\begin{equation}\label{m:7.472.eq}
+ I_k=\beta(C_k-C_{k-1}),
+\end{equation}
+其中 $\beta$ 是加速系数。消费减少时，该式的诱发投资项为负，表示模型中的投资收缩；消费增加时，该项为正。原书取
+\begin{equation}\label{m:7.473.eq}
+ 0<\beta<1.
+\end{equation}
+代入 \eqref{m:7.470.eq} 得
+\begin{equation}\label{m:7.474.eq}
+ I_k=\alpha\beta(M_{k-1}-M_{k-2}).
+\end{equation}
+第三条假设为
+\begin{equation}\label{m:7.475.eq}
+ G_k=g,
+\end{equation}
+这里 $g$ 为常数。代入 \eqref{m:7.469.eq} 得
+\begin{equation}\label{m:7.476.eq}
+ M_k=\alpha M_{k-1}+\alpha\beta(M_{k-1}-M_{k-2})+g,
+\end{equation}
+换用从 $M_0,M_1$ 起步的下标，得到
+\begin{equation}\label{m:7.477.eq}
+ M_{k+2}-\alpha(1+\beta)M_{k+1}+\alpha\beta M_k=g,\qquad k=0,1,2,\ldots .
+\end{equation}
+$M_0,M_1$ 为已知初值。这是一个二阶线性常系数差分方程，可用它分析国民收入的动态变化。原书的 $k\ge2$ 适用于 \eqref{m:7.476.eq}，重排后的 \eqref{m:7.477.eq} 从 $k=0$ 起用。
+
+设 $M^*$ 是常值解，即收入的均衡值。它满足
+\begin{equation}\label{m:7.478.eq}
+ M^*-\alpha(1+\beta)M^*+\alpha\beta M^*=g,
+\end{equation}
+所以
+\begin{equation}\label{m:7.479.eq}
+ M^*=\frac{g}{1-\alpha}.
+\end{equation}
+在 $g>0$ 时，条件 $0<\alpha<1$ 保证 $M^*>0$。
+
+对一般二次方程
+\begin{equation}\label{m:7.480.eq}
+ r^2+a_1r+a_2=0
+\end{equation}
+而言，两个根的模严格小于 $1$ 的充要条件是
+\begin{equation}\label{m:7.481.eq}
+ 1+a_1+a_2>0,\qquad 1-a_1+a_2>0,\qquad 1-a_2>0.
+\end{equation}
+将这一判据用于 \eqref{m:7.477.eq} 的齐次部分
+\begin{equation}\label{m:7.482.eq}
+ M_{k+2}-\alpha(1+\beta)M_{k+1}+\alpha\beta M_k=0.
+\end{equation}
+它的特征方程是
+\begin{equation}\label{m:7.483.eq}
+ r^2-\alpha(1+\beta)r+\alpha\beta=0.
+\end{equation}
+比较两条特征方程的系数，得到
+\begin{equation}\label{m:7.484.eq}
+ \begin{aligned}1-\alpha(1+\beta)+\alpha\beta&>0,\\1+\alpha(1+\beta)+\alpha\beta&>0,\\1-\alpha\beta&>0.\end{aligned}
+\end{equation}
+第一个不等式化为 $\alpha<1$，后两个在 $0<\alpha,\beta<1$ 下也成立。因此无论初值如何，模型中的收入都收敛到 $M^*$。
+
+若
+\begin{equation}\label{m:7.485.eq}
+ \alpha<\frac{4\beta}{(1+\beta)^2},
+\end{equation}
+则 \eqref{m:7.483.eq} 的两个根为共轭复数，非零偏差以衰减振荡的形式趋于零。若该条件不成立，则两根为正实数，收敛中没有复根产生的振荡。实根情形仍可能有暂态转折，故这里不要求所有初值的轨道都单调。
+
+图~\ref{fig:mickens-7.26} 画出 $g=40$、$\alpha=0.6$、$\beta=0.5$、$M_0=100$、$M_1=130$ 时的 $M_k,I_k,C_k$。由已给初值能算出 $C_1$ 和 $I_2$，因此消费与投资两条轨道分别从 $k=1$ 和 $k=2$ 开始。
+
+\input{figures/07-national-income.tex}
+
+\paragraph{参考资料}
+不同的假设可以产生截然不同的收入轨道。模型结论在实际问题中是否适用，取决于假设与现实的贴合程度。本节模型基于 Samuelson 的论文 “Interactions between the Multiplier Analysis and the Principle of Acceleration”，\emph{Review of Economic Statistics} 21（1939），75–78。以下著作讨论其他收入模型及其假设。
+\begin{enumerate}
+ \item A. G. Papandreou，\emph{Fundamentals of Model Construction in Macroeconomics}，C. Serbinis Press，1962。
+ \item R. G. D. Allen，\emph{Macro-economic Theory: A Mathematical Treatment}，Macmillan，1967。
+ \item A. C. Chiang，\emph{Fundamental Methods of Mathematical Economics}，McGraw--Hill，1974。
+ \item J. L. Kenkel，\emph{Dynamic Linear Economic Models}，Gordon and Breach，1974。
+\end{enumerate}
+
+\FloatBarrier
+% ===== END chapters/07-national-income.tex =====
+
+% ===== BEGIN chapters/07-warfare.tex =====
+% 原书印页 303–314，上传 PDF 第 327–338 页（含图 7.30）。
+\section{战争模型}
+
+本节用军备竞赛和交战的简化模型，说明如何把数学方法用于相互作用的社会政治系统。模型只保留少数变量，其意义在于展示这种建模方法及其适用范围。
+
+\subsection{Richardson 的军备竞赛理论}
+
+设两个相互竞争的国家为 $X$ 和 $Y$，分别以 $x_k$ 和 $y_k$ 表示第 $k$ 年的军事预算。Lewis F. Richardson 提出，用以下线性方程描述预算的年度变化：
+\begin{equation}\label{m:7.486.eq}
+ \begin{aligned}\Delta x_k&=Ky_k-\alpha x_k+g,\\\Delta y_k&=Lx_k-\beta y_k+h.\end{aligned}
+\end{equation}
+系数 $K,L,\alpha,\beta,g,h$ 通常都非负。$K$ 和 $L$ 称为防卫系数，衡量一国对另一国当前军事预算的反应程度。$\alpha$ 和 $\beta$ 称为疲劳系数，表示预算增长所受到的惯性约束和可能带来的经济负担。$g$ 和 $h$ 称为不满项，与双方当前的军事预算无关，可反映国内政治和经济因素，以及对以往政治关系的不满等。
+
+模型假设疲劳系数满足
+\begin{equation}\label{m:7.487.eq}
+ 0<\alpha<1,\qquad 0<\beta<1.
+\end{equation}
+把 \eqref{m:7.486.eq} 写成矩阵形式：
+\begin{subequations}\label{m:7.488.eq}
+\begin{equation}\label{m:7.488a.eq}
+ X_{k+1}=AX_k+\boldsymbol b,
+\end{equation}
+其中
+\begin{equation}\label{m:7.488b.eq}
+ X_k=\begin{pmatrix}x_k\\y_k\end{pmatrix},\qquad
+ \boldsymbol b=\begin{pmatrix}g\\h\end{pmatrix},\qquad
+ A=\begin{pmatrix}1-\alpha&K\\L&1-\beta\end{pmatrix}.
+\end{equation}
+\end{subequations}
+由 \eqref{m:7.487.eq} 可见 $A$ 的元素均非负。当 $\alpha\beta-KL\ne0$ 时，\eqref{m:7.488a.eq} 的唯一平衡解为
+\begin{equation}\label{m:7.489.eq}
+ \bar x=\frac{\beta g+Kh}{\alpha\beta-KL},\qquad \bar y=\frac{\alpha h+Lg}{\alpha\beta-KL}.
+\end{equation}
+因为各参数都非负，以下条件保证平衡预算非负：
+\begin{equation}\label{m:7.490.eq}
+ \alpha\beta>KL.
+\end{equation}
+当 $g,h$ 至少有一个严格为正时，\eqref{m:7.490.eq} 也是存在非负平衡点的必要条件。
+
+下列结果可用于判定平衡点的稳定性。
+
+\paragraph{定理}
+设逐项有
+\begin{equation}\label{m:7.491.eq}
+ A\ge0,\qquad\boldsymbol b>0.
+\end{equation}
+则 $A$ 的全部特征值严格位于单位圆内，当且仅当存在 $\bar X\ge0$ 使
+\begin{equation}\label{m:7.492.eq}
+ \bar X=A\bar X+\boldsymbol b.
+\end{equation}
+结合 §4.8 可知，$A$ 的特征值就是递推式的特征根。对 $\boldsymbol b>0$，上述定理和 \eqref{m:7.489.eq} 表明条件 \eqref{m:7.490.eq} 恰好保证稳定。谱判据本身不依赖 $g,h$。事实上，$A$ 的两个特征值为
+\[
+ 1-\frac{\alpha+\beta}{2}\pm\frac12\sqrt{(\alpha-\beta)^2+4KL}.
+\]
+由 \eqref{m:7.487.eq}，带加号的特征值的模不小于带减号的特征值的模。因此全部特征值的模小于 1，等价于 $\alpha\beta>KL$。
+
+在模型中，$KL$ 反映双方相互应对而维持军备竞赛的倾向，$\alpha\beta$ 反映抑制预算增长的作用。当后者较大时，模型的预算趋于稳定平衡。若 $g=h=0$，原点始终是平衡点，仍须用同一谱条件判定渐近稳定性。
+
+\paragraph{补充阅读}
+Richardson 受过物理学训练。贵格会背景促使他深入研究战争的成因。其主要著作以及后续研究如下。
+\begin{enumerate}
+ \item L. F. Richardson, “Generalized Foreign Politics,” \emph{The British Journal of Psychology}, 专刊第 23 号，1939。
+ \item L. F. Richardson, \emph{Arms and Security}, Boxwood Press, 1960。
+ \item A. Rapoport, \emph{Fights, Games and Debates}, University of Michigan Press, 1960。
+ \item T. I. Saaty, \emph{Mathematical Models of Arms Control and Disarmament}, Wiley, 1968。
+ \item A. M. Saperstein, “Chaos: A Model for the Outbreak of War,” \emph{Nature} 309 (1984), 303–305。此文考察一个非线性军备竞赛模型中的混沌。
+\end{enumerate}
+本节的离散模型据 David G. Luenberger 的 \emph{Introduction to Dynamic Systems} §§6.3、6.6 改写。该书和上述参考文献主要在微分方程框架下讨论 Richardson 模型。
+
+\subsection{Lanchester 交战模型}
+
+设 $X$、$Y$ 为相互交战的两支部队。以 $x_k$、$y_k$ 分别表示第 $k$ 天双方的兵力，模型用人数度量兵力。假定 $x_k$ 的变化由三部分构成：
+\begin{equation}\label{m:7.493.eq}
+ \Delta x_k=x_{k+1}-x_k=-(\mathrm{OL}+\mathrm{CL})+\mathrm{RR}.
+\end{equation}
+这里 $\mathrm{OL}$ 是非战斗损耗，包括疾病、逃离和事故等，$\mathrm{CL}$ 是接触对方造成的战斗损耗，$\mathrm{RR}$ 是补充量，取负值时相当于撤出。$y_k$ 满足类似的关系。
+
+下面为三项选择函数形式。原书按常规和游击两类区分，给出三组模型：
+\begin{equation}\label{m:7.494.eq}
+ \text{CCM}\quad\begin{cases}\Delta x_k=-ax_k-by_k+P_k,\\\Delta y_k=-cx_k-dy_k+Q_k,\end{cases}
+\end{equation}
+\begin{equation}\label{m:7.495.eq}
+ \text{GGM}\quad\begin{cases}\Delta x_k=-ax_k-gx_ky_k+P_k,\\\Delta y_k=-dy_k-hx_ky_k+Q_k,\end{cases}
+\end{equation}
+\begin{equation}\label{m:7.496.eq}
+ \text{GCM}\quad\begin{cases}\Delta x_k=-ax_k-gx_ky_k+P_k,\\\Delta y_k=-cx_k-dy_k+Q_k.\end{cases}
+\end{equation}
+三组式子分别对应两支常规部队、两支游击部队和两类部队相互交战。$a,b,c,d,g,h$ 是非负损耗率系数，$P_k,Q_k$ 是每日补充的人数，$x_0,y_0$ 表示初始人数。
+\begin{enumerate}[label=(\roman*)]
+ \item $P_k,Q_k$ 为正时表示人员补充，为负时表示撤出。没有外部人员流动时，补充项为零。
+ \item 非战斗损耗用各方人数的一次项表示，即 $-ax_k$ 和 $-dy_k$。
+ \item $-by_k$、$-cx_k$、$-gx_ky_k$ 和 $-hx_ky_k$ 是相互作用项。Lanchester 用仅依赖对侧变量的线性项表示常规部队的损耗，用双方变量的乘积项表示游击部队的损耗。
+\end{enumerate}
+这些函数形式可用启发式论证说明，见下列 Coleman 与 Thompson 的著作。模型的形式简单，便于直接分析。文献曾将这类模型用于若干历史战例，包括阿拉莫、硫黄岛和阿登战役，也讨论了适用性和参数估计。以下三小节考察 \eqref{m:7.494.eq} 至 \eqref{m:7.496.eq} 的简化情形。
+
+\paragraph{补充阅读}
+Lanchester 模型通常写成微分方程。本节的讨论主要参考下列第一项。第二、三项是 Lanchester 自己的著作，最后三项讨论了模型的适用性。
+\begin{enumerate}
+ \item C. S. Coleman, “Combat Models,” 见 M. Braun、C. S. Coleman 和 D. A. Drew 主编的 \emph{Differential Equation Models}, 第 1 卷第 8 章，Springer-Verlag, 1982。
+ \item F. W. Lanchester, \emph{Aircraft in Warfare: The Dawn of the Fourth Arm}, Constable, 1916。
+ \item F. W. Lanchester, “Mathematics in Warfare,” 重印于 J. R. Newman 主编的 \emph{The World of Mathematics}, 第 4 卷，Simon and Schuster, 1956，第 2138–2157 页。
+ \item J. H. Engel, “A Verification of Lanchester's Law,” \emph{Operations Research} 2 (1954), 163–171。
+ \item S. J. Deitchman, “A Lanchester Model of Guerrilla Warfare,” \emph{Operations Research} 10 (1962), 818–827。
+ \item J. R. Thompson, \emph{Empirical Modeling Building}, Wiley, 1989，§2.3。
+\end{enumerate}
+
+\subsection{常规交战}
+
+考察 \eqref{m:7.494.eq} 的简化情形，两方都没有人员补充和非战斗损耗，即
+\begin{equation}\label{m:7.497.eq}
+ a=d=P_k=Q_k=0.
+\end{equation}
+所以
+\begin{equation}\label{m:7.498.eq}
+ \Delta x_k=-by_k,\qquad\Delta y_k=-cx_k,
+\end{equation}
+其中
+\begin{equation}\label{m:7.499.eq}
+ 0<b<1,\qquad 0<c<1.
+\end{equation}
+从 \eqref{m:7.498.eq} 中消去 $y_k$ 得
+\begin{equation}\label{m:7.500.eq}
+ x_{k+2}-2x_{k+1}+x_k-bcx_k=0.
+\end{equation}
+其通解为
+\begin{equation}\label{m:7.501.eq}
+ x_k=Ar_1^k+Br_2^k,
+\end{equation}
+其中 $A,B$ 是任意常数，特征根为
+\begin{equation}\label{m:7.502.eq}
+ r_{1,2}=1\pm\sqrt{bc},
+\end{equation}
+并且
+\begin{equation}\label{m:7.503.eq}
+ r_1>1,\qquad 0<r_2<1.
+\end{equation}
+由 \eqref{m:7.498.eq} 的第一式得
+\begin{equation}\label{m:7.504.eq}
+ y_k=\frac{x_k-x_{k+1}}{b},
+\end{equation}
+所以
+\begin{equation}\label{m:7.505.eq}
+ y_k=-\sqrt{\frac cb}\,Ar_1^k+\sqrt{\frac cb}\,Br_2^k.
+\end{equation}
+由初值确定常数：
+\begin{equation}\label{m:7.506.eq}
+ A=\frac12\left(x_0-\sqrt{\frac bc}\,y_0\right),\qquad B=\frac12\left(x_0+\sqrt{\frac bc}\,y_0\right).
+\end{equation}
+设 $x_0,y_0>0$。若
+\begin{equation}\label{m:7.507.eq}
+ x_0>\sqrt{\frac bc}\,y_0,
+\end{equation}
+则 $A,B>0$。$x_k$ 始终为正，而 $y_k$ 最终为负。因此在首次离开正象限的整数步 $\bar k$，有 $y_{\bar k}\le0$、$x_{\bar k}>0$，在模型中对应 $X$ 方存留。若
+\begin{equation}\label{m:7.508.eq}
+ x_0<\sqrt{\frac bc}\,y_0,
+\end{equation}
+则 $A<0$，离开正象限时由 $Y$ 方存留。若
+\begin{equation}\label{m:7.509.eq}
+ x_0=\sqrt{\frac bc}\,y_0,
+\end{equation}
+则 $A=0$，两个变量都按比例 $r_2^k$ 同时趋于零。这三种情形由初值和系数合在一起决定。图~\ref{fig:mickens-7.27} 示意满足 \eqref{m:7.507.eq} 且 $x_0<y_0$ 的迭代。离散轨道可越过坐标轴，原书所说的“归零”在此理解为首次出现非正分量。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=.61cm,y=1.4cm,>=stealth]
+  \draw[->] (0,0)--(10.8,0) node[right] {$k$};
+  \draw[->] (0,-.16)--(0,2.25);
+  \foreach \k in {0,...,10} {
+    \fill[blue!70!black] (\k,{1.6*.88^\k+.16*1.12^\k}) circle (1.25pt);
+    \fill[orange!80!black] (\k,{1.4*(1.6*.88^\k-.16*1.12^\k)}) circle (1.25pt);
+  }
+  \draw[blue!70!black,thick] plot[domain=0:10,samples=70] (\x,{1.6*.88^\x+.16*1.12^\x});
+  \draw[orange!80!black,thick] plot[domain=0:10,samples=70] (\x,{1.4*(1.6*.88^\x-.16*1.12^\x)});
+  \draw[densely dashed] (10,0)--(10,.95);
+  \node[below] at (10,0) {$\bar k$};
+  \node[left] at (0,2.016) {$y_0$};
+  \node[left] at (0,1.76) {$x_0$};
+  \node[blue!70!black,above] at (6,1.05) {$x_k$};
+  \node[orange!80!black,below left] at (6,.65) {$y_k$};
+ \end{tikzpicture}
+ \caption{满足 $x_0>\sqrt{b/c}\,y_0$ 且 $x_0<y_0$ 的离散轨道。曲线连接整数时刻的点。}
+ \label{fig:mickens-7.27}
+\end{figure}
+
+在 \eqref{m:7.498.eq} 右端以相邻两步的平均值替代单步值，就得到一种具有双曲线不变量的离散模型：
+\begin{equation}\label{m:7.510.eq}
+ \begin{aligned}\Delta x_k&=-b\frac{y_{k+1}+y_k}{2},\\\Delta y_k&=-c\frac{x_{k+1}+x_k}{2}.\end{aligned}
+\end{equation}
+利用平方差公式可得
+\begin{equation}\label{m:7.511.eq}
+ b(y_{k+1}^2-y_k^2)=c(x_{k+1}^2-x_k^2),
+\end{equation}
+即
+\begin{equation}\label{m:7.512.eq}
+ by_k^2-cx_k^2=K,
+\end{equation}
+其中常数 $K$ 由初值决定：
+\begin{equation}\label{m:7.513.eq}
+ K=by_0^2-cx_0^2.
+\end{equation}
+这就是双曲线律。它给出 $x_k$ 与 $y_k$ 的关系，而无须消去初值来求出它们关于 $k$ 的显式表达。图~\ref{fig:mickens-7.28} 画出其在非负象限内的曲线。$K>0$ 时曲线与 $y$ 轴相交，$K<0$ 时与 $x$ 轴相交，$K=0$ 对应通过原点的直线。这和原模型的三种分类一致。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.1cm,y=.9cm,>=stealth]
+  \draw[->] (0,0)--(4.9,0) node[right] {$x_k$};
+  \draw[->] (0,0)--(0,4.1) node[above] {$y_k$};
+  \draw[thick,blue!70!black,domain=0:3.8,samples=60] plot(\x,{sqrt(.65*\x^2+1.44)}) node[right,yshift=4pt] {$K>0$};
+  \draw[thick,domain=0:3.8,samples=40] plot(\x,{sqrt(.65)*\x}) node[right,yshift=-1pt] {$K=0$};
+  \draw[thick,orange!80!black,domain=0:2.65,samples=60] plot({sqrt((\x^2+1.44)/.65)},\x) node[right,yshift=-3pt] {$K<0$};
+ \end{tikzpicture}
+ \caption{常规模型的双曲线律。}
+ \label{fig:mickens-7.28}
+\end{figure}
+\FloatBarrier
+
+\subsection{游击交战}
+
+对于两支游击部队，仍假定没有非战斗损耗和人员补充。于是 \eqref{m:7.495.eq} 简化为
+\begin{equation}\label{m:7.514.eq}
+ \Delta x_k=-gx_ky_k,\qquad\Delta y_k=-hx_ky_k.
+\end{equation}
+若 $g,h>0$ 且两变量为正，则
+\begin{equation}\label{m:7.515.eq}
+ \frac{\Delta x_k}{\Delta y_k}=\frac gh.
+\end{equation}
+用交叉相乘可得
+\begin{equation}\label{m:7.516.eq}
+ gy_{k+1}-hx_{k+1}=gy_k-hx_k,
+\end{equation}
+即
+\begin{equation}\label{m:7.517.eq}
+ gy_k-hx_k=L,
+\end{equation}
+其中
+\begin{equation}\label{m:7.518.eq}
+ L=gy_0-hx_0.
+\end{equation}
+在非负象限，$L>0$ 的直线交 $y$ 轴，$L<0$ 的直线交 $x$ 轴，$L=0$ 的直线经过原点。曲线如图~\ref{fig:mickens-7.29}。在迭代保持非负的条件下，两序列单调不增，极限的乘积为零。于是 $L>0$ 时 $y_k$ 趋于正值，$L<0$ 时 $x_k$ 趋于正值，$L=0$ 时双方都趋于零。由于 \eqref{m:7.514.eq} 是非线性递推而 \eqref{m:7.517.eq} 给出线性关系，通常称后者为线性律。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.1cm,y=.9cm,>=stealth]
+  \draw[->] (0,0)--(4.8,0) node[right] {$x_k$};
+  \draw[->] (0,0)--(0,4.1) node[above] {$y_k$};
+  \draw[thick,blue!70!black] (0,1.15)--(3.5,3.6) node[right] {$L>0$};
+  \draw[thick] (0,0)--(3.5,2.45) node[right] {$L=0$};
+  \draw[thick,orange!80!black] (1.6,0)--(3.5,1.33) node[right] {$L<0$};
+ \end{tikzpicture}
+ \caption{双线性递推的线性律。}
+ \label{fig:mickens-7.29}
+\end{figure}
+
+\subsection{常规部队与游击部队交战}
+
+设没有补充和非战斗损耗，\eqref{m:7.496.eq} 变为
+\begin{equation}\label{m:7.519.eq}
+ \Delta x_k=-gx_ky_k,\qquad\Delta y_k=-cx_k,
+\end{equation}
+其中 $x_k$ 和 $y_k$ 分别表示游击部队和常规部队的兵力。把第一式右端的 $y_k$ 换成相邻两期的平均值：
+\begin{equation}\label{m:7.520.eq}
+ y_k\longmapsto\frac{y_{k+1}+y_k}{2}.
+\end{equation}
+新方程为
+\begin{equation}\label{m:7.521.eq}
+ \Delta x_k=-gx_k\frac{y_{k+1}+y_k}{2},\qquad\Delta y_k=-cx_k.
+\end{equation}
+当分母非零时，两式相除得
+\begin{equation}\label{m:7.522.eq}
+ \frac{\Delta y_k}{\Delta x_k}=\frac{2c}{g(y_{k+1}+y_k)}.
+\end{equation}
+利用平方差公式并整理，得到
+\begin{equation}\label{m:7.523.eq}
+ gy_k^2=2cx_k+M,
+\end{equation}
+其中
+\begin{equation}\label{m:7.524.eq}
+ M=gy_0^2-2cx_0.
+\end{equation}
+在相平面中，这条曲线是一条抛物线，见图~\ref{fig:mickens-7.30}，所以称 \eqref{m:7.523.eq} 为抛物线律。$M>0$、$M=0$、$M<0$ 分别对应曲线交 $y$ 轴、经过原点、交 $x$ 轴。这是原书所列三种结局在非负象限内的几何表示。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.1cm,y=1.15cm,>=stealth]
+  \draw[->] (0,0)--(4.8,0) node[right] {$x_k$};
+  \draw[->] (0,0)--(0,3.2) node[above] {$y_k$};
+  \draw[thick,blue!70!black,domain=0:3.7,samples=60] plot(\x,{sqrt(1.4*\x+1.3)}) node[right] {$M>0$};
+  \draw[thick,domain=0:2.28,samples=60] plot({\x^2/1.4},\x) node[right] {$M=0$};
+  \draw[thick,orange!80!black,domain=0:1.97,samples=60] plot({(\x^2+1.3)/1.4},\x) node[right] {$M<0$};
+ \end{tikzpicture}
+ \caption{混合递推的抛物线律。}
+ \label{fig:mickens-7.30}
+\end{figure}
+\FloatBarrier
+% ===== END chapters/07-warfare.tex =====
+
+% ===== BEGIN chapters/07-biology.tex =====
+% 原书印页 313–322，上传 PDF 第 337–346 页，至 §7.10.3 之前。
+\section{生物科学}
+
+许多生物系统适宜用离散变量研究，例如种群动力学和遗传学。本节用差分方程讨论若干基本模型，包括单物种种群、渔业捕捞、红细胞生成、通气量与血液二氧化碳浓度、流行病和疾病传播波。
+
+以下三部著作同时介绍了多类生物系统的连续与离散模型，并收录了大量原始文献。
+\begin{enumerate}
+ \item L. Edelstein-Keshet, \emph{Mathematical Models in Biology}, Random House/Birkhäuser, 1988。
+ \item J. Mazumdar, \emph{An Introduction to Mathematical Physiology and Biology}, Cambridge University Press, 1989。
+ \item J. D. Murray, \emph{Mathematical Biology}, Springer-Verlag, 1989。
+\end{enumerate}
+许多生物系统可以表述为\emph{区室模型}：将系统划分为几个区室，某种物质在区室之间传递或交换。区室可以由非空间规则界定，只要规则能够判定系统的某个部分归属于哪个区室。生理示踪、生态系统和不同器官对药物的吸收都可用这种方法建模。以下两部著作介绍了区室模型及其应用。
+\begin{enumerate}[start=4]
+ \item D. S. Riggs, \emph{The Mathematical Approach to Physiological Problems}, Williams and Wilkins, 1963。
+ \item M. R. Cullen, \emph{Linear Models in Biology: Linear Systems Analysis with Biological Applications}, Ellis Horwood, 1985。
+\end{enumerate}
+种群遗传学也适合使用离散差分方程。关于这个领域及其应用，可参阅下列著作。
+\begin{enumerate}[start=6]
+ \item W. F. Ewens, \emph{Mathematical Population Genetics}, Springer-Verlag, 1979。
+ \item P. Lancaster, \emph{Mathematics: Models of the Real World}, Prentice-Hall, 1976，第 5 章。
+ \item J. T. Sandefur, Jr., \emph{Discrete Mathematics with Finite Difference Equations}, Georgetown University, 1987，§§5.7、6.3、6.5 及习题 6.13。
+\end{enumerate}
+
+\subsection{单物种种群模型}
+
+考察一个世代不重叠的昆虫种群。设 $N_k$ 为第 $k$ 代的种群数量，假定相邻两代之间存在函数关系
+\begin{equation}\label{m:7.525.eq}
+ N_{k+1}=f(N_k).
+\end{equation}
+也可写成
+\begin{equation}\label{m:7.526.eq}
+ N_{k+1}=N_kR(N_k),\qquad R(0)>0,
+\end{equation}
+其中 $R(N_k)$ 表示每个个体的净繁殖倍数。一般可以假设
+\begin{equation}\label{m:7.527.eq}
+ R(0)>0,\qquad R'(x)<0\quad(x\ge0).
+\end{equation}
+对充分小的正初值，若 $0<R(0)<1$，种群数量下降；若 $R(0)>1$，种群数量上升。第二个条件描述了固定环境下密度升高对繁殖的抑制。图~\ref{fig:mickens-7.31} 示意 $R$ 和 $f$ 的形状。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.26cm,y=.8cm,>=stealth]
+  \draw[->] (0,0)--(3.75,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,2.9) node[above] {$R(x)$};
+  \draw[blue!70!black,thick,domain=0:3.5,samples=60] plot (\x,{2.45/(1+\x)});
+  \node[left] at (0,2.45) {$R(0)$};
+  \node[below] at (1.8,-.12) {(a)};
+  \begin{scope}[xshift=5.45cm]
+   \draw[->] (0,0)--(3.75,0) node[right] {$x$};
+   \draw[->] (0,0)--(0,2.9) node[above] {$f(x)$};
+   \draw[blue!70!black,thick,domain=0:3.5,samples=60] plot (\x,{2.45*\x/(1+\x)});
+   \node[below] at (1.8,-.12) {(b)};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{净繁殖倍数 $R(x)$ 与种群更新函数 $f(x)=xR(x)$ 的形状示意。}
+ \label{fig:mickens-7.31}
+\end{figure}
+
+满足 \eqref{m:7.527.eq} 的一个简单函数是
+\begin{equation}\label{m:7.528.eq}
+ R(x)=a-bx,\qquad a>0,\quad b>0.
+\end{equation}
+代入 \eqref{m:7.526.eq} 得
+\begin{equation}\label{m:7.529.eq}
+ N_{k+1}=N_k(a-bN_k).
+\end{equation}
+适当缩放变量就得到 Logistic 差分方程。如 §7.5 所述，解的渐近行为随参数 $a$ 变化。在某些昆虫种群中，有证据表明可观察到类似行为。这里改用
+\begin{equation}\label{m:7.530.eq}
+ R(x)=\frac{h}{b+x},\qquad h>0,\quad b>0,
+\end{equation}
+此时
+\begin{equation}\label{m:7.531.eq}
+ N_{k+1}=\frac{hN_k}{b+N_k}.
+\end{equation}
+这是可以精确求解的非线性差分方程。若 $N_0>0$，则每一项都为正。在
+\begin{equation}\label{m:7.532.eq}
+ N_k\ll b
+\end{equation}
+的范围内，\eqref{m:7.531.eq} 近似为
+\begin{equation}\label{m:7.533.eq}
+ N_{k+1}\simeq\frac hb N_k\left(1-\frac{N_k}{b}\right),
+\end{equation}
+即低密度下与一个 Logistic 递推有相同的二阶展开。
+
+方程 \eqref{m:7.531.eq} 的不动点为
+\begin{equation}\label{m:7.534.eq}
+ \bar N^{(1)}=0,\qquad \bar N^{(2)}=h-b.
+\end{equation}
+第二个不动点为正的条件是
+\begin{equation}\label{m:7.535.eq}
+ h>b.
+\end{equation}
+当 $h<b$ 时，零是唯一的非负不动点；当 $h=b$ 时，两个根在零处重合。见图~\ref{fig:mickens-7.32}。设 $A$ 是 $f$ 在不动点处的导数，则
+\begin{equation}\label{m:7.536.eq}
+ A=\left.\frac{\mathrm df}{\mathrm dN}\right|_{N=\bar N}=\frac{hb}{(b+\bar N)^2}.
+\end{equation}
+在 $h>b$ 时，
+\begin{equation}\label{m:7.537.eq}
+ A^{(1)}=\frac hb>1,\qquad A^{(2)}=\frac bh<1.
+\end{equation}
+因此零不动点不稳定，正不动点局部渐近稳定。图解法还给出更强的结论：从任何 $N_0>0$ 出发，序列单调趋于 $h-b$。这是因为映射递增，且 $f(N)-N=N(h-b-N)/(b+N)$，所以轨道始终位于不动点的初始一侧。若 $h\le b$，轨道则趋于零。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.28cm,y=1.28cm,>=stealth]
+  \foreach \shift/\height/\panel in {0/.7/{(a) $0<h/b<1$},5.44/2.6/{(b) $h/b>1$}} {
+   \begin{scope}[xshift=\shift cm]
+    \draw[->] (0,0)--(3.55,0) node[right] {$N_k$};
+    \draw[->] (0,0)--(0,3.12) node[above] {$N_{k+1}$};
+    \draw[gray] (0,0)--(2.95,2.95);
+    \draw[densely dashed,gray] (0,\height)--(3.2,\height);
+    \node[left] at (0,\height) {$h$};
+    \draw[blue!70!black,thick,domain=0:3.25,samples=60] plot(\x,{\height*\x/(1+\x)});
+    \node[below] at (1.6,-.3) {\panel};
+   \end{scope}
+  }
+  \begin{scope}[xshift=5.44cm]
+   \draw[densely dotted] (1.6,1.6)--(1.6,0) node[below] {$\bar N^{(2)}$};
+   \fill (1.6,1.6) circle (1.3pt);
+   \node[below left] at (0,0) {$\bar N^{(1)}$};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{当 $0<h/b<1$ 和 $h/b>1$ 时，更新曲线与对角线的交点。}
+ \label{fig:mickens-7.32}
+\end{figure}
+
+对 $N_0>0$ 作代换
+\begin{equation}\label{m:7.538.eq}
+ N_k=\frac1{u_k},
+\end{equation}
+得到线性递推
+\begin{equation}\label{m:7.539.eq}
+ u_{k+1}-\frac bh u_k=\frac1h.
+\end{equation}
+当 $h\ne b$ 时，其解为
+\begin{equation}\label{m:7.540.eq}
+ u_k=\left(\frac1{N_0}-\frac1{h-b}\right)\left(\frac bh\right)^k+\frac1{h-b}.
+\end{equation}
+取倒数即得精确解
+\begin{equation}\label{m:7.541.eq}
+ N_k=\frac{N_0(h-b)}{(h-b-N_0)(b/h)^k+N_0}.
+\end{equation}
+当 $h=b$ 时，\eqref{m:7.539.eq} 给出 $u_k=1/N_0+k/b$，故 $N_k=N_0b/(b+kN_0)$。这些公式也验证了先前关于单调性和极限的结论。净繁殖函数形式的微小变化，足以改变离散种群的长期行为。
+
+\paragraph{补充阅读}
+Edelstein-Keshet 的前引著作第 3 章介绍了单物种和多物种种群的差分方程模型。有关研究可见 \emph{American Naturalist}、\emph{Ecology}、\emph{Journal of Animal Ecology}、\emph{Journal of Mathematical Biology} 和 \emph{Theoretical Population Biology} 等期刊。原书另列下列参考资料。
+\begin{enumerate}
+ \item M. P. Hassell, J. H. Lawton 和 R. M. May, “Patterns of Dynamical Behavior in Single-Species Populations,” \emph{Journal of Animal Ecology} 45 (1976), 471–487。
+ \item J. R. Beddington, C. A. Free 和 J. H. Lawton, “Characteristics of Successful Natural Enemies in Models of Biological Control of Insect Pests,” \emph{Nature} 273 (1978), 513–519。
+ \item M. P. Hassell 和 R. M. May, “Aggregation of Predators and Insect Parasites and Its Effect on Stability,” \emph{Journal of Animal Ecology} 43 (1974), 567–594。
+ \item M. J. Crawley, \emph{Herbivory: The Dynamics of Animal–Plant Interactions}, University of California Press, 1983。
+ \item H. I. Freedman, \emph{Deterministic Mathematical Models in Population Ecology}, 第 2 版，HIFR Consulting, 1987。
+\end{enumerate}
+\FloatBarrier
+
+\subsection{捕捞}
+
+捕捞可以提供食物和经济收入。下面用一个简化渔业模型说明可再生资源管理中的一些基本现象。设单一鱼种有充足食物，未捕捞时按
+\begin{equation}\label{m:7.542.eq}
+ F_{k+1}=rF_k(1-F_k)
+\end{equation}
+繁殖。假设 $1<r<3$，则有唯一的非零稳定平衡量
+\begin{equation}\label{m:7.543.eq}
+ \bar F=\frac{r-1}{r}.
+\end{equation}
+这里 $F_k$ 表示用标准单位度量的鱼群数量。例如，若计量单位是 $10^5$ 尾鱼，则 $F_k=0.5$ 表示 $5\times10^4$ 尾。$\bar F$ 称为环境容纳量，也可用作归一化的基准。给定适当的平均鱼重后，也可用鱼群总重量作为状态量。
+
+设每个时段捕捞固定的数量 $h\ge0$。此时 \eqref{m:7.542.eq} 改为
+\begin{equation}\label{m:7.544.eq}
+ F_{k+1}=rF_k(1-F_k)-h.
+\end{equation}
+在根号内非负时，平衡解为
+\begin{equation}\label{m:7.545.eq}
+ \begin{aligned}\bar F^{(1)}&=\frac{(r-1)-\sqrt{(r-1)^2-4rh}}{2r},\\\bar F^{(2)}&=\frac{(r-1)+\sqrt{(r-1)^2-4rh}}{2r}.\end{aligned}
+\end{equation}
+令
+\begin{equation}\label{m:7.546.eq}
+ f(x)=rx(1-x)-h.
+\end{equation}
+不动点处的一阶导数为
+\begin{equation}\label{m:7.547.eq}
+ A_i=f'\bigl(\bar F^{(i)}\bigr)=r-2r\bar F^{(i)},\qquad i=1,2.
+\end{equation}
+代入两根分别得
+\begin{equation}\label{m:7.548.eq}
+ A_1=1+\sqrt{(r-1)^2-4rh},
+\end{equation}
+以及
+\begin{equation}\label{m:7.549.eq}
+ A_2=1-\sqrt{(r-1)^2-4rh}.
+\end{equation}
+于是
+\begin{equation}\label{m:7.550.eq}
+ |A_2|<1\qquad(0\le h<h_c),
+\end{equation}
+其中临界捕捞量定义为
+\begin{equation}\label{m:7.551.eq}
+ h_c=\frac{(r-1)^2}{4r}.
+\end{equation}
+因此在 $0\le h<h_c$ 时，较低平衡点不稳定，较高平衡点局部渐近稳定。达到临界捕捞量时，两根合并：
+\begin{equation}\label{m:7.552.eq}
+ \bar F^{(1)}(h_c)=\bar F^{(2)}(h_c).
+\end{equation}
+在 $0\le h<h_c$ 时，则有
+\begin{equation}\label{m:7.553.eq}
+ 0\le\bar F^{(1)}(h)<\bar F^{(2)}(h).
+\end{equation}
+图~\ref{fig:mickens-7.33} 显示了无交点、相切、两个交点三种情形。不捕捞时，两平衡点为
+\begin{equation}\label{m:7.554.eq}
+ \bar F^{(1)}(0)=0,\qquad \bar F^{(2)}(0)=\frac{r-1}{r}.
+\end{equation}
+增加恒定捕捞量会使低位不稳定平衡点上升、高位稳定平衡点下降。低位平衡点成为维持种群量的一个阈值。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=3.35cm,y=2.85cm,>=stealth]
+  \foreach \shift/\harvest/\panel in {0/.15/{(a) $h>h_c$},4.05/.125/{(b) $h=h_c$},8.1/.055/{(c) $0<h<h_c$}} {
+   \begin{scope}[xshift=\shift cm]
+    \draw[->] (0,0)--(1.01,0) node[right] {$F_k$};
+    \draw[->] (0,-.13)--(0,.91) node[above] {$F_{k+1}$};
+    \draw[gray] (0,0)--(.82,.82);
+    \draw[blue!70!black,thick,domain=0:.96,samples=60] plot(\x,{2*\x*(1-\x)-\harvest});
+    \node[below] at (.43,-.27) {\panel};
+   \end{scope}
+  }
+  \begin{scope}[xshift=4.05cm]
+   \draw[densely dotted] (.25,.25)--(.25,0) node[below] {$\bar F^{(1)}=\bar F^{(2)}$};
+   \fill (.25,.25) circle (1.2pt);
+  \end{scope}
+  \begin{scope}[xshift=8.1cm]
+   \foreach \point/\index in {.062917/1,.437083/2} {
+    \draw[densely dotted] (\point,\point)--(\point,0) node[below] {$\bar F^{(\index)}$};
+    \fill (\point,\point) circle (1.2pt);
+   }
+  \end{scope}
+ \end{tikzpicture}
+ \caption{恒定捕捞模型中，更新曲线与对角线随捕捞量变化的交点。}
+ \label{fig:mickens-7.33}
+\end{figure}
+
+允许维持非零鱼群的捕捞量上限为
+\begin{equation}\label{m:7.555.eq}
+ h_{\max}=h_c.
+\end{equation}
+在 $h=h_c$ 时，若初值满足
+\begin{equation}\label{m:7.556.eq}
+ \frac{r-1}{2r}<F_0<\frac{r+1}{2r},
+\end{equation}
+则轨道由合并平衡点的上方趋于该平衡点。两个端点也可维持种群：左端点正好是平衡点，右端点一步到达该点。区间外的非负初值最终耗尽。临界平衡点仅单侧吸引，略低于它的鱼群会继续减少。
+
+对
+\begin{equation}\label{m:7.557.eq}
+ 0<h<h_c,
+\end{equation}
+若 $0<F_0<\bar F^{(1)}(h)$，种群将耗尽。初值过大也可能导致耗尽。事实上，$f(1-x)=f(x)$，所以当
+\begin{equation}\label{m:7.558.eq}
+ F_0>1-\bar F^{(1)}(h)
+\end{equation}
+时，一次迭代后就已低于较低平衡点。在
+\begin{equation}\label{m:7.559.eq}
+ \bar F^{(1)}(h)<F_0<1-\bar F^{(1)}(h)
+\end{equation}
+内，轨道趋于较高平衡点。可以令 $u_k=r(F_k-\bar F^{(1)})/A_1$，把递推化为 $u_{k+1}=A_1u_k(1-u_k)$，其中 $1<A_1<3$，而上述开区间对应 $0<u_0<1$。两个端点都到达较低平衡点。\textit{译注。}原书 \eqref{m:7.558.eq}、\eqref{m:7.559.eq} 的右端印作 $1+\bar F^{(1)}(h)$，这里依对称性改为减号。
+
+\paragraph{补充阅读}
+离散渔业模型常用于研究收益和资源的持续性。关于这类问题的著作有：
+\begin{enumerate}
+ \item C. W. Clark, \emph{Mathematical Bioeconomics: The Optimal Control of Renewable Resources}, Wiley, 1976。
+ \item Y. Cohen（编）, \emph{Application of Control Theory in Ecology}, Lecture Notes in Biomathematics 73, Springer-Verlag, 1987。
+ \item B.-S. Goh, \emph{Management and Analysis of Biological Populations}, Elsevier, 1980。
+ \item N. H. McClamroch, \emph{State Models of Dynamic Systems}, Springer-Verlag, 1980，案例 5–1，第 99–104 页。
+ \item J. D. Murray, \emph{Mathematical Biology}, Springer-Verlag, 1989，§2.6。
+ \item J. T. Sandefur, \emph{Discrete Mathematics with Finite Difference Equations}, Georgetown University, 1987，§4.5。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/07-biology.tex =====
+
+% ===== BEGIN chapters/07-physiological-feedback.tex =====
+% 原书印页 322–329，上传 PDF 第 346–353 页，至 §7.10.5 之前。
+\subsection{红细胞生成}
+
+红细胞的主要功能是把氧输送到全身。在第一近似下，红细胞总数可以看成常数。不过红细胞的寿命有限，机体需要不断清除和生成红细胞。模型采用两条假设：
+\begin{enumerate}[label=(\roman*)]
+ \item 脾脏每天清除当日红细胞的一定比例。
+ \item 骨髓每天新生成的红细胞数量与前一天清除的数量成正比。
+\end{enumerate}
+设第 $k$ 天的红细胞数为 $R_k$，脾脏清除量为 $S_k$，骨髓生成量为 $M_k$，则
+\begin{equation}\label{m:7.560.eq}
+ \Delta R_k=-S_k+M_k.
+\end{equation}
+按假设 (i)，
+\begin{equation}\label{m:7.561.eq}
+ S_k=fR_k,\qquad 0<f<1,
+\end{equation}
+其中 $f$ 是每天清除的比例。按假设 (ii)，
+\begin{equation}\label{m:7.562.eq}
+ M_k=\gamma fR_{k-1},\qquad\gamma>0,
+\end{equation}
+其中 $\gamma$ 是当日新生成量与上一日清除量之比。代入 \eqref{m:7.560.eq} 并向前移一位，得到
+\begin{equation}\label{m:7.563.eq}
+ R_{k+2}=(1-f)R_{k+1}+\gamma fR_k.
+\end{equation}
+\textit{译注。}原书这一式的末项漏印 $f$，这里据 \eqref{m:7.562.eq} 补回。
+
+特征方程为
+\begin{equation}\label{m:7.564.eq}
+ r^2-(1-f)r-\gamma f=0,
+\end{equation}
+它的两个根是
+\begin{equation}\label{m:7.565.eq}
+ r_{1,2}=\tfrac12\left[(1-f)\pm\sqrt{(1-f)^2+4\gamma f}\right].
+\end{equation}
+由 $\gamma,f>0$ 可知
+\begin{equation}\label{m:7.566.eq}
+ r_1>0,\qquad r_2<0,
+\end{equation}
+于是 \eqref{m:7.563.eq} 的通解为
+\begin{equation}\label{m:7.567.eq}
+ R_k=Ar_1^k+Br_2^k,
+\end{equation}
+其中 $A,B$ 由初值确定。
+
+下面研究红细胞数何时能趋于一个正的稳态水平。这需要一个特征根为 1，同时另一根的模小于 1。令 $r_1=1$，由 \eqref{m:7.565.eq} 得
+\begin{equation}\label{m:7.568.eq}
+ 1=\tfrac12\left[(1-f)+\sqrt{(1-f)^2+4\gamma f}\right].
+\end{equation}
+这个等式恰在
+\begin{equation}\label{m:7.569.eq}
+ \gamma=1
+\end{equation}
+时成立。也就是说，骨髓每日新生成的红细胞数须等于前一日清除量。把 $\gamma=1$ 代入另一根，得到
+\begin{equation}\label{m:7.570.eq}
+ r_2=-f.
+\end{equation}
+由于 $0<f<1$，$|r_2|<1$。因此
+\begin{equation}\label{m:7.571.eq}
+ R_k=A+B(-f)^k,
+\end{equation}
+这表示红细胞数在极限水平 $A$ 的两侧作衰减振荡。当 $B=0$ 时，计数保持恒定。
+
+\paragraph{补充阅读}
+上述模型取自 L. Edelstein-Keshet 的 \emph{Mathematical Models in Biology} 中的习题，见第 27 页第 2 题和第 33 页第 16 题。
+
+\subsection{通气量与血液二氧化碳浓度}
+
+基础代谢使血液持续获得二氧化碳，肺则把二氧化碳排出。呼吸频率和每次通气量受一系列生理机制调节。作为第一步，作如下简化：
+\begin{enumerate}[label=(\roman*)]
+ \item 相邻两次呼吸间隔固定，时刻记为 $t_k=k\Delta t$。
+ \item 当前通气量 $V_k$ 由上一时段的血液二氧化碳浓度 $C_{k-1}$ 决定。
+\end{enumerate}
+相应的模型可以写成
+\begin{equation}\label{m:7.572.eq}
+ \Delta C_k=-L(C_k,V_k)+m,
+\end{equation}
+\begin{equation}\label{m:7.573.eq}
+ V_k=F(C_{k-1}).
+\end{equation}
+第一式的 $L$ 表示排出的量，$m$ 表示由代谢产生的恒定增量。第二式刻画了假设 (ii) 中一步时滞的反馈。选定 $L$ 和 $F$，就得到一个具体模型。
+
+先取线性形式
+\begin{equation}\label{m:7.574.eq}
+ L(C_k,V_k)=\beta V_k,\qquad V_k=\alpha C_{k-1},
+\end{equation}
+其中 $\alpha,\beta>0$。代入得到
+\begin{equation}\label{m:7.575.eq}
+ C_{k+2}-C_{k+1}+\alpha\beta C_k=m.
+\end{equation}
+在两特征根互异时，通解为
+\begin{equation}\label{m:7.576.eq}
+ C_k=Ar_1^k+Br_2^k+\frac{m}{\alpha\beta},
+\end{equation}
+其中 $A,B$ 是任意常数，
+\begin{equation}\label{m:7.577.eq}
+ r_{1,2}=\tfrac12\bigl(1\pm\sqrt{1-4\alpha\beta}\bigr)
+\end{equation}
+是特征方程
+\begin{equation}\label{m:7.578.eq}
+ r^2-r+\alpha\beta=0
+\end{equation}
+的两根。当
+\begin{equation}\label{m:7.579.eq}
+ 0<4\alpha\beta<1
+\end{equation}
+时，两根为正且
+\begin{equation}\label{m:7.580.eq}
+ |r_i|<1,\qquad i=1,2.
+\end{equation}
+所以不论从哪个初值出发，都有
+\begin{equation}\label{m:7.581.eq}
+ \lim_{k\to\infty}C_k=C_\infty=\frac{m}{\alpha\beta},
+\end{equation}
+并且
+\begin{equation}\label{m:7.582.eq}
+ \lim_{k\to\infty}V_k=V_\infty=\frac{m}{\beta}.
+\end{equation}
+$\alpha\beta$ 衡量前一时段的浓度经由通气反馈影响当前排出量的强度。临界情形 $4\alpha\beta=1$ 有二重根 $1/2$，暂态项是 $(A+Bk)2^{-k}$，两个极限仍成立。
+
+若
+\begin{equation}\label{m:7.583.eq}
+ 4\alpha\beta>1,
+\end{equation}
+两根为共轭复数。取正虚部的根为 $r_1$：
+\begin{equation}\label{m:7.584.eq}
+ r_1=\overline{r_2}=\tfrac12\bigl(1+\mathrm i\sqrt{4\alpha\beta-1}\bigr).
+\end{equation}
+用极坐标写成
+\begin{equation}\label{m:7.585.eq}
+ r_1=\overline{r_2}=r\mathrm e^{\mathrm i\phi},
+\end{equation}
+其中
+\begin{equation}\label{m:7.586.eq}
+ r=\sqrt{\alpha\beta},\qquad \tan\phi=\sqrt{4\alpha\beta-1},\qquad 0<\phi<\tfrac\pi2.
+\end{equation}
+对实初值，可将解写为
+\begin{equation}\label{m:7.587.eq}
+ C_k=(\alpha\beta)^{k/2}[A\cos(k\phi)+B\sin(k\phi)]+\frac m{\alpha\beta}.
+\end{equation}
+$C_k$ 和 $V_k$ 的非零暂态项由此分为三类：
+\begin{enumerate}[label=(\roman*)]
+ \item $1/4<\alpha\beta<1$，振荡衰减，极限仍为 \eqref{m:7.581.eq} 和 \eqref{m:7.582.eq}。
+ \item $\alpha\beta=1$，围绕稳态值作等幅振荡。
+ \item $\alpha\beta>1$，振荡幅度增长。
+\end{enumerate}
+
+第二个模型改用
+\begin{equation}\label{m:7.588.eq}
+ L(C_k,V_k)=\beta_1V_kC_k,
+\end{equation}
+即排出量与当前的浓度和通气量的乘积成正比。此时
+\begin{equation}\label{m:7.589.eq}
+ C_{k+1}=C_k-\beta_1C_kV_k+m,\qquad V_k=\alpha C_{k-1},
+\end{equation}
+所以
+\begin{equation}\label{m:7.590.eq}
+ C_{k+1}=C_k-\alpha\beta_1C_kC_{k-1}+m.
+\end{equation}
+令 $\alpha,\beta_1,m>0$。稳态 $(\bar C,\bar V)$ 满足
+\begin{equation}\label{m:7.591.eq}
+ \bar C=\bar C-\beta_1\bar C\bar V+m,\qquad \bar V=\alpha\bar C,
+\end{equation}
+故 $\bar C=\sqrt{m/(\alpha\beta_1)}$，$\bar V=\sqrt{\alpha m/\beta_1}$。为考察它的局部稳定性，设
+\begin{equation}\label{m:7.592.eq}
+ C_k=\bar C+\varepsilon_k
+\end{equation}
+并保留 $\varepsilon_k$ 的一次项，得
+\begin{equation}\label{m:7.593.eq}
+ \varepsilon_{k+1}-\left(1-\sqrt{\alpha\beta_1m}\right)\varepsilon_k+\sqrt{\alpha\beta_1m}\,\varepsilon_{k-1}=0.
+\end{equation}
+由式 (7.265)–(7.268) 的单位圆判据，两根严格位于单位圆内的条件是
+\begin{equation}\label{m:7.594.eq}
+ 2>1+\sqrt{\alpha\beta_1m}>\left|1-\sqrt{\alpha\beta_1m}\right|,
+\end{equation}
+即
+\begin{equation}\label{m:7.595.eq}
+ 0<\alpha\beta_1m<1.
+\end{equation}
+在这个范围内，非线性系统的稳态局部渐近稳定。为进一步区分特征根的类型，令
+\begin{equation}\label{m:7.596.eq}
+ x=\sqrt{\alpha\beta_1m}.
+\end{equation}
+特征方程写为
+\begin{equation}\label{m:7.597.eq}
+ r^2-(1-x)r+x=0,
+\end{equation}
+其两根是
+\begin{equation}\label{m:7.598.eq}
+ r_{1,2}=\tfrac12\left[(1-x)\pm\sqrt{1-6x+x^2}\right].
+\end{equation}
+复根出现的条件是 $1-6x+x^2<0$，也就是
+\addtocounter{equation}{1}% 原书跳过式 (7.599)。
+\begin{equation}\label{m:7.600.eq}
+ x_-<x<x_+,
+\end{equation}
+其中
+\begin{equation}\label{m:7.601.eq}
+ x_\pm=3\pm2\sqrt2.
+\end{equation}
+也可写成
+\begin{equation}\label{m:7.602.eq}
+ |x-3|<2\sqrt2.
+\end{equation}
+在此区间内，
+\begin{equation}\label{m:7.603.eq}
+ r_1=\overline{r_2}=\tfrac12\bigl[(1-x)+\mathrm i\sqrt{(x-x_-)(x_+-x)}\bigr].
+\end{equation}
+令
+\begin{equation}\label{m:7.604.eq}
+ r_1=\overline{r_2}=r\mathrm e^{\mathrm i\phi},
+\end{equation}
+便有
+\begin{equation}\label{m:7.605.eq}
+ r^2=x=\sqrt{\alpha\beta_1m},\qquad \phi=\arg\bigl(1-x+\mathrm i\sqrt{(x-x_-)(x_+-x)}\bigr).
+\end{equation}
+因此在线性近似中，$x_-<x<1$ 时振荡衰减，$x=1$ 时振荡等幅，$1<x<x_+$ 时振荡幅度增长。$x>1$ 时线性化已有模大于 1 的根，稳态不稳定。$x=1$ 时仅由线性化不能确定非线性迭代的局部稳定性。以上分析针对稳态附近的行为，通气量和二氧化碳浓度均可随条件不同而出现振荡。
+
+\paragraph{补充阅读}
+动力学疾病的研究关注生理调节系统失去稳定性时产生的异常节律。Mackey 和 Glass 在 1977 年用一个一阶时滞微分方程描述血液二氧化碳浓度，也讨论了骨髓生成红细胞、白细胞和血小板的系统。May 概述了相关研究，Keener、Ikeda 等人把动力学模型用于心律不齐。
+\begin{enumerate}
+ \item M. C. Mackey 和 L. Glass, “Oscillation and Chaos in Physiological Control Systems,” \emph{Science} 197 (1977), 287–289。
+ \item L. Glass 和 M. C. Mackey, “Pathological Conditions Resulting from Instabilities in Physiological Control Systems,” \emph{Annals of the New York Academy of Sciences} 316 (1978), 214–235。
+ \item R. M. May, “Dynamical Diseases,” \emph{Nature} 272 (1978), 673–674。
+ \item J. P. Keener, “Chaotic Cardiac Dynamics,” 见 F. C. Hoppensteadt 编，\emph{Mathematical Aspects of Physiology}，American Mathematical Society, 1981，第 299–325 页。
+ \item N. Ikeda 等, “Difference Equation Model of Ventricular Parasystole as an Interaction between Cardiac Pacemakers Based on the Phase Response Curve,” \emph{Journal of Theoretical Biology} 103 (1983)。原书所列页码的起讫次序有误。
+ \item M. C. Mackey 和 J. G. Milton, “Dynamical Diseases,” \emph{Annals of the New York Academy of Sciences} 504 (1987), 16–32。
+\end{enumerate}
+本节模型参考 Edelstein-Keshet 前引书第 27–28 页第 3 题、第 34 页第 18 题及第 66 页第 17 题。
+% ===== END chapters/07-physiological-feedback.tex =====
+
+% ===== BEGIN chapters/07-epidemics.tex =====
+% 原书印页 329–336，上传 PDF 第 353–360 页，至 §7.11 之前。
+\subsection{简单流行病模型}
+
+考虑一个有少量传染性病例的人群。按在传播过程中的状态，把人群分为易感者 $S$、传染者 $I$ 和移出者 $R$。模型假定完全康复后获得持久免疫。易感者尚未患病，仍可能感染；传染者已经患病，且可以传染给他人；移出者包括已康复并获得免疫者、已经死亡者和隔离期间不再参与传播者。这里的“移出”指退出传播过程。
+
+以 $S_k,I_k,R_k$ 分别表示时刻 $t_k=k\Delta t$ 的三类人数。时间步长应足够小，使各变量在一段时间内的变化量较小。模型采用三条假设：
+\begin{enumerate}[label=(\roman*)]
+ \item 研究时段内，各区室计数之和为常数 $N$：
+\begin{equation}\label{m:7.606.eq}
+ S_k+I_k+R_k=N.
+\end{equation}
+ \item 易感者因与传染者接触而减少，减少量与两类人数之积成正比：
+\begin{equation}\label{m:7.607.eq}
+ \Delta S_k=-rS_kI_k,
+\end{equation}
+ 其中 $r>0$ 是模型中的传播系数。
+ \item 从传染者区室移出的人数与当前传染者人数成正比。因而
+\begin{equation}\label{m:7.608.eq}
+ \Delta I_k=rS_kI_k-\gamma I_k,
+\end{equation}
+ 其中 $\gamma>0$ 是每步的移出比例。由 \eqref{m:7.606.eq}–\eqref{m:7.608.eq}，
+\begin{equation}\label{m:7.609.eq}
+ \Delta R_k=\gamma I_k.
+\end{equation}
+\end{enumerate}
+只需迭代 \eqref{m:7.607.eq} 和 \eqref{m:7.608.eq} 即可；如需 $R_k$，取 $R_k=N-S_k-I_k$。例如，若 $0<\gamma\le1$、$rN<1$ 且初值非负，则三个区室在递推中保持非负。这里的步长约束使每步从一个区室移出的人数不超过该区室的人数。
+
+以下两点可直接由模型得到。
+\begin{enumerate}[label=(\roman*)]
+ \item $\Delta S_k\le0$，故 $S_k$ 单调不增且有下界，存在极限
+\begin{equation}\label{m:7.610.eq}
+ \lim_{k\to\infty}S_k=S_\infty\ge0.
+\end{equation}
+ 它表示传染人数趋于零后所余的易感人数。
+ \item 把 \eqref{m:7.608.eq} 改写为
+\begin{equation}\label{m:7.611.eq}
+ \Delta I_k=rI_k(S_k-S^*),
+\end{equation}
+ 其中
+\begin{equation}\label{m:7.612.eq}
+ S^*=\frac{\gamma}{r}.
+\end{equation}
+ 当 $I_k>0$ 时，$S_k>S^*$ 导致 $I_{k+1}>I_k$，而 $S_k<S^*$ 导致 $I_{k+1}<I_k$。
+\end{enumerate}
+
+沿 $S_k$–$I_k$ 平面中的轨道，相邻两点间的割线斜率（在 $\Delta S_k\ne0$ 时）为
+\begin{equation}\label{m:7.613.eq}
+ \frac{\Delta I_k}{\Delta S_k}=\frac{S^*}{S_k}-1.
+\end{equation}
+图~\ref{fig:mickens-7.34}(a)、(b) 给出 $S_0$ 分别在阈值右侧和左侧时的第一步，(c) 给出一条完整轨道，(d) 比较不同初值的轨道。箭头表示时间方向。在离散模型中，若 $S_k>S^*$ 而 $S_{k+1}<S^*$，则 $I_k$ 在这一步上升，并于第 $k+1$ 步达到峰值。若恰有 $S_k=S^*$，则 $I_{k+1}=I_k$，峰值可以连续取到两步。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=4.35cm,y=7.8cm,>=stealth,
+  every node/.style={font=\small}]
+  \foreach \shx/\shy/\panel in {0/4.05/{(a) $S_0>S^*$},5.7/4.05/{(b) $S_0<S^*$},0/0/{(c) 一条完整轨道},5.7/0/{(d) 若干轨道}} {
+   \begin{scope}[xshift=\shx cm,yshift=\shy cm]
+    \draw[->] (0,0)--(1.06,0) node[right] {$S_k$};
+    \draw[->] (0,0)--(0,.35) node[above] {$I_k$};
+    \draw[gray,densely dashed] (.5,0)--(.5,.30);
+    \node[below] at (.5,0) {$S^*$};
+    \node[below] at (.5,-.045) {\panel};
+   \end{scope}
+  }
+  \begin{scope}[yshift=4.05cm]
+   \draw[->,blue!70!black,thick] (.8,.15)--(.704,.186);
+   \fill (.8,.15) circle (1.3pt) node[right=1pt] {$(S_0,I_0)$};
+   \fill (.704,.186) circle (1.3pt) node[above] {$(S_1,I_1)$};
+  \end{scope}
+  \begin{scope}[xshift=5.7cm,yshift=4.05cm]
+   \draw[->,blue!70!black,thick] (.38,.20)--(.3192,.1808);
+   \fill (.38,.20) circle (1.3pt) node[above left] {$(S_0,I_0)$};
+   \fill (.3192,.1808) circle (1.3pt) node[below] {$(S_1,I_1)$};
+  \end{scope}
+  \draw[blue!70!black,thick] plot coordinates {(0.82000,0.10000) (0.75440,0.12560) (0.67860,0.15116) (0.59654,0.17276) (0.51409,0.18610) (0.43755,0.18820) (0.37167,0.17880) (0.31851,0.16044) (0.27763,0.13715) (0.24717,0.11275) (0.22487,0.08994) (0.20869,0.07015) (0.19698,0.05380) (0.18850,0.04076) (0.18236,0.03060) (0.17789,0.02282) (0.17464,0.01694) (0.17228,0.01253) (0.17055,0.00925) (0.16929,0.00681) (0.16837,0.00501) (0.16769,0.00368) (0.16720,0.00270) (0.16684,0.00198) (0.16657,0.00145) (0.16638,0.00107) (0.16624,0.00078) (0.16613,0.00057) (0.16606,0.00042) (0.16600,0.00031)};
+  \foreach \point in {(.82,.10),(0.75440,0.12560),(0.67860,0.15116),(0.59654,0.17276),(0.51409,0.18610)} {\fill[blue!70!black] \point circle (1pt);}
+  \draw[->,blue!70!black,thick] (0.67860,0.15116)--(0.59654,0.17276);
+  \node[right] at (.82,.10) {$(S_0,I_0)$};
+  \node[below] at (0.16600,0) {$S_\infty$};
+  \begin{scope}[xshift=5.7cm]
+   \draw[blue!70!black,thick] plot coordinates {(0.94000,0.04000) (0.90992,0.05408) (0.87055,0.07181) (0.82054,0.09310) (0.75942,0.11698) (0.68835,0.14126) (0.61057,0.16254) (0.53117,0.17692) (0.45599,0.18133) (0.38985,0.17495) (0.33528,0.15953) (0.29249,0.13851) (0.26008,0.11551) (0.23605,0.09334) (0.21842,0.07363) (0.20556,0.05705) (0.19617,0.04361) (0.18933,0.03301) (0.18433,0.02481) (0.18067,0.01854) (0.17799,0.01380) (0.17603,0.01025) (0.17458,0.00759) (0.17352,0.00562) (0.17274,0.00415) (0.17217,0.00306) (0.17175,0.00226) (0.17144,0.00167) (0.17121,0.00123) (0.17104,0.00091)};
+   \draw[orange!80!black,thick] plot coordinates {(0.88000,0.09000) (0.81664,0.11736) (0.73997,0.14709) (0.65289,0.17533) (0.56132,0.19677) (0.47296,0.20642) (0.39485,0.20196) (0.33106,0.18497) (0.28207,0.15997) (0.24597,0.13208) (0.21998,0.10524) (0.20146,0.08166) (0.18830,0.06216) (0.17894,0.04666) (0.17226,0.03468) (0.16748,0.02558) (0.16405,0.01878) (0.16159,0.01373) (0.15981,0.01001) (0.15853,0.00729) (0.15761,0.00530) (0.15694,0.00385) (0.15646,0.00279) (0.15611,0.00202) (0.15585,0.00147) (0.15567,0.00106) (0.15554,0.00077) (0.15544,0.00056) (0.15537,0.00040) (0.15532,0.00029)};
+   \draw[teal!75!black,thick] plot coordinates {(0.79000,0.15000) (0.69520,0.18480) (0.59242,0.21366) (0.49116,0.22946) (0.40100,0.22783) (0.32791,0.20979) (0.27288,0.18091) (0.23339,0.14804) (0.20575,0.11646) (0.18658,0.08905) (0.17329,0.06672) (0.16404,0.04928) (0.15757,0.03604) (0.15303,0.02616) (0.14982,0.01890) (0.14756,0.01361) (0.14595,0.00977) (0.14481,0.00700) (0.14400,0.00501) (0.14342,0.00359) (0.14301,0.00256) (0.14272,0.00183) (0.14251,0.00131) (0.14236,0.00093) (0.14225,0.00067) (0.14218,0.00048) (0.14212,0.00034) (0.14209,0.00024) (0.14206,0.00017) (0.14204,0.00012)};
+   \foreach \point in {(.94,.04),(.88,.09),(.79,.15)} {\fill \point circle (1.2pt);}
+  \end{scope}
+ \end{tikzpicture}
+ \caption{简单流行病模型在相平面中的轨道。折线连接离散时刻的状态，虚线标出增长阈值。}
+ \label{fig:mickens-7.34}
+\end{figure}
+
+从以上关系可以得到：
+\begin{enumerate}[label=(\alph*)]
+ \item 当 $S_0<S^*$，传染人数从开始便下降。
+ \item 当 $I_0>0$ 且 $S_0>S^*$，传染人数先增加，随后在易感人数越过阈值处达到峰值，再逐渐下降。
+ \item 所以出现初期增长的条件是易感人数超过 $S^*$ 且存在传染者。
+ \item 传播最终随传染人数衰减而停止。事实上，$R_k\le N$，由 \eqref{m:7.609.eq} 得 $\sum_k I_k<\infty$，所以 $I_k\to0$。若 $S_0>0$ 且 $rN<1$，那么 $S_\infty=S_0\prod_{k\ge0}(1-rI_k)>0$。
+\end{enumerate}
+一般难以将 $S_k,I_k$ 写成 $k$ 的初等函数。不过，通过符号、单调性和守恒关系，仍可了解传播过程的定性特征。
+
+\paragraph{补充阅读}
+Kermack 与 McKendrick 1927 年的论文是流行病数学理论的早期工作之一。此后，大量模型从不同假设出发研究传播过程。Edelstein-Keshet 的 \emph{Mathematical Models in Biology} §6.6 对传染病种群动力学作了简要介绍。原书还列出以下参考文献：
+\begin{enumerate}
+ \item W. O. Kermack 和 A. G. McKendrick, “Contributions to the Mathematical Theory of Epidemics,” \emph{Proceedings of the Royal Society A} 115 (1927), 700–721。
+ \item N. T. J. Bailey, \emph{The Mathematical Theory of Infectious Diseases}, Hafner Press, 1975。
+ \item H. W. Hethcote, “Qualitative Analyses of Communicable Disease Models,” \emph{Mathematical Biosciences} 28 (1976), 335–356。
+ \item V. Capasso 和 G. Serio, “A Generalization of the Kermack–McKendrick Deterministic Epidemic Model,” \emph{Mathematical Biosciences} 42 (1978), 43–61。
+ \item R. M. Anderson 和 R. M. May, “Population Biology of Infectious Diseases,” \emph{Nature} 280 (1979), 361–367、455–461。
+ \item M. Braun, \emph{Differential Equations and Their Applications}, Springer-Verlag, 1975，§4.12。
+ \item J. C. Frauenthal, \emph{Mathematical Modeling in Epidemiology}, Springer-Verlag, 1980。
+ \item J. R. Thompson, \emph{Empirical Model Building}, Wiley, 1989，§2.6。
+\end{enumerate}
+\FloatBarrier
+
+\subsection{疾病流行波}
+
+有些传染病在同一人群中呈现近似周期性的流行波，见图~\ref{fig:mickens-7.35}。Anderson 和 May 在 1982 年提出了一个简单模型，以平均传染期作为离散时间步长 $\Delta t$。设第 $k$ 段的易感人数和病例数分别为 $S_k$ 和 $D_k$。方程为
+\begin{equation}\label{m:7.614.eq}
+ D_{k+1}=fD_kS_k,\qquad\Delta S_k=-fD_kS_k+B.
+\end{equation}
+模型假设每个病例只有一个时间步处于传染状态，下一步新病例数与上一步病例数和易感人数的乘积成正比。此外，易感区室每一步因恒定的新生人口 $B$ 获得补充，并因新病例而减少。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.65cm,y=1.3cm,>=stealth]
+  \draw[->] (0,0)--(6.7,0) node[right] {时间};
+  \draw[->] (0,0)--(0,2.0) node[above] {病例数};
+  \draw[blue!70!black,thick] plot[domain=0:6.5,samples=180]
+    (\x,{.10+1.53*exp(-((\x-.9)/.33)^2)+1.23*exp(-((\x-2.42)/.42)^2)
+    +1.52*exp(-((\x-4.02)/.32)^2)+1.32*exp(-((\x-5.66)/.4)^2)});
+ \end{tikzpicture}
+ \caption{近似周期性流行波的形状示意。}
+ \label{fig:mickens-7.35}
+\end{figure}
+
+对 $B,f>0$，\eqref{m:7.614.eq} 的正平衡点为
+\begin{equation}\label{m:7.615.eq}
+ \bar D=B,\qquad\bar S=\frac1f.
+\end{equation}
+这表示在正平衡点上，每步新进入易感区室的人数与每步新病例数相等。若 $D_0=0$，则递推给出 $D_k=0$，而 $S_k$ 随新生人口不断增长。
+
+令
+\begin{equation}\label{m:7.616.eq}
+ D_k=B+\varepsilon_k,\qquad S_k=\frac1f+\eta_k
+\end{equation}
+并在线性化时略去乘积 $f\varepsilon_k\eta_k$，得到
+\begin{equation}\label{m:7.617.eq}
+ \begin{aligned}\varepsilon_{k+1}&=\varepsilon_k+Bf\eta_k,\\\eta_{k+1}&=-\varepsilon_k+(1-Bf)\eta_k.\end{aligned}
+\end{equation}
+其特征方程为
+\begin{equation}\label{m:7.618.eq}
+ r^2-(2-Bf)r+1=0,
+\end{equation}
+故
+\begin{equation}\label{m:7.619.eq}
+ r_{1,2}=\tfrac12\left[(2-Bf)\pm\sqrt{Bf(Bf-4)}\right].
+\end{equation}
+在 $0<Bf<4$ 时，两根为共轭复根，且
+\begin{equation}\label{m:7.620.eq}
+ |r_1|^2=|r_2|^2=1.
+\end{equation}
+因此
+\begin{equation}\label{m:7.621.eq}
+ r_1=\overline{r_2}=\mathrm e^{\mathrm i\phi},
+\end{equation}
+其中
+\begin{equation}\label{m:7.622.eq}
+ \phi=\arg\left(2-Bf+\mathrm i\sqrt{Bf(4-Bf)}\right),\qquad 0<\phi<\pi.
+\end{equation}
+这个写法也包括 $Bf=2$ 时的 $\phi=\pi/2$。在线性近似中，稳态附近的解可写成
+\begin{equation}\label{m:7.623.eq}
+ \begin{aligned}D_k&=B+A_1\cos(k\phi)+B_1\sin(k\phi),\\S_k&=\frac1f+A_2\cos(k\phi)+B_2\sin(k\phi),\end{aligned}
+\end{equation}
+其中 $A_1,B_1$ 为由初值确定的小常数，$A_2,B_2$ 由 \eqref{m:7.617.eq} 的第一式线性确定。因此线性化系统在 $0<Bf<4$ 时出现等幅振荡。单位圆上的特征根本身不能判定非线性系统的稳定性。图~\ref{fig:mickens-7.35} 表示流行波的典型形状。
+
+\paragraph{补充阅读}
+模型取自 R. Anderson 和 R. May 的 “The Logic of Vaccination,” \emph{New Scientist}，1982 年 11 月 18 日，第 410–415 页。Mickens 后来研究了脉冲接种和整数值种群，并给出了离散模型的推导。
+\begin{enumerate}
+ \item R. E. Mickens, “Analysis of a Discrete-Time Model for Periodic Diseases with Pulse Vaccination,” \emph{Journal of Difference Equations and Applications} 9 (2003), 541–551。
+ \item R. E. Mickens, “Construction of a Discrete-Time Model for Periodic Diseases with Integer-Valued Populations,” \emph{Journal of Difference Equations and Applications} 10 (2004), 897–904。
+ \item R. E. Mickens, “A Derivation of the Discrete-Time Anderson–May Model for Periodic Diseases,” \emph{Journal of Difference Equations and Applications} 13 (2007), 323–334。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/07-epidemics.tex =====
+
+% ===== BEGIN chapters/07-social-sciences.tex =====
+% 原书印页 336–348，上传 PDF 第 360–372 页，至 §7.12 之前。
+\section{社会科学}
+
+社会科学中有许多问题可用离散差分方程建模。本节讨论连锁信、城乡人口迁移、赌徒破产、两状态系统和信息传输，并附参考文献。以下三本书介绍了多种社会科学应用。
+\begin{enumerate}
+ \item S. Goldberg, \emph{Introduction to Difference Equations with Illustrative Examples from Economics, Psychology and Sociology}, Wiley, 1958。
+ \item D. G. Luenberger, \emph{Introduction to Dynamic Systems: Theory, Models and Applications}, Wiley, 1979。
+ \item A. Rapoport, \emph{Mathematical Models in the Social and Behavioral Sciences}, Wiley, 1983。
+\end{enumerate}
+原书还将其他实例及参考文献归在以下主题下：
+\begin{itemize}
+ \item 文化中的存续理论。Luenberger 前引书 §§5.8、5.11；W. N. McPhee, \emph{Formal Theories of Mass Behavior}, Free Press of Glencoe, 1963，第 1 章。
+ \item 纳奇兹人的社会结构。Goldberg 前引书第 238–241 页；Luenberger 前引书 §§4.4、5.13；D. R. White、G. P. Murdock 和 R. Scaglion, “Natchez Class and Rank Reconsidered,” \emph{Ethnology} 10 (1971), 369–388。
+ \item 群体相互作用的 Homans–Simon 模型。Luenberger 前引书 §6.8；G. C. Homans, \emph{The Human Group}, 1950；H. A. Simon, \emph{Models of Man}, Wiley, 1957。
+ \item 概念形成与学习。Goldberg 前引书 §2.10；Rapoport 前引书第 245–257 页。
+ \item 动员与同化。Rapoport 前引书第 417–425 页。
+ \item 其他社会科学模型。Michael Olinick, \emph{Mathematical Modeling in the Social and Life Sciences}, Wiley, 2014。
+\end{itemize}
+相关研究也见于 \emph{Journal of Mathematical Psychology}、\emph{Journal of Mathematical Sociology} 和 \emph{Mathematical Social Sciences}。
+
+\subsection{连锁信}
+
+原书用一封要求收件人寄钱的连锁信说明几何增长。信上有五个名字，每个收件人被要求给排第一的人寄 1 美元。名单去掉首位并在末尾加入收件人后，再被转寄给四个新收件人。信中声称，这样可以收到 1,024 美元。下面考察这个数字背后的递推假设。
+
+只追踪由第一封信派生的信件。令 $L_k$ 为第 $k$ 代信件数，初始 $L_0=1$；$L_1$ 是第一个收件人转寄的信件数，$L_2$ 是下一批收件人转寄的信件数，以此类推。若每封信都派生四封新信，
+\begin{equation}\label{m:7.624.eq}
+ L_{k+1}=4L_k.
+\end{equation}
+因此
+\begin{equation}\label{m:7.625.eq}
+ L_k=L_0\,4^k=4^k.
+\end{equation}
+最初收件人的名字在第 1 代列于末位，第 5 代排到首位。若这 $4^5=1\,024$ 封信都寄到不同的人手中，且所有人均照信行事，模型就给出所声称的款额。这里的数值依赖于不间断的四倍增长。
+
+\subsection{城乡人口迁移模型}
+
+假想国家 Xagon 的人口分为城镇人口和乡村人口。为建立人口分布变化的模型，作三条假设。
+\begin{enumerate}[label=(\roman*)]
+ \item 两个区的自然增长因子均为 $\alpha$。若没有迁移，下一年的人口为当前的 $\alpha$ 倍。
+ \item 乡村部门为全国供应食物。设维持所需乡村活动的目标人口占总人口的比例为 $\gamma$。
+ \item 每年从乡村到城镇的净迁移量，与乡村人口超出目标值的部分成正比。
+\end{enumerate}
+设第 $k$ 年的城镇和乡村人口分别为 $U_k,R_k$。总人口为 $U_k+R_k$，目标乡村人口为 $\gamma(U_k+R_k)$，所以
+\begin{equation}\label{m:7.626.eq}
+ \begin{aligned}R_{k+1}&=\alpha R_k-\beta[R_k-\gamma(U_k+R_k)],\\U_{k+1}&=\alpha U_k+\beta[R_k-\gamma(U_k+R_k)].\end{aligned}
+\end{equation}
+其中 $\beta$ 为迁移系数。整理得
+\begin{equation}\label{m:7.627.eq}
+ \begin{aligned}R_{k+1}&=[\alpha-\beta(1-\gamma)]R_k+\beta\gamma U_k,\\U_{k+1}&=\beta(1-\gamma)R_k+(\alpha-\beta\gamma)U_k.\end{aligned}
+\end{equation}
+一般考虑
+\begin{equation}\label{m:7.628.eq}
+ \alpha>1,\qquad\beta>0,\qquad0<\gamma<1.
+\end{equation}
+在更细致的模型中，参数可以随年份改变；本节将它们取为常数。为使所有非负初值在迭代中保持非负，还可要求 $\beta\max(\gamma,1-\gamma)\le\alpha$。
+
+由 \eqref{m:7.627.eq} 第一式解出 $U_k$：
+\begin{subequations}\label{m:7.629.eq}
+\begin{equation}\label{m:7.629a.eq}
+ U_k=\frac{R_{k+1}-aR_k}{b},
+\end{equation}
+其中
+\begin{equation}\label{m:7.629b.eq}
+ a=\alpha-\beta(1-\gamma),\qquad b=\beta\gamma.
+\end{equation}
+\end{subequations}
+代入第二式得到标量方程
+\begin{equation}\label{m:7.630.eq}
+ R_{k+2}-(2\alpha-\beta)R_{k+1}+\alpha(\alpha-\beta)R_k=0.
+\end{equation}
+特征方程为
+\begin{equation}\label{m:7.631.eq}
+ r^2-(2\alpha-\beta)r+\alpha(\alpha-\beta)=0,
+\end{equation}
+两根为
+\begin{equation}\label{m:7.632.eq}
+ r_1=\alpha,\qquad r_2=\alpha-\beta.
+\end{equation}
+因此通解为
+\begin{equation}\label{m:7.633.eq}
+ R_k=A\alpha^k+B(\alpha-\beta)^k.
+\end{equation}
+把它代入 \eqref{m:7.629a.eq}，得
+\begin{equation}\label{m:7.634.eq}
+ U_k=\frac{1-\gamma}{\gamma}A\alpha^k-B(\alpha-\beta)^k.
+\end{equation}
+其中 $A,B$ 由初值确定。若 $r_2=0$，对应项在 $k=0$ 取其初始值，以后为零。
+
+相加两式可知总人口每年乘以 $\alpha$，而乡村人口与目标值的差为 $B(\alpha-\beta)^k$。
+\begin{enumerate}[label=(\roman*)]
+ \item 当 $0<\beta<\alpha$ 且乡村初始人口高于目标值时，各年净迁移方向均为从乡村到城镇。偏差占总人口的比例按 $(1-\beta/\alpha)^k$ 衰减。
+ \item 若 $\beta>\alpha$，偏差因子为负。只要初始偏差非零，模型给出的净迁移方向每年交替。相对偏差在 $\beta<2\alpha$ 时衰减。
+ \item 当 $\beta=\alpha$ 时，一步即消除偏差。
+\end{enumerate}
+这些结论由两个特征根及其对应的总量与偏差模态给出。
+
+\paragraph{补充阅读}
+模型由 Stephen Haas 和 David G. Luenberger 建立，见 Luenberger 的 \emph{Introduction to Dynamic Systems: Theory, Models and Applications}, Wiley, 1979。
+
+\subsection{赌徒破产}
+
+设两名参与者 $G$、$H$ 每局互相转移一枚筹码。每局 $G$ 赢得筹码的概率为 $p$，失去筹码的概率为 $q$，各局独立，且
+\begin{equation}\label{m:7.635.eq}
+ 0<p<1,\qquad p+q=1.
+\end{equation}
+$G$ 有初始筹码 $A$ 枚，$H$ 有 $B$ 枚。$G$ 赢得 $B$ 枚或失去全部 $A$ 枚时终止。求 $G$ 最终破产的概率。
+
+令 $N=A+B$。令 $p_k$ 表示 $G$ 从持有 $k$ 枚开始时最终破产的概率。当 $0<k<N$，下一局后筹码数是 $k+1$ 或 $k-1$。按第一局的结果分解，得到
+\begin{equation}\label{m:7.636.eq}
+ p_k=pp_{k+1}+qp_{k-1}.
+\end{equation}
+若 $k=0$，$G$ 已破产；若 $k=N$，$H$ 已输光。因此有边界条件
+\begin{equation}\label{m:7.637.eq}
+ p_0=1,\qquad p_N=0.
+\end{equation}
+特征方程为
+\begin{equation}\label{m:7.638.eq}
+ pr^2-r+q=0.
+\end{equation}
+若 $p\ne q$，根为
+\begin{equation}\label{m:7.639.eq}
+ r_1=1,\qquad r_2=\frac qp,
+\end{equation}
+所以
+\begin{equation}\label{m:7.640.eq}
+ p_k=C_1+C_2\left(\frac qp\right)^k.
+\end{equation}
+施加两个边界条件，得到
+\begin{equation}\label{m:7.641.eq}
+ C_1=\frac{1}{1-(p/q)^N},\qquad C_2=-\frac{(p/q)^N}{1-(p/q)^N}.
+\end{equation}
+因此
+\begin{equation}\label{m:7.642.eq}
+ p_k=\frac{1-(p/q)^{N-k}}{1-(p/q)^N},\qquad p\ne q.
+\end{equation}
+当 $p=q$ 时，特征方程有二重根 1，$p_k$ 关于 $k$ 为一次函数。故
+\begin{equation}\label{m:7.643.eq}
+ p_k=\frac{N-k}{N}.
+\end{equation}
+把 $k=A$ 代入，记 $P(A,B)$ 为所求概率，则
+\begin{equation}\label{m:7.644.eq}
+ P(A,B)=\begin{cases}\dfrac{1-(p/q)^B}{1-(p/q)^{A+B}},&p\ne q,\\[4pt]\dfrac{B}{A+B},&p=q.\end{cases}
+\end{equation}
+
+\begin{table}[htbp]
+ \centering
+ \caption{公平情形 $p=q=1/2$ 下，初始持有 $A$ 枚筹码的参与者破产的概率。}
+ \label{tab:mickens-7.3}
+ \begin{tabular}{@{}rrrrrr@{}}
+  \toprule
+  $A\backslash B$ & 2 & 4 & 8 & 16 & 32 \\
+  \midrule
+   2 & .500 & .667 & .800 & .889 & .941 \\
+   4 & .333 & .500 & .667 & .800 & .889 \\
+   8 & .200 & .333 & .500 & .667 & .800 \\
+  16 & .111 & .200 & .333 & .500 & .667 \\
+  32 & .059 & .111 & .200 & .333 & .500 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+表~\ref{tab:mickens-7.3} 给出公平情形的若干数值，例如抛一枚公平硬币决定每局结果时。固定 $A$，$B$ 越大，$G$ 的破产概率越高。如果让 $B\to\infty$，即对方的筹码没有上限，由 \eqref{m:7.644.eq} 得
+\begin{equation}\label{m:7.645.eq}
+ P(A,\infty)=\begin{cases}1,& p\le q,\\(q/p)^A,&p>q.\end{cases}
+\end{equation}
+因此在无限对手资金的模型下，当 $p\le1/2$ 时最终破产的概率为 1；当 $p>1/2$ 时则严格小于 1。
+
+还可以计算 $G$ 的期望净收益。终局收益以概率 $1-P(A,B)$ 取值 $B=N-A$，以概率 $P(A,B)$ 取值 $-A$，因而
+\begin{equation}\label{m:7.646.eq}
+ E(G)=(N-A)[1-P(A,B)]-AP(A,B)=N[1-P(A,B)]-A.
+\end{equation}
+对 $A,B>0$，这个期望恰在 $p=q$ 时为零。可以从 \eqref{m:7.644.eq} 直接验证，也可以把 \eqref{m:7.636.eq} 的相邻差写成公比 $q/p$ 的等比数列，比较由前 $A$ 项得到的胜率与 $A/N$。
+
+例如，$G$ 初始有 32 枚筹码，采用公平的单局规则，净赢 2 枚便结束，输光也结束。此时用 $A=32,B=2$ 计算终止概率，即使对方实际拥有更多筹码。由表~\ref{tab:mickens-7.3}，破产概率约为 $0.059$，获胜概率约为 $0.941$。保留精确概率 $2/34$，则
+\begin{equation}\label{m:7.647.eq}
+ E(G)=34\left(1-\frac2{34}\right)-32=0.
+\end{equation}
+\textit{译注。}原书以三位小数代入得到 $-0.006$，这是舍入误差。即使每枚筹码值一美元，精确期望仍为零。
+
+\paragraph{补充阅读}
+参阅 W. Feller, \emph{An Introduction to Probability Theory and Its Applications}，第 1 卷第 3 版，Wiley, 1968，第 14 章，以及 A. W. Goodman 和 J. S. Ratti, \emph{Finite Mathematics with Applications}, Macmillan, 1971，第 6 章 §3。
+\FloatBarrier
+
+\subsection{两状态系统}
+
+一个系统只有状态 1 和状态 2，初始概率分别为 $p_0$ 和 $q_0=1-p_0$。设每步的转移概率恒定：
+\begin{equation}\label{m:7.648.eq}
+ \begin{aligned}P(1\to1)&=1-\alpha,&P(1\to2)&=\alpha,\\P(2\to1)&=\beta,&P(2\to2)&=1-\beta,\end{aligned}
+\end{equation}
+其中 $0\le\alpha,\beta\le1$。若第 $k$ 步的两个状态概率为 $p_k,q_k$，则
+\begin{equation}\label{m:7.649.eq}
+ \begin{aligned}p_{k+1}&=(1-\alpha)p_k+\beta q_k,\\q_{k+1}&=\alpha p_k+(1-\beta)q_k.\end{aligned}
+\end{equation}
+第 $k+1$ 步处于状态 $i$，要么是从 $i$ 留在原处，要么是从另一个状态 $j$ 转入。第一种事件的概率为
+\begin{equation}\label{m:7.650.eq}
+ \Pr\{\text{第 }k\text{ 步处于 }i\}\,P(i\to i),
+\end{equation}
+第二种事件的概率为
+\begin{equation}\label{m:7.651.eq}
+ \Pr\{\text{第 }k\text{ 步处于 }j\}\,P(j\to i).
+\end{equation}
+两事件互斥，概率相加给出 \eqref{m:7.649.eq}。当 $\alpha+\beta>0$ 时，代入初值可解得
+\begin{equation}\label{m:7.652.eq}
+ \begin{aligned}p_k&=\frac{\beta}{\alpha+\beta}+\left(p_0-\frac{\beta}{\alpha+\beta}\right)(1-\alpha-\beta)^k,\\q_k&=\frac{\alpha}{\alpha+\beta}+\left(q_0-\frac{\alpha}{\alpha+\beta}\right)(1-\alpha-\beta)^k.\end{aligned}
+\end{equation}
+通过 \eqref{m:7.649.eq} 相加也能验证概率守恒：
+\begin{equation}\label{m:7.653.eq}
+ p_k+q_k=1,\qquad k=0,1,2,\ldots.
+\end{equation}
+
+若 $\alpha=\beta=0$，直接由递推式得到
+\begin{equation}\label{m:7.654.eq}
+ p_k=p_0,\qquad q_k=q_0 .
+\end{equation}
+这时没有任何状态间转移，初始在哪个状态，就一直停留在哪个状态。
+
+若 $\alpha=\beta=1$，\eqref{m:7.652.eq} 化为
+\begin{equation}\label{m:7.655.eq}
+ \begin{aligned}p_k&=\tfrac12+(p_0-\tfrac12)(-1)^k,\\q_k&=\tfrac12+(q_0-\tfrac12)(-1)^k.\end{aligned}
+\end{equation}
+因而
+\begin{equation}\label{m:7.656.eq}
+ \begin{aligned}p_{2j}&=p_0,&p_{2j+1}&=q_0,\\q_{2j}&=q_0,&q_{2j+1}&=p_0,\qquad j\ge0.\end{aligned}
+\end{equation}
+例如，最初在状态 2，则第 1 步转到状态 1，第 2 步回到状态 2，如此交替。
+
+其余情形都满足
+\begin{equation}\label{m:7.657.eq}
+ 0<\alpha+\beta<2,
+\end{equation}
+即
+\begin{equation}\label{m:7.658.eq}
+ -1<1-\alpha-\beta<1.
+\end{equation}
+因此 $(1-\alpha-\beta)^k\to0$，从而
+\begin{equation}\label{m:7.659.eq}
+ p_\infty=\frac{\beta}{\alpha+\beta},\qquad q_\infty=\frac{\alpha}{\alpha+\beta}.
+\end{equation}
+这两个极限与初始概率无关。两状态模型可用于统计学习理论、神经网络、追踪调查和语言结构等，也可以推广到更多状态。
+
+\paragraph{补充阅读}
+Goldberg 前引著作第 215–233 页介绍了几种两状态系统。神经网络可参看 A. S. Householder 在 \emph{Psychological Review} 54 (1947), 169–176 的论文，以及 J. von Neumann 在 \emph{Automata Studies}（Princeton University Press, 1956）中的文章。追踪调查见 T. W. Anderson 在 \emph{Mathematical Thinking in the Social Sciences}（1954）中的文章。统计学习见 R. R. Bush 和 F. Mosteller 的 \emph{Stochastic Models for Learning}（1955）第 23 章，以及 W. K. Estes 在 \emph{Psychological Review} 62 (1955), 145–154 的论文。语言结构见 E. B. Newman 在 \emph{American Journal of Psychology} 64 (1951), 369–379 的论文。多状态系统可参见 Luenberger 前引著作第 7 章。
+
+\subsection{信息传输}
+
+设一个传输系统只有信号 $S_1$ 和 $S_2$。消息由这两种信号串接而成，中间不留空白。$S_i$ 耗时 $k_i$ 个单位，$k_i$ 为正整数。记总时长为 $k$ 的不同信号串的个数为 $M_k$。
+
+以 $S_1$ 结尾的串可在 $M_{k-k_1}$ 个串之后加上 $S_1$ 构造；以 $S_2$ 结尾的有 $M_{k-k_2}$ 个。对 $k>0$，两组计数相加得
+\begin{equation}\label{m:7.660.eq}
+ M_k=M_{k-k_1}+M_{k-k_2}.
+\end{equation}
+取 $M_0=1$（空串），对 $k<0$ 取 $M_k=0$，就能从短到长算出全部计数。
+
+考虑 $k_1=1$、$k_2=2$，此时递推为
+\begin{equation}\label{m:7.661.eq}
+ M_k=M_{k-1}+M_{k-2}.
+\end{equation}
+这就是 Fibonacci 递推。用 1 和 2 分别代表 $S_1$ 和 $S_2$，各串就是由 1 和 2 组成、总和为 $k$ 的有序序列。表~\ref{tab:mickens-7.4} 列出前五个时长的全部情形。
+
+\begin{table}[htbp]
+ \centering
+ \caption{总时长 $k=1,\ldots,5$ 的信号串。}
+ \label{tab:mickens-7.4}
+ \begin{tabular}{@{}rll@{}}
+  \toprule
+  $k$ & 信号串 & $M_k$ \\
+  \midrule
+  1 & $(1)$ & 1 \\
+  2 & $(1,1)$、$(2)$ & 2 \\
+  3 & $(1,1,1)$、$(1,2)$、$(2,1)$ & 3 \\
+  4 & $(1,1,1,1)$、$(1,1,2)$、$(1,2,1)$、$(2,1,1)$、$(2,2)$ & 5 \\
+  5 & $(1,1,1,1,1)$、$(1,1,1,2)$、$(1,1,2,1)$、$(1,2,1,1)$ & 8 \\
+    & $(2,1,1,1)$、$(2,2,1)$、$(2,1,2)$、$(1,2,2)$ & \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+由此得到
+\begin{equation}\label{m:7.662.eq}
+ M_1=1,\quad M_2=2,\quad M_3=3,\quad M_4=5,\quad M_5=8.
+\end{equation}
+如果第一个 Fibonacci 数为 $F_1=1$，第二个为 $F_2=1$，则 $M_k=F_{k+1}$。为求显式公式，记 $\lambda_\pm=(1\pm\sqrt5)/2$。通解及初值为
+\begin{equation}\label{m:7.663.eq}
+ M_k=C_1\lambda_+^k+C_2\lambda_-^k.
+\end{equation}
+\begin{equation}\label{m:7.664.eq}
+ M_1=1,\qquad M_2=2,
+\end{equation}
+因此
+\begin{equation}\label{m:7.665.eq}
+ C_1\lambda_++C_2\lambda_-=1,\qquad C_1\lambda_+^2+C_2\lambda_-^2=2.
+\end{equation}
+解得
+\begin{equation}\label{m:7.666.eq}
+ C_1=\frac{3+\sqrt5}{5+\sqrt5},\qquad C_2=\frac{3-\sqrt5}{5-\sqrt5}.
+\end{equation}
+于是
+\begin{equation}\label{m:7.667.eq}
+ M_k=\frac{3+\sqrt5}{5+\sqrt5}\left(\frac{1+\sqrt5}{2}\right)^k+\frac{3-\sqrt5}{5-\sqrt5}\left(\frac{1-\sqrt5}{2}\right)^k.
+\end{equation}
+
+\noindent\textit{补充阅读。}上述计数方法源于 C. E. Shannon。见 C. E. Shannon 和 W. Weaver 的 \emph{The Mathematical Theory of Communication}, University of Illinois Press, 1949。
+\FloatBarrier
+% ===== END chapters/07-social-sciences.tex =====
