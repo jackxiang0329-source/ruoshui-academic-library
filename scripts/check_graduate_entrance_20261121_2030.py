@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural QA of 56 newly transcribed exam problems from source PDFs.
+"""Structural QA of 60 newly transcribed exam problems from source PDFs.
 
 This checks LaTeX environment counts, unique provenance labels,
 master includes and source-count ledger. It is not a complete
@@ -18,6 +18,7 @@ FILES: dict[str, tuple[str, int]] = {
     "fecit-ch10-point02-11-21.tex": ("fecit:10-2-", 11),
     "fecit-ch10-point02-22-31.tex": ("fecit:10-2-", 10),
     "fecit-ch10-point02-32-36.tex": ("fecit:10-2-", 5),
+    "fecit-ch10-point02-37-40.tex": ("fecit:10-2-", 4),
     "forum-zju-2003-analysis-verified-1-5-7.tex": (
         "forum:zju:2003:analysis:", 6
     ),
@@ -27,7 +28,7 @@ PROB = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **56** | **2030** | |" in progress, (
+    assert "| **合计** | | **60** | **2034** | |" in progress, (
         "latest original-source count should be 2030"
     )
     maintex = (BASE / "main.tex").read_text(encoding="utf-8")
@@ -58,7 +59,7 @@ def main() -> None:
             filename, "not referenced exactly once in main.tex"
         )
 
-    assert count == 56, ("unexpected intake count", count)
+    assert count == 60, ("unexpected intake count", count)
 
     for texfile in BASE.glob("*.tex"):
         if texfile.name in FILES:
@@ -70,8 +71,8 @@ def main() -> None:
 
     assert "forum:zju:2003:analysis:6" not in seen
     assert "forum:zju:2003:analysis:8" not in seen
-    print("OK: 56 new source-indexed exam problems, 56 solutions, 7 TeX files.")
-    print("Existing 1974 + new 56 = 2030 source entries; pending scans not counted.")
+    print("OK: 60 new source-indexed exam problems, 60 solutions, 8 TeX files.")
+    print("Existing 1974 + new 60 = 2034 source entries; pending scans not counted.")
     print("Compilation success and full mathematics/source review remain separate.")
 
 
