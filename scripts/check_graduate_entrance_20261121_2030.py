@@ -28,8 +28,8 @@ PROB = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **56** | **2158** | |" in progress, (
-        "latest original-source count should be 2158"
+    assert "| **合计** | | **73** | **2231** | |" in progress, (
+        "latest original-source count should be 2231"
     )
     maintex = (BASE / "main.tex").read_text(encoding="utf-8")
     seen: set[str] = set()
@@ -72,7 +72,7 @@ def main() -> None:
     assert "forum:zju:2003:analysis:6" not in seen
     assert "forum:zju:2003:analysis:8" not in seen
     print("OK: 60 new source-indexed exam problems, 60 solutions, 8 TeX files.")
-    print("Existing 1974 + historic 60 + historic 68 + latest 56 = 2158 source entries; pending scans not counted.")
+    print("Existing 1974 + 60 + 68 + 56 + 73 = 2231 source entries; pending scans not counted.")
     print("Compilation success and full mathematics/source review remain separate.")
 
 
