@@ -25,7 +25,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def verify() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **48** | **2745** | |" in ledger
+    assert "| **合计** | | **16** | **2761** | |" in ledger
     master = (BASE / "main.tex").read_text(encoding="utf-8")
 
     ids: set[str] = set()
