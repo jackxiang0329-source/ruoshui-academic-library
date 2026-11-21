@@ -443,3 +443,10 @@
 - 原书文献 [21] 把 Clark (1976) 文章标题误引为 `A delay recruitement ... whale population`；PubMed 记录 https://pubmed.ncbi.nlm.nih.gov/1022837/ 核定为 `A delayed-recruitment model of population dynamics, with an application to baleen whale populations`。据数据库恢复准确标题，卷页与引文作者沿用原著。
 - 原书文献 [40] 把 `On a converse of Sharkovsky’s theorem 423` 误印了后缀 `423`；出版商 DOI https://doi.org/10.1080/00029890.1996.12004757 的论文正式标题为 `On a Converse of Sharkovsky's Theorem`。去掉多余数字和标题大小写；这是纠正书目误印，非删去差分方程数学条件。
 - 参考文献仍为原始 148 条，双语中文检索译名仍为 148 条。更正是书目准确性校核，不宣称所有其他书目已完成权威数据库交叉核验。
+
+
+## 第33批完整 ElegantBook 实编校阅（2026-11-21）
+
+- 独立 XeLaTeX 三遍及 PDF 实测：**270 页**，全页 A4（595.28 × 841.89 pt），PDF 1.7，字节数 2049104，SHA-256 `543aa9c7c6b136a8e8846a903b54da75c0e9cf5c9e95f73fea27dc5b30b1ee18`。
+- 最终 `main.log` 中未定义交叉引用为 0；字体已经嵌入。仍存在 3 处 overfull hbox，后续需图文逐页质检。
+- PDF 已在独立沙箱实际编出并以签名临时链接供下载，但二进制文件尚未推送 GitHub；不标作仓库发行完成。动作权限与 Runner 阻塞见 `docs/difference-equations-compile-status.md`。

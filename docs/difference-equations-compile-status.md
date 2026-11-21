@@ -54,3 +54,11 @@
 - 此后专用工作流新增 `publish-to-repository` 作业：只有当两书编译都成功时，才把真正生成的二进制 PDF 和 SHA-256 自动提交至 `books/*/builds/full-elegantbook.pdf`。GitHub Actions Runner 恢复后可通过 `workflow_dispatch` 手动启动。该机制不能代替当前的直接交付。
 
 此次编译是出版前的技术构建验证，不代表每张图表与每道习题的数学内容已完成终审。
+
+### 第33批补充：逐页 A4 尺寸与可检索文本验证
+
+- 用 PyPDF 在独立沙箱中遍历 **Elaydi 270 页**、**Mickens 325 页**，**全部 595 页**的 `MediaBox` 均为 **595.28 × 841.89 pt（A4 纵向）**；未发现页面纸型漂移。
+- 封面、目录、正文抽查页、最后两页均有可提取文本（例如 Elaydi 1、2、3、26、51、100、269、270 页；Mickens 1、2、3、26、51、100、324、325 页），均非空白图像占位。
+- 最终版 `main.log` 中对 `Reference ... undefined` 的检查结果为两书 **0 条**。首轮编译中的交叉引用警告已由后续 latexmk 多遍更新消解，不能混同于最终 PDF。
+- Elaydi 最终日志约 3 条 overfull hbox；Mickens 约 5 条 overfull hbox/vbox，尚需逐页视觉排版检查；字体 `TeX Gyre Termes` 和中文 `Noto Serif CJK` 经 `pdffonts` 检查已嵌入。
+- 本条属于编译与格式层面的实证校核，不是全书数学证明终审；**完整二进制 PDF 仍未进入 GitHub**，仓库里的哈希用于验真，不等于仓库已有该成品。
