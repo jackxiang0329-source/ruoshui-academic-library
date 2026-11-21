@@ -9,9 +9,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (("I", "zorich_solutions.tex", 346), ("II", "zorich_solutions_ii.tex", 413))
 LEDGER = ROOT / "qa" / "exercise-review-ledger.csv"
-TOKEN = re.compile(r"\\ZorichSection\{([^}\n]*)\}|\\ZorichExercise\{([^}\n]*)\}")
+MACRO_START = re.compile(r"\\Zorich(Section|Exercise)\{")
 NUMBER = re.compile(r"(?:^|\s)习题\s*(\d+)\b")
 FIELDS = ("卷", "章节", "题号", "题目标题", "逐问原著核验", "独立证明终验", "最近专项记录", "备注")
+
+
+
+def read_braced_argument(src: str, start: int, filename: str) -> str:
+    """Extract a complete LaTeX argument with nested braces, preserving source text."""
+    depth = 1
+    pos = start
+    output = []
+    while pos < len(src):
+        ch = src[pos]
+        if ch == "\\" and pos + 1 < len(src):
+            output.append(src[pos:pos + 2])
+            pos += 2
+            continue
+        if ch == "{":
+            depth += 1
+            output.append(ch)
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return "".join(output)
+            output.append(ch)
+        else:
+            output.append(ch)
+        pos += 1
+    raise ValueError(f"{filename}: unbalanced macro braces at {start}")
 
 
 def parse_exercises() -> list[tuple[str, str, str, str]]:
@@ -36,12 +62,13 @@ def parse_exercises() -> list[tuple[str, str, str, str]]:
         section = None
         index = 0
         count = 0
-        for m in TOKEN.finditer(src):
-            if m.group(1) is not None:
-                section = m.group(1)
+        for m in MACRO_START.finditer(src):
+            name = read_braced_argument(src, m.end(), filename)
+            if m.group(1) == "Section":
+                section = name
                 index = 0
                 continue
-            title = m.group(2)
+            title = name
             if section is None:
                 raise ValueError(f"{filename}: exercise without section: {title}")
             number = NUMBER.search(title)
