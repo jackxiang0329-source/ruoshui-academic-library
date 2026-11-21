@@ -2,6 +2,10 @@
 
 | 来源及题号 | PDF 页 | 校读结果 |
 | --- | --- | --- |
+| 苏州大学2005数分第四题 | 658 | 极坐标变换$x u_y-yu_x$应准确化为$u_\theta$，源书参考解写作$r^2u_\theta$，系把极坐标偏导中$1/r$丢失；虽然在$r>0$解的径向性结论相同，公式本身须纠正。[完整解析](forum-suzhou-2005-analysis-01-08.tex)。 |
+| 苏州大学2005数分第六题 | 660 | 源书题目为锥体$z\ge\sqrt{x^2+y^2}$与球体$x^2+y^2+(z-a)^2\le a$，其中$a>0$。参考解误称$a>2$时“圆锥与球体不相交，体积为0”；事实上$a\ge2$时球体\emph{完全位于}圆锥内，交体积为$(4\pi/3)a^{3/2}$。已独立推导$0<a\le1$、$1<a<2$、$a\ge2$的准确分段体积公式，并以数值积分复核。[勘正解答](forum-suzhou-2005-analysis-01-08.tex)。 |
+| 苏州大学2005数分第七题 | 661 | 分段奇函数的Fourier正弦系数仅在奇数$n$非零，$b_{2k-1}=1/(2k-1)$；级数项应为$\sin((2k-1)x)/(2k-1)$。原参考解误写成$\sin(kx)/(2k-1)$，不等价；Parseval给$\sum_{k\ge1}(2k-1)^{-2}=\pi^2/8$。[正确推导](forum-suzhou-2005-analysis-01-08.tex)。 |
+| 苏州大学2005数分第五题 | 659 | $a_n\to L$推出$(1-x)\sum_{n\ge1}a_nx^n\to L$，可用Abel均值/分尾估计严格证明；原答案的形式级数重排并不需要且不能擅自引入差分绝对收敛。逐题解析采用有限首段+尾段$\varepsilon$控制。[源码](forum-suzhou-2005-analysis-01-08.tex)。 |
 | 南开大学2003数分第三题 | 622 | 第一问原印为右极限$\lim_{x\to0^+}x^\alpha\ln(1+x^2)$，有有限值当且仅当$\alpha\ge-2$；若误作双侧极限，需$\alpha>-2$。另连续当且仅当$\alpha>-2$、可导当且仅当$\alpha>-1$。[逐项解析](forum-nankai-2003-analysis-01-08.tex)。 |
 | 南开大学2003数分第四题 | 622 | 题面印刷的一形式缺少清晰括号；按源书解析，应理解为$f(x^2+y^2)(x\,\mathrm dx+y\,\mathrm dy)$，其为势函数$\tfrac12\int_0^{x^2+y^2}f(s)\,\mathrm ds$的微分。若作$xf(x^2+y^2)\,\mathrm dx+y\,\mathrm dy$，取$f(s)=s$即非路径无关，故在源码中保留歧义与反例。[核校题解](forum-nankai-2003-analysis-01-08.tex)。 |
 | 苏州大学2004数分第五题 | 653 | 原参考解把$\partial/\partial x$误按$\cos\theta\,\partial_r-\sin\theta\,\partial_\theta$处理，遗漏$1/r$。正确算子为$\cos\theta\,\partial_r-(\sin\theta/r)\partial_\theta$；二阶导数还包含对系数求导形成的$u_r/r$与$u_\theta/r^2$项。[独立更正](forum-suzhou-2004-analysis-01-08.tex)。 |
