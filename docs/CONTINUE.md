@@ -12,3 +12,10 @@
 ## 三种考研题源
 
 [考研数学分析与高等代数](../exams/graduate-entrance-problems/)累计登记 1783 条，本批新增 80 条。《考点解析》续录至 8-1-26，武汉大学数分专卷续至 2011 年，刘博雷、伊平本续录若尔当标准形第 1–2 题及引申。中科院三处缺题继续留待有可辨题面的异本。详见[录入进度](../exams/graduate-entrance-problems/PROGRESS.md)与[勘误](../exams/graduate-entrance-problems/ERRATA.md)。
+
+## 2026-11-21 三份已上传 PDF 的新增续录
+
+[考研数学分析与高等代数](../exams/graduate-entrance-problems/) 已核原题 **1857 条**，较上传前基线 **1783 条新增 74 条**。
+本次新增：《考点解析》26 条；博士家园武汉大学 2012、2014 年共 15 条；刘博雷伊平高代 §15.2.1 和 §16.2.1 共 33 条。中科院待核缺题暂不冒录。
+详细题号、扫描 PDF 页码、LaTeX 文件与校读说明见 [PROGRESS](../exams/graduate-entrance-problems/PROGRESS.md)。
+原 2026-11-19 的历史进度段落作为当时基线保留，不作为最新状态。
