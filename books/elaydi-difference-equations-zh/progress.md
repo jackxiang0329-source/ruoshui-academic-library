@@ -2,31 +2,7 @@
 
 - 底本为用户提供的第三版（Springer，2005），共 546 页，SHA-256 为 `c90911c5b095c1da1b8e0659d884714ec9360fac78a5eaa1dbc5e62f442e800a`。
 - 唯一编译入口为 [main.tex](main.tex)。初始工作基于 `main` 的 `d11990567ff3a73822010b0d76b0d2bf570b14fd`。
-- 第二批续译基线为 2026-11-19 的 `main` 提交 `d4964f230a56aa556448dfd54766f9f9af1eb7ef`。
-- 第三批续译基线为 2026-11-19 的 `main` 提交 `bb5fc97812368764baa2646692c6faaad7e733f6`。
-- 第四批续译基线为 2026-11-19 的 `main` 提交 `55d28f63cdf04129681cc4176fb318f5adf3eb72`。
-- 第五批续译基线为 2026-11-19 的 `main` 提交 `21977069d935739ca44726a7c9c4922edfa1ce1f`。
-- 第六批续译基线为 2026-11-19 的 `main` 提交 `f732778ab7553ed8a38902a6ddd44024a7503b18`。
-- 第七批续译基线为 2026-11-19 的 `main` 提交 `ee7df2bcd819e24d65517da2dcce787d26c50083`。
-- 第八批续译基线为 2026-11-19 的 `main` 提交 `00e2e3ad8f318ece14f5fc8d1ea31844cb184303`。
-- 第九批续译基线为 2026-11-19 的 `main` 提交 `05842a5eafac99d5512f6486cefbd6a19b7ed29b`。
-- 第十批续译基线为 2026-11-19 的 `main` 提交 `968afb89e99ff582be4f3a74c6f6d75f9a5df8d5`。
-- 第十一批续译基线为 2026-11-19 的 `main` 提交 `3cab841ae2c974dc9dcc57d89766405b5342d410`。
-- 第十二批续译基线为 2026-11-19 的 `main` 提交 `224718ce5392e6a4d47c9d6ba522a4b61e414110`。
-- 第十三批续译基线为 2026-11-19 的 `main` 提交 `f1b848c2cae0b613f4e83c6e1d247a9eb7b72da4`。
-- 第十四批续译基线为 2026-11-19 的 `main` 提交 `c566f9b69aef2f8207517830f627c1bcd9fd4bfe`。
-- 第十五批续译基线为 2026-11-20 的 `main` 提交 `dcb35466b0ae947824e72c349c00273501eec733`。
-- 第十六批续译基线为 2026-11-20 的 `main` 提交 `8bb4b8c2d076f98efaede1dd4ddf5e11a2d36171`。
-- 第十七批续译基线为 2026-11-20 的 `main` 提交 `a73a810c2a433e30a252598f76022a285e8aa214`。
-- 第十八批续译基线为 2026-11-20 的 `main` 提交 `5ad6670f6339e388ce82e0405766c20bb5adac43`。
-- 第十九批续译基线为 2026-11-20 的 `main` 提交 `27b31899615a80b038a49c44dde045cbf6be4ce3`。
-- 第二十批续译基线为 2026-11-20 的 `main` 提交 `c65f463f4bbc784e54e89b15bd296be6f656f971`。
-- 第二十一批续译基线为 2026-11-20 的 `main` 提交 `df69ebdbe4eea7bce3b931aeed0e3e3b48a4a5e3`。
-- 第二十二批续译基线为 2026-11-20 的 `main` 提交 `4ed15268b95fd4e97506af8e75f3bddbec71d956`。
-- 第二十三批续译基线为 2026-11-20 的 `main` 提交 `1fef7b4061c48a81d80135c94d72f49fd92bb722`。
-- 第二十四批续译基线为 2026-11-20 的 `main` 提交 `5a66bde02d2b3790465c32c35387c44ecb084757`。
-- 第二十五批续译基线为 2026-11-20 的 `main` 提交 `06b986ae7e8a566919a408d202bfade29baf40ec`。
-- 第二十六批续译基线为 2026-11-20 的 `main` 提交 `d771c0747cb0877dbc629ad48cf6b83069891f0b`。
+- 第 2–26 批次原始提交 SHA 与日期已归入 [精简前进度台账](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/bcba2f47d6ed8b20ab309b7d91cbad7879bafb54/books/elaydi-difference-equations-zh/progress.md)，可从 Git 历史完整追溯；以下逐页、逐章节译稿对照表保留原文。
 
 | 原书印页 | 上传 PDF 页序 | 内容 | 译稿 |
 |---|---|---|---|
@@ -170,3 +146,10 @@
 - 正式编译统一走 `main.tex`（ElegantBook 4.7），删除工作树的第27批 `ctexbook` 增量 PDF／入口，以及第31批独立书目预览入口；历史文件仍在 Git 提交 `d75050e0b5fab3e861ad55b9c4e5962559f7bea6` 中，不删除任何正式正文、参考文献、插图或检查记录。
 - 原 `builds/` 历史预览目录从当前 Git 树移除；未来实际通过验收的 `full-elegantbook.pdf` 及 SHA-256 由脚本和工作流自动重建该目录。
 - `README.md` 改为项目入口、核心成果与构建说明；历史发布列表统一链接到仓库 Releases。保留章节分文件结构，避免后续译校丢失可追溯性。
+
+
+### 第35批：版本台账与构建说明二次精简（2026-11-21）
+
+- 删除此文件开头重复列出的第 2–26 批逐个 Git SHA 条目，改为链接历史提交；**所有原书页码／译文对应关系、数学问题、章节断点与后续里程碑仍保持原文**。
+- 完整 ElegantBook PDF 编译与交付状态统一维护在 [构建状态](../../docs/difference-equations-compile-status.md)，不再重复维护过期 Runner 状态和临时预览文件清单。
+- 本轮再次核查章节内部的 `\\input`：§6 的 `chapters/06-transform-table.tex` 已从 `chapters/06-laplace-comparison.tex` 引入。**这些并非游离文件，不能删除。**
