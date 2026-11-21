@@ -28,7 +28,7 @@ ENVIRONMENTS = ("examproblem", "examsolution", "enumerate")
 def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **86** | **2370** | |" in progress
+    assert "| **合计** | | **87** | **2457** | |" in progress
 
     ids: set[str] = set()
     total = 0
@@ -62,7 +62,7 @@ def main() -> None:
     assert "fecit:13-2-12" in ids
     assert "forum:zju:2004:analysis:10" in ids
     print("OK: 56 new problem + solution pairs; 9 TeX files; unique labels and inputs.")
-    print("Updated original-source ledger: 2102 + 56 + 73 + 53 + 86 = 2370.")
+    print("Updated original-source ledger: 2102 + 56 + 73 + 53 + 86 + 87 = 2457.")
     print("Mathematical review and successful XeLaTeX PDF build are separate gates.")
 
 
