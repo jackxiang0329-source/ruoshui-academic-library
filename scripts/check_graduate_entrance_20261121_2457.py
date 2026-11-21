@@ -45,7 +45,7 @@ def braces_balanced(s: str) -> bool:
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **21** | **2790** | |" in progress
+    assert "| **合计** | | **29** | **2798** | |" in progress
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     seen: set[str] = set()
     total = 0
