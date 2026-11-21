@@ -16,6 +16,16 @@
 [反常积分与参数积分 A01–A12](original-supplement-2026-11-21-analysis.tex) ·
 [高等代数与 Jordan 理论 B01–B12](original-supplement-2026-11-21-algebra.tex)。
 两份 LaTeX 均已纳入主稿，但**不冒充任何书本或学校原题**；
-三份原始资料的已核条数仍为 **1783**，待核断点见 [PROGRESS.md](PROGRESS.md)。
+三份原始资料的当前已核条数为 **1857**，待核断点见 [PROGRESS.md](PROGRESS.md)。
 
 在仓库根目录运行 `make graduate-entrance-problems`，生成 `build/graduate-entrance-problems/main.pdf`。编译依赖见[全仓库构建说明](../../docs/build.md)。
+
+## 本次三份扫描 PDF 续录（2026-11-21）
+
+原书正式条目已从 **1783** 新增 **74** 至 **1857**；历史原创训练和待核候选不计入。
+
+- 《考点解析》：[8-1-27 至 8-2-7](fecit-ch08-point01-27-33-point02-1-7.tex) · [8-2-8 至 9-1-9](fecit-ch08-point02-8-10-ch09-point01-1-9.tex)。
+- 博士家园：[武汉大学 2012 年数分](forum-whu-2012-analysis.tex) · [武汉大学 2014 年数分第 2–7 大题](forum-whu-2014-analysis-2-7.tex)。
+- 刘博雷、伊平：[§15.2.1 第 3–14 题](liu-yi-ch15-jordan-03-14.tex) · [第 15–26 题](liu-yi-ch15-jordan-15-26.tex) · [§16.2.1 第 1–9 题](liu-yi-ch16-euclidean-01-09.tex)。
+
+参见[进度与待核断点](PROGRESS.md)及[勘误](ERRATA.md)。
