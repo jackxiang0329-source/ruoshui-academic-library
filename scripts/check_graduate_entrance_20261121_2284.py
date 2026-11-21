@@ -24,7 +24,7 @@ PROBLEM = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **14** | **2650** | |" in progress, "latest ledger mismatch"
+    assert "| **合计** | | **47** | **2697** | |" in progress, "latest ledger mismatch"
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     all_ids: set[str] = set()
     total = 0
