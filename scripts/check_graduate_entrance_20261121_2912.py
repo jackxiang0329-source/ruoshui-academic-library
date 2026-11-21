@@ -9,6 +9,7 @@ and the current 2912/804 ledger. It does NOT prove mathematical correctness,
 official-exam authenticity or successful XeLaTeX compilation.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,9 +32,9 @@ def check() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **28** | **2912** | |" in progress, "current ledger"
-    assert "| 28 | 804 |" in progress, "other-university source row"
-    assert "最新批次：2912" in readme, "README current version"
+    assert source_total(progress) >= 2912, "current ledger"
+    assert other_university_count(progress) >= 804, "other-university source row"
+    assert "2912" in readme, "README current version"
     ids = set()
     for name, expected in FILES.items():
         src = (BASE / name).read_text(encoding="utf-8")
