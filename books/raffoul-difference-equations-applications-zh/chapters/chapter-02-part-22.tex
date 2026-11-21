@@ -1,0 +1,232 @@
+% 对照 Raffoul (2025) 原PDF物理第86—92页：§2.2参数变分法。
+\section{参数变分法}
+
+本节研究非齐次差分方程
+\begin{equation}
+ x(n+1)=a(n)x(n)+g(n,x(n)),\qquad
+ x(n_0)=x_0,\quad n\ge n_0,\quad n\in\mathbb Z^+.
+ \tag{2.2.1}\label{eq:raffoul-2-2-1}
+\end{equation}
+式~\eqref{eq:raffoul-2-2-1} 的线性性取决于给定函数 $g(n,x(n))$。本书一贯采用以下两项约定：
+\begin{enumerate}
+\item 当 $a>b$ 时，$\displaystyle\sum_{s=a}^b y(s)=0$；
+\item 用 $\displaystyle\prod_{t=a}^b y(t)$ 表示从 $t=a$ 到 $t=b$ 的乘积；当 $a>b$ 时，约定 $\displaystyle\prod_{t=a}^b y(t)=1$。
+\end{enumerate}
+
+在微分学中，一阶微分方程
+\[
+ x'(t)=a(t)x(t),\qquad x(t_0)=x_0,\quad t\ge t_0
+\]
+的解为
+\begin{equation}
+ x(t)=x_0\exp\left(\int_{t_0}^t a(s)\,\mathrm ds\right).
+ \tag{2.2.2}\label{eq:raffoul-2-2-2}
+\end{equation}
+其离散对应物可从以下一阶差分方程的解中看出：
+\begin{equation}
+ x(n+1)=a(n)x(n),\qquad x(n_0)=x_0,\quad n\ge n_0.
+ \tag{2.2.3}\label{eq:raffoul-2-2-3}
+\end{equation}
+注意，式~\eqref{eq:raffoul-2-2-3} 的定义域为
+\[
+ \mathbb N_{n_0}=\{n_0,n_0+1,n_0+2,n_0+3,\ldots\}.
+\]
+假设对所有 $n\in\mathbb N_{n_0}$ 都有 $a(n)\ne0$。为求式~\eqref{eq:raffoul-2-2-2} 的离散对应形式，从 $n=n_0$ 起依次迭代，得到
+\[
+\begin{aligned}
+x(n_0+1)&=a(n_0)x_0,\\
+x(n_0+2)&=a(n_0+1)a(n_0)x_0,\\
+x(n_0+3)&=a(n_0+2)a(n_0+1)a(n_0)x_0,\\
+&\ \vdots\\
+x(n_0+k)&=x_0\prod_{i=n_0}^{n_0+k-1}a(i).
+\end{aligned}
+\]
+以 $n$ 代替 $n_0+k$，便得到式~\eqref{eq:raffoul-2-2-3} 的封闭形式解：
+\begin{equation}
+ x(n)=x_0\prod_{i=n_0}^{n-1}a(i),\qquad n\ge n_0.
+ \tag{2.2.4}\label{eq:raffoul-2-2-4}
+\end{equation}
+接下来验证式~\eqref{eq:raffoul-2-2-4} 确实满足式~\eqref{eq:raffoul-2-2-3}。首先，由空乘积约定，
+\[
+ x(n_0)=x_0\prod_{i=n_0}^{n_0-1}a(i)=x_0.
+\]
+其次，
+\[
+\begin{aligned}
+x(n+1)
+ &=x_0\prod_{i=n_0}^{n}a(i)
+ =a(n)\left(x_0\prod_{i=n_0}^{n-1}a(i)\right)
+ =a(n)x(n).
+\end{aligned}
+\]
+
+\begin{example}{原著例 2.9}{raffoul-example-2-9}
+考虑差分方程
+\[
+ x(n+1)=nx(n),\qquad x(1)=2.
+\]
+由式~\eqref{eq:raffoul-2-2-4} 可得
+\[
+ x(n)=2\prod_{s=1}^{n-1}s
+ =2\bigl[1\cdot2\cdot3\cdots(n-2)(n-1)\bigr]
+ =2(n-1)!.
+\]
+\emph{译校注：} 原书该例初值误印为 $n(1)=2$，从模型和解式可知应写为 $x(1)=2$。
+\end{example}
+
+现在给出描述式~\eqref{eq:raffoul-2-2-1} 的解的表达式。首先定义\textbf{乘积因子}。
+
+\begin{definition}{乘积因子（原著定义 2.2.1）}{raffoul-product-factor}
+假设对所有 $n\in\mathbb N$ 都有 $a(n)\ne0$。方程~\eqref{eq:raffoul-2-2-1} 的乘积因子 $\mu(n)$ 定义为
+\begin{equation}
+ \mu(n)=\prod_{s=n_0}^{n}a^{-1}(s).
+ \tag{2.2.5}\label{eq:raffoul-2-2-5}
+\end{equation}
+\end{definition}
+式~\eqref{eq:raffoul-2-2-5} 所给的乘积因子，是微分方程中积分因子的离散对应物。
+
+\begin{theorem}{参数变分公式（原著定理 2.2.1）}{raffoul-varpar}
+假设对所有 $n\in\mathbb N_{n_0}$，有 $a(n)\ne0$。则 $x(n)$ 是式~\eqref{eq:raffoul-2-2-1} 的解，当且仅当
+\begin{equation}
+\begin{aligned}
+ x(n)
+ &=x_0\prod_{s=n_0}^{n-1}a(s)
+ +\sum_{r=n_0}^{n-1}
+   \left(\prod_{s=r+1}^{n-1}a(s)\right)g(r,x(r)).
+\end{aligned}
+\tag{2.2.6}\label{eq:raffoul-2-2-6}
+\end{equation}
+\end{theorem}
+\begin{proof}
+设 $x(n)$ 是式~\eqref{eq:raffoul-2-2-1} 的解。方程两边乘以乘积因子，得到
+\[
+ \left(\prod_{s=n_0}^{n}a^{-1}(s)\right)x(n+1)
+ -\left(\prod_{s=n_0}^{n}a^{-1}(s)\right)a(n)x(n)
+ =g(n,x(n))\prod_{s=n_0}^{n}a^{-1}(s).
+\]
+利用乘积第二项中 $a(n)^{-1}a(n)=1$，上式成为
+\begin{equation}
+\begin{aligned}
+ &\left(\prod_{s=n_0}^{n}a^{-1}(s)\right)x(n+1)
+ -\left(\prod_{s=n_0}^{n-1}a^{-1}(s)\right)x(n)\\
+ &\qquad=g(n,x(n))\prod_{s=n_0}^{n}a^{-1}(s).
+\end{aligned}
+\tag{2.2.7}\label{eq:raffoul-2-2-7}
+\end{equation}
+因此，式~\eqref{eq:raffoul-2-2-7} 等价于
+\begin{equation}
+ \Delta\left(x(n)\prod_{s=n_0}^{n-1}a^{-1}(s)\right)
+ =g(n,x(n))\prod_{s=n_0}^{n}a^{-1}(s).
+ \tag{2.2.8}\label{eq:raffoul-2-2-8}
+\end{equation}
+从 $r=n_0$ 到 $n-1$ 对式~\eqref{eq:raffoul-2-2-8} 求和，
+\[
+\begin{aligned}
+&\sum_{r=n_0}^{n-1}\Delta
+ \left(x(r)\prod_{s=n_0}^{r-1}a^{-1}(s)\right)\\
+&\quad=\sum_{r=n_0}^{n-1}g(r,x(r))
+ \prod_{s=n_0}^{r}a^{-1}(s).
+\end{aligned}
+\]
+应用有限差分演算基本定理（原著定理 1.4.2），得到
+\[
+ x(n)\prod_{s=n_0}^{n-1}a^{-1}(s)
+ =x_0+\sum_{r=n_0}^{n-1}g(r,x(r))
+ \prod_{s=n_0}^{r}a^{-1}(s).
+\]
+两边再乘以 $\prod_{s=n_0}^{n-1}a(s)$，可得
+\[
+\begin{aligned}
+x(n)
+ &=x_0\prod_{s=n_0}^{n-1}a(s)
+ +\sum_{r=n_0}^{n-1}g(r,x(r))
+   \frac{\prod_{s=n_0}^{n-1}a(s)}
+        {\prod_{s=n_0}^{r}a(s)}\\
+ &=x_0\prod_{s=n_0}^{n-1}a(s)
+ +\sum_{r=n_0}^{n-1}
+   \left(\prod_{s=r+1}^{n-1}a(s)\right)g(r,x(r)).
+\end{aligned}
+\]
+
+反过来，设 $x(n)$ 满足式~\eqref{eq:raffoul-2-2-6}。则
+\[
+\begin{aligned}
+x(n+1)
+ &=x_0\prod_{s=n_0}^{n}a(s)
+  +\sum_{r=n_0}^{n}\left(\prod_{s=r+1}^{n}a(s)\right)g(r,x(r))\\
+ &=a(n)\left[
+ x_0\prod_{s=n_0}^{n-1}a(s)
+ +\sum_{r=n_0}^{n-1}
+   \left(\prod_{s=r+1}^{n-1}a(s)\right)g(r,x(r))\right]
+ +g(n,x(n))\\
+ &=a(n)x(n)+g(n,x(n)).
+\end{aligned}
+\]
+又因 $n=n_0$ 时上式中的和为空和，积为空积，故 $x(n_0)=x_0$。于是 $x$ 确实满足原方程及其初值，证明完成。
+\end{proof}
+
+如果 $a(n)=0$，则无法使用式~\eqref{eq:raffoul-2-2-5} 的倒数乘积来推导上述表示。式~\eqref{eq:raffoul-2-2-6} 的特例取决于函数 $a$ 和 $g$。例如，当 $a(n)=a$ 为常数时，可简化为
+\begin{equation}
+ x(n)=a^{n-n_0}x_0
+  +\sum_{r=n_0}^{n-1}a^{n-r-1}g(r,x(r)).
+ \tag{2.2.9}\label{eq:raffoul-2-2-9}
+\end{equation}
+
+\begin{example}{原著例 2.10}{raffoul-example-2-10}
+考虑差分方程
+\[
+ x(n+1)=3x(n)+5^n,\qquad x(1)=2.
+\]
+由式~\eqref{eq:raffoul-2-2-9}，
+\[
+\begin{aligned}
+x(n)&=2\cdot3^{n-1}+\sum_{r=1}^{n-1}3^{n-r-1}5^r\\
+ &=2\cdot3^{n-1}+3^{n-1}\sum_{r=1}^{n-1}\left(\frac53\right)^r\\
+ &=2\cdot3^{n-1}
+ +\frac{3^n}{2}\left[\left(\frac53\right)^n-\frac53\right].
+\end{aligned}
+\]
+\end{example}
+
+把方程~\eqref{eq:raffoul-2-2-1} 的参数变分公式与非线性微分方程
+\[
+ x'(t)=a(t)x(t)+g(t,x(t)),\qquad x(t_0)=x_0,\quad t\ge t_0
+\]
+的公式相比较，其中 $g\in C(\mathbb R\times\mathbb R,\mathbb R)$，$a\in C(\mathbb R,\mathbb R)$，连续情形的参数变分公式为
+\begin{equation}
+\begin{aligned}
+ x(t)&=x_0\exp\left(\int_{t_0}^t a(u)\,\mathrm du\right)\\
+ &\quad+\int_{t_0}^t
+  g(s,x(s))\exp\left(\int_s^t a(u)\,\mathrm du\right)\mathrm ds,\quad t\ge t_0.
+\end{aligned}
+\tag{2.2.10}\label{eq:raffoul-2-2-10}
+\end{equation}
+\emph{译校注：} 原印公式在积分中的 $g$ 第二个变量写作 $y(s)$，而本段微分方程的未知函数为 $x(t)$；译稿将记号统一为 $x(s)$，原文差异记入勘误台账。
+
+最后，本节给出存在性与唯一性结论。
+
+\begin{theorem}{解的唯一性（原著推论 2.1）}{raffoul-unique-first-order}
+线性差分方程
+\begin{equation}
+ x(n+1)=a(n)x(n)+f(n),\qquad
+ x(n_0)=x_0,\quad n\ge n_0,\quad n\in\mathbb N_{n_0}
+ \tag{2.2.11}\label{eq:raffoul-2-2-11}
+\end{equation}
+的解是唯一的。
+\end{theorem}
+\begin{proof}
+存在性由式~\eqref{eq:raffoul-2-2-6} 把 $g(n,x(n))$ 替换为 $f(n)$ 即得。现在证明唯一性。假设 $x_1(n)$ 和 $x_2(n)$ 均满足初值问题~\eqref{eq:raffoul-2-2-11}。若它们不相同，则存在使两者不同的最小整数 $n^*>n_0$；由于 $x_1(n_0)=x_2(n_0)=x_0$，这一最小位置必须大于 $n_0$。由 $n^*$ 的最小性，
+\[
+ x_1(n^*-1)=x_2(n^*-1).
+\]
+于是
+\[
+\begin{aligned}
+ x_1(n^*)
+ &=a(n^*-1)x_1(n^*-1)+f(n^*-1)\\
+ &=a(n^*-1)x_2(n^*-1)+f(n^*-1)\\
+ &=x_2(n^*),
+\end{aligned}
+\]
+矛盾。因此两解对全部 $n\in\mathbb N_{n_0}$ 都相等，唯一性得证。
+\end{proof}
