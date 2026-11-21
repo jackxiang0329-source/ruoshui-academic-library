@@ -62,3 +62,11 @@
 - 最终版 `main.log` 中对 `Reference ... undefined` 的检查结果为两书 **0 条**。首轮编译中的交叉引用警告已由后续 latexmk 多遍更新消解，不能混同于最终 PDF。
 - Elaydi 最终日志约 3 条 overfull hbox；Mickens 约 5 条 overfull hbox/vbox，尚需逐页视觉排版检查；字体 `TeX Gyre Termes` 和中文 `Noto Serif CJK` 经 `pdffonts` 检查已嵌入。
 - 本条属于编译与格式层面的实证校核，不是全书数学证明终审；**完整二进制 PDF 仍未进入 GitHub**，仓库里的哈希用于验真，不等于仓库已有该成品。
+
+
+## 第34批工作树精简（2026-11-21）
+
+- 仅针对两本差分方程译稿，删除第 27 批临时 `ctexbook` 预览 PDF 与源文件、第 31 批独立书目校阅入口，以及两份仅介绍已删除预览的 `builds/README.md`，共 **8 个过时文件**。所有历史文件可在提交 `d75050e0b5fab3e861ad55b9c4e5962559f7bea6` 中查看和恢复；相关参考文献已经编入正式 `main.tex`。
+- Git 工作树中的两处 `books/*difference-equations-zh/builds/` 目录因此自然消失（Git 不追踪空目录）。正式编译脚本 `scripts/build_difference_books.py` 创建目录；GitHub Actions `publish-to-repository` 作业也增加 `mkdir -p` 创建目标目录，不影响未来完整 PDF 发布。
+- 两本 `README.md` 合并重复的历史发布链接与每批预览说明，仅保留唯一构建入口、主体结构、译校状态和最新 PDF 验收记录；逐批详录仍在 `progress.md` 与 `quality-check.md`。原始数学正文、插图、封面、ElegantBook 类、术语表和 QA 均保留。
+- 发现两份独立但目前未被 `main.tex` 直接引入的章节片段：Elaydi `chapters/06-transform-table.tex` 与 Mickens `chapters/03-sturm-liouville.tex`；两者含实质译文，**保留，不当作冗余删除**。后续专项比对原书章节是否应纳入总稿。

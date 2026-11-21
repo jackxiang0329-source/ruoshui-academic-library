@@ -112,7 +112,7 @@
 
 第二十七批新增 Maple 程序部分（原印 pp.517–522）。尚余原印 pp.523–529 参考文献与 pp.530–538 主题索引。程序已作数学回代与代码静态检查；当前环境无 Maple 执行器，功能与绘图需要单独验收。本批本地增量校阅PDF使用 ctexbook 临时入口；ElegantBook 全书累积版和远端 Actions 尚未验收。
 
-第二十七批第二阶段：按原印 pp.523–529 整理全部 148 条英文原著参考文献，编号连续、独立增量PDF为 A4 15 页。文献题录保留原语种，未逐条校订原印拼写。对应源码 [参考文献](chapters/references-original.tex)；[增量 PDF（ctexbook 预览，不是整书 ElegantBook 版）](builds/batch27-incremental-ctexbook.pdf)，SHA-256 `bdd0cb9801b1d1064244cf48868dd5c75dae5d58c3b9d91bf324dc2adf9a3673`。原书尚余印页 pp.530–538 主题索引。
+第二十七批第二阶段：按原印 pp.523–529 整理全部 148 条英文原著参考文献，编号连续、独立增量PDF为 A4 15 页。文献题录保留原语种，未逐条校订原印拼写。对应源码 [参考文献](chapters/references-original.tex)；[增量 PDF（ctexbook 预览，不是整书 ElegantBook 版）](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/d75050e0b5fab3e861ad55b9c4e5962559f7bea6/books/elaydi-difference-equations-zh/builds/batch27-incremental-ctexbook.pdf)，SHA-256 `bdd0cb9801b1d1064244cf48868dd5c75dae5d58c3b9d91bf324dc2adf9a3673`。原书尚余印页 pp.530–538 主题索引。
 
 
 ### 2026-11-21，第二十八批：原著主题索引首轮中英对照
@@ -148,7 +148,7 @@
 ### 2026-11-21，第31批参考书目中文题名全量补译
 
 - Elaydi 原著 148 条文献：原著引文序号、作者、英文篇名/书名、期刊出版信息按原稿保留，每条紧跟一行**中文检索译名**。该译名不是已出版中文译本的官方题名，也不替换引用元数据。
-- 两书均增加基于仓库内 ElegantBook 4.7 官方类文件的 `builds/batch31-bibliography-elegantbook.tex`，方便单独编译新增书目；**全书**仍从 `main.tex` 生成。
+- 两书均增加基于仓库内 ElegantBook 4.7 官方类文件的 历史书目校阅入口（已从最新工作树精简，Git 历史可恢复），方便单独编译新增书目；**全书**仍从 `main.tex` 生成。
 - 第31批双语书目源码结构、每条英汉配对与独立校阅版入口写入 `scripts/verify_difference_books.py` 自动检查。当前 GitHub Actions 尚未提供编译通过证据，不能标记新 PDF 为已发布。
 
 - 第31批附加索引术语核校：将 `positive innerwise` 统一为“内核行列式全正”，并调整 Casoratian `W(n)`、Weierstrass `M` 的数学排版。英文原词、页码及 702 条索引总数不变。
@@ -163,3 +163,10 @@
 - 第32批严校：新增 9 组跨两书公式的精确/数值回归测试，已在独立 Python 标准库环境通过；GitHub `scripts/test_difference_math_batch32.py` 中有复现入口。
 
 - 第32批外部书目交叉验收：Elaydi 文献 [15]、[21]、[40] 的书名/论文名分别与 Springer、PubMed、DOI 出版记录对照并订正；原著自身印误已在 `quality-check.md` 中保留更正证据，条目总数仍为148。
+
+
+### 第34批：工作树精简与历史可追溯性（2026-11-21）
+
+- 正式编译统一走 `main.tex`（ElegantBook 4.7），删除工作树的第27批 `ctexbook` 增量 PDF／入口，以及第31批独立书目预览入口；历史文件仍在 Git 提交 `d75050e0b5fab3e861ad55b9c4e5962559f7bea6` 中，不删除任何正式正文、参考文献、插图或检查记录。
+- 原 `builds/` 历史预览目录从当前 Git 树移除；未来实际通过验收的 `full-elegantbook.pdf` 及 SHA-256 由脚本和工作流自动重建该目录。
+- `README.md` 改为项目入口、核心成果与构建说明；历史发布列表统一链接到仓库 Releases。保留章节分文件结构，避免后续译校丢失可追溯性。

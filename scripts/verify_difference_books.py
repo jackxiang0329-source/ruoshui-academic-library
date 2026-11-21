@@ -94,10 +94,10 @@ def check() -> None:
         titles = source.count(r"\textbf{中文题名（检索译名）：}")
         require(raw_items == expected and titles == expected,
                 f"{b.name}: bilingual reference mismatch {raw_items}/{titles} expected {expected}")
-        preview = (b / "builds" / "batch31-bibliography-elegantbook.tex").read_text(encoding="utf-8")
-        require(r"{elegantbook}" in preview and
-                (r"\input{" + rel + "}") in preview,
-                f"{b.name}: bilingual ElegantBook preview entrypoint incomplete")
+        # 中文题录必须在正式主稿中引用，而非依赖历史独立预览入口。
+        main = (b / "main.tex").read_text(encoding="utf-8")
+        require((r"\input{" + rel + "}") in main,
+                f"{b.name}: bilingual bibliography missing from main.tex")
     mrefs = (M / "chapters" / "bibliography-original.tex").read_text(encoding="utf-8")
     require(not re.search(r"\b[A-Za-z]{2,}-\s+[A-Za-z]{2,}\b", mrefs),
             "Mickens bibliography retains PDF line-break hyphenation artifacts")
