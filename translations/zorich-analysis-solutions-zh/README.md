@@ -34,3 +34,7 @@ TEXINPUTS=".:../../templates/elegantbook//:${TEXINPUTS:-}:" \
 ## 迁移与出版边界
 
 原译解历史 blob SHA 为 `a7d58b81cd6e6bc8b0724acffa9f0c55a3dbbad9`。两卷原教材 PDF 和历史译解 PDF 未迁入，完整逐问对照、出版验收和外部传播授权尚未完成；保留项目根部 .migration-pending 作为迁移验收限制，**不因目录精简而视为可出版**。
+
+## 另著《数学分析与自然科学问题》（2011）
+
+新增独立附册：[§2.7 全部 10 道课后习题与详解](natural-sciences-2011/README.md)，含 [TeX 源码](natural-sciences-2011/solutions.tex)、[独立 ElegantBook 主文件](natural-sciences-2011/main.tex) 与 [质检记录](natural-sciences-2011/quality-check.md)。这本书不是原《Mathematical Analysis》第一、二卷，不纳入现有 759 道习题及其 95 个题组、CSV 质检台账。原书第 5 题已标出量纲错误。
