@@ -25,7 +25,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def verify() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **87** | **2457** | |" in ledger
+    assert "| **合计** | | **53** | **2510** | |" in ledger
     master = (BASE / "main.tex").read_text(encoding="utf-8")
 
     ids: set[str] = set()
@@ -68,7 +68,7 @@ def verify() -> None:
     )
     assert all(k in ids for k in must_include)
     print("OK: 73 source-indexed problems / 73 solutions, 7 new TeX files.")
-    print("Original-source ledger: 2158 + 73 + 53 + 86 + 87 = 2457.")
+    print("Original-source ledger: 2158 + 73 + 53 + 86 + 87 + 53 = 2510.")
     print("Caveat: structure QA does not assert complete mathematical review or PDF build.")
 
 
