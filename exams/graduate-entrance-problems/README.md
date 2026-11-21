@@ -16,7 +16,7 @@
 [反常积分与参数积分 A01–A12](original-supplement-2026-11-21-analysis.tex) ·
 [高等代数与 Jordan 理论 B01–B12](original-supplement-2026-11-21-algebra.tex)。
 两份 LaTeX 均已纳入主稿，但**不冒充任何书本或学校原题**；
-三份原始资料的当前已核条数为 **1857**，待核断点见 [PROGRESS.md](PROGRESS.md)。
+三份原始资料的当前已核条数为 **1904**，待核断点见 [PROGRESS.md](PROGRESS.md)。
 
 在仓库根目录运行 `make graduate-entrance-problems`，生成 `build/graduate-entrance-problems/main.pdf`。编译依赖见[全仓库构建说明](../../docs/build.md)。
 
@@ -29,3 +29,13 @@
 - 刘博雷、伊平：[§15.2.1 第 3–14 题](liu-yi-ch15-jordan-03-14.tex) · [第 15–26 题](liu-yi-ch15-jordan-15-26.tex) · [§16.2.1 第 1–9 题](liu-yi-ch16-euclidean-01-09.tex)。
 
 参见[进度与待核断点](PROGRESS.md)及[勘误](ERRATA.md)。
+
+## 2026-11-21 最新续录（47 道）
+
+上传的三份 PDF 已直接用于题面与书页核验。此前累计 1857，本批新增 47，当前累计 **1904 条**（不含原创练习和待核转写）。
+
+- 《考点解析》：[9-1-10—9-2-9](fecit-ch09-point01-10-13-point02-1-9.tex) · [9-2-10—15](fecit-ch09-point02-10-15.tex) · [9-2-16—22](fecit-ch09-point02-16-22.tex)。
+- 博士家园各院校专卷：[武汉大学 2015 年高等代数原卷 8 道](forum-whu-2015-algebra.tex)。
+- 刘博雷、伊平：[§16.2.1 第 10—19 题](liu-yi-ch16-euclidean-10-19.tex) · [第 20—22 题](liu-yi-ch16-euclidean-20-22.tex)。
+
+参见 [PROGRESS](PROGRESS.md) 的最新续录断点和 [ERRATA](ERRATA.md) 中两项已核原书命题错误。
