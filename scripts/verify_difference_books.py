@@ -90,13 +90,13 @@ def check() -> None:
         (M, "chapters/bibliography-original.tex", 57),
     ]:
         source = (b / rel).read_text(encoding="utf-8")
-        raw_items = sum(x.startswith(r"\\item ") for x in source.splitlines())
-        titles = source.count(r"\\textbf{中文题名（检索译名）：}")
+        raw_items = sum(x.startswith(r"\item ") for x in source.splitlines())
+        titles = source.count(r"\textbf{中文题名（检索译名）：}")
         require(raw_items == expected and titles == expected,
                 f"{b.name}: bilingual reference mismatch {raw_items}/{titles} expected {expected}")
         preview = (b / "builds" / "batch31-bibliography-elegantbook.tex").read_text(encoding="utf-8")
         require(r"{elegantbook}" in preview and
-                (r"\\input{" + rel + "}") in preview,
+                (r"\input{" + rel + "}") in preview,
                 f"{b.name}: bilingual ElegantBook preview entrypoint incomplete")
     mrefs = (M / "chapters" / "bibliography-original.tex").read_text(encoding="utf-8")
     require(not re.search(r"\b[A-Za-z]{2,}-\s+[A-Za-z]{2,}\b", mrefs),
