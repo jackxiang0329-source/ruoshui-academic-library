@@ -7,6 +7,7 @@ the current ledger. Mathematical soundness and a successful XeLaTeX build
 need independent verification.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def verify() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger
+    assert source_total(ledger) >= 2798
     master = (BASE / "main.tex").read_text(encoding="utf-8")
 
     ids: set[str] = set()

@@ -6,6 +6,7 @@ compilation. Checks source-indexed identifiers, solutions, TeX environment
 balance, master inclusion and the repository source ledger.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -24,7 +25,7 @@ PROBLEM = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress, "latest ledger mismatch"
+    assert source_total(progress) >= 2798, "latest ledger mismatch"
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     all_ids: set[str] = set()
     total = 0

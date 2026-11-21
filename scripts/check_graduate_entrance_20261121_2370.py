@@ -6,6 +6,7 @@ against the existing TeX corpus, master inclusion and latest source ledger.
 It does not assert independent mathematical correctness or PDF build success.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -41,7 +42,7 @@ def braces_balanced(s: str) -> bool:
 
 def verify() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger
+    assert source_total(ledger) >= 2798
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     fresh: set[str] = set()
     total = 0

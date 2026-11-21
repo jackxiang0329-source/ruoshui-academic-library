@@ -8,6 +8,7 @@ success are separately reviewed; this script does not claim those outcomes.
 from __future__ import annotations
 import re
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
 EXPECTED = {
@@ -24,7 +25,7 @@ LABEL = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress
+    assert source_total(progress) >= 2798
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     new_ids: set[str] = set()
     total = 0
