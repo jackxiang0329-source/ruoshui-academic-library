@@ -150,3 +150,5 @@
 - Elaydi 原著 148 条文献：原著引文序号、作者、英文篇名/书名、期刊出版信息按原稿保留，每条紧跟一行**中文检索译名**。该译名不是已出版中文译本的官方题名，也不替换引用元数据。
 - 两书均增加基于仓库内 ElegantBook 4.7 官方类文件的 `builds/batch31-bibliography-elegantbook.tex`，方便单独编译新增书目；**全书**仍从 `main.tex` 生成。
 - 第31批双语书目源码结构、每条英汉配对与独立校阅版入口写入 `scripts/verify_difference_books.py` 自动检查。当前 GitHub Actions 尚未提供编译通过证据，不能标记新 PDF 为已发布。
+
+- 第31批附加索引术语核校：将 `positive innerwise` 统一为“内核行列式全正”，并调整 Casoratian `W(n)`、Weierstrass `M` 的数学排版。英文原词、页码及 702 条索引总数不变。
