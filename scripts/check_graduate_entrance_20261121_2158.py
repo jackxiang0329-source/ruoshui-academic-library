@@ -28,7 +28,7 @@ ENVIRONMENTS = ("examproblem", "examsolution", "enumerate")
 def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **47** | **2697** | |" in progress
+    assert "| **合计** | | **48** | **2745** | |" in progress
 
     ids: set[str] = set()
     total = 0
