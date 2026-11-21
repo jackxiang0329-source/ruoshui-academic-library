@@ -1,0 +1,1280 @@
+% 第 03 章汇总：按历史文件加载顺序原样合并；源码边界见下方注释。
+
+% ===== BEGIN chapters/03-autonomous.tex =====
+\chapter{线性差分方程组}\label{e:ch3}
+
+上一章研究了只含一个自变量和一个因变量的线性差分方程。实际问题中经常有多个因变量，因此本章讨论由两个或更多因变量组成的一阶差分方程组。这类方程组可用于描述竞争物种的种群变化、相互作用物体的运动，以及控制系统、神经系统和电路中的离散过程。我们还将把第 2 章的高阶线性差分方程化为一阶方程组。这个变换对边值和振荡问题未必简化求解，在稳定性理论中却很有用，参见 [3]、[79]、[87]。
+
+\section{自治（时不变）系统}\label{e:autonomous-systems}
+
+考察由 $k$ 个线性方程组成的系统
+\[
+ x_i(n+1)=a_{i1}x_1(n)+a_{i2}x_2(n)+\cdots+a_{ik}x_k(n),
+ \qquad i=1,\ldots,k.
+\]
+将分量合成列向量，可写成
+\begin{equation*}
+ x(n+1)=Ax(n),
+ \tag{3.1.1}\label{e:autonomous-system}
+\end{equation*}
+其中 $x(n)=(x_1(n),\ldots,x_k(n))^{\mathsf T}\in\mathbb R^k$，$A=(a_{ij})$ 是 $k\times k$ 实非奇异矩阵，$\mathsf T$ 表示转置。由于 $A$ 不随 $n$ 变化，这个系统是自治的，也称时不变系统。非自治（时变）系统将在第 3.2 节讨论。
+
+给定某一 $n_0\ge0$ 处的初值 $x(n_0)=x_0$，便得到初值问题。逐步迭代（或代入检验）即得解
+\begin{equation*}
+ x(n,n_0,x_0)=A^{n-n_0}x_0,\qquad n\ge n_0,
+ \tag{3.1.2}\label{e:autonomous-initial-solution}
+\end{equation*}
+其中 $A^0=I$，$I$ 是 $k\times k$ 单位矩阵。特别地，$x(n_0,n_0,x_0)=x_0$。若 $n_0=0$，可简写为 $x(n,x_0)$ 或 $x(n)$。一般地令 $y(m)=x(n_0+m)$，则系统化为
+\begin{align*}
+ y(m+1)&=Ay(m), &\tag{3.1.3}\label{e:autonomous-shifted}\\
+ y(m)&=A^my(0),\qquad y(0)=x(n_0). &\tag{3.1.4}\label{e:autonomous-shifted-solution}
+\end{align*}
+可见将起始指标平移至 $0$ 不失一般性。相应的常系数微分方程初值问题 $x'(t)=Ax(t)$、$x(t_0)=x_0$ 的解是 $x(t)=e^{A(t-t_0)}x_0$。
+
+\subsection{Putzer 算法的离散形式}
+
+在微分方程中，可用 Putzer 算法计算 $e^{At}$。下面构造计算 $A^n$ 的对应算法。先回顾所需的矩阵知识。记 $\mathbb C$ 为复数域。实矩阵 $A$ 的一个特征值，是使某个非零 $\xi\in\mathbb C^k$ 满足 $A\xi=\lambda\xi$ 的数 $\lambda$，即
+\begin{equation*}
+ (A-\lambda I)\xi=0.
+ \tag{3.1.5}\label{e:eigenvector}
+\end{equation*}
+有非零解的充要条件是 $\det(A-\lambda I)=0$。令 $p(\lambda)=\det(\lambda I-A)$，则特征方程是
+\begin{equation*}
+ p(\lambda)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_{k-1}\lambda+a_k=0.
+ \tag{3.1.6}\label{e:matrix-characteristic-equation}
+\end{equation*}
+若按代数重数列出特征值 $\lambda_1,\ldots,\lambda_k$，则
+\begin{equation*}
+ p(\lambda)=\prod_{j=1}^k(\lambda-\lambda_j).
+ \tag{3.1.7}\label{e:matrix-characteristic-factors}
+\end{equation*}
+
+\medskip\noindent\textbf{定理 3.1（Cayley–Hamilton 定理）}\quad
+每个方阵都满足自己的特征方程。也就是说，
+\begin{align*}
+ p(A)&=\prod_{j=1}^k(A-\lambda_jI)=0,
+   &\tag{3.1.8}\label{e:cayley-hamilton-factors}\\
+ A^k+a_1A^{k-1}+a_2A^{k-2}+\cdots+a_kI&=0.
+   &\tag{3.1.9}\label{e:cayley-hamilton-equation}
+\end{align*}
+
+\subsection{矩阵幂 \texorpdfstring{$A^n$}{A 的 n 次幂} 的算法}
+
+设 $A$ 是 $k\times k$ 实矩阵。我们寻找表示
+\begin{equation*}
+ A^n=\sum_{j=1}^s u_j(n)M(j-1),
+ \tag{3.1.10}\label{e:putzer-ansatz}
+\end{equation*}
+其中 $u_j(n)$ 为待定标量函数，矩阵 $M(j)$ 按下式定义：
+\begin{equation*}
+ M(j)=(A-\lambda_jI)M(j-1),\qquad M(0)=I.
+ \tag{3.1.11}\label{e:putzer-matrix-recurrence}
+\end{equation*}
+展开递推得
+\begin{equation*}
+ M(j)=(A-\lambda_jI)\cdots(A-\lambda_1I)
+      =\prod_{i=1}^j(A-\lambda_iI),\qquad 1\le j\le k.
+ \tag{3.1.12}\label{e:putzer-matrix-product}
+\end{equation*}
+各因子都是 $A$ 的多项式，因而可以交换。由 Cayley–Hamilton 定理，$M(k)=0$，继续乘上同类因子仍为零。由此采用
+\begin{equation*}
+ A^n=\sum_{j=1}^k u_j(n)M(j-1).
+ \tag{3.1.13}\label{e:putzer-expansion}
+\end{equation*}
+在 $n=0$ 时，应满足
+\begin{equation*}
+ I=u_1(0)I+u_2(0)M(1)+\cdots+u_k(0)M(k-1).
+ \tag{3.1.14}\label{e:putzer-initial-matrix}
+\end{equation*}
+可以选择
+\begin{equation*}
+ u_1(0)=1,\qquad u_2(0)=\cdots=u_k(0)=0.
+ \tag{3.1.15}\label{e:putzer-initial-data}
+\end{equation*}
+从 $A^{n+1}=AA^n$ 和 $AM(j-1)=M(j)+\lambda_jM(j-1)$ 得到
+\begin{equation*}
+ \sum_{j=1}^k u_j(n+1)M(j-1)=
+ \sum_{j=1}^k u_j(n)[M(j)+\lambda_jM(j-1)].
+ \tag{3.1.16}\label{e:putzer-coefficients}
+\end{equation*}
+在右端重排各项，令左端每个 $M(j-1)$ 前的系数与之相同，可取
+\begin{equation*}
+ \begin{aligned}
+ u_1(n+1)&=\lambda_1u_1(n),& u_1(0)&=1,\\
+ u_j(n+1)&=\lambda_j u_j(n)+u_{j-1}(n),& u_j(0)&=0,\quad j=2,\ldots,k.
+ \end{aligned}
+ \tag{3.1.17}\label{e:putzer-scalar-recurrence}
+\end{equation*}
+这组选择的充分性不要求矩阵 $M(j)$ 线性无关。由一阶差分方程公式得到
+\begin{equation*}
+ u_1(n)=\lambda_1^n,\qquad
+ u_j(n)=\sum_{i=0}^{n-1}\lambda_j^{\,n-1-i}u_{j-1}(i),
+ \quad j=2,\ldots,k.
+ \tag{3.1.18}\label{e:putzer-scalar-solution}
+\end{equation*}
+式 \eqref{e:putzer-matrix-product} 和 \eqref{e:putzer-scalar-solution} 给出计算 $A^n$ 的 Putzer 算法。进一步的讨论和其他算法见 Elaydi 与 Harris [46]。
+
+\medskip\noindent\textbf{例 3.2}\quad 求 $A^n$，其中
+$A=\begin{pmatrix}0&1&1\\-2&3&1\\-3&1&4\end{pmatrix}$。
+
+\noindent\textbf{解}\quad 展开 $\det(\lambda I-A)$ 得
+$p(\lambda)=\lambda^3-7\lambda^2+16\lambda-12=(\lambda-2)^2(\lambda-3)$。
+取 $\lambda_1=\lambda_2=2,\ \lambda_3=3$，则
+\[
+ M(0)=I,\quad M(1)=A-2I=\begin{pmatrix}-2&1&1\\-2&1&1\\-3&1&2\end{pmatrix},
+ \quad M(2)=(A-2I)^2=\begin{pmatrix}-1&0&1\\-1&0&1\\-2&0&2\end{pmatrix}.
+\]
+于是 $u_1(n)=2^n$，$u_2(n)=\sum_{i=0}^{n-1}2^{n-1-i}2^i=n2^{n-1}$，
+\[
+ u_3(n)=\sum_{i=0}^{n-1}3^{n-1-i}i2^{i-1}
+ =\frac{3^{n-1}}2\sum_{i=0}^{n-1}i(2/3)^i
+ =3^n-2^n-n2^{n-1}.
+\]
+最后一步用表 1.1 中的有限和。利用式 \eqref{e:putzer-expansion}，记 $a=2^n$、$b=n2^{n-1}$、$c=3^n$，得到
+\[
+ A^n=aI+bM(1)+(c-a-b)M(2)
+ =\begin{pmatrix}
+ 2a-c-b&b&c-a\\
+ a-c-b&a+b&c-a\\
+ 2a-2c-b&b&2c-a
+ \end{pmatrix}.
+\]
+\noindent\textit{译注。} 原印 $u_1(n)$ 写作 $4^n$，矩阵幂的左上角也有误。此处按特征值与矩阵乘法订正。
+
+\medskip\noindent\textbf{例 3.3}\quad 求 $x(n+1)=Ax(n)$ 的解，其中
+$A=\begin{pmatrix}4&1&2\\0&2&-4\\0&1&6\end{pmatrix}$。
+
+\noindent\textbf{解}\quad 特征行列式 $\det(A-\lambda I)=(4-\lambda)(\lambda-4)^2$，故三个特征值都为 $4$。有
+\[
+ M(0)=I,\qquad M(1)=A-4I=\begin{pmatrix}0&1&2\\0&-2&-4\\0&1&2\end{pmatrix},
+ \qquad M(2)=M(1)^2=0.
+\]
+式 \eqref{e:putzer-scalar-solution} 给出
+$u_1(n)=4^n$、$u_2(n)=n4^{n-1}$ 和
+$u_3(n)=4^{n-2}\sum_{i=0}^{n-1}i=\tfrac12 n(n-1)4^{n-2}$。
+因 $M(2)=0$，只保留前两项。记 $a=4^n,\ b=n4^{n-1}$，则
+\[
+ A^n=\begin{pmatrix}a&b&2b\\0&a-2b&-4b\\0&b&a+2b\end{pmatrix},
+ \qquad
+ x(n)=\begin{pmatrix}
+ a x_1(0)+b x_2(0)+2b x_3(0)\\
+ (a-2b)x_2(0)-4b x_3(0)\\
+ b x_2(0)+(a+2b)x_3(0)
+ \end{pmatrix}.
+\]
+\FloatBarrier
+
+\subsection*{第 3.1 节习题}
+\addcontentsline{toc}{subsection}{第 3.1 节习题}
+
+第 1 至 4 题用离散 Putzer 算法计算 $A^n$。
+\begin{enumerate}[label=\arabic*.]
+\item $A=\begin{pmatrix}1&1\\-2&4\end{pmatrix}$。
+\item $A=\begin{pmatrix}-1&2\\3&0\end{pmatrix}$。
+\item $A=\begin{pmatrix}1&2&-1\\0&1&0\\4&-4&5\end{pmatrix}$。
+\item $A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$。
+\item 求解
+ \[
+ \begin{aligned}
+ x_1(n+1)&=-x_1(n)+x_2(n), &x_1(0)&=1,\\
+ x_2(n+1)&=2x_2(n),        &x_2(0)&=2.
+ \end{aligned}
+ \]
+\item 求解 $x_1(n+1)=x_2(n)$，$x_2(n+1)=x_3(n)$，
+ $x_3(n+1)=2x_1(n)-x_2(n)+x_3(n)$。
+\item 求解 $x(n+1)=Ax(n)$，其中
+ $A=\begin{pmatrix}1&-2&-2\\0&0&-1\\0&2&3\end{pmatrix}$，
+ $x(0)=(1,1,0)^{\mathsf T}$。
+\item 求解 $x(n+1)=Ax(n)$，其中
+ $A=\begin{pmatrix}1&3&0&0\\0&2&1&-1\\0&0&2&0\\0&0&0&3\end{pmatrix}$。
+\item 验证 $A=\begin{pmatrix}2&-1\\1&3\end{pmatrix}$ 满足自身的特征方程。
+\item 记 $\rho(A)=\max\{|\lambda|:\lambda\text{ 是 }A\text{ 的特征值}\}$，并设 $\rho(A)=\rho_0<\beta$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $|u_j(n)|\le\beta^n/(\beta-\rho_0)^{j-1}$，$j=1,\ldots,k$。
+ \item 若 $\rho_0<1$，证明 $u_j(n)\to0$，并推出 $A^n\to0$。
+ \item 若 $0<\alpha<\min|\lambda|$，考察能否仅由此条件给出 $|u_j(n)|$ 的正下界。当所有特征值均为大于 $\alpha$ 的正实数时，建立一个下界。
+ \end{enumerate}
+ \footnote{原印（a）的分母缺少与 $j$ 有关的幂次。（c）若不限制特征值的符号，求和可能相消，如 $\lambda_1=-\lambda_2$ 时 $u_2(2)=0$。}
+\item 设 $A$ 有 $k$ 个互不相同的特征值 $\lambda_j$，特征多项式为 $p(\lambda)$。对 $n\ge k$ 作带余除法 $\lambda^n=p(\lambda)q(\lambda)+r(\lambda)$，其中 $\deg r\le k-1$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $A^n=r(A)=a_0I+a_1A+\cdots+a_{k-1}A^{k-1}$。
+ \item 证明 $r(\lambda_j)=\lambda_j^n$，$j=1,\ldots,k$。
+ \item 用（b）确定各 $a_j$。
+ \end{enumerate}
+\item 把第 11 题的方法推广到有重根的情形。
+\item 用第 12 题的方法求下列矩阵的幂：
+ \[
+ \text{（i） }\begin{pmatrix}1&1\\-2&4\end{pmatrix},
+ \qquad
+ \text{（ii） }\begin{pmatrix}1&2&-1\\1&0&1\\4&-4&5\end{pmatrix}.
+ \]
+\item 用第 12 题的方法计算 $\begin{pmatrix}4&1&2\\0&2&-4\\0&1&6\end{pmatrix}^{n}$。
+\item 考察图 \ref{fig:e-triangle-averaging} 中的直角三角形。
+ 取 $p(0)=(0,0)$、$p(1)=(1/2,1/2)$、$p(2)=(1/2,0)$，
+ 后续点由 $p(n+3)=\tfrac12[p(n)+p(n+1)]$（$n\ge0$）确定。
+ \begin{enumerate}[label=(\alph*)]
+ \item 对 $p(n)=(x(n),y(n))$ 的两个分量，分别将其递推改写为 $z(n+1)=Az(n)$。
+ \item 求 $\lim_{n\to\infty}p(n)$。
+ \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=5.1cm,y=4.05cm,font=\small]
+  \draw[elaydi axis] (-.065,0)--(1.14,0) node[right] {\(x\)};
+  \draw[elaydi axis] (0,-.065)--(0,1.16) node[above] {\(y\)};
+  \draw[elaydi diag] (0,1)--(1,0);
+  \node[left] at (0,1) {\((0,1)\)};
+  \node[below] at (1,0) {\((1,0)\)};
+  \fill (0,0) circle (1.3pt) node[below left] {\(p_0\)};
+  \fill[blue!70!black] (.5,.5) circle (1.3pt) node[above right] {\(p_1\)};
+  \fill[blue!70!black] (.5,0) circle (1.3pt) node[below] {\(p_2\)};
+  \fill[blue!70!black] (.25,.25) circle (1.3pt) node[above left] {\(p_3\)};
+  \fill[blue!70!black] (.5,.25) circle (1.3pt) node[right] {\(p_4\)};
+ \end{tikzpicture}
+ \caption{用前两点的中点构造后续点。}\label{fig:e-triangle-averaging}
+\end{figure}
+\FloatBarrier
+% ===== END chapters/03-autonomous.tex =====
+
+% ===== BEGIN chapters/03-basic-theory.tex =====
+\section{基本理论}
+
+考虑系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),\tag{3.2.1}\label{e:3.2.1}
+\end{equation*}
+其中 $A(n)=(a_{ij}(n))$ 对每个 $n$ 都是 $k\times k$ 可逆矩阵。这是非自治的（即时变的）齐次线性差分系统。相应的非齐次系统为
+\begin{equation*}
+ y(n+1)=A(n)y(n)+g(n),\qquad g(n)\in\mathbb R^k.\tag{3.2.2}\label{e:3.2.2}
+\end{equation*}
+
+\paragraph{定理 3.4}
+对任意 $x_0\in\mathbb R^k$ 和 $n_0\ge0$，方程 \eqref{e:3.2.1} 在 $n\ge n_0$ 上有唯一满足 $x(n_0,n_0,x_0)=x_0$ 的解 $x(n,n_0,x_0)$。
+
+\emph{证明.} 逐步代入得到 $x(n_0+1,n_0,x_0)=A(n_0)x_0$ 和 $x(n_0+2,n_0,x_0)=A(n_0+1)A(n_0)x_0$。归纳可得唯一的解
+\begin{equation*}
+ x(n,n_0,x_0)=\biggl(\prod_{i=n_0}^{n-1}A(i)\biggr)x_0,\tag{3.2.3}\label{e:3.2.3}
+\end{equation*}
+其中矩阵按 $A(n-1)A(n-2)\cdots A(n_0)$ 的次序相乘，$n=n_0$ 时的空积为 $I$。\hfill$\square$
+
+\paragraph{定义 3.5}
+若 $\sum_{i=1}^k c_i x_i(n)=0$ 对所有 $n\ge n_0$ 成立必有 $c_i=0$（$1\le i\le k$），便称 \eqref{e:3.2.1} 的解 $x_1(n),\ldots,x_k(n)$ 在 $n\ge n_0$ 上线性无关。
+
+把 $k$ 个解作为列排成矩阵 $\Phi(n)=[x_1(n),\ldots,x_k(n)]$。由
+\[
+ \Phi(n+1)=[A(n)x_1(n),\ldots,A(n)x_k(n)]=A(n)\Phi(n)
+\]
+可见 $\Phi(n)$ 满足矩阵差分方程
+\begin{equation*}
+ \Phi(n+1)=A(n)\Phi(n).\tag{3.2.4}\label{e:3.2.4}
+\end{equation*}
+这些解线性无关，当且仅当 $\Phi(n)$ 对每个 $n\ge n_0$ 都可逆。事实上，任一时刻的线性组合若为零，由定理 3.4 及各步矩阵的可逆性，它在整个区间上都为零。
+
+\paragraph{定义 3.6}
+满足 \eqref{e:3.2.4} 且对每个 $n\ge n_0$ 都可逆的矩阵 $\Phi(n)$ 称为系统 \eqref{e:3.2.1} 的\emph{基本矩阵}。
+
+若 $\Phi(n)$ 是基本矩阵且 $C$ 是任一常可逆矩阵，则 $\Phi(n)C$ 也是基本矩阵（习题 3.2 第 6 题）。基本矩阵有无穷多个，其中
+\[
+ \Phi(n)=\prod_{i=n_0}^{n-1}A(i),\qquad \Phi(n_0)=I
+\]
+是一个已知的基本矩阵（习题 3.2 第 5 题）。在 $A(n)\equiv A$ 的自治情形下，$\Phi(n)=A^{n-n_0}$；若 $n_0=0$，就有 $\Phi(n)=A^n$，可以使用 Putzer 算法求它。
+
+\paragraph{定理 3.7}
+矩阵方程 \eqref{e:3.2.4} 有唯一满足 $\Psi(n_0)=I$ 的解 $\Psi(n)$。
+
+\emph{证明.} 将矩阵方程按列看成 $k$ 个系统。对第 $i$ 列取第 $i$ 个标准基向量作为初值，由定理 3.4 分别得到唯一的列解，将这些列解排成的矩阵即为 $\Psi(n)$。\hfill$\square$
+
+从任一个基本矩阵 $\Phi(n)$ 出发，$\Phi(n)\Phi(n_0)^{-1}$ 就是上述解，记为 $\Phi(n,n_0)$，称为\emph{状态转移矩阵}。一般地，记 $\Phi(n,m)=\Phi(n)\Phi(m)^{-1}$。它关于 $n$ 满足 $\Phi(n+1,m)=A(n)\Phi(n,m)$（习题 3.2 第 2 题）。读者可证明下列关系（第 3 题）
+\[
+ \Phi(n,m)^{-1}=\Phi(m,n),\qquad
+ \Phi(n,m)=\Phi(n,r)\Phi(r,m),\qquad
+ \Phi(n,m)=\prod_{i=m}^{n-1}A(i)\quad(n\ge m).
+\]
+
+\paragraph{推论 3.8}
+满足 $x(n_0,n_0,x_0)=x_0$ 的唯一解为
+\begin{equation*}
+ x(n,n_0,x_0)=\Phi(n,n_0)x_0.\tag{3.2.5}\label{e:3.2.5}
+\end{equation*}
+
+判断列解是否线性无关，只需检验初始时刻的列向量。
+
+\paragraph{引理 3.9（Abel 公式）}
+对任意 $n\ge n_0\ge0$，有
+\begin{equation*}
+ \det\Phi(n)=\biggl(\prod_{i=n_0}^{n-1}\det A(i)\biggr)\det\Phi(n_0).
+ \tag{3.2.6}\label{e:3.2.6}
+\end{equation*}
+
+\emph{证明.} 对 \eqref{e:3.2.4} 两边取行列式，得到标量递推式 $\det\Phi(n+1)=\det A(n)\det\Phi(n)$。迭代便得到 \eqref{e:3.2.6}。\hfill$\square$
+
+\paragraph{推论 3.10}
+若 $A(n)\equiv A$，则
+\begin{equation*}
+ \det\Phi(n)=(\det A)^{n-n_0}\det\Phi(n_0).\tag{3.2.7}\label{e:3.2.7}
+\end{equation*}
+\emph{证明.} 直接应用 \eqref{e:3.2.6}。\hfill$\square$
+
+\paragraph{推论 3.11}
+方程 \eqref{e:3.2.4} 的解 $\Phi(n)$ 对每个 $n\ge n_0$ 都可逆，当且仅当 $\Phi(n_0)$ 可逆。
+
+\emph{证明.} 在 \eqref{e:3.2.6} 中，各因子 $\det A(i)$ 均非零。\hfill$\square$
+
+\paragraph{推论 3.12}
+解 $x_1(n),\ldots,x_k(n)$ 在 $n\ge n_0$ 上线性无关，当且仅当 $\Phi(n_0)$ 可逆。
+
+\emph{证明.} 由推论 3.11 和定义 3.5 后的判据立即得到。\hfill$\square$
+
+\paragraph{定理 3.13}
+系统 \eqref{e:3.2.1} 在 $n\ge n_0$ 上有 $k$ 个线性无关的解。
+
+\emph{证明.} 记 $e_i$ 为第 $i$ 个标准基向量。由定理 3.4，分别求出满足 $x(n_0,n_0,e_i)=e_i$ 的解，再用这些解构成矩阵 $\Phi(n)$。由于 $\Phi(n_0)=I$，推论 3.12 给出所需的线性无关性。\hfill$\square$
+
+\paragraph{线性原理}
+系统 \eqref{e:3.2.1} 的解对加法和数乘封闭。若 $x_1,x_2$ 是解且 $c\in\mathbb R$，则 $x_1+x_2$ 和 $cx_1$ 也是解。
+
+\emph{证明.} 设 $x(n)=x_1(n)+x_2(n)$，则
+\[
+ x(n+1)=A(n)x_1(n)+A(n)x_2(n)=A(n)x(n).
+\]
+数乘同理。因此，任意有限个解的线性组合仍是解。\hfill$\square$
+
+\paragraph{定义 3.14}
+设 $x_1,\ldots,x_k$ 是 $k$ 个线性无关的解。系统 \eqref{e:3.2.1} 的\emph{通解}为
+\begin{equation*}
+ x(n)=\sum_{i=1}^k c_i x_i(n),\qquad c_i\in\mathbb R.\tag{3.2.8}\label{e:3.2.8}
+\end{equation*}
+也可写成
+\begin{equation*}
+ x(n)=\Phi(n)c,\qquad c=(c_1,\ldots,c_k)^\mathsf T.\tag{3.2.9}\label{e:3.2.9}
+\end{equation*}
+系数全零时得到零解。所有解在加法和数乘下构成 $k$ 维向量空间，任一组基本解都是一组基。事实上，对于初值 $x(n_0)=x_0$，取 $c=\Phi(n_0)^{-1}x_0$ 即可。\footnote{原书在定义 3.14 中排除了系数全零的情形。这里将零解纳入通解，以与随后关于解空间的陈述一致。}
+
+下文转向非齐次系统。满足 \eqref{e:3.2.2} 的任一向量序列 $y_p(n)$ 都称为一个\emph{特解}。
+
+\paragraph{定理 3.15}
+系统 \eqref{e:3.2.2} 的任一解都可写成
+\begin{equation*}
+ y(n)=\Phi(n)c+y_p(n),\tag{3.2.10}\label{e:3.2.10}
+\end{equation*}
+其中 $c$ 为常向量，$y_p(n)$ 为任一给定特解。
+
+\emph{证明.} 从 $y$ 的递推式减去 $y_p$ 的递推式，得到
+\[
+ (y-y_p)(n+1)=A(n)(y-y_p)(n).
+\]
+故 $y-y_p$ 是齐次系统的解，由 \eqref{e:3.2.9} 可写成 $\Phi(n)c$。\hfill$\square$
+
+\paragraph{引理 3.16}
+系统 \eqref{e:3.2.2} 有满足 $y_p(n_0)=0$ 的特解
+\[
+ y_p(n)=\sum_{r=n_0}^{n-1}\Phi(n,r+1)g(r).
+\]
+
+\emph{证明.} 分出 $r=n$ 的项，并使用 $\Phi(n+1,r+1)=A(n)\Phi(n,r+1)$，得
+\[
+ y_p(n+1)=\sum_{r=n_0}^{n-1}A(n)\Phi(n,r+1)g(r)+\Phi(n+1,n+1)g(n)
+ =A(n)y_p(n)+g(n).
+\]
+在 $n=n_0$ 时求和为空，因而 $y_p(n_0)=0$。\hfill$\square$
+
+\paragraph{定理 3.17（常数变易公式）}
+初值问题
+\begin{equation*}
+ y(n+1)=A(n)y(n)+g(n),\qquad y(n_0)=y_0,\tag{3.2.11}\label{e:3.2.11}
+\end{equation*}
+有唯一解
+\begin{equation*}
+ y(n,n_0,y_0)=\Phi(n,n_0)y_0+\sum_{r=n_0}^{n-1}\Phi(n,r+1)g(r),\tag{3.2.12}\label{e:3.2.12}
+\end{equation*}
+亦即
+\begin{equation*}
+ y(n,n_0,y_0)=
+ \biggl(\prod_{i=n_0}^{n-1}A(i)\biggr)y_0+
+ \sum_{r=n_0}^{n-1}\biggl(\prod_{i=r+1}^{n-1}A(i)\biggr)g(r).\tag{3.2.13}\label{e:3.2.13}
+\end{equation*}
+
+\emph{证明.} 引理 3.16 给出零初值特解，定理 3.15 和推论 3.8 给出其余的齐次项。\hfill$\square$
+
+\paragraph{推论 3.18}
+若 $A(n)\equiv A$，则 \eqref{e:3.2.11} 的解为
+\begin{equation*}
+ y(n,n_0,y_0)=A^{n-n_0}y_0+\sum_{r=n_0}^{n-1}A^{n-r-1}g(r).
+ \tag{3.2.14}\label{e:3.2.14}
+\end{equation*}
+
+\paragraph{例 3.19}
+求解 $y(n+1)=Ay(n)+g(n)$，其中
+\[
+ A=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad
+ g(n)=\binom n1,\qquad y(0)=\binom10.
+\]
+
+\emph{解.} 用 Putzer 算法可得 $A^n=\bigl(\begin{smallmatrix}2^n&n2^{n-1}\\0&2^n\end{smallmatrix}\bigr)$。代入 \eqref{e:3.2.14}，有
+\begin{align*}
+ y(n)
+ &=\binom{2^n}{0}+\sum_{r=0}^{n-1}
+ \begin{pmatrix}2^{n-r-1}&(n-r-1)2^{n-r-2}\\0&2^{n-r-1}\end{pmatrix}\binom r1\\
+ &=\binom{2^n}{0}+\sum_{r=0}^{n-1}
+ \binom{(n+r-1)2^{n-r-2}}{2^{n-r-1}}
+ =\binom{2^n+n2^{n-1}-n}{2^n-1}.
+\end{align*}
+这里使用了 $\sum_{r=0}^{n-1}a^r=(1-a^n)/(1-a)$ 与对其求导得到的
+$\sum_{r=1}^{n-1}ra^r=a[1-na^{n-1}+(n-1)a^n]/(1-a)^2$（$a\ne1$）。\footnote{原书例 3.19 的加权等比求和及末式有误。此处的结果代回两个分量的递推式，并满足 $y(0)=(1,0)^\mathsf T$。}
+
+现在把 $k$ 阶标量方程改写成 $k$ 维一阶系统。考虑
+\begin{equation*}
+ y(n+k)+p_1(n)y(n+k-1)+\cdots+p_k(n)y(n)=g(n).
+ \tag{3.2.15}\label{e:3.2.15}
+\end{equation*}
+令 $z_i(n)=y(n+i-1)$（$1\le i\le k$），并取列向量 $z(n)=(z_1(n),\ldots,z_k(n))^\mathsf T$。则
+\[
+ z_i(n+1)=z_{i+1}(n)\quad(1\le i<k),\qquad
+ z_k(n+1)=g(n)-\sum_{i=1}^k p_{k+1-i}(n)z_i(n).
+\]
+写成矩阵形式就是
+\begin{equation*}
+ z(n+1)=A(n)z(n)+h(n),\tag{3.2.16}\label{e:3.2.16}
+\end{equation*}
+其中 $h(n)=(0,\ldots,0,g(n))^\mathsf T$，且
+\begin{equation*}
+ A(n)=\begin{pmatrix}
+ 0&1&0&\cdots&0\\
+ 0&0&1&\cdots&0\\
+ \vdots&\vdots&\ddots&\ddots&\vdots\\
+ 0&0&\cdots&0&1\\
+ -p_k(n)&-p_{k-1}(n)&\cdots&-p_2(n)&-p_1(n)
+ \end{pmatrix}.
+ \tag{3.2.17}\label{e:3.2.17}
+\end{equation*}
+$A(n)$ 称为 \eqref{e:3.2.15} 的\emph{伴随矩阵}。当 $g(n)=0$ 时得到齐次系统
+\begin{equation*}
+ z(n+1)=A(n)z(n).\tag{3.2.18}\label{e:3.2.18}
+\end{equation*}
+相应的 $k$ 阶常系数齐次方程
+\begin{equation*}
+ x(n+k)+p_1x(n+k-1)+p_2x(n+k-2)+\cdots+p_kx(n)=0
+ \tag{3.2.19}\label{e:3.2.19}
+\end{equation*}
+等价于
+\begin{equation*}
+ z(n+1)=Az(n),\tag{3.2.20}\label{e:3.2.20}
+\end{equation*}
+此时 \eqref{e:3.2.17} 中的系数 $p_i$ 都是常数。用 $k$ 个标量基本解构造对应的 $k$ 个列解，得到基本矩阵 $\Phi(n)$，其行列式等于这些标量解的 Casoratian 行列式（习题 3.2 第 14 题）。矩阵 $A$ 的特征方程为
+\[
+ \lambda^k+p_1\lambda^{k-1}+p_2\lambda^{k-2}+\cdots+p_{k-1}\lambda+p_k=0
+\]
+（习题 3.2 第 13 题），恰好和式 (2.3.2) 一致。因此，$A$ 的特征值也是标量方程的特征根。
+
+\subsection*{习题 3.2}
+
+\begin{enumerate}
+ \item 设 $\Phi_1(n),\Phi_2(n)$ 是系统 \eqref{e:3.2.1} 的两个基本矩阵。证明对任意 $n_0\ge0$，有
+ $\Phi_1(n)\Phi_1(n_0)^{-1}=\Phi_2(n)\Phi_2(n_0)^{-1}$。
+ \item 设 $\Phi(n,m)$ 是系统 \eqref{e:3.2.1} 的状态转移矩阵。证明
+ \begin{enumerate}[label=(\roman*)]
+  \item $\Phi(n+1,m)=A(n)\Phi(n,m)$。
+  \item $\Phi(n,m+1)=\Phi(n,m)A(m)^{-1}$。
+ \end{enumerate}
+ \item 对系统 \eqref{e:3.2.1} 的状态转移矩阵 $\Phi(n,m)$，证明
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 $A(n)\equiv A$，则 $\Phi(n,m)=A^{n-m}$。
+  \item $\Phi(n,m)=\Phi(n,r)\Phi(r,m)$。
+  \item $\Phi(n,m)^{-1}=\Phi(m,n)$。
+  \item 对 $n\ge m$，有 $\Phi(n,m)=\prod_{i=m}^{n-1}A(i)$。
+ \end{enumerate}
+ \item 设 $\Phi(n)$ 是系统 \eqref{e:3.2.1} 的基本矩阵。证明 $\Phi(n)$ 的每一列都是该系统的解。
+ \item 证明 $\Phi(n)=\prod_{i=n_0}^{n-1}A(i)$ 是系统 \eqref{e:3.2.1} 的基本矩阵。
+ \item 证明若 $\Phi(n)$ 是系统 \eqref{e:3.2.1} 的基本矩阵，且 $C$ 为常可逆矩阵，则 $\Phi(n)C$ 也是基本矩阵。
+ \item 证明若 $\Phi_1(n),\Phi_2(n)$ 都是系统 \eqref{e:3.2.1} 的基本矩阵，则存在常可逆矩阵 $C$ 使 $\Phi_2(n)=\Phi_1(n)C$。
+ \item 求解系统
+ \[
+  \begin{aligned}
+   y_1(n+1)&=y_2(n),\\
+   y_2(n+1)&=y_3(n)+2,\\
+   y_3(n+1)&=y_1(n)+2y_3(n)+n^2.
+  \end{aligned}
+ \]
+ \item 求解系统
+ \[
+  \begin{aligned}
+   y_1(n+1)&=2y_1(n)+3y_2(n)+1,\\
+   y_2(n+1)&=y_1(n)+4y_2(n),\\
+   y_1(0)&=0,\qquad y_2(0)=-1.
+  \end{aligned}
+ \]
+ \item 求解 $y(n+1)=Ay(n)+g(n)$，其中
+ \[
+  A=\begin{pmatrix}2&2&-2\\0&3&1\\0&1&3\end{pmatrix},\qquad
+  g(n)=\begin{pmatrix}1\\n\\n^2\end{pmatrix}.
+ \]
+ \item 证明系统 \eqref{e:3.2.18} 中的 $\det A(n)=(-1)^k p_k(n)$。
+ \item 若 $\Phi(n)$ 是 \eqref{e:3.2.18} 的基本矩阵，证明
+ \[
+  \det\Phi(n)=(-1)^{k(n-n_0)}
+  \biggl(\prod_{i=n_0}^{n-1}p_k(i)\biggr)\det\Phi(n_0).
+ \]
+ \item 用归纳法证明：把 \eqref{e:3.2.17} 的系数 $p_i(n)$ 换成常数 $p_i$ 得到矩阵 $A$，其特征方程为
+ \[
+  \lambda^k+p_1\lambda^{k-1}+p_2\lambda^{k-2}+\cdots+p_{k-1}\lambda+p_k=0.
+ \]
+ \item 设 $W(n)$ 是 \eqref{e:3.2.15} 在 $g(n)=0$ 时一组基本解的 Casoratian 行列式。证明存在 \eqref{e:3.2.18} 的基本矩阵 $\Phi(n)$ 使 $W(n)=\det\Phi(n)$。
+ \item[\textnormal{15.}] \textit{对第 15 至 19 题，用差分系统的方法求解。}\par
+ $x(n+2)+8x(n+1)+12x(n)=0$。
+ \setcounter{enumi}{15}
+ \item $x(n+2)-16x(n)=0$。
+ \item $y(n+2)-5y(n+1)+4y(n)=4^n$。
+ \item $\Delta^2y(n)=16$。
+ \item $\Delta^2x(n)+\Delta x(n)-x(n)=0$。
+\end{enumerate}
+% ===== END chapters/03-basic-theory.tex =====
+
+% ===== BEGIN chapters/03-jordan.tex =====
+\section{Jordan 标准形：再论自治（时不变）系统}
+
+矩阵的 Jordan 标准形在自治系统的理论和计算中都很重要。本节介绍 Jordan 标准形，并由此导出计算基本矩阵的方法。
+
+\subsection{可对角化矩阵}
+
+如果存在可逆矩阵 $P$ 使 $P^{-1}AP=B$，就说两个 $k\times k$ 矩阵 $A,B$ \emph{相似}。相似矩阵有相同的特征值（习题 3.3 第 14 题）。如果 $A$ 相似于对角矩阵 $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，就说 $A$ \emph{可对角化}。$D$ 的对角元素正是 $A$ 的特征值。只有一部分矩阵可对角化，但对这部分矩阵，求幂尤为直接。由 $P^{-1}AP=D$ 得 $A=PDP^{-1}$，从而
+\begin{equation*}
+ A^n=PD^nP^{-1}=P\operatorname{diag}(\lambda_1^n,\ldots,\lambda_k^n)P^{-1}.
+ \tag{3.3.1}\label{e:3.3.1}
+\end{equation*}
+对于系统
+\begin{equation*}
+ x(n+1)=Ax(n),
+ \tag{3.3.2}\label{e:3.3.2}
+\end{equation*}
+也可以选取一个较简单的基本矩阵
+\begin{equation*}
+ \Phi(n)=A^nP=P\operatorname{diag}(\lambda_1^n,\ldots,\lambda_k^n).
+ \tag{3.3.3}\label{e:3.3.3}
+\end{equation*}
+由于 $\Phi(0)=P$，有
+\begin{equation*}
+ A^n=\Phi(n)\Phi(0)^{-1}.
+ \tag{3.3.4}\label{e:3.3.4}
+\end{equation*}
+
+为求出 $P$，把它写成列向量组成的矩阵 $[\xi_1,\ldots,\xi_k]$。由 $AP=PD$ 逐列比较，得到 $A\xi_i=\lambda_i\xi_i$（习题 3.3 第 15 题）。$P$ 可逆，故这些特征向量线性无关。反过来，若能选出 $k$ 个线性无关的特征向量，以它们为列构成 $P$，也就有 $AP=PD$。
+
+\paragraph{定理 3.20}
+$k\times k$ 矩阵可对角化，当且仅当它有 $k$ 个线性无关的特征向量。
+
+因此，找到 $k$ 个线性无关的特征向量后，便可写出
+\begin{equation*}
+ \Phi(n)=[\lambda_1^n\xi_1,\ldots,\lambda_k^n\xi_k].
+ \tag{3.3.5}\label{e:3.3.5}
+\end{equation*}
+每一列都是 \eqref{e:3.3.2} 的一个解。它们的线性组合给出通解
+\begin{equation*}
+ x(n)=c_1\lambda_1^n\xi_1+\cdots+c_k\lambda_k^n\xi_k.
+ \tag{3.3.6}\label{e:3.3.6}
+\end{equation*}
+
+\paragraph{例 3.21}
+求系统 $x(n+1)=Ax(n)$ 的通解，其中 $A=\bigl(\begin{smallmatrix}2&2&1\\1&3&1\\1&2&2\end{smallmatrix}\bigr)$。
+
+\emph{解.} 展开 $\det(A-\lambda I)=0$，得到 $(\lambda-1)^2(\lambda-5)=0$。取 $\lambda_1=5$、$\lambda_2=\lambda_3=1$。解 $(A-5I)\xi=0$，可取 $\xi_1=(1,1,1)^\mathsf T$。当 $\lambda=1$ 时，$A-I$ 的三行均为 $(1,2,1)$，因而只需解 $x_1+2x_2+x_3=0$。依次取 $(x_1,x_2)=(1,0),(0,1)$，得到 $\xi_2=(1,0,-1)^\mathsf T$ 和 $\xi_3=(0,1,-2)^\mathsf T$。这两个向量也可以换成该特征空间的其他基。由 \eqref{e:3.3.6} 得
+\begin{equation*}
+ x(n)=c_1 5^n\xi_1+c_2\xi_2+c_3\xi_3
+ =\begin{pmatrix}c_1 5^n+c_2\\c_1 5^n+c_3\\c_1 5^n-c_2-2c_3\end{pmatrix}.
+ \tag{3.3.7}\label{e:3.3.7}
+\end{equation*}
+若给定 $x(0)=(0,1,0)^\mathsf T$，代入 $n=0$ 得 $c_1+c_2=0$、$c_1+c_3=1$、$c_1-c_2-2c_3=0$。解得 $(c_1,c_2,c_3)=(1/2,-1/2,1/2)$。故
+\[
+ x(n)=\frac12\begin{pmatrix}5^n-1\\5^n+1\\5^n-1\end{pmatrix}.
+\]
+也可直接使用 $x(n)=\Phi(n)\Phi(0)^{-1}x(0)$，其中
+\[
+ \Phi(n)=\begin{pmatrix}5^n&1&0\\5^n&0&1\\5^n&-1&-2\end{pmatrix},
+ \qquad \Phi(0)^{-1}=\frac14\begin{pmatrix}1&2&1\\3&-2&-1\\-1&2&-1\end{pmatrix}.
+\]
+后一矩阵乘 $x(0)$ 即为上述常数向量。
+
+若实矩阵 $A$ 有非实特征值 $\lambda=\alpha+\mathrm i\beta$，则 $\overline\lambda$ 也是特征值，且与 $\lambda$ 的特征向量 $\xi$ 对应，$\overline\xi$ 是 $\overline\lambda$ 的特征向量。设 $\xi=\xi_1+\mathrm i\xi_2$，其中 $\xi_1,\xi_2$ 为实向量。取 $r=\sqrt{\alpha^2+\beta^2}$ 和 $\theta=\arg\lambda$，则复解可写为
+\[
+ \lambda^n\xi
+ =r^n[\cos(n\theta)+\mathrm i\sin(n\theta)](\xi_1+\mathrm i\xi_2)
+ =u(n)+\mathrm i v(n),
+\]
+其中
+\[
+ \begin{aligned}
+ u(n)&=r^n[\cos(n\theta)\xi_1-\sin(n\theta)\xi_2],\\
+ v(n)&=r^n[\sin(n\theta)\xi_1+\cos(n\theta)\xi_2].
+ \end{aligned}
+\]
+由于 $A$ 为实矩阵，分别取递推式的实部和虚部可知 $u,v$ 都是解。$\xi_1,\xi_2$ 线性无关，否则 $\xi$ 为实向量的复数倍，$A$ 便会将该实向量乘上一个非实特征值。因此 $u,v$ 也是线性无关的（习题 3.3 第 7 题），可用来替代这一对共轭复解。
+
+\paragraph{例 3.22}
+求系统 $x(n+1)=Ax(n)$ 的通解，其中 $A=\bigl(\begin{smallmatrix}1&-5\\1&-1\end{smallmatrix}\bigr)$。
+
+\emph{解.} 特征值为 $2\mathrm i$ 和 $-2\mathrm i$。相应的特征向量可取 $\xi=(1+2\mathrm i,1)^\mathsf T$ 和 $\overline\xi$。\footnote{原书所列向量的分量与特征值不匹配。由第二行直接得到 $\xi_1=(1+2\mathrm i)\xi_2$，代回第一行即可验证。}
+令 $C_n=\cos(n\pi/2)$，$S_n=\sin(n\pi/2)$。将 $(2\mathrm i)^n\xi$ 分解为实部和虚部，得到
+\[
+ u(n)=2^n\binom{C_n-2S_n}{C_n},\qquad
+ v(n)=2^n\binom{2C_n+S_n}{S_n}.
+\]
+因而通解为
+\[
+ x(n)=2^n\binom{(c_1+2c_2)C_n+(c_2-2c_1)S_n}{c_1 C_n+c_2 S_n}.
+\]
+
+$k\times k$ 矩阵有 $k$ 个互异特征值时，在包含其特征值的域上可对角化（习题 3.3 第 20 题）。即使有重根，只要矩阵正规，也可在复数域上对角化（见文献 [111]）。正规矩阵满足 $A^*A=AA^*$，实矩阵的 $A^*$ 就是 $A^\mathsf T$。实对称矩阵、实反对称矩阵和酉矩阵均为正规矩阵。
+
+\subsection{Jordan 标准形}
+
+当有重特征值且线性无关的特征向量不足 $k$ 个时，$A$ 不可对角化。例如，
+\[
+ \begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad
+ \begin{pmatrix}2&0&0\\0&2&1\\0&0&2\end{pmatrix},\qquad
+ \begin{pmatrix}2&0&0&0\\0&3&0&0\\0&0&4&1\\0&0&0&4\end{pmatrix}
+\]
+都不可对角化。这时可设 $P^{-1}AP=J$，其中
+\begin{equation*}
+ J=\operatorname{diag}(J_1,J_2,\ldots,J_r),\qquad 1\le r\le k,
+ \tag{3.3.8}\label{e:3.3.8}
+\end{equation*}
+且每个 $J_i$ 都是形如
+\begin{equation*}
+ J_i=\begin{pmatrix}
+ \lambda_i&1&0&\cdots&0\\
+ 0&\lambda_i&1&\ddots&\vdots\\
+ \vdots&\ddots&\ddots&\ddots&0\\
+ \vdots&&\ddots&\lambda_i&1\\
+ 0&\cdots&\cdots&0&\lambda_i
+ \end{pmatrix}
+ \tag{3.3.9}\label{e:3.3.9}
+\end{equation*}
+的 \emph{Jordan 块}。一阶块只有一个元素 $\lambda_i$。
+
+\paragraph{定理 3.23（Jordan 标准形）}
+在复数域上，任一 $k\times k$ 矩阵 $A$ 都相似于式 \eqref{e:3.3.8} 中的 Jordan 矩阵，其中 $J_i$ 为 \eqref{e:3.3.9} 形式的 $s_i\times s_i$ 矩阵，且 $\sum_{i=1}^r s_i=k$。
+
+对应于同一个特征值 $\lambda$ 的 Jordan 块的个数称为该特征值的\emph{几何重数}，也就是相应特征空间的维数。$\lambda$ 在特征多项式中作为根的重数称为\emph{代数重数}。代数重数为 $1$ 的特征值称为\emph{单特征值}。若几何重数等于代数重数，即相应 Jordan 块都是一阶的，则称其为\emph{半单特征值}。例如，令 $J_s(\lambda)$ 表示特征值为 $\lambda$ 的 $s$ 阶 Jordan 块，$\operatorname{diag}(3,2,2,J_2(5))$ 有单特征值 $3$、重数为 $2$ 的半单特征值 $2$，而重数为 $2$ 的特征值 $5$ 的几何重数为 $1$。
+
+若 $3\times3$ 矩阵只有特征值 $5$，考虑块的排列顺序，有下列四种写法。表中的 $e_j$ 为第 $j$ 个标准基向量；(b) 与 (c) 只相差块的排列。
+\[
+ \begin{array}{c|c|c|c}
+ &J&\text{各块尺寸}&\lambda=5\text{ 的特征空间的一组基}\\ \hline
+ \text{(a)}&\operatorname{diag}(5,5,5)&1,1,1&e_1,e_2,e_3\\
+ \text{(b)}&\operatorname{diag}(J_2(5),5)&2,1&e_1,e_3\\
+ \text{(c)}&\operatorname{diag}(5,J_2(5))&1,2&e_1,e_2\\
+ \text{(d)}&J_3(5)&3&e_1
+ \end{array}
+\]
+对应的几何重数分别为 $3,2,2,1$。在单个 Jordan 块的坐标内，特征空间由 $e_1$ 张成。因此 $J$ 的全部特征空间合起来的一组基由各块的首坐标向量组成，即
+\[
+ e_1,e_{s_1+1},e_{s_1+s_2+1},\ldots,e_{s_1+\cdots+s_{r-1}+1}.
+\]
+
+由 $P^{-1}AP=J$ 得
+\begin{equation*}
+ AP=PJ.
+ \tag{3.3.10}\label{e:3.3.10}
+\end{equation*}
+设 $P=[\xi_1,\ldots,\xi_k]$，比较式 \eqref{e:3.3.10} 的前 $s_1$ 列，得到
+\begin{equation*}
+ A\xi_1=\lambda_1\xi_1,\qquad
+ A\xi_i=\lambda_1\xi_i+\xi_{i-1}\quad(2\le i\le s_1).
+ \tag{3.3.11}\label{e:3.3.11}
+\end{equation*}
+$\xi_1,\ldots,\xi_{s_1}$ 组成一条 \emph{Jordan 链}。其中 $\xi_1$ 是普通特征向量，其余称为\emph{广义特征向量}，满足
+\begin{equation*}
+ (A-\lambda_1 I)\xi_i=\xi_{i-1},\qquad i=2,\ldots,s_1.
+ \tag{3.3.12}\label{e:3.3.12}
+\end{equation*}
+对第 $m$ 块，用 $\xi_{m,i}$ 表示链中第 $i$ 个向量，同理有
+\begin{equation*}
+ (A-\lambda_m I)\xi_{m,i}=\xi_{m,i-1},\qquad i=2,\ldots,s_m.
+ \tag{3.3.13}\label{e:3.3.13}
+\end{equation*}
+构造链时，必须选取能向后续接到所需长度的首向量。例 3.25 说明任取一个特征向量未必能接出广义特征向量。
+
+由 $A=PJP^{-1}$，有 $A^n=PJ^nP^{-1}$，其中 $J^n=\operatorname{diag}(J_1^n,\ldots,J_r^n)$。写 $J_i=\lambda_i I+N_i$，则 $N_i$ 在第一条超对角线上为 $1$，其余元素为 $0$，且 $N_i^{s_i}=0$。由于两项可交换，二项式公式给出
+\begin{equation*}
+ J_i^n=(\lambda_i I+N_i)^n
+ =\sum_{q=0}^{\min(n,s_i-1)}\binom nq\lambda_i^{\,n-q}N_i^q.
+ \tag{3.3.14}\label{e:3.3.14}
+\end{equation*}
+其中 $N_i^0=I$。第 $q$ 条超对角线（$q=0$ 为主对角线）上的各项均为 $\binom nq\lambda_i^{n-q}$，在 $q>n$ 时为 $0$。这个写法也适用于 $\lambda_i=0$，此时指数为零的项取 $1$。
+
+系统 \eqref{e:3.3.2} 的通解为
+\begin{equation*}
+ x(n)=A^n c=PJ^n\widehat c,\qquad \widehat c=P^{-1}c.
+ \tag{3.3.15}\label{e:3.3.15}
+\end{equation*}
+若 $A$ 可逆，取 $\Phi(n)=PJ^n$ 即为基本矩阵。对 $n\ge n_0$，初值的前向传播由 $\Phi(n,n_0)=PJ^{n-n_0}P^{-1}$ 给出，故 $x(n,n_0,x_0)=PJ^{n-n_0}P^{-1}x_0$。此式对奇异 $A$ 也成立。
+
+\paragraph{推论 3.24}
+设 $A$ 是 $k\times k$ 矩阵。当且仅当它的所有特征值都满足 $|\lambda|<1$ 时，$A^n\to0$（证明见习题 3.3 第 21 题）。由 $x(n)=A^nx(0)$ 可知，此时系统 \eqref{e:3.3.2} 的一切解都趋于零向量。
+
+\paragraph{例 3.25}
+求 $x(n+1)=Ax(n)$ 的通解，其中 $A=\bigl(\begin{smallmatrix}4&1&2\\0&2&-4\\0&1&6\end{smallmatrix}\bigr)$。
+
+\emph{解.} 沿用例 3.3，特征值 $4$ 的代数重数为 $3$。解 $(A-4I)d=0$ 得 $d_2+2d_3=0$。可取 $\xi_1=(0,-2,1)^\mathsf T$、$\xi_2=(1,-2,1)^\mathsf T$。因为 $A-4I$ 的像由 $\xi_2$ 张成，方程 $(A-4I)\xi_3=\xi_1$ 无解，而方程 $(A-4I)\xi_3=\xi_2$ 只要求 $a_2+2a_3=1$。取 $\xi_3=(0,-1,1)^\mathsf T$，则
+\[
+ P=\begin{pmatrix}0&1&0\\-2&-2&-1\\1&1&1\end{pmatrix},\qquad
+ J=\begin{pmatrix}4&0&0\\0&4&1\\0&0&4\end{pmatrix}.
+\]
+令 $a=4^n$、$b=n4^{n-1}$。由 \eqref{e:3.3.14}，$J^n=\bigl(\begin{smallmatrix}a&0&0\\0&a&b\\0&0&a\end{smallmatrix}\bigr)$。因此
+\[
+ x(n)=PJ^n\widehat c
+ =\begin{pmatrix}0&a&b\\-2a&-2a&-2b-a\\a&a&b+a\end{pmatrix}
+ \begin{pmatrix}\widehat c_1\\\widehat c_2\\\widehat c_3\end{pmatrix}.
+\]
+第三行首项由 $4^n\xi_1$ 得到，为 $+4^n$。原书印作 $-4^n$。
+
+\paragraph{例 3.26}
+求解 $x(n+1)=Ax(n)$，其中
+\[
+ A=\begin{pmatrix}3/2&1/2&1/2\\1/2&5/2&-1/2\\0&1&2\end{pmatrix},
+ \qquad x(0)=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+
+\emph{解.} 特征值 $2$ 的代数重数为 $3$，几何重数为 $1$。取 $\xi_1=(1,0,1)^\mathsf T$。由 $(A-2I)\xi_2=\xi_1$ 与 $(A-2I)\xi_3=\xi_2$，可取 $\xi_2=(1,1,2)^\mathsf T$、$\xi_3=(1,2,1)^\mathsf T$。相应矩阵为
+\[
+ P=\begin{pmatrix}1&1&1\\0&1&2\\1&2&1\end{pmatrix},\qquad
+ J^n=\begin{pmatrix}
+ 2^n&n2^{n-1}&\binom n2 2^{n-2}\\
+ 0&2^n&n2^{n-1}\\
+ 0&0&2^n
+ \end{pmatrix}.
+\]
+解 $P\widehat c=x(0)$ 得 $\widehat c=(1/2,0,1/2)^\mathsf T$。代入 $x(n)=PJ^n\widehat c$ 得
+\[
+ x(n)=2^{n-4}\begin{pmatrix}n^2+3n+16\\4n+16\\n^2+7n+16\end{pmatrix}.
+\]
+
+\subsection{分块对角矩阵}
+
+若 $\lambda$ 的代数重数为 $m$，其广义特征空间由方程
+\begin{equation*}
+ (A-\lambda I)^m\xi=0
+ \tag{3.3.16}\label{e:3.3.16}
+\end{equation*}
+给出。先求 $\ker(A-\lambda I)$，再考察 $\ker(A-\lambda I)^2$ 等逐级扩大的核。若要构造 Jordan 链，还需满足 \eqref{e:3.3.12} 的逐级关系。由 $A=PJP^{-1}$ 可知 $A$ 和 $J$ 的特征值相同，且 $A$ 的（广义）特征向量 $\xi$ 对应于 $J$ 的（广义）特征向量 $P^{-1}\xi$。下面说明分块对角结构何以简化计算。
+
+\paragraph{引理 3.27}
+设 $C=\operatorname{diag}(A,B)$，其中 $A$ 为 $r$ 阶矩阵、$B$ 为 $s$ 阶矩阵，且 $r+s=k$。
+\begin{enumerate}[label=(\roman*)]
+ \item 若 $\lambda$ 是 $A$ 的特征值，则它也是 $C$ 的特征值。$A$ 的对应（广义）特征向量 $v$ 给出 $C$ 的向量 $(v,0)^\mathsf T$。若 $\lambda$ 不是 $B$ 的特征值，则 $C$ 的所有对应（广义）特征向量均为此形。
+ \item 若 $\lambda$ 是 $B$ 的特征值，则它也是 $C$ 的特征值。$B$ 的对应（广义）特征向量 $w$ 给出 $C$ 的向量 $(0,w)^\mathsf T$。若 $\lambda$ 不是 $A$ 的特征值，则 $C$ 的所有对应（广义）特征向量均为此形。
+\end{enumerate}
+
+\emph{证明.} 若 $Av=\lambda v$，则 $C\binom v0=\lambda\binom v0$。对任意整数 $j\ge1$，有
+\[
+ (C-\lambda I)^j\binom vw
+ =\binom{(A-\lambda I_r)^jv}{(B-\lambda I_s)^j w}.
+\]
+故两块对应的核可分别计算。若 $B-\lambda I_s$ 可逆，第二个方程只能给出 $w=0$；第二条同理。若 $\lambda$ 同时属于两块，两块的广义特征空间都要计入。\hfill$\square$\footnote{原书证明中直接断言另一块仅有零解，此处写明其所需条件。}
+
+\subsection*{第 3.3 节习题}
+\addcontentsline{toc}{subsection}{第 3.3 节习题}
+
+第 1 至 6 题应用 \eqref{e:3.3.6} 求解 $x(n+1)=Ax(n)$。若给定初值，求满足该初值的解。
+\begin{enumerate}
+ \item $A=\begin{pmatrix}2&-1\\0&4\end{pmatrix}$，$x(0)=\binom12$。
+ \item $A=\begin{pmatrix}1&0\\1&2\end{pmatrix}$。
+ \item $A=\begin{pmatrix}2&3&0\\4&3&0\\0&0&6\end{pmatrix}$，$x(0)=(0,1,0)^\mathsf T$。
+ \item $A=\begin{pmatrix}2&-1&0\\0&4&0\\2&5&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&0&1\\1&2&3\\0&0&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&1&0\\-1&1&0\\1&0&1\end{pmatrix}$，$x(0)=(1,0,1)^\mathsf T$。
+ \item 设 $A$ 为实矩阵，$x(n)=\lambda^n\xi=u(n)+\mathrm i v(n)$ 是由非实特征值 $\lambda$ 及其特征向量 $\xi$ 构成的解。证明 $u,v$ 是 \eqref{e:3.3.2} 的两个线性无关的实解。\footnote{原题把结论用于任意复解，但实解乘以复常数即可成为反例。这里恢复正文构造共轭复解时的条件。}
+ \item 利用第 7 题求基本矩阵，其中
+ \[
+  A=\begin{pmatrix}1&1&0&1\\-1&1&0&1\\0&0&2&1\\0&0&-1&2\end{pmatrix}.
+ \]
+ \item 利用第 7 题求基本矩阵，其中 $A=\begin{pmatrix}1&1&0\\-1&1&0\\1&0&1\end{pmatrix}$。
+ \item 对以下矩阵求特征值，并找出相应的特征向量和广义特征向量。
+ \begin{enumerate}[label=(\alph*)]
+  \item $A=\begin{pmatrix}3&1\\0&3\end{pmatrix}$。
+  \item $A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$。
+  \item $A=\begin{pmatrix}4&2&3\\-1/2&2&0\\0&0&3\end{pmatrix}$。
+  \item $A=\begin{pmatrix}2&0&0&0\\0&2&1&0\\0&0&2&1\\0&0&0&2\end{pmatrix}$。
+ \end{enumerate}
+ \item 利用 Jordan 标准形求第 10 题各矩阵的 $A^n$。
+ \item 利用 Jordan 标准形求解 $x(n+1)=Ax(n)$，其中 $A=\begin{pmatrix}3&2&1\\-1&3&2\\1&-3&-2\end{pmatrix}$。
+ \item 利用 Jordan 标准形求解 $x(n+1)=Ax(n)$，其中 $A=\begin{pmatrix}3&2&3\\-1/2&1&0\\0&0&2\end{pmatrix}$。
+ \item 设 $A$ 与 $B$ 相似，$P^{-1}AP=B$。证明：
+ \begin{enumerate}[label=(\roman*)]
+  \item $A$ 与 $B$ 有相同的特征值。
+  \item 若 $\xi$ 是 $B$ 的特征向量，则 $P\xi$ 是 $A$ 的特征向量。
+ \end{enumerate}
+ \item 设 $P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，其中 $P=[\xi_1,\ldots,\xi_k]$ 可逆。证明 $\xi_j$ 是 $A$ 对应于 $\lambda_j$ 的特征向量。
+ \item 设 $4\times4$ 矩阵 $A$ 的特征值 $3$ 的代数重数为 $4$。写出它所有可能的 Jordan 标准形（块排列不同者可视为同一形）。
+ \item 证明 $(PJP^{-1})^n=PJ^nP^{-1}$。
+ \item 若 $\lambda$ 是 $A$ 的特征值，$\xi$ 是相应的特征向量，证明 $\lambda^n\xi$ 是 \eqref{e:3.3.2} 的解。
+ \item 设 $A=\lambda I+N$ 为 Jordan 块，其中 $N$ 只在第一条超对角线上取值 $1$。证明对任意 $\alpha>0$，$A$ 与 $B=\lambda I+\alpha N$ 相似。
+ \item 用数学归纳法证明：若 $k\times k$ 矩阵 $A$ 有 $k$ 个互异特征值，则
+ \begin{enumerate}[label=(\roman*)]
+  \item $A$ 有 $k$ 个线性无关的特征向量。
+  \item $A$ 可对角化。
+ \end{enumerate}
+ \item 证明推论 3.24。
+ \item 考虑式 \eqref{e:3.2.17} 中系数为常数的伴随矩阵 $A$。假设其特征值为互异实数 $\lambda_1,\ldots,\lambda_k$。令 $V_{ij}=\lambda_j^{i-1}$，即 $V$ 为 Vandermonde 矩阵。证明 $V^{-1}AV$ 为对角矩阵。
+ \item 考虑同一个伴随矩阵 $A$，设互异特征值 $\lambda_1,\ldots,\lambda_r$ 的代数重数分别为 $m_1,\ldots,m_r$，且 $\sum_i m_i=k$。令 $v(t)=(1,t,\ldots,t^{k-1})^\mathsf T$，以 $v^{(j)}(\lambda_i)/j!$（$0\le j<m_i$）依各特征值分组作为 $V$ 的列。证明 $V^{-1}AV$ 为 \eqref{e:3.3.8} 所示的 Jordan 标准形。\footnote{这里明确使用按阶乘归一化的广义 Vandermonde 列，使每条 Jordan 链上的超对角元素为 $1$；原书误将伴随矩阵的出处指向式 (3.3.16)。}
+\end{enumerate}
+% ===== END chapters/03-jordan.tex =====
+
+% ===== BEGIN chapters/03-periodic.tex =====
+\section{线性周期系统}
+
+考虑线性差分系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),
+ \tag{3.4.1}\label{e:3.4.1}
+\end{equation*}
+其中 $A(n)$ 可逆，且对所有 $n\in\mathbb Z$，有 $A(n+N)=A(n)$，这里 $N$ 为正整数。本节把周期系统化为一个相关的自治系统。这相当于微分方程 Floquet 理论的离散版本。先证明一个矩阵开方的结果。
+
+\paragraph{引理 3.28}
+设 $B$ 为 $k\times k$ 可逆矩阵，$m$ 为正整数。存在 $k\times k$ 复矩阵 $C$ 使 $C^m=B$。
+
+\emph{证明.} 设 $P^{-1}BP=J=\operatorname{diag}(J_1,\ldots,J_r)$ 为 $B$ 的 Jordan 标准形。第 $i$ 块可写成 $J_i=\lambda_i(I_i+N_i/\lambda_i)$，其中 $\lambda_i\ne0$，$I_i$ 为 $s_i$ 阶单位矩阵，$N_i$ 在第一条超对角线上为 $1$，其余元素为 $0$。特别地，
+\begin{equation*}
+ N_i^{s_i}=0.
+ \tag{3.4.2}\label{e:3.4.2}
+\end{equation*}
+设想取 $H_i=\exp(\log J_i/m)$。选定 $\log\lambda_i$ 的一个值。将 $\log(I_i+N_i/\lambda_i)$ 按幂展开，由 \eqref{e:3.4.2} 得有限和，因而可定义
+\begin{equation*}
+ H_i=\exp\left\{\frac1m\left[
+ (\log\lambda_i)I_i+\sum_{j=1}^{s_i-1}\frac{(-1)^{j+1}}j
+ \left(\frac{N_i}{\lambda_i}\right)^j\right]\right\}.
+ \tag{3.4.3}\label{e:3.4.3}
+\end{equation*}
+由于 $\exp(\log(1+t))=1+t$ 作为形式幂级数恒等，而代入幂零矩阵后只留下有限项，所以 $H_i^m=\lambda_i(I_i+N_i/\lambda_i)=J_i$。令 $H=\operatorname{diag}(H_1,\ldots,H_r)$、$C=PHP^{-1}$，则 $C^m=PH^mP^{-1}=PJP^{-1}=B$。\hfill$\square$
+
+\paragraph{引理 3.29}
+对系统 \eqref{e:3.4.1}，有下列结论。
+\begin{enumerate}[label=(\roman*)]
+ \item 若 $\Phi(n)$ 是基本矩阵，则 $\Phi(n+N)$ 也是基本矩阵。
+ \item 存在常可逆矩阵 $C$ 使 $\Phi(n+N)=\Phi(n)C$。
+ \item 状态转移矩阵满足 $\Phi(n+N,N)=\Phi(n,0)$。
+\end{enumerate}
+
+\emph{证明.} （i）由周期性，
+\[
+ \Phi(n+N+1)=A(n+N)\Phi(n+N)=A(n)\Phi(n+N).
+\]
+（ii）$\Phi(n+N)\Phi(n_0+N)^{-1}$ 与 $\Phi(n)\Phi(n_0)^{-1}$ 都在 $n=n_0$ 取值 $I$。由定理 3.7 的唯一性，它们相等，故
+\[
+ \Phi(n+N)=\Phi(n)\Phi(n_0)^{-1}\Phi(n_0+N)=\Phi(n)C.
+\]
+（iii）见习题 3.4 第 1 题。\hfill$\square$
+
+\paragraph{定理 3.30}
+对系统 \eqref{e:3.4.1} 的每个基本矩阵 $\Phi(n)$，存在常可逆复矩阵 $B$ 及可逆的 $N$ 周期矩阵 $P(n)$，使
+\begin{equation*}
+ \Phi(n)=P(n)B^n.
+ \tag{3.4.4}\label{e:3.4.4}
+\end{equation*}
+
+\emph{证明.} 按引理 3.28，取 $B$ 使 $B^N=C$，其中 $C$ 是引理 3.29（ii）的矩阵。因 $C$ 可逆，$B$ 也可逆。令 $P(n)=\Phi(n)B^{-n}$，则
+\[
+ P(n+N)=\Phi(n)CB^{-N}B^{-n}=\Phi(n)B^{-n}=P(n).
+\]
+$P(n)$ 为可逆矩阵的乘积。由定义即得 \eqref{e:3.4.4}。\hfill$\square$
+
+如果 $z(n)$ 是自治系统
+\begin{equation*}
+ z(n+1)=Bz(n)
+ \tag{3.4.5}\label{e:3.4.5}
+\end{equation*}
+的解，那么 $z(n)=B^nc$，对应的周期系统解为
+\begin{equation*}
+ x(n)=P(n)z(n).
+ \tag{3.4.6}\label{e:3.4.6}
+\end{equation*}
+反过来也可用 $P(n)^{-1}$ 把周期系统的解化为自治系统的解，故可借助自治系统研究其定性行为。
+
+矩阵 $C=B^N$ 称为系统的\emph{单周期矩阵}。沿用本书在离散情形下的名称，将所选 $B$ 的特征值 $\lambda$ 称为 \emph{Floquet 指数}，并将 $C$ 的特征值 $\lambda^N$ 称为 \emph{Floquet 乘子}。对乘子 $\mu$，存在非零解满足 $x(n+N)=\mu x(n)$（习题 3.4 第 9 题）。乘子不依赖于基本矩阵的选取。若将所有可能的 $B$ 都纳入，指数的集合是各乘子的全部 $N$ 次方根；固定一种开方时，$B$ 只选取其中一部分。\footnote{原书未区分固定开方与遍历开方所给出的指数，以下按有无指定 $B$ 区分这两种陈述。}
+
+\paragraph{引理 3.31}
+若 $\Phi(n)$ 和 $\Psi(n)$ 是 \eqref{e:3.4.1} 的两个基本矩阵，且
+\[
+ \Phi(n+N)=\Phi(n)C,\qquad \Psi(n+N)=\Psi(n)E,
+\]
+则 $C,E$ 相似，因而特征值相同。证明见习题 3.4 第 2 题。
+
+\paragraph{引理 3.32}
+对 $\lambda\ne0$，系统 \eqref{e:3.4.1} 存在形如 $x(n)=\lambda^n q(n)$ 的非零解，其中 $q(n+N)=q(n)$，当且仅当 $\lambda^N$ 是 Floquet 乘子。此时 $\lambda$ 可以选为某一种 Floquet 分解的指数。
+
+\emph{证明.} 若 $Bv=\lambda v$ 且 $v\ne0$，则 $B^nv=\lambda^n v$（习题 3.4 第 4 题）。所以 $\Phi(n)v=\lambda^n P(n)v$ 是所求的解。若只知 $\lambda^N$ 是 $C$ 的特征值，可在引理 3.28 中给相应的某个 Jordan 块选取以 $\lambda$ 为根的对数分支，构造出具有特征值 $\lambda$ 的 $B$。
+
+反过来，若存在这样的解，在任一个固定分解中可写为
+\begin{equation*}
+ \lambda^n q(n)=P(n)B^n v
+ \tag{3.4.7}\label{e:3.4.7}
+\end{equation*}
+（$v\ne0$）。把 $n$ 换成 $n+N$，由周期性得
+\begin{equation*}
+ \lambda^{n+N}q(n)=P(n)B^{n+N}v.
+ \tag{3.4.8}\label{e:3.4.8}
+\end{equation*}
+另一方面，由 \eqref{e:3.4.7}，
+\begin{equation*}
+ \lambda^{n+N}q(n)=\lambda^N P(n)B^n v.
+ \tag{3.4.9}\label{e:3.4.9}
+\end{equation*}
+比较两式并消去可逆矩阵 $P(n)B^n$，得到 $(B^N-\lambda^N I)v=0$，故 $\lambda^N$ 是乘子。\hfill$\square$
+
+\paragraph{推论 3.33}
+系统 \eqref{e:3.4.1} 有非零的 $N$ 周期解，当且仅当乘子 $1$ 存在。乘子 $-1$ 存在，当且仅当有非零解满足 $x(n+N)=-x(n)$，这样的解必为 $2N$ 周期。一般地，存在非零的 $2N$ 周期解等价于存在乘子 $1$ 或 $-1$。证明见习题 3.4 第 3 题。\footnote{原书第二条将反周期条件简写为 $2N$ 周期。仅有 $x(n+2N)=x(n)$ 时，不能排除乘子 $1$。}
+
+由引理 3.29（ii），$C=\Phi(n)^{-1}\Phi(n+N)$。在 $n=0$ 处取值，得到
+\begin{equation*}
+ C=\Phi(0)^{-1}\Phi(N).
+ \tag{3.4.10}\label{e:3.4.10}
+\end{equation*}
+若选取归一化的基本矩阵 $\Phi(0)=I$，则
+\begin{equation*}
+ C=A(N-1)A(N-2)\cdots A(0).
+ \tag{3.4.11}\label{e:3.4.11}
+\end{equation*}
+
+\paragraph{例 3.34}
+设 $A(n)=\bigl(\begin{smallmatrix}0&(-1)^n\\(-1)^n&0\end{smallmatrix}\bigr)$，显然 $A(n+2)=A(n)$。由 \eqref{e:3.4.11}，
+\[
+ B^2=C=A(1)A(0)=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}.
+\]
+两个 Floquet 乘子都为 $-1$。由推论 3.33，系统有非零的 $4$ 周期解。每个 $A(n)$ 的特征值都为 $\pm1$，其谱半径为 $1$。下一例说明，仅看各时刻的谱半径不能确定乘子。
+
+\paragraph{例 3.35}
+考虑二周期系统，其系数矩阵为
+\[
+ A(n)=\begin{pmatrix}
+ 0&(2+(-1)^n)/2\\(2-(-1)^n)/2&0
+ \end{pmatrix}.
+\]
+每个 $A(n)$ 的特征值均为 $\pm\sqrt3/2$，故 $\rho(A(n))=\sqrt3/2<1$。但
+\[
+ B^2=C=A(1)A(0)=\begin{pmatrix}1/4&0\\0&9/4\end{pmatrix}.
+\]
+故 Floquet 乘子为 $1/4$ 和 $9/4$，$\rho(B)=3/2$。
+
+\subsection*{第 3.4 节习题}
+\addcontentsline{toc}{subsection}{第 3.4 节习题}
+
+\begin{enumerate}
+ \item 证明引理 3.29（iii）。
+ \item 证明引理 3.31。
+ \item 证明推论 3.33。
+ \item 设 $(B-\lambda I)x_0=0$ 且 $x_0\ne0$。证明 $(B^n-\lambda^n I)x_0=0$ 对所有非负整数 $n$ 成立。若 $B$ 可逆，进一步证明它对所有整数 $n$ 成立。
+ \item 设 $a_1(n),a_2(n)$ 为 $N$ 周期函数，且 $a_2(n)\ne0$。令 $\Psi_1,\Psi_2$ 为方程
+ \begin{equation*}
+ x(n+2)+a_1(n)x(n+1)+a_2(n)x(n)=0
+ \tag{3.4.12}\label{e:3.4.12}
+ \end{equation*}
+ 的两个解，分别满足 $\Psi_1(0)=1$、$\Psi_1(1)=0$ 和 $\Psi_2(0)=0$、$\Psi_2(1)=1$。证明 Floquet 乘子满足 $\lambda^2+b\lambda+c=0$，其中
+ \[
+ b=-[\Psi_1(N)+\Psi_2(N+1)],\qquad c=\prod_{i=0}^{N-1}a_2(i).
+ \]
+ \item 在第 5 题中取 $a_2(n)\equiv1$。证明两个 Floquet 乘子的乘积等于 $1$。
+ \item 在第 5 题中取 $a_2(n)\equiv1$。证明 $b=2$ 时有非零的 $2N$ 周期解，$b=-2$ 时有非零的 $N$ 周期解。
+ \item 在第 5 题中，若 $1$ 为乘子，则 \eqref{e:3.4.12} 有非零的 $N$ 周期解。证明存在非零解满足 $x(n+N)=-x(n)$，当且仅当 $-1$ 为乘子。
+ \item 证明系统 \eqref{e:3.4.1} 有满足 $x(n+N)=\lambda x(n)$ 的非零解，当且仅当 $\lambda$ 为 Floquet 乘子。
+\end{enumerate}
+% ===== END chapters/03-periodic.tex =====
+
+% ===== BEGIN chapters/03-applications.tex =====
+\section{应用}
+
+\subsection{Markov 链}
+
+1906 年，俄国数学家 A.~A.~Markov 提出了 Markov 链的概念。设重复试验有 $k$ 种可能结果，称为状态，记为 $S=\{s_1,\ldots,s_k\}$。假定已知本次试验的状态后，下次结果的条件分布便与更早的状态无关，并且转移概率不随试验次数改变。记 $p_{ij}$ 为本次处于 $s_j$ 时下次处于 $s_i$ 的概率。每一列的概率之和为 $1$：
+\begin{equation*}
+ \sum_{i=1}^k p_{ij}=1,\qquad 1\le j\le k.
+ \tag{3.5.1}\label{e:3.5.1}
+\end{equation*}
+记第 $n$ 次试验处于 $s_i$ 的概率为 $p_i(n)$。于是
+\begin{equation*}
+ \sum_{i=1}^k p_i(n)=1.
+ \tag{3.5.2}\label{e:3.5.2}
+\end{equation*}
+从状态 $s_j$ 转入 $s_i$ 的联合概率为 $p_{ij}p_j(n)$。对第 $n$ 次试验的所有可能状态求和，得到 $p_i(n+1)=\sum_j p_{ij}p_j(n)$。设 $p(n)=(p_1(n),\ldots,p_k(n))^\mathsf T$，则
+\begin{equation*}
+ p(n+1)=Sp(n),\qquad S=(p_{ij}).
+ \tag{3.5.3}\label{e:3.5.3}
+\end{equation*}
+矩阵 $S$ 称为\emph{转移矩阵}。
+
+若矩阵 $A=(a_{ij})$ 各元素均满足 $a_{ij}\ge0$（或 $a_{ij}>0$），则称其为\emph{非负矩阵}（或\emph{正矩阵}）。各列元素之和均为 $1$ 的非负方阵称为 \emph{Markov 矩阵}，也称\emph{列随机矩阵}。这样的矩阵满足 $\|A\|_1=1$（表 \ref{tab:e-vector-matrix-norms}），故由式 \eqref{e:4.1.3} 有 $\rho(A)\le1$，其所有特征值都满足 $|\lambda|\le1$。此外，$1$ 是 $A$ 的特征值（习题 3.5 第 3 题），所以 $\rho(A)=1$。
+
+\subsection{正则 Markov 链}
+
+若存在正整数 $m$ 使 $S^m$ 为正矩阵，就称此链为\emph{正则 Markov 链}。分析其谱时用到 O.~Perron 的定理。
+
+\paragraph{定理 3.36（Perron 定理）}
+设 $A$ 为 $k\times k$ 正矩阵。则 $\rho(A)$ 是 $A$ 的一个单实特征值。对任一其他特征值 $\lambda$，有 $|\lambda|<\rho(A)$。$\rho(A)$ 所对应的特征向量可取为各分量均为正的向量。
+
+设正则链的转移矩阵 $S$ 的特征值为 $\lambda_1,\ldots,\lambda_k$，按代数重数计。$S^m$ 的特征值为 $\lambda_1^m,\ldots,\lambda_k^m$。由于 $S^m$ 是列随机矩阵，又由 Perron 定理知，$1$ 是它唯一模为 $1$ 的特征值，且为单根。因此可取 $\lambda_1=1$，其余 $|\lambda_i|<1$，且 $\lambda_1$ 为单根。令 $S=Q\operatorname{diag}(1,J_*)Q^{-1}$ 为其 Jordan 分解，其中 $Q$ 第一列 $\xi_1$ 是特征值 $1$ 的特征向量。由推论 3.24，$J_*^n\to0$，故
+\begin{equation*}
+ \lim_{n\to\infty}p(n)=\lim_{n\to\infty}S^np(0)=a\xi_1,
+ \tag{3.5.4}\label{e:3.5.4}
+\end{equation*}
+其中 $a$ 是 $Q^{-1}p(0)$ 的第一分量。不过求 $a$ 无需构造 $Q$。由 \eqref{e:3.5.2}，$a\sum_i \xi_{i1}=1$，所以 $a=1/\sum_i\xi_{i1}$。这就是把正特征向量归一化为概率向量。
+
+\paragraph{例 3.37}
+在一个简单的孟德尔遗传模型中，某性状由一对等位基因决定，每一个可为 $G$ 或 $g$。三种基因型为显性纯合子 $GG$、杂合子 $Gg$（含 $gG$）和隐性纯合子 $gg$。后代从双亲各随机获得一个等位基因。
+
+让一个 $GG$ 个体与杂合子交配。假定每代只取一只后代，并在下一代继续让它与杂合子交配。记 $s_1=GG$、$s_2=Gg$、$s_3=gg$，第 $n$ 代基因型为 $s_i$ 的概率为 $p_i(n)$。从 $GG$ 与 $Gg$ 得到 $GG$ 的概率为 $p_{11}=1\cdot(1/2)=1/2$；两个杂合子所生后代为 $GG$ 的概率为 $p_{12}=(1/2)^2=1/4$；$gg$ 与 $Gg$ 不能产生 $GG$，故 $p_{13}=0$。同理可求其余各项，得到 $p(n+1)=Sp(n)$，其中
+\[
+ S=\begin{pmatrix}
+ 1/2&1/4&0\\
+ 1/2&1/2&1/2\\
+ 0&1/4&1/2
+ \end{pmatrix}.
+\]
+$S^2$ 各项均为正，所以该链是正则的。$S$ 的特征值为 $1,1/2,0$，且 $\xi_1=(1,2,1)^\mathsf T$ 对应特征值 $1$。由 \eqref{e:3.5.4} 归一化得
+\[
+ \lim_{n\to\infty}p(n)=\tfrac14(1,2,1)^\mathsf T.
+\]
+长期来看，两种纯合子各占 $1/4$，杂合子占 $1/2$。
+
+\subsection{吸收 Markov 链}
+
+若链进入 $s_i$ 后永远留在那里，就称 $s_i$ 为\emph{吸收状态}。此时 $p_{ii}=1$，因此对 $j\ne i$ 有 $p_{ji}=0$。若链有至少一个吸收状态，且从每个状态都能以正概率经过有限步到达某个吸收状态，则称其为\emph{吸收 Markov 链}。这样的有限链中，所有非吸收状态都是\emph{暂态}。
+
+\paragraph{例 3.38（醉汉游走）}
+一名行人在一条四个街区长的街道上行走。每到一个中间路口，等概率地向左或向右走一个街区，直至到达左端的酒吧或右端的家。到达任一端后就留在那里。两个端点是吸收状态。按图 \ref{fig:e-walk} 将三个中间路口从左到右记为 $s_1,s_2,s_3$，两个端点依次记为 $s_4,s_5$。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.75cm,y=1cm,>=Stealth]
+  \draw[thick] (0,0)--(4,0);
+  \foreach \x/\i in {0/4,1/1,2/2,3/3,4/5}
+   \fill (\x,0) circle (1.7pt) node[below=3pt] {$s_{\i}$};
+  \node[above=6pt] at (0,0) {酒吧};
+  \node[above=6pt] at (4,0) {家};
+  \draw[blue!70!black,thick,->] (2,0.04) to[bend right=48] node[above] {$1/2$} (1,0.04);
+  \draw[blue!70!black,thick,->] (2,0.04) to[bend left=48] node[above] {$1/2$} (3,0.04);
+ \end{tikzpicture}
+ \caption{醉汉游走。图中标出从中间路口出发的两个等概率方向。}
+ \label{fig:e-walk}
+\end{figure}
+
+记 $u(n)=(p_1,p_2,p_3)^\mathsf T$、$v(n)=(p_4,p_5)^\mathsf T$，各概率均在第 $n$ 步取值。转移矩阵为
+\[
+ S=\begin{pmatrix}T&0\\Q&I\end{pmatrix},\qquad
+ T=\begin{pmatrix}0&1/2&0\\1/2&0&1/2\\0&1/2&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}1/2&0&0\\0&0&1/2\end{pmatrix}.
+\]
+于是
+\begin{align*}
+ u(n+1)&=Tu(n),\tag{3.5.5}\label{e:3.5.5}\\
+ v(n+1)&=v(n)+Qu(n).\tag{3.5.6}\label{e:3.5.6}
+\end{align*}
+由前一式，有
+\begin{equation*}
+ u(n)=T^nu(0).
+ \tag{3.5.7}\label{e:3.5.7}
+\end{equation*}
+将其代入后一式，
+\begin{equation*}
+ v(n+1)=v(n)+QT^nu(0).
+ \tag{3.5.8}\label{e:3.5.8}
+\end{equation*}
+由常数变易公式 \eqref{e:3.2.14} 或直接累加，
+\begin{equation*}
+ v(n)=v(0)+\sum_{r=0}^{n-1}QT^r u(0).
+ \tag{3.5.9}\label{e:3.5.9}
+\end{equation*}
+$T$ 的特征值为 $0,-1/\sqrt2,1/\sqrt2$，故 $T^n\to0$。由习题 3.5 第 5 题，$\sum_{r=0}^\infty T^r=(I-T)^{-1}$，得到
+\[
+ \lim_{n\to\infty}v(n)=v(0)+Q(I-T)^{-1}u(0),\qquad
+ (I-T)^{-1}=\begin{pmatrix}3/2&1&1/2\\1&2&1\\1/2&1&3/2\end{pmatrix}.
+\]
+若从正中间的 $s_2$ 出发，$u(0)=(0,1,0)^\mathsf T$，$v(0)=0$。$Q(I-T)^{-1}$ 的第二列为 $(1/2,1/2)^\mathsf T$，故最终到家与到酒吧的概率都是 $1/2$。本例可凭对称性得到结果。在缺少对称性的情况下，同样可以按矩阵公式计算。
+
+\subsection{两国贸易模型}
+
+\paragraph{例 3.39}
+考虑下述两国贸易模型。国民收入等于总消费加净投资、加出口、减进口。国内产品消费等于总消费减进口。按等长的时期 $n=0,1,2,\ldots$ 计。记 $y_j,c_j,i_j,x_j,m_j,d_j$ 分别为第 $j$ 国在给定时期的国民收入、总消费、净投资、出口、进口和国内产品消费。由 $y_j=c_j+i_j+x_j-m_j$、$d_j=c_j-m_j$ 得
+\begin{align*}
+ y_1(n)&=d_1(n)+x_1(n)+i_1(n),\tag{3.5.10}\label{e:3.5.10}\\
+ y_2(n)&=d_2(n)+x_2(n)+i_2(n).\tag{3.5.11}\label{e:3.5.11}
+\end{align*}
+假设各国在第 $n+1$ 期的国内产品消费和进口均与该国第 $n$ 期的国民收入成正比。写成
+\begin{align*}
+ d_1(n+1)&=a_{11}y_1(n), & m_1(n+1)&=a_{21}y_1(n),\tag{3.5.12}\label{e:3.5.12}\\
+ d_2(n+1)&=a_{22}y_2(n), & m_2(n+1)&=a_{12}y_2(n).\tag{3.5.13}\label{e:3.5.13}
+\end{align*}
+正数 $a_{ij}$ 称为边际倾向。在只有两国的模型中，一国的出口就是另一国的进口：
+\begin{equation*}
+ m_1(n)=x_2(n),\qquad m_2(n)=x_1(n).
+ \tag{3.5.14}\label{e:3.5.14}
+\end{equation*}
+代入 \eqref{e:3.5.10}–\eqref{e:3.5.11}，得到
+\begin{equation*}
+ \binom{y_1(n+1)}{y_2(n+1)}
+ =\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}\binom{y_1(n)}{y_2(n)}
+ +\binom{i_1(n+1)}{i_2(n+1)}.
+ \tag{3.5.15}\label{e:3.5.15}
+\end{equation*}
+令 $A=(a_{ij})$。若 $i_j(n)\equiv i_j$ 为常数，记 $\mathbf i=(i_1,i_2)^\mathsf T$，则
+\begin{equation*}
+ y(n+1)=Ay(n)+\mathbf i.
+ \tag{3.5.16}\label{e:3.5.16}
+\end{equation*}
+根据 \eqref{e:3.2.14}，
+\begin{equation*}
+ y(n)=A^ny(0)+\sum_{r=0}^{n-1}A^{n-r-1}\mathbf i
+ =A^ny(0)+\sum_{r=0}^{n-1}A^r\mathbf i.
+ \tag{3.5.17}\label{e:3.5.17}
+\end{equation*}
+在收入为正的时期，若下一期的国内产品消费与进口之和小于本期收入，则
+\begin{equation*}
+ a_{11}+a_{21}<1,\qquad a_{12}+a_{22}<1.
+ \tag{3.5.18}\label{e:3.5.18}
+\end{equation*}
+由列和给出的矩阵范数界，$\rho(A)\le\|A\|_1<1$（也可对 $A^\mathsf T$ 应用习题 3.5 第 4 题）。因此 $A^n\to0$，矩阵几何级数给出 Neumann 展开式
+\begin{equation*}
+ \lim_{n\to\infty}\sum_{r=0}^{n-1}A^r
+ =\sum_{r=0}^\infty A^r=(I-A)^{-1}.
+ \tag{3.5.19}\label{e:3.5.19}
+\end{equation*}
+由 \eqref{e:3.5.17}，$y(n)\to(I-A)^{-1}\mathbf i$。故两国的国民收入趋于平衡值，与各自的初始收入无关。实际的国际经济还有其他因素。习题 3.5 第 12 题请读者用类似思路建立三国模型。
+
+\subsection{热方程}
+
+\paragraph{例 3.40}
+考察一根均质细杆上的热传导。杆上取等距内点 $x_1,\ldots,x_k$，两端为 $x_0,x_{k+1}$（图 \ref{fig:e-heat-bar}）。记 $T_i(n)$ 为时刻 $t_n=n\Delta t$ 在 $x_i$ 的温度。假设杆侧面绝热，左右两端分别保持在 $b,c$ 摄氏度，即 $T_0(n)=b$、$T_{k+1}(n)=c$。在一个时间步内，内点温度变化量与其和左右相邻点的温差之和成正比。于是
+\begin{equation*}
+ T_i(n+1)-T_i(n)=\alpha[T_{i-1}(n)-2T_i(n)+T_{i+1}(n)].
+ \tag{3.5.20}\label{e:3.5.20}
+\end{equation*}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=0.91cm,y=1cm]
+  \draw[thick,fill=blue!4] (0,0) rectangle (10,0.75);
+  \foreach \x/\i in {0/0,1/1,2/2,3/3,5/i,7/{k-2},8/{k-1},9/k,10/{k+1}}
+   \fill (\x,0.375) circle (1.45pt) node[above=11pt] {$x_{\i}$};
+  \node at (4,0.375) {$\cdots$};
+  \node at (6,0.375) {$\cdots$};
+ \end{tikzpicture}
+ \caption{绝热细杆上的空间离散点。}
+ \label{fig:e-heat-bar}
+\end{figure}
+
+对中间内点，可写为 $T_i(n+1)=\alpha T_{i-1}(n)+(1-2\alpha)T_i(n)+\alpha T_{i+1}(n)$。左右相邻边界的内点满足
+\[
+ \begin{aligned}
+ T_1(n+1)&=(1-2\alpha)T_1(n)+\alpha T_2(n)+\alpha b,\\
+ T_k(n+1)&=\alpha T_{k-1}(n)+(1-2\alpha)T_k(n)+\alpha c
+ \end{aligned}
+\]
+（这里 $k\ge2$）。令 $T(n)=(T_1(n),\ldots,T_k(n))^\mathsf T$，则
+\[
+ T(n+1)=AT(n)+g,\qquad
+ A=\begin{pmatrix}
+ 1-2\alpha&\alpha&0&\cdots&0\\
+ \alpha&1-2\alpha&\alpha&\ddots&\vdots\\
+ 0&\ddots&\ddots&\ddots&0\\
+ \vdots&\ddots&\alpha&1-2\alpha&\alpha\\
+ 0&\cdots&0&\alpha&1-2\alpha
+ \end{pmatrix},\qquad g=\alpha(be_1+ce_k).
+\]
+这里 $e_1,e_k$ 是标准基向量。$A$ 是三对角 Toeplitz 矩阵，即每条平行于主对角线的对角线上的元素恒定。取分量 $\sin(ij\pi/(k+1))$（$1\le i\le k$）的向量，利用正弦和角公式可得其特征值
+\[
+ \lambda_j=1-2\alpha+2\alpha\cos\left(\frac{j\pi}{k+1}\right),
+ \qquad j=1,\ldots,k.
+\]
+当 $0<\alpha\le1/2$ 时，各特征值的模均严格小于 $1$。\footnote{原书余弦项漏印因子 $2$，且直接断言谱稳定。对固定 $k$，严格稳定的精确范围为 $0<\alpha<1/[1+\cos(\pi/(k+1))]$。}
+由常数变易公式和 \eqref{e:3.5.19}，
+\[
+ T(n)=A^nT(0)+\sum_{r=0}^{n-1}A^r g,\qquad
+ \lim_{n\to\infty}T(n)=(I-A)^{-1}g.
+\]
+所以稳态不依赖初始的温度分布。若 $k=3$、$\alpha=0.4$，两端恒为 $10\,^\circ\mathrm C$ 与 $20\,^\circ\mathrm C$，则
+\[
+ A=\begin{pmatrix}0.2&0.4&0\\0.4&0.2&0.4\\0&0.4&0.2\end{pmatrix},\qquad
+ g=\begin{pmatrix}4\\0\\8\end{pmatrix},\qquad
+ (I-A)^{-1}=\begin{pmatrix}15/8&5/4&5/8\\5/4&5/2&5/4\\5/8&5/4&15/8\end{pmatrix}.
+\]
+将逆矩阵乘以 $g$，得到稳态温度向量 $(25/2,15,35/2)^\mathsf T$。\footnote{原书逆矩阵末行首项误印为 $13/8$，使末点温度也算错。这里的稳态与两端之间等距的线性插值一致。}
+
+令 $\Delta x=x_i-x_{i-1}$，$\Delta t=t_{n+1}-t_n$，写
+\begin{equation*}
+ \alpha=\beta\frac{\Delta t}{(\Delta x)^2},
+ \tag{3.5.21}\label{e:3.5.21}
+\end{equation*}
+其中 $\beta$ 是由材料决定的常数。对固定空间步长，较小的时间步意味着每步温变较小。对固定时间步，较近邻点之间的温差对温变贡献较大。代入 \eqref{e:3.5.20} 得
+\begin{equation*}
+ \frac{T_i(n+1)-T_i(n)}{\Delta t}
+ =\beta\frac{T_{i+1}(n)-2T_i(n)+T_{i-1}(n)}{(\Delta x)^2}.
+ \tag{3.5.22}\label{e:3.5.22}
+\end{equation*}
+在固定的物理位置和时刻取网格极限，若温度场足够光滑，左侧的时间差商趋于一阶时间导数，右侧的空间中心差商趋于二阶空间导数。所得偏微分方程
+\begin{equation*}
+ \frac{\partial T(x,t)}{\partial t}=\beta\frac{\partial^2 T(x,t)}{\partial x^2}
+ \tag{3.5.23}\label{e:3.5.23}
+\end{equation*}
+称为\emph{热方程}（见文献 [137]）。
+
+\subsection*{第 3.5 节习题}
+\addcontentsline{toc}{subsection}{第 3.5 节习题}
+
+\begin{enumerate}
+ \item 考虑 $P(n+1)=RP(n)$，其中
+ $R=\begin{pmatrix}0.2&0.1&0.3\\0.3&0.5&0.1\\0.5&0.4&0.6\end{pmatrix}$。
+ （a）证明 $R$ 是 Markov 矩阵。（b）求 $P(n)$ 的极限。
+ \item 对系统 $P(n+1)=RP(n)$，令
+ $R=\begin{pmatrix}1&0&0.3&0.1\\0&1&0.1&0.2\\0&0&0.4&0.3\\0&0&0.2&0.4\end{pmatrix}$。
+ （a）证明它是吸收链的转移矩阵。（b）求 $P(n)$ 的极限。
+ \item 证明 $1$ 是任一 $k\times k$ Markov 矩阵的特征值。
+ \item 设正矩阵 $A=(a_{ij})$ 的每一行满足 $\sum_{j=1}^k a_{ij}<1$。证明 $A$ 的每个特征值都满足 $|\lambda|<1$。
+ \item 设 $A$ 的所有特征值均满足 $|\lambda|<1$。证明（i）$I-A$ 可逆，（ii）$\sum_{n=0}^\infty A^n=(I-A)^{-1}$。
+ \item 修改例 3.37。先让一只 $gg$ 个体和一只 $GG$ 个体交配，此后每一代的后代都继续与 $GG$ 个体交配。写出关于 $GG,Gg,gg$ 三种基因型的概率递推，求其极限并解释。
+ \item 假设在哈佛、耶鲁和麻省理工只招收男生的年代，哈佛毕业生的儿子有 $80\%$ 去哈佛，其余去麻省理工；麻省理工毕业生的儿子有 $40\%$ 去麻省理工，其余平均分配到哈佛、耶鲁；耶鲁毕业生的儿子有 $70\%$ 去耶鲁、$20\%$ 去哈佛、$10\%$ 去麻省理工。写出转移矩阵 $R$，求哈佛毕业生的后代就读耶鲁的长期概率。设最初有 $N$ 人，每人均有一个儿子上大学。
+ \item 纽约州州长告诉 $A$ 他是否有意参选下一届总统，$A$ 转告 $B$，$B$ 再转告 $C$，依次传给不同的人。每次传递时，以概率 $\alpha$ 把「是」改为「否」，以概率 $\beta$ 把「否」改为「是」。写出转移矩阵，分析分布何时收敛及其极限。初始状态为州长的决定。
+ \item 将 20 只老鼠随机放入图 \ref{fig:e-rat-rooms} 所示的三个房间。房间之间有四扇门。若每只老鼠每步等概率选择当前房间的一扇门，则从房间 1 出发时有 $p_{11}=0$、$p_{21}=1/3$、$p_{31}=2/3$。预测老鼠的长期分布。某只做了标记的老鼠长期出现在房间 2 的概率为多少？
+ \item 在例 3.38 中，设每步向右和向左的概率分别为 $2/3$ 和 $1/3$。写出转移矩阵，求 $p(n)$ 的极限。
+ \item 在例 3.39 中，设 $a_{11}=0.4,a_{21}=0.5,a_{12}=0.3,a_{22}=0.6$，两国净投资分别为 250 亿和 200 亿美元，初始收入分别为 5000 亿和 6500 亿美元。求第三年的两国国民收入以及两国的平衡收入。
+ \item 仿照例 3.39，建立三国贸易模型。
+ \item 在例 3.40 中取 $k=4$、$\alpha=0.2$、$T_0(n)=T_5(n)=0\,^\circ\mathrm C$。用给定的初始内点温度表示 $n=1,2,3$ 时各内点温度，并求长期极限。\footnote{原题未给初始内点的数值，因此前三步的答案以初始温度为参数。}
+ \item 细杆截面的六个内点如图 \ref{fig:e-heat-grid}。杆的一部分处在恒温 $50$ 度的空气中，另一部分浸在恒温 $0$ 度的液体中。假定每个内点只同上、下、左、右四个邻点交换热量。
+ \begin{enumerate}[label=(\roman*)]
+  \item 建立热流的数学模型。
+  \item 求六个内点的平衡温度。
+ \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.2cm,y=0.8cm]
+  \draw[thick] (0,0) rectangle (4,3);
+  \draw[thick] (0,1.5)--(.55,1.5) (.84,1.5)--(2.45,1.5) (2.77,1.5)--(3.26,1.5) (3.61,1.5)--(4,1.5);
+  \draw[thick] (2,1.5)--(2,.92) (2,.48)--(2,0);
+  \node at (2,2.3) {1};
+  \node at (1,.75) {2};
+  \node at (3,.75) {3};
+ \end{tikzpicture}
+ \caption{第 9 题的房间及门的位置。}
+ \label{fig:e-rat-rooms}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.5cm,y=0.9cm]
+  \draw[thick] (0,0) rectangle (4,2);
+  \draw[dashed] (-0.92,1)--(0,1) (4,1)--(4.88,1);
+  \node[left] at (0,1.5) {空气 50};
+  \node[left] at (0,0.5) {水 0};
+  \node[right] at (4,1.5) {50};
+  \node[right] at (4,0.5) {0};
+  \foreach \x [count=\i from 1] in {0.8,2,3.2} {
+   \node[above] at (\x,2) {50};
+   \node[below] at (\x,0) {0};
+   \fill (\x,1.5) circle(1.4pt) node[right=2pt] {$x_{\i}$};
+  }
+  \foreach \x [count=\i from 4] in {0.8,2,3.2}
+   \fill (\x,0.5) circle(1.4pt) node[right=2pt] {$x_{\i}$};
+ \end{tikzpicture}
+ \caption{第 14 题的二维热流网格及边界温度。}
+ \label{fig:e-heat-grid}
+\end{figure}
+\FloatBarrier
+% ===== END chapters/03-applications.tex =====
