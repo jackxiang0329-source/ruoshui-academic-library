@@ -1,0 +1,31 @@
+# 两本差分方程译稿：ElegantBook 编译与交付状态（2026-11-21）
+
+## 源码状态
+
+- Elaydi：《差分方程导论》（第三版），`books/elaydi-difference-equations-zh/main.tex`；原书 702 条主题索引现已完成中文标注首轮，最后 17 个生僻人名仍标记“暂译”。
+- Mickens：《差分方程：理论、应用与进阶专题》（第三版），`books/mickens-difference-equations-zh/main.tex`；原著图表目录、章节目次、参考书目已入稿。
+- 双书共 205 条书末参考文献已附中文题名用于检索。简化版为工作译名；数学正文、原著版面及所有习题答案尚未被独立全量终审。
+- 第32批在独立本地 Python 环境运行 `scripts/test_difference_math_batch32.py -v`，**9 组测试全部通过**；测试只覆盖选定公式，并非整书证明完成。
+
+## 完整 PDF 的实际阻塞
+
+截至本记录，新增正式 ElegantBook 完整 PDF **没有成功产生或推送**，不能把第27批 ctexbook 增量预览视作累积书稿。
+
+- GitHub Actions 专用编译工作流第32批最新运行：[44843794841](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44843794841) — `failure`。
+- 在前一个提交的运行 [44843592141](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44843592141) 重试了第 2 次；结果仍 `failure`。
+- `fetch_workflow_run_jobs` 返回两项 `compile` 作业 `steps=null`（或空步骤）。仓库内其他独立的目录、缩进检查亦在数秒内失败。这与账户/平台级 Runner 尚未启动的表现一致，但**没有拿到 GitHub 拒绝执行的原始注解文字，不能断定确切原因为账单、额度或具体 TeX 错误**。
+- `xu-cheng/latex-action@v4` 的 `latexmk_use_xelatex`、`working_directory` 等配置与官方公开使用说明一致；此项不证明真实工作流曾进入容器。
+
+## GitHub 仓库所有者需检查
+
+1. 打开最新 [Actions 失败作业](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44843794841)，检查 Job annotation / `Explain error`，保存原始拒绝执行原因。
+2. 若提示支付或预算阻断，核实个人账户 **Settings → Billing & licensing → Actions 使用量、预算或支出限制及支付状态**；勿在未确认原因时盲目修改额度。
+3. 若没有计费问题，检查仓库 **Settings → Actions → General** 的运行权限、Runner 可用性；如仍数秒内失败，把运行 URL 提交 GitHub Support。
+4. 恢复 Runner 后，在专用工作流中完成两书实际 XeLaTeX 编译、A4 PDF 元数据与 SHA-256 验收，并由工作流将编译结果存为 GitHub Artifacts / Releases。正式版本必须能实际打开 PDF 验证页码、图片、数学公式及目录。
+5. 若不依赖 GitHub-hosted Runner，可在有完整 TeX Live 的设备从干净的 `main` 分支运行 `python scripts/build_difference_books.py --push`。该脚本只有在编译并验证两份整书 PDF 后才提交 `builds/full-elegantbook.pdf` 和校验和；不会凭空生成成品。
+
+## 继续质检断点
+
+- Elaydi：索引 17 条标为“暂译”的姓名应按权威中文引用与原著页码复核；参考书目剩余未逐一检查权威题录。
+- Mickens：图表需要逐幅与原著核对；参考书目全文需终审。
+- 两书：累积 ElegantBook PDF 首次实际编译后，处理真正 TeX 错误、警告和未定义引用，再逐页视觉验收、校勘数学内容、重新发布。
