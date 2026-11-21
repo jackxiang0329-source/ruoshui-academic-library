@@ -4,7 +4,7 @@ Saber Elaydi，*An Introduction to Difference Equations*，Springer，2005，ISB
 
 ## 项目入口
 
-- [ElegantBook 4.7 主文件](main.tex)（XeLaTeX，A4）；[章节译稿](chapters/)；[插图源码](figures/)；[原著目录、前言与符号表](frontmatter.tex)；[数学符号表](frontmatter.tex)。
+- [ElegantBook 4.7 主文件](main.tex)（XeLaTeX，A4）；[章节译稿](chapters/)；[章节内 TikZ 插图](chapters/) · [PNG 图像](figures/)；[原著目录、前言与符号表](frontmatter.tex)；[数学符号表](frontmatter.tex)。
 - [术语表](terminology.md) · [翻译进度](progress.md) · [严格质检记录](quality-check.md)。
 - [两书编译及交付状态](../../docs/difference-equations-compile-status.md) · [数学翻译仓库历史 Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases)。
 
@@ -23,3 +23,7 @@ python3 scripts/build_difference_books.py --book elaydi-difference-equations-zh
 ```
 
 要求安装 TeX Live / `xelatex` / `latexmk`、Noto CJK 与 TeX Gyre 字体、BibLaTeX、ElegantBook 所需宏包，以及 `pdfinfo` 或 `pypdf`。完整输出仅为 `books/elaydi-difference-equations-zh/builds/full-elegantbook.pdf`（及 `.sha256`）；`builds/` 可由脚本自动创建。通过验收且需要提交 PDF 时，另执行脚本的 `--push` 参数。不要将历史短版预览视为全书。
+
+## TeX 文件合并（2026-11-21）
+
+目前每章仅一个正文 `chapters/chapter-XX.tex`，全部 TikZ 图源、独立分节与跨节数学段落已内联，不再保留零散的 `figures/*.tex`。本书现在共有 **18 个 TeX 文件**、10 个章节正文入口；原拆分源码可按文中的 `% ===== BEGIN ... =====` 标记和 Git 历史追溯。完整 PDF 需要在本次合并后重新编译验收。

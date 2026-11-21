@@ -155,3 +155,10 @@
 
 - 将两张表 7.1（单利与复利）和 7.2（分期摊还）的 TeX 表格内容**逐字保留**并合并到 `chapters/chapter-07.tex`，消除独立的两份小型 `.tex` 文件及空 `tables/` 文件夹；保留标签、表号、标题、数值及正文交叉引用。
 - `scripts/verify_difference_books.py` 新增“全部正式 TeX 片段均可从 `main.tex` 递归到达”的静态检查；保留章节、图形、ElegantBook 模板与既有审校记录，后续仍需真实 XeLaTeX 复编。
+
+
+### 第37批：LaTeX 按章并档与图源内联（2026-11-21）
+
+- 本书全部 9 章正文统一为 `chapters/chapter-01.tex` 至 `chapters/chapter-09.tex`，按原 `main.tex` 的先后顺序逐字承接原章节、习题与公式标签。
+- 旧的 `figures/*.tex` TikZ 插图源与跨节嵌入内容已按原位置并入相应章节，保留两书所需的 PNG 图像、书末文献及 ElegantBook 类。书前材料合并为 `frontmatter.tex`，当前本书共 14 个正式 TeX 文件。
+- `scripts/verify_difference_books.py` 增加可达性、章节名、原拆分源码边界、标签唯一性检查。**本批只完成源码合并和静态核验；合并后的全书 XeLaTeX 尚未重新编译通过。**

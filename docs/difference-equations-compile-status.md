@@ -15,10 +15,10 @@
 
 ## 源码及数学质检
 
-- Elaydi：109 个递归可达 TeX 文件、61 个原著节名对照、702 个英汉主题索引条目，17 个专名保留“暂译”。
-- Mickens：112 个递归可达 TeX 文件、71 个原著节名对照、54 图、9 表的原著目录。
+- Elaydi：18 个可达的 TeX 文件（10 章）、61 个原著节名对照、702 个英汉主题索引条目，17 个专名保留“暂译”。
+- Mickens：14 个可达的 TeX 文件（9 章）、71 个原著节名对照、54 图、9 表的原著目录。
 - 两书共 205 个英文书目条目配有中文检索译名；数学回归脚本的 9 组测试已通过。完整原著忠实度与证明正确性**尚未逐页终审**。
-- `chapters/06-transform-table.tex`（Elaydi）与 `chapters/03-sturm-liouville.tex`（Mickens）均为**章节内部递归引用的正式译文**，并非孤立冗余，不可删除。
+- Elaydi 的 Z 变换表与 Mickens 的 Sturm–Liouville 正文已按原位置内联至 `chapters/chapter-06.tex`、`chapters/chapter-03.tex`；原文件内容仍可通过带路径的源码边界注释定位。
 
 ## 唯一编译流程
 
@@ -39,3 +39,12 @@ python3 scripts/build_difference_books.py
 - 第 34 批删除两书共 8 个过时的短版 PDF、预览入口及其说明（对应 2 个空目录）；历史见 [清理前 Git 提交](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/d75050e0b5fab3e861ad55b9c4e5962559f7bea6)。
 - 第 35 批只合并重复的版本 SHA 台账及过时的构建状态文字；**保留源码、原著页码映射、插图、两书自包含的 ElegantBook 模板、书末参考文献、完整质检档案**。相同模板 Git blob 本已去重，不为省少量工作区空间引入跨书软链接。
 - 后续重点：修复 Runner 或用有完整 TeX Live 的环境直接提交真实 PDF；逐页视觉排版、核对数学内容、确认原版书目译名。
+
+
+## 第37批 TeX 大规模按章合并（2026-11-21）
+
+- 基线：本轮任务开始时两书共 **219 个 TeX 文件**（Elaydi 109 / Mickens 110）。现有 **32 个**（18 / 14），净减少 **187 个 TeX 文件，约 85%**。第 36 批已提前合并的两份小型财务表不在本轮基线中；若连同此前轮次，共曾为 221 个。
+- 每章仅一份正文 `chapters/chapter-XX.tex`，书前材料统一为 `frontmatter.tex`；TikZ 文件完整内联到对应章节或书前材料；两个 `frontmatter/` 目录、两本书的独立 `figures/*.tex` 图源已消除，`figures/` 下的两张真实 PNG 图仍保留。
+- 静态可追溯审核：基于第 36 批结束的 Git SHA `4a9ebe23641e13fd996d9aa032f6097e21b90bb2`，Elaydi 当前新文件中的标记覆盖全部 **104** 份已撤销的原 TeX 路径，Mickens 覆盖全部 **106** 份；所有边界无重复。扫描全部现有 TeX，未发现丢失的源文件引用、图片路径或重复的 `\\label`。
+- 两书所用 `elegantbook.cls` 和封面保持**本书独立可编译**，两个相同类文件在 Git 底层以同一个 blob 去重；未引入跨书软链接。
+- **尚未在合并之后执行两书新的 XeLaTeX 全量实编**，先前已编出的 270/325 页 PDF 对应合并前源码，不能冒充当前新版本。GitHub Actions Runner 仍需恢复或另用完整 TeX 环境验收。

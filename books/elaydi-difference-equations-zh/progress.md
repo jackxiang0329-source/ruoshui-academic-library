@@ -153,3 +153,10 @@
 - 删除此文件开头重复列出的第 2–26 批逐个 Git SHA 条目，改为链接历史提交；**所有原书页码／译文对应关系、数学问题、章节断点与后续里程碑仍保持原文**。
 - 完整 ElegantBook PDF 编译与交付状态统一维护在 [构建状态](../../docs/difference-equations-compile-status.md)，不再重复维护过期 Runner 状态和临时预览文件清单。
 - 本轮再次核查章节内部的 `\\input`：§6 的 `chapters/chapter-06.tex` 已从 `chapters/chapter-06.tex` 引入。**这些并非游离文件，不能删除。**
+
+
+### 第37批：LaTeX 按章并档与图源内联（2026-11-21）
+
+- 本书全部 10 章正文统一为 `chapters/chapter-01.tex` 至 `chapters/chapter-10.tex`，按原 `main.tex` 的先后顺序逐字承接原章节、习题与公式标签。
+- 旧的 `figures/*.tex` TikZ 插图源与跨节嵌入内容已按原位置并入相应章节，保留两书所需的 PNG 图像、书末文献及 ElegantBook 类。书前材料合并为 `frontmatter.tex`，当前本书共 18 个正式 TeX 文件。
+- `scripts/verify_difference_books.py` 增加可达性、章节名、原拆分源码边界、标签唯一性检查。**本批只完成源码合并和静态核验；合并后的全书 XeLaTeX 尚未重新编译通过。**

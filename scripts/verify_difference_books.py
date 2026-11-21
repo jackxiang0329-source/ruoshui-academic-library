@@ -42,10 +42,9 @@ def walk_inputs(book: Path) -> set[Path]:
 
 
 def frontmatter_part(book: Path, rel: str) -> str:
-    """Read an original source unit from consolidated or legacy front matter."""
+    """Read an original source unit from its marked consolidated front matter."""
     consolidated = book / "frontmatter.tex"
-    if not consolidated.exists():
-        return (book / rel).read_text(encoding="utf-8")
+    require(consolidated.is_file(), f"{book.name}: no consolidated frontmatter.tex")
     content = consolidated.read_text(encoding="utf-8")
     begin = f"% ===== BEGIN {rel} ====="
     end = f"% ===== END {rel} ====="
@@ -66,9 +65,9 @@ def check() -> None:
         require((book / "elegantbook.cls").is_file(), f"{book.name}: missing class")
         require(r"\usepackage{longtable}" in main or r"\usepackage{multicol,longtable}" in main,
                 f"{book.name}: longtable package missing")
-        require(r"\input{frontmatter.tex}" in main or r"\input{frontmatter/original-contents-concordance.tex}" in main,
+        require(r"\input{frontmatter.tex}" in main,
                 f"{book.name}: missing original contents concordance")
-        require(r"\input{frontmatter.tex}" in main or r"\input{frontmatter/bibliographic-note.tex}" in main,
+        require(r"\input{frontmatter.tex}" in main,
                 f"{book.name}: missing colophon")
         visited = walk_inputs(book)
         # Keep source-only trees free of unused TeX fragments.
@@ -80,13 +79,35 @@ def check() -> None:
         orphaned = sorted(str(p.relative_to(book)) for p in sources - visited)
         require(not orphaned, f"{book.name}: unreferenced TeX fragments: {orphaned}")
         print(f"{book.name}: {len(visited)} reachable TeX inputs, 0 unreferenced fragments")
+        # Verify consolidated chapters, absence of orphaned fragments, and the
+        # one-to-one map of historical TeX components to BEGIN/END source markers.
+        expected_chapters = 10 if book == E else 9
+        expected_sources = 18 if book == E else 14
+        expected_merged = 104 if book == E else 106
+        chapters = sorted(p.name for p in (book / "chapters").glob("chapter-*.tex"))
+        expected_names = [f"chapter-{i:02d}.tex" for i in range(1, expected_chapters + 1)]
+        require(chapters == expected_names, f"{book.name}: chapter consolidation differs")
+        require(len(visited) == expected_sources, f"{book.name}: wrong TeX file count")
+        combined = "\n".join(p.read_text(encoding="utf-8") for p in sorted(visited))
+        begin = re.findall(r"(?m)^% ===== BEGIN (.+?\.tex) =====$", combined)
+        end = re.findall(r"(?m)^% ===== END (.+?\.tex) =====$", combined)
+        require(len(begin) == expected_merged and len(set(begin)) == expected_merged,
+                f"{book.name}: original source markers missing/duplicated")
+        require(sorted(begin) == sorted(end), f"{book.name}: unbalanced original source boundaries")
+        labels = re.findall(r"\\label\{([^}]+)\}",
+                            "\n".join(re.sub(r"(?<!\\)%.*", "", line)
+                                      for line in combined.splitlines()))
+        require(len(labels) == len(set(labels)), f"{book.name}: duplicated LaTeX labels")
+        print(f"{book.name}: {len(visited)} TeX files, {expected_chapters} chapters, "
+              f"{expected_merged} archived source units, no duplicate labels")
+
     e = (E / "chapters" / "index-zh-english.tex").read_text(encoding="utf-8")
     n = sum(line.startswith(r"\noindent\hangindent=") for line in e.splitlines())
     require(n == 702, f"Elaydi index row count {n} != 702")
     require(e.count(r"\textit{(") == 701, "Elaydi translated index entries must total 701 + one symbolic term")
     require(r"\begin{multicols}{2}" in e and r"\end{multicols}" in e,
             "Elaydi index columns missing")
-    finance = (M / "chapters" / "07-interest.tex").read_text(encoding="utf-8")
+    finance = (M / "chapters" / "chapter-07.tex").read_text(encoding="utf-8")
     for label in (r"\label{tab:mickens-7.1}", r"\label{tab:mickens-7.2}"):
         require(label in finance, f"Mickens financial table lost: {label}")
     require(r"\input{tables/" not in finance,
