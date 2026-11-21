@@ -18,9 +18,12 @@
 | **本轮新增 G：守恒律与流体波动** | **原创深化** | **20** | [extensions-part-vii.tex](extensions-part-vii.tex) |
 | **本轮新增 H：高维概率与信息论** | **原创深化** | **20** | [extensions-part-viii.tex](extensions-part-viii.tex) |
 | **本轮新增 I：热力学与接触几何** | **原创深化** | **20** | [extensions-part-ix.tex](extensions-part-ix.tex) |
-| **总数** | **原书 10 + 原创 158** | **168 道** | [main.tex](main.tex) |
+| **原创 J：连续介质与偏微分方程** | **20 道新题解** | **20** | [extensions-part-x.tex](extensions-part-x.tex) |
+| **原创 K：谱分析、采样与信息论** | **20 道新题解** | **20** | [extensions-part-xi.tex](extensions-part-xi.tex) |
+| **原创 L：热机、统计与接触变换** | **20 道新题解** | **20** | [extensions-part-xii.tex](extensions-part-xii.tex) |
+| **总数** | **原书 10 + 原创 218** | **228 道** | [main.tex](main.tex) |
 
-本轮新增 **60 道有独立解答的原创深化题**，分别标注为 G-01–G-20、H-01–H-20、I-01–I-20。原书其余章节是讲解实例与学术论述，并无另外独立编号的课后题清单；**不能把原创 158 道说成卓里奇原著的题目**。
+本轮新增 **60 道独立编拟且有详细 LaTeX 解答的原创专题题**，编号 J-01–J-20、K-01–K-20、L-01–L-20。前一轮 G/H/I 共 60 道仍保留。原书其余章节是讲解实例与学术论述，并无另外独立编号的课后题清单；**不能把原创 218 道说成卓里奇原著的题目**。
 
 ## 目录及验证
 
@@ -28,7 +31,7 @@
 - [source-map.md](source-map.md)：原著有关章节与原创专题对照，区分背景来源与题目来源。
 - [quality-check.md](quality-check.md)：原书勘误、数学前提与审核边界。
 - [progress.md](progress.md)：实际录入数量及未完成审校项。
-- [qa/check_companion.py](qa/check_companion.py)：核对 168 道题的编号、解答段、TeX 基础定界和数值抽查。
+- [qa/check_companion.py](qa/check_companion.py)：核对 228 道题的编号、解答段、TeX 基础定界和数值抽查。
 - [qa/book-exercise-ledger.csv](qa/book-exercise-ledger.csv)：从上传原著 PDF 第 29–31 页核对的 13 个正式题目位置（数学终验另计）。
 - [Makefile](Makefile)：make qa 和 make pdf，后者需本仓库共用 ElegantBook 类、CTeX、XeLaTeX、latexmk 等环境。
 - [自动源文件 QA 工作流](../../../.github/workflows/zorich-natural-sciences-qa.yml)：GitHub Actions 结构检查。
@@ -39,4 +42,4 @@
 - 黑体辐射必须区分按频率与按波长的两个谱峰，且真正无量纲变量为 hν/(k_BT)。
 - 原书的自然单位使用 h，不能直接替换为约化 Planck 常数 hbar 而沿用相同数值。
 
-源文件已经提交并逐项核对存在性，不代表完成**独立数学终验**。此前 GitHub Actions 曾报告失败，日志接口没有提供可追踪的错误原因；须依据后续真实运行结果确认 CI。XeLaTeX 编译、PDF 逐页视觉审查及全部 168 道的第二人学术核验尚无已完成证据。题面只写简短中文问题要旨与原创解答，不复制整本受版权保护的英文教材。
+源文件已经提交并逐项核对存在性，不代表完成**独立数学终验**。此前 GitHub Actions 曾报告失败，日志接口没有提供可追踪的错误原因；须依据后续真实运行结果确认 CI。XeLaTeX 编译、PDF 逐页视觉审查及全部 228 道的第二人学术核验尚无已完成证据。题面只写简短中文问题要旨与原创解答，不复制整本受版权保护的英文教材。
