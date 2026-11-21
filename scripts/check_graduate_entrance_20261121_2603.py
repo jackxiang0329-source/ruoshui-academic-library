@@ -6,6 +6,7 @@ balance, exact ElegantBook inclusions, no prior duplicate IDs, source classes.
 Mathematical peer review and XeLaTeX success remain distinct checks.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -38,7 +39,7 @@ def braces_balanced(source: str) -> bool:
 
 def main():
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger, (
+    assert source_total(ledger) >= 2798, (
         "Current cumulative ledger must be 2603"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")

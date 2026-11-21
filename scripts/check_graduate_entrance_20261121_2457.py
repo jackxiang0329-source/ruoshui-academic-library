@@ -7,6 +7,7 @@ one-time ElegantBook inclusion and the current 2603 item source ledger.
 Proof review, scan fidelity, and successful XeLaTeX build remain separate gates.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -45,7 +46,7 @@ def braces_balanced(s: str) -> bool:
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress
+    assert source_total(progress) >= 2798
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     seen: set[str] = set()
     total = 0

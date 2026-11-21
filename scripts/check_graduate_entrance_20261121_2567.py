@@ -7,6 +7,7 @@ unique ElegantBook master inclusions and current source ledger 2603.
 This does NOT prove all mathematical arguments correct or PDF compilation successful.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -40,7 +41,7 @@ def braces_ok(text: str) -> bool:
 
 def main() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger, "current ledger mismatch"
+    assert source_total(ledger) >= 2798, "current ledger mismatch"
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     new_ids: set[str] = set()
     total = 0

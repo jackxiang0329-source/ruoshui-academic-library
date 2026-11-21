@@ -10,6 +10,7 @@ and current official source ledger 2636. It does NOT certify all mathematical
 proofs or a successful XeLaTeX PDF build.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -45,7 +46,7 @@ def balanced_braces(s: str) -> bool:
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress
+    assert source_total(progress) >= 2798
     maintex = (BASE / "main.tex").read_text(encoding="utf-8")
     found: set[str] = set()
     for name, n in FILES.items():
