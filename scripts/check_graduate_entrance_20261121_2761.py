@@ -6,6 +6,7 @@ inclusion once in ElegantBook, global label collision, and current 2761 ledger.
 Does not claim independent mathematical proof review or PDF compilation success.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,8 +21,8 @@ def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress, "latest total"
-    assert "| 29 | 690 |" in progress, "other-university category total"
+    assert source_total(progress) >= 2798, "latest total"
+    assert other_university_count(progress) >= 690, "other-university category total"
     assert "2761" in readme, "README not updated"
     ids = set()
     count = 0

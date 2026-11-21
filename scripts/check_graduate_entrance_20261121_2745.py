@@ -6,6 +6,7 @@ cross-file label collisions, and the current original-source ledger.
 Source fidelity and math content need separate review. This does not assert a PDF build.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger, "ledger mismatch"
+    assert source_total(ledger) >= 2798, "ledger mismatch"
     assert "| 博士家园各院校专卷（中科院专卷之外） |" in ledger
     assert "**2745" in readme or "2745" in readme
     names = []

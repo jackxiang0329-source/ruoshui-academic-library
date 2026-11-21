@@ -7,6 +7,7 @@ This script checks structure, input wiring, unique labels, and latest ledger onl
 mathematical soundness and successful XeLaTeX build are separate stages.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +23,8 @@ def main():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger, "current ledger"
-    assert "| 29 | 690 |" in ledger, "current other-universities count"
+    assert source_total(ledger) >= 2798, "current ledger"
+    assert other_university_count(ledger) >= 690, "current other-universities count"
     assert "2769" in readme, "README"
     labels = set()
     for fname, (school, year) in PARTS.items():

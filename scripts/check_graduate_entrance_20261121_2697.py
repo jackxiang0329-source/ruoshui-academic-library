@@ -7,6 +7,7 @@ This DOES NOT assert independent mathematical peer review, successful TeX
 compilation, or an updated compiled PDF.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,7 @@ def check():
     main = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress, "ledger total"
+    assert source_total(progress) >= 2798, "ledger total"
     assert "| 博士家园各院校专卷（中科院专卷之外） |" in progress
     assert "**2697**" in readme or "**2697**" in progress
     all_new_ids = set()

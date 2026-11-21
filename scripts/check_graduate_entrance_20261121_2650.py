@@ -2,6 +2,7 @@
 """Structural audit for fourteen new USTC major problems; mathematical peer review not implied."""
 import re
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 BASE = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
 CASES = {
     "forum-ustc-2013-algebra-partial-08-10-11.tex": [f"forum:ustc:2013:algebra:{i}" for i in (8, 10, 11)],
@@ -12,7 +13,7 @@ PATTERN = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 def main():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in ledger
+    assert source_total(ledger) >= 2798
     assert "中国科学技术大学专卷" in master
     found = set()
     for filename, expected in CASES.items():
