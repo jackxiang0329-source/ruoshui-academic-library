@@ -16,7 +16,7 @@
 [反常积分与参数积分 A01–A12](original-supplement-2026-11-21-analysis.tex) ·
 [高等代数与 Jordan 理论 B01–B12](original-supplement-2026-11-21-algebra.tex)。
 两份 LaTeX 均已纳入主稿，但**不冒充任何书本或学校原题**；
-三份原始资料的当前已核条数为 **1904**，待核断点见 [PROGRESS.md](PROGRESS.md)。
+三份原始资料的当前已核条数为 **1911**，待核断点见 [PROGRESS.md](PROGRESS.md)。
 
 在仓库根目录运行 `make graduate-entrance-problems`，生成 `build/graduate-entrance-problems/main.pdf`。编译依赖见[全仓库构建说明](../../docs/build.md)。
 
@@ -39,3 +39,10 @@
 - 刘博雷、伊平：[§16.2.1 第 10—19 题](liu-yi-ch16-euclidean-10-19.tex) · [第 20—22 题](liu-yi-ch16-euclidean-20-22.tex)。
 
 参见 [PROGRESS](PROGRESS.md) 的最新续录断点和 [ERRATA](ERRATA.md) 中两项已核原书命题错误。
+
+## 最新续录更新：1911 条原书题（2026-11-21）
+
+在前述 1904 条基础上，再从原书扫描 PDF 第 190–192 页录入
+[《考点解析》9-2-23 至 9-2-25、9-3-1 至 9-3-4 共7题及解析](fecit-ch09-point02-23-25-point03-1-4.tex)。
+当前本轮新增 **54**，累计 **1911** 条；本文件此前的 1857 和 1904 均为历史进度节点。
+全部新增题已接入 [ElegantBook 主稿](main.tex)，请以 [GitHub Actions](../../.github/workflows/graduate-entrance-problems.yml) 实际构建结果判断 PDF 是否更新。
