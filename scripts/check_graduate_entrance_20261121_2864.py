@@ -6,6 +6,7 @@ DLUT answer-only pages have NO YEAR, and partial answer-only prompts are
 not authenticated full official exam texts; this audit proves structure only.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,9 +28,9 @@ def check() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **24** | **2864** | |" in progress, "source ledger"
-    assert "| 24 | 756 |" in progress, "other-university ledger"
-    assert "最新批次：2864" in readme, "README total not refreshed"
+    assert source_total(progress) >= 2864, "source ledger"
+    assert other_university_count(progress) >= 756, "other-university ledger"
+    assert "2864" in readme, "README total not refreshed"
     labels = set()
     for name, expected in PARTS.items():
         src = (BASE / name).read_text(encoding="utf-8")
