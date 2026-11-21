@@ -58,13 +58,26 @@ def check() -> None:
         require(r"\input{frontmatter/bibliographic-note.tex}" in main,
                 f"{book.name}: missing colophon")
         visited = walk_inputs(book)
-        print(f"{book.name}: {len(visited)} reachable TeX inputs")
+        # Keep source-only trees free of unused TeX fragments.
+        sources = set(book.glob("*.tex"))
+        for dirname in ("chapters", "frontmatter", "figures", "tables"):
+            folder = book / dirname
+            if folder.is_dir():
+                sources.update(folder.rglob("*.tex"))
+        orphaned = sorted(str(p.relative_to(book)) for p in sources - visited)
+        require(not orphaned, f"{book.name}: unreferenced TeX fragments: {orphaned}")
+        print(f"{book.name}: {len(visited)} reachable TeX inputs, 0 unreferenced fragments")
     e = (E / "chapters" / "index-zh-english.tex").read_text(encoding="utf-8")
     n = sum(line.startswith(r"\noindent\hangindent=") for line in e.splitlines())
     require(n == 702, f"Elaydi index row count {n} != 702")
     require(e.count(r"\textit{(") == 701, "Elaydi translated index entries must total 701 + one symbolic term")
     require(r"\begin{multicols}{2}" in e and r"\end{multicols}" in e,
             "Elaydi index columns missing")
+    finance = (M / "chapters" / "07-interest.tex").read_text(encoding="utf-8")
+    for label in (r"\label{tab:mickens-7.1}", r"\label{tab:mickens-7.2}"):
+        require(label in finance, f"Mickens financial table lost: {label}")
+    require(r"\input{tables/" not in finance,
+            "Mickens financial tables still split into legacy source files")
     mmain = (M / "main.tex").read_text(encoding="utf-8")
     require(r"\usepackage{longtable}" in mmain, "Mickens longtable package absent")
     cat = (M / "frontmatter" / "original-figure-table-lists.tex").read_text(encoding="utf-8")

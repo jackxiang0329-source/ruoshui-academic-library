@@ -4,7 +4,7 @@ Ronald E. Mickens，*Difference Equations: Theory, Applications and Advanced Top
 
 ## 项目入口
 
-- [ElegantBook 4.7 主文件](main.tex)（XeLaTeX，A4）；[章节译稿](chapters/)；[插图源码](figures/)；[原著目录与出版信息](frontmatter/)；[表格](tables/)。
+- [ElegantBook 4.7 主文件](main.tex)（XeLaTeX，A4）；[章节译稿](chapters/)；[插图源码](figures/)；[原著目录与出版信息](frontmatter/)。
 - [术语表](terminology.md) · [翻译进度](progress.md) · [严格质检记录](quality-check.md)。
 - [两书编译及交付状态](../../docs/difference-equations-compile-status.md) · [数学翻译仓库历史 Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases)。
 
@@ -23,3 +23,5 @@ python3 scripts/build_difference_books.py --book mickens-difference-equations-zh
 ```
 
 要求安装 TeX Live / `xelatex` / `latexmk`、Noto CJK 与 TeX Gyre 字体、BibLaTeX、ElegantBook 所需宏包，以及 `pdfinfo` 或 `pypdf`。完整输出仅为 `books/mickens-difference-equations-zh/builds/full-elegantbook.pdf`（及 `.sha256`）；`builds/` 可由脚本自动创建。通过验收且需要提交 PDF 时，另执行脚本的 `--push` 参数。不要将历史短版预览视为全书。
+
+第 7 章的两张经济学表格（表 7.1 与表 7.2）现完整保存在[经济学章节](chapters/07-interest.tex)，无需独立的 `tables/` 文件夹。

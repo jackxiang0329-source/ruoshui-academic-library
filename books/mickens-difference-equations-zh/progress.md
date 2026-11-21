@@ -149,3 +149,9 @@
 - 删除此文件开头重复列出的第 2–26 批逐个 Git SHA 条目，改为链接历史提交；**所有原书页码／译文对应关系、数学问题、章节断点与后续里程碑仍保持原文**。
 - 完整 ElegantBook PDF 编译与交付状态统一维护在 [构建状态](../../docs/difference-equations-compile-status.md)，不再重复维护过期 Runner 状态和临时预览文件清单。
 - 本轮再次核查章节内部的 `\\input`：§3.6 的 `chapters/03-sturm-liouville.tex` 已从 `chapters/03-second-order.tex` 引入。**这些并非游离文件，不能删除。**
+
+
+### 第36批：精简财务表格文件（2026-11-21）
+
+- 将两张表 7.1（单利与复利）和 7.2（分期摊还）的 TeX 表格内容**逐字保留**并合并到 `chapters/07-interest.tex`，消除独立的两份小型 `.tex` 文件及空 `tables/` 文件夹；保留标签、表号、标题、数值及正文交叉引用。
+- `scripts/verify_difference_books.py` 新增“全部正式 TeX 片段均可从 `main.tex` 递归到达”的静态检查；保留章节、图形、ElegantBook 模板与既有审校记录，后续仍需真实 XeLaTeX 复编。
