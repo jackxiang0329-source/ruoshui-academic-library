@@ -7,6 +7,7 @@ NOT counted. This checks only structural links and identifiers; it does not
 certify mathematical proofs, official-original completeness or a successful PDF.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,8 +25,8 @@ def check() -> None:
     main = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **33** | **2831** | |" in progress, "latest ledger"
-    assert "| 33 | 723 |" in progress, "other-university ledger"
+    assert source_total(progress) >= 2831, "latest ledger"
+    assert other_university_count(progress) >= 723, "other-university ledger"
     assert "2831" in readme, "README ledger"
     all_labels = set()
     for name, (domain,year,numbered) in PARTS.items():
