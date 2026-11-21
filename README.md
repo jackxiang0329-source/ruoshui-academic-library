@@ -6,7 +6,7 @@
 
 **快速导航**
 
-[📚 中英双语书目](CATALOG.md) · [图书项目目录](books/README.md) · [差分方程双书编译状态](docs/difference-equations-compile-status.md) · [统一质量标准](docs/math-book-quality-standard.md) · [协作规则](AGENTS.md) · [翻译流程](docs/translation-workflow.md) · [Actions](../../actions) · [Releases](../../releases)
+[📚 中英双语书目](CATALOG.md) · [图书项目目录](books/README.md) · [差分方程双书编译状态](docs/difference-equations-compile-status.md) · [统一质量标准](docs/math-book-quality-standard.md) · [协作规则](AGENTS.md) · [翻译流程](docs/translation-workflow.md) · [Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions) · [Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases)
 
 ## 一、主要翻译项目
 
@@ -19,7 +19,7 @@
 | **《差分方程导论》**（Saber Elaydi，第三版） | [项目](books/elaydi-difference-equations-zh/) · [进度](books/elaydi-difference-equations-zh/progress.md) · [质检](books/elaydi-difference-equations-zh/quality-check.md) | 10 章源码已按章合并；合并后仍需重新完整编译及数学、视觉终审 |
 | **《差分方程：理论、应用与进阶专题》**（Ronald E. Mickens，第三版） | [项目](books/mickens-difference-equations-zh/) · [进度](books/mickens-difference-equations-zh/progress.md) · [质检](books/mickens-difference-equations-zh/quality-check.md) | 9 章源码已按章合并；合并后仍需重新完整编译及数学、视觉终审 |
 
-两书使用独立的 \`main.tex\` 与 ElegantBook 类文件。历史上分别实编出的 **270 页 / 325 页** A4 PDF 属于**按章合并前**的源码版本，不能作为当前主分支的编译验收结论；成品是否已上传、工作流是否成功及后续处理，以 [编译与交付状态](docs/difference-equations-compile-status.md) 和 [Actions](../../actions) 为准。
+两书使用独立的 `main.tex` 与 ElegantBook 类文件。历史上分别实编出的 **270 页 / 325 页** A4 PDF 属于**按章合并前**的源码版本，不能作为当前主分支的编译验收结论；成品是否已上传、工作流是否成功及后续处理，以 [编译与交付状态](docs/difference-equations-compile-status.md) 和 [Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions) 为准。
 
 ### 数学可视化、几何与数学小品
 
@@ -49,7 +49,7 @@
 
 ## 二、仓库结构
 
-\`\`\`text
+```text
 .
 ├── README.md                    # 首页与快速导航
 ├── CATALOG.md                   # 自动生成的中英双语书目
@@ -67,31 +67,31 @@
 ├── docs/                        # 规范、编译及迁移记录
 ├── scripts/                     # 书目、构建、检查工具
 └── .github/workflows/           # 自动验证及构建
-\`\`\`
+```
 
-上图是**推荐结构示意**，不是对每一本书现存文件的逐项承诺。不同图书可能有独立术语表、封面、附录或专用 QA 工具；迁移导航目录不一定包含 \`main.tex\`。
+上图是**推荐结构示意**，不是对每一本书现存文件的逐项承诺。不同图书可能有独立术语表、封面、附录或专用 QA 工具；迁移导航目录不一定包含 `main.tex`。
 
-**源码精简原则：** 每书保留唯一正式入口，正文优先按章合订；保留必要插图和数学测试。合并前后须检查 \`\\input\`、标签、交叉引用、图形路径和质检脚本，旧章节通过 Git 历史追溯，不能为了减少文件数而牺牲可复编性。
+**源码精简原则：** 每书保留唯一正式入口，正文优先按章合订；保留必要插图和数学测试。合并前后须检查 `\input`、标签、交叉引用、图形路径和质检脚本，旧章节通过 Git 历史追溯，不能为了减少文件数而牺牲可复编性。
 
 ## 三、如何继续翻译与质检
 
-1. 先读 [AGENTS.md](AGENTS.md) 和 [翻译流程](docs/translation-workflow.md)，然后查看目标书的 \`README.md\`、\`progress.md\`、\`quality-check.md\`。
+1. 先读 [AGENTS.md](AGENTS.md) 和 [翻译流程](docs/translation-workflow.md)，然后查看目标书的 `README.md`、`progress.md`、`quality-check.md`。
 2. 以远端实际分支与 commit 为基线，核实原著页码、章节/题号、既有 PR 与真正已验收的范围。
 3. 增量修改章节、插图、术语及相应记录；同步维护书目状态，避免重复翻译或覆盖已审定内容。
 4. 检查工作流及真实产物，记录仍未解决的问题和下轮断点。**PR 未合并不算进入主分支；Actions 未通过不算成功编译。**
 
 新书可从仓库根目录初始化（需 Python 3）：
 
-\`\`\`bash
+```bash
 python3 scripts/create_book_from_elegant.py my-new-book '中文书名'
-\`\`\`
+```
 
 新书须登记在 [books/catalog.json](books/catalog.json)，更新并检查双语目录：
 
-\`\`\`bash
+```bash
 python3 scripts/update_book_catalog.py
 python3 scripts/update_book_catalog.py --check
-\`\`\`
+```
 
 ## 四、LaTeX 编译与 PDF
 
@@ -99,15 +99,15 @@ python3 scripts/update_book_catalog.py --check
 - **普通图书：** 查看 [Build changed math books](.github/workflows/build-pdf.yml)；主要针对修改过的 TeX/图形进行构建。纯进度 Markdown 变更通常不重编 PDF。
 - **差分方程双书：** 使用 [专用工作流](.github/workflows/build-difference-books.yml)，或在具备 TeX Live、XeLaTeX、latexmk、中文字体和相关宏包的环境中执行：
 
-\`\`\`bash
+```bash
 python3 scripts/verify_difference_books.py
 python3 scripts/test_difference_math_batch32.py -v
 python3 scripts/build_difference_books.py
-\`\`\`
+```
 
-仅编译一本时可追加 \`--book elaydi-difference-equations-zh\` 或 \`--book mickens-difference-equations-zh\`。只有在实际构建、检查通过并确认工作树条件符合要求后，才按专用脚本说明考虑 \`--push\`；它会写入 PDF 文件，不应当作无副作用的测试选项。
+仅编译一本时可追加 `--book elaydi-difference-equations-zh` 或 `--book mickens-difference-equations-zh`。只有在实际构建、检查通过并确认工作树条件符合要求后，才按专用脚本说明考虑 `--push`；它会写入 PDF 文件，不应当作无副作用的测试选项。
 
-**下载与验收：** 进入 [Actions](../../actions) 查看当前运行结果、构建日志和临时 Artifacts；进入 [Releases](../../releases) 查看已有版本。私有仓库文件需要相应访问权限。历史 Release 的存在**不证明最新源码已编译或出版终审通过**。
+**下载与验收：** 进入 [Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions) 查看当前运行结果、构建日志和临时 Artifacts；进入 [Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases) 查看已有版本。私有仓库文件需要相应访问权限。历史 Release 的存在**不证明最新源码已编译或出版终审通过**。
 
 ## 五、质量标准与维护边界
 
