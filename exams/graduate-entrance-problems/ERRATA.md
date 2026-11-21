@@ -2,6 +2,10 @@
 
 | 来源及题号 | PDF 页 | 校读结果 |
 | --- | --- | --- |
+| 南开大学2003数分第三题 | 622 | 第一问原印为右极限$\lim_{x\to0^+}x^\alpha\ln(1+x^2)$，有有限值当且仅当$\alpha\ge-2$；若误作双侧极限，需$\alpha>-2$。另连续当且仅当$\alpha>-2$、可导当且仅当$\alpha>-1$。[逐项解析](forum-nankai-2003-analysis-01-08.tex)。 |
+| 南开大学2003数分第四题 | 622 | 题面印刷的一形式缺少清晰括号；按源书解析，应理解为$f(x^2+y^2)(x\,\mathrm dx+y\,\mathrm dy)$，其为势函数$\tfrac12\int_0^{x^2+y^2}f(s)\,\mathrm ds$的微分。若作$xf(x^2+y^2)\,\mathrm dx+y\,\mathrm dy$，取$f(s)=s$即非路径无关，故在源码中保留歧义与反例。[核校题解](forum-nankai-2003-analysis-01-08.tex)。 |
+| 苏州大学2004数分第五题 | 653 | 原参考解把$\partial/\partial x$误按$\cos\theta\,\partial_r-\sin\theta\,\partial_\theta$处理，遗漏$1/r$。正确算子为$\cos\theta\,\partial_r-(\sin\theta/r)\partial_\theta$；二阶导数还包含对系数求导形成的$u_r/r$与$u_\theta/r^2$项。[独立更正](forum-suzhou-2004-analysis-01-08.tex)。 |
+| 苏州大学2004数分第一题第二小问 | 649 | 方程$x^n+\cdots+x=1$在$n=1$时的唯一根$x_1=1$位于区间端点，不应笼统说全部$n\ge1$的根都在$(0,1)$。对$n\ge2$根位于$(1/2,2/3)$，极限仍为$1/2$。[逐项解析](forum-suzhou-2004-analysis-01-08.tex)。 |
 | 华中师范大学2008数分第1题第3小问 | 531 | 原卷仅说闭曲线正向、不经过原点；积分$\oint(x\,\mathrm dy-y\,\mathrm dx)/(x^2+9y^2)$依原点是否在曲线内部而取$2\pi/3$或$0$，不得擅定$2\pi/3$。详见[题解](forum-ccnu-2008-analysis-01-08.tex)。 |
 | 华中师范大学2008数分第8题第3小问 | 532 | 原印“若$u$在$\Omega\times[0,T)$上恒为零”与非平凡能量证明不相符；若字面理解仅为平凡零解；欲推导$E'(t)=-\int_\Omega u_t^2$须补Dirichlet边界$u|_{\partial\Omega}=0$（或使边界通量项为0的条件）。[源码](forum-ccnu-2008-analysis-01-08.tex)分述。 |
 | 华中师范大学2009数分第1题第1、3小问 | 533 | 极限中的$\alpha,\beta$没有在原印页面给出明确范围，不能直接宣称单一数值；曲线积分中心$(1,2)$也没有说明是否处于曲线内部，应按绕数分情形。[源码](forum-ccnu-2009-analysis-01-08.tex)。 |
