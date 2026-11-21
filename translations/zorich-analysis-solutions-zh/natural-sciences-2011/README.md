@@ -1,25 +1,47 @@
-# 卓里奇《数学分析与自然科学问题》（2011）习题全解
+# 卓里奇《数学分析与自然科学问题》2011：原书习题全解与原创拓展
 
-这是既有“卓里奇《数学分析》两卷习题详解”项目中的**独立附册**。
+本附册仍位于此前卓里奇《数学分析》课后习题解析项目目录中，不另建仓库。原书信息：Vladimir Zorich, *Mathematical Analysis of Problems in the Natural Sciences*, Springer 2011, DOI 10.1007/978-3-642-14813-2。
 
-书目：Vladimir Zorich, *Mathematical Analysis of Problems in the Natural Sciences*, Springer 2011, DOI 10.1007/978-3-642-14813-2。
+## 实际覆盖范围
 
-## 习题覆盖
+| 类别 | 题数 | 状态 |
+| --- | ---: | --- |
+| 原著 Part I §2.7 编号习题 1–10 | **10** | 中文解答稿已录入，第 6 题 (a)–(d) 均独立处理，共 13 个单元 |
+| 编者原创拓展 A：量纲、流体与湍流 | **12** | A-01–A-12 各有详解 |
+| 编者原创拓展 B：高维几何、信号与信息论 | **14** | B-01–B-14 各有详解 |
+| 编者原创拓展 C：热力学与接触几何 | **16** | C-01–C-16 各有详解 |
+| **合计** | **52** | 原书 10 道 + 明确标记的原创拓展 42 道 |
 
-对照用户上传的 148 页英文 PDF，原书唯一单列的 “Exercises” 小节为 Part I, Chapter 2, §2.7，原书印刷页 16–18（上传 PDF 第 29–31 页）。该节 1–10 题已全部给出独立中文详细解答；第 6 题的 (a)–(d) 四小问分别解决，共 13 个独立解答单元。
+依据所提供的 148 页 PDF，原书唯一独立列出的课后习题章节为 Part I Chapter 2 §2.7（印刷页 16–18，PDF 第 29–31 页）。其余正文含讲解实例和研究讨论，并没有第二套独立标号的 Exercises 习题。因此，42 道新题绝不冒充原著原题。原《Mathematical Analysis》第一、二卷现有的 759 道及其质检台账也不因此变动。
 
-- [main.tex](main.tex)：独立 ElegantBook 编译入口。
-- [solutions.tex](solutions.tex)：原书 10 题的证明、计算、假设及关键勘误。
-- [quality-check.md](quality-check.md)：逐题完成情况与质量限制。
+## 项目文件
 
-## 编译
+- [main.tex](main.tex)：整册 ElegantBook 主文件，按原书 10 道、原创 A、B、C 四部分编排。
+- [solutions.tex](solutions.tex)：原书编号习题的中文问题要旨、推导和特殊勘误。
+- [extensions-part-i.tex](extensions-part-i.tex)：原创 A 系列 12 题。
+- [extensions-part-ii.tex](extensions-part-ii.tex)：原创 B 系列 14 题。
+- [extensions-part-iii.tex](extensions-part-iii.tex)：原创 C 系列 16 题。
+- [source-map.md](source-map.md)：原著章节主题与原创新题逐组对应。
+- [quality-check.md](quality-check.md)：数学假设、发现的问题与审校边界。
+- [progress.md](progress.md)：本附册的状态快照。
+- [qa/check_companion.py](qa/check_companion.py)：核对 10+42 题编号、解答段、TeX 结构和部分数值。
+- [Makefile](Makefile)：在仓库环境中进行 QA 和 XeLaTeX 编译。
 
-在本目录运行 XeLaTeX（CTeX、ElegantBook 等依赖同旧项目）。设置 TEXINPUTS 以指向仓库根目录的 templates/elegantbook，再以 latexmk -xelatex main.tex 编译。
+## 编译与 QA
 
-## 必须保留的注释
+在此目录内运行 Python 3 的结构检查：
 
-- 第 5 题原式右端为**质量流率**，原书却把左端称作速度。已分开给出体积流率、质量流率、平均速度及 Poiseuille 推导；维度检查不能单独导出全部数值常数。
-- 第 9 题 \(\nu/T\) 并非真正无量纲，需借助 \(h/k_B\)；频率谱最大值与波长谱最大值位置不同。
-- 第 10 题用题设的 \(h\)，并非标准约化 \(\hbar\)。
+    python3 qa/check_companion.py
 
-本附册**不改变**原有两卷 759 道习题的主稿、题号及其 CSV 台账。首次草拟与针对量纲的逻辑检查已完成；尚未进行独立专家终验或 XeLaTeX 编译 / PDF 逐页视觉审校。不可宣称出版级质检通过。
+或使用 Makefile：
+
+    make qa
+    make pdf
+
+后者依赖仓库已有 templates/elegantbook、XeLaTeX、CTeX 中文字体及 latexmk。GitHub Actions 中另设相应的自动结构与数值检查工作流。**目前没有经实测通过的 PDF 编译、逐页视觉审校或第三方独立数学证明终验记录**；不可把自动检查当作出版级验收。
+
+## 重要勘误
+
+原书 §2.7 第 5 题的原式右端是 **质量流率** 而不是文字中所称的速度；题解还分别推导体积流率和平均速度。第 9 题须区分频率谱和波长谱的峰值。第 10 题明确使用 Planck 常数 h，而不是约化常数 hbar。
+
+为避免复制受版权保护的教材正文，本附册仅给出简短中文问题要旨、原创数学推导、独立编拟的拓展练习。来源页码以用户自己的 PDF 为准。
