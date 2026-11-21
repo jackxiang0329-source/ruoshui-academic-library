@@ -159,3 +159,5 @@
 - Elaydi 原著索引印页 531–539 的 **702 个英文词目**现均附有中文译名或数学符号解释，原英文词目及原著页码完整保留。
 - 本轮补译最后 **17 个专有姓名**（Costantino、Dannan、Dennis、Desharnais、Eynden、Gyori、Haddock、Hautus、Henrici、Henson、Hooker、Kreuser、Kuang、Kulenovic、Kuruklis、Meschkowski、Pituk 等，含合著者），出于学术谨慎明确标注“暂译”；这些中文音译不是已有标准译名的认证。
 - 校对脚本应检查索引 702 条及完整标注，后续仍需逐页确认与原著索引的印刷细节和全书 PDF 实际编译。
+
+- 第32批严校：新增 9 组跨两书公式的精确/数值回归测试，已在独立 Python 标准库环境通过；GitHub `scripts/test_difference_math_batch32.py` 中有复现入口。

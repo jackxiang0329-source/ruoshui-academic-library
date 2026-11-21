@@ -112,6 +112,7 @@ def main() -> None:
                 "--push requires a clean main branch; resolve local changes first"
             )
     command(sys.executable, str(ROOT / "scripts" / "verify_difference_books.py"))
+    command(sys.executable, str(ROOT / "scripts" / "test_difference_math_batch32.py"), "-v")
     selected = BOOKS if args.book == "all" else (args.book,)
     paths = []
     for book in selected:
