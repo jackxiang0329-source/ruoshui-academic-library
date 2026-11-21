@@ -22,7 +22,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 def main():
     master = (ROOT / "main.tex").read_text(encoding="utf-8")
     progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **21** | **2790** | |" in progress
+    assert "| **合计** | | **29** | **2798** | |" in progress
     labels = set()
     total = 0
     for filename, (prefix, n) in EXPECTED.items():
