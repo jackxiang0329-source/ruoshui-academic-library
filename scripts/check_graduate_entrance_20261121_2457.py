@@ -3,7 +3,7 @@
 
 Validates exact original numbering, one solved exercise per source label,
 balanced LaTeX environments and braces, uniqueness against older TeX files,
-one-time ElegantBook inclusion and the current 2510 item source ledger.
+one-time ElegantBook inclusion and the current 2567 item source ledger.
 Proof review, scan fidelity, and successful XeLaTeX build remain separate gates.
 """
 from pathlib import Path
@@ -45,7 +45,7 @@ def braces_balanced(s: str) -> bool:
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **53** | **2510** | |" in progress
+    assert "| **合计** | | **57** | **2567** | |" in progress
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     seen: set[str] = set()
     total = 0
@@ -95,7 +95,7 @@ def main() -> None:
     print("PASS: 87 source-numbered original questions and 87 solutions.")
     print("PASS: 14 TeX files, no duplicate IDs, brace and environment balance.")
     print("PASS: all expected numbers from 17-1-22 to 18-2-22 and one-time inputs.")
-    print("Source ledger: previous 2370 + 87 + 53 = 2510.")
+    print("Source ledger: previous 2370 + 87 + 53 + 57 = 2567.")
     print("Mathematical proof audit and successful XeLaTeX build NOT implied.")
 
 
