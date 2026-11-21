@@ -72,10 +72,10 @@
 | 401–405 | 425–429 | §8.7 微分与差分混合方程，例 A–E 及式 (8.266)–(8.303) | [微分与差分混合方程](chapters/chapter-08.tex) |
 | 406–415（至 §8.9 之前） | 430–439 | §8.8 Euler 多项式、Fourier 展开、生成函数与 Euler 数，式 (8.304)–(8.370b) 与表 8.1–8.2 | [Euler 多项式](chapters/chapter-08.tex) |
 | 415–426（至 §8.10 之前） | 439–450 | §8.9 函数方程，含 Jensen、Pexider、积分型及 D’Alembert 等 14 小节，式 (8.371)–(8.473) | [函数方程](chapters/chapter-08.tex) |
-| 427–435（至 §8.11 之前） | 451–459 | §8.10 单位圆函数方程、Jacobi 椭圆函数、相位与广义正弦余弦、Bessel 展开，式 (8.474)–(8.540) | [单位圆函数方程](chapters/08-unit-circle-equation.tex) |
-| 435–447（至章末说明之前） | 459–471 | §8.11 八小节常微分与偏微分方程精确离散化，式 (8.541)–(8.637) | [精确离散化](chapters/08-exact-discretizations.tex) |
-| 447–449 | 471–473 | 第 8 章说明与参考文献 | [第 8 章说明与参考文献](chapters/08-notes.tex) |
-| 450–458 | 474–482 | 第 8 章习题 8.1–8.66 | [第 8 章习题](chapters/08-exercises.tex) |
+| 427–435（至 §8.11 之前） | 451–459 | §8.10 单位圆函数方程、Jacobi 椭圆函数、相位与广义正弦余弦、Bessel 展开，式 (8.474)–(8.540) | [单位圆函数方程](chapters/chapter-08.tex) |
+| 435–447（至章末说明之前） | 459–471 | §8.11 八小节常微分与偏微分方程精确离散化，式 (8.541)–(8.637) | [精确离散化](chapters/chapter-08.tex) |
+| 447–449 | 471–473 | 第 8 章说明与参考文献 | [第 8 章说明与参考文献](chapters/chapter-08.tex) |
+| 450–458 | 474–482 | 第 8 章习题 8.1–8.66 | [第 8 章习题](chapters/chapter-08.tex) |
 | 459–461 | 483–485 | 第 9 章引言、§9.1 Reluga 模型的保非负格式与总量守恒结构 | [Reluga 模型](chapters/09-reluga.tex) |
 | 462–465 | 486–489 | §9.2 分数幂阻尼振子的 Fourier 展开和慢变振幅 | [分数幂阻尼](chapters/09-fractional-damping.tex) |
 | 466–469（至 §9.4 之前） | 490–493 | §9.3 Michaelis–Menten 方程的 Lambert W 精确格式 | [Michaelis–Menten 方程](chapters/09-michaelis-menten.tex) |
