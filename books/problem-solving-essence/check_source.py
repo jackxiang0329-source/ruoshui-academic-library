@@ -7,10 +7,10 @@ import json
 import hashlib
 
 ROOT = Path(__file__).resolve().parent
-EVIDENCE = ROOT / "qa" / "evidence"
+EVIDENCE = ROOT / "qa"
 # All original CSV/JSON source maps are preserved verbatim in one SHA-indexed file.
 # This is an in-memory reader; no temporary files or data edits are required.
-_EVIDENCE = json.loads((EVIDENCE / "BUNDLE.json").read_text(encoding="utf-8"))["files"]
+_EVIDENCE = json.loads((EVIDENCE / "EVIDENCE.json").read_text(encoding="utf-8"))["files"]
 assert len(_EVIDENCE) == 57, "expected 57 consolidated source-evidence artifacts"
 
 

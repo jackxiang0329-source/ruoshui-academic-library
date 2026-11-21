@@ -10,9 +10,9 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-EVIDENCE = ROOT / "qa" / "evidence"
+EVIDENCE = ROOT / "qa"
 # Archived source-page CSV and JSON reports are read in memory, not regenerated.
-_EVIDENCE = json.loads((EVIDENCE / "BUNDLE.json").read_text(encoding="utf-8"))["files"]
+_EVIDENCE = json.loads((EVIDENCE / "EVIDENCE.json").read_text(encoding="utf-8"))["files"]
 assert len(_EVIDENCE) == 76, "expected 76 source-evidence artifacts"
 
 

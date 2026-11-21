@@ -9,8 +9,8 @@
 | 《数学分析题解精粹》历史数学复核 `qa/reviews/` | 52 | **1** | [带原文件名/锚点的全文历史](../books/problem-solving-essence/qa/reviews/HISTORY.md) |
 | 《典型问题与方法》历史数学复核 `qa/reviews/` | 61 | **1** | [带原文件名/锚点的全文历史](../books/typical-problems-methods/qa/reviews/HISTORY.md) |
 | Aksoy已完成阶段独立 QA 脚本 | 24 | **1 源码档案** | [逐份源码及SHA](../translations/aksoy-real-complex-analysis-zh/qa/scripts/LEGACY_QA.md) |
-| 《题解精粹》 `qa/evidence/` 来源证据 | 57 | **1 JSON + 1 README** | [57条记录、原SHA与字节数](../books/problem-solving-essence/qa/evidence/BUNDLE.json) |
-| 《典型问题与方法》 `qa/evidence/` 来源证据 | 76 | **1 JSON + 1 README** | [76条记录、原SHA与字节数](../books/typical-problems-methods/qa/evidence/BUNDLE.json) |
+| 《题解精粹》 `qa/evidence/` 来源证据 | 57 | **1 JSON** | [57条记录、原SHA与字节数](../books/problem-solving-essence/qa/EVIDENCE.json) |
+| 《典型问题与方法》 `qa/evidence/` 来源证据 | 76 | **1 JSON** | [76条记录、原SHA与字节数](../books/typical-problems-methods/qa/EVIDENCE.json) |
 
 对证据 JSON 的**133项原 Git Blob SHA-1 已独立逐条重算并全部一致**；
 两书各自的 `check_source.py` / `check_structure.py` 同时改成
@@ -19,9 +19,9 @@
 [第二轮精简前备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-deep-simplify-2026-11-22)
 从 GitHub 提取。
 
-**统计：**第一阶段结束时1,564个受跟踪文件；第二阶段减少**263个**，
-现在共有**1,301个受跟踪文件**（相对最初1,595个共减少294个），
-并保留**96个有实际内容的目录**。本轮没有删除任何题目或答案TeX、
+**统计：**第一阶段结束时1,564个受跟踪文件；第二阶段减少**265个**，
+现在共有**1,299个受跟踪文件**（相对最初1,595个共减少296个），
+并保留**94个有实际内容的目录**。本轮没有删除任何题目或答案TeX、
 数学图形、译文正文、原始资料PDF/ZIP、公开阅读PDF、当前可执行出版和
 数学质检门禁。目录仍然保留，是为保持各书项目、源图与出版路径独立；
 合并源文件夹只是把目录数压低，不代表正确精简。
