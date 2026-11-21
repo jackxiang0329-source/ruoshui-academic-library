@@ -1,80 +1,132 @@
-# 三千弱水 · 数学翻译与排版仓库
+# 三千弱水 · 数学译著与 LaTeX 排版
 
-**主要入口** · [双语书目](CATALOG.md) · [图书项目](books/README.md) · [翻译流程](docs/translation-workflow.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+> 数学著作中文翻译、数学内容审校、插图复绘与 ElegantBook / XeLaTeX 排版的长期维护仓库。
 
-数学分析相关的 9 套译著现于[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)维护，旧项目路径保留导航和迁移前快照入口。
+本仓库为 **Private**，主要保存可追溯的译稿源码、图形、术语和质量记录。**译稿完成、源码检查通过、PDF 编译成功、出版级终审通过是不同状态**，不能相互替代。
 
-📚 **[数学译著中英双语目录（按中文书名、作者、学科查找）](CATALOG.md)**｜[图书元数据](books/catalog.json)
+**快速导航**
 
-**历史译稿恢复公告（2026-10-27）**：已将 `math-book-translations` 的 **14 本历史译稿恢复至私有主分支 `main`**，与原有 10 本当时合计 **24 本**。请查看 [当时书目](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/b90c7400a468e656c205e7123c0497ecf50203f4/CATALOG.md) 和 [696/714 原始文件 SHA 核验、18 份 PDF/ZIP 缺件与恢复说明](docs/legacy-books-branch-status.md)。14 本仍全部保留 `.migration-pending`，不代表数学、编译或版权验收通过；[历史迁移分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26) 和 [Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40) 保留用于溯源，但请勿直接以旧分支覆盖最新 `main`。
+[📚 中英双语书目](CATALOG.md) · [图书项目目录](books/README.md) · [差分方程双书编译状态](docs/difference-equations-compile-status.md) · [统一质量标准](docs/math-book-quality-standard.md) · [协作规则](AGENTS.md) · [翻译流程](docs/translation-workflow.md) · [Actions](../../actions) · [Releases](../../releases)
 
-书目索引含现有译著的中英文书名、原著作者、内容简介、翻译与质检进度、源码和 PDF/PR 链接。新书录入 `books/catalog.json` 后运行 `python3 scripts/update_book_catalog.py` 更新目录；独立 CI 检查索引与图书文件夹的一致性。
+## 一、主要翻译项目
 
-这是一个用于长期维护数学书籍中文翻译、ElegantBook / LaTeX 排版、插图校对和数学质检的**私有仓库**。
+完整的中英文书名、原著作者、学科分类、译稿阶段、质检记录和链接统一在 **[CATALOG.md](CATALOG.md)** 查询；下表作为首页的快捷入口，不复制容易过期的逐轮统计。
 
-## 主分支 TeX 精简实绩（2026-10-28）
+### 差分方程专题
 
-按原定“先合订、再合并到主分支、避免碎片化文件”的整理目标，七本书的八个源码合订 PR 已正式 squash 合并到 `main`。GitHub 主分支完整 Git Tree 已回读核实，仓库全部 TeX **953 → 611（净减少342份）**；这不是仅存在于工作分支的计划数字。
+| 图书 | 源码与记录 | 当前需要关注的事项 |
+| --- | --- | --- |
+| **《差分方程导论》**（Saber Elaydi，第三版） | [项目](books/elaydi-difference-equations-zh/) · [进度](books/elaydi-difference-equations-zh/progress.md) · [质检](books/elaydi-difference-equations-zh/quality-check.md) | 10 章源码已按章合并；合并后仍需重新完整编译及数学、视觉终审 |
+| **《差分方程：理论、应用与进阶专题》**（Ronald E. Mickens，第三版） | [项目](books/mickens-difference-equations-zh/) · [进度](books/mickens-difference-equations-zh/progress.md) · [质检](books/mickens-difference-equations-zh/quality-check.md) | 9 章源码已按章合并；合并后仍需重新完整编译及数学、视觉终审 |
 
-| 书籍 | 原主分支 TeX | 现主分支 TeX | 已合并 PR |
-|---|---:|---:|---|
-| 《数学太空漫游》 | 212 | 147 | [#43](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/43) |
-| 《应用代数》 | 112 | 22 | [#47](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/47) |
-| 《数学证明：向高等数学过渡》 | 62 | 28 | [#51](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/51) |
-| 《数学小品》 | 100 | 40 | [#52](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/52)、[#69](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/69) |
-| 《数学图标》 | 74 | 33 | [#53](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/53) |
-| 《一学期概率论教程》 | 19 | 17 | [#70](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/70) |
-| 《实分析与复分析基础》 | 118 | 68 | [#60](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/60) |
+两书使用独立的 \`main.tex\` 与 ElegantBook 类文件。历史上分别实编出的 **270 页 / 325 页** A4 PDF 属于**按章合并前**的源码版本，不能作为当前主分支的编译验收结论；成品是否已上传、工作流是否成功及后续处理，以 [编译与交付状态](docs/difference-equations-compile-status.md) 和 [Actions](../../actions) 为准。
 
-合订前已分别核验原始 Git Blob SHA 与主稿输入路径；原始章节由 Git 历史和合订源码内的旧文件名/SHA 标记保留溯源。**以上仅证明源码整理已落在主分支，不等于全书数学终审、XeLaTeX 三轮或 PDF 逐页验收通过。** 近期 GitHub Actions 存在 Runner 在执行步骤前即失败的情况；构建/出版状态须以实际成功记录为准。Aksoy 的 `.migration-pending` 保持不变。后续更改应直接维护已合订的章节，不要再次按页拆散。
+### 数学可视化、几何与数学小品
 
-## 全部数学图书统一规范
+- [《数学可视化：用图像理解数学》](books/math-made-visual-cn/)
+- [《数学图标：二十个关键图像的探索》](books/icons-of-mathematics-zh/)
+- [《数学太空漫游：21世纪的立体几何》](books/mathematical-space-odyssey-zh/)
+- [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/)
+- [《数学小品（第一卷、第二卷合订本）》](books/mathematical-tapas-zh/)
 
-本仓库以 **[数学图书翻译与出版统一执行规范](docs/math-book-quality-standard.md)** 为数学图书默认操作标准：原著完整逐项翻译、数学正确性优先、规范简体中文及术语表、TikZ/PGFPlots忠实插图、ElegantBook 4.7＋A4＋XeLaTeX、六类独立质量控制、GitHub可追溯交付和真实构建验收。项目明确的特殊要求优先。自动连续推进只在收到请求且工具/输入允许时实际执行；未通过的工作流、缺失源页和整书PDF未验收状态必须如实报告。
+### 数学证明、代数与概率
 
-## 目录
+- [《数学证明：向高等数学过渡》](books/mathematical-proofs-transition-zh/)
+- [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/)
+- [《应用代数：密码学、秘密共享、纠错等》](books/slinko-algebra-for-applications-zh/)
+- [《一学期概率论教程》](books/misiewicz-probability-zh/)
 
-- `books/<book-id>/`：每本书一个独立项目，包含 `main.tex`、`chapters/`、`figures/`、`progress.md`、`quality-check.md`。
-- `templates/elegantbook/`：新书初始化模板（复制整个目录到 `books/<book-id>/`）。
-- `docs/translation-workflow.md`：ChatGPT 分轮协作规范。
-- `.github/workflows/build-pdf.yml`：仅针对已改动的书籍使用 XeLaTeX 编译。
+### 历史迁入、待进一步验收的项目
 
-## 使用方法
+- [《伽罗瓦理论导论》](books/hernandez-laszlo-galois-theory-zh/)
+- [《哥德巴赫猜想：选论》](books/goldbach-conjecture-essays-zh/)
+- [《数论中未解决的问题》](books/unsolved-number-theory-problems-zh/)
+- [《未解决的数学问题选编》](books/unsolved-mathematical-problems-zh/)
+- [《未解决的数论及几何问题》](books/unsolved-number-theory-geometry-zh/)
+- [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/)
 
-1. 从 `templates/elegantbook/` 复制文件到 `books/<book-id>/`（book-id 仅使用英文字母、数字、短横线和下划线）。
-2. 将该书 `main.tex` 与已完成的章节、原始插图放入对应目录。
-3. 每轮对话只提交改过的章节与质检记录，不上传整书 PDF 或 ZIP。
-4. 提交到 `main` 后，GitHub Actions 自动编译本次改动的书籍。成功后会更新对应 Release 的 PDF。
-5. 点击仓库的 `Actions` 查看编译日志，点击 `Releases` 获取已发布书籍的最新 PDF。已有 Release 的书籍，新的临时 Actions PDF 保留 3 天；尚无 Release 的书籍暂保留 14 天。连续提交时自动取消同书过时的构建任务。
+**项目归属说明：** 数学分析方向的已迁移译著统一在 [ruoshui-math-analysis / translations](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations) 维护；本仓库保留相关跳转入口，不应把迁移占位目录当作仍在这里维护的完整译稿。历史迁入、缺件和核验状态详见 [迁移记录](docs/legacy-books-branch-status.md)。
 
-## 固定下载入口
+## 二、仓库结构
 
-每本书（例：`math-made-visual-cn`）成功构建后，对应：
+\`\`\`text
+.
+├── README.md                    # 首页与快速导航
+├── CATALOG.md                   # 自动生成的中英双语书目
+├── AGENTS.md                    # 长期协作与交接规则
+├── books/
+│   ├── catalog.json             # 书目数据源
+│   └── <book-id>/
+│       ├── README.md            # 单书说明
+│       ├── main.tex             # 正式编译入口
+│       ├── chapters/            # 章节译稿（按书实际情况组织）
+│       ├── figures/             # 必要图片、图形资源
+│       ├── progress.md          # 翻译范围与下一断点
+│       └── quality-check.md     # 数学、语言、插图、编译质检
+├── templates/elegantbook/       # 新建图书模板
+├── docs/                        # 规范、编译及迁移记录
+├── scripts/                     # 书目、构建、检查工具
+└── .github/workflows/           # 自动验证及构建
+\`\`\`
 
-`https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/book-math-made-visual-cn-latest/math-made-visual-cn.pdf`
+上图是**推荐结构示意**，不是对每一本书现存文件的逐项承诺。不同图书可能有独立术语表、封面、附录或专用 QA 工具；迁移导航目录不一定包含 \`main.tex\`。
 
-**注意：私有仓库的 PDF 仅授权账户可以访问；该 URL 不可作为公开直链。**
+**源码精简原则：** 每书保留唯一正式入口，正文优先按章合订；保留必要插图和数学测试。合并前后须检查 \`\\input\`、标签、交叉引用、图形路径和质检脚本，旧章节通过 Git 历史追溯，不能为了减少文件数而牺牲可复编性。
 
-## 数据与版权
+## 三、如何继续翻译与质检
 
-- 原版 PDF（尤其是受版权保护的扫描书籍）建议放在你自己的受控存储，不要直接提交到 Git。
-- `*.pdf`、`*.zip`、`*.aux` 等新增构建产物默认被忽略；**历史上已追踪的教材插图 PDF 是编译输入，不能作为缓存删除**。整书 PDF 使用 Actions 产物和 Release 分发。
-- 逐章保留数学正确性、插图、定理编号、术语统一、中文行文等质检记录。
-- 不要在仓库中提交令牌、密钥或个人隐私文件。
+1. 先读 [AGENTS.md](AGENTS.md) 和 [翻译流程](docs/translation-workflow.md)，然后查看目标书的 \`README.md\`、\`progress.md\`、\`quality-check.md\`。
+2. 以远端实际分支与 commit 为基线，核实原著页码、章节/题号、既有 PR 与真正已验收的范围。
+3. 增量修改章节、插图、术语及相应记录；同步维护书目状态，避免重复翻译或覆盖已审定内容。
+4. 检查工作流及真实产物，记录仍未解决的问题和下轮断点。**PR 未合并不算进入主分支；Actions 未通过不算成功编译。**
 
-## 长期默认协作与跨会话恢复
+新书可从仓库根目录初始化（需 Python 3）：
 
-- **仓库规则**：先读 [AGENTS.md](AGENTS.md)，再读 [增量翻译工作流](docs/translation-workflow.md)。
-- **续译质检**：从目标书 `progress.md` 与 `quality-check.md` 查找最后已核验的页/题及 commit；只修改变化章节。
-- **减少无效构建**：普通书籍的 `progress.md`、质检 Markdown 报告更新不触发重编；修改 TeX / 图形 / 构建脚本才重编。Actions 手动触发时可指定 `book`（留空或 `all` 为全部普通书）。
-- 即使删掉此聊天，仓库中的规则与进度依然保留；新对话应先读取以上文件，不能假定自动继承旧聊天记忆。
+\`\`\`bash
+python3 scripts/create_book_from_elegant.py my-new-book '中文书名'
+\`\`\`
 
+新书须登记在 [books/catalog.json](books/catalog.json)，更新并检查双语目录：
 
-## 官方 ElegantBook 4.7 中文新书模板
+\`\`\`bash
+python3 scripts/update_book_catalog.py
+python3 scripts/update_book_catalog.py --check
+\`\`\`
 
-- [中文数学教材模板（官方 4.7）](templates/elegantbook/README.md)：中文正文、官方章节与定理环境、A4 / XeLaTeX。
-- [TikZ 原创数学封面](templates/elegantbook/cover-design.tex)：星轨、晶格、波纹、星图四类；书籍专属随机种子保证每本书有所不同且可复编。
-- [一键初始化新书](scripts/create_book_from_elegant.py)：`python3 scripts/create_book_from_elegant.py my-book '数学新书'`。
-- [Actions 四套封面构建检查](.github/workflows/elegantbook-template.yml)，构建通过后在 Actions 下载 PDF。
+## 四、LaTeX 编译与 PDF
 
-> 部分已有书籍仍使用旧的自制同名兼容类，需逐书迁移测试。本次不直接覆盖这些书籍的排版类，以免破坏既有内容。
+- **排版基准：** 官方 ElegantBook 4.7、A4、XeLaTeX；使用可追溯的 TeX/TikZ 图形与规范的中文术语。部分历史项目仍有兼容类文件，应逐书验证，不可直接批量替换。
+- **普通图书：** 查看 [Build changed math books](.github/workflows/build-pdf.yml)；主要针对修改过的 TeX/图形进行构建。纯进度 Markdown 变更通常不重编 PDF。
+- **差分方程双书：** 使用 [专用工作流](.github/workflows/build-difference-books.yml)，或在具备 TeX Live、XeLaTeX、latexmk、中文字体和相关宏包的环境中执行：
+
+\`\`\`bash
+python3 scripts/verify_difference_books.py
+python3 scripts/test_difference_math_batch32.py -v
+python3 scripts/build_difference_books.py
+\`\`\`
+
+仅编译一本时可追加 \`--book elaydi-difference-equations-zh\` 或 \`--book mickens-difference-equations-zh\`。只有在实际构建、检查通过并确认工作树条件符合要求后，才按专用脚本说明考虑 \`--push\`；它会写入 PDF 文件，不应当作无副作用的测试选项。
+
+**下载与验收：** 进入 [Actions](../../actions) 查看当前运行结果、构建日志和临时 Artifacts；进入 [Releases](../../releases) 查看已有版本。私有仓库文件需要相应访问权限。历史 Release 的存在**不证明最新源码已编译或出版终审通过**。
+
+## 五、质量标准与维护边界
+
+以 [数学图书翻译与出版统一执行规范](docs/math-book-quality-standard.md) 为准，分别留痕：
+
+1. **Q1 原著覆盖：** 正文、公式、图表、习题、答案、附录、参考文献与索引。
+2. **Q2 数学正确性：** 命题条件、公式、定理、证明和必要的独立验算。
+3. **Q3 图表准确性：** 图形语义、比例、标号、对应原页与 TikZ 复绘。
+4. **Q4 中文与术语：** 译文忠实、表达自然、专名及记号统一。
+5. **Q5 PDF 视觉：** 真实编译后检查中文字体、公式溢出、版面与页码。
+6. **Q6 回归与复编：** 依赖齐全、交叉引用稳定、干净环境可重复构建。
+
+每项应标注**检查范围、结果、证据和遗留问题**；自动化测试不能替代全书逐页的数学及视觉终审。
+
+- 原版受版权限制的书籍和扫描 PDF 使用授权且受控的存储；不要随意提交、公开或分发。
+- Git 主要保存可维护的源码、必要的图片资源与检查记录；构建产物按各书实际工作流管理。已纳入源码依赖的历史 PDF 图形不得当作临时缓存删除。
+- 不提交 API 密钥、令牌和隐私文件；不擅自更改仓库可见性。
+- 过往迁入与源码精简可通过 [历史恢复及缺件记录](docs/legacy-books-branch-status.md)、[迁移快照](docs/legacy-source-snapshot/README.md) 和 Git 提交历史追溯；旧阶段的 TeX 数量和成功状态不作为当前进度。
+
+---
+
+**维护原则：以源码为准、以核验为据、以真实构建为交付依据。**
