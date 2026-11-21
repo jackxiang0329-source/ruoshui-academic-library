@@ -41,7 +41,7 @@ def braces_balanced(s: str) -> bool:
 
 def verify() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **87** | **2457** | |" in ledger
+    assert "| **合计** | | **53** | **2510** | |" in ledger
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     fresh: set[str] = set()
     total = 0
@@ -78,7 +78,7 @@ def verify() -> None:
     assert "forum:yunnan:2003:3" in fresh
     assert "forum:yunnan:2004:analysis:10" in fresh
     print("OK: 86 distinct scanned-source problems + 86 solutions, 10 TeX files.")
-    print("Source ledger: prior 2284 + 86 + 87 = 2457.")
+    print("Source ledger: prior 2284 + 86 + 87 + 53 = 2510.")
     print("Note: a complete proof audit and successful XeLaTeX compilation are separate.")
 
 
