@@ -1,3 +1,6 @@
+% 第 01 章汇总：按历史文件加载顺序原样合并；源码边界见下方注释。
+
+% ===== BEGIN chapters/01-introduction.tex =====
 \chapter{一阶差分方程的动力学}
 
 % 原书 pp. 1–2，上传 PDF pp. 19–20。
@@ -914,3 +917,535 @@ rsolve({p(n+1)=a*p(n)+b,p(0)=p0},p(n));
  \end{enumerate}
 \end{enumerate}
 \FloatBarrier
+% ===== END chapters/01-introduction.tex =====
+
+% ===== BEGIN chapters/01-periodic-and-logistic.tex =====
+\section{周期点与周期轨道}\label{e:periodic}
+
+周期性是动力系统研究中继平衡点之后的另一个重要概念。例如，摆的运动是周期性的。在例 1.10 中，当供给者和消费者对价格的敏感程度相等时，价格只在两个数值之间交替。
+
+\medskip\noindent\textbf{定义 1.18}\quad 设 $b$ 在 $f$ 的定义域内。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若存在正整数 $k$ 使 $f^k(b)=b$，则称 $b$ 为 $f$（或式 (1.5.1)）的周期点。因此，$k$ 周期点就是 $f^k$ 的不动点，亦即差分方程
+\begin{equation*}
+  x(n+1)=g(x(n)),\qquad g=f^k
+  \tag{1.6.1}\label{e:periodic-iterate}
+\end{equation*}
+的平衡点。$b$ 的周期轨道 $O(b)=\{b,f(b),f^2(b),\ldots,f^{k-1}(b)\}$ 通常称为 $k$ 周期轨道。讨论一个周期轨道的周期时，取使 $f^k(b)=b$ 的最小正整数。
+\item 若存在正整数 $m$ 使 $f^m(b)$ 为 $k$ 周期点，则称 $b$ 为最终 $k$ 周期点。换言之，此时 $f^{m+k}(b)=f^m(b)$。
+\end{enumerate}
+
+从图上看，$k$ 周期点是 $f^k$ 的图像与对角线 $y=x$ 的交点的横坐标。图 \ref{fig:e-logistic-square-fixed} 给出 Logistic 映射 $f$ 的二次迭代图像。$f^2$ 有四个不动点，其中两个也是 $f$ 的不动点，另外两个组成一个 2 周期轨道。图 \ref{fig:e-logistic-cycle-web} 中，从 $x_0=0.3$ 出发的轨道趋于这个 2 周期轨道。图 \ref{fig:e-logistic-square-web} 表明，周期点 $x^*\approx0.445$ 作为 $f^2$ 的不动点是渐近稳定的。
+
+\noindent\textit{译注。} 原文称 $0.3$ 为最终 2 周期点。按定义 1.18(ii)，轨道必须在有限步后精确落到周期点上。图中的现象是渐近趋近。这里 $f$ 的系数与 $x_0$ 都是有理数，而这两个周期点是无理数。
+
+\input{figures/01-periodic-cycles.tex}
+
+还应注意，若式 (1.3.7) 中 $A=-1$，则 $f^2(p_0)=-(-p_0+B)+B=p_0$。因此，每一点都是 $f^2$ 的不动点（见图 1.10）。若某商品最初的单位价格为 $p_0$，价格便在 $p_0$ 与 $B-p_0$ 之间交替。两值相等时价格恒定。
+
+\medskip\noindent\textbf{例 1.19}\quad 再看帐篷映射所生成的差分方程，其中
+\[
+ T(x)=
+ \begin{cases}
+  2x,&0\le x\le\tfrac12,\\
+  2(1-x),&\tfrac12<x\le1.
+ \end{cases}
+\]
+它也可写作 $T(x)=1-2|x-\tfrac12|$。2 周期点需要从 $T^2$ 的不动点中寻找。直接计算得到
+\[
+ T^2(x)=
+ \begin{cases}
+  4x,& 0\le x<\tfrac14,\\
+  2(1-2x),&\tfrac14\le x<\tfrac12,\\
+  4(x-\tfrac12),&\tfrac12\le x<\tfrac34,\\
+  4(1-x),&\tfrac34\le x\le1.
+ \end{cases}
+\]
+它有四个不动点 $0,0.4,\tfrac23,0.8$（图 \ref{fig:e-tent-square-fixed}）。其中 $0$ 和 $\tfrac23$ 是 $T$ 的不动点，因此 $\{0.4,0.8\}$ 是 $T$ 唯一的 2 周期轨道。从图 \ref{fig:e-tent-square-web} 可以看出，$x^*=0.8$ 作为 $T^2$ 的不动点是不稳定的。
+
+图 \ref{fig:e-tent-cube-fixed} 给出 $T^3$ 的图像。直接计算可验证 $\{\tfrac27,\tfrac47,\tfrac67\}$ 是一个 3 周期轨道，因为
+\[
+ T(\tfrac27)=\tfrac47,\qquad T(\tfrac47)=\tfrac67,\qquad T(\tfrac67)=\tfrac27.
+\]
+借助计算机或计算器绘制阶梯图，可以考察 $T$ 的各阶迭代。帐篷映射具有每种正整数周期的周期点。对区间上的连续自映射，这是存在 3 周期轨道时共有的现象。Li 和 Yorke 在论文《周期三蕴含混沌》[92] 中给出了这一结果。
+
+\ElaydiTentCycleFigures
+\FloatBarrier
+
+下面考察周期点的稳定性。
+
+\medskip\noindent\textbf{定义 1.20}\quad 设 $b$ 为 $f$ 的 $k$ 周期点。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若 $b$ 是 $f^k$ 的稳定不动点，则称 $b$ 稳定。
+\item 若 $b$ 是 $f^k$ 的渐近稳定不动点，则称 $b$ 渐近稳定。
+\item 若 $b$ 是 $f^k$ 的不稳定不动点，则称 $b$ 不稳定。
+\end{enumerate}
+对这里考虑的连续映射，若 $b$ 具有某种稳定性，则其周期轨道
+\[
+ \{x(0)=b,\ x(1)=f(b),\ x(2)=f^2(b),\ldots,\ x(k-1)=f^{k-1}(b)\}
+\]
+上的每一点也具有同样的稳定性。因此，可以直接讨论整个 $k$ 周期轨道的稳定性。由于 $0.8$ 作为 $T^2$ 的不动点不稳定，图 \ref{fig:e-tent-square-web} 中帐篷映射的 2 周期轨道是不稳定的。图 \ref{fig:e-logistic-square-web} 中 Logistic 映射的 2 周期轨道则是渐近稳定的。
+
+研究式 (1.1.1) 的 $k$ 周期点 $b$ 的稳定性，归结为研究 $b$ 作为式 \eqref{e:periodic-iterate} 的平衡点的稳定性。因此，可把上一节的定理应用于 $f^k$。例如，定理 1.13 可改写如下。
+
+\medskip\noindent\textbf{定理 1.21}\quad 设 $O(b)=\{b=x(0),x(1),\ldots,x(k-1)\}$ 是连续可微函数 $f$ 的一个 $k$ 周期轨道。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|<1$，则 $O(b)$ 渐近稳定。
+\item 若 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|>1$，则 $O(b)$ 不稳定。
+\end{enumerate}
+
+\noindent\textbf{证明}\quad 由链式法则，对任一轨道点 $x(r)$ 有
+\[
+ (f^k)'(x(r))=\prod_{j=0}^{k-1} f'(x(j)).
+\]
+见本节习题第 12 题。将定理 1.13 应用于式 \eqref{e:periodic-iterate} 即得。 \hfill$\square$
+
+\medskip\noindent\textbf{例 1.22}\quad 考虑在区间 $[-2,2]$ 上定义的映射 $Q(x)=x^2-0.85$。求其 2 周期轨道并判定稳定性。
+
+\noindent\textbf{解}\quad $Q^2(x)=(x^2-0.85)^2-0.85$。考虑
+\begin{equation*}
+ Q^2(x)=x,\qquad\text{即}\qquad x^4-1.7x^2-x-0.1275=0.
+ \tag{1.6.2}\label{e:q-cycle-quartic}
+\end{equation*}
+此方程有四个根，其中两个是 $Q$ 的不动点，也就是方程
+\begin{equation*}
+ x^2-x-0.85=0
+ \tag{1.6.3}\label{e:q-cycle-fixed}
+\end{equation*}
+的根。将式 \eqref{e:q-cycle-quartic} 的四次多项式除以式 \eqref{e:q-cycle-fixed} 左边的多项式，剔除这两个根，得到
+\begin{equation*}
+ x^2+x+0.15=0.
+ \tag{1.6.4}\label{e:q-cycle-quadratic}
+\end{equation*}
+所以两个 2 周期点为
+\[
+ a=\frac{-1+\sqrt{0.4}}2,\qquad b=\frac{-1-\sqrt{0.4}}2.
+\]
+因 $|Q'(a)Q'(b)|=|(-1+\sqrt{0.4})(-1-\sqrt{0.4})|=0.6<1$，由定理 1.21(i)，2 周期轨道 $\{a,b\}$ 渐近稳定。
+
+\subsection*{第 1.6 节习题}
+\addcontentsline{toc}{subsection}{第 1.6 节习题}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 设差分方程 $x(n+1)=f(x(n))$ 有 2 周期轨道 $\{a,b\}$。证明，当 $|f'(a)f'(b)|<1$ 时它是渐近稳定的，当 $|f'(a)f'(b)|>1$ 时它是不稳定的。
+\item 设 $T$ 是例 1.17 中的帐篷映射。证明 $\{\tfrac29,\tfrac49,\tfrac89\}$ 是 $T$ 的不稳定 3 周期轨道。
+\item 设 $f(x)=-\tfrac12x^2-x+\tfrac12$。证明 $1$ 是 $f$ 的渐近稳定 2 周期点。
+\end{enumerate}
+
+第 4 至 6 题求 2 周期轨道并判定其稳定性。
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=4]
+\item $x(n+1)=3.5x(n)[1-x(n)]$。
+\item $x(n+1)=1-x(n)^2$。
+\item $x(n+1)=5-6/x(n)$。
+\item 设 $f(x)=ax^3-bx+1$，其中 $a,b\in\mathbb R$。求使 $\{0,1\}$ 成为吸引 2 周期轨道的 $a,b$。
+\end{enumerate}
+
+定义 Baker 映射 $B:[0,1]\to[0,1]$ 如下。第 8 至 10 题均使用此映射。
+\[
+ B(x)=
+ \begin{cases}
+  2x,&0\le x\le\tfrac12,\\
+  2x-1,&\tfrac12<x\le1.
+ \end{cases}
+\]
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=8]
+\refstepcounter{enumi}
+\item[*8.] （较难）绘制 $B$ 的图像，再求 $B$ 的 $n$ 周期点的个数。
+\item 绘制 $B^2$ 的图像，再求 $B$ 的 2 周期轨道。
+\item （较难）证明若 $m$ 为奇正整数，则 $x=k/m$ 是周期点，其中 $k=1,2,\ldots,m-1$。
+\item 考虑二次映射 $Q(x)=ax^2+bx+c$，$a\ne0$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 设 $\{d,e\}$ 是一个 2 周期轨道，且 $Q'(d)Q'(e)=-1$。证明该轨道渐近稳定。
+ \item 若 $\{d,e\}$ 是一个 2 周期轨道，且 $Q'(d)Q'(e)=1$，可以对它的稳定性作出什么判断？
+ \end{enumerate}
+\item （推广第 1 题。）设 $\{x(0),x(1),\ldots,x(k-1)\}$ 是式 (1.2.1) 的 $k$ 周期轨道。证明，当 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|<1$ 时它是渐近稳定的，当 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|>1$ 时它是不稳定的。
+\item 举出一个既有不动点又有 2 周期轨道的递减函数。
+\item 回答下列问题。
+ \begin{enumerate}[label=(\roman*)]
+ \item 递减映射能否有 $k>1$ 的 $k$ 周期轨道？
+ \item 递增映射能否有 $k>1$ 的 $k$ 周期轨道？
+ \end{enumerate}
+\end{enumerate}
+
+\medskip\noindent\textbf{Carvalho 引理}\quad Carvalho 在文献 [18] 中给出了一种寻找给定函数的周期点的方法。该方法以如下引理为基础。
+
+\medskip\noindent\textbf{引理 1.23}\quad 设 $k$ 为正整数，且 $x(n)$ 为 $k$ 周期序列。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若 $k>1$ 为奇数，且 $m=(k-1)/2$，则对所有 $n\ge1$，
+ \[
+ x(n)=c_0+\sum_{j=1}^{m}
+ \left(c_j\cos\frac{2jn\pi}{k}+d_j\sin\frac{2jn\pi}{k}\right).
+ \]
+\item 若 $k$ 为偶数，且 $k=2m$，则对所有 $n\ge1$，
+ \[
+ x(n)=c_0+(-1)^nc_m+\sum_{j=1}^{m-1}
+ \left(c_j\cos\frac{2jn\pi}{k}+d_j\sin\frac{2jn\pi}{k}\right).
+ \]
+\end{enumerate}
+
+\medskip\noindent\textbf{例 1.24 [23]}\quad 考虑方程
+\begin{equation*}
+ x(n+1)=x(n)\exp(r(1-x(n))).
+ \tag{1.6.5}\label{e:ricker}
+\end{equation*}
+该方程描述一种种群。在低密度时，种群近似按指数增长，在高密度时则倾向于减少。可将 $\lambda=\exp(r(1-x(n)))$ 看作依赖于密度的种群繁殖率。对于高密度时受流行病调节的单一物种种群，这是一个合理的模型。
+
+该方程的非零不动点为 $x^*=1$，且 $f'(1)=1-r$。因此，当 $0<r\le2$ 时，$x^*=1$ 渐近稳定（请验证 $r=2$ 的情形）。当 $r$ 增至 $2$ 并越过该值时，$x^*=1$ 失去稳定性，并产生一个渐近稳定的 2 周期轨道。由 Carvalho 引理，2 周期解可写成 $x(n)=a+(-1)^n b$。代入式 \eqref{e:ricker}，得
+\[
+ a-(-1)^n b=(a+(-1)^n b)\exp\bigl(r(1-a-(-1)^n b)\bigr).
+\]
+将 $n$ 换成 $n+1$，得
+\[
+ a+(-1)^n b=(a-(-1)^n b)\exp\bigl(r(1-a+(-1)^n b)\bigr).
+\]
+两式相乘，得到
+\[
+ a^2-b^2=(a^2-b^2)\exp(2r(1-a)).
+\]
+若 $a^2=b^2$，轨道中有一项为零，由递推式可知整个周期轨道恒为零。否则 $a=1$。故 2 周期解形如 $x(n)=1+(-1)^n b$。再次代入式 \eqref{e:ricker}，得到
+\[
+ 1-(-1)^n b=(1+(-1)^n b)\exp\bigl((-1)^{n+1}rb\bigr).
+\]
+令 $y=(-1)^{n+1}b$，则对真正的 2 周期轨道有
+\[
+ 1+y=(1-y)e^{ry},\qquad
+ r=\frac1y\ln\left(\frac{1+y}{1-y}\right)=g(y),\qquad 0<|y|<1.
+\]
+连续延拓后的 $g$ 在 $y=0$ 处取最小值 $g(0)=2$。于是 $r<2$ 时，$g(y)=r$ 无解，也就没有 2 周期轨道。每一 $r>2$ 则确定两个值 $\pm y_r$，从而给出相应的交替项 $(-1)^n b$。进一步分析表明，该映射也会出现与 Logistic 映射相似的分岔。
+
+\subsection*{第 1.6 节习题（续）}
+\addcontentsline{toc}{subsection}{第 1.6 节习题（续）}
+
+第 15 至 20 题使用 Carvalho 引理（引理 1.23）。
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=15]
+\item 考虑 Ricker 方程 $x(n+1)=x(n)\exp(r(1-x(n)))$。求 $r>2$ 时的 2 周期解。
+\item 某物种的种群由差分方程 $x(n+1)=\mu x(n)e^{-x(n)}$ 描述，其中 $x(n)\ge0$，$\mu>0$。求该方程存在 2 周期轨道的 $\mu$ 的范围。
+\item 用 Carvalho 引理求使映射 $Q_c(x)=x^2+c$（$c\in[-2,0]$）具有 3 周期轨道的 $c$ 的值，并判定轨道的稳定性。
+\refstepcounter{enumi}
+\item[18*.] （学期项目）求使 Logistic 方程 $x(n+1)=\mu x(n)[1-x(n)]$ 具有 3 周期解的 $\mu$ 的值。
+\item 用 Carvalho 引理求使 Logistic 方程 $x(n+1)=\mu x(n)[1-x(n)]$ 具有 2 周期解的 $\mu$ 的值。
+\item 求方程 $x(n+1)=ax(n)$（$a\ne1$）的 3 周期解。
+\end{enumerate}
+
+\section{Logistic 方程与分岔}\label{e:logistic-bifurcations}
+
+回到本章的主要例子，即 Logistic 差分方程
+\begin{equation*}
+ x(n+1)=\mu x(n)[1-x(n)].
+ \tag{1.7.1}\label{e:logistic-equation}
+\end{equation*}
+它由下列函数的迭代得到：
+\begin{equation*}
+ F_\mu(x)=\mu x(1-x),\qquad x\in[0,1],\quad \mu>0.
+ \tag{1.7.2}\label{e:logistic-map}
+\end{equation*}
+
+\subsection{平衡点}
+
+式 \eqref{e:logistic-equation} 的平衡点即 $F_\mu$ 的不动点，由 $F_\mu(x^*)=x^*$ 得到 $0$ 与 $x^*=(\mu-1)/\mu$。下面分别讨论这两个平衡点的稳定性。
+
+\medskip\noindent\textbf{（a）平衡点 $0$。}
+见图 \ref{fig:e-logistic-zero-stable}、\ref{fig:e-logistic-positive-stable}。由于 $F_\mu'(0)=\mu$，由定理 1.13 和 1.15 可得：
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 当 $0<\mu<1$ 时，$0$ 是渐近稳定不动点。
+\item 当 $\mu>1$ 时，$0$ 是不稳定不动点。
+\end{enumerate}
+$\mu=1$ 的情形需另行考察，因为 $F_1'(0)=1$，且 $F_1''(0)=-2\ne0$。若容许 $0$ 附近的正、负初值，定理 1.15 给出不稳定性。但这里 $F_\mu$ 的定义域为 $[0,1]$，只考虑非负初值。习题 1.5 第 16 题告诉我们，$0$ 从右侧半渐近稳定，即 $0$ 相对于定义域 $[0,1]$ 是渐近稳定的。
+
+\medskip\noindent\textbf{（b）平衡点 $x^*=(\mu-1)/\mu$，$\mu\ne1$。}
+见图 \ref{fig:e-logistic-positive-stable}、\ref{fig:e-logistic-positive-unstable}。要使 $x^*\in(0,1]$，必须有 $\mu>1$。由于 $F_\mu'(x^*)=2-\mu$，由定理 1.13 与 1.16 得：
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 当 $1<\mu\le3$ 时，$x^*$ 是渐近稳定不动点。
+\item 当 $\mu>3$ 时，$x^*$ 是不稳定不动点。
+\end{enumerate}
+
+\ElaydiLogisticFixedFigures
+\FloatBarrier
+
+\subsection{2 周期轨道}
+
+为求 2 周期轨道，解 $F_\mu^2(x)=x$，也可以联立
+$x_2=\mu x_1(1-x_1)$ 与 $x_1=\mu x_2(1-x_2)$。前一个方程写为
+\begin{equation*}
+ \mu^2x(1-x)[1-\mu x(1-x)]-x=0.
+ \tag{1.7.3}\label{e:logistic-square}
+\end{equation*}
+除去对应于平衡点 $0$ 和 $x^*$ 的因子 $x(x-(\mu-1)/\mu)$ 后，得到二次方程
+\[
+ \mu^2x^2-\mu(\mu+1)x+\mu+1=0.
+\]
+解得 2 周期轨道
+\begin{equation*}
+\begin{aligned}
+ x(0)&=\frac{1+\mu-\sqrt{(\mu-3)(\mu+1)}}{2\mu},\\
+ x(1)&=\frac{1+\mu+\sqrt{(\mu-3)(\mu+1)}}{2\mu}.
+\end{aligned}
+\tag{1.7.4}\label{e:logistic-cycle}
+\end{equation*}
+因此 $0<\mu\le3$ 时没有最小周期为 2 的点，而 $\mu>3$ 时存在一个 2 周期轨道。为便于引用，记 $\mu_0=3$。
+
+\subsubsection*{1.7.2.1\quad $\mu>3$ 时 2 周期轨道的稳定性}
+
+由定理 1.21，若 $|F_\mu'(x(0))F_\mu'(x(1))|<1$，即
+\begin{equation*}
+ -1<\mu^2(1-2x(0))(1-2x(1))<1,
+ \tag{1.7.5}\label{e:logistic-cycle-stability}
+\end{equation*}
+则这个 2 周期轨道渐近稳定。将式 \eqref{e:logistic-cycle} 的 $x(0)$ 与 $x(1)$ 代入，得
+\[
+ 3<\mu<1+\sqrt6\approx3.44949.
+\]
+因此，2 周期轨道在这个区间内具有吸引性。
+
+当 $\mu=1+\sqrt6$ 时又如何？这时
+\begin{equation*}
+ (F_\mu^2)'(x(0))=F_\mu'(x(0))F_\mu'(x(1))=-1.
+ \tag{1.7.6}\label{e:logistic-flip}
+\end{equation*}
+请在本节习题第 7 题核实。根据定理 1.16(i)，此时的 2 周期轨道仍有吸引性。记 $\mu_1=1+\sqrt6$。当 $\mu>\mu_1$ 时，该 2 周期轨道变得不稳定。
+
+\subsection{4 周期轨道}
+
+求 4 周期轨道须解 $F_\mu^4(x)=x$。手算已相当繁重，适合借助计算机。$\mu$ 越过 $1+\sqrt6$ 时出现一个 4 周期轨道，在 $1+\sqrt6<\mu<3.544090\ldots$ 时该轨道具有吸引性。当 $\mu>\mu_2=3.544090\ldots$ 时，这个 4 周期轨道变得不稳定。
+
+在 $\mu_2$ 处，4 周期轨道倍周期分岔为 8 周期轨道，后者在接下来的一段参数区间内具有吸引性，直至下一次倍周期分岔 $\mu_3$。这一过程不断继续，形成参数序列 $\{\mu_n\}_{n=0}^\infty$。当 $\mu$ 越过 $\mu_n$（$n\ge1$）时，原来的 $2^n$ 周期轨道失去稳定性，并产生一个 $2^{n+1}$ 周期轨道。在 $\mu_0=3$ 处则由不动点产生 2 周期轨道。见图 \ref{fig:e-logistic-partial-bifurcation}、\ref{fig:e-logistic-bifurcation}。
+
+\noindent\textit{译注。} 原文给 8 周期吸引轨道的区间误排为 $\mu_3<\mu\le\mu_4$，分岔时的周期指数也向前错移一位。这里与表 \ref{tab:e-feigenbaum} 和 $\mu_0,\mu_1$ 的定义统一。
+
+\ElaydiBifurcationFigures
+
+\begin{table}[htbp]
+ \centering
+ \caption{Feigenbaum 表。}\label{tab:e-feigenbaum}
+ \begin{tabular}{@{}rlll@{}}
+  \toprule
+  $n$ & $\mu_n$ & $\mu_n-\mu_{n-1}$ & $\dfrac{\mu_{n-1}-\mu_{n-2}}{\mu_n-\mu_{n-1}}$\\
+  \midrule
+  0 & $3$ & — & —\\
+  1 & $3.449489\ldots$ & $0.449489\ldots$ & —\\
+  2 & $3.544090\ldots$ & $0.094601\ldots$ & $4.751446\ldots$\\
+  3 & $3.564407\ldots$ & $0.020317\ldots$ & $4.656251\ldots$\\
+  4 & $3.568759\ldots$ & $0.004352\ldots$ & $4.668242\ldots$\\
+  5 & $3.569691\ldots$ & $0.000932\ldots$ & $4.668739\ldots$\\
+  6 & $3.569891\ldots$ & $0.000199\ldots$ & $4.669132\ldots$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\noindent\textit{译注。} 表中 $\mu_1=1+\sqrt6$ 原印为 $3.449499\ldots$。本表按周期乘子等于 $-1$ 的条件重新计算 $\mu_n$、相邻差值及比值。比值与同一行的已知参数对齐。
+
+从表 \ref{tab:e-feigenbaum} 可观察到：
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 序列 $\{\mu_n\}$ 似乎收敛到 $\mu_\infty\approx3.57$。
+\item 比值 $(\mu_n-\mu_{n-1})/(\mu_{n+1}-\mu_n)$ 似乎趋于 $\delta=4.6692016\ldots$。这个数以发现者、物理学家 Mitchell Feigenbaum [56] 的名字命名。Feigenbaum 发现，对一类不同形式的映射族 $f_\mu$，$\delta$ 具有普适性。$\mu_\infty$ 则随映射族而变。
+\end{enumerate}
+
+\medskip\noindent\textbf{定理 1.25（Feigenbaum [56]，1978）}\quad 对 $F_\mu$ 这类具有二次临界点并发生上述倍周期级联的充分光滑区间自映射族，极限比值 $\delta=4.6692016\ldots$ 在相应的普适类中与具体映射族无关。
+
+\subsection{分岔图}
+
+横轴表示 $\mu$，纵轴表示高阶迭代值 $F_\mu^n(x)$。固定初值 $x_0$，分岔图显示 $F_\mu^n(x_0)$ 的长期行为。图 \ref{fig:e-logistic-bifurcation} 取 $x_0=\tfrac12$，在 $\mu\in[0,4]$ 上按步长 $1/500$ 取样，绘出所有 $200\le n\le500$ 的点 $(\mu,F_\mu^n(\tfrac12))$。
+
+当 $\mu>\mu_\infty$ 时会发生什么？从图 \ref{fig:e-logistic-bifurcation} 可见，在 $\mu_\infty<\mu\le4$ 中有许多小窗口，其中的吸引集是渐近稳定周期轨道。最大的窗口约从 $\mu=3.828427\ldots$ 开始，其中有一个吸引 3 周期轨道。其实，各正整数 $k$ 对应的吸引 $k$ 周期轨道都可出现，只是窗口太小，通常需要放大才能看到。与 $\mu<\mu_\infty$ 时的情形类似，这些 $k$ 周期轨道会失去稳定性，并通过倍周期分岔产生吸引的 $2^n k$ 周期轨道。窗口之外的图像呈现混沌的样貌。
+
+\medskip\noindent\textbf{注}\quad 对 Logistic 映射 $F_\mu$ 的分析可以推广到二次映射 $Q(x)=ax^2+bx+c$。对于适当配对的参数，$Q$ 与 $F_\mu$ 的迭代可以通过坐标变换互相对应，因而具有相同类型的定性行为。本节习题第 11 题要求验证，差分方程
+\begin{equation*}
+ y(n+1)=y(n)^2+c
+ \tag{1.7.7}\label{e:quadratic-family}
+\end{equation*}
+可以变换为
+\begin{equation*}
+ x(n+1)=\mu x(n)[1-x(n)]
+ \tag{1.7.8}\label{e:logistic-conjugate}
+\end{equation*}
+只须令
+\begin{equation*}
+ y(n)=-\mu x(n)+\frac\mu2,\qquad c=\frac\mu2-\frac{\mu^2}4.
+ \tag{1.7.9}\label{e:quadratic-conjugacy}
+\end{equation*}
+$\mu=2,3,4$ 分别对应 $c=0,-\tfrac34,-2$。在这些配对的参数处，式 \eqref{e:quadratic-family} 与 \eqref{e:logistic-conjugate} 的迭代行为相同。
+
+围绕差分方程
+\begin{equation*}
+ x(n+1)=f(x(n))
+ \tag{1.7.10}\label{e:cycle-questions}
+\end{equation*}
+的周期轨道，还有许多问题有待解答。
+
+\medskip\noindent\textbf{问题 A}\quad 是否所有初值都趋于某个渐近稳定的周期轨道？答案是否定的。例如，在式 \eqref{e:cycle-questions} 中取 $f(x)=1-2x^2$，就没有渐近稳定的周期轨道。你能验证吗？要证明不存在周期吸引子，还需要引入一些工具。
+
+\medskip\noindent\textbf{问题 B}\quad 如果式 \eqref{e:cycle-questions} 有周期吸引子，有多少点趋于它？解答这一问题同样需要更多工具。
+
+\medskip\noindent\textbf{问题 C}\quad 式 \eqref{e:cycle-questions} 能否有几个不同的周期吸引子？这一问题引出 Li–Yorke 的著名结果“周期三蕴含混沌”[92]。为了阐明这一结果和更广泛的结果，需要引入 $f$ 的 Schwarzian 导数。第 6 章会回到这些问题。
+
+\subsection*{第 1.7 节习题}
+\addcontentsline{toc}{subsection}{第 1.7 节习题}
+
+除另有说明外，下列各题均指 Logistic 差分方程 \eqref{e:logistic-equation}。
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 对 $k=1,2,3,\ldots$，利用 $F_4^k$ 在 $[0,1]$ 上的阶梯图证明，$F_4$ 至少有 $2^k$ 个 $k$ 周期点（包括最小周期整除 $k$ 的点）。
+\item 求 $x(n+1)=4x(n)[1-x(n)]$ 的精确解。
+\item 设 $x^*=(\mu-1)/\mu$ 为式 \eqref{e:logistic-equation} 的平衡点。证明 $1<\mu\le3$ 时 $x^*$ 是吸引不动点，$\mu>3$ 时 $x^*$ 是排斥不动点。
+\item 证明若 $0<x<1$，则 $\lim_{n\to\infty}F_2^n(x)=\tfrac12$。
+\item 设 $1<\mu\le2$，$x^*=(\mu-1)/\mu$。证明若 $x^*<x<\tfrac12$，则 $\lim_{n\to\infty}F_\mu^n(x)=x^*$。
+\item 证明 $3<\mu<1+\sqrt6$ 时，式 \eqref{e:logistic-cycle} 给出的 2 周期轨道具有吸引性。
+\item 验证公式 \eqref{e:logistic-flip}。再证明 $\mu=1+\sqrt6$ 时，式 \eqref{e:logistic-cycle} 给出的 2 周期轨道仍具有吸引性。
+\item 用计算器或计算机验证 $\mu_2\approx3.54$。
+\refstepcounter{enumi}
+\item[*9.] （项目）证明映射 $H_\mu(x)=\sin(\mu x)$ 给出相同的 Feigenbaum 常数 $\delta$。
+\item 证明若 $|\mu-\mu_1|<\varepsilon$，则对所有 $x\in[0,1]$，都有 $|F_\mu(x)-F_{\mu_1}(x)|<\varepsilon$。
+\item 证明取 $c=\mu/2-\mu^2/4$ 后，式 \eqref{e:quadratic-family} 可以变换为 Logistic 方程 \eqref{e:logistic-conjugate}。
+\item 对于式 \eqref{e:quadratic-family}：
+ \begin{enumerate}[label=(\alph*)]
+ \item 求平衡点 $y_1^*,y_2^*$。
+ \item 求 $y_1^*$ 为吸引或不稳定不动点所对应的 $c$ 的范围。
+ \item 求 $y_2^*$ 为吸引或不稳定不动点所对应的 $c$ 的范围。
+ \end{enumerate}
+\item 求式 \eqref{e:quadratic-family} 的首次倍周期分岔参数 $c_0$，并判明它发生在 $c$ 向哪个方向穿过 $c_0$ 时。用式 \eqref{e:quadratic-conjugacy} 检验答案。\footnote{原书指定 $c>c_0$，但在首次倍周期分岔附近，$c=\mu/2-\mu^2/4$ 随 $\mu$ 增大而减小。}
+\refstepcounter{enumi}
+\item[*14.] （项目）用计算器或计算机为式 \eqref{e:quadratic-family} 绘制类似于图 \ref{fig:e-logistic-partial-bifurcation}、\ref{fig:e-logistic-bifurcation} 的分岔图。\footnote{原书误引式 \eqref{e:logistic-flip}，此处按相邻题目改指二次映射。}
+\refstepcounter{enumi}
+\item[*15.] （项目）为 $[-1,1]$ 上的二次映射 $Q_\lambda(x)=1-\lambda x^2$ 绘制分岔图，其中 $\lambda\in(0,2]$。
+\end{enumerate}
+
+第 16 至 19 题判定差分方程不动点的稳定性。
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=16]
+\item $x(n+1)=x(n)+\tfrac1\pi\sin(2\pi x(n))$。
+\item $x(n+1)=0.5\sin(\pi x(n))$。
+\item $x(n+1)=2x(n)\exp(-x(n))$。
+\item 某鸟类种群由差分方程
+ \[
+ x(n+1)=
+ \begin{cases}
+  3.2x(n),&0\le x(n)\le1,\\
+  0.5x(n),&x(n)>1
+ \end{cases}
+ \]
+ 描述，其中 $x(n)$ 为第 $n$ 年的鸟数。求平衡点并判定其稳定性。
+\end{enumerate}
+\FloatBarrier
+
+\section{吸引盆与全局稳定性（选读）}\label{e:basins}
+
+通常把渐近稳定的不动点或周期轨道称为\textbf{吸引子}，因为其附近的点都趋于它。被吸引子 $M$ 吸引的最大集合称为 $M$ 的\textbf{吸引盆}。下面的分析也适用于任意周期的轨道。
+
+\medskip\noindent\textbf{定义 1.26}\quad 设 $x^*$ 是映射 $f$ 的不动点。$x^*$ 的吸引盆（或稳定集）定义为
+\[
+ W^s(x^*)=\{x:\lim_{n\to\infty}f^n(x)=x^*\}.
+\]
+换言之，$W^s(x^*)$ 由前向迭代渐近趋于 $x^*$ 的所有点组成。
+
+若 $x^*$ 是吸引不动点，则 $W^s(x^*)$ 含有 $x^*$ 的一个邻域。其中含 $x^*$ 的最大区间称为\textbf{直接吸引盆}，记作 $B^s(x^*)$，下文简记为 $B(x^*)$。
+
+\medskip\noindent\textbf{例 1.27}\quad 映射 $f(x)=x^2$ 有一个吸引不动点 $x^*=0$，吸引盆为 $W^s(0)=(-1,1)$。$1$ 是不稳定不动点，$-1$ 是最终不动点，经过一次迭代到达 $1$。
+
+\medskip\noindent\textbf{例 1.28}\quad 修改映射 $f$，考虑 $g:[-2,4]\to[-2,4]$，
+\[
+ g(x)=
+ \begin{cases}
+  x^2,&-2\le x\le1,\\
+  3\sqrt{x}-2,&1<x\le4.
+ \end{cases}
+\]
+映射 $g$ 有三个不动点 $x_1^*=0,x_2^*=1,x_3^*=4$。$0$ 的吸引盆为 $W^s(0)=(-1,1)$，$4$ 的吸引盆为 $W^s(4)=[-2,-1)\cup(1,4]$。直接吸引盆分别为 $B(0)=W^s(0)=(-1,1)$ 和 $B(4)=(1,4]$，见图 \ref{fig:e-basin-piecewise}。
+
+\ElaydiPiecewiseBasinFigure
+
+\medskip\noindent\textbf{注}\quad 上例中，两个不动点 $x_1^*=0$ 和 $x_3^*=4$ 的吸引盆不相交。这是由序列极限的唯一性决定的。若 $\lim_{n\to\infty}f^n(x)=L_1$ 且 $\lim_{n\to\infty}f^n(x)=L_2$，必有 $L_1=L_2$。
+
+求一个不动点的吸引盆通常很难，给出严格证明往往更难。确定吸引盆的一种有效方法是第 4 章将介绍的 Lyapunov 函数法。本节建立吸引盆的一些基本拓扑性质。以下假定映射连续，并先定义不变性。
+
+\medskip\noindent\textbf{定义 1.29}\quad 若 $f(M)\subseteq M$，则称集合 $M$ 在映射 $f$ 下\textbf{正向不变}。换言之，对所有 $x\in M$，均有 $O(x)\subseteq M$。由于这里只考虑前向迭代，以下省去“正向”二字。
+
+显然，一个点的前向轨道是不变的。现在证明吸引不动点的吸引盆不变且为开集。
+
+\medskip\noindent\textbf{定理 1.30}\quad 设 $f:I\to I$ 连续，$I=[a,b]$，且 $x^*\in I$ 是 $f$ 的吸引不动点。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 直接吸引盆 $B(x^*)$ 是含 $x^*$ 的相对开区间，可能形如 $(c,d)$、$[a,c)$ 或 $(d,b]$，也可能是整个 $I$。此外，$B(x^*)$ 是不变的。
+\item $W^s(x^*)$ 是不变的，并且是 $I$ 中相对开区间的并。这里可以有无穷多个区间。
+\end{enumerate}
+
+\noindent\textbf{证明}\quad 由吸引性，存在 $x^*$ 的相对开邻域 $U$，使得 $U\subseteq W^s(x^*)$。对任意 $x\in W^s(x^*)$，存在 $m$ 使 $f^m(x)\in U$。反过来，若 $f^m(x)\in U$，则 $x\in W^s(x^*)$。因此
+\[
+ W^s(x^*)=\bigcup_{m\ge0}(f^m)^{-1}(U)
+\]
+在 $I$ 中相对开。它还满足 $f(W^s(x^*))\subseteq W^s(x^*)$，因为删去轨道首项不改变极限。这证明了（ii）。
+
+由于 $B(x^*)$ 是 $W^s(x^*)$ 中含 $x^*$ 的最大区间，它就是该开集的一个连通分支，故有（i）所列的形式。为证明其不变性，注意 $f(B(x^*))$ 是含 $x^*$ 的区间，且包含于 $W^s(x^*)$。它与 $B(x^*)$ 的并集仍是 $W^s(x^*)$ 中含 $x^*$ 的区间，由最大性得到 $f(B(x^*))\subseteq B(x^*)$。 \hfill$\square$
+
+\noindent\textit{译注。} 原书定理陈述写作“不动点”，而开性需要上文所说的局部吸引性。这里补明这一假设，并将端点情形统一为区间 $I$ 中的相对开性。
+
+在 Logistic 映射和 Ricker 映射等常见例子中，除去一两个不动点或最终不动点后，吸引不动点的吸引盆可以覆盖整个空间。对于 $F_\mu(x)=\mu x(1-x)$，当 $1<\mu<3$ 时，$x^*=(\mu-1)/\mu$ 的吸引盆为 $(0,1)$。对 Ricker 映射 $R_p(x)=xe^{p-x}$，当 $0<p<2$ 时，$x^*=p$ 的吸引盆为 $(0,\infty)$。这里只证明 Logistic 映射的结论，Ricker 映射留作习题。
+
+注意 $|F_\mu'(x)|=|\mu-2\mu x|<1$ 恰在
+\[
+ \frac{\mu-1}{2\mu}<x<\frac{\mu+1}{2\mu}
+\]
+时成立。对 $1<\mu<3$，此区间含 $x^*$。要得到整个吸引盆，可利用两个单调区间上的迭代。
+
+若 $1<\mu\le2$，每个 $x\in(0,1)$ 的第一次迭代都落在 $(0,\tfrac12]$。$F_\mu$ 在此区间递增，而
+$F_\mu(x)-x=\mu x(x^*-x)$。因此，以 $x^*$ 以下的点为初值，迭代递增且不超过 $x^*$；以 $x^*$ 以上的点为初值，迭代递减且不低于 $x^*$。极限必为正不动点 $x^*$。
+
+若 $2<\mu<3$，记 $J=[\tfrac12,\mu/4]$。$F_\mu$ 在 $J$ 上递减，而且 $F_\mu(\tfrac12)=\mu/4$，
+\[
+ F_\mu(\mu/4)-\tfrac12
+ =\frac{(\mu-2)(-\mu^2+2\mu+4)}{16}>0.
+\]
+故 $F_\mu(J)\subseteq J$。当 $0<x<\tfrac12$ 时，$F_\mu(x)>(\mu/2)x$，所以轨道不可能一直留在 $(0,\tfrac12)$。由于所有迭代值至多为 $\mu/4$，每个内部初值的轨道最终进入 $J$。此时 $F_\mu^2$ 是 $J$ 上的递增自映射，偶数步迭代单调有界，极限是 $F_\mu^2$ 的不动点。由第 1.7 节，$J$ 中唯一这样的点是 $x^*$，奇数步迭代也趋于它。而 $0$ 和 $1$ 的轨道最终停在 $0$。
+
+\noindent\textit{译注。} 原书从 $|F_\mu'|<1$ 的区间直接推出该区间属于吸引盆，少了迭代保持在区间内的条件。这里用不变区间和单调迭代补全全局收敛论证。
+
+\medskip\noindent\textbf{引理 1.31}\quad 对 Logistic 映射 $F_\mu(x)=\mu x(1-x)$，当 $1<\mu<3$ 时，$x^*=(\mu-1)/\mu$ 的吸引盆为 $W^s(x^*)=(0,1)$。
+
+现在转向周期点。若 $\bar x$ 是 $f$ 的 $k$ 周期点，则它的吸引盆 $W^s(\bar x)$ 是它作为 $f^k$ 的不动点的吸引盆，即
+\[
+ W^s(\bar x)=\{x:\lim_{n\to\infty}(f^k)^n(x)
+                   =\lim_{n\to\infty}f^{kn}(x)=\bar x\}.
+\]
+设 $\{\bar x_1,\bar x_2,\ldots,\bar x_k\}$ 是 $f$ 的一个 $k$ 周期轨道。显然，当 $i\ne j$ 时，$W^s(\bar x_i)\cap W^s(\bar x_j)=\varnothing$。为什么？更一般地，若 $x,y$ 是两个不同的周期点，周期分别为 $r,s$，则 $W^s(x)\cap W^s(y)=\varnothing$（见本节习题第 6 题）。
+
+\medskip\noindent\textbf{例 1.32}\quad 考虑函数 $f(x)=-x^{1/3}$。它唯一的不动点为 $x^*=0$。它有一个 2 周期轨道 $\{-1,1\}$，满足 $f(-1)=1$，$f^2(-1)=-1$。阶梯图（图 \ref{fig:e-basin-cube-root}）表明，$W^s(1)=(0,\infty)$，$W^s(-1)=(-\infty,0)$。
+
+\ElaydiCubeRootBasinFigure
+\FloatBarrier
+
+\subsection*{第 1.8 节习题}
+\addcontentsline{toc}{subsection}{第 1.8 节习题}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 考察下列映射各不动点的吸引盆：
+ \[
+ f(x)=
+ \begin{cases}
+  x^2,&-3\le x\le1,\\
+  4\sqrt{x}-3,&1<x\le9.
+ \end{cases}
+ \]
+\item 设 $f(x)=|x-1|$，求 $W^s(\tfrac12)$。
+\item 设 $f:I\to I$ 是区间 $I$ 上的连续满射，$\bar x$ 是最小周期为 $k\ge2$ 的渐近稳定周期点。证明 $W^s(f(\bar x))=f(W^s(\bar x))$。
+\item 描述下列映射所有不动点和周期点的吸引盆。
+ \begin{enumerate}[label=(\roman*)]
+ \item $f(x)=x^2$；
+ \item $g(x)=x^3$；
+ \item $h(x)=2xe^{-x}$；
+ \item $q(x)=-\tfrac4\pi\arctan x$。
+ \end{enumerate}
+\item 考察下列映射的原点吸引盆：
+ \[
+ f(x)=
+ \begin{cases}
+  x/2,&0\le x\le0.2,\\
+  3x-\tfrac12,&0.2<x\le\tfrac12,\\
+  2-2x,&\tfrac12<x\le1.
+ \end{cases}
+ \]
+\item 设连续映射 $f$ 有两个不同的周期点 $x,y$，它们的周期分别为 $r,t$，且 $r\ne t$。证明 $W^s(x)\cap W^s(y)=\varnothing$。
+\refstepcounter{enumi}
+\item[7*.] 设集合 $M$ 在一一连续映射 $f$ 下不变。若对某个 $\delta>0$ 有 $(x-\delta,x+\delta)\subseteq M$，则称 $x\in M$ 为内点。证明 $M$ 的内点全体 $\operatorname{int}(M)$ 也不变。
+\item 设 $x^*$ 是连续映射 $f$ 的吸引不动点，且直接吸引盆为 $B(x^*)=(a,b)$。证明集合 $\{a,b\}$ 不变，并推断只可能有三种情形：$a,b$ 都是不动点；其中一个是不动点，另一个是最终不动点；或 $\{a,b\}$ 是一个 2 周期轨道。
+\item 证明对 Ricker 映射 $R_p(x)=xe^{p-x}$，当 $0<p<2$ 时，$x^*=p$ 的吸引盆为 $W^s(x^*)=(0,\infty)$。
+\item （学期项目）设 $F_\mu(x)=\mu x(1-x)$，其中 $3<\mu<1+\sqrt6$，并记吸引 2 周期轨道为 $c=\{\bar x_1,\bar x_2\}$。证明 $W^s(c)=W^s(\bar x_1)\cup W^s(\bar x_2)$ 是 $(0,1)$ 去掉所有最终不动点（包括不动点 $(\mu-1)/\mu$）后的集合。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/01-periodic-and-logistic.tex =====
