@@ -43,7 +43,7 @@ def check():
 
     assert "| **合计** | | **28** | **2962** | |" in ledger, "cumulative ledger"
     assert "| 28 | 854 |" in ledger, "other university category"
-    assert "最新批次：2962" in readme, "README current batch"
+    assert "上批：2962" in readme and "2971" in readme, "README historic batch and current total"
     assert "浙江大学2007年高等代数第七题" in errata, "Smith erratum"
     assert "浙江2008高等代数" in gaps, "future source gap"
 
