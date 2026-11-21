@@ -66,9 +66,9 @@ def check() -> None:
         require(r"\usepackage{longtable}" in main or r"\usepackage{multicol,longtable}" in main,
                 f"{book.name}: longtable package missing")
         require(r"\input{frontmatter.tex}" in main,
-                f"{book.name}: missing original contents concordance")
-        require(r"\input{frontmatter.tex}" in main,
-                f"{book.name}: missing colophon")
+                f"{book.name}: missing consolidated frontmatter.tex")
+        require(frontmatter_part(book, "frontmatter/bibliographic-note.tex").strip(),
+                f"{book.name}: empty source bibliographic colophon")
         visited = walk_inputs(book)
         # Keep source-only trees free of unused TeX fragments.
         sources = set(book.glob("*.tex"))
