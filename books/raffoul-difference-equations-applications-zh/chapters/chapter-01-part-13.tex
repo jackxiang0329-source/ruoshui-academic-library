@@ -1,0 +1,388 @@
+% 原著 PDF 物理第34—45页：§1.3 正文、定理证明、例题及全部习题。
+\section{移位算子与差分算子}
+
+原著定义 1.1.1 已将差分算子和移位算子在数列 $x(n)$ 上的作用定义为
+\begin{equation}
+ \Delta x(n)=x(n+1)-x(n),
+ \tag{1.3.1}\label{eq:raffoul-1-3-1}
+\end{equation}
+\begin{equation}
+ Ex(n)=x(n+1).
+ \tag{1.3.2}\label{eq:raffoul-1-3-2}
+\end{equation}
+本节研究这些算子的性质。由式~\eqref{eq:raffoul-1-3-1}、\eqref{eq:raffoul-1-3-2}，
+\[
+ \Delta x(n)=x(n+1)-x(n)=Ex(n)-x(n)=(E-I)x(n),
+\]
+故
+\begin{equation}
+ \Delta=E-I,
+ \tag{1.3.3}\label{eq:raffoul-1-3-3}
+\end{equation}
+其中 $I$ 是恒等算子。
+
+移位算子是线性的：对任意数列 $x(n),y(n)$ 及常数 $c_1,c_2$，
+\[
+ E\bigl(c_1x(n)\pm c_2y(n)\bigr)
+ =c_1Ex(n)\pm c_2Ey(n).
+\]
+$k$ 次移位定义为
+\[
+ E^kx(n)=E\bigl(E^{k-1}x(n)\bigr)=x(n+k).
+\]
+同样，$\Delta$ 也是线性的：
+\[
+ \Delta\bigl(c_1x(n)\pm c_2y(n)\bigr)
+ =c_1\Delta x(n)\pm c_2\Delta y(n).
+\]
+
+继续讨论之前，先简要回顾二项式系数。二项式系数在组合数学中表示从一个集合选取指定数量元素的不同方法数。它之所以称为二项式系数，是因为这些数恰好出现在二项式幂的展开式中。
+
+\begin{definition}{二项式系数（原著定义 1.3.1）}{raffoul-binomial}
+二项式系数记为
+\begin{equation}
+ \binom{k}{i},
+ \tag{1.3.4}\label{eq:raffoul-1-3-4}
+\end{equation}
+读作“从 $k$ 个中选 $i$ 个”，其中 $0\le i\le k$，并定义为
+\begin{equation}
+ \binom{k}{i}=\frac{k!}{(k-i)!\,i!}.
+ \tag{1.3.5}\label{eq:raffoul-1-3-5}
+\end{equation}
+\end{definition}
+
+二项式系数另有一个重要性质：
+\begin{equation}
+ \binom{k}{i}
+ =\frac{k(k-1)\cdots(k-i+1)}{i!}
+ =\frac{[k]^i}{i!}.
+ \tag{1.3.6}\label{eq:raffoul-1-3-6}
+\end{equation}
+由此还可写成
+\begin{equation}
+ \binom{k}{i}=\frac{[k]^i}{\Gamma(i+1)}.
+ \tag{1.3.7}\label{eq:raffoul-1-3-7}
+\end{equation}
+利用式~\eqref{eq:raffoul-1-3-6} 可证明以下三个恒等式：
+\begin{equation}
+ \begin{gathered}
+ \binom{k}{i}=\binom{k}{k-i},\\
+ \binom{k}{i}=\frac{k}{i}\binom{k-1}{k-i},\\
+ \binom{k}{i}=\binom{k-1}{i}+\binom{k-1}{i-1}.
+ \end{gathered}
+ \tag{1.3.8}\label{eq:raffoul-1-3-8}
+\end{equation}
+
+在式~\eqref{eq:raffoul-1-3-8} 中，将 $k$ 换成 $k+1$，将 $i$ 换成 $i+1$，得到
+\[
+ \binom{k+1}{i+1}=\binom{k}{i+1}+\binom{k}{i}.
+\]
+因此
+\[
+ \binom{k+1}{i+1}-\binom{k}{i+1}=\binom{k}{i},
+\]
+即
+\begin{equation}
+ \Delta_k\binom{k}{i+1}=\binom{k}{i}.
+ \tag{1.3.9}\label{eq:raffoul-1-3-9}
+\end{equation}
+
+在代数中，二项式系数用于展开二项式的幂。由二项式定理，
+\begin{equation}
+ (a+b)^n=\sum_{k=0}^n\binom nk a^kb^{n-k}.
+ \tag{1.3.10}\label{eq:raffoul-1-3-10}
+\end{equation}
+
+在第 1.1 节中，已经求得数列 $x(n)$ 的二阶差分
+\[
+ \Delta^2x(n)=\Delta(\Delta x(n))
+ =x(n+2)-2x(n+1)+x(n).
+\]
+类似地，
+\[
+ \Delta^3x(n)=x(n+3)-3x(n+2)+3x(n+1)-x(n).
+\]
+依此类推，
+\begin{equation}
+\begin{aligned}
+ \Delta^kx(n)
+ &=\Delta\bigl(\Delta^{k-1}x(n)\bigr)\\
+ &=x(n+k)-kx(n+k-1)+\frac{k(k-1)}{2!}x(n+k-2)\\
+ &\qquad+\cdots+(-1)^{k-1}kx(n+1)+(-1)^kx(n)\\
+ &=\sum_{i=0}^k(-1)^i\binom ki x(n+k-i).
+\end{aligned}
+\tag{1.3.11}\label{eq:raffoul-1-3-11}
+\end{equation}
+利用式~\eqref{eq:raffoul-1-3-3}，可将~\eqref{eq:raffoul-1-3-11} 写为
+\begin{equation}
+\begin{aligned}
+ (E-I)^kx(n)
+ &=\sum_{i=0}^k(-1)^i\binom ki E^{k-i}x(n)\\
+ &=\sum_{i=0}^k(-1)^i\binom ki x(n+k-i).
+\end{aligned}
+\tag{1.3.12}\label{eq:raffoul-1-3-12}
+\end{equation}
+
+实数上的微积分与有限差分演算的重要区别之一，在于求导的乘积法则与差分的乘积法则不同，正如下述定理所示。
+
+\begin{theorem}{乘积法则（原著定理 1.3.1）}{raffoul-product-rule}
+设 $x(n),y(n)$ 为给定数列，则
+\[
+ \Delta\bigl(x(n)y(n)\bigr)
+ =\Delta x(n)\,Ey(n)+x(n)\,\Delta y(n).
+\]
+\end{theorem}
+\begin{proof}
+根据前向差分的定义，
+\[
+ \Delta\bigl(x(n)y(n)\bigr)
+ =x(n+1)y(n+1)-x(n)y(n).
+\]
+在右边加上再减去 $x(n)y(n+1)$，得
+\[
+\begin{aligned}
+ &=\bigl[x(n+1)-x(n)\bigr]y(n+1)
+   +x(n)\bigl[y(n+1)-y(n)\bigr]\\
+ &=\Delta x(n)\,Ey(n)+x(n)\,\Delta y(n).
+\end{aligned}
+\]
+证毕。
+\end{proof}
+
+实数上的微积分与有限差分演算还有一个不同之处，即商的求导与求差分法则。
+
+\begin{theorem}{商法则（原著定理 1.3.2）}{raffoul-quotient-rule}
+设 $x(n),y(n)$ 为给定数列，则
+\[
+ \Delta\left(\frac{x(n)}{y(n)}\right)
+ =\frac{y(n)\Delta x(n)-x(n)\Delta y(n)}{y(n)Ey(n)},
+\]
+其中要求对有关的每个 $n\in\mathbb Z$，均有 $y(n)Ey(n)\ne0$。
+\end{theorem}
+\begin{proof}
+由前向差分的定义，
+\[
+ \Delta\left(\frac{x(n)}{y(n)}\right)
+ =\frac{x(n+1)}{y(n+1)}-\frac{x(n)}{y(n)}.
+\]
+通分后，在分子中加上再减去 $x(n)y(n)$，得到
+\[
+\begin{aligned}
+ &=\frac{\bigl[x(n+1)-x(n)\bigr]y(n)
+       -x(n)\bigl[y(n+1)-y(n)\bigr]}{y(n)Ey(n)}\\
+ &=\frac{y(n)\Delta x(n)-x(n)\Delta y(n)}{y(n)Ey(n)}.
+\end{aligned}
+\]
+证毕。
+\end{proof}
+
+回顾微分法则，乘积的求导公式是对称的：
+\[
+ \frac{\mathrm d}{\mathrm dt}\bigl(f(t)g(t)\bigr)
+ =f'(t)g(t)+f(t)g'(t).
+\]
+差分乘积还有如下形式：
+\begin{equation}
+ \Delta\bigl(x(n)y(n)\bigr)
+ =x(n)\Delta y(n)+y(n)\Delta x(n)
+  +\Delta x(n)\Delta y(n).
+ \tag{1.3.13}\label{eq:raffoul-1-3-13}
+\end{equation}
+原书将式~\eqref{eq:raffoul-1-3-13} 的验证留作习题。
+
+\begin{example}{原著例 1.9}{raffoul-example-1-9}
+计算：
+\[
+\text{(a)}\ \Delta e^n,\quad
+\text{(b)}\ \Delta^2e^n,\quad
+\text{(c)}\ \Delta\arctan(n),\quad
+\text{(d)}\ \Delta\left(\frac{n+1}{n^2-3n+2}\right).
+\]
+首先，对 (a)，
+\[
+ \Delta e^n=e^{n+1}-e^n=(e-1)e^n.
+\]
+由 (a)，对 (b) 有
+\[
+ \Delta^2e^n=\Delta\bigl((e-1)e^n\bigr)
+ =(e-1)^2e^n.
+\]
+对 (c)，
+\[
+\begin{aligned}
+ \Delta\arctan(n)
+ &=\arctan(n+1)-\arctan(n)\\
+ &=\arctan\left(\frac{n+1-n}{1+(n+1)n}\right)\\
+ &=\arctan\left(\frac1{1+n(n+1)}\right).
+\end{aligned}
+\]
+对于 (d)，先将所给表达式分解为部分分式：
+\[
+ \frac{n+1}{n^2-3n+2}=\frac{-2}{n-1}+\frac3{n-2}.
+\]
+于是
+\[
+\begin{aligned}
+\Delta\left(\frac{n+1}{n^2-3n+2}\right)
+ &= -2\left(\frac1n-\frac1{n-1}\right)
+  +3\left(\frac1{n-1}-\frac1{n-2}\right)\\
+ &=-\frac{n+4}{n(n-1)(n-2)}.
+\end{aligned}
+\]
+\end{example}
+
+回到式~\eqref{eq:raffoul-1-2-3} 所定义的阶乘函数 $[t]^r$。对实变量 $x$，通常有
+$\frac{\mathrm d}{\mathrm dx}x^r=rx^{r-1}$；对整数变量，一般不能直接使用这个求导公式，但是阶乘函数具有类似的差分性质。
+
+\begin{theorem}{阶乘函数的幂法则（原著定理 1.3.3）}{raffoul-factorial-rule}
+设 $[t]^r$ 有定义，则
+\begin{equation}
+ \Delta([t]^r)=r[t]^{r-1}.
+ \tag{1.3.14}\label{eq:raffoul-1-3-14}
+\end{equation}
+\end{theorem}
+\begin{proof}
+原书仅证明 $r\in\mathbb N$ 的情形。此时
+\[
+\begin{aligned}
+ \Delta([t]^r)
+ &=[t+1]^r-[t]^r\\
+ &=(t+1)t(t-1)\cdots(t-r+2)
+   -t(t-1)\cdots(t-r+1)\\
+ &=\bigl[(t+1)-(t-r+1)\bigr]
+   t(t-1)\cdots(t-r+2)\\
+ &=r[t]^{r-1}.
+\end{aligned}
+\]
+证毕。
+\end{proof}
+
+类似地，还可以得到
+\begin{equation}
+ \begin{gathered}
+ \Delta^2([t]^r)=r(r-1)[t]^{r-2},\\
+ \vdots\\
+ \Delta^r([t]^r)=r(r-1)\cdots2\cdot1=r!,\\
+ \Delta^{r+1}([t]^r)=0.
+ \end{gathered}
+ \tag{1.3.15}\label{eq:raffoul-1-3-15}
+\end{equation}
+在某些情形下，可利用式~\eqref{eq:raffoul-1-3-15} 求解差分方程。
+
+\begin{example}{原著例 1.10}{raffoul-example-1-10}
+求差分方程
+\[
+ 3x(n+2)-6x(n+1)+3x(n)=n(n-1)
+\]
+的一个解。两边同除以 $3$，并注意到
+\[
+ \Delta^2x(n)=x(n+2)-2x(n+1)+x(n),
+\]
+可将方程改写为
+\[
+ \Delta^2x(n)=\frac13[n]^2
+ =\Delta^2\left(\frac1{36}[n]^4\right).
+\]
+故 $x(n)=\frac1{36}[n]^4$ 是该差分方程的一个解。
+\end{example}
+
+与微分运算一样，可以列出基本数列的前向差分。这里 $a$ 为常数，$\log(n)$ 表示正数 $n$ 的任意固定底数的对数。为方便起见，$\Delta_t$ 表示对变量 $t$ 取前向差分，例如
+\[
+ \Delta_t(te^n)=(t+1)e^n-te^n=e^n.
+\]
+
+\begin{theorem}{二项式系数的差分（原著定理 1.3.4）}{raffoul-binomial-difference}
+当 $r\ne0$ 且二项式系数均有定义时，
+\[
+ \text{(a)}\quad\Delta_n\binom nr=\binom n{r-1},
+ \qquad
+ \text{(b)}\quad\Delta_n\binom{r+n}{n}
+ =\binom{r+n}{n+1}.
+\]
+\end{theorem}
+\begin{proof}
+由式~\eqref{eq:raffoul-1-3-7}，
+\[
+\begin{aligned}
+ \Delta_n\binom nr
+ &=\frac{r[n]^{r-1}}{\Gamma(r+1)}
+ =\frac{[n]^{r-1}}{\Gamma(r)}
+ =\binom n{r-1}.
+\end{aligned}
+\]
+(b) 由式~\eqref{eq:raffoul-1-3-8} 的 Pascal 恒等式可得。
+\end{proof}
+
+\subsection*{1.3.1 习题}
+\noindent\textbf{习题 1.14}\quad 验证式~\eqref{eq:raffoul-1-3-13}。
+
+\medskip\noindent\textbf{习题 1.15}\quad 证明式~\eqref{eq:raffoul-1-3-15} 的每一项。
+
+\medskip\noindent\textbf{习题 1.16}\quad 计算：
+\[
+\begin{gathered}
+\text{(a)}\ \Delta_n e^n,\qquad
+\text{(b)}\ \Delta_n^2e^n,\qquad
+\text{(c)}\ \Delta_n\arctan(n+1),\\
+\text{(d)}\ \Delta_n\left(\frac{n+1}{n^2-5n+6}\right).
+\end{gathered}
+\]
+
+\medskip\noindent\textbf{习题 1.17}\quad
+求差分方程 $x(n+2)-2x(n+1)+x(n)=4n(n-1)$ 的一个解。
+
+\medskip\noindent\textbf{习题 1.18}\quad
+求差分方程 $x(n+1)-x(n)=3^n$ 的一个解。
+
+\medskip\noindent\textbf{习题 1.19}\quad
+证明表 1.1 的每个条目。
+
+\begin{table}[htbp]
+\centering
+\caption{表 1.1：一些基本数列的前向差分}
+\label{tab:raffoul-forward-basic}
+\small
+\begin{tabular}{ll}
+\hline
+$f(n)$ & $\Delta f(n)$\\
+\hline
+常数 $C$ & $0$\\
+$a^n$ & $(a-1)a^n$\\
+$\sin(an)$ & $2\sin(\frac a2)\cos(a(n+\frac12))$\\
+$\cos(an)$ & $-2\sin(\frac a2)\sin(a(n+\frac12))$\\
+$\log(an)$ & $\log(1+\frac1n)$\\
+$\log(\Gamma(n))$ & $\log(n)$\\
+\hline
+\end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{习题 1.20}\quad
+利用式~\eqref{eq:raffoul-1-3-10} 展开 $(a+b)^3$。
+
+\medskip\noindent\textbf{习题 1.21}\quad 证明：
+\[
+ \sum_{k=0}^n\binom{m+k}{k}
+ =\binom{n+m+1}{n}.
+\]
+
+\medskip\noindent\textbf{习题 1.22}\quad
+对任意 $r$ 证明原著定理 1.3.3。
+
+\medskip\noindent\textbf{习题 1.23}\quad 证明：
+\[
+ \sum_{k=0}^n\binom nk=2^n.
+\]
+
+\medskip\noindent\textbf{习题 1.24}\quad
+证明对常数 $c_i$（$i=1,\ldots,k$），
+\[
+ E\left[\sum_{i=1}^k c_i y_i(n)\right]
+ =\sum_{i=1}^k c_i E y_i(n).
+\]
+
+\medskip\noindent\textbf{习题 1.25}\quad
+求差分方程
+\[
+ x(n+2)-2x(n+1)+x(n)=n(n-1)(n-2)
+\]
+的一个解。
