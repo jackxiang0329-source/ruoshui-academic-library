@@ -24,7 +24,7 @@ PROBLEM = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **57** | **2567** | |" in progress, "latest ledger mismatch"
+    assert "| **合计** | | **36** | **2603** | |" in progress, "latest ledger mismatch"
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     all_ids: set[str] = set()
     total = 0
@@ -64,7 +64,7 @@ def main() -> None:
     assert "fecit:15-2-8" in all_ids
     print("OK: 53 original-source problems and 53 solutions in 8 TeX files.")
     print("No duplicate labels, unbalanced environments, or duplicated main inputs.")
-    print("Latest source ledger 2231 + 53 + 86 + 87 + 53 + 57 = 2567.")
+    print("Latest source ledger 2231 + 53 + 86 + 87 + 53 + 57 + 36 = 2603.")
     print("Mathematical completeness and successful XeLaTeX build checked separately.")
 
 
