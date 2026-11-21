@@ -1,5 +1,38 @@
 # 仓库目录与维护约定
 
+## 第二轮全仓库深度精简（2026-11-22）
+
+这次不再删除数学来源信息，而是将大量逐批复核资料**无损合订并统一读取**：
+
+| 区域 | 精简前活跃文件 | 精简后活跃文件 | 可追溯来源 |
+|---|---:|---:|---|
+| 《数学分析题解精粹》历史数学复核 `qa/reviews/` | 52 | **1** | [带原文件名/锚点的全文历史](../books/problem-solving-essence/qa/reviews/HISTORY.md) |
+| 《典型问题与方法》历史数学复核 `qa/reviews/` | 61 | **1** | [带原文件名/锚点的全文历史](../books/typical-problems-methods/qa/reviews/HISTORY.md) |
+| Aksoy已完成阶段独立 QA 脚本 | 24 | **1 源码档案** | [逐份源码及SHA](../translations/aksoy-real-complex-analysis-zh/qa/scripts/LEGACY_QA.md) |
+| 《题解精粹》 `qa/evidence/` 来源证据 | 57 | **1 JSON + 1 README** | [57条记录、原SHA与字节数](../books/problem-solving-essence/qa/evidence/BUNDLE.json) |
+| 《典型问题与方法》 `qa/evidence/` 来源证据 | 76 | **1 JSON + 1 README** | [76条记录、原SHA与字节数](../books/typical-problems-methods/qa/evidence/BUNDLE.json) |
+
+对证据 JSON 的**133项原 Git Blob SHA-1 已独立逐条重算并全部一致**；
+两书各自的 `check_source.py` / `check_structure.py` 同时改成
+直接从数据合订本读取并验证 SHA，不需要恢复分散 CSV 才能运行。
+旧 CSV 与单篇报告仍可通过
+[第二轮精简前备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-deep-simplify-2026-11-22)
+从 GitHub 提取。
+
+**统计：**第一阶段结束时1,564个受跟踪文件；第二阶段减少**263个**，
+现在共有**1,301个受跟踪文件**（相对最初1,595个共减少294个），
+并保留**96个有实际内容的目录**。本轮没有删除任何题目或答案TeX、
+数学图形、译文正文、原始资料PDF/ZIP、公开阅读PDF、当前可执行出版和
+数学质检门禁。目录仍然保留，是为保持各书项目、源图与出版路径独立；
+合并源文件夹只是把目录数压低，不代表正确精简。
+
+**仓库大小说明：**本轮是减少活跃文件数量和维护成本，
+不是无损压缩内容体积；为了确保可恢复，合订本仍含全部旧文字，
+历史 Git 对象及备份分支仍占据仓库历史空间。后续不能在未经
+LaTeX依赖/图形引用/法律来源授权核对时删除成品、模板与独有材料。
+
+---
+
 | 目录 | 内容 |
 | --- | --- |
 | `books/` | 中文习题集与讲义 |
