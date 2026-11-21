@@ -6,9 +6,9 @@
 
 | 原书印页 | 上传 PDF 页序 | 内容 | 译稿 |
 |---|---|---|---|
-| v–vii | 4–6 | 第三版前言及章节依赖图 | [前言](preface.tex)、[TikZ 图](preface.tex) |
-| ix–xiii | 7–11 | 第二版、第一版前言 | [前言](preface.tex) |
-| xxi–xxii | 17–18 | 符号表 | [符号表](symbols.tex) |
+| v–vii | 4–6 | 第三版前言及章节依赖图 | [前言](frontmatter.tex)、[TikZ 图](frontmatter.tex) |
+| ix–xiii | 7–11 | 第二版、第一版前言 | [前言](frontmatter.tex) |
+| xxi–xxii | 17–18 | 符号表 | [符号表](frontmatter.tex) |
 | 1–9（至 §1.3 之前） | 19–27 | §1.1–§1.2，式 (1.1.1)–(1.1.2)、(1.2.1)–(1.2.12)，例 1.1–1.4、表 1.1–1.2、习题 1–15 | [第 1 章](chapters/chapter-01.tex) |
 | 9–20（至 §1.4 之前） | 27–38 | §1.3，图 1.1–1.11、公式 (1.3.1)–(1.3.9)、习题 1–15 及题内图 | [第 1 章](chapters/chapter-01.tex)、[TikZ](chapters/chapter-01.tex) |
 | 20–35（至 §1.6 之前） | 38–53 | §1.4–§1.5，表 1.3、图 1.12–1.24、式 (1.4.1)–(1.4.3) 和 (1.5.1)–(1.5.5)、两组习题共 27 题 | [第 1 章](chapters/chapter-01.tex)、[TikZ](chapters/chapter-01.tex) |
@@ -102,7 +102,7 @@
 ### 2026-11-21，第29批：完善索引译名及原著出版信息
 
 - 依据原著索引印页 531–539 延续第28批录入，在 702 个词目中另补 39 个中文标注；当前共有 684 个已标注中文，仍有 18 个保留外文的人名/专有名词，不随意编造罕见姓名的中文音译。原文及原著印页页码保留。
-- 核对原书版权页 PDF 第 1–3 页，译入第三版、2005年、ISBN 0-387-23059-9、Undergraduate Texts in Mathematics 丛书及其编辑信息；新增 `frontmatter/bibliographic-note.tex` 并接入 ElegantBook 主入口。
+- 核对原书版权页 PDF 第 1–3 页，译入第三版、2005年、ISBN 0-387-23059-9、Undergraduate Texts in Mathematics 丛书及其编辑信息；新增 `frontmatter.tex` 并接入 ElegantBook 主入口。
 - PDF 仍须通过 Actions 或独立 XeLaTeX 完整复编才算更新交付。
 
 - 第二十九批复核：庞加莱—佩龙同名索引另一处原语种项补入中文标注；目前合计 **685/702** 项。其余 **17** 项均是暂留英文的人名/专名。具体译名需要与原版参考文献逐一核查。
@@ -110,7 +110,7 @@
 
 ### 第30批：原著英汉章节目录对照与跨页符号表
 
-- 底本 Elaydi 第三版上传 PDF 第 12–16 页：译录 **61 个一级节标题**，逐条保留英文原标题、节号与原著印页（仅选一级节，非三级小节）。新增 `frontmatter/original-contents-concordance.tex` 并接入 ElegantBook。
+- 底本 Elaydi 第三版上传 PDF 第 12–16 页：译录 **61 个一级节标题**，逐条保留英文原标题、节号与原著印页（仅选一级节，非三级小节）。新增 `frontmatter.tex` 并接入 ElegantBook。
 - 原书印页 xxi–xxii 的 39 项符号列表布局改由 `longtable` 跨页排版，以降低正文前置页原单页 `tabular` 越界风险；不改变原数学符号含义。
 - 本次只新增目录的结构性翻译和排版修订；已译正文章节保持不变。GitHub Actions 若仍未启动具体步骤，无法据此判断 PDF 编译通过。
 

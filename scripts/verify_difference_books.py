@@ -41,6 +41,19 @@ def walk_inputs(book: Path) -> set[Path]:
     return visited
 
 
+def frontmatter_part(book: Path, rel: str) -> str:
+    """Read an original source unit from consolidated or legacy front matter."""
+    consolidated = book / "frontmatter.tex"
+    if not consolidated.exists():
+        return (book / rel).read_text(encoding="utf-8")
+    content = consolidated.read_text(encoding="utf-8")
+    begin = f"% ===== BEGIN {rel} ====="
+    end = f"% ===== END {rel} ====="
+    require(content.count(begin) == 1 and content.count(end) == 1,
+            f"{book.name}: missing or duplicated front-matter segment {rel}")
+    return content.split(begin, 1)[1].split(end, 1)[0]
+
+
 def count_catalogue_rows(s: str) -> int:
     return sum(1 for line in s.splitlines()
                if re.match(r"^(?:[0-9]+\.)+[0-9]+(?:\([a-z]\))?\s*&\s*", line))
@@ -53,9 +66,9 @@ def check() -> None:
         require((book / "elegantbook.cls").is_file(), f"{book.name}: missing class")
         require(r"\usepackage{longtable}" in main or r"\usepackage{multicol,longtable}" in main,
                 f"{book.name}: longtable package missing")
-        require(r"\input{frontmatter/original-contents-concordance.tex}" in main,
+        require(r"\input{frontmatter.tex}" in main or r"\input{frontmatter/original-contents-concordance.tex}" in main,
                 f"{book.name}: missing original contents concordance")
-        require(r"\input{frontmatter/bibliographic-note.tex}" in main,
+        require(r"\input{frontmatter.tex}" in main or r"\input{frontmatter/bibliographic-note.tex}" in main,
                 f"{book.name}: missing colophon")
         visited = walk_inputs(book)
         # Keep source-only trees free of unused TeX fragments.
@@ -80,7 +93,7 @@ def check() -> None:
             "Mickens financial tables still split into legacy source files")
     mmain = (M / "main.tex").read_text(encoding="utf-8")
     require(r"\usepackage{longtable}" in mmain, "Mickens longtable package absent")
-    cat = (M / "frontmatter" / "original-figure-table-lists.tex").read_text(encoding="utf-8")
+    cat = frontmatter_part(M, "frontmatter/original-figure-table-lists.tex")
     chunks = cat.split(r"\begin{longtable}")
     require(len(chunks) == 3, "Expected separate original figure/table lists")
     figures = count_catalogue_rows(chunks[1])
@@ -88,7 +101,7 @@ def check() -> None:
     require((figures, tables) == (54, 9),
             f"Mickens original catalogue row counts {(figures, tables)}")
     for b, expected in [(E, 61), (M, 71)]:
-        s = (b / "frontmatter" / "original-contents-concordance.tex").read_text(encoding="utf-8")
+        s = frontmatter_part(b, "frontmatter/original-contents-concordance.tex")
         found = sum(bool(re.match(r"^\d+\.\d+\s*&", line)) for line in s.splitlines())
         require(found == expected, f"{b.name}: expected {expected} main section rows, got {found}")
         require(s.count(r"\begin{longtable}") == 1 and s.count(r"\end{longtable}") == 1,
