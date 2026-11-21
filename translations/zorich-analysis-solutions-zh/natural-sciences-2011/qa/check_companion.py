@@ -22,6 +22,9 @@ GROUPS = {
     "G": ("extensions-part-vii.tex", 20, "深化"),
     "H": ("extensions-part-viii.tex", 20, "深化"),
     "I": ("extensions-part-ix.tex", 20, "深化"),
+    "J": ("extensions-part-x.tex", 20, "专题"),
+    "K": ("extensions-part-xi.tex", 20, "专题"),
+    "L": ("extensions-part-xii.tex", 20, "专题"),
 }
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 EXPECTED_BOOK = ("1", "2", "3", "4", "5", "6(a)", "6(b)",
@@ -106,9 +109,9 @@ def check_structure() -> None:
             raise AssertionError(f"{group} lost its authorial provenance")
         total_extensions += expected
 
-    if total_extensions != 158:
-        raise AssertionError(f"158 extensions expected, got {total_extensions}")
-    if 10 + total_extensions != 168:
+    if total_extensions != 218:
+        raise AssertionError(f"218 extensions expected, got {total_extensions}")
+    if 10 + total_extensions != 228:
         raise AssertionError("total count mismatch")
 
     ledger = ROOT / "qa" / "book-exercise-ledger.csv"
@@ -133,7 +136,7 @@ def check_structure() -> None:
         if not (ROOT / filename).is_file():
             raise AssertionError(f"missing {filename}")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    if not all(key in readme for key in ("168", "158", "60", "原创")):
+    if not all(key in readme for key in ("228", "218", "60", "原创")):
         raise AssertionError("README not synchronized with the latest batch")
 
 
@@ -197,6 +200,34 @@ def numerical_spots() -> None:
         if abs(circumference-lower_bound) > 1e-12:
             raise AssertionError("I-20 CC distance equality")
 
+    # J-13: finite-depth group speed lies between half and full phase speed.
+    for q in (0.01, 0.1, 1.0, 10.0):
+        ratio = 0.5 * (1 + 2*q/math.sinh(2*q))
+        if not 0.5 < ratio < 1.0:
+            raise AssertionError("J-13 group-speed ratio")
+
+    # K-13: Bernoulli Pinsker and K-16: symmetric binary rate distortion.
+    for p, q in ((0.1, 0.7), (0.5, 0.5), (0.9, 0.2)):
+        divergence = p*math.log(p/q)+(1-p)*math.log((1-p)/(1-q))
+        if divergence+1e-14 < 2*(p-q)**2:
+            raise AssertionError("K-13 Pinsker inequality")
+    for d in (0.0, 0.1, 0.2, 0.5):
+        entropy = 0.0 if d in (0.0, 1.0) else (
+            -d*math.log2(d)-(1-d)*math.log2(1-d)
+        )
+        if not 0 <= 1-entropy <= 1:
+            raise AssertionError("K-16 rate-distortion range")
+
+    # L-01: finite hot reservoir reversible exergy, L-03 Otto efficiency.
+    for a in (1.01, 1.5, 3.0, 100.0):
+        exergy_factor = a-1-math.log(a)
+        if not 0 < exergy_factor < a-1:
+            raise AssertionError("L-01 reservoir exergy")
+    for compression in (2.0, 10.0, 100.0):
+        efficiency = 1-compression**(-0.4)
+        if not 0 < efficiency < 1:
+            raise AssertionError("L-03 Otto efficiency")
+
     # E-05 fourth moment and F-18 second-law examples from prior batches.
     if abs((2/5+6/9)-(2/3)**2-28/45) > 1e-12:
         raise AssertionError("E-05 fourth moment")
@@ -214,5 +245,5 @@ if __name__ == "__main__":
         print("STRUCTURE QA FAIL:", exc, file=sys.stderr)
         sys.exit(1)
     print("STRUCTURE QA PASS: 10 actual book exercises (13 source slots), "
-          "158 original companion problems (A-I) = 168 problems overall. "
+          "218 original companion problems (A-L) = 228 problems overall. "
           "No claim of independent mathematical or PDF certification.")
