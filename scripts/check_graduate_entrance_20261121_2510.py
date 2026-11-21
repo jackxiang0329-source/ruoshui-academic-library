@@ -44,7 +44,7 @@ def balanced_braces(source: str) -> bool:
 
 def validate() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **16** | **2761** | |" in progress, (
+    assert "| **合计** | | **24** | **2769** | |" in progress, (
         "Latest original-source ledger mismatch"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")

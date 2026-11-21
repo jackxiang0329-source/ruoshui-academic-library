@@ -41,7 +41,7 @@ def braces_balanced(s: str) -> bool:
 
 def verify() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **16** | **2761** | |" in ledger
+    assert "| **合计** | | **24** | **2769** | |" in ledger
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     fresh: set[str] = set()
     total = 0
