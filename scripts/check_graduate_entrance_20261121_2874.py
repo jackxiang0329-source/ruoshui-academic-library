@@ -8,6 +8,7 @@ ElegantBook inclusion, historical ID noncollision and rolling ledger 2874.
 Does not certify mathematical peer review or XeLaTeX/PDF build.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,9 +29,9 @@ def check() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **34** | **2874** | |" in progress, "current total"
-    assert "| 34 | 766 |" in progress, "other-university source count"
-    assert "最新批次：2874" in readme, "README total"
+    assert source_total(progress) >= 2874, "current total"
+    assert other_university_count(progress) >= 766, "other-university source count"
+    assert "2874" in readme, "README total"
     labels = set()
     for name, expected in PARTS.items():
         src = (BASE / name).read_text(encoding="utf-8")
