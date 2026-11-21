@@ -1,0 +1,872 @@
+% 第 09 章：按原main.tex引用次序合并。
+
+% ===== BEGIN chapters/09-continued-fractions.tex =====
+% 原书印页 397–400，上传 PDF 第 411–414 页，至 §9.2 之前。
+\chapter{连分数与正交多项式中的应用}
+
+\section{连分数的基本递推公式}
+
+连分数与二阶差分方程密切相关。一方面，每个连分数都给出一个二阶差分方程，便于计算逼近值；另一方面，齐次二阶差分方程也能导出相应的连分数，可用来寻找极小解。
+
+设 $\{a_n\}_{n\ge1}$ 和 $\{b_n\}_{n\ge0}$ 为实数或复数序列。形如
+\[
+ b_0+\cfrac{a_1}{b_1+\cfrac{a_2}{b_2+\cfrac{a_3}{b_3+\ddots}}}
+\]
+的式子称为连分数。紧凑记法是
+\begin{equation*}\tag{9.1.1}\label{e:9.1.1}
+ b_0+\frac{a_1}{b_1+}\,\frac{a_2}{b_2+}\,\frac{a_3}{b_3+}\cdots=b_0+K_{n=1}^{\infty}(a_n/b_n).
+\end{equation*}
+左边分母末尾的加号表示下一层分式，$K(a_n/b_n)$ 也用来表示这个无穷连分数中 $b_0$ 之后的部分。将连分数截在第 $n$ 层，得到第 $n$ 个\emph{逼近分数}：
+\begin{equation*}\tag{9.1.2}\label{e:9.1.2}
+ C(n)=\frac{A(n)}{B(n)}=b_0+K_{j=1}^{n}(a_j/b_j)=b_0+\frac{a_1}{b_1+}\cdots\frac{a_n}{b_n}.
+\end{equation*}
+$A(n),B(n)$ 分别称为第 $n$ 个逼近分数的分子、分母。计算时，用下文的递推确定这对数的共同尺度。若系数为整数而只关心商的值，可以另将商约分。
+
+也可以用 Möbius 变换描述连分数。令
+\begin{equation*}\tag{9.1.3}\label{e:9.1.3}
+ t_0(u)=b_0+u,\qquad t_n(u)=\frac{a_n}{b_n+u},\quad n=1,2,\ldots .
+\end{equation*}
+则
+\begin{equation*}\tag{9.1.4}\label{e:9.1.4}
+ C(n)=(t_0\circ t_1\circ\cdots\circ t_n)(0).
+\end{equation*}
+在 $a_j\ne0$ 时，这些变换可在扩充复平面上解释，因而可容纳中间出现零分母的情况。
+
+\paragraph{定义 9.1}
+若 $C(n)$ 有有限极限 $L$，则称 \eqref{e:9.1.1} 收敛到 $L$；否则称其发散。
+
+\paragraph{定理 9.2}
+设连分数 $b_0+K_{n=1}^{\infty}(a_n/b_n)$ 的第 $n$ 个逼近分数为 $C(n)=A(n)/B(n)$。取相应的分子、分母为
+\begin{equation*}\tag{9.1.5}\label{e:9.1.5}
+ \begin{aligned}A(n)&=b_n A(n-1)+a_n A(n-2),& A(-1)&=1,& A(0)&=b_0,\\B(n)&=b_n B(n-1)+a_n B(n-2),& B(-1)&=0,& B(0)&=1.\end{aligned}
+\end{equation*}
+这称为连分数的\emph{基本递推公式}。
+
+\textit{证明。}由 \eqref{e:9.1.3}，$t_0$ 对应矩阵 $T_0=\bigl(\begin{smallmatrix}1&b_0\\0&1\end{smallmatrix}\bigr)$，$t_n$ 对应 $T_n=\bigl(\begin{smallmatrix}0&a_n\\1&b_n\end{smallmatrix}\bigr)$。复合变换对应矩阵乘积。设
+\[
+ T_0\cdots T_n=
+ \begin{pmatrix}A(n-1)&A(n)\\B(n-1)&B(n)\end{pmatrix}.
+\]
+将 $n=0$ 代入即得初值。右乘 $T_{n+1}$ 后，新第一列为旧第二列，新第二列为旧第一列乘 $a_{n+1}$ 加上旧第二列乘 $b_{n+1}$，所以 \eqref{e:9.1.5} 成立。将复合应用于 0，得到第二列的分子与分母之比，即 $C(n)$。例如 $A(1)=b_1b_0+a_1$，$B(1)=b_1$。\textit{译注。}用矩阵可以直接验证递推尺度，无需先对中间分数约分或假设 $b_{n+1}\ne0$。
+
+反过来，给定齐次二阶差分方程
+\begin{equation*}\tag{9.1.6}\label{e:9.1.6}
+ x(n)-b_nx(n-1)-a_nx(n-2)=0,\qquad a_n\ne0\quad(n\ge1).
+\end{equation*}
+在各商有定义时，令 $y(n)=x(n)/x(n-1)$，则 $y(n)-b_n=a_n/y(n-1)$，即
+\[
+ y(n-1)=\frac{a_n}{-b_n+y(n)}.
+\]
+逐次代入，$y(n-1)$ 可形式化为以 $a_n$、$-b_n$ 开始的连分数。特别地，
+\begin{equation*}\tag{9.1.7}\label{e:9.1.7}
+ y(0)=\frac{x(0)}{x(-1)}=\frac{a_1}{-b_1+}\,\frac{a_2}{-b_2+}\,\frac{a_3}{-b_3+}\cdots.
+\end{equation*}
+
+\paragraph{注 9.3}
+\begin{enumerate}[label=(\alph*)]
+ \item \eqref{e:9.1.7} 是形式展开。有限次代入会留下由 $x(n)/x(n-1)$ 决定的尾项，能否舍去尾项需要另行证明。
+ \item 即使 $K(a_n/(-b_n))$ 收敛，也须确定哪个解 $x$ 使其初始比值等于连分数的极限。
+ \item 逐层变号可见，$K(a_n/(-b_n))$ 与 $K(a_n/b_n)$ 的各阶逼近值互为相反数。若其中一个收敛，另一个收敛到它的相反数。
+\end{enumerate}
+
+\paragraph{逼近分数 \texorpdfstring{$C(n)$}{C(n)} 的求和公式}
+将 \eqref{e:9.1.5} 的第一式乘 $B(n-1)$，第二式乘 $A(n-1)$，再相减。记 $u(n)=A(n)B(n-1)-B(n)A(n-1)$，得到 $u(n)=-a_nu(n-1)$。初值是 $u(0)=-1$，因此
+\begin{equation*}\tag{9.1.8}\label{e:9.1.8}
+ A(n)B(n-1)-B(n)A(n-1)=(-1)^{n+1}a_1a_2\cdots a_n,\qquad n\ge1.
+\end{equation*}
+在相邻分母均非零时，两边除以 $B(n)B(n-1)$ 得
+\begin{equation*}\tag{9.1.9}\label{e:9.1.9}
+ \Delta\left(\frac{A(n-1)}{B(n-1)}\right)=\frac{(-1)^{n+1}a_1a_2\cdots a_n}{B(n-1)B(n)}.
+\end{equation*}
+从第 1 项到第 $n$ 项求和，利用 $A(0)/B(0)=b_0$，便得到
+\begin{equation*}\tag{9.1.10}\label{e:9.1.10}
+ C(n)=b_0+\sum_{k=1}^n\frac{(-1)^{k+1}a_1a_2\cdots a_k}{B(k-1)B(k)}.
+\end{equation*}
+这一求和式要求其中各分母均非零。若某个中间逼近分数具有零分母，仍可直接使用 \eqref{e:9.1.5} 计算 $A(n)$ 和 $B(n)$。
+% ===== END chapters/09-continued-fractions.tex =====
+
+% ===== BEGIN chapters/09-convergence.tex =====
+% 原书印页 400–408，上传 PDF 第 413–421 页，至 §9.3 之前。
+\section{连分数的收敛性}
+
+若两个连分数 $K(a_n/b_n)$ 与 $K(a_n^*/b_n^*)$ 的各阶逼近分数相同，就称它们\emph{等价}，记为 $K(a_n/b_n)\approx K(a_n^*/b_n^*)$。
+
+取非零复数序列 $d_1,d_2,\ldots$，令 $d_0=1$。将 $t_n(u)=a_n/(b_n+u)$ 分解为 $s_n\circ r_n$，其中
+\[
+ s_n(u)=\frac{d_na_n}{d_nb_n+u},\qquad r_n(u)=d_nu .
+\]
+于是 $t_1\circ\cdots\circ t_n=s_1\circ(r_1\circ s_2)\circ\cdots\circ(r_{n-1}\circ s_n)\circ r_n$。由于 $r_n(0)=0$，新的第 $n$ 个变换可取 $t_n^*(u)=d_{n-1}d_na_n/(d_nb_n+u)$。从而
+\begin{equation*}\tag{9.2.1}\label{e:9.2.1}
+ K(a_n/b_n)\approx K\left(\frac{d_{n-1}d_na_n}{d_nb_n}\right).
+\end{equation*}
+若各 $b_n$ 非零，取 $d_n=1/b_n$（$n\ge1$），可把各分母归一为 1：
+\begin{equation*}\tag{9.2.2}\label{e:9.2.2}
+ K(a_n/b_n)\approx K(a_n^*/1),\qquad a_1^*=a_1/b_1,\quad a_n^*=a_n/(b_{n-1}b_n)\quad(n\ge2).
+\end{equation*}
+同样，若各 $a_n$ 非零，取 $d_n=1/(a_nd_{n-1})$，可把各分子归一为 1：
+\begin{equation*}\tag{9.2.3}\label{e:9.2.3}
+ K(a_n/b_n)\approx K(1/(b_nd_n)),
+\end{equation*}
+其中
+\begin{equation*}\tag{9.2.4}\label{e:9.2.4}
+ d_{2n}=\frac{a_1a_3\cdots a_{2n-1}}{a_2a_4\cdots a_{2n}},\qquad d_{2n+1}=\frac{a_2a_4\cdots a_{2n}}{a_1a_3\cdots a_{2n+1}}.
+\end{equation*}
+见习题 8。式 \eqref{e:9.2.2} 的首项依照 $d_0=1$ 单列。
+
+\paragraph{定理 9.4}
+设 $b_n>0$，$n=1,2,\ldots$。连分数 $K(1/b_n)$ 收敛，当且仅当 $\sum_{n=1}^{\infty}b_n$ 发散。
+
+\textit{证明。}由 \eqref{e:9.1.10}，其逼近分数对应于以下交错级数的部分和：
+\begin{equation*}\tag{9.2.5}\label{e:9.2.5}
+ \sum_{r=1}^{\infty}\frac{(-1)^{r+1}}{B(r-1)B(r)}.
+\end{equation*}
+分母的基本递推为
+\begin{equation*}\tag{9.2.6}\label{e:9.2.6}
+ B(n)=B(n-2)+b_nB(n-1),\qquad B(0)=1,\quad B(1)=b_1.
+\end{equation*}
+所有 $B(n)$ 为正，且 $B(n+1)>B(n-1)$。因此 $B(n)B(n+1)$ 单调增加，交错项的绝对值递减。由交错级数判别法，连分数收敛当且仅当
+\begin{equation*}\tag{9.2.7}\label{e:9.2.7}
+ B(n-1)B(n)\longrightarrow+\infty.
+\end{equation*}
+令 $\gamma=\min(1,b_1)$。递推给出 $B(n)\ge\gamma$，进而
+\[
+ B(n-1)B(n)-B(n-2)B(n-1)=b_nB(n-1)^2\ge b_n\gamma^2 .
+\]
+从 $n=2$ 起累加，再用 $B(0)B(1)=b_1\ge b_1\gamma^2$，得到 $B(n-1)B(n)\ge\gamma^2\sum_{j=1}^n b_j$，所以级数发散时 \eqref{e:9.2.7} 成立。
+
+反之，$B(n)+B(n-1)\le(1+b_n)[B(n-1)+B(n-2)]$。从 $B(-1)=0$、$B(0)=1$ 开始迭代，
+\[
+ B(n-1)+B(n)\le\prod_{j=1}^n(1+b_j)\le \exp\left(\sum_{j=1}^n b_j\right).
+\]
+若 $\sum_jb_j=L<\infty$，则 $B(n-1)B(n)\le\tfrac14\exp(2L)$，故 \eqref{e:9.2.7} 不成立。
+
+Pincherle［120］给出了适用范围更广的判据。再次考虑
+\begin{equation*}\tag{9.2.8}\label{e:9.2.8}
+ x(n)-b_nx(n-1)-a_nx(n-2)=0,\qquad a_n\ne0,\quad n\ge1.
+\end{equation*}
+
+\paragraph{定理 9.5（Pincherle）}
+连分数
+\begin{equation*}\tag{9.2.9}\label{e:9.2.9}
+ \frac{a_1}{b_1+}\,\frac{a_2}{b_2+}\,\frac{a_3}{b_3+}\cdots
+\end{equation*}
+收敛到有限值，当且仅当 \eqref{e:9.2.8} 有极小解 $\varphi(n)$ 且 $\varphi(-1)\ne0$。对所有使 $\varphi(n-2)\ne0$ 的 $n\ge1$，尾连分数也收敛到有限值，且
+\begin{equation*}\tag{9.2.10}\label{e:9.2.10}
+ -\frac{\varphi(n-1)}{\varphi(n-2)}=\frac{a_n}{b_n+}\,\frac{a_{n+1}}{b_{n+1}+}\,\frac{a_{n+2}}{b_{n+2}+}\cdots .
+\end{equation*}
+\textit{译注。}原书陈述中的条件印作 $\varphi(0)\ne0$。按本书从 $-1,0$ 给出初值的约定，有限极限所对应的分母是 $\varphi(-1)$。若某个尾式的分母为零，可在扩充复平面上解释。
+
+\textit{证明。}由定理 9.2，分子 $A(n)$ 和分母 $B(n)$ 满足 \eqref{e:9.2.8}，且 $A(-1)=1$、$A(0)=0$、$B(-1)=0$、$B(0)=1$，故线性无关。若 $A(n)/B(n)\to L$，取
+\begin{equation*}\tag{9.2.11}\label{e:9.2.11}
+ \varphi(n)=A(n)-LB(n).
+\end{equation*}
+此时 $\varphi(-1)=1$。若 $y=\alpha A+\beta B$ 与 $\varphi$ 不成比例，则 $\alpha L+\beta\ne0$，所以
+\[
+ \frac{\varphi(n)}{y(n)}
+ =\frac{A(n)/B(n)-L}{\alpha A(n)/B(n)+\beta}\longrightarrow0.
+\]
+故 $\varphi$ 是极小解。
+
+反过来，若 $\varphi$ 是极小解且 $\varphi(-1)\ne0$，归一化使 $\varphi(-1)=1$，并记 $L=-\varphi(0)$。此时仍有 \eqref{e:9.2.11}。由于 $B$ 与 $\varphi$ 不成比例，$\varphi(n)/B(n)\to0$，因此 $A(n)/B(n)\to L$。对 $K(a_n/(-b_n))$ 的相应分子、分母 $A^*(n),B^*(n)$，由注 9.3 的变号关系有
+\begin{equation*}\tag{9.2.12}\label{e:9.2.12}
+ \lim_{n\to\infty}\frac{A^*(n)}{B^*(n)}=\frac{\varphi(0)}{\varphi(-1)}.
+\end{equation*}
+这也证明了 \eqref{e:9.2.10} 在 $n=1$ 时成立。对更后的尾项，在移位后的方程中应用同一论证，详见习题 5。
+
+\paragraph{例 9.6}
+设 $a$ 为复数，求连分数
+\begin{equation*}\tag{9.2.13}\label{e:9.2.13}
+ \frac a{1+}\,\frac a{1+}\,\frac a{1+}\cdots
+\end{equation*}
+的收敛条件。$a=0$ 时各逼近分数都为零。若 $a\ne0$，其分子、分母满足
+\begin{equation*}\tag{9.2.14}\label{e:9.2.14}
+ x(n)-x(n-1)-ax(n-2)=0,
+\end{equation*}
+初值分别是 $(A(-1),A(0))=(1,0)$ 和 $(B(-1),B(0))=(0,1)$。特征根为 $\lambda_{1,2}=(1\pm\sqrt{1+4a})/2$。
+
+若两根模不同，令 $\lambda_2$ 为较小模的根，则 $\lambda_2^n$ 是极小解。由定理 9.5，极限为 $-\lambda_2$。当 $a=-1/4$，两根同为 $1/2$，由初值得 $A(n)=-n\,2^{-n-1}$、$B(n)=(n+1)2^{-n}$，故极限为 $-1/2$。若根互异且同模，任何两个线性无关解的商都不趋于零：把两解除以同一个根的幂，可将商写成单位圆上 $({\lambda_2}/{\lambda_1})^n$ 的非恒定分式线性函数。此时定理 9.5 排除收敛。
+
+所以 \eqref{e:9.2.13} 恰在 $a$ 不属于实轴区间 $(-\infty,-1/4)$ 时收敛，值为 $-1/2+\sqrt{1/4+a}$，平方根取实部非负的分支。在收敛情形下也可对尾式取极限，得 $x=a/(1+x)$。这个方程给出两个候选根，选根以及收敛性仍由上述论证确定。
+
+\subsection*{习题 9.1 和 9.2}
+
+\begin{enumerate}[label=\arabic*.]
+ \item 证明当 $0<4a<1$ 时，$1-\dfrac{a}{1-}\,\dfrac{a}{1-}\cdots$ 收敛到 $(1+\sqrt{1-4a})/2$。
+ \item 证明若所有 $b_i\ge1$，则 $K(1/b_n)$ 收敛。
+ \item 设 $a,b\in\mathbb C$ 且 $a\ne0$。讨论 $K(a/b)$ 的收敛性。
+ \item 证明对不等于各 $c_n$ 的 $x$，
+ \[
+ \frac{\lambda_1}{(x-c_1)-}\,\frac{\lambda_2}{(x-c_2)-}\,\frac{\lambda_3}{(x-c_3)-}\cdots
+ \approx\frac{\alpha_0(x)}{1-}\,\frac{\alpha_1(x)}{1-}\,\frac{\alpha_2(x)}{1-}\cdots,
+ \]
+ 其中 $\alpha_0(x)=\lambda_1/(x-c_1)$，$\alpha_n(x)=\lambda_{n+1}/[(c_n-x)(c_{n+1}-x)]$（$n\ge1$）。
+ \item 证明 \eqref{e:9.2.10} 在 $n>1$ 时的结论。
+ \item ［19］证明若 $b_0+K_{n=1}^{\infty}(a_n/b_n)=L\ne0$，则 $K_{n=0}^{\infty}(a_n/b_n)=a_0/L$。
+ \item 设 $A(n),B(n)$ 是连分数 $b_0+K(a_n/b_n)$ 的逼近分数的分子、分母。证明
+ \[
+ A(n)=\begin{vmatrix}
+ b_0&1&&&\\
+ -a_1&b_1&1&&\\
+ &-a_2&b_2&\ddots&\\
+ &&\ddots&\ddots&1\\
+ &&&-a_n&b_n
+ \end{vmatrix},
+ \qquad B(n)=\text{上述矩阵删去首行与首列所得行列式}.
+ \]
+ \textit{译注。}上对角元为 1 时，下对角元需取 $-a_i$，才能给出 \eqref{e:9.1.5} 的加号递推。
+ \item 证明 \eqref{e:9.2.4}。
+ \item 令 $t_0(u)=b_0+u$，$t_n(u)=a_n/(b_n+u)$（$a_n\ne0$，$n\ge1$）。设 $T_0=t_0$、$T_n=T_{n-1}\circ t_n$。证明
+ \[
+ T_n(u)=\frac{A(n)+A(n-1)u}{B(n)+B(n-1)u},
+ \qquad A(n)B(n-1)-A(n-1)B(n)\ne0.
+ \]
+ \item 设 $A(-1)=1,A(0)=b_0,B(-1)=0,B(0)=1$，且对 $n\ge0$ 有 $A(n)B(n-1)-A(n-1)B(n)\ne0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明存在唯一的连分数 $b_0+K(a_n/b_n)$，其逼近分数的分子、分母恰为 $A(n),B(n)$。
+  \item 证明 $b_0=A(0)$、$b_1=B(1)$、$a_1=A(1)-A(0)B(1)$，且对 $n\ge2$，
+  \[
+  \begin{aligned}
+   a_n&=\frac{A(n-1)B(n)-A(n)B(n-1)}{A(n-1)B(n-2)-A(n-2)B(n-1)},\\
+   b_n&=\frac{A(n)B(n-2)-A(n-2)B(n)}{A(n-1)B(n-2)-A(n-2)B(n-1)}.
+  \end{aligned}
+  \]
+ \end{enumerate}
+ \item 证明连分数 $1-\dfrac1{1-}\,\dfrac{a_1}{1-}\,\dfrac{(1-a_1)a_2}{1-}\cdots$ 的第 $n$ 个逼近分母为 $B(n)=\prod_{j=1}^{n-1}(1-a_j)$（$n\ge1$）。
+ \item ［19］设 $\alpha_n=(1-a_{n-1})a_n$、$a_0=0$、$0<a_n<1$（$n\ge1$）。证明 $1-\dfrac{\alpha_1}{1-}\,\dfrac{\alpha_2}{1-}\cdots$ 收敛到 $(1+L)^{-1}$，其中
+ \[
+ L=\sum_{n=1}^{\infty}\frac{a_1a_2\cdots a_n}{(1-a_1)(1-a_2)\cdots(1-a_n)}.
+ \]
+ 若 $L=+\infty$，把 $(1+L)^{-1}$ 解释为零。
+ \item 设 $\beta_n=(1-b_{n-1})b_n$、$0\le b_0<1$、$0<b_n<1$（$n\ge1$）。证明 $1-\dfrac{\beta_1}{1-}\,\dfrac{\beta_2}{1-}\cdots$ 收敛到 $b_0+(1-b_0)/(1+B)$，其中
+ \[
+ B=\sum_{n=1}^{\infty}\frac{b_1b_2\cdots b_n}{(1-b_1)(1-b_2)\cdots(1-b_n)}.
+ \]
+ \item 设 $a_n,b_n>0$。若 $\sum_{n=1}^{\infty}\sqrt{b_nb_{n+1}/a_{n+1}}=+\infty$，证明 $K(a_n/b_n)$ 收敛。
+ \item 固定 $b>0$。证明 $\dfrac{1^k}{b+}\,\dfrac{2^k}{b+}\,\dfrac{3^k}{b+}\cdots$ 在 $k\le2$ 时收敛，在 $k>2$ 时发散。
+ \item[\textbf{*16.}]（专题研究［31］）考察 $\tau_2(a)=2-\dfrac a{2-}\,\dfrac a{2-}\cdots$，记它的逼近序列为 $t_1(a)=2,t_2(a)=2-a/2,t_3(a)=2-a/(2-a/2),\ldots$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $t_{n+1}(a)=2-a/t_n(a)$，$n\ge1$。
+  \item 证明当 $a\le1$ 时，连分数收敛到 $1+\sqrt{1-a}$。
+  \item 对 $a\ne0$，把迭代延拓到扩充复平面。若所有 $k\ge1$ 都有 $t_{n+k}(a)=t_k(a)$，称 $n$ 为该参数的一个周期。证明这时 $t_{n-1}(a)=0$。
+  \item 设 $P_n(x)=\sum_{j=0}^{\lfloor(n-1)/2\rfloor}(-1)^j\binom n{2j+1}x^j$。证明
+  \[
+  P_{n+2}(x)=2P_{n+1}(x)-(x+1)P_n(x),\qquad P_1(x)=1,\quad P_2(x)=2.
+  \]
+  \item 证明 $t_n(a)=P_{n+1}(a-1)/P_n(a-1)$。
+  \item 证明对 $a\ne0$，$n$ 为该参数的一个周期，当且仅当 $P_n(a-1)=0$。
+ \end{enumerate}
+\end{enumerate}
+% ===== END chapters/09-convergence.tex =====
+
+% ===== BEGIN chapters/09-series.tex =====
+% 原书印页 408–413，上传 PDF 第 421–426 页，至 §9.4 之前。
+\section{连分数与无穷级数}
+
+本节说明怎样把无穷级数写成连分数，以及怎样从连分数得到级数。设 $c_n\in\mathbb C$，且 $n\ge1$ 时 $c_n\ne0$，记 $u_n=\sum_{k=0}^n c_k$。令 $\rho_0=c_0$、$\rho_1=c_1$，并对 $n\ge2$ 令 $\rho_n=c_n/c_{n-1}$。于是 $c_n=\rho_1\cdots\rho_n$（$n\ge1$）。有限部分和满足
+\[
+ \rho_0+\sum_{k=1}^n\rho_1\cdots\rho_k
+ =\rho_0+\frac{\rho_1}{1-}\,
+    \frac{\rho_2}{(1+\rho_2)-}\cdots\frac{\rho_n}{1+\rho_n}.
+\]
+从末端开始合并相邻分式即可验证等式；也可用定理 9.2 核对两边具有相同的初值和递推。取极限得到
+\begin{equation*}\tag{9.3.1}\label{e:9.3.1}
+ \sum_{k=0}^{\infty}c_k=b_0+K(a_n/b_n),
+\end{equation*}
+其中 $b_0=c_0$、$a_1=c_1$、$b_1=1$，且对 $n\ge2$ 有 $a_n=-c_n/c_{n-1}$、$b_n=1+c_n/c_{n-1}$。两边具有相同的有限逼近序列，所以级数在何处收敛，连分数就在何处收敛。反向的转换可用 \eqref{e:9.1.10}，前提是其中的分母均非零。
+
+例如对 $z\ne0$ 的幂级数，形式上有
+\[
+ \sum_{k=0}^{\infty}c_kz^k
+ =c_0+\frac{c_1z}{1-}\,
+       \frac{c_2z/c_1}{1+c_2z/c_1-}\,
+       \frac{c_3z/c_2}{1+c_3z/c_2-}\cdots .
+\]
+在 $z=0$ 处两边取 $c_0$。
+
+\paragraph{例 9.7（Riemann zeta 函数）}
+对整数 $k\ge2$，
+\[
+ \zeta(k)=\sum_{r=1}^{\infty}r^{-k}=1+2^{-k}+3^{-k}+\cdots .
+\]
+在 \eqref{e:9.3.1} 中取 $c_0=0$、$c_n=n^{-k}$（$n\ge1$），则 $b_0=0$、$a_1=b_1=1$，且对 $n\ge2$，
+\[
+ a_n=-\left(\frac{n-1}{n}\right)^k,\qquad
+ b_n=1+\left(\frac{n-1}{n}\right)^k .
+\]
+因此 $\zeta(k)=K(a_n/b_n)$。第 $n$ 个逼近分数 $u(n)$ 恰为 $\sum_{j=1}^n j^{-k}$。由 $u(n+2)-u(n+1)=(n+2)^{-k}$，得到
+\begin{equation*}\tag{9.3.2}\label{e:9.3.2}
+ u(n+2)-\left[1+\left(\frac{n+1}{n+2}\right)^k\right]u(n+1)+\left(\frac{n+1}{n+2}\right)^ku(n)=0.
+\end{equation*}
+用 \eqref{e:9.2.3} 还可写成 $\zeta(k)=K(1/(b_nd_n))$。这里 $d_1=1$，且
+\[
+ d_{2n}=-\frac{\displaystyle\prod_{j=1}^{n-1}(2j/(2j+1))^k}
+              {\displaystyle\prod_{j=1}^{n}((2j-1)/(2j))^k},
+ \qquad
+ d_{2n+1}=\frac{\displaystyle\prod_{j=1}^{n}((2j-1)/(2j))^k}
+                 {\displaystyle\prod_{j=1}^{n}(2j/(2j+1))^k}.
+\]
+\textit{译注。}由于 $a_n<0$（$n\ge2$），$d_{2n}$ 带负号。式 \eqref{e:9.3.2} 在这里由部分和的相邻差得到。
+
+\paragraph{例 9.8（正规连分数）［73］}
+对正实数 $x$，令 $x_0=x$，并按
+\[
+ b_n=\lfloor x_n\rfloor,\qquad
+ x_{n+1}=\frac{1}{x_n-\lfloor x_n\rfloor}
+\]
+生成系数。只要小数部分不为零，就继续迭代；若小数部分为零，连分数在该项终止。这里 $\lfloor\cdot\rfloor$ 表示向下取整。
+
+若 $x=k/l$ 为正有理数，可用 Euclid 算法描述同一过程。设 $r_0=k$、$r_1=l$，令 $r_j=b_jr_{j+1}+r_{j+2}$，其中 $0\le r_{j+2}<r_{j+1}$。在余数为正时，$x_j=r_j/r_{j+1}$，且 $x_j=b_j+1/x_{j+1}$。正余数严格递减，故必在某个 $n$ 有 $r_{n+2}=0$，此时 $x_n=b_n$。令 $t_0(u)=b_0+u$、$t_j(u)=1/(b_j+u)$，便有 $x=(t_0\circ\cdots\circ t_n)(0)$，即
+\begin{equation*}\tag{9.3.3}\label{e:9.3.3}
+ x=b_0+\frac1{b_1+}\,\frac1{b_2+}\cdots\frac1{b_n}.
+\end{equation*}
+这称为 $x$ 的正规连分数。有理数恰对应终止的正规连分数。例如
+\[
+ \frac{61}{48}=1+\frac1{3+}\,\frac1{1+}\,\frac1{2+}\,\frac14,
+ \qquad
+ \frac{12}{55}=\frac1{4+}\,\frac1{1+}\,\frac1{1+}\,\frac1{2+}\,\frac12 .
+\]
+无理数具有不终止的正规连分数，反过来不终止的正规连分数也给出无理数［73］。例如
+\begin{equation*}\tag{9.3.4}\label{e:9.3.4}
+ \sqrt7=2+\frac1{1+}\,\frac1{1+}\,\frac1{1+}\,\frac1{4+}\,\frac1{1+}\,\frac1{1+}\,\frac1{1+}\,\frac1{4+}\cdots,
+\end{equation*}
+以及
+\begin{equation*}\tag{9.3.5}\label{e:9.3.5}
+ \mathrm e=2+\frac1{1+}\,\frac1{2+}\,\frac1{1+}\,\frac1{1+}\,\frac1{4+}\,\frac1{1+}\,\frac1{1+}\,\frac1{6+}\,\frac1{1+}\,\frac1{1+}\,\frac1{8+}\cdots .
+\end{equation*}
+
+\subsection*{习题 9.3}
+
+\begin{enumerate}[label=\arabic*.]
+ \item 证明黄金比 $(1+\sqrt5)/2=1+\dfrac1{1+}\,\dfrac1{1+}\cdots$。
+ \item 验证 \eqref{e:9.3.4} 和 \eqref{e:9.3.5}。
+ \item 证明
+ \[
+ \text{(a) }\pi=\frac4{1+}\,\frac{1^2}{3+}\,\frac{2^2}{5+}\,\frac{3^2}{7+}\cdots,
+ \qquad
+ \text{(b) }\sqrt2=1+\frac1{2+}\,\frac1{2+}\,\frac1{2+}\cdots.
+ \]
+ \item 证明对 $-1\le x\le1$，
+ \[
+ \arctan x=\frac{x}{1+}\,\frac{x^2}{3-x^2+}\,\frac{9x^2}{5-3x^2+}\,
+ \frac{25x^2}{7-5x^2+}\cdots .
+ \]
+ 进而推出 $\pi/4=\dfrac1{1+}\,\dfrac1{2+}\,\dfrac9{2+}\,\dfrac{25}{2+}\,\dfrac{49}{2+}\cdots$。
+ \item 对 $z\ne0$，证明
+ \[
+ \mathrm e^z=1+\frac z{1-}\,\frac{z}{2+z-}\,\frac{2z}{3+z-}\,\frac{3z}{4+z-}\cdots .
+ \]
+ \item 设 $u_i\ne0$（$i\ge1$），$U_n=u_0+\cdots+u_n$。令 $b_0=u_0$、$b_1=1$、$a_1=u_1/2$，并对 $n\ge1$ 令
+ \[
+ b_{2n}=2,\quad b_{2n+1}=\frac{u_n+u_{n+1}}{u_n},
+ \qquad a_{2n}=-1,\quad a_{2n+1}=-\frac{u_{n+1}}{u_n}.
+ \]
+ 证明 $b_0+K(a_n/b_n)$ 的第 $2n$、$2n+1$ 个逼近分数分别为 $U_n$ 和 $U_n+u_{n+1}/2$。
+ \item[\textbf{*7.}]（原书列为公开问题）已知 $\zeta(2),\zeta(3)$ 为无理数［141］。证明 $\zeta(5)$ 为无理数。
+\end{enumerate}
+
+第 8–11 题讨论丢番图方程及其推广。设 $k,l$ 为互素的正整数，要求整数方程
+\begin{equation*}\tag{9.3.6}\label{e:9.3.6}
+ kx-ly=1
+\end{equation*}
+的全部解。把 $k/l$ 写成终止的正规连分数，设最后的下标为 $n$，并用 $A(m),B(m)$ 表示逼近分数的分子、分母。由 \eqref{e:9.1.8}，
+\begin{equation*}\tag{9.3.7}\label{e:9.3.7}
+ A(m)B(m-1)-A(m-1)B(m)=(-1)^{m-1},\qquad m=1,\ldots,n.
+\end{equation*}
+最后一个逼近分数满足
+\begin{equation*}\tag{9.3.8}\label{e:9.3.8}
+ \frac kl=\frac{A(n)}{B(n)}.
+\end{equation*}
+在 $n\ge1$ 时，取 $m=n$ 得
+\begin{equation*}\tag{9.3.9}\label{e:9.3.9}
+ A(n)B(n-1)-A(n-1)B(n)=(-1)^{n-1}.
+\end{equation*}
+$A(n),B(n)$ 的公因子也必须整除右端，故两数互素。因为它们为正，得 $A(n)=k$、$B(n)=l$。若 $n$ 为奇数，取 $x=B(n-1)$、$y=A(n-1)$，直接有 $kx-ly=1$。若 $n$ 为偶数且 $n\ge2$，取 $x=l-B(n-1)$、$y=k-A(n-1)$，行列式变号，同样得到一组解。若 $n=0$，则 $l=1$，可直接取 $(x,y)=(0,-1)$。
+
+\begin{enumerate}[label=\arabic*.,start=8]
+ \item 证明 \eqref{e:9.3.6} 的通解为 $(x,y)=(x_0,y_0)+m(l,k)$，其中 $m\in\mathbb Z$，$(x_0,y_0)$ 是任一特解。
+ \item 求 $61x-48y=1$ 的全部整数解。
+ \item[\textbf{*10.}] 求 Pell 方程 $x^2-ly^2=1$ 的全部整数解，其中 $l$ 为非完全平方的正整数。
+ \item[\textbf{*11.}] 求 $x^2-7y^2=1$ 的全部整数解。
+\end{enumerate}
+% ===== END chapters/09-series.tex =====
+
+% ===== BEGIN chapters/09-orthogonal-polynomials.tex =====
+% 原书印页 413–417，上传 PDF 第 426–430 页，至 §9.5 之前。
+\section{经典正交多项式}
+
+设 $w(x)$ 是有限或无限区间 $(a,b)$ 上的正函数，除有限个点外连续，并且各阶矩
+\begin{equation*}\tag{9.4.1}\label{e:9.4.1}
+ \mu_n=\int_a^b x^n w(x)\,\mathrm dx
+\end{equation*}
+均存在且有限。若多项式序列 $P_n$ 的第 $n$ 项次数为 $n$，且满足
+\begin{equation*}\tag{9.4.2}\label{e:9.4.2}
+ \int_a^b P_n(x)P_m(x)w(x)\,\mathrm dx=\lambda_n\delta_{nm},\qquad n,m\ge0,
+\end{equation*}
+则称它在 $(a,b)$ 上关于权函数 $w$ 正交。其中 $\delta_{nm}$ 是 Kronecker 记号，$n=m$ 时为 1，否则为 0。若 $P_n(x)=\sum_{k=0}^n a_{nk}x^k$ 的首项系数 $a_{nn}=1$，则称 $P_n$ 为\emph{首一多项式}。
+
+\paragraph{例 9.9（再论 Chebyshev 多项式）}
+在 $x=\cos\theta$、$0<\theta<\pi$ 时，第一类与第二类 Chebyshev 多项式分别为
+\[
+ T_n(x)=\cos(n\theta),\qquad U_n(x)=\frac{\sin((n+1)\theta)}{\sin\theta},\qquad n\ge0.
+\]
+参见习题 2.3 第 11 题。以 $x=\cos\theta$ 换元，可见 $T_n$ 在 $(-1,1)$ 上关于 $w(x)=(1-x^2)^{-1/2}$ 正交，因为对 $n\ne m$，
+\[
+ \int_{-1}^1 T_n(x)T_m(x)(1-x^2)^{-1/2}\,\mathrm dx
+ =\int_0^\pi\cos(n\theta)\cos(m\theta)\,\mathrm d\theta=0.
+\]
+同理，$U_n$ 关于 $w(x)=(1-x^2)^{1/2}$ 正交，此时换元得到两项正弦函数的乘积。
+
+\paragraph{定理 9.10}
+一旦指定各 $P_n$ 的非零首项系数 $a_{nn}$，就存在唯一的关于 $w$ 正交的多项式序列。每个 $P_n$ 还与任意次数低于 $n$ 的多项式正交。
+
+\textit{证明。}用归纳法。取 $P_0(x)=a_{00}$。设 $P_0,\ldots,P_{n-1}$ 已唯一确定，且满足 \eqref{e:9.4.2}，写成
+\[
+ P_n(x)=a_{nn}x^n+\sum_{r=0}^{n-1}b_{nr}P_r(x).
+\]
+与 $P_r$ 取内积，得到
+\[
+ a_{nn}\int_a^b x^nP_r(x)w(x)\,\mathrm dx+
+ b_{nr}\int_a^b P_r(x)^2w(x)\,\mathrm dx=0.
+\]
+第二个积分严格为正，所以每个 $b_{nr}$ 唯一确定。第二个结论由 $P_0,\ldots,P_{n-1}$ 构成低次多项式空间的基得到，见习题 9.4 和 9.5 第 1 题。
+
+\paragraph{Jacobi 多项式}
+当 $\alpha,\beta>-1$ 时，$P_n^{(\alpha,\beta)}$ 在 $(-1,1)$ 上关于 $w(x)=(1-x)^\alpha(1+x)^\beta$ 正交。采用 Rodrigues 公式的标准归一化：
+\begin{equation*}\tag{9.4.3}\label{e:9.4.3}
+ P_n^{(\alpha,\beta)}(x)=\frac{(-1)^n(1-x)^{-\alpha}(1+x)^{-\beta}}{2^n n!}\frac{\mathrm d^n}{\mathrm dx^n}\left[(1-x)^{n+\alpha}(1+x)^{n+\beta}\right].
+\end{equation*}
+用 Leibniz 公式
+\begin{equation*}\tag{9.4.4}\label{e:9.4.4}
+ \frac{\mathrm d^n}{\mathrm dx^n}(uv)=\sum_{k=0}^n\binom nk\frac{\mathrm d^{n-k}u}{\mathrm dx^{n-k}}\frac{\mathrm d^kv}{\mathrm dx^k}
+\end{equation*}
+展开，化简后得到
+\begin{equation*}\tag{9.4.5}\label{e:9.4.5}
+ P_n^{(\alpha,\beta)}(x)=2^{-n}\sum_{k=0}^n\binom{n+\alpha}{n-k}\binom{n+\beta}{k}(x-1)^k(x+1)^{n-k}.
+\end{equation*}
+所以首项系数为
+\begin{equation*}\tag{9.4.6}\label{e:9.4.6}
+ a_{nn}=2^{-n}\sum_{k=0}^n\binom{n+\alpha}{n-k}\binom{n+\beta}{k}=2^{-n}\binom{2n+\alpha+\beta}{n}.
+\end{equation*}
+见附录 G。要验证正交性，令 $Q_n$ 为 \eqref{e:9.4.3} 右端。对任意多项式 $g$，逐次分部积分得
+\begin{equation*}\tag{9.4.7}\label{e:9.4.7}
+ \int_{-1}^1(1-x)^\alpha(1+x)^\beta Q_n(x)g(x)\,\mathrm dx=\frac1{2^nn!}\int_{-1}^1(1-x)^{n+\alpha}(1+x)^{n+\beta}g^{(n)}(x)\,\mathrm dx.
+\end{equation*}
+各边界项都消失，因为在端点保留的幂次至少是 $1+\alpha$ 或 $1+\beta$。若 $\deg g<n$，右边为零。再由首项系数及定理 9.10 的唯一性，$Q_n=P_n^{(\alpha,\beta)}$。
+
+\paragraph{Legendre 多项式}
+在 Jacobi 公式中取 $\alpha=\beta=0$，得
+\begin{equation*}\tag{9.4.8}\label{e:9.4.8}
+ P_n(x)=P_n^{(0,0)}(x)=\frac{(-1)^n}{2^nn!}\frac{\mathrm d^n}{\mathrm dx^n}(1-x^2)^n.
+\end{equation*}
+它关于 $w(x)=1$ 在 $(-1,1)$ 上正交，由 \eqref{e:9.4.5} 得
+\begin{equation*}\tag{9.4.9}\label{e:9.4.9}
+ P_n(x)=2^{-n}\sum_{k=0}^n\binom n{n-k}\binom nk(x-1)^k(x+1)^{n-k}.
+\end{equation*}
+首项系数为 $2^{-n}(2n)!/(n!)^2$。
+
+\paragraph{Gegenbauer 多项式}
+Gegenbauer 多项式又称超球面多项式，对应 $\alpha=\beta=\nu-1/2$ 的 Jacobi 多项式。在 $\nu>-1/2$、$\nu\ne0$ 时，采用标准归一化 $P_n^\nu(1)=(2\nu)_n/n!$，其中 $(v)_n=v(v+1)\cdots(v+n-1)$，$(v)_0=1$。权函数为 $w(x)=(1-x^2)^{\nu-1/2}$，首项系数为 $2^n(\nu)_n/n!$。由 Rodrigues 公式，
+\begin{equation*}\tag{9.4.10}\label{e:9.4.10}
+ \begin{aligned}P_n^\nu(x)&=\frac{(2\nu)_n}{(\nu+1/2)_n} P_n^{(\nu-1/2,\nu-1/2)}(x)\\&=\frac{(2\nu)_n(-1)^n}{(\nu+1/2)_n2^nn!}(1-x^2)^{1/2-\nu}\frac{\mathrm d^n}{\mathrm dx^n}(1-x^2)^{n+\nu-1/2}.\end{aligned}
+\end{equation*}
+所以
+\begin{equation*}\tag{9.4.11}\label{e:9.4.11}
+ P_n^\nu(x)=\frac{(2\nu)_n}{2^n(\nu+1/2)_n}\sum_{k=0}^n\binom{n+\nu-1/2}{n-k}\binom{n+\nu-1/2}{k}(x-1)^k(x+1)^{n-k}.
+\end{equation*}
+\textit{译注。}原书乘到 Jacobi 多项式上的常数与其列出的首项系数不一致。这里按该首项系数采用统一归一化，并据 \eqref{e:9.4.5} 补正最后一个幂的指数。$\nu=0$ 时可另用 $(-1/2,-1/2)$ 的 Jacobi 归一化，即第一类 Chebyshev 多项式的常数倍。
+
+\paragraph{Laguerre 多项式}
+当 $\alpha>-1$ 时，$L_n^\alpha$ 在 $(0,\infty)$ 上关于 $w(x)=\mathrm e^{-x}x^\alpha$ 正交，首项系数是 $(-1)^n/n!$，且
+\begin{equation*}\tag{9.4.12}\label{e:9.4.12}
+ L_n^\alpha(x)=\frac{\mathrm e^x x^{-\alpha}}{n!}\frac{\mathrm d^n}{\mathrm dx^n}\bigl(\mathrm e^{-x}x^{n+\alpha}\bigr).
+\end{equation*}
+由 Leibniz 公式得到
+\begin{equation*}\tag{9.4.13}\label{e:9.4.13}
+ L_n^\alpha(x)=\sum_{k=0}^n\binom{n+\alpha}{n-k}\frac{(-x)^k}{k!}.
+\end{equation*}
+
+\paragraph{Hermite 多项式}
+$H_n$ 在 $\mathbb R$ 上关于 $w(x)=\mathrm e^{-x^2}$ 正交，首项系数为 $2^n$，Rodrigues 公式为
+\begin{equation*}\tag{9.4.14}\label{e:9.4.14}
+ H_n(x)=(-1)^n\mathrm e^{x^2}\frac{\mathrm d^n}{\mathrm dx^n}\mathrm e^{-x^2}.
+\end{equation*}
+将 $\mathrm e^{-(x-w)^2}$ 在 $w=0$ 展开并乘 $\mathrm e^{x^2}$，得到生成函数
+\[
+ \mathrm e^{2xw-w^2}=\sum_{n=0}^\infty H_n(x)\frac{w^n}{n!}.
+\]
+分别展开 $\mathrm e^{2xw}$ 和 $\mathrm e^{-w^2}$，取两个幂级数的 Cauchy 乘积。\footnote{两级数的 Cauchy 乘积的第 $n$ 项为 $\sum_{k=0}^n a_k b_{n-k}$。}比较 $w^n$ 的系数得到
+\begin{equation*}\tag{9.4.15}\label{e:9.4.15}
+ H_n(x)=n!\sum_{k=0}^{\lfloor n/2\rfloor}\frac{(-1)^k(2x)^{n-2k}}{(n-2k)!k!}.
+\end{equation*}
+% ===== END chapters/09-orthogonal-polynomials.tex =====
+
+% ===== BEGIN chapters/09-orthogonal-recurrence.tex =====
+% 原书印页 417–421，上传 PDF 第 430–434 页，至 §9.6 之前。
+\section{正交多项式的基本递推公式}
+
+二阶差分方程在正交多项式的研究中具有重要作用。以下是其基本递推关系。
+
+\paragraph{定理 9.11}
+设 $P_n(x)=\sum_{k=0}^na_{nk}x^k$ 是关于同一权函数的正交多项式，$a_{nn}\ne0$。则对 $n\ge1$ 有
+\begin{equation*}\tag{9.5.1}\label{e:9.5.1}
+ P_{n+1}(x)-(A_nx+B_n)P_n(x)+C_nP_{n-1}(x)=0,
+\end{equation*}
+其中
+\begin{equation*}\tag{9.5.2}\label{e:9.5.2}
+ A_n=\frac{a_{n+1,n+1}}{a_{nn}}.
+\end{equation*}
+若各多项式均首一，则 $A_n=1$。
+
+\textit{证明。}按 \eqref{e:9.5.2} 取 $A_n$，使 $P_{n+1}(x)-A_nxP_n(x)$ 的 $x^{n+1}$ 项消失。在次数不超过 $n$ 的多项式基中写成
+\begin{equation*}\tag{9.5.3}\label{e:9.5.3}
+ P_{n+1}(x)-A_nxP_n(x)=\sum_{r=0}^n d_{nr}P_r(x).
+\end{equation*}
+两边乘以 $w(x)P_s(x)$ 后积分，由正交性得到
+\begin{equation*}\tag{9.5.4}\label{e:9.5.4}
+ d_{ns}\int_a^b w(x)P_s(x)^2\,\mathrm dx=-A_n\int_a^b xw(x)P_s(x)P_n(x)\,\mathrm dx .
+\end{equation*}
+因为 $xP_s$ 的次数为 $s+1$，当 $s\le n-2$ 时右边为零。因此展开中至多剩下 $P_n,P_{n-1}$ 两项。取 $B_n=d_{nn}$、$C_n=-d_{n,n-1}$ 即得 \eqref{e:9.5.1}。
+
+\paragraph{几点说明}
+\begin{enumerate}[label=(\roman*)]
+ \item 将 $P_n$ 除以其首项系数，得首一多项式 $\widehat P_n=P_n/a_{nn}$。由 \eqref{e:9.5.1}，
+\begin{equation*}\tag{9.5.5}\label{e:9.5.5}
+ \widehat P_{n+1}(x)-(x-\beta_n)\widehat P_n(x)+\gamma_n\widehat P_{n-1}(x)=0,
+\end{equation*}
+ 其中
+\begin{equation*}\tag{9.5.6}\label{e:9.5.6}
+ \beta_n=-\frac{B_na_{nn}}{a_{n+1,n+1}},\qquad\gamma_n=\frac{C_na_{n-1,n-1}}{a_{n+1,n+1}}.
+\end{equation*}
+ 这些系数可直接将 $P_j=a_{jj}\widehat P_j$ 代回核对。
+ \item 满足 $P_n(-x)=(-1)^nP_n(x)$ 的序列称为对称的。令 $Q_n(x)=(-1)^nP_n(-x)$，则
+\begin{equation*}\tag{9.5.7}\label{e:9.5.7}
+ Q_{n+1}(x)+(B_n-A_nx)Q_n(x)+C_nQ_{n-1}(x)=0.
+\end{equation*}
+ 若 $Q_n=P_n$，与 \eqref{e:9.5.1} 相减即得 $B_n=\beta_n=0$。
+ \item Favard 定理给出三项递推的逆向结论。若 $\widehat P_0=1$、$\widehat P_{-1}=0$，且首一递推 \eqref{e:9.5.5} 的 $\beta_n$ 为实数、$\gamma_n>0$（$n\ge1$），则存在具有各阶有限矩的正测度，使这组多项式正交。这里的正测度可以是离散的。
+\end{enumerate}
+
+\paragraph{例 9.12（Legendre 多项式的递推）}
+由 \eqref{e:9.4.8}，$x^n$、$x^{n-1}$、$x^{n-2}$ 的系数分别为
+\[
+ a_{nn}=\frac{(2n)!}{2^n(n!)^2},\qquad
+ a_{n,n-1}=0,\qquad
+ a_{n,n-2}=-\frac{(2n-2)!}{2^n(n-2)!(n-1)!}\quad(n\ge2).
+\]
+由对称性，$B_n=0$。由 \eqref{e:9.5.2}，$A_n=(2n+1)/(n+1)$。比较 \eqref{e:9.5.1} 中 $x^{n-1}$ 的系数，得 $a_{n+1,n-1}-A_na_{n,n-2}+C_na_{n-1,n-1}=0$，故 $C_n=n/(n+1)$。当 $n=1$ 时，以 $P_0=1$、$P_1=x$、$P_2=(3x^2-1)/2$ 可直接验证。因此
+\begin{equation*}\tag{9.5.8}\label{e:9.5.8}
+ (n+1)P_{n+1}(x)-(2n+1)xP_n(x)+nP_{n-1}(x)=0.
+\end{equation*}
+
+\paragraph{例 9.13（Jacobi 多项式的递推）}
+由 \eqref{e:9.4.5}，
+\begin{equation*}\tag{9.5.9}\label{e:9.5.9}
+ P_n^{(\alpha,\beta)}(-x)=(-1)^nP_n^{(\beta,\alpha)}(x).
+\end{equation*}
+又有
+\begin{equation*}\tag{9.5.10}\label{e:9.5.10}
+ P_n^{(\alpha,\beta)}(1)=\binom{n+\alpha}{n},
+\end{equation*}
+以及
+\begin{equation*}\tag{9.5.11}\label{e:9.5.11}
+ P_n^{(\alpha,\beta)}(-1)=(-1)^n\binom{n+\beta}{n}.
+\end{equation*}
+由 \eqref{e:9.4.6} 和 \eqref{e:9.5.2}，对 $n\ge1$，
+\begin{equation*}\tag{9.5.12}\label{e:9.5.12}
+ A_n=\frac{(2n+2+\alpha+\beta)(2n+1+\alpha+\beta)}{2(n+1)(n+1+\alpha+\beta)}.
+\end{equation*}
+在 \eqref{e:9.5.1} 中先取 $x=1$，得到
+\begin{equation*}\tag{9.5.13}\label{e:9.5.13}
+ \binom{n+\alpha+1}{n+1}-(A_n+B_n)\binom{n+\alpha}{n}+C_n\binom{n+\alpha-1}{n-1}=0.
+\end{equation*}
+再取 $x=-1$，并除以 $(-1)^{n+1}$，得到
+\begin{equation*}\tag{9.5.14}\label{e:9.5.14}
+ \binom{n+\beta+1}{n+1}-(A_n-B_n)\binom{n+\beta}{n}+C_n\binom{n+\beta-1}{n-1}=0.
+\end{equation*}
+分别除以各自的中央二项式系数再相加，消去 $B_n$。代入 \eqref{e:9.5.12}，得
+\begin{equation*}\tag{9.5.15}\label{e:9.5.15}
+ C_n=\frac{(n+\alpha)(n+\beta)(2n+2+\alpha+\beta)}{(n+1)(n+\alpha+\beta+1)(2n+\alpha+\beta)}.
+\end{equation*}
+再将它代回 \eqref{e:9.5.13}，得
+\begin{equation*}\tag{9.5.16}\label{e:9.5.16}
+ B_n=\frac{(2n+1+\alpha+\beta)(\alpha^2-\beta^2)}{2(n+1)(n+\alpha+\beta+1)(2n+\alpha+\beta)}.
+\end{equation*}
+在 $\alpha=\beta=0$ 时，递推退化为 \eqref{e:9.5.8}。\textit{译注。}这里依据两端点值补正 \eqref{e:9.5.11} 的符号及 \eqref{e:9.5.13} 的 $C_n$，并按首一归一化的代换订正 \eqref{e:9.5.6} 中 $\gamma_n$ 的比例。
+
+\subsection*{习题 9.4 和 9.5}
+
+\begin{enumerate}[label=\arabic*.]
+ \item 设 $P_n$ 在 $(a,b)$ 上关于 $w$ 正交。证明 $P_n$ 与任意次数低于 $n$ 的多项式正交。
+ \item 验证式 \eqref{e:9.4.9}。
+ \item 验证式 \eqref{e:9.4.12}。
+ \item 验证式 \eqref{e:9.4.14}。
+ \item 求 Gegenbauer 多项式 $P_n^\nu(x)$ 的差分方程。
+ \item 求 Laguerre 多项式 $L_n^\alpha(x)$ 的差分方程。
+ \item 求 Hermite 多项式 $H_n(x)$ 的差分方程。
+ \item（Charlier 多项式）设首一 Charlier 多项式定义为
+\begin{equation*}\tag{9.5.17}\label{e:9.5.17}
+ C_n^{(a)}(x)=n!\sum_{k=0}^n\binom xk\frac{(-a)^{n-k}}{(n-k)!}.
+\end{equation*}
+ 证明 $C_{n+1}^{(a)}(x)=(x-n-a)C_n^{(a)}(x)-anC_{n-1}^{(a)}(x)$，其中 $C_{-1}^{(a)}=0$、$n\ge0$。
+ \item（Bessel 函数）对 $z\in\mathbb C$、$n=0,1,2,\ldots$，定义
+ \[
+ J_n(z)=(z/2)^n\sum_{j=0}^\infty\frac{(-1)^j(z^2/4)^j}{j!(n+j)!}.
+ \]
+ 求它关于 $n$ 的差分方程。
+ \item[\textbf{*10.}]（Christoffel–Darboux 恒等式）设
+\begin{equation*}\tag{9.5.18}\label{e:9.5.18}
+ P_n(x)=(x-c_n)P_{n-1}(x)-\lambda_nP_{n-2}(x),\qquad P_{-1}=0,\quad P_0=1,\quad\lambda_n\ne0.
+\end{equation*}
+ 对 $x\ne u$，证明
+\begin{equation*}\tag{9.5.19}\label{e:9.5.19}
+ \sum_{k=0}^n\frac{P_k(x)P_k(u)}{\lambda_1\cdots\lambda_{k+1}}=\frac{P_{n+1}(x)P_n(u)-P_n(x)P_{n+1}(u)}{(x-u)\lambda_1\cdots\lambda_{n+1}}.
+\end{equation*}
+ \setcounter{enumi}{10}
+ \item 令 $u\to x$，证明 \eqref{e:9.5.19} 化为
+ \[
+ \sum_{k=0}^n\frac{P_k(x)^2}{\lambda_1\cdots\lambda_{k+1}}
+ =\frac{P'_{n+1}(x)P_n(x)-P'_n(x)P_{n+1}(x)}{\lambda_1\cdots\lambda_{n+1}}.
+ \]
+ \item 设 $P_n$ 满足 \eqref{e:9.5.18}，令 $Q_n(x)=a^{-n}P_n(ax+b)$，其中 $a\ne0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $Q_n(x)=(x-(c_n-b)/a)Q_{n-1}(x)-(\lambda_n/a^2)Q_{n-2}(x)$。
+  \item 若 $P_n$ 是关于矩 $\mu_n$ 的正交多项式序列，证明 $Q_n$ 对应于矩
+  \[
+   \nu_n=a^{-n}\sum_{k=0}^n\binom nk(-b)^{n-k}\mu_k.
+  \]
+ \end{enumerate}
+ \item 设 $Q_n$ 满足 \eqref{e:9.5.18} 的递推，但初值为 $Q_{-1}=-1$、$Q_0=0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明对于 $n\ge1$，$Q_n$ 的次数为 $n-1$。
+  \item 令 $P_n^{(1)}(x)=\lambda_1^{-1}Q_{n+1}(x)$，写出 $P_n^{(1)}$ 的差分方程。
+ \end{enumerate}
+ \item 设 $P_n$ 是 $(a,b)$ 上的正交多项式。证明 $P_n$ 的零点均为实数、互不相同，而且都位于 $(a,b)$。
+ \item 证明下列函数满足所给微分方程：
+ \[
+ \begin{aligned}
+ \text{(a)}\quad &y=H_n(x),\qquad y''-2xy'+2ny=0,\\
+ \text{(b)}\quad &y=L_n^\alpha(x),\qquad xy''+(\alpha+1-x)y'+ny=0,\\
+ \text{(c)}\quad &y=P_n^{(\alpha,\beta)}(x),\\
+ &(1-x^2)y''+[(\beta-\alpha)-(\alpha+\beta+2)x]y'+n(n+\alpha+\beta+1)y=0.
+ \end{aligned}
+ \]
+\end{enumerate}
+% ===== END chapters/09-orthogonal-recurrence.tex =====
+
+% ===== BEGIN chapters/09-minimal-orthogonal.tex =====
+% 原书印页 421–428，上传 PDF 第 434–441 页。
+\section{极小解、连分数与正交多项式}
+\label{sec:9.6}
+
+连分数和正交多项式的基本递推式揭示了二者之间的联系。设 $\{P_n(x)\}$ 是区间 $(a,b)$ 上关于权函数 $w$ 的首一正交多项式序列，取 $P_{-1}=0$、$P_0=1$，则
+\begin{equation*}\tag{9.6.1}\label{e:9.6.1}
+ P_{n+1}(x)-(x-\beta_n)P_n(x)+\gamma_nP_{n-1}(x)=0,\quad n\ge0.
+\end{equation*}
+按 \eqref{e:9.1.5} 的递推，首层分子取 $\gamma_0$，其余层的分子依次为 $-\gamma_1,-\gamma_2,\ldots$，各层分母依次为 $x-\beta_0,x-\beta_1,\ldots$。相应的连分数用连续减号写为
+\begin{equation*}\tag{9.6.2}\label{e:9.6.2}
+ K=\frac{\gamma_0}{(x-\beta_0)\mathbin{-}}
+   \frac{\gamma_1}{(x-\beta_1)\mathbin{-}}
+   \frac{\gamma_2}{(x-\beta_2)\mathbin{-}}\cdots .
+\end{equation*}
+$P_n$ 是保留 $n$ 层时的分母。根据 Pincherle 定理，要找出 \eqref{e:9.6.1} 的极小解，可考察 $K$ 的收敛性。先构造另一组多项式解，使它和 $P_n$ 构成基本解组。定义伴随多项式
+\begin{equation*}\tag{9.6.3}\label{e:9.6.3}
+ Q_n(x)=\int_a^b \frac{P_n(x)-P_n(t)}{x-t}w(t)\,\mathrm dt .
+\end{equation*}
+
+\paragraph{引理 9.14}
+序列 $P_n(x)$ 和 $Q_n(x)$ 构成 \eqref{e:9.6.1} 在 $n\ge1$ 上的基本解组。
+
+\textit{证明。} 由 \eqref{e:9.6.1}，
+\[
+\begin{aligned}
+ P_{n+1}(x)-P_{n+1}(t)
+ &= (x-t)P_n(t)+(x-\beta_n)[P_n(x)-P_n(t)]\\
+ &\quad-\gamma_n[P_{n-1}(x)-P_{n-1}(t)] .
+\end{aligned}
+\]
+除以 $x-t$ 后积分，得到
+\[
+ Q_{n+1}(x)=\int_a^b P_n(t)w(t)\,\mathrm dt
+ +(x-\beta_n)Q_n(x)-\gamma_nQ_{n-1}(x).
+\]
+按积分定义有 $Q_{-1}=Q_0=0$。由于 $P_0=1$，上式的积分在 $n>0$ 时由正交性消失，在 $n=0$ 时等于 $\mu_0=\int_a^b w(t)\,\mathrm dt$。于是
+\begin{equation*}\tag{9.6.4}\label{e:9.6.4}
+ \begin{gathered}
+ Q_{n+1}(x)-(x-\beta_n)Q_n(x)+\gamma_nQ_{n-1}(x)=0,\quad n\ge1,\\
+ Q_0(x)=0,\qquad Q_1(x)=\mu_0 .
+ \end{gathered}
+\end{equation*}
+由 $P_0=1$、$P_1=x-\beta_0$ 得两序列在 $n=0$ 的 Casoratian 为 $\mu_0\ne0$，故它们线性无关。
+
+取 $\gamma_0=\mu_0$ 时，$Q_n$ 是 \eqref{e:9.6.2} 对应截断的分子。若 $Q_n(x)/P_n(x)\to F(x)$，Pincherle 定理给出的极小解为
+\begin{equation*}\tag{9.6.5}\label{e:9.6.5}
+ S_n(x)=F(x)P_n(x)-Q_n(x).
+\end{equation*}
+把递推的 $Q_{-1}$ 延拓为 $-1$，便可使 $Q_n$ 满足 $n=0$ 的齐次递推。这时 $S_{-1}=1$，同样可从 $n=0$ 使用递推式。原书在此处把 $S_{-1}$ 的符号印反。
+
+为求 $S_n$ 的显式表达式，以下把自变量记作 $z$。文献 [113] 给出的极限函数是
+\begin{equation*}\tag{9.6.6}\label{e:9.6.6}
+ F(z)=\int_a^b\frac{w(t)}{z-t}\,\mathrm dt,\qquad z\notin[a,b].
+\end{equation*}
+将 \eqref{e:9.6.6} 与 \eqref{e:9.6.3} 代入 \eqref{e:9.6.5}，即得
+\begin{equation*}\tag{9.6.7}\label{e:9.6.7}
+ S_n(z)=\int_a^b\frac{P_n(t)}{z-t}w(t)\,\mathrm dt .
+\end{equation*}
+
+\paragraph{说明}
+\begin{enumerate}[label=(\roman*)]
+ \item 若 $(a,b)$ 有界，则对 $z\notin[a,b]$，上述极小解存在，见文献 [113]。
+ \item 若区间为半直线，先平移或反射，使支集位于 $[0,\infty)$。记变换后权的矩为 $\mu_j$。极小解存在的一个充分条件是 $\sum_{j=1}^\infty\mu_j^{-1/(2j)}=\infty$，见文献 [66]。
+ \item 若 $(a,b)=\mathbb R$，充分条件为 $\sum_{j=1}^\infty\mu_{2j}^{-1/(2j)}=\infty$ 或 $\sum_{j=1}^\infty\gamma_j^{-1/2}=\infty$。
+\end{enumerate}
+这些结论的证明超出本书范围，详见文献 [66]、[113]。
+
+\paragraph{例 9.15（Gegenbauer 多项式，文献 [145]）}
+考虑递推
+\begin{equation*}\tag{9.6.8}\label{e:9.6.8}
+ P_{n+1}(z)-zP_n(z)+\gamma_nP_{n-1}(z)=0,\qquad n\ge0,
+\end{equation*}
+其中 $\gamma_n=n(n+2\nu-1)/[4(n+\nu)(n+\nu-1)]$，$\nu>1$。首一多项式与采用标准归一化的 Gegenbauer 多项式 $C_n^\nu$（原书记为 $P_n^\nu$）满足
+\begin{equation*}\tag{9.6.9}\label{e:9.6.9}
+ P_n(z)=\frac{n!}{2^n(\nu)_n}C_n^\nu(z),
+\end{equation*}
+其中 Pochhammer 符号约定 $(\nu)_0=1$，且
+\begin{equation*}\tag{9.6.10}\label{e:9.6.10}
+ (\nu)_n=\nu(\nu+1)\cdots(\nu+n-1)=\frac{\Gamma(\nu+n)}{\Gamma(\nu)} .
+\end{equation*}
+从 \eqref{e:9.6.7} 可得一个极小解
+\[
+ S_n(z)=\frac{n!}{2^n(\nu)_n}\int_{-1}^1
+ \frac{C_n^\nu(t)(1-t^2)^{\nu-1/2}}{z-t}\,\mathrm dt,\qquad z\notin[-1,1].
+\]
+原书借文献 [54，第 281 页] 将积分化为第二类连带 Legendre 函数，式中阶参数出现未定义的 $\lambda$。以下直接给出该积分的超几何表示。在 Rodrigues 公式中把 $P_n$ 归一为首一后，分部积分 $n$ 次，得到
+\[
+ S_n(z)=\frac{n!}{(n+2\nu)_n}\int_{-1}^1
+ \frac{(1-t^2)^{n+\nu-1/2}}{(z-t)^{n+1}}\,\mathrm dt.
+\]
+当 $|z|>1$ 时按 $t/z$ 展开，只保留偶次项。用 Beta 积分逐项计算，得
+\begin{equation*}\tag{9.6.11}\label{e:9.6.11}
+ S_n(z)=\frac{n!\sqrt\pi\,\Gamma(n+\nu+\tfrac12)}
+ {(n+2\nu)_n\,z^{n+1}}\,
+ F\left(\frac{n+1}{2},\frac{n+2}{2};n+\nu+1;\frac1{z^2}\right).
+\end{equation*}
+其余 $z\notin[-1,1]$ 处按积分延拓。这里沿用原书的正则化超几何函数（见文献 [110]）
+\begin{equation*}\tag{9.6.12}\label{e:9.6.12}
+ F(A,B;C;v)=\sum_{j=0}^\infty\frac{(A)_j(B)_jv^j}{\Gamma(C+j)j!},
+ \qquad |v|<1.
+\end{equation*}
+它等于通常的 Gauss 超几何函数除以 $\Gamma(C)$。
+
+\paragraph{例 9.16（Chebyshev 多项式的扰动，文献 [71]）}
+第 8 章的方法常可给出极小解的渐近形式。设一组首一正交多项式由
+\begin{equation*}\tag{9.6.13}\label{e:9.6.13}
+ Q_{n+1}(z)-(z-a_n)Q_n(z)+b_nQ_{n-1}(z)=0
+\end{equation*}
+及 $Q_{-1}=0$、$Q_0=1$ 确定。若 $a_n\to a$、$b_n\to b$，便得到（复）Nevai 类 $M(a,b)$，见文献 [106]。在 $b\ne0$ 时，平移并缩放变量可归一为 $a=0$、$b=1/4$（试说明）。于是极限方程为
+\begin{equation*}\tag{9.6.14}\label{e:9.6.14}
+ P_{n+1}(z)-zP_n(z)+\tfrac14 P_{n-1}(z)=0 .
+\end{equation*}
+首一第一类 Chebyshev 多项式满足 $P_0=1$、$P_n=2^{1-n}T_n$（$n\ge1$）。它们从 $n=2$ 起满足 \eqref{e:9.6.14}，当 $n=1$ 时首一第一类的系数是 $1/2$。常系数方程 \eqref{e:9.6.14} 在 $z\ne\pm1$ 时的两根解为
+\begin{equation*}\tag{9.6.15}\label{e:9.6.15}
+ P_n^\pm(z)=\lambda_\pm(z)^n,\qquad
+ \lambda_\pm(z)=\frac{z\pm\sqrt{z^2-1}}{2}.
+\end{equation*}
+在割平面 $\mathbb C\setminus[-1,1]$ 上，取无穷远处与 $z$ 渐近相等的平方根分支，则 $|\lambda_-|<|\lambda_+|$，所以 $P_n^-$ 是极小解，$P_n^+$ 是占优解。在割线两岸，$P_n^-(x+\mathrm i0)=\lambda_-(x)^n$、$P_n^-(x-\mathrm i0)=\lambda_+(x)^n$，其中
+\[
+ \lambda_\pm(x)=\frac{x\pm\mathrm i\sqrt{1-x^2}}{2},\qquad -1<x<1.
+\]
+二者同模，且比值随 $n$ 振荡，常系数方程在该区间无极小解。
+
+对扰动方程 \eqref{e:9.6.13}，割线外的两根模互异。由庞加莱–佩龙定理，存在基本解组 $Q_n^\pm$，满足 $Q_{n+1}^\pm/Q_n^\pm\to\lambda_\pm$。因此 $Q_n^-$ 为极小解，$Q_n^+$ 为占优解。进一步若
+\begin{equation*}\tag{9.6.16}\label{e:9.6.16}
+ \sum_{n=0}^\infty\left(|a_n|+\left|b_n-\tfrac14\right|\right)<\infty,
+\end{equation*}
+则由推论 8.30，在割线外可归一化为 $Q_n^\pm(z)=\lambda_\pm(z)^n(1+o(1))$。在割线上固定 $x\in(-1,1)$，转移矩阵的极限有两个不同且同模的特征值。用极限矩阵的幂共轭后，扰动仍绝对可和，故有基本解分别渐近于 $\lambda_-(x)^n$ 和 $\lambda_+(x)^n$ 的非零常数倍。原书以相位 $\mathrm i$ 和 $-\mathrm i$ 归一化这两支。放宽 \eqref{e:9.6.16} 的条件以及其他推广见文献 [38]。
+
+\subsection*{习题 9.6}
+\begin{enumerate}
+ \item 证明 Hermite 与 Laguerre 多项式的关系
+ \[
+ \begin{aligned}
+ H_{2n}(x)&=(-1)^n2^{2n}n!L_n^{-1/2}(x^2),\\
+ H_{2n+1}(x)&=(-1)^n2^{2n+1}n!\,xL_n^{1/2}(x^2).
+ \end{aligned}
+ \]
+ 第二式的 Laguerre 参数可用 $H_3(x)$ 核对。
+ \item 证明
+ \[
+ \begin{aligned}
+ T_n(x)&=\frac{2^{2n}(n!)^2}{(2n)!}P_n^{(-1/2,-1/2)}(x),\\
+ U_n(x)&=\frac{2^{2n}n!(n+1)!}{(2n+1)!}P_n^{(1/2,1/2)}(x).
+ \end{aligned}
+ \]
+\end{enumerate}
+第 3–6 题，研究所给多项式递推式的极小解是否存在。若存在，求一个显式表达。
+\begin{enumerate}
+ \setcounter{enumi}{2}
+ \item Legendre 多项式 $\{P_n(x)\}$，见附录 F 第 3 项。
+ \item Hermite 多项式 $\{H_n(x)\}$，见附录 F 第 6 项。
+ \item Laguerre 多项式 $\{L_n^\alpha(x)\}$，见附录 F 第 7 项。
+ \item Charlier 多项式 $\{C_n^{(a)}(x)\}$，见附录 F 第 8 项。
+ \item[$*7.$] 用 Legendre 多项式的 Rodrigues 公式和 Cauchy 高阶导数公式\footnote{若 $f$ 在 $\gamma$ 及其内部解析，且 $\gamma$ 正向围住 $x$，则 $f^{(n)}(x)=\frac{n!}{2\pi\mathrm i}\oint_\gamma f(t)(t-x)^{-n-1}\,\mathrm dt$。}推出 Schläfli 积分
+ \begin{equation*}\tag{9.6.17}\label{e:9.6.17}
+ P_n(x)=\frac1{2^{n+1}\pi\mathrm i}\oint_\gamma\frac{(t^2-1)^n}{(t-x)^{n+1}}\,\mathrm dt .
+ \end{equation*}
+ 其中 $\gamma$ 是围住 $x$ 的任意正向简单闭曲线，$x$ 可为实数或复数。
+\end{enumerate}
+
+\paragraph{生成函数（文献 [110]）}
+若 $G(x,u)$ 关于 $u$ 在 $0$ 附近的展开为 $\sum_{n=0}^\infty Q_n(x)u^n$，则称 $G$ 为 $\{Q_n\}$ 的生成函数。以下积分涉及分数幂时，在围住 $x$ 的曲线及内部选取一致的解析分支。
+\begin{enumerate}
+ \item[$*8.$] \leavevmode
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明当 $|h|$ 充分小时，
+  \[
+   \frac1{2\pi\mathrm i}\oint_\gamma
+   \left(1-\frac{(t^2-1)h}{2(t-x)}\right)^{-1}\frac{\mathrm dt}{t-x}
+   =\sum_{n=0}^\infty P_n(x)h^n=G(x,h).
+  \]
+  \item 由此推出 Legendre 多项式的生成函数 $G(x,u)=(1-2xu+u^2)^{-1/2}$。
+ \end{enumerate}
+ \item[$*9.$] 考虑第一类 Chebyshev 多项式 $T_n$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明
+  \[
+   T_n(x)=\frac{(-1)^n n!\sqrt{1-x^2}}{2\pi\mathrm i\,(2n-1)!!}
+   \oint_\gamma \frac{(1-z^2)^{n-1/2}}{(z-x)^{n+1}}\,\mathrm dz ,
+  \]
+  其中 $(-1)!!=1$。
+  \item 利用 (a) 验证
+  \[
+   \sum_{n=0}^\infty T_n(x)u^n=\frac{1-xu}{1-2xu+u^2}
+   =\frac{1-u^2}{2(1-2xu+u^2)}+\frac12 .
+  \]
+ \end{enumerate}
+ \Needspace{12\baselineskip}
+ \item[$*10.$] 考虑标准归一化的 Gegenbauer 多项式 $C_n^\nu$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 用 Jacobi 的 Rodrigues 公式证明
+  \[
+   C_n^\nu(x)=
+   \frac{(-1)^n(2\nu)_n(1-x^2)^{1/2-\nu}}{2^n(\nu+\tfrac12)_n\,2\pi\mathrm i}
+   \oint_\gamma\frac{(1-z^2)^{\nu+n-1/2}}{(z-x)^{n+1}}\,\mathrm dz .
+  \]
+  \item 证明其生成函数为 $G(x,u)=(1-2xu+u^2)^{-\nu}$。
+ \end{enumerate}
+ \item[$*11.$] 考虑 Hermite 多项式 $H_n$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $H_n(x)=\dfrac{(-1)^n n!}{2\pi\mathrm i}
+  \oint_\gamma\dfrac{\exp(x^2-z^2)}{(z-x)^{n+1}}\,\mathrm dz$。
+  \item 证明 $\exp(2ux-u^2)=\sum_{n=0}^\infty H_n(x)u^n/n!$。
+ \end{enumerate}
+ \item[12.] 考虑 Laguerre 多项式 $L_n^\alpha$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $L_n^\alpha(x)=\dfrac{x^{-\alpha}}{2\pi\mathrm i}
+  \oint_\gamma\dfrac{z^{n+\alpha}\exp(x-z)}{(z-x)^{n+1}}\,\mathrm dz$。
+  \item 证明其生成函数为
+  \[
+   G(x,u)=(1-u)^{-\alpha-1}\exp\!\left(\frac{-xu}{1-u}\right).
+  \]
+ \end{enumerate}
+\end{enumerate}
+% ===== END chapters/09-minimal-orthogonal.tex =====

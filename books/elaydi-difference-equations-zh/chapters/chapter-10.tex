@@ -1,0 +1,1194 @@
+% 第 10 章：按原main.tex引用次序合并。
+
+% ===== BEGIN chapters/10-control-introduction.tex =====
+% 原书印页 429–432，上传 PDF 第 442–445 页，至 §10.2 之前。
+\chapter{控制理论}
+\section{引言}
+
+控制理论已成为工程师、数学家和其他领域研究者的重要工具。控制问题的例子包括使飞行器登陆月球、调节国民经济、制造机器人及遏制流行病传播。文献 [6]、[75]、[96] 讨论连续控制理论，本章介绍离散控制理论。
+
+可用齐次差分系统表示待控制的物理系统：
+\begin{equation*}\tag{10.1.1}\label{e:10.1.1}
+ x(n+1)=Ax(n),
+\end{equation*}
+其中 $A$ 是 $k\times k$ 矩阵。第 3、4 章已详细研究了这类方程，在此称之为无控系统。为了使系统按预定方式运行，可引入强迫项 $u(n)$，称为控制，得到非齐次受控系统
+\begin{equation*}\tag{10.1.2}\label{e:10.1.2}
+ x(n+1)=Ax(n)+u(n).
+\end{equation*}
+在 \eqref{e:10.1.2} 中，控制量可直接作用于每个状态分量 $x_1(n),\ldots,x_k(n)$。许多应用不具备这一条件。例如，遏制流行病时难以直接改变每个状态变量。又如，经济学家希望利用税率、货币供应量和银行贷款利率来调节通胀，几个控制量只能通过特定渠道影响经济状态。因而可采用模型
+\begin{equation*}\tag{10.1.3}\label{e:10.1.3}
+ x(n+1)=Ax(n)+Bu(n),
+\end{equation*}
+其中 $B$ 是 $k\times m$ 的输入矩阵，$u(n)$ 是 $m$ 维列向量，其分量 $u_1(n),\ldots,u_m(n)$ 是 $m$ 个控制变量，这里通常取 $m\le k$。
+
+工程中常以框图表示系统。图~\ref{fig:e-10-1} 和图~\ref{fig:e-10-2} 给出无控与受控系统。在双边 $Z$ 变换下，一个单位的延迟对应乘以 $z^{-1}$。使用单边 $Z$ 变换时，若将初始状态单独计入，也可用该符号表示延迟环节，如图~\ref{fig:e-10-3}。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=12mm,minimum height=6mm}]
+  \node[block] (delay) at (0,0) {$z^{-1}$};
+  \node[block] (a) at (0,-1.05) {$A$};
+  \draw[->] (a.west) -| (-2.25,0) -- node[above] {$x(n+1)$} (delay.west);
+  \draw[->] (delay.east) -- node[above] {$x(n)$} (2.25,0) |- (a.east);
+ \end{tikzpicture}
+ \caption{无控系统。}
+ \label{fig:e-10-1}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=11mm,minimum height=6mm}]
+  \node[block] (b) at (-2.65,0) {$B$};
+  \node[draw,circle,inner sep=1.4pt] (sum) at (-1.5,0) {$+$};
+  \node[block] (delay) at (0.9,0) {$z^{-1}$};
+  \node[block] (a) at (0.9,-1.07) {$A$};
+  \draw[->] (-4.2,0) -- node[above] {$u(n)$} (b.west);
+  \draw[->] (b.east) -- (sum.west);
+  \draw[->] (sum.east) -- node[above] {$x(n+1)$} (delay.west);
+  \draw[->] (delay.east) -- node[above] {$x(n)$} (3.2,0) |- (a.east);
+  \draw[->] (a.west) -| (sum.south);
+ \end{tikzpicture}
+ \caption{受控系统。}
+ \label{fig:e-10-2}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \node[draw,minimum width=12mm,minimum height=7mm] (delay) at (0,0) {$z^{-1}$};
+  \draw[->] (-2.6,0) -- node[above] {$x(n+1)$}
+   node[below] {$z\widetilde x(z)$} (delay.west);
+  \draw[->] (delay.east) -- node[above] {$x(n)$}
+   node[below] {$\widetilde x(z)$} (2.6,0);
+ \end{tikzpicture}
+ \caption{双边 $Z$ 变换下的单位延迟。}
+ \label{fig:e-10-3}
+\end{figure}
+
+\subsection{连续系统的离散等价模型}
+
+离散控制方法的一个主要用途是控制由微分方程描述的连续系统。因为许多物理系统以微分方程建模，而数字计算机用序列执行控制律，所以常先求待控制系统的等价差分模型。图~\ref{fig:e-10-4} 表示一种常用的接口。令 $\Sigma_c$ 的状态为 $x(t)$、输入为 $u(t)$，满足
+\begin{equation*}\tag{10.1.4}\label{e:10.1.4}
+ \dot x(t)=\widehat A x(t)+\widehat B u(t).
+\end{equation*}
+以下按常系数情形推导。原书在此式将 $\widehat A$ 写成 $\widehat A(t)$，但后续矩阵指数公式只对常系数按原形式成立。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=11mm,minimum height=8mm}]
+  \node[block] (hold) at (-3.1,0) {$H_T$};
+  \node[block,align=center] (plant) at (0,0) {连续系统 $\Sigma_c$};
+  \node[block] (sample) at (3.1,0) {$S_T$};
+  \draw[->] (-5,0) -- node[above] {$u(k)$} (hold.west);
+  \draw[->] (hold.east) -- node[above] {$u(t)$} (plant.west);
+  \draw[->] (plant.east) -- node[above] {$x(t)$} (sample.west);
+  \draw[->] (sample.east) -- node[above] {$x(k)$} (5,0);
+  \draw[dashed] (-3.93,-.67) rectangle (3.93,.99);
+  \node[below] at (0,-.68) {离散系统 $\Sigma_d$};
+ \end{tikzpicture}
+ \caption{带理想采样器和零阶保持器的连续系统。}
+ \label{fig:e-10-4}
+\end{figure}
+
+理想采样器 $S_T$ 以周期 $T>0$ 从 $x(t)$ 取样：
+\begin{equation*}\tag{10.1.5}\label{e:10.1.5}
+ x(k)=x(kT).
+\end{equation*}
+零阶保持器 $H_T$ 将离散输入保持成分段常值信号：
+\begin{equation*}\tag{10.1.6}\label{e:10.1.6}
+ u(t)=u(k),\qquad kT\le t<(k+1)T.
+\end{equation*}
+从 $x(kT)$ 出发的常数变易公式为
+\begin{equation*}\tag{10.1.7}\label{e:10.1.7}
+ x(t)=e^{\widehat A(t-kT)}x(kT)
+ +\int_{kT}^t e^{\widehat A(t-\tau)}\widehat B u(\tau)\,\mathrm d\tau .
+\end{equation*}
+在 $t=(k+1)T$ 处取状态并利用保持假设，得虚线框所示的离散系统
+\begin{equation*}\tag{10.1.8}\label{e:10.1.8}
+ x(k+1)=Ax(k)+Bu(k),
+\end{equation*}
+其中
+\begin{equation*}\tag{10.1.9}\label{e:10.1.9}
+ A=e^{\widehat A T},\qquad
+ B=\int_0^T e^{\widehat A s}\widehat B\,\mathrm ds .
+\end{equation*}
+\textit{译注。}将 $t=kT$ 代入 \eqref{e:10.1.7} 可核对初值项的指数。原书把 \eqref{e:10.1.9} 的积分写成 $T e^{\widehat A T}\widehat B$，这是取右端点的矩形近似，一般与零阶保持的精确输入矩阵不同。
+
+\paragraph{例 10.1（直流电动机）}
+以电枢电流 $u$ 控制的直流电动机可用
+\[
+ \dot x(t)=-\frac{x(t)}{\tau}+\frac K{\tau}u(t)
+\]
+建模，其中 $x$ 为角速度，$K,\tau$ 为常数，$\tau>0$。由 \eqref{e:10.1.8}–\eqref{e:10.1.9}，其等价离散模型为 $x(k+1)=Ax(k)+Bu(k)$，其中
+\[
+ A=e^{-T/\tau},\qquad B=K(1-e^{-T/\tau}).
+\]
+\FloatBarrier
+% ===== END chapters/10-control-introduction.tex =====
+
+% ===== BEGIN chapters/10-controllability.tex =====
+% 原书印页 432–445，上传 PDF 第 445–458 页。
+\section{能控性}
+
+本节研究能否恰当选择控制量，在有限步内把系统从任意初始状态转移到任意目标状态。1960 年前，变换方法是控制系统分析与设计的主要工具，这类方法现称为经典控制理论。1960 年，R.~E. Kalman [77] 引入状态空间方法，奠定了现代控制理论的基础。矩阵逐渐取代 $Z$ 变换、Laplace 变换等工具，成为现代控制理论的主要数学手段，见文献 [88]、[108]、[142]。
+
+\paragraph{定义 10.2}
+若对任意初始时刻 $n_0$、初始状态 $x(n_0)=x_0$ 及目标状态 $x_f$，均存在有限时刻 $N>n_0$ 和控制序列 $u(n_0),\ldots,u(N-1)$ 使 $x(N)=x_f$，则称系统 \eqref{e:10.1.3} 完全能控，简称能控。有些书也称之为完全可达。由于 \eqref{e:10.1.3} 由 $A,B$ 决定，也可谈论矩阵对 $(A,B)$ 的能控性。系统时不变，以下可取 $n_0=0$。
+
+\paragraph{例 10.3}
+考虑
+\[
+ x_1(n+1)=a_{11}x_1(n)+a_{12}x_2(n)+bu(n),\qquad
+ x_2(n+1)=a_{22}x_2(n).
+\]
+这里
+\[
+ A=\begin{pmatrix}a_{11}&a_{12}\\0&a_{22}\end{pmatrix},
+ \qquad B=\begin{pmatrix}b\\0\end{pmatrix}.
+\]
+由于 $x_2(n)=a_{22}^nx_2(0)$ 完全由第二个方程决定，控制对它不起作用，故系统并非完全能控。这一点可直接看出。对于更复杂的系统，需要一般判据。
+
+把下列 $k\times km$ 矩阵定义为 \eqref{e:10.1.3} 的能控矩阵：
+\begin{equation*}\tag{10.2.1}\label{e:10.2.1}
+ W=[B,\ AB,\ A^2B,\ \ldots,\ A^{k-1}B].
+\end{equation*}
+
+\paragraph{定理 10.4}
+系统 \eqref{e:10.1.3} 完全能控，当且仅当 $\operatorname{rank}W=k$。
+
+在单输入情形，$B$ 退化为 $k$ 维列向量 $b$，$W=[b,Ab,\ldots,A^{k-1}b]$ 是方阵。此时判据等价于 $W$ 非奇异。多输入时，只需从 $km$ 列中选出 $k$ 列线性无关的向量。
+
+\paragraph{例 10.5}
+设 $y_1(n+1)=ay_1(n)+by_2(n)$，$y_2(n+1)=cy_1(n)+dy_2(n)+u(n)$，其中 $ad-bc\ne0$。此时
+\[
+ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ B=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+ W=[B,AB]=\begin{pmatrix}0&b\\1&d\end{pmatrix}.
+\]
+因此系统完全能控，当且仅当 $b\ne0$。
+
+\paragraph{引理 10.6}
+记 $W(N)=[B,AB,\ldots,A^{N-1}B]$，则每个 $N\ge k$ 都有 $\operatorname{rank}W(N)=\operatorname{rank}W$。
+
+\textit{证明一。}若某一步有 $\operatorname{rank}W(r+1)=\operatorname{rank}W(r)$，则 $A^rB$ 的各列都属于 $W(r)$ 的列空间，故可取 $m\times m$ 矩阵 $M_i$，使
+\begin{equation*}\tag{10.2.2}\label{e:10.2.2}
+ A^rB=BM_0+ABM_1+\cdots+A^{r-1}BM_{r-1}.
+\end{equation*}
+左乘 $A$ 即知 $A^{r+1}B$ 的列也在同一列空间内。如是反复，秩从此保持不变。若 $B=0$，结论直接成立。否则从 $W(1)$ 的秩至少为 1 开始，在停止增长前每次至少增加 1，且秩最多为 $k$，故在第 $k$ 步前后至迟已达到其最终值。
+
+\textit{证明二。}设 $A$ 的特征多项式为 $\lambda^k+p_1\lambda^{k-1}+\cdots+p_k$，写 $q_i=-p_i$。Cayley–Hamilton 定理给出
+\begin{align*}
+ A^k&=\sum_{i=1}^k q_i A^{k-i},\tag{10.2.3}\label{e:10.2.3}\\
+ A^kB&=\sum_{i=1}^k q_i A^{k-i}B.\tag{10.2.4}\label{e:10.2.4}
+\end{align*}
+因此加入 $A^kB$ 不改变列空间。再左乘 $A$ 可处理每个更高次幂，故 $\operatorname{rank}W(N)=\operatorname{rank}W$。
+
+\textit{定理 10.4 的证明。}由常数变易公式 \eqref{e:3.2.14}，在第 $k$ 步有
+\begin{equation*}\tag{10.2.5}\label{e:10.2.5}
+ \begin{aligned}
+ x(k)-A^kx(0)
+ &=\sum_{r=0}^{k-1}A^{k-r-1}Bu(r)=W\overline u(k),\\
+ \overline u(k)&=(u(k-1)^\mathsf T,\ldots,u(0)^\mathsf T)^\mathsf T\in\mathbb R^{km}.
+ \end{aligned}
+\end{equation*}
+若 $\operatorname{rank}W=k$，则 $W$ 的列空间是 $\mathbb R^k$，对于任给 $x_0,x_f$，总能解出使 $x_f-A^kx_0=W\overline u(k)$ 的控制，故充分性成立。
+
+反之，若 $\operatorname{rank}W<k$，取 $\xi\notin\operatorname{range}W$。对于任何 $N\ge1$，由引理 10.6 和 $W(N)$ 的列空间随 $N$ 递增，$\operatorname{range}W(N)\subseteq\operatorname{range}W$。从 $x(0)=0$ 出发，第 $N$ 步的状态 $x(N)=W(N)\overline u(N)$ 必在该列空间内，故不可能到达 $\xi$。这与完全能控矛盾。
+
+\paragraph{说明 10.7}
+若对每个初态均能在有限步内转移到零状态，则称系统能控到原点。完全能控蕴含这一性质。在连续时间系统中，两种概念相同，见文献 [75]。对于离散系统，$A$ 非奇异时两者等价（见习题 13），而 $A$ 奇异时可能不同。
+
+\paragraph{例 10.8}
+设 $x(n+1)=Ax(n)+Bu(n)$，其中
+\begin{equation*}\tag{10.2.6}\label{e:10.2.6}
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad B=\begin{pmatrix}1\\0\end{pmatrix}.
+\end{equation*}
+若 $x(0)=(x_{01},x_{02})^\mathsf T$，则 $x(1)=(x_{02}+u(0),0)^\mathsf T$。取 $u(0)=-x_{02}$ 可在一步内到达原点。然而 $AB=0$，$\operatorname{rank}[B,AB]=1<2$，所以定理 10.4 表明该系统并非完全能控。
+
+\paragraph{例 10.9}
+设 $A=\bigl(\begin{smallmatrix}0&1\\2&-1\end{smallmatrix}\bigr)$，
+$B=(1,1)^\mathsf T$。此时 $AB=B$，$W(1),W(2)$ 的秩均为 1，故系统并非完全能控。不过，从 $(1,2)^\mathsf T$ 出发，取 $u(0)=u(1)=-2$，可在第二步到达 $(-4,0)^\mathsf T$。
+
+\paragraph{例 10.10（弹簧与阻尼连接的小车）}
+图~\ref{fig:e-10-5} 中，质量为 $m$ 的小车通过弹性连接件连在墙上。运动方程为
+\begin{equation*}\tag{10.2.7}\label{e:10.2.7}
+ m\ddot x+b\dot x+kx=u,
+\end{equation*}
+其中 $k,b$ 分别为刚度和阻尼系数，$u$ 为外力。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,-.45)--(0,1.22);
+  \foreach \y in {-.38,-.15,.08,.31,.54,.77,1.00,1.21}
+   \draw (-.18,\y-.16)--(0,\y);
+  \draw (0,.79)--(.34,.79);
+  \draw[decorate,decoration={zigzag,segment length=4mm,amplitude=1.6mm}] (.34,.79)--(2.0,.79);
+  \draw (2.0,.79)--(2.55,.79);
+  \node[above] at (1.2,.96) {$k$};
+  \draw (0,.24)--(.93,.24) (.93,.09)--(.93,.39);
+  \draw (1.5,.03)--(.68,.03) (.68,.45)--(1.5,.45)--(1.5,.03);
+  \draw (1.5,.24)--(2.55,.24);
+  \node[below] at (1.13,-.04) {$b$};
+  \draw[thick] (2.55,0) rectangle (3.8,1.05);
+  \node at (3.175,.53) {$m$};
+  \draw (2.83,-.15) circle (.15) (3.52,-.15) circle (.15);
+  \draw[->] (3.8,.53)--(5,.53) node[right] {$u$};
+  \draw[->] (2.55,1.38)--(3.8,1.38) node[right] {$x$};
+ \end{tikzpicture}
+ \caption{小车通过弹簧和阻尼器与墙相连。}
+ \label{fig:e-10-5}
+\end{figure}
+
+以 $v=\dot x$ 为第二个状态变量，得
+\begin{equation*}\tag{10.2.8}\label{e:10.2.8}
+ \begin{pmatrix}\dot x\\\dot v\end{pmatrix}
+ =\underbrace{\begin{pmatrix}0&1\\-k/m&-b/m\end{pmatrix}}_{\widehat A}
+ \begin{pmatrix}x\\v\end{pmatrix}
+ +\underbrace{\begin{pmatrix}0\\1/m\end{pmatrix}}_{\widehat B}u.
+\end{equation*}
+离散模型的 $A,B$ 由 \eqref{e:10.1.9} 给出。若 $\widehat A$ 可对角化，则可取非奇异矩阵 $P$，使
+\begin{align*}
+ \widehat A&=P\Lambda P^{-1},\tag{10.2.9}\label{e:10.2.9}\\
+ \Lambda&=\operatorname{diag}(\lambda_1,\ldots,\lambda_k).\tag{10.2.10}\label{e:10.2.10}
+\end{align*}
+由矩阵指数的幂级数，$e^{\widehat A T}=P e^{\Lambda T}P^{-1}$，其中
+$e^{\Lambda T}=\operatorname{diag}(e^{\lambda_1 T},\ldots,e^{\lambda_k T})$。
+
+在小车模型中取 $m=1,k=2,b=3$，则 $\widehat A=\bigl(\begin{smallmatrix}0&1\\-2&-3\end{smallmatrix}\bigr)$、$\widehat B=(0,1)^\mathsf T$。可取 $\Lambda=\operatorname{diag}(-1,-2)$，$P=\bigl(\begin{smallmatrix}1&1\\-1&-2\end{smallmatrix}\bigr)$。设 $r=e^{-T}$，得到
+\[
+ A=\begin{pmatrix}
+ 2r-r^2&r-r^2\\ -2r+2r^2&-r+2r^2
+ \end{pmatrix},
+ \qquad B=\int_0^T e^{\widehat A s}\widehat B\,\mathrm ds
+ =\begin{pmatrix}(1-r)^2/2\\ r-r^2\end{pmatrix}.
+\]
+在特征坐标中 $P^{-1}B=(1-r,-(1-r^2)/2)^\mathsf T$，而 $P^{-1}AP=\operatorname{diag}(r,r^2)$。于是
+\[
+ \det[B,AB]=-\tfrac12 r(1-r)^2(1-r^2).
+\]
+该式对每个正采样周期 $T$ 均非零，因此小车模型完全能控。这里按精确零阶保持重新计算了输入矩阵和行列式。
+
+\FloatBarrier
+\subsection{能控标准形}
+
+考虑二阶差分方程 $z(n+2)+p_1z(n+1)+p_2z(n)=u(n)$。如 §3.2 所述，以 $x(n)=(z(n),z(n+1))^\mathsf T$ 可写成 $x(n+1)=Ax(n)+Bu(n)$，其中
+\[
+ A=\begin{pmatrix}0&1\\-p_2&-p_1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+ W(2)=\begin{pmatrix}0&1\\1&-p_1\end{pmatrix}.
+\]
+不论 $p_1,p_2$ 如何取，秩总为 2，故完全能控。推广到 $k$ 阶方程，
+\begin{equation*}\tag{10.2.11}\label{e:10.2.11}
+ z(n+k)+p_1 z(n+k-1)+\cdots+p_k z(n)=u(n).
+\end{equation*}
+在 $x(n)=(z(n),\ldots,z(n+k-1))^\mathsf T$ 中，$B=e_k$，$A$ 的上超对角线为 1，最后一行为 $(-p_k,-p_{k-1},\ldots,-p_1)$，其余元素为 0。向量 $A^jB$ 的第一个非零元素位于第 $k-j$ 行且等于 1（$0\le j<k$），其后的分量由 $p_i$ 决定。因此反转能控矩阵的列次序便得到对角元均为 1 的下三角矩阵，能控矩阵有满秩。
+
+反之，设单输入系统完全能控。其能控矩阵 $W=[b,Ab,\ldots,A^{k-1}b]$ 非奇异，把 $W^{-1}$ 的行向量记为 $w_1,\ldots,w_k$。若
+\begin{equation*}\tag{10.2.12}\label{e:10.2.12}
+ a_1w_k+a_2w_kA+\cdots+a_kw_kA^{k-1}=0,
+\end{equation*}
+右乘 $b$ 得
+\begin{equation*}\tag{10.2.13}\label{e:10.2.13}
+ a_1w_kb+a_2w_kAb+\cdots+a_kw_kA^{k-1}b=0.
+\end{equation*}
+由于 $W^{-1}W=I$，有 $w_kA^jb=0$（$0\le j<k-1$），$w_kA^{k-1}b=1$，故 $a_k=0$。依次在 \eqref{e:10.2.12} 右乘 $Ab,A^2b,\ldots$，可得其余 $a_i$ 均为零。于是以 $w_kA^j$（$0\le j<k$）为行的矩阵 $P$ 非奇异。作坐标变换
+\begin{align*}
+ z(n)&=Px(n),\tag{10.2.14}\label{e:10.2.14}\\
+ z(n+1)&=\widehat A z(n)+\widehat b u(n),\tag{10.2.15}\label{e:10.2.15}\\
+ \widehat A&=PAP^{-1},\qquad\widehat b=Pb.\tag{10.2.16}\label{e:10.2.16}
+\end{align*}
+可见 $\widehat b=e_k$。$PA$ 的前 $k-1$ 行是 $P$ 的第 2 至第 $k$ 行，所以 $\widehat A$ 前 $k-1$ 行在上超对角线上为 1，其余为零。若 $A$ 的特征多项式为 $\lambda^k+p_1\lambda^{k-1}+\cdots+p_k$，则
+$w_kA^k=-p_1w_kA^{k-1}-\cdots-p_kw_k$。这给出 $\widehat A$ 的最后一行 $(-p_k,-p_{k-1},\ldots,-p_1)$。由相似性，两矩阵具有相同的特征多项式。
+
+\paragraph{定理 10.11}
+单输入系统 $x(n+1)=Ax(n)+bu(n)$ 完全能控，当且仅当它等价于形如 \eqref{e:10.2.11} 的 $k$ 阶标量差分方程。
+
+系统 \eqref{e:10.2.15} 是一种能控标准形。工程中常用的另一种形式通过 $x(n)=W z(n)$ 得到。习题 20 要求证明相应的矩阵对为
+\begin{equation*}\tag{10.2.17}\label{e:10.2.17}
+ \widetilde A=\begin{pmatrix}
+ 0&0&\cdots&0&-p_k\\
+ 1&0&\cdots&0&-p_{k-1}\\
+ 0&1&\ddots&\vdots&\vdots\\
+ \vdots&\ddots&\ddots&0&-p_2\\
+ 0&\cdots&0&1&-p_1
+ \end{pmatrix},\qquad
+ \widetilde b=e_1 .
+\end{equation*}
+这里 $\widetilde A e_j=e_{j+1}$（$j<k$），最后一列由特征多项式确定。
+
+\subsection*{习题 10.1 与 10.2}
+
+第 1–6 题，判断系统 $x(n+1)=Ax(n)+Bu(n)$ 是否完全能控。
+\begin{enumerate}
+ \item $A=\bigl(\begin{smallmatrix}-2&2\\1&-1\end{smallmatrix}\bigr)$，
+ $B=(1,0)^\mathsf T$。
+ \item $A=\bigl(\begin{smallmatrix}-1&0\\0&-2\end{smallmatrix}\bigr)$，
+ $B=(2,3)^\mathsf T$。
+ \item $A=\bigl(\begin{smallmatrix}-1&0\\0&-2\end{smallmatrix}\bigr)$，
+ $B=(2,0)^\mathsf T$。
+ \item 设
+ \[
+ A=\begin{pmatrix}
+ -2&1&0&0&0\\0&-2&1&0&0\\0&0&-2&0&0\\0&0&0&-5&1\\0&0&0&0&-5
+ \end{pmatrix},\qquad
+ B=\begin{pmatrix}0&1\\0&0\\3&0\\0&0\\2&1\end{pmatrix}.
+ \]
+ \item 取与第 4 题相同的 $A$，令 $B=\bigl(\begin{smallmatrix}0&1\\3&0\\0&0\\2&1\\0&0\end{smallmatrix}\bigr)$。
+ \item $A=\bigl(\begin{smallmatrix}A_{11}&A_{12}\\0&A_{22}\end{smallmatrix}\bigr)$，
+ $B=\bigl(\begin{smallmatrix}B_1\\0\end{smallmatrix}\bigr)$。
+ 设 $A_{11},A_{12},A_{22},B_1$ 的大小分别为 $r\times r,r\times s,s\times s,r\times m$，且 $r+s=k$。
+\end{enumerate}
+若存在正整数 $N$ 与控制 $u(0),\ldots,u(N-1)$，使从 $x_0$ 出发的状态满足 $x(N)=x_f$，则称 $x_f$ 可从 $x_0$ 到达。
+\begin{enumerate}
+ \setcounter{enumi}{6}
+ \item 证明 $x_f$ 可从 $x_0$ 在 $N$ 步到达，当且仅当 $x_f-A^Nx_0\in\operatorname{range}W(N)$。
+ \item 设
+ \[
+ A=\begin{pmatrix}1&2&-1\\0&1&0\\1&-4&3\end{pmatrix},
+ \qquad B=\begin{pmatrix}0\\0\\1\end{pmatrix}.
+ \]
+ 求 $\mathbb R^3$ 中从原点可到达的向量所构成子空间的一组基。
+ \item 设 $A=\bigl(\begin{smallmatrix}-1&-1\\2&-4\end{smallmatrix}\bigr)$。求使系统并非完全能控的 $B\in\mathbb R^2$。
+ \item 对方程
+ \[
+ \begin{aligned}
+ x_1(n+1)&=a_{11}x_1(n)+a_{12}x_2(n)+u(n),\\
+ x_2(n+1)&=a_{21}x_1(n)+a_{22}x_2(n)-u(n),
+ \end{aligned}
+ \]
+ 求其能控的充要条件。
+ \item 对 $A=(a_{ij})_{1\le i,j\le2}$、$B=(1,1)^\mathsf T$，求完全能控的充要条件。
+ \item 考虑
+ \[
+ \begin{aligned}
+ x_1(n+1)&=x_2(n)+u_1(n)+u_2(n),\\
+ x_2(n+1)&=x_3(n)+u_1(n)-u_2(n),\\
+ x_3(n+1)&=u_1(n).
+ \end{aligned}
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明系统在两步内完全能控。
+  \item 若 $u_2(n)\equiv0$，证明系统在三步内完全能控。
+  \item 若 $u_1(n)\equiv0$，证明系统并非完全能控。
+ \end{enumerate}
+ \item 对 \eqref{e:10.1.3}，证明若 $A$ 非奇异，则完全能控与能控到原点等价。
+ \item 证明 $U=WW^\mathsf T$ 正定，当且仅当能控矩阵 $W$ 的秩为 $k$。
+ \item 记 $r=\operatorname{rank}B$。证明若 $[B,AB,\ldots,A^{k-r}B]$ 有秩 $k$，则 \eqref{e:10.1.3} 完全能控。
+ \item 设 $\phi(\lambda)=\lambda^d+a_1\lambda^{d-1}+\cdots+a_d$ 是使 $\phi(A)=0$ 的次数最低的首一多项式，称为 $A$ 的最小多项式，因此 $d\le k$。记 $r=\operatorname{rank}B$、$q=\min(d-1,k-r)$。证明 $(A,B)$ 完全能控当且仅当 $\operatorname{rank}[B,AB,\ldots,A^qB]=k$。原书的上标 $d-r$ 对一般多输入系统不适用。
+ \item 给定 $k\times k$ 矩阵 $A$ 和 $k\times m$ 矩阵 $B$，证明下列结论。
+ \begin{enumerate}[label=(\roman*)]
+  \item 若 $(A,B)$ 完全能控，则任取 $m\times k$ 矩阵 $C$，$(A+BC,B)$ 完全能控。
+  \item 若某个 $C_0$ 使 $(A+BC_0,B)$ 完全能控，则任取同样大小的 $C$，$(A+BC,B)$ 完全能控。
+ \end{enumerate}
+ \item 设 $A$ 有 $k$ 个线性无关的特征向量 $\xi_i$，令 $P=[\xi_1,\ldots,\xi_k]$。证明 $(A,B)$ 完全能控，当且仅当按每个不同特征值分组后，$P^{-1}B$ 的各行组均有满行秩。特征值两两不同时，该条件简化为 $P^{-1}B$ 没有全零行。
+ \item 设 $P^{-1}AP=J$ 为 Jordan 标准形（采用上超对角线为 1 的约定）。证明 $(A,B)$ 完全能控，当且仅当对每个特征值，将与该特征值的各 Jordan 块末行对应的 $P^{-1}B$ 的行合在一起，所得矩阵有满行秩。单输入时同一特征值只能有一个 Jordan 块，且对应分量须非零。
+ \item 设单输入系统 $x(n+1)=Ax(n)+bu(n)$ 完全能控，$W$ 为其能控矩阵。用 $x(n)=Wz(n)$ 将系统化成 $z(n+1)=\widetilde A z(n)+\widetilde b u(n)$，证明所得矩阵和向量由 \eqref{e:10.2.17} 给出。
+ \item 对 $A=\bigl(\begin{smallmatrix}1&0.6\\0&0.4\end{smallmatrix}\bigr)$、
+ $B=(0.4,0.6)^\mathsf T$，令 $R(N)$ 为从原点出发、在 $|u(j)|\le1$（$0\le j<N$）的约束下恰好 $N$ 步可到达的状态集。
+ \begin{enumerate}[label=(\alph*)]
+  \item 求 $R(1)$ 并作图。
+  \item 求 $R(2)$ 并作图。
+ \end{enumerate}
+\end{enumerate}
+% ===== END chapters/10-controllability.tex =====
+
+% ===== BEGIN chapters/10-observability.tex =====
+% 原书印页 446–456，上传 PDF 第 459–469 页。
+\section{能观性}
+
+上一节中，系统的可观测输出就是状态 $x(n)$，见图~\ref{fig:e-10-6}。实际系统的状态常不能直接测量，只能测得与它有关的输出 $y(n)$。这类系统的数学模型为
+\begin{equation*}\tag{10.3.1}\label{e:10.3.1}
+ \begin{aligned}x(n+1)&=Ax(n)+Bu(n),\\ y(n)&=Cx(n),\end{aligned}
+\end{equation*}
+其中 $A,B,C$ 分别是 $k\times k$、$k\times m$、$r\times k$ 的矩阵，输入 $u(n)$ 为 $m$ 维向量，输出 $y(n)$ 为 $r$ 维向量，见图~\ref{fig:e-10-7}。
+
+{%
+\newcommand{\obsoutputdiagram}[1]{%
+ \begin{tikzpicture}[>=Stealth,box/.style={draw,minimum width=9mm,minimum height=5mm}]
+  \node[box] (b) at (-3,0) {$B$};
+  \node[draw,circle,inner sep=1pt] (p) at (-2,0) {$+$};
+  \node[box] (z) at (0,0) {$z^{-1}$};
+  \node[box] (a) at (0,-.83) {$A$};
+  \draw[->] (-4.5,0) -- node[above] {$u(n)$} (b.west);
+  \draw[->] (b) -- (p);
+  \draw[->] (p) -- node[above] {$x(n+1)$} (z);
+  \coordinate (x) at (1.85,0);
+  \draw (z.east) -- node[above] {$x(n)$} (x);
+  \draw[->] (x) |- (a.east);
+  \draw[->] (a.west) -| (p.south);
+  #1
+ \end{tikzpicture}%
+}
+\begin{figure}[htbp]
+ \centering
+ \obsoutputdiagram{\draw[->] (x) -- (4.3,0) node[right] {$y(n)$};}
+ \caption{输出等于状态，即 $y(n)=x(n)$。}
+ \label{fig:e-10-6}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \obsoutputdiagram{%
+  \node[box] (c) at (2.9,0) {$C$};
+  \draw[->] (x) -- (c.west);
+  \draw[->] (c.east) -- (4.3,0) node[right] {$y(n)$};}
+ \caption{输入–输出系统 $y(n)=Cx(n)$。}
+ \label{fig:e-10-7}
+\end{figure}
+}
+
+能观性的基本含义是利用可测输出和已知输入恢复未测状态。若对每个 $n_0\ge0$ 均存在有限的 $N>n_0$，使得从 $n_0$ 到 $N$ 的输入和输出足以唯一确定 $x(n_0)$，则称 \eqref{e:10.3.1} 完全能观。
+
+\paragraph{例 10.12}
+图~\ref{fig:e-10-8} 的系统为
+\[
+ \begin{aligned}
+ x_1(n+1)&=a_1x_1(n)+b_1u(n),\\
+ x_2(n+1)&=a_2x_2(n)+b_2u(n),\\
+ y(n)&=x_1(n).
+ \end{aligned}
+\]
+输出只由已知输入与 $x_1(0)$ 决定，无法从中确定 $x_2(0)$，故系统不完全能观。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,box/.style={draw,minimum width=9mm,minimum height=5mm}]
+  \coordinate (u) at (-4.3,.9);
+  \node[left] at (u) {$u(n)$};
+  \foreach \j/\y in {1/.9,2/-.74}{
+   \node[box] (b\j) at (-3,\y) {$b_\j$};
+   \node[draw,circle,inner sep=1pt] (p\j) at (-1.94,\y) {$+$};
+   \node[box] (z\j) at (.3,\y) {$z^{-1}$};
+   \node[box,below=4mm of z\j] (a\j) {$a_\j$};
+   \coordinate (x\j) at (2.27,\y);
+   \draw[->] (u) |- (b\j.west);
+   \draw[->] (b\j) -- (p\j);
+   \draw[->] (p\j) -- node[above] {$x_\j(n+1)$} (z\j);
+   \draw[->] (z\j.east) -- node[above] {$x_\j(n)$} (x\j) |- (a\j.east);
+   \draw[->] (a\j.west) -| (p\j.south);
+  }
+  \draw[->] (x1) -- (3.5,.9) node[right] {$y(n)$};
+ \end{tikzpicture}
+ \caption{只有第一个状态分量能观测到的系统。}
+ \label{fig:e-10-8}
+\end{figure}
+
+由常数变易公式 \eqref{e:3.2.14}，
+\[
+ y(n)=CA^{n-n_0}x(n_0)+\sum_{j=n_0}^{n-1}CA^{n-j-1}Bu(j).
+\]
+和式的各项均可由已知输入计算，因此可以从输出中扣去。判别能观性时，只需研究零输入模型。
+
+\paragraph{定理 10.13}
+系统 \eqref{e:10.3.1} 完全能观，当且仅当 $rk\times k$ 的能观矩阵
+\begin{equation*}\tag{10.3.2}\label{e:10.3.2}
+ V=\begin{pmatrix}C\\CA\\CA^2\\\vdots\\CA^{k-1}\end{pmatrix}
+\end{equation*}
+的秩为 $k$。
+
+\textit{证明。}取 $n_0=0$，设 $x(0)=x_0$。由常数变易公式，
+\begin{equation*}\tag{10.3.3}\label{e:10.3.3}
+ y(n)=C\left(A^nx_0+\sum_{j=0}^{n-1}A^{n-j-1}Bu(j)\right).
+\end{equation*}
+令
+\begin{equation*}\tag{10.3.4}\label{e:10.3.4}
+ \widehat y(n)=y(n)-\sum_{j=0}^{n-1}CA^{n-j-1}Bu(j),
+\end{equation*}
+则
+\begin{equation*}\tag{10.3.5}\label{e:10.3.5}
+ \widehat y(n)=CA^n x_0.
+\end{equation*}
+将 $n=0,\ldots,k-1$ 的等式依次叠置，得
+\begin{equation*}\tag{10.3.6}\label{e:10.3.6}
+ \begin{pmatrix}\widehat y(0)\\\widehat y(1)\\\vdots\\\widehat y(k-1)\end{pmatrix}=\begin{pmatrix}C\\CA\\\vdots\\CA^{k-1}\end{pmatrix}x_0 .
+\end{equation*}
+若 $\operatorname{rank}V=k$，则 $V$ 的核为零，因此真实观测数据恰好确定一个初态。原书将 $\operatorname{range}V$ 误写为 $\mathbb R^k$，此处用的是满列秩。
+
+反之，记前 $N$ 次观测对应的矩阵为
+\begin{equation*}\tag{10.3.7}\label{e:10.3.7}
+ V(N)=\begin{pmatrix}C\\CA\\\vdots\\CA^{N-1}\end{pmatrix}=\bigl[C^\mathsf T,A^\mathsf T C^\mathsf T,\ldots,(A^\mathsf T)^{N-1}C^\mathsf T\bigr]^\mathsf T .
+\end{equation*}
+将引理 10.6 应用于右侧转置后的分块矩阵，得 $\operatorname{rank}V(N)=\operatorname{rank}V$（$N\ge k$）。若有限个观测足以确定初态，则对应的 $V(N)$ 有满列秩，进而 $V$ 有满列秩。证毕。
+
+这里 $B$ 不影响能观性，所以可直接讨论矩阵对 $(A,C)$。
+
+\paragraph{重看例 10.12}
+这里 $A=\operatorname{diag}(a_1,a_2)$、$B=(b_1,b_2)^\mathsf T$、$C=(1,0)$，故
+$V=\bigl(\begin{smallmatrix}1&0\\a_1&0\end{smallmatrix}\bigr)$ 的秩为 1，与直接分析一致。原书把该例的回引编号印成 10.3。
+
+\paragraph{例 10.14}
+图~\ref{fig:e-10-9} 所示模型为
+\[
+ \begin{aligned}
+ x_1(n+1)&=x_2(n),\\
+ x_2(n+1)&=-x_1(n)+2x_2(n)+u(n),\\
+ y(n)&=c_1x_1(n)+c_2x_2(n).
+ \end{aligned}
+\]
+于是 $A=\bigl(\begin{smallmatrix}0&1\\-1&2\end{smallmatrix}\bigr)$、
+$B=(0,1)^\mathsf T$、$C=(c_1,c_2)$ 且
+\[
+ V=\begin{pmatrix}c_1&c_2\\-c_2&c_1+2c_2\end{pmatrix}.
+\]
+把第一列加至第二列后，第二列的两个元素均为 $c_1+c_2$。故 $\det V=(c_1+c_2)^2$，系统完全能观的充要条件为 $c_1+c_2\ne0$。此外 $[B,AB]$ 的行列式为 $-1$，故系统完全能控。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,box/.style={draw,minimum width=9mm,minimum height=5mm}]
+  \node[draw,circle,inner sep=1pt] (p) at (-3.8,0) {$+$};
+  \node[box] (d2) at (-1.9,0) {$z^{-1}$};
+  \node[box] (d1) at (.35,0) {$z^{-1}$};
+  \node[box] (c1) at (2.05,0) {$c_1$};
+  \node[box] (c2) at (2.05,.92) {$c_2$};
+  \node[draw,circle,inner sep=1pt] (s) at (3.15,0) {$+$};
+  \node[box] (a2) at (-1.9,-.68) {$2$};
+  \node[box] (a1) at (-1.9,-1.35) {$-1$};
+  \draw[->] (-5,0) -- node[above] {$u(n)$} (p);
+  \draw[->] (p) -- node[above] {$x_2(n+1)$} (d2);
+  \draw[->] (d2) -- node[above] {$x_2(n)$} (d1);
+  \draw[->] (d1) -- node[above] {$x_1(n)$} (c1);
+  \draw[->] (-.75,0) |- (c2.west);
+  \draw[->] (c2.east) -| (s.north);
+  \draw[->] (c1) -- (s);
+  \draw[->] (s) -- (4.3,0) node[right] {$y(n)$};
+  \draw[->] (-.75,0) |- (a2.east);
+  \draw[->] (1.21,0) |- (a1.east);
+  \draw[->] (a2.west) -- (-3.8,-.68) -- (p.south);
+  \draw (a1.west) -| (-3.8,-.68);
+ \end{tikzpicture}
+ \caption{例 10.14 的系统，当 $c_1+c_2\ne0$ 时完全能观且完全能控。}
+ \label{fig:e-10-9}
+\end{figure}
+
+\paragraph{例 10.15（由位置恢复恒力）}
+例 10.10 用外力 $u$ 控制小车。反过来，若外力是未知常数，能否从位置观测中求出它？在 \eqref{e:10.2.8} 中增加 $\dot u=0$，得到
+\[
+ \frac{\mathrm d}{\mathrm dt}\begin{pmatrix}x\\v\\u\end{pmatrix}
+ =\begin{pmatrix}0&1&0\\-k/m&-b/m&1/m\\0&0&0\end{pmatrix}
+ \begin{pmatrix}x\\v\\u\end{pmatrix},\qquad
+ y=\begin{pmatrix}1&0&0\end{pmatrix}\begin{pmatrix}x\\v\\u\end{pmatrix}.
+\]
+取 $m=1,k=2,b=3$。连续状态矩阵 $\widehat A=P\Lambda P^{-1}$，其中
+\[
+ \Lambda=\operatorname{diag}(-1,-2,0),\qquad
+ P=\begin{pmatrix}1&1&1\\-1&-2&0\\0&0&2\end{pmatrix}.
+\]
+记 $r=e^{-T}$。计算 $A=e^{\widehat A T}=P e^{\Lambda T}P^{-1}$ 得
+\[
+ A=\begin{pmatrix}
+ 2r-r^2&r-r^2&(1-r)^2/2\\
+ -2r+2r^2&-r+2r^2&r-r^2\\
+ 0&0&1
+ \end{pmatrix}.
+\]
+由 $A^2=e^{2\widehat A T}$，
+\[
+ V=\begin{pmatrix}
+ 1&0&0\\
+ 2r-r^2&r-r^2&(1-r)^2/2\\
+ 2r^2-r^4&r^2-r^4&(1-r^2)^2/2
+ \end{pmatrix}.
+\]
+其行列式为 $r(1-r)^2(1-r^2)/2$，对每个 $T>0$ 均非零。因此从三次连续采样的位置可以恢复完整状态，包括未知恒力。矩阵指数的第三列及行列式已按对角化重算。
+
+\paragraph{定义 10.16}
+系统 \eqref{e:10.3.1} 的对偶系统为
+\begin{equation*}\tag{10.3.8}\label{e:10.3.8}
+ \begin{aligned}x(n+1)&=A^\mathsf T x(n)+C^\mathsf T u(n),\\ y(n)&=B^\mathsf T x(n).\end{aligned}
+\end{equation*}
+对偶的能控矩阵是 $V^\mathsf T$，其能观矩阵为原系统能控矩阵的转置。由于矩阵同其转置的秩相同，得到以下结果。
+
+\paragraph{定理 10.17（对偶原理）}
+系统 \eqref{e:10.3.1} 完全能控，当且仅当其对偶系统完全能观。
+
+与能控到原点对偶的性质称为可构造性。若存在正整数 $N$，使输入 $u(0),\ldots,u(N-1)$ 与输出 $y(0),\ldots,y(N-1)$ 足以确定终态 $x(N)$，则称系统可构造。给定输入后，产生相同输出的任意两个初态之差在 $\ker V(N)$ 内，终态之差为 $A^N$ 作用于该初态之差。因此可构造性等价于 $\ker V(N)\subseteq\ker A^N$。取正交补，得到
+$\operatorname{range}((A^\mathsf T)^N)\subseteq\operatorname{range}(V(N)^\mathsf T)$，正是对偶系统能控到原点的条件。完全能观必蕴含可构造，因为确定初态后即可递推到终态。若 $A$ 非奇异，则终态也唯一确定初态，两性质等价。见图~\ref{fig:e-10-10}。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \node (a) at (-2.6,0) {完全能控};
+  \node (b) at (2.6,0) {能控到原点};
+  \node (c) at (-2.6,-1.6) {完全能观};
+  \node (d) at (2.6,-1.6) {可构造};
+  \draw[->] (a.east) to[bend left=12] (b.west);
+  \draw[->] (b.west) to[bend left=12] node[below] {$\det A\ne0$} (a.east);
+  \draw[->] (c.east) to[bend left=12] (d.west);
+  \draw[->] (d.west) to[bend left=12] node[below] {$\det A\ne0$} (c.east);
+  \draw[<->] (a) -- node[left] {对偶} (c);
+  \draw[<->] (b) -- node[right] {对偶} (d);
+ \end{tikzpicture}
+ \caption{能控性、能观性与可构造性的关系。}
+ \label{fig:e-10-10}
+\end{figure}
+
+\paragraph{例 10.18}
+例 10.8 的对偶系统有
+$A=\bigl(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\bigr)$、
+$B=(1,0)^\mathsf T$、$C=(1,0)$。
+$V=\bigl(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\bigr)$ 的秩为 1，故系统不完全能观。不过，由 $x_1(1)=y(1)$、$x_1(2)=u(1)$、$x_2(2)=x_1(1)$，可确定 $x(2)$，所以系统可构造。
+
+\subsection{能观标准形}
+
+设单输入、单输出系统
+\begin{equation*}\tag{10.3.9}\label{e:10.3.9}
+ x(n+1)=Ax(n)+bu(n),\qquad y(n)=Cx(n)
+\end{equation*}
+完全能观，其中 $b$ 为 $k$ 维列向量，$C$ 为 $k$ 维行向量。能观矩阵 $V$ 是非奇异方阵。类似 §10.2，可以构造两种能观标准形。先令 $z(n)=Vx(n)$，得到
+\begin{equation*}\tag{10.3.10}\label{e:10.3.10}
+ z(n+1)=\overline A z(n)+\overline b u(n),\qquad y(n)=\overline c z(n),
+\end{equation*}
+其中 $p_1,\ldots,p_k$ 为 $A$ 的特征多项式系数，并且
+\begin{equation*}\tag{10.3.11}\label{e:10.3.11}
+ \overline A=\begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\ddots&\ddots&\vdots\\0&0&0&\cdots&1\\-p_k&-p_{k-1}&-p_{k-2}&\cdots&-p_1\end{pmatrix},\quad \overline c=e_1^\mathsf T,\qquad\overline b=Vb.
+\end{equation*}
+验证留作习题 10。将对偶系统化成输入为 $e_k$ 的能控标准形 \eqref{e:10.2.15}，再取转置，便得到另一种能观标准形：
+\begin{equation*}\tag{10.3.12}\label{e:10.3.12}
+ \widetilde A=\begin{pmatrix}0&0&\cdots&0&-p_k\\1&0&\cdots&0&-p_{k-1}\\0&1&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&-p_2\\0&\cdots&0&1&-p_1\end{pmatrix},\qquad \widetilde c=e_k^\mathsf T.
+\end{equation*}
+
+\subsection*{习题 10.3}
+\begin{enumerate}
+ \item 对 \eqref{e:10.3.1}，令 $A=\bigl(\begin{smallmatrix}0&1\\2&-1\end{smallmatrix}\bigr)$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 $C=(0,2)$，证明 $(A,C)$ 能观。取零输入，若 $y(0)=a,y(1)=b$，求 $x(0)$。
+  \item 若 $C=(2,1)$，证明 $(A,C)$ 不完全能观。
+ \end{enumerate}
+ \item 判定下列矩阵对的能观性：
+ \[
+ A=\begin{pmatrix}0&1&0\\0&0&1\\-1/4&1/4&1\end{pmatrix},
+ \qquad C=\begin{pmatrix}2&-3&-2\\2&3&1\end{pmatrix}.
+ \]
+ \item 设 $A=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$、$B=(1,1)^\mathsf T$、$C=(1,0)$。求系统既完全能控又完全能观时 $a,b,c,d$ 满足的条件。
+ \item 判定下列矩阵对的能观性：
+ \[
+ A=\begin{pmatrix}2&1&0&0&0\\0&2&1&0&0\\0&0&2&0&0\\0&0&0&-3&1\\0&0&0&0&-3\end{pmatrix},
+ \qquad C=\begin{pmatrix}1&1&1&0&1\\0&1&1&1&0\end{pmatrix}.
+ \]
+ \item 取第 4 题的 $A$，令 $C=\bigl(\begin{smallmatrix}1&1&1&0&1\\0&1&1&0&0\end{smallmatrix}\bigr)$，判定 $(A,C)$ 的能观性。
+ \item 设 $A=\bigl(\begin{smallmatrix}A_{11}&0\\A_{21}&A_{22}\end{smallmatrix}\bigr)$，$C=(C_1\ \ 0)$。设各块大小分别为 $r\times r$、$m\times r$、$m\times m$ 和 $p\times r$，且 $m>0$。证明该系统不完全能观。
+ \item 设 $A$ 的最小多项式次数为 $d$，$C$ 的秩为 $r$，并令 $q=\min(d-1,k-r)$。证明完全能观等价于纵向叠置 $C,CA,\ldots,CA^q$ 所得矩阵的秩为 $k$。原书给出的上标 $d-r$ 在多输出时一般不成立。
+ \item 证明完全能观等价于 $V^\mathsf T V$ 正定。
+ \item 设 $z(n+k)+p_1z(n+k-1)+\cdots+p_kz(n)=u(n)$，$y(n)=cz(n)$。证明若 $c\ne0$，则系统完全能观。
+ \item 验证 $z(n)=Vx(n)$ 给出 \eqref{e:10.3.11} 中的能观标准形。
+ \item 若 $P^{-1}AP$ 为对角矩阵，证明完全能观等价于 $CP$ 按每个特征值所取的列组均有满列秩。若特征值互异，只需检查 $CP$ 没有全零列。
+ \item 若 $P^{-1}AP$ 为上超对角线取 1 的 Jordan 标准形，证明完全能观等价于下列条件：对每个特征值，$CP$ 中对应其各 Jordan 块首列的列组均有满列秩。对单输出，这要求每个特征值恰有一个 Jordan 块，且对应首列非零。
+ \item 设 $P$ 非奇异。证明若 $(A,C)$ 完全能观，则 $(P^{-1}AP,CP)$ 也完全能观。
+ \item 证明若 $A$ 非奇异，则完全能观性与可构造性等价。
+ \item 设 \eqref{e:10.3.1} 完全能观且 $C$ 是行向量。记 $M=[C^\mathsf T,A^\mathsf T C^\mathsf T,\ldots,(A^\mathsf T)^{k-1}C^\mathsf T]$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $M^\mathsf T A(M^\mathsf T)^{-1}$ 是 \eqref{e:10.3.11} 中由特征多项式系数确定的伴随矩阵。
+  \item 令 $\widetilde x=M^\mathsf T x$，写出相应标准形及其对偶的能控标准形，由此推出完全能观对 $C$ 的一个必要条件。
+ \end{enumerate}
+ \item 设 $A$ 非奇异，$C$ 为行向量。证明零输入系统完全能观，当且仅当以 $C,CA^{-1},\ldots,CA^{-k+1}$ 为行的矩阵非奇异。
+\end{enumerate}
+% ===== END chapters/10-observability.tex =====
+
+% ===== BEGIN chapters/10-state-feedback.tex =====
+% 原书印页 457–467，上传 PDF 第 470–480 页，至 §10.5 之前。
+\section{状态反馈镇定（极点配置）}
+
+从汽车制动到中央空调，反馈控制在日常生活中有许多用途。工程师使用反馈已有很长历史，而状态反馈镇定的系统研究始于 20 世纪 60 年代，见文献 [3]、[4]。其基本思想是直接测量状态向量 $x(n)$，再据此调整控制 $u(n)$。图~\ref{fig:e-10-11} 所示开环时不变系统为
+\begin{equation*}\tag{10.4.1}\label{e:10.4.1}
+ x(n+1)=Ax(n)+Bu(n),
+\end{equation*}
+其中 $A$ 为 $k\times k$ 矩阵，$B$ 为 $k\times m$ 矩阵。施加线性反馈 $u(n)=-Kx(n)$，其中 $K$ 是 $m\times k$ 实矩阵，称为状态反馈增益矩阵。将它代入 \eqref{e:10.4.1}，得图~\ref{fig:e-10-12} 所示闭环系统
+\begin{equation*}\tag{10.4.2}\label{e:10.4.2}
+ x(n+1)=Ax(n)-BKx(n)=(A-BK)x(n).
+\end{equation*}
+
+{%
+\newcommand{\statefeedbackdiagram}[1]{%
+ \begin{tikzpicture}[>=Stealth,block/.style={draw,minimum width=10mm,minimum height=5mm}]
+  \coordinate (u) at (-4.5,0);
+  \node[block] (b) at (-3,0) {$B$};
+  \node[draw,circle,inner sep=1pt] (sum) at (-1.9,0) {$+$};
+  \node[block] (delay) at (.45,0) {$z^{-1}$};
+  \node[block] (a) at (.45,-.8) {$A$};
+  \coordinate (state) at (3.15,0);
+  \draw[->] (u) -- node[above] {$u(n)$} (b.west);
+  \draw[->] (b) -- (sum);
+  \draw[->] (sum) -- node[above] {$x(n+1)$} (delay);
+  \draw[->] (delay.east) -- node[above] {$x(n)$} (4.1,0);
+  \draw[->] (state) |- (a.east);
+  \draw[->] (a.west) -| (sum.south);
+  #1
+ \end{tikzpicture}%
+}
+\begin{figure}[htbp]
+ \centering
+ \statefeedbackdiagram{}
+ \caption{开环系统。}
+ \label{fig:e-10-11}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \statefeedbackdiagram{%
+  \node[block] (gain) at (.45,-1.58) {$-K$};
+  \draw[->] (3.75,0) |- (gain.east);
+  \draw[->] (gain.west) -| (u);}
+ \caption{采用状态反馈 $u(n)=-Kx(n)$ 的闭环系统。}
+ \label{fig:e-10-12}
+\end{figure}
+}
+
+选择合适的 $K$，可使闭环系统呈现预先指定的性质。例如，要使原系统的零解渐近稳定，应使 $A-BK$ 的全部特征值位于单位圆内部。
+
+\paragraph{定理 10.19}
+矩阵对 $(A,B)$ 完全能控，当且仅当对任意共轭封闭的 $k$ 元复数多重集 $\Lambda=\{\mu_1,\ldots,\mu_k\}$，都存在实矩阵 $K$，使 $A-BK$ 的谱按代数重数恰为 $\Lambda$。
+
+\textit{单输入情形的充分性。}设 $m=1$。记
+\[
+ \det(\lambda I-A)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_k,\qquad
+ \prod_{i=1}^k(\lambda-\mu_i)=\lambda^k+b_1\lambda^{k-1}+\cdots+b_k .
+\]
+令 $T=WM$，其中 $W=[B,AB,\ldots,A^{k-1}B]$ 为满秩能控矩阵，并取
+\[
+ M=\begin{pmatrix}
+ a_{k-1}&a_{k-2}&\cdots&a_1&1\\
+ a_{k-2}&a_{k-3}&\cdots&1&0\\
+ \vdots&\vdots&\cdot^{\mkern1mu\cdot^{\mkern1mu\cdot}}&\vdots&\vdots\\
+ a_1&1&\cdots&0&0\\
+ 1&0&\cdots&0&0
+ \end{pmatrix}.
+\]
+上式按反对角线为 1 填充，当 $k=1$ 时取 $M=(1)$。由习题 12，
+\begin{equation*}\tag{10.4.3}\label{e:10.4.3}
+ \overline A=T^{-1}AT=\begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\ddots&\ddots&\vdots\\0&0&0&\cdots&1\\-a_k&-a_{k-1}&-a_{k-2}&\cdots&-a_1\end{pmatrix},\qquad \overline B=T^{-1}B=e_k.
+\end{equation*}
+作变换 $x(n)=T\overline x(n)$，得
+\begin{equation*}\tag{10.4.4}\label{e:10.4.4}
+ \overline x(n+1)=(\overline A-\overline B\overline K)\overline x(n),
+\end{equation*}
+其中
+\begin{equation*}\tag{10.4.5}\label{e:10.4.5}
+ \overline K=KT .
+\end{equation*}
+选取
+\begin{equation*}\tag{10.4.6}\label{e:10.4.6}
+ \overline K=(b_k-a_k,\ b_{k-1}-a_{k-1},\ldots,b_1-a_1).
+\end{equation*}
+矩阵 $\overline B\overline K$ 除最后一行外全为零，因此减去它恰好把伴随矩阵的最后一行改为 $(-b_k,\ldots,-b_1)$。由
+$\overline A-\overline B\overline K=T^{-1}(A-BK)T$，
+\[
+ \det(\lambda I-A+BK)
+ =\det(\lambda I-\overline A+\overline B\overline K)
+ =\lambda^k+b_1\lambda^{k-1}+\cdots+b_k .
+\]
+所以取 $K=(b_k-a_k,\ldots,b_1-a_1)T^{-1}$ 即可。
+
+\paragraph{例 10.20}
+设
+\[
+ A=\begin{pmatrix}1&-3\\4&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+求使闭环极点为 $1/2$ 和 $1/4$ 的状态反馈增益 $K$。
+
+\textit{解法一。}开环特征多项式为 $\lambda^2-3\lambda+14$，故 $a_1=-3$、$a_2=14$。目标特征多项式为
+\begin{equation*}\tag{10.4.7}\label{e:10.4.7}
+ (\lambda-\tfrac12)(\lambda-\tfrac14)=\lambda^2-\tfrac34\lambda+\tfrac18 .
+\end{equation*}
+所以 $b_1=-3/4$、$b_2=1/8$。计算得
+\[
+ W=\begin{pmatrix}1&-2\\1&6\end{pmatrix},\qquad
+ M=\begin{pmatrix}-3&1\\1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}-5&1\\3&1\end{pmatrix},\qquad
+ T^{-1}=-\tfrac18\begin{pmatrix}1&-1\\-3&-5\end{pmatrix}.
+\]
+代入 $K=(b_2-a_2,b_1-a_1)T^{-1}$，得到 $K=(165/64,-21/64)$。
+
+\textit{解法二。}令 $K=(k_1,k_2)$，直接计算
+\begin{equation*}\tag{10.4.8}\label{e:10.4.8}
+ \begin{aligned}\det(\lambda I-A+BK)&=\begin{vmatrix}\lambda-1+k_1&3+k_2\\-4+k_1&\lambda-2+k_2\end{vmatrix}\\&=\lambda^2-(3-k_1-k_2)\lambda+14-5k_1+3k_2 .\end{aligned}
+\end{equation*}
+比较 \eqref{e:10.4.7} 的系数，得 $3-k_1-k_2=3/4$ 及 $14-5k_1+3k_2=1/8$，解出同一个 $K$。
+
+一般的多输入情形需要以下引理。
+
+\paragraph{引理 10.21}
+若 $(A,B)$ 完全能控，则对 $B$ 的每个非零列 $b_i$，均存在 $K_i$，使 $(A-BK_i,b_i)$ 完全能控。
+
+\textit{证明。}固定 $b_i$，令 $v_1=b_i$。设已选线性无关的 $v_1,\ldots,v_j$，且 $v_{\ell+1}=Av_\ell+Bu_\ell$（$\ell<j$）。若 $j<k$，记 $S=\operatorname{span}(v_1,\ldots,v_j)$。若不存在 $u_j$ 使 $Av_j+Bu_j\notin S$，则由 $u_j=0$ 并取两输入之差，得到 $Av_j\in S$ 且 $\operatorname{range}B\subseteq S$。再由 $Av_\ell=v_{\ell+1}-Bu_\ell$ 得 $AS\subseteq S$。这将迫使 $\operatorname{range}W\subseteq S$，与完全能控矛盾。因此总能选出 $v_{j+1}$ 扩大线性无关组，直至得到一组基。定义 $K_i v_\ell=-u_\ell$（$\ell<k$），并任取 $K_iv_k$。这样 $(A-BK_i)^{\ell-1}b_i=v_\ell$，故单输入对完全能控。这个构造补足了原书逐列拼接基向量时的论证。
+
+\textit{定理 10.19 的多输入证明。}取非零列 $b_1$，按引理找到 $K_1$，使 $(A-BK_1,b_1)$ 完全能控。由单输入情形，可取行向量 $\xi$，使 $A-BK_1-b_1\xi$ 的特征值恰为 $\Lambda$。若 $\overline K$ 的第一行是 $\xi$、其余各行全为零，则 $K=K_1+\overline K$ 满足所求。
+
+为证明必要性，先选 $K_0$ 使 $A-BK_0$ 的谱全部位于单位圆内，再选 $K_*$ 使 $A-BK_*$ 的谱为 $k$ 个不同的 $k$ 次单位根。前者的幂趋于零，后者的 $k$ 次幂等于 $I$。若 $\xi^\mathsf T A^nB=0$ 对所有 $n\ge0$ 成立，则逐个消去 $BK$ 项得到
+\[
+ \xi^\mathsf T(A-BK)^n=\xi^\mathsf TA^n
+\]
+对任意 $K$ 成立。例如先用 $\xi^\mathsf T B=0$ 除去最左侧的反馈项，下一步用 $\xi^\mathsf T AB=0$，以此类推。令 $n=kr$ 并比较 $K_0,K_*$，得
+$\xi^\mathsf T[(A-BK_0)^{kr}-I]=0$。令 $r\to\infty$ 得 $\xi=0$。由引理 10.6，$W$ 的列空间也等于所有 $A^nB$ 的列的张成空间，故 $W$ 满秩。证毕。
+
+若存在 $u(n)=-Kx(n)$ 使闭环零解渐近稳定，则称原系统\emph{可镇定}。等价地，存在 $K$ 使 $A-BK$ 的全部特征值都在单位圆内。
+
+\paragraph{推论 10.22}
+完全能控的系统 \eqref{e:10.4.1} 可镇定。
+
+不可完全能控的系统有时也可镇定，以下给出判别的思路。
+
+\paragraph{例 10.23}
+考虑
+\[
+ A=\begin{pmatrix}0&a&b\\1&d&e\\0&0&h\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&\beta_1\\0&\beta_2\\0&0\end{pmatrix}.
+\]
+将 $A,B$ 按前两个状态与第三个状态分块，得
+\[
+ A_{11}=\begin{pmatrix}0&a\\1&d\end{pmatrix},\quad A_{12}=\begin{pmatrix}b\\e\end{pmatrix},
+ \quad A_{22}=(h),\quad B_1=\begin{pmatrix}1&\beta_1\\0&\beta_2\end{pmatrix}.
+\]
+设 $x=(y^\mathsf T,z)^\mathsf T$，则
+\[
+ y(n+1)=A_{11}y(n)+A_{12}z(n)+B_1u(n),\qquad z(n+1)=A_{22}z(n).
+\]
+$B_1$ 的第一列和它被 $A_{11}$ 作用一次所得的向量分别是两个坐标向量，故 $(A_{11},B_1)$ 完全能控。选择 $\overline K$ 使 $A_{11}-B_1\overline K$ 稳定。取 $K=[\overline K,\ 0]$，得
+\[
+ A-BK=\begin{pmatrix}A_{11}-B_1\overline K&A_{12}\\0&h\end{pmatrix}.
+\]
+该矩阵稳定的充要条件是 $|h|<1$。
+
+一般地，可从 $W$ 的列中取出能控子空间的一组基，并扩充为 $\mathbb R^k$ 的一组基。以这些基向量为列组成 $P$，令 $x=Py$。由于能控子空间在 $A$ 下不变且包含 $\operatorname{range}B$，变换后的系统具有
+\[
+ \overline A=\begin{pmatrix}A_{11}&A_{12}\\0&A_{22}\end{pmatrix},\qquad
+ \overline B=\begin{pmatrix}B_1\\0\end{pmatrix}
+\]
+的结构，且 $(A_{11},B_1)$ 能控。任意反馈只改变上面的分块。因此系统可镇定当且仅当不可控部分 $A_{22}$ 稳定，见习题 8。
+
+\subsection{非线性系统的反馈镇定}
+考虑
+\begin{equation*}\tag{10.4.9}\label{e:10.4.9}
+ x(n+1)=f(x(n),u(n)),\qquad f:\mathbb R^k\times\mathbb R^m\to\mathbb R^k.
+\end{equation*}
+选择反馈
+\begin{equation*}\tag{10.4.10}\label{e:10.4.10}
+ u(n)=h(x(n))
+\end{equation*}
+的目标是使闭环系统
+\begin{equation*}\tag{10.4.11}\label{e:10.4.11}
+ x(n+1)=f(x(n),h(x(n)))
+\end{equation*}
+的平衡点 $0$ 局部渐近稳定。假设 $f(0,0)=0$，且 $f$ 连续可微。记 $A=D_xf(0,0)$、$B=D_uf(0,0)$。
+
+\paragraph{定理 10.24}
+若 $(A,B)$ 能控，则 \eqref{e:10.4.9} 可镇定。使线性部分稳定的反馈 $u(n)=-Kx(n)$ 也能使原点在非线性系统中局部渐近稳定。
+
+\textit{证明。}由能控性可取 $K$ 使线性系统 $y(n+1)=Ay(n)+Bv(n)$ 在反馈 $v(n)=-Ky(n)$ 下渐近稳定。在非线性系统中令 $g(x)=f(x,-Kx)$，则
+\begin{equation*}\tag{10.4.12}\label{e:10.4.12}
+ x(n+1)=g(x(n)),\qquad Dg(0)=A-BK.
+\end{equation*}
+线性化系统
+\begin{equation*}\tag{10.4.13}\label{e:10.4.13}
+ y(n+1)=(A-BK)y(n)
+\end{equation*}
+的零解渐近稳定。由定理 4.20，\eqref{e:10.4.12} 的零解也局部渐近稳定。证毕。
+
+\paragraph{例 10.25}
+考虑
+\[
+ x_1(n+1)=2\sin x_1(n)+x_2(n)+u_1(n),\qquad
+ x_2(n+1)=x_1(n)^2-x_2(n)-u_2(n).
+\]
+求一个镇定反馈。令 $u_1=u_2=u$，用同一个标量控制，线性部分为
+\[
+ A=\begin{pmatrix}2&1\\0&-1\end{pmatrix},\qquad B=\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+$[B,AB]$ 的行列式为 2，故线性部分能控。要求闭环极点为 $1/2,1/10$，由
+\[
+ \det(\lambda I-A+BK)=\lambda^2-(1-k_1+k_2)\lambda-2+2k_2
+\]
+得到 $K=(57/40,41/40)$。因此 $u_1(n)=u_2(n)=-(57x_1(n)+41x_2(n))/40$ 可使原点局部渐近稳定。原书给出的增益虽也使闭环谱位于单位圆内，但不产生文中指定的两个极点。
+
+\subsection*{习题 10.4}
+第 1–3 题，求一个使系统 $(A,B)$ 稳定的反馈增益矩阵 $K$。
+\begin{enumerate}
+ \item $A=\bigl(\begin{smallmatrix}0&1\\-0.16&-1\end{smallmatrix}\bigr)$，$B=(0,1)^\mathsf T$。
+ \item $A=\bigl(\begin{smallmatrix}2&1&1\\-2&1&0\\-2&-1&0\end{smallmatrix}\bigr)$，
+ $B=\bigl(\begin{smallmatrix}0&1\\1&0\\0&-2\end{smallmatrix}\bigr)$。
+ \item $A=\bigl(\begin{smallmatrix}0&1&0\\0&0&1\\-2&1&3\end{smallmatrix}\bigr)$，
+ $B=(0,0,1)^\mathsf T$。
+ \item 设 $A=\bigl(\begin{smallmatrix}1&-1&2\\0&1/2&1\\1/2&-1/2&1\end{smallmatrix}\bigr)$。分别求使 $(A,B)$ 能控和可镇定的矩阵 $B$ 的条件。
+ \item 考虑二阶方程 $x(n+2)+a_1x(n+1)+a_2x(n)=u(n)$。求一个状态反馈 $u(n)=c_1x(n)+c_2x(n+1)$，使系统稳定。
+ \item 当 $A$ 为 $3\times3$、$B$ 为 $3\times2$ 时，给出将系统 $x(n+1)=Ax(n)+Bu(n)$ 分解成能控部分与不可控部分的算法。
+ \item 将第 6 题推广到 $A$ 为 $k\times k$、$B$ 为 $k\times r$ 的情形。
+ \item[$*8.$] 证明 $(A,B)$ 可镇定当且仅当不可控部分渐近稳定。
+ \setcounter{enumi}{8}
+ \item \textbf{有限拍响应。}若 $A-BK$ 的特征值全为零，则闭环系统的解在有限步内到达零状态。设 $A$ 为非奇异的 $3\times3$ 矩阵、$B$ 为 $3$ 维列向量，并且 $(A,B)$ 完全能控。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明给出有限拍响应的反馈矩阵为
+  \[
+   K=(1,0,0)[\xi_1,\xi_2,\xi_3]^{-1},\quad
+   \xi_1=A^{-1}B,\quad \xi_2=A^{-2}B,\quad \xi_3=A^{-3}B.
+  \]
+  \item 证明 $(A-BK)\xi_1=0$、$(A-BK)\xi_2=\xi_1$、$(A-BK)\xi_3=\xi_2$。
+ \end{enumerate}
+ \item \textbf{Ackermann 公式。}设单输入对 $(A,B)$ 完全能控，且目标谱 $\Lambda=\{\mu_1,\ldots,\mu_k\}$ 对共轭封闭。证明状态反馈增益可取
+ \[
+ K=e_k^\mathsf T[B,AB,\ldots,A^{k-1}B]^{-1}p(A),\qquad
+ p(\lambda)=\prod_{j=1}^k(\lambda-\mu_j).
+ \]
+ \item 设 $\Lambda$ 为对共轭封闭的 $k$ 个复数所成多重集。证明若 $(A,C)$ 完全能观，则存在 $L$ 使 $A-LC$ 的谱为 $\Lambda$。
+ \item 验证式 \eqref{e:10.4.3}。
+ \item 求下列系统的镇定反馈：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=3x_1(n)+x_2(n)^2-\operatorname{sat}(2x_2(n)+u(n)),\\
+ x_2(n+1)&=\sin x_1(n)-x_2(n)+u(n),
+ \end{aligned}
+ \qquad
+ \operatorname{sat}(y)=
+ \begin{cases}
+ y,&|y|\le1,\\
+ \operatorname{sgn}(y),&|y|>1.
+ \end{cases}
+ \]
+ \item 求下列系统的镇定反馈：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=2x_1(n)+x_2(n)+x_3(n)^3+u_1(n)+2u_2(n),\\
+ x_2(n+1)&=x_1(n)^2+\sin x_2(n)+x_2(n)^2+u_1(n)^2+u_2(n),\\
+ x_3(n+1)&=x_1(n)^4+x_2(n)^3+\tfrac12x_3(n)+u_1(n).
+ \end{aligned}
+ \]
+ \item （研究题）求时变系统 $x(n+1)=A(n)x(n)+B(n)u(n)$ 可镇定的充分条件。
+ \item （研究题）将第 15 题推广到时变非线性系统。
+\end{enumerate}
+% ===== END chapters/10-state-feedback.tex =====
+
+% ===== BEGIN chapters/10-observers.tex =====
+% 原书印页 467–475，上传 PDF 第 480–488 页。
+\section{观测器}
+
+定理 10.19 给出了镇定反馈 $u(n)=-Kx(n)$，但它要求知道全部状态变量。许多实际系统只能测量部分状态，这时可由已有的测量值估计完整状态。再考虑
+\begin{equation*}\tag{10.5.1}\label{e:10.5.1}
+ \begin{aligned}x(n+1)&=Ax(n)+Bu(n),\\y(n)&=Cx(n).\end{aligned}
+\end{equation*}
+为估计 $k$ 维状态 $x(n)$，构造图~\ref{fig:e-10-13} 所示的 $k$ 维观测器
+\begin{equation*}\tag{10.5.2}\label{e:10.5.2}
+ z(n+1)=Az(n)+E[y(n)-Cz(n)]+Bu(n),
+\end{equation*}
+其中待定的增益 $E$ 为 $k\times r$ 矩阵。把上式整理为
+\begin{equation*}\tag{10.5.3}\label{e:10.5.3}
+ z(n+1)=(A-EC)z(n)+Ey(n)+Bu(n).
+\end{equation*}
+右侧所需的输入 $u(n)$、测量值 $y(n)$ 均可取得，故可递推计算 $z(n)$。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,font=\small,block/.style={draw,minimum width=7mm,minimum height=5mm},sum/.style={draw,circle,inner sep=1pt}]
+  \node[sum] (plant) at (-5.75,0) {$+$};
+  \node[block] (pd) at (-4.15,0) {$z^{-1}$};
+  \node[block] (pc) at (-2.78,0) {$C$};
+  \node[block] (pa) at (-4.15,-.83) {$A$};
+  \node[block] (pb) at (-5.75,.95) {$B$};
+  \node[sum] (err) at (-1.52,0) {$+$};
+  \node[block] (e) at (-.55,0) {$E$};
+  \node[sum] (s) at (.48,0) {$+$};
+  \node[block] (d) at (2.14,0) {$z^{-1}$};
+  \node[block] (a) at (2.14,-.83) {$A$};
+  \node[block] (c) at (2.14,-1.55) {$C$};
+  \node[block] (b) at (.48,.95) {$B$};
+  \coordinate (u) at (-5.75,1.65);
+  \node[left] at (u) {$u(n)$};
+  \fill (u) circle (1pt);
+  \draw[->] (u) -- (pb.north);
+  \draw[->] (u) -| (b.north);
+  \draw[->] (pb) -- (plant);
+  \draw[->] (plant) -- node[above] {$x(n+1)$} (pd);
+  \draw[->] (pd) -- node[above] {$x(n)$} (pc);
+  \fill (-3.5,0) circle (1pt);
+  \draw[->] (-3.5,0) |- (pa.east);
+  \draw[->] (pa.west) -| (plant.south);
+  \draw[->] (pc) -- node[above] {$y(n)$} (err);
+  \draw[->] (err) -- (e);
+  \draw[->] (e) -- (s);
+  \draw[->] (b) -- (s);
+  \draw[->] (s) -- node[above] {$z(n+1)$} (d);
+  \draw[->] (d.east) -- node[above] {$z(n)$} (4,0);
+  \fill (3,0) circle (1pt);
+  \fill (3.42,0) circle (1pt);
+  \draw[->] (3,0) |- (a.east);
+  \draw[->] (a.west) -| (s.south);
+  \draw[->] (3.42,0) |- (c.east);
+  \draw[->] (c.west) -| node[pos=.89,left] {$-$} (err.south);
+ \end{tikzpicture}
+ \caption{由系统输入和输出构造全阶观测器。}
+ \label{fig:e-10-13}
+\end{figure}
+
+希望估计误差 $e(n)=z(n)-x(n)$ 趋于零。用 \eqref{e:10.5.2} 减去 \eqref{e:10.5.1} 的状态方程，再代入 $y(n)=Cx(n)$，得到
+\begin{equation*}\tag{10.5.4}\label{e:10.5.4}
+ e(n+1)=(A-EC)e(n).
+\end{equation*}
+只要 $A-EC$ 的特征值在单位圆内，误差便趋于零。下面给出选择 $E$ 的充分条件。
+
+\paragraph{定理 10.26}
+若系统 \eqref{e:10.5.1} 完全能观，则可构造观测器 \eqref{e:10.5.2}，使 $A-EC$ 的特征值按代数重数取任意对共轭封闭的 $k$ 个复数。特别地，可以使 $z(n)-x(n)\to0$。
+
+\textit{证明。}由 §10.3 的对偶性，$(A^\mathsf T,C^\mathsf T)$ 完全能控。对它应用定理 10.19，便可选取 $E^\mathsf T$ 配置 $A^\mathsf T-C^\mathsf T E^\mathsf T$ 的谱。转置不改变特征多项式，故所求成立。将所有极点置于单位圆内，再由推论 3.24 即知 $e(n)\to0$。证毕。
+
+\subsection{特征值分离定理}
+
+设 \eqref{e:10.5.1} 同时完全能控且完全能观。若状态可直接取得，可由定理 10.19 选取增益 $K$，配置 $A-BK$ 的谱。另一方面，可由定理 10.26 选择观测器增益 $E$，配置 $A-EC$ 的谱。实际控制使用可计算的估计 $z(n)$：
+\begin{equation*}\tag{10.5.5}\label{e:10.5.5}
+ u(n)=-Kz(n).
+\end{equation*}
+于是组合系统为
+\[
+ \begin{aligned}
+ x(n+1)&=Ax(n)-BKz(n),\\
+ z(n+1)&=(A-EC)z(n)+ECx(n)-BKz(n).
+ \end{aligned}
+\]
+由两式相减仍得 $e(n+1)=(A-EC)e(n)$。由于 $z(n)=x(n)+e(n)$，在 $(x,e)$ 坐标中，
+\[
+ x(n+1)=(A-BK)x(n)-BKe(n),\qquad e(n+1)=(A-EC)e(n).
+\]
+原书在这一项把 $-BK$ 印成 $BK$。组合矩阵的正确形式为
+\[
+ \mathcal A=\begin{pmatrix}A-BK&-BK\\0&A-EC\end{pmatrix}.
+\]
+由于它是分块上三角矩阵，其特征多项式等于两个对角块的特征多项式之积。误差项的符号并不影响这一分解。
+
+\paragraph{定理 10.27（特征值分离定理）}
+考虑系统 \eqref{e:10.5.1}、观测器 \eqref{e:10.5.3} 和反馈 \eqref{e:10.5.5}。组合系统的特征多项式等于 $A-BK$ 与 $A-EC$ 的特征多项式之积。若原系统完全能控、完全能观，则这两个因子的极点可各自任意配置，实增益要求各自的目标谱对共轭封闭。
+
+\paragraph{例 10.28}
+设
+\[
+ A=\begin{pmatrix}0&-1/4\\1&-1\end{pmatrix},\qquad B=\begin{pmatrix}0\\1\end{pmatrix},\qquad C=(0,1).
+\]
+设计观测器，使 $A-EC$ 的特征值为 $(1\pm\mathrm i)/2$。能观矩阵
+$V=\bigl(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\bigr)$ 满秩。令 $E=(E_1,E_2)^\mathsf T$，直接计算其特征方程：
+\begin{equation*}\tag{10.5.6}\label{e:10.5.6}
+ \det(\lambda I-A+EC)=\lambda^2+(1+E_2)\lambda+E_1+\tfrac14=0.
+\end{equation*}
+目标方程是
+\begin{equation*}\tag{10.5.7}\label{e:10.5.7}
+ (\lambda-\tfrac12-\tfrac12\mathrm i)(\lambda-\tfrac12+\tfrac12\mathrm i)=\lambda^2-\lambda+\tfrac12=0 .
+\end{equation*}
+比较系数得到 $E=(1/4,-2)^\mathsf T$。
+
+\paragraph{例 10.29（磁悬浮小球）}
+图~\ref{fig:e-10-14} 中质量为 $m$ 的金属球由电磁铁产生的磁场悬浮。运动方程为
+\begin{equation*}\tag{10.5.8}\label{e:10.5.8}
+ m\ddot x_t=mg-k\frac{u_t^2}{x_t},
+\end{equation*}
+其中 $x_t$ 为球离电磁铁的距离，$u_t$ 为电磁铁的驱动电流，$g$ 为重力加速度，$k$ 由电磁铁的性质决定。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[gray!23] (-.44,0) rectangle (.44,1.51);
+  \draw[thick] (-.44,1.51)--(-.44,0)--(.44,0)--(.44,1.51);
+  \draw[dashed] (-.44,1.51)--(-.44,1.77) (.44,1.51)--(.44,1.77);
+  \draw[thick] (1.6,1.35)--(-.44,1.35)
+    .. controls (-.68,1.35) and (-.68,1.13) .. (-.44,1.13)
+    --(.44,1.13) .. controls (.68,1.13) and (.68,.91) .. (.44,.91)
+    --(-.44,.91) .. controls (-.68,.91) and (-.68,.69) .. (-.44,.69)
+    --(.44,.69) .. controls (.68,.69) and (.68,.47) .. (.44,.47)
+    --(-.44,.47) .. controls (-.68,.47) and (-.68,.25) .. (-.44,.25)
+    --(1.6,.25);
+  \draw[thick] (1.6,1.35)--(1.6,1.04) (1.6,.56)--(1.6,.25);
+  \draw[thick] (1.6,.8) circle (.24);
+  \draw[->] (1.6,.65)--(1.6,.95) node[pos=.5,right=7pt] {$u_t$};
+  \draw[thick,fill=gray!25] (0,-.74) circle (.25);
+  \node[right] at (.26,-.74) {$m$};
+  \draw[densely dashed] (-1.03,0)--(-.44,0) (-1.03,-.49)--(0,-.49);
+  \draw[<->] (-1,0)--(-1,-.49) node[midway,left] {$x_t$};
+ \end{tikzpicture}
+ \caption{电磁铁下方悬浮的金属球。}
+ \label{fig:e-10-14}
+\end{figure}
+
+平衡点可取 $x_t=x_0=1$、$u_t=u_0=\sqrt{mg/k}$。令 $x=x_t-x_0$、$u=u_t-u_0$。对 \eqref{e:10.5.8} 的右端分别关于位置和电流求导，再除以 $m$，得线性化
+\[
+ \ddot x=gx-2\sqrt{kg/m}\,u .
+\]
+原书把位置项系数写成 $g/k$。按所给方程与平衡点，正确的一般位置系数为 $g/x_0$。设 $v=\dot x$，记 $a=\sqrt g$、$b=2\sqrt{kg/m}$，则
+\[
+ \begin{pmatrix}\dot x\\\dot v\end{pmatrix}
+ =\widehat A\begin{pmatrix}x\\v\end{pmatrix}+\widehat B u,\qquad
+ \widehat A=\begin{pmatrix}0&1\\a^2&0\end{pmatrix},\qquad
+ \widehat B=\begin{pmatrix}0\\-b\end{pmatrix}.
+\]
+例如用 $P=\bigl(\begin{smallmatrix}1&1\\a&-a\end{smallmatrix}\bigr)$ 可将 $\widehat A$ 对角化为 $\operatorname{diag}(a,-a)$。令 $c=\cosh(aT)$、$s=\sinh(aT)$，按 \eqref{e:10.1.9} 的精确零阶保持离散化，
+\[
+ A=\begin{pmatrix}c&s/a\\as&c\end{pmatrix},\qquad
+ B=\int_0^T e^{\widehat A\tau}\widehat B\,\mathrm d\tau
+ =-b\begin{pmatrix}(c-1)/a^2\\s/a\end{pmatrix}.
+\]
+原书在这里再次用了右端点近似 $T e^{\widehat A T}\widehat B$。由 $c^2-s^2=1$，直接计算得
+$\det[B,AB]=-2b^2s(c-1)/a^3\ne0$（$T>0$），故离散系统完全能控。若测量位置偏差 $y=x$，则 $C=(1,0)$，
+\[
+ \det\begin{pmatrix}C\\CA\end{pmatrix}=s/a>0 ,
+\]
+故系统完全能观。
+
+取 $m=k=0.1$、$g=10$、$T=0.01$。按上述模型重算得到
+\[
+ A\approx\begin{pmatrix}1.00050004&0.01000167\\0.10001667&1.00050004\end{pmatrix},\qquad
+ B\approx\begin{pmatrix}-0.00031625\\-0.06325609\end{pmatrix}.
+\]
+开环极点为 $e^{\pm aT}$，其中 $e^{aT}>1$。为将闭环极点配置为 $\pm1/2$，令 $p(\lambda)=\lambda^2-1/4$，用 Ackermann 公式得到
+\[
+ K=e_2^\mathsf T [B,AB]^{-1}p(A)\approx(-1187.33645,-25.69713).
+\]
+为使观测器极点为 $\pm1/4$，设 $E=(E_1,E_2)^\mathsf T$。由
+\[
+ \det(\lambda I-A+EC)
+ =\lambda^2+(E_1-2c)\lambda+1-cE_1+(s/a)E_2
+\]
+匹配 $\lambda^2-1/16$，得
+\[
+ E_1=2c,\qquad E_2=(2c^2-1-1/16)/(s/a),\qquad
+ E\approx(2.00100008,93.93441016)^\mathsf T.
+\]
+分离定理保证，采用上述精确增益构造组合系统后，其极点为 $\pm1/2,\pm1/4$，均在单位圆内。
+
+\subsection*{习题 10.5}
+
+第 1–4 题给出目标极点，判断能否构造观测器，并在可能时配置 $A-EC$ 的谱。
+\begin{enumerate}
+ \item $A=\bigl(\begin{smallmatrix}1&1\\0&-1\end{smallmatrix}\bigr)$、$C=(1,1)$，极点为 $1/2,-1/4$。
+ \item $A=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$、$C=(0,1)$，极点为 $1/2\pm\mathrm i/4$。
+ \item $A=\bigl(\begin{smallmatrix}1&0&0\\0&0&1\\0&1&0\end{smallmatrix}\bigr)$、$C=(0,1,0)$，极点为 $1/2,1/4\pm\mathrm i/4$。需考虑未能观测的模态。
+ \item $A=\bigl(\begin{smallmatrix}0&1&0\\0&-1&1\\0&0&-1\end{smallmatrix}\bigr)$、
+ $C=\bigl(\begin{smallmatrix}0&1&0\\1&0&1\end{smallmatrix}\bigr)$，极点为 $1/2,-1/4,-1/2$。
+ \item \textbf{降阶观测器。}考虑完全能观的系统
+\begin{equation*}\tag{10.5.9}\label{e:10.5.9}
+ x(n+1)=Ax(n)+Bu(n),\qquad y(n)=Cx(n).
+\end{equation*}
+ 设 $r\times k$ 矩阵 $C$ 有满行秩。选择 $(k-r)\times k$ 矩阵 $H$，使 $P=\bigl(\begin{smallmatrix}H\\C\end{smallmatrix}\bigr)$ 非奇异。令
+\begin{equation*}\tag{10.5.10}\label{e:10.5.10}
+ \overline x(n)=Px(n)=\begin{pmatrix}w(n)\\y(n)\end{pmatrix},
+\end{equation*}
+ 其中 $w$ 为 $k-r$ 维向量，$y$ 为 $r$ 维输出。
+ \begin{enumerate}[label=(\alph*)]
+  \item 用坐标变换 \eqref{e:10.5.10} 证明
+\begin{equation*}\tag{10.5.11}\label{e:10.5.11}
+ \begin{pmatrix}w(n+1)\\y(n+1)\end{pmatrix}=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}\begin{pmatrix}w(n)\\y(n)\end{pmatrix}+\begin{pmatrix}B_1\\B_2\end{pmatrix}u(n).
+\end{equation*}
+  \item 用任意 $(k-r)\times r$ 矩阵 $E$ 乘 \eqref{e:10.5.11} 的第二个分块方程，再从第一个分块方程减去结果，证明
+  \[
+   \begin{aligned}
+   w(n+1)-Ey(n+1)
+   &=(A_{11}-EA_{21})[w(n)-Ey(n)]\\
+   &\quad+[A_{11}E-EA_{21}E+A_{12}-EA_{22}]y(n)+(B_1-EB_2)u(n).
+   \end{aligned}
+  \]
+  \item 令 $v(n)=w(n)-Ey(n)$，写出 $v(n)$ 所满足的方程。
+  \item 说明可取下列 $k-r$ 维系统作为一般情况下的降阶观测器，
+\begin{equation*}\tag{10.5.12}\label{e:10.5.12}
+ \begin{aligned}z(n+1)&=(A_{11}-EA_{21})z(n)\\&\quad+[A_{11}E-EA_{21}E+A_{12}-EA_{22}]y(n)+(B_1-EB_2)u(n).\end{aligned}
+\end{equation*}
+  其中 $z$ 估计 $v$，从而 $z+Ey$ 估计 $w$。原书在后两小问把同一矩阵交替写作 $E$ 和 $F$，这里统一为 $E$。
+  \item 令 $e(n)=z(n)-v(n)$，证明
+\begin{equation*}\tag{10.5.13}\label{e:10.5.13}
+ e(n+1)=(A_{11}-EA_{21})e(n).
+\end{equation*}
+ \end{enumerate}
+ \item 证明若 \eqref{e:10.5.9} 完全能观，则矩阵对 $(A_{11},A_{21})$ 完全能观。
+ \item 对降阶观测器证明相应的特征值分离定理。
+ \item 考虑 $x_1(n+1)=x_2(n)$、$x_2(n+1)=-x_1(n)+2x_2(n)+u(n)$、$y(n)=x_1(n)$。构造一个极点为零的一维观测器。
+\end{enumerate}
+% ===== END chapters/10-observers.tex =====
