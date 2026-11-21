@@ -1,0 +1,66 @@
+name: Graduate entrance problems QA and ElegantBook PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exams/graduate-entrance-problems/*.tex'
+      - 'exams/graduate-entrance-problems/PROGRESS.md'
+      - 'scripts/check_graduate_entrance_supplement.py'
+      - 'books/common/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/graduate-entrance-problems.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graduate-entrance-problems-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Check original exercise counts, labels, and source attribution
+        run: python3 scripts/check_graduate_entrance_supplement.py
+
+      - name: Build ElegantBook with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: '.:../books/:../templates/elegantbook//:'
+        with:
+          root_file: graduate-entrance-problems/main.tex
+          working_directory: exams
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+
+      - name: Upload PDF and build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graduate-entrance-problems-elegantbook
+          path: |
+            exams/main.pdf
+            exams/main.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit compiled PDF into the source directory
+        if: success()
+        run: |
+          test -s exams/main.pdf
+          cp exams/main.pdf exams/graduate-entrance-problems/solutions.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exams/graduate-entrance-problems/solutions.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "build(graduate-entrance): refresh ElegantBook solutions PDF [skip ci]"
+            git push origin HEAD:main
+          fi
