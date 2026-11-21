@@ -1,0 +1,1039 @@
+% 第 07 章：按原始加载次序合并各节，保留公式、标题、绘图引用。
+
+% ===== BEGIN chapters/07-applications.tex =====
+% 原书第 213–214 页，上传 PDF 第 237–238 页。
+\chapter{应用}
+\section{导言}
+
+许多系统的状态变量随时间而变化。所谓动力系统，是指原则上可由当前状态和一组明确的规律唯一确定未来状态的系统。规律的结构既定义了系统，也决定了它的动态行为。
+
+本章用差分方程为动力系统建模。自变量 $k$ 通常表示离散时间，也可以表示对系统实施一系列数学操作的先后顺序。例子涉及数学、化学、物理、生命科学、经济学和社会科学。选例重在说明怎样建立模型，以及怎样从模型获得有关原系统的信息。
+
+本章把参考资料放在各模型所在的小节末尾，便于读者查阅进一步的讨论。第 8、9 章还会深入研究和推广本章的一些问题。除具体例子外，这里不详述动力系统建模的一般步骤。以下书目可供参考。
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item Michael A. Ball，\textit{Mathematics in the Social and Life Sciences: Theories, Models and Methods}，Ellis Horwood，Chichester，1985，第 1 章。
+ \item Edward Beltrami，\textit{Mathematical Models in the Social and Biological Sciences}，Jones and Bartlett，Boston，1993。
+ \item Daryl J. Daley、Joseph M. Gani，\textit{Epidemic Modelling}，Cambridge University Press，Cambridge，1999，第 1、2、4 章。
+ \item Jagat N. Kapur，\textit{Mathematical Modelling}，Wiley，New York，1988，第 1、5 章。
+ \item Murray S. Klamkin，\textit{Mathematical Modeling: Classroom Notes in Applied Mathematics}，SIAM，Philadelphia，1987。
+ \item Peter Lancaster，\textit{Mathematics: Models of the Real World}，Prentice-Hall，Englewood Cliffs，1965，第 1 章。
+ \item David G. Luenberger，\textit{Introduction to Dynamic Systems: Theory, Models and Applications}，Wiley，New York，1979。
+ \item Michael Olinick，\textit{Mathematical Modeling in the Social and Life Sciences}，Wiley，Hoboken，2014。
+ \item Fred S. Roberts，\textit{Discrete Mathematical Models}，Prentice-Hall，Englewood Cliffs，1976，第 1 章。
+ \item Pierre N. V. Tu，\textit{Dynamical Systems: An Introduction with Applications in Economics and Biology}，第 2 版，Springer-Verlag，Berlin，1994。
+\end{enumerate}
+% ===== END chapters/07-applications.tex =====
+
+% ===== BEGIN chapters/07-series.tex =====
+% 原书第 214–218 页，上传 PDF 第 238–242 页。
+\section{数学}
+
+本节用差分方程考察五个主题：级数求和、Fibonacci 数、Chebyshev 多项式、阶乘近似和 Newton 法。
+
+\subsection{级数求和}
+
+设 $f(n)$ 已知，考察有限和
+\begin{equation}\label{m:7.1.eq}
+ S_k=\sum_{n=0}^{k} f(n).
+\end{equation}
+下面给出一种与 §1.8 略有不同的求和方法。因为
+\begin{equation}\label{m:7.2.eq}
+ S_{k+1}=\sum_{n=0}^{k+1} f(n)=\sum_{n=0}^{k}f(n)+f(k+1),
+\end{equation}
+所以 $S_k$ 满足一阶线性非齐次差分方程
+\begin{equation}\label{m:7.3.eq}
+ S_{k+1}-S_k=f(k+1),
+\end{equation}
+初值为
+\begin{equation}\label{m:7.4.eq}
+ S_0=f(0).
+\end{equation}
+解此初值问题便得到有限和 \eqref{m:7.1.eq}。
+
+先取 $f(n)=n$，即
+\begin{equation}\label{m:7.5.eq}
+ S_k=\sum_{n=0}^{k}n.
+\end{equation}
+方程变为
+\begin{equation}\label{m:7.6.eq}
+ S_{k+1}-S_k=k+1.
+\end{equation}
+齐次通解是常数，非齐次方程的一项特解是二次多项式：
+\begin{equation}\label{m:7.7.eq}
+ S_k^{(H)}=c,\qquad S_k^{(P)}=\frac{k(k+1)}{2}.
+\end{equation}
+故
+\begin{equation}\label{m:7.8.eq}
+ S_k=c+\frac{k(k+1)}{2}.
+\end{equation}
+由 $S_0=0$ 得 $c=0$，因而
+\begin{equation}\label{m:7.9.eq}
+ S_k=\frac{k(k+1)}{2}.
+\end{equation}
+这与表 1.2 的第 2 条一致。
+
+再取
+\begin{equation}\label{m:7.10.eq}
+ f(n)=a^n,\qquad a\ne1.
+\end{equation}
+相应的和与初值为
+\begin{equation}\label{m:7.11.eq}
+ S_k=\sum_{n=0}^{k}a^n,\qquad S_0=1.
+\end{equation}
+差分方程是
+\begin{equation}\label{m:7.12.eq}
+ S_{k+1}-S_k=a^{k+1}.
+\end{equation}
+其通解为
+\begin{equation}\label{m:7.13.eq}
+ S_k=c+\frac{a^{k+1}}{a-1}.
+\end{equation}
+由初值确定
+\begin{equation}\label{m:7.14.eq}
+ c=\frac1{1-a}.
+\end{equation}
+于是
+\begin{equation}\label{m:7.15.eq}
+ S_k=\sum_{n=0}^{k}a^n=\frac{a^{k+1}-1}{a-1}.
+\end{equation}
+这与表 1.2 的第 7 条一致。若 $|a|<1$，等比级数收敛，且
+\begin{equation}\label{m:7.16.eq}
+ \lim_{k\to\infty}S_k=\frac1{1-a}=\sum_{n=0}^{\infty}a^n.
+\end{equation}
+
+下面用等比级数把循环小数化为分数。横线标记反复出现的数字块。例如
+\begin{subequations}\label{m:7.17.eq}
+\begin{align}
+ \frac43&=1.333333\ldots=1.\overline{3},\label{m:7.17a.eq}\\
+ \frac16&=0.166666\ldots=0.1\overline{6},\label{m:7.17b.eq}\\
+ \frac{71}{100}&=0.709999\ldots=0.70\overline{9},\label{m:7.17c.eq}\\
+ \frac{41}{333}&=0.123123123\ldots=0.\overline{123}.\label{m:7.17d.eq}
+\end{align}
+\end{subequations}
+先设小数非负，写作
+\begin{equation}\label{m:7.18.eq}
+ x=A.a\overline{b}.
+\end{equation}
+其中 $A$ 为整数部分，$a$ 为不循环的小数数字块，$b$ 为循环节：
+\begin{equation}\label{m:7.19.eq}
+ A=A_1A_2\cdots A_\ell,\qquad a=a_1a_2\cdots a_n,\qquad b=b_1b_2\cdots b_m .
+\end{equation}
+各位置的数字为
+\begin{equation}\label{m:7.20.eq}
+ A_r\ (1\le r\le\ell),\qquad a_s\ (1\le s\le n),\qquad b_t\ (1\le t\le m).
+\end{equation}
+它们都属于 $\{0,1,\ldots,9\}$。这里并列符号表示数字拼接，不表示相乘。$\ell,m$ 为正整数，$n\ge0$。循环节可以有前导零。例如 $346.502\overline{12}$ 的数据为
+\begin{equation}\label{m:7.21.eq}
+ \begin{aligned} &A=346,\quad \ell=3,\quad (A_1,A_2,A_3)=(3,4,6),\\ &a=502,\quad n=3,\quad (a_1,a_2,a_3)=(5,0,2),\\ &b=12,\quad m=2,\quad (b_1,b_2)=(1,2). \end{aligned}
+\end{equation}
+把 $a,b$ 同时看作各数字块所表示的整数，可将 $x$ 分解成
+\begin{equation}\label{m:7.22.eq}
+ x=A+a\,10^{-n}+0.\underbrace{00\cdots0}_{n\text{ 位}}\overline{b}.
+\end{equation}
+等价地，
+\begin{equation}\label{m:7.23.eq}
+ x=A+a\,10^{-n}+10^{-(n+m)}\bigl(b.\overline{b}\bigr),
+\end{equation}
+其中右侧的小数 $b.\overline b$ 以 $m$ 位块表示。对循环部分求和，有
+\begin{equation}\label{m:7.24.eq}
+ b.\overline b=b\bigl(1+10^{-m}+10^{-2m}+\cdots\bigr)=\frac{10^m b}{10^m-1}.
+\end{equation}
+因此
+\begin{equation}\label{m:7.25.eq}
+ x=A+\frac{a}{10^n}+\frac{10^{-n}b}{10^m-1}.
+\end{equation}
+对负小数，可先处理其绝对值，再恢复负号。
+
+第一个例子是
+\begin{equation}\label{m:7.26.eq}
+ x_1=14.\overline{3}.
+\end{equation}
+其参数是
+\begin{equation}\label{m:7.27.eq}
+ A=14,\qquad a=0,\qquad b=3,\qquad n=0,\qquad m=1.
+\end{equation}
+代入得
+\begin{equation}\label{m:7.28.eq}
+ x_1=14+\frac{3}{10-1}=14+\frac13=\frac{43}{3}.
+\end{equation}
+原印末项误为 $42/3$。第二个例子是
+\begin{equation}\label{m:7.29.eq}
+ x_2=0.1\overline{6}.
+\end{equation}
+这里
+\begin{equation}\label{m:7.30.eq}
+ A=0,\qquad a=1,\qquad b=6,\qquad n=1,\qquad m=1,
+\end{equation}
+因而
+\begin{equation}\label{m:7.31.eq}
+ x_2=\frac1{10}+\frac{10^{-1}\cdot6}{10-1}.
+\end{equation}
+两项相加，得到
+\begin{equation}\label{m:7.32.eq}
+ x_2=\frac16 .
+\end{equation}
+最后取
+\begin{equation}\label{m:7.33.eq}
+ x_3=0.\overline{9},
+\end{equation}
+其中
+\begin{equation}\label{m:7.34.eq}
+ A=0,\qquad a=0,\qquad b=9,\qquad n=0,\qquad m=1.
+\end{equation}
+直接计算得
+\begin{equation}\label{m:7.35.eq}
+ x_3=1 .
+\end{equation}
+% ===== END chapters/07-series.tex =====
+
+% ===== BEGIN chapters/07-fibonacci.tex =====
+% 原书第 218–220 页，上传 PDF 第 242–244 页。
+\subsection{Fibonacci 数}
+
+记第 $k$ 个 Fibonacci 数为 $F_k$，初值为 $F_0=0$、$F_1=1$，此后每一项等于前两项之和：
+\begin{equation}\label{m:7.36.eq}
+ F_k=F_{k-1}+F_{k-2},\qquad k\ge2 .
+\end{equation}
+这是二阶常系数线性差分方程。试取 $F_k=r^k$，得特征方程
+\begin{equation}\label{m:7.37.eq}
+ r^2-r-1=0,
+\end{equation}
+其两根为
+\begin{equation}\label{m:7.38.eq}
+ r_1=\frac{1+\sqrt5}{2},\qquad r_2=\frac{1-\sqrt5}{2}.
+\end{equation}
+因此通解是
+\begin{equation}\label{m:7.39.eq}
+ F_k=C_1r_1^k+C_2r_2^k.
+\end{equation}
+代入两个初值，得到
+\begin{equation}\label{m:7.40.eq}
+ C_1+C_2=0,\qquad (1+\sqrt5)C_1+(1-\sqrt5)C_2=2.
+\end{equation}
+解得
+\begin{equation}\label{m:7.41.eq}
+ C_1=-C_2=\frac1{\sqrt5}.
+\end{equation}
+所以
+\begin{equation}\label{m:7.42.eq}
+ F_k=\frac{r_1^k-r_2^k}{\sqrt5}.
+\end{equation}
+下面由此考察 Fibonacci 数的若干性质。
+
+先求相邻两项之比的极限
+\begin{equation}\label{m:7.43.eq}
+ \lim_{k\to\infty}\frac{F_{k+1}}{F_k}.
+\end{equation}
+由 \eqref{m:7.42.eq} 可写成
+\begin{equation}\label{m:7.44.eq}
+ \frac{F_{k+1}}{F_k}=r_1\,\frac{1-(r_2/r_1)^{k+1}}{1-(r_2/r_1)^k}.
+\end{equation}
+因为
+\begin{equation}\label{m:7.45.eq}
+ \left|\frac{r_2}{r_1}\right|=\left|\frac{1-\sqrt5}{1+\sqrt5}\right|<1,
+\end{equation}
+所以
+\begin{equation}\label{m:7.46.eq}
+ \lim_{k\to\infty}\frac{F_{k+1}}{F_k}=\frac{1+\sqrt5}{2}=1.618033988\ldots .
+\end{equation}
+这个数称为黄金比，又称黄金分割比。常以长宽比为黄金比的矩形作为几何例子。
+
+递推式可以唯一地向后延伸至负下标。用 $-k$ 代入 \eqref{m:7.42.eq}，得
+\begin{equation}\label{m:7.47.eq}
+ F_{-k}=\frac{r_1^{-k}-r_2^{-k}}{\sqrt5}.
+\end{equation}
+注意
+\begin{equation}\label{m:7.48.eq}
+ r_1^{-1}=\frac2{1+\sqrt5}=-r_2,
+\end{equation}
+且
+\begin{equation}\label{m:7.49.eq}
+ r_2^{-1}=\frac2{1-\sqrt5}=-r_1 .
+\end{equation}
+代入得
+\begin{equation}\label{m:7.50.eq}
+ F_{-k}=\frac{(-1)^k}{\sqrt5}(r_2^k-r_1^k).
+\end{equation}
+即
+\begin{equation}\label{m:7.51.eq}
+ F_{-k}=(-1)^{k+1}F_k .
+\end{equation}
+
+最后用数学归纳法证明
+\begin{equation}\label{m:7.52.eq}
+ F_1+F_2+\cdots+F_k=F_{k+2}-1 .
+\end{equation}
+当 $k=1$，由 $F_0=0$、$F_1=1$ 算得 $F_2=1$、$F_3=2$，所以 $F_1=F_3-1$。若 \eqref{m:7.52.eq} 对某一正整数 $k$ 成立，需要证明
+\begin{equation}\label{m:7.53.eq}
+ F_1+F_2+\cdots+F_{k+1}=F_{k+3}-1 .
+\end{equation}
+在归纳假设的两边加上 $F_{k+1}$，有
+\begin{equation}\label{m:7.54.eq}
+ (F_1+\cdots+F_k)+F_{k+1}=F_{k+2}+F_{k+1}-1 .
+\end{equation}
+利用定义将右侧前两项合并，得到
+\begin{equation}\label{m:7.55.eq}
+ F_1+\cdots+F_k+F_{k+1}=F_{k+3}-1 .
+\end{equation}
+由数学归纳法，\eqref{m:7.52.eq} 对所有正整数 $k$ 成立。
+
+\paragraph{参考资料}
+关于 Fibonacci 数及相关数列的性质和应用，可参阅期刊 \textit{The Fibonacci Quarterly}，以及 G. E. Bergum、A. N. Philippou 和 A. F. Horadam 主编的 \textit{Applications of Fibonacci Numbers}，第 3 卷，Kluwer Academic Publishers，Hingham，1989。
+% ===== END chapters/07-fibonacci.tex =====
+
+% ===== BEGIN chapters/07-chebyshev.tex =====
+% 原书第 221–224 页，上传 PDF 第 245–248 页。
+\subsection{Chebyshev 多项式}
+
+$x$ 的 $N$ 次多项式是
+\begin{equation}\label{m:7.56.eq}
+ P_N(x)=a_Nx^N+a_{N-1}x^{N-1}+\cdots+a_1x+a_0,\qquad a_N\ne0,
+\end{equation}
+其中 $a_i$ 是常数，$N$ 为非负整数。例如下列多项式的次数分别为 $0,1,3$：
+\begin{equation}\label{m:7.57.eq}
+ P_0(x)=3,\qquad P_1(x)=x-1,\qquad P_3(x)=5x^3+x^2-2x+4.
+\end{equation}
+特殊多项式族常用于纯数学和应用数学。一种常用的基底由幂函数 $P_N(x)=x^N$ 组成。若 $f$ 在原点的 Taylor 级数收敛并表示 $f$，则在该级数表示的范围内有
+\begin{equation}\label{m:7.58.eq}
+ f(x)=\sum_{m=0}^{\infty}b_mP_m(x)=\sum_{m=0}^{\infty}b_m x^m .
+\end{equation}
+这里需要相应的解析性和收敛条件；一般连续函数虽可用多项式逼近，却未必等于自己的 Taylor 级数。
+
+下面研究本书以 $T_k(x)$ 表示的一种归一化的 Chebyshev 多项式，由
+\begin{equation}\label{m:7.59.eq}
+ T_{k+2}(x)-x T_{k+1}(x)+\tfrac14 T_k(x)=0,\qquad T_0(x)=2,\quad T_1(x)=x
+\end{equation}
+定义。虽然以下三角表示主要取 $|x|\le1$，这一递推定义对任意 $x$ 都有意义。依次算出
+\begin{equation}\label{m:7.60.eq}
+ \begin{aligned} T_2(x)&=x^2-\tfrac12,\\ T_3(x)&=x^3-\tfrac34x,\\ T_4(x)&=x^4-x^2+\tfrac18.\end{aligned}
+\end{equation}
+原印第二行的下标 $2$ 应为 $3$。逐次递推可以求任意有限阶的多项式。固定 $x$ 时，\eqref{m:7.59.eq} 是二阶常系数方程，可以用第 4 章的方法求显式解。
+
+特征方程为
+\begin{equation}\label{m:7.61.eq}
+ r^2-xr+\tfrac14=0,
+\end{equation}
+根为
+\begin{equation}\label{m:7.62.eq}
+ r_{1,2}=\frac{x\pm\sqrt{x^2-1}}2 .
+\end{equation}
+若两根相异，通解为
+\begin{equation}\label{m:7.63.eq}
+ T_k(x)=A r_1^k+B r_2^k .
+\end{equation}
+代入初值得
+\begin{equation}\label{m:7.64.eq}
+ A+B=2,\qquad r_1A+r_2B=x.
+\end{equation}
+利用 $r_1+r_2=x$ 即得
+\begin{equation}\label{m:7.65.eq}
+ A=B=1 .
+\end{equation}
+注意 $1/2$ 已包含在根中，故 \eqref{m:7.63.eq} 不再乘 $2^{-k}$，\eqref{m:7.64.eq} 的右侧也相应为 $x$。于是
+\begin{equation}\label{m:7.66.eq}
+ T_k(x)=2^{-k}\bigl[(x+\sqrt{x^2-1})^k+(x-\sqrt{x^2-1})^k\bigr].
+\end{equation}
+两根重合时，这一公式仍由递推及初值成立，也可由连续性得到。取 $k=2,3,4$ 可复核 \eqref{m:7.60.eq}。
+
+若 $|x|\le1$，则
+\begin{equation}\label{m:7.67.eq}
+ \sqrt{x^2-1}=i\sqrt{1-x^2},\qquad i^2=-1 .
+\end{equation}
+因此
+\begin{equation}\label{m:7.68.eq}
+ x\pm\sqrt{x^2-1}=x\pm i\sqrt{1-x^2}=e^{\pm i\phi} .
+\end{equation}
+当 $x\ne0$ 时，
+\begin{equation}\label{m:7.69.eq}
+ \tan\phi(x)=\frac{\sqrt{1-x^2}}x,\qquad \phi\in[0,\pi],
+\end{equation}
+象限由 $x$ 的正负确定，$x=0$ 时取 $\phi=\pi/2$。于是
+\begin{equation}\label{m:7.70.eq}
+ (x+\sqrt{x^2-1})^k+(x-\sqrt{x^2-1})^k=2\cos(k\phi).
+\end{equation}
+代回可得
+\begin{equation}\label{m:7.71.eq}
+ T_k(x)=2^{1-k}\cos[k\phi(x)].
+\end{equation}
+图~\ref{fig:mickens-7.1} 给出角 $\phi$ 的几何定义。单位向量的横坐标为 $x$，所以
+\begin{equation}\label{m:7.72.eq}
+ \cos\phi=x,\qquad \phi=\arccos x .
+\end{equation}
+结合上两式，同一多项式也可表示为
+\begin{equation}\label{m:7.73.eq}
+ T_k(x)=2^{1-k}\cos(k\arccos x),\qquad |x|\le 1,\quad k=0,1,2,\ldots .
+\end{equation}
+因此它是通常的第一类 Chebyshev 多项式的 $2^{1-k}$ 倍。对具体 $k$，可用 \eqref{m:7.66.eq} 展开为幂的和。
+
+\input{figures/07-chebyshev-angle.tex}
+
+作为简单应用，把
+\begin{equation}\label{m:7.74.eq}
+ f(x)=2x^4-3x^2+x+7
+\end{equation}
+展开为 Chebyshev 多项式之和。由 \eqref{m:7.60.eq} 反解各幂，得
+\begin{equation}\label{m:7.75.eq}
+ \begin{aligned}1&=\tfrac12 T_0(x),\quad x=T_1(x),\quad x^2=T_2(x)+\tfrac12,\\ x^3&=T_3(x)+\tfrac34T_1(x),\quad x^4=T_4(x)+T_2(x)+\tfrac38 .\end{aligned}
+\end{equation}
+代回 \eqref{m:7.74.eq}，得到
+\begin{equation}\label{m:7.76.eq}
+ f(x)=2T_4(x)-T_2(x)+T_1(x)+\tfrac{25}{8}T_0(x).
+\end{equation}
+原印的四次项反解及最终常数系数按回代订正。
+
+\paragraph{参考资料}
+关于特殊函数，可参阅 N. N. Lebedev 的 \textit{Special Functions and Their Applications}（Dover，New York，1972），以及 R. E. Mickens 的 \textit{Mathematical Methods for the Natural and Engineering Sciences}（World Scientific，Singapore，2004）第 7 章。
+% ===== END chapters/07-chebyshev.tex =====
+
+% ===== BEGIN chapters/07-factorials.tex =====
+% 原书第 224–228 页，上传 PDF 第 248–252 页。
+\subsection{阶乘近似}
+
+对正整数 $k$，Gamma 函数化为阶乘：
+\begin{equation}\label{m:7.77.eq}
+ \Gamma(k)=(k-1)!.
+\end{equation}
+在应用数学、科学与工程的计算中，常需要估计很大的阶乘。其 $k\to\infty$ 时的渐近展开为
+\begin{equation}\label{m:7.78.eq}
+ \Gamma(k)\sim\sqrt{\frac{2\pi}{k}}\left(\frac{k}{e}\right)^k\left(1+\frac{A_1}{k}+\frac{A_2}{k^2}+\frac{A_3}{k^3}+\cdots\right),
+\end{equation}
+其中
+\begin{equation}\label{m:7.79.eq}
+ A_1=\frac1{12},\qquad A_2=\frac1{288},\qquad A_3=-\frac{139}{51840}.
+\end{equation}
+这称为 Stirling 级数。原印在二阶项重复写了 $A_1$，应为 $A_2$。下面从差分方程推导展开式，整体乘法常数留在最后说明。
+
+由 §2.4，$a_k=\Gamma(k)$ 满足
+\begin{equation}\label{m:7.80.eq}
+ a_{k+1}=ka_k,\qquad k\ge1 .
+\end{equation}
+对正解写
+\begin{equation}\label{m:7.81.eq}
+ a_k=e^{S_k},
+\end{equation}
+则
+\begin{equation}\label{m:7.82.eq}
+ S_{k+1}-S_k=\log k .
+\end{equation}
+其精确解为
+\begin{equation}\label{m:7.83.eq}
+ S_k=S_1+\sum_{r=1}^{k-1}\log r .
+\end{equation}
+用积分估计求和的主阶，有
+\begin{equation}\label{m:7.84.eq}
+ S_k\sim\int_1^k\log t\,\mathrm dt\sim k\log k .
+\end{equation}
+这提示先分离 $k^k$，令
+\begin{equation}\label{m:7.85.eq}
+ a_k=k^k b_k .
+\end{equation}
+代回递推，得到
+\begin{equation}\label{m:7.86.eq}
+ b_{k+1}=(1+1/k)^{-(k+1)}b_k .
+\end{equation}
+利用
+\begin{equation}\label{m:7.87.eq}
+ \lim_{h\to0}(1+h)^{1/h}=e
+\end{equation}
+可知
+\begin{equation}\label{m:7.88.eq}
+ \lim_{k\to\infty}(1+1/k)^{-(k+1)}=e^{-1}.
+\end{equation}
+故相邻项满足
+\begin{equation}\label{m:7.89.eq}
+ b_{k+1}\sim e^{-1} b_k .
+\end{equation}
+这只能先确定指数尺度。对比值取对数再求和，得
+\begin{equation}\label{m:7.90.eq}
+ \log b_k=-k+o(k).
+\end{equation}
+原印把比值的极限直接写成 $b_k\sim e^{-k}$，漏掉了后面将求出的幂因子。令
+\begin{equation}\label{m:7.91.eq}
+ b_k=e^{-k}c_k ,
+\end{equation}
+便有
+\begin{equation}\label{m:7.92.eq}
+ a_k=(k/e)^k c_k .
+\end{equation}
+由 \eqref{m:7.80.eq}，
+\begin{equation}\label{m:7.93.eq}
+ c_{k+1}=e\left(\frac{k+1}{k}\right)^{-(k+1)}c_k .
+\end{equation}
+因此
+\begin{equation}\label{m:7.94.eq}
+ \frac{c_{k+1}}{c_k}\longrightarrow1 .
+\end{equation}
+这个极限本身还不能断言 $c_k$ 趋于常数。需在乘子中保留更高阶的项，记
+\begin{equation}\label{m:7.95.eq}
+ \Lambda(k)=e(1+1/k)^{-(k+1)} .
+\end{equation}
+当 $k\to\infty$ 时，展开对数可得
+\begin{equation}\label{m:7.96.eq}
+ \begin{aligned}\log\Lambda(k)&=1-(k+1)\log(1+1/k)\\ &=-\frac1{2k}+\frac1{6k^2}-\frac1{12k^3}+O(k^{-4}) .\end{aligned}
+\end{equation}
+再由
+\begin{equation}\label{m:7.97.eq}
+ \Lambda(k)=\sum_{r=0}^{\infty}\frac{[\log\Lambda(k)]^r}{r!}
+\end{equation}
+收集到 $k^{-3}$ 项，
+\begin{equation}\label{m:7.98.eq}
+ \Lambda(k)=1-\frac1{2k}+\frac7{24k^2}-\frac3{16k^3}+O(k^{-4}) .
+\end{equation}
+所以
+\begin{equation}\label{m:7.99.eq}
+ c_{k+1}=\left[1-\frac1{2k}+\frac7{24k^2}-\frac3{16k^3}+O(k^{-4})\right]c_k.
+\end{equation}
+
+保留第一阶修正项，
+\begin{equation}\label{m:7.100.eq}
+ c_{k+1}=\left[1-\frac1{2k}+O(k^{-2})\right]c_k.
+\end{equation}
+试探幂函数的主阶形式
+\begin{equation}\label{m:7.101.eq}
+ c_k\sim A k^\alpha.
+\end{equation}
+若以它匹配乘子的一阶项，需要 $(k+1)^\alpha$ 与
+\begin{equation}\label{m:7.102.eq}
+ k^\alpha(1-1/(2k))
+\end{equation}
+具有相同的首项和一阶修正。由
+\begin{equation}\label{m:7.103.eq}
+ (k+1)^\alpha=k^\alpha[1+\alpha/k+O(k^{-2})]
+\end{equation}
+即得
+\begin{equation}\label{m:7.104.eq}
+ \alpha=-\tfrac12 .
+\end{equation}
+这一主阶也可直接证明。由 \eqref{m:7.96.eq}，$\log(\sqrt{k+1}c_{k+1})-\log(\sqrt{k}c_k)=O(k^{-2})$。这些差分绝对可和，故 $\sqrt{k}c_k$ 收敛至某个正常数 $A$，即
+\begin{equation}\label{m:7.105.eq}
+ c_k\sim A/\sqrt{k}.
+\end{equation}
+为求更高阶项，令
+\begin{equation}\label{m:7.106.eq}
+ c_k=\frac{A}{\sqrt{k}}d_k,
+\end{equation}
+并设
+\begin{equation}\label{m:7.107.eq}
+ d_k\sim 1+A_1/k+A_2/k^2+A_3/k^3+\cdots ,
+\end{equation}
+其中 $d_k\to1$。代入 \eqref{m:7.99.eq}，有
+\begin{equation}\label{m:7.108.eq}
+ \frac{d_{k+1}}{d_k}=\sqrt{1+1/k}\,\Lambda(k)=1-\frac1{12 k^2}+\frac1{12 k^3}+O(k^{-4}) .
+\end{equation}
+注意乘子没有 $k^{-1}$ 项。为求 $A_1$，令
+\begin{equation}\label{m:7.109.eq}
+ d_k=(1+A_1/k)e_k .
+\end{equation}
+代入得到
+\begin{equation}\label{m:7.110.eq}
+ \frac{e_{k+1}}{e_k}=1+\frac{A_1-1/12}{k^2}+\frac{1/12-A_1-A_1^2}{k^3}+O(k^{-4}) .
+\end{equation}
+取 $A_1=1/12$ 可消去 $k^{-2}$ 项。因为 $e_k\to1$，剩余对数差分从 $k$ 求和至无穷给出 $e_k=1+O(k^{-2})$，故
+\begin{equation}\label{m:7.111.eq}
+ d_k=1+\frac1{12k}+O(k^{-2}).
+\end{equation}
+继续提高展开阶数并匹配各次幂，可以逐步求出其余系数。
+
+综上，
+\begin{equation}\label{m:7.112.eq}
+ \Gamma(k)=(k-1)!=\frac{A}{\sqrt{k}}\left(\frac{k}{e}\right)^k\left[1+\frac1{12k}+O(k^{-2})\right].
+\end{equation}
+这给出了 Stirling 级数的前两项。线性齐次递推式本身允许任意常数倍，所以仅凭上述渐近匹配并不能确定归一化常数 $A$。另用其他方法并结合 $\Gamma(1)=1$ 可得 $A=\sqrt{2\pi}$。
+
+\paragraph{参考资料}
+关于渐近方法，可参阅 Milne-Thomson（1960）及 Bender 和 Orszag（1999）。非线性差分方程的渐近行为见 N. G. de Bruijn 的 \textit{Asymptotic Methods in Analysis}（North-Holland，Amsterdam，1958）。
+% ===== END chapters/07-factorials.tex =====
+
+% ===== BEGIN chapters/07-newton.tex =====
+% 原书第 228–234 页，上传 PDF 第 252–258 页。
+\subsection{Newton 法}
+
+设要计算连续函数在给定 $x$ 处的值
+\begin{equation}\label{m:7.113.eq}
+ y=f(x).
+\end{equation}
+例如 $f(x)=\sqrt{x}$ 或 $f(x)=1/x$。实际计算中，可以构造一条逐步逼近精确值的数列 $(y_k)$，使
+\begin{equation}\label{m:7.114.eq}
+ \lim_{k\to\infty}y_k=y .
+\end{equation}
+先把 \eqref{m:7.113.eq} 写成隐式关系
+\begin{equation}\label{m:7.115.eq}
+ F(x,y)=0 .
+\end{equation}
+同一函数值通常有许多种隐式表示，可据此构造不同的迭代方法。例如
+\begin{equation}\label{m:7.116.eq}
+ y=\sqrt{x},\qquad x>0,
+\end{equation}
+可以在正根附近由以下任一关系确定：
+\begin{equation}\label{m:7.117.eq}
+ \begin{aligned} F_1(x,y)&=y-\sqrt{x}=0,\\ F_2(x,y)&=y^2-x=0,\\ F_3(x,y)&=\frac{x}{y^2}-1=0.\end{aligned}
+\end{equation}
+设 $y_k$ 是第 $k$ 次近似。对第二个变量用中值定理，得到
+\begin{equation}\label{m:7.118.eq}
+ F(x,y_k)=F(x,y_k)-F(x,y)=(y_k-y)F_y(x,\bar y_k),
+\end{equation}
+其中 $\bar y_k$ 在 $y_k$ 与 $y$ 之间。若分母非零，则
+\begin{equation}\label{m:7.119.eq}
+ y=y_k-\frac{F(x,y_k)}{F_y(x,\bar y_k)},
+\end{equation}
+这里
+\begin{equation}\label{m:7.120.eq}
+ F_y(x,\bar y_k)=\frac{\partial F}{\partial y}(x,\bar y_k).
+\end{equation}
+由于 $\bar y_k$ 未知，以 $y_k$ 替换它，再用 $y_{k+1}$ 表示所得近似，得到
+\begin{equation}\label{m:7.121.eq}
+ y_{k+1}=y_k-\frac{F(x,y_k)}{F_y(x,y_k)}\equiv\Phi(x,y_k).
+\end{equation}
+这就是 Newton 法。它最初用于计算方程 $f(x)=0$ 的根。
+
+对于 \eqref{m:7.113.eq}，有四个问题：怎样构造合适的迭代函数 $\Phi$？迭代是否收敛至 $y$？若收敛，速度如何？怎样选初值 $y_0$？同一个 $f$ 的不同隐式表示，有时能给出收敛速度不同的迭代。
+
+先给出收敛速度的定义。若在 $y$ 的邻域内，生成的误差满足
+\begin{equation}\label{m:7.122.eq}
+ |y_{k+1}-y|\le C|y_k-y|^p ,
+\end{equation}
+其中 $p\ge1$，且 $p=1$ 时取 $C<1$，则称迭代至少有 $p$ 阶局部收敛速度。要用此估计保证收敛，可以要求它对邻域内每一次迭代统一成立。对 $p>1$ 再缩小邻域，使 $C|y_k-y|^{p-1}<1$。此时从该邻域出发，误差逐步减小且趋于零。
+
+设 $\Phi(x,y)=y$，$\Phi$ 可作相应阶数的 Taylor 展开，并且
+\begin{equation}\label{m:7.123.eq}
+ \Phi^{(r)}(x,y)=\frac{\partial^r\Phi}{\partial y^r}(x,y)=0\quad(1\le r<p),\qquad \Phi^{(p)}(x,y)\ne0 .
+\end{equation}
+则
+\begin{equation}\label{m:7.124.eq}
+ y_{k+1}=\Phi(x,y)+\frac{\Phi^{(p)}(x,y)}{p!}(y_k-y)^p+O(|y_k-y|^{p+1}),
+\end{equation}
+对收敛而尚未恰好达到 $y$ 的数列有
+\begin{equation}\label{m:7.125.eq}
+ \lim_{k\to\infty}\frac{y_{k+1}-y}{(y_k-y)^p}=\frac{\Phi^{(p)}(x,y)}{p!}.
+\end{equation}
+当 $p\ge2$ 时，由局部误差界可得收敛；$p=1$ 的线性收敛要求
+\begin{equation}\label{m:7.126.eq}
+ |\Phi^{(1)}(x,y)|<1 .
+\end{equation}
+参见 §2.8。对 Newton 迭代，若 $F(x,y)=0$ 且 $F_y(x,y)\ne0$，直接求导可得
+\begin{equation}\label{m:7.127.eq}
+ \Phi(x,y)=y,\qquad \Phi_y(x,y)=0,\qquad \Phi_{yy}(x,y)=\frac{F_{yy}(x,y)}{F_y(x,y)}.
+\end{equation}
+所以在通常的光滑性条件下，从足够近的初值出发，Newton 法至少二次收敛。若 $F_{yy}(x,y)=0$，收敛阶还可能提高。初值究竟可取自多大的范围，须结合具体迭代考察。
+
+作为应用，计算正数 $x$ 的 $m$ 次方根。取
+\begin{equation}\label{m:7.128.eq}
+ F(x,y)=y^m-x=0,\qquad x>0 ,
+\end{equation}
+其中 $m\ne0$ 且有关幂及导数有定义，便得到
+\begin{equation}\label{m:7.129.eq}
+ y_{k+1}=\frac{m-1}{m}y_k+\frac{x}{m y_k^{m-1}} .
+\end{equation}
+先取 $m=-1$ 计算倒数，迭代简化为
+\begin{equation}\label{m:7.130.eq}
+ y_{k+1}=y_k(2-xy_k).
+\end{equation}
+可用 §2.7 的几何法分析这个差分方程，参见图~\ref{fig:mickens-7.2}。
+
+\input{figures/07-reciprocal.tex}
+
+映射的不动点是 $0$ 和 $1/x$。前者不稳定，后者局部渐近稳定。吸引到 $1/x$ 的初值恰好满足
+\begin{equation}\label{m:7.131.eq}
+ 0<y_0<2/x ,
+\end{equation}
+即
+\begin{equation}\label{m:7.132.eq}
+ \lim_{k\to\infty}y_k=1/x\qquad(0<y_0<2/x).
+\end{equation}
+若还排除 $y_0=1/x$，则第一步后的迭代值严格递增：
+\begin{equation}\label{m:7.133.eq}
+ y_1<y_2<y_3<\cdots<1/x .
+\end{equation}
+$y_0=1/x$ 时整列恒定。若 $y_0=0$ 或 $2/x$，则轨道从第一步起恒为零；若 $y_0<0$ 或 $y_0>2/x$，则趋于负无穷。原印漏列了两个端点及不动初值这三种情形。
+
+也可由精确解得到这些结论。因为
+\begin{equation}\label{m:7.134.eq}
+ \frac1x-y_{k+1}=\frac1x-2y_k+xy_k^2=x(1/x-y_k)^2 ,
+\end{equation}
+令
+\begin{equation}\label{m:7.135.eq}
+ z_k=1/x-y_k ,
+\end{equation}
+得到
+\begin{equation}\label{m:7.136.eq}
+ z_{k+1}=xz_k^2 .
+\end{equation}
+用 §6.5 的方法解得
+\begin{equation}\label{m:7.137.eq}
+ z_k=\frac1x-y_k=\frac1x(1-xy_0)^{2^k}.
+\end{equation}
+因此 $y_k$ 收敛至 $1/x$ 当且仅当
+\begin{equation}\label{m:7.138.eq}
+ |1-xy_0|<1,
+\end{equation}
+亦即
+\begin{equation}\label{m:7.139.eq}
+ 0<xy_0<2.
+\end{equation}
+这正是几何分析得到的条件。
+
+可以利用二进制归一化选择初值。把 $x$ 写成
+\begin{equation}\label{m:7.140.eq}
+ x=2^j x_1,\qquad j\in\mathbb Z ,
+\end{equation}
+其中
+\begin{equation}\label{m:7.141.eq}
+ \tfrac12\le x_1<1.
+\end{equation}
+选
+\begin{equation}\label{m:7.142.eq}
+ y_0=2^{-j},
+\end{equation}
+则
+\begin{equation}\label{m:7.143.eq}
+ xy_0=(2^j x_1)2^{-j}=x_1,
+\end{equation}
+所以
+\begin{equation}\label{m:7.144.eq}
+ \tfrac12\le xy_0<1 .
+\end{equation}
+迭代必然收敛，而且由 \eqref{m:7.137.eq} 及 $1/x\le2y_0$ 得到
+\begin{equation}\label{m:7.145.eq}
+ 0\le \frac1x-y_k\le2y_0\left(\tfrac12\right)^{2^k}.
+\end{equation}
+这说明有效精度提高得很快。
+
+接着求正数 $x$ 的平方根。令 $m=2$，得到
+\begin{equation}\label{m:7.146.eq}
+ y_{k+1}=\tfrac12(y_k+x/y_k).
+\end{equation}
+图~\ref{fig:mickens-7.3} 示意这个映射。只要 $y_k\ne0$，$y_{k+1}$ 与 $y_k$ 同号。不动点为 $\sqrt{x}$ 与 $-\sqrt{x}$，二者都局部渐近稳定。
+
+\input{figures/07-square-root.tex}
+
+对 $y_0>0$，算术平均与几何平均的不等式给出 $y_1\ge\sqrt{x}$。在 $y_k\ge\sqrt{x}$ 时，有 $\sqrt{x}\le y_{k+1}\le y_k$，故序列从第一步起单调收敛至正不动点：
+\begin{equation}\label{m:7.147.eq}
+ \lim_{k\to\infty}y_k=+\sqrt{x},\qquad y_0>0.
+\end{equation}
+映射为奇函数，因此
+\begin{equation}\label{m:7.148.eq}
+ \lim_{k\to\infty}y_k=-\sqrt{x},\qquad y_0<0.
+\end{equation}
+初值 $0$ 使迭代式无定义。
+
+\paragraph{参考资料}
+关于中值定理，可参阅 A. E. Taylor 和 W. R. Mann 的 \textit{Advanced Calculus}（第 3 版，Wiley，New York，1982）。关于计算数学，可参阅 B. P. Demidovich 和 I. A. Maron 的 \textit{Computational Mathematics}（Mir，Moscow，1981），其第 3、4、13 章讨论 Newton 法及非线性方程组。求根所用的 Newton 法与其他迭代方法的理论见 J. Stoer 和 R. Bulirsch 的 \textit{Introduction to Numerical Analysis}（Springer-Verlag，New York，1980）。
+
+\FloatBarrier
+% ===== END chapters/07-newton.tex =====
+
+% ===== BEGIN chapters/07-perturbation.tex =====
+% 原书第 234–239 页，上传 PDF 第 258–263 页。
+\section{摄动方法}
+
+非线性差分方程的解通常不能用有限个初等函数表示。不过正如 §2.8 所示，往往可以求得近似解。本节推导两种摄动方法，研究
+\begin{equation}\label{m:7.149.eq}
+ \frac{y_{k+1}-2y_k+y_{k-1}}{4\sin^2(h/2)}+y_k=\varepsilon f(y_k),
+\end{equation}
+其中 $h$ 为固定常数，$f$ 是非线性函数，$\varepsilon$ 是小正参数，
+\begin{equation}\label{m:7.150.eq}
+ 0<\varepsilon\ll1 .
+\end{equation}
+下文取 $0<h<\pi$；若某个高次谐波与基频在整数格点上重合，须把它也纳入共振处理。这个方程是连续非线性振子的离散对应：
+\begin{equation}\label{m:7.151.eq}
+ \frac{\mathrm d^2 y}{\mathrm dt^2}+y=\varepsilon f(y).
+\end{equation}
+这类振子在科学和工程中很常见。基本思想是利用 $\varepsilon$ 的小量性质，按其幂次展开解。
+
+\subsection{按 \texorpdfstring{$\varepsilon$}{ε} 展开}
+
+第一种做法先设
+\begin{equation}\label{m:7.152.eq}
+ y_k=y_k^{(0)}+\varepsilon y_k^{(1)}+\varepsilon^2 y_k^{(2)}+\cdots .
+\end{equation}
+将其代入 \eqref{m:7.149.eq}，按 $\varepsilon$ 的幂次比较，得到
+\begin{equation}\label{m:7.153.eq}
+ \Gamma y_k^{(i)}=F_k^{(i)},\qquad i=0,1,2,\ldots ,
+\end{equation}
+其中
+\begin{equation}\label{m:7.154.eq}
+ \Gamma y_k=\frac{y_{k+1}-2y_k+y_{k-1}}{4\sin^2(h/2)}+y_k ,
+\end{equation}
+而
+\begin{equation}\label{m:7.155.eq}
+ \begin{aligned} F_k^{(0)}&=0,\qquad F_k^{(1)}=f(y_k^{(0)}),\\ F_k^{(i)}&=F_k^{(i)}[y_k^{(0)},\ldots,y_k^{(i-1)}]\quad(i\ge2).\end{aligned}
+\end{equation}
+右端各函数由原来的 $f$ 决定。这些是线性非齐次差分方程，可以从零阶开始逐阶求解。
+
+直接展开会遇到一般性的困难。各高阶修正应当小于前一阶项，但
+\begin{equation}\label{m:7.156.eq}
+ \Gamma y_k^{(0)}=0
+\end{equation}
+允许取
+\begin{equation}\label{m:7.157.eq}
+ y_k^{(0)}=A\cos(hk).
+\end{equation}
+于是将 $f(A\cos\theta)$ 按 $\theta$ 展成 Fourier 级数，可写成
+\begin{equation}\label{m:7.158.eq}
+ \Gamma y_k^{(1)}=f_1(A)\cos(hk)+\text{其他频率的项}.
+\end{equation}
+此处 $f_1(A)$ 暂记基频项的系数。非齐次项中的 $\cos(hk)$ 又是齐次解，故会在线性方程的解中产生
+\begin{equation}\label{m:7.159.eq}
+ y_k^{(1)}=(\text{常数})\,k\sin(hk)+\cdots .
+\end{equation}
+零阶项有界，这个增长项却会使一阶修正随 $k$ 增大而失去小量性质。这种项称为久期项。若记
+\begin{equation}\label{m:7.160.eq}
+ \|y\|_\infty=\sup_{k\ge0}|y_k|,
+\end{equation}
+则原书用
+\begin{equation}\label{m:7.161.eq}
+ \frac{\|y^{(i)}\|_\infty}{\|y^{(i-1)}\|_\infty}<\infty
+\end{equation}
+说明相邻两阶项应在时间变量上一致受控，这里假定分母非零。久期项破坏这种有界性，并可能传到后续各阶。消除久期项可得到有界的形式近似；由此推断实际解在无限时间上的一致误差界，还需要另外的估计。
+
+以下演示怎样消除一阶久期项。更高阶可以类似计算，但代数会更繁复。取
+\begin{equation}\label{m:7.162.eq}
+ y_k=y_k^{(0)}+\varepsilon y_k^{(1)}+O(\varepsilon^2).
+\end{equation}
+针对二阶方程选两个条件：$y$ 是 $k$ 的偶函数，且 $y_0=A\ne0$。于是
+\begin{equation}\label{m:7.163.eq}
+ y_k^{(i)}=y_{-k}^{(i)}\quad(i\ge0),
+\end{equation}
+且
+\begin{equation}\label{m:7.164.eq}
+ y_0^{(0)}=A,\qquad y_0^{(i)}=0\quad(i\ge1).
+\end{equation}
+
+将线性振荡的频率参数改写为
+\begin{equation}\label{m:7.165.eq}
+ \bar h=\omega(\varepsilon)h=[1+\varepsilon\omega_1+O(\varepsilon^2)]h ,
+\end{equation}
+其中 $\omega_1$ 待定。将 $h$ 用 $\bar h$ 表示后，展开得
+\begin{equation}\label{m:7.166.eq}
+ \sin^2(h/2)=\sin^2(\bar h/2)\left[1-\varepsilon\frac{\omega_1\bar h\sin\bar h}{2\sin^2(\bar h/2)}+O(\varepsilon^2)\right],
+\end{equation}
+以及
+\begin{equation}\label{m:7.167.eq}
+ f(y_k)=f(y_k^{(0)})+O(\varepsilon).
+\end{equation}
+代入并比较零阶和一阶项，得到
+\begin{equation}\label{m:7.168.eq}
+ \bar\Gamma y_k^{(0)}=0,
+\end{equation}
+\begin{equation}\label{m:7.169.eq}
+ \bar\Gamma y_k^{(1)}=f(y_k^{(0)})+\frac{\omega_1\bar h\sin\bar h}{2\sin^2(\bar h/2)}\,y_k^{(0)} ,
+\end{equation}
+其中 $\bar\Gamma$ 是在 $\Gamma$ 中以 $\bar h$ 代 $h$ 所得的算子。满足偶性与初值条件的零阶项是
+\begin{equation}\label{m:7.170.eq}
+ y_k^{(0)}=A\cos(\bar h k).
+\end{equation}
+把它代入一阶方程，用 Fourier 级数分离基频项，得
+\begin{equation}\label{m:7.171.eq}
+ \bar\Gamma y_k^{(1)}=f_2[A\cos(\bar h k)]+\left[f_1(A)+\frac{\omega_1\bar h\sin\bar h}{2\sin^2(\bar h/2)}\right]A\cos(\bar h k),
+\end{equation}
+其中自此处起改用每单位振幅的系数 $f_1$，即
+\begin{equation}\label{m:7.172.eq}
+ f[A\cos(\bar h k)]=A f_1(A)\cos(\bar h k)+f_2[A\cos(\bar h k)].
+\end{equation}
+在其余谐波均不共振的情形，消去一阶久期项的条件是
+\begin{equation}\label{m:7.173.eq}
+ \omega_1=-\frac{2\sin^2(\bar h/2)}{\bar h\sin\bar h}\,f_1(A).
+\end{equation}
+由此剩下
+\begin{equation}\label{m:7.174.eq}
+ \bar\Gamma y_k^{(1)}=f_2[A\cos(\bar h k)]
+\end{equation}
+以及 $y_0^{(1)}=0$ 和偶性条件。代入 \eqref{m:7.166.eq} 可写为
+\begin{equation}\label{m:7.175.eq}
+ \sin^2(\bar h/2)=\sin^2(h/2)[1-\varepsilon f_1(A)+O(\varepsilon^2)] ,
+\end{equation}
+从而
+\begin{equation}\label{m:7.176.eq}
+ \begin{aligned}\bar h&=2\arcsin\!\left[\sin(h/2)(1-\tfrac12\varepsilon f_1(A)+O(\varepsilon^2))\right]\\ &=h-\varepsilon f_1(A)\tan(h/2)+O(\varepsilon^2).\end{aligned}
+\end{equation}
+这样就构造了无一阶久期项的近似。不同的 $f$ 只改变频率修正和 $y_k^{(1)}$。
+
+例如考察
+\begin{equation}\label{m:7.177.eq}
+ \Gamma y_k+\varepsilon y_k^3=0 .
+\end{equation}
+由 $\cos^3\theta=(3\cos\theta+\cos3\theta)/4$，
+\begin{equation}\label{m:7.178.eq}
+ f(y_k^{(0)})=-\tfrac34 A^3\cos(\bar h k)-\tfrac14 A^3\cos(3\bar h k).
+\end{equation}
+因此
+\begin{subequations}\label{m:7.179.eq}
+\begin{align}
+ f_1(A)&=-\tfrac34 A^2,\label{m:7.179a.eq}\\
+ f_2[A\cos(\bar h k)]&=-\tfrac14 A^3\cos(3\bar h k).\label{m:7.179b.eq}
+\end{align}
+\end{subequations}
+原印第一式为 $-3A^3/4$，那是整个基频系数；按 \eqref{m:7.172.eq} 的约定需除以 $A$。于是
+\begin{equation}\label{m:7.180.eq}
+ \bar h=h+\tfrac34\varepsilon A^2\tan(h/2)+O(\varepsilon^2),
+\end{equation}
+而一阶方程是
+\begin{equation}\label{m:7.181.eq}
+ \bar\Gamma y_k^{(1)}=-\tfrac14 A^3\cos(3\bar h k).
+\end{equation}
+若 $\cos(3\bar h)\ne\cos\bar h$，满足条件的一阶项为
+\begin{equation}\label{m:7.182.eq}
+ y_k^{(1)}=\frac{A^3\sin^2(\bar h/2)}{2[\cos(3\bar h)-\cos\bar h]}\,[\cos(\bar h k)-\cos(3\bar h k)] .
+\end{equation}
+故形式展开至一阶为
+\begin{equation}\label{m:7.183.eq}
+ \begin{aligned} y_k={}&A\cos(\bar h k)\\ &+\varepsilon\,\frac{A^3\sin^2(\bar h/2)}{2[\cos(3\bar h)-\cos\bar h]}\,[\cos(\bar h k)-\cos(3\bar h k)]+O(\varepsilon^2).\end{aligned}
+\end{equation}
+式中 $\bar h$ 由 \eqref{m:7.180.eq} 给出，原印误作双曲余弦的一项订正为余弦。
+% ===== END chapters/07-perturbation.tex =====
+
+% ===== BEGIN chapters/07-slow-amplitude.tex =====
+% 原书第 239–242 页，上传 PDF 第 263–266 页。
+\subsection{缓变振幅与相位}
+
+上一方法通过修正频率构造振荡态的近似。若要描述振幅或相位在趋向振荡态时的过渡过程，可以引入慢时间。考虑
+\begin{equation}\label{m:7.184.eq}
+ \Gamma y_k=\varepsilon f(y_{k+1},y_k,y_{k-1}),\qquad 0<\varepsilon\ll1 ,
+\end{equation}
+其中 $\Gamma$ 由 \eqref{m:7.154.eq} 定义。
+
+引入快变量 $k$ 和慢变量 $s=\varepsilon k$，在实际序列上令
+\begin{equation}\label{m:7.185.eq}
+ y_k=y(k,s,\varepsilon)=y_0(k,s)+\varepsilon y_1(k,s)+O(\varepsilon^2).
+\end{equation}
+展开时把 $s$ 暂作独立的连续变量，假定相关导数存在且在考虑的慢时间区间内有界。移一步时，
+\begin{equation}\label{m:7.186.eq}
+ y_{k+1}=y_0(k+1,s+\varepsilon)+\varepsilon y_1(k+1,s+\varepsilon)+O(\varepsilon^2).
+\end{equation}
+分别展开得
+\begin{equation}\label{m:7.187.eq}
+ y_0(k+1,s+\varepsilon)=y_0(k+1,s)+\varepsilon\partial_s y_0(k+1,s)+O(\varepsilon^2),
+\end{equation}
+\begin{equation}\label{m:7.188.eq}
+ y_1(k+1,s+\varepsilon)=y_1(k+1,s)+O(\varepsilon).
+\end{equation}
+于是
+\begin{subequations}\label{m:7.189.eq}
+\begin{align}
+ y_{k+1}&=y_0(k+1,s)+\varepsilon[y_1(k+1,s)+\partial_s y_0(k+1,s)]+O(\varepsilon^2),\label{m:7.189a.eq}\\
+ y_{k-1}&=y_0(k-1,s)+\varepsilon[y_1(k-1,s)-\partial_s y_0(k-1,s)]+O(\varepsilon^2).\label{m:7.189b.eq}
+\end{align}
+\end{subequations}
+比较 \eqref{m:7.184.eq} 的零阶和一阶项。算子 $\Gamma$ 在以下式子中只作用于快变量。得到
+\begin{equation}\label{m:7.190.eq}
+ \Gamma y_0(k,s)=0,
+\end{equation}
+\begin{equation}\label{m:7.191.eq}
+ \begin{aligned}\Gamma y_1(k,s)={}&\frac{\partial_s y_0(k-1,s)-\partial_s y_0(k+1,s)}{4\sin^2(h/2)}\\ &+f\bigl(y_0(k+1,s),y_0(k,s),y_0(k-1,s)\bigr).\end{aligned}
+\end{equation}
+第一个方程的通解是
+\begin{equation}\label{m:7.192.eq}
+ y_0(k,s)=A(s)\cos(hk)+B(s)\sin(hk).
+\end{equation}
+两个振幅函数由消除一阶久期项的条件确定。令 $\lambda=2\sin h/[4\sin^2(h/2)]=\cot(h/2)$。代入 \eqref{m:7.191.eq} 得
+\begin{equation}\label{m:7.193.eq}
+ \begin{aligned}\Gamma y_1(k,s)={}&[\lambda A'(s)+M_1]\sin(hk)\\ &+[-\lambda B'(s)+N_1]\cos(hk)+\text{非基频项},\end{aligned}
+\end{equation}
+其中 $M_1,N_1$ 来自 Fourier 展开
+\begin{equation}\label{m:7.194.eq}
+ \begin{aligned} f[y_0(k+1,s),y_0(k,s),y_0(k-1,s)]&=N_0+\sum_{\ell\ge1}[M_\ell\sin(\ell hk)+N_\ell\cos(\ell hk)].\end{aligned}
+\end{equation}
+一般情况下还应保留原印略去的常数项 $N_0$。假定其他频率不产生格点共振，消去基频系数即有
+\begin{subequations}\label{m:7.195.eq}
+\begin{align}
+ \lambda A'(s)+M_1(A,B,h)&=0,\label{m:7.195a.eq}\\
+ \lambda B'(s)-N_1(A,B,h)&=0.\label{m:7.195b.eq}
+\end{align}
+\end{subequations}
+解这两个一阶常微分方程，再代回 \eqref{m:7.192.eq}，即可得到缓变主项。它保留了快振荡，同时描述 $s=\varepsilon k$ 尺度上的变化。
+
+第一个例子是线性阻尼方程
+\begin{equation}\label{m:7.196.eq}
+ \Gamma y_k=-2\varepsilon\frac{y_{k+1}-y_{k-1}}{2h}.
+\end{equation}
+由移位公式，$M_1=2A\sin h/h$，$N_1=-2B\sin h/h$。因此
+\begin{equation}\label{m:7.197.eq}
+ A'=-\lambda_1 A,\qquad B'=-\lambda_1 B ,
+\end{equation}
+其中
+\begin{equation}\label{m:7.198.eq}
+ \lambda_1=\frac{2\sin h}{\lambda h}.
+\end{equation}
+解得
+\begin{equation}\label{m:7.199.eq}
+ A(s)=A_0e^{-\lambda_1 s},\qquad B(s)=B_0e^{-\lambda_1 s}.
+\end{equation}
+于是
+\begin{equation}\label{m:7.200.eq}
+ y_k=e^{-\lambda_1\varepsilon k}[A_0\cos(hk)+B_0\sin(hk)]+O(\varepsilon).
+\end{equation}
+令 $h\to0$ 并固定 $t=hk$，中心差分趋于导数，得到连续方程
+\begin{equation}\label{m:7.201.eq}
+ \frac{\mathrm d^2y}{\mathrm dt^2}+y=-2\varepsilon\frac{\mathrm dy}{\mathrm dt}.
+\end{equation}
+因为 $\lambda_1/h=4\sin^2(h/2)/h^2\to1$，上式近似的衰减因子也趋于 $e^{-\varepsilon t}$，与连续方程的一阶小阻尼近似一致。
+
+第二个例子取
+\begin{equation}\label{m:7.202.eq}
+ f(y_{k+1},y_k,y_{k-1})=(1-y_k^2)\frac{y_{k+1}-y_{k-1}}{2h},
+\end{equation}
+得到离散 van der Pol 振子
+\begin{equation}\label{m:7.203.eq}
+ \frac{y_{k+1}-2y_k+y_{k-1}}{4\sin^2(h/2)}+y_k=\varepsilon(1-y_k^2)\frac{y_{k+1}-y_{k-1}}{2h}.
+\end{equation}
+代入 \eqref{m:7.192.eq}，用 $\cos^2\theta\sin\theta=(\sin\theta+\sin3\theta)/4$ 分离基频，得到
+\begin{subequations}\label{m:7.204.eq}
+\begin{align}
+ A'&=-\tfrac12\lambda_2 A(A^2+B^2-4),\label{m:7.204a.eq}\\
+ B'&=-\tfrac12\lambda_2 B(A^2+B^2-4),\label{m:7.204b.eq}
+\end{align}
+\end{subequations}
+其中
+\begin{equation}\label{m:7.205.eq}
+ \lambda_2=\frac{\sin h}{2\lambda h}>0.
+\end{equation}
+令
+\begin{equation}\label{m:7.206.eq}
+ z=A^2+B^2 .
+\end{equation}
+将两式分别乘 $2A,2B$ 后相加，得到
+\begin{equation}\label{m:7.207.eq}
+ z'=-\lambda_2 z(z-4).
+\end{equation}
+对 $z(0)=z_0>0$，其解为
+\begin{equation}\label{m:7.208.eq}
+ z(s)=\frac{4z_0}{z_0-(z_0-4)e^{-4\lambda_2 s}} .
+\end{equation}
+若 $z_0=0$，则 $z(s)\equiv0$。
+
+把零阶项写成振幅与相位的形式：
+\begin{equation}\label{m:7.209.eq}
+ y_0(k,s)=A(s)\cos(hk)+B(s)\sin(hk)=a(s)\cos[hk+\phi(s)] ,
+\end{equation}
+其中
+\begin{equation}\label{m:7.210.eq}
+ a^2=A^2+B^2=z,\qquad A=a\cos\phi,\qquad B=-a\sin\phi.
+\end{equation}
+故在 $A\ne0$ 时 $\tan\phi=-B/A$。由 \eqref{m:7.204.eq}，
+\begin{equation}\label{m:7.211.eq}
+ A'B-AB'=0.
+\end{equation}
+只要 $B\ne0$，这给出
+\begin{equation}\label{m:7.212.eq}
+ A(s)=cB(s)
+\end{equation}
+和
+\begin{equation}\label{m:7.213.eq}
+ \tan\phi=-1/c
+\end{equation}
+（$c\ne0$）。若某个分量为零，它始终为零，仍有固定相位。取 $a_0=a(0)>0$、$\phi_0=\phi(0)$，从而有近似
+\begin{equation}\label{m:7.214.eq}
+ y_k=\frac{2a_0\cos(hk+\phi_0)}{\sqrt{a_0^2-(a_0^2-4)e^{-4\lambda_2 s}}}+O(\varepsilon),\qquad s=\varepsilon k .
+\end{equation}
+缓变方程的所有非零初始振幅都趋于 $2$。因此它给出的长期振荡主项是
+\begin{equation}\label{m:7.215.eq}
+ y_0(k,s)=2\cos(hk+\phi_0)+o(1)\qquad(s\to\infty),
+\end{equation}
+此处趋于 $2$ 的是振幅，随 $k$ 振荡的序列一般没有极限。零初始振幅对应零解；慢方程的长期结论本身不提供原差分方程在所有时间上的误差界。
+
+这种方法称为缓变振幅与相位法，在常微分和偏微分方程的近似分析中也常用。
+
+\paragraph{参考资料}
+本节依据 Mickens 发表于 \textit{Journal of the Franklin Institute} 的两篇论文，分别见第 321 卷（1986）39--47 页和第 324 卷（1987）263--271 页，主题分别为含小参数的非线性二阶差分方程的摄动理论与多重离散时间方法。微分方程的近似方法见 Mickens 的 \textit{Nonlinear Oscillations}（Cambridge，1981）及 Nayfeh 的 \textit{Perturbation Methods}（Wiley-Interscience，1973）。
+% ===== END chapters/07-slow-amplitude.tex =====
