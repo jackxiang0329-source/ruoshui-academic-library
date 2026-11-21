@@ -29,3 +29,28 @@
 - Elaydi：索引 17 条标为“暂译”的姓名应按权威中文引用与原著页码复核；参考书目剩余未逐一检查权威题录。
 - Mickens：图表需要逐幅与原著核对；参考书目全文需终审。
 - 两书：累积 ElegantBook PDF 首次实际编译后，处理真正 TeX 错误、警告和未定义引用，再逐页视觉验收、校勘数学内容、重新发布。
+
+## 第33批：独立环境实编通过（2026-11-21）
+
+本轮使用仓库原版 `elegantbook.cls`，修正了标准 TeX Live 中不存在的 `TeXGyreTermesX-*.otf` 字体文件名，改为 TeX Gyre Termes 正式 OTF 文件名；补齐 TeX Live XeLaTeX、中文字体、`biblatex`、`bbding`、`latexmk`。并修正之前的双语文献检查器对 `\\item` 的转义错误。
+
+经严格执行 `python3 scripts/verify_difference_books.py` 与 `python3 scripts/test_difference_math_batch32.py -v`：
+
+- Elaydi 可追踪 109 个 TeX 输入；Mickens 可追踪 112 个。
+- Elaydi 702 条中英对照主题索引；Mickens 54 条图目录、9 条表目录。
+- 两书 205 条书末参考文献均有中文检索译名配对。
+- 9 组数学公式回归检查通过。
+
+独立 XeLaTeX（latexmk 多遍）**实际成功**输出：
+
+| 书 | 页面 | 页面大小 | 文件字节数 | SHA-256 |
+| --- | ---: | --- | ---: | --- |
+| Elaydi 第三版 | 270 | A4（595.28 × 841.89 pt） | 2049104 | `543aa9c7c6b136a8e8846a903b54da75c0e9cf5c9e95f73fea27dc5b30b1ee18` |
+| Mickens 第三版 | 325 | A4（595.28 × 841.89 pt） | 1797586 | `de2a121e4a765e4a6f85cde3eafb5fb20b384f8c6cd429ef06ae1260dfef8024` |
+
+- 两书均由 xdvipdfmx 产生 PDF 1.7，正文中文与西文字体已嵌入。
+- 最终 `main.log` 未出现未定义的交叉引用；Elaydi 仍有 3 处 `Overfull`、Mickens 5 处，需继续逐页视觉验收。
+- PDF 已在独立沙箱实际构建并验证。但当时 GitHub Actions Runner 仍在作业步骤开始前失败，**该独立沙箱的 PDF 原始二进制尚未进入 GitHub 仓库**；绝不能把仅有源码或哈希清单冒充为已推送 PDF。
+- 此后专用工作流新增 `publish-to-repository` 作业：只有当两书编译都成功时，才把真正生成的二进制 PDF 和 SHA-256 自动提交至 `books/*/builds/full-elegantbook.pdf`。GitHub Actions Runner 恢复后可通过 `workflow_dispatch` 手动启动。该机制不能代替当前的直接交付。
+
+此次编译是出版前的技术构建验证，不代表每张图表与每道习题的数学内容已完成终审。

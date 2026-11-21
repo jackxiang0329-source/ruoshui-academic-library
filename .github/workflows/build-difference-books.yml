@@ -83,3 +83,52 @@ jobs:
           else
             gh release create "$tag" "$book.pdf" "$book.pdf.sha256" --title "$book (latest)" --notes "Latest successful ElegantBook XeLaTeX build"
           fi
+
+  publish-to-repository:
+    name: Commit both verified PDFs to math translation repository
+    needs: compile
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: elegantbook-elaydi-difference-equations-zh
+          path: ${{ runner.temp }}/elaydi-difference-equations-zh
+      - uses: actions/download-artifact@v4
+        with:
+          name: elegantbook-mickens-difference-equations-zh
+          path: ${{ runner.temp }}/mickens-difference-equations-zh
+      - name: Check both compiled books and stage PDF artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          for book in elaydi-difference-equations-zh mickens-difference-equations-zh; do
+            src="$(find "${RUNNER_TEMP}/$book" -type f -name main.pdf -print -quit)"
+            test -s "$src"
+            pages="$(pdfinfo "$src" | awk '/^Pages:/ {print $2}')"
+            test "$pages" -ge 100
+            pdfinfo "$src" | grep -Eq '^Page size:[[:space:]]+595[.]2[0-9]* x 841[.]8[0-9]* pts'
+            dest="books/$book/builds/full-elegantbook.pdf"
+            install -m 644 "$src" "$dest"
+            (cd "books/$book/builds" && sha256sum full-elegantbook.pdf > full-elegantbook.pdf.sha256)
+            sha256sum "$dest"
+            echo "$book: $pages A4 pages"
+          done
+          git add -f --             books/elaydi-difference-equations-zh/builds/full-elegantbook.pdf             books/elaydi-difference-equations-zh/builds/full-elegantbook.pdf.sha256             books/mickens-difference-equations-zh/builds/full-elegantbook.pdf             books/mickens-difference-equations-zh/builds/full-elegantbook.pdf.sha256
+          if git diff --cached --quiet; then
+            echo "Both complete PDFs already match the latest tracked artifacts."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish verified full ElegantBook difference-equation PDFs [skip ci]'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
