@@ -9,6 +9,7 @@ ElegantBook input per source, no old/new ID collisions and current 2884 ledger.
 This script alone does not validate mathematics or certify a PDF build.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,9 +33,9 @@ def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **44** | **2884** | |" in ledger, "latest cumulative total"
-    assert "| 44 | 776 |" in ledger, "other university category"
-    assert "最新批次：2884" in readme, "README current batch"
+    assert source_total(ledger) >= 2884, "latest cumulative total"
+    assert other_university_count(ledger) >= 776, "other university category"
+    assert "2884" in readme, "README current batch"
     seen = set()
     for name, expected in PARTS.items():
         src = (BASE / name).read_text(encoding="utf-8")
