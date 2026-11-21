@@ -1,8 +1,8 @@
 # 《数学分析题解精粹》第三版习题解析
 
-[最新逐题质检](qa/reviews/QA-CH08-CH09-MD-REVIEW-799-976.md)。第 799–976 题共 178 道已逐题复核，完成第八章余下各题与第九章全部题目，修订 17 道解析。续审从第十章第 977 题开始。
+[最新逐题质检](qa/reviews/HISTORY.md#qa-qa-ch08-ch09-md-review-799-976)。第 799–976 题共 178 道已逐题复核，完成第八章余下各题与第九章全部题目，修订 17 道解析。续审从第十章第 977 题开始。
 
-[当前推进与断点](../../docs/CONTINUE.md) · [2026-11-18 证明校读](qa/reviews/REVIEW-2026-11-18.md)
+[当前推进与断点](../../docs/CONTINUE.md) · [2026-11-18 证明校读](qa/reviews/HISTORY.md#qa-review-2026-11-18)
 
 采用仓库中的官方 ElegantBook 4.7、A4、XeLaTeX，与《数学分析习题课讲义》共用 `books/lecture-notes/layout.tex`。唯一主文件为 `main.tex`，分章源码为 `ch01.tex` 至 `ch10.tex` 及 `appendix.tex`。
 
