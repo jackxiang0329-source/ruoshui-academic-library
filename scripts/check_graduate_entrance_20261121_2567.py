@@ -40,7 +40,7 @@ def braces_ok(text: str) -> bool:
 
 def main() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **24** | **2769** | |" in ledger, "current ledger mismatch"
+    assert "| **合计** | | **21** | **2790** | |" in ledger, "current ledger mismatch"
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     new_ids: set[str] = set()
     total = 0
