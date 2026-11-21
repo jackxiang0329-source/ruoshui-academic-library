@@ -12,6 +12,7 @@ EXPECTED = {
     "fecit-ch09-point01-10-13-point02-1-9.tex": ("fecit:", 13),
     "fecit-ch09-point02-10-15.tex": ("fecit:", 6),
     "fecit-ch09-point02-16-22.tex": ("fecit:", 7),
+    "fecit-ch09-point02-23-25-point03-1-4.tex": ("fecit:", 7),
     "liu-yi-ch16-euclidean-10-19.tex": ("liu:16.2.1:", 10),
     "liu-yi-ch16-euclidean-20-22.tex": ("liu:16.2.1:", 3),
     "forum-whu-2015-algebra.tex": ("forum:whu:2015:algebra:", 8),
@@ -21,7 +22,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 def main():
     master = (ROOT / "main.tex").read_text(encoding="utf-8")
     progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **47** | **1904** | |" in progress
+    assert "| **合计** | | **54** | **1911** | |" in progress
     labels = set()
     total = 0
     for filename, (prefix, n) in EXPECTED.items():
@@ -38,13 +39,13 @@ def main():
         total += n
         needle = r"\input{graduate-entrance-problems/" + filename + "}"
         assert master.count(needle) == 1, (filename, "not included exactly once")
-    assert total == 47
+    assert total == 54
     for texfile in ROOT.glob("*.tex"):
         if texfile.name in EXPECTED:
             continue
         other = set(START.findall(texfile.read_text(encoding="utf-8")))
         assert not labels.intersection(other), (texfile.name, "conflicting labels")
-    print("OK: 47 scan-located problems, 47 solutions, 6 unique TeX files, 1904 total.")
+    print("OK: 54 scan-located problems, 54 solutions, 7 unique TeX files, 1911 total.")
 
 if __name__ == "__main__":
     main()
