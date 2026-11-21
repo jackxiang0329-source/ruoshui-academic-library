@@ -24,3 +24,16 @@
 | stability | 稳定性 | 第5—7章 |
 
 **标注原则：** 原著单个数学表达式若有经证明的原印问题，保留原始页码、编号、公式证据及更正，不能直接无说明替换。目录、译文、图表与质检台账分别核对。
+
+## 第二章新增术语
+
+| 英文 | 中文译法 | 范围 |
+|---|---|---|
+| first-order linear difference equation | 一阶线性差分方程 | §2.1 |
+| homogeneous / nonhomogeneous | 齐次 / 非齐次 | §2.1 |
+| bank account | 银行账户 | 例2.3 |
+| cell division | 细胞分裂 | 例2.4 |
+| Fibonacci sequence | Fibonacci数列 | 例2.5 |
+| amortization of a loan | 贷款分期偿还 | 例2.6 |
+| Newton's law of cooling | Newton冷却定律 | 例2.7 |
+| Tower of Hanoi | 汉诺塔 | 例2.8 |
