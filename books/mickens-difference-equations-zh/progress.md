@@ -151,3 +151,9 @@
 - Mickens 原著 57 条文献：原著引文序号、作者、英文篇名/书名、期刊出版信息按原稿保留，每条紧跟一行**中文检索译名**。该译名不是已出版中文译本的官方题名，也不替换引用元数据。
 - 两书均增加基于仓库内 ElegantBook 4.7 官方类文件的 `builds/batch31-bibliography-elegantbook.tex`，方便单独编译新增书目；**全书**仍从 `main.tex` 生成。
 - 第31批双语书目源码结构、每条英汉配对与独立校阅版入口写入 `scripts/verify_difference_books.py` 自动检查。当前 GitHub Actions 尚未提供编译通过证据，不能标记新 PDF 为已发布。
+
+
+### 第32批：57 条参考书目英文断行严校
+
+- 按原著印页 523–526（PDF 第 547–550 页）逐条复核，修复原书换行产生的 **12 处假断词**，如 `Dif- ference`、`In- troduction`、`Dif- ferences`、`Equa- tions`、`Ben- jamin`、`Wiley- Interscience` 等；仅恢复英文原词应有的连续拼写，出版社专名 `Wiley-Interscience` 保留真实连字符。
+- 57 条英文原始条目与 57 条中文检索译名数量均不变。此轮没有改写作者姓名、年代、卷页或未能从原版直接确认的可疑拼写。

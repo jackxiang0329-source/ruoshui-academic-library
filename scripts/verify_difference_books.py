@@ -62,7 +62,7 @@ def check() -> None:
     e = (E / "chapters" / "index-zh-english.tex").read_text(encoding="utf-8")
     n = sum(line.startswith(r"\noindent\hangindent=") for line in e.splitlines())
     require(n == 702, f"Elaydi index row count {n} != 702")
-    require(e.count(r"\textit{(") >= 684, "Elaydi source/Chinese term associations absent")
+    require(e.count(r"\textit{(") == 701, "Elaydi translated index entries must total 701 + one symbolic term")
     require(r"\begin{multicols}{2}" in e and r"\end{multicols}" in e,
             "Elaydi index columns missing")
     mmain = (M / "main.tex").read_text(encoding="utf-8")
@@ -98,6 +98,9 @@ def check() -> None:
         require(r"{elegantbook}" in preview and
                 (r"\\input{" + rel + "}") in preview,
                 f"{b.name}: bilingual ElegantBook preview entrypoint incomplete")
+    mrefs = (M / "chapters" / "bibliography-original.tex").read_text(encoding="utf-8")
+    require(not re.search(r"\b[A-Za-z]{2,}-\s+[A-Za-z]{2,}\b", mrefs),
+            "Mickens bibliography retains PDF line-break hyphenation artifacts")
     print("Bilingual source titles checked: Elaydi 148/148, Mickens 57/57")
     print("Source-map check passed; actual XeLaTeX and PDF QA still required")
 

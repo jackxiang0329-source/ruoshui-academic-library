@@ -152,3 +152,10 @@
 - 第31批双语书目源码结构、每条英汉配对与独立校阅版入口写入 `scripts/verify_difference_books.py` 自动检查。当前 GitHub Actions 尚未提供编译通过证据，不能标记新 PDF 为已发布。
 
 - 第31批附加索引术语核校：将 `positive innerwise` 统一为“内核行列式全正”，并调整 Casoratian `W(n)`、Weierstrass `M` 的数学排版。英文原词、页码及 702 条索引总数不变。
+
+
+### 第32批：原著主题索引 702 条全部补齐首轮中文标注
+
+- Elaydi 原著索引印页 531–539 的 **702 个英文词目**现均附有中文译名或数学符号解释，原英文词目及原著页码完整保留。
+- 本轮补译最后 **17 个专有姓名**（Costantino、Dannan、Dennis、Desharnais、Eynden、Gyori、Haddock、Hautus、Henrici、Henson、Hooker、Kreuser、Kuang、Kulenovic、Kuruklis、Meschkowski、Pituk 等，含合著者），出于学术谨慎明确标注“暂译”；这些中文音译不是已有标准译名的认证。
+- 校对脚本应检查索引 702 条及完整标注，后续仍需逐页确认与原著索引的印刷细节和全书 PDF 实际编译。

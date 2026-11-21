@@ -36,3 +36,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 第31批完成书末参考文献全条目中英检索译名（0）。可从 `builds/batch31-bibliography-elegantbook.tex` 使用 ElegantBook XeLaTeX 编译校阅版；正式全书仍使用 `main.tex`。已检查源码中的条目计数，但尚无第31批 PDF 成功构建证据。
+
+
+### 第32批更新：参考书目原版断词修订
+
+57 条书目恢复 12 处 PDF 原版换行造成的错误断词，不改英文原著题名和中文检索译名配对数。
