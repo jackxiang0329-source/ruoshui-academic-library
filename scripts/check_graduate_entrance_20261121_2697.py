@@ -18,7 +18,7 @@ def check():
     main = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **24** | **2769** | |" in progress, "ledger total"
+    assert "| **合计** | | **21** | **2790** | |" in progress, "ledger total"
     assert "| 博士家园各院校专卷（中科院专卷之外） |" in progress
     assert "**2697**" in readme or "**2697**" in progress
     all_new_ids = set()
