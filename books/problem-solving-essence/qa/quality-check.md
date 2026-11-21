@@ -148,27 +148,27 @@
 
 ## 最新批次：914–933
 
-[20题记录](reviews/HISTORY.md#qa-qa-ch09-914-933)及[来源表](evidence/scan-audit-ch09-914-933.csv)。两书本批共35题，34项精确复算和8项数值抽查通过；结构与来源页码检查通过。裴礼文7.2.12的幂归属仍有待确认，两读的数学解已给出。PDF未重编。
+[20题记录](reviews/HISTORY.md#qa-qa-ch09-914-933)及[来源表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch09-914-933.csv)。两书本批共35题，34项精确复算和8项数值抽查通过；结构与来源页码检查通过。裴礼文7.2.12的幂归属仍有待确认，两读的数学解已给出。PDF未重编。
 
 
 ## 最新批次：894–913
 
-[20题记录](reviews/HISTORY.md#qa-qa-ch09-894-913)及[来源表](evidence/scan-audit-ch09-894-913.csv)。明确一一换元与复合函数，区分两种累次积分。两书本批共40题、33项精确复算及19项数值抽查通过；题解结构与来源映射检查通过，PDF未重编。
+[20题记录](reviews/HISTORY.md#qa-qa-ch09-894-913)及[来源表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch09-894-913.csv)。明确一一换元与复合函数，区分两种累次积分。两书本批共40题、33项精确复算及19项数值抽查通过；题解结构与来源映射检查通过，PDF未重编。
 
 
 ## 最新批次：881–893
 
-[13题记录](reviews/HISTORY.md#qa-qa-ch08-881-893)及[来源表](evidence/scan-audit-ch08-881-893.csv)。第八章来源核对已齐备；两书本批28题、31项精确等式及14项数值抽查通过。题解结构与映射检查通过，PDF未重编。
+[13题记录](reviews/HISTORY.md#qa-qa-ch08-881-893)及[来源表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch08-881-893.csv)。第八章来源核对已齐备；两书本批28题、31项精确等式及14项数值抽查通过。题解结构与映射检查通过，PDF未重编。
 
 
 ## 最新批次：861–880
 
-[20题逐题记录](reviews/HISTORY.md#qa-qa-ch08-861-880)及[来源表](evidence/scan-audit-ch08-861-880.csv)。补全871的最大值与上确界区别，明确参数范围；与原书复核现有正确解析。两书本批共43道既有题、49项精确复算，结构检查通过，PDF未重编。
+[20题逐题记录](reviews/HISTORY.md#qa-qa-ch08-861-880)及[来源表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch08-861-880.csv)。补全871的最大值与上确界区别，明确参数范围；与原书复核现有正确解析。两书本批共43道既有题、49项精确复算，结构检查通过，PDF未重编。
 
 
 ## 最新批次：836–860
 
-25道既有题及全部小问逐题核对，[记录](reviews/HISTORY.md#qa-qa-ch08-836-860)及[来源表](evidence/scan-audit-ch08-836-860.csv)。已直接补正题面条件、保留已证实的正确解析；新增题量0。两书合计34项精确计算与结构检查通过；PDF未重编。
+25道既有题及全部小问逐题核对，[记录](reviews/HISTORY.md#qa-qa-ch08-836-860)及[来源表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch08-836-860.csv)。已直接补正题面条件、保留已证实的正确解析；新增题量0。两书合计34项精确计算与结构检查通过；PDF未重编。
 
 
 > 前批为[第 799–815 题来源与数学核查](reviews/HISTORY.md#qa-qa-ch08-799-815)，下一题 816；未重编 PDF。以下为历史构建及审校证据。
@@ -183,12 +183,12 @@
 
 | 检查 | 范围与结果 |
 | --- | --- |
-| 原页与覆盖 | 第 300–776 题共 477 道。第七章的 128 道核对要点见 [逐题扫描记录](evidence/scan-audit-ch07-649-776.csv)，第四至第六章的记录见 [进度](../PROGRESS.md)。静态检查验证 1080 个题目与解析环境逐一配对，并复核第 211–776 题的 566 个扫描定位。 |
+| 原页与覆盖 | 第 300–776 题共 477 道。第七章的 128 道核对要点见 [逐题扫描记录](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch07-649-776.csv)，第四至第六章的记录见 [进度](../PROGRESS.md)。静态检查验证 1080 个题目与解析环境逐一配对，并复核第 211–776 题的 566 个扫描定位。 |
 | 数学 | 第 687 题补证全实轴一致收敛迫使和函数恒为零。第 704 题核验二进缩放反证，第 725 题校正原题下标，第 776 题补齐黎曼可积条件下的自相关、换序与傅里叶系数唯一性。复跑 18 项、48 项和 73 项 SymPy 局部复算。 |
 | 图表 | 第 760、761 题对照扫描，核对周期、跳点及空实端点。重编后检查 PDF 第 187 页的三幅图。 |
 | 语言与公式 | 复核第七章各题的条件、端点和小问。涉及原印错误、旧稿误读和推导补证的条目见 [勘误](../ERRATA.md)。 |
 | PDF | ElegantBook 4.7 与讲义共享模板，XeLaTeX 和 BibTeX 生成 265 页。PDF 全卷查得全部 1080 个题头及解析，无孤立页尾解析标题。渲染复核第七章全部 30 页及卷首、章间接缝和末页等，共 43 页。最终 TeX 日志无缺字、超出版心或未解析引用。封面有 1 条 Underfull hbox。转换日志有两条字体映射表警告及封面 PDF 版本警告，已检查封面与正文渲染和字体嵌入。 |
-| 复编 | 另从空构建目录执行同一目标，265 页逐页抽取文本及 37 个书签一致。页序与 PDF 散列见 [本轮构建记录](evidence/build-audit-ch06-ch07.json)。 |
+| 复编 | 另从空构建目录执行同一目标，265 页逐页抽取文本及 37 个书签一致。页序与 PDF 散列见 [本轮构建记录](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/build-audit-ch06-ch07.json)。 |
 
 下一轮从第八章第 777 题开始。第八章至第十章与附录已有题解及前序扫描记录，仍待同一轮次的逐题复核。全书独立二校和全卷逐页视觉验收尚未完成。
 
@@ -207,7 +207,7 @@
 | Q5 PDF | 使用 ElegantBook 4.7 编译全书 264 页。检查第 420–508 题涉及的 PDF 物理页 107–129 及封面。构建记录列出了日志警告。 |
 | Q6 回归与复现 | 从两个空构建目录执行书籍 Makefile 目标，XeLaTeX 和 BibTeX 完成，两份 PDF 的逐页文本一致。第 300–419 题的局部检查也重新执行通过。 |
 
-逐题依据见 [扫描映射表](evidence/scan-audit-ch04-ch05-420-508.csv)，改动见 [勘误](../ERRATA.md)，页码和散列见 [构建记录](evidence/build-audit-ch04-ch05-420-508.json)。下一断点为第 509 题。全书独立第三方审校和全书逐页视觉验收仍待完成。
+逐题依据见 [扫描映射表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch04-ch05-420-508.csv)，改动见 [勘误](../ERRATA.md)，页码和散列见 [构建记录](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/build-audit-ch04-ch05-420-508.json)。下一断点为第 509 题。全书独立第三方审校和全书逐页视觉验收仍待完成。
 
 ## 历史复核记录
 
