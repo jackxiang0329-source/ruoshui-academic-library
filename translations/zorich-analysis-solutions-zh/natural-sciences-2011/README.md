@@ -15,12 +15,12 @@
 | D | **原创：相似律、扩散、连续介质** | **20** | [extensions-part-iv.tex](extensions-part-iv.tex) |
 | E | **原创：概率集中、信息与编码** | **18** | [extensions-part-v.tex](extensions-part-v.tex) |
 | F | **原创：热力学稳定性、接触几何** | **18** | [extensions-part-vi.tex](extensions-part-vi.tex) |
-| **本轮新增 G：守恒律与流体波动** | **原创深化** | **20** | [extensions-part-vii.tex](extensions-part-vii.tex) |
-| **本轮新增 H：高维概率与信息论** | **原创深化** | **20** | [extensions-part-viii.tex](extensions-part-viii.tex) |
-| **本轮新增 I：热力学与接触几何** | **原创深化** | **20** | [extensions-part-ix.tex](extensions-part-ix.tex) |
-| **原创 J：连续介质与偏微分方程** | **20 道新题解** | **20** | [extensions-part-x.tex](extensions-part-x.tex) |
-| **原创 K：谱分析、采样与信息论** | **20 道新题解** | **20** | [extensions-part-xi.tex](extensions-part-xi.tex) |
-| **原创 L：热机、统计与接触变换** | **20 道新题解** | **20** | [extensions-part-xii.tex](extensions-part-xii.tex) |
+| **上一轮 G：守恒律与流体波动** | **原创深化** | **20** | [extensions-part-vii.tex](extensions-part-vii.tex) |
+| **上一轮 H：高维概率与信息论** | **原创深化** | **20** | [extensions-part-viii.tex](extensions-part-viii.tex) |
+| **上一轮 I：热力学与接触几何** | **原创深化** | **20** | [extensions-part-ix.tex](extensions-part-ix.tex) |
+| **原创 J：连续介质与偏微分方程** | **编者原创** | **20** | [extensions-part-x.tex](extensions-part-x.tex) |
+| **原创 K：谱分析、采样与信息论** | **编者原创** | **20** | [extensions-part-xi.tex](extensions-part-xi.tex) |
+| **原创 L：热机、统计与接触变换** | **编者原创** | **20** | [extensions-part-xii.tex](extensions-part-xii.tex) |
 | **总数** | **原书 10 + 原创 218** | **228 道** | [main.tex](main.tex) |
 
 本轮新增 **60 道独立编拟且有详细 LaTeX 解答的原创专题题**，编号 J-01–J-20、K-01–K-20、L-01–L-20。前一轮 G/H/I 共 60 道仍保留。原书其余章节是讲解实例与学术论述，并无另外独立编号的课后题清单；**不能把原创 218 道说成卓里奇原著的题目**。
@@ -32,7 +32,8 @@
 - [quality-check.md](quality-check.md)：原书勘误、数学前提与审核边界。
 - [progress.md](progress.md)：实际录入数量及未完成审校项。
 - [qa/check_companion.py](qa/check_companion.py)：核对 228 道题的编号、解答段、TeX 基础定界和数值抽查。
-- [qa/book-exercise-ledger.csv](qa/book-exercise-ledger.csv)：从上传原著 PDF 第 29–31 页核对的 13 个正式题目位置（数学终验另计）。
+- [qa/book-exercise-ledger.csv](qa/book-exercise-ledger.csv)：原著 PDF 第 29–31 页的 13 个题目与分问来源位置。
+- [qa/extension-ledger.csv](qa/extension-ledger.csv)：A–L 共 218 道原创题的逐题来源、已录入状态及待独立数学终验标记。
 - [Makefile](Makefile)：make qa 和 make pdf，后者需本仓库共用 ElegantBook 类、CTeX、XeLaTeX、latexmk 等环境。
 - [自动源文件 QA 工作流](../../../.github/workflows/zorich-natural-sciences-qa.yml)：GitHub Actions 结构检查。
 
