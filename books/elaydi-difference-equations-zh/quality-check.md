@@ -435,3 +435,11 @@
 
 - 在独立 Python 环境用精确有理数和数值残差核查了 **9 组测试**：Elaydi 差分二项式公式 (2.1.1)；Mickens Bernoulli 多项式 §§2.3 的 (2.55)、(2.61)、特解 (2.64)，Gamma 乘积解 (2.72)，Logistic 二周期与乘子 (7.289)、(7.290) 及 \(\mu=3\) 的双迭代展开，Logistic 保正离散格式，以及 Michaelis–Menten 精确递推 (9.70)、(9.78)。
 - 本地标准库版 9 个单元测试运行均成功；脚本 `scripts/test_difference_math_batch32.py` 已添加到 ElegantBook 工作流及本地全书编译脚本的前置质检步骤。测试属于抽查与回归，不替代每道习题逐项的严谨证明和全书 PDF 编译视觉验收。
+
+
+### 第32批原著题录外部交叉核验（3 项，更正原印误差）
+
+- 原书文献 [15] 在印页 523 将 `Epidemiology` 错印为 `Eqidemiology`。Springer 原书出版页面（https://link.springer.com/book/10.1007/978-1-4757-3516-1）核定正式书名为 `Mathematical Models in Population Biology and Epidemiology`，故正文题录更正，年份 2001 不变。
+- 原书文献 [21] 把 Clark (1976) 文章标题误引为 `A delay recruitement ... whale population`；PubMed 记录 https://pubmed.ncbi.nlm.nih.gov/1022837/ 核定为 `A delayed-recruitment model of population dynamics, with an application to baleen whale populations`。据数据库恢复准确标题，卷页与引文作者沿用原著。
+- 原书文献 [40] 把 `On a converse of Sharkovsky’s theorem 423` 误印了后缀 `423`；出版商 DOI https://doi.org/10.1080/00029890.1996.12004757 的论文正式标题为 `On a Converse of Sharkovsky's Theorem`。去掉多余数字和标题大小写；这是纠正书目误印，非删去差分方程数学条件。
+- 参考文献仍为原始 148 条，双语中文检索译名仍为 148 条。更正是书目准确性校核，不宣称所有其他书目已完成权威数据库交叉核验。
