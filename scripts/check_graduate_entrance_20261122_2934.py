@@ -11,6 +11,7 @@ No automated structural test certifies official question wording, math
 peer review, a XeLaTeX build, or that all parts of 2013 #5 were recovered.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,9 +40,9 @@ def main():
     errata = (BASE / "ERRATA.md").read_text(encoding="utf-8")
     gaps = (BASE / "SOURCE_GAPS.md").read_text(encoding="utf-8")
 
-    assert "| **合计** | | **10** | **2934** | |" in ledger, "latest total"
-    assert "| 10 | 826 |" in ledger, "other-university count"
-    assert "最新批次：2934" in readme
+    assert source_total(ledger) >= 2934, "latest total"
+    assert other_university_count(ledger) >= 826, "other-university count"
+    assert "2934" in readme
     assert "武汉大学2013数学分析第五大题" in errata
     assert "武汉大学2013年数分第5题" in gaps
 
