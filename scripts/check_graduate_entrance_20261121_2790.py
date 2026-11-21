@@ -21,8 +21,8 @@ def check():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **21** | **2790** | |" in progress
-    assert "| 21 | 682 |" in progress
+    assert "| **合计** | | **29** | **2798** | |" in progress
+    assert "| 29 | 690 |" in progress
     assert "2790" in readme
     ids = set()
     for name, (school,year,start,end) in PARTS.items():
