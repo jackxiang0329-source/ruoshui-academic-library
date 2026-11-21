@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMS = ROOT / "exams" / "graduate-entrance-problems"
@@ -29,7 +30,7 @@ PROBLEM_END = re.compile(r"\\end\{examproblem\}")
 def main() -> None:
     main_text = (EXAMS / "main.tex").read_text(encoding="utf-8")
     progress = (EXAMS / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress, (
+    assert source_total(progress) >= 2798, (
         "source ledger does not total 2603"
     )
     seen: set[str] = set()

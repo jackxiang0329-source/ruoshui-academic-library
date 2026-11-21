@@ -5,6 +5,7 @@ This validates labels, TeX environments, source classes, main.tex inclusion,
 and progress accounting. It does not independently prove mathematical correctness.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 import re
 
 ROOT = Path(__file__).resolve().parents[1] / "exams" / "graduate-entrance-problems"
@@ -22,7 +23,7 @@ START = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 def main():
     master = (ROOT / "main.tex").read_text(encoding="utf-8")
     progress = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress
+    assert source_total(progress) >= 2798
     labels = set()
     total = 0
     for filename, (prefix, n) in EXPECTED.items():

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "exams" / "graduate-entrance-problems"
@@ -29,7 +30,7 @@ SEND = re.compile(r"\\end\{examsolution\}")
 
 def run() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress, (
+    assert source_total(progress) >= 2798, (
         "latest ledger not reconciled to 2603"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")

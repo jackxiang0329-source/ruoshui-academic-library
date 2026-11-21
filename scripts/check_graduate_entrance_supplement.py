@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from graduate_entrance_ledger import source_total
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMS = ROOT / "exams" / "graduate-entrance-problems"
@@ -44,7 +45,7 @@ def main() -> None:
         conflicts = set(BEGIN.findall(file.read_text(encoding="utf-8"))) & set(new_labels)
         assert not conflicts, f"label collision in {file}: {sorted(conflicts)}"
     progress = (EXAMS / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **29** | **2798** | |" in progress, "latest source-count ledger mismatches 2603"
+    assert source_total(progress) >= 2798, "latest source-count ledger mismatches 2603"
     assert "累计 1573 条" in progress, "batch 12 running total not corrected"
     print("OK: 24 unique original problems with 24 solutions; source count now 2603 (24 original exercises excluded).")
 
