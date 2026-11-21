@@ -4,7 +4,7 @@ Ronald E. Mickens，*Difference Equations: Theory, Applications and Advanced Top
 
 ## 项目入口
 
-- [ElegantBook 4.7 主文件](main.tex)（XeLaTeX，A4）；[章节译稿](chapters/)；[插图源码](figures/)；[原著目录与出版信息](frontmatter/)。
+- [ElegantBook 4.7 主文件](main.tex)（XeLaTeX，A4）；[章节译稿](chapters/)；[插图源码](figures/)；[原著目录、图表与前言](frontmatter.tex)。
 - [术语表](terminology.md) · [翻译进度](progress.md) · [严格质检记录](quality-check.md)。
 - [两书编译及交付状态](../../docs/difference-equations-compile-status.md) · [数学翻译仓库历史 Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases)。
 
