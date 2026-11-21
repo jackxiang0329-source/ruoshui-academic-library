@@ -29,7 +29,7 @@ SEND = re.compile(r"\\end\{examsolution\}")
 
 def run() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **36** | **2603** | |" in progress, (
+    assert "| **合计** | | **33** | **2636** | |" in progress, (
         "latest ledger not reconciled to 2603"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")
