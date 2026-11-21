@@ -2,9 +2,29 @@
 from pathlib import Path
 import csv
 import re
+import io
+import json
+import hashlib
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / "qa" / "evidence"
+# All original CSV/JSON source maps are preserved verbatim in one SHA-indexed file.
+# This is an in-memory reader; no temporary files or data edits are required.
+_EVIDENCE = json.loads((EVIDENCE / "BUNDLE.json").read_text(encoding="utf-8"))["files"]
+assert len(_EVIDENCE) == 57, "expected 57 consolidated source-evidence artifacts"
+
+
+def evidence_open(name):
+    item = _EVIDENCE[name]
+    payload = item["text"].encode("utf-8")
+    sha = hashlib.sha1(
+        b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload
+    ).hexdigest()
+    assert len(payload) == item["bytes"] and sha == item["sha"], (
+        name, "source-evidence blob has changed during consolidation"
+    )
+    return io.StringIO(item["text"], newline="")
+
 PROBLEM_EVENTS = re.compile(
     r"^\\begin\{essence(?:scan)?problem\}\{([^}]+)\}|^\\begin\{(lecturesolution)\}",
     re.MULTILINE,
@@ -45,7 +65,7 @@ def check_scan(counted, first, last, filename):
     assert all(pdf_page == printed + 7 for _, printed, pdf_page in locators)
     printed_pages = [printed for _, printed, _ in locators]
     assert printed_pages == sorted(printed_pages)
-    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as file:
+    with evidence_open(filename) as file:
         rows = csv.DictReader(file)
         crosswalk = [
             (int(row["题号"]), int(row["原书题头页"]), int(row["整本PDF题头页"]))
@@ -80,7 +100,7 @@ for filename in (
     "scan-audit-appendix-second.csv",
     "scan-audit-appendix-third.csv",
 ):
-    with (EVIDENCE / filename).open(encoding="utf-8", newline="") as stream:
+    with evidence_open(filename) as stream:
         appendix_rows = list(csv.DictReader(stream))
     crosswalk = [(row["题号"], row["原书题头页"], row["整本PDF题头页"]) for row in appendix_rows]
     assert crosswalk == appendix_locators, f"Appendix scan crosswalk differs from TeX: {filename}"
