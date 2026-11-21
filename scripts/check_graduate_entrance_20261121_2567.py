@@ -3,7 +3,7 @@
 
 Checks source labels, all expected problem numbers, paired detailed solutions,
 balanced TeX environments/braces, no label collision against prior TeX sources,
-unique ElegantBook master inclusions and current source ledger 2567.
+unique ElegantBook master inclusions and current source ledger 2603.
 This does NOT prove all mathematical arguments correct or PDF compilation successful.
 """
 from pathlib import Path
@@ -40,7 +40,7 @@ def braces_ok(text: str) -> bool:
 
 def main() -> None:
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **57** | **2567** | |" in ledger, "current ledger mismatch"
+    assert "| **合计** | | **36** | **2603** | |" in ledger, "current ledger mismatch"
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     new_ids: set[str] = set()
     total = 0
@@ -85,7 +85,7 @@ def main() -> None:
     print("PASS: exactly nine TeX files, one master inclusion each.")
     print("PASS: all 19-1-11..14, 19-2-1..53 source numbers present.")
     print("PASS: environment/brace balance and no previous label collisions.")
-    print("Ledger: 2510 + 57 = 2567; proof audit & XeLaTeX build separate.")
+    print("Ledger: 2510 + 57 + 36 = 2603; proof audit & XeLaTeX build separate.")
 
 
 if __name__ == "__main__":
