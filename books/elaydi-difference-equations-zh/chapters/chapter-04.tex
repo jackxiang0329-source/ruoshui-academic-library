@@ -1131,7 +1131,49 @@ $\mathbb R^k$ 上的任意两个范数都是等价的。若 $\|\cdot\|,\|\cdot\|
 
 先从几何上说明第一个 Lyapunov 稳定性定理。为简便起见，设系统在平面上且 $x^*=0$。图~\ref{e:fig:4.22} 示意一个正定 Lyapunov 函数的图像，图~\ref{e:fig:4.23} 示意其等值线。给定 $\varepsilon>0$，可取足够低的正水平，使原点附近的次水平集包含小球 $B(\delta)$，并留在 $B(\varepsilon)$ 内。若从 $B(\delta)$ 内出发，$V$ 沿解不增，轨道不能越过该水平。下面利用连续性控制可能跨过邻域边界的离散步长。
 
-\input{figures/04-lyapunov-levels.tex}
+
+% ===== BEGIN figures/04-lyapunov-levels.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+  \centering
+  \begin{tikzpicture}[x={(.45cm,-.20cm)},y={(.78cm,.18cm)},z={(0cm,.85cm)},>=Stealth]
+   \useasboundingbox (-2.4,-.95) rectangle (2.4,2.1);
+   \draw[->,gray] (-1.35,0,0)--(1.9,0,0) node[left] {$x_1$};
+   \draw[->,gray] (0,-2.2,0)--(0,2.4,0) node[right] {$x_2$};
+   \draw[->,gray] (0,0,0)--(0,0,2.1) node[above] {$V$};
+   \foreach \r in {.32,.63,.94,1.25,1.56,1.87} {
+    \draw[blue!70!black,thin,domain=0:360,samples=37,variable=\t]
+     plot ({\r*cos(\t)},{\r*sin(\t)},{.49*\r*\r});
+   }
+   \foreach \a in {0,45,...,315} {
+    \draw[teal!70!black,thin,domain=0:1.87,samples=14,variable=\t]
+     plot ({\t*cos(\a)},{\t*sin(\a)},{.49*\t*\t});
+   }
+  \end{tikzpicture}
+  \caption{二次型 Lyapunov 函数。}\label{e:fig:4.22}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}
+  \centering
+  \begin{tikzpicture}[x=.8cm,y=.8cm,>=Stealth]
+   \useasboundingbox (-2.55,-1.64) rectangle (2.55,2.17);
+   \draw[->,gray] (-2.2,0)--(2.2,0) node[right] {$x_1$};
+   \draw[->,gray] (0,-1.61)--(0,1.88) node[above] {$x_2$};
+   \draw[dashed,gray] (0,0) circle (1.54) (0,0) circle (.34);
+   \foreach \r/\s/\i in {.78/.43/1,1.23/.67/2,1.78/.97/3} {
+    \draw[blue!70!black] (0,0) ellipse [x radius=\r,y radius=\s];
+    \node[above right,font=\scriptsize] at ({-.7*\r},{.71*\s}) {$c_{\i}$};
+   }
+   \node[font=\scriptsize] at (1.51,1.36) {$B(\varepsilon)$};
+   \draw[gray] (1.14,1.33)--(1,1.16);
+   \node[font=\scriptsize] at (-1.29,-.96) {$B(\delta)$};
+   \draw[gray] (-.91,-.85)--(-.25,-.23);
+  \end{tikzpicture}
+  \caption{等值线和两个邻域。}\label{e:fig:4.23}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-lyapunov-levels.tex =====
+
 
 \paragraph{定理 4.20（Lyapunov 稳定性定理）}
 若 $V$ 是平衡点 $x^*$ 的邻域 $H$ 上的 Lyapunov 函数，且 $V$ 在 $x^*$ 处正定，则 $x^*$ 稳定。若进一步在 $x,f(x)\in H$、$x\ne x^*$ 时有 $\Delta V(x)<0$，则 $x^*$ 渐近稳定。若上述正定和严格下降条件在 $G=H=\mathbb R^k$ 上成立，并且
@@ -1214,7 +1256,32 @@ $x^*=0$ 总是平衡点，当 $\alpha>1$ 时另有两个平衡点 $x^*=\pm\sqrt{
  \item $\alpha^2>1$。上述 $V$ 不能用来应用不变性原理，因为在 $y_1$ 轴的非零点处 $\Delta V>0$。线性化矩阵为 $\begin{pmatrix}0&1\\\alpha&0\end{pmatrix}$，其谱半径 $\sqrt{|\alpha|}$ 大于 $1$，可用下一节的判据断定原点不稳定。
 \end{enumerate}
 
-\input{figures/04-lyapunov-delay.tex}
+
+% ===== BEGIN figures/04-lyapunov-delay.tex =====
+% 圆点由映射逐步迭代得到。
+\begin{figure}[!htbp]
+  \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.800,-1.600) (-1.600,-0.549) (-0.549,-0.744) (-0.744,-0.241) (-0.241,-0.367) (-0.367,-0.117) (-0.117,-0.183) (-0.183,-0.058) (-0.058,-0.091) (-0.091,-0.029)};
+ \foreach \p in {{(-1.800,-1.600)},{(-1.600,-0.549)},{(-0.549,-0.744)},{(-0.744,-0.241)},{(-0.241,-0.367)},{(-0.367,-0.117)},{(-0.117,-0.183)},{(-0.183,-0.058)},{(-0.058,-0.091)},{(-0.091,-0.029)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.750,-1.337)--(-1.664,-0.885);
+ \draw[teal!65!black,thin] plot coordinates {(-1.800,1.600) (1.600,-0.549) (-0.549,0.744) (0.744,-0.241) (-0.241,0.367) (0.367,-0.117) (-0.117,0.183) (0.183,-0.058) (-0.058,0.091) (0.091,-0.029)};
+ \foreach \p in {{(-1.800,1.600)},{(1.600,-0.549)},{(-0.549,0.744)},{(0.744,-0.241)},{(-0.241,0.367)},{(0.367,-0.117)},{(-0.117,0.183)},{(0.183,-0.058)},{(-0.058,0.091)},{(0.091,-0.029)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.950,1.063)--(0.512,0.139);
+ \draw[blue!70!black,thin] plot coordinates {(1.800,-1.600) (-1.600,0.549) (0.549,-0.744) (-0.744,0.241) (0.241,-0.367) (-0.367,0.117) (0.117,-0.183) (-0.183,0.058) (0.058,-0.091) (-0.091,0.029)};
+ \foreach \p in {{(1.800,-1.600)},{(-1.600,0.549)},{(0.549,-0.744)},{(-0.744,0.241)},{(0.241,-0.367)},{(-0.367,0.117)},{(0.117,-0.183)},{(-0.183,0.058)},{(0.058,-0.091)},{(-0.091,0.029)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.950,-1.063)--(-0.512,-0.139);
+ \draw[teal!65!black,thin] plot coordinates {(1.800,1.600) (1.600,0.549) (0.549,0.744) (0.744,0.241) (0.241,0.367) (0.367,0.117) (0.117,0.183) (0.183,0.058) (0.058,0.091) (0.091,0.029)};
+ \foreach \p in {{(1.800,1.600)},{(1.600,0.549)},{(0.549,0.744)},{(0.744,0.241)},{(0.241,0.367)},{(0.367,0.117)},{(0.117,0.183)},{(0.183,0.058)},{(0.058,0.091)},{(0.091,0.029)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.750,1.337)--(1.664,0.885);
+ \end{tikzpicture}
+ \caption{时滞方程在 $\alpha=0.5$ 时的轨道。}\label{e:fig:4.24}
+\end{figure}
+% ===== END figures/04-lyapunov-delay.tex =====
+
 
 有时用一个简单变换便能把系统化简。在平面上可取极坐标 $x_1=r\cos\theta$、$x_2=r\sin\theta$，下例说明这种方法。
 
@@ -1241,7 +1308,30 @@ $x^*=0$ 总是平衡点，当 $\alpha>1$ 时另有两个平衡点 $x^*=\pm\sqrt{
 若 $\theta/\pi$ 无理，轨道不可能周期，但未必稠密。把 $\theta/(2\pi)$ 按二进制展开，倍增相当于左移一位。仅当展开中出现每一个有限的二进制字时，轨道才稠密。反例可取二进制数位仅在平方位置 $j^2$（$j\ge2$）取 $1$ 的角度比例。该比例无理，移位后仍从不出现相邻的两个 $1$，故轨道避开角度比例区间 $[3/4,1)$。图~\ref{e:fig:4.25} 对比单位圆内、圆上和圆外三个初值。
 \emph{译注。原印关于任意无理角轨道稠密的断言有误，习题 4.5 第 8 题相应改为证明上述稠密判据及构造反例。单位圆是排斥的正向不变集合。}
 
-\input{figures/04-lyapunov-circle.tex}
+
+% ===== BEGIN figures/04-lyapunov-circle.tex =====
+% 圆点由映射逐步迭代得到。
+\begin{figure}[!htbp]
+  \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(x_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(x_2\)};
+ \draw[dashed,gray] (0,0) circle (1);
+ \draw[blue!70!black,thin] plot coordinates {(0.600,0.790) (-0.264,0.948) (-0.829,-0.501) (0.436,0.830) (-0.499,0.725) (-0.276,-0.723) (-0.446,0.400)};
+ \foreach \p in {{(0.600,0.790)},{(-0.264,0.948)},{(-0.829,-0.501)},{(0.436,0.830)},{(-0.499,0.725)},{(-0.276,-0.723)},{(-0.446,0.400)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.513,-0.168)--(0.032,0.404);
+ \draw[teal!65!black,thin] plot coordinates {(0.600,0.800) (-0.280,0.960) (-0.843,-0.538) (0.422,0.907) (-0.644,0.765) (-0.171,-0.985)};
+ \foreach \p in {{(0.600,0.800)},{(-0.280,0.960)},{(-0.843,-0.538)},{(0.422,0.907)},{(-0.644,0.765)},{(-0.171,-0.985)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.527,-0.177)--(0.017,0.444);
+ \draw[orange!85!black,thin] plot coordinates {(0.600,0.810) (-0.296,0.972) (-0.857,-0.576) (0.403,0.987) (-0.811,0.796) (0.024,-1.291)};
+ \foreach \p in {{(0.600,0.810)},{(-0.296,0.972)},{(-0.857,-0.576)},{(0.403,0.987)},{(-0.811,0.796)},{(0.024,-1.291)}} \fill[orange!85!black] \p circle[radius=.65pt];
+ \draw[orange!85!black,->] (-0.602,0.274)--(-0.243,-0.623);
+ \end{tikzpicture}
+ \caption{复平方映射的轨道。蓝、绿、橙分别取初值 $(0.6,0.79)$、$(0.6,0.8)$、$(0.6,0.81)$。}\label{e:fig:4.25}
+\end{figure}
+% ===== END figures/04-lyapunov-circle.tex =====
+
 
 有时用直接观察就可排除平衡点的渐近稳定性。
 
@@ -1257,7 +1347,32 @@ $x^*=0$ 总是平衡点，当 $\alpha>1$ 时另有两个平衡点 $x^*=\pm\sqrt{
 \]
 当 $x_1^2+x_2^2\le1$ 时，$\Delta V\le0$，由定理 4.20 知原点稳定。两坐标轴上的非零点成对构成二周期轨道 $(a,0)\mapsto(0,a/2)\mapsto(a,0)$，故原点不具渐近稳定性。图~\ref{e:fig:4.26} 给出原点附近的相图。
 
-\input{figures/04-lyapunov-stable.tex}
+
+% ===== BEGIN figures/04-lyapunov-stable.tex =====
+% 圆点由映射逐步迭代得到。
+\begin{figure}[!htbp]
+  \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.600,-1.200) (-2.016,-0.944) (-1.408,-1.120) (-1.963,-0.815) (-1.237,-1.063) (-1.922,-0.706) (-1.086,-1.021) (-1.892,-0.614) (-0.953,-0.990) (-1.868,-0.535) (-0.836,-0.968)};
+ \foreach \p in {{(-1.600,-1.200)},{(-2.016,-0.944)},{(-1.408,-1.120)},{(-1.963,-0.815)},{(-1.237,-1.063)},{(-1.922,-0.706)},{(-1.086,-1.021)},{(-1.892,-0.614)},{(-0.953,-0.990)},{(-1.868,-0.535)},{(-0.836,-0.968)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.610,-0.643)--(-1.166,-0.829);
+ \draw[teal!65!black,thin] plot coordinates {(-1.600,1.200) (2.016,-0.944) (-1.408,1.120) (1.963,-0.815) (-1.237,1.063) (1.922,-0.706) (-1.086,1.021) (1.892,-0.614) (-0.953,0.990) (1.868,-0.535) (-0.836,0.968)};
+ \foreach \p in {{(-1.600,1.200)},{(2.016,-0.944)},{(-1.408,1.120)},{(1.963,-0.815)},{(-1.237,1.063)},{(1.922,-0.706)},{(-1.086,1.021)},{(1.892,-0.614)},{(-0.953,0.990)},{(1.868,-0.535)},{(-0.836,0.968)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.696,0.664)--(0.859,-0.258);
+ \draw[blue!70!black,thin] plot coordinates {(1.600,-1.200) (-2.016,0.944) (1.408,-1.120) (-1.963,0.815) (1.237,-1.063) (-1.922,0.706) (1.086,-1.021) (-1.892,0.614) (0.953,-0.990) (-1.868,0.535) (0.836,-0.968)};
+ \foreach \p in {{(1.600,-1.200)},{(-2.016,0.944)},{(1.408,-1.120)},{(-1.963,0.815)},{(1.237,-1.063)},{(-1.922,0.706)},{(1.086,-1.021)},{(-1.892,0.614)},{(0.953,-0.990)},{(-1.868,0.535)},{(0.836,-0.968)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.696,-0.664)--(-0.859,0.258);
+ \draw[teal!65!black,thin] plot coordinates {(1.600,1.200) (2.016,0.944) (1.408,1.120) (1.963,0.815) (1.237,1.063) (1.922,0.706) (1.086,1.021) (1.892,0.614) (0.953,0.990) (1.868,0.535) (0.836,0.968)};
+ \foreach \p in {{(1.600,1.200)},{(2.016,0.944)},{(1.408,1.120)},{(1.963,0.815)},{(1.237,1.063)},{(1.922,0.706)},{(1.086,1.021)},{(1.892,0.614)},{(0.953,0.990)},{(1.868,0.535)},{(0.836,0.968)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.610,0.643)--(1.166,0.829);
+ \end{tikzpicture}
+ \caption{原点稳定，坐标轴上有二周期轨道。}\label{e:fig:4.26}
+\end{figure}
+% ===== END figures/04-lyapunov-stable.tex =====
+
 
 现在转向不稳定性，考察可用函数 $V$ 检验原点不稳定的条件。
 
@@ -1757,7 +1872,27 @@ $\widetilde X^*=\widetilde Y^*=a+s-1$。要有正平衡点，必须 $a+s>1$。�
 \end{equation*}
 其线性部分的特征多项式是 $\lambda^2-r\lambda-a$。按式 (4.3.9)，线性部分渐近稳定当且仅当 $a<1$、$1-r-a>0$、$1+r-a>0$。后两式相加已蕴含 $a<1$，且分别等价于 $a+s>1$、$3a+s<3$。在图~\ref{e:fig:4.27} 所示区域内，非线性系统的平衡点局部渐近稳定。边界上的线性判据须另作讨论。
 
-\input{figures/04-age-stability.tex}
+
+% ===== BEGIN figures/04-age-stability.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=4.25cm,y=2.7cm,>=Stealth]
+  \fill[blue!15] (0,1)--(2/3,1)--(1,0)--cycle;
+  \draw[->,gray] (-.08,0)--(1.16,0) node[right] {$a$};
+  \draw[->,gray] (0,-.11)--(0,1.35) node[above] {$s$};
+  \draw[dashed,blue!70!black] (0,1)--(1,0);
+  \draw[dashed,blue!70!black] (.57,1.29)--(1,0);
+  \draw[gray,dashed] (0,1)--(1.08,1);
+  \node[above right,font=\scriptsize] at (.55,1.23) {$s=3-3a$};
+  \node[below left,font=\scriptsize] at (.56,.43) {$s=1-a$};
+  \node[right,font=\scriptsize] at (1.03,1) {$s=1$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+ \end{tikzpicture}
+ \caption{两个年龄组模型中正平衡点的线性稳定区域（$0\le s\le1$）。}
+ \label{e:fig:4.27}
+\end{figure}
+% ===== END figures/04-age-stability.tex =====
+
 
 下面用 Lyapunov 函数估计其吸引域。取
 \[
@@ -1776,7 +1911,37 @@ $\widetilde X^*=\widetilde Y^*=a+s-1$。要有正平衡点，必须 $a+s>1$。�
 
 考虑两个物种，生活史均可包括卵、幼虫、蛹和成虫等阶段。记 $H(n)$ 为第 $n$ 代寄主的密度，$P(n)$ 为拟寄生物的密度，$f(H(n),P(n))$ 为逃过寄生的寄主比例，$\lambda$ 为寄主繁殖率，$c$ 为每个受寄生寄主平均产生的拟寄生物数量。拟寄生物的雌成虫在寄主上产卵，孵出的幼虫取食寄主并最终使其死亡。图~\ref{e:fig:4.28} 给出两个生活史的关系。
 
-\input{figures/04-host-cycle.tex}
+
+% ===== BEGIN figures/04-host-cycle.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth, node distance=7mm and 7mm,
+  stage/.style={draw=gray!65,rounded corners=2pt,minimum width=1.55cm,minimum height=.62cm,font=\small}]
+  \node[stage,fill=blue!7] (egg) {卵};
+  \node[stage,fill=blue!7,right=of egg] (larva) {幼虫};
+  \node[stage,fill=blue!7,right=of larva] (pupa) {蛹};
+  \node[stage,fill=blue!7,right=of pupa] (adult) {成虫};
+  \node[left=of egg,font=\small] {寄主};
+  \node[stage,fill=teal!8,below=14mm of egg] (pegg) {卵};
+  \node[stage,fill=teal!8,right=of pegg] (plarva) {幼虫};
+  \node[stage,fill=teal!8,right=of plarva] (ppupa) {蛹};
+  \node[stage,fill=teal!8,right=of ppupa] (padult) {成虫};
+  \node[left=of pegg,font=\small] {拟寄生物};
+  \draw[->,blue!65!black] (egg)--(larva);
+  \draw[->,blue!65!black] (larva)--(pupa);
+  \draw[->,blue!65!black] (pupa)--(adult);
+  \draw[->,blue!65!black] (adult.north) to[bend right=18] (egg.north);
+  \draw[->,teal!70!black] (pegg)--(plarva);
+  \draw[->,teal!70!black] (plarva)--(ppupa);
+  \draw[->,teal!70!black] (ppupa)--(padult);
+  \draw[->,teal!70!black] (padult.south) to[bend left=18] (pegg.south);
+  \draw[->,dashed,gray!85] (plarva.north)--(larva.south) node[midway,right,font=\scriptsize] {取食寄主};
+ \end{tikzpicture}
+ \caption{寄主与拟寄生物的生活史示意图。}
+ \label{e:fig:4.28}
+\end{figure}
+% ===== END figures/04-host-cycle.tex =====
+
 
 下一代的寄主密度等于本代寄主密度乘以逃过寄生的比例，再乘以繁殖率。下一代的拟寄生物密度等于本代受寄生的寄主密度乘以 $c$。因而
 \begin{align*}
@@ -1854,7 +2019,26 @@ Puu 提出一种三次非线性模型：
 单位圆判据给出 $2+2a+b>0$、$b>0$、$1-a-b>0$。若只考察 $a>0$、$0<b<1$，则线性稳定区域为
 $S=\{(b,a):0<b<1,\ 0<a<1-b\}$。在此区域，原点局部渐近稳定，见图~\ref{e:fig:4.29}。
 
-\input{figures/04-business-stability.tex}
+
+% ===== BEGIN figures/04-business-stability.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=4.15cm,y=2.45cm,>=Stealth]
+  \fill[blue!15] (0,0)--(0,1)--(1,0)--cycle;
+  \draw[->,gray] (-.06,0)--(1.16,0) node[right] {$b$};
+  \draw[->,gray] (0,-.09)--(0,1.21) node[above] {$a$};
+  \draw[dashed,blue!70!black] (0,1)--(1,0) node[below,black,font=\scriptsize] {$1$};
+  \draw[teal!70!black,domain=0:.25,samples=35,smooth,variable=\t]
+   plot ({\t},{1-2*sqrt(\t)});
+  \node[font=\scriptsize] at (.41,.31) {共轭复根};
+  \node[above right,font=\scriptsize] at (.135,.54) {$a=1-2\sqrt b$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};
+ \end{tikzpicture}
+ \caption{经济周期模型的线性稳定区域。曲线左下方为相异实根。}
+ \label{e:fig:4.29}
+\end{figure}
+% ===== END figures/04-business-stability.tex =====
+
 
 判别式小于零的条件是 $1-2\sqrt b<a<1+2\sqrt b$。因此 $S$ 的一部分对应稳定焦点，另一部分对应实根情形。例如 $b=1/16$、$a=1/4$ 属于 $S$，而判别式为正。原印把整个 $S$ 都判为焦点。在非退化的边界 $a=1-b$、$0<b\le1$ 上，两根的模等于 $1$，单凭线性化无法判断系统的稳定性；越过该边界而使 $a+b>1$ 时，谱半径大于 $1$。原书引 Puu 的数值例子说明边界附近可出现周期轨道，包括 $(a,b)=(0,1)$ 附近的六周期轨道，以及 $(a,b)=(\sqrt2-1,2-\sqrt2)$ 附近的八周期轨道。
 
