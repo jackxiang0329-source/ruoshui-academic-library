@@ -85,6 +85,20 @@ def check() -> None:
                    if re.match(r"^\d+\.\d+\s*&", line)]
         require(len(set(numbers)) == len(numbers), f"{b.name}: duplicated section IDs")
     print(f"Elaydi: 61 sections + 702 original-index entries; Mickens: 71 sections, {figures} figures, {tables} tables")
+    for b, rel, expected in [
+        (E, "chapters/references-original.tex", 148),
+        (M, "chapters/bibliography-original.tex", 57),
+    ]:
+        source = (b / rel).read_text(encoding="utf-8")
+        raw_items = sum(x.startswith(r"\\item ") for x in source.splitlines())
+        titles = source.count(r"\\textbf{中文题名（检索译名）：}")
+        require(raw_items == expected and titles == expected,
+                f"{b.name}: bilingual reference mismatch {raw_items}/{titles} expected {expected}")
+        preview = (b / "builds" / "batch31-bibliography-elegantbook.tex").read_text(encoding="utf-8")
+        require(r"{elegantbook}" in preview and
+                (r"\\input{" + rel + "}") in preview,
+                f"{b.name}: bilingual ElegantBook preview entrypoint incomplete")
+    print("Bilingual source titles checked: Elaydi 148/148, Mickens 57/57")
     print("Source-map check passed; actual XeLaTeX and PDF QA still required")
 
 
