@@ -4,7 +4,7 @@
 
 - [**61份逐批数学质检与题源核对的完整无损合订本**](reviews/HISTORY.md)：原题号、数学订正、校对结论及原文全部保留；每份有稳定锚点
 - [原书逐题来源与核验 CSV / JSON](evidence/)：结构检查所需的来源证据没有删除
-- [当前结构与来源核查脚本](../check_structure.py) · [当前结构检查结果](evidence/structure-report.json)
+- [当前结构与来源核查脚本](../check_structure.py) · [当前结构检查结果](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/typical-problems-methods/qa/evidence/structure-report.json)
 - [跨两书的复算证据](../../../docs/qa/)；单份原 Markdown 可从仓库备份分支恢复
 
 最新已记录的逐题复核为 §5.1 的112道题，续审从 §4.5 第4.5.1题进行；本页只作导航，详见 [逐批完整档案](reviews/HISTORY.md) 与 [进度表](../PROGRESS.md)。档案合并不算新一轮数学审核或已成功重新编译。
