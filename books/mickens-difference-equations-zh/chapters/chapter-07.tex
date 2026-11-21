@@ -2860,13 +2860,53 @@ Logistic 微分方程及初值为
 \end{equation}
 它只有一个非负不动点 $y=0$。当 $0<\lambda<1$ 时，由 $y^*+y_0=1$ 可知 $[0,y_0]$ 在迭代下不变。只要 $y_k>0$，就有 $0<y_{k+1}<y_k$，故 $y_k$ 单调趋于不动点 $0$。图~\ref{fig:mickens-7.22} 给出典型轨道。因此在 $x_0<x_s$ 时，未溶解量趋于零。特征时间 $T_s$ 一般依赖温度，升温可使不少物质的 $T_s$ 显著缩短。
 
-\input{figures/07-dissolution.tex}
+
+% ===== BEGIN figures/07-dissolution.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \begin{scope}[x=.78cm,y=3.6cm]
+   \draw[gray,->] (-.2,0)--(12.72,0) node[right] {$k$};
+   \draw[gray,->] (0,-.05)--(0,1.1) node[above] {$x_k$};
+   \draw[gray,dashed] (0,1)--(12,1);
+   \node[left] at (0,1) {$x_s$};
+   \node[left] at (0,.65) {$x_0$};
+   \foreach \k in {0,2,4,6,8,10,12}{\draw[gray] (\k,0)--(\k,-.027) node[below,text=black,font=\scriptsize] {$\k$};}
+   \draw[blue!70!black,thick] plot[mark=*,mark size=1.15pt] coordinates {
+   (0,0.6500000) (1,0.4550000) (2,0.3451175) (3,0.2731483) (4,0.2220848) (5,0.1839694) (6,0.1544992) (7,0.1311158)
+   (8,0.1121912) (9,0.0966351) (10,0.0836869) (11,0.0727987) (12,0.0635649)
+   };
+  \end{scope}
+ \end{tikzpicture}
+ \caption{未溶解量 $x_k$ 随时间递减。图示 $x_0=0.65x_s$、$\lambda=0.30$。}\label{fig:mickens-7.22}
+\end{figure}
+% ===== END figures/07-dissolution.tex =====
+
 
 \subsection{热方程}
 
 求物体内部的温度分布是一个重要问题。对任意形状的物体，建立和分析模型都很困难，这里取一根沿 $x$ 轴放置的细长金属棒。只考察间距为 $\Delta x$ 的网格点。图~\ref{fig:mickens-7.23} 中三个相邻点的坐标为 $x_{m-1}=(m-1)\Delta x$、$x_m=m\Delta x$、$x_{m+1}=(m+1)\Delta x$。在 $t_n=n\Delta t$ 时，$x_m$ 处的温度记为 $T_m^n$。
 
-\input{figures/07-heat-grid.tex}
+
+% ===== BEGIN figures/07-heat-grid.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \begin{scope}[x=2.45cm,y=1cm]
+   \filldraw[fill=blue!8,draw=gray,rounded corners=2pt] (-1.75,-.15) rectangle (1.75,.15);
+   \foreach \p/\lab in {-1/{m-1},0/{m},1/{m+1}} {
+    \fill[blue!70!black] (\p,0) circle (1.75pt);
+    \node[below] at (\p,-.17) {$x_{\lab}$};
+    \draw[gray,dotted] (\p,.16)--(\p,.61);
+   }
+   \draw[gray,<->] (-1,.59)--(0,.59) node[midway,above] {$\Delta x$};
+   \draw[gray,<->] (0,.59)--(1,.59) node[midway,above] {$\Delta x$};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{金属棒上间距为 $\Delta x$ 的三个相邻网格点。}\label{fig:mickens-7.23}
+\end{figure}
+% ===== END figures/07-heat-grid.tex =====
+
 
 模型认为，一个内点下一时刻的温度只受该点及两个最近邻点的旧温度影响，并且该点在一个时间步内的温度变化与相对两个邻点的温差之和成正比。即
 \begin{equation}\label{m:7.410.eq}
@@ -3177,7 +3217,29 @@ Riggs 讨论了分室模型、扩散、化学动力学和流体流动等问题�
 \end{equation}
 其中 $d_0,a,s_0,b$ 通常都为正。图~\ref{fig:mickens-7.24} 画出这两条直线。价格越高，消费者通常买得越少，故需求曲线的斜率为 $-a$；即使价格为零，需求也有限，等于 $d_0$。农户预期售价越高，通常越愿意增加种植量，因此供给曲线斜率为 $b$。价格 $\underline p=s_0/b$ 是线性供给量为零的阈值。若预期售价低于该阈值，种植收入不足以弥补肥料、土地税和设备等成本。需求线的横截距为 $\bar d=d_0/a$，在这个价格处需求量为零。线性函数在产生负数量时只作数学延拓；实际解释限于数量非负的价区。两条直线的交点给出均衡价格 $p^*$。
 
-\input{figures/07-cobweb-lines.tex}
+
+% ===== BEGIN figures/07-cobweb-lines.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \begin{scope}[x=8.8cm,y=3.6cm]
+   \draw[gray,->] (-.04,0)--(1.28,0) node[right] {$p$};
+   \draw[gray,->] (0,-.22)--(0,1.13) node[above] {数量};
+   \draw[blue!70!black,thick] (0,1)--(1.14,-.14) node[below right,font=\small] {$g(p)$};
+   \draw[teal!72!black,thick] (0,-.15)--(1.15,.7125) node[above right,font=\small] {$h(p)$};
+   \draw[gray,dashed] (.65714,0)--(.65714,.34286);
+   \fill (.65714,.34286) circle (1.3pt);
+   \node[below] at (.65714,0) {$p^*$};
+   \node[below right] at (.2,0) {$\underline p$};
+   \node[above right] at (1,0) {$\bar d$};
+   \node[left] at (0,1) {$d_0$};
+   \node[left] at (0,-.15) {$-s_0$};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{线性需求函数 $g(p)=d_0-ap$ 与供给函数 $h(p)=-s_0+bp$。}\label{fig:mickens-7.24}
+\end{figure}
+% ===== END figures/07-cobweb-lines.tex =====
+
 
 将 \eqref{m:7.453.eq} 代入市场出清条件，得
 \begin{equation}\label{m:7.454.eq}
@@ -3214,7 +3276,49 @@ Riggs 讨论了分室模型、扩散、化学动力学和流体流动等问题�
 
 图~\ref{fig:mickens-7.25} 用几何方法展示这一过程。从价格 $p_0$ 沿竖直方向到供给线，读得下一期供给量 $S_1$；再沿水平方向到需求线，按 $S_1=D_1$ 确定新价格 $p_1$。继续在两线之间交替作竖直线和水平线，即得折线轨道。当 $b<a$ 时，它向交点收缩；当 $b=a$ 时，它形成闭合矩形；当 $b>a$ 时，它向外扩张。
 
-\input{figures/07-cobweb-trajectories.tex}
+
+% ===== BEGIN figures/07-cobweb-trajectories.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \begin{scope}[x=8.35cm,y=2.76cm,yshift=-0.00cm]
+   \draw[gray,->] (.33,0)--(1.11,0) node[right] {$p$};
+   \draw[gray,->] (.35,-.025)--(.35,.78) node[above] {数量};
+   \node[font=\small] at (.75,.82) {(a) \(-1<A<0\)};
+   \draw[blue!70!black,thick] (.35,.65)--(1,0) node[below right,font=\scriptsize] {$g$};
+   \draw[teal!72!black,thick] (0.350000,0.138500)--(1.05,0.523500)
+       node[above right,font=\scriptsize] {$h$};
+   \draw[orange!78!black,thick] (0.900000,0.000000)--(0.900000,0.441000)--(0.559000,0.441000)--(0.559000,0.253450)--(0.746550,0.253450)--(0.746550,0.356602)--(0.643398,0.356602)--(0.643398,0.299869)--(0.700131,0.299869)--(0.700131,0.331072)--(0.668928,0.331072)--(0.668928,0.313910)--(0.686090,0.313910);
+   \fill (.68,.32) circle (1.05pt);
+   \node[below,font=\scriptsize] at (0.9,0) {$p_0$};
+  \end{scope}
+  \begin{scope}[x=8.35cm,y=2.76cm,yshift=-3.27cm]
+   \draw[gray,->] (.33,0)--(1.11,0) node[right] {$p$};
+   \draw[gray,->] (.35,-.025)--(.35,.78) node[above] {数量};
+   \node[font=\small] at (.75,.82) {(b) \(A=-1\)};
+   \draw[blue!70!black,thick] (.35,.65)--(1,0) node[below right,font=\scriptsize] {$g$};
+   \draw[teal!72!black,thick] (0.360000,0.000000)--(1.05,0.690000)
+       node[above right,font=\scriptsize] {$h$};
+   \draw[orange!78!black,thick] (0.840000,0.000000)--(0.840000,0.480000)--(0.520000,0.480000)--(0.520000,0.160000)--(0.840000,0.160000);
+   \fill (.68,.32) circle (1.05pt);
+   \node[below,font=\scriptsize] at (0.84,0) {$p_0$};
+  \end{scope}
+  \begin{scope}[x=8.35cm,y=2.76cm,yshift=-6.54cm]
+   \draw[gray,->] (.33,0)--(1.11,0) node[right] {$p$};
+   \draw[gray,->] (.35,-.025)--(.35,.78) node[above] {数量};
+   \node[font=\small] at (.75,.82) {(c) \(A<-1\)};
+   \draw[blue!70!black,thick] (.35,.65)--(1,0) node[below right,font=\scriptsize] {$g$};
+   \draw[teal!72!black,thick] (0.459310,0.000000)--(1.05,0.856500)
+       node[above right,font=\scriptsize] {$h$};
+   \draw[orange!78!black,thick] (0.735000,0.000000)--(0.735000,0.399750)--(0.600250,0.399750)--(0.600250,0.204363)--(0.795637,0.204363)--(0.795637,0.487674)--(0.512326,0.487674)--(0.512326,0.076872)--(0.923128,0.076872);
+   \fill (.68,.32) circle (1.05pt);
+   \node[below,font=\scriptsize] at (0.735,0) {$p_0$};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{蛛网模型的三类轨道。橙色线在需求线与供给线之间交替取值。}\label{fig:mickens-7.25}
+\end{figure}
+% ===== END figures/07-cobweb-trajectories.tex =====
+
 
 作为具体例子，设
 \begin{equation}\label{m:7.460.eq}
@@ -3351,7 +3455,73 @@ $M_0,M_1$ 为已知初值。这是一个二阶线性常系数差分方程，可�
 
 图~\ref{fig:mickens-7.26} 画出 $g=40$、$\alpha=0.6$、$\beta=0.5$、$M_0=100$、$M_1=130$ 时的 $M_k,I_k,C_k$。由已给初值能算出 $C_1$ 和 $I_2$，因此消费与投资两条轨道分别从 $k=1$ 和 $k=2$ 开始。
 
-\input{figures/07-national-income.tex}
+
+% ===== BEGIN figures/07-national-income.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \begin{scope}[x=.228cm,y=0.0445455cm]
+   \begin{scope}[shift={(0,-84)}]
+    \draw[gray,->] (0,84)--(21.1,84) node[right] {$k$};
+    \draw[gray,->] (0,84)--(0,139) node[above] {\(M_k\)};
+    \foreach \m in {0,5,10,15,20}{\node[below,font=\scriptsize] at (\m,84) {$\m$};}
+    \foreach \v in {90,100,110,120,130}{
+     \draw[gray!27] (0,\v)--(20,\v);
+     \node[left,font=\scriptsize] at (0,\v) {$\v$};
+    }
+    \draw[gray,dashed] (0,100)--(20,100);
+    \node[font=\small] at (10,139) {(a)};
+    \draw[blue!70!black,thick] plot[mark=*,mark size=.98pt] coordinates {
+   (0,100.0000000) (1,130.0000000) (2,127.0000000) (3,115.3000000) (4,105.6700000) (5,100.5130000)
+   (6,98.7607000) (7,98.7307300) (8,99.2294470) (9,99.6872833) (10,99.9497209) (11,100.0485638)
+   (12,100.0587912) (13,100.0383429) (14,100.0168713) (15,100.0036813) (16,99.9982518) (17,99.9973222)
+   (18,99.9981145) (19,99.9991063) (20,99.9997614)
+    };
+   \end{scope}
+  \end{scope}
+  \begin{scope}[x=.228cm,y=0.1531250cm,xshift=6.45cm]
+   \begin{scope}[shift={(0,5)}]
+    \draw[gray,->] (0,-5)--(21.1,-5) node[right] {$k$};
+    \draw[gray,->] (0,-5)--(0,11) node[above] {\(I_k\)};
+    \foreach \m in {0,5,10,15,20}{\node[below,font=\scriptsize] at (\m,-5) {$\m$};}
+    \foreach \v in {-4,0,4,8}{
+     \draw[gray!27] (0,\v)--(20,\v);
+     \node[left,font=\scriptsize] at (0,\v) {$\v$};
+    }
+    \draw[gray,dashed] (0,0)--(20,0);
+    \node[font=\small] at (10,11) {(b)};
+    \draw[blue!70!black,thick] plot[mark=*,mark size=.98pt] coordinates {
+   (2,9.0000000) (3,-0.9000000) (4,-3.5100000) (5,-2.8890000) (6,-1.5471000) (7,-0.5256900)
+   (8,-0.0089910) (9,0.1496151) (10,0.1373509) (11,0.0787313) (12,0.0296529) (13,0.0030682)
+   (14,-0.0061345) (15,-0.0064415) (16,-0.0039570) (17,-0.0016289) (18,-0.0002789) (19,0.0002377)
+   (20,0.0002976)
+    };
+   \end{scope}
+  \end{scope}
+  \begin{scope}[x=.228cm,y=0.0790323cm,xshift=3.23cm,yshift=-3.43cm]
+   \begin{scope}[shift={(0,-52)}]
+    \draw[gray,->] (0,52)--(21.1,52) node[right] {$k$};
+    \draw[gray,->] (0,52)--(0,83) node[above] {\(C_k\)};
+    \foreach \m in {0,5,10,15,20}{\node[below,font=\scriptsize] at (\m,52) {$\m$};}
+    \foreach \v in {55,60,65,70,75,80}{
+     \draw[gray!27] (0,\v)--(20,\v);
+     \node[left,font=\scriptsize] at (0,\v) {$\v$};
+    }
+    \draw[gray,dashed] (0,60)--(20,60);
+    \node[font=\small] at (10,83) {(c)};
+    \draw[blue!70!black,thick] plot[mark=*,mark size=.98pt] coordinates {
+   (1,60.0000000) (2,78.0000000) (3,76.2000000) (4,69.1800000) (5,63.4020000) (6,60.3078000)
+   (7,59.2564200) (8,59.2384380) (9,59.5376682) (10,59.8123700) (11,59.9698325) (12,60.0291383)
+   (13,60.0352747) (14,60.0230057) (15,60.0101228) (16,60.0022088) (17,59.9989511) (18,59.9983933)
+   (19,59.9988687) (20,59.9994638)
+    };
+   \end{scope}
+  \end{scope}
+ \end{tikzpicture}
+ \caption{以同一组参数计算的收入、投资和消费轨道。虚线表示各自的均衡水平。}\label{fig:mickens-7.26}
+\end{figure}
+% ===== END figures/07-national-income.tex =====
+
 
 \paragraph{参考资料}
 不同的假设可以产生截然不同的收入轨道。模型结论在实际问题中是否适用，取决于假设与现实的贴合程度。本节模型基于 Samuelson 的论文 “Interactions between the Multiplier Analysis and the Principle of Acceleration”，\emph{Review of Economic Statistics} 21（1939），75–78。以下著作讨论其他收入模型及其假设。
