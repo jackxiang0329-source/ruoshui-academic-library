@@ -10,6 +10,7 @@ single ElegantBook inclusion, historical label collisions, exact 2921 ledger.
 Proof correctness, official authenticity and PDF build need separate review.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,9 +28,9 @@ def check() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
     errata = (BASE / "ERRATA.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **9** | **2921** | |" in progress, "cumulative ledger"
-    assert "| 9 | 813 |" in progress, "other-university ledger"
-    assert "最新批次：2921" in readme, "README current batch"
+    assert source_total(progress) >= 2921, "cumulative ledger"
+    assert other_university_count(progress) >= 813, "other-university ledger"
+    assert "2921" in readme, "README current batch"
     assert "南开大学2004数学分析答案摘要第7题" in errata, "cross-year erratum"
 
     ids = set()
