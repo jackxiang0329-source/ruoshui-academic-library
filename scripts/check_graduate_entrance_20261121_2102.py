@@ -24,7 +24,7 @@ LABEL = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **53** | **2284** | |" in progress
+    assert "| **合计** | | **86** | **2370** | |" in progress
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     new_ids: set[str] = set()
     total = 0
@@ -56,7 +56,7 @@ def main() -> None:
 
     assert {"forum:zju:2003:analysis:6", "forum:zju:2003:analysis:8"} <= new_ids
     print("OK: 68 source-indexed items / 68 solutions, 7 included TeX files.")
-    print("Source ledger: 2034 + 68 + 56 + 73 + 53 = 2284.")
+    print("Source ledger: 2034 + 68 + 56 + 73 + 53 + 86 = 2370.")
     print("Caveat: source/math review and successful XeLaTeX compilation separate.")
 
 
