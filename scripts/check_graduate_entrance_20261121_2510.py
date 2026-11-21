@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit 53 newly source-located math examination problems, current total 2510.
+"""Audit 53 newly source-located math examination problems, current total 2567.
 
 Checks every original-source ID, one solution per problem, environment/brace
 balance, no repeated labels against older TeX, exactly one master input, and
@@ -44,7 +44,7 @@ def balanced_braces(source: str) -> bool:
 
 def validate() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **53** | **2510** | |" in progress, (
+    assert "| **合计** | | **57** | **2567** | |" in progress, (
         "Latest original-source ledger mismatch"
     )
     master = (BASE / "main.tex").read_text(encoding="utf-8")
@@ -88,7 +88,7 @@ def validate() -> None:
     print("PASS: 53 unique source-indexed problems, 53 matching solutions.")
     print("PASS: 11 source files, exact original numbering and master references.")
     print("PASS: environment/brace balance, no old/new label collisions.")
-    print("Current original source count: 2457 + 53 = 2510.")
+    print("Current original source count: 2457 + 53 + 57 = 2567.")
     print("Caveat: independent proof QA and PDF build status are separate.")
 
 
