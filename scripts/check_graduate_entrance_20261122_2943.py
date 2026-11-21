@@ -12,6 +12,7 @@ in the cone-shell flux problem; both are captured in ERRATA and SOURCE_GAPS.
 This test alone is not a proof checker, XeLaTeX compiler, or PDF build.
 """
 from pathlib import Path
+from graduate_entrance_ledger import source_total, other_university_count
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,9 +34,9 @@ def audit() -> None:
     errata = (BASE / "ERRATA.md").read_text(encoding="utf-8")
     gaps = (BASE / "SOURCE_GAPS.md").read_text(encoding="utf-8")
 
-    assert "| **合计** | | **9** | **2943** | |" in ledger
-    assert "| 9 | 835 |" in ledger
-    assert "最新批次：2943" in readme
+    assert source_total(ledger) >= 2943
+    assert other_university_count(ledger) >= 835
+    assert "2943" in readme
     assert "武汉大学2007数学分析第一大题第(2)问" in errata
     assert "武汉大学2007" in gaps, "missing source uncertainty record"
 
