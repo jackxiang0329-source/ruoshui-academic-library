@@ -12,7 +12,7 @@ PATTERN = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 def main():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **16** | **2761** | |" in ledger
+    assert "| **合计** | | **24** | **2769** | |" in ledger
     assert "中国科学技术大学专卷" in master
     found = set()
     for filename, expected in CASES.items():

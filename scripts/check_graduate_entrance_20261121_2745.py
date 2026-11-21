@@ -17,7 +17,7 @@ def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **16** | **2761** | |" in ledger, "ledger mismatch"
+    assert "| **合计** | | **24** | **2769** | |" in ledger, "ledger mismatch"
     assert "| 博士家园各院校专卷（中科院专卷之外） |" in ledger
     assert "**2745" in readme or "2745" in readme
     names = []
