@@ -22,8 +22,8 @@ def main():
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **21** | **2790** | |" in ledger, "current ledger"
-    assert "| 21 | 682 |" in ledger, "current other-universities count"
+    assert "| **合计** | | **29** | **2798** | |" in ledger, "current ledger"
+    assert "| 29 | 690 |" in ledger, "current other-universities count"
     assert "2769" in readme, "README"
     labels = set()
     for fname, (school, year) in PARTS.items():

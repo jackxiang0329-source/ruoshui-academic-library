@@ -20,8 +20,8 @@ def main() -> None:
     master = (BASE / "main.tex").read_text(encoding="utf-8")
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **21** | **2790** | |" in progress, "latest total"
-    assert "| 21 | 682 |" in progress, "other-university category total"
+    assert "| **合计** | | **29** | **2798** | |" in progress, "latest total"
+    assert "| 29 | 690 |" in progress, "other-university category total"
     assert "2761" in readme, "README not updated"
     ids = set()
     count = 0
