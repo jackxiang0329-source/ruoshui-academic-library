@@ -29,8 +29,8 @@ PROBLEM_END = re.compile(r"\\end\{examproblem\}")
 def main() -> None:
     main_text = (EXAMS / "main.tex").read_text(encoding="utf-8")
     progress = (EXAMS / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **53** | **2284** | |" in progress, (
-        "source ledger does not total 2284"
+    assert "| **合计** | | **86** | **2370** | |" in progress, (
+        "source ledger does not total 2370"
     )
     seen: set[str] = set()
     count = 0
@@ -68,7 +68,7 @@ def main() -> None:
             tex.name, "duplicate labels compared with preexisting exam problems"
         )
     print("OK: 74 PDF-sourced items; 74 solutions; distinct labels; 7 master inputs.")
-    print("Ledger: 1783 + 74 + 54 + 63 + 60 + 68 + 56 + 73 + 53 = 2284 original-source entries.")
+    print("Ledger: 1783 + 74 + 54 + 63 + 60 + 68 + 56 + 73 + 53 + 86 = 2370 original-source entries.")
     print("Note: scan/math review and PDF compilation are separate checks.")
 
 
