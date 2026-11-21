@@ -207,17 +207,17 @@
 
 第一、二章共第 1–210 题，已按第三版扫描件逐题核对题面和解析，题框标出题头所在的印刷页码和 PDF 页序。题头位于原书第 2–100 页，对应 PDF 第 9–107 页。
 
-第 211–299 题已于 2026-11-17 按同版扫描逐题复核，原题框更新为印刷页 102–140 / PDF 页序 109–147；第 282 题恢复严格结论并重写证明，第 283 题补直接积分估计。89 题的逐题记录见 [扫描映射表](qa/evidence/scan-audit-ch03.csv)，六类检查状态见 [质检记录](qa/quality-check.md)。本轮为既有题复核，不增加 1080 题总数。
+第 211–299 题已于 2026-11-17 按同版扫描逐题复核，原题框更新为印刷页 102–140 / PDF 页序 109–147；第 282 题恢复严格结论并重写证明，第 283 题补直接积分估计。89 题的逐题记录见 [扫描映射表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch03.csv)，六类检查状态见 [质检记录](qa/quality-check.md)。本轮为既有题复核，不增加 1080 题总数。
 
 第 300–419 题已于2026-11-17连续对照第三版原页复核，共120题，原书题头位于印刷页143–193（PDF页序150–200），第419题证明延续至印刷页194（第二分段PDF第1页，即整本PDF页序201）。已全部改为原书页码题框，逐题核验重点见 `qa/evidence/scan-audit-ch04-300-419.csv`，16项修订闭环见 `qa/evidence/revision-ch04-300-419.csv`。
 
 本轮修复第325题的历史误读、恢复第391题原假设、补强第361题右导数论证，并确认第397、398、399、417题的原印问题及适用范围；第337、410图同时修订。编号题仍合计1080题，本轮不重复增加题量。
 
-第 420–508 题已按同版扫描件再次复核，包括第四章末尾 65 题和第五章全部 24 题。题头在印刷页 194–237，对应整本 PDF 页序 201–244。逐题核验点见 [扫描映射表](qa/evidence/scan-audit-ch04-ch05-420-508.csv)。第 473 题恢复原题允许任意摆放的范围，第 478 题补足积分余项换序，第 480 题补零点右连续性的反例，第 508 题直接验证半角正切不可用处的原函数。
+第 420–508 题已按同版扫描件再次复核，包括第四章末尾 65 题和第五章全部 24 题。题头在印刷页 194–237，对应整本 PDF 页序 201–244。逐题核验点见 [扫描映射表](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch04-ch05-420-508.csv)。第 473 题恢复原题允许任意摆放的范围，第 478 题补足积分余项换序，第 480 题补零点右连续性的反例，第 508 题直接验证半角正切不可用处的原函数。
 
-第 509–648 题的两批定积分复核稿已合并。逐题定位与检查记录见[第 509–577 题](qa/evidence/scan-audit-ch06-509-577.csv)和[第 578–648 题](qa/evidence/scan-audit-ch06-578-648.csv)，覆盖定积分、反常积分和含参变量积分。
+第 509–648 题的两批定积分复核稿已合并。逐题定位与检查记录见[第 509–577 题](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch06-509-577.csv)和[第 578–648 题](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch06-578-648.csv)，覆盖定积分、反常积分和含参变量积分。
 
-第七章第 649–776 题已对照第三版扫描件完成本轮复核。题头位于原书印刷页 318–382，对应整本 PDF 页序 325–389，第 776 题解延续至印刷页 383。见[逐题检查记录](qa/evidence/scan-audit-ch07-649-776.csv)及[勘误](ERRATA.md)。
+第七章第 649–776 题已对照第三版扫描件完成本轮复核。题头位于原书印刷页 318–382，对应整本 PDF 页序 325–389，第 776 题解延续至印刷页 383。见[逐题检查记录](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-deep-simplify-2026-11-22/books/problem-solving-essence/qa/evidence/scan-audit-ch07-649-776.csv)及[勘误](ERRATA.md)。
 
 [LaTeX 主文件](main.tex)共用讲义排版及仓库内的 ElegantBook 4.7。按[仓库编译说明](../../docs/build.md)安装依赖后，在根目录运行 `make problem-solving-essence`，输出到 `build/problem-solving-essence/main.pdf`。
 
