@@ -1,13 +1,13 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-11-20。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-11-22。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：17 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：19 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
 | 中文书名（点击进入工程） | 英文原名 | 原著作者 | 领域 | 当前阶段 |
-|---|---|---|---|---|
+|---|---|---|---|---
 | [《数学可视化：用图像理解数学》](books/math-made-visual-cn/) | *Math Made Visual: Creating Images for Understanding Mathematics* | Claudi Alsina、Roger B. Nelsen | 数学可视化与几何 | 正文与附录译排已完成；新一组六轮严格复核进行到第3/6轮。 |
 | [《四边形的宝库》](books/cornucopia-quadrilaterals-zh/) | *A Cornucopia of Quadrilaterals* | Claudi Alsina、Roger B. Nelsen | 平面几何 | main 仅收录前言、第1章及第2章部分初译；工作PR #5 已推进到原PDF物理第271页（第5/6批），尚未合并。 |
 | [《证明：一本长篇数学教科书》](books/proofs-long-form-zh/) | *Proofs: A Long-Form Mathematics Textbook* | Jay Cummings | 证明方法与数学基础 | 计划10轮；第1/10轮（第一章1.1—1.4、28道习题）已合并到main，其余部分未译。 |
@@ -25,6 +25,8 @@
 | [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/) | *Задачи студенческих математических олимпиад с указаниями и решениями* | 贝尔科维奇、费季、什雷科夫 | 大学数学竞赛、俄语译稿 | 旧库 30 份原始文件中 29 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1–10 章、附录 A–G 和部分习题的答案与提示已译完。第二十六批译入 46 组选答与提示共 194 条，累积 PDF 248 页。 |
 | [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–9 章正文、章末习题和文献说明已译完。第二十六批译入 §§9.5.3–9.7、43 道题和 33 条参考文献，累积 PDF 318 页。 |
+| [《差分方程及其应用》](books/raffoul-difference-equations-applications-zh/) | *Difference Equations and Applications* | Youssef N. Raffoul | 差分方程、有限差分、离散动力系统与稳定性 | 新建译著工程；第一章开篇（原 PDF 物理第17—22页至例1.2之前）已初译，剩余章节未译。 |
+| [《差分方程：导论与应用》](books/kelley-peterson-difference-equations-zh/) | *Difference Equations: An Introduction with Applications* | Walter G. Kelley、Allan C. Peterson | 差分方程、线性递推、离散动力学及应用 | 已新建独立 LaTeX 工程；本轮上传 DjVu 尚无法可靠解码，未开始正文逐页翻译。 |
 
 ## 二、逐书介绍与资源
 
@@ -300,6 +302,38 @@
 **源文件：** [本书工程](books/mickens-difference-equations-zh/) · [进度台账](books/mickens-difference-equations-zh/progress.md) · [质检记录](books/mickens-difference-equations-zh/quality-check.md)
 **PDF：** [已发布版本（私有仓库，需有访问权限）](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/download/difference-equations-zh-batch-26/mickens-difference-equations-zh.pdf)
 **说明：** 第三版，CRC Press。从原印第 515 页附录「常用数学关系式」续译。
+
+### 18. 《差分方程及其应用》
+
+**英文原名：** *Difference Equations and Applications*（2025）  
+**原著作者：** Youssef N. Raffoul  
+**学科方向：** 差分方程、有限差分、离散动力系统与稳定性
+
+**内容简介：** 研究差分演算、线性差分方程、Z 变换、差分系统、稳定性、Lyapunov 函数和参数变分法，附 Banach 空间基础。
+
+**翻译进度：** 新建译著工程；第一章开篇（原 PDF 物理第17—22页至例1.2之前）已初译，剩余章节未译。
+
+**质检说明：** 已对照原 PDF 页图复核本轮定义、差分公式和基础例题；全书覆盖、图表、PDF视觉和可复现构建尚未验收。
+
+**源文件：** [本书工程](books/raffoul-difference-equations-applications-zh/) · [进度台账](books/raffoul-difference-equations-applications-zh/progress.md) · [质检记录](books/raffoul-difference-equations-applications-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**说明：** 原著第一版，Academic Press/Elsevier，2025；当前以用户上传的544页PDF为依据，保留精准续译断点。
+
+### 19. 《差分方程：导论与应用》
+
+**英文原名：** *Difference Equations: An Introduction with Applications*（2001）  
+**原著作者：** Walter G. Kelley、Allan C. Peterson  
+**学科方向：** 差分方程、线性递推、离散动力学及应用
+
+**内容简介：** 第二版差分方程教材；书目已核实，源文件章节、公式、图形与习题须待逐页读取后完整记录。
+
+**翻译进度：** 已新建独立 LaTeX 工程；本轮上传 DjVu 尚无法可靠解码，未开始正文逐页翻译。
+
+**质检说明：** 源文件解析阻塞；Q1—Q6 未完成，不作公式、章节和 PDF 通过的虚假声明。
+
+**源文件：** [本书工程](books/kelley-peterson-difference-equations-zh/) · [进度台账](books/kelley-peterson-difference-equations-zh/progress.md) · [质检记录](books/kelley-peterson-difference-equations-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**说明：** 第二版，Academic Press，2001；作者依据公开书目确认，仍需与上传 DjVu 扉页交叉验证。
 
 ## 三、后续新增图书的维护方法
 
