@@ -15,10 +15,11 @@
 - `chapters/chapter-01-part-14.tex` — §1.4，原PDF45—57页；
 - `chapters/chapter-02.tex` — 第2章§2.1一阶差分方程（原PDF58—65页）；
 - `chapters/chapter-02-part-21-apps.tex` — §2.1.2应用（原PDF66—72页，在§2.1.3前截止）；
+- `chapters/chapter-02-part-21-logistic.tex` — §2.1.3离散Logistic模型开篇（物理72—75页）及原印勘误；
 - `progress.md`、`quality-check.md`、`terminology.md`、`errata.md`、`figure-audit.md`：精确范围及六类质检证据。
 
 ## 编译与边界
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第72页下半页§2.1.3离散Logistic模型。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第76页§2.1.3剩余的图2.3及后续内容。
