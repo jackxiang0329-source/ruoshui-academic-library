@@ -28,7 +28,7 @@ PROB = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
 def main() -> None:
     progress = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
-    assert "| **合计** | | **33** | **2636** | |" in progress, (
+    assert "| **合计** | | **14** | **2650** | |" in progress, (
         "latest original-source count should be 2603"
     )
     maintex = (BASE / "main.tex").read_text(encoding="utf-8")
