@@ -124,5 +124,25 @@ class RaffoulSourceFiguresRound9(unittest.TestCase):
         self.assertNotIn("random.",source)
 
 
+    def test_214_original_figure2_caption_counters_and_labels(self):
+        chapter2=(BOOK/"chapters/chapter-02.tex").read_text()
+        chapter21=(BOOK/"chapters/chapter-02-part-21-logistic.tex").read_text()
+        bodies=[chapter2,chapter21]+[read("raffoul-figure-2-"+str(n)+".tex") for n in range(3,7)]
+        for n,source in enumerate(bodies,1):
+            self.assertIn(r"\caption{",source)
+            self.assertIn("fig:raffoul-2-"+str(n),source)
+        self.assertNotIn(r"\caption{图 2.1：",chapter2)
+        self.assertNotIn(r"\caption{图2.2：",chapter21)
+
+    def test_215_figure2_6_rational_and_figure5_source_order(self):
+        source=read("raffoul-figure-2-6.tex")
+        self.assertIn("3.7/(1+0.9*",source)
+        self.assertNotIn("exp(",source)
+        chapter=(BOOK/"chapters/chapter-05.tex").read_text()
+        offsets=[chapter.index(r"\input{figures/raffoul-figure-5-"+str(n)+".tex}")
+                 for n in (1,2,3)]
+        self.assertEqual(offsets,sorted(offsets))
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
