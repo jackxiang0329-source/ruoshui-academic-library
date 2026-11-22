@@ -1,19 +1,33 @@
-# 黎曼猜想：证明思路（49页）
+# 黎曼猜想：证明思路（53页）
 
-本版沿原44页稿推进局部算术整性；对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
+本版在原49页稿基础上，补全 Weierstrass σ 加法公式与形式群立方整性的纸面推导；此前沿原44页稿推进局部算术整性，对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
 
 ## 最新文件
 
-- [RH_Proof_49p.tex](RH_Proof_49p.tex)：49页主 LaTeX 源码（使用下列四个章节文件）
+- [RH_Proof_53p.tex](RH_Proof_53p.tex)：53页主 LaTeX 源码（引用下列五个章节文件）
+- [SigmaCube_F1.tex](SigmaCube_F1.tex)：σ 加法、平行四边形整性、立方分解与曲线 F1
+- [RH_Proof_49p.tex](RH_Proof_49p.tex)：历史49页主 LaTeX 源码
 - [IP_F1_source_proof.tex](IP_F1_source_proof.tex)：积分坐标提升、正反两向证明、椭圆曲线 F1 运输
 - [PairRules_Dwork.tex](PairRules_Dwork.tex)：Dwork 整性判据与双扩张配对规则
 - [B4_biextension_proof.tex](B4_biextension_proof.tex)：两种差分同余与驯性轨道平均
 - [B4_to_real_kernel.tex](B4_to_real_kernel.tex)：真实 theta 核的标准局部数据与 (B4)
 - [build.sh](build.sh)：XeLaTeX 两遍编译
 
-编译环境需 XeLaTeX、ctex、TikZ、Noto Serif/Sans CJK SC。在本目录执行 `bash build.sh`，输出 `RH_Proof_49p.pdf`。
+编译环境需 XeLaTeX、ctex、TikZ、Noto Serif/Sans CJK SC。在本目录执行 `bash build.sh`，输出 `RH_Proof_53p.pdf`。
 
-## 本轮新闭合的数学引理
+## 本版新增的立方积分推导
+
+在 `CurveHyp` 的全部条件（尤其是整系数级数 `c`，`c(0,0)=-1`）和正规化 σ 加法公式成立时，严格推出
+
+\[\operatorname{par}_F\phi=-\log(-c),\qquad \exp(\operatorname{par}_F\phi)=(-c)^{-1}\in\mathcal O[[X,Y]].\]
+
+令 `B=[1/2]_F(F(Y,Z))`、`C=[1/2]_F(F(Y,[-1]_F Z))`、`A=F(X,B)`，则
+
+\[\Delta_F^3\phi=\Pi_\phi(A,B)-\Pi_\phi(A,C)+\Pi_\phi(B,C)-\Pi_\phi(B,B).\]
+
+这个四项恒等式及其整性后果现有完整纸面证明，故在给定几何输入下 `f1O` 的代数后半段已经闭合。**仍需从真实 Weierstrass 整模型证明 `CurveHyp` 中 `c` 的全部系数整性，并落实 `AddSgStar` 与真实模型的兼容性**；不能据此宣称完整证明链无条件闭合。
+
+## 此前已闭合的数学引理
 
 记 $q=p^2$、$\sigma$ 为无分歧整环的 Frobenius 提升，
 \[
@@ -32,10 +46,13 @@
 
 ## 仍在引用的实际椭圆曲线输入
 
-`f1O` 用曲线立方积分公式（`cube`、`parO`）建立 Weierstrass 模型上的三变量指数整性。该深层定理在49页中文稿中尚未独立重证。全局的十一类损失 (III.138)、余体积周期 (S6) 及主不等式 (M) 也没有独立全部闭合。
+`f1O` 用曲线立方积分公式（`cube`、`parO`）建立 Weierstrass 模型上的三变量指数整性。53页稿已经展开 `parO → cube → f1O` 的形式代数传递，但仍以真实曲线的 σ 加法公式、`CurveHyp` 的整性数据及实际模型识别为输入。全局的十一类损失 (III.138)、余体积周期 (S6) 及主不等式 (M) 也没有独立全部闭合。
 
 ## Lean 源码追踪
 
+- [CurveHyp 精确定义](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/FrobeniusFibreCurves/CurveHyp.lean)
+- [parO 的曲线整性推导](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/FrobeniusFibreCurves/LogarithmicSubstitution/InVarAddInVarNeZero.lean)
+- [cube_identity 的四项代数恒等式](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/FrobeniusFibreCurves/LogarithmicSubstitution/ConstantCoeffEqZeroOfParallelogram.lean)
 - [IP 定义与前提](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/LetterShift.lean)
 - [原积分提升定理](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/IpNormPowSubPowLe.lean)
 - [F1 的运输](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/CoboundaryCommutesHomomorphism.lean)
