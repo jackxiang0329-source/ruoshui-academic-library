@@ -217,3 +217,10 @@
 - 测试脚本：scripts/test_raffoul_ch1_ch2.py含32方法，本轮在工作容器已对等价逻辑32项实测通过；scripts/test_raffoul_ch3_ch4.py含25方法已提交，相关关键公式用独立Python/SymPy验证，但整套25项缺乏执行日志；既有scripts/test_raffoul_math_qa.py含55方法，不宣称全套55已运行。
 - 全书静态二次冻结审查以271bb20729e73f2ce809e778e6d7f9c3af6b92bc为基准，main.tex直接输入105份、451440字符、313标签、370引用，缺失文件/失效引用/标签重复/LaTeX环境不配对均为0；原始GitHub数据见qa/2026-11-22-cross-reference-round3.json。
 - 新增GitHub Actions专用Raffoul workflow，然而作业依旧无runner、steps=0而失败，完整Python/XeLaTeX/PDF视觉仍没有可用的成功验收记录。下一阶段应先补原书尚未逐题审完的Ch2和Ch3前段，再继续数学二审、TikZ原图与编译测试。
+
+
+### 第三轮后续补齐第二章全部原编号习题1—67（2026-11-22）
+
+直接新增并接入第二章2.1—2.3（3题）、2.21—2.34（14题）、2.35—2.46（12题），同时更新2.47、2.48与2.51题解（3题），2.60已在原题后严证。初译仓库第1—4章现共有**132个不同原编号题目纳入数学严解/纠错记录**，并非每题最终审校通过。
+
+特别修复源PDF物理第116页习题2.34跨页要求：Fibonacci型数列相邻项比值极限，源文漏译处已补回。新测试脚本scripts/test_raffoul_ch2_mid.py含25方法，尚未全套执行确认。相应进度与Q1—Q6风险在qa/2026-11-22-strict-qa-round3-exercise-audit.md有可核查记录。当前main.tex直接输入108条，前105文件全量静态审查+新增改动文件差异审查结果缺失引用0；XeLaTeX/图形/PDF/CI依然未获得全书成功验收。
