@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：献辞、前言、完整第1章及第2章至原PDF物理第116页（§2.4.4习题2.34）。第一章35道习题和第二章习题2.1—2.34均已录入。图2.3—2.6尚未准确复绘；XeLaTeX、PDF视觉、完整数学终审均未验收。严格数学终审及完整PDF视觉验收尚未完成；第2章其余部分、第3—7章、附录、文献与索引仍未翻译。
+当前初译：**献辞、前言、第1章全章；第2章§2.1—§2.8全章（含习题2.1—2.67和本章参考文献）；第3章§3.1—§3.3及习题3.1—3.23**。对应最新可追溯断点为原PDF物理第183页§3.4卷积开篇。全书其余章节尚未翻译，数学二校、旧图2.4数值复绘和完整XeLaTeX/PDF视觉仍未验收。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第116页§2.5待定系数法的开头（随后接第117页）。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第183页§3.4卷积开篇及定义3.4.1。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -41,3 +41,16 @@
 - `chapters/chapter-02-part-24-exercises.tex`：§2.4.4原著习题2.24—2.34全部题目与子问。
 
 本轮从源PDF第76页续至第116页，文字和数学公式完成初译；数学二校、图2.3—2.6复绘、出版PDF编译均未通过完整验收。
+
+## 最新新增源码：原PDF物理第116—183页
+
+- `chapters/chapter-02-part-25.tex`、`chapter-02-part-25-exercises.tex` — §2.5待定系数法、例2.18—2.22、表2.1和习题2.35—2.37；
+- `chapters/chapter-02-part-26.tex`、`chapter-02-part-26-exercises.tex` — §2.6参数变分定理及证明、例2.23、习题2.38—2.41；
+- `chapters/chapter-02-part-27.tex` — §2.7反求方程、例2.24—2.25、习题2.42—2.46；
+- `chapters/chapter-02-part-28.tex`、`chapter-02-part-28-exercises.tex` — §2.8非线性方程变换、例2.26—2.30、习题2.47—2.67；
+- `chapters/chapter-02-bibliography.tex` — 原著第2章参考文献；
+- `chapters/chapter-03.tex` — 第3章导言与§3.1定义、存在性与唯一性；
+- `chapters/chapter-03-part-32.tex`、`chapter-03-part-32-exercises.tex` — §3.2基本Z变换与习题3.1—3.4；
+- `chapters/chapter-03-part-33a.tex`、`chapter-03-part-33b.tex`、`chapter-03-part-33-exercises.tex` — §3.3伸缩、移位、初终值及周期变换、例3.2—3.9、习题3.5—3.23。
+
+所有新增文件通过`main.tex`按原书顺序输入。源码已提交与PDF构建成功是不同的质量状态，必须以CI及独立数学复核结果为准。
