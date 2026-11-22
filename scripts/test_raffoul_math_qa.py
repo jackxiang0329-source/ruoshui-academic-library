@@ -3,7 +3,7 @@
 
 Source pages: PDF physical pp409, 419-422, 444-445, 480-486, 491-493,
 495-497. Necessary QA regressions, NOT proof of whole-book correctness.
-No third-party packages required. Tested: 16/16 passed on 2026-11-22.
+No third-party packages required. Historical: 16/16 tested on 2026-11-22. Newer Chapter 1-2 tests require execution in a checked-out runtime.
 """
 from fractions import Fraction as Q
 from math import acos, comb, cos, factorial, isclose, sqrt
@@ -335,6 +335,25 @@ class ChapterOneTwoRegressionQA(unittest.TestCase):
                     self.assertEqual(1 + (n + 1) * y0, 0)
                     break
                 y = y / (1 + y)
+
+
+    def test_2_59_riccati_sign_and_initial_data(self):
+        # PDF physical pp145-146; exact counterexample to source q sign.
+        a, b, c, d = Q(1), Q(2), Q(3), Q(4)
+        x0, y0 = Q(0), Q(1)
+        y1 = (c + d * x0) * y0
+        x1 = (a + b * x0) / (c + d * x0)
+        y2 = (c + d * x1) * y1
+        p = -(d * c + b * d) / d
+        q_correct = d / d * (b * c - a * d)
+        q_printed = -q_correct
+        self.assertEqual((x1, y0, y1, y2), (Q(1, 3), Q(1), Q(3), Q(13)))
+        self.assertEqual((p, q_correct, q_printed), (Q(-5), Q(2), Q(-2)))
+        self.assertEqual(y2 + p * y1 + q_correct * y0, 0)
+        self.assertEqual(y2 + p * y1 + q_printed * y0, Q(-4))
+        # The printed y(0)=0 makes the substitution y(1)/y(0) undefined.
+        self.assertEqual(y0, 1)
+
 
 
 if __name__ == '__main__':
