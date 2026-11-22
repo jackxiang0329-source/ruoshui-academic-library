@@ -144,5 +144,16 @@ class RaffoulSourceFiguresRound9(unittest.TestCase):
         self.assertEqual(offsets,sorted(offsets))
 
 
+    def test_216_exact_second_period_doubling_threshold(self):
+        r=1+math.sqrt(6)
+        xplus=(r+1+math.sqrt((r-3)*(r+1)))/(2*r)
+        xminus=(r+1-math.sqrt((r-3)*(r+1)))/(2*r)
+        self.assertAlmostEqual(r*xplus*(1-xplus),xminus,delta=1e-12)
+        self.assertAlmostEqual(r*xminus*(1-xminus),xplus,delta=1e-12)
+        multiplier=r*(1-2*xplus)*r*(1-2*xminus)
+        self.assertAlmostEqual(multiplier,-r*r+2*r+4,delta=1e-12)
+        self.assertAlmostEqual(multiplier,-1,delta=1e-12)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
