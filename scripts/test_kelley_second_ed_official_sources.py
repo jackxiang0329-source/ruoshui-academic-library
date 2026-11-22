@@ -11,6 +11,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 BOOK=ROOT/"books/kelley-peterson-difference-equations-zh"
 SOURCE=BOOK/"qa/2026-11-22-official-second-ed-sources-round21.md"
+SOURCE24=BOOK/"qa/2026-11-22-strict-qa-round24.md"
 MAIN=BOOK/"main.tex"
 
 
@@ -111,6 +112,37 @@ class KelleyRound21OfficialSourceAudit(unittest.TestCase):
         s=SOURCE.read_text(encoding="utf-8")
         self.assertIn("同版原件版权页",s)
         self.assertIn("原始目标URL",s)
+
+
+    def test_21_visual_pdf_rejection_report_exists(self):
+        self.assertTrue(SOURCE24.is_file())
+
+    def test_22_rejected_author_sample_pdf_is_explicit(self):
+        s=SOURCE24.read_text(encoding="utf-8")
+        self.assertIn("https://www.math.unl.edu/~apeterson1/sample_book.pdf",s)
+
+    def test_23_rejected_sample_is_wrong_title(self):
+        s=SOURCE24.read_text(encoding="utf-8")
+        self.assertIn("Dynamic Equations on Time Scales",s)
+        self.assertIn("Difference Equations: An Introduction with Applications",s)
+
+    def test_24_rejected_sample_is_wrong_author_pair(self):
+        s=SOURCE24.read_text(encoding="utf-8")
+        self.assertIn("Martin Bohner",s)
+        self.assertIn("Allan Peterson",s)
+        self.assertIn("Walter G. Kelley",s)
+
+    def test_25_rejection_has_visual_title_page_evidence(self):
+        s=SOURCE24.read_text(encoding="utf-8")
+        self.assertIn("首页",s)
+        self.assertIn("截图检查",s)
+        self.assertIn("物理第1页",s)
+
+    def test_26_caution_against_false_second_edition_page_claims(self):
+        s=SOURCE24.read_text(encoding="utf-8")
+        for mark in ("0页","0道","0张"):
+            self.assertIn(mark,s)
+        self.assertIn("不能将同目录的sample_book.pdf误当其后续链接",s)
 
 
 if __name__=="__main__":
