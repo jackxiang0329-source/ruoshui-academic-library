@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Raffoul §6.5 Example 6.17: maximal forward-invariant Euclidean ball.
 
-All dynamical tests here use Fraction without tolerance. Source TeX
-claims are explicit translator-independent Q2 mathematical strengthenings;
+Symbolic identities and short-horizon proofs use exact Fraction arithmetic;
+long-horizon trajectory smoke tests use float with explicit tolerance
+because quadratic recurrences make exact fractions exponentially expensive.
+Source TeX claims are independent Q2 mathematical strengthenings;
 no English PDF pagination/Q1 fidelity is asserted by this test.
 """
 from fractions import Fraction as F
@@ -77,10 +79,12 @@ class RaffoulRound25OptimalBall(unittest.TestCase):
             xp,yp=step(x,y)
             self.assertLessEqual(energy(xp,yp),A)
 
-    def test_11_invariance_twenty_steps(self):
+    def test_11_invariance_sixty_steps_float_smoke(self):
+        # Do not iterate exact Fraction 60 times: quadratic recurrence
+        # squares denominator sizes and would make CI prohibitively slow.
         for x,y in grid()[::7]:
-            for u,v in orbit(x,y,20):
-                self.assertLessEqual(energy(u,v),A)
+            for u,v in orbit(float(x),float(y),60):
+                self.assertLessEqual(energy(u,v),float(A)+1e-12)
 
     def test_12_sos_identity_exact_on_grid(self):
         for x,_ in grid():
@@ -134,11 +138,13 @@ class RaffoulRound25OptimalBall(unittest.TestCase):
             x4,y4=orbit(x,y,4)[-1]
             self.assertLessEqual(energy(x4,y4),TWO_STEP**2*energy(x,y))
 
-    def test_24_all_time_energy_floor_h_over_two(self):
+    def test_24_long_time_float_energy_floor_h_over_two(self):
+        # Exact algebraic result proved in TeX; numerical regression only.
         for x,y in grid()[::11]:
-            e0=energy(x,y)
-            for h,(u,v) in enumerate(orbit(x,y,30)):
-                self.assertLessEqual(energy(u,v),TWO_STEP**(h//2)*e0)
+            e0=float(energy(x,y))
+            for h,(u,v) in enumerate(orbit(float(x),float(y),60)):
+                self.assertLessEqual(energy(u,v),
+                                     float(TWO_STEP)**(h//2)*e0+1e-12)
 
     def test_25_normalized_two_step_ratio_sample(self):
         for x,y in grid()[::13]:
