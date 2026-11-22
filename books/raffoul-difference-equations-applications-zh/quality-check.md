@@ -421,3 +421,10 @@ Kelley–Peterson第2版仍无同版次可读取的原件，不冒造翻译或�
 全部修订直接进入chapters/chapter-05-part-56.tex。原书反射鞍点引用的图5.5(f)目前译校采用正特征值普通鞍点示例，数学轨道正确但不反映负特征值每步反射，已在figures/raffoul-figure-5-5.tex及figure-audit.md明确Q1/Q3待验。Q5整书编译及全PDF视觉仍未通过。
 
 独立Python Fraction实际执行**20,720条鞍点/反射断言+46,840条Jordan矩阵/递推断言，共67,560条均PASS**，另有严格源对数曲线反例独立通过。新增**22+26=48个Python unittest方法定义**，分别在scripts/test_raffoul_round13_saddle_source.py和scripts/test_raffoul_round13_jordan_original.py，均加入严格CI；不冒称48/48已在远端实际执行。此前417加48，现累计**465方法定义**，非465/465执行通过。旧270原题编号Q2审校覆盖仍不重复计数。Kelley第二版原文Q1=0页、Q2=0题，不混算；整书Q1—Q6尚未达到出版终验。
+
+
+## 第十四轮Q1/Q2：来源346—356页线性化、Schur边界与LaSalle反例（2026-11-22）
+
+本轮直接逐页渲染用户原Raffoul 2025 PDF物理346—356页并与正式chapters/chapter-05-part-57a.tex校对。[第十四轮完整报告](qa/2026-11-22-strict-qa-round14.md)证明原印346页$x_2^*=f_1$错用函数名、347页Taylor四项缺扰动乘子、350页非线性Lemma5.1的Schur“当且仅当”错误、352页Gronwall估计丢前置$G$、354页无条件“线性不稳定=>非线性不稳定”的定理5.7.3错误。尤其给出光滑ODE时间1离散映射的**真正反例**：连续系统$\dot u=v,\dot v=-u^3-v^3$有径向无界$V=u^4/4+v^2/2$、$\dot V=-v^4$，LaSalle证明非线性全局AS；但时间1映射导数是$A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$，其线性离散系统不稳定，且余项$g=o(\|z\|)$，完全满足原印小量条件。不能再称此定理问题“仅证据不足”；结论在单位Jordan边界实为**假**。例5.17又以精确$V_{n+1}=(1-x_n^2)^2V_n$证明原点**局部AS**（强于原书只说稳定）。
+
+已直接修改正式章节并新增两个数学Python脚本：30个线性化unittest方法定义（其中26项数学专项本地真实26/26 PASS，余下4项来源标记在GitHub文件单独核验），12个例5.17方法本地真实12/12 PASS。另对最新GitHub文件进行了8/8独立源码/证明检查。两份脚本均已入严格GitHub Actions。原仓库此前**465个方法定义**、本轮+42=**507个方法定义**、总**23份Raffoul数学测试脚本**，不能说507/507全跑。旧**270道不同编号题**有可追踪Q2材料，不增加新题数。当前仍缺完整ElegantBook整书两遍XeLaTeX、544页逐式翻译校对、PDF逐页视觉及Q1—Q6出版终验。Kelley–Peterson第二版原件仍不可靠可读，Q1原文0页、Q2原题0题，严格分账。
