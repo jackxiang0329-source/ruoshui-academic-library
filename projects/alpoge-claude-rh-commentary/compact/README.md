@@ -1,4 +1,15 @@
-# 黎曼猜想：证明思路（85页）
+# 黎曼猜想：证明思路（90页）
+
+## 90页版：第一类局部计数与离散赋值格指数
+
+- [RH_Proof_90p_full.tex](RH_Proof_90p_full.tex)：完整可独立编译的 LaTeX
+- [RH_Proof_90p.tex](RH_Proof_90p.tex)：模块化主文件，包含新增章节
+- [AuxBlock8_Conclusion1_proof.tex](AuxBlock8_Conclusion1_proof.tex)：局部计数、包络比较、DVR 格指数与格长度传递
+
+对照 `SmallOrderPrimes.lean`，明确 `AuxBlock8.Conclusion1` 包含两项不同结论：逐项增益 $0\le g_j\le4Ta/p$，以及实际素数和与增益的比较。由 `lo_le_loG`、`fl_le_flG` 和重编号严格传递到 `LinkG_at`。另独立证明离散赋值环上 $\operatorname{length}_R(\Lambda/A\Lambda)=v(\det A)$，并列出用于真实局部格所需的结构输入。
+
+**闭合范围：**新增章节的单调性、格长度与有限和传递引理已纸面闭合；`KudlaFamilyStatement` 与 `AuxBlock8.Conclusion1` 的上游算术证明仍须沿源码核证。此版没有宣称黎曼猜想的完整证明。
+
 
 ## 最新增订：真实格的局部增益接口
 
