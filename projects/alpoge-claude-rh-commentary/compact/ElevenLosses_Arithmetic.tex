@@ -1,0 +1,207 @@
+\Page{十一项损失的精确结构}{III.6；WindowSettingSatisfiable}
+固定一个平移 $u$，把所有估计写在同一组参数上。为区别局部误差与总和，置
+\[
+  U=|T|mb,\qquad
+  s(x)=100K\frac{x^{4\varepsilon}}x,\qquad
+  \mathscr{D}=\sum_{\nu=1}^{11}\mathscr{D}_\nu.
+\]
+这里 $m$ 是提升数，$T$ 是标签集，$b>0$ 是单位预算，$K$ 是参数上界常数。Lean 中对应的名称依次为
+\[
+ \texttt{unitU},\quad\texttt{sg},\quad\texttt{tDetD}.
+\]
+这十一项与素数的四分类并非一一对应：分类用来控制局部缺口，而预算列表还包括取整、阶数、窄带和辅助素数的专门修正。
+\vspace{2mm}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}c p{31mm} X@{}}
+\toprule
+编号&Lean 中的预算&数学来源\\\midrule
+$1$&\texttt{tFloors}&阶乘赋值和局部整除指数的取整误差\\
+$2$&\texttt{tCp}&受控的素数 $C_p$ 局部损失\\
+$3$&\texttt{tPrLow}&低素数段的一般误差\\
+$4$&\texttt{tPrHigh}&高素数段的线性主系数及余误差\\
+$5$&\texttt{tOr}&非标准轨道及轨道长度误差\\
+$6$&\texttt{tOutD}&被服务素数上的未服务标签\\
+$7$&\texttt{tOrders}&阶数与轨道分母的统一估计\\
+$8$&\texttt{tBand}&临界窄带中的素数幂\\
+$9$&\texttt{tHigh}&高区间截断损失\\
+$10$&\texttt{tD}&特别素数 $d$ 的奇幂项\\
+$11$&\texttt{tSecondD}&被整体丢弃的第二类候选素数\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{精确分组。} 按照 \texttt{tDetD} 定义，第 $6$ 项取自 \texttt{tOutD}，第 $11$ 项取自 \texttt{tSecondD}，不是较旧的 \texttt{tBad} 或 \texttt{tSecondIo}。与此同时，分母指标另由 \texttt{tIoD} 计算，\emph{不在上述十一项之内}。
+
+\Page{预算的逐项表达式}{III.6；WindowSettingSatisfiable}
+沿 Lean 参数 $P$ 的记号，以下略去 $P$ 的显式参数，写 $X'=P.Xp$, $X''=P.Xpp$, $a=P.a$, $C=P.C$，并令 $T=|T|$。各项首先是精确定义，而非估计：
+\begin{align*}
+ \mathscr D_1&=2Cm fX''\bigl(N^2\log a+2(\log a)^2\bigr),\\
+ \mathscr D_2&=2CS_k\log(2a)\,mTX'',\\
+ \mathscr D_3&=2(\log4)\,mTp_0Q_1,\\
+ \mathscr D_4&=2(\log4)\,mTX'Q_2,\\
+ \mathscr D_5&=2CmT\,\ell_x a\biggl[
+  \Bigl(\frac{L_a}{k}+\frac1{K_0}\Bigr)(\log X'+\log4)
+  +\frac{2(\log(p_0-1)+1)}{p_0-1}\biggr],\\
+ \mathscr D_6&=4amT\,x^{-2+\varepsilon},\\
+ \mathscr D_7&=\frac{4amTC_{\rm ord}J_{\rm ord}}{2^{e_2}}
+  \Bigl[\log\bigl(2^{e_2}\max(Y,X'')\bigr)\Bigr]^2,\\
+ \mathscr D_8&=4amT I_b\Bigl(4\rho+\frac1{p_0}\Bigr)\log(2X'),\\
+ \mathscr D_9&=2mT\log(2X'')\bigl(a\theta^2+w''\theta\bigr),\\
+ \mathscr D_{10}&=2amT\,\frac{\log d}{d},\\
+ \mathscr D_{11}&=2amT\,x^{-9}.
+\end{align*}
+$C_{\rm ord}=P.Cord$ 是阶数平均界的常数，避免与 $C=P.C$ 混淆。其余符号是 \texttt{Par} 的参数；本页仅固定预算的准确结构，不额外宣称这些量已经满足大小条件。实际应用须以同一组 \texttt{WindowsD}、\texttt{LargeX} 约束验证全部十一项。
+
+\Page{未服务标签的加权损失}{III.3、III.6；out\_discriminant\_bound}
+对素数 $p\ge2$，若各指数系数满足 $a_t\le a$，则奇指数几何级数直接给出
+\begin{equation}\tag{L1}
+ 0\le V(j,t,p)\le a_t\sum_{r\ge0}p^{-(2r+1)}
+ =a_t\frac{p}{p^2-1}\le\frac{4a}{3p}.
+\end{equation}
+因此未服务标签在素数 $p$ 处的代价至多
+\begin{equation}\tag{L2}
+ 2\log p\sum_{j=1}^m\sum_{t\in T\setminus T_p}V(j,t,p)
+ \le\frac{8am}{3}\frac{\log p}{p}|T\setminus T_p|
+ \le4am\frac{\log p}{p}|T\setminus T_p|.
+\end{equation}
+第二个上界采取与 Lean 的 \texttt{out\_discriminant\_bound} 相同的宽松常数 $4$，用于统一后续预算。
+
+\textbf{命题 18。} 设 $\mathcal P$ 是被服务的素数集，$\mathcal R$ 是有坏轨道计数的素数集；并设
+\[
+  p\in\mathcal P,\ T\setminus T_p\ne\varnothing
+   \ \Longrightarrow\ p\in\mathcal R,
+  \quad T\setminus T_p\subseteq\{t\in T:\operatorname{Bad}(p,t)\}.
+\]
+若
+\begin{equation}\tag{L3}
+ \sum_{p\in\mathcal R}\frac{\log p}{p}
+     \#\{t\in T:\operatorname{Bad}(p,t)\}
+ \le |T|x^{-2+\varepsilon},
+\end{equation}
+则
+\begin{equation}\tag{L4}
+ 2\sum_{p\in\mathcal P}\log p
+       \sum_{j,t\notin T_p}V(j,t,p)
+ \le 4am|T|x^{-2+\varepsilon}=\mathscr D_6.
+\end{equation}
+\textbf{证明。} 按 (L2)，左边至多 $4am$ 乘以
+$\sum_{p\in\mathcal P}(\log p/p)|T\setminus T_p|$。每个 $p\in\mathcal P$ 的被遗漏集合包含于坏轨道集合；若遗漏非空，$p$ 还属于 $\mathcal R$。因 $\log p/p\ge0$，可将求和扩大到 $\mathcal R$。最后应用 (L3)。\hfill$\square$
+
+这里的 (L3) 是 III.3 的轨道组合估计；本命题已把从轨道计数到 \texttt{tOutD} 的传递完整证明，但尚需在当前实际权重及轨道数据上核实 (L3) 的输入。
+
+\Page{第二类候选与分母指标}{III.6；second\_discriminant\_bound、io\_discriminant\_bound}
+设 $\mathcal C$ 为候选素数集，$\Sigma(p)\ge0$，阈值 $\theta>0$，并定义
+\begin{equation}\tag{L5}
+ W(\theta)=\sum_{p\in\mathcal C}\frac{\log p}{p}
+ \left(2\mathbf1_{\{\Sigma(p)>\theta\}}+4\Sigma(p)\right).
+\end{equation}
+\textbf{引理 19（阈值与非负权重）。} 有
+\begin{equation}\tag{L6}
+ W(\theta)\le\left(\frac2\theta+4\right)
+   \sum_{p\in\mathcal C}\frac{\log p}{p}\Sigma(p).
+\end{equation}
+\textbf{证明。} 若 $\Sigma(p)>\theta$，则 $2\le(2/\theta)\Sigma(p)$；若没有超过阈值，则指示函数为零。故对每个素数
+$2\mathbf1_{\{\Sigma(p)>\theta\}}+4\Sigma(p)\le(2/\theta+4)\Sigma(p)$，乘以非负 $\log p/p$ 求和即得。\hfill$\square$
+
+\textbf{命题 20（两种成本共用同一平均）。} 假设第二类素数恰为 $\mathcal C$ 中满足 $\Sigma(p)>\theta$ 的被丢弃成员，并令 $m, a, T\ge0$。它们的代价满足
+\begin{equation}\tag{L7}
+  \sum_{\substack{p\in\mathcal C\\\Sigma(p)>\theta}}
+  4amT\frac{\log p}{p}\ \le 2amT\,W(\theta).
+\end{equation}
+如此外有逐素数的指标控制
+\[
+  \operatorname{io}(p)\le \frac{4amT}{p}\Sigma(p),
+\]
+则
+\begin{equation}\tag{L8}
+  \sum_{p\in\mathcal C}(\log p)\operatorname{io}(p)
+  \le amT\,W(\theta).
+\end{equation}
+\textbf{证明。} (L7) 的每个被丢弃素数在 $W$ 中贡献至少 $2\log p/p$，乘以 $2amT$ 即得。(L8) 则将指标不等式逐项乘以 $\log p\ge0$ 并求和；(L5) 中另有非负指示函数项。\hfill$\square$
+
+因此，若实际参数满足 $W(\theta)\le x^{-9}$，可同时得到
+\begin{equation}\tag{L9}
+  \text{第二类成本}\le2amTx^{-9}=\mathscr D_{11},
+  \quad\sum_p(\log p)\operatorname{io}(p)\le amTx^{-9}.
+\end{equation}
+后一个预算称 \texttt{tIoD}，\textbf{它独立于前面的十一项预算}。该阈值输入的验证依赖所选权重的均值估计、候选自由参数和 $m,|T|$ 的大小约束；(L6)--(L9) 本身已独立闭合。
+
+\Page{十一项合计及 $3C+13$ 的常数}{III.6；size\_core、joint\_discriminant\_eventually}
+固定同一组参数窗口，记 $s=s(x)$、$U=|T|mb$。在 \texttt{WindowsD} 与 \texttt{LargeX} 的条件下，Lean 对第 $1,2,3,5,6,7,8,9,10,11$ 项分别给出
+\begin{equation}\tag{L10}
+ 0\le\mathscr D_\nu\le sU
+ \qquad(\nu\in\{1,2,3,5,6,7,8,9,10,11\}),
+\end{equation}
+而第 $4$ 项保留主系数
+\begin{equation}\tag{L11}
+ \mathscr D_4\le\bigl(2(\log4)C+3s\bigr)U.
+\end{equation}
+后一式不是把高区间损失估成一个小项。实际上，由定义
+$\mathscr D_4=2(\log4)mTX'Q_2$，且参数窗口给出
+\begin{equation}\tag{L12}
+ X'Q_2\le(C+s)b,
+\end{equation}
+可得
+\[
+ \mathscr D_4\le2(\log4)(C+s)U
+ \le\bigl(2(\log4)C+3s\bigr)U,
+\]
+最后一步使用 $2\log4<3$ 及 $s\ge0$。
+
+\textbf{定理 21（十一项精确合计）。} 若 (L10)、(L11) 同时成立，且 $s\in[0,1]$、$C\ge0$，则
+\begin{equation}\tag{L13}
+ \boxed{\quad\mathscr D=\sum_{\nu=1}^{11}\mathscr D_\nu
+ \le\bigl(2(\log4)C+13s\bigr)U
+ \le(3C+13)U.\quad}
+\end{equation}
+\textbf{证明。} (L10) 恰有十个指标，求和为 $10sU$。加入 (L11)，得第一条；再由 $2\log4<3$、$0\le s\le1$、$C,U\ge0$ 得第二条。\hfill$\square$
+
+两个容易忽略的常数来源由此明确：$13=10+3$；$3C$ 来自 $2\log4<3$，\emph{不是}每项粗界的累加。(L10) 中十项的具体证明依次调用以下 Lean 引理：
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{size\_floors\_bound}&\texttt{size\_cp\_bucket\_bound}\\
+\texttt{size\_prime\_low\_bound}&\texttt{size\_or\_bucket\_bound}\\
+\texttt{sizeOut\_core}&\texttt{size\_orders\_bucket\_bound}\\
+\texttt{size\_band\_bound}&\texttt{size\_high\_bucket\_bound}\\
+\texttt{size\_discriminant\_bound}&\texttt{sizeSecond\_core}
+\end{tabular}
+\end{center}
+第 $4$ 项使用 \texttt{size\_prime\_high\_bound}。本节独立证明了总预算组合和其中若干具体损失，不能用 (L13) 代替未逐项写出的十个参数窗口推导。
+
+\Page{从抽象预算进入算术映射}{III.6；loss\_bound、stLoss7}
+局部缺口的全局公式为
+\[
+ \sum_{t,j}P_{u,t,j}-G_{\rm top}
+ =2\sum_{p\in\Xi}(\log p)\operatorname{def}(p)+R_d.
+\]
+\texttt{loss\_bound} 所使用的原始命题并非只要求 (L13)，而是还要求实际映射的十一项局部条件与素数四分类兼容，包括各素数上的标签集 $T_p$、增益 $\operatorname{gain}$、修正 $\tau$、局部误差 $\operatorname{lo},\operatorname{fl}$、边界 $X',X''$ 以及阶数与排除标签的约束。
+
+\textbf{定理 22（损失从预算传递到主不等式）。} 假定：
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2.2em]
+\item 实际算术数据满足 \texttt{loss\_bound} 所列的局部输入及 \texttt{PrimeClassLossHypotheses}；
+\item 同一组参数满足 \texttt{WindowsD} 与 \texttt{LargeX}，并且 $0\le s\le1$；
+\item 对候选素数的 $W(\theta)$ 有 $W(\theta)\le x^{-9}$，且指标符合 (L8) 的逐素数控制。
+\end{enumerate}
+则按原始 Lean 的成本等式及 (L13)，
+\begin{equation}\tag{L14}
+ \sum_{t,j}P_{u,t,j}-G_{\rm top}
+ \le(3C+13)|T|mb.
+\end{equation}
+若进一步满足 $ax^{-9}\le b$，则
+\begin{equation}\tag{L15}
+ \sum_{p\in\mathcal C}(\log p)\operatorname{io}(p)
+ \le |T|mb.
+\end{equation}
+\textbf{证明。} 第一条通过 \texttt{loss\_bound} 将实际成本归约至 $\mathscr D$，再用 (L13)；第二条用 (L9)，得 $am|T|x^{-9}\le bm|T|$。在 Lean 的窗口中甚至有更强的 $am|T|x^{-9}\le sU$，并以 $s\le1$ 得出 (L15)。\hfill$\square$
+
+\textbf{依赖的终端。} 对应的形式化衔接为
+\[
+\begin{gathered}
+ \texttt{PrimeClassLossHypotheses}+\texttt{loss\_bound}
+ \Longrightarrow\mathscr D\text{ 控制实际素数和},\\
+ \texttt{size\_core}\Longrightarrow
+ (2\log4\,C+13s)U,\\
+ \texttt{joint\_discriminant\_eventually}
+ \Longrightarrow\text{所有充分大参数窗口上的估计},\\
+ \texttt{stLoss7}\Longrightarrow\text{实际家族的损失输入}.
+\end{gathered}
+\]
+本节的可独立核算部分是 (L1)--(L9)、(L12)--(L13) 以及由这些陈述到 (L14)--(L15) 的算术推理。十个 \texttt{size\_*} 引理的参数界、实际 \texttt{PrimeClassLossHypotheses} 的构造以及 \texttt{loss\_bound} 对映射的可应用性，在目前的短篇讲义中仍以对应的 Lean 定理为输入。
