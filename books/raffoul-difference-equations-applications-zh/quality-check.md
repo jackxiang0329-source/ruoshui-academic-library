@@ -300,3 +300,6 @@
 数学回归：scripts/test_raffoul_ch2_mid.py有**31个方法**，独立Python同版测试**31/31通过**。scripts/test_raffoul_ch3_ch4.py增至30个方法，其中新加入3.1—3.4的**5个测试点已独立执行5/5通过**；历史25项本轮未做整套实跑。另两个脚本各32及55方法，全仓库合计148个方法，但不能称148/148通过。
 
 TeX：正式入口已增加chapter-02-qa-solutions-01-03.tex与chapter-03-qa-solutions-01-04.tex，并将本轮其他新题解按原文顺序纳入；静态闭包最新见第四轮报告。XeLaTeX实编、PDF逐页视觉、全部图表忠实度、整书出版级Q1—Q6仍未完成。GitHub Actions存在runner未开始步骤而失败的历史状态；不能假称可复现构建成功。
+
+
+**最新增量（同日续审）：** 第三章习题3.1—3.4已经按原PDF物理159—161页补充严解与3幅TikZ离散阶跃图，故第1—4章累计136个不同编号题目有QA材料（不代表136题终验全部通过）。当前main.tex直接引用109份文件，GitHub树缺失0条；新增TeX标签/环境增量核查无异常。详见qa/2026-11-22-strict-qa-round3-exercise-audit.md，TikZ视觉、PDF编译和GitHub runner仍未通过。
