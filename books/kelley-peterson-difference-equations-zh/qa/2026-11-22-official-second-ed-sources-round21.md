@@ -6,14 +6,14 @@
 
 ### A. 出版社Elsevier / Academic Press
 
-- 直接来源：[Elsevier: Difference Equations, 2nd Edition](https://shop.elsevier.com/books/difference-equations/kelley/978-0-08-050425-4)（2026-11-22公开页面读取）。
+- 直接来源：[Elsevier: Difference Equations, 2nd Edition](https://shop.elsevier.com/books/difference-equations/kelley/978-0-08-050425-4)（2026-11-22通过公开索引和出版社结果摘要核对；不冒充直接读取完整PDF）。
 - 标题：*Difference Equations: An Introduction with Applications*；两位作者Walter G. Kelley与Allan C. Peterson；明确标“2nd Edition”。
 - 本版重要内容类别：有限差分、线性差分方程、稳定性、渐近方法、自伴二阶线性方程、Sturm–Liouville问题、离散变分、非线性边值问题、偏差分方程。
-- 同一出版社在线显示出版日期**2000-06-16**；作者网站和2001年实体书目常写**2001**。这是出版/印次书目显示不同，并不能据此判断为不同的数学内容版次；最后应以用户真正同版原件的扉页和版权页为准。
+- 同一出版社当前的英文第二版产品页标注**2nd Edition — May 5, 2000（2000-05-05）**；作者网站和2001年实体书目常写**2001**。这是出版/印次书目显示不同，并不能据此判断为不同的数学内容版次；最后应以用户真正同版原件的扉页和版权页为准。
 
 ### B. 本书合作者Allan C. Peterson的大学主页
 
-- 直接来源：[University of Nebraska–Lincoln, Allan C. Peterson](https://www.math.unl.edu/~apeterson1/) 的“Text Books by Allan Peterson”索引（2026-11-22搜索索引可见；本站原HTML直接打开曾发生超时）。
+- 直接来源：[University of Nebraska–Lincoln, Allan C. Peterson](https://www.math.unl.edu/~apeterson1/) 的“Text Books by Allan Peterson”索引（2026-11-22搜索索引可见；直接打开HTML发生超时，未读到其原始超链接href）。
 - 作者明确将**2001年第二版**与1991年第一版分开列出，并标记第二版有三个独立资源入口：**Errata**（勘误表）、**important Correction**（重要更正）、**Additional Exercises and Answers**（补充练习与答案）。
 - **严格证据状态：** 已确认这些链接在作者索引中被明确列出；但尚未成功取得三份链接所指文件的实际内容、文件路径和原始页号，故不能编造作者勘误条目、数学定理或公式，也不能把它们计成已审数学题数。这三份一手材料的直接读取是下一轮最高优先级之一。
 - 作者同站有[第二版样章与目录介绍](https://www.math.unl.edu/~apeterson1/sample_kp.html)，搜索索引明确标“SECOND EDITION”并标示包括目录、前言、Chapter 1和Bibliography的样稿入口。**尚未取得可逐页查看的样章PDF**，不能将目录关键词直接变成真实第一章的Q1核对页数。
@@ -44,3 +44,17 @@
 4. 不将其它版次、同名不同书或Raffoul译稿内容冒作第二版本书。
 
 该清单是第21轮发现的**实际新增来源核验**，不是“第二本译稿已开始数学逐题审校”的假成绩。
+
+
+## 第22轮追加：书目日期纠错与“同作者不同书”误归属防火墙（2026-11-22）
+
+**日期勘误：** 第21轮台账曾把出版社产品页日期记录为`2000-06-16`；本轮重新核对公开可检索的Elsevier第二版产品摘要，实际标示为**“2nd Edition - May 5, 2000”**，故更正为`2000-05-05`。Google Books第二版实体书目常标2001年；两种书目信息不能擅自当作数学版次冲突，最终仍以可读同版原件版权页为准。更正的是**本项目先前的来源台账**，不是书本数学勘误或译文正文。
+
+**高风险同名作者误导：** 网络检索有时返回URL
+`https://www.math.unl.edu/~apeterson1/ErrataKPDEbook/LatestBookCorrectionsKP.pdf`，其实际文档标题明确是
+*Errata for The Theory of Differential Equations, Kelley and Peterson, second edition*（2016年3月25日），**绝不是**此项目的*Difference Equations: An Introduction with Applications, second edition*。虽然作者均为Kelley/Peterson、都是第二版，也**严禁**将该PDF的“第1章、第2章更正”转录为本书的勘误。必须同时核对\emph{书名、版次、作者、原勘误文件本体}四项才可入库。
+
+**同作者第二版网页索引新增核验：** 大学公开搜索索引确实呈现
+`https://www.math.unl.edu/~apeterson1/sample_kp.html` 的样章说明、SECOND EDITION书名和目录关键词，包括*The Difference Calculus*、*Linear Difference Equations*、*Stability Theory*、*Asymptotic Methods*、*The Self-Adjoint Second Order Linear Equation*、*The Sturm-Liouville Problem*等。这些属于**Q0目录结构/书目证据**，不是已打开并逐页核对第一章、样章PDF或作者勘误内容。由于直接获取作者网页超时，当前尚不能确定三份勘误等附件的原始目标URL；严格不编造直链。
+
+第22轮仍保持可信原数学正文Q1 **0页**、数学原题Q2 **0题**、原图Q3 **0图**；只有取得并真实打开正确书名的原件后才能新增数学质检条目。
