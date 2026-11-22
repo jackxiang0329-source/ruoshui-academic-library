@@ -26,7 +26,7 @@
 | 刘博雷、伊平高等代数 | 296 |
 | **全部来源题号** | **3,003** |
 
-[3,003行来源映射](source-map.tsv)记录每道题原ID、所属学科、新知识章节、历史源文件。原有318份正式题源文件可在[重构前完整备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-topic-3003-refactor-2026-11-22/exams/graduate-entrance-problems)原样恢复。
+[3,003行来源映射](source-map.tsv)记录每道题原ID、所属学科、新知识章节、历史源文件。活跃编译目录仅保留两份独立主稿、一份共享排版配置和按学科分开的章节；旧的318份碎片源稿与混合版PDF均不再参与当前编译。`source-map.tsv` 的 `original_file` 列专指历史文件名，非当前编译路径。原有318份正式题源文件可在[重构前完整备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-topic-3003-refactor-2026-11-22/exams/graduate-entrance-problems)原样恢复。
 
 24道原创题单独保存在 [分析原创训练](chapters/analysis/21-original.tex) 和 [代数原创训练](chapters/algebra/11-original.tex)。大连理工2001年另9条未核候选题只在 [pending](pending/) 目录中保留，不纳入3003正式题号。
 

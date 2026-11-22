@@ -125,7 +125,24 @@ def check_zju_2007_recovery() -> None:
     print("PASS ZJU 2007 source IDs 1–8 retained with their independent source crosswalk")
 
 
+def check_compact_layout() -> None:
+    """No obsolete one-off source fragments or mixed-subject PDFs in active tree."""
+    expected = {"analysis.tex", "algebra.tex", "shared-preamble.tex"}
+    actual = {p.name for p in EXAMS.glob("*.tex")}
+    assert actual == expected, ("unexpected root-level TeX", actual ^ expected)
+    assert not (EXAMS / "solutions.pdf").exists(), "obsolete combined PDF"
+    assert not (EXAMS / "legacy" / "solutions-combined.pdf").exists(), "obsolete legacy combined PDF"
+    for subject, count in (("analysis", 20), ("algebra", 10)):
+        folder = EXAMS / "chapters" / subject
+        actual = {p.name for p in folder.glob("*.tex")}
+        expected = {f"{i:02d}.tex" for i in range(1, count + 1)}
+        expected.add(f"{count + 1:02d}-original.tex")
+        assert actual == expected, (subject, "unexpected chapter files", actual ^ expected)
+    print("PASS compact layout: 3 root TeX entries, 30 source chapters, 2 separate exercise sets")
+
+
 if __name__ == "__main__":
+    check_compact_layout()
     check_exams()
     check_boshi_source_ledger()
     check_zju_2007_recovery()
