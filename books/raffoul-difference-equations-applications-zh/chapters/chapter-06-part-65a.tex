@@ -1,0 +1,252 @@
+% Raffoul (2025) 原PDF物理445—453页 §6.5指数稳定性前半，
+% 定义6.5.1、例6.17—6.18、定理6.5.1及证明。
+\section{指数稳定性}
+
+本节使用非负的 Lyapunov 函数或泛函，
+给出非线性离散系统零解指数稳定的充分条件。
+考虑非自治系统
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(n,\mathbf x(n)),
+\quad n\ge0,\qquad
+\mathbf x(n_0)=\mathbf x_0,\quad n_0\ge0,
+\tag{6.5.1}\label{eq:raffoul-6-5-1}
+\end{equation}
+其中
+$\mathbf f:\mathbb Z^+\times\mathbb R^k\to\mathbb R^k$
+满足 $\mathbf f(n,\mathbf0)=\mathbf0$，
+并假设初值问题可向所有未来时刻延拓。
+本节的向量范数采用 Euclid 范数。
+
+\begin{definition}{指数与一致指数稳定（原著定义 6.5.1）}{raffoul-lyapunov-exp-def}
+若存在常数 $a>1$、$\delta>0$
+及正函数 $C(\|\mathbf x_0\|,n_0)$，
+使
+\[
+\boxed{
+\|\mathbf x(n,n_0,\mathbf x_0)\|
+\le C(\|\mathbf x_0\|,n_0)
+a^{-\delta(n-n_0)},\quad n\ge n_0},
+\]
+则称系统~\eqref{eq:raffoul-6-5-1}
+的零解\textbf{指数稳定}（ES）。
+若 $C$ 可以独立于 $n_0$ 选取，
+则称\textbf{一致指数稳定}（UES）。
+\end{definition}
+\emph{译校说明：} 原著此处 $C$ 可能不与初值大小成线性比例；
+与通常的 $K\|\mathbf x_0\|q^{n-n_0}$ 形式相比，
+这是更宽的指数稳定定义，应在结论中保持区分。
+
+作为动机，若 $V$ 正定且存在常数
+$\alpha\in(0,1)$，满足
+$\Delta V(n,\mathbf x)\le-\alpha V(n,\mathbf x)$，
+则
+\[
+V(n,\mathbf x(n))
+\le(1-\alpha)^{n-n_0}V(n_0,\mathbf x_0).
+\]
+若进一步存在 $r>0$ 使
+$\|\mathbf x\|^r\le V(n,\mathbf x)$，
+则
+\[
+\|\mathbf x(n)\|
+\le (1-\alpha)^{(n-n_0)/r}
+V(n_0,\mathbf x_0)^{1/r}.
+\]
+本节还允许 Lyapunov 差分含有衰减误差：
+\[
+\Delta V(n,\mathbf x)
+\le-w(\|\mathbf x\|)+e(n),
+\]
+其中 $w$ 为楔函数、$e(n)$ 指数衰减。
+
+\begin{example}{原著例 6.17：具有二次非线性的系统}{raffoul-example-6-17}
+考虑
+\[
+\begin{cases}
+x(n+1)=-\dfrac12x(n)+y(n)^2,\\
+y(n+1)=-\dfrac12y(n)-x(n)y(n).
+\end{cases}
+\]
+取 $V(x,y)=x^2+y^2$，沿解计算
+\[
+\begin{aligned}
+\Delta V
+&=\left(-\frac x2+y^2\right)^2+
+\left(-\frac y2-xy\right)^2-x^2-y^2\\
+&=-\frac34(x^2+y^2)+y^2(x^2+y^2)\\
+&=\left(-\frac34+y^2\right)V(x,y).
+\end{aligned}
+\]
+在 $|y|<1/\sqrt2$ 的区域内，
+$\Delta V\le-\frac14V$。
+若初始点满足
+$V(x_0,y_0)<\frac12$，
+则 $V$ 沿轨道不增加，
+故所有后继点也满足
+$|y(n)|^2\le V(n)<\frac12$。
+因此此处存在一个前向不变的局部球，
+可以严格迭代得
+\[
+V(n)\le\left(\frac34\right)^{n-n_0}V(n_0),
+\quad
+\boxed{
+\|(x(n),y(n))\|_2
+\le\left(\frac34\right)^{(n-n_0)/2}
+\|(x_0,y_0)\|_2}.
+\]
+原点局部一致指数稳定。
+\end{example}
+
+\begin{theorem}{带指数衰减误差的指数稳定判据（原著定理 6.5.1）}{raffoul-theorem-6-5-1}
+设 $a>1$，$D\subset\mathbb R^k$
+为含原点的开集，
+正函数 $V(n,\mathbf x)$ 满足
+\begin{equation}
+\lambda_1\|\mathbf x\|^p\le
+V(n,\mathbf x)\le
+\lambda_2\|\mathbf x\|^q,
+\tag{6.5.2}\label{eq:raffoul-6-5-2}
+\end{equation}
+以及
+\begin{equation}
+\Delta V(n,\mathbf x)
+\le-\lambda_3\|\mathbf x\|^r
++k a^{-\delta n},
+\tag{6.5.3}\label{eq:raffoul-6-5-3}
+\end{equation}
+其中 $\lambda_1,\lambda_2,\lambda_3,p,q,r,k,\delta$
+均为正数。进一步假设存在
+$\alpha\in(0,1)$、$\gamma>0$，使
+\begin{equation}
+0<\frac{\lambda_3}{\lambda_2^{r/q}}
+\le\alpha<1,
+\tag{6.5.4}\label{eq:raffoul-6-5-4}
+\end{equation}
+\begin{equation}
+V(n,\mathbf x)-V(n,\mathbf x)^{r/q}
+\le\gamma a^{-\delta n},
+\tag{6.5.5}\label{eq:raffoul-6-5-5}
+\end{equation}
+以及
+\begin{equation}
+\delta>
+-\frac{\ln(1-\lambda_3/\lambda_2^{r/q})}
+{\ln a}.
+\tag{6.5.6}\label{eq:raffoul-6-5-6}
+\end{equation}
+则零解一致指数稳定（按定义6.5.1的含义）。
+\end{theorem}
+\begin{proof}
+令
+\[
+M=-\frac{\ln(1-\lambda_3/\lambda_2^{r/q})}{\ln a},
+\quad 0<M<\delta.
+\]
+由式~\eqref{eq:raffoul-6-5-2}，
+$\|\mathbf x\|^r\ge
+(V/\lambda_2)^{r/q}$，
+所以
+\[
+\Delta V\le
+-\frac{\lambda_3}{\lambda_2^{r/q}}
+V^{r/q}+k a^{-\delta n}.
+\]
+用乘积的前向差分公式考察
+$Y(n)=a^{M(n-n_0)}V(n,\mathbf x(n))$，
+得
+\[
+\begin{aligned}
+\Delta Y(n)
+&=a^{M(n-n_0)}
+\bigl[a^MV(n+1)-V(n)\bigr]\\
+&\le a^{M(n-n_0)}
+\left[
+(a^M-1)V-
+a^M\frac{\lambda_3}{\lambda_2^{r/q}}
+V^{r/q}+k a^M a^{-\delta n}
+\right].
+\end{aligned}
+\]
+由 $a^M-1
+=a^M\lambda_3/\lambda_2^{r/q}$，
+及式~\eqref{eq:raffoul-6-5-5}，
+\[
+\Delta Y(n)\le
+L\,a^{M(n-n_0)-\delta n},
+\qquad
+L=(a^M-1)\gamma+k a^M.
+\]
+从 $n_0$ 求和至 $n-1$，
+利用 $M<\delta$、$n_0\ge0$，
+可得不依赖 $n_0$ 的有界常数项
+\[
+Y(n)\le V(n_0,\mathbf x_0)+
+\frac{L}{1-a^{M-\delta}}.
+\]
+再由式~\eqref{eq:raffoul-6-5-2}，
+\[
+\lambda_1\|\mathbf x(n)\|^p
+\le\left(
+\lambda_2\|\mathbf x_0\|^q+
+\frac{L}{1-a^{M-\delta}}
+\right)a^{-M(n-n_0)}.
+\]
+因此
+\[
+\boxed{
+\|\mathbf x(n)\|
+\le
+\left[
+\frac{\lambda_2\|\mathbf x_0\|^q+
+L/(1-a^{M-\delta})}{\lambda_1}
+\right]^{1/p}
+a^{-(M/p)(n-n_0)}}.
+\]
+按照原著定义6.5.1，
+上界的系数独立于 $n_0$，故为UES。
+\end{proof}
+
+\begin{example}{原著例 6.18：带衰减外扰的立方根递推}{raffoul-example-6-18}
+考虑
+\begin{equation}
+x(n+1)=\sigma x(n)+
+R\,x(n)^{1/3}a^{-ln},
+\qquad a>1,
+\tag{6.5.11}\label{eq:raffoul-6-5-11}
+\end{equation}
+其中 $l>0$。
+原著假定
+\[
+\sigma^2+\frac43|\sigma|\,|R|+
+\frac{R^2}{3}<1.
+\]
+令 $V(n,x)=x^2$，利用
+$(\sigma x+Rx^{1/3}a^{-ln})^2$
+展开，并对含 $|x|^{4/3}$ 和
+$|x|^{2/3}$ 的项应用 Young 不等式：
+\[
+\begin{aligned}
+2|\sigma R||x|^{4/3}a^{-ln}
+&\le \frac43|\sigma R|x^2+
+\frac23|\sigma R|a^{-3ln},\\
+R^2|x|^{2/3}a^{-2ln}
+&\le\frac{R^2}{3}x^2+
+\frac{2R^2}{3}a^{-3ln}.
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+\Delta V(n,x)
+&\le-\lambda_3x^2+
+\left(\frac23|\sigma R|+\frac23R^2\right)a^{-3ln},\\
+\lambda_3&=
+1-\left(\sigma^2+\frac43|\sigma R|+\frac{R^2}{3}\right)>0.
+\end{aligned}
+\]
+由上一定理的参数条件，在原书给定的
+额外衰减率限制下，零解一致指数稳定。
+\emph{译校注：} $x^{1/3}$ 在实数上取实立方根；
+非线性项在原点并非局部 Lipschitz，
+但该例使用的 Lyapunov 差分估计仍有意义。
+\end{example}
