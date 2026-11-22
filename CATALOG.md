@@ -25,7 +25,7 @@
 | [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/) | *Задачи студенческих математических олимпиад с указаниями и решениями* | 贝尔科维奇、费季、什雷科夫 | 大学数学竞赛、俄语译稿 | 旧库 30 份原始文件中 29 份已在主分支 main（未验收）按 SHA 核验；1份历史 PDF 仍留源仓库。 |
 | [《差分方程导论》](books/elaydi-difference-equations-zh/) | *An Introduction to Difference Equations* | Saber Elaydi | 差分方程、离散动力学与数学建模 | 第三版第 1–10 章、附录 A–G 和部分习题的答案与提示已译完。第二十六批译入 46 组选答与提示共 194 条，累积 PDF 248 页。 |
 | [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–9 章正文、章末习题和文献说明已译完。第二十六批译入 §§9.5.3–9.7、43 道题和 33 条参考文献，累积 PDF 318 页。 |
-| [《差分方程及其应用》](books/raffoul-difference-equations-applications-zh/) | *Difference Equations and Applications* | Youssef N. Raffoul | 差分方程、有限差分、离散动力系统与稳定性 | 献辞、前言、第一章与35道习题已初译；第二章至§2.4.1例2.13、源PDF物理第105页，习题2.1—2.23均已初译；下一页106继续例2.14。 |
+| [《差分方程及其应用》](books/raffoul-difference-equations-applications-zh/) | *Difference Equations and Applications* | Youssef N. Raffoul | 差分方程、有限差分、离散动力系统与稳定性 | 献辞、前言、第1章正文和35道习题已初译；第2章从§2.1初译至§2.4.4习题2.34，原PDF物理第116页（习题2.1—2.34，例2.1—2.17），§2.5起待译。 |
 | [《差分方程：导论与应用》](books/kelley-peterson-difference-equations-zh/) | *Difference Equations: An Introduction with Applications* | Walter G. Kelley、Allan C. Peterson | 差分方程、线性递推、离散动力学及应用 | 仅建成第二版独立ElegantBook项目；上传DjVu在本执行环境无法解码，尚无可追溯的正文译文。 |
 
 ## 二、逐书介绍与资源
@@ -311,13 +311,13 @@
 
 **内容简介：** 研究差分演算、线性差分方程、Z 变换、差分系统、稳定性、Lyapunov 函数和参数变分法，附 Banach 空间基础。
 
-**翻译进度：** 献辞、前言、第一章与35道习题已初译；第二章至§2.4.1例2.13、源PDF物理第105页，习题2.1—2.23均已初译；下一页106继续例2.14。
+**翻译进度：** 献辞、前言、第1章正文和35道习题已初译；第2章从§2.1初译至§2.4.4习题2.34，原PDF物理第116页（习题2.1—2.34，例2.1—2.17），§2.5起待译。
 
-**质检说明：** 本轮续译源PDF物理第76—105页文字、公式、习题和证明，重点独立核验Logistic、Casoratian及初值条件中的原印问题；图2.3—2.6尚未复绘，PDF编译及六类终审仍未验收。
+**质检说明：** 本轮从原PDF物理第76页继续至第116页，新增习题2.4—2.34共31道、例2.9—2.17共9例；数学仅部分独立验证，图2.3—2.6仍未完成精确复绘，XeLaTeX、PDF视觉与六类全书终审未验收。
 
 **源文件：** [本书工程](books/raffoul-difference-equations-applications-zh/) · [进度台账](books/raffoul-difference-equations-applications-zh/progress.md) · [质检记录](books/raffoul-difference-equations-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
-**说明：** 2025年第一版、用户上传544页PDF；下轮断点物理第106页例2.14，所有未完成图表与数学问题详见各书台账。
+**说明：** 原著2025年第一版，用户上传544物理页PDF；下一断点原PDF物理第116页§2.5待定系数法开头，详细质量和勘误信息见本书台账。
 
 ### 19. 《差分方程：导论与应用》
 
