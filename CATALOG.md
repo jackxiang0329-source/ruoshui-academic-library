@@ -313,7 +313,7 @@
 
 **翻译进度：** 献辞、前言、第1章正文和35道习题已初译；第2章从§2.1初译至§2.4.4习题2.34，原PDF物理第116页（习题2.1—2.34，例2.1—2.17），§2.5起待译。
 
-**质检说明：** 本轮从原PDF物理第76页继续至第116页，新增习题2.4—2.34共31道、例2.9—2.17共9例；数学仅部分独立验证，图2.3—2.6仍未完成精确复绘，XeLaTeX、PDF视觉与六类全书终审未验收。
+**质检说明：** 本轮译至源PDF第116页，新增原著31道习题和9个例题，数学只做部分独立核验；图2.3、2.5、2.6已增量重绘为TikZ但尚未经PDF视觉复核，图2.4待数值重绘，XeLaTeX与六类全书终审未验收。
 
 **源文件：** [本书工程](books/raffoul-difference-equations-applications-zh/) · [进度台账](books/raffoul-difference-equations-applications-zh/progress.md) · [质检记录](books/raffoul-difference-equations-applications-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
