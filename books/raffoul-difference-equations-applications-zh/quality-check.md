@@ -443,3 +443,11 @@ Kelley–Peterson第2版仍无同版次可读取的原件，不冒造翻译或�
 
 **可追溯代码：** scripts/test_raffoul_round16_lyapunov_audit.py（30个定义）和 scripts/test_raffoul_round16_periodic_example72.py（18个定义），都纳入 .github/workflows/raffoul-strict-qa.yml 的push/PR及标准库unittest执行列表。前轮534 + 本轮48 = **582个方法定义，26份数学脚本**。不能凭静态注册声称582/582远端Runner实际运行成功；无整书XeLaTeX编译/PDF视觉验收证据，Q3旧源图待审、Q4局部改进、Q5/Q6整书未完成。历史270道不同原编号题覆盖不重复统计。Kelley第二版Q1=0页、Q2=0题独立维护。
 
+## 第十七轮：Volterra有理数反例与时变滞后交换误差的Q2严格审计（2026-11-22）
+
+详见 qa/2026-11-22-strict-qa-round17.md。基于GitHub既有中文TeX，**本轮没有取得原英文PDF第6.6节、第7.2.3节对应物理源页作新的Q1逐页对照**，因此错误的“原书或译稿”归属待Q1核实。
+
+Q2核心是两个严格有理数有限核：一个满足$l^2$充分条件但不满足$l^1$充分条件，另一个反向，彻底纠正旧译稿笼统“$l^2$判据更加严格”断言；另外区分真正序列性质$l^1\subset l^2$。对已知非恒定时滞修正式(7.2.40*)，将丢失的交换差项$J$通过$2|c|$纳入统一压缩核，给出新充分定理和$g(t)$交替1/2的真实例子，证明$13/30$核界及三步窗口乘$1/5$的全局一致指数稳定。
+
+新增 scripts/test_raffoul_round17_volterra_criteria.py（30个方法定义）与 scripts/test_raffoul_round17_variable_delay.py（28个方法定义），已登记.github/workflows/raffoul-strict-qa.yml的push/PR触发和实际unittest命令。累计Raffoul **640个unittest方法定义、28份数学脚本**。独立精确Fraction推导与部分有限序列检查通过，不等同于640/640在GitHub Runner真实执行。历史270道不同原编号题覆盖维持，新增源页Q1=0；Q3、Q5及完整Q6/整书XeLaTeX均未出版级验收。Kelley第二版0源页/0原题/0图，严格分账。
+
