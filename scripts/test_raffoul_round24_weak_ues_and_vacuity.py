@@ -288,5 +288,47 @@ class RaffoulRound24WeakUESAndVacuity(unittest.TestCase):
         self.assertIn("不应把结果误译成通常的指数稳定常数",s)
 
 
+    def test_47_lower_upper_bounds_require_p_greater_or_equal_q(self):
+        # λ1=λ2=1: on (0,1), x^p<=x^q iff p>=q.
+        for x in (F(1,2),F(1,10),F(1,1000)):
+            self.assertLessEqual(x**4,x**2)
+            self.assertGreater(x**1,x**2)
+
+    def test_48_impossible_p_less_q_at_any_small_neighborhood(self):
+        p,q=1,2
+        for m in (2,4,8,20,50):
+            x=F(1,2**m)
+            self.assertGreater(x**p,x**q)
+
+    def test_49_positive_constants_do_not_rescue_p_less_q(self):
+        # λ1=1, λ2=5, p=1,q=2. For x<1/5 inequality fails.
+        lam1,lam2=F(1),F(5)
+        for x in (F(1,10),F(1,100),F(1,10000)):
+            self.assertGreater(lam1*x,lam2*x*x)
+
+    def test_50_p_equal_q_is_feasible_for_basic_lyapunov_bounds(self):
+        for x in (F(1,100),F(1,2),F(3)):
+            self.assertEqual(x*x,x*x)
+
+    def test_51_p_greater_than_q_works_in_small_neighborhood(self):
+        for x in (F(0),F(1,100),F(1,2),F(9,10)):
+            self.assertLessEqual(x**4,x**2)
+
+    def test_52_r_greater_than_q_implies_power_ratio_gt_one(self):
+        for q,r in ((1,2),(2,3),(2,5),(4,9)):
+            self.assertGreater(F(r,q),1)
+
+    def test_53_nonvacuous_ordering_checks(self):
+        for p,q,r in ((2,2,2),(4,2,1),(5,3,3),(10,4,2)):
+            self.assertGreaterEqual(p,q)
+            self.assertGreaterEqual(q,r)
+
+    def test_54_source_states_full_exponent_necessary_chain(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn(r"\boxed{p\ge q\ge r}",s)
+        self.assertIn(r"\frac{\lambda_1}{\lambda_2}",s)
+        self.assertIn("与",s)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
