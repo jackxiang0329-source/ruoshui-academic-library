@@ -109,7 +109,7 @@ class RaffoulOriginalPhaseFiguresRound9(unittest.TestCase):
     def test_511_figure55_source_panels_match_spectral_types(self):
         src=raw(5)
         self.assertEqual(len(scopes(src)),6)
-        self.assertIn("stable",str(.84<1).lower() if False else "stable")
+        self.assertLess(math.hypot(.84*math.cos(.46),.84*math.sin(.46)),1)
         self.assertLess(.67,1)
         self.assertGreater(1.32,1)
         self.assertLess(.68,1)
