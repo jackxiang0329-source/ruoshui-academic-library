@@ -1,23 +1,23 @@
-name: Graduate entrance problems — QA and PDF
+name: Graduate mathematics — independent analysis & algebra PDFs
 
 on:
   push:
-    branches: [main]
+    branches: [main, "refactor/**"]
     paths:
-      - 'exams/graduate-entrance-problems/*.tex'
-      - 'scripts/check_graduate_entrance_project.py'
-      - 'scripts/check_boshi_15pass_all.py'
-      - 'docs/BOSHI_*.md'
-      - 'books/common/**'
-      - 'templates/elegantbook/**'
-      - '.github/workflows/graduate-entrance-problems.yml'
+      - "exams/graduate-entrance-problems/**"
+      - "scripts/check_graduate_entrance_project.py"
+      - "scripts/check_boshi_15pass_all.py"
+      - "docs/BOSHI_*.md"
+      - "books/common/**"
+      - "templates/elegantbook/**"
+      - ".github/workflows/graduate-entrance-problems.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: graduate-entrance-main
+  group: graduate-mathematics
   cancel-in-progress: false
 
 jobs:
@@ -26,53 +26,71 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify current source labels, Q/A pairs, and Boshi page index
+      - name: Check all 3,003 source IDs, two masters and independent chapters
         run: python3 scripts/check_graduate_entrance_project.py
 
-      - name: Verify 14 preserved Boshi and university-specific regression checks
+      - name: Check all 15 Boshi source batches and school provenance
         run: python3 scripts/check_boshi_15pass_all.py --all
 
-      - name: Build ElegantBook with XeLaTeX
+      - name: Compile mathematical analysis independently
         uses: xu-cheng/latex-action@v4
         env:
           TEXINPUTS: '.:../books/:../templates/elegantbook//:'
         with:
-          root_file: graduate-entrance-problems/main.tex
+          root_file: graduate-entrance-problems/analysis.tex
           working_directory: exams
           latexmk_use_xelatex: true
           extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
           os: debian
 
-      - name: Preserve PDF and build logs
+      - name: Compile higher algebra independently
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: '.:../books/:../templates/elegantbook//:'
+        with:
+          root_file: graduate-entrance-problems/algebra.tex
+          working_directory: exams
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+
+      - name: Archive both PDFs and build logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: graduate-entrance-elegantbook
+          name: graduate-entrance-analysis-algebra
           path: |
-            exams/main.pdf
-            exams/main.log
-            exams/graduate-entrance-problems/main.pdf
-            exams/graduate-entrance-problems/main.log
+            exams/graduate-entrance-problems/analysis.pdf
+            exams/graduate-entrance-problems/algebra.pdf
+            exams/graduate-entrance-problems/analysis.log
+            exams/graduate-entrance-problems/algebra.log
+            exams/analysis.pdf
+            exams/algebra.pdf
+            exams/analysis.log
+            exams/algebra.log
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Refresh the committed reading PDF
-        if: success()
+      - name: Publish the two distinct reading PDFs on main only
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           set -eu
-          if test -s exams/graduate-entrance-problems/main.pdf; then
-            built=exams/graduate-entrance-problems/main.pdf
-          elif test -s exams/main.pdf; then
-            built=exams/main.pdf
-          else
-            echo "XeLaTeX did not produce a nonempty main.pdf" >&2
-            exit 1
-          fi
-          cp "$built" exams/graduate-entrance-problems/solutions.pdf
+          for book in analysis algebra; do
+            if test -s "exams/graduate-entrance-problems/$book.pdf"; then
+              src="exams/graduate-entrance-problems/$book.pdf"
+            elif test -s "exams/$book.pdf"; then
+              src="exams/$book.pdf"
+            else
+              echo "Missing $book.pdf despite successful latex action" >&2
+              exit 1
+            fi
+            dest="exams/graduate-entrance-problems/$book.pdf"
+            if test "$src" != "$dest"; then cp "$src" "$dest"; fi
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exams/graduate-entrance-problems/solutions.pdf
+          git add -f exams/graduate-entrance-problems/analysis.pdf exams/graduate-entrance-problems/algebra.pdf
           if ! git diff --cached --quiet; then
-            git commit -m "build(exams): update reading PDF [skip ci]"
+            git commit -m "build(exams): publish separately compiled analysis and algebra [skip ci]"
             git push origin HEAD:main
           fi

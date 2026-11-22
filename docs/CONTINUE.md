@@ -18,7 +18,7 @@
 
 截至 2026-11-22，**3,003 个原书来源一级题号**，其中博士家园 **1,044**（中科院 149，其他高校 895）；另有 24 道原创拓展题，不混入原书数量。博士家园 938 页合订 PDF 的 **15 个来源页段均已完成页码遍历和去重索引**，并非所有残缺题面、匿名习题和证明都已经彻底验收。[完整的 15 批索引](BOSHI_15_PASS_SOURCE_LEDGER.md)保留可追溯页码。
 
-最近补录：浙江大学 2007 年数学分析个人图像题解中第 1–8 大题，已分为两份 LaTeX，保留第三方来源可信度标记。[补录证据](BOSHI_ZJU2007_ANALYSIS_IMAGE_RECOVERY_475_482.md)。
+最近补录：浙江大学 2007 年数学分析个人图像题解中第 1–8 大题，已归入数学分析知识章节，保留第三方来源可信度标记。[补录证据](BOSHI_ZJU2007_ANALYSIS_IMAGE_RECOVERY_475_482.md)。
 
 ## 下一步审查顺序
 
@@ -26,4 +26,4 @@
 
 ## 自动化与精简
 
-考研模块的统一 QA 入口为 [scripts/check_graduate_entrance_project.py](../scripts/check_graduate_entrance_project.py)，GitHub Actions 将结构检验与 XeLaTeX 作为两个不同阶段。代码提交不表示 PDF 已成功编译。精简后日期快照脚本的旧版可从备份分支恢复；其他书籍、译著的 QA 文件与发布成品保持独立，不在此次整理中误删。
+考研模块已按学科分为数学分析2,380道、代数623道的独立主稿；全部来源映射见 [3,003条来源索引](../exams/graduate-entrance-problems/source-map.tsv)。统一 QA 入口为 [scripts/check_graduate_entrance_project.py](../scripts/check_graduate_entrance_project.py)，GitHub Actions 将结构检验与 XeLaTeX 作为两个不同阶段。代码提交不表示 PDF 已成功编译。精简后日期快照脚本的旧版可从备份分支恢复；其他书籍、译著的 QA 文件与发布成品保持独立，不在此次整理中误删。

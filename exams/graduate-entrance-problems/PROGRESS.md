@@ -15,11 +15,13 @@
 
 博家总计 **1044 = 149 + 895**。原创拓展训练另有 **24 道**，不计入 3003 个原书来源题号。来源编号数不等于不同题型数，也不代表全部证明已由独立数学同行审校。
 
-## 当前项目结构
+## 当前项目结构：分析与代数独立编译
 
-- [主稿](main.tex)通过逐个 `\input` 引用源题分卷；保持按来源拆分，不将 3003 题拼成单一文件。
-- [统一结构核验](../../scripts/check_graduate_entrance_project.py)检查全部主稿引用、题目/解析环境配对、跨文件题号唯一性、15 批 PDF 页码索引。
-- [LaTeX 构建说明](../../docs/build.md)；实际编译结果由 [GitHub Actions](../../.github/workflows/graduate-entrance-problems.yml)确认，源码推送不等于 PDF 更新成功。
+- [数学分析主稿](analysis.tex)：2,380个来源一级题号，20个按知识点整理的专题章节，另12道原创题。
+- [高等代数主稿](algebra.tex)：623个来源一级题号，10个专题章节，另12道原创题。
+- [3,003行来源映射](source-map.tsv)包含原题ID、学科、章节与旧文件。原有318份正式源文件备份在 [GitHub原样快照](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-topic-3003-refactor-2026-11-22)。
+- 大连理工2001年9条候选题单独在pending目录，暂不算作已录来源题。
+- 两本独立PDF仍需实际编译验收；当前可检验的是源码结构与唯一ID。
 
 ## 博士家园 938 页来源巡查
 
