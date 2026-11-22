@@ -128,8 +128,9 @@ class RaffoulJordanSourceRound13(unittest.TestCase):
 
     def test_20_original_log_curve_undefined_when_w10_zero(self):
         u0=Q(0)
-        self.assertEqual(u0,0)
         self.assertNotEqual(orbit(Q(2),u0,Q(1),1)[0],0)
+        with self.assertRaises(ZeroDivisionError):
+            _=Q(1)/u0
 
     def test_21_log_base_one_undefined(self):
         lam=1
