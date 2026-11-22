@@ -12,3 +12,10 @@
 ## 第十二轮独立静态工程质检（2026-11-22）
 
 本轮针对当前可访问的main.tex、ElegantBook 4.7类文件、TikZ封面和术语/质量骨架执行**15/15项Github源码静态检查通过**。新增scripts/test_kelley_second_ed_scaffold.py的15项Python标准库回归方法，并配套独立Github Actions工作流；它们没有取得实际远端Python Runner成功记录，亦没有完整XeLaTeX成品PDF视觉验收。此处\textbf{仅为排版工程检查}，并非翻译/数学真实性检查。原第二版DjVu曾在历史会话中被识别过，但当前没有可信可读的同版次原页；源页核验0页、数学二审0题，Q1—Q6不提前标通过。
+
+## 第21轮：出版社与作者的第二版权威来源已定位（仅Q0来源校验）
+
+已从Elsevier/Academic Press书目交叉核对第二版的英文书名、两位作者与10/13位ISBN（012403330X / 9780124033306）；还找到本书作者Allan C. Peterson的大学官方主页及其列出的第二版“Errata、important Correction、Additional Exercises and Answers”三个原作者资料入口、官方第二版样章/目录网页。详见qa/2026-11-22-official-second-ed-sources-round21.md。
+
+**严格分清：** 作者主页搜索索引能证明这几个权威资源链接被列出，但实际勘误文件、数学内容和第二版样章PDF还未成功打开；不得冒充已查阅或已校正相关页公式。此轮新增scripts/test_kelley_second_ed_official_sources.py（12个仅用于书目与来源登记的Python unittest方法定义）并加入独立GitHub Actions；既有15项依旧只算模板工程。故本书现累计27个**工程/书目方法定义**，而Q1可靠正文原页0、Q2原数学题0、Q3原图0不变；没有真实27/27 Runner通过凭证或整书XeLaTeX/PDF验收。
+
