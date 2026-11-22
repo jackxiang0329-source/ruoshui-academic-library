@@ -170,5 +170,35 @@ class RaffoulChapter2MiddleQA(unittest.TestCase):
         for n in range(10):self.assertEqual(recurrence(x,[1,2,1],n),0)
 
 
+    def test_247_reciprocal_riccati_linearization(self):
+        b,c,x0=Q(2),Q(3),Q(1)
+        x1=-b*x0/(x0+c)
+        y0,y1=1/x0,1/x1
+        self.assertEqual(x0*x1+c*x1+b*x0,0)
+        self.assertEqual(b*y1+c*y0+1,0)
+
+    def test_248_variable_coefficient_quotient_transform(self):
+        y=lambda n:Q(2**n+n+1)
+        c=lambda n:Q(n+2)
+        b=lambda n:Q(3+n)
+        x=lambda n:y(n+1)/y(n)-c(n)
+        for n in range(10):
+            a=(x(n)+c(n))*x(n+1)+b(n)*x(n)
+            self.assertEqual(y(n+2)+(b(n)-c(n+1))*y(n+1)-(a+b(n)*c(n))*y(n),0)
+
+    def test_251_auxiliary_spectral_stability(self):
+        import cmath
+        for a,expected in [(Q(-1),False),(Q(0),True),(Q(1,8),True),
+                           (Q(1,4),True),(Q(3,4),True),(Q(1),True),(Q(2),False)]:
+            disc=cmath.sqrt(1-4*float(a))
+            roots=((1+disc)/2,(1-disc)/2)
+            self.assertEqual(max(abs(r) for r in roots)<=1+1e-12,expected)
+        for a in (Q(1,8),Q(1,4),Q(3,4)):
+            disc=cmath.sqrt(1-4*float(a))
+            roots=((1+disc)/2,(1-disc)/2)
+            self.assertLess(max(abs(r) for r in roots),1)
+
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
