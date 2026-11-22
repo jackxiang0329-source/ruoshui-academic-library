@@ -1,0 +1,195 @@
+% 原PDF物理第106—112页，§2.4例2.14—2.17，重根和复根理论。
+
+\begin{example}{原著例 2.14：Fibonacci 兔子繁殖}{raffoul-example-2-14}
+回到原著例 2.5 所建立的 Fibonacci 递推方程：
+\begin{equation}
+ x(n+2)=x(n)+x(n+1),\qquad x(1)=1,\quad x(2)=1.
+ \tag{2.4.5}\label{eq:raffoul-2-4-5}
+\end{equation}
+其辅助方程为
+\[
+ \lambda^2-\lambda-1=0,
+\]
+它有两个互异实根
+\[
+ \lambda_\pm=\frac{1\pm\sqrt5}{2}.
+\]
+因此式~\eqref{eq:raffoul-2-4-5} 的通解为
+\[
+ x(n)=c_1\left(\frac{1+\sqrt5}{2}\right)^n
+      +c_2\left(\frac{1-\sqrt5}{2}\right)^n.
+\]
+代入初始条件可得 $c_1=1/\sqrt5$、$c_2=-1/\sqrt5$，于是
+\[
+ x(n)=\frac1{\sqrt5}\left(\frac{1+\sqrt5}{2}\right)^n
+      -\frac1{\sqrt5}\left(\frac{1-\sqrt5}{2}\right)^n.
+\]
+由此得到两点观察：
+\begin{enumerate}
+\item 因为 $\displaystyle\lim_{n\to\infty}
+ \left(\frac{1-\sqrt5}{2}\right)^n=0$，所以当 $n$ 很大时，兔子数列的增长主要由
+ $\displaystyle\frac1{\sqrt5}\left(\frac{1+\sqrt5}{2}\right)^n$ 决定。
+\item 相邻两代兔子数量之比满足
+\[
+ \lim_{n\to\infty}\frac{x(n+1)}{x(n)}
+ =\frac{1+\sqrt5}{2}\approx1.618,
+\]
+即著名的\textbf{黄金比}。
+\end{enumerate}
+\end{example}
+
+\subsection{重根}
+
+现在讨论特征方程~\eqref{eq:raffoul-2-4-3} 有重根的情形。此时只使用原著定理 2.4.1，不能构造出 $k$ 个线性无关解。例如，一个四阶方程的特征根为 $3,5,2,2$，那么仅得到 $3^n,5^n,2^n$ 三个线性无关函数；还需找到第四个解。
+
+按移位算子形式，式~\eqref{eq:raffoul-2-4-1} 可写作
+\begin{equation}
+ \bigl(a_kE^k+a_{k-1}E^{k-1}+\cdots+a_1E+a_0I\bigr)x(n)=0.
+ \tag{2.4.6}\label{eq:raffoul-2-4-6}
+\end{equation}
+当 $(E-\lambda_1)x(n)=0$ 时，数列 $x(n)=\lambda_1^n$ 是其解。假设特征方程具有互异根 $\lambda_1,\ldots,\lambda_j$，相应重数为 $\beta_1,\ldots,\beta_j$，其中 $\sum_{i=1}^j\beta_i=k$。则式~\eqref{eq:raffoul-2-4-6} 可因式分解为
+\begin{equation}
+ (E-\lambda_1)^{\beta_1}(E-\lambda_2)^{\beta_2}
+ \cdots(E-\lambda_j)^{\beta_j}x(n)=0.
+ \tag{2.4.7}\label{eq:raffoul-2-4-7}
+\end{equation}
+
+假设 $\beta_1>1$，即根 $\lambda_1$ 至少为二重根。由于 $x(n)=\lambda_1^n$ 已经是一个解，我们再寻找
+$x(n)=y(n)\lambda_1^n$ 形式的其他解。由二项式定理和式~\eqref{eq:raffoul-1-3-12}，得
+\[
+\begin{aligned}
+ (E-\lambda_1)^{\beta_1}\bigl(\lambda_1^n y(n)\bigr)
+ &=\sum_{i=0}^{\beta_1}\binom{\beta_1}{i}
+   (-\lambda_1)^{\beta_1-i}E^i\bigl(\lambda_1^n y(n)\bigr)\\
+ &=\lambda_1^{\beta_1+n}
+   \sum_{i=0}^{\beta_1}\binom{\beta_1}{i}(-1)^{\beta_1-i}E^iy(n)\\
+ &=\lambda_1^{\beta_1+n}(E-I)^{\beta_1}y(n)\\
+ &=\lambda_1^{\beta_1+n}\Delta^{\beta_1}y(n).
+\end{aligned}
+\]
+若 $\lambda_1\ne0$，则上式为零可由 $\Delta^{\beta_1}y(n)=0$ 保证。特别地，$y(n)$ 可取 $1,n,n^2,\ldots,n^{\beta_1-1}$。因此，重数为 $\beta_1$ 的根 $\lambda_1$ 对应 $\beta_1$ 个解：
+\[
+ \lambda_1^n,\ n\lambda_1^n,\
+ n^2\lambda_1^n,\ldots,n^{\beta_1-1}\lambda_1^n.
+\]
+
+\begin{theorem}{重根（原著定理 2.4.2）}{raffoul-repeated-roots}
+设特征方程~\eqref{eq:raffoul-2-4-3} 有一个重数为 $j>1$ 的非零根 $\lambda$。则它在式~\eqref{eq:raffoul-2-4-1} 通解中的贡献为
+\[
+ (c_0+c_1n+c_2n^2+\cdots+c_{j-1}n^{j-1})\lambda^n,
+\]
+其中 $c_0,\ldots,c_{j-1}$ 是任意常数。
+\end{theorem}
+\emph{译校注：} 原书最后一个系数印作 $c_j$，但重数为 $j$ 的根只应产生 $j$ 个线性无关解，正确指标为 $c_{j-1}$。线性无关性可参考习题 2.21。
+
+\begin{example}{原著例 2.15}{raffoul-example-2-15}
+考虑四阶差分方程
+\[
+ y(n+4)-7y(n+3)+18y(n+2)-20y(n+1)+8y(n)=0.
+\]
+它的特征方程为
+\[
+ \lambda^4-7\lambda^3+18\lambda^2-20\lambda+8=0,
+\]
+可分解为
+\[
+ (\lambda-2)^3(\lambda-1)=0.
+\]
+因此存在单根 $1$ 与三重根 $2$。由原著定理 2.4.2，根 $2$ 对应
+$(c_0+c_1n+c_2n^2)2^n$，故通解为
+\[
+ y(n)=(c_0+c_1n+c_2n^2)2^n+c_3.
+\]
+\end{example}
+
+\subsection{复根}
+
+现在讨论特征方程有复根的情形。如果式~\eqref{eq:raffoul-2-4-3} 的系数为实数，则单复根成共轭对出现，记为 $\lambda=\alpha\pm i\beta$，其中 $\alpha,\beta$ 为实数，$i=\sqrt{-1}$。
+
+回顾指数函数的 Taylor 级数：
+\[
+ e^t=\sum_{n=0}^{\infty}\frac{t^n}{n!}
+ =1+t+\frac{t^2}{2!}+\frac{t^3}{3!}+\cdots.
+\]
+当 $t=i\theta$ 时，
+\[
+\begin{aligned}
+ e^{i\theta}
+ &=1+i\theta-\frac{\theta^2}{2!}
+   -i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}
+   +i\frac{\theta^5}{5!}-\cdots\\
+ &=\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)
+   +i\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right)\\
+ &=\cos\theta+i\sin\theta.
+\end{aligned}
+\]
+令
+\[
+ \rho=\sqrt{\alpha^2+\beta^2},\qquad
+ \theta=\operatorname{Arg}(\alpha+i\beta),
+\]
+其中 $\operatorname{Arg}$ 表示选定的辐角。由 Euler 公式，
+\[
+ \alpha\pm i\beta=\rho e^{\pm i\theta}
+ =\rho(\cos\theta\pm i\sin\theta).
+\]
+因此，这一对特征根对应的通解部分可以写成
+\[
+\begin{aligned}
+ x(n)
+ &=c_1(\alpha+i\beta)^n+c_2(\alpha-i\beta)^n\\
+ &=\rho^n(c_1e^{in\theta}+c_2e^{-in\theta})\\
+ &=\rho^n\bigl((c_1+c_2)\cos(n\theta)
+ +i(c_1-c_2)\sin(n\theta)\bigr)\\
+ &=\rho^n\bigl(c_3\cos(n\theta)+c_4\sin(n\theta)\bigr),
+\end{aligned}
+\]
+其中 $c_3=c_1+c_2$、$c_4=i(c_1-c_2)$。
+
+下面简要说明角度 $\theta$ 的选取。若复数为 $a+ib$，则它在复平面上对应点 $(a,b)$，其与正实轴的夹角为 $\theta$。为了消除单独使用 $\tan^{-1}(b/a)$ 带来的象限歧义，应当使用可以区分四个象限的辐角函数。例如，点 $(1,1)$ 对应 $\theta=\pi/4$，点 $(-1,1)$ 对应 $3\pi/4$，点 $(-1,-1)$ 对应 $5\pi/4$，点 $(1,-1)$ 对应 $7\pi/4$。选用 $a-ib$ 而非 $a+ib$ 时，任意常数会相应改变，最终可得到相同的实值解族。
+
+\begin{theorem}{单复根（原著定理 2.4.3）}{raffoul-simple-complex-roots}
+若特征方程~\eqref{eq:raffoul-2-4-3} 含一对互不重复的复共轭根 $\alpha\pm i\beta$，则它们在式~\eqref{eq:raffoul-2-4-1} 通解中的贡献为
+\[
+ \rho^n\bigl(c_1\cos(n\theta)+c_2\sin(n\theta)\bigr),
+\]
+其中 $c_1,c_2$ 为常数，$\rho=\sqrt{\alpha^2+\beta^2}$，$\theta$ 是复数 $\alpha+i\beta$ 的辐角。
+\end{theorem}
+
+\begin{example}{原著例 2.16}{raffoul-example-2-16}
+考虑二阶差分方程
+\[
+ x(n+2)-2x(n+1)+2x(n)=0,\qquad x(0)=1,\quad x(1)=-2.
+\]
+特征方程为 $\lambda^2-2\lambda+2=0$，根为 $1\pm i$。取 $\lambda=1+i$，有 $\rho=\sqrt2$，$\theta=\pi/4$，所以
+\[
+ x(n)=(\sqrt2)^n\left(c_1\cos\frac{n\pi}{4}
+ +c_2\sin\frac{n\pi}{4}\right).
+\]
+由初始条件得 $c_1=1$、$c_2=-3$。若改取 $\lambda=1-i$，则可令 $\theta=-\pi/4$，对应的常数改为 $c_1=1$、$c_2=3$；两种方式都得到同一个解：
+\[
+ x(n)=(\sqrt2)^n\left(\cos\frac{n\pi}{4}
+ -3\sin\frac{n\pi}{4}\right).
+\]
+\end{example}
+
+\begin{example}{原著例 2.17}{raffoul-example-2-17}
+设某差分方程的特征方程为
+\[
+ (\lambda^2-2\lambda+5)(\lambda^2-9)(\lambda+2)^2=0.
+\]
+其中 $\lambda^2-2\lambda+5=0$ 的根为 $1\pm2i$，故相应解的部分为
+\[
+ (\sqrt5)^n\bigl(c_1\cos(n\theta)+c_2\sin(n\theta)\bigr),
+ \qquad \theta=\tan^{-1}2.
+\]
+其次，$\lambda^2-9=0$ 对应
+$c_3 3^n+c_4(-3)^n$。最后，重根 $-2$（重数为 $2$）对应
+$(c_5+c_6n)(-2)^n$。因此，通解为
+\[
+\begin{aligned}
+ y(n)&=(\sqrt5)^n\bigl(c_1\cos(n\theta)+c_2\sin(n\theta)\bigr)\\
+ &\quad+c_3 3^n+c_4(-3)^n+(c_5+c_6n)(-2)^n.
+\end{aligned}
+\]
+\end{example}
