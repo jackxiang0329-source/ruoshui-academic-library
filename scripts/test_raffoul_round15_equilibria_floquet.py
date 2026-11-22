@@ -5,7 +5,7 @@ These finite tests supplement mathematical proofs in the TeX source;
 they do not certify source-page fidelity or publication readiness.
 """
 from fractions import Fraction as Q
-from math import exp, log
+from math import exp, log, sin, cos, pi
 from pathlib import Path
 import unittest
 
@@ -165,6 +165,61 @@ class RaffoulRound15EquilibriaFloquet(unittest.TestCase):
         self.assertIn("Cesaro",s)
         self.assertIn("M=A_1A_0",s)
         self.assertIn("0<\\alpha^2-\\beta^2<4",s)
+
+
+    def test_21_Jordan_square_root_exact(self):
+        # J = [[4,1],[0,4]], R = [[2,1/4],[0,2]].
+        z=Q(2); t=Q(1,4)
+        self.assertEqual(z*z,Q(4))
+        self.assertEqual(2*z*t,Q(1))
+
+    def test_22_Jordan_cubic_root_exact(self):
+        # J = [[8,1],[0,8]], R = [[2,1/12],[0,2]].
+        z=Q(2); t=Q(1,12)
+        self.assertEqual(z**3,8)
+        self.assertEqual(3*z*z*t,1)
+
+    def test_23_real_rotation_squares_to_J(self):
+        # J = [[0,1],[-1,0]] corresponds to z=-i.
+        theta=-pi/4
+        aa,bb=cos(theta),-sin(theta)
+        # C = [[aa,bb],[-bb,aa]]; C^2 = [[aa²-bb²,2aa bb],[-2aa bb,aa²-bb²]]
+        self.assertAlmostEqual(aa*aa-bb*bb,0,places=12)
+        self.assertAlmostEqual(2*aa*bb,1,places=12)
+
+    def test_24_periodic_scalar_one_step_formula(self):
+        a,g=Q(2),Q(3)
+        M=a
+        H=1/(1/M-1)
+        S=g/a
+        x=H*S
+        self.assertEqual(x,-3)
+        self.assertEqual(a*x+g,x)
+
+    def test_25_periodic_scalar_two_step_formula(self):
+        a0,a1=Q(2),Q(1,3)
+        g0,g1=Q(1),Q(2)
+        Phi0,Phi1,Phi2,Phi3=Q(1),a0,a1*a0,a0*a1*a0
+        M=Phi2
+        H=1/(1/M-1)
+        S0=g0/Phi1+g1/Phi2
+        S1=g1/Phi2+g0/Phi3
+        x0=Phi0*H*S0
+        x1=Phi1*H*S1
+        self.assertEqual((x0,x1),(7,15))
+        self.assertEqual(a0*x0+g0,x1)
+        self.assertEqual(a1*x1+g1,x0)
+
+    def test_26_critical_forcing_can_still_have_periodic_solution(self):
+        M,b=Q(1),Q(0)
+        for x in (Q(-3),Q(0),Q(7,2)):
+            self.assertEqual(M*x+b,x)
+
+    def test_27_TeX_Jordan_roots_and_periodic_forcing_present(self):
+        s=EX58.read_text(encoding="utf-8")
+        self.assertIn(r"\zeta^T=\lambda",s)
+        self.assertIn(r"S(n+T)=M^{-1}S(n)",s)
+        self.assertIn("不需",EX57.read_text(encoding="utf-8") + s)
 
 
 if __name__ == "__main__":
