@@ -1,0 +1,182 @@
+% Raffoul (2025), PDF物理页205—212：§3.5留数法、幂级数法、卷积法、例3.23—3.28。
+\subsection*{留数法（逆积分）}
+
+留数法建立在复变函数论基础之上。由于 $Z$ 变换变量 $z$ 为复数，某些逆变换可以通过计算复积分的留数得到。
+
+\begin{definition}{极点（原著定义 3.5.2）}{raffoul-z-pole}
+若复值函数在 $z_0$ 的某个去心邻域内可以写为
+\[
+G(z)=\frac{g(z)}{(z-z_0)^k},
+\]
+其中 $g$ 在 $z_0$ 解析且 $g(z_0)\ne0$，则称 $G$ 在 $z=z_0$ 有一个 $k$ 阶\textbf{极点}。当 $k=1$ 时称为\textbf{简单极点}。
+\end{definition}
+
+\begin{theorem}{留数计算（原著定理 3.5.1）}{raffoul-z-residue-formula}
+设 $A(z)=Z[a(n)]$，并设 $A(z)z^{n-1}$ 在 $z_0$ 有 $k$ 阶极点。则该点的留数为
+\begin{equation}
+\operatorname{Res}_{z=z_0}\bigl(A(z)z^{n-1}\bigr)
+=\frac{1}{(k-1)!}\lim_{z\to z_0}
+\frac{\mathrm d^{k-1}}{\mathrm dz^{k-1}}
+\bigl[(z-z_0)^k A(z)z^{n-1}\bigr].
+\tag{3.5.2}\label{eq:raffoul-3-5-2}
+\end{equation}
+这里必须把与逆积分相关的 $z^{n-1}$ 因子一起计入被求留数的函数。
+\end{theorem}
+
+\begin{theorem}{逆 $Z$ 变换的积分表示（原著定理 3.5.2）}{raffoul-z-inversion-integral}
+设 $A(z)=Z[a(n)]$ 在相应收敛域有定义。若 $C$ 是该收敛域内围绕原点的正向闭合曲线，并且可以对其使用 Laurent 系数提取公式，则
+\[
+\boxed{
+a(n)=\frac{1}{2\pi i}\oint_C A(z)z^{n-1}\,\mathrm dz
+=\sum_{z_j\text{ 在 }C\text{ 内}}
+\operatorname{Res}_{z=z_j}\bigl(A(z)z^{n-1}\bigr)}.
+\]
+求和针对被积函数的全部极点，而不只是 $A(z)$ 本身的极点。
+\end{theorem}
+\emph{译校注：} 原印将右式表述为“$A(z)$ 的留数之和”，严格地说应为 $A(z)z^{n-1}$ 的留数之和；并需要闭路位于逆变换相应的收敛域内，不能随意选择围绕部分极点的曲线。
+
+\begin{example}{原著例 3.23：两个简单极点}{raffoul-example-3-23}
+考虑
+\[
+A(z)=\frac{2z^2}{(z-2)(z-4)},\qquad |z|>4.
+\]
+被积函数为
+\[
+A(z)z^{n-1}=\frac{2z^{n+1}}{(z-2)(z-4)}.
+\]
+在简单极点 $2$ 和 $4$ 处的留数分别为
+\[
+\begin{aligned}
+\alpha_1
+&=\lim_{z\to2}\frac{2z^{n+1}}{z-4}
+=-2^{n+1},\\
+\alpha_2
+&=\lim_{z\to4}\frac{2z^{n+1}}{z-2}
+=4^{n+1}.
+\end{aligned}
+\]
+因此
+\[
+\boxed{a(n)=4^{n+1}-2^{n+1}}.
+\]
+验算 $a(0)=4-2=2$，与 $\lim_{|z|\to\infty}A(z)=2$ 一致。
+\end{example}
+
+\begin{example}{原著例 3.24：三阶极点}{raffoul-example-3-24}
+考虑
+\[
+A(z)=\frac{z}{(z-2)^3},\qquad |z|>2.
+\]
+由留数公式，
+\[
+\begin{aligned}
+a(n)
+&=\frac1{2!}\left[
+\frac{\mathrm d^2}{\mathrm dz^2}z^n\right]_{z=2}\\
+&=\frac{n(n-1)}2\,2^{n-2}\\
+&=\boxed{n(n-1)2^{n-3}}.
+\end{aligned}
+\]
+该公式对 $n=0,1$ 也给出零，并与高阶极点的系数展开一致。
+\end{example}
+
+\begin{example}{原著例 3.25：复共轭极点}{raffoul-example-3-25}
+用留数法验证
+\[
+A(z)=\frac{z^2}{z^2+1}
+\quad\Longrightarrow\quad
+a(n)=\cos\frac{n\pi}{2}.
+\]
+被积函数为 $z^{n+1}/(z^2+1)$，在 $z=i,-i$ 处有两个简单极点，其留数为
+\[
+\alpha_1=\frac{i^{n+1}}{2i},\qquad
+\alpha_2=\frac{(-i)^{n+1}}{-2i}.
+\]
+于是
+\[
+\begin{aligned}
+a(n)
+&=\alpha_1+\alpha_2
+=\frac{i^{n+1}-(-i)^{n+1}}{2i}\\
+&=\sin\left(\frac{(n+1)\pi}{2}\right)
+=\boxed{\cos\frac{n\pi}{2}}.
+\end{aligned}
+\]
+\end{example}
+
+\subsection*{幂级数法}
+
+当 $A(z)$ 能展开为 $z^{-1}$ 的幂级数时，可以直接将其系数与数列 $a(n)$ 对应。
+
+\begin{example}{原著例 3.26：对数函数的逆变换}{raffoul-example-3-26}
+设
+\[
+A(z)=\log\left(\frac{z}{z+1}\right).
+\]
+令 $w=1/z$，则在 $|z|>1$ 时，
+\[
+A(z)=-\log(1+w)
+=\sum_{n=1}^{\infty}\frac{(-1)^n}{n}w^n
+=\sum_{n=1}^{\infty}\frac{(-1)^n}{n}z^{-n}.
+\]
+因此
+\[
+\boxed{a(n)=
+\begin{cases}
+0,&n=0,\\
+(-1)^n/n,&n\ge1.
+\end{cases}}
+\]
+\end{example}
+
+\begin{example}{原著例 3.27：指数函数的逆变换}{raffoul-example-3-27}
+设
+\[
+A(z)=e^{-2z^{-1}}.
+\]
+由指数级数，
+\[
+A(z)=\sum_{n=0}^{\infty}\frac{(-2z^{-1})^n}{n!}
+=\sum_{n=0}^{\infty}\frac{(-2)^n}{n!}z^{-n},
+\]
+因此
+\[
+\boxed{a(n)=\frac{(-2)^n}{n!}}.
+\]
+\end{example}
+
+常用的幂级数公式还有
+\[
+\frac{1}{1+w}=\sum_{n=0}^{\infty}(-1)^n w^n,\qquad |w|<1.
+\]
+
+\subsection*{卷积法}
+
+根据卷积定理，若 $U(z)=Z[u(n)]$、$V(z)=Z[v(n)]$，则在共同收敛域
+\[
+Z^{-1}[U(z)V(z)]=(u*v)(n).
+\]
+这种方法有时计算较繁琐，但能直接借助已知数列构造答案。
+
+\begin{example}{原著例 3.28：借助卷积逆变换}{raffoul-example-3-28}
+考虑
+\[
+A(z)=\frac{z^2}{(z-1)(z-2)},\qquad |z|>2.
+\]
+分解为两个已知变换之积：
+\[
+A(z)=\frac z{z-1}\frac z{z-2}=U(z)V(z),
+\]
+其中 $u(n)=1$、$v(n)=2^n$。于是
+\[
+\begin{aligned}
+a(n)
+&=(u*v)(n)
+=\sum_{m=0}^{n}1^m2^{n-m}\\
+&=2^n\sum_{m=0}^{n}\left(\frac12\right)^m
+=\boxed{2^{n+1}-1}.
+\end{aligned}
+\]
+\end{example}
+
+原书建议读者进一步参考文献 [45] 中关于逆 $Z$ 变换的例题。以下进入本节习题。
