@@ -263,15 +263,44 @@ $B(\psi)(0)=\psi_0$ 及核绝对和控制，
 才能使用它自身的大压缩不动点定理。
 \end{proof}
 
-对 $\psi\in M$ 定义
+原书在 PDF 物理第486页定义如下映射：
 \begin{equation}
-(B\psi)(t)=
+(B_{\mathrm{src}}\psi)(t)=
 \psi_0\prod_{s=0}^{t-1}a(s)+
 \sum_{s=0}^{t-1}
 a(s)H(\psi(s))
 \prod_{u=s+1}^{t-1}a(u).
 \tag{7.2.26}\label{eq:raffoul-7-2-26}
 \end{equation}
+\emph{严格数学核验：}
+若 $x=B_{\mathrm{src}}x$，则此积分算子恢复的
+一步递推是
+\[
+x(t+1)=a(t)x(t)+a(t)H(x(t))
+=2a(t)x(t)-a(t)x(t)^3,
+\]
+\textbf{并非}原式~\eqref{eq:raffoul-7-2-15}
+（在 $l\equiv0$ 时 $x(t+1)=-a(t)x(t)^3$）。
+因此必须使用辅助系数 $v(t)=-a(t)$，
+定义与原方程真正等价的校正算子
+\begin{equation}
+\boxed{
+(B\psi)(t)=
+\psi_0\prod_{s=0}^{t-1}[-a(s)]
++\sum_{s=0}^{t-1}
+a(s)H(\psi(s))
+\prod_{u=s+1}^{t-1}[-a(u)].}
+\tag{7.2.26*}\label{eq:raffoul-7-2-26-corrected}
+\end{equation}
+它满足
+\[
+x=Bx\ \Longrightarrow\
+x(t+1)=-a(t)x(t)+a(t)[x(t)-x(t)^3]
+=-a(t)x(t)^3.
+\]
+由于 $|\prod(-a)|=|\prod a|$，
+原书式(7.2.27)中的\emph{绝对值}核估计
+对修正后的 $B$ 不变。
 
 \begin{theorem}{大压缩经线性积核保持（原著引理7.3）}{raffoul-lemma-7-3}
 假设对所有整数 $t\ge0$
@@ -283,24 +312,51 @@ a(s)H(\psi(s))
 \le\frac{\sqrt3}{3}.
 \tag{7.2.27}\label{eq:raffoul-7-2-27}
 \end{equation}
-若 $H$ 是 $M$ 上的大压缩，
-则由~\eqref{eq:raffoul-7-2-26} 定义的 $B$
-也是 $M$ 上的大压缩。
+原书据此断言~\eqref{eq:raffoul-7-2-26} 中的
+映射 $B_{\mathrm{src}}$ 是大压缩。
+\emph{有效的强化版本：}
+采用校正算子~\eqref{eq:raffoul-7-2-26-corrected}，
+并额外要求
+\[
+\boxed{
+K:=\sup_{t\ge0}
+\sum_{s=0}^{t-1}
+\left|\prod_{u=s}^{t-1}a(u)\right|
+\le1,}
+\]
+则 $B$ 在满足(7.2.27)的有界函数空间 $M$ 上
+确实是大压缩。
+原书(7.2.27)本身\textbf{不一定}蕴含 $K\le1$，
+因此这是单独列出的充分条件，不是假称原印已有。
 \end{theorem}
 \begin{proof}
-在 $|x|\le\sqrt3/3$ 上
+在 $|x|\le\sqrt3/3$ 上，
 $|H(x)|=|x-x^3|\le2\sqrt3/9$。
-因此式~\eqref{eq:raffoul-7-2-27}
-保证 $B(M)\subseteq M$。
-由 $H$ 的大压缩性，
-$\|Bx-By\|_\infty\le\|x-y\|_\infty$。
-对每个固定 $\varepsilon>0$，
-若 $\|x-y\|_\infty\ge\varepsilon$，
-$H$ 给出严格因子 $\delta(\varepsilon)<1$。
-将它带入~\eqref{eq:raffoul-7-2-26} 的差值估计，
-并要求对应核绝对和适当有界，可推出
-$\|Bx-By\|_\infty\le\delta\|x-y\|_\infty$。
-故为大压缩。
+由~\eqref{eq:raffoul-7-2-27}，
+$|B\psi(t)|\le\sqrt3/3$；
+并且由空积约定 $(B\psi)(0)=\psi_0$，
+所以 $B(M)\subseteq M$。
+注意虽然 $H$ 可能不保持非零固定初值，
+它在 $M$ 的任意两点之间仍具有从
+完整闭球继承的大压缩距离估计。
+对每个 $\varepsilon>0$，
+存在 $\delta_H(\varepsilon)\in(0,1)$，
+当 $\|x-y\|_\infty\ge\varepsilon$ 时
+\[
+\|H(x)-H(y)\|_\infty
+\le\delta_H(\varepsilon)\|x-y\|_\infty.
+\]
+因为修正算子 $B$ 中的初值项彼此抵消，
+\[
+\begin{aligned}
+\|Bx-By\|_\infty
+&\le K\,\|H(x)-H(y)\|_\infty\\
+&\le K\delta_H(\varepsilon)\|x-y\|_\infty
+\le\delta_H(\varepsilon)\|x-y\|_\infty .
+\end{aligned}
+\]
+相同估计对任意不同的 $x,y$ 给出严格收缩距离；
+因此 $B$ 是 $M$ 上的大压缩。
 \end{proof}
 \emph{译校注：} 原书证明最后一步将
 $\|H(x)-H(y)\|$ 的大压缩因子直接移到带核的
@@ -309,10 +365,13 @@ $B$ 上；若核的绝对和并非小于等于1，
 “$H$ 大压缩即 $B$ 大压缩”并非无条件成立。
 
 \begin{theorem}{立方非线性方程的有界解（原著定理7.2.5）}{raffoul-theorem-7-2-5}
-如果式~\eqref{eq:raffoul-7-2-27}
-成立，且上述 $B$ 确实在 $M$ 上为大压缩，
-则式~\eqref{eq:raffoul-7-2-15} 在 $l(t,x)\equiv0$
-的情况下有一个唯一有界解。
+原书以式~\eqref{eq:raffoul-7-2-27}
+和大压缩性推出有界解。
+\emph{严格有效的版本：} 若(7.2.27)成立、
+校正算子~\eqref{eq:raffoul-7-2-26-corrected}
+在 $M$ 上为大压缩（例如再满足 $K\le1$），
+则式~\eqref{eq:raffoul-7-2-15} 在
+$l(t,x)\equiv0$ 时存在唯一有界解（在给定初值和空间 $M$ 中）。
 \end{theorem}
 \begin{proof}
 $M$ 是有界数列在上确界范数下的闭子集，因而完备。
