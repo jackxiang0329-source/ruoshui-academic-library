@@ -321,3 +321,13 @@
 - 新增scripts/test_raffoul_round10_source_borders.py，**14个新测试方法定义**已入严格workflow的push/PR触发器和命令。全仓库现**355方法定义**，但仍未取得全套真实成功执行日志；Runner在steps=0时失败。
 - 旧270道不同原编号有数学QA材料，本轮二审既有5.39不重复计数；主稿正式输入结构沿用此前126条，仍待整书两遍XeLaTeX和全部PDF视觉逐页终验。原稿第339页图5.6(d)新版还缺正式PDF视觉证据。
 - 两本书分别记账，Kelley–Peterson第二版当前Google Drive精确作者搜索仍无可读原件，源页Q1=0、数学Q2=0；详见qa/2026-11-22-strict-qa-round10.md。
+
+
+## 第十一轮继续最大量严格质检（2026-11-22）
+
+- Raffoul原PDF物理339页5.6(d)再次查明第九/十轮旧图模型与原图箭头均不忠实；已正确复绘为非平凡Jordan剪切：**上方右、下方左、横轴固定、原点不稳定**。新图8条移动轨道（第四张四子图共16条），附4条视觉辅助线与16个独立离散取样点，正文严解已同步。历史前两轮错误源图认证已撤回并写回各自QA报告。
+- 最新GitHub源图**330项独立数学箭头断言真实通过**。同数学数据单图XeLaTeX预览已真实成功，不是仓库完整ElegantBook编译。新脚本scripts/test_raffoul_round11_fig56_source_fidelity.py的**16项**方法定义纳入CI。
+- 源PDF物理193、212、214、218页复核第三章3.26/3.30/3.39/3.58等，1,036项独立精确分数/卷积断言PASS；scripts/test_raffoul_round11_ch3_originals.py的**10项unittest已在本轮真实本地10/10通过**并推送GitHub入CI。3.30原印n!仍不唯一，不能装作问题终审通过。
+- 累计**381个Python unittest方法定义**，不能宣称全部实跑；原有**270道原编号题有Q2可追踪材料**，本轮不重复计数。主稿完整XeLaTeX/PDF/图形逐页Q1—Q6仍未出版终验。
+- [第十一轮完整严格报告](qa/2026-11-22-strict-qa-round11.md)、figure-audit.md和errata.md已同步。下一轮重点全书正式XeLaTeX、图5.4—5.7其余方向独立来源约束、5.39高阶临界稳定性、各章全页二校。
+- Kelley–Peterson第2版仍缺同版次可信可读DjVu/PDF，Q1核验0页、Q2原题0，不能将第一本成果算入第二本。
