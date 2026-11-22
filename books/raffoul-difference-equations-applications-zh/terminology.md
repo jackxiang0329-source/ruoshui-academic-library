@@ -187,3 +187,32 @@
 | functional difference equation | 泛函差分方程 |
 | Volterra difference equation / memory kernel | Volterra差分方程 / 记忆核 |
 | initial history function | 初始历史函数 |
+
+## 第七章、附录与双语书末索引（2026-11-22）
+
+| English | 统一中文 |
+|---|---|
+| new variation of parameters | 新参数变分法 |
+| product factor | 乘积因子 |
+| contraction mapping | 压缩映射 |
+| large contraction | 大压缩映射 |
+| bounded / equi-bounded solutions | 有界解 / 等有界解 |
+| neutral difference equation | 中性差分方程 |
+| functional delay | 泛函时滞 |
+| initial history function | 初始历史函数 |
+| summation by parts | 求和分部 |
+| periodic solution | 周期解 |
+| Cauchy sequence | Cauchy序列 |
+| complete metric space | 完备度量空间 |
+| uniformly equicontinuous | 一致等度连续 |
+| compact / relatively compact | 紧致 / 相对紧致 |
+| Ascoli--Arzelà theorem | Ascoli--Arzelà定理 |
+| Weierstrass M-test | Weierstrass M判别法 |
+| normed vector space / Banach space | 赋范向量空间 / Banach空间 |
+| weighted supremum norm | 带权上确界范数 |
+| Banach contraction mapping principle | Banach压缩映射原理 |
+| iterated contraction | 迭代压缩 |
+| bilingual index | 中英双语索引 |
+| original printed page numbers | 原书印刷页码 |
+
+全书英文索引词表已在`chapters/book-index.tex`中与原印页码逐项对应；编辑性中文词条需在出版终校阶段统一对照`terminology.md`。
