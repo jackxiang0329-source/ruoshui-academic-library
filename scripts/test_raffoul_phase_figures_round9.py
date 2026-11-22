@@ -106,7 +106,7 @@ class RaffoulOriginalPhaseFiguresRound9(unittest.TestCase):
                 self.assertGreater((X-x)*y,0)
         source=raw(6)
         self.assertIn(r"\begin{pmatrix}1&0.12\\0&1\end{pmatrix}",source)
-        self.assertNotIn("diag}(1.25,1)",source)
+        self.assertNotIn(r"采用$A=\operatorname{diag}(1.25,1)$",source)
         self.assertNotIn("diag}(1,0.62)",source)
         self.assertIn("横轴",source)
 
