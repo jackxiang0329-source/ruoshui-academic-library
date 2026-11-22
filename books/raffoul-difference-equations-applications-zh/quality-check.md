@@ -451,3 +451,11 @@ Q2核心是两个严格有理数有限核：一个满足$l^2$充分条件但不�
 
 新增 scripts/test_raffoul_round17_volterra_criteria.py（30个方法定义）与 scripts/test_raffoul_round17_variable_delay.py（28个方法定义），已登记.github/workflows/raffoul-strict-qa.yml的push/PR触发和实际unittest命令。累计Raffoul **640个unittest方法定义、28份数学脚本**。独立精确Fraction推导与部分有限序列检查通过，不等同于640/640在GitHub Runner真实执行。历史270道不同原编号题覆盖维持，新增源页Q1=0；Q3、Q5及完整Q6/整书XeLaTeX均未出版级验收。Kelley第二版0源页/0原题/0图，严格分账。
 
+## 第十八轮：Volterra初始历史控制与非线性中性变时滞（2026-11-22）
+
+第十八轮完整QA见 qa/2026-11-22-strict-qa-round18.md。本轮依据已存在中文TeX作独立数学Q2审查；没有对应英文物理459—470页、495—505页的新可信源图Q1校核，不能未经原文认定原印错因。
+
+Q2新结果：§6.6推论6.3、6.4不仅有Lyapunov下降，还通过Kλ(n0)=1+λΣ_{j<n0}C_j对任意初始时刻、全部有限历史分别严格推出稳定和l¹/l²求和界，剔除模糊“适当可和性/另行前向稳定”的额外假设。§7.2.3把原文末尾非线性中性方程建议变成数学独立的充分定理(7.2.48*)，在压缩核中明确加入L+E+2|c|，给出局部S/AS完整证明。新例g(t)交替1和2、q=0.01·tanh(x)tanh(y)核上界23/50，三步历史收缩21/100，严格全局一致指数稳定。
+
+GitHub新增scripts/test_raffoul_round18_volterra_history.py（22个方法定义）和scripts/test_raffoul_round18_nonlinear_neutral.py（20个方法定义），均在.github/workflows/raffoul-strict-qa.yml路径/命令中。Raffoul累计682个定义、30份数学回归脚本，**未获得完整682/682 GitHub Runner成功证据**。独立10组有理数历史和16组数值非线性历史检查通过，但不能取代全称数学证明及整书XeLaTeX/PDF视觉实测。历史270道不同编号题Q2可追踪材料不重复计数，Q3/Q5/Q6整书终验尚未完成；Kelley第二版继续独立分账。
+
