@@ -351,3 +351,13 @@
 - 新增scripts/test_raffoul_round13_saddle_source.py（22个方法定义）、scripts/test_raffoul_round13_jordan_original.py（26个方法定义），均进入Github Actions严格测试，最新累计**465个unittest定义**，不是465/465实际执行。独立真实Fraction批量检查**20,720+46,840=67,560条PASS**。
 - 既有**270道原编号题**数学质量文档覆盖保持，本轮深审原书陈述与矩阵动力系统，不重复算新题。详细见qa/2026-11-22-strict-qa-round13.md及errata.md、figure-audit.md。
 - 正式ElegantBook整书XeLaTeX两遍成功与PDF全页视觉仍无证据，Q1—Q6未终验；GitHub Runner此前无真正执行步骤，继续查CI问题。Kelley第2版无当前可读取同版原件，原页Q1=0、原题Q2=0。
+
+
+## 第十四轮严格原文数学二审交接（2026-11-22）
+
+- 源原PDF物理346—356页：补齐346页第二平衡点$f_2$下标错印反例；复核347页线性化Taylor缺乘子、350—351页漏常向量；以**两对二维光滑同Jacobian反例**彻底限定原引理5.1的Schur双向声称。
+- 原印352页Gronwall丢$G$：使用非正规幂零矩阵$A=\begin{psmallmatrix}0&2\\0&0\end{psmallmatrix}$、初值$(0,1)$在一步得范数2，违反原错式要求$<1$；正式证明保留正确$G$。
+- 原书354页定理5.7.3不只是未决，而在单位模非平凡Jordan边界上**实际为假**：光滑耗散ODE的时间1离散映射全局AS，线性化却有$A^n=\begin{psmallmatrix}1&n\\0&1\end{psmallmatrix}$不稳定；余项仍满足$o(\|z\|)$。已将Lyapunov—LaSalle全论证入正式§5.7。
+- 例5.17以精确能量递推严格证明**局部渐近稳定**，比原书“稳定”更强；前述证明和边界条件已入chapters/chapter-05-part-57a.tex。
+- 新增30+12=**42个Python标准库unittest方法定义**并在严格工作流登记。26个线性化数学方法本地真运行PASS，12个例题方法本地真运行12/12 PASS，另8项Github源码外生检查PASS。累计Raffoul **507个定义/23份测试脚本**，不得当作507/507全量成功。
+- [第十四轮详细QA](qa/2026-11-22-strict-qa-round14.md)及errata.md记录原页/反例/结论，原270原编号题覆盖不重复计算。完整544页逐式、全书正式编译、全PDF视觉及Q1—Q6仍未终验。Kelley第二版0页原源/0题数学二审继续独立保留。
