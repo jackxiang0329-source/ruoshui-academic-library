@@ -8,6 +8,17 @@ Does not certify full mathematical peer review or XeLaTeX compilation.
 """
 import argparse
 
+def _audit_segment(filename, encoding="utf-8"):
+    """Read only the nominated batch from the combined audit."""
+    from pathlib import Path
+    report = Path(__file__).resolve().parents[1] / "docs" / "BOSHI_PAGE_AUDITS.md"
+    text = report.read_text(encoding=encoding)
+    start = f"<!-- BOSHI_AUDIT_START:{filename} -->"
+    end = f"<!-- BOSHI_AUDIT_END:{filename} -->"
+    assert text.count(start) == text.count(end) == 1, filename
+    return text.split(start, 1)[1].split(end, 1)[0]
+
+
 def check_batch01():
     # Previous file: scripts/check_boshi_15pass_batch01_20261122.py
     """Boshi Jiayuan PDF physical pages 1-63: source-major dedup audit.
@@ -147,7 +158,7 @@ def check_batch02():
         assert "forum:cas:2008:analysis:5" not in PAT.findall(cas2008)
         assert "实根总数恰为三个" in cas2008
         assert "原题要求证明" in cas2008
-        audit = (ROOT / "docs" / "BOSHI_BATCH02_064_126_PAGE_AUDIT.md").read_text(
+        audit = _audit_segment("BOSHI_BATCH02_064_126_PAGE_AUDIT.md",
             encoding="utf-8"
         )
         for p in range(64,127):
@@ -224,7 +235,7 @@ def check_batch03():
             "forum:pku:2005:analysis:2",
         }
         assert len(current_pass) == 105
-        doc = LEDGER.read_text(encoding="utf-8")
+        doc = _audit_segment("BOSHI_BATCH03_127_189_PAGE_AUDIT.md",encoding="utf-8")
         for page in range(127, 190):
             assert re.search(rf"^\| {page} \|", doc, re.M), (page, "missing page row")
         assert "105个既有来源一级题号" in doc and "本次新增0" in doc
@@ -289,7 +300,7 @@ def check_batch04():
                 assert src.count(r"\end{" + env + "}") == len(expected), (name, env)
             assert main.count(r"\input{graduate-entrance-problems/" + name + "}") == 1
         assert len(source_ids) == 106, len(source_ids)
-        doc = (ROOT / "docs" / "BOSHI_BATCH04_190_252_PAGE_AUDIT.md").read_text(encoding="utf-8")
+        doc = _audit_segment("BOSHI_BATCH04_190_252_PAGE_AUDIT.md",encoding="utf-8")
         for page in range(190,253):
             assert re.search(rf"^\| {page} \|", doc, re.M), ("missing physical page", page)
         assert "106" in doc and "本批新增0" in doc
@@ -368,7 +379,7 @@ def check_batch05():
         assert len(audited) == 157, len(audited)
         assert "forum:whu:1996:analysis:5b" in audited
         assert "forum:whu:2007:interview:bonus" in audited
-        ledger = (ROOT / "docs" / "BOSHI_BATCH05_253_315_PAGE_AUDIT.md").read_text(
+        ledger = _audit_segment("BOSHI_BATCH05_253_315_PAGE_AUDIT.md",
             encoding="utf-8")
         for p in range(253,316):
             assert re.search(rf"^\| {p} \|", ledger, re.M), ("unmapped PDF page",p)
@@ -447,7 +458,7 @@ def check_batch06():
         assert "原印命题失实" in new and "反例" in new
         assert "x+9y-8" in new
         assert "forum:whu:2015:analysis:2" in batch_ids
-        audit = (ROOT / "docs" / "BOSHI_BATCH06_316_378_PAGE_AUDIT.md").read_text(
+        audit = _audit_segment("BOSHI_BATCH06_316_378_PAGE_AUDIT.md",
             encoding="utf-8"
         )
         for num in range(316,379):
@@ -512,7 +523,7 @@ def check_batch07():
         assert len(all_ids) == 94
         src = (BASE/"forum-whu-2004-analysis.tex").read_text(encoding="utf-8")
         assert "1.4247417784" in src and r"\int_{x/y}^{x}y(x-yz)f(z)" in src
-        report=(ROOT/"docs/BOSHI_BATCH07_379_441_PAGE_AUDIT.md").read_text(encoding="utf-8")
+        report=_audit_segment("BOSHI_BATCH07_379_441_PAGE_AUDIT.md",encoding="utf-8")
         for p in range(379,442):
             assert re.search(rf"^\| {p} \|",report,re.M),p
         assert "新增0" in report and "94个历史来源题号" in report
@@ -587,7 +598,7 @@ def check_batch08():
         q2010=(BASE/"forum-zju-2010-analysis-01-05.tex").read_text(encoding="utf-8")
         assert r"\frac16" in q2010 and "原整理稿PDF第500页" in q2010
         assert q2010.count(r"\item")==6  # 2010 math analysis first major has 6 subitems
-        audit=(ROOT/"docs"/"BOSHI_BATCH08_442_504_PAGE_AUDIT.md").read_text(encoding="utf-8")
+        audit=_audit_segment("BOSHI_BATCH08_442_504_PAGE_AUDIT.md",encoding="utf-8")
         for p in range(442,505):
             assert re.search(rf"^\| {p} \|",audit,re.M),("missing physical page",p)
         assert "新增15" in audit and "49" in audit and "PDF475–482" in audit
@@ -657,7 +668,7 @@ def check_batch09():
         assert olds.isdisjoint(newids)
         paper=(BASE/"forum-zju-2009-analysis-01-04.tex").read_text(encoding="utf-8")
         assert r"-1/60" in paper and r"\frac{4\pi abc}{3}" in paper
-        audit=(ROOT/"docs/BOSHI_BATCH09_505_567_PAGE_AUDIT.md").read_text(encoding="utf-8")
+        audit=_audit_segment("BOSHI_BATCH09_505_567_PAGE_AUDIT.md",encoding="utf-8")
         for page in range(505,568):
             assert re.search(rf"^\| {page} \|",audit,re.M),page
         assert "历史104＋本次8" in audit and "本科课程期末考试" in audit
@@ -715,7 +726,7 @@ def check_batch10():
             assert main.count(r"\input{graduate-entrance-problems/"+file+"}")==1,file
             total+=n
         assert total==len(seen)==98,total
-        doc=(ROOT/"docs/BOSHI_BATCH10_568_630_PAGE_AUDIT.md").read_text(encoding="utf8")
+        doc=_audit_segment("BOSHI_BATCH10_568_630_PAGE_AUDIT.md",encoding="utf8")
         for p in range(568,631):
             assert re.search(rf"^\| {p} \|",doc,re.M),p
         assert "98" in doc and "新增0" in doc
@@ -750,7 +761,7 @@ def check_final():
         assert "| 1/15 | 1–63 |" in ledger
         for num,start,end in BATCHES:
             filename=f"BOSHI_BATCH{num:02d}_{start}_{end}_PAGE_AUDIT.md"
-            doc=(DOCS/filename).read_text(encoding="utf8")
+            doc=_audit_segment(filename,encoding="utf8")
             for page in range(start,end+1):
                 assert re.search(rf"^\| {page} \|",doc,re.M),(filename,page)
             assert f"| {num}/15 | {start}–{end} |" in ledger,filename
@@ -772,9 +783,9 @@ def check_final():
             assert main.count(r"\input{graduate-entrance-problems/"+file+"}")==1,file
             found.extend(ids)
         assert len(found)==len(set(found))==8
-        d12=(DOCS/"BOSHI_BATCH12_694_756_PAGE_AUDIT.md").read_text(encoding="utf8")
+        d12=_audit_segment("BOSHI_BATCH12_694_756_PAGE_AUDIT.md",encoding="utf8")
         assert "至少174个" in d12 and "北京大学2005数学分析" in d12
-        d15=(DOCS/"BOSHI_BATCH15_883_938_PAGE_AUDIT.md").read_text(encoding="utf8")
+        d15=_audit_segment("BOSHI_BATCH15_883_938_PAGE_AUDIT.md",encoding="utf8")
         assert "2013" in d15 and "8、10、11" in d15
         print("PASS all 938 physical pages accounted for in 15 disjoint scheduled ranges")
         print("PASS 14 per-page audit tables, source ledger rows 1–15")

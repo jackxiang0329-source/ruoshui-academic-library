@@ -63,19 +63,24 @@ def check_exams() -> tuple[int, int]:
 
 def check_boshi_source_ledger() -> None:
     ledger = (DOCS / "BOSHI_15_PASS_SOURCE_LEDGER.md").read_text(encoding="utf-8")
+    bundle = (DOCS / "BOSHI_PAGE_AUDITS.md").read_text(encoding="utf-8")
     assert "| 1/15 | 1–63 |" in ledger
-    assert "3003" in ledger and "1044" in ledger, "current source totals absent"
+    assert "3003" in ledger and "1044" in ledger
+    count = 63
     for batch, first, last in BATCHES:
-        name = f"BOSHI_BATCH{batch:02d}_{first:03d}_{last:03d}_PAGE_AUDIT.md"
-        file = DOCS / name
-        assert file.is_file(), f"missing Boshi source audit: {name}"
-        report = file.read_text(encoding="utf-8")
+        filename = f"BOSHI_BATCH{batch:02d}_{first:03d}_{last:03d}_PAGE_AUDIT.md"
+        begin = f"<!-- BOSHI_AUDIT_START:{filename} -->"
+        end = f"<!-- BOSHI_AUDIT_END:{filename} -->"
+        assert bundle.count(begin) == bundle.count(end) == 1, filename
+        report = bundle.split(begin, 1)[1].split(end, 1)[0]
         assert f"| {batch}/15 | {first}–{last} |" in ledger
         missing = [p for p in range(first, last + 1)
-                   if not re.search(rf"^\| {p} \|", report, re.M)]
-        assert not missing, f"unmapped PDF pages in {name}: {missing[:6]}"
-    assert sum(last - first + 1 for _, first, last in BATCHES) + 63 == 938
-    print("PASS: Boshi 15 batches cover physical PDF pages 1..938 (source-index audit)")
+                   if not re.search(rf"^\\| {p} \\|", report, re.M)]
+        assert not missing, (filename, missing[:6])
+        count += last - first + 1
+    assert count == 938, count
+    print("PASS: Boshi all 15 source-indexed batches cover PDF pages 1..938")
+
 
 
 def check_zju_2007_recovery() -> None:
