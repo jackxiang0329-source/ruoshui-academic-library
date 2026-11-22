@@ -108,3 +108,10 @@
 | Q6 可复现 | 已使用GitHub内容接口连续提交正式TeX与进度记录，来源物理页及原编号明确 | 远端Actions此前持续红色；还须确认最新工作流日志、可编译性和重复构建，状态未通过 |
 
 **交接：** 断点是原PDF物理第247页§4.2继续，已译至第246页例4.3。第二本Kelley–Peterson的DjVu原件在本执行环境不可验证解码，仍为正文0页。本批新增的Q1初译进度不意味着通过Q2—Q6。
+
+### 2026-11-22 本批远端静态结构及Actions核查
+
+- 从GitHub远端最新版`main.tex`提取 **45条正式\\input引用**，与`main`递归Git树逐条比对：**缺失0个**，且第4章`chapter-04.tex`与`chapter-04-part-42.tex`已进入主稿。
+- 对本批第3章和第4章**12份**新增TeX源文件执行`\\begin`/`\\end`栈配对和`\\label`批次去重：共检查**20处标签**，未查出结构配对失败或同批重名。此静态检查不是TeX引擎的语法/视觉验证。
+- GitHub Actions最新`Check book catalog`与`Check translation source indentation`在已查询的批次中仍为`failure`。其中查询到的Jobs`catalog`、`changed-whitespace`的`runner_name`为空、`steps`列表为空，耗时约2—3秒；据此不能认定其实际执行了Python检查，也不能说脚本成功或失败在源码层。
+- 当前未取得一次成功XeLaTeX编译结果；**Q5/Q6继续未验收**。后续需在可用runner上重试并实际读取日志，必要时修复源码问题。
