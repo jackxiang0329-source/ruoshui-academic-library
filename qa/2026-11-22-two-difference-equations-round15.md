@@ -1,29 +1,29 @@
 # 两本差分方程译稿第十五轮严格质检：统一交接
 
-日期：2026-11-22。GitHub私有仓库 jackxiang0329-source/ruoshui_math_tran，直接提交至main，排版保持ElegantBook/LaTeX风格。
+日期：2026-11-22。GitHub私有仓库 jackxiang0329-source/ruoshui_math_tran，直接更新main，排版仍用ElegantBook/LaTeX。
 
 ## 一、Raffoul《Difference Equations and Applications》（2025）
 
-本轮以**已有正式中文TeX数学内容**而非不可见的原英文页面，独立深查第5章原编号习题**5.37、5.38、5.39、5.40、5.48、5.49、5.51**（7道历史已有题，不新增不同编号覆盖数）。
+基于已在仓库的中文版正式TeX而非原英文新页，本轮独立深化第5章原编号习题 **5.37、5.38、5.39、5.40、5.48、5.49、5.51**（7道历史已入库题，不虚增编号题覆盖数）。
 
-- 5.37：参数$c_1=1$导致连续平衡点线，泛型四平衡点声明需限域；轴上及共存点乘子全部显式求出。
-- 5.38：$r=1$时共存公式$0/0$且整条$(u,0)$轴不动；$r>1$时$det J_*=rlog r/(r-1)>1$，共存点严格不稳定。
-- 5.39：共存点$J_*=egin{psmallmatrix}1&-K\s&Kend{psmallmatrix}$，完整三条严格Schur条件及消亡点$a+r=1$连续平衡点边界，严格区分“线性化判据充分”与“非线性渐近稳定性当且仅当”。
-- 5.40：两类Jordan块的任意T次矩阵根给出明确构造，区分复数域一般根与共轭实二维块的实根。
-- 5.48：对可逆、非临界周期外力系统证明现存周期公式满足**实际递推和整周期不变性**；奇异时改用线性相容条件。
-- 5.49：用有界轨道Cesaro平均构造周期Poincare映射固定点，严格证明无周期解则无前向有界解，且无需可逆性。
-- 5.51：二步Hill单周期矩阵显式求出，完整稳定参数恰为$0<alpha^2-eta^2<4$或$(alpha,eta)=(0,0)$，其余实参数均不稳定。
+- **5.37**：$c_1=1$出现连续平衡点线；精确推得泛型轴上及共存点的特征乘子，补齐参数范围。
+- **5.38**：$r=1$时共存点公式为$0/0$，整个$(u,0)$轴不动；$r>1$时$\det J_*=r\log r/(r-1)>1$，共存点确实不稳定。
+- **5.39**：共存点Jacobian为$J_*=\begin{psmallmatrix}1&-K\\s&K\end{psmallmatrix}$；完成三条Schur条件及$a+r=1$边界，严格区分线性化充分判据与一般非线性双向断言。
+- **5.40**：对Jordan块构造任意$T$次矩阵根，说明复根与实二维共轭块实根的区别。
+- **5.48**：严格证明可逆非临界周期外力系统的原译稿公式同时满足递推和周期性；临界时使用线性相容条件。
+- **5.49**：以有界轨道的Cesaro均值构造周期Poincaré映射固定点，证明无周期解则无有界前向解；不需要矩阵可逆。
+- **5.51**：Hill方程完整稳定参数集是$0<\alpha^2-\beta^2<4$或$(\alpha,\beta)=(0,0)$；其余实参数不稳定，特别将等号例外归类完成。
 
-**GitHub已改文件**：books/raffoul-difference-equations-applications-zh/chapters/chapter-05-part-57-exercises.tex 与 chapter-05-part-58-exercises.tex；详细新报告在 books/raffoul-difference-equations-applications-zh/qa/2026-11-22-strict-qa-round15.md；同步更新errata.md、quality-check.md、progress.md。
+直接修改的正式源：books/raffoul-difference-equations-applications-zh/chapters/chapter-05-part-57-exercises.tex 和 chapter-05-part-58-exercises.tex。完整数学证明详见 books/raffoul-difference-equations-applications-zh/qa/2026-11-22-strict-qa-round15.md；同步更新errata.md、quality-check.md、progress.md。
 
-**回归方法定义**：新增 scripts/test_raffoul_round15_equilibria_floquet.py 共**27个标准库unittest方法定义**，已经加入 .github/workflows/raffoul-strict-qa.yml 的2组路径过滤与测试命令。前轮507 + 本轮27 = **534个方法定义**，共**24份Raffoul数学测试脚本**。已核对正式TeX括号配平、应有数学表达式与CI三处调用，并做独立SymPy/Jordan/二周期有理数代数验算；**没有取得整套27/27 Python或534/534远端Runner实际执行通过的日志**。
+新增 scripts/test_raffoul_round15_equilibria_floquet.py 的 **27个Python标准库unittest方法定义**，并加入 .github/workflows/raffoul-strict-qa.yml 两套路径过滤和执行命令。Raffoul从此前507个方法定义增至**534个定义、24份数学脚本**；既有270个不同编号题的历史覆盖仍按270计。已做独立SymPy符号运算、精确二周期有理数算例、TeX括号配对与工作流引用核查，但**没有取得新增27/27或累计534/534的GitHub Runner成功执行日志**。
 
-原有270道不同编号题历史Q2材料不重复加数。本轮未有可读原英文PDF物理第363—389页，不能登记为新增Q1逐页原文校对。原书总544物理页逐式二审、图形Q3、完整ElegantBook XeLaTeX多轮复编和PDF逐页视觉及Q1—Q6出版级终验都仍缺证据。
+原英文原PDF物理363—389页本轮不可读取，**本轮没有新增Q1英中逐页逐式核验**；Q3原图、Q5完整PDF视觉、Q6完整复编和Q1—Q6出版级终验仍未完成。
 
 ## 二、Kelley–Peterson《Difference Equations: An Introduction with Applications》（第二版）
 
-再次确认当前没有能可靠解码、并核实同版次的原文PDF/DjVu。现有GitHub内容是ElegantBook模板、封面与先前15个结构方法定义，而不是已翻译原文。可信Q1对页**0页**、Q2原题**0题**、Q3原图**0张**，Q1—Q6整书均未验收。Raffoul上述全部数学改动和新增测试**不混记**第二本。
+目前依然没有能够可靠读取并确认同一第二版的原PDF/DjVu正文。仓库现有ElegantBook工程、封面及旧有15个排版结构测试方法，不能冒充原著正文翻译。本书可信Q1源页**0页**、Q2数学原题**0题**、Q3原图**0张**，Q1—Q6均未达到整书验收。Raffoul全部新增七题证明与27方法不混算。
 
-## 三、下一轮明确断点
+## 三、下轮接续
 
-Raffoul先补取得英文原PDF物理363—389页后完成新补七题的Q1中英逐式校对，再做§5.8剩余定理/习题及第6章二审；Kelley必须先取得可读的同一第二版原件、核对扉页和目录，才能进入可信源文数学质检。GitHub Actions如仍无真实runner步骤日志，就按**未获验证**管理，不以“工作流触发/测试方法存在”冒称成功。
+Raffoul若恢复原英文363—389物理页，优先将本轮七题逐页回源比对，再严审§5.8剩余定理及第6章；Kelley先解决同版原件的可读性并验扉页、目录。GitHub Actions如果没有实际Runner步骤日志，就保持“未获验证”。
