@@ -544,7 +544,8 @@ $J=\begin{psmallmatrix}\lambda&1\\0&\lambda\end{psmallmatrix}$
 
 **严格有效的译校新判据：** 将证明里粗化的 |a|+|v|+k 改为精确 |a−v|+k，通过周期核Banach收缩证明唯一周期解。取v(偶)=1/10、v(奇)=2、k=1/10时两相位核商精确5/8与21/80<1；改良判据对0≤k<1/5有效。不要将该阈值与经典零系数Green核的k<1/3或真正动力学临界k≤√2−1混淆，也不将译校自证结论冒称原著原印。
 
-新增scripts/test_raffoul_round21_periodic_auxiliary_sharp.py（30个标准库unittest定义），纳入严审GitHub Actions与AST盘点门槛，累计**35份Raffoul数学脚本、817个测试方法定义**。这是定义/登记不是817/817实际Runner成功；历史270道不同编号Q2材料不重复加数。Q1源页新验证0、完整整书XeLaTeX/PDF与Runner终审仍未完成。
+新增scripts/test_raffoul_round21_periodic_auxiliary_sharp.py（42个标准库unittest定义），纳入严审GitHub Actions与AST盘点门槛，累计**35份Raffoul数学脚本、829个测试方法定义**。这是定义/登记不是829/829实际Runner成功；历史270道不同编号Q2材料不重复加数。Q1源页新验证0、完整整书XeLaTeX/PDF与Runner终审仍未完成。
 
 **书目核验提醒：** Elsevier官网所显示Raffoul书“1st Edition”发行/出版日期在2024年，而本稿历史标签写“2025”；可能反映出版、电子版、版权年口径差别，须以真实同版版权页/ISBN对照，不凭网页将2025标签自动判错。
 
+本轮进一步严格证明：精确残差核判据对原例7.2在任意非零辅助周期v下可严格压缩的充要范围是0≤k<1/3（对每个k<1/3取v_even=(1−3k)/8、v_odd=2；k≥1/3时任意v在偶相位核界≥1）。原固定v得到k<1/5只是非最优子范围；实际解的周期唯一性临界仍为k≤√2−1。相应测试脚本新增12个精确Fraction方法定义，故第21轮新增42项、Raffoul累计35脚本/829方法定义，不代表真实Runner全部通过。
