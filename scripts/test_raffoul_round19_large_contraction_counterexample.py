@@ -121,10 +121,14 @@ class RaffoulRound19LargeContraction(unittest.TestCase):
                            max(abs(z(t)-w(t)) for t in range(60)))
 
     def test_21_original_uncorrected_kernel_also_can_expand(self):
-        # The printed B_src is not algebraically equivalent to the recurrence.
-        # This separate check does NOT license using it as a correct operator.
+        # B_src fails its own large contraction claim, even though B_src
+        # itself does not solve the intended original recurrence.
         const=lambda t:F(0) if t==0 else EPS
+        for t in range(2,65):
+            self.assertEqual(original_B_value(t,const),
+                             F(4,9)*(1-A**(t-1)))
         self.assertGreater(original_B_value(4,const),EPS)
+        self.assertEqual((F(4,9))/EPS,F(4,3))
 
     def test_22_sufficient_repair_K_le_one_illustration(self):
         self.assertEqual(F(1,2)/(1-F(1,2)),1)
@@ -138,6 +142,7 @@ class RaffoulRound19LargeContraction(unittest.TestCase):
         self.assertIn(r"\frac43\,\|z-w\|_\infty",text)
         self.assertIn(r"K=\sum_{j=1}^{\infty}(3/5)^j",text)
         self.assertIn("交错",text)
+        self.assertIn(r"B_{\mathrm{src}}p",text)
 
     def test_25_source_retains_precise_extra_hypothesis(self):
         text=TEX.read_text(encoding="utf-8")
