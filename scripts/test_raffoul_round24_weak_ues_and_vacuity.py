@@ -284,7 +284,7 @@ class RaffoulRound24WeakUESAndVacuity(unittest.TestCase):
 
     def test_46_original_618_does_not_claim_standard_ues(self):
         s=TEX.read_text(encoding="utf-8")
-        self.assertIn("本书较弱定义",s)
+        self.assertIn("本书较弱UES定义",s)
         self.assertIn("不应把结果误译成通常的指数稳定常数",s)
 
 
