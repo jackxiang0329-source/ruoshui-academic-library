@@ -1,0 +1,503 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第五辑},pdfauthor={中文数学译注与文献整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第五辑 · III.5}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\emergencystretch=3em\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原文第 #1 页}}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}\newcommand{\QQ}{\mathbb Q}\newcommand{\NN}{\mathbb N}
+\newcommand{\vp}{\operatorname{v}}\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\wt}{\mathcal W}\newcommand{\topv}{\operatorname{top}}\newcommand{\capv}{\operatorname{cap}}
+\newcommand{\siz}{\operatorname{size}}\newcommand{\len}{\operatorname{len}}
+\newcommand{\flow}{\operatorname{maxFlow}}\newcommand{\logg}{\operatorname{log}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{源代码中的目标不等式与 theta 核模型}\src{80--82}
+\section{从 \texttt{LinkG} 到局部下界 [引用输入]}
+原文先提醒：本节试图解释第一部分 (I.19) 的局部整除性机理，但顶层陈述本身仍须由 Lean 获取。最终定理通过 \texttt{closed\_linkG\_of\_duty} 与 \texttt{linkG\_concrete5} 使用 \texttt{GlobalTheoremInputs.lean} 的 \texttt{LinkG}。
+
+设 $x>1$, $0<\varepsilon<1/52$，并定义
+\[
+ b=e^{x^\varepsilon},\quad a=xb,\quad X'=e^{x^{\varepsilon/3}},\quad b'=\frac a{X'},\quad
+ w''=\frac{b'}{xn},\quad X''=\frac a{w''},\quad p_0=k^2x^{26},\quad\delta_1=x^{-\varepsilon/8}.
+\]
+其中 $m$ 为提升次数，$k,t_0$ 为整数参数，$n$ 是相关结构的参数；$f=2n$、$N_m=k+m(t_0+1)$ 是派生量。令 $T$ 为有限索引集。给定 $a\le a_t\le a+a/(kx^{13})$、$\operatorname{gain}(j,w)$、$\tau(w)$、$\operatorname{wPart}(j,t,p,i)\ge1$、$T_w\subseteq T$、$S_c,\eta,\Lambda_G$ 等数据。定义
+\begin{equation}\tag{III.76}
+ V(j,t,p)=\sum_{\substack{i\ge1\text{ odd}\\i<\lfloor\log_p a_t\rfloor+2}}
+ \pos{\frac{a_t}{p^i}-\operatorname{wPart}(j,t,p,i)}.
+\end{equation}
+它在 Lean 中称 \texttt{vonMangoldtClassSum}。取常数 $C,b_o$，有
+\begin{equation}\tag{III.77}
+\begin{aligned}
+ \mathrm{flG}(p)&=CfN_m^2\log_p a+Cf(\log_p a)^2,\\
+ \mathrm{loG}(p)&=C(S_c+k+\eta)\log_p(2a)+\mathrm{pr}(p)+\mathrm{or}(p).
+\end{aligned}
+\end{equation}
+$\mathrm{pr}(p),\mathrm{or}(p)$ 只在 \texttt{inertClass} 上可非零。对该类素数，置
+\[
+ r_G=\left\lceil\frac{8(4+8\varepsilon)}\varepsilon\right\rceil+1,\qquad
+ e_p=\lceil\log_p(k^2x^{78})\rceil+1.
+\]
+\begin{equation}\tag{III.78}
+\begin{aligned}
+\mathrm{pr}(p)&=
+\begin{cases}
+ Cr_Gb'\log x,&p<p_0,\\
+ C\left(b'/x+\eta+S_c+(w''+t_0)\delta_1^{-1}\log x\right)+b_o,&p_0\le p<X',\\
+ 0,&p\ge X',
+\end{cases}\\
+\mathrm{or}(p)&=
+\begin{cases}
+ C\log x\left(\dfrac{\Lambda_G a}{p^k}+\dfrac{a}{p^{e_p}}\right),&p<p_0,\ p<X',\\
+ C\log x\left(\dfrac{\Lambda_G a}{p^k}+\dfrac{a}{p^2}\right),&p\ge p_0,\ p<X',\\
+ 0,&p\ge X'.
+\end{cases}
+\end{aligned}
+\end{equation}
+\noindent\textbf{转写注意。}原稿对 $\mathrm{pr}(p)$ 采用 \texttt{if/else if/else} 的先后顺序：若 $X'\le p_0$，仍应按第一条已满足的分支选择。式中 $C$ 与 $b_o$ 的括号位置按原排版保留，不能把 $b_o$ 吸收到 $C$ 的内部。
+
+\texttt{LinkG\_at} 的第三条断言：对满足 $p\le X''$、素数类为 \texttt{signal} 或 \texttt{inertClass} 的地方 $w$，有 $0\le\operatorname{gain}(j,w)\le4|T|a/p$，并且
+\begin{equation}\tag{III.79}
+ \sum_{j=1}^m\sum_{t\in T_w}\bigl(V(j,t,p)-\mathrm{loG}(p)\bigr)
+ -m\,\mathrm{flG}(p)
+ \le\sum_{j=1}^m\operatorname{gain}(j,w)-\tau(w).
+\end{equation}
+在 $x$ 足够大时，\texttt{LinkG} 连同另外四个条款断言此结论，且 $b_o=b^{\delta(x)}$、$\delta(x)\to0$。\textbf{重要：}(III.79) 在 Lean 的这一层是关于 \texttt{gain}, $\tau$, \texttt{wPart} 的数值不等式，\textbf{不是直接关于 theta 核赋值的不等式}；另有参数填充对象 \texttt{ParametersFill} 才将其与显式公式联系。局部 Taylor 系数的赋值下界对应 \texttt{ThmAOp}（\texttt{StatementI.lean}），这正是下文的对象。
+
+\section{一个函数、多个位置与行列式}
+设 $K$ 为特征零域，具有非阿基米德赋值 $v$，归一化 $v(\ell)=1$。设偶数 $d\ge2$，位置（site）为 $\ZZ/d\ZZ$ 的元素，$s+1$ 表示 Frobenius 作用后复共轭对应的位置。给定整数 $N_0,N_1\ge1$，变量为 $Z_{s,q,c}$ 和 $X_{s,i,c}$，其中 $q,i<N_0$、$c<N_1$。
+
+框架（frame）由满足 $v(\xi(s,i,q))\ge0$ 的系数给出线性代换
+\[
+ Z_{s,q,c}=\sum_i\xi(s,i,q)X_{s,i,c}.
+\]
+研究的核在这些坐标中写成
+\begin{equation}\tag{III.80}
+ \Theta=U(g(Z))\cdot\exp\!\left(\pm\sum_{q,c}\beta\bigl((Z_{s,q,c})_s\bigr)\right).
+\end{equation}
+$U$ 的 $Z$-级数系数赋值非负；$g$ 是下述高度二形式群对数 $L$ 的逆，索引置换 $\pi(s,q,c)=(s-2,q,c)$。$\beta$ 是以每个位置为一个变量的 $d$ 元幂级数，其积分性要求在第3节记作假设 (B)。
+
+一个\textbf{形状}（shape）为每个 $s$ 指定列长 $\len(s,1),\ldots,\len(s,\nu_1(s))\in[1,N_0]$，定义
+\[
+\nu_2(s)=\#\{c:\len(s,c)\ge2\},\qquad \siz(s)=\sum_c\len(s,c).
+\]
+取顶端位置集 $TT$；在每个位置用指定列构成若干个行列式，乘积记为 $P$。处在 $s\in TT$ 的第 $i=0$ 行称\textbf{顶行}，任一 $P$ 的单项式在此行的次数都是 $\nu_1(s)$。定义
+\begin{equation}\tag{III.81}
+\capv(s)=\begin{cases}\nu_2(s),&s\in TT,\\\nu_1(s),&s\notin TT,\end{cases}
+\qquad
+D(s)=\begin{cases}\siz(s)-\nu_1(s),&s\in TT,\\\siz(s),&s\notin TT.\end{cases}
+\end{equation}
+令 $d_{\rm top}(s)$ 为使 $s+e\in TT$ 的\textbf{最小正奇数} $e$，若不存在则为 $\infty$；$W(s)$ 是满足 $\ell^i\le\siz(s-i)$ 的所有正奇数 $i$ 对应的 $\capv(s-i)$ 的最大值（空集取0）。这里 $i$ 并\textbf{不限制}小于 $d$。
+
+固定关键常数
+\[
+\rho=\frac1{\ell^2-1},\qquad\gamma=\frac{\ell}{\ell^2-1}
+=\sum_{h\ge1\;\rm odd}\ell^{-h},\qquad\rho+\gamma=\frac1{\ell-1}.
+\]
+令 $F(D)\ge0$ 为第5节线性规划的值，则原文的局部赋值指数定义为
+\begin{equation}\tag{III.82}
+\begin{aligned}
+ B&=\sum_{s\in TT}\bigl(\topv(s)-\gamma W(s)\bigr)
+ +F(D)-dN_0N_1\bigl(\log_\ell\bar a+1\bigr),\\
+ \topv(s)&=\sum_{\substack{h\text{ odd}\\h<d_{\rm top}(s)}}
+ \pos{\frac{\nu_1(s)}{\ell^h}-\capv(s+h)}
+ +\sum_{\substack{h\text{ odd}\\h>d_{\rm top}(s)}}\frac{\nu_1(s)}{\ell^h}.
+\end{aligned}
+\end{equation}
+这里 $\bar a\ge1$ 且 $\siz(s)\le\bar a$。在满足定理J框架条件时，\texttt{ThmAOp} 的目标是 $v(P(\partial)\Theta(0))\ge B$。
+
+若只有一个顶位置 $TT=\{s_0\}$，由于 $d$ 为偶数，有 $d_{\rm top}(s_0)=\infty$。写 $A=\nu_1(s_0)$、$w_h=\capv(s_0+h)$，便有
+\begin{equation}\tag{III.83}
+ v\bigl(P(\partial)\Theta(0)\bigr)
+ \ge \sum_{h\ge1\;\rm odd}\pos{\frac{A}{\ell^h}-w_h}
+ -\gamma W(s_0)+F(D)-dN_0N_1(\log_\ell\bar a+1).
+\end{equation}
+这就是第一部分 (I.19) 所用的正部核：顶行长为 $A$，$w_h$ 是相应共轭 Frobenius 位置可吸收导数的子式个数。
+\chapter{高度二对数的逆级数与加权赋值}\src{82--83}
+\section{权重类 $\wt(r,w)$ 的计算规则 [原稿内推导]}
+设 $f=\sum_n f_nX^n$ 为有限多个变量的形式幂级数，$r=(r_i)\ge0$ 为半径，$w\in\RR$。原文约定
+\[
+ f\in\wt(r,w)\quad\Longleftrightarrow\quad
+ v(f_n)\ge w-\sum_i n_i r_i\quad\text{对每个 }n.
+\]
+换句话说，在 $v(X_i)\ge r_i$ 的多圆盘上，其 Gauss 范数不超过 $\ell^{-w}$。只需非阿基米德三角不等式即可验证四条规则：
+\begin{enumerate}[label=\textbf{(W\arabic*)}]
+\item 如果 $f\in\wt(r,w)$、$h\in\wt(r,w')$，则 $fh\in\wt(r,w+w')$；$r\le r'$ 蕴含 $\wt(r,w)\subseteq\wt(r',w)$。
+\item 若 $f\in\wt(r,w)$，各代换级数 $a_i$ 没有常数项、且 $a_i\in\wt(r',r_i)$，则 $f(a)\in\wt(r',w)$。
+\item 若 $Y$ 无常数项，且 $Y\in\wt(r,1/(\ell-1))$，则 $\exp Y-1$ 与 $\log(1+Y)$ 也属于 $\wt(r,1/(\ell-1))$。
+\item 计算乘积、指数与对数中 $X^\kappa$ 的系数，只需使用 $n\le\kappa$ 的系数。因此前两条与指数对数估计也可按多重指标截断使用。
+\end{enumerate}
+第三条由 $v(k!)=(k-s_\ell(k))/(\ell-1)$ 与 $v(k)\le v(k!)$ 证明，这里 $s_\ell(k)$ 是 $k$ 在 $\ell$ 进制下的数字和。Lean 中相应名称包括 \texttt{MulWtLe}、\texttt{RadMono}、\texttt{SubstWt}、\texttt{LogStep}。原文提醒：\texttt{ExpWtLe} 与上述 (W3) 并非同一陈述，它处理的是截断指数的权重0。
+
+\section{引理1：形式群对数的逆 [原稿内推导]}
+给定有限集 $Y$ 及映射 $\pi:Y\to Y$，对每个 $y\in Y$ 定义
+\begin{equation}\tag{III.84}
+ L_y(X)=\sum_{e\ge0}\ell^{-e}X_{\pi^e(y)}^{\ell^{2e}}.
+\end{equation}
+\textbf{引理1。}存在唯一无常数项的幂级数族 $g=(g_y)$ 使 $L_y(g)=X_y$。若每个变量的半径均为 $\rho=1/(\ell^2-1)$，则 $g_y\in\wt(\rho,\rho)$，等价于
+\begin{equation}\tag{III.85}
+ v\bigl([X^n]g_y\bigr)\ge-(|n|-1)\rho.
+\end{equation}
+\textbf{证明。}等式 $L_y(g)=X_y$ 等价于
+\[
+ g_y=X_y-\sum_{e\ge1}\ell^{-e}g_{\pi^e(y)}^{\ell^{2e}}.
+\]
+右边每项次数至少 $\ell^2$，于是按总次数 $|n|$ 递推唯一确定所有系数。对 $|n|=1$ 赋值界成立。设 $|n|\ge2$，取 $r=\ell^{2e}$。$g^r$ 中一个总次数为 $|n|$ 的系数是 $r$ 个正次数系数乘积的和，按归纳假设，其赋值至少 $-(|n|-r)\rho$；再除以 $\ell^e$ 至少为 $-(|n|-r)\rho-e$。由于
+\[
+ e\le1+\ell^2+\cdots+\ell^{2(e-1)}=(r-1)\rho,
+\]
+其下界不小于 $-(|n|-1)\rho$，归纳闭合。
+
+原稿指出：在单变量、$\pi$ 为恒等映射的计算中，$\ell=3,5,7$ 时界 (III.85) 在相应测试次数范围内为尖锐，等号恰在若干 $n=\ell^{2e}$ 处取得。这是\textbf{有限次数计算}，并非对所有系数的额外证明。
+
+\chapter{积分性假设 (B) 与例外单项式}\src{83--85}
+\section{核心输入：假设 (B) [来自 Lean，本文不证明]}
+由引理1、(W2) 得 $U(g(Z))\in\wt(\rho,0)$。若对系数再乘上 $\kappa!$，其理想增长是 $|\kappa|(1/(\ell-1)-\rho)=|\kappa|\gamma$。指数项 $\exp(\pm\beta)$ 也想获得该增长，就需要 $\beta$ 在半径 $\rho$ 上有权重 $1/(\ell-1)$；但直接的积分性似乎只给权重 $\rho$。从 $\rho$ 到 $1/(\ell-1)$ 的提高，靠的是环面不变性以及次数整除条件。
+
+设 $K_0\subset K$，且 $v(K_0^\times)=\ZZ$，取一枚原始 $(\ell^d-1)$ 次单位根 $\zeta\in K$，并记
+\[
+\operatorname{lw}(s)=(-1)^s\ell^s\qquad(s=0,1,\ldots,d-1).
+\]
+\textbf{假设 (B)} 对 $\beta((X_s)_{s\in\ZZ/d})$ 规定：
+\begin{enumerate}[label=\textbf{(B\arabic*)}]
+\item 系数属于 $K_0$；
+\item 在环面作用 $X_s\mapsto\zeta^{\operatorname{lw}(s)}X_s$ 下，$\beta$ 不变；
+\item 每个非零单项式在偶位置的变量中总次数至少1，在奇位置的变量中总次数至少1，且总次数至少3；
+\item 分别对偶、奇位置做如下二阶差分：
+\end{enumerate}
+\begin{equation}\tag{III.86}
+\begin{aligned}
+ \Delta_1\beta&=\beta(x_{\rm ev}+y_{\rm ev},x_{\rm od})
+ -\beta(x_{\rm ev},x_{\rm od})-\beta(y_{\rm ev},x_{\rm od}),\\
+ \Delta_2\beta&=\beta(x_{\rm ev},x_{\rm od}+y_{\rm od})
+ -\beta(x_{\rm ev},x_{\rm od})-\beta(x_{\rm ev},y_{\rm od}).
+\end{aligned}
+\end{equation}
+(B4) 要求，在偶（分别奇）变量被复制后的系统上，$\exp(\Delta_i\beta)\circ L$ 的所有系数赋值非负；这里 $L$ 取 (III.84)，位置置换仍为 $s\mapsto s-2$。也就是说，\textbf{在形式群坐标下的这两个差分指数必须整}。本文将 (B4) 从 Lean 中\emph{作为假设}引入；不能把它视为已由前面估计推出。
+
+\section{引理2：赋值的“量子化” [原稿内推导]}
+\textbf{引理2。}设 $c\in K_0$，且整数 $N$ 能被 $\ell+1$ 整除。若 $v(c)\ge\rho-N\rho$，则
+\[
+ v(c)\ge\frac1{\ell-1}-N\rho.
+\]
+\textbf{证明。}若 $c\ne0$，写 $k=v(c)\in\ZZ$、$N=(\ell+1)m$。由前提乘 $\ell^2-1$，得到
+\begin{equation}\tag{III.87}
+ (\ell+1)\bigl(k(\ell-1)+m\bigr)\ge1.
+\end{equation}
+括号内是整数，故至少为1；除以 $\ell-1$ 即得 $k\ge 1/(\ell-1)-N\rho$。如果缺少 $\ell+1\mid N$，结论可能失败。引理实质上是利用无分歧赋值群的\textbf{整数跳跃}提升一个很小的赋值余量。
+
+\section{引理3：差分 $\Delta_i\beta$ 获得较强权重 [依赖 (B)]}
+\textbf{引理3。}在假设 (B) 下，$\Delta_1\beta,\Delta_2\beta\in\wt(\rho,1/(\ell-1))$。
+
+\textbf{证明。}任取 $\Delta=\Delta_i\beta$，置 $E=\exp(\Delta)\circ L$。由 (B3)，$\Delta$ 无常数项、$E(0)=1$；从 $L\circ g=\mathrm{id}$ 得
+\[
+\exp(\Delta)-1=(E-1)\circ g.
+\]
+(B4) 令 $E-1$ 系数整，且最低次数至少1；结合引理1与 (W2)，先得 $\exp(\Delta)-1\in\wt(\rho,\rho)$。利用 (B2)，每个非零系数的单项式 $X^n$ 满足
+\[
+ \sum_y n_y\operatorname{lw}(s_y)\equiv0\pmod{\ell^d-1}.
+\]
+因为 $d$ 为偶数，$\ell+1\mid\ell^d-1$；而 $\operatorname{lw}(s)\equiv1\pmod{\ell+1}$，于是 $\ell+1\mid|n|$。对各系数应用引理2，得 $\exp(\Delta)-1\in\wt(\rho,1/(\ell-1))$。再用 (W3) 的对数形式得到结论。\textbf{逻辑顺序不能倒置：}正是 (B4) 与环面不变性共同提供提升；只是 $\beta$ 有整数系数并不足够。
+
+\section{引理4：全部系数中只留下特殊损失 [依赖 (B)]}
+\textbf{定义。}当 $s$ 为偶位置、$s'$ 为奇位置，且 $\alpha,\alpha'\ge0$、$(\alpha,\alpha')\ne(0,0)$、$s+\alpha=s'+\alpha'\in\ZZ/d$ 时，称
+\[
+X_s^{\ell^\alpha}X_{s'}^{\ell^{\alpha'}}
+\]
+为\textbf{例外单项式}（exceptional monomial）。
+
+\textbf{引理4。}若 $c_n=[X^n]\beta$，则
+\begin{equation}\tag{III.88}
+ v(c_n)\ge\frac1{\ell-1}-|n|\rho-\operatorname{ex}(n),\qquad
+ \operatorname{ex}(n)=\begin{cases}1,&X^n\text{ 为例外单项式},\\0,&\text{否则}.
+ \end{cases}
+\end{equation}
+\textbf{证明重点。}将多重指标按偶、奇位置拆成 $n=(u,u')$。对于偶位置差分 $\Delta_1\beta$，拆分 $0<j<u$ 后的二项式系数为
+\[
+ c_n\prod_{s\,\rm even}\binom{u_s}{j_s}.
+\]
+由引理3，其赋值下界含 $\mu(u)$：上述二项式系数乘积可能的\textbf{最小} $\ell$-进赋值。若 $u$ 涉及不止一个位置，则可以选一个位置整体拆分、另一个位置不拆分，得到 $\mu(u)=0$。若仅在一个位置，且 $u_s$ 不是 $\ell$ 的幂，Lucas 同余说明存在中间二项式系数不被 $\ell$ 整除，仍有 $\mu(u)=0$。
+
+唯一可能发生 $\mu(u)=1$ 的情形是 $u_s=\ell^\alpha$（$\alpha\ge1$）；此时选 $j=\ell^{\alpha-1}$ 可取到赋值1。奇位置同理。由 (B3) 排除双方都只有一次幂的情形，最后 (B2) 的环面同余给出 $s+\alpha=s'+\alpha'\pmod d$，得到 (III.88)。
+
+原文强调：它独立重写了这里的组合证明，但没有检查 Lean 中 \texttt{BinomExtract} 的内部证明；二项式系数结论在有限范围 $u_s\le1500$ 另经计算核验。\emph{例外项} 会损失整整一个赋值单位，恰恰使后面必须在相关变量上额外安排半径。
+\chapter{一个 Taylor 系数的赋值：半径如何抵消损失}\src{85--86}
+\section{命题5及异常二次链接 [依赖 (B)]}
+将 (III.80) 中各个 $Z$-变量写成 $X_i$ 的整系数线性形式：
+\[
+ Z_y=\sum_{i\in\iota}M_{y,i}X_i,\qquad v(M_{y,i})\ge0.
+\]
+设 $\mathcal B(X)=\sum_{q,c}\beta((Z_{s,q,c})_s)=\sum_n\mathcal B_nX^n$。取多重指标 $\kappa$、半径 $r_i\ge0$。每当 $X_i^{\ell^\alpha}X_j^{\ell^{\alpha'}}$ 能整除 $X^\kappa$，而相应系数满足严格亏损
+\[
+ v\bigl(\mathcal B_{\ell^\alpha e_i+\ell^{\alpha'}e_j}\bigr)
+ <\frac1{\ell-1}-(\ell^\alpha+\ell^{\alpha'})\rho,
+\]
+就要求相应的半径满足
+\begin{equation}\tag{III.89}
+ \ell^\alpha r_i+\ell^{\alpha'}r_j\ge1.
+\end{equation}
+这里包括 $i=j$；此时单项式为 $X_i^{\ell^\alpha+\ell^{\alpha'}}$。定义
+\[
+ \lambda(k)=\begin{cases}\lfloor\log_\ell k\rfloor+1,&k\ge1,\\0,&k=0.\end{cases}
+\]
+\textbf{命题5。}在 (B) 下，若半径满足 (III.89)，则
+\begin{equation}\tag{III.90}
+ v(\kappa!\,\Theta_\kappa)
+ \ge \sum_i\kappa_i(\gamma-r_i)-\sum_i\lambda(\kappa_i),
+ \qquad \Theta=\sum_\kappa\Theta_\kappa X^\kappa.
+\end{equation}
+
+\paragraph{证明。}引理4及整系数线性代换推出：$\mathcal B_n$ 通常满足 $v(\mathcal B_n)\ge1/(\ell-1)-|n|\rho$；只有指数形如 $\ell^\alpha e_i+\ell^{\alpha'}e_j$ 的项可能差一个单位。原因是对 $Z=\sum M_iX_i$，Frobenius 同余给出
+\[
+ Z^{\ell^\alpha}=\sum_iM_i^{\ell^\alpha}X_i^{\ell^\alpha}+\ell R,
+\]
+其中 $R$ 的系数整，故真正的低赋值项是两种纯幂相乘。取 $r'_i=\rho+r_i$；对每个 $n\le\kappa$，如果不是例外项，自动有 $v(\mathcal B_n)\ge1/(\ell-1)-n\cdot r'$；如果是例外项，则由 (III.89) 的一个半径单位恰好补足损失。于是通过截断版 (W3),(W4) 得
+\[
+ v([X^n]\exp(\pm\mathcal B))\ge-n\cdot r'\quad(n\le\kappa).
+\]
+而 $U(g(Z))\in\wt(\rho,0)\subseteq\wt(r',0)$，从而 $v(\Theta_\kappa)\ge-\kappa\cdot r'$。利用 Legendre 公式，
+\[
+ v(k!)=\frac{k-s_\ell(k)}{\ell-1}\ge \frac{k}{\ell-1}-\lambda(k),
+\]
+并注意 $1/(\ell-1)-\rho=\gamma$，即得到 (III.90)。
+
+\begin{note}{这一估计的解释}
+$\gamma$ 是每单位微分能获得的理论赋值收益；安排半径 $r_i$ 是为了覆盖例外单项式造成的损失；$\sum_i\lambda(\kappa_i)$ 是阶乘的 $\ell$ 进数字和导致的舍入损失。命题5的内容是\textbf{给定局部核的结构与 (B)，如何把每个变量的局部成本汇总成赋值下界}。
+\end{note}
+
+\section{单变量模型及两个极端 [文中论证]}
+设 $\Theta=U(g(X))e^{\mathcal B(X)}$。若 $\mathcal B$ 没有例外次数的项，可以选半径 $r=0$；一般情形下，相关例外次数集为
+\[
+ S=\{\ell^\alpha+\ell^{\alpha'}:\ \alpha+\alpha'\text{ 为奇数}\},
+\]
+最小值是 $\ell+1$，故选 $r=1/(\ell+1)$ 即满足 $nr\ge1$。因为 $\gamma-1/(\ell+1)=\rho$，得到
+\begin{equation}\tag{III.91}
+\begin{aligned}
+ v(\kappa!\Theta_\kappa)&\ge\kappa\gamma-\lambda(\kappa),&&\mathcal B\text{ 无 }S\text{ 中次数项};\\
+ v(\kappa!\Theta_\kappa)&\ge\kappa\rho-\lambda(\kappa),&&\text{一般情形}.
+\end{aligned}
+\end{equation}
+原文的精确有理数测试（$\ell=3,5,7$，$\kappa\le240$）说明两个模型的差异是真实存在的：当允许例外系数按最差下界出现时，较强的 $\kappa\gamma$ 型估计在一定次数后失败。它只说明模型下的损失有必要性，不替代所有次数的通用证明。
+
+\chapter{顶行优化、线性规划及强弱对偶}\src{86--87}
+\section{引理6：顶行半径 [原稿内推导]}
+取 $A\ge0$，给每个正奇数 $j$ 一个 $c_j\ge0$，并令 $J\ge1$ 为奇数。\textbf{引理6} 断言存在 $\omega\ge\ell^{-J}$，使
+\begin{equation}\tag{III.92}
+ A\omega+\sum_{\substack{j<J\\j\text{ odd}}}c_j\pos{1-\ell^j\omega}
+ \le\sum_{\substack{j<J\\j\text{ odd}}}\min\!\left(c_j,\frac{A}{\ell^j}\right)+\frac A{\ell^J}.
+\end{equation}
+从而
+\begin{equation}\tag{III.93}
+ A(\gamma-\omega)-\sum_{\substack{j<J\\j\text{ odd}}}c_j\pos{1-\ell^j\omega}
+ \ge\sum_{\substack{j<J\\j\text{ odd}}}\pos{\frac A{\ell^j}-c_j}
+ +\sum_{\substack{j>J\\j\text{ odd}}}\frac A{\ell^j}.
+\end{equation}
+\textbf{证明。}取最小的正奇数 $j_0<J$ 满足 $c_{j_0}\ge A/\ell^{j_0}$；若不存在则取 $j_0=J$。令 $\omega=\ell^{-j_0}$。对 $j\ge j_0$，$\pos{1-\ell^j\omega}=0$；对 $j<j_0$，相应项不超过 $c_j$，且此时 $c_j=\min(c_j,A/\ell^j)$。余下 $A\omega=A/\ell^{j_0}$ 与右侧该项或末尾 $A/\ell^J$ 正好对应，得到 (III.92)。再用 $\gamma A=\sum_{j\text{ odd}}A/\ell^j$ 和 $x-\min(c,x)=\pos{x-c}$，得到 (III.93)。
+
+当 $J=\infty$ 时，只考虑满足 $\ell^j\le A$ 的链接；同样的选取（没有 $j_0$ 时取 $\omega=0$）产生 $\sum_{j\text{ odd}}\pos{A/\ell^j-c_j}$。\textbf{引理声称存在合适的半径}，并不声称 (III.93) 对每个 $\omega\ge\ell^{-J}$ 都成立。将 $A=\nu_1(s)$、$c_j=\capv(s+j)$、$J=d_{\rm top}(s)$ 代入，便出现 (III.82) 的 $\topv(s)$。
+
+\section{普通行的线性规划 [弱对偶在本文证明]}
+令 $D:\ZZ/d\ZZ\to\RR_{\ge0}$。定义流（flow）为 $\psi(s,i)\ge0$，其中 $i$ 遍历 $1\le i<d$ 的奇数，并满足
+\begin{equation}\tag{III.94}
+ \sum_{\substack{1\le i<d\\i\text{ odd}}}\ell^i\psi(s,i)
+ +\sum_{\substack{1\le i<d\\i\text{ odd}}}\psi(s-i,i)\le D(s)
+ \qquad(\forall s).
+\end{equation}
+令 $\flow(D)$ 为流量 $\sum_{s,i}\psi(s,i)$ 的上确界；定义
+\[
+ F(D)=\gamma\sum_sD(s)-\flow(D).
+\]
+对偶解（dual）是 $0\le\sigma(s)\le1$，且对一切允许的 $s,i$ 满足 $\ell^i\sigma(s)+\sigma(s+i)\ge1$。
+
+\textbf{弱对偶。}对任意一组流 $\psi$ 与对偶 $\sigma$，有
+\begin{equation}\tag{III.95}
+\begin{aligned}
+ \sum_{s,i}\psi(s,i)
+ &\le\sum_{s,i}\psi(s,i)\bigl(\ell^i\sigma(s)+\sigma(s+i)\bigr)\\
+ &=\sum_s\sigma(s)\left(\sum_i\ell^i\psi(s,i)+\sum_i\psi(s-i,i)\right)\\
+ &\le\sum_s\sigma(s)D(s).
+\end{aligned}
+\end{equation}
+因此 $\sum_sD(s)(\gamma-\sigma(s))\le F(D)$。证明仅需把约束乘以非负权重并求和。
+
+\section{强对偶 [从 Lean 引用]}
+原文引用 \texttt{strongDuality}（类型 \texttt{LemmaFa}）：当 $\ell\ge3$ 且 $d$ 为偶数时，存在对偶 $\sigma$，使
+\[
+ \sum_sD(s)(\gamma-\sigma(s))=F(D),
+ \qquad \ell^i\sigma(s)+\sigma(s+i)\ge1\quad\text{对所有正奇数 }i.
+\]
+第二个条件将原本 $i<d$ 的有限约束推广到全部正奇数；它用于推出：若
+$s+\alpha=s'+\alpha'\pmod d$ 且 $\alpha+\alpha'$ 为奇数，则
+\begin{equation}\tag{III.96}
+ \ell^\alpha\sigma(s)+\ell^{\alpha'}\sigma(s')\ge1.
+\end{equation}
+\textbf{注意：}这里的等号最优性需要强对偶，仅靠 (III.95) 不够；对于 $d\ge4$，本英文原稿明确引用 Lean、没有自证整套论证。
+
+\section{轨道长度 $d=2$：闭式答案 [原稿内推导]}
+当 $d=2$ 时，可以直接解线性规划：
+\begin{equation}\tag{III.97}
+\begin{aligned}
+\flow(D)&=\min\left\{D_0,D_1,\frac{D_0+D_1}{\ell+1}\right\},\\
+F(D)&=
+\begin{cases}
+ \rho(D_0+D_1),&D_1/\ell\le D_0\le\ell D_1,\\
+ \gamma D_0-(1-\gamma)D_1,&\ell D_1\le D_0,\\
+ \gamma D_1-(1-\gamma)D_0,&\ell D_0\le D_1.
+\end{cases}
+\end{aligned}
+\end{equation}
+\textbf{核验思路。}在平衡区间选流
+$\psi(0,1)=(\ell D_0-D_1)/(\ell^2-1)$，
+$\psi(1,1)=(\ell D_1-D_0)/(\ell^2-1)$；对偶选 $\sigma=(1/(\ell+1),1/(\ell+1))$，两边都给 $(D_0+D_1)/(\ell+1)$。在 $D_0\ge\ell D_1$ 时，选 $\psi=(D_1,0)$ 与 $\sigma=(0,1)$，反向不平衡区间对称。由弱对偶可知这些选择最优。由此\textbf{在 $d=2$ 情形强对偶不必外引}。
+
+原稿特别纠正一种看似自然的误读：$F(D)$ \emph{并不等于} $\sum_{h\text{ odd}}\pos{D_0/\ell^h-D_1}$。例如 $\ell=5$、$D=(1000,10)$ 时两者分别约为 $200.42$ 与 $190$；$D=(1000,250)$ 时分别约为 $52.08$ 与0。常见正部核来自\textbf{顶行引理6}；$F(D)$ 负责普通行，二者在最终下界中的地位不同。
+\chapter{定理 J：子式微分的统一赋值下界}\src{87--89}
+\section{框架的链接、标签与假设 (III.98)}
+在形状 $\len(s,c)$ 与顶位置集 $TT$ 已给定后，若一行 $(s,i)$ 不是顶行，则称之为\textbf{普通行}。对顶位置 $s_0$、\textbf{奇整数} $j$ 和普通行 $(s,i)$，当
+\[
+ s=s_0+j\quad(\bmod d),\qquad
+ \begin{cases}\ell^j\le\nu_1(s_0),&j>0,\\\ell^{-j}\le\siz(s),&j<0\end{cases}
+\]
+时称三者\textbf{链接}。一个标记映射 $\mathrm{spec}$ 从部分普通行到 $(s_0,j)$ 对，必须为单射，且任何已指定标签与该行链接。$j$ 是\textbf{整数}，不是模 $d$ 的剩余类；$(s_0,j)$ 与 $(s_0,j+d)$ 虽抵达同一位置，却仍是不同标签。
+
+对于链接但\textbf{没有作为该行标签}的组合，假设框架满足
+\begin{equation}\tag{III.98}
+\begin{aligned}
+ v\!\left(\sum_q\xi(s_0,0,q)^{\ell^j}\xi(s,i,q)\right)&\ge1,&&j>0,\\
+ v\!\left(\sum_q\xi(s_0,0,q)\xi(s,i,q)^{\ell^{-j}}\right)&\ge1,&&j<0.
+\end{aligned}
+\end{equation}
+这些是\textbf{有限域同余导致的链接消失条件}：某个例外项若没有被指定为真实链接，就需要额外的框架同余使其系数被 $\ell$ 整除。
+
+\section{定理 J 的完整可读形式 [条件性推导]}
+\textbf{定理 J。}设 $\ell$ 为奇素数，$d\ge2$ 为偶数，假设 (B)；形状、$TT$、$P$、$\bar a$ 如第1章；$\mathrm{spec}$ 为满足上述链接限制的单射标签，并假设 (III.98)。设 $X^\kappa$ 遍历 $P$ 的单项式，记
+\[
+ B'=\sum_{s\in TT}\bigl(\topv(s)-\gamma W(s)\bigr)+F(D)
+ -\max_{X^\kappa\text{ 出现在 }P}\sum_y\lambda(\kappa_y).
+\]
+则
+\[
+\boxed{\quad v\bigl(P(\partial)\Theta(0)\bigr)\ge B'\ge B,\quad}
+\]
+其中 $B$ 正是 (III.82)，因为 $P$ 的每个变量指数 $\kappa_y\le\bar a$，一共有 $dN_0N_1$ 个变量，故
+\[
+\sum_y\lambda(\kappa_y)\le dN_0N_1(\log_\ell\bar a+1).
+\]
+\begin{caution}{定理J的证明状态}
+在本英文原稿中，$d=2$ 的情形由前面显式求出的线性规划解证明，仍\textbf{以 (B) 为假设}。对 $d\ge4$，再\textbf{引用} \texttt{strongDuality}。另外，本译注证明的定理 J 没有覆盖 Lean 版本 \texttt{ThmAOp} 允许的“在做子式前对普通行施加整系数线性算子”的一般化。
+\end{caution}
+
+\section{定理 J 的推导：逐项说明}
+\textbf{(1) 把微分化为单项式。}由于行列式多项式 $P$ 具有整数系数，只需对它的每个单项式 $X^\kappa$ 证明 $v(\kappa!\Theta_\kappa)\ge B'$。一个子式对每一行是线性的，所以某一行 $(s,i)$ 的次数为 $\#\{c:\len(s,c)>i\}$。顶行次数恰为 $\nu_1(s)$，普通行次数至多 $\capv(s)$，某位置所有普通行的总次数为 $D(s)$；同时 $\kappa_y\le\bar a$。
+
+\textbf{(2) 选择半径。}令 $\sigma$ 为普通行线性规划的最优对偶，令 $\omega(s_0)$ 为引理6给顶位置的半径。给顶行变量半径 $\omega(s_0)$。普通行 $(s,i)$ 若未标记，取 $r=\sigma(s)$；若标记为 $(s_0,j)$，取
+\[
+ r=\begin{cases}
+ \max\{\sigma(s),\,1-\ell^j\omega(s_0)\},&j>0,\\
+ \max\{\sigma(s),\,\ell^{-|j|}\},&j<0.
+ \end{cases}
+\]
+这些正是 Lean 中 \texttt{rowRad} 所描述的设计。直观上，\emph{强对偶给普通行一个基础保护半径，已知真实链接则再付一个针对性的修正}。
+
+\textbf{(3) 检查命题5的 (III.89)。}展开 $Z_{s,q,c}=\sum_i\xi(s,i,q)X_{s,i,c}$，一个例外项只能把奇偶位置间满足 $s+\alpha=s'+\alpha'$ 的幂链接起来。考察其所关联的两行：
+\begin{itemize}
+\item 两行都是普通行：使用 (III.96) 即得所需半径约束。
+\item 两行都是顶行：由 $d_{\rm top}$ 的定义及顶行的 $\omega\ge\ell^{-d_{\rm top}}$，半径已足够。
+\item 一顶行一普通行：若是指定标签，则取半径时额外加的 $1-\ell^j\omega$ 或 $\ell^{-|j|}$ 恰好填补亏损；若不是指定标签，则 (III.98) 强迫对应框架系数赋值至少1，原来的例外亏损不再出现。
+\end{itemize}
+因此满足命题5所需的半径条件。
+
+\textbf{(4) 累计赋值。}命题5给出 $\sum_y\kappa_y(\gamma-r_y)-\sum_y\lambda(\kappa_y)$。将半径分为基础对偶项与标签额外项，再使用 $\max(\sigma,u)\le\sigma+u_+$：普通行由最优对偶贡献 $F(D)$；正奇数标签的最大成本用 $\capv(s_0+j)\pos{1-\ell^j\omega(s_0)}$ 控制，恰由引理6与顶行贡献合成 $\topv(s_0)$；负奇数标签成本至多 $W(s_0)\ell^{-|j|}$，求和为 $\gamma W(s_0)$。最后减去阶乘损失 $\max_\kappa\sum_y\lambda(\kappa_y)$，即 $B'$，定理得证。
+
+原稿报告：上述求和不等式在3000个随机形状上做过测试；这只是辅助核验。Lean 路径使用 \texttt{ThmAJetA}、\texttt{ThmAAssembly}、\texttt{ThmARadii}、\texttt{ThmAOp}，但两套叙述的具体复核范围不能混同。
+
+\section{作者的三个附注：哪些假设可能冗余？}
+原稿特意列出\textbf{观察而非定理}，不可升级为无条件结论。
+
+\textbf{关于 $K_0$。}引理3当前的证明依赖整数值群和引理2，但可以设想改用环面不变性直接观察 $E-1$ 的单项式次数皆为 $\ell+1$ 的倍数；于是最低次数至少 $\ell+1$，可直接得到权重 $(\ell+1)\rho=1/(\ell-1)$。这提示 (B1) 在后续估计中可能多余，原稿没有将此解释写成正式替代证明。
+
+\textbf{关于强对偶。}其具体形式可由有限线性规划强对偶及两项约束化简获得：将 $\sigma$ 截断到1不会增大目标；若奇数 $i=i'+kd$、$1\le i'<d$，对偶约束自然从 $i'$ 推出 $i$。作者表示在计算过的例子（$d=2,\ldots,10$）中都核实了最优值相等。
+
+\textbf{关于 $\ell=2$。}本节的推导没有处处用到 $\ell$ 为奇数，引理1也适用于2；然而作者没有构造 $\ell=2$ 下满足 (B) 的实际级数，所以引理3--4与定理J在这一素数上未获得同样的测试支持。
+
+\section{椭圆曲线数值模型与有限度精确检查}
+原稿给出 $d=2$ 的一组具体级数。取 $\ell\equiv3\pmod4$，椭圆曲线
+\[
+ E_c:\quad Y^2=X^3-cX,
+\]
+其中 $c\in\ZZ[i]$ 且 $c^{(\ell^2-1)/4}\equiv-1\pmod\ell$（作者取 $\ell=3,11$ 时 $c=-i$，$\ell=7$ 时 $c=-1-i$）。借助 Weierstrass $\sigma_c$、局部参数 $t=-X/Y$ 以及
+\[
+ m(z)=\log\!\frac{\sigma_c(z)}{t(z)},\qquad
+ \widetilde\beta(z,w)=m(z+w)-m(z)-m(w),
+\]
+从 $\widetilde\beta$ 提取在 $(X_0,X_1)\mapsto(\zeta X_0,\zeta^{-\ell}X_1)$ 下不变的部分为 $\beta$。系数域取 $K_0=\QQ_\ell(i)$。
+
+作者使用精确算术验证了 (B4) 的\textbf{有限阶}：$\ell=3$ 至总次数84，$\ell=7$ 至72，$\ell=11$ 至144。\textbf{并没有证明 (B4) 在全部次数上成立。}另外，在测试级数上，引理3--4的界核查到800次；某些例外项恰好达到差一个赋值单位的界。对大小为1的子式，$\ell=3,7,11,19$ 共做了1,041,934次比较，其中 $B>0$ 的147,296次，$B'>0$ 的266,970次，均通过；一些二阶子式也通过。
+
+这些数字不能代替\textbf{实际 theta 核满足 (B)} 的全阶证明，而且部分测试使用的 $\beta$ 次数已超过 (B4) 得到核验的次数。它们只说明公式与优化路线在被检查的有限情况中没有发现矛盾。
+
+\chapter{仍从原始 Lean 证明引用的关键输入}\src{89--91}
+\section{核展开和积分性：\texttt{Loc.AdmB} [未在文稿证明]}
+原稿第6小节逐项记录尚未补写的输入。关于 (III.80) 的展开形式及假设 (B)，原代码对应 \texttt{ProductZerothFirstParts.lean} 中的 \texttt{Loc.AdmB}，包括一个单位 $e$、形如 $U\exp(\pm\beta)$ 的核表达式、Witt 环分式域系数、环面不变性、变量次数条件及积分性 (B4)。最终定理中的 \texttt{SelectionServed} 通过 \texttt{BeOK}、\texttt{ThetaExpansionAllPlaces} 给出相关数据；本英文原稿承认\textbf{没有阅读核对其如何具体推出 \texttt{Loc.AdmB} 或 \texttt{BHyp}}，也没有在此重证这些事实。
+
+\section{框架与标签 [未在文稿证明]}
+定理 J 使用的标签和框架条件 (III.98)，在更一般的 Lean 陈述里经过 \texttt{ThmAGauss} 实现：对框架变量形成的多项式 \texttt{frameJet}，在规定的 $N_0$ 下给出所有系数统一的赋值下界。其途径引用{\small\texttt{residuallyGenericExists}}（剩余独立的单位框架）、\texttt{admissibleTransfer}（字段转移）、\texttt{FrameJetEval} 和 \texttt{GaussPow}（框架多项式求值）、\texttt{labelsExist\_statement}（标签存在）。原稿指出：上述输入的证明\textbf{尚未逐一阅读}；第二部分 §6.3 的 \texttt{key\_minor\_dvd} 虽在其他文件中导入，却不在这一条局部推导路径中以同名显式调用。
+
+\section{从 jets 到格、不等式与所有素数 [未在文稿证明]}
+局部系数的估计进入整体主不等式前，还需要：
+\begin{itemize}
+\item 把 $F(D)$、$\topv(s)$ 与构造中权重相比较（\texttt{normCor7}、\texttt{split\_bound\_eleven\_one}），以及阶乘计数 \texttt{StarArith}；
+\item 建立位置与数域局部地方的对应，并把系数下界识别为格上的整除性；
+\item 控制 (III.77) 的 $\mathrm{loG}$、$\mathrm{flG}$ 损失项，使用 \texttt{stLoss7}、\texttt{placesF\_min'} 等；
+\item 处理其他素数类及 $p>X''$ 的情形。原文说明 \texttt{inertClass} 里相关素数在 $x$ 足够大时至少为13，这还依赖小素数分裂的输入 \texttt{split\_small}。
+\end{itemize}
+原稿通过依赖计算确认 \texttt{thmAOp} 处在最终定理所依赖的声明集合内，但具体如何从局部估计经 \texttt{SelectionServed} 装配到最终定理，本节并未全部展开。列举的 \texttt{strongDuality}、{\small\texttt{weightQuantization}}、{\small\texttt{binomial\_coefficient\_extraction}}、{\small\texttt{lpF\_eq\_Fnum}}、{\small\texttt{residuallyGenericExists}} 等是需要逐一核对的证明节点。
+
+\section{原作者明确列出的六项待完成工作}
+本节最后一段跨越英文印刷页90--91。其工作清单如下：
+\begin{enumerate}
+\item 写出 $d\ge4$ 强对偶的独立证明（Lean 中使用紧性与分离定理）；
+\item 将定理 J 扩展到对普通行施加整系数算子的情况，并完成适用于所有框架的 \texttt{ThmAGauss} 解释；
+\item 证明实际 theta 核确实满足 (B)，包括高度二形式群、$\beta$ 的构造和 (B4) 的积分性；
+\item 完成从定理 J 到 (III.79) 的格与损失项过渡；
+\item 证明数值示例的 $\beta$ 在\textbf{所有次数}上满足 (B)，并寻找 $d\ge4$ 的含例外项示例；
+\item 跟踪在最终证明路径中，\texttt{lemma\_R\_log\_loss} 怎样代替本节的命题5，并理清一些档案引理并未实际被最终定理使用这一差别。
+\end{enumerate}
+\begin{caution}{本章结束时能得出什么？}
+可以明确复述：\textbf{在 (B) 下}，若有相应框架、标签、半径，并在 $d\ge4$ 时引用强对偶，就得到 (III.82) 的局部赋值下界；对单顶行得到 (III.83) 的平滑正部核。\textbf{不能据此宣称}主不等式 (M) 的全局整除性、格的斜率比较与最终黎曼猜想证明已在这份中文稿中重证。这正是下节 III.6 需要继续审查的部分。
+\end{caution}
+
+\chapter*{术语索引与核验记录}\addcontentsline{toc}{chapter}{术语索引与核验记录}
+\begin{longtable}{@{}p{42mm}p{52mm}p{38mm}@{}}\toprule
+英文术语 / Lean 名称&中文建议及数学含义&本章位置\\\midrule\endhead
+inert prime, $\ell$&惰性素数；本章 $\ell$ 与第一部分的 $p$ 对应&第1章\\
+site / Frobenius orbit&位置／Frobenius 轨道，周期长度为偶数 $d$&第1章\\
+height-two logarithm&高度二形式群对数 $L$ 及逆级数 $g$&第2章\\
+$\wt(r,w)$ / \texttt{WtGe}&半径赋权的非阿基米德系数类&第2章\\
+\texttt{BHyp} / (B)&环面不变性、次数和形式群坐标的积分性&第3章\\
+exceptional monomial&例外单项式，造成一个赋值单位亏损&第3--4章\\
+frame / label&框架／标签，连接各位置的行&第6章\\
+\texttt{rowRad}&顶行与普通行的半径分配&第6章\\
+flow / dual / \texttt{strongDuality}&流量线性规划／对偶／强对偶&第5章\\
+\texttt{ThmAOp} / jets&微分算子作用下的 Taylor 系数赋值&第1、6、7章\\
+\texttt{LinkG\_at}&整体算术输入的局部顶层数值不等式&第1、7章\\\bottomrule
+\end{longtable}
+\begin{note}{校勘原则}
+\textbf{源范围：}印刷页80--90、页91开头六条延续内容。\par
+\textbf{对照编号：}(III.76)--(III.98) 连续，共23个编号；公式使用与英文一致的标签，解释性等式不另造原文编号。\par
+\textbf{标签：}本译注对无条件、条件性、引自 Lean、有限计算四种状态加以区分。\par
+\textbf{未进行的事项：}本译注没有直接运行 Lean 工程或复现作者列举的全部有限计算；公式校对与中文译注并非形式化验证证书。
+\end{note}
+\end{document}

@@ -1,0 +1,450 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第四辑},pdfauthor={中文翻译与数学结构整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第四辑 · III.4}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原文第 #1 页}}
+\newcommand{\OO}{\mathcal O}\newcommand{\HH}{\mathcal H}\newcommand{\Norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\NN}{\mathbb N}\newcommand{\CC}{\mathbb C}\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\dd}{\mathrm d}\newcommand{\sgn}{\operatorname{sgn}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{一元模型与多变量系数估计}\src{66--68}
+\section{一元整函数的高斯增长界 [原稿内推导]}
+设 $F$ 是整函数，且对任意 $z\in\CC$ 都有
+\[\abs{F(z)}\le S\exp(\abs z^2/2),\qquad S>0.\]
+则对整数 $n\ge1$，由半径 $r$ 的圆周上柯西积分公式得
+\[\abs{F^{(n)}(0)}\le n!S e^{r^2/2}r^{-n}.\]
+取 $r=\sqrt n$，有
+\begin{equation}\tag{III.34}
+\abs{F^{(n)}(0)}\le S n!\left(\frac{e}{n}\right)^{n/2}.
+\end{equation}
+若导数非零，利用 Stirling 公式 $\log n!=n\log n-n+O(\log(n+1))$，得到
+\begin{equation}\tag{III.35}
+\log\abs{F^{(n)}(0)}^2\le 2\log S+n\log n-n+O(\log(n+1)).
+\end{equation}
+这里出现的是 $\log(n!)$ 的尺度，不是 $2\log(n!)$。对比具有有限距离极点的函数 $1/(1-z)$，它在原点的 $n$ 阶导数为 $n!$，其平方对数大小则接近 $2\log(n!)$；这正是原文第一部分所提及的柠檬形正弦函数的障碍。
+
+若将坐标按 $z=\lambda w$ 缩放，并令 $\abs\lambda^2=\Omega^{-1}$，那么相应导数额外乘 $\lambda^n$，于是
+\begin{equation}\tag{III.36}
+\log\abs{F^{(n)}(0)}^2\le n\log n-n-n\log\Omega+2\log S+O(\log(n+1)).
+\end{equation}
+因此式 (6.5) 中 $a(\log a-1-\log\Omega)$ 的\textbf{负周期项}有直接的解析来源。注意正式应用涉及 $\Omega_E$，它与第一部分椭圆曲线的 $\Omega$ 相差 $\operatorname{rd}E/\sqrt d$ 因子，不能随意互换。
+
+\section{多个复变量：球面系数引理 [原稿内推导]}
+设 $d\ge1$，$F(z)=\sum_\alpha c_\alpha z^\alpha$ 是 $\CC^d$ 上的整函数，满足
+$\abs{F(z)}\le S\exp(\Norm z^2/2)$；$P(\bar z)=\sum_{\abs\alpha=n}A_\alpha\bar z^\alpha$ 是取值于有限维赋范空间的 $n$ 次齐次多项式。对多重指数使用
+\[\abs\alpha=\sum_j\alpha_j,\qquad z^\alpha=\prod_j z_j^{\alpha_j},\qquad \alpha!=\prod_j\alpha_j!.\]
+假定对于每个单位向量 $u$，存在非负 $s_i(u)$ 与指数 $\nu_i$，满足
+\begin{equation}\tag{III.37}
+\Norm{P(\bar u)}\le \prod_i s_i(u)^{\nu_i},\qquad
+\sum_i s_i(u)^2=1,\quad \nu_i\ge0,\quad \sum_i\nu_i=n.
+\end{equation}
+规定零指数的因子不参与乘积，令 $h(v)=v\log v-v$（$v>0$），$h(0)=0$。则
+\begin{equation}\tag{III.38}
+\Norm{\sum_{\abs\alpha=n}c_\alpha\alpha!A_\alpha}
+\le S e^{1/2}(2n+2)^d\exp\!\left(\frac12\sum_i h(\nu_i)\right).
+\end{equation}
+
+\paragraph{证明骨架。}在 $\CC^d$ 单位球面取归一化测度 $\dd u$。各坐标的独立旋转使混合矩 $u^\beta\bar u^\alpha$ 在 $\alpha\ne\beta$ 时为零，在 $\abs\alpha=n$ 时为
+\[\int\abs{u^\alpha}^2\dd u=\frac{\alpha!(d-1)!}{(n+d-1)!}.\]
+把高斯积分先按独立坐标、再按极坐标计算，便得
+\begin{equation}\tag{III.39}
+\sum_{\abs\alpha=n}c_\alpha\alpha!A_\alpha
+=\frac{(n+d-1)!}{(d-1)!r^n}\int F(ru)P(\bar u)\,\dd u.
+\end{equation}
+加权算术--几何平均不等式（权重 $\nu_i/n$）给出
+\[\prod_i s_i(u)^{\nu_i}\le\prod_{\nu_i>0}(\nu_i/n)^{\nu_i/2}.\]
+取 $r=\sqrt n$，再对组合因子使用
+\begin{equation}\tag{III.40}
+n!\left(\frac en\right)^n\binom{n+d-1}{d-1}
+\le en(n+1)^{d-1}\le e^{1/2}(2n+2)^d.
+\end{equation}
+即可得到 (III.38)。当 $n=0$ 时直接由 $\abs{F(0)}\le S$ 与 $\Norm{A_0}\le1$ 验证。这里的估计是本节后面\emph{每个 block} 使用的基本工具。
+
+\section{多个 block 与周期因子 [原稿内推导]}
+将变量按嵌入 $\tau$ 分成 $z=(z_\tau)_\tau$，并假设 $P$ 在第 $\tau$ 块的齐次次数为 $n_\tau$。逐块对单位球面积分并取半径 $\sqrt{n_\tau}$，得 (III.38) 中各块的乘积，\emph{但高斯上界的常数 $S$ 只出现一次}。再把该块坐标按 $\lambda_\tau$ 缩放，若 $\abs{\lambda_\tau}^2=\Omega_\tau^{-1}$，抽出的量的平方范数便带因子
+\[\prod_\tau\Omega_\tau^{-n_\tau}.\]
+下面证明单位球上的 $P$ 为什么具有 (III.37) 所要求的奇异值上界：这是从一个纯代数的“列次数与剪切不变性”命题得到的。
+
+\chapter{矩阵代换、多项式与映射链}\src{68--70}
+\section{多项式的 Gaussian 范数与奇异值 [原稿内推导]}
+给定非增整数列 $\nu_1\ge\cdots\ge\nu_r\ge0$。记 $W_\nu$ 为复 $r\times r$ 矩阵变量 $X$ 上的多项式空间，其中每个单项式在第 $i$ 列具有次数 $\nu_i$，且将前一列的倍数加到后一列时多项式不变。使用平方高斯范数
+\begin{equation}\tag{III.41}
+\Norm f_G^2=\pi^{-r^2}\int_{\CC^{r\times r}}\abs{f(X)}^2
+\exp\!\left(-\sum_{i,j}\abs{X_{ij}}^2\right)\dd X.
+\end{equation}
+对于 $r\times b$ 矩阵 $A$（$b\ge r$）及 $b\times r$ 变量矩阵 $Y$，若 $s_1\ge\cdots\ge s_r\ge0$ 是 $A$ 的奇异值，则
+\begin{equation}\tag{III.42}
+\Norm{f(AY)}_G\le\left(\prod_{i=1}^rs_i^{\nu_i}\right)\Norm f_G,
+\qquad\sum_i s_i^2=\sum_{i,j}\abs{A_{ij}}^2.
+\end{equation}
+
+\paragraph{次数控制。}对 $f$ 中某单项式，设其第 $i$ 行的次数为 $d_i$。利用前列可加至后列的恒等性质，在前 $k$ 行缩放一个变量 $t$，可得
+\begin{equation}\tag{III.43}
+\sum_{i\le k}d_i\le\sum_{i\le k}\nu_i\quad(1\le k<r),
+\qquad\sum_id_i=\sum_i\nu_i.
+\end{equation}
+证明时先在左上角 $k\times k$ 子式可逆的稠密开集上消元，后由多项式恒等延拓至全部矩阵。对 $A$ 作奇异值分解，酉变换保高斯范数。将 (III.43) 与非增的 $\log s_i$ 做分部求和，得到 $\sum_i d_i\log s_i\le\sum_i\nu_i\log s_i$；不同单项式按高斯范数正交，由此证 (III.42)。零奇异值由连续性补足。
+
+\section{为何归一化范数中的因子抵消 [原稿内推导]}
+设 $\mu$ 为输入次数，乘以 $\det(X)^e$ 使 $\nu_i=\mu_i+e$。记
+\[p_\mu(X)=\prod_{i=1}^r\det(X_{1:i,1:i})^{\mu_i-\mu_{i+1}},\qquad\mu_{r+1}=0.\]
+在 $W_\mu$ 上采用 $\Norm f_G/\Norm{p_\mu}_G$ 作为归一化范数。用高斯矩阵的 Gram--Schmidt 分解 $X=QR$（$Q$ 酉、$R$ 上三角且对角元正）可得 $f(QR)=f(Q)\prod_iR_{ii}^{\mu_i}$。先对左酉矩阵平均，径向因子只取决于 $\mu$；除以 $\Norm{p_\mu}_G$ 后抵消。由于 $p_\nu=(\det X)^ep_\mu$ 且 $\abs{\det Q}=1$，乘 $\det^e$ 在此归一化范数下成为等距嵌入。
+因此相应的代换算子仍由 $\prod_i s_i^{\nu_i}$ 控制；各变量块张量相乘，其算子范数也相乘。这解释了 (III.37) 的假设为什么适用于 theta 提升中出现的多项式。
+
+\section{晶格类之和与映射链 [原稿内推导]}
+令 $K$ 为定义映射的数域，$v$ 遍历选定的复阿基米德嵌入（每对共轭取一个），总数为 $s$。考虑
+\[K_j:V_j\longrightarrow V_{j+1}\quad(0\le j<m).\]
+第 $j$ 级的类被分为 $a_j$ 组，每组至多 $H_j$ 类。每类 $p$ 有权重 $0<w_j(p)\le1$，每个向量在嵌入 $v$ 表示为元组 $(f_p)$，平方范数为 $\sum_p w_j(p)\Norm{f_p}^2$。设映射逐类表达为
+\begin{equation}\tag{III.44}
+g_q=\sum_{p\in I_j}w_j(p)\epsilon_{pq}T_{pq}f_p,
+\quad\abs{\epsilon_{pq}}=1,\quad\Norm{T_{pq}}^2\le b_j(v).
+\end{equation}
+柯西--施瓦茨给出
+\begin{equation}\tag{III.45}
+\Norm{g_q}^2\le b_j(v)\left(\sum_pw_j(p)\right)
+\left(\sum_pw_j(p)\Norm{f_p}^2\right).
+\end{equation}
+乘 $w_{j+1}(q)$ 并对 $q$ 求和，得到
+\[\Norm{K_j}_v^2\le D_j(v):=a_ja_{j+1}H_jH_{j+1}b_j(v).\]
+若复合映射 $P=K_{m-1}\cdots K_0$ 非零，则对每个嵌入
+\begin{equation}\tag{III.46}
+\log\Norm P_v^2\le\sum_{j=0}^{m-1}\log\Norm{K_j}_v^2
+\le\sum_{j=0}^{m-1}\log D_j(v).
+\end{equation}
+其阿基米德高度定义为 $h(P)=s^{-1}\sum_v\log\Norm P_v^2$，故
+\begin{equation}\tag{III.47}
+h(P)\le\sum_{j=0}^{m-1}\left(\frac1s\sum_v\log b_j(v)
++\log H_j+\log H_{j+1}+\log a_j+\log a_{j+1}\right).
+\end{equation}
+该估计对表征向量的元组仅构成整个元组空间的一个子空间时仍成立。要应用于实际 theta 映射链，还需要\textbf{每一级输出范数恰好对应下一级输入范数}；末端周期配对须另有范数界。
+
+以各 block 的估计为 $b_j(v)$ 的输入，有
+\begin{equation}\tag{III.48}
+\log b_j(v)\le2\log S_{j,v}+\sum_\tau\left(
+\sum_i h(\nu_{\tau,i})-n_\tau\log\Omega_\tau
++2d_\tau\log(2n_\tau+2)+1\right).
+\end{equation}
+因为 $\sum_i h(\nu_i)\le h(n)$（在 $\sum_i\nu_i=n$ 的条件下），获得形式上类似式 (6.5) 第一行的高度界；\textbf{要使该界真正适用，还需控制 $S_{j,v}$、类数和周期平均}。
+
+\chapter{theta 核的均方范数与周期平均}\src{70--73}
+\section{从均方控制得到逐点高斯界 [原稿内推导]}
+令 $A\subset\CC^g$ 是余体积为 $1$ 的格，$D$ 为其基本区域，并设存在 $v\ge1$ 使每个非零格向量均满足 $\Norm x^2\ge1/v$。假设 $G$ 是整函数且
+\[N(z)=\abs{G(z)}^2e^{-\pi\Norm z^2}\]
+在格 $A$ 的平移下不变。那么
+\begin{equation}\tag{III.49}
+\abs{G(z)}^2e^{-\pi\Norm z^2}
+\le 3(2gv+1)^g\int_DN(w)\,\dd w.
+\end{equation}
+
+\paragraph{证明。}取 $r^2=1/(4v)$，以 $z$ 为心的半径为 $r$ 的球为 $B$。不同格平移后的球两两不交，因此 $\int_BN\le\int_DN$。定义
+\[\phi(u)=G(u)\exp(-\pi\ang{u-z,z}),\qquad
+\ang{u,z}=\sum_j u_j\overline{z_j}.\]
+$\phi$ 在 $u$ 上整，且 $\phi(z)=G(z)$。由整函数的球面次平均不等式，$\abs{\phi(z)}^2$ 不超过球 $B$ 上 $\abs\phi^2$ 的平均值。又
+\[\abs{\phi(u)}^2e^{-\pi\Norm z^2}
+=e^{\pi\Norm{u-z}^2}N(u)\le3N(u)\qquad(u\in B).\]
+因此
+\begin{equation}\tag{III.50}
+\abs{G(z)}^2e^{-\pi\Norm z^2}
+\le3g!\left(\frac{4v}{\pi}\right)^g\int_BN
+\le3(2gv+1)^g\int_DN.
+\end{equation}
+将坐标缩放 $z\mapsto z/\sqrt\pi$，可取 $S^2=3(2gv+1)^g\int_DN$。原稿指出，实际核不是单一 theta 函数，而是某参考 theta 函数若干平移的有限线性组合，因而还会有控制系数和的因子。它在 Lean 开发中采用
+\begin{equation}\tag{III.51}
+S=\beta c\,2^{[E:\QQ]NN'}
+\sqrt{\,3(2g\,\operatorname{rd}E+1)^g\,\Theta_0\,},
+\end{equation}
+其中 $g=2nNN'$，$c$ 是模数，$\beta$ 控制组合系数，$\Theta_0$ 是给定嵌入处参考 theta 函数的均方值。\textbf{核与多项式确实符合上述抽象设置、以及 $\beta,c$ 的具体大小，仍是原文引用的形式化输入。}
+
+\section{参考均方 $\Theta_0$：输入 (I1)--(I5) [条件性推导]}
+原稿明确规定，这一段的数论结论\textbf{在以下五项输入成立时}得到，并未在此重证这些输入。
+\begin{enumerate}[label=\textup{(I\arabic*)},leftmargin=3em]
+\item 奇异模数 $j$ 是代数整数（经典复乘理论）。
+\item 具有 $\OO_K$ 复乘的椭圆曲线的各共轭，在 $K$ 的理想类中等频出现。
+\item 理想类平均周期公式
+\[\ang{\log A_\rho}=\log\pi+\gamma+\log(2\pi/\sqrt d)-c_d,\quad
+c_d=\frac{L'}L(1,\chi_d).\]
+它可由 Kronecker 极限公式推导。
+\item 秩为 $N,N'$ 的归一化参考截面满足张量幂描述 $\Theta_{0,\rho}=H_\rho^{fNN'}$。
+\item 在带标记的二阶点 $\rho$ 处，参考截面取 $\theta/\theta(0)$，并使用坐标 $z=u+v\tau$ 下的度量 $e^{-2\pi yv^2}$。
+\end{enumerate}
+在 (I1)--(I5) 下，可证明
+\begin{equation}\tag{III.52}
+\ang{\log\Theta_{0,\rho}}
+\le \frac{fNN'}2\bigl(\log\sqrt d-\gamma+c_d\bigr).
+\end{equation}
+
+\subsection{周期格、theta 常数与归一化}
+取 $K=\QQ(\sqrt{-d})$，其判别式为 $-d$（应用中 $d\equiv7\pmod8$ 为素数），数域 $M$ 含复乘曲线及其标记的二阶点。对 $M\hookrightarrow\CC$ 的所有嵌入取平均 $\ang{\cdot}$。周期格记作
+\[\Lambda=\omega(\ZZ+\tau\ZZ),\qquad y=\operatorname{Im}\tau>0,\quad A_\rho=\abs\omega^2y.\]
+将 Weierstrass 不变量缩放到 $g_2^3-27g_3^2=1$。所用三个偶 theta 特征为
+\[ (\alpha,\beta)\in\{(0,0),(0,1/2),(1/2,0)\}.\]
+对应的 theta 函数为
+\begin{equation}\tag{III.53}
+\theta(z)=\sum_{m\in\ZZ+\alpha}
+\exp\!\left(\pi i m^2\tau+2\pi i m(z+\beta)\right).
+\end{equation}
+选取零点对应标记半周期的偶 theta 函数，令 $T=\abs{\theta(0)}>0$。参考截面 $\theta/\theta(0)$ 在归一化测度下的平方范数为
+\begin{equation}\tag{III.54}
+H_\rho=\int_0^1\!\int_0^1
+\frac{\abs{\theta(u+v\tau)}^2}{T^2}e^{-2\pi yv^2}\,\dd u\,\dd v
+=\frac1{\sqrt{2y}\,T^2}.
+\end{equation}
+证明时先对 $u$ 积分消去傅里叶交叉项，再利用区间平移将剩余的高斯积分拼合为整条实轴。
+
+\subsection{算术归一化与一个代数整数}
+令标记二阶点横坐标为 $e$，其余两个根为 $e',e''$，设
+\[a=e-e',\qquad b=e-e'',\qquad P=ab=3e^2-g_2/4,\qquad X=P^{-3}\in M.\]
+判别式恒等式给出 $16P^2(a-b)^2=1$，代入 $j=1728g_2^3$ 得
+\begin{equation}\tag{III.55}
+(X+16)^3-jX=0.
+\end{equation}
+因 $j$ 是代数整数，方程对 $X$ 首一，故 $X$ 是\textbf{非零代数整数}。这是此处惟一需要的整性计算。
+
+用 Dedekind eta 函数
+$\eta(\tau)=e^{\pi i\tau/12}\prod_{n\ge1}(1-e^{2\pi in\tau})$
+及 Jacobi 三重 theta 常数恒等式，得到
+\begin{equation}\tag{III.56}
+\begin{gathered}
+\abs{\rho X}=\left(\frac{T}{\abs{\eta(\tau)}}\right)^{12},\qquad
+A_\rho=4\pi^2y\abs{\eta(\tau)}^4,\\
+\log H_\rho=\tfrac12\log(2\pi^2)
+-\tfrac12\log A_\rho-\tfrac16\log\abs{\rho X}.
+\end{gathered}
+\end{equation}
+平均化后，由 (I2)、(I3) 及非零代数整数的范数为非零整数，得
+\begin{equation}\tag{III.57}
+\ang{\log H_\rho}
+=\frac12(\log\sqrt d-\gamma+c_d)
+-\frac{\log\abs{N_{M/\QQ}X}}{6[M:\QQ]}
+\le\frac12(\log\sqrt d-\gamma+c_d).
+\end{equation}
+再用 (I4) 的张量幂即得 (III.52)。需注意，(III.55) 所用整性只证明了\emph{条件性论证中所需的一步}；它不能代替 (I2)--(I5) 的证明。
+
+\subsection{参数 $L_{\mathrm{sc}}$ 的额外调用}
+原文根据 III.1.1(d)（取 $M=1$, $\chi=\chi_d$）使用 $\abs{c_d}\le4\log x$。令 $v_{\mathrm{host}}=\operatorname{rd}E/2$，$L_{\mathrm{sc}}$ 为 Lean 中定义的对数尺度。原文另\textbf{引用}源代码中的两个比较
+\[\log\sqrt d-\gamma\le\log v_{\mathrm{host}},
+\qquad\log v_{\mathrm{host}}+\abs{c_d}\le2L_{\mathrm{sc}}.\]
+于是 $\Theta_0$ 的平均对数贡献不超过 $fNN'L_{\mathrm{sc}}$。这里须保留原文的例外提醒：$\sqrt d\le v_{\mathrm{host}}$ 在 $N\ge8$ 成立，但在 $N=4,q=3$ 时失败。
+
+\section{Hook 乘积的高斯积分 [原稿内推导]}
+对于 Young 图形 $\lambda_1\ge\cdots\ge\lambda_s\ge0$，每格的 hook 长度定义为\emph{右侧同排格数 + 下方同列格数 + 1}，全图乘积为 $H(\lambda)$。对 $s\times s$ 复矩阵 $X$ 令
+\begin{equation}\tag{III.58}
+p_\lambda(X)=\prod_{i=1}^s\det(X_{1:i,1:i})^{\lambda_i-\lambda_{i+1}},
+\qquad \lambda_{s+1}=0.
+\end{equation}
+原稿证明严格的高斯范数恒等式
+\[\boxed{\Norm{p_\lambda}_G^2=H(\lambda).}\]
+用 Gram--Schmidt 分解 $X=QR$，$\abs{R_{ii}}^2$ 为维数 $s-i+1$ 的标准复高斯向量长度平方，故相互独立，服从密度 $t^{s-i}e^{-t}/(s-i)!$。因此
+\begin{equation}\tag{III.59}
+\Norm{p_\lambda}_G^2
+=\left(\int_{U(s)}\abs{p_\lambda(U)}^2\dd U\right)
+\prod_{i=1}^s\frac{(\lambda_i+s-i)!}{(s-i)!}.
+\end{equation}
+设 $a=\lambda_s$、$\mu_i=\lambda_i-a$，则 $p_\lambda=(\det X)^ap_\mu$，其酉群积分不变，且两者范数比为
+\begin{equation}\tag{III.60}
+\frac{\Norm{p_\lambda}_G^2}{\Norm{p_\mu}_G^2}
+=\prod_{i=1}^s\frac{(\lambda_i+s-i)!}{(\lambda_i-a+s-i)!}.
+\end{equation}
+右侧恰是去掉图形最左侧 $a$ 个完整列时消去的 hook 长度的乘积；剩余图形少一行，由归纳得证。\textbf{这是一项独立完成的组合--高斯积分结论，后面用于抵消各行阶乘损失。}
+
+\chapter{theta 提升的谱下界与核次数比较}\src{73--76}
+\section{提升的特征值：Rallis 公式的用途 [条件性推导]}
+本段结论不是无条件定理；原作者明确将其建立在\textbf{(E1)--(E7)} 上：
+\begin{enumerate}[label=\textup{(E\arabic*)},leftmargin=3em]
+\item 每个权位置的 theta 提升多项式是两组不相交变量上的两个 $p_\lambda$ 之积。
+\item 在目标空间每个非空的同时 Hecke 分量上，经所选局部测试函数归一化的 Rallis 内积公式给出 $TT^*=\lambda I$，且 $\lambda$ 具有下式 (III.62) 的形式；$D_0\ge1$，有限测试函数范数与层级指数之积为 $1/D_S$。
+\item 参数满足 $1\le f\le\varrho$, $1\le r\le\varrho/2$, $t\ge r+5$, $\varrho\ge8$, $L\ge5.5$, $\log\varrho\le L$, $\log(d_\rho+2)\le2L$。
+\item 质量 $M_0$、归一化因子 $D_S,D_{S^c}$ 与形式次数积分 $J_\rho$ 满足 (III.63) 所列界。
+\item 未分歧 Euler 因子的局部参数满足 $\abs x\le(N\mathfrak p)^{(r-t-2)/2}$。
+\item 选定嵌入处真正使用的提升是 $S=PT$（$P$ 是目标上的正交投影），Hecke 分量张成目标。
+\item 其余嵌入处也存在同样的下界（直接从 Lean 开发引用）。
+\end{enumerate}
+在这些假设之下，$SS^*$ 的\textbf{每个正特征值}至少为
+\begin{equation}\tag{III.61}
+\exp\!\left(\sum_\rho\log H(A_\rho^+)-8f\varrho^2L\right).
+\end{equation}
+这里 $A_\rho^\pm$ 表示两个符号对应的 Young 图形。高斯积分的乘法性给出它们的多项式平方范数为 $\prod_\rho H(A_\rho^+)H(A_\rho^-)$。
+
+\subsection{Rallis 标量与各种损失}
+原稿假定 Rallis 公式给出的标量是
+\begin{equation}\tag{III.62}
+\lambda=D_0M_0\frac{E_0}{D_SD_{S^c}}
+\prod_\rho H(A_\rho^+)H(A_\rho^-)J_\rho.
+\end{equation}
+$E_0$ 为未分歧 Euler 乘积的绝对值，$M_0$ 为稳定子阶倒数之和（质量），$D_S,D_{S^c}$ 为有限处的正归一化因子，$J_\rho$ 为紧实酉群上矩阵系数绝对值平方的积分。
+设 $r=k+m-1$、$\varrho=r+t$、$L=\log(b\operatorname{rd}E\,g_0g_1\varrho)$，且 $d_\rho=\abs{A_\rho^+}+\abs{A_\rho^-}$。输入界是
+\begin{equation}\tag{III.63}
+\begin{gathered}
+M_0\ge\frac1{(8f^2)^\varrho\varrho!},\qquad
+E_0\ge e^{-2rf},\qquad D_S,D_{S^c}\le e^{4rf},\\
+-\log J_\rho\le2+r^2\log\!\left(2\sqrt2\,r^2\varrho(d_\rho+2)\right).
+\end{gathered}
+\end{equation}
+由 $t\ge r+5$，局部参数至多 $(N\mathfrak p)^{-2}$；按至多 $[E:\QQ]=2f$ 个素理想位于一个有理素数之上，对 $\sum_\mathfrak p(N\mathfrak p)^{-2}$ 估计，就得到 $E_0$ 的下界。取对数以后，质量、有限因子、实群积分的损失可合并为 $8f\varrho^2L$。由于每个 hook 长度至少为 $1$，有
+\begin{equation}\tag{III.64}
+\log\lambda\ge\sum_\rho\log H(A_\rho^+)-8f\varrho^2L.
+\end{equation}
+由 $S=PT$ 及 $TT^*\ge cI$，可在投影像上证明 $SS^*\ge cI$；剩余嵌入的对应界仍依赖 (E7)。这一步的关键风险在于：\textbf{若所用 Rallis 内积公式、测试函数的局部因子或归一化与 (E2) 不一致，以上数值界并不能直接沿用。}
+
+\section{逐行比较：为什么只留下第一行 [条件性推导]}
+本段针对链上第 $1\le j\le m$ 步和一个权位置 $\rho$。$\nu_i$ 是核多项式的列次数（亦称核行长度），$A_\rho^+$ 为对应正符号的图形。原文从 Lean 采用基础输入 (o)，即这些 $\nu_i$ 确实等于 block 系数估计所用的次数。
+给定 $k\ge2$、整数权 $w$、核的参数 $u_1,\ldots,u_k$ 和图形的参数 $v_1,\ldots,v_{k-1}$，设
+\begin{equation}\tag{III.65}
+\varsigma=\frac{k+(2j-1)(t+1)}2,\qquad W=w-\varsigma,\qquad\delta=(j-1)t,
+\end{equation}
+\begin{equation}\tag{III.66}
+x_i=u_i-\frac{k+1-2i}{2},\qquad
+y_i=v_i-\frac{k-2i}{2}.
+\end{equation}
+假设来自源代码的 (a)--(e) 如下：
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.5em]
+\item $W\ge0$，前 $k$ 行核次数 $\nu_i$ 与 $A_\rho^+$ 的前 $k-1$ 行长度 $R_i$ 为
+\begin{equation}\tag{III.67}
+\nu_i=W+x_i\ (1\le i\le k),\qquad R_i=W+y_i+\delta\ (1\le i<k).
+\end{equation}
+\item 严格交错 $u_i>v_i>u_{i+1}$（$i<k$）。
+\item $\nu_i,R_i$ 为非负整数，$k$ 为偶数，$t$ 为奇数，$w$ 为整数；故相关变量之间的差为整数。
+\item 普通位置满足 $x_1\le\Delta$、$x_k\ge0$；突出位置（distinguished）满足 $x_1=a_t$、$x_k=-b_t$、$y_{k-1}\ge0$、$y_1\le\Delta$。
+\item 前 $k$ 行之外的核次数之和至多 $B\le a\operatorname{rd}E$；普通位置 $w+\Delta\le a\operatorname{rd}E$，突出位置 $w+a_t\le a\operatorname{rd}E$。原文允许使用 $B=m(t+1)\eta$。
+\end{enumerate}
+上述 (a)--(e) 的实际权参数关系\textbf{没有在这14页原稿内证明}。
+
+\subsection{行长交错和 hook 抵消}
+严格交错结合整数差意味着 $x_i\ge y_i\ge x_{i+1}$，所以
+\begin{equation}\tag{III.68}
+R_i\ge\nu_{i+1}\qquad (1\le i<k).
+\end{equation}
+由 $h(d)=d\log d-d\le\log(d!)$ 与 $A_\rho^+$ 每一行长度 $R$ 的 hook 乘积不小于 $R!$，得
+\begin{equation}\tag{III.69}
+\sum_{\text{所有核行}}h(\nu_i)-\log H(A_\rho^+)
+\le h(\nu_1)+B L_a,\qquad L_a=\log(a\operatorname{rd}E).
+\end{equation}
+普通位置的右侧至多 $(w+\Delta+B)L_a$；突出位置由 $\nu_1=W+a_t$ 和 $h'(v)=\log v$，至多
+\[h(a_t)+(w+B)L_a.\]
+这样除\emph{第一行}外，大部分高斯阶乘项被 hook 乘积吸收；只有突出位置会留下与 $a_t$ 对应的大阶乘 $h(a_t)$。
+
+\subsection{周期前的总次数}
+普通位置满足 $0\le x_k\le x_1\le\Delta$；突出位置满足内部 $0\le x_i\le\Delta$（$1<i<k$）及 $x_k=-b_t$、$b_t\le W$。令普通位置 $a^*=0$，突出位置 $a^*=a_t$。于是
+\begin{equation}\tag{III.70}
+\sum_{\text{所有核行}}\nu_i-kw-a^*
+\le k(\varsigma+\Delta)+w+B.
+\end{equation}
+所以周期项 $-\log\Omega_E$ 前的总次数，在可控误差内为 $kw+a_t$（突出位置），或 $kw$（普通位置）。\textbf{这里尚未证明这些 block 的周期就是格余体积公式中的相同周期；两种出现形式的相消，需要第79页清单的第 (iii) 项。}
+
+\chapter{映射链末端配对与最终大小不等式}\src{76--79}
+\section{末端的降秩映射 [条件性推导]}
+设最后一段映射将秩 $\Psi=\psi+1$ 降为 $\psi$，$\psi\ge1$。输入的整数权为 $\lambda_1\ge\cdots\ge\lambda_\Psi$，输出权为 $\sigma_1\ge\cdots\ge\sigma_\psi$，满足交错
+\[\lambda_i\ge\sigma_i\ge\lambda_{i+1},\qquad\lambda_\Psi=\sigma_\psi.\]
+减去公共末项后得到多项式次数 $\lambda'_i,\sigma'_i$。定义
+\begin{equation}\tag{III.71}
+\begin{gathered}
+a_i=\sigma_i-\lambda_{i+1},\quad b_i=\lambda_i-\sigma_i,\qquad
+d_0=\sum_{i=1}^{\psi}a_i,\\
+\ell=\sum_{i=1}^{\Psi}\lambda_i-\sum_{i=1}^{\psi}\sigma_i
+=\lambda_1-d_0.
+\end{gathered}
+\end{equation}
+令 $C$ 为从矩阵变量的最后一行 $(z_1,\ldots,z_\psi)$ 中提取 $z_1^{b_1}\cdots z_\psi^{b_\psi}$ 的系数、再正交投影至目标权空间的算子。$D_i$ 为左上角 $i$ 阶子式，$D'_i$ 是以最后一行取代该子式第 $i$ 行得到的行列式。设
+\begin{equation}\tag{III.72}
+\xi=\prod_{i=1}^{\psi}D_i^{a_i}(D'_i)^{b_i},\qquad
+\kappa=\frac{\Norm\xi_G^2}{\Norm{p_{\lambda'}}_G^2}.
+\end{equation}
+由 $C\xi=p_{\sigma'}$ 可知 $C$ 至少在最高权向量上非零。进一步利用酉群代换的等变性，证明
+\[C^*p_{\sigma'}=\xi/\kappa,\qquad CC^*=I/\kappa\quad\text{（在目标空间上）}.\]
+关键理由是：相应权空间内，满足所需行次数并对先前行加到后续行保持不变的多项式至多相差一个常数；在首要子式不为零的稠密开集上可消元为对角矩阵，再由多项式恒等式延拓。酉群对 $p_{\sigma'}$ 的平移张成目标空间，故从最高权向量的身份扩展到整个目标。
+
+\section{整性因子、hook 估计与层级缩放}
+\textbf{来自 Lean 的输入：}真正的末端映射是 $\vartheta\kappa C$（在相关归一化下），其中 $\vartheta$ 为以若干整数差乘成的\emph{非零整数}；确切取法为：对 $i\le\psi$，让整数 $v$ 遍历
+\[\lambda_{i+1}\le v\le\min(\lambda_i,\lambda_{i+1}+d_0),\quad v\ne\sigma_i,\]
+再对每个 $1\le j\le\psi$ 乘因子 $v-i-(\sigma_j-j)$。由权的交错性，排除 $v=\sigma_i$ 可避开零因子。令
+\[\Gamma=\lambda_1-\lambda_\Psi+\Psi,\qquad
+d_1=\sum_{i=1}^{\psi}\min(\lambda_i-\lambda_{i+1},d_0).\]
+每因子的绝对值不超过 $\Gamma$，因子数为 $\psi d_1$，于是
+\[\abs\vartheta\le\Gamma^{\psi d_1}.\]
+原文强调：在源代码中被证明为\textbf{整系数}的其实是\emph{转置映射} $\vartheta\kappa C^*$（\texttt{BranchMap}），而 $\vartheta\kappa C$ 本身可带分母；因二者范数相同，不影响这里的范数结论。由 $CC^*=I/\kappa$，其平方范数均为 $\vartheta^2\kappa$。
+
+由于 $\xi$ 和 $p_{\lambda'}$ 的\emph{列次数相同，且都具有对先前列的剪切不变性}，其高斯积分的径向因子相消。结合酉矩阵子式的绝对值至多 $1$，原文获得
+\begin{equation}\tag{III.73}
+\kappa\le
+\left(\int_{U(\Psi)}\abs{p_{\lambda'}(U)}^2\dd U\right)^{-1}
+=\frac1{H(\lambda')}\prod_{i=1}^{\Psi}
+\frac{(\lambda'_i+\Psi-i)!}{(\Psi-i)!}
+\le\prod_{i=1}^{\Psi}\binom{\lambda'_i+\Psi-i}{\Psi-i}
+\le\Gamma^{\Psi(\Psi-1)/2}.
+\end{equation}
+\textbf{层级因子仍为假设：}源代码在 level $\mathcal T$ 时额外乘 $\varpi^{-\ell}$，其中 $\abs\varpi^2=\mathcal T$。于是平方范数为 $\mathcal T^{-\ell}\vartheta^2\kappa$。对所有权位置取乘积、取对数后得到
+\begin{equation}\tag{III.74}
+-\sum_\rho\ell_\rho\log\mathcal T
++\sum_\rho\left(2\psi\,d_{1,\rho}+\frac{\Psi(\Psi-1)}2\right)\log\Gamma_\rho.
+\end{equation}
+末端泛函据源代码为对格类的按稳定子阶倒数加权的配对；通过有限和的柯西--施瓦茨不等式，可对单位向量的配对平方模应用同样上界。\textbf{尚未在本节完成的是将实际构造的权全部代回 $\ell,d_1$ 等参数，并在本页重证末端映射的实现形式。}
+
+\section{与 Lean 文件的对应关系}
+原文对最终依赖的 Lean 声明作了具体标注：
+\begin{itemize}
+\item \texttt{gaussianCoeffIntegral} 与 \texttt{blockBound\_of\_fockJet}：各 block 的系数与范数控制。\par\texttt{fock\_subst\_le}、\texttt{blockBound}：奇异值代换界。
+\item \texttt{sup\_le\_mean\_square}、\texttt{sup\_translate\_le}：均方控制逐点 theta 上界。\par\texttt{chain\_coupled\_bound}：复合映射高度。
+\item \texttt{weights\_rows}、\texttt{nu\_eq\_originRow}、\texttt{origin\_interlace} 等：逐行次数身份和交错关系。
+\item \texttt{brStd}、\texttt{brConst}、\texttt{brAt}、\texttt{BranchMap}、\texttt{sum\_pair\_le}：末端映射、层级因子及配对。
+\item \texttt{divClausesR\_of}：把大小估计与剩余算术输入装配为 (6.5) 第一行；第 III.7 节另讨论十一项具体输入的逻辑归约。
+\end{itemize}
+这些名称可以帮助定位形式化代码，但\textbf{仅列出声明名称不足以证明其数学假设符合实际构造}；需进一步核对每个命题的全部前提、归一化和依赖。
+
+\section{尚未写出的六组输入：原稿明确清单}
+本节结尾（英文原稿第78--79页）把从局部上界组装到 (6.5) 第一行所需的剩余事项整理成六组：
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item 参考均方的 I1--I5，连同场的共轭平均、$v_{\mathrm{host}}$ 与 $L_{\mathrm{sc}}$ 的比较、$S$ 中 $\beta,c$ 的上界。
+\item 末端配对和提升特征值：须给出末端映射的积分实现与 level 因子，实际权代入，以及 E1--E7 所列 Rallis 内积、质量、有限因子、形式次数、各嵌入下界等。
+\item 周期的平均：$\ang{\log\Omega_\tau}=\log\Omega_E$；格的余体积含\emph{相同}的周期常数。Chowla--Selberg 公式在此使用，两个 $\log\Omega$ 项在可控误差内相消。
+\item 有限处局部指数界，包括第二部分第6.7节的 $F_0$ 项，须由整除性结论补给。
+\item 层级之间的过渡，以及类数、theta 核常数的上界。
+\item 实际核与多项式确为所研究的抽象范畴的实例：格长条件 $v=\operatorname{rd}E$、(III.51) 的 $S$、$P$ 作为矩阵代换的身份，以及每级映射与相容范数的元组表达。
+\end{enumerate}
+在这些额外输入成立并正确装配的前提下，英文原稿写出
+\begin{equation}\tag{III.75}
+\begin{aligned}
+\mu_{CC}+h-F_0\le{}&
+\sum_{t\in T}\Bigl[m\bigl(a_t\log a_t-a_t-a_t\log\Omega_E\bigr)-a_t\log\mathcal T\Bigr]\\
+&+C\abs T a L_a+C m(B_0+N_c)x^{2\varepsilon}.
+\end{aligned}
+\end{equation}
+其记号为
+\[a=xb,\quad L_a=\log(a\operatorname{rd}E),\quad
+B_0=2nmbx^\varepsilon,\quad
+N_c=\frac{\abs{T_2}\,kbx^{2\varepsilon}}{n^2}.\]
+$a_t$ 允许比 $a$ 大（第二部分允许 $a_t$ 达到 $(x+1)b$）。$h$ 是配对映射高度的上界，$\mu_{CC}$ 是取值格的平均斜率，$F_0$ 是第二部分第6.7节的有限处项。原稿说明：Lean 中 $\mathrm{RecNums.rhs}$ 对末项给出更强的 $x^\varepsilon$ 型系数，文内采用的 $x^{2\varepsilon}$ 是更弱、足以继续使用的形式；$N_c$ 的定义来自 \texttt{DataArith.lean}。
+
+\paragraph{与主不等式 (M) 的四种误差的关系。}
+将 (III.75) 按 $\abs T m b\delta/2$ 归一化（$\delta=\abs{T_2}/n$）后，三个误差来源分别转成 $(M)$ 中的 $x/m$、$m$、$k/n^2$，至多差 $x^{O(\varepsilon)}$ 因子；\textbf{第四项 $xm/k$ 并非来自这条大小不等式}。其来源需要结合其他的维数与整除论证，不能在这里擅自补上。
+
+\chapter*{质量检查清单与后续衔接}\addcontentsline{toc}{chapter}{质量检查清单与后续衔接}
+\begin{note}{本章已核对内容}
+\begin{itemize}
+\item 对照原稿第66--79页，按章节与论证顺序整理了 (III.34)--(III.75) 的主要陈述和推导。
+\item 明确了四组\textbf{条件性}环节：I1--I5、E1--E7、逐行 (o)/(a)--(e)、末端配对的具体实现。
+\item 区分了独立证明的高斯球面估计、矩阵范数和 hook 积分，以及必须引用的周期、Rallis 和格的算术输入。
+\item 保留主不等式 $(M)$ 与 (III.75) 之间的误差追踪；不把 $xm/k$ 归入本节。
+\end{itemize}
+\end{note}
+\begin{caution}{译文阅读警示}
+这份 PDF 是\textbf{数学译注与详细整理}，不等于原文逐字全译，也不是对 Lean 代码的独立形式化审计。尤其不能将 (III.75) 视为本14页内已无条件证明。要核验它，需要继续阅读 III.5--III.9 并检查被引用的 Lean 开发。
+\end{caution}
+下一辑建议依原稿第80页开始的\textbf{III.5 惰性素数处的整除性}推进。该节引入高度二形式对数的逆级数、积分假设 (B)、系数赋值、线性规划与轨道长为二的闭式解；更长轨道还需要源代码中的强对偶输入。\par
+\noindent\textbf{底本：}\textit{The Alpöge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}，164页英文原稿，2026年11月21日，Part III.4, pp.~66--79。
+\end{document}

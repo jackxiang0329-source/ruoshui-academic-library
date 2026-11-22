@@ -1,0 +1,859 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第七辑},pdfauthor={中文数学译注与文献整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第七辑 · III.7}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\emergencystretch=3em
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原稿第 #1 页}}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathfrak o}\newcommand{\pp}{\mathfrak p}
+\newcommand{\wt}{\mathrm{wt}}\newcommand{\gain}{\operatorname{gain}}\newcommand{\lgw}{\operatorname{lg}_w}
+\newcommand{\covol}{\operatorname{covol}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\operatorname{len}}\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\sg}{\operatorname{sg}}\newcommand{\cell}{\operatorname{cell}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\odd}{\mathrm{odd}}
+
+\newcommand{\scl}{L_{\mathrm{sc}}}
+\newcommand{\hp}{\operatorname{ht}}
+\newcommand{\ca}{\mathcal{J}}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\ind}[1]{\bigl[#1\bigr]}
+\newcommand{\Main}{\mathcal T}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{记号、尺度与链的设定}\src{111--114}
+\section{本节任务与变量的局部性}
+本节要把 §III.4 的解析范数界，经周期、局部指数和格的余体积计算，导出 §III.4 末尾的 (III.75)，也即第二部分 (6.5) 的第一行。Lean 中相应路线的一个集中定理叫 \texttt{divClausesR\_of}，其前提由多组不同来源的陈述组成。
+
+原稿特别提醒：III.7 与 III.5、III.6 中的若干符号\textbf{并不沿用同一意义}。这里 $T$ 表示层级（level），$\Main\subseteq\mathcal P$ 表示被选出的权重位置（distinguished places）；$\tau\in\mathcal P$ 是一个权重位置，$t\in\Main$ 是其子集成员。$K$ 是定义映射矩阵的数域；$k_d=\QQ(\sqrt{-d})$ 是虚二次数域，不要混同。$\kappa_v$ 是用于归一化的局部标量，而不是 III.4 另一处所记的比值。$h(u)=u\log u-u$（约定 $h(0)=0$），其与算子高度 $\hp$ 不同。
+
+\section{尺度参数}
+取 $x>1,\ \varepsilon>0$，原文沿用
+\[
+\scl=x^\varepsilon,\qquad b=e^{\scl},\qquad a=xb,\qquad L_a=\log(a\,\mathrm{rd}_E),\qquad B_0=fmbx^\varepsilon,
+\]
+并有 $N_c\ge0$（实际构造中 $N_c=|T_2|kb x^{2\varepsilon}/n^2$）。提升步数集合 $\ca=\{1,\ldots,m\}$，权重位置集合为 $\mathcal P$，其元素数不超过 $f=2n$。选中位置 $t\in\Main$ 附有实数 $a_t\ge0$。数域 $K$ 的无穷位置平均写为 $\mean{u}=s^{-1}\sum_v u(v)$。
+
+给有限维 $K$-向量空间 $V_0,\ldots,V_m$ 配置每个无穷位置的 Hermite 范数，及 $K$-线性映射
+\[
+K_j:V_{j-1}\longrightarrow V_j\qquad (j\in\ca).
+\]
+另外，$U$ 是带范数的空间，$U_0\subset U$，$\bar U=U/U_0$ 取商范数；$\iota:\bar U\overset{\sim}{\to}Y$ 是一个线性同构，$\Pi:V_m\to U^*$ 是链末端配对映射。因而得到 $\Phi:V_0\to Y^*$，并满足原文定义式
+\begin{equation}\tag{III.141}
+\Phi(\varphi)(\iota\bar u)=\Pi\bigl(K_m\cdots K_1\varphi\bigr)(u).
+\end{equation}
+这一路线同时估计映射 $\Phi$ 的高度与一个格的斜率。高度来自映射链的逐步范数，斜率来自整形式格与不同层级间的过渡；\textbf{最终要把二者加在一起，抵消周期的主要贡献}。
+
+\section{记录量 $h_A,h_{B,j},h_{X,j},H$}
+原文引入三类数值记录（公式 (III.142)--(III.145)）：$h_A$ 收集末端配对的层级贡献及误差，$h_{B,j}$ 是第 $j$ 步的逐行阶乘量减去次数乘以周期并加误差，$h_{X,j}$ 则是 hook 乘积给出的特征值收益。它们的精确形式为
+\begin{equation}\tag{III.142}
+\begin{aligned}
+h_A={}&-\sum_{t\in\Main}a_t\log T\\
+&+C_h\bigl(|\Main|b'N_m+f(m\eta+S_c)N_m+fN_m^2\bigr)L_a,
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.143}
+h_{B,j}=\sum_{\tau\in\mathcal P}\Bigl(\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E\Bigr)
++C_h fN_m^2(L_a+m^3L_{\rm sc}),
+\end{equation}
+\begin{equation}\tag{III.144}
+h_{X,j}=\sum_{\tau\in\mathcal P}\log H_{j\tau}-C_hf\varrho^2L,
+\end{equation}
+\begin{equation}\tag{III.145}
+H=h_A+\sum_{j\in\ca}(h_{B,j}-h_{X,j}).
+\end{equation}
+这就是以后出现在高度不等式的主记账量。未扣掉的 hook 乘积在高度中带负号，稍后与逐行因子相消。$h_A,h_{B,j}$ 中的有限数据余项，后面均通过 (G) 吸收。
+
+\begin{note}{原稿第112--114页大量符号的用途}
+$N_m$ 是链末端空间的秩，原始构造中 $N_m=k+m(t_0+1)$；$p_j$ 是每步对应的整数，$w_{j\tau}$ 是权重平移；$\ell_\tau$ 是末端层级指数，$H_{j\tau}$ 为 hook 乘积。$\mu_{CC}$ 是待估的斜率；$F$ 是局部指数项之和。本文不把它们统一改名，以便回查 Lean 与原文。
+\end{note}
+
+\chapter{十一组输入：精确条件与数学意义}\src{114--116}
+\section{(S1) 映射链的逐步范数}
+对每一步 $j$ 和每个无穷位置 $v$，假设
+\begin{equation}\tag{III.146--148}
+\begin{aligned}
+\log\|K_j\|_v^2&\le\Sigma_j(v),\\
+\Sigma_j(v)&=\sum_{\tau\in\mathcal P}\Bigl(\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_\tau(v)\Bigr)\\
+&\quad +|\mathcal P|g_j\log\Theta_1(v)
++|\mathcal P|g_j\log(8+32|\mathcal P|g_jv_h)\\
+&\quad +2\log\beta_j^*(v)
++\sum_{\tau\in\mathcal P}\bigl(1+2g_j\log(2n_{j\tau}+2)\bigr)
++\log\mathrm{cl}_j+\log\mathrm{cl}'_j .
+\end{aligned}
+\end{equation}
+其中 $\Omega_\tau(v)$ 是局部平方周期，$\Theta_1(v)$ 是参照 theta 函数每变量的均方量，$\beta_j^*(v)$ 是核的常数，$\mathrm{cl}_j,\mathrm{cl}'_j$ 表示类数因子。原文在 (III.149)--(III.152) 中给出它们的上界，重要的代表式为
+\begin{equation}\tag{III.149--152}
+\begin{gathered}
+\mean{\log\Theta_1}\le C_{\mathrm{th}}\scl,\qquad
+0\le g_j\le N_m^2,\\
+\log\mathrm{cl}_j,\ \log\mathrm{cl}'_j
+\le C_4 fN_m^2(\scl+\log T+L_g),\\
+L_g\le C_8\scl,\qquad \log T\le C_Tm\scl,\\
+C_{\mathrm{th}}+c_5+2c_6+1+2C_4+2C_eC_8\le C_h,\\
+2(C_2+C_4)(C_T+C_8)\le C_h.
+\end{gathered}
+\end{equation}
+原文对 $v_h\ge0$ 的额外写法只是为保证 $\log(8+32|\mathcal P|g_jv_h)$ 正常有定义；在实际构造中 $v_h=\mathrm{rd}_E/2>0$。这不是 Lean 数值记录单独强制附加的条件。
+
+\section{(S2) 链末端的配对}
+假设 $\|\Pi\|_v^2\le e^{h_\Pi}$，并有
+\begin{equation}\tag{III.153}
+h_\Pi\le -\sum_{\tau\in\mathcal P}\ell_\tau\log T
++\sum_{\tau\in\mathcal P}(2m_\tau+m'_\tau)+e_\Pi,
+\qquad \ell_\tau=\lambda_{1,\tau}-d_{0,\tau}.
+\end{equation}
+选中位置的第一个权重满足 $\lambda_{1,\tau}=a_\tau-(N_m-k)/2$；非选中位置有相应的 $S_c,N_m$ 下界 (III.154)。同时
+\begin{equation}\tag{III.155--156}
+\begin{gathered}
+d_{0,\tau}\le S_c+m\eta+\ind{\tau\in\Main}b_\tau,\quad
+b_\tau\le2b'\ (\tau\in\Main),\\
+d_{1,\tau}\le 3d_{0,\tau}+S_c+\eta,\\
+m_\tau\le(N_m-1)d_{1,\tau}\log(2a),\\
+m'_\tau\le\frac{N_m(N_m-1)}{2}\log(2a),\quad
+ e_\Pi\le C_\Pi fN_m^2L_a.
+\end{gathered}
+\end{equation}
+在实际 Lean 构造中 $e_\Pi=C_\Pi=0$；将其保留为非负变量，使装配步骤的依赖更透明。
+
+\section{(S3) 提升的特征值下界}
+假设 (III.141) 的右边在 $u\in U_0$ 时为零，故映射下降到商空间。存在有限非空指标集 $I$，子空间 $\bar U_p$ 张成 $\bar U$，以及正实数 $\kappa_v,\lambda_{j,p}(v)$，使
+\begin{equation}\tag{III.157}
+\langle\iota x,\iota x'\rangle_{Y,v}=
+\kappa_v\prod_{j\in\ca}\lambda_{j,p}(v)\,
+\langle x,x'\rangle_{\bar U,v}
+\quad(x\in\bar U_p,\;x'\in\bar U).
+\end{equation}
+再给出 $l_{6,j}\le\log\lambda_{j,p}(v)$，以及
+$\sum_j h_{X,j}\le\sum_j l_{6,j}$。这个输入来自 theta 提升的内积公式、质量公式、局部因子与特征值比较，是本节最深的一组输入之一。
+
+\section{(S4) 周期的平均}
+本节所需的是对每个权重位置 $\tau$，
+\begin{equation}\tag{S4}
+\mean{\log\Omega_\tau}=\log\Omega_E.
+\end{equation}
+这是关于\textbf{实际核中出现的周期 $\Omega_\tau(v)$} 的等式。第4小节计算的指数校正周期平均是另一个对象；不能直接把那个结果当作 (S4) 已无条件成立。
+
+\section{(S5)--(S8) 格、斜率、换层与局部误差}
+\textbf{(S5) 低层斜率：}给实数 $l_{3,j},F,E_{\rm loc}$，满足
+\begin{equation}\tag{III.158}
+\mu_0-\mean{\log\kappa}\le\sum_{j\in\ca}l_{3,j}+2F+E_{\rm loc}.
+\end{equation}
+其中 $F$ 是局部指数项的总和。\textbf{(S6) 余体积：}
+\begin{equation}\tag{III.159}
+\sum_j l_{3,j}\le\sum_{j,\tau}p_jw_{j\tau}\log\Omega_E+E_3.
+\end{equation}
+(S6) 是全节中最关键的算术约束之一：它要保证格的余体积有\textbf{同一周期常数} $\Omega_E$，否则后面的周期抵消无法完成。
+
+\textbf{(S7) 不同层级之间的过渡：}存在 $d_e\ge0,\ l_a,H_{\max},Q_0\ge1$ 等，控制目标斜率上界 $\mu_{\max}(R_0)$，并在 $d_e\le1/3$ 时给出原文 (III.160) 的斜率传递式。这里的 $Q_0$ 同时控制 $3d_eQ_0\le1$、$\sum_jl_{3,j}+2F+E_{\rm loc}+H_{\max}+28l_a\le Q_0$，还有 $l_a\le\lambda_0$。这些条件专为逐项吸收换层损失服务。
+
+\textbf{(S8) 局部误差：}存在 $c_e\ge0$，使
+\[
+E_3+E_{\rm loc}\le c_e m x^\varepsilon(B_0+N_c).
+\]
+$N_c$ 只在这一输入中出现，代表局部误差中另外一类规模。原文在第5小节解释：伽罗瓦上同调的界进入 $E_{\rm loc}$ 的某一项，但那里没有独立展开整个上同调估计。
+
+\section{(W1)、(W2)：hook 行估计与总次数}
+设 $w_{j\tau}\ge0$ 是权重平移。两条关键信息为
+\begin{align*}
+\text{(W1)}\quad &\sum_i h(\nu_{j\tau i})-\log H_{j\tau}
+\le\ind{\tau\in\Main}h(a_\tau)+e_{j\tau},\\
+\text{(W2)}\quad &n_{j\tau}=\ind{\tau\in\Main}a_\tau+k w_{j\tau}+d_{j\tau}.
+\end{align*}
+误差上界（原文第116页）为
+\[
+\begin{aligned}
+e_{j\tau}&\le C_0(w_{j\tau}+S_c+N_m^2+m(t_0+1)\eta)L_a,\\
+|d_{j\tau}|&\le C_0w_{j\tau}+k(N_m+S_c)+m(t_0+1)\eta
++\ind{\tau\in\Main}kb'.
+\end{aligned}
+\]
+这些结论使每一步中绝大多数 factorial/hook 项相消：被选中的位置留下 $h(a_t)$；其余位置只留下可控误差。原文说明，从 III.4 的“Row by row”段落之条件 (o)、(a)--(e) 和三项 Lean 数值事实，可推出 (W1)、(W2)，但本定理仍将其\textbf{列为明确假设}。
+
+\section{(G)：量级条件}
+(G) 汇集规模约束：$\mathrm{rd}_E\ge1$，$\log\mathrm{rd}_E\le\scl$，$\log x\le\scl$，$m,f,k\ge1$，$k+m\le N_m$，$0\le w_{j\tau}\le2b$，$|p_j-k|\le m$，$|\log\Omega_E|\le L_a$。其余 (III.161)--(III.163) 的典型形式是
+\begin{equation}\tag{III.161--163}
+\begin{gathered}
+m\lambda_0\le b,\quad N_m^2\le b,\quad m^3N_m^2\scl\le b,\quad
+m\eta N_m\scl\le b,\quad kN_m\le b,\\
+k S_c\le w'',\quad m(t_0+1)\eta\le w'',\quad
+N_mw''\le b,\quad b'N_m\le a,\quad mkb'\le a,\\
+1\le C_0\le c_e,\quad0\le C_h\le C_0,\quad C_hL\le C_0L_a.
+\end{gathered}
+\end{equation}
+本节\textbf{不是重新证明这些参数可同时选取}；证明只展示一旦成立，所有复杂误差如何受控。
+
+\chapter{定理 III.7.1：从输入到大小不等式}\src{116--120}
+\section{定理陈述与误差单位}
+\textbf{定理 III.7.1（条件性装配）。} 设 (S1)--(S8)、(W1)、(W2)、(G) 全部成立。那么：
+\begin{enumerate}[label=(\alph*)]
+\item 若 $\Phi\ne0$，则 $\hp(\Phi)\le H-\mean{\log\kappa}$。
+\item 记 $U_1=|\Main|aL_a$、$U_2=mx^\varepsilon(B_0+N_c)$，则
+\end{enumerate}
+\begin{equation}\tag{III.167}
+\begin{aligned}
+\mu_{CC}-\mean{\log\kappa}+H-2F
+&\le\sum_{t\in\Main}\Bigl(m\bigl(h(a_t)-a_t\log\Omega_E\bigr)-a_t\log T\Bigr)\\
+&\quad+2C_0U_1+(47C_0+7+c_e)U_2.
+\end{aligned}
+\end{equation}
+特别设 $h=H-\mean{\log\kappa}$，$F_0=2F$，取 $C=\max(50C_0+10,60c_e)$，得到
+\begin{equation}\tag{III.168}
+\begin{aligned}
+\mu_{CC}+h-F_0
+&\le\sum_{t\in\Main}\bigl(m a_t\log a_t-m a_t-m a_t\log\Omega_E-a_t\log T\bigr)\\
+&\quad+C|\Main|aL_a+C m B_0x^{2\varepsilon}+C m N_cx^{2\varepsilon}.
+\end{aligned}
+\end{equation}
+这就是 §III.4 的 (III.75)，亦即全文第二部分 (6.5) 的第一个主要大小估计。约定 $a_t=0$ 时 $a_t\log a_t=0$。原文指出，因为 $C_0\ge32$，故 $C\ge1610$；当重复次数 $m$ 不够大时，误差 $C|\Main|aL_a$ 甚至可能超过主项。因而\textbf{形式上有上界}不意味着在每一个有限参数处已有足够强的数值结论。
+
+\section{第一步：经商空间下降的映射范数}
+原稿的下降引理只使用 (S3) 的头两句话。在一个固定无穷位置 $v$ 上，写
+\[
+s_p=\kappa_v\prod_{j\in\ca}\lambda_{j,p}(v),\qquad s_{\min}=\min_{p\in I}s_p.
+\]
+由 (III.157)，可在 $\bar U\otimes_{K,v}\mathbb C$ 上定义 Hermite 算子 $\Xi$：
+\[
+\langle\iota x,\iota x'\rangle_Y=\langle\Xi x,x'\rangle_{\bar U}.
+\]
+当 $x\in\bar U_p$ 时有 $\Xi x=s_px$；因为这些子空间张满 $\bar U$，$\Xi$ 的全部特征值至少为 $s_{\min}$。故
+\[
+\|\iota x\|_Y^2\ge s_{\min}\|x\|_{\bar U}^2.
+\]
+使用商范数的最小化性质及链式算子范数乘法性，得到
+\begin{equation}\tag{III.169}
+\|\Phi\|_v^2\le
+\frac{\|\Pi\|_v^2\prod_{j\in\ca}\|K_j\|_v^2}
+{\kappa_v\min_{p\in I}\prod_{j\in\ca}\lambda_{j,p}(v)}.
+\end{equation}
+\textbf{证明细节。} 对 $y=\iota x$，选 $u\in U$ 满足 $\bar u=x$ 且 $\|u\|_U=\|x\|_{\bar U}$，则
+\begin{equation}\tag{III.170}
+\begin{aligned}
+|\Phi(\varphi)(y)|
+&=|\Pi(K_m\cdots K_1\varphi)(u)|\\
+&\le\|\Pi\|\Bigl(\prod_j\|K_j\|\Bigr)\|\varphi\|\|u\|_U\\
+&\le\|\Pi\|\Bigl(\prod_j\|K_j\|\Bigr)\|\varphi\|\frac{\|y\|_Y}{\sqrt{s_{\min}}}.
+\end{aligned}
+\end{equation}
+取 $Y^*$ 的上确界即可。它把不同来源的三个估计统一为一个高度估计，是较为独立的有限维线性代数部分。
+
+当 $\Phi\ne0$ 时，在每个嵌入处范数均正，可以取对数，再以 (S1)--(S3) 得
+\begin{equation}\tag{III.171}
+\log\|\Phi\|_v^2\le h_\Pi+
+\sum_{j\in\ca}\Sigma_j(v)-\log\kappa_v-
+\sum_{j\in\ca}l_{6,j}.
+\end{equation}
+
+\section{第二步：在无穷位置上取平均}
+\textbf{高度记录引理。} 假设 (S1)、(S2) 的数值部分、(S4)、(G)，则
+\begin{equation}\tag{III.172}
+h_\Pi\le h_A,\qquad \mean{\Sigma_j}\le h_{B,j}\quad(j\in\ca).
+\end{equation}
+证明依次估计 $h_\Pi$ 中的 $d_{0,\tau},d_{1,\tau},m_\tau,m'_\tau$ 和 $\log T$。原文 (III.173)--(III.175) 用 $m\le N_m$、$L_a\le3\scl$ 以及 (S2) 中对 $C_h$ 的要求，将各项的系数同时放进 $C_h$。形式上这不牵涉谱理论，但\textbf{需要 (S2) 每一条数值关系均正确}。
+
+对 $\Sigma_j(v)$ 取均值时，(S4) 提供精确等式
+\[
+\mean{-n_{j\tau}\log\Omega_\tau(v)}=-n_{j\tau}\log\Omega_E.
+\]
+而参照 theta 均方量、核常数、类数、额外行与指数项分别由 (III.176)--(III.180) 控制；它们的总量成为 $h_{B,j}$ 的误差。注意 \emph{period} 在这一处理处首次以 $\log\Omega_E$ 出现。
+
+将 (III.171) 平均并利用 $\sum_jh_{X,j}\le\sum_jl_{6,j}$，就得到
+\begin{equation}\tag{III.181}
+\begin{aligned}
+\hp(\Phi)
+&\le h_\Pi+\sum_j\mean{\Sigma_j}
+-\sum_j l_{6,j}-\mean{\log\kappa}\\
+&\le h_A+\sum_j(h_{B,j}-h_{X,j})-\mean{\log\kappa}\\
+&=H-\mean{\log\kappa}.
+\end{aligned}
+\end{equation}
+这是定理(a)。hook 乘积的作用，是在高度记录中\textbf{被减去}，因此降低高度上界；它们的存在本身属于 (S3) 的算术事实。
+
+\section{第三步：从低层斜率传递到 $\mu_{CC}$}
+令 $\mu'_0=\mu_0-\mean{\log\kappa}$，$\mu_C=\mu_{CC}-\mean{\log\kappa}$。由 (S5)、(S6)、(S8)，
+\begin{equation}\tag{III.182}
+\mu'_0\le\sum_j l_{3,j}+2F+E_{\rm loc},
+\end{equation}
+\begin{equation}\tag{III.183}
+\mu'_0\le \sum_{j,\tau}p_jw_{j\tau}\log\Omega_E+2F+E_b,
+\quad E_b=E_3+E_{\rm loc}\le c_e m x^\varepsilon(B_0+N_c).
+\end{equation}
+这是 $\log\Omega_E$ 在整个论证中的\textbf{第二次}出现——这一次它来自格的余体积，而不是映射范数。
+
+在 (S7) 中，以 $H_*=H_{\max}-\mean{\log\kappa}$ 代入并使用 $3d_eQ_0\le1$，可得
+\begin{equation}\tag{III.184}
+\mu_C\le\mu'_0+3d_e\bigl(\mu'_0+H_{\max}+28l_a\bigr)+28l_a,
+\end{equation}
+即
+\begin{equation}\tag{III.185}
+\mu_C\le\mu'_0+L_{\rm pass},\qquad
+L_{\rm pass}\le 1+C_0m\lambda_0.
+\end{equation}
+这一过程在原文中叫\textbf{passage between levels}：真实映射可能跨越不同的层级，局部斜率估计并不能不付代价地传到最终格，必须把换层损失单独列出。
+
+\section{第四步：周期主项抵消与八项误差}
+从 (III.183)、(III.185) 和 (III.145) 得
+\begin{equation}\tag{III.187--188}
+\begin{aligned}
+\mu_C+H-2F
+&\le L_{\rm pass}+E_b+h_A+E_K+E_X\\
+&\quad+\sum_{j,\tau}\Bigl(
+ p_jw_{j\tau}\log\Omega_E+
+ \sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E-\log H_{j\tau}\Bigr).
+\end{aligned}
+\end{equation}
+将 (W1)、(W2) 代入括号，得到原文的核心逐项比较
+\begin{equation}\tag{III.189}
+\begin{aligned}
+& p_jw_{j\tau}\log\Omega_E+
+\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E-\log H_{j\tau}\\
+&\quad\le\ind{\tau\in\Main}
+\bigl(h(a_\tau)-a_\tau\log\Omega_E\bigr)
++e_{j\tau}+(p_j-k)w_{j\tau}\log\Omega_E
+-d_{j\tau}\log\Omega_E.
+\end{aligned}
+\end{equation}
+\textbf{真正的抵消就在这里：}
+\[
+\underbrace{+p_jw_{j\tau}\log\Omega_E}_{\text{格余体积}}
++\underbrace{(-k w_{j\tau}\log\Omega_E)}_{\text{高度中 (W2) 的次数}}
+=(p_j-k)w_{j\tau}\log\Omega_E.
+\]
+在 $p_j$ 恰等于 $k$ 时，它们完全抵消；实际情形只有 $|p_j-k|\le m$，剩余即第七项误差 $E_7$。
+
+\begin{note}{八项误差的来源}
+原文把剩余写为 $E_1+\cdots+E_8$（(III.190)--(III.193)）：
+\begin{enumerate}[label=\arabic*.]
+\item $E_1=L_{\rm pass}$：换层代价；$E_2=E_b$：余体积与局部误差。
+\item $E_3=E_K$、$E_4=E_X$：核常数、参照均方与特征值上的误差。
+\item $E_5$：末端配对参数中未被主项吸收的量；$E_6=\sum_{j,\tau}e_{j\tau}$：逐行 hook 余量。
+\item $E_7=\sum_{j,\tau}|p_j-k|w_{j\tau}|\log\Omega_E|$：周期消去的不精确部分。
+\item $E_8=\sum_{j,\tau}|d_{j\tau}|\,|\log\Omega_E|$：次数公式的偏差。
+\end{enumerate}
+\end{note}
+取 $V=fmb\scl$，由 (G) 推出
+\begin{equation}\tag{III.194}
+U_2\ge m x^\varepsilon B_0=m\scl V\ge mV\ge V.
+\end{equation}
+进一步逐项估计（对应 (III.195)--(III.201)）：
+\begin{align*}
+E_1&\le (1+C_0)V, &E_2&\le c_eU_2,\\
+E_3&\le 4C_0V, &E_4&\le3C_0V,\\
+E_5&\le C_0U_1+9C_0V, &E_6&\le15C_0V,\\
+E_7&\le6mV, &E_8&\le C_0U_1+15C_0V.
+\end{align*}
+故八项之和不超过 $2C_0U_1+(47C_0+7+c_e)U_2$，得到 (III.186)，即定理 (III.167)。将 $h(a_t)=a_t\log a_t-a_t$ 和 $U_2\le mx^{2\varepsilon}(B_0+N_c)$ 代回，即得 (III.168)。
+
+\begin{caution}{为何 $E_7$ 非同寻常}
+原文明确说：上述估计中只有 $E_7\le6mV$ \textbf{额外携带因子 $m$}，因此需要 $U_2\ge mV$，而不是仅用 $U_2\ge V$。它就是有限重复次数造成的周期抵消损失。这项错误最容易在压缩写作时被漏掉。
+\end{caution}
+
+\section{主项来源的对照}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{38mm}X@{}}\toprule
+(III.168) 中的项&来自哪里\\\midrule
+$m h(a_t)$&(W1)：$m$ 次 theta 提升的逐行 hook 抵消，仅首行留存\\
+$-m a_t\log\Omega_E$&(S4)、(W2)：总次数中被选位置的 $a_t$ 与周期均值\\
+$-a_t\log T$&(S2)：链末端配对的层级指数 $\ell_\tau$\\
+$(p_j-k)w_{j\tau}\log\Omega_E$&格余体积与高度中的周期未完全相消，列为 $E_7$\\
+$C|\Main|aL_a$&主要由末端配对 $E_5$ 与度数偏差 $E_8$ 产生\\
+$Cm(B_0+N_c)x^{2\varepsilon}$&换层、核范数、特征值、局部格误差和其余损失之和\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\chapter{积分线的周期平均：指数校正的作用}\src{120--123}
+\section{相对不同理想与 $\mathfrak b$ 的选择}
+取系数域 $E$ 及其虚二次子域 $k_d=\QQ(\sqrt{-d})$，并令 $D=\mathfrak D_{E/k_d}$ 为相对不同理想（different），$f=[E:k_d]$。原文证明或引用的事实是：$D$ 的素因子只位于有理素数 $2$ 或 $q$ 之上，而且在 $E/k_d$ 的构造中可以选取整理想 $\mathfrak b$ 使
+\[
+D=\mathfrak b\,\overline{\mathfrak b}.
+\]
+为什么这种分解并非平凡？若不同理想中某个素理想 $\mathfrak Q$ 在复共轭下不变，则 $\mathfrak b\bar{\mathfrak b}$ 中 $\mathfrak Q$ 的指数必是偶数；因此\textbf{一般 CM 扩张未必能选取这样的 $\mathfrak b$}。原文还给出 $E=\QQ(\sqrt{-7},\sqrt{-3})$ 的反例说明限制的必要性。
+
+取 $\mathfrak a_0=\mathfrak b^{-1}$。设 $M\subset\mathbb C$ 是包含所有 $\tau(E)$ 和所需椭圆曲线定义域的数域。它的整数环是 $\mathcal O_M$。由 $\mathfrak a_0$ 中元素在各个 $\tau$ 下的嵌入向量，生成 $\mathcal O_M$-模 $\mathcal M$。设 $\mathbf e_\tau$ 为第 $\tau$ 个坐标单位向量，定义该位置的\textbf{积分线}
+\begin{equation}\tag{III.202}
+\mathfrak l_\tau=\{z\in M:z\mathbf e_\tau\in\mathcal M\}.
+\end{equation}
+这里 $\mathfrak l_\tau$ 可以是非主理想。\textbf{正因为不一定能找到全局生成元，周期平均必须带上指数校正}。
+
+\section{经指数校正的周期定义}
+对于任意非零 $z\in\mathfrak l_\tau$，定义
+\begin{equation}\tag{III.203}
+\log\Omega_\tau^{\rm int}=
+\frac1{[M:\QQ]}\left(
+\sum_{\rho:M\hookrightarrow\mathbb C}
+\log\frac{A_\rho}{\pi|\rho(z)|^2}
++2\log[\mathfrak l_\tau:\mathcal O_Mz]
+\right).
+\end{equation}
+其中 $A_\rho$ 是相应共轭椭圆曲线复格的面积，$[\mathfrak l_\tau:\mathcal O_Mz]$ 是有限指标。若 $\mathfrak l_\tau=\mathcal O_M z_\tau$ 确为主理想，则指数为1，回到直接平均 $\log(A_\rho/(\pi|\rho(z_\tau)|^2))$ 的形式。
+
+\textbf{命题（周期平均）。} 定义 (III.203) 与 $z,\tau,M$ 无关，且
+\begin{equation}\tag{III.204}
+\log\Omega_\tau^{\rm int}
+=\frac1{[M:\QQ]}\sum_\rho\log\frac{A_\rho}{\pi}
+-\log\frac{\mathrm{rd}_E}{\sqrt d}.
+\end{equation}
+在 §III.4 的 (I2)、(I3)（类平均周期公式）成立时，进一步等于
+\[
+\gamma+\log\frac{2\pi}{\mathrm{rd}_E}-c_d
+=\log\Omega_E.
+\]
+这里 $\gamma$ 是 Euler 常数，$c_d$ 是 §III.4 的特定算术常数。\textbf{命题描述的是积分线校正周期，不是 (S1) 中全部真实核的局部周期。}
+
+\section{四条理想论证：A--D}
+\textbf{引理 A（不同理想的塔式）。} 原文引用不同理想的塔式与不同理想范数公式，得到
+\[
+|\operatorname{disc}E|=d^fN(D),\qquad
+\frac1{[E:\QQ]}\log N(D)=\log\mathrm{rd}_E-\log\sqrt d.
+\]
+它依赖标准代数数论参考书中的公式，\textbf{此处没有重新证明一般塔式定理}。
+
+\textbf{引理 B（积分线的明确描述）。} 对 $E$ 的非零分式理想 $\mathfrak c$，类似定义嵌入向量生成的模 $\mathcal M_{\mathfrak c}$；那么
+\[
+\{z:z\mathbf e_\tau\in\mathcal M_{\mathfrak c}\}
+=\tau(\mathfrak c D)\,\mathcal O_M.
+\]
+特取 $\mathfrak c=\mathfrak a_0=\mathfrak b^{-1}$，得
+\[
+\mathfrak l_\tau=\tau(\mathfrak b^{-1}D)\mathcal O_M
+=\tau(\bar{\mathfrak b})\mathcal O_M.
+\]
+\textbf{证明概要。} 令 $\mathfrak c^*=\mathfrak c^{-1}D^{-1}$ 为相对于迹配对的对偶理想；在局部离散赋值环上分别取 $\mathfrak c$ 与 $\mathfrak c^*$ 的迹对偶基。嵌入向量生成的两个模在标量积下互为对偶，从而单坐标向量属于前者，当且仅当与后一模所有向量配对均为整数；这恰等价于 $z\in\tau(\mathfrak c D)\mathcal O_M$。
+
+\textbf{引理 C（积分线的指数）。} 对 $z\in\mathfrak l_\tau$ 非零，
+\[
+[\mathfrak l_\tau:\mathcal O_Mz]
+=|N_{M/\QQ}(z)|\,N(\bar{\mathfrak b})^{-[M:\QQ]/[E:\QQ]}.
+\]
+这是理想范数乘法性与扩张理想范数公式的直接应用。
+
+\textbf{引理 D（乘积公式）。} 对 $z\in M^\times$，
+\[
+\sum_{\rho:M\hookrightarrow\mathbb C}\log|\rho(z)|^2
+=2\log|N_{M/\QQ}(z)|.
+\]
+
+\section{校正项为何恰好消去生成元}
+由引理 C、D，
+\begin{equation}\tag{III.205}
+2\log[\mathfrak l_\tau:\mathcal O_Mz]
+-\sum_\rho\log|\rho(z)|^2
+=-\frac{2[M:\QQ]}{[E:\QQ]}\log N(\bar{\mathfrak b}).
+\end{equation}
+右边与 $z$ 无关，因此改变生成元或用另一个非零元素选择这条积分线，都不改变周期平均。又 $N(\mathfrak b)=N(\bar{\mathfrak b})$、$D=\mathfrak b\bar{\mathfrak b}$，结合引理 A，
+\begin{equation}\tag{III.206}
+\log\Omega_\tau^{\rm int}
+=\frac1{[M:\QQ]}\sum_\rho\log\frac{A_\rho}{\pi}
+-\frac1{[E:\QQ]}\log N(D)
+=\frac1{[M:\QQ]}\sum_\rho\log\frac{A_\rho}{\pi}-\log\frac{\mathrm{rd}_E}{\sqrt d}.
+\end{equation}
+改变 $M$ 时，$A_\rho$ 仅依赖其在椭圆曲线定义域上的限制；均值重复相同次数，故结果独立于 $M$。一般非零分式理想 $\mathfrak a_0$ 则给出
+\begin{equation}\tag{III.207}
+\log\Omega_\tau^{\rm int}
+=\frac1{[M:\QQ]}\sum_\rho\log\frac{A_\rho}{\pi}
+-\frac{2}{[E:\QQ]}\log N(\mathfrak a_0D).
+\end{equation}
+因此选取 $\mathfrak a_0=\mathfrak b^{-1}$ 是决定性的：它将不同理想贡献的系数从平方调整成所需的一次幂。若选 $\mathfrak a_0=\mathcal O_E$，所得归一化会出现不同的因子，不能直接用于后面的周期抵消。
+
+\section{为什么周期平均命题还不足以证明 (S4)？}
+(S4) 要的是 $\mean{\log\Omega_\tau(v)}=\log\Omega_E$，其中 $v$ 遍历\textbf{实际映射矩阵的系数域 $K$ 的无穷位置}。要从 (III.204) 获得它，还必须证明以下三件事：
+\begin{description}[style=nextline,leftmargin=2em]
+\item[(P1) 真实周期的识别] §III.4 作用于真正 theta 核的每个 $\tau,\rho$ 处，局部平方周期确实等于 $A_\rho/(\pi|\rho(z_\tau)|^2)$；并且要解决必要时在更大域中才能生成积分线的问题。\textbf{从 Lean 引用。}
+\item[(P2) 相对不同的支撑] $D$ 的所有素因子位于 $2$ 或 $q$ 上，因而可以选择适当的 $\mathfrak b$。\textbf{原稿本节证明这一构造事实。}
+\item[(P3) 两种均值之间的权重传递] $M$ 的嵌入平均可以换成 $K$ 的无穷位置平均，权重对所有 $\rho$ 具有一致的总和。\textbf{从 Lean 引用。}
+\end{description}
+原文提及若干类数不为1时积分线非主的数值例子，但这些例子使用了 Sage 10.9 在 
+\texttt{proof=False} 模式下计算的类群，因而该特定计算只在 GRH 条件下得到程序认可，\textbf{原稿没有用这些有限数值例子作为定理证明的依据}。
+
+\begin{caution}{本节最容易误读的结论}
+(III.204) 证明了\textbf{经指数校正的积分线周期平均}，(S4) 断言\textbf{实际核的周期平均}。中间需要 (P1) 和 (P3) 的同一性及转换工作。若省略这一步，整个高度--斜率相消的证明会暗中使用尚未建立的等式。
+\end{caution}
+
+\chapter{剩余算术输入的来源与尚未重证的步骤}\src{123--127}
+\section{(S1)、(S2)：解析估计与实际权重的对接}
+原稿第5小节的目的不是在这里重新证明 (S1)--(S8)，而是解释\textbf{每一输入要求 Lean 证明什么}。
+
+(S1) 的解析核心已在 §III.4 的“Several blocks”“Sums over classes”“Reference mean square”中以条件性形式展开。这里仍要确保实际构造中的映射 $K_j$ 确实是那些抽象块估计的实例，并严格匹配 $\beta_j^*$、类数、模数和常数。尤其当类数估计来自正定 Hermite 格的质量公式时，不能省略\textbf{非极大层级}与\textbf{不同嵌入}的比较。$\Theta_1$ 是\emph{每变量}的参考平方均值，而不是 §III.4 中含全部变量次数的 $\Theta_0$；混淆两者会错误扩大或缩小一整个指数系数。
+
+(S2) 是末端配对的局部表示。所需的 $m_\tau,m'_\tau$ 在 Lean 中是由 $N_m,d_{1,\tau},\log(2a)$ 写出的\textbf{上界}，不一定是某个原始代数数的对数。证明仍需将各权重位置的 $\lambda_{1,\tau},d_{0,\tau},d_{1,\tau},\ell_\tau$ 与实际末端两空间的权重一一对应。此部分在原稿指出的 Lean 路径中已经给出陈述，但未在 III.7 内复证。
+
+\section{(S3)：内积公式、质量公式和局部因子}
+(S3) 的源头是 theta 提升的内积。原稿引出一个由局部因子、层级基域体积、有限测试函数和 hook 乘积组成的标量 $\lambda$（公式 (III.208)），然后在相应假设下推出
+\begin{equation}\tag{III.209}
+\log\lambda\ge
+\sum_{\tau}\bigl(\log H(A^+_\tau)+\log H(A^-_\tau)\bigr)
+-8f\varrho^2L,
+\quad L=\log\bigl(b\,\mathrm{rd}_E g_0g_1\varrho\bigr).
+\end{equation}
+原文特别比较了不同版本的质量下界：需要控制 $E$ 中单位根个数 $w_E$。因为 $E$ 包含 $\QQ(\zeta_{w_E})$，有 $\varphi(w_E)\le2f$；由对任意正整数 $u$ 成立的 $u\le2\varphi(u)^2$，得到
+\[
+w_E\le8f^2.
+\]
+因此以 $w_E$ 为参数的质量界可以推出 §III.4 中使用的较粗但统一的 $8f^2$ 版本。
+
+所用内积公式在原稿中写作
+\begin{equation}\tag{III.210}
+\bigl\langle\theta(\varphi_1,f_1),\theta(\varphi_2,f_2)\bigr\rangle
+=\operatorname{vol}(F)\int_{G(\mathbb A)}
+\langle\omega(g)\varphi_1,\varphi_2\rangle
+\langle g\cdot f_1,f_2\rangle\,dg.
+\end{equation}
+它是收敛范围内\textbf{矩阵系数积分形式}的 Rallis 内积公式；不是简单地宣称某个 $L$ 函数特殊值等于范数。真正的输入除 (III.210) 外，还有\textbf{无分歧局部积分计算、质量公式、实无穷处形式次数、嵌入间传递和 Hecke 分量分解}。
+
+原稿提到 Rallis、J.-S. Li、Gan--Qiu--Takeda、Yamana 等文献，但特别说明这组经典文献提示\textbf{是作者凭记忆列出的、没有逐篇核对}。因此本译注将其定位为\emph{待追查文献线索}，不能视为此处引用完整、已逐条核实的文献证明。
+
+\section{(S5)：低层斜率与有限地方的指数}
+原文设 $y$ 为 $K$ 的有限地方，定义 $\wt(y)=\log N(y)/[K:\QQ]$、分歧指数 $\mathrm{ram}(y)$ 及其下有理素数 $\mathrm{rc}(y)$。选有限地方集 $S_{\rm fin}$，其中 $S_{\rm tw}$ 是发生 twist 的集合。用局部 Gram 行列式与多个格的指标定义 $\mathrm{gd}(y),\mathrm{ix}(y,j),\mathrm{err}(y,j),\mathrm{jx}(y,j),\mathrm{et}(y,j)$。原文中的局部总增益和总误差分别为
+\begin{equation}\tag{III.211}
+F=\sum_j\sum_{y\in S_{\rm tw}}
+\wt(y)\,\mathrm{ram}(y)\,\mathrm{ix}(y,j),
+\end{equation}
+\begin{equation}\tag{III.212--213}
+\begin{aligned}
+E_{\rm loc}&=
+\sum_{y\in S_{\rm fin}}\wt(y)\,\mathrm{gd}(y)\\
+&\quad+\sum_j\sum_{y\in S_{\rm tw}}\wt(y)
+\left(\mathrm{ram}(y)\mathrm{err}(y,j)+\mathrm{jx}(y,j)
++\frac{\mathrm{et}(y,j)}{\dim Y}\right)\\
+&\quad+\sum_{y\in S_{\rm fin}}
+\frac{2\wt(y)\mathrm{ram}(y)}{\mathrm{rc}(y)^2}.
+\end{aligned}
+\end{equation}
+这组公式对应格的局部胶合与 Gram 行列式的全局控制。第一行以 Gram 行列式量化基本误差；中间一行是 twist 位置的多项局部修正；最后一项是有限素数的统一尾项。原稿强调：Lean 中各项由四个独立的自由上界数控制，其记号与此处 $E_3$\textbf{不同}，不能混用。
+
+此斜率断言的内容，是有限地方上两个局部格与公共大格之间的相对指标受控。它与 (S6) 的周期余体积结论\textbf{不同}：这里本身没有周期常数，$\Omega_E$ 在下一步 (S6) 才进入。
+
+\section{(S6)：格余体积与周期的同一归一化}
+在实际构造中，Lean 选择
+\[
+p_j=k+2j-1-m,
+\quad l_{3,j}=\sum_\tau p_jw_{j\tau}\log\Omega_E+C_3B_0\log\log x.
+\]
+于是求和立即给出 (S6)，并取 $E_3=mC_3B_0\log\log x$。\textbf{真正有内容的不是这个加法，而是 (S5) 前提中 $l_{3,j}$ 确实为提升格归一化余体积的上界}。
+
+这些格是附有代数微分归一化的自守形式整格，其实度量来自 Petersson 范数；需要在相同积分线 $\mathfrak l_\tau$ 上证明余体积估计，才能确保此处的 $\Omega_E$ 与 (S4) 的 $\Omega_E$ 完全同一。原稿指出，证明需要正定酉群整形式的质量公式、维数公式、Harish--Chandra 模、离散级数及算术几何余体积计算。Lean 路线中出现了名为
+\texttt{CovolumeBoundThirdPlaceSeries}、\texttt{CovolumeBoundOfX} 的陈述，涉及特征零的奇点消解与主理想化、Poincaré--Lelong、算术 Hilbert--Samuel、Moriwaki 型 bigness 以及 toroidal 紧化等输入。
+
+\begin{caution}{审读优先级最高的缺口}
+本译注虽然证明了\textbf{在 (S6) 成立时}周期能在 (III.189) 消去，但没有证明 (S6) 的实际余体积断言。原稿第128页把它列为\textbf{尚需补写的最大部分}。这不应在合订本摘要中被简化成“周期项已经完全解决”。
+\end{caution}
+
+\section{(S7)、(S8) 和 (G)：等级改变与误差压制}
+(S7) 涉及不同层级的格及二者之间的 trace 映射；原稿说其中 $l_a$ 是一个有限群的阶的对数，且 $d_e=8fr/\min(g_0,g_1)$（$r=k+m-1$）。条件 $3d_eQ_0\le1$ 相当于两个层级素数 $g_0,g_1$ \textbf{远大于}相应误差规模。这解释了为何换层损失 $L_{\rm pass}$ 可压到 $1+C_0m\lambda_0$。但最大斜率估计本身与换层比较没有在本节证明。
+
+(S8) 中的 $N_c$ 是局部错误项的额外规模，尤其需要从 Galois 上同调获得对某些分母的控制。这一路线在原稿 III.9 中有进一步描述，III.7 仅引用其对应的假设。参数表 (G) 则需证明从构造所选择的 $x,\varepsilon,m,k,n,g_0,g_1$ 等满足所有量级约束；原稿将此归结到大 $x$ 时 Lean 中的尺寸陈述，而本节没有重新检验各阈值。
+
+\chapter{Lean 依赖与核验结论}\src{127--128}
+\section{输入与原稿给出的 Lean 名称}
+下表只反映\textbf{原稿给出的代码标识符}，不代表本译注已独立运行 Lean 或逐行检查相应声明。原稿把 \emph{dependency: yes} 定义为依赖计算列出了该名字；\emph{reached} 则是通过其他名字的定义或证明使用到它。
+\begin{center}\footnotesize
+\begin{longtable}{@{}p{20mm}p{62mm}p{48mm}@{}}\toprule
+项目&原文列出的 Lean 名称（节选）&需要核查的数学内容\\\midrule\endfirsthead
+\toprule 项目&Lean 名称（节选）&数学内容\\\midrule\endhead
+装配总定理&\texttt{divClausesR\_of}&输入到主大小界的记账\\
+(S1)&\texttt{DivInputs0R}, \texttt{HtNums}, \texttt{chain\_coupled\_bound}&块范数、类数、参考均方\\
+(S2)&\texttt{DivInputs0R.nP}, \texttt{HtNums.t1--t11}&末端配对与权重\\
+(S3)&\texttt{scalar\_bound\_lowC}, \texttt{IndefColsR}, \texttt{eig6}&内积公式、质量及 Hecke 分量\\
+(S4)&\texttt{meanPeriod}, \texttt{mean\_log\_period}, \texttt{chowla\_selberg\_eta}&积分线周期与嵌入平均\\
+(S5)&\texttt{IndefSide.boundsMu}, \texttt{slope\_bounds}&低层斜率与局部指数\\
+(S6)&\texttt{DivInputs0R.L3main}&余体积上界及同一周期\\
+(S7)&\texttt{IndefExtraR.level}, \texttt{passage}, \texttt{fun0}&换层斜率传递\\
+(S8)&\texttt{DivInputs0R.errB}&局部误差界\\
+W1/W2/G&\texttt{RecNums}, \texttt{NumFacts}, \texttt{stepE\_num}&逐行数值、大小参数\\
+证明第1步&\texttt{height\_chain\_atR}, \texttt{height\_constant\_bound}&商范数下降引理\\
+证明第2步&\texttt{height\_bound\_at\_set}&高度平均和周期平均\\
+证明第4步&\texttt{divisor\_inequality\_explicit}, \texttt{error\_absorption}&八项误差吸收\\
+主变量识别&\texttt{hTie\_of}, \texttt{wordFacts\_of\_clauses}&$h,F_0,\mu_{CC}$ 与最终记录的对应\\\bottomrule
+\end{longtable}
+\end{center}
+原文还列出若干相关的定理，包括下列两项：\par\smallskip\noindent\texttt{innerProductFormula\_of\_hypotheses}\par\noindent\texttt{lamLow\_of\_classicalTheorems}\par\smallskip 其中部分重要的“已封闭定理”尚未接受依赖计算，另有一些定理仅阅读了头部或声明。\textbf{依赖关系显示某个定理被引用，不代表其数学假设已经被独立审稿证实。}
+
+\section{从 III.7 可确定、不可确定的结论}
+\textbf{可确定的条件性结论：}依 (S1)--(S8)、(W1)、(W2)、(G)，定理 III.7.1 成立；下降引理与八项误差吸收均由文中所写不等式逐步推出；同样在所列代数与周期输入下，积分线校正平均等于 $\log\Omega_E$。
+
+\textbf{本节没有证明的事实：}实际 theta 提升满足全部范数和特征值假设；其局部周期与积分线周期一致；低层自守形式整格有 (S6) 所要求的余体积；trace 换层满足 (S7)；各局部指数和误差满足 (S5)、(S8)。这些由来源代码中的其他陈述承载。
+
+\textbf{因此不能推出的说法：}“单靠这18页已经独立完成主不等式 (M) 的大小一侧”，或“周期平均命题已经无条件解决了所有周期归一化”。本节并没有做这些声称。
+
+\section{原稿明确留待继续写出的六项工作}
+\begin{enumerate}[label=(\roman*),leftmargin=3em]
+\item \textbf{格余体积：}以 $\Omega_E$ 为周期的自守形式整格余体积界，及与第4小节的积分线对应。
+\item \textbf{低层斜率：}证明 (S5) 及其全部有限地方局部指标条件，并精确识别 $F$。
+\item \textbf{换层：}建立 (S7) 的目标格斜率过渡。
+\item \textbf{提升内积：}验证 (S3) 用到的内积公式、质量、形式次数、无分歧局部因子。
+\item \textbf{周期识别：}证明 (P1)、(P3) 并将 III.4 对实际核的抽象陈述全部对接。
+\item \textbf{参数和常数：}验证 (G)、(S8) 与 (S1) 中所有类数、常数及 $x\ge x_0$ 的有效条件。
+\end{enumerate}
+这些是对后续严格质检的直接索引，并不代表已经找出 Lean 的逻辑错误；只是把\textbf{人类可读稿仍未补全的证明责任}逐项列明。
+
+\section{公式导航与合订本衔接}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{40mm}p{53mm}X@{}}\toprule
+原文公式&本章内容&主要页码\\\midrule
+(III.141)--(III.145)&映射链及高度记录&113--114\\
+(III.146)--(III.166)&11组输入及逐行数值推论&114--116\\
+(III.167)--(III.181)&主定理、高度及商空间下降&117--118\\
+(III.182)--(III.201)&斜率传递、周期抵消及八项误差&119--120\\
+(III.202)--(III.207)&积分线与指数校正周期平均&121--123\\
+(III.208)--(III.213)&提升标量与局部斜率项&124--126\\\bottomrule
+\end{tabularx}
+\end{center}
+\begin{note}{与前六辑的衔接}
+III.4 处理解析大小，III.5 处理局部赋值，III.6 处理格和素数和；III.7 装配大小界。下一章 III.8 将处理多个映射的像的一般位置。\textbf{本节并未独立证明主不等式 (M)。}
+\end{note}
+
+\clearpage
+\appendix
+\chapter{公式补录与校勘依据}
+\section*{编辑说明}
+此附录针对上一轮校核表中未按单独编号排版的42项公式，逐页对照英文原稿第114--126页，恢复原始编号及所在推导。\textbf{原来的章节译注不删除}，因此同一公式有时在正文中已以“编号范围”合并出现；附录提供便于逐项校核的单独编号版本。原稿下标、正负号、分母、条件作用域均按原文保留；公式之间的中文解释为译注，不属于原文的新定理。\par
+本附录中的 $\mathcal P$ 表示权重位置的集合，$\Main$ 表示原稿的突出位置集 $T$，$\ca$ 表示步数集 $\mathcal J$，$L_{\rm sc}=x^\varepsilon$，$L_a=\log(a\,\mathrm{rd}_E)$。指示函数 $\mathbf 1_{\tau\in\Main}$ 对应原稿 $[\tau\in T]$。在第4组公式中 $\mathcal E_i$ 表示八项误差，与第七辑正文中的 $E_i$ 同义。
+
+\section{输入条件 S1：链范数的分项形式（原稿第114--115页）}
+原文将 $\Sigma_j(v)$ 的三行定义分别编号；其三行须\textbf{合在一起}理解为同一个量：
+\begin{align}
+\Sigma_j(v)={}&\sum_{\tau\in\mathcal P}\biggl(\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_\tau(v)\biggr)
+ +|\mathcal P|g_j\log\Theta_1(v) \tag{III.146}\\
+&+|\mathcal P|g_j\log\!\bigl(8+32|\mathcal P|g_jv_h\bigr)
+ +2\log\beta_j^*(v) \tag{III.147}\\
+&+\sum_{\tau\in\mathcal P}\!\bigl(1+2g_j\log(2n_{j\tau}+2)\bigr)
+ +\log\mathrm{cl}_j+\log\mathrm{cl}'_j . \tag{III.148}
+\end{align}
+请注意 (III.147) 的对数作用于\textbf{整个} $8+32|\mathcal P|g_jv_h$，不能误读为 $\log 8+32|\mathcal P|g_jv_h$。后续使用的常数条件如下：
+\begin{equation}\tag{III.149}
+\begin{aligned}
+\log\beta_j^*(v)&\le C_2fm^2N_m^2(L_g+\log T)+C_efN_m^2L_g,\\
+\langle\log\Theta_1\rangle&\le C_{\rm th}L_{\rm sc}.
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.150}
+\begin{aligned}
+\log\mathrm{cl}_j,\ \log\mathrm{cl}'_j&\le C_4fN_m^2(L_{\rm sc}+\log T+L_g),\\
+0&\le g_j\le N_m^2.
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.151}
+\begin{aligned}
+\log\bigl(8+32|\mathcal P|g_jv_h\bigr)&\le c_5L_a,\\
+\log(2n_{j\tau}+2)&\le c_6L_a.
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.152}
+L_g\le C_8L_{\rm sc},\qquad \log T\le C_TmL_{\rm sc}.
+\end{equation}
+
+\section{输入条件 S2 与 S7、G：分项边界（原稿第115--116页）}
+(S2) 的末端配对项需要区分突出与非突出位置：
+\begin{equation}\tag{III.154}
+\begin{aligned}
+\lambda_{1,\tau}&=a_\tau-\frac{N_m-k}{2}\quad(\tau\in\Main),\\
+\lambda_{1,\tau}&\ge S_c-\frac{N_m-1}{2}\quad(\tau\notin\Main).
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.155}
+\begin{gathered}
+d_{0,\tau}\le S_c+m\eta+\mathbf1_{\tau\in\Main}b_\tau,\qquad
+b_\tau\le 2b'\quad(\tau\in\Main),\\
+d_{1,\tau}\le3d_{0,\tau}+S_c+\eta .
+\end{gathered}
+\end{equation}
+\begin{equation}\tag{III.156}
+\begin{gathered}
+m_\tau\le(N_m-1)d_{1,\tau}\log(2a),\qquad
+m'_\tau\le \frac{N_m(N_m-1)}{2}\log(2a),\\
+e_\Pi\le C_\Pi fN_m^2 L_a .
+\end{gathered}
+\end{equation}
+(S7) 的层级传递不等式只有在其段落所列的 $d_e\le1/3$ 等前提下使用：
+\begin{equation}\tag{III.160}
+\mu_{CC}\le\mu_0+3d_e(\mu_0+H_*+28l_a)+28l_a.
+\end{equation}
+(G) 的三个连续编号分别给出三组参数量级：
+\begin{equation}\tag{III.161}
+\begin{gathered}
+m\lambda_0\le b,\quad N_m^2\le b,\quad m^3N_m^2L_{\rm sc}\le b,\\
+m\eta N_mL_{\rm sc}\le b,\quad kN_m\le b.
+\end{gathered}
+\end{equation}
+\begin{equation}\tag{III.162}
+\begin{gathered}
+kS_c\le w'',\quad m(t_0+1)\eta\le w'',\quad N_mw''\le b,\\
+b'N_m\le a,\quad mkb'\le a.
+\end{gathered}
+\end{equation}
+\begin{equation}\tag{III.163}
+1\le C_0\le c_e,\quad 0\le C_h\le C_0,\quad C_hL\le C_0L_a.
+\end{equation}
+
+\section{逐行权重与 hook 计数（原稿第116页）}
+此处原文 $\varsigma$ 与 $\Delta,B$ 不是随机误差，而是明确的区间宽度与附加次数：
+\begin{equation}\tag{III.164}
+\begin{gathered}
+e_{j\tau}\le(w+\Delta+B)L_a,\qquad
+|d_{j\tau}|\le k(\varsigma+\Delta)+w+B,\\
+\varsigma=\frac{k+(2j-1)(t_0+1)}{2}.
+\end{gathered}
+\end{equation}
+\begin{equation}\tag{III.165}
+\begin{aligned}
+w+\Delta+B&\le w+C_0S_c+B\\
+&\le C_0\bigl(w+S_c+N_m^2+m(t_0+1)\eta\bigr).
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.166}
+\begin{aligned}
+k(\varsigma+\Delta)+w+B&\le kN_m+C_0kS_c+w+B\\
+&\le C_0\bigl(w+k(N_m+S_c)+m(t_0+1)\eta\bigr).
+\end{aligned}
+\end{equation}
+
+\section{从高度记录到平均上界（原稿第118页）}
+在证明 $h_\Pi\le h_A$ 时，先以 $\bar D_\tau$ 控制 $d_{0,\tau}$。原稿依次得到：
+\begin{equation}\tag{III.173}
+\begin{gathered}
+2m_\tau\le\bigl(16N_m(S_c+m\eta)+\mathbf1_{\tau\in\Main}24b'N_m\bigr)L_a,\\
+m'_\tau\le N_m^2L_a.
+\end{gathered}
+\end{equation}
+\begin{equation}\tag{III.174}
+\begin{aligned}
+-\ell_\tau\log T\le&-\mathbf1_{\tau\in\Main}a_\tau\log T\\
+&+C_T\!\left(\frac{N_m^2}{2}+N_m(S_c+m\eta)
++\mathbf1_{\tau\in\Main}2b'N_m\right)L_a .
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.175}
+\begin{aligned}
+h_\Pi\le{}&-\sum_{t\in\Main}a_t\log T+\Bigl[(24+2C_T)|\Main|b'N_m\\
+&+(16+C_T)f(m\eta+S_c)N_m
++\bigl(1+\tfrac12C_T+C_\Pi\bigr)fN_m^2\Bigr]L_a .
+\end{aligned}
+\end{equation}
+对 $\Sigma_j(v)$ 在所有嵌入上取平均，得到五个需要逐项相加的误差估计：
+\begin{equation}\tag{III.176}
+|\mathcal P|g_j\langle\log\Theta_1\rangle\le C_{\rm th}fN_m^2L_a.
+\end{equation}
+\begin{equation}\tag{III.177}
+|\mathcal P|g_j\log(8+32|\mathcal P|g_jv_h)\le c_5fN_m^2L_a.
+\end{equation}
+\begin{equation}\tag{III.178}
+\sum_{\tau\in\mathcal P}\bigl(1+2g_j\log(2n_{j\tau}+2)\bigr)
+\le(1+2c_6)fN_m^2L_a.
+\end{equation}
+\begin{equation}\tag{III.179}
+\begin{aligned}
+2\langle\log\beta_j^*\rangle\le{}&2C_2(C_T+C_8)fm^3N_m^2L_{\rm sc}\\
+&+2C_eC_8fN_m^2L_a.
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.180}
+\begin{aligned}
+\log\mathrm{cl}_j+\log\mathrm{cl}'_j\le{}&2C_4fN_m^2L_a\\
+&+2C_4(C_T+C_8)fm^3N_m^2L_{\rm sc}.
+\end{aligned}
+\end{equation}
+
+\section{周期抵消与八项误差（原稿第119页）}
+原稿的“抵消引理”将主项与两类误差分离：
+\begin{equation}\tag{III.186}
+\begin{aligned}
+\mu_C+H-2F\le{}&\sum_{t\in\Main}\left[m\bigl(h(a_t)-a_t\log\Omega_E\bigr)-a_t\log T\right]\\
+&+2C_0U_1+(47C_0+7+c_e)U_2.
+\end{aligned}
+\end{equation}
+它的证明首先把斜率上界、$H$ 的定义与 $E_K,E_X$ 合并，原稿将同一式的两行分别编号：
+\begin{align}
+\mu_C+H-2F\le{}&L_{\rm pass}+E_b+h_A+E_K+E_X\tag{III.187}\\
+&+\sum_{j,\tau}\left(p_jw_{j\tau}\log\Omega_E
++\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E-\log H_{j\tau}\right).
+\tag{III.188}
+\end{align}
+保留这个分组有助于看出 $+p_jw_{j\tau}\log\Omega_E$ 与 $-kw_{j\tau}\log\Omega_E$ 的消去。
+\begin{equation}\tag{III.190}
+\mathcal E_1+\cdots+\mathcal E_8.
+\end{equation}
+\begin{equation}\tag{III.191}
+\mathcal E_1=L_{\rm pass},\quad \mathcal E_2=E_b,\quad
+\mathcal E_3=E_K,\quad \mathcal E_4=E_X.
+\end{equation}
+\begin{equation}\tag{III.192}
+\begin{aligned}
+\mathcal E_5&=C_h\bigl(|\Main|b'N_m+f(m\eta+S_c)N_m+fN_m^2\bigr)L_a,\\
+\mathcal E_6&=\sum_{j,\tau}e_{j\tau}.
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.193}
+\mathcal E_7=\sum_{j,\tau}|p_j-k|w_{j\tau}|\log\Omega_E|,\quad
+\mathcal E_8=\sum_{j,\tau}|d_{j\tau}||\log\Omega_E|.
+\end{equation}
+
+\section{八项误差的逐项吸收（原稿第120页）}
+令 $V=fmbL_{\rm sc}$。下列式子均以 (G) 为前提，且每个 $j$ 最多有 $f$ 个 $\tau$：
+\begin{equation}\tag{III.195}
+\mathcal E_1\le1+C_0b\le(1+C_0)V.
+\end{equation}
+\begin{equation}\tag{III.196}
+\mathcal E_3\le C_0mf(3bL_{\rm sc}+b)\le 4C_0V.
+\end{equation}
+\begin{equation}\tag{III.197}
+\mathcal E_4\le C_0mfN_m^2L_a\le3C_0V.
+\end{equation}
+\begin{equation}\tag{III.198}
+\begin{aligned}
+\mathcal E_5&\le C_0|\Main|aL_a
++C_0f(3b+3bL_{\rm sc}+3bL_{\rm sc})\\
+&\le C_0U_1+9C_0V.
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.199}
+\mathcal E_6\le mfC_0(2b+b+b+b)\,3L_{\rm sc}=15C_0V.
+\end{equation}
+\begin{equation}\tag{III.200}
+\mathcal E_7\le mf\cdot m\cdot2b\cdot3L_{\rm sc}=6mV.
+\end{equation}
+\begin{equation}\tag{III.201}
+\begin{aligned}
+\mathcal E_8&\le15C_0V+m|\Main|C_0kb'L_a\\
+&\le15C_0V+C_0U_1.
+\end{aligned}
+\end{equation}
+注意 $\mathcal E_7$ 才显式带有额外的 $m$ 因子；这也是不能把 $U_2\ge mV$ 误简化成 $U_2\ge V$ 的原因。
+
+\section{提升标量与有限地方的斜率误差（原稿第124、126页）}
+原稿第124页的标量 $\lambda$ 含正、负两种 hook 乘积，且分母是正规化因子 $D_{S_c}$：
+\begin{equation}\tag{III.208}
+\begin{aligned}
+\lambda={}&D_0\,\operatorname{vol}(\mathcal F)\,
+\prod_\tau H(A_\tau^+)H(A_\tau^-)
+\frac{\|\phi\|^2}{D_{S_c}}\\
+&\times\prod_\tau J_\tau\,|E_0|.
+\end{aligned}
+\end{equation}
+最后的 $E_{\rm loc}$ 由有限地方的四组和构成，原文将一式分为连续两行 (III.212)、(III.213)：
+\begin{align}
+E_{\rm loc}={}&\sum_{y\in S_{\rm fin}}\wt(y)\,\mathrm{gd}(y)
++\sum_j\sum_{y\in S_{\rm tw}}\wt(y)\biggl(\mathrm{ram}(y)\bigl(\mathrm{err}(y,j)+\mathrm{jx}(y,j)\bigr)\notag\\[-1pt]
+&\hspace{45mm}+\frac{\mathrm{et}(y,j)}{\dim Y}\biggr)
+\tag{III.212}\\
+&+\sum_{y\in S_{\rm fin}}
+\frac{2\wt(y)\,\mathrm{ram}(y)}{\mathrm{rc}(y)^2}.
+\tag{III.213}
+\end{align}
+这里 $\mathrm{err}(y,j)$ 与 $\mathrm{jx}(y,j)$ 均乘以 $\mathrm{ram}(y)$；第三项 $\mathrm{et}(y,j)/\dim Y$ 不在这一乘积之中。该括号位置是逐项核对后确认的括号范围。以上为\textbf{公式转写}，并非 (S3) 或 (S5) 所需深层算术输入的新增证明。
+
+
+
+\end{document}

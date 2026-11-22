@@ -1,0 +1,466 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第八辑},pdfauthor={中文数学译注与文献整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第八辑 · III.8}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\emergencystretch=3em
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原稿第 #1 页}}
+\newcommand{\CC}{\mathbb C}\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\im}{\operatorname{im}}\newcommand{\codim}{\operatorname{codim}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\inv}{\operatorname{inv}}\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\WWW}{\mathcal W}\newcommand{\DD}{D_*}\newcommand{\id}{\mathbf 1}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{本节对象与三条引用陈述}\src{129--132}
+\section{对象与记号}
+这一节研究第二部分 §6.9--§6.10 使用的两条“小量性”条件，以及它们与多次 theta 提升末端配对的关系。Lean 中对应三组输入：\texttt{LinkS}（迹／Gram 块）、\texttt{LinkIRR}（目标秩）、\texttt{BesselId}（配对）。它们不是三个“形式不同但已证明”的代用品，而是引理 T1、推论 T2 的真实前提。
+
+取有限的“词”（word）集合 \(\WWW\)，每个词 \(w\) 编码一串长度 \(k-2\) 的二元字母，并确定在各个权重位置的参数。令 \(H\) 是维数 \(D\) 的有限维复内积空间，\(\DD>0\) 为一个参照维数。对每个 \(w\)，给定维数 \(d_w\) 的空间 \(C_w\)、子空间 \(M_w\subset C_w\)（维数 \(d_w^{\mathrm{ram}}\)）、映射 \(P_w:C_w\to H\)，以及非负实数 \(c_0(w)\)。当 \(c_0(w)>0\) 时，定义
+\begin{equation}\tag{III.214}
+B_w=c_0(w)^{-1/2}P_w,\qquad K_{ww'}=B_w^\dagger B_{w'}:C_{w'}\longrightarrow C_w.
+\end{equation}
+原稿指出：当 \(c_0(w)=0\) 时，源代码中的定义使 \(K_{ww}=0\)。引理 T2 后续才证明在其非退化条件下不会发生该情况。以 \(B_w\) 记映射时切勿与以下配对符号混淆。
+
+另给定维数 \(D_r\) 的复空间 \(E_0\)，以及\textbf{共轭线性的等距映射} \(s:E_0\to H\)。于是 \(E=s(E_0)\) 是 \(H\) 的复子空间，\(D_r=(1-\delta_p)D\)。每个词还带一个对两变量分别复线性的配对 \(\mathcal B_w:M_w\times E_0\to\CC\)。从定义在数域 \(L\subset\CC\) 上的空间 \(M_{w,L}, E_L\) 做复化，得到上述空间及代数配对 \(\mathcal B_w^{\mathrm{alg}}\)。特别地
+\begin{equation}\tag{III.215}
+\dim_L E_L=D_r.
+\end{equation}
+原稿比对了与 III.6 的记号：\(L\) 对应系数域 \(L_0\)，词对应 III.6 的成员 \(\alpha\)，\(M_{w,L}\) 对应承载胶合格的空间，\(E_L\) 对应目标格的空间。但代数配对是否正是 III.6 所写的那一个，以及层级素数的完全对应关系，\textbf{没有在 Lean 中逐项查证}。
+
+\begin{note}{两个平均，先作区分}
+对每个算术平移量 \(u_0\)，源代码都有一份单独的记录和词集合。\textbf{内层平均}是固定 \(u_0\) 后对词按秩加权求平均；\textbf{外层平均}才是主不等式 (M) 中对不同平移量 \(u_0\) 求平均。不能交换这两层记号。
+\end{note}
+\section{输入 (S)：Gram 块的控制}
+取 \(0<\varepsilon<1/52\)、\(b=\exp(x^\varepsilon)\)，以及
+\[
+G=\exp(C_Gm^5 f x^\varepsilon),\qquad C_0=3.
+\]
+对充分大的 \(x\)，Lean 的 (S) 为每个记录给出非负的 \(e_0\) 与实数 \(\eta_0,\eta_1\)，使
+\begin{equation}\tag{III.216}
+\eta_0,\eta_1,e_0\le\exp(-x^\varepsilon/8),
+\end{equation}
+且在\textbf{额外比例前提}
+\begin{equation}\tag{III.217}
+C_0^{-1}\le\frac{d_wG^2}{D_*}\le C_0\quad(\forall w\in\WWW)
+\end{equation}
+成立时，有
+\begin{align}
+\|K_{ww'}\|_{\HS}^2&\le(1+\eta_0)\frac{d_wd_{w'}}{D_*}\quad(w\ne w'),\tag{III.218}\\
+\|K_{ww}-\id\|_{\HS}^2&\le e_0d_w,\tag{III.219}\\
+D&\le(1+\eta_1)D_*.\tag{III.220}
+\end{align}
+这是一个\textbf{条件蕴涵}，而不是无条件对任意映射成立的断言。原文注明：若比例前提失效，Lean 证明可令三个误差为0，蕴涵成为空命题。原稿列出实际更强的误差来源：\(\eta_0=b^{-6}\)、\(e_0=2C_0/G+2e^{-kf\log k}\)、\(\eta_1=e^{-crf\log r}\)。另有词对应层级素数的条件 \texttt{TuSize}。
+
+\section{输入 (I)：可用目标子空间的秩}
+设 \(\varepsilon_z=\varepsilon/J_z\)，其中 \(J_z\ge1\) 是族常数。\texttt{LinkIRR} 的形式为
+\begin{equation}\tag{III.221}
+0\le\delta_p\le\exp\bigl(-x^{\varepsilon_z}/7\bigr).
+\end{equation}
+因此 \(\dim E=(1-\delta_p)D\)，即目标空间中实际可用于配对的 \(E\) 占绝大部分。这里需要的是\textbf{维数余缺}的上界，而不是任意投影都具有小误差。
+
+\section{输入 (P)：Bessel 配对识别}
+(P1) 断言代数配对与复化后的配对一致。(P2) 断言存在 \(E_0\) 的酉自同构 \(\Psi\)、\(M_w\) 的酉自同构 \(\Psi_w\)，及 \(\lambda_w\in\CC^\times\)，满足
+\begin{equation}\tag{III.222}
+\mathcal B_w(\phi,F)=\lambda_w\,\langle s\Psi F,\,P_w\Psi_w\phi\rangle_H,
+\quad\phi\in M_w,\ F\in E_0.
+\end{equation}
+原文约定复内积在第一变量\textbf{共轭线性}、第二变量线性。因为 \(s\) 本身共轭线性，\(F\mapsto\langle s\Psi F,P_w\Psi_w\phi\rangle_H\) 才是线性的。若忘掉 \(s\)，式子会在 \(F\mapsto iF\) 时出现错误的符号。这不是无关紧要的“复共轭约定”，而是向代数对偶空间传递的关键。
+
+\begin{caution}{引用状态}
+这一节\textbf{没有独立证明} (S)、(I)、(P)。在后面的线性代数部分，只能使用它们作为列明的假设。源代码中 (P) 是 \texttt{LinkDIV\_at} 的一部分；“Bessel” 的命名源于相应周期积分，公式 (III.222) 本身并不出现积分。
+\end{caution}
+\chapter{引理 T1：从 Gram 块到迹的二阶矩}\src{132--135}
+\section{基本恒等式与范数估计}
+这是本节最核心的\textbf{可直接核查的线性代数部分}。令 \(\WWW\) 为非空有限集，\(H\) 维数 \(D\ge1\)，每个 \(C_w\) 维数 \(d_w\ge1\)，且 \(B_w:C_w\to H\)。记
+\[
+Q=\sum_{w\in\WWW}B_wB_w^\dagger,\qquad S=\sum_{w\in\WWW}d_w,
+\qquad K_{ww'}=B_w^\dagger B_{w'}.
+\]
+\textbf{引理 T1(a)。} 有两条迹恒等式：
+\[
+\tr Q=\sum_w\tr K_{ww},\qquad
+\tr(Q^2)=\sum_{w,w'}\|K_{ww'}\|_{\HS}^2.
+\]
+第一条由 \(\tr(BB^\dagger)=\tr(B^\dagger B)\) 得到。第二条先利用算子的迹在有限维中的循环性：
+\begin{equation}\tag{III.227}
+\tr\bigl(B_wB_w^\dagger B_{w'}B_{w'}^\dagger\bigr)
+=\tr(K_{ww'}^\dagger K_{ww'})=\|K_{ww'}\|_{\HS}^2,
+\end{equation}
+再对 \(w,w'\) 求和。重要的是：\(Q\) 是\textbf{半正定自伴算子}，但是 \(B_wB_w^\dagger\) 通常不是正交投影。
+
+\textbf{引理 T1(b)。} 假定 (III.218)、(III.219) 且 \(\eta_0\ge-1\)，则
+\begin{equation}\tag{III.223}
+\begin{aligned}
+\tr(Q^2)&\le(1+\eta_0)\frac{S^2}{D_*}+(1+\sqrt{e_0})^2S,\\
+\tr Q&\ge(1-\sqrt{e_0})S,\\
+\sum_w\|K_{ww}-\id\|_{\HS}^2&\le e_0S.
+\end{aligned}
+\end{equation}
+证明使用 Hilbert--Schmidt 内积的 Cauchy--Schwarz 不等式。对维数 \(\nu\) 的空间上的算子 \(K\)，有
+\[
+|\tr(K-\id)|\le\sqrt\nu\,\|K-\id\|_{\HS},\qquad
+\|K\|_{\HS}\le\sqrt\nu+\|K-\id\|_{\HS}.
+\]
+从 (III.219) 得到对角块的 \(\tr K_{ww}\ge(1-\sqrt{e_0})d_w\) 和 \(\|K_{ww}\|_{\HS}^2\le(1+\sqrt{e_0})^2d_w\)；非对角部分用 (III.218) 和 \(\sum_{w\ne w'}d_wd_{w'}\le S^2\)。两者相加给出 (III.223)。\textbf{这里所有上界都使用平方范数，而非原范数}。
+
+\section{将参照维数 \texorpdfstring{$D_*$}{D*} 与真实维数 \texorpdfstring{$D$}{D} 对齐}
+\textbf{引理 T1(c)。} 除 (III.220) 外，设 \(0<\kappa\le1/4\) 且
+\begin{equation}\tag{III.224}
+D_*\le\kappa S,\quad \eta_0\le\kappa/2,\quad
+\eta_1\le\kappa/2,\quad \sqrt{e_0}\le\kappa/2.
+\end{equation}
+注意：\textbf{原稿最后一个条件直接写为 \(\sqrt{e_0}\le\kappa/2\)}，等价于 \(e_0\le\kappa^2/4\)；不要抄成没有平方根的 \(e_0\le\kappa/2\)。于是
+\begin{equation}\tag{III.225}
+\tr(Q^2)\le(1+5\kappa)\frac{(\tr Q)^2}{D},
+\qquad e_0\le1/64.
+\end{equation}
+原稿在这一步先估计
+\begin{align}
+\tr(Q^2)&\le\left(1+\frac\kappa2+\kappa(1+\frac\kappa2)^2\right)\frac{S^2}{D_*},\tag{III.228}\\
+(1+5\kappa)\frac{(\tr Q)^2}{D}&\ge
+\frac{(1+5\kappa)(1-\kappa/2)^2}{1+\kappa/2}\frac{S^2}{D_*}.\tag{III.229}
+\end{align}
+这等价于验证一个一元多项式的不等式。整理后右侧减左侧为
+\begin{equation}\tag{III.230}
+\kappa\left(2-\frac{13}{2}\kappa+\frac12\kappa^2-\frac18\kappa^3\right)>0
+\qquad(0<\kappa\le1/4),
+\end{equation}
+因为括号内至少大于 \(2-13/8-1/512>0\)。此式是直接的多项式核验，不含数论推断。
+
+\begin{note}{另一种可读解释}
+从 \(\tr Q\) 是全部奇异值平方之和、\(\tr(Q^2)\) 是奇异值平方的平方和出发，(III.225) 表示 \(Q\) 的谱分布不能太集中：\(Q\) 的非零方向覆盖目标空间的相当大部分。这正是后续估计\textbf{映射像的余维}所需的二阶矩输入。
+\end{note}
+
+\section{投影到一个大子空间的余维}
+\textbf{引理 T1(d)。} 令 \(U_w\subset C_w\) 满足 \(\sum_w(d_w-\dim U_w)\le\alpha S\)，令 \(E\subset H\) 的维数为 \(\dim E=(1-\delta_E)D\)，其中 \(0\le\delta_E<1\)，\(\pi_E\) 是正交投影。则
+\begin{equation}\tag{III.226}
+\dim E-\dim\left(\sum_w\pi_E B_wU_w\right)
+\le \frac{5\kappa+4\alpha+4\sqrt{e_0}}{1-\delta_E}\,\dim E.
+\end{equation}
+证明：第二部分 §6.9 的线性代数引理给出 \(X=\sum_w B_wU_w\) 在 \(H\) 中的余维不超过 \((5\kappa+4\alpha+4\sqrt{e_0})D\)。又有
+\[
+\pi_E(X)=(X+E^\perp)\cap E,
+\quad H=E\oplus E^\perp.
+\]
+因此 \(\pi_E X\) 在 \(E\) 中的余维不超过 \(X\) 在 \(H\) 中的余维，再代入 \(D=\dim E/(1-\delta_E)\)。原稿指出：§6.9 的一处显示式用了 \(2\eta\)，这里使用该引理\textbf{证明中实际得到的较强 \(\eta\) 形式}。
+
+\section{为什么不能称为“几乎正交”？}
+对 \(H\) 上任意自伴 \(Q\)，Cauchy--Schwarz 给出
+\[
+\tr(Q^2)\ge\frac{(\tr Q)^2}{D}.
+\]
+若各 \(B_w\) 都是等距嵌入，则 \(K_{ww}=\id\)，从而
+\begin{equation}\tag{III.231}
+\sum_{w\ne w'}\|K_{ww'}\|_{\HS}^2\ge\frac{S^2}{D}-S.
+\end{equation}
+当 \(S>D\) 时，非对角总重叠\textbf{不能全为零}。本节控制的是其与一般位置随机子空间的典型重叠量 \(d_wd_{w'}/D\) 的比较，而不是“不同像之间内积趋于零”。
+
+由 (III.225) 还可严格推出
+\begin{equation}\tag{III.232}
+\left\|Q-\frac{\tr Q}{D}\id\right\|_{\HS}^2
+=\tr(Q^2)-\frac{(\tr Q)^2}{D}
+\le 5\kappa\frac{(\tr Q)^2}{D}.
+\end{equation}
+\(Q\) 在 Hilbert--Schmidt 范数下接近其\textbf{平均特征值乘恒等算子}。因此，原文标题 ``in general position'' 更准确理解为“总体重叠受控的一般位置”，而不是“正交分解”。
+
+\begin{caution}{文献状态核对}
+原稿的 T1 证明是该英文原稿写出的证明，不等于作者检查过对应每段 Lean 证明项。其声明比较中，\texttt{CompressTraceSquareBound} 属于最终定理的依赖，而 \texttt{CorBounds}、\texttt{TraceSquareAndDiagBounds} 不属于所报告的依赖列表。这是原稿给出的依赖审计，并非本译注重新运行所得。
+\end{caution}
+
+\chapter{推论 T2：配对映射的像覆盖}\src{135--137}
+\section{附加条件与主结论}
+固定一份算术记录，假定 (S) 与比例前提 (III.217)、(I) 且 \(\delta_p<1\)、(P) 都成立。令 \(C_H>0\)、\(\kappa=x^{-C_H}\)，选取 \(M_w\) 的任意复子空间 \(U_w\)，并设 \(\alpha_{\rm ram},\alpha'\ge0\)。再假定
+\begin{equation}\tag{III.233}
+\begin{gathered}
+|\WWW|\ge C_0G^2x^{C_H},\qquad
+ d_w-d_w^{\rm ram}\le\alpha_{\rm ram}d_w\quad(\forall w),\\
+\kappa\le\frac14,\qquad\exp(-x^\varepsilon/8)\le\frac\kappa2,
+\end{gathered}
+\end{equation}
+\begin{equation}\tag{III.234}
+\sum_w(d_w^{\rm ram}-\dim U_w)\le\alpha'\sum_wd_w.
+\end{equation}
+这里 \(\alpha_{\rm ram}\) 是舍弃层级素数处部分方向造成的损失；\(\alpha'\) 是额外在任意子空间截断时的损失。它们不能无理由合并到 \(\delta_p\) 中：前两者来自\textbf{源空间}，后者来自\textbf{目标空间}。
+
+对每个 \(w\)，令 \(\beta_w:M_w\to\Hom_L(E_L,L)\otimes_L\CC\) 是代数配对 \(\phi\mapsto \mathcal B_w^{\rm alg}(\phi,\cdot)\) 复化得到的线性映射。推论 T2 断言
+\begin{equation}\tag{III.235}
+\codim_{E_0^\vee}\left(\sum_w\beta_w(U_w)\right)
+\le \frac{5x^{-C_H}+4(\alpha_{\rm ram}+\alpha')+4\sqrt{e_0}}{1-\delta_p}\,D_r.
+\end{equation}
+这里 \(\dim_\CC E_0^\vee=D_r\)。特别取 \(U_w=M_w\)、\(\alpha'=0\)，就得到所有配对映射的像之和几乎充满目标对偶空间。
+
+\section{证明：为什么需要共轭线性映射 \texorpdfstring{$s$}{s}}
+第一步先证明 \(c_0(w)>0\)。否则 \(K_{ww}=0\)；由 (III.217) 有 \(d_w\ge1\)，由 (III.219) 有 \(d_w\le e_0d_w\)，但 \(e_0<1\)，矛盾。因此 (III.214) 的正规化合法。
+
+利用 (III.217)、(III.233)，总源维数满足 \(S\ge D_*/\kappa\)，且由 (III.216) 得到 T1 的其余小量条件。由于 \(U_w\subset M_w\)，由 (III.233)--(III.234) 得
+\[
+\sum_w(d_w-\dim U_w)\le (\alpha_{\rm ram}+\alpha')S.
+\]
+将 T1(d) 应用于 \(\Psi_wU_w\subset C_w\)、目标 \(E=s(E_0)\) 和 \(\delta_E=\delta_p\)，可估计
+\[
+Y=\sum_w\pi_EP_w\Psi_wU_w\ \subset E
+\]
+的余维，且因 \(P_w\) 与 \(B_w\) 只差非零标量而不改变像。
+
+最后定义复线性映射
+\begin{equation}\tag{III.236}
+\Lambda:H\longrightarrow E_0^\vee,\qquad
+\Lambda(h):F\longmapsto \langle s\Psi F,h\rangle_H.
+\end{equation}
+\(\ker\Lambda=E^\perp\)，并且 \(\Lambda|_E:E\to E_0^\vee\) 是同维数线性同构。故 \(\codim\Lambda(Y)=\codim_E Y\)。由 (III.222)，\(\phi\mapsto\mathcal B_w(\phi,\cdot)\) 的像等于 \(\Lambda\pi_EP_w\Psi_w(U_w)\)。再通过 (P1) 将其与 \(\beta_w(U_w)\) 识别，即得 (III.235)。
+
+\begin{note}{为何 T2 要对“任意子空间”成立？}
+在第二部分 §6.10 的\textbf{斜率过滤}中，需要逐层舍弃某些高斜率或低斜率方向，再对剩余空间重做像的覆盖估计。若只知道整个 \(M_w\) 的像几乎张成目标，对每一层过滤并不够。因此，\(U_w\) 的任意性不是形式上的增强，而是后续斜率不等式所必需。
+\end{note}
+
+\section{词的数量、层级素数与参数约束}
+原稿引用 \texttt{RamRank\_at} 记录层级素数 \(T(w)\) 给出的秩公式
+\[
+d_w^{\rm ram}=d_w\left(1-\frac{1}{T(w)-1}\right)^f,
+\qquad T(w)\ge bm/2.
+\]
+由 Bernoulli 不等式得到可选 \(\alpha_{\rm ram}=2f/b\)（\(b\ge3\)）。词的数量被设计为
+\begin{equation}\tag{III.237}
+|\WWW|=\bigl\lceil3G^2x^{C_H}\bigr\rceil,
+\qquad x^{C_H}\le\frac{S}{D_*}\le 9x^{C_H}+3.
+\end{equation}
+每个词只有 \(k-2\) 个二元字母，因此还必须满足 \(2^{k-2}\ge|\WWW|\)。原稿使用更精确的 \(m,n,k\) 指数与 \(8C_Gm^5fx^\varepsilon\le k\) 以保证存在足够多的词，\textbf{不能把第一部分用于解释的粗略 \(m\asymp\sqrt x\)、\(k\asymp x^{9/2}\) 直接代进这里就断言条件满足}。
+
+\section{后续斜率界的误差与“两层平均”}
+原稿给出的斜率估计误差写为
+\begin{equation}\tag{III.238}
+\frac{1}{1-\delta_p}
+\left(4u\log\left(1+\frac Hu\right)+(\eta+4\sqrt e)H\right),
+\quad\eta=5x^{-C_H}+3\alpha_{\rm ram},\quad e=2e_0.
+\end{equation}
+注意 \(\eta\) 一般只有\textbf{负幂量级}，不必是指数小；这来自为了压低 \(D_*/S\) 而让词集合足够大的代价。原稿针对足够大的 \(x\)，利用 \(\alpha_{\rm ram}\) 与 \(e_0\) 的更强指数衰减，证明
+\begin{equation}\tag{III.239}
+(\eta+4\sqrt e)x^{C_H}\le 6,
+\qquad (\eta+4\sqrt e)H\le6b\quad(H\le x^{C_H}b).
+\end{equation}
+仅用 \(e^{-x^\varepsilon/8}\le\kappa/2\) 的粗界\textbf{不足以}直接得到末端常数6；原稿另外核对了含 \(C_H\) 与 \(\varepsilon\) 的充分大阈值。
+
+原稿用 \(s_{u_0}\) 表示\textbf{固定平移 \(u_0\)} 后、对词按秩加权的源格斜率减高度的均值。对目标的斜率，源代码给出
+\begin{equation}\tag{III.240}
+\mu_{\rm target}\ge
+s_{u_0}-\log|\WWW|-
+\frac{4u\log(1+H/u)+(\eta+4\sqrt e)H}{1-\delta_p}.
+\end{equation}
+其中 \(-\log|\WWW|\) 在误差括号\textbf{外面}，不应乘以 \((1-\delta_p)^{-1}\)。原稿的依赖审计还指出：最终路线先对\textbf{每一个平移量单独}使用这种界，外层再平均得到 (M)；虽然归档里另有可直接对平移取平均的陈述 \texttt{MeanBoundSecondForm}，最终定理\textbf{没有依赖它}。
+\chapter{引理 T3：有限模型中的相对迹公式}\src{138--139}
+\section{有限集、表示数和扭曲}
+为了说明 (S) 类似的二阶矩估计为什么与数论表示数有关，原稿构造一个\textbf{独立的有限模型}。取非空有限集合 \(I,I'\)，给正权 \(\omega(i),\omega'(i')\)；对每个 \(i\in I\)，取 \(|G_i|=1/\omega(i)\) 的有限群。每对 \((i,i')\) 附一个有限表示集合 \(\Rep(i,i')\)，群 \(G_i\) 在其上\textbf{自由作用}。令 \(A\) 是有限阿贝尔群，并有作用不变量 \(\inv:\Rep(i,i')\to A\)，满足 \(\inv(\rho\sigma)=\inv(\rho)\)。
+
+对 \(A\) 的特征 \(\chi\) 定义扭曲表示数及其算子
+\begin{equation}\tag{III.241}
+\Theta_\chi(i,i')=\sum_{\rho\in\Rep(i,i')}\chi(\inv(\rho)),\qquad
+(B_\chi f)(i')=\sum_{i\in I}\omega(i)\Theta_\chi(i,i')f(i).
+\end{equation}
+它在加权空间 \(L^2(I,\omega)\to L^2(I',\omega')\) 之间作用。原稿的几何例子是数个正定格的等距嵌入 \(\rho:L_i\to L'_{i'}\)：\(G_i\) 可取 \(L_i\) 的自同构群，\(\omega(i)=1/|\mathrm{Aut}(L_i)|\)。
+
+设
+\begin{equation}\tag{III.242}
+N(i_1,i_2)=\sum_{i'\in I'}\omega'(i')\,
+\#\left\{(\rho_1,\rho_2):
+\begin{array}{l}
+\rho_j\in\Rep(i_j,i'),\\
+\inv(\rho_1)=\inv(\rho_2)
+\end{array}\right\}.
+\end{equation}
+令 \(N^\circ\) 是去掉\textbf{强制配对} \((\rho,\rho\sigma)\)（其中 \(i_1=i_2\)）后余下的加权计数。\(N^\circ\ge0\) 是一条逐项成立的计数事实。
+
+\section{T3(a)--(c) 的内容}
+\textbf{(a) 特征正交关系。} 对所有特征求和，可得算子 \(\sum_\chi B_\chi^\dagger B_\chi\) 的积分核等于 \(|A|N\)：因为
+\[
+\sum_{\chi\in\widehat A}\overline{\chi(a)}\chi(b)
+=|A|\,[a=b].
+\]
+这就是一个最简化的“迹公式”：\textbf{谱侧}对特征求和，\textbf{几何侧}数相同不变量的表示对。
+
+\textbf{(b) 主项与偶然重合项的分离。} 进一步假设各源类的平均表示数相同，即存在 \(m\) 使
+\begin{equation}\tag{III.243}
+\sum_{i'\in I'}\omega'(i')|\Rep(i,i')|=m\qquad (\forall i\in I).
+\end{equation}
+则 \((\rho,\rho\sigma)\) 的强制配对恰好贡献 \(m\id\)，其余贡献 \(N^\circ\)，因而
+\begin{equation}\tag{III.244}
+\begin{aligned}
+\sum_\chi B_\chi^\dagger B_\chi&=|A|(m\id+N^\circ),\\
+\left\|\sum_\chi B_\chi^\dagger B_\chi-|A|m\id\right\|_{\HS}^2
+&=|A|^2\sum_{i_1,i_2}\omega(i_1)\omega(i_2)N^\circ(i_1,i_2)^2.
+\end{aligned}
+\end{equation}
+可见：把算子拉近标量恒等算子的误差，正是\textbf{不受群作用强制产生的额外重合对}的平方均值。
+
+\textbf{(c) 二阶矩的最终形式。} 设 \(m>0\)，将 \(B_\chi^\dagger\) 视为一族映射，\(Q=\sum_\chi B_\chi^\dagger B_\chi\)。有
+\begin{equation}\tag{III.245}
+\tr(Q^2)\le(1+\eta)\frac{(\tr Q)^2}{|I|},\qquad
+\eta=\frac{1}{m^2|I|}\sum_{i_1,i_2}
+\omega(i_1)\omega(i_2)N^\circ(i_1,i_2)^2.
+\end{equation}
+证明取任意 Hermite 算子 \(Q\) 和实数 \(y\)，用
+\[
+\tr(Q^2)-\frac{(\tr Q)^2}{|I|}
+=\left\|Q-\frac{\tr Q}{|I|}\id\right\|_{\HS}^2
+\le\|Q-y\id\|_{\HS}^2,
+\]
+再取 \(y=|A|m\)。结合 \(\tr Q\ge|A|m|I|\) 即得。
+
+\section{三个不能省略的假设}
+\begin{enumerate}
+\item \textbf{群作用自由：}否则强制配对 \((\rho,\rho\sigma)\) 可能因稳定子而重复计数；式 (III.244) 的主项不再如此简单。
+\item \textbf{不变量在群作用下不变：}否则这些强制配对甚至不一定满足 \(\inv(\rho_1)=\inv(\rho_2)\)。
+\item \textbf{平均表示数 (III.243) 与 \(i\) 无关：}它不是符号恒等式，而是类似 Siegel 表示数平均公式的真正算术事实。
+\end{enumerate}
+原文给出的二维格与标准格的例子、不同模数下的偶然重合计数，说明选取的特征族必须足够丰富，才能让 \(N^\circ\) 小。具体原稿例子包括判别式 \(-23\) 的两个二元型，以及不变量取若干二阶子式乘积模 \(\ell_0\) 的实验。\textbf{这些数值属于原稿报道的有限计算，本译注没有重新执行代码}。
+
+\begin{caution}{本模型不直接进入最终 Lean 证明}
+原稿强调 T3 是为了\textbf{解释迹公式如何产生二阶矩}，不是实际构造中使用的一条定理。真实构造的词索引、Bessel 子群与较大的非紧（相应签名）酉群，都与这个有限正定格模型不同。不能因为 T3 的组合证明正确，就认为 (S) 已经在正文中得到证明。
+\end{caution}
+
+\chapter{深层数论输入 (R1)--(R5) 与量级}\src{140--142}
+\section{(R1) Gram 块的迹公式展开}
+实际的 \(K_{ww'}\) 被表示成按若干“项” \(\tau\) 求和的绝对收敛级数。项带有全实域中的不变量；除恒等项外，按不变量与 generic 条件分类。原稿记 \(K''_{ww'}\) 为非恒等、零不变量项之和。引用的四组界包含
+\begin{equation}\tag{III.246}
+\begin{aligned}
+K''_{ww'}&=0\quad(w\ne w'),\\
+\|K''_{ww}\|_{\HS}^2&\le d_w\exp(-kf\log k),\\
+\|K_{ww'}-K''_{ww'}\|_{\HS}^2&\le(1+b^{-6})\frac{d_wd_{w'}}{D_*}\quad(w\ne w'),\\
+\|K_{ww}-K''_{ww}-\id\|_{\HS}^2&\le G\frac{d_w^2}{D_*}.
+\end{aligned}
+\end{equation}
+此处的 \(G\) 远大于1，但 \(d_w/D_*\asymp G^{-2}\) 极小，因此对角误差仍能变小。原稿将这一步比作 Poincaré 级数的 Petersson 内积公式所产生的迹公式展开：展开平方范数变成一对一对的项的计数，泛性主项给出主大小，其他项需要强衰减。
+
+关键的节省来自 \(k\)、权重间距以及两个层级素数 \(g_0,g_1\) 极大；原稿引用 \texttt{RowNGP}、\texttt{RowMainEqP}、\texttt{TheoremSSelected} 等。\textbf{(R1) 的整套论证没有在本节重证}，原稿也说未逐项读完将这些界合并的源代码证明。
+
+\section{(R2) 收敛范围中的 Siegel--Weil 公式}
+对于 CM 扩张 \(E/E^+\)，给非退化 Hermite 矩阵 \(J\)（阶 \(M\)）与 \(\nu\)（\(2\nu<M\)）。原稿引用一个酉群版本的 Siegel--Weil 公式：对可分解 Schwartz 函数及固定 Gram 矩阵 \(Z\)，等距表示的 theta 求和在相应商空间上的平均，等于\textbf{无穷处密度与所有有限处局部密度的乘积}。这与有限模型的 (III.243) 起相同作用，即求“平均表示数”的主项。
+
+需区分两层：\textbf{Siegel--Weil 给出平均的精确表达；它本身并不产生足够小的误差项。} 误差还要依靠等级、权重间隔、非主项的谱或几何衰减。原稿提到 Ichino、Yamana 等关于更广义 Siegel--Weil 公式的文献，但本节只是引用所需的收敛范围版本。
+
+\section{(R3) 极限重数与目标空间维数}
+原稿引用 \texttt{CountAllPointsClass} 给出
+\[
+|D-D_*|\le\exp(-crf\log r)D_*.
+\]
+其中 \(D\) 是指定权重和层级的自守谱中离散系列表示的重数，\(D_*\) 来自形式次数、商体积与层级幂等元在单位元处的值。它是一条带\textbf{显式指数衰减速度}的极限重数型断言。原稿这里要求 Harish--Chandra 参数的全部间隔至少为 $C r^{19}f^5\log(b\,\mathrm{rd}_E)$，并另外要求 $f,b$ 的两项规模条件；这是一条有定量权重间隔条件的极限重数估计，不可简写成对任意离散系列表示的无条件界。相关体积通过源代码中的质量公式 \texttt{siegel\_mass\_ratio} 控制。这里没有从初等表示论推导这条估计。
+
+\section{(R4) Green 参数化与好行的计数}
+为了证明 (I)，原稿给 \(H\) 的基向量在 \(g_0,g_1\) 上的每个位置赋予一个\textbf{次数 \(r\)、常数项非零的首一多项式}标签；称标签元组为“好”，需要平方自由、根不相撞、每个规定小次数缺少某种不可约因子，以及存在一个足够大素数次数的不可约因子。\(D_r\) 是两处标签都“好”的基向量数。
+
+原稿记录原型上界
+\begin{equation}\tag{III.247}
+\delta_p\le \frac{1+\varepsilon_C}{1-\varepsilon_C}\bigl(W_g(g_0)+W_g(g_1)\bigr),
+\quad \varepsilon_C=\exp(-crf\log r),
+\end{equation}
+其中 \(W_g(g)\) 是平方自由失败、根碰撞和不可约因子分布的多种概率误差之和，原文明确写为
+\begin{equation}\tag{III.248}
+\begin{aligned}
+W_g(g)={}&\frac{3f}{g}+\frac{23f\log g}{\sqrt g}
++2fm\left(\frac{1}{4\min(q,d)}+\frac{1+\log r}{g-1}\right)\\
+&+\frac r2\left(\frac78\right)^f
++\exp\left(-\frac{f}{5\log r}\right).
+\end{aligned}
+\end{equation}
+这些项中制约最终界的主要部分是 \(fm/(2\min(q,d))\)。由于辅助素数 \(q,d\) 的规模显著大于相应的 \(f,m\)，得到 (III.221)。
+
+本段依赖 J.~A.~Green 关于有限一般线性群不可约特征与多项式标签的参数化（原稿中对应假设 \texttt{Green}）及“好”标签的计数。原稿明确表示：将好标签用于证明剩余 Galois 表示不可约的那个后续环节，\textbf{没有在这份英文原稿中读完}。
+
+\section{(R5) Bessel 模型唯一性与衰减}
+这一输入是无穷处的表示论：在 Harish--Chandra 参数有足够大的间距时，两种给定类型的 Bessel 映射在光滑向量上的空间至多一维。原稿把它与 Jiang--Sun--Zhu 关于阿基米德 Bessel 模型唯一性的定理作比较。原文的唯一性陈述对 Harish--Chandra 参数的间隔要求至少为 $120r^3$；随后引用的定量衰减部分另外要求 $r\ge1801$，且连续权重 $\theta_j$ 的间隔至少为 $16r^{19}$（\texttt{GapHyp}）。\textbf{唯一性本身不推出所需的定量衰减}；源代码另外有 \texttt{wuDecayOfGap} 等声明，给出在更强间隙条件下的可积性与衰减，用于 (R1) 的展开收敛。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{22mm}p{47mm}X@{}}\toprule
+参数&原稿记录的量级&主要参数来源\\\midrule
+$\eta_0$&$b^{-6}$&$k$ 与 $g_0,g_1\ge(kb)^8$\\
+$e_0$&$2C_0/G+2e^{-kf\log k}$&$D_*/d_w\asymp G^2$\\
+$\eta_1$&$e^{-crf\log r}$&秩 $r$、数域次数 $f$\\
+$\alpha_{\rm ram}$&$2f/b$&$T(w)\ge bm/2$\\
+$\delta_p$&主项 $fm/(2\min(q,d))$&辅助素数足够大\\
+$\eta$&$5x^{-C_H}+3\alpha_{\rm ram}$&词数 $|\WWW|\asymp G^2x^{C_H}$\\\bottomrule
+\end{tabularx}
+\end{center}
+\begin{note}{为什么把不同误差都写成一个指数界？}
+(III.216) 中共同的 \(\exp(-x^\varepsilon/8)\) 是方便用于下一步的\textbf{弱统一界}，不是 \(\eta_0,\eta_1,e_0\) 各自的真实主尺度。(III.221) 的 \(\varepsilon_z/7\) 也略弱于用于选择辅助素数的 \(\varepsilon_z/6\)。这些故意放松的指数保证同一套阈值可以覆盖多项误差。
+\end{note}
+
+\chapter{权重交错与词族的构造}\src{142--143}
+\section{两组交错不等式}
+在每个权重位置，原稿采用有理数（半整数）\(\xi_i\) 与整数 \(\psi_i,\theta_j,e_j'\)，使
+\begin{equation}\tag{III.249}
+\begin{gathered}
+\xi_0>\psi_0>\xi_1>\psi_1>\cdots>\psi_{k-2}>\xi_{k-1}>-\theta_0,\\
+\theta_0<e_0'<\theta_1<e_1'<\cdots<\theta_{m-1}<e_{m-1}'.
+\end{gathered}
+\end{equation}
+第一行是酉群表示限制时的交错条件（参数已作半正根和移位）。当相邻 \(\psi_l\) 相差固定 \(4\Delta\) 时，每个二元字母决定某个 \(\xi_{l+1}\)：
+\begin{equation}\tag{III.250}
+\xi_{l+1}=\psi_l-\frac12-\Delta\cdot
+\bigl(\text{词的第 $l$ 个字母}\bigr),\quad 0\le l\le k-3.
+\end{equation}
+由于 \(\xi_0,\xi_{k-1}\) 固定，而其他值由字母确定，不同词在相应位置给出不同的权重。原稿认为此差异通过无穷处因子进入 (III.246) 的非对角估计，\textbf{但没有阅读对应证明项}。
+
+第二行的 \(\theta_j,e_j'\) 则与多次提升链的权重间隔相关，属于 III.4、III.5 中大小和整除性估计的参数，不能与 (S) 中的 \(e_0\) 混为一谈。原稿的 \(e_0'\) 和 (S) 的 \(e_0\) 本身就是不同量。
+
+\chapter{Lean 依赖审计与质量检查}\src{143}
+\section{六组引用输入的清单}
+本节末尾把未在正文独立证明、而从源代码引用的内容分为六类：
+\begin{enumerate}
+\item \textbf{(S)：} \texttt{LinkS} 及 \texttt{link\_alt\_alt\_bis} 所需的迹公式主项与误差、词权重的间隙和兼容条件。
+\item \textbf{(I)：} \texttt{LinkIRR}，使用 \texttt{Green} 和 \texttt{CountAllRows}，证明大部分目标行都属于好标签类。
+\item \textbf{(P)：} \texttt{BesselId}，由有理性和配对识别汇合；涉及 \texttt{BuRational} 与 \texttt{adm13}。
+\item \textbf{T2 的侧条件：} 比例 (III.217)、词数、\(d_w^{\rm ram}\) 公式及层级素数下界。
+\item \textbf{几何识别与斜率传递：} 把抽象空间识别为自守形式和 Poincaré 级数对应的空间；使用 \texttt{TheoremF}、\texttt{frame\_at\_of} 和过滤构造。
+\item \textbf{(R1)--(R5)：} 迹公式展开、Siegel--Weil、极限重数、Green 参数化、Bessel 唯一性与衰减；本节仅引用。
+\end{enumerate}
+\begin{caution}{对全文主不等式 (M) 的位置判断}
+这一节说明“迹公式估计\(\Rightarrow\)二阶矩\(\Rightarrow\)诸映射像覆盖\(\Rightarrow\)斜率下界”的逻辑，但\textbf{没有独立证明} (S)、(I)、(P)，也没有将 III.4--III.9 的所有算术条件合并成 (M)。主不等式不是单凭 T1 或 T3 就能得出的。
+\end{caution}
+\section{原稿中的已证明 / 引用 / 模型定位}
+\begin{center}\small
+\begin{longtable}{@{}p{32mm}p{27mm}p{73mm}@{}}\toprule
+原稿对象&状态&校对备注\\\midrule\endhead
+T1(a)--(d)&正文证明&迹恒等式、二阶矩、余维和关于 $\kappa$ 的多项式正性\\
+T2&条件性正文证明&假定 (S)、(I)、(P) 及子空间和词数条件\\
+T3&正文证明、模型&有限集计数，与最终自守群构造不同\\
+(S) / LinkS&引用&需要非对角迹公式与对角误差界\\
+(I) / LinkIRR&引用&好行计数与剩余 Galois 表示问题\\
+(P) / BesselId&引用&复化后配对与共轭线性等距映射\\
+(R1)--(R5)&引用&深层数论和表示论陈述\\
+FrameLA1、TheoremF&引用&源代码中的斜率过滤与转移\\
+最终 (M)&未在本节证明&需要多节联合装配\\\bottomrule
+\end{longtable}
+\end{center}
+\section{原稿公式编号目录}
+为便于逐式质检，原文 (III.214)--(III.250) 共37个编号，本章按以下位置组织：
+\begin{itemize}
+\item \textbf{(III.214)--(III.222)：} 映射、秩与 (S)、(I)、(P) 的输入；
+\item \textbf{(III.223)--(III.232)：} T1 的迹公式、二阶矩与“一般位置”含义；
+\item \textbf{(III.233)--(III.240)：} T2 的规模假设、像的余维与斜率误差；
+\item \textbf{(III.241)--(III.245)：} 有限模型 T3 的扭曲表示数与两矩；
+\item \textbf{(III.246)--(III.248)：} (R1) 的 Gram 块与 (R4) 的坏标签概率；
+\item \textbf{(III.249)--(III.250)：} 权重交错与词的二元编码。
+\end{itemize}
+本章将重要公式单独复写；没有把所有细部定义、长表和参考文献逐字重译，因此\textbf{公式索引完整不代表原文每个公式都已展开}。核验时应对照用户上传的164页英文原文，不应仅以中文目录替代证明。
+\section{前后章节衔接}
+III.6 处理局部整除性从 Taylor 系数到格的转移，III.7 处理大小估计的算术输入；本节 III.8 提供许多映射在目标空间中\textbf{共同覆盖足够多方向}的计数条件，使 II.6.9--6.10 的斜率平均论证可应用。下一节 III.9 讨论 Galois 上同调界如何控制分母损失；直到这些引用输入和主装配都解决，才能完整审阅 (M)。
+\backmatter
+\chapter*{译注使用说明}\addcontentsline{toc}{chapter}{译注使用说明}
+\begin{itemize}
+\item ``已证明''仅指原稿 III.8 内给出可跟踪的数学推导，不代表所有参考定理和 Lean 依赖已由本译注独立验算。
+\item ``引用''指底本明确依赖其他 Lean 声明或经典文献；若要证明严格闭合，必须进一步查源代码和假设的实际消解方式。
+\item 本文件为\textbf{中文数学译注整理版}，保留主要公式编号，但\textbf{不是逐句无删节译本}。
+\end{itemize}
+\end{document}

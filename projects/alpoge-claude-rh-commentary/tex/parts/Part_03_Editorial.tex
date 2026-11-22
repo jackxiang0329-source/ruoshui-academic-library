@@ -1,0 +1,500 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第三辑},pdfauthor={中文翻译与数学结构整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第三辑 · III.1--III.3}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原文第 #1 页}}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\PP}{\mathcal P}\newcommand{\MM}{\mathcal M}
+\newcommand{\fracd}[2]{\dfrac{#1}{#2}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{辅助素数的选择与估计 B（III.1）}\src{55--61}
+\section{带特征的平滑素数和与主定理}
+对非平凡本原狄利克雷特征 $\chi$，定义
+\begin{equation}\tag{III.1}
+G_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)\left(\frac yn-1\right)
++y\frac{L'}{L}(1,\chi).
+\end{equation}
+对于奇素数 $p$，以 $\chi_p$ 记模 $p$ 的勒让德符号。此处 $\Lambda$ 为冯·曼戈尔特函数，$L(s,\chi)$ 为狄利克雷 $L$ 函数。
+
+\begin{note}{定理 III.1.1：辅助素数 [文中证明；原文 QH.pairEx]}
+给定整数 $M\ge1$、$0<\varepsilon<1/52$ 与 $A\ge1$。存在 $Y_1$，使每个 $Y\ge Y_1$ 都能\textbf{选出}两个素数 $q,d$，满足：
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em]
+\item $q\equiv3\pmod8$，且 $\frac12Y^{\varepsilon/5}<\log q\le Y^{\varepsilon/5}$；
+\item $d\equiv7\pmod{16}$，且 $\frac12Y^{\varepsilon/5}(\log Y)^2<\log d\le Y^{\varepsilon/5}(\log Y)^2$；
+\item $q\mid(d+1)$，并且每个不超过 $Y^{\varepsilon/5}$ 的奇素数 $p$ 都满足 $p\mid(d+1)$；$q,d$ 均不整除 $M$；
+\item 若 $\xi$ 是模 $M$ 的特征，$(i,j)\in\{0,1\}^2\setminus\{(0,0)\}$，$\chi$ 是诱导 $\xi\chi_q^i\chi_d^j$ 的本原特征，则对所有 $Y\le y\le Y^A$：
+\begin{equation}\tag{III.2}
+|G_\chi(y)|\le y^{1/2+\varepsilon/2},\qquad
+\left|\frac{L'}{L}(1,\chi)\right|\le4\log y;
+\end{equation}
+\item 若 $\rho$ 为导子整除 $8M$ 的\textbf{实本原特征}，$(i,j)\ne(0,0)$，且 $\chi$ 由 $\rho\chi_q^i\chi_d^j$ 诱导，则 $L(s,\chi)$ 在以下区域无零点：
+\begin{equation}\tag{III.3}
+\Rea s>1-\frac1{400},\qquad
+|\Ima s|\le8M\exp\!\big(Y^{\varepsilon/5}\big)
+\exp\!\big(jY^{\varepsilon/5}(\log Y)^2\big).
+\end{equation}
+\end{enumerate}
+\end{note}
+
+对黎曼 $\zeta$ 函数取 $M=1$、$A\ge3/2$，定理的 (d) 即给出前两部分所用的估计 B。此处指数 $1/2+\varepsilon/2$ 比目标 $1/2+\varepsilon$ 略强，为后续误差留有余地。该定理的导子远大于 $y$；结论是\textbf{针对精心选取的 $q,d$}，不能误读为对所有模数的普适亚平方根界。
+
+\paragraph{小素数完全分裂的附带结论。}
+由 (c)，对奇素数 $p\le Y^{\varepsilon/5}$ 有 $d\equiv-1\pmod p$。又 $d\equiv3\pmod4$，按二次互反律
+\[
+\chi_d(p)=\left(\frac{-1}{p}\right)(-1)^{(p-1)/2}=1,
+\]
+且 $\chi_d(2)=1$。于是这些素数全部在 $\mathbb Q(\sqrt{-d})$ 中分裂；\textbf{真正惰性的素数均大于 $Y^{\varepsilon/5}$}。这一事实在 III.3 控制 Frobenius 轨道所需的窗口长度时再次使用。
+
+\section{证明的输入：四条经典定理}
+证明先在一个素数集合内选 $q$，再在另一个素数集合内选 $d$；均方控制截断的和，零点密度控制尾项与零点自由盒。设
+\begin{equation}\tag{III.4}
+\tau=\frac\varepsilon2,\quad Z=Y^{400A},\quad
+z=Y^{\varepsilon/5},\quad z'=Y^{\varepsilon/5}(\log Y)^2.
+\end{equation}
+以下 (Q1)--(Q4) 在原文中列为\textbf{引用定理}，并说明 Lean 开发也分别实现了其证明。
+
+\subsection*{(Q1) Landau--Page 零点自由区域与例外零点唯一性}
+原文取 $c_1=1/13$。对于模数 $m\ge2$，模 $m$ 特征的 $L$ 函数在
+\[
+\beta\ge1-\frac{c_1}{\log(m(|\gamma|+3))}
+\]
+没有零点，唯一可能例外是某一个非主实特征的一个简单实零点 $\beta_1$。还有 $\beta_1\le1-c/m$。这里的“例外零点”正是后面 (Q2) 主项所需考虑的特殊情形。
+
+\subsection*{(Q2) 大模数等差数列中的素数}
+对 $m\ge2,(m,b)=1,t\ge m^{12}$，令 $\varphi$ 为欧拉函数，则
+\begin{equation}\tag{III.5}
+\sum_{\substack{p\le t\\p\equiv b\ (\mathrm{mod}\ m)}}\log p
+=\Lambda_b(t)\big(1+O(\kappa(t))\big),\qquad
+\Lambda_b(t)=\frac1{\varphi(m)}\left(t-\chi_1(b)\frac{t^{\beta_1}}{\beta_1}\right),
+\end{equation}
+\[
+\kappa(t)=\exp\!\left(-c_3\frac{\log t}{\log m}\right)
++\exp\!\left(-c_3(\log t)^{3/5}(\log\log t)^{-1/5}\right).
+\]
+如不存在例外零点，主项中相应的 $\chi_1$ 项不出现。原文引用 Thorner--Zaman 的结果；并特别指出必须保留\emph{相对误差}，因为出现例外零点时，某个指定剩余类的素数总数可能偏小。
+
+\subsection*{(Q3) Montgomery 的零点密度界}
+导子不超过 $Q$、且存在零点 $\beta>1-1/400$, $|\gamma|\le Q$ 的本原特征总数至多 $CQ^{1/4}$。用于表明\textbf{只有很少的辅助素数会导致零点自由盒失败}。
+
+\subsection*{(Q4) 无零点盒中的对数导数}
+若 $\chi\ne1$ 为导子至多 $Q$ 的本原特征，在 $\Rea s>1-1/400$、$|\Ima s|\le Q$ 中无零点，则任何 $\delta>0$ 都存在 $K_\delta$，使
+\[
+\left|\frac{L'}{L}(s,\chi)\right|\le K_\delta\log Q,
+\quad \Rea s\ge1-\frac1{400}+\delta,
+\quad |\Ima s|\le Q-1.
+\]
+这条界用于平移 Perron 积分路径，并估计被截去的长尾。
+
+\section{从素数定理到可用的模 $m$ 区间计数}
+设 $U\ge m^{24}$，$\pi^*(U;m,b)$ 为区间 $(U^{1/2},U]$ 中同余于 $b\pmod m$ 的素数个数。对 (III.5) 分部求和，得到
+\begin{equation}\tag{III.6}
+\left|\pi^*(U;m,b)-\MM_b\right|\le k\MM_b,\qquad
+\MM_b=\frac1{\varphi(m)}\int_{U^{1/2}}^U
+\left(1-\chi_1(b)t^{\beta_1-1}\right)\frac{dt}{\log t},
+\end{equation}
+其中 $k=A_0\big(e^{-c_4\log U/\log m}+e^{-c_4\sqrt{\log U}}\big)$。证明的关键是 $\Lambda_b'(t)=(1-\chi_1(b)t^{\beta_1-1})/\varphi(m)$ 为非负，并通过分部求和把带 $\log p$ 的计数转成素数个数。
+
+定义
+\begin{equation}\tag{III.7}
+\PP(m_0,a_0,U)=\{q\text{ 为素数}: U^{1/2}<q\le U,\ q\equiv a_0\pmod{m_0}\},
+\end{equation}
+其中 $8\mid m_0$、$(a_0,m_0)=1$。称三元组\emph{可容许}，若
+\begin{equation}\tag{III.8}
+\frac14(\log Y)^2\log m_0\le\log U,\qquad
+Y^{\varepsilon/6}\le\log U\le Y^{\varepsilon/4},
+\end{equation}
+并且 $m_0$ 的每个素因子不超过 $Y^{1/4}$，或大于 $Z^2$。
+
+\section{步骤 1：几乎所有二次特征的和都很小}
+对可容许 $(m_0,a_0,U)$，记 $\PP=\PP(m_0,a_0,U)$。原文证明 $|\PP|\ge U^{9/10}$，并且对满足 $1<s\le Z^2$、奇、平方自由、$(s,m_0)=1$ 的所有 $s$，\emph{至多一个例外} $n^*$ 不满足
+\begin{equation}\tag{III.9}
+\left|\sum_{q\in\PP}\left(\frac qs\right)\right|
+\le Y^{-B}|\PP| \qquad (B>0\text{ 任意固定}).
+\end{equation}
+对模数 $m=m_0s$ 运用 (III.6)，有
+\begin{equation}\tag{III.10}
+\sum_{q\in\PP}\left(\frac qs\right)
+=\sum_b\left(\frac bs\right)\MM_b
++O\!\left(k\sum_b\MM_b\right),
+\end{equation}
+其中 $b\equiv a_0\pmod{m_0}$ 且 $(b,s)=1$。因为在这些类上 $b\mapsto(b/s)$ 是非平凡特征，通常主项相消。若例外零点使 $\chi_1(b)(b/s)$ 恒定，则可能出现一个“坏” $s$；假如存在两个不同的坏 $s_1,s_2$，把 (Q1) 作用于模 $m_0s_1s_2$ 将违反例外零点的唯一性。因此至多一个。
+
+对其余 $s$，零点距 $1$ 的下界迫使异常项也小于 $Y^{-B-1}$ 的量级，得到 (III.9)。另一方面 (III.6) 对模 $m_0$ 给出
+\[
+|\PP|\ge\tfrac12\MM_{a_0}
+\gg\frac{U}{m_0^2\log U}\ge U^{9/10}
+\]
+（最后一步由 (III.8) 对 $m_0$ 的限制保证）。
+
+\section{步骤 2：截断扭曲素数和的均方}
+设 $|\kappa(n)|\le1$，定义
+\begin{equation}\tag{III.11}
+S(y,q,\kappa)=\sum_{n\le Z}\Lambda(n)
+\min\!\left(1,\frac yn\right)\kappa(n)\left(\frac nq\right).
+\end{equation}
+原文给出在 $Y\le y\le Y^A$ 上对任意这样的 $\kappa$ 一致成立的均方界
+\begin{equation}\tag{III.12}
+\sum_{q\in\PP}|S(y,q,\kappa)|^2\le Cy\log y\,|\PP|.
+\end{equation}
+令 $c_n=\Lambda(n)\min(1,y/n)$，展开平方并取绝对值，得到
+\begin{equation}\tag{III.13}
+\sum_{q\in\PP}|S(y,q,\kappa)|^2
+\le\sum_{n,n'\le Z}c_nc_{n'}
+\left|\sum_{q\in\PP}\left(\frac{nn'}q\right)\right|.
+\end{equation}
+此处 $q>Z^2\ge nn'$。二次互反律把内和改写成步骤 1 控制的符号和，除了 $s=1$ 或 $s=n^*$ 两种情况；这里 $s$ 为 $nn'$ 中不整除 $m_0$、且出现奇数次的素因子之积。
+
+为界定两种例外，设 $\sigma(p)=\sum_{p^j\le Z}c_{p^j}$。由切比雪夫界有
+\[
+\sigma(p)\le3\log y,\qquad
+\sum_p\sigma(p)^2\ll y\log y.
+\]
+把偶素数幂及整除 $m_0$ 的素数幂称为\emph{中性项}，其系数之和 $R\ll\sqrt y$。于是 $s=1$ 的成对贡献不超过 $\big(\sum_p\sigma(p)^2+R^2\big)|\PP|$；$s=n^*$ 仅能来自一、两个固定素数的组合，其贡献 $\ll y|\PP|$。非例外项使用 (III.9) 的 $Y^{-A-1}$ 节省，全部相加仍为 $O(y|\PP|)$，故得 (III.12)。
+
+\section{步骤 3：从每个 $y$ 到整个区间}
+原文进一步证明：对某个 $y\in[Y,Y^A]$ 满足
+\[
+|S(y,q,\kappa)|>\tfrac12 y^{1/2+\tau}
+\]
+的 $q\in\PP$ 的数目，至多 $C_\tau Y^{-\tau}|\PP|$。其想法并不是在无穷多个 $y$ 上逐点应用概率界，而是利用 $S$ 关于 $y$ 连续、分段线性：
+\[
+D(y)=\frac{\partial S}{\partial y}
+=\sum_{y<n\le Z}\frac{\Lambda(n)\kappa(n)}n\left(\frac nq\right),
+\quad yD(y)=S(y,q,\kappa_y),
+\]
+其中 $\kappa_y$ 将原系数截为 $n>y$ 的部分。(III.12) 也适用于 $\kappa_y$，因此
+\[
+\sum_{q\in\PP}|D(y)|^2\ll \frac{\log y}{y}|\PP|.
+\]
+按倍增区间 $[W,\min(2W,Y^A)]$ 分块，用 Cauchy--Schwarz 与 Chebyshev 不等式控制块上 $\max|S|$，再对 $W=2^jY$ 求和，得到全区间的一致结论。
+
+\section{步骤 4：无零点盒控制截断尾项}
+对非平凡本原特征定义
+\begin{equation}\tag{III.14}
+t_\chi(w)=-\frac{L'}{L}(1,\chi)
+-\sum_{n\le w}\frac{\Lambda(n)\chi(n)}n.
+\end{equation}
+若 $\chi$ 的导子不超过 $Q$ 且在指定盒中无零点，则对 $Q,w\ge2$，$0<\eta\le1$，$0<\delta\le1/800$，有
+\begin{equation}\tag{III.15}
+|t_\chi(w)|\le K_\delta'
+\left((\log Q)^2w^{-1/400+\delta}
++\frac{w\log Q}{\eta Q}\right)
++\frac{2(w\eta+1)\log(2w)}w.
+\end{equation}
+取 $h=w\eta$，直接按定义求差得到
+\begin{equation}\tag{III.16}
+G_\chi(w+h)-G_\chi(w)=-h\,t_\chi(w)
++\sum_{w<n\le w+h}\Lambda(n)\chi(n)
+\left(\frac{w+h}n-1\right).
+\end{equation}
+最后的短区间和绝对值至多 $h(h+1)\log(2w)/w$。另一方面，通过 Perron 公式
+\begin{equation}\tag{III.17}
+G_\chi(y)-y\frac{L'}L(1,\chi)
+=\frac1{2\pi i}\int_{\Rea s=2}
+-\frac{L'}L(s,\chi)\frac{y^s}{s(s-1)}\,ds.
+\end{equation}
+把 $|\Ima s|\le Q/2$ 的路径移至 $\Rea s=1-1/400+\delta$，因零点自由而无零点穿过；$s=1$ 的留数与左侧一次项相消。对 $y=w+h$ 与 $y=w$ 作差，利用 (Q4) 估计竖边、横边及其余路径，再除以 $h$，得到 (III.15)。
+
+两个应用：令 $Z=Y^{400A}$，取 $\eta=Y^{-2A}$、$\delta=\varepsilon/(1600A)$，则
+\[
+Y^A |t_\chi(Z)|\le Y^\varepsilon.
+\]
+系数 $400$ 的作用是 $Z^{-1/400}=Y^{-A}$，恰好抵消 $y\le Y^A$ 的增长。另取 $w=(\log Q)^{1000}$，$\eta=(\log Q)^{-5}$ 与适宜的 $\delta$，可得 $|L'(1,\chi)/L(1,\chi)|\le4\log Y$。此处使用了 $\varepsilon<1/52$ 的小参数限制。
+
+\section{步骤 5--7：从 $S$ 到 $G_\chi$，并依次选择 $q,d$}
+当 $y\le Z$ 且 $n\le Z$ 时 $\chi(n)=\kappa(n)(n/q)$，有准确的恒等式
+\begin{equation}\tag{III.18}
+G_\chi(y)=-S(y,q,\kappa)-y\,t_\chi(Z).
+\end{equation}
+把 (III.11) 的权拆为 $n\le y$ 与 $y<n\le Z$，即得到原文的中间式
+\begin{equation}\tag{III.19}
+\begin{aligned}
+-S(y,q,\kappa)-yt_\chi(Z)
+&=y\frac{L'}L(1,\chi)
++y\sum_{n\le y}\frac{\Lambda(n)\chi(n)}n
+-\sum_{n\le y}\Lambda(n)\chi(n)\\
+&=y\frac{L'}L(1,\chi)
++\sum_{n\le y}\Lambda(n)\chi(n)\left(\frac yn-1\right).
+\end{aligned}
+\end{equation}
+
+\textbf{步骤 6：好素数占多数。} 对导子至多 $F\le U^{1/2}$ 的至多 $R$ 个特征组成的集合 $\Xi$，零点密度 (Q3) 排除的 $q$ 至多 $O((FU)^{1/4})\ll |\PP|/4$；均方及步骤 3 再排除至多 $|\PP|/4$。所以至少一半的 $q\in\PP$ 对所有 $\xi\in\Xi$ 同时适用：$\xi\chi_q$ 本原且非平凡、零点自由盒成立，以及 $|G_{\xi\chi_q}(y)|\le y^{1/2+\tau}$。
+
+\textbf{步骤 7：先 $q$ 后 $d$。}
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=2.3em]
+\item 选 $m_0=8$、$a_0=3$、$U=e^z$，再用所有导子整除 $8M$ 的本原 $\xi$ 作为有限集合，得到 $q\equiv3\pmod8$ 与 $z/2<\log q\le z$，并对所有 $\xi\chi_q$ 同时取得所需性质。
+\item 再选
+\[
+m_0=16q\!\prod_{\substack{3\le p\le z\\p\text{为素数}}}p,
+\qquad U=e^{z'},
+\]
+以中国剩余定理取 $a_0\equiv7\pmod{16}$、$a_0\equiv-1\pmod q$ 且对所有奇素数 $p\le z$ 同余 $-1$。选取 $\Xi=\{\xi\chi_q^a:a\in\{0,1\}\}$，所得 $d$ 满足定理中 (b)(c) 及 $\xi\chi_q^a\chi_d$ 的一致估计。
+\end{enumerate}
+最后由第二轮的统一性、(III.18) 和 $L'/L$ 的尾项界验证 (d)，由两轮零点自由盒验证 (e)。原文特别强调\textbf{不存在循环论证}：这里没有假设任何形式的黎曼猜想；小和来自在大模数族上取平均，坏特征的稀少来自已有零点密度定理。均方界甚至不要求使用大筛不等式。
+
+\chapter{远大尺度上的估计 C（III.2）}\src{61--63}
+\section{命题、适用条件与三项引用结果}
+记 $\psi(u,\chi)=\sum_{n\le u}\Lambda(n)\chi(n)$。对本原特征（包括 $N=1$ 的平凡情形），定义
+\begin{equation}\tag{III.20}
+\psi_0(u,\chi)=\psi(u,\chi)-
+\begin{cases}u,&\chi=1,\\0,&\chi\ne1.\end{cases}
+\end{equation}
+此时 $G_1=G$，其他 $G_\chi$ 如 (III.1)。
+
+\begin{note}{定理 III.2.1：估计 C [文中证明；原文 QH.thinH]}
+给定 $B\ge1$、$0<\varepsilon<1/52$、$c'>0$。当 $x$ 充分大时，令 $q\ne d$ 为奇素数，$Q$ 为 $8\mid Q$、$(Q,qd)=1$ 且奇数部分至多 $B$ 的正整数，满足
+\[
+\log(Qqd)\le 2x^{\varepsilon/5}(\log x)^2.
+\]
+若每个导子整除 $Qqd$、且导子被 $q$ 或 $d$ 整除的非平凡实本原特征 $\chi$，在 $1-1/400<\beta<1$ 无实零点，那么对所有导子整除 $Qqd$ 的本原 $\chi$，有
+\begin{equation}\tag{III.21}
+|G_\chi(y)|\le y\exp\!\left(-c'x^{\varepsilon/8}\right)
+\qquad\left(y\ge\tfrac13\exp(x^{\varepsilon/3})\right).
+\end{equation}
+\end{note}
+这是\emph{大尺度}而非 $y\asymp x$ 的估计。应用中 $Q=4n$ 为 $2$ 的幂，$q,d$ 来自 III.1；由于 III.1(e) 排除了相关实特征的异常零点，定理适用。这里 $c'$ 在前文的记号写作 $\kappa$。
+
+原文从如下标准理论出发：
+\begin{itemize}
+\item \textbf{(Z1) 经典零点自由区。}若 $L(\rho,\chi)=0$ 且 $\beta\ge1-c_1/\log(N(|\gamma|+2))$，则 $\chi$ 必须是非主实特征，$\rho$ 也必须为实数；主特征对应的 $\zeta$ 情形无此类零点。
+\item \textbf{(Z2) 单位窗口内零点数。}对本原 $\chi$ 与实数 $t$，满足 $0<\beta<1$、$|\gamma-t|\le1$ 的零点数（计重数）至多 $C_1\log(N(|t|+2))$。
+\item \textbf{(Z3) 截断显式公式。}对 $2\le T\le u$，
+\end{itemize}
+\begin{equation}\tag{III.22}
+\left|\psi_0(u,\chi)+\sum_{|\gamma|<T}\frac{u^\rho}{\rho}\right|
+\le C_2\left(\frac{u\log^2(NuT)}T+\log(Nu)+\sum_{|\gamma|<1}\frac1{|\rho|}\right).
+\end{equation}
+证明还使用 $L$ 函数的函数方程对零点的对称性，以及 $L(1,\chi)\ne0$（非主特征的狄利克雷定理）。
+
+\section{步骤 1：$G_\chi$ 的尾积分表达式}
+原文证得
+\begin{equation}\tag{III.23}
+G_\chi(y)=-y\int_y^\infty\frac{\psi_0(u,\chi)}{u^2}\,du.
+\end{equation}
+设 $\delta=1$ 当 $\chi=1$，否则为 $0$。对实 $s>1$，逐项积分得
+\begin{equation}\tag{III.24}
+H(s)=\int_1^\infty\psi_0(u,\chi)u^{-s-1}\,du
+=-\frac1s\frac{L'}L(s,\chi)-\frac\delta{s-1}.
+\end{equation}
+稍后步骤 4 给出使 $\psi_0(u,\chi)u^{-2}$ 可积的界，因此可令 $s\downarrow1$。\par 对非主特征，$H(1)=-L'(1,\chi)/L(1,\chi)$。对 $\zeta$，由 $-\zeta'/\zeta(s)=1/(s-1)-\gamma+O(s-1)$ 得 $H(1)=-1-\gamma$。此外，分部求和得到
+\begin{equation}\tag{III.25}
+y\int_1^y\frac{\psi(u,\chi)}{u^2}\,du
+=\sum_{n\le y}\Lambda(n)\chi(n)\left(\frac yn-1\right).
+\end{equation}
+把 $\psi_0=\psi-\delta u$ 代入，并拆开积分 $[1,\infty)=[1,y]\cup[y,\infty)$，正好得到 (III.23)，也解释了 $G$ 定义中的 $1+\gamma$ 常数。
+
+\section{步骤 2--3：零点离开 $1$ 与 $0$}
+设实特征在 $(1-c_0,1)$ 无异常零点，$\lambda\ge\max(1,\log N)$，$c=\min(c_0,c_1)$。由 (Z1) 可推出每个非平凡零点 $\rho=\beta+i\gamma$ 满足
+\begin{equation}\tag{III.26}
+\beta\le1-\frac{c}{\lambda+\log(|\gamma|+3)}.
+\end{equation}
+因为任何违反者都必是一个实的异常零点，又落入已排除的实区间。进一步以函数方程把零点对称到 $1-\rho$，得到 $|\gamma|\le2$ 时 $\beta\ge c/(3\lambda)$，从而零点也不至于过分接近 $s=0$。
+
+按 $\lfloor|\gamma|\rfloor$ 将零点分组，利用 (Z2) 计数及上述零点离开 $0$ 的界，得
+\begin{equation}\tag{III.27}
+\sum_{|\gamma|<T}\frac1{|\rho|}
+\le C_3(\lambda+\log T)^2,
+\qquad C_3=6C_1\left(\frac9c+4\right).
+\end{equation}
+低高度部分由 $1/|\rho|\le3\lambda/c$ 控制，高高度部分由 $1/|\rho|\le1/\lfloor|\gamma|\rfloor$ 与调和级数估计控制。
+
+\section{步骤 4：显式公式给予的指数衰减}
+令 $v=\log u$，在 (III.22) 中取 $T=\exp(\sqrt v)$，由 (III.26)--(III.27) 可得存在 $c_2,C_4>0$（仅依赖 $c_0$）使得
+\begin{equation}\tag{III.28}
+|\psi_0(u,\chi)|\le C_4u(v+\lambda)^2
+\exp\!\left(-\frac{c_2v}{\lambda+\sqrt v}\right),\qquad u\ge e.
+\end{equation}
+直观地说，零点自由区给每个 $u^\rho$ 一个衰减因子；零点密度在这里不再被调用，所需零点个数由 (Z2) 的窗口界提供。三个截断误差项也被相同量级吸收。
+
+\section{步骤 5：积分控制与指数 $\varepsilon/8$ 的来历}
+若 $y\ge\frac13\exp(x^{\varepsilon/3})$ 且 $\lambda\le Ax^{\varepsilon/5}(\log x)^2$，将 (III.28) 代入 (III.23)，再令 $u=e^v$，只需估计
+\[
+C_4\int_{\log y}^\infty (v+\lambda)^2
+\exp\!\left(-\frac{c_2v}{\lambda+\sqrt v}\right)dv.
+\]
+原文利用当 $v\ge\tfrac12x^{\varepsilon/3}$ 且 $x$ 足够大时 $\lambda\le v^{61/100}$，因此被积函数中的指数至少有 $\frac{c_2}{2}v^{39/100}$ 的强度，且 $(v+\lambda)^2\le4v^2$。分离一部分指数衰减，形成
+\begin{equation}\tag{III.29}
+\exp\!\left(-\frac{c_2}{2}v^{39/100}\right)
+\le\exp\!\left(-\frac{c_2}{8}x^{13\varepsilon/100}\right)
+\exp\!\left(-\frac{c_2}{4}v^{39/100}\right).
+\end{equation}
+右端第二因子与 $v^2$ 相乘后在 $[0,\infty)$ 可积；第一因子提供 $\exp(-c x^{13\varepsilon/100})$ 的节省。因为 $13/100>1/8$，足以得到 (III.21)。\textbf{译注：}原文还以 $1/3-1/5=2/15>1/8$ 解释指数设计的直观来源。
+
+\section{步骤 6：排除异常实零点，完成证明}
+对所有导子 $N\mid Qqd$ 的\textbf{实本原非主特征}，原文分两种情况：
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.3em]
+\item 若 $q$ 或 $d$ 整除 $N$，则由定理 III.2.1 的假设（应用时由 III.1(e)）排除 $\beta>1-1/400$ 的实零点；
+\item 若 $(N,qd)=1$，则 $N\mid Q$。实本原特征的导子不能被奇素数平方整除，也不能被 $16$ 整除，因此 $N$ 整除 $8$ 乘 $Q$ 的奇数部分，特别地 $N\le8B$。这样只有有限多个特征；利用每个 $L(1,\chi)\ne0$，可以取共同的 $c_0>0$，使其在 $(1-c_0,1)$ 都无实零点。
+\end{enumerate}
+于是步骤 2 的条件对所有相关本原特征成立。由于 $\lambda=\max(1,\log N)\ll x^{\varepsilon/5}(\log x)^2$，综合步骤 1、4、5 即证估计 C。原文注记：Lean 证明对步骤 1 的极限与积分收敛另借助 Siegel--Walfisz 定理，而此处的传统证明只用 (III.28)。
+
+\chapter{列集合 $T_2$ 与 $T$ 的构造（III.3）}\src{64--66}
+\section{组合问题的背景}
+第I部分的表格共有 $n$ 列，列指标组成阶为 $n$ 的循环群 $H$。固定同构 $H\cong A=\mathbb Z/n\mathbb Z$ 后，用加法记号表示平移。对 $x$ 大且 $0<\varepsilon<1/52$，假设
+\[
+x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}.
+\]
+原文需要两个性质不同的集合：$T_2$ 是一个\textbf{较稠密而几乎没有短线性关系}的集合；$T$ 是一个\textbf{在多数素数的 Frobenius 轨道上分布良好}的随机集合。III.3 证明了这些组合性质，但它们被用于主不等式 $(M)$ 的完整算术组装仍未在本文写出。
+
+\section{定理 III.3.1：Behrend 型稠密无关系集合 $T_2$}
+\begin{note}{定理 III.3.1 [原稿内推导]}
+若整数 $2\le L\le C_L\log x$，则 $x$ 充分大时存在\emph{正整数}集合 $T_2$，满足：
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em]
+\item 每个 $s\in T_2$ 有 $4Ls<n$，且 $|T_2|\ge x^{-\varepsilon}n$；
+\item 若 $s_1,s_2,s_3\in T_2$ 彼此不同，$0<|i|,|j|\le L$ 且 $i\ne j$，则
+\[
+j(s_2-s_1)\ne i(s_3-s_1);
+\]
+\item 任意 $u_0,t,h\in\mathbb Z/n\mathbb Z$：若 $h$ 的加法阶大于 $4L$，那么等差序列 $t+ih$ 的任意 $L$ 个连续项中，至多两个属于 $u_0+T_2$；若 $h$ 的阶不超过 $4L$，整个轨道至多一个\emph{不同的群元素}属于 $u_0+T_2$。
+\end{enumerate}
+\end{note}
+当 $(i,j)=(1,2)$ 时，(b) 就说 $T_2$ 不含三项等差数列；这里需要的是比通常的三项无等差性质更强的\emph{短系数关系排除}。
+
+\subsection*{球面方法}
+取整数 $S,D\ge2$。在 $D^S$ 个向量 $v\in\{0,\ldots,D-1\}^S$ 中，由于 $|v|^2<SD^2$，必有某个半径平方 $k$ 的球面包含至少 $D^{S-2}/S$ 个向量，记为 $\Sigma$。球面上的三个不同点不能共线：若
+\[
+j(v_2-v_1)=i(v_3-v_1),\qquad i,j\ne0,\ i\ne j,
+\]
+令 $b=v_2-v_1,c=v_3-v_1$，由 $2v_1\cdot b+|b|^2=0$ 及 $2v_1\cdot c+|c|^2=0$，代入 $b=(i/j)c$ 可推出 $(i-j)|c|^2=0$，只能 $c=b=0$。
+
+\subsection*{大进制编码与参数}
+以 $B_0=4LD$ 为进制，把 $v$ 编成整数
+\[
+s(v)=\sum_{m=0}^{S-1}v_mB_0^m.
+\]
+若出现 $j(s(v_2)-s(v_1))=i(s(v_3)-s(v_1))$，则每位系数
+\[
+c_m=j(v_{2,m}-v_{1,m})-i(v_{3,m}-v_{1,m})
+\]
+满足 $|c_m|\le2L(D-1)<B_0$，且 $\sum c_mB_0^m=0$。从最低非零位模 $B_0$ 看，全部 $c_m=0$，归结为球面上无三点共线。这证明 (b)。
+
+原文选取
+\[
+u=\sqrt{\log n\log L},\quad S=\lfloor u/\log L\rfloor,
+\quad a=\frac{\log n-\log L-3}{S},\quad D=\lfloor e^a/(4L)\rfloor.
+\]
+对大 $x$，有 $S\ge32$、$D\ge2$，并得到 $B_0^S<n/(4L)$。因此整数编码都满足 $4Ls<n$。计数得到
+\begin{equation}\tag{III.30}
+|T|\ge\frac{D^{S-2}}S
+\ge\frac nL\exp\!\big(-32\sqrt{\log n\log L}\big).
+\end{equation}
+这里公式中 $T$ 暂指球面编码的临时集合，并非后面随机选取的列集合。对 $x$ 足够大，右端超过 $4x^{-\varepsilon}n$；移去 $0$ 即得 $T_2$ 与 (a)。
+
+\subsection*{等差轨道的稀少交点}
+若阶$(h)>4L$，假设存在 $a<b<c<a+L$ 使 $t+ah,t+bh,t+ch\in u_0+T_2$，分别对应 $s_a,s_b,s_c$。消去 $h$ 得
+\begin{equation}\tag{III.31}
+X=(c-a)(s_b-s_a)-(b-a)(s_c-s_a)\equiv0\pmod n.
+\end{equation}
+由 $4Ls<n$ 可得 $|X|<n$，故 $X=0$，与 (b) 矛盾。若阶$(h)=m\le4L$ 而轨道上有不同的 $s_1,s_2$，则 $n\mid m(s_1-s_2)$ 且 $|m(s_1-s_2)|<n$，只能 $s_1=s_2$。这证明 (c)。
+
+\section{随机集合 $T$：良好轨道的定义}
+取 $\delta_1=x^{-\varepsilon/8}$。希望找到 $|T|\asymp\delta_1n$ 的集合，使它在大多数相关素数的 Frobenius 轨道上的分布稠密而不拥挤。给定周期为 $n'$ 的点集 $W\subset\{0,\ldots,n'-1\}$，设
+\[
+u=\lceil1/\delta_1\rceil,\quad \ell=(6r+1)u,\quad
+M_0=\left\lceil(5+8\varepsilon)10^{6r+1}\log x\right\rceil,
+\]
+\[
+G'=(M_0+5)\ell,\qquad
+N_1=\left\lceil\max\{6eG'\delta_1,(5+8\varepsilon)\log_2x\}\right\rceil+1.
+\]
+把周期分成长度 $\ell$ 的完整\emph{瓦片}（不足一片的余段略去），每瓦片再分成 $6r+1$ 个长度 $u$ 的\emph{单元}。称一片为\emph{已标记}，若所有奇数编号单元没有 $W$ 点，而每个偶数编号单元恰有一个 $W$ 点，且位置在该单元的偶数位置。
+
+称 $W$ \textbf{良好（good）}，若满足：
+\begin{itemize}
+\item (G1) 任何长度为 $L_2$ 的循环窗口至多含 $K$ 个 $W$ 点；
+\item (G2) 任意连续 $M_0+1$ 片瓦片中至少一片已标记；
+\item (G3) 任何长度为 $G'$ 的循环窗口至多含 $N_1$ 个 $W$ 点。
+\end{itemize}
+三条分别排除\emph{局部过密、长距离结构性空缺、更大窗口过密}。它们共同控制后续所需的 Frobenius 轨道分布。
+
+\section{定理 III.3.2：同时适用于一族素数的选择}
+\begin{note}{定理 III.3.2 [文中证明；原文 topsChoiceH]}
+给定 $L_b>0$，令 $K=\lceil8(4+8\varepsilon)/\varepsilon\rceil$，$r=K+1$。存在 $C_b,x_0$，使当 $x\ge x_0$、$L_2\le L_b$ 时，对任意有限素数集 $\PP$ 和每个 $p\in\PP$ 的 $h_p\in A$（阶 $n_p\ge x^{\varepsilon/4}$），都可以选出一个集合 $T\subset A$，使
+\begin{equation}\tag{III.32}
+\begin{aligned}
+\tfrac12\delta_1n\le|T|\le2\delta_1n,\qquad
+\sum_{p\in\PP}\frac{\log p}p\,
+\#\{t\in T:W_p(t,T)\text{ 不良好}\}
+\le4C_bx^{-2}\delta_1n\sum_{p\in\PP}\frac{\log p}p.
+\end{aligned}
+\end{equation}
+其中 $W_p(t,T)=\{0\le i<n_p:b+ih_p\in T\}$，$b$ 是 $t$ 所在的 $\langle h_p\rangle$ 陪集的预定基点。
+\end{note}
+应用中，$\PP$ 是小于 $\exp(x^{\varepsilon/3})$ 且 Frobenius 阶至少 $x^{\varepsilon/4}$ 的惰性素数。所需 $L_2$ 只依赖 $\varepsilon$，此处正要调用 III.1 中惰性素数均大于 $Y^{\varepsilon/5}$ 的结论。
+
+\section{概率证明：三种失败事件与最终选取}
+\textbf{随机模型。} 让群 $A$ 的每一个元素以概率 $\delta_1$ 独立进入 $T$。则
+\[
+\mathbb E|T|=\delta_1n,\qquad \operatorname{Var}(|T|)\le\delta_1n.
+\]
+固定 $p$ 与一个 $t$，并在条件 $t\in T$ 下研究它所在轨道上的点集 $W_p(t,T)$。该轨道其余点仍相互独立。原文按以下三种失败分别估计。
+
+\paragraph{(G1) 局部过密。} 一个给定的 $L_2$ 窗口包含 $t$ 以外至少 $K$ 点的概率至多
+\[
+\binom{L_2}{K}\delta_1^K\le L_b^Kx^{-K\varepsilon/8}
+\le L_b^Kx^{-(4+8\varepsilon)}.
+\]
+最多有 $n_p$ 个循环窗口。
+
+\paragraph{(G2) 很久没有标记片。} 对一片不含 $t$ 的瓦片，标记成功的概率至少为
+\begin{equation}\tag{III.33}
+\big((1-\delta_1)^u\big)^{3r+1}
+\left(\left\lfloor\frac u2\right\rfloor
+\delta_1(1-\delta_1)^{u-1}\right)^{3r}
+\ge10^{-(6r+1)}.
+\end{equation}
+因为 $1\le u\delta_1\le1.01$。连续 $M_0+1$ 片中至多一片含指定的 $t$，其余至少 $M_0$ 片独立，因此全部不被标记的概率至多
+\[
+\left(1-10^{-(6r+1)}\right)^{M_0}\le x^{-(5+8\varepsilon)}.
+\]
+起始瓦片数至多 $n_p$。
+
+\paragraph{(G3) 大窗口过密。} 若一个 $G'$ 窗口中除 $t$ 外有 $N_1$ 个点，则至少有 $j=N_1-1\ge6eG'\delta_1$ 个；故
+\[
+\binom{G'}j\delta_1^j
+\le\left(\frac{eG'\delta_1}{j}\right)^j
+\le6^{-j}\le x^{-(5+8\varepsilon)}.
+\]
+窗口总数至多 $n_p$。由于 $n_p\le n\le2x^{2+8\varepsilon}$，三类失败概率合计 $\le C_bx^{-2}$。又因 $n_p\ge x^{\varepsilon/4}$，且 $L_2$ 有界、$G'\ll x^{\varepsilon/8}\log x$，相关窗口不发生难以处理的跨周期卷绕。
+
+\paragraph{以期望值证明存在。} 定义
+\[
+V=\frac{(|T|-\delta_1n)^2}{2\delta_1n},
+\quad
+B_*=\frac{\sum_{p\in\PP}(\log p/p)
+\#\{t\in T:W_p(t,T)\text{ 不良好}\}}
+{4C_bx^{-2}\delta_1n\sum_{p\in\PP}(\log p/p)}.
+\]
+由方差和上述失败概率估计，$\mathbb EV\le1/2$、$\mathbb EB_*\le1/4$，于是存在某个具体的 $T$ 令 $V+B_*\le1$。这同时给出 $|T|$ 的双边界和 (III.32) 的加权失败点界。原文注明：对于非平凡狄利克雷特征的扩展，Lean 中会在不同陪集使用不同随机概率；本篇专门讨论 $\zeta$ 的情形，只需一个概率 $\delta_1$。
+
+\chapter*{核验清单与下辑衔接}\addcontentsline{toc}{chapter}{核验清单与下辑衔接}
+\begin{longtable}{p{.24\textwidth}p{.37\textwidth}p{.31\textwidth}}
+\toprule
+\textbf{原文结论} & \textbf{在本章中的处理} & \textbf{证明依赖 / 状态}\\\midrule\endhead
+定理 III.1.1（B） & 保留 (a)--(e)、选取次序、均方与尾项证明链 & 依赖已发表的 (Q1)--(Q4)；[原稿内推导]\\
+定理 III.2.1（C） & 保留 (III.20)--(III.29) 与六步骤推导 & 依赖标准 (Z1)--(Z3) 与 III.1(e)；[原稿内推导]\\
+定理 III.3.1（$T_2$） & 保留球面编码、密度界、短关系与轨道交点证明 & Behrend 型组合构造；[原稿内推导]\\
+定理 III.3.2（$T$） & 保留 (G1)--(G3)、概率事件与加权选择 & 独立随机选取；[原稿内推导]\\
+主不等式 (M) & 本章\textbf{没有}将三节结果组装为完整 (M) & 仍依赖 Lean 开发；原论文 III.4--III.9 继续讨论\\\bottomrule
+\end{longtable}
+\begin{caution}{不可替代的下一步}
+III.4--III.9 进入 theta 核的大小、惰性素数处的整除性、格、算术输入、迹公式及 Galois 上同调。即使这些章节全部逐句翻译，原论文仍有\textbf{被引用而非在本文独立证明}的关键算术输入。今后须将原文标记为 [quoted] 与 [conditional] 的内容原样注明，不能把“已解释”误写成“已独立证明”。
+\end{caution}
+\noindent\textbf{词汇对应：} auxiliary primes 辅助素数；primitive character 本原特征；exceptional real zero 异常实零点；zero-density estimate 零点密度估计；zero-free box 无零点盒；mean-square bound 均方界；inert prime 惰性素数；Frobenius orbit Frobenius 轨道；marked tile 已标记瓦片；Behrend construction Behrend 构造。
+\end{document}

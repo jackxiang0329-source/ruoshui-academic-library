@@ -1,0 +1,120 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第十辑},pdfauthor={中文数学译注与文献整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第十辑 · 计算与参考资料}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\emergencystretch=3em
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原稿第 #1 页}}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}\newcommand{\CC}{\mathbb C}
+\newcommand{\Sha}{\operatorname{Sha}}
+
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{计算说明（Computations）}\src{161}
+\section{原文脚本与对应数学实验}
+原稿明确说明，以下计算采用 Python，使用 \texttt{mpmath} 和 \texttt{sympy}。这些程序负责\textbf{重现文内数值例子}，并不是代替对任意大参数的证明。脚本名称保持与原稿完全一致；本次整理没有取得脚本源码，也\textbf{没有独立运行这些脚本}。
+\begin{longtable}{@{}p{55mm}p{92mm}@{}}\toprule
+脚本文件（原文名称） & 中文功能说明及对应章节\\\midrule\endfirsthead
+\toprule 脚本文件（原文名称） & 中文功能说明及对应章节\\\midrule\endhead
+\texttt{e1\_running\_example.py} & 计算平滑素数和 $G$、二次特征扭曲和 $G_\chi$、余项 $R_{q,d}$，以及 $q=3,d=23$ 的表格与 $P,M$ 的数值；涉及 I.1、I.5、I.6、II.4.1--4.3、II.5.2--5.3、II.6.7。\\
+\texttt{e1b\_check\_cells.py} & 用另一种方法交叉核对八个表格格的常数；见 II.5.2。\\
+\texttt{e2\_lemniscate.py}、\texttt{e2b\_size.py} & 计算双纽线函数的系数 $A_n$，核对其惰性素数整除性和增长规模；见 I.3、II.6.3。\\
+\texttt{e4\_sigma.py} & 计算 Weierstrass $\sigma$ 函数的高斯型大小，并展示该模型不具备所需全部整除性；见 II.6.5。\\
+\texttt{e5\_kronecker.py} & 对双纽线格的二元函数 $\sigma(z+w)/(\sigma(z)\sigma(w))$，试验其惰性素数处整除性和混合导数的大小；\textbf{原稿说明这些数值没有在正文引用}。\\
+\texttt{e6\_hecke\_theta.py} & 计算 $T_n$、周期常数和有理数 $r_k$；见 I.4.1。\\\bottomrule
+\end{longtable}
+\section{如何理解实验的证据强度}
+\begin{enumerate}
+\item \textbf{有限精度数值：}例如周期和某些 theta 常数的近似值，即使达到很多位精度也不自动构成任意阶的等式证明。
+\item \textbf{有限参数精确计算：}对素数、指数、矩阵维度做有限枚举，可以发现反例或帮助排除转写错误，但不能证明全部参数的统一命题。
+\item \textbf{形式化证明：}Lean 中的检查是另一类证据；本英文原稿依赖的程序化证明与前两类数值测试不是同一对象。必须另行审查精确假设、定义、声明依赖和最终定理的匹配情况。
+\end{enumerate}
+
+
+\chapter{文献目录（References）}\src{161--164}
+\section{使用方法和中文阅读线索}
+以下\textbf{56条书目信息保留原英文标题、原文简称、出版载体及年代}，便于逐一检索及与九辑的 [Alp26]、[Was82] 等短标签对照。个别源 PDF 的换行断词做了恢复；\textbf{没有重新核验论文 DOI、版次或定理的全部前提}，原稿自述尚有多处文献对应关系需要进一步核对。
+
+\begin{description}[leftmargin=2.8em,style=nextline,itemsep=1pt]
+\item[解析数论与素数分布] [Apo76]、[Dav00]、[MV07]、[Tit86]、[Lan05]、[Wei52]、[Pag35]、[TZ21] 等，为零点、显式公式和特征和估计提供传统背景。
+\item[形式群、复乘与模形式] [Deu41]、[Hon70]、[LT65]、[Dam70]、[Hur99]、[CS67]、[How79]、[Wei76] 等，关联 III.4 与 III.5 的算术结构。
+\item[迹公式与 theta 提升] [GGP12]、[GHY01]、[Jac86]、[Kud84]、[Ral87]、[Sie35] 等，关联大小与迹估计的输入。
+\item[上同调、Iwasawa 与 Galois 表示] [Was82]、[NSW00]、[Neu99]、[FW79]、[MW84]、[Kat04]、[Rub00]、[BS23] 等，为 III.9 的文献脉络提供出处。
+\end{description}
+\section{原稿完整参考文献列表}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.27}
+\begin{longtable}{@{}p{18mm}p{132mm}@{}}\toprule
+引用标签&英文书目信息（沿用原稿）\\\midrule\endfirsthead
+\toprule 引用标签&英文书目信息（沿用原稿）\\\midrule\endhead
+\texttt{[Alp26]}&L. Alpöge, [Remark on a proof of the Riemann hypothesis], with a formal proof in Lean 4, 20 November 2026. https://alpo.ge/remark.pdf.\\
+\texttt{[Apo76]}&T. M. Apostol, Introduction to Analytic Number Theory, Springer, 1976.\\
+\texttt{[Bar61]}&V. Bargmann, On a Hilbert space of analytic functions and an associated integral transform, Comm. Pure Appl. Math. 14 (1961), 187–214.\\
+\texttt{[BC04]}&J. Bellaïche and G. Chenevier, Formes non tempérées pour U (3) et conjectures de Bloch–Kato, Ann. Sci. École Norm. Sup. 37 (2004), 611–662.\\
+\texttt{[Beh46]}&F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, Proc. Nat. Acad. Sci. U.S.A. 32 (1946), 331–332.\\
+\texttt{[Bom65]}&E. Bombieri, On the large sieve, Mathematika 12 (1965), 201–225.\\
+\texttt{[Bom74]}&E. Bombieri, Counting points on curves over finite fields (d’après S. A. Stepanov), Séminaire Bourbaki, exp. 430 (1973), Lecture Notes in Math. 383, Springer, 1974.\\
+\texttt{[Bom87]}&E. Bombieri, Le grand crible dans la théorie analytique des nombres, 2nd ed., Astérisque 18, Soc. Math. France, 1987.\\
+\texttt{[Bos96]}&J.-B. Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres (d’après D. Masser et G. Wüstholz), Séminaire Bourbaki, exp. 795, Astérisque 237 (1996), 115–161.\\
+\texttt{[BS23]}&B. Bhatt and P. Scholze, Prismatic F-crystals and crystalline Galois representations, Camb. J. Math. 11 (2023), 507–562.\\
+\texttt{[Car12]}&A. Caraiani, Local-global compatibility and the action of monodromy on nearby cycles, Duke Math. J. 161 (2012), 2311–2413.\\
+\texttt{[Car14]}&A. Caraiani, Monodromy and local-global compatibility for l = p, Algebra Number Theory 8 (2014), 1597–1646.\\
+\texttt{[CH13]}&G. Chenevier and M. Harris, Construction of automorphic Galois representations, II, Camb. J. Math. 1 (2013), 53–73.\\
+\texttt{[Che52]}&P. L. Tchebichef, Mémoire sur les nombres premiers, J. Math. Pures Appl. 17 (1852), 366–390.\\
+\texttt{[CS67]}&S. Chowla and A. Selberg, On Epstein’s zeta-function, J. reine angew. Math. 227 (1967), 86–110.\\
+\texttt{[Dav00]}&H. Davenport, Multiplicative Number Theory, 3rd ed., revised by H. L. Montgomery, Springer, 2000.\\
+\texttt{[Dam70]}&R. M. Damerell, L-functions of elliptic curves with complex multiplication. I, Acta Arith. 17 (1970), 287–301.\\
+\texttt{[Deu41]}&M. Deuring, Die Typen der Multiplikatorenringe elliptischer Funktionenkörper, Abh. Math. Sem. Hansischen Univ. 14 (1941), 197–272.\\
+\texttt{[DH66]}&H. Davenport and H. Halberstam, The values of a trigonometrical polynomial at well spaced points, Mathematika 13 (1966), 91–96.\\
+\texttt{[Erd32]}&P. Erdős, Beweis eines Satzes von Tschebyschef, Acta Litt. Sci. Szeged 5 (1932), 194–198.\\
+\texttt{[FW79]}&B. Ferrero and L. C. Washington, The Iwasawa invariant µp vanishes for abelian number fields, Ann. of Math. 109 (1979), 377–395.\\
+\texttt{[Gal70]}&P. X. Gallagher, A large sieve density estimate near σ = 1, Invent. Math. 11 (1970), 329–339.\\
+\texttt{[GGP12]}&W. T. Gan, B. H. Gross and D. Prasad, Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups, Astérisque 346 (2012), 1–109.\\
+\texttt{[GHY01]}&W. T. Gan, J. P. Hanke and J.-K. Yu, On an exact mass formula of Shimura, Duke Math. J. 107 (2001), 103–133.\\
+\texttt{[Gra84]}&D. R. Grayson, Reduction theory using semistability, Comment. Math. Helv. 59 (1984), 600–634.\\
+\texttt{[HB95]}&D. R. Heath-Brown, A mean value estimate for real character sums, Acta Arith. 72 (1995), 235–275.\\
+\texttt{[Hon70]}&T. Honda, On the theory of commutative formal groups, J. Math. Soc. Japan 22 (1970), 213–246.\\
+\texttt{[How79]}&R. Howe, θ-series and invariant theory, in Automorphic Forms, Representations and L-functions, Proc. Sympos. Pure Math. 33, part 1, Amer. Math. Soc., 1979, 275–285.\\
+\texttt{[Hur99]}&A. Hurwitz, Über die Entwicklungskoeffizienten der lemniskatischen Funktionen, Math. Ann. 51 (1899), 196–226.\\
+\texttt{[Jac86]}&H. Jacquet, Sur un résultat de Waldspurger, Ann. Sci. École Norm. Sup. 19 (1986), 185–229.\\
+\texttt{[Kat04]}&K. Kato, p-adic Hodge theory and values of zeta functions of modular forms, Astérisque 295 (2004), 117–290.\\
+\texttt{[Kud84]}&S. S. Kudla, Seesaw dual reductive pairs, in Automorphic Forms of Several Variables (Katata, 1983), Progr. Math. 46, Birkhäuser, 1984.\\
+\texttt{[Kur92]}&M. Kurihara, Some remarks on conjectures about cyclotomic fields and K-groups of Z, Compositio Math. 81 (1992), 223–236.\\
+\texttt{[Lan05]}&E. Landau, Über einen Satz von Tschebyschef, Math. Ann. 61 (1905), 527–550.\\
+\texttt{[Leg08]}&A.-M. Legendre, Essai sur la théorie des nombres, 2nd ed., Paris, 1808.\\
+\texttt{[LT65]}&J. Lubin and J. Tate, Formal complex multiplication in local fields, Ann. of Math. 81 (1965), 380–387.\\
+\texttt{[Mon71]}&H. L. Montgomery, Topics in Multiplicative Number Theory, Lecture Notes in Math. 227, Springer, 1971.\\
+\texttt{[MV07]}&H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I. Classical Theory, Cambridge Univ. Press, 2007.\\
+\texttt{[MW84]}&B. Mazur and A. Wiles, Class fields of abelian extensions of Q, Invent. Math. 76 (1984), 179–330.\\
+\texttt{[Neu99]}&J. Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. 322, Springer, 1999.\\
+\texttt{[NSW00]}&J. Neukirch, A. Schmidt and K. Wingberg, Cohomology of Number Fields, 1st ed., Grundlehren Math. Wiss. 323, Springer, 2000.\\
+\texttt{[Pag35]}&A. Page, On the number of primes in an arithmetic progression, Proc. London Math. Soc. 39 (1935), 116–141.\\
+\texttt{[Ral87]}&S. Rallis, L-functions and the Oscillator Representation, Lecture Notes in Math. 1245, Springer, 1987.\\
+\texttt{[Rub00]}&K. Rubin, Euler Systems, Ann. of Math. Studies 147, Princeton Univ. Press, 2000.\\
+\texttt{[Sie35]}&C. L. Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935), 527–606.\\
+\texttt{[Sou03]}&C. Soulé, A bound for the torsion in the K-theory of algebraic integers, Doc. Math. Extra Vol. Kato (2003), 761–788.\\
+\texttt{[Sou79]}&C. Soulé, K-théorie des anneaux d’entiers de corps de nombres et cohomologie étale, Invent. Math. 55 (1979), 251–295.\\
+\texttt{[Ste69]}&S. A. Stepanov, On the number of points of a hyperelliptic curve over a finite prime field, Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.\\
+\texttt{[Stu76]}&U. Stuhler, Eine Bemerkung zur Reduktionstheorie quadratischer Formen, Arch. Math. 27 (1976), 604–610.\\
+\texttt{[Tit86]}&E. C. Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.\\
+\texttt{[TZ21]}&J. Thorner and A. Zaman, Refinements to the prime number theorem for arithmetic progressions, Math. Z. 306 (2024), article 54; arXiv:2108.10878.\\
+\texttt{[Was82]}&L. C. Washington, Introduction to Cyclotomic Fields, Graduate Texts in Math. 83, Springer, 1982.\\
+\texttt{[Wei52]}&A. Weil, Sur les “formules explicites” de la théorie des nombres premiers, Comm. Sém. Math. Univ. Lund, tome supplémentaire (1952), 252–265.\\
+\texttt{[Wei64]}&A. Weil, Sur certains groupes d’opérateurs unitaires, Acta Math. 111 (1964), 143–211.\\
+\texttt{[Wei76]}&A. Weil, Elliptic Functions according to Eisenstein and Kronecker, Springer, 1976.\\
+\texttt{[Wey25]}&H. Weyl, Theorie der Darstellung kontinuierlicher halb-einfacher Gruppen durch lineare Transformationen. I, Math. Z. 23 (1925), 271–309.\\
+\bottomrule\end{longtable}}
+
+\end{document}
