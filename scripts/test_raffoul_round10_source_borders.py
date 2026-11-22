@@ -69,7 +69,7 @@ class Round10SourceAndBoundary(unittest.TestCase):
         for level in levels:
             same=[seq for seq in paths if seq[0][1]==level]
             self.assertEqual(len(same),2)
-        self.assertIn("diag}(1,0.6)", FIG57.read_text())
+        self.assertIn("diag(1,0.6)", FIG57.read_text())
         self.assertIn("0.12",source)
         self.assertNotIn(r"采用$A=\operatorname{diag}(1.25,1)$",source)
 
