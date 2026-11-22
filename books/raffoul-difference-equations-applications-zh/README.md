@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：**献辞、前言、完整第1章、第2章（习题2.1—2.67）、第3章§3.1—§3.7（习题3.1—3.68）、第4章§4.1—§4.5（习题4.1—4.16）；第5章§5.1—§5.6（习题5.1—5.29）**。下一精准断点：原PDF物理**第345页下半§5.7《线性化》**。第5章其余、第6—7章、附录与全书总参考/索引尚未译；所有章节的最终数学终校、图2.4及5.1—5.7复绘、XeLaTeX/PDF视觉验收仍未通过。
+当前初译：**献辞、前言及完整第1—5章**（第5章§5.1—§5.8、习题5.1—5.51和本章参考文献均已接入TeX）。按用户明确要求，第5章§5.7起尚余的原书内容划分为**八份**，计划在`translation-batches-8.md`，目前第**1/8—2/8份**已经初译入库，接续点为原PDF物理**第391页第6章《Lyapunov functions》**。第6—7章、附录和全书总参考/索引仍待录入；全部章节仍未通过最终数学严审、完整TikZ图复绘、XeLaTeX及PDF视觉验收。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第345页下半§5.7线性化，正文式(5.7.1)起。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第391页第6章，按translation-batches-8.md第3/8份继续。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -89,3 +89,11 @@
 - `chapters/chapter-05-part-56.tex`、`chapter-05-part-56-exercises.tex`：§5.6二维相平面、原图5.4—5.7对应文字、习题5.26—5.29。
 
 本批新增原编号习题18题、原著例题10例，已直连`main.tex`并推送原GitHub私有仓库；原书印误经局部独立验算后明确区分原印与修正。原图仍待TikZ逐幅绘制，未经工作流或XeLaTeX真实编译通过的源码不得当作已验收PDF。
+
+## 2026-11-22 分八份翻译第一、二份已入库
+
+- `translation-batches-8.md`：用户要求的剩余内容8份连续计划、逐份页码边界与状态；
+- `chapters/chapter-05-part-57a.tex`、`chapter-05-part-57b.tex`、`chapter-05-part-57-exercises.tex`：第1份§5.7线性化、例5.16—5.19、习题5.30—5.39；
+- `chapters/chapter-05-part-58a.tex`、`chapter-05-part-58b.tex`、`chapter-05-part-58-exercises.tex`、`chapter-05-bibliography.tex`：第2份§5.8 Floquet理论、例5.20—5.23、习题5.40—5.51及参考文献。
+
+本轮新增46个源PDF物理页、22道编号习题和8个原著例题。全部新增TeX按原书顺序从main.tex引用，原书不同命题错误已分开记录在errata.md。初译完成不等于章节通过Q1—Q6终审，也不等于出版级PDF成功构建。
