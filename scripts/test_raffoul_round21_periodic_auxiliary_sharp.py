@@ -193,5 +193,76 @@ class RaffoulRound21PeriodicSharp(unittest.TestCase):
         self.assertIn(r"k\le\sqrt2-1",s)
 
 
+    def test_31_optimized_auxiliary_is_nonzero_below_one_third(self):
+        for k in (F(0),F(1,10),F(1,5),F(3,10),F(8,25),F(83,250)):
+            u=(1-3*k)/8
+            self.assertGreater(u,0)
+            self.assertLess(2*u,1)
+
+    def test_32_optimized_coefficients_at_k_zero(self):
+        self.assertEqual((1-3*F(0))/8,F(1,8))
+        self.assertEqual(sharp_kernel(F(1,8),F(2),F(0),2),F(1,3))
+        self.assertEqual(sharp_kernel(F(1,8),F(2),F(0),1),F(1,6))
+
+    def test_33_optimized_at_one_tenth(self):
+        k=F(1,10); u=(1-3*k)/8
+        self.assertEqual(u,F(7,80))
+        self.assertEqual(sharp_kernel(u,F(2),k,2),F(19,33))
+        self.assertEqual(sharp_kernel(u,F(2),k,1),F(157,660))
+
+    def test_34_optimized_at_one_fifth(self):
+        k=F(1,5); u=(1-3*k)/8
+        self.assertEqual(u,F(1,20))
+        self.assertEqual(sharp_kernel(u,F(2),k,2),F(7,9))
+        self.assertEqual(sharp_kernel(u,F(2),k,1),F(13,45))
+
+    def test_35_optimized_at_three_tenths(self):
+        k=F(3,10); u=(1-3*k)/8
+        self.assertEqual(u,F(1,80))
+        self.assertEqual(sharp_kernel(u,F(2),k,2),F(37,39))
+        self.assertEqual(sharp_kernel(u,F(2),k,1),F(253,780))
+
+    def test_36_optimized_near_one_third(self):
+        k=F(83,250); u=(1-3*k)/8
+        self.assertEqual(u,F(1,2000))
+        self.assertEqual(sharp_kernel(u,F(2),k,2),F(997,999))
+
+    def test_37_both_optimized_kernel_phases_are_strict(self):
+        for k in (F(0),F(1,10),F(1,5),F(3,10),F(8,25),F(83,250)):
+            u=(1-3*k)/8
+            for t in (1,2):
+                self.assertLess(sharp_kernel(u,F(2),k,t),1)
+
+    def test_38_even_margin_is_exact_positive(self):
+        for k in (F(0),F(1,10),F(1,5),F(3,10),F(8,25)):
+            u=(1-3*k)/8
+            self.assertEqual(1-2*u-(2*u+3*k),(1-3*k)/2)
+            self.assertGreater((1-3*k)/2,0)
+
+    def test_39_odd_margin_is_exact_positive(self):
+        for k in (F(0),F(1,10),F(1,5),F(3,10),F(8,25)):
+            u=(1-3*k)/8
+            self.assertEqual(1-2*u-(u+(1+u)*k),(5+3*k*k)/8)
+            self.assertGreater((5+3*k*k)/8,0)
+
+    def test_40_universal_sharp_obstruction_for_k_at_least_one_third(self):
+        for k in (F(1,3),F(2,5),F(1),F(2)):
+            for u in (F(-3),F(-1,10),F(1,20),F(3,2)):
+                for w in (F(-4),F(-1,10),F(1,5),F(2),F(3)):
+                    if u*w==1:continue
+                    self.assertGreaterEqual(sharp_kernel(u,w,k,2),1)
+
+    def test_41_optimal_auxiliary_approaches_zero_as_k_to_one_third(self):
+        self.assertEqual((1-3*F(1,3))/8,0)
+        # v(t) != 0 is part of the theorem, so k=1/3 is excluded
+        self.assertGreater((1-3*F(83,250))/8,0)
+
+    def test_42_source_states_optimized_iff_certification_threshold(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn("充要范围正好是",s)
+        self.assertIn(r"0\le k<\frac13",s)
+        self.assertIn(r"C_{\rm sharp}(2)",s)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
