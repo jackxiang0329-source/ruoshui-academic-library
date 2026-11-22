@@ -6,7 +6,7 @@ Source pages: PDF physical pp409, 419-422, 444-445, 480-486, 491-493,
 No third-party packages required. Tested: 16/16 passed on 2026-11-22.
 """
 from fractions import Fraction as Q
-from math import isclose, sqrt
+from math import acos, comb, cos, factorial, isclose, sqrt
 import unittest
 
 
@@ -144,6 +144,197 @@ class SourceGroundedMathQA(unittest.TestCase):
             prod *= 1 - Q(1, (n + 2) ** 2)
         self.assertEqual(prod, Q(62, 122))
         self.assertGreater(prod, Q(1, 2))
+
+
+
+class ChapterOneTwoRegressionQA(unittest.TestCase):
+    """Source-grounded Ch1 1.16-1.35 and Ch2 2.9-2.20 identities."""
+
+    @staticmethod
+    def falling(n, r):
+        result = 1
+        for j in range(r):
+            result *= n - j
+        return result
+
+    def test_1_16_forward_rational_difference(self):
+        for n in range(-8, 13):
+            if n in (1, 2, 3):
+                continue
+            f = lambda t: Q(t + 1, t * t - 5 * t + 6)
+            self.assertEqual(f(n + 1) - f(n),
+                             -Q(n + 5, (n - 1) * (n - 2) * (n - 3)))
+
+    def test_1_17_1_25_1_34_second_falling_differences(self):
+        for n in range(-4, 18):
+            for r in (4, 5):
+                d2 = (self.falling(n + 2, r)
+                      - 2 * self.falling(n + 1, r)
+                      + self.falling(n, r))
+                self.assertEqual(d2, r * (r - 1) * self.falling(n, r - 2))
+
+    def test_1_21_binomial_hockey_stick(self):
+        for m in range(10):
+            for n in range(11):
+                self.assertEqual(sum(comb(m + k, k) for k in range(n + 1)),
+                                 comb(m + n + 1, n))
+
+    def test_1_27_falling_factorial_sum(self):
+        for n in range(22):
+            self.assertEqual(sum(self.falling(k, 3) for k in range(1, n + 1)),
+                             self.falling(n + 1, 4) // 4)
+
+    def test_1_28_abel_summation(self):
+        x = lambda k: k * k + 1
+        y = lambda k: (-1) ** k * (k + 2)
+        for n in range(1, 15):
+            lhs = sum(x(k) * y(k) for k in range(1, n + 1))
+            rhs = (x(n + 1) * sum(y(k) for k in range(1, n + 1))
+                   - sum((x(k + 1) - x(k)) *
+                         sum(y(i) for i in range(1, k + 1))
+                         for k in range(1, n + 1)))
+            self.assertEqual(lhs, rhs)
+
+    def test_1_29_weighted_geometric_sum(self):
+        for a in (Q(0), Q(1, 2), Q(-2), Q(3)):
+            for n in range(1, 14):
+                lhs = sum((2 * k + 1) * a ** k for k in range(n))
+                rhs = ((1 + a - (2 * n + 1) * a ** n
+                        + (2 * n - 1) * a ** (n + 1)) / (1 - a) ** 2)
+                self.assertEqual(lhs, rhs)
+
+    def test_1_30_weighted_falling_antidifference(self):
+        def p(k):
+            return Q(32 * k ** 4 - 352 * k ** 3 + 1432 * k ** 2
+                     - 2612 * k + 1875, 128)
+        for k in range(-7, 27):
+            self.assertEqual(5 * p(k + 1) - p(k), self.falling(k, 4))
+
+    def test_1_31_five_consecutive_reciprocals(self):
+        self.assertEqual(sum(Q(1, self.falling(k + 5, 5))
+                             for k in range(1, 7)), Q(13, 6336))
+
+    def test_1_32_binomial_product_decomposition(self):
+        for k in range(5, 31):
+            self.assertEqual(comb(k, 6) * comb(k, 2),
+                             28 * comb(k, 8) + 42 * comb(k, 7)
+                             + 15 * comb(k, 6))
+
+    def test_1_33_second_binomial_product(self):
+        for k in range(5, 31):
+            self.assertEqual(comb(k, 5) * comb(k, 3),
+                             56 * comb(k, 8) + 105 * comb(k, 7)
+                             + 60 * comb(k, 6) + 10 * comb(k, 5))
+
+    def test_1_35_exponential_second_difference(self):
+        p = lambda n: (4 * n + 8) * Q(1, 2) ** n
+        for n in range(-5, 18):
+            self.assertEqual(p(n + 2) - 2 * p(n + 1) + p(n),
+                             n * Q(1, 2) ** n)
+
+    def test_2_9_logistic_r3_two_step_contraction_near_fixed_point(self):
+        g = lambda x: 3 * x * (1 - x)
+        for y in (Q(-1, 100), Q(1, 100)):
+            x = Q(2, 3) + y
+            self.assertLess(abs(g(g(x)) - Q(2, 3)), abs(y))
+
+    def test_2_12_reformed_logistic_parameters(self):
+        cases = ((100, Q(11, 10), 500, Q(1, 4400), Q(39, 44)),
+                 (1000, Q(31, 10), 6000, Q(21, 155000), Q(29, 155)),
+                 (1000, Q(17, 5), 6000, Q(3, 21250), Q(13, 85)))
+        for n1, r1, n2, c, d in cases:
+            self.assertEqual(c * n1 + d, 1 / r1)
+            self.assertEqual(c * n2 + d, 1)
+
+    def test_2_13_reciprocal_linearization(self):
+        c, d, x = Q(1, 10), Q(3, 5), Q(3)
+        for n in range(11):
+            expected = 1 / (d ** n / Q(3) + c * (1 - d ** n) / (1 - d))
+            self.assertEqual(x, expected)
+            x = x / (c * x + d)
+
+    def test_2_14_two_cycle_polynomial_factorization(self):
+        for r in (Q(2), Q(3), Q(7, 2), Q(4)):
+            g = lambda x: r * x * (1 - x)
+            for x in (Q(0), Q(1, 5), Q(1, 2), Q(3, 4)):
+                self.assertEqual(g(g(x)) - x,
+                                 (g(x) - x) *
+                                 (r ** 2 * x ** 2 - r * (r + 1) * x + r + 1))
+
+    def test_2_16_b_r2_exact_conjugacy(self):
+        for x0 in (Q(0), Q(1, 5), Q(1, 2), Q(3, 4)):
+            x = x0
+            for n in range(8):
+                self.assertEqual(x, Q(1, 2) * (1 - (1 - 2 * x0) ** (2 ** n)))
+                x = 2 * x * (1 - x)
+
+    def test_2_16_c_printed_cos_4n_is_false(self):
+        x0 = Q(1, 2)
+        source_at_n1 = (1 - cos(4 * acos(1 - 2 * float(x0)))) / 2
+        actual_at_n1 = 4 * x0 * (1 - x0)
+        self.assertTrue(isclose(source_at_n1, 0.0, abs_tol=1e-12))
+        self.assertEqual(actual_at_n1, 1)
+        self.assertFalse(isclose(source_at_n1, float(actual_at_n1), abs_tol=1e-12))
+
+    def test_2_16_c_correct_cos_2n_closed_form(self):
+        for x0 in (Q(0), Q(1, 4), Q(1, 2), Q(3, 4), Q(1)):
+            x = x0
+            theta = acos(1 - 2 * float(x0))
+            for n in range(7):
+                ans = (1 - cos(2 ** n * theta)) / 2
+                self.assertTrue(isclose(float(x), ans, abs_tol=1e-11),
+                                msg=f"x0={x0}, n={n}, x={x}, closed={ans}")
+                x = 4 * x * (1 - x)
+
+    def test_2_16_c_corrected_f_cos_sqrt(self):
+        for x0 in (0.0, 0.25, 0.5, 0.75, 1.0):
+            u = acos(1 - 2 * x0) ** 2
+            for n in range(7):
+                actual = (1 - cos(sqrt(4 ** n * u))) / 2
+                expected = (1 - cos(2 ** n * acos(1 - 2 * x0))) / 2
+                self.assertTrue(isclose(actual, expected, abs_tol=1e-12))
+
+    def test_2_16_a_rminus2_chebyshev_solution(self):
+        for x0 in (Q(-1, 2), Q(-1, 4), Q(0), Q(1, 2),
+                   Q(1), Q(5, 4), Q(3, 2)):
+            x = x0
+            theta = acos(float(x0) - 0.5)
+            for n in range(7):
+                closed = 0.5 + cos(2 ** n * theta)
+                self.assertTrue(isclose(float(x), closed, abs_tol=1e-11),
+                                msg=f"x0={x0} n={n}")
+                x = -2 * x * (1 - x)
+
+    def test_2_17_linear_affine_recurrence_special_cases(self):
+        for a in (Q(0), Q(1), Q(3, 2)):
+            b, initial = Q(5, 3), Q(2)
+            x = initial
+            for n in range(10):
+                expected = a ** n * initial + b * sum(a ** j for j in range(n))
+                self.assertEqual(x, expected)
+                x = a * x + b
+
+    def test_2_19_selected_initial_value_problems(self):
+        x = Q(5)
+        for n in range(7):
+            self.assertEqual(x, 6 * 2 ** n - n - 1)
+            x = 2 * x + n
+        x = Q(1)
+        for n in range(7):
+            self.assertEqual(x, Q(1, factorial(n)))
+            x /= n + 1
+
+    def test_2_20_riccati_denominator_and_singular_time(self):
+        for y0 in (Q(1, 2), Q(3), Q(-1, 2)):
+            y = y0
+            for n in range(8):
+                if 1 + n * y0 == 0:
+                    break
+                self.assertEqual(y, y0 / (1 + n * y0))
+                if 1 + y == 0:
+                    self.assertEqual(1 + (n + 1) * y0, 0)
+                    break
+                y = y / (1 + y)
 
 
 if __name__ == '__main__':
