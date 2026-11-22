@@ -1,0 +1,284 @@
+% Raffoul (2025) 原PDF物理479—488页；§7.2.1普通压缩与大压缩，
+% 定理7.2.2—7.2.5、定义7.2.4、例7.1、引理7.2—7.3。
+\subsection{压缩映射与大压缩映射}
+普通 Banach 压缩原理对于很多非线性差分方程相当有效，但在导数趋近1的函数附近不能取得一个统一的小于1的 Lipschitz 常数。
+原书从下列带立方非线性项的方程开始：
+\begin{equation}
+x(t+1)=-a(t)x(t)^3+l(t,x(t)),
+\tag{7.2.15}\label{eq:raffoul-7-2-15}
+\end{equation}
+其中 $l$ 关于状态变量连续且满足相应的小量条件。
+把它改写为
+\begin{equation}
+x(t+1)=-a(t)x(t)+a(t)\bigl[x(t)-x(t)^3\bigr]+l(t,x(t)).
+\tag{7.2.16}\label{eq:raffoul-7-2-16}
+\end{equation}
+若取辅助数列 $v(t)=-a(t)$，依照新参数变分公式得到
+\begin{equation}
+\boxed{
+x(t)=x_0\prod_{s=t_0}^{t-1}[-a(s)]
++\sum_{r=t_0}^{t-1}
+\left(a(r)[x(r)-x(r)^3]+l(r,x(r))\right)
+\prod_{s=r+1}^{t-1}[-a(s)].}
+\tag{7.2.17}\label{eq:raffoul-7-2-17}
+\end{equation}
+\emph{译校注：} 原著物理第480页的求积式把辅助系数 $-a(t)$
+换回 $a(t)$，但方程~\eqref{eq:raffoul-7-2-16} 的线性部分是
+$-a(t)x(t)$；若要保持公式与原方程等价，应在积中保留负号，
+或清楚改用带符号的辅助 $v$。
+
+若暂取 $l(t,x)\equiv0$，公式可写成
+\begin{equation}
+x(t)=x_0\prod_{s=t_0}^{t-1}[-a(s)]
++\sum_{r=t_0}^{t-1}a(r)[x(r)-x(r)^3]
+\prod_{s=r+1}^{t-1}[-a(s)].
+\tag{7.2.19}\label{eq:raffoul-7-2-19}
+\end{equation}
+对集合
+$S=\{\phi:\|\phi\|_\infty\le L\}$
+和 $L>0$，原著提出两个估计：
+\begin{equation}
+\left|x_0\prod_{s=t_0}^{t-1}v(s)\right|
++\sum_{r=t_0}^{t-1}
+\bigl(L|v(r)|+L^3|a(r)|\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|\le L,
+\tag{7.2.20}\label{eq:raffoul-7-2-20}
+\end{equation}
+\begin{equation}
+\sum_{r=t_0}^{t-1}
+\bigl(|v(r)|+3L^2|a(r)|\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\alpha<1.
+\tag{7.2.21}\label{eq:raffoul-7-2-21}
+\end{equation}
+它们分别用于保证映射不离开闭球及保证统一压缩。
+
+\begin{theorem}{普通压缩法处理立方项（原著定理7.2.2）}{raffoul-theorem-7-2-2}
+假设 $f(t,0)=0$、式~\eqref{eq:raffoul-7-2-10}、
+\eqref{eq:raffoul-7-2-20}与\eqref{eq:raffoul-7-2-21}成立。
+若 $l(t,x)\equiv0$，则方程~\eqref{eq:raffoul-7-2-15}
+有唯一有界解且零解稳定。
+若进一步满足~\eqref{eq:raffoul-7-2-11}，零解渐近稳定。
+\end{theorem}
+\begin{proof}
+设
+\begin{equation}
+(\mathcal P\phi)(t)=
+x_0\prod_{s=t_0}^{t-1}v(s)+
+\sum_{r=t_0}^{t-1}
+\bigl[v(r)\phi(r)-a(r)\phi(r)^3\bigr]
+\prod_{s=r+1}^{t-1}v(s).
+\tag{7.2.22}\label{eq:raffoul-7-2-22}
+\end{equation}
+\emph{译校注：} 这里展示原著式(7.2.22)的形式。
+若其被用来求解~\eqref{eq:raffoul-7-2-15}，
+需在参数变分的线性部分与被积项之间核对符号，
+以避免同一项重复。
+无论采用哪一种自洽分解，所需的映射上界来自
+\[
+|v(r)\phi(r)-a(r)\phi(r)^3|
+\le L|v(r)|+L^3|a(r)|.
+\]
+又因
+$|\phi_1^3-\phi_2^3|
+\le3L^2|\phi_1-\phi_2|$，
+有
+\[
+\|\mathcal P\phi_1-\mathcal P\phi_2\|_\infty
+\le\alpha\|\phi_1-\phi_2\|_\infty.
+\]
+由 Banach 压缩映射定理得唯一不动点；
+稳定性与渐近稳定性分别依定理7.2.1的方法证明。
+\end{proof}
+
+但立方映射
+$g(x)=x-x^3$ 在原点附近的导数 $g'(0)=1$，
+无法在任何含原点的邻域上取得统一的小于1的 Lipschitz 常数。
+因此普通压缩法有局限性。
+为克服此难点，下面采用\textbf{大压缩}。
+
+\begin{definition}{大压缩（原著定义7.2.4）}{raffoul-large-contraction}
+设 $(M,d)$ 是度量空间，
+$B:M\to M$。如果任意不同的
+$\phi,\varphi\in M$ 都满足
+\[
+d(B\phi,B\varphi)<d(\phi,\varphi),
+\]
+且任意 $\varepsilon>0$ 都存在
+$\delta=\delta(\varepsilon)\in(0,1)$，
+使
+\[
+d(\phi,\varphi)\ge\varepsilon
+\ \Longrightarrow\
+d(B\phi,B\varphi)\le\delta d(\phi,\varphi),
+\]
+则称 $B$ 为\textbf{大压缩映射}。
+\end{definition}
+
+\begin{theorem}{大压缩不动点原理（原著定理7.2.3）}{raffoul-large-contraction-fixed-point}
+设 $(M,\rho)$ 为完备度量空间，
+$B:M\to M$ 是大压缩映射。
+如果存在 $x\in M,L>0$ 使
+\[
+\rho(x,B^n x)\le L\qquad(n\ge1),
+\]
+则 $B$ 在 $M$ 中有唯一不动点。
+\end{theorem}
+\emph{译校说明：} 原书未在本章重证此定理；
+此处保留其假设，包括\emph{一个迭代轨道的有界性}，
+它不能随意删去。
+
+下一定理引自 Adivar 与 Raffoul 的工作，
+将大压缩的验证转化为对标量函数的易检查条件。
+设
+\begin{equation}
+H(x(u))=x(u)-h(x(u)),
+\tag{7.2.23}\label{eq:raffoul-7-2-23}
+\end{equation}
+其中 $\alpha\in(0,1]$ 固定，并定义
+\begin{equation}
+M_\alpha=\{\phi\in C(\mathbb R,\mathbb R):
+\|\phi\|_\infty\le\alpha\}.
+\tag{7.2.24}\label{eq:raffoul-7-2-24}
+\end{equation}
+原书列出：
+\begin{enumerate}
+\item[(H.1)] $h:\mathbb R\to\mathbb R$
+  在 $[-\alpha,\alpha]$ 连续，且在 $(-\alpha,\alpha)$ 可微；
+\item[(H.2)] $h$ 在 $[-\alpha,\alpha]$ 严格递增；
+\item[(H.3)] $\sup_{t\in(-\alpha,\alpha)}h'(t)\le1$。
+\end{enumerate}
+
+\begin{theorem}{Adivar--Raffoul 大压缩分类定理（原著定理7.2.4）}{raffoul-adivar-raffoul}
+若 $h$ 满足 (H.1)—(H.3)，
+则式~\eqref{eq:raffoul-7-2-23}
+所定义的 $H$ 在 $M_\alpha$ 上为大压缩映射。
+\end{theorem}
+
+\begin{example}{原著例7.1：幂函数的正反例}{raffoul-example-7-1}
+固定 $\alpha\in(0,1)$、$k\in\mathbb N$、
+$u\in(-1,1)$。
+\begin{enumerate}
+\item[(i)] 函数
+$\displaystyle h_1(u)=\frac1{2k}u^{2k}$
+不满足(H.2)：
+因为 $h_1'(u)=u^{2k-1}<0$ 在 $-1<u<0$，
+所以它不是整个对称区间上的严格递增函数；
+\item[(ii)] 函数
+$\displaystyle h_2(u)=\frac1{2k+1}u^{2k+1}$
+满足(H.1)—(H.3)：
+$h_2$ 连续、可微、严格递增，
+$h_2'(u)=u^{2k}\le\alpha^{2k}<1$。
+\end{enumerate}
+\end{example}
+
+定义
+\begin{equation}
+H(x)=x-x^3.
+\tag{7.2.25}\label{eq:raffoul-7-2-25}
+\end{equation}
+
+\begin{theorem}{立方映射的大压缩性（原著引理7.2）}{raffoul-lemma-7-2}
+设 $\|\cdot\|$ 为上确界范数，且
+\[
+M=\left\{\phi:\mathbb Z\to\mathbb R:
+\phi(0)=\phi_0,\ \|\phi\|_\infty\le\frac{\sqrt3}{3}\right\}.
+\]
+则由式~\eqref{eq:raffoul-7-2-25} 定义的映射 $H$
+是 $M$ 上的大压缩映射。
+\end{theorem}
+\begin{proof}
+取 $\alpha=\sqrt3/3$、$h(x)=x^3$。
+它满足(H.1)、(H.2)，并且
+$\sup_{|x|<\alpha}h'(x)=3\alpha^2=1$。
+因此由原著定理7.2.4得出结论。
+\end{proof}
+
+对 $\psi\in M$ 定义
+\begin{equation}
+(B\psi)(t)=
+\psi_0\prod_{s=0}^{t-1}a(s)+
+\sum_{s=0}^{t-1}
+a(s)H(\psi(s))
+\prod_{u=s+1}^{t-1}a(u).
+\tag{7.2.26}\label{eq:raffoul-7-2-26}
+\end{equation}
+
+\begin{theorem}{大压缩经线性积核保持（原著引理7.3）}{raffoul-lemma-7-3}
+假设对所有整数 $t\ge0$
+\begin{equation}
+\left|\psi_0\prod_{s=0}^{t-1}a(s)\right|
++\frac{2\sqrt3}{9}
+\sum_{s=0}^{t-1}
+\left|\prod_{u=s}^{t-1}a(u)\right|
+\le\frac{\sqrt3}{3}.
+\tag{7.2.27}\label{eq:raffoul-7-2-27}
+\end{equation}
+若 $H$ 是 $M$ 上的大压缩，
+则由~\eqref{eq:raffoul-7-2-26} 定义的 $B$
+也是 $M$ 上的大压缩。
+\end{theorem}
+\begin{proof}
+在 $|x|\le\sqrt3/3$ 上
+$|H(x)|=|x-x^3|\le2\sqrt3/9$。
+因此式~\eqref{eq:raffoul-7-2-27}
+保证 $B(M)\subseteq M$。
+由 $H$ 的大压缩性，
+$\|Bx-By\|_\infty\le\|x-y\|_\infty$。
+对每个固定 $\varepsilon>0$，
+若 $\|x-y\|_\infty\ge\varepsilon$，
+$H$ 给出严格因子 $\delta(\varepsilon)<1$。
+将它带入~\eqref{eq:raffoul-7-2-26} 的差值估计，
+并要求对应核绝对和适当有界，可推出
+$\|Bx-By\|_\infty\le\delta\|x-y\|_\infty$。
+故为大压缩。
+\end{proof}
+\emph{译校注：} 原书证明最后一步将
+$\|H(x)-H(y)\|$ 的大压缩因子直接移到带核的
+$B$ 上；若核的绝对和并非小于等于1，
+需要另外论证该因子不被核放大，否则
+“$H$ 大压缩即 $B$ 大压缩”并非无条件成立。
+
+\begin{theorem}{立方非线性方程的有界解（原著定理7.2.5）}{raffoul-theorem-7-2-5}
+如果式~\eqref{eq:raffoul-7-2-27}
+成立，且上述 $B$ 确实在 $M$ 上为大压缩，
+则式~\eqref{eq:raffoul-7-2-15} 在 $l(t,x)\equiv0$
+的情况下有一个唯一有界解。
+\end{theorem}
+\begin{proof}
+$M$ 是有界数列在上确界范数下的闭子集，因而完备。
+由~\eqref{eq:raffoul-7-2-27}，$B(M)\subseteq M$。
+如果 $B$ 为大压缩，则其任意轨道由于 $M$ 有界而有界，
+满足定理7.2.3的额外轨道条件；所以有唯一不动点。
+通过前面的参数变分公式核对映射与所研究原方程的等价性，
+可得到所声称的解。
+\end{proof}
+
+\subsection{周期解}
+下面用新的参数变分方法研究线性及非线性差分方程的周期解。
+与标准 Floquet 理论相比，作者希望不再要求部分经典系数条件，
+但固定点构造仍须检验映射保持周期性以及压缩条件。
+
+\begin{theorem}{周期函数空间的完备性（原著定理7.2.6）}{raffoul-theorem-7-2-6}
+设 $X$ 为全部实值 $T$ 周期函数所成的向量空间，
+配备最大范数
+\[
+\boxed{\|x\|_\infty=\max_{0\le t<T}|x(t)|}.
+\]
+则 $X$ 为 Banach 空间。
+\end{theorem}
+\begin{proof}
+$X$ 在逐点加法和数乘下是向量空间，
+且最大范数满足范数四公理。
+若 $\{x_j\}$ 为此范数下的 Cauchy 列，
+则在有限集合 $\{0,\ldots,T-1\}$ 上，
+$x_j(t)$ 逐点为 Cauchy 列，收敛于某实数 $x(t)$；
+有限多个坐标给出一致收敛。
+对任意 $t$，
+\[
+x(t+T)=\lim_{j\to\infty}x_j(t+T)
+=\lim_{j\to\infty}x_j(t)=x(t).
+\]
+因此极限函数仍为 $T$ 周期函数，
+并且属于 $X$，故 $X$ 完备。
+\end{proof}
