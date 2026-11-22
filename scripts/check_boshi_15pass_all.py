@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Boshi Jiayuan source QA, consolidated from 11 former independent scripts.
+"""Boshi Jiayuan source QA, consolidated from 14 former independent scripts.
 
 Run: python3 scripts/check_boshi_15pass_all.py --all
      python3 scripts/check_boshi_15pass_all.py --batch 08
@@ -797,6 +797,151 @@ def check_final():
     run()
 
 
+def check_zju2007():
+    # Preserved from scripts/check_boshi_zju2007_image_recovery_20261122.py
+    """Source-fidelity checks for ZJU 2007 mathematics analysis third-party PDF image.
+
+    Original PDF physical pages 475-482 contain exactly major labels 1..8;
+    these are 8 first-level majors, not 13 individually numbered subproblems.
+    This verifies TeX ID structure and source note, not an official exam stamp.
+    """
+    from pathlib import Path
+    import re
+    ROOT=Path(__file__).resolve().parents[1]
+    BASE=ROOT/"exams/graduate-entrance-problems"
+    ITEMS=[
+     ("forum-zju-2007-analysis-01-04.tex",range(1,5)),
+     ("forum-zju-2007-analysis-05-08.tex",range(5,9))
+    ]
+    def run():
+        main=(BASE/"main.tex").read_text(encoding="utf-8")
+        labels=[]
+        for fn,nums in ITEMS:
+            text=(BASE/fn).read_text(encoding="utf-8")
+            found=re.findall(r"\\begin\{examproblem\}\{([^}]+)\}",text)
+            expected=[f"forum:zju:2007:analysis:{j}" for j in nums]
+            assert found==expected,(fn,found,expected)
+            assert text.count(r"\begin{examproblem}")==4,fn
+            assert text.count(r"\end{examproblem}")==4,fn
+            assert text.count(r"\begin{examsolution}")==4,fn
+            assert text.count(r"\end{examsolution}")==4,fn
+            assert main.count(r"\input{graduate-entrance-problems/"+fn+"}")==1,fn
+            assert "第三方" in text or "非官方" in text
+            labels.extend(found)
+        assert len(labels)==len(set(labels))==8
+        f1=(BASE/ITEMS[0][0]).read_text(encoding="utf-8")
+        f2=(BASE/ITEMS[1][0]).read_text(encoding="utf-8")
+        assert r"\sup S=\frac32" in f1 and r"\inf S=-\frac32" in f1
+        assert r"f'_+(-1)" in f2 and r"\lim_{x\to1^-}f'(x)" in f2
+        assert r"\frac{n+1}{(b-a)^{n+1}}" in f2
+        print("PASS ZJU2007 PDF images475–482: 8 verified source-major IDs and Q/A pairs")
+        print("PASS master inclusion exactly once for both source TeX files")
+        print("SOURCE STATUS: third-party written solutions, not authenticated university paper")
+
+    run()
+
+
+def check_zju2015():
+    # Preserved from scripts/check_boshi_zju_2015_9source.py
+    """ZJU 2015 algebra source-page audit: 9 original major numbers from PDF 518-519.
+
+    Checks source-major IDs 1-9, pairings, one-time ElegantBook inclusions,
+    and explicit warning of the malformed original #2/#5 and incomplete #10.
+    This is structural QA, not official-paper authentication or PDF build proof.
+    """
+    from pathlib import Path
+    import re
+
+    ROOT = Path(__file__).resolve().parents[1]
+    BASE = ROOT / "exams" / "graduate-entrance-problems"
+    FILES = {
+        "forum-zju-2015-algebra-01-05.tex": list(range(1, 6)),
+        "forum-zju-2015-algebra-06-09.tex": list(range(6, 10)),
+    }
+    PAT = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
+
+    def check():
+        all_ids = []
+        main = (BASE / "main.tex").read_text(encoding="utf-8")
+        for fn, numbers in FILES.items():
+            src = (BASE / fn).read_text(encoding="utf-8")
+            expected = [f"forum:zju:2015:algebra:{i}" for i in numbers]
+            actual = PAT.findall(src)
+            assert actual == expected, (fn, actual)
+            for env in ("examproblem", "examsolution"):
+                assert src.count(r"\begin{" + env + "}") == len(expected), (fn, env)
+                assert src.count(r"\end{" + env + "}") == len(expected), (fn, env)
+            assert main.count(r"\input{graduate-entrance-problems/" + fn + "}") == 1
+            all_ids.extend(actual)
+        assert len(set(all_ids)) == len(all_ids) == 9
+        for path in BASE.glob("*.tex"):
+            if path.name in FILES or path.name == "main.tex":
+                continue
+            assert set(PAT.findall(path.read_text(encoding="utf-8"))).isdisjoint(all_ids), path
+        first = (BASE / "forum-zju-2015-algebra-01-05.tex").read_text(encoding="utf-8")
+        second = (BASE / "forum-zju-2015-algebra-06-09.tex").read_text(encoding="utf-8")
+        assert "反例" in first and "缺失前提" in first
+        assert "第10题" in second and "暂不计数" in second
+        ledger = (BASE / "PROGRESS.md").read_text(encoding="utf-8")
+        assert "2971" in ledger and "1012" in ledger and "863" in ledger
+        assert "2015" in (BASE / "SOURCE_GAPS.md").read_text(encoding="utf-8")
+        print("PASS ZJU2015 9 sourced original-major numbers, 9 independent solution environments")
+        print("PASS 2 unique main inputs, no historical ID collisions")
+        print("PASS malformed #2/#5 marked, incomplete #10 not counted")
+        print("NOTE source is a third-party PDF page, not authenticated official paper")
+
+    check()
+
+
+def check_nju2008():
+    # Preserved from scripts/check_graduate_entrance_20261122_nju2008_layout.py
+    """Prevent regression of 2008 Nanjing Univ. algebra multi-part question layout.
+
+    The original examproblem environment must hold *all* subquestions.
+    Answers must begin only in examsolution; a misplaced subquestion can
+    otherwise print inside the answer box and make the book unusable as an exam.
+    This structural test does NOT authenticate the source PDF or prove solutions.
+    """
+    from pathlib import Path
+    import re
+
+    ROOT = Path(__file__).resolve().parents[1]
+    BASE = ROOT / "exams" / "graduate-entrance-problems"
+    SOURCE = BASE / "forum-nju-2008-algebra.tex"
+    MAIN = BASE / "main.tex"
+    PAIR = re.compile(
+        r"\\begin\{examproblem\}\{(?P<id>[^}]+)\}"
+        r"(?P<question>.*?)\\end\{examproblem\}\s*"
+        r"\\begin\{examsolution\}(?P<answer>.*?)\\end\{examsolution\}",
+        re.S,
+    )
+
+    def check():
+        data = SOURCE.read_text(encoding="utf-8")
+        matches = list(PAIR.finditer(data))
+        assert len(matches) == 3, "three original first-level exam problems expected"
+        assert data.count(r"\begin{examproblem}") == 3
+        assert data.count(r"\begin{examsolution}") == 3
+        for n, match in enumerate(matches, start=1):
+            assert match.group("id") == f"forum:nju:2008:algebra:{n}"
+        for match in matches[1:]:
+            question, answer = match.group("question"), match.group("answer")
+            assert answer.strip().startswith("（1）"), "answer must start at part (1)"
+            for part in range(1, 7):
+                label = f"（{part}）"
+                assert question.count(label) == 1, ("missing/misplaced question", part)
+                assert answer.count(label) == 1, ("missing/misplaced answer", part)
+            assert question.index("（6）") < len(question)
+            assert answer.index("（6）") < len(answer)
+        entry = r"\input{graduate-entrance-problems/forum-nju-2008-algebra.tex}"
+        assert MAIN.read_text(encoding="utf-8").count(entry) == 1
+        print("PASS NJU2008 algebra 3 first-level questions and 3 answers")
+        print("PASS Q2/Q3 six complete subquestions each reside in question box")
+        print("PASS one ElegantBook input; no source ID or count was added")
+
+    check()
+
+
 CHECKS = {
     "01": check_batch01,
     "02": check_batch02,
@@ -809,6 +954,9 @@ CHECKS = {
     "09": check_batch09,
     "10": check_batch10,
     "final": check_final,
+    "zju2007": check_zju2007,
+    "zju2015": check_zju2015,
+    "nju2008": check_nju2008,
 }
 
 def main():
