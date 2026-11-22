@@ -23,6 +23,6 @@
 
 - 译著按 [书目](../translations/) 进入对应目录。项目说明中的编译参数、字体和验收条件随书维护。
 - 课程题库的主稿、检查脚本和命令见 [高校试题与题解](../exams/)。
-- 三种考研题源的真题和解析使用仓库内的 ElegantBook 4.7 中文模板。运行 `make graduate-entrance-problems`，生成 `build/graduate-entrance-problems/main.pdf`。
+- 考研数学分析和高等代数分别编译：[数学分析主稿](../exams/graduate-entrance-problems/analysis.tex)使用 make graduate-entrance-analysis，产生 build/graduate-entrance-analysis/analysis.pdf；[高等代数主稿](../exams/graduate-entrance-problems/algebra.tex)使用 make graduate-entrance-algebra，产生 build/graduate-entrance-algebra/algebra.pdf。make graduate-entrance-problems 同时构建两本。
 - 两套百图可分别从根目录执行 `make atlas-calculus`、`make atlas-complex`。命令先运行逐图检查，再生成 PDF。
 - 《未解决的数学分析和数论问题》随附历史模板和已有 PDF，见 [专题说明](../topics/open-analysis-and-number-theory/)。
