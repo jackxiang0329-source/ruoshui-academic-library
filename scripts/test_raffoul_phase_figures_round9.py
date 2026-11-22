@@ -90,12 +90,18 @@ class RaffoulOriginalPhaseFiguresRound9(unittest.TestCase):
         self.assertEqual(len(paths),3)
         for path in paths:verify_orbit(self,path,((.78,.30),(0,.78)),14)
 
-    def test_509_figure56_nonisolated_fixed_line(self):
+    def test_509_figure56_original_horizontal_outward_panel(self):
+        # Compare original PDF physical p339, Figure5.6(d):
+        # motion occurs along horizontal lines, away from the w2-axis.
+        # The previous test *self-certified a source-inaccurate panel*.
         paths=orbit_data(scopes(raw(6))[3])
-        self.assertEqual(len(paths),4)
+        self.assertEqual(len(paths),10)
         for path in paths:
-            verify_orbit(self,path,((1,0),(0,.62)),13)
-            self.assertLessEqual(abs(path[-1][1]),abs(path[0][1]))
+            verify_orbit(self,path,((1.25,0),(0,1)),13)
+            self.assertEqual(path[0][1],path[-1][1])
+            self.assertGreater(abs(path[-1][0]),abs(path[0][0]))
+        self.assertIn("diag}(1.25,1)",raw(6))
+        self.assertNotIn("diag}(1,0.62)",raw(6))
 
     def test_510_figure57_transverse_multiplier_arrows(self):
         text=raw(7)
