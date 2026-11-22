@@ -25,3 +25,7 @@
 
 书目与工程测试：原模板15方法定义＋官方来源/错书排除脚本20方法定义＝35项**非数学正文**方法定义，不等于35道数学题。没有取得作者更正文件本体或样章PDF正文，可信原版Q1=0、原题Q2=0、原图Q3=0，整书PDF、CI仍未验收。
 
+## 第24轮：作者官网样章防混淆（未新增数学原页）
+
+真实查看PDF https://www.math.unl.edu/~apeterson1/sample_book.pdf 的首页，确认书名是Dynamic Equations on Time Scales、作者Martin Bohner与Allan Peterson，非Kelley–Peterson Difference Equations第二版，已严格排除。独立来源报告见qa/2026-11-22-strict-qa-round24.md。该书数学原版Q1=0页、Q2=0题、Q3=0图；来源脚本新增6项，当前26项，加排版骨架15项共41个**非数学方法定义**，未取得真实Runner通过或正确同版原PDF正文。
+
