@@ -414,7 +414,8 @@
 
 承接第20轮主线a7c418d0770580862cbea270851d1a52eb0a49f9。已直接更新正式chapters/chapter-07-part-722.tex：证明原定理7.2.8的粗界(|a|+|v|+k)在原例7.2对于**任何非零2周期辅助v**均至少大于1（不是单一v选择失败）；提出并证明保留|a−v|+k的独立增强周期压缩定理，给v_even=1/10、v_odd=2、k=1/10的实际有效证书，核商5/8和21/80。这严格解释了原印判据不适用与周期唯一存在不是一回事，详见qa/2026-11-22-strict-qa-round21.md。
 
-新增scripts/test_raffoul_round21_periodic_auxiliary_sharp.py（30个Python unittest方法定义），纳入严格Actions并同步scripts/audit_raffoul_test_inventory.py最低阈值35份脚本、817方法定义；**不冒称全部817/817在Runner通过**。历史270道不同编号题Q2材料不重复计数，新英文源页Q1=0、整书XeLaTeX/PDF/CI完备证据未取得。
+新增scripts/test_raffoul_round21_periodic_auxiliary_sharp.py（42个Python unittest方法定义），纳入严格Actions并同步scripts/audit_raffoul_test_inventory.py最低阈值35份脚本、829方法定义；**不冒称全部829/829在Runner通过**。历史270道不同编号题Q2材料不重复计数，新英文源页Q1=0、整书XeLaTeX/PDF/CI完备证据未取得。
 
 下一断点：核对原英文第7.2.8粗界系数是否如现存译稿，继续研究第7章其它固定点与时滞边界、原版例6.19全部假设；争取真实CI和PDF成果。Kelley第二版Q0已有出版/作者一手校勘入口，需真正取得样章/更正正文后才可计Q1数学页。
 
+本轮进一步严格证明：精确残差核判据对原例7.2在任意非零辅助周期v下可严格压缩的充要范围是0≤k<1/3（对每个k<1/3取v_even=(1−3k)/8、v_odd=2；k≥1/3时任意v在偶相位核界≥1）。原固定v得到k<1/5只是非最优子范围；实际解的周期唯一性临界仍为k≤√2−1。相应测试脚本新增12个精确Fraction方法定义，故第21轮新增42项、Raffoul累计35脚本/829方法定义，不代表真实Runner全部通过。
