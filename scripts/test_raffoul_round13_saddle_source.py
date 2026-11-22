@@ -129,5 +129,17 @@ class RaffoulOriginalSaddlesRound13(unittest.TestCase):
         self.assertIn("鞍点",s)
 
 
+    def test_21_fig55f_positive_saddle_not_source_negative_reflection(self):
+        fig=(BOOK/"figures/raffoul-figure-5-5.tex").read_text(encoding="utf-8")
+        self.assertIn(r"\operatorname{diag}(0.68,1.28)",fig)
+        self.assertIn("不是",fig)
+        self.assertIn("源书反射模型对应关系",fig)
+        self.assertIn("Q1/Q3暂不通过",fig)
+        for n in range(20):
+            x,y=w(Q(17,25),Q(32,25),Q(1),Q(1),n)
+            self.assertGreater(x,0)
+            self.assertGreater(y,0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
