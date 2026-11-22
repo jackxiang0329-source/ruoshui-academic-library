@@ -155,3 +155,18 @@
 | critical / noncritical | 临界 / 非临界 | 存在/不存在非零周期齐次解 |
 | periodic forcing | 周期外力 | 非齐次周期系统 |
 | discrete Hill equation | 离散Hill方程 | 习题5.51 |
+
+## 第三份：第六章§6.1译名（2026-11-22）
+
+| English | 中文统一译法 |
+|---|---|
+| Lyapunov function / strict Lyapunov function | Lyapunov函数 / 严格Lyapunov函数 |
+| positive definite | 正定 |
+| variation of V / first difference | Lyapunov函数差分 / 一阶差分 |
+| open ball / compact annulus | 开球 / 紧致环带 |
+| bounded / uniformly bounded solution | 有界解 / 一致有界解 |
+| globally asymptotically stable (GAS) | 全局渐近稳定 |
+| radially unbounded | 径向无界 |
+| domain of attraction | 吸引域 |
+| invariant sublevel set | 不变子水平集 |
+| LaSalle invariance principle | LaSalle不变性原理（下一节） |
