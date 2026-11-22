@@ -1,0 +1,256 @@
+% Raffoul (2025) 原PDF物理第323—331页：§5.5扰动线性系统、
+% 离散Gronwall不等式，定理5.5.1—5.5.3、推论5.2—5.3、例5.15。
+\section{受扰动的线性方程组}
+
+本节先介绍\textbf{离散 Gronwall 不等式}，它可用于估计数列解的
+增长。随后用它分析受扰动线性系统的稳定性。
+
+\begin{theorem}{离散 Gronwall 不等式（原著定理 5.5.1）}{raffoul-discrete-gronwall}
+设 $\mathbb N_{n_0}=\{n_0,n_0+1,\ldots\}$，
+其中 $n_0$ 为固定的非负整数。
+设 $u(n),\alpha(n),\beta(n),\gamma(n)$ 在
+$n\in\mathbb N_{n_0}$ 上均非负，且满足
+\begin{equation}
+u(n)\le\alpha(n)+
+\beta(n)\sum_{s=n_0}^{n-1}\gamma(s)u(s).
+\tag{5.5.1}\label{eq:raffoul-5-5-1}
+\end{equation}
+则
+\begin{equation}
+\boxed{
+u(n)\le \alpha(n)+
+\beta(n)\sum_{s=n_0}^{n-1}
+\alpha(s)\gamma(s)
+\prod_{r=s+1}^{n-1}\bigl(1+\beta(r)\gamma(r)\bigr)
+},\qquad n\ge n_0.
+\tag{5.5.2}\label{eq:raffoul-5-5-2}
+\end{equation}
+空和为零、空积为一。
+\end{theorem}
+\begin{proof}
+定义
+\[
+\varphi(n)=\sum_{s=n_0}^{n-1}\gamma(s)u(s),
+\qquad\varphi(n_0)=0.
+\]
+则
+$\Delta\varphi(n)=\gamma(n)u(n)$。
+由式~\eqref{eq:raffoul-5-5-1}，
+\[
+\Delta\varphi(n)
+\le\gamma(n)\alpha(n)+\beta(n)\gamma(n)\varphi(n),
+\]
+亦即
+\begin{equation}
+\varphi(n+1)
+-\bigl(1+\beta(n)\gamma(n)\bigr)\varphi(n)
+\le\alpha(n)\gamma(n).
+\tag{5.5.3}\label{eq:raffoul-5-5-3}
+\end{equation}
+因为 $\beta(n)\gamma(n)\ge0$，可将式子乘以
+适当的正积分因子
+$\prod_{r=n_0}^{n}(1+\beta(r)\gamma(r))^{-1}$。
+从 $n_0$ 求和到 $n-1$，得
+\[
+\varphi(n)\le
+\sum_{s=n_0}^{n-1}\alpha(s)\gamma(s)
+\prod_{r=s+1}^{n-1}
+\bigl(1+\beta(r)\gamma(r)\bigr).
+\]
+代回
+$u(n)\le\alpha(n)+\beta(n)\varphi(n)$
+即得到式~\eqref{eq:raffoul-5-5-2}。
+\end{proof}
+
+由于 $1+L\beta\gamma(s)\le e^{L\beta\gamma(s)}$
+对非负参数成立，下面的推论尤其有用。
+
+\begin{theorem}{常数系数 Gronwall 估计（原著推论 5.2）}{raffoul-gronwall-constant}
+在定理 5.5.1 的条件下，若
+$\alpha(n)=\alpha$、$\beta(n)=\beta$ 为非负常数，则
+\[
+\boxed{
+u(n)\le\alpha
+\prod_{s=n_0}^{n-1}\bigl(1+\beta\gamma(s)\bigr)
+\le\alpha\exp\left(\beta\sum_{s=n_0}^{n-1}\gamma(s)\right)}.
+\]
+\end{theorem}
+
+\begin{theorem}{带前置系数的 Gronwall 估计（原著推论 5.3）}{raffoul-gronwall-factor}
+假设推论 5.2 的非负性条件成立，并且存在 $m>0$，
+使
+\[
+u(n)\le m\left[
+\alpha+\beta\sum_{s=n_0}^{n-1}\gamma(s)u(s)\right].
+\]
+则正确的估计为
+\[
+\boxed{
+u(n)\le m\alpha
+\prod_{s=n_0}^{n-1}\bigl(1+m\beta\gamma(s)\bigr)
+\le m\alpha\exp\left(m\beta\sum_{s=n_0}^{n-1}\gamma(s)\right)}.
+\]
+\end{theorem}
+\emph{译校注：} 原书物理第326页的推论5.3右端前因子
+印成 $\alpha$，但在 $n=n_0$ 时条件仅给出
+$u(n_0)\le m\alpha$，无法直接推出 $u(n_0)\le\alpha$
+（当 $m>1$ 时尤为明显）。
+此处恢复必需的因子 $m$，并保留来源记录。
+\begin{proof}
+直接把原假设改写为
+$u(n)\le m\alpha+
+(m\beta)\sum_{s=n_0}^{n-1}\gamma(s)u(s)$，
+应用推论 5.2 即得。
+\end{proof}
+
+考虑变系数齐次系统
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n),\qquad
+\mathbf x(n_0)=\mathbf x_0,\quad n\ge n_0\ge0,
+\tag{5.5.4}\label{eq:raffoul-5-5-4}
+\end{equation}
+其中 $A(n)$ 为 $k\times k$ 矩阵。
+添加一个线性扰动项 $B(n)\mathbf x(n)$，得到
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n)+B(n)\mathbf x(n),
+\quad\mathbf x(n_0)=\mathbf x_0.
+\tag{5.5.5}\label{eq:raffoul-5-5-5}
+\end{equation}
+本节的问题是：已知系统~\eqref{eq:raffoul-5-5-4}
+的零解具有某种稳定性，什么条件下能保证受扰动系统
+~\eqref{eq:raffoul-5-5-5} 仍保有这种稳定性？
+
+\begin{theorem}{可和扰动保持一致稳定（原著定理 5.5.2）}{raffoul-summable-perturbation-us}
+假设系统~\eqref{eq:raffoul-5-5-4} 的零解一致稳定，
+并且存在 $E>0$ 使
+\begin{equation}
+\boxed{\sum_{s=0}^{\infty}\|B(s)\|\le E}.
+\tag{5.5.6}\label{eq:raffoul-5-5-6}
+\end{equation}
+则受扰动系统~\eqref{eq:raffoul-5-5-5} 的全部解有界，
+其零解一致稳定。
+\end{theorem}
+\begin{proof}
+设 $\Phi(n)$ 是未扰动齐次系统的基本矩阵解，
+并假设所涉时刻的 $\Phi(n)$ 都可逆。
+由一致稳定性，存在与 $n,s$ 无关的常数 $M>0$，使
+\[
+\|\Phi(n)\Phi(s)^{-1}\|\le M,\qquad n\ge s.
+\]
+由原著定理 4.5.1 的参数变分公式，
+\[
+\mathbf x(n)=
+\Phi(n)\Phi(n_0)^{-1}\mathbf x_0+
+\sum_{s=n_0}^{n-1}
+\Phi(n)\Phi(s+1)^{-1}B(s)\mathbf x(s).
+\]
+取范数并应用一致稳定估计，
+\[
+\|\mathbf x(n)\|\le
+M\|\mathbf x_0\|+
+M\sum_{s=n_0}^{n-1}\|B(s)\|\,\|\mathbf x(s)\|.
+\]
+由 Gronwall 不等式，
+\[
+\begin{aligned}
+\|\mathbf x(n)\|
+&\le M\|\mathbf x_0\|
+\prod_{s=n_0}^{n-1}(1+M\|B(s)\|)\\
+&\le M\|\mathbf x_0\|
+\exp\left(M\sum_{s=n_0}^{n-1}\|B(s)\|\right)\\
+&\le M e^{ME}\|\mathbf x_0\|.
+\end{aligned}
+\]
+因此全部解有界，且对任意 $\varepsilon>0$
+取 $\delta=\varepsilon/(M e^{ME})$，即可得一致稳定。
+\end{proof}
+
+\emph{译校注：} 原著由“基本矩阵”直接使用每个
+$\Phi(s+1)^{-1}$，没有另列可逆性条件。更一般地可使用
+不含逆矩阵的状态转移乘积
+$U(n,s)=A(n-1)\cdots A(s)$，
+同样得到上述 Gronwall 估计而无需所有单步 $A(s)$ 可逆。
+
+\begin{example}{原著例 5.15：不满足可和条件的衰减扰动}{raffoul-example-5-15}
+考虑二阶差分方程
+\[
+y(n+2)+\frac12y(n)=0.
+\]
+令 $y_i(n)=y(n+i-1)$，$i=1,2$，写成系统
+\[
+\mathbf y(n+1)=A\mathbf y(n),
+\qquad
+A=\begin{pmatrix}0&1\\-\frac12&0\end{pmatrix}.
+\]
+特征值是 $\lambda=\pm i/\sqrt2$，
+其模为 $1/\sqrt2<1$；因而零解一致渐近稳定，
+特别也一致稳定。
+
+现在加上扰动，得到
+\[
+y(n+2)-\frac{2}{n+1}y(n+1)+\frac12y(n)=0.
+\]
+相应矩阵形式为
+\[
+\mathbf y(n+1)=
+\left[
+\begin{pmatrix}0&1\\-\frac12&0\end{pmatrix}
++\begin{pmatrix}0&0\\0&\frac2{n+1}\end{pmatrix}
+\right]\mathbf y(n).
+\]
+取 $B(n)=\begin{pmatrix}0&0\\0&2/(n+1)\end{pmatrix}$，
+可见
+\[
+\sum_{n=0}^{\infty}\|B(n)\|
+=\sum_{n=0}^{\infty}\frac2{n+1}=+\infty.
+\]
+虽然 $\|B(n)\|\to0$，但它\emph{不满足}定理 5.5.2
+的扰动可和条件；所以\emph{不能仅凭这个定理}确定受扰动
+系统的稳定性。
+
+\emph{译校注：} 原书称本例说明可和条件“必要”，
+但本例仅展示一个条件不满足的情形，
+并未证明受扰动系统不稳定，因而无法说明必要性；
+本定理所给的条件是\textbf{充分条件}。
+此外，原印写
+$|\pm i/\sqrt2|=1/2$，正确应为 $1/\sqrt2$；
+其“小于 1”的结论仍成立。
+\end{example}
+
+\begin{theorem}{可和扰动保持一致渐近稳定（原著定理 5.5.3）}{raffoul-summable-perturbation-uas}
+假设系统~\eqref{eq:raffoul-5-5-4} 的零解一致渐近稳定，
+即存在 $M>0$ 和 $\xi\in(0,1)$，使
+\[
+\|\Phi(n)\Phi(s)^{-1}\|\le M\xi^{n-s},
+\qquad n\ge s\ge0.
+\]
+若扰动满足式~\eqref{eq:raffoul-5-5-6}，
+则受扰动系统~\eqref{eq:raffoul-5-5-5} 的零解一致渐近稳定。
+\end{theorem}
+\begin{proof}
+与上一证明相同，先写变分公式并取范数，
+\[
+\|\mathbf x(n)\|
+\le M\xi^{n-n_0}\|\mathbf x_0\|
++M\sum_{s=n_0}^{n-1}
+\xi^{n-s-1}\|B(s)\|\,\|\mathbf x(s)\|.
+\]
+两边乘以 $\xi^{-n}$，令
+$u(n)=\xi^{-n}\|\mathbf x(n)\|$，便有
+\[
+u(n)\le M\xi^{-n_0}\|\mathbf x_0\|
++M\xi^{-1}\sum_{s=n_0}^{n-1}\|B(s)\|\,u(s).
+\]
+由 Gronwall 不等式及 $\sum\|B(s)\|\le E$，
+\[
+u(n)\le M\xi^{-n_0}\|\mathbf x_0\|
+\exp(M\xi^{-1}E).
+\]
+因此
+\[
+\boxed{
+\|\mathbf x(n)\|
+\le M e^{M\xi^{-1}E}\,\xi^{n-n_0}\|\mathbf x_0\|},
+\]
+这是一致的指数衰减估计，故零解一致渐近稳定。
+\end{proof}
