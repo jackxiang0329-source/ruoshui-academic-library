@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：**献辞、前言及完整第1—5章**（第5章§5.1—§5.8、习题5.1—5.51和本章参考文献均已接入TeX）。按用户明确要求，第5章§5.7起尚余的原书内容划分为**八份**，计划在`translation-batches-8.md`，目前第**1/8—2/8份**已经初译入库，接续点为原PDF物理**第391页第6章《Lyapunov functions》**。第6—7章、附录和全书总参考/索引仍待录入；全部章节仍未通过最终数学严审、完整TikZ图复绘、XeLaTeX及PDF视觉验收。
+当前初译：**献辞、前言及完整第1—5章，第6章§6.1（定义6.1.1—6.1.7、例6.1—6.10、习题6.1—6.13）**。按用户要求，剩余内容依据`translation-batches-8.md`划分为8份；目前第**1—3/8份已初译入库**，第4—8份尚待执行。下一精确断点是原PDF物理**第414页§6.2《LaSalle不变性原理》**。完整数学终审、旧图精确TikZ复绘、XeLaTeX和PDF视觉验收均未取得通过证据。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第391页第6章，按translation-batches-8.md第3/8份继续。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第414页下半§6.2 LaSalle invariance principle，按translation-batches-8.md第4/8份继续。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -97,3 +97,11 @@
 - `chapters/chapter-05-part-58a.tex`、`chapter-05-part-58b.tex`、`chapter-05-part-58-exercises.tex`、`chapter-05-bibliography.tex`：第2份§5.8 Floquet理论、例5.20—5.23、习题5.40—5.51及参考文献。
 
 本轮新增46个源PDF物理页、22道编号习题和8个原著例题。全部新增TeX按原书顺序从main.tex引用，原书不同命题错误已分开记录在errata.md。初译完成不等于章节通过Q1—Q6终审，也不等于出版级PDF成功构建。
+
+## 第3份（3/8）原PDF391—414页已初译入库
+
+- `chapters/chapter-06.tex`：第6章引言、§6.1前段、定义6.1.1—6.1.3、定理6.1.1—6.1.2、例6.1—6.3；
+- `chapters/chapter-06-part-61b.tex`：§6.1后段、定义6.1.4—6.1.7、定理6.1.3—6.1.4、例6.4—6.10；
+- `chapters/chapter-06-part-61-exercises.tex`：§6.1.2所有习题6.1—6.13及数学源印问题标注。
+
+新增24个源PDF物理页、13道习题、10个原著例题；并入main.tex。章6§6.2及后续尚未译。完整原书图、数学逐题终审和可编译PDF不作已通过声明。
