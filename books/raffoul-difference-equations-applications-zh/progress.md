@@ -451,3 +451,10 @@
 
 新增qa/2026-11-22-raffoul-source-identity-round25.md官方出版证据、qa/raffoul-source-provenance.json机器可核对台账及scripts/audit_raffoul_source_provenance.py检查；GitHub严审工作流单设Q0/Q1来源警告，与数学unittest结果隔离。下一轮应第一优先补用户原版文件真实性和页码映射、然后开展原文逐页严格对照。无正式Runner、XeLaTeX/PDF视觉新终验证据。
 
+
+## 2026-11-22 第25轮补充：例6.17闭球最优性和数学测试1009定义
+
+正式chapter-06-part-65a.tex新增例6.17的**原点中心最大前向不变闭球x²+y²≤3/4**和两步指数估计V_{n+2}≤3V_n/4；半径超过sqrt3/2时(0,R)严格一步出球。平方和恒等式已独立符号验算，原著先前的V0<1/2只是充分子范围，新增结果为独立译校加强。
+
+数学脚本scripts/test_raffoul_round25_example617_optimal_ball.py新增38个unittest定义，累计**39份脚本、1009个定义**（前轮38/971）；CI登记及AST闸门同步39/1009。曾发现几十步完全精确Fraction轨道分母爆涨导致工具中断/Runner超时风险，已修为有限步精确计算加长时浮点有容差回归；完整数学证明不依赖有限样本。来源真实性P0独立机器审计仍提示原书338印刷页与历史“物理544页”未建立映射，不能虚称本轮新增英语原页Q1认证。真实1009/1009Runner日志、整书XeLaTeX及PDF视觉待验。详细见qa/2026-11-22-strict-qa-round25.md及仓库qa/2026-11-22-raffoul-test-inventory-round25.md。
+
