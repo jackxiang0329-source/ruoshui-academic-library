@@ -153,3 +153,10 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 
 独立测试脚本scripts/test_kelley_second_ed_official_sources.py新增6个错误书样章身份检查，目前26个；加历史15个ElegantBook排版结构方法，共**41个工程/书目测试方法定义**，数学Q2仍为0，不混入Raffoul的971项；无真实远端41/41Runner成功或同版完整XeLaTeX/PDF视觉终验。
 
+
+## 第25轮：独立Q0同版来源硬隔离与CI审计（2026-11-22）
+
+官方第二版身份可由Elsevier（Walter G. Kelley、Allan C. Peterson）与作者大学主页索引确认，但正确版原书数学正文、重要更正与样章PDF本体仍未取得。独立机器状态qa/kelley-second-ed-source-provenance.json已标为correct_edition_source_unavailable，明确Q1同版数学原页**0**、Q2真实原题**0**、Q3原图**0**。已拒绝作者站点sample_book.pdf（实际上Bohner–Peterson的Dynamic Equations on Time Scales）和ErrataKPDEbook的另书The Theory of Differential Equations更正；不能因有共同Peterson作者而混用。
+
+新增scripts/audit_kelley_second_ed_source_provenance.py，接入独立.github/workflows/kelley-second-ed-scaffold-qa.yml的Q0警告步骤，对官方书名、作者、ISBN、错误样章清单与零源页状态提供机器检查。**不增加数学unittest方法定义**；本书仍是15模板+26来源=41个非数学测试方法定义，无真实41/41 Runner成功日志。详见qa/2026-11-22-strict-qa-round25.md。
+
