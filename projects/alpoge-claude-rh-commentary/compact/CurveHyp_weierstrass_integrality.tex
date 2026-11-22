@@ -1,0 +1,125 @@
+\Page{整 Weierstrass 模型的形式参数}{III.5；CompInv、CurveSer、CoeffMem}
+设 $\mathcal O$ 为特征零的完整离散赋值环，其分式域为 $K$，残余特征 $p\ge5$。取 Weierstrass 方程
+\begin{equation}\tag{C1}
+ W:\quad y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6,
+ \qquad a_i\in\mathcal O.
+\end{equation}
+在无穷远点附近采用参数 $t=-x/y$ 与 $w=-1/y$，则 $x=t/w,\ y=-1/w$。代入 (C1) 并乘以 $w^3$，得到
+\begin{equation}\tag{C2}
+ w=t^3+a_1tw+a_2t^2w+a_3w^2+a_4tw^2+a_6w^3.
+\end{equation}
+\textbf{引理 14（形式曲线级数的全次数整性）。} 方程 (C2) 在 $t\mathcal O[[t]]$ 中有唯一满足 $w\in t^3\mathcal O[[t]]$ 的解。写 $w=t^3U$，则
+\begin{equation}\tag{C3}
+ U=1+a_1tU+a_2t^2U+a_3t^3U^2+a_4t^4U^2+a_6t^6U^3,
+ \quad U\in1+t\mathcal O[[t]].
+\end{equation}
+于是
+\begin{equation}\tag{C4}
+ \epsilon(t):=U(t)^{-1}=\frac{t^3}{w(t)}\in1+t\mathcal O[[t]],
+ \qquad x(t)=t^{-2}\epsilon(t).
+\end{equation}
+\textbf{证明。} (C3) 的右端除常数 $1$ 外，每一项都含 $t$。因此写 $U=1+\sum_{n\ge1}u_nt^n$ 后，比较 $t^n$ 系数，$u_n$ 只依赖 $a_i$ 及 $u_1,\ldots,u_{n-1}$，且是它们的整系数多项式。递推给出唯一 $U\in1+t\mathcal O[[t]]$。其常数项为 $1$，故有唯一整系数乘法逆，得 (C4)。例如
+\[
+ \epsilon(t)=1-a_1t-a_2t^2-a_3t^3-(a_1a_3+a_4)t^4+O(t^5).
+\]
+上述递推不需要任何级数收敛半径估计。\hfill$\square$
+
+\textbf{形式逆元。} 椭圆曲线的负元公式
+$-(x,y)=(x,-y-a_1x-a_3)$ 给出
+\begin{equation}\tag{C5}
+ \iota(t)=\frac{-t}{1-a_1t-a_3w(t)}
+ \in-t+t^2\mathcal O[[t]],\qquad x(\iota(t))=x(t).
+\end{equation}
+原始 Lean 中分别以 \texttt{wSer}、\texttt{wU}、\texttt{xS}、\texttt{iSer} 表示 $w,U,\epsilon,\iota$；(C2)--(C5) 与这些定义逐项相符。
+
+\Page{二变量整性因子的构造}{III.5；CubeTwoR、BridgeCurve}
+记 $F(T,S)\in\mathcal O[[T,S]]$ 为 (C1) 的形式加法律，满足
+$F(T,S)=T+S+O((T,S)^2)$、$F(T,\iota(T))=0$。形式群律及其逆元的整系数性可由 Weierstrass 弦切线公式在原整环上逐次构造；以下论证仅使用这些性质与 (C4)--(C5)。
+
+\textbf{引理 15（形式代入的因子定理）。} 若 $g(S)\in S\mathcal O[[S]]$，则任何 $H(T,S)\in\mathcal O[[T,S]]$ 均满足
+\[
+ H(T,S)-H(g(S),S)=(T-g(S))Q(T,S)
+\]
+且 $Q\in\mathcal O[[T,S]]$。特别地，若 $H(g(S),S)=0$，则 $T-g(S)$ 整除 $H$。
+\textbf{证明。} 对单项式应用
+$T^n-g(S)^n=(T-g(S))\sum_{j=0}^{n-1}T^{n-1-j}g(S)^j$，再按总次数逐项求和；因 $g(0)=0$，每一系数只受有限多项影响。\hfill$\square$
+
+\textbf{定理 16（整系数双变量因子）。} 设 $\mathcal O$ 为特征零整环且 $2\ne0$。在上述形式群条件下，存在唯一 $c(T,S)\in\mathcal O[[T,S]]$，满足
+\begin{equation}\tag{C6}
+ S^2\epsilon(T)-T^2\epsilon(S)
+ =c(T,S)F(T,S)F(T,\iota(S)),
+ \qquad c(0,0)=-1.
+\end{equation}
+\textbf{证明。} 记 $D(T,S)=S^2\epsilon(T)-T^2\epsilon(S)$。显然 $D(S,S)=0$，由引理15得
+\begin{equation}\tag{C7}
+ D(T,S)=(T-S)Q_1(T,S),\qquad Q_1\in\mathcal O[[T,S]].
+\end{equation}
+另一方面，由 $x(\iota(S))=x(S)$ 及 $x(t)=t^{-2}\epsilon(t)$，在 $K((S))$ 中有
+\[
+ S^2\epsilon(\iota(S))=\iota(S)^2\epsilon(S),
+ \quad\text{从而}\quad D(\iota(S),S)=0.
+\]
+将 $T=\iota(S)$ 代入 (C7)，可得
+$\bigl(\iota(S)-S\bigr)Q_1(\iota(S),S)=0$。因 $\iota(S)-S=-2S+O(S^2)$ 在整环 $\mathcal O[[S]]$ 中非零，故 $Q_1(\iota(S),S)=0$。再用引理15，得到
+\begin{equation}\tag{C8}
+ D(T,S)=(T-S)(T-\iota(S))Q_2(T,S),
+ \qquad Q_2\in\mathcal O[[T,S]].
+\end{equation}
+
+\Page{整性因子的归一化与全次数结论}{III.5；CubeTwoR 的纸面推导}
+利用 $F(\iota(S),S)=0$ 与 $F(S,\iota(S))=0$，两次应用引理15，得到
+\begin{equation}\tag{C9}
+ \begin{aligned}
+ F(T,S)&=(T-\iota(S))V_+(T,S),\\
+ F(T,\iota(S))&=(T-S)V_-(T,S),
+ \end{aligned}
+ \quad V_\pm\in1+(T,S)\mathcal O[[T,S]].
+\end{equation}
+这里 $V_\pm(0,0)=1$ 来自 $F(T,S)=T+S+O(2)$ 和 $\iota(S)=-S+O(S^2)$。故 $V_\pm$ 均为整系数单位。
+
+将 (C8)、(C9) 相除，定义
+\begin{equation}\tag{C10}
+ \boxed{\quad c(T,S):=Q_2(T,S)\bigl(V_+(T,S)V_-(T,S)\bigr)^{-1}.\quad}
+\end{equation}
+则 $c\in\mathcal O[[T,S]]$ 且满足 (C6)。由 $\epsilon(0)=1$，$D$ 的次数二齐次部分为 $S^2-T^2$；而 (C9) 的乘积最低次部分为 $(T+S)(T-S)=T^2-S^2$，所以 $c(0,0)=-1$。由于 $F(T,S)F(T,\iota(S))$ 在 $K[[T,S]]$ 中非零，(C6) 的 $c$ 也唯一。定理16得证。\hfill$\square$
+
+\textbf{推论 16.1。} $-c\in1+(T,S)\mathcal O[[T,S]]$，因而
+\begin{equation}\tag{C11}
+ (-c)^{-1}\in1+(T,S)\mathcal O[[T,S]],\qquad
+ -\log(-c)\sim0.
+\end{equation}
+\textbf{证明。} 整系数单位的乘法逆仍在原形式级数环中。由于 $\exp(-\log(-c))=(-c)^{-1}$，(C11) 恰是指数整性同余的定义。\hfill$\square$
+
+本证明针对整系数 Weierstrass 模型完成了二变量因子 $c$ 的所有次数整性，而不需要逐项计算其高次系数。Lean 中 \texttt{CubeTwoR} 的实现采用整数上的通用 Weierstrass 模型、通用二变量整除，再经系数专门化进入实际曲线；(C7)--(C10) 给出了特征零整环上的另一种直接因子分解。
+
+\Page{Weierstrass 参数与 $\wp$ 坐标的匹配}{III.5；WpInU、BridgeCurve}
+对 $p\ge5$ 的局部域，$12\in\mathcal O^\times$。设 $b_2=a_1^2+4a_2$，并取正规化 Weierstrass 对数 $\ell(t)\in tK[[t]]$、解析 Laurent 级数 $\wp(u)=u^{-2}+P(u)$。实际坐标匹配为
+\begin{equation}\tag{C12}
+ x(t)=\wp(\ell(t))-\frac{b_2}{12}.
+\end{equation}
+原始 Lean 中 \texttt{WpInU} 从 \texttt{WpShape} 推出该形式恒等式；它与 (C4) 结合给出
+\begin{align}\tag{C13}
+ \wp(\ell(t))&=\frac{\epsilon(t)}{t^2}+\frac{b_2}{12},\\[-2pt]
+ \tag{C14}
+ t^2\bigl(1+\ell(t)^2P(\ell(t))\bigr)
+ &=\ell(t)^2\Bigl(\epsilon(t)+\frac{b_2}{12}t^2\Bigr).
+\end{align}
+\textbf{证明。} (C13) 直接来自 (C4) 与 (C12)。将 $\wp(u)=u^{-2}+P(u)$ 代入 (C13)，乘以 $t^2\ell(t)^2$，逐项移项即得 (C14)。\hfill$\square$
+
+\textbf{定理 17（真实整模型满足 $\operatorname{CurveHyp}$）。} 在 (C1) 的整系数模型、形式加法律以及坐标匹配 (C12) 的条件下，取
+\[
+ \boxed{\quad ep=\epsilon=xS(W),\qquad
+ c_0=\frac{b_2}{12},\qquad
+ c\text{ 由 (C10) 确定}.\quad}
+\]
+则 $ep\in1+t\mathcal O[[t]]$，$c\in\mathcal O[[T,S]]$ 且 $c(0,0)=-1$，并且 (C14)、(C6) 同时成立；这些正是 \texttt{CurveHyp} 的四个组成条件。
+
+这项结论把 $\operatorname{CurveHyp}$ 的整性部分归约到整 Weierstrass 系数、形式群的整系数加法与取逆，以及 $\wp$ 坐标匹配。Lean 对应路径为
+\[
+ \texttt{CoeffMem}+\texttt{WpInU}+\texttt{CubeTwoR}
+ \Longrightarrow\texttt{bridgeCurve\_of}
+ \Longrightarrow\texttt{BridgeCurve}.
+\]
+其中 (C2)--(C11) 已给出独立纸面证明；(C12) 仍依据形式均匀化的 \texttt{WpInU} 输入。由 \texttt{AddSgStar} 的 σ 加法公式及此前 (W7)--(W11)，便可继续进入 $\texttt{f1O}$ 的一阶双扩张结论。
+
+\noindent{\footnotesize\color{muted}源码：CompInv.lean；CurveSer.lean；FormalGroupConstCoeffZero.lean；BridgeJ.lean；TwoTorsionU.lean。}
