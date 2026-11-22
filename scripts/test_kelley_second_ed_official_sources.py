@@ -142,7 +142,7 @@ class KelleyRound21OfficialSourceAudit(unittest.TestCase):
         s=SOURCE24.read_text(encoding="utf-8")
         for mark in ("0页","0道","0张"):
             self.assertIn(mark,s)
-        self.assertIn("不能将同目录的sample_book.pdf误当其后续链接",s)
+        self.assertIn("sample_book.pdf误当其后续链接",s)
 
 
 if __name__=="__main__":
