@@ -156,10 +156,12 @@ class RaffoulRound19PeriodicZeroCoeff(unittest.TestCase):
         self.assertLess(k,F(1,3))
         self.assertLess(3*k,1)
 
-    def test_22_threshold_one_third_not_exact_dynamical_threshold(self):
-        self.assertLess(F(1,3),F(2,5))
-        # The latter is only a chosen parameter below sqrt(2)-1.
-        self.assertLess(F(2,5),F(1,2))
+    def test_22_classical_bound_is_stricter_than_exact_threshold(self):
+        k=F(2,5)
+        self.assertLess(F(1,3),k)
+        self.assertGreater(3*k,1)
+        # k(k+2)<1 proves k<sqrt(2)-1 without float approximation.
+        self.assertLess(k*(k+2),1)
 
     def test_23_nonzero_forcing_yields_nontrivial_periodic_orbit(self):
         self.assertNotEqual(EVEN,0)
