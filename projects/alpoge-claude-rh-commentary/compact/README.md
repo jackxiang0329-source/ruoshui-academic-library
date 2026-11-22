@@ -1,4 +1,13 @@
-# 黎曼猜想：证明思路（90页）
+# 黎曼猜想：证明思路（95页）
+
+## 95页版：AuxBlock8 上游计数与实际赋值条件
+
+- [95页独立源码](RH_Proof_95p_full.tex)
+- [95页模块化源码](RH_Proof_95p.tex)
+- [五页上游计数章节](AuxBlock8_Upstream_Counts.tex)
+- [Lean 上游依赖核查](AuxBlock8_Upstream_Audit.md)
+
+从 `AuxBlock8.Pf.stmtF` 追溯到六组计数来源，证明统一阈值、常数选取与服务素数加权求和；保留 `AdmF` 的全部前提，尤其 `adm6`、`adm7` 的 `LPprime` 局部赋值。主不等式 (M) 尚未独立闭合。
 
 ## 90页版：第一类局部计数与离散赋值格指数
 
