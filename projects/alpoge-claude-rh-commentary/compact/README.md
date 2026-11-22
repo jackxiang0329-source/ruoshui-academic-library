@@ -1,7 +1,19 @@
-# 黎曼猜想：证明思路（57页）
+# 黎曼猜想：证明思路（62页）
 
 本版在原49页稿基础上，补全 Weierstrass σ 加法公式与形式群立方整性的纸面推导；此前沿原44页稿推进局部算术整性，对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
 
+
+## 62页版新增：WpInU 与 σ 加法公式
+
+- [RH_Proof_62p_full.tex](RH_Proof_62p_full.tex)：与62页PDF一致的独立编译源码
+- [RH_Proof_62p.tex](RH_Proof_62p.tex)：引用各章的模块化主文件
+- [WpInU_AddSgStar_proof.tex](WpInU_AddSgStar_proof.tex)：本轮五页、定理18–21及证明
+- [CurveHyp_weierstrass_integrality_62.tex](CurveHyp_weierstrass_integrality_62.tex)：修订局部曲线章节的衔接语句
+
+在整 Weierstrass 模型上由不变微分构造对数坐标，证明 Laurent 解满足
+\(Z'^2=4Z^3-g_2Z-g_3\) 且唯一；由此建立 \(x(t)=\wp(\ell(t))-b_2/12\)（对应 Lean 的 WpInU）。再由弦切法导出 \(\wp(u\pm v)\) 的精确公式，比较两个 Laurent 单位的对数二阶导数，证明规范化 σ 加法公式（AddSigma）。二次因子 \(\exp(-s_2u^2/2)\) 在加法恒等式两侧完全抵消，故得到 AddSgStar。
+
+相应 Lean 来源：TwoTorsionIntegral.lean、WpShape.lean、CurveHyp.lean、PderivZeroZeroWeierstrassDifference.lean、FinalA.lean。以上局部恒等式不自动证明十一类损失 (III.138)、余体积 (S6) 或主不等式 (M)。
 
 ## 57页版新增：整 Weierstrass 模型的 CurveHyp 因子
 
