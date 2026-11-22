@@ -43,7 +43,13 @@ typical-problems-methods:
 	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) -bibtex \
 		-outdir=build/$@ books/typical-problems-methods/main.tex
 
-.PHONY: graduate-entrance-problems
-graduate-entrance-problems:
+.PHONY: graduate-entrance-problems graduate-entrance-analysis graduate-entrance-algebra
+graduate-entrance-problems: graduate-entrance-analysis graduate-entrance-algebra
+
+graduate-entrance-analysis:
 	TEXINPUTS="exams/:books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
-		-outdir=build/$@ exams/graduate-entrance-problems/main.tex
+		-outdir=build/$@ exams/graduate-entrance-problems/analysis.tex
+
+graduate-entrance-algebra:
+	TEXINPUTS="exams/:books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=build/$@ exams/graduate-entrance-problems/algebra.tex
