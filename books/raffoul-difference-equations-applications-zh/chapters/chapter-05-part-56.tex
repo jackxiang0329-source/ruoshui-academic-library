@@ -1,0 +1,230 @@
+% Raffoul (2025) PDF物理第333—344页，§5.6二维系统的相平面分析。
+% 原著图5.4—5.7需数值复绘/视觉对照；图注与数学分类已翻译，待Q3。
+\section{相平面分析}
+
+本节详细研究二维线性自治系统
+\begin{equation}
+X(n+1)=AX(n),
+\qquad
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\quad X(n)=\begin{pmatrix}x(n)\\y(n)\end{pmatrix},
+\tag{5.6.1}\label{eq:raffoul-5-6-1}
+\end{equation}
+其中 $A$ 为非奇异实矩阵。
+给定初始点 $X(0)=X_0$ 后，
+\[
+X(n)=A^nX_0.
+\]
+当 $n$ 变化时，平面中的点 $(x(n),y(n))$
+形成一条\textbf{轨道}，不同初值生成不同轨道。
+相平面图展示这些轨道及其运动方向。
+系统只有原点 $(0,0)$ 这一个平衡点：
+因为 $A$ 非奇异并不保证 $I-A$ 非奇异，
+所以这里按原著句意说“原点是平衡点”；
+若 $A$ 有特征值 $1$，还可能出现整条非零平衡点直线。
+（原书的“唯一”说法需要此额外条件。）
+
+回忆相似矩阵：
+若存在可逆矩阵 $P$，使
+$J=P^{-1}AP$，则 $J$ 是 $A$ 的一个实 Jordan 规范形式。
+原书列出三类可能：
+\begin{enumerate}
+\item[(1)] 当 $A$ 有两个实特征值 $\lambda_1,\lambda_2$，
+且有两个线性无关特征向量时，
+\[
+J=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix};
+\]
+\item[(2)] 当 $A$ 只有一个实特征值 $\lambda$，
+且只有一个线性无关特征向量时，
+\[
+J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix};
+\]
+\item[(3)] 当 $A$ 有共轭复特征值
+$\alpha\pm i\beta$（$\beta\ne0$）时，
+\[
+J=\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}.
+\]
+\end{enumerate}
+
+令 $X(n)=PW(n)$，则
+\[
+PW(n+1)=APW(n),\qquad
+\boxed{W(n+1)=P^{-1}APW(n)=JW(n)}.
+\]
+因此可在简化后的 $W=(w_1,w_2)^{\mathsf T}$
+坐标中研究相轨道，再通过可逆线性变换返回原坐标。
+
+\subsection*{实特征值}
+
+首先考虑
+$J=\operatorname{diag}(\lambda_1,\lambda_2)$。
+方程分解为
+\[
+w_1(n+1)=\lambda_1w_1(n),\qquad
+w_2(n+1)=\lambda_2w_2(n).
+\]
+若初值为 $W(0)=(w_{10},w_{20})^{\mathsf T}$，则
+\[
+w_1(n)=w_{10}\lambda_1^n,\qquad
+w_2(n)=w_{20}\lambda_2^n.
+\]
+在 $\lambda_1,\lambda_2>0$ 且初始坐标非零的情况下，
+把 $n=\ln(w_1(n)/w_{10})/\ln\lambda_1$
+代入第二式，得到原著公式
+\begin{equation}
+\boxed{
+w_2(n)=w_{20}
+\lambda_2^{\frac{\ln(w_1(n)/w_{10})}{\ln\lambda_1}}}.
+\tag{5.6.2}\label{eq:raffoul-5-6-2}
+\end{equation}
+\emph{译校注：} 式~\eqref{eq:raffoul-5-6-2}
+一般描述幂律\textbf{曲线}，不是原书文字所称的“直线”；
+只有特定参数才会成为直线。对于负特征值，
+$\ln\lambda_i$ 的实数形式未必有定义，
+不应照搬这条实对数公式。
+
+以下根据 $\lambda_1,\lambda_2$ 的取值分类，
+并沿用原著图5.4—5.7的术语。
+
+\paragraph{稳定结点（汇点）}
+当 $0<\lambda_1<\lambda_2<1$ 时，
+两分量都趋于零。若某初始坐标为零，
+轨道沿相应坐标轴趋向原点；
+若两个坐标均非零，
+轨道沿式~\eqref{eq:raffoul-5-6-2}
+描述的曲线趋向原点。
+原点是\textbf{渐近稳定结点}或\textbf{汇点}
+（sink），原著图5.4给出此类相图。
+
+\paragraph{不稳定结点（源点）}
+当 $\lambda_1>\lambda_2>1$ 时，
+任意非零的相应分量都增大，
+典型轨道离开原点并趋于无穷；
+原点称为\textbf{不稳定结点}或\textbf{源点}
+（source）。原书图5.5(e)画出了从原点向外的箭头。
+
+\paragraph{鞍点与反射}
+当 $0<\lambda_1<1<\lambda_2$ 时，
+$w_1$ 方向收缩，$w_2$ 方向扩张。
+除特殊初值外轨道最终离开原点，
+原点是\textbf{鞍点}，因而不稳定。
+原书在此处使用“源点、退化结点”的文字，
+但有一条稳定方向与一条不稳定方向时，
+严格的常用分类是鞍点。
+若 $-1<\lambda_1<0<1<\lambda_2$，
+收缩方向的坐标每一步还会改变符号，
+出现与坐标轴有关的反射；
+原书称为带反射的鞍点，参见图5.5(f)。
+当 $\lambda_1<-1$ 而 $\lambda_2>1$ 时，
+两个方向都扩张，其中负特征值方向伴随
+奇偶步交替反射，原书称为\textbf{带反射的源点}。
+
+\paragraph{一条平衡点直线}
+若 $\lambda_1=1$，且 $|\lambda_2|<1$，
+则
+\[
+W(n)=
+\begin{pmatrix}w_{10}\\w_{20}\lambda_2^n\end{pmatrix}.
+\]
+每个 $(w_1,0)$ 都是平衡点，
+其他轨道朝 $w_1$ 轴靠近；原书图5.7(a)
+将其称为\textbf{稳定平衡点直线}。
+若 $\lambda_1=1$、$|\lambda_2|>1$，
+则一般轨道远离这条平衡点直线，
+对应图5.7(b)的\textbf{不稳定平衡点直线}。
+\emph{译校注：} 原印仅写 $\lambda_2<1$，
+没有排除 $\lambda_2<-1$，
+但 $\lambda_2<-1$ 方向也会增长；
+严格的稳定范围应使用 $|\lambda_2|<1$。
+
+\paragraph{重合的实特征值且可对角化}
+当 $0<\lambda_1=\lambda_2<1$ 时，
+\[
+W(n)=\lambda_1^nW(0),
+\]
+所有非零轨道沿穿过原点的射线收缩，
+原点为\textbf{稳定星状结点}（原书图5.5(b)）。
+当 $\lambda_1=\lambda_2>1$ 时，
+轨道沿射线向外扩张，
+原点为\textbf{不稳定星状结点}
+（图5.5(a)）。
+
+\subsection*{只有一个线性无关特征向量的实重根}
+
+这时
+\[
+J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
+\qquad
+J^n=\begin{pmatrix}
+\lambda^n&n\lambda^{n-1}\\0&\lambda^n
+\end{pmatrix}.
+\]
+令 $W(0)=(w_{10},w_{20})^{\mathsf T}$，
+则
+\[
+\boxed{
+w_1(n)=w_{10}\lambda^n+
+n\lambda^{n-1}w_{20},\qquad
+w_2(n)=w_{20}\lambda^n.
+}
+\]
+若 $0<|\lambda|<1$，则
+$n|\lambda|^{n-1}\to0$，
+原点渐近稳定；当 $\lambda<0$ 时轨道
+因符号交替而具有反射特征。
+若 $|\lambda|>1$，则存在向外扩张轨道，
+原点不稳定。
+若 $|\lambda|=1$，非平凡 Jordan 块
+带来 $n\lambda^{n-1}$ 项，
+所以原点仍\textbf{不稳定}。
+原书写“当 $|\lambda|=1$ 时整个 $w_1$ 轴
+都是平衡点”，这一说法只在 $\lambda=1$ 时成立；
+若 $\lambda=-1$，轴上的非零点按两周期交替，
+并非不动点。
+
+\subsection*{复共轭特征值}
+
+设
+\[
+J=\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix},
+\quad
+\rho=\sqrt{\alpha^2+\beta^2},\quad
+\theta=\arg(\alpha+i\beta).
+\]
+则
+\[
+\boxed{
+W(n)=\rho^n
+\begin{pmatrix}
+\cos(n\theta)&\sin(n\theta)\\
+-\sin(n\theta)&\cos(n\theta)
+\end{pmatrix}
+\begin{pmatrix}w_{10}\\w_{20}\end{pmatrix}.}
+\]
+原书把角度简记为 $\theta=\tan^{-1}(\beta/\alpha)$；
+若 $\alpha\le0$，须选取正确象限，严格地说应使用
+复数的辐角函数而非无条件的单值反正切。
+
+由公式可得：
+\begin{enumerate}
+\item 若 $\rho=1$（即 $\alpha^2+\beta^2=1$），
+轨道位于以原点为中心、半径为
+$\sqrt{w_{10}^2+w_{20}^2}$ 的圆上，
+原点是\textbf{稳定中心}，但不渐近稳定；
+参见原书图5.5(d)。
+\item 若 $\rho<1$，轨道旋转的同时趋向原点，
+原点是\textbf{渐近稳定焦点}，
+对应原图5.5(c)；
+\item 若 $\rho>1$，轨道旋转并远离原点，
+原点是\textbf{不稳定焦点}，
+对应原图5.6(a)。
+\end{enumerate}
+
+\emph{图形Q3待办：} 原书本节图5.4为稳定汇点；
+图5.5给出多种结点、焦点与鞍点；
+图5.6含螺旋、退化结点与稳定结点；
+图5.7为稳定和不稳定平衡点直线。
+本文件忠实录入分类依据、公式、图注与引用，
+但\textbf{尚未将四组相图逐幅复绘成TikZ及与原PDF作版面核验}。
+源图在原PDF物理第337—341页，详见
+\texttt{figure-audit.md}。
