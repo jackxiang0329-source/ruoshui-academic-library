@@ -25,7 +25,9 @@ def check_exams() -> tuple[int, int]:
     totals = Counter()
     for subject, count in (("analysis", 20), ("algebra", 10)):
         master = (EXAMS / f"{subject}.tex").read_text(encoding="utf8")
-        chapter_inputs = INPUT.findall(master)
+        all_inputs = INPUT.findall(master)
+        assert all_inputs.count('shared-preamble.tex') == 1, subject
+        chapter_inputs = [name for name in all_inputs if name.startswith('chapters/')]
         expect = [f"chapters/{subject}/{n:02d}.tex" for n in range(1, count + 1)]
         expect.append(f"chapters/{subject}/{'21' if subject == 'analysis' else '11'}-original.tex")
         assert chapter_inputs == expect, (subject, "out-of-order/missing chapter inputs")
