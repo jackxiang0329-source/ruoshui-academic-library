@@ -52,3 +52,28 @@
 | higher-order difference equation | 高阶差分方程 | §2.3 |
 | characteristic equation | 特征方程 | §2.4 |
 | distinct real roots | 互异实根 | §2.4.1 |
+
+## 第二章§2.5—第三章§3.3新增术语（2026-11-22）
+
+| 英文原术语 | 统一中文 | 位置 |
+|---|---|---|
+| method of undetermined coefficients | 待定系数法 | §2.5 |
+| forcing function | 强迫函数 | §2.5 |
+| particular solution / complementary solution | 特解 / 齐次通解 | §2.5 |
+| variation of parameters | 参数变分法 | §2.6 |
+| Cramer's rule | Cramer法则 | §2.6 |
+| Riccati difference equation | Riccati差分方程 | §2.8 |
+| rationally homogeneous difference equation | 有理齐次型差分方程 | §2.8 |
+| log transformation / linearization | 对数变换 / 线性化 | §2.8 |
+| one-sided / two-sided z-transform | 单边 / 双边Z变换 | §3.1 |
+| exponential order | 指数阶 | §3.1 |
+| region of convergence | 收敛域 | §3.1—§3.3 |
+| sampling / sifting property | 取样/筛选性质 | §3.2 |
+| unit step sequence | 单位阶跃数列 | §3.2 |
+| unit impulse sequence | 单位冲激数列 | §3.2 |
+| scaling / shifting | 伸缩 / 平移 | §3.3 |
+| delayed unit step sequence | 延迟单位阶跃数列 | §3.3 |
+| initial value theorem | 初值定理 | §3.3 |
+| final value theorem | 终值定理 | §3.3，注意额外适用条件 |
+| periodic sequence | 周期数列 | §3.3 |
+| bilateral transform / annulus | 双边变换 / 收敛环带 | §3.3 |
