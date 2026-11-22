@@ -200,5 +200,41 @@ class RaffoulChapter2MiddleQA(unittest.TestCase):
 
 
 
+    def test_201_affine_shifted_start_and_zero_a(self):
+        starts = (-3, 0, 5)
+        for n0 in starts:
+            for a,b,x0 in ((Q(0),Q(2),Q(-3)),(Q(1),Q(4),Q(7)),(Q(3,2),Q(-5),Q(2))):
+                def closed(n):
+                    m=n-n0
+                    if a==1:
+                        return x0+m*b
+                    return a**m*x0+b*(a**m-1)/(a-1)
+                self.assertEqual(closed(n0),x0)
+                for n in range(n0,n0+12):
+                    self.assertEqual(closed(n+1),a*closed(n)+b)
+
+    def test_202_three_initial_value_problems(self):
+        xa=lambda n:11*2**n-5
+        xb=lambda n:5*n+16
+        xc=lambda n:Q(34,3)*4**(n-2)-Q(7,3)
+        self.assertEqual(xa(0),6)
+        self.assertEqual(xb(-2),6)
+        self.assertEqual(xc(2),9)
+        for n in range(11):
+            self.assertEqual(xa(n+1),2*xa(n)+5)
+            self.assertEqual(xb(n-1),xb(n-2)+5)
+            self.assertEqual(xc(n+3),4*xc(n+2)+7)
+
+    def test_203_superposition_with_variable_coefficient(self):
+        a=lambda n:Q(n+2,n+3)
+        x1=lambda n:Q(n*n+1)
+        x2=lambda n:Q(3*n-7)
+        z=lambda n:x1(n)+x2(n)
+        for n in range(12):
+            b1=x1(n+1)-a(n)*x1(n)
+            b2=x2(n+1)-a(n)*x2(n)
+            self.assertEqual(z(n+1),a(n)*z(n)+b1+b2)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
