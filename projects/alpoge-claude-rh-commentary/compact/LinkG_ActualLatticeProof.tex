@@ -1,0 +1,180 @@
+\Page{局部格不等式的真实输入}{III.6；LinkG\_at、loss\_bound\_at}
+取同一实际算术记录 $D,L,X$，并置
+\[
+\mathcal P=\operatorname{PsAt}(L),\quad J=\operatorname{lifts}(D),
+\quad \mathcal T=\operatorname{TTv}(D),\quad m=|J|.
+\]
+令 $p\in\mathcal P$ 为服务素数，$w$ 是 $p$ 上方地方。写
+$A_{j,t,p}=L.\mathrm{vonMangoldtClassSum}(j,t,p)$，
+$\ell_p=\mathrm{loG}(L,C,b_o;p)$，
+$f_p=\mathrm{flG}(L,C;p)$。
+\textbf{命题 22（真实局部比较）。}
+若 $\mathrm{PtH}(X,K,C_r)$ 和 $\mathrm{LinkG\_at}(X,K,C,b_o)$ 成立，则
+\begin{equation}\tag{L1}
+\sum_{j\in J}\sum_{t\in L.\mathrm{TTw}(w)}
+   (A_{j,t,p}-\ell_p)-m f_p
+\le \sum_{j\in J}L.\mathrm{gain}(j,w)-L.\mathrm{tau}(w).
+\end{equation}
+\textbf{证明。} $p\in\mathcal P$ 保证惰性，$\mathrm{served}$ 的判定与
+$\mathrm{PtH}$ 的支撑条件给出 $p\le X''$ 以及 $w\in\operatorname{supp}(L)$。
+因此 $\mathrm{LinkG\_at}$ 的第三项恰适用于这一 $w$，其局部比较不等式即 (L1)。\hfill$\square$
+
+该项还要求 $0\le L.\mathrm{gain}(j,w)\le 4|\mathcal T|a/p$；
+这一增益大小界与 (L1) 是两个不同的假设。
+$\mathrm{lossHyp\_at}$ 只负责传递它们，并不重新证明真实局部格估计。
+
+\Page{奇次幂求和与标签重编号}{III.6；ask\_at、card\_TTv}
+在真实定义中
+\[
+ I_{j,t,p}=\{e:0\le e<\operatorname{Nat.log}(p,a_t)+2,\quad e\ {\rm odd}\}.
+\]
+对应 $L.\mathrm{vonMangoldtClassSum}$ 的截断奇次幂求和。
+\textbf{引理 23（奇数筛选）。}
+任给有限指标集 $I$ 与函数 $F$，有
+\[
+ \sum_{e\in I,\ e\ {\rm odd}}F(e)
+ =\sum_{e\in I}\mathbf1_{\{e\ {\rm odd}\}}F(e).
+\]
+\textbf{证明。} 按奇偶二分 $I$，偶数项在右边为零，其余项逐项相等。\hfill$\square$
+
+若 $\mathrm{PtH.fills}$ 证明真实权重与填充权重一致，
+\[
+ \omega_{j,t,p,e}
+ =\operatorname{fill}_X(j,\operatorname{partner}(p,t,e)),
+\]
+则通过相同的奇数集合及上式，逐项得到
+\begin{equation}\tag{L2}
+ \operatorname{askAt}(I_{j,t,p},a_t,p,\omega)
+ =L.\mathrm{vonMangoldtClassSum}(j,t,p).
+\end{equation}
+\textbf{引理 24（单射重编号）。} 若 $\jmath:S\hookrightarrow T$ 是有限集单射，则
+\begin{equation}\tag{L3}
+ \sum_{y\in\jmath(S)}F(y)=\sum_{x\in S}F(\jmath(x)).
+\end{equation}
+\textbf{证明。} 单射在其像上是双射，换元即得。\hfill$\square$
+源码的 $t\mapsto t.\mathrm{val}$ 正是该单射。
+$\mathrm{PtH.fills}$ 还保证服务标签集 $L.\mathrm{TTw}(w)$
+映为 $\mathrm{ldAt.TTp}(p)$；只有集合的基数相等不足以推出这一识别。
+
+\Page{局部亏量传到实际损失数据}{III.6；loss\_bound\_at、lossHyp\_at}
+定义
+\[
+ A^*_{j,n,p}=\operatorname{askAt}(I_{j,n,p},a_n,p,\omega),
+ \quad g^*_{j,p}=\operatorname{gainQ}(X,K;j,p),\quad
+ \tau^*_p=\operatorname{tauP}(X,K;p).
+\]
+\textbf{定理 25（服务素数的抽象亏量）。}
+在 (L1)、(L2)、(L3) 和 $\mathrm{PtH.fills}$ 的同一性前提下，
+$\mathrm{served}$ 类素数满足
+\begin{equation}\tag{L4}
+ \sum_{j\in J}\sum_{n\in\mathrm{ldAt.TTp}(p)}
+ (A^*_{j,n,p}-\ell_p)-m f_p
+ \le\sum_{j\in J}g^*_{j,p}-\tau^*_p .
+\end{equation}
+\textbf{证明。} $\mathrm{served}$ 意味着 $p\notin L.\mathrm{drop}$，
+故 $g^*_{j,p}=L.\mathrm{gain}(j,w)$；
+填充条件同时给出 $\tau^*_p=L.\mathrm{tau}(w)$。
+利用 (L3) 换元，再按 (L2) 逐项替换 $A^*$，
+(L4) 两端分别化为 (L1) 两端。\hfill$\square$
+
+对于非服务素数，$p\in L.\mathrm{drop}$ 使
+$g^*_{j,p}=0$；但 $\tau^*_p=0$ 还依赖
+$\mathrm{NoGain}\Rightarrow\mathrm{VV}=\varnothing$，
+对应源码中的 $\texttt{pc\_VV\_empty}$ 和
+$\texttt{nonserved\_zero}$。
+因此这一步不是仅靠素数分类定义便能完成。
+$\mathrm{ParametersHyp}$ 的其他分量还要求
+$\mathrm{UnitRule}$、指数权重、区间、损失上包络及小素数幂次条件。
+Lean 的 $\texttt{lossHyp\_at}$ 按这些分量调用
+$\texttt{side\_at}$、$\texttt{served\_le}$、$\texttt{high\_gt}$、
+$\texttt{nonserved\_zero}$ 和 $\texttt{loss\_bound\_at}$。
+
+\Page{有限地方与素数的两次换元}{III.6；Ga\_at、IO\_at、ASK\_at}
+\textbf{引理 26（纤维求和）。}
+设有限地方集 $\mathcal W$ 按残余特征 $p_w$ 分组，
+函数 $h(p)$ 在选定的 $\mathcal P$ 外为零，并设
+$\lambda_p=\sum_{w\in\mathcal W,\ p_w=p}e_w$。则
+\begin{equation}\tag{L5}
+ \sum_{w\in\mathcal W}e_wh(p_w)
+ =\sum_{p\in\mathcal P}\lambda_ph(p).
+\end{equation}
+\textbf{证明。} 有限和按 $p_w$ 的纤维划分，
+每一纤维内 $h(p_w)$ 不变，可提出内层求和，得到 (L5)。\hfill$\square$
+
+在当前算术家族中，地方权重的精确正规化取自
+$\texttt{sum\_places}$。不能将普通惯性度、分歧指数或
+$\log p$ 不加说明地互换。
+\textbf{定理 27（两个实际量的一致识别）。}
+在 $\mathrm{PtH}$ 的填充、支撑和零延拓条件下，有
+\begin{equation}\tag{L6}
+\begin{gathered}
+ \mathrm{Ga}(\mathrm{ldAt}(X,K,C,b_o);J)=L.\mathrm{Ga},\\
+ \sum_{p\in\mathrm{sAt}(L,K)}\log p\cdot \mathrm{ioP}(p)
+ =\mathrm{IOsum}(L).
+\end{gathered}
+\end{equation}
+\textbf{证明。} 第一式先以 $\mathrm{PtH.fills}$
+逐处识别真实增益与 $\mathrm{gainQ},\mathrm{tauP}$，
+再利用高区间两者为零，将地方和收缩到有限素数集，
+最终用 $\texttt{sum\_places}$ 重编号为 $\mathrm{Ga}$。
+第二式从 $\mathrm{IOsum}$ 定义出发，
+用 $\mathrm{ioP}$ 在非候选素数处为零的性质收缩支撑，
+再以同一地方-素数求和恒等式重排。
+两式对应源码中的 $\texttt{Ga\_at}$ 与 $\texttt{IO\_at}$。\hfill$\square$
+
+此处闭合的是索引、支撑与赋权保持，并不是
+$\mathrm{IO}$ 的算术上界；后者仍由局部估计及统一预算提供。
+
+\Page{局部增长估计的上游依赖}{III.6；linkG\_at\_of、LinkHyps}
+$\mathrm{LinkG\_at}$ 包含四组条件：
+(a) 局部格含入、格指数长度和空服务轨道时零损失；
+(b) 服务轨道的 $\mathrm{Sv}$ 上界；
+(c) (L1) 以及局部增益的非负性和大小界；
+(d) 服务轨道集合含入和平均 $\kappa$ 控制。
+\textbf{定理接口。}
+原始 Lean 定理 $\texttt{linkG\_at\_of}$ 在
+\[
+\begin{gathered}
+\mathrm{ParametersFill},\quad\mathrm{LatTied},\\
+\mathrm{NuDef},\quad\mathrm{LatticeLengthsAtPlace},\\
+\mathrm{AuxBlock8.Conclusion0},\\
+\mathrm{AuxBlock8.Conclusion1},\\
+\mathrm{AuxBlock8.Conclusion2},\\
+\mathrm{AuxBlock8.admG1},\\
+\mathrm{ServedGIdx},\quad\mathrm{SvBound},\quad\mathrm{NuServed}
+\end{gathered}
+\]
+及相应的非负性、格相容性条件下证明
+\[
+ \boxed{\mathrm{LinkG\_at}(X,K,4|C_0|+1,b_o).}
+\]
+其中 $\mathrm{AuxBlock8.Conclusion1}$ 提供真实局部比较，
+常数 $4|C_0|+1$ 用于将原始局部误差上包络
+$\mathrm{lo},\mathrm{fl}$ 放大到 $\mathrm{loG},\mathrm{flG}$。
+
+\textbf{命题 28（家族的条件性结论）。}
+在 $\mathrm{ChosenTT}$、$\mathrm{ChosenBadp}$、
+$\mathrm{LinkG}$ 成立，且足够大的 $x$ 处选定成员 $i$
+满足 $\mathrm{ChW\_at}$ 时，统一预算定理给出
+\begin{equation}\tag{L7}
+ \begin{aligned}
+ \mathrm{ASK}(x,i)-\mathrm{Ga}(x,i)
+ &\le(3|K|+13)|T|mb,\\
+ \mathrm{IO}(x,i)&\le |T|mb.
+ \end{aligned}
+\end{equation}
+\textbf{证明。} 合并
+$\mathrm{ChosenTT}$、$\mathrm{ChosenBadp}$、
+$\mathrm{LinkG}$、$\mathrm{askIsF}$、
+窗口与联合损失定理的有限多个起始尺度，
+并利用定理25建立服务素数的局部条件。
+经 $\texttt{loss\_setting\_family}$、
+$\texttt{joint\_discriminant\_eventually}$ 与 (L6)
+将抽象损失返回真实数据；
+最后用 $P.C\le K\le|K|$ 与预算单位非负性统一常数。\hfill$\square$
+
+该结论仍以 $\mathrm{LinkG}$ 为条件，
+而原始形式化代码的 $\texttt{linkG\_of}$ 还需要
+$\mathrm{FamilyStatementAtOwnConstants}$ 和 $\mathrm{LinkHyps}$。
+尤其 $\mathrm{AuxBlock8.Conclusion1}$ 对实际局部映射的证明，
+并未由命题22--28自动完成。这是后续独立证明应继续追溯的上游输入。
