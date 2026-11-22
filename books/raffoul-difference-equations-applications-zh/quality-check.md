@@ -467,3 +467,11 @@ GitHub新增scripts/test_raffoul_round18_volterra_history.py（22个方法定义
 
 本轮未获得原英文源PDF页新Q1对照，故源文归属待核；历史270道不同编号原题Q2材料不重复计数。Q3、整书XeLaTeX/PDF逐页Q5及完整Runner Q6仍未出版终验。Kelley–Peterson第2版可信同版Q1源页=0、Q2原题=0、Q3原图=0，独立分账。
 
+## 第二十轮：例6.19零解通常稳定性反例与§7.2.1固定点定义域（2026-11-22）
+
+详细正式QA文档见qa/2026-11-22-strict-qa-round20.md。Q2数学：针对译稿例6.19，证明已列示的时间加权条件本身不排除通常Lyapunov不稳定：a=2,γ1=1,γ2=2,η=1/2,σ=0,R=1/4时0<x<1/16严格满足x_next>2^(2/3)x；对σ≥0,R>0有一般正参数区域的不稳定性定理；另对R=σ=0逆推构造x(n+1)=2^n sin(x(n))从任意小初值到固定1/4幅度的真实轨道。**只针对现存转录模型与展示的部分参数条件，不声称它们满足尚未Q1核实的所有英文条件**，亦不混淆原著允许非线性初值系数的弱ES定义与通常Lyapunov S。
+
+Q2数学第二项：第7章引理7.2原转录M是Z上双侧闭球，积分算子B只定义在t≥0，原M上大压缩表达不完整。修补为非负时间M⁺并更正引理7.3、定理7.2.5的有效空间；即便额外核和K=1/3<1，双侧保历史延拓仍有两输入只在t=−1相差1/4、输出距离不减的严格反例。这与此前核K>1反例独立。
+
+新增scripts/test_raffoul_round20_example619_instability.py（32个unittest方法定义）与scripts/test_raffoul_round20_large_contraction_domain.py（24个定义）；两脚本在.github/workflows/raffoul-strict-qa.yml路径及unittest命令均登记，AST自动盘点阈值34脚本/787方法。该数据是已登记定义，不是远端787/787Runner真实成功；没有新的英文原页Q1或整书XeLaTeX、PDF全页视觉Q5及完整Runner Q6验收。历史270道不同原编号题Q2追踪材料不重复增加，Kelley第二版独立Q1/Q2/Q3仍为0。
+
