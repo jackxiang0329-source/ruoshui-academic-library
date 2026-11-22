@@ -162,5 +162,25 @@ class RaffoulJordanSourceRound13(unittest.TestCase):
         self.assertIn("无定义",s)
 
 
+    def test_25_single_trajectory_revisits_w1_at_different_w2(self):
+        lam=Q(3,4)
+        first=orbit(lam,Q(8),Q(3),1)
+        second=orbit(lam,Q(8),Q(3),2)
+        self.assertEqual(first,(9,Q(9,4)))
+        self.assertEqual(second,(9,Q(27,16)))
+        self.assertEqual(first[0],second[0])
+        self.assertNotEqual(first[1],second[1])
+
+    def test_26_original_log_curve_cannot_be_generic_single_valued(self):
+        first=orbit(Q(3,4),Q(8),Q(3),1)
+        second=orbit(Q(3,4),Q(8),Q(3),2)
+        self.assertGreater(first[0]/8,0)
+        self.assertNotEqual(abs(Q(3,4)),1)
+        self.assertEqual(first[0],second[0])
+        self.assertNotEqual(first[1],second[1])
+        s=CHAPTER.read_text(encoding="utf-8")
+        self.assertIn("普适单值轨迹关系",s)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
