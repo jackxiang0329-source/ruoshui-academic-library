@@ -402,3 +402,11 @@
 
 下轮断点：确认工作流自动AST闸门真实Runner日志；继续第7章大压缩/周期临界边界、全稿LaTeX交叉引用、同版英文源页逐式Q1。Kelley第二版同版可读原件尚未恢复，独立管理。
 
+## 2026-11-22 第二十轮严格质检：例6.19不稳定性与大压缩半轴空间
+
+第十九轮最新交接SHA dc65117811959a105a7f23c968f2ab1f85c88ffc。本轮直接更新正式chapters/chapter-06-part-65b.tex：对已转录例6.19验证两条显示的参数不等式虽成立但通常Lyapunov不稳定，使用立方根局部增长及R=0时正弦递推的arcsin向后构造两个独立反例；再给出σ≥0,R>0的一般不稳定区域，明确未Q1核对完整英文附加假设。直接更新chapter-07-part-721.tex：发现原先双侧Z的M与只定义在t≥0的B之间的映射定义域漏洞，修复为前向时间M⁺并用保留负时间历史的非收缩反例说明双侧场景不能直接套用。
+
+新增scripts/test_raffoul_round20_example619_instability.py（32项定义）和scripts/test_raffoul_round20_large_contraction_domain.py（24项定义），两者均接入严格GitHub Actions；scripts/audit_raffoul_test_inventory.py质量门槛增至34脚本、787个Python unittest方法定义。历史270道不同原编号题Q2材料继续保留未重复计数。**不能冒称787/787实际Runner全部通过**；真实整书XeLaTeX/PDF视觉、原英文Q1逐页验证仍缺证据，Q1—Q6终审未通过。详情见qa/2026-11-22-strict-qa-round20.md。
+
+第21轮优先取回原英文例6.19所有未完整转录的限制，判断不稳定参数是否实际允许；进一步核大压缩在半轴时间的条件与引理7.3，争取正式CI执行日志。Kelley第二版同版可读源页仍未恢复，独立保持Q1=0、Q2=0。
+
