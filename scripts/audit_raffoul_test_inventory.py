@@ -19,7 +19,7 @@ WORKFLOW=ROOT/".github/workflows/raffoul-strict-qa.yml"
 PATTERN=re.compile(r"scripts/(test_raffoul_[A-Za-z0-9_-]+\.py)")
 
 
-def audit(min_scripts=33,min_methods=763):
+def audit(min_scripts=34,min_methods=787):
     problems=[]
     source=WORKFLOW.read_text(encoding="utf-8")
     files=sorted(SCRIPTS.glob("test_raffoul_*.py"))
@@ -66,8 +66,8 @@ def audit(min_scripts=33,min_methods=763):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--min-scripts",type=int,default=33)
-    parser.add_argument("--min-methods",type=int,default=763)
+    parser.add_argument("--min-scripts",type=int,default=34)
+    parser.add_argument("--min-methods",type=int,default=787)
     args=parser.parse_args()
     output=audit(args.min_scripts,args.min_methods)
     print(json.dumps(output,ensure_ascii=False,indent=2))
