@@ -1,4 +1,17 @@
-# 黎曼猜想：证明思路（80页）
+# 黎曼猜想：证明思路（85页）
+
+## 最新增订：真实格的局部增益接口
+
+- [RH_Proof_85p_full.tex](RH_Proof_85p_full.tex)：完整 XeLaTeX 主源码
+- [RH_Proof_85p.tex](RH_Proof_85p.tex)：模块化主文件
+- [LinkG_ActualLatticeProof.tex](LinkG_ActualLatticeProof.tex)：本轮新增五页，详证服务素数的奇幂和、有限集重编号、局部亏量转写、地方-素数求和，及 LinkG_at 的上游依赖
+
+严格区分两个层次：loss_bound_at 在 PtH 和 LinkG_at 前提下将实际不等式变为抽象预算；实际格不等式则是 LinkG_at 第三组条件，经 linkG_at_of 追溯至 AuxBlock8.Conclusion1 等更上游的代数几何输入。本轮没有独立重证该上游深层定理，因此不能将全局主不等式 (M) 视为已证明。
+
+当前 GitHub 85 页源码采用与本地 PDF 同一证明结构和定理接口，但两份源码说明文字有差异，不能声称字节一致。本目录的 build.sh 以 GitHub 版模块化源码编译。
+
+## 历史版本
+
 
 ## 本版新增：三项大小窗口与真实损失接口
 
