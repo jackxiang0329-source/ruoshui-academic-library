@@ -371,19 +371,16 @@ class ChapterOneTwoRegressionQA(unittest.TestCase):
         self.assertEqual(y2 + p * y1 + q * y0, Q(0))
 
     def test_2_60_global_real_orbits(self):
-        # The original sin(2 theta) hint is incompatible with this recurrence.
+        # Check the algebra exactly. Floating iterations of the repelling
+        # fixed point are ill-conditioned and not a valid strict regression.
+        p_squared = Q(4, 5)
+        self.assertEqual(4 * (1 - p_squared), p_squared)
         p = 2 / sqrt(5)
-        def f(x):
-            return 2 * sqrt(1 - x * x)
-        self.assertTrue(isclose(f(p), p, abs_tol=1e-14))
-        self.assertTrue(isclose(f(-p), p, abs_tol=1e-14))
-        for x0 in (-p, p):
-            x = x0
-            for k in range(9):
-                x = f(x)
-                self.assertTrue(isclose(x, p, abs_tol=1e-13))
-        # If all successive real values exist, x(n) in [sqrt(3)/2,1]
-        # for n>=1; |f'(x)| >= 2 sqrt(3) on the interior.
+        f = lambda x: 2 * sqrt(1 - x * x)
+        self.assertTrue(isclose(f(p), p, rel_tol=0, abs_tol=1e-14))
+        self.assertTrue(isclose(f(-p), p, rel_tol=0, abs_tol=1e-14))
+        # The rigorous uniqueness step is the mean-value expansion argument
+        # in chapter-02-part-28-exercises.tex, not these sample assertions.
         self.assertGreater(2 * sqrt(3), 1)
 
 
