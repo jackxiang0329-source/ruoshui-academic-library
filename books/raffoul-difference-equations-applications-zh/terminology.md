@@ -170,3 +170,20 @@
 | domain of attraction | 吸引域 |
 | invariant sublevel set | 不变子水平集 |
 | LaSalle invariance principle | LaSalle不变性原理（下一节） |
+
+## 第6章§6.2—§6.6新增专业术语（2026-11-22）
+
+| English | 中文译名 |
+|---|---|
+| invariant set / omega-limit set | 不变集 / $\omega$极限集 |
+| LaSalle invariance principle | LaSalle不变性原理 |
+| largest invariant set | 最大不变子集 |
+| wedge function / decrescent | 楔函数 / 渐减 |
+| nonautonomous Lyapunov function | 非自治Lyapunov函数 |
+| discrete Lyapunov matrix equation | 离散Lyapunov矩阵方程 |
+| quadratic form / positive definite | 二次型 / 正定 |
+| exponential stability / uniformly exponential stability | 指数稳定 / 一致指数稳定 |
+| $l^p$ stability | $l^p$稳定 |
+| functional difference equation | 泛函差分方程 |
+| Volterra difference equation / memory kernel | Volterra差分方程 / 记忆核 |
+| initial history function | 初始历史函数 |
