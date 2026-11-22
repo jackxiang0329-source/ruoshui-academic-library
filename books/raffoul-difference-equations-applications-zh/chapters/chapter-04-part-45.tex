@@ -1,0 +1,171 @@
+% Raffoul (2025), 原PDF物理第273—277页，§4.5非齐次方程组，定理4.5.1及证明、例4.9。
+\section{非齐次方程组}
+
+考虑非齐次线性差分系统
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n)+\mathbf g(n),
+\tag{4.5.1}\label{eq:raffoul-4-5-1}
+\end{equation}
+其中 $A(n)$ 是 $k\times k$ 矩阵，
+$\mathbf g(n)$ 是 $k\times1$ 列向量，均定义在 $\mathbb N_{n_0}$ 上。
+给定初始条件 $\mathbf x(n_0)=\mathbf x_0$ 时，前向递推唯一决定一个解。
+
+目标是获得非齐次系统的通解。对应的齐次系统为
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n).
+\tag{4.5.2}\label{eq:raffoul-4-5-2}
+\end{equation}
+若已知这一齐次系统的基本矩阵解，就可利用参数变分法求解原系统。
+
+\begin{definition}{非齐次系统的通解（原著定义 4.5.1）}{raffoul-nonhomogeneous-solution}
+设 $\mathbf x_h$ 是式~\eqref{eq:raffoul-4-5-2} 的齐次通解，
+$\mathbf x_p$ 是式~\eqref{eq:raffoul-4-5-1} 的一个特解。
+则非齐次系统的通解为
+\[
+\boxed{\mathbf x(n)=\mathbf x_h(n)+\mathbf x_p(n)}.
+\]
+\end{definition}
+
+\begin{theorem}{矩阵参数变分法（原著定理 4.5.1）}{raffoul-matrix-variation}
+设 $A(n)$ 和 $\mathbf g(n)$ 如上，$\Phi$ 是齐次系统
+~\eqref{eq:raffoul-4-5-2} 的基本矩阵解，并进一步假定求和式涉及的
+$\Phi(s+1)$ 均可逆。那么，初值问题
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n)+\mathbf g(n),
+\quad \mathbf x(n_0)=\mathbf x_0,\quad n\ge n_0
+\tag{4.5.3}\label{eq:raffoul-4-5-3}
+\end{equation}
+的唯一解为
+\begin{equation}
+\boxed{
+\mathbf x(n)=\Phi(n)\Phi(n_0)^{-1}\mathbf x_0+
+\sum_{s=n_0}^{n-1}\Phi(n)\Phi(s+1)^{-1}\mathbf g(s).}
+\tag{4.5.4}\label{eq:raffoul-4-5-4}
+\end{equation}
+其中当 $n=n_0$ 时，求和取零。
+\end{theorem}
+\emph{译校注：} 原著定理只说 $\Phi$ 为基本矩阵，却未显式要求
+$\Phi(s+1)^{-1}$ 存在。若某个 $A(s)$ 奇异，
+则即使 $\Phi(n_0)$ 可逆，后续基本矩阵也可能退化。
+因此原印公式的逆矩阵版本需要上述额外条件。
+即使矩阵不可逆，初值问题仍有唯一的\emph{前向}解，
+可以直接写为不使用任何矩阵逆的有限乘积—求和公式。
+
+\begin{proof}
+先验证式~\eqref{eq:raffoul-4-5-4} 所定义的向量满足方程。
+由 $\Phi(n+1)=A(n)\Phi(n)$，
+\[
+\begin{aligned}
+\mathbf x(n+1)
+&=\Phi(n+1)\Phi(n_0)^{-1}\mathbf x_0+
+\sum_{s=n_0}^{n}
+\Phi(n+1)\Phi(s+1)^{-1}\mathbf g(s)\\
+&=A(n)\left[
+\Phi(n)\Phi(n_0)^{-1}\mathbf x_0+
+\sum_{s=n_0}^{n-1}\Phi(n)\Phi(s+1)^{-1}\mathbf g(s)
+\right]+\mathbf g(n)\\
+&=A(n)\mathbf x(n)+\mathbf g(n).
+\end{aligned}
+\]
+在 $n=n_0$ 时，第一项为 $\mathbf x_0$，求和项为零，
+故满足初值。
+
+下面按照原书思路推导公式。已知齐次通解为
+$\mathbf x_h(n)=\Phi(n)\mathbf c$。
+假定非齐次特解形如
+\[
+\mathbf x_p(n)=\Phi(n)\mathbf u(n),
+\]
+其中 $\mathbf u$ 是待定的向量值函数。
+代入~\eqref{eq:raffoul-4-5-3}：
+\[
+\Phi(n+1)\mathbf u(n+1)
+=A(n)\Phi(n)\mathbf u(n)+\mathbf g(n).
+\]
+两边左乘 $\Phi(n+1)^{-1}$，并利用
+$A(n)\Phi(n)=\Phi(n+1)$，得
+\begin{equation}
+\mathbf u(n+1)
+=\mathbf u(n)+\Phi(n+1)^{-1}\mathbf g(n).
+\tag{4.5.5}\label{eq:raffoul-4-5-5}
+\end{equation}
+也就是
+$\Delta\mathbf u(n)=\Phi(n+1)^{-1}\mathbf g(n)$。
+从 $s=n_0$ 累加至 $n-1$，取积分常数（求和常向量）为零，
+\[
+\mathbf u(n)=\sum_{s=n_0}^{n-1}\Phi(s+1)^{-1}\mathbf g(s).
+\]
+因此
+\[
+\mathbf x_p(n)
+=\Phi(n)\sum_{s=n_0}^{n-1}\Phi(s+1)^{-1}\mathbf g(s),
+\]
+通解为
+\begin{equation}
+\mathbf x(n)=\Phi(n)\mathbf c+
+\sum_{s=n_0}^{n-1}\Phi(n)\Phi(s+1)^{-1}\mathbf g(s).
+\tag{4.5.6}\label{eq:raffoul-4-5-6}
+\end{equation}
+代入初值 $\mathbf x_0=\Phi(n_0)\mathbf c$，
+得到 $\mathbf c=\Phi(n_0)^{-1}\mathbf x_0$，
+即式~\eqref{eq:raffoul-4-5-4}。证毕。
+\end{proof}
+
+\noindent\textbf{原著注 4.3}\quad
+在常系数情形 $A(n)=A$，式~\eqref{eq:raffoul-4-5-4}
+可写为
+\begin{equation}
+\boxed{\mathbf x(n)=A^{n-n_0}\mathbf x_0+
+\sum_{s=n_0}^{n-1}A^{n-s-1}\mathbf g(s)},
+\qquad n\ge n_0.
+\tag{4.5.7}\label{eq:raffoul-4-5-7}
+\end{equation}
+这里的指数 $n-s-1$ 都是非负整数，因此对奇异矩阵 $A$ 也有意义。
+
+\begin{example}{原著例 4.9：非齐次三维系统}{raffoul-example-4-9}
+考虑初值问题
+\[
+\mathbf x(n+1)=
+\begin{pmatrix}
+-1&0&4\\
+0&-1&2\\
+0&0&1
+\end{pmatrix}\mathbf x(n)
++\begin{pmatrix}n\\2\\0\end{pmatrix},
+\qquad \mathbf x(0)=\begin{pmatrix}7\\3\\1\end{pmatrix}.
+\]
+原著将计算矩阵幂及代入~\eqref{eq:raffoul-4-5-7}
+的余下求和留给习题 4.16。所需矩阵幂为
+\[
+A^n=\begin{pmatrix}
+(-1)^n&0&2(1-(-1)^n)\\
+0&(-1)^n&1-(-1)^n\\
+0&0&1
+\end{pmatrix}.
+\]
+于是
+\[
+\begin{aligned}
+\mathbf x(n)
+&=A^n\mathbf x(0)
++\sum_{s=0}^{n-1}A^{n-s-1}
+\begin{pmatrix}s\\2\\0\end{pmatrix}.
+\end{aligned}
+\]
+\emph{译校补充验算：} 不改变原题条件，按分量递推还可求得完整闭式：
+第三分量为 $x_3(n)=1$；第二分量满足
+$x_2(n+1)=-x_2(n)+4$，故
+$x_2(n)=2+(-1)^n$；第一分量满足
+$x_1(n+1)=-x_1(n)+n+4$，由初值 $x_1(0)=7$ 得
+\[
+\boxed{
+\mathbf x(n)=
+\begin{pmatrix}
+\dfrac n2+\dfrac74+\dfrac{21}{4}(-1)^n\\
+2+(-1)^n\\
+1
+\end{pmatrix}}.
+\]
+例如 $n=0$ 时该式为 $(7,3,1)^{\mathsf T}$，代回递推对所有
+$n\ge0$ 成立。
+\end{example}
