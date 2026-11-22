@@ -9,9 +9,15 @@ import math
 import re
 import unittest
 from pathlib import Path
-from scripts.generate_raffoul_bifurcation import build, EXPECTED_ROWS
+import sys
 
+# GitHub workflow invokes this script directly: python3 scripts/test_....py.
+# In that mode sys.path[0] is scripts/, not the repository root.
+# Ensure the same imports work under direct execution and unittest discovery.
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.generate_raffoul_bifurcation import build, EXPECTED_ROWS
 BOOK = ROOT / "books/raffoul-difference-equations-applications-zh"
 FIG = BOOK / "figures"
 
