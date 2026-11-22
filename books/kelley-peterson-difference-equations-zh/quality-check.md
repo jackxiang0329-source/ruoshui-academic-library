@@ -57,3 +57,14 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 本书本轮**可信源页核验0页、数学二审0题、Q1—Q6均未通过**。严禁将Raffoul第十一轮图5.6(d)改正、第三章源题1000余条算术检查及381测试方法定义并入第二本统计。
 
 当且仅当取得该第2版可读的DjVu/PDF原页，才可按题号、页码、定义、公式和原图逐式启动本书的正式翻译质检。没有新增可信正文，本轮不虚增覆盖率。
+
+
+## 第十二轮：无可靠第二版原文时的独立排版工程质检（2026-11-22）
+
+本轮GitHub主分支的本书子目录有README、主稿main.tex、矢量封面cover-design.tex、ElegantBook类文件和术语/质检/进度骨架，共**9个文件**；没有可信原著第二版正文、章节译文、习题或原书插图。历史上曾识别出用户上传的DjVu多页格式，不等于当前容器有可读取源文件；README旧说法已纠正。
+
+在\textbf{不冒充原文Q1/Q2}的前提下，直接读取Github工程源码，实际执行**15项独立JS工程结构检查，15/15 PASS**：验证本地ElegantBook 4.7类文件、XeLaTeX声明、Noto/Fandol跨平台字体回退、TikZ纯矢量封面、封面四风格与固定随机种子、etoolbox宏来源、document/frontmatter/TOC/mainmatter顺序、唯一cover-design输入、无伪造chapter正文、质量记录仍诚实标0页与原第二版书名作者未混用。
+
+新增scripts/test_kelley_second_ed_scaffold.py（**15个Python标准库unittest方法定义**），并建立独立.github/workflows/kelley-second-ed-scaffold-qa.yml的push/PR及workflow_dispatch触发，专门核验\emph{可访问的排版工程结构}。**尚无该15项在Github Runner真实成功执行的记录，也未用从Github完整源码实际XeLaTeX编译本书PDF，故Q5/Q6仍未通过。**
+
+该工程静态QC仅验证结构，不计入原书正文翻译：**源页Q1=0、题目Q2=0、原版图表Q3=0，Q1—Q6全部未达到整书出版级验收**。不得把Raffoul第十二轮8743项精确数学断言、22/22新数学测试和图5.6(c)源图问题计入本书。待获取可可靠读取的Kelley–Peterson**同一第二版**PDF/DjVu原页，再从版权、扉页、目录及第一章逐式启动来源依赖型质检。
