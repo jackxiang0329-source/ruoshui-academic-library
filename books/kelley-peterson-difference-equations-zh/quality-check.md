@@ -41,3 +41,10 @@
 本轮继续核查原第二版Kelley–Peterson的可信来源。ChatGPT文件Library全文检索“Kelley Peterson Difference Equations ... second edition DjVu”未找到可用于原页逐式核对的匹配正文，按djvu/djv类型递归查询Library文件数为0；当前工作环境仍未有可靠的同版次已解码原件。**因此原书第2版源页对校0页、数学严格Q2审查0题、Q1—Q6均未通过**，不将另一版本的公式或Raffoul 2025图形QA成果充当本书翻译。
 
 Raffoul第九轮完成原图2.4、5.1—5.7的数值图件与可追溯数学轨道，并发现原图2.6曾以指数替代有理函数、部分图缺LaTeX正式caption等；**以上内容只记录在Raffoul子项目**，不增加本书内容页数。继续等候用户提供原第二版可读PDF或确切解码成功的原DjVu，才进入原文对照型严格二校。
+
+
+## 第十轮两本译稿独立Q1—Q6核验（2026-11-22）
+
+本轮专项再次查找原Kelley–Peterson《Difference Equations: An Introduction with Applications》（**第2版**）原始版次材料：Google Drive针对作者Kelley与Peterson的精确搜索均无匹配；仅用通用关键词Difference Equations得到另一本无关的Universal_Root_Representation_Monograph.pdf，不能据此推断目标书已找到。先前用户Library/会话挂载也没有可直接可靠解码的该版次DjVu或PDF。因此本书**原版可逐页核对0页、数学质检0题、六维Q1—Q6全未通过**。不作无源翻译、无证题解或用其他版次内容代替。
+
+Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双曲参数族已证明并有14项新增Python回归方法定义；**这些成果与本书必须分别统计**，并不增加Kelley第2版的任何审核页数。本轮无本书可认证新提交正文页。
