@@ -99,3 +99,21 @@
 | companion matrix | 伴随矩阵 | §4.1 |
 | eigenvalue / eigenvector / eigenpair | 特征值 / 特征向量 / 特征对 | §4.2 |
 | fundamental matrix solution | 基本矩阵解 | §4.2 |
+
+## 第四章§4.2—第五章§5.1术语（2026-11-22）
+
+| 英文术语 | 中文译法 | 原章 |
+|---|---|---|
+| repeated eigenvalue / algebraic multiplicity | 重特征值 / 代数重数 | §4.2 |
+| generalized eigenvector / Jordan chain | 广义特征向量 / Jordan链 | §4.2 |
+| Putzer algorithm | Putzer算法 | §4.3 |
+| Cayley--Hamilton theorem | Cayley--Hamilton定理 | §4.3 |
+| diagonalizable matrix / diagonalization | 可对角化矩阵 / 对角化 | §4.3 |
+| time-varying system | 变系数方程组 | §4.4 |
+| fundamental matrix / principal fundamental matrix | 基本矩阵解 / 主基本矩阵 | §4.4 |
+| matrix variation of parameters | 矩阵参数变分法 | §4.5 |
+| equilibrium solution / fixed point | 平衡解 / 不动点 | §5.1 |
+| scalar difference equation / linearization | 标量差分方程 / 线性化 | §5.1 |
+| stable / asymptotically stable / unstable | 稳定 / 渐近稳定 / 不稳定 | §5.1 |
+| orbit / cobweb diagram / staircase diagram | 轨道 / 蛛网图 / 阶梯图 | §5.1 |
+| carrying capacity / Verhulst model | 承载量 / Verhulst模型 | §5.1 |
