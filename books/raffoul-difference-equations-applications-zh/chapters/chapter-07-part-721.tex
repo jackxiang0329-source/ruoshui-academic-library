@@ -27,13 +27,30 @@ x(t)=x_0\prod_{s=t_0}^{t-1}[-a(s)]
 $-a(t)x(t)$；若要保持公式与原方程等价，应在积中保留负号，
 或清楚改用带符号的辅助 $v$。
 
-若暂取 $l(t,x)\equiv0$，公式可写成
+原书在 $l\equiv0$ 时所印的式(7.2.19)为
 \begin{equation}
-x(t)=x_0\prod_{s=t_0}^{t-1}[-a(s)]
-+\sum_{r=t_0}^{t-1}a(r)[x(r)-x(r)^3]
-\prod_{s=r+1}^{t-1}[-a(s)].
+x(t)=x_0\prod_{s=t_0}^{t-1}v(s)
++\sum_{r=t_0}^{t-1}
+\bigl[v(r)x(r)-a(r)x(r)^3\bigr]
+\prod_{s=r+1}^{t-1}v(s).
 \tag{7.2.19}\label{eq:raffoul-7-2-19}
 \end{equation}
+\emph{Q1原印保留、Q2数学更正：} 这一原印公式
+一般并不等价于~\eqref{eq:raffoul-7-2-15}，
+因为辅助线性项被重复计入。
+严格正确的式子应为
+\begin{equation}
+\boxed{
+x(t)=x_0\prod_{s=t_0}^{t-1}v(s)
++\sum_{r=t_0}^{t-1}
+\bigl[-v(r)x(r)-a(r)x(r)^3\bigr]
+\prod_{s=r+1}^{t-1}v(s).}
+\tag{7.2.19$^\ast$}\label{eq:raffoul-7-2-19-corrected}
+\end{equation}
+特别取 $v(t)=-a(t)$ 时，
+被积项成为 $a(r)[x(r)-x(r)^3]$，
+与正确的分解~\eqref{eq:raffoul-7-2-16}一致。
+不能将原书的正号视为已严格证明的恒等式。
 对集合
 $S=\{\phi:\|\phi\|_\infty\le L\}$
 和 $L>0$，原著提出两个估计：
@@ -163,10 +180,34 @@ M_\alpha=\{\phi\in C(\mathbb R,\mathbb R):
 \end{enumerate}
 
 \begin{theorem}{Adivar--Raffoul 大压缩分类定理（原著定理7.2.4）}{raffoul-adivar-raffoul}
-若 $h$ 满足 (H.1)—(H.3)，
+原书陈述：若 $h$ 满足 (H.1)—(H.3)，
 则式~\eqref{eq:raffoul-7-2-23}
 所定义的 $H$ 在 $M_\alpha$ 上为大压缩映射。
+\emph{严格译校的适用条件：}
+还必须确认 $H(M_\alpha)\subseteq M_\alpha$；
+一个便于检验的充分条件是
+$\boxed{h(0)=0}$。
+在此条件下，原书的大压缩结论成立。
 \end{theorem}
+\emph{源命题条件不足的反例：}
+令 $h(u)=u+2\alpha$。
+它连续可微、严格递增，且
+$h'(u)=1$，完全满足(H.1)—(H.3)；
+但 $H(u)=u-h(u)=-2\alpha$，
+因此 $H(0)=-2\alpha\notin[-\alpha,\alpha]$，
+根本不是 $M_\alpha$ 的自映射，无法按定义
+称为其上的大压缩。
+若另加 $h(0)=0$，则对于 $u\ge0$，
+$0\le h(u)\le u$；
+对于 $u\le0$，$u\le h(u)\le0$。
+从而 $|H(u)|\le|u|\le\alpha$，自映射成立。
+又对 $u>v$ 有
+$0<h(u)-h(v)\le u-v$，
+故 $|H(u)-H(v)|<|u-v|$。
+在紧集
+$\{(u,v)\in[-\alpha,\alpha]^2:|u-v|\ge\varepsilon\}$
+上，连续的差商最大值严格小于1，
+得到大压缩定义中的第二条件。
 
 \begin{example}{原著例7.1：幂函数的正反例}{raffoul-example-7-1}
 固定 $\alpha\in(0,1)$、$k\in\mathbb N$、
@@ -197,14 +238,29 @@ H(x)=x-x^3.
 M=\left\{\phi:\mathbb Z\to\mathbb R:
 \phi(0)=\phi_0,\ \|\phi\|_\infty\le\frac{\sqrt3}{3}\right\}.
 \]
-则由式~\eqref{eq:raffoul-7-2-25} 定义的映射 $H$
-是 $M$ 上的大压缩映射。
+原书称点态映射
+$H(\phi)(t)=\phi(t)-\phi(t)^3$
+为 $M$ 上的大压缩。
+严格地说，它在\textbf{未固定初始值}的闭球
+$M_\alpha$（$\alpha=\sqrt3/3$）上是大压缩；
+在固定 $\phi(0)=\phi_0$ 的 $M$ 上，
+它满足同样的大压缩\emph{距离估计}，
+却一般不是 $M\to M$ 的自映射
+（除非 $\phi_0=0$）。
 \end{theorem}
 \begin{proof}
 取 $\alpha=\sqrt3/3$、$h(x)=x^3$。
-它满足(H.1)、(H.2)，并且
-$\sup_{|x|<\alpha}h'(x)=3\alpha^2=1$。
-因此由原著定理7.2.4得出结论。
+它满足(H.1)—(H.3)，且 $h(0)=0$，
+由经校正的定理7.2.4得到在 $M_\alpha$
+上的大压缩性；限制到子集 $M$ 时
+距离估计仍成立。
+但固定初值为 $\phi_0\ne0$ 时，
+$H(\phi)(0)=\phi_0-\phi_0^3\ne\phi_0$
+（在 $|\phi_0|\le\sqrt3/3$ 内），
+所以 $H(M)\nsubseteq M$。
+后续算子 $B$ 需另外验证
+$B(\psi)(0)=\psi_0$ 及核绝对和控制，
+才能使用它自身的大压缩不动点定理。
 \end{proof}
 
 对 $\psi\in M$ 定义
