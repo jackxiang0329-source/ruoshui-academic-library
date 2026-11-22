@@ -26,7 +26,9 @@ def power(a,n):
 
 class RaffoulCh4Round8(unittest.TestCase):
     def test_401_companion_last_row(self):
-        self.assertEqual([1,-6,-3,2,0],[1,-6,-3,2,0])
+        a=[[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,-6,-3,2,0]]
+        initial=[1,2,3,4,5]
+        self.assertEqual(mv(a,initial),[2,3,4,5,-12])
 
     def test_402_eigenvectors(self):
         a=[[1,3],[5,3]]
