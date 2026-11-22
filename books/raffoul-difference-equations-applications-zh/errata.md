@@ -580,3 +580,8 @@ $J=\begin{psmallmatrix}\lambda&1\\0&\lambda\end{psmallmatrix}$
 
 新增1份scripts/test_raffoul_round24_weak_ues_and_vacuity.py，66个Fraction/unittest方法定义，修复一条错误源文锚点；本轮实际分四批从GitHub重新读取全部38份数学回归脚本，确认257+182+243+289=971个定义且各在严格Actions三处登记。**971仅为定义数量，不是Runner971/971通过**；历史270个不同原编号题Q2追踪材料维持不变，英文源图Q1/Q3、XeLaTeX/PDF视觉Q5和真实CI Q6均待终验。
 
+
+## 第25轮P0：原著“印误”归属与数学独立核验必须分离
+
+出版社同ISBN9780443314926书目为338页、第6章印刷235–284页，仓库历次以“原PDF物理页”追踪到第544页，当前**没有原始PDF本体、指纹与真实逐章分页映射**。这不直接证明译稿来自不同书，因为印刷页与PDF物理页可能不同；但意味着本勘误台账里某些“原印/源页”称谓尚需归入**source-attribution-pending**。已严格独立证明的代数反例、固定点条件和参数校核仍保留为对当前TeX的Q2；要认定“原作者原书印错”，需相应同版英文页图/实页逐式对照。详情见qa/2026-11-22-strict-qa-round25.md与仓库根qa/2026-11-22-raffoul-source-identity-round25.md。
+
