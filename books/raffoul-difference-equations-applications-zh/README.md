@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：**献辞、前言、完整第1章、完整第2章（习题2.1—2.67）、第3章§3.1—§3.7全章（习题3.1—3.68和本章参考文献），以及第4章§4.1—§4.2至例4.3、习题4.1**。最新可追溯断点：原PDF物理第247页，接续第4章线性系统。第4章其余内容及第5—7章、附录等尚未译；全书数学二校、旧图2.4精确复绘和XeLaTeX/PDF视觉验收仍未通过。
+当前初译：**献辞、前言、完整第1章、第2章（习题2.1—2.67）、第3章§3.1—§3.7（习题3.1—3.68）及第4章§4.1—§4.5全章（习题4.1—4.16）；第5章§5.1与习题5.1—5.11**。下一准确断点是原PDF物理**第296页§5.2《方程组的稳定性》**。第5章其余、第6—7章、附录及全书参考索引未译；数学终审、图5.1—5.3与旧图2.4数值复绘、XeLaTeX/PDF视觉仍未验收。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第247页§4.2线性方程组，接续例4.3后。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第296页§5.2方程组稳定性，定义5.2.1范数开始。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -65,3 +65,17 @@
 - `chapters/chapter-04.tex`、`chapter-04-part-42.tex` — 第4章§4.1、§4.2开篇、例4.1—4.3、习题4.1。
 
 本轮连续覆盖64个原PDF物理页、46道原书编号习题、26个原书例题；新增内容均入库 `main.tex`。数学源印勘误见 `errata.md`，图表复绘见 `figure-audit.md`，当前没有成功PDF构建/六类终审证据，不作出版级完成承诺。
+
+## 2026-11-22 新增：第4章后半 + 第5章§5.1（原PDF 247—295页）
+
+- `chapters/chapter-04-part-42-cont.tex`：§4.2重特征值、广义特征向量及例4.4；
+- `chapters/chapter-04-part-43-putzer.tex`：Putzer算法、Cayley--Hamilton和例4.5；
+- `chapters/chapter-04-part-43-diagonalization.tex`：对角化理论、例4.6—4.7；
+- `chapters/chapter-04-part-43-exercises.tex`：习题4.2—4.11；
+- `chapters/chapter-04-part-44.tex`：变系数系统、定理4.4.1—4.4.4、例4.8；
+- `chapters/chapter-04-part-45.tex`：非齐次系统和矩阵参数变分法、例4.9；
+- `chapters/chapter-04-part-45-exercises.tex`：习题4.12—4.16；
+- `chapters/chapter-05.tex`：第五章§5.1标量平衡解稳定性、定理与例5.1—5.5；
+- `chapters/chapter-05-part-51-exercises.tex`：习题5.1—5.11。
+
+本批累计49个源PDF物理页、26道原书编号习题、11个原书例题，均已在主TeX入口列入；不能将GitHub源码提交等同PDF构建成功或出版级终验。
