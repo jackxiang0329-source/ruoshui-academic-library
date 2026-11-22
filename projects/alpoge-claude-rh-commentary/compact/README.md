@@ -1,3 +1,21 @@
+# 黎曼猜想：证明思路（100页）
+
+## 本轮新增：LPprime 证书的零秩边界与正秩门槛
+
+- [100页完整源码](RH_Proof_100p_full.tex)
+- [100页模块化主源码](RH_Proof_100p.tex)
+- [LPprime 逐项核查](LPprime_Rank_Audit.tex)
+
+核查 Lean 原定义 `LPprimeAt`、`GoodRankK` 及 `lpprime_one`：
+`κ≥1` 时 `LPprime` 等价于 `4*(D+1)≤cStar`，因为可选空边族与零秩；
+`adm7` 中的 `κ=1` 子条件因此不提供正秩。
+`adm6` 中 `κ=kapIIf=min(1,K.kII*|TT|*rG²*k*x^{-A})`；只有严格小于1才强制非空且有效的配对矩阵。
+此外区分 `LocalDataSystem` 记录的假设与形式化装配定理的结论。尚未独立闭合实际算术家族、(S6) 或主不等式 (M)。
+
+文稿的 PDF 在对话附件提供；GitHub 版本为较精简的相同五项证明结构，并非本地 PDF 源的逐字节副本。
+
+---
+
 # 黎曼猜想：证明思路（95页）
 
 ## 95页版：AuxBlock8 上游计数与实际赋值条件
