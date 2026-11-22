@@ -1,4 +1,4 @@
-# 黎曼猜想：证明思路（74页）
+# 黎曼猜想：证明思路（80页）
 
 ## 本版新增：三项大小窗口与真实损失接口
 
@@ -137,3 +137,13 @@ S^2\epsilon(T)-T^2\epsilon(S)=c(T,S)F(T,S)F(T,\iota(S)),
 - [44页版本](RH_Proof_44p.tex)
 - [41页版本](RH_Proof_41p.tex)
 - [38页版本](RH_Proof_38p.tex)
+
+
+## 80页版新增：真实算术家族的损失接口
+
+- [RH_Proof_80p_full.tex](RH_Proof_80p_full.tex)：独立编译版全文
+- [RH_Proof_80p.tex](RH_Proof_80p.tex)：模块化主文件
+- [RealFamilyLossInterface.tex](RealFamilyLossInterface.tex)：六页条件映射与有限求和证明
+- [RealFamily_Loss_Audit.md](RealFamily_Loss_Audit.md)：Lean 十项输入的逐条索引
+
+纠正 `clAt` 的真实分支顺序，核验 `PrimeClassLossHypotheses` 十项字段、`stLoss7` 的条件与量词。未独立重证全部上游算术性质，也未推出主不等式 (M)。
