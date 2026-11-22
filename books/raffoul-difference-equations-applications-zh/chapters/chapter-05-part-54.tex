@@ -1,0 +1,230 @@
+% Raffoul (2025) PDF物理第313—323页：§5.4常系数矩阵稳定性，
+% 定义5.4.1、定理5.4.1—5.4.3、推论5.1及相应证明/注意。
+\section{\texorpdfstring{$\mathbf x(n+1)=A\mathbf x(n)$}{x(n+1)=Ax(n)}}
+
+上一节用基本矩阵的增长条件刻画了变系数线性系统的稳定性。
+对常系数矩阵 $A$，可以利用特征值的模长直接得到稳定性判据。
+
+\begin{definition}{矩阵的谱（原著定义 5.4.1）}{raffoul-matrix-spectrum}
+对任意方阵 $A$，定义它的\textbf{谱}为
+\[
+\sigma(A)=\{\lambda:\det(A-\lambda I)=0\}.
+\]
+定义（原著记号）谱中各特征值模长的最大值为
+\[
+\mathcal M(\sigma(A))
+:=\max\{|\lambda|:\lambda\in\sigma(A)\}.
+\]
+因此 $\mathcal M(\sigma(A))<\zeta$ 表示 $A$ 的全部特征值模长
+都小于实数 $\zeta$。
+\end{definition}
+
+例如，若 $\sigma(A)=\{2+i,2-i\}$，
+则
+\[
+\mathcal M(\sigma(A))=|2+i|=\sqrt{4+1}=\sqrt5.
+\]
+
+本节研究常矩阵 $A\in\mathbb R^{k\times k}$ 的初值问题
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n),\qquad
+\mathbf x(n_0)=\mathbf x_0,\qquad n\ge n_0\ge0.
+\tag{5.4.1}\label{eq:raffoul-5-4-1}
+\end{equation}
+其解为 $\mathbf x(n)=A^{n-n_0}\mathbf x_0$。
+
+\begin{theorem}{互异特征值的渐近稳定（原著定理 5.4.1）}{raffoul-distinct-spectral}
+设 $A$ 具有 $k$ 个两两互异的特征值
+$\lambda_1,\ldots,\lambda_k$，且
+$\mathcal M(\sigma(A))<1$。
+则存在常数 $L>0$、$\eta\in(0,1)$，
+使
+\[
+\boxed{\|A^{n-n_0}\|\le L\eta^{n-n_0}}.
+\]
+此外，式~\eqref{eq:raffoul-5-4-1} 的零解一致渐近稳定。
+\end{theorem}
+\begin{proof}
+应用原著定理 4.3.2 的 Putzer 算法：
+\[
+A^m=\sum_{j=0}^{k-1}\mu_{j+1}(m)D_j,
+\qquad m=n-n_0\ge0,
+\]
+其中 $\mu_1(m)=\lambda_1^m$，且
+\[
+\mu_j(m+1)=\lambda_j\mu_j(m)+\mu_{j-1}(m),
+\qquad\mu_j(0)=0,\quad j\ge2.
+\]
+当特征值互异时，第二个函数为
+\[
+\mu_2(m)=\frac{\lambda_1^m-\lambda_2^m}
+{\lambda_1-\lambda_2}.
+\]
+更一般地，Putzer 算法退化为
+\textbf{Sylvester 插值公式}
+\[
+A^m=\sum_{i=1}^{k}\lambda_i^m Z_i(A),
+\qquad
+Z_i(A)=
+\frac{\displaystyle\prod_{r\ne i}(A-\lambda_rI)}
+{\displaystyle\prod_{r\ne i}(\lambda_i-\lambda_r)}.
+\]
+因所有特征值互异，以上分母非零。
+令 $\eta=\max_i|\lambda_i|<1$，可得
+\[
+\|A^m\|
+\le\sum_{i=1}^{k}|\lambda_i|^m\|Z_i(A)\|
+\le \left(\sum_{i=1}^{k}\|Z_i(A)\|\right)\eta^m.
+\]
+若某些特征值为零，应按 $m=0$ 时 $A^0=I$、
+及 $m>0$ 时通常的幂约定处理。取
+$L\ge\max(1,\sum_i\|Z_i(A)\|)$，
+便得所需指数估计。
+原著定理 5.3.3 遂给出一致渐近稳定。
+\end{proof}
+
+\begin{theorem}{单位圆上特征值单重时的一致稳定（原著定理 5.4.2）}{raffoul-simple-unit-spectrum}
+设 $A$ 的全部特征值满足
+$\mathcal M(\sigma(A))\le1$，
+且模长恰为 1 的每个特征值均为简单特征值
+（代数重数为 1）。
+则式~\eqref{eq:raffoul-5-4-1} 的所有解有界，零解一致稳定。
+\end{theorem}
+
+这一定理允许模长严格小于 1 的特征值具有任意重数，但要求
+所有模长等于 1 的特征值都是单重的。
+例如，特征值为
+$1,\frac1{\sqrt2}+\frac i{\sqrt2},
+\frac1{\sqrt2}-\frac i{\sqrt2}$
+且三者均为单重时符合条件；若再加入第二个特征值 $1$，
+则不满足定理的\emph{充分条件}。
+
+\begin{proof}
+仍使用 Putzer 展开
+\[
+A^m=\sum_{j=0}^{k-1}\mu_{j+1}(m)D_j,
+\]
+其中 $\mu_j$ 满足 Putzer 递推。
+把模长等于 1 的特征值排在前面，模长严格小于 1 的排在后面。
+由于模长为 1 的特征值两两互异，前一部分
+$\mu_j(m)$ 可以表示为这些特征值的指数项的有限线性组合，
+即
+\[
+\mu_j(m)=\sum_{i=1}^{j}C_{ji}\lambda_i^m;
+\]
+于是存在统一常数 $B$，使这些 $\mu_j(m)$ 对所有 $m\ge0$
+均有界。
+
+接下来考虑某个模长小于 1 的特征值 $\lambda_j$，其对应递推为
+\[
+\mu_j(m+1)=\lambda_j\mu_j(m)+\mu_{j-1}(m).
+\]
+设 $\mu_{j-1}$ 已有界。
+取 $\beta\in(0,1)$，且 $|\lambda_j|\le\beta$，则
+\[
+|\mu_j(m+1)|\le\beta|\mu_j(m)|+B.
+\]
+由一阶线性不等式迭代，
+\[
+|\mu_j(m)|\le
+B\sum_{\ell=0}^{m-1}\beta^\ell
+\le\frac B{1-\beta}
+\]
+（对零初值 $\mu_j(0)=0$）。
+以归纳法逐项推进，可以证明所有 Putzer 标量系数
+$\mu_1,\ldots,\mu_k$ 都有界。
+由于矩阵 $D_j$ 为固定常矩阵，存在 $L>0$，使
+\[
+\|A^m\|\le\sum_{j=0}^{k-1}|\mu_{j+1}(m)|\,\|D_j\|
+\le L,\qquad m\ge0.
+\]
+于是任意初值的轨道
+$\|\mathbf x(n)\|\le L\|\mathbf x(n_0)\|$，
+全部有界，且零解一致稳定。
+\end{proof}
+
+\emph{译校注：} 本定理给的是便于使用的充分条件，
+不是单位圆上重特征值情形的完全分类。
+例如单位矩阵具有重特征值 $1$，却仍一致稳定；
+真正的一般充要条件还涉及单位圆上特征值对应的 Jordan 块
+是否都为一阶。
+
+\begin{theorem}{任意重数、谱半径小于1时渐近稳定（原著定理 5.4.3）}{raffoul-spectral-radius-as}
+设 $A$ 的特征值可具有任意代数重数，但全部满足
+\[
+\mathcal M(\sigma(A))\le\beta<1.
+\]
+则式~\eqref{eq:raffoul-5-4-1} 的全部解有界，且零解渐近稳定。
+事实上还存在 $M>0$ 和 $\delta\in(0,1)$，使
+\[
+\boxed{\|A^m\|\le M\delta^m,\qquad m\ge0},
+\]
+因而零解一致指数稳定。
+\end{theorem}
+\begin{proof}
+设 $r=\mathcal M(\sigma(A))<1$。
+利用原著定理 4.3.2 的 Putzer 算法并取
+$r<\delta<1$。Putzer 系数满足
+\[
+\mu_1(m)=\lambda_1^m,\quad
+\mu_j(m+1)=\lambda_j\mu_j(m)+\mu_{j-1}(m).
+\]
+由递推或矩阵 Jordan 形式可归纳地得到
+\[
+|\mu_j(m)|\le C_j(1+m+\cdots+m^{j-1})r^{\,m-j+1}
+\]
+（当 $r=0$ 时，可单独用幂零性处理）。
+对任意 $0<r<\delta<1$，多项式因子乘以
+$(r/\delta)^m$ 在非负整数上有界，
+所以存在 $B_j>0$，使
+$|\mu_j(m)|\le B_j\delta^m$。
+因此
+\[
+\begin{aligned}
+\|A^m\|
+&\le\sum_{j=0}^{k-1}|\mu_{j+1}(m)|\,\|D_j\|\\
+&\le\left(\sum_{j=0}^{k-1}B_{j+1}\|D_j\|\right)\delta^m.
+\end{aligned}
+\]
+取 $M$ 不小于括号内的常数及 1，
+即有统一指数估计。于是所有解有界并收敛于零，
+且零解一致指数稳定。
+\end{proof}
+
+\begin{theorem}{模长大于1的特征值导致不稳定（原著推论 5.1）}{raffoul-eigenvalue-outside}
+原著推论表述为：若 $A$ 的某个特征值
+$|\lambda_i|>1$，则式~\eqref{eq:raffoul-5-4-1}
+的解无界，零解不稳定。
+\end{theorem}
+\begin{proof}
+取对应的非零特征向量 $\mathbf v$，
+并令 $\mathbf x(n_0)=c\mathbf v$，
+$c\ne0$。则该初值的解为
+\[
+\mathbf x(n)=c\lambda_i^{n-n_0}\mathbf v.
+\]
+因为 $|\lambda_i|>1$，
+$\|\mathbf x(n)\|=|c|\,|\lambda_i|^{n-n_0}
+\|\mathbf v\|\to\infty$。
+对任意小的 $c\ne0$ 均会出现增长轨道，
+因此零解不稳定。
+\end{proof}
+\emph{译校注（重要量词）：} 上述证明只得到
+\textbf{存在无界解}，并不能推出
+\textbf{所有解均无界}。例如
+$A=\operatorname{diag}(2,\frac12)$ 有特征值 2，
+但初值 $(0,1)^{\mathsf T}$ 对应的解趋于零。
+因此应把原书“solutions become unbounded”
+理解为该系统\emph{具有无界解}，而不是“每一个解都发散”。
+零解不稳定的结论成立。
+
+\noindent\textbf{原著注 5.2}\quad
+定理 5.4.1—5.4.3 的结论不可以不加检验地
+推广到变系数系统
+$\mathbf x(n+1)=A(n)\mathbf x(n)$。
+原书引用习题 5.16 所用的变系数矩阵作为例子。
+即使每个单步矩阵的特征值都满足某个谱半径条件，
+其乘积的增长仍可能与常系数情形截然不同。
+\emph{译校注：} 习题5.16的原印基本矩阵公式自身还有
+行列式退化问题，不能把它作为无需复核的严格反例；
+该现象应通过有效的矩阵乘积或独立构造加以验证。
