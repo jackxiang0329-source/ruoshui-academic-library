@@ -1,0 +1,209 @@
+% Raffoul (2025) 原PDF物理422—428页，§6.3 非自治系统的定义、定理6.3.1、
+% 例6.12—6.13。译校处均注明来源排印问题。
+\section{非自治系统}
+
+现在讨论显式依赖离散时间变量 $n$ 的差分系统
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(n,\mathbf x(n)),
+\tag{6.3.1}\label{eq:raffoul-6-3-1}
+\end{equation}
+其中 $\mathbf f$ 在相应的
+$[0,\infty)\times D$ 上连续，
+$D\subset\mathbb R^k$ 为包含原点的开集。
+若向量 $\mathbf x^*\in\mathbb R^k$ 满足
+\[
+\mathbf f(n,\mathbf x^*)=\mathbf x^*
+\quad\text{对全部所考虑的 }n,
+\]
+则称 $\mathbf x^*$ 为平衡解、常值解或平衡点。
+
+原书还考虑了二维非自治示例
+\[
+\mathbf x(n+1)=
+\begin{pmatrix}1/n&n\\1&n\end{pmatrix}\mathbf x(n),
+\qquad n>0.
+\]
+它在所考虑的时刻具有零平衡解。
+对平衡解存在性的讨论，应检查所有时刻共同的固定向量，
+而不能只检查某一个时刻的矩阵是否非奇异：
+非奇异 $A(n)$ 并不保证 $I-A(n)$ 非奇异。
+第5章定义5.2.2的稳定性概念适用于
+式~\eqref{eq:raffoul-6-3-1}，但
+Lyapunov 函数现在可以显式依赖 $n$。
+
+\begin{definition}{楔函数（原著定义 6.3.1）}{raffoul-wedge}
+连续函数 $W:[0,\infty)\to[0,\infty)$ 满足
+$W(0)=0$、$W(s)>0$ 对所有 $s>0$ 成立，
+并且严格递增时，称其为\textbf{楔函数}
+（wedge）。本书以 $W,W_1,W_2,\ldots$
+表示这类函数。
+\end{definition}
+
+\begin{definition}{非自治正定函数（原著定义 6.3.2）}{raffoul-nonautonomous-positive-definite}
+对包含原点的开集 $D\subset\mathbb R^k$，
+若连续函数
+$V:[0,\infty)\times D\to[0,\infty)$ 满足
+\[
+V(n,\mathbf0)=0,\quad
+V(n,\mathbf x)>0\quad(\mathbf x\ne\mathbf0,\ n\ge0),
+\]
+则称 $V$ \textbf{正定}。
+原著还给出一个关于正定性与楔函数的下界表述：
+存在与 $n$ 无关的楔函数 $W$，使
+\[
+\boxed{V(n,\mathbf x)\ge W(\|\mathbf x\|)}.
+\]
+后一个下界在文献中通常称\textbf{一致正定}；
+一般的逐时刻正定并不自动推出这一统一下界。
+\end{definition}
+
+\begin{definition}{非自治 Lyapunov 函数（原著定义 6.3.3）}{raffoul-nonautonomous-lyapunov}
+设 $V:[0,\infty)\times D\to[0,\infty)$ 连续且正定，
+并令
+\[
+\Delta V(n,\mathbf x)
+=V(n+1,\mathbf f(n,\mathbf x))-V(n,\mathbf x).
+\]
+如果在适用区域内
+$\Delta V(n,\mathbf x)\le0$，
+则称 $V$ 是式~\eqref{eq:raffoul-6-3-1}
+的\textbf{Lyapunov 函数}。
+若对所有 $\mathbf x\ne0$ 有严格不等式
+$\Delta V(n,\mathbf x)<0$，
+则称为严格 Lyapunov 函数。
+\end{definition}
+
+\begin{definition}{渐减性与径向无界性（原著定义 6.3.4）}{raffoul-decrescent}
+对连续函数
+$V:[0,\infty)\times D\to[0,\infty)$：
+\begin{enumerate}
+\item[(a)] 若存在楔函数 $W_1$，使
+\[
+V(n,\mathbf x)\le W_1(\|\mathbf x\|)
+\quad(n\ge0,\ \mathbf x\in D),
+\]
+则称 $V$ \textbf{渐减}（decrescent）；
+\item[(b)] 若对任意 $M>0$，存在 $N>0$，使
+$\|\mathbf x\|>N$ 时，
+$V(n,\mathbf x)>M$ 对所有 $n$ 成立，
+则称 $V$ \textbf{径向无界}；
+\item[(c)] 若有楔函数 $W_1,W_2$，满足
+\[
+\boxed{
+W_1(\|\mathbf x\|)\le
+V(n,\mathbf x)\le W_2(\|\mathbf x\|)},
+\]
+则称其同时正定且渐减。
+\end{enumerate}
+\end{definition}
+
+\begin{example}{原著例 6.12：构造楔函数}{raffoul-example-6-12}
+考虑二维向量 $\mathbf x=(x_1,x_2)^{\mathsf T}$，
+令
+\[
+V(n,\mathbf x)=\frac12(x_1(n)^2+x_2(n)^2).
+\]
+若
+$r(\mathbf x)=\sqrt{x_1^2+x_2^2}$，
+则
+\[
+V(n,\mathbf x)=\frac12r(\mathbf x)^2
+=:W(r(\mathbf x)),\qquad W(s)=\frac12s^2.
+\]
+$W$ 为楔函数，所以 $V$ 满足
+不依赖初始时刻 $n$ 的正定与渐减界。
+\emph{译校注：} 原印例6.12第一行把平方项
+重复写为 $x_1(n)^2+x_1(n)^2$，
+而下一行平方根却正确含 $x_1^2+x_2^2$；
+这里按原例的 Euclid 范数意图恢复第二分量。
+此外有限维中不同的向量范数等价，
+但 $\|\mathbf x\|_1=\|\mathbf x\|_2$ 作为逐点等式一般错误。
+\end{example}
+
+\begin{theorem}{非自治稳定性的 Lyapunov 判据（原著定理 6.3.1）}{raffoul-nonautonomous-S}
+设 $D\subset\mathbb R^k$ 为含原点的开集，
+$V(n,\mathbf x)$ 在 $\mathbf x$ 上连续可微，
+并满足
+\begin{equation}
+V(n,\mathbf0)=0,
+\tag{6.3.2}\label{eq:raffoul-6-3-2}
+\end{equation}
+\begin{equation}
+W_1(\|\mathbf x\|)\le V(n,\mathbf x),
+\tag{6.3.3}\label{eq:raffoul-6-3-3}
+\end{equation}
+以及
+\begin{equation}
+\Delta V(n,\mathbf x)\le0
+\quad(n\ge0,\ \mathbf x\ne0).
+\tag{6.3.4}\label{eq:raffoul-6-3-4}
+\end{equation}
+则式~\eqref{eq:raffoul-6-3-1} 的零解稳定（S）。
+\end{theorem}
+\begin{proof}
+固定初始时刻 $n_0$ 与 $\varepsilon>0$。
+由连续性和 $V(n_0,\mathbf0)=0$，
+存在 $\delta=\delta(n_0,\varepsilon)>0$，
+使 $\|\mathbf x_0\|<\delta$ 蕴含
+$V(n_0,\mathbf x_0)<W_1(\varepsilon)$。
+只要沿轨道满足非增性质，
+\[
+W_1(\|\mathbf x(n)\|)
+\le V(n,\mathbf x(n))
+\le V(n_0,\mathbf x_0)
+<W_1(\varepsilon).
+\]
+由于 $W_1$ 严格递增，
+得到 $\|\mathbf x(n)\|<\varepsilon$，
+零解稳定。离散轨道若只在局部定义域中
+满足上述不等式，应另验证相应的前向留域条件。
+\end{proof}
+
+\begin{example}{原著例 6.13：正定差分仍不足以推出渐近稳定}{raffoul-example-6-13}
+令 $g(0)=1$，并设对正整数 $n$，
+$0<g(n)\le\beta\le1$。
+考虑非自治标量方程
+\begin{equation}
+x(n+1)=\frac{g(n+1)}{g(n)}x(n).
+\tag{6.3.5}\label{eq:raffoul-6-3-5}
+\end{equation}
+它有解 $x(n)=c\,g(n)$。
+目标是构造
+\[
+V(n,x)=a(n)x^2,\qquad a(n)>0,
+\]
+使对某个可和的 $\alpha(n)>0$ 满足
+$\Delta V(n,x)=-\alpha(n)x^2$。
+直接计算
+\[
+\Delta V(n,x)
+=\left[a(n+1)\frac{g(n+1)^2}{g(n)^2}-a(n)\right]x^2.
+\]
+因此 $a$ 满足线性差分方程
+\begin{equation}
+a(n+1)-\frac{g(n)^2}{g(n+1)^2}a(n)
+=-\frac{g(n)^2}{g(n+1)^2}\alpha(n).
+\tag{6.3.6}\label{eq:raffoul-6-3-6}
+\end{equation}
+由参数变分公式，
+\[
+\begin{aligned}
+a(n)
+&=\frac{a(0)g(0)^2-
+\sum_{r=0}^{n-1}g(r)^2\alpha(r)}
+{g(n)^2}\\
+&\ge\frac{a(0)-\beta^2\sum_{r=0}^{n-1}\alpha(r)}
+{g(n)^2}.
+\end{aligned}
+\]
+因为 $\sum_{r=0}^\infty\alpha(r)<\infty$，
+可取足够大的 $a(0)$，
+使 $a(n)\ge1$，从而
+$V(n,x)\ge x^2$，且 $\Delta V$ 对 $x\ne0$
+严格为负。
+但若 $g(n)$ 不趋零（例如恒为1），
+相应非零解 $x(n)=c\,g(n)$ 就不趋零。
+这说明仅有非自治 Lyapunov 函数的正定与严格负差分，
+缺少不依赖 $n$ 的\textbf{渐减上界}时，
+不足以保证一致吸引或渐近收敛。
+\end{example}
