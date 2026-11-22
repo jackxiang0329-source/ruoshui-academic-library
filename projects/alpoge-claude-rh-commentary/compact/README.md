@@ -1,40 +1,39 @@
-# 黎曼猜想：证明思路（41页）
+# 黎曼猜想：证明思路（44页）
 
-以 178 页 QC17 中文译注为底稿，按解析归约、局部赋值、格与范数、主不等式的次序整理。保留原有译注，不覆盖旧稿。
+本版在原41页基础上，继续展开双扩张配对规则的严格推导，保留原有译注与历史版本。
 
-## 文件
+## 最新文件
 
-- [RH_Proof_41p.tex](RH_Proof_41p.tex)：当前41页主 LaTeX 文稿，按正文顺序载入下列补充章节
-- [RH_Proof_38p.tex](RH_Proof_38p.tex)：上轮38页版本，保留供版本比较
-- [B4_to_real_kernel.tex](B4_to_real_kernel.tex)：从复乘局部数据、双扩张同余到实际 theta 核 (B4) 的衔接
-- [B4_biextension_proof.tex](B4_biextension_proof.tex)：三项可逐行验证的计算：整性同余加法封闭、配对规则推出两种差分、驯性环面平均
-- [build.sh](build.sh)：XeLaTeX 两遍编译脚本
+- [RH_Proof_44p.tex](RH_Proof_44p.tex)：44页主文件，调用三个增补章节
+- [PairRules_Dwork.tex](PairRules_Dwork.tex)：多变量 Dwork 整性判据、形式群配对规则、三重差分及系数公式
+- [B4_biextension_proof.tex](B4_biextension_proof.tex)：双扩张差分同余与驯性轨道平均
+- [B4_to_real_kernel.tex](B4_to_real_kernel.tex)：真实 theta 核的标准局部数据与 (B4)
+- [build.sh](build.sh)：XeLaTeX 两遍编译
 
-编译环境需要 \`xelatex\`、\`ctex\`、TikZ、AMS 宏包以及 Noto Serif/Sans CJK SC 字体。在本目录执行：
+在此目录执行 \`bash build.sh\`，生成 \`RH_Proof_44p.pdf\`。
 
-\`\`\`bash
-bash build.sh
-\`\`\`
+## 本轮已写出证明的命题
 
-输出 \`RH_Proof_38p.pdf\`，预计 38 页（依字体和 TeX 发行版可能有细小差异）。
+1. 在完备无分歧 $p$-进整环中，
+   \[
+   \exp H\in1+\mathfrak m\mathcal O[[X]]
+   \iff H-p^{-1}\varphi(H)\in\mathfrak m\mathcal O[[X]].
+   \]
+2. 在一阶双扩张条件及整系数形式坐标提升成立时，局部双扩张的两种配对差分均指数整。
+3. 双扩张余边经形式对数化后，两种缺口均为同一三重差分，其多项式系数由多项式系数公式给出。
 
-## (B4) 的严格依赖
+**依赖边界：** 从 \`IP\` 到整系数坐标的提升依赖原始形式化定理 \`integral_part_lemma\`；真实椭圆曲线满足 \`F1\` 仍使用原稿几何构造。纸面算术导出尚未完成主不等式 (M)。
 
-本轮对照以下原始 Lean 定理建立了真实核的接口：
+## 原始 Lean 对应
 
-1. \`BeData\` 与 \`BeStd\`（椭圆曲线局部数据、Frobenius、轨道基与级数）
-2. \`bHyps_of_beStd\`（\`BeStd\` 蕴含 (B1)–(B4)）
-3. \`normalisedFamily_standardBases_integrality\`（实际整格标准基下的 theta 展开）
-4. \`admissibleKernelSeries_inertPrimeNonConjugateFrob\`（传递至全部相关地方和实际核）
+- [配对规则的形式推导](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/SubstFirstCoboundaryThree.lean)
+- [积分坐标提升](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/IpNormPowSubPowLe.lean)
+- [双扩张同余的轨道传递](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/BiextensionHypothesesOfConditions.lean)
 
-两种差分的整性对应 \`biextension_hypotheses_of_level_one\` 及 \`StdHyp.b4_of_coeff_subst_letterLog\`。当前文稿详细写出了这些条件的逻辑衔接、坐标代入和一个“整性不随形式对数代入自动保持”的独立反例。新增引理证明：给定配对规则与 Frobenius--Artin--Hasse 条件，局部同余经 $p^d-1$ 阶环面投影后仍保持指数整性；其关键是 $p\nmid(p^d-1)$ 的驯性开根论证。复乘曲线与双扩张配对规则等深层几何定理仍依据原始 Lean 开发，未在这份短文中独立重证。
+---
 
-特别注意：\`ThetaExpansionAllPlaces\` 对余因子 \`U\` 的要求是**所有系数整**，不强制 \`U(0)=1\`。因而 (T2) 中使用 \`U\in\mathcal O[[X]]\` 而不是单位级数条件。
+## 历史版本
 
-## 对应源码
-
-- [ProductZerothFirstParts.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean)
-- [BeData.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/BeData.lean)
-- [StandardSeriesBConditionsLargePrime.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/StandardSeriesBConditionsLargePrime.lean)
-- [NormalisedFamilyStandardBasesIntegrality.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/NormalisedFamilyStandardBasesIntegrality.lean)
-- [AdmissibleKernelSeriesInertPrimeNonConjugateFrob.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/AdmissibleKernelSeriesInertPrimeNonConjugateFrob.lean)
+- [RH_Proof_41p.tex](RH_Proof_41p.tex)
+- [RH_Proof_38p.tex](RH_Proof_38p.tex)
+- [B4 驯性范数整性判据](../notes/B4_驯性范数整性判据.md)
