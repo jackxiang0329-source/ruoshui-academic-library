@@ -1,4 +1,4 @@
-# Raffoul（2025）第十五轮严格数学质检：第五章习题5.37—5.39、5.49、5.51
+# Raffoul（2025）第十五轮严格数学质检：第五章习题5.37—5.40、5.48—5.49、5.51
 
 日期：2026-11-22。源代码基线为本轮开始的GitHub main提交 `9f621b6bbfc2aa49af93bdd23525ce3a7052f6e8`。本次直接核验仓库内既有中文版正式TeX题干、公式与证明，辅以独立符号推导；**本轮没有取得原英文PDF第363—389物理页的可读页面，因此不宣称这26余页已完成Q1原文逐字对校，不将译稿缺陷归咎原作者。**
 
@@ -55,12 +55,12 @@ $x(n+1)=A(n)x(n)+g(n)$ 与 $x(n+T)=x(n)$。
 
 - 正式数学补证写回 `chapters/chapter-05-part-57-exercises.tex` 与 `chapters/chapter-05-part-58-exercises.tex`，不修改原编号题干的公式；书正文移除“第十五轮”等过程性字样。
 - 新增 `scripts/test_raffoul_round15_equilibria_floquet.py`，**27个标准库unittest方法定义**，涵盖退化点、参数界、Jacobian/Schur数值检查、Hill矩阵精确行列式、Cesaro恒等式和正式TeX标记；已接入 `.github/workflows/raffoul-strict-qa.yml` 的push/PR与测试命令。
-- 独立SymPy符号核验实际得出Hill矩阵、5.38与5.39 Jacobian和行列式表达式，已在本轮数学推导中复核；**新增27个Python方法尚未取得完整真实Runner的20/20成功日志**，不等于出版终审或所有原文页逐页校验通过。
+- 独立SymPy符号核验实际得出Hill矩阵、5.38与5.39 Jacobian和行列式表达式，已在本轮数学推导中复核；**新增27个Python方法尚未取得完整真实Runner的27/27成功日志**，不等于出版终审或所有原文页逐页校验通过。
 - Raffoul累计测试方法定义从 **507增加至534**，测试脚本从23份至**24份**；此前**270个不同原编号题**的历史质检覆盖口径保留，本轮是其中7道既有编号题的深化，不增加不同编号覆盖数。
 - Q1本轮仅内部译稿比对，未新增有证据的原英文页逐字对照；Q2上述代数命题独立严证；Q3本轮未新增源图核验；Q4译校注/术语局部复核；Q5整书PDF视觉未验收；Q6新增工作流接入但待真实Runner和整书XeLaTeX复编。**Q1—Q6整书出版级终验仍未通过**。
 
 ## 9. Kelley–Peterson第二版独立状态
 
-同一仓库另一本Kelley–Peterson《Difference Equations: An Introduction with Applications》第2版，当前仍无可可靠解码、可核对该版扉页与正文的源PDF/DjVu。原版Q1=0页、原题Q2=0题、原图Q3=0张；本轮没有将Raffoul的五道题或20项新增方法计入第二本。其既有15项ElegantBook工程结构测试与真正的源文数学质检不是同一概念。
+同一仓库另一本Kelley–Peterson《Difference Equations: An Introduction with Applications》第2版，当前仍无可可靠解码、可核对该版扉页与正文的源PDF/DjVu。原版Q1=0页、原题Q2=0题、原图Q3=0张；本轮没有将Raffoul的七道题或27项新增方法计入第二本。其既有15项ElegantBook工程结构测试与真正的源文数学质检不是同一概念。
 
 **下一审校断点：** 对Raffoul第5章§5.8习题5.48(c)的相位公式及其他等号条件做原文源页补核；之后转第6章未完成的原页/定理逐式二校；Kelley先解决可可靠读取的第2版原件。
