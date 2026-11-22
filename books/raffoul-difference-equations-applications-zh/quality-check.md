@@ -459,3 +459,11 @@ Q2新结果：§6.6推论6.3、6.4不仅有Lyapunov下降，还通过Kλ(n0)=1+�
 
 GitHub新增scripts/test_raffoul_round18_volterra_history.py（22个方法定义）和scripts/test_raffoul_round18_nonlinear_neutral.py（20个方法定义），均在.github/workflows/raffoul-strict-qa.yml路径/命令中。Raffoul累计682个定义、30份数学回归脚本，**未获得完整682/682 GitHub Runner成功证据**。独立10组有理数历史和16组数值非线性历史检查通过，但不能取代全称数学证明及整书XeLaTeX/PDF视觉实测。历史270道不同编号题Q2可追踪材料不重复计数，Q3/Q5/Q6整书终验尚未完成；Kelley第二版继续独立分账。
 
+## 第十九轮：§7.2大压缩失效的真正反例、零系数周期Green核与全脚本计数（2026-11-22）
+
+完整证明见 qa/2026-11-22-strict-qa-round19.md。§7.2.1引理7.3前轮仅指出缺少核K≤1，本轮用a≡3/5与交错输入z(s)=(-1)^s/3，严格证明原条件(7.2.27)全部成立，但正确算子B将距离1/3放大至4/9，比值4/3，故原充分条件确实不足而非仅数学证明缺一行。§7.2.2从无除法的直接前向迭代推导允许a(t)=0的经典周期Green/压缩定理，并以a(偶)=0、a(奇)=2、f=x/5+1得唯一周期(40/7,15/7)精确核验；原著例7.2在0<k<1/3也可直接采用加强的经典周期判据。
+
+已从GitHub回读之前30份严格工作流注册脚本，逐份清点得682个Python方法定义；新增两份25+24项，累计**731方法定义、32份脚本**。新脚本scripts/audit_raffoul_test_inventory.py使用Python AST静态解析所有Raffoul测试文件并检查CI登记，在.github/workflows/raffoul-strict-qa.yml前置为自动质量闸门；分项清单见仓库qa/2026-11-22-raffoul-test-inventory-round19.md。**定义/登记/静态回读不等于731项实际Runner成功**。
+
+本轮未获得原英文源PDF页新Q1对照，故源文归属待核；历史270道不同编号原题Q2材料不重复计数。Q3、整书XeLaTeX/PDF逐页Q5及完整Runner Q6仍未出版终验。Kelley–Peterson第2版可信同版Q1源页=0、Q2原题=0、Q3原图=0，独立分账。
+
