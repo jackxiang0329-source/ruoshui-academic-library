@@ -1,0 +1,184 @@
+% Raffoul (2025), 原PDF物理第251—258页：§4.3 Putzer算法、Cayley–Hamilton、例4.5、定理4.3.3。
+\section{Putzer 算法}
+
+前一节说明，计算常矩阵 $A$ 的幂 $A^n$ 往往依赖对特征值代数重数及特征向量的研究。Putzer 算法提供一种适用于任意大小、任意特征值重数的常矩阵的计算方法。其证明要使用 Cayley--Hamilton 定理。
+
+\begin{theorem}{Cayley--Hamilton 定理（原著定理 4.3.1）}{raffoul-ch}
+每个 $k\times k$ 常矩阵 $A$ 都满足自身的特征方程。具体地，若
+\[
+p_A(\lambda)=\det(A-\lambda I)
+=(-1)^k(\lambda^k+c_1\lambda^{k-1}+\cdots+c_{k-1}\lambda+c_k),
+\]
+则
+\[
+\boxed{p_A(A)=(-1)^k\left(A^k+c_1A^{k-1}
++\cdots+c_{k-1}A+c_kI\right)=0}.
+\]
+\end{theorem}
+
+\begin{theorem}{Putzer 算法（原著定理 4.3.2）}{raffoul-putzer}
+设 $A$ 为 $k\times k$ 常矩阵，特征值为
+$\lambda_1,\lambda_2,\ldots,\lambda_k$，允许任意次序及重复。令
+$\mu_1(n),\ldots,\mu_k(n)$ 满足
+\begin{equation}
+\begin{cases}
+\mu_1(n+1)=\lambda_1\mu_1(n),&\mu_1(0)=1,\\
+\mu_j(n+1)=\lambda_j\mu_j(n)+\mu_{j-1}(n),
+ &\mu_j(0)=0,\quad j=2,\ldots,k.
+\end{cases}
+\tag{4.3.1}\label{eq:raffoul-4-3-1}
+\end{equation}
+递归定义矩阵
+\begin{equation}
+D_0=I,\qquad
+D_j=\prod_{\ell=1}^j(A-\lambda_\ell I),
+\quad j=1,\ldots,k.
+\tag{4.3.2}\label{eq:raffoul-4-3-2}
+\end{equation}
+则
+\begin{equation}
+\boxed{A^n=\sum_{j=0}^{k-1}\mu_{j+1}(n)D_j},
+\qquad n\in\mathbb N_0.
+\tag{4.3.3}\label{eq:raffoul-4-3-3}
+\end{equation}
+\end{theorem}
+\begin{proof}
+令
+\[
+\Phi(n)=\sum_{j=0}^{k-1}\mu_{j+1}(n)D_j.
+\]
+首先由式~\eqref{eq:raffoul-4-3-1} 的初值及 $D_0=I$ 得
+$\Phi(0)=I=A^0$。其次，
+\[
+\begin{aligned}
+\Phi(n+1)
+&=\mu_1(n+1)D_0+
+\sum_{j=1}^{k-1}\mu_{j+1}(n+1)D_j\\
+&=\lambda_1\mu_1(n)D_0+
+\sum_{j=1}^{k-1}
+\bigl[\lambda_{j+1}\mu_{j+1}(n)+\mu_j(n)\bigr]D_j.
+\end{aligned}
+\tag{4.3.4}\label{eq:raffoul-4-3-4}
+\]
+另一方面，由递归定义
+\[
+D_{j+1}=(A-\lambda_{j+1}I)D_j,
+\quad\text{从而}\quad
+AD_j=D_{j+1}+\lambda_{j+1}D_j.
+\]
+因此
+\[
+\begin{aligned}
+A\Phi(n)
+&=\sum_{j=0}^{k-1}\mu_{j+1}(n)
+  \bigl(D_{j+1}+\lambda_{j+1}D_j\bigr)\\
+&=\lambda_1\mu_1(n)D_0+
+\sum_{j=1}^{k-1}
+\bigl[\lambda_{j+1}\mu_{j+1}(n)+\mu_j(n)\bigr]D_j
++\mu_k(n)D_k.
+\end{aligned}
+\]
+由 Cayley--Hamilton 定理，
+$D_k=\prod_{\ell=1}^k(A-\lambda_\ell I)=0$，
+故 $A\Phi(n)=\Phi(n+1)$。结合 $\Phi(0)=I$ 和矩阵一阶递推的唯一性，有 $\Phi(n)=A^n$，证毕。
+\end{proof}
+
+\begin{example}{原著例 4.5：带重根的三维系统}{raffoul-example-4-5}
+求解系统
+\[
+\mathbf x(n+1)=A\mathbf x(n),\qquad
+A=\begin{pmatrix}
+2&2&-1\\
+2&-1&2\\
+-1&2&2
+\end{pmatrix},\qquad
+\mathbf x(0)=\begin{pmatrix}1\\-1\\2\end{pmatrix}.
+\]
+矩阵的特征值为 $3,3,-3$。按照原书选取的顺序，令
+$\lambda_1=3,\lambda_2=3,\lambda_3=-3$。由式~\eqref{eq:raffoul-4-3-2}，
+\[
+D_0=I,\quad D_1=A-3I,\quad D_2=(A-3I)^2.
+\]
+由~\eqref{eq:raffoul-4-3-1}，需要解
+\[
+\begin{cases}
+\mu_1(n+1)=3\mu_1(n),&\mu_1(0)=1,\\
+\mu_2(n+1)=3\mu_2(n)+\mu_1(n),&\mu_2(0)=0,\\
+\mu_3(n+1)=-3\mu_3(n)+\mu_2(n),&\mu_3(0)=0.
+\end{cases}
+\]
+第一式得到 $\mu_1(n)=3^n$。第二式由一阶非齐次递推得
+\[
+\mu_2(n)=\sum_{r=0}^{n-1}3^{n-1-r}3^r=n3^{n-1}.
+\]
+第三式为
+\[
+\mu_3(n)=\sum_{r=0}^{n-1}(-3)^{n-1-r}r3^{r-1}.
+\]
+把 $3^r(-3)^{n-1-r}$ 的公共因子提出，得到
+\[
+\mu_3(n)=\frac13(-3)^{n-1}
+\sum_{r=0}^{n-1}r(-1)^r.
+\]
+由求和分部公式
+\[
+\sum_{r=n_0}^{n-1}x(r)\Delta y(r)
+=x(r)y(r)\big|_{n_0}^{n}
+-\sum_{r=n_0}^{n-1}\Delta x(r)\,Ey(r),
+\]
+取 $x(r)=r$ 与 $\Delta y(r)=(-1)^r$，可得
+\[
+\sum_{r=0}^{n-1}r(-1)^r
+=\frac{n}{2}(-1)^{n+1}
++\frac14(-1)^n-\frac14.
+\]
+故
+\[
+\boxed{\mu_3(n)=
+\frac{n3^n}{18}-\frac{3^n}{36}
++\frac{(-3)^n}{36}}.
+\]
+再计算矩阵：
+\[
+D_0=I,\quad
+D_1=\begin{pmatrix}-1&2&-1\\2&-4&2\\-1&2&-1\end{pmatrix},
+\quad
+D_2=\begin{pmatrix}6&-12&6\\-12&24&-12\\6&-12&6\end{pmatrix}.
+\]
+由 Putzer 公式，
+\[
+\boxed{
+A^n=3^n I+n3^{n-1}(A-3I)+
+\left(\frac{n3^n}{18}-\frac{3^n}{36}
++\frac{(-3)^n}{36}\right)(A-3I)^2.}
+\]
+初值问题的唯一解为
+\[
+\boxed{
+\mathbf x(n)=A^n\begin{pmatrix}1\\-1\\2\end{pmatrix}}.
+\]
+原书把矩阵乘积进一步展开成各分量的长表达式，并说明 $A^0=I$、$A^n$ 为对称矩阵。上述紧凑表达式包含同一结果；可代入 $n=0$ 及 $n=1$ 验证初值与递推。
+\end{example}
+
+下面给出二维情形的 Putzer 算法。
+
+\begin{theorem}{二维 Putzer 公式（原著定理 4.3.3）}{raffoul-putzer-2x2}
+设 $A$ 为 $2\times2$ 矩阵。
+\begin{enumerate}
+\item 若两个特征值 $\lambda_1\ne\lambda_2$，则
+\[
+\boxed{A^n=\lambda_1^nI+
+\frac{\lambda_1^n-\lambda_2^n}{\lambda_1-\lambda_2}
+(A-\lambda_1I)},\qquad n\ge1.
+\]
+\item 若 $\lambda_1=\lambda_2=\lambda$，则
+\[
+\boxed{A^n=\lambda^n I+n\lambda^{n-1}(A-\lambda I)},
+\qquad n\ge1.
+\]
+\end{enumerate}
+\end{theorem}
+\emph{译校注：} 第一式原印分子为
+$\lambda_1^n-\lambda_2^n$，但按式~\eqref{eq:raffoul-4-3-1} 解得
+$\mu_2(n)=(\lambda_1^n-\lambda_2^n)/(\lambda_1-\lambda_2)$；
+代入 $n=1$ 会得到 $A^1=A$，故该式成立。第二式也在 $n=1$ 时得到 $A$。
