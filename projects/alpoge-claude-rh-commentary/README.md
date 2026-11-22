@@ -10,14 +10,15 @@
 bash scripts/build.sh
 ```
 
-依赖：TeX Live（含 `xelatex`、`ctexbook`、TikZ、amsmath、fontspec 等）、Noto Serif/Sans CJK SC、DejaVu 字体、Poppler `pdfunite`。输出位于 `build/Alpoge_Claude_中文译注_QC17_合订阅读版.pdf`。原 QC17 制作环境所得阅读版共 **178 页**，不同字体和 TeX Live 版本可能造成分页变化。
+依赖：TeX Live（含 `xelatex`、`ctexbook`、TikZ、amsmath、fontspec 等）、Noto Serif/Sans CJK SC、DejaVu 字体、Python 3 及 `PyMuPDF`（`pip install pymupdf`）。输出位于 `build/Alpoge_Claude_中文译注_QC17_合订阅读版.pdf`。原 QC17 制作环境所得阅读版共 **178 页**，不同字体和 TeX Live 版本可能造成分页变化。
 
 ## 文件结构
 
 - `tex/Frontmatter_Designed.tex`：全书封面、说明、目录、术语表（TikZ 矢量绘图）。
 - `tex/parts/Part_01_Editorial.tex` 至 `Part_10_Editorial.tex`：十辑中文数学译注，各自可独立 XeLaTeX 编译。
 - `tex/Alpoge_Claude_QC17_编校终检与数学公式保留审计.tex`：质检报告的 LaTeX 源文件。
-- `scripts/build.sh`：跨目录的便携式编译和 PDF 合订脚本。
+- `scripts/build.sh`：跨目录的便携式增量编译脚本，支持重新运行时跳过未变动的分辑。
+- `scripts/merge.py`：合订 PDF、恢复75个书签并添加统一页码。
 - `scripts/legacy/`：QC17 既有制作与审计脚本，原始脚本仍含历史工作目录的绝对路径，作为审计来源保留，**不要把它们当作便携式一键编译入口**。
 - `meta/`：结构和公式保留统计数据。
 
