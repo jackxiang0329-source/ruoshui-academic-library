@@ -29,3 +29,8 @@
 
 真实查看PDF https://www.math.unl.edu/~apeterson1/sample_book.pdf 的首页，确认书名是Dynamic Equations on Time Scales、作者Martin Bohner与Allan Peterson，非Kelley–Peterson Difference Equations第二版，已严格排除。独立来源报告见qa/2026-11-22-strict-qa-round24.md。该书数学原版Q1=0页、Q2=0题、Q3=0图；来源脚本新增6项，当前26项，加排版骨架15项共41个**非数学方法定义**，未取得真实Runner通过或正确同版原PDF正文。
 
+
+## 2026-11-22 第25轮同版来源真实性关卡
+
+新版独立来源登记见仓库qa/kelley-second-ed-source-provenance.json，书内严审见qa/2026-11-22-strict-qa-round25.md；GitHub Actions增加scripts/audit_kelley_second_ed_source_provenance.py检查，核实作者/书名/第二版/ISBN及与Bohner–Peterson错误样章、另一本Kelley–Peterson微分方程勘误的隔离。正确第二版的数学原文仍未能读到，Q1=0同版数学原页、Q2=0原数学题、Q3=0源图；当前41个方法定义均是15个工程与26个书目来源检查，不计入数学题数量。新增来源脚本不添加unittest方法数，也没有真实Runner日志或整书XeLaTeX/PDF验收。
+
