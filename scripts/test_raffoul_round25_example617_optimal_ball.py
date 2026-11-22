@@ -64,7 +64,7 @@ class RaffoulRound25OptimalBall(unittest.TestCase):
     def test_07_all_grid_points_in_closed_ball(self):
         self.assertTrue(all(energy(x,y)<=A for x,y in grid()))
 
-    def test_08_grid_includes_boundary_points(self):
+    def test_08_grid_includes_interior_points(self):
         self.assertIn((F(1,2),F(1,2)),grid())
 
     def test_09_invariance_energy_one_step(self):
@@ -174,7 +174,7 @@ class RaffoulRound25OptimalBall(unittest.TestCase):
             self.assertEqual(energy(*step(F(0),R)),
                              R*R*(F(1,4)+R*R))
 
-    def test_31_old_half_radius_is_strictly_inside_new_ball(self):
+    def test_31_old_half_energy_threshold_inside_new_ball(self):
         self.assertLess(F(1,2),A)
 
     def test_32_old_factor_three_quarters_on_old_smaller_ball(self):
