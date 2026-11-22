@@ -385,5 +385,134 @@ class ChapterOneTwoRegressionQA(unittest.TestCase):
 
 
 
+    def test_2_49_rational_linearized_solution(self):
+        for x0 in (Q(-2), Q(2, 7), Q(1, 2)):
+            x = x0
+            for n in range(10):
+                if 1 - n * x0 == 0:
+                    break
+                self.assertEqual(x, x0 / (1 - n * x0))
+                if x == 1:
+                    self.assertEqual(1 - (n + 1) * x0, 0)
+                    break
+                x = x / (1 - x)
+
+    def test_2_50_mobius_cross_ratio(self):
+        for x in (Q(-3), Q(-1), Q(0), Q(1), Q(2), Q(5)):
+            if x == -2:
+                continue
+            fx = (1 + 2 * x) / (2 + x)
+            if x == -1:
+                self.assertEqual(fx, -1)
+            else:
+                self.assertEqual((fx - 1) / (fx + 1), Q(1, 3) * (x - 1) / (x + 1))
+
+    def test_2_52_two_branches_can_alternate(self):
+        x = Q(4)
+        for r in (Q(2), Q(3), Q(2), Q(2), Q(3), Q(3)):
+            nxt = r * x
+            self.assertEqual((nxt - 2 * x) * (nxt - 3 * x), 0)
+            x = nxt
+
+    def test_2_53_even_odd_branches_are_independent(self):
+        xs = [None, Q(4), Q(7)]
+        for k in range(1, 13):
+            r = Q(2 if k % 3 else 3)
+            xs.append(r * xs[k])
+        for n in range(1, len(xs) - 2):
+            self.assertEqual((xs[n + 2] - 2 * xs[n]) *
+                             (xs[n + 2] - 3 * xs[n]), 0)
+
+    def test_2_54_required_initial_compatibility(self):
+        for x1 in (Q(-3), Q(1), Q(5, 2)):
+            for ratio in (Q(2), Q(1, 2)):
+                x2 = ratio * x1
+                self.assertEqual(x2 * x2 - Q(5, 2) * x1 * x2 + x1 * x1, 0)
+            bad_x2 = 3 * x1
+            self.assertNotEqual(bad_x2 ** 2 - Q(5, 2) * x1 * bad_x2 + x1 ** 2, 0)
+
+    def test_2_55_cubic_recurrence_shifts_by_two(self):
+        xs = [Q(13), Q(17), Q(2), Q(3)]
+        for n in range(10):
+            xs.append(2 * xs[n + 2])
+        for n in range(10):
+            self.assertEqual(xs[n + 4] ** 3, 8 * xs[n + 2] ** 3)
+
+    def test_2_56_fourth_index_is_free(self):
+        for x3 in (Q(2), Q(11)):
+            xs = [Q(13), Q(17), Q(19), x3]
+            for n in range(10):
+                xs.append(2 * xs[n + 1])
+            for n in range(10):
+                self.assertEqual(xs[n + 4] ** 3, 8 * xs[n + 1] ** 3)
+        self.assertNotEqual(Q(2), Q(11))
+
+    def test_2_57_source_solution_exact(self):
+        for x0, x1 in ((Q(0), Q(1)), (Q(2), Q(7)), (Q(-3), Q(5))):
+            def x(n):
+                return (2 ** (n * (n - 1) // 2) *
+                        (x0 + 2 * (x1 - x0) * (1 - Q(1, 2) ** n)))
+            self.assertEqual(x(0), x0)
+            self.assertEqual(x(1), x1)
+            for n in range(9):
+                lhs = (x(n + 2) - 2 ** (n + 1) * x(n + 1)
+                       - 2 ** n * (x(n + 1) - 2 ** n * x(n)))
+                self.assertEqual(lhs, 0)
+
+    def test_2_58_false_printed_answer_and_correct_product(self):
+        # A=B=1 in the source harmonic-number formula gives 1,2,5.
+        self.assertEqual(Q(5, 2) - 2 - (Q(2) - 1), -Q(1, 2))
+        c, x1 = Q(1, 3), Q(5)
+        xs = [None, x1]
+        for k in range(1, 10):
+            xs.append(xs[-1] * (k + c * factorial(k - 1)))
+        for n in range(1, 9):
+            residual = ((xs[n + 2] / xs[n + 1] - (n + 1))
+                        - n * (xs[n + 1] / xs[n] - n))
+            self.assertEqual(residual, 0)
+
+    def test_2_61_six_periodic_quotient_recurrence(self):
+        for a, b in ((Q(2), Q(3)), (Q(-5), Q(2)),
+                     (Q(-1), Q(-7))):
+            xs = [a, b]
+            for n in range(12):
+                xs.append(xs[n + 1] / xs[n])
+            for n in range(8):
+                self.assertEqual(xs[n + 6], xs[n])
+
+    def test_2_64_newton_sqrt_cross_ratio(self):
+        s = Q(2)
+        for x0 in (Q(3), Q(-3), Q(5, 2), Q(2)):
+            x = x0
+            t = (x0 - s) / (x0 + s)
+            for n in range(7):
+                self.assertEqual((x - s) / (x + s), t)
+                self.assertNotEqual(t, 1)
+                self.assertEqual(x, s * (1 + t) / (1 - t))
+                x = (x + s * s / x) / 2
+                t = t * t
+        self.assertEqual((Q(-2) + 4 / Q(-2)) / 2, Q(-2))
+
+    def test_2_66_factorial_integrating_factor(self):
+        for x1 in (Q(-2), Q(0), Q(3, 2)):
+            def x(n):
+                return factorial(n - 1) * (x1 + sum(Q(1, factorial(k))
+                                                     for k in range(1, n)))
+            for n in range(1, 13):
+                self.assertEqual(x(n + 1) - n * x(n), Q(1))
+
+    def test_2_67_mobius_cross_ratio_negative_fifth(self):
+        for x in (Q(-3), Q(-1), Q(0), Q(1), Q(2), Q(5)):
+            if x == -Q(2, 3):
+                continue
+            fx = (3 + 2 * x) / (2 + 3 * x)
+            if x == -1:
+                self.assertEqual(fx, -1)
+            else:
+                self.assertEqual((fx - 1) / (fx + 1),
+                                 -Q(1, 5) * (x - 1) / (x + 1))
+
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
