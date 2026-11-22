@@ -145,3 +145,11 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 
 详细Q0来源审查见本书qa/2026-11-22-strict-qa-round23.md。既有15个ElegantBook结构测试与20个来源真实性测试合计**35个非数学方法定义**，不是35道数学题；真实35/35 Runner日志未取得。**Q1同版数学正文0页、Q2原题0道、Q3原图0张不变**；Q4仅术语/工程、Q5整书译稿PDF视觉/Q6 CI真实执行未出版级终验，和Raffoul的905项严格分账。
 
+## 第24轮：真实PDF首页鉴别，排除同一作者的错误样章（2026-11-22）
+
+本轮用公开PDF首页真实截图核对https://www.math.unl.edu/~apeterson1/sample_book.pdf，物理第1页清楚显示**Dynamic Equations on Time Scales: An Introduction with Applications**，作者Martin Bohner与Allan Peterson，2001年5月4日预备终稿；**不是**目标第二版Difference Equations: An Introduction with Applications（Walter G. Kelley、Allan C. Peterson）。该PDF已列入**拒绝导入**清单，与此前另一著作The Theory of Differential Equations的错配勘误属于不同来源风险。详细来源及截图核对说明见qa/2026-11-22-strict-qa-round24.md。
+
+虽然成功读取并视觉检验一份作者网站PDF，它是**另一部书**，因此本书可信数学原版Q1仍0页、Q2原数学题0道、Q3原图0张，不能把其目录/公式当本书译校成果。官方sample_kp.html直接访问超时，真正本书作者勘误、重要更正及样章附件仍未获得。
+
+独立测试脚本scripts/test_kelley_second_ed_official_sources.py新增6个错误书样章身份检查，目前26个；加历史15个ElegantBook排版结构方法，共**41个工程/书目测试方法定义**，数学Q2仍为0，不混入Raffoul的971项；无真实远端41/41Runner成功或同版完整XeLaTeX/PDF视觉终验。
+
