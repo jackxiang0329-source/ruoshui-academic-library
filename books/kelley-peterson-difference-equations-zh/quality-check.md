@@ -68,3 +68,12 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 新增scripts/test_kelley_second_ed_scaffold.py（**15个Python标准库unittest方法定义**），并建立独立.github/workflows/kelley-second-ed-scaffold-qa.yml的push/PR及workflow_dispatch触发，专门核验\emph{可访问的排版工程结构}。**尚无该15项在Github Runner真实成功执行的记录，也未用从Github完整源码实际XeLaTeX编译本书PDF，故Q5/Q6仍未通过。**
 
 该工程静态QC仅验证结构，不计入原书正文翻译：**源页Q1=0、题目Q2=0、原版图表Q3=0，Q1—Q6全部未达到整书出版级验收**。不得把Raffoul第十二轮8743项精确数学断言、22/22新数学测试和图5.6(c)源图问题计入本书。待获取可可靠读取的Kelley–Peterson**同一第二版**PDF/DjVu原页，再从版权、扉页、目录及第一章逐式启动来源依赖型质检。
+
+
+## 第十三轮两书分账：第二版原件仍不可核验（2026-11-22）
+
+此轮Raffoul真实原书PDF物理338—343页已逐式复查，增加48个新数学回归方法定义（鞍点/反射22、Jordan公式26），并完成67,560项独立精确Fraction检查。**这些数学发现仅属于Raffoul项目，绝不计入本书的数学翻译。**
+
+当前运行环境对用户既有文件再次查找第二版Kelley–Peterson的.djvu/.djv文件、含Kelley姓名文件未发现可信可读取的同版次正文原件；本书GitHub仍是之前的ElegantBook模板、封面和15项排版骨架QA回归程序，没有可逐页比对的章节/公式/习题正文。历史上传DjVu格式识别不代表现在有原始文件可用或成功解码。
+
+所以本书第十三轮\textbf{可信原版逐页核对0页、数学Q2原题0道、原图对校0张}，不能为了满足“继续”而无源撰写章节。前轮15个模板unittest方法只是排版工程层级；全书XeLaTeX/PDF成品和Q1—Q6出版级终验仍未通过。
