@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：**献辞、前言及完整第1—5章，第6章§6.1（定义6.1.1—6.1.7、例6.1—6.10、习题6.1—6.13）**。按用户要求，剩余内容依据`translation-batches-8.md`划分为8份；目前第**1—3/8份已初译入库**，第4—8份尚待执行。下一精确断点是原PDF物理**第414页§6.2《LaSalle不变性原理》**。完整数学终审、旧图精确TikZ复绘、XeLaTeX和PDF视觉验收均未取得通过证据。
+当前初译：**献辞、前言及完整第1—6章**；第5章习题5.1—5.51、第6章习题6.1—6.38均已由TeX主稿正式引用。用户指定的8份连续翻译计划见`translation-batches-8.md`，第**1—5份已实际初译入库**、第6—8份未录入。下一精确断点为原PDF物理**第471页第7章《New variation of parameters》**。数学逐题终审、旧图完整TikZ绘制、XeLaTeX编译和PDF视觉核对尚未通过。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第414页下半§6.2 LaSalle invariance principle，按translation-batches-8.md第4/8份继续。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第471页第7章，按translation-batches-8.md第6/8份继续。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -105,3 +105,10 @@
 - `chapters/chapter-06-part-61-exercises.tex`：§6.1.2所有习题6.1—6.13及数学源印问题标注。
 
 新增24个源PDF物理页、13道习题、10个原著例题；并入main.tex。章6§6.2及后续尚未译。完整原书图、数学逐题终审和可编译PDF不作已通过声明。
+
+## 用户八份计划第4—5份已初译推送（2026-11-22）
+
+- 第4份，PDF物理414—436页§6.4之前：`chapters/chapter-06-part-62.tex`、`chapter-06-part-62-exercises.tex`、`chapter-06-part-63a.tex`、`chapter-06-part-63b.tex`、`chapter-06-part-63-exercises.tex`，包含习题6.14—6.29、例6.11—6.15。
+- 第5份，PDF物理436页§6.4起—470：`chapters/chapter-06-part-64.tex`、`chapter-06-part-64-exercises.tex`、`chapter-06-part-65a.tex`、`chapter-06-part-65b.tex`、`chapter-06-part-65-exercises.tex`、`chapter-06-part-66.tex`、`chapter-06-part-66-exercises.tex`，包含习题6.30—6.38、例6.16—6.19。
+
+两份合计57物理页、25道原编号习题、9个原著例题，全部通过main.tex顺序接入；源印数学问题见errata.md，未经过完整逐题证明和可验证XeLaTeX/PDF视觉质检。
