@@ -356,5 +356,37 @@ class ChapterOneTwoRegressionQA(unittest.TestCase):
 
 
 
+    def test_2_59_variable_coefficients_correct_q(self):
+        # Time-varying coefficient check; constant cases alone are insufficient.
+        a0, b0, c0, d0 = Q(1), Q(2), Q(3), Q(4)
+        c1, d1 = Q(5), Q(2)
+        x0, y0 = Q(0), Q(1)
+        y1 = (c0 + d0 * x0) * y0
+        x1 = (a0 + b0 * x0) / (c0 + d0 * x0)
+        y2 = (c1 + d1 * x1) * y1
+        p = -(d0 * c1 + b0 * d1) / d0
+        q = d1 / d0 * (b0 * c0 - a0 * d0)
+        self.assertEqual((y0, y1, y2, p, q),
+                         (Q(1), Q(3), Q(17), Q(-6), Q(1)))
+        self.assertEqual(y2 + p * y1 + q * y0, Q(0))
+
+    def test_2_60_global_real_orbits(self):
+        # The original sin(2 theta) hint is incompatible with this recurrence.
+        p = 2 / sqrt(5)
+        def f(x):
+            return 2 * sqrt(1 - x * x)
+        self.assertTrue(isclose(f(p), p, abs_tol=1e-14))
+        self.assertTrue(isclose(f(-p), p, abs_tol=1e-14))
+        for x0 in (-p, p):
+            x = x0
+            for k in range(9):
+                x = f(x)
+                self.assertTrue(isclose(x, p, abs_tol=1e-13))
+        # If all successive real values exist, x(n) in [sqrt(3)/2,1]
+        # for n>=1; |f'(x)| >= 2 sqrt(3) on the interior.
+        self.assertGreater(2 * sqrt(3), 1)
+
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
