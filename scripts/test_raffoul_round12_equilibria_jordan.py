@@ -33,7 +33,10 @@ class RaffoulRound12Exact(unittest.TestCase):
             self.assertEqual((a*x,b*y)==(x,y),(x,y)==(0,0))
 
     def test_04_singular_I_minus_A_fixed_axis(self):
-        for x in (F(-7),F(0),F(5,2)):self.assertEqual((x,F(0)),(x,F(2)*0))
+        for x in (F(-7),F(0),F(5,2)):
+            for y in (F(-3),F(0),F(2,7)):
+                fixed=(x,2*y)==(x,y)
+                self.assertEqual(fixed,y==0)
 
     def test_05_negative_two_is_less_than_one_but_unstable(self):
         self.assertLess(F(-2),1)
@@ -118,8 +121,11 @@ class RaffoulRound12Exact(unittest.TestCase):
         self.assertGreater(abs(jordan_orbit(F(1),F(3,25),0,epsilon,10**10)[0]),1)
 
     def test_22_minus_one_axis_is_not_fixed(self):
-        x=F(5,7);self.assertNotEqual(diag_orbit(F(-1),x,0,0),(-x,0))
-        self.assertEqual(diag_orbit(F(-1),x,0,2),(x,0))
+        x=F(5,7);gamma=F(3,25)
+        self.assertEqual(jordan_orbit(F(-1),gamma,x,F(0),0),(x,0))
+        self.assertEqual(jordan_orbit(F(-1),gamma,x,F(0),1),(-x,0))
+        self.assertEqual(jordan_orbit(F(-1),gamma,x,F(0),2),(x,0))
+        self.assertNotEqual(jordan_orbit(F(-1),gamma,x,F(0),1),(x,0))
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
