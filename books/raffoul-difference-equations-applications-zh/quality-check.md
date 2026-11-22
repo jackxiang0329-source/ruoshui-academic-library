@@ -369,3 +369,12 @@ TeX：正式入口已增加chapter-02-qa-solutions-01-03.tex与chapter-03-qa-sol
 **Q6数值证据**：直接读取GitHub中最终图件并执行1,049个JS坐标/数学递推断言全部PASS；六幅2.x图正式caption+label与5.x顺序、2.6函数模型核查PASS。新脚本scripts/test_raffoul_figures_round9.py含16项Python方法，已接入GitHub Actions；尚无16项在远端Python成功的记录。旧312+新16=**328项方法定义**，不能报告328/328全套已执行。
 
 **累计Q2编号统计**：此前270个不同原编号已有独立质量材料；本轮是旧图及理论的深度二校，不重复增加题数。**Q3部分数值重绘但整书未最终通过**，图5.4—5.7及其它原图待完成。Kelley–Peterson第二版没有本轮可读同版次源页，数学二审仍0题；不将Raffoul成果混算。
+
+
+## 第九轮续：图5.4—5.7严格相图数学验证（2026-11-22）
+
+继续按原Raffoul (2025) PDF物理337—341页，新增figures/raffoul-figure-5-4.tex、5-5.tex、5-6.tex、5-7.tex四组真实矩阵整数迭代相图，分别呈现8条向内汇点轨道、六子图结点/焦点/中心/鞍点、四子图螺旋/Jordan结点/平衡线、两子图法向稳定与不稳定平衡点直线。四图已由正式章节chapter-05-part-56.tex按源图号5.4→5.5→5.6→5.7输入，均具LaTeX caption及label。
+
+直接读取已提交GitHub图件后，以独立矩阵乘法对真实曲线点、面板数、原点稳定类别、箭头及TeX顺序执行**784项JS断言且全部PASS**。新增13个Python unittest方法定义于scripts/test_raffoul_phase_figures_round9.py并已接入push/PR工作流。全仓库脚本累计**341项方法定义**；并没有341/341远端成功日志。前述图2.4、5.1—5.3数值1,049项断言及局部XeLaTeX冒烟编译证据仍有效，但**本批5.4—5.7尚未单独完成正式XeLaTeX成品视觉复核**，因此不能把Q3/Q5标整书通过。
+
+更新报告见qa/2026-11-22-strict-qa-round9.md和figure-audit.md。此前270个原编号题数学质量覆盖不因恢复四组图而重复计数。Kelley–Peterson第二版仍缺可读同版次原文，数学严审0项、Q1—Q6未通过。
