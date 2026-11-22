@@ -1,0 +1,281 @@
+% Raffoul (2025) 原PDF物理第459—468页 §6.6 l^p-stability，
+% 定义6.6.1—6.6.2、定理6.6.1—6.6.2、推论6.3—6.4及证明。
+\section{\texorpdfstring{$l^p$}{lp} 稳定性}
+
+对具有历史依赖的差分方程，$l^p$ 稳定性尤其重要。
+所谓\textbf{泛函差分方程}，
+是指未知函数在 $n+1$ 的值不仅依赖当前状态，
+还可依赖其它时刻的状态，例如
+\[
+x(n+1)=f(n,x(n),x(u(n))).
+\]
+一类典型的例子是 Volterra 差分方程
+\[
+x(n+1)=a(n)x(n)+
+\sum_{s=0}^{n-1}b(n,s)f(s,x(s)),
+\]
+其中 $f$ 在状态变量上连续。
+当 $f(n,x(n))=x(n)$ 时，
+通常称为线性 Volterra 差分方程。
+
+考虑一般非自治非线性离散系统
+\begin{equation}
+\boxed{
+\mathbf x(n+1)
+=G\bigl(n,\{\mathbf x(s):0\le s\le n\}\bigr)
+=:G(n,\mathbf x(\cdot)),
+}
+\tag{6.6.1}\label{eq:raffoul-6-6-1}
+\end{equation}
+其中 $G$ 在状态变量上连续，
+$G(n,\mathbf0)=\mathbf0$。
+记 $C(n_0)$ 为在
+$[0,n_0]$ 上有界的初始历史函数集合，
+并写
+\[
+\|\boldsymbol\phi\|=
+\sup_{0\le j\le n_0}\|\boldsymbol\phi(j)\|.
+\]
+若初始历史为 $\boldsymbol\phi$，
+则用
+$\mathbf x(n,n_0,\boldsymbol\phi)$
+表示解，并要求
+$\mathbf x(j)=\boldsymbol\phi(j)$ 对
+$j\le n_0$ 成立。
+
+\begin{definition}{带历史函数的稳定性（原著定义 6.6.1）}{raffoul-functional-stable}
+系统~\eqref{eq:raffoul-6-6-1} 的零解称为
+稳定（S），若对任意 $\varepsilon>0$，
+存在 $\delta=\delta(n_0,\varepsilon)>0$，
+使
+$\boldsymbol\phi\in C(n_0)$、
+$\|\boldsymbol\phi\|<\delta$ 蕴含
+\[
+\|\mathbf x(n,n_0,\boldsymbol\phi)\|<\varepsilon
+\quad(n\ge n_0).
+\]
+若 $\delta$ 可独立于 $n_0$ 选取，
+则称一致稳定（US）。
+若零解稳定且
+$\mathbf x(n,n_0,\boldsymbol\phi)\to\mathbf0$
+（对足够小的历史初值），
+则称渐近稳定（AS）。
+\end{definition}
+
+\begin{definition}{\texorpdfstring{$l^p$}{lp}稳定（原著定义 6.6.2）}{raffoul-lp-stability}
+若系统~\eqref{eq:raffoul-6-6-1}
+的零解稳定，并且对某个 $p>0$
+有
+\[
+\boxed{
+\sum_{n=n_0}^{\infty}
+\|\mathbf x(n,n_0,\boldsymbol\phi)\|^p<\infty},
+\]
+则称零解\textbf{$l^p$ 稳定}。
+\end{definition}
+
+\begin{theorem}{指数稳定蕴含 $l^p$ 稳定（原著定理 6.6.1）}{raffoul-exp-implies-lp}
+如果系统~\eqref{eq:raffoul-6-6-1}
+的零解满足定义6.5.1的指数稳定，
+则它也是 $l^p$ 稳定的。
+\end{theorem}
+\begin{proof}
+设存在 $a>1$、$\delta>0$、
+$C(\|\boldsymbol\phi\|,n_0)>0$，
+使
+\[
+\|\mathbf x(n,n_0,\boldsymbol\phi)\|
+\le C(\|\boldsymbol\phi\|,n_0)
+a^{-\delta(n-n_0)}.
+\]
+对任意 $p>0$ 求和得
+\[
+\begin{aligned}
+\sum_{n=n_0}^{\infty}\|\mathbf x(n)\|^p
+&\le C(\|\boldsymbol\phi\|,n_0)^p
+\sum_{n=n_0}^\infty
+a^{-p\delta(n-n_0)}\\
+&=\frac{C(\|\boldsymbol\phi\|,n_0)^p}
+{1-a^{-p\delta}}<\infty.
+\end{aligned}
+\]
+稳定性由指数稳定假设包含，
+故 $l^p$ 稳定成立。
+\end{proof}
+
+\paragraph{渐近稳定与 $l^p$ 稳定的差异。}
+回忆一阶非自治方程
+\[
+x(n+1)=\frac n{n+1}x(n),\quad n\ge n_0\ge1,
+\]
+其解为 $x(n)=n_0x_0/n$。
+它对固定 $n_0$ 渐近稳定、而非一致渐近稳定。
+当 $p>1$ 时，
+$\sum_{n=n_0}^\infty |x(n)|^p<\infty$；
+当 $0<p\le1$ 时，相应级数发散。
+所以 $l^p$ 稳定性会依赖 $p$ 的大小。
+
+原书进一步考虑
+\begin{equation}
+x(n+1)=\frac{g(n)}{g(n+1)}x(n),
+\qquad x(n_0)=x_0,
+\tag{6.6.2}\label{eq:raffoul-6-6-2}
+\end{equation}
+其中 $g(n)>0$、$g(n)\to\infty$。
+解为
+\[
+x(n)=\frac{g(n_0)}{g(n)}x_0,
+\]
+且对于固定 $n_0$ 收敛到零。
+但
+\begin{equation}
+\sum_{n=n_0}^\infty|x(n)|^p
+=|g(n_0)x_0|^p
+\sum_{n=n_0}^\infty\frac1{g(n)^p}.
+\tag{6.6.3}\label{eq:raffoul-6-6-3}
+\end{equation}
+若取 $g(n)=\ln(n+2)$，
+则对任意 $p>0$，
+$\sum 1/[\ln(n+2)]^p$ 均发散。
+故可以出现渐近稳定、
+但对任意 $p>0$ 均非 $l^p$ 稳定的情形。
+
+\begin{theorem}{Lyapunov 泛函的 $l^p$ 判据（原著定理 6.6.2）}{raffoul-lp-lyapunov}
+设 $D\subset\mathbb R^k$ 为含原点的开集，
+$V$ 是非负且沿系统~\eqref{eq:raffoul-6-6-1}
+定义的 Lyapunov 泛函。
+若零解稳定，并存在 $c>0$、$p>0$，使
+\[
+\boxed{
+\Delta V(n,\mathbf x)
+\le-c\|\mathbf x(n)\|^p},
+\]
+则零解 $l^p$ 稳定。
+\end{theorem}
+\begin{proof}
+记 $\mathbf x(n)=\mathbf x(n,n_0,\boldsymbol\phi)$，
+设
+\[
+L(n)=V(n,\mathbf x)+
+c\sum_{s=n_0}^{n-1}\|\mathbf x(s)\|^p.
+\]
+则
+\[
+\Delta L(n)=
+\Delta V(n,\mathbf x)+c\|\mathbf x(n)\|^p\le0.
+\]
+因为 $V\ge0$，
+\[
+0\le c\sum_{s=n_0}^{n-1}\|\mathbf x(s)\|^p
+\le L(n)\le L(n_0)=V(n_0,\boldsymbol\phi).
+\]
+令 $n\to\infty$，
+\[
+\boxed{
+\sum_{s=n_0}^\infty\|\mathbf x(s)\|^p
+\le\frac{V(n_0,\boldsymbol\phi)}{c}<\infty}.
+\]
+结合已有的稳定性假设，得到结论。
+\end{proof}
+\emph{译校注：} 原著证明中写
+“本定理假设蕴含零解稳定”，
+但仅有非负 $V$ 与严格负的 Lyapunov 差分，
+不含正定性/楔函数控制时，
+一般不能省略稳定性验证。
+因此在定理表述中明确保留稳定性要求。
+
+\noindent\textbf{原著推论 6.3}\quad
+考虑标量 Volterra 差分方程
+\begin{equation}
+x(n+1)=a(n)x(n)+
+\sum_{s=0}^{n-1}b(n,s)f(s,x(s)),
+\tag{6.6.4}\label{eq:raffoul-6-6-4}
+\end{equation}
+其中 $f$ 在状态上连续，并且
+$|f(n,x)|\le\lambda_1|x|$。
+若存在 $\lambda>0$、$\alpha>0$，满足
+\begin{equation}
+|a(n)|+\lambda\sum_{s=n+1}^{\infty}|b(s,n)|
+-1\le-\alpha,
+\tag{6.6.5}\label{eq:raffoul-6-6-5}
+\end{equation}
+\begin{equation}
+\lambda_1\le\lambda,
+\tag{6.6.6}\label{eq:raffoul-6-6-6}
+\end{equation}
+并满足所需核函数可和与前向稳定条件，
+则零解 $l^1$ 稳定。
+\begin{proof}
+定义沿历史轨道的非负泛函
+\[
+V(n)=|x(n)|+
+\lambda\sum_{j=0}^{n-1}
+\sum_{s=n}^{\infty}|b(s,j)|\,|x(j)|.
+\]
+逐项取前向差分并使用三角不等式，
+$\lambda_1\le\lambda$ 与
+式~\eqref{eq:raffoul-6-6-5}，得到
+\[
+\Delta V(n)\le
+\left(
+|a(n)|+\lambda\sum_{s=n+1}^\infty|b(s,n)|-1
+\right)|x(n)|
++(\lambda_1-\lambda)
+\sum_{j=0}^{n-1}|b(n,j)||x(j)|
+\le-\alpha|x(n)|.
+\]
+故由定理6.6.2的求和论证，
+$\sum|x(n)|<\infty$。
+在相关有界核条件下，
+这个 $V$ 还控制初值附近的轨道，
+完成稳定性要求。
+\end{proof}
+
+\noindent\textbf{原著推论 6.4}\quad
+仍考虑~\eqref{eq:raffoul-6-6-4}，
+假设 $|f(n,x)|\le\lambda_1|x|$。
+若对某些 $\lambda,\alpha>0$，
+\begin{equation}
+a(n)^2+\lambda\sum_{s=n+1}^{\infty}|b(s,n)|
++\lambda_1|a(n)|
+\sum_{s=0}^{n-1}|b(n,s)|-1\le-\alpha,
+\tag{6.6.7}\label{eq:raffoul-6-6-7}
+\end{equation}
+\begin{equation}
+\lambda_1|a(n)|+
+\lambda_1^2\sum_{s=0}^{n-1}|b(n,s)|
+-\lambda\le0,
+\tag{6.6.8}\label{eq:raffoul-6-6-8}
+\end{equation}
+则零解 $l^2$ 稳定（按原书条件及适当可和性理解）。
+\begin{proof}
+取
+\[
+V(n)=x(n)^2+
+\lambda\sum_{j=0}^{n-1}
+\sum_{s=n}^{\infty}|b(s,j)|\,x(j)^2.
+\]
+由
+$2zw\le z^2+w^2$
+与 Cauchy--Schwarz 不等式，
+可将包含历史项的平方估计为
+\[
+\left(\sum_{s=0}^{n-1}
+b(n,s)f(s,x(s))\right)^2
+\le \lambda_1^2
+\left(\sum_{s=0}^{n-1}|b(n,s)|\right)
+\left(\sum_{s=0}^{n-1}|b(n,s)|x(s)^2\right).
+\]
+再合并来自 $V(n+1)-V(n)$ 的尾和，
+由条件~\eqref{eq:raffoul-6-6-7}
+与~\eqref{eq:raffoul-6-6-8} 得
+\[
+\Delta V(n)\le-\alpha x(n)^2.
+\]
+因此使用定理6.6.2的求和结论可得
+$l^2$ 稳定。
+\end{proof}
+
+由两个推论的假设比较可见，
+$l^2$ 稳定的上述充分条件比 $l^1$
+稳定的条件更为严格。
