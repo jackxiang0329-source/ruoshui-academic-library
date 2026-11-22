@@ -43,40 +43,44 @@ def critical(t):
 
 
 class Round10SourceAndBoundary(unittest.TestCase):
-    def test_01_original_figure56d_horizontal_not_vertical(self):
+    def test_01_original_figure56d_upper_right_lower_left(self):
+        # Original Raffoul source PDF p339: all upper arrows point right,
+        # all lower arrows point left. The entire horizontal axis is fixed.
         _, paths = phase_d()
-        self.assertEqual(len(paths), 10)
+        self.assertEqual(len(paths), 8)
         for seq in paths:
             self.assertEqual(len(seq), 13)
-            self.assertEqual(seq[0][1], seq[-1][1])
-            self.assertGreater(abs(seq[-1][0]), abs(seq[0][0]))
+            self.assertNotEqual(seq[0][1],0)
+            self.assertEqual(seq[0][1],seq[-1][1])
+            for (x,y),(X,Y) in zip(seq,seq[1:]):
+                self.assertGreater((X-x)*y,0)
 
-    def test_02_every_figure56d_step_satisfies_diagonal_map(self):
+    def test_02_every_figure56d_step_is_exact_Jordan_shear(self):
         _, paths = phase_d()
         for seq in paths:
             for (x,y),(X,Y) in zip(seq,seq[1:]):
-                self.assertAlmostEqual(X,1.25*x,delta=2e-5)
+                self.assertAlmostEqual(X,x+.12*y,delta=2e-5)
                 self.assertAlmostEqual(Y,y,delta=1e-8)
 
-    def test_03_figure56d_matches_five_source_horizontal_levels(self):
+    def test_03_figure56d_has_four_moving_levels_and_fixed_axis(self):
         source, paths = phase_d()
         levels=sorted(set(seq[0][1] for seq in paths))
-        self.assertEqual(levels,[-1.05,-.52,0.,.52,1.05])
+        self.assertEqual(levels,[-1.05,-.52,.52,1.05])
         for level in levels:
-            sub=[seq for seq in paths if seq[0][1]==level]
-            self.assertEqual(len(sub),2)
-            self.assertLess(sub[0][0][0],0)
-            self.assertGreater(sub[1][0][0],0)
-        self.assertIn("diag}(1.25,1)",source)
+            same=[seq for seq in paths if seq[0][1]==level]
+            self.assertEqual(len(same),2)
+        self.assertIn("diag}(1,0.6)", FIG57.read_text())
+        self.assertIn("0.12",source)
+        self.assertNotIn("diag}(1.25,1)",source)
 
-    def test_04_figure56d_equilibrium_line_is_vertical(self):
-        # A=diag(1.25,1): (0,y) fixed, (x,0) not fixed for x!=0.
-        for y in (-1,0,1):
-            self.assertEqual((1.25*0,y),(0,y))
-        self.assertNotEqual((1.25*.1,0),(.1,0))
+    def test_04_figure56d_equilibrium_line_is_horizontal(self):
+        for x in (-1.1,0,1.1):
+            self.assertEqual((x+.12*0,0),(x,0))
+        self.assertNotEqual((0+.12*.5,.5),(0,.5))
         source=FIG56.read_text(encoding="utf-8")
-        self.assertIn("竖直轴",source)
-        self.assertNotIn("横向稳定的非孤立平衡点直线",source)
+        self.assertIn("横轴",source)
+        self.assertIn("Jordan",source)
+        self.assertNotIn("竖直轴",source)
 
     def test_05_figure57_stable_and_unstable_lines_are_distinct(self):
         # Source p341: axes are vertical movements toward/away from w1 axis.
