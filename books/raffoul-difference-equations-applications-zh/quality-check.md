@@ -206,3 +206,10 @@
 | Q6 CI与回归 | GitHub原main直接推送，文档与八份进度台账可追溯 | 既有GitHub Actions runner空/steps=0；本轮需重新读取最新任务执行情况并登记，不得标通过 |
 
 **精确交接：** 八份计划当前第1—5份有已上传源码，第6—8份待译；第6份从PDF物理第471页第7章 `New variation of parameters` 开始。
+
+### 本次八份计划第4—5份：GitHub远端源码闭包（2026-11-22）
+
+- 远端main入口`main.tex`提取 **86条**正式`\\input{}`引用；与远端递归Git树逐条对照，**缺失0条**。
+- 第4—5份**12份**新TeX文件全部被`main.tex`引用，合计 **43,277字符**。已完成逐文件`\\begin{}`/`\\end{}`结构配对、**45个**本批LaTeX标签的批内唯一性扫描：发现不匹配环境**0**、本批重复标签**0**。这仅是静态结构检查，不等于数学逐字二校或真实编译。
+- GitHub Actions最近 `Check book catalog`：`https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44973378125`；`Check translation source indentation`：`https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44973378124`，两项均为**failure**。作业记录显示`runner_name`为空、`steps=0`，不能归因为TeX内容或将其计为通过。
+- 未得到这次提交后的XeLaTeX成功构建及逐页PDF视觉审查记录。Q5/Q6仍未通过。第6—8份尚无本轮实际翻译源码，待用户下一次明确“继续”时从物理页471第7章起。
