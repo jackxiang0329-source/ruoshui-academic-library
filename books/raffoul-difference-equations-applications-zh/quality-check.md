@@ -475,3 +475,11 @@ Q2数学第二项：第7章引理7.2原转录M是Z上双侧闭球，积分算子
 
 新增scripts/test_raffoul_round20_example619_instability.py（32个unittest方法定义）与scripts/test_raffoul_round20_large_contraction_domain.py（24个定义）；两脚本在.github/workflows/raffoul-strict-qa.yml路径及unittest命令均登记，AST自动盘点阈值34脚本/787方法。该数据是已登记定义，不是远端787/787Runner真实成功；没有新的英文原页Q1或整书XeLaTeX、PDF全页视觉Q5及完整Runner Q6验收。历史270道不同原编号题Q2追踪材料不重复增加，Kelley第二版独立Q1/Q2/Q3仍为0。
 
+## 第21轮：周期辅助压缩普遍不可能性与可核验的精确残差新判据（2026-11-22）
+
+详见qa/2026-11-22-strict-qa-round21.md。对已入库§7.2.2原例7.2严格证明：对任意非零2周期v0=u、v1=w，原著定理7.2.8的粗略核(|a|+|v|+k)在偶时刻至少(|uw|+2+|w|+k(1+|w|))/(1+|uw|)>1，或uw=1时分母不合法，所以从根本上不能靠更换非零辅助v挽救原印粗判据。保留精确残差|a-v|+k后的新周期压缩定理已书面完整证明，实际选v_even=1/10、v_odd=2、k=1/10给两相位5/8、21/80<1，并区分该充分阈值k<1/5、经典Green k<1/3和真实临界k≤sqrt(2)−1。
+
+新增30项标准库unittest方法定义，脚本scripts/test_raffoul_round21_periodic_auxiliary_sharp.py纳入.github/workflows/raffoul-strict-qa.yml和自动AST质量闸门，累计**35份Raffoul脚本/817个定义**。独立Python Fraction核验了例中核商及真实周期算子样本，但**未有817/817真实Runner成功日志**，源版英文PDF Q1未新增逐页实查、PDF整书Q5和原图Q3及完整Q6均未出版级验收。历史270道不同编号原题Q2追踪材料不重复加数。
+
+另独立定位Kelley第二版Elsevier、作者官方主页的勘误与样章入口，属于该书Q0书目证据，作者勘误PDF具体内容与原版数学Q1/Q2仍未读取，本书数学方法数不计入Kelley第二版。
+
