@@ -137,3 +137,11 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 
 在已存scripts/test_kelley_second_ed_official_sources.py追加8个来源真实性与错书防混淆方法定义，现该脚本20个；历史15个ElegantBook静态工程方法定义，合计**35个仅工程/书目方法定义**。该脚本已在Kelley独立GitHub Actions登记，但无真实35/35 Runner全过记录。Q1可信数学原版正文0页、Q2数学原题0道、Q3原图0张不变；此轮Raffoul新增28项数学定义与857项累计均不计入本书，Q5/Q6正式出版验收仍缺证据。
 
+## 第23轮：可访问原件搜索仍无同版数学正文，不误导目录页Q0为数学Q1（2026-11-22）
+
+本轮再查用户会话/Library及已连接Google Drive的准确书名、Kelley与“差分方程”：未检出能可靠解码并验版为Kelley—Peterson《Difference Equations: An Introduction with Applications》第二版的数学原书。Google Drive在宽泛Difference Equations查询下唯一语义命中其实是另一数学专著PDF，与本书标题不符，不能代替。本检索只覆盖可访问来源，不能断言所有设备/未连接云盘不存在文件。
+
+外部复核Elsevier第二版书目（2000-05-05）、Google Books实体版2001年，作者Allan C. Peterson官网及第二版样章网页可从公开搜索索引核实书目、目录和作者更正入口，但直接打开作者站点仍超时，尚未取得第二版真实样章PDF或勘误/重要更正/新增习题附件本体。绝不能从索引片段生成数学公式，也不能把同作者《The Theory of Differential Equations》第二版的勘误混入本书。
+
+详细Q0来源审查见本书qa/2026-11-22-strict-qa-round23.md。既有15个ElegantBook结构测试与20个来源真实性测试合计**35个非数学方法定义**，不是35道数学题；真实35/35 Runner日志未取得。**Q1同版数学正文0页、Q2原题0道、Q3原图0张不变**；Q4仅术语/工程、Q5整书译稿PDF视觉/Q6 CI真实执行未出版级终验，和Raffoul的905项严格分账。
+
