@@ -117,3 +117,24 @@
 | stable / asymptotically stable / unstable | 稳定 / 渐近稳定 / 不稳定 | §5.1 |
 | orbit / cobweb diagram / staircase diagram | 轨道 / 蛛网图 / 阶梯图 | §5.1 |
 | carrying capacity / Verhulst model | 承载量 / Verhulst模型 | §5.1 |
+
+## §5.2—§5.6 稳定性理论术语（2026-11-22）
+
+| English | 中文术语 | 章节 |
+|---|---|---|
+| norm / Euclidean norm | 范数 / Euclid范数 | §5.2 |
+| stable / uniformly stable (S/US) | 稳定 / 一致稳定 | §5.2 |
+| asymptotically stable / uniformly asymptotically stable (AS/UAS) | 渐近稳定 / 一致渐近稳定 | §5.2 |
+| uniformly exponentially stable (UES) | 一致指数稳定 | §5.2 |
+| $l^p$ stability | $l^p$稳定 | §5.2 |
+| globally asymptotically stable (GAS) | 全局渐近稳定 | §5.2 |
+| matrix norm / induced 1-norm / infinity norm | 矩阵范数 / 一范数 / 无穷范数 | §5.3 |
+| fundamental matrix / evolution operator | 基本矩阵 / 演化算子 | §5.3 |
+| spectrum / spectral radius | 谱 / 谱半径 | §5.4 |
+| simple eigenvalue / unit circle | 单重特征值 / 单位圆 | §5.4 |
+| discrete Gronwall inequality | 离散Gronwall不等式 | §5.5 |
+| perturbed linear system / summable perturbation | 受扰动线性系统 / 可和扰动 | §5.5 |
+| phase plane / orbit / phase portrait | 相平面 / 轨道 / 相图 | §5.6 |
+| sink / source / saddle | 汇点 / 源点 / 鞍点 | §5.6 |
+| stable node / center / focus | 稳定结点 / 中心 / 焦点 | §5.6 |
+| real Jordan canonical form | 实Jordan规范形 | §5.6 |
