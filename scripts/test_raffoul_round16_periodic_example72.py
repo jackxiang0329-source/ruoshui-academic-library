@@ -140,6 +140,10 @@ class RaffoulRound16PeriodicExample72(unittest.TestCase):
         self.assertIn(r"k_c=\sqrt2-1",s)
         self.assertIn(r"H_k'(z)",s)
         self.assertIn("两个额外的非零二周期解",s)
+        # Prevent a previous malformed \end{example> from silently breaking TeX.
+        self.assertNotIn(r"\end{example>",s)
+        self.assertEqual(s.count(r"\begin{example}"),s.count(r"\end{example}"))
+        self.assertEqual(s.count("{"),s.count("}"))
 
 
 if __name__=="__main__":
