@@ -141,5 +141,15 @@ class RaffoulOriginalSaddlesRound13(unittest.TestCase):
             self.assertGreater(y,0)
 
 
+    def test_22_original_p341_fixed_axis_blocks_unqualified_divergence(self):
+        for u in (Q(-5),Q(0),Q(7,9)):
+            for n in (0,1,10,30):
+                self.assertEqual(w(Q(1),Q(2),u,Q(0),n),(u,0))
+        self.assertGreater(abs(w(Q(1),Q(2),Q(5),Q(1,100),30)[1]),1000)
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("原印第341页补充纠错",s)
+        self.assertIn(r"$w_{20}\ne0$",s)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
