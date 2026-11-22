@@ -129,3 +129,11 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 
 新增scripts/test_kelley_second_ed_official_sources.py（12个标准库unittest方法定义），加入独立Kelley第二版GitHub Actions模板+来源检验。与此前15项静态模板方法合计**27个工程/书目方法定义**，而非27道数学原题；没有27/27实际Runner成功日志。独立六维状态继续：Q0书目版次及资料入口已核对；**Q1可靠可读数学原页0、Q2已审原题0、Q3原图0**，Q4仅术语/工程，Q5未生成并视觉验收完整同版译稿PDF，Q6仍缺实际成功构建证据。Raffoul第21轮新增30个数学方法不计入本书。
 
+## 第22轮：出版社日期更正与“同作者不同书”勘误错配防范（2026-11-22）
+
+本轮独立复核Kelley–Peterson第二版权威来源：Elsevier公开产品页标示2nd Edition May 5, 2000，已更正前轮在书目来源台账中误记的2000-06-16；Google Books及作者 Allan Peterson学术网站用2001年记载第二版。这是书目日期口径核对，最终仍需以用户同版原件版权页核实，不改变任何未读数学原文。
+
+**高风险错配已正式排除：** 官网可检索到作者二人另一著作The Theory of Differential Equations第二版（2016年更新）的勘误PDF，即使作者同为Kelley/Peterson也不能用于本书Difference Equations: An Introduction with Applications。作者大学站点的第二版样章HTML在搜索结果中可核验目录结构，但实际PDF样章、作者勘误/important correction/附加题文件本体尚因访问超时未读；不得从索引片段推导原印数学错误或原页码。完整来源白名单/错误书名黑名单见qa/2026-11-22-official-second-ed-sources-round21.md附录。
+
+在已存scripts/test_kelley_second_ed_official_sources.py追加8个来源真实性与错书防混淆方法定义，现该脚本20个；历史15个ElegantBook静态工程方法定义，合计**35个仅工程/书目方法定义**。该脚本已在Kelley独立GitHub Actions登记，但无真实35/35 Runner全过记录。Q1可信数学原版正文0页、Q2数学原题0道、Q3原图0张不变；此轮Raffoul新增28项数学定义与857项累计均不计入本书，Q5/Q6正式出版验收仍缺证据。
+
