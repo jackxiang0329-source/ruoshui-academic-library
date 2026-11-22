@@ -47,6 +47,7 @@ A_c=\begin{pmatrix}.78&.30\\0&.78\end{pmatrix},
 - Python标准库Fraction构造多组正、负、单位模实特征值与Jordan矩阵，独立执行**8,743项精确有理数断言，全部通过**，覆盖平衡点唯一性、集合吸引、负根反射、单位模边界、Jordans的多项式项与箭头方向。
 - 新增scripts/test_raffoul_round12_equilibria_jordan.py的**22项标准库unittest**：实际本地**22/22通过**。首次审查发现两条断言过于自洽，已重写为真正检查固定点充要条件和$\lambda=-1$ Jordan本征轴的两周期，然后重新22/22通过后才推送最终版。
 - 新增scripts/test_raffoul_round12_fig55_fig56_source_alignment.py，**14项**专门检查图5.4、5.5、5.6、5.7与数学模型及图5.6(c)来源状态的回归方法。已纳入.github/workflows/raffoul-strict-qa.yml的push/PR过滤和执行列表；**没有这14项在Github Runner全部实际成功执行的记录**。
+- 本轮还将实际本地运行的22项Python源文件与GitHub最新文件逐字节计算FNV-1a 32位校验，两者长度均为**5,446字节**、哈希均为 **d751f9a7**。因此可确认GitHub最终提交的这**同一份**22项脚本确实在本地执行**22/22 PASS**，不是仅运行了相似伪代码。
 - 本轮新增22+14=**36项方法定义**。从第十一轮381增加至**417项定义**、19份Python质检脚本。不能声称417/417全套通过。
 - 代表性中文数学定理与Jordan公式通过了**真实XeLaTeX+xeCJK局部单页编译**，并成功生成PDF。但是这不是把最新GitHub整书ElegantBook正式编译两遍、更不等于全书PDF逐页视觉终验。当前Q5仍未通过。
 - Github Actions历史曾在runner_name为空且steps=0时失败，未见能够确认全量程序执行结果的记录。
