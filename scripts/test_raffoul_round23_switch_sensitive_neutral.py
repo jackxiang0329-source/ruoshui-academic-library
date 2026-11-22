@@ -5,6 +5,7 @@ Tests are exact rational where possible; arithmetic spot checks do not
 replace universal proofs in chapter-07-part-723.tex or full CI execution.
 """
 from fractions import Fraction as F
+from math import tanh
 from pathlib import Path
 import unittest
 
@@ -14,6 +15,24 @@ TEX=(Path(__file__).resolve().parents[1]/
 A=V=F(1,10)
 C=F(6,25)
 PHI=C*(1-V)
+Q=F(1,1000)
+
+
+def nonlinear_forcing(x,y):
+    return float(Q)*tanh(float(x))*tanh(float(y))
+
+
+def kernel_nonlinear(t,switch_sensitive=True):
+    return C+sum((PHI+2*Q+2*C*(chi(r) if switch_sensitive else 1))
+                 *V**(t-1-r) for r in range(t))
+
+
+def nonlinear_trajectory(t0,history,steps):
+    x={t0-2:float(history[0]),t0-1:float(history[1]),t0:float(history[2])}
+    for t in range(t0,t0+steps):
+        x[t+1]=float(A)*x[t]+float(C)*(x[t+1-g(t)]-x[t-g(t)])
+        x[t+1]+=nonlinear_forcing(x[t],x[t-g(t)])
+    return x
 
 
 def g(t):
@@ -192,6 +211,84 @@ class RaffoulRound23SwitchAware(unittest.TestCase):
         s=TEX.read_text(encoding="utf-8")
         self.assertIn(r"\frac{29}{50}H_t",s)
         self.assertIn("全局一致指数稳定",s)
+
+
+    def test_33_nonlinear_global_lipschitz_constants(self):
+        self.assertEqual(Q,F(1,1000))
+
+    def test_34_nonlinearity_genuinely_nonzero(self):
+        self.assertGreater(nonlinear_forcing(1.,1.),0.)
+        self.assertEqual(nonlinear_forcing(0.,4.),0.)
+
+    def test_35_nonlinear_zero_is_equilibrium(self):
+        self.assertEqual(nonlinear_forcing(0,0),0.)
+
+    def test_36_nonlinear_new_upper_exact_433_over_450(self):
+        self.assertEqual(C+(PHI+2*Q)/(1-V)+2*C,F(433,450))
+
+    def test_37_nonlinear_old_upper_exact_457_over_450(self):
+        self.assertEqual(C+(PHI+2*Q+2*C)/(1-V),F(457,450))
+
+    def test_38_nonlinear_old_actual_kernel_fails_at_second_step(self):
+        self.assertGreater(kernel_nonlinear(2,False),1)
+
+    def test_39_nonlinear_first_switch_time_kernel(self):
+        self.assertEqual(kernel_nonlinear(11,True),
+                         F(433,450)-(PHI+2*Q)/(1-V)*V**11)
+
+    def test_40_nonlinear_all_sampled_switch_kernels_below_one(self):
+        for t in range(300):
+            self.assertLessEqual(kernel_nonlinear(t,True),F(433,450))
+
+    def test_41_nonlinear_kernel_long_time_base_exact(self):
+        self.assertEqual(C+(PHI+2*Q)/(1-V),F(217,450))
+        self.assertLess(abs(kernel_nonlinear(60,True)-F(217,450)),
+                        F(1,10**15))
+
+    def test_42_nonlinear_direct_contraction_factor(self):
+        self.assertEqual(A+2*C+Q,F(581,1000))
+
+    def test_43_nonlinear_direct_factor_strictly_less_than_one(self):
+        self.assertLess(F(581,1000),1)
+
+    def test_44_tanh_lipschitz_two_input_samples(self):
+        vals=(-2.,-.4,0.,.2,1.,3.)
+        for x in vals:
+            for z in vals:
+                for y in (-1.,0.,1.):
+                    for w in (-2.,0.,2.):
+                        lhs=abs(nonlinear_forcing(x,y)-
+                                nonlinear_forcing(z,w))
+                        rhs=float(Q)*(abs(x-z)+abs(y-w))
+                        self.assertLessEqual(lhs,rhs+1e-15)
+
+    def test_45_nonlinear_orbit_one_step_window_estimate(self):
+        for t0 in (0,9,10,11,20):
+            for h in ((1.,0.,-1.),(-.3,.1,.8),(0.,0.,0.)):
+                x=nonlinear_trajectory(t0,h,24)
+                for t in range(t0,t0+24):
+                    H=max(abs(x[j]) for j in range(t-2,t+1))
+                    self.assertLessEqual(abs(x[t+1]),
+                                         .581*H+1e-15)
+
+    def test_46_nonlinear_orbit_three_step_window_estimate(self):
+        for t0 in (0,9,10,11,20):
+            x=nonlinear_trajectory(t0,(.9,-.5,.7),25)
+            for t in range(t0,t0+23):
+                H=max(abs(x[j]) for j in range(t-2,t+1))
+                H3=max(abs(x[j]) for j in range(t+1,t+4))
+                self.assertLessEqual(H3,.581*H+1e-15)
+
+    def test_47_nonlinear_source_contains_both_rational_certificates(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn(r"\frac{433}{450}<1",s)
+        self.assertIn(r"\frac{457}{450}>1",s)
+        self.assertIn("非线性且时滞确实变化",s)
+
+    def test_48_nonlinear_true_time_varying_example(self):
+        self.assertNotEqual(g(10),g(11))
+        self.assertNotEqual(nonlinear_forcing(1.,1.),
+                            2*nonlinear_forcing(.5,1.))
 
 
 if __name__=="__main__":
