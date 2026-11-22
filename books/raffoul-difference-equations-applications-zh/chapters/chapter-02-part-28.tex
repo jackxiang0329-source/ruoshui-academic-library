@@ -1,0 +1,254 @@
+% Raffoul 2025, 原PDF物理页135—143，§2.8正文全部、例2.26—2.30。
+% 原著非线性比值代换中忽略的零分母和分支选择由译校注单独提示。
+\section{从非线性方程到可解方程}
+
+采用合适的变换，可以把某些非线性差分方程变成线性方程，也可能把它们化为能够直接求解的另一类非线性方程。著名的例子之一是 Riccati 方程。
+
+\paragraph{Riccati 方程。}
+首先考虑非齐次 Riccati 差分方程
+\begin{equation}
+x(n+1)=\frac{a+bx(n)}{c+dx(n)},
+\qquad n\in\mathbb N_0,
+\tag{2.8.1}\label{eq:raffoul-2-8-1}
+\end{equation}
+其中 $a,b,c,d$ 为实常数。为了使式~\eqref{eq:raffoul-2-8-1} 在初始点有定义，需满足
+\begin{equation}
+x(0)=x_0\ne-\frac{c}{d}.
+\tag{2.8.2}\label{eq:raffoul-2-8-2}
+\end{equation}
+\emph{译校注：} 式~\eqref{eq:raffoul-2-8-2} 要求 $d\ne0$；如果 $d=0$，应直接使用 $c+dx_0\ne0$，不能写成 $-c/d$。并且初始分母非零只保证第一步有定义，若要全程迭代，还须逐步排除后续分母零点。
+
+下文还要求
+\begin{equation}
+b+c\ne0.
+\tag{2.8.3}\label{eq:raffoul-2-8-3}
+\end{equation}
+稍作整理可知，式~\eqref{eq:raffoul-2-8-1} 等价于
+\begin{equation}
+dx(n)x(n+1)+cx(n+1)-bx(n)=a,
+\qquad n\in\mathbb N_0.
+\tag{2.8.4}\label{eq:raffoul-2-8-4}
+\end{equation}
+它称为常系数非齐次 Riccati 差分方程，显然是非线性的。
+
+为了将它化为线性差分方程，使用代换
+\begin{equation}
+x(n)=\frac{b+c}{d}\frac{y(n+1)}{y(n)}-\frac cd,
+\qquad n\in\mathbb N_0.
+\tag{2.8.5}\label{eq:raffoul-2-8-5}
+\end{equation}
+这一代换隐含要求 $d\ne0$、$y(n)\ne0$，并且要保证它对应回原方程的定义域。代入~\eqref{eq:raffoul-2-8-4}，得到
+\[
+\begin{aligned}
+0={}&dx(n)x(n+1)+cx(n+1)-bx(n)-a\\
+={}&x(n+1)\bigl(dx(n)+c\bigr)-bx(n)-a\\
+={}&\frac{(b+c)^2}{d}
+\left(\frac{y(n+2)}{y(n)}-\frac{y(n+1)}{y(n)}\right)
++\frac{bc-ad}{d}.
+\end{aligned}
+\]
+两边乘以 $\frac{d}{(b+c)^2}y(n)$，得二阶线性齐次差分方程
+\begin{equation}
+y(n+2)-y(n+1)+\alpha y(n)=0,
+\qquad n\in\mathbb N_0,
+\tag{2.8.6}\label{eq:raffoul-2-8-6}
+\end{equation}
+其中
+\[
+\alpha=\frac{bc-ad}{(b+c)^2}.
+\]
+如果选择 $y(0)=1$，从式~\eqref{eq:raffoul-2-8-5} 得到
+\[
+y(1)=\frac{d}{b+c}\left(x_0+\frac cd\right).
+\]
+原书的这行初值公式将原先的常数误写成 $b(0),c(0),d(0)$；这里按常系数假设统一。
+
+上述方法将一阶非线性 Riccati 方程变成二阶线性差分方程，阶数提高与常数项 $a$ 的出现有关。如果 $a=0$，也可以使用其他代换得到一阶线性差分方程；这对应于齐次与非齐次 Riccati 方程的差别。
+
+例如，代换 $x(n)=1/y(n)$ 把齐次 Riccati 方程
+\begin{equation}
+x(n)x(n+1)+c(n)x(n+1)+b(n)x(n)=0,
+\qquad n\in\mathbb N_0,
+\tag{2.8.7}\label{eq:raffoul-2-8-7}
+\end{equation}
+化为
+\begin{equation}
+b(n)y(n+1)+c(n)y(n)+1=0,
+\qquad n\in\mathbb N_0.
+\tag{2.8.8}\label{eq:raffoul-2-8-8}
+\end{equation}
+这一推导须满足所有参与除法的 $x(n)$ 非零。
+
+另一方面，令
+$x(n)=y(n+1)/y(n)-c(n)$，可把非齐次方程
+\begin{equation}
+x(n)x(n+1)+c(n)x(n+1)+b(n)x(n)=a(n)
+\tag{2.8.9}\label{eq:raffoul-2-8-9}
+\end{equation}
+化成
+\begin{equation}
+y(n+2)+\bigl(b(n)-c(n+1)\bigr)y(n+1)
+-\bigl(a(n)+c(n)b(n)\bigr)y(n)=0,
+\tag{2.8.10}\label{eq:raffoul-2-8-10}
+\end{equation}
+其中仍需 $y(n),y(n+1)$ 在所有必要位置非零。
+
+\paragraph{有理齐次型差分方程。}
+接下来讨论下面定义所描述的有理齐次型方程。
+
+\begin{definition}{有理齐次型差分方程（原著定义 2.8.1）}{raffoul-rationally-homogeneous}
+若一个 $k$ 阶差分方程可写为
+\begin{equation}
+\sum_{i=1}^{j}\alpha_i(n)
+\left(\frac{x(n+k)}{x(n+l)}\right)^i=f(n),
+\qquad l<k,\quad k=1,2,\ldots,
+\tag{2.8.11}\label{eq:raffoul-2-8-11}
+\end{equation}
+则称它为\textbf{有理齐次型}差分方程。函数 $f(n)$ 和 $\alpha_i(n)$ 定义在 $\mathbb N_{n_0}$ 上，也可以为常数。
+\end{definition}
+
+对式~\eqref{eq:raffoul-2-8-11}，采用代换
+\[
+y(n)=\frac{x(n+k)}{x(n+l)},
+\]
+即可得到关于 $y$ 的 $j$ 次多项式方程。代换须排除分母为零的情况；对于一般原方程，不能漏掉可能存在的零解。
+
+\begin{example}{原著例 2.26}{raffoul-example-2-26}
+差分方程
+\[
+x^2(n+1)-2x^2(n)=0,\qquad n\in\mathbb N_{n_0},
+\]
+在 $x(n)\ne0$ 的范围内可写成
+\[
+\left(\frac{x(n+1)}{x(n)}\right)^2=2.
+\]
+这符合式~\eqref{eq:raffoul-2-8-11}，其中 $\alpha_1=0$、$\alpha_2=1$、$f(n)=2$。
+\end{example}
+
+\begin{example}{原著例 2.27}{raffoul-example-2-27}
+考虑例 2.26 的方程及非零初值 $x(n_0)=x_0$。令
+\[
+y(n)=\frac{x(n+1)}{x(n)},
+\]
+得到 $y(n)^2-2=0$。取任一固定分支
+$y(n)=\sqrt2$ 或 $y(n)=-\sqrt2$，分别得到
+\[
+x(n+1)=\sqrt2\,x(n),\qquad
+x(n+1)=-\sqrt2\,x(n).
+\]
+因而存在两个具有相同初值的解：
+\[
+x(n)=(\sqrt2)^{n-n_0}x_0,
+\qquad
+x(n)=(-\sqrt2)^{n-n_0}x_0.
+\]
+\emph{译校注：} 原书列出的两条数列确实都是解，但若允许每一步分别选择正、负平方根，那么同一非零初值实际上对应更多解，例如比值符号可以随 $n$ 改变。因此这两条常分支数列不是全部可能解。这也说明原非线性方程不满足通常意义上的唯一性。
+\end{example}
+
+\begin{example}{原著例 2.28}{raffoul-example-2-28}
+当 $n\in\mathbb N_0$ 时，考虑
+\[
+x^2(n+2)-\frac52x(n)x(n+2)+x^2(n)=0,
+\quad x(0)=x_0\ne0,\ x(1)=x_1\ne0.
+\]
+在所有所需 $x(n)\ne0$ 的位置，两边除以 $x^2(n)$，得
+\[
+\left(\frac{x(n+2)}{x(n)}\right)^2
+-\frac52\frac{x(n+2)}{x(n)}+1=0.
+\]
+令 $y(n)=x(n+2)/x(n)$，方程变为
+\[
+y^2(n)-\frac52y(n)+1=0.
+\]
+其根为 $1/2$ 与 $2$，因此得到两个常分支方程
+\[
+x(n+2)=\frac12x(n),\qquad x(n+2)=2x(n).
+\]
+第一个线性方程具有两个基本解
+$(1/\sqrt2)^n$、$(-1/\sqrt2)^n$，故
+\begin{equation}
+x(n)=c_1\left(\frac1{\sqrt2}\right)^n
++c_2\left(-\frac1{\sqrt2}\right)^n.
+\tag{2.8.12}\label{eq:raffoul-2-8-12}
+\end{equation}
+类似地，第二个方程有通解
+\begin{equation}
+x(n)=c_3(\sqrt2)^n+c_4(-\sqrt2)^n.
+\tag{2.8.13}\label{eq:raffoul-2-8-13}
+\end{equation}
+作者指出两个不同分支可以具有相同初值而不违反非线性方程的非唯一性现象。
+\emph{译校注：} 若根 $1/2$ 与 $2$ 可逐次选择，则还存在在不同 $n$ 处混用两个根的解；式~\eqref{eq:raffoul-2-8-12} 和 \eqref{eq:raffoul-2-8-13} 仅描述两类固定根分支。
+\end{example}
+
+\begin{example}{原著例 2.29}{raffoul-example-2-29}
+差分方程
+\[
+x^2(n+3)-9x^2(n+2)=0,\qquad n\in\mathbb N_{n_0}
+\]
+在 $x(n+2)\ne0$ 的范围内可以写成
+\[
+\left(\frac{x(n+3)}{x(n+2)}\right)^2-9=0.
+\]
+因此，$\alpha_1=0,\alpha_2=1,f(n)=9$。令
+$y(n)=x(n+3)/x(n+2)$，可得
+$y^2(n)-9=0$，故有 $y(n)=3$ 或 $y(n)=-3$，相应的两个常分支递推方程是
+\[
+x(n+3)=3x(n+2),\qquad x(n+3)=-3x(n+2).
+\]
+第一个方程的特征多项式为
+$\lambda^3-3\lambda^2=\lambda^2(\lambda-3)$，有零根（重数 2）和根 $3$。原书给出固定分支的解
+\[
+x(n)=c_1 3^n.
+\]
+类似地，第二个分支有解 $x(n)=c_2(-3)^n$。
+\emph{译校注：} 这两种常分支表达式并未包括一般初值 $x(n_0),x(n_0+1)$ 的自由选择；更不能涵盖逐次改变 $3$ 与 $-3$ 符号的所有解。原书中含零特征根的“通解”说法也必须结合从哪个索引开始递推才能严格成立。
+\end{example}
+
+\paragraph{应用对数变换。}
+在另一些情况下，可以对方程两边取对数，作代换
+$y(n)=\log x(n)$，将原非线性方程化为线性方程。假定某个 $k$ 阶差分方程能写成
+\begin{equation}
+\prod_{s=0}^{k} x(n+s)^{r_s}=a(n),
+\qquad n\in\mathbb N_{n_0},
+\tag{2.8.14}\label{eq:raffoul-2-8-14}
+\end{equation}
+其中取实数对数时要求有关 $x(n+s)>0$、$a(n)>0$。两边取对数，得到
+\[
+\sum_{s=0}^k r_s\log x(n+s)=\log a(n).
+\]
+作代换 $y(n)=\log x(n)$，得到关于 $y$ 的线性差分方程。
+
+\begin{example}{原著例 2.30：对数线性化}{raffoul-example-2-30}
+考虑差分方程
+\[
+\frac{x(n+1)\,x(n+1)^{1/n}}{x(n)}=e,
+\qquad x(1)=x_0\ne0,\qquad n\in\mathbb N_1.
+\]
+对正实值解取对数，得到
+\[
+\log x(n+1)+\frac1n\log x(n+1)-\log x(n)=1.
+\]
+令 $y(n)=\log x(n)$，整理得到线性非齐次差分方程
+\[
+(n+1)y(n+1)-ny(n)=n,
+\]
+即
+\[
+\Delta\bigl(ny(n)\bigr)=n.
+\]
+从 $s=1$ 求和到 $n-1$，得到
+\[
+ny(n)=\sum_{s=1}^{n-1}s+C
+=\frac{n(n-1)}2+C.
+\]
+两边除以 $n$ 后取指数：
+\[
+x(n)=\exp\left(\frac{n-1}{2}+\frac Cn\right),
+\qquad n\in\mathbb N_1.
+\]
+由初值 $x(1)=x_0$，得 $e^C=x_0$，所以
+\[
+\boxed{x(n)=x_0^{1/n}e^{(n-1)/2},\qquad n\in\mathbb N_1}.
+\]
+\emph{译校注：} 原书给出条件 $x_0\ne0$，但本推导的实对数步骤要求 $x_0>0$；若要涉及负初值或复数分支，需要另行说明幂和对数的定义域。
+\end{example}
