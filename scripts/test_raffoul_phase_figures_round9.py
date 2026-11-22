@@ -90,18 +90,25 @@ class RaffoulOriginalPhaseFiguresRound9(unittest.TestCase):
         self.assertEqual(len(paths),3)
         for path in paths:verify_orbit(self,path,((.78,.30),(0,.78)),14)
 
-    def test_509_figure56_original_horizontal_outward_panel(self):
-        # Compare original PDF physical p339, Figure5.6(d):
-        # motion occurs along horizontal lines, away from the w2-axis.
-        # The previous test *self-certified a source-inaccurate panel*.
+    def test_509_figure56_original_signed_shear_not_outward(self):
+        # Original PDF physical p339 Fig 5.6(d): ALL upper arrows point
+        # RIGHT and ALL lower arrows LEFT, regardless of horizontal position.
+        # Along y=0 every point is fixed. Previous rounds mistakenly
+        # accepted vertical contraction and then diagonal outward expansion.
         paths=orbit_data(scopes(raw(6))[3])
-        self.assertEqual(len(paths),10)
+        self.assertEqual(len(paths),8)
         for path in paths:
-            verify_orbit(self,path,((1.25,0),(0,1)),13)
-            self.assertEqual(path[0][1],path[-1][1])
-            self.assertGreater(abs(path[-1][0]),abs(path[0][0]))
-        self.assertIn("diag}(1.25,1)",raw(6))
-        self.assertNotIn("diag}(1,0.62)",raw(6))
+            verify_orbit(self,path,((1,.12),(0,1)),13)
+            y=path[0][1]
+            self.assertNotEqual(y,0)
+            for (x,yy),(X,Y) in zip(path,path[1:]):
+                self.assertEqual(yy,Y)
+                self.assertGreater((X-x)*y,0)
+        source=raw(6)
+        self.assertIn(r"\begin{pmatrix}1&0.12\\0&1\end{pmatrix}",source)
+        self.assertNotIn("diag}(1.25,1)",source)
+        self.assertNotIn("diag}(1,0.62)",source)
+        self.assertIn("横轴",source)
 
     def test_510_figure57_transverse_multiplier_arrows(self):
         text=raw(7)
