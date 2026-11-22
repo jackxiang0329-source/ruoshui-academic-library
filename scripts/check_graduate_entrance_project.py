@@ -75,7 +75,7 @@ def check_boshi_source_ledger() -> None:
         report = bundle.split(begin, 1)[1].split(end, 1)[0]
         assert f"| {batch}/15 | {first}–{last} |" in ledger
         missing = [p for p in range(first, last + 1)
-                   if not re.search(rf"^\\| {p} \\|", report, re.M)]
+                   if not re.search(rf"^\| {p} \|", report, re.M)]
         assert not missing, (filename, missing[:6])
         count += last - first + 1
     assert count == 938, count

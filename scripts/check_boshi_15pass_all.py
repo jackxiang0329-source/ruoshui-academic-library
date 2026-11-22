@@ -760,7 +760,7 @@ def check_final():
         ledger=(DOCS/"BOSHI_15_PASS_SOURCE_LEDGER.md").read_text(encoding="utf8")
         assert "| 1/15 | 1–63 |" in ledger
         for num,start,end in BATCHES:
-            filename=f"BOSHI_BATCH{num:02d}_{start}_{end}_PAGE_AUDIT.md"
+            filename=f"BOSHI_BATCH{num:02d}_{start:03d}_{end:03d}_PAGE_AUDIT.md"
             doc=_audit_segment(filename,encoding="utf8")
             for page in range(start,end+1):
                 assert re.search(rf"^\| {page} \|",doc,re.M),(filename,page)
