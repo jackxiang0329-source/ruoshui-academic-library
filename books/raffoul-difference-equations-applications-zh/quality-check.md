@@ -479,7 +479,8 @@ Q2数学第二项：第7章引理7.2原转录M是Z上双侧闭球，积分算子
 
 详见qa/2026-11-22-strict-qa-round21.md。对已入库§7.2.2原例7.2严格证明：对任意非零2周期v0=u、v1=w，原著定理7.2.8的粗略核(|a|+|v|+k)在偶时刻至少(|uw|+2+|w|+k(1+|w|))/(1+|uw|)>1，或uw=1时分母不合法，所以从根本上不能靠更换非零辅助v挽救原印粗判据。保留精确残差|a-v|+k后的新周期压缩定理已书面完整证明，实际选v_even=1/10、v_odd=2、k=1/10给两相位5/8、21/80<1，并区分该充分阈值k<1/5、经典Green k<1/3和真实临界k≤sqrt(2)−1。
 
-新增30项标准库unittest方法定义，脚本scripts/test_raffoul_round21_periodic_auxiliary_sharp.py纳入.github/workflows/raffoul-strict-qa.yml和自动AST质量闸门，累计**35份Raffoul脚本/817个定义**。独立Python Fraction核验了例中核商及真实周期算子样本，但**未有817/817真实Runner成功日志**，源版英文PDF Q1未新增逐页实查、PDF整书Q5和原图Q3及完整Q6均未出版级验收。历史270道不同编号原题Q2追踪材料不重复加数。
+新增42项标准库unittest方法定义，脚本scripts/test_raffoul_round21_periodic_auxiliary_sharp.py纳入.github/workflows/raffoul-strict-qa.yml和自动AST质量闸门，累计**35份Raffoul脚本/829个定义**。独立Python Fraction核验了例中核商及真实周期算子样本，但**未有829/829真实Runner成功日志**，源版英文PDF Q1未新增逐页实查、PDF整书Q5和原图Q3及完整Q6均未出版级验收。历史270道不同编号原题Q2追踪材料不重复加数。
 
 另独立定位Kelley第二版Elsevier、作者官方主页的勘误与样章入口，属于该书Q0书目证据，作者勘误PDF具体内容与原版数学Q1/Q2仍未读取，本书数学方法数不计入Kelley第二版。
 
+本轮进一步严格证明：精确残差核判据对原例7.2在任意非零辅助周期v下可严格压缩的充要范围是0≤k<1/3（对每个k<1/3取v_even=(1−3k)/8、v_odd=2；k≥1/3时任意v在偶相位核界≥1）。原固定v得到k<1/5只是非最优子范围；实际解的周期唯一性临界仍为k≤√2−1。相应测试脚本新增12个精确Fraction方法定义，故第21轮新增42项、Raffoul累计35脚本/829方法定义，不代表真实Runner全部通过。
