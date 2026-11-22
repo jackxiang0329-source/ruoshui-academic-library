@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：**献辞、前言、第1章全章；第2章§2.1—§2.8全章（含习题2.1—2.67和本章参考文献）；第3章§3.1—§3.3及习题3.1—3.23**。对应最新可追溯断点为原PDF物理第183页§3.4卷积开篇。全书其余章节尚未翻译，数学二校、旧图2.4数值复绘和完整XeLaTeX/PDF视觉仍未验收。
+当前初译：**献辞、前言、完整第1章、完整第2章（习题2.1—2.67）、第3章§3.1—§3.7全章（习题3.1—3.68和本章参考文献），以及第4章§4.1—§4.2至例4.3、习题4.1**。最新可追溯断点：原PDF物理第247页，接续第4章线性系统。第4章其余内容及第5—7章、附录等尚未译；全书数学二校、旧图2.4精确复绘和XeLaTeX/PDF视觉验收仍未通过。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第183页§3.4卷积开篇及定义3.4.1。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第247页§4.2线性方程组，接续例4.3后。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -54,3 +54,14 @@
 - `chapters/chapter-03-part-33a.tex`、`chapter-03-part-33b.tex`、`chapter-03-part-33-exercises.tex` — §3.3伸缩、移位、初终值及周期变换、例3.2—3.9、习题3.5—3.23。
 
 所有新增文件通过`main.tex`按原书顺序输入。源码已提交与PDF构建成功是不同的质量状态，必须以CI及独立数学复核结果为准。
+
+## 2026-11-22 本轮新增：原PDF物理第183—246页
+
+- `chapters/chapter-03-part-34.tex`、`chapter-03-part-34-exercises.tex` — 卷积、例3.10—3.13、习题3.24—3.28和TikZ系统图；
+- `chapters/chapter-03-part-35a.tex`、`chapter-03-part-35b.tex`、`chapter-03-part-35-exercises-a.tex`、`chapter-03-part-35-exercises-b.tex` — 逆Z变换、例3.14—3.28、习题3.29—3.58；
+- `chapters/chapter-03-part-35-table.tex` — 原PDF第219页21行Z变换对照表，原著标题误作Laplace另有注释；
+- `chapters/chapter-03-part-36a.tex`、`chapter-03-part-36b.tex` — §3.6传递函数、采样和响应、例3.29—3.32及图3.4—3.8；
+- `chapters/chapter-03-part-37.tex` — §3.7习题3.59—3.68与参考文献；
+- `chapters/chapter-04.tex`、`chapter-04-part-42.tex` — 第4章§4.1、§4.2开篇、例4.1—4.3、习题4.1。
+
+本轮连续覆盖64个原PDF物理页、46道原书编号习题、26个原书例题；新增内容均入库 `main.tex`。数学源印勘误见 `errata.md`，图表复绘见 `figure-audit.md`，当前没有成功PDF构建/六类终审证据，不作出版级完成承诺。
