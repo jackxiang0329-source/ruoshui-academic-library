@@ -71,5 +71,47 @@ class KelleyRound21OfficialSourceAudit(unittest.TestCase):
         self.assertNotIn(r"\input{chapters/",main)
 
 
+    def test_13_corrected_elsevier_date(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("2000-05-05",s)
+
+    def test_14_prior_2000_06_16_claim_explicitly_retracted(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("2000-06-16",s)
+        self.assertIn("故更正为",s)
+
+    def test_15_same_author_wrong_book_errata_is_disqualified(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("ErrataKPDEbook/LatestBookCorrectionsKP.pdf",s)
+        self.assertIn("The Theory of Differential Equations",s)
+        self.assertIn("绝不是",s)
+
+    def test_16_wrong_book_is_not_our_book(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("Difference Equations: An Introduction with Applications",s)
+        self.assertIn("The Theory of Differential Equations",s)
+        self.assertNotEqual("Difference Equations: An Introduction with Applications",
+                            "The Theory of Differential Equations")
+
+    def test_17_source_sample_search_index_not_pdf_page(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("sample_kp.html",s)
+        self.assertIn("不是已打开并逐页核对",s)
+
+    def test_18_author_attachments_still_unread(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("尚未成功取得三份链接所指文件的实际内容",s)
+
+    def test_19_math_q1_q2_q3_not_increased(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        for marker in ("Q1 **0页**","Q2 **0题**","Q3 **0图**"):
+            self.assertIn(marker,s)
+
+    def test_20_fidelity_requires_real_attached_edition(self):
+        s=SOURCE.read_text(encoding="utf-8")
+        self.assertIn("同版原件版权页",s)
+        self.assertIn("原始目标URL",s)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
