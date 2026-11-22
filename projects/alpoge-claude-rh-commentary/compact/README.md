@@ -4,6 +4,7 @@
 
 ## 最新文件
 
+- [RH_Proof_53p_full.tex](RH_Proof_53p_full.tex)：不依赖外部章节文件的完整 53 页 LaTeX 源码（可直接 XeLaTeX 编译）
 - [RH_Proof_53p.tex](RH_Proof_53p.tex)：53页主 LaTeX 源码（引用下列五个章节文件）
 - [SigmaCube_F1.tex](SigmaCube_F1.tex)：σ 加法、平行四边形整性、立方分解与曲线 F1
 - [RH_Proof_49p.tex](RH_Proof_49p.tex)：历史49页主 LaTeX 源码
