@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：**献辞、前言及完整第1—6章**；第5章习题5.1—5.51、第6章习题6.1—6.38均已由TeX主稿正式引用。用户指定的8份连续翻译计划见`translation-batches-8.md`，第**1—5份已实际初译入库**、第6—8份未录入。下一精确断点为原PDF物理**第471页第7章《New variation of parameters》**。数学逐题终审、旧图完整TikZ绘制、XeLaTeX编译和PDF视觉核对尚未通过。
+当前初译：**献辞、前言、第1—7章、附录A、全书参考文献与索引**，均已有TeX源码正式接入`main.tex`。用户指定的`translation-batches-8.md`八份续译现为**8/8份全部初译入库**，原PDF已推进到最后**第544页**；新增原书书目45条及双语索引243项。下一阶段转入严谨数学二校、全文文字/公式对照、旧图TikZ复绘、XeLaTeX成功编译与PDF视觉终验，不再以“待译八份”记进度。源书前置版权等非正文第1—8页未逐页正式译入。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第471页第7章，按translation-batches-8.md第6/8份继续。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。八份计划全部初译入库：原PDF物理第544页书末索引已完成录入，现需严格质量复查而非继续无新页码翻译。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -112,3 +112,11 @@
 - 第5份，PDF物理436页§6.4起—470：`chapters/chapter-06-part-64.tex`、`chapter-06-part-64-exercises.tex`、`chapter-06-part-65a.tex`、`chapter-06-part-65b.tex`、`chapter-06-part-65-exercises.tex`、`chapter-06-part-66.tex`、`chapter-06-part-66-exercises.tex`，包含习题6.30—6.38、例6.16—6.19。
 
 两份合计57物理页、25道原编号习题、9个原著例题，全部通过main.tex顺序接入；源印数学问题见errata.md，未经过完整逐题证明和可验证XeLaTeX/PDF视觉质检。
+
+## 八份连续续译执行完毕（2026-11-22）
+
+- **6/8**：原PDF物理第471—494页；第七章§7.1—§7.2.2、新参数变分与周期系统：`chapters/chapter-07.tex`、`chapter-07-part-721.tex`、`chapter-07-part-722.tex`。
+- **7/8**：第495—524页；第七章§7.2.3余下及习题7.1—7.5、项目、附录A定义定理与例A.1—A.8：`chapter-07-part-723.tex`、`chapter-07-part-724-exercises.tex`、`chapter-07-bibliography.tex`、`appendix-a-part1.tex`、`appendix-a-part2.tex`、`appendix-a-part3.tex`。
+- **8/8**：第525—544页；45条总参考文献、243项中英双语主题索引：`book-bibliography.tex`、`book-index.tex`。
+
+**本轮补充结果**：74个PDF物理页、5道原编号习题、3个第7章例题、8个附录例题、新增11份正式TeX文件。所有文件已接入主稿并直接推送GitHub主分支。总参考文献保留英文正式题名，索引保留`原著印刷页码`，未自动替换为中文重排页码。Q1—Q6终审全部仍需可验证的独立验收。
