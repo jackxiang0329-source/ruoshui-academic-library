@@ -2,7 +2,7 @@
 
 原著：**Youssef N. Raffoul**, *Difference Equations and Applications*, first edition, Academic Press / Elsevier, 2025。
 
-当前初译：献辞、前言、完整第1章及第2章至原PDF物理第105页（§2.4.1例2.13）。第一章35道习题和第二章习题2.1—2.23均已录入。图2.3—2.6尚未准确复绘；XeLaTeX、PDF视觉、完整数学终审均未验收。严格数学终审及完整PDF视觉验收尚未完成；第2章其余部分、第3—7章、附录、文献与索引仍未翻译。
+当前初译：献辞、前言、完整第1章及第2章至原PDF物理第116页（§2.4.4习题2.34）。第一章35道习题和第二章习题2.1—2.34均已录入。图2.3—2.6尚未准确复绘；XeLaTeX、PDF视觉、完整数学终审均未验收。严格数学终审及完整PDF视觉验收尚未完成；第2章其余部分、第3—7章、附录、文献与索引仍未翻译。
 
 ## 源码唯一入口及文件
 
@@ -22,7 +22,7 @@
 
 采用官方ElegantBook 4.7，A4纸、XeLaTeX、Noto/Fandol中文字体。可在本目录用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 实编，或从仓库GitHub Actions的“Build changed math books”检查。**未取得成功构建与PDF图像逐页核对之前不得标称出版权通过。**
 
-**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第106页例2.14 Fibonacci兔子繁殖模型。
+**原著仅用于用户授权的内部翻译与核验**，不提交原始PDF，不公开发布版权受限书稿。下一续译断点：原PDF物理第116页§2.5待定系数法的开头（随后接第117页）。
 
 ## 本轮新增的权威章节文件（PDF物理76—105页）
 
@@ -34,3 +34,10 @@
 - `chapters/chapter-02-part-24.tex`：常系数方程与互异实根定理。
 
 原印数学疑点有独立推导，见 `errata.md`；图形和构建状态见 `figure-audit.md`、`quality-check.md`。本书仍在私有仓库按章增量维护。
+
+### 本轮追加（源PDF物理106—116页）
+
+- `chapters/chapter-02-part-24-cont.tex`：Fibonacci通解、重根和复根、原著例2.14—2.17；
+- `chapters/chapter-02-part-24-exercises.tex`：§2.4.4原著习题2.24—2.34全部题目与子问。
+
+本轮从源PDF第76页续至第116页，文字和数学公式完成初译；数学二校、图2.3—2.6复绘、出版PDF编译均未通过完整验收。
