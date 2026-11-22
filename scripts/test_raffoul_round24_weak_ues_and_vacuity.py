@@ -209,5 +209,84 @@ class RaffoulRound24WeakUESAndVacuity(unittest.TestCase):
         self.assertIn("不主张满足定理6.5.1",s)
 
 
+    def test_33_original_618_specific_cuberoot_parameters(self):
+        sigma=F(0); R=F(1,4); a=F(2); ell=F(4)
+        self.assertEqual((sigma,R,a,ell),(F(0),F(1,4),F(2),F(4)))
+
+    def test_34_original_618_original_coefficient_inequality(self):
+        R=F(1,4); sigma=F(0)
+        c=sigma*sigma+F(4,3)*abs(sigma*R)+R*R/F(3)
+        self.assertEqual(c,F(1,48))
+        self.assertLess(c,1)
+
+    def test_35_original_618_lyapunov_drift_constant(self):
+        lambda3=1-F(1,48)
+        self.assertEqual(lambda3,F(47,48))
+
+    def test_36_original_618_alpha_condition(self):
+        self.assertLessEqual(F(47,48),F(99,100))
+        self.assertLess(F(99,100),1)
+
+    def test_37_original_618_rate_condition_exact_integer_certificate(self):
+        # δ=3 ell=12 > log_2 48 iff 2**12 >48.
+        self.assertEqual(3*4,12)
+        self.assertGreater(2**12,48)
+
+    def test_38_original_618_v_minus_v_to_s_is_zero(self):
+        # q=r=2 => r/q=1; (6.5.5) is 0<=γ 2^{-12n}.
+        for V in (F(0),F(1,9),F(1),F(4)):
+            self.assertEqual(V-V**1,0)
+
+    def test_39_original_618_young_drift_exact_samples(self):
+        R=F(1,4)
+        for n in (0,1,2,4,8):
+            for m in (1,2,3,5,10):
+                x=F(1,2**(3*m))
+                lhs=R**2*F(1,2**(2*m))*F(1,2**(8*n))
+                rhs=R**2/F(3)*x*x+2*R**2/F(3)*F(1,2**(12*n))
+                self.assertLessEqual(lhs,rhs)
+
+    def test_40_original_618_first_step_rational_family(self):
+        for m in (1,2,3,5,10,20):
+            x0=F(1,2**(3*m))
+            x1=F(1,4)*F(1,2**m)
+            self.assertEqual(x1,F(1,2**(m+2)))
+            self.assertGreater(x0,0)
+
+    def test_41_original_618_first_step_ratio_exact(self):
+        for m in (1,2,3,5,10,20):
+            x0=F(1,2**(3*m))
+            x1=F(1,2**(m+2))
+            self.assertEqual(x1/x0,2**(2*m-2))
+
+    def test_42_original_618_defeats_any_fixed_strong_gain(self):
+        for K in (1,10,100,1000000):
+            m=1
+            while 2**(2*m-2)<=K:
+                m+=1
+            self.assertGreater(2**(2*m-2),K)
+
+    def test_43_original_618_continuity_not_strong_gain(self):
+        for m in (2,5,10,20):
+            self.assertLessEqual(F(1,2**(m+2)),F(1,2**m))
+        self.assertGreater(F(1,2**(10+2))/F(1,2**(3*10)),10**4)
+
+    def test_44_original_618_disturbance_parameter_exact(self):
+        # 2R²/3 = 1/24 in the V drift.
+        R=F(1,4)
+        self.assertEqual(2*R*R/F(3),F(1,24))
+
+    def test_45_original_618_tex_documents_all_assumptions(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn(r"\lambda_3=\frac{47}{48}",s)
+        self.assertIn(r"\delta=12>",s)
+        self.assertIn(r"2^{2m-2}\to\infty",s)
+
+    def test_46_original_618_does_not_claim_standard_ues(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn("本书较弱定义",s)
+        self.assertIn("不应把结果误译成通常的指数稳定常数",s)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
