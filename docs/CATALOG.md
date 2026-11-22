@@ -34,7 +34,7 @@
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
 | --- | --- | --- | --- |
-| [考研数学分析与高等代数真题及解析](../exams/graduate-entrance-problems/) | [说明](../exams/graduate-entrance-problems/README.md) · [主稿](../exams/graduate-entrance-problems/main.tex) · [PDF](../exams/graduate-entrance-problems/solutions.pdf) | [ERRATA.md](../exams/graduate-entrance-problems/ERRATA.md) · [PROGRESS.md](../exams/graduate-entrance-problems/PROGRESS.md) | — |
+| [考研数学分析与高等代数真题及解析](../exams/graduate-entrance-problems/) | [说明](../exams/graduate-entrance-problems/README.md) · [高等代数主稿](../exams/graduate-entrance-problems/algebra.tex) · [数学分析主稿](../exams/graduate-entrance-problems/analysis.tex) | [ERRATA.md](../exams/graduate-entrance-problems/ERRATA.md) · [PROGRESS.md](../exams/graduate-entrance-problems/PROGRESS.md) | — |
 | [pku-thu-calculus](../exams/pku-thu-calculus/) | [说明](../exams/pku-thu-calculus/README.md) |  | — |
 | [pku-thu-coursework](../exams/pku-thu-coursework/) | [说明](../exams/pku-thu-coursework/README.md) |  | — |
 

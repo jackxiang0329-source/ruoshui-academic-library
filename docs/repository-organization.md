@@ -70,3 +70,12 @@ LaTeX依赖/图形引用/法律来源授权核对时删除成品、模板与独�
 - PDF物理页64–938的14份审计报告，完整归入 [逐批审计合订本](BOSHI_PAGE_AUDITS.md)，使用一批一标记和独立页码断言；第01批及3003/1044累计总账仍在 [来源台账](BOSHI_15_PASS_SOURCE_LEDGER.md)。
 - 本阶段由第二阶段的**1,299文件/94目录**缩至**1,273文件/94目录**，**净减少26个文件**。原校卷题目/解析TeX、938页原始PDF的来源信息、已发布PDF/ZIP和数学QA规则不因这次归并而删减。
 - 目录94个主要承载独立书稿、图件、译著或出版依赖，没有确认无引用之前不强行并目录。Git历史与先前备份分支保留原路径，可逆恢复。代码提交不等于XeLaTeX构建或严谨数学证明已经验收。
+
+
+## 第四阶段：3,003题原始编译源码按学科与章节重构（2026-11-22）
+
+三种来源共有3,003个原一级题号，其中数学分析2,380题、高等代数623题。原先318份已编译源稿、2份原创补充稿和1份大连理工待核稿，已经重构为30份正式知识章节与2份独立原创章节；另有1个只保存9道未核题的pending文件。正式入口是 [analysis.tex](../exams/graduate-entrance-problems/analysis.tex) 与 [algebra.tex](../exams/graduate-entrance-problems/algebra.tex)，共享排版样式但独立编译。
+
+完整题号与旧文件、章节关系见[3,003行来源索引](../exams/graduate-entrance-problems/source-map.tsv)。旧源稿全文和所有历史审计脚本均可通过[重构前原样备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-topic-3003-refactor-2026-11-22)恢复。已停止维护依赖旧源文件路径的三个历史批次脚本，正式QA由[全库结构检查](../scripts/check_graduate_entrance_project.py)与[博士家园15批审计](../scripts/check_boshi_15pass_all.py)代替。
+
+原合卷阅读PDF作为历史归档保留在 [legacy/solutions-combined.pdf](../exams/graduate-entrance-problems/legacy/solutions-combined.pdf)，不是新学科独立编译验收成品。两份独立PDF须以真正XeLaTeX工作流成功为准。为避免误删，数学试题来源疑点和质量问题仍通过SOURCE_GAPS、ERRATA和原审计保留，章节重构不代表数学证明全部重新审核。

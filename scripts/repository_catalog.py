@@ -38,8 +38,8 @@ def render(paths):
             if base + '/README.md' in tracked:
                 links.append(f'[说明](../{base}/README.md)')
             for p in own:
-                if p == base + '/main.tex' or (group == 'books' and p.endswith('/main.tex')):
-                    label = '主稿' if p == base + '/main.tex' else p[len(base) + 1:-9]
+                if p == base + '/main.tex' or (group == 'books' and p.endswith('/main.tex')) or (base == 'exams/graduate-entrance-problems' and p in (base + '/analysis.tex', base + '/algebra.tex')):
+                    label = ('数学分析主稿' if p == base + '/analysis.tex' else '高等代数主稿' if p == base + '/algebra.tex' else '主稿' if p == base + '/main.tex' else p[len(base) + 1:-9])
                     links.append(f'[{label}](../{p})')
             for p in own:
                 if p.endswith('.pdf') and p.count('/') == base.count('/') + 1:
