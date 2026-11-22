@@ -1,0 +1,116 @@
+\Page{局部计数定理的六项输出}{III.6；SmallOrderPrimes、LogarithmicSums}
+源码中 \texttt{AuxBlock8.Conclusion1} 不是行列式赋值公式，而是 \texttt{Conclusion₂} 的第一项。该结论由下列六项组成：
+\[
+\begin{aligned}
+\operatorname{Conclusion}_{2}={}&\operatorname{Conclusion1}\land\operatorname{Conclusion2}\\
+&\land\operatorname{PointsLemma}\land\operatorname{WeightVectorExists}\\
+&\land\operatorname{Conclusion0}\land\operatorname{WeightedPrimeSumBound}.
+\end{aligned}
+\]
+其中第一项是服务素数上的增益幅度和局部素数和比较，第二项控制平均 $\kappa$，其余依次承担候选集合计数、权重存在性、基础控制与加权素数和。
+\textbf{命题35（源代码的量词）。} \texttt{KudlaFamilyStatement} 的精确作用是
+\[
+\begin{gathered}
+\operatorname{AdmF}(\mathcal F,K,X,Y)\land K.\operatorname{Nonneg}\\
+\Longrightarrow
+\exists C,\delta,x_0\quad
+\forall x\ge x_0,\ \forall i,\
+\operatorname{Conclusion}_{2}(D_{x,i},L_{x,i},X_{x,i},K;C,b_{x,i}^{\delta(x)}),
+\end{gathered}
+\]
+其中 $\delta(x)\to0$；常数先于 $x,i,p$ 选取。故所有服务素数的预算使用同一常数，不能逐个素数改变 $C$。\textbf{证明。} 依次消去 \texttt{KudlaFamilyStatement} 和 \texttt{ConclusionOnFamily} 的量词，再从结论的六项合取中提取 \texttt{Conclusion1}，即得所述顺序。\hfill$\square$
+
+\Page{六组上游计数界的合并}{III.6；stmtEF_of、stmtF}
+\texttt{AuxBlock8.Pf.stmtF} 在原 Lean 开发中存在，证明经过
+\[
+\texttt{rest0},\ \texttt{restStar},\ \texttt{rest2},\
+\texttt{restW},\ \texttt{rest3},\ \texttt{restT}
+\Longrightarrow \texttt{stmtEF}\Longrightarrow\texttt{stmtF}.
+\]
+六组输入分别对应局部素数和、剩余主项、第二组界、权重、格链延伸和第三组界；\texttt{rest3} 还使用已经取得的主项界。
+
+\textbf{引理36（共同起始尺度）。} 若六组命题分别在 $x\ge x_k$ 对全部索引 $i$ 成立，且使用前项的命题以同一 $x,i$ 作为输入，那么取
+\[
+ X_*=\max\{x_0,x_1,x_2,x_W,x_3,x_T\}
+\]
+即可保证它们在所有 $x\ge X_*$、全部 $i$ 上同时成立。
+\textbf{证明。} $X_*\ge x_k$ 对每一项成立，故各项可以依照依赖次序代入，而无需另取与 $i$ 相关的阈值。\hfill$\square$
+
+\textbf{引理37（倍率的极限）。} 对 $\varepsilon>0$、$x>0$、$b(x)>0$，取
+\[
+ \delta(x)=x^{-\varepsilon/2},\qquad b_o(x)=b(x)^{\delta(x)}.
+\]
+则 $\delta(x)\to0$ 且 $b_o(x)>0$。\textbf{证明。} $x^{\varepsilon/2}\to\infty$，其倒数趋于零；正数的实数幂始终为正。\hfill$\square$
+上述两项只证明统一拼接和参数合法性，不能替代六组上游估计本身。
+
+\Page{统一常数的实际构造}{III.6；remainingCountingStatement_of_restStar}
+从 \texttt{restStar} 构造剩余主项时，源码取
+\[
+\begin{aligned}
+ C_1&=\max\{C_0,\,3,\,2K_1+C_e+1,\,4K_2\},\\
+ C&=C_1+1,
+\end{aligned}
+\]
+其中 $K_1=K.\mathrm{dl1}$、$K_2=K.\mathrm{dl2}$。
+\textbf{引理38。} 对任意实数 $C_0,C_e,K_1,K_2$，以上常数满足
+\[
+C_0\le C_1<C,\quad C\ge4,\quad
+2K_1+C_e+1\le C_1,\quad4K_2\le C_1.
+\]
+\textbf{证明。} 前后各式直接来自最大值的定义及 $C=C_1+1$。\hfill$\square$
+
+这些不等式进入 \texttt{GainBoundConstants}。随后 \texttt{gain_bound_all_of_star} 建立中间的比较，\texttt{gainBoundAll_add_one_of_gainBoundAllRequired} 把常数扩大到 $C_1+1$。由于 $C_0,C_e,K_1,K_2$ 隶属于先行固定的常数记录，故 $C$ 不依赖单个素数 $p$ 或尺度索引 $i$。这里的初等取最大值步骤已经独立闭合；真正的局部计数主项仍由 \texttt{restStar} 提供。
+
+\Page{服务素数增益的加权估计}{III.6；Conclusion1 的直接推论}
+令 $J$ 为含 $m$ 个元素的有限集，$\mathcal S$ 为有限的素数集，$T,a\ge0$。若
+\[
+0\le g_j(p)\le\frac{4Ta}{p}
+\qquad(p\in\mathcal S,\ j\in J),
+\]
+则有
+\begin{equation}\tag{U9}
+\boxed{\quad
+0\le\sum_{p\in\mathcal S}\log p\sum_{j\in J}g_j(p)
+\le4mTa\sum_{p\in\mathcal S}\frac{\log p}{p}.
+\quad}
+\end{equation}
+\textbf{证明。} 先按 $j$ 求和，得到 $0\le\sum_jg_j(p)\le4mTa/p$；再利用素数 $p\ge2$ 使 $\log p\ge0$，逐项乘以 $\log p$ 并求和。\hfill$\square$
+
+若另有 \texttt{Conclusion1} 的局部亏量不等式
+\[
+\sum_{j\in J}\sum_{s\in\mathcal V_p}(A_{j,s,p}-u_p)-mf_p
+\le\sum_jg_j(p)-\tau_p,
+\]
+则移项及上面的逐项增益界给出
+\[
+\sum_{j,s}A_{j,s,p}
+\le m|\mathcal V_p|u_p+mf_p+\frac{4mTa}{p}-\tau_p.
+\]
+这里没有改变 $\tau_p$ 的符号。仅有增益上界不能推导亏量不等式；它还需要 \texttt{Conclusion1} 的另一半。
+
+\Page{真实局部赋值的剩余证明责任}{III.6；AdmF、LinkHyps、linkG_of}
+\texttt{AuxBlock8.admitted} 是十二项条件的合取，其中的几何算术输入包括好轨道计数、坏标签控制、参数窗口、局部形式群估计及格长度。
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+输入&实际证明责任\\\midrule
+\texttt{adm1}--\texttt{adm3}&好轨道、坏标签、小阶素数\\
+\texttt{ArchimedeanSignatureMatching}、\texttt{adm5}&窄带、阶数截断\\
+\texttt{adm6}、\texttt{adm7}&局部 $p$-进 \texttt{LPprime} 下界\\
+\texttt{adm8}、\texttt{adm9}&平均 $\kappa$ 与补充估计\\
+\texttt{unitBoundAtTwistedPlaces}&扭曲地方的单位界\\
+\texttt{admG1}、\texttt{TypePrimeSizeConds}&局部格和参数规模\\\bottomrule
+\end{tabularx}
+\end{center}
+上游代码中的传递为
+\[
+\begin{gathered}
+\texttt{AuxBlock8.Pf.stmtF}:
+\operatorname{AdmF}\Longrightarrow\operatorname{ConclusionOnFamily},\\
+\texttt{linkG_of}:
+\operatorname{FamilyStatementAtOwnConstants}
+\land\operatorname{LinkHyps}\Longrightarrow\operatorname{LinkG}.
+\end{gathered}
+\]
+后一环节还要求 \texttt{LatticeLengthsAtPlace}、\texttt{LatTied}、\texttt{NuDef} 等独立地方格输入。本文已展开统一阈值、常数和加权和的代数推导，但仍须从原始局部矩阵、形式群与格构造验证 \texttt{adm6}、\texttt{adm7} 和其余假设。局部条件的形式化蕴涵不能被直接等同为黎曼猜想证明已经独立闭合。
