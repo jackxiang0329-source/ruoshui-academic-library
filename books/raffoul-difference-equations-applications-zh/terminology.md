@@ -138,3 +138,20 @@
 | sink / source / saddle | 汇点 / 源点 / 鞍点 | §5.6 |
 | stable node / center / focus | 稳定结点 / 中心 / 焦点 | §5.6 |
 | real Jordan canonical form | 实Jordan规范形 | §5.6 |
+
+## §5.7—§5.8 专业译名（八份计划第1—2份）
+
+| 原文术语 | 统一中文 | 备注 |
+|---|---|---|
+| linearization | 线性化 | §5.7 |
+| Jacobian matrix | Jacobian矩阵 | 定理5.7.1—5.7.3 |
+| Schur stability condition | Schur稳定条件 | 二维特征多项式单位圆判据 |
+| predator-prey model | 捕食者—猎物模型 | 原著例5.18的来源用语 |
+| host-parasitoid model | 寄主—拟寄生者模型 | 习题5.38—5.39 |
+| Floquet theory | Floquet理论 | §5.8 |
+| Floquet multiplier | Floquet乘子 | 单周期矩阵特征值 |
+| monodromy matrix | 单周期矩阵 | 周期T的转移乘积 |
+| principal fundamental matrix | 主基本矩阵 | 初值取单位矩阵 |
+| critical / noncritical | 临界 / 非临界 | 存在/不存在非零周期齐次解 |
+| periodic forcing | 周期外力 | 非齐次周期系统 |
+| discrete Hill equation | 离散Hill方程 | 习题5.51 |
