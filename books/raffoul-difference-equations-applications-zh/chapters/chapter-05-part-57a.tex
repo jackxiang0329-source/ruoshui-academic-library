@@ -1,0 +1,334 @@
+% Raffoul (2025) PDF物理页345—356（§5.7前半）：线性化、二维Schur条件、
+% 引理5.1、定理5.7.1—5.7.3、例5.16—5.17。
+% 译校注明确指出原印关键数学缺项，绝不把纠正后的式子伪装成原印。
+\section{线性化}
+
+考虑下面的非线性差分方程组：
+\[
+\begin{aligned}
+x_1(n+1)&=f_1(x_1(n),\ldots,x_k(n)),\\
+x_2(n+1)&=f_2(x_1(n),\ldots,x_k(n)),\\
+&\vdots\\
+x_k(n+1)&=f_k(x_1(n),\ldots,x_k(n)).
+\end{aligned}
+\]
+采用向量记号
+\[
+\mathbf{x}=(x_1,\ldots,x_k)^{\mathsf T},
+\quad
+\mathbf f(\mathbf x)=\bigl(f_1(\mathbf x),\ldots,f_k(\mathbf x)\bigr)^{\mathsf T},
+\]
+上式可以写为
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(\mathbf x(n)),
+\tag{5.7.1}\label{eq:raffoul-5-7-1}
+\end{equation}
+其中 $\mathbf f:\mathbb R^k\to\mathbb R^k$ 的各分量连续可微。
+假设 $\mathbf x^*=(x_1^*,\ldots,x_k^*)^{\mathsf T}$
+是式~\eqref{eq:raffoul-5-7-1} 的不动点。
+本节讨论这一非线性系统在平衡点附近的行为。
+先取 $k=2$，研究
+\begin{equation}
+\begin{cases}
+x_1(n+1)=f_1(x_1(n),x_2(n)),\\
+x_2(n+1)=f_2(x_1(n),x_2(n)).
+\end{cases}
+\tag{5.7.2}\label{eq:raffoul-5-7-2}
+\end{equation}
+平衡点满足
+\[
+x_1^*=f_1(x_1^*,x_2^*),\qquad
+x_2^*=f_2(x_1^*,x_2^*).
+\]
+为分析其稳定性，对两分量作微小扰动，
+$x_1(n)=x_1^*+\eta_1(n)$、
+$x_2(n)=x_2^*+\eta_2(n)$。
+利用二元函数的 Taylor 展开，
+\[
+\begin{aligned}
+\eta_1(n+1)
+&=\frac{\partial f_1}{\partial x_1}(\mathbf x^*)\eta_1(n)
+ +\frac{\partial f_1}{\partial x_2}(\mathbf x^*)\eta_2(n)
+ +o(\|\boldsymbol\eta(n)\|),\\
+\eta_2(n+1)
+&=\frac{\partial f_2}{\partial x_1}(\mathbf x^*)\eta_1(n)
+ +\frac{\partial f_2}{\partial x_2}(\mathbf x^*)\eta_2(n)
+ +o(\|\boldsymbol\eta(n)\|).
+\end{aligned}
+\]
+\emph{译校注：} 原PDF物理第347页的 Taylor 展开在
+偏导数后漏印了与之相乘的 $\eta_1(n),\eta_2(n)$，
+这是线性化的关键因子；这里根据严格的 Taylor 公式予以补全，
+不能把原印不含扰动量的常数式当作正确推导。
+
+记
+\[
+a=\frac{\partial f_1}{\partial x_1}(\mathbf x^*),\quad
+b=\frac{\partial f_1}{\partial x_2}(\mathbf x^*),\quad
+c=\frac{\partial f_2}{\partial x_1}(\mathbf x^*),\quad
+d=\frac{\partial f_2}{\partial x_2}(\mathbf x^*).
+\]
+去掉高阶余项，得到二维线性化系统
+\begin{equation}
+\boldsymbol\eta(n+1)=A\boldsymbol\eta(n),\qquad
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\tag{5.7.3}\label{eq:raffoul-5-7-3}
+\end{equation}
+其中 $A$ 是平衡点的\textbf{Jacobian 矩阵}。
+特征方程为
+\[
+\lambda^2-(a+d)\lambda+ad-bc=0.
+\]
+令
+\[
+p=a+d,\qquad q=ad-bc,
+\]
+则特征方程化为
+$\lambda^2-p\lambda+q=0$，两根是
+\begin{equation}
+\boxed{
+\lambda_{1,2}
+=\frac{p\pm\sqrt{p^2-4q}}2
+=\frac p2\pm\sqrt{\left(\frac p2\right)^2-q}}.
+\tag{5.7.4}\label{eq:raffoul-5-7-4}
+\end{equation}
+如果两根是复共轭，则
+$|\lambda_1|^2=|\lambda_2|^2=q$，
+因此它们均在单位圆内当且仅当 $0<q<1$。
+当两根互异且为实数时，要同时满足
+$-1<\lambda_1,\lambda_2<1$，
+可分别对较大根与较小根使用界限，得到
+\begin{equation}
+q>p-1,
+\tag{5.7.5}\label{eq:raffoul-5-7-5}
+\end{equation}
+\begin{equation}
+q>-p-1.
+\tag{5.7.6}\label{eq:raffoul-5-7-6}
+\end{equation}
+此外，根的乘积是 $q$，需要
+\begin{equation}
+|q|<1.
+\tag{5.7.7}\label{eq:raffoul-5-7-7}
+\end{equation}
+把上述条件合并，得到二维离散线性系统的
+\textbf{严格 Schur 稳定条件}：
+\begin{equation}
+\boxed{|p|<q+1<2.}
+\tag{5.7.8}\label{eq:raffoul-5-7-8}
+\end{equation}
+这里的两条严格不等式等价于
+$1-p+q>0$、$1+p+q>0$、$1-q>0$。
+原书先分别讨论实根与复根，再得到这一简明条件。
+
+\begin{theorem}{原著引理 5.1：二维 Jacobian 判据}{raffoul-lemma-5-1}
+设 $\mathbf x^*=(u^*,v^*)$ 为式~\eqref{eq:raffoul-5-7-2}
+的平衡点，其 Jacobian 矩阵如式~\eqref{eq:raffoul-5-7-3}，
+$p=a+d$、$q=ad-bc$。
+原书称，平衡点\emph{渐近稳定当且仅当}
+式~\eqref{eq:raffoul-5-7-8} 成立。
+\end{theorem}
+\begin{proof}
+关于\textbf{线性化矩阵的两个特征值都严格位于单位圆内}，
+上述 Schur 条件确实给出充要判据；
+对非线性系统，其充分性将在定理5.7.1得到论证。
+\end{proof}
+\emph{译校注：} 原著把非线性平衡点的渐近稳定性与
+严格的线性化 Schur 条件说成\textbf{双向等价}，
+数学上并不普遍成立。例如
+$x(n+1)=x(n)-x(n)^3$ 的零点在局部渐近稳定，
+但导数为 $1$，不满足严格条件。
+故原著引理5.1的“当且仅当”需额外的双曲性假设，
+或降为“充分判据”（即 Jacobian 谱半径 $<1$ 保证局部AS）。
+这一差别已记录于勘误台账。
+
+现在回到 $k$ 维系统。
+令 $\mathbf x^*$ 为平衡点，其 Jacobian
+\begin{equation}
+J(\mathbf x^*)=
+\begin{pmatrix}
+\partial_1 f_1(\mathbf x^*)&\cdots&\partial_k f_1(\mathbf x^*)\\
+\vdots&\ddots&\vdots\\
+\partial_1 f_k(\mathbf x^*)&\cdots&\partial_k f_k(\mathbf x^*)
+\end{pmatrix}.
+\tag{5.7.9}\label{eq:raffoul-5-7-9}
+\end{equation}
+由多元 Taylor 公式，写成
+\begin{equation}
+\mathbf f(\mathbf x)=\mathbf x^*
++J(\mathbf x^*)(\mathbf x-\mathbf x^*)+
+\mathbf g(\mathbf x),
+\tag{5.7.10}\label{eq:raffoul-5-7-10}
+\end{equation}
+其中
+\begin{equation}
+\lim_{\mathbf x\to\mathbf x^*}
+\frac{\|\mathbf g(\mathbf x)\|}{\|\mathbf x-\mathbf x^*\|}=0.
+\tag{5.7.11}\label{eq:raffoul-5-7-11}
+\end{equation}
+\emph{译校注：} 原印式(5.7.10)漏掉了常向量 $\mathbf x^*$，
+并进而误称 $\mathbf g(\mathbf x^*)=\mathbf x^*$。
+正确的 Taylor 余项应满足
+$\mathbf g(\mathbf x^*)=\mathbf0$；
+这是由 $\mathbf f(\mathbf x^*)=\mathbf x^*$ 得出的，
+而非额外假设。
+
+把平衡点平移到原点，下面给出一般稳定性结论。
+
+\begin{theorem}{非线性小扰动的渐近稳定（原著定理 5.7.1）}{raffoul-theorem-5-7-1}
+设 $A$ 为 $k\times k$ 常矩阵，
+其谱半径 $\rho(A)<1$（等价于线性部分的零解AS）。
+设连续函数 $\mathbf g$ 在零点满足
+$\mathbf g(\mathbf0)=\mathbf0$ 及
+\begin{equation}
+\lim_{\mathbf x\to\mathbf0}
+\frac{\|\mathbf g(\mathbf x)\|}{\|\mathbf x\|}=0.
+\tag{5.7.12}\label{eq:raffoul-5-7-12}
+\end{equation}
+则非线性初值问题
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n)+\mathbf g(\mathbf x(n)),
+\qquad\mathbf x(0)=\mathbf x_0,\quad n\ge0
+\tag{5.7.13}\label{eq:raffoul-5-7-13}
+\end{equation}
+的零解局部渐近稳定（AS）。
+\end{theorem}
+\begin{proof}
+由原著定理5.4.3，存在 $G>0$ 和
+$\xi\in(0,1)$，使 $\|A^n\|\le G\xi^n$。
+利用离散参数变分公式，
+\[
+\|\mathbf x(n)\|
+\le G\xi^n\|\mathbf x_0\|+
+G\sum_{s=0}^{n-1}\xi^{n-s-1}
+\|\mathbf g(\mathbf x(s))\|.
+\]
+由式~\eqref{eq:raffoul-5-7-12}，
+对任意 $\eta>0$，存在 $\delta>0$，
+当 $\|\mathbf x\|<\delta$ 时
+$\|\mathbf g(\mathbf x)\|\le\eta\|\mathbf x\|$。
+于是只要相应轨道留在这个邻域，
+\begin{equation}
+\|\mathbf x(n)\|\le
+G\xi^n\|\mathbf x_0\|+
+G\eta\sum_{s=0}^{n-1}
+\xi^{n-s-1}\|\mathbf x(s)\|.
+\tag{5.7.14}\label{eq:raffoul-5-7-14}
+\end{equation}
+令 $y(n)=\xi^{-n}\|\mathbf x(n)\|$，
+用离散 Gronwall 不等式得到
+\[
+y(n)\le
+G\|\mathbf x_0\|
+\prod_{s=0}^{n-1}(1+G\xi^{-1}\eta)
+=G\|\mathbf x_0\|(1+G\xi^{-1}\eta)^n,
+\]
+因此
+\[
+\|\mathbf x(n)\|
+\le G\|\mathbf x_0\|(\xi+G\eta)^n.
+\]
+取足够小的 $\eta$，使 $\xi+G\eta<1$，
+再限制初值 $\|\mathbf x_0\|<\delta/G$，
+由归纳可保证轨道始终留在 $\delta$ 邻域，
+所以上述指数上界对所有 $n$ 成立，
+并随 $n\to\infty$ 趋于零。
+这同时证明了稳定性与局部吸引性。
+\end{proof}
+
+\noindent\textbf{原著注 5.3}\quad
+对自治系统 $\mathbf x(n+1)=\mathbf f(\mathbf x(n))$
+（原著公式5.7.15），若 $\mathbf f(\mathbf0)=\mathbf0$，
+令 $A=J(\mathbf0)$，则可写
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n)+\mathbf g(\mathbf x(n)),
+\qquad\mathbf g(\mathbf x)=\mathbf f(\mathbf x)-A\mathbf x.
+\tag{5.7.16}\label{eq:raffoul-5-7-16}
+\end{equation}
+由可微性有 $\mathbf g(\mathbf x)=o(\|\mathbf x\|)$，
+因此满足定理5.7.1的余项条件。
+\emph{译校注：} 原书第353页把此处余项的极限位置写为
+$\mathbf x\to\infty$，应为 $\mathbf x\to\mathbf0$。
+
+\begin{theorem}{非自治小扰动的指数稳定（原著定理 5.7.2）}{raffoul-theorem-5-7-2}
+设 $\rho(A)<1$，并且 $\mathbf g(n,\mathbf x)$
+满足对 $n\ge0$ 一致的小量条件
+\begin{equation}
+\lim_{\mathbf x\to\mathbf0}
+\frac{\|\mathbf g(n,\mathbf x)\|}{\|\mathbf x\|}=0
+\quad\text{一致于 }n\ge0,
+\tag{5.7.17}\label{eq:raffoul-5-7-17}
+\end{equation}
+且 $\mathbf g(n,\mathbf0)=\mathbf0$。
+则
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n)+\mathbf g(n,\mathbf x(n)),
+\quad \mathbf x(0)=\mathbf x_0,\quad n\ge0
+\tag{5.7.18}\label{eq:raffoul-5-7-18}
+\end{equation}
+的零解局部指数稳定（ES）。
+\end{theorem}
+\emph{译校注：} 原书该定理写为 $\mathbf g(\mathbf0)=0$，
+但非自治函数含 $n$，准确的量化应是
+$\mathbf g(n,\mathbf0)=\mathbf0$ 对所有 $n$。
+证明与定理5.7.1相同，只需用对 $n$ 统一的
+$\eta,\delta$ 确保相同指数界。原著将其证明交给习题5.31。
+
+\noindent\textbf{原著注 5.4}\quad
+若线性部分稳定但不渐近稳定，则非线性部分
+\emph{不一定}稳定；原著还声称线性部分若不稳定，
+相应非线性系统必不稳定。
+
+\begin{theorem}{不稳定线性部分（原著定理 5.7.3）}{raffoul-theorem-5-7-3}
+原书表述：若 $\mathbf x(n+1)=A\mathbf x(n)$
+的零解不稳定，且条件~\eqref{eq:raffoul-5-7-17}
+成立，则非线性系统~\eqref{eq:raffoul-5-7-18}
+的零解不稳定。
+\end{theorem}
+\emph{译校注：} 当 $\rho(A)>1$ 时，
+这一结论可由不稳定流形/局部线性化的适当定理保证。
+若仅凭“线性系统不稳定”而未区分
+Jordan 块及单位圆上的非双曲谱，
+直接推广到所有满足 $o(\|\mathbf x\|)$ 的非线性扰动
+需要额外假设或独立证明，故按原书保留但不标为终审通过。
+
+\begin{example}{原著例 5.16：非自治标量非线性方程}{raffoul-example-5-16}
+考虑
+\[
+x(n+1)=a\,x(n)+\frac{n}{n+1}x(n)^2,
+\qquad n\ge0.
+\]
+因 $x\equiv0$ 为平衡解，线性部分是
+$x(n+1)=ax(n)$。
+若 $|a|<1$，它指数稳定。
+取 $g(n,x)=\frac{n}{n+1}x^2$，有
+\[
+\frac{|g(n,x)|}{|x|}
+=\frac{n}{n+1}|x|\le|x|\longrightarrow0
+\]
+一致于 $n\ge0$；应用定理5.7.2，原点
+局部指数稳定。
+\emph{译校注：} 原书印为“$|a|\le1$ 则指数稳定”；
+边界 $a=1$ 时 $g(0,x)=0$ 且随后非线性迭代不具
+相同局部指数稳定结论。准确的充分范围必须是 $|a|<1$。
+\end{example}
+
+\begin{example}{原著例 5.17：线性化不能判定边界情况}{raffoul-example-5-17}
+考虑二维系统
+\[
+\begin{cases}
+x(n+1)=y(n)-x(n)^2y(n),\\
+y(n+1)=x(n)-x(n)^3.
+\end{cases}
+\]
+其零点为平衡点，线性部分是
+\[
+\begin{pmatrix}x(n+1)\\y(n+1)\end{pmatrix}
+=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}x(n)\\y(n)\end{pmatrix}.
+\]
+Jacobian 特征值为 $\pm1$，线性系统稳定但不渐近稳定，
+因此定理5.7.1不能判定非线性系统的稳定性。
+原书说明将在第六章通过 Lyapunov 函数重新证明其稳定性。
+\end{example}
