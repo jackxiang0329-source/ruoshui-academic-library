@@ -1,39 +1,49 @@
-# 黎曼猜想：证明思路（44页）
+# 黎曼猜想：证明思路（49页）
 
-本版在原41页基础上，继续展开双扩张配对规则的严格推导，保留原有译注与历史版本。
+本版沿原44页稿推进局部算术整性；对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
 
 ## 最新文件
 
-- [RH_Proof_44p.tex](RH_Proof_44p.tex)：44页主文件，调用三个增补章节
-- [PairRules_Dwork.tex](PairRules_Dwork.tex)：多变量 Dwork 整性判据、形式群配对规则、三重差分及系数公式
-- [B4_biextension_proof.tex](B4_biextension_proof.tex)：双扩张差分同余与驯性轨道平均
+- [RH_Proof_49p.tex](RH_Proof_49p.tex)：49页主 LaTeX 源码（使用下列四个章节文件）
+- [IP_F1_source_proof.tex](IP_F1_source_proof.tex)：积分坐标提升、正反两向证明、椭圆曲线 F1 运输
+- [PairRules_Dwork.tex](PairRules_Dwork.tex)：Dwork 整性判据与双扩张配对规则
+- [B4_biextension_proof.tex](B4_biextension_proof.tex)：两种差分同余与驯性轨道平均
 - [B4_to_real_kernel.tex](B4_to_real_kernel.tex)：真实 theta 核的标准局部数据与 (B4)
 - [build.sh](build.sh)：XeLaTeX 两遍编译
 
-在此目录执行 \`bash build.sh\`，生成 \`RH_Proof_44p.pdf\`。
+编译环境需 XeLaTeX、ctex、TikZ、Noto Serif/Sans CJK SC。在本目录执行 `bash build.sh`，输出 `RH_Proof_49p.pdf`。
 
-## 本轮已写出证明的命题
+## 本轮新闭合的数学引理
 
-1. 在完备无分歧 $p$-进整环中，
-   \[
-   \exp H\in1+\mathfrak m\mathcal O[[X]]
-   \iff H-p^{-1}\varphi(H)\in\mathfrak m\mathcal O[[X]].
-   \]
-2. 在一阶双扩张条件及整系数形式坐标提升成立时，局部双扩张的两种配对差分均指数整。
-3. 双扩张余边经形式对数化后，两种缺口均为同一三重差分，其多项式系数由多项式系数公式给出。
+记 $q=p^2$、$\sigma$ 为无分歧整环的 Frobenius 提升，
+\[
+  \lambda_p(T)=\sum_{j\ge0}\frac{T^{p^{2j}}}{p^j},
+  \qquad \Phi(G)=\sigma^2(G)(X^{p^2}).
+\]
+对常数项为零的有限变量级数 $G$，完整证明
+\[
+  G-\frac1p\Phi(G)\in\mathcal O[[X]]
+  \quad\Longleftrightarrow\quad
+  \exists!\,g\in(X)\mathcal O[[X]]:\ G=\lambda_p(g).
+\]
+从右到左使用 $(A-B)^{p^r}$ 的整除性；从左到右按总次数恢复 $g$ 的全部系数。这是原 Lean 的 `integral_part_lemma` 在高度二对数下的直接纸面证明。
 
-**依赖边界：** 从 \`IP\` 到整系数坐标的提升依赖原始形式化定理 \`integral_part_lemma\`；真实椭圆曲线满足 \`F1\` 仍使用原稿几何构造。纸面算术导出尚未完成主不等式 (M)。
+同时证明：若 $\theta$ 是整系数形式群同态，且两个局部势函数的差具有整系数指数，则一阶双扩张条件 $F1$ 随 $\theta$ 传递。该结论对应 `transport_first_level_holds`。
 
-## 原始 Lean 对应
+## 仍在引用的实际椭圆曲线输入
 
-- [配对规则的形式推导](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/SubstFirstCoboundaryThree.lean)
-- [积分坐标提升](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/IpNormPowSubPowLe.lean)
-- [双扩张同余的轨道传递](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/BiextensionHypothesesOfConditions.lean)
+`f1O` 用曲线立方积分公式（`cube`、`parO`）建立 Weierstrass 模型上的三变量指数整性。该深层定理在49页中文稿中尚未独立重证。全局的十一类损失 (III.138)、余体积周期 (S6) 及主不等式 (M) 也没有独立全部闭合。
 
----
+## Lean 源码追踪
 
-## 历史版本
+- [IP 定义与前提](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/LetterShift.lean)
+- [原积分提升定理](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/IpNormPowSubPowLe.lean)
+- [F1 的运输](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/CoboundaryCommutesHomomorphism.lean)
+- [曲线双扩张积分](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/FrobeniusFibreCurves/FinalB.lean)
+- [实际曲线到 F1 的连接](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/LubinTateLogIsArtinHasse.lean)
 
-- [RH_Proof_41p.tex](RH_Proof_41p.tex)
-- [RH_Proof_38p.tex](RH_Proof_38p.tex)
-- [B4 驯性范数整性判据](../notes/B4_驯性范数整性判据.md)
+## 历史文件
+
+- [44页版本](RH_Proof_44p.tex)
+- [41页版本](RH_Proof_41p.tex)
+- [38页版本](RH_Proof_38p.tex)
