@@ -1,0 +1,128 @@
+% ElegantLaTeX-inspired compact layout; XeLaTeX with CTeX.
+\usepackage[a4paper,left=23mm,right=22mm,top=23mm,bottom=23mm,headheight=17pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor,fancyhdr,hyperref,enumitem,titlesec,graphicx,needspace,tikz}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\definecolor{mainblue}{HTML}{185A66}
+\definecolor{deepgreen}{HTML}{2E6658}
+\definecolor{golden}{HTML}{B48240}
+\definecolor{lightblue}{HTML}{F2F7F7}
+\definecolor{lightgold}{HTML}{FFF9EE}
+\definecolor{bodygray}{HTML}{34454C}
+\definecolor{coverpaper}{HTML}{F9F8F3}
+\definecolor{coverink}{HTML}{183C44}
+\definecolor{coversea}{HTML}{407E83}
+\definecolor{covergold}{HTML}{BA9560}
+\hypersetup{colorlinks=true,linkcolor=mainblue,urlcolor=deepgreen,bookmarksnumbered=true,pdftitle={复旦大学微积分 A I 两套期中试卷逐题详解},pdfauthor={}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.13em}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=2pt,topsep=2pt,leftmargin=2.4em}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\Needspace{7\baselineskip}\LARGE\sffamily\bfseries\color{mainblue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{11pt}
+\titleformat{\subsection}{\Needspace{5\baselineskip}\large\sffamily\bfseries\color{mainblue}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{16pt}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mainblue}复旦微积分 A I · 期中试卷题解}
+\fancyhead[R]{\small\color{bodygray}逐题详解}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\tcbset{before skip=5pt,after skip=6pt}
+\newtcolorbox{problem}[1][]{enhanced,breakable,arc=.8mm,boxrule=.55pt,colback=lightblue,colframe=mainblue,title={题目\quad #1},fonttitle=\bfseries\sffamily,attach boxed title to top left={xshift=2mm,yshift=-1.7mm},boxed title style={colback=mainblue,colframe=mainblue,arc=.7mm},top=2.3mm,bottom=1.4mm,left=2.5mm,right=2.5mm}
+\newtcolorbox{remarkbox}[1][]{enhanced,breakable,arc=.8mm,boxrule=.45pt,colback=lightgold,colframe=golden,title={\textbf{说明\quad #1}},fonttitle=\sffamily,top=1.5mm,bottom=1.5mm,left=2.5mm,right=2.5mm}
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\color{deepgreen}解析}\quad\ignorespaces}{\par\smallskip}
+\newcommand{\ans}[1]{\par\noindent\textbf{\color{mainblue}结论：}\(#1\).\par\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\seq}[1]{\{#1\}}
+% The cover is drawn exclusively with LaTeX/TikZ; no raster art and no second cover.
+\newcommand{\singlecover}{%
+\begin{titlepage}
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay]
+  % A quiet, warm paper ground.
+  \fill[coverpaper] (current page.south west) rectangle (current page.north east);
+  % Editorial masthead.
+  \fill[coverink] ([xshift=25mm,yshift=-30mm]current page.north west) rectangle ++(2.7mm,-2.7mm);
+  \node[anchor=west,text=coverink,font=\sffamily\fontsize{11}{15}\selectfont]
+    at ([xshift=34mm,yshift=-31.5mm]current page.north west) {复旦大学\quad 微积分 A\,I};
+  \node[anchor=east,text=coversea,font=\fontspec{EB Garamond}\fontsize{12}{14}\selectfont]
+    at ([xshift=-25mm,yshift=-31.5mm]current page.north east) {2026 / 2027};
+  \draw[coverink!22,line width=.55pt]
+    ([xshift=25mm,yshift=-47mm]current page.north west) --
+    ([xshift=-25mm,yshift=-47mm]current page.north east);
+
+  % Fine geometric contours, entirely vectorial. A single gold trajectory
+  % and its point/tangent make the artwork mathematically referential.
+  \begin{scope}
+    \clip ([xshift=24mm,yshift=-63mm]current page.north west) rectangle
+          ([xshift=-24mm,yshift=-171mm]current page.north east);
+    \coordinate (C) at ([xshift=-59mm,yshift=-110mm]current page.north east);
+    \foreach \r in {27,35,43,51,59,67,75,83} {
+      \draw[coversea!16,line width=.52pt] (C) circle[radius=\r mm];
+    }
+    \foreach \a in {-36,-20,-4,12,28,44} {
+      \draw[coversea!9,line width=.4pt]
+        ([xshift=24mm,yshift=\a mm,yshift=-117mm]current page.north west) --
+        ([xshift=-24mm,yshift=\a mm,yshift=-117mm]current page.north east);
+    }
+    \draw[coverink!35,line width=.65pt]
+      ([xshift=35mm,yshift=-147mm]current page.north west)
+      .. controls ([xshift=81mm,yshift=-172mm]current page.north west)
+            and ([xshift=105mm,yshift=-78mm]current page.north west)
+      .. ([xshift=185mm,yshift=-117mm]current page.north west);
+    \draw[covergold,line width=1.65pt,line cap=round]
+      ([xshift=27mm,yshift=-151mm]current page.north west)
+      .. controls ([xshift=83mm,yshift=-179mm]current page.north west)
+            and ([xshift=107mm,yshift=-78mm]current page.north west)
+      .. ([xshift=186mm,yshift=-101mm]current page.north west);
+    \fill[covergold] ([xshift=124mm,yshift=-112.2mm]current page.north west) circle[radius=1.65mm];
+    \fill[coverpaper] ([xshift=124mm,yshift=-112.2mm]current page.north west) circle[radius=.53mm];
+    \draw[covergold!65,densely dotted,line width=.55pt]
+      ([xshift=124mm,yshift=-89mm]current page.north west) --
+      ([xshift=124mm,yshift=-151mm]current page.north west);
+  \end{scope}
+
+  % Title is a single restrained typographic group.
+  \draw[covergold,line width=1.5pt]
+    ([xshift=25mm,yshift=-188mm]current page.north west) --
+    ([xshift=25mm,yshift=-235mm]current page.north west);
+  \node[anchor=north west,inner sep=0,text=coverink,font=\CJKfamily{rm}\fontsize{38}{48}\selectfont]
+    at ([xshift=34mm,yshift=-187mm]current page.north west) {微积分\;A\,I};
+  \node[anchor=north west,inner sep=0,text=coverink,font=\CJKfamily{rm}\fontsize{22}{32}\selectfont]
+    at ([xshift=35mm,yshift=-213mm]current page.north west) {期中试卷 · 逐题详解};
+
+  % One small bottom note, without marketing, process, or draft language.
+  \draw[coverink!21,line width=.55pt]
+    ([xshift=25mm,yshift=-257mm]current page.north west) --
+    ([xshift=-25mm,yshift=-257mm]current page.north east);
+  \node[anchor=west,text=coversea,font=\sffamily\fontsize{10}{12}\selectfont]
+    at ([xshift=25mm,yshift=-269mm]current page.north west) {两套试卷合订};
+  \node[anchor=east,text=coversea,font=\fontspec{EB Garamond}\fontsize{11}{13}\selectfont]
+    at ([xshift=-25mm,yshift=-269mm]current page.north east) {CALCULUS A I};
+\end{tikzpicture}%
+\null
+\end{titlepage}%
+}
+
+
+% 公众号署名水印：仅用于正文，封面保持纯净。
+% 使用 shipout/foreground 在所有正文页覆盖极浅矢量文字。
+\newif\ifrswatermark
+\rswatermarkfalse
+\newcommand{\EnableRuoshuiWatermark}{\global\rswatermarktrue}
+\AddToHook{shipout/foreground}{%
+  \ifrswatermark
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[rotate=28,opacity=.085,text=mainblue,
+            font=\sffamily\bfseries\fontsize{25}{32}\selectfont]
+      at (current page.center) {公众号：三千弱水杂谈};
+    \end{tikzpicture}%
+  \fi
+}
