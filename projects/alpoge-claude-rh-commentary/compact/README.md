@@ -1,4 +1,4 @@
-# 黎曼猜想：证明思路（62页）
+# 黎曼猜想：证明思路（68页）
 
 本版在原49页稿基础上，补全 Weierstrass σ 加法公式与形式群立方整性的纸面推导；此前沿原44页稿推进局部算术整性，对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
 
@@ -32,6 +32,28 @@ S^2\epsilon(T)-T^2\epsilon(S)=c(T,S)F(T,S)F(T,\iota(S)),
 对应 Lean：\`CompInv.lean\`、\`CurveSer.lean\`、\`StatementI.lean\` 中的 \`CubeTwoR\`、\`FormalGroupConstCoeffZero.lean\` 中的 \`cube_two_relation\`，以及 \`BridgeJ.lean\` 中的 \`bridgeCurve_of\`。
 
 ## 上一版本（53页）
+
+## 本轮新增：十一项损失的精确预算（68页）
+
+- [RH_Proof_68p_full.tex](RH_Proof_68p_full.tex)：68页完整 XeLaTeX 源码
+- [RH_Proof_68p.tex](RH_Proof_68p.tex)：模块化主文件
+- [ElevenLosses_Arithmetic.tex](ElevenLosses_Arithmetic.tex)：新增六页关于十一项损失与总预算的严格论证
+
+对照 Lean 中的 \`tDetD\`、\`size_core\`、\`out_discriminant_bound\`、\`second_discriminant_bound\`、\`io_discriminant_bound\`、\`joint_discriminant_eventually\`，本轮精确列出全部11项预算。证明“坏轨道计数控制未服务标签损失”、阈值控制第二类与指标、以及十项小预算加一项高区间预算得到
+\[
+  (2(\log 4)C+13s)|T|mb\le (3C+13)|T|mb,\quad 0\le s\le1.
+\]
+其中 \`tIoD\` 是独立的指标预算，不属于十一项；\(13=10+3\)，\(3C\) 来自 \(2\log4<3\)。十项具体参数窗口大小估计和实际算术数据满足全部前提，仍以原始形式化定理为输入；没有把抽象合计误称为全局主不等式 (M) 的独立证明。
+
+源码：
+- [WindowSettingSatisfiable.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/SizeWindowBrackets/WindowSettingSatisfiable.lean)
+- [DiscriminantSettingSatisfied.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/DiscriminantSettingSatisfied.lean)
+- [AdmissibleSchurLemma.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/AdmissibleSchurLemma.lean)
+- [LossRequirementsOfSmallShares.lean](https://github.com/tamnd/riemann-lean/blob/main/lean/src/Formalism/LocalToGlobal/GlobalTheory/LossRequirementsOfSmallShares.lean)
+
+## 前一版本（62页）
+
+
 
 ## 最新文件
 
