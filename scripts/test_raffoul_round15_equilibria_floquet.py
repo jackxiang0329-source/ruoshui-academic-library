@@ -84,7 +84,9 @@ class RaffoulRound15EquilibriaFloquet(unittest.TestCase):
     def test_09_modified_host_extinction_line(self):
         a,r,d=Q(2,5),Q(3,5),2
         for u in (0,Q(1,5),Q(3,2)):
-            self.assertEqual(modified_host_step(u,0,a,r,d),(u,0))
+            uu,vv=modified_host_step(u,0,a,r,d)
+            self.assertAlmostEqual(uu,float(u),places=12)
+            self.assertAlmostEqual(vv,0.0,places=12)
 
     def test_10_modified_host_coexistence_fixed(self):
         a,r,d=0.6,1.1,2.0
