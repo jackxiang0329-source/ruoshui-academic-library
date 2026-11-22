@@ -78,4 +78,19 @@ class VariableDelayNeutralQA(unittest.TestCase):
         self.assertGreater(B,H)
 
 
+    def test_nonlinear_neutral_7_2_47_real_example(self):
+        import math
+        v=F(1,4);c=F(1,20);L=F(1,100);E=F(1,200)
+        phi=c*(1-v)
+        conservative=c+(phi+L+E+2*c)/(1-v)
+        self.assertEqual(conservative,F(19,75))
+        self.assertLess(conservative,1)
+        x={-2:.12,-1:-.07,0:.19}
+        for t in range(110):
+            d=1+(t%2)
+            residual=.01*math.tanh(x[t])+.005*math.tanh(x[t-d])
+            x[t+1]=.25*x[t]+.05*(x[t+1-d]-x[t-d])+residual
+        self.assertLess(max(abs(x[t]) for t in range(90,111)),1e-20)
+
+
 if __name__=='__main__':unittest.main(verbosity=2)
