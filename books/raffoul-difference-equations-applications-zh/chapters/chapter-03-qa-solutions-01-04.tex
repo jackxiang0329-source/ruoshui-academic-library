@@ -1,0 +1,127 @@
+% Raffoul (2025), source PDF physical pp159--161, exercises 3.1--3.4.
+% Independently audited Z transforms and faithful discrete stem plots.
+\section*{第三章习题严格质检题解（3.1—3.4）}
+\addcontentsline{toc}{section}{第三章习题严格质检题解（3.1—3.4）}
+\noindent\emph{本节为译校者补充的独立证明和矢量绘图，
+并非原书官方答案。双边与单边$Z$变换严格区分，
+形式上的有理函数没有共同收敛域时不得冒充有效变换。}
+
+\medskip\noindent\textbf{习题3.1（平移冲激与全部整数移位）}\quad
+单边变换的定义为
+$Z[\delta_k(n)]=\sum_{n=0}^{\infty}\delta_k(n)z^{-n}$。
+当 $k\in\mathbb Z$，按原定义逐项判别：
+\[
+\boxed{Z[\delta_k(n)]=
+\begin{cases}
+0,&k<0,\\
+1,&k=0,\\
+z^{-k},&k>0.
+\end{cases}}
+\]
+若题目默认 $k\ge0$，则可统一写作$z^{-k}$；
+\emph{严格ROC区别}是：$k=0$ 时
+常数1在全部复平面有定义；$k>0$ 时
+有限Laurent项在 $\mathbb C\setminus\{0\}$
+有定义；$k<0$ 时单边变换因冲激不落在采样范围
+恒为0。不能把三个情况都误写成同一个“外圆环”。
+
+\medskip\noindent\textbf{习题3.2（存在的双边变换）}\quad
+原题
+$x_n=(1/3)^n$（$n\ge0$），
+$x_n=(1/2)^{-n}$（$n<0$）。
+将负索引替换为 $m=-n\ge1$，则
+\[
+\begin{aligned}
+X_+(z)&=\sum_{n=0}^{\infty}(3z)^{-n}
+=\frac z{z-\frac13},
+&&|z|>\frac13,\\
+X_-(z)&=\sum_{m=1}^{\infty}(z/2)^m
+=\frac z{2-z},
+&&|z|<2.
+\end{aligned}
+\]
+两条件交集非空，所以真正的双边变换为
+\[
+\boxed{
+X(z)=X_+(z)+X_-(z)=
+\frac{\frac53 z}{(z-\frac13)(2-z)},
+\qquad \frac13<|z|<2.
+}
+\]
+这里使用双边求和，不能直接引用单边的因果零延拓。
+
+\medskip\noindent\textbf{习题3.3（无收敛环带的双边变换）}\quad
+这次$x_n=2^n$（$n<0$）、
+$x_n=3^n$（$n\ge0$），所以
+\[
+\begin{aligned}
+X_+(z)&=\frac{z}{z-3},
+&&|z|>3,\\
+X_-(z)&=\frac{z}{2-z},
+&&|z|<2.
+\end{aligned}
+\]
+若\emph{只作形式代数加法}确实有
+\[
+X_+(z)+X_-(z)=
+\frac{z}{(z-2)(z-3)}
+=\frac{z}{z^2-5z+6}.
+\]
+但求和必须同时满足 $|z|>3$ 与 $|z|<2$，
+两者不可能并存。因此
+\textbf{该双边级数不存在任何收敛域}。
+形式有理式仅是两个不同收敛域解析式的代数运算，
+不是原级数的$Z$变换；这一点正是习题要求证明的结论。
+
+\medskip\noindent\textbf{习题3.4（平移单位阶跃的离散图像）}\quad
+由 $U(n)=1$（$n\ge0$）、
+$U(n)=0$（$n<0$），准确的阶跃位置分别为
+\[
+\boxed{\begin{aligned}
+U(n-1)&=1\iff n\ge1,\\
+U(n-2)&=1\iff n\ge2,\\
+U(n+1)&=1\iff n\ge-1.
+\end{aligned}}
+\]
+其余整数处均为0。
+下面绘出完整定义下的整数采样位置示意
+（两侧省略号表示继续延伸），
+\textbf{相邻采样点之间不应以连续折线冒充离散数列}。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.78cm,>=Stealth]
+\begin{scope}[yshift=0cm]
+ \draw[->,gray] (-3.5,0)--(5.7,0) node[right] {$n$};
+ \draw[->,gray] (0,-.25)--(0,1.6);
+ \node[above left] at (-3.2,1.2) {$U(n-1)$};
+ \foreach \n in {-3,-2,-1,0} {\fill[blue!75!black] (\n,0) circle(1.6pt);}
+ \foreach \n in {1,2,3,4,5} {
+   \draw[blue!75!black,thin] (\n,0)--(\n,1);
+   \fill[blue!75!black] (\n,1) circle(1.6pt);}
+ \node[left] at (0,1) {$1$};
+\end{scope}
+\begin{scope}[yshift=-2.4cm]
+ \draw[->,gray] (-3.5,0)--(5.7,0) node[right] {$n$};
+ \draw[->,gray] (0,-.25)--(0,1.6);
+ \node[above left] at (-3.2,1.2) {$U(n-2)$};
+ \foreach \n in {-3,-2,-1,0,1} {\fill[blue!75!black] (\n,0) circle(1.6pt);}
+ \foreach \n in {2,3,4,5} {
+   \draw[blue!75!black,thin] (\n,0)--(\n,1);
+   \fill[blue!75!black] (\n,1) circle(1.6pt);}
+ \node[left] at (0,1) {$1$};
+\end{scope}
+\begin{scope}[yshift=-4.8cm]
+ \draw[->,gray] (-3.5,0)--(5.7,0) node[right] {$n$};
+ \draw[->,gray] (0,-.25)--(0,1.6);
+ \node[above left] at (-3.2,1.2) {$U(n+1)$};
+ \foreach \n in {-3,-2} {\fill[blue!75!black] (\n,0) circle(1.6pt);}
+ \foreach \n in {-1,0,1,2,3,4,5} {
+   \draw[blue!75!black,thin] (\n,0)--(\n,1);
+   \fill[blue!75!black] (\n,1) circle(1.6pt);}
+ \node[left] at (0,1) {$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{习题3.4：三个平移单位阶跃数列的离散茎叶图；
+只在整数索引处取值，平移方向和起跳位置分别为$1,2,-1$}
+\label{fig:raffoul-qa-3-4-steps}
+\end{figure}
