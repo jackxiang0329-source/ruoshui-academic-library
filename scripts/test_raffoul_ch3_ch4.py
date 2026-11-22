@@ -233,5 +233,52 @@ class Chapter4SourceQA(unittest.TestCase):
                      [(-1)**(n+1)*scalar**(2*n+1),0]])
 
 
+class Chapter3EarlySourceQA(unittest.TestCase):
+    """Source PDF pp 153--161: basic one/two-sided Z-transform boundary QA."""
+
+    def test_301_impulse_single_sided_negative_and_zero_shifts(self):
+        z=Q(7)
+        for k in (-3,-1,0,1,3,6):
+            finite=sum((Q(int(n==k),1)/z**n for n in range(12)),Q(0))
+            expected=Q(0) if k<0 else Q(1)/z**k
+            self.assertEqual(finite,expected)
+
+    def test_302_bilateral_nonempty_annulus(self):
+        # z=1 is inside the true ROC 1/3<|z|<2.
+        z=Q(1)
+        x_pos=sum((Q(1,3)**n/z**n for n in range(100)),Q(0))
+        x_neg=sum((Q(1,2)**m*z**m for m in range(1,100)),Q(0))
+        exact=Q(5,3)*z/((z-Q(1,3))*(2-z))
+        self.assertEqual(exact,Q(5,2))
+        self.assertLess(abs(float(x_pos+x_neg-exact)),1e-14)
+
+    def test_303_bilateral_no_overlap(self):
+        for z in (Q(1),Q(5,2),Q(4)):
+            negative_tail_converges=abs(z)<2
+            positive_tail_converges=abs(z)>3
+            self.assertFalse(negative_tail_converges and positive_tail_converges)
+        self.assertFalse(3<2)
+
+    def test_304_discrete_unit_step_shifts(self):
+        step=lambda n:1 if n>=0 else 0
+        for n in range(-10,11):
+            self.assertEqual(step(n-1),int(n>=1))
+            self.assertEqual(step(n-2),int(n>=2))
+            self.assertEqual(step(n+1),int(n>=-1))
+
+    def test_302_cosine_z_complex_half_sum_not_real_part(self):
+        z=2+3j
+        theta=.7
+        c=cos(theta)
+        direct=sum(cos(n*theta)*z**(-n) for n in range(80))
+        rational=z*(z-c)/(z*z-2*z*c+1)
+        exp_z=z/(z-complex(c,sin(theta)))
+        self.assertTrue(abs(direct-rational)<1e-12)
+        self.assertTrue(abs(direct.imag)>1e-5)
+        # Complex Z: ordinary real part is real-valued, cannot equal the
+        # typically complex cosine transform.
+        self.assertTrue(abs(direct-exp_z.real)>1e-5)
+
+
 if __name__=="__main__":
     unittest.main(verbosity=2)
