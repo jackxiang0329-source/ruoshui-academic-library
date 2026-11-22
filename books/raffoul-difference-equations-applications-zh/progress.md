@@ -378,3 +378,11 @@
 
 下一断点：优先用原英文源PDF复核定理6.5.2是否原印与中文版完全一致，再审§6.6的核函数量词及§7.2的临界/时变延迟条件，继而开展整书XeLaTeX与PDF视觉终审。Kelley第二版无可靠同版源页，不能与Raffoul混算。
 
+## 2026-11-22 第十七轮严格质检：§6.6核判据、§7.2.3任意有界变时滞
+
+第十六轮最新基线 aa49aa375b8a4ac05cdcd9d81995e36b66cf32ee；本轮正式修改 chapters/chapter-06-part-66.tex 和 chapter-07-part-723.tex，提供两组有限核有理数反例纠正“l²判据比l¹更严格”的逻辑错误；另提出并证明补齐时滞切换项J的统一压缩充分定理，给出g=1/2交替的全局一致指数稳定例子。独立证据详见 qa/2026-11-22-strict-qa-round17.md。
+
+新增 scripts/test_raffoul_round17_volterra_criteria.py（30个定义）、scripts/test_raffoul_round17_variable_delay.py（28个定义），全部推送GitHub并列入严格Actions。Raffoul累计640个Python方法**定义**、28份数学脚本，不代表640/640完整Runner执行成功。历史270道不同编号题Q2材料不重复加数；本轮原英文源页Q1实审新增长度0，Q3/Q5/Q6整书终验仍未完成。
+
+下一断点：原第6.6节两条推论和§7.2.3原时变延迟语句的同版英文源页对证，继续核查各章的公式量词与符号，最终进行整书XeLaTeX/全PDF视觉和真实CI日志验收。Kelley第二版仍无同版可读原件，独立管理。
+
