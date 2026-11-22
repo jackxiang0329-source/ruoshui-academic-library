@@ -342,3 +342,12 @@
 - 仓库19份数学Python测试脚本、**417个unittest方法定义**，不是全套417/417已实际执行。新章节数学片段XeLaTeX单页中文公式烟测成功，整书ElegantBook/全PDF视觉/Q1—Q6仍待完成。
 - 源详证在qa/2026-11-22-strict-qa-round12.md、errata.md和figure-audit.md。原270道历史编号Q2覆盖无变化，仍需继续5.39临界单位根高阶非线性、全544源页逐式和其它插图真实审验。
 - Kelley–Peterson第二版维持无同版次可可靠解码原件、可信原文核验0页、数学二审0题；两书不混算。
+
+
+## 第十三轮严格源页复核交接（2026-11-22）
+
+- 用户原Raffoul PDF物理338—343页，发现4类确定数学错误并入正式章节：鞍点稳定轴被原书误称发散、负根象限与反射轴错配、平衡点固定轴被无条件声称发散、单Jordan块第二式错误+通解漏$n$+轨道轴性/对数曲线错误。$\lambda=3/4,W_0=(8,3)$给出单轨道$W_1=(9,9/4)$、$W_2=(9,27/16)$，严格排除普适单值$w_2=F(w_1)$。
+- 对原书图5.5(f)关联的负特征值反射鞍点，中文图却用正$\lambda_1=0.68$；保留为正确普通鞍点示例，但正式标Q1/Q3源图反射对应待验，避免历史绿测假阳性。
+- 新增scripts/test_raffoul_round13_saddle_source.py（22个方法定义）、scripts/test_raffoul_round13_jordan_original.py（26个方法定义），均进入Github Actions严格测试，最新累计**465个unittest定义**，不是465/465实际执行。独立真实Fraction批量检查**20,720+46,840=67,560条PASS**。
+- 既有**270道原编号题**数学质量文档覆盖保持，本轮深审原书陈述与矩阵动力系统，不重复算新题。详细见qa/2026-11-22-strict-qa-round13.md及errata.md、figure-audit.md。
+- 正式ElegantBook整书XeLaTeX两遍成功与PDF全页视觉仍无证据，Q1—Q6未终验；GitHub Runner此前无真正执行步骤，继续查CI问题。Kelley第2版无当前可读取同版原件，原页Q1=0、原题Q2=0。
