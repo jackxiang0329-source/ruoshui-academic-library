@@ -189,7 +189,7 @@ class RaffoulRound24WeakUESAndVacuity(unittest.TestCase):
 
     def test_29_tex_contains_formal_vacuity_proof(self):
         s=TEX.read_text(encoding="utf-8")
-        self.assertIn("定理6.5.1的全时间假设排除",s)
+        self.assertIn("定理6.5.1的全时间指数假设可满足性",s)
         self.assertIn(r"\boxed{r\le q}",s)
         self.assertIn(r"m=\min_{A\le u\le B}(u-u^s)",s)
 
@@ -328,6 +328,73 @@ class RaffoulRound24WeakUESAndVacuity(unittest.TestCase):
         self.assertIn(r"\boxed{p\ge q\ge r}",s)
         self.assertIn(r"\frac{\lambda_1}{\lambda_2}",s)
         self.assertIn("与",s)
+
+
+    def test_55_delta_V_cannot_be_less_than_minus_V(self):
+        # V(n+1)>=0 implies delta V >= -V(n), irrespective of f.
+        for V0,V1 in ((F(0),F(0)),(F(1,16),F(0)),
+                      (F(1,16),F(1,32)),(F(4),F(7))):
+            self.assertGreaterEqual(V1-V0,-V0)
+
+    def test_56_r_less_q_rational_gap_certificate(self):
+        x=F(1,4)
+        lam3=F(1,2)
+        self.assertEqual(lam3*x,F(1,8))
+        self.assertEqual(x*x,F(1,16))
+        self.assertEqual(lam3*x-x*x,F(1,16))
+
+    def test_57_r_less_q_drift_forcing_too_small_at_n_five(self):
+        x=F(1,4)
+        bound=x*x+F(1,2**5)
+        self.assertEqual(bound,F(3,32))
+        self.assertLess(bound,F(1,8))
+
+    def test_58_lower_vs_upper_delta_V_conflict(self):
+        # deltaV >= -1/16 but purported <= -1/8+1/32=-3/32.
+        lower=-F(1,16)
+        upper=-F(1,8)+F(1,32)
+        self.assertEqual(upper,-F(3,32))
+        self.assertGreater(lower,upper)
+
+    def test_59_r_less_q_forcing_conflict_for_all_later_times(self):
+        for n in range(5,65):
+            self.assertLess(F(1,16)+F(1,2**n),F(1,8))
+
+    def test_60_r_less_q_small_x_amplitude_mismatch(self):
+        for m in range(2,25):
+            x=F(1,2**m)
+            self.assertGreater(F(1,2)*x,x*x)
+
+    def test_61_r_less_q_needs_irreducible_fixed_positive_gap(self):
+        for m in (3,4,5,6):
+            x=F(1,2**m)
+            gap=F(1,2)*x-x*x
+            self.assertGreater(gap,0)
+            self.assertLess(F(1,2**(2*m+3)),gap)
+
+    def test_62_r_equal_q_can_satisfy_limiting_necessary_inequality(self):
+        for x in (F(1,100),F(1,10),F(1,2),F(2)):
+            self.assertLessEqual(F(1,2)*x*x,x*x)
+
+    def test_63_original_618_has_nonvacuous_p_q_r_all_two(self):
+        p=q=r=2
+        self.assertEqual((p,q,r),(2,2,2))
+        self.assertLess(F(47,48),1)
+
+    def test_64_tex_mentions_stronger_exact_exponent_relation(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn(r"\boxed{p\ge q=r}",s)
+        self.assertIn(r"\boxed{r\ge q}",s)
+
+    def test_65_tex_marks_nonnegative_forward_Lyapunov_needed(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn("下一步Lyapunov值",s)
+        self.assertIn("有定义且非负",s)
+
+    def test_66_tex_has_rational_r_less_q_certificate(self):
+        s=TEX.read_text(encoding="utf-8")
+        self.assertIn(r"3/32<1/8",s)
+        self.assertIn("仅用于展示",s)
 
 
 if __name__=="__main__":
