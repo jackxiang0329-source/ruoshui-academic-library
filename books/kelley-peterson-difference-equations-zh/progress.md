@@ -29,3 +29,9 @@
 
 本轮新录scripts/test_kelley_second_ed_official_sources.py 12个书目/证据边界的Python unittest方法定义，并加入独立.github/workflows/kelley-second-ed-scaffold-qa.yml；此前15个仍为模板工程，合计**27个非数学内容方法定义**，无真实27/27 Runner成功记录。Q1真正可读同版数学正文0页、Q2数学原题0道、Q3原图0张；无法擅自开始全书译稿。下一阶段必须取得作者更正/样章**实际内容**或可读的第二版同版PDF/DjVu，先核扉页目录与原页，再逐题数学二审。出版社所列2000年出版日期与作者书目所写2001年不是现阶段凭空可判的内容版次矛盾，最终以用户同版原件版权页为准。
 
+## 2026-11-22 第22轮：来源日期与错误书籍勘误防混入
+
+继续第21轮权威索引复核。已将Elsevier第二版产品页真实标注的May 5, 2000（2000-05-05）改正前轮错误登记的2000-06-16；作者书目/Google Books的2001不据此臆测为另一数学内容版次。发现同作者Kelley与Peterson另一著作The Theory of Differential Equations的2016年勘误PDF，明确加入**排除名单**，不能误当本书Difference Equations第二版的勘误。官方sample_kp.html的索引提供书名、第二版目录和样章入口，但无法实际读取其PDF，故Q1原正文仍0页。详情见qa/2026-11-22-official-second-ed-sources-round21.md追加记录。
+
+独立脚本scripts/test_kelley_second_ed_official_sources.py现20个来源方法定义，加此前模板15项，共**35个工程/书目检查定义**、数学题质检Q2=0；没有真实远端35/35 Runner通过和出版级XeLaTeX/PDF终验。下一阶段仍先取得真正正确书名的原作者更正和第二版可读原件，不以同作者另一书代替。
+
