@@ -35,3 +35,9 @@
 
 独立脚本scripts/test_kelley_second_ed_official_sources.py现20个来源方法定义，加此前模板15项，共**35个工程/书目检查定义**、数学题质检Q2=0；没有真实远端35/35 Runner通过和出版级XeLaTeX/PDF终验。下一阶段仍先取得真正正确书名的原作者更正和第二版可读原件，不以同作者另一书代替。
 
+## 2026-11-22 第23轮：继续真实原文来源质检，避免跨书混录
+
+已重新对用户Library及连接Google Drive按Kelley/Peterson/差分方程英文中文检索，唯一宽泛Difference Equations匹配的Drive文件非本书；没有可确认同版扉页、原目录、正文且能可靠读取的PDF/DjVu。官网作者样章目录、第二版Errata/important Correction/Additional Exercises入口可由搜索引擎索引读到书目描述，直接打开作者HTML仍超时，文件本体没有读取。继续保持数学Q1=0原页、Q2=0原题、Q3=0原图，不构造猜测翻译章节。完整Q0报告见qa/2026-11-22-strict-qa-round23.md。
+
+本轮本书数学内容测试新增0，原15个模板工程加20个来源真实性方法定义=35个非数学测试方法定义；未取得真实35/35 Runner成功或整书XeLaTeX/PDF出版终验。第24轮优先取得正确书名的作者原勘误或样章PDF实际字节；源到位后先验版权页与目录版次再按原页做Q1和数学Q2，不能用另一差分方程书/同作者不同书代替。
+
