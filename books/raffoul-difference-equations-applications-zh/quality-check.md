@@ -185,3 +185,11 @@
 **第三份的特殊数学核验：** 原著习题6.11要求证明原点渐近稳定，但其线性化矩阵的特征根为$-1\pm i$，模长$\sqrt2>1$；故原印结论不成立。§6.1原印习题6.3仅有$f(0,0)=0$而宣称不稳定，取$f\equiv0$就是稳定反例。原书证明中对离散轨道跨球面的处理需要补充前向不变子水平集条件。以上均保留原题，不伪造原命题证明。
 
 **用户八份计划：** 第1、2、3份已完成初译并在main.tex接入；第4—8份尚未录入，精确下轮点为原PDF物理第414页§6.2 LaSalle invariance principle。
+
+### 八份翻译第1—3份远端文件闭包与Actions核查（2026-11-22）
+
+- 从GitHub当前main的`main.tex`提取 **74个正式\\input引用**，与main递归远端Git树对照：**缺失0项**。
+- 本轮新增的**10份**源码文件（第5章§5.7/§5.8七份及第6章§6.1三份）全部接入main，合计**49,982字符**；逐项扫描\\begin/\\end成对环境及新增**34处**\\label，发现**环境不配对0项、本批内重复标签0项**。这不代表整书跨批次标签/字体/编译无错。
+- 当前GitHub Actions任务`Check translation source indentation`：`https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44972125137`；`Check book catalog`：`https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44972125128`。两者仍为`failure`，对应jobs的`runner_name`为空且`steps`为0，不能据此断言检查脚本已执行；Q6仍未验收。
+- 没有本次最新源码的成功XeLaTeX构建和逐页PDF视觉审查证据，Q5继续未通过。
+- 用户规定的8份计划中，1—3份有实际TeX提交与可核对进度台账，4—8份只是排程，**并未录入**。下一份从物理第414页§6.2 LaSalle不变性原理继续。
