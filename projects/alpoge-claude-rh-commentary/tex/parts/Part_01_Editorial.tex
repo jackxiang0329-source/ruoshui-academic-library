@@ -1,0 +1,553 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=25mm,right=24mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}
+\definecolor{teal}{HTML}{0F6473}
+\definecolor{muted}{HTML}{596E78}
+\definecolor{light}{HTML}{EAF4F4}
+\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第一辑},pdfauthor={中文翻译与结构整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第一辑 · I 部分（证明策略）}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4.2pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.2em}
+\setlist[enumerate]{itemsep=4pt,topsep=4pt,leftmargin=2.2em}
+\newtcolorbox{notebox}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{warningbox}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\orig}[1]{\hfill{\small\color{muted}原稿 #1}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\chiq}{\chi_q}
+\newcommand{\chid}{\chi_d}
+\newcommand{\Ld}{\Lambda}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{原稿目录的中文索引}
+\begin{notebox}{阅读先后}
+若首次阅读，可依次看 I.0--I.1、I.5--I.8、II.1--II.5，再回到 I.2--I.4。困难的算术部分应对照 III.4--III.9 的\emph{证明状态}阅读。
+\end{notebox}
+\footnotesize
+\begin{longtable}{p{.16\textwidth}p{.57\textwidth}p{.13\textwidth}}
+\toprule 章节&中文标题&原文页码\\\midrule\endfirsthead
+\toprule 章节&中文标题&原文页码\\\midrule\endhead
+I.0&一页说明证明策略&3\\
+I.1&从零点转向素数和&4\\
+I.2&切比雪夫方法及其失效之处&5\\
+I.3&具有平滑指数的可整除数&6\\
+I.4&修复三个缺陷：theta 级数、范数、权重与特征&7--12\\
+I.5&构造所得的主不等式&13\\
+I.6&从剩余类表格回到 $G(x)$&14\\
+I.7&主不等式 (M) 的由来&16\\
+I.8&为何出现指数 $1/2$&18\\
+I.9&与 Alpöge 公告的步骤对照&19\\
+I.10&狄利克雷 $L$ 函数的一般情形&21\\
+I.11&文献说明&22\\
+I.12&哪些内容在哪里得到证明&25\\\midrule
+II.1&一个零点将迫使什么发生&26\\
+II.2&如何用整除性计数素数&28\\
+II.3&归约到一个素数和&29\\
+II.4&主不等式 (M) 的准确陈述&30\\
+II.5&从表格化为单一素数和&33\\
+II.6&主不等式 (M) 从何而来&37\\
+II.末&Lean 文件来源&53\\\midrule
+III.1&辅助素数：证明估计 B&55\\
+III.2&大尺度：证明估计 C&61\\
+III.3&列集合 $T_2$ 与 $T$&64\\
+III.4&theta 核的大小（部分写出）&66\\
+III.5&惰性素数处的整除性&80\\
+III.6&整除性：从导数到格&91\\
+III.7&大小界的算术输入&111\\
+III.8&一般位置中的像：迹公式估计&129\\
+III.9&伽罗瓦上同调的界&144\\
+附录&计算脚本与参考文献&161--164\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\chapter{证明策略：把零点问题变成整除与大小的问题}
+\orig{I.0，第3页}
+\section{切比雪夫的基本想法}
+切比雪夫利用阶乘的素因子分解来限制素数的数目。Erdős 所给出的简明形式，是考虑中央二项式系数
+\[
+\binom{2n}{n}.
+\]
+每个满足 $n<p\le 2n$ 的素数 $p$ 都整除它，另一方面又有 $\binom{2n}{n}\le4^n$。于是得到
+\[
+\sum_{n<p\le 2n}\log p\le 2n\log2.
+\]
+这里仅用了一个算术对象的两条性质：\textbf{哪些素数整除它}，以及\textbf{它有多大}。本文解释的证明，把这个经典思路应用在构造复杂得多、但精度高得多的“算术整数”上。
+
+记 $v_+=\max(v,0)$。这样的正部符号会自动截断那些本应成为负数的项。
+\section{五个环节}
+\begin{enumerate}
+\item \textbf{从零点到素数。}黎曼猜想等价于某个平滑素数幂和的余项 $G(x)$ 满足平方根量级的控制。实际上，只要证明单侧上界，而且只在任意大的若干长区间上成立，就足以排除临界线右方的零点。
+\item \textbf{找出切比雪夫方法的障碍。}阶乘中素数 $p$ 的指数等于 $\sum_h\lfloor n/p^h\rfloor$；取整函数的累计误差与所需的线性次主项同阶，因而这种对象本身不够精细。
+\item \textbf{寻找没有严重取整误差的可整除对象。}复乘椭圆曲线上的函数导数，对某些惰性素数具有形如 $a/p+a/p^3+\cdots$ 的整除性。引入权重 $w$ 后出现
+\[
+\pos{\frac{a}{p^h}-w}=w\pos{\frac{x}{p^h}-1},\qquad x=\frac aw.
+\]
+这恰好是预定的平滑核。
+\item \textbf{对大小精确到线性项。}仅知道 $a\log a$ 的主项不足以成功。真正的对象须升级为 theta 提升给出的格之间的线性映射；它的范数涉及 Chowla--Selberg、Siegel 质量公式和格的斜率。
+\item \textbf{消除额外特征并平衡误差。}通过辅助二次特征和对表格列平移求平均，隔离出 $G(x)$。重复构造 $m$ 次后的核心竞争误差约为 $x/m+m$，当 $m\asymp\sqrt{x}$ 时达到 $\sqrt{x}$。
+\end{enumerate}
+形式化的逻辑顺序是
+\[
+(M),B,C\Longrightarrow A\Longrightarrow
+\bigl[G(x)\le x^{1/2+\varepsilon}\text{ 于长区间}\bigr]
+\Longrightarrow\RH.
+\]
+对于每个足够小的 $\varepsilon$，会选出任意大的 $Y$，并且\emph{同一对}辅助素数 $q,d$ 在整个 $[Y,Y^{3/2}]$ 上适用；其他参数则可依 $x$ 再选。
+
+\chapter{从零点到平滑素数和}
+\orig{I.1，第4页；II.1，第26--27页}
+\section{定义与梅林变换}
+令冯·曼戈尔特函数为
+\[
+\Lambda(n)=\begin{cases}\log p,& n=p^h,\ h\ge1,\\0,&\text{其他情形}.
+\end{cases}
+\]
+定义
+\begin{equation}\tag{I.2}
+S(x)=\sum_{n\le x}\Lambda(n)\left(\frac{x}{n}-1\right),\qquad
+G(x)=S(x)-x\log x+(1+\gamma)x,
+\end{equation}
+其中 $\gamma$ 是欧拉常数。等价地，$S(x)=\sum_n\Lambda(n)(x/n-1)_+$。与通常的切比雪夫函数 $\psi(x)=\sum_{n\le x}\Lambda(n)$ 相比，$S$ 给较小的 $n$ 更高权重，随 $n$ 增大至 $x$ 而线性降为零，并且
+\[
+S(x)=x\int_1^x\frac{\psi(t)}{t^2}\,dt.
+\]
+选择这个平滑核的原因是它的梅林变换相当简单：若 $\Rea(s)>1$，则
+\[
+\int_1^\infty\pos{\frac{x}{n}-1}x^{-s-1}\,dx
+=\frac{n^{-s}}{s(s-1)}.
+\]
+对 $n$ 求和，再减去主项，得到
+\begin{equation}\tag{I.3}
+F(s):=\int_1^\infty G(x)x^{-s-1}\,dx
+=-\frac{\zeta'(s)}{\zeta(s)}\frac1{s(s-1)}
+-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
+\end{equation}
+在 $s=1$ 处，最后两项与对数导数产生的极点主部相抵消。$\zeta$ 的非平凡零点 $\rho$ 于是表现为 $F$ 的极点；若零点重数为 $\nu$，相应留数为 $-\nu/[\rho(\rho-1)]$。
+\section{显式公式及单侧判据}
+原稿利用轮廓移动给出平滑显式公式
+\begin{equation}\tag{I.4}
+G(x)=\log(2\pi)-\sum_{\rho}\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}),
+\end{equation}
+求和遍及非平凡零点。分母 $\rho(\rho-1)$ 保证这类求和具有良好收敛性。若假定所有非平凡零点都位于 $\Rea(\rho)=1/2$，由零点系数的绝对收敛，可得
+\[
+|G(x)-\log(2\pi)|\le 0.0462\sqrt{x}
+\]
+（对较大的 $x$；原稿解释常数来自 $2+\gamma-\log(4\pi)$）。若存在实部 $\beta>1/2$ 的零点，直觉上会有更大的振荡，但严格论证不能仅凭某个零点的单项贡献，还需控制零点和中可能的抵消。
+
+\begin{notebox}{单侧零点判据 [原稿内推导]}
+若 $0<\theta<1$，且对所有足够大的 $x$ 有 $G(x)\le x^\theta$，则 $\zeta(s)$ 在 $\Rea(s)>\theta$ 没有零点。更重要地，\textbf{只要对任意大的 $Y$，不等式在整个 $[Y,Y^{3/2}]$ 成立，同一结论仍成立。}前者由 Landau 关于定号函数梅林变换的定理证明；后者则由第II部分第1节通过高阶导数给出完整证明。
+\end{notebox}
+对于第一种条件，可考虑
+\[
+H(s)=\int_1^\infty\bigl(x^\theta-G(x)\bigr)x^{-s-1}\,dx
+=\frac1{s-\theta}-F(s).
+\]
+被积函数对充分大的 $x$ 非负；Landau 定理保证收敛横坐标会在某个实点暴露奇性。由于 $F(s)$ 在相关实轴上不应出现这样的极点，可迫使 $F$ 在 $\Rea(s)>\theta$ 全纯，从而排除该半平面内 $\zeta$ 的零点。
+
+由零点关于 $1/2$ 的对称性，\textbf{为了证明 RH，只需要对任意 $\varepsilon>0$ 找到任意大的 $Y$，使}
+\[
+G(x)\le x^{1/2+\varepsilon}\qquad (Y\le x\le Y^{3/2}).
+\]
+这一步将原本研究解析函数零点的问题，转化为一个带有平滑核的素数幂求和问题。
+
+\chapter{切比雪夫的障碍与复乘模型}
+\orig{I.2--I.3，第5--6页}
+\section{为何阶乘的整除性不够}
+对每个非零整数 $\Delta$，若 $p^{e_p}\mid\Delta$，则
+\begin{equation}\tag{I.6}
+\sum_p e_p\log p\le\log|\Delta|.
+\end{equation}
+而勒让德公式告诉我们
+\[
+v_p(n!)=\sum_{h\ge1}\left\lfloor\frac{n}{p^h}\right\rfloor,
+\qquad
+\log(n!)=\sum_{r\le n}\Lambda(r)\left\lfloor\frac nr\right\rfloor.
+\]
+左侧由 Stirling 公式是 $n\log n-n+O(\log n)$。若右侧没有向下取整符号，便会出现所需的光滑素数和。然而将 $\lfloor n/r\rfloor=n/r-\{n/r\}$ 展开后，分数部分造成的累计损失可能达到 $n$ 的量级，恰与我们需要准确控制的线性项同阶。
+
+因此，希望找到一个非零的“整数”$\Delta$，满足：
+\begin{enumerate}
+\item 其素数幂整除指数具有类似 $\pos{x/p^h-1}$ 的\textbf{平滑形状}，没有不可控的取整损失；
+\item 能以比线性项小得多的误差估计 $\log|\Delta|$；
+\item 涉及足够多素数，或至少能用特征与平均方法恢复全体素数的信息。
+\end{enumerate}
+最终并不是某一个普通整数同时满足三点，而是格之间的线性映射扮演这个角色。
+\section{双纽线正弦与惰性素数}
+令 $\operatorname{sl}(z)$ 为积分
+\[
+u\longmapsto\int_0^u\frac{dt}{\sqrt{1-t^4}}
+\]
+的局部逆函数。它满足 $\operatorname{sl}''=-2\operatorname{sl}^3$。设
+\[
+A_n=\operatorname{sl}^{(n)}(0).
+\]
+只有 $n\equiv1\pmod4$ 时它才可能非零，例子有
+\begin{equation}\tag{I.8}
+A_1=1,\quad A_5=-12,\quad A_9=3024,\quad
+A_{13}=-4390848,\quad A_{17}=21224560896.
+\end{equation}
+曲线 $y^2=1-x^4$ 具有来自 $\mathbb Z[i]$ 的复乘。$p\equiv3\pmod4$ 的素数在 $\mathbb Z[i]$ 中保持素性，称为\textbf{惰性素数}；$p\equiv1\pmod4$ 的素数则分裂。原稿列表展示了多个 $A_n$ 的 $p$ 进赋值，并比较 $n p/(p^2-1)$ 的近似规律。
+
+为何恰出现奇数次幂？在惰性素数处，相关椭圆曲线形式群的高度为二，其形式对数有模型
+\begin{equation}\tag{I.10}
+\ell(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots.
+\end{equation}
+逆幂级数的系数损失约为 $(a-1)/(p^2-1)$，而取第 $a$ 阶导数时乘上 $a!$，贡献 $a/(p-1)-O(\log a)$，两者相减的主项为
+\begin{equation}\tag{I.11}
+a\left(\frac1{p-1}-\frac1{p^2-1}\right)
+=a\frac p{p^2-1}
+=a\left(\frac1p+\frac1{p^3}+\cdots\right).
+\end{equation}
+这解释了为什么在惰性素数处可以期待没有普通阶乘取整障碍的\emph{平滑整除指数}。在分裂素数处，形式群高度为一，导数带来的阶乘增益可被逆幂级数的分母基本抵消。
+
+\begin{warningbox}{模型不是最终证明}
+双纽线数列的实例并未解决三个问题：\textbf{舍入损失}、\textbf{只检验到部分素数}、\textbf{对象的大小太大}。它只是说明局部整除性的机制。原稿特别警告，最简单的 theta 函数不具有最终证明需要的全部整除性。
+\end{warningbox}
+
+\chapter{用 theta 级数、权重与特征修复缺陷}
+\orig{I.4，第7--12页}
+\section{theta 级数的导数同时是格点计数}
+以高斯整数格 $\mathbb Z[i]\subset\mathbb C$ 为例，设
+\begin{equation}\tag{I.12}
+\Theta(z)=\sum_{\lambda\in\mathbb Z[i]}
+\exp\!\bigl(-\pi|\lambda|^2+\lambda z\bigr).
+\end{equation}
+高斯衰减使它在整个复平面上收敛，且其第 $n$ 阶导数为
+\begin{equation}\tag{I.13}
+T_n=\Theta^{(n)}(0)
+=\sum_{\lambda\in\mathbb Z[i]}\lambda^n e^{-\pi|\lambda|^2}.
+\end{equation}
+所以“取 $n$ 次导数”相当于给格点计数插入 $\lambda^n$ 权重。由于格对乘以 $i$ 不变，若 $4\nmid n$，该和为零。
+
+原稿用双纽线周期 $\varpi=2\int_0^1(1-t^4)^{-1/2}dt\approx2.62205$ 标准化这些值。数值计算揭示归一化的比值为有理数，例如
+\begin{equation}\tag{I.14}
+r_k=\frac{T_{4k}}{T_0(\varpi/\pi)^{4k}},\qquad
+r_1=\frac14,\quad r_2=\frac{17}{16},\quad
+r_3=-\frac{111}{64},\quad r_4=\frac{12513}{256}.
+\end{equation}
+这里必须尊重原稿的证据表述：前若干项是高精度数值识别，原稿提到一条与 Weierstrass 函数有关的恒等式，但也说尚未将该恒等式完整写出证明。代数性的一般背景有经典定理支持。
+
+在真正的证明对象中，$\mathbb Z[i]$ 会被更高次数的复乘数域 $E$ 上的 埃尔米特格代替，变量 $z$ 也变成矩阵，微分算子是多元多项式 $P(\partial)$。若写
+\[
+\Theta(z)=\sum_{\nu}c_\nu z^\nu,
+\qquad P(z)=\sum_\nu P_\nu z^\nu,
+\]
+那么
+\begin{equation}\tag{I.15}
+P(\partial)\Theta(0)=\sum_\nu P_\nu\nu!c_\nu.
+\end{equation}
+去除周期并选择代数坐标后，这些量才成为证明所需的代数对象。\textbf{它们确实构成 theta 提升矩阵的条目}这一事实，在本 PDF 中属于\textbf{[引用输入]}。
+\section{用平方高斯范数控制大小}
+在 Fock--Bargmann 型内积下，
+\begin{equation}\tag{I.16}
+\|z^a\|^2=\int_{\mathbb C}|z|^{2a}\pi^{-1}e^{-|z|^2}\,dz
+=\int_0^\infty t^ae^{-t}\,dt=a!.
+\end{equation}
+对多变量单项式则有 $\|z^\nu\|^2=\nu!$。这意味着一个 $a$ 阶微分量的\emph{平方范数}呈现 $a!$ 级别，而非 $(a!)^2$。其对数的主项约为 $a\log a-a$，与惰性素数处由整除性得到的累积主项同阶。
+
+在数域上，必须对所有复嵌入取平均；单个复嵌入下，代数单位可能妨碍直接从整除性得到绝对值下界。把局部赋值转换为平方范数后，每个 $p^e$ 的整除因素自然贡献 $2e\log p$。惰性素数占约一半，因此与高斯平方大小的主项终于匹配。
+\section{极大导数阶数与权重削弱取整}
+固定一个嵌入位置，导数阶数记为 $a$；其他位置附带正权重 $w_h$。在惰性素数处，希望获得的赋值主项是
+\begin{equation}\tag{I.19}
+\sum_{\substack{h\ge1\\h\,\text{奇}}}\pos{\frac a{p^h}-w_h}
+-\text{若干损失项}.
+\end{equation}
+$w_h$ 并非任意常数，而是由 Frobenius 在若干复嵌入间的置换及复共轭决定。选择多项式为某些子式的乘积时，每个子式在相应方向最多吸收一阶导数，导致扣除约 $w_h$ 个单位。原稿用 $a=81$、$p=3$、$w_h=2$ 的例子说明 $h=1,3$ 的贡献分别为25与1，其他奇次幂贡献为零。
+
+把关心的素数尺度记为 $x$，令
+\begin{equation}\tag{I.20}
+b=e^{x^\varepsilon},\qquad w\approx b,\qquad a\approx xb,
+\end{equation}
+则
+\begin{equation}\tag{I.21}
+\pos{\frac a{p^h}-w}=w\pos{\frac x{p^h}-1}
+\qquad(x=a/w).
+\end{equation}
+虽然导数阶数大到约 $xe^{x^\varepsilon}$，拥有大权重的格实际只检验 $p^h\le x$ 的素数幂。每个素数幂的主信号又放大了约 $b$ 倍，使每素数处的小规模取整误差除以 $b$ 后可以忽略。
+
+为什么 $b$ 必须指数级巨大？因为不能对所有嵌入同时赋予大权重；没有大权重的位置要转而检验天文数量级 $\exp(c x^{\varepsilon/3})$ 的素数。在那一尺度，经典狄利克雷 $L$ 函数零点自由区域才能给出足够强的均匀控制；而权重又必须是正整数。分母损失的控制也需要 $b$ 提供缓冲。
+\section{为什么还要两个二次特征}
+选取 $d\equiv3\pmod4$ 的辅助素数，令 $\chi_d(r)=\bigl(\frac rd\bigr)$。对 $p\ne d$，
+\begin{equation}\tag{I.22}
+1-\chi_d(p^h)=\begin{cases}
+2,&p\text{ 在 }\mathbb Q(\sqrt{-d})\text{ 中惰性且 }h\text{ 奇},\\
+0,&\text{其他情形}.
+\end{cases}
+\end{equation}
+因此，单独统计惰性素数的求和可以写成“不加特征的素数和减去 $\chi_d$ 扭曲的素数和”。为了把后者控制住，会选择第二个辅助素数 $q$，再利用两个特征的乘积及求平均。
+
+证明使用的复乘数域由循环域与两个平方根生成，形式上为
+\begin{equation}\tag{I.23}
+E=\mathbb Q\!\left(\zeta_N+\zeta_N^{-1},\sqrt{-q},\sqrt{-d}\right),
+\quad \zeta_N=e^{2\pi i/N},\quad N=4n.
+\end{equation}
+这里 $n$ 是大的二次幂。复嵌入可排列为\textbf{两行 $n$ 列的表格}：行由 $\chi_q$ 决定，列由模 $N$ 的奇数剩余类（识别 $r$ 与 $-r$）决定。每个素数幂相应占据一格；计算中对不同格赋予不同的权重。
+
+\chapter{主不等式 (M) 与参数的准确结构}
+\orig{I.5，第13--14页}
+\section{参数与两行表格}
+固定一个小的 $\varepsilon>0$ 和检验尺度 $x$。需要辅助素数
+\[
+q\equiv3\pmod8,\qquad d\equiv7\pmod{16},\qquad q\mid(d+1).
+\]
+取 $n$ 为二次幂，$x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}$，令 $N=4n$，$H$ 为模 $N$ 的奇剩余类在识别 $r\sim-r$ 后形成的群，且 $|H|=n$。素数幂 $r=p^h$ 分配到
+\begin{equation}\tag{I.24}
+v(r)=\frac{1+\chi_q(r)}2,\qquad\text{列为 }[r]\in H.
+\end{equation}
+每一格 $i$ 带正权重 $w_i$。部分第1行的格被选为\textbf{特殊格}，其权重接近 $b=e^{x^\varepsilon}$；其余格的权重要小得多，使检验尺度 $a/w_i$ 极其巨大。$T_2$ 表示特殊列集合，密度记为 $\delta$。
+
+\section{整除端 $P$ 与期望端 $M$}
+对于与 $a/b$ 仅差 $1$ 左右的导数阶数 $a$，定义
+\begin{equation}\tag{I.25}
+P=\sum_{\substack{p\ne2,q\\h\ge1}}
+\bigl(1-\chi_d(p^h)\bigr)\log p\cdot
+\pos{\frac{a}{p^h}-w_{\operatorname{cell}(p^h)}}.
+\end{equation}
+这是“\emph{整除所能迫使的带权素数和}”。原稿第14页另指出：由于 $d\equiv7\pmod8$，$\chi_d(2)=1$；以及 $q\mid(d+1)$ 和互反律给出 $\chi_d(q)=1$，故排除素数 $2,q$ 不改变此处带系数的和。素数 $d$ 的幂则需单独考虑。它的主项写为
+\begin{equation}\tag{I.26}
+M=a\left(\log a-1-\gamma+\frac{L'}{L}(1,\chi_d)
+-\langle\log w\rangle\right),
+\end{equation}
+其中 $\langle\log w\rangle$ 表示全体 $2n$ 格上 $\log w_i$ 的平均。
+
+除了平移量 $u\in H$，还选取标记 $t\in T\subset H$ 和重复次数 $j=1,\ldots,m$；对应的两端记为 $P_{u,t,j}$、$M_{u,t,j}$。原稿给出主不等式的结构是
+\begin{equation}\tag{M}
+\boxed{\quad
+\frac1n\sum_{u\in H}\sum_{t\in T}\sum_{j=1}^m
+\bigl(P_{u,t,j}-M_{u,t,j}\bigr)\le\mathcal E,
+\qquad
+\frac{\mathcal E}{B}
+\le x^{C\varepsilon}\left(\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}\right)
+\quad}
+\end{equation}
+其中 $B=|T|m b\delta/2$，$k$ 是一个秩参数，$C$ 是绝对常数。
+
+\textbf{[引用输入]} 这不是本译注自行补出的命题；它直接按原稿第14页 (M) 的式型整理。原稿明确说存在相关映射、权重与集合使该不等式成立，是从 Lean 源码引用的关键算术输入。原稿的第II部分第4节进一步给出详细参数条件，故上面展示并不能替代其完整量词陈述。
+
+所需参数近似为
+\[
+m=x^{1/2+O(\varepsilon)},\quad
+k=x^{9/2+O(\varepsilon)},\quad
+\frac{|T_2|}n=\delta\ge x^{-\varepsilon},\quad
+\frac{|T|}n\ge\frac12x^{-\varepsilon/8}.
+\]
+证明要求 $Y\le x\le Y^{3/2}$；其中 $q,d$ 为整个区间统一选取，$m,k,n,T,T_2$ 等与 $x$ 及构造有关。
+
+\section{原文数值例子}
+取 $q=3,d=23,N=16,n=4$，得到 $H=\{[1],[3],[5],[7]\}$。以 $x=1000$、$b=10$、$a=10^4$，在一个特殊格赋予权重10、其他格赋予权重0.05。求和得到 $P\approx95461.616$，$M\approx95444.464$，差值约17.152。把特殊格平移到另外三列后，差值分别约368.21、$-129.25$、$-204.65$，四者平均为12.86。该例\textbf{并不符合真实构造的所有条件}，尤其示范中用了非整数权重；作者只是用它说明平移平均的代数效应。
+
+\chapter{从 (M) 回到 $G(x)$：两个尺度与三个扭曲和}
+\orig{I.6，第14--16页}
+\section{格余项的消除}
+每个格对应某些算术级数中的素数幂。若先让尺度趋于无穷，在固定模数下应用算术级数的素数定理，就可得到各格的主项。令 $R_i(y)$ 表示第 $i$ 格在尺度 $y$ 处的剩余项，则原稿给出精确恒等式
+\[
+P-M=\sum_iw_iR_i(a/w_i).
+\]
+不能误以为这里要求每个 $R_i(x)$ 都小：尺度 $x$ 下，格总数甚至远超待检验的素数个数。证明利用\emph{对平移后的格求平均}，而非逐格控制。
+
+大权重格在尺度 $a/b\approx x$ 检验素数；小权重格在尺度 $a/w_i\ge\exp(c x^{\varepsilon/3})$ 检验素数。前者提取我们真正关心的 $G(x)$，后者借助古典零点自由区域得到极强的均匀误差，这是估计 C。
+\section{特征展开恰好留下无扭曲项}
+当 $u$ 遍历 $H$ 时，特殊格均匀地访问所有列。留下的主要筛选条件恰是 $\chi_q(r)=1$ 和 $1-\chi_d(r)$，因此平均后的核心权重带有
+\begin{equation}\tag{I.28}
+\frac{\delta b}{2}\sum_{r\le x}
+\Lambda(r)\bigl(1+\chi_q(r)\bigr)
+\bigl(1-\chi_d(r)\bigr)\pos{\frac xr-1}
+\quad\text{减去主项}.
+\end{equation}
+利用恒等式
+\[
+(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d
+\]
+引入
+\begin{equation}\tag{I.29}
+R_{q,d}(x)
+=G(x)+G_{\chi_q}(x)-G_{\chi_d}(x)-G_{\chi_q\chi_d}(x),
+\end{equation}
+这里对非平凡本原特征 $\chi$ 定义
+\[
+G_{\chi}(x)=\sum_{r\le x}\Lambda(r)\chi(r)
+\pos{\frac xr-1}+x\frac{L'}L(1,\chi).
+\]
+主函数 $G$ 恰好以系数 $+1$ 出现。除以归一化因子 $B$、再借助 (M)、B、C，得到\textbf{估计 A：}
+\begin{equation}\tag{I.30}
+R_{q,d}(x)\le x^{C\varepsilon}
+\left(\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}\right)
+\le x^{1/2+C'\varepsilon}.
+\end{equation}
+\section{估计 B 与 C 的精确用途}
+\begin{notebox}{估计 B [原稿 III.1 借助文献证明]}
+选取合适的素数 $q,d$，使在同一个长区间 $[Y,Y^{3/2}]$ 上，针对三个特征 $\chi_q,\chi_d,\chi_q\chi_d$，对应的 $G_\chi(x)$ 都具有平方根级上界。这里辅助模数比 $x$ 大得多；通过零密度、素数进程与模数平均选出\textbf{一对好的模数}，而不是假设这些固定的 $L$ 函数已满足 GRH。
+\end{notebox}
+\begin{notebox}{估计 C [原稿 III.2 借助文献证明]}
+对原文 I.6(e) 列出的 $4n$ 个相关本原狄利克雷特征，在大尺度 $y\ge 13\exp(x^{\varepsilon/3})$，有形式为
+\[
+|G_\chi(y)|\le y\exp(-\kappa x^{\varepsilon/8})
+\]
+的上界（常数及详细参数按原稿 III.2）。由于 $q,d$ 被选成没有干扰所需区域的特殊异常零点，可依经典 $L$ 函数零点自由区域证明。
+\end{notebox}
+从 (I.29) 反解 $G$，并与估计 A、B 合并，得到长区间上的 $G(x)\le x^{1/2+C''\varepsilon}$。再用第II部分证明的区间版单侧判据，得到 RH。\textbf{这部分逻辑推导在原稿已写出；完整证明的负担集中在 (M)。}
+
+\chapter{主不等式算术证明的结构：theta 提升、格与斜率}
+\orig{I.7，第16--18页}
+\section{为什么要用线性算子而不是普通整数}
+theta 级数本质上是格点的高斯型求和，因而它们具有两种同时可用的特性：一方面系数带有整性与同余信息；另一方面可用高斯积分、内积和自守形式技术估计大小。theta \emph{提升}可由积分核定义为两个函数空间之间的算子
+\[
+(Tf)(h)=\int\Theta(g,h)\overline{f(g)}\,dg.
+\]
+这里对 $f$ 取复共轭，故 $T$ 对输入函数 $f$ 是\textbf{共轭线性}的；此前译注漏掉横线，已据英文原稿第16页修正。
+在原稿涉及的全定酉群情形，适当的商是有限集合，于是积分变成按 $1/|\operatorname{Aut}L_i|$ 加权的有限和，算子变成有限矩阵；其条目可用某些 theta 级数的导数表达。
+
+若 $T:L\rightarrow M$ 是欧氏格之间的单射且 $T(L)\subset p^e M$，从余体积比较可以得到形如
+\begin{equation}\tag{I.32}
+e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)
+\end{equation}
+的不等式，其中 $\mu$ 是平均斜率，$\mu_{\max}$ 是最大子格斜率。它是\(\sum e_p\log p\le\log|\Delta|\)在高维格上的推广。处理复乘数域时，需要对复嵌入取平均且采用平方范数，故整除性一端出现 $2e\log p$。
+\section{第一项：整除性}
+与 $a/p+a/p^3+\cdots$ 相似的整除增益，需要在惰性素数处对 theta 核的某个代数坐标系证明；子式的权重扣除给出 $\pos{a/p^h-w_h}$。将 $m$ 个 theta 提升复合会使赋值增益累加，类似 Stepanov 方法中提高零点重数的思路。
+
+但是，\textbf{[条件性推导]} 原稿 III.5 对这种局部整除性只是在 theta 核于高度二形式对数坐标下具有整性的假设 (B) 下展开；对长度较长的 Frobenius 轨道还涉及额外对偶性输入。III.6 证明从局部估值到格层面的若干引理，但拼接格主定理及十一类损失的总界仍依赖引用结果。
+\section{第二项：平方范数与精确的线性项}
+模糊地估计 $\log\|T\|^2\sim a\log a$ 是不够的；为了得到平方根指数，必须连 $a$ 的线性系数都准确求出。周期常数 $\Omega$ 在原稿中满足
+\begin{equation}\tag{I.33}
+\log\Omega=\gamma+\log\frac{2\pi}{\sqrt d}
+-\frac{L'}L(1,\chi_d).
+\end{equation}
+其来源可视为 Kronecker 极限公式的表达，Gamma 值的形式与 Lerch--Chowla--Selberg 有关。数域 $E$ 的根判别式记为 $\operatorname{rd}(E)$；调整后的周期 $\Omega_E$ 满足
+\begin{equation}\tag{I.34}
+\log\Omega_E
+=\log\Omega-\log\frac{\operatorname{rd}(E)}{\sqrt d}
+=\gamma+\log\frac{2\pi}{\operatorname{rd}(E)}
+-\frac{L'}L(1,\chi_d).
+\end{equation}
+原稿强调：素数和一侧与 theta 提升范数一侧出现的 $\gamma$ 与 $L'/L(1,\chi_d)$ 必须\emph{精确匹配}。其余与斜率相关的项，要借助 Siegel 质量公式、Weyl 维数公式、内积公式与格余体积计算抵消，最终留下 (I.26) 的主项 $M$。
+\section{第三项：分母与秩}
+\textbf{分母问题。} theta 提升未必天然把整值函数送到整值函数。须逐素数拼接合适的整格，借助特征扭曲降低分母损失；剩下的障碍由相关伽罗瓦上同调群测量。原文第18页在此处称：将各素数和至多 $x^{400}$ 次扭曲所涉及群的阶相乘后，其对数受到 $\sqrt b$ 量级的界控制；与 III.9 采用的 $\operatorname{VVle}$ 参数规范仍应跨章核对。Lean 开发中有一项关于这些群阶的界；本 PDF 的 III.9 只证明\emph{从该上同调界到分母界}的推导，没有在 PDF 中独立证明这个上同调界。
+
+\textbf{秩问题。}单个低秩映射只可能控制目标格中某些特别有利的方向，而非整个目标空间的平均斜率。于是使用许多映射，利用相对迹公式控制像空间彼此重叠的二阶矩，证明这些像在目标中足够“均匀展开”；再由线性代数引理得到高维数覆盖。III.8 说明所需维数界从 Lean 的三项命名输入推出，但三项迹、秩、配对定理本身仍被引用。
+
+\begin{warningbox}{(M) 的写作完成度}
+本 PDF 已证明若干基础线性代数、格的斜率及高斯大小的引理；但 theta 提升内积公式的特殊形式、局部指标、迹公式估计、上同调界、映射和权重的最终组合尚未在164页内全部独立展开。没有这些部分，不能宣称本 PDF 单独构成完整的纸笔证明。
+\end{warningbox}
+
+\chapter{临界指数、广义情形与文献定位}
+\orig{I.8--I.12，第18--25页}
+\section{为什么恰好是 $1/2$}
+把 (M) 除以 $B$，忽略 $x^{C\varepsilon}$ 因子，需控制的四个误差是
+\begin{equation}\tag{I.35}
+\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}.
+\end{equation}
+第一项 $x/m$ 主要来自链首尾格的大小；整除增益在 $m$ 次复合中累加，端点损失因归一化而除以 $m$。第三项 $m$ 主要来自每一步的成本积累。第二项与第四项来自辅助秩参数 $k$ 和表格规模 $n$。选择
+\[
+m\asymp\sqrt x,\qquad k\asymp x^{9/2},\qquad n\asymp x^{2+8\varepsilon}
+\]
+以后，$x/m$ 和 $m$ 同阶为 $\sqrt x$，$xm/k$ 很小，$k/n^2$ 也可以控制到平方根级别。若链长成本变成 $m^2$，平衡 $x/m+m^2$ 会得到 $x^{2/3}$；在这一意义上，精确的格与分母分析正是达到临界指数的关键。
+\section{与公告20个步骤的对应（按原稿 I.9 整理）}
+原稿指出，2026年10月6日至11月16日的研究公告记录了发现过程，其中包含早期尝试和启发性思路，未必都与最终 Lean 定理具有逐字对应。与最终论证直接对应的重要条目包括：Stepanov 行列式、平滑素数和 $G$、迭代 theta 提升、范数与周期常数、惰性素数整除、Bost 斜率不等式、特征间的整结构拼接、相对迹公式，以及伽罗瓦上同调界。
+
+原稿特别提出几点限制：公告中某些四元二次曲面与多重覆盖的早期方案，未在最终依赖链中被确定；最简单的 $\mathbb Z[i]$ theta 函数计算没有复现完整的局部赋值；而本文分析证明新增强调的辅助素数 $q,d$ 的选取、两个尺度、区间版 Landau 引理等，在公告的步骤表里并未单独列出。
+\section{狄利克雷 $L$ 函数情形（原稿 I.10 概述）}
+Lean 形式化目标针对所有狄利克雷 $L$ 函数；当前164页英文原稿则专门解释平凡特征对应的黎曼 $\zeta$ 函数。对于一个阶为 $o$ 的本原狄利克雷特征 $\psi$，原稿考虑
+\begin{equation}\tag{I.37}
+G_{\psi}(y)=G(y)+\frac1{3o+1}
+\sum_{j=1}^{o-1}\operatorname{Re}G_{\psi_j}(y),
+\end{equation}
+$\psi_j$ 是诱导 $\psi^j$ 的本原特征。当 $(n,M)=1$ 时，原稿给出正权系数：$\psi(n)=1$ 时为 $4o/(3o+1)$，否则为 $3o/(3o+1)$。原稿同时指出，当 $(n,M)>1$，$\psi_j(n)$ 不一定等于 $\psi(n)^j$，不能直接沿用互素情形的恒等式；它仍给出系数不小于 $3o/(3o+1)$ 的结论，此处未独立复证。对实零点还需单独考虑极点残数的符号，不能把零点全按非实零点处理。上述正权性是使用单侧梅林变换判据的前提。与仅讨论 $\zeta$ 的情形相比，需要扩大数域 $E$、扩充表格列群，并对更多特征同时控制估计 B、C。原稿\textbf{没有在本 PDF 中逐步展开一般 $L$ 函数情形}，而是说明如何从形式化构造读取更一般的参数。
+\section{文献的两类地位}
+原稿 I.11 明确区分：（a）本文纸面证明\emph{实际调用并且引用}的已发表定理，包括 Chebyshev、Landau、经典算术级数素数定理、零密度估计、Dirichlet $L$ 函数零点自由区域及 Behrend 组合构造；（b）Lean 证明内部更加深刻的定理来源，例如 Weil--Howe theta 对应、Rallis 内积公式、Gan--Gross--Prasad 周期、Siegel 质量公式、Bost 格斜率与相对迹公式，以及 Iwasawa 理论、Galois 上同调有关结论。作者说明尚未把每项形式化陈述与原始文献逐一完整核对。
+\section{原稿 I.12 的证明状态总表（译注压缩版）}
+\small
+\begin{longtable}{p{.37\textwidth}p{.51\textwidth}}
+\toprule 数学陈述&原稿内的状态\\\midrule\endfirsthead
+\toprule 数学陈述&原稿内的状态\\\midrule\endhead
+区间上的单边 $G$ 上界排除零点&[原稿内推导]，见 II.1\\
+模型形式幂级数的 $p$ 进整除&[原稿内推导]，见 II.2；数值例子精确计算\\
+(M)、B、C 推出 A、再推出 $G$ 上界&[原稿内推导]，见 II.3--II.5；(M) 作为输入\\
+估计 B、C&[原稿内推导]，基于列出的文献定理，见 III.1--III.2\\
+集合 $T_2,T$ 的构造&[原稿内推导]，见 III.3；用于 (M) 的最终拼接仍被引用\\
+theta 核大小估计的分析部分&部分证明；III.4 有四处依赖额外输入\\
+惰性素数处整除&在坐标整性假设 (B) 下证明；更长轨道需额外对偶输入\\
+从导数到格&格引理等已证明；主拼接格定理有条件；十一项损失总界引用\\
+大小界的算术输入&可从十一项命名输入推出；这十一项本身引用\\
+像空间的维数界&从三项命名输入推出；三项本身引用\\
+上同调到分母的转化&推导已证明；上同调界引用\\
+构造映射、权重并拼接得到 (M)&[引用输入]；第III部分尚未完成这项工作\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\chapter{后续章节的原文结构索引}
+本章只提供\textbf{原稿第26--164页的导航和术语整理}，方便原文逐节查阅，不替代这些页的英文证明。
+\section{第II部分：细节与证明（第26--53页）}
+\begingroup\small\setlist[enumerate]{itemsep=1pt,topsep=2pt}
+\begin{enumerate}
+\item \textbf{§1：零点迫使的现象。}给出梅林变换公式 $(\mathrm{II}.1)$，通过高阶微分构造集中在指定长区间的积分核，严格证明单边区间判据。
+\item \textbf{§2：整除性如何计数素数。}论证形式群模型、阶乘赋值及相应的 $p$ 进下界，说明局部整除性所能提供的平滑核。
+\item \textbf{§3：归约到单一素数和。}明确主估计、特征扭曲及所需参数量词；作为后续章节共同的分析入口。
+\item \textbf{§4：主不等式 (M)。}给出 (M) 中全部表格、列集合、权重、参数及量词的精确定义。
+\item \textbf{§5：从表格到单一素数和。}对表格剩余项求平均、展开二次特征、使用估计 B/C，推出估计 A。
+\item \textbf{§6：构造 (M) 所需的组件。}涉及格、积分算子与 theta 核、惰性素数局部赋值、周期常数、斜率、秩及分母问题；部分关键输入仍属引用。
+\end{enumerate}
+\section{第III部分：引用结果的证明（第54--160页）}
+\begin{enumerate}
+\item \textbf{III.1（55--60）：}选取辅助素数，并通过已有数论定理证明估计 B。
+\item \textbf{III.2（61--63）：}在极大检验尺度上使用零点自由区域等，证明估计 C。
+\item \textbf{III.3（64--65）：}构造无短线性配置的特殊列集合 $T_2,T$。
+\item \textbf{III.4（66--79）：}theta 核平方大小的抽象分析估计；并非全部算术输入已在本 PDF 证明。
+\item \textbf{III.5（80--90）：}形式群坐标下的惰性素数赋值，对实际 theta 核的适用仍有关键整性前提。
+\item \textbf{III.6（91--110）：}把局部整除转为格上的整体估计；部分损失仍引用 Lean。
+\item \textbf{III.7（111--128）：}精确大小估计如何从十一项算术前提推出，包括周期均值的处理。
+\item \textbf{III.8（129--143）：}迹公式与广义位置中的像空间，三项迹/秩/配对输入用于控制维数损失。
+\item \textbf{III.9（144--160）：}伽罗瓦上同调群及从其阶数界到分母界的转化。
+\end{enumerate}
+
+\endgroup
+\chapter{统一数学术语表}
+\small
+\begin{longtable}{p{.43\textwidth}p{.46\textwidth}}
+\toprule 英文术语&统一中文译名\\\midrule\endfirsthead
+\toprule 英文术语&统一中文译名\\\midrule\endhead
+one-sided criterion&单侧判据\\
+smoothed sum over prime powers&平滑化素数幂和\\
+Mellin transform&梅林变换\\
+Dirichlet character&狄利克雷特征\\
+zero-free region / zero-density estimate&零点自由区域／零密度估计\\
+inert prime / split prime&惰性素数／分裂素数\\
+complex multiplication&复乘\\
+formal group / height two&形式群／高度二\\
+theta series / theta kernel / theta lift&theta 级数／theta 核／theta 提升\\
+positive part&正部，$u_+=\max(u,0)$\\
+place / embedding&位置／嵌入（视数域语境）\\
+Frobenius orbit&Frobenius 轨道\\
+Hermitian lattice / covolume&埃尔米特格／余体积\\
+slope / maximal slope&斜率／最大斜率\\
+relative trace formula&相对迹公式\\
+Galois cohomology&伽罗瓦上同调\\
+quoted / conditional / proved&引用／有条件证明／文中证明\\
+\bottomrule
+\end{longtable}
+\normalsize
+\section{特别容易发生的误读}
+\begin{enumerate}
+\item 把“Lean 内证明过”误写成“这164页里已写出证明”。二者不是同一句话。
+\item 把估计 B 中按 $Y$ 选取的大模数辅助特征当成“对某个固定 $L$ 函数假定 GRH”。
+\item 忽略 $u,t,j$ 三类平均以及 $B$ 的归一化，直接把 (M) 误写成某个单素数和的逐点上界。
+\item 用简单的 $\mathbb Z[i]$ theta 级数模型，替换真正定理所需的代数 theta 核而不验证整性条件。
+\item 把 $\log\|T\|^2$ 的主项算对、却丢失线性于 $a$ 的常数；这会毁掉最终平方根级结论。
+\item 忘记同一对 $q,d$ 必须适用于整个长区间，不能对每个 $x$ 单独任意改选后仍直接应用区间引理。
+\end{enumerate}
+\end{document}
