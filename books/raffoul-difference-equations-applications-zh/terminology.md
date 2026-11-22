@@ -77,3 +77,25 @@
 | final value theorem | 终值定理 | §3.3，注意额外适用条件 |
 | periodic sequence | 周期数列 | §3.3 |
 | bilateral transform / annulus | 双边变换 / 收敛环带 | §3.3 |
+
+## 第三章§3.4—第四章§4.2新增术语（2026-11-22）
+
+| 原文 | 统一译法 | 范围 |
+|---|---|---|
+| convolution / convolution theorem | 卷积 / 卷积定理 | §3.4 |
+| impulse response | 冲激响应 | §3.4、§3.6 |
+| linear time-invariant (LTI) system | 线性时不变系统 | §3.4 |
+| BIBO stability | 有界输入—有界输出稳定性 | §3.4 |
+| causal system | 因果系统 | §3.4 |
+| inverse Z-transform | 逆Z变换 | §3.5 |
+| long division / partial fractions | 长除法 / 部分分式 | §3.5 |
+| residue / pole / region of convergence | 留数 / 极点 / 收敛域 | §3.5 |
+| transfer function | 传递函数 | §3.6 |
+| zero-input response / zero-state response | 零输入响应 / 零状态响应 | §3.6 |
+| delay unit / cascade connection | 延迟模块 / 串联连接 | §3.6 |
+| sampling interval / sampling period | 采样间隔 / 采样周期 | §3.6 |
+| steady state / transient | 稳态 / 暂态 | §3.7 |
+| system of difference equations | 差分方程组 | 第4章 |
+| companion matrix | 伴随矩阵 | §4.1 |
+| eigenvalue / eigenvector / eigenpair | 特征值 / 特征向量 / 特征对 | §4.2 |
+| fundamental matrix solution | 基本矩阵解 | §4.2 |
