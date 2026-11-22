@@ -1,6 +1,25 @@
-# 黎曼猜想：证明思路（53页）
+# 黎曼猜想：证明思路（57页）
 
 本版在原49页稿基础上，补全 Weierstrass σ 加法公式与形式群立方整性的纸面推导；此前沿原44页稿推进局部算术整性，对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
+
+
+## 57页版新增：整 Weierstrass 模型的 CurveHyp 因子
+
+- [RH_Proof_57p_full.tex](RH_Proof_57p_full.tex)：完整独立编译版
+- [RH_Proof_57p.tex](RH_Proof_57p.tex)：模块化主文件
+- [CurveHyp_weierstrass_integrality.tex](CurveHyp_weierstrass_integrality.tex)：本轮新增四页论证
+- [SigmaCube_F1_57.tex](SigmaCube_F1_57.tex)：更新前后衔接语句，历史 53 页模块保持原样
+
+在 $t=-x/y,\ w=-1/y$ 的局部坐标下，用整系数递推构造 $w=t^3U$ 和 $\epsilon=U^{-1}\in1+t\mathcal O[[t]]$。再从 $x([-1]P)=x(P)$ 及形式加法律的根因子，连续两次应用形式幂级数的因子定理，严格构造
+\[
+S^2\epsilon(T)-T^2\epsilon(S)=c(T,S)F(T,S)F(T,\iota(S)),
+\quad c\in\mathcal O[[T,S]],\ c(0,0)=-1.
+\]
+此步是实际曲线二变量因子整性的独立纸面证明。$\wp$ 坐标匹配仍使用源码中的 \`WpInU\`；$\sigma$ 加法公式对应 \`AddSgStar\`。局部定理闭合不自动给出全局主不等式 (M)。
+
+对应 Lean：\`CompInv.lean\`、\`CurveSer.lean\`、\`StatementI.lean\` 中的 \`CubeTwoR\`、\`FormalGroupConstCoeffZero.lean\` 中的 \`cube_two_relation\`，以及 \`BridgeJ.lean\` 中的 \`bridgeCurve_of\`。
+
+## 上一版本（53页）
 
 ## 最新文件
 
