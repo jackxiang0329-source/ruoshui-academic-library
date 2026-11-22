@@ -125,3 +125,11 @@
 ## 第二轮严格质检（2026-11-22）
 
 已对97个正式输入文件进行全书标签、交叉引用、TeX环境静态审查，并修正第六章习题6.1及第七章参数变分/固定点定理中的多项严重数学问题。具体反例、数学核算与未完成的六维验收见[严格质检报告](qa/2026-11-22-strict-qa-round2.md)，过程数据见[静态检查记录](qa/2026-11-22-cross-reference-checkpoint.json)。新增仓库根目录脚本scripts/test_raffoul_math_qa.py（16项精确测试，在本轮工作容器全部通过）与scripts/check_raffoul_tex_integrity.py（全书TeX静态图检查器）。仍需逐题数学总审、XeLaTeX真实编译、图形与成品PDF视觉检查；现有GitHub Actions由于无runner和执行步骤，不能算通过。
+
+
+
+## 第三轮第一至第四章逐题QA增量（2026-11-22）
+
+本轮新增8份源码并直接接入main.tex，覆盖**99个原编号习题**（第一章1.1—1.35、第二章2.4—2.20及2.49—2.67选题、第三章3.5—3.23、第四章4.1—4.11）。部分题目原书存在条件不足或函数分支待验，不计全数终审通过。细节见[独立逐题报告](qa/2026-11-22-strict-qa-round3-exercise-audit.md)。
+
+已重新冻结全书**105份输入文件**，静态核查313标签/370引用无异常，详细数据：[105文件全书引用审查](qa/2026-11-22-cross-reference-round3.json)。新增脚本scripts/test_raffoul_ch1_ch2.py（32测试方法，等价逻辑在工作容器32/32通过）、scripts/test_raffoul_ch3_ch4.py（25方法上传，整套执行状态尚未核实），并新增.github/workflows/raffoul-strict-qa.yml作为后续远端回归入口。**无有效GitHub Runner日志、无完整XeLaTeX通过、无PDF视觉全书验收**，Q1—Q6出版级终审仍未完成。
