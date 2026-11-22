@@ -12,12 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "books/raffoul-difference-equations-applications-zh/figures/raffoul-figure-2-4.dat"
-GRIDS = ((1.0, 3.0, 200, 1),
-         (3.0, 3.45, 90, 2),
-         (3.45, 3.57, 60, 8),
-         (3.57, 3.999, 429, 40))
+GRIDS = ((1.0, 3.0, 70, 1),
+         (3.0, 3.45, 60, 2),
+         (3.45, 3.57, 45, 6),
+         (3.57, 3.999, 170, 10))
 BURN_IN = 1300
-EXPECTED_ROWS = 18021
+EXPECTED_ROWS = 2161
 
 
 def build():
@@ -60,7 +60,7 @@ def main():
         existing = TARGET.read_text(encoding="utf-8")
         if existing != expected:
             raise SystemExit("FAIL: Figure 2.4 data differ from deterministic generation")
-        print("PASS: 18021 Figure 2.4 points, exact parameters/iteration reproducible")
+        print("PASS: 2161 Figure 2.4 points, exact parameters/iteration reproducible")
 
 
 if __name__ == "__main__":
