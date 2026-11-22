@@ -1,0 +1,184 @@
+% Raffoul (2025), 原PDF物理第267—273页，§4.4变系数方程组（定义4.4.1—4.4.2；定理4.4.1—4.4.4；例4.8）。
+\section{变系数方程组}
+
+考虑齐次变系数差分系统
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n),
+\tag{4.4.1}\label{eq:raffoul-4-4-1}
+\end{equation}
+其中
+\[
+\mathbf x(n)=\begin{pmatrix}x_1(n)\\\vdots\\x_k(n)\end{pmatrix},
+\qquad
+A(n)=
+\begin{pmatrix}
+a_{11}(n)&\cdots&a_{1k}(n)\\
+\vdots&\ddots&\vdots\\
+a_{k1}(n)&\cdots&a_{kk}(n)
+\end{pmatrix},
+\quad n\in\mathbb N_{n_0}.
+\]
+
+\begin{definition}{基本解组（原著定义 4.4.1）}{raffoul-timevarying-fundamental-set}
+如果系统~\eqref{eq:raffoul-4-4-1} 的 $k$ 个解都定义于同一集合
+$\mathbb N_{n_0}$，并且作为该集合上的向量值函数线性无关，则称它们在
+$\mathbb N_{n_0}$ 上构成该系统的\textbf{基本解组}。
+\end{definition}
+
+\begin{theorem}{变系数齐次系统通解（原著推论 4.1）}{raffoul-timevarying-corollary}
+假设 $\boldsymbol\phi_1(n),\ldots,\boldsymbol\phi_k(n)$ 构成
+式~\eqref{eq:raffoul-4-4-1} 的基本解组。则该系统的通解可以表示为
+\[
+\boxed{\mathbf x(n)=
+c_1\boldsymbol\phi_1(n)+\cdots+
+c_k\boldsymbol\phi_k(n)},
+\]
+其中 $c_i$ 为常数。
+\end{theorem}
+
+\begin{definition}{基本矩阵解与主基本矩阵（原著定义 4.4.2）}{raffoul-timevarying-fundamental-matrix}
+若矩阵解
+\[
+\Phi(n)=
+[\boldsymbol\phi_1(n),\ldots,\boldsymbol\phi_k(n)]
+\]
+的各列构成系统~\eqref{eq:raffoul-4-4-1} 的基本解组，
+则称 $\Phi$ 为该系统的\textbf{基本矩阵解}。
+如果还满足 $\Phi(n_0)=I$，则称为\textbf{主基本矩阵解}。
+\end{definition}
+
+\begin{theorem}{基本矩阵判别（原著定理 4.4.1）}{raffoul-timevarying-fundamental-criterion}
+原书断言：矩阵 $\Phi$ 是
+$\mathbf x(n+1)=A(n)\mathbf x(n)$ 在 $n_0$ 处的基本矩阵，当且仅当
+\begin{enumerate}
+\item[(a)] $\Phi(n+1)=A(n)\Phi(n)$；
+\item[(b)] $\det\Phi(n_0)\ne0$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+令 $\Phi(n)$ 的列为
+$\boldsymbol\phi_1(n),\ldots,\boldsymbol\phi_k(n)$，则
+\[
+\Phi(n+1)
+=[\boldsymbol\phi_1(n+1),\ldots,\boldsymbol\phi_k(n+1)]
+\]
+而
+\[
+A(n)\Phi(n)
+=[A(n)\boldsymbol\phi_1(n),\ldots,A(n)\boldsymbol\phi_k(n)].
+\]
+所以 (a) 等价于各列均为该齐次系统的解。
+另一方面，$\det\Phi(n_0)\ne0$ 等价于这些列的初值向量线性无关。
+由于前向初值问题的解具有唯一性，初值向量的线性无关性意味着它们作为
+$\mathbb N_{n_0}$ 上的解函数线性无关。证毕。
+\end{proof}
+
+\emph{译校注：} 上一定理按照“解函数在整个半轴上线性无关”的定义，
+可以只要求 $\Phi(n_0)$ 非退化。不过，若某个 $A(n)$ 奇异，
+后续时刻 $\Phi(n)$ 可能变为奇异矩阵。因此下面凡出现
+$\Phi(n)^{-1}$ 的公式，均须额外保证所涉及时刻的 $\Phi(n)$ 可逆。
+不能从 $\det\Phi(n_0)\ne0$ 单独推出 $\det\Phi(n)\ne0$ 对所有 $n$ 成立。
+
+\begin{example}{原著例 4.8}{raffoul-example-4-8}
+考虑
+\[
+\mathbf x(n+1)=A\mathbf x(n),\qquad
+A=\begin{pmatrix}10&-24\\4&-10\end{pmatrix}.
+\]
+令
+\[
+\Phi(n)=2^n
+\begin{pmatrix}
+3-2(-1)^n&-6+6(-1)^n\\
+1-(-1)^n&-2+3(-1)^n
+\end{pmatrix}.
+\]
+原书指出，只须计算 $\Phi(n+1)$ 与 $A\Phi(n)$，即可验证
+$\Phi(n+1)=A\Phi(n)$。同时
+$\Phi(0)=I$，从而由定理 4.4.1 可知它是基本矩阵解；
+因为 $A$ 为常矩阵且 $\Phi(0)=I$，实际上
+\[
+\boxed{\Phi(n)=A^n}.
+\]
+\end{example}
+
+为简化下面定理的书写，将略去函数 $\Phi(n)$ 的部分自变量标记。
+
+\begin{theorem}{基本矩阵相差常可逆矩阵（原著定理 4.4.2）}{raffoul-fundamental-constant-matrix}
+设 $\Phi$ 是系统~\eqref{eq:raffoul-4-4-1} 的基本矩阵解，
+$C$ 为任意 $k\times k$ 常可逆矩阵。则 $\Phi C$ 也是基本矩阵解。
+反过来，若 $\Psi$ 是另一个基本矩阵解，则存在常可逆矩阵 $C$，
+使
+\[
+\boxed{\Psi(n)=\Phi(n)C},\qquad n\in\mathbb N_{n_0}.
+\]
+\end{theorem}
+\begin{proof}
+由
+\[
+(\Phi C)(n+1)=\Phi(n+1)C
+=A(n)\Phi(n)C=A(n)(\Phi C)(n)
+\]
+可知 $\Phi C$ 的各列仍是该系统的解；且
+$\det(\Phi(n_0)C)=\det\Phi(n_0)\det C\ne0$，
+故 $\Phi C$ 为基本矩阵解。
+反向只需在初始点定义
+\[
+C=\Phi(n_0)^{-1}\Psi(n_0).
+\]
+矩阵 $\Phi C$ 与 $\Psi$ 满足相同系统和相同初始矩阵，
+逐列运用初值唯一性便得 $\Psi(n)=\Phi(n)C$。两初始矩阵非奇异，
+故 $C$ 亦非奇异。
+\end{proof}
+\emph{译校注：} 原书原证明还运用
+$\Delta(\Phi^{-1}\Psi)=0$，这要求所有中间时刻的
+$\Phi(n)^{-1}$ 均存在。上面的初值唯一性证明不必作这一额外假设，
+在可能存在奇异的 $A(n)$ 时仍有效。
+
+\begin{theorem}{基本矩阵产生解（原著定理 4.4.3）}{raffoul-fundamental-times-vector}
+若 $\Phi$ 是式~\eqref{eq:raffoul-4-4-1} 的基本矩阵解，
+则对任意常列向量 $\mathbf c\in\mathbb R^k$，
+\[
+\boxed{\mathbf x(n)=\Phi(n)\mathbf c}
+\]
+也是该齐次系统的解。
+\end{theorem}
+\begin{proof}
+直接计算
+\[
+(\Phi\mathbf c)(n+1)
+=\Phi(n+1)\mathbf c=A(n)\Phi(n)\mathbf c.
+\]
+\end{proof}
+
+\begin{theorem}{初值问题的基本矩阵公式（原著定理 4.4.4）}{raffoul-fundamental-ivp}
+设 $\Phi$ 为式~\eqref{eq:raffoul-4-4-1} 的基本矩阵解。
+则初值问题
+$\mathbf x(n_0)=\mathbf x_0$ 的唯一解是
+\[
+\boxed{\mathbf x(n)=
+\Phi(n)\Phi(n_0)^{-1}\mathbf x_0}.
+\]
+\end{theorem}
+\begin{proof}
+首先 $\Phi(n_0)$ 按定义可逆。
+由上一条定理，式中右侧满足齐次系统，且在 $n=n_0$ 时为
+\[
+\Phi(n_0)\Phi(n_0)^{-1}\mathbf x_0=\mathbf x_0.
+\]
+利用初值问题唯一性得证。
+\end{proof}
+
+值得注意的是，矩阵 $\Phi(n)\Phi(n_0)^{-1}$ 正是初始时刻取单位矩阵的主基本矩阵。对于常矩阵 $A(n)=A$，由
+$\Phi(n)=A^{n-n_0}\Phi(n_0)$，
+有
+\[
+\Phi(n)\Phi(n_0)^{-1}=A^{n-n_0}.
+\]
+若 $A$ 可逆，则对其他索引 $s$ 也可写
+$\Phi(n)\Phi(s)^{-1}=A^{n-s}$；若 $A$ 奇异，
+负整数幂及任意位置的逆矩阵不一定存在。
+
+\noindent\textbf{原著注 4.2}\quad
+当 $A(n)=A$ 为常数矩阵时，上面的通解公式与
+$\mathbf x(n)=A^{n-n_0}\mathbf x_0$ 相符。
