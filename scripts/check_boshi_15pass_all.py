@@ -188,7 +188,6 @@ def check_batch03():
 
     ROOT = Path(__file__).resolve().parents[1]
     BASE = ROOT / "exams" / "graduate-entrance-problems"
-    LEDGER = ROOT / "docs" / "BOSHI_BATCH03_127_189_PAGE_AUDIT.md"
     PAT = re.compile(r"\\begin\{examproblem\}\{([^}]+)\}")
 
     # Each entry lists the first-level exam-problem labels already on GitHub.

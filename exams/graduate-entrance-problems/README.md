@@ -6,8 +6,8 @@
 
 - [ElegantBook 主稿](main.tex)｜[阅读版 PDF](solutions.pdf)（PDF 是否与最新源码同步，以 Actions 构建结果为准）
 - [当前进度与各类题源数量](PROGRESS.md)｜[勘误](ERRATA.md)｜[题源缺口](SOURCE_GAPS.md)
-- [博士家园 938 页、15 批页码与去重总账](../../docs/BOSHI_15_PASS_SOURCE_LEDGER.md)
-- [当前唯一的结构质检入口](../../scripts/check_graduate_entrance_project.py)｜[GitHub Actions](../../.github/workflows/graduate-entrance-problems.yml)
+- [博士家园 938 页、15 批页码与去重总账](../../docs/BOSHI_15_PASS_SOURCE_LEDGER.md)｜[14份逐页审计合订本](../../docs/BOSHI_PAGE_AUDITS.md)
+- [全库结构质检](../../scripts/check_graduate_entrance_project.py)｜[博士家园14项专项回归质检](../../scripts/check_boshi_15pass_all.py)｜[GitHub Actions](../../.github/workflows/graduate-entrance-problems.yml)
 
 ## 来源一级题号（截至 2026-11-22）
 
