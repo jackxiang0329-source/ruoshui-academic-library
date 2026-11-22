@@ -226,3 +226,11 @@
 | Q6CI交付 | 用户所要求的8份内容全部通过GitHub连接器直接提交到原main，不把本地PDF/TeX作为交付物；八份台账和目录同步 | 上轮Actions报告failure且runner空、steps=0；需核对最新main对应workflow作业的实际状态，不能从静态通过推导CI通过 |
 
 **全书状态总结：** 原PDF物理9—544页（献辞、前言、第1—7章、附录A、全书文献、索引）具备连续初译源码，第1—8份均实际推送。此状态并非全书逐页数学/图形/PDF/CI终验通过。
+
+### 八份翻译完整初稿（8/8）GitHub远端静态检查与CI核实，2026-11-22
+
+- 在当前main正式入口`main.tex`解析到 **97条**`\\input{}`文件引用，对照GitHub递归完整文件树（`truncated=false`）核对，**缺失0条**。
+- 第6—8份本轮实际新增 **11份**TeX文件，全部接入主稿，总长度 **67,976字符**。对文件内容逐项扫描`\\begin{}`/`\\end{}`环境配对、检查**44个**本批`\\label{}`：**环境错误0，批次内部重复标签0**。这仍是静态检查，不能代替XeLaTeX真实编译。
+- `chapters/book-bibliography.tex`的书目编号已静检为从**[1]至[45]**连续无缺号；`chapters/book-index.tex`核得**243条**中英索引词条（保留原版印刷页码，不是中文稿新页码）。
+- GitHub Actions最新`Check translation source indentation`运行：`https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44975191184`，`Check book catalog`运行：`https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44975191134`；两者均报告**failure**，且查询其jobs均显示`runner_name`为空、`steps=0`。检查脚本未留下执行步骤，不能将此视为源码或目录检验通过，亦不能直接断定具体失败根因。
+- **Q1—Q6均仍有未完成项**，特别是全书原文逐句精校、全部习题严谨解答与定理命题核验、历史插图TikZ复绘、中文索引新页码、XeLaTeX编译与PDF逐页视觉验收。八份全部初译入库与以上事项严格区分。
