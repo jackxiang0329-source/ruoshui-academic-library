@@ -1,4 +1,23 @@
-# 黎曼猜想：证明思路（68页）
+# 黎曼猜想：证明思路（74页）
+
+## 本版新增：三项大小窗口与真实损失接口
+
+- [完整74页 LaTeX 文件](RH_Proof_74p_full.tex)
+- [模块化74页主文件](RH_Proof_74p.tex)
+- [高区间、阶数、窄带和算术家族的六页详细论证](ThreeBuckets_LossBound.tex)
+
+本版对照 \`OneLeThresholdMulPowers.lean\` 中的 \`size_prime_high_bound\`、\`size_orders_bucket_bound\`、\`size_band_bound\`，提取全部实际使用的窗口证书，分别证明
+\[
+\mathscr D_4\le(2C\log4+3s)U,\quad
+\mathscr D_7\le\tfrac{64}{100}sU,\quad
+\mathscr D_8\le\tfrac{40}{100K}sU.
+\]
+并依据 \`SecondKindLoss\` 的实际声明列出素数支持、奇数次幂、服务类损失及未服务类增益为零的约束。定理 27 必须以 \`first_kind_bound\` 所确定的通用阶数常数为输入，不能将 \`P.Cord\` 任意化。需要注意：这是带明确参数前提的算术预算证明；对实际家族的 \`PrimeClassLossHypotheses\` 实例化、周期/余体积以及主不等式 (M) 仍是后续问题。
+
+本版 PDF 经 XeLaTeX 两遍编译，新增六页排版已核对。其他历史版本保留，PDF 二进制可从会话下载。
+
+## 上一版：68页
+
 
 本版在原49页稿基础上，补全 Weierstrass σ 加法公式与形式群立方整性的纸面推导；此前沿原44页稿推进局部算术整性，对照原始 Lean 源码，将 Frobenius 积分条件 `IP` 的坐标提升完整改写为全次数系数证明，并建立一阶双扩张条件 `F1` 的整坐标运输定理。原来的各版 LaTeX 和178页译注均保留。
 
