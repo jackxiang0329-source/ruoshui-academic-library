@@ -90,7 +90,7 @@ class RaffoulCh5StrictMath(unittest.TestCase):
     def test_508_flip_alpha_16_over_3(self):
         p=Q(3,4)
         f=lambda x:Q(16,3)*x*x*(1-x)
-        h=Q(1,1000)
+        h=Q(1,100000)
         self.assertLess(abs(float((f(f(p+h))-p-h)/h**3+Q(704,9))),0.02)
 
     def test_509_fold_and_two_positive_fixed_points(self):
