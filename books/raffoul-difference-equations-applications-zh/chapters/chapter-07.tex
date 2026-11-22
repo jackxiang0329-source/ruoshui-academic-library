@@ -85,20 +85,32 @@ $x(t+1)=v(t)x(t)+[f(t,x(t))-v(t)x(t)]$，
 反向用相邻两项相减即可恢复~\eqref{eq:raffoul-7-2-5}。
 \end{proof}
 
-令 $C$ 为所有实值有界数列的集合，取其闭子集
+令 $C$ 为所有实值有界数列的集合。
+原书一开始选取了\emph{同时要求趋零}的闭集 $S$；
+但其定理7.2.1的第一阶段仅假设辅助乘积有界，
+没有假设该乘积趋零，
+所以无法在此阶段证明映射保持“趋零”性质。
+严格区分两种函数空间：
 \[
-S=\{\phi:[0,\infty)\to\mathbb R:
-\phi\in C,\ \|\phi\|_\infty\le L,\ \phi(t)\to0\},
-\qquad
-\|\phi\|_\infty=\sup_{t\in\mathbb Z^+}|\phi(t)|.
+\boxed{
+S_b=\{\phi:[t_0,\infty)\cap\mathbb Z\to\mathbb R:
+\|\phi\|_\infty\le L\}},\qquad
+\|\phi\|_\infty=\sup_{t\ge t_0}|\phi(t)|,
 \]
-在一致范数下，$S$ 完备。
+以及
+\[
+S_0=\{\phi\in S_b:\lim_{t\to\infty}\phi(t)=0\}.
+\]
+两者均在上确界范数下完备。
+先在 $S_b$ 证明存在唯一有界解；
+\emph{只有}进一步验证尾乘积衰减和卷积趋零后，
+才能改在 $S_0$ 上使用压缩映射。
 假设
 \begin{equation}
 f(t,0)=0,
 \tag{7.2.7}\label{eq:raffoul-7-2-7}
 \end{equation}
-并且 $f$ 在 $S$ 上局部 Lipschitz，即存在
+并且 $f$ 在 $S_b$ 上局部 Lipschitz，即存在
 $\lambda(t)>0$，满足
 \begin{equation}
 |f(t,\phi_1)-f(t,\phi_2)|
@@ -108,7 +120,7 @@ $\lambda(t)>0$，满足
 其中原著用 $\phi_i$ 同时表示数列及其在时刻 $t$ 的值；
 严格的逐点写法应为
 $|f(t,\phi_1(t))-f(t,\phi_2(t))|$。
-对 $\phi\in S$ 和常数 $L>0$，假设
+对 $\phi\in S_b$ 和常数 $L>0$，假设
 \begin{equation}
 \left|x_0\prod_{s=t_0}^{t-1}v(s)\right|
 +L\sum_{r=t_0}^{t-1}(|v(r)|+\lambda(r))
@@ -145,7 +157,7 @@ $|f(t,\phi_1(t))-f(t,\phi_2(t))|$。
 则零解渐近稳定。
 \end{theorem}
 \begin{proof}
-定义映射 $\mathcal P:S\to S$，
+在有界数列空间上定义映射 $\mathcal P:S_b\to S_b$，
 \begin{equation}
 (\mathcal P\phi)(t)=
 x_0\prod_{s=t_0}^{t-1}v(s)+
@@ -153,9 +165,17 @@ x_0\prod_{s=t_0}^{t-1}v(s)+
 \prod_{s=r+1}^{t-1}v(s).
 \tag{7.2.12}\label{eq:raffoul-7-2-12}
 \end{equation}
-式~\eqref{eq:raffoul-7-2-9} 给出
-$\|\mathcal P\phi\|_\infty\le |x_0|k+\alpha\|\phi\|_\infty\le L$。
-对 $\phi_1,\phi_2\in S$，
+由式~\eqref{eq:raffoul-7-2-9} \emph{直接逐时刻}
+得到 $|\mathcal P\phi(t)|\le L$，
+故 $\|\mathcal P\phi\|_\infty\le L$。
+\emph{注意：} 不可仅由两个分开的上界
+$\sup_t|\prod v|\le k$ 与
+$\sup_t\sum(\cdots)\le\alpha$
+反推 $|x_0|k+\alpha L\le L$；
+这两个上确界可能在不同的 $t$ 取得。
+固定点属于 $S_b$ 的证明应使用式(7.2.9)
+本身，而不是这个未经保证的合并不等式。
+对 $\phi_1,\phi_2\in S_b$，
 \[
 \|\mathcal P\phi_1-\mathcal P\phi_2\|_\infty
 \le\alpha\|\phi_1-\phi_2\|_\infty.
