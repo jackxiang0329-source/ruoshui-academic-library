@@ -54,9 +54,24 @@ C_{\rm odd}=\frac{1/10+11k/10}{4/5}=\boxed{21/80},
 ## 4. 正式源、测试登记及证据边界
 
 - 更新正式章节：books/raffoul-difference-equations-applications-zh/chapters/chapter-07-part-722.tex。
-- 新增scripts/test_raffoul_round21_periodic_auxiliary_sharp.py，包含30个标准库unittest方法定义，覆盖粗界全参数反证、核商阈值、精确残差与周期算子映射检验。
-- 该脚本已接入.github/workflows/raffoul-strict-qa.yml的push/PR触发及数学unittest命令；scripts/audit_raffoul_test_inventory.py最低盘点阈值同步为**35份Raffoul数学脚本、817个Python测试方法定义**（上一轮34/787+新增1/30）。
-- 817是**源码定义/登记数**，不等于817/817在实际GitHub Runner通过；目前无完整成功日志。历史270道不同原编号题Q2材料未因重复审查旧例而加数；本轮新原英文Q1源页0、Q3原图0、整书XeLaTeX与PDF全页Q5未完成、完整Runner Q6未验收。
-- Kelley–Peterson第二版此轮发现作者本人第二版勘误、重要更正、附加习题、样章和出版社身份的Q0权威入口，详见该书qa/2026-11-22-official-second-ed-sources-round21.md。此处**未读取原数学勘误和样章PDF正文**，第二本Q1=0原页、Q2=0原题、Q3=0原图不虚增；工程/书目检查不计入817个Raffoul数学定义。
+- 新增scripts/test_raffoul_round21_periodic_auxiliary_sharp.py，包含42个标准库unittest方法定义，覆盖粗界全参数反证、核商阈值、精确残差与周期算子映射检验。
+- 该脚本已接入.github/workflows/raffoul-strict-qa.yml的push/PR触发及数学unittest命令；scripts/audit_raffoul_test_inventory.py最低盘点阈值同步为**35份Raffoul数学脚本、829个Python测试方法定义**（上一轮34/787+新增1/42）。
+- 829是**源码定义/登记数**，不等于829/829在实际GitHub Runner通过；目前无完整成功日志。历史270道不同原编号题Q2材料未因重复审查旧例而加数；本轮新原英文Q1源页0、Q3原图0、整书XeLaTeX与PDF全页Q5未完成、完整Runner Q6未验收。
+- Kelley–Peterson第二版此轮发现作者本人第二版勘误、重要更正、附加习题、样章和出版社身份的Q0权威入口，详见该书qa/2026-11-22-official-second-ed-sources-round21.md。此处**未读取原数学勘误和样章PDF正文**，第二本Q1=0原页、Q2=0原题、Q3=0原图不虚增；工程/书目检查不计入829个Raffoul数学定义。
 
 第22轮的重点：实际打开Kelley作者勘误/样章的文件本体；获取Raffoul例6.19和第7章相应英文原页来决定归属；继续其他定理与图的真实来源及全书CI、XeLaTeX、PDF验收。
+
+
+### 第21轮追加：精确残差判据对该原例的最优认证区间
+
+不仅固定选择$u=1/10,w=2$得到$k<1/5$，进一步证明：对任意$0\le k<1/3$，取$u=(1-3k)/8>0$、$w=2$，有$P=2u<1$及
+\[
+C_{\mathrm{even}}=\frac{2u+3k}{1-2u},
+\qquad C_{\mathrm{odd}}=
+\frac{u+(1+u)k}{1-2u}.
+\]
+两核分母减去分子分别等于$(1-3k)/2>0$与$(5+3k^2)/8>0$，所以都严格小于1。反向，若$k\ge1/3$，对任意非零$u,w$（$uw=1$时算子先失效），由$|2-w|+|w|\ge2$知$k|w|+|2-w|+k\ge1$，故偶相位精确残差核商
+\[
+\frac{|uw|+k|w|+|2-w|+k}{|1-uw|}\ge1.
+\]
+因此**此类全局Lipschitz＋逐项绝对值辅助周期判据存在合法$v$可认证的充要范围恰为$0\le k<1/3$**，而真实动力学的唯一性临界为$k\le\sqrt2-1$。这属于**判据最优认证阈值**，不等同于方程真实临界。源TeX已补证明，原脚本增补12个精确Fraction方法定义，本轮脚本总数不变、该脚本方法数由30增至**42**，Raffoul全部方法定义由817增至**829**。仍未取得真实829/829 Runner通过日志。
