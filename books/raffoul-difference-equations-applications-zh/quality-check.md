@@ -150,3 +150,10 @@
 **本批关键数学区别：** §5.2原印UES衰减常数可依赖初值，不可不加条件等同于标准一致指数稳定；§5.4常系数谱判据与§5.3变系数系统不能无条件互推；§5.5扰动绝对可和是充分条件，单个不满足情形并不能证明必要性。详细见errata.md。
 
 **最新继续点：** 原PDF物理第345页§5.7《Linearization》的正文首段及式(5.7.1)；不重复§5.6.1习题5.26—5.29。
+
+### 本轮GitHub远端静态闭包与Actions状态复核（2026-11-22）
+
+- 在GitHub最新main上解析 `main.tex` 正式 `\\input{}` 引用 **64条**，对照递归远端Git树：**缺失0条**；新增10个第5章文件全部成功接入。
+- 对本批10个新TeX文件扫描 `\\begin{}`/`\\end{}` 环境配对及本批重复 `\\label{}`：覆盖 **36,969字符、16个标签**，结果 **没有发现环境配对异常或本批标签重名**。它是结构静检，不等同XeLaTeX真实构建。
+- 最新 `Check book catalog` 作业 `https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44970409973`、`Check translation source indentation` 作业 `https://github.com/jackxiang0329-source/ruoshui_math_tran/actions/runs/44970409972` 均报告 `failure`，但读取到两者的 `runner_name` 均为空、`steps` 均为 **0**，完成时间约1—2秒。不能据此认定检查脚本已真实执行；`Q6`不通过。
+- 未取得可验证的此次GitHub提交的XeLaTeX编译成功产物，也未对新稿PDF逐页视觉校对，`Q5`仍未验收。
