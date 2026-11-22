@@ -19,3 +19,9 @@
 
 **严格分清：** 作者主页搜索索引能证明这几个权威资源链接被列出，但实际勘误文件、数学内容和第二版样章PDF还未成功打开；不得冒充已查阅或已校正相关页公式。此轮新增scripts/test_kelley_second_ed_official_sources.py（12个仅用于书目与来源登记的Python unittest方法定义）并加入独立GitHub Actions；既有15项依旧只算模板工程。故本书现累计27个**工程/书目方法定义**，而Q1可靠正文原页0、Q2原数学题0、Q3原图0不变；没有真实27/27 Runner通过凭证或整书XeLaTeX/PDF验收。
 
+## 第22轮Q0严格来源过滤（不计数学译文）
+
+官方第二版产品页显示May 5, 2000，已更正上次来源报告误写的2000-06-16；作者书目2001仍需以版权页为准。同作者另书The Theory of Differential Equations的2016年勘误已明确禁止混入本书Difference Equations: An Introduction with Applications。详见qa/2026-11-22-official-second-ed-sources-round21.md新增附录。
+
+书目与工程测试：原模板15方法定义＋官方来源/错书排除脚本20方法定义＝35项**非数学正文**方法定义，不等于35道数学题。没有取得作者更正文件本体或样章PDF正文，可信原版Q1=0、原题Q2=0、原图Q3=0，整书PDF、CI仍未验收。
+
