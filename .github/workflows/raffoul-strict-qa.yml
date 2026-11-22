@@ -1,0 +1,40 @@
+name: Raffoul strict mathematics and TeX-source QA
+on:
+  push:
+    paths:
+      - 'books/raffoul-difference-equations-applications-zh/**'
+      - 'scripts/test_raffoul_math_qa.py'
+      - 'scripts/test_raffoul_ch1_ch2.py'
+      - 'scripts/test_raffoul_ch3_ch4.py'
+      - 'scripts/check_raffoul_tex_integrity.py'
+      - '.github/workflows/raffoul-strict-qa.yml'
+  pull_request:
+    paths:
+      - 'books/raffoul-difference-equations-applications-zh/**'
+      - 'scripts/test_raffoul_math_qa.py'
+      - 'scripts/test_raffoul_ch1_ch2.py'
+      - 'scripts/test_raffoul_ch3_ch4.py'
+      - 'scripts/check_raffoul_tex_integrity.py'
+      - '.github/workflows/raffoul-strict-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-and-exact-math:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source-grounded exact mathematics tests
+        run: |
+          python3 -m unittest -v \
+            scripts/test_raffoul_math_qa.py \
+            scripts/test_raffoul_ch1_ch2.py \
+            scripts/test_raffoul_ch3_ch4.py
+      - name: Verify LaTeX input graph, labels and backmatter
+        run: python3 scripts/check_raffoul_tex_integrity.py
