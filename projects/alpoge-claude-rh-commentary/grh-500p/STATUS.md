@@ -236,3 +236,18 @@ GitHub Actions 的实际 XeLaTeX 成功与否需以返回日志与 Artifact 为�
 **证据分级**：S0=仅 PDF；S1=固定源码 SHA 和声明已核；S2=逐语义与逐实参纸面对应；S3=独立完整 Lean build、axiom audit、kernel replay。详见 [LEAN-SOURCE-AUDIT-01.md](LEAN-SOURCE-AUDIT-01.md)。本轮没有运行 S3，不能依外部机器验证报道把本工作稿也标为机器验证。
 
 独立工程现在为第19—58章，共40章。尚未完成独立无条件 500 页 GRH 证明，也没有证实 GitHub Actions 成功编译 PDF。
+
+
+## 第十四批（2026-11-23）：第59—61章，Lean 检测与有限 Turán 子证明
+
+| 章 | 严格推进内容 | 证据边界 |
+| --- | --- | --- |
+| 59 | 真正的 Lean `qd/pYd/pJd/pNd` 逐定义核对；`mco` 有限因子对与第52章 `a(n)` 数学等价；`Detect0/Detect1` 的模 1 主支/非主支、`N/2N`、统一数值门槛 | 定义与有限代数已独立证明；所有零点检测 proof term 的隐式实例未逐行核验 |
+| 60 | 从区间对数平均、乘积的反三角下界、有限对称式与 Laurent 常数项证明 `|Σz_i^k|≥[n/(1600(m+n))]^n` | 数学有限 Turán 子命题已独立纸面完成；与 Lean 策略脚本并非逐命令一一对应 |
+| 61 | 四个负对数导数的非负实部 `DHPos`、双字符支配 `DHDom`，均从绝对收敛级数独立推导 | `DHLocal`、`DHIneqF`、`DHPrime`、整体推斥尚未独立证明 |
+
+**第58章已同步勘误**：不能再把 `DHTuran2` 有限幂和、`DHPos`、`DHDom` 都称为尚未展开的数学黑盒，但这三个子定理也不能代替其它剩余深层输入。
+
+**Lean 追踪等级**：固定源文件 SHA 与数学命题已局部对照；没有完成全部隐式实例、完整导入闭包与 Lean kernel replay。严格证据见 [LEAN-SOURCE-AUDIT-02.md](LEAN-SOURCE-AUDIT-02.md)。
+
+**GitHub Actions 问题**：第13批作业约四秒失败、无步骤记录，日志接口返回 BlobNotFound；尚不能确认失败由 YAML、权限、额度还是 runner 引起，不盲目称已解决。第14批仍然全部 GitHub 直写，不制作本地交付文件。独立入口第19—61章共43章，尚未与前18章合订。
