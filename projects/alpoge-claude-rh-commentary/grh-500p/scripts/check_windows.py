@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Deterministic sanity tests. These DO NOT certify the mathematical proof."""
+from __future__ import annotations
+
+from itertools import combinations_with_replacement
+from math import log, inf
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def greedy_window(U: float, B: float, labels: tuple[float, ...]):
+    """Proof algorithm for square-window avoidance (all variables in log scale)."""
+    assert U > 0 and B >= 1
+    current = U
+    left = list(labels)
+    removals = 0
+    while True:
+        obstructions = [a for a in left if current / (2 * B) < a <= current]
+        if not obstructions:
+            return current / 2, removals
+        left.remove(obstructions[0])
+        current /= 2 * B
+        removals += 1
+        assert removals <= len(labels)
+
+
+def intersects(y: float, a: float, B: float) -> bool:
+    """Closed [y,2y] intersects half-open [a,Ba)."""
+    left = max(y, a)
+    return left <= 2 * y and left < B * a
+
+
+def valuation(n: int, ell: int) -> float:
+    if n == 0:
+        return inf
+    count = 0
+    n = abs(n)
+    while n % ell == 0:
+        count += 1
+        n //= ell
+    return count
+
+
+def test_bad_twists():
+    for ell in (2, 3, 5, 7):
+        for Z in range(1, 51):
+            b = 0
+            while ell ** (b + 1) <= Z:
+                b += 1
+            for s in range(-20, 81):
+                bad = [j for j in range(1, Z + 1) if valuation(s - j, ell) > b]
+                assert len(bad) <= 1, (ell, Z, s, bad)
+
+
+def test_common_window():
+    labels = (0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 4.0, 8.0)
+    for U in (1.0, 2.0, 5.0, 8.0, 20.0):
+        for B in (1.0, 1.5, 2.0, 3.0, 10.0):
+            for R in range(4):
+                for subset in combinations_with_replacement(labels, R):
+                    y, removals = greedy_window(U, B, subset)
+                    J = 2 * (2 * B) ** R
+                    assert y + 1e-12 >= U / J
+                    assert 2 * y <= U + 1e-12
+                    assert removals <= R
+                    assert not any(intersects(y, a, B) for a in subset), (U, B, subset, y)
+
+
+def prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+
+
+def test_chebyshev():
+    running = 0.0
+    for n in range(1, 601):
+        if prime(n):
+            running += log(n)
+        assert running <= n * log(4) + 1e-10
+
+
+def static_tex_inputs():
+    main = (ROOT / "main.tex").read_text(encoding="utf-8")
+    paths = re.findall(r"\\input\{([^}]+)\}", main)
+    assert len(paths) >= 7, paths
+    for path in paths:
+        file = ROOT / (path + ".tex")
+        assert file.is_file(), path
+        src = file.read_text(encoding="utf-8")
+        assert "\\chapter{" in src, path
+        assert "核验边界" in src or "\\begin{auditnote}" in src, path
+
+
+if __name__ == "__main__":
+    test_bad_twists()
+    test_common_window()
+    test_chebyshev()
+    static_tex_inputs()
+    print("Finite-parameter sanity checks passed; no proof or PDF certification implied.")

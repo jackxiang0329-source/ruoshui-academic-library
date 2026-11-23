@@ -1,0 +1,109 @@
+% 第五批，第23章。参照 2178 页稿 pp. 69--70 的上同调窗。
+\chapter{离散赋值余核与例外扭转的稀疏性}
+\label{ch:padic-sparsity}
+
+\begin{auditnote}
+来源为原重构稿第 69--70 页「为什么能在整个平方窗口控制高阶扭转的长度」。本章\emph{不}把分圆塔下降、上同调核与余核的识别、固定层行列式分解当成初等事实；先证明这些输入成立时必然得到的精确长度和例外集合估计。随后单列仍需向原 Lean 声明核实的部分。
+\end{auditnote}
+
+\section{离散赋值环的余核长度}
+令 $\ell$ 为素数，$R$ 为完备离散赋值环，$\pi$ 为一致化元，$K=\operatorname{Frac}R$，$v_\pi(\pi)=1$。在本章的应用中 $R=\mathbb Z_\ell$、$\pi=\ell$。有限长度 $R$-模的长度记 $\operatorname{len}_R$。
+
+\begin{theorem}[可逆矩阵余核的精确长度]\label{thm:dvr-det}
+设 $A\in M_r(R)$，$r\ge1$。若 $\det A\ne0$，则
+\begin{equation}\label{eq:detlength}
+ \operatorname{len}_R(\operatorname{coker}A)=v_\pi(\det A).
+\end{equation}
+若 $\det A=0$，则 $\operatorname{coker}A$ 有正 $R$-秩，因而长度不是有限整数。
+\end{theorem}
+\begin{proof}
+离散赋值环是主理想整环。Smith 正规形给出
+$U,V\in\operatorname{GL}_r(R)$ 与非负整数 $a_1,\ldots,a_r$，在 $\det A\neq0$ 时
+\[
+ UAV=\operatorname{diag}(\pi^{a_1},\ldots,\pi^{a_r}).
+\]
+左右乘可逆矩阵不改余核的同构类，因此
+\[
+ \operatorname{coker}A\simeq\bigoplus_{i=1}^rR/(\pi^{a_i}).
+\]
+各因子有由 $\pi$ 的幂给出的长度为 $a_i$ 的合成列，故余核长度为 $\sum_i a_i$；行列式变为单位乘 $\pi^{\sum a_i}$，即得 \eqref{eq:detlength}。当 $\det A=0$，张量 $K$ 后线性映射不满射，余核张量 $K$ 非零，说明余核含有自由秩，故无有限合成列。
+\end{proof}
+
+\begin{remark}
+式 \eqref{eq:detlength} 不是对任意 $p$-进表示的「局部化核长度公式」。要应用于
+$H^1$ 或 $H^2$，必须先建立该上同调群与某一有限矩阵余核的真实同构；若矩阵行列式为零，亦不能以 $v_\pi(0)=+\infty$ 自动宣称原上同调核有限。
+\end{remark}
+
+\section{$\ell$-进中心附近的例外整数}
+设 $Z\ge1$ 为实数，记
+\[
+ b=\lfloor\log_\ell Z\rfloor,\qquad J_Z=\{j\in\mathbb Z:1\le j\le Z\}.
+\]
+于是 $\ell^b\le Z<\ell^{b+1}$。取 $s_1,\ldots,s_R\in\mathbb Z_\ell$；当 $R=0$ 时以下一切空集与空和都按零理解。令 $v_\ell(0)=+\infty$。
+
+\begin{definition}[例外扭转]
+定义
+\begin{equation}\label{eq:bad-twists}
+ D_\ell(Z)=
+ \{j\in J_Z:\exists\,1\le i\le R,\ v_\ell(s_i-j)>b\}.
+\end{equation}
+即整数 $j$ 过分接近至少一个中心 $s_i$ 的 $\ell$-进剩余类。
+\end{definition}
+
+\begin{lemma}[一个中心至多标记一个整数]\label{lem:one-bad}
+对固定 $s\in\mathbb Z_\ell$，
+\[
+ \#\{j\in J_Z:v_\ell(s-j)>b\}\le1.
+\]
+\end{lemma}
+\begin{proof}
+假设 $a\neq c$ 均满足 $v_\ell(s-a)>b$、$v_\ell(s-c)>b$。超度量不等式给出
+\[
+ v_\ell(a-c)=v_\ell((a-s)+(s-c))>b.
+\]
+因 $a-c\in\mathbb Z\setminus\{0\}$，所以 $\ell^{b+1}\mid(a-c)$，并有
+$|a-c|\ge\ell^{b+1}>Z$。另一方面 $1\le a,c\le Z$，故 $|a-c|\le Z-1<Z$，矛盾。
+\end{proof}
+
+\begin{proposition}[例外扭转数与好点的一致长度界]\label{prop:sparse-twists}
+有 $\#D_\ell(Z)\le R$。进一步，假设给定非负函数
+$h_m:J_Z\to\mathbb R_{\ge0}\cup\{+\infty\}$ 以及非负参数 $m,j_0,c$，并且
+\begin{equation}\label{eq:centers-assumption}
+ h_m(j)\le
+ \sum_{i=1}^R\bigl(\max\{m,j_0\}+c+v_\ell(s_i-j)\bigr)
+ \qquad(j\in J_Z).
+\end{equation}
+则对每个 $j\in J_Z\setminus D_\ell(Z)$，有
+\begin{equation}\label{eq:good-twist-budget}
+ h_m(j)\le R\bigl(\max\{m,j_0\}+c+b\bigr)<\infty.
+\end{equation}
+\end{proposition}
+\begin{proof}
+由引理 \ref{lem:one-bad}，式 \eqref{eq:bad-twists} 是至多 $R$ 个大小不超过 $1$ 的集合的并，因此总基数不超过 $R$。若 $j\notin D_\ell(Z)$，对每个 $i$ 都有
+$v_\ell(s_i-j)\le b$。代入 \eqref{eq:centers-assumption} 即得 \eqref{eq:good-twist-budget}。注意等号 $v_\ell(s_i-j)=b$ 属于好点；严格不等号不可随意改成大于等于。
+\end{proof}
+
+\begin{corollary}[有限多个 $\ell$ 的统一异常集合]\label{cor:finite-primes-bad}
+取有限素数集 $\mathcal B$，对每个 $\ell\in\mathcal B$ 有不超过 $R_\ell$ 个中心，并在同一整数范围 $J_Z$ 中定义 $D_\ell(Z)$。则
+\[
+ D(Z)=\bigcup_{\ell\in\mathcal B}D_\ell(Z),\qquad
+ \#D(Z)\le\sum_{\ell\in\mathcal B}R_\ell.
+\]
+\end{corollary}
+\begin{proof}
+对有限集合的并使用基数次可加上界，再对每个素数应用命题 \ref{prop:sparse-twists}。
+\end{proof}
+
+\section{算术模型与上面条件式的距离}
+原稿中的 $h_m(j)$ 不是任意非负数，而是一个带具体局部零限制的全局上同调核的 $\mathbb Z_\ell$-长度。要获得 \eqref{eq:centers-assumption}，至少需要：
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 先把真实局部限制核与分圆塔某个算子余核对应，并确认有限生成性；
+\item 对 $\ell$-进作用算子的固定层特征多项式作分解，产生\emph{同一组} $s_i$；
+\item 比较高层与固定层长度，追踪 $j_0$、$m$ 与幺幂误差；
+\item 验证中心数 $R_\ell$ 在所选族与精度阈值下受控。
+\end{enumerate}
+本章实际证明的是从这些结构的\emph{后果} \eqref{eq:centers-assumption} 到 \eqref{eq:good-twist-budget} 的推导。上面四个构造环节仍须逐项从原模型和所引用定理中补证；尤其「少量坏扭转」不等于「坏扭转的上同调消失」。
+
+\section{实例与边界}
+令 $\ell=3$、$Z=20$，则 $b=\lfloor\log_3 20\rfloor=2$。对中心 $s=32\in\mathbb Z_3$，
+条件 $v_3(32-j)>2$ 等价于 $j\equiv32\pmod{27}$；在 $1\le j\le20$ 中唯一的解是 $j=5$。这是例外集合的准确计数示例；未指定真实分圆塔时，不能把它解释为真实上同调群的非零或有限性。

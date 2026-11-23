@@ -1,25 +1,29 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四、五批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 本次实际新增
+## 已推送的第四、五批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--25 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
 - `chapters/22_dependency_audit.tex`：七项输入、共同量词、上同调长窗与待证明事项
+- `chapters/23_padic_sparse_twists.tex`：DVR 行列式余核长度、例外扭转稀疏性
+- `chapters/24_common_square_window.tex`：共同平方窗口的显式构造与量词审计
+- `chapters/25_budget_rounding.tex`：有限集长度总量、LinkN 行预算、Chebyshev 界及取整损失
+- `scripts/check_windows.py`：对有限参数区间的确定性反例搜索及 TeX 源文件存在性检查
 - `STATUS.md`：审查范围与未闭合问题
 - `build.sh`：云端或本地可重复运行的 XeLaTeX 脚本
 - GitHub Actions：上传后可在 Actions 中手动运行或由相关文件修改触发云端编译
 
-**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前独立编译的是第四批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；待获取准确源码并核对章节后才可合订。
+**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四、五批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
 
 ## 编译（云端优先）
 
-GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。运行成功后从本次 workflow 的 **Artifacts** 下载 PDF；不向仓库提交大体积的编译缓存或 PDF。该流程使用 GitHub 托管环境，用户电脑不必生成或保存文件。
+GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。此前该私有仓库已有多次任务在进入编译步骤前失败；本项目尚无成功编译的云端 PDF。待 GitHub 运行器正常启动且测试、编译成功后从本次 workflow 的 **Artifacts** 下载 PDF；不向仓库提交大体积的编译缓存或 PDF。该流程使用 GitHub 托管环境，用户电脑不必生成或保存文件。
 
 同样也可在任意装有 XeLaTeX、latexmk、Noto CJK 字体的环境运行：
 
@@ -37,3 +41,17 @@ GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。�
 来源：用户提供的 2178 页数学重构稿和 29 页版式样板。正文定位参考原稿第 103、125--147、260--283、314--319、1227 节与文末主链进度。引用经典定理的准确书目页码、原 Lean 文件到论文命题的逐行对应仍须核验。
 
 **本目录创建后不触碰同仓库的原有 QC17 与 compact 历史版本。**
+
+## 第五批严格核验边界
+
+本轮完整推导：
+
+- `coker(A)` 的长度等于 `v(det A)`（`det A ≠ 0`、离散赋值环条件下）
+- 每个 ℓ-adic 中心在给定扭转范围内至多标记一个例外整数
+- `J = 2(2C_t/η)^R` 的统一平方窗口构造（有限集合、固定参数）
+- 非负上同调有限部分和给出总量界，随后计算行预算和分式理想取整损失
+- Chebyshev `θ(Y) ≤ floor(Y) log 4` 的初等证明
+
+尚未由本轮证明：实际 Galois 余核与所用上同调群的同构、真实参考层的 H² 大小、奇素数两符号分支的计数、同一辅助数域与两枚辅助素数上的共同宿主存在性，以及最终素数和长窗口界。
+
+**云端工作流当前失败不代表已经检测出 TeX 语法错误。** 历史任务在约 3 秒内退出、没有正常作业步骤，其他讲义工作流也有类似失败；可能涉及 GitHub Actions 运行器或账户设置，但未经账号端提示确认不能断言具体原因。请从 [Actions 运行记录](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions) 查看运行页注释，必要时检查 Settings → Billing and licensing → Usage 与 Actions 权限。
