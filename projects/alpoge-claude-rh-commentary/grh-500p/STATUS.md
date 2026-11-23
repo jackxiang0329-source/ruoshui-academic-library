@@ -358,3 +358,13 @@ https://math.mit.edu/~drew/grh/ 。
 - 对照固定原始 Lean `PNTBAsmA.lean` blob `73eccf9ef5d1942ca6f5bd908e2760f9684ad7fd`，独立展开 `num_alg` 的 `4C+676CD+8D+22` 全部系数与 `num_main` 的 `C0=5+(26C+20)/κ` 阈值。
 - 新增 `chapters/88_PNTBAsmA_num_main.tex` 并加入 `main.tex`。目前独立主入口第19—88章共70章；第1—18章尚未合订。
 - 本轮证明是条件式数值引理，不包含 `PNTExplMain.ex_box/exm_core` 的解析存在性、`ZeroSum`、Lean kernel replay 或 XeLaTeX 成功编译；不得宣称完成 GRH。
+
+
+## 第二十三批（2026-11-24）：第89章 PNTBAsmB 单字符例外零预算
+
+- 固定原 Lean commit \`40e56bab026552e089d7afcfeff08d2defb9c005\`；逐源读取 \`PNTBAsmB.lean\`，blob \`71b3322363ac160465ac29560f1e86f7b1a3a953\`。
+- 新增 \`chapters/89_PNTBAsmB_exceptional_character.tex\` 并接入 \`main.tex\`，独立数学证明 \`sum_excI_le\`、\`sum_excW_le\`、\`excT_sub_le\`、\`one_char\` 的有限集合/三角不等式部分。
+- 明确保留例外对 \`IsExcPair\`、真实零点覆盖、截断显式公式的 \`R\` 上界及零点重数前提；不将这部分标为零点分布定理或 GRH 证明。
+- 入口第19—89章，共71章；前1—18章尚未合订。仍未在本项目完成 Lean kernel replay 或 PDF 编译。
+- 核对时最新 GitHub Actions run \`45240799670\` 为 \`failure\`；不推断具体失败原因。
+- 后续优先 \`PNTExplPick\`、\`PNTExplRectF\`、\`PNTExplEdge\`、\`PNTExplMainB\` 的真实解析引理及其零点窗口依赖。
