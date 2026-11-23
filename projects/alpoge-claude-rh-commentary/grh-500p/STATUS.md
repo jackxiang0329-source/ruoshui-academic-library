@@ -294,3 +294,18 @@ https://math.mit.edu/~drew/grh/ 。
 **状态勘误**：第62、63、66章此前记载的是各批当时尚未完成的输入；本批已经相应补齐 `DHCauchy`、`DHLocal`、`DHIneqF` 的数学推导，并在这些旧章末尾添加后续结果交叉引用，避免历史状态被误当成最新未完成事项。
 
 独立工程当前为第19—69章，共51章。所有源码直接推送 GitHub，不在本地生成交付文件；成功 PDF 页数尚未核验。明确见 [LEAN-SOURCE-AUDIT-05.md](LEAN-SOURCE-AUDIT-05.md)。
+
+
+## 第十八批（2026-11-23）：第70—73章，强化 Deuring–Heilbronn 终端 B=3 数学归约
+
+| 章 | 本批数学状态 | 必须诚实保留的证明边界 |
+| --- | --- | --- |
+| 70 | 精确查验 `DeuringHeilbronnMB`、`DHFinish2Of` 类型；显式构造 `R, ε, θ, κ, E0, G, K*, c0,c1,c2`；检查所有常数统一性与正性 | 两个经典输入 `excBound(1/2)` 和 `DHF.region_gap` 作为真实依赖引用 |
+| 71 | 重证 `u=η/w` 的圆盘约束、有限近远项、`turan_lb`、`fact_bound`、`log_sq_bound`，完整显示 `m+1≤j≤m+an` 和 `nε²≤S` | 原 Turán 定理的单独纸面证明在第60章；有限数学子结果非 Lean tactic 重放 |
+| 72 | **独立详细证明 `NormUSum.core2`**：五项高阶误差、远项、`λL³` 指数替换、`8^j≤E0G(j+1)^2<(j+1)^3≤8^j` 的终端矛盾 | 这仍是由明确前提推出 False 的数值数学命题 |
+| 73 | 在既有零域唯一性、Siegel 例外零距离界和已重构中间数学接口下，完整得 `DeuringHeilbronnMB` 的 `B=3` | `zFRDirichlet`、`excBound` 的所有叶引理仍未逐步中文重构；后继 `ZeroSum/PNTFinal` 和 GRH 全链尚未闭合 |
+
+直接源码证据和 Git blob SHA：[LEAN-SOURCE-AUDIT-06.md](LEAN-SOURCE-AUDIT-06.md)。
+最新**仍未闭合**的优先证明责任应变更为 `zFRDirichlet` / `excBound` 的叶级复分析、`DeuringHeilbronnMB+LogDensityM→ZeroSum` 的全链、核心共同窗口及形式化命题与人工数学意义的系统复核。不要继续将第十七批前的 `DHIneqF` 标为最后的未完成节点；第十八批已处理其后的 B=3 定量组合。
+
+独立主入口现为第19—73章，共55章（仅此子工程）；前18章未合订。无成功 XeLaTeX Actions 不报任何新增 PDF 页数。没有在本项目重新执行 Lean kernel、axiom audit 或全部原源码编译。

@@ -1,0 +1,220 @@
+% 第十八批，第71章：完全有限的幂和近远项分拆和三个独立定量叶引理。
+\chapter{有限 Tur\'an 幂和的近远项分拆：从复数范数到指数级下界}
+\label{ch:dh-finish-near-far}
+
+\begin{auditnote}
+直接对照原始
+\texttt{ExistsPowerSumLowerBound.lean}
+第9--138行、
+\texttt{PNTDHFinishA.lean} 第9--119行。
+本章从第60章有限 Tur\'an 定理
+重证两种截断幂和结论，
+没有将其简写为“由 Tur\'an 可得”。
+另重证原源码
+\texttt{turan\_lb}、
+\texttt{fact\_bound}、
+\texttt{log\_sq\_bound}
+所需的初等不等式。
+\end{auditnote}
+
+\section{半平面反演映入一个圆盘}
+\begin{lemma}[零点倒数的圆盘约束]
+\label{lem:dh-finish-disc}
+若 $\eta>0$、$w\in\mathbb C$、
+$\Re w\ge\eta$，定义
+$u=\eta/w$，则
+\[
+ |u|^2\le\Re u,\qquad
+ 0\le\Re u,\qquad |u|\le1.
+\]
+若 $w=2\eta\in\mathbb R$，
+则 $u=1/2$。
+\end{lemma}
+\begin{proof}
+$\Re w\ge\eta>0$ 保证 $w\ne0$。
+因
+\[
+ |u|^2=\frac{\eta^2}{|w|^2},
+ \qquad
+ \Re u=\frac{\eta\Re w}{|w|^2},
+\]
+两式之差等于
+$\eta(\Re w-\eta)/|w|^2\ge0$。
+又 $\Re u\le|u|$，所以
+$|u|^2\le|u|$ 强制 $|u|\le1$
+（$u=0$ 时亦成立）。
+最后 $u=\eta/(2\eta)=1/2$。
+\end{proof}
+
+\section{真正保留有限长度 $n$ 的近项集合}
+\begin{theorem}[有限范数幂和的近远项下界]
+\label{thm:dh-finish-nearfar-norm}
+给定 $C_T>0$、整数 $a\ge1$，
+假设对任意 $n\ge1$、$m\ge0$、
+$z_1,\ldots,z_n$，当
+$|z_i|\le1$ 且存在 $|z_i|=1$ 时，
+可以取 $m<j\le m+an$ 满足
+\[
+ \left|\sum_{i=1}^n z_i^j\right|
+ \ge\left(\frac{n}{C_T(m+n)}\right)^{an}.
+\]
+设 $u_1,\ldots,u_N\in\mathbb C$
+满足
+$|u_i|^2\le\Re u_i$，
+有某个 $|u_i|\ge1/2$。
+令 $0<\varepsilon\le1/2$、
+$m\in\mathbb N_{\ge1}$，
+$S=\sum_i\Re u_i$。
+则存在整数 $n\ge1$、
+$j$ 满足
+\begin{align}
+ &m+1\le j\le m+an,\qquad
+ n\varepsilon^2\le S,
+ \label{eq:dh-finish-nearfar-range}\\
+ &2^{-j}
+  \left(\frac{n}{C_T(m+n)}\right)^{an}
+ \le \left|\sum_{i=1}^N u_i^j\right|
+      +\varepsilon^{j-2}S .
+ \label{eq:dh-finish-nearfar-norm}
+\end{align}
+\end{theorem}
+\begin{proof}
+定义近项指标集
+$I=\{i:|u_i|\ge\varepsilon\}$。
+由于某项 $|u_i|\ge1/2$
+且 $\varepsilon\le1/2$，
+$I$ 非空；令 $n=|I|\ge1$。
+对 $i\in I$ 有
+$\varepsilon^2\le|u_i|^2
+ \le\Re u_i$，
+而所有 $\Re u_i\ge0$，故
+\[
+ n\varepsilon^2
+ \le\sum_{i\in I}\Re u_i\le S.
+\]
+
+设 $r=\max_{i\in I}|u_i|$；
+则 $1/2\le r\le1$。
+把近项重新编号，
+$z_i=u_i/r$。
+每个 $|z_i|\le1$，
+且至少一个恰等于 $1$。
+由所假设的有限 Tur\'an 命题
+得到 $m+1\le j\le m+an$，
+以及
+\[
+ \left|\sum_{i\in I}u_i^j\right|
+ =r^j\left|\sum_{i=1}^n z_i^j\right|
+ \ge2^{-j}
+ \left(\frac{n}{C_T(m+n)}\right)^{an}.
+\]
+注意 $j\ge m+1\ge2$。
+对每个远项 $i\notin I$，
+$|u_i|<\varepsilon$，因此
+\[
+ |u_i^j|=|u_i|^{j-2}|u_i|^2
+ \le\varepsilon^{j-2}\Re u_i.
+\]
+故
+$\left|\sum_{i\notin I}u_i^j\right|
+\le\varepsilon^{j-2}S$。
+最后
+\[
+ \left|\sum_{i\in I}u_i^j\right|
+ \le\left|\sum_{i=1}^N u_i^j\right|
+ +\left|\sum_{i\notin I}u_i^j\right|,
+\]
+给出 \eqref{eq:dh-finish-nearfar-norm}。
+原始 \texttt{exists\_power\_sum\_lower\_bound}
+正是此结论。
+\end{proof}
+
+\section{不略去指数形式的 Tur\'an 下界}
+\begin{lemma}[从 $n/(m+n)$ 到指数权重]
+\label{lem:dh-finish-turan-exp}
+取 $n\ge1$、$m\ge0$、
+整数 $a\ge1$、$C_T>0$，
+记 $D=\log\max(C_T,1)\ge0$。
+则
+\begin{equation}\label{eq:dh-finish-turan-exp}
+ \exp(-am-anD)\le
+ \left(\frac{n}{C_T(m+n)}\right)^{an}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+用 $e^x\ge1+x$ 对
+$x=m/n\ge0$，
+得到
+\[
+ e^{-m/n}\le\frac{n}{m+n}.
+\]
+又 $C_T\le e^D$，故
+\[
+ e^{-m/n-D}
+ \le\frac{n}{C_T(m+n)}.
+\]
+两边非负，取整数正次方
+$an$ 即为 \eqref{eq:dh-finish-turan-exp}。
+\end{proof}
+
+\section{阶乘预算与 $\log^2$ 的统一预算}
+\begin{lemma}[不省略的离散阶乘预算]
+\label{lem:dh-finish-factorial}
+对 $x\ge0$、整数 $j\ge1$，
+\begin{equation}\label{eq:dh-finish-factorial}
+ \frac{x^j}{(j-1)!}
+ \le j\left(\frac{ex}{j}\right)^j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+由指数级数中第 $j$ 项非负，
+\[
+ e^j=\sum_{h\ge0}\frac{j^h}{h!}
+ \ge\frac{j^j}{j!}.
+\]
+所以
+$1/j!\le(e/j)^j$。
+使用 $j!=j(j-1)!$，
+\[
+ \frac{x^j}{(j-1)!}
+ =\frac{j\,x^j}{j!}
+ \le j\frac{e^j x^j}{j^j}
+ =j(ex/j)^j.
+\]
+\end{proof}
+
+\begin{lemma}[原源码所用的对数平方预算]
+\label{lem:dh-finish-logsq}
+对实数 $M\ge1$，
+\begin{equation}\label{eq:dh-finish-logsq}
+ \log^2(3M)\le32\sqrt M.
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 $x\ge1$，
+由积分
+$\log x=\int_1^xt^{-1}\,dt$
+和 $t^{-1}\le t^{-3/4}$
+得
+$\log x\le4(x^{1/4}-1)
+ \le4x^{1/4}$。
+取 $x=3M\ge3$，
+平方给
+$\log^2(3M)\le16\sqrt{3M}
+\le32\sqrt M$，
+因为 $\sqrt3\le2$。
+\end{proof}
+
+\section{这些叶引理在高层链条中的位置}
+第
+\ref{thm:dh-finish-nearfar-norm} 章
+不直接推出原始
+\texttt{DeuringHeilbronnMB}。
+终端 \texttt{NormUSum.core2}
+还需要根据
+$\eta=1-\Re\rho$、$\lambda=1-\beta$
+和 $\ell=\log(3M)$
+对该下界与 \texttt{DHPrime}、
+\texttt{DHIneqF} 的全部上界
+进行统一常数核算。
+下章将明确完成这项工作。

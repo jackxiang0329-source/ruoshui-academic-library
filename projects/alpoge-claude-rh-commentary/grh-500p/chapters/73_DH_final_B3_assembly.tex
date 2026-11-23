@@ -1,0 +1,281 @@
+% 第十八批，第73章：DeuringHeilbronnMB B=3 的最后量化闭合，全部前提对应固定原 Lean。
+\chapter{强化 Deuring--Heilbronn 定理的最终合成：三次对数损失 \texorpdfstring{$B=3$}{B=3}}
+\label{ch:DH-finish-B3-final}
+
+\begin{auditnote}
+本章对应原始
+\texttt{DeuringHeilbronnFinishTuran.lean}
+第14--150行、
+\texttt{PNTDHBSt.lean} 的
+\texttt{DeuringHeilbronnMB} 类型和
+\texttt{PNTDHB.lean}
+的最终依赖装配。
+本章把第70章的全部常数见证、
+第72章的定量不相容结论
+与经典 Siegel 例外零幂次下界
+及零域唯一性逐项连接，
+得到实际 \emph{$B=3$} 公式。
+每一引用的外部输入都单独注明，
+不是把“通过 Lean 编译”
+误当成“本篇中文证明已逐行验证”。
+\end{auditnote}
+
+\section{外部输入和本稿已经推导的内部输入}
+作为既定数学定理使用的仅有：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Dirichlet $L$ 函数在
+$\Re s\ge1$ 的经典无零线；
+\item 对非主二次字符的
+Siegel 型例外零距离下界
+\eqref{eq:DH-finish-Siegel-half}，
+其常数 $c_S>0$ 可不可有效计算；
+\item 强化零域唯一性的
+\texttt{DHF.region\_gap}，
+即 \eqref{eq:DH-finish-region}，
+给出固定 $c_Z>0$。
+\end{enumerate}
+本稿内部数学构件为
+第60章有限 Tur\'an 幂和、
+第61章 \texttt{DHPos} 与
+\texttt{DHDom}、
+第65章 \texttt{DHPrime}、
+第67--68章的
+\texttt{DHCauchy}/\texttt{DHLocal}、
+第69章 \texttt{DHIneqF}，
+以及第71--72章的定量合成。
+上述第(iii)项虽在原 Lean
+有证明，当前中文重构是否已经
+完整追溯它的复分析叶引理
+须按来源审计单独核验；
+本章不会把它暗写成
+从 (i)--(ii) 自动推出。
+
+\section{终端定理的严格陈述}
+\begin{theorem}[带三次对数损失的零点推斥]
+\label{thm:DH-final-B3}
+在本章列出的经典输入和前述
+已独立证明的数学接口下，
+存在与模数及字符无关的
+$c_0,c_1,c_2>0$，
+使对任何
+$M\ge3$、$T\ge2$、
+非主实二次 $\chi_1\bmod M$、
+任意 $\chi\bmod M$、
+$L(\beta,\chi_1)=0$、
+$\beta<1$、$L(\rho,\chi)=0$，
+只要
+\[
+ \beta>1-\frac{c_1}{\log(MT)},
+ \quad
+ \Re\rho\ge1-c_0,\quad
+ |\Im\rho|\le T,\quad
+ (\chi,\rho)\ne(\chi_1,\beta),
+\]
+则
+\begin{equation}\label{eq:DH-final-B3}
+ 1-\Re\rho\ge
+ \frac{c_2}{\log(MT)}
+ \log\frac{c_1}
+ {(1-\beta)(\log(MT))^3}.
+\end{equation}
+这里 $c_0,c_1,c_2$
+可使用
+\eqref{eq:DH-finish-small1}--
+\eqref{eq:DH-finish-c2}
+的显式定义；
+因此 $B=3$ \emph{恰为常数整数}，
+不是随模数变动的
+$O(1)$ 量。
+\end{theorem}
+\begin{proof}
+固定任意满足条件的
+$M,T,\chi_1,\chi,\beta,\rho$。
+记
+\[
+ L=\log(MT),\quad
+ \ell=\log(3M),\quad
+ \lambda=1-\beta,\quad
+ \eta=1-\Re\rho.
+\]
+因为 $MT\ge6$，有
+$L\ge1$；且
+$\ell>0$、$\ell\le2L$，
+后者由
+$3M\le(MT)^2$
+直接得出。
+从
+\eqref{eq:DH-finish-region}
+得到
+\[
+ \eta\ge\frac{c_Z}{2L}>0,
+ \qquad
+ \eta\le c_0=\frac1{25R}.
+\]
+由 $\beta<1$ 得 $\lambda>0$，
+由 $\beta>1-c_1/L$
+得
+\[
+ 0<\lambda<\frac{c_1}{L}
+ \le\frac1{20}.
+\]
+因此
+$\beta>19/20$，
+且
+\[
+ \lambda<\frac{c_1}{L}
+ \le\frac1{20L}
+ \le\frac1{\ell};
+\]
+最后一个比较利用
+$\ell\le2L$ 和 $L>0$。
+所以
+\begin{equation}\label{eq:DH-finish-beta-conditions}
+ \beta\ge19/20,\qquad
+ \beta\ge1-\frac1\ell,
+\end{equation}
+均满足
+\texttt{DHIneqF} 和
+\texttt{DHPrime} 的实际输入门槛。
+从 $\eta\le1/(25R)\le1/25$
+有
+$\Re\rho=1-\eta\ge24/25>22/25$，
+且 $\eta\le2/25$，
+故也满足 \texttt{DHIneqF}
+的零点位置和自由位移前件。
+
+按 \eqref{eq:DH-finish-Siegel-half}，
+\[
+ \lambda\ge\frac{c_S}{\sqrt M}.
+\]
+又由引理
+\ref{lem:dh-finish-logsq}，
+\begin{equation}\label{eq:DH-final-modulus-tail}
+ \frac{\ell^2}{M}
+ \le\frac{32}{\sqrt M}
+ \le\frac{32\lambda}{c_S}.
+\end{equation}
+
+反设目标
+\eqref{eq:DH-final-B3} 不成立。
+由于 $c_2,L>0$，
+这等价于
+\begin{equation}\label{eq:DH-final-contradict}
+ \eta L<
+ c_2 K,\qquad
+ K=\log\frac{c_1}{\lambda L^3}.
+\end{equation}
+因为 $\eta L\ge c_Z/2$，
+由 \eqref{eq:DH-final-contradict}
+得 $K>0$。更精确地，
+\[
+ \frac{c_Z}2\le\eta L
+ <c_2 K.
+\]
+利用
+$2c_2(|K_*|+1)\le c_Z$，
+有
+\[
+ K>\frac{c_Z}{2c_2}
+ \ge |K_*|+1>K_*.
+\]
+指数化并使用 $K$ 的定义，
+\begin{equation}\label{eq:DH-final-exp-switch}
+ \lambda L^3=c_1e^{-K}.
+\end{equation}
+
+由第
+\ref{thm:DH-ineq-completed} 章，
+把 $\eta$ \emph{取为}
+$1-\Re\rho$，
+可取得有限向量
+$w:\operatorname{Fin}(N)\to\mathbb C$，
+满足
+\[
+ \Re w_i\ge\eta,\qquad
+ \exists i:w_i=2\eta,
+\]
+及
+\begin{align}
+ \Re\sum_iw_i^{-1}
+ &\le\frac{2\lambda}{\eta^2}
+       +25C_F L,\label{eq:DH-final-w1}\\
+ \left|\sum_iw_i^{-j}\right|
+ &\le\Re\frac{(-1)^{j-1}}{(j-1)!}
+     \bigl(D_{\chi_0}^{(j-1)}(1+\eta)
+           +D_{\chi_1}^{(j-1)}(1+\eta)\bigr)\notag\\
+ &\quad+\frac{2j\lambda}{\eta^{j+1}}
+       +C_F L25^j\quad(j\ge1).
+ \label{eq:DH-final-wj}
+\end{align}
+这里 \texttt{DHIneqF} 的零点见证
+确保 $w_i=2\eta$
+是实数，而不只满足
+$\Re w_i=2\eta$。
+
+由于 $\eta>0$、
+$1+\eta\le2$，
+以及 \eqref{eq:DH-finish-beta-conditions}，
+第 \ref{thm:DHPrime-completed} 章
+在 $\sigma=1+\eta$、
+$k=j-1$ 给出
+\begin{align}
+ \Re\frac{(-1)^{j-1}}{(j-1)!}
+ \bigl(D_{\chi_0}^{(j-1)}(1+\eta)
+ +D_{\chi_1}^{(j-1)}(1+\eta)\bigr)
+ &\le\frac{C_P\lambda\ell^2(j+1)^2}
+          {\eta^{j+1}}
+   +\frac{(C_P\ell)^j}{(j-1)!}\notag\\
+ &\quad+\frac{C_P(j+1)\ell^2}
+               {M\eta^j}.
+ \label{eq:DH-final-prime}
+\end{align}
+将 \eqref{eq:DH-final-prime}
+代入 \eqref{eq:DH-final-wj}，
+恰好得到
+第 \ref{ch:dh-finish-core2-full} 章的
+\eqref{eq:core2-high}，取 $M_r=M$。
+其余输入已经逐项核对：
+\[
+ L\ge1,\ 0\le\ell\le2L,\
+ \eta\in[c_Z/(2L),1/(25R)],\
+ \eta L<c_2K,\
+ K>K_*,\
+ \frac{\ell^2}{M}\le32\lambda/c_S,\
+ \lambda L^3=c_1e^{-K}.
+\]
+$c_2$ 的定义又保证
+\eqref{eq:core2-constant-conditions}。
+故定理
+\ref{thm:dh-finish-core2}
+适用并推出矛盾。
+原目标 \eqref{eq:DH-final-B3}
+必须成立。
+\end{proof}
+
+\section{结论的逻辑地位与严格限制}
+第60、61、64、65、67--69、
+71--73章联合完成了本稿
+\emph{以既有经典零域唯一性及
+Siegel 型异常零界为外部输入的}
+强化 Deuring--Heilbronn
+$B=3$ 定量推斥链。
+所有额外输入均被明确列出，
+没有将经典非零线等同 GRH。
+原版 Lean 的
+\texttt{deuring\_heilbronn\_finish\_turan}
+确实取 $B=3$，
+本章给出了同形数学常数归并，
+但不等于机器逐 tactic 验证。
+
+\textbf{未完成的更大证明责任：}
+应继续逐层重构
+\texttt{zFRDirichlet}、
+\texttt{excBound} 的具体叶引理，
+以及以 \texttt{LogDensityM}、
+\texttt{DeuringHeilbronnMB}
+为输入取得 \texttt{ZeroSum}、
+\texttt{PNTFinal} 和 RH/Dirichlet GRH
+主链最终结论的整套中文数学证明。
+已有外部独立机器核验支持原
+Lean 形式化，但本项目自身
+尚未进行全量 kernel replay。

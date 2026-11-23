@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十七批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至十八批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十七批正文与可复现源码
+## 已推送的第四至十八批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--69 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--73 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -58,6 +58,12 @@
 - `chapters/67_LandauLocal_full_72.tex`：零点因式分解、最大模、解析对数与 Schwarz/Cauchy，不借助 RH/GRH 完整重证 `DHCauchy` 的 `72log B/r`
 - `chapters/68_DHLocal_complete_source_math.tex`：从主/非主字符增长、中心逆值 `1/26`、`DHCauchy` 合成 `DHLocal`，明确保留经典非零线
 - `chapters/69_DHIneqF_multiset_full.tex`：四族真实零点重数、一次删项、匹配/失配极点，完整归约 `DHIneqF` 的实部及范数双预算
+- `chapters/70_DH_finish_type_B3_constants.tex`：DeuringHeilbronnMB 真实量词、B=3、CT/a/R/ε/θ/κ/E0/G/K* 与三常数 c0,c1,c2 的显式构造
+- `chapters/71_DH_turan_near_far_finite.tex`：完全独立的有限 Turán 近远项分拆、指数下界、阶乘及 log² 模数不等式
+- `chapters/72_DH_NormUSum_core2_complete.tex`：五项高阶误差与远项预算逐项合成，严格重证 NormUSum.core2 的终端 8^j 指数矛盾
+- `chapters/73_DH_final_B3_assembly.tex`：将 excBound、region_gap、DHIneqF 和 DHPrime 接回零点输入，给出损失幂次恰为3的条件式完整数学推导
+- `LEAN-SOURCE-AUDIT-06.md`：第十八批原始 Lean 文件 SHA、核心常数和未闭合前提
+- `scripts/check_DH_finish_B3_regression.py`：有限常数、指数、近远项及圆盘数值诊断（非证明）
 - `LEAN-SOURCE-AUDIT-05.md`：第十七批固定 Lean 源码路径/SHA、独立数学子证明与仍缺的 Turán 终端组合审计
 - `scripts/check_landau_DHLocal_DHIneqF_regression.py`：有限解析模型、极点匹配及高度对数一致性诊断（非证明）
 - `LEAN-SOURCE-AUDIT-04.md`：第十六批原始 Lean SHA、独立数学证明节点、2026-11-23 外部机器验证与人工论文进度辨析
@@ -298,4 +304,23 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 因此，`DHTuran2`（第60章）、`DHPos/DHDom`（第61章）、`DHPrime`（第65章）、`DHCauchy/DHLocal`（第67—68章）、`DHIneqF`（第69章）已有详细中文纸面论证。**下一个高优先级任务**是源 `deuring_heilbronn_finish_turan` 把三大接口合成 `B=3` 的全部定量细节；更大 RH/Dirichlet GRH 主链的人工独立完稿仍未完成。
 
-[本批真实 Lean 路径与数学状态](LEAN-SOURCE-AUDIT-05.md)。当前独立子工程第19—69章，共51章；前1—18章未合订。尚未重新执行本工程的 Lean kernel replay，XeLaTeX PDF 仅以实际成功构建为准。
+[本批真实 Lean 路径与数学状态](LEAN-SOURCE-AUDIT-05.md)。当前独立子工程第19—73章，共51章；前1—18章未合订。尚未重新执行本工程的 Lean kernel replay，XeLaTeX PDF 仅以实际成功构建为准。
+
+
+## 第十八批：严格完成 Deuring–Heilbronn B=3 的定量数学组合
+
+固定原始 Lean 版本 `original` 提交 `40e56bab026552e089d7afcfeff08d2defb9c005`，本批逐行查看 `DeuringHeilbronnFinishTuran.lean`、`NormUSum.lean`、`ExistsPowerSumLowerBound.lean`、`TwentyFiveMulSmallConstant.lean`、`UbTerms.lean`、`PNTDHBSt.lean`、`PNTDHB.lean`、`DHFinish2Of.lean` 等，构建第70—73章共4个新增模块。
+
+**第70章**忠实固定 `DeuringHeilbronnMB` 的全称量词：`c0,c1,c2>0` 先于任何模数或零点选取，损失幂次 `B=3`。记 `R=16e^(a+1)`、`ε=1/R`、`θ=1/(2log R)`、`κ=θ ε²/[a(D+1)]`，给出 `K*=E0G/θ` 及全部常数明确构造。
+
+**第71章**独立证明有限近远项截断。对 `u=η/w` 有 `|u|²≤Re u` 且存在 `u=1/2`；近项以真实 Turán 幂和获得 `2^(−j)[n/(CT(m+n))]^(an)` 下界，远项控制于 `ε^(j−2)ΣRe u`。另重证 `exp(−am−anD)`、阶乘 `j(ex/j)^j` 和 `log²(3M)≤32√M` 三个叶引理。
+
+**第72章**不引用 `core2` 的结论，独立归并五类高阶倒数幂和误差、截止长度与远项预算，得到 `8^j≤E0G(j+1)²`；而 `j>θK>E0G` 与 `8^j≥(j+1)³` 形成严格矛盾。
+
+**第73章**从 `excBound(1/2)` 的 Siegel 型异常零距离下界、`DHF.region_gap` 的零域唯一性、前文 `DHIneqF` 与 `DHPrime` 数学界逐项获得 `core2` 所需输入，证明
+`1−Reρ ≥ [c2/log(MT)]log[c1/((1−β)log³(MT))]`，
+在明确列出以上**已有经典外部定理**的条件下，完成本稿 `DeuringHeilbronnMB` 的数学归约。
+
+这不等于本项目已经独立重写 `zFRDirichlet`、`excBound` 的所有分析证明，更不等于整份 RH/Dirichlet GRH 的逐行 Lean 等价中文证明已完成。剩余更大主链仍涉及 `ZeroSum`、`PNTFinal`、算术—谱/Theta 等。当前独立入口 **第19—73章，共55章**；前1—18章尚未合订。原 Lean 形式化已有公开独立机器验证记录，但本中文 TeX 工程自身未运行全量 kernel replay。云端 PDF 只有 Actions 成功且产出 artifact 才可称编译完成。
+
+[第十八批源码/常数/证明义务审计](LEAN-SOURCE-AUDIT-06.md)。不得以章节数推算 GRH 原始数学问题的完成百分比或声称已形成500页完成稿。
