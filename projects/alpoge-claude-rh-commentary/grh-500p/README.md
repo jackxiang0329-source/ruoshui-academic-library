@@ -427,3 +427,15 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 - 114：eOf 优先选择、etaOf_lower/etaOf_far，补齐第81章 PsiRelA 两项明确前件。
 
 入口第19—114章，共96章，前18章尚未合订。标准全平面解析延拓、Euler 乘积、复分析与有限字符正交明确引用；尚须逐项复查远范围的 Deuring–Heilbronn 与 PNTAPRelW 接口，随后集中全局算术—谱、Theta 与上同调。原 PDF 本轮未重读，未运行本工程 Lean kernel replay，未确认 PDF 编译成功。[源码审计](LEAN-SOURCE-AUDIT-13.md)。
+
+## 第三十二批（2026-11-24）：第115—120章，远范围接口与 Jacobi 均方桥接
+
+基线 05f4944f033afed15a45bd64e6d36cf7579f02ce。本轮6章。
+- 115：DHF.region_gap、ExcBound(1/2)、B=3 推斥、ZeroSumOfB 的真实量词及三次损失吸收。
+- 116：按 PNTFinal 接口复核 ExplicitS/SharpenS/ZeroSum、远范围误差吸收、近远拼接和相对素数计数，保留此前各章数学证明及标准定理前提。
+- 117：源 MeanSquareHypW 的真实增长模数范围，候选人口 X^(9/10)，共同倍模数的活跃例外零相容性。
+- 118：CRT 纤维内相对 PNT 误差直接汇总、二次互反律，至多一个无序素数对有未消去活跃例外项；其余交叉相关为任意固定负幂误差。
+- 119：高次素数幂的 O(√x) 权重、对角平方和、唯一特殊对吸收；在 PNTAPRelW 及经典互反律/Chebyshev 粗界前提下给 MeanSquareHypW 的独立数学替代证明，允许任意有界系数；未声称连续高度窗口或任意子集归一化已证。
+- 120：ClassAdmissible/ClassSplit 同余、有限域根 0,1、GFiniteSplit 精确恒等式；BoxCountHyp、BoxTailHyp、TwPrimitive 和全六扭转筛选尚待推进。
+
+主入口第19—120章，共102章；前18章未合订。PNT 链的接口装配不等于逐个叶引理重新认证；本批 Jacobi 推导明确以 PNTAPRelW 为前提，未声称原 Lean 下游实现逐行重放。原 PDF 未重新读取，未完成独立 Lean kernel replay，未确认 XeLaTeX 成功。详见 [LEAN-SOURCE-AUDIT-14.md](LEAN-SOURCE-AUDIT-14.md)。
