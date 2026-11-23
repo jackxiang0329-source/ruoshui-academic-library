@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十九批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至二十批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十九批正文与可复现源码
+## 已推送的第四至二十批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--80 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--85 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -69,6 +69,14 @@
 - `chapters/78_ZeroSum_outer_exceptional_weight.tex`：`eOf` 近域优先规则及全部例外零 θ 分支
 - `chapters/79_ZeroSum_level_exponential.tex`：分层指数点态界的四项成本精确分配
 - `chapters/80_ZeroSum_core_complete_levels.tex`：奇偶重数、零密度、例外删项、逐层指数与几何和合成 `zeroSum_core`
+- `chapters/81_PsiRelA_near_range.tex`：近范围例外零域外项衰减、三种字符分支与 η_M/M 相对预算
+- `chapters/82_PNTGlue_two_ranges.tex`：近/远模数两种不等式的精确量词、阈值与共同指数
+- `chapters/83_Abel_log_psi_to_prime.tex`：Abel 公式、高低两段积分、`5DX/logX+40√X` 和素数幂修正
+- `chapters/84_pi_core_relative_error.tex`：主项正性、`c_*=min(c/2,c²/2)`、`5632` 小项吸收与 `pi_core`
+- `chapters/85_PNTSharp_Lean_exact.tex`：从算术差分核与零点二阶消去独立得到 `SharpenS` 的 `4,20,4` 常数
+- `chapters/86_PNTPiA_orthogonality_primepowers.tex`：独立证明 π 与 ΣΛ/log 的素数幂修正、角色正交及非主二次异常主项
+- `LEAN-SOURCE-AUDIT-08.md`：第二十批固定 Lean Git SHA、数学完成度及缺口
+- `scripts/check_PNT20_regression.py`：近远范围、指数、Abel/主项数量级与核常数的有限一致性诊断（非证明）
 - `LEAN-SOURCE-AUDIT-07.md`：第十九批固定原 Lean Git SHA、数学状态及未闭合依赖
 - `scripts/check_ExcBound_ZeroSum_regression.py`：对数域不等式及例外零权重有限一致性检查（非证明）
 - `LEAN-SOURCE-AUDIT-06.md`：第十八批原始 Lean 文件 SHA、核心常数和未闭合前提
@@ -352,3 +360,21 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 独立中文 XeLaTeX 子工程**现有第19—80章，共62章**；前1—18章仍未合订，不能将这62章视为累计500页论文。原 Lean 形式化的外部核验结果不等于本中文论文通过机器验证。完整编译以 GitHub Actions 成功的 XeLaTeX PDF artifact 为准。
 
 [第十九批严格审计](LEAN-SOURCE-AUDIT-07.md)。
+
+
+## 第二十批（2026-11-24）：近模数、PNTGlue、Abel与相对素数计数
+
+本批直接读取原始固定 Lean 提交 `40e56bab026552e089d7afcfeff08d2defb9c005` 中 `PNTRangeA.lean`、`PNTGlue.lean`、`PNTPiA/B/C.lean`、`PrimeCountOfPsi.lean`、`PNTSharpA/B.lean`、`PNTSharp.lean`、`PNTBAsm.lean` 及 `PNTExplMain.lean`，逐数学义务新增第81—85章。
+
+- **第81章**：对 \`PsiChiBound\` 和 \`etaOf_lower\` 的真实输入逐个处理全部字符的异常实零；证明近域外项 `y^β/β≤2y exp(−√logy/2)`，选 `cA=min(c/4,cZ)`、`d=min(c/2,2/5)`，得到带 `etaOf(M)` 的 `PsiRelA` 数学归约。
+- **第82章**：逐常数独立闭合 `PNTGlue.glue_ranges`，以 `d=min(c,c')` 合并近远模数估计、保持 `C0 logM log(logM+2)≤logy` 的真实阈值。
+- **第83章**：严格展开 `PNTPiB.abel_core`，低段 `36(√X−2)`、高段 `4DX/logX`、端点常数 `12+4`，得到 `5DX/logX+40√X`；另保留素数幂 `4√X logX` 的独立修正。
+- **第84章**：主项下界 `Xη/(2φ(M)logX)`，双指数共同系数 `min(c/2,c²/2)` 与 `5632` 低端吸收，严格从 `PsiRel` 推出 `pi_core` 的相对误差公式。尤其不把 `etaM≥cη/M` 的经典非有效常数误写成有效。
+- **第85章**：与第39章纸面去平滑交叉核对，补充原 Lean `SharpenS` 的算术区间、零点复差分二次消去和 `4,20,4` 常数；完整证明 \`SharpenS\` 的条件式数学形式。
+
+**严格边界**：本批未独立重证 `PNTBAsm` 的全部远范围数值吸收，也未逐层重构 `PNTExplMain` 的复杂 Perron/避零矩形/边界积分；原始 Lean kernel 仍未由本中文稿重新执行。当前独立工程**第19—86章，共68章**；前1—18章未合订。没有成功云端 XeLaTeX 的 PDF artifact 就不报告页数。
+
+[第二十批详细源码/数学审计](LEAN-SOURCE-AUDIT-08.md)。
+
+
+**第86章补充（源 `PNTPiA.lean`）**：独立拆出所有 `p^k`、`k≥2`，证明 `P^*−π≤4√X logX`，并由有限单位群角色正交获得 `φ(M)ψ(X;M,b)=Σχχ(b^(-1))ψχ(X)`；异常实二次主项 `θ=χ₁(b)∈{±1}` 则给 `t−θt^β/β`。因此第84章中的两项算术输入不再留为单纯引用接口；更深的 `PsiRelB` 与 `ExplicitS` 仍未完全重构。

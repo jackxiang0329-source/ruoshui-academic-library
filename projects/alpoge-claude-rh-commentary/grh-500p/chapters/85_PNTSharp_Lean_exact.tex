@@ -1,0 +1,251 @@
+% 第二十批第85章：固定 Lean PNTSharpA/B 和 PNTSharp 精确常数，独立核算去平滑。
+\chapter{精确的两端去平滑：从差分核到 \texorpdfstring{\texttt{SharpenS}}{SharpenS}}
+\label{ch:pnt-sharpen-Lean-constants}
+
+\begin{auditnote}
+直接读取固定 Lean 提交中的
+\texttt{PNTSharpA.lean}（blob
+\texttt{4812f86521edb4cd661fddfe170845b906c99a4b}）、
+\texttt{PNTSharpB.lean}（blob
+\texttt{d1f77ac690fc1ae72999e456ad62a22951fbf989}）和
+\texttt{PNTSharp.lean}（blob
+\texttt{4fa407ec47f5348055b71503b37df41bc7c6efde}）。
+本章以第39章的平滑差分作交叉验证，
+独立证明源码里更精确的
+核消去、算术剩余和
+\texttt{SharpenS} 的 $4,20,4$ 常数。
+\end{auditnote}
+
+\section{光滑算术和的真实核}
+令
+\[
+ \psi_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n),
+ \qquad
+ S_\chi(y)=
+ \sum_{n\le y}\Lambda(n)\chi(n)
+ \left(\frac{y}{n}-1\right).
+\]
+取 $y\ge2$、$0<\delta\le1/2$，
+令 $u=(1+\delta)y$，
+\[
+ c=\frac{yu}{u-y}
+ =\frac{(1+\delta)y}{\delta}.
+\]
+由
+$S_\chi(t)/t
+=\sum_{n\le t}\Lambda(n)\chi(n)(1/n-1/t)$
+以及有限区间拆分，得到严格恒等式
+\begin{align}
+ &c\left(
+ \frac{S_\chi(u)}u-\frac{S_\chi(y)}y
+ \right)-\psi_\chi(y)\notag\\
+ &\quad=\sum_{y<n\le u}
+ \Lambda(n)\chi(n)
+ c\left(\frac1n-\frac1u\right).
+ \label{eq:sharp-arith-identity}
+\end{align}
+对每一项 $y<n\le u$，
+\[
+ 0\le c\left(\frac1n-\frac1u\right)
+ =\frac{y(u-n)}{n(u-y)}\le1.
+\]
+又 $|\chi(n)|\le1$，
+$0\le\Lambda(n)\le\log n\le\log u$。
+区间 $(y,u]$ 最多有
+$u-y+1$ 个正整数，因而
+\begin{equation}\label{eq:sharp-arith-rem}
+ \left|
+ c\left(\frac{S_\chi(u)}u-\frac{S_\chi(y)}y\right)
+ -\psi_\chi(y)\right|
+ \le(\delta y+1)\log((1+\delta)y)
+ \le(\delta y+1)\log(2y).
+\end{equation}
+这一步在边界取整数时仍成立；
+不允许将最多 $u-y+1$ 个
+整数错误简化为 $u-y$ 个。
+
+\section{高阶零点核的精确二次消去}
+\begin{lemma}[二次差分核]
+\label{lem:sharp-kernel-secondorder}
+若 $\rho\in\mathbb C$、
+$\rho\ne0,1$、$\Re\rho\le1$，
+且 $0<\delta\le1/2$，则
+\begin{equation}\label{eq:sharp-kernel-secondorder}
+ \left|
+ \frac{1+\delta}{\delta}
+ \frac{(1+\delta)^{\rho-1}-1}{\rho-1}
+ -1\right|
+ \le2\delta|\rho|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 $1\le t\le1+\delta$，
+复变函数 $t\mapsto t^\rho$
+沿正实轴的导数为
+$\rho t^{\rho-1}$，其模
+不超过 $|\rho|$，
+故
+\[
+ |t^\rho-1|
+ \le|\rho|(t-1).
+\]
+定义
+\[
+ F(t)=\frac{t^{\rho-1}-1}{\rho-1}
+        +t^{-1}-1.
+\]
+直接求导（不丢失复指数项）：
+\[
+ F'(t)=t^{\rho-2}-t^{-2}
+       =\frac{t^\rho-1}{t^2}.
+\]
+于是 $F(1)=0$，
+$|F'(t)|\le|\rho|\delta$，
+积分给
+$|F(1+\delta)|\le|\rho|\delta^2$。
+最后恒等式
+\[
+ \frac{1+\delta}{\delta}F(1+\delta)
+ =\frac{1+\delta}{\delta}
+  \frac{(1+\delta)^{\rho-1}-1}{\rho-1}
+  -1
+\]
+成立，是因为
+$\frac{1+\delta}{\delta}
+ ((1+\delta)^{-1}-1)=-1$。
+因此左边模
+不超过 $(1+\delta)|\rho|\delta
+\le2|\rho|\delta$。
+\end{proof}
+
+对 $\Re\rho\in[1/2,1)$，
+$\rho$ 与 $\rho-1$ 都非零。
+由
+\eqref{eq:sharp-kernel-secondorder}
+和 $y^\rho=y\,y^{\rho-1}$ 得
+\begin{align}
+ &\left|
+ c\left(\frac{u^{\rho-1}}{\rho(\rho-1)}
+ -\frac{y^{\rho-1}}{\rho(\rho-1)}\right)
+ -\frac{y^\rho}{\rho}\right|\notag\\
+ &\qquad\le2\delta\,y^{\Re\rho}
+ =2\delta y\,y^{\Re\rho-1}.
+ \label{eq:sharp-zero-correction}
+\end{align}
+该计算直接在复平面完成，
+不会在 $\rho\to1$ 时
+产生虚假的 $1/|\rho-1|$ 爆炸。
+
+\section{主特征对数项也是可控的}
+\begin{lemma}[主项差分]
+\label{lem:sharp-principal-log}
+对 $y>0$、$\delta>0$，
+\begin{equation}\label{eq:sharp-principal-log}
+ \left|
+ \frac{(1+\delta)y}{\delta}
+ (\log((1+\delta)y)-\log y)-y\right|
+ \le\delta y.
+\end{equation}
+\end{lemma}
+\begin{proof}
+由
+$\frac{\delta}{1+\delta}\le
+\log(1+\delta)\le\delta$，
+乘以 $(1+\delta)/\delta$，
+得
+$1\le(1+\delta)\log(1+\delta)/\delta
+ \le1+\delta$。
+减去 $1$、乘以 $y$
+便是所需的绝对值界。
+\end{proof}
+
+\section{原源 \texorpdfstring{\texttt{SharpenS}}{SharpenS} 的精确常数}
+\begin{theorem}[双端显式公式到非平滑 Chebyshev 和]
+\label{thm:sharp-SharpenS-lean}
+设 $Z$ 是有限的真实零点集合，
+$m_\rho\ge1$ 为正整数重数，
+且 $1/2\le\Re\rho<1$。
+设 $K\in\mathbb C$、
+$E\ge0$，并假设对
+$t\in\{y,u\}$，$u=(1+\delta)y$，
+\begin{align}
+ &\left|
+ \frac{S_\chi(t)}t-K
+ -\mathbf1_{\chi=1}(\log t-1)
+ +\sum_{\rho\in Z}m_\rho
+  \frac{t^{\rho-1}}{\rho(\rho-1)}
+ \right|\le E.
+ \label{eq:sharp-input-two}
+\end{align}
+若 $y\ge2$、$0<\delta\le1/2$，
+则
+\begin{align}
+ &\left|
+ \psi_\chi(y)-\mathbf1_{\chi=1}y
+ +\sum_{\rho\in Z}
+  m_\rho\frac{y^\rho}{\rho}
+ \right|\notag\\
+ &\quad\le
+ \frac{4yE}{\delta}
+ +20\delta y\sum_{\rho\in Z}
+  m_\rho y^{\Re\rho-1}
+ +4(\delta y+1)\log(2y).
+ \label{eq:sharp-SharpenS-lean}
+\end{align}
+\end{theorem}
+\begin{proof}
+对 \eqref{eq:sharp-input-two}
+在 $t=u$ 与 $t=y$ 的两条等式相减，
+常量 $K$ 完全抵消。
+差的模由三角不等式至多 $2E$。
+差分系数
+$c=(1+\delta)y/\delta\le(3/2)y/\delta$，
+于是此项至多
+$3yE/\delta\le4yE/\delta$。
+算术侧用
+\eqref{eq:sharp-arith-rem}
+控制在 $(\delta y+1)\log(2y)$。
+主字符侧用
+\eqref{eq:sharp-principal-log}
+控制在 $\delta y$。
+零点侧逐个应用
+\eqref{eq:sharp-zero-correction}
+及重数非负，
+至多
+$2\delta y\sum m_\rho
+ y^{\Re\rho-1}$。
+因此得到更精确的中间界
+\[
+ \frac{3yE}{\delta}
+ +(\delta y+1)\log(2y)
+ +\delta y
+ +2\delta y\sum m_\rho
+  y^{\Re\rho-1}.
+\]
+由于 $y\ge2$，
+$\log(2y)\ge1$，
+$\delta y\le
+(\delta y+1)\log(2y)$。
+放大非负系数
+$3\le4$、
+$2\le20$、
+$1+1\le4$，
+即得 \eqref{eq:sharp-SharpenS-lean}。
+\end{proof}
+
+\section{与下一阶段远范围的严格接口}
+本章已经把
+\texttt{SharpenS} 的
+$4,20,4$ 常数独立写出。
+远范围 \texttt{PNTBAsm}
+还要取 $T=M^{12}$、
+$\delta=M^{-5}$，
+通过 \texttt{num\_main} 的
+显式阈值吸收，把
+$E$ 和
+$\sum_{\chi,\rho}m_\rho
+ y^{\Re\rho-1}$
+转换为可由
+\texttt{ZeroSum} 控制的相对误差。
+本章没有以 \texttt{SharpenS}
+替代下一层的量化范围核算。

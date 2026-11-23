@@ -1,4 +1,4 @@
-# GRH 500p 严格重构工作登记 · 持续更新至第十九批
+# GRH 500p 严格重构工作登记 · 持续更新至第二十批
 
 **日期**：2026-11-23  
 **分支**：main  
@@ -327,3 +327,22 @@ https://math.mit.edu/~drew/grh/ 。
 
 第19—80章共62章已组织为主入口；前1—18章未合订。GitHub Actions 若没有成功作业/产出的 PDF，不报告成功 XeLaTeX 或实际页数。本项目没有重新执行完整 Lean kernel 回放，不得混同公开外部核验。
 [第十九批审计](LEAN-SOURCE-AUDIT-07.md)。
+
+
+## 第二十批（2026-11-24）：第81—85章，PNT 近远范围及相对计数
+
+| 新章 | 独立纸面证明 / 已写数学归约 | 尚待核查的深层输入 |
+| --- | --- | --- |
+| 81 | `rangeA_far_term`、异常零近/远域分支、`PsiRelA` 近范围所有字符和常数，包含必要的 `etaM≥cη/M` | `PsiChiBound`、`etaOf_lower` 源的所有复分析叶证明 |
+| 82 | 数学完整证明 `PNTGlue.glue_ranges`，核对两个尺度及阈值覆盖 | `PsiRelB` 的远范围 `PNTBAsmA/B.num_main` 尚未完全展开 |
+| 83 | `abel_log`、`Fm_parts`、`abel_core` 的 `5DX/logX+40√X`，严格保留 `4√X logX` 素数幂修正 | \`Chebyshev.psi_le_const_mul_self\` 作为经典粗界明确引用；字符正交在下一章调用 |
+| 84 | `main_lower`、`exp_sum_le_min_exponent`、`small_terms(5632)`、`pi_core` 与 `PrimeCountOfPsi` 数学定量归约 | 深层 \`PsiRel\` 与 \`mainPsi_sum_some\` 的源级前提需继续逐层复核 |
+| 85 | 原始 `sharp_kernel`、`sharp_arith` 与 `differenced_explicit_formula`（`SharpenS`）的正确系数 | 双端光滑 Perron 显式公式 `ExplicitS` 仍须追踪矩形避零与边估计 |
+
+[第二十批审计](LEAN-SOURCE-AUDIT-08.md)。当前独立入口第19—86章，共68章；前1—18章未合订。静态/有限数值检查不能认证数学猜想已证，Actions 失败不能报告 PDF 生成。
+
+本项目每小时自动续推的任务已单独启用；每轮必须以真实 GitHub main 最新 HEAD 为准，避免累计页数或前一断点的重复承诺。
+
+| 86 | 对 `PNTPiA` 的素数幂全部分解、角色正交、异常二次主项逐一给出独立证明；严格核算 `4√X logX` | 不把本章基本算术计数当作深层 `PsiRelB` 已完成 |
+
+第二十批更新为第81—86章共6章，独立入口第19—86章共68章；所有正文与项目进度应以最新 GitHub 提交为准。

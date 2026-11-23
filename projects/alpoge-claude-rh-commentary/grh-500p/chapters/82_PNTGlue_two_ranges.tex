@@ -1,0 +1,123 @@
+% 第二十批第82章：严格对照 PNTGlue 的量词及指数合并。
+\chapter{大、小模数估计的无缝拼接：重证 \texorpdfstring{\texttt{PNTGlue.glue\_ranges}}{glue ranges}}
+\label{ch:pnt-glue-ranges}
+
+\begin{auditnote}
+本章原型为固定 Lean 源
+\texttt{PNTGlue.lean}
+（Git blob \texttt{6e6f6f96c860d401ccd24925673095ad549357e3}）；
+这一环节无新的零点定理，
+但需要严格区分
+$\exp(-c\sqrt{\log y})$
+与 $\exp(-c\log y/\log M)$
+两个不可互相随意替换的尺度。
+本章逐项证明其数学全称量词，
+不将大、小模数覆盖区间之间
+人为制造遗漏。
+\end{auditnote}
+
+\section{两个不同且覆盖全集的输入}
+令 $M\ge8$、$8\mid M$，$y\ge2$，
+\[
+ L=\log y\ge0,\quad
+ \ell=\log M>0,\quad
+ S(M,y)=\sum_{\chi\bmod M}
+ |\psi_\chi(y)-\Psi_\chi^{\mathrm{main}}(y)|,
+\]
+$\eta_M>0$ 是本项目固定的
+\texttt{etaOf M}。
+假设有\emph{统一}的
+$c_A,c,c'>0$ 和
+$A,A'\in\mathbb R$、$C_0\in\mathbb R$，
+满足两个完整量词分支：
+
+\emph{近范围输入 \texttt{PsiRelA}：}
+若 $\ell\le c_A\sqrt L$，则
+\begin{equation}\label{eq:pntglue-near-input}
+ S(M,y)\le
+ A\,y\,\eta_M\,e^{-c\sqrt L}.
+\end{equation}
+
+\emph{远范围输入 \texttt{PsiRelB}：}
+若
+$C_0\ell\log(\ell+2)\le L$
+且 $\ell>c_A\sqrt L$，则
+\begin{equation}\label{eq:pntglue-far-input}
+ S(M,y)\le
+ A'y\eta_M\,e^{-c'L/\ell}.
+\end{equation}
+这里的 $C_0$ 是可带符号的
+远范围阈值常数；最终定理
+沿源仅保留这个常数，
+而不凭空附加 $C_0\ge0$ 的假设。
+
+\begin{theorem}[严格双尺度合并]
+\label{thm:PNTGlue-complete}
+在以上输入下，记
+\[
+ d=\min(c,c')>0,\qquad
+ A_*=\max(A,0)+\max(A',0)\ge0.
+\]
+对所有 $M\ge8$、$8\mid M$、
+$y\ge2$、
+$C_0\ell\log(\ell+2)\le L$，
+均成立
+\begin{equation}\label{eq:pntglue-complete}
+ S(M,y)\le A_*y\eta_M
+ \left(e^{-dL/\ell}+e^{-d\sqrt L}\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+这里 $y>0$、$\eta_M>0$，
+两个指数均严格正。
+按实数三歧性，只存在两个互补分支：
+
+若 $\ell\le c_A\sqrt L$，
+由 \eqref{eq:pntglue-near-input}
+得到
+\[
+ S(M,y)\le A y\eta_M e^{-c\sqrt L}
+ \le A_*y\eta_M e^{-d\sqrt L},
+\]
+因为 $A\le\max(A,0)\le A_*$、
+$d\le c$ 以及 $\sqrt L\ge0$；
+再添加另一个非负项
+$A_*y\eta_M e^{-dL/\ell}$
+得到 \eqref{eq:pntglue-complete}。
+
+若 $\ell>c_A\sqrt L$，
+则阈值假设保证
+\eqref{eq:pntglue-far-input}
+适用。由 $d\le c'$、
+$L/\ell\ge0$ 得
+\[
+ S(M,y)\le A'y\eta_M e^{-c'L/\ell}
+ \le A_*y\eta_M e^{-dL/\ell}
+ \le A_*y\eta_M
+ (e^{-dL/\ell}+e^{-d\sqrt L}).
+\]
+两个分支覆盖所有模数，
+且同一个 $d,A_*,C_0$
+\emph{先于} $M,y$ 固定。
+所以原 \texttt{GlueOf} 蕴涵
+在数学层已完整证明。
+\end{proof}
+
+\section{把早期两条链路接回最终 PNT}
+第
+\ref{thm:pntnear-PsiRelA} 章
+给出近范围输入的纸面数学归约。
+远范围由原
+\texttt{PNTBAsm.psi\_relative\_far\_range}
+提供，需要：
+\texttt{ExplicitS} 的带重数
+平滑 Perron 显式公式、
+\texttt{SharpenS} 的双端去平滑、
+第 \ref{thm:ZSum-core-completed} 章
+以及 \texttt{PNTBAsmA/B}
+的数量级吸收。
+本章没有自行建立这些深层输入，
+因此虽 \texttt{GlueOf} 数学接口
+已经闭合，整条 \texttt{PsiRel}
+是否闭合仍取决于远范围
+内部所有证明义务。
