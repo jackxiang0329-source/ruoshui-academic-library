@@ -403,3 +403,15 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 - 第102章：精确 C0/C1、q≥512/256、主族 log^9 与非主 log^7，低端补全至 LogDensityM 的 (24,10)。只计同字符分隔见证，不计全零点真实重数。
 
 独立主入口第19—102章，共84章，前18章尚未合订。本轮的零密度证明保留经典主特征近一零域；不再将两个 count 的有限组合视为完全未展开，但 zFRDirichlet 其余叶、SiegelLower、整个全局算术—谱链仍需重构。未重新读取原 PDF，未运行 Lean kernel replay，未确认 XeLaTeX。详见 [LEAN-SOURCE-AUDIT-11.md](LEAN-SOURCE-AUDIT-11.md)。
+
+## 第三十批（2026-11-24）：第103—108章，经典零域和 Siegel 下界
+
+基线 23daf8d233a1d3abff5848c792c050ab4356029d。本轮新增6章，重新对照固定 Lean 的真实类型与主要证明。
+- 103：LocalZeros 的 11/10、3/5、1/5、1/10 半径及 C_L，Euler 三类正性、主极点上界。
+- 104：NoZeroComplex 和任意给定 δ 的 RealLargeT，严格处理 χ² 主/非主分支及主极点衰减。
+- 105：RealSmallT 的正贡献预算排除双零、重零、非实共轭零；TwoReal 全模数互斥，解除第56章局部前提。
+- 106：用去极点局部展开及紧性证明 ζ 窄零域，接通第75章 zFRDirichlet 六输入及第100章主检测。
+- 107：四因子 Euler 系数逐坏素数枚举，整余项，Cauchy Taylor 截断，得到 BqKey 同形显式常数。
+- 108：乘积主/非主两个分支、存在近一实零/不存在近一实零两个全局分支，推导 SiegelLower；常数保持非有效。
+
+独立入口第19—108章，共90章；前18章未合订。上述为数学重构，保留标准全平面解析延拓、Euler 乘积、复分析等基础定理。尚须复核第74章 LDerivNearOne、近范围 PsiChiBound、全局算术—谱/Theta 主链及此前所有接口，不能宣称整个 GRH 已闭合。未重新读取原 PDF，未运行本项目 Lean kernel replay、未确认成功 PDF。见 [LEAN-SOURCE-AUDIT-12.md](LEAN-SOURCE-AUDIT-12.md)。
