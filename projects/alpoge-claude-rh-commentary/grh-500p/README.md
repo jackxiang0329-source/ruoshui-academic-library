@@ -6,7 +6,7 @@
 
 ## 已推送的第四至二十批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--85 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--94 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -378,3 +378,8 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 
 **第86章补充（源 `PNTPiA.lean`）**：独立拆出所有 `p^k`、`k≥2`，证明 `P^*−π≤4√X logX`，并由有限单位群角色正交获得 `φ(M)ψ(X;M,b)=Σχχ(b^(-1))ψχ(X)`；异常实二次主项 `θ=χ₁(b)∈{±1}` 则给 `t−θt^β/β`。因此第84章中的两项算术输入不再留为单纯引用接口；更深的 `PsiRelB` 与 `ExplicitS` 仍未完全重构。
+
+
+## 第二十七批（2026-11-24）：第93—94章，矩形留数至 ExplicitS
+
+直接对照固定 Lean 源码及重新读取原稿第117—120页。第93章 93_PNTExplRectF_analytic_residues：解析差商、单双极留数及避零对数导数；第94章 94_PNTExplMain_explicitS_assembly：四边方向、尾部积分、精确常数及 ExplicitS 全量词条件式合成。参见 [LEAN-SOURCE-AUDIT-09.md](LEAN-SOURCE-AUDIT-09.md)。目前主入口第19—94章，共76章，前18章未合订；仍缺上游解析叶、零密度、Siegel 及全局 GRH 主链。本项目未完成 kernel replay、未确认 PDF 成功，基线 Actions 45281753184 failure。

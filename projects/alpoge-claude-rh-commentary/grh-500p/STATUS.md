@@ -389,3 +389,8 @@ https://math.mit.edu/~drew/grh/ 。
 - 实时 main 基线 `456a6dd35a2d271ad8b0b313a611fd254ec48906`；固定原 Lean commit `40e56bab026552e089d7afcfeff08d2defb9c005`；直接读取 `PNTExplLocL.lean` blob `08e7557d577b0a7b0a3638ca7afc1b20fddf18ff` 与 `PNTExplLoc.lean` blob `365ba981899769b51578238ca34eb658d116ed02`。
 - 新增 `chapters/92_PNTExplLocL_growth_landau.tex`，在原 `exLF_growth`、`exLF_lower` 与 `ex_landau_ord` 的明确前提下，独立计算中心下界 `1/10100`、圆盘增长 `B=Cg*M*(|t|+3)^2*10100`、`log B <= (log(Cg*10100)+3)log(M(|t|+2))`，由 Landau 接口同时得到局部带重数零点和正则对数导数界，统一常数 `180(log(Cg*10100)+3)`。
 - 主入口第19—92章，共74章；前18章未合订。保留 `exLF_growth`、`exLF_lower`、`landauLocal` 叶级证明、矩形留数、边界积分、截断误差与 Lean kernel replay；Actions 最新 `45271226794` 为 failure，未确认 PDF。
+
+
+## 第二十七批（2026-11-24）：第93—94章，矩形留数至 ExplicitS
+
+直接对照固定 Lean 源码及重新读取原稿第117—120页。第93章 93_PNTExplRectF_analytic_residues：解析差商、单双极留数及避零对数导数；第94章 94_PNTExplMain_explicitS_assembly：四边方向、尾部积分、精确常数及 ExplicitS 全量词条件式合成。参见 [LEAN-SOURCE-AUDIT-09.md](LEAN-SOURCE-AUDIT-09.md)。目前主入口第19—94章，共76章，前18章未合订；仍缺上游解析叶、零密度、Siegel 及全局 GRH 主链。本项目未完成 kernel replay、未确认 PDF 成功，基线 Actions 45281753184 failure。
