@@ -403,3 +403,14 @@ https://math.mit.edu/~drew/grh/ 。
 - 第97章：带真实解析阶数的有限因式分解、最大模、全纯对数及 Schwarz/Cauchy 得 N≤log B/log2 与 72logB/r。取 C_loc=180(log60600+3)，C_R=C_3=log2，补齐第92—94章所列对应数学输入。不是 Lean proof term 回放。
 
 现有第19—97章共79章；前18章尚未合订。尚需审计右侧平滑 Perron 恒等式、深层零密度、Siegel 及全局 RH/Dirichlet GRH 中文证明主链；未执行独立 Lean kernel replay，未确认 PDF 编译成功。[本批审计](LEAN-SOURCE-AUDIT-10.md)。
+
+## 第二十九批（2026-11-24）：第98—102章，Perron 与分隔零密度
+
+基线 a1a7e573c2f6e7e5de0f1bb6a7022ec9008060e2。直接读取原 Lean 固定提交的 PerronChi、PNTExplMainB、PNTDensSt、ZeroDetectionSecond、OneSubTwoCpowLower、PNTDensBlock、ZeroCountFirst、SecondBlockCount、PNTDensSpace、PNTDensDiv、PNTDens。
+- 第98章：连续 Fourier 核反演、复值绝对 Fubini、Mellin 逐项积分，精确权重 (y/n−1)_+；回填第94章 Perron 接口。在明确经典解析延拓与标准复分析/Fourier 定理下，ExplicitS 纸面链接通。
+- 第99章：非主周期尾、有限 Möbius 消去、J 块检测阈值 1/(2J)，无需大 q 门槛。
+- 第100章：主特征 N/2N 两族与交错级数、c=c0/24、q0=ceil(96/c0)；明确保留 zFRDirichlet 的主字符零域。
+- 第101章：最小公倍数计数、Hermitian Gram、两个吸收常数 87880000/c² 和 971882496、显式粗阈值。
+- 第102章：精确 C0/C1、q≥512/256、主族 log^9 与非主 log^7，低端补全至 LogDensityM 的 (24,10)。只计同字符分隔见证，不计全零点真实重数。
+
+独立主入口第19—102章，共84章，前18章尚未合订。本轮的零密度证明保留经典主特征近一零域；不再将两个 count 的有限组合视为完全未展开，但 zFRDirichlet 其余叶、SiegelLower、整个全局算术—谱链仍需重构。未重新读取原 PDF，未运行 Lean kernel replay，未确认 XeLaTeX。详见 [LEAN-SOURCE-AUDIT-11.md](LEAN-SOURCE-AUDIT-11.md)。
