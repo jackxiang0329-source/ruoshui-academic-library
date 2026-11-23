@@ -382,3 +382,10 @@ https://math.mit.edu/~drew/grh/ 。
 - 逐源读取固定 Lean `PNTExplBox.lean`，Git blob `587c1a432efa1a58b40764d4b417b35c3d9e9c0a`；新增 `chapters/91_PNTExplBox_local_to_global.tex`。
 - 独立证明七等分的15个圆盘覆盖、`30 C0` 单位高度窗带重数界、最近整数覆盖及 `180 C0 (T+1) log(M(T+2))` 全局零点位置数界；明确保留 `ex_local` 的局部圆盘估计和 `exLF_re_lt_one` 为解析输入。
 - 主入口第19—91章，共73章；前18章未合订。仍缺 `PNTExplLocL` 的 `ex_local` 解析叶证明、矩形积分与边界估计；未运行本项目 Lean kernel replay 或确认 XeLaTeX PDF 成功。
+
+
+## 第二十六批（2026-11-24）：第92章 PNTExplLocL 局部解析预算
+
+- 实时 main 基线 `456a6dd35a2d271ad8b0b313a611fd254ec48906`；固定原 Lean commit `40e56bab026552e089d7afcfeff08d2defb9c005`；直接读取 `PNTExplLocL.lean` blob `08e7557d577b0a7b0a3638ca7afc1b20fddf18ff` 与 `PNTExplLoc.lean` blob `365ba981899769b51578238ca34eb658d116ed02`。
+- 新增 `chapters/92_PNTExplLocL_growth_landau.tex`，在原 `exLF_growth`、`exLF_lower` 与 `ex_landau_ord` 的明确前提下，独立计算中心下界 `1/10100`、圆盘增长 `B=Cg*M*(|t|+3)^2*10100`、`log B <= (log(Cg*10100)+3)log(M(|t|+2))`，由 Landau 接口同时得到局部带重数零点和正则对数导数界，统一常数 `180(log(Cg*10100)+3)`。
+- 主入口第19—92章，共74章；前18章未合订。保留 `exLF_growth`、`exLF_lower`、`landauLocal` 叶级证明、矩形留数、边界积分、截断误差与 Lean kernel replay；Actions 最新 `45271226794` 为 failure，未确认 PDF。

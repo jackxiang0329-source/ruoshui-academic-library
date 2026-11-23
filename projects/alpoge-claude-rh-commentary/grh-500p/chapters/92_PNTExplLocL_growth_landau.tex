@@ -1,0 +1,201 @@
+% 第二十六批；固定 Lean commit 40e56bab026552e089d7afcfeff08d2defb9c005
+% PNTExplLocL.lean blob 08e7557d577b0a7b0a3638ca7afc1b20fddf18ff
+% PNTExplLoc.lean blob 365ba981899769b51578238ca34eb658d116ed02
+\chapter{局部零点盒的解析增长、中心下界与 Landau 预算}
+\label{ch:explicit-local-92}
+\begin{auditnote}
+本章逐式核对原始 Lean \texttt{PNTExplLocL.lean} 的
+\texttt{ex\_centre\_lower}、\texttt{ex\_log\_bound}、
+\texttt{ex\_local}。从两个\emph{明确列出的解析输入}推导
+局部圆盘带重数界及对数导数正则部分界，补上第91章的主要条件式
+解析归约。输入 \texttt{exLF\_growth}、
+\texttt{exLF\_lower} 及 Landau 局部引理的证明义务另列，
+不能将本章误记为完整 \texttt{ExplicitS} 或 GRH 证明。
+\end{auditnote}
+
+\section{与 Lean 声明相同的量词和函数}
+固定任意整数 $M\ge3$、模 $M$ 的 Dirichlet 特征 $\chi$
+和实数 $t$。记
+\[
+ F(z)=\mathrm{exLF}_{\chi}(z),\qquad
+ z_0=\frac{101}{100}+it,\qquad r=\frac25,\qquad
+ X=M(|t|+2).
+\]
+对 $F$ 的每个孤立零点 $\rho$，用 $m(\rho)$ 表示其
+解析零点阶数（正整数）。下述常数 $C_g\ge1$ 对
+\emph{所有} $M,\chi,z$ 统一，且假设：
+\begin{enumerate}
+\item $F$ 为整函数，在 $\Re z\ge\frac12$ 上满足
+\[
+ |F(z)|\le C_g M(1+|z|)^2 .
+ \tag{92.1}
+\]
+\item 对 $\Re z>1$，有原 \texttt{exLF\_lower} 形式
+\[
+ |F(z)|\ge
+ \min(1,|z-1|)\frac{\Re z-1}{\Re z}.
+ \tag{92.2}
+\]
+\end{enumerate}
+这两条是本章\emph{外部输入}；其适用域和主字符去极点
+规范必须与源 \texttt{PNTExplLF.lean} 保持一致。
+
+\begin{lemma}[中心非零与精确的 $10100$]\label{lem:centre-92}
+对任意 $t$，$|F(z_0)|\ge1/10100$。
+\end{lemma}
+\begin{proof}
+有 $\Re z_0=101/100$，且
+$|z_0-1|\ge|\Re(z_0-1)|=1/100$。
+因此 $\min(1,|z_0-1|)\ge1/100$；
+由 (92.2)
+\[
+ |F(z_0)|\ge\frac1{100}
+ \frac{1/100}{101/100}=\frac1{10100}>0.
+\]
+此估计与 $t$ 无关，因而可统一使用 Landau 引理。
+\end{proof}
+
+\begin{lemma}[圆盘上的相对增长]\label{lem:growth-92}
+设
+\[
+ B=C_g M(|t|+3)^2\cdot10100.
+\]
+则 $B\ge1$，且对 $|z-z_0|\le2/5$，
+\[
+ |F(z)|\le B|F(z_0)|.
+ \tag{92.3}
+\]
+\end{lemma}
+\begin{proof}
+在该圆盘上
+$\Re z\ge101/100-2/5=61/100>1/2$，
+并由三角不等式
+\[
+ |z|\le |z-z_0|+|z_0|
+ \le\frac25+\frac{101}{100}+|t|
+ <|t|+2.
+\]
+故 (92.1) 给出
+$|F(z)|\le C_gM(|t|+3)^2$。
+由引理 \ref{lem:centre-92}，
+$B|F(z_0)|\ge C_gM(|t|+3)^2$。
+$C_g\ge1$、$M\ge3$ 亦保证 $B\ge1$。
+\end{proof}
+
+\begin{lemma}[统一对数预算]\label{lem:log-budget-92}
+设 $K=C_g\cdot10100$。则
+\[
+ 0\le\log B\le(\log K+3)\log X .
+ \tag{92.4}
+\]
+\end{lemma}
+\begin{proof}
+$X=M(|t|+2)\ge6$，故 $\log X>1$。
+同时 $M\le X$、$|t|+3\le X$（后一不等式由
+$M\ge3$ 及 $|t|\ge0$ 得到），因此
+\[
+ B=K M(|t|+3)^2\le KX^3.
+\]
+$K\ge1$，从而
+$\log B\le\log K+3\log X
+\le(\log K+3)\log X$。
+由 $B\ge1$ 得 $\log B\ge0$。
+\end{proof}
+
+\section{Landau 局部引理与两个输出}
+以下是原 \texttt{PNTExplLoc.lean} 中
+\texttt{ex\_landau\_ord} 的精确调用接口。
+\begin{lemma}[Landau 局部输入]\label{lem:landau-input-92}
+设 $f$ 在闭圆盘 $\overline D(z_0,r)$ 的邻域全纯，
+$f(z_0)\ne0$，$r>0$，$B\ge1$，且
+$|f(z)|\le B|f(z_0)|$ 在闭圆盘成立。
+记 $Z$ 为 $\overline D(z_0,r/3)$ 中全部不同零点，
+$m_\rho$ 为零点阶数。则 $Z$ 有限，
+\[
+ \sum_{\rho\in Z}m_\rho\le\frac{\log B}{\log2},
+ \tag{92.5}
+\]
+且对 $|s-z_0|\le r/6$、$f(s)\ne0$，
+\[
+ \left|\frac{f'(s)}{f(s)}
+ -\sum_{\rho\in Z}\frac{m_\rho}{s-\rho}\right|
+ \le\frac{72\log B}{r}.
+ \tag{92.6}
+\]
+\end{lemma}
+\begin{auditnote}
+此引理并非本章从头重证：源文件先以解析零点因式分解
+$f=P g$、最大模原理得 $2^{\sum m_\rho}\le B$，
+再调用 \texttt{Formalism.ZF.landauLocal} 控制无零
+因子 $g$ 的对数导数。第66--67章讨论了相关
+Jensen/Landau 方法，但尚须逐语义核对该调用的
+所有开闭圆盘、导数和零点阶数条件。
+\end{auditnote}
+
+\begin{theorem}[原 \texttt{ex\_local} 的定量归约]
+\label{thm:ex-local-92}
+在 (92.1)、(92.2) 及引理
+\ref{lem:landau-input-92} 的条件下，
+取
+\[
+ C_{\mathrm{loc}}=180(\log(C_g\cdot10100)+3)>0.
+\]
+对所有 $M\ge3$、$\chi,t$，令 $Z_t$ 为闭圆盘
+$\overline D(z_0,2/15)$ 中 $F$ 的全部不同零点，
+则 $Z_t$ 有限，并且
+\[
+ \sum_{\rho\in Z_t}m(\rho)
+ \le C_{\mathrm{loc}}\log(M(|t|+2)),
+ \tag{92.7}
+\]
+以及对所有 $s\in\overline D(z_0,1/15)$、
+$F(s)\ne0$，
+\[
+ \left|\frac{F'(s)}{F(s)}
+ -\sum_{\rho\in Z_t}\frac{m(\rho)}{s-\rho}\right|
+ \le C_{\mathrm{loc}}\log(M(|t|+2)).
+ \tag{92.8}
+\]
+\end{theorem}
+\begin{proof}
+由引理 \ref{lem:centre-92} 与
+\ref{lem:growth-92}，可将
+引理 \ref{lem:landau-input-92} 应用于
+$f=F$、$r=2/5$、上述 $B$。
+此时 $r/3=2/15$、$r/6=1/15$，
+故 Landau 引理的零点集合恰为 $Z_t$，不遗漏边界。
+由 $\log2>1/2$，
+\[
+ \sum_{\rho\in Z_t}m(\rho)
+ \le\frac{\log B}{\log2}
+ \le2\log B
+ \le2(\log K+3)\log X
+ \le C_{\mathrm{loc}}\log X.
+\]
+另一方面，$72/r=180$，故
+\[
+ \left|\frac{F'(s)}{F(s)}
+ -\sum_{\rho\in Z_t}\frac{m(\rho)}{s-\rho}\right|
+ \le180\log B
+ \le180(\log K+3)\log X,
+\]
+正是 (92.8)。常数只依赖统一的 $C_g$，
+并不依赖 $M,\chi,t$。
+\end{proof}
+
+\section{与第91章的接口及未闭合事项}
+第91章的假设 (91.1) 现在可以\emph{条件式}地由
+(92.7) 提供，且 (92.8) 额外提供后续矩形边界估计所需的
+局部对数导数减极点界。需注意第91章的
+$C_0$ 可取 $C_{\mathrm{loc}}$，
+因此其全局 $180C_0$ 不是本章的 $180$：
+两个因子分别来自 Landau 预算与圆盘覆盖，不可合并省略。
+
+尚未在本章独立证明：
+\texttt{exLF\_growth}、\texttt{exLF\_lower}、
+\texttt{Formalism.ZF.landauLocal} 的完整源级叶证明；
+\texttt{PNTExplRectF} 的矩形留数及
+\texttt{PNTExplEdge} 的边界积分；
+\texttt{PNTExplMainB} 的截断误差。
+此处没有执行 Lean kernel replay 或 XeLaTeX 编译，
+更不构成 Dirichlet GRH 的独立证明。
