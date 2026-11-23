@@ -415,3 +415,15 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 - 108：乘积主/非主两个分支、存在近一实零/不存在近一实零两个全局分支，推导 SiegelLower；常数保持非有效。
 
 独立入口第19—108章，共90章；前18章未合订。上述为数学重构，保留标准全平面解析延拓、Euler 乘积、复分析等基础定理。尚须复核第74章 LDerivNearOne、近范围 PsiChiBound、全局算术—谱/Theta 主链及此前所有接口，不能宣称整个 GRH 已闭合。未重新读取原 PDF，未运行本项目 Lean kernel replay、未确认成功 PDF。见 [LEAN-SOURCE-AUDIT-12.md](LEAN-SOURCE-AUDIT-12.md)。
+
+## 第三十一批（2026-11-24）：第109—114章，近一导数、平滑和、Siegel–Walfisz 与近范围
+
+基线 6e74cfc51e3154cd78a7146c1df2cea73d771b64。本轮六章直接以固定 Lean 原源码的接口为对照。
+- 109：完整周期 Abel 截断与 Cauchy 圆盘，精确常数 76e^(3/2)，接通第74章 ExcBound，保留 Siegel 非有效性。
+- 110：21/20 中心、11/20 外半径、真实重数；例外零精确抵消，其他零点距离 c/(3L)，补漏圆盘外例外项；另证模1去主极点复模长界。
+- 111：有限矩形四边与绝对尾部，左边避开例外零并补记落在矩形外的零项，证明 SmoothChi；主字符独立二阶极点留数，补 GzPNT。
+- 112：复值差分精确核，异常零的 (1−β) 分母消去，坏素因子计数、统一指数吸收，证明 PsiChiBound。
+- 113：q≤(log x)^A 的 Siegel–Walfisz 字符与算术级数 Chebyshev 估计，有限小尺度补全。
+- 114：eOf 优先选择、etaOf_lower/etaOf_far，补齐第81章 PsiRelA 两项明确前件。
+
+入口第19—114章，共96章，前18章尚未合订。标准全平面解析延拓、Euler 乘积、复分析与有限字符正交明确引用；尚须逐项复查远范围的 Deuring–Heilbronn 与 PNTAPRelW 接口，随后集中全局算术—谱、Theta 与上同调。原 PDF 本轮未重读，未运行本工程 Lean kernel replay，未确认 PDF 编译成功。[源码审计](LEAN-SOURCE-AUDIT-13.md)。
