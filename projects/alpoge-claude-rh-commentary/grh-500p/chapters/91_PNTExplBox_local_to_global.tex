@@ -1,0 +1,128 @@
+% 第二十五批：原始 PNTExplBox.lean，固定 commit 40e56bab026552e089d7afcfeff08d2defb9c005
+% 原始 Git blob 587c1a432efa1a58b40764d4b417b35c3d9e9c0a
+\chapter{零点盒的有限覆盖、带重数窗口与全局计数}
+\label{ch:explicit-box-91}
+\begin{auditnote}
+本章对照原始 Lean 的 \texttt{exbox\_round\_abs\_le}、
+\texttt{exbox\_mem\_ball}、\texttt{exbox\_window} 与
+\texttt{ex\_box}，给出有限覆盖的独立数学证明。
+\texttt{ex\_local} 的局部圆盘零点重数估计是本章明确保留的解析输入；
+其本身的独立证明仍须追溯 \texttt{PNTExplLocL}。
+\end{auditnote}
+\section{局部零点输入与圆盘包含}
+设 $M\ge3$，$\chi$ 是模 $M$ 的 Dirichlet 特征。
+令 $F_\chi=\mathrm{exLF}_\chi$ 为源文件使用的整函数，
+$m_\chi(\rho)=\mathrm{exOrd}_\chi(\rho)$ 为零点的正整数阶数。
+假设存在统一常数 $C_0>0$，对任意实数 $u$，
+闭圆盘
+\[
+ B_u=\{z\in\mathbb C:|z-(101/100+iu)|\le2/15\}
+\]
+内 $F_\chi$ 的不同零点构成有限集 $D_u$，并满足
+\[
+ \sum_{\rho\in D_u}m_\chi(\rho)
+ \le C_0\log\bigl(M(|u|+2)\bigr). \tag{91.1}
+\]
+这正是源 \texttt{ex\_local} 被调用的部分，不是本章推导的结论。
+还使用源引理：$F_\chi(\rho)=0\Rightarrow\Re\rho<1$。
+
+\begin{lemma}[七等分圆盘覆盖]
+若 $F_\chi(\rho)=0$、$\Re\rho\ge9/10$ 且
+$|\Im\rho-u|\le1/14$，则 $\rho\in B_u$。
+\end{lemma}
+\begin{proof}
+由 $9/10\le\Re\rho<1$，
+$|\Re\rho-101/100|\le11/100$，故
+\[
+ |\rho-(101/100+iu)|^2
+ \le(11/100)^2+(1/14)^2
+ <(2/15)^2.
+\]
+严格数值比较可直接交叉相乘验证。
+\end{proof}
+
+\begin{lemma}[长度为二的高度窗]
+令 $Z$ 为满足 $F_\chi(\rho)=0$ 与 $\Re\rho\ge9/10$
+的任意有限零点位置集合。则对所有 $t\in\mathbb R$，
+\[
+ \sum_{\substack{\rho\in Z\\|\Im\rho-t|\le1}}m_\chi(\rho)
+ \le30C_0\log\bigl(M(|t|+2)\bigr). \tag{91.2}
+\]
+\end{lemma}
+\begin{proof}
+对每个被计数的 $\rho$，选取最接近
+$7(\Im\rho-t)$ 的整数 $k$。因为
+$|7(\Im\rho-t)|\le7$，取最近整数可令 $-7\le k\le7$，
+并有 $|\Im\rho-(t+k/7)|\le1/14$。
+于是该零点属于 $D_{t+k/7}$。
+将集合并的带重数和以十五个集合各自的和为上界，
+即使同一零点被多次覆盖也只会增加右端。
+对于 $|k|\le7$，
+\[
+ |t+k/7|\le|t|+1,\qquad
+ M(|t+k/7|+2)\le M(|t|+3)
+ \le[M(|t|+2)]^2,
+\]
+最后一个不等式由 $M\ge3$ 直接成立。
+取对数并用 (91.1)，每个圆盘贡献至多
+$2C_0\log(M(|t|+2))$；十五个圆盘给出 $30C_0$。
+\end{proof}
+
+\section{从局部窗口到完整有限零点盒}
+\begin{theorem}[零点盒的条件式构造]\label{thm:ex-box-91}
+在上述局部输入下，取 $C=180C_0$。
+对任意 $T\ge0$，存在有限集合 $Z_T$，恰好包含所有
+\[
+ F_\chi(\rho)=0,\qquad \Re\rho\ge9/10,\qquad|\Im\rho|\le T
+\]
+的不同零点位置，并且
+\[
+ \sum_{\substack{\rho\in Z_T\\|\Im\rho-t|\le1}}m_\chi(\rho)
+ \le C\log(M(|t|+2)),\tag{91.3}
+\]
+\[
+ |Z_T|\le C(T+1)\log(M(T+2)).\tag{91.4}
+\]
+\end{theorem}
+\begin{proof}
+令 $N=\lceil T\rceil\ge0$。构造
+\[
+ Z_T=\left(\bigcup_{k=-7N}^{7N}D_{k/7}\right)
+ \cap\{\rho:F_\chi(\rho)=0,\ \Re\rho\ge9/10,\
+ |\Im\rho|\le T\}.
+\]
+有限性来自有限个有限圆盘集合。若 $\rho$ 满足右端
+全部条件，则选择最近整数 $k$ 于 $7\Im\rho$，
+由 $|\Im\rho|\le T\le N$ 知 $|k|\le7N$，
+由上一引理的圆盘包含证明可知 $\rho\in D_{k/7}$；
+故该集合没有遗漏任何目标零点。
+式 (91.3) 直接由 (91.2) 及 $30C_0\le180C_0$。
+
+每个目标零点的重数至少为一，故
+$|Z_T|\le\sum_{\rho\in Z_T}m_\chi(\rho)$。
+再以最近整数 $j$ 于 $\Im\rho$ 将 $Z_T$ 覆盖于
+$-N\le j\le N$ 的 $2N+1$ 个高度窗
+$|\Im\rho-j|\le1$。由 (91.2)，
+\[
+ |Z_T|\le
+ \sum_{j=-N}^{N}30C_0\log(M(|j|+2)).
+\]
+由于 $|j|\le N<T+1$，有
+\[
+ M(|j|+2)\le M(T+3)\le[M(T+2)]^2,
+\]
+所以各项不超过 $60C_0\log(M(T+2))$。
+最后 $2N+1<2T+3\le3(T+1)$（$T\ge0$），
+得到 (91.4)。
+\end{proof}
+
+\section{源码对应及未闭合义务}
+原始 \texttt{PNTExplBox.lean} 中的局部窗常数为
+$30C_0$，全局常数为 $180C_0$，而非将不同零点位置数
+误当作带重数总数。源文件对每个 $M,\chi,T$ 的量词顺序为
+统一存在 $C>0$，随后逐模数、逐字符、逐高度构造 $Z_T$；
+本章沿用该顺序。源 \texttt{ex\_local} 的全局统一常数、
+$F_\chi$ 整性和 $\Re\rho<1$ 仍是明确依赖。
+本章不包含 \texttt{PNTExplRectF} 的留数积分、
+\texttt{PNTExplEdge} 的边界误差、\texttt{exm\_core}，
+也不构成完整 \texttt{ExplicitS} 或 GRH 的独立证明。
