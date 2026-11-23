@@ -375,3 +375,10 @@ https://math.mit.edu/~drew/grh/ 。
 - 直接核对原 Lean `PNTExplPick.lean`，固定提交 `40e56bab026552e089d7afcfeff08d2defb9c005`，blob `d1c3e37e69863d6250da474b36595c859d71bb53`。
 - 新增 `chapters/90_PNTExplPick_finite_avoidance.tex`：独立证明 `ex_pick` 的鸽巢引理；在明确假设 `ex_box` 的条件下推导 `ex_choose`，精确保留 `C=8(4C0+1)`、`δ=κ/(8(N+1))`、`T≤T'≤T+1`、竖/横两种避零距离及盒外高度差。
 - 独立入口第19—90章共72章；`ex_box`、`ex_rect_Fchi`、`exm_core` 和 Lean kernel replay 未完成。没有 XeLaTeX 成功证据，不报告 PDF 页数。
+
+
+## 第二十五批（2026-11-24）：第91章 PNTExplBox 局部到全局零点盒
+
+- 逐源读取固定 Lean `PNTExplBox.lean`，Git blob `587c1a432efa1a58b40764d4b417b35c3d9e9c0a`；新增 `chapters/91_PNTExplBox_local_to_global.tex`。
+- 独立证明七等分的15个圆盘覆盖、`30 C0` 单位高度窗带重数界、最近整数覆盖及 `180 C0 (T+1) log(M(T+2))` 全局零点位置数界；明确保留 `ex_local` 的局部圆盘估计和 `exLF_re_lt_one` 为解析输入。
+- 主入口第19—91章，共73章；前18章未合订。仍缺 `PNTExplLocL` 的 `ex_local` 解析叶证明、矩形积分与边界估计；未运行本项目 Lean kernel replay 或确认 XeLaTeX PDF 成功。
