@@ -169,7 +169,7 @@ def test_prime_injection():
 def static_tex_inputs():
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     paths = re.findall(r"\\input\{([^}]+)\}", main)
-    assert len(paths) >= 48, paths
+    assert len(paths) >= 51, paths
     for path in paths:
         file = ROOT / (path + ".tex")
         assert file.is_file(), path

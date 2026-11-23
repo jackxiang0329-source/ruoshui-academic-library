@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十六批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至十七批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十六批正文与可复现源码
+## 已推送的第四至十七批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--66 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--69 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -55,6 +55,11 @@
 - `chapters/64_dh_hyperbola_400.tex`：独立证明 Dirichlet 双曲线卷积估计、DHHyper 的 400 余项和素数幂系数比较
 - `chapters/65_DHPrime_complete_assembly.tex`：完整合成异常零 L(1) 上界、Mertens 权重与 DHHyper 到 DHPrime 的统一高阶导数界
 - `chapters/66_Jensen_landau_zero_count.tex`：独立使用 Jensen 公式证明 Landau 局部零点重数总数不超过 log B/log 2
+- `chapters/67_LandauLocal_full_72.tex`：零点因式分解、最大模、解析对数与 Schwarz/Cauchy，不借助 RH/GRH 完整重证 `DHCauchy` 的 `72log B/r`
+- `chapters/68_DHLocal_complete_source_math.tex`：从主/非主字符增长、中心逆值 `1/26`、`DHCauchy` 合成 `DHLocal`，明确保留经典非零线
+- `chapters/69_DHIneqF_multiset_full.tex`：四族真实零点重数、一次删项、匹配/失配极点，完整归约 `DHIneqF` 的实部及范数双预算
+- `LEAN-SOURCE-AUDIT-05.md`：第十七批固定 Lean 源码路径/SHA、独立数学子证明与仍缺的 Turán 终端组合审计
+- `scripts/check_landau_DHLocal_DHIneqF_regression.py`：有限解析模型、极点匹配及高度对数一致性诊断（非证明）
 - `LEAN-SOURCE-AUDIT-04.md`：第十六批原始 Lean SHA、独立数学证明节点、2026-11-23 外部机器验证与人工论文进度辨析
 - `scripts/check_DHPrime_Jensen_regression.py`：离散 Gamma、Jensen 多项式样例与素数权重有限诊断（非证明）
 - `LEAN-SOURCE-AUDIT-03.md`：第十五批固定原始 Lean 文件 SHA、数学证明状态与尚缺的复合接口
@@ -279,3 +284,18 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 项目现有第19—66章，共48章。前1—18章尚未合订。本项目没有自己重新执行完整 Lean 编译或 kernel replay；对原作者形式化的外部机器验证归功于外部审计者。无成功 GitHub Actions 的 XeLaTeX 日志不报实际 PDF 页数。具体见 [LEAN-SOURCE-AUDIT-04.md](LEAN-SOURCE-AUDIT-04.md)。
 
 项目“最终独立中文证明完成时间”不作不可靠预测；以**未闭合引理与真实数学责任清单**，而不是页数或章数作评估。
+
+
+## 第十七批：从 LandauLocal3 补齐到 DHIneqF 的数学接口
+
+本批直接对照固定 original Lean 源中的 `ExistsLocalZeroExpansionOfBound.lean`、`LogDerivBound.lean`、`PNTDHLocalA/B.lean`、`PNTDHLocal.lean`、`PNTDHIneqF.lean`、`PNTDHIneqFA/B.lean`，重构完成第67—69章。
+
+**第67章**：从零点有限因式分解 `f=P h` 出发，在外圆周上用 `|P|≥(2r/3)^ν`，在中心用 `|P(z0)|≤(r/3)^ν`，再由最大模原则得到 `2^ν≤B`。对无零因子 h 取归一化解析对数，用 Schwarz 引理重证 Borel–Carathéodory 型估计，Cauchy 导数界给 `|h'/h|≤24logB/(r/3)=72logB/r`。这补齐了第66章之前明确留下的正则部分缺口，`DHCauchy` 的完整**数学内容**已经重证。
+
+**第68章**：采用经典 Dirichlet L 函数在 `Re s≥1` 的无零线作为明确引用（不是 GRH），独立从非主字符周期 Abel 求和和主字符 ζ 解析延拓取得 `Re s≥1/2` 的增长，证明圆心 `26/25+it` 处主/非主 L 的逆值统一不大于26，选 `K=10400`、`C_L=150(log10400+2)`，推导真实 `DHLocal` 的有限零点/重数、主极点校正和 `25^k` 界。该数学常数是本稿可验证的选择；原 Lean 选 `max(10400,52C0)`，不能说两条代码使用了同一常数见证。
+
+**第69章**：把四族带重数的局部零点转换成两套严格预算：一阶实部和利用 `DHPos` 丢弃非负的第一、二族；高阶范数利用 `DHDom` 控制第三、四族。例外零只删一份，失配时 `|Imρ|≥1/8` 给 `8^j`，从而得真实 `DHIneqF` 的统一 `C_I=8C_L+1`。这是数学等价归约，不是已经重新执行 Lean 证明。
+
+因此，`DHTuran2`（第60章）、`DHPos/DHDom`（第61章）、`DHPrime`（第65章）、`DHCauchy/DHLocal`（第67—68章）、`DHIneqF`（第69章）已有详细中文纸面论证。**下一个高优先级任务**是源 `deuring_heilbronn_finish_turan` 把三大接口合成 `B=3` 的全部定量细节；更大 RH/Dirichlet GRH 主链的人工独立完稿仍未完成。
+
+[本批真实 Lean 路径与数学状态](LEAN-SOURCE-AUDIT-05.md)。当前独立子工程第19—69章，共51章；前1—18章未合订。尚未重新执行本工程的 Lean kernel replay，XeLaTeX PDF 仅以实际成功构建为准。

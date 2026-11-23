@@ -1,0 +1,358 @@
+% 第十七批第68章：完整纸面组装 DHCauchy -> DHLocal；显式列出经典 Re(s)>=1 无零输入。
+\chapter{从局部 Landau 到 Dirichlet \texorpdfstring{\texttt{DHLocal}}{DHLocal}：统一几何、增长与全部常数}
+\label{ch:dh-local-full-assembly}
+
+\begin{auditnote}
+固定 Lean \texttt{PNTDHLocalA.lean}、
+\texttt{PNTDHLocalB.lean}、
+\texttt{PNTDHLocal.lean}
+使用
+$r=12/25$、$z_t=26/25+it$，
+$K=\max(10400,52C_0)$，
+$C=150(\log K+2)$。
+在第 \ref{ch:landau-local-full} 章
+完整证明的 \texttt{DHCauchy}
+数学结果上，本章对主、非主字符
+分别证明中心非零和相对增长，
+明确写出经典 Dirichlet $L$ 函数
+$\Re s\ge1$ 无零性作为独立解析输入。
+给出直接有效的 $K=10400$
+选择，其余证明不预设 RH/GRH。
+\end{auditnote}
+
+\section{所需的经典线边界及三个全局量}
+固定模 $M\ge3$、字符 $\psi\bmod M$、
+$t\in\mathbb R$。定义
+\[
+ z_t=\frac{26}{25}+it,\quad
+ R=\frac{12}{25},\quad
+ X=M(|t|+2)\ge6,\quad
+ K=10400,\quad C=150(\log K+2).
+\]
+在 $|z-z_t|\le R$ 内，
+\begin{equation}\label{eq:DHLocal-geometry}
+ \Re z\ge\frac{14}{25}>\frac12,
+ \qquad
+ 1+|z|\le2(|t|+2).
+\end{equation}
+确实，
+$\Re z\ge\Re z_t-R$；
+并由三角不等式
+$|z|\le|z_t|+R\le26/25+|t|+12/25$
+得到第二式。
+
+本章唯一\emph{必须另外引用的经典线边界}
+是：
+\begin{quote}
+非主 Dirichlet $L(s,\psi)$
+及去掉 $s=1$ 极点的主 Dirichlet
+$L$ 函数在 $\Re s\ge1$ 无零；
+特别，主字符所配去极点整函数
+在 $s=1$ 也不为零。
+\end{quote}
+这个结论来自经典素数定理型无零线理论，
+不能由 Jensen 圆盘估计自动证明。
+本文将其记为前提 $(\mathrm{ZF1})$。
+
+\section{从周期 Abel 求和独立给出非主增长}
+\begin{lemma}[非主字符的初等垂直增长]
+\label{lem:DHLocal-nontrivial-growth}
+对 $\psi\ne1$、$\Re s=b\ge1/2$，
+\begin{equation}\label{eq:DHLocal-nontrivial-growth}
+ |L(s,\psi)|\le2M(1+|s|).
+\end{equation}
+\end{lemma}
+\begin{proof}
+非主字符一个整周期和为零。
+令 $A(u)=\sum_{1\le n\le u}\psi(n)$，
+则 $|A(u)|\le M$，且 $A(M)=0$。
+Dirichlet 级数在 $\Re s>0$
+的 Abel 解析延拓写为
+\[
+ L(s,\psi)
+ =\sum_{n\le M}\psi(n)n^{-s}
+  +s\int_M^\infty A(u)u^{-s-1}\,du.
+\]
+由绝对值估计，
+\[
+ |L(s,\psi)|\le
+ \sum_{n\le M}n^{-b}
+ +\frac{|s|M^{1-b}}b
+ \le M+2M|s|
+ \le2M(1+|s|).
+\]
+此处 $b\ge1/2$、$M^{1-b}\le M$
+以及 $M\ge1$ 足以覆盖全部区域，
+没有使用零点位置假设。
+\end{proof}
+
+\section{主特征消极点后的全局增长}
+令 $\chi_0$ 为模 $M$ 主字符，定义
+\[
+ F_M(s)=(s-1)L(s,\chi_0)
+ =\bigl((s-1)\zeta(s)\bigr)
+   \prod_{p\mid M}(1-p^{-s}),
+\]
+并在 $s=1$ 按解析延拓取值
+$F_M(1)=\prod_{p\mid M}(1-p^{-1})\ne0$。
+
+\begin{lemma}[不依赖深层估计的主支增长]
+\label{lem:DHLocal-principal-growth}
+对 $\Re s\ge1/2$，
+\begin{equation}\label{eq:DHLocal-principal-growth}
+ |F_M(s)|\le4M(1+|s|)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+在 $\Re s>0$ 使用 Euler 求和所得的
+$\zeta$ 解析延拓恒等式
+\[
+ \zeta(s)=\frac{s}{s-1}
+ -s\int_1^\infty\{u\}u^{-s-1}\,du,
+\]
+其中 $s=1$ 处以乘上 $s-1$
+的全纯延拓解释。
+若 $\Re s=b\ge1/2$，由
+$0\le\{u\}<1$ 与
+$\int_1^\infty u^{-b-1}du=b^{-1}$，
+\[
+ |(s-1)\zeta(s)|
+ \le|s|+\frac{|s||s-1|}b
+ \le|s|+2|s|(|s|+1)
+ \le4(1+|s|)^2.
+\]
+另一方面，对每个 $p\mid M$，
+$|1-p^{-s}|\le1+p^{-1/2}\le p$，
+故
+\[
+ \left|\prod_{p\mid M}(1-p^{-s})\right|
+ \le\prod_{p\mid M}p\le M.
+\]
+两者相乘得到断言。
+\end{proof}
+
+\section{中心值非零和绝对常数的实际来源}
+\begin{lemma}[中心 Dirichlet 函数逆界]
+\label{lem:DHLocal-center-inverse}
+对任意字符 $\psi\bmod M$ 与实数 $t$，
+\begin{equation}\label{eq:DHLocal-center-inverse}
+ |L(z_t,\psi)|\ge\frac1{26}.
+\end{equation}
+并且
+$|F_M(z_t)|\ge1/650$。
+\end{lemma}
+\begin{proof}
+因为 $\Re z_t=26/25>1$，
+Euler 乘积的绝对收敛逆级数给
+\[
+ \frac1{L(z_t,\psi)}
+ =\sum_{n\ge1}\frac{\mu(n)\psi(n)}{n^{z_t}}.
+\]
+因此
+\[
+ \left|\frac1{L(z_t,\psi)}\right|
+ \le\sum_{n\ge1}n^{-26/25}
+ =\zeta(26/25)
+ \le1+\int_1^\infty u^{-26/25}du
+ =26.
+\]
+逆级数与 Euler 乘积同时保证
+中心值非零，故得到第一式。
+再利用
+$|z_t-1|\ge\Re(z_t-1)=1/25$，
+有
+$|F_M(z_t)|=|z_t-1|\,|L(z_t,\chi_0)|
+\ge1/650$。
+\end{proof}
+
+\begin{lemma}[主非主两支共用的相对增长]
+\label{lem:DHLocal-relative-growth}
+对 $|z-z_t|\le12/25$，有
+\begin{align}
+ |L(z,\psi)|&\le
+ KX^2|L(z_t,\psi)|
+ &&\text{若 $\psi\ne1$},
+ \label{eq:DHLocal-relative-nontriv}\\
+ |F_M(z)|&\le
+ KX^2|F_M(z_t)|
+ &&\text{若 $\psi=1$}.
+ \label{eq:DHLocal-relative-principal}
+\end{align}
+其中 $K=10400$，与所有
+$M,\psi,t,z$ 无关。
+\end{lemma}
+\begin{proof}
+非主支由引理
+\ref{lem:DHLocal-nontrivial-growth}
+及 \eqref{eq:DHLocal-geometry}，
+\[
+ |L(z,\psi)|\le2M(1+|z|)
+ \le4M(|t|+2)=4X.
+\]
+另一方面
+$KX^2|L(z_t,\psi)|
+\ge KX^2/26$。
+因 $X\ge6$ 且
+$K=10400\ge104$，
+有 $4X\le KX^2/26$，
+非主结论成立。
+
+主支由
+\ref{lem:DHLocal-principal-growth}
+与几何界，
+\[
+ |F_M(z)|\le16M(|t|+2)^2.
+\]
+中心值下界给
+$KX^2|F_M(z_t)|\ge
+ K M^2(|t|+2)^2/650$。
+因 $K/650=16$、$M\ge1$，
+右边不小于上述 $16M$ 主项，
+主支亦成立。
+\end{proof}
+
+\section{完整转换到 \texorpdfstring{\texttt{DHLocal}}{DHLocal} 的数学类型}
+\begin{theorem}[经典无零线前提下的统一局部估计]
+\label{thm:DHLocal-source-full}
+采用经典无零线前提 $(\mathrm{ZF1})$。
+存在绝对常数
+\[
+ C=150\bigl(\log10400+2\bigr)>0
+\]
+使对每个 $M\ge3$、字符
+$\psi\bmod M$、$t\in\mathbb R$，
+存在有限零点集 $Z$ 及真实阶数
+$m(\rho)\ge1$，满足
+\begin{align}
+ &\rho\in Z\iff
+ |\rho-z_t|\le4/25,\quad
+ \rho\ \text{为 $L(s,\psi)$ 的零点},
+ \label{eq:DHLocal-final-Z}\\
+ &\Re\rho<1\quad(\rho\in Z),\qquad
+ \sum_{\rho\in Z}m(\rho)
+ \le C\log X,
+ \label{eq:DHLocal-final-count}
+\end{align}
+以及对所有 $k\ge0$、
+$1<\Re s$、$|s-z_t|\le1/25$
+的统一界
+\begin{align}
+ \Biggl|
+  &\frac{(-1)^k}{k!}D_\psi^{(k)}(s)
+   -\mathbf1_{\psi=1}
+     \frac1{(s-1)^{k+1}}
+   +\sum_{\rho\in Z}
+     \frac{m(\rho)}{(s-\rho)^{k+1}}
+ \Biggr|
+ \le C\log X\;25^k,
+ \label{eq:DHLocal-final-bound}
+\end{align}
+其中 $D_\psi=-L'/L$，
+主字符的 $s=1$ 极点不计入 $Z$。
+\end{theorem}
+\begin{proof}
+非主字符取 $f=L(s,\psi)$；
+主字符取 $f=F_M(s)$。
+它们在中心 $z_t$ 非零，
+且由引理
+\ref{lem:DHLocal-relative-growth}
+均满足闭圆盘半径 $12/25$
+上的相对增长
+$|f|\le B|f(z_t)|$，
+其中
+$B=KX^2\ge1$。
+所以第 \ref{thm:landau-local-72} 章
+的完整局部复分析定理给
+$\rho$ 的半径
+$(12/25)/3=4/25$，
+标准导数作用点半径
+$(12/25)/12=1/25$。
+
+由定理
+\ref{thm:landau-local-72}，
+\[
+ \sum_\rho m(\rho)
+ \le\frac{\log B}{\log2},
+\]
+而且先得到去极点对数导数在
+$|z-z_t|\le2/25$ 上的界
+\[
+ \left|\frac{f'(z)}{f(z)}
+ -\sum_\rho\frac{m(\rho)}{z-\rho}\right|
+ \le150\log B.
+\]
+对以 $s$ 为中心、半径
+$1/25$ 的闭圆应用 Cauchy
+高阶导数估计（由于
+$|s-z_t|\le1/25$，
+该圆包含于 $|z-z_t|\le2/25$），
+得到
+\begin{equation}\label{eq:DHLocal-Cauchy-iterate}
+ \left|\frac{(-1)^k}{k!}
+  \left(\frac{f'}f
+    -\sum_{\rho\in Z}
+       \frac{m(\rho)}{z-\rho}\right)^{(k)}
+      \bigg|_{z=s}\right|
+ \le150\log B\;25^k.
+\end{equation}
+由于 $X=M(|t|+2)\ge6$，
+$\log X\ge1$，且 $K\ge1$，
+\[
+ \log B=\log K+2\log X
+ \le(\log K+2)\log X.
+\]
+因此 \eqref{eq:DHLocal-Cauchy-iterate}
+的右端至多 $C\log X\,25^k$。
+对重数，
+$\log2>1/2$ 给
+$\sum_\rho m(\rho)\le2\log B
+ \le C\log X$。
+由 $(\mathrm{ZF1})$
+使所有此圆盘的 $L$ 零点
+满足 $\Re\rho<1$。
+在非主支，$f=L(s,\psi)$，
+故 \eqref{eq:DH-regular-identity}
+将导数式转成
+\eqref{eq:DHLocal-final-bound}。
+在主支，
+$f=F_M=(s-1)L(s,\chi_0)$，
+$F_M(1)\ne0$，因而它的零集
+恰是主 $L$ 的真正零点。
+又由 \eqref{eq:DH-pole-remove}，
+\[
+ -\frac{F_M'}{F_M}
+ =D_{\chi_0}-\frac1{s-1},
+\]
+高阶归一化导数于是出现
+$-1/(s-1)^{k+1}$，
+严格恢复 \eqref{eq:DHLocal-final-bound}
+的主支校正。证毕。
+\end{proof}
+
+\section{原 Lean 对照与证明地位}
+源 \texttt{PNTDHLocalB.lean} 中
+\texttt{dhl\_core}
+正是取 $r=12/25$、
+$B=KX^2$，将对数导数
+$72\log B/r$ 变为
+$150\log B$，再由
+$12/r=25$ 得到 $25^k$。
+源 \texttt{PNTDHLocal.lean}
+的 \texttt{dhl\_triv}、
+\texttt{dhl\_nontriv}
+分别处理 $F_M$ 和非主 $L$。
+原源码取
+$K=\max(10400,52C_0)$，
+其中 $C_0$ 来自另一增长引理。
+本章以引理
+\ref{lem:DHLocal-nontrivial-growth}
+的初等 $C_0=2$ 代入，
+故可统一选择更明确的
+$K=10400$。
+数学上其接口量词及预算已全部覆盖，
+但仍需逐语义检查原始 Lean
+\texttt{IsLZero}、隐式实例和
+主字符 $s=1$ 类型转换。
+$(\mathrm{ZF1})$ 是被清楚引用的
+经典非零线定理，不是本章重新证明的
+GRH 结论。

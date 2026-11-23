@@ -1,0 +1,312 @@
+% 第十七批第67章：LandauLocal3 / DHCauchy 的核心复分析不等式，给出完整独立证明。
+\chapter{闭合 Landau 局部零点展开：最大模、解析对数与精确 \texorpdfstring{$72$}{72} 常数}
+\label{ch:landau-local-full}
+
+\begin{auditnote}
+本章直接参照固定版原始 Lean
+\texttt{ExistsLocalZeroExpansionOfBound.lean}
+第49--179行及
+\texttt{LogDerivBound.lean} 第58--123行，
+不再只引用 \texttt{landau\_local3} 的名称。
+从局部除零因式分解开始，严格证明带重数零点
+$\sum m(\rho)\le\log B/\log2$
+及去极点对数导数
+$72\log B/r$ 的\emph{两条}预算，
+包含 $B=1$ 的边界情形。
+本章完成的是 \texttt{DHCauchy} 的
+\emph{经典复分析数学内容}，并不是重新运行 Lean。
+\end{auditnote}
+
+\section{声明与几何数据必须固定}
+设 $r>0$、$B\ge1$、
+$z_0\in\mathbb C$。
+$f$ 在开圆盘 $D(z_0,r)$ 全纯且在闭圆盘
+$\overline D(z_0,r)$ 连续，
+$f(z_0)\ne0$，并且
+\begin{equation}\label{eq:landau-full-growth}
+ |f(z)|\le B|f(z_0)|,\qquad |z-z_0|\le r.
+\end{equation}
+令
+\[
+ Z=\{\rho:|\rho-z_0|\le r/3,\ f(\rho)=0\},
+ \quad
+ m(\rho)=\operatorname{ord}_\rho(f)\ge1,
+ \quad \nu=\sum_{\rho\in Z}m(\rho).
+\]
+$Z$ 有限，原因见引理
+\ref{lem:Jensen-finite-zeros}。
+本文要证明：
+\begin{align}
+ \nu&\le\frac{\log B}{\log2},
+ \label{eq:landau-full-count}\\
+ \left|\frac{f'(s)}{f(s)}
+    -\sum_{\rho\in Z}\frac{m(\rho)}{s-\rho}\right|
+ &\le\frac{72\log B}{r},
+ \quad |s-z_0|\le r/6,\ f(s)\ne0.
+ \label{eq:landau-full-regular}
+\end{align}
+
+\section{有限除零后，在较大圆盘得到单值全纯因子}
+\begin{lemma}[零点按真实阶数消去]
+\label{lem:landau-factor}
+令
+\[
+ P(z)=\prod_{\rho\in Z}(z-\rho)^{m(\rho)}.
+\]
+则存在全纯函数 $h$，定义在
+$D(z_0,r)$，连续至闭圆盘，
+使
+\begin{equation}\label{eq:landau-factor}
+ f(z)=P(z)h(z),\qquad |z-z_0|\le r.
+\end{equation}
+$h(z)\ne0$ 对全部 $|z-z_0|\le r/3$；
+尤其 $h(z_0)\ne0$。
+\end{lemma}
+\begin{proof}
+$P$ 是多项式。在
+$D(z_0,r)\setminus Z$ 上，
+定义 $h=f/P$。
+对每个 $\rho\in Z$，
+由真实零点阶数的定义有
+\[
+ f(z)=(z-\rho)^{m(\rho)}g_\rho(z),
+ \qquad g_\rho(\rho)\ne0,
+\]
+其中 $g_\rho$ 在 $\rho$ 附近全纯。
+另一方面
+$P(z)=(z-\rho)^{m(\rho)}Q_\rho(z)$，
+$Q_\rho(\rho)\ne0$；
+所以 $f/P=g_\rho/Q_\rho$
+在 $\rho$ 有可去全纯延拓，
+且延拓值非零。
+这证明在整个开圆盘存在全纯 $h$。
+因为 $P$ 在最外圆周
+$|z-z_0|=r$ 无零点，$h=f/P$
+在该圆周连续，因此连续至闭圆盘。
+在内闭圆盘，若 $h$ 在非 $Z$ 点为零，
+则 $f=Ph=0$ 会产生一个未列入 $Z$
+的新零点；若在 $Z$ 点取零，
+则与上述局部因式分解的
+$g_\rho/Q_\rho\ne0$ 矛盾。
+故 $h$ 在内闭圆盘处处非零。
+\end{proof}
+
+\section{外圆周与中心的乘积间隔给出重数界}
+\begin{lemma}[乘积在两条圆周上的严格预算]
+\label{lem:landau-product-comparison}
+在上述条件下，对所有 $|z-z_0|=r$，
+\[
+ |P(z)|\ge(2r/3)^\nu,
+ \qquad
+ |P(z_0)|\le(r/3)^\nu.
+\]
+此外在整个闭圆盘上
+\begin{equation}\label{eq:landau-h-max}
+ |h(z)|\le B\,2^{-\nu}|h(z_0)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+每个 $\rho\in Z$ 满足
+$|\rho-z_0|\le r/3$。
+在最外圆周，
+反三角不等式给
+$|z-\rho|\ge
+ |z-z_0|-|\rho-z_0|\ge2r/3$；
+在中心，
+$|z_0-\rho|\le r/3$。
+按正整数重数取幂再相乘，
+即得对 $P$ 的两式。
+对外圆周，
+\[
+ |h(z)|=\frac{|f(z)|}{|P(z)|}
+ \le\frac{B|f(z_0)|}{(2r/3)^\nu}
+ =\frac{B|P(z_0)h(z_0)|}{(2r/3)^\nu}
+ \le B2^{-\nu}|h(z_0)|.
+\]
+最大模原理将圆周估计扩展到
+整个闭圆盘。这一步不要求
+$h$ 在较大圆盘内无零，
+只要求其全纯且在边界连续。
+\end{proof}
+
+\begin{corollary}[重数与去零因子的两个预算]
+\label{cor:landau-h-count}
+有
+\[
+ 2^\nu\le B,\quad
+ \nu\le\frac{\log B}{\log2},\quad
+ |h(z)|\le B|h(z_0)|\quad
+ (|z-z_0|\le r/3).
+\]
+若 $B=1$，则 $\nu=0$，
+且 $h$ 在整个闭圆盘为常数。
+\end{corollary}
+\begin{proof}
+将 \eqref{eq:landau-h-max}
+代入 $z=z_0$ 并约去
+非零的 $|h(z_0)|$，得到
+$1\le B2^{-\nu}$，
+即 $2^\nu\le B$。
+由于 $\log2>0$，
+取对数给重数上界。
+剩余界由 $2^{-\nu}\le1$ 得到。
+若 $B=1$，重数界强制
+$\nu=0$，
+而原始增长
+\eqref{eq:landau-full-growth}
+和最大模原理说明 $f$ 为常数；
+此时 $P=1$、$h=f$。
+\end{proof}
+
+\section{从头证明所需的 Borel--Carath\'eodory 形式}
+\begin{lemma}[上实部函数的 Schwarz 归约]
+\label{lem:landau-BC}
+设 $R>0$、$A>0$，
+$g$ 在 $D(0,R)$ 全纯，
+$g(0)=0$、$\Re g(u)\le A$。
+则对 $|u|<R$ 有
+\begin{equation}\label{eq:landau-BC}
+ |g(u)|\le\frac{2A|u|}{R-|u|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+令 $\phi(u)=g(u)/(2A-g(u))$。
+由于
+$\Re(2A-g(u))\ge A>0$，
+分母不为零；
+并且
+\[
+ |2A-g|^2-|g|^2
+ =4A(A-\Re g)\ge0,
+\]
+故 $|\phi(u)|\le1$。
+$\phi(0)=0$，Schwarz 引理给
+$|\phi(u)|\le|u|/R$；
+这里 Schwarz 引理本身
+由对 $\phi(u)/u$ 在半径
+$R'<R$ 的圆周应用最大模原理，
+再令 $R'\uparrow R$ 即得。
+由 $g=2A\phi/(1+\phi)$，
+\[
+ |g(u)|\le
+ \frac{2A|\phi(u)|}{1-|\phi(u)|}
+ \le\frac{2A|u|}{R-|u|}.
+\]
+\end{proof}
+
+\begin{lemma}[真正使用的 $24$ 常数]
+\label{lem:landau-24}
+设 $H$ 在 $|z-z_0|\le R$
+的开邻域全纯且不为零，
+$H(z_0)\ne0$，并且
+\[
+ |H(z)|\le B|H(z_0)|,\quad
+ |z-z_0|\le R,\qquad B\ge1.
+\]
+则当 $|s-z_0|\le R/2$ 时
+\begin{equation}\label{eq:landau-log-24}
+ \left|\frac{H'(s)}{H(s)}\right|
+ \le\frac{24\log B}{R}.
+\end{equation}
+此命题是原始 Lean
+\texttt{LogDerivBound.lean} 中
+\texttt{logDerivBoundOnBall}
+的数学内容。
+\end{lemma}
+\begin{proof}
+若 $B=1$，最大模原理令 $H$
+在圆盘为常数，结论成立。
+以下取 $B>1$。
+因为圆盘单连通且 $H$ 无零，
+存在单值全纯对数 $g$，
+在 $|z-z_0|<R$ 使
+\[
+ e^{g(z)}=\frac{H(z)}{H(z_0)},
+ \qquad g(z_0)=0,\qquad
+ g'(z)=\frac{H'(z)}{H(z)}.
+\]
+增长假设保证
+$\Re g(z)\le\log B$。
+把引理 \ref{lem:landau-BC}
+应用于 $g(z_0+u)$，
+令 $A=\log B$，
+当 $|u|\le3R/4$ 时有
+\[
+ |g(z_0+u)|\le6\log B.
+\]
+现在取 $|s-z_0|\le R/2$。
+以 $s$ 为中心的半径 $R/4$
+的圆周位于
+$|z-z_0|\le3R/4$。
+Cauchy 一阶导数估计给
+\[
+ |g'(s)|\le\frac{6\log B}{R/4}
+ =\frac{24\log B}{R}.
+\]
+把 $g'=H'/H$ 代回即得。
+\end{proof}
+
+\section{常数 $72$ 的最后一步，无任何遗漏}
+\begin{theorem}[带真实重数的完整 Landau 局部估计]
+\label{thm:landau-local-72}
+在 \eqref{eq:landau-full-growth}
+所有条件下，
+\eqref{eq:landau-full-count}
+与 \eqref{eq:landau-full-regular}
+同时成立。
+\end{theorem}
+\begin{proof}
+第一式已由推论
+\ref{cor:landau-h-count} 严格推出。
+第二式令 $R=r/3$，
+由引理 \ref{lem:landau-factor}
+知 $h$ 在 $|z-z_0|\le R$
+处处非零，且由
+\ref{cor:landau-h-count}
+知 $|h(z)|\le B|h(z_0)|$。
+对 $|s-z_0|\le r/6=R/2$
+用引理 \ref{lem:landau-24}，
+得到
+\[
+ \left|\frac{h'(s)}{h(s)}\right|
+ \le\frac{24\log B}{r/3}
+ =\frac{72\log B}{r}.
+\]
+如果 $f(s)\ne0$，
+对因式分解
+$f=Ph$ 取对数导数，
+严格有
+\[
+ \frac{f'(s)}{f(s)}
+ =\frac{P'(s)}{P(s)}
+   +\frac{h'(s)}{h(s)}
+ =\sum_{\rho\in Z}
+    \frac{m(\rho)}{s-\rho}
+   +\frac{h'(s)}{h(s)}.
+\]
+移项即为
+\eqref{eq:landau-full-regular}。
+这也解释原 Lean 在
+\texttt{ExistsLocalZeroExpansionOfBound.lean}
+第111--178行使用
+$2^\nu$、$\log B/\log2$、
+\texttt{logDerivBoundOnBall}
+和半径 $r/3,r/6$ 的确切理由。
+\end{proof}
+
+\section{适用范围与不会被此定理自动解决的部分}
+此定理给出的是真正的经典复分析
+\texttt{landau\_local3} /
+\texttt{DHCauchy} 数学接口。
+要把它应用于模 $M$ 的
+Dirichlet $L$ 函数，
+还须证明所选 $L$ 函数
+在每个中心 $26/25+it$ 的
+非零性、闭圆盘增长上界、
+零点与 \texttt{IsLZero} 的对应及
+全局统一常数。这些属于
+$\texttt{DHLocalOf}:\texttt{DHCauchy}\to\texttt{DHLocal}$
+的另一层分析，不能仅靠
+本章有限圆盘定理宣告完成。
+本章证明是按原数学声明重建，
+并未独立重跑该 Lean 模块的机器编译。
