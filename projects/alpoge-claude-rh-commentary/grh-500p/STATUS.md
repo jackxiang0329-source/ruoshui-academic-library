@@ -368,3 +368,10 @@ https://math.mit.edu/~drew/grh/ 。
 - 入口第19—89章，共71章；前1—18章尚未合订。仍未在本项目完成 Lean kernel replay 或 PDF 编译。
 - 核对时最新 GitHub Actions run \`45240799670\` 为 \`failure\`；不推断具体失败原因。
 - 后续优先 \`PNTExplPick\`、\`PNTExplRectF\`、\`PNTExplEdge\`、\`PNTExplMainB\` 的真实解析引理及其零点窗口依赖。
+
+
+## 第二十四批（2026-11-24）：第90章，PNTExplPick 有限零点避让
+
+- 直接核对原 Lean `PNTExplPick.lean`，固定提交 `40e56bab026552e089d7afcfeff08d2defb9c005`，blob `d1c3e37e69863d6250da474b36595c859d71bb53`。
+- 新增 `chapters/90_PNTExplPick_finite_avoidance.tex`：独立证明 `ex_pick` 的鸽巢引理；在明确假设 `ex_box` 的条件下推导 `ex_choose`，精确保留 `C=8(4C0+1)`、`δ=κ/(8(N+1))`、`T≤T'≤T+1`、竖/横两种避零距离及盒外高度差。
+- 独立入口第19—90章共72章；`ex_box`、`ex_rect_Fchi`、`exm_core` 和 Lean kernel replay 未完成。没有 XeLaTeX 成功证据，不报告 PDF 页数。
