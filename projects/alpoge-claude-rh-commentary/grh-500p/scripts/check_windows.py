@@ -80,10 +80,31 @@ def test_chebyshev():
         assert running <= n * log(4) + 1e-10
 
 
+def test_exponent_notation():
+    # A finite-parameter witness to the *notational* distinction,
+    # not a replacement for the asymptotic theorem in chapter 28.
+    import math
+
+    eps = 0.5
+    x = 1_000_000.0
+    C, K = 2.0, 3.0
+    logs = [
+        math.log(math.log(2.0) + C) + x ** (4 * eps / 5),
+        math.log(K) + 8 * x ** (eps / 4),
+        2 * C * x ** (eps / 4),
+    ]
+    vmax = max(logs)
+    log_total = vmax + math.log(sum(math.exp(z - vmax) for z in logs))
+    correct_target_log = x ** eps / 2
+    incorrect_target_log = x ** (eps / 2)
+    assert log_total < correct_target_log, (log_total, correct_target_log)
+    assert log_total > incorrect_target_log, (log_total, incorrect_target_log)
+
+
 def static_tex_inputs():
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     paths = re.findall(r"\\input\{([^}]+)\}", main)
-    assert len(paths) >= 7, paths
+    assert len(paths) >= 10, paths
     for path in paths:
         file = ROOT / (path + ".tex")
         assert file.is_file(), path
@@ -96,5 +117,6 @@ if __name__ == "__main__":
     test_bad_twists()
     test_common_window()
     test_chebyshev()
+    test_exponent_notation()
     static_tex_inputs()
     print("Finite-parameter sanity checks passed; no proof or PDF certification implied.")

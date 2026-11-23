@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四、五批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至六批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四、五批正文与可复现源码
+## 已推送的第四至六批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--25 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--28 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -14,12 +14,15 @@
 - `chapters/23_padic_sparse_twists.tex`：DVR 行列式余核长度、例外扭转稀疏性
 - `chapters/24_common_square_window.tex`：共同平方窗口的显式构造与量词审计
 - `chapters/25_budget_rounding.tex`：有限集长度总量、LinkN 行预算、Chebyshev 界及取整损失
+- `chapters/26_h2_recovery.tex`：在真实 H² 数量界与核比较前提下，证明异常扭转全窗口长度
+- `chapters/27_odd_parity_split.tex`：奇素数复共轭正负幂等元与二进例外
+- `chapters/28_total_budget_and_audit.tex`：三路总长度估计及第 67 页式 (10) 的指数归一
 - `scripts/check_windows.py`：对有限参数区间的确定性反例搜索及 TeX 源文件存在性检查
 - `STATUS.md`：审查范围与未闭合问题
 - `build.sh`：云端或本地可重复运行的 XeLaTeX 脚本
 - GitHub Actions：上传后可在 Actions 中手动运行或由相关文件修改触发云端编译
 
-**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四、五批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
+**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至六批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
 
 ## 编译（云端优先）
 
@@ -55,3 +58,19 @@ GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。�
 尚未由本轮证明：实际 Galois 余核与所用上同调群的同构、真实参考层的 H² 大小、奇素数两符号分支的计数、同一辅助数域与两枚辅助素数上的共同宿主存在性，以及最终素数和长窗口界。
 
 **云端工作流当前失败不代表已经检测出 TeX 语法错误。** 历史任务在约 3 秒内退出、没有正常作业步骤，其他讲义工作流也有类似失败；可能涉及 GitHub Actions 运行器或账户设置，但未经账号端提示确认不能断言具体原因。请从 [Actions 运行记录](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions) 查看运行页注释，必要时检查 Settings → Billing and licensing → Usage 与 Actions 权限。
+
+
+## 第六批：指数规范及数学边界
+
+源稿第 67 页式 (10) 的平方根记法必须明确写为
+\(\sqrt{\exp(x^\varepsilon)}=\exp(\frac12 x^\varepsilon)\)，
+**不是** \(\exp(x^{\varepsilon/2})\)。第 70 页的
+\(B_2=\exp(x^{4\varepsilon/5})\) 可被前者在充分大 \(x\) 时吸收；
+这一点已在第 28 章证明。因此本轮没有把排版歧义误判为源稿的数学矛盾。
+
+第 26 章的 \(H^2\) 上界、参考层比较与判别式预算是**明示前提**，
+而非本稿已重新证明的深层定理；第 27 章仅证明 \(\ell\neq2\) 时
+复共轭投影的严格直和，不能由此得到正负号两路的算术计数估计。
+第 28 章则在三路算术界及同一导子预算真实成立的前提下完成数值归并。
+
+**注意：GitHub Actions 仍未确认成功执行 XeLaTeX；因此当前只提供 GitHub 上的 TeX 源码和审计记录，不提供未经核实的 PDF 页数。**
