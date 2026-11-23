@@ -101,10 +101,50 @@ def test_exponent_notation():
     assert log_total > incorrect_target_log, (log_total, incorrect_target_log)
 
 
+def test_crt_pair():
+    """Finite consistency test only; it does not produce required primes."""
+    from math import gcd
+
+    for z in range(2, 61):
+        pz = 1
+        for p in range(3, z + 1):
+            if prime(p):
+                pz *= p
+        for q in range(3, 120):
+            if prime(q) and q % 8 == 3:
+                Q = q * pz
+                b = (7 + 16 * ((-8 * pow(16, -1, Q)) % Q)) % (16 * Q)
+                assert b % 16 == 7
+                assert b % Q == Q - 1
+                assert gcd(b, 16 * Q) == 1
+                assert (b + 1) % q == 0
+                assert all((b + 1) % p == 0 for p in range(3, z + 1) if prime(p))
+
+
+def test_threehalf_transport():
+    # Check in log-space: the genuine scales can exceed floating-point range.
+    import math
+
+    for eps in (0.01, 0.1):
+        a = 2 + 8 * eps
+        for c in (1, 2, 32):
+            logk = math.log(c) / a
+            logW = max(math.log(2), 3 * logk, 400 * logk)
+            logZ = logk + logW
+            for logx in (logZ, 1.25 * logZ, 1.5 * logZ):
+                logy = logx - logk
+                assert logW - 1e-10 <= logy <= 2 * logW + 1e-10
+                e = math.ceil(a * logy / math.log(2))
+                logvalue = math.log(c) + e * math.log(2)
+                assert a * logx <= logvalue + 1e-10
+                assert logvalue <= a * logx + math.log(2) + 1e-10
+                assert 401 * logy >= 400 * logx - 1e-10
+
+
 def static_tex_inputs():
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     paths = re.findall(r"\\input\{([^}]+)\}", main)
-    assert len(paths) >= 10, paths
+    assert len(paths) >= 15, paths
     for path in paths:
         file = ROOT / (path + ".tex")
         assert file.is_file(), path
@@ -118,5 +158,7 @@ if __name__ == "__main__":
     test_common_window()
     test_chebyshev()
     test_exponent_notation()
+    test_crt_pair()
+    test_threehalf_transport()
     static_tex_inputs()
     print("Finite-parameter sanity checks passed; no proof or PDF certification implied.")

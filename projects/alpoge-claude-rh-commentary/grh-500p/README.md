@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至六批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至七批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至六批正文与可复现源码
+## 已推送的第四至七批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--28 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--33 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -17,12 +17,17 @@
 - `chapters/26_h2_recovery.tex`：在真实 H² 数量界与核比较前提下，证明异常扭转全窗口长度
 - `chapters/27_odd_parity_split.tex`：奇素数复共轭正负幂等元与二进例外
 - `chapters/28_total_budget_and_audit.tex`：三路总长度估计及第 67 页式 (10) 的指数归一
+- `chapters/29_conductor_budget.tex`：由二次幂层、q/d 尺寸及圆分嵌入推导全窗导子界
+- `chapters/30_auxiliary_prime_pair.tex`：同余合并、模数成本、双层筛选与真实素数存在性的边界
+- `chapters/31_odd_minus_global.tex`：Bernoulli 整数乘积、坏素数杀幂、奇素负号批量估计
+- `chapters/32_odd_plus_exceptional.tex`：奇素正号的有限异常集与横竖切计数
+- `chapters/33_square_threehalf_transport.tex`：平方窗缩到三半窗，401 截断到 400
 - `scripts/check_windows.py`：对有限参数区间的确定性反例搜索及 TeX 源文件存在性检查
 - `STATUS.md`：审查范围与未闭合问题
 - `build.sh`：云端或本地可重复运行的 XeLaTeX 脚本
 - GitHub Actions：上传后可在 Actions 中手动运行或由相关文件修改触发云端编译
 
-**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至六批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
+**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至七批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
 
 ## 编译（云端优先）
 
@@ -74,3 +79,21 @@ GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。�
 第 28 章则在三路算术界及同一导子预算真实成立的前提下完成数值归并。
 
 **注意：GitHub Actions 仍未确认成功执行 XeLaTeX；因此当前只提供 GitHub 上的 TeX 源码和审计记录，不提供未经核实的 PDF 页数。**
+
+
+## 第七批：原稿实际算术入口的细化
+
+- 第 29 章证明：在固定素数对尺寸条件、二次幂层和**真实分圆嵌入**下，
+  对整个平方窗统一得到 \(\log(N(x)t(x))\le 2x^{\varepsilon/4}\)，
+  使旧版 (W4) 的数值部分不再作为额外假设；
+- 第 30 章证明 CRT 同余一致、\(\log M_q\le4z\) 和先 \(q\) 后 \(d\) 的有限选择逻辑；
+  **不**宣称 CRT 即可证明指定巨大区间内存在合格素数；
+- 第 31 章把奇素负号拆为「同一个 Bernoulli 代数整数乘积控制全部好素数」
+  和「Stickelberger 杀幂及一阶挠界控制坏素数」。
+  两路深层输入仍待原文献与固定模型逐项核验；
+- 第 32 章证明正号有限异常集统一计数，并给出不额外付 \(t B\) 的横竖切引理；
+- 第 33 章完整给出平方上同调窗 \([W,W^2]\) 向 \([Z,Z^{3/2}]\)
+  的同宿主运输，以及 401 到 400 的截断与二次幂重标。
+
+第 19—33 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
+历史版本仍未合订。尚未无条件证明 Dirichlet 型 GRH。
