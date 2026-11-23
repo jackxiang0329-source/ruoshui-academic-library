@@ -1,0 +1,144 @@
+% 第21批：PNTBAsm.lean 源码 40e56bab... 数学定量重构
+\chapter{远模数分支的零点权重分拆与常数闭合}
+\label{ch:pnt-far-weight-budget}
+\begin{auditnote}
+固定 Lean 源文件 \texttt{PNTBAsm.lean}，blob SHA
+\texttt{4ff480d42f552af6a4839a0cdfa65a4b388d2d8b}；
+原始声明 \texttt{psi\_relative\_far\_range : PsiRelBOf}。
+本章证明该文件末端的有限求和与误差吸收步骤；并不证明
+\texttt{PNTBAsmA/B.num\_main}、\texttt{PNTEOf}、
+\texttt{ZeroSumOf} 或 \texttt{ExplicitS}。
+\end{auditnote}
+\section{假设与记号}
+设 $M\ge8$、$8\mid M$，$y>0$，
+$\ell=\log M>0$，$L=\log y$，$\kappa>0$，取
+\[
+T=M^{12},\quad \delta=M^{-5},\quad t=y^{-\kappa/2},
+\quad E=C\left((MT)^C t+
+ \frac{\log(2y)\log^2(MT)}{T}\right).
+\]
+假设 $C\ge0$、$y\ge1$，并令 $Z_\chi$ 是有限的不同零点集合，
+$m_\chi(\rho)\ge1$ 为真实重数，
+$1/2\le\Re\rho<1$。
+选中的例外零权重 $e_\chi(\rho)\in\{0,1\}$
+满足 $e_\chi(\rho)\le m_\chi(\rho)$，定义
+\[
+ W_\chi=\sum_{\rho\in Z_\chi}
+ (m_\chi(\rho)-e_\chi(\rho))y^{\Re\rho-1}.
+\]
+假设例外权重有
+\[
+ \sum_{\rho\in Z_\chi}e_\chi(\rho)y^{\Re\rho-1}
+ \le I_\chi,\qquad
+ I_\chi\ge0,\qquad \sum_\chi I_\chi\le1.
+\]
+这里最后一个不等式是原源码 \texttt{sum\_excI\_le}
+的输入，绝不能仅由每个 $I_\chi\le1$ 推出。
+\begin{lemma}[零点权重的逐字符分解]
+\label{lem:far-weight-split}
+对每个字符 $\chi$，有 $W_\chi\ge0$ 且
+\[
+ \sum_{\rho\in Z_\chi}m_\chi(\rho)y^{\Re\rho-1}
+ \le W_\chi+I_\chi.
+\]
+\end{lemma}
+\begin{proof}
+由于 $y>0$，各幂 $y^{\Re\rho-1}$ 均为正；
+由 $m_\chi(\rho)-e_\chi(\rho)\ge0$，逐项得到非负性。
+把 $m_\chi=(m_\chi-e_\chi)+e_\chi$ 代入有限和，
+再使用例外权重假设，即得结论。
+\end{proof}
+\section{从平滑到逐字符估计}
+假设已从 \texttt{SharpenS} 与 \texttt{one\_char}
+取得如下明确的逐字符不等式：
+\[
+\begin{split}
+\|\psi_\chi(y)-\mathrm{mainPsi}_\chi(y)\|
+\le{}&
+4yE/\delta+
+20\delta y\sum_{\rho\in Z_\chi}
+ m_\chi(\rho)y^{\Re\rho-1}\\
+&+4(\delta y+1)\log(2y)+2yW_\chi
+ +2yt I_\chi.
+\end{split}
+\]
+\begin{proposition}[精确的 $22$ 常数]
+\label{prop:far-22}
+若 $0<\delta\le1/2$，则
+\[
+\begin{split}
+\|\psi_\chi(y)-\mathrm{mainPsi}_\chi(y)\|
+\le{}& Q+22yW_\chi+
+ (20\delta y+2yt)I_\chi,\\
+Q={}&4yE/\delta+4(\delta y+1)\log(2y).
+\end{split}
+\]
+\end{proposition}
+\begin{proof}
+用引理 \ref{lem:far-weight-split} 代入含重数零点和，
+得 $20\delta yW_\chi+20\delta yI_\chi$。
+因为 $\delta\le1/2<1$ 且 $W_\chi\ge0$，
+$20\delta yW_\chi+2yW_\chi\le22yW_\chi$。
+其余项不变。
+\end{proof}
+\begin{proposition}[全字符求和]
+\label{prop:far-all-characters}
+令 $\mathcal X_M$ 为全部模 $M$ Dirichlet 字符，
+并设 $\#\mathcal X_M=\varphi(M)\le M$、$Q\ge0$。
+则
+\[
+\sum_{\chi\in\mathcal X_M}
+ \|\psi_\chi(y)-\mathrm{mainPsi}_\chi(y)\|
+\le M Q+22y\sum_\chi W_\chi+20\delta y+2yt.
+\]
+\end{proposition}
+\begin{proof}
+对命题 \ref{prop:far-22} 求和。公共项为
+$\varphi(M)Q\le MQ$；由于 $20\delta y+2yt\ge0$，
+其乘以 $\sum_\chi I_\chi\le1$ 的贡献不超过自身。
+\end{proof}
+\section{零密度与数值余项的吸收}
+记 $c_*=\min(c_z,c_A^2)>0$，
+$u=\exp(-c_*L/\ell)$。明确假设
+\[
+\sum_\chi W_\chi\le |A_z|\eta_M
+ \exp(-c_zL/\ell),\quad
+ MQ+20\delta y+2yt\le B y M^{-2},
+\]
+其中 $B\ge0$，并假设
+\[
+\eta_M\ge c_1/M,\quad c_1>0,\qquad
+M^{-1}\le u.
+\]
+最后一个条件就是原源码的 \texttt{inv\_le\_exp}
+数值输入，不能只由 $c_*>0$ 推出。
+\begin{theorem}[远模数分支的末端常数]
+\label{thm:far-final-constant}
+在以上全部假设下，
+\[
+\sum_{\chi\in\mathcal X_M}
+ \|\psi_\chi(y)-\mathrm{mainPsi}_\chi(y)\|
+\le \left(22|A_z|+\frac{B}{c_1}\right)y\eta_M
+ \exp(-c_*L/\ell).
+\]
+\end{theorem}
+\begin{proof}
+因 $c_*\le c_z$ 且 $L/\ell\ge0$，
+$\exp(-c_zL/\ell)\le u$。
+由命题 \ref{prop:far-all-characters} 得总和不超过
+$22|A_z|y\eta_Mu+ByM^{-2}$。
+再由 $\eta_M\ge c_1/M$ 与 $M^{-1}\le u$，
+有 $M^{-2}\le(\eta_M/c_1)u$。
+合并即得。
+\end{proof}
+\begin{auditnote}
+原 Lean 以
+\texttt{min cz (cA \^{} 2)}、
+\texttt{22 * |Az| + B / c1}、
+\texttt{max Cz C0} 输出最终常数。
+本章只闭合有限和、非负性、指数单调及 $M^{-2}$
+吸收；远范围 \texttt{num\_main} 的关键数值不等式、
+\texttt{ex\_box} 的矩形存在与
+\texttt{ZeroSum} 的真实解析输入仍为明确证明义务。
+源代码要求 $8\mid M$；本章保留这一真实量词，尽管有限求和部分只需 $M\ge8$。
+\end{auditnote}
