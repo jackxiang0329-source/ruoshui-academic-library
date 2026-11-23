@@ -1,0 +1,154 @@
+% 第十九批第77章：原始 PNTZSum.lean 112--238 行的带重数分层无损复证。
+\chapter{按虚部整数格与奇偶类分离零点：带重数总和的精确 \texorpdfstring{$2RK$}{2RK} 界}
+\label{ch:zero-sum-parity-multiplicity}
+
+\begin{auditnote}
+直接对照原始
+\texttt{PNTZSum.lean} 第112--238行的
+\texttt{sum\_zero\_multiplicity\_le\_two\_mul\_of\_separated}。
+这一引理常被误写成“零密度即可控制
+一切带重数的总数”。事实上它还需要
+每单位高度窗口的\emph{重数预算}。
+本章严格补出单个单位格分组、
+奇偶二次分色以及每格代表元的构造。
+\end{auditnote}
+
+\section{两个不同的零点计数输入}
+设 $\mathcal X$ 为有限个字符（或任意有限
+索引），每个 $\chi\in\mathcal X$
+有有限复数集合 $V_\chi$。
+对 $\rho\in V_\chi$ 赋予
+$m_\chi(\rho)\in\mathbb N$。
+假设 $R,K\ge0$，并满足：
+
+\emph{局部带重数预算：}
+对任意 $\chi\in\mathcal X$ 和
+$\rho\in V_\chi$，
+\begin{equation}\label{eq:ZSum-local-multiplicity}
+ \sum_{\substack{\rho'\in V_\chi\\
+ |\Im\rho'-\Im\rho|\le1}}
+ m_\chi(\rho')\le K.
+\end{equation}
+
+\emph{单位高度分隔后的零点数预算：}
+对任意有限的有序对集合
+$\mathcal S\subseteq
+ \{(\chi,\rho):\chi\in\mathcal X,
+ \rho\in V_\chi\}$，
+若同一字符下任意两个不同点
+满足
+\[
+ |\Im\rho-\Im\rho'|\ge1,
+\]
+则
+\begin{equation}\label{eq:ZSum-separated-count}
+ |\mathcal S|\le R.
+\end{equation}
+这里 $R$ 可以是零密度定理给出的上界，
+而 $K$ 需要单独的局部重数估计，
+二者不可混为一谈。
+
+\begin{theorem}[双颜色格上的带重数总量界]
+\label{thm:ZSum-multiplicity-2RK}
+在以上两个输入下，
+\begin{equation}\label{eq:ZSum-multiplicity-2RK}
+ \sum_{\chi\in\mathcal X}
+ \sum_{\rho\in V_\chi}
+ m_\chi(\rho)
+ \le2RK.
+\end{equation}
+常数 $2$ 来自虚部格的奇偶分色，
+而非零密度估计中的额外损失。
+\end{theorem}
+\begin{proof}
+固定一个 $\chi$。
+对每个整数 $k\in\mathbb Z$，
+令
+\[
+ V_{\chi,k}=
+ \{\rho\in V_\chi:
+    k\le\Im\rho<k+1\}.
+\]
+它们互不相交、并覆盖 $V_\chi$；
+只有有限个 $k$ 非空。
+对每个非空格
+择取代表元
+$r_{\chi,k}\in V_{\chi,k}$。
+任意 $\rho\in V_{\chi,k}$，
+有
+$|\Im\rho-\Im r_{\chi,k}|<1$。
+因此
+\eqref{eq:ZSum-local-multiplicity}
+保证
+\begin{equation}\label{eq:ZSum-cell-K}
+ \sum_{\rho\in V_{\chi,k}}
+ m_\chi(\rho)
+ \le K.
+\end{equation}
+
+现在对偶数 $k$ 的各非空格，
+收集不同字符的所有代表元，
+得到有限集合
+$\mathcal S_0=\{
+ (\chi,r_{\chi,k}):k\equiv0\pmod2\}$。
+若 $\chi$ 相同而 $k\ne k'$
+为两个偶数，
+不妨 $k'\ge k+2$。
+代表元高度严格满足
+\[
+ \Im r_{\chi,k}<k+1,\qquad
+ \Im r_{\chi,k'}\ge k+2;
+\]
+因此高度差严格大于 $1$。
+所以 $\mathcal S_0$
+满足 \eqref{eq:ZSum-separated-count}，
+有
+$|\mathcal S_0|\le R$。
+代表元能恢复原格编号
+$k=\lfloor\Im r_{\chi,k}\rfloor$，
+所以不同非空格不会映到同一代表元；
+这一步保证
+$|\mathcal S_0|$ 正好是
+所有字符的偶数非空格个数。
+
+完全相同地，奇数 $k$ 的集合
+$\mathcal S_1$
+也满足 $|\mathcal S_1|\le R$。
+按格分解求和，利用
+\eqref{eq:ZSum-cell-K}：
+\[
+ \begin{aligned}
+ \sum_{\chi,\rho\in V_\chi}m_\chi(\rho)
+ &=\sum_{\chi}\sum_{k:V_{\chi,k}\ne\emptyset}
+     \ \sum_{\rho\in V_{\chi,k}}m_\chi(\rho)\\
+ &\le K\bigl(
+ |\mathcal S_0|+|\mathcal S_1|\bigr)
+ \le2RK.
+ \end{aligned}
+\]
+这里用到 $K\ge0$，
+所有重数为非负整数，
+因此未发生负项抵消。
+\end{proof}
+
+\section{后续的零密度输入使用方式}
+第 \ref{thm:ZSum-density-normalized} 章
+的指数零密度估计
+可以提供分隔集合的 $R$，
+例如
+$R=C_0e^{av}L^b$；
+而 \texttt{ExplicitS} 所附
+单位高度窗口重数界
+可以提供 $K$。
+本章保证两者合并
+损失至多因子 $2$。
+
+但这仍没有证明
+\texttt{PNTZSum.zeroSum\_core}：
+后者还要对
+$L(1-\Re\rho)$ 的分层以及
+$y^{\Re\rho-1}$
+的衰减同时求和，
+同时正确扣除唯一例外零。
+这些工作必须和本章
+带重数计数区分。

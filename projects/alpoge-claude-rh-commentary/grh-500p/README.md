@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十八批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至十九批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十八批正文与可复现源码
+## 已推送的第四至十九批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--73 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--80 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -62,6 +62,15 @@
 - `chapters/71_DH_turan_near_far_finite.tex`：完全独立的有限 Turán 近远项分拆、指数下界、阶乘及 log² 模数不等式
 - `chapters/72_DH_NormUSum_core2_complete.tex`：五项高阶误差与远项预算逐项合成，严格重证 NormUSum.core2 的终端 8^j 指数矛盾
 - `chapters/73_DH_final_B3_assembly.tex`：将 excBound、region_gap、DHIneqF 和 DHPrime 接回零点输入，给出损失幂次恰为3的条件式完整数学推导
+- `chapters/74_ExcBoundOf_siegel_derivative.tex`：从真实 `SiegelLower` 与 `LDerivNearOne` 两种 β 位置完全推导 `ExcBound`
+- `chapters/75_ZFRDirichlet_six_input.tex`：六类零域输入合成唯一、简单的实二次例外零
+- `chapters/76_ZeroSum_density_normalization.tex`：零密度指数归一化、两种 log 尺度与幂次吸收
+- `chapters/77_ZeroSum_parity_multiplicity.tex`：单位虚部格按奇偶分色，重证真实重数的 `2RK` 界
+- `chapters/78_ZeroSum_outer_exceptional_weight.tex`：`eOf` 近域优先规则及全部例外零 θ 分支
+- `chapters/79_ZeroSum_level_exponential.tex`：分层指数点态界的四项成本精确分配
+- `chapters/80_ZeroSum_core_complete_levels.tex`：奇偶重数、零密度、例外删项、逐层指数与几何和合成 `zeroSum_core`
+- `LEAN-SOURCE-AUDIT-07.md`：第十九批固定原 Lean Git SHA、数学状态及未闭合依赖
+- `scripts/check_ExcBound_ZeroSum_regression.py`：对数域不等式及例外零权重有限一致性检查（非证明）
 - `LEAN-SOURCE-AUDIT-06.md`：第十八批原始 Lean 文件 SHA、核心常数和未闭合前提
 - `scripts/check_DH_finish_B3_regression.py`：有限常数、指数、近远项及圆盘数值诊断（非证明）
 - `LEAN-SOURCE-AUDIT-05.md`：第十七批固定 Lean 源码路径/SHA、独立数学子证明与仍缺的 Turán 终端组合审计
@@ -324,3 +333,22 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 这不等于本项目已经独立重写 `zFRDirichlet`、`excBound` 的所有分析证明，更不等于整份 RH/Dirichlet GRH 的逐行 Lean 等价中文证明已完成。剩余更大主链仍涉及 `ZeroSum`、`PNTFinal`、算术—谱/Theta 等。当前独立入口 **第19—73章，共55章**；前1—18章尚未合订。原 Lean 形式化已有公开独立机器验证记录，但本中文 TeX 工程自身未运行全量 kernel replay。云端 PDF 只有 Actions 成功且产出 artifact 才可称编译完成。
 
 [第十八批源码/常数/证明义务审计](LEAN-SOURCE-AUDIT-06.md)。不得以章节数推算 GRH 原始数学问题的完成百分比或声称已形成500页完成稿。
+
+
+## 第十九批（2026-11-24）：ExcBound、唯一例外零与 ZeroSum 全部分层组合
+
+本批从原始 Lean 固定 `original` 分支重新读取 `ExcBoundOf.lean`、`ZFRDirichletOf.lean`、`PNTZSumB.lean`、`PNTZSumL.lean`、`PNTZSum.lean` 及真实 `DeuringHeilbronnM.lean` 的 `eOf`、`etaOf`、`excW` 声明，新增第74—80章，共七章。
+
+**第74章**：在 `SiegelLower` 与 `LDerivNearOne` 前提下，选择 `δ=ε/3`、`K=log3+3/ε`、`cε=min(1/K,a/(CK²))`，分零点远近两种情况证明 `1−β≥cε q^(−ε)`，不把不可有效的 Siegel 常数写成可计算的数。
+
+**第75章**：对固定模数将 ζ 非零域、主特征零转 ζ、非实字符、大高度实字符、小高度同字符、不同实二次字符两两互斥这六项输入严密归并为统一简单实零唯一性；非主和主字符分支以及实零简单性均无遗漏。
+
+**第76—77章**：独立证明零密度归一化 `#S≤Ce^(av)L^b`、对数多项式吸收、零点高度两种尺度，以及单位高度格奇偶分色 `Σm≤2RK` 的真实重数计数。
+
+**第78—80章**：把 `ZeroSumOfB` 的例外零优先选择和 θ、窄域简单零删项、层号 `k=ceil(L(1−Reρ))−1`、每层分隔零密度与单位窗口真实重数、点态指数衰减和 `Σ2^(−k)≤2` 完整重构。结论是：在原源码要求的 `LogDensityM`、`DeuringHeilbronnMB`、`zFRDirichlet` 与单位窗口局部重数前提下，`zeroSum_core` 和 `zero_sum_bound_lossy` 的**数学层合成已全部展开**；不是从零重证 `SiegelLower`、`NoZeroComplex`、`TwoReal` 或完整深层零密度。
+
+下一阶段应严格追踪剩余叶子 `zero_count_first` / `zero_count_second`、`SiegelLower` / `NoZeroComplexOf`，然后进入 `PNTFinal` 所需 `ExplicitS`、`SharpenS`、`PsiRelA/B` 与 `prime_count_of_psi` 的数学依赖，最后回到原 2178 页宏观算术—谱/Theta/上同调证明的真实闭合责任。
+
+独立中文 XeLaTeX 子工程**现有第19—80章，共62章**；前1—18章仍未合订，不能将这62章视为累计500页论文。原 Lean 形式化的外部核验结果不等于本中文论文通过机器验证。完整编译以 GitHub Actions 成功的 XeLaTeX PDF artifact 为准。
+
+[第十九批严格审计](LEAN-SOURCE-AUDIT-07.md)。

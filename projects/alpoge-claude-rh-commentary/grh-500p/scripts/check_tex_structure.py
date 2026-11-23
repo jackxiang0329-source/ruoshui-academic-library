@@ -43,7 +43,7 @@ def check_file(path: Path):
 def main():
     source = (ROOT / "main.tex").read_text(encoding="utf-8")
     inputs = re.findall(r"\\input\{(chapters/[^{}]+)\}", strip_comments(source))
-    assert len(inputs) == 55, ("expected chapters 19--73", len(inputs))
+    assert len(inputs) == 62, ("expected chapters 19--80", len(inputs))
     all_files = [ROOT / "main.tex"]
     for number, rel in enumerate(inputs, start=19):
         assert re.match(rf"chapters/{number}_", rel), (number, rel)

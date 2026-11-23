@@ -1,0 +1,173 @@
+% 第十九批第79章：重证 PNTZSum.lean 的关键 pointwise level inequality。
+\chapter{每一零点高度层的指数衰减：严格证明 \texorpdfstring{\texttt{pow\_mul\_exp\_neg\_le\_of\_large\_Y}}{powmulExp}}
+\label{ch:zero-sum-layer-decay}
+
+\begin{auditnote}
+直接对照原始 Lean
+\texttt{PNTZSum.lean} 第13--110行
+的私有定理
+\texttt{pow\_mul\_exp\_neg\_le\_of\_large\_Y}。
+本章从头证明其含全部阈值参数的
+逐点指数不等式，尤其明确
+“舍去四分之一指数以支付共同衰减”
+的做法。此结论只用实数不等式，
+不调用深层 Dirichlet $L$ 函数性质。
+\end{auditnote}
+
+\section{固定全部参数和阈值}
+设实数
+\[
+ a\ge1,\quad b\ge0,\quad
+ c_2>0,\quad c_Z>0,\quad
+ A_1\ge1,\quad0<\theta\le1,
+\]
+以及
+\[
+ \ell\ge2,\quad
+ 0<L\le(A_1+2)\ell,\quad
+ w\ge c_Z,\quad
+ c_2\log(1/\theta)\le w.
+\]
+另给整数 $n\ge1$，
+满足 $n-1\le w$，
+以及实数 $Y$，满足
+\begin{equation}\label{eq:ZSum-layer-threshold}
+ Y\ge\left[
+ (A_1+2)\left(a+1+\frac2{c_2}\right)
+ +\frac{4(A_1+2)(b+1)}{c_Z}
+ \right]\ell\log(\ell+2).
+\end{equation}
+记
+$c=c_Z/[4(A_1+2)]$。
+源 \texttt{zeroSum\_core}
+的确以 $Y=\log y$、
+$\ell=\log M$、
+$L=\log(M(M^{A_1}+3))$、
+$w=L(1-\Re\rho)$、
+$n=j+1$ 使用此引理。
+
+\begin{theorem}[各层所需的精确点态预算]
+\label{thm:ZSum-pointwise-layer}
+在上述前件下，
+\begin{align}
+ L^{b+1}e^{-wY/L}
+ &\le (A_1+2)^{b+1}\,
+ e^{-(a+\log2)(n-1)}\,
+ \theta\,e^{-cY/\ell}.
+ \label{eq:ZSum-pointwise-layer}
+\end{align}
+\end{theorem}
+\begin{proof}
+记
+\[
+ g=\log(\ell+2),\quad
+ r=\frac2{c_2},\quad
+ s=\frac{4(b+1)}{c_Z},\quad
+ \mu=\frac{Y}{(A_1+2)\ell}.
+\]
+由于 $\ell\ge2$，
+$g\ge\log4>4/3$，
+$r,s\ge0$，
+而 \eqref{eq:ZSum-layer-threshold}
+恰好等价于
+\begin{equation}\label{eq:ZSum-mu-bound}
+ \mu\ge(a+1+r+s)g.
+\end{equation}
+又由 $L\le(A_1+2)\ell$，
+$w\ge0$，得
+\[
+ \frac{wY}{L}\ge w\mu.
+\]
+
+接下来对右边的\emph{四种成本}
+分别分配预算。
+
+\emph{成本一：层号。}
+$n-1\le w$、
+$\log2\le1$ 及
+$3g/4\ge1$ 保证
+\begin{equation}\label{eq:ZSum-cost-layer}
+ (a+\log2)(n-1)
+ \le(a+1)w
+ \le\frac34wg(a+1).
+\end{equation}
+这里没有把层号 $n-1$
+错改成 $n$，从而没有
+额外丢失一个 $\exp(a)$。
+
+\emph{成本二：例外零权重。}
+$\theta\le1$ 使
+$\log(1/\theta)\ge0$。
+由 $c_2\log(1/\theta)\le w$、
+$r=2/c_2$，
+\begin{equation}\label{eq:ZSum-cost-theta}
+ \log(1/\theta)\le\frac12wr
+ \le\frac34wgr.
+\end{equation}
+最后一步由 $3g/4\ge1$ 得到。
+
+\emph{成本三：对数幂。}
+$L\le(A_1+2)\ell$ 给
+\[
+ \log L\le\log(A_1+2)+\log\ell
+ \le\log(A_1+2)+g.
+\]
+而 $ws\ge4(b+1)$，
+所以
+\begin{equation}\label{eq:ZSum-cost-logpower}
+ (b+1)\log L
+ \le(b+1)\log(A_1+2)
+   +\frac34wgs.
+\end{equation}
+
+\emph{成本四：共同衰减。}
+因为 $w\ge c_Z$，
+$c=c_Z/[4(A_1+2)]$，
+有
+\begin{equation}\label{eq:ZSum-cost-decay}
+ \frac{cY}{\ell}
+ =\frac{c_Z}{4}\mu
+ \le\frac14w\mu.
+\end{equation}
+
+把前三种成本的右端相加，
+再用 \eqref{eq:ZSum-mu-bound}，
+得
+\[
+ \begin{aligned}
+ &(a+\log2)(n-1)
+ +\log(1/\theta)+(b+1)\log L\\
+ &\quad\le(b+1)\log(A_1+2)
+  +\frac34wg(a+1+r+s)\\
+ &\quad\le(b+1)\log(A_1+2)
+  +\frac34w\mu.
+ \end{aligned}
+\]
+再加上成本四，
+\begin{align*}
+ &(b+1)\log L+(a+\log2)(n-1)
+ +\log(1/\theta)+\frac{cY}{\ell}\\
+ &\hspace{7em}\le
+ (b+1)\log(A_1+2)+w\mu
+ \le(b+1)\log(A_1+2)+\frac{wY}{L}.
+\end{align*}
+所有对数均以正数为自变量，
+取指数并移项，
+恰得 \eqref{eq:ZSum-pointwise-layer}。
+\end{proof}
+
+\section{四分之一衰减究竟用于何处}
+对数损失 $L^{b+1}$
+与指数零密度增长 $e^{a(j+1)}$
+不能单独控制；
+必须把 $wY/L$
+分配给层号衰减、例外零
+$\theta$、对数幂三项，
+以及最终仍保留的
+$e^{-cY/\log M}$。
+上述预算中前面三项仅消耗
+不超过四分之三的 $w\mu$，
+最后一项消耗四分之一。
+这正是随后出现
+$2^{-j}$ 可求和因子的原因，
+不是任意选择的指数记号。

@@ -1,4 +1,4 @@
-# GRH 500p 重构工作登记 · 第四批
+# GRH 500p 严格重构工作登记 · 持续更新至第十九批
 
 **日期**：2026-11-23  
 **分支**：main  
@@ -309,3 +309,21 @@ https://math.mit.edu/~drew/grh/ 。
 最新**仍未闭合**的优先证明责任应变更为 `zFRDirichlet` / `excBound` 的叶级复分析、`DeuringHeilbronnMB+LogDensityM→ZeroSum` 的全链、核心共同窗口及形式化命题与人工数学意义的系统复核。不要继续将第十七批前的 `DHIneqF` 标为最后的未完成节点；第十八批已处理其后的 B=3 定量组合。
 
 独立主入口现为第19—73章，共55章（仅此子工程）；前18章未合订。无成功 XeLaTeX Actions 不报任何新增 PDF 页数。没有在本项目重新执行 Lean kernel、axiom audit 或全部原源码编译。
+
+
+## 第十九批（2026-11-24）：第74—80章，ZeroSum 数学主链的条件式合成
+
+| 章节 | 真实新增纸面证明 | 严格依赖与状态 |
+| --- | --- | --- |
+| 74 | 直接由 `SiegelLower(ε/3)` + `LDerivNearOne` 推出 `ExcBound(ε)`，带统一 `cε` 及两类 β 情况 | `SiegelLower` 本身仍须独立数学追溯，非有效常数保持非有效 |
+| 75 | 将 ζ 零域、主字符转换、非实/大高度/小高度/双实字符六输入合并为 `ZFRDirichlet` | 六个输入尤其 `TwoReal`、`RealSmallT` 等尚未逐数学叶引理独立重证 |
+| 76 | `LogDensityM` 指数归一化、`ell_bounds`、`pow_absorb` 三项完整实分析证明 | 深层零密度 `zero_count_first/second` 仍未完成本稿独立重证 |
+| 77 | 整数高度单位格 + 两种奇偶代表元的有限计数，严格得 `Σm≤2RK` | 是真实纸面完整证明；依赖两种单独输入 R 分隔密度、K 局部真实重数 |
+| 78 | 依 `eOf M` 优先选择规则完全枚举例外零 θ 的全部情况，恢复 `η0θ≤etaOf(M)*ℓ^N` | 从 `DeuringHeilbronnMB` 接入零点推斥，而非重新证明此上游定理 |
+| 79 | 全部四类指数成本，严格重证 `pow_mul_exp_neg_le_of_large_Y` 的完整点态范围与常数 | 实数分析叶引理已经纸面完成 |
+| 80 | 对每个层号 `ceil(L(1−Reρ))−1` 用 `density_norm`、`2RK`、点态衰减、简单例外零扣项，完成 `zeroSum_core` 的几何层和 | 在明确列出的零密度、ZFR、单位重数等真实前提下完成数学合成，不等于原 Lean proof term 重放 |
+
+因此第十八批留下的 `zeroSum_core` 缺口已由第79—80章提供独立条件式数学证明；**当前仍缺上游叶节点，而非这个有限组合节点**。下一阶段优先 `PNTFinal` 的 `ExplicitS/SharpenS/PsiRelB` 和零密度叶证明，同时持续验证原版 Lean 与纸面陈述的精确量词，不得省略任何正性、实部范围或有限重数前件。
+
+第19—80章共62章已组织为主入口；前1—18章未合订。GitHub Actions 若没有成功作业/产出的 PDF，不报告成功 XeLaTeX 或实际页数。本项目没有重新执行完整 Lean kernel 回放，不得混同公开外部核验。
+[第十九批审计](LEAN-SOURCE-AUDIT-07.md)。

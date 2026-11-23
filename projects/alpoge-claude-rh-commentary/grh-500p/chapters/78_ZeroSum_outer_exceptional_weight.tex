@@ -1,0 +1,346 @@
+% 第十九批第78章。原始 PNTZSumL 从 ZeroSum_core 及 DHMB 推出 ZeroSum 的精确分支分析。
+\chapter{从强化零点推斥到带例外项的零点和：\texorpdfstring{\texttt{ZeroSumOfB}}{ZeroSumOfB} 的外层量化归约}
+\label{ch:zero-sum-outer-assembly}
+
+\begin{auditnote}
+逐式对照原始 Lean
+\texttt{PNTZSumL.lean} 第30--194行、
+\texttt{DeuringHeilbronnM.lean}
+中 \texttt{eOf}、\texttt{etaOf}、
+\texttt{excW}、\texttt{ZeroSum}
+的真实定义。新证明完整覆盖
+例外零的三种选择及 $\theta$
+构造，恢复所有对数幂次与常数。
+\emph{深层 \texttt{PNTZSum.zeroSum\_core}
+的分层指数加权估计作为独立
+尚待全文重构的输入明示；}
+本章不谎称整个 \texttt{ZeroSum}
+已由零密度一个公式直接推出。
+\end{auditnote}
+
+\section{例外对的非对称选择}
+固定 $M$ 为 $8$ 的正倍数，
+则 $M\ge8$。
+原源码 \texttt{eOf M}
+优先选择一个位于
+$\mathcal R(c_Z,M)$ 的
+非主实二次例外零对
+$(\chi_1,\beta)$；
+若无这样的近域例外对，
+但存在别处的例外对，则选择后者；
+最后才令 \texttt{eOf M}=\texttt{none}。
+这个\emph{优先级}至关重要，
+不可把“存在近域例外零”
+和“某个任取例外零在近域”
+混为一谈。
+
+定义
+\[
+ \eta_M=
+ \begin{cases}
+  1,&\text{未选到例外零},\\
+  \min\{1,(1-\beta)\log M\},
+       &\text{选到 }(\chi_1,\beta).
+ \end{cases}
+\]
+对任意 $\chi,\rho$，
+例外权重
+$e_{\chi,\rho}$ 在
+$(\chi,\rho)=(\chi_1,\beta)$
+时恰等于 $1$，其余等于 $0$。
+这里的 $\eta_M$ 不等于
+第72章的横向零点距离
+$\eta=1-\Re\rho$：
+二者含义不同。
+
+\section{给定零密度与核心分层后的目标}
+第
+\ref{thm:ZSum-density-normalized} 章
+取得
+$a\ge1,b\ge0,C\ge1$，
+第 \ref{thm:DH-final-B3} 章
+取得 $c_0,c_1,c_2>0$ 与
+损失幂次 $N=3$；
+下面为还原原始 Lean 量词，
+可暂取任意固定整数 $N\ge0$。
+
+给定 $C_1\in\mathbb R$、
+$A_1\ge1$，
+记
+\[
+ c_Z=\min\{c_{\rm ZFR},1/20\}>0,\quad
+ \ell_M=\log M,\quad
+ T_M=M^{A_1}+3,\quad
+ \ell=\log(MT_M),
+\]
+其中 $c_{\rm ZFR}$
+是第75章零域唯一性常数。
+按原 \texttt{PNTZSumL.lean}
+定义
+\begin{align}
+ \eta_0&=\min\left\{
+   c_Z/2,\ \frac{c_1}{A_1+2}\right\}>0,
+ \label{eq:zeroSum-eta0}\\
+ c&=\frac{c_Z}{4(A_1+2)}>0,\qquad
+ A'=4|C_1|C\,e^{a+a c_Z/2}
+       (A_1+2)^{b+1},
+ \label{eq:zeroSum-cA}\\
+ K_0&=(A_1+2)
+   \left(a+1+\frac2{c_2}\right)
+   +\frac{b+1}{c}.
+ \label{eq:zeroSum-K0}
+\end{align}
+目标是：如果 $y\ge2$ 且
+\[
+ \log y\ge
+ \left(K_0+\frac{2N}{c}\right)
+ \log M\,\log(\log M+2),
+\]
+则对符合
+\texttt{ZeroSum} 所要求
+零点范围、真实重数与单位窗口重数界
+的有限集合 $Z_\chi$，
+有
+\begin{align}
+ &\sum_\chi\sum_{\rho\in Z_\chi}
+ \bigl(m_\chi(\rho)-e_{\chi,\rho}\bigr)
+      y^{\Re\rho-1}\notag\\
+ &\qquad\le
+ \frac{A'(A_1+2)^N}{\eta_0}
+ \eta_M\exp\left(
+ -\frac c2\frac{\log y}{\log M}\right).
+ \label{eq:zeroSum-target}
+\end{align}
+
+\section{深层核心输入的准确形式}
+本章明确引用下列\emph{尚待完整纸面
+证明的分层数学引理}
+\texttt{PNTZSum.zeroSum\_core}：
+在第 \ref{thm:ZSum-density-normalized}
+章指数零密度、局部重数界及
+本章基本范围条件下，
+只要存在 $0<\theta\le1$，
+满足对每个\emph{位于窄区域之外}
+的零点
+\begin{equation}\label{eq:zeroSum-theta-exterior}
+ c_2\log(1/\theta)
+ \le\ell(1-\Re\rho),
+\end{equation}
+就有
+\begin{equation}\label{eq:zeroSum-core-input}
+ \sum_{\chi,\rho\in Z_\chi}
+ (m_\chi(\rho)-e_{\chi,\rho})
+   y^{\Re\rho-1}
+ \le A'\theta
+       \exp\left(-c\frac{\log y}{\log M}\right)
+\end{equation}
+（阈值只要求
+$\log y\ge K_0\log M
+ \log(\log M+2)$）。
+源 \texttt{zeroSum\_core}
+还要求每个 $Z_\chi$ 的
+实部、虚部、微分简单零条件，
+以及每单位窗口的
+$m_\chi$ 重数界；
+不允许从 \eqref{eq:zeroSum-core-input}
+删除这些前提。
+
+\section{真正完成的 $\theta$ 选择及三种情况}
+\begin{lemma}[统一例外零权重选择]
+\label{lem:zeroSum-theta-choice}
+在本章的零域唯一性及
+\texttt{DeuringHeilbronnMB}
+输入下，对每个给定的模数 $M$
+可选 $0<\theta\le1$，使
+\begin{equation}\label{eq:zeroSum-theta-size}
+ \eta_0\theta\le\eta_M\ell^N,
+\end{equation}
+且 \eqref{eq:zeroSum-theta-exterior}
+对所有本章所考虑的窄区域外零点成立。
+\end{lemma}
+\begin{proof}
+先观察若
+$\eta_0\le\eta_M\ell^N$，
+直接取 $\theta=1$；
+则
+$\eta_0\theta\le\eta_M\ell^N$，
+而对窄区域外零点，
+$1-\Re\rho>0$，
+所以
+$c_2\log(1/\theta)=0$
+满足 \eqref{eq:zeroSum-theta-exterior}。
+以下仅在必要时构造小于 $1$
+的 $\theta$。
+
+\emph{情况一：无例外零对。}
+此时 $\eta_M=1$，
+且由 $\eta_0\le1$、
+$\ell\ge1$ 有
+$\eta_0\le\ell^N$，
+所以可取 $\theta=1$。
+
+\emph{情况二：选到的例外零位于窄区域外。}
+记 $\lambda=1-\beta>0$。
+既然 $\beta$ 不在
+$\mathcal R(c_Z,M)$，
+则 $\beta<1-c_Z/\log(2M)$。
+所以
+\[
+ \lambda\log M>
+ c_Z\,\frac{\log M}{\log(2M)}
+ \ge\frac{c_Z}{2},
+\]
+其中 $M\ge8$ 保证
+$\log(2M)\le2\log M$。
+因 $c_Z\le1/20$，
+\[
+ \eta_M=\min(1,\lambda\log M)
+ \ge c_Z/2\ge\eta_0.
+\]
+从而亦取 $\theta=1$。
+源文件优先选择近域例外对，
+确保在此情况中确实没有
+“被遗漏的另一个近域例外零”。
+
+\emph{情况三：选到的例外零位于窄区域内。}
+先若 $c_1\le\lambda\ell$，
+由
+$\eta_0\le c_1/(A_1+2)$、
+引理 \ref{lem:ZSum-ell-bounds}
+的 $\ell\le(A_1+2)\log M$，
+得
+\[
+ \eta_0\le\lambda\log M.
+\]
+又 $\eta_0\le1$，
+故 $\eta_0\le\eta_M
+ \le\eta_M\ell^N$，
+取 $\theta=1$ 即可。
+
+以下设
+$\lambda\ell<c_1$。
+若 $\lambda\ell^N\ge c_1$，
+则 $\eta_0\le1$、
+$\eta_0\le c_1$，
+$\ell^N\ge1$ 及
+$\log M\ge1$ 给
+\[
+ \eta_0\le
+ \min(1,\lambda\log M)\ell^N
+ =\eta_M\ell^N.
+\]
+仍取 $\theta=1$。
+
+最后的\emph{困难子情况}是
+\begin{equation}\label{eq:zeroSum-hard-exception}
+ \lambda\ell<c_1,\qquad
+ \lambda\ell^N<c_1.
+\end{equation}
+定义
+\[
+ \theta=\frac{\lambda\ell^N}{c_1}
+ \in(0,1).
+\]
+因为
+$\eta_0\le1$ 且
+$\eta_0\le c_1$，
+$\log M\ge1$，有
+\[
+ \eta_0\theta
+ \le\min(1,\lambda\log M)\ell^N
+ =\eta_M\ell^N.
+\]
+若 $\eta_M=1$，
+左边至多 $1$、
+右边至少 $1$；
+若 $\eta_M=\lambda\log M$，
+左边至多
+$c_1\theta=\lambda\ell^N$
+而右边至少为此值。
+
+取一个本章的窄域外零点
+$(\chi,\rho)$。
+由于选到的例外对在窄域内，
+有 $(\chi,\rho)\ne(\chi_1,\beta)$。
+第一式
+\eqref{eq:zeroSum-hard-exception}
+说明 $\beta>1-c_1/\ell$；
+本章选 $T_M=M^{A_1}+3$
+又大于所有允许的 $|\Im\rho|$。
+由第 \ref{thm:DH-final-B3} 章
+的带幂次 $N$ 的
+\texttt{DeuringHeilbronnMB}
+输入（本稿具体 $N=3$），
+\[
+ 1-\Re\rho
+ \ge\frac{c_2}{\ell}
+  \log\frac{c_1}{\lambda\ell^N}
+ =\frac{c_2}{\ell}\log\frac1\theta.
+\]
+这正是
+\eqref{eq:zeroSum-theta-exterior}。
+故所有分支完成。
+\end{proof}
+
+\section{半份指数吸收与最终条件式结论}
+\begin{theorem}[在 \texorpdfstring{\texttt{zeroSum\_core}}{zeroSumcore} 输入下完成 \texorpdfstring{\texttt{ZeroSum}}{ZeroSum} 的外层证明]
+\label{thm:zeroSum-outer-complete}
+在本章明确引用的
+\texttt{zeroSum\_core} 深层估计成立时，
+\eqref{eq:zeroSum-target} 成立，
+并与原始 Lean
+\texttt{zero\_sum\_bound\_lossy}
+的定量常数类型对应。
+\end{theorem}
+\begin{proof}
+由引理 \ref{lem:zeroSum-theta-choice}
+选取 $\theta$，将
+\eqref{eq:zeroSum-core-input} 右端
+乘除 $\eta_0$，
+利用 \eqref{eq:zeroSum-theta-size} 得
+\[
+ A'\theta e^{-c\log y/\log M}
+ \le \frac{A'}{\eta_0}
+ \eta_M\ell^N
+ e^{-c\log y/\log M}.
+\]
+引理 \ref{lem:ZSum-ell-bounds}
+保证 $\ell\le(A_1+2)\log M$，
+从而
+\[
+ \ell^N\le
+ (A_1+2)^N(\log M)^N.
+\]
+并因阈值假设中的
+$2N/c$ 部分，定理
+\ref{thm:ZSum-power-absorb}
+可在 $\ell=\log M\ge2$
+处应用，给
+\[
+ (\log M)^N
+ \exp\left(-\frac c2
+ \frac{\log y}{\log M}\right)\le1.
+\]
+把原指数拆成两个相等的
+半指数，便严格得到
+\eqref{eq:zeroSum-target}。
+\end{proof}
+
+\section{真实尚未闭合的算术任务}
+第 \ref{thm:zeroSum-outer-complete} 章
+完成的是 \emph{ZeroSum 外层
+选择与常数归约}。
+它不能代替
+\texttt{PNTZSum.zeroSum\_core}
+中各重数层的指数估计。
+第 \ref{thm:ZSum-multiplicity-2RK} 章
+已独立证明一个关键叶引理，
+但 \texttt{zeroSum\_core} 还需
+以 $\lceil L(1-\Re\rho)\rceil-1$
+为层号、证明每层结合
+零密度与例外零排斥的上界，
+并对所有层求几何级数。
+后续应从这一步继续，
+而不能在本章把
+\texttt{ZeroSumOfB}
+误标为完全无条件闭合。
