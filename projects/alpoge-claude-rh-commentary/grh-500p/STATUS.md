@@ -346,3 +346,8 @@ https://math.mit.edu/~drew/grh/ 。
 | 86 | 对 `PNTPiA` 的素数幂全部分解、角色正交、异常二次主项逐一给出独立证明；严格核算 `4√X logX` | 不把本章基本算术计数当作深层 `PsiRelB` 已完成 |
 
 第二十批更新为第81—86章共6章，独立入口第19—86章共68章；所有正文与项目进度应以最新 GitHub 提交为准。
+
+
+## 第二十一批（2026-11-24）：第87章，PNTBAsm 远模数末端的独立证明
+
+固定原 Lean `PNTBAsm.lean` blob `4ff480d42f552af6a4839a0cdfa65a4b388d2d8b`。新增 `chapters/87_PNTBAsm_far_weight_budget.tex`，证明去除例外零后的权重非负与分拆、逐字符 `22` 常数、所有字符求和、以及在 `inv_le_exp` 和 `etaOf_lower` 前提下把 `B y/M²` 吸收到 `(B/c1)y eta_M exp(-c*log y/log M)`。保留原 Lean `8 ∣ M`、`min(cz,cA²)`、`22|Az|+B/c1`、`max(Cz,C0)` 的量词和常数。该章没有重新证明 `num_main`、`ex_box`、`ZeroSum`、`ExplicitS`；不能称 `PsiRelB` 从零闭合。当前主入口第19—87章共69章，前1—18章仍未合订；未独立运行 Lean kernel 或确认 PDF 成功编译。
