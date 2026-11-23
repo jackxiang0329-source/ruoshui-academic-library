@@ -394,3 +394,12 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第二十七批（2026-11-24）：第93—94章，矩形留数至 ExplicitS
 
 直接对照固定 Lean 源码及重新读取原稿第117—120页。第93章 93_PNTExplRectF_analytic_residues：解析差商、单双极留数及避零对数导数；第94章 94_PNTExplMain_explicitS_assembly：四边方向、尾部积分、精确常数及 ExplicitS 全量词条件式合成。参见 [LEAN-SOURCE-AUDIT-09.md](LEAN-SOURCE-AUDIT-09.md)。目前主入口第19—94章，共76章，前18章未合订；仍缺上游解析叶、零密度、Siegel 及全局 GRH 主链。本项目未完成 kernel replay、未确认 PDF 成功，基线 Actions 45281753184 failure。
+
+## 第二十八批（2026-11-24）：第95—97章，ExplicitS 的解析叶回填
+
+基线 5ef080b38201687052d180a0dea04af237c5905a，第93—94章已存在。本批新增三个独立纸面数学证明，不重复前批。
+- 第95章：周期和及 Abel 积分推出统一增长 Cg=6；绝对收敛逆级数推出 |exLF|≥min(1,|s−1|)(σ−1)/σ；由 ζ 的分母积分下界与导数积分上界得到 |−L′/L|≤1/(σ−1)+log 2。
+- 第96章：3+4cosθ+cos2θ≥0 排除实部1非实零；实非主字符在1的非零性用 ζL 非负 Dirichlet 系数及 Taylor/Tonelli、平方项调和级数矛盾独立证明；保留通常全平面解析延拓这一经典输入。
+- 第97章：带真实解析阶数的有限因式分解、最大模、全纯对数及 Schwarz/Cauchy 得 N≤log B/log2 与 72logB/r。取 C_loc=180(log60600+3)，C_R=C_3=log2，补齐第92—94章所列对应数学输入。不是 Lean proof term 回放。
+
+现有第19—97章共79章；前18章尚未合订。尚需审计右侧平滑 Perron 恒等式、深层零密度、Siegel 及全局 RH/Dirichlet GRH 中文证明主链；未执行独立 Lean kernel replay，未确认 PDF 编译成功。[本批审计](LEAN-SOURCE-AUDIT-10.md)。
