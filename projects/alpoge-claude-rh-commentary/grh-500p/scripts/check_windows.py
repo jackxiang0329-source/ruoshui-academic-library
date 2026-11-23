@@ -141,10 +141,35 @@ def test_threehalf_transport():
                 assert 401 * logy >= 400 * logx - 1e-10
 
 
+def test_smoothed_identity():
+    # Synthetic finite coefficients; checks algebraic cancellation, not L-functions.
+    for Z in (10, 25, 40):
+        a = {n: ((n * 13) % 17 - 8) / (n + 1) for n in range(1, Z + 1)}
+        for y in (2.0, 3.5, float(Z) - 0.25, float(Z)):
+            for derivative_ratio in (-1.25, 0.0, 2.75):
+                S = sum(a[n] * min(1.0, y / n) for n in range(1, Z + 1))
+                T = -derivative_ratio - sum(a[n] / n for n in range(1, Z + 1))
+                G = sum(a[n] * (y / n - 1) for n in range(1, Z + 1) if n <= y) + y * derivative_ratio
+                assert abs(G - (-S - y * T)) < 1e-9
+
+
+def test_prime_injection():
+    from math import gcd
+
+    F0 = 8
+    conductors = (1, 3, 4, 5, 7, 8)
+    prime_candidates = tuple(p for p in range(F0 + 1, 61) if prime(p))
+    # For distinct large primes, all f*p from f<=F0 are disjoint.
+    for i, p in enumerate(prime_candidates):
+        for q in prime_candidates[i + 1:]:
+            assert set(f * p for f in conductors).isdisjoint(set(f * q for f in conductors))
+        assert all(gcd(f, p) == 1 for f in conductors)
+
+
 def static_tex_inputs():
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     paths = re.findall(r"\\input\{([^}]+)\}", main)
-    assert len(paths) >= 15, paths
+    assert len(paths) >= 19, paths
     for path in paths:
         file = ROOT / (path + ".tex")
         assert file.is_file(), path
@@ -160,5 +185,7 @@ if __name__ == "__main__":
     test_exponent_notation()
     test_crt_pair()
     test_threehalf_transport()
+    test_smoothed_identity()
+    test_prime_injection()
     static_tex_inputs()
     print("Finite-parameter sanity checks passed; no proof or PDF certification implied.")
