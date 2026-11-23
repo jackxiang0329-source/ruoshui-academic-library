@@ -251,3 +251,16 @@ GitHub Actions 的实际 XeLaTeX 成功与否需以返回日志与 Artifact 为�
 **Lean 追踪等级**：固定源文件 SHA 与数学命题已局部对照；没有完成全部隐式实例、完整导入闭包与 Lean kernel replay。严格证据见 [LEAN-SOURCE-AUDIT-02.md](LEAN-SOURCE-AUDIT-02.md)。
 
 **GitHub Actions 问题**：第13批作业约四秒失败、无步骤记录，日志接口返回 BlobNotFound；尚不能确认失败由 YAML、权限、额度还是 runner 引起，不盲目称已解决。第14批仍然全部 GitHub 直写，不制作本地交付文件。独立入口第19—61章共43章，尚未与前18章合订。
+
+
+## 第十五批（2026-11-23）：第62—64章，DH 局部展开与 DHHyper 独立证明
+
+| 章 | 已推进的具体证明 | 仍严格保留的外部输入 |
+| --- | --- | --- |
+| 62 | 全纯函数有限零点去极点、归一化导数相消、Cauchy 系数估计、主字符 `s=1` 消极点负号 | `landau_local3`、`exists_localZeroExpansion_of_bound`、统一的 `lfunction_polynomial_growth` |
+| 63 | 真正 `DHIneqF` 的四族局部零点、多重数删项、`Re(1/w)>0`、任意阶 `jδ/η^(j+1)` 的主极点/例外零配对 | `DHLocal`、`dhAssemble`、`dhfPoles`、`dhfNormArith` 全量量词及逻辑分支 |
+| 64 | 周期和 `|A(t)|≤M`、`|S(u)-L(1,χ)|≤2M/u`、`|T(u)-T∞|≤2M(log u+1)/u`、双曲线主项 `L(1,χ)log x` 与 `25M(1+log x)/√x` 误差，最终宽松得到 `DHHyper` 的 400 余项；素数幂非负系数比较 | `DHPrime` 所需的高阶对数导数、`lfunction_one_le_of_siegel_zero`、尾项转换尚未证明 |
+
+**第十五批特别纠偏**：源 `PNTDHLocal.lean` 的 `DHCauchy → DHLocal`，并非“Cauchy 估计已经包含增长常数”；源 `DHIneqF` 的局部位移 `η` 不是最终 `etaOf` 的异常因子；源 `PNTDHPrime.lean` 的准确路径不是 `PNTDHPrimeSum.lean`。
+
+本批数学独立闭合了 `DHHyper` 的主要数值结论，不等于整条强排斥主链已闭合。固定源码 SHA 及证明分级见 [LEAN-SOURCE-AUDIT-03.md](LEAN-SOURCE-AUDIT-03.md)。工程当前第19—64章46章。尚未运行 Lean 形式化全量 build；GitHub Actions 云端 XeLaTeX 如无成功日志，不能报 PDF 页数。

@@ -1,0 +1,327 @@
+% 第十五批第64章：独立证明 DHHyper 的解析除数和上界。
+\chapter{从 Dirichlet 双曲线到 \texorpdfstring{\texttt{DHHyper}}{DHHyper}：正系数与统一余项}
+\label{ch:dh-hyper-proof}
+
+\begin{auditnote}
+本章对应固定 Lean 原始
+\texttt{PNTDHPrimeA.lean}、
+\texttt{PNTDHHyper.lean}、
+\texttt{DHFinish2Of.lean}。
+独立证明二次字符卷积系数非负、
+von Mangoldt 系数比较、以及
+\texttt{DHHyper} 所要求的双曲线
+主项加统一误差。
+这里的证明使用非主字符周期相消及
+初等调和数估计，不预设 RH/GRH。
+原始 Lean 的 \texttt{DHHyper}
+证明选取常数 $400$；本章给出
+足以取 $400$ 的独立宽松误差预算，
+但不冒充逐 tactic 相同的证明。
+\end{auditnote}
+
+\section{二次字符卷积的符号}
+令 $\chi\bmod M$ 为非主实二次字符，
+$M\ge3$，并设
+\[
+ a_\chi(n)=\sum_{d\mid n}\chi(d),
+ \qquad
+ c_\chi(n)=\chi_0(n)+\chi(n),
+ \qquad (n\ge1),
+\]
+其中 $\chi_0$ 是模 $M$ 主字符。
+\begin{lemma}[卷积系数的逐素数幂分类]
+\label{lem:DH-prime-coefficients}
+$a_\chi(n)\ge0$ 且
+$0\le c_\chi(n)\le2$。
+对每个素数 $p$、整数 $e\ge1$，
+\[
+ a_\chi(p^e)=
+ \begin{cases}
+ 1,&p\mid M,\\
+ e+1,&p\nmid M,\ \chi(p)=1,\\
+ 1,&p\nmid M,\ \chi(p)=-1,\ e\ \text{偶},\\
+ 0,&p\nmid M,\ \chi(p)=-1,\ e\ \text{奇}.
+ \end{cases}
+\]
+而且对所有 $n\ge1$，
+\begin{equation}\label{eq:DH-coefficient-dominance}
+ \Lambda(n)c_\chi(n)
+ \le2(\log n)\,a_\chi(n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$a_\chi=\boldsymbol1*\chi$ 是
+两个乘法函数的 Dirichlet 卷积，
+故它乘法性成立。
+对素数幂，
+$a_\chi(p^e)=\sum_{j=0}^e\chi(p)^j$，
+在 $\chi(p)\in\{0,\pm1\}$ 的
+三种情况下直接求和得分段公式。
+所有局部因子非负，故任意
+$n$ 的乘积 $a_\chi(n)$ 非负。
+
+在 $(n,M)=1$ 时
+$c_\chi(n)=1+\chi(n)\in\{0,2\}$；
+非单位处两字符均为零。
+若 $n$ 不是正素数幂，
+$\Lambda(n)=0$，右端非负，得所求。
+若 $n=p^e$，
+$\Lambda(p^e)=\log p$，
+且按上述三种情况逐一核查
+\[
+ c_\chi(p^e)\le2a_\chi(p^e).
+\]
+再用 $\log(p^e)=e\log p$
+及 $e\ge1$，得到
+$\Lambda(p^e)c_\chi(p^e)
+\le2e\log p\,a_\chi(p^e)$。
+这也是
+\texttt{PNTDHPrimeA.lean}
+里 \texttt{dhpr\_coef\_le}
+的数学内容。
+\end{proof}
+
+\section{非主字符的两个收敛级数}
+记
+\[
+ A(u)=\sum_{1\le n\le u}\chi(n),
+ \quad
+ S(u)=\sum_{n\le u}\frac{\chi(n)}n,
+ \quad
+ T(u)=\sum_{n\le u}\frac{\chi(n)\log n}n.
+\]
+\begin{lemma}[周期和与两种尾项]
+\label{lem:DH-hyper-tails}
+对 $u\ge1$，
+\[
+ |A(u)|\le M.
+\]
+而且
+$L_1:=\sum_{n\ge1}\chi(n)/n=L(1,\chi)$
+和
+$T_\infty:=\sum_{n\ge1}\chi(n)\log n/n$
+均收敛，并满足
+\begin{align}
+ |S(u)-L_1|&\le\frac{2M}{u},
+ \label{eq:DH-hyper-tail-S}\\
+ |T(u)-T_\infty|
+ &\le\frac{2M(\log u+1)}{u}.
+ \label{eq:DH-hyper-tail-T}
+\end{align}
+另外 $|L_1|\le2M$。
+\end{lemma}
+\begin{proof}
+非主 Dirichlet 字符在整周期和为零，
+因此任意连续余段长度至多 $M$，
+使 $|A(u)|\le M$。
+Abel 求和对 $g(v)=1/v$
+给出其无限尾项
+\[
+ \sum_{n>u}\frac{\chi(n)}n
+ =-\frac{A(u)}u+\int_u^\infty
+ \frac{A(v)}{v^2}\,dv,
+\]
+两项各不超过 $M/u$。
+对 $g(v)=\log v/v$，
+由于
+$|g'(v)|\le(1+\log v)/v^2$，
+得到
+\[
+ \left|\sum_{n>u}\frac{\chi(n)\log n}n\right|
+ \le\frac{M\log u}u+
+ M\int_u^\infty\frac{1+\log v}{v^2}\,dv
+ =\frac{2M(\log u+1)}u.
+\]
+这些尾界同时证明两级数收敛。
+取 $u=M$，并用
+$\sum_{n\le M}1/n\le1+\log M$，
+有
+$|L_1|\le3+\log M\le2M$，
+因为 $M\ge3$。
+\end{proof}
+
+\section{双曲线分拆的完整主项}
+定义
+\[
+ F(x)=\sum_{n\le x}\frac{a_\chi(n)}n
+ =\sum_{ab\le x}\frac{\chi(b)}{ab},
+ \qquad x\ge1.
+\]
+令 $h=\lfloor\sqrt x\rfloor$，
+$h\ge1$、$\frac12\sqrt x\le h\le\sqrt x$。
+记第 $n$ 个调和数为
+$H_n=\sum_{1\le k\le n}k^{-1}$。
+
+\begin{lemma}[双曲线主项及有效统一余项]
+\label{lem:DH-hyper-asymptotic}
+存在与 $\chi,M,x$ 无关的
+$\gamma_{\rm E}\in\mathbb R$（Euler 常数），
+使所有 $x\ge1$ 有
+\begin{equation}\label{eq:DH-hyper-F-asympt}
+ F(x)=L_1\log x+\gamma_{\rm E}L_1
+      -T_\infty+E(x),
+ \qquad
+ |E(x)|\le25M\,\frac{1+\log x}{\sqrt x}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+任一 $ab\le x$，不可能同时
+$a>h$、$b>h$，
+因为 $(h+1)^2>x$。
+按 $a\le h$ 或 $b\le h$ 分拆，
+并扣除交叠正方形，严格得到
+\begin{equation}\label{eq:DH-hyper-dissection}
+ F(x)=\sum_{a\le h}\frac{S(x/a)}a
+   +\sum_{b\le h}\frac{\chi(b)}b
+       \bigl(H_{\lfloor x/b\rfloor}-H_h\bigr).
+\end{equation}
+由
+\eqref{eq:DH-hyper-tail-S}，
+首项是 $L_1H_h+E_1$，
+且
+\[
+ |E_1|\le
+ \sum_{a\le h}\frac1a\frac{2Ma}{x}
+ =\frac{2Mh}x\le\frac{2M}{\sqrt x}.
+\]
+
+对任何 $v\ge1$，
+调和数的经典积分比较给出
+\[
+ \bigl|H_{\lfloor v\rfloor}
+      -\log v-\gamma_{\rm E}\bigr|
+ \le\frac4v;
+\]
+对整数 $h\ge1$，
+$|H_h-\log h-\gamma_{\rm E}|\le1/h$。
+证明前式只需设 $n=\lfloor v\rfloor$，
+用
+$|H_n-\log n-\gamma_{\rm E}|\le1/n$
+和
+$0\le\log(v/n)\le1/n\le2/v$。
+
+因此
+\[
+ H_{\lfloor x/b\rfloor}-H_h
+ =\log\frac{x}{bh}+\varepsilon_b,
+ \qquad
+ |\varepsilon_b|\le\frac{4b}x+\frac1h.
+\]
+相应误差满足
+\[
+ |E_2|
+ \le\frac{4h}x+\frac{H_h}h
+ \le\frac{8(1+\log x)}{\sqrt x},
+\]
+其中使用
+$h\ge\sqrt x/2$、
+$H_h\le1+\log h$。
+故 \eqref{eq:DH-hyper-dissection} 化为
+\[
+ F(x)=L_1H_h+
+  \log\frac{x}{h}\,S(h)-T(h)+E_1+E_2.
+\]
+插入 $L_1$、$T_\infty$ 并整理：
+\begin{align*}
+ F(x)&=L_1\log x+\gamma_{\rm E}L_1
+    -T_\infty+E_1+E_2\\
+ &\quad
+ +L_1(H_h-\log h-\gamma_{\rm E})\\
+ &\quad
+ +\log(x/h)\,(S(h)-L_1)
+ +(T_\infty-T(h)).
+\end{align*}
+后面三项依次由
+\eqref{eq:DH-hyper-tail-S}、
+\eqref{eq:DH-hyper-tail-T}
+及 $|L_1|\le2M$ 估计为
+\[
+ \frac{4M}{\sqrt x},\qquad
+ \frac{4M\log x}{\sqrt x},\qquad
+ \frac{4M(1+\log x)}{\sqrt x}.
+\]
+联同 $E_1$ 与 $E_2$，
+因为 $M\ge3$，其总误差
+不超过
+$25M(1+\log x)/\sqrt x$。
+\end{proof}
+
+\section{原 Lean 类型 \texorpdfstring{\texttt{DHHyper}}{DHHyper} 的独立实现}
+\begin{theorem}[强制保留 $L(1,\chi)$ 的双曲线差值界]
+\label{thm:DH-hyper-400}
+对非主 Dirichlet 字符 $\chi\bmod M$、
+$M\ge3$、实数 $1\le y\le x$，
+有
+\begin{equation}\label{eq:DH-hyper-400}
+ \left|
+ \sum_{y<n\le x}
+ \frac{a_\chi(n)}n
+ -L(1,\chi)\log\frac{x}{y}
+ \right|
+ \le400M\,\frac{1+\log y}{\sqrt y}.
+\end{equation}
+特别地，当 $\chi$ 为非主二次字符，
+$a_\chi(n)\ge0$ 且为实数，因此
+\begin{align}
+ \sum_{y<n\le x}\frac{a_\chi(n)}n
+ &\le |L(1,\chi)|\log\frac{x}{y}
+    +400M\frac{1+\log y}{\sqrt y}.
+ \label{eq:DH-hyper-Lean}
+\end{align}
+这与原始
+\texttt{DHHyper} 的数学声明
+及 \texttt{PNTDHHyper.lean}
+所选常数 $400$ 一致。
+\end{theorem}
+\begin{proof}
+由引理 \ref{lem:DH-hyper-asymptotic}，
+$F(x)-F(y)$ 的常数主项
+$\gamma_{\rm E}L_1-T_\infty$
+完全相消，仅余
+$L_1\log(x/y)+E(x)-E(y)$。
+函数
+$g(v)=(1+\log v)/\sqrt v$
+在 $[1,e]$ 上递增，
+在 $[e,\infty)$ 上递减，
+且对任意 $x\ge y\ge1$，
+$g(x)\le2g(y)$。
+因此
+\[
+ |E(x)-E(y)|
+ \le25M(g(x)+g(y))
+ \le75M g(y)\le400M g(y).
+\]
+这证明复值不等式
+\eqref{eq:DH-hyper-400}。
+二次字符情形中，
+分子卷积 $a_\chi(n)$ 逐项非负，
+且
+$\log(x/y)\ge0$，
+对两边取实部并用
+$\Re L_1\le|L_1|$
+得到 \eqref{eq:DH-hyper-Lean}。
+\end{proof}
+
+\section{与强化推斥仍缺的部分}
+源 \texttt{DHFinish2Of.lean} 第38--43行
+定义 \texttt{DHHyper}，
+\texttt{PNTDHHyper.lean} 第114行
+通过 \texttt{diff\_bound}
+取得这个接口并选 $C=400$。
+本章用另一种双曲线解析方法
+独立取得同样的数学结论。
+在真实 Lean 中
+\texttt{DHPrimeOf := DHHyper\to DHPrime}；
+\texttt{PNTDHPrimeA.lean} 的
+\texttt{dhpr\_coef\_le}
+则是本章引理
+\ref{lem:DH-prime-coefficients}
+给出的系数比较。
+但要真正达到 \texttt{DHPrime}，
+还必须把
+$L(1,\chi_1)$ 的例外零函数值界、
+带 $k!$ 的高阶导数素数和、
+近一零距与
+$(\sigma-1)^{-k-2}$ 的尾项
+逐式衔接。本章不把这一步
+直接宣布已完成。
