@@ -1,14 +1,15 @@
 # 黎曼 ζ 函数与 Alpöge–Claude 证明解读｜QC17 中文数学译注
 
-## 新增：广义黎曼猜想约 500 页严格证明重构（第四至十五批）
+## 新增：广义黎曼猜想约 500 页严格证明重构（第四至十六批）
 
-- [第四批中文 XeLaTeX 源码与独立入口](grh-500p/README.md)（第 19--64 章）
+- [第四批中文 XeLaTeX 源码与独立入口](grh-500p/README.md)（第 19--66 章）
 - [论文依赖与未闭合事项](grh-500p/STATUS.md)
 - [固定 Lean 源码追踪与第十四批已证明子结果](grh-500p/LEAN-SOURCE-AUDIT-02.md)
 - [第十五批 Lean 局部零点与 DHHyper 的严格审计](grh-500p/LEAN-SOURCE-AUDIT-03.md)
+- [第十六批 DHPrime、Jensen 重数界与外部 Lean 核验审计](grh-500p/LEAN-SOURCE-AUDIT-04.md)
 - [云端 XeLaTeX 编译流程](../../.github/workflows/grh-500p.yml)
 
-该工程与以下 QC17 译注、compact 100 页历史稿分开保存；尚未把之前对话的 74 页准确源码合订入库。第四至十五批包含严格条件式推导，不等于独立证明已闭合。
+该工程与以下 QC17 译注、compact 100 页历史稿分开保存；尚未把之前对话的 74 页准确源码合订入库。第四至十六批包含严格条件式推导，不等于独立证明已闭合。
 
 
 该目录收录 **QC17 统一排版阅读版**的可编辑 XeLaTeX/TikZ 源码，与完整数学认证不同。
