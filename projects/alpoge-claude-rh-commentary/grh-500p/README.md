@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至十一批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十批正文与可复现源码
+## 已推送的第四至十一批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--47 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--51 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -36,6 +36,12 @@
 - `chapters/45_contour_error.tex`：Perron 矩形三类边界及右侧尾部积分，推导式 (76)
 - `chapters/46_far_modulus_budget.tex`：远模数参数 m^12、m^(-5) 的逐项误差与 η 吸收
 - `chapters/47_near_far_glue.tex`：近区例外零兼容、平方根指数衰减与两段拼接
+- `chapters/48_separated_density_weight.tex`：纵向分隔零密度到带重数零权；平移分层防止间隙取整损失
+- `chapters/49_dh_eta_recovery.tex`：保留三次对数损失的强化推斥及大/小 η 双情形
+- `chapters/50_zero_sum_bridge.tex`：扩展零集与实际矩形比较、log(mT) 到 log m 的统一尺度变换
+- `chapters/51_siegel_gap_ineffective.tex`：Cauchy 导数估计、例外零距及 Siegel 常数非有效性
+- `AUDIT-11.md`：第十一批零密度/Deuring--Heilbronn/异常参数的逐项审计
+- `scripts/check_zero_sum_regression.py`：有限参数对数尺度及取整损失诊断（非证明）
 - `AUDIT-10.md`：第十批依赖审计和第 42 章实质性修复
 - `scripts/check_contour_inputs.py`：安全轮廓和指数参数的有限一致性测试（非证明）
 - `AUDIT-09.md`：第九批增长模数相对素数定理的解析尾段审计
@@ -46,7 +52,7 @@
 - `build.sh`：云端或本地可重复运行的 XeLaTeX 脚本
 - GitHub Actions：上传后可在 Actions 中手动运行或由相关文件修改触发云端编译
 
-**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至十批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
+**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至十一批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
 
 ## 编译（云端优先）
 
@@ -114,13 +120,13 @@ GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。�
 - 第 33 章完整给出平方上同调窗 \([W,W^2]\) 向 \([Z,Z^{3/2}]\)
   的同宿主运输，以及 401 到 400 的截断与二次幂重标。
 
-第 19—47 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
+第 19—51 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
 历史版本仍未合订。尚未无条件证明 Dirichlet 型 GRH。
 
 
 ## 第八批：增长模数素数筛与连续高度
 
-第四至十批源码已经直接写入 GitHub 的第 19--47 章。第 34 章在“对每个实高度、每个允许共同系数”有均方输入的假设下，独立推导出整段坏候选占比不超过 $32 C_{\rm MS}Y^{-\tau}/[\tau(1-2^{-\tau})]$。第 35 章在真实零密度与候选数输入下导出 $O(U^{-21/40})$；第 36 章保留可能出现的 Siegel 例外实零，第 37 章严格证明有限平滑和向补偿素数和的恒等式。上述深层均方、零密度、PNTAPRelW、长尾均**尚未独立证明**。详见 [第八批严格审计](AUDIT-08.md)。
+第四至十一批源码已经直接写入 GitHub 的第 19--51 章。第 34 章在“对每个实高度、每个允许共同系数”有均方输入的假设下，独立推导出整段坏候选占比不超过 $32 C_{\rm MS}Y^{-\tau}/[\tau(1-2^{-\tau})]$。第 35 章在真实零密度与候选数输入下导出 $O(U^{-21/40})$；第 36 章保留可能出现的 Siegel 例外实零，第 37 章严格证明有限平滑和向补偿素数和的恒等式。上述深层均方、零密度、PNTAPRelW、长尾均**尚未独立证明**。详见 [第八批严格审计](AUDIT-08.md)。
 
 **不报告新增 PDF 页数**：目前已触发的 GitHub Actions 仍未有可核实的 XeLaTeX 成功运行。
 
@@ -157,3 +163,22 @@ Deuring--Heilbronn 推斥与矩形边界对数导数估计列作尚未独立证�
 尚未关闭 \`zero_sum_bound_lossy\`、\`psiChiBound\` 及全局 GRH 主链。** 具体证明责任见 [AUDIT-10.md](AUDIT-10.md)。
 
 GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供未经核实的 PDF 页数。
+
+
+## 第十一批：把 zero_sum_bound_lossy 从黑盒变成精确条件蕴含
+
+源稿第119、156、177—178、326、398—400页对应的新第48—51章
+把独立的四种深层输入拆开：分隔见证零密度 (D)、单位高度窗重数 (M)、
+标准零域 (Z1)、保留 \`(log(mT))^3\` 损失的强化 Deuring--Heilbronn (Z2)。
+**这四项输入仍需与实际原 Lean 声明或经典文献中的正确版本逐个核验。**
+
+在它们全部成立的条件下，本稿现给出了严格的零权归并：
+\`sum_chi W_chi(y) <= A_Z * eta * exp(-c_Z log(y)/log(m))\`。
+推导完整保留十一重对数计数损失，以及
+\`eta = min(1, (1-beta*) log m)\` 的因子，不会把带重数零点
+直接当作「间隔至少1」的不同见证。此外第51章独立证明：
+已给统一 Siegel 函数值下界时，\`1-beta* >= d_1/q\` 且 \`eta >= c_eta/m\`。
+\`c_eta\` 在本路线中可能是无效常数，不能擅称数值可计算。
+
+见 [AUDIT-11.md](AUDIT-11.md)。没有得到成功的云端编译日志之前，
+只提供 GitHub 的 TeX 源码和审计，不报告实际 PDF 页数。
