@@ -351,3 +351,10 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第二十一批（2026-11-24）：第87章，PNTBAsm 远模数末端的独立证明
 
 固定原 Lean `PNTBAsm.lean` blob `4ff480d42f552af6a4839a0cdfa65a4b388d2d8b`。新增 `chapters/87_PNTBAsm_far_weight_budget.tex`，证明去除例外零后的权重非负与分拆、逐字符 `22` 常数、所有字符求和、以及在 `inv_le_exp` 和 `etaOf_lower` 前提下把 `B y/M²` 吸收到 `(B/c1)y eta_M exp(-c*log y/log M)`。保留原 Lean `8 ∣ M`、`min(cz,cA²)`、`22|Az|+B/c1`、`max(Cz,C0)` 的量词和常数。该章没有重新证明 `num_main`、`ex_box`、`ZeroSum`、`ExplicitS`；不能称 `PsiRelB` 从零闭合。当前主入口第19—87章共69章，前1—18章仍未合订；未独立运行 Lean kernel 或确认 PDF 成功编译。
+
+
+## 第二十二批（2026-11-24）：第88章 PNTBAsmA 数值主引理
+
+- 对照固定原始 Lean `PNTBAsmA.lean` blob `73eccf9ef5d1942ca6f5bd908e2760f9684ad7fd`，独立展开 `num_alg` 的 `4C+676CD+8D+22` 全部系数与 `num_main` 的 `C0=5+(26C+20)/κ` 阈值。
+- 新增 `chapters/88_PNTBAsmA_num_main.tex` 并加入 `main.tex`。目前独立主入口第19—88章共70章；第1—18章尚未合订。
+- 本轮证明是条件式数值引理，不包含 `PNTExplMain.ex_box/exm_core` 的解析存在性、`ZeroSum`、Lean kernel replay 或 XeLaTeX 成功编译；不得宣称完成 GRH。
