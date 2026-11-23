@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十五批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至十六批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十五批正文与可复现源码
+## 已推送的第四至十六批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--64 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--66 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -53,6 +53,10 @@
 - `chapters/62_lean_dh_local_regular.tex`：局部零点对数导数正规化、Cauchy 高阶导数传递、主特征消极点
 - `chapters/63_lean_dh_inequality_interface.tex`：四族局部零点多重集、例外零的条件性删项及高阶极点配对
 - `chapters/64_dh_hyperbola_400.tex`：独立证明 Dirichlet 双曲线卷积估计、DHHyper 的 400 余项和素数幂系数比较
+- `chapters/65_DHPrime_complete_assembly.tex`：完整合成异常零 L(1) 上界、Mertens 权重与 DHHyper 到 DHPrime 的统一高阶导数界
+- `chapters/66_Jensen_landau_zero_count.tex`：独立使用 Jensen 公式证明 Landau 局部零点重数总数不超过 log B/log 2
+- `LEAN-SOURCE-AUDIT-04.md`：第十六批原始 Lean SHA、独立数学证明节点、2026-11-23 外部机器验证与人工论文进度辨析
+- `scripts/check_DHPrime_Jensen_regression.py`：离散 Gamma、Jensen 多项式样例与素数权重有限诊断（非证明）
 - `LEAN-SOURCE-AUDIT-03.md`：第十五批固定原始 Lean 文件 SHA、数学证明状态与尚缺的复合接口
 - `scripts/check_dh_local_hyper_regression.py`：有限卷积、配对、高阶极点与正性诊断（非证明）
 - `LEAN-SOURCE-AUDIT-02.md`：第十四批新增原始文件 SHA、分层证据和未闭合的 DHLocal/DHIneqF/DHPrime
@@ -72,7 +76,7 @@
 - `build.sh`：云端或本地可重复运行的 XeLaTeX 脚本
 - GitHub Actions：上传后可在 Actions 中手动运行或由相关文件修改触发云端编译
 
-**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至十五批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
+**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至十六批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
 
 ## 编译（云端优先）
 
@@ -140,13 +144,13 @@ GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。�
 - 第 33 章完整给出平方上同调窗 \([W,W^2]\) 向 \([Z,Z^{3/2}]\)
   的同宿主运输，以及 401 到 400 的截断与二次幂重标。
 
-第 19—64 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
+第 19—66 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
 历史版本仍未合订。尚未无条件证明 Dirichlet 型 GRH。
 
 
 ## 第八批：增长模数素数筛与连续高度
 
-第四至十五批源码已经直接写入 GitHub 的第 19--64 章。第 34 章在“对每个实高度、每个允许共同系数”有均方输入的假设下，独立推导出整段坏候选占比不超过 $32 C_{\rm MS}Y^{-\tau}/[\tau(1-2^{-\tau})]$。第 35 章在真实零密度与候选数输入下导出 $O(U^{-21/40})$；第 36 章保留可能出现的 Siegel 例外实零，第 37 章严格证明有限平滑和向补偿素数和的恒等式。上述深层均方、零密度、PNTAPRelW、长尾均**尚未独立证明**。详见 [第八批严格审计](AUDIT-08.md)。
+第四至十六批源码已经直接写入 GitHub 的第 19--66 章。第 34 章在“对每个实高度、每个允许共同系数”有均方输入的假设下，独立推导出整段坏候选占比不超过 $32 C_{\rm MS}Y^{-\tau}/[\tau(1-2^{-\tau})]$。第 35 章在真实零密度与候选数输入下导出 $O(U^{-21/40})$；第 36 章保留可能出现的 Siegel 例外实零，第 37 章严格证明有限平滑和向补偿素数和的恒等式。上述深层均方、零密度、PNTAPRelW、长尾均**尚未独立证明**。详见 [第八批严格审计](AUDIT-08.md)。
 
 **不报告新增 PDF 页数**：目前已触发的 GitHub Actions 仍未有可核实的 XeLaTeX 成功运行。
 
@@ -216,7 +220,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 这并不证明 \`deuring_heilbronn_finish_turan\` 的三次对数强化排斥，亦不证明单个实特征的零点单重性或全部非实零无零区。详见 [AUDIT-12.md](AUDIT-12.md)。
 
-本目录目前独立入口第19—64章，38章；前1—18章未合订。未经 GitHub Actions 真实成功编译不报告 PDF 页数。
+本目录目前独立入口第19—66章，38章；前1—18章未合订。未经 GitHub Actions 真实成功编译不报告 PDF 页数。
 
 
 ## 第十三批：正式开始 Lean 固定源码的直接追踪
@@ -233,7 +237,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 **审计证据等级：** S0=只核对 PDF；S1=真实源文件已打开且固定 SHA 与声明；S2=全部量词、定义及 proof term 的逐语义核对；S3=独立下载哈希、build、axiom audit、kernel replay。本批仅对上述小范围达到 **S1**；**S2、S3 未完成**，不宣称已经独立证明 GRH。
 
-详见 [固定源码审计与哈希清单](LEAN-SOURCE-AUDIT-01.md)。当前独立子工程为第19—64章40章，前1—18章未合订，云端 XeLaTeX 运行未证实成功前不报告 PDF 页数。
+详见 [固定源码审计与哈希清单](LEAN-SOURCE-AUDIT-01.md)。当前独立子工程为第19—66章40章，前1—18章未合订，云端 XeLaTeX 运行未证实成功前不报告 PDF 页数。
 
 
 ## 第十四批：固定 Lean 源码与三项真实数学子证明
@@ -246,7 +250,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 上述有限数学子结果已经给出详细独立证明，但并**不是原始 Lean 全部 proof term 的逐行翻译**。`DHLocal`、`DHIneqF`、`DHPrime` 及整个 Deuring–Heilbronn 主链仍未独立闭合，GRH 仍未形成独立纸面证明。
 
-[第十四批源文件与证明状态审计](LEAN-SOURCE-AUDIT-02.md)。独立入口现含第19—64章，共43章；前1—18章未合订。GitHub Actions 尚未确认成功的 XeLaTeX 编译，不报告新 PDF 页数。
+[第十四批源文件与证明状态审计](LEAN-SOURCE-AUDIT-02.md)。独立入口现含第19—66章，共43章；前1—18章未合订。GitHub Actions 尚未确认成功的 XeLaTeX 编译，不报告新 PDF 页数。
 
 
 ## 第十五批：原始 Lean 的 DHLocal、DHIneqF、DHHyper
@@ -259,4 +263,19 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 状态：`DHHyper` 的数学结论已独立展开；`DHLocal` 只完成部分必需局部推导；`DHIneqF`、`DHPrime`、整条 Deuring–Heilbronn 强排斥与 GRH 均未独立闭合。原 Lean kernel 未在本工程重新编译。
 
-[第十五批逐文件源码审计与证明缺口](LEAN-SOURCE-AUDIT-03.md)。独立编译入口现为第19—64章共46章，前1—18章仍未合订；只有 GitHub Actions 真实成功才能提供实际 PDF 页数。
+[第十五批逐文件源码审计与证明缺口](LEAN-SOURCE-AUDIT-03.md)。独立编译入口现为第19—66章共46章，前1—18章仍未合订；只有 GitHub Actions 真实成功才能提供实际 PDF 页数。
+
+
+## 第十六批：DHPrime 与 Jensen 重数界；项目目标根据独立机器核验重新定位
+
+根据 2026-11-23 查阅的**原始外部核验资料**，Alpöge–Claude 在 2026-11-20 公布的 RH/Dirichlet GRH Lean 形式化已经由多个独立团队报告通过完整编译、仅使用三项标准公理、Lean kernel replay，以及另外实现的 proof checker。主要独立记录：[Michael Rubinstein（滑铁卢大学）](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)、[Rubinstein 逐项核验日志](https://mrubinst.github.io/grh-lean-verification/)、[Andrew Sutherland（MIT）核验记录](https://math.mit.edu/~drew/grh/)。
+
+**这不等于当前中文稿已经完成严格人类可读重构。** Rubinstein 于 11 月22日公布的265页工作解读也明确留有13项未在该工作稿内完整证明的假设。我们目前应以“将已得到外部机器验证支持的形式化证明转写成人类可读中文详细证明”为目标，而不是用章节数预测何时会独立攻克一项完全未知的猜想。
+
+第65章完成：由近一实零 `L(β,χ)=0`、第51章 Cauchy 导数界、初等 Chebyshev/Mertens 权重，以及第64章 `DHHyper`，分低对数区间、单位对数块、Gamma 离散矩严格推导 `DHPrime` 全部统一 `k`、`M`、`σ∈(1,2]` 所需的三类界。所用统一常数与原 Lean 的具体数值可能不同，但证明的数学类型与强度对应。
+
+第66章完成：仅用 Jensen 公式及零点真实重数，证明局部 `Σ mρ ≤ log B/log 2`；与此同时明确保留 `LandauLocal3` 正则部分幅度 `72 log B/r` 的独立证明责任，不能偷换为整条 `DHCauchy` 已完成。
+
+项目现有第19—66章，共48章。前1—18章尚未合订。本项目没有自己重新执行完整 Lean 编译或 kernel replay；对原作者形式化的外部机器验证归功于外部审计者。无成功 GitHub Actions 的 XeLaTeX 日志不报实际 PDF 页数。具体见 [LEAN-SOURCE-AUDIT-04.md](LEAN-SOURCE-AUDIT-04.md)。
+
+项目“最终独立中文证明完成时间”不作不可靠预测；以**未闭合引理与真实数学责任清单**，而不是页数或章数作评估。

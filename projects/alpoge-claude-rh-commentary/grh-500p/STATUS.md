@@ -264,3 +264,20 @@ GitHub Actions 的实际 XeLaTeX 成功与否需以返回日志与 Artifact 为�
 **第十五批特别纠偏**：源 `PNTDHLocal.lean` 的 `DHCauchy → DHLocal`，并非“Cauchy 估计已经包含增长常数”；源 `DHIneqF` 的局部位移 `η` 不是最终 `etaOf` 的异常因子；源 `PNTDHPrime.lean` 的准确路径不是 `PNTDHPrimeSum.lean`。
 
 本批数学独立闭合了 `DHHyper` 的主要数值结论，不等于整条强排斥主链已闭合。固定源码 SHA 及证明分级见 [LEAN-SOURCE-AUDIT-03.md](LEAN-SOURCE-AUDIT-03.md)。工程当前第19—64章46章。尚未运行 Lean 形式化全量 build；GitHub Actions 云端 XeLaTeX 如无成功日志，不能报 PDF 页数。
+
+
+## 第十六批（2026-11-23）：第65—66章与项目完成判据更正
+
+| 新章 | 数学上已经完整展开的内容 | 不允许推断的结论 |
+| --- | --- | --- |
+| 65 | `L(1,χ)≤Cδlog²(3M)` 的导数积分；初等 Chebyshev 及 `ΣΛ(n)/n≤20log x`；DHHyper 单位对数块、离散 Gamma 权重和统一 `k!` 常数，得到与原 Lean `DHPrime` 同形的数学类型 | 不等于 Lean tactic 逐句翻译；也不等于已经证明 `DHIneqF` 或最终 GRH |
+| 66 | 从 Jensen 公式、真实重数及半径 `r/3`、`2r/3`，独立证明 `Σmρ≤log B/log2` | 不等于已证明 `landau_local3` 的正则部分 `72log B/r` 幅度界 |
+
+**2026-11-23 重大的外部进展：** Rubinstein/Waterloo 和 Sutherland/MIT 公开报告对 **Alpöge–Claude 原始 Lean RH/Dirichlet GRH 形式化**通过完整编译、公理审计、Lean kernel 重放与额外独立核验器的多重检查。这些核验是真实外部工作的记录，不是本项目自己重新运行。可查：
+https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ ；
+https://mrubinst.github.io/grh-lean-verification/ ；
+https://math.mit.edu/~drew/grh/ 。
+
+**项目真实目标更正：** 原始 Lean 形式化具有独立机器核验的强支持；本项目仍在进行其中文数学解释、逐语义对照及各子引理的纸面独立证明。Rubinstein 的265页英文解读亦指出其中13项主要假设尚未在该人类可读工作稿中完整写出，不能把 Lean 验证直接等同500页中文论文完稿。这里 `GRH` 限定于 Dirichlet `L` 函数版，不代表所有自守 `L` 函数版。
+
+第16批当前独立入口第19—66章，共48章，前18章未合订；未形成整体可独立阅读、全部证明义务闭合的500页中文说明文稿。实际 XeLaTeX 编译成果仅以成功的 GitHub Actions 和 artifact 为准。完成日期无法从目前数据严谨推算。
