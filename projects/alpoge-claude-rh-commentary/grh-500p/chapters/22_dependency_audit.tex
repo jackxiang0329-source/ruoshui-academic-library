@@ -1,0 +1,133 @@
+% 第四批，第22章。依赖闭包、共同量词与可复查接口。
+\chapter{从局部一致性到共同窗口：依赖与量词审计}
+\label{ch:dependency-audit}
+
+\begin{auditnote}
+本章对应原稿第 103、1227 节及第 2178 页的「一页主链进度」。列出哪些新引理已在第四批单独证明，哪些归约只是在给定深层定理后成立，尤其不把前者误报为广义黎曼猜想已经独立完成。
+\end{auditnote}
+
+\section{七项核心输入的实际含义}
+记 $\mathfrak F$ 为已构造的算术家族，$x$ 为尺度，$p$ 为该尺度下的合格点，$i$ 为同一点的合格行。原稿在最后统一接合七项数据，本文暂以
+\[
+ \mathcal I_{\mathrm{sp}},\quad
+ \mathcal I_{\mathrm{loc}},\quad
+ \mathcal I_{\mathrm{int}},\quad
+ \mathcal I_{\mathrm{mat}},\quad
+ \mathcal I_{\mathrm{cov}},\quad
+ \mathcal I_{\mathrm{weak}},\quad
+ \mathcal I_{\mathrm{win}}
+\]
+表示它们，含义依次是强谱输入、第一套局部与分析数据、两塔积分相合、地方匹配、原整格余体积、同一张弱局部表、同一上同调窗。这些名称是为重构而设的索引，不声称与 Lean 声明逐字一致；正式版本须将每一项填入原项目的精确结构字段。
+
+原稿第 2176 页尤其强调：有符号余体积估计作用于每个\emph{已合格}的点和行，但它\emph{不创造合格行}。这点可抽象为
+\[
+ \forall p\,\forall i,\quad
+   \mathrm{Admissible}(p,i)
+   \Longrightarrow \mathrm{CovolBound}(p,i).
+\]
+它不同于
+\[
+ \forall x\quad\exists p,i\quad
+   \mathrm{Admissible}(p,i)\wedge\mathrm{CovolBound}(p,i).
+\]
+后式所需的存在性必须由家族设计与共同选择单独证明。
+
+\section{同一个宿主中七项如何量化}
+抽象组合命题应写成：
+\begin{equation}\label{eq:seven-hyp}
+ \exists \mathfrak F\quad
+ \bigl(\mathcal I_{\mathrm{sp}}(\mathfrak F)
+ \wedge \mathcal I_{\mathrm{loc}}(\mathfrak F)
+ \wedge \cdots\wedge
+ \mathcal I_{\mathrm{win}}(\mathfrak F)\bigr).
+\end{equation}
+不能把它替换成
+\[
+ \bigwedge_{j=1}^{7}\exists \mathfrak F_j\quad
+ \mathcal I_j(\mathfrak F_j).
+\]
+后一表达式显然更弱。形式逻辑上的反例是取两个仅含单点的集合 $A=\{0\}$、$B=\{1\}$：分别有点属于各自集合，但不存在点同时属于两者。此例非常初等，却反映原稿所要求的同一域、同一谱行、同一辅助素数对与同一整数格的共同选择。
+
+\begin{proposition}[有限个共同阈值的合并]\label{prop:finite-threshold}
+设 $m$ 个性质 $P_j(\epsilon,C_j,x)$ 具有以下量词：存在 $\epsilon_j>0$，对每个
+$0<\epsilon<\epsilon_j$ 都存在常数 $C_j(\epsilon)$ 与阈值 $X_j(\epsilon,C_j)$，使一旦 $x\ge X_j$，
+$P_j$ 在\emph{同一预先固定的家族}上成立。若每个性质对阈值单调，那么这些性质可选一个共同精度上界及共同阈值同时成立。
+\end{proposition}
+\begin{proof}
+取 $\epsilon_*=\min_j\epsilon_j>0$。固定 $0<\epsilon<\epsilon_*$，选各个 $C_j(\epsilon)$，再取
+$X_*=\max_jX_j(\epsilon,C_j)$。对所有 $x\ge X_*$，单调性给出每个 $P_j$。证明\emph{不能}把「同一预先固定的家族」这项前提删除；若各 $P_j$ 仅在不同家族上成立，取最大阈值对公共家族的存在性毫无帮助。
+\end{proof}
+
+\section{短窗口与平方上同调窗不可混用}
+原稿至少使用两类尺度区间：
+\[
+ \mathsf W_{\mathrm{coh}}=[Y,Y^2],
+ \qquad
+ \mathsf W_L=[Z,Z^{3/2}].
+\]
+第一类用于有限层上同调长度的统一预算；第二类用于对一个固定原始 Dirichlet 特征的补偿素数和作单侧估计。二者长度和用途均不同，必须由共同宿主的构造定理连接，不能把「每个 $x$ 有一处好尺度」改写为「存在一整段共同好尺度」。
+
+本稿采用前两批已建立的解析接口：给定原始特征 $\psi$，令
+\[
+ H_\psi(y)
+ =G_1(y)+\frac{1}{3o+1}
+  \sum_{\chi\in\mathcal C_\psi\setminus\{1\}}
+       \operatorname{Re}G_\chi(y),
+\]
+其中 $o$ 是 $\psi$ 的阶，$\mathcal C_\psi$ 为各幂的原始来源。
+需要深层算术构造供给的结论是：
+\begin{equation}\label{eq:target-window}
+ \begin{gathered}
+ \forall\psi\ {\rm primitive}\quad
+ \forall\epsilon\in(0,\epsilon_\psi)\quad
+ \forall Y_0\ge1\quad\exists Y\ge Y_0,\\
+ \forall y\in[Y,Y^{3/2}],\qquad
+ H_\psi(y)\le y^{1/2+9\epsilon}.
+ \end{gathered}
+\end{equation}
+此处常数 $9$ 对应原稿采用 $e_D=2$、$e_L=0$ 后的 $e_D+e_L+7$；这是一项待由七输入和统一选择证明的\emph{目标估计}，不是本文第四批已经获得的结论。
+
+\begin{proposition}[若有共同窗口则排除右侧零点]\label{prop:conditional-grh}
+假设 \eqref{eq:target-window} 对每个原始 $\psi$ 成立，而且此前解析卷的正权长窗口判别法已核查无误，则每个 Dirichlet $L$ 函数在 $\operatorname{Re}s>1/2$ 的全纯点处无零点；再借助函数方程可得 Dirichlet 型 GRH。
+\end{proposition}
+\begin{proof}
+固定 $\psi$ 及任意 $s$ 满足 $\operatorname{Re}s>1/2$。选
+$1/2<\theta<\min\{\operatorname{Re}s,1\}$，再取
+$0<\epsilon<\min\{\epsilon_\psi,(\theta-1/2)/9\}$。
+由 \eqref{eq:target-window} 对任意远处的整个区间都有
+$H_\psi(y)\le y^\theta$。正权判别法排除该原始特征在右半平面的零点。所有原始 $\psi$ 同样处理；一般特征经有限 Euler 因子归约，临界线左侧由相应函数方程反射。这是一条\emph{条件式}证明，核心仍是建立 \eqref{eq:target-window}。
+\end{proof}
+
+\section{本批与前两批的接口必须分开记录}
+第四批的第 \ref{ch:local-wd}--\ref{ch:global-aut} 章支持的是\emph{给定输入后的识别与传递}：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em]
+ \item 给定局部诱导参数，计算 Frobenius 幂迹；给定经典全局表示，使用正确版本的局部整体比较。
+ \item 给定两条全球连续半单表示且几乎处处迹相合，证明二者同构；这不产生任一表示。
+ \item 给定两条真实尖自守表示且几乎处处 Satake 数据相合，利用强重数一性认定全局同构类。
+ \item 给定非零全局 Theta 提升及可容许分解，选择一个可见的目标分量；非零提升本身须另证。
+\end{enumerate}
+这些传递命题\emph{均未单独}建立几何母体、整模型、共同上同调窗或全族余体积下界。把它们拼在一起仍不能凭空得到 \eqref{eq:target-window}。
+
+\section{截至本批的审计登记}
+\small
+\begin{longtable}{@{}p{.17\textwidth}p{.42\textwidth}p{.30\textwidth}@{}}
+\toprule
+条目 & 必须具备的数学内容 & 当前状态\\\midrule
+\endhead
+A19 & 诱导参数、Frobenius 幂迹、单值算子反例 & 条件下的代数论证已写\\
+A20 & 幂迹确定特征多项式；半单全局表示唯一性 & 已写完整归约；依赖两项经典定理\\
+A21 & Satake 读取和强重数一性 & 按适用范围引用经典定理\\
+A22 & 同一目标 Theta 分量的选择 & 仅在已知非零性、代数分解时成立\\
+D01 & 几何母表示、整晶体比较与局部周期 & \textbf{未独立核验}\\
+D02 & 两塔积分相合、每处分裂与惰性匹配 & \textbf{未独立闭合}\\
+D03 & 真正适用的全局基变换及局部相容 & \textbf{未独立闭合}\\
+D04 & 整格余体积、统一阈值、真正合格行 & \textbf{未独立闭合}\\
+D05 & 同宿主平方上同调长窗与辅助素数 & \textbf{未独立闭合}\\
+D06 & 合并七输入得到 \eqref{eq:target-window} & \textbf{尚未证明}\\
+D07 & 独立人工核对全篇引用、归一化、符号 & \textbf{尚未完成}\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{本章结论与下一步}
+本批从「局部参数」推进到「同一全局对象如何在各处被辨认」，其结论是识别链条更精确了，而不是全局无零点定理已经得到证明。下一步宜分别攻克：正则代数自守模型与 Galois 表示的构造；真实 Theta 核的非零性与两塔地方商；以及把自守数据和上同调长度放进同一算术宿主的存在定理。完成这些之后才有可能审查 \eqref{eq:target-window} 的无条件闭合。
