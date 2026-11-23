@@ -222,3 +222,17 @@ GitHub Actions 的实际 XeLaTeX 成功与否需以返回日志与 Artifact 为�
 
 原稿对应第153—156页式(133)—(138)、第175—178页式(167)—(173)。新增 [AUDIT-12.md](AUDIT-12.md) 与有限诊断脚本；当前入口含第19—56章38章。
 本批没有在本地生成交付文件、没有重新运行 Lean、没有声称 GRH 已被独立完成。PDF 仅在 GitHub Actions 真正成功后可据实际产物确认。
+
+
+## 第十三批（2026-11-23）：Lean 固定源码直接追踪，而非再只按 PDF 还原
+
+**重点纠正：** 前12批大部分只有 PDF 源基础，不是逐行 Lean 源码重构。当前首次从公共原始仓库 `leanprover-community/riemann-hypothesis` 的 `original` 分支（固定提交 `40e56bab026552e089d7afcfeff08d2defb9c005`）直接读取 Lean 源文，并与 `CocoSgt/riemann-hypothesis-lean` 的固定提交对照，5 份核心文件 SHA 一致。
+
+| 章 | 当前确实确认的源码事实 | 严格局限 |
+| --- | --- | --- |
+| 57 | 真实 `LogDensityM` 类型量化存在实 A,B,C，`log_density_bound` 的证明从 `zero_count_first`/`zero_count_second` 选 24、10；主/非主 `Count0`/`Count1` 类型、阈值和有限并已定位 | 只有 S1：尚未逐行展开全部隐式参数和 Gram 检测 proof term |
+| 58 | 源文件明确 `DHFinish2Of := DHTuran2 → DHIneqF → DHPrime → DeuringHeilbronnMB`；`deuring_heilbronn_finish_turan` 明确构造 B=3；`PNTZSumL` 的 `zero_sum_bound_lossy : ZeroSumOfB` 与 `PNTFinal` 直接调用链已定位 | 只有 S1：深层 Turán、局部 Cauchy、素数和各叶及 `zeroSum_core` 未逐语义核验 |
+
+**证据分级**：S0=仅 PDF；S1=固定源码 SHA 和声明已核；S2=逐语义与逐实参纸面对应；S3=独立完整 Lean build、axiom audit、kernel replay。详见 [LEAN-SOURCE-AUDIT-01.md](LEAN-SOURCE-AUDIT-01.md)。本轮没有运行 S3，不能依外部机器验证报道把本工作稿也标为机器验证。
+
+独立工程现在为第19—58章，共40章。尚未完成独立无条件 500 页 GRH 证明，也没有证实 GitHub Actions 成功编译 PDF。

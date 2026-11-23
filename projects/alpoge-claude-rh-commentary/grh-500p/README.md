@@ -1,12 +1,12 @@
 # 广义黎曼猜想：约 500 页中文严格证明重构
 
-**工作稿 · 第四至十二批 · 2026-11-23 · GitHub 直接编写。**
+**工作稿 · 第四至十三批 · 2026-11-23 · GitHub 直接编写。**
 
 此工程和本仓库已有的 [QC17 译注](../README.md)、[100 页证明思路](../compact/README.md) **并行、独立**，不要把它们当作同一份累计稿。
 
-## 已推送的第四至十二批正文与可复现源码
+## 已推送的第四至十三批正文与可复现源码
 
-- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--56 章
+- `main.tex`：中文 XeLaTeX 独立入口，章节计数从第十九章开始，已包括第 19--58 章
 - `chapters/19_local_parameters.tex`：局部 Weil--Deligne 参数、温和诱导与单值算子
 - `chapters/20_frobenius_compatibility.tex`：Newton 恒等式、Čebotarev/Brauer--Nesbitt 唯一性及同一 Frobenius
 - `chapters/21_satake_global_matching.tex`：Satake、强重数一、全局基变换与 Theta 谱分量
@@ -45,6 +45,9 @@
 - `chapters/54_two_zero_detectors.tex`：非主周期尾与主特征交替级数的两种零点检测
 - `chapters/55_reconstruct_log_density.tex`：固定模数分隔见证的 24 次零密度与十次对数损失
 - `chapters/56_two_real_exclusion.tex`：四个对数导数正性与不同实特征极近一实零排斥
+- `chapters/57_lean_density_audit.tex`：首次按固定 Lean 源码读取 LogDensityM、Count0/Count1 的真实类型与合并
+- `chapters/58_lean_dh_source_audit.tex`：直接核对 DHFinish2Of 的三个上游接口、B=3 的真实构造及 PNTFinal 调用链
+- `LEAN-SOURCE-AUDIT-01.md`：原始 Lean 提交号、源文件 blob SHA、声明与纸面章次、S0/S1/S2/S3 证据等级的追踪总表
 - `AUDIT-12.md`：第十二批严格审计，特别是主特征工作字符与双截断系数不可混用
 - `scripts/check_log_density_regression.py`：Gram/Möbius/有限指数预算诊断（非证明）
 - `AUDIT-11.md`：第十一批零密度/Deuring--Heilbronn/异常参数的逐项审计
@@ -59,7 +62,7 @@
 - `build.sh`：云端或本地可重复运行的 XeLaTeX 脚本
 - GitHub Actions：上传后可在 Actions 中手动运行或由相关文件修改触发云端编译
 
-**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至十二批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
+**前 1--18 章的准确 LaTeX 源文件尚未迁入本目录。** 此工程当前以独立入口组织第四至十三批，不应把这份 PDF 称为“累计 74 页加第四批”的成品。原先用户对话中的 74 页是另一份稿件的历史进度；前三批的 TeX 工程已从先前工作环境中重新定位，但尚未完成源码到仓库的安全迁入和逐章合订。
 
 ## 编译（云端优先）
 
@@ -127,13 +130,13 @@ GitHub 仓库页面进入 **Actions → GRH 500p XeLaTeX → Run workflow**。�
 - 第 33 章完整给出平方上同调窗 \([W,W^2]\) 向 \([Z,Z^{3/2}]\)
   的同宿主运输，以及 401 到 400 的截断与二次幂重标。
 
-第 19—56 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
+第 19—58 章的 TeX 在 GitHub 组织为一个独立工程，前 1—18 章的精确
 历史版本仍未合订。尚未无条件证明 Dirichlet 型 GRH。
 
 
 ## 第八批：增长模数素数筛与连续高度
 
-第四至十二批源码已经直接写入 GitHub 的第 19--56 章。第 34 章在“对每个实高度、每个允许共同系数”有均方输入的假设下，独立推导出整段坏候选占比不超过 $32 C_{\rm MS}Y^{-\tau}/[\tau(1-2^{-\tau})]$。第 35 章在真实零密度与候选数输入下导出 $O(U^{-21/40})$；第 36 章保留可能出现的 Siegel 例外实零，第 37 章严格证明有限平滑和向补偿素数和的恒等式。上述深层均方、零密度、PNTAPRelW、长尾均**尚未独立证明**。详见 [第八批严格审计](AUDIT-08.md)。
+第四至十三批源码已经直接写入 GitHub 的第 19--58 章。第 34 章在“对每个实高度、每个允许共同系数”有均方输入的假设下，独立推导出整段坏候选占比不超过 $32 C_{\rm MS}Y^{-\tau}/[\tau(1-2^{-\tau})]$。第 35 章在真实零密度与候选数输入下导出 $O(U^{-21/40})$；第 36 章保留可能出现的 Siegel 例外实零，第 37 章严格证明有限平滑和向补偿素数和的恒等式。上述深层均方、零密度、PNTAPRelW、长尾均**尚未独立证明**。详见 [第八批严格审计](AUDIT-08.md)。
 
 **不报告新增 PDF 页数**：目前已触发的 GitHub Actions 仍未有可核实的 XeLaTeX 成功运行。
 
@@ -203,4 +206,21 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 
 这并不证明 \`deuring_heilbronn_finish_turan\` 的三次对数强化排斥，亦不证明单个实特征的零点单重性或全部非实零无零区。详见 [AUDIT-12.md](AUDIT-12.md)。
 
-本目录目前独立入口第19—56章，38章；前1—18章未合订。未经 GitHub Actions 真实成功编译不报告 PDF 页数。
+本目录目前独立入口第19—58章，38章；前1—18章未合订。未经 GitHub Actions 真实成功编译不报告 PDF 页数。
+
+
+## 第十三批：正式开始 Lean 固定源码的直接追踪
+
+前十二批绝大部分只依据用户提供的 2178 页中文数学重构原稿，**不是**原始 Lean proof term 的逐行还原。第十三批首次直接读取
+[Lean 社区 original 原始分支](https://github.com/leanprover-community/riemann-hypothesis/tree/original)
+以及 [原始源码镜像](https://github.com/CocoSgt/riemann-hypothesis-lean/tree/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4)，并比较其中 5 份核心文件的 SHA（相同）。
+通过源文件真实内容确认：
+
+- `PNTDens.lean` 中 `log_density_bound` 调用 `zero_count_first`、`zero_count_second`，构造 A=24、B=10；而原 `LogDensityM` **类型**只说存在 A,B,C，不固定这些值。
+- `DHFinish2Of` 真正定义为 `DHTuran2 → DHIneqF → DHPrime → DeuringHeilbronnMB`。`deuring_heilbronn_finish_turan` 在这些输入下构造 B=3。
+- `PNTZSumL.lean` 的 `zero_sum_bound_lossy` 接受 `LogDensityM` 与 `DeuringHeilbronnMB`；`PNTFinal.lean` 以它们装配远近模数的相对素数结果。
+- 本仓库主分支经 GitHub 全树查找没有任何 `.lean` 文件；之前数学推导来源是 PDF，不应冒称运行过 Lean。
+
+**审计证据等级：** S0=只核对 PDF；S1=真实源文件已打开且固定 SHA 与声明；S2=全部量词、定义及 proof term 的逐语义核对；S3=独立下载哈希、build、axiom audit、kernel replay。本批仅对上述小范围达到 **S1**；**S2、S3 未完成**，不宣称已经独立证明 GRH。
+
+详见 [固定源码审计与哈希清单](LEAN-SOURCE-AUDIT-01.md)。当前独立子工程为第19—58章40章，前1—18章未合订，云端 XeLaTeX 运行未证实成功前不报告 PDF 页数。

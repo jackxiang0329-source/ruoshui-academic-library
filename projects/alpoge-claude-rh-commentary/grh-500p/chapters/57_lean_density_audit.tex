@@ -1,0 +1,152 @@
+% 第十三批，第57章：直接读取固定版本 Lean 原始声明后的初步核对。
+\chapter{Lean 源码核对之一：\texorpdfstring{\texttt{LogDensityM}}{LogDensityM} 的真实类型与双分支合并}
+\label{ch:lean-density-statement}
+
+\begin{auditnote}
+此前第52--55章系依据用户提交的2178页数学原稿撰写，
+并非 Lean proof term 的逐行翻译。
+本章首次根据固定版原始
+\texttt{PNTDens.lean}、
+\texttt{PNTDensSt.lean}、
+\texttt{ZeroCountFirst.lean} 和
+\texttt{SecondBlockCount.lean}
+直接核对源声明的类型及显式证明依赖。
+当前等级为 S1「已见源码」，不是 S2 逐语义一致性或 S3 编译复核。
+原始分支版本及 blob SHA 详见
+\texttt{LEAN-SOURCE-AUDIT-01.md}。
+\end{auditnote}
+
+\section{原始 Lean 的一般类型先于具体指数}
+在固定源文件 \texttt{DeuringHeilbronnM.lean}
+第77行开始，定义的
+\texttt{LogDensityM : Prop}
+首先要求存在实数 $A,B,C$，
+随后对于所有整数模数 $M\ge3$、
+实高度 $T\ge2$ 和 $\sigma\ge1/2$、
+有限集合
+\[
+ S\subseteq
+ \operatorname{DirichletCharacter}(\mathbb C,M)
+ \times\mathbb C
+\]
+满足下述条件：
+每对 $(\chi,\rho)$ 确为指定
+Dirichlet $L$ 函数的零点，
+$\Re\rho\ge\sigma$、$|\Im\rho|\le T$；
+对同一字符的两个不同见证零点，
+虚部距离至少 $1$。
+其结论是
+\begin{equation}\label{eq:lean-logdensity-type}
+ \#S\le
+ C(MT)^{A(1-\sigma)}\bigl(\log(MT)\bigr)^B.
+\end{equation}
+这是源类型的\emph{量词结构}，
+本身并未规定 $A=24$ 或 $B=10$。
+
+\begin{proposition}[实际源文件明确选定的指数]
+\label{prop:lean-density-constants}
+在 \texttt{PNTDens.lean} 的
+\texttt{log\_density\_bound : LogDensityM}
+证明中，前两个输入分别为
+\[
+ \texttt{zero\_count\_first : Count0},
+ \qquad
+ \texttt{zero\_count\_second : Count1}.
+\]
+源码第22行直接用
+\[
+ A=24,\qquad B=10,\qquad
+ C=|C_0|+|C_1|+3+
+    3\max(q_0,q_1)
+\]
+构造 \eqref{eq:lean-logdensity-type}
+的见证，其中 $C_0,q_0$、
+$C_1,q_1$ 分别由两项输入返回。
+\end{proposition}
+\begin{proof}
+此命题是对已读取 Lean
+\texttt{refine} $\langle 24,10,\ldots\rangle$
+表达式的精确类型归纳，
+而不是重新证明
+\texttt{zero\_count\_first}
+与 \texttt{zero\_count\_second}。
+第 \ref{ch:fixed-modulus-log-density} 章
+另有其纸面数学计数证明，
+但源代码的类型参数和常数必须由
+当前固定版声明决定。
+\end{proof}
+
+\section{Lean 的主、非主分支与论文对应}
+原始 \texttt{PNTDensSt.lean} 中，
+\texttt{Count0} 要求每个见证的字符为主字符；
+\texttt{Count1} 要求每个见证的字符非主。
+两者共同固定
+$M\ge3$、$T\ge2$、$\sigma\ge3/4$，
+还要求一个预先选定的自然数门槛
+$q_0\le\texttt{qd}(M,T)$。
+这项门槛不是在每个见证 $(\chi,\rho)$
+之后重新选择的常数。
+
+\begin{lemma}[有限集合主非主二分]
+\label{lem:lean-density-partition}
+对满足 \eqref{eq:lean-logdensity-type}
+前件的有限 $S$，定义
+\[
+ S_0=\{(\chi,\rho)\in S:\chi=1\},
+ \qquad
+ S_1=\{(\chi,\rho)\in S:\chi\ne1\}.
+\]
+则 $S=S_0\sqcup S_1$，从而
+$\#S=\#S_0+\#S_1$。
+其分隔高度前件在限制到两子集时保持，
+而且在主支可使用
+$L(s,\chi_0)$ 的 \texttt{IsLZero}
+类型转换，非主支使用
+$L(s,\chi)$ 的零点命题。
+\end{lemma}
+\begin{proof}
+每个字符要么等于恒等字符 $1$，
+要么不等于 $1$，两条件互斥且覆盖。
+限制原 $S$ 的零点与高度条件
+不改变其值。
+若原集合中同一字符两点相隔至少 $1$，
+限制子集不可能破坏此不等式。
+计数加法是有限不交并的基数恒等式。
+\end{proof}
+
+\section{小实部和门槛不足时不能直接用检测}
+原始 \texttt{PNTDens.lean} 分三个情况：
+\[
+ \sigma<3/4,\qquad
+ \texttt{qd}(M,T)<\max(q_0,q_1),
+ \qquad
+ \sigma\ge3/4\ \text{且门槛满足}.
+\]
+在前两种情况，它依赖
+\texttt{trivial\_bound} 的
+$\#S\le3MT$，并利用 $MT\ge6$
+及对应的幂次、对数的下界。
+第三种情况才调用
+\texttt{Count0} 和 \texttt{Count1}，
+对 $S_0,S_1$ 求和。
+这与第55章纸面证明的
+「低区、有限规模、主非主拆分」
+路线吻合，但仍需逐个检查
+\texttt{qd}、\texttt{pJd} 与
+$C_0,C_1,q_0,q_1$ 的精确实现。
+\emph{不能因为数学轮廓相似，
+就称所有 Lean 实参已对齐。}
+
+\section{本章 S1 验收与 S2 缺口}
+已核对：真实源路径、固定 blob SHA、
+\texttt{LogDensityM} 的存在量词、
+$24$ 与 $10$ 的证明见证、
+\texttt{Count0}/\texttt{Count1}
+的主非主身份及合并逻辑。
+尚未核对：
+\texttt{zero\_detection\_first}
+和其它下游约束的每个隐式参数、
+实际导入闭包、全部 $qd$ 门槛的
+数值常数，以及原 Lean kernel 重放。
+本章因此不构成完整 Lean 逐行重构，
+更不能宣称由零密度证明 GRH。
