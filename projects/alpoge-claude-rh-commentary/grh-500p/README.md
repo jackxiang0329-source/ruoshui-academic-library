@@ -683,3 +683,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十三批：第589—596章
 
 新增八章：589–590 四项尺寸误差；591 主字符阶乘及 Lipschitz；592 逐单位误差；593 强窗口代数预算；594 强迹条件及逐点指数；595 格子取整与素数支撑；596 行列包及 Face 共同阈值。主入口第19—596章，共578章，前18章未合订。本批固定9个 Lean 文件，见 [LEAN-SOURCE-AUDIT-75.md](LEAN-SOURCE-AUDIT-75.md)。补足 SZ.T1–T4、core_ineq、errX5at_le 的纸面代数；强迹几何来源、mu_smul_ideal、linkDIV_at_words、局部素数分类及此前未闭合输入仍保留。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十四批：第597—604章
+
+新增八章：597 对数斜率切线；598 逐单位斜率及振幅；599 Main 对数归一化；600 理想扭曲指数及余体积；601 惯性余类傅里叶核；602 FrameRealF 到常数6；603 FrameF 到强 ErrWindows；604 真实词级除性接口。主入口第19—604章，共586章，前18章未合订。本批固定11个 Lean 文件，见 [LEAN-SOURCE-AUDIT-76.md](LEAN-SOURCE-AUDIT-76.md)。强迹项已追到 FrameRealF 的定量衰减，经 frameF_of、linkCore/linkGLOBAL_of 传递，仍保留 FrameRealF、MatK、RamRank、joint_a_ramified_holds 等底层实质输入。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
