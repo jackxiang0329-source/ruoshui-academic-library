@@ -743,3 +743,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## v0.108：证明义务闭合阶段01（不增加章数）
 
 从终端五个定理逆向追踪，共享核心为 EveryCharacter/allChi。新增 [主链闭合稿](closure-main.tex)、[终端义务台账](PROOF-CLOSURE-LEDGER.md)、[Lean 证明项扫描](audit/TerminalDeps.lean) 和 [TeX 预检](audit/check_tex.py)。历史第19—708章仍由 main.tex 独立保留为资料附卷，1—18章未合订；暂不删除重复主题中的独有论证。实际固定源码核对18个文件，终端四个零点结论对 H 的纸面归约及 TopG/HypsAlt 组装已记录；H 的底层仍待闭合。新主链稿与 GitHub blob 4315b86d313fd29de3cd0404b7cda831d96b92e1 一致的临时源码已通过 XeLaTeX/latexmk（3页，无未定义引用或重复标签）。全文构建 workflow 已提交但未确认运行结果；Lean 扫描未编译运行，完整传递依赖与第211章反例隔离仍未完成。原工程外部验证与中文稿独立完成严格分列。
+
+## v0.109：证明义务闭合阶段02（不增加章数）
+
+主链稿新增 [closure-joins.tex](closure-joins.tex)：完整窗口指数选择、本原至非本原的右半平面归约、同一行见证的有限合并；进一步定位 HypsAlt、Row0b、VWin 的实际供给，并将 FormB 精确归约到 Landau 核心与有限字符族的定义识别。详见 [终端义务台账](PROOF-CLOSURE-LEDGER.md) 阶段02，实际读取20个固定 Lean 文件。主链两份 TeX 的实际编译源码 blob 与仓库一致，latexmk/XeLaTeX 输出5页，未见未定义引用/引文或重复标签（有一处0.11343pt overfull hbox）。历史附卷末16个输入已进行文本下划线候选预检；修复621—628和669—676两组共61条候选行，未变更章节编号；其余候选仍需核查。207个直接输入的全量扫描触及连接器上限，全文编译和 Lean 终端证明项扫描仍未确认完成，第211章反例不能标为已隔离。历史材料不删除，主链独立正文继续以真正闭合为准。
