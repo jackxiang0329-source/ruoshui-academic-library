@@ -1,0 +1,298 @@
+% Batch 55: seed arithmetic, actual polynomial approximation, p-adic closure and anisotropic unfolding.
+\chapter{稀疏权重的严格间距与 SeedFinOdd 的真实入口}
+\label{ch:seed-gap-285}
+固定源 SeedFinOddOf.lean 不是由抽象 Hecke 特征值直接构造 Galois 表示。
+它取 DivAll、CplMem、SameOr、SatConj、TyConj、LacConj、GapLac、DGenMul、GeoOne。
+实际先用 GapLac 将指定无穷嵌入处的 GapWt 转为 LacWtAt；
+对每个 $\ell$ 上方的 $w$，以 move 在 $w_0,\bar w_0$ 与 $v',\bar v'$ 中选代表，
+使 SameK 匹配且 Apart 的补集不变；使用 GeoOne 的几何表示，再由 DivAll
+提取同一秩 $a$ 的 $r$ 及其局部性质。选择 $Z_0=\varnothing$ 只表示无需额外指定
+有限测试素点，绝不表示几何谱或 Galois 表示为空。
+先重构其稀疏权重算术。源 LacunaryBaseWeightAntitone.lean 的
+$\mu_0(k)=-(a+1)^k$，设支配权重 $\lambda_k$ 与 $N\mu_0(k)$ 相距至多 $d$，
+即 $\lambda_k=-N(a+1)^k+e_k$，$|e_k|\le d$。
+按源无穷特征规范，Hodge 跳跃 $h_k=k-\lambda_k$，$0\le k<a$。
+它们严格递增（$\lambda$ 非增），且
+\[
+ (h_{i+1}-h_0)-a(h_i-h_0)
+ =N((a+1)^i+a-1)+(i+1-ai)-e_{i+1}+ae_i+(1-a)e_0 .
+\]
+若 $a\ge2$ 且 $0\le i<a-1$，第一项至少 $aN$，
+误差绝对值至多 $2ad$，而整数项不小于 $-a^2$。
+所以源充分条件 $N>(a+1)(2d+a)$ 保证该式严格正。
+$a=0,1$ 的 GapJ 量词为空，无须大秩估计。
+于是 $h_{i+1}-h_0>a(h_i-h_0)$，并推出任意 $x<y$ 属于跳跃集 $J$ 时
+$y-h_0>a(x-h_0)$。对不交非空子集 $A,B\subset J$，若 $m=\max(A\cup B)\in A$，
+则
+\[
+ \frac{\sum_{b\in B}(b-h_0)}{|B|}
+ <\frac{m-h_0}{a}\le\frac{\sum_{x\in A}(x-h_0)}{|A|}.
+\]
+若最大值在 $B$，反向同理。故不交非空子集的平均数不相等。
+这严格恢复 PGapLac.lean 的 Lacunary 条件。
+实际上任意两个不同子集的相同基数和也不同：去掉交集后剩余两边同基数，
+若和相等则平均相等，矛盾。
+本章建立的是权重间距与平均数分离，不从稀疏权重推出对应自守表示存在。
+真实 WtLacEx、GeoOne 以及 DivAll 仍是 SeedFinOdd 的必要构造。
+
+\chapter{实际 DGen 非零多项式及谱因子的唯一乘积}
+\label{ch:dgen-286}
+固定源 LimWPhi.lean 定义 $DGen(a)\in\mathbb Z[X_0,\ldots,X_{a-1}]$ 为三类因子之积：
+\[
+ \prod_{i\ne j}\prod_{c=1}^{a}(X_i^c-X_j^c),\qquad
+ \prod_{j\ne i,\ j\ne k}(X_iX_k-X_j^2),\qquad
+ \prod_{\substack{m_i\ge0,\ \sum_i m_i=a\\m\ne(1,\ldots,1)}}
+ \left(\prod_i X_i^{m_i}-\prod_i X_i\right).
+\]
+第二类允许 $i=k$，第三类指数自动 $\le a$，与源 Fin$(a+1)$ 相符。
+每个非空积因子是两个不同单项式之差：
+第一类由 $i\ne j,c\ge1$，第二类由 $j$ 的指数分别为0、2，
+第三类由指数向量不同。整数多项式环为整域，故乘积非零。
+$a=0,1$ 空积亦为1。该乘积在所有坐标置换下不变，因为各索引集合被双射置换，
+所以条件可直接定义在无序 Satake 多重集上。
+对非零复数 $\alpha_i$，若 $DGen(a)(\alpha)\ne0$，则
+\[
+ \alpha_i^c\ne\alpha_j^c\ (i\ne j,1\le c\le a),\quad
+ \alpha_i\alpha_k\ne\alpha_j^2\ (j\ne i,k),
+\]
+以及 $\prod_i\alpha_i^{m_i}=\prod_i\alpha_i$、$\sum m_i=a$ 蕴含全体 $m_i=1$。
+反之这三类条件亦足以使乘积非零。
+这恢复 dGen_ne_zero 及 PDGenMul 的 GenericMul 机制。
+一个明确有理正值的非零实例可取 $\alpha_i=2^{(a+1)^i}$（$a\ge2$）：
+第一类指数不等；第二类等式将要求 $(a+1)^i+(a+1)^k=2(a+1)^j$，
+基数 $a+1\ge3$ 的进位自由表示唯一性排除；第三类亦为同一基数、
+数字均在 $0,\ldots,a$ 的唯一表示。$a=0,1$ 直接。
+注意具体 Satake 参数不能任意选为此实例，非零多项式只表明存在稠密开集，
+不证明真实自守谱与该开集相交。
+一个直接可用的分离引理：若首一多项式 $Q(X)=\prod_i(X-\alpha_i)$
+度 $a$ 且 $DGen(\alpha)\ne0$，任何次数 $a$、根均来自 $\{\alpha_i\}$、
+常数项等于 $Q(0)$ 的首一多项式必等于 $Q$。
+证明将各根的重数写为 $m_i$，利用第三类因子即可；
+第一类 $c=1$ 给 $\alpha_i$ 两两不同。
+这不能单独推出某个几何表示存在所需的 $a$ 维子表示，后者是 DivSet 的独立义务。
+
+\chapter{从真实 Hecke 特征向量到全多项式逼近}
+\label{ch:topoly-287}
+固定 ToPolyX.lean 的 toPolyX_pf 先取得非零代数形式 $f$，
+在一个评价点 $(g_0,i_0)$ 将其归一为1，再以 FrameW 的
+$b(g,i)$ 评价系控制全局范数，使用 Dense 与 PartFacts 近似为
+有限个满足目标性质 $P$ 的谱分量之和。
+其数学核心可独立证明。设 $V$ 是非阿基米德赋值域 $k$ 上的向量空间，
+评价线性映射族 $E_x$ 分离点（不需 $V$ 完备），
+令 $p(v)=\sup_x|E_x(v)|$，允许 $+\infty$。
+在有界子空间上给收缩算子族 $T_j$，即 $p(T_jv)\le p(v)$。
+对任何整数系数多变量多项式 $P$（取固定变量次序作算子单项式，
+不需算子在全空间交换），由超度量、整数系数范数$\le1$ 得
+$p(P(T)v)\le p(v)$。
+设 $f$ 为同时特征向量，$T_j f=\theta_j f$，且 $E_{x_0}f=1$；
+有限个同时特征向量 $f_i$ 对应 $\eta_i$，满足
+$p(f-\sum_i f_i)\le\epsilon$。
+应用 $P(T)$ 并在 $x_0$ 评价：
+\[
+ \left|P(\theta)-\sum_i E_{x_0}(f_i)P(\eta_i)\right|\le\epsilon
+\]
+对全部 $P$ 同时成立。合并相同 $\eta_i$ 的系数即给真实 PolyApprox。
+若原算子和评价定义在 $\mathbb C$，通过抽象域同构 $\iota^{-1}$
+运输标量和范数即可，不需要 $\iota$ 连续。
+源 FrameW/Loc.frame 的真实任务正是保证所有指定 Hecke 算子收缩。
+一种足够条件是稳定格 $\Lambda$ 定义的超度量范数，且所有 $T_j$ 保持 $\Lambda$，
+再由缩放得收缩；在非离散范数一般情形则直接用源 frame 的评价不等式。
+源 Dense 给乘性误差 $G-f=e(g)f$，归一后 $p(f)\le R$，
+选 $|e|\le\epsilon/R$ 即得所需加法误差。
+这严格复原 toPolyX_pf 的代数估计，不把抽象谱密度当作已证：
+实际 denseGen_holds、WtLacEx、ellSt 的类型构造与整 Hecke frame
+仍是自守同余的实质输入。
+
+\chapter{PolyApprox 保持非消失条件及真实 CongFinOdd 拼合}
+\label{ch:combine-cut-288}
+固定 Combine.lean 的 polyApprox_cut：
+若 $\eta$ 被 $S$ 多项式逼近且 $Q(\eta)\ne0$，
+给 $\epsilon>0$，选同一有限组 $\zeta_i\in S,c_i$ 对所有多项式逼近精度
+$\epsilon|Q(\eta)|$。对 $PQ$ 应用，除以 $Q(\eta)$：
+\[
+ \left|P(\eta)-\sum_i
+ \frac{c_iQ(\zeta_i)}{Q(\eta)}P(\zeta_i)\right|\le\epsilon.
+\]
+零 $Q(\zeta_i)$ 的项全部消失，故可仅使用 $Q\ne0$ 的谱。
+若目标本身 $Q=0$，这个除法不合法。
+传递性：若 $\theta$ 被 $S$ 逼近、每个 $\eta\in S$ 被 $T$ 逼近，
+先选有限 $\eta_i,c_i$ 使误差 $\le\epsilon/2$，
+再以 $\epsilon/(2(1+\sum|c_i|))$ 逼近每个 $\eta_i$。
+合成有限系数 $e_\zeta=\sum_i c_i d_{i,\zeta}$ 后普通三角不等式给误差 $\le\epsilon$，
+对所有 $P$ 一致。限制变量集合则通过多项式 rename 保持逼近，
+即使变量映射非单射也成立。
+实际 congUWG_of 取三类 Hecke 算子：原指标 $J$、$W\times\mathbb Z$ 的
+Satake 幂和算子、$Z$ 中 DGen 测试算子。后两类乘非零标量使算子满足整 frame；
+这些标量可依赖处与幂指数，绝不能统一当作1。
+先由 denseGen 和第287章得到第一阶段 PolyApprox，
+且每个近似谱在所有 $Z$ 处满足 DGen；以
+$Q=\prod_{z\in Z}X_z$，故每个第一阶段近似的 $Q$ 非零。
+随后 WtLacEx 与 EllSt、StepSt 产生第二阶段的稀疏权重与指定类型；
+使用上式筛选第二阶段仍满足 $Q\ne0$ 的谱，再合成。
+注意这里没有要求原目标 $Q(\theta)\ne0$：筛选发生在第一阶段各 $\eta_i$ 上。
+最后限制到 $J\sqcup(W\times\mathbb Z)$，保留全部幂和坐标。
+CongUWG.congUW4 真实把 $Z$ 替换为 $Z\cup W$，
+使晶体比较所需的 $W$ 处也满足 GenericMul，再取 Odd 秩。
+这给 CongFinOdd 的完整代数组装逻辑。
+源仍要求 level、spherical 类型、denseGen、WtLacEx、EllSt、PartFacts、算子存在
+及 finU_holds 的代数性结论；本轮没有独立建立这些全局谱存在性。
+因此只把真实 PolyApprox 的产生机制重构为明确条件式证明。
+
+\chapter{几何除法的唯一性与共同近似子族}
+\label{ch:seed-division-289}
+源 DivisionOneGeometricRepresentation.lean 的 divAll_holds 组合
+DetEx、DivDet、PhiSeed、DivOne、DivUniq、IsoMove、FrobSeed、JumpSeed、SubLoc。
+其中 DivSet 由 LateralTheory.DivDb.goal_holds 等给出，是从几何表示提取秩 $a$ 因子的关键；
+不能仅凭第286章的根乘积唯一性证明 DivSet。
+PDivOne.lean 使用该提取输入，然后在稠密可用 Frobenius 上以 monic、degree、constant
+和分离条件识别 Satake 多项式。第286章给一个精确的纸面根分离论证，
+但需实际 InFacts 给候选根属于目标根集合，SepPin 给真实接口。
+PDivDet.lean 及 PDivUniq.lean 的最后步骤可完整复原：
+若 $r$ 半单连续，存在开稠密 $V$ 与有限排除处 $X$，
+在可用 Frobenius 的逆元落于 $V$ 的集合上有
+$\iota(\det(XI-r(g)))=\prod_{i=1}^a(X-\beta_i(g))$，
+则常数项为 $(-1)^a\prod_i\beta_i$。
+假定真实 DetFrob 给 $\iota(\psi(g))=\prod_i\beta_i(g)$，
+即 $\det r(g)=\psi(g)$ 在稠密集上成立；连续性给全群成立。
+对两次提取 $r,r'$，取有限排除集之并与开稠密集之交。
+有限开稠密集的交仍开稠密，稠密 Frobenius 集与之交仍稠密；
+取逆为同胚，故可在同一稠密集比较特征多项式。
+第271章 Brauer--Nesbitt 给 $r\simeq r'$。这不是声称两组选定基的矩阵逐点相等。
+因此如果真实 DivSet 对不同局部几何模型各给一个符合 DivOne 的 $r$，
+它们可经同构运输同一局部性质；这正是 SeedFinOddOf 的 geo 与 hr 机制。
+在 LimFinOddOf.lean 中，实际 $I$ 的指标含有限测试集合 $Y$、自守表示 $U'$、系统 $\theta'$。
+定义 $D_i=\{j:\theta'_i(j)=\operatorname{tr}\rho_i(x_j)\}$，
+每个有限子族的稠密交由上述有限排除集合与开稠密集处理，再用 FrobOpsIdx 的覆盖。
+选择共同 $Y$ 对应的子族 $I_Y$，第288章给 $\theta$ 被 $\eta(I_Y)$ 逼近，
+且额外 $W_s(Y)$ 幂和指标同步逼近。
+应用第283--284章得到 $r$，并且对每个 $Y$ 保留
+$\operatorname{LinApprox}(r,\rho(I_Y))$，因为全多项式逼近限制到线性变量。
+这使每个具体有限处可以取 $Y=\{w\}$，只用在该处具有所需局部性质的近似表示；
+不可直接对所有近似表示都断言具有全部局部条件。
+本章未证明 DivSet 的几何因子存在、FrobOpsIdx 的实际覆盖及 seed 本身。
+
+\chapter{ClosedAtL 的有限系数域、格塔与 Hodge 权重识别}
+\label{ch:closed-lattice-290}
+固定源 ClosedAtL.lean 使用 cover_exists 从 LinApprox 构造实际 TraceConjugationCover，
+拉回局部分解群后由 closed_of_cover 得 de Rham、同权跳跃以及在所有近似晶体时的晶体性。
+先给有限系数域结论的独立经典路线。若 $\Gamma$ 紧 Hausdorff，
+$r:\Gamma\to GL_a(\overline{\mathbb Q}_\ell)$ 连续，
+采用局部域有限扩张按每个次数只有有限同构类的经典定理（Krasner），
+代数闭包内的有限扩张也只有可数多个（每类嵌入有限）。
+枚举 $L_j$；每个 $L_j$ 完备故在 $\overline{\mathbb Q}_\ell$ 闭。
+$r^{-1}(GL_a(L_j))$ 为闭子群，且覆盖 $\Gamma$。
+紧 Hausdorff 空间是 Baire，某个闭子群有非空内部，因而开，
+紧性使其有限指数。取有限陪集代表的矩阵元素与 $L_j$ 的合成有限域 $L$，
+由群乘法 $r(\Gamma)\subset GL_a(L)$。这证明紧群表示的实际有限系数域存在；
+不能把任意紧子集的元素有限生成当作一般结论。
+第272章的稳定格构造于是适用。
+实际 CoverExists.lean 更强：构造递增有限近似子族、稳定矩阵格、各级
+$\ell^n$ 模同态及兼容过渡矩阵。第267章非退化迹配对给定量估计：
+若 $A$ 为半单群像代数，选群像基 $B_i$，
+$G_{ij}=\operatorname{tr}(B_iB_j)$ 可逆。对任意 $X=\sum x_i B_i$，
+\[
+ \max_i|x_i|\le (\max_{i,j}|(G^{-1})_{ij}|)\max_j|\operatorname{tr}(XB_j)|.
+\]
+在有限系数域取固定矩阵格，可将迹的充分高 $\ell$-进可除性换为
+坐标的指定可除性；但这不自动给源各级 onto/transition 的模 $\ell^n$ 同态，
+因为 LinApprox 不是逐个表示矩阵的一致收敛。
+源 closed_of_cover 使用统一有界极点的 Breuil--Kisin frames、
+兼容塔以及 de Rham 比较，随后利用 Hodge--Tate 算子的幂迹识别权重。
+这一最后识别可严格证明：设 $z\ne0$ 且非单位根，整数多重集 $J,J'$ 满足
+\[
+ \sum_{h\in J}z^{nh}=\sum_{h\in J'}z^{nh}\quad(n\ge0).
+\]
+$n=0$ 给基数相等。取两集不同指数的并 $\{h_1,\ldots,h_s\}$，
+差重数 $d_i$ 满足 $\sum_i d_i(z^{h_i})^n=0$ 对 $0\le n<s$。
+Vandermonde 行列式 $\prod_{i<j}(z^{h_j}-z^{h_i})$ 非零，
+故所有 $d_i=0$，得到 $J=J'$（特征0）。
+这恢复实际 multiset_eq_of_power_sums_zpow_eq 的核心；固定 Hodge 跳跃的传递
+还依赖 trace_pow_eq_along_latticeTowerCover 的真实兼容估计。
+ClosedOfCover.lean 的关键上游为有界极点、theta_conj_bounded_compatible_breuilKisin_frames、
+tower 的 crystalline 比较及 period functor。未独立证明这些深层叶定理，
+故本章仅完成有限系数域与最终权重识别，不宣称 ClosedAtL 全部已证。
+
+\chapter{各向异性 doubling 的有理图轨道及实际 unfolding}
+\label{ch:unfold-graph-291}
+固定 Unfold0.lean 的 Law.hasSum 不是一般非紧自守展开：其 $Y$ 各向异性。
+设非退化 Hermitian 或 skew Hermitian 空间 $Y$ 维数 $n$，在基域上各向异性。
+在 $Y\oplus Y^{-}$ 中取对角全迷向空间 $\Delta$，
+$G_2$ 为倍空间酉群，$P$ 为 $\Delta$ 的稳定子。
+任意有理 $n$ 维全迷向子空间 $L$，其第一投影核为
+$L\cap(0\oplus Y^-)$；该交中向量的零范数迫使其为0。
+第一投影因维数相等为同构，故 $L$ 为唯一线性映射 $u:Y\to Y$ 的图。
+全迷向性给 $h(x,x')=h(ux,ux')$（由限制型全零），非退化性给 $u$ 可逆，
+因此 $u\in U(Y)(F)$。反之每个酉映射的图全迷向。
+于是 $U(Y)(F)$ 通过第二坐标作用在这些图上传递且自由。
+任意 $g\in G_2(F)$ 的 $g^{-1}\Delta$ 由一个图唯一确定，
+从而 $P(F)\backslash G_2(F)\simeq U(Y)(F)$，用 $e(1,\delta)$ 代表
+（图的斜率可能为 $\delta^{-1}$，由取 $g^{-1}$ 的约定决定）。
+这里所有 $g^{-1}\Delta$ 都是全迷向且每个图由 $e(1,\delta)$ 实现，
+不需要另引 Witt 延拓。故无需处理其他非开轨道：在各向异性下它们不存在。
+若 $f$ 的抛物变换律为 $\chi(\det t)|N\det t|^z$，
+对有理抛物元，Hecke 字符在有理点平凡且全局模量乘积1，
+于是 $f$ 左 $P(F)$ 不变。源对角律为
+$f(e(g,g)x)\detInv(\chi,g)=f(x)$。
+故绝对收敛的 Eisenstein 和式严格改写为
+\[
+ E(e(h,h'))=\sum_{\delta\in U(Y)(F)}
+ f(e(1,\delta)e(h,h')).
+\]
+记 $\xi(g)=\detInv(\chi,g)$，$D$ 为左有理群基本域，
+$\xi$ 为单位模且在有理群上平凡，$\phi$ 左有理不变。
+源 Law.diag 给 $f(e(h,\delta h'))\xi(h)=f(e(1,h^{-1}\delta h'))$，
+故
+\[
+ \int_D E(e(h,h'))\xi(h')\phi(h')\,dh'
+ =\int_{U(Y)(\mathbb A)} f(e(1,g))\xi(g)\phi(hg)\,dg.
+\]
+严格换元：令 $k(g)=f(e(1,g))\xi(g)\phi(hg)$，
+上式左边每项为 $k(h^{-1}\delta h')$；
+由 $f(e(1,g))$ 可积及 $\phi$ 有界得 $k\in L^1$。
+$k(h^{-1}\cdot)$ 亦可积，基本域平铺及 Tonelli 对绝对值给合法的和积分交换。
+再以 Haar 左不变消去 $h^{-1}$。对 $h$ 与 $\overline{\phi(h)}$ 积分，
+绝对值由 $\|\phi\|_\infty^2\operatorname{vol}(D)\|f(e(1,\cdot))\|_1$ 控制，
+Fubini 得第278章实际 far 公式。
+ThkBaseKPair.lean 还利用紧商的共同紧代表集及联合连续的 $\widehat E$，
+在任意紧复参数集上获得一致界；有理不变性先在右半平面成立，
+再用恒等定理延拓。有限商测度给 Morera 全纯性。
+这补齐实际 Rallis 的各向异性展开核心，以真实 Haar、嵌入、截面律、
+Eisenstein 绝对收敛及延拓为输入；没有宣称一般各向同性情形也只有一个轨道。
+
+\chapter{Siegel--Weil 实际分支与可去极点：严格依赖边界}
+\label{ch:sw-branch-292}
+固定 SiegelWeilFinCore.lean 的 siegelWeilStd_of_k 构造三类 Fourier/Whittaker
+输入 WhitK（严格稳定范围）、WhitEq（等秩）、WhitLow（低秩递推），
+然后由 AStep.stepOf_k 与 Atop.siegelWeilStd_of_k 拼合。
+AtopField.lean 的真实结构为 hLt=headOf_k(...)、hEq=mainEq_of_k、
+hVA=vacAllOfC_k、hLe=mainLeOf_k，最后 fieldOf_k。
+直接读取 AtopFieldOf.lean：fieldOf_k 明确分 $n<m$ 与 $m\le n$ 两支。
+$n<m$ 直接使用 Khead.siegelWeilStd_lt_k hLt，系数1；
+$m\le n$ 使用 hLe 及 eisValue_of_k，系数2。
+AtopMainLe.lean 的实际归纳变量为 $k=n-m$：
+$k=0$ 调用 MainEq，$k+1$ 由 LDEx 给删去一个指标的 $L$，
+$L.n+1=d.n$（有限集合基数），故新余秩为 $k$；
+真 Step_k 将下一级 vacuum 公式传回，VacAll_k 推到全部 $K$-有限向量。
+因此在实际 Theta 提升参数 $m=d\ge2n$、$n\ge1$ 下必为严格 $n<m$ 分支。
+这个源码分支事实比仅凭稳定范围猜测更强；
+但 hLt 本身仍需 hMain 的 WhitK、EisBL、SecK 等证明，且
+尚未证明编译后实际 hLt 的传递公理完全不含低秩输入。
+不能由 fieldOf_k 的分支排除整个上游声明的所有风险。
+可去极点拼合也有严格数学证明：若 $E(z)$ 是同一右半平面和式的
+两个亚纯延拓之一，另一延拓 $H(z)$ 在 $s_0$ 全纯且 $H(s_0)=cI$，
+亚纯恒等定理给它们在 $s_0$ 的穿孔邻域相等，
+所以把 $E(s_0)$ 定义为 $cI$ 后在该点全纯。
+更具体，若 Laurent 展开 $\sum_{k\ge-k_0}a_k(z-s_0)^k$，
+负次项全零等价于可去极点，$a_0$ 为值。
+若一族线性依赖测试向量的 Fourier 系数在每个负 Laurent 次数均为0，
+且相应系数函数可在紧加法商上积分交换（局部一致 Laurent 界），
+则该负次 Laurent 函数的所有 Fourier 系数为0，
+由紧 Abelian 群字符完备性及连续性得其恒零。
+此机制说明 HolLead/CTSplit/Whit 分支为何需要真实系数计算，
+不能单靠形式解析延拓推出极点消除。
+源 holLeadB 入口为 conj(asmH locTau secFz crLem)；本轮只定位，未独立证明其局部首项。
+第211章 SchwartzBruhatConvergence 反例仍保留；
+本轮确认严格 Theta 分支不调用 fieldOf_k 的低秩分支，但不能据此
+宣布反例在最终证明的传递依赖中无关。
+本批未重放全局 Cech--Koszul 局部化、晶体几何、Breuil--Kisin 比较或 Lean kernel，
+未确认 XeLaTeX 全量编译，最终 GRH 尚未独立闭合。
