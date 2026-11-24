@@ -643,3 +643,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十三批：第509—516章
 
 新增八章：509 双复形最高竖次数消去；510 单一同调行提升与 OneSurj；511 除子相对对数算子；512 修正截面自然性及 cov_kill；513 cosieve 零延拓与 RelLift；514 吹起覆盖与 RelInj；515 EveryCharacter 终端归约；516 VWin 与 Siegel–Weil 三支调用。主入口第19—516章，共498章，前18章未合订。固定16个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-65.md](LEAN-SOURCE-AUDIT-65.md)。保留 CovDesc/ChartBij/IsoBij/OnIso、Gysin、Kunneth、权重迹、PD.invdR/LocTied、ConeLocal、Rees 局部 NI、Harris–Taylor、FixK/GeoStep、RowSrc、baseChangeN、VWin 和 Siegel–Weil 三支的传递依赖。第211章反例仍有效，未确认绕开。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十四批：第517—524章
+
+新增八章：517 稳定秩与等秩反例隔离；518 Hermitian 分裂和测度归纳；519 好处密度二次误差；520 Euler 绝对可和与重标度；521 纯张量积分及块归纳；522 Siegel 锥指数判据；523 Weil–Siegel 公式与退化系数；524 终端三支和 VWin 依赖。主入口第19—524章，共506章，前18章未合订。固定23个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-66.md](LEAN-SOURCE-AUDIT-66.md)。确认 SiegelDensities 的 2n<M 与 SWMeas 的 n=0 或 n+2≤M，不能直接代入第211章等秩反例；完整传递依赖仍未隔离。保留实际局部计数、rank-one thetaMeas、head_of_deg、rank_coefficient、siegelWeilStd、Tr.closeSph、VWin、RowSrc、BaseChangeN、Harris–Taylor、FixK/GeoStep 等义务。未重读原 PDF、未独立 Lean replay、公理审计或确认 XeLaTeX 编译，GRH 尚未独立证明。
