@@ -1048,3 +1048,33 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 剩余：上述纯性、完备性重构保留 Kummer 类满射/核/降层、局部幂单位下降、无扭性及评价核的上游几何接口，未重放其内核；liftH 的 h90、eb、liftL 和三种原始几何范数的 sTopRel、sBridge、sXiDist、Laws.dist/red、xi_hecke_prime_relation 仍需独立重构。SEuler 的 Frobenius 输入、有理非分歧、Hodge–Tate 比较、KatoTwoW、VWin 未独立闭合。
 
 实际验证：读取基线 HEAD、台账、main.tex、原章和上述12个固定源文件；原章写入审计分支后回读，8章不变，59个标签无重复，新增节环境配对及引用目标存在（字符串检查）。本轮未执行 XeLaTeX 局部编译、日志/字体/PDF 检查、全书编译、Lean 内核重放、公理与循环审计或独立专家复核。封面仍为历史 v0.120，实际阶段以台账为准。GRH 尚未独立证明。
+
+
+## 统一合稿阶段28（v0.143）：最终定理逆向审计，改为主链闭合优先
+
+基线 9a30f0f9ce4d8bc70b493a46b013c98c739bf905。用户指出持续展开局部引理似乎越来越远离最终证明。本阶段改变优先级：先确定真实终点与关键切口，不再用新增章节、命题数或提交数度量证明距离。第548章原位新增终点审计节及 prop:grh-terminal-reflect-548；原章 blob 65ed62257eac6939a9f51a0a1d038035b08fca3b，提交 bf4251351734fcfc1cd55ca48399bfa112c5f79f；不增加章、文件，main.tex 未改。
+
+| 固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| Main.lean | dbd5db70bc11b35f18fa5751216ab335321e7bfc |
+| Statements.lean | 1cd1bce93344065936b2b392b23306254e0785ef |
+| MainTheorems.lean | 6a542d7ce969a791fd12ce575f587e6bc29044bf |
+| MainTheoremsAll.lean | dfba1103254494332179b9c893fabe94ac6a45a1 |
+| MainConclusion.lean | ee340012ab19713a8acfecf8adc6a331cbc2f1a4 |
+| ClaimStrip.lean | 60b3e96d81c2cb7d821d14c978b38bd9fd0d97f8 |
+| CritLine.lean | 95fa4da5c50119db164aa93944d106f22fdb576d |
+| RowSrc.lean | f769999ac5e49241993e5efbf81e4d2cded18acd |
+| VwinOfRow.lean | 4cba179acd45ac08d3cad21f51c9b9d62715a9a4 |
+| EveryCharacterOfLiteratureOfVWin.lean | a13ba1f8c38d4dbf2ddd809fbf9610a007936c24 |
+| SiegelEisensteinSecondTermHypotheses.lean | 42abe20ee235820aaa924dbabce5e1d2c2540380 |
+| TopPlug.lean | c51cb6b5bd4bf2944ace89e00a2990da16bd519a |
+| ZeroFreeAllOfTopG.lean | 54d1b4b84e8c4b97c98379f0bf1bd6bf2f3b2da1 |
+| EveryCharacter.lean | 6ac769568b67f85f33565ba3e1eef7b91f53c55f |
+
+终端目标：EveryCharacter 与 DirichletLNonvanishingRightOfHalf 的全部字符、N非零、实部严格大于1/2、仅排除主字符在s=1的量词一致。纸面证明给导子分解中有限 Euler 因子非零及本原完备函数反射，覆盖非本原字符和模1；使用经典函数方程，非新 GRH 结果。实际调用：Main -> allChi -> FinalTheorems.everyCharacter -> everyCharacter_of_row；RowSrc 的 theta lift Galois 实现同时供给 OpenLiteratureStatements 与 VwinOfRow，后者使用 OpenImageCondition、baseChangeN 和 Row；另一支 LiteratureOfVWin 传入 theta 匹配、covolume、局部参数与 published results，合为 Green、VWin 和非空 definite-side HypsAlt；TopPlug 固定 lambda=3/2、TopG、supplyChi 的 HostExW，zeroFreeAll_of_topG 依赖同一族的 FamilyClassConnected、formB、level_gm_le_on_family_scales，最后 imprimitive。不是单一 Kato 依赖链，也不是完整传递依赖审计。
+
+新的优先切口（不是声称独立或穷尽）：I 终端反射与导子分解（经典输入下已写出）；II TopG 与分析零点排除关键估计；III Row 与局部整体参数；IV VWin 窗口、Selmer、高度；V Green、theta 匹配、covolume、definite-side 族。II–V 均未由中文稿独立闭合。下一轮先阅读 zeroFreeOn_of_tiedWin_cyc、formB、level_gm_le_on_family_scales 的实际声明和相关既有原章，提取核心估计及精确常数；对照 Rubinstein 可读稿的(M)及13项条件，但不可凭同名认定等价。经典已发表定理按准确陈述、书目及适用条件引用，无需重新证明全部基础数学；新颖主估计、非标准强化、统一常数、对象存在性、循环必须独立核查。每轮优先减少实质待证接口；只有全部输入闭合或有准确文献支撑才标记纸面闭合。原542章的 Kummer/几何/HT 等剩余义务保留，不再默认逐层无界展开。没有证据证明总体距离缩短，禁止给虚构百分比。
+
+外部证据（2026-11-25 查阅）：https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ 报告 2026-11-21 175187模块编译与逐模块 kernel replay 通过，五定理仅依赖标准三公理，nanoda 独立检查1484729项依赖声明无错误；https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ 为 2026-11-21 Lean FRO/Mathlib Initiative 对 RH 陈述和形式证明的联合认证。Rubinstein 265页可读工作稿 v2（2026-11-22）将主要估计(M)归约到13项尚未全部展开的假设。这些结果并非本轮自行编译、重放或完整镜像哈希比对；亦不表示中文稿已证明 GRH。
+
+实际验证：读取基线 HEAD、台账、main.tex、相关原章及上述固定源码；新增节环境配对、标签唯一性、8章不变（字符串检查），审计分支回读通过。未执行 XeLaTeX、Lean kernel replay、全局公理或循环依赖审计及中文独立专家复核。封面历史 v0.120 暂未更新。原每小时任务不取消。
