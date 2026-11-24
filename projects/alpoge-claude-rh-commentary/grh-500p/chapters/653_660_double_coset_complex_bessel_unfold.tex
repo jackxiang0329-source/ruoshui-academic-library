@@ -1,0 +1,279 @@
+% Batch 101: a.e. fundamental domains, double-coset unfolding, complex absolute integrability.
+\chapter{几乎处处基本域计数及可数零集控制}
+\label{ch:ae-fund-count-653}
+固定 UnfoldingIdentity/FoldUnfoldMain.lean 的 count_ae_one。
+设 G 为可测乘法群，μ 为左 Haar 测度，S 为可数子群，
+F 是实际 IsFundamentalDomain S F μ。
+基本域条件仅给几乎处处覆盖及不同平移的几乎处处不交，
+并不要求每个轨道恰交 F 一点。
+对不同 s,t∈S，集合
+$E_{s,t}=s^{-1}F\cap t^{-1}F$ 为零测集。
+由于 S 可数，所有不同有序对的并仍为零测集。
+再去掉覆盖的例外零集，得到全测集合 Z：
+对每个 y∈Z，存在唯一 s∈S 使 sy∈F。
+于是
+\[
+ \sum_{s\in S}1_F(sy)=1\quad\text{a.e. }y.
+\]
+这正是实际 count_ae_one；零测交必须在同一 y 上
+对所有 s,t 成立，不能对不可数指标任意取交。
+若 D 为 Γ 中可数横截面，左平移 δ 保测，
+故每个 $\delta^{-1}Z$ 全测；再作可数交，
+可使上述唯一性同时适用于全部 δx。
+对限制测度 μ|FΓ，此结论仍几乎处处成立。
+此章保留基本域的覆盖、不交及零可测性质为输入，
+不要求实际代表函数全局唯一。
+
+\chapter{横截面非负积分展开及零可测指标函数}
+\label{ch:ae-transversal-unfold-654}
+固定同文件 foldUnfold_main。
+设 S≤Γ，Γ 可数，D 满足每个 γ∈Γ 唯一写成 sδ，
+F、FΓ 分别为 S、Γ 的基本域。
+令 $g:G\to[0,\infty]$ 可测且左 S 不变。
+对上一章选取的共同全测集合中的 x，重编号
+$S\times D\to\Gamma,(s,\delta)\mapsto s\delta$，
+得到
+\[
+ \sum_{\gamma\in\Gamma}1_F(\gamma x)g(\gamma x)
+ =\sum_{\delta\in D}g(\delta x)\sum_{s\in S}1_F(s\delta x)
+ =\sum_{\delta\in D}g(\delta x).
+\]
+指标函数在外部取零，包含 g=∞ 的情形，
+非负扩展实数约定 $0\cdot\infty=0$。
+对零可测 F，$1_Fg$ 至少几乎处处可测；
+左平移保测，故所有平移仍几乎处处可测。
+基本域积分公式
+$\int_G1_Fg=\sum_\gamma\int_{F_\Gamma}1_F(\gamma x)g(\gamma x)$
+与非负 Tonelli 合并得到
+\[
+ \int_Fg\,d\mu=\int_{F_\Gamma}\sum_{\delta\in D}g(\delta x)d\mu(x).
+\]
+没有预先要求两边有限；整个论证在 ENNReal 中成立。
+这补足第652章保留的 lintegralTransversalSum 源证明。
+对复函数不能直接调用这一非负公式，
+必须另证绝对可积或作有限正负部拆分。
+
+\chapter{三层陪集横截面与双陪集逆向重编号}
+\label{ch:double-coset-transversals-655}
+固定 FoldingUnfolding/TranslationIndependent.lean、
+DoubleCosetTranslation.lean。
+若 H≤S≤Γ，取 E 为 H 在 S 的右横截面，
+D 为 S 在 Γ 的右横截面（元素写成 h e 或 sδ）。
+选择每个右陪集的一个代表即可构造横截面，
+不用假设子群正规。任意 γ 唯一写成 h e δ：
+先唯一确定 s,δ，再唯一确定 h,e。
+于是 $E\times D\to ED$ 单射，ED 为 H 在 Γ 的横截面。
+任意两组 H 横截面 T,T'，及 c∈Γ，
+由右乘 c 在 $H\backslash\Gamma$ 上的双射，
+可逐项匹配 T 中 η 与 T' 中唯一 η'，
+满足 $\eta c=h\eta'$。
+因此对左 H 不变的非负 f，
+$\sum_{\eta\in T}f(\eta c)=\sum_{\eta'\in T'}f(\eta')$。
+这里右乘并不需要 H 正规。
+设 R 为 $S\backslash\Gamma/S'$ 的代表，
+$H_r=S\cap rS'r^{-1}$，$E_r$ 为 H_r 在 S 的横截面。
+则 $\{r^{-1}e:r\in R,e\in E_r\}$ 是 S' 在 Γ 的横截面。
+证明存在性：写 $\gamma^{-1}=sr s'$，
+再写 $s^{-1}=t e$，其中 t∈H_r。
+故 $\gamma=s'^{-1}(r^{-1}tr)(r^{-1}e)$，
+前两项的积属于 S'。
+证明唯一性：若
+$s_1'r^{-1}e=s_2'r'^{-1}e'$，
+取逆并整理得 $r=(ee'^{-1})r'(s_2'^{-1}s_1')$。
+由双陪集指标唯一性 r=r'。
+此时 $r^{-1}ee'^{-1}r=s_1'^{-1}s_2'\in S'$，
+且 $ee'^{-1}\in S$，所以在 H_r 中。
+横截面唯一性给 e=e'，消去右因子得 $s_1'=s_2'$。
+这同时证明依赖和指标 $(r,e)$ 到 $r^{-1}e$ 的单射，
+恢复 dc_core、double_coset_translation，
+不能遗漏 r 的逆元或把 H_r 写成 $S\cap r^{-1}S'r$。
+
+\chapter{非负双陪集积分的逐点分解及稳定子不变性}
+\label{ch:nonnegative-double-unfold-656}
+固定 FoldingUnfolding/FoldDCUnfoldOf.lean。
+设 g,h 非负可测，分别左 S、S' 不变，
+D,D' 为相应 Γ 横截面。对固定 δ∈D，
+由第655章代表无关及右乘 δ 重编号，
+$\sum_{\delta'\in D'}h(\delta'x)
+=\sum_{r\in R}\sum_{e\in E_r}h(r^{-1}e\delta x)$。
+由于 e∈S，$g(e\delta x)=g(\delta x)$。
+在 ENNReal 中展开乘积并交换非负求和，得
+\[
+ \left(\sum_{\delta\in D}g(\delta x)\right)
+ \left(\sum_{\delta'\in D'}h(\delta'x)\right)
+ =\sum_{r\in R}\sum_{e\in E_r,\delta\in D}
+ g(e\delta x)h(r^{-1}e\delta x).
+\]
+令 $q_r(y)=g(y)h(r^{-1}y)$。
+若 t∈H_r，则 t∈S 且 $r^{-1}tr\in S'$，
+故 $q_r(ty)=g(y)h((r^{-1}tr)r^{-1}y)=q_r(y)$。
+q_r 可测；E_rD 为 H_r 在 Γ 的横截面。
+设每个 r 的 H_r 基本域 F_r 已给定。
+Γ 可数故 R、E_rD 可数，应用 Tonelli、
+第654章及横截面乘积单射，
+\[
+ \int_{F_\Gamma}\left(\sum_Dg(\delta x)\right)
+ \left(\sum_{D'}h(\delta'x)\right)d\mu(x)
+ =\sum_{r\in R}\int_{F_r}g(y)h(r^{-1}y)d\mu(y).
+\]
+此为真实 foldDCUnfold_of 的数学机制。
+横截面 E_r 存在不等于可测基本域 F_r 自动存在；
+后者作为真实 hFs 输入保留。所有乘法与逆元顺序
+均与实际 pointwise_of 一致。
+
+\chapter{复数四个非负部分与绝对可积的积分展开}
+\label{ch:complex-double-coset-657}
+固定 ComplexDoubleCosets/ComplexDoubleCoset.lean。
+定义 $p(z)=((\Re z)_+,(-\Re z)_+,(\Im z)_+,(-\Im z)_+)$，
+$c=(1,-1,i,-i)$，则 $z=\sum_{k=1}^4c_kp_k(z)$，
+每个 p_k 连续、非负且≤|z|。
+设复函数 φ、ψ 可测且分别左 S、S' 不变；
+设两范数级数 A(x)、B(x) 逐点有限，
+且 $\int_{F_\Gamma}A B<\infty$。
+令 $A_k(x)=\sum_Dp_k(\phi(\delta x))$，
+$B_j(x)=\sum_{D'}p_j(\psi(\delta'x))$。
+有 $A_k≤A,B_j≤B$，故全部16个乘积可积，
+且每个非负部分级数可由有限 ENNReal 和
+合法转为实数和，不能在 ∞ 处使用 toReal 消去。
+有限展开得
+$P_\phi P_\psi=\sum_{k,j}c_kc_jA_kB_j$，
+因此左侧复乘积可积。
+对每个 k,j 应用第656章，
+$\int A_kB_j=\sum_r\int_{F_r}p_k(\phi(y))p_j(\psi(r^{-1}y))$。
+右侧为有限非负总和，故每个轨道积分有限，
+并且按 r 求和的实数族绝对可和。
+轨道上的复乘积由同一16项重构，逐项可积。
+有限求和、积分线性及绝对可和允许交换 k,j 与 r，
+得到
+\[
+ \int_{F_\Gamma}P_\phi(x)P_\psi(x)d\mu(x)
+ =\sum_{r\in R}\int_{F_r}\phi(y)\psi(r^{-1}y)d\mu(y).
+\]
+实际源 toReal_int、poinc_split、hABfin、hIfin、hsI
+逐一处理上述条件。本章不假定原函数实值，
+也不由条件收敛级数直接推出可重排。
+
+\chapter{混合乘数预算、轨道绝对收敛与 Poincare 内积}
+\label{ch:poincare-inner-cross-budget-658}
+固定 ComplexDoubleCosets/FoldL2ComplexOf.lean。
+取第651--652章的两组 Ph、Ph'，共同 Γ、Ω，
+各自 S,S'、基本域 F,F'、有限常数 a,a'。
+记 $J=\int_F|\mathrm{Ph}|$，
+$I'=\int_{F'}m|\mathrm{Ph}'|$，以及对应 J',I。
+由 m≥1，J≤I、J'≤I'，全部有限。
+设 A,B 为两组逐点范数和，FoldBound 给
+$A≤a\,mJ$，$B≤a'\,mJ'$。
+由于 m 左 Γ 不变，第654章应用到
+$m|\mathrm{Ph}'|$ 给
+$\int_{F_\Gamma}mB=I'$，所以
+\[
+ \int_{F_\Gamma}AB\le aJI'<\infty.
+\]
+另有 $\int_{F'}|\mathrm{Ph}'|A\le aJI'$。
+对范数函数应用第656章，得到
+$\sum_r\int_{F_r}|\mathrm{Ph}(y)\mathrm{Ph}'(r^{-1}y)|
+\le aJI'$。
+因此逐轨道复乘积可积，且轨道复积分级数绝对可和。
+第657章应用于 φ=Ph、ψ=conj Ph'；
+共轭连续且保范，绝对收敛保证
+$P_{\overline{\mathrm{Ph}'}}=\overline{P_{\mathrm{Ph}'}}$。
+最终
+\[
+ \int_{F_\Gamma}P\overline{P'}
+ =\sum_r\int_{F_r}\mathrm{Ph}(y)\overline{\mathrm{Ph}'(r^{-1}y)}.
+\]
+真实 fold_L2_complex_of 的四项结论即
+F' 上混合上界、绝对轨道和有限、逐轨道可积、
+全局复乘积可积及恒等式（末两者为同一字段中的合取）。
+若按内积第一变量共轭线性的约定解释内积，
+须对应调换输入的次序，不能把上述复积分
+不加说明写成 $\langle P,P'\rangle$。
+本批已读取实际 CplxDC 调用证明，
+仍保留每个基本域真实存在与折叠支配的供给。
+
+\chapter{单级数的绝对主和 L2 界及一般 Bessel 展开}
+\label{ch:bessel-single-unfold-659}
+这是由第650--654章可独立推出的纸面桥接引理，
+并非声称源中已有 BesselUnfold 的同名证明。
+令 $A(x)=\sum_D|\mathrm{Ph}(\delta x)|$。
+第652章的点态估计实际首先控制 A 的平方，
+而不仅是 P 的平方：
+$A^2≤aJmA$，故 $\int_{F_\Gamma}A^2≤aJI$。
+设 f∈L2(FΓ)，存在全局可测代表 $\widetilde f$，
+左 Γ 不变且在 FΓ 上几乎处处等于 f。
+则 $|\widetilde f|A$ 在 FΓ 上可积，
+\[
+ \int_{F_\Gamma}|\widetilde f|A
+ \le\|f\|_2\sqrt{aJI}.
+\]
+将第654章应用于非负 S 不变函数
+$g(y)=|\widetilde f(y)\mathrm{Ph}(y)|$，
+由于 δ∈Γ，
+$\sum_Dg(\delta x)=|\widetilde f(x)|A(x)$。
+遂得 $\int_F|\widetilde f\,\mathrm{Ph}|<\infty$。
+再对复乘积 $\widetilde f\,\mathrm{Ph}$ 的四个非负部分
+分别使用第654章并重组，或用已建立的绝对积分
+交换级数与积分，得到
+\[
+ \int_F\widetilde f(y)\mathrm{Ph}(y)d\mu(y)
+ =\int_{F_\Gamma}f(x)P(x)d\mu(x).
+\]
+如果内积取第一变量共轭线性，则右侧为
+$\langle\overline f,P\rangle$。
+该证明不需要把任意 f 也表达为 Poincare 级数，
+因此比直接调用双级数内积更适合 BesselUnfold。
+若全局代表仅几乎处处不变，可在可数 Γ 上
+将例外零集及其全部 Γ 平移并起来，
+在其上置零，得到严格不变的版本；
+还须确保所用代表的可测性。
+对仅完成测度可测的原代表，
+可取 Borel 版本，并将所有坏零集包含于
+可测零集后作同样处理。限制到 F、FΓ
+不会把全局零集变成正测集。
+不能仅使用 $P\in L2$ 推出 $A\in L2$，
+本章的绝对主和估计是独立必要步骤。
+
+\chapter{真实 BesselUnfold 的接口核对与剩余证明清单}
+\label{ch:bessel-unfold-interface-660}
+固定 FlagStabilizerTensors/KerJoinS.lean、
+HaarTransversals/PoincareInHH.lean、
+FlagMeasures/IsContRepKernelIntegralCompactSupport.lean、
+RootLatticeThresholds/EvalTOntoExt.lean。
+真实 BesselUnfold 的目标为任意 L2 元 f 与 Cu 元 T，
+在 Fs 上 $\operatorname{ext}(f)\mathrm{Ph}(T)$ 可积，
+并且
+$\langle star f,PuFun(T)\rangle=\operatorname{perU}(f,T)$。
+真实 IsReps 为 rr_GF 中 Srat 的右横截面。
+InHH 的第三字段为 MemLp(Pser,2,restrict fund)，
+故 PuFun 的 if 分支必须是 toLp 而非零。
+Pser 定义正是 poinc Dt Ph。
+InHH 的第一字段给逐点绝对可和，PhProps 给可测及
+Srat 左不变；IFinite 给每个紧 Ω 的乘数加权积分有限；
+FoldOK 给共同紧 Ω0、a、IsFoldDatum。
+因此第659章关于 A 的 L2 估计适用于同一 Dt,Fs,T
+（需要识别 rr_GF 的可数性、Haar 与基本域）。
+实际 ext_ae_eq_on_fund 证明 ext(f) 在 fund
+上几乎处处等于 L2 的选定函数代表：
+对每个非单位 γ∈GFset，fund 与 γ fund 交零测，
+将其例外经左平移拉回，再对可数 γ 取共同全测集。
+在 fund 的该全测集上，rep 的选择只能是单位元，
+故 ext(f)=f。该声明针对 RowsAut 的 B，需确认
+与 X.B 的类型及测度完全匹配。
+EvalTOntoExt 给 ext0 为在 rr_N 上置零、
+其余位置使用 rr_rep 的函数，并给真实 hFD、
+sigmaFinite、Haar 左右不变的实例。
+尚需逐项核对：rr_N 零测且 Γ 不变、
+rr_rep_smul、rr_rep 的可测版本、
+ext0 与 AutInst.ext 的全局 a.e. 等式、
+star f 的 L2 代表为 conj f，以及真实 fund 的
+IsFundamentalDomain 运输。不能仅因 ext0 的定义
+与 ext 相似就宣称这些接口成立。
+在这些识别完成后，第659章给出 BesselUnfold
+所需的两个结论，且共轭顺序与 perU 的无共轭
+乘积一致。此为明确的条件式纸面归约，
+尚未独立构造源中的 Lean BesselUnfold 证明。
+KerSide 的算术核恒等式、hpin、真实分歧秩、
+CutUp/adm2 及第211章等秩反例的完整依赖隔离
+仍未完成。本批未重读原 PDF，未独立 Lean
+kernel replay、公理审计或 XeLaTeX 编译。
+GRH 尚未独立证明。
