@@ -679,3 +679,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十二批：第581—588章
 
 新增八章：581 商群字符与余类分布；582 主机本原字符及权重；583 加权 ramp Lipschitz；584 有限傅里叶平衡及 ch_top；585 厚薄权重及子群平均；586 逐字符移动；587 SizeWindows 误差归一化；588 除性核行列投影与 LinkMu。主入口第19—588章，共570章，前18章未合订。固定13个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-74.md](LEAN-SOURCE-AUDIT-74.md)。明确 26 与 3eps/8 指数余量的来源，保留 SZ.T1--T4、each_unit_bound_statement、errX5at_le、局部素数分类、ThinScales、底层除性核及几何输入。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十三批：第589—596章
+
+新增八章：589–590 四项尺寸误差；591 主字符阶乘及 Lipschitz；592 逐单位误差；593 强窗口代数预算；594 强迹条件及逐点指数；595 格子取整与素数支撑；596 行列包及 Face 共同阈值。主入口第19—596章，共578章，前18章未合订。本批固定9个 Lean 文件，见 [LEAN-SOURCE-AUDIT-75.md](LEAN-SOURCE-AUDIT-75.md)。补足 SZ.T1–T4、core_ineq、errX5at_le 的纸面代数；强迹几何来源、mu_smul_ideal、linkDIV_at_words、局部素数分类及此前未闭合输入仍保留。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
