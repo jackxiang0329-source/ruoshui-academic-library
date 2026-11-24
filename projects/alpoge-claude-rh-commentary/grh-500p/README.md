@@ -479,3 +479,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第四十二批（2026-11-24）：第181—188章
 
 基线 7c27cfab11ca1186efa8a49fc8f94364fd8c7360。新增八章：181 核对实际 qR/B1、CM 基变换、全局角色尺度与局部非平凡性、SelfDual Haar 归一；182 有限陪集代数 Schur 与不可约性（不需算子连续）；183 Weil 三算子的 Schwartz 不变、酉性、协变与等距群交换；184 SL2 精确 Bruhat 分解、OmV 组合和射影唯一性；185 主同余子群、有限射影轨道与好格球向量；186 限制张量、全局单位圆射影扩张与有理点分裂（无穷处引用 Stone–von Neumann Hilbert 定理）；187 Theta 双边协变及紧商绝对积分；188 非紧群商源 SW1a2 的实际绝对积分义务和定量截断验收原则，未证明实际 cusp 指数。主入口第19—188章，共170章，前18章未合订。第181章闭合上一批局部 qR/B1、角色与 SelfDual 数学前提；第182—185章为对应 Lean 局部声明的纸面数学重构，不等于独立 Lean 验证。非紧 Theta、实际 GL3 三素数排除集、上同调谱识别仍未闭合。未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-24.md](LEAN-SOURCE-AUDIT-24.md)。
+
+## 第四十三批（2026-11-24）：第189—196章
+
+基线 839100a1f7f6b082665881a5863b4465e419d540。新增八章：189 Witt 分解及真实 SiegelSetUnitary 覆盖、紧共轭、Haar 支配接口；190 根指数、锥积分精确常数、必要充分条件与尾界；191 有限 adelic 分母与各向异性格点和；192 在约化输入下 SW1a1/a2 非紧绝对积分、多列稳定范围；193 实际 IsotropicLatticeCount 的有限性、球装填大尺度与小半径 R^((2M−2)D) 平均估计；194 局部 Fourier 连续密度及实 RapidDecay 逼近；195 好处残域计数、零纤维递推与 Euler 收敛；196 Gram 微分满射、局部纤维及非退化轨道。主入口第19—196章，共178章，前18章未合订。实际 SiegelSetUnitary 的约化叶引理明确保留为输入；SW1a1/a2 和 IsotropicLatticeCount 为依赖该输入的纸面证明。SW1b1 已推进局部密度及 Euler 收敛，但全球平均恒等式未闭合；SW1b2/c1/c2/c3、实际 Theta kernel 识别、GL3 三素数排除集合、上同调谱匹配仍待重构。未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-25.md](LEAN-SOURCE-AUDIT-25.md)。
