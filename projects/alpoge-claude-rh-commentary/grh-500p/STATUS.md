@@ -542,3 +542,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第五十五批：第285—292章
 
 新增八章：285 稀疏权重间距与 SeedFinOdd 入口；286 DGen 非零及谱根唯一乘积；287 收缩 Hecke 算子到全多项式逼近；288 PolyApprox 非消失筛选、传递性及实际 CongFinOdd；289 几何除法唯一性与共同近似子族；290 ClosedAtL 有限系数域、格塔及 Hodge 权重识别；291 各向异性 doubling 图轨道与 unfolding；292 Siegel–Weil 实际严格/低秩分支及可去极点。主入口第19—292章，共274章，前18章未合订。真实同余代数机制已在 denseGen/WtLacEx/EllSt/frame 等条件下重构；有限系数域与 Hodge 幂和唯一性已推导，实际 Breuil–Kisin 比较未闭合。实际 Theta 的 d≥2n、n≥1 走 fieldOf_k 的严格 n<m 分支，未证明 hLt 的全部上游独立于第211章反例。各向异性 unfolding 核心已推导。真实几何因子提取、权重类型密度、全局 Cech 局部化、晶体比较、holLeadB/Whit、SideB、VWin 及最终公理依赖仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-37.md](LEAN-SOURCE-AUDIT-37.md)。
+
+## 第五十六批：第293—300章
+
+新增八章：293 DivSet 真实量词、最小多项式度数及专门化；294 正规化代数、标量角及最小覆盖表示；295 可分谱稠密性与 determinant 传递；296 有限 l 群行列式秩估计；297 近常数向量、StepCore 与 DenseGen 迭代；298 权重同余近单位控制及 FamProj；299 统一模幂控制和兼容格塔；300 核心依赖拆分。主入口第19—300章，共282章，前18章未合订。实际 DivWCoreLac 的 Struct/Key 与稠密谱核心仍未闭合；已恢复标量角给最小覆盖表示的结构推论、有限群谱逼近的代数及迭代。CountGen/局部 Plancherel、FamEx/FamWt、实际 CoverExists/Breuil–Kisin、几何、VWin 及严格 Siegel–Weil 的上游仍待审计。第211章等秩反例保留，未确立最终传递依赖。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-38.md](LEAN-SOURCE-AUDIT-38.md)。
