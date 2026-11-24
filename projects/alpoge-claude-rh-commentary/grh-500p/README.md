@@ -671,3 +671,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十批：第565—572章
 
 新增八章：565 有限 Möbius 卷积；566 零点检测；567 Gram 对偶及扭曲和；568 四分之一次幂坏字符计数；569 Mellin 变换与留数非抵消；570 最近极点几何二分；571 Chernoff 窗口尾积分；572 幂宽窗口积分及导数矩上界。主入口第19—572章，共554章，前18章未合订。固定17个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-72.md](LEAN-SOURCE-AUDIT-72.md)。零点密度及 Landau 窗口的主要纸面机制已展开；保留实际 Mellin 公式、主字符处理、实部1非消失、TopG、FamilyClassConnected、level_gm_le_on_family_scales 等依赖。第211章反例完整隔离尚未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十一批：第573—580章
+
+新增八章：573 ramp Mellin 变换；574 非主字符对数导数；575 模1主字符正则化；576 差商延拓与实部1非消失输入；577 Laplace 逐阶微分；578 Level 与正权字符族识别；579 CoreAtH 指数吸收；580 VVle 除性预算与 TopG 九组共同条件。主入口第19—580章，共562章，前18章未合订。固定17个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-73.md](LEAN-SOURCE-AUDIT-73.md)。Mellin 和 Landau 导数矩机制已展开，实部1非消失及 zeta Laurent 理论为标准独立输入，尚未验证其 Lean 公理闭包。确认 TopShape/TopShapeAlt 的实际组装和 Cabs=2,C0=3,eD=2,eL=0，保留 ch_core、ch_top、LinkDIVt、LinkGLOBAL、Green、设计供给及其他底层几何证明义务。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
