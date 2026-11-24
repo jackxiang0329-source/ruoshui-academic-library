@@ -1,0 +1,22 @@
+# 第四十九批固定源码审计
+基线 7df67ba83b0e305fb4c7541d9b39a1c904c6845c，第236章。固定镜像 CocoSgt/riemann-hypothesis-lean commit 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4。
+
+直接读取 src/Development/AbelianVarietyTheory/Definitions/Foundations/StandardFiveNontrivial.lean — 32f1aef404ae8b5c5c153c4209bb2da6780c5b67（Lev、IsSeries、CountAt）。
+直接读取 src/Development/AbelianVarietyTheory/Proofs/FoundationProofs/ 下：
+- LevelDatumSubgroupCharacterProperties.lean — 5c48dc34e7fac6d66039d434378cd5cbaa070102
+- CardLevelDatumGroupMulPow.lean — 40cb53a4b312e3356c490af774af9e4b3a8a9e45
+- RankLevelDatumIdempotentEqOfSameShape.lean — b2469aaa1bb5915e1c6e6ed3c498aa8feaa6b5f2
+- WhittakerTranslatesCornerLinearIndependent.lean — dd9e96b6027cb7a34d6e410cb70fdf55ac2f01d0
+- ExistsRelevantBruhatCellsLevelDatum.lean — c48e7792fc92f9417501a04d79340254f2f0884c
+- LevelDatumIdempotentRankGeOfGenericFreeRowsFirst.lean — 425d35a397b2cf53b1722a78ec0b8128e5d141f3
+- RepresentationRootSubgroupExchange.lean — 9797a652b6890c30298e2db8548718fb2c019311
+- LevelDatumIdempotentRankLeRootExchange.lean — bd1a8d81ce694930a13f0ef6f9eb0d87b9826645
+- RankLevelIdempotentLowerBoundGeneric.lean — f2bd3e8282ed5f66371a3129084f472010fd2ab8
+- CentralIdempotentIrreducibleCharacterProps.lean — 85b97d259b42a0cd22e877f2eff8eeaa9ef572ee
+- SeriesRepresentationWeightLowerBound.lean — 2cff17ec59deb0e9d70e9575744b2b48e0a7852c
+- GoodTupleProjectorIsProjCentral.lean — cd58906d1ca3122db06992b2329ef52f638507b2
+- BadRowsShareBoundTwoPrimes.lean — a2493777cdecb8a84fc6d55ee41658aa7760c3ab
+
+237：实际 Lev.Mem、Edge、chi 与幂等算子；238：对角共轭和角块 Fourier 分离；239：相关 Bruhat 双陪集、初始水平秩；240：抽象根交换、坐标置换及相邻水平秩单调；241：中心幂等元、IsSeries 假设下精确局部权；242：CountAt 析取支撑与两素数坏权秩界、迹零充分条件；243：非零 Good 投影的标签实现及条件式剩余不可约性；244：下一层真实依赖定位。
+
+核验边界：有限群 IsSeries 的具体 Green/Deligne–Lusztig 系列实现仍为输入，CountAt 在真实几何/自守空间上的迹消失未证；经典 Maschke、Schur 正交及 Bruhat 置换唯一性使用标准有限群/矩阵论。真实局部惯性匹配与全局谱归属未重证。代码搜索定位（不是完整文件审计）：ThirdPlaceSeries/IsRc、SuppIne、MDzLabLP；TwistedOperators/IsNilpotentSubOneOfFullBlockUnipotent 的 countAt_of_trace_eq_zero 调用；ThetaKernels/TLiftK 的 tLift_holds_k；GeometricFlagBases/WeightOneGeometricRealization 的 geoOne_holds 与 lefschetz_fixedPoint_finite_etale_correspondence；IntegralStructures/Development 的 coreAll_of。未独立执行 Lean kernel replay，未确认 XeLaTeX 编译，最终 GRH 未闭合。
