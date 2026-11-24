@@ -144,3 +144,5 @@ A=src/Development/AutomorphicArithmetic；T=A/ThetaCorrespondence/ThetaPairLifts
 主稿静态扫描：23 个 label、25 个 ref/eqref；重复标签 0、未定义引用 0、未定义引文 0。静态检查不等于编译。
 Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2 项；不得宣称本次全稿编译通过。未运行 Lean 传递公理审计，未经过独立专家复核，不宣称数学创新或独立完整 GRH。
 下一步优先实际 level_gm_le_on_family_scales 的算术误差与全窗口供给、J2 的 definite-side 构造和 WuDecayOfGap，避免重复已闭合解析判据。
+
+修订后主入口增加中文摘要，closure-joins 同步已完成判据。最终三文件回读静态检查：23 个标签、26 处引用、重复 0、缺失引用 0、缺失引文 0；两个 input 均存在。run 45349301049 两个作业（main 与 closure-main）均 failure 且 steps=[]，无编译日志，不能归因于 TeX 错误。主稿及附卷的实际编译仍待验收。
