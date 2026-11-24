@@ -579,3 +579,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第六十七批：第381—388章
 
 新增八章：381 Kummer 有限指数下降及 Frobenius 修正；382 对数闭包障碍及强非 coboundary；383 扭曲平移分式不变量与 period 正则性；384 分级不变量及有限过滤常数提升；385 局部化 PID 与 Eisenstein 格基；386 兼容 prism 近似和矩阵 no-pole；387 OE 非齐次 Frobenius 下降；388 依赖验收。主入口第19—388章，共370章，前18章未合订。补齐格基存在、反向关系 X'Y=E^n Q'、prism 无极点和非齐次 OE 下降的代数机制，并重构强 Kummer 非 coboundary 的条件式证明。保留真实 Tate 分级不变量、Bcris TensorInj/Regular、unit log、Kummer 因子 log、Acris 有界逼近、residueTilt 回缩及 period 基础输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍待闭合。第211章反例保留，未确认传递依赖。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-49.md](LEAN-SOURCE-AUDIT-49.md)。
+
+## 第六十八批：第389—396章
+
+新增八章：389 Ax–Sen 有限轨道与统一常数；390 cyclotomic 层常数投影；391 非零 Tate 扭曲固定向量消失；392 严格 de Rham 过滤比较；393 Acris 有界分母及小范数反映；394 Gauss 斜率与 TensorInj；395 Bcris 稳定线单位性；396 tilt 单位对数与 Fontaine 入口验收。主入口第19—396章，共378章，前18章未合订。补齐 Ax–Sen 统一常数16、Tate 扭曲及严格过滤消元；Acris 的有限商有界分母可取过滤次数 n，Gauss 斜率与 TensorInj 获得明确条件式证明。保留 canonical Acris 注入、xi 幂商完备、fundamental_exact/FundOnto、真实 Bcris 固定域、有限惯性特征、未分歧 period 单位及 principal unit log 等输入。FontaineBcris_holds 的 theorem 声明已定位，尚未验收传递公理。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 与最终依赖仍待闭合。第211章反例保留，未确认传递依赖。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-50.md](LEAN-SOURCE-AUDIT-50.md)。
