@@ -554,3 +554,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第五十八批：第309—316章
 
 新增八章：309 Tate 分级稳定子空间；310 Hodge–Tate 余特征标进入 Zariski 闭包；311 LacBridge 与双数微分；312 球面密度及 Hall–Littlewood 平均；313 有限支撑 Plancherel 与 Haar 常数；314 Small 精确零集与全局截取；315 Cover/Sep 水平覆盖及统一分离；316 Count 拼合及依赖验收。主入口第19—316章，共298章，前18章未合订。在经典 Tate 非零扭曲不变量、de Rham/Hodge–Tate 比较和实际 HTRichEx/JumpCard 输入下，SenWLac/LacBridge 的纸面桥接已贯通；真实几何数据仍待构造。球面 Plancherel、Small、Cover/Sep、Count 的数学机制已在明确经典定理及局部整体模型条件下推导，核验 RFormula 的精确方向。真实 FamEx/FamWt、CoverExists/Breuil–Kisin、权一几何、Siegel–Weil 局部首项、VWin 及最终公理依赖尚未闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-40.md](LEAN-SOURCE-AUDIT-40.md)。
+
+## 第五十九批：第317—324章
+
+新增八章：317 Kaplansky 多项式分离；318 有限陪集及统一权重近单位估计；319 FamEx 实际归一函数与误差；320 FamOf 有限维、谱投影与统一次数；321 FamSum/FamWt 前缀偏差及稀疏同余；322 实际 latT/Carries 格层及模幂覆盖；323 CoverExists 过渡及幂迹传递；324 Breuil–Kisin 有界共轭矩阵估计。主入口第19—324章，共306章，前18章未合订。真实权重族数学机制已在 NeatLev/EllC/Kap0/TwistBd、实际自守谱分解与无穷处表示等输入下贯通；CoverExists 的主要代数构造、过渡矩阵及幂迹极限已纸面重构，BK 共轭的一致矩阵估计已推导。真实 period frame 存在、统一极点控制、cocycle 可除性、晶体/de Rham 比较、权一几何与 HTRichEx、严格 Siegel–Weil 局部首项、VWin 及最终公理依赖仍待闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-41.md](LEAN-SOURCE-AUDIT-41.md)。
