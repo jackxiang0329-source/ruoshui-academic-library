@@ -1766,6 +1766,188 @@ $\det W\ne0$ 推出 $\rho_{11}\ne0$，与源 \texttt{nuD} 的非零分支一致�
 本节仅闭合给定这些输入的投影代数及同余，不宣称完整 Euler 系统、
 Hodge--Tate 比较、Selmer 消失或 GRH 已证。
 
+
+\section{几何模的纯性、完备性与双指标相容修正}
+本节对照固定源 \texttt{MemAOfPow.pur}、\texttt{Bcompl.bcompl}、
+\texttt{PushLoc.mlB}、\texttt{AdicEqZeroOfMemAll.ml3} 和 \texttt{liftH}。
+不假定几何模有限生成，也不以系数环的紧性替代几何模的完备性。
+记 $R=\mathbb Z_l$，$M=X.\mathrm{Khat}(l)$，
+$A=X.A(l)$，$B=X.B(N,l,w)$。
+源 $B$ 是满足群不变性的齐次多项式函数的张成；
+这些函数本身闭于加法和 $R$ 数乘，故张成不改变该集合。
+下述论证使用评价核为 $l^nM$、$M$ 为分离完备且无 $l$ 扭元、
+以及源 Kummer 类与局部幂单位的接口；它们的几何来源仍须核查。
+
+\begin{proposition}\label{prop:geom-sat-542}
+设 $\mathrm{ev}_n:M\to M/l^nM$ 为评价，$A$ 的生成元是在
+每个 $n$ 层均可由 $U_{l^n}=X.\mathrm{Un}(l^n)$ 中单位代表的元素。
+假设源 \texttt{exists\_unit\_eval\_eq\_kummer\_class}：
+每个 $a\in A$ 的评价仍有这种代表。
+设 $\mathrm{cls}_n:K^\times\to M/l^nM$ 满射，
+其核为 $(K^\times)^{l^n}$，与降层相容。
+设 $U_j$ 对乘法封闭、含 $j$ 次幂，
+且 $g^h\in U_{hk}$ 蕴含 $g\in U_k$（$h>0$）。
+则 $A$ 对 $l$ 饱和，即 $l^e v\in A$ 蕴含 $v\in A$。
+\end{proposition}
+\begin{proof}
+对任意 $n$，在第 $n+e$ 层取 $f\in U_{l^{n+e}}$
+代表 $l^e v$，取 $g\in K^\times$ 代表 $v$。
+于是 $\mathrm{cls}_{n+e}(g^{l^e})=\mathrm{cls}_{n+e}(f)$，
+存在 $t\in K^\times$ 使 $g^{l^e}=f t^{l^{n+e}}$。
+右端在 $U_{l^{n+e}}$ 内，幂下降性质给 $g\in U_{l^n}$；
+再降评价层得 $\mathrm{ev}_n(v)=\mathrm{cls}_n(g)$。
+因 $n$ 任意，$v$ 属于所列生成集合，从而属于 $A$。
+注意 $g$ 可依赖 $n$，不需要选出一个同时代表所有层的单位。
+\end{proof}
+这与源 \texttt{mem\_A\_of\_pow} 一致；幂下降来自
+\texttt{localPowerUnitsTower\_closure\_properties}，
+不是任意单位子群均具备的性质。
+
+\begin{proposition}\label{prop:geom-vander-542}
+设 $B$ 由函数
+$b(u)=\sum_{i=0}^{w}u_0^iu_1^{w-i}a_i$（$a_i\in A$）
+中满足指定线性群作用不变性的函数构成。
+若 $b$ 的所有评价值在 $l^nM$，则存在 $b'\in B$，
+使 $l^{h_w}b=l^n b'$，其中统一指数可明确取
+\[
+ h_w=v_l\left(\prod_{j=1}^{w}j!\right)
+     =\sum_{j=1}^{w}\sum_{k\ge1}\left\lfloor j/l^k\right\rfloor .
+\]
+空积为1，故 $w=0$ 时 $h_w=0$。
+\end{proposition}
+\begin{proof}
+在 $u=(t,1)$、$t=0,\dots,w$ 取值。
+令 $V_{ti}=t^i$（$t^0=1$），则 $\det V=\prod_{0\le i<j\le w}(j-i)
+=\prod_{j=1}^{w}j!\ne0$。
+写 $\det V=l^{h_w}u$，$u\in R^\times$。
+伴随矩阵恒等式给
+$\det V\, a_i=\sum_t(\operatorname{adj}V)_{it}b(t,1)\in l^nM$。
+故有 $k_i\in M$ 满足 $l^nk_i=l^{h_w}a_i$。
+由命题 \ref{prop:geom-sat-542} 得 $k_i\in A$。
+置 $b'(u)=\sum_i u_0^iu_1^{w-i}k_i$，
+则逐点 $l^nb'=l^{h_w}b$。
+对群作用 $T$，有 $l^n(Tb'-b')=0$；
+由 $M$ 无 $l$ 扭元逐点消去 $l^n$，得到不变性，
+故 $b'\in B$。指数只依赖 $l,w$，不依赖 $n,N,b$。
+阶乘赋值公式由计数每个 $1\le a\le j$ 被各 $l^k$ 整除的次数得到。
+\end{proof}
+这消除了上一节命题 \ref{prop:es-purity-542} 中抽象纯性指数的
+选择问题（仍保留上述 Kummer 接口的前提）。
+当 $w\ge l$ 时行列式一般不是单位，不能把插值矩阵直接在 $R$ 上求逆。
+
+\begin{proposition}\label{prop:geom-complete-542}
+在上述条件下 $B$ 对自身的 $l$ 进滤过 $l^nB$ 分离且完备。
+\end{proposition}
+\begin{proof}
+先证明对任意 $a_j\in A$，级数 $\sum_{j\ge0}l^ja_j$
+在 $M$ 中收敛于 $A$：其第 $n$ 层评价与前 $n$ 项有限和相同，
+有限和属于 $A$，故由单位代表接口得每层有局部幂单位代表。
+因此极限属于生成集合。
+对任意 $b_j\in B$，逐个选择齐次系数 $a_{j,i}\in A$，
+令 $c_i=\sum_{j\ge0}l^ja_{j,i}$。
+齐次函数 $b=\sum_i u_0^iu_1^{w-i}c_i$ 是逐点级数和。
+线性群作用保持 $l^nM$ 并与有限和交换，故不变性由
+$M$ 的分离性传到极限。于是 $b\in B$。
+同理尾级数 $t_n=\sum_{j\ge0}l^jb_{n+j}$ 的齐次系数及不变性
+证明 $t_n\in B$；逐点唯一极限给
+$b-\sum_{j<n}l^jb_j=l^n t_n$，这是在 $B$ 内部的整除，
+不只是环境模里的逐点整除。
+若 $f_{n+1}-f_n=l^nd_n$、$d_n\in B$，
+取 $f=f_0+\sum_{n\ge0}l^nd_n$ 即满足全部内部同余。
+最后 $\cap_n l^nB=0$ 由逐点评价及 $\cap_n l^nM=0$ 得到。
+\end{proof}
+此处源 \texttt{bcompl} 以级数尾项证明内部完备性，
+不能仅从 $B\subset M^{R^2}$ 推出子模自动完备。
+
+\begin{proposition}\label{prop:geom-diagonal-542}
+设 $C_r,D_r$ 为交换群，$P_r:C_{r+1}\to C_r$、
+$p_r:D_{r+1}\to D_r$、$d_r:D_r\to C_r$ 为同态，
+$p_r$ 满射且 $P_rd_{r+1}=d_rp_r$。
+设 $N_{r,n}$ 为 $C_r$ 中随 $n$ 递减的子群，
+$P_r N_{r+1,n}\subseteq N_{r,n}$。
+设 $F_{r,n}\in C_r$ 满足
+\[
+ F_{r,n+1}\equiv F_{r,n}\pmod{d_rD_r+N_{r,n}},\qquad
+ P_rF_{r+1,n}\equiv F_{r,n}\pmod{d_rD_r+N_{r,n}}.
+\]
+则可选择边界修正 $\beta_{r,n}\in D_r$，使
+$G_{r,n}=F_{r,n}+d_r\beta_{r,n}$ 同时满足
+\[
+ G_{r,n+1}-G_{r,n}\in N_{r,n},\qquad
+ P_rG_{r+1,n}-G_{r,n}\in N_{r,n}.
+\]
+\end{proposition}
+\begin{proof}
+从 $b_0=0$ 起沿对角线递推。
+选 $a_1\in D_{r+1},a_2\in D_r$ 使
+$F_{r+1,r+1}-F_{r+1,r}-d_{r+1}a_1\in N_{r+1,r}$、
+$P_rF_{r+1,r}-F_{r,r}-d_ra_2\in N_{r,r}$。
+由满射性选 $b_{r+1}$ 满足
+$p_rb_{r+1}=b_r-a_2-p_ra_1$。
+则 $Q_{0,r}=F_{r,r}+d_rb_r$ 满足
+$P_rQ_{0,r+1}-Q_{0,r}\in N_{r,r}$。
+定义 $Q_{j+1,r}=P_rQ_{j,r+1}$，归纳得
+$Q_{j+1,r}-Q_{j,r}\in N_{r,r+j}$。
+另一方面，对 $n\le r+j$，归纳得
+$Q_{j,r}-F_{r,n}\in d_rD_r+N_{r,n}$：
+$j=0$ 由纵向相容逐项累加；递推时先使用 $P_r$，
+再应用横向相容及 $P_rd_{r+1}=d_rp_r$。
+取 $j=n$，选 $\beta_{r,n}$ 使
+$Q_{n,r}-G_{r,n}\in N_{r,n}$。
+纵向差由 $Q_{n+1,r}-Q_{n,r}\in N_{r,n}$ 及两项修正误差得到。
+横向差由 $P_rQ_{n,r+1}=Q_{n+1,r}$ 得到。
+没有要求 $C_r,D_r$ 紧、有限或有限生成。
+\end{proof}
+源 \texttt{ml3} 取 $C_r$ 为全部余循环候选函数，
+$D_r=B^{U_r}$，$d_rb(s,x)=s b(x\kappa_r(s))-b(x)$；
+$P_r,p_r$ 都是纤维求和，后者满射是因为每条纤维可选一个代表，
+把给定值放在该代表上，其余取0。纤维乘法双射给 $P_rd_{r+1}=d_rp_r$。
+取 $N_{r,n}$ 为逐点 $l^nB$ 的函数。由命题 \ref{prop:geom-complete-542}
+逐点极限得 $Y_r\equiv G_{r,n}\pmod{l^nB}$。
+边界本身满足余循环，原候选的余循环误差在 $l^nB$，
+故极限误差属于全部 $l^nB$，由分离性为零。
+横向同理恢复精确 $P_rY_{r+1}=Y_r$。
+连续性在固定 $n,r,s,x$ 下取邻域，使 $\kappa_r$ 不变、
+$F_{r,n}$ 及群作用在固定边界值上的变化落入 $l^nB$；
+再加上极限的两项误差，得到连续性。
+这严格恢复 \texttt{ml3} 的四个输出，仍需输入两方向的几何
+\texttt{CohB} 相容性及模幂余循环。
+
+\paragraph{提升指数及原始几何范数的边界。}
+实际 \texttt{liftH} 从 \texttt{liftL} 取指数 $c$，
+从 \texttt{eb} 取正整数 $E$，最终指数
+$c_L=c+v_l(2E)$ 可作为存在性见证（源 $cL$ 是从存在定理选出的见证，
+不要求与此公式逐字定义相等）。
+设 $A_0=\operatorname{trH}(x)$，
+$B_0$ 为左乘 $z$ 的代表系之迹，$C_0=\operatorname{trH}(z x)$，
+其中 $z x$ 指源的 $kmap$ 作用。
+当 $n\ge1$、$l$ 奇、$w$ 奇时，$z\equiv-1\bmod l^n$
+给 $B_0+C_0\equiv0$；代表系独立性给 $A_0-B_0\equiv0$。
+故 $E(A_0-C_0)\equiv 2EA_0$。
+若 \texttt{liftL} 给 $b\in B$ 使 $b\equiv l^cE(A_0-C_0)$，
+写 $2E=l^sv$、$v\in R^\times$，乘 $v^{-1}$ 得
+$v^{-1}b\equiv l^{c+s}A_0$。
+$n=0$ 时评价模为零，见证取0。
+本步只恢复符号和清分母，不证明 \texttt{h90} 的单位分解、
+\texttt{eb} 的统一分歧指数或 \texttt{liftL}。
+\texttt{mlB} 以 $c_0=c_L+j$、$j\ge h_w$，
+把任意两个同余整提升之差乘 $l^j$ 后变为 $l^nB$ 内部同余，
+再调用上述双指标命题；群作用连续性先取精度 $n+h_w$，
+用纯性及无扭性消去 $l^{h_w}$。这说明固定指数必须在全部层之前选。
+对于 \texttt{OneLeLevel} 和 \texttt{ZetaClassCohomologyCompat}，
+$n=0$ 由源零层接口处理；正层使用
+$M_0=Nl^{r+n}$、$T=N^2l^{r+n}$，
+两种降层的模数映射合成相等。对 $r$ 方向固定 $n$，
+先以 \texttt{sTopRel,sBridge} 比较几何类和 $\Xi$，
+再用 \texttt{sXiDist} 及 \texttt{Laws.dist}，最后通过纤维求和合成。
+对 $n$ 方向固定 $r$，还须先降模精度并用
+\texttt{sXiMul} 的模幂相容与 \texttt{Laws.red}，
+不能把第一种范数相容直接复用为第二种。
+辅助素数源 \texttt{KatoNormRelationTamePrime} 仍依赖
+\texttt{xi\_hecke\_prime\_relation}、Hecke 相容行的存在及
+\texttt{sBridge}；原始几何符号分布与这三个前提尚未独立闭合。
+本节不宣称完整 Kato 系统、Hodge--Tate 比较或 GRH 已证。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。
