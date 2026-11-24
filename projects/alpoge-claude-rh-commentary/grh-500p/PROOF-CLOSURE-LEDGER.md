@@ -951,3 +951,27 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 降层使用 repU 重排 j'=(B'+jD)D mod l，γ' 左下 lC，右下 D−Cj'。局部代数权 j 的两个 Eisenstein 权 k−1−j、j+1，耗尽后乘积等于 Zm，字符 θ^{-1}ν。有限 Fourier 展开只留 η(-1)=s，tw2 只留 ν(-1)=−s；降层后由异字符消去只剩 ν=θχ，系数2/φ(N)。单位逆元降模给相容性。范数常数改为 max(0,|c_n|_l)，比源系数范数和强，独立于层数，包含 B=0；固定有限域由有限个 α、s、ζ_N、c_n、θ 值生成，不随层扩张。j=e,m=1 的特殊值 v 给误差 |2/φ(N)|_l Cδ；构造奇偶相容代表函数 f_m，δ≤l^{-m}，条件式得到 μ_m(f_m)→v，若 v≠0 则最终范数等于 |v|_l。旧 ChapterMu 写 ch θ，实际 Claim 与 measMu_of_eig 写 hat θ；明确隔离而不宣称旧定义亦获证明。仍依赖源 Prim、特殊值及之前模形式证明输入。下一步平滑分布、Euler 系统比较、Pin7 全局供给；严禁宣称 Kato 或 GRH 已闭合。
 
 局部 XeLaTeX/latexmk 实际退出0，2页，内部引用解析，无 Overfull、Missing character 或重复标签，CJK 斜体及 slanted 字体替代警告存在。PDF SHA256 60db79fcfa0ca918a3097c5c0d72847ea41697c45e9d8968f8b600f34f6b0510；日志 SHA256 e73d40036be9e32e7f3c279e41954c113ce6eff70d10764a49719bda7a38feb6。仅新增片段编译，未作本轮 PDF 目视检查、全书编译、Lean 内核重放或全局公理与专家审计。
+
+
+## 统一合稿阶段24（v0.139）：逆元平滑、Amice 截断及 Pin7 精度运输
+
+基线 1f1bd4455e94de3188a31d1a8a6dfe03948f9ac9。第542章原位新增一节、四条命题（prop:mu-inverse-542、prop:mu-smooth-542、prop:mu-amice-542、prop:mu-mass-542）及两个源接口论证。541—548章文件 blob 5b0463672f11517a9314143cd3307477d5ca28da，阶段提交 48fe55d37ffb67ccdb519a0b6377b92d0b089c4f；原合并文件8章不变，不新增主稿章节或文件，main.tex 未改动。
+
+| 固定源（7cbf7a0c32fca1badf05931879a37c3f8a2b03b4） | blob | 对应 |
+|---|---|---|
+| RhoFrob.lean | 908928623244c1b03da0dd2f3890b449fef7bf2c | Expl、Meas3、SmNz、PinOf 的完整前件 |
+| ExistsFiniteExtEisensteinUnitFunctionalMem.lean | ab9c0ddf4fa8f302a58172dee6d1f621a91ed4ef | sym、nu0、逆元、奇偶、固定域 |
+| SmNzNorm.lean | 6a768255aef417c10d6082af511a28ce09824d7c | 四项平滑矩乘积分解 |
+| DistributionApply.lean | 7777db92f2aee50cca81ab1e597d8395dbd7953f | nu1、distribution_integral、riem0、final、meas3 |
+| ExistsIntegralPowerSeriesOfBoundedDistribution.lean | 848bcb2644ee3f8361dad77e3cf2f34c3f5ecf2a | 指示质量、零层补定义 |
+| NormSubOnePowThreeLe.lean | 4fb982caaa55de495ea166c2137e1b6b61e2fcc2 | amice、截断精度 q^(2r) |
+| GaussSumTwistCongrOfMeasure.lean | 0893dc41e5572ebf014190d5e6150d8840eb71c1 | 单位群换元与逆字符 |
+| RestrictionToUnitsCongrOfMeasure.lean | b50faf2a98ca2657c6e579727e5a97afdb937d56 | 未归一化 mass、加法 Fourier 正交 |
+| HTPresNuOfPolys.lean | 6134ea64de93752c3601937abda5a42ac94bf355 | HTLawCsOfCoef、Pin7 的实际量词 |
+| LawMono.lean | 16d0d6d90cb82eeeae63604ecdcb1f7987d55ddf | cg_scale、cg_cases、pinOf |
+| SmoothedZetaClassHodgeTateLawStatement.lean | e6ad8e93eebb3c7bf6ce408fcdd2254b8004d2ea | 全局 Iwasawa 类及 Hodge–Tate 比较前件 |
+| KatoGlobalUnitLawOfSmoothedClasses.lean | fbbb2fb7bde7a280bfff9ac0f4755b7dc1f76c01 | glue2 的真实调用 |
+
+数学贡献：逆元与奇偶投影使原分布仅对指定奇偶函数的相容性转化为所有函数相容性（m≥1）；固定系数域保留，平滑后只需加入有限个 β_i 并乘 l^h 使指示质量整。用 MeasMu.interp（两相反类）恢复 φ=ψ^{-1} 的加权矩，误差 O(l^{-m})。SmNz 的四项矩严格分解为 N^e ψ(N)^{-1}(c²−c^(2−e)aψ(c)^{-1})(d²−d^(e+1)bψ(d)^{-1})，非零要求两括号条件，不能由原特殊值非零独自推出。Amice 系数以固定有限域中的二项式矩通常极限构造，避免超滤子；精度用 l^r 次幂中间二项式系数整除 l 及 l^(2r)≥2r 恢复。未归一化 mass 以有限加法 Fourier 正交给 l^r 倍质量，无除 l^r 的精度损失；矩非零时最终 |S_r|=l^{-r}|A|，对所有本原单位根统一。Pin7 的比较阈值 max(m₀,N₀,1)，源 c₀ 为自然数减法；保持原始字符限制、逆字符关系、Frobenius 单位、v_m 连续同余及 HTLawCsOfCoef。后者以及共同系数环扩张、Euler 系统全局供给仍为条件；下一阶段重点 KatoEulerSystemIwasawaClassStatement、SmoothedZetaClassHodgeTateLawStatement、AdmTop2 的真实上游，随后追踪局部非消失、KatoTwoW 和 VWin。
+
+实际验证：从固定基线回读远端主文件、台账及相关原章；新增章段写入临时审计分支后回读，blob 一致，原合并文件 8 个 chapter 不变，47 个 label 无重复（提交前字符串检查），新增4个标签均存在。未将这一结构检查称为 XeLaTeX 编译；本阶段尚未执行新增片段编译、日志/字体检查、全书编译、Lean 内核重放、全局公理/循环审计或独立专家复核。GRH 仍未由本中文稿独立证明。
