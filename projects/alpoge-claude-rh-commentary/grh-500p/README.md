@@ -615,3 +615,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十六批：第453—460章
 
 新增八章：453 UpTo 与统一 Rees 指数；454 Rees 降阶；455 Chern cocycle 与选择独立；456 顶次滤过非消失传递；457 对数 Jacobian；458 有限扩域迹与留数；459 Hodge 出现向局部特征权传递；460 JumpCore 固定多重集及桥接。主入口第19—460章，共442章，前18章未合订。固定16个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-58.md](LEAN-SOURCE-AUDIT-58.md)。保留 P.rel/local_ni、CmpPutrNe、geo_setup、cone_transfer、res_R、trace_chart、EtSide.dual/comp、DiagEt3/HodgeKill、OccMove/JumpOfHT2、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 及终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第七十七批：第461—468章
+
+新增八章：461 任意滤过起点 Rees 比较；462 双复形逐柱消去与相对下降；463 Laurent 留数泛函；464 整代数局部图清分母；465 Jacobian 子式及局部无极点；466 ConeTransfer 类提升和限制；467 OccMove 有限固定集合及块三角运输；468 半线性特征基与 Tate 消失。主入口第19—468章，共450章，前18章未合订。固定17个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-59.md](LEAN-SOURCE-AUDIT-59.md)。保留 at_prime_abs、ConeLocal/ConeLdlog/ConeLRestr、Rees 局部 NI、de Rham eigenbasis、Tate twist 消失、BridgeInd、EtSide.dual/comp、DiagEt3/HodgeKill、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 及终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
