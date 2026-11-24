@@ -1,0 +1,262 @@
+% Batch 56: divisor algebra and quantitative spectral approximation.
+\chapter{DivSet 的真实量词、最小多项式度数与专门化}
+\label{ch:divset-degree-293}
+固定源 PhiOfDivOf.lean 的 DivSet 要求连续半单大表示 $\rho$、HTRichEx，
+以及连续字符 $\psi$，在稠密集 $S$ 上每个 $\rho(s)$ 有首一度 $n$ 的
+湮灭多项式 $P_s$，且 $(-1)^n P_s(0)=\psi(s)$。
+结论是秩 $n$ 的连续半单表示 $r$，Inside、Covers 与可分特征多项式的开稠密性。
+不能把 Covers（大表示嵌入若干份小表示）省略成仅有一个子表示。
+PDivSet.lean 用 SenWLac 与 LacBridge 取得扩域上的 Lie 元及稀疏谱，
+再调用 DivWCoreLac。后者是一般矩阵代数定理，不是从几何直接取上同调因子。
+先恢复 DegAll 的核心。对 $A\in M_N(K)$，
+存在非零度 $\le n$ 的湮灭多项式当且仅当
+$I,A,\ldots,A^n$ 线性相关。将各矩阵展开为 $N^2$ 维列向量，
+等价于所有 $(n+1)$ 阶子式为零（若列数大于行数则自动成立）。
+因此这是 Zariski 闭条件，也是 Hausdorff 拓扑域上的闭条件；
+由 $\rho$ 连续及 $S$ 稠密可推广至全群，并推广至矩阵像的 Zariski 闭包。
+特别每个矩阵的不同特征值数 $\le n$，但不能从这一点推出每个矩阵可对角化。
+对于 Lie 元 $X$ 的 $n$ 个稀疏特征值在扩域 $K'$ 上的情形，
+SpecLiePf.lean 使用 SpecPt：令 $x$ 为矩阵坐标与特征值坐标的合并元组，
+取有限组多项式 $G_{A,B}=|B|\sum_{i\in A}e_i-|A|\sum_{i\in B}e_i$
+（非空不交子集）。设 $\mathfrak p$ 为对 $x$ 评价的核；
+这些 $G_{A,B}$ 均不在 $\mathfrak p$。
+在有限生成 $K$-代数 $(K[\mathbf X]/\mathfrak p)[(\prod G_{A,B})^{-1}]$
+中取极大理想；因 $K$ 代数闭，弱 Nullstellensatz 给剩余域 $K$。
+从而得到 $K$ 上元组 $y$，保持原先全部零多项式及指定有限个非零多项式。
+Lie 切空间的线性方程（所有消失多项式在单位矩阵处的方向导数）
+和 $\det(e_iI-X)=0$ 都是原零多项式，故在 $y$ 保持。
+稀疏性包含单元素子集间的不等式，因而仍有 $n$ 个不同特征值。
+$n=0$ 的非零条件积取1。此论证给 SpecLie 的数学专门化步骤，
+不证明 SenWLac 或其 p-adic Hodge 理论输入。
+
+\chapter{正规化矩阵代数、标量角与最小覆盖表示}
+\label{ch:divset-corners-294}
+实际 GoalHolds.lean 中名称 intersectionNumber_baseChange 实为
+SpecLie、DegAll、Struct、Key、BigCorner、Semis 等矩阵定理的组装，
+不能因文件名推断是在使用交数的几何定理。
+DivPlus.lean 的 plus_of 先取得 $p_i$ 正交幂等元系统，再经 Key、BigCorner
+构造包含 $\rho(\Gamma)$ 的代数 $R$；关键假设为 $p_iRp_i=Kp_i$。
+BigCorner2.lean 的代数构造可完全写成：若 $A$ 为含单位的子代数且
+被 $\rho(\Gamma)$ 共轭正规化，设
+$R=\operatorname{span}_K\{a\rho(g):a\in A,g\in\Gamma\}$。
+则
+\[
+ (a\rho(g))(b\rho(h))=a(\rho(g)b\rho(g)^{-1})\rho(gh)\in R.
+\]
+故 $R$ 为含单位子代数，含 $A$ 及 $\rho(\Gamma)$。
+若每个 $\rho$-不变子空间均被 $A$ 保持，则同样被 $R$ 保持，
+反向因含群像自动成立。若 $\rho$ 半单，$V$ 也是忠实半单 $R$-模，
+故 $\operatorname{rad}R=0$（根基杀所有简单模且作用忠实）。
+对源 Key 的局部假设：若存在 $a\in A$ 使
+$p_i a\rho(g)p_i\ne0$，则存在 $w\in A$ 使 $p_i\rho(g)=p_iw$。
+若 $p_i a\rho(g)p_i=0$，已是标量角；否则
+\[
+ p_i a\rho(g)p_i=p_iw(\rho(g)^{-1}a\rho(g))p_i\in p_iAp_i=Kp_i.
+\]
+线性延拓给全部 $p_iRp_i=Kp_i$。
+现设 $p_i\ne0$，两两正交，$\sum_{i=1}^n p_i=1$。
+在 Artin--Wedderburn 分解 $R\simeq\prod_j M_{d_j}(K)$ 中，
+$p_iRp_i\simeq\prod_{j:r_{ij}>0} M_{r_{ij}}(K)$，
+其中 $r_{ij}$ 为该块幂等元秩，故标量角迫使恰一个 $r_{ij}=1$、其余0。
+各块正交和为单位，所以 $n=\sum_j d_j$。
+忠实半单 $V\simeq\bigoplus_j W_j^{m_j}$，所有 $m_j>0$。
+取 $W=\bigoplus_j W_j$，则 $\dim W=n$，作为 $R$-模嵌入 $V$，
+且 $V$ 嵌入 $W^{\oplus k}$，$k=\max_j m_j$。
+空代数/零空间情形单独取零模。限制到 $\Gamma$ 得 Inside、Covers；
+由于每个 $\Gamma$-不变空间也为 $R$-不变，$W$ 为半单 $\Gamma$-模。
+固定包含 $A_0$ 与投影 $B_0$ 满足 $B_0A_0=1$，
+$r(g)=B_0\rho(g)A_0$，因此连续。源 goal_of 用更明确的
+$\sum_j T'_jT_j=1$ 构造堆叠的满列秩 $B$：堆叠 $T_j$，
+横拼 $T'_j$ 得左逆，逐块交织即 Kronecker 交织等式。
+这补齐 BigCorner、Semis、Rep、FinSub、FinEmbed 结构推论；
+真正的 Struct、Key（产生及控制标量角）仍需证明，绝非由半单性自动成立。
+
+\chapter{可分谱的稠密性与行列式字符的最终传递}
+\label{ch:divset-dense-295}
+在第294章的覆盖构造下，$P_s$ 湮灭 $\rho(s)$ 则湮灭 $r(s)$，
+由 $r(g)$ 的 Cayley--Hamilton 和覆盖交织，
+$\operatorname{charpol}(r(g))$ 湮灭整个 $\rho(g)$。
+若 $r(s)$ 的特征多项式可分且 $P_s$ 首一度 $n$，
+每个不同特征值都是 $P_s$ 的根，故两首一多项式相等。
+可分性开集是 discriminant 的非零集合。
+要证明稠密性，需要每个非空拓扑开集都有可分点；仅在 Zariski 闭包
+的一个分支存在可分点不够。一个明确充分条件是：
+对每个开子群 $U$ 及陪集 $gU$，discriminant 多项式在 $r(gU)$
+上不恒为0，且开子群陪集构成拓扑基（实际绝对 Galois 群如此）。
+那么任意非空开集包含这种陪集，故可分点稠密。
+更一般源 FinDense 需要其实际量词（不限 profinite 群），不能用该充分条件替代。
+DivPlus.plus_of 实际以 Key 对开子群产生的矩阵数据，经 DenseAlg 和 FinDense 得此结论；
+本轮未证明 Key 的核心谱存在性。
+一旦开稠密性成立，与稠密 $S$ 交仍稠密，且在交上
+\[
+ \det r(s)=(-1)^nP_s(0)=\psi(s).
+\]
+两边连续，Hausdorff 性给全群相等。
+若 $s\in S$ 的 $P_s$ 满足 ProdGen，即可分且只有原根多重集给定次数与乘积，
+则 $r(s)$ 的全部根来自 $P_s$（由湮灭式），根乘积等于 $\psi(s)$，
+故第286章的唯一性给 $\operatorname{charpol}(r(s))=P_s$，
+即使未事先假设 $r(s)$ 可分亦成立。
+这些是 FinPoly 与 plus_of 的最后传递步骤。
+源 DivSet 只调用 DivWCoreLac 而非另一个更强 WGen 接口；
+实际 HTLac 的 Sen Lie 元须真正进入 Lie Zariski 闭包，不能以一般
+Hodge--Tate 权重存在替代这一归属。SenWLac、LacBridge 的该桥仍待核验。
+
+\chapter{有限 \texorpdfstring{$\ell$}{l} 群的行列式秩估计}
+\label{ch:group-det-296}
+固定源 GroupDetAlt.lean 的 DetLow、FixVec、Flag、TriMat、GroupDet。
+设非阿基米德赋值域 $k$，$N$ 阶矩阵 $A,B$ 各项模$\le1$，
+$|c|\le1$ 且 $\operatorname{rank}A\le r$。按行多线性展开
+\[
+ \det(A+cB)=\sum_{J\subseteq\{1,\ldots,N\}}
+ c^{|J|}\det M_J,
+\]
+$M_J$ 在 $J$ 中取 $B$ 行，其余取 $A$ 行。
+若 $|J|<N-r$，其中超过 $r$ 行来自 $A$，线性相关，故该项为0。
+其余各 $\det M_J$ 模$\le1$（Leibniz 公式及超度量性），所以
+\[
+ |\det(A+cB)|\le |c|^{N-r}
+\]
+（$r>N$ 时指数取0；$c=0$ 时直接按秩处理）。
+这就是 DetLow.lean 的完整数学证明。
+设 $H$ 为有限 $\ell$ 群，作用在非零有限 $\mathbb F_\ell$ 向量空间 $V$ 上。
+轨道大小为 $\ell$ 幂，故 $|V^H|\equiv |V|=0\bmod\ell$；
+零向量固定，至少有 $\ell$ 个固定向量。对任意真不变子空间 $U$，
+在非零商 $V/U$ 上应用，即可延长不变旗一维。
+归纳得共同上单位三角基，故整数矩阵表示模 $\ell$ 可同时上单位三角化：
+将该基矩阵及逆的 $\mathbb F_\ell$ 元素各自取整数代表 $P,Q$，
+$Q\rho(h)P$ 的下三角及对角误差均为 $\ell$ 倍整数；
+不要求 $P,Q$ 在整数环互为逆。
+这恢复 FixVec、Flag、TriMat。
+现在 $m=|H|$，$a:H\to k$ 且 $|a(h)|\le1$，
+令 $C_{x,y}=a(xy^{-1})$，则 $C=\sum_h a(h)L_h$，
+其中 $L_h$ 为左正则置换矩阵。
+经整数矩阵 $Q,P$ 变换，$C'=QCP$ 秩不超过 $r=\operatorname{rank}C$，
+各项模$\le1$。由 TriMat，可选各项模$\le1$ 的 $B$，
+使 $C'+\ell B$ 上三角且所有对角项等于 $s=\sum_h a(h)$。
+用 DetLow 得
+\[
+ \boxed{|s|^m\le|\ell|^{m-r}.}
+\]
+这与实际 GroupDet.lean 的不等式一致，且无需把 $Q,P$ 视为整数环可逆。
+在 $\operatorname{char}k=\ell$ 时同一证明仍成立，按零指数约定处理；
+实际应用 $k=\overline{\mathbb Q}_\ell$。
+
+\chapter{高维平移不变子空间的近常数向量及谱密度迭代}
+\label{ch:densegen-297}
+先证源 HB 的有限维超度量分离。设 $P\subset k^m$，
+选择其一组基组成 $m\times d$ 矩阵，取绝对值最大的非零 $d$ 阶行子式，
+对应坐标集合 $J$。基变换令这些行成为单位矩阵。
+由 Cramer 法则，其他所有行的系数绝对值$\le1$。
+给任意 $v$，取 $c\in P$ 使 $c_J=v_J$；对 $i\notin J$，
+$v_i-c_i$ 是一个杀 $P$、全部系数模$\le1$ 的线性泛函在 $v$ 上的值。
+因此若所有这类泛函值模$\le r$，则 $\|v-c\|_\infty\le r$。
+$d=0$ 取 $c=0$，$d=m$ 取 $c=v$。
+应用于右平移不变 $P\subset k^H$，$\dim P\ge m/2$，
+$v$ 为全1函数。若 $a$ 属于 $P$ 的湮灭子空间且 $|a(h)|\le1$，
+矩阵 $C_{x,y}=a(xy^{-1})$ 每列均属于该湮灭子空间：
+$\sum_x a(xy^{-1})f(x)=\sum_z a(z)f(zy)=0$ 对 $f\in P$。
+故 $\operatorname{rank}C\le m-\dim P\le m/2$。
+第296章给 $|\sum_h a(h)|^m\le|\ell|^{\dim P}$，
+因此 $|\sum_h a(h)|\le|\ell|^{1/2}$。
+HB 给
+\[
+ \exists c\in P,\quad |1-c(h)|^2\le|\ell|\quad(\forall h\in H).
+\]
+这恢复源 Alg 的核心（$|\ell|=0$ 时直接得误差0）。
+StepCore.lean 令 $\Psi(\phi)(v,g)=\phi(\lambda(g)) f(v,g)$，
+由真实 level、右平移协变及分解条件，$\Psi$ 进入更细水平。
+对谱好坏分解 $A+B$，$\operatorname{codim}\Psi^{-1}(A)\le\dim B$：
+将 $\Psi$ 复合至 $(A+B)/A$，该商由 $B$ 满射。
+若坏谱维数$\le m/2$，则好谱的原像维数$\ge m/2$，
+且右平移不变（$\lambda$ 的真实满射及水平正规性）。
+上式给好谱向量 $G=\Psi(c)$ 与逐点误差 $e(g)=1-c(\lambda(g))$，
+满足 $f-G=ef$，$|e|\le|\ell|^{1/2}$。
+DenseGen.lean 的迭代：从 $G_0=0,e_0=1$ 开始，
+对残差 $f-G_j$ 再用 Step，得好谱 $G'$ 与误差 $e'$；
+令 $G_{j+1}=G_j+G'$，则
+$f-G_{j+1}=e'e_j f$，$|e_{j+1}|\le|\ell|^{(j+1)/2}$。
+故任意 $\epsilon>0$ 可达到，且每次 $G_j$ 在同一好谱子空间内。
+这证明 DenseGen 的迭代及有限群线性代数核心。
+真实 StepPf 需要 $\ell$ 群水平塔、有限商满射、Ell 函数及 CountGen 的坏谱维数估计；
+这些尤其 local Plancherel 与稀疏谱计数仍待独立核验，不能将 Alg 当作 CountGen。
+
+\chapter{权重同余的局部近单位控制与 FamProj 接口}
+\label{ch:weight-near-298}
+实际 WeightCharacters/TopOf.lean 的 wtLacEx 由 FamEx、FamProj、FamWt 提供。
+它先将代数形式 $f$ 在非零评价点归一，再获得一个统一整数 $d$
+与函数 $M(g)$，对每个支配权重 $\nu$ 都有双矩阵族 $B_\nu$，使
+$|f(v,g)-B_\nu(M(g),M(g))(v,g)|_\ell\le\epsilon$
+在真实 frame 的评价点上成立。
+源取 $N=(a+1)(4d+a)+1$，$\nu_i=-N(a+1)^i$；
+FamWt 给实际谱权重与 $\nu$ 相距至多 $2d$，故第285章 GapJ 适用。
+这里 $d$ 必须在选择 $\nu$ 之前统一存在，否则这个选取循环。
+补齐 DeltaNear 中局部近单位的基础估计。
+对矩阵无穷范数 $\|X\|=\max|x_{ij}|$，超度量性给
+$\|XY\|\le\|X\|\|Y\|$。在整可逆矩阵群中，若
+$\|X-I\|,\|Y-I\|\le\delta<1$，则
+$XY-I=(X-I)+(Y-I)+(X-I)(Y-I)$，范数$\le\delta$；
+$X^{-1}-I=X^{-1}(I-X)$，整逆给同一上界。
+故近单位集合为子群；其闭球在非阿基米德拓扑中也是开集
+（每点小于半径的球包含在其中），连续群像的原像为开子群。
+在紧群中指数有限。若指定另一个开子群 $\Gamma'$ 且含映射核，
+与该近单位子群求交仍开有限指数；取有限陪集代表，
+不同陪集的矩阵像为不交紧集（核包含保证不交）。
+若仅取近单位子群不保证位于 $\Gamma'$，不可直接使用；
+可以通过交或紧性分离选择更小半径。
+这给 NearSub 与 Pieces 的群论部分；后者还需 SepPoly 的多变量多项式
+近指示函数，不从拓扑开闭性直接推出存在。
+在 TopOf 的最后一步，若 $M(gh)=M(g)$ 对 Hecke 支撑上的 $h$ 成立，
+则将 $B_\nu$ 的各谱分量沿 $M(g)$ 对角评价后仍为同一 Hecke 特征向量：
+有限 Hecke 和中可将两个 $M(gh)$ 替换成 $M(g)$，再用原特征等式。
+由第287章收缩估计可得统一 PolyApprox。
+实际 FamEx 的多项式族存在、FamProj 的有限谱分解及 FamWt 的
+权重偏差估计仍为必要输入；未声称以上近单位估计构造了整个权重族。
+
+\chapter{有限格塔的迹控制与一致模幂信息的区别}
+\label{ch:tower-bound-299}
+第290章已建立有限系数域与迹 Gram 坐标估计。
+现明确一个可验收的模幂引理：设 $\mathcal A$ 为特征0有限局部域 $L$
+上的半单矩阵代数，其迹配对非退化，$b_1,\ldots,b_s$ 为一组基。
+令 $\Lambda=\sum_i\mathcal O_L b_i$，$G_{ij}=\operatorname{tr}(b_i b_j)$。
+若 $\varpi^cG^{-1}$ 各项整，则
+\[
+ [\,\operatorname{tr}(Xb_i)\in\varpi^{h+c}\mathcal O_L\quad\forall i\,]
+ \ \Longrightarrow\ X\in\varpi^h\Lambda.
+\]
+证明由 $G^{-1}$ 乘迹坐标即可。若 $\Lambda$ 还是含单位的整代数，
+该同余对加法、乘法稳定。固定 $c$ 与同一基可使所有 $h$ 同时成立；
+若每级任意换基且 $c$ 无界，则没有统一格塔控制。
+对一个完整离散赋值环 $\mathcal O$，若有限自由格 $M_n\simeq
+(\mathcal O/\varpi^n)^d$ 的过渡满射为标准约化（或有兼容基），
+则 $\varprojlim M_n\simeq\mathcal O^d$：逐坐标取逆极限。
+若群作用逐级兼容，可在逆极限上定义群作用，矩阵逐级相容给整矩阵，
+逆元来自各级群作用的逆，连续性需各级作用连续。
+但这不能从抽象 LinApprox 单独推出这样的塔：
+LinApprox 为迹的线性组合逼近，不是同一组矩阵逐级相等。
+实际 CoverExists 还需构造每级近似直和、商格及过渡同态，
+ClosedOfCover 还需统一有界极点的 Breuil--Kisin 比较。
+本章只是明确了可使用迹估计的范围与格塔逆极限的必要兼容性，
+不将其计为真实 CoverExists 或 crystalline 闭性证明。
+
+\chapter{关键剩余义务的依赖拆分及严格稳定分支}
+\label{ch:div-remaining-300}
+本批直接读取 DivisorCycles/GoalHolds、Imports、DivPlus、FinSpecLie、
+FinKey、BigCorner2、SpecLiePf。实际依赖为
+PDivSet $\leftarrow$ DivWCoreLac $\leftarrow$ goal_of $\leftarrow$ plus_of。
+其中 SpecLie 专门化、DegAll 度数闭性、BigCorner 构造、半单标量角的结构推论、
+最后 determinant 与 ProdGen 传递已有上述数学推导。
+最关键尚未独立重构的是 Struct 与 Key 的真实证明：
+FinKey 进一步调用 Chain、ZclMul、TanIndex、TanField、ExpVan、Unip、
+GenSpec、TorusPt、TanDeg、CycleCount 等。
+不得以稀疏权重的平均值分离直接替代这些义务。
+本轮尝试直接取 KeyPf.lean 返回404；未将该文件记为已审，
+后续应按命名空间搜索真实路径并继续读实际定理体。
+DenseGen 的有限群代数与迭代已补齐，尚待 CountGen、局部 Plancherel 与
+实际水平塔；WtLacEx 的统一偏差条件及最后投影已核验，尚待 FamEx/FamWt 叶证明；
+CoverExists 与 Breuil--Kisin 闭性仍未闭合。
+第292章的稳定分支结论保持：实际 Theta 的 $m=d\ge2n$、$n\ge1$
+给 $n<m$；但仍未完整追踪 WhitK、EisBL、SecK、holLeadB 的依赖。
+第211章的等秩反例不得从审计中删除。尚无证据表明严格分支的
+全部传递依赖独立于该辅助命题，也无证据由该反例直接否定最终主链。
+本轮没有独立重放 Lean 内核、没有确认 XeLaTeX 全量编译，
+未新增实际几何表示存在定理。最终 GRH 仍未独立闭合。
