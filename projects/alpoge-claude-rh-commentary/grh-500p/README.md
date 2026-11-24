@@ -563,3 +563,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第六十三批：第349—356章
 
 新增八章：349 赋值点二择与齐次递推；350 主理想完成保持赋值域及 perfect 性；351 Frobenius all-powers 检测与双拷贝下降；352 distinguished Witt 商与 untilt 嵌入；353 FixFlat 两点匹配；354 解析 Frobenius 半径及统一界；355 Eisenstein 幂理想和 invariant lift；356 依赖验收。主入口第19—356章，共338章，前18章未合订。此前未闭合的 all-powers 检测叶已在经典赋值支配输入下纸面证明；FixFlat 点匹配、解析统一有界性和 invariant lift 的数学机制已重构，保留真实 theta/tilt、OE、TopBasis、圆盘除法反映与初始 semistable period 数据等输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍未闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 全量编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-45.md](LEAN-SOURCE-AUDIT-45.md)。
+
+## 第六十四批：第357—364章
+
+新增八章：357 TopBasis 剩余基及 regular pair；358 混合理想完备及系数运输；359 临界半径 Gauss 范数与 Weierstrass 除法；360 圆盘限制及 base 整除反映；361 圆盘系数拓扑直和；362 模 Eisenstein 幂逼近与不变提升；363 初始 IsBeta cocycle 拼合；364 依赖验收。主入口第19—364章，共346章，前18章未合订。实际 TopBasis 的主要数学构造及圆盘除法、初始 IsBeta 后段已重构，保留真实 tilt/gauge 模型、Frobenius 系数运输、rational-in-columns、semistable seed 与带 cocycle 的 log/Lambda、Hodge theta 固定、period 比较等输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 与最终公理依赖仍待闭合。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 全量编译，最终 GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-46.md](LEAN-SOURCE-AUDIT-46.md)。
