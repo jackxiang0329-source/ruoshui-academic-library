@@ -1,0 +1,251 @@
+\section{解析终端的独立闭合：Mellin 变换与窗口判据}\label{core:landau-complete}
+本节重构固定 Lean 源中的 \texttt{poleData} 与
+\texttt{landau\_window}，而非重新假设零点位于临界线。
+采用经典 Dirichlet 级数、Euler 乘积及解析延拓
+（NIST DLMF \href{https://dlmf.nist.gov/25.15.i}{25.15(i)}，
+式25.15.1--4），非主特征在1非零
+（\href{https://dlmf.nist.gov/25.15.E9}{25.15.9}），
+以及 $\zeta$ 的 Laurent 展开
+（\href{https://dlmf.nist.gov/25.2.E4}{25.2.4}，$\gamma_0=\gamma$）。
+这些均不是 GRH。下文主特征只取模1；非本原化已由
+定理\ref{core:primitive-half}处理。
+
+\begin{lemma}[经典直线无零的独立推导]\label{core:line-one}
+任意 Dirichlet 特征在 $\Re s\ge1$ 无零点，
+主特征在 $s=1$ 的极点除外。
+\end{lemma}
+\begin{proof}
+实部大于1由绝对收敛 Euler 乘积。实点1的非主情形
+由上述 DLMF 25.15.9。设 $t\ne0$、$\sigma>1$。
+对 $\chi(p)\ne0$，令 $\varphi$ 为
+$\chi(p)^k p^{-ikt}$ 的辐角。
+因 $3+4\cos\varphi+\cos2\varphi=2(1+\cos\varphi)^2\ge0$，
+逐素数幂展开对数，得到
+\[
+ \zeta(\sigma)^3 |L(\sigma+it,\chi)|^4
+ |L(\sigma+2it,\chi^2)|\ge1.
+\]
+在 $\chi(p)=0$ 时仅余 $\zeta$ 的正项。
+若 $1+it$ 是 $m\ge1$ 阶零点，则中项为
+$O((\sigma-1)^{4m})$；末项在 $1+2it$ 全纯故有界，
+首项为 $O((\sigma-1)^{-3})$。
+乘积趋于0，与不等式矛盾。模1亦包含在此证明中。
+\end{proof}
+
+设 $\Lambda(n)$ 为 von Mangoldt 函数，
+$y\ge1$，记 $R_\chi(y)=\sum_{n\ge2}
+ \Lambda(n)\chi(n)(y/n-1)_+$。源 Gchi 的精确归一为
+\[
+ G_\chi(y)=
+ \begin{cases}
+ R_\chi(y)+y\, L'(1,\chi)/L(1,\chi),&\chi\ne1,\\
+ R_1(y)-y\log y+(1+\gamma)y,&N=1.
+ \end{cases}
+\]
+此处不对非本原主特征误用模1的公式。
+
+\begin{lemma}[Mellin 变换、增长与共轭]\label{core:mellin-complete}
+当 $\Re s>1$ 时，
+\begin{align}
+ \int_1^\infty G_\chi(y)y^{-s-1}\,dy
+ &=\frac{-L'(s,\chi)/L(s,\chi)+sL'(1,\chi)/L(1,\chi)}
+ {s(s-1)}\quad(\chi\ne1),\label{core:mellin-non}\\
+ \int_1^\infty G_1(y)y^{-s-1}\,dy
+ &=\frac{-\zeta'(s)/\zeta(s)-1/(s-1)-1+(1+\gamma)s}
+ {s(s-1)}.\label{core:mellin-one}
+\end{align}
+且每个固定字符有常数 $C_\chi$，
+使 $|G_\chi(y)|\le C_\chi y^2$；
+$G_{\bar\chi}(y)=\overline{G_\chi(y)}$。
+\end{lemma}
+\begin{proof}
+对 $n\ge2$，直接积分
+\[
+ \int_n^\infty (y/n-1)y^{-s-1}\,dy
+ =\frac{n^{-s}}{s-1}-\frac{n^{-s}}s
+ =\frac{n^{-s}}{s(s-1)}.
+\]
+记 $\sigma=\Re s>1$，则绝对值积分的总和至多
+$\sum_{n\ge2}(\log n)n^{-\sigma}/[\sigma(\sigma-1)]<\infty$。
+因此可用 Fubini 换序，无需假定 GRH 或条件收敛。
+Euler 乘积在右半平面的紧子集绝对一致收敛，
+其对数导数为 $-\sum_n\Lambda(n)\chi(n)n^{-s}$；
+此处右半平面指 $\Re s>1$。
+另有 $\int_1^\infty y^{-s}\,dy=1/(s-1)$，
+微分（由紧子集上的可积支配）给
+$\int_1^\infty y^{-s}\log y\,dy=1/(s-1)^2$。
+代入即得两式。
+由于 $|\chi(n)|\le1$、$\Lambda(n)\le n$，
+每个非零项模不超过 $y$，项数至多 $y$，
+故 $|R_\chi(y)|\le y^2$。
+用 $\log y\le y$，可取
+$C_\chi=1+|L'(1,\chi)/L(1,\chi)|$（非主），
+$C_1=2+|1+\gamma|$。
+各函数在紧 $y$ 区间为有限个连续项之和，故可测。
+在 $\Re s>1$ 由级数逐项共轭得到
+$L(s,\bar\chi)=\overline{L(\bar s,\chi)}$，
+解析延拓保持该式；在1处对非主特征求导，
+得到所需常数的共轭关系。
+\end{proof}
+
+\begin{theorem}[正权字符族的极点数据]\label{core:pole-data}
+固定有限族 $\chi_i$（非主或模1）及严格正实权 $a_i$，
+令 $g(u)=\sum_i a_i\Re G_{\chi_i}(e^u)$，$u\ge0$。
+存在亚纯函数 $\Phi$ 于 $\Re s>0$，使在 $\Re s>2$
+有 $\Phi(s)=\int_0^\infty g(u)e^{-su}\,du$。
+其极点恰为族中字符及共轭字符在该半平面的零点；
+所有极点为单极点，实极点留数为正。
+并且 $|g(u)|\le(\sum_i a_i C_{\chi_i})e^{2u}$。
+\end{theorem}
+\begin{proof}
+置 $f_\chi=L(s,\chi)$（非主）或
+$f_1(s)=(s-1)\zeta(s)$，以 $f_1(1)=1$ 延拓。
+Laurent 展开给 $f_1'(1)=\gamma$；故 $f_\chi$ 全纯、
+$f_\chi(1)\ne0$。令 $k_\chi=0$（非主）、$1$（模1），
+定义
+\[
+ P_\chi(s)=-\frac{f_\chi'(s)/f_\chi(s)
+    -s f_\chi'(1)/f_\chi(1)+k_\chi(1-s)}{s(s-1)} .
+\]
+在1的邻域分子全纯且在1为0，故可除以 $s-1$
+后全纯延拓。模1时
+$f_1'/f_1=\zeta'/\zeta+1/(s-1)$，
+恰恢复式\eqref{core:mellin-one}；
+非主恢复式\eqref{core:mellin-non}。
+若 $\rho\ne0,1$ 为 $f_\chi$ 的 $m$ 阶零点，
+写 $f_\chi(s)=(s-\rho)^m h(s)$，$h(\rho)\ne0$，
+则 $f_\chi'/f_\chi=m/(s-\rho)+h'/h$。
+用解析因子 $-1/[s(s-1)]$ 的 Taylor 展开，
+得 $P_\chi$ 的留数 $-m/[\rho(\rho-1)]$，
+剩余项全纯；非零点处自然全纯。
+令 $\Phi=\sum_i(a_i/2)(P_{\chi_i}+P_{\bar\chi_i})$。
+由引理\ref{core:mellin-complete}及 $y=e^u$ 的换元，
+积分恒等式与增长界成立。各零点集局部离散，
+因有限族而其并仍局部离散；共同零点留数
+\[
+ c_\rho=-\frac{\sum_i(a_i/2)(m_{i,\rho}+m_{\bar i,\rho})}
+                 {\rho(\rho-1)}
+\]
+绝不抵消：分子严格正，分母非零。
+由引理\ref{core:line-one}，实极点在 $(0,1)$，故留数正。
+这里的常数只依赖固定族，与后选窗口位置无关。
+\end{proof}
+
+\begin{theorem}[完整单侧窗口判据]\label{core:landau-window}
+设实可测 $g$ 满足 $|g(u)|\le C_0e^{2u}$（$u\ge0$），
+其 Laplace 变换在 $\Re s>0$ 有亚纯延拓，
+极点均为单极点且实极点留数为正。固定 $0<\theta<1$、
+$\delta>0$。若对每个 $\eta>0$ 与 $U_0$，
+存在 $U\ge U_0$ 及 $[U,(1+\delta)U]$ 上非负可测 $R\ge g$，
+满足 $\int_U^{(1+\delta)U} R(u)e^{-\theta u}du\le e^{\eta U}$，
+则 $\Phi$ 在 $\Re s>\theta$ 无极点。
+\end{theorem}
+\begin{proof}
+先给统一系数上界。令 $b=1+\delta/2$，
+取充分大的实数 $\sigma>2$，置
+$E=\sigma-\theta$、$\lambda=\sigma-2$、
+$k=\lfloor EbU\rfloor$。可取 $U$ 足够大使 $k\ge U$。
+记 $A_k(z)=(-1)^k\Phi^{(k)}(z)/k!$。
+由指数支配逐次求导，在 $\Re z=\sigma$，
+$A_k(z)=\int_0^\infty g(u)u^ke^{-zu}/k!\,du$。
+对所有实 $\gamma'$，由 $|g|+g=2g^+$，
+\[
+ |A_k(\sigma+i\gamma')|+\Re A_k(\sigma)
+ \le 2\int_0^\infty g^+(u)u^ke^{-\sigma u}/k!\,du .
+\]
+窗口内用 $(Eu)^k/k!\le e^{Eu}$，所得至多
+$2E^{-k}e^{\eta U}$。窗口外至多
+$2C_0\lambda^{-k-1}\Pr(X\notin[U,(1+\delta)U])$，
+其中 $X$ 的密度为 $\lambda^{k+1}u^ke^{-\lambda u}/k!$。
+其均值为 $(k+1)/\lambda$。窗口端点与均值之比，
+先令 $U\to\infty$ 再令 $\sigma\to\infty$，
+趋于 $1/b$ 与 $(1+\delta)/b$。可预先固定
+$1/b<r_-<1<r_+<(1+\delta)/b$，
+再选足够大的 $\sigma$、$U$ 使两比值分别
+不超过 $r_-$、不小于 $r_+$。
+Gamma 积分给 $\mathbb E e^{v\lambda X}=(1-v)^{-k-1}$（$v<1$）。
+Markov 不等式取 $v=1-1/r$（下尾用负 $v$），
+给相应尾概率不超过
+$\exp[-(k+1)(r-1-\log r)]$。
+置 $h=\min_{r=r_-,r_+}(r-1-\log r)>0$。
+预先进一步选 $\sigma$ 使 $\log(E/\lambda)<h/2$。
+于是窗口外贡献至多 $4C_0\lambda^{-1}E^{-k}e^{-hk/2}$。
+合并，存在固定 $C_*$，对任意 $\eta>0$ 及任意大 $U_0$，
+可选 $U\ge U_0,k\ge U$，同时对全部 $\gamma'$ 有
+\begin{equation}\label{core:landau-upper}
+ |A_k(\sigma+i\gamma')|+\Re A_k(\sigma)
+ \le C_*e^{\eta U}E^{-k}.
+\end{equation}
+$\sigma,C_*$ 均在选择 $\eta,U$ 前固定。
+
+反设存在极点 $\rho_0$ 满足 $\Re\rho_0>\theta$。
+所有极点实部至多2，因为 Laplace 变换在
+$\Re s>2$ 全纯。闭盘 $\overline B(\sigma,E)$
+是半平面内紧集，故只含有限极点。
+若无极点令 $D=E$；否则令 $D$ 为到最近极点的距离。
+于是 $0<D\le E$，$B(\sigma,D)$ 无极点。
+若有极点 $\rho_1$ 满足 $\sigma-\Re\rho_1<D$，
+取中心 $z=\sigma+i\Im\rho_1$ 后稍作纵向扰动，
+仍有 $|z-\rho_1|<D$。
+为确保最近极点唯一，取包含扰动后所有半径 $D$
+圆盘的稍大紧圆盘（其半径仍小于 $\sigma$）。
+它仅含有限极点；不同极点到 $\sigma+i\gamma'$ 等距，
+若虚部不同则最多禁止一个 $\gamma'$；
+若虚部相同，实部均小于 $\sigma$，不可能等距。
+避开有限禁值，即可取唯一最近极点 $\rho$，
+其距离 $d<D$，再取 $d<e<D$，小于第二近距离。
+由去除主部后的 Cauchy 估计及实中心的无极点圆盘，
+有固定 $M$ 满足
+\[
+ |A_k(z)|+\Re A_k(\sigma)\ge |c_\rho|d^{-k-1}-Me^{-k}.
+\]
+这里 $e$ 表示圆盘半径，而非自然对数底数。
+
+若不存在上述 $\rho_1$，则由 $\rho_0$ 知 $D<E$，
+且 $D$ 由某最近极点达到。所有极点的水平距离
+至少 $D$，故最近极点必为唯一实点 $\beta=\sigma-D$。
+令 $d=D$，取 $d<e<E$ 且小于第二近距离。
+实留数 $c_\beta>0$，同一 Cauchy 估计给
+$\Re A_k(\sigma)\ge c_\beta d^{-k-1}-Me^{-k}$。
+所以两情形都由式\eqref{core:landau-upper}得到
+$c\,d^{-k}\le Me^{-k}+C_*e^{\eta U}E^{-k}$，
+其中 $c>0,0<d<e\le E$ 均在 $\eta,U$ 前固定。
+取 $\eta=\tfrac12\log(e/d)>0$，乘 $d^k$、
+用 $k\ge U$，右边至多
+$(|M|+C_*)\exp[-U\log(e/d)/2]\to0$，矛盾。
+\end{proof}
+
+\begin{theorem}[FormB 的传统数学实现]\label{core:formb-closed}
+对定理\ref{core:pole-data}的固定族，设 $\ell>1$，
+任意大下界之后存在完整 $[Y,Y^\ell]$ 上的
+$\sum_i a_i\Re G_{\chi_i}(y)\le C y^\theta$，
+$0<\theta<1$，且 $C$ 在选择 $Y$ 前固定。
+则族中每个字符在 $\Re s>\theta$ 无零点（极点除外）。
+\end{theorem}
+\begin{proof}
+令 $U=\log Y$，$\delta=\ell-1$，
+取 $R(u)=|C|e^{\theta u}$。
+其加权积分为 $|C|\delta U$，对任意 $\eta>0$，
+充分大 $U$ 时不超过 $e^{\eta U}$。
+于是应用定理\ref{core:landau-window}与
+定理\ref{core:pole-data}即得结论。
+结合第\ref{core:window}节固定指数的选择，
+已无需将 FormB 或 PoleData 当作额外数学假设。
+实际 Level 的正权定义与 Gm 识别仍须遵守源接口；
+实际算术全窗口估计及族供给仍待证明。
+\end{proof}
+
+\paragraph{源码对应与边界。}
+固定源提交为 \texttt{7cbf7a0}；目录为
+\texttt{DedekindLFunctions/LandauTheorems}。
+引理\ref{core:line-one}对应
+\texttt{CharFamilyLFunctionNeZeroOfOneLeRe} 的经典输入；
+引理\ref{core:mellin-complete}对应 \texttt{MellinRamp}、
+\texttt{mellinGchiOfNeOne}、\texttt{mellinGchiModOne}、
+\texttt{GchiGrowth}、\texttt{GchiConj}；
+定理\ref{core:pole-data}对应 \texttt{poleData}；
+定理\ref{core:landau-window}对应 \texttt{landau\_window}，
+此处采用等价 Gamma 概率尾证明而非逐行照译源常数；
+定理\ref{core:formb-closed}对应 \texttt{lemmaL}、
+\texttt{ZeroFreeOfRpowWindow}。完整 proof term 传递依赖、
+历史附卷及算术几何主链未由本节闭合。
