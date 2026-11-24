@@ -439,3 +439,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 - 120：ClassAdmissible/ClassSplit 同余、有限域根 0,1、GFiniteSplit 精确恒等式；BoxCountHyp、BoxTailHyp、TwPrimitive 和全六扭转筛选尚待推进。
 
 主入口第19—120章，共102章；前18章未合订。PNT 链的接口装配不等于逐个叶引理重新认证；本批 Jacobi 推导明确以 PNTAPRelW 为前提，未声称原 Lean 下游实现逐行重放。原 PDF 未重新读取，未完成独立 Lean kernel replay，未确认 XeLaTeX 成功。详见 [LEAN-SOURCE-AUDIT-14.md](LEAN-SOURCE-AUDIT-14.md)。
+
+## 第三十三批（2026-11-24）：第121—126章
+
+基线 7cf4ab1b1cf3ffd5242b4097781071328c988ca8。新增六章：121 变导子统一 Möbius 检测与共同倍模数 Gram，给 BoxCountHyp；122 固定零盒一次对数模长及短平均 Perron 核；123 矩形截尾吸收至 |x tailL|≤x^ε 与一点对数导数；124 CRT 最小导子、TwEval/TwPrimitive；125 同一对辅助素数、六条 GoodFor 与三条 G/导数（固定高度）；126 ThinIntegral、NoExcOfBox 及巨大高度 Abel 尾积分。主入口第19—126章，共108章，前18章未合订。第125章仍依赖第119章 PNTAPRelW 前件；不将固定高度结论升级为连续窗口。IntervalHyp/UptoHyp、GL3、Theta 与上同调仍须重构。未重读原PDF，未运行独立 Lean kernel replay 或确认 XeLaTeX 编译。见 LEAN-SOURCE-AUDIT-15.md。

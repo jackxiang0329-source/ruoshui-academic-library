@@ -1,0 +1,5 @@
+# 第三十三批固定源码审计
+
+基线 7cf4ab1b1cf3ffd5242b4097781071328c988ca8；固定 Lean 提交 40e56bab026552e089d7afcfeff08d2defb9c005。
+
+直接回读 src/Formalism/GL3MeanSquares/SecondEstimateOfIntervalHypothesis.lean（blob bdea967f4db26bfc2b040f01beeebbed0ff8909c）和 PrimePairOfBoxAndWeakMeanSquareHypotheses.lean（blob b0451bce8d37b2f54da4e319f0071b16ae47dd1c）。核对 BoxCountHyp、BoxTailHyp、GoodFor、ZeroFreeBox、TwEval、TwPrimitive、ClassAdmissible、ClassSplit、MeanSquareHypW、ExistsSplitGoodPrimePair、ExpSplit、SmoothingSizeBounds、ThinIntegral、CharacterSmoothingEstimate、NoExcOfBox 类型。按 BoxCountHyp.lean、BoxTailHyp.lean、TwPrimitive.lean 名称尝试定位实现返回404，不能据此推定源证明缺失；本批仅作真实类型对照下独立数学替代。第121章复用第99、101章数学引理，工作模数为共同倍模数≤Q²，不能误用固定模数密度。第122—123章固定间隙 ε/1600；第124章最小导子识别。第125章严格六条 GoodFor、三条 G 和导数，不升级为连续高度。第126章保留 PNTAPRelW 前件和额外模数门槛。原PDF未重读，未作逐tactic语义认证、kernel replay或PDF编译。
