@@ -881,3 +881,29 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：对权j≥1的双差分用二阶导数恢复尾项 O(|cz+d|^(−j−2))，不直接消去未经正则化的二维和；两种方向和周期的差分交换，先插入后消除且均在ℓ1中。权1从对称部分分式与Liouville独立证明cot公式，零均值消去常数项，其他权逐项求导；对称行与正则化行的边缘误差O(R^(−j))。正负行配对给K_m=2(−2πi/m)^j/(j−1)!，零行定常数。有限逆Fourier及 Γ0 行向量权重变换证明源MF，不外推到未核验的其他尖点条件。CRT混合权重φ2(t)=ν(−ct)φ(at)，非零比例C0；W=γdiag(N,1)，方向(Nlc,Nd)长度l消去与(0,1)长度Nl消去等价；源slz因子N^(j−1)，精确比例C0/N。奇偶性不匹配时两MF为零，任意非零比例成立。仍待核验实际Petersson本征泛函、Hecke交织、Sturm截断、异字符零延拓、MeasMu及Euler系统上游。未完成Lean重放、全局公理审计、独立专家复核。
 
 局部XeLaTeX/latexmk实际退出0，3页，内部引用解析。初次超宽行已修正，最终日志无Overfull、Missing character、undefined或multiply defined。第一页渲染检查；字体均嵌入，CJK PostScript仍为JP，部分数学符号字体无Unicode映射。PDF SHA256 56cfc75ab788be095c3afbbc87619f573f36e379e33724e66acae1caab68d0c3，日志 SHA256 88cd0a0dad16ec9e42433c911a0c96538a01c3800fb28af6fcec4ab90b260c0e。仅新增片段回归，非整章、全书或Lean编译。GRH整体仍未独立验证。
+
+
+## 统一合稿阶段21（v0.136）：Hecke 交织、共同截断与异字符零延拓
+
+基线 83763021dc00d2171d7527d5760b7d59b91fa9e2。第542章新增一节两个命题及本征泛函末端拼合；541—548章合并文件 blob 2bab03f19198bf3fde03a679a8a27b4f0c97eda4，新增片段 blob c41f2a299074855f2eddffc18ec5b6d5e0308600 与本地编译源码一致。不增章、不增文件。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| AtkinLehnerIntertwinesHeckeOperators.lean | 5a29dd3d425dcb09df7943e3714bd7bbbc1b719b | prop:hecke-al-542，共轭、陪集、字符因子 |
+| AtkinLehnerSlashIsModularFormCoeffSeq.lean | e5181c8eb6adc918821489ff1d7938938e88812e | 逆字符 MF 及系数增长 |
+| ModularFormGammaOneOfCoeffSeq.lean | 9f8375adb1ea84b419f1801a5a452158f3279de9 | 源 MF 的各尖点全纯性 |
+| FormsOfCharactersIndependent.lean | 7ae9f606631f2a5137bdc9ca5a52f1b7bd6ed892 | 单位群 CRT 与字符正交 |
+| ExistsSturmBoundIsModularFormCoeffSeq.lean | 9aba70d3aed9f70d489f0e2b64ee6b66ee7c0c41 | 共同截断的一级 norm 归约 |
+| SturmSumOverCharactersEqZero.lean | c1de0a64acae56fded407f35312bc56041487123 | lem:hecke-trunc-542，总空间截断 |
+| LinearFunctionalEqCoeffLinearCombinationFinite.lean | 7fff319731699f3b2de56d84bbb0c39d17cf3f25 | 有限坐标线性泛函表示 |
+| LamExtendByZero.lean | 7a34759c42481cfac630e3c5807a3b3b4db2c772 | 异字符零延拓 |
+| EigenfunctionalAllCharactersOfAtkinLehner.lean | 431830d3dc02c247fdbcc28a947ad6cbb294e7d9 | eigAll 的本征值运输 |
+| ExistsHeckeEigenfunctionalOfDepletedEigenform.lean | 2789f840409e00404f43f0eb70020733cfa7c10a | 初始泛函 P1−βl^(-k)P0 的代数拼合 |
+| ExistsHeckeEigenfunctionalDepletedEisensteinNeZe.lean | f7342745bc233f2c625dc2db3a214e578d780f45 | 非零泛函的下游真实调用 |
+| HalfPeterssonIntegralHeckeUAdjointStatement.lean | 419d232d1d2ec7721615c6822b048bb8c8b5e1de | 待重构的 U 伴随 |
+| HalfPeterssonIntegralHeckeTAdjointStatement.lean | 998385b7c5cb662205dbf348ce5276df614eea5e | 待重构的 T 伴随 |
+| SumSlashHeckeRepLowerHeckeVEigenformStatement.lean | e58dfc340b1fd7b4ce4a1496740e25b53e295435 | 待重构的低层迹和 |
+
+数学贡献：W^{-1}MW 在 L=Nl 整除左下元的整数矩阵半群上保持整性和行列式，左上元模 N 交换、模 l 不变；由 W²/N∈Γ0(L) 得逆共轭同样保持。以 gcd、Bézout 行变换证明 T/U 的左陪集代表分类，单位根正交恢复系数算子，字符权重与 slash 归一化给交织因子 χ(p)。利用高度多项式界、周期及 Laurent 系数估计证明 slash 的 MF 资格及原 MF 各尖点全纯性。字符正交给直和，共同截断 B=floor(k[SL2(Z):Γ1(L)]/12)+1 由有限陪集 norm 和源经典一级 Sturm 界得到（一级界作为明确输入）；总空间线性泛函通过有限坐标单射延拓，非各字符单独截断拼接。新泛函 T_q、U_l 本征值 g(q)、χ(l)α。初始 P0 U=l^kP1、P1 U=(α+β)P1−χ^{-1}(l)l^{-1}P0 仍以真实伴随及低层迹和为前件，代数拼合 λU=αλ 完成。下一轮核验 Wt 存在、Petersson T/U 伴随、低层迹和，之后进入 MeasMu。未进行 Lean 内核重放及全局公理、循环审计。
+
+局部 XeLaTeX/latexmk 退出0，2页；未见 Overfull、Missing character、undefined、multiply defined。第一页已渲染目视检查。PDF SHA256 c60322739f206f0143201417180fe15ee4639a0d202223ef42ffa4081f2b720f；日志 SHA256 3924789b7ee2ee4c847a1ba366e43466fa65156cc5f9e7573f4d68baf35cc99b。仅新增片段编译，不是整章、全书或 Lean 验证。GRH 整体尚未独立验证。
