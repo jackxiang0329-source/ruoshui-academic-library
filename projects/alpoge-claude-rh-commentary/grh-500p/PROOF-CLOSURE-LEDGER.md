@@ -146,3 +146,37 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 下一步优先实际 level_gm_le_on_family_scales 的算术误差与全窗口供给、J2 的 definite-side 构造和 WuDecayOfGap，避免重复已闭合解析判据。
 
 修订后主入口增加中文摘要，closure-joins 同步已完成判据。最终三文件回读静态检查：23 个标签、26 处引用、重复 0、缺失引用 0、缺失引文 0；两个 input 均存在。run 45349301049 两个作业（main 与 closure-main）均 failure 且 steps=[]，无编译日志，不能归因于 TeX 错误。主稿及附卷的实际编译仍待验收。
+
+
+## 闭合阶段04（v0.111）：算术窗口的有限群及尺寸误差
+
+基线 c2f0cd76f498fe6c084ed9509a175e2e330dcd19。新增 closure-arithmetic.tex，纳入中文主稿，不新增历史编号章。独立完成陪集份额的有限群证明、对偶计数和 SizeWindows 数值证明；条件式完成字符搬移、正权识别、补集求和、最后指数吸收及同一宿主阈值。所有条件均保留，未证明实际宿主或算术间隙存在。
+
+| 节点 | 本轮实际证明 | 仍待独立核验 |
+|---|---|---|
+| A-card/share | 商群对偶大小 4o；份额误差 oΔ|T| | 真实 Shares 供给 |
+| A-read | 保留集双射、正权识别、补集的 4o 项上界 | Artin 本原读取、HostAx、EAtH.bdG |
+| A-size | 四项系数 2,2,4,2；10→22→26；21/8+3/8=3 | SizeData₂、RestSize 的真实供给 |
+| A-move | 按平凡、保留、补集三类控制，统一 A1；保留 DerivInt 前件 | derivative_integral_all、ch_balance |
+| A-absorb | eD+eL+6 到 +7，阈值 (1+4o)^(1/ε) | ch_top、CharacterBalanceMoves.core |
+| A-window | 同一 F、同一 i0、同一 TT、最大阈值 | ChainTied、EFamC、TopG、HostExW |
+
+固定源 7cbf7a0；P=src/Development/AutomorphicArithmetic/PrimitiveCosets；D=src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems；S=src/Formalism/SizeWindowBrackets。
+| 路径 | Blob SHA |
+|---|---|
+| P/LevelGmLeOnFamilyScales.lean | de994949e6fd2d7238cfcb1c19d361ccdfe904fc |
+| P/WindowInequalityOfArtinInputs.lean | c349e34925ac26b8bc76bd36e9b91562f86d6b8d |
+| P/CoreGm.lean | 3ba7a590e84c5993882ea6c5dcf9fdbed5f07d4d |
+| P/CoreAtH.lean | 0ba3621036f19146e7e67fa9c0e8a1c38661a097 |
+| P/CardPsiA.lean | 4fe4ded735dd1ba55db3a01fc181ad794a2c4a0a |
+| P/TopsSum.lean | da934dfb2e0eabfccea5df2c4177fcf0c01c3f43 |
+| P/PrimRead.lean | 3960cf3e7d166f6664405a0d5fcb995924621ffb |
+| P/GmAEq.lean | 2f1a763f43d65eea1f6e61018c8b70c02d2dfa03 |
+| P/SigALe.lean | e9c80e2017ec149ac559bc20c184b9264b9ec0c2 |
+| P/charsA.lean | 7d6a3faa3f6dcc1923a65473d848d8da0601e7a2 |
+| D/ChCore.lean | 878f5077bc382426c7da988e5a375b85deeaa7de |
+| D/ChTop.lean | ce06a34a9e0b1b332e10d3b7efb04a06e9ab77f5 |
+| S/GrowthBoundGivesRiemannHypothesis.lean | a3ece4b4aea97a95ba2977fa9e8d437e72677774 |
+| S/ChainSlopeWindows/LipschitzWeightAndMinimum.lean | 4012be2d32b5475bb420d1cd8da4aa1ebb4c6e6b |
+
+实际依赖：ch_top → each_unit_bound_statement、errX5at_le、BNBoundsU；ch_core → derivative_integral_all、one_char、CharacterBalanceMoves.core、size_windows_split、proposition_size_bound。后两条主链仍有必要输入未闭合。本轮所有新增数学证明均不调用 H，但不据此宣称全图无循环。尤其 bdG 只作用于宿主补集，必须独立追溯；禁止用目标 GRH 供给。未运行 Lean 内核重放；没有独立专家复核；没有宣称学术创新或无条件 GRH。实际编译需另据日志核验。
