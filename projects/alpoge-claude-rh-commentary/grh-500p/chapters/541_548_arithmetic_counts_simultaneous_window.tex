@@ -1366,6 +1366,203 @@ Kummer 表示及原始字符的 Hodge--Tate 比较，未由上述分布论证证
 故本节不证明其整性、范数相容性、局部特化或 Kato 双支 Selmer 消失，
 也不将 \texttt{Pin7} 的条件式填充称为全局非消失或 GRH 闭合。
 
+
+\section{Euler 系统的 Shapiro 特化、统一清分母及平滑}
+固定奇素数 $l$，$q=|l|_l=l^{-1}$。以下在固定有限扩张
+$F/\mathbb Q_l$ 的整数环 $O$ 中运算；源 \texttt{Coef.O}
+是有限 $\mathbb Z_l$ 代数且为离散赋值环，其分式域有限，
+故可使用完备性和紧性。记 $G$ 为绝对 Galois 群，$D,I$ 为指定分解群、惯性群，
+$U_r=(\mathbb Z/l^r\mathbb Z)^\times$，
+$\pi_r:U_{r+1}\to U_r$ 为降模，$c_r(s)$ 为圆分字符的模 $l^r$ 值。
+用 $\|\cdot\|$ 表示向量或矩阵各坐标 $l$ 进范数的最大值。
+源 \texttt{ShCocOn} 中实际向量余循环为
+\[
+ Y_r(st,x)=Y_r(s,x)+\rho(s)Y_r(t,xc_r(s)^{-1}).
+\]
+特别注意移位是逆元；源 \texttt{push} 为纤维求和而非平均。
+
+\begin{proposition}\label{prop:es-spec-542}
+设 $\rho,W:G\to\mathrm{GL}_2(F)$ 为连续表示，矩阵元整，
+$W(s)=\theta(s)\rho(s)$，其中 $\theta$ 为字符。
+设上述 $Y_r$ 坐标整且逐层连续，并满足
+\[
+ Y_r(s,x)=\sum_{\pi_r(x')=x}Y_{r+1}(s,x').
+\]
+设整权重 $\eta_r:U_r\to O$ 满足
+\begin{align*}
+ |\eta_{r+1}(x')-\eta_r(\pi_r x')|_l&\le q^r,\\
+ |\eta_r(xc_r(s))-\theta(s)\eta_r(x)|_l&\le q^r.
+\end{align*}
+则 $A_r(s)=\sum_{x\in U_r}\eta_r(x)Y_r(s,x)$ 一致收敛于
+唯一连续整值 $W$-余循环 $y$，且
+$\|y(s)-A_r(s)\|\le q^r$ 对所有 $r,s$ 成立。
+若在 $D$ 上 $\rho(s)_{10}=0,\ \rho(s)_{11}=\nu(s)$，
+则 $Z_r(s,x)=Y_r(s,x)_1$ 满足源 \texttt{IwSys2}。
+\end{proposition}
+\begin{proof}
+将 $A_r$ 按 $\pi_r$ 纤维展开，
+\[
+ A_{r+1}-A_r=\sum_{x'\in U_{r+1}}
+ (\eta_{r+1}(x')-\eta_r(\pi_r x'))Y_{r+1}(s,x').
+\]
+每项范数至多 $q^r$，故相邻差以及任意较高层与第 $r$ 层的差
+均不超过 $q^r$。在固定完备环 $O^2$ 取极限，闭球给精度，
+界与 $s$ 无关故一致极限连续。
+将余循环中的 $x$ 换为 $xc_r(s)$，得到
+\[
+ A_r(st)-A_r(s)-W(s)A_r(t)
+ =\rho(s)\sum_x
+ (\eta_r(xc_r(s))-\theta(s)\eta_r(x))Y_r(t,x).
+\]
+整矩阵的最大范数不超过1，右端至多 $q^r$，
+故取极限为零。唯一性由 $q^r\to0$ 得到。
+在 $D$ 上矩阵乘法的 $(1,1)$ 项因 $(1,0)$ 项为零，
+给 $\nu(st)=\nu(s)\nu(t)$；取余循环的第1坐标即为
+\texttt{Layer2}，取降层等式同一坐标恢复 \texttt{IwSys2}。
+这里 $\nu$ 只需在 $D$ 上乘法性，不擅自要求其在 $G$ 上为字符。
+\end{proof}
+实际 $\eta_r(x)=x_{\rm rep}^{-e}\chi_r(x)$，$e\ge1$；
+当 $r\ge1$ 时代表元是 $l$ 进单位，若 $x'\equiv x\bmod l^r$，
+则 $|x'^{-e}-x^{-e}|_l\le q^r$，
+由幂差分解及两个单位分母得到。
+若 $\chi_r(x)=\psi(x\bmod l)$、$\psi$ 为字符，则
+$\chi$ 在正层严格相容。若 $C(s)$ 为 $l$ 进圆分字符，
+$\theta(s)=C(s)^{-e}\psi(C(s)\bmod l)$，同一幂差给第二条权重估计。
+零层 $U_0$ 的唯一代表为0，不能称其为 $l$ 进单位；
+源采用全定义逆元 $0^{-1}=0$，故 $e\ge1$ 时 $\eta_0=0$，
+与第1层的差至多 $1=q^0$，零层扭曲等式亦成立。
+实际 \texttt{top} 内还调用 \texttt{twist\_clauses}，
+通过 $\psi$ 在0处更新为0而保持 $\eta$；
+不把这里的字符模型替代其未重证的全部假设。
+
+\begin{proposition}\label{prop:es-tame-limit-542}
+保留前命题的权重、矩阵及整性条件。
+设 $J$ 为固定有限交换群，$\tau:G\to J$ 为同态，
+$Y^w_r(s,a,x)$ 满足带移位 $(a\tau(s),xc_r(s)^{-1})$ 的余循环，
+只在 $x$ 变量降层相容。
+设 $P\in O$、$b_r\in O^2$，且
+\[
+ \left\|\sum_{a\in J}A^w_r(s,a)-P A_r(s)
+ -(W(s)-1)b_r\right\|\le q^r,
+ \quad A^w_r(s,a)=\sum_x\eta_r(x)Y^w_r(s,a,x).
+\]
+则存在连续整值 $Y^w(s,a)$ 与一个固定 $b\in O^2$，
+满足
+\begin{align*}
+ Y^w(st,a)&=Y^w(s,a)+W(s)Y^w(t,a\tau(s)),\\
+ \sum_{a\in J}Y^w(s,a)&=P y(s)+(W(s)-1)b.
+\end{align*}
+\end{proposition}
+\begin{proof}
+固定 $a$ 后的纤维重排同命题 \ref{prop:es-spec-542}，
+得到 $\|Y^w(s,a)-A^w_r(s,a)\|\le q^r$，一致连续；
+移位 $a\tau(s)$ 保留在余循环中，近似余循环的误差同样至多 $q^r$。
+由于 $P$ 整，代入极限 $y$ 仍保持 $q^r$ 精度。
+$O^2$ 紧，故可选择一个趋于无穷的下标子列 $r_j$，
+使 $b_{r_j}\to b\in O^2$；子列仅取决于 $b_r$ 而不依赖 $s$。
+对任意 $s$ 沿这一子列取极限，有限 $J$ 求和及矩阵乘法连续，
+得到所需等式。无需也不能断言 $b_r$ 本身为 Cauchy 列。
+\end{proof}
+源 \texttt{TameLim.core} 取 $J$ 为固定的模 $l^n$ 加法群（乘法记号）。
+上式恢复其极限代数关系，不供给 $P$ 与 Frobenius 行列式的同余，
+也不供给几何 $Y^w_r$ 或其初始投影关系。
+
+\begin{proposition}\label{prop:es-denom-542}
+设 $W:I\to\mathrm{GL}_2(O)$。存在整数 $m_I\ge0$，
+仅依赖 $W,I,O$，使任意 $v\in K^2$（$K=\overline{\mathbb Q}_l$）
+若 $(W(s)-1)v\in O^2$ 对全部 $s\in I$ 成立，
+则存在 $t\in O^2$ 满足
+\[
+ (W(s)-1)t=l^{m_I}(W(s)-1)v,\qquad s\in I.
+\]
+\end{proposition}
+\begin{proof}
+考察所有 $W(s)-1$ 的行向量在 $F^2$ 中的线性张成。
+秩为0时取 $t=0,m_I=0$。
+秩为2时预先选择两行组成 $B\in M_2(O)$，$\Delta=\det B\ne0$。
+取 $m_I$ 使 $u=l^{m_I}/\Delta\in O$（离散赋值），
+则 $l^{m_I}v=u\,\operatorname{adj}(B)Bv\in O^2$，
+因为 $Bv\in O^2$。取此向量作 $t$。
+秩为1时选非零行 $b$ 及坐标 $j$ 使 $b_j\ne0$；
+取 $u=l^{m_I}/b_j\in O$，$t=u(bv)e_j$。
+于是 $bt=l^{m_I}bv$，所有其他行是 $b$ 的 $F$ 倍数，
+故同一等式对所有行成立。所选指数与 $v$ 无关。
+\end{proof}
+这证明 \texttt{rat\_unram\_to\_int\_unram} 所需统一指数，
+而非对每个余循环分别选择清分母。
+若 $S$ 为固定有限坏素数集，则可取 $m=\max(\{0\}\cup\{m_{I_w}:w\in S\})$；
+原 $t_w$ 再乘 $l^{m-m_{I_w}}$ 即得统一整边界。
+在 $S$ 外若 $W|_{I_w}=1$ 且已知有理边界表示，
+则余循环在该惯性群恒零，整见证取0。
+这解释 \texttt{middle\_glue2} 的 \texttt{S.sup mq} 不依赖之后的
+辅助素数、指数或字符。仍需源有理非分歧定理及坏处有限性输入，
+不能仅凭矩阵清分母宣称得到 \texttt{Unr} 或 \texttt{Tame}。
+
+\begin{proposition}\label{prop:es-smooth-542}
+设 $Z$ 满足 \texttt{IwSys2}，$d$ 为与 $l$ 互素的正整数，
+$u_r=d\bmod l^r\in U_r$。令
+\[
+ Z^d_r(s,x)=Z_r(s,x)-dZ_r(s,xu_r).
+\]
+则 $Z^d$ 仍满足 \texttt{IwSys2}。
+若 $d\equiv1\bmod l$，$\chi_r(x)=\psi(x\bmod l)$，
+$|\psi|_l\le1$，且原有 \texttt{SpLink}$(Z,y)$，
+则 \texttt{SpLink}$(Z^d,(1-d^{e+1})y)$ 成立。
+\end{proposition}
+\begin{proof}
+整性由减法和乘整数保持；$U_r$ 交换性使移位和乘 $u_r$ 交换，
+故标量余循环保持。因 $\pi_r(u_{r+1})=u_r$，
+乘 $u_{r+1}$ 给从 $\pi_r^{-1}(x)$ 到 $\pi_r^{-1}(xu_r)$ 的双射，
+故降层相容。
+对 $r\ge1$、$x\in U_r$，设 $a=x_{\rm rep}$、
+$b=(xu_r)_{\rm rep}$，则 $b\equiv ad\bmod l^r$，
+$a,b,d$ 均为单位，且 $\psi(b)=\psi(a)$。
+由幂差得
+\[
+ |\eta_r(x)-d^e\eta_r(xu_r)|_l
+ =|\psi(a)(b^e-(ad)^e)/(a^eb^e)|_l\le q^r.
+\]
+以 $M_r(s)=\sum_x\eta_r(x)Z_r(s,x)$，
+有限换元得
+\[
+ \left|\sum_x\eta_r(x)Z^d_r(s,x)
+ -(1-d^{e+1})M_r(s)\right|_l\le q^r .
+\]
+因为 $|1-d^{e+1}|_l\le1$，对任意要求精度 $q^n$，
+取 $r\ge\max(r_0(n),n,1)$，即可将原 \texttt{SpLink} 的同余
+传给平滑后的见证。指数必须为 $e+1$ 而非 $e$ 或 $1-e$。
+\end{proof}
+更一般，若 $\psi$ 为单位群字符且不要求 $d\equiv1\bmod l$，
+同一计算给因子 $1-d^{e+1}\psi(d)^{-1}$；
+这不是源只假设 $|\psi|\le1$ 的 \texttt{SmSys} 声明。
+反例：取 $l=5,e=1,d=2$，$\psi$ 为模5二次字符，
+$\eta_r(1)=1,\eta_r(2)=-1/2$，则
+$\eta_r(1)-2\eta_r(2)=2$ 的范数为1，
+不能在任意高层声称误差至多 $5^{-r}$。
+因此不可以删除源的 $d\equiv1\bmod l$ 而保持原结论。
+
+\paragraph{实际上游与统一连续性。}
+\texttt{AdmissibleWeightedDataMonoCoef.top} 先用非零权重 $cw(x_0)$
+取得所有模 $N$ 指标的 admissible 数据，取有限最大指数 $C$ 后
+逐项选 $Y_x$，再作 $\sum_x cw(x)Y_x$。
+有限线性组合保持整性、连续性、余循环和纤维求和，
+指数统一依赖于 \texttt{ml} 的可提高指数前提，而不是任意放大见证。
+对固定 $r,n$，每个 $Y_r(\cdot,x)_1$ 在紧 profinite 群 $G$ 连续，
+故函数 $(s,h)\mapsto Y_r(sh,x)_1-Y_r(s,x)_1$ 在 $G\times G$ 连续，
+且在 $G\times\{1\}$ 恒零。有限子覆盖给一个单位元邻域，
+使全部 $s$ 及有限个 $x$ 上差范数小于 $q^n$。
+Krull 拓扑的基本邻域为有限代数扩张的固定群；
+选该扩张的有限 $\mathbb Q$ 基 $E_0$，固定 $E_0$ 即固定扩张。
+这恢复实际 \texttt{exists\_finset\_unif} 的统一量词。
+随后 \texttt{top} 调用 \texttt{kato\_tame\_relation\_projected}、
+\texttt{middle\_glue2}，以 $l^k$ 提高原始几何表示指数，
+再用独立的 $l^m$ 清分母；两指数不能合并为同一个未经证明的常数。
+上述四命题恢复给定有限层几何类后的特化、局部普通商、
+有理至整边界及平滑机制。仍待重构 \texttt{ml}、
+\texttt{IsZWc} 的真实几何构造、\texttt{twist\_clauses}、
+Frobenius 投影范数关系、有理非分歧和 Hodge--Tate 比较。
+未将条件式 Euler 系统组装冒充 Kato 消失或 GRH 证明。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。
