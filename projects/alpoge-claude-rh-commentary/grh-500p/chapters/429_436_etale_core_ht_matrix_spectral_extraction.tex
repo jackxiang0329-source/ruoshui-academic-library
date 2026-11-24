@@ -1,0 +1,223 @@
+% Batch 73: etale core, HT comparison matrices, and spectral extraction.
+\chapter{Kunneth--Lefschetz Core 的真实依赖}
+\label{ch:et-core-429}
+固定 KunnethLefschetz/CoreHolds.lean 与 EtSideGood.lean。
+Core 仅有 c2、c3、c4、c5、d1 五个字段。
+真实 core\_holds 分别传入 etC\_c2、ind-etale base change、
+homotopy invariance、严格 Henselian Laurent polynomial 上同调消失及
+projective bundle formula。
+但 Core.upTo 另外直接调用 A1--A5、A7--A11、B1--B5、B7、C1 等结论；
+不能把五个字段当作全部传递依赖。
+Core.d2 还用 Chern 类自然性、Whitney 公式、Newton 公式；
+d3 用交数基变换及 d2；e3 使用 c3、c4；
+e4 用 d2、d3、affine proper base change、对角类及 e3。
+Core.inputs 再打包 cup product、purity/Gysin、Kummer 等输入。
+qDual/qDiag 分别调用 qDual\_holds/qDiag\_holds 与 trIn\_holds；
+diagEt3 从 inputs/qDiag 得出；etSide\_sm 与 etFin
+另用 qDual、inSum、comp、geo。
+这里是源码依赖树的展开，不是将这些上同调定理从定义独立证明。
+
+为标明 qDual 的形式用途，设有限维对偶配对
+$B:V\times W\to k$ 完美，$T:V\to V$，$S:W\to W$
+满足 $B(Tv,w)=B(v,Sw)$。在对偶基下 $S=T^{\mathsf t}$，
+故 $\det(XI-S)=\det(XI-T)$。
+若只知非退化而不知有限维，不得由此写有限矩阵行列式。
+若只知配对存在，也不得推出完美性。
+实际 Poincare 对偶与 trace 兼容仍需上述几何输入。
+
+\chapter{Hodge--Tate 行列式比较与秩条件}
+\label{ch:ht-matrix-430}
+固定 CrystallineTowers/ClosedHT.lean 与 SpecOf.lean。
+真实 ClosedHT 先由 etSideS 构造 HodgeTateMapExists，
+再以该对象、G.sqEx3、diagEt3、etFin 调用 Onto.htBij\_of，
+最后加入 hodge\_iso\_natural\_cech 得 htSpecGood。
+对固定光滑真模型 $M$ 与次数 $n$，
+设 $V=V^n(M)$、$H_a=\operatorname{Hdg}(M,a,n)$；
+固定有限基 $v_i$ 与各 $H_a$ 的基 $b_{a,j}$。
+令 $C=\mathbb C_\ell$，$d=\dim_{\mathbb Q_\ell}V$、
+$e_a=\dim_K H_a$。比较配对 $P$ 定义
+\[
+H_{(a,j),i}=P_a(v_i,b_{a,j}^*).
+\]
+若 $Hz=0$，任意 $\varphi\in H_a^*$ 写为
+$\sum_j\varphi(b_{a,j})b_{a,j}^*$，由配对的线性
+$\sum_i z_iP_a(v_i,\varphi)=0$。
+若 $a>n$，还需 $H_a=0$；此时该关系自动成立。
+因此真实 P.Inj 若成立，就给 $\ker H=0$。
+若另有维数等式 $d=\sum_{a=0}^n e_a$，
+则 rank-nullity 给满射和唯一双边逆 $\Phi=H^{-1}$。
+这对应 hm\_inj、sum\_e、phi\_spec。
+对于 $d=0$，零维空间上的唯一自同构也成立。
+仅有等秩不足：$H=\operatorname{diag}(1,0)$
+具有相同行列数而无逆；仅有单射也不足：
+列向量 $(1,0)^{\mathsf t}$ 不满射。
+源码使用的是两项条件而非其中之一。
+P.Inj、真实维数等式、Hodge 有限性及几何比较仍待独立验证。
+
+\chapter{半线性 Galois 作用和比较矩阵的自然性}
+\label{ch:ht-equiv-431}
+设 $g$ 作用于 $C$，$\rho(g)$ 为 $V$ 的矩阵，
+$D_+(g)=\operatorname{diag}(\chi(g)^a)$，
+$D_-=D_+^{-1}$，其中 $\chi(g)\ne0$。
+源码 equi\_entry 的矩阵式为
+$g(H)=D_+H\rho(g)$（逐项作用于系数）。
+将两边取逆，因域自同构保乘法及单位矩阵，
+$g(\Phi)=\rho(g)^{-1}\Phi D_-$，从而
+\[
+\rho(g)g(\Phi)=\Phi D_-.
+\]
+该式的负指数来自取逆，不是任意选择的权约定。
+这也直接证明 SpecOf.mul\_inv\_twist 的特例。
+对一般两个模型的拉回，令 $E:V\to V'$、
+$G:H_{\rm tot}\to H'_{\rm tot}$，且 $H'E=GH$。
+利用双边逆，
+\[
+ E\Phi=\Phi'H'E\Phi=\Phi'GH\Phi=\Phi'G.
+\]
+矩形的 $E,G$ 不需要可逆，两个比较矩阵则需要双边逆。
+在几何中 $H'E=GH$ 来自 P.nat 与 Hodge 同构的自然性；
+不能仅凭每个对象分别具有一个同构就推出该交换式。
+若 $H$ 只给非自然的基选择，算子交换没有保证。
+实际 coord\_pull、nat\_entry 将 Hodge 对偶基展开后识别
+块对角 Hodge 拉回，此处恢复其矩阵后段。
+
+\chapter{有限 Hodge 指数组与统一辅助级}
+\label{ch:ht-unif-432}
+固定 LefschetzSigmaSums/PUnifBound.lean、PHExpInj.lean。
+数域的复嵌入集合 $E$ 有限；任意复域自同构诱导 $E$ 上置换，
+虽自同构群可能无限，作用所得权函数只有有限种。
+对于固定权、固定嵌入及符号，PUnifBound 的
+hexp\_finite 将 IsHExp 的见证限制于两种显式指数向量；
+$n=0$ 时只有唯一空函数。
+因此任意取值于自然数的阈值 $\kappa$ 在这些有限集合上
+有统一上界，先固定全部嵌入置换、有限指标和合法指数，
+再取这些 $\kappa$ 的最大值；空集合取0。
+此上界不能先依赖将来选择的塔、级或谱向量。
+PHExpInj 的第一分支指数依赖
+$\lambda(t_0,i)+(n-1-i)$ 加固定常数。
+若 $\lambda$ 反单调且 $i<j$，前者不小于后者，
+而 $n-1-i>n-1-j$，所以指数严格下降。
+第二分支为 $\sum_{r\ne i}\lambda(\bar t_0,r)+i$ 加常数。
+写 $S=\sum_r\lambda(\bar t_0,r)$，则该式为
+$S-\lambda(\bar t_0,i)+i$；当 $i<j$ 时严格上升。
+故两分支各自均为单射。并不声称不同分支的指数集合不相交。
+这同时解释为何反单调条件必须明确保留。
+
+\chapter{交错迹的多项式系数提取}
+\label{ch:ht-coeff-433}
+固定 PCoeffOcc.lean 与 HeckeTraceSemi.lean 中 CoeffOcc。
+设 $h:\{0,\ldots,n-1\}\to\mathbb N$ 单射，$c\ne0$，
+且对所有 $y\in\mathbb C$ 有
+\[
+ \sum_{a=0}^d(-y)^a t(a)=c\sum_{i=0}^{n-1}y^{h(i)}.
+\]
+两端都是有限多项式；复域无限，差多项式若非零
+只能有有限个根，故二者系数逐项相等。
+右侧 $y^{h(i)}$ 的系数恰为 $c$。
+左侧该系数若 $h(i)>d$ 则为零，矛盾；
+因此 $h(i)\le d$ 且 $(-1)^{h(i)}t(h(i))=c$。
+比源码结论 $t(h(i))\ne0$ 更强的这两项亦成立。
+如果 $t(a)=\sum_{b=0}^d(-1)^b\operatorname{tr}(A_{a,b}C_{a,b})$，
+其中各空间有限维，则至少一个 $b$ 的迹非零，
+从而 $A_{h(i),b}\ne0$ 且 $C_{h(i),b}\ne0$。
+反向不成立：非零矩阵可以迹为零。
+不能从非零交错迹推得正性、每项非零或各 Hodge 权重数。
+实际 PHodgeTr 的恒等式依赖 GroupTop、FnDecomp、HopWord、
+AltLin、GeoStep、CxLin 和 HodgeGood。
+上面的系数证明不产生这些几何迹公式。
+
+\chapter{循环作用空间上的交换性及有限谱投影}
+\label{ch:ht-project-434}
+固定 PEigOf.lean 的 eigOf\_of、common\_eig，
+以及 HeckeTraceSemi.lean 的 EigOf 定义。
+设有限指标 $b$ 对应有限维复空间 $W_b$，
+$T_{b,j},u_b$ 为端同态，假设对每个字 $w$ 有
+$[T_{b,j},T_{b,j'}]T_{b,w}u_b=0$。
+定义 $U_b=\operatorname{span}\{T_{b,w}u_b z:z\in W_b\}$，
+空字给 $\operatorname{im}u_b\subset U_b$，
+前缀加一个字母给稳定性，交换假设经线性延拓
+给所有限制算子 $S_{b,j}=T_{b,j}|_{U_b}$ 两两交换。
+不要求 $T_{b,j}$ 在整个 $W_b$ 上交换。
+
+下面独立给出源 ProjOne 在这个有限维应用中的数学机制。
+令 $U=\bigoplus_b U_b$，$S_j=\bigoplus_b S_{b,j}$。
+若 $U=0$，常数多项式1满足所需零算子条件。
+否则交换矩阵族在复域可同时上三角化：
+在非零共同稳定子空间，若某算子不为标量，
+取它的非零真特征空间，交换性保证仍共同稳定；
+维数严格下降，终止于所有算子为标量的空间。
+取其中一条直线，再在商空间归纳，得到共同稳定完全旗。
+于是只有有限个对角特征函数 $\lambda_r:J\to\mathbb C$。
+对每个 $\lambda_r\ne\theta$，选一个
+$j_r$ 使 $\lambda_r(j_r)\ne\theta(j_r)$，组成有限集 $F$。
+令 $N=\dim U$。对 $j\in F$，利用互素多项式
+$(X-\alpha)^N$ 的中国剩余定理取 $q_j$，
+满足在 $\theta(j)$ 的模条件下等于1，
+在其他 $S_j$ 特征值的模条件下等于0；
+若 $\theta(j)$ 不在谱中，也将其作为额外节点。
+令 $Q=\prod_{j\in F}q_j(S_j)$，空积为单位。
+这是可交换幂等投影之积，因为 Cayley--Hamilton
+说明这些模条件使 $q_j(S_j)^2=q_j(S_j)$。
+它是某有限字多项式 $s$ 的算子值，且 $s(\theta)=1$。
+$Q$ 保持共同旗，在各对角层上的值仅为0或1，
+且为1时必有 $\lambda_r=\theta$。
+对任意 $j\in J$，$S_j-\theta(j)I$ 在 $\operatorname{im}Q$ 上
+沿诱导旗严格降阶：对角层为0的层在像空间中不产生商层
+（因 $Q$ 幂等且保持旗）；其余层的特征值为 $\theta(j)$。
+因此 $(S_j-\theta(j)I)^N Q=0$，即使 $J$ 无限也成立。
+这证明目标广义特征块投影性质；不假设整个算子族有限。
+投影可能为零，此时绝不能推出目标特征出现。
+
+\chapter{从非零投影到真正共同特征向量}
+\label{ch:ht-eig-435}
+若第434章构造的 $s(T_b)u_b\ne0$，取 $z$ 使
+$y=s(T_b)u_bz\ne0$。限制算子的多项式与原算子
+在 $U_b$ 上一致（逐字归纳再取有限线性组合）。
+故 $y$ 位于
+$L=\bigcap_{j\in J}\ker(S_{b,j}-\theta(j)I)^N$。
+该交集非零且在全部限制算子下稳定。
+在 $L$ 中采用第434章维数下降得到共同特征向量 $x\ne0$，
+设 $S_{b,j}x=\mu_jx$。于是
+$0=(S_{b,j}-\theta(j)I)^Nx=(\mu_j-\theta(j))^Nx$，
+故 $\mu_j=\theta(j)$。因此 $x$ 是真正共同特征向量。
+无须假设一般 Hecke 算子半单或可同时对角化。
+
+真实 PHodgeEig 先以 UnifBound 选统一 $k$，
+用 KSProj、HodgeFin 得有限维空间；
+用 HopWord 与 Spec 中的字交换得到第434章假设。
+由 EigOf 取 $s(\theta)=1$，
+再由 Spec 的非消失条件取字多项式 $a$，
+使 $as$ 对应的测试函数满足 Good 且 definite trace 非零。
+HodgeTr 恒等式和 CoeffOcc 给某 $b$ 上非零交错迹项，
+推出 $(as)(T_b)u_b\ne0$，进而 $s(T_b)u_b\ne0$
+（零算子左乘仍为零）。于是得到真正 HodgeEig。
+注意非零性来自 Spec 与真实迹恒等式，
+不是仅由 $s(\theta)=1$ 得到。
+POccOf 又用有限 etale correspondence 的基变换与 trace 相容
+将该向量的特征值运输至 bcAlong 的算子；
+这一步的真实几何自然性仍为独立输入。
+
+\chapter{HTSpec、KSHodge 的接口验收与剩余几何叶}
+\label{ch:ht-audit-436}
+真实 HodgeTraceOfLefschetzAndGroupSide 的入口依次组合
+HodgeTr、HodgeEig、KSHodge。ksHodge\_of\_inputs
+接受 holomorphic Lefschetz 公式 hW、FixK、
+MarkWeightedFixedPointEqDefinitePairOdd、
+TraceDefinitePairsEqAutomorphicTrace，并固定 KSProj\_holds。
+WeightedCountDefiniteUnitary.lean 的第一项再调用
+marked-field-pairs sum identity、complex count regular marked points、
+finitely many marked classes term degree one；
+第二项调用 GlobalTheory.LKDef.trace\_definite\_forms\_identity。
+这些声明未在本批重新从几何定义证明。
+CovLink.mIn 的 Harris--Taylor 模型存在、真/射影性、
+开闭浸入、有限 etale 模型、placeOf、congKS、
+quotObj/corrBC 同样需要后续审计。
+本批完成有限维线性代数、Hodge 指数与迹系数提取、
+有限字谱投影及实际依赖定位；不是最终几何实现的证明。
+下一批优先审 Onto.htBij\_of 的单射与维数来源、
+G3.jumpStep\_of 的真实 period-to-jump 运输、
+GeoStep 与 FixK 的固定点公式及 marked count 的局部权重。
+第211章等秩反例仍保留；终端传递依赖、真实
+Siegel--Weil 局部首项及 VWin 未闭合。
+未执行独立 Lean kernel replay 或 XeLaTeX 编译；
+本中文重构尚未独立证明 GRH。
