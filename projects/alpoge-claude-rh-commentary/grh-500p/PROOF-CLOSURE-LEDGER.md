@@ -622,3 +622,27 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 文献：Jesse Thorner、Asif Zaman，Refinements to the prime number theorem for arithmetic progressions，Mathematische Zeitschrift (2024)，DOI 10.1007/s00209-023-03414-3；arXiv:2108.10878v2 原文第1页例外区域、第3页 Corollary 1.4、Remark 1.5 已实际在线阅读并核对页面图像。定理2.1 提供更强密度估计，但本轮不声称重证原 Deuring–Heilbronn 或 LogDensityM 叶定理。阈值 u=log X≥100 log M、s=sqrt X≥M^50，保证 s≥M^12；H(X)/u≤6F(X)，F(X)/φ(M)≥c_e X/(2M²u)，部分求和误差≤24rF(X)/φ(M)，低端相对误差≤10c_e^-1 exp(-u/4)。当文献无例外而源资格非空时，先固定宽域例外，δ>1/(26 log M)，Li 比率≤16exp(-u/(26 log M))≤1/2；误差重新相对新主项，不遗漏 none→无合格零对。c3≤min(d,d²,1/26,1/16)，阈值与常数先于 M、X、b 选择。此为无条件已发表定理加纸面转换，未使用 GRH；常数允许非有效。
 
 编译：新增片段 blob fdaed31b0e51fcae093cac045d2ca11cda0a080d 与实际本地编译源一致；联合第74章实际已编译文献片段，XeLaTeX/latexmk 退出0，共3页，无 Missing character、Overfull、undefined、multiply defined 或 TeX 错误，中文字体 emb/sub/uni=yes。PDF SHA256 f3be94d968805fa7648a5a6cd219785addfa8e41a708fda815fd30f9998a999a；日志 SHA256 b61b892120830cadec9c5ed78aaa543dd635866ac5b8fde53898f9a299f6fc6e。局部测试不是全书编译。学术贡献归于原文作者及固定 Lean 原作者；本稿贡献为量词、相对误差和资格域转换。Lean 传递公理、真实算术几何、全书编译及独立专家复核未完成。
+
+
+## 统一合稿阶段09（v0.124）：任意固定模数的完整两阶段辅助素数对
+
+基线 81a3296492415bd3e23f566674b2790d55da3f60。替换第138章，blob b1bb0c5a87f20592b9a82b55a7906cf58630def5，原编号及标签不变。把原六扭转特例扩展至任意固定模数全体字符、三个非平凡扭曲、任意本原诱导者、整个固定幂窗口。第125、549—550章历史说明暂保留，后续去重时以138章为详细证明。不增加章或文件。
+
+| 固定 Lean 源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| PrimeSetTwoBounds.lean | 45616f33334b6ef360b18a8e64c0eb325f9463b8 | admitted、Ind、GoodC、Box、BoxAll、GoodQ、GoodD、Rows |
+| StagePow.lean | 2f7159075ea0e309f4a7ff7e237ede7b71bbe5e7 | 138 prop:stage-uniform-138，统一坏集比例 |
+| Stage1Succ.lean | 79f79fe71e41f403a4d22e5b86540410748ac7c3 | 第一阶段及本原来源 |
+| CharOf.lean | 3eeed8077330efa249cde313d99d89a7c09d8ba6 | 第二阶段，两种基础扭曲及 e'=6ε/5 |
+| LogOddM.lean | 939d67273709b6304685578c54db13ee49c98296 | 初等素数积及 log m≤4z |
+| TwistPrim.lean | 5443adc0075731900672030d140d5d8c85b668f7 | 互素本原扭转及非主性 |
+| IndUnique.lean | d0784c03bdc5ca1b96fdd39a5a9fbb846a63cc0e | 任意非零模数单位上的诱导唯一性 |
+| RowsOfMem.lean | f9d738eb0e0dce29b14633183dcafe3e0db5cb0d | Rows 全部同余与尺度 |
+| PairShare.lean | 712579c16be75074705a2c5c00f69e2f5d835cf9 | 好集合及占比 |
+| PairExists.lean | 7e63fdeda04264253733059bf951a4c1635cebaa | η=1/2 顺序选择 |
+| pairEx.lean | 0020840fcf9b97e9e6e834c591e8516b9875e003 | 138 thm:pair-ex-138，任意模M的全体字符及所有诱导者 |
+| CharacterBoxes/PairGood.lean | 68d04b506355e999c0f6020ee066c4967c1e6939 | PairGood/PairEx 的实际全称量词 |
+
+常数与尺度：6826、404 保留；坏盒比例 C_b U^(-21/40)，有限和坏比例 32·6826 Y^(-τ)/(τ(1−2^-τ))；第一阶段 N0, U=exp z, m=8, a=3；第二阶段 F=N0 exp z、U=exp z'、m=16 q primorial_odd(z)、e'=6ε/5、z h²≤z'≤K² z h²，K²≤Y^(ε/25)，log m≤4z。两阶段均保持 τ，不把尺度指数与窗口误差指数混同。PairEx 取 N0=8M、τ=ε/2、K=A、z'=zh²；Q_j=8M exp(z+jz')，log Q_j≤3zh²；由560章 kappa4 得4 log y，而非从404直接缩小。无零盒与加权和均对同一素数对和全部本原诱导者成立。
+
+当前纸面前件：第43章经典局部零点展开及单位窗计数尚待精确文献闭合。第557章相对素数定理、例外距离、跨模数唯一性与568章计数已具纸面来源。其余有限集合、CRT、导子唯一性和尺度核验已展开。没有使用待证GRH，未作全局传递公理认证、原Lean内核重放或专家复核。局部编译实际第138章替换源与第137章及第560章轮廓片段联合测试，XeLaTeX/latexmk退出0，共9页（2页引用占位，4页历史尾项，3页新138章）；日志无缺字、超宽行、未定义或重复标签，中文字体嵌入、Unicode映射及文字提取通过。第138章实际编译源码与Git blob一致。PDF SHA256 cef174fa06f6dc45a7e51c5fd98c52fba3cb45c1e84ab4a692010de214ffe9b4，日志 SHA256 25f601e42464680c304bf1670c0bd092669805edb59279ac92a38d8383bd6008。不是整本编译，引用占位不是上游证明。下一步核对43章精确文献及本章上游回链，然后进入 VWin、fieldChi、几何与 Theta 主链。贡献仅为中文数学重构与参数统一。
