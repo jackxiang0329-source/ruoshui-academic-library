@@ -316,6 +316,100 @@ $|U_r(\xi)|_l\le l^{-(n_1+r)}$。
 Pin7 的比较和非消失数据来源，以及严格 Selmer 消失与局部条件的证明。
 本节有限余循环与平滑因子证明不依赖 GRH；深层依赖尚未闭合。
 
+\section{Pin7 的非消失矩与幂级数识别}
+\begin{lemma}\label{lem:pin-moment-542}
+设 $l$ 为素数，$|l|_l=l^{-1}$，$A\ne0$，$C\ge0$。若对所有充分大的 $r$ 和每个本原 $l^r$ 次根 $\xi$，有
+\[
+ |N_r-A|_l\le Cl^{-r},\qquad
+ |S_r(\xi)-l^rN_r|_l\le l^{-2r},
+\]
+则存在 $n_0,r_1$，使 $r\ge r_1$ 时对所有此类 $\xi$ 有
+$|S_r(\xi)|_l>l^{-(n_0+r)}$。
+\end{lemma}
+\begin{proof}
+选 $r_1$ 使 $\max(C,1)l^{-r_1}<|A|_l$，选 $n_0$ 使 $l^{-n_0}<|A|_l$。
+超度量不等式给 $|l^{-r}S_r(\xi)-A|_l\le\max(C,1)l^{-r}<|A|_l$，
+故 $|S_r(\xi)|_l=l^{-r}|A|_l>l^{-(n_0+r)}$。阈值与本原根无关。
+\end{proof}
+在 \texttt{DistributionApply.lean} 中，$N_r$ 为缩放并平移的 Eisenstein 分布的有限层矩，
+\[
+ A=\kappa\,\iota^{-1}(v)\sum_i\beta_i\varphi(t_i)t_i^e.
+\]
+$\kappa\ne0$ 来自分布整化，$v\ne0$ 来自 MeasMu 的附加见证，
+且 $\iota(\varphi(x))=\psi^{-1}(x)$。源的 riem0 和 restriction\_to\_units\_congr\_of\_measure
+分别供应上述两个误差界。故 meas3 的非消失结论由该引理得到，而非由形式幂级数非零直接得到。
+
+对源 smB、smT 的四项平滑权，记 $c,d,N$ 为与 $l$ 互素的正整数，
+$a,b\in\mathbb C$ 为源给定的系数，$|a|=1$，$e\ge1$。四个位置为 $N,Nc,Nd,Ncd$，
+相应复权为 $c^2d^2,-c^{2-2e}ad^2,-c^2db,c^{2-2e}adb$。
+由字符乘法性，四项矩恰为
+\begin{align*}
+ M_4={}&N^e\psi(N)^{-1}c^{2-e}
+ (c^e-a\psi(c)^{-1})\\
+ &\cdot(d^2-d^{e+1}b\psi(d)^{-1}).
+\end{align*}
+若 $c^e$ 不在复单位圆上，且第二括号非零，则 $M_4\ne0$。
+再取 $d_0=l+1$，将每个位置乘 $d_0$、权乘 $-d_0$ 后附加至原四项，
+因为 $\psi(d_0)=1$，八项矩为 $M_8=(1-d_0^{e+1})M_4\ne0$。
+这给 glue2 的 hsumne；$c,d,a,b,v$ 的真实供给仍来自 ordinaryEisensteinEigenfunctional\_exists。
+LawMono.pinOf 直接取 meas3 的同一 $L$ 及 $n_0,r_1$，扩大系数环与比较阈值，
+不重新选择 $L$。所以 Pin7 的 hNZ 已追踪至分布插值与非零矩见证，不是无来源的附加假设；
+但相应自守及分布构造尚未独立证明。
+
+\begin{lemma}\label{lem:pin-coef-542}
+设 $K/\mathbb Q_l$ 有限，$F(T)=\sum_{n\ge0}f_nT^n\in\mathcal O_K[[T]]$。
+若对某整数 $k\ge0$，所有充分大的 $m$ 及所有本原 $l^m$ 次根 $z$ 均有
+\[
+ \left|\sum_{n<l^{3m}}f_n(z-1)^n\right|_l\le l^{-k},
+\]
+则每个 $|f_n|_l\le l^{-k}$。若此条件对每个 $k$ 成立，则 $F=0$。
+\end{lemma}
+\begin{proof}
+设 $\pi$ 为 $K$ 的一致化元，$\lambda=|\pi|_l\in(0,1)$。
+若有系数范数大于 $l^{-k}$，由离散赋值取最大范数 $M=\lambda^J>l^{-k}$，
+并取达到它的最小下标 $d$。记 $\rho_m=|z-1|_l=l^{-1/\varphi(l^m)}$。
+此公式来自 $\Phi_{l^m}(1)=l$，其各因子 $1-z^a$ 由局部 Galois 共轭等范数。
+故 $0<\rho_m<1$ 且 $\rho_m\to1$。取 $m$ 足够大，使 $l^{3m}>d$、
+$\rho_m^d>\lambda$ 且 $M\rho_m^d>l^{-k}$。
+$d$ 项的范数为 $M\rho_m^d$；之前各项至多 $M\lambda$，之后各项至多 $M\rho_m^{d+1}$。
+唯一最大项决定有限和范数，与假设矛盾。对每个 $k$ 应用此结论即得零级数。
+\end{proof}
+这是 coeff\_cg\_of\_values 的离散赋值证明；本原根趋向单位圆边界而非趋向 $1$，
+不能用普通解析函数在内部聚点的恒等定理替代。
+
+\begin{proposition}\label{prop:pin-auto-542}
+设 $A,B\in\mathcal O_K[[T]]$，$B\ne0$，$u,w_m\in\overline{\mathbb Q}_l$，
+$|u|_l=|w_m|_l=1$、$|w_{m+1}-w_m|_l\le l^{-m}$。
+定义 $E_m(F,z)=\sum_{n<l^{3m}}f_n(z-1)^n$。
+若对所有充分大的 $m$、所有本原 $l^m$ 次根 $z$，有
+\[
+ |E_m(A,z)-w_mu^m E_m(B,z)|_l\le l^{-\max(0,\lfloor m/2\rfloor-c_0)},
+\]
+则 $u=1$，且对每个 $k\ge0$、每个 $m\ge k$、所有 $n$，
+有 $|A_n-w_m B_n|_l\le l^{-k}$。
+\end{proposition}
+\begin{proof}
+在完备化 $\mathbb C_l$ 内，积分级数在 $|T|_l<1$ 收敛。
+由上引理及单位范数知 $A\ne0$。记 $P(T)=(1+T)^l-1$。
+在本原 $l^m$ 次根处，截断误差至多 $\rho_m^{l^{3m}}\to0$，
+且 $z^l$ 为本原 $l^{m-1}$ 次根（$m\ge2$）。
+由原假设，$A(z-1)$ 与 $w_m u^m B(z-1)$ 之差趋于0，
+$A(z^l-1)$ 与 $w_{m-1}u^{m-1}B(z^l-1)$ 之差也趋于0，均匀于 $z$。
+各级数值范数至多1，且 $|w_m-w_{m-1}|_l\le l^{-(m-1)}$。
+相乘相减后，$F=A(B\circ P)-u(A\circ P)B$ 的值趋于0。
+$F$ 系数属于有限扩张 $K(u)$ 的整数环；截断误差同样趋于0。
+由引理\ref{lem:pin-coef-542} 得 $F=0$。
+设 $i,j$ 分别为 $A,B$ 的最低非零项下标。因 $P(T)=lT+O(T^2)$，
+比较 $T^{i+j}$ 的系数得 $l^j=u l^i$。取范数得 $i=j$，继而 $u=1$。
+固定 $k$ 及 $m\ge k$，对 $L\ge m$ 有 $|w_L-w_m|_l\le l^{-m}$，
+由超度量不等式对相邻差求和即得。原假设在充分大的 $L$ 给
+$|E_L(A-w_mB,z)|_l\le l^{-k}$。
+该级数系数属于固定有限扩张 $K(w_m)$，再次应用引理\ref{lem:pin-coef-542} 即得结论。
+\end{proof}
+这恢复 autoPin\_congr 的实际结论，并避免假定全部 $w_m$ 位于同一有限系数域。
+尚未闭合的是 MeasMu 与非零矩的自守来源、分布插值和 Mellin 比较，
+不将本节幂级数识别误作 ZetaUr 的全链证明。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。

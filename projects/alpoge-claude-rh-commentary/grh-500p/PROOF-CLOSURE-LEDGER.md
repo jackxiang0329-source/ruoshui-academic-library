@@ -768,3 +768,24 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 独立重构局部余循环共轭律及平滑因子非零和范数界；非零不蕴含单位（l=3,c0=4,e=1，u=-15）。有限层圆分核不可反推全塔核。超度量误差取最小精度。pLocu 在明确前件下，以 r=max(r2,r3) 同一层、同一本原根的严格下界与非严格上界反证，保留每个精度的层阈值，不把 SpZero 误作逐层恒零。真正未闭合：pCore、Pin7 比较及非消失来源、Mellin 识别、全局 Euler 系统及平滑类整性、Hecke 投影供给、严格 Selmer 消失和局部条件运输。未声称 KatoTwoW 已独立证明。无 GRH 调用于两条代数引理，未完成全局循环及公理审计。
 
 局部 XeLaTeX/latexmk 退出0，2页；新增内部引用实际解析，无缺字、超宽行、未定义引用或重复标签；CJK 斜体替代警告仍在，字体嵌入及 Unicode 映射通过（PostScript JP）。第一页渲染目视检查。PDF SHA256 0282731a53ac37a68add86b2bb09005c7e46b18bbf3c59287a4ee4520ad6a7e2，日志 SHA256 353c82faf23930620e24392fb40fba23a5d6edb9a7c26ba79476818ce84fec36。非整章、全书或 Lean 编译。下一轮优先追踪 Pin7 的 hNZ 真实供给及幂级数识别，避免将比较定理的前件误标为证明。GRH 尚未独立验证。
+
+
+## 统一合稿阶段16（v0.131）：Pin7 非消失矩与幂级数识别
+
+基线 099f2521438dce46724788572522e543b19bb44d。542章末补入一节，541—548章合并文件 blob 2be8803724074352e59be095f0e90712299e3d66；新增片段 blob 11f5a401752f3bda2035a3c37217582843ab7a54 与局部编译源码一致。不增章或文件。
+
+| 固定源（7cbf7a0） | blob | 核验 |
+|---|---|---|
+| HTPresNuOfPolys.lean | 6134ea64de93752c3601937abda5a42ac94bf355 | Pin7 的最后非消失量词 |
+| RhoFrob.lean | 908928623244c1b03da0dd2f3890b449fef7bf2c | Meas3、PinOf、SmNz |
+| DistributionApply.lean | 7777db92f2aee50cca81ab1e597d8395dbd7953f | meas3、riem0、final 的非零矩 |
+| LawMono.lean | 16d0d6d90cb82eeeae63604ecdcb1f7987d55ddf | pinOf 直接传递 meas3 的 L,n0,r1 |
+| SmNzNorm.lean | 6a768255aef417c10d6082af511a28ce09824d7c | 四项矩分解 |
+| AdmissibleHeckeAlgebraOfGenerated.lean | 5d11bd380ad23672fa6e3553a2dfa4e5470472c7 | glue2 八项平滑矩与 hPin |
+| CoefficientCongruenceOfTwistedValues.lean | 2c71cf21cb3dc76ebf83a954eec83b40e107ae92 | 离散赋值最大系数识别 |
+| SeriesEqZeroOfValsTendstoZero.lean | d7a89f39912bd137c2a92d5eea62b7ca4968ac1e | 任意精度推出零级数 |
+| PowerSeriesEqOfCongruentValuesAtPrimitiveRoots.lean | f5997062dda99ade809cb022524ed34446e4270b | autoPin_congr，复合幂级数与最低项比较 |
+
+纸面新增：lem:pin-moment-542 用超度量不等式直接得 |S_r|=l^(-r)|A|，共同阈值不依赖本原根；A=κ ι⁻¹(v) Σ β_i φ(t_i)t_i^e，非零由源显式见证。四项矩分解、八项附加因子 1-(l+1)^(e+1)，均保留真实自守供给前件。Pin7 的 hNZ 实际从 meas3 经 LawMono.pinOf 传入，meas3 还需分布有界性、有限系数域、Amice 插值、riem0 与限制单位和的比较；未重证这些输入及 chapterM_holds 的 v≠0。lem:pin-coef-542 利用有限扩张的离散赋值和最大范数系数的最小下标，严格区分根处边界识别与内部聚点恒等定理；prop:pin-auto-542 通过完备化中收敛及截断尾界，F=A(B∘P)-u(A∘P)B，P=(1+T)^l−1，比较最低非零系数得 u=1；对固定 m 使用 K(w_m) 而不要求全部 w_m 落入同一有限扩张，恢复每个 k、m≥k、所有 n 的系数同余。独立代数/局部解析部分不使用 GRH。下一轮优先追踪 ordinaryEisensteinEigenfunctional_exists 的 chapterM_holds、MeasMu 的非零矩见证及相应插值定理，而非重复 autoPin 组合。ZetaUr、KatoTwoW、GRH 整体仍未独立闭合。
+
+实际局部 XeLaTeX/latexmk 编译成功，2页，新增引用解析，无缺字、超宽行、未定义引用或重复标签；CJK 字体嵌入及 Unicode 映射通过（PostScript JP），斜体替代警告仍在；第一页已渲染检查。PDF SHA256 af266c0f4ae2c68f04227f643e286b7a2e74bc31ccac7c7bca52ec658ebf0fde，日志 SHA256 1b026a2cb131f39d35cabcafc3219c93eac84761542ef3f88893813f6da92569。仅测试新增片段，非整章、全书、Lean 内核或独立专家验收。贡献为纸面重构与依赖审计。
