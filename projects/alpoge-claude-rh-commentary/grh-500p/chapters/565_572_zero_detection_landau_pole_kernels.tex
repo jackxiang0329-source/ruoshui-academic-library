@@ -1,156 +1,173 @@
-% Batch 90: density detection, Gram duality, pole data and Landau window kernels.
+% 零点盒计数的唯一详细证明；保留原四章编号。
 \chapter{有限 Möbius 卷积及平方系数估计}
 \label{ch:mollifier-square-565}
-固定 JacobiCharacterSums/CountZMoll.lean。
-设 $1\le Y\le N$ 为整数，$K\ge YN$，定义
-$m(n)=\sum_{ab=n,\ 1\le a\le Y,\ 1\le b\le N}\mu(a)$。
-由于所有参与因子均正，$m(1)=1$。
-若 $2\le n\le Y$，每个正因子对满足 $a,b\le n\le Y\le N$，
-故 $m(n)=\sum_{a\mid n}\mu(a)=0$。
-最后恒等式由素因子分解
-$\prod_{p\mid n}(1-1)=0$ 得出。
-对任意 $n\ge1$，$|m(n)|\le d(n)$。
-有限展开并按乘积重新分组，利用正实底数的复幂乘法及字符完全乘法性，
+固定 $1\le Y\le N$ 为整数，定义
 \[
- \left(\sum_{a\le Y}\mu(a)\chi(a)a^{-s}\right)
- \left(\sum_{b\le N}\chi(b)b^{-s}\right)
- =1+\sum_{Y<n\le K}m(n)\chi(n)n^{-s}.
+ m(n)=\sum_{\substack{ab=n\\1\le a\le Y,\;1\le b\le N}}\mu(a),
+ \qquad \sigma_0=399/400.
 \]
-无需无限 Dirichlet 级数乘法，也不要求 $\Re s>1$。
-取 $\sigma_0=399/400$。经典除数界
-$d(n)\le C_\delta n^\delta$ 对 $\delta>0$：
-若 $p^\delta\ge2$，则 $a+1\le2^a\le p^{a\delta}$；
-其余仅有限素数，各取
-$C_p=\sup_{a\ge0}(a+1)p^{-a\delta}<\infty$，
-乘这些常数即得。取 $\delta=1/400$，
-对 $U<n\le2U$、整数 $U\ge1$，
-$|m(n)n^{-\sigma_0}|\le C U^{-199/200}$。
-求平方和得
+\begin{lemma}\label{lem:zd-moll-565}
+对任意 Dirichlet 字符 $\chi$ 和复数 $s$，有
 \[
- \sum_{U<n\le2U}|m(n)n^{-\sigma_0}|^2
- \le C^2U^{-99/100}\le C^2U^{-197/200}.
+ \bigg(\sum_{a\le Y}\mu(a)\chi(a)a^{-s}\bigg)
+ \bigg(\sum_{b\le N}\chi(b)b^{-s}\bigg)
+ =1+\sum_{Y<n\le YN}m(n)\chi(n)n^{-s}.
 \]
-实际 coefficient_square_bound 使用较松的最后指数，
-本章给出标准除数界的独立纸面证明；
-源 FX.divisor_weight_bound 本批未读，不宣称完成其形式化验证。
+存在绝对常数 $C>0$，对每个整数 $U\ge1$，
+\begin{equation}\label{eq:zd-coeff-565}
+ \sum_{U<n\le2U}|m(n)n^{-\sigma_0}|^2\le C U^{-197/200}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+所有因子为正，故 $m(1)=1$。当 $2\le n\le Y$ 时所有正因子对均在截断内，
+$m(n)=\sum_{a\mid n}\mu(a)=\prod_{p\mid n}(1-1)=0$。
+有限乘积按 $ab=n$ 分组即给第一式，无无限级数交换。
+对任意 $n$，$|m(n)|\le d(n)$，其中 $d(n)$ 为正因子数。
+取 $\delta=1/400$。若 $p^\delta\ge2$，则 $a+1\le2^a\le p^{a\delta}$；
+对余下有限个素数取 $C_p=\sup_{a\ge0}(a+1)p^{-a\delta}<\infty$。
+设 $D=\prod_{p^\delta<2} C_p$，素因子分解给 $d(n)\le Dn^\delta$。
+于是每个 $n>U$ 的加权平方不超过 $D^2 U^{-199/100}$。
+共有 $U$ 项，故平方和至多 $D^2U^{-99/100}\le D^2U^{-197/200}$。
+可取 $C=D^2$，不依赖截断参数。
+\end{proof}
+对应 \texttt{mollifier\_identity}、\texttt{coefficient\_square\_bound}；
+此处直接证明除数界，不将其当作独立待证输入。
 
 \chapter{有限截断 Dirichlet 级数的零点检测}
 \label{ch:mollifier-detection-566}
-固定 CountZDetect.lean。
-非主字符 $\chi$ 模 $q$ 的一个完整周期和为0：
+\begin{lemma}\label{lem:zd-detect-566}
+令 $Q\ge20$，$X=\lceil Q\rceil$，$Y=X^4$，
+$J=8(\lfloor\log_2X\rfloor+1)$，$N=2^J$。
+若 $\chi$ 是导子 $1<q\le Q$ 的本原字符，且
+$L(\rho,\chi)=0$、$\Re\rho>\sigma_0$、$|\Im\rho|\le Q$，
+则某个 $0\le j<J$ 满足（$U=Y2^j$）
+\[
+ \bigg|\sum_{U<n\le2U}m(n)\chi(n)n^{-\rho}\bigg|\ge\frac1{2J}.
+\]
+\end{lemma}
+\begin{proof}
+由本原性及 $q>1$，字符非主。一个完整周期和为0：
 选单位 $u$ 使 $\chi(u)\ne1$，乘法置换剩余类，
-总和等于自身乘 $\chi(u)$，故为0。
-任意整数区间的和模长至多 $q$，
-按完整周期及剩余不足 $q$ 项分解。
-对 $\Re s=\sigma>0$，部分求和给从 $N$ 后的余项
-绝对值 $\le q|s|N^{-\sigma}/\sigma$
-（以 $\sum_{N<n\le t}\chi(n)$ 为原函数）。
-积分在 $\sigma>0$ 的紧子集上一致收敛，
-从而截断级数在该半平面局部一致收敛为全纯函数；
-由 $\Re s>1$ 的绝对收敛识别及解析延拓唯一性，
-该函数等于 $L(s,\chi)$。
-实际 l_function_partial_sum 使用较松上界
-$2(q+1)(1+|s|/\sigma)N^{-\sigma}$。
-令 $Q\ge20,X=\lceil Q\rceil$，
-$Y=X^4,J=8(\lfloor\log_2 X\rfloor+1),N=2^J\ge X^8$。
-对本原且 $q>1$、$q\le Q$ 的字符，
-必非主。若 $\rho$ 为零点、$\Re\rho>\sigma_0$、
-$|\Im\rho|\le Q$，则
-$1+|\rho|/\Re\rho\le2+2Q\le3X$。
-又 $q+1\le2X$，$N^{-\Re\rho}\le N^{-15/16}$，
-$N^{15/16}\ge X^{15/2}\ge4X^7$。
-故截断和 $P$ 满足 $|P|Y\le3/X\le1/2$。
-Möbius 截断 $M$ 的模长 $\le Y$，由第565章
-$PM=1+D$，得 $|D|\ge1/2$。
-将 $D$ 的范围 $(Y,YN]$ 分为 $J$ 个不交块
-$(Y2^j,Y2^{j+1}]$，$0\le j<J$。
-三角不等式保证至少一个块的和模长 $\ge1/(2J)$。
-这是 zero_detection 的检测结果：每个坏字符选一个零点
-和一个检测块，不是在计数其全部零点及重数。
-局部一致收敛与实际 mathlib 非主字符 L 函数识别
-需形式化重放，本章只作经典纸面论证。
+周期和等于自身乘 $\chi(u)$。任意整数区间的和模长至多 $q$，
+只需去掉完整周期。对 $\Re s=\sigma>0$，部分求和得到
+\[
+ \left|\sum_{n>N}\chi(n)n^{-s}\right|\le q|s|N^{-\sigma}/\sigma.
+\]
+确切地，令 $A(t)=\sum_{N<n\le t}\chi(n)$，
+有限余项等于 $A(T)T^{-s}+s\int_N^T A(t)t^{-s-1}dt$。
+$T\to\infty$ 时首项趋零，积分在正实部紧集上一致收敛。
+故所得全纯函数由恒等定理与 $L(s,\chi)$ 一致，
+见 NIST DLMF \href{https://dlmf.nist.gov/25.15.E1}{25.15.1} 及
+\href{https://dlmf.nist.gov/25.15.i}{25.15(i)}。
+Euler 乘积在 $\Re s>1$ 绝对收敛且非零（DLMF
+\href{https://dlmf.nist.gov/25.15.E2}{25.15.2}），故 $\sigma=\Re\rho\le1$。
+不需要证明 $\sigma<1$。
+因 $\sigma>15/16$，$|\rho|/\sigma\le1+(16/15)Q\le2Q$。
+又 $N\ge X^8\ge Y$。令 $P=\sum_{n\le N}\chi(n)n^{-\rho}$，
+则在零点处
+\[
+ Y|P|\le 2X^6 N^{-15/16}\le2X^{-3/2}<1/2.
+\]
+Möbius 截断和的模至多 $Y$，所以引理\ref{lem:zd-moll-565}
+右端的非恒定部分模长大于 $1/2$。
+区间 $(Y,YN]$ 恰为 $J$ 个相邻二倍块之不交并；三角不等式即给所求。
+\end{proof}
+对应 \texttt{zero\_detection}，纸面证明使用较紧的部分求和余项。
 
 \chapter{有限 Gram 对偶及不同本原字符的扭曲和}
 \label{ch:density-gram-dual-567}
-固定 CountZDual.lean、CountZPair.lean、CountZTwist.lean。
-设有限指标集 $S,I$，$s_i=\sum_{n\in I}b_nv_i(n)$，
+\begin{lemma}\label{lem:zd-dual-567}
+设有限指标集 $T,I$，$s_i=\sum_{n\in I}b_nv_i(n)$，
 $G_{ij}=\sum_n v_i(n)\overline{v_j(n)}$。
-假设 $\sum_j|G_{ij}|\le\Delta$ 且 $\Delta\ge0$。
-令 $w_n=\sum_i\overline{s_i}v_i(n)$，
-$X=\sum_i|s_i|^2,B=\sum_n|b_n|^2$。
-有 $X=\sum_n b_nw_n$，及
-$\sum_n|w_n|^2=\sum_{i,j}\bar s_i s_j G_{ij}$。
-利用 $|G_{ij}|=|G_{ji}|$ 和
-$2|s_i||s_j|\le|s_i|^2+|s_j|^2$，
-得 $\sum_n|w_n|^2\le\Delta X$。
-Cauchy--Schwarz 给 $X^2\le B\Delta X$；
-$X=0$ 单列，否则消去 $X$，得到 $X\le\Delta B$。
-不需要 Gram 矩阵正定或可逆。
-对不同本原字符 $\chi,\chi'$（包括带模数的身份），
-提升到共同模数 $m=qq'$，乘积
-$\psi=\chi^\uparrow(\chi'^\uparrow)^{-1}$ 非主：
-若主，则两提升相等，由本原导子唯一性得 $q=q'$，
-再由提升单射得 $\chi=\chi'$，矛盾。
-在与 $m$ 互素整数上 $\psi(n)=\chi(n)\overline{\chi'(n)}$，
-非互素时两边都为0；不能将零字符值直接作普通复数倒数。
-由周期和消失，$|\sum_{n<M}\psi(n)|\le m$。
-对 $\Re w>0$，$f(t)=t^{-w}$ 有
-$|f(i+1)-f(i)|\le |w|\int_i^{i+1}t^{-\Re w-1}dt
-\le |w|/U$，$i\ge U\ge1$。
-有限部分求和的两端项各 $\le m$，
-中间至多 $U$ 项，各 $\le m|w|/U$。
-所以
+若每行 $\sum_j|G_{ij}|\le\Delta$，则
+$\sum_i|s_i|^2\le\Delta\sum_n|b_n|^2$。
+\end{lemma}
+\begin{proof}
+记 $W_n=\sum_i\overline{s_i}v_i(n)$，$H=\sum_i|s_i|^2$，
+则 $H=\sum_n b_nW_n$。
+由 $|G_{ij}|=|G_{ji}|$ 及 $2|s_i||s_j|\le|s_i|^2+|s_j|^2$，
+展开得 $\sum_n|W_n|^2\le\Delta H$。
+Cauchy--Schwarz 给 $H^2\le\Delta H\sum_n|b_n|^2$。
+$H=0$ 时直接成立，否则除以 $H$。
+\end{proof}
+\begin{lemma}\label{lem:zd-pair-567}
+两个不同本原字符 $\chi,\chi'$ 的导子分别为 $q,q'$。
+设 $m=qq'$，$U\ge1$ 为整数，$\Re w\ge0$，则
 \[
  \left|\sum_{U<n\le2U}\chi(n)\overline{\chi'(n)}n^{-w}\right|
- \le2m(1+|w|).
+ \le 2m(1+|w|).
 \]
-这完整展开 PairSum、PairTwist 和 DualIneq 的纸面机制，
-未使用 GRH 或零点密度结论。
+\end{lemma}
+\begin{proof}
+将两字符提升至模 $m$ 的单位群。CRT 将该单位群分解为
+各素数幂单位群的直积；一个字符即其各分量的乘积。
+每个分量沿降模映射能下降的最小素数幂指数唯一（允许指数0，
+对应平凡群）。降模映射满射：在同一素数的幂之间，
+任一单位代表本身仍与该素数互素；对删去的素数分量取单位1。
+因此最小指数之积唯一确定诱导导子，且下降后的字符唯一。
+若提升相等，则本原性迫使 $q=q'$，又由满射知原字符相同，矛盾。
+所以两提升之商为非主字符。在单位上逆等于共轭，
+非单位上乘积与延拓字符均为零。故 $g(n)=\chi(n)\overline{\chi'(n)}$
+为模 $m$ 非主字符，区间部分和模长至多 $m$。
+以 $A(t)=\sum_{U<n\le t}g(n)$ 部分求和，得
+\[
+ \sum_{U<n\le2U}g(n)n^{-w}
+ =A(2U)(2U)^{-w}+w\int_U^{2U}A(t)t^{-w-1}dt.
+\]
+用 $\Re w\ge0$，模长至多 $m(1+|w|\log2)\le2m(1+|w|)$。
+\end{proof}
+对应 \texttt{duality\_inequality}、\texttt{pair\_sum\_bound}、
+\texttt{pair\_twist\_bound}；本原来源唯一性已在本章展开。
 
 \chapter{检测块计数与四分之一次幂零点密度}
 \label{ch:density-quarter-568}
-固定 CountZBlock.lean、CountZNum.lean、CountZFinal.lean。
-对检测在同一块 $(U,2U]$ 的有限不同本原字符族 $T$，
-选 $\rho_i$ 满足 $\sigma_0<\Re\rho_i<1$、
-$|\Im\rho_i|\le Q$，检测和模长 $\ge1/(2J)$。
-定义 $b_n=m(n)n^{-\sigma_0}$，
-$v_i(n)=\chi_i(n)n^{-(\rho_i-\sigma_0)}$。
-对角 Gram 项 $\le U$。
-非对角项以 $w=(\rho_i-\sigma_0)+
-\overline{(\rho_j-\sigma_0)}$ 应用第567章；
-$\Re w>0, |w|\le1+2Q, m\le Q^2$，
-故模长 $\le8Q^3$（$Q\ge1$）。
-行和 $\le U+8Q^3|T|$。
-第565章的平方系数界及对偶给
+\begin{theorem}\label{thm:zd-box-568}
+存在绝对常数 $C_b>0$，对任意 $Q\ge3$，导子不超过 $Q$ 且
+在 $\Re\rho>399/400,\ |\Im\rho|\le Q$ 内至少有一个零点的
+不同本原 Dirichlet 字符数至多 $C_bQ^{1/4}$。
+\end{theorem}
+\begin{proof}
+先取 $Q\ge20$。采用引理\ref{lem:zd-detect-566} 的 $X,Y,J,N$。
+模1至多一个字符，先移除。给剩余每个字符选一个零点和一个检测块，
+按块分组。固定块 $(U,2U]$，其字符集合记为 $T$，$R=|T|$。
+令 $b_n=m(n)n^{-\sigma_0}$，$v_i(n)=\chi_i(n)n^{-(\rho_i-\sigma_0)}$。
+对角 Gram 项至多 $U$；对不同 $i,j$ 取
+$w=\rho_i+\overline{\rho_j}-2\sigma_0$。
+因 $\sigma_0<\Re\rho_i\le1$，有 $0<\Re w\le1/200$，
+$|\Im w|\le2Q$，所以 $|w|\le1+2Q$。
+引理\ref{lem:zd-pair-567} 给交叉项至多 $8Q^3$（$Q\ge1$）。
+注意每个字符只选一个零点，因而不出现同字符不同高度的交叉项。
+行和至多 $U+8Q^3R$，用引理\ref{lem:zd-dual-567}、
+\eqref{eq:zd-coeff-565} 和检测阈值，得
 \[
- |T|/(4J^2)\le C U^{3/200}
-       +8CQ^3U^{-197/200}|T|.
+ \frac R{4J^2}\le C U^{3/200}+8CQ^3U^{-197/200}R.
 \]
-若 $8CQ^3U^{-197/200}\le1/(8J^2)$，
-即得 $|T|\le8CJ^2U^{3/200}$。
-令 $U=Y2^j$、$X=\lceil Q\rceil$、$Y=X^4$、
-$J=8(\lfloor\log_2 X\rfloor+1)$。
-当 $Q\ge20$，$X\le2Q,J\le32\log Q$，
-$U\ge Q^4$，故 $Q^3U^{-197/200}\le Q^{-47/50}$。
-因对数平方小于任意正幂，充分大 $Q$ 时
-$64CJ^2 Q^{-47/50}\le1$，满足吸收条件。
-块上界 $U\le K=Y2^J\le256 X^{12}\le1048576 Q^{12}$。
-对每个坏字符选一零点和一检测块（第566章），
-按块分组，另加至多一个模1字符。
-使用独立的 $\Re s\ge1$ 非主字符无零定理
-确保所选零点实部 $<1$，得到
+取共同阈值 $Q_0\ge20$ 使对所有 $Q\ge Q_0$，
+$64C(32\log Q)^2Q^{-47/50}\le1$ 且
+$(32\log Q)^3\le Q^{7/100}$。阈值存在，因为对数幂比任意正幂增长慢。
+由于 $X\le2Q$、$J\le32\log Q$、$U\ge Q^4$，
+有 $8CQ^3U^{-197/200}\le1/(8J^2)$。
+这里 $J$ 上界由 $\log2\ge1/2$ 及 $Q\ge20$ 得到。
+故 $R\le8CJ^2U^{3/200}$。
+又 $2^J\le256X^8$，所以 $U\le Y2^J\le2^{20}Q^{12}$。
+对 $J$ 块求和并加回模1，所求字符数至多
 \[
- |S|\le1+8CJ^3K^{3/200}
- \le1+8C(1048576)^{3/200}J^3Q^{9/50}.
+ 1+8CJ^3(2^{20}Q^{12})^{3/200}
+ \le (1+8C(2^{20})^{3/200})Q^{1/4},
 \]
-充分大 $Q$ 时 $J^3\le Q^{7/100}$，
-$9/50+7/100=1/4$，故 $|S|\le C'Q^{1/4}$。
-有界 $3\le Q<Q_0$ 时所有可能模数及字符有限，
-扩大常数即可。这里所计数的是至少一个框内零点
-的本原字符数，不是带重数的零点总数。
-本章与第565--567章恢复 CountZAll 的直接组装
-所需的主要数学机制，标准实部1非消失仍为输入；
-未完成实际 Lean 公理及常量传递闭包检查。
+因为 $12(3/200)+7/100=1/4$。
+对 $3\le Q<Q_0$，全体模数不超过 $\lceil Q_0\rceil$ 的字符数
+至多 $\sum_{q\le\lceil Q_0\rceil}q\le\lceil Q_0\rceil^2$。
+取 $C_b$ 为此数与上式常数的最大值，即统一所有 $Q$。
+\end{proof}
+对应 \texttt{blockCountOf\_statement}、\texttt{numeric\_constants}、
+\texttt{final\_bound\_of\_assembly} 及 \texttt{zero\_density\_box}。
+原 Lean 组装使用非主字符在 $\Re s\ge1$ 无零；
+本纸面证明允许 $\Re\rho=1$，从而不需要此较强输入。
+这是计数具有至少一个坏零点的不同本原字符，不是所有零点的密度定理。
+只使用 Dirichlet 级数定义、Euler 乘积、有限和、CRT 与初等复分析；
+未调用 GRH、增长模数素数分布、例外零点估计或几何供给。
+原 Lean 内核及其传递公理仍未重放；本章是独立的数学替代证明。
 
 \chapter{字符族 Mellin 变换与共同零点的留数非抵消}
 \label{ch:pole-data-residue-569}

@@ -565,3 +565,27 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 参数：0<δ≤1/800，σ=1−1/400+δ，T=Q/2，局部展开误差和零点计数的绝对常数 E,J 显式保留；B=3(E+J/δ)，Aδ=64B+384。统一窗口 x=Y^K、z=x^400、η=x^-2、δ=ε/(1600K)，实截断 z 不取整，有限和按 floor z。第一项≤AY^(3ε/4)，第二项≤AY^(404K)exp(−Y^(ε/6))，第三项≤802。阈值满足 Y^(ε/4)≥3A、第二项≤1/3、Y^ε≥2406、Y≥16。kappaC 取404log Y；kappa4 的4log Y 仅在另一个更强尺度与 0<ε<1/52 的原前提下使用，不能混同。有限分裂符号 G=−S−v tail，tail=−L'/L(1)−P_z。没有在 s=1 直接逐项求导。保留实际无零盒、统一有限和、扭曲本原化、局部展开的经典前件。第43章的 Hadamard 及 Gamma 文献定位仍待补验，未伪造外部书目。本轮没有独立专家复核、Lean 重放或全局无循环认证。
 
 编译证据：实际第137章替换稿 blob 3fbbfe74d377116209b79e9dbe9f71411f512417 与第560章新增片段 blob d2953fdf02465b789ad7245462b341328754f93b 均和实际本地测试源码 Git 哈希一致。XeLaTeX/latexmk 退出0，共6页（2页引用占位、4页证明）；日志无缺字、超宽行、未定义或重复标签，中文字体嵌入及 Unicode 映射通过，文字提取及四页证明缩略渲染目视检查通过。测试 PDF SHA256 e5d8ad6a73e2aae5893c4bf7c59a250280850257c48b0614780c38bc526479c8，日志 SHA256 10d9f2b907463ce222446034bffa5aa64328a996c3885ac5d453b0757db213d6。引用占位只验证排版语法，实际标签已经在固定仓库第38、43章读取核对；不是全文编译。历史第560章 kappa4 段落未在该测试中全量重编。贡献为条件式纸面重构及参数统一，不声称新 GRH 证明。下一步 zero_density_box 的证明链及第43章局部展开上游精确定位；完整中文 PDF 与专家复核仍未达标。
+
+
+## 统一合稿阶段06（v0.121）：零点盒计数独立证明与去重
+
+基线 6cf9835d5648b049b045c29476a0d02101d93236。原第121章和第565—568章存在两套截断计数证明。保留原编号及原标签，以565—568章的四引理及定理 thm:zd-box-568 为唯一详细证明，121章改为计数接口。569—572章原文字节不变。新章文件 blob 1fc0f94e9d70ec1d18991e562861fbbbf3d1d097；121章 blob 3fe5a7ec145ba4e768e8190e7ef8ae20e682981f。第35、559章原有输入现可由该定理提供（实际扭曲本原性及其他筛选输入仍需分别检查）。不增加文件或章数。
+
+| 固定源文件（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| CountZDefs.lean | 3969c470a932b535ac5318bbd06ad59b39b6ce37 | 565—568 定义与量词 |
+| CountZMoll.lean | 695887c563f93af1e9b005e4eb49336710efa378 | 565 mollifier_identity、coefficient_square_bound；除数界直接自证 |
+| CountZDetect.lean | 2ffebebe6a5054dbdf724750e312d1199a497802 | 566 zero_detection；较紧的尾项 |
+| CountZDual.lean | d48f134703bca4d6d18eae55220aef0077972906 | 567 duality_inequality |
+| CountZPair.lean | b63ed7d2bf0182fc97e7224e2fc8d432b9c1d20b | 567 pair_sum_bound，CRT 与导子唯一性 |
+| CountZTwist.lean | a4a026dcec6190158e35f297b9d92465f2c4b5cc | 567 pair_twist_bound，连续部分求和 |
+| CountZBlock.lean | 35d9ee9d0b4bd41289b802707d9f32f139383ede | 568 blockCountOf_statement |
+| CountZNum.lean | 5b0665a4e4ed2e6e6cbeb516a1061445c6d5d68a | 568 numeric_constants |
+| CountZFinal.lean | 2ad2aed402df5c9d2d56f604aa7e763bd716966b | 568 final_bound_of_assembly |
+| CountZAll.lean | 05913e317e80aa22414e39b3dbdb2be45507c2f9 | 568 zero_density_box |
+
+关键差异：原 BlockCount 前件要求 Re ρ<1；纸面证明只需 Re ρ≤1，由 Euler 乘积得到。检测阈值 1/(2J)，X=ceil Q、Y=X^4、J=8(floor log2 X+1)、N=2^J；Y|P|≤2X^(-3/2)<1/2。系数平方和 C U^(-197/200)，C 为有限素数常数乘积的平方；不调用源 FX.divisor_weight_bound。交叉项 8Q^3、行和 U+8Q^3R；64C(32 log Q)^2 Q^(-47/50)≤1 与 (32 log Q)^3≤Q^(7/100) 为共同阈值；块上界 2^20 Q^12，终端指数 9/50+7/100=1/4。常数 C_b=max(ceil(Q0)^2,1+8C(2^20)^(3/200))。原 Lean 证明项未改动或重放。
+
+文献实际核对 NIST DLMF 25.15.1、25.15(i)、25.15.2（2026-11-24），用于定义、解析识别与 Re s>1 无零；没有引用未经确认的定理。数学依赖仅为有限和、CRT、除数分解、部分求和、Euler 乘积与初等复分析；不使用 GRH、相对 PNT、Siegel 零点或几何供给。在传统数学证明层面，该特定盒计数已重构，不声称全部零点密度或全局 GRH 已证。原 Lean 传递公理尚未审计；专家复核未进行。
+
+实际编译：第121章及完整565—568章联合 XeLaTeX/latexmk 退出0，共5页，所有新增引用真实解析，无缺字、超宽行、未定义或重复标签，中文字体嵌入及 Unicode 映射通过，缩略渲染目视检查通过。四章片段 blob fb9d88aebb94d0b8392cbf0592b50aa9fc7ff7ed 与121章 blob 均与本地测试一致。PDF SHA256 5de592d2efe5297ff0f531ad2ef065d696e0e1856730d07f8394faf4683778b8，日志 SHA256 f1663a9bcb67ccc7fec1353c24e41a10e89d9fadcf6e48a9b40bff2c32322d3f。非整本编译。贡献为纸面整理、移除不必要强前提与消除重复；无新 GRH 声明。下一轮优先 PNTAPRelW、ExcBound、ZFRDirichlet 的实际输入核查。
