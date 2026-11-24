@@ -1,0 +1,265 @@
+% Batch 84: stable rank density, Euler products, theta convergence and terminal branches.
+\chapter{稳定秩条件及等秩反例的局部隔离}
+\label{ch:stable-rank-517}
+固定 Formalism/UnipotentAdelicQuotients/SiegelWeilUnitaryConvergent.lean、
+AdelicAnalysis/Imports.lean、SiegelDensitiesOfHermitianForm.lean。
+这里 HeckeCharacterZeroLocus.SiegelWeilU.SiegelWeilUnitaryConvergent
+不同于 GlobalTheory.Published 同名命题。
+前者是每个非退化 Hermitian 空间的 FinVol 与 SiegelDensities 的合取。
+FinVol 对 Haar 测度、基本域提供存在性与有限体积；
+SiegelDensities 只对 $2n<M$ 且非退化目标 $T$ 断言连续密度、
+Multipliable 及平均值乘积等式，且无穷处有 IsSmoothCc，
+不只是 RapidDecay。
+若 $2n<M$，则 $n=0$ 或 $n+2\le M$：
+$n\ge1$ 时 $M\ge2n+1\ge n+2$。
+源码 siegelDensities 正用此条件调用
+siegel\_weil\_measure\_of\_rank\_small\_or\_zero。
+相反 LocalInductionFinitePlace.lean 中 SchwartzBruhatConvergence
+允许 $n\le M$，并要求所有相关纯张量的局部积分乘积可乘。
+第211章取 $n=M=1$，不满足上述稳定秩条件。
+这严格排除将该例直接代入 SiegelDensities 或 SWMeas 稳定秩定理。
+但限制一个错误的全称命题并不自动证明其限制版；
+必须另给独立证明。第518--521章展开已读的稳定范围实际机制。
+不能以名称相同、导入文件或搜索未命中断言传递依赖隔离。
+
+\chapter{Hermitian 分裂与保持秩差的测度归纳}
+\label{ch:sw-rank-induction-518}
+固定 SiegelWeilMeasureOfRankSmallOrZero.lean 及
+LocalDensitiesBoundedAlmostAll.lean。
+令 $E/F$ 为 CM 二次扩张，$\sigma$ 为非平凡共轭。
+非零维非退化 Hermitian 形式 $h$ 必有 $x$ 使 $h(x,x)\ne0$。
+否则展开 $h(x+y,x+y)$ 得 $h(x,y)+h(y,x)=0$；
+选 $c\in E$ 满足 $\sigma(c)\ne c$，再展开 $h(cx+y,cx+y)$，
+得 $\sigma(c)h(x,y)+c h(y,x)=0$，相减得
+$(\sigma(c)-c)h(x,y)=0$。故 $h=0$，矛盾。
+自配对固定于 $\sigma$，故其值 $t$ 来自 $F^\times$。
+对该向量 $x$，任意 $y$ 可分解为
+$x\,h(x,y)/t+(y-x\,h(x,y)/t)$，第二项正交于 $x$。
+正交补非退化：若其向量与补空间及 $x$ 均正交，
+则与全空间正交，故为零。
+选基得到合同块对角 $\operatorname{diag}(t,T_1)$，
+行列式为 $t\det T_1$，非零。
+实际 swMeas\_all 对目标秩归纳：
+$n=0$ 调 rank\_zero；目标秩 $n+1$ 时 $M\ge n+3$。
+先分裂目标为上述块，再分两种情形。
+若环境形式 $J$ 表示 $t$，同理分裂
+$J\simeq\operatorname{diag}(t,J_1)$，环境剩余秩 $M-1$；
+$n+2\le M-1$，故归纳可用。
+再调用 add\_rank\_one\_block 及两个 congruent 运输定理。
+若 $J$ 不表示 $t$，则调用 block\_one\_of\_not\_represented；
+不能因没有全局表示就自动认为每个局部纤维为空。
+此章恢复秩差保持与分支逻辑，后者仍依赖实际局部整体定理，
+rank zero、rank one、合同变换的测度等式也仍为真实输入。
+
+\chapter{好处局部密度的二次误差归纳}
+\label{ch:sw-good-mass-519}
+固定 LocalDensitiesBoundedAlmostAll.lean 的 arith、key。
+设 $q\ge1$，$k\ge2$，
+$|x-1|\le2/q^k$，$|y-1|\le C/q^2$。
+令 $e=q^{-2}\le1$。利用
+$xy-1=(x-1)(y-1)+(x-1)+(y-1)$，得
+\[
+ |xy-1|\le2|C|e^2+2e+|C|e
+ \le(3|C|+2)q^{-2}.
+\]
+该估计不需要 $x,y$ 为正数。
+源 key 在 $n=0$ 时局部纤维为单点的归一化测度，
+格子为全空间，质量1，故 $C_0=0$。
+目标秩 $n+1$ 时先分裂目标 $(t,T_1)$。
+对几乎所有有限处，真实
+local\_densities\_congruent\_target\_almost\_all、
+local\_gram\_fiber\_measures\_agree\_almost\_all
+将环境换成 $\operatorname{diag}(t,1_{M-1})$；
+这不是全局合同，也不预设全局 $J$ 表示 $t$。
+local\_densities\_block\_one\_almost\_all 将质量分为
+秩一质量 $x_v$ 及剩余目标秩 $n$ 的质量 $y_v$。
+rank\_one\_local\_density\_almost\_all 提供误差
+$2/q_v^k$，实际秩界保证 $k\ge2$；
+非零 $t$ 在几乎所有处为整单位。
+有限多个 cofinite 条件交仍 cofinite，
+故对所有标准局部测度及指定纤维族统一成立。
+归纳 $C_{n+1}=3|C_n|+2$，取 $C_0=0$ 得
+$C_n=3^n-1$（直接归纳）。
+于是 $|a_v-1|\le(3^n-1)/(N v)^2$ 在好处成立，
+其中 $a_v$ 为局部格子质量的实数值。
+这是基于上述局部输入的可选显式常数，
+源结论只要求存在常数。坏处需另证明质量有限。
+真实秩一计数和局部测度相等接口尚未逐条重证，
+不能把本估计扩到 $n=M$。
+
+\chapter{绝对可和质量、零因子与有限处重标度}
+\label{ch:sw-euler-rescale-520}
+固定 EulerProductLocalDensitiesConverges.lean、
+SummableOneDivAbsNormSq.lean、SiegelDensitiesOfHermitianForm.lean。
+每处局部格子紧，纤维测度局部有限，故质量有限。
+设 $q_v=Nv$。每个有理素数 $p$ 上方至多 $[F:\mathbb Q]$
+个素理想，且 $q_v=p^{f_v}\ge p$，
+故 $\sum_v q_v^{-2}\le [F:\mathbb Q]\sum_{m\ge2}m^{-2}<\infty$。
+实际源用理想范数级数的可和性限制至素理想。
+结合第519章，有限坏处不影响可和性，得
+$\sum_v|a_v-1|<\infty$。
+若 $a_v\ge0$，除有限处外 $|a_v-1|\le1/2$，
+故尾部正且 $|\log a_v|\le2|a_v-1|$。
+有限子集网的尾乘积收敛至正有限值。
+若坏处有零因子，则全乘积收敛至0，
+不能把 Multipliable 误读为乘积非零。
+若各因子非零，则全积正且有限。
+对复因子 $x_v$，只要在有限集外等于 $a_v$，
+即有无条件乘积收敛；有限复因子可为零。
+源 rescale\_tprod 设 $r_v\ge0$ 且几乎处处为1，
+$a\prod_v r_v=1$。取有限集 $S$ 含所有非平凡 $r_v$，
+对任意有限 $T\supset S$，
+$\prod_{v\in T}r_vx_v=(\prod_{v\in S}r_v)\prod_{v\in T}x_v$。
+令 $T$ 在有限子集网趋向全体，连续乘法给
+\[
+ (a y)\prod_v(r_v x_v)=y\prod_v x_v.
+\]
+无需除以可能为零的 $x_v$。
+实际密度从标准测度到自对偶测度以
+$r_v=c_v/e_v$、$a=c_\infty/e_\infty$ 重标度，
+单位乘积条件保证全局因子抵消。
+分母测度比例非零是源 unit\_product\_closure\_properties 的输入。
+不能把局部质量有限直接当作绝对可和。
+
+\chapter{Euler 测度的纯张量积分与块归纳}
+\label{ch:sw-pure-integral-521}
+固定 IsEulerProd.lean、EulerProductLocallyFinite.lean、
+SiegelWeilMeasureAddRankOneBlock.lean。
+IsEulerProd 不仅断言 $\sum|a_v-1|<\infty$，
+还要求所有足够大的有限处集合 $S$ 上纯非负函数积分
+等于有限乘积乘尾部质量；此等式本身是实质几何条件。
+若 $\Phi_v=1_{L_v}$ 在有限集外成立，
+adelic 点在几乎所有处属于 $L_v$，
+则逐点有限乘积等于
+$1_{\operatorname{intOff}S}(X)\prod_{v\in S}\Phi_v(X_v)$。
+若 $X$ 不在 intOff，至少一个外部因子为0，
+且全部非1因子仍有限，故有限乘积确为0。
+设 $P$ 投影到无穷处与 $S$ 处，
+$\mu_S=P_*(I|_{\operatorname{intOff}S})$。
+将纯非负公式用于矩形指标函数得
+$\mu_S(A_\infty\times\prod_{v\in S} A_v)
+=c_S\mu_\infty(A_\infty)\prod_{v\in S}m_v(A_v)$，
+$c_S=\prod_{v\notin S}a_v$。
+局部测度 sigma 有限且 $c_S<\infty$，
+可取可数有限测度矩形覆盖；矩形唯一性给乘积测度等式，
+包括 $c_S=0$ 时由可数覆盖得零测度。
+各测试函数连续紧支撑，局部有限性给可积。
+有限乘积的绝对值积分由 Tonelli 有限，
+故 Fubini 适用复值乘积，得到
+$\int\Phi\,dI=(\int\Phi_\infty\,d\mu_\infty)
+\prod_v\int\Phi_v\,dm_v$。
+源 euler\_int 正通过 integral\_box 及上述指标识别实现。
+在 blockOne\_step，先合并秩一、低秩、标量乘积、
+局部密度及正交和公式的有限坏处集。
+局部积分缩放为 $c_v^n$，无穷处为 $c_\infty^n$；
+因 $c_\infty\prod_{v\in S}c_v=1$，有限部分尺度抵消。
+尾部质量 $a_v=b_vd_v$，两族均绝对偏离1可和，
+有限子集乘积极限与乘法连续性给
+$\prod_{v\notin S}a_v=(\prod b_v)(\prod d_v)$。
+因此在实际 rank-one thetaMeas 分解与局部 product 公式条件下，
+完成 IsEulerProd 的归纳组装。
+这里不是从局部密度估计单独推出全局测度等式，
+lintegral\_thetaMeas\_block\_one\_eq\_rank\_one 等仍待审。
+
+\chapter{Siegel 锥积分的前缀指数判据}
+\label{ch:theta-cone-522}
+固定 LintegralSiegelConeInvModulusLtTopWeil.lean、
+LintegralSiegelTorusConeModulusLtTop.lean。
+对 $c>0$，锥 $C_r$ 为 $t_i>0$、
+$t_i\ge c t_{i+1}$、$t_{r-1}\ge c$ 的集合。
+若 $r=0$，空乘积为1，零维积分有限。
+令 $A_j=\sum_{i=0}^j a_i$。
+若每个 $A_j<0$，则
+$\int_{C_r}\prod_i t_i^{a_i-1}dt<\infty$。
+证明：$r=1$ 时积分为 $c^{a_0}/(-a_0)$。
+$r\ge2$ 时对固定尾部 $y\in C_{r-1}$，
+第一变量积分
+$\int_{cy_0}^\infty x^{a_0-1}dx
+=c^{a_0}y_0^{a_0}/(-a_0)$。
+故降维指数为 $(a_0+a_1,a_2,\ldots)$，
+新前缀正是原 $A_1,A_2,\ldots$，仍负。
+非负可测函数的 Tonelli 及有限归纳给结论，
+不要求每个单独 $a_i$ 为负。
+实际模函数指数取 $f=[F:\mathbb Q]>0$，
+$a_i=fd-2f(m-2i-1)$，
+其中 $m$ 是环境秩，$d$ 是增长次数。
+直接求和给
+\[
+ A_j=f(j+1)\bigl(d-2m+2(j+1)\bigr).
+\]
+若 $d<2(m-r)$，则 $j+1\le r$ 给 $A_j<0$。
+代入 $d=2n$，充分条件 $n+r<m$。
+边界 $n+r=m$ 时最后前缀为0，不能沿用此证明。
+事实上对该单项式积分，若某前缀非负，
+此前前缀均负则逐级积分到该处时一维积分发散；
+因此严格指数不等式有实质意义。
+真实 WeilThetaConvergence 的 $r$ 为 Witt frame 列数，
+$r\le\operatorname{wittIdx}V$，若 Witt 指数0则 $r=0$。
+故源给出的各范围条件正好进入此锥积分判据。
+
+\chapter{Weil--Siegel 公式的收敛与退化系数分支}
+\label{ch:sw-theta-formula-523}
+固定 WeilThetaConvergenceOfSiegelSet.lean、
+FockAnisoFree.lean、SiegelFormulaThetaOfSchwartz.lean、
+WeilSiegelFormula.lean、SiegelDeg.lean。
+实际 weilThetaConvergence\_of\_siegelSet 先取 Witt frame，
+SiegelSetUnitary 给紧集、覆盖、测度控制及共轭控制。
+对纯 Schwartz 函数取连续性与 torusPower 上界，
+用 $pak=a(a^{-1}pa k)$ 将非环面参数限制到紧集。
+由 quotient 覆盖积分上界和 Siegel 集测度控制，
+绝对 theta 积分至多为有限常数乘第522章锥积分。
+这恢复收敛估计链，不自行证明 Siegel 集覆盖或 theta lattice 上界。
+Sw47.weilUnitary 由 WeilThetaConvergence 与 WeilSiegelFormula
+经 weilSiegelFormulaUnitary\_of\_two 组装：
+前者给连续半范数控制及 theta kernel 可积；
+后者给严格 $2A.rank<B.rank$ 范围内余类和等式。
+实际 siegelFormula\_theta\_of\_schwartz' 构造标准酉群 chart、
+转移 Weil datum、平移加性特征、逆乘法特征，
+验证 Levi、unipotent、Weyl 三项作用。
+余类双射由群同构及子群的精确对应给出；
+左不变函数在每个余类上的值相同，因此可重索引和。
+若为可和族，有限子集网在双射下共终，和保持；
+不能只凭重索引证明可和。
+真实收敛调用 siegel\_eisenstein\_convergent，
+使用 $(A.rank)/2<\Re s_0$（由严格秩界给出）。
+随后 hSieg 的标准公式、thetaKO 与 Schwartz 和识别给积分等式。
+另一支 WeilSiegelFormula := head\_of\_deg siegelDeg。
+siegelDeg 先对奇异 Hermitian 目标做合同块正规形，
+用 frameIntegral、Whittaker coefficient 的合同不变性及
+拉回保持假设，分成存在满秩表示与不存在满秩表示。
+前者调用 siegel\_weil\_rank\_coefficient，后者调用
+frame\_integral\_eq\_coefficient\_nonrepresented。
+不能将奇异目标无条件换为非退化目标；
+这两个底层系数定理及 head\_of\_deg 仍需展开。
+
+\chapter{终端三支及 VWin 的实际依赖验收边界}
+\label{ch:sw-terminal-boundary-524}
+固定 TheoremKOfMod.lean、TopMainZj.lean 及第516章终端入口。
+SW.siegelWeilUnitaryConvergent 的直接证明是
+finVol\_unitaryGroup 与 siegel\_densities\_of\_hermitian\_form，
+后者明确 $2n<M$，已追至稳定秩归纳及好处估计。
+Sw47.weilUnitary 的直接链为第523章，仍须追系数证明。
+第三支 ThKR.theoremK\_head2 := theoremK\_head2\_of\_mod modSt2，
+其 Tr.closeSph 输入 kCoinv、soCoinv、ramifiedMultiplicityOne、
+finRam、finSplit、sphTri、finInert、局部 lift 与实群 Lie/K 数据、
+Siegel 集、EisBL、SiegelWeilStd、WeilEx。
+上游 EveryCharacterOfLiteratureOfVWin 的 siegel\_weil\_std\_of\_literature
+名称检索指向 PositivityTheory.SiegelWeilFormula.Fin.siegelWeilStd，
+尚未读取其证明体。不能将第三支与第一支同名命题混同。
+TopMainZj 的 v\_window\_of\_depth\_zero\_residual\_bc\_cm
+调用 v\_window\_of\_literal\_automorphy\_n，提供四组输入：
+18项 local inputs；15项 automorphic inputs（含 bc、gal、
+Clozel purity、cohomological、Artin、Berger）；
+Galois cohomology；11项 CM/abelian inputs
+（含 periodComparison\_holds、crystallineSmoothLift、GaussManin、
+SerreTate、CM 与 zeta 函数方程）。
+本轮只确认直接调用及稳定秩数学机制。
+第211章等秩反例仍有效；未证明三条支路或 VWin 的完整传递常量
+均不依赖 SchwartzBruhatConvergence，也未证明它们依赖该命题。
+后续优先审 rank\_one 局部质量、blockOne\_step 的
+thetaMeas 分解、head\_of\_deg、rank\_coefficient、
+siegelWeilStd、Tr.closeSph、v\_window\_of\_literal\_automorphy\_n。
+同时保留 RowSrc、BaseChangeN、Harris--Taylor、FixK/GeoStep、
+CovDesc、ChartBij、PD.invdR 等未闭合依赖。
+未重读原 PDF，未执行独立 Lean kernel replay、公理审计或 XeLaTeX 编译。
+本中文重构尚未独立证明 GRH。
