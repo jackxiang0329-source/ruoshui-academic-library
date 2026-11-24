@@ -1,0 +1,256 @@
+% Batch 75: HT injection, compatible lifts, and rational comparison.
+\chapter{比较单射的真实入口及顶次非消失}
+\label{ch:ht-inj-top-445}
+固定 HodgeTateResidues/SumCoord.lean、KProps.lean、HtOf.lean。
+实际 inj\_of 接受 HTPre $P$、EtSide $E$、KTop、KForm
+和每个模型存在相容的整系数单位类。
+其输出为每个光滑模型所有次数的 P.Inj，
+以及每个连通模型的 P.Top；不调用 Surj、HTBij 或 rank\_equality。
+KTop 是关于 tautological line 的明确非消失命题：
+对连通相对维数 $d$ 的模型泛纤维及其 dlog 第一 Chern 类 $c$，
+$c^d\ne0$。不能只凭 $c\ne0$ 得 $c^d\ne0$；
+例如代数 $K[x]/(x^2)$ 中 $x$ 非零而 $x^2=0$。
+源 top\_ne 先由射影模型取 tautological line 的 D，
+检验 etale 及覆盖见证，取 rootsEx、P.first\_chern\_class\_exists，
+得到整系数 $v\in T^2$ 及 $c\in H^{1,2}$。
+约定 $H^{a,n}$ 对应源 Hdg q a n。
+定义纯权条件
+\[
+ P_a(v,\varphi)=\iota_K(\varphi(c)),\qquad
+ P_b(v,\psi)=0\quad(b\ne a).
+\]
+这里第一式中的 $v$ 表示整类在有理上同调中的像；
+第一 Chern 类满足 $a=1,n=2$ 是 P.c1 输入。
+若 $v,w$ 分别为纯权 $a,b$，且有整 cup 见证 $z$，
+由 P.cup 展开为各 $p+q=a+b$ 的有限双基和。
+非零项只能 $p=a,q=b$，KForm.bilin 与双基展开给
+$P_{a+b}(z,\varphi)=\iota_K(\varphi(c\cup c'))$。
+若总权不同，全部项至少有一因子为零，故 $z$ 纯权 $a+b$。
+从 P.one 给纯权0单位类，反复用 E.cup\_ex
+取得 $w_d\in T^{2d}$ 对应 $c^d$，包括 $d=0$。
+KTop 给 $c^d\ne0$，延拓该非零向量为基，
+取对偶泛函 $\varphi(c^d)=1$，
+故 $P_d(w_d,\varphi)=1\ne0$。
+这是 top\_ne 的数学机制，不把 KTop、cup\_ex 和 Chern 纯权当成已证的几何定理。
+
+\chapter{有理化及配对的杯积收缩恒等式}
+\label{ch:ht-cup-contract-446}
+固定 SumCoord.lean 的 toV\_ex、key1、abs1、abs2、key0。
+设 $F=\mathbb Q_\ell$，$C=\mathbb C_\ell$，
+$T^i$ 为 $\mathbb Z_\ell$ 模，$V^i=F\otimes T^i$。
+任意 $v\in V^i$ 为有限纯张量和
+$\sum_t a_t\otimes x_t$。取共同非零整分母 $\zeta$，
+使 $\zeta a_t\in\mathbb Z_\ell$，则
+$\zeta v=1\otimes\sum_t(\zeta a_t)x_t$。
+不要求 $T^i$ 无挠，也不需要无限和。
+固定整类 $y\in T^j$、$g\in V^{i+j}$ 和 $F$ 线性泛函 $f$；
+假定对每个 $x\in T^i$，有整 cup 见证
+$w=x\cup y$ 的有理像等于 $f(x)g$。
+对 $\zeta v$ 应用 P.cup 并由线性提取 $\iota_F(\zeta)$，
+它非零故可约去，得到
+\[
+ \iota_F(f(v))P_d(g,\phi)=
+ \sum_{p+q=d}\sum_{s,t}
+ P_p(v,b_{p,s}^*)P_q(y,b'_{q,t}{}^*)
+ \iota_K\!\left(\phi(b_{p,s}\cup b'_{q,t})\right).
+\]
+这里两个基分别属于 $H^{p,i}$、$H^{q,j}$。
+所有求和有限，权为自然数，故反对角线有限。
+若 $\sum_k z_k P_p(v_k,\psi)=0$ 对给定 $p$ 的所有 $\psi$ 成立，
+则在该 $p$ 的全部项乘 $z_k$ 后求和为零。
+若 $q>j$，P.fin 给 $H^{q,j}=0$，
+对偶基指标为空，该项也为零。
+于是若每个 $p+q=d$ 至少满足上述二条件之一，
+\[
+ \left(\sum_k z_k\iota_F(f(v_k))\right)P_d(g,\phi)=0.
+\]
+这恢复 key0。注意当 $P_d(g,\phi)=0$ 时不能除；
+下一章专门处理其非消失及 Galois 运输。
+
+\chapter{连通模型的顶次 Galois 运输和对偶分离}
+\label{ch:ht-conn-inj-447}
+固定 SumCoord.lean 的 conn0、coords0 与 inj\_of。
+源 M.Dual d 给顶次数 $D=2d$ 以上消失，
+并对 $i+j=D$ 给有限族 $g_s\in V^D$ 张成 $V^D$，
+任两 $g_{s_0},g_s$ 有 Galois 运输及标量关系，
+以及由整 cup 见证产生的泛函族张成 $(V^i)^*$。
+这些比一个抽象完美配对更具体，尤其应保留运输与整类条件。
+由第445章存在 $v,\phi$ 使 $P_d(v,\phi)\ne0$，
+将 $v$ 按 $g_s$ 展开，至少一个 $g_{s_0}$ 的配对值非零。
+设实际运输关系 $\sigma g_{s_0}=\zeta g_s$。
+P.equi 给
+\[
+ \chi(\sigma)^d P_d(\sigma g_{s_0},\phi)
+   =\sigma_C(P_d(g_{s_0},\phi)).
+\]
+若 $P_d(g_s,\phi)=0$，左边为零，
+右边由域自同构的单射性却非零，矛盾。
+因此同一个 $\phi$ 对所有 $s$ 均非消失；
+并未假定 $g_s$ 是同时特征向量。
+对任意 cup 泛函 $f$ 及其见证 $g_s,y$，
+第446章给 $\sum_k z_k\iota_F(f(v_k))=0$。
+定义 $F$ 线性（经 $\iota_F$）的函数
+$f\mapsto\sum_k z_k\iota_F(f(v_k))$。
+该函数在给定张成族为零，故在整个对偶空间为零。
+取 $f=v_m^*$，得 $z_m=0$ 对每个 $m$ 成立。
+因此对 $i\le2d$ 取 $j=2d-i$，
+假设所有权的配对关系消失便满足 key0，
+得到 P.Inj。若 $i>2d$，由 Dual 的消失，$V^i=0$。
+对于 P.Top 只要求顶次数权 $d$ 的关系消失：
+此时 $j=0$，若 $p+q=d$ 且 $q=0$，则 $p=d$，
+其余 $q>0$ 的项由权超次数消失。
+同一 conn0 得顶次权 $d$ 的单独单射性。
+无须把 Top 的单一权单射误作所有次数的比较满射。
+
+\chapter{从连通分支下降到任意光滑模型}
+\label{ch:ht-inj-descent-448}
+固定 SumCoord.lean 的 red\_sum、reduce。
+源 E.comp 给有限个连通光滑模型 $Q_s$，
+拉回 $u_s^*:V^n(M)\to V^n(Q_s)$ 联合单射。
+设 $v_k$ 是 $V^n(M)$ 的 $F$ 基，$e_{s,j}$ 是各分支基，
+令 $A_{(s,j),k}=e_{s,j}^*(u_s^*v_k)$。
+联合单射即 $A$ 在 $F$ 上列独立。
+若域嵌入 $F\hookrightarrow C$，则任一非零满列秩子式
+在 $C$ 中仍非零，故扩张后联合单射仍成立；
+零列情形自动成立。这里映射的目标是 $F$ 空间，
+不同于第438章目标先在扩域上的反例。
+设 $\sum_k z_kP_a^M(v_k,\psi)=0$ 对所有 $a,\psi$。
+取 $\psi=\varphi\circ u_{s,H}^*$，由 P.nat，
+$\sum_k z_kP_a^{Q_s}(u_s^*v_k,\varphi)=0$。
+按 $e_{s,j}$ 展开，
+\[
+ \sum_j\left(\sum_k z_k\iota_F(A_{(s,j),k})\right)
+      P_a^{Q_s}(e_{s,j},\varphi)=0.
+\]
+由第447章连通模型的 P.Inj，括号全零。
+故 $\iota_F(A)z=0$，扩域单射给 $z=0$。
+这恢复 reduce 及 inj\_of 的全部后段。
+实际 EtSide.comp 的连通分支模型构造、EtSide.dual 的
+顶次运输及整 cup 泛函张成仍是未核尽的几何输入。
+比较的自然性由预比较 HTPre 提供，而不是由其逆推出。
+
+\chapter{统一滤过位移与相容提升族}
+\label{ch:ht-lift-449}
+固定 ExistsIsLiftOfEtP.lean、Half1.lean、EpsTA.lean。
+源 Ex.Lvl $N,j,n$ 包含两条：
+第 $n$ 层比较核经位移 $N$ 消失；
+每个目标元素 $y$ 在乘 $t^N$ 后可从滤过 $N$ 提升。
+lvl\_all 对固定模型和次数先取同一个 $N$，再对所有 $n$ 成立。
+其实际证明依赖 atlas、Rees.inj'/surj'、
+global\_of/local\_of 及 $\epsilon.\mu$ 与 $t_A$ 的关系。
+EpsTA 使用 $t_A=\mu u$ 及 $\mu$ 属滤过理想得 TFil；
+此处不重新证明真实 $\mu$ 单位因子定理。
+抽象地设 $A_{r,n}$ 为滤过层源群，$B_{r,n}$ 为目标，
+$\beta_{r,n}:A_{r,n}\to B_{r,n}$ 与位移 $S^N$
+及降层 $\pi_n$ 交换，目标从权0位移为 $T^N y_n$。
+给相容族 $y_n$，逐层任选 $x_n\in A_{N,n}$
+满足 $\beta_{N,n}(x_n)=T^N y_n$。
+则 $\beta_{N,n}(\pi_n x_{n+1}-x_n)=0$。
+统一核消失给 $S^N(\pi_n x_{n+1}-x_n)=0$，
+所以 $x'_n=S^Nx_n$ 满足 $\pi_n x'_{n+1}=x'_n$，
+且 $\beta_{2N,n}(x'_n)=T^{2N}y_n$。
+不需要原 $\pi_n$ 满射，也不直接假定逆极限正合。
+相同目标的两个同权提升之差处在比较核；
+同一个位移 $N$ 将两者变为相同。
+若只能逐层选择不同 $N_n$ 而无统一界，
+不能推出固定权上的相容族。
+这就是 fam\_ex、eq\_of、exists\_isLift\_of\_etP、
+shS\_eq\_of\_isLift 的核心代数论证。
+真实统一 Rees 界及滤过降层交换仍待进一步审计。
+
+\chapter{Half1 与 Half2 的提升独立性及有理配对}
+\label{ch:ht-pre-450}
+固定 Half1.lean、H1LiftNaturality.lean、
+GTSmul.lean、HalfGaloisOfCompatible.lean。
+Half1 给 comp/ex/uniq/add/smul/sh/gal/nat/cup/one/
+first\_chern\_class\_exists/c1 十二项；Half2 给从相容族
+到各权对偶泛函的取值 $\gamma$ 及相应相容性。
+设 $x,x'$ 为同一整类 $v$ 的提升，权分别 $r,r'$。
+将它们各位移 $r'$ 和 $r$ 到共同权 $r+r'$，
+再以 Half1.uniq 给的 $k$ 位移，两提升相等。
+Half2.sh 保持每次位移的 $\gamma_a$，
+故原 $\gamma_a(x)=\gamma_a(x')$。
+这证明 GTSmul.indep，不要求原提升唯一，
+也不要求 $\gamma$ 在任意非相容族上位移不变。
+固定一族可选提升 $x_v$，定义 $g_a(v)=\gamma_a(x_v)$。
+加法及整系数线性可用同权的 $x_v+x_w$ 与 $c x_v$
+作为新提升，再由独立性得
+$g_a(v+w)=g_a(v)+g_a(w)$、
+$g_a(cv)=\iota_F(c)g_a(v)$。
+因此定义
+$P_a(q\otimes v,\phi)=\iota_F(q)g_a(v)(\phi)$。
+平衡关系
+$P_a(qc\otimes v,\phi)=P_a(q\otimes cv,\phi)$
+来自上式，故张量积泛性质给良定义有理配对。
+对偶变量的 $K$ 线性由 Half2.lin' 给出；
+自然性、杯积及单位性通过合法提升与独立性传递，
+非光滑模型源 hP 定义为0，不参与几何比较结论。
+KFin 与 DlogClassExistsUnique 用于 HTPre.fin 和 Chern 存在。
+此证明恢复 pre\_of 的抽象组装，不能反过来证明 Half1/Half2。
+
+\chapter{Galois 权抵消及除幂格的相容性}
+\label{ch:ht-half2-gal-451}
+固定 GTSmul.lean、CrisSurj.lean、LvLink.lean、
+LatLink.lean、PowZeroSmul.lean。
+源 Half1.gal 将权 $r$ 提升送到
+$\chi(\sigma)^r\sigma v$ 的提升；Half2.gal 在
+GTSmul.gT\_act 的 e2 中给出
+\[
+ \chi(\sigma)^a\gamma_a(\sigma x)
+    =\chi(\sigma)^r\sigma_C(\gamma_a(x)).
+\]
+将 $\gamma_a(\sigma x)=\chi(\sigma)^r g_a(\sigma v)$
+代入后约去非零 $\chi(\sigma)^r$，得
+$\chi(\sigma)^a g_a(\sigma v)=\sigma_C(g_a(v))$。
+这里所有标量经相应域嵌入进入 $C$；不能约去零标量。
+有理张量后用 $\sigma_C$ 固定 $F$ 得 P.equi。
+
+LatLink.dp\_of\_char 的形式证明如下：
+设 $g:B\to B'$ 运输除幂理想 $J$ 到 $J'$，
+且 $B'$ 为特征0域上的代数。
+对 $x\in J$，除幂公理给
+$n!\gamma_n(x)=x^n$，故
+$n!g(\gamma_n(x))=g(x)^n=n!\gamma'_n(g(x))$。
+因 $n!$ 在 $B'$ 可逆，约去得除幂相容。
+理想运输由 $J=I B$、$J'=I'B'$ 及生成元的交换关系得到。
+不能在任意正特征目标环应用该约分。
+源 LatLink.levHyp\_ex、lev\_good、levSys\_good
+依赖真实格界、$A_{\rm cris}$ 包含、除幂封闭、
+Galois/降层保持及相容 period 唯一存在性。
+LvLink 调用 lvEx\_of 与 levSys\_ex；
+CrisSurj.br 另需 theta 核、满射和 cyclotomic period 变换。
+PowZeroSmul 的乘积相容用两提升的分母指数 $e,e'$ 相加，
+因 $\ell^{e+e'}=\ell^e\ell^{e'}$；
+滤过移位恒等式
+$(r-a)+k=(r+k)-a$ 需 $a\le r$，
+双积 $(r-a)+(r'-a')=(r+r')-(a+a')$
+需各自权界。不能任意使用自然数截断减法。
+这仅重构具体代数接口，不声称真实格塔已独立证明。
+
+\chapter{第一 Chern 类滤过首项与比较单射验收}
+\label{ch:ht-inj-audit-452}
+固定 FirstChernHodgeTateCompat.lean 的 dlog\_sub、dlog\_mem。
+设 $J$ 带除幂 $\gamma$，$v=1+x$ 且 $x\in J$。
+有限截断 dlog 的第一项为 $\gamma_1(x)=x$，
+其余项为整数系数乘 $\gamma_k(x)$、$k\ge2$，
+故属于第二除幂滤过 $F_{\rm PD}^2$。
+因此截断长度 $N\ge1$ 时
+$\operatorname{dlog}_N(v)\equiv v-1\bmod F_{\rm PD}^2$，
+且整个 dlog 属 $F_{\rm PD}^1$。
+此处无需无限级数收敛，也不能把除幂滤过
+无条件替换为通常理想幂。$N=0$ 的首项结论不成立。
+真实 z\_ex 还需 Chern cocycle 闭性与覆盖限制双射；
+red\_eq 需要降层交换与代表元唯一性；
+本批仅证明首项代数事实，不从中直接推出 P.c1。
+真实 inj\_of 路线现已定位及展开：
+Half1/Half2 $\to$ pre\_of $\to$
+top\_ne/key1/key0/conn0/reduce $\to$ Inj/Top。
+再接第74批的 ontoAll\_of 与 rank\_equality，
+形成条件式 HTBij 证明链，不循环假设比较满射。
+仍需独立验证统一 Rees 界、格塔与 period pairing、
+KTop、EtSide.dual/comp、Chern 完整比较、
+DiagEt3、HodgeKill、G3.jumpStep\_of。
+第211章反例继续保留，尚未证实终端传递依赖；
+FixK/GeoStep、Harris--Taylor、Siegel--Weil/VWin 仍待审。
+未重读原 PDF，未独立 Lean kernel replay 或确认 XeLaTeX 编译，
+本中文重构尚未独立证明 GRH。
