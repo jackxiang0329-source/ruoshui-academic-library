@@ -591,3 +591,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十批：第405—412章
 
 新增八章：405 Fontaine theta 核及 cyclotomic 生成元；406 局部化核、分离性及 de Rham DVR；407 cyclotomic 强除幂整性；408 log 商尾项及单位性；409 canonical log 比较及 Galois/Frobenius；410 Fontaine period 与统一 Bcris 局部化；411 principal unit 与 J 上 log；412 局部 period 基础验收。主入口第19—412章，共394章，前18章未合订。补齐上一批 theta 核、mu^(p-1)/p 及其 p 次幂整除、t/mu 单位、log 作用、标准 period 模型与 principal unit log 的主要数学前提。仍保留完整 tilt 构造、真实 RingIface/CrisLoc 桥接、de Rham 代数系数截面、未分歧嵌入及 Core 组装、真实无过滤张成等源码验收义务。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 与终端公理传递仍未闭合。第211章反例保留。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-52.md](LEAN-SOURCE-AUDIT-52.md)。
+
+## 第七十一批：第413—420章
+
+新增八章：413 代数系数截面；414 prime-to-p 根与未分歧嵌入；415 period 环作用、Core 与固定域；416 Frobenius 单射和 AS-Witt 提升；417 1−phi 满射与联合基本序列；418 PeriodData/LocTied 组装；419 de Rham 无过滤比较及适配基；420 依赖验收。主入口第19—420章，共402章，前18章未合订。本轮在标准模型下补齐截面、未分歧嵌入、Frobenius 单射（独立 Gauss 对数凸性路线）、极点下降及 1−phi 满射、de Rham 张成与严格过滤接口。实际 Core/PeriodData/LocTied 调用已定位；保留真实 RingIface/CrisLoc/IsCrisDR 桥接、tilt 分式域代数闭、归一化赋值的具体形式类型、传递公理等验收义务。后续优先回到权一几何、HTRichEx、Galois realization、Siegel–Weil 局部首项与 VWin。第211章反例保留，未确认终端依赖。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-53.md](LEAN-SOURCE-AUDIT-53.md)。
