@@ -578,3 +578,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第六十四批：第357—364章
 
 新增八章：357 TopBasis 剩余基及 regular pair；358 混合理想完备及系数运输；359 临界半径 Gauss 范数与 Weierstrass 除法；360 圆盘限制及 base 整除反映；361 圆盘系数拓扑直和；362 模 Eisenstein 幂逼近与不变提升；363 初始 IsBeta cocycle 拼合；364 依赖验收。主入口第19—364章，共346章，前18章未合订。实际 TopBasis 的主要数学构造及圆盘除法、初始 IsBeta 后段已重构，保留真实 tilt/gauge 模型、Frobenius 系数运输、rational-in-columns、semistable seed 与带 cocycle 的 log/Lambda、Hodge theta 固定、period 比较等输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 与最终公理依赖仍待闭合。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 全量编译，最终 GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-46.md](LEAN-SOURCE-AUDIT-46.md)。
+
+## 第六十五批：第365—372章
+
+新增八章：365 圆盘分式域交集；366 Frobenius 系数理想运输；367 rational columns 清分母；368 Acris 有界延拓及 filtration；369 WSeed 双侧无极点与组装；370 cocycle–Frobenius 交换；371 Hodge 适配基 theta 固定及算子共轭；372 依赖验收。主入口第19—372章，共354章，前18章未合订。补齐 c_frob_mem 的正向运输（无需反向基生成性）、实际圆盘比值交集与 rational columns、WSeed 组装及初始 IsDR 的条件式代数链。原始 semistable period 数据与 log 的存在、实际 period 模型和有界 filtration 近似、非齐次 OE 下降、Hodge 适配基及权一几何/HTRichEx、严格 Siegel–Weil 局部首项、VWin、最终公理依赖仍待核验。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未独立证明。详见 [LEAN-SOURCE-AUDIT-47.md](LEAN-SOURCE-AUDIT-47.md)。
