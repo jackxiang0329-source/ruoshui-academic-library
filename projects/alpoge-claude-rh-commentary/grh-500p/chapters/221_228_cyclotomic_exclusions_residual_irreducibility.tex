@@ -1,0 +1,258 @@
+% Batch 47. Fixed-source mathematical reconstruction.
+\chapter{实际分圆例外集合 BB 与三素因子界}
+\label{ch:bb-exact-221}
+固定镜像 CyclotomicNorms/StatementI.lean（blob 31894284549f6fc0ec09893f1f1e44265c7450e3）定义
+\[
+ \operatorname{Exc}(g,d,\ell)\iff \ell\text{ prime},\
+ g^d<\ell^{4v_\ell(g^d-1)},\qquad
+ BB(N,g)=\{g\}\cup\bigcup_{d=1}^N\{\ell:\operatorname{Exc}(g,d,\ell)\}.
+\]
+此前称为几何排除集合不够精确；该实际接口是分圆整数的高素数幂赋值。
+设 $g\ge2,d\ge1$，则 $g^d-1>0$。
+例外素数必整除 $g^d-1$（否则右侧为1），故集合有限。
+若有四个不同例外素数，记 $A=g^d$，各 $\ell^{v_\ell(A-1)}>A^{1/4}$；
+四个两两互素的素数幂乘积整除 $A-1$，但严格大于 $A$，矛盾。
+故每个 $d$ 至多三个例外素数，有限并给
+\[
+ \boxed{|BB(N,g)|\le3N+1.}
+\]
+$N=0$ 时仅单点 $\{g\}$；$g$ 本身不一定素数（源 BBCount 只要求 $g\ge2$）。
+若 $g$ 为素数且 $\ell\notin BB(N,g)$，则 $\ell\ne g$ 且对 $1\le d\le N$，
+\[
+ L_{\ell,d}:=\ell^{v_\ell(g^d-1)}\le g^{d/4}.
+\]
+源 BB_disj 由此服务于所有剩余特征：对任意素数 $\ell$，若两个 BB 不交，则至少一个 $g_i$ 非例外。
+不能把这个结论误写成 $\ell$ 同时对两个 $g_i$ 都非例外。
+
+\chapter{素数幂剩余类的单位根精确计数}
+\label{ch:roots-unity-222}
+设 $\ell$ 为素数，$w,d\ge1$，$R=\mathbb Z/\ell^w\mathbb Z$。
+$x^d=1$ 自动给单位，逆为 $x^{d-1}$。
+奇素数时采用经典原根定理 $(\mathbb Z/\ell^w)^\times$ 循环，阶 $(\ell-1)\ell^{w-1}$，
+故解数精确为 $\gcd(d,(\ell-1)\ell^{w-1})\le d$，亦小于源所要求的 $d\ell^{v_\ell(d)}$。
+二进处 $w=1$ 只有一个单位，$w=2$ 循环阶2；$w\ge3$，
+单位群为 $\langle-1\rangle\times\langle5\rangle$，后者阶 $2^{w-2}$。
+证明：$v_2(5^{2^k}-1)=k+2$，基例 $5-1=4$；
+平方时 $5^{2^k}+1\equiv2\bmod4$，赋值加1，归纳。
+所以 $5$ 生成所有 $1\bmod4$ 单位（个数 $2^{w-2}$），另一个陪集乘 $-1$。
+于是解数为
+\[
+ \gcd(d,2)\gcd(d,2^{w-2})\le2d .
+\]
+上述计数含 $w=1,2$ 的直接情形，给源 RootsOfUnityCount 的全部数学结论。
+源 CardPowEqOneLeOfIsCyclicUnits.lean（blob 22699b0abd107f9956c50d00bb833c899738326c）
+采用循环子群指数至多2 的同一机制。
+亦可一般化：有限交换群 $G$ 中循环子群 $C$ 指数 $e$，
+$d$ 次幂核在每个 $C$ 陪集至多 $d$ 个元素，故总数至多 $ed$。
+
+\chapter{实际 ChoiceCount 的固定素数与交集基数证明}
+\label{ch:choice-count-223}
+固定 $Y\ge2,d\ge1,\ell$ 素数，令 $T$ 是 $[Y,2Y]$ 中满足 Exc 的整数集合。
+若非空，令 $w=\min_{g\in T}v_\ell(g^d-1)\ge1$，取达到最小值的 $g_0$。
+所有 $g\in T$ 均满足 $g^d\equiv1\bmod\ell^w$，
+且 $(\ell^w)^4>g_0^d\ge Y^d$。
+所以 $\ell^w>Y^{d/4}\ge Y^{1/4}$。
+每个固定模 $\ell^w$ 剩余类在长度 $Y$ 的闭区间至多 $\lfloor Y/\ell^w\rfloor+1$ 个整数。
+第222章至多 $2d$ 个根类，故
+\[
+ |T|\le 2d(Y^{3/4}+1).
+\]
+更强的逐次界为 $2d(Y^{1-d/4}+1)$，但下游只需统一指数。
+固定 $\ell$，$g$ 满足 $\ell\in BB(N,g)$ 的集合包含单点 $g=\ell$ 及 $N$ 个 Exc 集合的并；
+即使 $\ell$ 非素数，后者为空，不影响上界。
+求和得到
+\[
+ |\{g\in[Y,2Y]\cap\mathbb N:\ell\in BB(N,g)\}|
+ \le1+N(N+1)(Y^{3/4}+1)
+ \le1+2N^2(Y^{3/4}+1)
+\]
+对 $N\ge1$ 成立。固定 $g_1\in[Y,2Y]$，
+所有与 $BB(N,g_1)$ 相交的 $BB(N,g)$ 必包含其至多 $3N+1$ 元之一，
+因此
+\[
+ \boxed{|\{g\in[Y,2Y]\cap\mathbb N:BB(N,g)\cap BB(N,g_1)\ne\emptyset\}|
+ \le(3N+1)(1+2N^2(Y^{3/4}+1)).}
+\]
+这就是固定源 DivLeRpowThreeQuarters.lean（blob 8bcf6e3032131f5cb3a8dd0dee3064267f7e6b68）
+中 choice_count 的实际数学证明，不再仅把排除基数作为假设。
+它蕴含第219章所用的较宽上界，因为 $Y^{3/4}\ge1$。
+若 $|G|\ge Y^{9/10}$ 且 $20N^3<Y^{3/20}$，则右侧严格小于 $|G|$；
+选任一 $g_1\in G$，有 $g_2\in G$ 使两个 BB 不交。由于 $g_1\in BB(N,g_1)$，自动 $g_2\ne g_1$。
+与实际 typePrimesN、exists_pair_disjoint_exceptional 的源条件完全一致。
+
+\chapter{NormOne 的整数范数识别与短区间两素数}
+\label{ch:norm-one-224}
+固定源 RayPrimes.lean（blob 7a15775fd81401803807bd100f89eadb63bb7411）：
+$\operatorname{NormOne}(d,M,p)$ 要求存在整数 $A,B$ 使
+\[
+ A^2+dB^2=4p,\quad M\mid B,\quad2M\mid A-2-B.
+\]
+设 $d$ 素且 $d\equiv3\bmod4$，$E=\mathbb Q(\sqrt{-d})$，
+$\omega=(1+\sqrt{-d})/2$，$\mathcal O_E=\mathbb Z[\omega]$。
+令 $u=(A-B)/2$，$v=B$。第三条件保证 $A-B$ 偶且 $u\equiv1\bmod M$；
+反向取 $A=2u+v$ 即恢复条件。计算
+\[
+ N(u+v\omega)=u^2+uv+(d+1)v^2/4=p.
+\]
+所以 NormOne 等价于存在 $\alpha\in\mathcal O_E$，
+$N\alpha=p,\ \alpha\equiv1\bmod M\mathcal O_E$。
+特别地 $p\equiv1\bmod M$。当 $p$ 素且 $p\nmid d$，主理想 $(\alpha)$ 范数 $p$，
+故 $p$ 在 $E$ 分裂，且相应一次素理想位于主射线类；
+反向射线类中的一次素理想有生成元满足同余（局部射线定义与全局整性需按经典理想理论识别）。
+这里 NormOne 不是元素范数等于1，而是生成元模 $M$ 等于1。
+源 normPrimes 使用 $X<p\le Y$（正实区间的 floor-Ioc），不可误写成左闭区间。
+固定源 ShortNorm.lean（blob 5298f086585350d55232dffa917c1827b328da9f）：
+存在 $A,c,c'>0$，当 $d\equiv3\bmod4$ 素、$d\ge100,M\ge3$，
+$B_0=4dM^2$，$\log B_0\le c\sqrt{\log X}$，
+$e^{-c\sqrt{\log X}}\le h\le1$ 时，
+\[
+ |\operatorname{normPrimes}(d,M,X,X(1+h))|\ge c'hX/(B_0^A\log X).
+\]
+本章显式使用 ShortNorm，不把该解析下界当作自己已重证。
+ModAt 要求 $d\mid N$, $N>0$, $\log N\le3x^{\varepsilon/5}\log^2x$ 及上述 $d$ 条件。
+取 $M=N,h=1$, $t=x^{\varepsilon/5}$，$\log Y\ge8x^\varepsilon=8t^5$。
+因 $d\le N$，
+$\log B_0\le\log4+3\log N\le10t^2$ 对充分大 $x$ 成立（$\log^2x\le t$）。
+故 $\log B_0/\sqrt{\log Y}\ll t^{-1/2}\to0$。
+并且一致于所有 $L=\log Y\ge8t^5$，
+$A\log B_0/L=O(t^{-3})$，$\log L/L=o(1)$，$|\log c'|/L=o(1)$。
+于是 $B_0^A\log Y\le c'Y^{1/10}$，候选素数数目至少 $Y^{9/10}$。
+取 $Y=(k e^{x^\varepsilon})^8$, $k\ge1$, $1\le r\le x^5$，
+$20r^3\le20x^{15}<Y^{3/20}$ 对充分大 $x$ 一致成立。
+应用第223章，得到两个不同 NormOne 素数 $g_1,g_2\in(Y,2Y]$ 且 $BB(r,g_1)\cap BB(r,g_2)=\emptyset$。
+这就是实际 typePrimesN 的条件式证明，而非泛泛组合选择。
+源 Primes.lean（blob a61dcd354b2dae8240b13591af29acaf635f41a4）
+确有 theorem shortNorm 引用 normPrimesImagQuad_short_interval_lower_bound；
+这只是源码依赖定位，尚未独立审核其完整解析叶证明。
+
+\chapter{第三个水平素数的真实短区间与同余}
+\label{ch:level-prime-225}
+源 levelPrimeN.lean（blob 52fbe9e09e57ac996994ad5a8df205d989a3ee82）
+在 ShortNorm、ModAt、$0<\varepsilon<1/52$ 下要求
+$g_i\ge1,\log g_i\le C_Yx^\varepsilon$，$m\ge x^{1/3}$，
+$1\le V\le x^{12}$，$T_s>0$，$\log T_s\ge c_s m x^\varepsilon$。
+置 $M=N(g_1g_2)^2$，$B_1=4dM^2$，$L=\log T_s$，$h=1/V$。
+则 $M\ge3$，$L\ge c_s x^{1/3+\varepsilon}$，
+\[
+ \log B_1=\log4+\log d+2\log N+4\log g_1+4\log g_2
+ \le\log4+9x^{\varepsilon/5}\log^2x+8C_Y x^\varepsilon.
+\]
+由于 $\varepsilon<1/52<1/3$，上式为 $o(x^{1/6+\varepsilon/2})$，
+所以对充分大 $x$，$\log B_1\le c\sqrt L$。
+另一方面 $\log V\le12\log x=o(\sqrt L)$，故 $e^{-c\sqrt L}\le h\le1$。
+应用 ShortNorm，得到候选数 $\ge c' T_s/(VB_1^A L)>0$；
+整数基数严格为正即非空（无需下界趋于无穷）。
+于是
+\[
+ \boxed{\exists T\ {\rm prime},\quad
+ T_s<T\le(1+1/V)T_s,\quad \operatorname{NormOne}(d,N(g_1g_2)^2,T).}
+\]
+第224章等价性给 $T\equiv1\bmod N(g_1g_2)^2$。
+若 $g_i$ 是第224章素数，则 $T\ne g_i$：否则 $g_i\mid M$ 而 $T\equiv1\bmod g_i$ 矛盾。
+也有 $T\nmid dN$。由 NormOne 得一次主射线类理想，且 $T$ 在 $E$ 分裂。
+并不需要另加第三个 BB 与前二者互不相交；实际 levelPrimeN 没有此项。
+若要把本结论用于 D7 的全部 host/level data，仍需核验 ModAt 与实际参数构造的桥接，
+不能由本章的数值估计直接生成整个 D7。
+
+\chapter{primeToPart 投影及不可约因子根碰撞计数}
+\label{ch:prime-to-part-226}
+固定源 StatementT.lean（blob 5906a3af695f0021ea03d948954a1688a5fe5169）定义
+$\operatorname{primeToPart}_\ell(x)=x^{\ell^a b}$，
+其中 $\operatorname{ord}(x)=\ell^a m$、$(m,\ell)=1$，$b$ 为 $\ell^a$ 模 $m$ 的逆代表。
+在有限阶交换群中，此为唯一的去 $\ell$ 主分量投影：
+指数模 $\ell^a$ 为0、模 $m$ 为1，所以保留素于 $\ell$ 的分量而杀死 $\ell$ 主分量。
+$m=1$ 时模1的唯一类给指数0，结果1，同样成立。
+因此它与乘法及幂相容（可在含任意有限多个元素的有限生成扭群上使用共同指数），且
+\[
+ \operatorname{primeToPart}_\ell(x)=\operatorname{primeToPart}_\ell(y)
+ \iff x/y\text{ 的阶为 }\ell\text{ 的幂}.
+\]
+这里 $x,y\ne0$；不套用于零根或无限阶元素。
+取 $g$ 素、$\ell\notin BB(N,g)$，$2\le d\le N$。
+若不可约首一 $P\in\mathbb F_g[X]$ 次数 $d$、常数非零，有不同根 $x,y$ 的投影相等，
+则 $x,y\in\mathbb F_{g^d}^\times$，令 $L=\ell^{v_\ell(g^d-1)}$，有 $x^L=y^L$。
+根为同一 Frobenius 轨道，所以存在 $1\le j<d$ 使 $y=x^{g^j}$。
+于是 $x^L$ 被非平凡 Frobenius 幂固定，其最小子域次数 $e$ 为 $d$ 的真因子，$1\le e\le d/2$。
+因此 $x$ 属于某个非零多项式 $X^{Lg^e}-X^L$ 的根集。
+所有可能 $x$ 的并基数至多 $\sum_{e=1}^{\lfloor d/2\rfloor} Lg^e\le2Lg^{\lfloor d/2\rfloor}$。
+每个坏不可约 $P$ 至少贡献两个不同根 $x,y$，不同首一不可约多项式的根集互斥。
+所以坏 $P$ 的数目至多 $Lg^{\lfloor d/2\rfloor}$。
+第221章非例外界 $L\le g^{d/4}$ 给
+\[
+ \boxed{\#\{P\ {\rm bad},\deg P=d\}\le g^{3d/4}.}
+\]
+与固定 CardIrreducibleSamePrimeToPartRootsLe.lean（blob 7b541eb8614225fa519a5c06f4af3e6cf83d0062）
+精确对应。也可用 Frobenius 传递性得到每个坏 $P$ 的全部 $d$ 个根都在该并中，
+从而进一步改进为 $2Lg^{\lfloor d/2\rfloor}/d$。
+这不证明不同不可约因子之间的碰撞计数，也不直接证明 IsGood 的完整概率下界。
+
+\chapter{IsGood 的无不变子空间判据与特征值排除}
+\label{ch:irred-good-227}
+核对源 IrreducibilityCriterion：给定 $f_v$ 首一、次数 $N$、常数非零、平方自由，
+对非例外 $\ell$，其根的 primeToPart 投影两两不同；给定乘法同态
+$\iota_v:\overline{\mathbb F}_{g}\to\overline{\mathbb F}_\ell$，
+在非零素于 $\ell$ 阶元素上单射。
+设表示 $\rho:G\to GL_N(\overline{\mathbb F}_\ell)$ 满足
+$T_v=\rho(\tau_v)$、$\Phi_v=\rho(\phi_v)$ 及
+$\Phi_vT_v\Phi_v^{-1}=T_v^g$，
+且 $T_v$ 的特征多项式根恰为 $\lambda_x=\iota_v(\operatorname{primeToPart}_\ell(x))$。
+上述条件给 $\lambda_x$ 两两不同、非零、有限阶素于 $\ell$，故 $T_v$ 可对角化。
+对 $G$-不变子空间 $W$，由 $T_v$ 的 Lagrange 谱投影（分母 $\lambda_x-\lambda_y\ne0$），
+$W$ 为若干特征线的直和。因 $\Phi_v$ 不变，
+特征线索引子集在 Frobenius 轨道下稳定：
+$\Phi_vT_v=T_v^g\Phi_v$ 表明 $\Phi_v^{-1}$ 将 $\lambda_x$ 线送至 $\lambda_x^g$ 线，
+而乘法同态及投影与幂相容使 $\lambda_x^g=\lambda_{x^g}$。
+故 $\dim W$ 必为 $f_v$ 的若干不可约因子次数之和，即某一多项式因子的次数。
+若 $0<\dim W<N$，取 $a=\min(\dim W,N-\dim W)\le N/2$。
+即使 $W$ 没有 $G$-不变补空间，逐个 $v$ 的根子集补集仍 Frobenius 稳定，
+故对每个 $v$ 都存在次数 $a$ 的因子，违反 IsGood 的第五项。
+所以 $\rho$ 不可约。
+IsGood 第四项对每个指定 $\chi_{vj}$ 排除
+$\operatorname{primeToPart}_\ell(x)=\operatorname{primeToPart}_\ell(\chi_{vj})$；
+两者非零且投影阶素于 $\ell$，由 $\iota_v$ 的单射性，
+对应 $\iota_v$ 像不能成为 $T_v$ 的特征值。
+这证明源 IrreducibilityCriterion 的第一、第三部分；第二部分在第228章。
+仍以真实局部特征多项式、共轭关系及 $\iota_v$ 单射性作为输入，
+不声称已从实际 automorphic/Galois 数据构造它们。
+
+\chapter{可解商下的绝对不可约限制与真实剩余依赖}
+\label{ch:restriction-jordan-228}
+采用源 StatementI.lean 的 Restriction 量词：
+$\rho$ 不可约，$H\triangleleft G$，$G/H$ 有限可解；
+$I\le H$ 在基 $e_1,\ldots,e_N$ 上对角作用且各角色两两可区分；
+$\phi$ 归一化 $I$ 并对其角色作置换 $\pi$。
+设 $\pi$ 有一个素数长度 $p$ 的循环且 $N<2p,\ p+3\le N$。
+由任意非零简单 $H$-子模的全部 $G$ 共轭生成 $V$（$G$ 不可约），
+$V|_H$ 是简单子模之和，故半单；有限维保证有限直和即可。
+其同型分量被 $G$ 传递置换；每个分量维数相等。
+又因 $I$ 的角色两两可区分，任何 $I$ 不变子空间均为坐标线的直和：
+对给定两角色选择一个区分它们的 $I$ 元素，构造对角投影
+$(\rho(i)-\chi_j(i)I)/(\chi_k(i)-\chi_j(i))$，对所有 $j\ne k$ 取乘积得到第 $k$ 线投影。
+每个 $H$ 同型分量因此对应一块坐标，构成 $\pi$ 不变等大小分块。
+取 $\pi$ 的适当幂，消去其余长度小于 $p$ 的循环并保留一个 $p$ 循环：
+其余长度的最小公倍数不被 $p$ 整除。
+若分块数 $b$ 与块大小 $m$ 都大于1，则 $b,m\le N/2<p$。
+$p$ 循环在 $b$ 个块上作用的阶整除 $p$，故逐块固定；
+但其在每个大小小于 $p$ 的块内也只能恒等，矛盾。
+所以只有一个同型分量或全为单线块。
+单个同型分量时 $V|_H$ 为同一简单模的 $s$ 份拷贝，
+$I$ 每个出现角色的重数是 $s$ 的倍数，而实际重数1，故 $s=1$，限制不可约。
+单线块情形，$G$ 在 $N$ 条线上的置换作用传递，且 $H$ 固定各线，
+所以置换群为有限可解商 $G/H$ 的商，仍可解。
+但由上述分块论证，该置换群原始且含 $p$ 循环；
+经典 Jordan 定理（原始置换群含 $p$ 循环、$p\le N-3$ 则包含 $A_N$）
+给其包含非可解交错群（此处 $N\ge8$），矛盾。
+故限制不可约。此处明确将 Jordan 定理作为经典输入，而非独立重证。
+应用第227章的 IsGood 第六项：某 $f_v$ 有不可约因子素次数 $p$ 且 $N<2p,p+3\le N$，
+对应 Frobenius 置换有该循环；取表示像群以免原 $\tau_v$ 的阶或 $\phi_v$ 的归一化在核中失效。
+$T_v$ 有有限阶且阶素于 $\ell$（所有特征值如此），且与 $g$ 互素（源根阶整除 $g^d-1$，像阶整除源阶），
+所以 $\langle T_v\rangle$ 被 $\Phi_v$ 归一化：共轭为 $T_v^g$ 生成同一群。
+若所有 $\tau_v\in H$，则该循环子群位于 $H$ 的像中，角色由互异特征值区分。
+源有限可解商的像商仍有限可解，故上述限制结论适用。
+这在经典 Jordan 输入下完成 IrreducibilityCriterion 的数学推导。
+源 IrreducibilityOfRestriction.lean（blob 72d5d5ea272c1d8d716c66710f1b32642ef5a692）确实以
+Restriction 为输入，IrreducibilityOfGoodTuple.lean 的汇总代码调用 restriction_of_blocks_and_jordan。
+本批实际关闭此前 BB 基数义务、条件式三素数选择与抽象剩余不可约性；
+尚需 IsGood 全部质量概率构造（跨因子碰撞、指定值避开及因子型概率）、
+实际局部 Langlands/惯性特征值匹配、Theta/上同调谱桥接。
+未独立执行 Lean kernel replay、未确认 XeLaTeX 编译，未宣称最终 GRH 得证。
