@@ -599,3 +599,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十二批：第421—428章
 
 新增八章：421 GeoOne 真实量词与三组输入；422 稳定特征块与合成旗；423 块投影半单化及连续性；424 几何上同调矩阵化；425 Plan 到 Pack 的选择与 Hodge 传递；426 扭曲的 Satake 根与 Hodge 逆移；427 HTRichEx 位构造；428 GeoOne 汇合验收。主入口第19—428章，共410章，前18章未合订。重构半单化及稳定补空间、Plan.pack/Pack.rep 的条件式逻辑、RichOf 的位构造。明确 GeoOne 的逐位存在量词不等于统一全局表示，逐成员出现不等于多重集包含。保留真实 KunnethLefschetz.Core、HopSpec/PieceStab、HTSpecGood/G3.jumpStep_of、KSHodge、Harris–Taylor 模型、PlanEx、CharEx、局部 WD 相容与 bridge 等几何和谱输入。Siegel–Weil/VWin、终端依赖未闭合，第211章反例保留。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-54.md](LEAN-SOURCE-AUDIT-54.md)。
+
+## 第七十三批：第429—436章
+
+新增八章：429 Kunneth–Lefschetz Core 真实依赖；430 Hodge–Tate 比较矩阵与秩；431 半线性 Galois 作用和自然性；432 有限 Hodge 指数与统一阈值；433 交错迹多项式系数；434 循环空间交换性及有限谱投影；435 真正共同特征向量与 HodgeEig；436 HTSpec/KSHodge 验收。主入口第19—436章，共418章，前18章未合订。纸面重构比较矩阵的双边逆、负权、自然性，指数单射与统一上界、交错迹系数、允许无限指标的有限字谱投影以及非零谱提取。固定20个 Lean 源码文件及关键片段，详见 [LEAN-SOURCE-AUDIT-55.md](LEAN-SOURCE-AUDIT-55.md)。真实 Core 上游、HTBij 的单射与维数、G3.jumpStep_of、Lefschetz/FixK、weighted count、Harris–Taylor 模型仍待审；第211章反例保留，Siegel–Weil/VWin 与终端传递依赖未闭合。未执行独立 Lean replay，未确认 XeLaTeX 编译，GRH 尚未独立证明。
