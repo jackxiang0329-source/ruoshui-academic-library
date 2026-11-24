@@ -727,3 +727,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零四批：第677—684章
 
 新增八章：677 折叠重数四运输；678 紧集的有限位陪集及 Cartan 半径；679 不定酉算子范数；680 Gram 行列式与 tau1 运输；681 MultPoly 统一常数；682 紧稳定子及列评价；683 权函数与截面积分；684 IUnfold 加权主和。主入口第19—684章，共666章，前18章未合订。本批固定6个 Lean 文件，详见 [LEAN-SOURCE-AUDIT-86.md](LEAN-SOURCE-AUDIT-86.md)。已给出 MultPoly、ColBound、IUnfold 的条件式纸面机制，保留真实 LatCount/DistTri/ReductionTau、polar、ClassFin、SCompact、SinfSection、PsiUnit、WuWeighted、PhWellDef、Weil 及其他底层供给；特别是 SCompactC 与 SinfSectionC 的定义不能冒充存在性。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百零五批：第685—692章
+
+回读发现第104批的另一份证明已经写入仓库；保留原第677—684章及第86份审计，将本批八章顺延至685—692：685 酉范数及 tau1；686 MultPoly；687 ColBound；688 SCompact 真实紧覆盖；689 SinfSection 可测截面；690 Weil 加权控制；691 IUnfold 逐点支配；692 加权积分有限性。主入口第19—692章，共674章，前18章未合订。本批实际复核5个 Lean 文件，见 [LEAN-SOURCE-AUDIT-87.md](LEAN-SOURCE-AUDIT-87.md)。已展开 FinLevi、NOCocompact、NDenseAt 条件下紧覆盖及截面构造；保留这些输入、右 Haar 格子定理、WuReprod/WuWeighted 与 LatCount/ReductionTau 底层证明。KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍未完成。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
