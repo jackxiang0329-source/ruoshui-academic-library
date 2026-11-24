@@ -63,3 +63,57 @@
 - 历史入口 main.tex 的207个直接 input 路径没有重复；未完成对全部文件的递归检查。audit/check_tex.py 已提交，用于两入口的递归输入、标签、引用与引文报告；其正则检查仅是预检。
 - .github/workflows/grh-closure-tex.yml 已提交，分别编译 closure-main 与 main，并保存预检、PDF、日志。本轮可用运行查询未返回该 push 的工作流记录，且该接口仅过滤 PR 运行；不得宣称全稿 CI 成功。
 - audit/TerminalDeps.lean 已提交：对五个根追踪类型与定义/定理/opaque 证明体常量，并扩展归纳类型及 recursor 元数据，保留 witness parent，输出未解析项与五个 #print axioms。尚未在固定上游环境编译运行；不可把工具设计等同已获得依赖图，亦不能把 syntactic reachability 直接等同语义必要性。
+
+## 闭合阶段02（v0.109）：同一行见证、窗口及三个汇合点
+
+基线 c02004e640c957c19594e855fa93b15be06d9274。以下为固定上游 7cbf7a0 的实际读取证明体，不是内核依赖扫描结果。正文新增 closure-joins.tex，而不是另增历史编号章。
+
+| 义务 | 本轮进展 | 保留条件 |
+|---|---|---|
+| H-prim | 完整本原化；χ非主推出诱导本原ψ非主，故 s=1 时非主情形也涵盖；Euler 修正因子在 Re s>0 非零 | 本原右半平面无零点 |
+| H-win | C=eD+eL+7 在 ε 前固定，ε=min(ε₁/2,d/[2(|C|+1)])，d=min(Re s−1/2,1/2)，θ=1/2+d/2；完整窗口经阈值 max(1,x₁,Y₀) 截取后仍完整 | 实际族供给、Gm估计、Landau核心 |
+| J-row | RowL.and、RowL.elim、Row.elim 的同一 slot、bundle、族、选择函数逻辑已纸面展开 | 每一原始行供给、ExBL、memberTop |
+| J-hyps | nonempty_hyps_of_allRows_alt 明确传入 WuDecayOfGap、RowsFinDim、TypeP、RowNGP、RowMainEqP、质量/体积比及 genusMassAt_two | 这些输入的中文证明与传递审计 |
+| G | coreAll_of → rest → Row0.row0b，分别来自 seed、cong、TLiftK、congPhi、descOffT、limFinOdd、spherical/unlinked/Iwahori 相容 | 实际几何及局部整体相容 |
+| W | LemmaK、四类计数 I/II/III/V → HVCore.of_four_alt；同一 hK 用于窗口 401 和计数归约 | 实际计数、patching、FW 等供给 |
+| B | 仍未取得实际证明项可达图 | 不能断言第211章反例已隔离 |
+
+### FormB 精确归约（新增闭合目标 F）
+
+LevelFamily.lean 构造有限指标集合 KEPT 的子类型，权 a(ψ)=1（ψ=PChar.one）或 Λ.wt ψ。后者按源定义为1或 (3o+1)⁻¹，o∈ℕ，故严格正。若本原 ψ 是主特征，则导子为1，故源 CharFamily 的 adm 条件成立。将主特征从有限和中析出，以 Gz_eq、gChi_eq 得 Gm(F,y)=Λ.Gm(y)；其余项在 erase one 上权一致。ZeroFree(F,θ) 与 Λ.ZeroFreeAbove(θ) 只是同一索引的子类型量词运输，不改 L 函数。保留 Gz_eq、gChi_eq 的实际定义识别。
+
+Imports.lean 的 formB 取 δ=la−1>0、C=1，把每个完整区间 [Y,Y^la] 原样送入 zeroFree_of_rpow_window，不是把 x 的局部估计当作最终全局界。WindowHypOfRpow.lean 取非负支配 R(y)=|C|y^θ，对 Y≥1：
+∫_[Y,Y^(1+δ)] R(y)y^(−θ−1)dy = |C|δ log Y。
+对任意 η>0，令 K=|C|δ≥0；log Y≤Y^(η/2)/(η/2)，选 Y 足够大使 Y^(η/2)≥K/(η/2)，于是 K log Y≤Y^η。若 K=0 自动成立。选窗口起点≥max(Y₀,Y₁)，则支配函数连续且在闭有界正区间可积，满足 WindowHyp。lemmaL 调用 poleData、windowHypU_of_windowHyp、landau_window；对 θ<Re s<1 的零点用 zeroSet 成员及 landau_window 排除；对 Re s≥1 由 CharFamilyLFunctionNeZeroOfOneLeRe（主模1用 riemannZeta_ne_zero_of_one_le_re，非主用 DirichletCharacter.LFunction_ne_zero_of_one_le_re）排除。后者是 Lean 的总定义；中文解析叙述只在非极点处断言函数值非零。本轮将 FormB 从笼统义务精确缩减为 poleData / landau_window / WindowHypU / Gz_eq / gChi_eq 的真实证明依赖，不能声称已独立证明这几个底层定理。旧第565–572、563–564章作为支撑材料，避免重复。
+
+### 本轮实际固定源文件（20项）
+A=src/Development/AutomorphicArithmetic；T=A/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries；G=A/Foundations/GaloisRepresentations；V=A/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases；F=src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses；D=A/DedekindLFunctions/LandauTheorems；B=src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting。
+
+| 文件 | Blob SHA |
+|---|---|
+| T/HypothesesNonemptyOfUnramifiedExponents.lean | c0ce994aa86f737b707b5617fb10bcfb35c0117e |
+| G/IntegralStructures/Development.lean | 4d4d9506494734f28fce7d39bac1a50650ecf148 |
+| G/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean | 4af6c909184001b272f7bfc504eac4606dcda763 |
+| G/ThetaParseval/ThetaKernels/TPGHolds.lean | c621b46b313d554ed00af05fb0ab8eb4c5050c60 |
+| T/ShapeOf.lean | 236d0eadd60b292bd0a832114f8c4a6253131250 |
+| A/CharacterBoxes/Imprimitive.lean | 97cbdce9fcc91c4f0dcc25fef62daf4c95724afa |
+| T/NonemptyHypsOfAllRows.lean | 6a09205dfc3e57486ecbc27517072f3c27f09a51 |
+| V/WindowBoundOfLiteratureLevel.lean | 01c499108485b16d33791a9e46fbb1e2af865522 |
+| F/TopWin.lean | a6ac464a67f99a546566ee3a3e0fd1db1f4c2550 |
+| A/CharacterBoxes/ClassSel.lean | bb17cd650ebccefed17812bdc2c16cf7d4c3d8b1 |
+| F/ExplicitFormulaErrorOfHostConditions.lean | ed60b4b997cd4703713660b185b9e43fd95559a1 |
+| F/Window.lean | 099d96fec932b03a505ea79a81c45bcc3fbf0ea3 |
+| B/EventuallyAllScaleContextsAndOfBoth.lean | 9cf715e78a3b56d5730b0a8795f9599561bc00ed |
+| B/ValidForConstructedPointClassesEventuallyWorking.lean | 6f511130184c1e9d96637efe81b84fe54d7ec8ec |
+| V/HVCore.lean | f4b900eb48df14f16eea03d08b7d9ef077f3d4a1 |
+| A/PrimitiveCosets/LevelFamily.lean | d08c25d0cb674297482bec9a235401c14bfb22fa |
+| A/PrimitiveCosets/Imports.lean | 2dc9b4e690951c66ffe443e279fcada259bcce13 |
+| D/WindowHypOfRpow.lean | dde1c159371538875c28374574ca7e452b0450d9 |
+| D/lemmaL.lean | 6c37aebd05121b6d68e3532d8529f0ce8357386f |
+| D/CharFamilyLFunctionNeZeroOfOneLeRe.lean | e3aaad883b956e2d45c50bdf6d58367d6f9ef109 |
+
+### 实际构建及附卷修复
+- closure-main.tex blob 88b144924ad7bfeae7fae4bf09d5d5a3e1dee787；closure-joins.tex blob 72f755ee915ccb6667286b30c567580e67c6b788；与实际临时编译文件 git hash-object 一致。latexmk/XeLaTeX 输出5页；最终日志无未定义引用/引文及重复标签，存在一处 0.11343pt overfull hbox（非致命）。
+- 固定基线末16个输入文件实际回读，128个 chapter 命令与128个 label 命令；其中13个有文本模式下划线候选，共399条候选行（此为候选计数，不等于数学错误）。已逐项修复 621–628 的3条和669–676的58条候选行，回读相同扫描规则均为0，章节/标签保留。修复提交 4572df342f12c4ba71b8483a55c9781d1b1f2d1d、d1657b2f7f0db56c53d16069e783186c671d4fcd。其余候选待审，不能机械全局转义数学下标。
+- 完整207文件批量读取触及连接器工具调用上限，未生成完整 archive-static 报告。CI 状态接口返回空列表，不代表编译成功。历史主入口未完成全量编译；Lean TerminalDeps 未执行。既未删除旧内容，亦未证明其全局非必要性。
+- 后续优先在固定源读 poleData、landau_window 的实际链并与旧章节映射；并核对 HypsAlt 中实际使用的 WuDecayOfGap、RowsFinDim、RowNGP、RowMainEqP；执行依赖图与历史全稿编译，不再将主链输入仅按章节数衡量。
