@@ -663,3 +663,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十八批：第549—556章
 
 新增八章：549 两阶段好素数集合；550 本原二次扭曲与 PairGood；551 VWin 尺度运输；552 主机秩的400次幂上界；553 主机供给与 TopPlug；554 连续余循环及 Selmer 基变换；555 DVR 分歧长度正规化；556 CorGK 与变形计数。主入口第19—556章，共538章，前18章未合订。固定23个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-70.md](LEAN-SOURCE-AUDIT-70.md)。确认401至400的固定尺度余量、有限自由坐标下的 Selmer 基变换，以及双辅助素数的整数赋值汇总。保留 StagePow/stage、解析均方、kappa4、fieldChi、shortNorm/smallOne、boundedTw、admissibleClassesTwistedChar、Green/HypsAlt、zeroFreeAll_of_topG、SelBaseEig、coefSup、OneCharU、CongruenceNumberUnitaryThree、Abs.coord_count 等实质依赖。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十九批：第557—564章
+
+新增八章：557 Jacobi 均方参数吸收；558 变化取样点坏集及二进求和；559 零点密度与 StagePow；560 局部无零框及 kappa4；561 Selmer 共轭特征空间基变换；562 Landau 指数增长矛盾；563 极点 Taylor 系数与窗口判据；564 FormB、TopG 终端量词。主入口第19—564章，共546章，前18章未合订。固定15个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-71.md](LEAN-SOURCE-AUDIT-71.md)。明确局部 ZeroFreeBox 与终端 ZeroFreeAbove 不同，直接调用未显示预设 GRH，但完整传递依赖无循环性尚未核验。保留零点密度、均方、PNT、Siegel 下界、PoleData、窗口尾核、FamilyClassConnected、TopG 等实质义务及此前未闭合依赖。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
