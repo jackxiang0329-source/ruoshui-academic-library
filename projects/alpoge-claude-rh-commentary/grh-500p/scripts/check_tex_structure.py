@@ -55,8 +55,8 @@ def audit(root):
                         "chapter_commands": actual, "blob": git_blob(raw)})
     if len(inputs) != len(set(inputs)):
         problems.append("重复章节输入")
-    if numbers != list(range(19, 709)):
-        problems.append("章号未完整连续覆盖19—708")
+    if numbers != list(range(1, 709)):
+        problems.append("章号未完整连续覆盖1—708")
     for name, source in sources.items():
         for i, line in enumerate(strip_comments(source).splitlines(), 1):
             for k in LABEL.findall(line):
@@ -111,7 +111,7 @@ def main():
         merged = "".join(expanded)
         if INPUT.search(strip_comments(merged)):
             raise ValueError("仍有未展开章节")
-        if len(CHAPTER.findall(strip_comments(merged))) != 690:
+        if len(CHAPTER.findall(strip_comments(merged))) != 708:
             raise ValueError("展开后章数不一致")
         (out / "merged.tex").write_text(merged, encoding="utf-8")
         print("候选单文件 build/merged.tex；尚未编译，禁止视为定稿。")

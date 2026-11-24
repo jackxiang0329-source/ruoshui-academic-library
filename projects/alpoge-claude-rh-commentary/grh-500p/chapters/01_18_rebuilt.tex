@@ -1,0 +1,126 @@
+% 前18章重建版，不是历史原件；统一主稿正文片段。
+\chapter{研究对象、终端命题与验收边界}\label{rebuild:scope}
+本篇替代尚未找回的前三批源码。标题及章序为本轮重新编定，并非历史标题复原。原第19--708章编号保持不变。以下只研究 Dirichlet $L$ 函数；不将结论推广到任意自守 $L$ 函数。
+记 $H$ 为如下尚待独立证明的命题：对任意整数 $N\ge1$、特征 $\chi\bmod N$ 和复数 $s$，若 $\Re s>1/2$ 且 $(\chi\ne1\text{ 或 }s\ne1)$，则 $L(s,\chi)\ne0$。这里 $1$ 表示相应模数的主特征；模1时为 zeta 函数。
+固定形式化源提交 \texttt{7cbf7a0c32fca1badf05931879a37c3f8a2b03b4}。\texttt{src/Main.lean} 的五个终端定理实际使用 \texttt{rhOfAll}（两个别名）、\texttt{allChi}、\texttt{claimAll.2.1}、\texttt{critAll}。对应的四种命题类型在 \texttt{src/Statements.lean} 中定义：普通 RH（排除负偶整数和1）、右半平面非消失 $H$、任意特征临界带零点结论、本原特征临界带零点结论。第二至四章给出从 $H$ 到其余终端的数学归约，不证明 $H$。
+\begin{auditnote}本篇中的已证明引理、经典输入、条件式命题和真实构造缺口必须分别理解。源定理声明及直接调用已核对，不等于本篇完成 Lean 内核重放，也不等于整个证明无条件成立。\end{auditnote}
+
+\chapter{Dirichlet 特征及有限 Fourier 正交}\label{rebuild:characters}
+设 $A=(\mathbb Z/N\mathbb Z)^\times$。特征为群同态 $A\to\mathbb C^\times$，扩展到非单位时取零。有限性说明单位处取值为单位根，故 $|\chi(n)|\le1$。对 $N=1$，约定每个整数均为单位。
+\begin{lemma}对有限 Abel 群 $A$，若 $a\in A$，则 $\sum_{\chi\in\widehat A}\chi(a)=|A|\mathbf1_{a=1}$。\end{lemma}
+\begin{proof}利用有限 Abel 群循环因子分解，各个循环群 $\mathbb Z/d\mathbb Z$ 的特征为 $j\mapsto e^{2\pi i kj/d}$（$0\le k<d$）。这些取遍该群的全部特征，因为生成元的像必须是 $d$ 次单位根。对每个因子求几何级数，只有单位元给出 $d$，其余给出0；各因子相乘即得。\end{proof}
+\begin{corollary}若 $b$ 为模 $N$ 的单位，则对任意整数 $n$，$\varphi(N)^{-1}\sum_{\chi\bmod N}\overline{\chi(b)}\chi(n)=\mathbf1_{n\equiv b\pmod N}$。\end{corollary}
+\begin{proof}若 $n$ 非单位，左右均为零；否则对 $a=nb^{-1}$ 应用引理。\end{proof}
+后续第581章的商群特征下降与第584章的有限 Fourier 平衡建立在类似正交关系上；有限正交不产生实际 Artin 特征或全局表示。
+
+\chapter{Euler 乘积、本原化与解析延拓}\label{rebuild:euler}
+在 $\sigma=\Re s>1$ 时，$L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}$。
+\begin{lemma}在 $\sigma>1$，Euler 乘积非零，且
+\[ -L'(s,\chi)/L(s,\chi)=\sum_{n\ge1}\Lambda(n)\chi(n)n^{-s}. \]
+\end{lemma}
+\begin{proof}绝对收敛允许按唯一素因数分解展开有限 Euler 乘积，再取极限。对数级数 $\sum_p\sum_{k\ge1}\chi(p)^kp^{-ks}/k$ 在每个 $\sigma\ge1+\delta$ 一致绝对收敛：其绝对值总和不超过 $\sum_p p^{-\sigma}/(1-p^{-\sigma})$。故乘积是该和的指数，非零。导数级数亦在该区域一致绝对收敛，因其绝对值总和不超过 $\sum_{n\ge2}(\log n)n^{-1-\delta}$；逐项求导即得。\end{proof}
+\begin{lemma}若 $\chi$ 由本原特征 $\xi\bmod d$ 诱导，$d\mid N$，则在 $\Re s>0$（主特征极点除外）两者的零点相同。\end{lemma}
+\begin{proof}先在 $\Re s>1$ 比较 Euler 乘积，得到 $L(s,\chi)=L(s,\xi)\prod_{p\mid N}(1-\xi(p)p^{-s})$。由亚纯延拓的唯一性，恒等式延伸到所述区域。每个修正因子非零，因为 $|\xi(p)p^{-s}|\le p^{-\sigma}<1$。\end{proof}
+经典延拓和诱导公式参见 NIST DLMF \href{https://dlmf.nist.gov/25.15.E4}{25.15.4} 及 \href{https://dlmf.nist.gov/25.15.i}{25.15(i)}（模1采用 zeta）。对应终端本原化归约；并不要求所有模数的非主特征已经满足 GRH。
+
+\chapter{函数方程与五个终端定理的归约}\label{rebuild:symmetry}
+\begin{theorem}若 $H$ 成立，则源文件中的全部五个终端结论成立。\end{theorem}
+\begin{proof}若 $0<\Re s<1$ 且 $L(s,\chi)=0$，由上一章本原化得到 $L(s,\xi)=0$。若 $\Re s>1/2$，直接违反 $H$；若 $\Re s<1/2$，对 $\bar\xi$ 使用本原函数方程（DLMF \href{https://dlmf.nist.gov/25.15.E5}{25.15.5}），得到 $L(1-s,\bar\xi)=0$。右侧乘子在 $0<\Re s<1$ 有限，故不需要除以任何可能为零的三角函数。模1由 zeta 反射公式处理。此时 $\Re(1-s)>1/2$ 且 $1-s\ne1$，又与 $H$ 矛盾。因而临界带零点均在 $\Re s=1/2$，本原版本自然成立。
+
+对普通 RH 的源声明，还须排除临界带外非平凡零点。若 $\zeta(s)=0$、$\Re s<1/2$，则 $s\ne0$，因 DLMF \href{https://dlmf.nist.gov/25.6.E1}{25.6.1} 给 $\zeta(0)=-1/2$。令 $t=1-s$，则 $\Re t>1/2$、$t\ne1$，由 $H$ 得 $\zeta(t)\ne0$。DLMF \href{https://dlmf.nist.gov/25.4.E1}{25.4.1} 给 $\zeta(s)=2(2\pi)^{-t}\cos(\pi t/2)\Gamma(t)\zeta(t)$。Gamma 函数在右半平面有限且无零（\href{https://dlmf.nist.gov/5.2.i}{5.2(i)}），故 $\cos(\pi t/2)=0$。由指数表示可知 $t$ 为奇整数，故 $s$ 为非正偶整数；零已排除，负偶整数正是源声明排除的平凡零点。其余情形由 $H$ 排除右半平面，得到 RH。两个 RH 终端别名同属此结论，右半平面终端就是 $H$ 本身。\end{proof}
+本章证明是条件式终端归约，与源 \texttt{Main.lean} 的实际调用一致于命题层；完整传递证明义务仍在后文。
+
+\chapter{平滑素数幂和及有限 Abel 恒等式}\label{rebuild:smooth}
+记 $(t)_+=\max(t,0)$，$\psi_\chi(u)=\sum_{n\le u}\Lambda(n)\chi(n)$，$S_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)$，其中 $y\ge1$。本章的 $S_\chi$ 是斜坡权，勿与第119章的截断最小值权混淆。
+\begin{lemma}$S_\chi(y)=y\int_1^y\psi_\chi(u)u^{-2}\,du$。\end{lemma}
+\begin{proof}积分区间内仅有有限个求和项，可交换求和积分。每个 $n\le y$ 对应 $y\int_n^y u^{-2}du=y/n-1$，端点 $n=y$ 的贡献为零。\end{proof}
+\begin{proposition}非主特征若 $L(1,\chi)\ne0$，且 $\int_1^\infty|\psi_\chi(u)|u^{-2}du<\infty$，则定义 $G_\chi(y)=S_\chi(y)+yL'(1,\chi)/L(1,\chi)$，有
+\[G_\chi(y)=-y\int_y^\infty\psi_\chi(u)u^{-2}du.\]
+\end{proposition}
+\begin{proof}对实数 $h>0$，第三章的对数导数级数经 Abel 积分成为 $(1+h)\int_1^\infty\psi_\chi(u)u^{-2-h}du$。交换绝对收敛，因为 $\Lambda(n)\le\log n$。令 $h\downarrow0$，假设给出可积支配函数，解析性及非消失给出左侧极限 $-L'(1,\chi)/L(1,\chi)$。减去有限积分即得。\end{proof}
+实际统一可积性、主特征补偿和薄尺度估计见第126章及其补充；不能以这里的条件式恒等式代替真实误差界。
+
+\chapter{Mellin 变换及补偿项的极点}\label{rebuild:mellin}
+\begin{lemma}对 $\Re s>1$，斜坡权满足
+\[\int_1^\infty S_\chi(y)y^{-s-1}dy=\frac{-L'(s,\chi)/L(s,\chi)}{s(s-1)}.\]
+\end{lemma}
+\begin{proof}对 $n\ge1$，内积分从 $n$ 到无穷，值为 $n^{-s}(1/(s-1)-1/s)=n^{-s}/(s(s-1))$。以 $s$ 的实部估计绝对值总和，得到有限上界 $\sum_n\Lambda(n)n^{-\sigma}/(\sigma(\sigma-1))$，故交换合法。第三章即给结论。\end{proof}
+若补偿项为 $a y+b y\log y$，其 Mellin 变换为 $a/(s-1)+b/(s-1)^2$，由直接积分得到。于是这些补偿只改变 $s=1$ 处的主部；在临界带内 $s\ne0,1$ 不会消除由 $L$ 零点引起的极点。此机制与第565--580章的 Mellin 正则化相衔接。
+
+\chapter{正权特征族与非抵消原则}\label{rebuild:positive}
+设有限族 $\chi_j$ 的权 $a_j>0$，并令 $D(s)=\sum_j a_j(-L'/L)(s,\chi_j)$。设 $\rho$ 为临界带中的某个成员零点，各成员在该点全纯且零阶为 $m_j\ge0$，至少一项为正。
+\begin{lemma}$D(s)$ 在 $\rho$ 有简单极点，留数为 $-\sum_j a_jm_j<0$。\end{lemma}
+\begin{proof}局部写 $L(s,\chi_j)=(s-\rho)^{m_j}h_j(s)$，其中 $h_j$ 全纯且 $h_j(\rho)\ne0$。于是 $-L'/L=-m_j/(s-\rho)-h'_j/h_j$。有限加权求和给出所述留数，正权保证不为零。\end{proof}
+取 $-D(s)/(s(s-1))$ 时，在实零点 $0<\rho<1$ 的留数为 $\sum_j a_jm_j/[\rho(\rho-1)]<0$；而取 $D(s)/(s(s-1))$ 则为正。因此必须按第563章实际 PoleData 的符号选择核，不能把任意复权或任意符号的极点主部代入 Landau 判据。
+
+\chapter{窗口上界与全局上界的区别}\label{rebuild:window}
+\begin{proposition}若可测 $G$ 局部可积，且对所有 $x\ge x_0\ge1$ 有 $|G(x)|\le Cx^\theta$，则 $\int_1^\infty G(x)x^{-s-1}dx$ 在 $\Re s>\theta$ 全纯。\end{proposition}
+\begin{proof}在任一紧子集，取 $\Re s\ge\theta+\delta$，$\delta>0$。尾积分由 $Cx^{-1-\delta}$ 支配，各阶导数由 $Cx^{-1-\delta}(\log x)^k$ 支配，均可积；有限区间的局部可积性亦给出统一支配。故可在积分下求导。\end{proof}
+实际算术路线并不供给上述全局绝对值界，而只需单侧固定幂宽窗口。所需量词是：给定 $\lambda>1$ 与误差指数，任意下界 $Y_0$ 之后存在一个 $Y\ge Y_0$，同一族和同一参数在全部 $x\in[Y,Y^\lambda]$ 给出上界。全局绝对值命题不能替代这一更弱判据的证明。第562--564章及第565--580章处理实际的极点、尾核、窗口及终端量词；其真实输入继续开放。
+
+\chapter{辅助素数对的统一选择}\label{rebuild:pair}
+\begin{lemma}设非空有限集 $P$ 的坏集 $B_1,\ldots,B_R$ 满足 $|B_i|\le\eta_i|P|$，$\sum_i\eta_i<1$。则存在同一 $q\in P$ 同时避开所有坏集。\end{lemma}
+\begin{proof}有限并集基数不超过各基数之和，故严格小于 $|P|$；其补集非空。\end{proof}
+若先从第一层选 $q$，随后对固定 $q$ 存在非空第二层候选集 $D(q)$，则对后者应用同一引理选择 $d$。第二层的估计必须在第一层所有合格 $q$ 上具有同一允许阈值；不能先对每个窗口点选 $(q,d)$ 再交换全称与存在量词。第30、120、125、138及549--560章追踪真实候选集、同余、导子与 PairGood。这里仅证明有限筛选逻辑。
+
+\chapter{逐点均方到变化取样点}\label{rebuild:meansq}
+固定截断 $Z\ge1$、有限集 $P$、Jacobi 符号 $J_q(n)$，令
+\[ F_q(v)=\sum_{n\le Z}\Lambda(n)\min(1,v/n)\kappa(n)J_q(n),\qquad |\kappa(n)|\le1. \]
+假定对每个 $v\in[A,W]$ 和所有此类序列均有 $\sum_q|F_q(v)|^2\le Cv\log v\,|P|$，$C\ge0$、$2\le A\le W\le2A$。
+\begin{lemma}对任意各自选择的 $v_q\in[A,W]$，有 $\sum_q|F_q(v_q)|^2\le4CA\log(2A)|P|$。\end{lemma}
+\begin{proof}有限和绝对连续，几乎处处导数 $D_q(v)=\sum_{v<n\le Z}\Lambda(n)\kappa(n)J_q(n)/n$。以 $\kappa(n)\mathbf1_{n>v}$ 代入均方，得到 $\sum_q|D_q(v)|^2\le C\log v\,|P|/v$，因为 $vD_q(v)$ 正是截断后的有限和。Cauchy--Schwarz 给 $|F_q(v_q)|^2\le2|F_q(A)|^2+2A\int_A^W|D_q(v)|^2dv$。求和并用 $W-A\le A$、$v\ge A$ 与 $\log v\le\log(2A)$ 即得。\end{proof}
+此为 \texttt{QH.bad\_share} 的关键机制，完整二进区间坏集常数应在第558章统一保留；实际均方输入仍须第557章的解析供给。
+
+\chapter{局部无零盒与坏素数单射}\label{rebuild:box}
+定义 $\mathrm{Box}(Q,\chi)$ 为 $\Re s>1-1/400$、$|\Im s|\le Q$ 内无零。它只排除局部区域，不是 $H$。
+\begin{lemma}设每个坏素数 $q>F\ge1$ 都有一个本原特征 $\chi_q$，导子 $f_q q\le Q$，$1\le f_q\le F$，且不满足上述无零盒。不同坏素数所选带导子的特征必不同。\end{lemma}
+\begin{proof}若所选带导子的特征相同，则 $f_q q=f_{q'}q'$。若 $q\ne q'$，素性迫使 $q\mid f_{q'}$，而 $f_{q'}\le F<q$，矛盾。\end{proof}
+因此在已知坏本原特征数 $\le C_b Q^{1/4}$ 的前提下，坏素数数目同样受控。此为 \texttt{QH.count\_bad\_core} 的单射部分；真实零点密度来自 \texttt{zero\_density\_box}，不是该单射的结论。后续第559章处理比例吸收及 StagePow，不能将局部盒当作目标 GRH 的同义词。
+
+\chapter{平滑权稳定性与统一误差}\label{rebuild:weight}
+\begin{lemma}设 $a,w,w'>0$、$w\le w'$，$c_n\ge0$，$|u_n|\le1$，并假设 $\sum_{n\le t}c_n\le Ct$ 对所有 $t\ge0$ 成立。令 $T(w)=\sum_{n\ge1}c_nu_n(a/n-w)_+$，则 $|T(w')-T(w)|\le Ca(w'-w)/w$。\end{lemma}
+\begin{proof}每个截断正部函数对 $w$ 的 Lipschitz 常数为1；仅 $n\le a/w$ 的项可能非零。故绝对差至多 $(w'-w)\sum_{n\le a/w}c_n$，代入假设。交换 $w,w'$ 得一般分母 $\min(w,w')$。\end{proof}
+若 $c_n=\Lambda(n)$，绝对常数的初等界与主特征补偿应在第583章统一展开。本引理没有假设待证平方根界，也未处理所有主特征归一化；后续使用时须先确认权函数的精确定义。
+
+\chapter{共同见证与依赖关系}\label{rebuild:witness}
+\begin{lemma}设 $X$ 为有限非空集合，$E_i\subseteq X$ 为禁止集合，若 $\sum_i|E_i|<|X|$，则有同一个 $x$ 满足所有 $x\notin E_i$。但各个 $X\setminus E_i$ 分别非空不足以推出此结论。\end{lemma}
+\begin{proof}第一部分由并集界。反例取 $X=\{0,1\}$、$E_1=\{0\}$、$E_2=\{1\}$，两个补集非空但交集为空。\end{proof}
+算术宿主、格、辅助素数、局部类型、权及窗口必须处在同一个见证上。逐项存在结论不能自动组装。第22章的七输入、第24章共同平方窗口以及第564章的 TopG 量词均应以此原则核查。对于无限参数族，须有统一构造或紧性等额外证明；有限并集引理并不处理无限交。
+
+\chapter{整格、指数与赋值的基础模型}\label{rebuild:lattice}
+设 $R$ 为离散赋值环，均匀化元 $\pi$，分式域 $K$，赋值 $v(\pi)=1$。设 $L\simeq R^r$，$f:L\to L$ 由矩阵 $A$ 表示且 $\det A\ne0$。
+\begin{lemma}$\ell_R(L/f(L))=v(\det A)$，这里 $\ell_R$ 表示模的组成长度。\end{lemma}
+\begin{proof}利用 DVR 上的 Smith 对角化：在非零矩阵中选赋值最小的元素，经行列交换至左上角；它整除全矩阵各元，用可逆初等行列操作消去首行首列的其余元。对子矩阵归纳；满秩保证无零对角元。吸收单位后得到对角元 $\pi^{e_i}$，$e_i\ge0$。商为 $\bigoplus_iR/(\pi^{e_i})$，每个因子的长度为 $e_i$（逐次幂过滤商为剩余域）。行列操作的行列式为单位，故 $v(\det A)=\sum_i e_i$。\end{proof}
+只有真实映射及两端整格已确定时，赋值才可以进入后续整除指数。不能由分式域上的秩等式反推整格指数为零。后文第23、26章及局部赋值章节给出具体映射的必要条件。
+
+\chapter{正合列、长度和标量扩张}\label{rebuild:length}
+\begin{lemma}若 $0\to A\to B\to C\to0$ 为有限长度模的正合列，则 $\ell(B)=\ell(A)+\ell(C)$。\end{lemma}
+\begin{proof}取 $A$ 的组成列并视为 $B$ 的子模列；将 $C$ 的组成列通过商映射逆像提升到 $B$，从 $A$ 接到 $B$。两段相邻因子分别同构于原组成因子，拼接即得。\end{proof}
+若 $R\to S$ 是 DVR 的有限自由局部扩张，且 $\pi_R=u\pi_S^e$，$u$ 为单位，则对有限长度 $R$ 模 $M$ 有 $\ell_S(S\otimes_R M)=e\ell_R(M)$。证明：自由性给平坦，故张量保持组成列的短正合；每个剩余域因子扩张为 $S/\pi_RS$，由幂过滤知长度为 $e$，应用长度可加性。真实上同调模须先验证有限长度、正合性和系数扩张相容，第26章及第554--561章不得只凭形式的张量记号断言这些条件。
+
+\chapter{谱分解与非零分量的选择}\label{rebuild:spectral}
+\begin{lemma}若 Hilbert 空间 $\mathcal H$ 是闭子空间 $\mathcal H_i$ 的正交直和，且 $v\ne0$，则至少一个正交投影 $P_i v\ne0$。\end{lemma}
+\begin{proof}若全部投影为零，则 $v$ 正交于各子空间，因有限线性组合的闭包为 $\mathcal H$，$v$ 正交于自身，矛盾。\end{proof}
+对有限正交族 $e_1,\ldots,e_r$ 且 $\|e_i\|=1$，展开 $\|v-\sum_i\langle v,e_i\rangle e_i\|^2\ge0$ 给 Bessel 不等式 $\sum_i|\langle v,e_i\rangle|^2\le\|v\|^2$（内积取第一变量线性）。这并不保证任一指定局部类型出现；也不证明实际 theta 积分非零或离散谱分解适用。第21章及第653--692章负责真实谱模型、测度、展开与重数接口。
+
+\chapter{几何实现与自守输入的不可替代性}\label{rebuild:geometry}
+固定源的最终调用为：
+\begin{quote}\small\ttfamily
+ everyCharacter $\to$ everyCharacter\_of\_row\\
+ galoisLocalGlobalStrong\_recParameter\\[3pt]
+ everyCharacter\_of\_row $\to$\\
+ every\_character\_of\_literature\_of\_vWin\\
+ recTExists, vwin\_of\_row
+\end{quote}
+准确路径分两行列出：
+\begin{quote}\small\ttfamily
+ src/Development/AutomorphicArithmetic/\\
+ CharacterBoxes/MainConclusion.lean
+\end{quote}
+这些是真实证明体的直接调用，而不是由名称推断的数学定理。将几何实现、theta 提升、局部 Langlands 参数、VWin 分别列为待审接口；单凭各自命题的名字无法确定其类型、适用范围或传递公理。不能用 $H$ 本身、GRH 型全局误差或同义无零命题作为这些接口的未声明前件。
+后续第19--22章先处理局部读数及共同全局模型；第421--516章处理几何和上同调，第517--540章处理 Siegel--Weil 相关接口。此章只给核验次序，不声称这些深层定理已证明。
+
+\chapter{主链汇合与第19章衔接}\label{rebuild:handoff}
+前17章提供终端归约、解析及代数基础、统一选择和依赖边界。真实证明须将这些局部机制接到同一全局宿主，再取得固定幂窗口的算术估计，最后使用非抵消极点及单侧 Landau 判据得到 $H$。
+进入第19章时，统一取非阿基米德局部域 $F$、剩余域大小 $q$、Weil 群 $W_F$、惯性 $I_F$ 及几何 Frobenius 提升 $\varphi$，归一化 $|\varphi|_F=q^{-1}$。局部数据的识别需要完整 Weil--Deligne 参数（包括幂零算子），不能只使用迹或特征多项式。真实全局表示及局部整体相容性继续作为独立义务。
+\begin{auditnote}前18章是重建总论及基础证明，不是旧74页原件。其直接使用的经典延拓、函数方程、Gamma 非消失已列公式位置；其他有限、积分和线性代数论证均给出理由。深层真实供给、原始 Lean 全传递公理、独立专家复核及整本主稿编译尚未验收。后续只在原章中补缺，不以此篇章数为证明完成度。\end{auditnote}

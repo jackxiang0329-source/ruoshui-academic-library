@@ -2,7 +2,7 @@
 
 **状态：合稿、去重与核验阶段，不是已完成的 GRH 证明。**
 
-唯一正文入口：[main.tex](main.tex)。原编号第19—708章，207个文件、690章连续编号；第1—18章准确源文件尚未找回。历史74页稿 [固定原件](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/8e3d3d888d8501aafbcd5bcbc3b83a7c1f4d7c5c/projects/alpoge-claude-rh-commentary/compact/RH_Proof_74p_full.tex) 是独立的分节讲义，尚不能等同缺失18章。
+唯一正文入口：[main.tex](main.tex)。编号第1—708章，208个章节文件：第1—18章已重建为一个正文文件并加入入口，第19—708章原207文件全部保持。历史前三批准确源文件仍未找回，重建版不是原件。历史74页稿 [固定原件](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/8e3d3d888d8501aafbcd5bcbc3b83a7c1f4d7c5c/projects/alpoge-claude-rh-commentary/compact/RH_Proof_74p_full.tex) 是独立的分节讲义，尚不能等同缺失18章。
 
 唯一当前审计入口：[证明义务台账及章节清单](PROOF-CLOSURE-LEDGER.md)。历史原文集中为 [历史审计合订档](AUDIT-HISTORY.md)，其中保留106份历史报告、原README、STATUS和近期附录审计；每份附原始 blob 与固定链接。旧历史相对链接可从对应固定原件打开。基线 [8e3d3d8](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/8e3d3d888d8501aafbcd5bcbc3b83a7c1f4d7c5c/projects/alpoge-claude-rh-commentary/grh-500p) 完整可恢复。
 
