@@ -687,3 +687,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十四批：第597—604章
 
 新增八章：597 对数斜率切线；598 逐单位斜率及振幅；599 Main 对数归一化；600 理想扭曲指数及余体积；601 惯性余类傅里叶核；602 FrameRealF 到常数6；603 FrameF 到强 ErrWindows；604 真实词级除性接口。主入口第19—604章，共586章，前18章未合订。本批固定11个 Lean 文件，见 [LEAN-SOURCE-AUDIT-76.md](LEAN-SOURCE-AUDIT-76.md)。强迹项已追到 FrameRealF 的定量衰减，经 frameF_of、linkCore/linkGLOBAL_of 传递，仍保留 FrameRealF、MatK、RamRank、joint_a_ramified_holds 等底层实质输入。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十五批：第605—612章
+
+新增八章：605 分歧秩与指数损失；606 Parseval 与 MatK；607 MatS 与统一矩阵衰减；608 HS 压缩；609 迹平方比；610 词数与 RamLin；611 HN 截断及层蛋糕；612 分式理想消去与局部赋值。主入口第19—612章，共594章，前18章未合订。本批固定7个 Lean 文件，见 [LEAN-SOURCE-AUDIT-77.md](LEAN-SOURCE-AUDIT-77.md)。明确 5sg+3√de、2e0 与统一 E²、2E² 的来源，继续保留真实分歧秩公式、BlockReal_at、FrameLA1、thmF_place、HN 高度传递、CutUp、adm2 等实质条件。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
