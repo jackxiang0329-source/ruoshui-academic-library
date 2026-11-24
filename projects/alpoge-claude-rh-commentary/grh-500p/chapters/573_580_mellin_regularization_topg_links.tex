@@ -204,6 +204,139 @@ $\operatorname{ZeroFree}(F,\theta)\Leftrightarrow
 FormB 因此可调用第569--577章的正权 Landau 判据。
 保留真实 Level.wt、KEPT 与成员构造的依赖。
 
+
+\section{FormB 的纸面闭合：从正权窗口到零点排除}
+\label{sec:formb-closure-578}
+本节合并第562、563、569--572、573--578章的已写证明，
+不再把 \texttt{PoleData}、\texttt{LandauWin}、\texttt{FormB}
+作为未证明的新假设。这里的闭合指使用明确列出的经典定理，
+不指本工程已重放 Lean 内核。引用 NIST DLMF
+\href{https://dlmf.nist.gov/25.15}{25.15(i)}（Dirichlet 级数、Euler 乘积、
+非主字符整函数延拓）、\href{https://dlmf.nist.gov/25.15.E9}{25.15.9}
+（非主字符在1非零）及
+\href{https://dlmf.nist.gov/25.2.E4}{25.2.4}（zeta Laurent 展开）。
+以下使用复分析的恒等、可去奇点、Cauchy 估计及紧集零点有限性。
+
+\begin{lemma}\label{lem:formb-lineone-578}
+对任意 Dirichlet 字符 $\chi$，$\Re s\ge1$ 时 $L(s,\chi)$
+无零（主字符在1是极点，不作为零点）。
+\end{lemma}
+\begin{proof}
+$\Re s>1$ 由绝对收敛 Euler 乘积。$s=1$ 由上述经典定理，
+主字符由导子分解为 zeta 乘有限非零因子。
+若 $t\ne0$，对实 $\sigma>1$，Euler 乘积的实对数给
+\[
+ 3\log\zeta(\sigma)+4\log|L(\sigma+it,\chi)|
+ +\log|L(\sigma+2it,\chi^2)|\ge0.
+\]
+逐素数幂验证：若 $p$ 与模数互素，令
+$z=\chi(p)^j p^{-ijt}$，则 $|z|=1$ 且
+$3+4\Re z+\Re z^2=2(1+\Re z)^2\ge0$；
+其余素数贡献仅为3。每项权重 $p^{-j\sigma}/j>0$，
+绝对收敛保证求和合法。指数化给乘积至少为1。
+若 $L(1+it,\chi)=0$，全纯性给
+$|L(\sigma+it,\chi)|=O(\sigma-1)$。
+$\zeta(\sigma)=O((\sigma-1)^{-1})$；
+$L(\sigma+2it,\chi^2)$ 在 $1+2it$ 附近全纯且有界，
+即使 $\chi^2$ 为主字符亦无极点（因 $t\ne0$）。
+故乘积为 $O(\sigma-1)\to0$，矛盾。
+\end{proof}
+
+\begin{theorem}\label{thm:formb-closure-578}
+令 $F$ 为有限字符族，每个成员为非主字符或模1字符，
+权重 $a_i>0$。以第574、575章的修正 ramp 定义
+$G_m(y)=\sum_i a_i\Re G_{\chi_i}(y)$。
+设 $0<\theta<1,\lambda>1$。若存在常数 $C\in\mathbb R$，使
+\[
+ \forall Y_0\ \exists Y\ge Y_0\ \forall y\in[Y,Y^\lambda],
+ \qquad G_m(y)\le C y^\theta ,
+\]
+则对每个 $i$，$L(s,\chi_i)$ 在 $\Re s>\theta$ 无零
+（模1在 $s=1$ 排除极点）。特别地，源 \texttt{Level.FormB}
+对全部 \texttt{Level} 成立。
+\end{theorem}
+\begin{proof}
+先令 $g_i(s)=L(s,\chi_i)$（非主）或
+$g_i(s)=(s-1)\zeta(s)$（模1，按 $g_i(1)=1$ 延拓），
+$c_i=g_i'(1)/g_i(1)$，$k_i=0$（非主）或1（模1）。
+这些整函数不恒零且在1非零。构造
+\[
+ \Phi_i(s)=-\frac{g_i'(s)/g_i(s)-sc_i+k_i(1-s)}{s(s-1)} .
+\]
+在1用第576章差商延拓。第573--575章给
+$\Phi_i(s)=\int_0^\infty G_{\chi_i}(e^u)e^{-su}du$ 对 $\Re s>2$；
+注意模1时 $c_i=\gamma$。
+在 $\Re s>1$，绝对收敛级数与复共轭给
+$L(s,\chi_i^{-1})=\overline{L(\bar s,\chi_i)}$；
+恒等定理（主字符允许唯一极点）延拓该式。
+同理修正 ramp 满足 $G_{\chi_i^{-1}}(y)=\overline{G_{\chi_i}(y)}$
+（$y>0$），因为在实点1的非主对数导数也满足共轭关系。
+因此用 $\Phi_i^{-}$ 表示逆字符的同一构造，置
+$\Phi=\sum_i (a_i/2)(\Phi_i+\Phi_i^{-})$，
+$g(u)=G_m(e^u)$，便有
+$\Phi(s)=\int_0^\infty g(u)e^{-su}du$。
+该有限求和的积分绝对收敛，且 $g$ 可测、$|g(u)|\le C_0e^{2u}$
+（第577章的逐项估计）。
+令 $Z$ 为全部 $\chi_i$ 或逆字符在正半平面的零点集合。
+由引理 \ref{lem:formb-lineone-578}，$Z\subset\{0<\Re z<1\}$；
+局部无聚点来自有限个非恒零整函数，$\Phi$ 在正半平面去掉 $Z$
+后全纯（包括1）。在 $\rho\in Z$，第569、576章给留数
+\[
+ c_\rho=-\frac{\sum_i(a_i/2)(m_i+m_i^-)}{\rho(\rho-1)}\ne0,
+\]
+其中 $m_i,m_i^-$ 为对应零点重数。实极点的留数严格正。
+所以 \texttt{PoleData} 的七项条件全部由已列构造满足；
+不是以极点数据存在性作为额外假设。
+令 $\delta=\lambda-1>0$。由窗口条件和第572章，
+对于任意 $\eta>0,U_0$ 选择 $U\ge\max(U_0,1)$，
+$R(u)=|C|e^{\theta u}$ 在 $[U,(1+\delta)U]$
+非负、支配 $g$，且
+$\int_U^{(1+\delta)U}R(u)e^{-\theta u}du
+=|C|\delta U\le e^{\eta U}$。
+可取 $Y_0$ 足够大使 $U=\log Y$ 达到此要求。
+于是 \texttt{WindowHypU} 成立。
+由第571--572章，存在固定 $\sigma>2,C_1>0$，对每个
+$\eta>0,U_0$ 可取 $U\ge U_0,k\ge U$，同时对全部 $\gamma_0\in\mathbb R$，
+\[
+ |A_k(\sigma+i\gamma_0)|+\Re A_k(\sigma)
+ \le C_1e^{\eta U}/(\sigma-\theta)^k,\qquad
+ A_k(z)=(-1)^k\Phi^{(k)}(z)/k!.
+\]
+若存在 $\Re\rho>\theta$ 的极点，第570章的最近极点二分
+给半径 $0<d<e\le E=\sigma-\theta$。
+第一支用复中心唯一最近极点、实中心无极点圆盘；
+第二支用唯一实极点的正留数。第563章 Cauchy 下界给
+$c/d^k-M/e^k$（$c>0,M\ge0$）不超过上述左端，
+第二支取 $\gamma_0=0$ 时左端至少为 $\Re A_k(\sigma)$。
+因此第562章的指数矛盾（取 $\eta=\tfrac12\log(e/d)>0$）
+排除该极点。由 $Z$ 的定义，全部族成员在 $\Re s>\theta$
+无零，主字符在1的极点按约定排除。
+最后，对固定 Level，源 \texttt{LevelFamily.level\_family}
+按第578章取有限 KEPT，平凡字符权重1，其余为 Level.wt，
+从实际定义均严格正；\texttt{GChiEq,GzEq} 的有限 ramp
+识别和 \texttt{one\_mem} 给同一个 $G_m$。
+取 $C=1$，再用该有限族与 Level 零点条件的双向识别，
+即为 \texttt{FormBAt}；任意 $\lambda>1$ 给 \texttt{FormB}。
+\end{proof}
+
+\paragraph{已闭合接口与尚待证明的供给。}
+这里的结论不依赖 Row、VWin、Green 或 TopG，
+也不预设任何 GRH 型估计。
+它证明的是窗口估计一旦成立就排除零点，而非证明窗口估计成立。
+源 \texttt{TopWin.level\_of\_tiedWin} 的小 $\epsilon$ 选择
+已在第564章写明：对固定 $s$、$\Delta=\min(\Re s-1/2,1/2)$，
+先固定 $e_D,e_L,\epsilon_1$，再选
+$\epsilon=\min(\epsilon_1/2,\Delta/(2(|e_D+e_L+7|+1)))$。
+由同一族的窗口上界得到 $\theta=1/2+\Delta/2$；
+定理 \ref{thm:formb-closure-578} 不再是该推导的未闭合前提。
+真正尚未闭合的 II 切口是
+\texttt{core\_gm} 的同一主机算术输入及 \texttt{TopG} 的族供给。
+第581--587、589--594章已给 \texttt{ch\_core/ch\_top} 的主要
+误差组合，后续只核查其未证的 \texttt{HostFactsS}、
+\texttt{ThinScales}、\texttt{RestSize}、
+\texttt{each\_unit\_bound\_statement} 的底层几何输入和强迹条件，
+不再重新推导本节的分析判据。
+
 \chapter{CoreAtH 误差指数及统一窗口阈值}
 \label{ch:core-gm-579}
 固定 PrimitiveCosets/CoreGm.lean、
