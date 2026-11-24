@@ -1,0 +1,119 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{引理}
+\newtheorem{theorem}{定理}
+\title{统一导数界与权函数稳定性\\\large 广义黎曼猜想重构：独立证明附录 v0.113}
+\author{数学讲义仓库研究工作稿}
+\date{2026年11月24日}
+\begin{document}
+\maketitle
+本文独立闭合两个初等估计，不证明 GRH。固定源提交为
+\texttt{7cbf7a0}。记 $\Lambda(n)$ 为 von Mangoldt 函数，
+$\gamma$ 为 Euler 常数，$r_+=\max(r,0)$。
+\section{初等素数幂估计}
+\begin{lemma}\label{lem:cheb}
+对所有 $t\ge0$，$\Psi(t)=\sum_{n\le t}\Lambda(n)\le3t$；
+对 $t\ge1$，令 $A(t)=\sum_{n\le t}\Lambda(n)/n$，则
+\[
+ -1-\log2\le A(t)-\log t\le3.
+\]
+\end{lemma}
+\begin{proof}
+对正整数 $m$，在 $\binom{2m}{m}$ 的素因数分解中，
+每个素数 $p$ 的指数为
+$\sum_{j\ge1}(\lfloor2m/p^j\rfloor-2\lfloor m/p^j\rfloor)$。
+每项非负；若 $m<p^j\le2m$，该项恰为1。因此
+\[
+ \Psi(2m)-\Psi(m)\le\log\binom{2m}{m}\le2m\log2.
+\]
+从 $\Psi(1)=0$ 对二的幂逐级累加，得
+$\Psi(2^k)\le(2^{k+1}-2)\log2$。
+当 $t>1$，取最小整数 $k\ge1$ 使 $t\le2^k$，
+则 $2^{k-1}<t$，故 $\Psi(t)\le4t\log2<3t$。
+最后一步由 $e^{3/4}\ge1+3/4+(3/4)^2/2>2$。
+$0\le t\le1$ 时 $\Psi(t)=0$，因为不存在素数幂贡献。
+
+令 $m=\lfloor t\rfloor\ge1$。由整数的唯一分解，
+$\log j=\sum_{d\mid j}\Lambda(d)$，求和给出
+\[
+ \log(m!)=\sum_{d\le m}\Lambda(d)\lfloor m/d\rfloor.
+\]
+利用 $m/d-1\le\lfloor m/d\rfloor\le m/d$，得
+\[
+ \frac{\log(m!)}m\le A(m)\le\frac{\log(m!)+\Psi(m)}m.
+\]
+因 $\log x$ 单调递增，
+$m\log m-m+1\le\log(m!)\le m\log m$。
+结合前半部分，$\log m-1\le A(m)\le\log m+3$。
+最后 $A(t)=A(m)$，且 $m\le t<m+1\le2m$，
+即得所列上下界。
+\end{proof}
+\section{统一搬移常数}
+\begin{theorem}\label{thm:deriv}
+设 $|v(n)|\le1$，$\ell\in\mathbb C$。定义
+\begin{align*}
+ G_v(y)&=\sum_{n\ge1}\Lambda(n)v(n)(y/n-1)_++y\ell,\\
+ G_1(y)&=\sum_{n\ge1}\Lambda(n)(y/n-1)_+-y\log y+(1+\gamma)y.
+\end{align*}
+对所有 $y,z\ge1$，有
+\begin{align*}
+ |G_v(y)-G_v(z)|&\le |y-z|\bigl(\log\max(y,z)+4+|\ell|\bigr),\\
+ |G_1(y)-G_1(z)|&\le4|y-z|.
+\end{align*}
+同一个常数 $C_d=4$ 与字符、宿主、导子及尺度均无关。
+\end{theorem}
+\begin{proof}
+交换 $y,z$ 后设 $1\le z\le y$。
+在 $[z,y]$ 上两函数仅含有限个非零截断项；
+这些项连续且分段线性，故函数绝对连续。
+非整数 $t$ 处，$G_v'(t)=\sum_{n\le t}\Lambda(n)v(n)/n+\ell$，
+其模至多 $A(t)+|\ell|\le\log y+3+|\ell|$。
+同时 $G_1'(t)=A(t)-\log t+\gamma$。
+积分比较给 $0\le H_m-\log m\le1$（$H_m=\sum_{j=1}^m1/j$），
+取极限即 $0\le\gamma\le1$。
+由引理\ref{lem:cheb}，导数位于 $[-1-\log2,4]$，
+故其模至多4。对导数积分即得两界；整数端点
+通过绝对连续性处理，无需假设导数在整数处存在。
+\end{proof}
+\section{权函数稳定性}
+\begin{theorem}\label{thm:weight}
+在定理\ref{thm:deriv}的定义下，任取 $a,w,w'>0$，
+$G=G_v$ 或 $G_1$，有
+\[
+ |wG(a/w)-w'G(a/w')|\le\frac{3a}{\min(w,w')}|w-w'|.
+\]
+\end{theorem}
+\begin{proof}
+不失一般性设 $w\le w'$。由
+$w(a/(wn)-1)_+=(a/n-w)_+$，共同截断在 $n\le a/w$。
+对 $G_v$，$a\ell$ 在差中抵消，且正部函数为1-Lipschitz，
+故差模至多 $(w'-w)\Psi(a/w)\le3a(w'-w)/w$。
+对 $G_1$，差为 $S-L$，其中
+\begin{align*}
+ S&=\sum_n\Lambda(n)\bigl((a/n-w)_+-(a/n-w')_+\bigr),\\
+ L&=a\log(w'/w).
+\end{align*}
+有 $0\le S\le3a(w'-w)/w$；由 $\log u\le u-1$，
+亦有 $0\le L\le a(w'-w)/w$。
+因此 $|S-L|\le3a(w'-w)/w$，而非将两个上界相加。
+此证明覆盖 $a/w<1$ 的空和情形。
+\end{proof}
+\section{Lean 对应及适用边界}
+形式本原值在每个素数幂上是单位模特征的有限陪集平均，
+其模至多1；一般正整数处按素因子乘积定义，
+故仍满足模不超过1。平凡特征的每个平均等于1。
+因此定理\ref{thm:deriv}及\ref{thm:weight}分别给出
+源 \texttt{derivative\_integral\_all} 与
+\texttt{lipschitz\_weight\_all} 的纸面证明。
+本稿用初等二分区间及阶乘估计替代原源的较宽常数，
+仅在 \texttt{DerivInt} 要求的 $y,z\ge1$ 域内取 $C_d=4$，
+不声称重现源 \texttt{GzLipschitz} 的全部结论。
+不需要实际 Artin 读取、零点自由区、GRH、
+宿主存在性或几何实现。后续将 $C_d$ 代入搬移常数
+$A_1=5+C_d+|K_o|+|M|(4+C_d+|K_o|)+4|C_E|$，
+可取统一阈值 $x\ge\max(3,(|M|A_1)^4)$。
+薄尺度及补集平方根界仍须另外证明，不能由本附录推出。
+源文件：\texttt{LipschitzWeightAndMinimum.lean}，
+\texttt{GzLipschitz.lean}；精确路径与差异见仓库对应表。
+\end{document}
