@@ -739,3 +739,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零七批：第701—708章
 
 新增八章：701 张量清分母；702 有限位同余逼近；703 反 Hermitian 整分母及误差；704 双曲投影保持格子；705 局部 L2 正有限；706 局部非零标量复现；707 全局 Wu 衰减组装；708 真实局部分析依赖及验收边界。主入口第19—708章，共690章。本批复核5个 Lean 文件，见 [LEAN-SOURCE-AUDIT-89.md](LEAN-SOURCE-AUDIT-89.md)。原 RH/Dirichlet GRH 的外部机器验证与本中文稿的独立复现分列；验收以终端依赖、主链数学推导、反例隔离及 TeX 编译为准，不以章节数估算完成率。局部衰减、KerSide、hpin、分歧秩、CutUp/adm2 及第211章反例传递隔离仍保留。未独立 Lean replay、公理审计或 XeLaTeX 编译。
+
+## v0.108：证明义务闭合阶段01（不增加章数）
+
+从终端五个定理逆向追踪，共享核心为 EveryCharacter/allChi。新增 [主链闭合稿](closure-main.tex)、[终端义务台账](PROOF-CLOSURE-LEDGER.md)、[Lean 证明项扫描](audit/TerminalDeps.lean) 和 [TeX 预检](audit/check_tex.py)。历史第19—708章仍由 main.tex 独立保留为资料附卷，1—18章未合订；暂不删除重复主题中的独有论证。实际固定源码核对18个文件，终端四个零点结论对 H 的纸面归约及 TopG/HypsAlt 组装已记录；H 的底层仍待闭合。新主链稿与 GitHub blob 4315b86d313fd29de3cd0404b7cda831d96b92e1 一致的临时源码已通过 XeLaTeX/latexmk（3页，无未定义引用或重复标签）。全文构建 workflow 已提交但未确认运行结果；Lean 扫描未编译运行，完整传递依赖与第211章反例隔离仍未完成。原工程外部验证与中文稿独立完成严格分列。
