@@ -559,3 +559,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第六十二批：第341—348章
 
 新增八章：341 TopBasis 提升与系数回缩；342 period 分母清除及 OE 系数下降；343 ML 公共子模与极限整性；344 Kisin 系数提升及 Pre 构造；345 饱和 étale 格及 Smith 列选择；346 Frobenius 核投影与双拷贝下降；347 semistable seed 闭模及有限高度；348 依赖验收。主入口第19—348章，共330章，前18章未合订。补齐真实 ML 公共子模、limitVector 整性、Kisin 系数提升及有限高度行列式证明；明确 TopBasis 的实际 regular pair、perfect valuation points all-powers 检测、FixFlat 点匹配、初始解析 seed 有界性和真实 period 比较仍为未闭合输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍待审计。第211章等秩反例保留。未执行独立 Lean replay 或确认 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-44.md](LEAN-SOURCE-AUDIT-44.md)。
+
+## 第六十三批：第349—356章
+
+新增八章：349 赋值点二择与齐次递推；350 主理想完成保持赋值域及 perfect 性；351 Frobenius all-powers 检测与双拷贝下降；352 distinguished Witt 商与 untilt 嵌入；353 FixFlat 两点匹配；354 解析 Frobenius 半径及统一界；355 Eisenstein 幂理想和 invariant lift；356 依赖验收。主入口第19—356章，共338章，前18章未合订。此前未闭合的 all-powers 检测叶已在经典赋值支配输入下纸面证明；FixFlat 点匹配、解析统一有界性和 invariant lift 的数学机制已重构，保留真实 theta/tilt、OE、TopBasis、圆盘除法反映与初始 semistable period 数据等输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍未闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 全量编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-45.md](LEAN-SOURCE-AUDIT-45.md)。
