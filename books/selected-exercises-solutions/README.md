@@ -19,3 +19,5 @@
 运行 `make selected-exercises-check` 进行结构检查，运行 `make selected-exercises-verify` 在检查通过后编译两册。详见 [第三十二批审校记录](qa/REVIEW-032.md)。静态检查不等同于数学终审或实际编译成功。
 
 数学复审进度：755/755（上册现有407题、下册348题，全部现有题目第二轮复审完成；原题12、37仍缺）。见 [第三十三批审校报告](qa/REVIEW-033.md)、[第三十四批审校报告](qa/REVIEW-034.md)、[第三十五批审校报告](qa/REVIEW-035.md)、[第三十六批审校报告](qa/REVIEW-036.md)、[第三十七批审校报告](qa/REVIEW-037.md)、[第三十八批审校报告](qa/REVIEW-038.md)、[第三十九批审校报告](qa/REVIEW-039.md)、[第四十批审校报告](qa/REVIEW-040.md)。来源索引的 second_pass 表示现有题解的第二轮数学审查，并非最终验收。
+
+第四十一批：全工程静态交叉检查与验收门槛完善，见 [审校报告](qa/REVIEW-041.md)。使用 `python3 books/selected-exercises-solutions/qa/check_source.py --require-second-pass` 检查第二轮复审状态及结构；仍须执行实际双册编译。
