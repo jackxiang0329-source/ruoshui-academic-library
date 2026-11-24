@@ -1,0 +1,215 @@
+% Batch 40. Mathematical reconstruction; not a Lean kernel replay.
+\chapter{局部对偶格与二次振荡积分的稳定截断}
+\label{ch:weil-stable-165}
+设 $F$ 为非阿基米德局部域，$\operatorname{char}F\ne2$，$V=F^d$，
+$\psi:F\to S^1$ 连续非平凡加法角色。取点积 Fourier 的自对偶 Haar 测度 $\mu$，约定正号 Fourier。
+令 $A=A^t\in\mathrm{GL}_d(F)$，$Q(x)=x^tAx$，$D=2A$。
+本章及下两章对照 WeilNonarch.lean 的 IsWeilIndex；明确加入对称、非退化及 $2\ne0$ 假设，不能用于奇异矩阵。
+对格 $U$ 定义
+$U^\perp=\{y:\psi(u^ty)=1\ \forall u\in U\}$，
+$U^\#=D^{-1}U^\perp$。
+经典局部角色导子理想及有限维格坐标给
+$(U^\perp)^\perp=U$；例如若 $U=P\mathcal O_F^d$ 且角色导子为 $\mathfrak p^c$，
+则 $U^\perp=P^{-t}(\mathfrak p^c)^d$，直接再取一次对偶即得等式。
+因 $D^t=D$，$(U^\#)^\#=U$。
+由 $\widehat{\mathbf1_U}=\mu(U)\mathbf1_{U^\perp}$（平移角色和）和自对偶 Fourier 反演在0的值，
+\[
+ \mu(U)\mu(U^\perp)=1,\qquad
+ \mu(U)\mu(U^\#)=|\det D|_F^{-1}.
+\]
+选充分小的格 $U=\mathfrak p^r\mathcal O_F^d$，使 $\psi(Q(u))=1$ 对 $u\in U$ 成立。
+极化 $Q(u+v)-Q(u)-Q(v)=u^tDv$ 给 $U\subset U^\#$，即使剩余特征为2也成立，不要求 $2$ 为整数环单位。
+设 $L$ 为任一包含 $U^\#$ 的格。按有限陪集 $L/U$ 分拆，
+\[
+ \int_{x+U}\psi(Q(z))d\mu(z)
+ =\psi(Q(x))\int_U\psi(u^tDx)d\mu(u)
+ =\mu(U)\psi(Q(x))\mathbf1_{U^\#}(x).
+\]
+因此
+\[
+ I_A:=\int_L\psi(Q(z))d\mu(z)
+   =\mu(U)\sum_{x\in U^\#/U}\psi(Q(x)).
+\]
+右侧不依赖 $L$。若另选满足同一条件的小格 $U'$，取同时包含 $U^\#,U'^\#$ 的大格比较，故稳定值不依赖 $U$。特别是源 gaussBox 的标准扩张格最终达到此值。
+这里全部是紧集上的通常积分，不存在未经定义的全空间绝对收敛振荡积分。
+
+\chapter{有限二次 Gauss 和的精确模长与 Weil 指数存在}
+\label{ch:weil-exists-166}
+记 $G=U^\#/U$，其二次相位 $\phi(x+U)=\psi(Q(x))$ 良定义：
+$x\in U^\#$ 时交叉项及 $Q(U)$ 的相位均为1。
+双角色 $b(x,y)=\psi(x^tDy)$ 也下降至 $G$。
+若 $x\in U^\#$ 对所有 $y\in U^\#$ 满足 $b(x,y)=1$，
+则 $x\in (U^\#)^\#=U$，所以根基平凡。
+第159章的有限角色正交给
+\[
+ \left|\sum_{x\in G}\phi(x)\right|^2=|G|
+ =\mu(U^\#)/\mu(U).
+\]
+乘 $\mu(U)^2$，结合第165章的对偶格体积，得
+\[
+ |I_A|^2=|\det(2A)|_F^{-1},\qquad
+ \gamma_A=|\det(2A)|_F^{1/2}I_A,\qquad |\gamma_A|=1.
+\]
+这是精确模长，不是相位的分类。维数0时格为单点、测度1、空行列式1，等式仍成立。
+对任意 $f\in\mathcal S(V)$（局部常值紧支撑），第162章给 $\widehat f\in\mathcal S(V)$。
+取足够大的格 $L$ 同时包含 $U^\#$、$\operatorname{supp}\widehat f$ 及
+$D^{-1}\operatorname{supp}f$（紧集有界）。Fubini 在有限体积 $L$ 与紧支撑 $f$ 上绝对合法：
+\[
+ \int_V\widehat f(x)\psi(Q(x))dx
+ =\int_V f(y)\int_L\psi(Q(x)+x^ty)dx\,dy.
+\]
+配方
+$Q(x)+x^ty=Q(x+D^{-1}y)-y^tA^{-1}y/4$。
+因 $D^{-1}y\in L$ 在 $f$ 支撑上成立，平移不改积分域，故
+\[
+ \int_V\widehat f(x)\psi(Q(x))dx
+ =\gamma_A|\det(2A)|_F^{-1/2}
+       \int_V f(y)\psi(-y^tA^{-1}y/4)dy .
+\]
+这正是源 IsWeilIndex 的数学形状，明确限制在上述非退化情形。
+若另有 $\gamma'$ 满足同一等式，对足够小格 $W$ 取 $f=\mathbf1_W$，
+使右积分等于 $\mu(W)>0$，且行列式因子非零，立即得 $\gamma'=\gamma_A$。
+所以存在性、唯一性及单位模长均已给出独立纸面证明；标准局部 Fourier 反演及 Haar 变量代换为明确经典输入，未重放 Lean。
+
+\chapter{局部 Weil 指数的合同不变、反号与正交直和}
+\label{ch:weil-laws-167}
+设 $P\in\mathrm{GL}_d(F)$，$A'=P^tAP$。
+取大格 $L$ 使 $L$ 对 $A'$ 稳定且 $PL$ 对 $A$ 稳定（两个固定格的逆像及包含条件可同时满足）。
+变量代换给 $I_{A'}=|\det P|_F^{-1}I_A$。
+又 $|\det(2A')|_F^{1/2}=|\det P|_F|\det(2A)|_F^{1/2}$，
+故 $\gamma_{P^tAP}=\gamma_A$。
+在同时稳定的大格上取复共轭，$I_{-A}=\overline{I_A}$；
+行列式模量不变，得 $\gamma_{-A}=\overline{\gamma_A}=\gamma_A^{-1}$。
+若 $A,B$ 分别作用于 $F^d,F^e$，用乘积格 $L_A\times L_B$ 和乘积自对偶测度，
+Fubini 给 $I_{A\oplus B}=I_AI_B$，所以
+$\gamma_{A\oplus B}=\gamma_A\gamma_B$。
+这补充源 WeilNonarchProps.lean 中 Isometry、Neg、OrthogonalSum 对应的数学义务；
+不能由这些性质单独推出所有一维系数的精确相位。
+特别地，任意非退化对称型在 $\operatorname{char}F\ne2$ 可合同对角化：
+非零二次型存在 $v$ 使 $Q(v)\ne0$（否则极化会令 $A=0$），分解 $Fv$ 与其正交补并归纳。
+因此相位问题严格归约为一维，不需假设剩余特征奇数。
+
+\chapter{奇剩余特征的一维 Gauss 和与双曲相位}
+\label{ch:weil-odd-phase-168}
+设剩余特征奇数，$\mathcal O_F$ 整数环、$\pi$ 一致化元、残域 $k$ 大小 $q$；
+本章额外假设 $\psi$ 导子为 $\mathcal O_F$（在其上平凡而不在 $\pi^{-1}\mathcal O_F$ 上平凡）。
+自对偶测度给 $\mu(\mathcal O_F)=1$。
+对 $a\in\mathcal O_F^\times$，取 $U=\mathcal O_F$，则 $U^\#=U$，
+$I_a=1$、$|2a|_F=1$，故 $\gamma_a=1$。
+对系数 $\pi a$，仍取 $U=\mathcal O_F$，则 $U^\#=\pi^{-1}\mathcal O_F$，
+\[
+ \gamma_{\pi a}=q^{-1/2}\sum_{r\in k}\bar\psi(\bar a r^2),
+ \qquad \bar\psi(r)=\psi(\pi^{-1}\widetilde r).
+\]
+提升无歧义；$\bar\psi$ 非平凡。令 $\eta$ 为残域二次角色，$\eta(0)=0$。
+方程 $r^2=s$ 的解数为 $1+\eta(s)$；非平凡加法角色全和为0，故
+\[
+ \gamma_{\pi a}=\eta(\bar a)\tau/\sqrt q,\qquad
+ \tau=\sum_{s\in k}\eta(s)\bar\psi(s).
+\]
+第166章给 $|\tau|^2=q$，另 $\overline\tau=\eta(-1)\tau$，因此
+$\tau^2=\eta(-1)q$。这保留依赖 $\bar\psi$ 的精确有限和，不任意指定正负平方根。
+任意 $b\in F^\times$ 写成 $\pi^{2j+\epsilon}a$，$\epsilon=0,1$，
+由合同不变 $\gamma_b=\gamma_{\pi^\epsilon a}$。
+对双曲平面 $Q(x,y)=xy$，换元 $x=u+v,y=u-v$ 得 $Q=u^2-v^2$（任意 $\operatorname{char}F\ne2$），
+故 $\gamma_Q=\gamma_1\gamma_{-1}=1$，不依赖剩余特征或导子。
+剩余特征2的一维精确相位保留有限格公式，不能套用本章奇特征分类。
+
+\chapter{实高斯振荡积分与局部 Fourier 的符号归一}
+\label{ch:real-weil-169}
+在 $\mathbb R^d$ 取 $\psi(t)=e^{2\pi it}$、Lebesgue 自对偶测度。
+先取 $d=1,a\in\mathbb R^\times$。对 $\epsilon>0$，
+由实高斯 Fourier 公式及对参数 $c$ 在 $\Re c>0$ 的全纯延拓（取正实轴上正平方根）得
+\[
+ \int_{\mathbb R}e^{-\pi(\epsilon-2ia)x^2+2\pi ixy}\,dx
+  =(\epsilon-2ia)^{-1/2}
+       e^{-\pi y^2/(\epsilon-2ia)}.
+\]
+全纯性可在任意紧子域以高斯乘多项式支配。
+对 Schwartz 函数 $f$，把左式与 $f(y)$ 积分，$\epsilon>0$ 时 Fubini 由
+$\|f\|_1\int e^{-\pi\epsilon x^2}dx<\infty$ 保证。
+令 $\epsilon\downarrow0$：左侧由 $|\widehat f|$ 支配，右侧由
+$|2a|^{-1/2}|f(y)|$ 支配，因为 $\Re(1/(\epsilon-2ia))>0$。
+于是
+\[
+ \int\widehat f(x)e^{2\pi iax^2}dx=
+ e^{i\pi\operatorname{sgn}(a)/4}|2a|^{-1/2}
+ \int f(y)e^{-2\pi i y^2/(4a)}dy .
+\]
+对实对称可逆矩阵，以正交对角化及多元阻尼高斯逐坐标公式同样支配（Schwartz 函数可积），得
+$\gamma_A=e^{i\pi(n_+-n_-)/4}$。
+若角色改成 $\psi_\epsilon(t)=e^{2\pi i\epsilon t}$，$\epsilon=\pm1$，
+相位相应改成 $e^{i\pi\epsilon(n_+-n_-)/4}$；行列式模量不变。
+这给 RealGaussianWeilIndex 的经典数学归一化，仍须按源实际 Hermitian 到实二次型的维数和角色符号比对。
+
+\chapter{有理基变换下的 Adelic Fourier 测度与配对}
+\label{ch:adelic-basis-170}
+设 $K$ 为数域，$X$ 为有限维 $K$-向量空间。
+对基 $b=(b_i)$，将 $\mathbb A_K\otimes_K X$ 识别为 $\mathbb A_K^d$；
+简单张量 $a\otimes x$ 的坐标为 $(a b_i^*(x))_i$，逆映射为
+$x\mapsto\sum_i x_i(1\otimes b_i)$。两式逐基向量验证。
+另一基 $c$ 的坐标通过 $P=(c_i^*(b_j))\in\mathrm{GL}_d(K)$ 变化。
+每处局部 Haar Jacobian 为 $|\det P|_v$；几乎处处 $P,P^{-1}$ 整且模量1。
+数域乘积公式 $\prod_v|\det P|_v=1$，因此有理基变换保持全体 adelic Haar 测度。
+严格可先对有限限制张量柱集应用有限乘积，再由生成 Borel 集及 Haar 唯一性推广。
+Schwartz--Bruhat 空间在该变换下不变：无穷处可逆线性变换保持 Schwartz；
+有限处保持局部常值紧支撑；几乎处处保持标准整数格的指示函数。
+这些给出源 AdelicFourier.lean 的 adelicCoord_tmul、adelicCoord_symm_apply、
+adelicPointsMeasure_eq_map 和 mem_schwartzBruhatPoints_iff 的数学证明。
+若双线性型 $B(x,y)=x^tMy$，则 $\widehat f_B(y)=\widehat f_{\rm dot}(My)$。
+$M$ 可逆且定义于 $K$ 时，$\widehat f_B$ 保持 Schwartz--Bruhat；在局部处换用 $B$ 自对偶测度需乘 $|\det M|_v^{1/2}$，全局乘积恰为1。
+若 $M$ 不对称，连续做两次相同配对 Fourier 得 $f(-M^{-t}My)$，不能一律声称 $f(-y)$；
+若 $M$ 对称，则确为反射。这防止把任意双线性型误作对称型。
+（计算：$\mathcal F_{\rm dot}(g\circ M)(w)=|\det M|_{\mathbb A}^{-1}\widehat g(M^{-t}w)$。）
+
+\chapter{有理数域 Adelic Poisson 与 Theta 变换的完整基本情形}
+\label{ch:adelic-poisson-q-171}
+采用标准角色 $\psi_\infty(x)=e^{2\pi ix}$，有限处与其在对角 $\mathbb Q$ 上乘积平凡的角色（导子 $\mathbb Z_p$）。
+设 $f(x)=\phi(x_\infty)\mathbf1_{b+r\widehat{\mathbb Z}}(x_f)$，
+$b\in\mathbb Q,r\in\mathbb Q_{>0}$，$\phi\in\mathcal S(\mathbb R)$。
+有限格 $\widehat{\mathbb Z}=\prod_p\mathbb Z_p$ 体积1，$r\widehat{\mathbb Z}$ 体积 $r^{-1}$，
+其对偶为 $r^{-1}\widehat{\mathbb Z}$。
+由于 $\mathbb Q\cap\widehat{\mathbb Z}=\mathbb Z$，
+\[
+ \sum_{\xi\in\mathbb Q}f(\xi)=\sum_{n\in\mathbb Z}\phi(b+rn).
+\]
+而有限 Fourier 变换为
+$r^{-1}\psi_f(by_f)\mathbf1_{r^{-1}\widehat{\mathbb Z}}(y_f)$。
+在对角 $\xi=m/r$ 上，$\psi_f(b\xi)=e^{-2\pi ibm/r}$，故
+\[
+ \sum_{\xi\in\mathbb Q}\widehat f(\xi)
+   =r^{-1}\sum_{m\in\mathbb Z}e^{-2\pi ibm/r}\widehat\phi(m/r).
+\]
+两边由 Schwartz 衰减绝对收敛；经典实 Poisson（正号 Fourier 约定）表明两式相等。
+有限 adelic 紧开陪集的中心总能取有理数：选择公共分母清除有限多个非整坐标，再用中国剩余定理满足有限个同余。
+有限 Schwartz--Bruhat 函数是这类陪集指示函数的有限线性组合（紧支撑和有限常值覆盖），故线性性给全部一维有理数域 Schwartz--Bruhat 的 Poisson。
+对 $\phi(x)=e^{-\pi t x^2}$、$b=0,r=1,t>0$，
+\[
+ \theta(t)=\sum_{n\in\mathbb Z}e^{-\pi tn^2}
+ =t^{-1/2}\theta(1/t).
+\]
+一般数域及理想格版本源自对偶不同理想与 Minkowski 格 Poisson，
+本章不以 $\mathbb Q$ 的证明冒充一般数域 Lean 的完整语义重构。
+
+\chapter{Theta 分割 Mellin 积分与函数方程的严格边界}
+\label{ch:theta-mellin-172}
+延续第171章，记 $h(t)=(\theta(t)-1)/2$。
+当 $\Re s>1$，Tonelli（绝对值）及 Gamma 积分给
+\[
+ \pi^{-s/2}\Gamma(s/2)\zeta(s)
+   =\int_0^\infty h(t)t^{s/2-1}dt.
+\]
+由 $\theta(t)=t^{-1/2}\theta(1/t)$，
+$h(t)=t^{-1/2}h(1/t)+(t^{-1/2}-1)/2$。
+将积分于1分割，小区间作 $u=1/t$，得
+\[
+ \pi^{-s/2}\Gamma(s/2)\zeta(s)
+ =\frac1{s-1}-\frac1s+
+ \int_1^\infty h(t)\left(t^{s/2-1}+t^{(1-s)/2-1}\right)dt.
+\]
+其中 $h(t)=O(e^{-\pi t})$ 对 $t\ge1$，故积分在全平面紧集上及任意阶导数均由可积的指数衰减支配，定义整函数。
+右侧在 $s\mapsto1-s$ 下不变，给出亚纯延拓及函数方程；再乘 $s(s-1)/2$ 消去两极点。
+注意这个 Theta 的逐点正性只给实轴上某些积分的符号，不等于第163章任意测试函数的 Weil 二次型正性。
+在临界条内还有显式极点修正；不能对复参数的振荡积分使用实正性。
+本批闭合的是局部非退化 Weil 指数数学公式、若干相位公式、全局坐标及有理数域 Theta 基本情形。
+实际 GL3 排除集、算术模型的 Theta lift、上同调与目标零点的谱匹配尚未证明。
