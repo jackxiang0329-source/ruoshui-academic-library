@@ -678,3 +678,30 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：PageN 取 ceil((2+8ε)log x/log2)；VWinAt 与 PairEx 蕴含 J≥2，不能从素数对推出 VAt。对本原 ψ 的 EvenGrp.good_QS 前件，用广义CRT及本原性得 QS=lcm(2^(e+2),M)，循环族的阶 c2^e 在 e+2≥v2(M) 稳定，c=|ψ(S)|。实际 frame.ord 与像群的识别仍使用 ModData.ord_eq。固定域 E=Q(ζ_N)^D，N=lcm(2^(e+2),M)qd，次数 4c2^e；实际 HostRaw 识别以 KerChi 和 art_spec 为前件。TwistForm 仅闭合字符下降后的有限循环群和符号因子，不宣称验证 toA、xiA、A0 或 HostAx 构造。
 
 局部 XeLaTeX/latexmk 编译退出0，共3页，日志未见缺字、超宽行、未定义或重复标签；CJK 字体嵌入及 Unicode 映射通过（Noto CJK JP，非已确认SC）。PDF SHA256 19d2a6cebc927bbad25bd630afc00777c201feea33cbbcbba44cf2924935f070，日志 SHA256 fe3f6da7e09de5b3afb2aeff516c1567b629b527a64d358851af670bf4d62467。只测试两个新增片段，不是合并整章或全书编译。未重放 Lean 或独立专家审核。VWin 深层证明未闭合，下一轮沿 HV.Core.of_four_alt 检查计数接口，尤其 count_i、count_v 的真实文献前件和量词，避免因已有 PairEx 误称 GRH 闭合。
+
+
+## 统一合稿阶段12（v0.127）：计数内外分支与正规化总量
+
+基线 ab2695f21cd2375253aed66162d0595624a59556。完整替换540章，保持原章号及标签 ch:vwin-count-assembly-540；533—539章原文不变。合并文件 blob 783bf1b1445bdfb225d23b206a3b8459d417f44e，完整540章 blob 21eb27fad3de7ee8c42844a4d0c9fa97ff73c570 与本地编译源码一致。不增章节或文件。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| Counts.lean | 0d9f87aacf2d53abe43d894c1d822f071599ee57 | 540 CountShape、CountI、II、III、V、Vs、Z 精确权重及分类 |
+| SumBack.lean | a7171f896bbf50f4260bf9b8da6f912c2e08f33d | lem:hv-sumback-540，正分歧指数与先有限后正规化 |
+| SumOut.lean | 781726edc101d9f7bfae6b49bf68a1d1f1f67ee5 | 外部素数 C1+3K+4 |
+| LayerLe.lean | 88eec332233203a9222b50ad7e77772490b3cce0 | CountIV、PlusLe、SumIn、SumOut、PointHV |
+| FinalLe.lean | a5962f0dfe251e6b4db935e87d7c15aacf279d2e | lem:hv-inside-540，sum_split、final_le、sumIn |
+| RedAll.lean | 6103fbe7aa2f79611d9507d812e14dba62aa0a07 | 降系数逐层损失前件 |
+| RedPrime.lean | 9b5f1ab583d11365a37d6db8b573168f825ecbe7 | 不整除指数的零损失前件 |
+| PointArith.lean | 494089e0cce2cf2e342ae05b6e2a69d52413f7aa | 固定坏处常数拼合 |
+| CountZ.lean | 5601df23547fac2586abcd3717f6ae7c468e8b03 | PropZ→CountZ，未独立重证 PropZ |
+| ThmHV.lean | e5d8b97420078b2d97086d847f6db8e2c8953e63 | PointHV→ThmHV 的主机条件 |
+| JointWinOfCounts.lean | 2f86e49421d870aa158af11ad1388da80b5d70d1 | pointHV、thmHV、jointWin、vwin 组合 |
+| HVCore.lean | f4b900eb48df14f16eea03d08b7d9ef077f3d4a1 | of_four_alt 其余真实前件 |
+| LinkedUnlE.lean | 01ff1f8cd56f56488e044a35443a8eda3d5d0e3e | CountI 与 CountV 实际调用 |
+| CountVOf.lean | c875ff7cfd31de0e8df8d3a528b956f83b20dd57 | CountV 的 abstract_count、vlen_le、HostNumber、finiteness/duality/euler 前件 |
+| KatoTwoWOfPublishedH.lean | 173e543c2fd302a44a7ab1aca9b9d4167d0097c4 | CountI 的 Kato 接口，保留局部与基变换前件 |
+
+数学改动：以 W=Nt，VLe 已含 log l，外部指数 C1+3K+4。内部素数 l∈Bchi 固定，q0=chi.N（非辅助 q1），奇阶字符跨层并集大小≤q0，每字符全层预算 B+W^C4；其余逐项加权≤W^(2K)，K=max(C2,C5,C6)。降系数损失每层≤W^6，偶奇字符并集≤N，乘权后≤W^8。精确统一 C=C4+2K+9+lq0；合计有限坏处 A=C0+D+k0+k0D，D=ΣC_l。明确 CountV/CountVs 的互补分支。所有长度先排除 ∞ 后再正规化。上述为有限和、常数及逻辑量词的条件式证明，不宣称四类算术计数或其上游已证。HV.Core.of_four_alt 另有 Poitou–Tate、局部有限性与对偶、LemmaK、Ferrero–Washington、PropZ、ThmBcFree，内部还需 CountIV、Vs。后续优先核对 KatoTwoW、CountI 的刚性/同核轨道输入以及 redAll/降系数证明；未作 Lean 重放、全局公理审计或专家复核。
+
+编译：完整540章 XeLaTeX/latexmk 退出0，3页，内部引用真实解析；未见缺字、超宽行、未定义引用或重复标签。字体已嵌入、Unicode 映射通过；指定 Noto Serif CJK SC 家族但 PDF 内部 PostScript 名显示 JP，且斜体/倾斜字体有替代警告，不声称已解决全书简体字体。第二页已渲染目视检查。PDF SHA256 427de3ffab888980fea5f91cd1ec5d2021434a70296a391a54e23ec2a50d03cd；日志 SHA256 aa18a8003267f9048231fd7559543ef1d84ba6890e68febe413511de836265bb。只测试540章，不是全书编译。贡献仅为数学重构和审计，不声称证明 GRH。

@@ -260,45 +260,126 @@ $g_v(S)/(1-e_v/q_v)=c_vg_v(S)$ 可乘。
 
 \chapter{VWin 计数的定量拼合与未闭合依赖}
 \label{ch:vwin-count-assembly-540}
-固定 HeightAndVanishing/JointWinOfCounts.lean、
-SumOut.lean、PointArith.lean。
-实际 pointHV_of_counts =
-point (sumIn CountII CountV (countVs PoitouTate
-LocalFinitenessK LocalTateDualityK LemmaK) countIV)
-(sumOut CountI CountZ CountII CountIII)。
-SumOut 先用各计数接口给 $Vlen$ 有限，
-再用 redPrime、Chr.sumBack 控制 plusLen 的有限层总和，
-不得在未排除无穷时使用 toNat。
-设 $M=Nt\ge2$，$K=\max(C_Z,C_2,C_3)$。
-对非 CaseI 的素数，源给 $l\le2t$、
-$e<t$，故 $lNe\le2Mt\le M^3$。
-每个字符项界 $M^{3K}$，字符数至多 $N$；
-非 CaseI 素数至多 $2t$，故逐层合计
-$\le M^{C_1}+2M^{3K+1}$（第一项来自 CountI）。
-求和至 $t-1$ 层且 $t\le M$，
-$\le M^{C_1+1}+2M^{3K+2}\le M^{C_1+3K+4}$，
-其中 $C_1,K$ 非负自然数，$M\ge2$，
-可将两项各界为 $M^{C_1+3K+2}$ 及两倍该数，
-再用 $3\le M^2$。底层案例分类、字符及素数界仍是输入。
-PointArith 对固定 $\chi$ 的有限坏素数集 $Bchi$，
-逐素数选择 $C_l$，取 $D=\sum C_l$，
-$K=|Bchi|$。好处界为 $x^{C_0}$，坏处每项
-$\le x^D+DB$，$x=Nt\ge2$，$B\ge0$。
-若 $k\le K$，由 $K+1\le2^K\le x^K$，
+本章统一源 \texttt{Counts.lean}、\texttt{SumBack.lean}、
+\texttt{SumOut.lean}、\texttt{FinalLe.lean}、\texttt{PointArith.lean}
+的组合步骤，明确区分算术计数前件与有限求和结论。
+固定本原字符 $\chi$，主机层 $N$，整数 $t\ge2$，记 $W=Nt$。
+每个素数 $l$ 的系数环选有足够单位根的有限 DVR 扩张，
+记分歧指数 $E_l>0$，字符长度 $f_{l,e,\psi}=Vlen(\psi,e)$，
+其有限时正规化值 $v_{l,e,\psi}=f_{l,e,\psi}/E_l$。
+层指标为 $1\le e<t$；$B_\chi$ 是固定字符的有限坏素数集合。
+源 \texttt{CountShape} 的 \texttt{VLe} 同时要求长度有限及
+$\log l\,v_{l,e,\psi}\le(lNe)^C$，并非无权重的计数。
+\section{正规化与无穷长度的排除}
+\begin{lemma}\label{lem:hv-sumback-540}
+设 $E\in\mathbb N_{>0}$，有限集 $T_e\subset T_0$，
+$f_{e,i},a_e\in\mathbb N\cup\{\infty\}$，$b_e\in\mathbb N$。
+若每个 $f_{e,i}$（$i\in T_e$）有限，且
 \[
- k(x^D+DB)+x^{C_0}
- \le x^{C_0+D+K+KD}+(C_0+D+K+KD)B.
+ E a_e\le\sum_{i\in T_e}(f_{e,i}+E b_e),
 \]
-确实 $kx^D+x^{C_0}\le(K+1)x^{C_0+D}$，
-且 $kD\le KD$；指数放大合法。
-这恢复 point_arith 及有限坏处拼合。
-真实 thmHV_of_counts 再由 PointHV、K、正 Ct 得 ThmHV；
-jointWin_of_counts 取 Ct=401，合并 ThmBab 得 JointWin 401；
-vwin_of_counts 另需 ThmBcFree 经 thmBc_iff 得 VWin。
-尚未审计 CountI/II/III/V/Z 的底层实质算术证明，
-或 ThmHV、ThmBab、vwin_of_joint 的全部量词。
-本轮第533--539章展开等秩修正及全局条件式机制，
-第540章展开计数拼合。第211章反例仍有效。
-未完成 SchwartzBruhatConvergence 的传递常量隔离、
-独立 Lean kernel replay、公理审计或 XeLaTeX 编译；
-未重读原 PDF，GRH 尚未独立证明。
+则所有 $a_e$ 有限，而且
+\[
+ \sum_{1\le e<t}a_e\le
+ \sum_{1\le e<t}\sum_{i\in T_e} f_{e,i}/E
+ +|T_0|\sum_{1\le e<t}b_e.
+\]
+\end{lemma}
+\begin{proof}
+右侧的逐层和是有限自然数。因 $E>0$，若 $a_e=\infty$，
+则左侧为无穷，矛盾。此后才将长度视为自然数并嵌入实数。
+逐层除以 $E$，得到 $a_e\le\sum_{i\in T_e} f_{e,i}/E+|T_e|b_e$。
+再用 $b_e\ge0$、$|T_e|\le|T_0|$，对有限层求和即得。
+\end{proof}
+这是源 \texttt{Chr.sumBack} 的纸面形式；$E_l$ 有限且正来自 DVR 性质。
+不能用 $\infty$ 的 toNat 约定代替有限性证明。
+\section{外部素数：零损失的层总量}
+取有限素数集 $S$，每个 $l\in S$ 为奇素数且 $l\notin B_\chi$。
+假设源分类定理、\texttt{bchiFacts}、\texttt{redPrime} 以及
+CountI、CountZ、CountII、CountIII 的原始前件成立。
+非 CaseI 的每个素数满足 $l\le2t$，其每个字符属 Z、II、III 之一。
+记 $K=\max(C_Z,C_2,C_3)$，$W\ge2$，则
+$1\le lNe\le2Nt^2\le W^3$，故每个字符的加权值至多 $W^{3K}$。
+先由各计数前件（CaseI 使用单元素素数集）保证所有长度有限。
+逐层 CaseI 的总权由 CountI 控制为 $W^{C_1}$；其余素数至多 $2t$ 个，
+每层字符至多 $N$ 个，因此总权至多 $2W W^{3K}$。
+由 \texttt{redPrime} 的逐层不等式（需要 $l\nmid H.index$）及
+引理\ref{lem:hv-sumback-540} 取 $b_e=0$，再交换两个有限求和，得
+\[
+ \sum_{l\in S}\log l\sum_{1\le e<t}plusLen_l(e)
+ \le t(W^{C_1}+2W^{3K+1})\le W^{C_1+3K+4}.
+\]
+最后利用 $t\le W$，两项合计至多 $3W^{C_1+3K+2}$，以及 $3\le W^2$。
+这给 SumOut 的指数，不额外乘一次 $\log l$，亦不将逐层字符有限性
+误作整个任意素数集的统一界。
+\section{内部素数：跨层去重与降系数损失}
+固定 $l\in B_\chi$ 和塔层参数 $j$。设 $W=Nt\ge3$，$l\le N$，
+$q_0=\chi.N\le N$（不是辅助素数 $q_1$），$B\ge0$ 为 LayerLe 的界。
+令 $T_e$ 为源 $h.X(c,e)$，$O$ 为所有层出现的奇阶 $\chi_P$ 字符的并集。
+源 \texttt{hostOdd} 及 \texttt{xCard} 给 $|O|\le q_0$，
+$|T_e|\le N$ 以及 $|T_0\cup T_1|\le N$，此处 $T_0,T_1$ 指偶、奇两层。
+奇偶条件 $\psi(-1)=(-1)^e$ 使每层包含于该二层并集。
+假设 CountII、CountV、CountVs、CountIV、分类、\texttt{redAll}、\texttt{lossLe}
+及其全部前件成立。CountV 与 CountVs 分别对应
+$R_1(l,\psi)\le2^{c_2(\psi)}$ 与严格反向不等式，不能遗漏后者。
+CountIV 给 $O$ 中每个字符全层的正规化总和 $\le B+W^{C_4}$，且有限性。
+其余各项由 CountII、V 或 Vs 给有限性及加权界
+$\log l\,v_{l,e,\psi}\le W^{2K}$，$K=\max(C_2,C_5,C_6)$，
+因为 $1\le lNe\le W^2$。因此所有实际出现项有限。
+\begin{lemma}\label{lem:hv-inside-540}
+在上述条件下，对该内部素数的所有层，
+\[
+ \log l\sum_{1\le e<t}plusLen_l(e)\le W^C+CB,
+ \qquad C=C_4+2K+9+lq_0.
+\]
+并且所有 $plusLen_l(e)$ 有限。
+\end{lemma}
+\begin{proof}
+记 $L=\log l\ge0$。先分 $T_e\cap O$ 与 $T_e\setminus O$。
+因正规化值非负，对第一支扩大到整个 $O$，再交换层与字符和；
+第二支至多 $tN$ 项，各加权值至多 $W^{2K}$。
+所以
+\[
+ L\sum_e\sum_{\psi\in T_e}v_{l,e,\psi}
+ \le Lq_0(B+W^{C_4})+W^{2K+1}.
+\]
+这是源 \texttt{sum\_split}；奇阶字符只使用一次全层预算，
+不重复乘 $t$，且不必对 $O$ 之外的字符假定全层统一有限集。
+源 \texttt{redAll} 的逐层损失是 $b_e=lossAll(l,N,H.index,e)$，
+由 lossLe 得 $b_e\le(Ne)^6\le W^6$。
+引理\ref{lem:hv-sumback-540} 取共同集为偶、奇层并集，
+其大小至多 $N$，遂给所有 $plusLen$ 有限，且附加总权至多
+$LN t W^6=LW^7\le W^8$（$L\le l\le W$）。
+合并三项：$Lq_0 B\le CB$，$Lq_0W^{C_4}\le W^{C_4+2}$。
+由于 $C-1\ge\max(C_4+2,2K+1,8)$ 且 $W\ge3$，
+三项多项式和至多 $3W^{C-1}\le W^C$，即证。
+\end{proof}
+这里 $C$ 只依赖固定 $\chi,l,j$ 及前置计数常数，不依赖后选主机、
+系数数据、$t$ 或 $B$。这精确恢复 \texttt{FinalLe.sumIn} 的指数；
+特别没有将坏处的乘法系数误写为随辅助素数增长的量。
+\section{有限坏处拼合及深层依赖}
+对固定层函数 $j(l)$ 及固定 $\chi$，令 $D=\sum_{l\in B_\chi}C_l$，
+$k_0=|B_\chi|$。好处界为 $W^{C_0}$，坏处每项至多 $W^D+DB$。
+对任意有限素数集，若其中坏处数为 $k\le k_0$，则
+\[
+ k(W^D+DB)+W^{C_0}\le W^A+AB,
+ \quad A=C_0+D+k_0+k_0D,
+\]
+因为 $k_0+1\le2^{k_0}\le W^{k_0}$、$kD\le k_0D$。
+有限性可对单元素素数集分别应用上述两支获得。
+这正是 \texttt{point\_arith} 的组合；全称量词覆盖任意代数闭包、
+局部数据和有限奇素数集，不是只针对一个选定系数域。
+
+实际 \texttt{HV.Core.of\_four\_alt} 除 I、II、III、V 四计数外，
+还使用 Poitou--Tate 对偶、局部有限性与局部对偶、LemmaK、
+Ferrero--Washington、CountZ（来自 PropZ）及 ThmBcFree。
+\texttt{pointHV\_of\_counts} 内部另外调用 CountVs 和 CountIV；
+\texttt{thmHV\_of\_counts} 由 PointHV 得 ThmHV，
+再与 ThmBab 组合为 JointWin 401，最后加 ThmBcFree 才得 VWin。
+CountI 的实际来源为 \texttt{U3.countI (U3.corGK ...)}，
+依赖 KatoTwoW、刚性、模形式与非分歧系数等接口（第542章）。
+CountV 的实际来源包含 \texttt{abstract\_count}、\texttt{vlen\_le}、
+局部及全局 Euler 特征、归一化 Poitou--Tate、HostRigid 和 HostNumber。
+这些尚未由本章证明；\texttt{redPrime}、\texttt{redAll} 的上游下降定理，
+以及各分类、塔界、系数域存在性的证明也仍须独立核验。
+本章只闭合明示前提下的有限层求和及误差拼合，不证明 VWin 或 GRH。
