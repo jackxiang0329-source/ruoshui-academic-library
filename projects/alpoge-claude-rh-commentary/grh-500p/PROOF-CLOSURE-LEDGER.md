@@ -646,3 +646,12 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 常数与尺度：6826、404 保留；坏盒比例 C_b U^(-21/40)，有限和坏比例 32·6826 Y^(-τ)/(τ(1−2^-τ))；第一阶段 N0, U=exp z, m=8, a=3；第二阶段 F=N0 exp z、U=exp z'、m=16 q primorial_odd(z)、e'=6ε/5、z h²≤z'≤K² z h²，K²≤Y^(ε/25)，log m≤4z。两阶段均保持 τ，不把尺度指数与窗口误差指数混同。PairEx 取 N0=8M、τ=ε/2、K=A、z'=zh²；Q_j=8M exp(z+jz')，log Q_j≤3zh²；由560章 kappa4 得4 log y，而非从404直接缩小。无零盒与加权和均对同一素数对和全部本原诱导者成立。
 
 当前纸面前件：第43章经典局部零点展开及单位窗计数尚待精确文献闭合。第557章相对素数定理、例外距离、跨模数唯一性与568章计数已具纸面来源。其余有限集合、CRT、导子唯一性和尺度核验已展开。没有使用待证GRH，未作全局传递公理认证、原Lean内核重放或专家复核。局部编译实际第138章替换源与第137章及第560章轮廓片段联合测试，XeLaTeX/latexmk退出0，共9页（2页引用占位，4页历史尾项，3页新138章）；日志无缺字、超宽行、未定义或重复标签，中文字体嵌入、Unicode映射及文字提取通过。第138章实际编译源码与Git blob一致。PDF SHA256 cef174fa06f6dc45a7e51c5fd98c52fba3cb45c1e84ab4a692010de214ffe9b4，日志 SHA256 25f601e42464680c304bf1670c0bd092669805edb59279ac92a38d8383bd6008。不是整本编译，引用占位不是上游证明。下一步核对43章精确文献及本章上游回链，然后进入 VWin、fieldChi、几何与 Theta 主链。贡献仅为中文数学重构与参数统一。
+
+
+## 统一合稿阶段10（v0.125）：局部对数导数文献闭合及辅助素数对回链
+
+基线 466db793388a8a8eb9096f351746fe4a8ee21b6e。替换43章，保留原章号及全部既有标签（含 eq:local-log-der-classical、eq:local-zeros-classical）；blob abea0648722a716be2861f39427fb7cde3366e68。138章结尾回链，blob eec00f63673709bbb49b3079f00827a673fcf2ab。不新增章节或平行文稿。纠正原43章 Euler 因子常数2仅在 Re s≥19/20 证明、却用于 Re s≥1/2 的不一致；全带3 log m，窄带2 log m。对非主 s=1 明确不出现主极点项。以经典 Hadamard 实部恒等式及 Gamma 估计，在 s0=2+it 取得非负核 ≤C H_m(t)，单位窗计数 J=5C；远项按整数层、两侧单位窗求和，4J Σ(H_m(t)+log(k+2))/k²，收敛且统一。右侧界用557章 ψ≤3u，故 D(2+it)≤6。全程不使用 GRH 或相对 PNT。主特征单列 zeta 极点；非本原有限 Euler 因子不改变正实部零点重数。
+
+文献：Davenport, Multiplicative Number Theory, 3rd ed., Springer 2000, Chapter 12 equations (8), (17)，经 Habiba Kadiri, Zero-free regions close to the real axis, BIRS summer school 2023, §2.2 equations (1)—(6) 的公开讲义文本核对；原书未直接读取，讲义 PDF 截图请求返回403，未声称图像复核。NIST DLMF 5.11.2 和 §5.11(ii) 在线核对。此为经典数学公式的引用及独立局部化，不是原 Lean proof term 验证。137、560的尾项前件现可由43章供应，138章 PairEx 的经典局部解析前件回链完成。原 Lean 对应沿用 v0.120 和 v0.124；本轮没有新增读取或重放 Lean 源文件，未作新的形式认证。仍需独立专家复核全部依赖及真实算术几何主链。
+
+编译：43章完整替换源码 blob 与实际测试一致；与137、138章及560轮廓片段联合 XeLaTeX/latexmk 退出0，共11页，43与560交叉引用实际解析，内部引用通过；第38章为测试引用占位，不能作为该章已编译证据。138章末段回链为编译之后的文字修改，标签 prop:classical-local-logder 与真实43章一致，未编译最终138修改版。日志无缺字、超宽行、未定义或重复标签；CJK 字体嵌入及 Unicode 映射通过（Noto Serif CJK JP 字体，非已确认 SC 版本）。第43章公式页已渲染目视检查。PDF SHA256 b084b16c48c40d5268bd05c557ac8b03b7b71de57066c024dbe654c4834297ee，日志 SHA256 c3c397b4456c0e7772c1e966ea8348344bb455544f057a260e14e0fbe67c898b。不是整书编译。下一轮以 VWin、WinPairs、fieldChi 为主，追踪 Green 和几何供给的真实依赖，不新增冗余正文。
