@@ -707,3 +707,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十九批：第637—644章
 
 新增八章：637 实化行列式与真实 majAt；638 Gram Kronecker 分解；639 HtGram 与同秩指数；640 饱和核与商格子同构；641 HtImage；642 列字典正向；643 列字典双射及 hpin；644 Poincare 折叠与水平卷积。主入口第19—644章，共626章，前18章未合订。本批固定9个 Lean 文件，见 [LEAN-SOURCE-AUDIT-81.md](LEAN-SOURCE-AUDIT-81.md)。已展开真实 HtGram/HtImage 纸面数学机制及列字典实际双射的条件式归约。BesselUnfold、KerSide、hpin、真实分歧秩及 CutUp/adm2 仍保留；第211章反例完整传递隔离未完成。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百批：第645—652章
+
+新增八章：645 正向自守等变；646 逆向构造及系数双射；647 Riesz 对偶列；648 双陪集代表与稳定子；649 代表无关内积及列字典等距；650 紧集乘数有限与可测；651 FoldBound 与绝对收敛；652 加权平方可积。主入口第19—652章，共634章，前18章未合订。本批固定16个 Lean 文件，见 [LEAN-SOURCE-AUDIT-82.md](LEAN-SOURCE-AUDIT-82.md)。真实平方可积界 aJI≤aI² 已展开，保留基本域积分接口、复双陪集展开、BesselUnfold、KerSide、hpin、分歧秩及 CutUp/adm2。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
