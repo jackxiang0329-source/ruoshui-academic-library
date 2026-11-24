@@ -659,3 +659,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十七批：第541—548章
 
 新增八章：541 同核字符轨道及总量；542 CountI 两种接口；543 CountZ 与长度正规化；544 CountVs 圆分固定域次数；545 CountIV 逐层损失及 CountII/III/V 接口；546 有限例外窗口避让；547 ThmBab/ThmHV 同一窗口；548 VWin 误差吸收及量词。主入口第19—548章，共530章，前18章未合订。固定26个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-69.md](LEAN-SOURCE-AUDIT-69.md)。确认实际 U3.countI(CorGK) 与 HV.countI(CorG) 不同，401 为高度参数而非零点界。保留 CorGK、KatoTwoW、秩三/秩四自守提升、coefIndep、abstract_count、PropZ、sumIn、PartA/B、TowerBound、WinPair 构造及 VWinAt 到 EveryCharacter 的实质依赖。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十八批：第549—556章
+
+新增八章：549 两阶段好素数集合；550 本原二次扭曲与 PairGood；551 VWin 尺度运输；552 主机秩的400次幂上界；553 主机供给与 TopPlug；554 连续余循环及 Selmer 基变换；555 DVR 分歧长度正规化；556 CorGK 与变形计数。主入口第19—556章，共538章，前18章未合订。固定23个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-70.md](LEAN-SOURCE-AUDIT-70.md)。确认401至400的固定尺度余量、有限自由坐标下的 Selmer 基变换，以及双辅助素数的整数赋值汇总。保留 StagePow/stage、解析均方、kappa4、fieldChi、shortNorm/smallOne、boundedTw、admissibleClassesTwistedChar、Green/HypsAlt、zeroFreeAll_of_topG、SelBaseEig、coefSup、OneCharU、CongruenceNumberUnitaryThree、Abs.coord_count 等实质依赖。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
