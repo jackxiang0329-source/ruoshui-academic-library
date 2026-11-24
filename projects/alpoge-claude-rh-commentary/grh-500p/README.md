@@ -647,3 +647,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十四批：第517—524章
 
 新增八章：517 稳定秩与等秩反例隔离；518 Hermitian 分裂和测度归纳；519 好处密度二次误差；520 Euler 绝对可和与重标度；521 纯张量积分及块归纳；522 Siegel 锥指数判据；523 Weil–Siegel 公式与退化系数；524 终端三支和 VWin 依赖。主入口第19—524章，共506章，前18章未合订。固定23个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-66.md](LEAN-SOURCE-AUDIT-66.md)。确认 SiegelDensities 的 2n<M 与 SWMeas 的 n=0 或 n+2≤M，不能直接代入第211章等秩反例；完整传递依赖仍未隔离。保留实际局部计数、rank-one thetaMeas、head_of_deg、rank_coefficient、siegelWeilStd、Tr.closeSph、VWin、RowSrc、BaseChangeN、Harris–Taylor、FixK/GeoStep 等义务。未重读原 PDF、未独立 Lean replay、公理审计或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十五批：第525—532章
+
+新增八章：525 有限域 Gauss 和；526 单位斜率二次替换；527 原始残余类及赋值递推；528 连续密度逐点唯一性；529 半局部 Hermitian 对角化；530 整合同及 Haar 运输；531 等秩一阶修正；532 公式汇合与 VWin 四计数。主入口第19—532章，共514章，前18章未合订。固定23个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-67.md](LEAN-SOURCE-AUDIT-67.md)。发现 SWMeasC 的 cfac=(1-eR/q)^{-1} 修正与 IsLamLim 的解析参数极限，区别于第211章未经修正的等秩 Euler 乘积。保留 MassOneCounts、OneVecBinaryMass、BaseOne、IsLamLim、stepC/notRepC、DensEq、纤维全点唯一性、整环范数满射、BigCell、VWin 四计数及 CountZ 等实质依赖。未确认完整终端传递依赖隔离，未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
