@@ -611,3 +611,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十五批：第445—452章
 
 新增八章：445 比较单射与顶次非消失；446 有理化与杯积收缩；447 Galois 运输与对偶分离；448 连通分支下降；449 统一滤过位移与相容提升；450 Half1/Half2 与有理配对；451 Galois 权抵消与除幂格；452 第一 Chern 类滤过首项及验收。主入口第19—452章，共434章，前18章未合订。定位并重构 inj_of 的条件式后段，与第74批 Surj/rank_equality 无循环衔接；固定14个 Lean 源码文件，详见 [LEAN-SOURCE-AUDIT-57.md](LEAN-SOURCE-AUDIT-57.md)。保留真实统一 Rees 界、格塔、KTop、EtSide.dual/comp、完整 Chern 比较、DiagEt3/HodgeKill、G3.jumpStep_of、FixK/GeoStep、Siegel–Weil/VWin 与终端依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第七十六批：第453—460章
+
+新增八章：453 UpTo 与统一 Rees 指数；454 Rees 降阶；455 Chern cocycle 与选择独立；456 顶次滤过非消失传递；457 对数 Jacobian；458 有限扩域迹与留数；459 Hodge 出现向局部特征权传递；460 JumpCore 固定多重集及桥接。主入口第19—460章，共442章，前18章未合订。固定16个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-58.md](LEAN-SOURCE-AUDIT-58.md)。保留 P.rel/local_ni、CmpPutrNe、geo_setup、cone_transfer、res_R、trace_chart、EtSide.dual/comp、DiagEt3/HodgeKill、OccMove/JumpOfHT2、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 及终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
