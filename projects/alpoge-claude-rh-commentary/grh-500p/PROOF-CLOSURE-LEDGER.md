@@ -1022,3 +1022,29 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 仍须核验 mlB、pur、liftH 的几何供给和 KatoClassNormCompatibleCyclotomic、katoZetaElement_normCompatible_in_lTower、kato_norm_relation_tame_prime 的实际几何范数证明，SEuler 的 Frobenius/有限坏处输入，以及有理非分歧和 Hodge–Tate 比较。IsZetaSystemFixedExponent 的有限精度见证并不假定随 n 相容，不能据此宣称整体构造闭合。无新 GRH 整体结论。
 
 实际验证：读取基线 HEAD、台账、main.tex、原章和上述10个固定源文件；提交原章后回读 blob 一致，8章不变，55个标签无重复，新增节环境配对及引用目标存在（字符串检查）。环境探测找到 xelatex 和 latexmk，但本轮未将远端新增源同步到本地编译环境，未执行局部编译、日志/字体/PDF 检查；未完成全书编译、Lean 内核重放、公理与循环审计或独立专家复核。封面仍为历史 v0.120，实际阶段以台账为准。GRH 尚未独立证明。
+
+
+## 统一合稿阶段27（v0.142）：几何模纯性、内部完备性及双指标边界修正
+
+基线 4412485cb2fab0b25ecaa3cf4ed63c3655feb0e6。第542章新增一节四条命题和 liftH 指数补证、两种几何相容依赖区分。原541—548章文件 blob 5063233fd57df77a061b2d5ea9d80ff9f6bd6cc1；原章提交 380f7b37d8cff62644a2abaf2554c42f485a42f4。不增章或文件，main.tex 不变。
+
+| 固定源（7cbf7a0c32fca1badf05931879a37c3f8a2b03b4） | blob | 对应 |
+|---|---|---|
+| MemAOfPow.lean | 4fb091ad5d287179a3e7cf124054c6643f99d9bc | mem_A_of_pow、pur 的 Vandermonde 指数 |
+| Bcompl.lean | 4c7008a185070bef181484c3a592f7422dfc650f | bcompl，内部尾项 |
+| PushLoc.lean | f7b4c2aa97d240fdc865a29d677a07ea301144d8 | mlB、Gd.diff、统一指数与作用连续性 |
+| AdicEqZeroOfMemAll.lean | c8876c1f13154e099163325e218addbd085681a4 | mittagLeffler_algebraic、ml3 |
+| LUnH.lean | 9022ef55561a0fccf5bce9b419aa1680cb509a4c | LUnH、InvH、IsTr、trH |
+| TraceHeckeCongruenceVanish.lean | 260c5aeee751b12d1ba4f05cfbad6add6a07fcb6 | liftH、奇权负号和2E因子 |
+| OneLeLevel.lean | 7c064633cd00d1170734bc37ba3fe718d80e7569 | 圆分塔 r 方向范数相容 |
+| ZetaClassCohomologyCompat.lean | 427fe56df750cfbaa7946028b3af5d623d22c910 | n 方向模幂相容 |
+| KatoNormRelationTamePrime.lean | 35e3a0a641fd1f98fbdee02457077cbff5262c28 | 辅助素数范数上游 |
+| KummerCompletionNoPrimeTorsionStatement.lean | ffe09a240837967b720d5dd5b25b8ab8b150c533 | 无 l 扭元接口 |
+| LocalPowerUnitsTowerClosurePropertiesStatement.lean | 8c8286727b9f4478b8bea421e993e740ef175a7f | 局部幂单位下降接口 |
+| ExistsUnitEvalEqKummerClassStatement.lean | 41b781b1c88f6824230e7090cb568a2509a0afe5 | A 的每层单位代表接口 |
+
+数学贡献：prop:geom-sat-542 用第 n+e 层 Kummer 核与幂下降证明 A 对 l 饱和；prop:geom-vander-542 由 w+1 个整数取值、伴随矩阵及无扭性构造统一纯性指数 h_w=v_l(∏_{j=1}^w j!)，给出 Legendre 有限和公式，不依赖 n,N 或 b；当 w≥l 不能把 Vandermonde 行列式当单位。prop:geom-complete-542 对齐次系数逐项构造级数，借每层单位代表恢复 A，群作用分离性恢复不变性，并用尾级数在 B 内部证明完备性，而非仅有环境模逐点收敛。prop:geom-diagonal-542 给出双指标对角递推修正边界的显式构造，依赖边界纤维推前满射而非紧性或有限生成；结合内部完备性、分离性及局部连续性恢复 ml3 的四个输出。liftH 的指数存在见证为 c+v_l(2E)，源 cL 为选择的见证，不断言定义相等；奇权和 z≡−1 给 B0+C0≡0，代表系独立性给 A0−B0≡0，得到2E因子及零层处理。mlB 统一指数 cL+h_w 及群作用的 n+h_w 精度取消。r 与 n 两个方向范数相容分别核查实际源组合，后者另需 sXiMul、Laws.red；不将两者混同。
+
+剩余：上述纯性、完备性重构保留 Kummer 类满射/核/降层、局部幂单位下降、无扭性及评价核的上游几何接口，未重放其内核；liftH 的 h90、eb、liftL 和三种原始几何范数的 sTopRel、sBridge、sXiDist、Laws.dist/red、xi_hecke_prime_relation 仍需独立重构。SEuler 的 Frobenius 输入、有理非分歧、Hodge–Tate 比较、KatoTwoW、VWin 未独立闭合。
+
+实际验证：读取基线 HEAD、台账、main.tex、原章和上述12个固定源文件；原章写入审计分支后回读，8章不变，59个标签无重复，新增节环境配对及引用目标存在（字符串检查）。本轮未执行 XeLaTeX 局部编译、日志/字体/PDF 检查、全书编译、Lean 内核重放、公理与循环审计或独立专家复核。封面仍为历史 v0.120，实际阶段以台账为准。GRH 尚未独立证明。
