@@ -527,3 +527,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第五十四批：第277—284章
 
 新增八章：277 Rallis 复参数半平面及全纯积分；278 doubling 归一、Fubini 与 Siegel–Weil 依赖边界；279 Heisenberg 格分离及局部 bump；280 Datum 系数与实际局部谱读出；281 IsTan 余切坐标、Koszul 和局部 residue；282 KSHodge 的真实迹匹配；283 PolyApprox 全多项式控制与连续迹延拓；284 伪字符实现与半单表示连续性。主入口第19—284章，共266章，前18章未合订。Rallis 的复分析及 Fubini 核心已在实际 swFull/far 输入下推导；局部 bump/Datum 仍需真实格构造、vacFix 等输入。第211章等秩反例保持，未建立其到 Theta 主链的传递依赖。真实 PolyApprox 至连续半单表示的数学桥梁采用经典特征0伪字符实现定理，实际 seed/congruence、晶体闭性、全局 Cech 局部化、SideB、几何及 VWin 仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-36.md](LEAN-SOURCE-AUDIT-36.md)。
+
+## 第五十五批：第285—292章
+
+新增八章：285 稀疏权重间距与 SeedFinOdd 入口；286 DGen 非零及谱根唯一乘积；287 收缩 Hecke 算子到全多项式逼近；288 PolyApprox 非消失筛选、传递性及实际 CongFinOdd；289 几何除法唯一性与共同近似子族；290 ClosedAtL 有限系数域、格塔及 Hodge 权重识别；291 各向异性 doubling 图轨道与 unfolding；292 Siegel–Weil 实际严格/低秩分支及可去极点。主入口第19—292章，共274章，前18章未合订。真实同余代数机制已在 denseGen/WtLacEx/EllSt/frame 等条件下重构；有限系数域与 Hodge 幂和唯一性已推导，实际 Breuil–Kisin 比较未闭合。实际 Theta 的 d≥2n、n≥1 走 fieldOf_k 的严格 n<m 分支，未证明 hLt 的全部上游独立于第211章反例。各向异性 unfolding 核心已推导。真实几何因子提取、权重类型密度、全局 Cech 局部化、晶体比较、holLeadB/Whit、SideB、VWin 及最终公理依赖仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-37.md](LEAN-SOURCE-AUDIT-37.md)。
