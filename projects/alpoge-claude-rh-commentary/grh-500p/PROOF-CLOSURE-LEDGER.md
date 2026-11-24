@@ -655,3 +655,26 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 文献：Davenport, Multiplicative Number Theory, 3rd ed., Springer 2000, Chapter 12 equations (8), (17)，经 Habiba Kadiri, Zero-free regions close to the real axis, BIRS summer school 2023, §2.2 equations (1)—(6) 的公开讲义文本核对；原书未直接读取，讲义 PDF 截图请求返回403，未声称图像复核。NIST DLMF 5.11.2 和 §5.11(ii) 在线核对。此为经典数学公式的引用及独立局部化，不是原 Lean proof term 验证。137、560的尾项前件现可由43章供应，138章 PairEx 的经典局部解析前件回链完成。原 Lean 对应沿用 v0.120 和 v0.124；本轮没有新增读取或重放 Lean 源文件，未作新的形式认证。仍需独立专家复核全部依赖及真实算术几何主链。
 
 编译：43章完整替换源码 blob 与实际测试一致；与137、138章及560轮廓片段联合 XeLaTeX/latexmk 退出0，共11页，43与560交叉引用实际解析，内部引用通过；第38章为测试引用占位，不能作为该章已编译证据。138章末段回链为编译之后的文字修改，标签 prop:classical-local-logder 与真实43章一致，未编译最终138修改版。日志无缺字、超宽行、未定义或重复标签；CJK 字体嵌入及 Unicode 映射通过（Noto Serif CJK JP 字体，非已确认 SC 版本）。第43章公式页已渲染目视检查。PDF SHA256 b084b16c48c40d5268bd05c557ac8b03b7b71de57066c024dbe654c4834297ee，日志 SHA256 c3c397b4456c0e7772c1e966ea8348344bb455544f057a260e14e0fbe67c898b。不是整书编译。下一轮以 VWin、WinPairs、fieldChi 为主，追踪 Green 和几何供给的真实依赖，不新增冗余正文。
+
+
+## 统一合稿阶段11（v0.126）：窗口非真空性、圆分固定域与有限群阶
+
+基线 0968a63952f91cd5ceb1f55f464169435aff1c72。在551及553章追加有限群及窗口证明，保持549—556章文件其他文字与708章编号不变。合并文件 blob b133caccb8698a10d584694d6c0161e2cb2ae7ad。新增片段 blob 8ea52cdacb22f952beef99e4324851bc6b099e9a、9864e65375e54762e9071a6855c1566077f49d24，均与实际本地编译源码一致。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| ExistsPageN.lean | 398eb8ed3528aa2666e9d3b2b09a582ad4390dd7 | 551 显式 PageN 与 VVle 单调性 |
+| WinPairs.lean | 4670fec488d1eb59a3cc52dffc8d0eab16e16b0b | 551 J≥2 必要条件、401→400尺度 |
+| OrdAny.lean | d83838c691b46df790ddad8daf5eb3e3ef5bb35a | 553 CRT 阶稳定，循环特例 |
+| KerChiAny.lean | 7efe5b5ee486de194c58d52d6ee2cca720f5d7d2 | 553 导子整除及相等 |
+| TwistAny.lean | 63ec76bee380a02bcd8a57e2c258919dd406f22b | 553 共用导子与有限字符机制，结构前件仍待审核 |
+| IsChiField.lean | 181ab535373fb54af925bfdca6af685f6955ddc5 | 553 固定域识别，显式非真空模型 |
+| FieldChi.lean | f3e2032b133ff64406a87e27438cdf467aa05a1f | 553 上游结构责任隔离 |
+| TwistForm.lean | 5e8b1a992a393336dffd3603524526dfccfa1981 | WinDatum、KerChi、TwistForm 精确接口 |
+| VwinOfRow.lean | 4cba179acd45ac08d3cad21f51c9b9d62715a9a4 | 551 Row0b→VWin 的直接调用 |
+| TopMainZj.lean | 23b7a05606074da30e6f8eb3b3821e877a968d3e | 551 四组文献输入 |
+| WindowBoundOfLiteratureLevel.lean | 01c499108485b16d33791a9e46fbb1e2af865522 | 551 lemmaK、ends0、I/II/III/V计数及 HV.Core.of_four_alt |
+
+数学贡献：PageN 取 ceil((2+8ε)log x/log2)；VWinAt 与 PairEx 蕴含 J≥2，不能从素数对推出 VAt。对本原 ψ 的 EvenGrp.good_QS 前件，用广义CRT及本原性得 QS=lcm(2^(e+2),M)，循环族的阶 c2^e 在 e+2≥v2(M) 稳定，c=|ψ(S)|。实际 frame.ord 与像群的识别仍使用 ModData.ord_eq。固定域 E=Q(ζ_N)^D，N=lcm(2^(e+2),M)qd，次数 4c2^e；实际 HostRaw 识别以 KerChi 和 art_spec 为前件。TwistForm 仅闭合字符下降后的有限循环群和符号因子，不宣称验证 toA、xiA、A0 或 HostAx 构造。
+
+局部 XeLaTeX/latexmk 编译退出0，共3页，日志未见缺字、超宽行、未定义或重复标签；CJK 字体嵌入及 Unicode 映射通过（Noto CJK JP，非已确认SC）。PDF SHA256 19d2a6cebc927bbad25bd630afc00777c201feea33cbbcbba44cf2924935f070，日志 SHA256 fe3f6da7e09de5b3afb2aeff516c1567b629b527a64d358851af670bf4d62467。只测试两个新增片段，不是合并整章或全书编译。未重放 Lean 或独立专家审核。VWin 深层证明未闭合，下一轮沿 HV.Core.of_four_alt 检查计数接口，尤其 count_i、count_v 的真实文献前件和量词，避免因已有 PairEx 误称 GRH 闭合。

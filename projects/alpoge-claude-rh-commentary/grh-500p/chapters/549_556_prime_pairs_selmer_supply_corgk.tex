@@ -124,6 +124,43 @@ $VVle(E,\lfloor x^{400}\rfloor,\sqrt{\exp(x^\epsilon)})$。
 不声称所有充分大 $x$ 都存在这样的窗口；
 也不把 PairEx 当成 VWin 自带结论。
 
+\section{窗口的非真空性及实际深层来源}
+\begin{lemma}\label{lem:vwin-quantifier-551}
+固定 $\psi,\epsilon$，令 $\alpha=2+8\epsilon$。
+对 $x\ge1$ 可取 $e(x)=\lceil\alpha\log x/\log2\rceil$，
+在 $x<1$ 时取0；则 $x^\alpha\le2^{e(x)}\le2x^\alpha$ 对 $x\ge1$ 成立。
+若源 \texttt{VWinAt} 与第138章的 PairEx 成立，
+其对该函数选择的常数 $J$ 必满足 $J\ge2$。
+\end{lemma}
+\begin{proof}
+取整性质给 $\alpha\log x/\log2\le e(x)<\alpha\log x/\log2+1$，
+取指数即证第一断言。固定源的 $J\ge1,X_0$。
+由 PairEx 取窗口参数 $A=J$，对所有足够大的 $X$，
+$Y=X^{1/J}$ 超过其阈值，故存在满足 WinPair 的 $q,d$。
+因而 VWinAt 的全称量词并非空真，给出某 $W\ge X^{1/J}$ 且 $W^2\le X$。
+取 $X>1$，有 $X^{2/J}\le X$，所以 $2/J\le1$，即 $J\ge2$。
+这里并未从素数存在性推出 VAt；只验证窗口长度的必要条件。
+\end{proof}
+VVle 对每个代数闭包及每套局部数据分别全称量化。
+若 $t'\le t,B\le B'$，则 $1\le a<t'$ 蕴含 $1\le a<t$，
+有限性逐项继承；对每个有限素数集，内层非负长度和缩小，
+再乘非负 $\log l$ 即得 $\mathrm{VVle}(E,t',B')$。
+因此本章的401至400尺度运输不需要在不同局部数据间交换选择，
+也不能仅验证一个特定代数闭包来替代源全称量词。
+
+固定源 \texttt{ExistsPageN.lean}、\texttt{WinPairs.lean} 的上述接口。
+真正的 VWin 来源在 \texttt{VwinOfRow.lean}，
+它把 Row0b 输入分别送入 OpenImageCondition、baseChangeN 和 RowT。
+\texttt{TopMainZj.lean} 再组合局部表示论、整体自守性、
+Galois 上同调及 CM 四组文献接口，形成 LiteratureRankNHypothesis。
+\texttt{WindowBoundOfLiteratureLevel.lean} 的实际终端使用
+lemmaK、ends0、四类计数（I、II、III、V）与 HV.Core.of\_four\_alt。
+其中计数 II、III 通过 sp4In0，计数 I 通过 Kato 球面记录及
+不分歧自守性，计数 V 通过 reduced unitary lift。
+这些是实际调用树，不是本章新证明的命题。
+故 VWin 仍是深层未闭合责任；即使 PairEx 及本章尺度运输均成立，
+也不能据此断言 VWin 或最终 GRH。
+
 \chapter{主机秩的显式四百次幂控制}
 \label{ch:rank-four-hundred-552}
 固定 CharacterBoxes/EventuallyRankLeRpowOfLtOneDivFiftytwo.lean。
@@ -200,6 +237,97 @@ supplyChi，最后 imprimitive 得 EveryCharacter。
 这明确 supplyChi 不是无零定理本身；
 fieldChi、shortNorm、smallOne、boundedTw、hAdm、
 Green、HypsAlt 与 zeroFreeAll_of_topG 仍是实质义务。
+
+\section{有限群的导子、稳定阶数与固定域接口}
+记 $M=\psi.N$，$\psi$ 为本原字符，$U_n=(\mathbb Z/n\mathbb Z)^\times$。
+设 $T_e=2^{e+2}$、$L_e=\operatorname{lcm}(T_e,M)$。
+令 $B=U_M/\ker\psi$，$H_e=U_{T_e}/\{1,-1\}$。
+对 $e\ge0$，$|H_e|=2^e$，因为 $\varphi(2^{e+2})=2^{e+1}$ 且两个符号不同。
+以下只处理有限群部分；不从抽象群构造推出全部 HostAx 条件。
+\begin{lemma}\label{lem:field-conductor-553}
+设 $Q\mid L_e$、$T_e\mid Q$，且 $\psi$ 提升至 $U_{L_e}$ 后
+在降模 $U_{L_e}\to U_Q$ 的核上恒为1，则 $Q=L_e$。
+\end{lemma}
+\begin{proof}
+写 $g=\gcd(Q,M)$。取任意 $v\in U_M$ 且 $v\equiv1\pmod g$。
+广义中国剩余定理给整数 $a\equiv1\pmod Q,a\equiv v\pmod M$。
+因 $T_e\mid Q\mid L_e$，$\operatorname{lcm}(Q,M)=L_e$；
+故 $a$ 与 $L_e$ 互素，且 $\psi(v)=\psi(a)=1$。
+于是 $\psi$ 在降模 $U_M\to U_g$ 的核上恒为1。
+此映射满射（逐素数幂降模），所以 $\psi$ 下降至模 $g$。
+由本原性 $g=M$，即 $M\mid Q$，从而 $L_e\mid Q$，证毕。
+\end{proof}
+源 EvenGrp.good\_QS 给上述三项条件；引理对应
+\texttt{KerChiAny.dvd\_QS} 及 \texttt{TwistAny.dvd\_lemma\_3} 的共同数学内容。
+特别在本原字符的这条分支，QS 等于 $L_e$；
+不将这个等式推广至任意非本原字符族。
+
+\begin{lemma}\label{lem:field-order-553}
+设 $R_e$ 为 $U_{L_e}\to H_e\times B$ 的像，映射的两个分量为自然降模再商去相应核。
+写 $M=2^a M_o$，$M_o$ 奇数。若 $e+2\ge a$，则
+\[
+ |R_e|=c\,2^e,\qquad
+ c=|\psi(S)|,\quad
+ S=\{v\in U_M:v\equiv1\text{ 或 }-1\pmod {2^a}\}.
+\]
+当 $a=0$ 时模1条件无约束，且 $1\le c\le|\langle\psi\rangle|$。
+\end{lemma}
+\begin{proof}
+第一投影 $R_e\to H_e$ 满射，因为 $U_{L_e}\to U_{T_e}$ 满射。
+其核的第二坐标恰为 $\psi$ 在满足 $u\equiv\pm1\pmod{T_e}$ 的单位上的值，
+这里用 $B\simeq\psi(U_M)$。
+降模至 $M$ 将这些单位送入 $S$。反过来，对 $v\in S$，
+选与其模 $2^a$ 坐标相容的符号 $s\in\{1,-1\}$；
+CRT 解 $u\equiv s\pmod{T_e},u\equiv v\pmod{M_o}$，
+所得 $u$ 与 $L_e$ 互素且降模至 $M$ 为 $v$。
+故核的大小恰为 $c$，与 $e$ 无关。由有限群满射的等势纤维即得阶数。
+最后 $\psi(U_M)$ 为有限复单位子群，循环且阶数等于字符 $\psi$ 的阶，
+故 $c$ 的上界为 $|\langle\psi\rangle|$，下界显然。
+\end{proof}
+在源 \texttt{OrdAny.lean} 中，frame.ord 等于相应像群 $R_e$ 的阶；
+该等式是 ModData.ord\_eq 的结构接口。
+上述引理给循环字符族一个直接 CRT 稳定机制，
+而原 ordAny 对一般有限字符子群用下降核像的正整数阶稳定性。
+后者不应仅从某一相邻两项相等就推出永久稳定；
+须选整个非空阶数值集的最小元并使用单调性。
+
+\begin{proposition}\label{prop:field-fixed-553}
+取不同奇素数 $q,d$，$(M,qd)=1$。
+令 $N=L_e qd$，$K=\mathbb Q(\zeta_N)$，其中 $\zeta_N$ 是本原 $N$ 次单位根。
+设 $D\le U_N$ 为同时满足
+\[
+ u\equiv\pm1\pmod {T_e},\qquad
+ \psi(u)=1,\qquad (u/q)=(u/d)=1
+\]
+的单位子群。则 $E=K^D$ 满足源 IsChiField 的固定域条件，且
+$[E:\mathbb Q]=4|R_e|$。
+若源 HostRaw 的 cyclotomic embedding 和 Artin 同构满足 KerChi 与 art\_spec，
+其实际数域也满足 IsChiField。
+\end{proposition}
+\begin{proof}
+经典圆分扩张的 Galois 同构把 $u\in U_N$ 对应至
+$\zeta_N\mapsto\zeta_N^u$。四个条件均为群同态的核条件，故定义子群。
+有限 Galois 基本定理给固定 $E$ 的自同构群恰为 $D$。
+由 CRT，$U_N\simeq U_{L_e}\times U_q\times U_d$；
+两个 Legendre 字符均满射到两元素群，独立于第一因子。
+因此 $U_N/D\simeq R_e\times\{\pm1\}^2$，得次数公式。
+这也证明 IsChiField 量词所涉及的数域并非不存在。
+\par
+对于实际 HostRaw，取 $N=H.QS\,q d$，用源给出的嵌入与本原单位根。
+$T_e,M,q,d$ 均整除 $N$。若自同构将根送至 $\zeta_N^u$，
+本原性给 $(u,N)=1$；art\_spec 将其在嵌入数域上的限制
+识别为 $\mathrm{gal}^{-1}(\mathrm{art}(u))$。
+嵌入单射且 gal 是同构，故逐点固定等价于 $\mathrm{art}(u)=1$。
+KerChi 恰将此条件化为上述四条件，即源 IsChiField。
+\end{proof}
+最后，任何在第一因子上平凡的源字符，若其余分量按
+\texttt{TwistAny.exA} 的结构接口下降至 $B$，则该下降字符拉回至 $U_M$
+是 $\psi$ 的某个整数幂：有限循环群 $\psi(U_M)$ 的任一复字符
+由其生成元的同阶单位根值确定。两个符号群的字符分别为 $s\mapsto s^i$、
+$s\mapsto s^j$（$i,j\in\{0,1\}$）。结合源 art 的三因子分解即得
+$\xi(u)(u/q)^i(u/d)^j$，且第二符号值为 $(-1)^j$。
+这是 TwistForm 的有限字符机制；仍需源 exA 所用的 toA、xiA、A0 结构相容及
+HostAx 的几何供给，不能从固定域条件自动推出 FieldRows、KeptInXp 或非空 HypsAlt。
 
 \chapter{有限自由系数扩张下连续一阶上同调与 Selmer 条件}
 \label{ch:selmer-coordinate-change-554}
