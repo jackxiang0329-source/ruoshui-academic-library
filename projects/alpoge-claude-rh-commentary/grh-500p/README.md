@@ -651,3 +651,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十五批：第525—532章
 
 新增八章：525 有限域 Gauss 和；526 单位斜率二次替换；527 原始残余类及赋值递推；528 连续密度逐点唯一性；529 半局部 Hermitian 对角化；530 整合同及 Haar 运输；531 等秩一阶修正；532 公式汇合与 VWin 四计数。主入口第19—532章，共514章，前18章未合订。固定23个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-67.md](LEAN-SOURCE-AUDIT-67.md)。发现 SWMeasC 的 cfac=(1-eR/q)^{-1} 修正与 IsLamLim 的解析参数极限，区别于第211章未经修正的等秩 Euler 乘积。保留 MassOneCounts、OneVecBinaryMass、BaseOne、IsLamLim、stepC/notRepC、DensEq、纤维全点唯一性、整环范数满射、BigCell、VWin 四计数及 CountZ 等实质依赖。未确认完整终端传递依赖隔离，未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十六批：第533—540章
+
+新增八章：533 非零目标精确 Gauss 计数；534 单位目标及二元边缘秩密度；535 秩一范数计数与残余商；536 解析 Euler 极限的经典留数论证；537 零 Euler 测度与不表示；538 BaseOne 与整体半值；539 等秩块测度及 DensEq；540 VWin 计数拼合。主入口第19—540章，共522章，前18章未合订。固定16个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-68.md](LEAN-SOURCE-AUDIT-68.md)。第536章利用标准 Dedekind zeta 简单极点及正留数给独立纸面极限存在性，含有限分歧修正，未验证其已接入上游 Lean。第211章未经修正的等秩反例仍有效。保留 BaseOne 的 Tate/PsiSide/Ratio/LSide/ThetaId、局部整数模型、theta 块分解、CountI/II/III/V/Z、ThmHV/ThmBab、vwin_of_joint 及其他终端依赖。未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
