@@ -743,3 +743,28 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学结论：令 a=q^e≥7，F=a t-z-a-a²z⁻¹，0<a²−4a−1≤|F|≤2a²，且 F 整。两族指标在复域自同构下置换，有限正规扩张固定域给全乘积 D 为有理代数整数，非零；log|D|≤|O||S|(2e log q+1)。l∤q 时 |a|_l=1，每个代数整数的 l 进范数≤1，分类单射保证保留因子不重复。D 先于剩余素数与表示族构造。两类计数输入的参数 c=5(c1+c2 dK^A2)，A=A1+A2+1；虚二次域 q=p^f、f≤2。此证明不提供实际 TrData 的存在性、所有共轭的归一化迹界或分类完备性。KatoTwoW 的 WitAQ 不直接等同 SphAt，twoS 经 LitCoh、SrcS、Final.zetaUr 及 VanishOrdL；仅证明有限圆分扭曲条件的稳定，不声称 Selmer 消失已独立证明。后续优先追踪 zetaUr、SrcS 以及 CM/有理域本征系统计数的真实上游。无 GRH 调用于本轮代数证明，未进行全局循环及 Lean 内核验证。
 
 局部编译：新增两节实际 XeLaTeX/latexmk 退出0，共2页，内部引用解析，无超宽行、缺字、未定义引用或重复标签；CJK 字体斜体替代警告仍存在，PDF 字体嵌入及 Unicode 映射通过（PostScript 名 JP）。第一页已渲染目视检查。PDF SHA256 56a3d8ed954057f59094372d83f98aa20d0c4166d22c4ee90b04bb362af72790；日志 SHA256 c0a0025ef60fef5f0764f6ec26f80b02e0be499ac10bc6bbdf1cc9acd8ecb1c5。非整章、全书或 Lean 编译，独立专家复核未进行。贡献为纸面重构及依赖隔离，GRH 整体未独立验证。
+
+
+## 统一合稿阶段15（v0.130）：Euler 系统局部特化与消失链
+
+基线 aec63e5c268a2f7f99b825196cd53d19aa2bd8b4。542章末增加一节，不增章；541—548章合并文件 blob a5af4289bf023b840174adf1fa3602842f9832b2，新增片段 blob e609873eeb5b0ab39e81a17013bc33c96b838378 与实际本地编译一致。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| UnramifiedZeta/ZetaUr.lean | 966eeb6b3e84db0816031f7dba15abf9a7bfa3ff | Final.zetaUr 两半组装 |
+| ZetaElementsUnramifiedOrdinaryOfEulerSystemInert.lean | f1a5c60b0be16f277024457eaca635d6dd5e38e8 | 同一数据 Sys/IwSys2/SpLink/Pin 与 NzAt |
+| Statements/CuspidalUnitaryTwists/ZetaUr.lean | 034545bdfa05ae8d6ecdc703648b25c43b5feb7b | SrcUr、Nf 量词 |
+| KatoGlobalUnitLawOfSmoothedClasses.lean | fbbb2fb7bde7a280bfff9ac0f4755b7dc1f76c01 | glue2 的整性、平滑律及投影前件 |
+| ExistsAdmissibleHeckeProjectionNonvanishingStatement.lean | 9efa5c1f5148855c0d648d0459537c44d886806c | 真实 Hecke 投影前提，未重证 |
+| IwSys2.lean | 05a0a336e3bf3158873b13278ac419b90f22943f | 层余循环律与分布相容 |
+| NormFactorLeOne.lean | d8c0baba53cac13e0a989a782ea0a261023603b4 | conj_law、范数、pLocu 同层反证 |
+| NonvanishingTransferCharacterSumsPowerSeries.lean | f6be33094df35a5d18ec1140352d731cea1dd777 | smoothing_factor_ne_zero、Mellin 与 Gauss 和比较前件 |
+| NonvanishingTransferCharacterSumsPowerSeriesStatement.lean | e8789c0d6db0df4e43a048e45c1ddc6c8195a652 | 非消失传递的准确量词 |
+| QuotientCharTrivialInertiaCyclotomicTowerStatement.lean | d3bd42fabbd409950b04eeee9405c38d89d1dc66 | 圆分核的商字符平凡性前件 |
+| VanishOrdL.lean | 764ddfc0ef1d88ca9f4daf6f34b28ad227818a1b | SrcL、admitted 范围 |
+| VanishOrdLOfZetaUr.lean | f96106ac13c4c557e72047f0873a5cecadbe7ca2 | 普通正规形及同构运输 |
+| LocPublishedOfLitCoh.lean | 9203c222899ef4c46213ecfebafb4a172fb52794 | es_vanish 的四项转换 |
+
+独立重构局部余循环共轭律及平滑因子非零和范数界；非零不蕴含单位（l=3,c0=4,e=1，u=-15）。有限层圆分核不可反推全塔核。超度量误差取最小精度。pLocu 在明确前件下，以 r=max(r2,r3) 同一层、同一本原根的严格下界与非严格上界反证，保留每个精度的层阈值，不把 SpZero 误作逐层恒零。真正未闭合：pCore、Pin7 比较及非消失来源、Mellin 识别、全局 Euler 系统及平滑类整性、Hecke 投影供给、严格 Selmer 消失和局部条件运输。未声称 KatoTwoW 已独立证明。无 GRH 调用于两条代数引理，未完成全局循环及公理审计。
+
+局部 XeLaTeX/latexmk 退出0，2页；新增内部引用实际解析，无缺字、超宽行、未定义引用或重复标签；CJK 斜体替代警告仍在，字体嵌入及 Unicode 映射通过（PostScript JP）。第一页渲染目视检查。PDF SHA256 0282731a53ac37a68add86b2bb09005c7e46b18bbf3c59287a4ee4520ad6a7e2，日志 SHA256 353c82faf23930620e24392fb40fba23a5d6edb9a7c26ba79476818ce84fec36。非整章、全书或 Lean 编译。下一轮优先追踪 Pin7 的 hNZ 真实供给及幂级数识别，避免将比较定理的前件误标为证明。GRH 尚未独立验证。
