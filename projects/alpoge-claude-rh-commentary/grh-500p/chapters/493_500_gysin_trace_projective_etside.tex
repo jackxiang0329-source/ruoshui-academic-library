@@ -1,0 +1,277 @@
+% Batch 81: supported Gysin, trace degrees, projective bundles and model components.
+\chapter{Gysin 支持满射的挠核消灭与相容提升}
+\label{ch:gysin-support-493}
+固定 KunnethLefschetz/PQOnto.lean、PLimOnto.lean。
+令 $R=\mathbb Z_\ell$、$F=\mathbb Q_\ell$，
+$M,N,P$ 分别为闭子空间、全空间、开补集上的相容整上同调，
+$g:M\to N$、$r:N\to P$ 为相应 Gysin 及限制。
+对 $z\in F\otimes_R N$，取 $z=b^{-1}\otimes x$，
+其中 $0\ne b\in R$。若 $(1\otimes r)z=0$，
+则 $1\otimes r(x)=0$。局部化的零判据给
+$0\ne c\in R$ 使 $cr(x)=0$。
+记 $x'=cx$，有 $r(x')=0$。
+不能直接从有理零类推出原整类的限制为零。
+实际 torsion 层由 G.exact 得
+$x'_j\in\operatorname{im}g_j$；
+其原像纤维 $S_j=\{a:g_j(a)=x'_j\}$ 非空。
+源 hI.e4 对 proper 的闭子空间给每层上同调有限，
+故 $S_j$ 有限。G.red 与 $x'$ 相容使降层
+$S_{j+1}\to S_j$ 良定义。
+第487章有限分枝树论证提供相容 $a=(a_j)$，
+且 $g(a)=x'$（逐层相等即相容族相等）。
+因此
+\[
+ (1\otimes g)((bc)^{-1}\otimes a)
+ =(bc)^{-1}\otimes cx=b^{-1}\otimes x=z.
+\]
+这恢复 qOnto\_holds 的全部代数及逆系统机制。
+并无一般逆极限右正合假设，也不要求降层满射。
+实际逐层 Gysin 支持正合、proper 有限系数有限性、
+A11 及相容迹的构造仍为独立输入。
+有限性不可删：取 $S_j=\{n\in\mathbb N:n\ge j\}$，
+降层为包含，每层非空，但无相容序列。
+有理化也不保持任意无限乘积，此处仅对已构造的整相容族局部化。
+
+\chapter{泛纤维加权次数、迹公式及拉回单射}
+\label{ch:etale-trace-degree-494}
+固定 TranscendenceTraces/PNwtDeg.lean、PTrDeg.lean、
+PTrDegQ.lean、IsolateSpecHolds.lean，
+KunnethLefschetz/InjLHolds.lean、TrInHolds.lean。
+设 $\pi:X\to Y$ 有限满射，$Y$ 整，满足 LocNml，
+取泛点 $\eta$ 及 $K=\kappa(\eta)$，
+$X_\eta=X\times_Y\operatorname{Spec}K$。
+其有限坐标代数 $A$ 是非零有限维 $K$ 代数，
+因为有限满射在泛点有非空纤维。
+设 $d=\dim_K A\ge1$。扩张至代数闭域 $\Omega$ 后，
+$A_\Omega$ 维数仍为 $d$。
+有限维交换 Artin 代数按极大理想分解为有限局部代数乘积，
+其局部长度（剩余域为 $\Omega$）之和为 $d$；
+这里长度包含非约化重数，而非仅计几何点个数。
+实际 PNwtDeg：WtNormal 给 $nwt$ 在泛基本点与 mult 一致；
+WtDegConst 给 $\pi_*nwt$ 为常权。将常权在
+$\operatorname{Spec}\Omega\to\operatorname{Spec}K\to Y$ 评价，
+由纤维点双射、MultBC 与 MultSum 得其值恰为上述泛纤维秩。
+不需全局有限平坦；仅泛纤维为域上的有限模。
+实际 PTrDeg 用 TrPush 将
+$\operatorname{tr}_{\pi,w}\pi^*$ 写成恒等态射的推前权迹，
+再由 TrLin 的常权性质得每层
+$\operatorname{tr}_{j}\pi_j^*=d\,\mathrm{id}$。
+PTrDegQ 先借 TrHl 的逐层公式及相容族外延性
+得到整 $\ell$-adic 等式，再对 $F\otimes_R$ 中纯张量计算：
+\[
+ \operatorname{tr}_F\pi^*(a\otimes x)
+ =a\otimes dx=d(a\otimes x).
+\]
+加法延拓至全空间，故
+$\operatorname{tr}_F\circ\pi^*=d\,\mathrm{id}$。
+因 $F$ 特征0，$d\ne0$ 可逆，$(1/d)\operatorname{tr}_F$
+为左逆，故 $\pi^*$ 单射。
+不可把同一论证无条件用于模 $\ell^j$：
+若 $\ell\mid d$，乘 $d$ 未必可消去。
+实际 TrIn 由 wtNormal、nmlLoc、nwtDeg、trDegQ 组装；
+IsolateSpecHolds 定位其权重粘合、迹推前、迹线性、
+系数约化接口。此处并未重证全部权及 trace sheaf 构造。
+
+\chapter{射影空间顶次非零支持类的归纳构造}
+\label{ch:pn-supported-495}
+固定 KunnethLefschetz/PPnCls.lean。
+目标并非先引用 $H^{2d}(\mathbb P^d)$ 一维，
+而是构造点 $t$ 及非零类 $z_d\in H^{2d}(\mathbb P^d)$，
+使 $z_d$ 在点补集上为零。
+$d=0$ 时 $\mathbb P^0\simeq\operatorname{Spec}k$，
+取单位类。Low.line 给单位坐标唯一性，
+若单位为零则0、1是同一零类的坐标，矛盾。
+补集为空，空空间上同调消失，故支持条件成立。
+设已得 $t,z_d$，取超平面
+$i:\mathbb P^d\hookrightarrow\mathbb P^{d+1}$，
+其补集 $U_0\simeq\mathbb A^{d+1}$。
+令 $z_{d+1}=i_*z_d$，$t'=i(t)$。
+Gysin 支持长正合序列在 $H^{2d+1}(U_0)$ 为零时给
+$H^{2d}(\mathbb P^d)\to H^{2d+2}(\mathbb P^{d+1})$ 单射。
+实际 G.inj 由每个 torsion 层的仿射消失提供，
+并非先假定有理 Poincare 对偶。
+故 $z_{d+1}\ne0$。
+对 $U'=\mathbb P^{d+1}\setminus\{t'\}$，
+闭嵌入的底空间单射给 $i^{-1}U'=\mathbb P^d\setminus\{t\}$。
+限制后的平方为纤维积，光滑相对维数保持；
+Gysin 自然性给
+$z_{d+1}|_{U'}=i'_* (z_d|_{i^{-1}U'})=0$。
+归纳完成。真实 HypEmb、Gysin 注入、仿射消失、
+空空间消失仍是输入；不能用所求顶次非零反证这些输入。
+将非零类经第494章有限满射单射拉回任意整光滑射影模型，
+即可进入第487章 pt\_ne 的有限支持论证。
+
+\chapter{有限点支持的逐点剥离}
+\label{ch:finite-point-support-496}
+固定 KunnethLefschetz/PFinSupp.lean。
+设 $X$ 为代数闭域 $k$ 上光滑相对维数 $d$ 的分离模型，
+$S$ 是有限 $k$ 点集合，$U=X\setminus\bigcup_{y\in S}\{y\}$。
+若 $z\in H^{2d}(X)$ 且 $z|_U=0$，
+证明 $z$ 属于点类张成。
+对 $S$ 的大小归纳。空集时 $U=X$，由限制为恒等知 $z=0$。
+令 $S=S'\cup\{y\}$，$U'=X\setminus S'$。
+每个点闭，故 $U'$ 开。
+若 $y$ 的像已在被删点集内，则 $U=U'$，直接归纳；
+这里源码对不同 Pt 见证的像可能重合单独处理。
+否则 $y$ 唯一分解为 $y':\operatorname{Spec}k\to U'$，
+$U$ 在 $U'$ 中是该点补集。
+由限制自然性，$z|_{U'}$ 在 $U$ 中为零，
+由第493章支持满射存在 $a\in H^0(\operatorname{Spec}k)$
+使 $z|_{U'}=i'_*a$。
+Low.line 给 $a=r1$，$r\in F$。
+Gysin 对该开基变换的自然性给
+$i'_*1=(p_y)|_{U'}$，所以
+$(z-rp_y)|_{U'}=0$。
+对 $S'$ 应用归纳，得到
+$z-rp_y\in\operatorname{span}\{p_t:t\in S'\}$，
+再加 $rp_y$ 即得结论。
+实际 finSupp\_holds 只要求属于全体点类的张成，
+本归纳在相同条件下给更强的有限指定支持张成。
+不要把点类的张成误读为点类线性独立：
+例如连通光滑射影曲线的不同点类可能相同。
+此章与第495章、第494章共同给出 pt\_ne 的非循环机制：
+若全体点类零，则非零射影空间支持类的单射拉回
+由有限纤维支持张成必为零，矛盾。
+
+\chapter{射影丛逐层唯一分解及有理化}
+\label{ch:projective-bundle-limit-497}
+固定 DiagonalPullbacks/PPBLim.lean、PPBQOf.lean。
+设 $\xi=(\xi_k)$ 是相容二次整类，$N$ 为射影丛秩，
+$r:E\to Z$。每层有实际同构
+\[
+ \Psi_k:\prod_{0\le j<N}H_k^{n-2j}(Z)
+ \longrightarrow H_k^n(E),\quad
+ (a_j)\mapsto\sum_j r^*a_j\,\xi_k^j .
+\]
+杯积、单位、限制及约化相容；
+归纳 $j$ 得 $\xi_{k+1}^j$ 降至 $\xi_k^j$，
+包括 $j=0$ 的单位条件。
+对相容 $y_k$，逐层取唯一 $a_{k,j}$。
+将 $\Psi_{k+1}(a_{k+1})=y_{k+1}$ 降层，
+得 $\Psi_k(\operatorname{red}a_{k+1})=y_k=\Psi_k(a_k)$。
+由单射 $\operatorname{red}a_{k+1}=a_k$。
+这给相容整原像，无需层集有限或降层满射。
+整相容族的单射亦由逐层单射。
+因此得到整 $\Psi$ 的双射。
+有限个模的直积等于直和，张量积与有限直和交换，
+故自然同构
+$F\otimes_R\prod_{j<N}M_j\simeq\prod_{j<N}(F\otimes_R M_j)$。
+整 $\Psi$ 的逆也可张量扩张，所以有理化后的映射仍双射，
+不需要单独借平坦性证明同构保持。
+实际 pi\_bc 在单位纯张量上比较后由线性延拓
+确认该映射正是有理 cup 公式。
+若 $N\ge2$ 且负次上同调消失，取 $n=0$ 得 $H^0(E)=r^*H^0(Z)$，
+取 $n=2$ 得
+$H^2(E)=r^*H^2(Z)\oplus r^*H^0(Z)\xi$。
+任意关系 $r^*a+r^*b\xi=0$ 的系数 $a,b$ 均零；
+PPBQOf 实际只需推出 $b=0$，这里在同构条件下二者皆零。
+任意次数的全体 $r^*a\xi^j$ 张成。
+这给第490章 PBQ 的精确输入，秩1时不能使用第二坐标。
+仍须核查真正 torsion PBT 及 root/untw 的相容构造。
+
+\chapter{Kunneth 映射识别与积分泛函的良定义}
+\label{ch:kunneth-integral-498}
+固定 KunnethLefschetz/PKunBij.lean、KunLHolds.lean，
+EtaleCohomology/EtaleTrace/LKunnethCut.lean。
+设 $R$ 为底环、$F$ 为域扩张代数，
+$M_F=F\otimes_R M$、$N_F=F\otimes_R N$。
+若两个 $F$ 线性映射 $M_F\otimes_F N_F\to W$
+在 $(1\otimes x)\otimes(1\otimes y)$ 上一致，
+则对任意纯张量
+$(a\otimes x)\otimes(b\otimes y)
+=ab((1\otimes x)\otimes(1\otimes y))$
+一致；两次张量归纳与加法给全空间一致。
+对直和 $\bigoplus_i H^i(X)\otimes_F H^{n-i}(Y)$，
+比较各嵌入即可确定线性映射。
+源 KunIso 提供一个线性同构 $\kappa$ 及在整纯张量上的
+相容杯积见证。IsCup 将见证的有理像识别为外积，
+故实际 kun 与 $\kappa$ 在上述生成族一致，因而相等。
+所以 kun 双射，不是另假设任意自然映射都为同构。
+PKunBij 调用 hIn.kun 的真实输入，
+包括 a2/a6nat/a6ring/a7/a8/a9/a10/a11、
+b1/b2/b3/e2/e3/e4；底层 Kunneth 几何定理尚需审计。
+KunLHolds 由直和及张量归纳得外积张成。
+对 $X=Y$，设 $D=2d$、$\lambda:H^D(X)\to F$。
+对总次数 $D+m$ 的直和，取第 $D$ 分量，
+再施 $\lambda\otimes\operatorname{id}:H^D(X)\otimes H^m(X)\to H^m(X)$。
+与 kun 的逆复合即得积分映射 $\Lambda_m$。
+其对左次数 $D$ 外积取 $\lambda(u)v$，
+其他分量取0。此定义自动尊重所有线性关系，
+不是在外积生成集合上任意赋值。
+由此给第488章检测公式的真实线性入口。
+
+\chapter{几何分支的顶次生成元与全对偶张成}
+\label{ch:etale-component-dual-499}
+固定 ProjectiveBaseChange/PDualSum.lean、PIntFun.lean、
+PullbackComp.lean。
+设 $A,B,C$ 经限制同构到有限分支积
+$\prod_s A_s,\prod_s B_s,\prod_s C_s$，
+杯积逐分支相容。每个 $C_s$ 有迹同构 $\lambda_s:C_s\simeq F$，
+且 $B_s\to A_s^*$ 的杯积迹映射双射。
+定义 $g_s$ 为第 $s$ 坐标 $\lambda_s^{-1}(1)$、
+其余坐标0的唯一全局逆像。
+因此 $g_s$ 在其分支非零，在其他分支为零，
+且任意 $c=\sum_s\lambda_s(c|_s)g_s$。
+不预设全局顶次一维。
+任意 $f\in A^*$，定义 $f_s=f\circ\iota_s$，
+其中 $\iota_s:A_s\to A$ 为单分支逆像。
+由分支完美对偶选 $y_s'\in B_s$ 使
+$\lambda_s(a_sy_s')=f_s(a_s)$。
+令 $y_s$ 为仅该分支非零的全局逆像，则
+$x\cup y_s=f_s(x|_s)g_s$。
+因为 $x=\sum_s\iota_s(x|_s)$，
+$f=\sum_s f_s\circ\mathrm{res}_s$。
+所以这种单顶次方向的杯积泛函张成整个对偶。
+PIntFun 将 $y_s=b^{-1}\otimes y_0$ 清分母，
+对每个整 $x$ 取真实相容 cup 见证 $z$，
+其有理像为 $b f_s(x)g_s$；
+由于 $b\ne0$，这些整提升可实现的泛函仍张成全对偶。
+这里不将任意有理泛函直接说成由整杯积见证实现。
+若自同态 $\phi$ 在分支上以置换 $\pi$ 及同构
+$\theta_s:Y_s\simeq Y_{\pi(s)}$ 作用，
+拉回 $\phi^*g_{\pi(s)}$ 仅在 $s$ 分支非零，
+由分支同构的拉回单射知非零，故
+$\phi^*g_{\pi(s)}=c_sg_s$，$c_s\in F^\times$。
+这是 perm\_holds，置换方向由拉回的反变性决定。
+不要求 $c_s=1$，也不从分支置换直接推出传递性。
+
+\chapter{EtSide 的模型分解、权传递与第500章验收}
+\label{ch:etside-model-500}
+固定 ProjectiveBaseChange/AdicTopOf.lean、AdicTopHolds.lean、
+PCupEx.lean。
+实际 adicTop\_of 的 comp 部分先由 CompM 取得模型分支
+$P_a$、相对维数 $d_a$、映射 $u_a:P_a\to M$
+及互不相交的和分解。GeomPb、SumBC 将该分解
+运输至几何泛纤维，SumHl 及 PiBC 得
+联合拉回双射 sumQ，故若所有 $u_a^*v=0$ 则 $v=0$。
+对连通固定维数模型，Geo 给有限个整几何分支 $Y_s$，
+dual\_comp 由两次射影基变换、开闭分支的光滑/射影性质
+和 QDual 取得各分支对偶。sumQ 给
+$V(M,n)\hookrightarrow\prod_s V(Y_s,n)$，
+右侧有限维，故左侧有限维；
+再利用 comp 联合单射得一般模型的有限维。
+同理每个分支在 $n>2d$ 为零，故连通固定维数模型超顶消失。
+对于互补次数，应用第499章构造 $g_s$、全对偶张成，
+再经 IntFun 取得实际整 cup 见证的泛函张成。
+Geo 的 ht 对任意两分支提供一个 Galois 元与指定同构，
+hpi 提供该元在全体分支上的置换。
+比较两种指定同构，利用分支非空及不交性，
+推出置换确实将指定源分支送到目标分支：
+否则任选源分支一点，交换图使其像同时落在两个不交分支，
+矛盾。由 perm\_holds 得非零标量的顶次生成元运输。
+这正是第447章 conn0 使用的 htr 输入，
+并非由一般 Galois 作用自行断言几何分支传递。
+PCupEx 从 A11 构造相容杯积见证；AdicTopHolds 组装十项
+并由 ModelComponents/GeometricGenericComponents
+得到 EtSide 与 EtFin。
+本批将 QOnto、InjL、PnCls、FinSupp、PBLim/PBQOf、
+KunL、DualSum、Perm 与 EtSide 的条件式数学机制展开。
+仍需审计 Gysin 逐层支持正合及有限性、实际 Kunneth、
+权重迹 sheaf 及 nwt 粘合、torsion PBT、
+CompM/Geo 的几何分支构造和 Galois 传递、
+PD.invdR/LocTied、ConeLocal、Rees 局部 NI、HodgeKill、
+Harris--Taylor、FixK/GeoStep、Siegel--Weil/VWin。
+第211章反例继续保留，终端传递依赖尚未证实。
+第500章是文档编号，不代表五百页或证明完成。
+未重读原 PDF，未独立 Lean kernel replay，
+未确认 XeLaTeX 编译。本中文重构尚未独立证明 GRH。
