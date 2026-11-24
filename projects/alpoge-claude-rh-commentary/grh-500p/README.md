@@ -619,3 +619,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十七批：第461—468章
 
 新增八章：461 任意滤过起点 Rees 比较；462 双复形逐柱消去与相对下降；463 Laurent 留数泛函；464 整代数局部图清分母；465 Jacobian 子式及局部无极点；466 ConeTransfer 类提升和限制；467 OccMove 有限固定集合及块三角运输；468 半线性特征基与 Tate 消失。主入口第19—468章，共450章，前18章未合订。固定17个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-59.md](LEAN-SOURCE-AUDIT-59.md)。保留 at_prime_abs、ConeLocal/ConeLdlog/ConeLRestr、Rees 局部 NI、de Rham eigenbasis、Tate twist 消失、BridgeInd、EtSide.dual/comp、DiagEt3/HodgeKill、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 及终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第七十八批：第469—476章
+
+新增八章：469 最小次数首一关系及估值改进；470 统一分母及有限下降；471 根理想迹整除和 Jacobian 无极点；472 严格滤过基及特征矩阵可逆性；473 半线性符号等变；474 cyclotomic 塔与全群 Tate 估计；475 有限指数子群的 twist 消失；476 共轭桥与跳跃重数保持。主入口第19—476章，共458章，前18章未合订。固定11个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-60.md](LEAN-SOURCE-AUDIT-60.md)。保留 de Rham filtered comparison、Ax–Sen–Tate、cyclotomic bound、ConeLocal/ConeLdlog/ConeLRestr、Rees 局部 NI、EtSide.dual/comp、DiagEt3/HodgeKill、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 与终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
