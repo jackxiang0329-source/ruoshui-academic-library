@@ -929,3 +929,25 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：对固定 z 以虚部下界约束本原下行、整数平移约束上行，证明进入标准闭基本域的群元素有限且非空；用有限陪集逆像并 K 及 m(z)=Σγ1_K(γz) 构造 ρ=1_K/m，保留稳定子与边界重复。双陪集伴随先插入非负单位和，对绝对值用 Tonelli，再用 γβ_i=α_jδ 的双射和 w=δz 换元，绝对积分有限保证复值交换；u=Mw、J_adj(M)(u)=det(M)/J 恢复源归一化，不额外乘 det。T/U 左代表上三角，由前文 CF 指数衰减及有限基本域逆像支配保证可积。坏素数右代表 R_j=[1,0;−Lj,l] 以 h+jA≡0 mod l 唯一确定；低层替代左代表按第二列是否为零模 l 分类。迹和 Σ h|A_j(Nl)=l^k V_lh、Σ (V_lh)|A_j(Nl)=ε(l)^−1(tV_lh−l^−1 h)，第二项利用 ED0=lI 的 slash 因子 l^(k−2)。V_l 升层、共轭系数、好素数交换均直接证明。结合136的 λ 代数拼合与有限截断，在源 Prim 等前提下恢复初始泛函；后续应核验 MeasMu 的测度构造、插值及有限系数域，Euler 系统及 Kato 消失仍未独立闭合。
 
 局部 XeLaTeX/latexmk 退出0，3页；首轮测试壳引用占位命令有语法问题，修正后编译成功。新增命题内部引用解析，前文 prop:rankin-limit-542 在局部测试壳用明确标记的占位符，实际仓库中已核对标签存在。最终日志无 Overfull、Missing character、undefined、multiply defined。第一页已渲染目视检查。PDF SHA256 7a40d000fb95a720c5a7395ca752ad0cf806711f70fa4e56b9add9f40cf1339b；日志 SHA256 b930e98348488aae48e43f21598dff7ed1313823a74eb0b6d4a835700801e89a。非全章、全书、Lean 内核验证；全局公理、循环及专家审计仍未完成。GRH 尚未独立验证。
+
+
+## 统一合稿阶段23（v0.138）：Mu 分布四项属性及统一误差
+
+基线 73b7ea8f4a9b6ff168070ff672a4bd82372752e6。第542章新增一节、三条命题及赋值和插值论证；原541—548章合并文件 blob e8579822ebccffd6c417cecf832535d56d75d24d；片段 ce2bae536881101ca1d8c0bbbdbf7bd3a3f69803 与实际编译源码一致，不增章或文件。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| ExistsMuModelMeasureOfEigenfunctional.lean | 279fdccf36f98fb97ca108cd7079a53d3554d43f | compat/bound/field/interp |
+| IterULevelValStable.lean | 255b5fb9244eebf216d8627b552eb0bd0e14be58 | 归一化稳定 |
+| CoeffHeckeUOperatorLowersLevel.lean | 88d294c6fadb6156eaa5550e9695a40e35fd3011 | lem:mu-level-542 |
+| MuModelProductIsModularFormCoeffSeqLocallyAlgebr.lean | 0ff68b0b87c74840292d0a2beb583a77e3fff6cf | lem:mu-product-542 |
+| MuModelProductIsModularFormCoeffSeqLocallyAlgebrStatement.lean | 9e5612f9ea4fc8b54c1a3d641b1bee95599a00a1 | 层、权、奇偶量词 |
+| IsModularFormCoeffSeqEisensteinProductParity.lean | e7f076d7a2efcd673ffc961ed69563b85a5f3532 | 单位群 Fourier 展开 |
+| EisensteinTameWeightSecondEqCharacterSumStatement.lean | c814e0c66f4570d1aff5ffac73752d3a8f74efa0 | tw2 展开 |
+| ChapterMu.lean | 453d5ea09ee3b16d2482d856b597f95d4ae1901b | Zm/mesMu/MeasMu 定义，旧 ChapterMu 的 u=ch θ |
+| CuspidalUnitaryTwistsClaim.lean | aa8152dbacf89331d95c0220a639afc33b205f3b | 真实调用使用 u=hat θ，非同一函数 |
+| OrdinaryEisensteinEigenfunctionalExists.lean | 88f9e2320ce505a18e9c769f26c96c59fddac62c | chapterM_of_level 与 chapterM_holds 的实际接口 |
+
+降层使用 repU 重排 j'=(B'+jD)D mod l，γ' 左下 lC，右下 D−Cj'。局部代数权 j 的两个 Eisenstein 权 k−1−j、j+1，耗尽后乘积等于 Zm，字符 θ^{-1}ν。有限 Fourier 展开只留 η(-1)=s，tw2 只留 ν(-1)=−s；降层后由异字符消去只剩 ν=θχ，系数2/φ(N)。单位逆元降模给相容性。范数常数改为 max(0,|c_n|_l)，比源系数范数和强，独立于层数，包含 B=0；固定有限域由有限个 α、s、ζ_N、c_n、θ 值生成，不随层扩张。j=e,m=1 的特殊值 v 给误差 |2/φ(N)|_l Cδ；构造奇偶相容代表函数 f_m，δ≤l^{-m}，条件式得到 μ_m(f_m)→v，若 v≠0 则最终范数等于 |v|_l。旧 ChapterMu 写 ch θ，实际 Claim 与 measMu_of_eig 写 hat θ；明确隔离而不宣称旧定义亦获证明。仍依赖源 Prim、特殊值及之前模形式证明输入。下一步平滑分布、Euler 系统比较、Pin7 全局供给；严禁宣称 Kato 或 GRH 已闭合。
+
+局部 XeLaTeX/latexmk 实际退出0，2页，内部引用解析，无 Overfull、Missing character 或重复标签，CJK 斜体及 slanted 字体替代警告存在。PDF SHA256 60db79fcfa0ca918a3097c5c0d72847ea41697c45e9d8968f8b600f34f6b0510；日志 SHA256 e73d40036be9e32e7f3c279e41954c113ce6eff70d10764a49719bda7a38feb6。仅新增片段编译，未作本轮 PDF 目视检查、全书编译、Lean 内核重放或全局公理与专家审计。
