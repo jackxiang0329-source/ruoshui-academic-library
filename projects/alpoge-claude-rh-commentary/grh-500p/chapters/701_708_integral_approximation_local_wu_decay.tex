@@ -1,0 +1,220 @@
+% Batch 107: arithmetic denominators and local-to-global decay, with closure boundaries.
+\chapter{张量整数环的统一分母及有限位整性}
+\label{ch:dual-denominator-701}
+固定 DictRing.lean 的 dual\_denominator。
+令 $R=E\otimes_F A_f$，$S=IntAf$ 为两侧整数像
+生成的子环。对单纯张量 $e\otimes a$，
+由数域清分母取正整数 $m_1$ 使 $m_1e\in O_E$；
+有限 adele 的受限乘积定义给只有有限个非整位，
+对这些位下方的有理素数选足够高的幂，取乘积
+$m_2>0$，使 $m_2a\in\widehat O_F$。
+于是 $(m_1m_2)(e\otimes a)=(m_1e)\otimes(m_2a)\in S$，
+因为右侧是两个生成元之积。
+零元用分母1。对 x,y 分别具有正整数分母 u,v，
+$uv(x+y)=v(ux)+u(vy)\in S$。
+张量积由有限单纯张量和生成，归纳得到
+$\forall r\in R\ \exists m>0:mr\in S$。
+整数 m 在 R 中可逆，因为来自特征零数域的单位。
+本章没有把任意非零张量元视为单位。
+实际 e\_denom、af\_denom 的逐位赋值及整环识别
+尚需按具体类型进一步审计；张量归纳已展开。
+
+\chapter{有限位中国剩余与张量整数环的同余逼近}
+\label{ch:dual-dense-crt-702}
+固定 DictRing.lean 的 dual\_dense、af\_approx 调用。
+对 $a\in\widehat O_F$ 及正整数 N，
+仅在 N 所含的有限素位上有非平凡的模 N 条件。
+局部完成整数环模 $\mathfrak p^e$ 与
+$O_F/\mathfrak p^e$ 同构：完成的定义给有限层
+稠密满射，核正是对应赋值至少 e 的理想。
+中国剩余定理给 $\beta\in O_F$ 同时实现所有
+$a_v\bmod NO_v$；其余位 N 为单位。
+因此 $a-\beta=N a'$，$a'\in\widehat O_F$。
+这里保留实际 af\_approx 的完成及有限素位识别。
+令 $\iota:E\to R$ 为自然映射。
+欲证 $r\in S\Rightarrow r=\iota(b)+Nt$，
+$b\in O_E,t\in S$。对 E 的整数生成元取 t=0；
+对有限 adele 整数生成元用上述逼近，
+再用张量平衡关系 $1\otimes\beta=\beta\otimes1$，
+且 $O_F$ 的像整于 E。
+零、一、加法、负元显然保持；乘法时
+\[
+ (\iota(b_1)+Nt_1)(\iota(b_2)+Nt_2)
+ =\iota(b_1b_2)+N(t_1\iota(b_2)+\iota(b_1)t_2+Nt_1t_2).
+\]
+括号在 S 内。对子环生成作归纳即 dual\_dense。
+对一般 z∈R 先取 m 使 mz∈S，再模 Nm 逼近，
+得到 $\iota(b/m)-z\in NS$。这严格补足第698章
+标量逼近机制；不需要一般非交换群强逼近。
+
+\chapter{有理反 Hermitian 投影的整分母及一致误差}
+\label{ch:ratapprox-skew-denom-703}
+固定 RCocompactPfApprox.lean 的 ratApprox\_of、
+jbDenom\_holds。沿第696章，令 J,J' 为 Hermitian
+矩阵及逆。取共同正整数 c，使 $B=cJ,B'=cJ'$
+条目均整。RatSolApprox 对正整数 $2dc^2$
+给出 Y0，满足两个线性过滤条件及
+$Y_0=2dc^2 A$，A 为整数矩阵。
+共轭保持整数环，因此
+$J'Y_0^*J=2d B'A^*B$，从而
+\[
+ Y=P_s(Y_0)=d(c^2A-B'A^*B)\in dM(O_E).
+\]
+Y 反 Hermitian；sharp 保持过滤由第695章。
+若 G 酉，则
+$(G^{-1}Y_0G)^\sharp=G^{-1}Y_0^\sharp G$，
+故投影与该共轭交换，第二过滤条件也保留。
+对各位反 Hermitian 目标 P，令误差 E=Y0-P，
+有 $Y-P=P_s(E)$。若 E 的条目模≤a=max(C1,0)，
+J,J' 的各位条目分别≤b,b'（取全部绝对值和），
+矩阵阶 h=|Kap|，则
+$|(J'E^*J)_{ij}|\le h^2b'ab$。
+所以 $|(Y-P)_{ij}|\le (a+h^2b'ab)/2
+\le a+h^2b'ab$，正是源采用的较宽常数。
+所有常数在选择 P 前固定。这里不把复共轭
+误作 E 线性投影；仅要求其保持所述实/整约束。
+ratApprox\_of\_sol 由此补上第696--697章
+保留的分母和误差机制。
+
+\chapter{真实双曲投影的坐标运输及格子保持}
+\label{ch:hermitian-coordinate-lattice-704}
+固定 HermitianETransportInvariant.lean 的
+prV、projection\_preserves\_lattice、toV、iota\_hE、
+prE\_L。实际 L0 具有 Lam\_split：
+双曲 e 的整张成、Lb、双曲 f 的整张成之和。
+定义 $P_V(v)=v-\sum h(f_a,v)e_a-\sum h(e_a,v)f_a$。
+由双曲配对，P\_V 杀死 e,f；Lb 与它们正交，
+故在 Lb 上恒等。由线性和格子的三项分解，
+$P_V(L_0)\subset L_b\subset L_0$，
+无需假设格子是自由模或整基正交。
+选真实基 bas，$T(x)=\sum_i\iota_E(x_i)bas_i$；
+坐标映射 crd 与 T 互逆，由基展开唯一性。
+T 加法及标量运输由有限和和域映射保乘法。
+真实 hform\_crd 给
+$\iota_E(h_E(x,y))=h_T(Tx,Ty)$。
+所以坐标投影 $P_E$ 满足 $TP_E=P_VT$。
+由 $L=T^{-1}(L_0)$，得到 $P_E(L)\subset L$。
+本章恢复实际 projection\_preserves\_lattice 与 prE\_L，
+保留真实 Lam\_split 与 hform\_crd 的几何供给。
+这不是第693章含 z 的投影：此处仅去除双曲块，
+不能凭同名投影自动断言任意 z 方向保持整数格子。
+
+\chapter{局部平方可积性由全局非零归一化析出}
+\label{ch:wu-local-l2-factor-705}
+固定 WuDecayAll.lean 的 localRepresentationL2。
+设有限无限位集合 V，真实张量映射满足
+$\|W_u(x)\|=\prod_v\|W_v(x_v)\|$。
+真实 QuotWit 给正有限 C 及对局部非负、
+可测且左 N\_vH\_v 不变的函数族的乘积积分公式。
+由酉性与单位模字符，$\|W_v\|^2$ 可测且不变。
+令 $I_v=\int\|W_v\|^2d\nu_v\in[0,\infty]$。
+由 Wu\_spec 的全局归一化，
+\[
+ 1=\int\|W_u\|^2d\nu_Q=C\prod_v I_v .
+\]
+在 ENNReal 中若某 I\_v=0，乘积为0，
+矛盾。因此每项非零。若某 I\_v=∞，
+其余有限项的乘积非零（空乘积为1），
+于是乘积为∞，又因 C>0 矛盾。
+故对每个 v，$0<I_v<\infty$。
+此处不能在未排除零和无穷时先取对数或除 C。
+真实 localRepresentationL2 正用这一论证，
+不从局部连续性直接推得平方可积性。
+QuotWit 的实际归一化与存在仍为输入。
+
+\chapter{全局复现析出局部非零标量复现}
+\label{ch:wu-local-scalar-reprod-706}
+固定 WuDecayAll.lean 的 integrand\_eq、lint\_prod、
+locReprod\_scalar。实际全局核 $\mathrm{ph}(g)=
+\prod_v P_v(g_v)$，且 $W_u=\operatorname{tens}(W_v)$。
+设全局复现 $\int\mathrm{ph}(g)W_u(xg)d\mu=W_u(x)$
+伴随绝对可积（Wu\_spec），不是形式积分。
+选 $x^0$ 使 $W_u(x^0)\ne0$，于是各 $W_v(x_v^0)\ne0$。
+令 $G_v(x_v,g_v)=P_v(g_v)W_v(x_vg_v)$。
+在基点，非负 Tonelli 给全局积分范数的乘积分解；
+其值有限，且由复现的非零值严格正。
+故各局部范数积分正且有限（如第705章）。
+仅替换某个 v 的 x\_v，其他因子不变且正，
+全局绝对可积排除该新因子为∞，
+所以任意 x\_v 的 G\_v 可积。
+令 $A_v(x_v)=\int G_v(x_v,g_v)d\mu_v$，
+$A_w^0=A_w(x_w^0)$、$B_w^0=W_w(x_w^0)$。
+有限张量积分公式给
+$\operatorname{tens}(A_v(x_v),A^0_{-v})=
+\operatorname{tens}(W_v(x_v),B^0_{-v})$。
+在基点两侧为同一非零张量，
+故全部 A\_w^0、B\_w^0 非零。
+在其余因子上选择取 B\_w^0 非零的连续线性泛函；
+例如内积与 B\_w^0。张量等式在基点保证
+这些泛函作用在 A\_w^0 的乘积也非零：
+对 v 保留恒等映射，右边是非零 B\_v^0 乘非零标量。
+于是收缩张量等式，得到
+$A_v(x_v)=c_vW_v(x_v)$，$c_v\ne0$，
+且 c\_v 与 x\_v 无关。仅有一个位时空乘积为1。
+源用张量内积等式和单坐标更新实现相同机制。
+需保持实际张量空间的内积及张成条件；
+本章未从非零标量复现直接推出紧支撑复现核。
+
+\chapter{局部紧支撑复现及加权衰减的全局组装}
+\label{ch:wu-global-decay-assembly-707}
+固定 WuDecayAll.lean 的 wuWeighted\_of\_loc、
+wuReprod\_of\_loc。设实际局部结论 LocDecayX 给
+$J_v=\int F_v\,d\nu_v<\infty$，
+$F_v(x)=\|W_v(x)\|\nu_v^{\rm ht}(x)^{N_1}$。
+这里 $\nu_v^{\rm ht}$ 为局部高度下确界，
+与商测度 $\nu_v$ 区分。全局 $\nu_\infty\le
+\prod_v\nu_v^{\rm ht}$，指数 $N_1\ge0$。
+由张量范数及非负幂的单调性，
+$\|W_u\|\nu_\infty^{N_1}\le\prod_vF_v$。
+实际 Fw\_inv 与 measurable\_Fw 给 QuotWit 可用，
+因此
+\[
+ \int\|W_u\|\nu_\infty^{N_1}d\nu_Q
+ \le C\prod_vJ_v<\infty .
+\]
+不需要 J\_v 非零，此处只有有限性目标。
+局部紧支撑复现给可测核 α\_v、紧 Ω\_v 含单位元、
+全局界 a\_v 及对所有 x\_v 的 Bochner 可积与复现。
+取 $\alpha(g)=\prod_v\alpha_v(g_v)$、
+$\Omega=\prod_v\Omega_v$、$a=\prod_v\max(a_v,0)$。
+有限积紧、可测，且核非零蕴含每因子非零，
+故支撑条件保持。逐点模≤a。
+利用张量多线性与范数乘积，局部可积性、
+非负 Tonelli 给全局绝对可积；
+在纯张量测试向量上应用有限 Fubini 和
+张量内积公式，得到积分等于各局部积分的张量。
+纯张量张成与内积非退化给向量等式，
+因此 $\int\alpha(g)W_u(xg)d\mu_\infty=W_u(x)$。
+这恢复 WuReprod 与 WuWeighted 两项组装，
+并不证明 LocDecayX 的局部分析本身。
+
+\chapter{真实衰减依赖的闭合分层及项目验收边界}
+\label{ch:wu-decay-closure-ledger-708}
+固定 WuDecayClosed.lean、WuDecayAll.lean。
+真实 locDecayStep\_of 调用 LocUniqStep，输入包括
+BesselNVGap、CoefWeightedLoc、WlocExists、
+BesselOfW、BesselMultOne、LocReprodStep，
+以及第705章的局部正有限平方积分和实际等变性。
+wuDecayOfGap\_of\_steps 由 QuotAll 选择同一商测度见证，
+调用 LocDecayStep 后用第707章组装，
+另以 phInt\_of\_gap 给 PhInt。
+wuDecay\_of\_gap\_closed 以 BesselNVGap\_holds、
+CoefWeightedLoc\_holds、WlocExists\_holds、
+besselOfW\_of\_local\_decomposition hDI hMU、
+besselMultOne\_of\_uniq hMU 等组合；
+wuDecayOfGap\_of\_jsz 再选择 decInf、
+local\_scalar\_reduction、local\_uniqueness\_reduction，
+仍有 CoefWeightedLoc、BesselNVGap、DecLow 的
+Fact 实例及 BesselMapUniq 输入。不能省掉这些量词。
+下一轮追溯局部唯一性与实际矩阵系数衰减，而非
+重复全局张量组装。当前只记录已定位源路径，
+不宣称中文独立证明或 Lean 编译已经完成。
+项目验收需从最终五个 theorem 的传递依赖出发，
+区分主链必需、独立可引用定理、旁支与重复内容；
+重点检查第211章等秩反例是否被终端实际依赖。
+原形式化证明已由外部独立验证报告通过；
+本稿的目标是可读、可审计的忠实数学重构，
+不把局部缺少中文证明误说成原 Lean 定理未证。
+未重读原 PDF、未独立 Lean replay、公理审计
+或 XeLaTeX 编译；KerSide、hpin、分歧秩、
+CutUp/adm2 等传递义务仍待精确定位。
