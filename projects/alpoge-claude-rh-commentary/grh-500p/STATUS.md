@@ -518,3 +518,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第四十九批：第237—244章
 
 新增八章：237 真实 Lev 水平子群、字符和幂等元；238 对角共轭、Whittaker 角块 Fourier 分离；239 相关 Bruhat 双陪集和初始秩界；240 根交换及相邻水平秩单调；241 中心字符幂等元及 IsSeries 输入下精确局部权重；242 CountAt 析取支撑与两素数投影秩损失；243 非零 Good 投影到标签与剩余不可约性的条件式桥；244 真实惯性谱及几何迹接口定位。主入口第19—244章，共226章，前18章未合订。第235章保留的局部系列权重数学义务已补齐（以实际 IsSeries 为输入），抽象 bad_share 秩比较已推导。具体有限域系列构造、真实 CountAt 迹零、局部 Langlands/惯性谱匹配、几何实现、Theta 与 VWin 尚待重构。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-31.md](LEAN-SOURCE-AUDIT-31.md)。
+
+## 第五十批：第245—252章
+
+新增八章：245 Green 正则字符、兼容生成元与标签唯一性；246 Harish–Chandra 平方自由系列及精确维数；247 Whittaker 维数与实际 IsSeries/eSerC（经典 Green 分类输入）；248 大素数有限阶矩阵约化刚性；249 正定双陪集无固定点、自由取值及精确迹零；250 正定 Good share 与一致指数误差；251 实际深度零惯性谱条件、MDzInertia 的 Artin/Kummer 路径与支撑乘积；252 局部标签投影唯一性及全局接口审计。主入口第19—252章，共234章，前18章未合订。在实际 HidaSetting、ESerTie、水平提升及系数模型等明确输入下，正定终点 CountAt 0 与 definiteGoodShare 的核心数学推导已建立。真实 NarrowBigAlt、Artin 方向与全局非分歧扩张实现、LabParamLe、全局谱归属、Theta/Galois 几何、上同调及 VWin 仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-32.md](LEAN-SOURCE-AUDIT-32.md)。
