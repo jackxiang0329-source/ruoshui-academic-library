@@ -1,0 +1,277 @@
+% Batch 78: trace integrality, filtered symbols, Tate descent and conjugation.
+\chapter{最小次数首一关系与导数估值改进}
+\label{ch:trace-valuation-469}
+固定 BlockDecomposition/ExistsGoodPoly.lean。
+设 $R\subset S$ 为整扩张的整环，所有正整数在 $R$ 中可逆。
+给定真理想 $P\subset S$ 与 $b\in S$，由整性存在首一
+$G\in R[X]$ 使 $G(b)\in P$。在所有这样的多项式中取次数最小者，
+次数 $n$ 必正，否则 $G=1$ 与 $P$ 真矛盾。
+若 $G'(b)\in P$，则 $n^{-1}G'$ 首一、次数 $n-1$，
+且其在 $b$ 的值仍属于 $P$，矛盾。因此
+\[
+ G(b)\in P,\qquad G'(b)\notin P.
+\]
+这恢复 exists\_good\_poly；不能在正特征或混合特征时无条件除以 $n$。
+对于导数 $E:L\to L$ ($L=\operatorname{Frac}S$)，若 $E(R)\subset I$
+为 $S$ 的理想，则逐单项式 Leibniz 公式给
+$E(G(b))=s_G+G'(b)E(b)$，其中 $s_G=\sum_i E(a_i)b^i\in I$。
+注意 $E$ 不必在 $R$ 上为零。
+设乘法估值 $v$ 满足 $v(S)\le1$，
+$v(x)<1$ 当且仅当 $\varpi\mid x$；记 $c=v(\varpi)\in(0,1)$
+（此处不必估值群嵌入实数，仅用有序群不等式）。
+设非零 $\pi=\varpi^e w$，$e\ge1,\ \varpi\nmid w$，
+$E(\pi)=\pi h$，$h\in S$，并有统一界 $v(E(x))\le T$ 对所有
+$x\in S$，$T\ge1$。
+由于 $v(w)=v(e)=1$，微分关系并消去非零 $\varpi^{e-1}$ 得
+\[
+ ewE(\varpi)=\varpi(wh-E(w)).
+\]
+故 $v(E(\varpi))\le cT$。
+若 $y=\varpi z$，Leibniz 给 $v(E(y))\le cT$。
+对任意 $b\in S$，选上述 $G$，其中 $P=(\varpi)$。
+因 $v(G'(b))=1$，
+$v(E(b))\le\max(cT,1)$；
+若 $I\subset(\varpi)$，则 $v(s_G)\le c$，
+进一步得 $v(E(b))\le cT$。
+这正是 core 的 stepA/stepB/stepC，
+没有假设导数先验保持整闭包。
+
+\chapter{统一分母与估值有限下降}
+\label{ch:trace-den-470}
+固定 FaithfulIntegralClosure.lean 的 exists\_den 与
+ExistsGoodPoly.lean 的 core。
+若 $S$ 是有限 $R$ 模且 $E(R)\subset R$，
+选有限模生成元 $x_i$，将 $E(x_i)$ 写为 $S$ 分式
+$a_i/d_i$ ($d_i\ne0$)，取 $\delta=\prod_i d_i\ne0$。
+对 $x=\sum_i r_i x_i$，
+$\delta E(x)=\sum_i(\delta E(r_i)x_i+r_i\delta E(x_i))\in S$。
+这给统一分母，不需 $S$ 是自由模。
+若 $\delta=\varpi^m d$ 且 $\varpi\nmid d$，
+则 $v(\delta)=c^m$，故对每个 $x\in S$，
+$v(E(x))\le c^{-m}$。分解存在在源码由 WfDvdMonoid
+及 $\varpi$ 非单位提供，不能仅以任意环的整性保证。
+由第469章改进规则，若 $m\ge1$，
+$v(E(x))\le\max(c^{-(m-1)},1)=c^{-(m-1)}$，
+有限归纳至 $m=0$ 得 $v(E(x))\le1$。
+再代 $T=1$ 得 $\varpi\mid x$ 时 $v(E(x))\le c<1$；
+若 $I\subset(\varpi)$，则所有 $x\in S$ 均有 $v(E(x))<1$。
+这是实际 core 的三重结论，
+其核心不依赖无穷极限或估值群 Archimedean 性。
+对 DVR $R$ 的有限可分分式扩张 $L/F$，
+源用整闭包 $S$ 的有限性、Dedekind 性与有限非零素理想，
+构造 PID；每个非零素理想在 $R$ 中的收缩为极大理想，
+故均含基环统一化元 $\pi$。
+取各素理想生成元 $\varpi$ 及对应估值，
+满足上述条件。这里有限整闭包是可分扩张的真实代数输入；
+不能对任意非优良整环任意代入。
+
+\chapter{根理想迹整除与 Jacobian 无极点}
+\label{ch:trace-dvr-471}
+固定 FaithfulIntegralClosure.lean 的 trace\_radical、
+valuation\_bounds、trace\_jac\_dvr 及 ExistsPderivNotDvd.lean。
+令 $R$ 为 DVR，$F$ 为分式域，$L/F$ 有限可分，
+$S$ 为有限自由整闭包。若 $y^N\in\pi S$，
+则乘法矩阵 $M_y^N$ 模 $\pi$ 为零，
+故 $\overline M_y$ 幂零。幂零线性算子的迹为零
+（取核旗适配基成严格三角矩阵，或特征多项式为 $X^d$）。
+迹与约化交换，故 $\operatorname{Tr}_{S/R}(y)\in\pi R$，
+局部化后 $\operatorname{Tr}_{L/F}(y)\in\pi R$。
+这不是声称 $y\in\pi S$；例如 $y^2=\pi$ 可以只在根理想中。
+设导数族 $E_k$ 保持 $R$，且 $E_j(\pi)=u\in R^\times$。
+令 $\alpha_k=E_k(\pi)/u$，
+$E'_k=E_k-\alpha_kE_j$，$E''=\pi E_j$。
+则 $E'_k(\pi)=0$，$E''(\pi)=\pi u$。
+第469--470章给所有扩张素估值上
+$v(E'_k(b))\le1$ 和 $v(E''(b))<1$ 对 $b\in S$。
+后者使用 $E''(R)\subset\pi S$，
+且每个非零素理想含 $\pi$。
+对 $M_{ki}=E_k(b_i)$，先在 $k\ne j$ 的行减去
+$\alpha_k$ 倍第 $j$ 行，再把第 $j$ 行乘 $\pi$。
+新矩阵 $M'$ 满足 $\det M'=\pi\det M$。
+每项行列式乘积含第 $j$ 行一个严格小于1的估值因子，
+其余因子估值至多1，故 $v(\det M')<1$。
+若 $c_0\in S$，则 $v(c_0\det M')<1$。
+整闭包的各高度一估值交刻画 $S$，
+因此 $y=c_0\det M'\in S$，且在所有含 $\pi$ 的素理想中，
+即 $y\in\sqrt{\pi S}$。
+由迹整除，$\operatorname{Tr}_{L/F}(\pi c_0\det M)\in\pi R$，
+消去 $F$ 中非零 $\pi$ 得 $\operatorname{Tr}_{L/F}(c_0\det M)\in R$。
+源 at\_prime\_abs 对 Noetherian 整环 $P$ 的非零素元 $\pi$，
+取 $R=P_{(\pi)}$，其非零主极大理想使它成为 DVR。
+导数保持 $P$ 时通过商法则保持 $R$；
+若某 $E_j(\pi)\notin(\pi)$，其像在 $R$ 中为单位。
+由上述迹定理得分式 $f/s$ 且 $\pi\nmid s$。
+与第465章互素分母反证衔接，得到 Jacobian 迹无极点。
+本章依赖标准有限整闭包、DVR 与估值交定理，
+不把它们标成从零公理重证。
+
+\chapter{适配滤过基的秩与特征矩阵可逆性}
+\label{ch:ht-symbol-invert-472}
+固定 DeRhamExistsHodgeTateEigenbasis.lean、
+HodgeTateSymbolMatrixIsUnitDet.lean。
+真实 exists\_dR\_frame 首先由 IsDR 与 filSpans 得
+exists\_adapted 的 $m'$ 个 $d_i$ 及权 $k_i$；
+再通过指定嵌入 $\tau'$ 的 coordF 投影得到 $u_i$。
+源 hspan' 表明对任意 $n$ 及 $y\in F^n B^m$，
+$y=\sum_i f_i u_i$ 且 $f_i\in F^{n-k_i}B$，
+其中 $B=B_{\rm dR}$。滤过穷尽性和坐标有限性
+给普通张成，所以 $m\le m'$。
+反向 $m'\le m$ 由 component idempotent 的独立性与坐标展开；
+不能从普通张成推出等号。
+源 card\_le\_of\_idem\_indep 给反向不等式，
+随后得到 $m'=m$ 及线性独立，权计数由 had.multV\_eq。
+设 $B$ 带乘法滤过 $F^nB=t^n F^0B$，
+$\theta:F^0B\to C$ 满射，核为 $F^1B$，
+$u_i\in F^{k_i}B^m$ 是独立的严格滤过生成基。
+记 $s_i=t^{-k_i}u_i\in F^0B^m$，
+列矩阵 $Q=(\theta(s_i))_i$。
+若 $Qc=0$，选 $\gamma_i\in F^0B$ 提升 $c_i$，
+则 $z=\sum_i\gamma_i s_i\in F^1B^m$。
+严格生成给 $z=\sum_i f_i u_i$，
+$f_i\in F^{1-k_i}B$。
+普通独立性使 $f_i=\gamma_i t^{-k_i}$，
+所以 $\gamma_i=t^{k_i}f_i\in F^1B$，
+$c_i=0$。故 $Q$ 可逆，包括 $m=0$ 的空矩阵。
+实际源用 shift\_iff、theta\_onto、theta\_ker，
+无需选乘法截面 $\gamma$。仅普通基不够：
+$B=C((t))$，$u_1=t$, 错赋权 $k_1=0$，
+则符号矩阵为0，且严格生成恰好失败。
+本章完整恢复 colHT\_isUnit\_det 的机制，
+但 de Rham filtered comparison 与 idempotent 独立性仍是输入。
+
+\chapter{滤过符号的半线性 Galois 公式}
+\label{ch:ht-symbol-equiv-473}
+固定 HodgeTateSymbolMatrixEquivariant.lean 与
+DeRhamExistsHodgeTateEigenbasis.lean 的 htc\_basis。
+设 $\sigma(t)=\chi(\sigma)t$，
+$\sigma$ 保持滤过，$\theta$ 与 Galois 作用及系数域嵌入相容。
+若 $A(\sigma)\sigma(u_i)=u_i$，
+则
+\[
+ A(\sigma)\sigma(t^{-k_i}u_i)
+ =\chi(\sigma)^{-k_i}t^{-k_i}u_i.
+\]
+将两边在 $F^0B$ 中逐坐标应用 $\theta$，
+得到 $A_C(\sigma)\sigma_C(Q_i)=\chi(\sigma)^{-k_i}Q_i$。
+这里 $A$ 的系数需位于 $\theta$ 可评价的权0层，
+而非任意 period 元素；真实源用 om\_mem 与 theta\_Om。
+把各列合并：
+$A_C(\sigma)\sigma_C(Q)=Q\operatorname{diag}(\chi(\sigma)^{-k_i})$。
+在 $GK(K')$ 上要求 $K'\supset K,LL$，
+从而固定系数域 $LL$，使 exists\_dR\_frame 的不变式适用。
+htc\_basis 将第472章的可逆性与此等变式组合，
+并保留各整数权出现次数等于 multV 的结论。
+负号来自归一化 $t^{-k_i}$，不能随意调换。
+该结论是 de Rham 表示的 Hodge--Tate 特征基，
+不假设原表示在代数闭包上是普通线性对角表示。
+
+\chapter{Cyclotomic 塔、近似估计与全群 Tate 消失}
+\label{ch:tate-full-474}
+固定 TateNoTwistedInvariantsComplexPadic.lean。
+相容根 $\zeta_0=1,\ \zeta_{n+1}^{\ell}=\zeta_n,\ \zeta_1\ne1$
+给 $\zeta_{n+m}^{\ell^m}=\zeta_n$，且 $\zeta_n$ 的阶为 $\ell^n$。
+令 $F_n=\mathbb Q_\ell(\zeta_n)$，则 $F_n\subset F_{n+1}$。
+若 $\sigma$ 固定并域，每个 $\zeta_n$ 固定，
+故 $\chi(\sigma)\equiv1\pmod{\ell^n}$ 对所有 $n$，
+由 $\mathbb Z_\ell$ 分离性得 $\chi(\sigma)=1$。
+源 exists\_gamma 对 $n\ge1,j>0$ 证明存在
+$\sigma\in G_{F_n}$ 使 $\chi(\sigma)^j\ne1$：
+若全部为1，则 $\zeta_{n+j}$ 的所有 $F_n$ 共轭
+由 $X^j-1$ 的至多 $j$ 个根控制。
+真实 le\_natDegree 给其最小多项式次数至少 $\ell^j>j$，
+矛盾；这里仍依赖 cyclotomic 扩张次数定理。
+设 $x\in C_\ell$ 满足全群关系
+$\sigma_C(x)\chi(\sigma)^i=x$，$i\ne0$。
+Ax--Sen--Tate 给 $x$ 位于并域 $\bigcup_nF_n$ 的闭包。
+记 $\lambda=|\ell|>0$。源 estimate（由 decomp、bound、
+Vz\_stable 提供）对 $y_0\in F_n$、$y$ 在并域，
+$\sigma\in G_{F_n}$、$c=\chi(\sigma)^i$，给某 $b$ 满足
+\[
+ \lambda|b-y_0|\le |y-y_0|,\qquad
+ \lambda|c-1||b|\le|\sigma y\,c-y|.
+\]
+对任意 $\varepsilon>0$ 先选 $|x-y_0|<\varepsilon$，
+再选固定其所在有限层而 $c\ne1$ 的 $\sigma$。
+由于 $|c|=1$，进一步选
+$|x-y|<\min(\varepsilon,|c-1|\varepsilon/2)$。
+三角不等式及 Galois 等距性给
+$|y-y_0|\le2\varepsilon$，
+$|\sigma y\,c-y|\le |c-1|\varepsilon$。
+非零 $|c-1|$ 可消去，得 $\lambda|b|\le\varepsilon$。
+再用三角不等式，
+$\lambda|x|\le(\lambda+3)\varepsilon$。
+任意正 $\varepsilon$ 给 $x=0$。
+关键是第二次近似的误差依赖已选 $c$，避免假定
+$|c-1|$ 有跨所有有限层的正下界。
+本章恢复 full 的估计论证；Ax--Sen--Tate、
+le\_natDegree 与塔分解的统一 bound 仍需独立审计。
+
+\chapter{有限指数子群的 twist 消失下降}
+\label{ch:tate-finite-index-475}
+固定 TateNoTwistedInvariantsComplexPadic.lean 的 twist\_fin。
+抽象设 $G$ 作用于域 $C$，$\alpha:G\to C^\times$
+为取值在 $C^G$ 的特征，$H$ 为有限指数子群，
+且对 $h\in H$ 有 $h(x)\alpha(h)^i=x$，$i\ne0$。
+定义 $f(g)=g(x)\alpha(g)^i$。
+则 $f(gh)=f(g)$，故在左陪集集合 $G/H$ 上良定义；
+不要求 $H$ 正规。
+并有 $f(gg')=g(f(g'))\alpha(g)^i$。
+令 $d=[G:H]>0$，$Y=\prod_{q\in G/H}f(q)$。
+左乘任意 $g$ 置换陪集，故
+\[
+ Y=g(Y)\alpha(g)^{id}.
+\]
+若全群非零 twist 不变量消失已经证明，
+因 $id\ne0$，得 $Y=0$。
+而 $C$ 为域，且每个 $\alpha(g)\ne0$，
+$Y=0$ 迫使某 $g(x)=0$，再由自同构单射得 $x=0$。
+实际 $H=GK(K)$，指数为 $[K:\mathbb Q_\ell]$，
+全群取 $GQ_\ell$，$\alpha=\chi$。
+源码最后 tate\_chiQ 将关系
+$\sigma_C(x)=\chi(\sigma)^m x$ 转成 $i=-m$，
+利用整数幂乘逆元抵消，避免符号错误。
+这证明从全群到任意有限扩张的逻辑下降；
+不从普通固定域命题直接断言非零 twist 消失。
+
+\chapter{共轭桥的 de Rham 滤过与跳跃重数保持}
+\label{ch:bridge-multiplicity-476}
+固定 IwasawaDecomposition/LocalIndepBridge.lean。
+设 $g\in GQ_\ell$ 将 $K$ 映到 $K'$。
+若 $h\in GK(K)$，对 $y\in K'$，$g^{-1}y\in K$，
+故 $ghg^{-1}(y)=y$，逆向同理。
+若表示满足 $\rho'(ghg^{-1})=\rho(h)$，
+定义 $T=\mathrm{id}_V\otimes g$ 于
+$V\otimes_{\mathbb Q_\ell}B_{\rm dR}$。
+这是系数域 $LL$ 线性同构，逆为 $\mathrm{id}\otimes g^{-1}$；
+在纯张量上由共轭关系直接验证
+$T(\rho(h)v\otimes h(b))
+=\rho'(ghg^{-1})v\otimes(ghg^{-1})(g b)$，
+再由加法延到全张量积。
+故 $T$ 将 $D_{\rm dR}(\rho)$ 同构到 $D_{\rm dR}(\rho')$。
+源 PD\_Fil 与 fil\_act 保证 $g$ 及逆均保持滤过，
+并且 $T(cx)=g(c)T(x)$（$c$ 经 period 域乘法）。
+若 $\tau_2(g(c))=\tau_1(c)$，则
+$c x=\tau_1(c)x$ 等价于
+$g(c)T(x)=\tau_2(g(c))T(x)$。
+因此 $T$ 限制到每个指定嵌入及滤过权 $a$ 的空间
+$F^a D_{\tau_1}\cong F^a D'_{\tau_2}$。
+在有限维条件下，令
+$m(a)=\dim_{LL}F^aD_\tau-\dim_{LL}F^{a+1}D_\tau$，
+即可得 $m(a)=m'(a)$，而不只是权集合相等。
+有限维滤过的同构还诱导相邻商同构，
+故重数保持来自实际映射而非总秩。
+真实 exists\_conj 以两个桥诱导同一 valuation subring
+经等距嵌入延拓获得 $g$；
+kw\_eq\_adjoin 用有限维闭性及稠密性，
+e\_symm\_conj 由嵌入单射与桥交换式。
+这些输入须保留，不能对任意两个局部桥任意认定共轭。
+本批完成局部迹整除与估值下降、
+严格滤过特征矩阵、Tate 的全群估计及有限指数下降、
+共轭下跳跃重数保持的纸面机制，
+连接第465章 trace\_chart 及第468章 jJumpOfHT2。
+仍需独立核查 de Rham filtered comparison、Ax--Sen--Tate、
+cyclotomic bound、ConeLocal 三项、EtSide.dual/comp、
+DiagEt3/HodgeKill、FixK/GeoStep、Harris--Taylor 与 Siegel--Weil/VWin。
+第211章反例继续保留，未证实终端传递依赖。
+未重读原 PDF，未独立 Lean kernel replay 或确认 XeLaTeX 编译。
+本中文重构尚未独立证明 GRH。
