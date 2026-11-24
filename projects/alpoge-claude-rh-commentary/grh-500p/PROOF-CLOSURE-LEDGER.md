@@ -51,3 +51,15 @@
 * 经典函数方程及 Gamma 无零点采用精确 Mathlib 声明：DirichletCharacter.LFunction_changeLevel、DirichletCharacter.IsPrimitive.completedLFunction_one_sub（由源码 hψ'.completedLFunction_one_sub 调用）、Complex.Gammaℝ_ne_zero_of_re_pos、riemannZeta_one_sub、riemannZeta_zero、DirichletCharacter.LFunction_modOne_eq。纸面对应参见 NIST DLMF §25.15(i) 式25.15.4–5、§25.4 式25.4.1、§5.2(i)。深层文献引用须另核对定理的假设、版本及精确归一，不以书名代替证明。
 
 下一优先级：展开 J2 的 Top.every_character_of_green_v_win 与 nonempty_hyps_definite_side_of_closed_bound，再与旧第564、579–588章逐项映射；并行追踪 G1 的几何 realization 与 theta lift 两条输入。只有取得终端依赖图后才可判定旁支。不另增加编号章。
+## J2 的下一层闭合：已核对真实证明体
+
+- TopPlug.lean（blob c51cb6b5bd4bf2944ace89e00a2990da16bd519a）：取 la=3/2>1，消去 Nonempty HypsAlt 得实际见证，利用 shape_closed_link_n_of_green、forall_goal_of_shape_of_hyps 构造 TopG；对每个 PChar 由 supplyChi ψ (hV ψ) 构造 HostExW。应用 zeroFreeAll_of_topG，再以 imprimitive 得 H。此为条件式归约，未将 HypsAlt 存在性标记为完成。
+- ZeroFreeAllOfTopG.lean（blob 54d1b4b84e8c4b97c98379f0bf1bd6bf2f3b2da1）：对每个 ψ，hypV_of_cls 取阈值 Fm.x1+1；eFamC_of_cls 取指数4与同一阈值，使用 Fm.L_x 与 Fm.L_eps。TopG 给 eD,eL,ε₁ 与全窗口连通族；把同一个 Fm 的类条件 c 转成 EFamC、c.1、d，连同 level_gm_le_on_family_scales、formB 送入 zeroFreeOn_of_tiedWin_cyc。不得以稀疏采样点代替全窗口。旧第564章等已展开该机制，现列为主链支撑，不重写新章。
+- SiegelEisensteinSecondTermHypotheses.lean（同上固定 blob）：实际先构造 hS=FunctionalsSeparate，继而 hRat=RowRat、hFit=ConstantFunctionFits。evaluation_grid_of_join 给 CF1 与网格评价供给，rowFun_at_gridA_alt 给 CF0 与行函数供给。取 C=max(CF0,CF1) 后，两条供给分别由 C≥CF1、C≥CF0 同时成立。参数、GridA(C)、extensionWithOrigin 及 AtProperty 必须用同一个 C；由 open0 与 open_and_linked_of_stronger_extension_alt 运输 OpenParameterStatements，再结合 hX 供给 linked_bundles_l3。最终 hypotheses_nonempty_of_unramified_exponents_alt P hRat hL C GridA(C) hEv (hN C) hFun hL3 得 HypsAlt。此处证明了组装的量词与共同阈值，不独立证明各深层供给。
+
+## 构建和验收实测
+
+- 新主链稿 closure-main.tex 已实际进行 XeLaTeX/latexmk 编译：临时源码 Git blob 哈希 4315b86d313fd29de3cd0404b7cda831d96b92e1，与仓库回读一致；PDF 3页；最终日志未出现 undefined references、multiply-defined labels、undefined citation/reference，且未见 overfull/underfull 或 Warning。已生成页面预览并检查正文页面。仅证明新入口可编译，不是数学验证或历史全稿编译。
+- 历史入口 main.tex 的207个直接 input 路径没有重复；未完成对全部文件的递归检查。audit/check_tex.py 已提交，用于两入口的递归输入、标签、引用与引文报告；其正则检查仅是预检。
+- .github/workflows/grh-closure-tex.yml 已提交，分别编译 closure-main 与 main，并保存预检、PDF、日志。本轮可用运行查询未返回该 push 的工作流记录，且该接口仅过滤 PR 运行；不得宣称全稿 CI 成功。
+- audit/TerminalDeps.lean 已提交：对五个根追踪类型与定义/定理/opaque 证明体常量，并扩展归纳类型及 recursor 元数据，保留 witness parent，输出未解析项与五个 #print axioms。尚未在固定上游环境编译运行；不可把工具设计等同已获得依赖图，亦不能把 syntactic reachability 直接等同语义必要性。
