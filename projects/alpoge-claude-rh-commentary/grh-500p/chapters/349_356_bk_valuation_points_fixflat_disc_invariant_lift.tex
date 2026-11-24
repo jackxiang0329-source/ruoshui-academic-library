@@ -1,0 +1,307 @@
+% Batch 63: valuation detection, FixFlat matching, analytic radius and invariant lifts.
+\chapter{赋值点检测的代数二择及齐次递推}
+\label{ch:bk-points-349}
+固定 BoundedPowersOrExistsValuationSubringDvd.lean 与
+ExistsValuationSubringAlgClosedNotIsUnit.lean。设 $R$ 为交换环，
+$u$ 为正则元，且 $1-ur$ 对每个 $r\in R$ 为单位。
+给定 $x\in R,M\ge0$，置 $T=R[1/(ux)]$，$t=u^M/x\in T$，
+$S$ 为 $T$ 中由 $R$ 的像及 $t$ 生成的子代数。
+若 $u$ 在 $S$ 为单位，则存在 $P\in R[Z]$ 使 $uP(t)=1$。
+令 $Q=1-uP$，其常数项 $q_0$ 为单位。
+取 $a=\deg Q$，乘 $x^a$ 并清除局部化分母，得到
+\[
+ x^N\sum_{i=0}^a q_i (u^M)^i x^{a-i}=0
+\]
+对某 $N\ge0$ 成立：局部化消失给 $(ux)^N$ 乘上述和为0，
+由 $u$ 正则消去 $u^N$。若 $T$ 为零环，同样适用局部化等式。
+记 $v=u^M,b=N+a$。强归纳证明 $v^j\mid v^b x^j$：
+$j\le b$ 直接；$j=b+d>b$，将齐次式乘 $v^b x^d$，
+首项为 $q_0v^b x^j$，其余每项为
+$q_i v^i(v^b x^{j-i})$，$1\le i\le a$。
+归纳给各项被 $v^j$ 整除，消去单位 $q_0$ 得结论。
+这即 $\exists c\,\forall j,\ u^{Mj}\mid u^c x^j$，取 $c=Mb$。
+零环直接，$Q$ 常数时关系为 $x^N=0$，上述归纳仍成立。
+若 $u$ 不为 $S$ 中单位，取包含 $u$ 的极大理想 $\mathfrak m$
+及位于其下的极小素理想 $\mathfrak q$。
+正则元不属于任何极小素理想（局部化到该极小素理想，
+其素根基是唯一素理想，故其中元素幂零，不可能正则）。
+$S$ 中的 $u$ 正则，因为其在 $T$ 可逆。
+将 $(S/\mathfrak q)_{\mathfrak m/\mathfrak q}$ 嵌入其分式域的代数闭包 $L$，
+使用经典 valuation domination 定理取支配该局部环的赋值环 $V\subset L$。
+复合 $f:R\to S\to V$ 满足 $f(u)\ne0$ 且非单位，
+并由 $xt=u^M$ 得 $f(x)\mid f(u)^M$。
+这是实际二择的完整数学机制；采用 Zorn 引理的赋值环支配定理，
+不把任意极大理想的剩余域直接当成所需赋值点。
+
+\chapter{主理想完成保持赋值域及 perfect 性}
+\label{ch:bk-point-completion-350}
+固定 AdicCompletionValuationRingCompleteValuationDoma.lean、
+AdicCompletionPrincipalPerfect.lean。设 $V$ 为赋值域，$a\ne0$ 非单位，
+$C=\varprojlim V/a^nV$。注意 $V$ 本身可能非 $a$-进分离，
+故不预设 $V\to C$ 单射。由于 $a$ 正则，
+$C\to V/a^nV$ 的核恰为 $\bar a^n C$：
+对核中相容元的第 $n+k$ 级代表取 $a^n b_k$，
+消去 $a^n$ 给 $b_k$ 模 $a^k$ 相容，构造所需商。
+于是 $C$ 分离、完备，且 $\bar a^n\ne0$，因
+$a^n\notin a^{n+1}V$。$\bar a$ 非单位由模 $a$ 约化。
+对 $y\ne0$，选 $n\ge1$ 使 $y$ 模 $a^n$ 非零，
+取 $y$ 模 $a^{n+1}$ 的代表 $b\in V$。则 $a^n\nmid b$，
+故由赋值域性质 $b\mid a^n$，写 $a^n=bc$。
+有 $y=\bar b+\bar a^{n+1}z=\bar b(1+\bar c\bar a z)$，
+括号为单位（几何级数）。
+因此每个非零 $y$ 关联于某 $\bar b$，且 $\bar b\mid\bar a^n$。
+若两个非零元乘积为0，便有某 $\bar a^{n+m}=0$，矛盾。
+而任意两非零元的代表 $b,b'$ 在 $V$ 中可比较整除性，
+故 $C$ 亦为赋值域。这恢复真实完成定理，允许任意秩赋值。
+若 $V$ perfect 特征 $p$，对 $y\in C$，
+取 $s_n\in V$ 使 $y\equiv\bar s_n\bmod\bar a^{pn}$，
+令 $t_n^p=s_n$。对 $m\ge n$，由模幂核的反映，
+$a^{pn}\mid s_m-s_n=(t_m-t_n)^p$。
+perfect 性给 $a^n\mid t_m-t_n$，故 $\bar t_n$ 相容收敛至 $t$，
+$t^p=y$；单射由域性。故 $C$ perfect。
+对第349章的 $V\subset L$（$L$ 代数闭、特征 $p$），
+任意 $b\in V$ 的 $p$ 次根在 $L$，其赋值仍非负，故 $V$ perfect。
+取 $a=f(u)$ 完成后仍有 $\bar a\ne0$、非单位以及
+$f(x)\mid\bar a^M$。若所有这类完备 perfect 赋值点均消去 $x$，
+第二分支矛盾（$M=0$ 时右边为1）。
+因此第349章第一分支必须成立。这完整恢复
+PowDvdOfVanishingAtPerfectValuationPoints 的幂有界结论。
+
+\chapter{Frobenius 方程的 all-powers 检测与双拷贝下降}
+\label{ch:bk-allpow-351}
+固定 FrobeniusPowEquationDvdAllPow.lean 与
+DvdAllPowOfFrobeniusEqKilledByPerfectPoints.lean。
+设有限族 $D_j\in R$，特征 $p$，$u$ 正则，
+$u^hD_j=\sum_i D_i^p c_{ij}$。
+归纳构造 $u^{a_k}D_j=\sum_i D_i^{p^k}e_{ij,k}$：
+$a_0=0,e_0=I$，$a_{k+1}=h+pa_k$，
+$e_{ij,k+1}=\sum_t e_{it,k}^{p}c_{tj}$，
+利用特征 $p$ 下有限和的 Frobenius 性质。
+有 $a_k+h\le hp^k$（$p\ge2$）。
+若所有点消去 $D_i$，并且 $u$ 在 Jacobson 根基，
+第350章对 $M=h+1$ 给
+$u^{(h+1)n}\mid u^{C_i}D_i^n$。取 $C=\sum_i C_i$，
+得到 $u^{(h+1)p^k}\mid u^{C+a_k}D_j$。
+对任意 $m$，选 $p^k>C+m$，则
+$(h+1)p^k\ge C+a_k+m$，由正则性消去 $u^{C+a_k}$，
+得到 $u^m\mid D_j$。
+若原环不满足 Jacobson 条件，局部化乘法集
+$S=\{1-ur:r\in R\}$。在 $S^{-1}R$ 中 $u$ 正则；
+$1-u(a/s)=(s-ua)/s$ 为单位。任何该局部化的合格赋值点
+限制回原环仍是合格点，故上面结论适用。
+清除局部化分母给 $(1-ur)D_j=u^m b$。
+乘有限几何和 $\sum_{k<m}(ur)^k$，
+\[
+ D_j=u^m\left(b\sum_{k<m}(ur)^k+r^mD_j\right).
+\]
+故原环亦有全部幂整除。不要求原环本身分离，不能直接推出 $D_j=0$。
+结合第346章的张量双拷贝与线性回缩，
+在真实完备 perfect 赋值点匹配、剩余回缩和平坦性成立时，
+全部幂整除运输到分离的 tilt，得到剩余核的系数下降。
+这是上一批未闭合的 all-powers 叶的纸面证明；
+FixFlat 点匹配的 mixed-characteristic 桥见下一章。
+零环、空指标集分别为平凡情形。
+
+\chapter{Distinguished Witt 商的整域性与 untilt 嵌入}
+\label{ch:bk-untilt-352}
+固定 TeichmullerDistinguishedSpanIsPrimeAndNotMem.lean。
+设 $O$ 为 perfect 特征 $p$ 的 $x$-进完备赋值域，
+$x\ne0$ 非单位，$A=W(O)$，$T=[x]$，$E'=T^e+pw$，
+$e>0,w$ 单位。$A$ 为整域、$p$ 正则，且 $A/p=O$。
+$T$ 在 $A$ 正则；$p$ 在 $A/T^n$ 正则：
+若 $pa=T^n b$，约化模 $p$ 得 $x^n\bar b=0$，
+故 $b=pb_1$，消去 $p$。于是 $E'$ 在 $A/T$ 正则
+（模 $T$ 等于 $pw$），逐次消去 $T$ 得其在 $A/T^n$ 正则。
+$A$ 关于 $(T)$ 完备且分离：
+乘 $[x]^n$ 的 Witt 坐标公式为第 $i$ 坐标乘 $x^{np^i}$；
+故同余于 $T^n$ 等价于差的每一坐标满足相应整除，
+有限 Witt 运算的连续性及 $O$ 完备性给逐坐标极限。
+更具体地固定第 $i$ 坐标，Witt 减法的前 $i$ 项是有限多项式，
+若差的各低阶坐标趋0，普通坐标差亦趋0；
+反向对固定精度每一坐标的整除理想闭，故极限保持全部条件。
+若 $T^n=E'b$，正则性反映 $T^n\mid b$，
+消去 $T^n$ 得 $E'$ 为单位，与其第零坐标 $x^e$ 非单位矛盾。
+若 $a\in\bigcap_n((E')+(T^n))$，写 $a=E'b_n+T^nc_n$。
+由 $E'$ 模 $T^n$ 正则性，$b_n$ 为 Cauchy 族，
+故 $a=E'b$，即 $(E')$ 关于 $T$ 闭。
+现取 $a=[a_0]+pa_1$，在 $A/(E')$ 中
+$a\equiv[a_0]-T^e w^{-1}a_1$。
+若 $x^e\mid a_0$，则 $a$ 模 $E'$ 属于 $(T^e)$；
+否则 $x^e=a_0c$，$c$ 非单位，得
+$a\equiv[a_0](1-[c]w^{-1}a_1)$，括号第零坐标为单位，
+故在 $A$ 可逆（$p$ 完备）。
+反复应用这一二择，若 $a\notin(E')$，闭性保证有限步后
+$a\equiv[y]v\bmod E'$，$v$ 单位，且 $y\mid x^N$ 对某 $N$。
+两个非零商元乘积若为0，则相应 $[yy']\in(E')$，
+乘 Teichmuller 商推出某 $T^{N+N'}\in(E')$，矛盾。
+故 $A/(E')$ 为整域，$p$ 在其中非零（否则 $T^e=0$）。
+这重构源 distinguished 商的正则性、闭性及 normal form。
+固定 ExistsInjectiveMapIntegersClToWittQuotient.lean：
+对 tilt 点 $\psi$，真实 Eisenstein 评价具有上述形状，
+$x=\psi(bk.flat)$，其 $w$ 为单位由 Eisenstein 常数项及 $x$ 非单位保证
+（源 BreuilKisinEisensteinImageTeichmullerPow）。
+由 $\theta$ 满射与 $\ker\theta=(\operatorname{ev}E)$，
+$W(\psi)$ 模 $E'$ 诱导 $\theta_\psi:\mathcal O_{\mathbb C_p}\to A/(E')$。
+任意非零 $y$ 在原 rank-one 整数环中整除某 $p^n$，
+故若 $\theta_\psi(y)=0$，推出 $p^n=0$，矛盾，因而单射。
+若商中 $p\mid[a]$（这里 $[a]$ 表示任意 Witt 元的商类），
+写 $a=pb+E'c$，取第零坐标即 $x^e\mid a_0$。
+这给实际 untilt map 所有后续所需结论。
+保留真实 Fontaine theta 模型、Eisenstein 评价形状及 Witt 标准恒等式。
+
+\chapter{FixFlat 两点匹配与 perfect 同余放大}
+\label{ch:bk-fixflat-353}
+固定 WittVectorMapBreuilKisinEvEq.lean 与
+ExistsGaloisEqEmbeddingsOCModPrime.lean、ExistsFixFlatOfTiltMapsAgree.lean。
+两 tilt 点 $\psi,\psi'$ 在 $\operatorname{ev}(\mathfrak S)$ 的第零坐标上一致，
+故在有限剩余域 $\mathbb F_q$ 及 $bk.flat$ 上一致。
+Witt 函子作用后，两映射在常数 Witt 系数及 $X$ 上一致；
+对任意形式幂级数截断模 $X^n$，利用上一章 Teichmuller 分离性，
+得两者在全 $\mathfrak S$ 上一致（不假设任意环映射连续）。
+特别 $E'$ 的像相同，于是上一章给两个到同一整域商 $D$ 的
+单射 $\theta_1,\theta_2$，在 $\mathcal O_K$ 上一致，使用真实
+$\mathfrak S/(E)\simeq\mathcal O_K$ 及 theta 评价。
+延拓到分式域，并限制于 $\overline{\mathbb Q}_p$。
+两嵌入在 $K$ 上相同；其像均为分式域中 $K$ 的代数闭包，
+所以存在 $g\in G_K$ 使 $\theta_2(y)=\theta_1(gy)$
+对代数整数 $y$ 成立。对任意 $y\in\mathcal O_{\mathbb C_p}$，
+由代数闭包在 $\mathbb C_p$ 稠密，写 $y=z+pw$，
+$z$ 代数整数、$w$ 整。于是
+$\theta_2(y)-\theta_1(gy)\in pD$。
+无需假定嵌入对完成域上的任意实数范数连续。
+真实 $bk.flat$ 的各 untilt 根 $\theta([bk.flat^{1/p^n}])$
+均代数（源 UntiltOfTiltRootFlatAlgebraicAndGaloisFix），
+两点对这些根一致，因为在 perfect 域上 $p^n$ 次根唯一。
+由 $\theta_1$ 单射，$g$ 固定每个该根，故 FixFlat（使用真实 tilt 根检测）。
+再对任意 $y$ 取 Teichmuller 提升，theta 与 Galois 相容，
+上述模 $p$ 同余及第352章的整除反映给
+$x^e\mid\psi'(y)-\psi(\sigma_g y)$。
+固定 RingHomEqOfPerfectOfDvdSubAdicSeparated.lean：
+对任意 $n$，写 $y=z^{p^n}$，由特征 $p$ 得差为
+$(\psi'(z)-\psi(\sigma_g z))^{p^n}$，被 $x^{ep^n}$ 整除。
+因 $ep^n\to\infty$ 且 $O$ 分离，差为0。
+所以 $\psi'=\psi\circ\sigma_g$，即真实 FixFlat 匹配。
+结合第346、351章，核投影的下降在真实 tilt/OE 结构、
+theta 根模型及剩余回缩输入下贯通。
+未将 FixFlat 不变量的全域任意元素直接认作 OE 元；
+有限 Frobenius 方程仍是必要条件。
+
+\chapter{解析 Frobenius 递推：半径提升与统一有界性}
+\label{ch:bk-disc-354}
+固定 ExistsPhiContractionDiscStep.lean、
+ExistsBoundedOfPhiEquationDisc.lean。设 $0<r_0<1$，
+$V_j$ 在闭圆盘 $D(r_0)$ 中为 cofinite 零族，
+满足 $E^h V_j=\sum_i\Phi(V_i)c_{ij}$。
+源对每个 $i,n$ 要求 $c_{ij}\notin J^n$ 的 $j$ 仅有限。
+令 $r'=r^{1/p}$；使用真实 Frobenius 延拓
+$\Phi':D(r)\to D(r')$、限制映射 $R,R'$ 及交换性，
+若 $U_j$ 是 $V_j$ 在 $D(r)$ 的零族提升，且 $\|U_j\|\le C$，
+则定义
+$Z_j=\sum_i\Phi'(U_i)c_{ij}$ 于 $D(r')$。
+由 base 元范数$\le1$、$\Phi'$ 不增范数，项趋0，完备超度量空间中
+无条件可和，$\|Z_j\|\le C$，限制为 $E^h V_j$。
+又 $Z_j$ 是零族：给 $\epsilon>0$，
+仅有限 $i$ 有 $\|U_i\|>\epsilon$；
+对这些 $i$，用实际 $J^n$ 的圆盘范数统一小于 $\epsilon/(C+1)$，
+并排除其有限异常 $j$。其余所有项范数$\le\epsilon$，
+故和亦如此。此步骤不能用任意无限矩阵的有界系数直接推出零族。
+源 Eisenstein 圆盘除法反映给 $Z_j=E^h U'_j$，并有
+$\|E^h U'_j\|=(r')^{eh}\|U'_j\|$（$e=\deg E$），
+同时在 $r_0$ 限制后消去 $E^h$ 得原 $V_j$。
+故 $U'_j$ 仍为零族且 $\|U'_j\|\le C/(r')^{eh}$。
+取 $r_n=r_0^{p^{-n}}$，令 $m=eh$。
+原半径有统一界 $C_0$；由上述一步及 $r_n\le r_{n+1}^2$，
+归纳得
+\[
+ \|U_{n,j}\|\le C_0(r_n/r_0)^m\le C_0 r_0^{-m}.
+\]
+这正是源半径提升的统一估计，不随 $n,j$ 增长。
+选同一 $k$ 使 $p^k\ge C_0r_0^{-m}$，
+则 $p^kV_j$ 在趋于1的各闭圆盘上都有范数$\le1$ 的提升。
+在标准 Gauss 模型，对第 $a$ 次系数有
+$|b_a|r_n^a\le1$，限制保持系数，令 $n\to\infty$ 得 $|b_a|\le1$，
+所以为整系数幂级数（不要求在半径1处收敛）。
+实际一般 $A$ 的 TopBasis 模型用圆盘系数投影作此论证，
+再用零族的 $J$-进有限性及第341章拓扑展开重构 base 元 $v_j$。
+真实 ExistsBaseEqOfClosedDiscExtendsNormLeOne 与
+DiscBoundedFunctionIsPowerSeries 即此机制。最后源圆盘嵌入反映
+小范数为 $J^n$ 成员，故 $v_j$ 为 $J$-进 cofinite 零族。
+本章严格给解析递推的和、零族、半径及统一分母部分；
+保留圆盘 gauge 完备、Frobenius 延拓、Eisenstein 精确除法/反映、
+TopBasis 系数范数的真实构造，不能由范数乘法单独得到除法反映。
+
+\chapter{Eisenstein 幂理想、近似根与统一不变提升}
+\label{ch:bk-invlift-355}
+固定 EisensteinImagePowIdealAinfProperties.lean。
+记 $a=\operatorname{ev}E$，$\ker\theta=(a)$，
+目标整数环无 $p$ 扭且 $p$-进分离。若 $a^m\mid pz$，
+先取 theta 得 $a\mid z$，写 $z=az_1$，消去正则元 $a$ 并归纳，
+得 $a^m\mid z$；同理可消任意 $p^k$。
+若 $a^m\mid\operatorname{ev}(s)$，由真实
+$\mathfrak S/(E)\simeq\mathcal O_K$ 和 theta 评价单射，
+先得 $E\mid s$，再逐次消去得 $E^m\mid s$。
+若 $z\in\bigcap_n((a^m)+(p^n))$，取 theta 得 $a\mid z$；
+写 $z=az_1$，每级等式 $az_1=a^m b_n+p^nc_n$
+给 $a\mid c_n$，消去 $a$ 并归纳，得 $a^m\mid z$。
+局部化 $p$ 后的 filtration 整除也由清分母及上述饱和性反映。
+这补齐第330、334、338章实际使用的理想性质（保留真实 theta/filtration 模型）。
+固定 ExistsApproxRootEisensteinAwayPrime.lean：
+设 $P$ 为 Eisenstein 多项式，度 $e>0$，$E=P(X)$。
+特征0可分性及 Bézout 清分母给 $AP+BP'=p^c$。
+写 $P_s(Z)=s^e P(Z/s)$ 为整数系数缩根多项式（定义按系数，
+不要求 $s$ 可逆）。初始 $s=1,q=X$ 有
+$q\equiv sX\bmod E$ 且 $P_s(q)\in(E)$。
+若已有 $P_s(q)\in(E^n)$，$s=p^M$，取
+$r=p^c s^{e-1}$，$q'=rq-B(X)P_s(q)$，$s'=rs$。
+由缩根恒等式 $P_{s'}(rq)=r^eP_s(q)$，
+$P_{s'}'(rq)\equiv(s')^{e-1}P'(X)\bmod E$，
+Taylor 余项被 $P_s(q)^2$ 整除，且
+$r^e=(s')^{e-1}p^c$。
+所以 $P_{s'}(q')\equiv
+(s')^{e-1}(p^c-BP'(X))P_s(q)\equiv0\bmod E^{n+1}$。
+同时 $q'\equiv s'X\bmod E$。
+归纳得到任意精度 $m$ 的近似根 $q$ 与指数 $M$。
+固定 PowMulSubMemOfRootsModPow.lean：
+在任意环理想 $I$，若 $P(x),P(y)\in I^m$，
+$d=y-x\in I$，$bP'(x)\equiv\lambda\bmod I$，
+写 $P(y)-P(x)=dH$，$H\equiv P'(x)\bmod I$。
+由 $\lambda=bH-j,j\in I$，展开 $\lambda^m d$，
+含 $bH$ 的项被 $I^m$ 包含，纯 $j^m d$ 同样，故 $\lambda^m d\in I^m$。
+在真实两 prism 评价下 $q$ 的像模 $I$ 一致，
+且 $P_s$ 的两像均为模 $I^m$ 根，缩根导数及 Bézout 给
+$\lambda=p^{Me+c}$。故两像差乘某 $p$ 幂属于 $I^m$。
+取 $A_{\inf}$ 及 Galois 共轭，由上段饱和性消去该 $p$ 幂，
+得 $q$ 的评价模 $a^m$ Galois 不变。
+固定 ExistsInvLift.lean：由 Weierstrass 除法写
+$s\equiv\sum_{i<e}c_iX^i\bmod E$。令
+\[
+ \gamma=\sum_{i<e}c_i p^{M(e-i)}q^i,\qquad k=Me .
+\]
+则 $\gamma\equiv p^ks\bmod E$，且评价在模 $a^m$ 下不变，
+因不变元构成子环，常数 Witt 系数不变。
+$k$ 只依赖 $m$ 与 BK 数据，不依赖 $s$。
+这完整恢复 invariant lift 的主要代数机制，采用真实 prism
+两映射在系数、模理想上相容及 Eisenstein/Weierstrass 模型，
+无需假定能在 $\mathfrak S$ 中取到精确的代数根。
+
+\chapter{晶体闭性剩余依赖与审计验收}
+\label{ch:bk-closure-356}
+本批恢复了 perfect valuation points 的二择、主理想完成、
+Frobenius all-powers 检测、局部化下降、distinguished Witt 商、
+FixFlat 两点匹配、解析半径提升与统一分母、
+Eisenstein 饱和/闭性及 invariant lift。
+与第341--348章结合，核下降、ML 及初始 semistable frame 的
+解析有界机制不再仅以无条件存在作为纸面假设。
+但仍需真实 tilt/period 基础模型的严格验收：
+TopBasis 的 regular pair、OE 剩余结构及非齐次剩余下降、
+真实 Fontaine theta、untilt 根模型、圆盘 gauge 与 Eisenstein 除法反映、
+semistable seed 的真实 period 构造、rational-in-columns、
+初始 frame 的 cocycle/IsDR/IsCr（SemistablePeriodFrameIsDeRham.lean
+实际调用 ExistsBetaOfDiscCocycle；本批只定位未完整重构）、
+Hodge 适配基的 theta 固定性。
+不得由本批代数链宣称整个 ClosedOfCover 已独立证明。
+后续重点为真实圆盘代数、seed/IsBeta、权一几何及全局 HTRichEx、
+严格 Siegel--Weil 局部首项、VWin 和终端公理依赖。
+第211章等秩反例继续保留，未确定传递依赖。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 全量编译，
+最终 GRH 尚未独立闭合。
