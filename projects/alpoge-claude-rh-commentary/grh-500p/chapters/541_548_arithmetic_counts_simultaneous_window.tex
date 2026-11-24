@@ -2195,3 +2195,128 @@ vvle_of_parts、ThmBab/CountI/II/III/V/Z 真实底层定理。
 第211章反例亦未完成全局常量隔离。
 未重读原 PDF，未独立 Lean kernel replay、公理审计、
 XeLaTeX 编译；GRH 尚未独立证明。
+
+
+\section{终点逆向审计：右半平面非消失与主链的真正切口}
+\label{sec:mainchain-audit-548}
+本节改变重构优先级：不再将不断展开基础引理视作趋近最终定理。
+原始 Alpöge--Claude Lean 工程与本中文独立纸面重构是不同的核验对象。
+固定源 \texttt{Main.lean}、\texttt{Statements.lean} 和
+\texttt{MainTheorems.lean} 表明，实际目标是全部 Dirichlet 字符
+（含模1、非本原字符）的右半平面非消失：
+\[
+ H:\quad\forall N\ge1,\ \forall\chi\bmod N,\ \forall s\in\mathbb C,\quad
+ \Re s>1/2,\quad(\chi\ne1\ \lor\ s\ne1)
+ \ \Longrightarrow\ L(s,\chi)\ne0.
+\]
+这里 $\chi=1$ 是主字符，而非只指模1字符。
+不将目标扩展为任意自守 $L$ 函数。
+源 \texttt{EveryCharacter} 与 \texttt{DirichletLNonvanishingRightOfHalf}
+逐项具有相同量词和例外条件。
+
+\begin{proposition}\label{prop:grh-terminal-reflect-548}
+设所有本原 Dirichlet 字符的 $L$ 函数在 $\Re s>1/2$ 非零，
+主字符在 $s=1$ 的情形排除。
+采用经典 Dirichlet $L$ 函数的导子分解和本原完备函数方程，
+则全部 Dirichlet 字符满足 $H$，
+并且全部字符在 $0<\Re s<1$ 内的零点均位于 $\Re s=1/2$。
+\end{proposition}
+\begin{proof}
+记 $\chi^\ast$ 为导子 $f\mid N$ 上诱导 $\chi$ 的本原字符。
+对 $s\ne1$ 的情形以及 $s=1$ 且 $\chi$ 非主的情形，
+导子分解为
+\[
+ L(s,\chi)=L(s,\chi^\ast)
+ \prod_{\substack{p\mid N\\p\nmid f}}(1-\chi^\ast(p)p^{-s}).
+\]
+因 $\Re s>0$，每个乘积因子中
+$|\chi^\ast(p)p^{-s}|\le p^{-\Re s}<1$，故有限乘积非零。
+若 $\chi^\ast$ 主，则其导子为1且 $\chi$ 亦主；
+故所排除的本原 $s=1$ 情形不在 $H$ 的有效范围。
+由此从本原非消失推出 $H$。
+若 $L(s,\chi)=0$ 且 $0<\Re s<1$，则 $s\ne1$，
+有限因子非零给 $L(s,\chi^\ast)=0$。
+令 $a\in\{0,1\}$ 由 $\chi^\ast(-1)=(-1)^a$ 决定，
+\[
+ \Lambda(s,\chi^\ast)
+ = (f/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi^\ast).
+\]
+在开临界带内，Gamma 因子有限且非零（其自变量实部为正），
+导子幂亦非零。经典函数方程
+$\Lambda(s,\chi^\ast)=\varepsilon(\chi^\ast)
+ \Lambda(1-s,\overline{\chi^\ast})$ 的根数模为1，
+故 $L(1-s,\overline{\chi^\ast})=0$。
+若 $\Re s>1/2$，与 $H$ 直接矛盾；
+若 $\Re s<1/2$，则 $\Re(1-s)>1/2$，反射零点与 $H$ 矛盾。
+这里 $\overline{\chi^\ast}=(\chi^\ast)^{-1}$ 是单位群上的逆字符，
+非单位按零延拓；并未把 $1-s$ 换成 $1-\bar s$ 而遗漏字符变化。
+因此 $\Re s=1/2$。
+\end{proof}
+这对应源 \texttt{ClaimStrip.factor\_ne\_zero, prim\_zero,
+prim\_reflect, strip} 及 \texttt{CritLine.critLine}，
+使用经典定理而非要求本书重证 Gamma 函数的整个理论。
+模1字符的 $L$ 函数为 $\zeta$；在 $\Re s\ge1$ 用经典非消失，
+在 $\Re s\le0$ 用 $\zeta$ 函数方程反射到 $\Re(1-s)\ge1$，
+并单独排除 $s=0$（$\zeta(0)=-1/2$）及负偶整数的平凡零点，
+即可恢复 \texttt{Claim.zeta} 的完整 RH 目标。
+
+\paragraph{真实顶层依赖（固定源码直接调用，非完整传递依赖图）。}
+\texttt{Main} 的五个结论共用 \texttt{allChi}；
+后者直接调用 \texttt{FinalTheorems.everyCharacter}。
+\texttt{MainConclusion} 实际由
+\texttt{galoisLocalGlobalStrong\_recParameter} 给出 Row，
+再以同一 Row 同时构造 \texttt{OpenLiteratureStatements} 和
+\texttt{vwin\_of\_row}，随后调用
+\texttt{every\_character\_of\_literature\_of\_vWin}。
+\texttt{RowSrc} 又直接使用 \texttt{galoisRepresentations\_of\_thetaLift}
+和 \texttt{tLiftK}；\texttt{VwinOfRow} 的三项输入为
+\texttt{OpenImageCondition.mk}、\texttt{baseChangeN}、Row。
+另一支 \texttt{EveryCharacterOfLiteratureOfVWin} 传入
+\texttt{published\_results\_eigen}、\texttt{published\_results\_first}、
+\texttt{ThetaIntegralsAgree}、\texttt{LocalMatching}、
+\texttt{CovolumeBoundOfX}、\texttt{RecTExists} 及 VWin。
+\texttt{SiegelEisensteinSecondTermHypotheses} 将其合为 Green、
+VWin 与非空的 definite-side \texttt{HypsAlt}。
+最终 \texttt{TopPlug} 取 $\lambda=3/2>1$，
+由 \texttt{forall\_goal\_of\_shape\_of\_hyps} 供给 TopG，
+由每个本原 $\psi$ 的 VWin 通过 \texttt{supplyChi} 供给 HostExW，
+调用 \texttt{zeroFreeAll\_of\_topG} 再调用 \texttt{imprimitive}。
+\texttt{ZeroFreeAllOfTopG} 明确要求同一族的
+\texttt{FamilyClassConnected} 与主机窗口；它使用
+\texttt{zeroFreeOn\_of\_tiedWin\_cyc}、\texttt{formB}、
+\texttt{level\_gm\_le\_on\_family\_scales}。
+因此 VWin 单独成立不是 GRH，亦不能将所有剩余任务都等同于 Kato。
+源 \texttt{TopG} 的量词覆盖每个 $\lambda>1$ 及每个合格要求，
+但在上述终点调用只需合法取 $\lambda=3/2$。
+\texttt{hypV\_of\_cls} 的阈值 $x_1+1$ 以及
+\texttt{eFamC\_of\_cls} 的常数4须保留，不能用独立窗口替代同一族。
+
+\paragraph{主链闭合标准与证据分级。}
+从本阶段起按以下切口推进，而非按新增引理数计进度：
+（I）终端反射与导子分解（本节给出经典输入下的完整论证）；
+（II）TopG 与分析零点排除主估计；
+（III）Row 及局部整体参数实现；
+（IV）VWin 的窗口、Selmer 与高度界；
+（V）Green、theta 匹配、covolume 及 definite-side 族供给。
+后四项是当前可见的主链切口，不声称互相独立或穷尽全部依赖；
+须继续核查实际声明，尤其不可因为有名为 Literature 的接口就认作已证。
+经典已发表定理允许准确陈述、正式引用并核对适用条件，
+无需在本书中重复数十万项基础证明。
+新颖主估计、非标准强化、常数均匀性、对象存在性和潜在循环
+则必须逐项独立论证；发现缺口须隔离，不凭引用掩盖。
+每轮只有在一个切口的全部待证输入被消除或有精确可引用出处时，
+才将其记为纸面闭合；其余标为条件式或未核验。
+局部命题数、章数和提交数不能换算为闭合百分比。
+
+外部核验证据：Michael Rubinstein（University of Waterloo）的
+\texttt{https://www.math.uwaterloo.ca/\string~mrubinst/alpoge\_claude\_grh/}
+报告 2026-11-21 的全模块编译、公理审计、Lean kernel replay 及
+nanoda 独立检查通过（175187 模块，五定理仅标准三公理，
+nanoda 检查 1484729 项依赖声明）。
+Lean FRO 与 Mathlib Initiative 同日联合声明认证 RH 的陈述与形式证明。
+这些是外部公开结果，非本工程自行重放；未独立比对原发布归档与
+固定镜像全量字节。Rubinstein 2026-11-22 的265页可读稿
+亦将其关键估计(M)归约到13项未完整展开的条件，
+该稿可用来交叉核对主估计及对象，但不能代替纸面证明。
+本中文工程保留作者署名与来源，不将已有形式证明据为独创，
+也不把本轮终端归约误报成 GRH 的独立中文证明。
