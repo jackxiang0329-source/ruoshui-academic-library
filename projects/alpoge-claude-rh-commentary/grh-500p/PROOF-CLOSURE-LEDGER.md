@@ -542,3 +542,26 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 局部编译：thin 片段 71c6d06a90858cb030c6346af8f9a09ba85bf843、twist 片段 0eb1f2ada4061c39eeb5263be39fb9c0b84436af 已与本地实际编译片段 Git 哈希核对。相同 ctexbook 文档类和中文字体、两章编号测试入口，XeLaTeX/latexmk 退出0，共5页；日志无缺字、过宽行、未定义或重复引用；中文字体 emb/sub/uni=yes，文字提取和缩略渲染检查通过。PDF SHA256 560b2258e365e8a620a6f120ea39ec4eab0bd764ee9619b6bc58308ca563c740；日志 SHA256 6e75a1dea4e526144aea70c1f00a11a2499003186ca56e3159a8a94ea7217f14。仅测试两个新增片段，不是两章完整正文或全书。PDF/日志本轮对话交付，仓库保存验收证据与源码。原第126章首段积分公式在测试入口未重编，不能宣称全文已验证。
 
 后续：把 PNTAPRelW、ZFRDirichlet、ExcBound 的既有章节逐项回链，继续 zero_density_box、box_of_S、psi_thin 的真实底层证明；第211章反例隔离、主稿整本编译、最终去重与专家复核仍未达标。
+
+
+## 统一合稿阶段05（v0.120）：局部无零盒、轮廓差分与共同尾项
+
+基线 4b8e0c58e962ba60aaab65024038570c90b6e724。替换第137章为同一尾项证明（blob 3fbbfe74d377116209b79e9dbe9f71411f512417），第560章新增矩形移线和有限差分，并保留原 kappa4 更精细对数导数证明；第559章引用实际 Box 组装（557—564 文件新 blob 92e420dbb6a9d1f27d9e88fb731dff5af12cd170）。不新增章节，不另建平行稿。历史第137章替代 Perron 参数路线保留于固定基线。第38章反演与留数、第43章局部展开、第557章 Chebyshev 和 Mertens 粗界统一复用。
+
+| Lean 固定文件（7cbf7a0） | blob | 纸面位置及差异 |
+|---|---|---|
+| MeanSquareBounds/BoxOfS.lean | 2744746f957268e351b72b7e971600b943f9ebdb | 第137章命题，条件式三项组装与精确有限分裂 |
+| MeanSquareBounds/TailKExp.lean | 674d74e662e64a2fe4a6a814a3e7698d31e15f3b | 第137章 tailK，统一阈值及三项误差 |
+| MeanSquareBounds/kappaC.lean | 273e16eba8cc46996e2d49ef9b34f79b5b08354f | 第137章推论，利用已证明的粗界取绝对常数404 |
+| JacobiCharacterSums/TailFinal.lean | 67d89c0b72c4a974e6618ebc119a712eaabd602b | 第137、560章，尾项及对数导数接口；不声称重放 box_tail_bound |
+| JacobiCharacterSums/TailContour.lean | 172dc8ec7a49b85b8140055cf79571e9c2549d38 | 第560章矩形移线，纸面替代常数 |
+| JacobiCharacterSums/TailBox.lean | b8b4f4cc6394bf41b98785ef73ca3103d27bad7f | 第560章以第43章局部展开替代原圆盘展开；仍显式依赖其输入 |
+| JacobiCharacterSums/TailKernel.lean | 273baceebd903def0ae78b7e6da127dda564aaf1 | 第560章左边差核，实变量积分与距离下界 |
+| JacobiCharacterSums/TailContourA.lean | ea59fc977659c635ee16f918db83384278e9f52b | 第560章留数、方向与符号，复用第38章 |
+| JacobiCharacterSums/TailContourB.lean | 60e733fe001a26c04eb00fe0d927ed96fa7a70af | 第560章左右尾及横边估计 |
+| JacobiCharacterSums/TailDiff.lean | 751433e12522a1fae4f02a8b2b136fe1d057fe79 | 第560章有限差分计数及逐项上界 |
+| ZeroFreeRegionGl2PrimeChoiceResults.lean | 6425db0ab2f90e8ea80b3f479062dd0c2b5ad7f7 | 第137章 finite_splitting_of_group 代数恒等式，核对总定理中的调用 |
+
+参数：0<δ≤1/800，σ=1−1/400+δ，T=Q/2，局部展开误差和零点计数的绝对常数 E,J 显式保留；B=3(E+J/δ)，Aδ=64B+384。统一窗口 x=Y^K、z=x^400、η=x^-2、δ=ε/(1600K)，实截断 z 不取整，有限和按 floor z。第一项≤AY^(3ε/4)，第二项≤AY^(404K)exp(−Y^(ε/6))，第三项≤802。阈值满足 Y^(ε/4)≥3A、第二项≤1/3、Y^ε≥2406、Y≥16。kappaC 取404log Y；kappa4 的4log Y 仅在另一个更强尺度与 0<ε<1/52 的原前提下使用，不能混同。有限分裂符号 G=−S−v tail，tail=−L'/L(1)−P_z。没有在 s=1 直接逐项求导。保留实际无零盒、统一有限和、扭曲本原化、局部展开的经典前件。第43章的 Hadamard 及 Gamma 文献定位仍待补验，未伪造外部书目。本轮没有独立专家复核、Lean 重放或全局无循环认证。
+
+编译证据：实际第137章替换稿 blob 3fbbfe74d377116209b79e9dbe9f71411f512417 与第560章新增片段 blob d2953fdf02465b789ad7245462b341328754f93b 均和实际本地测试源码 Git 哈希一致。XeLaTeX/latexmk 退出0，共6页（2页引用占位、4页证明）；日志无缺字、超宽行、未定义或重复标签，中文字体嵌入及 Unicode 映射通过，文字提取及四页证明缩略渲染目视检查通过。测试 PDF SHA256 e5d8ad6a73e2aae5893c4bf7c59a250280850257c48b0614780c38bc526479c8，日志 SHA256 10d9f2b907463ce222446034bffa5aa64328a996c3885ac5d453b0757db213d6。引用占位只验证排版语法，实际标签已经在固定仓库第38、43章读取核对；不是全文编译。历史第560章 kappa4 段落未在该测试中全量重编。贡献为条件式纸面重构及参数统一，不声称新 GRH 证明。下一步 zero_density_box 的证明链及第43章局部展开上游精确定位；完整中文 PDF 与专家复核仍未达标。

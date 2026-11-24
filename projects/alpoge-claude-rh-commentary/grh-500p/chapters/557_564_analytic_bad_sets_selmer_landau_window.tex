@@ -371,8 +371,9 @@ stage 的另一组坏集 $B_2(\xi)$ 针对每个本原字符
 若 $|\Xi|\le R$，则有限并集大小 $\le(\eta/2)|P|$。
 对不在两类坏集的 $q$，
 $q>\sqrt U\ge F$ 保证扭曲导子互素，
-twist_prim、ind_unique 与 box_of_S
-给所有相应本原诱导字符的 BoxAll。
+twist_prim、ind_unique 与第\ref{ch:jacobi-tail-window-137}章
+命题\ref{prop:box-of-S-137}（box_of_S）给所有相应本原诱导字符的 BoxAll；
+其中扭曲构造及本原诱导唯一性仍是明确输入。
 这证明坏集包含于 $B_1\cup\bigcup_\xi B_2(\xi)$，
 整体比例至多 $\eta$。
 同时 $\log(FU)\le(3/2)\log U\le
@@ -388,27 +389,88 @@ numeric_constants。这些只核查直接调用，未验证传递无循环。
 
 \chapter{局部无零框上的对数导数及 kappa4 常数}
 \label{ch:kappa-logderiv-560}
-固定 MeanSquareBounds/Kappa4Loglog.lean、
-JacobiCharacterSums/TailContour.lean。
-设 $Q\ge2$，非主字符 $\chi$ 模数 $\le Q$，
-并具有第559章 ZeroFreeBox。取
-$\delta=(2/5)/1600=1/4000$，
-$\sigma_1=1-1/400+\delta=1-9/4000$。
-实际 contour 把积分从实部2移至 $\sigma_1$，
-高度 $T=Q/2$。整个矩形无零由局部框保证，
-不是从欲证 GRH 获得；核函数在1的极点项保留。
-tail_contour 给有限差分误差
-$K\log Q((\log Q)\eta z^{\sigma_1}+z^2/Q)$；
-tail_diff_schi 将差分与有限和
-$P=\sum_{n\le z}\Lambda(n)\chi(n)/n$ 比较，
-附加误差 $z\eta(z\eta+1)\log(z+z\eta)/z$。
-两式相减并除以正 $z\eta$，得到
+固定 MeanSquareBounds/Kappa4Loglog.lean、TailKExp.lean，
+及 JacobiCharacterSums/TailContour.lean、TailBox.lean、TailDiff.lean。
+\section{无零盒内的局部估计与矩形移线}
+记 $D(s)=-L'(s,\chi)/L(s,\chi)$，$\ell=L'(1,\chi)/L(1,\chi)$，
+$0<\delta\le1/800$，$\sigma=1-1/400+\delta$，$T=Q/2$。
+以下非主特征的模数 $M\le Q$，$Q\ge2$，并满足第559章的无零盒。
+\begin{proposition}\label{prop:box-contour-560}
+假设第43章式\eqref{eq:local-log-der-classical}、
+\eqref{eq:local-zeros-classical} 的局部展开及计数成立，
+其中误差绝对常数分别记为 $E,J\ge0$。
+则存在仅依赖 $\delta,E,J$ 的 $A_\delta\ge0$，使任意 $z\ge1$、$0<\eta\le1$ 满足
+\begin{align*}
+ |S_\chi(z+z\eta)-S_\chi(z)-z\eta D(1)|
+ \le A_\delta\log Q\left(\log Q\,\eta z^\sigma+z^2/Q\right),
+\end{align*}
+其中 $S_\chi$ 为第38章的平滑和。可取
+$B=3(E+J/\delta)$，$A_\delta=64B+384$。
+\end{proposition}
+\begin{proof}
+若 $\sigma\le\Re s\le2$、$|\Im s|\le T$，则局部展开中
+每个零点 $\rho$ 的虚部满足 $|\Im\rho|\le T+1\le Q$。
+第43章本原化的 Euler 因子在正实部无零，故这些本原零点也是原特征的零点。
+无零盒给 $\Re\rho\le1-1/400$，从而 $|s-\rho|\ge\delta$。
+因 $M(|\Im s|+3)\le Q(Q+2)\le Q^3$（$Q\ge2$），
+两条局部估计给 $|D(s)|\le B\log Q$。
+在右侧直线 $\Re s=2$，由第557章的 Chebyshev 界及分部求和，
+$|D(2+it)|\le\sum_n\Lambda(n)n^{-2}\le6$，与模数无关。
+
+按定理\ref{thm:perron-smoothed} 以 $c=2$ 反演，令
+$F_y(s)=D(s)y^s/[s(s-1)]$。有限矩形内 $D$ 全纯，
+核的唯一可能极点为 $s=1$，留数 $yD(1)$；
+$\Re s=\sigma>0$ 排除 $s=0$。因而留数定理给
+\begin{align*}
+ 2\pi(S_\chi(y)-yD(1))={}&
+ \int_{|t|>T}F_y(2+it)\,dt\\
+ &+i\int_\sigma^2(F_y(v-iT)-F_y(v+iT))\,dv\\
+ &+\int_{-T}^T F_y(\sigma+it)\,dt.
+\end{align*}
+端点的取舍不影响积分。取 $y=z+z\eta$ 与 $y=z$ 的差。
+右侧两尾各至多 $6(2z)^2\cdot2/T$，两次合计
+$96z^2/T=192z^2/Q$。横边上 $|s(s-1)|\ge T^2$，
+$|y^s|\le4z^2$，长度 $2-\sigma\le2$。
+四条横边合计不超过 $32B\log Q\,z^2/T^2$
+$\le64B\log Q\,z^2/Q$，因为 $Q\ge2$。
+
+左边必须先作差再积分。由实变量 $v$ 的复幂导数，
 \[
- |-L'/L(1,\chi)-P|\le
- K(\log Q)^2 z^{\sigma_1-1}
- +K\log Q\,z/(Q\eta)
- +(\eta+1/z)\log(z+z\eta).
+ |(z+z\eta)^s-z^s|\le |s|\int_z^{z+z\eta}v^{\sigma-1}dv
+ \le |s|\eta z^\sigma.
 \]
+因为 $1-\sigma\ge1/800$，
+$|s-1|\ge(1/800+|t|)/2$。
+故左边差的积分模至多
+$4B\log Q\,\eta z^\sigma\log(1+800T)$。
+对 $Q\ge2$ 有 $1+400Q\le Q^{10}$，因为 $Q^9\ge512$；
+于是左边至多 $40B(\log Q)^2\eta z^\sigma$。
+最后 $\log Q\ge1/2$，$2\pi>1$，三边及尾项合并给所列常数。
+\end{proof}
+\section{有限差分及尾项的精确符号}
+令 $h=z\eta>0$，$P_z=\sum_{n\le z}\Lambda(n)\chi(n)/n$。
+有限和逐项相减给
+\[
+ S_\chi(z+h)-S_\chi(z)-hP_z
+ =\sum_{z<n\le z+h}\Lambda(n)\chi(n)((z+h)/n-1).
+\]
+右侧项数至多 $h+1$，每项模至多
+$h\log(z+h)/z$，由 $\Lambda(n)\le\log n$ 与 $|\chi(n)|\le1$ 得到。
+定义 $\operatorname{tail}_L(\chi,z)=D(1)-P_z$；
+将上述差分与命题\ref{prop:box-contour-560} 比较并除以 $h>0$，得到
+\begin{equation}\label{eq:box-tail-general-560}
+ |\operatorname{tail}_L(\chi,z)|\le
+ A_\delta(\log Q)^2z^{\sigma-1}
+ +\frac{A_\delta\log Q\,z}{Q\eta}
+ +(\eta+1/z)\log(z+z\eta).
+\end{equation}
+这一步没有将条件收敛级数直接逐项微分到 $s=1$，也不需要 GRH。
+固定源对应 \texttt{tail\_box\_negLD}、\texttt{tail\_contour}、
+\texttt{tail\_diff\_schi}。本证明使用第43章的经典局部展开代替源局部圆盘展开，
+故明确保留该解析输入及其绝对常数；未重放原 Lean 证明项。
+\section{更精细的对数导数常数}
+取 $\delta=1/4000$，$\sigma_1=1-9/4000$，$K=A_\delta$，$P=P_z$。
+直接应用式\eqref{eq:box-tail-general-560}。
 令 $s=(\log Q)^{1/4}\ge3,\ x=s^{10}$，
 $z=x^{400}$，$\eta=x^{-2}$。
 第一项为 $Ks^8 x^{-9/10}=K/s\le K$。
@@ -429,9 +491,9 @@ $0<\epsilon<1/52,A>0$，令 $u=\log Y$，
 $1000\log A+C\le u/13$，得
 $(50/13+1/13+1/13)u=4u$。
 这给 kappa4 的条件式严格常数证明。
-尾积分、轮廓移位、局部对数导数界仍需独立验证；
-本章所用 Mertens 型粗界由第557章完整证明。
-未从局部接口差异推断全局无循环。
+本章轮廓移位与有限差分已在第43章局部零点展开前件下完成；
+Mertens 型粗界由第557章完整证明。真实局部展开的全部上游、
+零密度及全书传递依赖仍须独立核验，不据此推断全局无循环。
 
 \chapter{Selmer 共轭特征空间的有限自由基变换}
 \label{ch:selmer-eig-change-561}
