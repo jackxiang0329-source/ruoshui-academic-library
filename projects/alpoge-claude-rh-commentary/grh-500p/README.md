@@ -731,3 +731,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零五批：第685—692章
 
 回读发现第104批的另一份证明已经写入仓库；保留原第677—684章及第86份审计，将本批八章顺延至685—692：685 酉范数及 tau1；686 MultPoly；687 ColBound；688 SCompact 真实紧覆盖；689 SinfSection 可测截面；690 Weil 加权控制；691 IUnfold 逐点支配；692 加权积分有限性。主入口第19—692章，共674章，前18章未合订。本批实际复核5个 Lean 文件，见 [LEAN-SOURCE-AUDIT-87.md](LEAN-SOURCE-AUDIT-87.md)。已展开 FinLevi、NOCocompact、NDenseAt 条件下紧覆盖及截面构造；保留这些输入、右 Haar 格子定理、WuReprod/WuWeighted 与 LatCount/ReductionTau 底层证明。KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍未完成。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百零六批：第693—700章
+
+新增八章：693 环上双曲框投影；694 有限位 Levi 因子；695 幂零过滤及 Cayley；696 有理核投影与整格逼近；697 逐级消去及余紧性；698 有限位反 Hermitian 逼近及 NDense；699 格子归一化权与双侧 Haar；700 真实群论输入对接。主入口第19—700章，共682章，前18章未合订。本批实际复核12个 Lean 文件，见 [LEAN-SOURCE-AUDIT-88.md](LEAN-SOURCE-AUDIT-88.md)。已定位 finLeviC_holds、noCocompactC_holds、nilradical_strong_approximation，展开主要纸面机制与格子 Haar 证明；保留 ratApprox_of_sol、dual_dense、CayCont、cg_Kg、Hermitian 运输等底层审计。WuReprod/WuWeighted、KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍未完成。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，本中文重构尚未独立证明 GRH。
