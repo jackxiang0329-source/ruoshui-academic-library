@@ -1,0 +1,119 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.108（条件式工作稿）}
+\author{三千弱水杂谈}
+\date{2026年11月24日}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{唯一公共终端义务}\label{core:halfplane}
+记 H 为下述命题：
+\[
+ \forall N\ge1,\ \forall\chi\bmod N,\quad
+ \Re s>\tfrac12,\quad (\chi\ne1\ \lor\ s\ne1)
+ \Longrightarrow L(s,\chi)\ne0.
+\]
+固定源 Main.lean 的五个定理共用 H（allChi）。
+本稿不将 H 当作已经独立证明的命题。
+原 Lean 的实际调用与本稿的证明状态分别见
+\href{https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/main/projects/alpoge-claude-rh-commentary/grh-500p/PROOF-CLOSURE-LEDGER.md}{终端义务台账}。
+\section{从 H 到全部零点终端}\label{core:terminal}
+\begin{lemma}\label{core:primitive}
+若 $\chi$ 由本原特征 $\psi$（导数 $d\mid N$）诱导，
+则在 $0<\Re s<1$，$L(s,\chi)=0$ 蕴含 $L(s,\psi)=0$。
+\end{lemma}
+\begin{proof}
+由文献 \cite{dlmfL} 式25.15.4（先在 $\Re s>1$ 比较
+Euler 乘积，再解析延拓），
+\[
+ L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s}).
+\]
+$\psi(p)$ 的模至多为1，故在 $\Re s>0$，
+$|\psi(p)p^{-s}|\le p^{-\Re s}<1$。
+每个修正因子非零；有限积非零，结论成立。
+\end{proof}
+\begin{lemma}\label{core:reflect}
+若 $\psi$ 本原，$0<\Re s<1$ 且 $L(s,\psi)=0$，
+则 $L(1-s,\bar\psi)=0$。
+\end{lemma}
+\begin{proof}
+$\bar\psi=\psi^{-1}$ 在单位群上成立，扩张到非单位处
+均取零；其导数不变，仍本原。对 $\bar\psi$ 应用
+\cite{dlmfL} 式25.15.5，右边是 $L(s,\psi)$
+乘以有限因子（$\Gamma(s)$ 在此区域无极点）。
+因此为零。模1情形可由 \cite{dlmfZ} 式25.4.1
+单独处理：此时 $L(s,1)=\zeta(s)$。
+无需除以可能为零的三角因子。等价的完成函数证明
+见固定源 ClaimStrip.lean 的 prim\_reflect。
+\end{proof}
+\begin{theorem}\label{core:strip}
+H 蕴含任意 Dirichlet 特征的临界带零点均在临界线上，
+也蕴含本原特征版本。
+\end{theorem}
+\begin{proof}
+设 $0<\Re s<1$ 且 $L(s,\chi)=0$。
+若 $\Re s>1/2$，由 H 且 $s\ne1$ 矛盾。
+若 $\Re s<1/2$，由引理\ref{core:primitive}、
+\ref{core:reflect} 得 $L(1-s,\bar\psi)=0$。
+此时 $\Re(1-s)>1/2$ 且 $1-s\ne1$（因为 $s\ne0$），
+再由 H 矛盾。只剩 $\Re s=1/2$。
+本原版本是特例。
+\end{proof}
+\begin{theorem}\label{core:rh}
+H 蕴含 Riemann 黎曼猜想的源声明
+（排除负偶整数及 $s=1$）。
+\end{theorem}
+\begin{proof}
+模1特征给 $\zeta(s)=L(s,1)$，因此 H 排除
+$\Re s>1/2,\ s\ne1$ 的零点。
+若 $\zeta(s)=0$ 且 $\Re s<1/2$，有 $s\ne0$
+（$\zeta(0)=-1/2$，见 \cite{dlmfZ0}）。
+置 $t=1-s$，则 $\Re t>1/2$、$t\ne1$。
+由 \cite{dlmfZ} 式25.4.1，
+\[
+ \zeta(s)=2(2\pi)^{-t}\cos(\pi t/2)\Gamma(t)\zeta(t).
+\]
+非零底数的复幂非零，$\Gamma(t)$ 在右半平面
+有限且无零点（\cite{dlmfG}）。H 给 $\zeta(t)\ne0$。
+若余弦为零，则 $t=2k+1$（$k\in\mathbb Z$），
+故 $s=-2k$；由 $\Re s<1/2$ 得 $k\ge0$。
+$k=0$ 已排除，$k\ge1$ 是被声明排除的平凡零点。
+故矛盾。于是 $\Re s=1/2$。
+\end{proof}
+这完成五个终端定理中四个零点结论对 H 的纸面归约；
+第五个即 H 本身。源 RH 两个别名不重复证明。
+\section{H 的真实上游输入}\label{core:open}
+固定 MainConclusion.lean 与
+SiegelEisensteinSecondTermHypotheses.lean，
+直接调用关系为
+\[
+ \mathrm{Row0b}\longrightarrow
+ \{\mathrm{OpenLiteratureStatements},\mathrm{VWin}\}
+ \longrightarrow \mathrm{EveryCharacter}=H.
+\]
+其中 Row0b 来自几何实现与 theta lift；
+OpenLiteratureStatements 同时用 recTExists。
+最后一箭头具体依赖 theta 积分匹配、余体积界、
+局部 Langlands 数据、Green 系列及 definite-side
+假设供给。该箭头的底层证明尚未全部重构，
+因此第\ref{core:terminal}节不是无条件 GRH 证明。
+后续必须展开实际证明项依赖，而非遍历全部 import。
+\appendix
+\section{历史材料与反例审计}\label{core:appendix}
+历史第19--708章继续由 main.tex 入口保留，
+作为本主链稿的资料附卷；第1--18章尚未合订。
+第677--684与685--692章有重复主题，但保留各自独有
+Cartan 覆盖及稳定子截面内容，暂不删除。
+第211章等秩 Euler 乘积反例仍需证明项级别的
+传递隔离；未获该证据前不能宣称它与 H 无关。
+编译成功仅证明排版，不验证数学正确性。
+\begin{thebibliography}{9}
+\bibitem{dlmfL} NIST DLMF, \href{https://dlmf.nist.gov/25.15.i}{25.15(i)}, E4--E5.
+\bibitem{dlmfZ} NIST DLMF, \href{https://dlmf.nist.gov/25.4.E1}{25.4.1}.
+\bibitem{dlmfG} NIST DLMF, \href{https://dlmf.nist.gov/5.2.i}{5.2(i)}.
+\bibitem{dlmfZ0} NIST DLMF, \href{https://dlmf.nist.gov/25.6}{25.6(i)}.
+\end{thebibliography}
+\end{document}
