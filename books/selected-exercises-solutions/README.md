@@ -1,0 +1,15 @@
+# 数学分析精选习题全解（上下册）
+
+据薛春华、徐森林编，清华大学出版社，上册 2009 年（ISBN 978-7-302-21065-8），下册 2010 年（ISBN 978-7-302-21496-0）。用户提供的两册扫描 PDF 分别为 407、442 页；本项目保留原题号，题面重述、独立解析，不宣称逐字复刻或全书完成。
+
+- [上册主稿](upper/main.tex) · [第 1 章](ch01.tex)
+- [下册主稿](lower/main.tex) · [第 10 章](ch10.tex)
+- [进度](PROGRESS.md) · [勘误](ERRATA.md) · [逐题审查记录](qa/source-map.tsv)
+
+## 编译
+
+复用仓库 ElegantBook 4.7、lecture-notes/layout.tex 与 common/cover.pdf。在仓库根目录执行 make selected-exercises-upper 或 make selected-exercises-lower。需要 XeLaTeX、latexmk 及仓库既有模板依赖；本批尚未进行实际 ElegantBook 编译验收。
+
+## 范围
+
+原书上册第 1--9 章（数列极限至多元微分学应用），下册第 10--16 章（多重积分至 Fourier 分析）。本次只录入上册 1--9 题及下册 410--415 题，共 15 个原书一级题号；其余待逐页处理。不将扫描原件提交仓库。

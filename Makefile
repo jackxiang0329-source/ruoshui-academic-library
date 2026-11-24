@@ -53,3 +53,8 @@ graduate-entrance-analysis:
 graduate-entrance-algebra:
 	TEXINPUTS="exams/:books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
 		-outdir=build/$@ exams/graduate-entrance-problems/algebra.tex
+
+.PHONY: selected-exercises-upper selected-exercises-lower
+selected-exercises-upper selected-exercises-lower: selected-exercises-%:
+	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
+		-outdir=build/$@ books/selected-exercises-solutions/$*/main.tex

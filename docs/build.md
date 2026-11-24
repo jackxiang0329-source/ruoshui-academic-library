@@ -13,6 +13,7 @@
 | 《数学分析题解精粹》 | `make problem-solving-essence` |
 | 《数学分析中的典型问题与方法》 | `make typical-problems-methods` |
 | 《中高难度1000例》 | `make advanced` |
+| 《数学分析精选习题全解》 | `make selected-exercises-upper` 或 `make selected-exercises-lower` |
 
 《数学分析解题指南》《数学分析题解精粹》和《数学分析中的典型问题与方法》使用仓库中的 ElegantBook 4.7，并需要 TeX Gyre Termes X 字体（由 `newtx` 提供）、Liberation Sans、`biblatex`、`bbding` 和 `adforn`。
 

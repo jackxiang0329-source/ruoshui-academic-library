@@ -15,6 +15,7 @@
 | [数学分析题解精粹](../books/problem-solving-essence/) | [说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [质检档案](../books/problem-solving-essence/qa/) | — |
 | [数学分析解题指南](../books/problem-solving-guide/) | [说明](../books/problem-solving-guide/README.md) · [主稿](../books/problem-solving-guide/main.tex) · [PDF](../books/problem-solving-guide/solutions.pdf) | [ERRATA.md](../books/problem-solving-guide/ERRATA.md) · [PROGRESS.md](../books/problem-solving-guide/PROGRESS.md) · [质检档案](../books/problem-solving-guide/qa/) | — |
 | [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) · [质检档案](../books/typical-problems-methods/qa/) | — |
+| [数学分析精选习题全解（上下册）](../books/selected-exercises-solutions/) | [上册](../books/selected-exercises-solutions/upper/main.tex) · [下册](../books/selected-exercises-solutions/lower/main.tex) | [进度](../books/selected-exercises-solutions/PROGRESS.md) · [勘误](../books/selected-exercises-solutions/ERRATA.md) | 录入中 |
 
 ## 译著
 
