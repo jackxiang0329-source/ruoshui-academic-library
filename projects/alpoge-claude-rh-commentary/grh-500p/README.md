@@ -627,3 +627,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十九批：第477—484章
 
 新增八章：477 Hasse 导数与有限轨道降阶；478 Ax 常数与完备化固定域；479 cyclotomic 范数及系数界；480 塔的统一投影界与扩张次数；481 分次逆元及 Galois 不变量；482 分次独立性；483 严格滤过张成的双重归纳；484 etale 对偶入口及依赖汇合。主入口第19—484章，共466章，前18章未合订。固定12个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-61.md](LEAN-SOURCE-AUDIT-61.md)。保留普通 de Rham 张成、ThetaL/LocTied、qDual/qDiag、comp/geo、ConeLocal、Rees 局部 NI、DiagEt3/HodgeKill、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 和终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十批：第485—492章
+
+新增八章：485 半线性固定向量独立性；486 普通 de Rham 张成及维数；487 有限逆系统及归一化点迹；488 有限检测与完美对偶；489 归一化顶次基及对角类分解；490 例外除子整除；491 统一清分母及 DiagEt3；492 证明链汇合与依赖审计。主入口第19—492章，共474章，前18章未合订。固定16个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-62.md](LEAN-SOURCE-AUDIT-62.md)。保留 PD.invdR、ThetaL/LocTied、QOnto、Kunneth、InjL、PnCls、FinSupp、PComps、PBQOf/PBLim、EtSide.dual/comp、HodgeKill、FixK/GeoStep、Harris–Taylor、Siegel–Weil/VWin 和终端传递依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
