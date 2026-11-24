@@ -860,3 +860,24 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：j≥2、0≤s≤1 时，m=min(1,y)，整数剪切R=max(1,|c|,|d+ac|)，|cz+d|≥mR/2；差分统一界u=K m^(-j-5) R^-3，ΣR^-3=1+8ζ(2)。双差分由u及平移平均控制，总量2Σu。绝对求和及s→0连续性覆盖j=2，不把未正则化格点和在s=0当作绝对收敛。s>0时Kills消差两次，非主φ保证消去；正gcd提取保留符号，Γ0(L)有向下行对应唯一半开条带矩阵，无遗漏中心因子。条带低高度用CF及Parseval、τ²≤d4，Gamma积分的绝对交换；展开的绝对双重积分恰为条带L1范数。CF的全局界与Γ(L)正规周期给穿孔圆盘可去奇点和零值，导出每尖点指数衰减；Wt支集有限逆像上高度及倒数均为O(Y)，支配函数为多项式乘指数衰减，因而恢复积分边界极限。均为实际CF、MF、Wt等源前提下的纸面证明。具体Eisenstein系数列的模形式资格、权一构造和权二格点和的Fourier识别、Wt存在、Atkin–Lehner与泛函供给尚未核验；原Lean重放与全局公理审计未完成。
 
 局部XeLaTeX/latexmk退出0，3页，源码哈希匹配，无Overfull、Missing character、undefined或multiply defined。CJK字体嵌入及Unicode映射通过，PostScript仍为JP；本次数学符号字体CMSY10的Unicode映射为no，不能声称所有字体均通过Unicode映射。第一页渲染目视检查。PDF SHA256 2e82151e2a8f3aa2f08e7b1a7a3ce683e0e5622c47d39066fd7f78328c96def1，日志 SHA256 da0b67fd5e2f5da773fa8dfceba1d13578f1d3e98a665df025350a763de42bb6。仅新增片段编译，非整章、全书或Lean编译；GRH整体尚未独立验证。
+
+
+## 统一合稿阶段20（v0.135）：权一正则化、Eisenstein 模形式资格及 Atkin–Lehner 精确比例
+
+基线 2d858448ed9c89af5bf2500d460b859eeac452f8。542章新增两节四个命题，不新增章节或文件；541—548章合并文件 blob e36b1843ce3c163acbb0da49f30aa565cb0b79d6，片段 blob 417905cc31f5b901786e212c2303636aed5715ad 与本地编译源码一致。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| SummableRegularizedEisensteinLatticeTerm.lean | a830e94e5b315d389b4e32be68e88923dcb9c96a | j≥1 双差分的绝对可求和 |
+| RegularizedEisensteinLatticeSumDirectionIndep.lean | 448a19af3cf030dcfb349fe82f4615ddb263c390 | lem:eis-direction-542，含不同周期推广 |
+| LipschitzWeightOnePeriodicMeanZero.lean | 1c818a1ef1b70530412a163cfa6ba14977f91535 | lem:eis-lipschitz-542，独立 cot 部分分式证明 |
+| RegularizedEisensteinLatticeSumQExpansion.lean | ad3c8651b0ef42855e1ad93099b9b01c86d5ba7e | 行分组、零行常数与K_m |
+| EisensteinLatticeFunctionIsModularFormCoeffSeq.lean | 64eae73afdb0c14586df2fca9c7db9043a72bfa7 | prop:eis-mf-542，格点权重及变换律 |
+| EisensteinPeriodicWeightsIsModularForm.lean | abd157d25b416c06d1c177db137e9ca835233ee1 | 有限逆Fourier构造 |
+| DirichletCharFiniteFourierTransformProperties.lean | d0656f67d7b79a398069cd99d0ea3f3fa3476791 | 主/非主字符与CRT Fourier 因子 |
+| DirichletFourierMixedTwistMultiple.lean | 3aeb43130a82fdf2723dec42d4d2283f08749435 | 混合权重 C0=ν(−cl)/ω(aN) |
+| AtkinLehnerEis.lean | 52f174106144146a48629f61186db598e07239e1 | prop:eis-al-542，格点替换及slash常数 C0/N |
+
+数学贡献：对权j≥1的双差分用二阶导数恢复尾项 O(|cz+d|^(−j−2))，不直接消去未经正则化的二维和；两种方向和周期的差分交换，先插入后消除且均在ℓ1中。权1从对称部分分式与Liouville独立证明cot公式，零均值消去常数项，其他权逐项求导；对称行与正则化行的边缘误差O(R^(−j))。正负行配对给K_m=2(−2πi/m)^j/(j−1)!，零行定常数。有限逆Fourier及 Γ0 行向量权重变换证明源MF，不外推到未核验的其他尖点条件。CRT混合权重φ2(t)=ν(−ct)φ(at)，非零比例C0；W=γdiag(N,1)，方向(Nlc,Nd)长度l消去与(0,1)长度Nl消去等价；源slz因子N^(j−1)，精确比例C0/N。奇偶性不匹配时两MF为零，任意非零比例成立。仍待核验实际Petersson本征泛函、Hecke交织、Sturm截断、异字符零延拓、MeasMu及Euler系统上游。未完成Lean重放、全局公理审计、独立专家复核。
+
+局部XeLaTeX/latexmk实际退出0，3页，内部引用解析。初次超宽行已修正，最终日志无Overfull、Missing character、undefined或multiply defined。第一页渲染检查；字体均嵌入，CJK PostScript仍为JP，部分数学符号字体无Unicode映射。PDF SHA256 56cfc75ab788be095c3afbbc87619f573f36e379e33724e66acae1caab68d0c3，日志 SHA256 88cd0a0dad16ec9e42433c911a0c96538a01c3800fb28af6fcec4ab90b260c0e。仅新增片段回归，非整章、全书或Lean编译。GRH整体仍未独立验证。
