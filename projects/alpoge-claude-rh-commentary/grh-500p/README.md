@@ -735,3 +735,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零六批：第693—700章
 
 新增八章：693 环上双曲框投影；694 有限位 Levi 因子；695 幂零过滤及 Cayley；696 有理核投影与整格逼近；697 逐级消去及余紧性；698 有限位反 Hermitian 逼近及 NDense；699 格子归一化权与双侧 Haar；700 真实群论输入对接。主入口第19—700章，共682章，前18章未合订。本批实际复核12个 Lean 文件，见 [LEAN-SOURCE-AUDIT-88.md](LEAN-SOURCE-AUDIT-88.md)。已定位 finLeviC_holds、noCocompactC_holds、nilradical_strong_approximation，展开主要纸面机制与格子 Haar 证明；保留 ratApprox_of_sol、dual_dense、CayCont、cg_Kg、Hermitian 运输等底层审计。WuReprod/WuWeighted、KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍未完成。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，本中文重构尚未独立证明 GRH。
+
+## 第一百零七批：第701—708章
+
+新增八章：701 张量清分母；702 有限位同余逼近；703 反 Hermitian 整分母及误差；704 双曲投影保持格子；705 局部 L2 正有限；706 局部非零标量复现；707 全局 Wu 衰减组装；708 真实局部分析依赖及验收边界。主入口第19—708章，共690章。本批复核5个 Lean 文件，见 [LEAN-SOURCE-AUDIT-89.md](LEAN-SOURCE-AUDIT-89.md)。原 RH/Dirichlet GRH 的外部机器验证与本中文稿的独立复现分列；验收以终端依赖、主链数学推导、反例隔离及 TeX 编译为准，不以章节数估算完成率。局部衰减、KerSide、hpin、分歧秩、CutUp/adm2 及第211章反例传递隔离仍保留。未独立 Lean replay、公理审计或 XeLaTeX 编译。
