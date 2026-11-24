@@ -555,3 +555,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第六十一批：第333—340章
 
 新增八章：333 semistable seed 入口与 height 调整；334 Hodge 适配基双侧整除；335 étale 基拼接与极限 Frobenius；336 稳定像可逆基与饱和格自由性；337 period 系数理想与统一 Link 指数；338 beta 分母及归一化唯一性；339 Frobenius section 收敛迭代；340 闭性依赖验收。主入口第19—340章，共322章，前18章未合订。重构了真实高度调整、PID 剩余基提升、统一右逆下降和 CrisSec.core 等代数机制；保留初始 semistable frame、单层 étale 基、ML 公共子模、limitVector 整性、TopBasis 与 period 比较等真实输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍未闭合。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-43.md](LEAN-SOURCE-AUDIT-43.md)。
+
+## 第六十二批：第341—348章
+
+新增八章：341 TopBasis 提升与系数回缩；342 period 分母清除及 OE 系数下降；343 ML 公共子模与极限整性；344 Kisin 系数提升及 Pre 构造；345 饱和 étale 格及 Smith 列选择；346 Frobenius 核投影与双拷贝下降；347 semistable seed 闭模及有限高度；348 依赖验收。主入口第19—348章，共330章，前18章未合订。补齐真实 ML 公共子模、limitVector 整性、Kisin 系数提升及有限高度行列式证明；明确 TopBasis 的实际 regular pair、perfect valuation points all-powers 检测、FixFlat 点匹配、初始解析 seed 有界性和真实 period 比较仍为未闭合输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍待审计。第211章等秩反例保留。未执行独立 Lean replay 或确认 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-44.md](LEAN-SOURCE-AUDIT-44.md)。
