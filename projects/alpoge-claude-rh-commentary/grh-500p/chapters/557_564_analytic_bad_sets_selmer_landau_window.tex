@@ -1,0 +1,313 @@
+% Batch 89: analytic selection, logarithmic derivative, Selmer eigenspaces and Landau window.
+\chapter{Jacobi 平均平方估计的参数吸收}
+\label{ch:meansq-parameter-557}
+固定 MeanSquareBounds/meanSqK.lean。
+取 $Y\ge3,K\ge1,Z=(Y^K)^{400}$，
+$Y\le y\le Y^K$，$w=Y^{\epsilon/5}$，
+$0<\epsilon\le1$。令 $P=PPset(m_0,a_0,U)$。
+admitted 给 $\log U\ge Y^{\epsilon/6}$；
+因 $\log Y=o(Y^{\epsilon/6})$，充分大 $Y$ 时
+$800K\log Y\le(\log U)/2$，故
+$Z^2\le\sqrt U<q$ 对 $q\in P$。
+特别所有有限求和中不超过 $\lfloor Z\rfloor^2$ 的
+正整数均小于这些素数。
+源选一个可能的例外平方自由整数 $n_*$，
+其余与 $m_0$ 互素的奇平方自由 $s>1$
+满足 Jacobi 和界 $|\sum_{q\in P}(q/s)|\le\eta |P|$，
+$\eta=Y^{-(K+1)}$。这并非逐字符 GRH，
+而是实际选例外项的素数分布输入。
+若模数素因子或 $\le w$ 或 $>Z$，则所有
+不超过 $\lfloor Z\rfloor$ 的模数素因子均 $\le w$。
+源 meanSq_abs 给五项上界，除 $|P|$ 后为
+\[
+ \sum_p s_P(p)^2+R^2+2(C_2 L)^2+
+ 2C_2LR+\eta(\sum_n c_n)^2,\quad L=\log y .
+\]
+实际非负系数估计为 $\sum_p s_P(p)^2\le C_3yL$、
+$R\le C_1(\sqrt y+wL)\le5C_1\sqrt y$、
+$\sum_n c_n\le C_4 y\log Z$。
+利用 $L\ge1,\ L\le2\sqrt y$，
+前四项依次不超过
+$C_3yL,25C_1^2 yL,4C_2^2yL,20C_1C_2yL$。
+充分大 $Y$ 时 $(400K\log Y)^2\le Y$，
+且 $yY\eta\le1$，故末项
+$\le C_4^2y^2Y\eta\le C_4^2yL$。
+因而 MeanSq 的可用统一常数为
+$C_3+25C_1^2+4C_2^2+20C_1C_2+C_4^2$。
+本章恢复实际参数吸收，并保留 meanSq_abs、
+例外项构造、系数平方和与模数素因子分类的输入，
+没有从普通 Jacobi 正交直接推出该均方估计。
+
+\chapter{变化取样点的均方坏集与二进区间求和}
+\label{ch:bad-share-558}
+固定 MeanSquareBounds/BadShare.lean。
+固定 $Z$ 后，设 $S_q(y)=S(Z,y,q,\kappa)$，
+$|\kappa(n)|\le1$。在 $2\le A\le B\le2A$ 的区间，
+源 bs_block 从均方及导数估计推出
+$\sum_{q\in P}|S_q(w_q)|^2\le4CA\log(2A)|P|$
+对每个取样 $w_q\in[A,B]$ 成立。
+不能只用固定点的均方界便推断该式：
+不同 $q$ 的极大点可能不同。作为独立纸面机制，
+若 $S_q$ 绝对连续，则
+$|S_q(w_q)|^2\le|S_q(A)|^2+
+2\int_A^B|S_q(v)||S_q'(v)|\,dv$；
+用 Cauchy--Schwarz 及逐点均方、导数控制给统一界。
+真实 bs_block 还需源的导数恒等式与积分估计。
+若坏集 $B_0\subset P$ 的每个 $q$ 存在取样点
+$|S_q(w_q)|>w_q^{1/2+\tau}/2$，$\tau>0$，
+则 $|B_0|A^{1+2\tau}/4\le4CA\log(2A)|P|$。
+对 $A\ge2$，$\log(2A)\le2\log A\le2A^\tau/\tau$，
+故
+\[
+ |B_0|\le(32C/\tau)A^{-\tau}|P|.
+\]
+对整个 $[Y,X]$，每个坏元素选一个见证点，
+再选唯一满足 $2^iY\le w_q<2^{i+1}Y$ 的 $i$。
+按 $i$ 分组，截断区间右端至 $X$。
+有限分组总数可以依赖 $X$，但求和界不依赖：
+\[
+ |B_0|\le\frac{32C}{\tau}
+ \frac{Y^{-\tau}}{1-2^{-\tau}}|P|.
+\]
+几何级数收敛因 $\tau>0$。
+例如取 $Y\ge\max(2,[32C/(\tau\eta(1-2^{-\tau}))]^{1/\tau})$
+即可使比例 $\le\eta$（$C=0$ 时直接取2）。
+这是 bad_share 的一致性机制，而不是将点态均方
+无条件升级为全区间最大值均方。
+
+\chapter{零点密度坏集与 StagePow 的有限并集}
+\label{ch:stage-density-559}
+固定 MeanSquareBounds/CountBadCore.lean、StagePow.lean，
+及 JacobiCharacterSums/CountZAll.lean。
+ZeroFreeBox $Q,\chi$ 要求在
+$\Re s>1-1/400,\ |\Im s|\le Q$ 内无零，
+不是 $\Re s>1/2$ 的全局断言。
+对坏素数 $q>F$，选本原字符 $\psi_q$，
+其导子 $N_q=f_q q\le Q,\ 1\le f_q\le F$，
+以及框内零点。若两个所选带导子的字符相同，
+则 $f_q q=f_{q'}q'$。当 $q\ne q'$，
+素性给 $q\mid f_{q'}$，与 $q>F$ 矛盾，
+故这是向坏本原字符集合的单射。
+zero_density_box 给坏字符数 $\le C_bQ^{1/4}$，
+于是同样控制坏素数数目。
+实际 stage 中 $1\le F\le U^{1/2}$，$Q=FU$，
+故 $Q^{1/4}\le U^{3/8}$。
+count_a 给指定等差数列素数集 $P$ 的大小
+$|P|\ge U^{9/10}$；这是实际 PNT 和 excBound 输入，
+不能由素数无限性推出。
+$9/10-3/8=21/40>0$，故
+$U\ge(2|C_b|/\eta)^{40/21}$ 时
+$|C_b|U^{3/8}\le(\eta/2)U^{9/10}\le(\eta/2)|P|$。
+stage 的另一组坏集 $B_2(\xi)$ 针对每个本原字符
+在某个测试点违反平方根型界。
+第558章对每个 $\xi$ 取比例 $\eta/[2(R+1)]$；
+若 $|\Xi|\le R$，则有限并集大小 $\le(\eta/2)|P|$。
+对不在两类坏集的 $q$，
+$q>\sqrt U\ge F$ 保证扭曲导子互素，
+twist_prim、ind_unique 与 box_of_S
+给所有相应本原诱导字符的 BoxAll。
+这证明坏集包含于 $B_1\cup\bigcup_\xi B_2(\xi)$，
+整体比例至多 $\eta$。
+同时 $\log(FU)\le(3/2)\log U\le
+(3/2)Y^{\epsilon/5}(\log Y)^2\le Y^{\epsilon/4}$
+最终成立，且下界 $\ge Y^{\epsilon/6}$。
+所有阈值先依赖 $\epsilon,\tau,K,\eta,R$，
+再统一适用于后选 $U,F,m_0,a_0,\Xi$。
+真实 zero_density_box 的组装调用
+coefficient_square_bound(divisor_weight_bound)、
+zero_detection(mollifier_identity)、blockCountOf_statement
+(duality_inequality,pair_twist_bound pair_sum_bound)、
+numeric_constants。这些只核查直接调用，未验证传递无循环。
+
+\chapter{局部无零框上的对数导数及 kappa4 常数}
+\label{ch:kappa-logderiv-560}
+固定 MeanSquareBounds/Kappa4Loglog.lean、
+JacobiCharacterSums/TailContour.lean。
+设 $Q\ge2$，非主字符 $\chi$ 模数 $\le Q$，
+并具有第559章 ZeroFreeBox。取
+$\delta=(2/5)/1600=1/4000$，
+$\sigma_1=1-1/400+\delta=1-9/4000$。
+实际 contour 把积分从实部2移至 $\sigma_1$，
+高度 $T=Q/2$。整个矩形无零由局部框保证，
+不是从欲证 GRH 获得；核函数在1的极点项保留。
+tail_contour 给有限差分误差
+$K\log Q((\log Q)\eta z^{\sigma_1}+z^2/Q)$；
+tail_diff_schi 将差分与有限和
+$P=\sum_{n\le z}\Lambda(n)\chi(n)/n$ 比较，
+附加误差 $z\eta(z\eta+1)\log(z+z\eta)/z$。
+两式相减并除以正 $z\eta$，得到
+\[
+ |-L'/L(1,\chi)-P|\le
+ K(\log Q)^2 z^{\sigma_1-1}
+ +K\log Q\,z/(Q\eta)
+ +(\eta+1/z)\log(z+z\eta).
+\]
+令 $s=(\log Q)^{1/4}\ge3,\ x=s^{10}$，
+$z=x^{400}$，$\eta=x^{-2}$。
+第一项为 $Ks^8 x^{-9/10}=K/s\le K$。
+第二项为 $Ks^4x^{402}/Q\le K$，
+因为 $s^4x^{402}=s^{4024}=(\log Q)^{1006}\le Q$
+对充分大 $Q$ 成立。第三项由
+$\eta+1/z\le2/x^2$、$\log(z+z\eta)\le401\log x\le401x$
+得 $\le802$。
+利用 Mertens 上界及 $|\chi(n)|\le1$，
+$|P|\le\log z+2=1000\log\log Q+2$。
+故 $|L'/L(1,\chi)|\le1000\log\log Q+2K+804$。
+实际 GoodC 包含非主性、模数界及局部无零框。
+若 $Y^{\epsilon/6}\le\log Q\le A Y^{\epsilon/5}(\log Y)^2$，
+$0<\epsilon<1/52,A>0$，令 $u=\log Y$，
+则上界 $\le200\epsilon u+2000\log u+1000\log A+C$。
+取 $u$ 足够大使 $\log u\le u/26000$、
+$1000\log A+C\le u/13$，得
+$(50/13+1/13+1/13)u=4u$。
+这给 kappa4 的条件式严格常数证明。
+尾积分、轮廓移位、局部对数导数界、Mertens
+仍需独立验证；未从局部接口差异推断全局无循环。
+
+\chapter{Selmer 共轭特征空间的有限自由基变换}
+\label{ch:selmer-eig-change-561}
+固定 GaloisLibrary/SelmerTransport/SelBaseEig.lean，
+沿用第554--555章的有限自由离散模块条件。
+设 $U\triangleleft G$，局部子群族 $\mathcal D$ 共轭稳定。
+共轭作用在余循环上可写
+$(g\cdot z)(u)=\rho(g)z(g^{-1}ug)$。
+正规性保证参数在 $U$，共轭稳定保证局部零条件
+在作用后仍成立；例如若 $z$ 在 $U\cap g^{-1}Dg$
+为余边界 $\rho(v)m-m$，则 $g\cdot z$ 在 $U\cap D$
+为余边界 $\rho(u)\rho(g)m-\rho(g)m$。
+因此作用下降至 LocSel。系数扩张映射 $J$
+与 $\rho$ 相容，故与该共轭作用及限制交换。
+固定 $O/R$ 基 $b_i$，第554章的坐标映射 $C_i$
+也与共轭作用交换：展开 $y=\sum b_iJ(C_i y)$，
+作用后利用 $O$ 线性及坐标唯一性。
+同理 $C_i((a\cdot1_O)y)=a C_i(y)$ 对 $a\in R$。
+对 $W\le G$、$\psi:W\to R^\times$，
+$y$ 属于扩张后的共同特征空间当且仅当
+对每个 $w\in W$ 有 $w y=\psi(w)y$；
+取坐标等价于每个 $C_i(y)$ 满足原条件。
+反向由有限坐标和成立。因此
+\[
+ O\otimes_R SelEig_R(W,\psi)\simeq
+ SelEig_O(W,\psi_O).
+\]
+单个 $g$ 的特征值 $s\in R$ 同理，不要求可逆。
+即使 $W$ 无限也不需要假设任意张量保持无限交。
+源 Coords 的 sum、coord、smul 公理及 Coords.comm
+恰实现上述机制；coords_restrict_to_submodules
+先用于 LocSel，再用于 eigenspace。
+当 $R,O$ 为局部环且映射局部、有限自由时，
+以组成列及忠实平坦性得长度乘子
+$\ell_O(O/\mathfrak m_R O)$，无限长度仍无限；
+DVR 情况即第555章的 $r$。
+这补足 qoExt 的 eigenspace 分支；并非断言任意
+系数扩张均保持特征空间或连续上同调。
+
+\chapter{Landau 窗口中的指数增长矛盾}
+\label{ch:landau-growth-562}
+固定 DedekindLFunctions/LandauTheorems/LandauGrowthContra.lean、
+landauWindow.lean。
+设 $c>0,0<d<e\le E$，$M,C$ 为固定实数。
+假设对任意 $\eta>0,U_0$，存在 $U\ge U_0$、
+自然数 $k\ge U$，使
+$c/d^k\le M/e^k+C\exp(\eta U)/E^k$。
+令 $L=\log(e/d)>0,\eta=L/2$，选择 $U_0\ge0$。
+对 $U\ge U_0$，两项和不超过
+$(|M|+|C|)\exp(\eta U)/e^k$。
+乘 $d^k$ 并用 $k\ge U$，得到
+$c\le(|M|+|C|)\exp(-LU/2)$。
+右边趋于0，矛盾。
+显式取 $U_0=2(|M|+|C|)/(cL)+1$ 亦可，
+因 $\exp(LU/2)\ge1+LU/2>(|M|+|C|)/c$。
+这恢复实际 landau_growth_contra 及
+landau_window_contra，严格保留 $d>0$、$d<e$
+和 $k\ge U$。若 $d=e$，可令 $M=c,C=0$，
+上述假设成立而无矛盾，故严格半径余量不可删。
+此章是纯实分析结果，不涉及 L 函数或零点假设。
+
+\chapter{孤立极点的 Taylor 系数下界与窗口判据}
+\label{ch:landau-poles-563}
+固定 LandauTheorems/landauWindow.lean、lemmaL.lean。
+实际 PoleData 给函数 $\Phi$、离散极点集合 $Z$、
+实增长界、积分系数恒等式、极点主部及实极点符号。
+记 $A_k(z)=(-1)^k\Phi^{(k)}(z)/k!$。
+若 $z$ 的距离 $d=|z-\rho|>0$ 处有唯一极点 $\rho$，
+且 $\Phi(w)-c_\rho/(w-\rho)$ 在半径 $r>d$
+的圆盘内全纯（由源极点主部条件），取 $e\in(d,r)$。
+Cauchy 估计给
+\[
+ |A_k(z)-c_\rho/(z-\rho)^{k+1}|\le M/e^k .
+\]
+若实中心 $\sigma$ 的半径 $>e$ 圆盘无极点，
+也有 $|A_k(\sigma)|\le M'/e^k$。
+于是 $|A_k(z)|+\Re A_k(\sigma)\ge
+|c_\rho|/d^{k+1}-(M+M')/e^k$。
+若最近实极点 $\beta$ 具有 $\Re c_\beta>0$，
+取 $z=\sigma$, $d=\sigma-\beta$，则直接有
+$\Re A_k(\sigma)\ge\Re c_\beta/d^{k+1}-M/e^k$。
+源 landau_dichotomy、landau_nearest 给两类情形
+及半径余量 $d<e\le E=\sigma-\theta$；
+不能从任意离散极点集自动推出该分支的所有性质，
+尤其保留实极点的正留数。
+实际 landau_window_key 从 WindowHypU、
+landau_tails、landau_window_ineq、landau_coeff
+给固定 $\sigma>2,C$，任意 $\eta>0,U_0$ 可取
+$U\ge U_0,k\ge U$，同时对所有 $\gamma\in\mathbb R$
+有
+$|A_k(\sigma+i\gamma)|+\Re A_k(\sigma)
+\le C\exp(\eta U)/(\sigma-\theta)^k$。
+与上述下界合并，正好进入第562章矛盾。
+所以在实际 PoleData 与窗口核控制成立的前提下
+每个 $\rho\in Z$ 满足 $\Re\rho\le\theta$。
+lemmaL 将 CharFamily 的零点在 $\Re s<1$
+识别为 $Z$，而 $\Re s\ge1$ 走独立非消失接口。
+本章展开极点下界与组合矛盾；
+poleData、landau_tails、dichotomy、nearest、
+windowHypU 以及实部1的独立非消失仍待审计。
+绝不可用普通稀疏点上的 Chebyshev 估计替代
+具有固定正对数宽度的窗口积分条件。
+
+\chapter{FormB 与 TopG 的终端量词及循环依赖边界}
+\label{ch:topg-formb-564}
+固定 PrimitiveCosets/Imports.lean、
+LandauTheorems/ZeroFreeOfRpowWindow.lean、
+TotientGaloisClasses/TopWin.lean、CharacterBoxes/ZeroFreeAllOfTopG.lean。
+实际 FormB 通过 level_family 把 Level 的 $G_m$
+及零点条件识别成 CharFamily 的对应条件，
+取 $\delta=\lambda-1>0$，调用
+zeroFree_of_rpow_window，再经 windowHyp_of_rpow
+与 lemmaL 得无零。这里需要任意下界 $Y_0$
+都存在整个区间 $[Y,Y^\lambda]$ 上的估计，
+不是单个无界点列。
+TopG 的定义要求每个 $\lambda>1$ 和 FReq，
+HostExW 及类成员推出 HypV 后得 FamilyClassConnected。
+对固定本原字符 $\psi$，由 supplyChi 的 HostExW
+与 TopG 得固定 $e_D,e_L,\epsilon_1>0$ 中的
+$\epsilon_1$ 正性（不假定 $e_D,e_L$ 正）。
+每个足够小 $\epsilon$ 可选同一族 Fm，
+具有 Windows、ChainTied 及 EFamC。
+hypV_of_cls、eFamC_of_cls 取阈值 Fm.x1+1，
+后者的固定导子指数4来自供给条件。
+实际 level_gm_le_on_family_scales 给窗口上
+$G_m(x)\le x^{1/2+(e_D+e_L+7)\epsilon}$。
+对固定 $s$ 满足 $\Re s>1/2$，令
+$\Delta=\min(\Re s-1/2,1/2)>0$，
+$C=e_D+e_L+7$，
+选 $\epsilon=\min(\epsilon_1/2,\Delta/[2(|C|+1)])>0$。
+则 $\epsilon<\epsilon_1$、$C\epsilon\le\Delta/2$，
+且 $\theta=1/2+\Delta/2$ 满足 $0<\theta<1$、
+$\theta<\Re s$。
+对窗口下界另取 $\max(1,x_1)$，指数单调给
+$G_m(x)\le x^\theta$。FormB 遂得 $s$ 非零。
+Level.mem_cyc 将固定字符归回，zeroFreeOn_of_tiedWin_cyc
+覆盖所有本原字符；imprimitive 与第515章归约在后。
+实际 TopG、level_gm_le_on_family_scales、
+FamilyClassConnected、完整 Landau 核条件仍为实质依赖。
+本批确认 kappa4 的局部 ZeroFreeBox 与终端
+ZeroFreeAbove 的命题不同，并确认坏框由
+zero_density_box 计数，不是直接调用终端 EveryCharacter。
+但只查直接调用不足以证明无循环：
+必须继续审 CountZDetect/Moll/Dual/Pair、PNTFinal、
+Siegel 下界、Landau PoleData、窗口尾核及 TopG 的传递常量。
+第211章等秩反例的完整隔离也尚未完成。
+未重读原 PDF、未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译；本重构尚未独立证明 GRH。
