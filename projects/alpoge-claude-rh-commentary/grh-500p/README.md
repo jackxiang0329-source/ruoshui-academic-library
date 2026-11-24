@@ -443,3 +443,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第三十三批（2026-11-24）：第121—126章
 
 基线 7cf4ab1b1cf3ffd5242b4097781071328c988ca8。新增六章：121 变导子统一 Möbius 检测与共同倍模数 Gram，给 BoxCountHyp；122 固定零盒一次对数模长及短平均 Perron 核；123 矩形截尾吸收至 |x tailL|≤x^ε 与一点对数导数；124 CRT 最小导子、TwEval/TwPrimitive；125 同一对辅助素数、六条 GoodFor 与三条 G/导数（固定高度）；126 ThinIntegral、NoExcOfBox 及巨大高度 Abel 尾积分。主入口第19—126章，共108章，前18章未合订。第125章仍依赖第119章 PNTAPRelW 前件；不将固定高度结论升级为连续窗口。IntervalHyp/UptoHyp、GL3、Theta 与上同调仍须重构。未重读原PDF，未运行独立 Lean kernel replay 或确认 XeLaTeX 编译。见 LEAN-SOURCE-AUDIT-15.md。
+
+## 第三十四批（2026-11-24）：第127—132章
+
+基线 797c2f454d14947f2bcd40c6f9f90f26ded967da。新增六章：127 形式二次代数范数矩阵、任意数域范数同余、虚二次射线单位类与群大小；128 引用经典类域论、类数公式、Hecke 函数方程及 Phragmen–Lindelof 推导实射线本原特征例外零的有效粗距离 B^(-3)；129 明示尚待证明的统一射线类相对素理想计数，严格推导 IntervalHyp/UptoHyp，含主项增量、度二素理想扣除；130 ExponentialRangeSizeConditions、PrimeEstimateOfIntervalHyp、ExclusionInequalities/ChoiceOfTwoPrimes；131 ReciprocalWeightSizeConditions、SecondEstimateOfIntervalHypothesis、TstarSize；132 ChoiceOfExponentConstant、PrimeBoundOfUptoHyp、LogPrimeSizeBound、TypeSign、SplitsIffJacobi。主入口第19—132章，共114章，前18章尚未合订。射线类相对素理想定理仍是关键未闭合输入，不能用第116章有理数 PNT 替代。真实排除集合几何界、GL3、Theta 与上同调仍待推进。未重读原PDF，未独立运行 Lean kernel replay，未确认 XeLaTeX 编译。见 LEAN-SOURCE-AUDIT-16.md。
