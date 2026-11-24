@@ -1,0 +1,208 @@
+\section{有限 Fourier 平衡与厚薄尺度平均}\label{core:balance}
+沿用上节的有限交换群 $A$，置 $B=E_0\times A$，
+$\Phi=\{((r,s),h)\in B:r=0\}$，$f=|\Phi|=2|A|$。
+记 $\chi_C(g)=(-1)^r$。所有特征均为复单位值特征，
+平凡特征记为 $\mathbf1$。本节只涉及有限和，
+不使用 GRH 或零点分布结论。
+
+\begin{lemma}[分歧陪集正交性]\label{core:balance-ortho}
+设 $I\le B$，$h,g\in B$，定义
+$v_\xi(I,h)=|I|^{-1}\sum_{z\in I}\xi(h+z)$。则
+\[
+ \frac1f\sum_{\xi\in\widehat B}\overline{\xi(g)}v_\xi(I,h)
+ =\frac{2}{|I|}\mathbf1_{h+I}(g).
+\]
+\end{lemma}
+\begin{proof}
+对 $y\ne0$，循环群分解保证有特征 $\eta$ 满足
+$\eta(y)\ne1$。以 $\xi\mapsto\eta\xi$ 置换对偶，
+得 $\sum_\xi\xi(y)=0$；在 $y=0$ 时和为 $|B|=2f$。
+因此交换两有限和后，仅 $z=g-h$ 可能贡献，
+且该贡献恰为 $2/|I|$。同时由同一正交性，
+或由 $\mathbf1_{B\setminus\Phi}=(1-\chi_C)/2$，
+得到
+\[
+ \sum_{g\notin\Phi}\overline{\xi(g)}
+ = f\bigl(\mathbf1_{\xi=\mathbf1}-\mathbf1_{\xi=\chi_C}\bigr).
+\]
+\end{proof}
+
+\begin{theorem}[算术主项的精确有限平衡]\label{core:balance-exact}
+采用源 \texttt{HostFactsS} 的有限宿主数据：
+每个素数 $p$ 有惯性子群 $I_p$ 与 Frobenius 元 $F_p$。
+集合 $S$ 包含 $2,q_1$ 而不包含指定素数 $d$；
+$p\in S$ 时 $I_p\subseteq\Phi,F_p\in\Phi$；
+$p\notin S\cup\{d\}$ 时 $I_p=\{0\}$；
+$|I_d|=2$。取源 \texttt{primVal} 的本原值定义，
+即在 $p^j$ 上 $v_\xi(p^j)=v_\xi(I_p,jF_p)$。
+令 $a>0$，$w(\rho)>0$ 对 $\rho\in\Phi$，
+且 $a/w(\rho)\le N$。记
+$\pi_t(g)=c_{\rm conj}+g+\mathrm{topPl}(t)$
+为源伴随平移，从 $B\setminus\Phi$ 双射至 $\Phi$。
+设
+\[
+ R_{p,j}(g)=(a/p^j-w(\pi_t(g)))_+ .
+\]
+用源的 $\mathrm{ASK}$：
+未分歧且 $F_p\notin\Phi$ 的素数按 $2\log p$ 加权，
+取 $jF_p\notin\Phi$ 的 $R_{p,j}(jF_p)$；
+指定素数 $d$ 按 $\log d$ 加权，
+求和 $g\notin\Phi,\ g-jF_d\in I_d$ 的 $R_{d,j}(g)$。
+指数范围为 $1\le j\le N$，普通素数取 $p\le N$。
+则
+\begin{align*}
+ \mathrm{ASK}-\mathrm{MAIN}&=\mathrm{De},\\
+ \mathrm{MAIN}&=a\left(\log a-1-\gamma+\ell_{\chi_C}
+             -f^{-1}\sum_{\rho\in\Phi}\log w(\rho)\right),\\
+ \mathrm{De}&=f^{-1}\sum_{g\notin\Phi}\sum_{\xi\in\widehat B}
+ \overline{\xi(g)}w(\pi_t(g))G_\xi(a/w(\pi_t(g))).
+\end{align*}
+\end{theorem}
+\begin{proof}
+记 $\Lambda_{\rm vM}(n)$ 为 von Mangoldt 函数，以区别 Level。
+由引理\ref{core:balance-ortho}及素数幂的唯一分解，
+\[
+ \mathrm{ASK}=\frac1f\sum_{g\notin\Phi}\sum_{\xi\in\widehat B}
+ \overline{\xi(g)}
+ \sum_{n=1}^{N}\Lambda_{\rm vM}(n)v_\xi(n)(a/n-w(\pi_t(g)))_+ .
+\]
+事实上 $p\notin S\cup\{d\}$ 的陪集系数为2或0，
+$p\in S$ 的陪集完全位于 $\Phi$，故无贡献；
+$p=d$ 时系数为1或0。若 $F_p\in\Phi$，
+其所有整数倍也在 $\Phi$，所以无需另计。
+$n>N$ 时 $a/n<w(\pi_t(g))$，截断无误差，
+包括 $d>N$ 的情形。
+源 \texttt{primVal} 按素因子定义，
+在 $p^j$ 的乘积仅有一个因子，
+在平凡特征的每个因子均为1。
+这是定义层恒等式，不是未经证明的 Artin 互反定理；
+将形式值识别为实际 Dirichlet 特征仍须上节的宿主输入。
+
+固定 $g$，简写 $W=w(\pi_t(g))$，$y=a/W$。
+由 $W(y/n-1)_+=(a/n-W)_+$，
+非平凡特征的内和为 $WG_\xi(y)-a\ell_\xi$；
+平凡特征则为 $WG_{\mathbf1}(y)+a\log a-a\log W
+ -(1+\gamma)a$，直接使用第\ref{core:landau-complete}节
+的平滑函数定义（此处 $v_\xi$ 为形式本原值）。
+这些式子在任意 $y>0$ 成立：若 $y<1$，两个有限和均为空，
+其余项仍由代数恒等式得到。
+将内和代回，$WG_\xi(y)$ 部分恰为 $\mathrm{De}$。
+非平凡修正项由补集特征和仅留下 $a\ell_{\chi_C}$；
+平凡修正项由 $\pi_t$ 的双射性给出剩余主项。
+全部等式在 $\mathbb C$ 中成立，最后方取实部。
+\end{proof}
+对应 \texttt{ortho\_coset}、\texttt{primitive\_value\_pow}、
+\texttt{primitive\_value\_trivial}、
+\texttt{CharacterBalance.askExp} 与 \texttt{ch\_balance}。
+有限宿主的存在及实际特征读取不由此定理断言。
+
+\begin{lemma}[厚薄权函数替换]\label{core:balance-thick}
+设 $x\ge3$，$b,b',X'>0$，$\eta,\theta\ge0$，
+$b'X'\le xb$，$|a/b-x|\le1$。
+令 $e_1(h)=((1,0),h)$，$T_2\subseteq A$，
+\[
+ \mathrm{Th}(u,t)=
+ \frac b f\sum_{s\in T_2}\sum_{\xi\in\widehat B}
+     \xi(-e_1(s+u-t))G_\xi(a/b).
+\]
+采用源 \texttt{SizesA} 的厚薄划分：
+厚点在伴随平移前恰为 $e_1(s+u-t)$（$s\in T_2$）；
+在厚点 $b\le W\le b+\eta+1$，
+在其余点 $0<W\le2b'$。
+假设源 \texttt{LipW}、\texttt{ThinScales} 的界成立：
+\begin{align*}
+ |WG_\xi(a/W)-bG_\xi(a/b)|
+ &\le 3a|W-b|/\min(W,b),\\
+ |G_\xi(y)|&\le y\theta\qquad (y\ge X'/3).
+\end{align*}
+则
+\[
+ \Re\mathrm{Th}(u,t)\le \Re\mathrm{De}
+ +2f\{3(x+1)(\eta+1)+(x+1)b\theta\}.
+\]
+\end{lemma}
+\begin{proof}
+源厚点的参数化无重复，因为 $s\mapsto s+u-t$
+是单射；因此可在 $\mathrm{De}$ 的同一求和集合上
+将厚项换为 $bG_\xi(a/b)$，薄项换为0，即得 $\mathrm{Th}$。
+厚项的误差不超过 $3(x+1)(\eta+1)$。
+薄项满足
+\[
+ W X'/3\le 2b'X'/3\le 2xb/3
+ \le (x-1)b\le a.
+\]
+故 $a/W\ge X'/3$，其误差不超过 $a\theta\le(x+1)b\theta$。
+外层有 $f$ 项，内层有 $2f$ 项，
+各相位模为1。除以 $f$ 后用三角不等式即得
+所列系数 $2f$，再用 $|\Re z|\le|z|$。
+\end{proof}
+对应 \texttt{CharacterBalanceMoves.th\_le}。
+这里的 \texttt{LipW} 由源 \texttt{lipschitz\_weight\_all}
+供给，本稿暂保留其证明义务；\texttt{ThinScales}
+亦须实际上游供给。
+
+\begin{theorem}[平移平均与单侧尺寸输入]\label{core:balance-average}
+设 $T,T_2\subset A$，$T_2\subseteq A_0\le A$。
+$m\ge1$，$Q=|T|mb$，$\delta=|T_2|/|A|$。
+对每个 $u\in A_0,t\in T,1\le j\le m$，
+使用同一 $a(t)$ 与相应 $w_{u,j}$，
+满足定理\ref{core:balance-exact}及引理\ref{core:balance-thick}
+的假设。设 \texttt{CostWindows} 给
+\[
+ 2f(x+1)\theta\le 1/x,\qquad
+ 6f(x+1)(\eta+1)\le b/x.
+\]
+若对所有 $u\in A_0$，
+\[
+ \sum_{t\in T}\sum_{j=1}^{m}
+  \bigl(\mathrm{ASK}_{u,t,j}-\Re\mathrm{MAIN}_{u,t,j}\bigr)\le E,
+\]
+且某实数 $Y$ 满足
+\[
+ |T|Y\le\sum_{t\in T}\Re
+ \sum_{\xi\in\Psi(A_0)}\xi(e_1(t))G_\xi(a(t)/b),
+\]
+则
+\[
+ Q\frac{\delta}{2}Y\le E+2Q/x .
+\]
+\end{theorem}
+\begin{proof}
+前两条代价界使厚薄替换总误差至多 $2b/x$。
+利用精确平衡，对每个 $u\in A_0$ 求和得
+\[
+ \sum_{t\in T}\sum_{j=1}^{m}\Re\mathrm{Th}(u,t)
+ \le E+2Q/x.
+\]
+再对 $u$ 求和。因 $s\in A_0$，
+\[
+ \sum_{u\in A_0}\xi(-e_1(s+u-t))
+ =\xi(e_1(t))\sum_{u\in A_0}\xi(0,-u-s)
+ =|A_0|\xi(e_1(t))\mathbf1_{\Psi(A_0)}(\xi).
+\]
+其中首个等号使用第一个二阶坐标自负，
+第二个等号是子群特征正交性。
+故交换有限和，$f=2|A|$ 给
+\[
+ \sum_{u\in A_0}\mathrm{Th}(u,t)
+ =|A_0|b\,\frac{\delta}{2}
+  \sum_{\xi\in\Psi(A_0)}\xi(e_1(t))G_\xi(a(t)/b).
+\]
+乘 $m$，对 $t$ 求和取实部，再除以 $|A_0|>0$，
+并利用 $mb\delta/2\ge0$，即得结论。
+\end{proof}
+这给出了 \texttt{CharacterBalanceMoves.sum\_A}、
+\texttt{sum\_Th} 与 \texttt{core} 的纸面重构。
+特别地由引理\ref{core:arith-move}可取
+$Y=G_A(x)-\Sigma_A(x)-4x^{1/2+\varepsilon}$。
+若尺寸条件和间隙上界 $E\le x^{C\varepsilon}B$
+（此处 $B$ 指定理\ref{core:arith-size}中的尺寸括号，
+不是本节有限群）同时成立，直接应用该定理，得到
+\[
+ G_A(x)-\Sigma_A(x)\le x^{1/2+(C+3)\varepsilon}.
+\]
+这不要求 $Y$ 非负，也没有用绝对值替换单侧间隙。
+至此有限 Fourier 到尺寸括号的桥梁已在主稿中显式证明；
+剩余是共同宿主、实际间隙上界、厚薄控制、
+统一导数界及算术几何见证的真实供给，
+而非重新假定 H。

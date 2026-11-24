@@ -180,3 +180,24 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 | S/ChainSlopeWindows/LipschitzWeightAndMinimum.lean | 4012be2d32b5475bb420d1cd8da4aa1ebb4c6e6b |
 
 实际依赖：ch_top → each_unit_bound_statement、errX5at_le、BNBoundsU；ch_core → derivative_integral_all、one_char、CharacterBalanceMoves.core、size_windows_split、proposition_size_bound。后两条主链仍有必要输入未闭合。本轮所有新增数学证明均不调用 H，但不据此宣称全图无循环。尤其 bdG 只作用于宿主补集，必须独立追溯；禁止用目标 GRH 供给。未运行 Lean 内核重放；没有独立专家复核；没有宣称学术创新或无条件 GRH。实际编译需另据日志核验。
+
+
+### v0.111 实际验收补录
+提交 c9a82f0d6f06eab2b80adc39d66a1c83b8106869，新增正文 blob 91c381f18712d8a74dd79c300ce0af3ed06a0c04。四文件静态扫描 30 标签、34 引用，重复及缺失均为0。Actions 45349867247、45349867340 均 failure；后者主稿与历史入口作业 138293329151、138293329468 均无 steps 数据，日志下载返回 404 BlobNotFound。不能归因于 TeX 源码，不能宣告编译通过。
+
+## 闭合阶段05（v0.112）：有限 Fourier 平衡至尺寸括号
+
+新增 closure-balance.tex，主稿连续纳入，不增加历史章号。
+- B-ortho：有限群分歧陪集正交性、补集符号字符和；primVal 的素数幂与平凡字符计算为定义层恒等式，实际 Artin 识别另计。
+- B-exact：三类素数分别给2、0、1系数，有限截断严格无误差，主项与 De 的复数等式纸面闭合（HostFactsS、权及截断前件保留）。
+- B-thick：厚项和薄项的逐点误差、X'/3 的阈值与2f计数；LipW、ThinScales 仍须实际供给。
+- B-average：子群正交性与所有平移的平均，严格推出 QδY/2≤E+2Q/x；取 arith-move 的 Y 后接 arith-size，不再把 CharacterBalanceMoves.core 当作额外黑箱。
+
+固定源 7cbf7a0；D=src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems；S=src/Formalism/SizeWindowBrackets/ChainSlopeWindows。
+| 文件 | Blob SHA | 证明项 |
+|---|---|---|
+| D/ChBalance.lean | 37648715bcf507e086374e8cc476ee746fd274f4 | askExp, ch_balance |
+| S/StronglyIrreducible.lean | 94a385f59f3781ae6b1ab4beddc73850708a2bc6 | colour_sum, primitive_value_trivial, primitive_value_pow, ortho_coset, orthogonality_ramified, inner_eq |
+| D/ChCore.lean | 878f5077bc382426c7da988e5a375b85deeaa7de | sum_A, sum_Th, th_le, core, ch_core |
+
+剩余重点：ch_top 的间隙供给、lipschitz_weight_all、derivative_integral_all、ThinScales、HostFactsS 和真实 Artin 读取、全窗口 ChainTied/EFamC/TopG/HostExW、几何链。未做全 Lean 证明项传递审计及专家复核。主稿五文件静态扫描 35 标签、43 引用，重复、未定义引用和引文均0；不等于 TeX 实际编译。
