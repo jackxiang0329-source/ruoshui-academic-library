@@ -534,3 +534,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第五十三批：第269—276章
 
 新增八章：269 实际 Good 守卫及局部兼容范围；270 非空 Triple 路线与空模型区别；271 Frobenius 稠密、半单共轭及缩放；272 共同系数读取、稳定格与残余模型边界；273 Galois 迹极限的代数部分及 Hodge 权重；274 实际 Theta 非零的 Schur 积分、Fubini 及严格尾界；275 TLift_k 的非零谱投影与权重传递；276 权一几何入口、有限 étale Lefschetz 分块拼合。主入口第19—276章，共258章，前18章未合订。旧 exists_isTripleOf 的空 signature 不构造非空谱；实际 isTriple_of_sideB_alt 的非空输入仍待证明。Theta 非零的抽象积分机制已推导，保留真实 Rallis/Datum/bump/局部读出等条件。GeoOne 的 Steps/KSAll/PlanEx 及整情形 Lefschetz 的源码局部化尚待审计。全局迹极限表示存在、实际 SideB 与共同整模型、几何上同调及 VWin 仍未闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-35.md](LEAN-SOURCE-AUDIT-35.md)。
+
+## 第五十四批：第277—284章
+
+新增八章：277 Rallis 复参数半平面及全纯积分；278 doubling 归一、Fubini 与 Siegel–Weil 依赖边界；279 Heisenberg 格分离及局部 bump；280 Datum 系数与实际局部谱读出；281 IsTan 余切坐标、Koszul 和局部 residue；282 KSHodge 的真实迹匹配；283 PolyApprox 全多项式控制与连续迹延拓；284 伪字符实现与半单表示连续性。主入口第19—284章，共266章，前18章未合订。Rallis 的复分析及 Fubini 核心已在实际 swFull/far 输入下推导；局部 bump/Datum 仍需真实格构造、vacFix 等输入。第211章等秩反例保持，未建立其到 Theta 主链的传递依赖。真实 PolyApprox 至连续半单表示的数学桥梁采用经典特征0伪字符实现定理，实际 seed/congruence、晶体闭性、全局 Cech 局部化、SideB、几何及 VWin 仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-36.md](LEAN-SOURCE-AUDIT-36.md)。
