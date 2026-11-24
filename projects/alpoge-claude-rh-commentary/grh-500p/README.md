@@ -495,3 +495,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第四十六批：第213—220章
 
 新增八章：213 IsVolMeas 与 CDHaar 实际归一；214 Frobenius 紧酉群体积及无穷处阶乘因子；215 CM 非分歧判据、含二进有限处单位密度及不同理想尺度；216 massRatioRightSide 精确公式、StabVol、紧 genus 质量与 VolTie 条件式递推；217 实际 GL3 两阶段 Box/MeanSquare 素数选择及 CRT；218 六个 GoodFor、三个平滑和与尾部拼合；219 ChoiceOfTwoPrimes 的组合不等式；220 等秩反例影响范围与真实依赖审计。主入口第19—220章，共202章，前18章未合订。经典 Witt/Landherr/Tamagawa 及明确解析假设作为输入；未证明实际几何排除基数、完整 Lean 调用图、Theta/上同调谱匹配。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-28.md](LEAN-SOURCE-AUDIT-28.md)。
+
+## 第四十七批：第221—228章
+
+新增八章：221 实际分圆 BB 例外集合与三素因子界；222 奇/二进素数幂单位根计数；223 ChoiceCount 实际交集基数及不交选择；224 NormOne 整数范数识别与 ShortNorm 条件下两素数；225 第三水平素数真实短区间与模 N(g₁g₂)^2 同余；226 primeToPart 投影与同一不可约因子碰撞界；227 IsGood 的不可约与指定谱排除；228 有限可解商限制不可约（经典 Jordan 定理输入）。主入口第19—228章，共210章，前18章未合订。实际 BB 基数数学义务已补齐；ShortNorm 源 theorem 已定位，但完整解析证明尚未独立重构。真实 IsGood 质量概率、跨因子碰撞、局部 Langlands/惯性谱、Theta 与上同调匹配仍待推进。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-29.md](LEAN-SOURCE-AUDIT-29.md)。
