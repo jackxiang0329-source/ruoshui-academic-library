@@ -458,3 +458,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第三十四批（2026-11-24）：第127—132章
 
 基线 797c2f454d14947f2bcd40c6f9f90f26ded967da。新增六章：127 形式二次代数范数矩阵、任意数域范数同余、虚二次射线单位类与群大小；128 引用经典类域论、类数公式、Hecke 函数方程及 Phragmen–Lindelof 推导实射线本原特征例外零的有效粗距离 B^(-3)；129 明示尚待证明的统一射线类相对素理想计数，严格推导 IntervalHyp/UptoHyp，含主项增量、度二素理想扣除；130 ExponentialRangeSizeConditions、PrimeEstimateOfIntervalHyp、ExclusionInequalities/ChoiceOfTwoPrimes；131 ReciprocalWeightSizeConditions、SecondEstimateOfIntervalHypothesis、TstarSize；132 ChoiceOfExponentConstant、PrimeBoundOfUptoHyp、LogPrimeSizeBound、TypeSign、SplitsIffJacobi。主入口第19—132章，共114章，前18章尚未合订。射线类相对素理想定理仍是关键未闭合输入，不能用第116章有理数 PNT 替代。真实排除集合几何界、GL3、Theta 与上同调仍待推进。未重读原PDF，未独立运行 Lean kernel replay，未确认 XeLaTeX 编译。见 LEAN-SOURCE-AUDIT-16.md。
+
+## 第三十五批（2026-11-24）：第133—138章
+
+基线 a527b7a61028c2ca9b9de38974f4f21557b91129。新增6章：133 精确引用 Thorner–Zaman, Algebra & Number Theory 13(5), 2019, Theorem 1.4, p.1042（DOI 10.2140/ant.2019.13.1039），取 F=K、H=G、C={1}，导子尺度 D_K Q n_K^n_K≤B；134 Stark 距离（文献3.3，p.1052）补平凡 Hecke 字符例外零，扣除射线模数素理想及 Li 下端归一；135 复核第129章全部常数，IntervalHyp/UptoHyp 通过准确引用无条件定理闭合，不宣称独立重证该文献全部分析；136 固定 K 的共同截断 Z=floor(x^(400K))、同一候选集的连续均方；137 统一长截断尾界；138 对实际六扭转族在 x≤v≤x^K 的同一辅助素数对筛选，仍依赖前文 PNTAPRelW 数学链。修订第129章实字符可为平凡的限制。主入口第19—138章，共120章，前18章未合订。真实 GL3 排除集合几何界、谱积分匹配、Theta 与上同调仍须推进。未重读原重构PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 LEAN-SOURCE-AUDIT-17.md。
