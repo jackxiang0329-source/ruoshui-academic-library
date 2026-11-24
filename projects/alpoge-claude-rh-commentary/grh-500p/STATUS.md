@@ -522,3 +522,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第五十批：第245—252章
 
 新增八章：245 Green 正则字符、兼容生成元与标签唯一性；246 Harish–Chandra 平方自由系列及精确维数；247 Whittaker 维数与实际 IsSeries/eSerC（经典 Green 分类输入）；248 大素数有限阶矩阵约化刚性；249 正定双陪集无固定点、自由取值及精确迹零；250 正定 Good share 与一致指数误差；251 实际深度零惯性谱条件、MDzInertia 的 Artin/Kummer 路径与支撑乘积；252 局部标签投影唯一性及全局接口审计。主入口第19—252章，共234章，前18章未合订。在实际 HidaSetting、ESerTie、水平提升及系数模型等明确输入下，正定终点 CountAt 0 与 definiteGoodShare 的核心数学推导已建立。真实 NarrowBigAlt、Artin 方向与全局非分歧扩张实现、LabParamLe、全局谱归属、Theta/Galois 几何、上同调及 VWin 仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-32.md](LEAN-SOURCE-AUDIT-32.md)。
+
+## 第五十一批：第253—260章
+
+新增八章：253 非分歧局部扩张的全局实现及小素数边界；254 Kummer 交换化与相容 tame 生成元；255 Artin 方向、Eisenstein Frobenius 与单位公式；256 NarrowBigAlt 实际归属、TypeLaw 依赖与 MDzInertia 拼合；257 深度零超尖点分类输入下 Cartan 固定向量；258 抛物诱导固定空间及 LabParamLe 核心；259 对偶标签与真实 Good 行条件式传递；260 惯性特征多项式约化、去主分量与剩余不可约性接口。主入口第19—260章，共242章，前18章未合订。明确 NarrowBigAlt 由 IsRecT.type 投影，其真实上游为 recTExists/cuspEx 的 TypeAt 构造；本轮未独立重证该存在性。Artin–Kummer 规范、局部标签乘积及剩余 charpoly 已在所列经典定理和真实模型条件下推导。全局谱归属、RowRepAtG、Theta/Galois 几何、上同调、VWin 及完整公理依赖仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-33.md](LEAN-SOURCE-AUDIT-33.md)。
