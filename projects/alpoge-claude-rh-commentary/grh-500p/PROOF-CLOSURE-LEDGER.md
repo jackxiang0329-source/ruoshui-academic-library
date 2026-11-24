@@ -907,3 +907,25 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：W^{-1}MW 在 L=Nl 整除左下元的整数矩阵半群上保持整性和行列式，左上元模 N 交换、模 l 不变；由 W²/N∈Γ0(L) 得逆共轭同样保持。以 gcd、Bézout 行变换证明 T/U 的左陪集代表分类，单位根正交恢复系数算子，字符权重与 slash 归一化给交织因子 χ(p)。利用高度多项式界、周期及 Laurent 系数估计证明 slash 的 MF 资格及原 MF 各尖点全纯性。字符正交给直和，共同截断 B=floor(k[SL2(Z):Γ1(L)]/12)+1 由有限陪集 norm 和源经典一级 Sturm 界得到（一级界作为明确输入）；总空间线性泛函通过有限坐标单射延拓，非各字符单独截断拼接。新泛函 T_q、U_l 本征值 g(q)、χ(l)α。初始 P0 U=l^kP1、P1 U=(α+β)P1−χ^{-1}(l)l^{-1}P0 仍以真实伴随及低层迹和为前件，代数拼合 λU=αλ 完成。下一轮核验 Wt 存在、Petersson T/U 伴随、低层迹和，之后进入 MeasMu。未进行 Lean 内核重放及全局公理、循环审计。
 
 局部 XeLaTeX/latexmk 退出0，2页；未见 Overfull、Missing character、undefined、multiply defined。第一页已渲染目视检查。PDF SHA256 c60322739f206f0143201417180fe15ee4639a0d202223ef42ffa4081f2b720f；日志 SHA256 3924789b7ee2ee4c847a1ba366e43466fa65156cc5f9e7573f4d68baf35cc99b。仅新增片段编译，不是整章、全书或 Lean 验证。GRH 整体尚未独立验证。
+
+
+## 统一合稿阶段22（v0.137）：Petersson 权重、伴随公式、低层迹和
+
+基线 97bfa5cc0bfe851d70826396c2fde395b56f7647。第542章新增两节四个命题，原541—548章文件 blob 0497774c36a495979883b3547cce52322f1b36dc，新增片段 blob 56259e0bd0ad178ca8718cca051630e547e6588c 与本地实际编译源码一致。不增章或文件。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| ExistsGammaZeroPartitionWeight.lean | 3ba51836a2adddd9af716b729ac77b970d9fd66c | lem:pet-weight-542，所有点的轨道权重 |
+| PeterssonDoubleCosetAdjoint.lean | 950bc8a36046e80b9b7cf6b322463c2f2d6f8b2a | prop:pet-adjoint-542，左右分解、Tonelli、换元 |
+| HalfPeterssonIntegralHeckeTAdjoint.lean | 04e5206b52f32b981c7838b706cd9a1f102af79e | T 伴随的字符共轭因子 |
+| HalfPeterssonIntegralHeckeUAdjoint.lean | b0e60fc13b12c0a2e749754cc78a5309354cc7ec | U 伴随的 repL 而非 repU |
+| IsRightGamma0CosetDecompositionHeckeU.lean | c5bd56bd7dbe27b8b231a785f1274a6fc49d151f | lem:pet-reps-542，坏素数右代表 |
+| IsLeftGamma0CosetDecompositionHeckeRepLowerLevel.lean | 575dc86744704a94b78e7cd8ad8e03cf3e5308ae | 低层替代左代表 |
+| SumSlashHeckeRepLowerLevelEqPowMulHeckeV.lean | 806fe09031d86a2533af69f3f492fb46d8db0c8e | prop:pet-trace-542，第一迹和 |
+| SumSlashHeckeRepLowerHeckeVEigenform.lean | d37d2cc586220d8a2433aaeebbce6819eeb6bbe0 | 第二迹和及 l^(-1) 因子 |
+| PetIPSmulRight.lean | 0ca27605a3d75de1cbf0ab0ffc7ba108e07eaeb9 | pet、CF、MF、To/Uo/Vo |
+| RepL.lean | 43db428f599ae9403029ae99bca3d36803eb6e7d | slz、DT、DU、repL、repU |
+
+数学贡献：对固定 z 以虚部下界约束本原下行、整数平移约束上行，证明进入标准闭基本域的群元素有限且非空；用有限陪集逆像并 K 及 m(z)=Σγ1_K(γz) 构造 ρ=1_K/m，保留稳定子与边界重复。双陪集伴随先插入非负单位和，对绝对值用 Tonelli，再用 γβ_i=α_jδ 的双射和 w=δz 换元，绝对积分有限保证复值交换；u=Mw、J_adj(M)(u)=det(M)/J 恢复源归一化，不额外乘 det。T/U 左代表上三角，由前文 CF 指数衰减及有限基本域逆像支配保证可积。坏素数右代表 R_j=[1,0;−Lj,l] 以 h+jA≡0 mod l 唯一确定；低层替代左代表按第二列是否为零模 l 分类。迹和 Σ h|A_j(Nl)=l^k V_lh、Σ (V_lh)|A_j(Nl)=ε(l)^−1(tV_lh−l^−1 h)，第二项利用 ED0=lI 的 slash 因子 l^(k−2)。V_l 升层、共轭系数、好素数交换均直接证明。结合136的 λ 代数拼合与有限截断，在源 Prim 等前提下恢复初始泛函；后续应核验 MeasMu 的测度构造、插值及有限系数域，Euler 系统及 Kato 消失仍未独立闭合。
+
+局部 XeLaTeX/latexmk 退出0，3页；首轮测试壳引用占位命令有语法问题，修正后编译成功。新增命题内部引用解析，前文 prop:rankin-limit-542 在局部测试壳用明确标记的占位符，实际仓库中已核对标签存在。最终日志无 Overfull、Missing character、undefined、multiply defined。第一页已渲染目视检查。PDF SHA256 7a40d000fb95a720c5a7395ca752ad0cf806711f70fa4e56b9add9f40cf1339b；日志 SHA256 b930e98348488aae48e43f21598dff7ed1313823a74eb0b6d4a835700801e89a。非全章、全书、Lean 内核验证；全局公理、循环及专家审计仍未完成。GRH 尚未独立验证。
