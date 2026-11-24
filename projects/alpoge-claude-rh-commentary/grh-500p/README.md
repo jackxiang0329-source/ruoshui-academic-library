@@ -635,3 +635,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十一批：第493—500章
 
 新增八章：493 Gysin 挠核消灭及相容提升；494 泛纤维重数、迹与单射；495 射影空间非零支持类；496 有限点支持剥离；497 射影丛相容唯一分解；498 Kunneth 与积分；499 几何分支对偶；500 EtSide 模型分解与验收。主入口第19—500章，共482章，前18章未合订。固定21个 Lean 文件及证明片段，详见 [LEAN-SOURCE-AUDIT-63.md](LEAN-SOURCE-AUDIT-63.md)。保留 Gysin 逐层支持正合及有限性、Kunneth 底层定理、权重迹 sheaf/nwt 粘合、torsion PBT、CompM/Geo、PD.invdR/LocTied、ConeLocal、Rees 局部 NI、HodgeKill、Harris–Taylor、FixK/GeoStep、Siegel–Weil/VWin 与终端传递依赖。第211章反例保留。第500章不代表页数或证明完成。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十二批：第501—508章
+
+新增八章：501 整模型泛纤维与分解；502 张量不变量和开稳定子；503 同收缩素理想 Galois 传递；504 几何连通分支及置换；505 相对杯积边界；506 映射锥与修正截面；507 HodgeKill 组合证明；508 等秩反例复核及终端依赖隔离。主入口第19—508章，共490章，前18章未合订。固定14个上游 Lean 文件及证明片段，重读第211—212章，详见 [LEAN-SOURCE-AUDIT-64.md](LEAN-SOURCE-AUDIT-64.md)。保留 cov_kill/OneSurj/RelLift/RelInj、Gysin、Kunneth、权重迹、torsion PBT、PD.invdR/LocTied、ConeLocal、Rees 局部 NI、Harris–Taylor、FixK/GeoStep、Siegel–Weil/VWin 和终端传递依赖。第211章反例仍有效；本轮名称搜索不是完整依赖分析。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
