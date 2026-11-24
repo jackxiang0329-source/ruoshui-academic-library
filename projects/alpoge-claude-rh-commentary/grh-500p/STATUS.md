@@ -482,3 +482,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第四十批（2026-11-24）：第165—172章
 
 基线 6fa10b6a208e0f658c3a39ff4e40a7f32c2c2e。新增八章：165 对偶格与稳定截断；166 非退化局部 Weil 指数存在、唯一、单位模长及 Fourier 配方公式；167 合同不变、反号、正交直和及一维归约；168 奇剩余特征、整数环导子的一维相位与任意剩余特征的双曲平面相位；169 实高斯阻尼、复平方根分支与签名相位；170 Adelic 有理基变换与非对称双线性配对；171 有理数域 Poisson 与 Theta 变换；172 Mellin 分割及函数方程。主入口第19—172章，共154章，前18章未合订。明确采用局部 Fourier 反演、Haar 变量代换、数域乘积公式、实 Poisson 等经典定理；保留 dyadic 精确相位、一般数域理想格 Poisson、全局 Weil 乘积与实际 Theta lift、GL3 排除集合、上同调谱匹配。未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-22.md](LEAN-SOURCE-AUDIT-22.md)。
+
+## 第四十一批（2026-11-24）：第173—180章
+
+基线 c1260bbe4bafd3c4dfe321ef6bdfca4386997a22。新增八章：173 Q2 一维精确相位与二进扩张有限算法；174 角色尺度、自对偶测度及复处 Weil 指数；175 一般数域理想格 Poisson（不同理想、CRT、Minkowski 体积）；176 从局部 Fourier 配方与全局 Poisson 推导 Weil 指数乘积公式；177 极化配对尺度 Fourier 及 min 上界；178 好格振荡积分及实际 IsGoodV 迹对偶、格自对偶、modW 尺度；179 RealGaussianWeilIndex 的精确 2M 维高斯系数；180 Theta 格求和正规收敛及基本算子不变性。主入口第19—180章，共162章，前18章未合订。保留标准局部 Fourier、普通数域乘积公式、Minkowski 体积和实格 Poisson 为经典输入。源 qR/B1、局部角色及 SelfDual 细节、实际 Weil 算子类、GL3 排除集合、全局 Theta lift 与上同调谱匹配仍待重构；未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-23.md](LEAN-SOURCE-AUDIT-23.md)。
