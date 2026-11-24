@@ -715,3 +715,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零一批：第653—660章
 
 新增八章：653 基本域 a.e. 计数；654 横截面积分；655 双陪集重编号；656 非负双陪集展开；657 复数四部分；658 混合预算与内积；659 单级数绝对主和 L2 与 Bessel 桥接；660 真实 BesselUnfold 接口核对。主入口第19—660章，共642章，前18章未合订。本批固定10个 Lean 文件，见 [LEAN-SOURCE-AUDIT-83.md](LEAN-SOURCE-AUDIT-83.md)。已展开非负与复双陪集积分证明，并给出一般 L2 函数的条件式单级数展开；真实 ext、star、基本域及可测代表的接口识别尚未完成，不声称已证明 Lean BesselUnfold。KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍保留。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百零二批：第661—668章
+
+新增八章：661 有理点子群与可数性；662 异常集零测及不变性；663 可测代表；664 真实 ext0；665 右正则商测度；666 L2 共轭及行空间；667 Bessel 可积性；668 BesselUnfold 条件式纸面接口。主入口第19—668章，共650章，前18章未合订。本批固定8个 Lean 文件，见 [LEAN-SOURCE-AUDIT-84.md](LEAN-SOURCE-AUDIT-84.md)。真实 rr_rep_eq_rep、全局 a.e. 延拓与 L2 star 已核对；在真实七项前提及 FoldReadyX/Haar 条件下已给出 BesselUnfold 两结论的纸面推导，未完成同名 Lean 实现及无条件拓扑供给。KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍保留。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
