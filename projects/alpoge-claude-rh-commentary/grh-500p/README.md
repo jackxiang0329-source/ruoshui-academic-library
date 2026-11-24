@@ -535,3 +535,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第五十六批：第293—300章
 
 新增八章：293 DivSet 真实量词、最小多项式度数及专门化；294 正规化代数、标量角及最小覆盖表示；295 可分谱稠密性与 determinant 传递；296 有限 l 群行列式秩估计；297 近常数向量、StepCore 与 DenseGen 迭代；298 权重同余近单位控制及 FamProj；299 统一模幂控制和兼容格塔；300 核心依赖拆分。主入口第19—300章，共282章，前18章未合订。实际 DivWCoreLac 的 Struct/Key 与稠密谱核心仍未闭合；已恢复标量角给最小覆盖表示的结构推论、有限群谱逼近的代数及迭代。CountGen/局部 Plancherel、FamEx/FamWt、实际 CoverExists/Breuil–Kisin、几何、VWin 及严格 Siegel–Weil 的上游仍待审计。第211章等秩反例保留，未确立最终传递依赖。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-38.md](LEAN-SOURCE-AUDIT-38.md)。
+
+## 第五十七批：第301—308章
+
+新增八章：301 Lie 切空间、有限指数与形式指数；302 稀疏 Lie 谱、幂等元及标量对角；303 Lie 包络半单性、幂等元共轭及初等因子；304 形式指数专门化和跨循环谱分离；305 Key 的完整矩阵代数拼合与 DivWCoreLac；306 CountCore 的 Hilbert–Schmidt 界和 CountGen；307 局部小范数谱截取；308 依赖验收。主入口第19—308章，共290章，前18章未合订。与第293–295章合并，在经典代数几何及有限维代数定理输入下，纸面重构 DivWCoreLac（含 Struct/Key、DenseAlg/FinDense、determinant/ProdGen）；真实 SenWLac/LacBridge 与 HTRichEx 的 p-adic Hodge 输入仍待独立核验。CountGen 的维数估计已重构；真实 GlobOp/Planch、Cover/Sep、FamEx/FamWt、CoverExists/Breuil–Kisin、权一几何、严格 Siegel–Weil 局部首项、VWin 及最终公理依赖尚未闭合。第211章等秩反例保留，未确认传递依赖。未执行独立 Lean replay，未确认 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-39.md](LEAN-SOURCE-AUDIT-39.md)。
