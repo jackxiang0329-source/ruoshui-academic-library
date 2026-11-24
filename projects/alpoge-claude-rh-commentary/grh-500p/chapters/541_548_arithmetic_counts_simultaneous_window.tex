@@ -410,6 +410,106 @@ $|E_L(A-w_mB,z)|_l\le l^{-k}$。
 尚未闭合的是 MeasMu 与非零矩的自守来源、分布插值和 Mellin 比较，
 不将本节幂级数识别误作 ZetaUr 的全链证明。
 
+\section{普通 Eisenstein 泛函的边界非消失与算术选择}
+固定模数 $M\ge1$，设 $b(1)=1$，$b$ 为乘法函数，在不与 $M$ 互素的整数上为零。
+对 $p\nmid M$ 假设 $b(p^{j+2})=b(p)b(p^{j+1})-\omega_p b(p^j)$，
+$|\omega_p|=1$，并有 $|b(n)|^2\le Cn$。
+设 $S(s)=\sum_{n\ge1}|b(n)|^2 n^{-1-s}<\infty$ 对 $s>0$ 成立。
+\begin{proposition}\label{prop:eis-positive-542}
+对 $s>0$，$L_b(1+s)=\sum_{n\ge1}b(n)n^{-1-s}$ 绝对收敛，且任意有限好素数集 $P$ 满足
+\[
+ \exp\left(\sum_{p\in P}\frac{|1+b(p)|^2}{p^{1+s}}\right)
+ \le 2(1+1/s)|L_b(1+s)|^2 S(s).
+\]
+\end{proposition}
+\begin{proof}
+绝对收敛由 Cauchy--Schwarz 不等式，绝对值和至多 $\sqrt{S(s)\zeta(1+s)}$。
+固定好素数 $p$，记 $a_j=b(p^j)$，$\alpha,\beta$ 为
+$T^2-b(p)T+\omega_p$ 的根。形式级数递推给
+$\sum_{j\ge0}a_j X^j=((1-\alpha X)(1-\beta X))^{-1}$。
+由 $|a_j|\le\sqrt C\,p^{j/2}$，该级数在 $|X|<p^{-1/2}$ 收敛。
+分子恒为1，不可能在此圆盘有极点，故 $|\alpha|,|\beta|\le\sqrt p$。
+置 $x=p^{-1-s}$，局部平方和满足
+\begin{equation}\label{eq:eis-rankin-542}
+ R_p(x)=\sum_{j\ge0}|a_j|^2 x^j
+ =\frac{1-x^2}{(1-|\alpha|^2x)(1-|\beta|^2x)
+ (1-\alpha\bar\beta x)(1-\bar\alpha\beta x)}.
+\end{equation}
+事实上若 $\alpha\ne\beta$，则 $a_j=(\alpha^{j+1}-\beta^{j+1})/(\alpha-\beta)$；
+平方并求四个几何级数，通分得分子 $1-|\alpha\beta|^2x^2=1-x^2$。
+若两根相等，$|\alpha|=1$，则 $a_j=(j+1)\alpha^j$，两边均为 $(1+x)/(1-x)^3$。
+所有级数在此 $x$ 绝对收敛。记 $L_p(x)=((1-\alpha x)(1-\beta x))^{-1}$。
+对正实乘积取对数，由式\eqref{eq:eis-rankin-542}及 $-\log(1-z)$ 的级数得
+\begin{align*}
+ \log\frac{|L_p(x)|^2R_p(x)}{(1-x)(1-x^2)}
+ &=\sum_{j\ge1}\frac{x^j}{j}
+ \left(1+2\Re(\alpha^j+\beta^j)+|\alpha^j+\beta^j|^2\right)\\
+ &=\sum_{j\ge1}\frac{x^j}{j}|1+\alpha^j+\beta^j|^2
+ \ge x|1+b(p)|^2.
+\end{align*}
+复因子按共轭配对取实对数，避免复对数分支选择。
+坏素数处 $L_p=R_p=1$，右侧局部乘积仍不小于1。
+对包含 $P$ 的所有小于 $Y$ 的素数相乘，利用绝对收敛的 Euler 乘积及非负平方和，令 $Y\to\infty$，得右侧为
+$\zeta(1+s)\zeta(2+2s)|L_b(1+s)|^2S(s)$。
+积分比较给 $\zeta(1+s)\le1+1/s$、$\zeta(2+2s)\le2$，即证。
+\end{proof}
+\begin{corollary}\label{cor:eis-edge-542}
+另设 $sS(s)\le C$（$0<s\le1$），且 $p\equiv-1\pmod M$ 时 $\Re b(p)=0$。
+若 $L_b$ 在实轴 $w\ge1$ 有与右侧级数相容的全纯延拓 $\Lambda$，则 $\Lambda(w)\ne0$。
+\end{corollary}
+\begin{proof}
+命题\ref{prop:eis-positive-542} 取空集即排除 $w>1$ 的零点。
+若 $\Lambda(1)=0$，全纯性给常数 $c>0$ 使 $|\Lambda(1+s)|\le cs$ 对充分小的 $s>0$ 成立。
+因 $p\equiv-1\pmod M$ 必有 $p\nmid M$，且 $|1+b(p)|^2\ge1$，
+命题给任意有限该类素数集 $P$ 的 $\exp(\sum_{p\in P}p^{-1-s})\le4c^2C$。
+固定 $P$ 再令 $s\downarrow0$，得到与 $P$ 无关的倒数和上界。
+但此类素数倒数和发散：例如用第116章的相对素数定理对固定模 $8M$ 的 $-1$ 类，
+其例外修正因 $\beta<1$ 而为低阶项，故计数渐近于 $\operatorname{li}(x)/\varphi(8M)$，
+部分求和给倒数和发散，且该类包含在模 $M$ 的 $-1$ 类中。
+矛盾说明 $\Lambda(1)\ne0$。
+\end{proof}
+源 \texttt{twisted\_lvalue\_ne\_zero\_edge} 对奇权 $k=2e+1$ 采用
+$b(n)=\phi(n)g(n)n^{-e}$（$n\ge1$），$\omega_p=\chi(p)\phi(p)^2$。
+其 Hecke 递推、共轭关系及奇性 $\chi(-1)=-1$ 给上述乘法与虚迹条件；
+Rankin 均方界给 $|b(n)|^2\le Cn$、$sS(s)\le C$，尖点形式扭曲的整延拓给 $\Lambda$。
+于是原权归一化的 $w\ge e+1$ 非消失。
+这些尖点形式、Hecke 与 Rankin 输入仍须逐项文献核验，不能仅由命题推出。
+
+\begin{lemma}\label{lem:eis-choice-542}
+设 $r\ge7$ 为整除 $N$ 的素数，$l\nmid N$ 为素数条件，$e\ge1$。
+给定模 $N$ 字符 $\chi$ 及所需奇偶性 $s_0\in\{1,-1\}$，存在字符 $\theta$ 使
+$\theta(-1)=s_0$ 且 $\theta\chi$、$\theta\chi^{-1}$ 均非主。
+若 $\theta_1,\theta_2$ 为任意两个非主模 $N$ 字符，则存在整数 $c,d>1$，
+均与 $6Nl$ 互素，使 $c^e>1$，并对任意 $n_1\in\{1,-1\}$、$n_2\in\mathbb Z$、$i=1,2$ 有
+$d^2\ne d^{e+1}\theta_i(d)^{n_1}\psi(d)^{n_2}$，其中 $\psi$ 为任意模 $l$ 字符。
+\end{lemma}
+\begin{proof}
+模 $r$ 的乘法群循环，字符中有一个偶字符阶为 $(r-1)/2\ge3$。
+提升到模 $N$ 保持阶数（单位群降模满射）。又模 $r$ 有奇字符，故可先取任意所需奇偶性的 $\theta_0$。
+将 $\theta_0$ 乘以上述偶字符的0、1、2次幂得三个不同候选；禁用的仅 $\chi,\chi^{-1}$。
+\par
+两个真子群的并不能覆盖群：若各取一个在另一子群而不在本子群的元素，其乘积在两者之外；
+若一者包含另一者，则直接取大者外的元素。因此有单位 $u$ 使 $\theta_i(u)\ne1$（$i=1,2$）。
+取 $d\equiv u\pmod N$、$d\equiv1\pmod l$；对2、3中未整除 $Nl$ 的素数另取模该素数为1。
+中国剩余定理允许取 $d>1$，保证与 $6Nl$ 互素且 $\psi(d)=1$。
+若 $e=1$，所需不等式由 $\theta_i(d)^{\pm1}\ne1$；若 $e>1$，两边复绝对值不同。
+取 $c=6Nl+1$ 即得。本证明不需要 $d$ 为素数，源结论也未要求这一点。
+\end{proof}
+普通根选择亦独立：在代数闭的 $l$ 进域中，若 $|t|_l=1$、$|D|_l<1$，
+则 $X^2-tX+D$ 两根中至少一根范数不小于1，另一根因乘积 $D$ 而范数小于1；
+再由两根之和得第一根范数恰为1，第二根范数为 $|D|_l$。
+源 \texttt{UnitRootSplit} 应用于 $t=\chi(l)^{-1}g(l)$、$D=\chi(l)^{-1}l^{2e}$，
+再乘 $\chi(l)$ 得原 Hecke 多项式的单位根。
+
+\paragraph{仍需闭合的特殊值链。}
+\texttt{chapterM\_holds} 取素数 $r>l+6$，将原层 $m=g.M$ 扩为 $N=m(mN_0r)^2$；
+$N$ 与 $l$ 互素，且 $m,N_0,r$ 都整除 $N$。耗尽系数的 Prim 接口来自实际尖点形式扭曲，
+不是从乘法递推自动获得。源 \texttt{chapterM\_of\_level} 还调用
+\texttt{eigF\_value\_ne\_zero}（Rankin 展开及坏处因子）、Atkin--Lehner 转换、
+\texttt{zm\_val\_ne\_zero}（耗尽模型向 Mu 模型转换）。最后 $v=(2/\varphi(N))\,val$ 非零。
+\texttt{measMu\_of\_eig} 的分布相容、有界性、固定有限系数域及插值是另一组证明责任。
+本节闭合边界正性和算术选择，不宣称已重证 Rankin 展开、Eisenstein 泛函或全部 Selmer 消失。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。

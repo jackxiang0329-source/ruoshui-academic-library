@@ -789,3 +789,28 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 纸面新增：lem:pin-moment-542 用超度量不等式直接得 |S_r|=l^(-r)|A|，共同阈值不依赖本原根；A=κ ι⁻¹(v) Σ β_i φ(t_i)t_i^e，非零由源显式见证。四项矩分解、八项附加因子 1-(l+1)^(e+1)，均保留真实自守供给前件。Pin7 的 hNZ 实际从 meas3 经 LawMono.pinOf 传入，meas3 还需分布有界性、有限系数域、Amice 插值、riem0 与限制单位和的比较；未重证这些输入及 chapterM_holds 的 v≠0。lem:pin-coef-542 利用有限扩张的离散赋值和最大范数系数的最小下标，严格区分根处边界识别与内部聚点恒等定理；prop:pin-auto-542 通过完备化中收敛及截断尾界，F=A(B∘P)-u(A∘P)B，P=(1+T)^l−1，比较最低非零系数得 u=1；对固定 m 使用 K(w_m) 而不要求全部 w_m 落入同一有限扩张，恢复每个 k、m≥k、所有 n 的系数同余。独立代数/局部解析部分不使用 GRH。下一轮优先追踪 ordinaryEisensteinEigenfunctional_exists 的 chapterM_holds、MeasMu 的非零矩见证及相应插值定理，而非重复 autoPin 组合。ZetaUr、KatoTwoW、GRH 整体仍未独立闭合。
 
 实际局部 XeLaTeX/latexmk 编译成功，2页，新增引用解析，无缺字、超宽行、未定义引用或重复标签；CJK 字体嵌入及 Unicode 映射通过（PostScript JP），斜体替代警告仍在；第一页已渲染检查。PDF SHA256 af266c0f4ae2c68f04227f643e286b7a2e74bc31ccac7c7bca52ec658ebf0fde，日志 SHA256 1b026a2cb131f39d35cabcafc3219c93eac84761542ef3f88893813f6da92569。仅测试新增片段，非整章、全书、Lean 内核或独立专家验收。贡献为纸面重构与依赖审计。
+
+
+## 统一合稿阶段17（v0.132）：边界非消失与普通根、平滑选择
+
+基线 11c1d1c7a0d224519a8069ef375e92fcbb695015。542章新增一节，541—548章合并文件 blob f9d83b8704d3dd5f352c2d378697b73e51de6b1f，新增片段 blob 1278e6c2b6edb06abcc15b0c3fdb4742676e423d 与实际编译一致。不增章或文件。
+
+| 固定源（7cbf7a0） | blob | 核验 |
+|---|---|---|
+| OrdinaryEisensteinEigenfunctionalExists.lean | 88f9e2320ce505a18e9c769f26c96c59fddac62c | chapterM_of_level、chapterM_holds |
+| TwistedLvalueNeZeroEdgeStatement.lean | 961fe76b3d9a5e8ce7572ea3d8610347cb3dfd74 | 非消失范围 w≥(k+1)/2 |
+| TwistedLvalueNeZeroEdge.lean | 5b31a35e4890ce8549c7cbad6cf234749f90f9d3 | 归一化、Hecke及Rankin输入 |
+| GlobalPositivityIneqMultiplicativeCoeffStatement.lean | 61276a380f014915f2f52a649688d0c8db4b15ba | 有限好素数集正性不等式 |
+| GlobalPositivityIneqMultiplicativeCoeff.lean | c5888304eca5745f93ef01aa321f3c14ad8c76c2 | Euler乘积组装 |
+| LseriesNeZeroReGeOneOfPositivity.lean | 91b57b516f2bab902d21c2e79b7b6020ebb9573c | 边界反证 |
+| UnitRootSplit.lean | ea99fce5e21d31925b72c0b9ea13fa372ea41d16 | 普通根选择 |
+| ExistsCharParityMulNeOneMulInvNeOne.lean | 2bc6e2c4b30d94680ad87fba4100cce8237033eb | 同奇偶三候选 |
+| SmoothingIntegersTwoCharacters.lean | fc52dabdfd0f347a33d9864b3e06c4643aea0c1c | 双字符平滑整数选择 |
+| DepletedNewformPrim.lean | 187e64945301a578024f9d326bce36238424371c | 扩层及耗尽Prim接口 |
+| ExistsHeckeEigenfunctionalDepletedEisensteinNeZe.lean | f7342745bc233f2c625dc2db3a214e578d780f45 | Rankin展开、坏处因子前件 |
+| MuModelProductValueNeZeroOfDepletedStatement.lean | 870d770ff78401acefff5231447fa7713e3dafb5 | Atkin–Lehner后非消失运输接口 |
+| ExistsMuModelMeasureOfEigenfunctional.lean | 279fdccf36f98fb97ca108cd7079a53d3554d43f | measMu_of_eig，分布四项属性 |
+
+数学贡献：prop:eis-positive-542 从系数增长得局部根≤sqrt p；以乘法递推的平方和有理式及实对数展开恢复精确常数2(1+1/s)，不额外假设Ramanujan界。cor:eis-edge-542 保留Rankin均方及延拓前件，固定有限素数集后取s→0，不交换无穷和；模8M的-1类由116章固定模素数定理推得倒数和发散。lem:eis-choice-542 用模r偶字符三候选及两个真核之并，CRT选择整数d（源不要求素性），e=1和e>1分别处理；普通根由超度量三角不等式。chapterM_holds 实际扩层、耗尽系数、非零Eisenstein泛函、Atkin–Lehner、Mu模型、分布属性仍各有证明责任；未将边界非消失条件式结果扩大成一般中心值非消失。下一轮优先核验实际尖点形式输入、Rankin展开及坏处因子，继而审计分布插值。未完成原Lean重放、全局循环或公理审计。
+
+局部XeLaTeX/latexmk退出0，2页，新增引用实际解析，无缺字、超宽行、未定义引用或重复标签；中文字体嵌入及Unicode映射通过（PostScript JP），斜体替代警告仍有。第一页已渲染目视检查。PDF SHA256 e03e0fec6ed1ce13545b9a6adae2444061d18fa023cb208799301781ade04b94，日志 SHA256 d51044230eba097d6142dc62b0f32e84406236af10bd63ede63946a4220f0936。非整章、全书、Lean内核或独立专家验收。GRH整体仍未独立验证。
