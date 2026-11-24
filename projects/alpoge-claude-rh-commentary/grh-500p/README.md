@@ -483,3 +483,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第四十三批（2026-11-24）：第189—196章
 
 基线 839100a1f7f6b082665881a5863b4465e419d540。新增八章：189 Witt 分解及真实 SiegelSetUnitary 覆盖、紧共轭、Haar 支配接口；190 根指数、锥积分精确常数、必要充分条件与尾界；191 有限 adelic 分母与各向异性格点和；192 在约化输入下 SW1a1/a2 非紧绝对积分、多列稳定范围；193 实际 IsotropicLatticeCount 的有限性、球装填大尺度与小半径 R^((2M−2)D) 平均估计；194 局部 Fourier 连续密度及实 RapidDecay 逼近；195 好处残域计数、零纤维递推与 Euler 收敛；196 Gram 微分满射、局部纤维及非退化轨道。主入口第19—196章，共178章，前18章未合订。实际 SiegelSetUnitary 的约化叶引理明确保留为输入；SW1a1/a2 和 IsotropicLatticeCount 为依赖该输入的纸面证明。SW1b1 已推进局部密度及 Euler 收敛，但全球平均恒等式未闭合；SW1b2/c1/c2/c3、实际 Theta kernel 识别、GL3 三素数排除集合、上同调谱匹配仍待重构。未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-25.md](LEAN-SOURCE-AUDIT-25.md)。
+
+## 第四十四批（2026-11-24）：第197—204章
+
+基线 dc1d8c57f2b012d826f72f3b85357fb977c2c683。新增八章：197 自由框架开稠密与 Witt 延拓、分裂代数；198 Gram 自由纤维族逐目标存在唯一、连续性与非退化紧集有限性；199 源目标 Haar 尺度与局部归纳 |t|^(-n)；200 好处整 etale 自对偶格、整轨道及非退化 Euler 因子；201 adelic 轨道满射、稳定子和 Landherr 局部整体；202 轨道展开与体积比；203 Tamagawa 收敛因子及有理相对顶形式归一、非退化非负纯积平均；204 零纤维的分裂非自由零测、primitive 可和性、幺幂稳定子及 IsDxDq0 柱集唯一性与条件式零目标平均。主入口第19—204章，共186章，前18章未合订。Witt 延拓、Landherr、经典单位ary群与幺幂群 Tamagawa 数及半直积归一为显式外部输入，未独立重证。非退化 SiegelWeilPureFormula 和单向量非零/零目标平均在这些经典输入及测度匹配下获得纸面推导，不等于独立 Lean 内核验证。一般 Gram 连续密度尾控制、退化多列纤维、Siegel 约化叶引理、实际 Theta kernel、GL3 三素数排除集和上同调谱匹配仍待重构。未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-26.md](LEAN-SOURCE-AUDIT-26.md)。
