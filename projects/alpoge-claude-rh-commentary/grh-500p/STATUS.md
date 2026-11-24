@@ -510,3 +510,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第四十七批：第221—228章
 
 新增八章：221 实际分圆 BB 例外集合与三素因子界；222 奇/二进素数幂单位根计数；223 ChoiceCount 实际交集基数及不交选择；224 NormOne 整数范数识别与 ShortNorm 条件下两素数；225 第三水平素数真实短区间与模 N(g₁g₂)^2 同余；226 primeToPart 投影与同一不可约因子碰撞界；227 IsGood 的不可约与指定谱排除；228 有限可解商限制不可约（经典 Jordan 定理输入）。主入口第19—228章，共210章，前18章未合订。实际 BB 基数数学义务已补齐；ShortNorm 源 theorem 已定位，但完整解析证明尚未独立重构。真实 IsGood 质量概率、跨因子碰撞、局部 Langlands/惯性谱、Theta 与上同调匹配仍待推进。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-29.md](LEAN-SOURCE-AUDIT-29.md)。
+
+## 第四十八批：第229—236章
+
+新增八章：229 平方自由标签次概率总质量、固定因子与置换循环型支配；230 同/跨因子碰撞常数23；231 指定值去主分量避开；232 不变子集权4/8及7/8界；233 大素数次数因子的显式初等下界；234 Good 标签族五类坏事件与完整质量下界；235 条件式局部系列权、卷积坏权桥；236 真实最终入口与剩余工作清单。主入口第19—236章，共218章，前18章未合订。有限域标签质量数学义务已推进至 GoodSquarefreeLabelTuplesWeightGe；SeriesRepresentationWeightLowerBound、实际秩比较、局部 Langlands/惯性/Galois 行、Theta lift、几何实现与上同调、VWin/base change 和最终拼合仍待独立重构。最终入口实际依赖 geoOne_holds 与 tLiftK，未验证全传递依赖或等秩反例影响。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-30.md](LEAN-SOURCE-AUDIT-30.md)。
