@@ -675,3 +675,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十一批：第573—580章
 
 新增八章：573 ramp Mellin 变换；574 非主字符对数导数；575 模1主字符正则化；576 差商延拓与实部1非消失输入；577 Laplace 逐阶微分；578 Level 与正权字符族识别；579 CoreAtH 指数吸收；580 VVle 除性预算与 TopG 九组共同条件。主入口第19—580章，共562章，前18章未合订。固定17个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-73.md](LEAN-SOURCE-AUDIT-73.md)。Mellin 和 Landau 导数矩机制已展开，实部1非消失及 zeta Laurent 理论为标准独立输入，尚未验证其 Lean 公理闭包。确认 TopShape/TopShapeAlt 的实际组装和 Cabs=2,C0=3,eD=2,eL=0，保留 ch_core、ch_top、LinkDIVt、LinkGLOBAL、Green、设计供给及其他底层几何证明义务。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十二批：第581—588章
+
+新增八章：581 商群字符与余类分布；582 主机本原字符及权重；583 加权 ramp Lipschitz；584 有限傅里叶平衡及 ch_top；585 厚薄权重及子群平均；586 逐字符移动；587 SizeWindows 误差归一化；588 除性核行列投影与 LinkMu。主入口第19—588章，共570章，前18章未合订。固定13个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-74.md](LEAN-SOURCE-AUDIT-74.md)。明确 26 与 3eps/8 指数余量的来源，保留 SZ.T1--T4、each_unit_bound_statement、errX5at_le、局部素数分类、ThinScales、底层除性核及几何输入。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
