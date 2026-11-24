@@ -562,3 +562,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第六十批：第325—332章
 
 新增八章：325 BK period 非零性；326 Frobenius 整性与双侧极点；327 Witt 饱和闭性；328 Link cocycle 及 IsCr 下降；329 Mittag–Leffler 与 Eisenstein 有限商紧性；330 IsBeta 下降及 de Rham 比较；331 crystalline defect 消失及不变基；332 闭性入口和未闭合义务。主入口第19—332章，共314章，前18章未合订。本轮在明确标准 tilt/Witt、真实 period 与 link 输入下重构双侧极点、饱和闭性、cocycle 可除性、稳定像、IsDR/IsCr 下降及 Frobenius defect 消失。统一 height frame 存在、极限 etale 基及饱和格自由基、统一 Link 指数、beta 分母与 invariant lift、Frobenius section 和实际 period 比较仍待完整验证；权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 及最终公理依赖仍未闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-42.md](LEAN-SOURCE-AUDIT-42.md)。
+
+## 第六十一批：第333—340章
+
+新增八章：333 semistable seed 入口与 height 调整；334 Hodge 适配基双侧整除；335 étale 基拼接与极限 Frobenius；336 稳定像可逆基与饱和格自由性；337 period 系数理想与统一 Link 指数；338 beta 分母及归一化唯一性；339 Frobenius section 收敛迭代；340 闭性依赖验收。主入口第19—340章，共322章，前18章未合订。重构了真实高度调整、PID 剩余基提升、统一右逆下降和 CrisSec.core 等代数机制；保留初始 semistable frame、单层 étale 基、ML 公共子模、limitVector 整性、TopBasis 与 period 比较等真实输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍未闭合。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-43.md](LEAN-SOURCE-AUDIT-43.md)。
