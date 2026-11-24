@@ -8,8 +8,12 @@
 
 ## 编译
 
-复用仓库 ElegantBook 4.7、lecture-notes/layout.tex 与 common/cover.pdf。在仓库根目录执行 make selected-exercises-upper 或 make selected-exercises-lower。需要 XeLaTeX、latexmk 及仓库既有模板依赖；本批尚未进行实际 ElegantBook 编译验收。
+复用仓库 ElegantBook 4.7、lecture-notes/layout.tex 与 common/cover.pdf。在仓库根目录执行 make selected-exercises-upper 或 make selected-exercises-lower。需要 XeLaTeX、latexmk 及仓库既有模板依赖；实际 ElegantBook 编译验收仍待完成。
 
 ## 范围
 
-原书上册第 1--9 章（数列极限至多元微分学应用），下册第 10--16 章（多重积分至 Fourier 分析）。累计录入 755 个原书一级题号（上册 407、下册 348），具体题号和缺口见进度与来源索引；其余待逐页处理。不将扫描原件提交仓库。
+原书上册第 1--9 章（数列极限至多元微分学应用），下册第 10--16 章（多重积分至 Fourier 分析）。累计录入 755 个原书一级题号（上册 407、下册 348），具体题号和缺口见进度与来源索引；现有扫描可核验的题目已全部录入，仅缺第12、37题，尚待原书缺失页。不将扫描原件提交仓库。
+
+## 审校与复现
+
+运行 `make selected-exercises-check` 进行结构检查，运行 `make selected-exercises-verify` 在检查通过后编译两册。详见 [第三十二批审校记录](qa/REVIEW-032.md)。静态检查不等同于数学终审或实际编译成功。

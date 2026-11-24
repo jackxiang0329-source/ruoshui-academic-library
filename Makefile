@@ -58,3 +58,11 @@ graduate-entrance-algebra:
 selected-exercises-upper selected-exercises-lower: selected-exercises-%:
 	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) \
 		-outdir=build/$@ books/selected-exercises-solutions/$*/main.tex
+
+.PHONY: selected-exercises-check selected-exercises-verify
+selected-exercises-check:
+	python3 books/selected-exercises-solutions/qa/check_source.py
+
+selected-exercises-verify: selected-exercises-check
+	$(MAKE) selected-exercises-upper
+	$(MAKE) selected-exercises-lower
