@@ -455,3 +455,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第三十六批（2026-11-24）：第139—144章
 
 基线 a9e413ced757d2bfbe0c9263c18122947de301ce。新增6章：139 实赋范空间装填、代数整数平均模计数（维数为域次数）、Ms_min 与 PackingCountBound；140 LayerCakeSumBound 精确阶乘积分、GaussianLatticeSumShiftLe（引用标准 Poisson）、PeriodicUnfolding；141 Fock 单/多变量正交、非负扩展积分 Parseval、TranslateNormIdentity；142 BlockOperatorNormBound、WeightedBlockNormBound、ParsevalFrame、有限 Fourier 与 JetsProductBound；143 分式理想范数、AM–GM、双陪集有限性、整 Gram 行列式、Ms_explicit 与 M_log_explicit 常数；144 WGIntegral、WeightedSumIntegralFormula、Lipschitz、TwInjective、二进实偶字符分类及 zeta/chi8 无实零。固定源码目录实际定位 HookFormulaTorsion 下多个此前同名路径404的证明文件；详见 LEAN-SOURCE-AUDIT-18.md。主入口第19—144章，共126章，前18章未合订。实际 GL3 三素数排除集合与分离几何的识别、真实谱算子积分匹配、Theta 和上同调仍未闭合；不以抽象装填或 Fock 恒等式替代。未重读原PDF、未独立 Lean kernel replay、未确认 XeLaTeX。
+
+## 第三十七批（2026-11-24）：第145—150章
+
+基线 3a2b71c2e3965692add49dd8465911a4906eb402。新增6章：145 InterlacingSeparation，精确平衡量 B0、互斥移位区间、非零整数分离值及 Weyl 乘积、InterlacingLogSquareBound；146 HookLengthFormula 的逐行整数补集证明及 HookProductBounds；147 LargestPlaceHookBound/ThinPlaceHookBound 的显式常数，保留 logOmega 正负；148 MeanLogNormBound 和 ZetaBoundApplication 的逐处预算；149 Sqm_from 与 PropZ_i 的完整数值合成，负主项不乘 m；150 PropZ_ii、PropZ_iii、PropZ_tail 的平均/最大斜率和正分母归一化，统一常数只依赖 C0。主入口第19—150章，共132章，前18章未合订。上述 PropZ 仅为源给定局部范数、斜率和 Numbers 前提下的算术结论；真实表示的分支系数、局部谱算子、三素数排除集合和 Theta/上同调的模型识别未闭合。未重读原PDF、未独立 Lean kernel replay、未确认 XeLaTeX。详见 LEAN-SOURCE-AUDIT-19.md。
