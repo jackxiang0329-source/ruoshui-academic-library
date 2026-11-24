@@ -510,6 +510,143 @@ $N$ 与 $l$ 互素，且 $m,N_0,r$ 都整除 $N$。耗尽系数的 Prim 接口�
 \texttt{measMu\_of\_eig} 的分布相容、有界性、固定有限系数域及插值是另一组证明责任。
 本节闭合边界正性和算术选择，不宣称已重证 Rankin 展开、Eisenstein 泛函或全部 Selmer 消失。
 
+\section{Rankin 展开的绝对收敛与非零局部因子}
+以下统一固定奇权 $k=2e+1$，$e\ge1$。源 \texttt{CF} 已含
+$|f(x+iy)|^2y^k\le C$ 的全局尖点界；不把这个条件从形式系数递推中推出。
+\begin{lemma}\label{lem:rankin-mean-542}
+若 $f(z)=\sum_{n\ge0}g(n)e^{2\pi inz}$ 为上半平面全纯的 Fourier 展开，
+且满足上述尖点界，则 $g(0)=0$，并存在 $D_1,D_2$ 使
+\[
+ |g(n)|^2\le D_1n^k,\qquad
+ \sum_{n\ge1}\frac{|g(n)|^2}{n^{k+s}}<\infty\ (s>0),\qquad
+ s\sum_{n\ge1}\frac{|g(n)|^2}{n^{k+s}}\le D_2\ (0<s\le1).
+\]
+\end{lemma}
+\begin{proof}
+固定 $y>0$，Fourier 展开在该水平线一致绝对收敛；Parseval 给
+$\sum_{n\ge0}|g(n)|^2e^{-4\pi ny}\le Cy^{-k}$。
+置 $D=C(4\pi)^k$、$t=4\pi y$。令 $t\to\infty$ 得 $g(0)=0$；
+取 $t=1/n$ 得 $D_1=\exp(1)D$。
+对块 $2^j\le n<2^{j+1}$，取 $t=2^{-j}$，该块的平方和至多
+$\exp(2)D2^{jk}$。故 Dirichlet 平方和至多
+$\exp(2)D/(1-2^{-s})$。当 $0<s\le1$，函数 $1-2^{-s}$ 凹，
+大于等于连接端点的直线 $s/2$，可取 $D_2=2\exp(2)D$。
+\end{proof}
+这直接恢复 \texttt{rankin\_mean\_square} 的三项界，甚至不需要 Rankin--Selberg 解析延拓。
+若由实际模形式取得 CF，还须验证其全局尖点界与 Fourier 展开。
+
+\begin{proposition}\label{prop:rankin-dirichlet-542}
+假设 $g$ 满足引理\ref{lem:rankin-mean-542} 的结论以及 Hecke 关系
+\[
+ g(m)g(n)=\sum_{d\mid(m,n)}\chi(d)d^{2e}g(mn/d^2),\qquad m,n\ge1.
+\]
+设 $\chi,\psi,\theta$ 为 Dirichlet 字符（允许非本原），
+$b(n)=\sum_{uv=n}\psi(u)u^{e-1}\theta(v)$。
+记 $L(a,z)=\sum_{n\ge1}a(n)n^{-z}$。对 $s>0$ 有
+\begin{align*}
+ &L(\chi\psi\theta,e+1+2s)L(gb,2e+s)\\
+ &\qquad=L(\psi g,e+1+s)L(\theta g,2e+s),
+\end{align*}
+且各级数绝对收敛。
+\end{proposition}
+\begin{proof}
+Cauchy--Schwarz 以平方和指数 $2e+1+s$ 给
+$\sum |g(n)|n^{-e-1-s}<\infty$（另一平方和为 $\zeta(1+s)$）。
+因 $2e+s\ge e+1+s$，第二个扭曲也绝对收敛。
+由 $|b(n)|\le n^{e-1}\tau(n)$，同样应用 Cauchy--Schwarz，
+另一平方和为 $\sum\tau(n)^2n^{-1-s}\le\zeta(1+s)^4$；
+此处 $\tau(p^j)^2=(j+1)^2\le\binom{j+3}{3}$，逐素数相乘。
+所以 $L(gb,2e+s)$ 绝对收敛。把右侧乘积代入 Hecke 关系，再写 $m=du,n=dv$，
+每个三元项的 $d$ 次幂恰为 $d^{-e-1-2s}$，其余项为
+$\psi(u)\theta(v)g(uv)u^{-e-1-s}v^{-2e-s}$。
+展开后的绝对值和由 $\zeta(e+1+2s)\sum |g(n)|\tau(n)n^{-e-1-s}$ 控制，
+后一个和已由上述 Cauchy--Schwarz 证明有限。因此可以任意重排，按 $uv$ 合并即得左侧。
+\end{proof}
+源 \texttt{rankin\_dirichlet\_series\_identity\_hecke} 的指数完全一致。
+若 $b(ln)=\theta(l)b(n)$（因为 $\psi(l)=0$），将 $g$ 的共轭系数列施以 $V_l$，
+即将 $g(n)$ 替为 $g(n/l)$（$l\mid n$ 时），则相应 Dirichlet 和乘以
+$\theta(l)l^{-2e-s}$。这一步是绝对收敛级数的换元，不是对特殊值的形式操作。
+
+\begin{lemma}\label{lem:rankin-root-542}
+设 $l$ 为素数且 $l\nmid N$，$g(1)=1$，并满足上述 Hecke 关系及系数界。
+设 $\alpha+\beta=\chi(l)^{-1}g(l)$，$\alpha\beta=\chi(l)^{-1}l^{2e}$，
+在固定的 $l$ 进嵌入下 $|\alpha|_l=1$。任意单位根 $\zeta$ 满足
+\[
+ \alpha\ne\zeta,\qquad\beta\ne l\zeta,\qquad\alpha\ne l^j\zeta\quad(j\ge1).
+\]
+\end{lemma}
+\begin{proof}
+令 $c_n=\chi(l)^{-n}g(l^n)$，则 $c_0=1,c_1=\alpha+\beta$，
+$c_{n+2}=(\alpha+\beta)c_{n+1}-\alpha\beta c_n$。
+故 $\sum c_n X^n=1/((1-\alpha X)(1-\beta X))$。
+由系数界该级数在 $|X|<l^{-(e+1/2)}$ 收敛，分子无零，
+所以两根复绝对值均不超过 $l^{e+1/2}$。
+若 $\alpha=\zeta$，则 $|\beta|=l^{2e}>l^{e+1/2}$，矛盾。
+另一方面 $|\beta|_l=l^{-2e}$，而 $|l\zeta|_l=l^{-1}$；
+$|l^j\zeta|_l=l^{-j}<1$。后二结论即得。
+\end{proof}
+这里第一个排除使用复绝对值，不是从普通根的 $l$ 进单位性推出。
+\paragraph{Rankin 特殊值接口。}
+源 \texttt{RankinValuesAtZero} 对 $s>0$ 的展开（仍以实际 unfolding 为前件）给
+\[
+ I(s)=\frac{\Gamma(2e+s)}{(4\pi)^{2e+s}}
+ L(\psi g,e+1+s)L(\theta g,2e+s).
+\]
+由上一节边界非消失且 $2e\ge e+1$，两因子右极限 $v_1,v_2$ 非零；
+Gamma 因子在 $s=0$ 正且连续。若源积分极限定理成立，则
+$P=I(0)=\Gamma(2e)(4\pi)^{-2e}v_1v_2\ne0$，$V_l$ 支为 $\theta(l)l^{-2e}P$。
+源初始 Petersson 泛函的非零条件化为因子 $l\theta(l)-\beta$ 不为零，
+由引理\ref{lem:rankin-root-542} 保证。实际积分展开、权2 Eisenstein 格点和的收敛与积分极限尚未在此证明。
+
+\section{耗尽算子及 Atkin--Lehner 的非消失传递}
+\begin{lemma}\label{lem:rankin-dep-542}
+在形式 $q$ 级数环定义 $U_l(\sum a_nq^n)=\sum a_{ln}q^n$、$V_l F=F(q^l)$、
+$\mathrm{dep}=1-V_lU_l$。则
+\[
+ U_l(FV_lG)=(U_l F)G,\qquad
+ U_l(\mathrm{dep}F\,\mathrm{dep}G)=U_l(FG)-(U_l F)(U_l G).
+\]
+\end{lemma}
+\begin{proof}
+第一式比较第 $n$ 个系数，两边均为 $\sum_{j=0}^n a_{l(n-j)}b_j$。
+又 $U_lV_l=1$，展开第二式的四项并应用第一式即得（含常数项）。
+\end{proof}
+若线性泛函 $\lambda$ 在相关模形式上满足 $\lambda U_l=\alpha\lambda$，
+$U_lF=tF,U_lG=G,\alpha\ne0$，则在耗尽乘积的模形式资格成立时，
+$\mathrm{val}=\alpha^{-1}\lambda U_l(\mathrm{dep}F\,\mathrm{dep}G)
+=(1-t/\alpha)\lambda(FG)$。
+故当 $t=\theta(l)$，$\lambda(FG)\ne0$，引理\ref{lem:rankin-root-542} 保证其非零。
+对主字符 $\psi$，源 \texttt{good\_one} 另用 $B$ 与 $V_l B$：令
+$\eta=(\theta\chi)^{-1}(l)$，$A=\lambda(FB)$，$A'=\lambda(FV_lB)$。
+由 $\alpha A'=\theta(l)A$，初始非零线性组合蕴含 $A\ne0$。
+于是 $\lambda(F(B-\eta l^e V_lB))=(1-l^e\chi(l)^{-1}/\alpha)A\ne0$。
+该额外因子同样由引理\ref{lem:rankin-root-542} 排除；非主字符分支不使用这一修正。
+形式恒等式并不保证各 Eisenstein 级数的模形式资格或常数项匹配，仍须实际证明。
+
+\paragraph{Atkin--Lehner 归一化。}
+取整数 $a,b,c,d$ 使 $Nad-lbc=1$，令
+$W=\left(\begin{smallmatrix}Na&b\\Nlc&Nd\end{smallmatrix}\right)$。
+直接计算 $\det W=N$，$W^2=N\gamma$，其中
+$\gamma=\left(\begin{smallmatrix}Na^2+lbc&b(a+d)\\Nlc(a+d)&Nd^2+lbc\end{smallmatrix}\right)$
+属于 $\Gamma_0(Nl)$（行列式为1）。源 \texttt{slz} 的因子为
+$(\det W)^{k-1}(W_{21}z+W_{22})^{-k}$，故权相加时
+$\mathrm{slz}_{k_1+k_2}(W)(FG)=N(\mathrm{slz}_{k_1}(W)F)(\mathrm{slz}_{k_2}(W)G)$；
+标量矩阵 $NI$ 的作用为 $N^{k-2}$，不是通常归一化的1。
+设源四个 Eisenstein 形式 $E_1,E_2,F_1,F_2$ 的 slash 变换给
+$\mathrm{slz}_{2e+1}(W)(F_1F_2)=K E_1E_2$，$K\ne0$。
+记 $u=\chi^{-1}(l)$、$t=\theta(l)$，原泛函的 $U_l$ 本征值为 $\alpha$，
+新泛函的本征值为 $u\alpha$，且 $\lambda'(F_1F_2)=K\lambda(E_1E_2)$。
+若两积的 $U_l$ 分量分别为 $(t,1)$ 与 $(1,ut)$，则由耗尽引理
+\[
+ \mathrm{val}'=(1-ut/(u\alpha))K\lambda(E_1E_2)=K\mathrm{val}\ne0.
+\]
+这给 \texttt{zm\_val\_ne\_zero} 的末端代数机制，注意其源字符为 $\chi$，
+第542章前一节的 \texttt{chapterM\_of\_level} 调用时传入 $\chi^{-1}$，
+所以最终本征值是 $\chi(l)\alpha$。
+实际 slash 的 Eisenstein Fourier 变换、Hecke 交织、Sturm 截断与异字符零延拓
+仍是源 \texttt{eigAll\_of\_atkinLehner} 的输入。上述证明不将形式级数恒等式
+冒充这些解析及模形式定理，也不声称 $\mathrm{MeasMu}$ 或 Kato 消失已整体闭合。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。

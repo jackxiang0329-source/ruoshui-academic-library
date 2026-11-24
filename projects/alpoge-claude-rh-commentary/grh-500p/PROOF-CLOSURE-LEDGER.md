@@ -814,3 +814,24 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：prop:eis-positive-542 从系数增长得局部根≤sqrt p；以乘法递推的平方和有理式及实对数展开恢复精确常数2(1+1/s)，不额外假设Ramanujan界。cor:eis-edge-542 保留Rankin均方及延拓前件，固定有限素数集后取s→0，不交换无穷和；模8M的-1类由116章固定模素数定理推得倒数和发散。lem:eis-choice-542 用模r偶字符三候选及两个真核之并，CRT选择整数d（源不要求素性），e=1和e>1分别处理；普通根由超度量三角不等式。chapterM_holds 实际扩层、耗尽系数、非零Eisenstein泛函、Atkin–Lehner、Mu模型、分布属性仍各有证明责任；未将边界非消失条件式结果扩大成一般中心值非消失。下一轮优先核验实际尖点形式输入、Rankin展开及坏处因子，继而审计分布插值。未完成原Lean重放、全局循环或公理审计。
 
 局部XeLaTeX/latexmk退出0，2页，新增引用实际解析，无缺字、超宽行、未定义引用或重复标签；中文字体嵌入及Unicode映射通过（PostScript JP），斜体替代警告仍有。第一页已渲染目视检查。PDF SHA256 e03e0fec6ed1ce13545b9a6adae2444061d18fa023cb208799301781ade04b94，日志 SHA256 d51044230eba097d6142dc62b0f32e84406236af10bd63ede63946a4220f0936。非整章、全书、Lean内核或独立专家验收。GRH整体仍未独立验证。
+
+
+## 统一合稿阶段18（v0.133）：Rankin 绝对收敛、局部因子及耗尽运输
+
+基线 9359a7b4b99282736ff6af17d5643300a231cffa。542章新增两节，541—548章合并文件 blob 506d91cac3b89658f2b0afa49b6c648c3f46aceb，片段 blob b8604db5e9c43a8fd6e323e099a05c6f5c492fdb 与实际本地编译源码一致。保持708章，不增加文件。
+
+| 固定源（7cbf7a0） | blob | 核验 |
+|---|---|---|
+| RankinMeanSquareCuspForm.lean | 24c70dce3ae0d6c9a6cffecf37c272a098e5ac40 | CF 尖点界、Parseval 与平方和 |
+| RankinDirichletSeriesIdentityHeckeStatement.lean | 4ca2add1888ab4ee454c88326603802f82d1b169 | Hecke 双重级数恒等式及指数 |
+| HeckeRootsNePrimePowMulRootOfUnity.lean | 158a70467bf9d31bd456bc02f1162ff481cca3e1 | 三个坏处因子 |
+| RankinValuesAtZero.lean | 7631d3b9932b89d4a3757e88a6cf930ba332d9af | e+1、2e 两个特殊值及 V_l 支 |
+| RankinUnfoldingPeterssonEisensteinLatticeSumStatement.lean | bbe0eaf86f05c4ad12074086895025d8f0adc058 | 实际展开前件 |
+| RankinIntegralTendstoAtZeroStatement.lean | c22c272bcc84451100ebb6271032de1b7681a2b9 | 积分极限前件 |
+| DepletedEisensteinProductValueNeZeroOfRankin.lean | 9dce1fd43b1c9d056b8a135504cce1d46f95730d | 主字符与非主字符耗尽分支 |
+| MuModelProductValueNeZeroOfDepleted.lean | 762d6cf2b3d711cd411b6d59c874ba18f5800939 | W^2=Nγ、val'=Kval |
+| EigenfunctionalAllCharactersOfAtkinLehner.lean | 431830d3dc02c247fdbcc28a947ad6cbb294e7d9 | slash、Hecke 交织、Sturm 与异字符消灭接口 |
+
+数学贡献：lem:rankin-mean-542 在源 CF 全局尖点界下用 Parseval 给 D=C(4π)^k，D1=exp(1)D、D2=2exp(2)D，优于原3倍几何常数。prop:rankin-dirichlet-542 在 Hecke 关系和均方界下用 Cauchy–Schwarz、τ²≤d4 及 m=du,n=dv 完成绝对重排；d 指数−e−1−2s，V_l 换元乘 θ(l)l^(−2e−s)。lem:rankin-root-542 区分复根界 l^(e+1/2) 和 l 进单位性，排除 α=ζ、β=lζ、α=l^jζ，j≥1。源 Rankin 两特殊值 e+1、2e 均落在132边界非消失范围，实际 unfolding 与积分极限仍是前件。lem:rankin-dep-542 逐系数证明 U_l(FV_lG)=(U_lF)G、U_l(depF depG)=U_l(FG)−(U_lF)(U_lG)，含常数项；主字符额外因子 1−l^eχ(l)^−1/α，非主不需。Atkin–Lehner 的 det W=N、W²=Nγ、源 slz 标量 NI 因子 N^(k−2) 与乘积 det W 因子，条件式末端 val'=Kval；chapterM_of_level 的 χ 与 zm_val_ne_zero 的 χ 互逆，最终本征值 χ(l)α。未声称证明实际 Eisenstein 模形式、积分展开/权2格点和收敛及极限、slash Fourier 变换、Hecke 交织、Sturm 截断、异字符零延拓。下一轮优先追踪 RankinUnfoldingPeterssonEisensteinLatticeSum、RankinIntegralTendstoAtZero 的真实分析论证，尤其权2情形。全局公理及循环检查尚未完成。
+
+局部 XeLaTeX/latexmk 退出0，3页，新增内部引用真实解析，无缺字、超宽行、未定义引用或重复标签。字体嵌入及 Unicode 映射通过（PostScript JP），CJK 斜体替代警告仍有。第一页目视检查；最后修订明确 l 为素数及新泛函本征值。最终 PDF SHA256 a112fe5e15c2ff69606c3bea889460db7d1c7d984577023db51b292d5301450b；日志 SHA256 a8937daa98434f80179128b89d082f191c763584e0c01d06781c4ce66e7ca523。仅片段编译，非全章、全书、Lean 内核重放或专家验收。GRH 整体仍未独立验证。
