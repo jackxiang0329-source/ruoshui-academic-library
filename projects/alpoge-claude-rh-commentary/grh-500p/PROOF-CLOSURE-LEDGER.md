@@ -722,3 +722,24 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 两条引理分别证明非空同核轨道沿系数嵌入双射（用固定见证的整数幂），以及正范数乘积不等式取负对数的方向。PropGK 的整数 D_p 必须先于剩余特征 l、闭包、系数环及表示族选定。双素数命题按 l=p 与 l≠p 分组，分别使用 D_{p'}、D_p，不需两整数互素；常数2与源 CorGK 一致。不把整数赋值预算当作 NumberU3U 的非零证书供给。KatoTwoW 仅覆盖 Used、附着及 WitAQ 的双支结论；其自身、刚性、NumberU3U 非消失、coefIndep、Frobenius 迹目标识别仍待独立核验。非空轨道见证不可删除。redAll 上游尚未在本轮展开。
 
 局部 XeLaTeX/latexmk 退出0，2页；新增内部引用实际解析，无缺字、超宽行或重复标签；字体斜体替代警告仍在。第一页渲染目视检查。PDF SHA256 b15805e8c31952a8c4c6fbc838a3ecf2ef70c0dac068446493bc07d38cc30601，日志 SHA256 e274bc5a2b2ebcafd1b1692760fa29e8300c74ce8a2ad5445fe4a02f7badb4c1。仅测试新增片段，不是全章、全书或 Lean 编译。下一轮优先追踪 NumberU3U 的整族 Frobenius 非消失证书，及 KatoTwoW 的 twoS、WitAQ、LocQ 真实前件；不得用本节组合冒充深层证明。未完成 GRH 独立验证。
+
+
+## 统一合稿阶段14（v0.129）：统一 Frobenius 迹证书与 Kato 前提隔离
+
+基线 646a9f2f109017a04b792b842d249865c9eb9ea8。在542章末追加两节，541—548章合并文件 blob 3d4a8f1d424de1f7dd49954bd1b9af6e1d2c576d，新增片段 blob 9206f498a1fde1a46858bffbb00bc39328cec6a7 与本地编译源码一致。其余章节不变，不新增章或文件。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| NumberU3US.lean | b31b9a1b9f3e84a792e915f864c681034c9eb258 | NumberU3U_s 的全部量词、Adm3U_s、OneCharU_s |
+| KeepNumU.lean | a6575d1cde8b7fa3d393f739d9b9f0e3e7b22ba7 | 两类迹数据拼合、常数及未闭合前件 |
+| Classifies.lean | 6a79b362efaef184a302c96e631e34613abd8f49 | TrData、Classifies、带标签不交并 |
+| EisensteinTraceDifferenceLogBound.lean | 8a55cbfdf728181e437f826fca2927d454bcc096 | 迹差非零、整性及对数界 |
+| FrobeniusTraceNormNonzeroLogBound.lean | f668c92985c3f460cc8d179e2da941b24d19dfa4 | prop:trace-certificate-542 |
+| ExistsIntEqProdOfGaloisPermutedIntegral.lean | ffb9d33215ac16f9f4b466db71f61e76a8c3af5e | 有限正规扩张固定域与整性 |
+| AdicNormProdLeProdOfInjectiveClasses.lean | e47d9f0941ea6c660ae72a937b15c6d0c5ded1c0 | 单射子乘积不等式 |
+| EHostNumberU.lean | f57281a04437bd5c364ff52e68efa331d27283da | NumberU3U 为 HostNumber 的真实输入，未重证主机接口 |
+| SphAtTw.lean | 6d17b39eca35cd05618e8a7d52d9997a3bbee738 | twoS、圆分扭曲运输及 VanishOrdL 来源 |
+
+数学结论：令 a=q^e≥7，F=a t-z-a-a²z⁻¹，0<a²−4a−1≤|F|≤2a²，且 F 整。两族指标在复域自同构下置换，有限正规扩张固定域给全乘积 D 为有理代数整数，非零；log|D|≤|O||S|(2e log q+1)。l∤q 时 |a|_l=1，每个代数整数的 l 进范数≤1，分类单射保证保留因子不重复。D 先于剩余素数与表示族构造。两类计数输入的参数 c=5(c1+c2 dK^A2)，A=A1+A2+1；虚二次域 q=p^f、f≤2。此证明不提供实际 TrData 的存在性、所有共轭的归一化迹界或分类完备性。KatoTwoW 的 WitAQ 不直接等同 SphAt，twoS 经 LitCoh、SrcS、Final.zetaUr 及 VanishOrdL；仅证明有限圆分扭曲条件的稳定，不声称 Selmer 消失已独立证明。后续优先追踪 zetaUr、SrcS 以及 CM/有理域本征系统计数的真实上游。无 GRH 调用于本轮代数证明，未进行全局循环及 Lean 内核验证。
+
+局部编译：新增两节实际 XeLaTeX/latexmk 退出0，共2页，内部引用解析，无超宽行、缺字、未定义引用或重复标签；CJK 字体斜体替代警告仍存在，PDF 字体嵌入及 Unicode 映射通过（PostScript 名 JP）。第一页已渲染目视检查。PDF SHA256 56a3d8ed954057f59094372d83f98aa20d0c4166d22c4ee90b04bb362af72790；日志 SHA256 c0a0025ef60fef5f0764f6ec26f80b02e0be499ac10bc6bbdf1cc9acd8ecb1c5。非整章、全书或 Lean 编译，独立专家复核未进行。贡献为纸面重构及依赖隔离，GRH 整体未独立验证。

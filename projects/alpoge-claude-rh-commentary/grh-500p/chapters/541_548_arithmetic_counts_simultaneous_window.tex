@@ -157,6 +157,90 @@ Bloch--Kato Selmer 消失。它不等价于任意扭曲的消失。
 因此 KatoTwoW、刚性、NumberU3U 的高度与非消失仍是待独立核验的实质责任；
 本节仅闭合其后的有限轨道与整数赋值组合。
 
+\section{统一非零整数证书的独立代数证明}
+\begin{proposition}\label{prop:trace-certificate-542}
+设 $q\ge7,e\ge1$ 为整数，$a=q^e$。有限指标集 $S,O$ 上分别给定
+$t_s,z_o\in\mathbb C$，满足 $|t_s|\le3$、$at_s$ 为代数整数、
+$z_o$ 为单位根。假设对每个 $\mathbb C$ 的域自同构，两族分别可由指标置换恢复。
+置
+\[
+ b_o=a^{-1}z_o+1+az_o^{-1},\qquad
+ F_{o,s}=a(t_s-b_o),\qquad D=\prod_{o\in O,s\in S}F_{o,s}.
+\]
+则 $D$ 为非零有理整数，且
+\[
+ \log|D|\le |O||S|(2e\log q+1).
+\]
+固定任意素数 $l\nmid q$，任意域同构
+$\iota:\overline{\mathbb Q}_l\simeq\mathbb C$。
+若对每个 $o$，有限表示集 $X_o$ 有单射 $c_o:X_o\to S$，且
+$\operatorname{tr}\rho(g)=\iota^{-1}(t_{c_o(\rho)})$，则所有迹差非零，且
+\[
+ |D|_l\le\prod_o\prod_{\rho\in X_o}
+ |\operatorname{tr}\rho(g)-\iota^{-1}(b_o)|_l.
+\]
+\end{proposition}
+\begin{proof}
+因 $|z_o|=1$，$F_{o,s}=at_s-z_o-a-a^2z_o^{-1}$。
+各项均为代数整数（单位根及其逆满足首一整系数方程），故差亦然。
+三角不等式给
+\[
+ 0<a^2-4a-1\le|F_{o,s}|\le a^2+4a+1\le2a^2,
+\]
+其中 $a\ge7$。因此 $D\ne0$，并逐项取对数得所需上界，
+因为 $\log2\le1$。空乘积为1，亦满足结论。
+\par
+取包含全部因子的有限正规扩张 $L/\mathbb Q$，例如各因子最小多项式的共同分裂域。
+任一 $L/\mathbb Q$ 的自同构均可延伸至 $\mathbb C$：
+先固定一组 $\mathbb C/L$ 超越基，再将 $L$ 上自同构延伸至相应有理函数域，
+最后由代数闭包的延拓定理扩张至 $\mathbb C$。
+两族的置换乘积使 $D$ 不变，故 $D\in L^{\operatorname{Gal}(L/\mathbb Q)}=\mathbb Q$。
+有理代数整数属于 $\mathbb Z$（将既约分数代入首一整系数方程，分母必为1）。
+\par
+在 $l$ 进域中，代数整数 $u$ 满足 $|u|_l\le1$：
+否则其首一方程最高次项的绝对值严格超过所有低次项，
+与非阿基米德三角不等式矛盾。域同构保持整数和整性，
+故所有 $|\iota^{-1}(F_{o,s})|_l\le1$。
+逐 $o$ 删除未被 $c_o$ 命中的因子只会使范数乘积变大；单射保证不重复计费。
+又 $|a|_l=1$，所以保留因子的范数恰是相应迹差的范数，证毕。
+\end{proof}
+源 \texttt{TrData.Classifies} 不要求不同指标有不同迹；
+它要求同一分类指标的表示彼此同构。因此每个 $X_o$ 中表示两两不同构时，
+分类映射在该集合上单射。两种表示类型的迹数据可取带标签的不交并；
+若两种资格重叠，规定优先第一类即可，不能直接合并迹值集合而丢失重数。
+命题\ref{prop:trace-certificate-542} 恢复源非零整数及全部剩余素数的统一乘积界。
+
+\section{NumberU3U 的参数与 Kato 接口边界}
+固定虚二次域 $K$，记 $d_K=|\operatorname{disc}K|\ge1$，$Y=N(e+1)$。
+设两类上游迹数据的指标数分别不超过 $c_1Y^{A_1}$ 和
+$c_2(d_KY)^{A_2}$，则不交并指标数至多
+$(c_1+c_2d_K^{A_2})Y^{A_1+A_2}$。
+对 $p\ge7$ 上方素理想 $w$，$q=Nw=p^f$ 且 $1\le f\le2$，故
+\[
+ 2e\log q+1\le(4e+1)\log p\le5Y\log p.
+\]
+应用上命题，得到源 \texttt{KeepNumU.lean} 的常数
+$c=5(c_1+c_2d_K^{A_2})$、$A=A_1+A_2+1$。
+$D$ 在所有剩余素数、闭包、表示族之前构造；$l=p$ 不在此估计范围，
+由上一节双辅助素数机制处理。上述组合不证明上游迹数据存在。
+实际 \texttt{numberU3U\_of\_prints} 需要 CM 与有理域的本征系统计数、
+层控制、二秩限制及自守附着转换；这些是真正未闭合的前件。
+特别 $|t_s|\le3$ 必须来自正确归一化下全部共轭的界，
+不可以仅凭某一嵌入下的数值检查替代，也不能用待证 GRH 供应。
+\par
+\texttt{KatoTwoW} 的输入为 Used、权 $2e+1$ 新形式的附着及 WitAQ。
+WitAQ 是对虚二次扩张上不可约限制的见证要求，并非直接等于球面记录 SphAt。
+实际 \texttt{katoTwoW\_of\_printsH} 经 RowT、QuadBC2、LocQ、
+\texttt{sphOfWit} 得 SphAt，再应用 \texttt{twoS}。
+后者从 LitCoh 和 SrcS 以及 \texttt{Final.zetaUr} 构造 VanishOrdL，
+第一支应用于 $W$，第二支利用 Used 给出的扭曲与行列式关系，
+将 SphAt 运输至行列式扭曲后再应用 VanishOrdL。
+其中扭曲运输的有限机制为：若两个字符分别平凡于模 $M,N$ 的圆分核，
+则二者之积平凡于模 $MN$ 的圆分核，因为后者包含于前两个核的交；
+故全扭曲球面条件对有限圆分扭曲稳定。
+这不提供 VanishOrdL、SrcS 或 zetaUr 的实质证明，也不把一般 Bloch--Kato
+消失猜想当作无条件文献定理。需继续追踪 zetaUr、局部兼容及实际消失范围。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。
