@@ -1,0 +1,33 @@
+\chapter{显式 Hook 预算与 PropU 的局部到全局求和}
+\label{ch:propU-explicit-155}
+对照 IntegralMultipleNormLowerBound.lean 的 Stirling_elem、LemC_bounds、MaximalPlaceHookExplicit、ThinPlaceHookExplicit、PropU_explicit。
+\section{精确阶乘与钩长估计}
+对整数 $A\ge1$，单调函数 $\log t$ 的积分比较给
+$A\log A-A+1\le\log(A!)\le A\log A-A+1+\log A$，指数化即源 Stirling_elem。
+第146章每格钩长至少 $\nu_i-j$，故 $\prod_i\nu_i!\le H(\nu)$。阶乘商公式的分母至少1，额外阶乘因子数恰 $\sum_{i=0}^R(R-i)=R(R+1)/2$，每个至多 $\nu_0+R+1$，给 LemC_bounds。
+最高处满足源 $\nu_0=A+w,w\le2b'$、其余行长 $\le2b'$、$A+3b'\le3a$、$R+1\le N\le b'$、$b'\ge3$、$L\ge1,\log(3a)\le2L$、$|\ell_\Omega|\le C_3L$。
+首行钩积在 $A!$ 与 $(A+w+R)!$ 之间，故相对 $A\log A-A$ 的对数上误差至多
+$1+\log A+(w+R)\log(3a)\le b'L+6b'L=7b'L$。
+其余 $R$ 行，每格钩长至多 $2b'+R\le3b'\le3a$，格数至多 $2Rb'$，贡献至多 $4Rb'L$。总对数误差非负且 $\le7Nb'L$。
+又 $|\nu|-A\le2(R+1)b'$，所以
+\[
+ |P(\nu,\ell_\Omega)-F(A,\ell_\Omega)|\le(7+2C_3)Nb'L.
+\]
+薄处所有行长 $\le b'$，钩长 $\le2b'\le3a$，故 $0\le\log H\le2Nb'L$，再加权重项至多 $C_3Nb'L$，比源 $(4+2C_3)Nb'L$ 更强。
+\section{PropU 的精确系数}
+记 $f=|\iota|,\ell=\log T\ge0,L_a\ge0,c_P\ge0$。源给 $s_\rho\ge0,\log W_\rho\le2L_a,\log D_\rho\le n^2L_a$。
+最高处由第152--153章型前提：
+$\deg_\rho\ge A_\rho-bt_\rho-S-\eta-mt$，$s_\rho\le3bt_\rho+4S+4\eta$，$bt_\rho\le2b'$。
+故局部 $-\deg_\rho\ell+c_P n\log W_\rho s_\rho+\log D_\rho$ 加上 $A_\rho\ell$ 后至多
+$2b'\ell+12c_Pnb'L_a+(S+\eta+mt)\ell+2c_PnL_a(4S+4\eta)+n^2L_a$。
+其他处 $s_\rho\le(C_1+3)S+2\eta$、$\deg_\rho\ge-(S+\eta)-mt$，其误差由同一非最高项以 $(C_1+4)S+4\eta$ 控制，最高处亦可放宽至此。
+逐处累加即
+\[
+ \begin{aligned}
+ \log P\le{}&-\ell\sum_{\rho\in TT}A_\rho
+ +|TT|(2b'\ell+12c_Pnb'L_a)\\
+ &+f(S+\eta+mt)\ell
+ +2c_PfnL_a((C_1+4)S+4\eta)+fn^2L_a .
+ \end{aligned}
+\]
+保留源 $n$ 与 $n+1$ 的区别；本章只调用已给 $\log D\le n^2L_a$ 的输入，不从较弱维数界擅自替换。
