@@ -835,3 +835,28 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：lem:rankin-mean-542 在源 CF 全局尖点界下用 Parseval 给 D=C(4π)^k，D1=exp(1)D、D2=2exp(2)D，优于原3倍几何常数。prop:rankin-dirichlet-542 在 Hecke 关系和均方界下用 Cauchy–Schwarz、τ²≤d4 及 m=du,n=dv 完成绝对重排；d 指数−e−1−2s，V_l 换元乘 θ(l)l^(−2e−s)。lem:rankin-root-542 区分复根界 l^(e+1/2) 和 l 进单位性，排除 α=ζ、β=lζ、α=l^jζ，j≥1。源 Rankin 两特殊值 e+1、2e 均落在132边界非消失范围，实际 unfolding 与积分极限仍是前件。lem:rankin-dep-542 逐系数证明 U_l(FV_lG)=(U_lF)G、U_l(depF depG)=U_l(FG)−(U_lF)(U_lG)，含常数项；主字符额外因子 1−l^eχ(l)^−1/α，非主不需。Atkin–Lehner 的 det W=N、W²=Nγ、源 slz 标量 NI 因子 N^(k−2) 与乘积 det W 因子，条件式末端 val'=Kval；chapterM_of_level 的 χ 与 zm_val_ne_zero 的 χ 互逆，最终本征值 χ(l)α。未声称证明实际 Eisenstein 模形式、积分展开/权2格点和收敛及极限、slash Fourier 变换、Hecke 交织、Sturm 截断、异字符零延拓。下一轮优先追踪 RankinUnfoldingPeterssonEisensteinLatticeSum、RankinIntegralTendstoAtZero 的真实分析论证，尤其权2情形。全局公理及循环检查尚未完成。
 
 局部 XeLaTeX/latexmk 退出0，3页，新增内部引用真实解析，无缺字、超宽行、未定义引用或重复标签。字体嵌入及 Unicode 映射通过（PostScript JP），CJK 斜体替代警告仍有。第一页目视检查；最后修订明确 l 为素数及新泛函本征值。最终 PDF SHA256 a112fe5e15c2ff69606c3bea889460db7d1c7d984577023db51b292d5301450b；日志 SHA256 a8937daa98434f80179128b89d082f191c763584e0c01d06781c4ce66e7ca523。仅片段编译，非全章、全书、Lean 内核重放或专家验收。GRH 整体仍未独立验证。
+
+
+## 统一合稿阶段19（v0.134）：正则化格点和、Petersson 展开及边界支配收敛
+
+基线 799ce7476e5a52f15bbf96c02e58d7b85826d2d5。542章新增两节五个命题，541—548章合并文件 blob 479e1e55ea69268d2fdb7c6d7e392f0960b96a3d，新增片段 blob 1ccde13b41423c55e9080420af253dd73f411aa7 与本地编译源码一致。保持原章号，无新增文件。
+
+| 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| PetIPSmulRight.lean | 0ca27605a3d75de1cbf0ab0ffc7ba108e07eaeb9 | trm、dif、lat、CF、Wt、pet（不是含额外因子2的petIP） |
+| RepL.lean | 43db428f599ae9403029ae99bca3d36803eb6e7d | Kills、Mod、latF、strip |
+| EisensteinLatticeRowDifferenceSummableBound.lean | efc418881583ddd30dbf01a8ad310838fa9a04c2 | lem:rankin-lattice-542，剪切与统一差分界 |
+| RegularizedEisensteinLatticeSumModerateMeasurabl.lean | a4345050f274d59a694774890da4fe88d339070b | 两次差分、可测与边界收敛 |
+| RegularizedEisensteinLatticeSumEqTsumOfKills.lean | a355dfbd94d7f087e6f31590bb002a6312926b6f | prop:rankin-gcd-542，绝对收敛时消差 |
+| EisensteinLatticeSumGcdFactorOut.lean | 54fe9da953522f9ce4573427e0ca3c99e8925471 | 正gcd提取、全部有向本原行 |
+| IntegrableOnStripUnfoldedRankinIntegrand.lean | 015feb31076e32bb7353ee725a0eb811c6b00963 | lem:rankin-strip-542，低高度绝对积分 |
+| UnitStripIntegralQExpansionEqLSeries.lean | 8a7d9b5ba37a8a17ed5f5b46029e1ab370f716b3 | Gamma逐项积分 |
+| IntegralCoprimeSumUnfoldToUnitStrip.lean | 635322c7d8c656aae67b23033caa581c11c376aa | 半开条带、有向行与Tonelli |
+| RankinUnfoldingPeterssonEisensteinLatticeSum.lean | 02f9d241409192d988d00596cac03ef3459e1ad2 | prop:rankin-unfold-542，实际变换律及展开 |
+| CuspFormCoeffSeqExpDecayAtEveryCusp.lean | 1ac560e3dfb4290facdb9da49e2787f4b1833c99 | 从CF经正规主同余群周期、可去奇点直接恢复尖点衰减 |
+| IntegrablePeterssonIntegrandModerateGrowth.lean | 7b8b5617dc04750829f66e177a0ad32787a8c07c | 有限基本域逆像支配 |
+| RankinIntegralTendstoAtZero.lean | 66fe59585d4b74aa34d7eb927335be662855e043 | prop:rankin-limit-542 |
+
+数学贡献：j≥2、0≤s≤1 时，m=min(1,y)，整数剪切R=max(1,|c|,|d+ac|)，|cz+d|≥mR/2；差分统一界u=K m^(-j-5) R^-3，ΣR^-3=1+8ζ(2)。双差分由u及平移平均控制，总量2Σu。绝对求和及s→0连续性覆盖j=2，不把未正则化格点和在s=0当作绝对收敛。s>0时Kills消差两次，非主φ保证消去；正gcd提取保留符号，Γ0(L)有向下行对应唯一半开条带矩阵，无遗漏中心因子。条带低高度用CF及Parseval、τ²≤d4，Gamma积分的绝对交换；展开的绝对双重积分恰为条带L1范数。CF的全局界与Γ(L)正规周期给穿孔圆盘可去奇点和零值，导出每尖点指数衰减；Wt支集有限逆像上高度及倒数均为O(Y)，支配函数为多项式乘指数衰减，因而恢复积分边界极限。均为实际CF、MF、Wt等源前提下的纸面证明。具体Eisenstein系数列的模形式资格、权一构造和权二格点和的Fourier识别、Wt存在、Atkin–Lehner与泛函供给尚未核验；原Lean重放与全局公理审计未完成。
+
+局部XeLaTeX/latexmk退出0，3页，源码哈希匹配，无Overfull、Missing character、undefined或multiply defined。CJK字体嵌入及Unicode映射通过，PostScript仍为JP；本次数学符号字体CMSY10的Unicode映射为no，不能声称所有字体均通过Unicode映射。第一页渲染目视检查。PDF SHA256 2e82151e2a8f3aa2f08e7b1a7a3ce683e0e5622c47d39066fd7f78328c96def1，日志 SHA256 da0b67fd5e2f5da773fa8dfceba1d13578f1d3e98a665df025350a763de42bb6。仅新增片段编译，非整章、全书或Lean编译；GRH整体尚未独立验证。
