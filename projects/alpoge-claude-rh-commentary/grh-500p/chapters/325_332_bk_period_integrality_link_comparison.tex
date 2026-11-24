@@ -1,0 +1,332 @@
+% Batch 60: integral period algebra and conditional frame comparison.
+\chapter{真实 Breuil--Kisin period 的非零性与三种环中的区别}
+\label{ch:bk-period-325}
+固定 BreuilKisinPeriodIsUnitWittTiltAndNeZero.lean 与 ThetaAinfPeriodPowNeZero.lean。
+令 $p=\ell$，$R=\mathcal O_{\mathbb C_p^\flat}$，$k=\operatorname{Frac}(R)$，
+$A=W(R)$，$W=W(k)$，$\iota:A\hookrightarrow W$。
+采用经典 perfect tilt 与 Witt 向量性质：$R$ 为 perfect valuation domain，
+$k$ 为 perfect field，$\varphi$ 在两 Witt 环上均为自同构；
+第零 Witt 坐标为环同态，$W$ 为以 $p$ 为素元的完备 DVR。
+实际 IsPer 数据含
+\[
+ \varphi(\tau)=\operatorname{ev}(E)\tau,\qquad
+ \varphi(\tau)=\eta([\epsilon]-1)
+\]
+其中 $\eta\in A^\times$，$\epsilon^\sharp=1$ 且 $\epsilon\ne1$。
+后一恒等式的第零坐标为 $\tau_0^p=\eta_0(\epsilon-1)$。
+因 $\eta_0$ 是单位而 $R$ 为整域，$\tau_0\ne0$；
+故 $\tau\ne0$ 且 $\iota(\tau)$ 在 $W$ 中为单位。
+同理其 Galois 共轭在 $W$ 中为单位（环自同构保单位）。
+这不意味着 $\tau$ 在 $A$ 中为单位，因 $\tau_0$ 未必为 $R$ 的单位。
+实际源还借 closedDisc_toDisc_injective_of_adicBasis 得 $bk.iA(\tau)\ne0$；
+该解析嵌入单射不是上面的 Witt 单射，须另保留其输入。
+令 $\pi_1=[\epsilon^{1/p}]-1$。由 Teichmuller 与 Frobenius 相容，
+$\varphi(\pi_1)=[\epsilon]-1$，所以
+$\tau=\varphi^{-1}(\eta)\pi_1$。
+源的 theta_piOne 给 $\theta(\pi_1)\ne0$：其标准 cyclotomic 模型中，
+$(\epsilon^{1/p})^\sharp$ 是指定的非平凡 $p$ 次单位根。
+这需要真实兼容单位根模型，不能仅从非零 $\epsilon-1$ 在 tilt 中推出。
+$\theta$ 是环同态，单位因子的像非零，于是
+\[
+ \theta(\tau^n)=\theta(\varphi^{-1}\eta)^n
+               \theta(\pi_1)^n\ne0\quad(n\ge0).
+\]
+此处 $\theta$ 也可用源 $\theta_D\circ aDp$ 的相容模型表达。
+因此第324章的 $s=\theta(\tau^{2N})$ 非零，且在标准整数 period 模型中 $|s|\le1$。
+区分三条事实：$\iota(\tau)$ 在 $W$ 可逆；$\theta(\tau)$ 非零；
+$\operatorname{ev}(E)$ 在 $W$ 可逆但其 theta 值为0。
+最后一条由 $\varphi(\iota\tau)=\iota(\operatorname{ev}E)\iota\tau$ 及前两侧单位得到，
+在 $B_{\rm dR}$ 中则使用 $\operatorname{ev}E$ 生成 theta 核的标准比较。
+没有把任一环的可逆性无条件运输到另一环。
+
+\chapter{Frobenius 整性与 preframe 双侧有界极点}
+\label{ch:bk-integrality-326}
+固定 FrobeniusIntegralityWittTiltAinf.lean 的 integral_of_frobenius。
+若 $Z$ 为 $W$ 上矩形矩阵，$S,S',Y$ 为 $A$ 上矩阵，且
+\[
+ \varphi(Z)=SZS'+Y
+\]
+（省略 $\iota$），则 $Z$ 的所有项属于 $A$。
+证明先模 $p$。设 $z,s,s',y$ 为第零坐标矩阵。
+若 $z$ 中存在不整项，取乘法赋值最大的项，值 $M>1$。
+等式在该项给 $M^p\le\max(M,1)=M$，矛盾（$p\ge2$）。
+因此 $z$ 的各项在 $R$。选其 Teichmuller 提升 $Z_0$，
+$Z=Z_0+pZ_1$，其中 $Z_1$ 在 $W$。
+代回，$\varphi(p)=p$，得到
+$p(\varphi(Z_1)-SZ_1S')=SZ_0S'+Y-\varphi(Z_0)$。
+右端在 $A$，且第零坐标为0（在 $k$ 为0、$R\hookrightarrow k$ 单射）。
+Perfect $R$ 的 Witt 向量第零坐标为0等价于属于 $pA$。
+故可除以 $p$（$W$ 无 $p$ 扭），得到 $\varphi(Z_1)=SZ_1S'+Y_1$，
+$Y_1$ 在 $A$。迭代可对每个 $n$ 取得 $A$ 中矩阵与 $Z$ 同余模 $p^nW$。
+这意味着 $Z$ 每个 Witt 坐标在 $R$，逐坐标构造 Witt 向量即得结论；
+无需假定 $A$ 关于 tilt 的赋值拓扑局部紧。
+该源还用 sharpRoot 的整除等价证明 tilt 为 valuation ring：
+兼容根的整除商也兼容，零元另行处理。
+本章采用经典 perfect tilt 性质，而非重证整个 perfectoid 构造。
+现在设实际 Pre 的 $T\in GL_d(W)$，$A_0,A_1\in M_d(\mathfrak S)$，
+$e=\operatorname{ev}(E)$，满足
+\[
+ e^N\varphi(T)=T\operatorname{ev}(A_0),\qquad
+ A_0A_1=E^{2N}I.
+\]
+因 $e$ 在 $W$ 为单位，第二式给两个矩阵在 $W$ 中互为标量倍逆，
+故 $e^N\varphi(T^{-1})=\operatorname{ev}(A_1)T^{-1}$。
+乘 period 方程分别得到
+$\varphi(\tau^NT)=(\tau^NT)\operatorname{ev}(A_0)$，
+$\varphi(\tau^NT^{-1})=\operatorname{ev}(A_1)(\tau^NT^{-1})$。
+应用刚证的矩阵整性（左右因子分别可取单位），
+得到 $Y,Y'\in M_d(A)$，像分别为 $\tau^NT,\tau^NT^{-1}$。
+由 $\iota$ 单射，
+\[
+ YY'=\tau^{2N}I .
+\]
+这独立恢复 FrobRowIntegral 与 pre_bounded_poles 的整性部分，
+统一极点界的数值恰为既定 height $N$。
+必须区分：本章从已有 height $N$ 的 Pre 出发，
+没有证明所有具有同一 Hodge 跳跃界的 semistable 表示都存在这种 Pre；
+实际 exists_frame_sst 最后的 height_of_jumps_le 仍须另审。
+
+\chapter{Witt 环的饱和闭性与主理想约化}
+\label{ch:bk-sat-327}
+固定 AinfPrincipalIdealSaturatedClosed.lean。
+继续采用 perfect $R\subset k$。在 $W(k)$ 中
+$p^r w$ 的第 $i+r$ Witt 坐标为 $w_i^{p^r}$，低于 $r$ 的坐标为0；
+由 $p=V\varphi$ 的标准 Witt 恒等式归纳。
+因此模 $p^nW$ 同余恰意味着前 $n$ 个 Witt 坐标相等。
+若对每个 $n$ 有 $a_n\in A$ 满足 $p^r w-\iota(a_n)\in p^nW$，
+取 $n=i+r+1$，则 $w_i^{p^r}\in R$。
+因 $R$ perfect 且 $k$ 为域，$p^r$ 次方根在 $k$ 唯一，
+得到 $w_i\in R$，故 $w\in\iota(A)$。
+由此 $A$ 在 $W$ 中 $p$ 饱和且 $p$-进闭；
+直接还得 $A\cap p^nW=p^n A$，因为若 $a=p^nw$，
+前述结论给 $w\in A$（或用低阶坐标为0直接除）。
+若 $\alpha\in A$ 的像在 $W$ 可逆，且
+\[
+ \forall n\ \exists a_n\in A:\quad p^rx-\iota(\alpha a_n)\in p^nW ,
+\]
+乘 $\iota(\alpha)^{-1}$，应用上段得
+$x\in\iota(\alpha A)$。注意不需要 $\alpha$ 在 $A$ 内可逆。
+这正是源 ainf_principal_ideal_saturated_closed，
+可以分别取 $\alpha=1$、$\alpha=bk.ev(X)$。
+后者在 $W$ 可逆依赖 $bk.flat\ne0$ 与 Teichmuller 性质。
+与第324章的有界共轭不同，这里是精确的环整除结论，不是实数范数界。
+另对矩阵 $Y$，若 $YY'_n\equiv aI\bmod p^n A$，且
+$Y$ 在 $W$ 可逆，令 $Q=Y^{-1}aI$。
+因 $Y^{-1}$ 在 $W$，每个 $Q$ 项在 $W$ 中可由 $A$ 任意模幂逼近，
+故 $Q$ 在 $A$。于是 $YQ=aI$。
+这给源 limit_pre_exists 中 ainf_exists_mul_eq_pow_smul_of_mod_lPow 的代数机制；
+不能仅以每一级存在 $Y'_n$ 就宣称这些 $Y'_n$ 本身兼容。
+
+\chapter{Link 的 Galois cocycle 整性、可除性与晶体条件下降}
+\label{ch:bk-cocycle-328}
+固定 ExistsBreuilKisinLatticeFrameOfLinkedPreframe.lean、
+BreuilKisinLatticeFrameCocyclesLinked.lean、
+BreuilKisinFrameIsCrOfLinkedTower.lean。
+对目标 Pre $T$、第 $m$ 层 frame $T'$，设固定 $r$ 满足：
+对每个 $n$ 可选 $m\ge n$ 及 $\mathfrak S$ 矩阵 $R,G$，
+在 $W$ 模 $p^n$ 有 $PT'\equiv T R$，且 $RG\equiv p^r I$；
+$P$ 为格塔整数映射，且 $P\rho'(g)\equiv\rho(g)P$。
+省略评价映射，写 $\sigma=\sigma_g$，$P$ 被 $\sigma$ 固定。
+设 $C=T^{-1}\rho(g)\sigma(T)$，近似层 cocycle
+$C'=T'^{-1}\rho'(g)\sigma(T')$ 在 $A$。
+应用 $\sigma$ 于 link，再利用整矩阵等变性，
+\[
+ C\sigma(R)\equiv RC'\pmod{p^nW}.
+\]
+右乘 $\sigma(G)$，得 $p^r C\equiv RC'\sigma(G)\bmod p^nW$；
+右边在 $A$。由第327章取 $\alpha=1$，$C$ 在 $A$。
+故 target Pre 升为真实 Frame，且其 Galois 关系成立。
+源 Frame 只需要 cocycle 整矩阵；无需在这里假定 $C$ 在 $A$ 可逆。
+对两个已整的 frame，上述同余的左边差在 $A$，
+由 $A\cap p^nW=p^nA$ 得
+\[
+ C\sigma(R)-RC'\in p^n M(A).
+\]
+也可直接展开：设 $D=PT'-TR$，$L=P\rho'-\rho P$，
+则 $T(C\sigma(R)-RC')=DC'-L\sigma(T')-\rho\sigma(D)$，
+三项均在 $p^nW$；左乘 $T^{-1}$ 后用饱和性。
+这给 LinkCocycle 的精确可除性，无损失 height 或维数因子。
+若所有近似 frame 为 IsCr，即 $C'-I\in uM(A)$，$u=bk.ev(X)$，
+并且对 $G$ 的所有项 $\sigma(\operatorname{ev}G)-\operatorname{ev}G\in uA$
+（真实 ev_X_dvd_gal），则
+$RC'\sigma(G)\equiv RG\equiv p^rI\bmod(u,p^n)$。
+所以 $p^r(C-I)\in uM(A)+p^nM(W)$ 对任意 $n$。
+因 $\iota(u)$ 在 $W$ 可逆，第327章主理想饱和闭性给 $C-I\in uM(A)$。
+这完整恢复 IsCr 的 link 下降机制，前提是 link 已存在。
+实际目标 Pre 及统一 $r$ 的构造是下一章的深层义务；不把
+模幂满射 $P$ 自身等同于 $\mathfrak S$ 线性 link。
+
+\chapter{Mittag--Leffler 稳定像与 Eisenstein 有限商紧性}
+\label{ch:bk-ml-329}
+固定 MittagLefflerImageBreuilKisinModPow.lean。
+对于固定 $n$，源以 $I_{n,m}$ 表示 $R_m\operatorname{ev}(\mathfrak S^{d_m})$
+在 $W^d/p^n$ 的像（$m\ge n$）。
+真实过渡矩阵 $Y_m$ 满足 $R_m\operatorname{ev}(Y_m)\equiv R_{m+1}\bmod p^m$，
+故 $I_{n,m}$ 随 $m$ 递减。另有统一 $c=c(n)$，
+$R_n\operatorname{ev}(X^c\mathfrak S^{d_n})$ 的像包含于全部 $I_{n,m}$。
+此时 $I_{n,n}$ 除去该公共子模的商是有限集：
+映射从有限个坐标的 $\mathfrak S/(p^n,X^c)$ 满射到该商。
+在标准 $\mathfrak S=W(k_0)[[X]]$ 中 $k_0$ 有限，
+该商由有限的次数 $<c$、模 $p^n$ 系数组成；
+一般源依赖 finite_breuilKisin_quotient_prime_pow_X_pow。
+故递减像稳定，记 $I_n^\infty$。
+从第 $n+1$ 稳定像到第 $n$ 稳定像的约化满射：
+选 $m$ 同时超过两级稳定阈值，用同一个 $\mathfrak S$ 向量在第 $m$ 层提升。
+对任意第 $n$ 稳定像元素，递归选以后各级相容元素，
+由 $W$ 的 $p$-进完备性得到 $v\in W^d$，它在各级属于规定近似像。
+早于 $n$ 的级别由约化得到。这里不是声称初始所有像有限，
+而是公共子模商有限，且公共子模必须统一覆盖所有 $m$。
+固定 BreuilKisinQuotientEisensteinCompactness.lean：
+若 $E$ 是度 $e$ 的 Eisenstein 多项式，则 $X^e\in(p,E)$。
+故 $X^{e(n+b)}\in(p,E)^{n+b}\subset(p^n,E^b)$，
+后包含关系由每个单项式的指数和至少 $n+b$ 得出。
+因此 $\mathfrak S/(p^n,E^b)$ 有限（$b$ 固定）。
+若条件 $Q_n$ 关于这些商不变、随 $n$ 递减且每级非空，
+有限商上的可行元构成有限分支树，取无穷分支。
+选代表 $s_n$ 满足 $s_{n+1}-s_n=p^na_n+E^b b_n$。
+令 $t_n=s_n-E^b\sum_{j<n}b_j$，则 $t_{n+1}-t_n=p^na_n$，
+由 $\mathfrak S$ 的 $(p,E)$ 完备性收敛到 $t$，
+且 $t_{n+b}-t\in(p,E)^{n+b}\subset(p^n,E^b)$，
+故 $t$ 满足全部 $Q_n$。多坐标逐项完成。
+这严格恢复实际 compact 的有限商论证。
+然而 limit_pre_exists 还需要 etale basis、统一公共子模界、
+limitVectors_invertible_basis_over_OE、饱和 $A$ 格的
+$\mathfrak S$ 自由基，以及 twisted_matrix_congruence_lift_sequence
+给真实 $R,G$ 和统一 $r$。
+本轮只读取其拼合与 SaturatedAinfLatticeFreeOverBreuilKisin、
+AinfClosedMembershipLimit 的部分证明，不将这些非平凡自由基定理
+视为从 Mittag--Leffler 自动得到。有限商紧性不能代替它们。
+
+\chapter{de Rham 的 IsBeta 下降及 period 矩阵比较}
+\label{ch:bk-dr-330}
+固定 IsDROfLinks.lean。实际 Frame.IsDR 的量词要求每个 $b\ge1$ 有 $k,\beta$
+使 $\beta\equiv p^kI\bmod E$，且
+$\varphi(C)\sigma(\operatorname{ev}\beta)-\operatorname{ev}\beta$ 可被 $\operatorname{ev}(E)^b$ 整除。
+此处 $\varphi$ 为 Witt Frobenius，源定义中的第一同余在 $\mathfrak S$。
+对固定 $b=M+1$，源先调用 beta_bounded_denominators，得到统一 $c=c(b)$，
+不依赖近似层维数、height 或原 $k$；再调用 exists_invariant_lift_mod_E，
+得统一 $k_0$，将每个 $\varphi_{\mathfrak S}(G_{ij})$ 修正为 $\gamma_{ij}$，
+模 $E$ 等于 $p^{k_0}\varphi_{\mathfrak S}(G_{ij})$，
+其评价 Galois 差可被 $\operatorname{ev}(E)^b$ 整除。
+取 $\beta'$ 为第 $m$ 层固定分母 $p^c$ 的 beta，构造
+$B_n=\varphi_{\mathfrak S}(R)\beta'\gamma$。
+模 $(p^n,E)$，由 $RG\equiv p^rI$ 及 Frobenius 固定 $p$，
+得到 $B_n\equiv p^{c+k_0+r}I$。
+模 $(p^n,\operatorname{ev}(E)^b)$，由第328章 link cocycle 可除性
+应用 $\varphi$（与 $\sigma$ 交换），逐项替换：
+$\varphi(C)\sigma(\varphi R)\equiv\varphi R\,\varphi(C')$，
+$\varphi(C')\sigma(\beta')\equiv\beta'$，$\sigma(\gamma)\equiv\gamma$，
+故 $\varphi(C)\sigma(B_n)\equiv B_n$（均在评价后）。
+这给第329章的 $Q_n$，稳定于 $\mathfrak S/(p^n,E^b)$ 的扰动，
+使用 Galois 保持 theta 核理想及各次幂。
+有限商紧性得同一个 $B$ 对每个 $n$ 满足条件。
+采用真实 EisensteinImagePowIdealAinfProperties 的 $p$-进闭性与
+评价整除反映，令 $n\to\infty$ 得目标 IsBeta，进而 IsDR。
+这恢复 IsDROfLinks 的主要代数下降链，但统一 beta 分母、
+invariant lift 和理想反映闭性仍为明确输入。
+固定 ExistsBetaLimitBdRPlusDeRhamFrame.lean：
+对每个 $m$ 的 $\beta_m,k_m$，归一
+$B_m=p^{-k_m}\operatorname{ev}(\beta_m)$ 于 $B_{\rm dR}^+$（$p$ 在此可逆）。
+实际 beta_unique_mod_E_pow 给当 $n\ge m$ 时
+$B_n-B_m\in\operatorname{Fil}^m B_{\rm dR}^+$。
+故按 theta 核完备性有 $B=\lim B_m$，$B\equiv I\bmod\operatorname{Fil}^1$，
+从而 $B$ 可逆（完整局部环或几何级数），
+$\varphi(C)\sigma(B)=B$（连续性、分离性）。
+beta_unique 的真实上游为 cyclotomic 非单位根及逐级系数识别；
+此处未重证全部 beta 叶定理。
+以第326章 $Y=\tau^NT$ 取 $\varphi(Y)$ 的 period 像，令
+$v=\operatorname{ev}(E)\tau$ 在 $B_{\rm dR}$ 的像，
+$Q=v^{-N}\varphi(Y)B$。$v$ 可逆（$E$ 生成 theta 核、$\theta\tau\ne0$），
+$\varphi(Y)$ 的逆由 $\varphi(Y')$ 与 $v^{2N}$ 给出。
+由 frame Galois 关系
+$\rho(g)\sigma(Y)=(\sigma\tau/\tau)^NYC$，
+施 Frobenius 后同 $B$ 的不变关系相乘得 $\rho(g)\sigma(Q)=Q$。
+因此 $Q$ 为可逆不变 period 矩阵。
+一般地若 $D$ 为 period 环、$D^\Gamma=K$ 且 $\rho(g)\sigma(Q)=Q$，
+则 $x=Qy$ 固定当且仅当 $\sigma_g(y)=y$，
+故 $(D^d)^{\Gamma,\rho}\simeq K^d$，
+这就是 IsDeRhamOfInvertiblePeriodMatrix 的维数结论。
+保留真实 $B_{\rm dR}$ 构造、固定域、Galois 连续性和 beta 输入。
+
+\chapter{晶体 Frobenius defect 的消失与不变基}
+\label{ch:bk-cr-331}
+固定 PrimePowDvdTiltUniformizerPowAcrisEventually.lean、
+AcrisFrobeniusMatrixEqZeroOfDvd.lean。令 $u=\operatorname{ev}(X)$ 在 $A_{\rm cris}$ 中的像。
+设 $A_{\rm cris}$ 无 $p$ 扭且 $p$-进分离，Frobenius 固定 $p$、$\varphi(u)=u^p$。
+Eisenstein 给 $\operatorname{ev}E\equiv u^e\bmod p$。
+因 $\operatorname{ev}E$ 属于 theta 核，divided power 给
+$(\operatorname{ev}E)^p=p!\gamma_p(\operatorname{ev}E)\in p A_{\rm cris}$。
+故 $u^{ep}\in p A_{\rm cris}$。
+对任意 $c,M\ge0$，指数增长给充分大 $n$ 时
+$ep(cn+M)\le p^n-1$，从而
+$p^{cn+M}\mid u^{p^n-1}$。采用源 divided power 环存在及相容映射为输入。
+若矩阵 $D$ 项均被 $u$ 整除且
+$p^cD=F\varphi(D)F'$，$F,F'$ 整，
+归纳得
+$p^{cn}D=u^{p^n}N_n$，其中 $N_n$ 整：
+基步为 $u\mid D$，归纳用 Frobenius 固定 $p$、
+$\varphi(u^{p^n})=u^{p^{n+1}}$ 及原方程。
+任取 $M$，用上述指数整除并消去 $p^{cn}$（无扭），得 $p^M\mid D$。
+分离性遂给
+\[
+ D=0 .
+\]
+这完整恢复实际 CrZero 的消失机制，不能只用形式的 $\varphi(u)=u^p$
+而不证明 $u$ 的高次幂具有足够 $p$ 整除性。
+固定 IsCrysOfCrystallineBreuilKisinFrame.lean 中 Frobenius section
+给 $Q,Q'\in M_d(A_{\rm cris})$，$QQ'=p^{2k}I$，
+且两者模 $u$ 为 $p^kI$。记 $\varepsilon'=\varphi(C)$ 的相应像。
+IsCr 给 $C\equiv I\bmod u$，且 Frobenius 保持该理想，
+所以 $\varepsilon'\equiv I\bmod u$。
+Galois 保持 $(u)$ 的所需单向包含由 galois_discMap 给出。
+于是
+$D=Q'\varepsilon'\sigma(Q)-p^{2k}I$ 项均被 $u$ 整除。
+源 FrobeniusEquationOfTwistedCocycleDefect 给
+$p^{2N}D=F\varphi(D)F'$（$F'$ 含常数项的单位因子修正）。
+可在 $A_{\rm cris}[1/p]$ 中理解其代数来源：
+设 $e,e_0$ 是 $p$ 乘单位，$A_0A_0'=e_0^{2N}I$，
+$BB'=e^{2N}I$，且
+$e^N QA_0=e_0^N B\varphi(Q)$，
+$e^N\varepsilon' \sigma(B)=\sigma(e)^N B\varphi(\varepsilon')$。
+由可逆性消去标量与逆矩阵，
+得到 $A_0\varphi(Q'\varepsilon'\sigma Q)A_0'
+=e_0^{2N}Q'\varepsilon'\sigma Q$；
+常数项 $p^{2k}I$ 满足同一恒等式。
+无 $p$ 扭使等式回到整环；将 $e_0/p$ 的单位幂移到右侧即得所需式。
+由 CrZero 得 $D=0$，左乘 $Q$ 再消 $p^{2k}$，得到
+$\varepsilon'\sigma(Q)=Q$。
+最后 ExistsInvariantUnitMatrixBcrisFrame.lean 使用
+$B_{\rm cris}$ 中 $\varphi(\tau)$ 的像为单位（真实 cyclotomic period 单位性），
+以及 $Y,Y'$ 和 $Q,Q'$ 的标量逆，构造
+$U=\varphi(\tau)^{-N}\varphi(Y)Q$ 的相应 period 像。
+与上一章相同的 Galois 等式给 $\rho(g)\sigma(U)=U$，$U$ 可逆。
+利用实际 $B_{\rm cris}^{G_K}=K_0$，固定空间维数为 $d$，即 crystalline。
+本章已重构 defect 消失与最终不变基的数学机制；
+真实 Frobenius section 的构造、其单位性与 period ring 比较仍为输入。
+特别尚未完整重构 ExistsFrobeniusSectionAcrisBreuilKisin 的 core 迭代。
+
+\chapter{真实闭性入口与未闭合义务的精确登记}
+\label{ch:bk-audit-332}
+实际 ExistsBreuilKisinFrameSemistableBoundedJumps.lean 先从
+semistable/ crystalline period data 取得 $WSeed$（晶体时 $\kappa(g)=1$），
+再调用 exists_breuilKisinFrame_semistablePeriods 得某 height $N'$ 的 frame，
+最后用实际 Hodge 基及 exists_breuilKisin_frame_height_of_jumps_le 将其改为指定 $N$，
+并保持 cocycle。该最后统一 height 不是仅由已有 frame 的矩阵整性给出。
+实际 ExistsDeRhamFrameLimitLatticeBreuilKisinTower.lean 依序使用
+limit_pre_exists、frame_of_links、isDR_of_links、isCr_of_linked_tower；
+本批恢复后三者的条件式环代数机制，并推进 limit_pre_exists 的 ML 与紧性部分。
+闭性还需要固定 semistable 有限扩张的共同输入、真实 period 数据及比较，
+不可由各表示分别 potentially semistable 直接取无限多个有限扩张的合成。
+ClosedOfCover 的最终权重识别已由第323章幂迹与第290章 Vandermonde 处理，
+但最前端的统一 frame 存在与极限自由基仍未完整重构。
+本轮已定位而非独立完成的关键叶：
+(i) semistable seed、height_of_jumps_le 与原 Hodge 跳跃的统一 height；
+(ii) limit_pre_exists 的 etale 基、饱和格自由性与统一 Link 指数；
+(iii) beta 分母、invariant lift、Frobenius section 及真实 period 固定域比较。
+已补齐的部分为 Witt 整性、双侧极点、饱和闭性、link cocycle、
+有限商 ML、IsDR/IsCr 下降的代数估计以及 crystalline defect 消失。
+权一几何与 HTRichEx 的实际构造、严格 Siegel--Weil 局部首项、
+VWin、最终公理依赖未在本批新增独立证明。
+第211章等秩反例仍保留，不能由严格分支参数就宣布传递依赖无关。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 全量编译；
+最终 GRH 尚未独立闭合。
