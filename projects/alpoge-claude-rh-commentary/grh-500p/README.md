@@ -703,3 +703,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十八批：第629—636章
 
 新增八章：629 Minkowski 实基精确插值；630 离散整数基实独立；631 真实 realization 与整数秩；632 无穷位投影；633 实复包与块维数；634 分块 Gram 界；635 余体积和高度归一化；636 Bessel 核及行列字典。主入口第19—636章，共618章，前18章未合订。本批固定9个 Lean 文件，见 [LEAN-SOURCE-AUDIT-80.md](LEAN-SOURCE-AUDIT-80.md)。已展开 PlaceSplit、PlLat、GramBlock 的纸面数学机制；保留经典数域基础、实际 majAt/HtGram 识别、KerSide、BesselUnfold、真实行列字典、分歧秩与 CutUp/adm2 等几何供给。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十九批：第637—644章
+
+新增八章：637 实化行列式与真实 majAt；638 Gram Kronecker 分解；639 HtGram 与同秩指数；640 饱和核与商格子同构；641 HtImage；642 列字典正向；643 列字典双射及 hpin；644 Poincare 折叠与水平卷积。主入口第19—644章，共626章，前18章未合订。本批固定9个 Lean 文件，见 [LEAN-SOURCE-AUDIT-81.md](LEAN-SOURCE-AUDIT-81.md)。已展开真实 HtGram/HtImage 纸面数学机制及列字典实际双射的条件式归约。BesselUnfold、KerSide、hpin、真实分歧秩及 CutUp/adm2 仍保留；第211章反例完整传递隔离未完成。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
