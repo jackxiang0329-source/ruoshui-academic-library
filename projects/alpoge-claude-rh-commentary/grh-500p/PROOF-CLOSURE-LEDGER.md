@@ -1078,3 +1078,44 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 外部证据（2026-11-25 查阅）：https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ 报告 2026-11-21 175187模块编译与逐模块 kernel replay 通过，五定理仅依赖标准三公理，nanoda 独立检查1484729项依赖声明无错误；https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ 为 2026-11-21 Lean FRO/Mathlib Initiative 对 RH 陈述和形式证明的联合认证。Rubinstein 265页可读工作稿 v2（2026-11-22）将主要估计(M)归约到13项尚未全部展开的假设。这些结果并非本轮自行编译、重放或完整镜像哈希比对；亦不表示中文稿已证明 GRH。
 
 实际验证：读取基线 HEAD、台账、main.tex、相关原章及上述固定源码；新增节环境配对、标签唯一性、8章不变（字符串检查），审计分支回读通过。未执行 XeLaTeX、Lean kernel replay、全局公理或循环依赖审计及中文独立专家复核。封面历史 v0.120 暂未更新。原每小时任务不取消。
+
+
+## 统一合稿阶段29（v0.144）：五核心板块闭合优先，独立闭合 FormB 分析接口
+
+基线 8e067b912375cf506e36b09e74656f00753bb27c。第578章新增完整 FormB 证明及实部1非消失引理，原章文件 chapters/573_580_mellin_regularization_topg_links.tex，blob d56e138eb1bfcd2e06c70afbfed876bf94943411，提交 4838958e61c8a583d1cacfa3ec7e150bf2f4fbf2。原8章不变，未增加章或文件、未改 main.tex。优先复用既有第562、563、569--578章，避免再次重证窗口核和 Mellin 基础。
+
+固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 本轮实际读取（文件名与 blob）：
+| 源文件 | blob |
+|---|---|
+| TopWin.lean | a6ac464a67f99a546566ee3a3e0fd1db1f4c2550 |
+| Window.lean | 099d96fec932b03a505ea79a81c45bcc3fbf0ea3 |
+| LevelGmLeOnFamilyScales.lean | de994949e6fd2d7238cfcb1c19d361ccdfe904fc |
+| DivinNOfHypV.lean | 5321920359316653b7627951429a6d7555c311b0 |
+| WindowInequalityOfArtinInputs.lean | c349e34925ac26b8bc76bd36e9b91562f86d6b8d |
+| CoreGm.lean | 3ba7a590e84c5993882ea6c5dcf9fdbed5f07d4d |
+| PrimitiveCosets/Imports.lean | 2dc9b4e690951c66ffe443e279fcada259bcce13 |
+| ZeroFreeOfRpowWindow.lean | 2ed00ad3aa862f3e522686557fb8f559b17fc002 |
+| ChCore.lean | 878f5077bc382426c7da988e5a375b85deeaa7de |
+| ChTop.lean | ce06a34a9e0b1b332e10d3b7efb04a06e9ab77f5 |
+| lemmaL.lean | 6c37aebd05121b6d68e3532d8529f0ce8357386f |
+| WindowHypOfRpow.lean | dde1c159371538875c28374574ca7e452b0450d9 |
+| LevelFamily.lean | d08c25d0cb674297482bec9a235401c14bfb22fa |
+| landauWindow.lean | 7915058f10b33a52652290cd887cbccdc00e676a |
+| poleData.lean | 1f7fdc4409d2f1185700764c51d5c17a907d76e1 |
+| LandauZeroFreeCriterion.lean | 54fd0de979e0dad6ac7709ad8ecbec8a29e21872 |
+| GChiEq.lean | d7abdea8d4ea78d5f4144e8781ab33dc1760069c |
+| GzEq.lean | ee8161fad71e4610eef5f9a362ec6fbee4a57e01 |
+| CharFamilyLFunctionNeZeroOfOneLeRe.lean | e3aaad883b956e2d45c50bdf6d58367d6f9ef109 |
+
+本轮消除的实质纸面接口：FormB（Comparison₂.formB，包含 zeroFree_of_rpow_window、lemmaL、PoleData 的实际输出）。证明使用经典 Dirichlet 非主字符整函数延拓、Euler 乘积及 L(1,χ)≠0（查阅 NIST DLMF 25.15(i), 25.15.9）、zeta Laurent 展开（DLMF 25.2.4），明确引用而非将其作为新颖待证假设。用 3+4 Re z+Re z²=2(1+Re z)² 及绝对收敛 Euler 对数证明 t≠0 的实部1非消失，避免把 DLMF 的实点1非消失误用到整条直线。由 g=(s−1)ζ 或 L、在1差商延拓、逆字符共轭、绝对积分、正权留数与局部孤立，构造 PoleData 七项；再以对数窗口积分、尾核及最近极点二分、Cauchy 下界和指数矛盾推出有限字符族的零点排除；按 LevelFamily 的正权有限 KEPT 精确识别，得到全部 Level 的 FormB。仍是窗口上界到非消失的蕴含，不宣称窗口供给已证。
+
+五板块状态（按实际依赖，不是完成百分比）：
+- I 终端导子分解、函数方程反射：经典输入下已有纸面证明，保持。
+- II 分析零点排除与 TopG：FormB 已有完整纸面证明（上述经典输入）。TopWin 小 epsilon、阈值与窗口组合已写；ch_core/ch_top 的误差链已有第581--587、589--594章论证，但真实 HostFactsS、ThinScales、RestSize、each_unit_bound_statement 的底层几何输入、强迹界和同一族 TopG 供给仍未闭合。
+- III Row/Galois 参数：未闭合。
+- IV VWin 窗口、Selmer、高度：已有局部构造，完整供给未闭合。
+- V Theta/Green/covolume/definite-side：未闭合。
+
+下一轮优先审计 II 中尚未证明的同一主机强迹界及 each_unit_bound_statement 的几何前提，并从实际 TopShapeAlt 找九组 Closed 的供给接口；如需经典定理则给准确出处及适用条件。禁止将 ch_core 组装本身或再做一次 FormB 称为新闭合；第211章反例的全局隔离尚待核验。III–V 并行依赖须保留；不能声称五板块都已闭合。
+
+实际验证：读取基线 HEAD、台账、main.tex、相关原章及上述19个固定源；审计分支原章回读 blob 一致；8章、11个标签唯一、新节引用目标存在及环境配对通过字符串检查。容器探测 xelatex、latexmk 可用，但 curl 获取精确远端源失败（Could not resolve host: raw.githubusercontent.com，退出码6），未执行实际 XeLaTeX 编译；未做全书编译、PDF/字体检查、Lean 内核重放、全局公理/循环审计或独立专家复核。封面历史 v0.120 不变。原每小时任务未调整。GRH 尚未由中文稿独立证明。
