@@ -975,3 +975,26 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：逆元与奇偶投影使原分布仅对指定奇偶函数的相容性转化为所有函数相容性（m≥1）；固定系数域保留，平滑后只需加入有限个 β_i 并乘 l^h 使指示质量整。用 MeasMu.interp（两相反类）恢复 φ=ψ^{-1} 的加权矩，误差 O(l^{-m})。SmNz 的四项矩严格分解为 N^e ψ(N)^{-1}(c²−c^(2−e)aψ(c)^{-1})(d²−d^(e+1)bψ(d)^{-1})，非零要求两括号条件，不能由原特殊值非零独自推出。Amice 系数以固定有限域中的二项式矩通常极限构造，避免超滤子；精度用 l^r 次幂中间二项式系数整除 l 及 l^(2r)≥2r 恢复。未归一化 mass 以有限加法 Fourier 正交给 l^r 倍质量，无除 l^r 的精度损失；矩非零时最终 |S_r|=l^{-r}|A|，对所有本原单位根统一。Pin7 的比较阈值 max(m₀,N₀,1)，源 c₀ 为自然数减法；保持原始字符限制、逆字符关系、Frobenius 单位、v_m 连续同余及 HTLawCsOfCoef。后者以及共同系数环扩张、Euler 系统全局供给仍为条件；下一阶段重点 KatoEulerSystemIwasawaClassStatement、SmoothedZetaClassHodgeTateLawStatement、AdmTop2 的真实上游，随后追踪局部非消失、KatoTwoW 和 VWin。
 
 实际验证：从固定基线回读远端主文件、台账及相关原章；新增章段写入临时审计分支后回读，blob 一致，原合并文件 8 个 chapter 不变，47 个 label 无重复（提交前字符串检查），新增4个标签均存在。未将这一结构检查称为 XeLaTeX 编译；本阶段尚未执行新增片段编译、日志/字体检查、全书编译、Lean 内核重放、全局公理/循环审计或独立专家复核。GRH 仍未由本中文稿独立证明。
+
+
+## 统一合稿阶段25（v0.140）：Shapiro 特化极限、统一清分母与平滑
+
+基线 2d0f422142139d762b8f817c50e30e1653772681。第542章新增一节四条命题，原541—548章文件 blob 33928cfd06f5123488d7ab7a6bb21557bfc0d40a，阶段提交 278a8ce09d0be100908eea900993837aebc36dac。不增章或文件，main.tex 不变。
+
+| 固定源（7cbf7a0c32fca1badf05931879a37c3f8a2b03b4） | blob | 对应 |
+|---|---|---|
+| ShCocOn.lean | 723b909ce10c7b770870e967ed9d6363393ff497 | ShCoc、push、spec 定义 |
+| IwSys2.lean | 05a0a336e3bf3158873b13278ac419b90f22943f | Layer2、局部乘法与降层 |
+| IsLocallyConstantCycMod.lean | 1e8d6b164b0405472ada182079ae64d980775ca3 | Sys、SpLink、NzAt |
+| SpecCauchy.lean | d6b88987c4c1f03b77ef6c4c6438b1c052ccb7b1 | 相邻特化误差 |
+| KummerScalarLayerLinkOfShapiroSpecializationAppr.lean | 19f2a8d45c497995a7404eda668c5459ea1d5f44 | 逐层近似导出 SpLink |
+| ShCocWsumProps.lean | a23795b19efc0dacf68426ba435cce2051c64a56 | 有限加权类保持四项性质 |
+| AdmissibleWeightedDataMonoCoef.lean | b7629541fd72f82633e37cd7a941b893ee0a3e04 | 实际 kato_eulerSystem_integrality、g3、top、统一连续性 |
+| NormSubMulAddLeOfUltrametricReplace.lean | ebc7ee75f3486f40ce47897ad0a992386bbd5ea7 | glob_of_shapiro_system_noLayer、iwSys2_of_shCoc、middle_glue2 |
+| TameClassLimitOfNormCompatibleShapiroSystem.lean | 06fcf7c510aa052d49e983f7dfb02296c17acc3d | TameLim.core、紧性选择共同边界 |
+| RatUnramToIntUnram.lean | 88d7fc79bccbedf086b4960e0dc9870e1f8f69db | 统一清分母、秩0/1/2 |
+| SmNormNat.lean | 0ea6d61cbeec5a74a04b1c13864150de43d80eb1 | sm_iw、sm_eta、sm_sp、smSys |
+
+数学贡献：prop:es-spec-542 以逆圆分移位和纤维求和恢复特化相邻误差、统一极限、精确余循环及普通商 IwSys2；仅在分解群上要求 ν 乘法，零层唯一代表0按全定义逆元处理（e≥1）。prop:es-tame-limit-542 保留辅助有限群移位，利用固定整数环紧性选一个与 Galois 元无关的边界子列，不能声称 b_r 必然收敛。prop:es-denom-542 预选矩阵行按秩0/1/2，以非零行元或行列式统一清分母，不依赖具体余循环或后选辅助素数；有限坏处取最大，坏处外要求 W 惯性平凡且有理边界已证。prop:es-smooth-542 的乘 u_r 纤维双射保持 IwSys2，权重误差≤l^{-r}，源 d≡1 mod l 给 1−d^(e+1) 特化因子；一般字符则为 1−d^(e+1)ψ(d)^{-1}，给出 l=5,e=1,d=2 二次字符的反例，证明不能无条件删去模 l 约束。固定有限 Galois 指标与 Krull 紧性给统一有限固定集。实际 top 先用 g3、twist_clauses、kato_tame_relation_projected，再 middle_glue2，区分原始几何指数 k 与统一整边界指数 m。上述重构均保留有限层几何类、Frobenius 同余及有理非分歧等输入；没有证明完整 Sys 或全局 Euler 系统存在。下一轮优先核验 ml、IsZWc、kato_tame_relation_projected、twist_clauses 与未重构的有理非分歧，再进入 SmoothedZetaClassHodgeTateLawStatement、AdmTop2。
+
+实际验证：读取固定基线 HEAD、台账、main.tex、原章与上述 Lean 源；原章提交后远端回读，8章不变，51个标签无重复，新增节环境 begin/end 配对及新增节内部引用目标存在（字符串检查，不是排版编译）。本轮未完成 XeLaTeX 局部编译、PDF/日志/字体检查、Lean 内核重放、全书编译、公理及循环审计或独立专家复核。主稿封面仍为历史 v0.120，阶段号以台账为准。GRH 尚未由本中文稿独立证明。
