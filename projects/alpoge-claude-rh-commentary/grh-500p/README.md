@@ -487,3 +487,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第四十四批（2026-11-24）：第197—204章
 
 基线 dc1d8c57f2b012d826f72f3b85357fb977c2c683。新增八章：197 自由框架开稠密与 Witt 延拓、分裂代数；198 Gram 自由纤维族逐目标存在唯一、连续性与非退化紧集有限性；199 源目标 Haar 尺度与局部归纳 |t|^(-n)；200 好处整 etale 自对偶格、整轨道及非退化 Euler 因子；201 adelic 轨道满射、稳定子和 Landherr 局部整体；202 轨道展开与体积比；203 Tamagawa 收敛因子及有理相对顶形式归一、非退化非负纯积平均；204 零纤维的分裂非自由零测、primitive 可和性、幺幂稳定子及 IsDxDq0 柱集唯一性与条件式零目标平均。主入口第19—204章，共186章，前18章未合订。Witt 延拓、Landherr、经典单位ary群与幺幂群 Tamagawa 数及半直积归一为显式外部输入，未独立重证。非退化 SiegelWeilPureFormula 和单向量非零/零目标平均在这些经典输入及测度匹配下获得纸面推导，不等于独立 Lean 内核验证。一般 Gram 连续密度尾控制、退化多列纤维、Siegel 约化叶引理、实际 Theta kernel、GL3 三素数排除集和上同调谱匹配仍待重构。未重读原PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-26.md](LEAN-SOURCE-AUDIT-26.md)。
+
+## 第四十五批：第205—212章
+
+新增八章：205 非退化 Gram 纤维定量次浸没与一致衰减尾界；206 零 Gram 整行格分层；207 好处 primitive 计数和完整零纤维 Euler 因子；208 实处矩阵极分解及零纤维绝对积分；209 全迷向框架稳定子与整轨道；210 SW1c1/c2 稳定范围数学推导（明确依赖经典 Witt、Landherr、Tamagawa 及幺幂半直积归一）；211 SchwartzBruhatConvergence 等秩 n=M 的无条件 Euler 乘积反例，固定 Mathlib 定义已核对，建议 n<M，未声称影响最终定理；212 GL5/GL3 真实依赖接口定位。主入口第19—212章，共194章，前18章未合订。IsVolMeas 的质量比、约化叶引理、GL3 三素数排除集、Theta 实际识别和上同调谱匹配仍待推进。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-27.md](LEAN-SOURCE-AUDIT-27.md)。
