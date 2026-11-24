@@ -1,0 +1,168 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\title{薄尺度积分与素数对窗口归约\\\large 广义黎曼猜想重构附录 v0.114}
+\author{数学讲义仓库研究工作稿}
+\date{2026年11月24日}
+\begin{document}
+\maketitle
+固定 Lean 源提交为 \texttt{7cbf7a0}。本文闭合有限导子实零点排除、
+薄尺度积分及素数对选择的参数接口；不宣称已经证明实际的全窗口估计。
+\section{有限导子的统一实零点排除}
+\begin{theorem}\label{thm:small}
+对每个固定整数 $N_0\ge0$，存在 $c_0>0$，使所有模数
+$1\le N\le N_0$ 的非主 Dirichlet 特征 $\chi$ 均满足
+$L(\beta,\chi)\ne0$（$1-c_0<\beta<1$）。
+\end{theorem}
+\begin{proof}
+非主特征的 $L$ 函数在1处解析且非零，分别见
+DLMF \href{https://dlmf.nist.gov/25.15.i}{25.15(i)} 与
+\href{https://dlmf.nist.gov/25.15.E9}{25.15.9}。
+连续性给每个非主特征一个半径 $r_\chi>0$，
+在 $|s-1|<r_\chi$ 时有
+$|L(s,\chi)-L(1,\chi)|<|L(1,\chi)|/2$，故无零点。
+每个有限单位群的复特征数有限，且模数只有有限多个。
+取 $c_0=\min(\{1\}\cup\{r_\chi\})>0$ 即得结论，
+空集合情形也适用。此常数允许依赖 $N_0$，
+不允许把它作为随导子无限增长仍然固定的常数。
+\end{proof}
+对应 \texttt{QH.small\_zeros} 及其两个局部引理。
+\section{薄尺度尾积分的统一估计}
+\begin{theorem}\label{thm:tail}
+固定 $\varepsilon,c,C,A,d>0$。存在仅依赖这五个参数的 $x_0$，
+使对所有 $x\ge x_0$、$y\ge e^{x^{\varepsilon/3}}/3$、
+$1\le\lambda\le A x^{\varepsilon/5}(\log x)^2$，若可测函数 $F$ 满足
+\[
+ |F(u)|\le Cu(\log u+\lambda)^2
+ e^{-c\log u/(\lambda+\sqrt{\log u})}\quad(u\ge y),
+\]
+则尾积分绝对收敛且
+\[
+ \left|y\int_y^\infty F(u)\,\frac{du}{u^2}\right|
+ \le y e^{-d x^{\varepsilon/8}}.
+\]
+\end{theorem}
+\begin{proof}
+置 $V=\log y$、$V_0=x^{\varepsilon/3}/2$，$a=39/100$、$b=61/100$。
+当 $x^{\varepsilon/3}\ge4$ 时，$V\ge V_0\ge1$，
+因为 $\log3<2$。再取 $x$ 足够大使
+$2A(\log x)^2\le x^{\varepsilon/300}$；此阈值只依赖 $A,\varepsilon$，
+由指数增长快于任意多项式可得。
+于是 $\lambda\le V_0^b\le v^b$ 对每个 $v\ge V$ 成立，
+这里 $b/3=1/5+1/300$ 且 $2^b\le2$。
+又 $\sqrt v\le v^b\le v$，故
+\[
+ (v+\lambda)^2e^{-cv/(\lambda+\sqrt v)}
+ \le4v^2e^{-(c/2)v^a}.
+\]
+令 $K=\int_0^\infty v^2e^{-(c/4)v^a}\,dv$。
+换元 $t=(c/4)v^a$ 得有限值
+$K=a^{-1}(4/c)^{3/a}\Gamma(3/a)$，
+其中 Gamma 积分定义见 DLMF
+\href{https://dlmf.nist.gov/5.2.E1}{5.2.1}。
+再因 $v^a\ge V_0^a\ge x^{13\varepsilon/100}/2$，
+取 $u=e^v$ 得
+\[
+ \int_y^\infty\frac{|F(u)|}{u^2}\,du
+ \le4CK e^{-(c/8)x^{13\varepsilon/100}}.
+\]
+最后取共同阈值使
+$4CK\le e^{(c/16)x^{13\varepsilon/100}}$ 且
+$x^{\varepsilon/200}\ge16d/c$。
+由 $13/100-1/8=1/200$ 得结论。
+上述各阈值先于 $y,\lambda,F$ 选定；没有将有限区间估计延伸为尾部估计。
+\end{proof}
+对应 \texttt{QH.int\_thin}；纸面定理明确要求可测性。
+\section{从尾部素数误差到平滑函数}
+\begin{lemma}\label{lem:integral}
+设 $a_n$ 为复序列，$S(u)=\sum_{n\le u}a_n$。
+若 $\sum_{n\ge1}a_n/n=L$ 收敛，且
+$S(U)/U\to0$、$\int_y^\infty |S(u)|u^{-2}\,du<\infty$，则对 $y\ge1$，
+\[
+ \sum_{n\le y}a_n(y/n-1)-yL=-y\int_y^\infty S(u)\frac{du}{u^2}.
+\]
+\end{lemma}
+\begin{proof}
+对 $U>y$ 交换有限求和与积分，得到
+\[
+ \int_y^U S(u)u^{-2}du=S(y)/y-S(U)/U+\sum_{y<n\le U}a_n/n.
+\]
+取 $U\to\infty$ 即得所求式，端点为整数时仍成立。
+非主特征取 $a_n=\Lambda(n)\chi(n)$，其级数识别如下。
+\end{proof}
+\begin{lemma}\label{lem:identify}
+对本原特征 $\chi$，记 $R(u)=\sum_{n\le u}\Lambda(n)\chi(n)-\delta_\chi u$，
+其中 $\delta_\chi$ 为主特征指示函数。
+假设 $R(U)/U\to0$ 且 $\int_1^\infty |R(u)|u^{-2}du<\infty$。
+令 $G_\chi(y)$ 为源 \texttt{G0} 的平滑函数，则对 $y\ge1$，
+$G_\chi(y)=-y\int_y^\infty R(u)u^{-2}du$。
+\end{lemma}
+\begin{proof}
+由 Euler 乘积（DLMF \href{https://dlmf.nist.gov/25.15.E2}{25.15.2}），
+对 $h>0$ 绝对收敛地对数求导，再分部求和，得
+\[
+ -\frac{L'}L(1+h,\chi)=\frac{(1+h)\delta_\chi}{h}
+ +(1+h)\int_1^\infty R(u)u^{-2-h}du.
+\]
+支配收敛适用，因为 $0<h\le1$ 时被积项模由 $2|R(u)|u^{-2}$ 支配。
+非主情形的左侧趋于 $-L'(1,\chi)/L(1,\chi)$，
+故由有限分部求和及 $R(U)/U\to0$，级数
+$\sum_{n\ge1}\Lambda(n)\chi(n)/n$ 收敛至该值。
+引理\ref{lem:integral}即给结论。
+主特征且本原时模数为1，$L=\zeta$。
+由 DLMF \href{https://dlmf.nist.gov/25.2.E4}{25.2.4} 的 Laurent 展开，
+$-\zeta'/\zeta(1+h)=h^{-1}-\gamma+O(h)$，故
+$\int_1^\infty R(u)u^{-2}du=-1-\gamma$。
+令 $S(u)=\sum_{n\le u}\Lambda(n)=u+R(u)$，则
+\[
+ \sum_{n\le y}\frac{\Lambda(n)}n=\frac{S(y)}y+\log y+
+ \int_1^y R(u)u^{-2}du.
+\]
+乘以 $y$ 并减 $S(y)$、$y\log y$，再加 $(1+\gamma)y$，
+正好得到所求尾积分。两种情形均无 GRH 输入。
+\end{proof}
+若源 \texttt{psi\_thin} 的实际素数误差成立，则对固定 $x,\chi$，
+其指数衰减给 $R(U)/U\to0$，定理\ref{thm:tail}给尾部绝对可积，
+有限区间上 $R$ 局部有界。由引理\ref{lem:identify} 和定理\ref{thm:tail}
+即得 \texttt{QH.thin} 的结论，取
+$\lambda=\max(1,\log N)\le(A+1)x^{\varepsilon/5}(\log x)^2$。
+该归约不消除 \texttt{psi\_thin} 的显式公式、零点计数及经典无零区输入。
+\section{素数对窗口的参数核查}
+\begin{lemma}\label{lem:height}
+固定 $M\ge1$、$\varepsilon>0$，令 $Y\ge8eM$、$j\in\{0,1\}$，
+$Q_j=8M\exp(Y^{\varepsilon/5}+jY^{\varepsilon/5}(\log Y)^2)$。
+则 $Y^{\varepsilon/6}\le\log Q_j\le3Y^{\varepsilon/5}(\log Y)^2$。
+\end{lemma}
+\begin{proof}
+记 $w=Y^{\varepsilon/5}$、$l=\log Y\ge1$。
+有 $\log Q_j=\log(8M)+w+jwl^2$。
+下界由 $w\ge Y^{\varepsilon/6}$ 得到；上界由
+$\log(8M)\le l\le wl^2$、$w\le wl^2$ 及 $j\le1$ 得到。
+\end{proof}
+\begin{lemma}\label{lem:kappa}
+若固定 $D$ 且 $|\kappa|\le1000\log\log Q_j+D$，
+则当 $0<\varepsilon<1/52$ 时，对充分大的 $Y$ 有
+$|\kappa|\le4\log Y$，阈值与 $j$ 无关。
+\end{lemma}
+\begin{proof}
+由引理\ref{lem:height}，右侧上界为
+$200\varepsilon l+2000\log l+1000\log3+D$。
+因 $4-200\varepsilon>0$，且 $\log l/l\to0$，
+存在统一阈值使后两项之和不超过 $(4-200\varepsilon)l$。
+注意 $1000\log\log Q+D$ 是前件，不是本引理证明的事实。
+\end{proof}
+源 \texttt{pair\_share} 的组合选择如下：若非空有限候选集的
+坏子集至多占一半，则好子集非空。先选满足全部固定字符要求的 $q$，
+再从该 $q$ 的非空好集合选 $d$；两者必须在整个 $[Y,Y^K]$ 上共同有效，
+而不是每个 $y$ 另选素数。源 \texttt{pair\_exists} 正是取比例 $1/2$。
+但是 \texttt{stage1} 和 \texttt{stage2} 的坏集合估计仍待重构；
+不能用该组合选择替代解析估计本身。
+\section{验收边界}
+本文定理\ref{thm:small}与\ref{thm:tail}、引理\ref{lem:integral}、\ref{lem:identify}、
+\ref{lem:height}、\ref{lem:kappa} 的证明不调用 GRH。
+实际素数误差、对数导数的盒估计、两个阶段的坏集合控制、
+实际宿主构造与全文 Lean 内核审计均未由本文闭合。
+原始 Lean 对应及源文件哈希另见同目录台账；本稿不主张新数论发现。
+\end{document}

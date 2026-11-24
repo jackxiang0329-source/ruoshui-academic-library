@@ -206,3 +206,8 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 ## 闭合阶段06（独立附录 v0.113）：统一搬移与权函数稳定性
 
 基线主稿保持 v0.112；新增 audit/v0113/uniform_bounds.tex，实际 XeLaTeX 单独编译退出0，2页，源 blob eafc592e3d469e5bf54a7468eb91e972f92d40e6 与本地哈希一致。初等证明 Ψ(t)≤3t、-1-log2≤A(t)-log t≤3，给出 DerivInt 的绝对常数 Cd=4，完整重构 LipW 的系数3及主特征差的符号处理。仅在 DerivInt 实际所需 y,z≥1 范围闭合，不冒称替代源 GzLipschitz 全命题。已将显式假设、源码映射、文献定位及贡献与复核状态分别归档于 audit/v0113/。ThinScales 上游定位 thinChoice_host→QH.thin、QH.small_zeros、hbox；bdG 上游 boundedTw→PairGood.bounds。二者尚未闭合。未运行 Lean 内核；全文编译仍未通过，未安排到外部专家，禁止宣称已证明 GRH。
+
+
+## 闭合阶段07（独立附录 v0.114）：薄尺度积分与素数对窗口
+
+新增 audit/v0114/thin_pair.tex（实际 XeLaTeX 退出0，3页，blob 846bf10884b026ff28191eabc97cdbdd9e2772a1）；共2定理4引理。闭合有限导子的 NoExc、尾积分、主/非主特征平滑积分识别、盒高度的对数范围和 kappa4 最后常数吸收。QH.thin 条件式归约至实际 psi_thin；其经典无零区、显式公式和零点计数输入未闭合。PairGood.bounds 直接追到 pairEx→pair_exists→pair_share→stage1/stage2，后两阶段坏集合控制尚未闭合；kappa4_loglog 的盒估计仍开放。完整映射、参数、局部循环审计及构建记录见同目录三份 Markdown。主稿维持 v0.112，不冒称全文编译或独立专家复核通过。无无条件 GRH 结论。
