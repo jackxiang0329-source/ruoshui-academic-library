@@ -503,3 +503,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第四十八批：第229—236章
 
 新增八章：229 平方自由标签次概率总质量、固定因子与置换循环型支配；230 同/跨因子碰撞常数23；231 指定值去主分量避开；232 不变子集权4/8及7/8界；233 大素数次数因子的显式初等下界；234 Good 标签族五类坏事件与完整质量下界；235 条件式局部系列权、卷积坏权桥；236 真实最终入口与剩余工作清单。主入口第19—236章，共218章，前18章未合订。有限域标签质量数学义务已推进至 GoodSquarefreeLabelTuplesWeightGe；SeriesRepresentationWeightLowerBound、实际秩比较、局部 Langlands/惯性/Galois 行、Theta lift、几何实现与上同调、VWin/base change 和最终拼合仍待独立重构。最终入口实际依赖 geoOne_holds 与 tLiftK，未验证全传递依赖或等秩反例影响。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-30.md](LEAN-SOURCE-AUDIT-30.md)。
+
+## 第四十九批：第237—244章
+
+新增八章：237 真实 Lev 水平子群、字符和幂等元；238 对角共轭、Whittaker 角块 Fourier 分离；239 相关 Bruhat 双陪集和初始秩界；240 根交换及相邻水平秩单调；241 中心字符幂等元及 IsSeries 输入下精确局部权重；242 CountAt 析取支撑与两素数投影秩损失；243 非零 Good 投影到标签与剩余不可约性的条件式桥；244 真实惯性谱及几何迹接口定位。主入口第19—244章，共226章，前18章未合订。第235章保留的局部系列权重数学义务已补齐（以实际 IsSeries 为输入），抽象 bad_share 秩比较已推导。具体有限域系列构造、真实 CountAt 迹零、局部 Langlands/惯性谱匹配、几何实现、Theta 与 VWin 尚待重构。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-31.md](LEAN-SOURCE-AUDIT-31.md)。
