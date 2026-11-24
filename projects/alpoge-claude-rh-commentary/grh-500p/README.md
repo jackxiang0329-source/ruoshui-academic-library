@@ -603,3 +603,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十三批：第429—436章
 
 新增八章：429 Kunneth–Lefschetz Core 真实依赖；430 Hodge–Tate 比较矩阵与秩；431 半线性 Galois 作用和自然性；432 有限 Hodge 指数与统一阈值；433 交错迹多项式系数；434 循环空间交换性及有限谱投影；435 真正共同特征向量与 HodgeEig；436 HTSpec/KSHodge 验收。主入口第19—436章，共418章，前18章未合订。纸面重构比较矩阵的双边逆、负权、自然性，指数单射与统一上界、交错迹系数、允许无限指标的有限字谱投影以及非零谱提取。固定20个 Lean 源码文件及关键片段，详见 [LEAN-SOURCE-AUDIT-55.md](LEAN-SOURCE-AUDIT-55.md)。真实 Core 上游、HTBij 的单射与维数、G3.jumpStep_of、Lefschetz/FixK、weighted count、Harris–Taylor 模型仍待审；第211章反例保留，Siegel–Weil/VWin 与终端传递依赖未闭合。未执行独立 Lean replay，未确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第七十四批：第437—444章
+
+新增八章：437 HTBij 真实量词、Parts 与非循环依赖；438 两侧独立性与维数等式；439 目标向量与 Surj 对偶判据；440 顶次数独立性与对角类系数消去；441 对偶延拓、Chern 类消灭；442 对角差、cup 收缩及 eid；443 射影平面增维与截面下降；444 相对局部到整体及验收。主入口第19—444章，共426章，前18章未合订。重构秩、目标张成、顶次数分离、对偶延拓、条件式 Chern 消灭与低维下降，固定17个 Lean 源文件及关键片段，详见 [LEAN-SOURCE-AUDIT-56.md](LEAN-SOURCE-AUDIT-56.md)。保留真实 inj_of、half1/half2、DiagEt3、HodgeKill、Slant、MVBij/CovDesc、G3.jumpStep_of、FixK/GeoStep 与模型几何输入；第211章反例保留，Siegel–Weil/VWin 及终端传递依赖未闭合。未重读原 PDF、未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
