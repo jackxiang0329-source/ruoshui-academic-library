@@ -695,3 +695,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十六批：第613—620章
 
 新增八章：613 框架总迹及正交补迹；614 中心化迹与余秩；615 数域复秩保持；616 真行投影；617 HN 超模闭合及饱和；618 最大商斜率与计数；619 格子有界映射与无穷位平均；620 Bessel 双线性变基。主入口第19—620章，共602章，前18章未合订。本批固定8个 Lean 文件，见 [LEAN-SOURCE-AUDIT-78.md](LEAN-SOURCE-AUDIT-78.md)。FrameLA1 的纯矩阵机制已展开，保留 DegSupermod、MuChar、RatioMax、FinSup、SatBasic、polygon_slopes_characterization、Twist、真实 BesselId、分歧秩及此前几何输入。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十七批：第621—628章
+
+新增八章：621 饱和及商度数；622 度数超模性；623 短向量与有界余体积有限性；624 最大增量斜率及有限上确界；625 最大最小斜率；626 HN 临界阈值；627 HN 多边形度数；628 无穷位度量扭曲。主入口第19—628章，共610章，前18章未合订。本批固定14个 Lean 文件，见 [LEAN-SOURCE-AUDIT-79.md](LEAN-SOURCE-AUDIT-79.md)。格子超模性、极值达到、截断多边形与统一平移的纸面机制已展开，保留 Minkowski 经典定理、PlaceSplit、PlLat、GramBlock 及真实 BesselId、分歧秩公式、CutUp/adm2 等算术几何输入。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
