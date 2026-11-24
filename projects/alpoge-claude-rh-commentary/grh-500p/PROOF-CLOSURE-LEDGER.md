@@ -117,3 +117,30 @@ A=src/Development/AutomorphicArithmetic；T=A/ThetaCorrespondence/ThetaPairLifts
 - 固定基线末16个输入文件实际回读，128个 chapter 命令与128个 label 命令；其中13个有文本模式下划线候选，共399条候选行（此为候选计数，不等于数学错误）。已逐项修复 621–628 的3条和669–676的58条候选行，回读相同扫描规则均为0，章节/标签保留。修复提交 4572df342f12c4ba71b8483a55c9781d1b1f2d1d、d1657b2f7f0db56c53d16069e783186c671d4fcd。其余候选待审，不能机械全局转义数学下标。
 - 完整207文件批量读取触及连接器工具调用上限，未生成完整 archive-static 报告。CI 状态接口返回空列表，不代表编译成功。历史主入口未完成全量编译；Lean TerminalDeps 未执行。既未删除旧内容，亦未证明其全局非必要性。
 - 后续优先在固定源读 poleData、landau_window 的实际链并与旧章节映射；并核对 HypsAlt 中实际使用的 WuDecayOfGap、RowsFinDim、RowNGP、RowMainEqP；执行依赖图与历史全稿编译，不再将主链输入仅按章节数衡量。
+
+
+## 闭合阶段03（v0.110）：解析终端完整证明
+
+新增 closure-landau.tex，并由 closure-main.tex 直接纳入；没有新增历史编号章。
+
+- **F-PoleData（纸面闭合，经典输入除外）**：精确使用 ramp(y/n−1)_+，非主特征加 yL'/L(1)，模1减 y log y 加 (1+γ)y。Fubini 的绝对积分和由 Σ(log n)n^(−σ)/[σ(σ−1)] 支配；主特征用 f=(s−1)ζ(s) 在1处延拓、f(1)=1、f'(1)=γ；分子在1为0，可除以 s−1。共同极点留数 −Σ a_i(m_i+m'_i)/[2ρ(ρ−1)] 非零且实极点为正。固定族增长常数明确，与窗口位置无关。
+- **F-Landau（纸面闭合）**：Gamma 尾核与单侧正部上界，最近极点两分支和 Cauchy 系数矛盾在主稿内连续给出。采用与源等价的概率尾估计，不冒称相同数值常数或逐 proof term 复刻。参数次序为固定族、θ、δ、σ、几何半径，随后选 η 与 U；不需要最右零点存在。
+- **F-FormB（数学判据闭合）**：完整幂宽窗口到 Laplace 积分，再排除极点。LevelFamily 的定义识别承接 v0.109；实际算术窗口供给、TopG、HypsAlt 未证明。四个终端归约及 H 不再把 Landau 判据当作额外未证假设。
+- **经典无零线**：Euler 乘积及 3+4cos t+cos2t≥0 排除 Re s=1 非实零点，实点1非主情形引用 DLMF 25.15.9；主特征的极点不当作零点。ζ Laurent 展开引用 DLMF 25.2.4；Dirichlet 级数、Euler 乘积引用 25.15.1–4。此节的证明仅依赖经典理论，不调用目标 H；不能推广为全工程无循环已经审计。
+
+### 固定 Lean 证据（7cbf7a0）
+以下文件均位于 src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/，已实际读取证明体：
+| 文件 | Blob SHA |
+|---|---|
+| mellinGchiOfNeOne.lean | 675a25d278977948c8327f0e1e2e31fb3a990a7d |
+| mellinGchiModOne.lean | 11776c96437e9a4e53fbc3ff06c5e2e8e3c640bc |
+| GchiGrowth.lean | 0adbad2399f91f6cd547c9195d4464ccb5512d45 |
+| GchiConj.lean | 63cdd6a1ec3e729a5465803a19ebcf5ab9c9577c |
+| poleData.lean | 1f7fdc4409d2f1185700764c51d5c17a907d76e1 |
+| landauWindow.lean | 7915058f10b33a52652290cd887cbccdc00e676a |
+| CharFamilyLFunctionNeZeroOfOneLeRe.lean | e3aaad883b956e2d45c50bdf6d58367d6f9ef109 |
+
+### 验收边界
+主稿静态扫描：23 个 label、25 个 ref/eqref；重复标签 0、未定义引用 0、未定义引文 0。静态检查不等于编译。
+Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2 项；不得宣称本次全稿编译通过。未运行 Lean 传递公理审计，未经过独立专家复核，不宣称数学创新或独立完整 GRH。
+下一步优先实际 level_gm_le_on_family_scales 的算术误差与全窗口供给、J2 的 definite-side 构造和 WuDecayOfGap，避免重复已闭合解析判据。
