@@ -607,3 +607,18 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 文献核对：Montgomery–Vaughan, Multiplicative Number Theory I: Classical Theory, §11.2, Corollaries 11.8、11.10，Theorem 11.14、Corollary 11.15，在线可检索全文文字确认；PDF 页面截图请求返回502，故未声称完成原书版面逐页检查。McCurley, J. Number Theory 19 (1984), 7–32, DOI 10.1016/0022-314X(84)90089-1，公开摘要明确乘积无零区 R=9.645908801, M=max(q,q|t|,10) 及简单实零；正文未取得。Tao 254A Notes 2 (2014-12-09) Proposition 51、Theorem 53、Exercise 54、Theorem 62(ii) 已在线核对。经典引理仅在其确切范围内采用。闭区域 cZ=min(c_zeta,1/80,1/4)，log M≤4log(q(|t|+2))；共同模数 M1M2≤Z²，log(2M1M2)≤3log Z；Siegel 非本原归约 f|q，β≤0 单独处理，cα≤1 且一般非有效。第557章只需指数1，第74章记录指数1/2。零点盒计数已引用568章，不重复计数证明。
 
 编译证据：两个新增片段 Git blob 8576d1ebe7820714882efb5db9ff1cb640b65131、5eb64de86072f86613516fe1be5470d8583cc7dc 与本地实际编译一致，XeLaTeX/latexmk 退出0，3页，新增内部引用解析；无 Missing character、Overfull、undefined、multiply-defined 或 TeX 错误。PDF SHA256 5a0f88d1d26fd7e086716724631a6806aa05a5895d3ad898b2bd0b1b71a8513c，日志 SHA256 b879e631ef9354a94a6d6abb2cbe13090d273441c6e29a9f1b4712ad69e797e8。仅两段局部测试，不是第74、106、557—559整章或全文编译；557新增引用与实际标签文本核对。贡献归属原经典文献作者及固定 Lean 原作者，本文仅重构转换和回链。未进行 Lean 内核重放、全局循环证明、独立专家复核。下一轮优先 PNTAPRelW 的相对误差及 Deuring–Heilbronn 推斥和对数密度链。
+
+
+## 统一合稿阶段08（v0.123）：相对等差数列素数定理的文献闭合
+
+基线 92fd8444a48286bb0de2a8ef9fa957aa76f8d6cd。第116章新增 thm:pnt-literature-116，第557章回链。116_PNTFinal_relative_assembly.tex 915103f01302bc8c838417e223edb1c0bb10b1db；557_564_analytic_bad_sets_selmer_landau_window.tex 44db0c6435dbb128ee038d7b1ba5aab8e8a0581b。不增章、不新增平行稿，保留历史远近范围组装作 Lean 对应说明，不把其未核验叶节点称作已完成。
+
+| Lean 固定源（7cbf7a0） | blob | 对应 |
+|---|---|---|
+| MeanSquareHypWIff.lean | 0d25e5e062a1478f85f0115d7684eb9a6ff90f29 | liX、piAP、IsExcPair、mainAP、PNTAPRelW 的完整量词及空选项条件；116 |
+| PNTFinal.lean | 616aec99297d346eb1570dc53468c5e9bf79886c | pnt_progressions_relative_weak_holds 的独立文献替代，不是原 proof term 重放 |
+| twistK.lean | 07e569eaf54b3b91fedad4117991838a23b93603 | 557 三项解析前提已有纸面供应，实际均方与辅助素数对的接口尚待整体审计 |
+
+文献：Jesse Thorner、Asif Zaman，Refinements to the prime number theorem for arithmetic progressions，Mathematische Zeitschrift (2024)，DOI 10.1007/s00209-023-03414-3；arXiv:2108.10878v2 原文第1页例外区域、第3页 Corollary 1.4、Remark 1.5 已实际在线阅读并核对页面图像。定理2.1 提供更强密度估计，但本轮不声称重证原 Deuring–Heilbronn 或 LogDensityM 叶定理。阈值 u=log X≥100 log M、s=sqrt X≥M^50，保证 s≥M^12；H(X)/u≤6F(X)，F(X)/φ(M)≥c_e X/(2M²u)，部分求和误差≤24rF(X)/φ(M)，低端相对误差≤10c_e^-1 exp(-u/4)。当文献无例外而源资格非空时，先固定宽域例外，δ>1/(26 log M)，Li 比率≤16exp(-u/(26 log M))≤1/2；误差重新相对新主项，不遗漏 none→无合格零对。c3≤min(d,d²,1/26,1/16)，阈值与常数先于 M、X、b 选择。此为无条件已发表定理加纸面转换，未使用 GRH；常数允许非有效。
+
+编译：新增片段 blob fdaed31b0e51fcae093cac045d2ca11cda0a080d 与实际本地编译源一致；联合第74章实际已编译文献片段，XeLaTeX/latexmk 退出0，共3页，无 Missing character、Overfull、undefined、multiply defined 或 TeX 错误，中文字体 emb/sub/uni=yes。PDF SHA256 f3be94d968805fa7648a5a6cd219785addfa8e41a708fda815fd30f9998a999a；日志 SHA256 b61b892120830cadec9c5ed78aaa543dd635866ac5b8fde53898f9a299f6fc6e。局部测试不是全书编译。学术贡献归于原文作者及固定 Lean 原作者；本稿贡献为量词、相对误差和资格域转换。Lean 传递公理、真实算术几何、全书编译及独立专家复核未完成。
