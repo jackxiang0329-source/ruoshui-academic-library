@@ -998,3 +998,27 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学贡献：prop:es-spec-542 以逆圆分移位和纤维求和恢复特化相邻误差、统一极限、精确余循环及普通商 IwSys2；仅在分解群上要求 ν 乘法，零层唯一代表0按全定义逆元处理（e≥1）。prop:es-tame-limit-542 保留辅助有限群移位，利用固定整数环紧性选一个与 Galois 元无关的边界子列，不能声称 b_r 必然收敛。prop:es-denom-542 预选矩阵行按秩0/1/2，以非零行元或行列式统一清分母，不依赖具体余循环或后选辅助素数；有限坏处取最大，坏处外要求 W 惯性平凡且有理边界已证。prop:es-smooth-542 的乘 u_r 纤维双射保持 IwSys2，权重误差≤l^{-r}，源 d≡1 mod l 给 1−d^(e+1) 特化因子；一般字符则为 1−d^(e+1)ψ(d)^{-1}，给出 l=5,e=1,d=2 二次字符的反例，证明不能无条件删去模 l 约束。固定有限 Galois 指标与 Krull 紧性给统一有限固定集。实际 top 先用 g3、twist_clauses、kato_tame_relation_projected，再 middle_glue2，区分原始几何指数 k 与统一整边界指数 m。上述重构均保留有限层几何类、Frobenius 同余及有理非分歧等输入；没有证明完整 Sys 或全局 Euler 系统存在。下一轮优先核验 ml、IsZWc、kato_tame_relation_projected、twist_clauses 与未重构的有理非分歧，再进入 SmoothedZetaClassHodgeTateLawStatement、AdmTop2。
 
 实际验证：读取固定基线 HEAD、台账、main.tex、原章与上述 Lean 源；原章提交后远端回读，8章不变，51个标签无重复，新增节环境 begin/end 配对及新增节内部引用目标存在（字符串检查，不是排版编译）。本轮未完成 XeLaTeX 局部编译、PDF/日志/字体检查、Lean 内核重放、全书编译、公理及循环审计或独立专家复核。主稿封面仍为历史 v0.120，阶段号以台账为准。GRH 尚未由本中文稿独立证明。
+
+
+## 统一合稿阶段26（v0.141）：几何类投影同余、辅助素数 Euler 因子
+
+基线 641ea4ab27e64dbad1c296fd52977d5fed8bace7。第542章新增一节四条命题、一般纤维推前与扭曲系数环补证。原541—548章文件 blob 628cd5a864003fde824280d0fc9b15e531f35168；原章阶段提交 5ae99f6f87958cafcc243609990ae02b97a2b65b、233bf593673ef2757785983dc85728d07e62c3bd。不增章或文件，main.tex 不变。
+
+| 固定源（7cbf7a0c32fca1badf05931879a37c3f8a2b03b4） | blob | 对应 |
+|---|---|---|
+| Ml.lean | fd84a0a9ad16219f9943c0721ab3f8c1f050dd5b | ml 实际上游 |
+| IsCompactIntegralCoefficients.lean | 13cb130a0cee3ccb91f624c0cf8cd66cc72de19a | mlOf2，双向相容、几何投影、固定群量词 |
+| IsZetaSystemFixedExponent.lean | fe75bc0bed9e20f597f9926c6b38928251e86d85 | IsZWc、固定指数、有限精度边界 |
+| SN2rho.lean | a269da7acd4da44745e4bb429a12876c8ef04ff7 | 几何纯性及投影边界 |
+| SPushPsi.lean | b54a630b5278eb80cc6ce9de3d1efbfa6ce09b92 | Rel、SN2rho、SSpec、SEuler、SEulCg 的实际量词 |
+| InvCg.lean | e8745fc8f9d654376a39b6fbf949aaecaaaa2b82 | sSpec、逆移位特化 |
+| InvMemO.lean | a6360f6111510f8f1236a7de877e68bdf9fa4ef2 | sEulCg、精确行列式差 |
+| KatoTameRelationProjected.lean | b9d39c47b0d52feed990f18a86c441517369fa39 | k=M+c1 统一在辅助素数之前 |
+| PushPsi.lean | 990072c30cd6c6980673f9cc3975fedc74a796e8 | exF 一般非满射情形及 sPushPsi |
+| NormEqOneOfIsUnitToZModPow.lean | 9c56de3727485e6dfa9c598c807a725ed6e3eb47 | twist_clauses、系数环根单位与普通商 |
+
+数学贡献：prop:es-purity-542 区分环境模评价核与几何子模的 l^n 倍数，给出 B=l Z_l、pr(b)=b/l 的反例，不能漏掉纯性指数 cp；prop:es-tame-project-542 用 cp+cL 恢复 SN2rho 的完整投影边界公式，要求几何差 E 属于 B∩K_n，且所有算子及边界提升在 B 内；prop:es-euler-spec-542 以逆移位的正向换元给 p^{-e} 和 p^{-2e}，保留几何权 2e−1，除以 l 进单位 p 无精度损失，得到 Euler 因子 1−a p^{−(e+1)}+δ p^{-2} 及固定整边界。prop:es-euler-frob-542 证明与 det(W−1) 的差为 (p−1)(a p^{−(e+1)}−δ(p+1)p^{-2})，恢复 l^n 精度，但不供给 Frobenius 迹、行列式或非零性。加权统一指数 M+c1，不能按辅助素数再选。SPushPsi 一般情形按像子群的陪集代表定义 f，逆圆分移位转为目标正移位，不要求 f 是群同态；twist_clauses 利用 Hensel 根提升给任意系数环中的单位字符值及扭曲整性。
+
+仍须核验 mlB、pur、liftH 的几何供给和 KatoClassNormCompatibleCyclotomic、katoZetaElement_normCompatible_in_lTower、kato_norm_relation_tame_prime 的实际几何范数证明，SEuler 的 Frobenius/有限坏处输入，以及有理非分歧和 Hodge–Tate 比较。IsZetaSystemFixedExponent 的有限精度见证并不假定随 n 相容，不能据此宣称整体构造闭合。无新 GRH 整体结论。
+
+实际验证：读取基线 HEAD、台账、main.tex、原章和上述10个固定源文件；提交原章后回读 blob 一致，8章不变，55个标签无重复，新增节环境配对及引用目标存在（字符串检查）。环境探测找到 xelatex 和 latexmk，但本轮未将远端新增源同步到本地编译环境，未执行局部编译、日志/字体/PDF 检查；未完成全书编译、Lean 内核重放、公理与循环审计或独立专家复核。封面仍为历史 v0.120，实际阶段以台账为准。GRH 尚未独立证明。
