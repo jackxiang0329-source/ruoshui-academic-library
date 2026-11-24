@@ -1,0 +1,317 @@
+% Batch 50: actual finite series, definite trace and tame label bridge.
+\chapter{Green 正则字符、兼容生成元与标签的唯一性}
+\label{ch:green-label-245}
+固定镜像 LabelDatum.lean 定义 $L=(\mathrm{teich},\mathrm{gen})$：
+$\mathrm{teich}:\overline{\mathbb F}_g\to\mathbb C$ 是乘法同态，在非零元素上单射；
+$\mathrm{gen}(d)$ 的阶为 $g^d-1$，并满足范数相容性。
+这些对象的数学存在性可直接构造。取共终链 $\mathbb F_{g^{r!}}$。
+有限域乘法群循环，范数映射为幂 $(g^{(r+1)!}-1)/(g^{r!}-1)$，
+从大群的生成元集合到小群的生成元集合满射：
+若 $m\mid n$，给定模 $m$ 的单位 $a$，可选模 $n$ 的单位同余于 $a$，
+对不整除 $m$ 的每个素因子另加避零同余，CRT 即可。
+故归纳选相容生成元，再由范数投影定义每个 $d$ 的生成元，与链中层数无关。
+将各有限域生成元对应到复数 $\exp(2\pi i/(g^d-1))$，由于包含关系
+$\mathrm{gen}(d)=\mathrm{gen}(de)^{(g^{de}-1)/(g^d-1)}$，
+定义的乘法嵌入在所有交集一致；零映为零即可。
+这给 LabelDatum 的存在性，而非把任意给定源 $L$ 强制替换为此选取。
+对任意给定 $L$，固定 $d>0$、$x\in\mathbb F_{g^d}^{\times}$，
+令 $\theta_x(\mathrm{gen}(d)^a)=\mathrm{teich}(x)^a$。
+良定义、乘法性及所有字符由此唯一参数化，因生成元阶 $g^d-1$，
+$\mathrm{teich}$ 在有限单位根上是同阶的双射。
+$\theta_{x^g}=\theta_x^g$；正则字符等价于 $x$ 的 Frobenius 轨道长度为 $d$，
+即 $x$ 的最小多项式 $P$ 次数为 $d$。
+因而正则字符的 Frobenius 轨道与 IsPrimeLab 一一对应。
+采用经典 Green 正则字符分类（源 GreenRegularCharacters 的明确数学输入）：
+其相应 cusp 字符 $C_P$ 维数为
+$\prod_{i=1}^{d-1}(g^i-1)$，
+且在不可约特征多项式的元素 $y$ 上，
+\[
+ C_P(y)=(-1)^{d-1}\sum_{i=0}^{d-1}\theta_x(z^{g^i})
+\]
+其中 $z$ 是 $y$ 的根。改变 $x,z$ 的共轭代表仅重排求和。
+分类的穷尽性、单射性、维数与上述字符值共同给源 Green，
+不是仅凭有限域参数计数证明 Green 定理本身。
+还可验证源 IsCuspOf 不会在 $g\ge5$ 时让两个不同标签共用一个 cusp 字符。
+若两个不同正则轨道的字符和在全部正则 $z\in\mathbb F_{g^d}^\times$ 上相同，
+差函数 $H$ 由 $2d$ 个不同的一维字符以系数 $\pm1$ 构成。
+有限循环群正交性给 $\sum_z|H(z)|^2=2d(g^d-1)$，
+而 $|H|\le2d$ 且仅支撑在真子域并集。
+$d=1$ 无非正则元素；$d\ge2$ 时非正则元素数至多
+$\sum_{j=1}^{\lfloor d/2\rfloor}(g^j-1)$。
+$d=2,3$ 直接小于 $(g^d-1)/(2d)$；$d\ge4$ 用几何级数
+$\sum_{j\le\lfloor d/2\rfloor}g^j\le(5/4)g^{\lfloor d/2\rfloor}$，
+且 $2d(5/4)g^{\lfloor d/2\rfloor}/(g^d-1)<3d/g^{\lceil d/2\rceil}<1$
+（$d=4,5$ 直接，$d\mapsto d+2$ 使最后比值下降）。
+故产生矛盾。每个正则 $z$ 可用其最小多项式的伴随矩阵实现为 $y$，
+所以这一字符和论证确实适用于源 IsCuspOf 的量词。
+本章明确区分有限域桥接的独立证明与经典 Green 分类输入。
+
+\chapter{Harish--Chandra 系列的平方自由不可约性与维数}
+\label{ch:hc-squarefree-246}
+设 $G=GL_n(\mathbb F_g)$，$P_{\mathbf d}$ 为标准块上三角抛物群，
+$\mathbf d=(d_1,\ldots,d_r)$，$\sum d_i=n$，各 $d_i>0$。
+其 Levi $M=\prod GL_{d_i}$，幺幂根基 $U_P$。
+源 hcT 的字符公式正是将 Levi 表示膨胀至 $P$ 后的有限群诱导；
+res 是在 $U_P$ 上平均的固定向量字符，因为 $|U_P|=g^{\sum_{i<j}d_id_j}$。
+特别 IsCusp 等价于所有非平凡两块根基不变量为0。
+对两组 cusp 数据，Mackey 内积按两旗相对位置分解。
+两旗相对位置由矩阵 $a_{ij}$（非负整数，行列和为各块尺寸）描述；
+可选择同时适合两旗的基，使每一交叉块具有维数 $a_{ij}$。
+若一行有至少两个非零项，则该行所属第一 Levi 内，
+按第二旗过滤产生一个真抛物的根基 $V$。
+它包含在两抛物的交中，且被第二表示平凡作用。
+任意交织映射从第一表示到第二表示均因子化通过第一表示的 $V$-coinvariants；
+有限群特征0时平均使 coinvariants 与 invariants 同构，而 cusp 性使其为0。
+若一列有至少两个非零项，对偶论证同样给0。
+故只有行列一一匹配的相对位置有贡献，匹配块尺寸相等。
+此时交织空间为各匹配 cusp 表示之间的 Hom 张量积：
+两根基在交中的部分均平凡作用，剩余商为公共 Levi。
+Schur 引理给每个匹配在所有 cusp 字符相同情况下贡献1，否则0。
+因此两个诱导字符内积为匹配全部 cusp 类型的置换数。
+从而诱导字符只依赖 cusp 多重集（自内积与交内积相同给差的范数0）；
+不同多重集正交；若各 cusp 类型两两不同，自内积恰为1，
+故诱导表示不可约。
+任意不可约表示具有 cusp support：若非 cusp，存在真两块根基的不变量，
+取其 Levi 简单分量，用 Frobenius reciprocity 得它是抛物诱导的分量；
+对块尺寸下降归纳，传递诱导得到 cusp 列表。上述 Mackey 内积又给 support 唯一。
+在 $g\ge5$、Green 输入下，第245章把每个 cusp 类型唯一识别为 $P_i$，
+所以 HasLabel 的多项式 $f=\prod_iP_i$ 唯一。
+若 $f$ 平方自由，$P_i$ 不同，故 $V_f=\operatorname{Ind}_{P_{\mathbf d}}^G\bigotimes_i C_{P_i}$
+不可约，且是 $f$ 的唯一系列字符。由群阶与抛物阶，
+\[
+ [G:P_{\mathbf d}]=
+ \frac{\prod_{j=1}^n(g^j-1)}{\prod_i\prod_{j=1}^{d_i}(g^j-1)}.
+\]
+使用 Green 的 cusp 维数，消去每块 $j<d_i$ 的因子，得
+\[
+ \boxed{\dim V_f\prod_i(g^{d_i}-1)=\prod_{j=1}^n(g^j-1).}
+\]
+不把平方自由系列的唯一性推广至重复因子时的唯一不可约表示；
+重复因子时自内积可能大于1。
+本章使用标准有限群 Mackey/Frobenius reciprocity，给
+HarishChandraSeriesLabelExistsUniqueGLn 的平方自由结论及一般 support 标签唯一性。
+
+\chapter{有限域 Whittaker 维数与实际 IsSeries 实现}
+\label{ch:green-generic-247}
+写 $U_n$ 为上单位三角群，$\psi_U(u)=\psi(\sum_{a=1}^{n-1}u_{a,a+1})$，
+下标在本章从1起。
+先证任意 cusp 复表示 $V$ 的维数与 Whittaker 空间维数关系。
+设 $A_j$ 为第 $j+1$ 列的加法子群 $I+\sum_{a\le j}z_aE_{a,j+1}$。
+从 $j=n-1$ 开始逐次下降，定义 $V_j$ 为满足所有 $A_t$（$t>j$）
+按字符 $\psi(z_t)$ 作用的共同特征空间，$V_{n-1}=V$。
+$GL_j$ 的上左角嵌入不够直接控制 $A_j$ 的全非零字符轨道；实际在 $V_j$ 上作用的是
+上左 $GL_{j+1}$ 中固定最后一行的 mirabolic，而其中 $GL_j$ 保持所有已选 $A_t$ 字符，
+且 $A_j$ 也保持它们（共轭由上左块作用在列向量，已选坐标 $t>j$ 不变）。
+故 $V_j$ 分解为 $A_j$ 的字符空间，$GL_j$ 在非零字符上传递。
+平凡字符空间为0：若向量同时满足上述条件及 $A_j$ 平凡作用，
+则从首 $j$ 行到末 $n-j$ 列的矩形根基全部固定该向量：
+第 $j+1$ 列由平凡条件，后续各列的第 $t$ 个坐标不在首 $j$ 行。
+该根基是一个真两块抛物根基，cusp 性给零。
+因此 $\dim V_j=(g^j-1)\dim V_{j-1}$，其中 $V_{j-1}$ 选择标准非零字符 $\psi(z_j)$。
+所有列子群生成 $U_n$，故 $V_0$ 即 Whittaker 特征空间。
+\[
+ \dim V=\prod_{j=1}^{n-1}(g^j-1)\dim V^{U_n,\psi_U}.
+\]
+$n=1$ 空积，$U_1$ 平凡，结论仍成立。
+由 Green 维数，cusp 的 Whittaker 维数为1。
+再证抛物诱导的 Whittaker 维数相乘。
+利用 $U_n\backslash G/P$ 的 Bruhat 相对位置（$B=TU$ 且 $T$ 保持置换旗），
+按位置把 $\operatorname{Hom}_{U_n}(\psi_U,\operatorname{Ind}_P^G W)$ 分解为
+各 $U_n\cap wPw^{-1}$ 的等变 Hom。
+将坐标 $1,\ldots,n$ 按置换旗的 Levi 块标号标记。
+若存在相邻标号严格上升，则相应简单根子群属于 $U_n\cap wU_Pw^{-1}$，
+膨胀表示在其上平凡，而 $\psi_U$ 非平凡，故该位置无贡献。
+若标号序列不是非增，必有相邻上升；唯一非增序列对应反序块排列。
+在这个位置上，交群仅含各块内部上单位三角坐标，故 Hom 是各块 Whittaker 空间的张量积。
+所以诱导的 Whittaker 维数为各块维数乘积。
+第246章 $V_f$ 因而 generic，且 Whittaker 维数1。
+再由该章维数及不同标签单射性，构造
+$\tau(f)=\operatorname{char}V_f$（在非平方自由标签上任意赋值），满足源 IsSeries。
+源 eSerC 对应所有具有该标签的中心幂等元之和；平方自由时唯一，
+故 $(eSerC(L,n,f))_x=zc(\tau(f))(x)$。
+这恢复实际 ExistsGenericSeriesSquarefreeLabels 的结论，
+以经典 Green 分类及标准有限群诱导理论为输入；
+第241章已证明的权重界现可接到真实 eSerC，而不是任意假设的标签族。
+
+\chapter{大素数处有限阶矩阵的约化刚性}
+\label{ch:torsion-rigidity-248}
+设数域 $E$、$D=[E:\mathbb Q]$，$u\in GL_n(E)$ 有有限阶 $m$，
+$p$ 素且 $Dn+1<p$。
+$n=0$ 时群平凡，下设 $n>0$。
+若 $p\mid m$，则 $u^{m/p}$ 阶为 $p$，特征0中 $X^p-1$ 无重根，
+故该矩阵有一个原始 $p$ 次单位根 $\zeta_p$ 作为特征值。
+其在 $E$ 上的最小多项式次数至多 $n$，于是
+\[
+ p-1=[\mathbb Q(\zeta_p):\mathbb Q]\le [E(\zeta_p):\mathbb Q]\le Dn,
+\]
+矛盾。因此 $p\nmid m$。
+设 $u$ 在某环 $R$ 中通过共轭变为 $y\in GL_n(S)$，$S\subset R$ 为子环，
+$E\to R$ 为单位环同态，$S\to k$ 为约化到非零特征 $p$ 环。
+若 $\bar y-I$ 幂零，则对足够大的 $a$，
+$\bar y^{p^a}=I+(\bar y-I)^{p^a}=I$。
+同时 $y^m=I$（子环单射），故 $\bar y^m=I$；因 $(m,p)=1$，Bezout 给 $\bar y=I$。
+令 $A=\sum_{j=0}^{m-1}u^j$，$B=\sum_{j=0}^{m-1}y^j$。
+$B$ 与 $A$ 的环像共轭，若 $\det A=0$，则 $\det B=0$；
+但约化后 $\bar B=mI$，行列式 $m^n$ 在 $k$ 中是单位，矛盾。
+因此 $A$ 可逆，$(u-I)A=u^m-I=0$ 给 $u=I$。
+\[
+ \boxed{Dn+1<p,\quad u\text{ 有限阶},\quad\bar y\text{ 幺幂}
+ \ \Longrightarrow\ u=I.}
+\]
+此证明不要求约化环为域，也不把单个真子块幺幂误当作整个矩阵幺幂。
+源 IsNilpotentSubOneOfFullBlockUnipotent 确实在终点使用 $r=n$，
+故所观测的是完整矩阵。对非终点若只有一个小块，不能直接推广。
+这恢复 EqOneOfFiniteOrderUnipotentReductionLargePrime 的数学结论。
+
+\chapter{正定双陪集自由性、任意取值及精确迹零}
+\label{ch:definite-trace-249}
+设 $G=U(V)$ 为所有无穷处正定的有理酉群，$K$ 为有限 adelic 格稳定子，
+$K_1\triangleleft K$ 为水平核（在所选有限处的约化映射核），
+$X=G(F)\backslash G(\mathbb A_f)/K_1$。
+经典算术类数有限性给 $X$ 有限（前批已用过；此处不独立证明约化定理）。
+任何 $G(F)\cap hKh^{-1}$ 有限：其有理矩阵保持由有限 adelic 格与有理空间交得到的全局格，
+在每个实处又保持正定型，故所有实嵌入坐标有界；固定分母的代数整数在 Minkowski 空间离散，
+有界集合仅有限点。因而其中每个元素有限阶。
+若水平商元素 $\bar\kappa$ 在 $X$ 上有固定点，
+$[h\kappa]=[h]$ 给 $h\kappa=\gamma h k_1$，$\gamma\in G(F)$、$k_1\in K_1$。
+即 $h^{-1}\gamma h=\kappa k_1^{-1}\in K$，它在所有约化处的像与 $\bar\kappa$ 相同。
+若 $\bar\kappa$ 在至少一个大类型素数的完整块上幺幂，
+第248章给 $\gamma=1$，故 $\kappa=k_1$，$\bar\kappa=1$。
+因此非单位且满足该幺幂条件的元素在整个 $X$ 上无固定点。
+尤其水平核内的有理稳定子平凡（约化为单位），这给源 Gam c=bot。
+此处仅要求至少一个大素数处完整矩阵幺幂，故能处理 CountAt 的析取支撑。
+在有限双陪集上考虑具有协变律 $f(\gamma h k)=\rho_\infty(\gamma)f(h)$ 的系数函数，
+其中水平字符为1、系数空间 $W$ 有限维。
+若每个稳定子平凡，则每个类可独立赋任意值：
+给代表 $h_c$ 和 $w_c\in W$，定义 $f(\gamma h_ck)=\rho_\infty(\gamma)w_c$；
+良定义由稳定子平凡，类外取0时同样满足协变。
+若实际 multiplicity map 通过有限维系数空间和满射配对实现，
+这一构造传递为源 ExistsMultiplicityMapPrescribedValueDefinite 的任意取值性质。
+具体源写为 $T(v,h)=\operatorname{pr}(\rho(h^{-1})f(h_f))(v)$：
+选择 $w$ 使 $\operatorname{pr}(w)=\ell$，在 $h_f$ 取 $\rho(h)w$，
+即可令 $ev_h(T)=\ell$ 且其他类为零。
+仍须以实际 DSModel、CoefA、IsDualPair、满射配对及无穷处模型识别为输入。
+抽象地，若 $S$ 为取值空间，同类评价由线性映射联系、全部评价分离点，
+且每类有上述独立取值，选代表后 $S\simeq\prod_{c\in X}W$：
+单射来自同类关系和分离点，满射由有限和拼接单类取值。
+因此 $\dim S=|X|\dim W$。
+若 $\kappa$ 作用在坐标上为 $(Af)(c)=B_c f(\pi(c))$，
+$\pi(c)\ne c$ 对所有 $c$，则块矩阵所有对角块为零，故 $\operatorname{tr} A=0$，
+无需各 $B_c$ 是同一个算子，亦无需 $\pi$ 为群同态。
+结合上面的固定点刚性，得到正定终点
+\[
+ \operatorname{tr}\rho(\bar\kappa)=0
+ \quad(\bar\kappa\ne1,\ \bar\kappa\text{ 在至少一个类型处完整幺幂}).
+\]
+在真实有限群分解 $\Phi$、水平提升与系数模型输入下，
+这给 principal_last 中维数及迹零部分。
+不宣称一般不定酉群或一般上同调空间也具有该性质。
+
+\chapter{实际正定 Good share 与指数误差}
+\label{ch:definite-good-share-250}
+源 principal_last/free_last 使用第249章的类数及迹零。
+对任一水平有限子群 $P$，若其所有元素满足至少一个完整类型处幺幂，
+则限制字符在非单位上消失，在单位为 $d=\dim S>0$。
+有限群字符正交性给限制表示等于 $(d/|P|)$ 份正则表示：
+平凡表示的重数为 $d/|P|$，所以该数为正整数，且任意一维字符的重数相同。
+因此 $|P|d_0=d$，并且 $d_0>0$。这也是自由模结论，而非仅无固定点的断言。
+真实源的 $d_0$ 通过 injective evaluation map 识别为水平字符空间，
+$dGood$ 为该空间与 $eGood$ 中心投影像的交（第242章）。
+使用第247章的 IsSeries 与第249章的 CountAt 0，
+得到 $dGood\ge(1-B_1-B_2)d_0$。
+现在核对 BadShareWin 的实际规模条件：固定 $0<\varepsilon\le1,C$，
+$g_i\ge e^{8x^\varepsilon}$、$x^2\le f\le x^C$、$m\le x^C$、
+$x^\varepsilon\le N\le x^C$，$z\le\varepsilon$，
+且 $2fm/\min(q,d)\le e^{-x^{z/7}}=:E_z$。
+对充分大 $x$，$N\ge100000$，并且
+$3f/g_i=O(x^C e^{-8x^\varepsilon})$；
+$\log g_i/\sqrt{g_i}$ 在 $g_i\ge e^2$ 单调递减，
+故 $23f\log g_i/\sqrt{g_i}\le184 x^{C+\varepsilon}e^{-4x^\varepsilon}$。
+$2fm(1+\log N)/(g_i-1)\ll x^{2C}(1+C\log x)e^{-8x^\varepsilon}$。
+共同次数项 $\frac N2(7/8)^f\le\frac12 x^C e^{-x^2\log(8/7)}$，
+无大素数次数项 $\exp(-f/(10\log N))\le\exp(-x^2/(10C\log x))$（若条件非空，则 $C>0$）。
+这些五项合计为 $o(e^{-x^{\varepsilon/7}})$，一致于全部上述参数，
+故每组至多 $E_z/4$（$x\ge1$ 时 $e^{-x^{\varepsilon/7}}\le E_z$）。
+指定值的一次项 $fm/(2\min(q,d))\le E_z/4$。
+于是 $B_i\le E_z/2$，$\delta=B_1+B_2\in[0,E_z]$，
+\[
+ \boxed{dGood\ge(1-e^{-x^{z/7}})d_0>0.}
+\]
+最后严格正还需 $z$ 为实数、$x>0$（$x^{z/7}>0$）及 $d_0>0$。
+这恢复 badShare_win 的一致渐近论证；不是给某个固定 $x$ 的未经验证数值阈值。
+实际 HidaSetting、ESerTie、ParameterChoice 和 levels_read_on_product_primeFieldGL
+仍作为源构造输入；本章补齐从已识别模型至 definiteGoodShare 的纸面核心数学链。
+
+\chapter{深度零惯性谱：真实参数条件及支撑乘积}
+\label{ch:depthzero-251}
+固定源 SglobDzBigDef.lean 的 DepthZeroInertiaBigAlt 不是任意局部表示的谱公式。
+它要求局部域同构 $\mathbb Q_g\simeq E_w$，指定 residue 同构及 TameCoupled，
+$n=1$ 或 $16n^2<g$，局部不可约 cusp $\sigma$，
+有限群 cusp $\tau$ 满足 IsCuspOf $P$ 并通过 Inflates 出现在 $\sigma$ 的深度零不变量中，
+以及真正的 IsRecT。
+在这些条件下目标是 $\operatorname{inePol}(rc(\sigma),t)=\prod_{x\in roots(P)}(X-\mathrm{teich}(x))$。
+经典深度零局部 Langlands 对应的数学机制：
+对非分歧次数 $n$ 扩张 $K'/K$，正则剩余域字符 $\theta$ 提升到 $K'^\times$
+成为深度零字符，均匀化元的取值对应非分歧扭曲。
+相应 tame Weil 表示由 $W_{K'}$ 诱导；在惯性群上，
+按 Frobenius 陪集分解为 $\theta,\theta^g,\ldots,\theta^{g^{n-1}}$ 对应的惯性字符。
+若 Artin 方向及 TameCoupled 的生成元约定使 $\theta(t)=\mathrm{teich}(x)$，
+则惯性特征值为 $\mathrm{teich}(x^{g^i})$，给所需乘积。
+非分歧扭曲在惯性上平凡；Frobenius 取逆只重排该轨道，
+但将 Artin 互反映射取逆可能将根全变为逆根，不能不检查约定就宣称匹配。
+本章仅从经典深度零对应及该规范得到局部模型结论。
+实际源 MDzInertia.lean 的证明使用 NarrowBigAlt、GlobalArtinReciprocity、RecTExists，
+构造局部非分歧扩张的全局实现 $E'$（含相应单位根），
+把 $t$ 限制为 $E'$ 的惯性元，
+由局部 Artin 单位 $u$ 选整数近似 $x$，再利用 Kummer 商
+$t(y)/y$（$y^{g^n-1}=g$）与 abelianization 兼容证明
+$\overline x=L.gen(n)$，之后应用正则字符公式和 NarrowBigAlt。
+本轮直接核对了这条路径，但未独立证明其全局实现与 NarrowBigAlt 叶条件；
+不能用上一段模型代替整个实际 IsRecT 规范证明。
+对一般不可约局部表示 $\pi$，若其 cusp support 为 $(\sigma_i)$，
+实际 IsRecT 的 support 条款给惯性特征多项式的乘积：
+\[
+ \operatorname{inePol}(rc(\pi),t)=
+ \prod_i\operatorname{inePol}(rc(\sigma_i),t).
+\]
+这可从 LLC 参数的半单化在抛物支撑上为对应 Weil 表示之和理解；
+绝对值扭曲在惯性上平凡，monodromy 不改变所取 Weil 部分的特征多项式。
+源 SuppIne.lean 使用 IsSeriesCorrespondence 与 IsRecT.supp，而非把所有 subquotient
+错误地识别为同一个完整 Weil--Deligne 表示。
+对有限域标签同样采用支撑多重集乘积，重复因子保留重数。
+还需核验局部深度零支撑、$K_1$ 不变量与各个有限群 HC support 的匹配；
+源 MSuppC、MDzLabLP 依赖 ZelevinskyPolynomialRing 等真实输入。
+
+\chapter{局部标签投影唯一性与全局接口审计}
+\label{ch:local-label-252}
+源 ActKEEqSelfLe.lean 的抽象核心如下：
+局部 $\pi$ 的 $K_1$ 固定空间 $W$ 有有限群商 $K/K_1$ 作用，
+系列中心幂等元 $e_f$ 有有限和为1（第246章 support 分类给有限群侧）。
+假定 SerParamLe：凡在 $W$ 上 $e_f v\ne0$，则
+\[
+ I_\pi(X)=\prod_{x\in rootsBar(f)}(X-\mathrm{teich}(x)),
+\]
+且非零系列标签首一、常数非零。这里 $I_\pi$ 是同一 $\pi$ 的惯性多项式。
+若两标签 $f,f'$ 都非零出现，复多项式相等，由代数基本定理根多重集相等。
+因 $f(0),f'(0)\ne0$，全部根非零；$\mathrm{teich}$ 在非零根上单射，
+故原根多重集相等，首一性给 $f=f'$。不需要平方自由才能唯一。
+若 $W\ne0$，有限幂等元和为1保证至少一个标签出现；唯一性使该标签投影在全部 $W$ 上恒等。
+若预先给定首一非零常数 $f$ 满足上述惯性公式，同理 $e_fv=v$ 对全部 $v\in W$（$W=0$ 平凡）。
+这是源 actK_e_eq_self_le 的数学证明。
+实际 MDzLabLP 将此作用在 $n=r\le nV$，
+使用 LabParamLe、LabTie、LabTrue 和 IsSeriesCorrespondence，
+再由 IsRecT 的深度条款给 tame，最后
+WD.lab_eq_iff_of_tame 将抽象 $f$ 识别为 D.naut.items2。
+本轮不从 LabParamLe 的定义推出它的成立；第251章尚未闭合其真实局部类型匹配前提。
+若全局表示的有限群向量 $v\ne0$ 被 $eGood$ 固定，
+且各局部作用与该全局表示的 $K_1$ 固定空间相容，
+则每坐标唯一标签 $f_{kv}$ 给整个张量的标签，
+$eGood$ 在该标签空间作用是指示函数，故标签族必在 goodSet。
+源 GoodFTAllOfLocal、MClassMapD、ExistsRepresentationComponent 的实际全局表示归属
+还要求 RepresentationParametersHold、RowDepth、OPinAlt 及局部 ConjIn 等条件，
+不能仅从存在某个局部 Good 标签推断存在同一个满足所有条件的全局表示。
+在这些输入下，可接第227--228章的剩余不可约性判据。
+本批实质完成 Green 分类输入下的真实有限域系列构造、正定迹零与 Good 秩估计核心，
+以及局部标签唯一性的线性代数；深度零实际规范匹配、全局表示归属、
+Theta 提升、Galois 几何、上同调及 VWin 仍保留。
+未修改外部镜像，未执行独立 Lean kernel replay，未确认 XeLaTeX 全量编译；最终 GRH 未独立闭合。
