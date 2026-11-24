@@ -1,0 +1,322 @@
+% Batch 106: finite Levi, filtered Cayley, rational approximation and unimodularity.
+\chapter{有限位双曲框的投影及环上的正交分解}
+\label{ch:finite-levi-projection-693}
+固定 FinLevi.lean 的 PWl、PW\_idem、PW\_span、hA\_sub\_PW\_self。
+令 $R=E\otimes_F\mathbb A_{F,f}$，带有实际共轭 involution。
+在自由 R 模 V 上取真实 Hermitian 形式 h，第一变量共轭线性。
+双曲框 $e_a,f_a$ 满足 $h(e_a,e_b)=h(f_a,f_b)=0$，
+$h(e_a,f_b)=h(f_a,e_b)=\delta_{ab}$；z 与双曲框正交，
+$h(z,z)=d$ 为可逆标量。源 d 是非零有理素数的负值之像，
+其逆来自数域标量映射，并非断言任意非零 R 元素可逆。
+令 $L=\sum_a Re_a$，定义
+\[
+ P y=y-\sum_a h(f_a,y)e_a-\sum_a h(e_a,y)f_a
+             -d^{-1}h(z,y)z.
+\]
+逐项代入 h(e\_b,·)、h(f\_b,·)、h(z,·)，三个结果均为零。
+因此 P 的像属于共同正交补 W。若 y∈W，则 Py=y。
+于是 $P^2=P$，且 $P$ 在 e\_a,f\_a,z 上为零。
+令 $B=\sum_a(Re_a+Rf_a)+Rz$。
+由 y-Py 的显式展开，$V=B+W$，而 $P$ 在 B 上为零、
+在 W 上为恒等，故 $B\cap W=0$。
+利用 Hermitian 对称性得两个方向的正交性，故
+\[
+ h(x,y)=h(Px,Py)+h(x-Px,y-Py).
+\]
+特别地，若 $h(e_a,y)=0$ 对所有 a 且 $h(z,y)=0$，
+则 $y-Py=\sum_a h(f_a,y)e_a\in L$。
+上述证明仅用环上的单位、有限和及线性映射，
+没有把有限 adele 张量环当成域或调用环上未证维数论。
+实际 hA 的双曲及 z 归一化由 FinLevi 的输入证明给出；
+本轮未逐项重读 HermitianETransportInvariant 的底层运输。
+
+\chapter{有限位 Levi 因子的构造、逆元与幂零剩余项}
+\label{ch:finite-levi-factor-694}
+固定 FinLevi.lean 的 SA.symm、SA.sub\_PW\_mem、
+SA.hA\_H、Hl\_comp、SA.nfin、finLevi\_holds。
+设 G 是保持 h 的可逆矩阵，G' 为其逆。
+真实 Sfin 条件为 $(G-1)e_a\in L_{<a}$、
+$(G-1)z\in L$，其中 $L_{<a}$ 由较早 e 生成。
+第674章环上三角归纳证明 G(L)=L 且 G' 满足同一旗标条件；
+逆元的 z 条件由 $(G'-1)z=-G'(G-1)z$ 得出。
+若 w∈W，则 Gw 与 L 正交，因为 G' 保持 L；
+又 $G'z=z+l$，l∈L，故 $h(z,Gw)=h(G'z,w)=0$。
+第693章遂给 $Gw-PGw\in L$，对 G' 同理。
+定义 $H_G(y)=PGPy+(y-Py)$，即实际 Hf。
+在 W 上，PGw 与 Gw 之差在完全各向同性 L 中，
+且 Gw、PGw 均与 L 正交。展开三个交叉项即得
+$h(PGw,PGw')=h(Gw,Gw')=h(w,w')$。
+在 B 上 H\_G 恒等，故保持全体 h。
+逆元不能单凭保 h 便假定存在：直接计算
+$PGPG'w=PG(G'w-(G'w-PG'w))=w$，
+因为括号内差属于 L，G 保持 L，P 杀死 L。
+互换 G,G' 得另一方向；B 上两者恒等。
+所以 $H_GH_{G'}=H_{G'}H_G=1$，
+真实 Hm/HGL/HGf 由该矩阵双侧逆构造。
+H\_G 固定 e,f,z，因此属于 Hfin。
+令 $n'=GH_G^{-1}$；它对 e,z 的差分与 G 相同。
+若 $y\perp L$，设 $y_1=H_G^{-1}y=w+b$，
+$w=Py_1$，则 $y_1\perp L$ 且
+$b\in L+Rz$（f 的系数为零）。
+因此
+\[
+ (n'-1)y=(Gw-PGw)+(G-1)b\in L.
+\]
+第一项由前面的投影余项结论，第二项由旗标条件。
+这正是实际 SA.nfin 的三个字段。
+最后用实际 nfinConj\_holds 的正规化，
+$n=H_G^{-1}n'H_G=H_G^{-1}G\in Nfin$，
+得到 $G=H_Gn$。由 finLeviC\_holds 对所有 D,X,u
+统一组装；保留真实 fmat、sfin\_iff 和正规化输入，
+不将抽象矩阵同构与 adelic 元素无条件混同。
+
+\chapter{有限级幂零过滤、反 Hermitian 投影及 Cayley 多项式}
+\label{ch:filtered-cayley-algebra-695}
+固定 UnipTool.lean 的 InPat、inPat\_mul、inPat\_pow、
+inPat\_sharp、proj\_skew、cay\_unitary、step\_mat。
+设 lv 为有限指标集的非负整数分级，令
+$F^k=\{Z:Z_{ij}=0\text{ if }lv(j)<lv(i)+k\}$。
+加减、标量乘及有限和保持同一过滤。
+若 $Z\in F^k,W\in F^\ell$，则
+$(ZW)_{ij}=\sum_bZ_{ib}W_{bj}$。
+当 $lv(j)<lv(i)+k+\ell$，每个 b 至少满足
+$lv(b)<lv(i)+k$ 或 $lv(j)<lv(b)+\ell$，
+故乘积为零，得 $F^kF^\ell\subset F^{k+\ell}$。
+若所有 lv(i)<L，则 $F^L=0$；k≥1 时 $Z^L=0$。
+设 Hermitian J 及逆 J' 都具有同一反对角分级 T，
+非零项要求两指标级数和为 T。
+定义 $Z^\sharp=J'Z^*J$。
+若 $(J')_{ia}$ 与 $J_{bj}$ 非零，则
+$lv(a)=T-lv(i)$、$lv(b)=T-lv(j)$，
+所以 $lv(a)-lv(b)=lv(j)-lv(i)$。
+故 sharp 保持 $F^k$，并为反乘法对合。
+假设 2 可逆且共轭固定其逆，定义
+$P_s(Z)=(Z-Z^\sharp)/2$。
+则 $P_s(Z)^\sharp=-P_s(Z)$，且在反 Hermitian 元上恒等。
+对 $Z\in F^1$ 且 $Z^\sharp=-Z$，
+令 $Y=Z/2$，取 N≥L，定义真实有限多项式
+\[
+ C_N(Z)=1+Z\sum_{j=0}^{N-1}Y^j
+       =(1+Y)(1-Y)^{-1}.
+\]
+逆由有限几何和提供，不需任意矩阵有逆。
+于是 $C_N(Z)^\sharp=C_N(-Z)=C_N(Z)^{-1}$。
+因此 $C_N(Z)^*JC_N(Z)=J$。
+另有 $C_N(Z)-1\in F^k$ 对 Z∈F^k 成立，
+且 $C_N(Z)=1+Z\bmod F^{2k}$（N≥1）。
+若 $x=1+A$ 为酉矩阵且 A∈F^k，
+则 $(1+A^\sharp)(1+A)=1$，
+故 $A+A^\sharp=-A^\sharp A\in F^{2k}$，
+所以 $A-P_s(A)\in F^{2k}$。
+取任意反 Hermitian $Y_0\in F^k$，
+$Z_0=P_s(A)-Y_0$ 同样反 Hermitian。
+模 $F^{2k}$ 乘积展开（所有二次交叉项消失）给
+\[
+ C_N(Y_0)^\sharp x C_N(Z_0)^\sharp
+ \equiv 1-Y_0+A-Z_0\equiv1.
+\]
+这恢复 step\_mat；过滤提高到 2k≥k+1。
+源 step\_mat 的多项式余项形式本身不需幂零截断，
+但把 sharp 解释为群逆时必须有充分 N。
+
+\chapter{有理核投影与带整性约束的统一无穷位逼近}
+\label{ch:rational-kernel-lattice-approx-696}
+固定 RCocompactPfSolApprox.lean 的 condMat、cond\_iff、
+ratSolApprox\_holds，以及 RCocompactPfApproxFinal.lean。
+令矩阵 Z 的向量化坐标为 z。实际线性约束矩阵 M
+的第一组行提取所有禁止的 $Z_{ij}$，第二组行提取
+$G'ZG$ 的禁止项，系数为 $G'_{ia}G_{bj}$。
+所以 $Mz=0$ 当且仅当
+$Z\in F^k$ 且 $G'ZG\in F^1$。
+M 在 E 上，任取 $\ker M$ 的线性补空间，
+构造投影 P0 到核。于是 $MP0=0$，
+且 P0 在核上恒等。扩域到各复嵌入后仍为核投影：
+例如选 E 上的核基及补基，M 在补基的列独立，
+其一个非零子式在嵌入下保持非零。
+所以没有新增核方向。这给 kerBaseChange\_holds
+所需性质的纸面线性代数证明。
+选正整数 c 使 $cP_0$ 的所有条目为代数整数。
+对给定正整数 N 及各位满足约束的目标向量 p\_v，
+Minkowski 整数格子有有限覆盖半径 R0
+（第629章实基同构；取整数基基本平行体的最大范数）。
+逐坐标选择整数环元素 y\_r，使
+$|\phi_v(y_r)-(p_v)_r/(Nc)|\le R_0$
+对所有 v 同时成立。定义 $z=NcP_0y$。
+则 $Mz=0$，且 z 的所有条目属于 $N\mathcal O_E$。
+由于 $P_{0,v}p_v=p_v$，
+\[
+ |\phi_v(z_q)-(p_v)_q|
+ \le NcR_0\sum_r|\phi_v((P_0)_{qr})|
+ \le NcR_0\sum_{v',q',r}|\phi_{v'}((P_0)_{q'r})|.
+\]
+常数与 p\_v 无关。该论证不声称整数点可任意小误差
+逼近所有无穷位，只给固定有界误差。
+源 ratSolApprox\_holds 正采用这个统一常数，
+但它先处理线性模式，不自动满足反 Hermitian 条件。
+实际 ratApprox\_holds 再经 ratApprox\_of\_sol、
+jbDenom\_holds（本轮仅核对调用及搜索声明）
+增加反 Hermitian 投影及分母条件。
+其具体额外分母传递保留到后续源码审计。
+
+\chapter{分母统一、逐级消去与有理幂零群余紧性}
+\label{ch:unipotent-cocompact-filter-697}
+固定 UnipLatStepPf.lean、PrincipalCongruenceMemLevel.lean、
+UnipFinal.lean 的 latStep\_holds、step\_exists、
+noCocompact\_of、noCocompactC\_holds。
+对每个固定正整数 t，latStep\_lvl 由 ratApprox\_holds
+取 G=1，给每层 k≥1 的反 Hermitian 有理矩阵 Y：
+$Y\in F^k$、$Y^*J=-JY$、$Y\in tM(\mathcal O_E)$，
+并使各位目标 P\_v 与嵌入 Y 的逐项误差有界。
+实际 N0 为分级上界；k≥N0 时 P\_v=0，取 Y=0；
+对 $1\le k<N0$ 的有限个常数取绝对值之和，
+得到独立于层及 P\_v 的统一 $\rho\ge0$。
+源 step\_exists 选择共同整分母
+$t=2^{N0}d_Bd'_B\,g\,c_Ld_L$，各因子为正整数。
+c\_L,d\_L 控制有限格子上下包含，d\_B,d'\_B 清除
+有理框基变换矩阵与逆矩阵分母。
+由 Cayley 有限式
+$C_N(Y)-1=\sum_{j=0}^{N-1}2^{-j}Y^{j+1}$，
+若 Y 条目可被 t 整除且 N=N0，
+每一项在消去 2 的幂及两侧基变换分母后
+仍可被 $gc_Ld_L$ 整除；同样适用于 -Y 的逆。
+源 gE\_intDiv、kg\_of 用这两侧整性保证矩阵及逆
+稳定 Lf 且差分落入 gLf，故有限位在 Kg(g)。
+这里保留这些实际格子包含与张量识别的底层证明。
+给 x 的各位矩阵差 A∈F^k，取 $P_v=P_s(A_v)$，
+选上述 Y；误差 $Z_v=P_v-\phi_v(Y)$ 的条目≤ρ，
+且仍反 Hermitian、属于 F^k。
+令 $\gamma$ 为 Cayley(Y) 的实际有理点，
+其无限位属于 Gam，Gam⊂NOinf（有限位水平条件）。
+令 s 的各位矩阵为 Cayley(Z\_v)，则 s 属统一紧集 Sρ：
+可取有界闭矩阵盒与酉条件的闭交，作连续有限
+Cayley 多项式及框变换的像；实际 Sset 的紧性
+由 sset\_compact 提供，需保留它的准确参数域。
+由第695章 $y=\gamma^{-1}xs^{-1}$ 的差在 F^{2k}
+故在 F^{k+1}。即 $x=\gamma ys$。
+写 R\_j 为差矩阵在 F^{j+1} 的集合。
+取 m=2r\_S+1，源分级界给 R\_m⊂{1}。
+反向归纳：设 R\_{j+1}⊂Gam C\_{j+1}，
+则 $R_j\subset Gam(C_{j+1}S_\rho)$，
+因为 Gam 乘法闭合、含1，紧集的乘积紧。
+从 $C_m=\{1\}$ 得 $C_0=S_\rho^m$（允许零层）。
+因此真实 $N_\infty\subset NOinf\,C_0$。
+这是 noCocompactC\_holds 的实际有限级机制，
+不是把每个局部近似误差取趋零或诉诸离散性。
+UnipFinal 再由紧集 Haar 有限推出 noCofinite\_holds。
+
+\chapter{有限位反 Hermitian 逼近与幂零群强逼近}
+\label{ch:nilradical-strong-approx-698}
+固定 SkewHermitianApproximation.lean、
+AdelicHermitianHyperbolicEAnisotropicEqZero.lean、
+SlabNDensePf.lean。
+实际有限位整数环 S=IntAf。在 $R=E\otimes_F A_f$
+中对 z，dual\_denominator 取 m>0 使 mz∈S，
+dual\_dense 给 $a\in\mathcal O_E$ 与 r∈S，
+$mz-a=kmr$，k≥1。由于 m 为 R 中的单位，
+$a/m-z=-kr$。故有理 E 的像模 kS 可逼近任意 z。
+逐矩阵条目选择；禁止模式处置零，因目标也为0。
+这保持 $F^1$，不声称无约束逐条逼近自动保持 skew。
+给反 Hermitian 目标 Z，令正整数 mJ,mJ' 清除
+真实 J、J' 在有限位的分母，取 W 的误差
+$\Delta=W_R-Z\in 2c\,m_Jm_{J'}M(S)$。
+共轭保持 S（生成环上的整数性），故
+$J'\Delta^*J\in2cM(S)$，同时 $\Delta\in2cM(S)$。
+取 $Y=P_s(W)$，则 Y 反 Hermitian、模式保持，
+且 $Y_R-Z=(\Delta-J'\Delta^*J)/2\in cM(S)$。
+这是 skew\_hermitian\_approximation 的精确分母预算。
+实际 level\_of\_close\_element 取 Lf 上下尺度 d1,d2，
+及两矩阵 $fmat(x^{-1})B_f,B'_f$ 的分母 mP,mQ。
+若框坐标差属于 $g d_1d_2m_Pm_Q M(S)$，
+则 $fmat(x^{-1}y)-1$ 条目属于 $gd_1d_2S$，
+从 $d_1Lf\subset S^n$、$d_2S^n\subset Lf$
+得差分将 Lf 送入 gLf。源 cg\_Kg 将此送入 Kg(g)，
+其逆稳定性需实际 cg\_Kg 的证明，不能仅从单向包含推出。
+对目标 n∈Nfin，真实模式给 A=Mf(n)-1∈F^1。
+逆 Cayley $Z=2A(2+A)^{-1}$
+是有限多项式（$A$ 幂零，2 可逆）。
+写 $T=Mf(n)$，由 $T^\sharp=T^{-1}$ 可直接得到
+$Z^\sharp=2(T^{-1}-1)(T^{-1}+1)^{-1}=-Z$；
+Cayley(Z)=T。真实 cay\_inv\_R 提供该识别。
+任意含 n 的开 U，取 g>0 使 $nKg(g)\subset U$，
+由真实 topf\_basis。level\_of\_close\_element 选框误差模 c，
+CayCont 再选输入模 c'，使 Cayley 之差模 c；
+其基础是有限多项式连续性及实际整数格子邻域。
+以 skew\_hermitian\_approximation 取有理 Y，
+构造同一有理点 ν=gA(Y)，无限位、有限位均在
+真实幂零群，且 $n^{-1}\nu_f\in Kg(g)$，
+所以 $\nu_f\in U$。
+该归约恢复 nilradical\_strong\_approximation；
+保留 dual\_dense/dual\_denominator、CayCont、
+KgOfClose 具体底层及真实有理点识别，
+不将它扩大为全酉群强逼近。
+
+\chapter{紧覆盖的归一化权函数与 Haar 模函数消去}
+\label{ch:lattice-unimodular-weight-699}
+固定 IsMulRightInvariantOfLattice.lean 的 lcount、
+lwt、tsum\_lwt、lintegral\_eq\_of\_tsum、
+modular\_eq\_one\_of\_mem、haar\_map\_mul\_right\_of\_lattice。
+设 H 为局部紧第二可数 Hausdorff 群，μ 非零左 Haar，
+Γ 为可数离散子群，K 紧且每个左 Γ 轨道交 K。
+定义 $c(x)=\sum_{\gamma\in\Gamma}1_K(\gamma x)$。
+离散子群闭，故命中集 $\Gamma\cap Kx^{-1}$ 紧离散有限；
+覆盖保证 $1\le c(x)<\infty$。
+重编号得 $c(\delta x)=c(x)$，δ∈Γ。
+于是 $w=1_K/c$ 可测且 $0\le w\le1_K$，
+$\sum_\gamma w(\gamma x)=1$ 对每个 x。
+令 $I=\int_Hw\,d\mu$，有 I≤μ(K)<∞。
+若 I=0，非负 Tonelli 及左 Haar 给
+$\mu(H)=\int\sum_\gamma w(\gamma x)=\sum_\gamma I=0$，
+与 μ 非零矛盾，故 $0<I<\infty$。
+若两个非负可测 f,g 都满足相同周期和为1，
+则 Tonelli、左平移与逆元重编号给
+\[
+ \int f=\sum_\gamma\int f(x)g(\gamma x)d\mu(x)
+ =\sum_\gamma\int f(\gamma^{-1}y)g(y)d\mu(y)=\int g.
+\]
+取 $f(x)=w(xr)$、$g(x)=w(x)$，任意 r∈H，
+有 $\sum_\gamma f(\gamma x)=1$，故 $\int f=I$。
+Haar 唯一性给右移推前 $(R_r)_*\mu=\Delta(r)\mu$，
+其中 Δ 采用源 modularCharacterFun 约定。
+于是 $I=\Delta(r)I$，由 I 正且有限，得 Δ(r)=1。
+这里实际上可以直接对所有 r 应用同一权函数引理；
+源 modular\_eq\_one\_of\_mem 只陈述 δ∈Γ 的情形，
+再用紧集上的统一模函数界与幂增长排除 Δ>1。
+为对应源后一证明：取紧单位邻域 V，μ(V)>0，
+对 r 选 s∈Γ 使 sr∈K；Δ(s)=1，
+则 $\Delta(r)\mu(V)=\mu(V(sr)^{-1})\le\mu(VK^{-1})$。
+故 Δ 全局有界；若 Δ(r)>1，则 Δ(r^n) 无界矛盾，
+再用 r^{-1} 得 Δ(r)≥1。两种证明均合法。
+因此右 Haar 不变性成立。逆元推前为另一左 Haar，
+比例 c≥0 由逆元对合给 $c^2=1$（在正有限测度 V
+上消去），故 c=1；共轭为左右平移复合，亦保测。
+这一章补足第689章保留的实际格子 Haar 定理。
+
+\chapter{幂零群条件的真实供给及积分链的剩余义务}
+\label{ch:unipotent-inputs-audit-700}
+固定 UnipFinal.lean、FinLevi.lean、SlabNDensePf.lean，
+并沿用第87份审计的 RightInvOfLattice.lean。
+已定位三个全局源码声明：
+finLeviC\_holds、noCocompactC\_holds、
+nilradical\_strong\_approximation。
+它们分别由显式有限位投影、有限级 Cayley 消去
+及有限位反 Hermitian 逼近提供。
+第688章的 SCompact 所需 FinLevi、NOCocompact、NDenseAt
+因此有具体源码供给（NDenseAt 是 NDense 的实例化）。
+第689章的 SinfSection 需要 NOCocompact，
+其右 Haar 通过第699章的格子定理给出。
+真实 muN\_right 先把支持在闭 Ninf 的 HaarOnSet
+测度拉回子群（闭嵌入保持局部紧、第二可数），
+再将 NOsub 运输为该子群的可数离散格子。
+右平移与包含映射交换，故推前到原环境仍不变。
+由此 iUnfoldAll\_of 的三个全局群论输入均有实际
+源码路径，不再是无出处的存在假设。
+但本批没有独立重放这些声明；真实 Hermitian
+运输、ratApprox\_of\_sol 的整分母、dual\_dense、
+CayCont、cg\_Kg 及相关传递证明仍需深入。
+WuDecay 仍是独立解析输入：WuReprod 要求真实复现
+积分，WuWeighted 要求商测度上的加权绝对积分有限。
+前七章不推出任一衰减估计。真实 KerSide、hpin、
+GoodOp、分歧秩及 CutUp/adm2 仍未闭合。
+第211章等秩反例的完整传递隔离尚未完成。
+本批未重读原 PDF，未独立 Lean kernel replay、
+公理审计或 XeLaTeX 编译；本中文重构尚未独立证明 GRH。
