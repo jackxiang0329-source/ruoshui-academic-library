@@ -516,3 +516,6 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 局部编译：对5个实际新增/替换片段（cheb c2292f09c482afe6934e76b26e2aab2d3003aad4、coeff 52aac306eca0d73fb0f4564d1b3df7f92f9c3ebd、pairs 9ff46228f2d932339c617227b9f53a73aed86539、deriv d7e17b200773a8acda61d00fa2108b25b6e522db、block 29c008c69da173dcc8db0155a099a72d30954502）用相同文档类与中文字体做片段测试，实际 XeLaTeX 退出0，5页，中文 emb/sub/uni=yes，日志无 Missing character、Overfull、undefined、multiply-defined 或 TeX 错误，目视缩略图通过。测试入口使用交叉引用占位以检查语法，不是完整两章文件或全书。已将 Git blob 与实际编译片段哈希核对。主稿全部交叉引用与整本编译仍待真实运行；不得将局部编译称为全书通过。
 
 未决：twistK 的增长模数 PNT 和例外整数控制、count_a、zero_density_box 的传递依赖、box_of_S 的轮廓估计及真实构造，仍是 PairGood 和 TopG 的关键输入。旧稿第211章反例尚未完成隔离。
+
+### 文献与实际前文交叉引用补验
+已实际在线核对 NIST DLMF §27.9，二次互反律公式27.9.3（https://dlmf.nist.gov/27.9.E3）、2补充律公式27.9.2（https://dlmf.nist.gov/27.9.E2），正文已补链接。更新后的均方展开片段 blob 22aaf462b4e1eaf72acdc7c1c6610178a11596ec，与本地编译片段一致；557—564章新 blob c4e48f3af0035fb882a33d58a597f9e9504b3966。测试入口进一步实际纳入完整前18章重建源及5个改动片段，取消第10章引用占位，以真实第10章标签验证；XeLaTeX退出0，共24页，中文字体嵌入及Unicode映射均通过，日志无缺字、过宽行、未定义引用、重复标签或TeX错误。此为前18章加局部片段，非全书或两组完整章节文件编译。全文仍待验收。
