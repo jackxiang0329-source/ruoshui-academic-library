@@ -586,3 +586,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第六十六批：第373—380章
 
 新增八章：373 Witt Gauss 加法进位及次乘性；374 乘法性、gauge 比较及 Acris 延拓；375 semistable 不变 period 基；376 log 零点评价及幂零矩阵；377 截断 log 与 filtration；378 幂零指数及统一分母；379 Hodge 适配格与 twisted modification；380 原始 Acris 矩阵拼合及依赖验收。主入口第19—380章，共362章，前18章未合订。本轮补齐 Witt Gauss 范数的乘法性和 gauge 比较、semistable period 原始矩阵与 log 的条件式代数机制；保留真实 stRegular、Kummer 非 coboundary、period 固定域及 filtered comparison、unit log、常数修正、未分歧匹配、Eisenstein 格基及 prism no-pole、非齐次 OE 下降等输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 与最终公理依赖仍未闭合。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未独立证明。详见 [LEAN-SOURCE-AUDIT-48.md](LEAN-SOURCE-AUDIT-48.md)。
+
+## 第六十七批：第381—388章
+
+新增八章：381 Kummer 有限指数下降及 Frobenius 修正；382 对数闭包障碍及强非 coboundary；383 扭曲平移分式不变量与 period 正则性；384 分级不变量及有限过滤常数提升；385 局部化 PID 与 Eisenstein 格基；386 兼容 prism 近似和矩阵 no-pole；387 OE 非齐次 Frobenius 下降；388 依赖验收。主入口第19—388章，共370章，前18章未合订。补齐格基存在、反向关系 X'Y=E^n Q'、prism 无极点和非齐次 OE 下降的代数机制，并重构强 Kummer 非 coboundary 的条件式证明。保留真实 Tate 分级不变量、Bcris TensorInj/Regular、unit log、Kummer 因子 log、Acris 有界逼近、residueTilt 回缩及 period 基础输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 和最终公理依赖仍待闭合。第211章反例保留，未确认传递依赖。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-49.md](LEAN-SOURCE-AUDIT-49.md)。
