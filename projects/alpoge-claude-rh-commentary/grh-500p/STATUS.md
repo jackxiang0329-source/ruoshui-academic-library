@@ -582,3 +582,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第六十五批：第365—372章
 
 新增八章：365 圆盘分式域交集；366 Frobenius 系数理想运输；367 rational columns 清分母；368 Acris 有界延拓及 filtration；369 WSeed 双侧无极点与组装；370 cocycle–Frobenius 交换；371 Hodge 适配基 theta 固定及算子共轭；372 依赖验收。主入口第19—372章，共354章，前18章未合订。补齐 c_frob_mem 的正向运输（无需反向基生成性）、实际圆盘比值交集与 rational columns、WSeed 组装及初始 IsDR 的条件式代数链。原始 semistable period 数据与 log 的存在、实际 period 模型和有界 filtration 近似、非齐次 OE 下降、Hodge 适配基及权一几何/HTRichEx、严格 Siegel–Weil 局部首项、VWin、最终公理依赖仍待核验。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未独立证明。详见 [LEAN-SOURCE-AUDIT-47.md](LEAN-SOURCE-AUDIT-47.md)。
+
+## 第六十六批：第373—380章
+
+新增八章：373 Witt Gauss 加法进位及次乘性；374 乘法性、gauge 比较及 Acris 延拓；375 semistable 不变 period 基；376 log 零点评价及幂零矩阵；377 截断 log 与 filtration；378 幂零指数及统一分母；379 Hodge 适配格与 twisted modification；380 原始 Acris 矩阵拼合及依赖验收。主入口第19—380章，共362章，前18章未合订。本轮补齐 Witt Gauss 范数的乘法性和 gauge 比较、semistable period 原始矩阵与 log 的条件式代数机制；保留真实 stRegular、Kummer 非 coboundary、period 固定域及 filtered comparison、unit log、常数修正、未分歧匹配、Eisenstein 格基及 prism no-pole、非齐次 OE 下降等输入。权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 与最终公理依赖仍未闭合。第211章等秩反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未独立证明。详见 [LEAN-SOURCE-AUDIT-48.md](LEAN-SOURCE-AUDIT-48.md)。
