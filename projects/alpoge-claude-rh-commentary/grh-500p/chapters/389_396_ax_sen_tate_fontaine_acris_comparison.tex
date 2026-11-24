@@ -1,0 +1,342 @@
+% Batch 68: Ax--Sen, Tate twists, filtered comparison, Fontaine and Acris.
+\chapter{Ax--Sen 的有限轨道降阶与统一常数}
+\label{ch:ax-sen-389}
+固定 IwasawaDecomposition/BoundedOrbitHasNearbyFixedPoint.lean、
+ExistsRootNormSubPowLe.lean 和 AxSenTateComplexPadicFixedClosure.lean。
+在 $\overline{\mathbb Q}_p$ 上设 $H$ 为 Galois 子群，
+$x$ 的有限轨道 $T$ 满足 $|gx-x|\le r$，$r\ge0$。
+令 $f(Z)=\prod_{z\in T}(Z-z)$，系数 $H$ 固定。
+若 $|T|\le2^k$，证明存在 $H$ 固定的 $y$，满足
+$|x-y|\le C_k r$，其中
+\[
+ C_k=2^{4-(2k+4)/2^k}\le16.
+\]
+$k=0$ 时 $x$ 已固定。若 $2^k<n=|T|\le2^{k+1}$，
+令 $q=n-2^k$、$P=D^{[q]}f$ 为 Hasse 导数。
+$P$ 次数为 $2^k$、首项系数为 $\binom nq$。
+由 $f(x+Z)=\prod_{z\in T}(Z+x-z)$，
+$P(x)$ 是所有 $n-q$ 个差的乘积之和，故 $|P(x)|\le r^{2^k}$。
+将 $P$ 在代数闭域完全分解，取离 $x$ 最近根 $b$，
+则 $|\operatorname{lc}P|\,|b-x|^{2^k}\le|P(x)|$。
+Legendre 公式给 $v_p\binom nq\le\lfloor\log_p n\rfloor$：
+逐项 $\lfloor n/p^j\rfloor-\lfloor q/p^j\rfloor-\lfloor(n-q)/p^j\rfloor$
+为0或1，且 $p^j>n$ 时为0。故
+$|\binom nq|^{-1}\le n\le2^{k+1}$，从而
+$|b-x|\le L_k r$，$L_k=2^{(k+1)/2^k}$。
+$P$ 的系数固定，$H$ 轨道的 $b$ 全为其根，故最多 $2^k$ 个；
+由超度量及等距性 $|gb-b|\le L_k r$。
+归纳给固定 $y$、$|b-y|\le C_kL_kr$，
+又 $C_k\ge1$、$C_{k+1}=C_k L_k$，故结论成立。
+若轨道原已不超过 $2^k$，直接使用归纳。
+任意代数元有有限轨道，取足够大 $k$，得到与次数无关的常数16。
+对 $\mathbb C_p$ 中固定 $x$，选代数元 $a$ 逼近到 $\delta$，
+则 $|ga-a|\le 2\delta$（超度量甚至给 $\delta$），
+上述结论给代数固定 $y$、$|a-y|\le32\delta$。
+令 $\delta$ 任意小，得 $\mathbb C_p^H$ 包含于代数固定域闭包；
+反向由 Galois 等距连续。这里不要求 $H$ 正规或闭。
+对 $H=G_K$，无限 Galois 对应给代数固定域 $K$；
+$K/\mathbb Q_p$ 有限故完备、在 $\mathbb C_p$ 中闭。
+因此 $\mathbb C_p^{G_K}=K$。
+这恢复 CLTateInvariantsFiniteExtensionMem.lean 的实际数学输入，
+使用标准代数闭包赋值、Galois 对应及 Hasse 导数，不以
+Ax--Sen--Tate 的名称代替证明。
+
+\chapter{Cyclotomic 层的统一常数投影}
+\label{ch:cyc-trace-390}
+固定 IwasawaDecomposition/NormSubOnePowTotient.lean
+及 EqZeroOfTateTwistInvariantFiniteExtension.lean。
+令 $z$ 为 $p^{n+m}$ 阶本原单位根，$n\ge1$，
+$N=p^m$，$w=z^N$，$e=\varphi(p^{n+m})$。
+标准 cyclotomic 多项式 $\Phi_{p^{n+m}}(1+Z)$ 为 Eisenstein：
+模 $p$ 为 $Z^e$，常数项为 $p$，首项为1。
+因此 $|z-1|=p^{-1/e}$（也可由各共轭差等范数、乘积为 $p$）。
+若 $P\in\mathbb Q_p[Z]$、$\deg P<e$，
+写 $Q(Z)=P(1+Z)$。在 $Q(z-1)$ 中非零项的赋值
+$v_p(Q_j)+j/e$ 两两不同，因 $0\le j<e$；
+故 $|Q_j||z-1|^j\le |P(z)|$，进而 $|Q_j|\le p|P(z)|$。
+由 $P(Z)=Q(Z-1)$ 的整数二项式系数及超度量性，
+\[
+ |P_j|\le p|P(z)| \quad(\text{所有 }j).
+\]
+取 $a_i\in\mathbb Q_p(w)$、$0\le i<N$，
+选 $P_i$ 的次数小于 $\varphi(p^n)$、$P_i(w)=a_i$；
+这是 cyclotomic 多项式除法，不要求 $a_i$ 整。
+令 $P(Z)=\sum_{i=0}^{N-1} Z^i P_i(Z^N)$，
+次数小于 $N\varphi(p^n)=e$，且 $P_{jN}=(P_0)_j$。
+上式及 $|w|=1$ 给
+\[
+ p^{-1}|a_0|\le\left|\sum_{i=0}^{N-1}a_i z^i\right|.
+\]
+这恢复源 normalised_trace_bound，统一常数不随 $n,m$ 增长。
+由于 cyclotomic 次数比为 $N$，$1,z,\ldots,z^{N-1}$ 是基；
+常数投影 $R_n$ 的范数至多 $p$。
+投影是该有限 Galois 层的归一化迹：共轭为 $z\zeta_N^k$，
+$i>0$ 的根单位和为0，而常数项不变。
+即使 $p$ 除以层次数，仍由上述估计控制归一化迹。
+若 $g$ 固定 $\mathbb Q_p(w)$，其作用送 $z$ 至 $z^a$、$(a,p)=1$，
+非零模 $N$ 指数仍非零，故非恒定基项张成的补空间稳定。
+这给源 estimate：对 $y_0\in\mathbb Q_p(w)$、$y$ 在更高层，
+$b=R_n(y)$，任意 $c\in\mathbb Q_p$，
+$p^{-1}|b-y_0|\le|y-y_0|$ 且
+$p^{-1}|c-1||b|\le|c g(y)-y|$。
+保留真实 cyclotomic 根模型及其与 $\chi$ 的相容。
+
+\chapter{非零 Tate 扭曲的固定向量消失}
+\label{ch:tate-vanish-391}
+固定 EqZeroOfTateTwistInvariantFiniteExtension.lean 的 full、
+tate_twist_invariants。设 $i\in\mathbb Z\setminus\{0\}$、
+$x\in\mathbb C_p$ 满足 $g(x)\chi(g)^i=x$ 对全 $G_{\mathbb Q_p}$ 成立。
+对 $H=\ker\chi$，$x$ 固定。由第389章
+$x$ 落在 cyclotomic 塔 $K_\infty$ 的完成中（兼容本原根及 Galois 对应）。
+给 $\epsilon>0$ 选 $y_0\in K_n$、$n\ge1$、$|x-y_0|<\epsilon$。
+存在 $g$ 固定 $K_n$ 而 $c=\chi(g)^i\ne1$：
+$\chi(G_{K_n})$ 包含 $1+p^n\mathbb Z_p$，
+其无穷集合不可能全为 $|i|$ 次单位根。
+此处使用标准本原 cyclotomic 扩张及其 automorphism 延拓；
+源亦给出以高层次数 $p^{|i|}>|i|$ 为界的根数证明。
+$|c|=1$。选更高层 $y$，使
+$|y-x|<\min(\epsilon,|c-1|\epsilon/2)$。
+由等距性 $|cg(y)-y|\le |c-1|\epsilon$，
+$|y-y_0|\le2\epsilon$。
+第390章给 $b=R_n(y)$，于是
+$|b|\le p\epsilon$、$|b-y_0|\le2p\epsilon$。
+三角不等式给 $p^{-1}|x|\le(p^{-1}+3)\epsilon$，
+故 $x=0$。用超度量可以进一步缩小常数，但非必要。
+对任意有限扩张 $K$，令 $H=G_K$，假设只对 $H$ 有扭曲固定。
+定义 $F(g)=g(x)\chi(g)^i$，它在左陪集 $G/H$ 上良定义。
+取 $Y=\prod_{gH}F(g)$，则
+$s(Y)\chi(s)^{i[G:H]}=Y$，因为左乘置换陪集。
+指数仍非零，应用全群结果得 $Y=0$。
+若 $x\ne0$ 则每一因子非零，矛盾。
+因此 $(\mathbb C_p(i))^{G_K}=0$。$i=0$ 的结论见第389章。
+与第384章接合，有限整数 filtration 常数修正不再依赖
+未经展开的 Tate 不变量定理；真实 theta 与 period 的分级识别仍需相容验收。
+
+\chapter{严格 de Rham 过滤比较的有限消元}
+\label{ch:dr-filtered-392}
+固定 InertiaEigenvalues/DeRhamComparisonIsFiltered.lean 的
+graded_indep、step、filtered、deRham_filtered。
+设 $B$ 是离散赋值域（这里指带离散赋值的域），$F^aB$ 为整数过滤，
+$M$ 为有限维 $B$ 空间，配稳定过滤 $F^aM$ 和半线性作用。
+假定每个分级固定标量只有第0级来自固定域 $K$，
+非零级为0，且可由 $K$ 提升（第389--391、384章）。
+给定固定向量族 $d_j\in F^{k_j}M$，考察其分级类。
+若每个同权重的族在 $K$ 上无非平凡分级关系，
+则对任意 $c$、$b_j\in F^{c-k_j}B$，
+$\sum b_jd_j\in F^{c+1}M$ 蕴含各 $b_j\in F^{c-k_j+1}B$。
+证明按有限族大小归纳。若某 $b_i$ 未升阶，
+取 $\beta=b_i^{-1}\in F^{k_i-c}B$，
+则 $d_i+\sum_{j\ne i}\beta b_jd_j\in F^{k_i+1}M$。
+施任意 Galois 元减去原式；由较小族的归纳，
+$g(\beta b_j)-\beta b_j\in F^{k_i-k_j+1}B$。
+由标量分级固定结论，存在 $\kappa_j\in K$，
+$k_i\ne k_j$ 时 $\kappa_j=0$，
+且 $\beta b_j-\kappa_j\in F^{k_i-k_j+1}B$。
+代回得 $d_i+\sum_{j\ne i}\kappa_jd_j\in F^{k_i+1}M$，
+违反无关系假设。故所有系数升阶。
+若原族有同权重分级关系，设
+$d_i'=d_i+\sum_{j\ne i}\kappa_jd_j\in F^{k_i+1}M$。
+将和改写为
+\[
+ b_i d_i'+\sum_{j\ne i}(b_j-b_i\kappa_j)d_j .
+\]
+首项已在 $F^{c+1}M$ 且满足所需系数阶；
+余项仍在 $F^{c+1}M$，且长度少1。
+因为 $\kappa_j$ 仅同权重非零，余项的系数仍在 $F^{c-k_j}B$。
+对长度归纳，若无关系则由上一段所有系数升阶；
+因此每个处于 $F^{c+1}M$ 的过滤级 $c$ 的有限表示，
+都能改为级 $c+1$ 的有限表示。
+给 $y\in F^aM$ 且由有限个不变向量 $d_i$ 在 $B$ 上张成，
+由穷尽性取共同起始级 $c\le a$，有限次升阶至 $a$。
+于是 $y=\sum b'_i d'_i$，$d'_i$ 不变，
+$d'_i\in F^{k'_i}M$、$b'_i\in F^{a-k'_i}B$。
+这是源的严格过滤比较实际消元证明，未假设分级向量族
+预先在大域上独立。源更一般的近似逆只要求
+$\beta b_i-1\in F^1B$，误差乘 $d_i$ 可直接消除。
+取 $B=B_{\rm dR}$、$M=V\otimes_{\mathbb Q_p} B$，
+无过滤张成由 deRhamDieudonne_spans_tensor_deRham_periods 提供，
+这一真实 de Rham 比较入口尚需验收。
+与第379章相连，过滤适配基的严格性现有明确的条件式机制。
+
+\chapter{Acris 的有限过滤统一分母与小范数反映}
+\label{ch:acris-bounded-393}
+固定 IwasawaDecomposition/ExistsCanonicalAcrisToBdRPlus.lean、
+AcrisFiltrationApproxByEnvelopeKernelPower.lean，
+InertiaEigenvalues/AcrisNormOfNonzero.lean。
+设 $A=A_{\inf}$、$\ker\theta=(\xi)$，
+$D=A_{\rm cris,0}\subset A[1/p]$ 为除幂包络的实际像。
+它由 $\xi^k/k!$ 在 $A$ 上线性张成：乘积用整数二项式系数，
+任意核元的除幂也在该族中。记 $I=(\xi)A[1/p]$。
+固定 $n$，在 $Q=A[1/p]/I^n$ 中，$k\ge n$ 的生成元为0；
+$k<n$ 时 $p^n/k!\in\mathbb Z_p$。
+故像 $D_n$ 包含 $A_n=A/(\xi^n)$ 的像，
+且 $p^nD_n\subset A_n$（需要 $\xi^n$ 的 $p$ 饱和性使 $A_n$ 注入）。
+若 $A_n$ $p$ 进完备分离，则
+$A_n\subset D_n\subset p^{-n}A_n$。
+后一个模的 $p$ 进拓扑下 $A_n$ 开闭，$D_n$ 是其陪集之并且闭，
+故完备；诱导拓扑与自身 $p$ 进拓扑等价，
+因 $p^k A_n\subset p^kD_n\subset p^{k-n}A_n$（$k\ge n$）。
+因此 $D$ 到各 $D_n$ 的映射唯一延拓至 $p$ 进完成 Acris，
+并相容于商的过渡映射，给 canonical $j:A_{\rm cris}\to B_{\rm dR}^+$。
+源 IsCrisP.bdd 可取 $N=n$：
+\[
+ \forall x\in A_{\rm cris},\quad
+ p^n j(x)\bmod I^n\ \in\operatorname{im}(A).
+\]
+这是上一批闭包障碍的有界逼近输入；保留真实 $\xi$ 幂商完备及
+标准 $B_{\rm dR}^+$ 逆极限、除幂包络模型。
+若 $j(x)\in I^n$，写 $x=s+p^{n+1}z$，
+$s\in D$；取 $a\in A$ 使 $p^n j(z)\equiv a\bmod I^n$。
+令 $u=s+pa$，则 $u\in D\cap I^n$，
+$x=u+p(p^nz-a)$，这恢复 fil_dense 的核内逼近。
+再证源 GaussDefinite.split_of_small。若第374章的 $N_{1/p}(a)\le p^{-M}$，
+则在 Teichmuller 展开 $a=\sum_i p^i[y_i]$ 中，
+$i\le M$ 时 $|y_i|_\flat\le p^{-(M-i)}$。
+取 $w^\flat$ untilt 为 $p$，由赋值整除 $y_i=(w^\flat)^{M-i}z_i$。
+因 $[w^\flat]-p\in\ker\theta$，二项展开给
+$[w^\flat]^{M-i}\in I_A^m+p^{\max(M-i-m,0)}A$，
+$I_A=\ker\theta$。乘 $p^i$，各项模 $I_A^m$ 均被
+$p^{\max(M-m,0)}$ 整除；超过 $M$ 的尾项也满足。
+故 $a\in I_A^m+p^{\max(M-m,0)}A$。
+对 $s\in D$，若 $N_{1/p}(s)\le p^{-(k+m)}$，
+取 $p^L s=a\in A$ 并应用上式到 $M=k+m+L$，
+得 $s\equiv p^kc\bmod I^m$，$c\in A$。
+若 $N_{1/p}(b)=0$，固定 $m$，取 $p^m j(b)\equiv a\bmod I^m$。
+任意 $k$ 写 $b=s+p^{k+m}z$；由于 $N_{1/p}(z)\le1$，
+$N_{1/p}(s)\le p^{-(k+m)}$，故 $s$ 模 $I^m$ 是 $p^k c$。
+再用 $p^m j(z)$ 的有界逼近，推出 $a$ 在 $Q$ 中属于 $p^k A_m$。
+由 $A_m$ 分离，$a=0$ 于 $Q$，且 $p$ 在 $Q$ 可逆，
+故 $j(b)$ 模 $I^m$ 为0。对所有 $m$，de Rham 分离得 $j(b)=0$；
+若真实 j 单射，则 $b=0$。这正是 AcrisNormOfNonzero 的论证，
+未把第374章的半范数延拓自动视为严格范数。
+实际 canonical j 的单射及 $\xi$ 幂商完备性仍需独立验收。
+
+\chapter{Gauss 斜率与 Fontaine TensorInj}
+\label{ch:fontaine-tensor-394}
+固定 InertiaEigenvalues/AcrisGaussNormEventuallyMonomial.lean、
+ExistsPowNorm.lean、LeKurOfNorm.lean、GaloisLinearDisjoint.lean、
+AlgClosureTensorBcrisToBdRInjective.lean。
+令 $\rho=p^{-1}$，$b\in A_{\rm cris}$ 非零，
+假设第393章单射及分离输入成立，故 $N_\rho(b)>0$。
+取 $n$ 使 $\rho^n<N_\rho(b)$，写 $b=s+p^nz$，
+$s\in D$，清分母 $a=p^L s\in A$。
+$N_\rho(a)=\rho^L N_\rho(b)>\rho^{L+n}$。
+对 $a$ 的 Witt Gauss 展开 $N_r(a)=\max_j c_jr^j$、$0\le c_j\le1$，
+在 $r=\rho$ 取最大达到指标 $j_0$。
+在某个右邻域 $r\in(\rho,r_1)$ 该单项严格或非严格占优：
+先在固定 $\bar r<1$ 使所有充分大指标 $\bar r^j$
+小于 $N_\rho(a)/2$；有限余项中原严格小者由连续性仍小，
+原同值者由 $j<j_0$、$r>\rho$ 而小。
+再缩邻域保证 $r^{L+n}<c_{j_0}r^{j_0}$。
+故由超度量主项，
+$N_r(b)=c_{j_0}r^{j_0-L}$，指数为整数。
+真实 ExistsPowNorm 的比值论证如下。
+若 $j(a)=o(x)j(b)$、$a,b\in A_{\rm cris}$、$x\in\overline{\mathbb Q}_p^\times$，
+$b\ne0$，选择 $t>0$、$m,n\ge0$ 使
+$|x|^t=p^{m-n}$（代数元赋值有理），
+则 $y=x^t p^{m-n}$ 的范数为1若采用 $|p|=p^{-1}$。
+令 $A_1=a^t p^m,B_1=b^t p^n$，则 $j(A_1)=o(y)j(B_1)$。
+$y$ 及 $y^{-1}$ 均为整数，满足 $\mathbb Z_p$ 上 monic 多项式。
+清分母后得到 $A_1^d+\sum_{i<d}c_i A_1^iB_1^{d-i}=0$ 于 Acris
+（使用 j 单射与 $\mathbb Z_p$ 相容）。
+若 $N_r(A_1)>N_r(B_1)$，首项严格大，矛盾；
+对逆元关系同理，故两范数相等。
+由局部斜率分别为 $C r^k,C'r^{k'}$，
+在非空开区间有 $C^t r^{kt+m}=C'^t r^{k't+n}$。
+取两个不同正半径相除得 $kt+m=k't+n$，
+故 $|x|^t=p^{m-n}=p^{(k'-k)t}$，即 $|x|=p^{k'-k}$。
+这恢复真实 norm_eq_zpow，不能只在单个半径比较斜率。
+在 $B_{\rm dR}$ 中令 $L$ 为 Acris 像的分式域。
+由 $B_{\rm cris}=A_{\rm cris}[1/t_{\rm cyc}]$，其像在 $L$，
+最大未分歧域 $K^{ur}$ 的像亦在 $L$。
+若代数元 $x$ 的像属于 $L$，则有限域 $\mathbb Q_p(x)$ 的
+每个非零元皆具有 $p$ 的整数次幂范数（用上式于其分式表示）。
+故该扩张未分歧：其整数环的极大理想由 $p$ 生成，
+剩余域有限；Hensel 提升有限域 Teichmuller 根，
+再由有限模 Nakayama 得整数环由这些未分歧元张成。
+因此 $L\cap o(\overline{\mathbb Q}_p)=o(K^{ur})$。
+因 $\overline{\mathbb Q}_p/K^{ur}$ 为 Galois，
+对任意有限子扩张的本原元 $\alpha$，
+其在 $L$ 上的 monic 最小多项式整除在 $K^{ur}$ 上的最小多项式；
+后者在代数闭包分裂，故前者系数同时在 $L$ 和代数闭包，
+即在 $K^{ur}$，由最小性次数相等。
+于是幂基在 $L$ 上仍独立，任意有限 $K^{ur}$ 独立族
+通过幂基坐标满秩也在 $L$ 上独立。
+这给真实 TensorInj：$\sum_i o(x_i)\iota(b_i)=0$、
+$x_i$ 在 $K^{ur}$ 上独立，则 $b_i=0$。
+保留上述真实 j、$\iota$、Bcris 局部化、未分歧嵌入和范数基础模型，
+并非由两个域的交集对任意非 Galois 扩张推断线性无交性。
+
+\chapter{Bcris 稳定线单位性及有限指数运输}
+\label{ch:fontaine-regular-395}
+固定 InertiaEigenvalues/BcrisRegularOfTensorInj.lean 与
+BcrisRegularOfFullGaloisLineUnits.lean。
+设 $b\ne0$ 在 Bcris 且全 Galois 群满足 $g(b)=\lambda_gb$、
+$\lambda_g\in\mathbb Q_p^\times$。由真实 $t_{\rm cyc}$ 在 Bcris 为单位、
+在 de Rham 正环为 uniformizer，乘某整数次幂，得到 $b_0$ 的 de Rham
+像在正环且 theta 非零。其特征变为 $\lambda_g\chi(g)^k$。
+取 theta 得 $\mathbb C_p$ 中非零特征向量 $x$。
+由等距性，特征值绝对值为1，故属于 $\mathbb Z_p^\times$；
+乘法性由 $x\ne0$ 消去，连续性由轨道连续性。
+真实 tate_character_finite_on_inertia_of_eigenvector 给 $N>0$，
+该特征的 $N$ 次幂在惯性群上平凡。
+真实 exists_unramified_period_ainf_unit 构造单位 $w\in A_{\inf}$，
+其 Galois 线特征在惯性平凡、在 Frobenius 取逆特征值，
+且其像 theta 非零；真实 ainf_frobenius_unit_eigenvector_galois_line
+给全群半不变量性质。故 $b_0^N w$ 的 theta 对惯性及 Frobenius 固定，
+由连续性和未分歧商的稠密循环生成，theta 对全群固定。
+由于 $b_0^N w$ 自身为有理特征半不变量且 theta 非零，
+其特征必为1。真实 $B_{\rm cris}^{G_{\mathbb Q_p}}=\mathbb Q_p$
+给非零常数（源使用最大未分歧域中且属于底域的版本），故为单位。
+在交换环中乘积为单位蕴含各因子为单位，$N>0$，得 $b_0$ 与 $b$ 为单位。
+对有限指数子群 $H=G_K$ 的稳定线，取左陪集代表 $r_q$，
+令 $P=\prod_q r_q(b)$。非零性由 Bcris 整域。
+任意 $g$ 将代表乘到另一陪集 $r_{gq}H$，
+因 $H$ 上稳定线特征为有理标量，得 $g(P)=c_gP$，
+$c_g\in\mathbb Q_p^\times$。由全群结果 $P$ 单位，
+包含任意一个 $r_q(b)$ 为因子，故 $b$ 单位。
+这完整恢复 regular_of_full 的有限指数运输。
+注意实际 regular_of_tensorInj 的证明未使用传入的 TensorInj 参数，
+而调用 core_regular；不能因文件名将 TensorInj 视为稳定线单位性的证明。
+本章保留有限惯性特征、未分歧 period 单位、
+Bcris 固定域与 Frobenius 线特征定理，尚未独立证明这些叶。
+结合第394章 TensorInj 和第383章分式不变量，
+可准确分解 FontaineBcris_holds 所需的比较义务。
+
+\chapter{Tilt 单位对数与 Fontaine 入口验收}
+\label{ch:unit-log-396}
+固定 InertiaEigenvalues/ExistsTeichmullerLogUnitBcris.lean 的 exists_log_unit。
+源 tilt_unit_teichmuller_principal_unit_split 给单位
+$x=\omega x_1$，某 $N$ 使 $[x_1^{p^N}]-1$ 属于允许 log 的理想 $J$；
+当 $\sigma_g x=x e_g$ 且 $e_g^\sharp=1$ 时 $\omega$ 固定。
+此分解的存在性尚需独立验收（不能仅从主单位的 $p$ 进范数断言
+任意 tilt Teichmuller 的 log 在 Acris 中收敛）。
+实际 exists_acris_log_one_add 给
+$y=\log([x_1^{p^N}])\in A_{\rm cris}$。
+使用真实 log 唯一性、环映射相容及乘法加法性质，
+$\varphi(y)=\log([x_1^{p^{N+1}}])=py$。
+若兼容根的 Galois 比值为 $\varepsilon^{c(g)}$，
+则 $e_g=x^{-1}g(x)$，其 untilt 为1；
+真实 NoLog.log_eq 识别 $\log[e_g]=c(g)t$。
+于是 $g(x_1^{p^N})=x_1^{p^N} e_g^{p^N}$，
+所以 $g(y)-y=p^Nc(g)t$。
+定义 $b=p^{-N}y\in B_{\rm cris}$（$p$ 可逆），
+即 $\varphi(b)=pb$、$g(b)-b=c(g)t$。
+这是第377章 unit log 的准确组装，保留实际 principal unit 分解、
+$J$ 上 log 收敛与唯一性、log_eq 及 period 环相容。
+本轮已展开 Ax--Sen 统一常数、cyclotomic 投影、
+非零 Tate 扭曲、严格 de Rham 过滤消元、Acris 有界分母、
+Gauss 斜率与 TensorInj、稳定线有限指数运输、unit log 组装。
+固定 InertiaEigenvalues/FontaineBcrisHolds.lean 的实际入口
+为 FontaineBcris.of_rest，四项依次是
+algClosure_tensor_bcris_to_bdR_injective、fundamental_exact、
+FundOnto.fundOnto、bcris_regular_of_tensorInj。
+它是源码中的 theorem 而非同名 axiom，但本轮没有执行
+Lean replay 或传递公理审计，不能据此认定其全部叶无公理。
+后续重点为 canonical Acris 注入及幂商完备、
+真实 fundamental_exact 与 FundOnto、Bcris 固定域、
+有限惯性特征与未分歧 period 单位、principal unit log；
+同时仍须回到权一几何、HTRichEx、严格 Siegel--Weil 局部首项和 VWin。
+第211章反例保留，未确认最终传递依赖。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 全量编译；
+最终 GRH 尚未独立证明。
