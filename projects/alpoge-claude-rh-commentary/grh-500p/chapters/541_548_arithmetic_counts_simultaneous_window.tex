@@ -1563,6 +1563,188 @@ Krull 拓扑的基本邻域为有限代数扩张的固定群；
 Frobenius 投影范数关系、有理非分歧和 Hodge--Tate 比较。
 未将条件式 Euler 系统组装冒充 Kato 消失或 GRH 证明。
 
+
+\section{几何类的投影同余与辅助素数 Euler 因子}
+以下沿用 $q=l^{-1}$、$O$、$\rho$、$W=\theta\rho$ 及 $U_r$ 的记号。
+实际源 \texttt{IsZetaSystemFixedExponent} 的量词是
+$\forall r,n\ \exists b_B,b$，其中 $b_B$ 在固定单位根的子群上满足
+\texttt{LiftB}，$b$ 是取值于 $O^2$ 的有限层边界。
+它并未断言这些有限精度见证本身随 $n$ 相容。
+\texttt{IsZWc} 则要求每个 $x\in\mathbb Z/N\mathbb Z$ 的系统
+具有同一指数 $c_0$，然后作有限加权和。
+\texttt{ml} 实际调用 \texttt{mlOf2}，其输入包括
+\texttt{SymEx, SApi, SInvApi, SBStab, SSlD, SCohApi, SCycZ, STop0}
+以及圆分塔范数关系和模幂相容性。后两项是不同方向的相容性，
+不能由上一节的 $l$ 进极限代替。
+\texttt{mlOf2} 先在几何模中通过 \texttt{mlB} 构造 $Y_B$，
+再投影为 $Y=\mathrm{pr}(Y_B)$；以下重构该投影后的精度机制，
+不把几何类的存在性当成已经独立证得的结果。
+
+\begin{proposition}\label{prop:es-purity-542}
+设 $B$ 为 $\mathbb Z_l$ 模，嵌在几何环境模 $M$ 中，
+$K_n\subset M$ 为第 $n$ 层评价映射之核。
+假设有统一纯性指数 $h$，使对全部 $n$，
+\[
+ l^h(B\cap K_n)\subset l^n B.
+\]
+若 $\mathrm{pr}:M\to K^2$ 为 $\mathbb Z_l$ 线性且
+$\mathrm{pr}(B)\subset O^2$，则对 $E\in B\cap K_n$，
+\[
+ \|\mathrm{pr}(l^h E)\|\le q^n.
+\]
+若 $E$ 由若干几何提升、Hecke 运算和边界提升的整线性组合组成，
+必须先证明各项在 $B$，再应用此估计。
+\end{proposition}
+\begin{proof}
+由纯性存在 $D\in B$ 使 $l^hE=l^nD$。
+线性性给 $\mathrm{pr}(l^hE)=l^n\mathrm{pr}(D)$，故成立。
+不能将仅在环境模中为 $l^n$ 倍数的元素直接认作在 $B$ 中为 $l^n$ 倍数。
+例如 $M=\mathbb Z_l$、$B=l\mathbb Z_l$、$K_n=l^nM$，
+$\mathrm{pr}(b)=b/l$，取 $n\ge1,E=l^n$；
+则 $E\in B\cap K_n$，但 $|\mathrm{pr}(E)|_l=q^{n-1}>q^n$。
+此例须取 $h\ge1$ 才恢复精度。这里的 $\mathrm{pr}$ 在 $M$ 上
+取值于 $K$，只要求其在 $B$ 上整。
+\end{proof}
+源 \texttt{SN2rho} 先调用 \texttt{pur} 取得 $c_p$，
+并用 $c_L$ 提升几何边界；最终统一指数 $m=c_p+c_L$。
+在 \texttt{mlOf2} 中一旦几何构造已经给出
+$Y_B-\mathrm{push}(\mathrm{shB}(b_B))-\partial b=l^nD$ 且 $D\in B$，
+则无需再次清分母；投影与有限求和交换，
+与群作用交换须使用 admissible 的等变性且输入属于 $B$。
+取陪集代表 $\gamma_x$ 满足 $c(\gamma_x)=x$，
+其中 $c$ 为到交换单位群的满同态，则
+\[
+ c(\gamma_x^{-1}s\gamma_{x c(s)^{-1}})=x^{-1}c(s)x c(s)^{-1}=1.
+\]
+所以代表元乘积确实进入固定子群，允许使用 $b_B$ 的几何提升条件。
+原始几何提升及 \texttt{pur}、\texttt{liftH}、\texttt{mlB} 仍需追溯。
+
+\begin{proposition}\label{prop:es-tame-project-542}
+固定辅助素数 $p\ne l$，令 $w=2e-1$、$e\ge1$、
+$i=p^{-1}\bmod l^r$，$c=c_r(s)$。
+定义移位边界 $\partial_\rho b(s,y)=\rho(s)b(yc^{-1})-b(y)$。
+设 $z,z'$ 是有限层几何类，$\beta,\beta'$ 分别是指数
+$c_0,c_0+c_1$ 的整提升，$L(y)$ 为指数 $c_L$ 的几何边界提升。
+假设提升同余、算子稳定及几何范数关系使
+\[
+ E=l^{c_L}\left(p\sum_t\beta'(s,t,y)-l^{c_1}
+ (p\beta(s,y)-T_p\beta(s,yi)+p^w D_p\beta(s,yi^2))\right)
+ -l^{c_0+c_1}\partial_{\rm geom} L(s,y)
+\]
+属于 $B\cap K_n$。设投影等变，且 $T_p,D_p$ 投影本征值
+分别为 $a,\delta\in O$。若
+\[
+ Y\equiv\mathrm{pr}(\beta)+\partial_\rho b_1,\qquad
+ Y'\equiv\mathrm{pr}(\beta')+\partial_\rho b_2
+ \quad(\text{误差范数}\le q^n)
+\]
+且边界 $b_1,b_2$ 整，则以 $m=c_p+c_L$，
+\begin{align*}
+ l^m p\sum_t Y'(s,t,y)
+ &\equiv l^{m+c_1}
+ (pY(s,y)-aY(s,yi)+p^w\delta Y(s,yi^2))\\
+ &\quad+\partial_\rho b(s,y)\quad(\text{误差范数}\le q^n),
+\end{align*}
+其中
+\[
+ b(y)=l^m p\sum_t b_2(t,y)-l^{m+c_1}
+ (p b_1(y)-a b_1(yi)+p^w\delta b_1(yi^2))
+ +l^{c_p+c_0+c_1}\mathrm{pr}(L(y)).
+\]
+\end{proposition}
+\begin{proof}
+命题 \ref{prop:es-purity-542} 给 $\|\mathrm{pr}(l^{c_p}E)\|\le q^n$。
+投影后 Hecke、diamond 运算按其本征值替换。
+代入 $Y,Y'$ 的同余，因各乘数整且求和有限，超度量不等式不损失精度。
+两个圆分移位与 $i,i^2$ 交换；辅助单位群中的乘法是置换，
+故 $\sum_t\partial_\rho b_2(s,t,y)=
+\partial_\rho(\sum_t b_2(t,\cdot))(s,y)$。
+把全部边界线性合并即为所列 $b$，每项整。
+这正是源 \texttt{SN2rho} 的投影恒等式；假设 $E\in B\cap K_n$
+仍需几何范数关系、提升评价同余、稳定性与边界提升来建立。
+\end{proof}
+
+\begin{proposition}\label{prop:es-euler-spec-542}
+设 $p\equiv1\bmod l$，$\eta_r(x)=x_{\rm rep}^{-e}\chi_r(x)$，
+$\chi_r(x)=\psi(x\bmod l)$，$\psi$ 在单位群上为字符。
+令 $A_r(Y)=\sum_x\eta_r(x)Y(s,x)$。
+若 $Y$ 坐标整，$\|k\|,\|a\|,\|\delta\|\le1$，
+且
+\[
+ p V(s,x)\equiv k(pY(s,x)-aY(s,xi)+p^{2e-1}\delta Y(s,xi^2))
+ +\partial_\rho b(s,x)
+\]
+的误差至多 $q^r$，$b$ 整，则
+\[
+ A_r(V)\equiv k P_p A_r(Y)+(W(s)-1)b'
+ \quad(\text{误差范数}\le q^r),
+\]
+其中 $P_p=1-a p^{-(e+1)}+\delta p^{-2}$，
+$b'=p^{-1}\sum_x\eta_r(x)b(x)$ 为整向量。
+\end{proposition}
+\begin{proof}
+$r=0$ 时 $e\ge1$、源全定义逆元使 $\eta_0=0$，取 $b'=0$ 即可。
+$r\ge1$ 时，对 $j=1,2$，代表元满足
+$(xp^j)_{\rm rep}\equiv x_{\rm rep}p^j\bmod l^r$，
+且 $\psi(xp^j)=\psi(x)$，故
+$|\eta_r(xp^j)-p^{-je}\eta_r(x)|_l\le q^r$。
+用乘 $p^j$ 的置换换元，
+\[
+ \sum_x\eta_r(x)Y(s,xi^j)\equiv p^{-je} A_r(Y)
+ \quad(\text{误差范数}\le q^r).
+\]
+边界同理利用 $\eta_r(xc_r(s))\equiv\theta(s)\eta_r(x)$，
+得到加权边界 $\equiv(W(s)-1)\sum_x\eta_r(x)b(x)$。
+因此原三项合并为
+$k(p-a p^{-e}+p^{2e-1}\delta p^{-2e})A_r(Y)$。
+除以 $p$ 不损失精度，因 $p$ 是 $l$ 进单位，遂得结论。
+这一步对应 \texttt{InvCg.sSpec}，其指数 $2e-1$ 不能换成 $2e$。
+\end{proof}
+
+\begin{proposition}\label{prop:es-euler-frob-542}
+若 $l^n\mid p-1$、$n\ge1$，且
+$\theta(\sigma)=p^{-e}$、
+$\operatorname{tr}\rho(\sigma)=a$、
+$\det\rho(\sigma)=p^{2e}\delta$，
+其中 $a,\delta\in O$，则 $P_p\in O$ 并且
+\[
+ |P_p-\det(W(\sigma)-1)|_l\le q^n.
+\]
+\end{proposition}
+\begin{proof}
+$p^{-1}\in\mathbb Z_l^\times$，故整性成立。
+由 $W=p^{-e}\rho$ 与二维行列式公式，
+$\det(W-1)=1-a p^{-e}+\delta$。直接相减得
+\[
+ P_p-\det(W-1)
+ =(p-1)\bigl(a p^{-(e+1)}-\delta(p+1)p^{-2}\bigr).
+\]
+括号整，故源 \texttt{SEulCg} 的同余成立，
+源单位因子可以取1。该结果不证明行列式本身非零，
+亦不证明迹和行列式的几何 Frobenius 公式。
+\end{proof}
+
+\paragraph{源量词与有限加权。}
+\texttt{kato\_tame\_relation\_projected} 的统一 $k$ 与坏处集 $S'$
+在辅助 $n,p,\psi_w$ 之前选定。
+对于 $cw(x)\ne0$ 的有限指标，源先取各 $m_x$，
+令 $M=\max(\{0\}\cup\{m_x\})$，然后 $k=M+c_1$；
+各局部同余乘 $cw(x)l^{M-m_x}$ 再求和，
+系数整，边界仍整，且 $l^{M-m_x}l^{m_x+c_1}=l^k$。
+这说明不能对每个辅助素数分别选 $k_p$。
+若单位群满同态 $c_p:G\to U(p)$ 且 $\psi_w$ 在其核上平凡，
+定义 $\lambda(c_p(s))=\psi_w(s)$ 良定义并为同态。
+几何移位是 $c_p(s)^{-1}$，故推前到目标辅助群时用
+$t\mapsto\lambda(t)^{-1}$，而非 $\lambda(t)$；
+纤维乘法置换与有限双重求和保持余循环、降层、总和与整性。
+这是 \texttt{SPushPsi} 的移位方向要求。
+下一层必须核查 \texttt{SEuler} 的迹、行列式与坏处供给，
+以及 \texttt{KatoClassNormCompatibleCyclotomic}、
+\texttt{katoZetaElement\_normCompatible\_in\_lTower}、
+\texttt{kato\_norm\_relation\_tame\_prime} 的几何范数证明。
+本节仅闭合给定这些输入的投影代数及同余，不宣称完整 Euler 系统、
+Hodge--Tate 比较、Selmer 消失或 GRH 已证。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。
