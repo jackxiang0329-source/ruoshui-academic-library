@@ -1,7 +1,156 @@
-% Batch 89: analytic selection, logarithmic derivative, Selmer eigenspaces and Landau window.
+% 合稿：解析筛选、对数导数、Selmer 特征空间与 Landau 窗口。
 \chapter{Jacobi 平均平方估计的参数吸收}
 \label{ch:meansq-parameter-557}
 固定 MeanSquareBounds/meanSqK.lean。
+\section{初等素数幂及对数和估计}
+\begin{lemma}\label{lem:ms-cheb-557}
+对所有 $t\ge0$，$\Psi(t)=\sum_{n\le t}\Lambda(n)\le3t$；
+对 $t\ge1$，令 $A(t)=\sum_{n\le t}\Lambda(n)/n$，则
+\[
+ -1-\log2\le A(t)-\log t\le3.
+\]
+\end{lemma}
+\begin{proof}
+对正整数 $m$，在 $\binom{2m}{m}$ 的素因数分解中，
+每个素数 $p$ 的指数为
+$\sum_{j\ge1}(\lfloor2m/p^j\rfloor-2\lfloor m/p^j\rfloor)$。
+每项非负；若 $m<p^j\le2m$，该项恰为1。因此
+\[
+ \Psi(2m)-\Psi(m)\le\log\binom{2m}{m}\le2m\log2.
+\]
+从 $\Psi(1)=0$ 对二的幂逐级累加，得
+$\Psi(2^k)\le(2^{k+1}-2)\log2$。
+当 $t>1$，取最小整数 $k\ge1$ 使 $t\le2^k$，
+则 $2^{k-1}<t$，故 $\Psi(t)\le4t\log2<3t$。
+最后一步由 $e^{3/4}\ge1+3/4+(3/4)^2/2>2$。
+$0\le t\le1$ 时 $\Psi(t)=0$，因为不存在素数幂贡献。
+
+令 $m=\lfloor t\rfloor\ge1$。由整数的唯一分解，
+$\log j=\sum_{d\mid j}\Lambda(d)$，求和给出
+\[
+ \log(m!)=\sum_{d\le m}\Lambda(d)\lfloor m/d\rfloor.
+\]
+利用 $m/d-1\le\lfloor m/d\rfloor\le m/d$，得
+\[
+ \frac{\log(m!)}m\le A(m)\le\frac{\log(m!)+\Psi(m)}m.
+\]
+因 $\log x$ 单调递增，
+$m\log m-m+1\le\log(m!)\le m\log m$。
+结合前半部分，$\log m-1\le A(m)\le\log m+3$。
+最后 $A(t)=A(m)$，且 $m\le t<m+1\le2m$，
+即得所列上下界。
+\end{proof}
+\section{系数估计的独立证明与绝对常数}
+令 $N=\lfloor Z\rfloor$，$c_n=\Lambda(n)\min(1,y/n)$，
+$L=\log y$，$s_p=\sum_{k\ge1,\,p^k\le N}c_{p^k}$。
+这里 $p$ 为素数，$R$ 为 $p^k\le N$ 中满足 $k$ 为偶数或
+$p\mid m_0$ 的系数之和，每项只计一次。以下取 $y\ge3$。
+\begin{lemma}\label{lem:ms-coeff-557}
+若 $w\ge1$，且每个整除 $m_0$ 且不超过 $N$ 的素数均不超过 $w$，则
+\begin{align*}
+ s_p&\le3L,\\
+ \sum_{p\le N}s_p^2&\le216yL,\\
+ R&\le15(\sqrt y+wL),\\
+ \sum_{n\le N}c_n&\le7y\log Z\qquad(Z\ge2).
+\end{align*}
+因此可在源 \texttt{meanSqK} 的系数接口中取
+$C_1=15,C_2=3,C_3=216,C_4=7$。
+\end{lemma}
+\begin{proof}
+若 $p\le y$，令 $k_0=\lfloor L/\log p\rfloor$。
+$k\le k_0$ 的项总和至多 $k_0\log p\le L$；剩余项
+至多 $y\log p\,p^{-(k_0+1)}/(1-1/p)\le2\log p$。
+若 $p>y$，则 $s_p\le y\log p/(p-1)\le2y\log p/p\le2L$，
+最后一步用 $t\mapsto(\log t)/t$ 在 $t\ge3$ 单调递减。
+因此第一界成立。
+
+由引理\ref{lem:ms-cheb-557}，$\sum_{p\le t}\log p\le3t$。
+对 $p\le\sqrt y$，利用素数个数至多 $\sqrt y$ 与
+$L\le2\sqrt y$，平方和至多 $18yL$。
+对 $\sqrt y<p\le y$，有 $s_p^2\le9L^2\le18L\log p$，
+故平方和至多 $54yL$。
+对 $p>y$，按 $2^j y<p\le2^{j+1}y$ 分组（$j\ge0$），则
+\[
+ \sum_{2^jy<p\le2^{j+1}y}\frac{(\log p)^2}{p^2}
+ \le\frac{6\,2^{-j}}y\bigl(L+(j+1)\log2\bigr).
+\]
+因 $\sum_{j\ge0}2^{-j}=2$，$\sum_{j\ge0}(j+1)2^{-j}=4$，
+且 $\log2\le L$，求和得到 $36L/y$。乘 $4y^2$ 即为
+$144yL$，三部分之和至多 $216yL$。
+
+偶数指数的贡献至多 $\sum_{m\ge1}\Lambda(m)\min(1,y/m^2)$，
+因为 $p^{2k}$ 唯一对应 $m=p^k$。记 $T=\sqrt y$。
+$m\le T$ 部分至多 $3T$；在 $2^jT<m\le2^{j+1}T$ 上，
+权至多 $2^{-2j}$，所以该段贡献至多 $6\,2^{-j}T$。
+求和为 $12T$。故偶数指数总和至多 $15T$。
+整除 $m_0$ 的素数至多 $w$ 个，各贡献至多 $3L$。
+非负性允许重复计数上界，于是 $R\le15T+3wL\le15(T+wL)$。
+最后 $\min(1,y/n)\le y/n$，引理\ref{lem:ms-cheb-557} 给
+$\sum_{n\le N}c_n\le y(\log Z+3)\le7y\log Z$，
+因为 $Z\ge2$ 且 $\log2=\int_1^2dt/t\ge1/2$。
+各界与 $N,m_0$ 及候选集无关。
+\end{proof}
+上述证明分别对应源 \texttt{SPsqLe.lean} 的 \texttt{sPsq\_le}、
+\texttt{RRLe.lean} 的 \texttt{RR\_le}、
+\texttt{SumCNLe.lean} 的 \texttt{sum\_cN\_le} 及单素数幂系数界。
+以本章初等估计替换其存在常数，不主张原 Lean 证明项已修改或重放。
+\section{均方展开与唯一例外项的计数}
+设 $8\mid m_0$、$(a_0,m_0)=1$，$P$ 为满足
+$q\equiv a_0\pmod{m_0}$、$q>N^2$ 的素数有限集，$N\ge2$。
+对正整数 $h$，记 $r(h)$ 为其分解中指数为奇数且不整除
+$m_0$ 的素因子之积（空积为1）。这是源 \texttt{soutPart}。
+假定存在整数 $n_*$，对每个奇平方自由数 $1<s\le N^2$、
+$(s,m_0)=1$、$s\ne n_*$，有
+$|\sum_{q\in P}(q/s)|\le\eta|P|$，其中 $\eta\ge0$。
+\begin{proposition}\label{prop:ms-abs-557}
+对任意 $|\kappa(n)|\le1$，若 $s_p\le B_*$，则
+\begin{align*}
+ \sum_{q\in P}|S(Z,y,q,\kappa)|^2\le |P|\bigg(&\sum_{p\le N}s_p^2+R^2\\
+ &+2B_*^2+2B_*R+\eta(\sum_{n\le N}c_n)^2\bigg).
+\end{align*}
+\end{proposition}
+\begin{proof}
+空集情形两边均为零。否则对 $n,m\le N$ 展开平方并交换有限和，
+用 $|\kappa(n)\overline{\kappa(m)}|\le1$ 与三角不等式，得上界
+\[
+ \sum_{n,m\le N}c_nc_m\left|\sum_{q\in P}(nm/q)\right|.
+\]
+因 $nm<q$，所有出现的素因子均与 $q$ 互素。
+平方因子对 Legendre 符号无贡献。
+对奇素数 $p$，二次互反律给
+$(p/q)=(-1)^{(p-1)(q-1)/4}(q/p)$；
+对 $p=2$，补充律给 $(2/q)=(-1)^{(q^2-1)/8}$。
+这些符号的前置符号只依赖固定的 $q\bmod 8$。
+若 $p\mid m_0$，$(q/p)$ 也固定。因而存在不依赖 $q$ 的
+符号 $\sigma_{n,m}\in\{-1,1\}$，使 $(nm/q)=\sigma_{n,m}(q/r(nm))$。
+该步对应源 \texttt{MSqJac.lean} 的 \texttt{jacobi\_class}，
+其实际调用为 \texttt{jacobiSym.quadratic\_reciprocity} 与
+\texttt{jacobiSym.at\_two}；经典二次互反律及补充律为显式输入。
+
+非零系数的指标均为素数幂。将有序对按底素数分类。
+相同底素数的总系数权至多 $\sum_p s_p^2$。
+不同底素数 $p,p'$ 时，$r(nm)=r(n)r(m)$，
+其中 $r(n)$ 等于1或 $p$，$r(m)$ 等于1或 $p'$。
+若乘积为1，则两个指标都属于 $R$ 的支撑，总权至多 $R^2$。
+若乘积等于唯一例外整数 $n_*>1$，则有以下穷尽分类：
+\begin{itemize}
+\item 若 $n_*$ 为素数，一方的底素数必为 $n_*$，另一方的
+平方自由部分为1，两种次序总权至多 $2s_{n_*}R\le2B_*R$。
+\item 若 $n_*$ 是两个不同素数之积，则底素数只能是这两者，
+两种次序总权至多 $2B_*^2$。
+\item 其他整数不能作为不同底素数的非平凡乘积出现。
+\end{itemize}
+以上各类的符号和模均至多 $|P|$。
+其余对满足所给的 Jacobi 和假设，因为 $r(nm)$ 为奇平方自由数，
+与 $m_0$ 互素且不超过 $nm\le N^2$。
+这些对的总权不超过 $(\sum c_n)^2$。合并即得所求。
+未要求 $\kappa$ 完全乘法，故允许第558章的导数截断序列。
+\end{proof}
+此证明对应 \texttt{QH.meanSq\_abs}，其中
+\texttt{meansq\_expand}、\texttt{abs\_pair\_sum\_eq}、
+\texttt{pairs\_one}、\texttt{pairs\_r} 的数学作用已展开。
+尚未证明真实候选集存在、\texttt{twistK} 的例外整数选择与统一 Jacobi 和界。
+\section{参数统一与误差吸收}
 取 $Y\ge3,K\ge1,Z=(Y^K)^{400}$，
 $Y\le y\le Y^K$，$w=Y^{\epsilon/5}$，
 $0<\epsilon\le1$。令 $P=PPset(m_0,a_0,U)$。
@@ -18,7 +167,7 @@ $\eta=Y^{-(K+1)}$。这并非逐字符 GRH，
 而是实际选例外项的素数分布输入。
 若模数素因子或 $\le w$ 或 $>Z$，则所有
 不超过 $\lfloor Z\rfloor$ 的模数素因子均 $\le w$。
-源 meanSq_abs 给五项上界，除 $|P|$ 后为
+由命题\ref{prop:ms-abs-557} 的五项上界，非空集时除 $|P|$ 后为
 \[
  \sum_p s_P(p)^2+R^2+2(C_2 L)^2+
  2C_2LR+\eta(\sum_n c_n)^2,\quad L=\log y .
@@ -34,25 +183,32 @@ $C_3yL,25C_1^2 yL,4C_2^2yL,20C_1C_2yL$。
 $\le C_4^2y^2Y\eta\le C_4^2yL$。
 因而 MeanSq 的可用统一常数为
 $C_3+25C_1^2+4C_2^2+20C_1C_2+C_4^2$。
-本章恢复实际参数吸收，并保留 meanSq_abs、
-例外项构造、系数平方和与模数素因子分类的输入，
-没有从普通 Jacobi 正交直接推出该均方估计。
+代入引理\ref{lem:ms-coeff-557} 的常数可取
+\[
+ C=216+25\cdot15^2+4\cdot3^2+20\cdot15\cdot3+7^2=6826.
+\]
+取共同阈值满足 $1600K\log Y\le Y^{\epsilon/6}$、
+$400K\log Y\le\sqrt Y$，以及源 twistK 的统一阈值；
+$w\le y^{1/5}$ 与 $\log y\le(10/3)y^{3/10}$ 给
+$wL\le4\sqrt y$。这些对数比较来自 $\log u\le u-1$。
+本章闭合系数估计、有限均方展开及参数吸收；
+真实例外项构造 twistK 和 admitted 的实际供给仍开放。
+在其前件成立时得到 MeanSq，不宣称无条件均方界。
 
 \chapter{变化取样点的均方坏集与二进区间求和}
 \label{ch:bad-share-558}
 固定 MeanSquareBounds/BadShare.lean。
 固定 $Z$ 后，设 $S_q(y)=S(Z,y,q,\kappa)$，
-$|\kappa(n)|\le1$。在 $2\le A\le B\le2A$ 的区间，
-源 bs_block 从均方及导数估计推出
-$\sum_{q\in P}|S_q(w_q)|^2\le4CA\log(2A)|P|$
-对每个取样 $w_q\in[A,B]$ 成立。
-不能只用固定点的均方界便推断该式：
-不同 $q$ 的极大点可能不同。作为独立纸面机制，
-若 $S_q$ 绝对连续，则
-$|S_q(w_q)|^2\le|S_q(A)|^2+
-2\int_A^B|S_q(v)||S_q'(v)|\,dv$；
-用 Cauchy--Schwarz 及逐点均方、导数控制给统一界。
-真实 bs_block 还需源的导数恒等式与积分估计。
+$|\kappa(n)|\le1$。假定第557章的均方界对窗口 $[Y,X]$ 的
+每个实点及所有模不超过1的系数序列统一成立，$2\le Y\le X$。
+在 $Y\le A\le B\le\min(2A,X)$ 上，第\ref{rebuild:meansq}章
+已完整证明截断导数恒等式和变化取样点界：
+\[
+ \sum_{q\in P}|S_q(w_q)|^2\le4CA\log(2A)|P|,
+ \qquad w_q\in[A,B].
+\]
+此处直接引用该证明，不重复写作。关键前件是允许将系数
+替换为 $\kappa(n)\mathbf1_{n>v}$，仅固定一个序列的点态估计不足。
 若坏集 $B_0\subset P$ 的每个 $q$ 存在取样点
 $|S_q(w_q)|>w_q^{1/2+\tau}/2$，$\tau>0$，
 则 $|B_0|A^{1+2\tau}/4\le4CA\log(2A)|P|$。
@@ -151,8 +307,9 @@ $z=x^{400}$，$\eta=x^{-2}$。
 $\eta+1/z\le2/x^2$、$\log(z+z\eta)\le401\log x\le401x$
 得 $\le802$。
 利用 Mertens 上界及 $|\chi(n)|\le1$，
-$|P|\le\log z+2=1000\log\log Q+2$。
-故 $|L'/L(1,\chi)|\le1000\log\log Q+2K+804$。
+由引理\ref{lem:ms-cheb-557} 可直接取
+$|P|\le\log z+3=1000\log\log Q+3$。
+故 $|L'/L(1,\chi)|\le1000\log\log Q+2K+805$。
 实际 GoodC 包含非主性、模数界及局部无零框。
 若 $Y^{\epsilon/6}\le\log Q\le A Y^{\epsilon/5}(\log Y)^2$，
 $0<\epsilon<1/52,A>0$，令 $u=\log Y$，
@@ -161,8 +318,9 @@ $0<\epsilon<1/52,A>0$，令 $u=\log Y$，
 $1000\log A+C\le u/13$，得
 $(50/13+1/13+1/13)u=4u$。
 这给 kappa4 的条件式严格常数证明。
-尾积分、轮廓移位、局部对数导数界、Mertens
-仍需独立验证；未从局部接口差异推断全局无循环。
+尾积分、轮廓移位、局部对数导数界仍需独立验证；
+本章所用 Mertens 型粗界由第557章完整证明。
+未从局部接口差异推断全局无循环。
 
 \chapter{Selmer 共轭特征空间的有限自由基变换}
 \label{ch:selmer-eig-change-561}

@@ -94,7 +94,7 @@ EAtH.bdL 同样给未保留字符的对数导数界；
 函数 $r\mapsto\max(r,0)$ 是1-Lipschitz，
 且 $|\operatorname{primVal}|\le1$，所以差的模
 不超过 $|w-w'|\sum_{n\le A/\mu}\Lambda(n)$。
-实际 sum_vM_le 给 $\sum_{n\le Y}\Lambda(n)\le3Y$，
+由引理\ref{lem:ms-cheb-557} 得 $\sum_{n\le Y}\Lambda(n)\le3Y$，
 故差 $\le3A|w-w'|/\mu$。
 主字符须另处理 $-A\log(A/w)$。
 不妨 $w\le w'$；ramp 和之差 $S$ 满足
@@ -109,15 +109,38 @@ $0\le L\le A(w'-w)/w$（$\log z\le z-1$）。
  \le\frac{3A}{\min(w,w')}|w-w'|.
 \]
 这恢复 lipschitz_weight_all 的常数3。
-derivative_integral_all 另调用
-zetaPrimeSumErrorLipschitz 及 Mertens 上界，
-对非主字符给
-$|G_\psi(y)-G_\psi(z)|\le |y-z|
-(\log\max(y,z)+C_d+|\ell(\psi)|)$，
-主字符给 $C_d|y-z|$（$y,z\ge2$）。
-它们与加权 Lipschitz 是不同接口。
-本章保留 Chebyshev 粗界、Mertens 及主字符
-zetaPrimeSumErrorLipschitz 的源底层证明。
+\section{统一搬移常数的闭合}
+设 $|v(n)|\le1$，$\ell\in\mathbb C$，并明确两种归一化：
+\begin{align*}
+ G_v(y)&=\sum_{n\ge1}\Lambda(n)v(n)(y/n-1)_++y\ell,\\
+ G_1(y)&=\sum_{n\ge1}\Lambda(n)(y/n-1)_+-y\log y+(1+\gamma)y,
+\end{align*}
+其中 $r_+=\max(r,0)$。形式本原值在每个素数幂处为有限陪集平均，
+其模不超过1；平凡字符时平均为1。这里只使用该定义层性质，
+不以之代替真实 Artin 识别。
+\begin{theorem}\label{thm:deriv-583}
+对 $y,z\ge1$，有
+\begin{align*}
+ |G_v(y)-G_v(z)|&\le |y-z|(\log\max(y,z)+4+|\ell|),\\
+ |G_1(y)-G_1(z)|&\le4|y-z|.
+\end{align*}
+故在实际搬移定义域 $y,z\ge1$ 中可统一取 $C_d=4$。
+\end{theorem}
+\begin{proof}
+交换变量后设 $1\le z\le y$。有限截断项连续且分段线性，
+故两函数在 $[z,y]$ 上绝对连续。对非整数 $t$，
+\begin{align*}
+ G_v'(t)&=\sum_{n\le t}\Lambda(n)v(n)/n+\ell,\\
+ G_1'(t)&=\sum_{n\le t}\Lambda(n)/n-\log t+\gamma.
+\end{align*}
+引理\ref{lem:ms-cheb-557} 给第一式的模至多 $\log y+3+|\ell|$。
+积分比较给 $0\le\sum_{j=1}^m1/j-\log m\le1$，取极限得
+$0\le\gamma\le1$，故第二式位于 $[-1-\log2,4]$。
+其模至多4，积分即得结论，整数端点无须单独求导。
+\end{proof}
+与前述加权 Lipschitz 常数3不同，此处是未加权变量的搬移界。
+对应 \texttt{derivative\_integral\_all} 在实际使用域内的证明；
+不宣称覆盖源 \texttt{GzLipschitz} 的全部定义域及结论。
 
 \chapter{有限傅里叶平衡与 ch\_top 的误差入口}
 \label{ch:character-balance-top-584}
@@ -209,6 +232,7 @@ $e_1(s+u-t)$ 的负号在符号二阶部分保持，
 未保留字符为 $-|G_\psi(x)|$。
 由 $K_p\subset\Psi_A$，
 $\sum_{\Psi_A}vv=GmA-SigA$。
+由定理\ref{thm:deriv-583}，在本章使用域内取 $C_d=4$，
 平凡字符移动误差 $\le C_d$。
 保留非平凡字符满足 $\psi(e_1(t))=\psi(0,t)$；
 写 $c_\psi=wtA(\psi)$，令 $n_T=|TT|$，
@@ -238,8 +262,8 @@ $\le |M|A_1se\le s^2e=x^{1/2+\epsilon}$。
 应用第585章，得到实际 hT。
 所有阈值只依赖 $C,\epsilon,CE,Ko,c,M,C_d$，
 在后来量化有限群、主机及权重之前选定。
-保留 derivative_integral_all、CharsA 与
-size_windows_split 的实际前提。
+统一搬移界已由第583章证明；仍保留 CharsA、
+真实本原值识别与 size_windows_split 的实际前提。
 
 \chapter{SizeWindows 的误差归一化与指数余量}
 \label{ch:size-bound-587}

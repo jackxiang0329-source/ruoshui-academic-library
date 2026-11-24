@@ -490,3 +490,29 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 
 ### 编译验收（仅重建前18章）
 实际 XeLaTeX/latexmk 编译退出0，目录2页、正文18页，PDF 267009字节。18个编号章、18个定理类环境；日志未见 Missing character、Overfull、undefined 或 TeX 错误。pdffonts 中文字体 emb/sub/uni 均 yes，pdftotext 中文可提取，20页缩略渲染目视检查通过。测试入口采用相同 ctexbook 类型、字号和页边距，Noto CJK 字体及西文回退；测试入口不是完整 main.tex。测试 PDF SHA256 96c6a9fe58425557d9ad89409397dbda9ef2895132e6f969e6f6c37db905cfb3，日志 SHA256 b2e246e8e169f39386518ca0e400a460b31719b12c5157e8db2741a700db797a。完整 PDF 和日志通过对话交付，未上传二进制。全书实际编译仍需执行，不能据此前18章局部成功声称708章均通过。调整构建脚本的章号检查范围为1—708。贡献为重编基础、已知论证的中文整理、显式边界与源码对应；非声称新的无条件 GRH 证明。
+
+
+## 统一合稿阶段03（v0.118）：第557、558、560、583、586章实质回填
+
+基线 8ed0bb469752b60e4b81ee50027cdd245d5670ba；前18章已接入，编号1—708不变。本轮不新增任何正文章节或独立附录。修改 chapters/557_564_analytic_bad_sets_selmer_landau_window.tex（新 blob 43eeadfe02371a410ad3cc6d64f361c3430bb612）和 chapters/581_588_character_balance_size_division_links.tex（新 blob a65887e0598833026c4c5482f2ceceed56d0a677），各保留8个原编号章。旧版 v0.113、v0.115 证明保留在历史归档；正文557章统一给出 Chebyshev 与 Mertens 粗界、四个系数界、唯一例外项计数和均方参数吸收。第558章直接调用重建第10章的变化取样点证明，保留全窗口二进坏集估计；第560章安全常数+2改为已自证的+3，终端加法常数804改805；第583章补齐统一搬移常数4，权函数常数3继续保留；第586章使用明确常数4及既有指数吸收。原始19—708章除这两个文件外不动。
+
+| Lean 对应 | 固定源码 blob（均为7cbf7a0） | 状态与纸面位置 |
+|---|---|---|
+| PrimeSetTwoBounds.lean：S、MeanSq、admitted | 45616f33334b6ef360b18a8e64c0eb325f9463b8 | 557—558 定义及全系数统一量词 |
+| meanSqK.lean | 136f54f1321278b0ed23791fb2660ddd162bac97 | 557 参数与绝对常数，实际 twistK 前件开放 |
+| MeanSqAbs.lean | 5879874cae411e438076e9971740635a7f56335e | 557 条件式有限展开，非乘法系数也允许 |
+| SPsqLe.lean | 7a41c980223b08f9f1f556369276c013a38c8a78 | 557 显式 C3=216 |
+| RRLe.lean | dd50c4c7c23183245ab6e2731e9695179e53e780 | 557 显式 C1=15 |
+| SumCNLe.lean | 2e21f4236c446a72b47511ed280bfcd7d28cbca4 | 557 显式 C4=7 |
+| MeanSquareHypWIff.lean | 0d25e5e062a1478f85f0115d7684eb9a6ff90f29 | soutPart、sP、RR 精确定义 |
+| MSqJac.lean | aae22119484ea66d129aaa48e7b80e1c926aa500 | jacobi_class，二次互反及2补充律显式经典输入 |
+| MSqPairs.lean | b719435fe6a773723586e6ad66ee2344c0f8c3be | pairs_one、pairs_r 的素数幂有序对计数 |
+| MSqMain.lean | 511e72ceee15f466ad8900660fa432f42fa8ae7f | abs_pair_sum_eq，固定同余符号 |
+| MSqDiagA.lean、MSqDiagB.lean | 28ec0cfe0667ef26b02dc98aa7f2df9000d29ea1、0984917ada268207610c9205ba74f4a2b13161f9 | C2=3 与素数尾和；替代纸面证明非原内核项 |
+| BadShare.lean、LipschitzWeightAndMinimum.lean、GzLipschitz.lean | 见 v0.113、v0.115 已登记哈希 | 558、583、586，实际使用域及统一阈值 |
+
+常数：C1=15（偶指数贡献15sqrt y，模数内贡献3w log y），C2=3，C3=216（18+54+144），C4=7；meanSqK 的五项吸收 C=6826。阈值先于 U,m0,a0,y,κ 选择，1600K log Y≤Y^(ε/6)、400K log Y≤sqrt Y 并保留 twistK 统一阈值。第560章使用 A(z)≤log z+3 不依赖未经展示的更强+2界。第583章 Cd=4，y,z≥1；形式本原值的模界来自有限陪集平均，真实 Artin 匹配不由此推出。引用：二次互反律与2补充律定位到固定源 MSqJac.lean 中 jacobiSym.quadratic_reciprocity 与 jacobiSym.at_two；未新增未经确认的外部文献编号。其他论证仅有限和、素因数分解、积分比较及几何级数。独立数学证明与条件式归约的贡献为中文重构和显式常数；非宣称发现 GRH 证明。全局循环、公理依赖、专家复核仍未验收。
+
+局部编译：对5个实际新增/替换片段（cheb c2292f09c482afe6934e76b26e2aab2d3003aad4、coeff 52aac306eca0d73fb0f4564d1b3df7f92f9c3ebd、pairs 9ff46228f2d932339c617227b9f53a73aed86539、deriv d7e17b200773a8acda61d00fa2108b25b6e522db、block 29c008c69da173dcc8db0155a099a72d30954502）用相同文档类与中文字体做片段测试，实际 XeLaTeX 退出0，5页，中文 emb/sub/uni=yes，日志无 Missing character、Overfull、undefined、multiply-defined 或 TeX 错误，目视缩略图通过。测试入口使用交叉引用占位以检查语法，不是完整两章文件或全书。已将 Git blob 与实际编译片段哈希核对。主稿全部交叉引用与整本编译仍待真实运行；不得将局部编译称为全书通过。
+
+未决：twistK 的增长模数 PNT 和例外整数控制、count_a、zero_density_box 的传递依赖、box_of_S 的轮廓估计及真实构造，仍是 PairGood 和 TopG 的关键输入。旧稿第211章反例尚未完成隔离。
