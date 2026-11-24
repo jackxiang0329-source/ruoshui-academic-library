@@ -515,3 +515,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第五十一批：第253—260章
 
 新增八章：253 非分歧局部扩张的全局实现及小素数边界；254 Kummer 交换化与相容 tame 生成元；255 Artin 方向、Eisenstein Frobenius 与单位公式；256 NarrowBigAlt 实际归属、TypeLaw 依赖与 MDzInertia 拼合；257 深度零超尖点分类输入下 Cartan 固定向量；258 抛物诱导固定空间及 LabParamLe 核心；259 对偶标签与真实 Good 行条件式传递；260 惯性特征多项式约化、去主分量与剩余不可约性接口。主入口第19—260章，共242章，前18章未合订。明确 NarrowBigAlt 由 IsRecT.type 投影，其真实上游为 recTExists/cuspEx 的 TypeAt 构造；本轮未独立重证该存在性。Artin–Kummer 规范、局部标签乘积及剩余 charpoly 已在所列经典定理和真实模型条件下推导。全局谱归属、RowRepAtG、Theta/Galois 几何、上同调、VWin 及完整公理依赖仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-33.md](LEAN-SOURCE-AUDIT-33.md)。
+
+## 第五十二批：第261—268章
+
+新增八章：261 GoodCusp/CuspT 与完整 LLC 的范围区别；262 深度零循环 Weil 参数及中心字符、唯一性；263 字符扭曲与 GoodMap 良定义；264 JunkEx 辅助参数与中心绝对值归一；265 Langlands 多重段扩张和目标 Good 的单射；266 共轭自对偶与野惯性刚性；267 整系数约化及迹配对满矩阵代数；268 IsRowOfTriple 到 ValuationStabilityAtRing/adm2。主入口第19—268章，共250章，前18章未合订。真实 cuspEx 在非 GoodCusp 分支使用辅助参数，不是完整 LLC；须进一步核验所有下游精确律的 Good 条件。以经典 Green、深度零分类、类域论、Zelevinsky/WD 分类等输入恢复受限局部构造核心。实际 IsTripleWith/IsTripleOf、RowRepAtG 与 Galois 局部整体兼容尚未构造，Theta、几何、上同调及 VWin 仍待闭合。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-34.md](LEAN-SOURCE-AUDIT-34.md)。
