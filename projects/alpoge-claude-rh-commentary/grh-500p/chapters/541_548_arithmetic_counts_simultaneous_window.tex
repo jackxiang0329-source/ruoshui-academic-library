@@ -1,0 +1,326 @@
+% Batch 87: arithmetic counting and simultaneous exceptional-scale window.
+\chapter{有限字符的同核轨道与 Euler 函数总量}
+\label{ch:character-kernel-orbit-541}
+固定 HeightAndVanishing/OrbFacts.lean、OrbSum.lean。
+设有限 Abel 群 $\Gamma$，$O$ 为整环，
+$\psi:\Gamma\to O^\times$。有限乘法子群嵌入分式域，
+必循环：其指数 $m$ 是各元素阶的最小公倍数；
+有限 Abel 群分解给一个阶为 $m$ 的元素，
+而全部元素为 $X^m-1$ 的根，故群阶至多 $m$，
+等于 $m$，于是循环。故 $\Gamma/\ker\psi$ 循环，
+其阶 $m=[\Gamma:\ker\psi]=\operatorname{ord}\psi$。
+后一等式来自字符逐点幂为1当且仅当像群指数整除该幂。
+设 $\psi'$ 与 $\psi$ 同核，则两者诱导同一循环商
+的忠实字符。取 $g$ 映到生成元，$\psi(g)$ 与
+$\psi'(g)$ 均为原始 $m$ 次根。
+$\psi(g)$ 的 $m$ 个幂已穷尽分式域中 $X^m-1$ 的根，
+故 $\psi'(g)=\psi(g)^j$，$0\le j<m$ 且 $(j,m)=1$。
+对任意 $x$，其商类为 $g^a$，故 $\psi'(x)=\psi(x)^j$。
+反之若 $(j,m)=1$，$\psi(x)^j=1$ 与 $\psi(x)^m=1$
+由 Bezout 给 $\psi(x)=1$，故同核。
+$m=1$ 时 $j=0$ 是唯一代表，$\varphi(1)=1$。
+因此同核字符数恰为 $\varphi(m)$。
+对任意有限子群集合 $T$，若各 $\Gamma/H$ 循环，
+在复值字符群中，每个 $H$ 对应恰 $\varphi([\Gamma:H])$
+个忠实商字符的拉回；不同核给不交集合。
+有限 Abel 群分解 $\Gamma\simeq\prod C_{n_i}$
+给复值字符总数 $\prod n_i=|\Gamma|$，因为每个
+循环因子的生成元有恰 $n_i$ 个复根可选。
+故
+\[
+ \sum_{H\in T}\varphi([\Gamma:H])\le|\Gamma|.
+\]
+应用 $\Gamma=(\mathbb Z/N)^\times$ 得右侧
+$\varphi(N)\le N$。此处不能预设所有 $O$ 都含
+足够的任意阶单位根；总量用复值字符而非该预设。
+
+\chapter{CountI 的实际两种接口及统一常数}
+\label{ch:count-i-kernel-sum-542}
+固定 UnitaryThreeGroups/CountI.lean、HeightAndVanishing/CountI.lean、
+Counts.lean、DenseThresholdCases/LinkedUnlE.lean。
+真实终端 count_i_of_printed_bound_k_kato_automorphy
+调用 U3.countI(CorGK)，不是 HV.countI(CorG)。
+前者固定 $\chi$ 后选 $K=Kstar(p_K(\chi))$，
+CorGK 给 $c_5\ge0,A\in\mathbb N$。
+选素数 $r_1\ge30\chi.N p_K+1$、$r_2\ge r_1+1$，
+均在主机 $q,d$ 之前固定。hostIndex 给 $16\mid N$
+及 $N$ 的素因子分类，$N>0$ 故 $N\ge16$。
+由 $r_i<q,d$、$r_i>\chi.N,p_K,30$、
+$|\operatorname{disc}K|=p_K$，
+推出 $r_i\nmid30N|\operatorname{disc}K|$：
+若整除则整除一个因子，再用素因子分类排除。
+对每个出现的核 $H$，过滤素数集合 $L_H$，
+保留至少一字符核为 $H$ 的素数。
+gdOfHost 给 GD 见证，CorGK 于是给相应整轨道有限性及
+\[
+ \sum_{l\in L_H}\log l\sum_{\psi\in\operatorname{orb}_l H}V_n(l,e,\psi)
+ \le 2c_5(\log r_1+\log r_2)\varphi([(\mathbb Z/N)^\times:H])
+ (N(e+1))^A .
+\]
+每个原字符属于自身核轨道，先得所有 $Vlen$ 有限。
+再按核分组，$V_n$ 非负且 $\log l\ge0$，
+可扩大至整轨道；交换有限和后用第541章总量界，
+得整体界 $B N(N(e+1))^A$，
+$B=2c_5(\log r_1+\log r_2)$。
+选 $k\in\mathbb N$ 使 $B\le16^k$，由 $N\ge16$、
+$e+1\le t$ 得
+\[
+ BN(N(e+1))^A\le(Nt)^{k+1+A}.
+\]
+因此常数、辅助素数只依赖固定 $\chi$ 及 CorGK 的见证，
+不依赖后来选取的主机、层、系数域或素数集合。
+另 HV.countI(CorG) 给 $BN^{19}e^7$，
+其中 $B=4|c_5|p_K^5(\log r_1+\log r_2)$；
+同样吸收为 $(Nt)^{k+19}$，但不能混用二者的假设。
+实际 CorGK 来自 corGK(propGK(numberU3U,oneCharU))，
+oneCharU 使用 KatoTwoW、rigIUE、rigII_a、
+admissible_typeI_even_level、automorphy 等。
+本章不将这些实质秩三定理视为已证。
+
+\chapter{零字符分支、归一化长度及有限性先行}
+\label{ch:count-z-normalization-543}
+固定 HeightAndVanishing/CountZ.lean、CountVs.lean。
+CountZ 接受 PropZ：当 $l\ge5$、$e\ge2$ 为偶数且
+$l-1\mid2e$ 时，特定平凡字符的 $\operatorname{Chr.V}$ 为0。
+CaseZ 给 $\psi=1$、$l\notin Bchi$ 及整除条件；
+由 $3\in Bchi$ 且 $l$ 为奇素数得 $l\ge5$。
+由 Host.mem_X 的 PsiEven，$\psi(-1)=(-1)^e$。
+若 $e$ 奇则 $1=-1$，与系数整环中 $2\ne0$ 矛盾，
+故 $e$ 偶，且 $e>0$ 给 $e\ge2$。
+$\operatorname{dirG}(1)=1$，源 $V'\le V$ 给
+$0\le Vlen\le0$，故 $Vlen=0$，有限且正规化为0。
+CountZ 因而可取指数0；PropZ 本身仍是输入，
+不能从平凡字符直接推断全部 Selmer 长度为零。
+一般设 $a\in\mathbb N\cup\{\infty\}$，
+$E=e_O(l)<\infty$，$a\le mE$，$m\in\mathbb N$。
+则 $mE$ 有限，故 $a$ 有限；此后才可取 $a.toNat$。
+若 $E>0$，$\operatorname{nrm}(a)=a/E\le m$。
+若 $E=0$，$a=0$，源实数全定义除法给0。
+数学上的有意义长度正规化通常还需 $E>0$；
+不把约定的零除解释成可逆。
+CountVs.nrm_le 实际先证明有限性，再分母分支。
+同样若 $a\le V$、$V\le2Es$、$L\ge0$、
+$sL\le X^C$、$X\ge2$，则 $E>0$ 时
+$(a/E)L\le2sL\le2X^C\le X^{C+1}$。
+$E=0$ 时源约定的左侧为0。
+这是后续 CountV 的 arith，不能省略 $Vlen$ 有限性。
+
+\chapter{CountVs 的阿贝尔域次数与对数判别式界}
+\label{ch:count-vs-degree-544}
+固定 HeightAndVanishing/VsField.lean、CountVs.lean。
+对系数整环字符 $\psi$ 模 $N$，设
+$G=(\mathbb Z/lN)^\times$，两个降模映射为 $\pi_N,\pi_l$，
+$H=\ker(\psi\circ\pi_N)\cap\ker\pi_l$。
+映射 $G/H\to\operatorname{im}(\psi\pi_N)\times
+\operatorname{im}\pi_l$ 单射，因此
+$[G:H]\le\operatorname{ord}\psi\,(l-1)\le l\,\operatorname{ord}\psi$。
+对应固定域 $L\subset\mathbb Q(\zeta_{lN})$ 为有限 Abel Galois，
+$H\subset\ker\pi_l$ 给 $\zeta_l\in L$，
+固定 $L$ 的绝对 Galois 元素作用模 $lN$ 落在 $H$，
+故其 $\operatorname{dirG}\psi$ 值为1。
+源 vsField 通过 IsAbField 实现该固定域，并处理
+较大圆分域内的嵌入限制；本章用标准 Galois 对应陈述。
+CountVs 的 CaseV 强侧给 $l\in Bchi(\chi)$ 且 $e=1$。
+固定 $M=\sup Bchi(\chi)$，实际 vsOrd 给
+\[
+ n_0=2\,\operatorname{ordC}\chi\,
+ (16\operatorname{ordC}\chi(M\chi.N)^2
+ M^{2\varphi(4\operatorname{ordC}\chi)})M
+\]
+作为 $l\operatorname{ord}\psi$ 上界。
+故 $n=[L:\mathbb Q]\le n_0$，自同构数等于 $n$。
+Win.disc 给 $\log D\le n\log x$，$x=lN\ge2$，
+$D=|\operatorname{disc}L|\ge1$。
+于是 $\log(2D)\le(n_0+1)\log x$。
+令 $K=\lceil C_K\rceil_+\in\mathbb N$，
+单调性给 LemmaK(K)。按源 kBound 在参数1的定义，
+$\exp((2n)^K\log(2D))\le x^{(2n_0)^K(n_0+1)}$。
+令右侧指数为 $A$。klen、upV、H0_local_card_bounded
+及 lossLe 给 $Vlen$ 有限，并正规化得
+$V_n\le2x^A+2n_0N$。
+乘 $\log l\le l$，用 $l\le x$、
+$2(n_0+1)\le2^{n_0+2}\le x^{n_0+2}$，
+得到 $\log l\,V_n\le x^{A+n_0+3}$。
+若坏素数集合为空，CaseV 强侧无见证，不能从 $M=0$
+推出非空域次数；实际进入该分支时 $l\le M$。
+保留 vsOrd、LemmaK、Win.disc、klen、upV 的实质输入。
+
+\chapter{CountIV 的逐层损失与 CountII、III、V 的实际接口}
+\label{ch:count-iv-v-transfer-545}
+固定 CountIV.lean、LayerLe.lean、Counts.lean、
+DenseThresholdCases/CountVOf.lean、ConductorAtMapInjectiveCoeff.lean、
+AdjointLiftingOfCohomology.lean、LinkedUnlE.lean。
+CountIV 在 $l\in Bchi$ 固定层参数 $j$ 后，
+hostOdd 给奇阶字符导子整除 $\chi.N$，
+ivField 给 $L_0\subset L_1$，$[L_1:\mathbb Q]\le l\chi.N l^j$，
+固定域 Galois 群落在字符核。LayerLe 给 shaLen 各层有限
+及总量界 $B$（按源 VVat 的正规化）。
+upV 给每层长度不超过
+$(shaLen_e+n\nu_e)e_O$，$n=|\operatorname{Gal}(L_1/\mathbb Q)|$，
+lossLe 给 $\nu_e\le2Ne$。
+对 $N\ge1,t\ge2$，
+\[
+ \sum_{1\le e<t}n(2Ne)\le2nNt^2
+ \le(Nt)^{n+3}.
+\]
+最后一步用 $2n\le2^{n+1}\le(Nt)^{n+1}$、
+$Nt^2\le(Nt)^2$。Chr.nuSum 把有限性及损失加到 $B$，
+得 CountIV 的指数 $l\chi.N l^j+3$；
+不重新证明 ivField、LayerLe 或 cohomological upV。
+CountII/III 的实际 sp4Main_alt 先证明两种情形的析取
+在足够根单位的系数环上统一估计。
+若 $f:O\hookrightarrow O'$ 为单射，字符复合后
+$\ker(f\psi)=\ker\psi$，且 $(f\psi)^a=1\Leftrightarrow\psi^a=1$，
+故阶保持。任意 $d\mid N$，因子化条件
+$\ker(\Gamma_N\to\Gamma_d)\subset\ker\psi$ 不变，故导子保持。
+扭曲、幂与映射交换，奇偶条件由单射保持。
+因此在源 nII/nIII、chiP 的实际定义下，
+可选共同系数环含 $2^{nII+nIII}$ 阶单位根，
+两个较小阶所需根单位均存在，且 CaseII/III 不变。
+再以真实 coefIndep 将 Vlen 有限性及 Vn 等式传回，
+不可仅凭系数单射宣称长度保持。
+main_big 仍调用 numberSp4Alt 的 Frobenius 非消失及 sha 界、
+dataEx、SymplecticFourImageDense、exModel、
+rigidity、SoV、SoFin、galoisRep_ineq_of_allIrreducible_nonvanishing。
+CountV 实际由 unitary_lift_of_reduced_core 与
+finiteness/duality/euler_host 组装：hostData、hostFrame、
+exists_isUniv 后，abstract_count 给有限整数 $V$、
+注入计数及 $V\le2Es$ 型界，vlen_le 给 $Vlen\le V$。
+HostNumber 给 $s\log l\le(lNe)^C$，
+第543章 arith 使指数增为 $C+1$。
+这里保留全部秩三/秩四自守性、刚性及计数定理；
+不把算术传递机制称为它们的独立证明。
+
+\chapter{有限例外阈值的窗口避让归纳}
+\label{ch:window-avoidance-546}
+固定 LayeredIsomorphisms/Window1.lean、Window.lean。
+设 $B\ge1,U>0$，有限实数集 $T$ 且 $|T|\le R$。
+证明存在 $y$，满足
+\[
+ \frac{U}{2^{R+2}B^R}\le y,\quad2y\le U,\qquad
+ \forall a\in T,\ \forall u\in[y,2y],\
+ a\le u\Longrightarrow Ba\le u .
+\]
+对 $R$ 归纳。$R=0$ 时 $T=\varnothing$，取 $y=U/2$。
+若存在 $a_0\in T$ 满足 $U/(2B)<a_0\le U$，
+令 $U'=U/(2B)>0$，删除 $a_0$，对 $R-1$ 应用归纳。
+所得下界恰为
+$U'/(2^{R+1}B^{R-1})=U/(2^{R+2}B^R)$。
+且 $2y\le U'<a_0$，故被删除的条件前件永假，
+其余由归纳保持。
+若不存在这样的 $a_0$，取 $y=U/2$。
+任意 $a\in T$、$a\le u\le U$ 必有 $a\le U/(2B)$，
+故 $Ba\le U/2\le u$。下界因 $B\ge1$ 显然。
+这完整重构 window1，不假设例外点互异于某些端点，
+严格开端点 $U/(2B)$ 在第二分支允许等号。
+令 $X>1$，$0<\eta\le C_t$，
+$U=\log X,\ B=C_t/\eta$，对正例外整数 $e$
+取 $a=\log e/C_t$（零例外单独自动成立）。
+取 $Y=\exp y$，得到
+\[
+ X^{1/J}\le Y,\quad Y^2\le X,\quad
+ J=2^{R+2}(C_t/\eta)^R.
+\]
+若 $Y\le x\le Y^2$ 且 $e\le x^{C_t}$，
+则 $a\le\log x$，故 $\log e/\eta=Ba\le\log x$，
+即 $e\le x^\eta$。这正是 Good 条件。
+此章的窗口构造是有限实分析与组合归纳，
+不涉及 L 函数零点或无零结论。
+
+\chapter{ThmBab 与 ThmHV 的统一窗口及量词}
+\label{ch:joint-window-547}
+固定 LayeredIsomorphisms/ThmBabOf.lean、ThmBabOfLemmaK.lean、
+HeightAndVanishing/ThmHV.lean、PrimeSetBoundDataOfPrimitiveChar.lean。
+源 thmBab_of 从 LemmaK、FixedIn、TwoIn 选
+$C_K=\max(C_{K0},1)>0$，对 Abel 域数据选 $R_0$，
+对各素数和域选 $R_l$。无存在见证的域分支为真空条件。
+令 $R=R_0+\sum_{l\in B'}R_l$、$\eta=\epsilon/(2C_K)$。
+PartA、PartB 各给有限例外集，大小分别受 $R_0,R_l$ 控制。
+并集大小不超过 $R$；阈值取
+$x_1=\max(1,x_{0A},\sum_l|x_{0l}|)$。
+当 $X\ge\max(2,x_1^J)$，$X^{1/J}\ge x_1$。
+第546章给共同窗口，$J=2^{R+2}(2C_K C_t/\epsilon)^R$，
+Good 对子集单调，故同一 $Y$ 上 BaAt 与 BbAt 成立。
+FixedIn、TwoIn 来自 Ferrero--Washington 及
+Poitou--Tate、局部有限性/对偶支持的 TowerBound。
+ThmHV 从 PointHV 对每个 $\chi$ 先选 $C,r_1,r_2$，
+层函数 $j(l)=\lfloor\log_l R_l(L_\chi(l))\rfloor+3$
+（Nat.log 的定义约定）。
+在 $X\ge2^J$ 下，$x\ge Y\ge X^{1/J}\ge2$。
+admitted 给 $t(x)\le x^{C_t}\le X^{C_t}$，
+故 $q,d>2X^{C_t}+1$ 推出 Host.Big 所需秩界；
+辅助素数列表的严格上界及 PrimePair 补足主机条件。
+BbAt 给 $B=\exp(x^{4\epsilon/5})$ 的层界，
+PointHV 与 hostCond 给
+\[
+ VVplusLe(E,t(x),(\operatorname{condF}(E)t(x))^C+
+ C\exp(x^{4\epsilon/5})).
+\]
+jointWin_of 取两个阈值最大值及辅助列表之和 $P$，
+要求 $q,d>P$，则列表每项均严格小于二者。
+先用 ThmBab 选 $Y$，再把该同一窗口传入 ThmHV，
+避免分别选两个可能不交的窗口。
+常数 $J,C,P,X_0$ 的量词在 $X,q,d,Y,x,E$ 之前；
+不能允许它们依赖后续主机。
+另 thmBc_iff 在 $C_t\ge1$ 时，
+对任意 $e,t\ge2$ 取 $x=\max(2^e,t)$，
+用分段函数在该点取 $e,t$，别处取2，
+满足 admitted(2,$C_t$)，从 ThmBc 得 ThmBcFree；
+反向直接应用 admitted 的下界。
+所有基础 Iwasawa、塔界、PartA/B 的实质估计仍须审计。
+
+\chapter{最终 VWin 误差吸收与真实适用范围}
+\label{ch:vwin-final-error-548}
+固定 CMFieldExponentialBounds/AdmissibleOfPageN.lean、
+LogConductorMulHeightLeOfPageN.lean、ErrorTermsLeSqrtExpRpow.lean。
+设 $0<\epsilon<1/52$，$C_t\ge1$，
+PageN 给 $x^{2+8\epsilon}\le2^{e(x)}\le2x^{2+8\epsilon}$。
+对 $x\ge2$，$2+8\epsilon<3$，
+故 $2\le e(x)$ 且 $2^{e(x)}\le2x^3\le x^4$。
+取 $t(x)=\lfloor x^{C_t}\rfloor$，得 $2\le t(x)\le x^{C_t}$，
+故 admitted(4,$C_t$)。
+若 $1\le N\le2^{e+2}mqd$，$t\ge1$，
+$\log(qd)\le x^{\epsilon/4}$，则
+\[
+ \log(Nt)\le3\log2+\log m+(3+|C_t|)\log x+x^{\epsilon/4}.
+\]
+因为 $\log x=o(x^{\epsilon/4})$，
+固定 $m,C_t,\epsilon$ 后充分大 $x$ 给
+$\log(Nt)\le2x^{\epsilon/4}$。
+这阈值不依赖后来选取的 $N,t,e,q,d$。
+设 $u\ge1$、$\log u\le2x^{\epsilon/4}$，
+$a=x^{\epsilon/4}, b=x^{4\epsilon/5},s=x^{\epsilon/5}$。
+$x\ge1$ 时 $1\le b,a\le b$，$x^\epsilon=bs$。
+任意固定实数 $K,C$，令
+$D=9+2|C|,\ N_*=1+\log2+|K|+|C|\ge1$。
+则
+\[
+ e^b\log2+Ke^{8a}+u^C+Ce^b\le N_*e^{Db}.
+\]
+因为 $\log u\ge0$，$u^C\le e^{2|C|a}$，
+其他三项分别用绝对系数放大。
+若 $s\ge2(D+\log N_*+1)$，
+则 $\log N_*+Db\le bs/2$，故整体
+$\le e^{x^\epsilon/2}=\sqrt{e^{x^\epsilon}}$。
+可选显式阈值
+$\max(1,[2(D+\log N_*+1)]^{5/\epsilon})$。
+vwinAt_of_joint 实际取 $J'=\max(J,1)$、
+$P'=\max(P,\chi.N)$、共同阈值 $L$，
+再令 $X_0=\max(X_J,X_B,L^{J'})$。
+WinPair 的大素数和对数界保证 JointWin 的 PrimePair、
+大小及 $\log(qd)$ 条件；$J'\ge J>0$、
+$X\ge1$ 给 $X^{1/J'}\le X^{1/J}\le Y$，
+同时较强对数控制可用于原窗口。
+对 $Y\le x\le Y^2$，$x\ge L$，实际 isCMField、
+conductor_bounds、minusBound_le_exp、vvle_of_parts
+合并 BaAt、HVAt、ThmBc 的三项界，
+再以本章误差吸收得到 VVle 上界。
+vwin_of_joint 仅取 $C_t=401$ 并逐 $\chi$ 应用；
+401 是高度增长参数，不是零点阈值。
+保留 WinPair 大素数性质、CM 域导子界、minusBound、
+vvle_of_parts、ThmBab/CountI/II/III/V/Z 真实底层定理。
+本轮为 VWin 计数与窗口的纸面重构及条件式审计，
+尚未完成到 EveryCharacter 的全部传递证明，
+第211章反例亦未完成全局常量隔离。
+未重读原 PDF，未独立 Lean kernel replay、公理审计、
+XeLaTeX 编译；GRH 尚未独立证明。
