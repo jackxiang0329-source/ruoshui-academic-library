@@ -607,3 +607,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十四批：第437—444章
 
 新增八章：437 HTBij 真实量词、Parts 与非循环依赖；438 两侧独立性与维数等式；439 目标向量与 Surj 对偶判据；440 顶次数独立性与对角类系数消去；441 对偶延拓、Chern 类消灭；442 对角差、cup 收缩及 eid；443 射影平面增维与截面下降；444 相对局部到整体及验收。主入口第19—444章，共426章，前18章未合订。重构秩、目标张成、顶次数分离、对偶延拓、条件式 Chern 消灭与低维下降，固定17个 Lean 源文件及关键片段，详见 [LEAN-SOURCE-AUDIT-56.md](LEAN-SOURCE-AUDIT-56.md)。保留真实 inj_of、half1/half2、DiagEt3、HodgeKill、Slant、MVBij/CovDesc、G3.jumpStep_of、FixK/GeoStep 与模型几何输入；第211章反例保留，Siegel–Weil/VWin 及终端传递依赖未闭合。未重读原 PDF、未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第七十五批：第445—452章
+
+新增八章：445 比较单射与顶次非消失；446 有理化与杯积收缩；447 Galois 运输与对偶分离；448 连通分支下降；449 统一滤过位移与相容提升；450 Half1/Half2 与有理配对；451 Galois 权抵消与除幂格；452 第一 Chern 类滤过首项及验收。主入口第19—452章，共434章，前18章未合订。定位并重构 inj_of 的条件式后段，与第74批 Surj/rank_equality 无循环衔接；固定14个 Lean 源码文件，详见 [LEAN-SOURCE-AUDIT-57.md](LEAN-SOURCE-AUDIT-57.md)。保留真实统一 Rees 界、格塔、KTop、EtSide.dual/comp、完整 Chern 比较、DiagEt3/HodgeKill、G3.jumpStep_of、FixK/GeoStep、Siegel–Weil/VWin 与终端依赖；第211章反例保留。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
