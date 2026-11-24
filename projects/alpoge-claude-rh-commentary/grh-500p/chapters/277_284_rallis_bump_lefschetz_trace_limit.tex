@@ -1,0 +1,328 @@
+% Batch 54. Rallis analytic continuation, local coefficient mechanisms, and trace limits.
+\chapter{Rallis 的实际复参数半平面及严格积分估计}
+\label{ch:rallis-halfplane-277}
+固定源 TPGRallis.lean 的 cpow_integral_pk 具有如下准确形式。
+设 $A:Y\to(0,\infty)$ 可测，$b:Y\to\mathbb C$ 几乎处处强可测，
+$|b|\le C A^q$，并且对每个实数 $t\ge t_0$ 有 $\int A^t\,d\mu<\infty$。
+对固定 $s_0\in\mathbb C$ 定义
+\[
+ Z(z)=\int A(x)^{z-s_0}b(x)\,d\mu(x),\qquad A^w=\exp(w\log A).
+\]
+在 $\Re z>t_0+\Re s_0-q$ 上绝对收敛，因为模为
+$A^{\Re(z-s_0)}|b|\le |C| A^{\Re z-\Re s_0+q}$。
+对该半平面内任意 $z_*$，取 $u=\Re z_*-\Re s_0+q>t_0$，
+$\delta=(u-t_0)/2$。当 $|z-z_*|\le\delta$，按 $A\ge1$ 或 $A\le1$ 分别估计，
+\[
+ |A^{z-s_0}b|\le |C|(A^{u-\delta}+A^{u+\delta}).
+\]
+两项均可积。逐点整函数及该局部一致控制给 $Z$ 连续；
+在任意闭三角形位于该圆盘内部时可交换边界积分与 $\mu$ 积分，
+内层为0，Morera 给全纯。亦可用更小圆盘的 Cauchy 估计控制任意阶导数。
+不要求 $A\le1$，也不需要假设整个测度空间有限。
+实际 Rallis_k 中 $s_0=(d-n)/2$、$q=d/2$，因此真正半平面是
+\[
+ \Re z>t_0-n/2,\qquad s_0>t_0-n/2\iff d/2>t_0.
+\]
+在 $s_0$ 时 $Z(s_0)$ 就是 coef 与共轭矩阵系数的原积分。
+源 zero_of_half_pk 假定 $U\subset\mathbb C$ 开且每点的去心邻域最终在 $U$，
+即 $\mathbb C\setminus U$ 是闭离散集。其与上述开半平面的交仍闭离散于半平面。
+半平面去掉该集合仍道路连通：任取两点，以位于半平面的线段连接，
+紧线段只遇有限个被删点，每处以小圆弧绕过且各圆盘互不相交、仍在半平面。
+所以若全纯函数在共同右半平面恒零，由恒等定理在 $U$ 与半平面交中恒零。
+必须另外证明目标 $s_0\in U$；若目标是极点不能直接代值。
+这完整复原了实际 TPGRallis 的复分析中间引理，而非把 Eisenstein 级数
+的解析延拓本身视为已证。
+
+\chapter{Doubling 内积的正确归一及 Siegel--Weil 依赖边界}
+\label{ch:rallis-doubling-278}
+固定源 GalTPDefs.lean 的 Rallis_k 要求正定酉对、$n,d\ge1$、
+$t_0<d/2$ 及高度的全实指数尾可积。结论是 $Z(s_0)$ 存在，
+且 lift 恒零蕴含 $Z(s_0)=0$；并非声明任意 $L$ 值非零。
+实际 TPGRallis.lean 取得 doubling 数据 $(dd,\omega_2,S,l)$，
+boxFun 向量 $\Phi\boxtimes\overline\Phi$ 及正 Haar 比例 $c'$。
+令 $f(x)=l(\omega_2(x)boxFun(\Phi,\bar\Phi))$，
+由对角嵌入的抛物变换律及 doubling 配对得
+\[
+ f(e(1,g))\detInv(\chi_W,g)=c'\operatorname{coef}(g^{-1}).
+\]
+高度满足 $a(e(1,g))=a(e(g^{-1},1))$。
+这是源 idf、hap；$\detInv$ 为单位模，故不会改变范数。
+由连续 $K$-有限截面在紧 $K$ 上有界及 Iwasawa 律，
+$|f(x)|\le C_f a(x)^{\Re(s_0+n/2)}=C_f a(x)^{d/2}$，
+因而 $|\operatorname{coef}(g)|\le C_f(c')^{-1}a(e(g,1))^{d/2}$。
+在紧自守商上的矩阵系数 $mc(g)=\langle R(g)\phi,\phi\rangle$
+连续且 $|mc(g)|\le\|\phi\|^2$，$mc(g^{-1})=\overline{mc(g)}$。
+使用 Haar 右不变及基本域的商积分，右平移为酉；连续性由紧商上连续函数的
+有界支配收敛给出。这些结论只需真实紧商及 Haar 商积分输入。
+于是第277章适用于 $b(g)=\operatorname{coef}(g)\overline{mc(g)}$。
+在绝对收敛区域，源 kpair_cont_k 的 far 条款给
+\[
+ kpair(\widehat E_z,\phi)=cc'Z(z).
+\]
+这里 $c,c'$ 是非零测度归一因子，$g\mapsto g^{-1}$ 使用幺模 Haar；
+$\widehat E_z$ 的 flat 截面含 $a^{z-s_0}$。不可漏掉 detInv 或把 $mc$ 共轭丢掉。
+源的 far 条款以实际 unfolding 为输入；形式上将 Eisenstein 和式对
+$P(F)\backslash G(F)$ 展开、交换求和积分，按开轨道换元，
+其他轨道由真实各向同性/尖点条件消去；本章没有独立证明该轨道消去。
+源 ThkBaseUnfoldB.lean 的 aniso_of_k 确由一处正定签名及嵌入单射推出
+有理零范数向量只有0：将等式嵌入 $\mathbb C$ 后正定性迫使向量各坐标为0。
+这给各向异性的数学依据，但不是完整双陪集分类。
+若源 EisContinues 给去极点开集且 kpair 全纯，Siegel--Weil 给 $s_0$ 正则，
+则第277章延拓上述等式到 $s_0$。
+此时设 $D_X,D_W$ 为真实基本域，记 $\theta(g,h)$ 为 theta kernel。
+在核连续、两个商紧及绝对可积条件下 Fubini 给
+\[
+ \int_{D_X^2}\int_{D_W}\theta(g,h)\overline{\theta(g',h)}
+      \phi(g')\overline{\phi(g)}\,dh\,dg\,dg'
+ =\int_{D_W}\left|\int_{D_X}\theta(g,h)\overline{\phi(g)}\,dg\right|^2 dh.
+\]
+源 swFull 的值公式恰将 $kpair(\widehat E_{s_0},\phi)$
+识别为右式乘 $(1\ {\rm if}\ n<d\ {\rm else}\ 2)/\operatorname{vol}(D_W)$，
+保留实际 doubling 归一。若 lift 恒零则此式零，$cc'\ne0$ 给 $Z(s_0)=0$。
+这恢复 Rallis_k 的解析拼合与 Fubini 核心；未独立证明 swFull 或 far。
+依赖审计：SiegelWeilStd_k 的实际声明（BaseKnownTheoremsS.lean）
+仅 $m,n\ge1$、源 $A$ 一侧 definite，未加 $m>n$，
+且在 $s=(m-n)/2$ 给 $(1\ {\rm if}\ n<m\ {\rm else}\ 2)$ 的值公式。
+SiegelWeilFinFinal -> FinLt -> FinPre -> FinMid -> FinCore 是另一真实链，
+含 CTSplit_k、Poisson、局部实例、holLeadB 等。
+第211章的反例针对 SchwartzBruhatConvergence 的 $n=M$ 无条件 Euler 乘积；
+本轮的代码搜索仅定位该声明及 SiegelWeilPureFormCase，
+未建立该反例到上述 Theta 链的传递依赖。
+两种等秩问题不能仅凭同一秩符号混同。实际 NonVan_k 用 $d\ge2n$，
+但 Tools_k 仍使用全称 SiegelWeilStd_k；需审计其证明是否可在目标范围独立截断。
+因此既不撤销第211章反例，也不据此宣布最终 Theta 或 GRH 已被反驳。
+
+\chapter{有限处 Heisenberg 平移、格对偶与局部 bump 支撑}
+\label{ch:bump-support-279}
+固定 TPGBumpAny.lean 的 BumpAny_k 要求 $2n\le d$，
+在任意有限处、任意单位邻域内构造局部子群 $H$ 与非零 Schwartz--Bruhat 向量。
+其 IsBump 包含 $H$ 固定及对每个 $g\notin H$ 的不同 Heisenberg 特征值见证。
+给非阿基米德局部域 $k$、有限维 $k$ 空间 $V$，非退化双线性配对 $B$，
+非平凡加法字符 $\psi$。对紧开格 $L$ 定义
+$L^\perp=\{u:\psi(B(u,L))=1\}$。
+选基使 $L$ 为整格；若字符 conductor 为 $\mathfrak p^c$，
+则 $L^\perp$ 为对偶基下的 $\mathfrak p^c$ 格，故 $(L^\perp)^\perp=L$
+（另一侧配对）。又 $(L_1+L_2)^\perp=L_1^\perp\cap L_2^\perp$。
+所以 $y\notin L+g^{-1}L$ 时，存在 $u$ 同时消去 $L$ 与 $g^{-1}L$
+但 $\psi(B(u,y))\ne1$。
+若 $g$ 保持 $B$ 且 $L$ 自对偶，则 $u,gu\in L$。
+这恢复 separating_of_not_mem_lattice_coset 的格对偶机制，
+对真实源须匹配 At、局部识别及 $\psi$ 的自对偶格；不对非自对偶格直接断言 $u\in L$。
+在 Heisenberg 模型，若 vacuum $v_0$ 在 $u\in L$ 上特征值 $Q(u)$，
+取平移 $v_x=W(x)v_0$，由 Weyl 交换律
+\[
+ W(u)v_x=\psi(B(u,x))Q(u)v_x.
+\]
+若 Weil 元 $g$ 实现 $W(u)\mapsto W(gu)$，
+且 $Q(gu)=Q(u)$（实际 TPGBumpAny 的同一 quadratic character 律），
+则上面两特征值之比为 $\psi(B(u,g^{-1}x-x))$ 或其逆，均非1。
+于是对酉内积 $\langle \omega(g)v_x,v_x\rangle$，
+两向量对同一酉 Heisenberg 算子的特征值不同，故正交。
+具体：若 $W(u)v_x=c v_x$、$W(gu)v_x=c'v_x$，
+则 $W(gu)\omega(g)v_x=c\,\omega(g)v_x$，
+所以内积等于 $c\bar c'$ 倍自身，$c\ne c'$ 且模1即为0。
+此为源 hsep 到 Bad.orth_k 的严格数学推导，不需要局部不可约性。
+若 $g^{-1}x-x\in L+g^{-1}L$，上述分离失效；
+实际源码借 $x_1$ 的零 Gram、右逆 $r$、高倍均匀化元缩放及 congruence 单位
+证明 $g$ 必落入选定 $H$。其核心格计算如下：
+若 $X_1R=I_n$ 且 $R$ 使格向量右乘 $R$ 为整矩阵，
+由 $g^{-1}(X_1-sb)=X_1+sa$ 得
+\[
+ g^{-1}(I-sbR)=I+saR.
+\]
+当 $s$ 属于足够高的素理想幂，两个括号均为 $I+sM_n(\mathcal O)$ 中的单位，
+故 $g^{-1}=(I+saR)(I-sbR)^{-1}\in I+sM_n(\mathcal O)$，$g$ 同样。
+相反，若 $g\equiv I$ 模 $s$，$x=s^{-1}X_1$ 的差 $(g-I)x$ 落在整格
+（在 $X_1$ 整、作用与格相容时）；若该差在零 Gram 的同一全迷向空间，
+Weyl 交换相位与 vacuum 的 $Q$ 在该差上均为1，则 $\omega(g)v_x=v_x$。
+源使用 $D.gram,D.right,D.unit,D.nbhd$ 和 L.impl 来确保这些条件。
+本章仅证明给定合格格数据后的分离及 congruence 步骤；
+尚未证明所有坏处 existsWeilLatticeDatum、所有模型的 vacuum 作用与
+$d\ge2n$ 下所需全迷向整框架右逆存在。维数不等式本身不能保证任意局部型有足够 Witt 指数。
+
+\chapter{实际 Datum_k 的系数乘法与有限处投影读出}
+\label{ch:datum-read-280}
+源 TPGDatum.lean 的 datum_k 从 Tools_k 中取 doubling 数据及 vacFix；
+纯张量 $\Phi=f_0\otimes\bigotimes_v\phi_v$ 的有限处因子皆非零，
+几乎处处标准 vacuum。用真 Schwartz 模型与张量评价，可选每个非零因子的
+非零点，几乎处处标准格上取零坐标，得到 adelic 点使 $\Phi$ 非零。
+故 $\operatorname{coef}(1)=\int|\Phi|^2d\nu>0$（连续非零函数在正 Haar 量的
+开集上模有正下界，且 Schwartz 平方可积）。
+若 $b\in gAt(S)$ 不在各 $H_v$ 的乘积子群，至少一个坐标不在 $H_v$；
+第279章 Heisenberg 分离与不同处作用交换，给整 adelic 内积为0。
+若 $b$ 在该子群，它固定 $\Phi$。实际 doubling 的 Iwasawa 分解
+$e(c,1)=pk$，$c\in gOff(S)$，要求 $k$ 在 $S$ 处为单位，且其余处固定标准 box。
+由抛物截面律及 doubling 的正比例 $c_0$ 得
+\[
+ \operatorname{coef}(xbc)=s(c)\operatorname{coef}(x),\quad
+ s(c)=\chi_W(\det t)|N_{E/F}\det t|^{d/2}.
+\]
+因 $\chi_W$ 单位模，$|s(c)|=a(e(c,1))^{d/2}$；
+若 $c$ 整，实际分解可取 $p=1,t=1$，故 $s(c)=1$。
+由此在真实 split/Iwasawa、vacFix、格数据及模型作用输入下，
+恢复 Datum_k 的全部数学形状。不能从 Haar 不变性单独推出上述精确系数。
+源 TPGReadLift.lean 的 split_part_k 构造非零局部映射
+$\mathcal S(\operatorname{Mat}_{n,d}(k))\to\operatorname{Hom}_{\bar{\mathbb C}}(V_\tau,V_{\tau'})$：
+冻结全局纯张量除 $v$ 外的因子，记插入映射 $\Psi$；
+取实际局部嵌入 $i:V_\tau\to U$ 及读出 $p:U'\to V_{\tau'}$，
+定义 $A(\psi,x)=p\,pr\,\Theta(\Psi(\psi),i(x))$。
+$\Psi$ 线性、$\Theta$ 对核线性且对源自守向量共轭线性，
+故 $A$ 线性--共轭线性。由 read_pair_pk 给 $x_0$ 使原 $\phi_v$ 的值非零，
+从而 $A$ 非零。实际 split 模型的等变同构 $\iota$ 把其转到矩阵 Schwartz 空间。
+若局部动作 $g,h$ 可嵌入 adelic 群且纯张量仅替换 $v$ 因子，
+由 theta covariance 与 $pr$ 的等变性，
+\[
+ A(\omega_v(g,h)\psi,\tau(g)x)=\tau'(h)A(\psi,x).
+\]
+这即实际 LocPair 的非零映射数据。它不自动等于给定 LLC 参数的完整局部 theta 对应，
+也不从抽象全局非零推出所需读出 $i,p$；真实 AbsIso、read_pair_pk、
+split 模型与局部群算子构造仍必须核验。
+结合第274--275章，条件式 Rallis、Datum、bump 到非零投影及 LocPair 的
+关键数学机制现在贯通，尚不等于全部 Tools_k/TLiftK 已完成。
+
+\chapter{有限 étale 固定点的微分坐标、局部 Koszul 复形}
+\label{ch:lefschetz-local-281}
+固定 IsGaloisCover.lean 中 GlobalTheory.W1.IsTan 的实际量词：
+在共同仿射开集选择 $t_1,\dots,t_d$，给微分空间到 $\mathbb C^d$ 的线性映射，
+其系数作用通过固定点评价，$d(c_1^*t_l)$ 映到标准基，
+$d(c_2^*t_j)$ 映到矩阵 $A$ 的第 $j$ 行；核由在点处为零的系数生成。
+所以该映射因子化为余切空间同构，其满射来自标准基，单射来自核条件。
+在 $c_1(y)=c_2(y)$ 时，$c_1$ etale，$c_1^*t_j-t_j(c_1(y))$ 为局部参数。
+源 $A$ 正是 $c_2$ 通过 $c_1$ 识别后的 Jacobian（按行系数约定），
+从而第276章的分子与分母确与该源矩阵约定相容。
+若 $\det(I-A)\ne0$，定义局部差函数
+$f_j=c_1^*t_j-c_2^*t_j$，其在 $\mathfrak m/\mathfrak m^2$ 的矩阵为 $I-A$，
+故 $f_j$ 的像构成基。Nakayama 给 $\mathfrak m=(f_1,\ldots,f_d)$；
+光滑局部环为正则局部环，故此系统参数是正则序列
+（采用正则局部环 Cohen--Macaulay 性）。因此局部 Koszul 复形
+$K(f_1,\dots,f_d)$ 仅在次数0有上同调 $\mathbb C$，长度1。
+Koszul 正合可归纳证明：$K(f_1,\ldots,f_r)$ 是
+$K(f_1,\ldots,f_{r-1})$ 上乘 $f_r$ 的 mapping cone；
+正则性使次数0的乘法单射，长正合序列给高同调为0。
+局部解析坐标亦由复逆函数定理给 $f$ 为双全纯坐标；
+对小环面的 Grothendieck residue，变量换元给
+\[
+ \frac{1}{(2\pi i)^d}\int_{|f_j|=\epsilon_j}
+ \frac{h(z)\,dz_1\wedge\cdots\wedge dz_d}{f_1(z)\cdots f_d(z)}
+ =\frac{h(0)}{\det(I-A)}.
+\]
+这是普通 Cauchy 公式逐变量应用于 $z=f^{-1}(w)$；
+取 $h(0)=\operatorname{tr}(\wedge^a A)$ 即得局部所需项。
+该局部项与全局交替迹相等仍需要真正的 Lefschetz 局部化；
+不能仅凭固定点孤立或 Koszul 正合就断言全局公式。
+实际 ExistsChartLiftOfFiniteCover.lean 的 field0 由长链
+FieldLe、ZFam、YMain、GMap、LCupRel、EdgeB、TrTop、RT1 等构造；
+其最终量词要求共同有限覆盖、固定点集中于第0仿射 chart、
+reduced fibre、实际双 Cech cocycle lift 和 trace family。
+本章只证明真实 IsTan 及非退化局部项，未重放该全局 Cech--Koszul 拼合。
+
+\chapter{Kodaira--Spencer 与权一几何的实际迹匹配接口}
+\label{ch:ks-trace-282}
+源 KsHodgeOfGeo.lean 的 ksHodge_of_geo 依赖
+HolomorphicLefschetzFormula、FixK、weighted_count_definite_unitary、
+trace_definite_forms_identity。HodgeTraceOfLefschetzAndGroupSide.lean
+还取 KSProj、GroupTop、HopWord、geoStep、hodgeGood、opTr、unifBound、coeffOcc 等，
+先构造 HodgeTr，再 HodgeEig，最终 KSHodge。
+不能将单个 Lefschetz 定理直接替代上述全部几何与谱条件。
+可独立恢复有限维迹匹配的通用数学机制：
+设有限维复空间 $V,W$ 上有同一交换代数 $\mathcal H$ 的半单作用，
+对每个 $h\in\mathcal H$ 有 $\operatorname{tr}_V h=\operatorname{tr}_W h$。
+只取有限多个实际出现的不同字符 $\lambda_j$。
+对每对 $j\ne k$ 选 $h_{jk}$ 使 $\lambda_j(h_{jk})\ne\lambda_k(h_{jk})$，
+构造
+\[
+ e_j=\prod_{k\ne j}
+ \frac{h_{jk}-\lambda_k(h_{jk})}{\lambda_j(h_{jk})-\lambda_k(h_{jk})}.
+\]
+它在 $\lambda_j$ 取1，在其他字符取0。
+故迹相等给 $\dim V_{\lambda_j}=\dim W_{\lambda_j}$。
+若只有交替迹 $\sum_b(-1)^b\operatorname{tr}_{V^b}h$，
+只能推出各字符的 Euler 重数等于目标重数；
+若目标重数非零，则至少一个 $V^b_{\lambda_j}$ 非零，
+但不能断言该字符在指定次数出现，也不能把交替重数当成实际维数。
+即使非半单，有限维交换代数的广义特征空间分解仍给相同的迹与重数结论
+（其局部幂零部分迹为0），真正特征向量存在需在广义空间取公共核。
+实际 HodgeEig 若要求固定 Hodge 双次数或指定 Frobenius，
+还需 source 的 hodgeFin、unifBound、hExpInj、coeffOcc 与几何级别输入；
+本章不以此有限维抽象替代 source 全部量词。
+weighted_count_definite_unitary 的真实搜索入口还调用
+marked_field_pairs_sum_eq_definite_pairs_sum、complex_count_regular_marked_points、
+finitely_many_marked_classes_term_degree_one；其实际计数证明尚未完整读取。
+故本章把需要证明的谱重数与几何计数区分开来，未构造任何新的 Shimura 模型、
+Kodaira--Spencer 同构或 crystalline 比较。
+
+\chapter{实际 PolyApprox 的全多项式控制与连续迹延拓}
+\label{ch:polyapprox-trace-283}
+固定源 PolyApproxZeroPadic.lean 的 PolyApprox 定义不是逐点逼近单个迹。
+在 $k=\overline{\mathbb Q}_\ell$ 中，$\theta:J\to k$，
+对每个 $\epsilon>0$ 存在有限组 $\eta_i\in S$ 及系数 $c_i\in k$，
+使所有整系数多变量多项式 $P$ 同时满足
+\[
+ |P(\theta)-\sum_i c_iP(\eta_i)|\le\epsilon.
+\]
+尤其 $P=1$ 给 $|1-\sum_i c_i|\le\epsilon$，而 $P=X_j$ 给所有 $j$ 的统一界。
+若 $S$ 是连续表示 $\rho_i$ 在稠密 $x:J\to\Gamma$ 上的迹函数，
+则对固定有限组 $\rho_i$，$F(g)=\sum_i c_i\operatorname{tr}\rho_i(g)$ 连续。
+在每个 $g$ 的充分小邻域内 $|F(g')-F(g)|<\epsilon$，
+由超度量不等式得到所有 $x(j),x(j')$ 在该邻域内时
+$|\theta(j)-\theta(j')|\le\epsilon$（将初始逼近精度取更小即可）。
+故 $\theta$ 在稠密点附近局部 Cauchy，即使 $x$ 非单射也成立。
+若 $\theta(j)$ 落在固定有限扩张 $L/\mathbb Q_\ell$，其完备性给唯一极限 $T(g)\in L$。
+对固定 $\epsilon$，沿稠密点趋 $g$，得
+$|T(g)-F(g)|\le\epsilon$，全 $g$ 一致成立。
+因此 $T$ 为连续函数的统一极限，且 $T(x(j))=\theta(j)$。
+固定有限多个 $g_1,\ldots,g_m$ 和一个整系数多项式 $Q$，
+分别选 $x(j_a)$ 趋 $g_a$，由多项式变量替换 $X_{g_a}\mapsto X_{j_a}$，
+上述同一组 $c_i$ 的不等式延拓到全群所有多项式。
+这直接重构 ExistsLimitRep.lean 的 locallyCauchy、extend_of_locallyCauchy、
+polyApprox_of_denseRange 的数学机制；无需错误假设 $\overline{\mathbb Q}_\ell$ 完备。
+源 ExistsTraceLimit.lean 更一般：每个 $\eta_i$ 只在 $D_i\subset J$
+与真实迹相等，但每个有限交 $x(\cap_{i\in F}D_i)$ 稠密。
+令滤子由有限交 $D_i$ 及 $x^{-1}$ 的 $g$ 邻域生成，所有有限交非空。
+同一 $F,c_i$ 的变量逼近及 $F(g)$ 连续性给 $\theta$ 沿该滤子 Cauchy；
+完备 $L$ 给 $T(g)$。在各有限交上同时逼近各个 $g_a$，
+变量替换及连续性保留全多项式不等式。特别保留任何子族 $A\subset I$ 的
+PolyApprox，若 $j$ 在该子族全部 $D_i$ 中，则比较同一逼近组得
+$T(x(j))=\theta(j)$。这完整恢复该定理核心，
+但源 LimFinOddOf 中具体 seed、congruence 给 PolyApprox 的构造仍未证明。
+
+\chapter{伪字符存在性、迹坐标连续性及后续晶体义务}
+\label{ch:pseudochar-limit-284}
+给第283章已构造的连续 $T$，设每个近似迹来自同秩 $a$ 的群表示。
+迹恒等式是整数系数多项式恒等式；若一个这样的 $P$ 在全部近似迹为0，
+则 PolyApprox 给 $|P(T)|\le\epsilon$ 对所有 $\epsilon>0$，故 $P(T)=0$。
+特别 $T(1)=a$、$T(gh)=T(hg)$。对 $a+1$ 个群元素，
+标准基本迹恒等式为
+\[
+ \sum_{\sigma\in S_{a+1}}\operatorname{sgn}(\sigma)
+ \prod_{c=(i_1\cdots i_r)\ {\rm cycle\ of}\ \sigma}
+ T(g_{i_1}\cdots g_{i_r})=0.
+\]
+对矩阵迹该式可由 $V^{\otimes(a+1)}$ 的反对称化算子为零证明：
+将 $\bigotimes_i\rho(g_i)$ 与反对称化相乘取迹，
+置换算子的迹按循环分解恰为上述乘积（若采用逆循环，重排 $\sigma^{-1}$）。
+故 $T$ 满足特征0 的秩 $a$ 伪字符恒等式。
+采用经典特征0 伪字符实现定理（Procesi--Taylor--Rouquier 型，
+代数闭系数域），得到唯一同构类半单表示 $r:\Gamma\to GL_a(k)$
+使 $\operatorname{tr}r=T$。这是实际 ExistsLimitRep 的 exists_ssRep 输入，
+并非本章独立证明整个不变量理论。
+该 $r$ 连续可独立严格证明：
+令 $A=\operatorname{span}_k r(\Gamma)$，因群乘法封闭，它为有限维结合代数。
+半单表示忠实于 $A$，故 $A$ 半单，代数闭特征0下分解为矩阵块；
+原表示在每个块的重数为正整数，故迹配对 $\operatorname{tr}(XY)$ 在 $A$ 非退化。
+选群像基 $r(c_1),\dots,r(c_m)$，Gram 矩阵可逆。
+于是 $r(g)$ 的坐标为固定逆 Gram 矩阵乘
+$(T(gc_1),\ldots,T(gc_m))$。右侧连续，故 $r(g)$ 的矩阵坐标连续；
+逆矩阵坐标为 $r(g^{-1})$ 亦连续，得到 $GL_a(k)$ 拓扑中的连续性。
+这严格恢复 ContinuousOfContinuousTrace.lean 的实际核心。
+若近似表示均杀某 $g$，则 $T(gh)=T(h)$（用同一近似的 $X_{gh}-X_h$），
+非退化迹配对又给 $r(g)=1$。这一结论不需要近似矩阵本身收敛。
+由第273章 Newton 恒等式，也得到所有特征多项式关系的延拓，
+但 crystalline/de Rham 条件不是简单迹多项式恒等式；
+必须保持实际固定 Hodge 权重范围、局部闭性与 period functor 条件。
+实际 LimFinOddOf 的最后阶段用 crysDRU_of_linApprox、closedAtL、
+phiSum_satWD 和 joint 传递这些数据。本批未独立证明其晶体比较与
+闭性叶定理，也未证明权一 seed、congFinOdd 或具体全局表示的构造。
+因此本轮已从真实 PolyApprox 到连续半单表示存在建立明确经典输入下的数学证明，
+不能反向将之作为实际 PolyApprox 存在的证明。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 编译，最终 GRH 尚未独立闭合。
