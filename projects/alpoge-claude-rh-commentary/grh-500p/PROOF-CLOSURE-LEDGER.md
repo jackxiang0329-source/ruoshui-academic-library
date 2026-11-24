@@ -216,3 +216,243 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 ## 闭合阶段08（v0.115）：中文字体修复、全窗口坏集桥梁
 
 修复 v0.114 中文字体及 Unicode 映射，新增 audit/v0115/thin_pair_zh.tex、stage_window.tex，两份实际编译退出0、均3页，源码哈希核对。条件式闭合 bad_share 的截断导数、变点均方与二进窗口和；闭合 stage 坏集并集及 stage1/2 参数相容性。真实 meanSqK、count_bad、count_a、box_of_S、诱导唯一性与同余构造仍开放。主稿维持 v0.112，全文编译及独立复核未完成。
+
+
+## 统一合稿阶段01（v0.116）
+
+固定基线 8e3d3d888d8501aafbcd5bcbc3b83a7c1f4d7c5c。停止新增平行主稿与独立证明章节。主入口 main.tex 的207个唯一 input 按文件名覆盖第19—708章，编号无遗漏；尚未逐文件核查 chapter 命令。正文源总字节1687805。原有342个文件中有107份 Markdown。将除本台账外的106份历史 Markdown 原文合订为 AUDIT-HISTORY.md，逐份核对基线文件名、blob SHA、UTF-8 字节数，总原文字节575712；合订档 blob 246d58ca3f50f0840733d070b8003e215fa7aba4（608344字节）。新 README 仅作当前导航。移除105个散落的旧 Markdown 路径（原文在合订档及固定历史提交中可查），不删除章节及证明。旧相对链接以固定基线原件为准。
+
+### 已发现的真实重复与回填位置
+
+| 待回填来源 | 原有章节 | 处理原则 |
+|---|---|---|
+| v0.115 stage_window.tex | 34、138、558、559 | 558 原文已含相同常数及显式阈值；其导数恒等式和积分细节需回填，不再新写一章 |
+| v0.114 thin_pair_zh.tex | 126、560、549—556 | 126 已有薄尾积分及非主 Abel；保留主特征统一识别、有限导子 NoExc 及精确参数的增量；不要重复旧证明 |
+| v0.113 uniform_bounds.tex | 583、586 | 补充统一常数4和权函数常数3，核对原定义域及符号 |
+| closure-landau.tex | 562—563、565—580 | 按假设、参数、极点符号逐式比对后纳入原章 |
+| closure-arithmetic.tex、closure-balance.tex | 581—588 | 章节已有核心主题；只纳入真实缺口 |
+| closure-main.tex、closure-joins.tex | 564、573—580 等 | 终端 H 归约置入主稿的总论/相应章；非必要旁支仅附录 |
+
+以上仅为回填定位，不代表数学等价或已完成内容合并。第1—18章旧稿检索无确切原件；相邻 compact/RH_Proof_74p_full.tex 的正文以 Page/section 组织，未发现 chapter 命令，不能伪造编号。第211章反例继续保留，待证明项隔离。
+
+### 本轮构建修正
+
+原 scripts/check_tex_structure.py 硬编码68个输入和逐文件单章，必然无法适用207个混合单章/多章文件。改为按实际文件名区间及真实 chapter 命令校验，拒绝重复路径、缺章、重复标签、未定义引用；可生成单一候选 TeX 到 build，不自动覆盖或提交。候选文本必须通过全量 XeLaTeX、数学差异、中文字体和交叉引用核查后才替换历史章文件。本地运行环境无法解析 GitHub DNS，未拉取整部工程完成实际编译。本轮仅结构盘点与文档合订，不声称全文验收。
+
+### 原有章节清单
+
+# 统一章节清单（固定基线）
+
+基线：8e3d3d888d8501aafbcd5bcbc3b83a7c1f4d7c5c。文件范围按主入口实际 input 顺序解析文件名，未将章节编号等同于数学验收。前18章准确原稿尚未找到。
+
+| 章号 | 主稿文件 | Git blob | 字节数 |
+|---|---|---|---:|
+| 19 | [19_local_parameters.tex](chapters/19_local_parameters.tex) | `612e15c50f1dad0d4491a7f1f2dfec46f8224259` | 8720 |
+| 20 | [20_frobenius_compatibility.tex](chapters/20_frobenius_compatibility.tex) | `b9e6d0def1249282b8c73049e907d6114d6e9acc` | 8446 |
+| 21 | [21_satake_global_matching.tex](chapters/21_satake_global_matching.tex) | `4b7f9f3b0642e4cdf7d83fb19caa7d7822e9e2e2` | 9004 |
+| 22 | [22_dependency_audit.tex](chapters/22_dependency_audit.tex) | `ac471e1cd4657f99b0c2d809c4ddedbd919e45e0` | 8140 |
+| 23 | [23_padic_sparse_twists.tex](chapters/23_padic_sparse_twists.tex) | `fedd3273fb187efb3802a6c5ab41cbc6392b6375` | 5961 |
+| 24 | [24_common_square_window.tex](chapters/24_common_square_window.tex) | `bb3b2d1929c94c58cbf472cdfd33b78c0bd3f853` | 5715 |
+| 25 | [25_budget_rounding.tex](chapters/25_budget_rounding.tex) | `5945dcec636e8f9b6a2db7d72d1a6ae8df34dded` | 8679 |
+| 26 | [26_h2_recovery.tex](chapters/26_h2_recovery.tex) | `e7972b7021f6ee53a7fbc22e4742a81bbf166d12` | 7838 |
+| 27 | [27_odd_parity_split.tex](chapters/27_odd_parity_split.tex) | `b77992afc875a695811031d0256cd45dbf2504aa` | 5833 |
+| 28 | [28_total_budget_and_audit.tex](chapters/28_total_budget_and_audit.tex) | `e9fede0e588dc92cec4c9dd6fc63e7d50246958e` | 6074 |
+| 29 | [29_conductor_budget.tex](chapters/29_conductor_budget.tex) | `d7e7881732a321a6c8224667c5312e36d804bed7` | 5082 |
+| 30 | [30_auxiliary_prime_pair.tex](chapters/30_auxiliary_prime_pair.tex) | `2dbe94a6ba66e72e4e68daa7d802bae6f3fcd54b` | 5904 |
+| 31 | [31_odd_minus_global.tex](chapters/31_odd_minus_global.tex) | `58a0dc2bb5d15e2459a912ef07e1be2adeeb0630` | 9588 |
+| 32 | [32_odd_plus_exceptional.tex](chapters/32_odd_plus_exceptional.tex) | `9d06b5749cb37b1a2282abed0722812ef7f55584` | 5764 |
+| 33 | [33_square_threehalf_transport.tex](chapters/33_square_threehalf_transport.tex) | `dc08620ce7772f18089e5f7041898704be3861dd` | 4570 |
+| 34 | [34_jacobi_continuum.tex](chapters/34_jacobi_continuum.tex) | `149c3bf85e2974235b391915b0747d1b996c8870` | 6404 |
+| 35 | [35_zero_density_injection.tex](chapters/35_zero_density_injection.tex) | `d1622e9a74ffd015488f6957eeddf3bf8bbf5579` | 5590 |
+| 36 | [36_ap_exceptional_main.tex](chapters/36_ap_exceptional_main.tex) | `58f536d54aa92b3530ad7fd16105408cb0425fdb` | 4707 |
+| 37 | [37_two_stage_smooth_G.tex](chapters/37_two_stage_smooth_G.tex) | `4d2656c416fb4e250b04f3d6f958cd0c05a4aa56` | 6362 |
+| 38 | [38_perron_residues.tex](chapters/38_perron_residues.tex) | `2648a9bf785fa7fe426a1abb16f6934e2926eff2` | 5486 |
+| 39 | [39_desmoothing.tex](chapters/39_desmoothing.tex) | `d577eb907a1a085ffa49c6dc4c9c72eb72c9345c` | 5453 |
+| 40 | [40_exceptional_zero_weights.tex](chapters/40_exceptional_zero_weights.tex) | `e928ef3cbb6f6048a77cfbfa9b08d0e5b4ebce40` | 6036 |
+| 41 | [41_abel_relative_ap.tex](chapters/41_abel_relative_ap.tex) | `0ad6e5ca583c3adeae5e2501697ae7d4835f0ec8` | 7893 |
+| 42 | [42_avoid_zeros.tex](chapters/42_avoid_zeros.tex) | `5db20acdbe9f407d125433a3246ec8dae43e708e` | 5238 |
+| 43 | [43_local_logderivative.tex](chapters/43_local_logderivative.tex) | `1262bde88bd6938cfc1c07c9ed72154ebe186e67` | 4972 |
+| 44 | [44_safe_contour_bounds.tex](chapters/44_safe_contour_bounds.tex) | `ef741b4a923be2ddb188ef20c5fd19ba1b2bac78` | 4903 |
+| 45 | [45_contour_error.tex](chapters/45_contour_error.tex) | `d1b21bc85b1789b2fc4ec40e42164a1453f76cd0` | 4651 |
+| 46 | [46_far_modulus_budget.tex](chapters/46_far_modulus_budget.tex) | `d741b87f9097777a42d825af9f1eec2ef3a22fd5` | 5897 |
+| 47 | [47_near_far_glue.tex](chapters/47_near_far_glue.tex) | `7231f3edcc617f8026d3df71ec804ec221251bf4` | 5315 |
+| 48 | [48_separated_density_weight.tex](chapters/48_separated_density_weight.tex) | `9b9d8df03613b332bbaf2504917c4cd03cd253ed` | 5787 |
+| 49 | [49_dh_eta_recovery.tex](chapters/49_dh_eta_recovery.tex) | `2c90605b0e5a21b093cc769e670a3520bbcbc58c` | 6569 |
+| 50 | [50_zero_sum_bridge.tex](chapters/50_zero_sum_bridge.tex) | `c7904cf5c097edcfec3ae48ce716b38aa0769322` | 5422 |
+| 51 | [51_siegel_gap_ineffective.tex](chapters/51_siegel_gap_ineffective.tex) | `b48632beb046ac7565515a73a61e355ab129de48` | 4185 |
+| 52 | [52_gram_mobius.tex](chapters/52_gram_mobius.tex) | `750cb91a7867aa394bc8fbf95b76b1b53a175277` | 4203 |
+| 53 | [53_periodic_gram.tex](chapters/53_periodic_gram.tex) | `e76c6238c06461d80338c3464b058ee2f86b1b3d` | 6659 |
+| 54 | [54_two_zero_detectors.tex](chapters/54_two_zero_detectors.tex) | `4ef6f15fad4bbec79507816270307906a35fef56` | 5520 |
+| 55 | [55_reconstruct_log_density.tex](chapters/55_reconstruct_log_density.tex) | `078a8217fe67429ffb9a35fa1372a65f572c93a2` | 6107 |
+| 56 | [56_two_real_exclusion.tex](chapters/56_two_real_exclusion.tex) | `6f3402b8ab87b8c55027e6b3391a5723acfee0a9` | 4691 |
+| 57 | [57_lean_density_audit.tex](chapters/57_lean_density_audit.tex) | `4241231c5969a5867824d989f26f9302f4f4dd89` | 4863 |
+| 58 | [58_lean_dh_source_audit.tex](chapters/58_lean_dh_source_audit.tex) | `8f97ef5978d526001d23b48fa05a9e0e04d087a1` | 5829 |
+| 59 | [59_lean_detector_parameters.tex](chapters/59_lean_detector_parameters.tex) | `23972cbbe2a43305df61c0f07cfc1ade63fc39c0` | 5495 |
+| 60 | [60_turan_complete_finite_proof.tex](chapters/60_turan_complete_finite_proof.tex) | `42c0414b95b02671bf97417fb723fae52a295fb3` | 8451 |
+| 61 | [61_dh_positive_dominant.tex](chapters/61_dh_positive_dominant.tex) | `99761460e2a7c7072d71146f8501df23103266a0` | 5163 |
+| 62 | [62_lean_dh_local_regular.tex](chapters/62_lean_dh_local_regular.tex) | `896619b4b70be228d621294dbcadfcedea565d4f` | 5952 |
+| 63 | [63_lean_dh_inequality_interface.tex](chapters/63_lean_dh_inequality_interface.tex) | `2ae6d49b62e4510cc0e2d72c29886991d659c82b` | 6307 |
+| 64 | [64_dh_hyperbola_400.tex](chapters/64_dh_hyperbola_400.tex) | `f1deeceba7299f6dbb0ceb7ea4f31fb8f77fc261` | 7985 |
+| 65 | [65_DHPrime_complete_assembly.tex](chapters/65_DHPrime_complete_assembly.tex) | `411a6d80b45a352026975fdcb86a40ddafc0de82` | 9406 |
+| 66 | [66_Jensen_landau_zero_count.tex](chapters/66_Jensen_landau_zero_count.tex) | `3d5388050d97c9a870f3f72db8029568ebe169d9` | 4703 |
+| 67 | [67_LandauLocal_full_72.tex](chapters/67_LandauLocal_full_72.tex) | `0873a0909fccf414a9ffef8e7a6c1f4fbc6529f2` | 8104 |
+| 68 | [68_DHLocal_complete_source_math.tex](chapters/68_DHLocal_complete_source_math.tex) | `cf10e5d984d7781dc492873ef21c9c14d46c746b` | 8905 |
+| 69 | [69_DHIneqF_multiset_full.tex](chapters/69_DHIneqF_multiset_full.tex) | `be4ab21f935a5c5d4f251b3d93fe45a119c35290` | 10477 |
+| 70 | [70_DH_finish_type_B3_constants.tex](chapters/70_DH_finish_type_B3_constants.tex) | `31ca52b58dba9be6952fc58e6b2570bde4aff5c4` | 5595 |
+| 71 | [71_DH_turan_near_far_finite.tex](chapters/71_DH_turan_near_far_finite.tex) | `fdffb9ba945fd63da82cf4c91a69e7e13d88da3a` | 5151 |
+| 72 | [72_DH_NormUSum_core2_complete.tex](chapters/72_DH_NormUSum_core2_complete.tex) | `ea8a6363e66f57debac6f6fae777bdf002b6a4e9` | 7994 |
+| 73 | [73_DH_final_B3_assembly.tex](chapters/73_DH_final_B3_assembly.tex) | `ffc79a4774d97ad90e6f6e63f73ec26b54e1767c` | 6912 |
+| 74 | [74_ExcBoundOf_siegel_derivative.tex](chapters/74_ExcBoundOf_siegel_derivative.tex) | `d1552b1602be493810d08b3ffa8f34edbfa8f556` | 4716 |
+| 75 | [75_ZFRDirichlet_six_input.tex](chapters/75_ZFRDirichlet_six_input.tex) | `ef60812fbc13840cff8f1e84cf9f9db3e6269ae0` | 5243 |
+| 76 | [76_ZeroSum_density_normalization.tex](chapters/76_ZeroSum_density_normalization.tex) | `6bfc9e492841c9f80eee438e2002a27bff3423ec` | 4870 |
+| 77 | [77_ZeroSum_parity_multiplicity.tex](chapters/77_ZeroSum_parity_multiplicity.tex) | `3935bea63a871b0d1308aa22593458c18056b81b` | 4106 |
+| 78 | [78_ZeroSum_outer_exceptional_weight.tex](chapters/78_ZeroSum_outer_exceptional_weight.tex) | `5904beeb50eced8ebfed1f88d0aa4501ef6bc69f` | 8597 |
+| 79 | [79_ZeroSum_level_exponential.tex](chapters/79_ZeroSum_level_exponential.tex) | `cd8c81335627a9e1cad478d46dfd08448c7f86e7` | 3978 |
+| 80 | [80_ZeroSum_core_complete_levels.tex](chapters/80_ZeroSum_core_complete_levels.tex) | `2ff3f0bb4e2fd67e283ae1d1a18de6d91fd41741` | 7983 |
+| 81 | [81_PsiRelA_near_range.tex](chapters/81_PsiRelA_near_range.tex) | `235ecac4b48f0fe52c60c2a722ceb39ada98c4c5` | 5107 |
+| 82 | [82_PNTGlue_two_ranges.tex](chapters/82_PNTGlue_two_ranges.tex) | `498c5f17f6bbe4ff106d67a5f6456d49aeeb11ac` | 3313 |
+| 83 | [83_Abel_log_psi_to_prime.tex](chapters/83_Abel_log_psi_to_prime.tex) | `fac32841e0e012b5d5fb1977bdb67b3731033d5c` | 6253 |
+| 84 | [84_pi_core_relative_error.tex](chapters/84_pi_core_relative_error.tex) | `cfc9263fb318115115de4d6a796d69cd8fd10f42` | 7420 |
+| 85 | [85_PNTSharp_Lean_exact.tex](chapters/85_PNTSharp_Lean_exact.tex) | `04cfe136d07cd7a59e14693c23e362acdb80496f` | 6105 |
+| 86 | [86_PNTPiA_orthogonality_primepowers.tex](chapters/86_PNTPiA_orthogonality_primepowers.tex) | `c385e1b5c00444a08dc572f197e6b795d7de7273` | 5019 |
+| 87 | [87_PNTBAsm_far_weight_budget.tex](chapters/87_PNTBAsm_far_weight_budget.tex) | `cfdc11f9921c4bd815fd0e4ee977d536838c0fe0` | 4552 |
+| 88 | [88_PNTBAsmA_num_main.tex](chapters/88_PNTBAsmA_num_main.tex) | `ddef369fad8641d20d5a6b17c950e9f6dcafaea2` | 3203 |
+| 89 | [89_PNTBAsmB_exceptional_character.tex](chapters/89_PNTBAsmB_exceptional_character.tex) | `f3df2fabb6dd3f7d076ba21a45765a9467698f3b` | 4873 |
+| 90 | [90_PNTExplPick_finite_avoidance.tex](chapters/90_PNTExplPick_finite_avoidance.tex) | `c1eaf40c2aa787413b9750b9ffb7634fb81df74e` | 4397 |
+| 91 | [91_PNTExplBox_local_to_global.tex](chapters/91_PNTExplBox_local_to_global.tex) | `bb0ac468b21678c42c1bdeca7d8edd5b28c6c67c` | 4589 |
+| 92 | [92_PNTExplLocL_growth_landau.tex](chapters/92_PNTExplLocL_growth_landau.tex) | `50b4ec47153853bcd2939c6c456cdd7db2e19749` | 6066 |
+| 93 | [93_PNTExplRectF_analytic_residues.tex](chapters/93_PNTExplRectF_analytic_residues.tex) | `d3a0cc7b4dbce97d6880e67017142bed42ff028e` | 5963 |
+| 94 | [94_PNTExplMain_explicitS_assembly.tex](chapters/94_PNTExplMain_explicitS_assembly.tex) | `17639ae7ac03ff8e764c4646243014a36665f467` | 5881 |
+| 95 | [95_PNTExplLF_growth_inverse_right.tex](chapters/95_PNTExplLF_growth_inverse_right.tex) | `9b39061ff01e7d826e6891d079049bfd43cdd863` | 3652 |
+| 96 | [96_PNTExplLF_nonvanishing_line_one.tex](chapters/96_PNTExplLF_nonvanishing_line_one.tex) | `7cf4e4e8d42c1f43fd3f683f6728f9f520aa6cec` | 3790 |
+| 97 | [97_PNTExplLoc_multiplicity_landau.tex](chapters/97_PNTExplLoc_multiplicity_landau.tex) | `cfe80c3eebe3127facaf3e0210bb868112162f6b` | 3451 |
+| 98 | [98_PerronChi_fourier_mellin.tex](chapters/98_PerronChi_fourier_mellin.tex) | `61c51590a218c6785e34727446fc5cb3ccbc0a81` | 3232 |
+| 99 | [99_ZeroDetectionSecond_exact.tex](chapters/99_ZeroDetectionSecond_exact.tex) | `58510e400a54ee01d86b8c7fd6dd51d27eab8cf2` | 2008 |
+| 100 | [100_ZeroDetectionFirst_double_cutoff.tex](chapters/100_ZeroDetectionFirst_double_cutoff.tex) | `614676243cffe8aa5188a5d16497cad0bfb8d5a7` | 2715 |
+| 101 | [101_PNTDensBlock_exact_absorption.tex](chapters/101_PNTDensBlock_exact_absorption.tex) | `dd08fdc1e6d40ade078470bf7889a4c213f6b68c` | 3713 |
+| 102 | [102_PNTDens_counts_assembly.tex](chapters/102_PNTDens_counts_assembly.tex) | `70d99c6f1b8c776f5d8e81da0a74e03bab28045c` | 3141 |
+| 103 | [103_ZFR_local_positivity.tex](chapters/103_ZFR_local_positivity.tex) | `8c43811416a93633f7f1465ab40aab6e2700b65b` | 3079 |
+| 104 | [104_ZFR_complex_large_height.tex](chapters/104_ZFR_complex_large_height.tex) | `9f30258df066d4e4674b6178902593289cf833d7` | 2076 |
+| 105 | [105_ZFR_small_two_real.tex](chapters/105_ZFR_small_two_real.tex) | `52d7db63c07d591915a5f9b88c41bdd01be06c10` | 2005 |
+| 106 | [106_ZFR_zeta_assembly.tex](chapters/106_ZFR_zeta_assembly.tex) | `745d3a8f87bbee6e849d4b626af3e2d20511e8fd` | 2645 |
+| 107 | [107_Siegel_Bq_taylor_key.tex](chapters/107_Siegel_Bq_taylor_key.tex) | `d553c5ba8c1ed726782dedc5b626676f3dd6fbcf` | 3338 |
+| 108 | [108_Siegel_two_branches.tex](chapters/108_Siegel_two_branches.tex) | `fc236efc15c0ec303d07c01219087303ce6c80c1` | 3549 |
+| 109 | [109_LDerivNearOne_excBound.tex](chapters/109_LDerivNearOne_excBound.tex) | `832a89450eba4937bb81a193240ba7cc83a14f0b` | 1753 |
+| 110 | [110_LogDerivRegionChi_exceptional.tex](chapters/110_LogDerivRegionChi_exceptional.tex) | `5a978db87d876e9a48ad6f558c6da240d863e87a` | 2673 |
+| 111 | [111_SmoothChi_GzPNT_contour.tex](chapters/111_SmoothChi_GzPNT_contour.tex) | `c8448b206519f0fc633be395f01962ba09e359ee` | 3531 |
+| 112 | [112_PsiChiBound_desmoothing.tex](chapters/112_PsiChiBound_desmoothing.tex) | `94dad54adff3eee4d90729100cebc8a2fea34d29` | 2883 |
+| 113 | [113_SiegelWalfisz_char_AP.tex](chapters/113_SiegelWalfisz_char_AP.tex) | `15255e2e2b4ae01a570715b43095fe2b5f43603b` | 2216 |
+| 114 | [114_PNTEOf_near_range.tex](chapters/114_PNTEOf_near_range.tex) | `8e760353d3d3f006c9c9dd1c8f9732879d8230ee` | 2487 |
+| 115 | [115_DH_ZeroSum_interface.tex](chapters/115_DH_ZeroSum_interface.tex) | `8154ae7334df1f7a70f0b1bbc0271309124f296b` | 3172 |
+| 116 | [116_PNTFinal_relative_assembly.tex](chapters/116_PNTFinal_relative_assembly.tex) | `167ecad464b700b597ee9d70a7546f107afba78d` | 3087 |
+| 117 | [117_Jacobi_population_active_zero.tex](chapters/117_Jacobi_population_active_zero.tex) | `24ea4e8061361769358943cd1d49c4490c0cba36` | 3795 |
+| 118 | [118_Jacobi_cross_exception.tex](chapters/118_Jacobi_cross_exception.tex) | `1dbb0058d6f3200c8245c502b406018ef0064b62` | 3532 |
+| 119 | [119_Jacobi_mean_square.tex](chapters/119_Jacobi_mean_square.tex) | `fd46bf5a50eddff1c866857840e1e5204df648cb` | 3413 |
+| 120 | [120_PrimePair_CRT_GFiniteSplit.tex](chapters/120_PrimePair_CRT_GFiniteSplit.tex) | `bf196f61378c17c2e8184d834fa6ae08b28ed1d5` | 2361 |
+| 121 | [121_BoxCount_varying_conductors.tex](chapters/121_BoxCount_varying_conductors.tex) | `09c398bc67c3b51289f1792b41b65c4a99b9274a` | 2308 |
+| 122 | [122_BoxTail_logderivative_kernel.tex](chapters/122_BoxTail_logderivative_kernel.tex) | `0504538dc9ca89b4d6adc8d474999f4ffb1d5a2e` | 1886 |
+| 123 | [123_BoxTail_contour_absorption.tex](chapters/123_BoxTail_contour_absorption.tex) | `ec83f66e7096e8b9a41c9eb38ae3e22ea9fe3160` | 1530 |
+| 124 | [124_TwPrimitive_conductor.tex](chapters/124_TwPrimitive_conductor.tex) | `28451fae2ea241293748f3e99b066647f5773e2d` | 1864 |
+| 125 | [125_PrimePair_six_twists.tex](chapters/125_PrimePair_six_twists.tex) | `5111806f3604a0f70180b3b6ff07e0f49facad13` | 2923 |
+| 126 | [126_ThinIntegral_smoothing.tex](chapters/126_ThinIntegral_smoothing.tex) | `1156555847d8e0307a98137b9647ff03cc5ee9b6` | 2846 |
+| 127 | [127_Ray_norm_congruence.tex](chapters/127_Ray_norm_congruence.tex) | `b21d4ec221e0bd7e4f21a95cfbc20678adbe2889` | 2692 |
+| 128 | [128_Ray_exception_gap.tex](chapters/128_Ray_exception_gap.tex) | `acc7a891a9e896b6cadd8e7ae410a24c4dbca06d` | 2908 |
+| 129 | [129_Ray_PNT_interval_reduction.tex](chapters/129_Ray_PNT_interval_reduction.tex) | `04ea4879637fb655718869095147f882c1b8a711` | 3464 |
+| 130 | [130_Exponential_prime_selection.tex](chapters/130_Exponential_prime_selection.tex) | `e91adf8f96f664e196d53139809536898b43a3cc` | 2430 |
+| 131 | [131_Reciprocal_short_interval.tex](chapters/131_Reciprocal_short_interval.tex) | `df4691673bc29be17ed46086b339961ba03b4c61` | 2294 |
+| 132 | [132_Polynomial_prime_bound_signs.tex](chapters/132_Polynomial_prime_bound_signs.tex) | `d8f0061693a6a6c780a3e9be0c0266e25470d3eb` | 2613 |
+| 133 | [133_Ray_TZ_specialization.tex](chapters/133_Ray_TZ_specialization.tex) | `ab39308abb847cf56162e011aa26e26e738ce09e` | 2055 |
+| 134 | [134_Ray_exception_normalization.tex](chapters/134_Ray_exception_normalization.tex) | `4f44940a869ada85830a6d468c343b3a080ce483` | 1911 |
+| 135 | [135_Ray_interval_final.tex](chapters/135_Ray_interval_final.tex) | `07041ba6ba53a5e8931cd4a641ab71b57d78f033` | 1860 |
+| 136 | [136_Jacobi_common_cutoff.tex](chapters/136_Jacobi_common_cutoff.tex) | `8f0a59ffa1a3f0c4bad1da010825009b12329f93` | 2363 |
+| 137 | [137_Jacobi_tail_window.tex](chapters/137_Jacobi_tail_window.tex) | `84c9bf570a894b9ae5043334f0490891985e8f5c` | 1757 |
+| 138 | [138_PrimePair_continuous_window.tex](chapters/138_PrimePair_continuous_window.tex) | `f94adc56f5866c0bf901696b803589afe938508c` | 2842 |
+| 139 | [139_Separated_packing_integer_count.tex](chapters/139_Separated_packing_integer_count.tex) | `df29d331c6021f845d0d5e705e68b899eb9a0ee6` | 2425 |
+| 140 | [140_Gaussian_layer_cake.tex](chapters/140_Gaussian_layer_cake.tex) | `f7b64a38bdf76f3a031562d35b2fbf4f25bdec7a` | 2413 |
+| 141 | [141_Fock_Parseval.tex](chapters/141_Fock_Parseval.tex) | `79f1e1b1484af507f02d03e1deb45b0e0b9a719e` | 2477 |
+| 142 | [142_Weighted_block_Fourier_jets.tex](chapters/142_Weighted_block_Fourier_jets.tex) | `1dea3d53038847f982e434f46e419b82dd139e38` | 2368 |
+| 143 | [143_Moduli_norm_index_budget.tex](chapters/143_Moduli_norm_index_budget.tex) | `8beb8acafb1befd77680553e2cf5cbeba03a55af` | 2485 |
+| 144 | [144_Weighted_integral_real_characters.tex](chapters/144_Weighted_integral_real_characters.tex) | `1ed6b8523193eda609b869622a1c52ee10d15571` | 2753 |
+| 145 | [145_Interlace_integer_separation.tex](chapters/145_Interlace_integer_separation.tex) | `c472c1ed5a898677a813d8aaeee17e1c18d3cba3` | 2329 |
+| 146 | [146_Hook_row_factorial.tex](chapters/146_Hook_row_factorial.tex) | `9a80c7e769d2b823ab6ac1e33fd37b9174cdaa6a` | 1787 |
+| 147 | [147_Hook_top_thin_bounds.tex](chapters/147_Hook_top_thin_bounds.tex) | `38e37dcddbce3c42c85cadbe939719f67e44a8ac` | 1713 |
+| 148 | [148_Mean_log_norm_twist.tex](chapters/148_Mean_log_norm_twist.tex) | `62f18900e192c9137028e2b05d41c6bd81b652ab` | 2078 |
+| 149 | [149_PropZi_assembly.tex](chapters/149_PropZi_assembly.tex) | `42d89d73f5e3b8d4ecd39a1602d74610c004aed1` | 1946 |
+| 150 | [150_PropZii_iii_tail.tex](chapters/150_PropZii_iii_tail.tex) | `f9a3d2a663bcdc6a3243e4691859d226b5e2f260` | 2712 |
+| 151 | [151_Layout_interlace_balance.tex](chapters/151_Layout_interlace_balance.tex) | `a2569506f826e081fadd095a41fc1c5bb1be70d4` | 1809 |
+| 152 | [152_Layout_partition_degree.tex](chapters/152_Layout_partition_degree.tex) | `d531763ff7e956c6b3700bc62122a0973b63ae41` | 1693 |
+| 153 | [153_Layout_special_positions_columns.tex](chapters/153_Layout_special_positions_columns.tex) | `ebb2568dfd12823fb3035e1545f58309e8b93f2a` | 2118 |
+| 154 | [154_Separant_integral_norm.tex](chapters/154_Separant_integral_norm.tex) | `9b3e4f05c29fe8213afd9367495bc9d917542d5e` | 1947 |
+| 155 | [155_PropU_explicit_hook.tex](chapters/155_PropU_explicit_hook.tex) | `f50c626f8b2b50dd04ff3029b46a984cc53a6c68` | 2212 |
+| 156 | [156_Exterior_Gram_explicit_slopes.tex](chapters/156_Exterior_Gram_explicit_slopes.tex) | `b0fa7b76e8a2d1424fc78c7fc51494c15f161d6d` | 3167 |
+| 157—164 | [157_164_integrality_theta_weil_spectral.tex](chapters/157_164_integrality_theta_weil_spectral.tex) | `47ab9f82b36abc7284756426c6428336f8e2465f` | 11989 |
+| 165—172 | [165_172_local_weil_adelic_theta.tex](chapters/165_172_local_weil_adelic_theta.tex) | `cb585ccb7559d5fc170a86388957c0aef6c2573f` | 12196 |
+| 173—180 | [173_180_dyadic_global_weil_theta.tex](chapters/173_180_dyadic_global_weil_theta.tex) | `051bcb7391c670bafdabf41d1336db1b9f2a4f81` | 16902 |
+| 181—188 | [181_188_heisenberg_metaplectic_theta.tex](chapters/181_188_heisenberg_metaplectic_theta.tex) | `1a76a291c8ac286c1f91c574614785b75346e154` | 15606 |
+| 189—196 | [189_196_siegel_reduction_density.tex](chapters/189_196_siegel_reduction_density.tex) | `b1015baf43f9df2bccde5c691603793877660f80` | 19641 |
+| 197—204 | [197_204_gram_fibres_orbits_tamagawa.tex](chapters/197_204_gram_fibres_orbits_tamagawa.tex) | `4ae48bab871536538a06cecf7cd82fe0eaa7d995` | 26440 |
+| 205—212 | [205_212_null_gram_density_boundary_audit.tex](chapters/205_212_null_gram_density_boundary_audit.tex) | `6a344dc632a8d6b7d2404a15bfcb7bae17d8d828` | 17870 |
+| 213—220 | [213_220_mass_normalization_prime_choice.tex](chapters/213_220_mass_normalization_prime_choice.tex) | `39c7cad18b609f0b1e26bdef3e7fd549ecfe716a` | 18241 |
+| 221—228 | [221_228_cyclotomic_exclusions_residual_irreducibility.tex](chapters/221_228_cyclotomic_exclusions_residual_irreducibility.tex) | `c308f5511b439c49368a73466baba3c5120cc344` | 15645 |
+| 229—236 | [229_236_good_label_mass_terminal_dependencies.tex](chapters/229_236_good_label_mass_terminal_dependencies.tex) | `7d6ccf5b7d6a614d8fcf17060df1cb9508b3b777` | 14171 |
+| 237—244 | [237_244_level_projectors_root_exchange_bad_share.tex](chapters/237_244_level_projectors_root_exchange_bad_share.tex) | `05386c6943ecbe3ccea3b3580c2a70d601b1572a` | 16696 |
+| 245—252 | [245_252_green_series_definite_trace_tame_labels.tex](chapters/245_252_green_series_definite_trace_tame_labels.tex) | `7262994d1b5e7d95612a26dba637c0e5bca5938e` | 20940 |
+| 253—260 | [253_260_artin_kummer_depthzero_residual.tex](chapters/253_260_artin_kummer_depthzero_residual.tex) | `26ae5eef98f420d9378e561b4a2628b3e664857d` | 16444 |
+| 261—268 | [261_268_restricted_llc_residual_admissibility.tex](chapters/261_268_restricted_llc_residual_admissibility.tex) | `2b960f303830cf8ac865e3227d129aee817b5c68` | 19827 |
+| 269—276 | [269_276_triple_guards_theta_nonvan_geometry.tex](chapters/269_276_triple_guards_theta_nonvan_geometry.tex) | `cec5bf35869994495bba5f14e96637215b57ddb7` | 19352 |
+| 277—284 | [277_284_rallis_bump_lefschetz_trace_limit.tex](chapters/277_284_rallis_bump_lefschetz_trace_limit.tex) | `fa2e6dc41c92778d3f1fc5ed5aaaf7261fb41e32` | 20925 |
+| 285—292 | [285_292_seed_congruence_closure_unfolding.tex](chapters/285_292_seed_congruence_closure_unfolding.tex) | `29d8181c9a41d9432e5a129d95ad85a963da1106` | 19041 |
+| 293—300 | [293_300_divisor_corners_densegen_weight_towers.tex](chapters/293_300_divisor_corners_densegen_weight_towers.tex) | `d929c834638a9a0b103d028e8faf8958ec44b1ca` | 16191 |
+| 301—308 | [301_308_divisor_key_lie_spectrum_countgen.tex](chapters/301_308_divisor_key_lie_spectrum_countgen.tex) | `26ba07122e9f824528cc7d41ee40e40a9436d03b` | 18949 |
+| 309—316 | [309_316_hodge_tate_cocharacter_plancherel_level_count.tex](chapters/309_316_hodge_tate_cocharacter_plancherel_level_count.tex) | `42480577d7a56716de753c8727789f876e5acb30` | 14890 |
+| 317—324 | [317_324_weight_families_lattice_cover_bk_compat.tex](chapters/317_324_weight_families_lattice_cover_bk_compat.tex) | `603c8a35a31527dba6ea9dc4371f76324d7ec0ce` | 19496 |
+| 325—332 | [325_332_bk_period_integrality_link_comparison.tex](chapters/325_332_bk_period_integrality_link_comparison.tex) | `cc4d6c956164f69238566b530be78422b6dfa97a` | 18979 |
+| 333—340 | [333_340_bk_height_etale_lattice_frobenius_section.tex](chapters/333_340_bk_height_etale_lattice_frobenius_section.tex) | `303f3a8cd4591579fb0da9c10bd7fc07d7d05242` | 19537 |
+| 341—348 | [341_348_bk_coefficient_descent_common_lattice_seed.tex](chapters/341_348_bk_coefficient_descent_common_lattice_seed.tex) | `03a52484e307fc63005f3e9f0f32132a73066c92` | 17728 |
+| 349—356 | [349_356_bk_valuation_points_fixflat_disc_invariant_lift.tex](chapters/349_356_bk_valuation_points_fixflat_disc_invariant_lift.tex) | `79fad616506d484dd05ce6bf97d71b4412ab3df3` | 17183 |
+| 357—364 | [357_364_bk_topbasis_disc_division_initial_beta.tex](chapters/357_364_bk_topbasis_disc_division_initial_beta.tex) | `3615208cea7544480a75dfeea546235717eebce2` | 14987 |
+| 365—372 | [365_372_bk_rational_columns_wseed_hodge_operator.tex](chapters/365_372_bk_rational_columns_wseed_hodge_operator.tex) | `e8724443b5f379238611816271c5b84b8126726c` | 13811 |
+| 373—380 | [373_380_witt_gauss_semistable_log_period_assembly.tex](chapters/373_380_witt_gauss_semistable_log_period_assembly.tex) | `f215b192bd824d18bad56e0fdd8719d0c679749f` | 17956 |
+| 381—388 | [381_388_kummer_regular_prism_lattice_oe_descent.tex](chapters/381_388_kummer_regular_prism_lattice_oe_descent.tex) | `327f65573e63b0c96ae2a676558f3b650cfed787` | 18228 |
+| 389—396 | [389_396_ax_sen_tate_fontaine_acris_comparison.tex](chapters/389_396_ax_sen_tate_fontaine_acris_comparison.tex) | `403e219ab500eda71d675bb731075d98119f6fc0` | 18849 |
+| 397—404 | [397_404_acris_injection_fundamental_sequence_inertia.tex](chapters/397_404_acris_injection_fundamental_sequence_inertia.tex) | `75693ba3c7090b648defe58811750faca01053b0` | 18586 |
+| 405—412 | [405_412_fontaine_theta_log_unit_period_foundations.tex](chapters/405_412_fontaine_theta_log_unit_period_foundations.tex) | `69c1064803e8e4ae83b217b1ec0c546e6f331866` | 16603 |
+| 413—420 | [413_420_fontaine_core_sections_phi_surjectivity_derham_span.tex](chapters/413_420_fontaine_core_sections_phi_surjectivity_derham_span.tex) | `f504d0c7af22c95314a07745c0be4bd969b0c075` | 17109 |
+| 421—428 | [421_428_geoone_flags_pack_htrich_realization.tex](chapters/421_428_geoone_flags_pack_htrich_realization.tex) | `c5558eadc88331024cd272f3b0ae80d20c59a120` | 14241 |
+| 429—436 | [429_436_etale_core_ht_matrix_spectral_extraction.tex](chapters/429_436_etale_core_ht_matrix_spectral_extraction.tex) | `2466990f1b0ca59ea08a33d1aaa1e579fb19173b` | 11367 |
+| 437—444 | [437_444_htbij_rank_diagonal_cup_retract.tex](chapters/437_444_htbij_rank_diagonal_cup_retract.tex) | `f2275c721f90df636be70ed31fb9fcda7e60068d` | 11650 |
+| 445—452 | [445_452_ht_injection_lifts_period_pairing.tex](chapters/445_452_ht_injection_lifts_period_pairing.tex) | `848fb34e85a36eebe1a56080c9f2211d4a073cbc` | 12175 |
+| 453—460 | [453_460_rees_chern_residue_jump_transport.tex](chapters/453_460_rees_chern_residue_jump_transport.tex) | `6166f6a6e9a107a972b17d06ca1276679528b148` | 14165 |
+| 461—468 | [461_468_filtered_residue_trace_jump_weights.tex](chapters/461_468_filtered_residue_trace_jump_weights.tex) | `4ec799ef5368dfb22c26b96595240b508de13f89` | 14613 |
+| 469—476 | [469_476_trace_dvr_ht_symbols_tate_conjugation.tex](chapters/469_476_trace_dvr_ht_symbols_tate_conjugation.tex) | `c80a57c447cdafae2159beadee0ed022fdcfead7` | 13207 |
+| 477—484 | [477_484_ax_cyclotomic_filtered_comparison.tex](chapters/477_484_ax_cyclotomic_filtered_comparison.tex) | `4b531c4ce3294975ec1d53069fd7f9cbf3924c32` | 12282 |
+| 485—492 | [485_492_derham_span_etale_duality_diagonal.tex](chapters/485_492_derham_span_etale_duality_diagonal.tex) | `9a96f5d88c45eb2377c06ed835eb8f30b5660ab2` | 12841 |
+| 493—500 | [493_500_gysin_trace_projective_etside.tex](chapters/493_500_gysin_trace_projective_etside.tex) | `565f023a4a3541a6bb918e982cdd34c78b5a0180` | 13647 |
+| 501—508 | [501_508_geometric_components_relative_hodge_kill.tex](chapters/501_508_geometric_components_relative_hodge_kill.tex) | `0aad00f65245d6ef3841316069d0c44eeac416f5` | 14312 |
+| 509—516 | [509_516_cover_descent_relative_dlog_terminal_audit.tex](chapters/509_516_cover_descent_relative_dlog_terminal_audit.tex) | `7e5876e50e7ed2d12782df805b7ff0fa1bf7ca12` | 14166 |
+| 517—524 | [517_524_stable_siegel_weil_euler_theta.tex](chapters/517_524_stable_siegel_weil_euler_theta.tex) | `4d132771bbc3be903080fa19c685aaef7a449ca8` | 13681 |
+| 525—532 | [525_532_local_density_equal_rank_correction.tex](chapters/525_532_local_density_equal_rank_correction.tex) | `ee0f5a376110928b5e656285ece0ca0b7d50540c` | 14856 |
+| 533—540 | [533_540_sharp_counts_lambda_global_assembly.tex](chapters/533_540_sharp_counts_lambda_global_assembly.tex) | `6d7ddbfa6ed57077b485bf05b98728fec8025952` | 14281 |
+| 541—548 | [541_548_arithmetic_counts_simultaneous_window.tex](chapters/541_548_arithmetic_counts_simultaneous_window.tex) | `27b0be84f3eaa9f18ec25b7998bfb5b4ec871d77` | 15098 |
+| 549—556 | [549_556_prime_pairs_selmer_supply_corgk.tex](chapters/549_556_prime_pairs_selmer_supply_corgk.tex) | `70fba796c7595f4b1e4366bbb3d445495fe75e38` | 14657 |
+| 557—564 | [557_564_analytic_bad_sets_selmer_landau_window.tex](chapters/557_564_analytic_bad_sets_selmer_landau_window.tex) | `f8e551663e5b26201f84e44100bb978a8625d526` | 13824 |
+| 565—572 | [565_572_zero_detection_landau_pole_kernels.tex](chapters/565_572_zero_detection_landau_pole_kernels.tex) | `1f8dbe3808ec08dfbb5a2d1db11e6403247f1934` | 14260 |
+| 573—580 | [573_580_mellin_regularization_topg_links.tex](chapters/573_580_mellin_regularization_topg_links.tex) | `14b5cfc9aba3181c8c8ffdd7ace3339c4755fb3b` | 13503 |
+| 581—588 | [581_588_character_balance_size_division_links.tex](chapters/581_588_character_balance_size_division_links.tex) | `348fbe5d1b0dacba0a99b9b9a987873cbf2c8560` | 13822 |
+| 589—596 | [589_596_size_terms_strong_trace_lattice_rounding.tex](chapters/589_596_size_terms_strong_trace_lattice_rounding.tex) | `8f2c0f13544f92ba1385bacb1c59e1465fb73892` | 12952 |
+| 597—604 | [597_604_frame_trace_ideal_twists_fourier.tex](chapters/597_604_frame_trace_ideal_twists_fourier.tex) | `b2433db238ec655b655b603df467b9e3aed2b341` | 12344 |
+| 605—612 | [605_612_ramification_compression_hn_valuations.tex](chapters/605_612_ramification_compression_hn_valuations.tex) | `a8ba20d8393f886e0605d3858e0fcbcd2409e08e` | 13320 |
+| 613—620 | [613_620_frame_corank_hn_slope_bessel.tex](chapters/613_620_frame_corank_hn_slope_bessel.tex) | `7c83b8711486a67a1632d002a04e8c9f97962d51` | 11847 |
+| 621—628 | [621_628_lattice_supermod_hn_polygon_twist.tex](chapters/621_628_lattice_supermod_hn_polygon_twist.tex) | `86a7d97b8a393635a3aa5b13bdb3209d1edeb126` | 14086 |
+| 629—636 | [629_636_minkowski_place_gram_bessel_joins.tex](chapters/629_636_minkowski_place_gram_bessel_joins.tex) | `346b926d318d8691d087211c1b77f401c49bea9d` | 14361 |
+| 637—644 | [637_644_height_gram_image_column_dictionary.tex](chapters/637_644_height_gram_image_column_dictionary.tex) | `9cbe7dc6be8f3a435bbadd08ca8310de526c50a4` | 14235 |
+| 645—652 | [645_652_equivariant_columns_poincare_l2.tex](chapters/645_652_equivariant_columns_poincare_l2.tex) | `d6144c234b593f6bdbd7ab071f6d992eea9053be` | 13658 |
+| 653—660 | [653_660_double_coset_complex_bessel_unfold.tex](chapters/653_660_double_coset_complex_bessel_unfold.tex) | `9fee4697431b8fd97062a8c75e29c965ca9fe5b2` | 12420 |
+| 661—668 | [661_668_measurable_representatives_bessel_interface.tex](chapters/661_668_measurable_representatives_bessel_interface.tex) | `849887a82a2a774c537b64bee66db9fcbc94361c` | 11833 |
+| 669—676 | [669_676_adelic_topology_strict_fundamental_domains.tex](chapters/669_676_adelic_topology_strict_fundamental_domains.tex) | `cb2e9e6f609fe0f7511a5f9f12761469fe3658a1` | 13546 |
+| 677—684 | [677_684_multiplicity_tau_compact_columns_weighted_unfold.tex](chapters/677_684_multiplicity_tau_compact_columns_weighted_unfold.tex) | `4a2e730f215548853e3ea97c809486b41d16c6cc` | 12276 |
+| 685—692 | [685_692_weighted_unfold_multiplicity_sections.tex](chapters/685_692_weighted_unfold_multiplicity_sections.tex) | `e37feeb0d88f75101da84f4dbffc341d40cc63d8` | 13960 |
+| 693—700 | [693_700_finite_levi_cayley_unipotent_lattice.tex](chapters/693_700_finite_levi_cayley_unipotent_lattice.tex) | `0b7481dcbfcaf1e2d5a8fef2b78b21a4a3b96f34` | 15734 |
+| 701—708 | [701_708_integral_approximation_local_wu_decay.tex](chapters/701_708_integral_approximation_local_wu_decay.tex) | `b75044c7646de668c1d2bc3bc8361109166f94b0` | 10408 |
+
+文件清单校验：207 个 input，207 个唯一文件，690 个连续编号，无缺号；此处尚未逐一解析每个文件的 chapter 命令及标签。
