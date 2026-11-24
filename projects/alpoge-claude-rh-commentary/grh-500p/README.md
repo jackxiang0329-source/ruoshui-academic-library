@@ -691,3 +691,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十五批：第605—612章
 
 新增八章：605 分歧秩与指数损失；606 Parseval 与 MatK；607 MatS 与统一矩阵衰减；608 HS 压缩；609 迹平方比；610 词数与 RamLin；611 HN 截断及层蛋糕；612 分式理想消去与局部赋值。主入口第19—612章，共594章，前18章未合订。本批固定7个 Lean 文件，见 [LEAN-SOURCE-AUDIT-77.md](LEAN-SOURCE-AUDIT-77.md)。明确 5sg+3√de、2e0 与统一 E²、2E² 的来源，继续保留真实分歧秩公式、BlockReal_at、FrameLA1、thmF_place、HN 高度传递、CutUp、adm2 等实质条件。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十六批：第613—620章
+
+新增八章：613 框架总迹及正交补迹；614 中心化迹与余秩；615 数域复秩保持；616 真行投影；617 HN 超模闭合及饱和；618 最大商斜率与计数；619 格子有界映射与无穷位平均；620 Bessel 双线性变基。主入口第19—620章，共602章，前18章未合订。本批固定8个 Lean 文件，见 [LEAN-SOURCE-AUDIT-78.md](LEAN-SOURCE-AUDIT-78.md)。FrameLA1 的纯矩阵机制已展开，保留 DegSupermod、MuChar、RatioMax、FinSup、SatBasic、polygon_slopes_characterization、Twist、真实 BesselId、分歧秩及此前几何输入。第211章反例完整传递依赖隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
