@@ -1,0 +1,271 @@
+% Batch 104: fixed-source reconstruction, conditional where indicated.
+\chapter{折叠重数的四种精确运输}
+\label{ch:fold-multiplicity-677}
+固定 IUnfold.lean 的 mult_mono、mult_union、mult_biUnion、
+mult_rtrans、mult_left。令 G 为群，Γ 为子群，定义
+\[
+ m_\Omega(x)=\sup_{y\in G}\#\{\gamma\in\Gamma:x^{-1}\gamma y\in\Omega\},
+\]
+基数和上确界均允许无穷。集合包含立即推出关于 Ω 的单调性；
+对两个集合，固定 y 的计数由并集的基数次可加性控制，
+再取上确界，得
+$m_{\Omega\cup\Omega'}(x)\le m_\Omega(x)+m_{\Omega'}(x)$。
+有限并由归纳得到；空集的重数为零。
+若 $\Omega_a=\{w:wa\in\Omega\}$，则固定 y 的计数正好等于
+原集合在 $ya$ 的计数。右乘 a 双射 G，故
+$m_{\Omega_a}(x)=m_\Omega(x)$。
+对 $\gamma_0\in\Gamma$，
+$(\gamma_0x)^{-1}\gamma y=x^{-1}\gamma_0^{-1}\gamma y$；
+左乘 $\gamma_0^{-1}$ 双射 Γ，故
+$m_\Omega(\gamma_0x)=m_\Omega(x)$。
+不要求 Γ 正规，不把左平移结论用于任意 G 元素。
+这四条均是独立群论事实，不需要 GRH 或测度理论。
+
+\chapter{紧集的有限位陪集覆盖与 Cartan 半径}
+\label{ch:omcover-678}
+固定 SCompact.lean 的 Ksub、hs_continuous、omCover_holds。
+真实 $K'=Ksub(I)$ 为有限 adelic 稳定格子的开子群，
+其集合等于 Kset。令 $\Omega\subset G_\infty\times G_f$
+为紧集。投影 $\Omega_f$ 紧。
+对每个 $a\in\Omega_f$，开集
+$\{w:wa^{-1}\in K'\}=K'a$ 包含 a。
+紧性给有限子覆盖，其代表集合为 A。
+此处是左陪集 $K'a$，不需要 $K'$ 正规。
+无限位固定真实 polar decomposition 给的连续矩阵函数 $L_v$，
+满足 $g_v=k_v\exp L_v(g_v)$，且 $k_v$ 属于定义 Cartan
+距离的紧部分，$L_v(g_v)$ 属于允许的切空间。
+Hilbert--Schmidt 范数
+$\|L_v\|_{\rm HS}=(\sum_{i,j}|(L_v)_{ij}|^2)^{1/2}$
+连续。有限位右乘 $(1,a)^{-1}$ 不改变无限位坐标。
+由紧性，取 $r_v\ge0$ 使 $\|L_v(g_v)\|_{\rm HS}\le r_v$
+对 $\Omega$ 恒成立。
+Cartan 距离是允许分解的范数下确界，真实分解是一个见证，
+故不超过此半径。于是
+\[
+ \Omega\subset\bigcup_{a\in A}\{w:w(1,a)^{-1}\in
+                 {\rm Om}(I,r,K')\}.
+\]
+证明给出真实 OmCover 的数学机制。
+保留 Kset 开性及真实 polar decomposition 的连续选择、
+切空间识别作为输入；并非声称紧集本身位于一个有限位陪集。
+
+\chapter{不定酉范数与零负指标分支}
+\label{ch:unitary-norm-679}
+固定 IUnfold.lean 的 opn_ge_one、opn_eq_one_of_definite、
+normGeOne_holds、normPow_holds。
+设 $J=J^*=J^{-1}$ 为 n 阶对角符号矩阵，$n\ge1$，
+$T^*JT=J$。于是 $JT^*JT=1$，
+由 Euclidean 算子范数的次乘性及 $\|T^*\|=\|T\|$，
+\[
+ 1=\|1\|\le \|J\|^2\|T\|^2=\|T\|^2.
+\]
+故 $\|T\|\ge1$。若所有符号为正，则 $J=1$，
+$T^*T=1$，T 为等距算子，范数恰为1。
+令 $N(g)=\prod_v\|g_v\|$，$q_*=\max_v q_v$，
+$D=4n^2\sqrt{2q_*}$，其中 $q_v$ 是真实负符号数。
+有限乘积给 $N(g)\ge1$。
+若 $q_*\ge1$，则 $D\ge4n^2$，从而
+$N(g)^{4n^2}\le N(g)^D$。
+若 $q_*=0$，各无限位均正定，$N(g)=1$，
+两幂均为1（即使 $D=0$）。
+不可在零负指标情形直接声称 $4n^2\le D$；
+源码确实使用两分支。维数正性也是 $\|1\|=1$ 的条件。
+
+\chapter{Gram 行列式与真实 tau1 的运输}
+\label{ch:tau-transport-680}
+固定 IUnfold.lean 的 sum_sq_mulVec_le、
+size_subOfEq_le_pl、tauTrans_holds。
+若 $\|Y_vw\|^2\le c_v\|w\|^2$，$c_v\ge1$，
+对 n 行 j 列坐标矩阵 A 有
+$0\preceq A^*Y_v^*Y_v A\preceq c_v A^*A$。
+若 $A^*A$ 奇异，取其非零核向量，则两个 Gram 矩阵均奇异，
+行列式均零；若正定，以 $(A^*A)^{-1/2}$ 共轭，
+所得 Hermitian 特征值均在 $[0,c_v]$，
+因此
+$\det(A^*Y_v^*Y_v A)\le c_v^j\det(A^*A)$。
+实际 height 的有限位因子在相同 latSet 下不变，
+乘上各无限位的 Gram 行列式，得高度倍数
+$(\prod_v c_v)^j$。实际 size 是高度的
+$1/(2fj)$ 次幂，$f>0,j>0$，故
+\[
+ {\rm size}_{x}(s)\le(\prod_v c_v)^{1/(2f)}
+                         {\rm size}_{x'}(s').
+\]
+在 $x'=x(g,1)$ 时有限位格子不变，真实 coordV\_mul'
+给从 $x'$ 到 x 的矩阵 $Y_v=g_v$，不是其逆。
+取 $c_v=\|g_v\|^2$，倍数为 $P=N(g)^{1/f}\ge1$。
+对每个 $s'$ 有相应 s；取下确界，
+$u_x\le P u_{x'}$，其中 $u_x=\inf_s {\rm size}_x(s)$。
+此处需非空子模族和非负下界；
+源由 reduction\_theory 的 tau1 正性排除空族。
+真实 $\tau_1(x)=\min(1/2,u_x)$，故
+\[
+ \tau_1(x)\le\min(1/2,Pu_{x'})
+                 \le P\min(1/2,u_{x'})=P\tau_1(x').
+\]
+第二个不等式按 $u_{x'}\le1/2$ 或相反分支直接成立。
+保留真实 ht、coordV、subOfEq 的格子识别和
+reduction\_theory 的非空、连续与正性，不用抽象符号代替它们。
+
+\chapter{从局部格点计数到 MultPoly 的统一常数}
+\label{ch:multpoly-681}
+固定 IUnfold.lean 的 multPoly_of、multPoly_holds_of''。
+实际 LatCount、DistTri 给在 Om 上的重数界
+$C_{\rm Om}(r)\tau_1(x)^{-k}$，$k=4n^2f$，
+$C_{\rm Om}\ge0$。用第678章有限覆盖、
+第677章有限并及右运输，得到
+$m_\Omega(x)\le |A|C_{\rm Om}(r)\tau_1(x)^{-k}$。
+对紧集 CC，空集时断言平凡；否则连续正函数 tau1
+在 CC 取到正最小值 m。固定 $c\in CC$、$x=c(g,1)$。
+第680章给 $m\le\tau_1(c)\le \tau_1(x)N(g)^{1/f}$，
+两端正，故
+\[
+ m_\Omega(c(g,1))\le
+ \frac{|A|C_{\rm Om}(r)}{m^k}N(g)^{k/f}
+ \le \frac{|A|C_{\rm Om}(r)}{m^k}N(g)^D .
+\]
+最后用第679章，包括完全正定分支。
+所以真实 MultPoly 的常数与 $c,g$ 无关，
+只依赖两个紧集及固定群数据。若 A 空，则原集合空。
+该估计是条件于真实局部计数、三角分解、reduction\_theory
+与 OmCover 的纸面重构；源码将这些供给通过
+multPoly\_holds\_of'' 和 omCover\_holds 接入。
+不以有限位格点计数的结论反推其自身。
+
+\chapter{固定双曲框的紧稳定子及列评价界}
+\label{ch:compact-frame-column-682}
+固定 SCompact.lean 的 frame_expand_lemma、frame_bounded、
+frame_compact、hv_compact、hinf_compact、hFinite_holds、
+piU_norm、colBound_of。
+令 Hermitian 空间有双曲框 $e_i,f_i$，
+$\langle e_i,f_j\rangle=\delta_{ij}$，
+各 e、各 f 内部配对为零；另有正交的非零范数向量 z，
+以及正定正交归一框 $w_j$，总数为 n。
+配对采用第一变量共轭线性。任一线性关系分别与
+$f_i,e_i,z,w_j$ 配对，所有系数均为零；
+维数相等故这些向量成基。具体展开为
+\[
+ y=\sum_i\langle f_i,y\rangle e_i+
+ \sum_i\langle e_i,y\rangle f_i+
+ \frac{\langle z,y\rangle}{\langle z,z\rangle}z+
+ \sum_j\langle w_j,y\rangle w_j.
+\]
+保持 Hermitian 形式且固定 e、f、z 的 g 保持其正交补，
+在那里是通常酉算子。每个 $gw_j$ 的坐标平方和为1；
+故在原框下矩阵系数一致有界，固定变基给标准矩阵系数
+的统一上界。稳定条件是有限维矩阵空间的闭条件，
+而保持非退化形式保证可逆；由 Heine--Borel 得紧性。
+实际 hv\_compact 由真实 rv、crd 与 hJ 的配对识别
+送入各无限位；有限乘积给 Hinf 紧。
+支撑于 Hinf 的 Haar 测度在其紧集上有限，
+故 ambient 全空间的该测度也有限。
+
+另一方面固定列 T，假设实际双陪集集
+$\mathcal C=\iota_F(H(\mathbb Q))\backslash H_f/K_u$ 有限，
+选代表 $s_c$。评价泛函 $\ell_c(\xi)=T(\xi)(1,s_c)$
+在有限维 $V_\pi$ 上连续。对 $h=\iota_F(\gamma)s_c\kappa$，
+真实列等变条件给
+\[
+ T(\xi)(1,h)=\psi_K(\kappa)
+             \ell_c(\pi(\iota_\infty(\gamma)^{-1})\xi).
+\]
+因 $|\psi_K|=1$ 且 $\pi$ 保内积，
+$|T(\xi)(1,h)|\le \|\ell_c\|\|\xi\|$。
+统一取 $M=\sum_{c\in\mathcal C}\|\ell_c\|$，即 ColBound。
+必须保留 ClassFin；Hinf 紧性并不推出有限 adelic
+双陪集有限，更不推出 SCompact 的有理点紧商。
+
+\chapter{权函数的不变性、可测性与截面积分}
+\label{ch:weight-weil-683}
+固定 IUnfold.lean 的 nuInf_left、wt_left、wt_meas、
+weightMeas_holds、ae_NH、weil_bound、prod_bound，
+以及 WuDecay.lean 的 normInf、nuInf、N1、WuWeighted。
+设 $S_\infty$ 为真实子群，
+$\nu(x)=\inf_{t\in S_\infty}N(tx)$。
+单位元提供有限上界，且第679章给下界1。
+对 $s\in S_\infty$，映射 $t\mapsto ts$ 是双射，
+故 $\nu(sx)=\nu(x)$。每个 $x\mapsto N(tx)$ 连续，
+其任意族下确界上半连续，因为严格次水平集是开集的并。
+由此 $\nu$ Borel 可测。
+实际 $W(sx)=\psi_\infty(s)\pi(s)W(x)$，
+字符单位模及表示保内积给 $\|W(sx)\|=\|W(x)\|$；
+真实 psiR\_norm 证明指数中实部为零。
+于是有限非负权 $w(x)=\nu(x)^D\|W(x)\|$ 可测且左 S 不变。
+
+保留真实 SinfSection：对每个紧集 C 存在可测
+$a:G_\infty\to[0,1]$、$B<\infty$，使
+\[
+ \int a(nhx)\,d\mu_N(n)d\mu_H(h)\le B
+\]
+对每个 x 成立，并且每个 x 有 $t\in S_\infty$，
+使所有 $c\in C\cap S_\infty$ 满足 $a(ctx)=1$。
+这是两个共同量词的要求，不只是存在局部截面。
+若实际 Weil 商积分公式成立，且 $\mu_N,\mu_H$
+分别支撑于 N、H（几乎处处均在 S 内），则
+\[
+ \int_{G_\infty}w(x)a(x)\,dx
+ \le B\int w(x)\,d\nu_Q(x).
+\]
+证明：Weil 公式将左端化为商积分及 S 纤维积分，
+实际 S 测度由乘法推送的接口给相应不等式；
+在 N、H 支撑上 $w(nhx)=w(x)$，提出有限常数 $w(x)$，
+再用截面纤维积分界。非负积分及 Tonelli 允许先使用
+扩展实值积分，不预设待证的可积性。
+由 WuWeighted，右端有限。此处不从 WuReprod
+或连续性单独推出 WuWeighted，后者是独立衰减条件。
+
+\chapter{真实 IUnfold 的加权主和及剩余义务}
+\label{ch:iunfold-majorant-684}
+固定 IUnfold.lean 的 iUnfold_of、iUnfold_holds_of'，
+InHHCut.lean 的 IUnfold、iFinite_of 及 InHHFinal.lean。
+令 $S_A=S_\infty\times S_f$ 为实际旗标稳定子，
+$\Gamma_S=Srat$。真实 SCompact 要求紧集 CS，使
+$S_A\subset\Gamma_S CS$。这不由严格可测基本域存在推出。
+固定 T、紧 Ω 和实际基本域 F。
+由紧开层 K2，集合
+$CC=\{c(1,x_u k):c\in CS,k\in K2\}$ 紧；
+有限位投影 $C_f=\{c_f x_u k:c\in CS,k\in K2\}$ 紧且开：
+其为开集 $c_f x_u K2$ 的并，因此可测且 Haar 测度有限。
+取 MultPoly 在 Ω、CC 上的常数 C 与 ColBound 常数 M，
+必要时用非负部分替换。真实 Ph 在无分解处为零；
+若 $y_f=nhx_u k$，由 PsiUnit、层字符单位模及 ColBound，
+$|{\rm Ph}_T(y)|\le M\|W(y_\infty)\|$。
+取 $t\in S_\infty$ 使 $N(ty_\infty)<\nu(y_\infty)+1\le2\nu(y_\infty)$。
+由 SCompact 将 $(t^{-1},nh)=\sigma c$，
+$\sigma\in\Gamma_S,c\in CS$，则
+$y=\sigma c(1,x_u k)(ty_\infty,1)$。
+左重数不变及 MultPoly 得
+$m_\Omega(y)|{\rm Ph}_T(y)|\le K_0w(y_\infty)$，
+其中 $K_0=\max(C,0)2^D\max(M,0)$。
+
+注意上述 t 不必满足截面条件。
+另用 SinfSection 选 $t'$，对 $C={\rm pr}_\infty CS$，
+将 $(t'^{-1},nh)=\sigma' c'$；因双方属于 S，
+$c'_\infty\in S_\infty$。
+于是 $z=\sigma'^{-1}y$ 的有限坐标在 $C_f$，
+无限坐标为 $c'_\infty t' y_\infty$，满足 $a(z_\infty)=1$，
+并有 $w(z_\infty)=w(y_\infty)$。
+定义非负可测
+$\Psi(z)=K_0w(z_\infty)a(z_\infty)\mathbf1_{C_f}(z_f)$。
+上述 z 是有理稳定子轨道中一项，故逐点有
+\[
+ m_\Omega(y)|{\rm Ph}_T(y)|\le\sum_{\gamma\in\Gamma_S}\Psi(\gamma y).
+\]
+无分解时左端零亦成立。由实际可数性、左 Haar 和基本域，
+Tonelli 展开右端积分得到
+\[
+ \int_F m_\Omega|{\rm Ph}_T|\le
+ \int_{G_A}\Psi
+ \le K_0\mu_f(C_f)B\int w\,d\nu_Q<\infty.
+\]
+此为真实 IUnfold 的加权主和机制，非预设其结论；
+源 iFinite\_of 再将 SratFund、MultPoly、WuDecay、
+PhWellDef 与 IUnfold 拼合。
+当前读到的 SCompact.lean 末尾仅定义 SCompactC、
+SinfSectionC；不能凭文件名或同名 Prop 断言二者已经证明。
+下一批查找这两个全称接口的实际供给、ClassFin、
+PsiUnit、WuWeighted、真实 Weil 公式及传递依赖。
+KerSide、hpin、GoodOp、分歧秩、CutUp/adm2、
+第211章等秩反例的完整隔离均未完成。
+未重读原 PDF，未独立 Lean kernel replay、公理审计或
+XeLaTeX 编译；最终 GRH 尚未由本中文稿独立证明。

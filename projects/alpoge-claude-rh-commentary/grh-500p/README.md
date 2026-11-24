@@ -723,3 +723,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零三批：第669—676章
 
 新增八章：669 CM 整范数隔离；670 迹对偶及统一分母；671 有理点离散；672 紧开稳定子及可数陪集；673 第二可数性；674 环上旗标稳定子及 Srat；675 严格可测基本域；676 FoldReadyX 与 Bessel 接口更新。主入口第19—676章，共658章，前18章未合订。本批固定8个 Lean 文件，见 [LEAN-SOURCE-AUDIT-85.md](LEAN-SOURCE-AUDIT-85.md)。已定位真实 foldReadyX_holds、sratFund_holds 供给并展开主要数学机制；紧 Cset、有限 adele 编码及实际拓扑实例的底层证明仍保留。未完成同名 Lean BesselUnfold 实现、KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百零四批：第677—684章
+
+新增八章：677 折叠重数四运输；678 紧集的有限位陪集及 Cartan 半径；679 不定酉算子范数；680 Gram 行列式与 tau1 运输；681 MultPoly 统一常数；682 紧稳定子及列评价；683 权函数与截面积分；684 IUnfold 加权主和。主入口第19—684章，共666章，前18章未合订。本批固定6个 Lean 文件，详见 [LEAN-SOURCE-AUDIT-86.md](LEAN-SOURCE-AUDIT-86.md)。已给出 MultPoly、ColBound、IUnfold 的条件式纸面机制，保留真实 LatCount/DistTri/ReductionTau、polar、ClassFin、SCompact、SinfSection、PsiUnit、WuWeighted、PhWellDef、Weil 及其他底层供给；特别是 SCompactC 与 SinfSectionC 的定义不能冒充存在性。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
