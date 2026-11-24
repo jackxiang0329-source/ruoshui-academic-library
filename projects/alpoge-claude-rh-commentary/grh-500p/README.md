@@ -699,3 +699,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第九十七批：第621—628章
 
 新增八章：621 饱和及商度数；622 度数超模性；623 短向量与有界余体积有限性；624 最大增量斜率及有限上确界；625 最大最小斜率；626 HN 临界阈值；627 HN 多边形度数；628 无穷位度量扭曲。主入口第19—628章，共610章，前18章未合订。本批固定14个 Lean 文件，见 [LEAN-SOURCE-AUDIT-79.md](LEAN-SOURCE-AUDIT-79.md)。格子超模性、极值达到、截断多边形与统一平移的纸面机制已展开，保留 Minkowski 经典定理、PlaceSplit、PlLat、GramBlock 及真实 BesselId、分歧秩公式、CutUp/adm2 等算术几何输入。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十八批：第629—636章
+
+新增八章：629 Minkowski 实基精确插值；630 离散整数基实独立；631 真实 realization 与整数秩；632 无穷位投影；633 实复包与块维数；634 分块 Gram 界；635 余体积和高度归一化；636 Bessel 核及行列字典。主入口第19—636章，共618章，前18章未合订。本批固定9个 Lean 文件，见 [LEAN-SOURCE-AUDIT-80.md](LEAN-SOURCE-AUDIT-80.md)。已展开 PlaceSplit、PlLat、GramBlock 的纸面数学机制；保留经典数域基础、实际 majAt/HtGram 识别、KerSide、BesselUnfold、真实行列字典、分歧秩与 CutUp/adm2 等几何供给。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
