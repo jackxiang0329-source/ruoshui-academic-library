@@ -48,6 +48,6 @@
 * 第211章反例保留。固定第205–212章 blob 6a344dc632a8d6b7d2404a15bfcb7bae17d8d828；从终端名称搜索命中不能证明反例隔离。待运行 proof-term 工具并复核实际语义。
 * 现有 main.tex 是历史全稿/资料附录入口（19–708）。新 closure-main.tex 为主链入口。历史编号与交叉引用先保持，不删旧文件。第677–684与685–692的范数、tau、MultPoly、列界、IUnfold 主题重叠；前者的 Cartan 覆盖与后者的截面构造不完全重复。仅将两组完整材料作为主链附录引用，不宣称整批无依赖或删除独有部分。
 * 第1–18章未合订，不能把690章视为完整稿。所有终端依赖尚未遍历，不给闭合率。源码 P 级归约与 Lean 验证严格分列。
-* 经典函数方程及 Gamma 无零点采用精确 Mathlib 声明：DirichletCharacter.LFunction_changeLevel、DirichletCharacter.IsPrimitive.completedLFunction_one_sub（由源码 hψ'.completedLFunction_one_sub 调用）、Complex.Gammaℝ_ne_zero_of_re_pos、riemannZeta_one_sub、riemannZeta_zero、DirichletCharacter.LFunction_modOne_eq。纸面对应参见 NIST DLMF §25.15(ii) 式25.15.5、§25.4 式25.4.1、§5.2(i)。深层文献引用须另核对定理的假设、版本及精确归一，不以书名代替证明。
+* 经典函数方程及 Gamma 无零点采用精确 Mathlib 声明：DirichletCharacter.LFunction_changeLevel、DirichletCharacter.IsPrimitive.completedLFunction_one_sub（由源码 hψ'.completedLFunction_one_sub 调用）、Complex.Gammaℝ_ne_zero_of_re_pos、riemannZeta_one_sub、riemannZeta_zero、DirichletCharacter.LFunction_modOne_eq。纸面对应参见 NIST DLMF §25.15(i) 式25.15.4–5、§25.4 式25.4.1、§5.2(i)。深层文献引用须另核对定理的假设、版本及精确归一，不以书名代替证明。
 
 下一优先级：展开 J2 的 Top.every_character_of_green_v_win 与 nonempty_hyps_definite_side_of_closed_bound，再与旧第564、579–588章逐项映射；并行追踪 G1 的几何 realization 与 theta lift 两条输入。只有取得终端依赖图后才可判定旁支。不另增加编号章。
