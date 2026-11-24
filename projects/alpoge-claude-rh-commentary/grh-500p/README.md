@@ -655,3 +655,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十六批：第533—540章
 
 新增八章：533 非零目标精确 Gauss 计数；534 单位目标及二元边缘秩密度；535 秩一范数计数与残余商；536 解析 Euler 极限的经典留数论证；537 零 Euler 测度与不表示；538 BaseOne 与整体半值；539 等秩块测度及 DensEq；540 VWin 计数拼合。主入口第19—540章，共522章，前18章未合订。固定16个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-68.md](LEAN-SOURCE-AUDIT-68.md)。第536章利用标准 Dedekind zeta 简单极点及正留数给独立纸面极限存在性，含有限分歧修正，未验证其已接入上游 Lean。第211章未经修正的等秩反例仍有效。保留 BaseOne 的 Tate/PsiSide/Ratio/LSide/ThetaId、局部整数模型、theta 块分解、CountI/II/III/V/Z、ThmHV/ThmBab、vwin_of_joint 及其他终端依赖。未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十七批：第541—548章
+
+新增八章：541 同核字符轨道及总量；542 CountI 两种接口；543 CountZ 与长度正规化；544 CountVs 圆分固定域次数；545 CountIV 逐层损失及 CountII/III/V 接口；546 有限例外窗口避让；547 ThmBab/ThmHV 同一窗口；548 VWin 误差吸收及量词。主入口第19—548章，共530章，前18章未合订。固定26个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-69.md](LEAN-SOURCE-AUDIT-69.md)。确认实际 U3.countI(CorGK) 与 HV.countI(CorG) 不同，401 为高度参数而非零点界。保留 CorGK、KatoTwoW、秩三/秩四自守提升、coefIndep、abstract_count、PropZ、sumIn、PartA/B、TowerBound、WinPair 构造及 VWinAt 到 EveryCharacter 的实质依赖。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
