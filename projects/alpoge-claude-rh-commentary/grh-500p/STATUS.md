@@ -550,3 +550,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第五十七批：第301—308章
 
 新增八章：301 Lie 切空间、有限指数与形式指数；302 稀疏 Lie 谱、幂等元及标量对角；303 Lie 包络半单性、幂等元共轭及初等因子；304 形式指数专门化和跨循环谱分离；305 Key 的完整矩阵代数拼合与 DivWCoreLac；306 CountCore 的 Hilbert–Schmidt 界和 CountGen；307 局部小范数谱截取；308 依赖验收。主入口第19—308章，共290章，前18章未合订。与第293–295章合并，在经典代数几何及有限维代数定理输入下，纸面重构 DivWCoreLac（含 Struct/Key、DenseAlg/FinDense、determinant/ProdGen）；真实 SenWLac/LacBridge 与 HTRichEx 的 p-adic Hodge 输入仍待独立核验。CountGen 的维数估计已重构；真实 GlobOp/Planch、Cover/Sep、FamEx/FamWt、CoverExists/Breuil–Kisin、权一几何、严格 Siegel–Weil 局部首项、VWin 及最终公理依赖尚未闭合。第211章等秩反例保留，未确认传递依赖。未执行独立 Lean replay，未确认 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-39.md](LEAN-SOURCE-AUDIT-39.md)。
+
+## 第五十八批：第309—316章
+
+新增八章：309 Tate 分级稳定子空间；310 Hodge–Tate 余特征标进入 Zariski 闭包；311 LacBridge 与双数微分；312 球面密度及 Hall–Littlewood 平均；313 有限支撑 Plancherel 与 Haar 常数；314 Small 精确零集与全局截取；315 Cover/Sep 水平覆盖及统一分离；316 Count 拼合及依赖验收。主入口第19—316章，共298章，前18章未合订。在经典 Tate 非零扭曲不变量、de Rham/Hodge–Tate 比较和实际 HTRichEx/JumpCard 输入下，SenWLac/LacBridge 的纸面桥接已贯通；真实几何数据仍待构造。球面 Plancherel、Small、Cover/Sep、Count 的数学机制已在明确经典定理及局部整体模型条件下推导，核验 RFormula 的精确方向。真实 FamEx/FamWt、CoverExists/Breuil–Kisin、权一几何、Siegel–Weil 局部首项、VWin 及最终公理依赖尚未闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-40.md](LEAN-SOURCE-AUDIT-40.md)。
