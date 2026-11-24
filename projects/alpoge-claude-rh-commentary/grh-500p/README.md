@@ -719,3 +719,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百零二批：第661—668章
 
 新增八章：661 有理点子群与可数性；662 异常集零测及不变性；663 可测代表；664 真实 ext0；665 右正则商测度；666 L2 共轭及行空间；667 Bessel 可积性；668 BesselUnfold 条件式纸面接口。主入口第19—668章，共650章，前18章未合订。本批固定8个 Lean 文件，见 [LEAN-SOURCE-AUDIT-84.md](LEAN-SOURCE-AUDIT-84.md)。真实 rr_rep_eq_rep、全局 a.e. 延拓与 L2 star 已核对；在真实七项前提及 FoldReadyX/Haar 条件下已给出 BesselUnfold 两结论的纸面推导，未完成同名 Lean 实现及无条件拓扑供给。KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍保留。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百零三批：第669—676章
+
+新增八章：669 CM 整范数隔离；670 迹对偶及统一分母；671 有理点离散；672 紧开稳定子及可数陪集；673 第二可数性；674 环上旗标稳定子及 Srat；675 严格可测基本域；676 FoldReadyX 与 Bessel 接口更新。主入口第19—676章，共658章，前18章未合订。本批固定8个 Lean 文件，见 [LEAN-SOURCE-AUDIT-85.md](LEAN-SOURCE-AUDIT-85.md)。已定位真实 foldReadyX_holds、sratFund_holds 供给并展开主要数学机制；紧 Cset、有限 adele 编码及实际拓扑实例的底层证明仍保留。未完成同名 Lean BesselUnfold 实现、KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
