@@ -1,0 +1,317 @@
+% Batch 67: regularity, logarithmic obstruction, prism lattices and OE descent.
+\chapter{Kummer coboundary 的有限指数下降与 Frobenius 修正}
+\label{ch:kummer-transfer-381}
+固定 IwasawaDecomposition/KummerNotCoboundary.lean 的 exists_full
+及 SatakeParameters/ExistsKummerFracCoboundaryFullGalois.lean。
+令 $B$ 为含 $\mathbb Q_p$ 的整域，$G$ 作用于 $B$ 并固定 $\mathbb Q_p$，
+$T:G\to B$ 满足 $T(sg)=T(s)+s(T(g))$。
+对有限指数子群 $H$，若 $h(b)-b=T(h)$ 对所有 $h\in H$ 成立，
+设 $F(g)=g(b)-T(g)$，则 $F(gh)=F(g)$，且
+$s(F(g))=F(sg)+T(s)$。故在左陪集集合 $G/H$ 上定义
+\[
+ b_*=\frac1{[G:H]}\sum_{gH\in G/H} F(g).
+\]
+左乘 $s$ 置换陪集，给 $s(b_*)-b_*=T(s)$。
+不要求 $H$ 正规；指数在 $\mathbb Q_p$ 非零，即使被 $p$ 整除亦可逆。
+完全相同的证明适用于 $\operatorname{Frac}(B)$，因为作用唯一延拓。
+若初始等式为 $xg(y)-g(x)y=xg(x)T(g)$，$x\ne0$，
+先取 $b=y/x$，再平均，最后写 $b_*=y_*/x_*$ 并清分母。
+这正是两条实际源定理，而非仅将原环版本用于分式。
+原环另一条证明还用如下 Frobenius 修正：
+若 $T(g)=c(g)t$、$\varphi(t)=pt$、$\varphi$ 固定 $\mathbb Q_p$、
+$\varphi$ 与 Galois 交换，则 $\varphi(b_*)-pb_*$ 是 $G$ 不变量。
+当 $G=G_{\mathbb Q_p}$ 且 $B^G=\mathbb Q_p$，记该差为 $a$，
+取 $\widetilde b=b_*+a/(p-1)$，即
+$\varphi(\widetilde b)=p\widetilde b$，Galois 差不变。
+若另有单位 $1+p$ 的 Kummer period $y$（源 exists_unit_period），
+同样修正为 Frobenius 特征 $p$。
+源 NoLogTheta.main 给常数 $a_0,s_0\in\mathbb Q_p$，
+使 $(\widetilde b-a_0)/t,(y-s_0)/t$ 的 de Rham 像在 $\operatorname{Fil}^0$。
+若 $\alpha a_0+\beta s_0=0$，则
+$(\alpha\widetilde b+\beta y)/t$ 是 Frobenius 不变量且在 $\operatorname{Fil}^0$；
+真实 fundamental intersection 给它属于 $\mathbb Q_p$。
+取 Galois 差得到两个 Kummer cocycle 与 $\chi-1$ 的线性关系。
+真实 kummer_indep 排除此关系除非 $\alpha=\beta=0$。
+然而 $\mathbb Q_p^2\to\mathbb Q_p$ 的线性映射
+$(\alpha,\beta)\mapsto\alpha a_0+\beta s_0$ 必有非零核，矛盾。
+这一原环路径的末段已经复原，但单位 period、NoLogTheta.main、
+fundamental intersection 与 Kummer 独立性尚未独立审完，
+不能由平均本身宣布非 coboundary。
+
+\chapter{对数不在晶体分式域中的闭包障碍}
+\label{ch:log-obstruction-382}
+固定 SatakeParameters/ClosEqZeroOfMulMem.lean、
+LogPeriodCongruenceBdr.lean、AinfAdjoinBetaImageDivBetaPow.lean、
+BetaImageDeRhamPlusDvdOfLAdicResidues.lean。
+令 $R$ 是整域，$p$ 在 $R$ 可逆，$\pi\ne0$，$\bigcap_n\pi^nR=0$，
+$S\subset R$ 为子环。设 $\pi^i\mid s$ 且 $s\in S$
+蕴含 $s=\pi^is'$、$s'\in S$；并设若对每个 $k$
+存在 $s_k\in S$ 使 $\pi\mid y-p^ks_k$，则 $\pi\mid y$。
+记 $\overline S=\bigcap_n(S+\pi^nR)$，是子环。
+给 $u$ 满足源对数同余：对每个 $m\ge1$，存在 $s\in S,\epsilon=\pm1$，
+\[
+ p(p^{m-1}u-s)\equiv\epsilon\pi^{p^m}\pmod{\pi^{2p^m}}.
+\]
+若 $a\in\overline S$ 且 $p^ra u\in\overline S$，先证 $a/p\in\overline S$。
+给精度 $n$，取 $m=r+n+1,M=p^m\ge n$。
+则 $a(p^{r+n}u-s)$ 在 $\overline S$，且
+$a(p^{r+n}u-s)\equiv\epsilon\pi^M a/p\bmod\pi^{2M}$。
+从闭包选 $s_1\in S$ 逼近到 $2M$ 精度，
+故 $\pi^M\mid s_1$。由整除反映 $s_1=\pi^M s_2$、$s_2\in S$；
+消去正则 $\pi^M$ 得 $a/p\equiv\epsilon s_2\bmod\pi^M$。
+因此 $a/p$ 在闭包，且 $p^{r+1}(a/p)u=p^rau$。
+迭代得 $a/p^k\in\overline S$ 对所有 $k$。
+若 $a\ne0$，由分离性选最大 $i$ 使 $a=\pi^i a_1$，
+$\pi\nmid a_1$。取 $s\in S$ 逼近 $a/p^k$ 至 $i+1$ 精度，
+$\pi^i\mid s$，故 $s=\pi^is'$ 且 $s'\in S$。
+消去 $\pi^i$ 得 $\pi\mid a_1-p^ks'$；由残值检测得 $\pi\mid a_1$，
+矛盾。因此 $a=0$。
+在实际模型，$\varpi^\flat$ 的 untilt 为 $p$，
+$\beta=([\varpi^\flat]-p)/p\in A_{\inf}[1/p]$，
+$\pi$ 为其 $B_{\rm dR}^+$ 像，$S$ 为 $A_{\inf}[\beta]$ 的像。
+真实 $\ker\theta=(p-[\varpi^\flat])$ 及局部化后的核/filtration 模型
+给整除反映：若 $\beta c=a+\beta b$，$a\in A_{\inf},b\in A_{\inf}[\beta]$，
+则 $\theta(a)=0$，所以 $a=-p\beta a'$，消去 $\beta$ 得
+$c=b-pa'\in A_{\inf}[\beta]$；重复即幂整除。
+若仅在 de Rham 中整除，先借真实 quotient 反映回 $A_{\inf}[1/p]$。
+残值检测由 $\theta(S)\subset\mathcal O_{\mathbb C_p}$，
+故 $|\theta(y)|\le p^{-k}$ 对所有 $k$，从而 $\theta(y)=0$。
+对 $u=\log(1+\pi)$ 的同余，取 $M=p^m$，
+$s=\sum_{1\le j<2M,j\ne M}(-1)^{j-1}(p^{m-1}/j)\pi^j\in S$，
+因为这些 $j$ 的 $p$ 赋值至多 $m-1$。
+截断 log 中唯一例外项为 $j=M$，乘 $p^m$ 的系数为 $\pm1$，
+即上面的同余；$2M$ 次及更高项在目标理想中。
+固定 DivPowerEnvelopeMemAinfAdjoinBeta.lean：每个 $\theta$ 核元
+为 $-p\beta a$，其除幂为 $(p^n/n!)(-\beta a)^n\in A_{\inf}[\beta]$。
+真实 AcrisMemBetaAdicClosureAinfAdjoinBeta.lean 利用
+IsCrisP.bdd：每个精度 $n$ 有统一 $N$，使 $p^N$ 倍任意 Acris 元的
+de Rham 像模 $\pi^n$ 可由 $A_{\inf}$ 逼近。
+把任意 Acris 元写成未完成除幂元加 $p^N z$，即得其像属于 $\overline S$。
+注意 $p$ 在 $B_{\rm dR}^+$ 是单位，不能把 $p$ 进收敛自动认作 $\pi$ 进收敛；
+上述真实有界逼近不可省略。
+固定 KummerNotFrac.lean 的 not_frac：若 $y=xu$ 于 $B_{\rm dR}$，
+$x,y\in B_{\rm cris}$、$x\ne0$，用共同 $t^N$ 清分母得
+$a=t^Nx$ 与 $au=t^Ny$ 的 Acris 像都在 $\overline S$。
+由闭包障碍得 $a=0$，与 $x,t$ 非零矛盾。
+若分式域中的 Kummer coboundary 存在，用第381章平均至全 Galois 群；
+实际 log ratio 的 Galois 律给同一差，故两者之差在 $B_{\rm dR}^G=\mathbb Q_p$。
+于是 $u$ 将在 $B_{\rm cris}$ 的分式域中，矛盾。
+这是强版本非 coboundary 的条件式数学证明，
+仍依赖真实 log ratio、Acris 有界逼近及 $B_{\rm dR}$ 不变量。
+
+\chapter{扭曲平移下的有理函数不变量及 period 正则性}
+\label{ch:st-regular-383}
+固定 SatakeParameters/TwistedShiftFixedRatioConstDomain.lean。
+设 $L$ 为特征0域，群作用 $\sigma_g$，
+在 $L[X]$ 上作用为 $A_g f=\sigma_g(f)(X+\tau_g)$。
+假设不存在 $b\in L$ 使 $\sigma_g(b)-b=\tau_g$ 对所有 $g$ 成立。
+若非零 monic 多项式 $q$ 固定且次数 $n>0$，
+比较 $X^{n-1}$ 系数 $c$，有 $\sigma_g(c)+n\tau_g=c$，
+从而 $b=-c/n$ 是禁止的 coboundary，矛盾。
+非 monic 固定多项式的首项系数固定，可归一为 monic，
+故也必为常数。
+若有理函数 $f=P/Q$ 固定，先在 $L[X]$ 约分使 $\gcd(P,Q)=1$、
+$Q$ monic。等式 $QA_gP=(A_gQ)P$ 给 $Q\mid A_gQ$；
+同次数同首项系数，故 $A_gQ=Q$。
+所以 $Q=1$，且 $P$ 固定亦为常数；零函数直接。
+因此 $L(X)^G=L^G$。
+对整域 $B$，取 $L=\operatorname{Frac}(B)$；
+第382章强非 coboundary 排除 $L$ 中的解。
+若 $P/Q$ 固定，写常数为 $d'/d$，$d\ne0$，
+恢复 $dP=d'Q$ 及 $d\sigma_g(d')=\sigma_g(d)d'$。
+真实 FontaineFormalismOfRegular.lean 的 fracInv：
+在 $B_{\rm dR}$ 中该比值属于 $K$，由真实 TensorInj，
+若不属于最大未分歧域，则 $1,c$ 线性独立，
+而 $b'-cb=0$ 会强制 $b=0$。故 $c\in K_0$。
+固定 SatakeParameters/IsUnitOfStableLine.lean：
+若 $P\in B[X]$ 非零且 $A_gP=\lambda_gP$、$\lambda_g\in\mathbb Q_p$，
+设次数 $n>0$，求导 $n-1$ 次得 $uX+v$ 且 $u\ne0$，
+仍具有相同半不变量特征（平移与导数交换）。
+比较系数得 $\sigma_g(u)=\lambda_gu$，
+$\sigma_g(v)+\lambda_gu\tau_g=\lambda_gv$。
+真实 $B$ 的 LineUnit 条件给 $u\in B^\times$，
+于是 $-v/u\in B$ 是 coboundary，矛盾。
+故 $P$ 为常数，再用 LineUnit 得单位性。
+这恢复 stRegular 的域、分式不变量、稳定线单位性三项；
+真实 $B$ 的 TensorInj、Regular、比较同构与非 coboundary 输入仍需验收。
+不由原环非 coboundary 单独推断有理函数不变量。
+
+\chapter{de Rham 分级不变量与有限过滤常数提升}
+\label{ch:fil-const-384}
+固定 InertiaEigenvalues/ConstOfInvariantMod.lean。
+设 $B_{\rm dR}$ 的过滤为 $\operatorname{Fil}^a=t^a B_{\rm dR}^+$，
+$G_K$ 保持过滤，$\sigma_g(t)=\chi(g)t$。
+则 $\operatorname{gr}^a$ 由 $t^{-a}$ 后取 theta 识别为
+$\mathbb C_p(a)$，即 $\sigma$ 作用带 $\chi^a$ 的扭曲。
+真实 Tate 不变量输入为
+$(\mathbb C_p(a))^{G_K}=0$ 若 $a\ne0$，及
+$\mathbb C_p^{G_K}=K$。故对 $x\in\operatorname{Fil}^a$ 且
+$g(x)-x\in\operatorname{Fil}^{a+1}$，若 $a\ne0$，其分级类为0，
+取常数 $c=0$；若 $a=0$，分级类来自 $K$，
+取真实系数域嵌入的 $c\in K$，则 $x-c\in\operatorname{Fil}^1$。
+这里要求该系数嵌入与 theta 相容、Galois 固定，并且
+$K^\times$ 的 filtration 阶为0。
+对一般整数 $a,b$，若 $b\le a$，取0即可。
+若 $b>a$，从 $x$ 开始逐级推进 $a,a+1,\dots,b-1$。
+若已有 $c_m\in K\cap\operatorname{Fil}^a$、
+$x-c_m\in\operatorname{Fil}^m$，则其 Galois 差仍在
+$\operatorname{Fil}^b\subseteq\operatorname{Fil}^{m+1}$。
+由分级结论找 $d_m\in K\cap\operatorname{Fil}^m$，
+$x-c_m-d_m\in\operatorname{Fil}^{m+1}$。
+取 $c_{m+1}=c_m+d_m$，仍在 $\operatorname{Fil}^a$。
+有限步得到 $x-c_b\in\operatorname{Fil}^b$。
+这补齐第377章常数修正的准确输入与证明，特别当 $a=1$ 时
+$c_b=0$；当 $a<0$ 时并不要求 $x$ 初始已整。
+保留真实 graded_invariants（Tate 的 $\mathbb C_p$ 扭曲不变量）
+及 period 过滤比较，不把其当作由形式分级等式自动推出的结论。
+
+\chapter{Witt 幂级数局部化 PID 与 Eisenstein 格基}
+\label{ch:eisenstein-lattice-385}
+固定 InertiaEigenvalues/IsPrincipalIdealRingWittPowerSeriesAwayPrime.lean、
+HomogeneousIdeals/IsPrincipalIdealRingOfIsLocalization.lean。
+设 $S=O[[X]]$、$O$ 为完备 DVR，$p$ 为素元。
+标准交换代数给 $S$ Noether、正则局部、维数2、UFD，
+极大理想 $(p,X)$。局部化 $R=S[1/p]$ 仍为 Noether UFD，
+其素理想对应 $S$ 中不含 $p$ 的素理想；
+唯一高度2素理想为极大理想，含 $p$，故 $\dim R\le1$。
+$(X)$ 在 $R$ 中仍为非零真素理想，故 $\dim R=1$。
+任意非零理想 $I$ 有有限生成元，取其最大公因子 $g$，
+则 $I=gJ$。若 $J$ 真，选极大理想 $\mathfrak m\supset J$；
+非零 $\mathfrak m$ 含不可约元（分解任意非零元），
+由 UFD 及维数1，$\mathfrak m$ 等于该不可约元生成的素理想，
+与 $J$ 的生成元无公共不可约因子矛盾。因此 $I=(g)$。
+这里使用标准正则局部环 UFD 定理；不将 $R$ 错认作 $K_0[[X]]$。
+固定 InertiaEigenvalues/ExistsBreuilKisinEisensteinLatticeBasis.lean：
+给 $Y\in M_{d,m}(S)$、$e=E^n\ne0$，在 $R^d$ 取
+$L=YR^m+eR^d$。PID 子模自由，包含 $eR^d$，故秩为 $d$。
+取列基矩阵 $X_b$。由生成及坐标表示得到
+$X_b=YQ_b+eR_b,\ Y=X_bQ_b',\ X_bX_b'=eI$。
+选同一 $k$ 使 $Q=p^kQ_b,R_0=p^kR_b,Q'=p^kQ_b',X'=p^kX_b'$
+均在 $S$；令 $X=YQ+eR_0=p^kX_b$。
+由局部化单射，
+\[
+ XX'=p^{2k}E^nI,\qquad X=YQ+E^nR_0,\qquad
+ p^{2k}Y=XQ'.
+\]
+由非零标量阵，过分式域有 $X'X=p^{2k}E^nI$，
+再由单射回到 $S$。这完整复原源的五矩阵关系；
+$d=0$ 或 $m=0$ 时同一格定义有效。
+特别纠正第379章不够精确的反向关系，真实关系是
+$X'Y=E^n Q'$，由 $p^{2k}X'Y=X'XQ'$ 消去 $p^{2k}$ 得出。
+此章消除了该格基存在性的额外假设。
+
+\chapter{兼容 prism 近似与矩阵 change-of-basis 无极点}
+\label{ch:prism-no-pole-386}
+固定 InertiaEigenvalues/ExistsBreuilKisinLiftCompatibleBdRPrisms.lean。
+对整数 $z\in\mathcal O_K$，定义 Good$(z)$ 为：
+存在 $a\ge0,s\in S$ 使 $s$ 的 de Rham 像模 $\operatorname{Fil}^n$
+等于 $p^a z$，且每对 prism 映射 $f,g$ 有指数 $b$ 使
+$f(E)^n\mid p^b(f(s)-g(s))$。
+指数 $b$ 可依赖映射对；$a,s$ 不依赖映射对。
+若 $z,w$ 有这样的 $a,s$ 和 $a',s'$，
+乘积取 $ss'$、指数 $a+a'$；和取 $p^{a'}s+p^as'$、指数 $a+a'$。
+prism 同余的乘积由
+$f(ss')-g(ss')=f(s')(f(s)-g(s))+g(s)(f(s')-g(s'))$，
+取两指数的和即可；和同理。
+真实 Witt 常数映射相等及 section 相容给常数 Good，
+第355章近似根 $q\equiv p^aX\bmod E$ 及
+approxRoot_sub_uniformizer_mem_filP 给 $X\bmod E$ 的 Good。
+Weierstrass 除法给每个 $z$ 的有限多项式表示，
+于是由和、积封闭得到全部 Good。
+保留实际 prism 映射的 Witt/模理想相容与近似根的 uniformizer 比较。
+固定 InertiaEigenvalues/BreuilKisinChangeOfBasisNoPoleAtE.lean。
+给 $Y=s\operatorname{diag}(E^{n_i})$ 及第385章格基关系，$n=2N,c=2k$。
+对任一对 $f,g:S\to B$，$g(E)=v f(E)$（两者生成同一理想）。
+在 $D=B/(f(E)^n)$ 中记 $F,G$ 为诱导映射。
+有 $F(E)^n=G(E)^n=0$。取统一 $b$ 使
+$p^bG(s)=p^bF(s)$（有限矩阵项取最大）。
+于是
+$G(X)=G(s)\operatorname{diag}(F(E)^{n_i})
+\operatorname{diag}(\bar v^{n_i})G(Q)$。
+而 $p^cF(s)\operatorname{diag}(F(E)^{n_i})=F(X)F(Q')$，
+$F(X')F(X)=0$。故直接代入得到
+\[
+ p^{b+c}F(X')G(X)=0 .
+\]
+反映回 $B$ 即 $f(E)^{2N}$ 逐项整除
+$p^{b+c}f(X')g(X)$。不需要 $B$ 无零因子，也未在 quotient 中消去 $p$。
+因此实际 seed\_nopole 在上述真实 prism 输入下成立。
+与第379章过滤估计接合：$X'Y=E^{2N}Q'$ 给
+$X's$ 第 $i$ 列 filtration 阶至少 $N+h_i$，
+因为 $n_i=N-h_i$ 且真实 $E$ 像为 uniformizer。
+减去近似误差（阶 $2N\ge N+h_i$）后再乘适配逆基，
+得到反向阶数 $N$；前向估计见第379章。
+这补齐基本 modification 的格基及 no-pole 代数部分，
+仍不以此断言真实 Hodge 比较已经独立完成。
+
+\chapter{OE 的饱和、剩余 Laurent 域与非齐次 Frobenius 下降}
+\label{ch:oe-inhomogeneous-387}
+固定 InertiaEigenvalues/BreuilKisinOEModPrimeLaurentField.lean、
+BreuilKisinOEStabilityProperties.lean、LadicDescentStepToOE.lean、
+TiltInvariantMemReductionOfFrobeniusEquation.lean。
+记 $W=W(\mathbb C_p^\flat)$、$u=\operatorname{evW}(X)$ 为单位，
+$O=OE=\{w:\forall n,\exists m,s\in S,y\in W,\ u^mw=s^{ev}+p^ny\}$。
+模 $p$ 剩余像正是 $\mathbb F_q((X))$ 的真实嵌入：
+必要性取 $n=1$；充分性用 $u^{-m}s^{ev}$ 作精确代表。
+任意非零 Laurent 级数的首个非零系数给 $X^k$ 乘形式幂级数单位，
+故该剩余像为域。若 $pw\in O$，在精度 $n+1$ 有
+$u^mpw=s^{ev}+p^{n+1}y$，模 $p$ 得 $s^{ev}=0$。
+真实剩余评价单射给 $s=ps'$，消去 $p$，故 $w\in O$。
+闭性由定义：若 $w-v\in p^nW,v\in O$，合并该精度的同余即可。
+Frobenius 保持 $O$，因 $\varphi(u)=u^p$、评价相容且 $\varphi(p)=p$。
+FixFlat 固定 $u$ 与 Witt 常数，利用 $[x]$ 进分离及截断，
+固定所有评价的 $S$ 元；从定义模 $p^n$ 消去 $u^m$，
+再用分离性得到固定 $O$ 的全部元素。
+若 $w\in O$ 在 $W$ 可逆，其非零剩余元有逆于剩余域，
+选 $v\in O$ 使 $wv=1-pz$；饱和性给 $z\in O$。
+$v\sum_{j<n}(pz)^j$ 在 $O$ 且模 $p^n$ 等于 $w^{-1}$，
+闭性给 $w^{-1}\in O$。
+对有限族 $x_j$ 满足 $x_j=\sum_i\varphi(x_i)c_{ij}+b_j$、
+$c_{ij},b_j\in O$，并且 FixFlat 固定 $x_j$，
+在剩余 tilt 上取两个在剩余 Laurent 域一致的映射 $i_1,i_2$，
+差 $D_j=i_1(\bar x_j)-i_2(\bar x_j)$ 满足
+$D_j=\sum_i D_i^p i_1(\bar c_{ij})$，非齐次项完全消去。
+若目标非零环，其特征为 $p$（由源域映射）；零环平凡。
+为使用第351、353章，取共同 $m$ 清除 $\bar x_j$ 的 tilt 分母，
+令 $y_j=x_\flat^m\bar x_j$ 整。对在 $\mathbb F_q[[X]]$ 一致、
+并使 $x_\flat$ 成单位的两映射，延拓到 tilt 分式域
+（rank-one valuation 的任意非零元整除某 $x_\flat^N$）。
+它们在 Laurent 域一致，故 $y$ 的两拷贝差满足 Frobenius 方程，
+系数多乘公共单位 $x_\flat^{m-mp}$。
+张量积中清有限分母给第351章的 $u^hD_j=\sum D_i^pc_{ij}$ 形式。
+完备 perfect 赋值点的一致性由第353章 FixFlat 匹配和 $x_j$ 不变性得到。
+应用 all-powers 检测、线性回缩和 tilt 分离性，$y_j$ 落在
+$\mathbb F_q[[X]]$ 的像，故 $\bar x_j$ 落在剩余 Laurent 域。
+这里需真实剩余 tilt 线性回缩及注入，不能从 FixFlat 不变性单独推出。
+选 $v_j\in O$ 匹配剩余，写 $x_j=v_j+px'_j$。
+则 $px'_j$ 固定，消去 $p$ 得 $x'_j$ 固定，并且
+\[
+ x'_j=\sum_i\varphi(x'_i)c_{ij}+b'_j,\quad
+ pb'_j=b_j-v_j+\sum_i\varphi(v_i)c_{ij}.
+\]
+右端在 $O$，饱和性给 $b'_j\in O$。迭代同一系数系统，
+得到 $x_j$ 对全部精度的 $O$ 近似，再由闭性得 $x_j\in O$。
+此为实际非齐次 ladic descent step 和 invariant_phi_solution 的完整机制，
+在第351、353章的真实基础模型与剩余回缩输入下成立。
+
+\chapter{局部闭性证明链的依赖验收与下一层核查}
+\label{ch:local-closure-audit-388}
+本批完成有限指数 coboundary 平均、闭包对数障碍、
+扭曲平移分式不变量及稳定线单位性、有限过滤常数修正、
+Eisenstein 格基及矩阵 no-pole、OE 非齐次下降的数学重构。
+第382章的强非 coboundary 在真实 log ratio、Acris 有界逼近、
+Fontaine theta 及 de Rham 不变量条件下成立，亦蕴含原环非 coboundary；
+第381章独立原环路径的 NoLogTheta/Kummer independence 尚未审全，
+不能说两条源证明均独立闭合。
+第385--386章补齐第379章基本 modification 的格基和 no-pole，
+真实 prism 相容的 uniformizer 近似仍需核查。
+第387章补齐此前非齐次 OE 下降的代数机制，
+保留实际 residueTilt 回缩、tilt 与 Witt 结构及 FixFlat 点匹配的基础输入。
+后续须验证 Tate 分级不变量的真实调用、Bcris TensorInj/Regular、
+unit log、Kummer 因子 log、Acris 有界逼近及真正的局部 period 构造；
+随后继续权一几何、HTRichEx、严格 Siegel--Weil 局部首项、
+VWin 与终端公理依赖。固定源码中已找到这些具体接口，
+不能将标准命名本身当作独立证明。
+第211章反例保留，仍未确认最终传递依赖。
+本批未执行独立 Lean kernel replay 或 XeLaTeX 全量编译，
+最终 GRH 尚未独立证明。
