@@ -711,3 +711,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第一百批：第645—652章
 
 新增八章：645 正向自守等变；646 逆向构造及系数双射；647 Riesz 对偶列；648 双陪集代表与稳定子；649 代表无关内积及列字典等距；650 紧集乘数有限与可测；651 FoldBound 与绝对收敛；652 加权平方可积。主入口第19—652章，共634章，前18章未合订。本批固定16个 Lean 文件，见 [LEAN-SOURCE-AUDIT-82.md](LEAN-SOURCE-AUDIT-82.md)。真实平方可积界 aJI≤aI² 已展开，保留基本域积分接口、复双陪集展开、BesselUnfold、KerSide、hpin、分歧秩及 CutUp/adm2。第211章反例完整传递隔离未完成；未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第一百零一批：第653—660章
+
+新增八章：653 基本域 a.e. 计数；654 横截面积分；655 双陪集重编号；656 非负双陪集展开；657 复数四部分；658 混合预算与内积；659 单级数绝对主和 L2 与 Bessel 桥接；660 真实 BesselUnfold 接口核对。主入口第19—660章，共642章，前18章未合订。本批固定10个 Lean 文件，见 [LEAN-SOURCE-AUDIT-83.md](LEAN-SOURCE-AUDIT-83.md)。已展开非负与复双陪集积分证明，并给出一般 L2 函数的条件式单级数展开；真实 ext、star、基本域及可测代表的接口识别尚未完成，不声称已证明 Lean BesselUnfold。KerSide、hpin、分歧秩、CutUp/adm2、第211章反例完整传递隔离仍保留。未重读原 PDF，未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
