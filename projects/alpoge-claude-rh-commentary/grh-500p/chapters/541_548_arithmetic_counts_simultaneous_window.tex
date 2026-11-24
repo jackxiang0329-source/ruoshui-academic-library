@@ -77,6 +77,86 @@ oneCharU 使用 KatoTwoW、rigIUE、rigII_a、
 admissible_typeI_even_level、automorphy 等。
 本章不将这些实质秩三定理视为已证。
 
+\section{同核轨道的统一赋值证书与双素数拼合}
+固定虚二次数域 $K$、正整数 $e,N$ 及 $H\le U_N=(\mathbb Z/N\mathbb Z)^\times$。
+源 \texttt{PropGK} 要求先选非零整数 $D_p$，再对所有 $l\ne p$、
+代数闭包和系数环量化；不能先选择 $l$ 再构造 $D_p$。
+下面把源 \texttt{FPropGKU.lean} 与 \texttt{CorGSumLog.lean} 的组合分开。
+\begin{lemma}\label{lem:counti-orbit-transfer-542}
+设 $O$ 为整环，$\iota:O\hookrightarrow\mathbb C$ 为环嵌入，
+且存在 $O$ 值字符 $\psi_0$ 的核为 $H$。
+则复合 $\iota$ 给全部核为 $H$ 的 $O$ 值字符与全部核为 $H$ 的
+复值字符的双射，二者数目为 $\varphi([U_N:H])$。
+\end{lemma}
+\begin{proof}
+嵌入保持核及逐点等式，故映射单射。
+商群 $U_N/H$ 通过 $\psi_0$ 嵌入有限复单位根群，因而循环。
+记其阶 $m=[U_N:H]$。每个忠实复字符必为 $\iota\psi_0$ 的某个
+与 $m$ 互素的整数幂；该幂已有 $O$ 值原像 $\psi_0^j$，故满射。
+当 $m=1$ 时取唯一平凡字符。不同核的字符不得并入同一轨道。
+\end{proof}
+\begin{lemma}\label{lem:counti-valuation-542}
+设 $l$ 为素数，$D\in\mathbb Z\setminus\{0\}$，
+有限族 $a_i\in\overline{\mathbb Q}_l\setminus\{0\}$ 满足
+$|D|_l\le\prod_i|a_i|_l$，其中 $|l|_l=l^{-1}$。
+则 $\sum_i v_l(a_i)\le v_l(D)$。
+\end{lemma}
+\begin{proof}
+所有范数为正实数，取 $-\log_l$，它严格递减，且乘积变为和。
+由 $v_l(a)=-\log_l|a|_l$ 立得结论。
+空族时乘积为1，左侧为0，仍成立。
+不要求各 $a_i$ 的赋值为非负整数；只有 $D$ 的赋值是非负整数。
+\end{proof}
+假设 NumberU3U 提供 $D_p$ 的高度界以及对任意同构类不重复的
+可容许表示族的非消失与范数乘积下界。
+OneCharU 为每个字符给有限长度及一组表示，组内同构类不重复，
+其正规化长度至多相应迹差赋值和的两倍。
+由引理\ref{lem:counti-orbit-transfer-542} 将系数环的非空轨道
+双射至固定复字符轨道；对每个字符分别选该有限表示族。
+NumberU3U 的乘积估计必须覆盖整族同时选择，而非只覆盖单个字符。
+令 $a_i$ 为这些迹差，以引理\ref{lem:counti-valuation-542} 求和，得到
+\[
+ \sum_{\psi\in\operatorname{orb}_l H}V_n(\psi,e)\le2v_l(D_p).
+\]
+这里严格保留 $l\ne p$、GD 见证及相同的迹目标。
+迹目标由 Frobenius 在模 $N$ 单位群及 $l$ 进圆分字符上的取值确定，
+源 \texttt{frob\_val}、\texttt{t\_eq} 另负责该识别。
+上述推导不供应迹差非消失或表示族存在性。
+
+\begin{proposition}\label{prop:counti-two-primes-542}
+假设 PropGK，取不同合格辅助素数 $p,p'$，有限剩余特征素数集 $S$，
+每个 $l\in S$ 具有 GD 轨道见证。设
+$F=c_5\varphi([U_N:H])(N(e+1))^A$。
+则所有相应长度有限，并且
+\[
+ \sum_{l\in S}\log l\sum_{\psi\in\operatorname{orb}_l H}V_n(\psi,e)
+ \le 2F(\log p+\log p').
+\]
+\end{proposition}
+\begin{proof}
+空集时直接成立。否则见证保证 $e\ge1$，由 PropGK 取得
+两个非零整数 $D_p,D_{p'}$，满足 $\log|D_r|\le F\log r$。
+将 $S$ 分成 $S_1=S\setminus\{p\}$ 和 $S_2=S\cap\{p\}$。
+第一支用 $D_p$，第二支用 $D_{p'}$，因为 $p\ne p'$。
+两支分别排除无穷长度。对任意非零整数 $D$ 及有限素数集 $T$，
+由唯一素因子分解，$\prod_{l\in T}l^{v_l(D)}\mid |D|$，故
+$\sum_{l\in T}(\log l)v_l(D)\le\log|D|$。
+应用于两支，左侧至多 $2\log|D_p|+2\log|D_{p'}|$，即所求。
+该估计也适用于 $|D_r|=1$，不需将两个整数假定互素。
+\end{proof}
+这是 CorGK 的常数2，而非旧 CorG 的常数4。
+结合本章前段的同核分组与第541章的 Euler 函数总量，
+恢复 CountI 的统一指数；仍依赖 PropGK 的真实非零整数供给。
+\paragraph{深层前件边界。}
+实际 \texttt{KatoTwoW} 只对满足 Used、权 $2e+1$ 的新形式附着
+及 WitAQ 球面见证的对象，断言 $W$ 与 $W\otimes\theta$ 两支
+Bloch--Kato Selmer 消失。它不等价于任意扭曲的消失。
+\texttt{FOneCharU.lean} 先换到非分歧系数环并用 coefIndep 传回，
+再用 model\_upper、vlen\_le 及两点形状和刚性建立表示族与长度界。
+系数单射本身不能推出 coefIndep，表示非消失也不由上述赋值引理推出。
+因此 KatoTwoW、刚性、NumberU3U 的高度与非消失仍是待独立核验的实质责任；
+本节仅闭合其后的有限轨道与整数赋值组合。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。

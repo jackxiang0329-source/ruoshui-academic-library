@@ -705,3 +705,20 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 数学改动：以 W=Nt，VLe 已含 log l，外部指数 C1+3K+4。内部素数 l∈Bchi 固定，q0=chi.N（非辅助 q1），奇阶字符跨层并集大小≤q0，每字符全层预算 B+W^C4；其余逐项加权≤W^(2K)，K=max(C2,C5,C6)。降系数损失每层≤W^6，偶奇字符并集≤N，乘权后≤W^8。精确统一 C=C4+2K+9+lq0；合计有限坏处 A=C0+D+k0+k0D，D=ΣC_l。明确 CountV/CountVs 的互补分支。所有长度先排除 ∞ 后再正规化。上述为有限和、常数及逻辑量词的条件式证明，不宣称四类算术计数或其上游已证。HV.Core.of_four_alt 另有 Poitou–Tate、局部有限性与对偶、LemmaK、Ferrero–Washington、PropZ、ThmBcFree，内部还需 CountIV、Vs。后续优先核对 KatoTwoW、CountI 的刚性/同核轨道输入以及 redAll/降系数证明；未作 Lean 重放、全局公理审计或专家复核。
 
 编译：完整540章 XeLaTeX/latexmk 退出0，3页，内部引用真实解析；未见缺字、超宽行、未定义引用或重复标签。字体已嵌入、Unicode 映射通过；指定 Noto Serif CJK SC 家族但 PDF 内部 PostScript 名显示 JP，且斜体/倾斜字体有替代警告，不声称已解决全书简体字体。第二页已渲染目视检查。PDF SHA256 427de3ffab888980fea5f91cd1ec5d2021434a70296a391a54e23ec2a50d03cd；日志 SHA256 aa18a8003267f9048231fd7559543ef1d84ba6890e68febe413511de836265bb。只测试540章，不是全书编译。贡献仅为数学重构和审计，不声称证明 GRH。
+
+
+## 统一合稿阶段13（v0.128）：CountI 同核轨道及双素数赋值预算
+
+基线 b05b3a72178cd62391f1039a6214e44eb8f32c4a。追加第542章证明（不增章），541—548章合并文件 blob ce8e834963c48b9d404ddc25f38caf8fe23c2f1d。新增片段 blob 7eb414eb9aad16fb589e4a187a02aad1d1efe8cb 与本地编译一致。
+
+| 固定源（7cbf7a0） | blob | 核验内容 |
+|---|---|---|
+| FPropGKU.lean | 4887bdf435a54a8ab856102e15d60da39d041970 | orb_equiv、vl_bound、PropGK 的组合 |
+| FOneCharU.lean | 3560d196d696e5ebceded72e747a060392837b91 | oneChar_unramU、coefIndep、model_upper、vlen_le 及刚性前提 |
+| KatoTwoW.lean | 3d30a9b6d531fa4091c0b1fc60922672889b9c33 | Used、新形式附着及 WitAQ 的双 Selmer 消失声明 |
+| KatoUse.lean | f4c048cb3bf45f91461b536bae82636a22467ed3 | PropGK、CorGK 的真实量词 |
+| CorGSumLog.lean | 39005a0a8594b8cd96d19794ee58dd04cdd35f52 | 双辅助素数及整数对数预算 |
+
+两条引理分别证明非空同核轨道沿系数嵌入双射（用固定见证的整数幂），以及正范数乘积不等式取负对数的方向。PropGK 的整数 D_p 必须先于剩余特征 l、闭包、系数环及表示族选定。双素数命题按 l=p 与 l≠p 分组，分别使用 D_{p'}、D_p，不需两整数互素；常数2与源 CorGK 一致。不把整数赋值预算当作 NumberU3U 的非零证书供给。KatoTwoW 仅覆盖 Used、附着及 WitAQ 的双支结论；其自身、刚性、NumberU3U 非消失、coefIndep、Frobenius 迹目标识别仍待独立核验。非空轨道见证不可删除。redAll 上游尚未在本轮展开。
+
+局部 XeLaTeX/latexmk 退出0，2页；新增内部引用实际解析，无缺字、超宽行或重复标签；字体斜体替代警告仍在。第一页渲染目视检查。PDF SHA256 b15805e8c31952a8c4c6fbc838a3ecf2ef70c0dac068446493bc07d38cc30601，日志 SHA256 e274bc5a2b2ebcafd1b1692760fa29e8300c74ce8a2ad5445fe4a02f7badb4c1。仅测试新增片段，不是全章、全书或 Lean 编译。下一轮优先追踪 NumberU3U 的整族 Frobenius 非消失证书，及 KatoTwoW 的 twoS、WitAQ、LocQ 真实前件；不得用本节组合冒充深层证明。未完成 GRH 独立验证。
