@@ -21,3 +21,5 @@
 ## 尚未验收
 
 本次实际执行的是连接器读取后的独立程序化静态扫描，不宣称在远程工作树执行了 Python 脚本或 XeLaTeX。755条 build_review 仍为 pending；原题12、37缺页保持不补造。完整逐页原扫描复核、数学终审、PDF视觉验收未完成。
+
+新增仓库 GitHub Actions 双册编译工作流 `.github/workflows/selected-exercises-verify.yml`：相关源码推送触发，也可手动运行；分别构建两册、保留日志，双册均成功时上传 PDF 工件。工作流定义本身不等于运行成功；须查阅实际运行日志后才可更新 build_review。
