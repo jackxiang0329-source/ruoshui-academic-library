@@ -803,6 +803,29 @@ V=abc\int_0^1u(1-u^n)^{1/m}\dd u
 \]
 \end{lecturesolution}
 
+\begin{lectureproblem}{463}{62}{68}
+设 $0<a<b,\ 0<\alpha<\beta,\ 0<m<n$。在第一卦限由
+$z=(x^2+y^2)/m,\ z=(x^2+y^2)/n,\ xy=a^2,\ xy=b^2,\ y=\alpha x,\ y=\beta x$
+围成的立体 $\Omega$ 上计算 $\iiint_\Omega xyz\dd x\dd y\dd z$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $u=(x^2+y^2)/z,\ v=xy,\ w=y/x$，则
+\[
+x=\sqrt{v/w},\quad y=\sqrt{vw},\quad z=\frac{v(1+w^2)}{uw}.
+\]
+变换域为 $[m,n]\times[a^2,b^2]\times[\alpha,\beta]$，逆 Jacobian 绝对值为 $v(1+w^2)/(2u^2w^2)$（先对 $(v,w)$ 求平面 Jacobian $1/(2w)$，再乘 $|\partial z/\partial u|$）。故
+\[
+I=\frac12\int_m^n u^{-3}\dd u\int_{a^2}^{b^2}v^3\dd v
+\int_\alpha^\beta(w+2/w+w^{-3})\dd w.
+\]
+积分得到
+\[
+I=\frac{b^8-a^8}{32}\left(\frac1{m^2}-\frac1{n^2}\right)
+\left[(\beta^2-\alpha^2)\left(1+\frac1{\alpha^2\beta^2}\right)+4\log\frac\beta\alpha\right].
+\]
+所有参数为正，变换在内部光滑可逆且无奇点。
+\end{lecturesolution}
+
 \begin{lectureproblem}{464}{62--63}{68--69}
 设 $p_1,\ldots,p_n>0$，证明 Dirichlet 公式
 \[
@@ -828,4 +851,96 @@ I_n=I_{n-1}B(p_1,1+\sum_{i=2}^np_i).
 \end{lectureproblem}
 \begin{lecturesolution}
 $n=1$ 时显然。对 $n\ge2$ 令 $u=\sum_i x_i$，$x_i=ut_i$（$i<n$），$x_n=u(1-\sum_{i<n}t_i)$，其中 $0<u<1$，$t_i>0,\sum_{i<n}t_i<1$。Jacobian 绝对值为 $u^{n-1}$，权重变为 $u^{\sum p_i-n}\prod_{i<n}t_i^{p_i-1}(1-\sum t_i)^{p_n-1}$。角积分为 $\prod_i\Gamma(p_i)/\Gamma(\sum_i p_i)$：按首坐标缩放其余变量并应用 Beta 积分归纳即可（$n=2$ 为 Beta 定义）。径向积分即右式。由于 $f$ 有界且第464题的权重可积，换元与 Fubini 对有符号 $f$ 亦合法。
+\end{lecturesolution}
+
+\begin{lectureproblem}{466}{66--69}{72--75}
+设 $A=(a_{ij})$ 为实对称正定 $n$ 阶矩阵，$b\in\mathbb R^n,c\in\mathbb R$。令 $\delta=\det A,\ \Delta=\det\begin{pmatrix}A&b\\b^{\mathsf T}&c\end{pmatrix}$。证明
+\[
+\int_{\mathbb R^n}e^{-(x^{\mathsf T}Ax+2b^{\mathsf T}x+c)}\dd x
+=\frac{\pi^{n/2}}{\sqrt\delta}e^{-\Delta/\delta}.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+配方得
+$x^{\mathsf T}Ax+2b^{\mathsf T}x+c=(x+A^{-1}b)^{\mathsf T}A(x+A^{-1}b)+d$，其中 $d=c-b^{\mathsf T}A^{-1}b$。由分块消元 $\Delta=\delta d$。作平移及正交对角化，设正特征值 $\lambda_i>0$，则积分为
+\[
+e^{-d}\prod_{i=1}^n\int_{\mathbb R}e^{-\lambda_i t^2}\dd t
+=e^{-d}\pi^{n/2}\prod_{i=1}^n\lambda_i^{-1/2}.
+\]
+非负积分允许先截断再取极限，且乘积有限。由 $\prod_i\lambda_i=\delta$ 得所求。
+\end{lecturesolution}
+
+\begin{lectureproblem}{467}{70--72}{76--78}
+设 $f$ 在 $[0,1]^2$ 上为实值函数。对任意 $(a,b)$，令 $I(a,b)$ 为以该点为顶点、边与坐标轴平行、在该点左下方且包含于单位正方形的最大正方形，即边长 $\min(a,b)$。若 $\int_{I(a,b)}f=0$ 对所有 $(a,b)$ 成立，（1）是否必有 $f\equiv0$？（2）若 $f$ 连续，证明 $f\equiv0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+（1）否。例如在单个点取一、其余点取零的函数 Riemann 可积，任意子正方形积分为零，但非恒零。原书还给出在枚举的有理点 $P_k$ 上取 $1/k$、其他点取零的反例；其任意正阈值以上仅有限个点，故积分同为零。
+（2）记 $V(a,b)=\int_{[0,a]\times[0,b]} f$。每次从当前矩形右上角移除题设的最大正方形，留下边长 $(a-b,b)$（$a\ge b$）或 $(a,b-a)$（$b>a$）的原点矩形，积分不变。若过程终止，剩余面积为零；否则设剩余边长 $a_k,b_k$，其和每步减少 $\min(a_k,b_k)$，故 $\min(a_k,b_k)\to0$，而两边均不超过一，面积趋于零。由 $f$ 有界可知 $V(a,b)=0$。对任意子矩形，四个原点矩形积分相减得其积分为零。若 $f$ 某处非零，则连续性给出一个正面积子矩形上 $f$ 恒正或恒负且远离零，矛盾。
+\end{lecturesolution}
+
+\begin{lectureproblem}{468}{72--73}{78--79}
+设 $f$ 在 $[0,1]^2$ 上具有连续四阶偏导数，边界上为零，且 $|f_{xxyy}|\le M$。证明
+$\left|\iint_{[0,1]^2}f(x,y)\dd x\dd y\right|\le M/144$。
+\end{lectureproblem}
+\begin{lecturesolution}
+置 $w(t)=t(1-t)$。对任意 $u\in C^2[0,1]$ 满足 $u(0)=u(1)=0$，两次分部积分给出 $\int_0^1w u''=-2\int_0^1u$。对 $f$ 先在 $x$ 方向应用该式，随后在 $y$ 方向应用于 $f_{xx}$；因 $f(x,0)=f(x,1)=0$，沿边界的切向二阶导数 $f_{xx}(x,0)=f_{xx}(x,1)=0$。故
+\[
+4\iint f=\iint w(x)w(y)f_{xxyy}(x,y)\dd x\dd y.
+\]
+取绝对值并利用 $\int_0^1w=1/6$，得到 $|\iint f|\le M/(4\cdot36)=M/144$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{469}{73--74}{79--80}
+设 $f:[a,b]\times[c,d]\to\mathbb R$ 对每个固定的一个变量均为另一个变量的单调函数。证明 $f$ 在矩形上 Riemann 可积。
+\end{lectureproblem}
+\begin{lecturesolution}
+每个截面的单调方向即使随固定变量变化，函数仍有界：先用每个水平截面的两端值控制内部值，再用两条端点竖直截面的端值控制，故 $|f|\le M$，其中 $M$ 为四角绝对值最大值。将矩形等分为 $n^2$ 小矩形。每个小矩形的函数值介于其四角最小与最大之间（同理逐坐标控制），故振幅不超过四边端点函数值差绝对值之和。对每条固定网格横线，由单调性，全部相邻差绝对值之和不超过 $2M$；纵线亦然。每条网格边至多计两次，故全部振幅之和不超过 $8M(n+1)$。乘以小矩形面积 $(b-a)(d-c)/n^2$ 得上下和之差趋零，故可积。
+\end{lecturesolution}
+
+\begin{lectureproblem}{470}{74}{80}
+设 $a>0$，$f$ 在闭圆盘 $D=\{x^2+y^2\le a^2\}$ 上有连续一阶偏导数，并在圆周上为零。证明
+\[
+\left|\iint_D f\dd x\dd y\right|\le\frac{\pi a^3}{3}\max_D\sqrt{f_x^2+f_y^2}.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+记梯度模最大值为 $M$。沿每条半径应用一元微积分基本定理，从圆周值零出发得到 $|f(r\cos\theta,r\sin\theta)|\le M(a-r)$（$0\le r\le a$）。因此
+\[
+\left|\iint_D f\right|\le2\pi M\int_0^a(a-r)r\dd r=\frac{\pi a^3}3M.
+\]
+圆心处任取方向即成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{471}{74--75}{80--81}
+设 $\Omega=\{(x,y,z,u):x,y,z,u\ge0,\ x^2+y^2+z^2+u^2\le1\}$。分别用四维球坐标和两组平面极坐标计算
+\[
+\int_\Omega\sqrt{\frac{1-x^2-y^2-z^2-u^2}{1+x^2+y^2+z^2+u^2}}\dd x\dd y\dd z\dd u.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+四维径向积分的角系数在第一卦限为 $2\pi^2/16=\pi^2/8$（由第436题的球面面积公式及符号对称性），故积分为
+\[
+\frac{\pi^2}{8}\int_0^1r^3\sqrt{\frac{1-r^2}{1+r^2}}\dd r
+=\frac{\pi^2}{16}\int_0^1\frac{t(1-t)}{\sqrt{1-t^2}}\dd t
+=\frac{\pi^2}{16}(1-\pi/4).
+\]
+其中 $t=r^2$，最后两项积分分别为 $1,\pi/4$。
+另令 $(x,y)=(r\cos\theta,r\sin\theta)$、$(z,u)=(s\cos\phi,s\sin\phi)$，角均在 $[0,\pi/2]$，$r,s\ge0,r^2+s^2\le1$。两角积分给出 $\pi^2/4$，再设 $r=\rho\cos\psi,s=\rho\sin\psi$，$0\le\psi\le\pi/2$，得到面积因子 $rs\dd r\dd s=\rho^3\sin\psi\cos\psi\dd\rho\dd\psi$。角积分为 $1/2$，于是得到相同径向积分及结果。
+\end{lecturesolution}
+
+\begin{lectureproblem}{472}{75--77}{81--83}
+设 $f_i,g_i$（$1\le i\le m$）在 $[a,b]$ 上 Riemann 可积。证明
+\[
+\frac1{m!}\int_{[a,b]^m}
+\det[f_i(x_j)]_{i,j=1}^m\det[g_i(x_j)]_{i,j=1}^m\dd x
+=\det\left[\int_a^bf_i(t)g_j(t)\dd t\right]_{i,j=1}^m.
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $M_{ij}=\int_a^bf_i(t)g_j(t)\dd t$。将两个行列式按列展开；所有项均为独立变量的一元可积函数之积，故 Fubini 可用，有限求和可逐项积分。左边乘 $m!$ 后为
+\[
+\sum_{\sigma,\tau\in S_m}\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)
+\prod_{j=1}^m M_{\sigma(j),\tau(j)}.
+\]
+固定 $\sigma$，置 $\pi=\tau\circ\sigma^{-1}$，则符号乘积为 $\operatorname{sgn}(\pi)$，乘积变为 $\prod_i M_{i,\pi(i)}$。对 $\tau$ 求和即 $\det M$，再对 $\sigma$ 求和得 $m!\det M$，证毕。
 \end{lecturesolution}
