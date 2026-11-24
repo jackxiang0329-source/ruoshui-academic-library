@@ -1,0 +1,322 @@
+% Batch 99: exact height Gram, image quotient and column dictionary.
+\chapter{真实 Hermitian 度量及复矩阵的实化行列式}
+\label{ch:height-realification-637}
+固定 HtGram.lean 的 inner_realize、majAt_smul、
+det_realif、norm_det_gramPl。
+令 $f_v(x)=X_v^{-1}\sigma_v([x]_b)$，
+实际 majAt 为 $\langle f_v(x),f_v(y)\rangle_\mathbb C$
+（第一变量共轭线性）。实部恒等式
+$\Re(\bar zw)=\Re z\Re w+\Im z\Im w$ 逐坐标求和给
+\[
+ \langle\rho(x),\rho(y)\rangle_{\mathbb R}
+ =\sum_v\Re majAt_v(x,y).
+\]
+半线性给
+$majAt_v(ax,a'y)=\overline{\sigma_v(a)}\sigma_v(a')majAt_v(x,y)$。
+对列矩阵 B 的第 i 列为 $f_v(e_i)$，实际
+$gramPl_v=B^*B$，因此半正定；
+若 $e_i$ 在 K 上独立且 Xv 可逆，
+第615章的非零子式论证保证 B 满列秩，Gram 正定。
+无论 B 满秩与否，$\det(B^*B)$ 均为非负实数，
+故其复模长等于实部；不能对一般复矩阵作该替换。
+对任意 $j\times j$ 复矩阵 $G=A+iB_0$，
+设 $\mathcal R(G)=\begin{pmatrix}A&-B_0\\B_0&A\end{pmatrix}$，
+这里 A,B0 为实矩阵。令
+$U=\begin{pmatrix}1&1\\-i1&i1\end{pmatrix}$，
+块中的 1 为 j 阶单位矩阵。
+逐块计算
+\[
+ \mathcal R(G)U=U\operatorname{diag}(G,\bar G).
+\]
+$\det U=(2i)^j\ne0$，故取行列式并消去
+$\det U$，得
+$\det_{\mathbb R}\mathcal R(G)=\det G\overline{\det G}
+=|\det G|^2$。
+此式包括奇异 G 和 j=0（空行列式1），
+不要求 G 可逆或 Hermitian。实化行列式的乘法
+与嵌入矩阵的普通转置不可混淆。
+这恢复实际 det_realif 的源证明结构。
+
+\chapter{整数基嵌入与 Hermitian Gram 的 Kronecker 分解}
+\label{ch:height-gram-kronecker-638}
+固定 HtGram.lean 的 gmat、amat、bmat、
+gmat_eq、det_gmat、abs_det_amat。
+设全复数域 K，$p$ 个复无穷位，整数基指标 S
+有 $2p$ 个成员。$e_1,\ldots,e_j$ 为 K 独立族。
+写 $\lambda_{vs}=\sigma_v(\omega_s)$，
+$G_v=gramPl_v(e)$。真实整数基向量
+$\rho(\omega_s e_a)$ 的 Gram 矩阵满足
+\[
+ H_{(s,a),(t,b)}
+ =\sum_v\Re(\overline{\lambda_{vs}}\lambda_{vt}(G_v)_{ab}).
+\]
+这正是 gmat，而非对各位行列式简单求和。
+取 S 与 $P\times Fin(2)$ 的任意双射重编号，
+定义实矩阵 A 的第 s 列为所有 $\lambda_{vs}$ 的
+实虚坐标。令 $D=\bigoplus_v\mathcal R(G_v)$。
+对实系数 $x_{sa}$，定义
+$z_{va}=\sum_s\lambda_{vs}x_{sa}$。
+则 $x^{\mathsf T}Hx=\sum_v\Re(z_v^*G_vz_v)$；
+此式对真实 Hermitian G 成立。
+更一般的 gmat_eq 对任意 G 可由双线性形式
+$x^{\mathsf T}Hy=\sum_v\Re(z_v(x)^*G_vz_v(y))$
+逐项验证，故无需误用非对称矩阵的二次型唯一性。
+在相同坐标排序下，
+\[
+ H=(A\otimes I_j)^{\mathsf T}D(A\otimes I_j).
+\]
+源同时重编号行列，Gram 行列式不变。
+由 Kronecker 行列式
+$\det(A\otimes I_j)=(\det A)^j$
+（按第二指标重排即 j 个 A 的块对角），
+及第637章实化恒等式，
+\[
+ \det H=(\det A)^{2j}\prod_v|\det G_v|^2 .
+\]
+取非负平方根，得
+$\operatorname{covol}(\rho N)=|\det A|^j\prod_v|\det G_v|$。
+源 abs_det_amat 由 mixedEmbedding 的基本域体积
+及同一重编号得到 $|\det A|=2^{-p}\sqrt{|\mathrm{disc}K|}$；
+第635章已给出判别式矩阵的独立证法。
+这里实际 G_v 为 B*B，故可将绝对值替成实部。
+j=0 时所有空积为1。
+
+\chapter{HtGram 的精确高度公式与同秩指数修正}
+\label{ch:htgram-index-639}
+固定 HtGram.lean 的 htGram_of、factor_one，
+StatementPl.lean 的 HtGram 与 ht 定义。
+对 N 为 $\sum_a\mathcal O_K e_a$，
+$\omega_s e_a$ 组成整数基，理由是 K 独立性
+与整数环整数基的存在。真实 realization 单射
+保持整数基，第631章 PlLat 给离散性与整数秩。
+令 $D_K=|\mathrm{disc}K|>0$。
+第638章代入定义，
+\[
+ ht_X(N)=2^{pj}D_K^{-j/2}
+ (2^{-p}\sqrt{D_K})^j\prod_v\det(G_v)
+ =\prod_v\det(G_v).
+\]
+源 factor_one 对任意自然 p,j 及正 D_K，
+用实幂的加法律消去因子；D_K=0 不允许。
+实际结论写为 $\prod_v(\det gramPl_v).re$，
+因为 Lean 的复数行列式需明确取实部。
+若 N⊂L 且 L 有限生成、$rk_K L=j$，
+由 PlLat 两像同整数秩，故相对指数有限。
+$\rho$ 在 L 上单射，商
+$L/N\to\rho L/\rho N$ 为加法群同构；
+指数保持。第621章给
+$\operatorname{covol}\rho N=[L:N]\operatorname{covol}\rho L$。
+归一化因子仅取决于 K 与秩 j，因此
+\[
+ ht_X(L)[L:N]=\prod_v(\det gramPl_v(e)).re.
+\]
+不是把非自由 L 当作自由 N；
+必须保留有限指数修正，且 N⊂L 的方向不可逆置。
+j=0 时 N=L=0，指数1，高度1。
+这补足 height_gram_determinant 实际两个结论。
+此前第635章的自由模公式在此与 majAt 及
+gramPl 源定义逐项对应。仍未独立重放 Lean。
+
+\chapter{高度像公式的饱和核及商格子同构}
+\label{ch:htimage-saturated-kernel-640}
+固定 HtImage.lean 的 htImage_map_realize、
+htImage_of 前半。令 $\phi:V\to V'$ 为 K 线性映射，
+A 为有限生成整数环子模，$A_0=A\cap\ker\phi$，
+$I=\phi(A)$。由整数环 Noetherian 性 A0 有限生成，
+I 由 A 的有限生成元之像生成。
+真实框架矩阵为
+$M_v=X_v'^{-1}\sigma_v([\phi])X_v$。
+逐位实化得实线性 $\Phi=\bigoplus_v\mathcal R(M_v)$，
+使 $\Phi\rho(x)=\rho'(\phi x)$。
+此式直接从 $X_v X_v^{-1}=1$ 与域嵌入保矩阵乘法，
+并非仅由两个映射具有相同秩。
+记 L=ρA、N=ρA0、$U=\operatorname{span}_{\mathbb R}N$。
+因为 N 在 ker Φ 中，U 亦在其中。
+若 $\rho x\in L\cap U$，则 $\rho'(\phi x)=0$，
+由目标 realization 单射得 $\phi x=0$，
+所以 $\rho x\in N$。反向显然，故 N 饱和。
+此结论不需提前假设 ker Φ 与 U 在整个环境中相等。
+定义 $Q=P_{U^\perp}L$，由饱和商定理是离散格子。
+$\Phi P_{U^\perp}=\Phi$，故限制 $\Phi:Q\to\rho'I$。
+满射：每个 $\rho'(\phi x)$ 的原像
+为 $P_{U^\perp}\rho x$。
+单射：若 $q=P_{U^\perp}\rho x$ 且 Φq=0，
+则 x∈A0、ρx∈U，故 q=0。
+遂得真实整数格子同构，整数基可沿该同构运输。
+由秩公式 $rk_{\mathbb Z} Q=rk_{\mathbb Z} L-rk_{\mathbb Z} N$，
+以及 PlLat 的秩 d 倍关系，消去正数 d，得
+$rk_K A=rk_K A_0+rk_K I$。
+不要求 Φ 在整个实环境单射，也不把 Q 当作
+无度量的抽象商来计算余体积。
+
+\chapter{正交商的无穷位分解及高度像不等式}
+\label{ch:htimage-block-bound-641}
+固定 HtImage.lean 的 orthogonal_complement_place_split、
+span_quotient_lattice_eq、htImage_of 后半。
+设 S=span_R L，U=span_R N⊂S。
+由 PlaceSplit，$S=\bigoplus_v S_v$、
+$U=\bigoplus_v U_v$，$U_v\subset S_v$，不同位正交。
+对 $x=\sum_v x_v\in S$，
+$x\perp U$ 当且仅当 $x_v\perp U_v$ 对所有 v，
+因为对单个位向量的内积只取同位部分。
+故
+$S\cap U^\perp=\bigoplus_v(S_v\cap U_v^\perp)$，
+且块维数为 $\dim S_v-\dim U_v$。
+另一方面实包与投影交换，$span_R Q=P_{U^\perp}S$
+等于 $S\cap U^\perp$，因为 $U\subset S$。
+由第640章秩差及第633章每位维数，
+令 $s=rk_K I$，各块维数恰为 $2s$。
+实际 $a_v=opNormAt_v(\phi)=\|M_v\|$，
+实化在该位的范数与复欧氏范数相同。
+取 Q 的整数基 u（实独立由第630章），
+第634章 GramBlock 得
+\[
+ \det G(\Phi u)\le
+ (\prod_v a_v^{4s})\det G(u).
+\]
+由第640章同构，Φu 为目标格子整数基；
+取非负平方根给
+$\operatorname{covol}\rho'I\le(\prod_v a_v^{2s})\operatorname{covol}Q$。
+乘共同的正归一化因子
+$2^{ps}|\mathrm{disc}K|^{-s/2}$，
+并使用 $rk_K A-rk_K A_0=s$，
+得到实际
+\[
+ ht_{X'}(I)\le htQ_X(A,A_0)\prod_v a_v^{2s}.
+\]
+s=0 时 I=0、A0=A、Q=0，各高度为1；
+源自然指数的零次幂为1，包括 $a_v=0$，
+不在此分支取 $\log a_v$。
+s>0 则 φ非零，嵌入保非零矩阵及框架可逆给
+$a_v>0$；取对数并除以 ps，
+得到归一化斜率下界
+$-\log ht(I)/(ps)\ge-\log htQ(A,A_0)/(ps)-htMap(\phi)$，
+其中 $htMap=p^{-1}\sum_v\log(a_v^2)$。
+这与第619章的高度方向一致，并直接连接真实 HtImage。
+至此 PlLat、PlaceSplit、GramBlock 三个实际输入的
+纸面数学机制已经分别展开。
+
+\chapter{列字典的等变性与零步形式的正向构造}
+\label{ch:column-dictionary-into-642}
+固定 FlagMeasures/ColsSharpDictionary.lean、
+ColumnDictionaryIntoStepZeroForms.lean，
+及 FlagStabilizerTensors/ColDict.lean。
+真实 colDictL 是 dictA 限制到 Cu 的线性映射。
+记 $f_T(x)=shP(T)(x)$，实际 cols_sharp_dictionary
+由酉表示、单位模水平字符及 cols_sharp_abstract
+给
+\[
+ f_T(\iota_F(\gamma)x\kappa)
+ =\psi_K(\kappa)^{-1}\pi(\iota_I(\gamma))f_T(x).
+\]
+同时给若所有 x 的 f_T(x)=0 则 T=0，
+以及任意满足上述等变式的向量值函数
+均由某个 T 实现。不能由等变式单独推导后两项；
+它们使用 shP 与 inner_shP 的真实构造。
+colDictInto_of_levelMatch 先从 Tr 的 Witt 框架字段、
+有理及整数 adele 同构字段构造 WittX、IsAdeleIso，
+再用与共轭相容条件 hσ 得有限 adelic unitary
+乘法同构 Φ 及 RepF 识别 hΦ。
+transport_rational_points_stabiliser_frame
+提供有理点、稳定子与无穷位框架的相容关系。
+实际 LevelMatch 的第二字段给
+水平子群成员的双向对应与字符值相等；
+仅知道两个子群指数相等不足以替换。
+源 adForms_of_equivariant 使用上述条件及
+Tr.J_eqv、Tr.J_val 将 f_T 送入实际 adelic 零步形式 g。
+对类代表 $h_c$，实际 $Φ(h_c)=y_c h_0^{-1}$，
+故 $Φ^{-1}(y_c h_0^{-1})=h_c$。
+于是 colDictL(T)(c,z) 与 g 在类代表的限制一致，
+通过 $e_Y(e_Y^{-1}z)=z$ 或等价坐标识别
+消去往返的值空间重编号。
+实际 Mu0_iff 将目标 Mu0 表述为零步形式限制的像，
+所以该构造证明 ColDictInto。
+本章仅重构实际证明组装；WittX、hσ、
+adForms_of_equivariant 与有理点稳定子相容
+需要各自底层证明，不能由线性限制定义自动得到。
+
+\chapter{列字典单射、满射及真实固定针映射}
+\label{ch:column-dictionary-bijective-643}
+固定 FlagMeasures/ColumnDictionaryBijectiveOfLevelMatch.lean、
+ColDictCoreHolds.lean、ColDict.lean、KerJoinS.lean。
+实际 transportCoeffMap_bijective_onto_values
+给 Tr.J 单射与对指定值空间的满射。
+若 colDictL(T)=0，则逐类 c 与所有值坐标 z 为0；
+由于 eY 为双射且 J 单射，得 $f_T(h_c)=0$。
+transport_represents_classes_weight_one 给每个 x
+有表示 $x=\iota_F(\gamma)h_c\kappa$。
+第642章等变式遂给 $f_T(x)=0$，再用 hDet 得 T=0。
+因此 colDictL 单射；不需假设类代表个数恰等于维数。
+满射：任取 $\varphi\in Mu0$，由 Mu0_iff 取
+真实零步形式 g，使 $\operatorname{res}g=\varphi$。
+用同一个 Φ、水平子群对应 hKm、字符对应 hχ、
+有理点关系 hΓ 与 Tr.J_eqv 形成的 hπ，
+以及 J 的单射满射，调用 adForm_from_equivariant
+构造等变向量函数 $f$，使其经 J 与 Φ 的逆运输
+恢复 g。由 cols_sharp_dictionary 的 hOnto，
+存在 T 使 $f_T=f$。在每个 $h_c$ 处，
+$Φ^{-1}(y_ch_0^{-1})=h_c$，值坐标用 eY 重编号，
+遂得 $\operatorname{colDictL}(T)=\varphi$。
+这些是实际双射证明的不同方向，不能仅从
+正向 ColDictInto 与同维性（未证）推出满射。
+将 colDictL 的值域限制为 Mu0，用 Into 与 Bij
+得到真正线性同构 $C:Cu\simeq Mu0$。
+ColDictCore 的实际组装另需 hStab 与 ColReps，
+经 columnDictionary_isometric_of_representatives
+给内积保持；线性双射本身不是等距映射。
+实际 hpin 为 $I.eCu(x)=C^{-1}(s_Cu x)$，
+在 $x=s_Cu^{-1}(eMu(\psi))$ 处代入，
+利用 $C C^{-1}=1$ 得
+$colDictL(colS(\psi))=eMu(\psi)$，故 ColJoinS
+可取 W 为恒等。hpin 是独立相容条件，
+并非由 ColDictBij 单独保证。
+保留 transportCoeffMap、adForm_from_equivariant、
+ColsSharpAbstract、类代表及等距条件的实际来源。
+
+\chapter{折叠支配、Poincare 级数投影及 Bessel 展开边界}
+\label{ch:poincare-fold-bessel-boundary-644}
+固定 HaarTransversals/WuDecay.lean、
+UnitaryHaarProducts/InHHCut.lean 与 KerJoinS.lean。
+实际 FoldOK 不是仅对一个基本域的 L1 条件：
+它含 Srat 基本域存在、共同紧集 Ω0 含单位元、
+$a\ge0$，且对每个 T 和每个包含 Ω0 的紧 Ω
+有 IsFoldDatum；另对每个紧 Ω、每个 Srat 基本域
+要求 multiplicityLIntegral 有限。
+foldOK_of 从 PhReprod 取同一 Ω0,a，
+PhProps 给可测性和 Srat 不变性，
+复现不等式中的非负积分由
+$\Omega_0\subseteq\Omega$ 的积分单调性放大，
+IFinite 给基本域存在和全部乘数积分有限。
+不能把逐 T 选择依赖 T 的 Ω0,a 当作共同选择。
+实际 inHH_of 需要 FoldReadyX 的拓扑和离散子群、
+FundBridge、PoincareSeriesFinite 与 MemLp 定理，
+以及 PhProps、PhWellDef、PserMeas、PserRph、
+PhInt、两个卷积固定性和水平正规化。
+有限非负级数总和在 ENNReal 中不为 top
+才得到范数级数可和；由此绝对收敛的复级数可重排，
+不是由 Lean 的总定义 tsum 自动得到可和性。
+源 pser_right_K 从每一项的右水平等变性得到
+$P(y\kappa)=\chi_2(\kappa)P(y)$。
+若 $0<\mu(K_2)<\infty$、K2 可测，且
+$e(g)=1_{K_2}(g)\overline{\chi_2(g)}/\mu(K_2)$，
+由 $|\chi_2|=1$ 得
+\[
+ \int e(g)P(y(1,g))\,d\mu(g)
+ =\int_{K_2}P(y)/\mu(K_2)\,d\mu=P(y).
+\]
+这是 pser_Re 的真实归一化；零或无穷 Haar 体积
+均不能消去。无穷位卷积固定性另由 PserRph 输入。
+InHH 将可和性、代表无关性、MemLp 与投影固定
+合并；代表无关性仍用 poinc_indep 和左 Srat 不变。
+本轮未发现 KerJoinS 命名空间的 BesselUnfold
+无条件闭合证明。其接口仍需七项前提并同时输出
+IntegrableOn 与内积等式；不能将上述 Poincare
+平方可积或投影固定性直接替换为该展开。
+同名其他 Bessel unfolding 的局部或 theta 定理
+不能未经类型和测度识别就充当该接口。
+第636章 KerSide、KerJoinS、真实 BesselId
+继续保留展开、核恒等式、hpin 和行字典的供给义务。
+本批未完成真实分歧秩及 CutUp/adm2、
+第211章等秩反例完整传递依赖隔离。
+未重读原 PDF，未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译；GRH 尚未独立证明。
