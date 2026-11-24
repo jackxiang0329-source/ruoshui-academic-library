@@ -1,0 +1,301 @@
+% Batch 52: restricted LLC and residual admissibility.
+\chapter{实际 GoodCusp、CuspT 与完整 LLC 的范围区别}
+\label{ch:goodcusp-scope-261}
+固定源 IsRecTOfIsRec.lean 的 GoodCusp 精确为秩1，或局部域连续同构于
+$\mathbb Q_g$ 且 $x=y\otimes(\chi\circ\det)$，其中 $y^{K_1}\ne0$。
+若 $x$ 尖点，则 $y$ 也是尖点，因为字符扭曲是表示范畴自等价，
+在任意抛物根基上 $\det=1$，保持 Jacquet 模零性。
+这并非所有局部超尖点。固定源 RecTTransport.lean（blob 631f12febe08029e0d1d11139a704a6aaab367fb）
+的 CuspT 要求所有尖点的参数不可约、维数、实绝对值扭曲及中心字符绝对值；
+只在 GoodCusp 范围要求任意字符扭曲、中心字符精确值、对偶与目标一侧 Good 的单射。
+TypeAt 量词要求确有有限域尖点类型膨胀，故该处自然落在 GoodCusp。
+相对地 CuspLaws.lean 的完整 cusp LLC 有所有尖点与所有不可约 WD 的双射，
+完整扭曲、中心字符、对偶及 gamma 因子律。
+实际 cuspEx.lean（blob 3c2550dd844817d87bf5eacae0fb1498df8603b0）
+定义
+\[
+ r(x)=\begin{cases}r_0(x)&GoodCusp(x),\\
+ J_{\dim x}\otimes|\cdot|^{e(x)}&\neg GoodCusp(x).\end{cases}
+\]
+$r_0$ 来自 GoodMap；$J$ 来自 JunkEx；$e$ 来自 Expo。
+因此不能把实际 recTExists 当成完整 LLC 的双射定理。
+这里辅助分支是明确写出的弱公理构造，并不单凭其存在断言最终 GRH 错误。
+真正审计义务是所有使用精确参数律的下游实例必须满足 Good，
+以及仅使用绝对值律的步骤不得偷换为精确中心字符。
+本批先重构该弱接口的局部数学机制，再转向残余可容许性。
+本章替代此前将 cuspEx 泛称为完整局部对应的表述。
+
+\chapter{深度零参数的存在、中心字符与唯一性}
+\label{ch:par-construction-262}
+设局部域 $K=\mathbb Q_g$，$q=g$，$\pi$ 为深度零尖点，$\dim$ 参数为 $n>0$。
+第257章采用经典深度零分类，$\pi$ 由有限群尖点 $\tau$ 与中心字符 $\omega$
+决定（同一 $\tau$ 和中心字符在 $ZK_0$ 上唯一延拓；$K_0=GL_n(\mathcal O_K)$）。
+采用 Green 分类及完整有限群尖点字符公式，其中中心标量按正则字符
+$\theta:\mathbb F_{q^n}^\times\to\mathbb C^\times$ 的限制作用。
+标准非分歧次数 $n$ 局部扩张 $L/K$ 的 Artin 映射给
+$R:I_K=I_L\to\mathbb F_{q^n}^\times$，取局部 Artin 单位的约化。
+它满射、核开、杀去野惯性；算术 Frobenius $\phi$ 作用满足
+$R(\phi t\phi^{-1})=R(t)^q$，由局部类域论自然性。
+定义 $\eta_j(t)=\theta(R(t)^{q^j})$，$j$ 模 $n$，两两不同（正则性及满射）。
+令 $V=\mathbb C^n$，基 $e_j$，惯性作用 $D(t)e_j=\eta_j(t)e_j$；
+定义 $\Phi e_j=e_{j-1}$（$j>0$），$\Phi e_0=b e_{n-1}$。
+则
+$\Phi D(t)\Phi^{-1}=D(\phi t\phi^{-1})$，因为在 $e_j$ 上的特征值为 $\eta_{j+1}(t)$；
+$n=1$ 时同样成立。
+Weil 群为 $I\rtimes\langle\phi\rangle$（选择一个度1提升），故给出真正 Weil 表示，
+惯性核开、monodromy 为0。取
+\[
+ b=(-1)^{n-1}\omega(a(\phi)).
+\]
+于是 $\det\Phi=(-1)^{n-1}b=\omega(a(\phi))$。
+惯性行列式为
+\[
+ \det D(t)=\theta\left(\prod_{j<n}R(t)^{q^j}\right)
+ =\theta(N_{\mathbb F_{q^n}/\mathbb F_q}R(t)).
+\]
+局部 Artin 的范数相容性识别该范数为 $a(t)$ 的剩余单位，
+而有限群中心字符识别给 $\omega(a(t))$。
+所以 $\det V=\omega\circ a$ 在整个 Weil 群成立。
+由于 $R$ 循环满射，取 $t_0$ 映至生成元，各 $\eta_j(t_0)$ 互异；
+任何不变空间由这些特征线组成，$\Phi$ 传递置换，故 $V$ 不可约。
+这恢复 CentralUnit.lean 中 parEx 所需 IndEx 的具体矩阵构造。
+唯一性：同样惯性多项式的 tame 不可约 $V'$ 在 $t_0$ 上有 $n$ 条不同特征线；
+tame inertia 为 procyclic，$t_0$ 可取 tame 拓扑生成元，
+故全惯性字符由 $t_0$ 的值决定。$\Phi'$ 循环各线，选定一条线上的非零向量，
+依次输运得到同一标准矩阵，仅绕行标量 $b'$ 待定。
+相同 determinant 在 $\phi$ 上给 $b'=b$，因此 $V'\simeq V$。
+若不同正则字符给同一惯性特征多项式，生成元处一个特征值必等于另一轨道某项，
+所以两字符 Frobenius 共轭；Green 分类给同一 $\tau$，再用中心字符给同一 $\pi$。
+这是 TameUniq/ParUniq/DetByType 的经典数学路线。
+对于 TypeAt 中所有 $D,R$，局部非分歧扩张在固定代数闭包中唯一；
+任意给定全局实现的完备化及残域同构使 $R$ 相容，Artin 自然性保持范数和惯性，
+有限域 Frobenius 重排字符乘积。此步明确使用标准局部域及类域论，
+并以 Green 分类的完整中心字符与命名相容性为输入；不声称重证这些经典定理。
+TypeIff.lean 的实际双向搬运用 ine_lift 与整数近似；第253--255章给其主要数学机制。
+
+\chapter{字符扭曲的良定义性与 GoodMap}
+\label{ch:good-map-263}
+设 $x=y\otimes\chi$，$x=y'\otimes\chi'$（扭曲均经 determinant），
+$y,y'$ 为深度零尖点。令 $\xi=\chi/\chi'$，则 $y'=y\otimes\xi$。
+若 $\xi$ 在 $1+\mathfrak m$ 上平凡，显然扭曲不改变 $K_1$ 固定空间的向量集合。
+反向在深度零尖点上可直接借第257章的分类：
+$y=\mathrm{c\!-\!Ind}_{ZK_0}^G\widetilde\tau$，
+$y\otimes\xi=\mathrm{c\!-\!Ind}_{ZK_0}^G(\widetilde\tau\otimes\xi\circ\det)$。
+若后者有非零 $K_1$ 不变量，某双陪集 $ZK_0 a K_1$ 有非零取值。
+任取 $u\in1+\mathfrak m$，对角 $\operatorname{diag}(u,1,\dots,1)$ 属于 $K_1$，
+且与 Cartan 代表 $a$ 交换，故其在该取值处作用必须恒等。
+原 $\tau$ 膨胀在此平凡，故 $\xi(u)=1$。
+$K_0$ 右因子由 $K_1$ 正规性可忽略。因此 $\xi$ tame。
+源 TwTame.lean 甚至对任意正秩不可约 $y$、$y,y\otimes\xi$ 均有固定向量证明该结论。
+其更一般路线：若 $\xi(u)\ne1$，设 $v$ 为扭曲后的非零 $K_1$ 固定向量；
+$y(d(u))v=\xi(u)^{-1}v$，$d(u)=\operatorname{diag}(u,1,\ldots)$。
+所有 $K_0$ 平移仍为扭曲后的固定向量；
+对任何 Cartan 对角矩阵 $a$，$a$ 与 $d(u)$ 交换，
+故 $y(a)y(k)v$ 的 $K_1$ 平均为零。
+左乘 $K_0$ 仍使平均为零，因为 $K_0$ 归一化 $K_1$。
+Cartan 分解与不可约性使这些平移张成全部空间，推出 $y^{K_1}=0$，矛盾。
+于是得到真实 TwTame 的双向数学结论。
+在第262章参数 $V_y$ 上，tame $\xi$ 的扭曲保持 tame 与不可约，
+其惯性字符族对应有限域类型 $\tau\otimes(\bar\xi\circ\det)$。
+在 Green 正则字符上相应变化为
+$\theta\cdot(\bar\xi\circ N_{\mathbb F_{q^n}/\mathbb F_q})$；
+范数在 Frobenius 下不变，因此正则性不变。
+中心字符变化为 $\omega\xi^n$，与 Weil determinant 扭曲一致。
+第262章唯一性给 $V_{y'}=V_y\otimes(\xi\circ a)$，
+从而 $V_y\otimes(\chi\circ a)=V_{y'}\otimes(\chi'\circ a)$。
+定义 $r_0(x)$ 为该共同值。秩1直接取 $\chi\circ a$，
+与深度零分支交叠时由秩1唯一性一致。
+对偶对应 $\theta^{-1},\omega^{-1}$，由同一唯一性及紧诱导对偶理论成立。
+若两个 Good 参数相等，将共同扭曲消去后，
+野惯性在两原 tame 参数上平凡，迫使差字符 tame，
+再由第262章单射得到原尖点扭曲相等。
+这恢复 GoodMap 及 Gm.tw_inj 的数学核心。明确依赖 Green 的 determinant twist/dual 命名相容性，
+亦可在正则元素上由字符公式验证：$\det y=N(z)$；
+其全类型唯一性仍使用经典 Green 分类，而非只用前批 $g\ge5$ 的粗计数。
+
+\chapter{JunkEx 辅助参数的显式构造与中心绝对值归一}
+\label{ch:junk-ex-264}
+对任意非 arch 局部域 $K$（这里实际为数域完备化），残域 $\mathbb F_q$ 特征 $p$，
+给 $n\ge2$，取非分歧次数 $n$ 扩张 $L$。
+选择 $\alpha\in\mathbb F_{q^n}^\times$ 为生成元，
+其 $q$-Frobenius 轨道长度恰 $n$。
+单位分解 $L^\times=\varpi^\mathbb Z\times\mu_{q^n-1}\times U_1$，
+$U_1/U_2\simeq(\mathbb F_{q^n},+)$，同构 $1+\varpi x\mapsto\bar x$。
+定义有限阶字符 $\lambda$：在均匀化元及 Teichmuller 单位上为1，
+在 $U_1$ 上为
+$\exp(2\pi i\operatorname{Tr}_{\mathbb F_{q^n}/\mathbb F_p}(\alpha\bar x)/p)$。
+由有限域迹配对非退化，$\lambda$ 的 $n$ 个 Frobenius 共轭在 $U_1$ 上两两不同。
+局部类域论的野惯性对应主单位群（其在交换化中的像），
+故这些共轭的 Weil 字符在野惯性上仍两两不同。
+诱导
+\[
+ J_n=\operatorname{Ind}_{W_L}^{W_K}(\lambda\circ a_L),\qquad N=0.
+\]
+其惯性作用对角、Frobenius 循环；特征字符两两不同可用有限商字符正交投影分离，
+故不可约。取单位模诱导模型，所有群元素为酉算子，故 determinant 模1。
+因为在野惯性上的 $n$ 个字符不同，$J_n$ 的野惯性不全为标量。
+任意 tame 参数 $V$ 扭曲一维字符 $\xi$ 后，野惯性均为标量，
+所以
+\[
+ J_n\not\simeq V\otimes\xi
+\]
+（$n\ge2$）。这里证明比源 JunkEx 只在 $K\simeq\mathbb Q_g$ 要求的排除更强。
+固定源 JunkEx.lean 用 residue logarithm、Frobenius 共轭和 wild 字符构造；
+本章给标准局部类域论路线，不声称已重放其所有全局完备化接口。
+若 $\omega_x$ 是中心字符，$|\omega_x|$ 在紧单位群上为1，
+故存在唯一实数 $s_x$ 使 $|\omega_x(u)|=|u|_K^{s_x}$，
+由均匀化元的值确定。设 $e(x)=s_x/n$。
+实扭曲 $x\nu^s$ 的中心字符乘 $|\cdot|^{ns}$，所以 $e(x\nu^s)=e(x)+s$。
+定义非 Good 分支 $J_n\otimes|\cdot|^{e(x)}$，
+其 determinant 模为 $|a(\sigma)|^{ne(x)}=|\omega_x(a(\sigma))|$，
+且满足实扭曲律。Good 分支与非 Good 分支不会参数相等：
+维数相同且 Good 目标为 tame 参数的一维扭曲，而辅助参数任何一维扭曲仍有非标量野惯性。
+秩1全部 Good，不需要 $J_1$。
+因此在明确的经典输入下，实际 CuspT 全部所需的分支性公理得到数学解释。
+不推导非 Good 分支的完整中心字符、任意扭曲、对偶或 epsilon 因子；
+这些并非其构造保证。此处尚需将实际 Lean 的 WDBasic、TypeAt、CuspT 表示等价逐一核验。
+
+\chapter{Langlands 多重段扩张的唯一性及单射范围}
+\label{ch:segment-extension-265}
+采用经典 Zelevinsky--Langlands 分类：每个不可约光滑表示由唯一的标准段多重集确定，
+段 $\Delta$ 有尖点首项 $\sigma_\Delta$ 与长度 $d_\Delta>0$。
+采用源 ExtInj.lean 的规范，扩张参数为
+\[
+ rc(x)=\bigoplus_{\Delta}
+ \left(r(\sigma_\Delta)\otimes|\cdot|^{(d_\Delta-1)/2}\right)\otimes Sp(d_\Delta).
+\]
+不任意更换源首项和 $Sp$ 的绝对值规范。定义即给扩张存在，
+唯一性来自多重段的唯一性及直和对排列不变。
+每个 $r(\sigma)$ 为不可约 Weil 参数，故 monodromy 为0；
+相应不可分解 WD 块由不可约 Weil 因子 $U$ 与 $d$ 唯一确定。
+数学理由：monodromy 的单块链长度为 $d$，在最高层（或最低层按规范）
+$\ker N$ 上的 Weil 作用恢复 $U$ 的固定绝对值扭曲；
+不同 $(U,d)$ 不同构。可由 Krull--Schmidt 有限维模分解
+（或按 $N$ 的核过滤逐层剥离）得所有块多重集唯一。
+这里采用标准 Frobenius 半单 WD 分类，而非只比较 Weil 特征多项式忽略 $N$。
+若 $rc(x)=rc(y)$ 且 $Good(y)$，源 GoodSeg 给 $y$ 每个尖点首项 GoodCusp。
+相应 WD 块按多重集配对，长度相等且消去相同绝对值扭曲，
+再由第263--264章的 cusp 单射（目标 Good）得到每对首项相同。
+故多重段相同，$x=y$。
+这恢复 ExtInj 的真实非对称量词。不能从此推出 $rc$ 在任意两个非 Good 表示上单射。
+维数可逐段计算为 $\sum d_\Delta\dim r(\sigma_\Delta)$。
+在 Good 范围内，完整中心字符/扭曲/对偶由各首项和段的绝对值规范传递；
+非 Good 情况只使用中心字符模。源 recTExists 的 extDim、extTw、extDual、extDepth
+尚需逐一检查实际定义，尤其 GoodSeg 与 Good 在最终局部参数的满足性，
+不从本章分类叙述宣称整个源 RecTExists 已通过形式验证。
+另有一个源依赖审计风险：若后续使用真正 LLC 的 gamma 因子、满射或全局兼容，
+不能仅以弱 IsRecT 作为替代，需另有明确定理或证明实际 Good 范围足够。
+
+\chapter{全局共轭自对偶与野惯性消失的残余桥梁}
+\label{ch:row-wild-266}
+固定源 GeneralAdmissibleOfIrreducibilityStmt.lean 的 charpoly_cConj 目标为
+\[
+ \operatorname{charpol}(r(cgc^{-1}))
+ =\operatorname{charpol}(\epsilon_\ell(g)^{1-n}r(g)^{-1}).
+\]
+在分裂非分歧 Frobenius 元素处，此式来自实际共轭自对偶 Satake 参数，
+以及源 $(1-n)/2$ 权扭曲：若原参数特征值为 $a_i$，则 $r(\mathrm{Frob})$
+对应 $q^{(1-n)/2}a_i$，共轭处对应 $q^{(1-n)/2}a_i^{-1}$，
+即 $q^{1-n}(q^{(1-n)/2}a_i)^{-1}$。
+以源 Frobenius 规范 $\epsilon_\ell(\mathrm{Frob})=q$ 为输入。
+两边为连续的多项式系数函数，若真实 FrobDense 给所需 Frobenius 元集合稠密，
+则等式由 Hausdorff 性推广至整个群。此步采用 Chebotarev 稠密定理及实际 split-place cover；
+不从自对偶直接假定两个矩阵相等。
+当局部剩余特征 $p\ne\ell$ 时，$\ell$-进 cyclotomic character 在惯性上为1
+（所有 $\ell$ 幂次单位根均在最大非分歧扩张），故惯性上共轭多项式等于逆矩阵多项式。
+通过实际 integral model 与约化兼容，该恒等式传递至残余表示。
+源 WildAt 量词为对所有非零 $y$ 有 $v(u(y)/y-1)<1$（乘法赋值）；
+这是野惯性的标准判据。对连续离散有限维残余表示 $\rho$，若 kernel 开，
+其绝对 Galois 群像有限，野惯性像为有限 $p$ 群。
+若 $\operatorname{charpol}(\rho(u))=(X-1)^n$，
+由 Cayley--Hamilton $(\rho(u)-1)^n=0$，
+选 $\ell^a\ge n$，在特征 $\ell$ 有 $\rho(u)^{\ell^a}=1$。
+又其阶为 $p$ 幂，且 $p\ne\ell$，故 $\rho(u)=1$。
+这恢复 eq_one_of_wildAt，注意不能仅由特征多项式为 $(X-1)^n$ 就断言任意矩阵恒等。
+在实际 WildOne 与 IsGaloisRepOf、IsReduction 输入下，
+特征零惯性公式给野惯性多项式 $(X-1)^n$，约化后应用上式，
+得到 wild_fixed。
+在源 row_clauses 中，BB 不交选非例外类型素数 $g_k$；
+Frobenius 对 tame inertia 的 $g_k$ 次幂关系在野惯性商中成立，
+故真实残余表示杀野惯性后满足第227章的共轭关系。
+源另对每个 $p=g_k\ne\ell$ 的类型处使用 Good 两套指定值避开，
+此性质不需要该 $\ell$ 非 BB 例外（与根互异所需条件不同）。
+因此在实际 row 模型输入下，得到全局残余不可约、野惯性消失与指定值非特征值。
+本章仍保留实际 IsGaloisRepOf、IsResidual、WildOne 的存在及来源，
+并不从上述线性代数构造全局 Galois 表示。
+
+\chapter{系数整环约化与迹配对的满矩阵代数传递}
+\label{ch:trace-burnside-267}
+设 $A$ 为一维局部整域，有限整于 $\mathbb Z_\ell$，有分式域嵌入 $\overline{\mathbb Q}_\ell$。
+对 $x\in A$，整性及非 arch 三角不等式给 $|x|\le1$：
+若 $|x|>1$，首一整多项式最高次项严格大于所有低次项，不能和为0。
+若 $x$ 是单位，其逆同属 $A$，故 $|x|=1$。
+反向 $|x|=1\Rightarrow x$ 为单位需要 $A$ 的整闭/嵌入整数闭合性质；
+在实际 source 的 embedding_closed_integral 输入下，$x^{-1}$ 在分式域且绝对值$\le1$，故在 $A$。
+于是
+\[
+ x\in\mathfrak m_A\iff |x|<1.
+\]
+对特征 $\ell$ 域 $k'$ 的单位环同态 $A\to k'$，其核包含非零 $\ell$，
+非零素理想在一维局部整域中必为唯一极大理想，
+因此唯一分解经 $k=A/\mathfrak m_A$，给注入 $\kappa:k\to k'$。
+若没有一维或闭合整数条件，不能直接沿用此断言；实际 Reading 源条件必须核验。
+设 $\rho_1,\rho_2:\Gamma\to GL_n(k')$，$k'$ 任意域，
+对所有 $g$ 有 $\operatorname{tr}\rho_1(g)=\operatorname{tr}\rho_2(g)$，
+且 $\operatorname{span}\rho_2(\Gamma)=M_n(k')$。
+取 $n^2$ 个群元素 $g_i$ 使 $\rho_2(g_i)$ 为基。
+迹配对 $\operatorname{tr}(XY)$ 在任意特征非退化，因为矩阵单位 $E_{ij}$ 与 $E_{ji}$ 对偶。
+所以 Gram 矩阵 $G_{ij}=\operatorname{tr}(\rho_2(g_i)\rho_2(g_j))$ 可逆。
+由表示乘法律与迹等式，它也是 $\rho_1(g_i)$ 的 Gram 矩阵，故后者线性无关，
+张成全部矩阵代数。
+这严格证明 span_eq_top_of_trace_eq，不需要除以 $n$ 或假设特征0。
+若 $\rho_2=\eta\cdot\bar r$，$\eta$ 为单位字符，则其群像线性张成与 $\bar r$ 相同。
+若 $k'$ 代数闭且 $\bar r$ 不可约，经典 Burnside 定理给满矩阵代数。
+特征多项式相等蕴含迹相等，于是另一表示同样张成满矩阵代数；
+不需要假设两者先同构或先半单。
+若 $\rho_1$ 来自 $k$ 上矩阵，经域注入 $\kappa$ 扩标后张成满矩阵代数，
+取 $n^2$ 个独立像，其原像在 $k$ 上亦独立，故原张成满矩阵代数。
+这恢复实际 admissible_at_of_irreducible_tame 的第一项。
+若 $n=0$，矩阵空间为0，张成结论平凡；实际源 $r$ 为正奇数。
+
+\chapter{从实际 IsRowOfTriple 到 ValuationStabilityAtRing}
+\label{ch:admissibility-268}
+实际 GeneralAdmissibleOfIrreducibilityStmt.lean 的 IsRowOfTriple 包含：
+goodRow、对应 isot 非零、剩余特征一致、极大理想在系数域的正确延拓、
+存在远离 $\ell$ 不分歧的字符 $\eta$，使对每个 $g$
+\[
+ \operatorname{charpol}(\rho_Y(g)\otimes_\kappa k')
+ =\operatorname{charpol}(\eta(g)\bar r(g)),
+\]
+以及类型处 $\chi_S(t)$ 的剩余值为指定字符或其逆。
+MemMaximalIdealIff.lean 的 isRowOfTriple 由真实 IsTripleWith 的读取、
+整环及扭曲数据构造它；本章以这些实际模型输入为前提。
+在 $p=g_k\ne\ell$ 的类型处，$\eta$ 在惯性为1。
+第266章 $\bar r$ 杀野惯性，故 $\rho_Y$ 扩标的野惯性多项式为 $(X-1)^n$。
+实际 $\rho_Y$ 约化 kernel 开（原表示连续，系数环极大理想开），
+第266章野惯性刚性得其矩阵为1，域注入的单射降回原残域。
+Good 指定值避开给某 $t\in I$ 使
+$\operatorname{charpol}(\bar r(t))(\overline{\chi_S(t)})\ne0$。
+同一惯性处的多项式相等及域单射给
+\[
+ \det(\rho_Y(t)-\chi_S(t)I)\ne0
+\]
+（这里 $\rho_Y,\chi_S$ 均已在残域约化）。行列式和 charpoly 相差 $(-1)^n$，不影响非零。
+在原整系数环上，相应行列式为单位，因为其约化非零。
+TameOff.move：同一有限处的两个 valuation 延拓由 Galois 元 $h$ 共轭；
+$\rho(hth^{-1})$ 相似，字符 $\chi(hth^{-1})=\chi(t)$，野惯性随之共轭，
+故上述性质对所有延拓成立。
+在共轭有限处，用第266章
+$\operatorname{charpol}\rho(ctc^{-1})=\operatorname{charpol}\rho(t^{-1})$
+与 blockCharConj 的 $\chi(ctc^{-1})=\chi(t)^{-1}$：
+取 $ct^{-1}c^{-1}$，恢复同一个不含指定特征值的见证；
+对野惯性用逆多项式为 $(X-1)^n$ 和 $p$ 群刚性。
+所以在真实 TypePlaceCover、blockCharConj 及行读取输入下，得到所有要求处的 TameOff。
+与第267章的满矩阵代数传递结合，即源
+admissible_at_of_irreducible_tame 的 ValuationStabilityAtRing 两部分。
+MemMaximalIdealIff.lean 的 gen_adm2 实际组合 isRowOfTriple、row_clauses、tameOff_all；
+本批已读取这些定理的关键证明体并给出数学推导。
+这不是 Bloch--Kato 猜想的证明，只是该工程命名的 adm2/valuation stability 条件。
+真实 IsTripleWith/IsTripleOf 的产生、RowRepAtG、实际 Galois 局部整体兼容、
+Theta 提升及权一几何实现仍需追踪；不能将本章的条件式推论反向证明这些输入。
+本批没有执行 Lean kernel replay、没有确认 XeLaTeX 全量编译，GRH 尚未独立闭合。
