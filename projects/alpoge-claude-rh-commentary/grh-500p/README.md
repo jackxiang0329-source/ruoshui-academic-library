@@ -639,3 +639,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十二批：第501—508章
 
 新增八章：501 整模型泛纤维与分解；502 张量不变量和开稳定子；503 同收缩素理想 Galois 传递；504 几何连通分支及置换；505 相对杯积边界；506 映射锥与修正截面；507 HodgeKill 组合证明；508 等秩反例复核及终端依赖隔离。主入口第19—508章，共490章，前18章未合订。固定14个上游 Lean 文件及证明片段，重读第211—212章，详见 [LEAN-SOURCE-AUDIT-64.md](LEAN-SOURCE-AUDIT-64.md)。保留 cov_kill/OneSurj/RelLift/RelInj、Gysin、Kunneth、权重迹、torsion PBT、PD.invdR/LocTied、ConeLocal、Rees 局部 NI、Harris–Taylor、FixK/GeoStep、Siegel–Weil/VWin 和终端传递依赖。第211章反例仍有效；本轮名称搜索不是完整依赖分析。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第八十三批：第509—516章
+
+新增八章：509 双复形最高竖次数消去；510 单一同调行提升与 OneSurj；511 除子相对对数算子；512 修正截面自然性及 cov_kill；513 cosieve 零延拓与 RelLift；514 吹起覆盖与 RelInj；515 EveryCharacter 终端归约；516 VWin 与 Siegel–Weil 三支调用。主入口第19—516章，共498章，前18章未合订。固定16个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-65.md](LEAN-SOURCE-AUDIT-65.md)。保留 CovDesc/ChartBij/IsoBij/OnIso、Gysin、Kunneth、权重迹、PD.invdR/LocTied、ConeLocal、Rees 局部 NI、Harris–Taylor、FixK/GeoStep、RowSrc、baseChangeN、VWin 和 Siegel–Weil 三支的传递依赖。第211章反例仍有效，未确认绕开。未重读原 PDF、未独立 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。
