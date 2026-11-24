@@ -1168,6 +1168,204 @@ $|\mu_m(f)-v|_l\le|2/\varphi(N)|_l C\delta$。
 这闭合源 MeasMu 四项属性的构造性归约，不另证源 Prim 或特殊值供给。
 注意旧 \texttt{ChapterMu} 写 $u=\theta$，实际 \texttt{CuspidalUnitaryTwistsClaim} 及 \texttt{measMu\_of\_eig} 写 $u=\widehat\theta$；本节严格使用实际接口，不将二者视作同一函数。后续须追踪平滑分布向 Euler 系统的比较律。
 
+
+\section{逆元投影、平滑矩与 Amice 截断的非消失}
+本节对照固定源 \texttt{RhoFrob}、\texttt{DistributionApply}、
+\texttt{SmNzNorm}、\texttt{LawMono}，以及 \texttt{NormSubOnePowThreeLe}。
+以下取奇素数 $l$，$q=|l|_l=l^{-1}$，$K=\overline{\mathbb Q}_l$；
+以 $\iota^{-1}$ 将上一节的复值代数运算搬回 $K$，不把 $\iota$ 当作连续映射。
+记 $\widetilde\mu_m(g)=\iota^{-1}\mu_m(\iota\circ g)$，$s=\pm1$。
+源 \texttt{Cg}$(h,X,Y)$ 指 $|X-Y|_l\le q^h$；
+\texttt{tval}$(L,H,z)=\sum_{j<H}L_j(z-1)^j$，不是 $\sum L_jz^j$。
+
+\begin{proposition}\label{prop:mu-inverse-542}
+设 $R_m=\mathbb Z/l^m\mathbb Z$，$m\ge1$。
+对任意 $g:R_m\to K$，令
+\[
+ P_m g(y)=
+ \begin{cases}
+ (g(y^{-1})+s g(-y^{-1}))/2,&y\in R_m^\times,\\
+ 0,&\text{其他}.
+ \end{cases}
+ \qquad \nu_{0,m}(g)=\widetilde\mu_m(P_mg).
+\]
+则 $\nu_{0,m}$ 只依赖单位处取值，且对所有测试函数相容。
+若 $\widetilde\mu$ 有统一界 $C$ 及固定系数域 $E$，则 $\nu_0$ 保持这两性质。
+对任意模 $l^m$ 字符 $\eta$（非单位延拓为零），
+\[
+ \nu_{0,m}(\eta^{-1})
+ =\frac{1+s\eta(-1)}2\,\widetilde\mu_m(\eta).
+\]
+\end{proposition}
+\begin{proof}
+$P_mg(-y)=sP_mg(y)$；降模保持单位与逆元，
+故相容测试函数经 $P_m$ 仍相容，应用 \texttt{MeasMu.compat} 即得结论。
+因 $|2|_l=1$，有 $\|P_mg\|_\infty\le\|g\|_\infty$；
+$P_m$ 仅使用域内运算，故范数与域结论成立（域结论亦适用于包含 $E$ 的任意中间域）。
+对单位 $y$，$\eta^{-1}(y^{-1})=\eta(y)$，
+$\eta^{-1}(-y^{-1})=\eta(-1)\eta(y)$；非单位两边均零，逐点计算即得公式。
+\end{proof}
+
+\begin{proposition}\label{prop:mu-smooth-542}
+设 $t_i$ 为有限个正整数且 $l\nmid t_i$，$\beta_i\in K$。
+存在固定有限扩张 $F/\mathbb Q_l$ 与 $\kappa=l^h\ne0$，
+使
+\[
+ D_m(g)=\kappa\sum_i\beta_i\nu_{0,m}(g(t_i\,\cdot))
+\]
+相容、只依赖单位处取值，且所有指示函数质量均在 $\mathcal O_F$。
+若 $\phi=\iota^{-1}\circ\psi^{-1}$，$T_i=\phi(t_i)t_i^e$，
+源特殊值 $v$ 与 $S=\sum_i\beta_iT_i$ 均非零，则
+对 $g_m(y)=\phi(\bar y)\,y_{\rm rep}^e$（非单位取零），
+\[
+ |D_m(g_m)-A|_l\le C' q^m,\qquad A=\kappa S\,\iota^{-1}(v)\ne0 .
+\]
+这里 $\bar y$ 为降模 $l$，$y_{\rm rep}\in[0,l^m)$。
+\end{proposition}
+\begin{proof}
+$F=E(\beta_i:\text{全部 }i)$ 有限。取 $h\ge0$ 使
+$q^h C\max(\{0\}\cup\{|\beta_i|_l\})\le1$；
+由超度量不等式，所有指示函数质量属于 $F$ 且范数不超过1。
+乘以 $t_i$ 与降模交换并保持单位，故相容性成立。
+在单位 $a,d$ 处，代表元 $x$ 若满足 $x\equiv t_i d/a\pmod{l^m}$，
+则 $\phi(x)=\phi(t_i d/a)$，且
+$|x^e-(t_i d/a)^e|_l\le q^m$，由幂差分解及单位性得到。
+相反类亦有同一界，因 $\phi(-1)(-1)^e=s$。
+所以 $P_m(g_m(t_i\cdot))/T_i$ 在 $y=a/d$ 处
+逼近 $\psi(a)\psi^{-1}(d)(d/a)^e$（经 $\iota^{-1}$），误差至多 $q^m$；
+这里 $|T_i|_l=1$，且已显式考虑两个相反类，非单位值不参与。
+应用 \texttt{MeasMu.interp} 得
+$|\nu_{0,m}(g_m(t_i\cdot))-T_i\iota^{-1}(v)|_l\le C_0 q^m$，
+其中 $C_0$ 与 $m,i$ 无关。取
+$C'=|\kappa|_l C_0\max(\{0\}\cup\{|\beta_i|_l\})$ 即得。
+\end{proof}
+
+源 \texttt{SmNz} 的四项非零条件不是单由 $v\ne0$ 推出。
+令 $k=2e+1$，$N,c,d>0$ 且均与 $l$ 互素，源参数 $a,b\in\mathbb C$，
+$\beta_i$ 经 $\iota$ 后依次为
+$c^2d^2,-c^{3-k}ad^2,-c^2db,c^{3-k}adb$，
+$t_i=N,Nc,Nd,Ncd$。直接乘开并用字符乘法性，得到
+\begin{align*}
+ \iota(S)
+ &=N^e\psi(N)^{-1}
+ \bigl(c^2-c^{2-e}a\psi(c)^{-1}\bigr)\\
+ &\quad{}\times
+ \bigl(d^2-d^{e+1}b\psi(d)^{-1}\bigr).
+\end{align*}
+若 $|a|_{\mathbb C}=1$ 且 $c^e$ 不等于任何复单位圆元素，
+则第一括号等于 $c^{2-e}(c^e-a\psi(c)^{-1})\ne0$。
+第二括号非零恰是源 \texttt{SmNz} 的另一显式假设，
+即 $d^2\ne d^{e+1}b\psi(d)^{-1}$。
+因此四项矩非零；这些选择条件不可从 $l\nmid cd$ 擅自删去。
+
+\begin{proposition}\label{prop:mu-amice-542}
+对上述 $D_m$，存在 $L(T)=\sum_{j\ge0}b_jT^j\in\mathcal O_F[[T]]$，
+使对 $r\ge1$、$z^{l^r}=1$，
+\[
+ \left|\operatorname{tval}(L,l^{3r},z)
+        -D_r(x\mapsto z^{x_{\rm rep}})\right|_l\le q^{2r}.
+\]
+\end{proposition}
+\begin{proof}
+令 $a_m(x)=D_m(\mathbf1_x)$，则 $a_m(x)$ 为整且降层为纤维求和；
+零层另定义为一级总质量，不调用 $m=0$ 的相容性。
+对固定 $j$，置 $b_{j,m}=\sum_{x\in R_m}a_m(x)\binom{x_{\rm rep}}j$。
+整数二项式值整，故 $b_{j,m}\in\mathcal O_F$。
+对 $M\ge m$，将两和按降模纤维归并；
+多项式 $f_j(X)=X(X-1)\cdots(X-j+1)/j!$ 在 $\mathbb Z_l$ 上
+满足 $|f_j(X)-f_j(Y)|_l\le |j!|_l^{-1}|X-Y|_l$（$j=0$ 时差为零）。
+于是 $|b_{j,M}-b_{j,m}|_l\le |j!|_l^{-1}q^m$。
+$F$ 完备且整数环闭，故通常序列极限 $b_j\in\mathcal O_F$ 存在；
+此处无需源证明使用的超滤子选择。
+
+置 $w=z-1$，则 $|w|_l\le1$。
+模 $l$ 多项式恒等式 $(1+X)^{l^r}=1+X^{l^r}$ 表明中间二项式系数均被 $l$ 整除，
+故由 $(1+w)^{l^r}=1$ 得 $|w|_l^{l^r}\le q$。
+由于 $l^{2r}\ge2r$，有 $|w|_l^{l^{3r}}\le q^{2r}$。
+对任意非负整数 $x$，二项式展开截去次数 $\ge l^{3r}$ 的尾项，
+其范数不超过 $q^{2r}$，包括尾项为空的情况。
+乘整质量求和，仍为该界；当 $M\ge r$ 时
+$\sum_x a_M(x)z^{x_{\rm rep}}=D_r(z^{(\cdot)_{\rm rep}})$，
+因指数降模 $l^r$ 不变。截断项数固定后令 $M\to\infty$，
+在有限扩张 $F(z)$ 中取极限即得结论。
+\end{proof}
+
+\begin{proposition}\label{prop:mu-mass-542}
+在引理式命题 \ref{prop:mu-amice-542} 的条件下，置 $H=l^{3r}$、$M=l^r$。
+定义
+\[
+ G(\eta,z)=\sum_{b\in R_r^\times}\eta(b)z^{b_{\rm rep}},
+ \qquad X(\eta,z)=\sum_{b\in R_r^\times}
+   \eta(b)\operatorname{tval}(L,H,z^{b_{\rm rep}}).
+\]
+则
+\begin{align*}
+ X(\eta,z)&\equiv G(\eta,z)D_r(\eta^{-1})
+                    \pmod{q^{2r}},\\
+ D_r(\eta^{-1})&=\kappa\frac{1+s\eta(-1)}2
+       \left(\sum_i\beta_i\eta^{-1}(t_i)\right)\widetilde\mu_r(\eta).
+\end{align*}
+此处 $\pmod{q^h}$ 只表示差的范数至多 $q^h$。
+对本原 $M$ 次单位根 $\xi$，按源未除以 $M$ 的定义，
+\[
+ \operatorname{mass}(L,r,\xi,x)=
+ \sum_{j=0}^{M-1}\xi^{-jx}\operatorname{tval}(L,H,\xi^j).
+\]
+若 $A\ne0$ 如命题 \ref{prop:mu-smooth-542}，则存在 $n_0,r_1$，
+对所有 $r\ge\max(1,r_1)$ 及全部本原 $\xi$，
+\[
+ S_r=\sum_{\substack{0\le x<M\\l\nmid x}}\phi(x)x^e
+     \operatorname{mass}(L,r,\xi,x)
+ \quad\text{满足}\quad |S_r|_l>q^{n_0+r}.
+\]
+\end{proposition}
+\begin{proof}
+乘字符值（单位范数）并有限求和不损失精度。
+对单位 $x$，换元 $b'=bx$ 给
+$\sum_b\eta(b)z^{bx}=\eta^{-1}(x)G(\eta,z)$。
+因 $D_r$ 仅依赖单位取值，线性性恢复第一式；第二式由逆元投影及平滑定义。
+不要求 $\eta$ 本原或 Gauss 和非零。
+另一方面，有限几何级数给
+$\sum_{j<M}\xi^{j(y-x)}=M\mathbf1_{y=x}$（取标准代表）。
+因此 $\operatorname{mass}(L,r,\xi,x)$ 与 $M a_r(x)$
+的差范数至多 $q^{2r}$，没有除法损失。
+乘 $\phi(x)x^e$ 并求和，得 $|S_r-l^rD_r(g_r)|_l\le q^{2r}$。
+由前面的矩逼近，取 $r_1$ 使
+$\max(1,C')q^r<|A|_l$ 对所有 $r\ge r_1$ 成立。
+则 $|D_r(g_r)|_l=|A|_l$ 且 $|S_r|_l=q^r|A|_l$。
+再取 $q^{n_0}<|A|_l$ 即得严格不等式，所有阈值与 $\xi$ 无关。
+这恢复 \texttt{Meas3} 的最后非零见证，而非逐个字符扭曲非零。
+\end{proof}
+
+\paragraph{Pin7 的精度运输（条件式）。}
+源 \texttt{Expl} 另给 $\kappa_0\ne0$、单位 $v_m$、
+$|v_{m+1}-v_m|_l\le q^m$，及 $\operatorname{HTLawCsOfCoef}$，
+其中同奇偶的右侧为 $v_m\kappa_0(\iota^{-1}\alpha)^m$
+乘上上述未归一化的三因子，异奇偶右侧为零。
+取 $K_0=\kappa_0/\kappa$，选 $N_0$ 使 $q^{N_0}|K_0|_l\le1$。
+则对 $m\ge N_0$、$|U_m|_l=1$，有
+\[
+ |U_mK_0(X-Y)|_l\le q^{m}
+ \le q^{\max(m-c_0,0)}
+ \quad\text{若 } |X-Y|_l\le q^{2m}.
+\]
+取 $U_m=v_m(\iota^{-1}\alpha)^m$，按 $\eta(-1)=s$ 或 $-s$
+两支应用，恢复 \texttt{Pin7} 的右侧比较，阈值改为
+$\max(m_0,N_0,1)$。$\phi=\iota^{-1}\psi^{-1}$ 保证
+$\chi_r(x)=\phi(\bar x)^{-1}$，不可遗漏逆字符。
+若另外给出源 \texttt{CoefUb}、\texttt{Mono} 的共同系数环扩张，
+$\nu$ 惯性平凡及分解群中 Frobenius 单位值、$j$ 的整性，
+即可填充 \texttt{pinOf} 的见证 $a=\nu(\sigma)$、
+$a'=\iota^{-1}\alpha$、$\kappa'=\kappa_0/\kappa$ 等。
+\texttt{HTLawCsOfCoef} 自身要求兼容的本原单位根塔、有限多项式表示、
+Kummer 表示及原始字符的 Hodge--Tate 比较，未由上述分布论证证明。
+\texttt{kato\_global\_unit\_law\_of\_smoothed\_classes} 实际仍接受
+\texttt{KatoEulerSystemIwasawaClassStatement}、
+\texttt{SmoothedZetaClassHodgeTateLawStatement} 和 \texttt{AdmTop2}，
+再经 \texttt{glue2} 拼装全局 Euler 系统。
+故本节不证明其整性、范数相容性、局部特化或 Kato 双支 Selmer 消失，
+也不将 \texttt{Pin7} 的条件式填充称为全局非消失或 GRH 闭合。
+
 \chapter{零字符分支、归一化长度及有限性先行}
 \label{ch:count-z-normalization-543}
 固定 HeightAndVanishing/CountZ.lean、CountVs.lean。
