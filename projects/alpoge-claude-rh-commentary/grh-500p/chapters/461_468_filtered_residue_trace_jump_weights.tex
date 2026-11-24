@@ -1,0 +1,304 @@
+% Batch 77: filtered comparison, double complex bounds, residue construction and jump weights.
+\chapter{任意滤过起点的 Rees 核消灭}
+\label{ch:rees-shift-461}
+固定 HodgeTateResidues/CmpPutrNe.lean。
+设 $F^rC^\bullet$ 为子复形，$\mu F^rC^\bullet\subset F^{r+1}C^\bullet$，
+Rees 复形由逐权坐标组成，$X$ 将权 $r$ 坐标乘 $\mu$
+移至权 $r+1$。记 $i_r$ 为仅第 $r$ 坐标非零的 putr，
+$p_r$ 为到 $F^rC^\bullet$ 的投影 cmpS，
+$j_r:F^rC^\bullet\hookrightarrow C^\bullet$。
+在链层有 $p_ri_r=1$、$p_si_r=0$ ($s\ne r$)，
+且 $i_r,p_r$ 与微分和限制交换；后者可先比较普通复形坐标，
+再由 $j_r$ 单射恢复滤过子复形中的等式。
+由归纳，
+\[
+ p_{r+N}X^Ni_r(z)=\mu^Nz\in F^{r+N}C^\bullet.
+\]
+若 $U_{X^N}(H^j(f_{\rm Rees}))$，且
+$[z]\in H^j(F^r C)$ 在 $H^j(F^r C')$ 中拉回为零，
+则 $f_{\rm Rees}i_rz$ 为边界，
+故 $X^Ni_rz$ 是 Rees 边界。取滤过投影 $p_{r+N}$，
+得 $\mu^Nz$ 是 $F^{r+N}C$ 中的边界，
+非仅在普通 $C$ 中为零。
+满射方向需 $F^0C=C$ 及目标相同条件。
+对闭元 $w$，取 Rees 闭元 $Z$ 使
+$f_{\rm Rees}Z-X^Ni_0w=dB$，
+取 $p_N$ 即在 $F^NC'$ 中得到
+$f_Np_N Z-\mu^Nw=d p_N B$。
+于是有真正滤过同调的等式，不只是普通同调中的像。
+若 $m$ 的系数映射逐对象双射，且它把滤过层映入对应层、
+反像属于对应源层，则限制到滤过的系数映射亦双射：
+任取目标层元素，先取唯一普通原像，再用反像条件。
+源 coef\_bij 与 sub\_bij 将这些双射传至同调。
+若 $t=\mu u$，则 $t^N=u^N\mu^N$，
+核消灭直接乘 $u^N$；满射见证也乘 $u^N$。
+无需 $u$ 是单位，不可倒过来从 $t$ 消灭推 $\mu$ 消灭。
+这展开 inj、surj、inj'、surj' 的代数机制，
+与第449章双倍位移相容提升相接。
+
+\chapter{双复形柱比较的指数与相对下降}
+\label{ch:dc-bound-462}
+固定 CechPairings/DoubleComplexMapMemTotal.lean、
+TerminalRes.lean、DcColSurj.lean。
+令 $K^{p,q},L^{p,q}$ 为第一象限双复形，
+水平竖直微分交换，$D=d_h+(-1)^p d_v$。
+比较映射 $\phi$ 与两微分交换。总次数 $n$ 只有 $n+1$ 个坐标。
+对目标闭元 $y$，归纳维护
+$r=s^{2k}y-\phi a-w$ 与 $Da$ 在柱 $p<k$ 消失，
+其中 $a$ 总次数 $n$、$w$ 为目标边界。
+初始 $a=w=0$。在 $k$ 柱令 $q=n-k$，
+由 $Dr=-\phi Da$ 与 $D^2a=0$，
+$(Da)_{k,q+1}$ 为竖直闭元，其像为竖直边界。
+柱 $q+1$ 的 InjUpTo $s$ 给 $c$，
+$d_vc=s(Da)_{k,q+1}$。
+取 $a'=sa-(-1)^ki_{k,q}c$，则 $Da'$ 在 $p\le k$ 消失。
+令 $r'=s^{2k+1}y-\phi a'-sw$，
+其 $k,q$ 坐标闭。柱 $q$ 的 SurjUpTo $s$ 给闭元 $c'$，
+使 $\phi c'-s r'_{k,q}$ 为竖直边界。
+该边界可由总边界 $w_0$ 代表，在 $p\le k$ 只有该坐标：
+取竖直原像置于 $(k,q-1)$ 并乘 $(-1)^k$ 后应用 $D$；
+若 $q=0$ 则边界必为零，取 $w_0=0$。
+令 $a''=sa'+i_{k,q}c'$、$w''=s^2w-w_0$，
+新残差与 $Da''$ 在 $p\le k$ 消失。
+经过 $n+1$ 次得到 $s^{2n+2}y=\phi a+w$，
+且 $Da$ 只可能在 $(n+1,0)$ 非零。
+其像为零且为竖直闭元，柱次数0的 InjUpTo 再乘 $s$
+使 $D(sa)=0$。因此总同调余核由 $s^{2n+3}$ 消灭。
+核方向设 $\phi x=Dt$，$Dx=0$；$x$ 总次数 $n$。
+维护 $e=s^{2k}x-g$、$\phi e=Dt$，
+$g$ 为边界、$e,t$ 在 $p<k$ 消失。
+对 $k<n$，令 $j=n-1-k$，柱 InjUpTo 给
+$d_v c=s e_{k,j+1}$，置 $b=(-1)^ki_{k,j}c$，
+$e'=se-Db,\ t'=st-\phi b$。
+则 $e'$ 在 $p\le k$ 消失，而 $t'_{k,j}$ 竖直闭。
+柱 SurjUpTo 给竖直闭元 $c'$，
+$\phi c'-s t'_{k,j}$ 为竖直边界，选总边界 $w_0$
+如上。置 $e''=se'-D i_{k,j}c'$、
+$t''=st'-\phi i_{k,j}c'+w_0$，
+保持等式并令二者在 $p\le k$ 消失。
+$n$ 步后 $t=0$，$e$ 只剩 $(n,0)$，
+柱次数0核消灭给 $se=0$。
+故实际核界可取 $s^{2n+1}$，源使用较宽的 $s^{2n+3}$；
+$n=0$ 直接柱0处理。全程不除以 $s$。
+TerminalRes.rel 使用 relAugRow：每个固定源链的行
+经 cmp 等同于具有终对象的 Over 范畴常系数复形，
+row\_res 得增强行正合；dc\_row 给两边 edge 同调同构。
+col\_upTo 逐坐标选边界原像或提升；
+dc\_map\_col 给总比较界，交换方块和 UpTo 消去
+将同一指数送回原限制映射。
+真实终对象收缩、prism、dc\_row 的完整链层实现另有源码；
+此处已给指数的逐柱代数证明而非仅引用指数公式。
+
+\chapter{Laurent 单项式独立与留数泛函构造}
+\label{ch:residue-construction-463}
+固定 ConeSectionRestriction/ResidResPf.lean、ResR.lean。
+设 $K$ 为域、$R$ 为交换 $K$ 代数，
+单位 $t_1,\ldots,t_d$ 在 $K$ 上代数独立。
+对 $m\in\mathbb Z^d$ 写 $t^m=\prod_i t_i^{m_i}$。
+若有限关系 $\sum_{m\in S}a_m t^m=0$，
+取 $N=\sum_{m\in S,i}|m_i|$，
+则所有 $m+N\mathbf1$ 非负且仍互异。
+乘单位 $(\prod t_i)^N$ 后得到普通多项式关系。
+代数独立性使评价映射单射，故多项式为零；
+比较各互异单项式系数，$a_m=0$。
+这不要求 $R$ 为整环。
+于是 Laurent 张成空间 $W$ 有上述基，
+定义 $r_0(t^m)=1$ 若 $m=-\mathbf1$，否则0。
+将 $W$ 的基延拓到 $R$ 的 $K$ 基，其他基向量取0，
+得到 $r:R\to K$ 线性延拓。延拓一般不唯一，
+但在 $W$ 上唯一，不要求连续或乘法性。
+若 $D_i$ 为 $K$ 导数且 $D_i(t_j)=\delta_{ij}$，
+对任意单位 $u$，Leibniz 给
+$D_i(u^{-1})=-u^{-2}D_i(u)$。
+由正负整数幂归纳得
+\[
+ D_i(t^m)=m_i t^{m-e_i}.
+\]
+若 $m-e_i=-\mathbf1$，则 $m_i=0$；
+否则留数取0。故 $rD_i$ 消灭整个 $W$。
+源 torusS 的生成元为 Laurent 单项式，故
+$torusS(K,t,\mathrm{univ})\subset W$。
+这证明真实 res\_R 的全部三项性质：
+目标单项式留数1、其余单项式张成空间留数0、
+完整 torusS 上导数的留数0。
+不能把最后一条扩大为所有 $R$：例如
+$R=K[t,t^{-1},u]$，$D(t)=1,D(u)=t^{-1}$，
+则 $r(Du)=1$。实际定理正好避免这一错误。
+
+\chapter{整代数局部图的统一清分母}
+\label{ch:chart-integral-464}
+固定 ConeSectionRestriction/ResidChartPf.lean、ChartExt.lean。
+设 $A\subset T$ 为同一整环 $R$ 的 $K$ 子代数，
+$w\in A\setminus0$，每个 $a\in T$ 可经乘 $w$ 的幂进入 $A$。
+若 $g$ 整于 $T$，取首一关系
+$g^m+\sum_{i<m}a_i g^i=0$。
+取 $N$ 使全部 $w^Na_i\in A$。
+令 $h=w^Ng$，将原关系乘 $w^{Nm}$，
+得
+\[
+ h^m+\sum_{i<m}(w^{N(m-i)}a_i)h^i=0.
+\]
+各系数属于 $A$，故 $h$ 整于 $A$。
+首一系数保持1，不能仅把原多项式乘分母而丢掉首一性。
+设 $B_0\subset B_u$ 分别有限生成、整于 $A,T$，
+且 $A\subset B_0$、$T\subset B_u$、$\operatorname{Frac}B_u=\operatorname{Frac}R$。
+对 $B_u$ 的有限生成元 $g_i$ 选 $N_i$ 如上，
+令 $B'=K[B_0,w^{N_i}g_i]$。
+它有限生成且整于 $A$，因为整元素构成子环。
+任意 $b\in B_u$ 可乘某个 $w^L$ 进入 $B'$：
+生成元成立，对和、积分别取两个指数之和即可。
+对任意 $r\in R$，取 $b,b'\in B_u$、$b'\ne0$ 且 $rb'=b$，
+共同乘 $w^{L+L'}$ 后两者均在 $B'$，
+新分母仍非零，故 $\operatorname{Frac}B'=\operatorname{Frac}R$。
+这恢复 chart\_ext\_scale 和 chart\_ext\_pf，
+无需假设 $A$ 正规。分式表示和非零分母不能省略。
+由有限生成整代数为有限模，可进一步得到有限扩域；
+不声称 $B'$ 本身等于 $B_u$ 或等于其正规化。
+
+\chapter{Jacobian 子式的迹运输及局部无极点判据}
+\label{ch:trace-minor-465}
+固定 BlockDecomposition/FractionFieldTranscendenceBasisExt.lean、
+ExistsPrimeDvdNotUnit.lean 及 ConeSectionRestriction/TraceChart.lean。
+设 $\kappa:\{1,\ldots,m\}\hookrightarrow\{1,\ldots,d\}$，
+$D_k(t_j)=\delta_{kj}$。将 $m$ 个元素 $b_l$ 的列
+补以 $\kappa$ 像之外的坐标 $t_j$，同时按相同置换重排行列，
+完整 Jacobian 为块矩阵
+$\begin{pmatrix}M&0\\ *&I\end{pmatrix}$，
+其中 $M_{kl}=D_{\kappa(k)}b_l$。
+同时置换行列不改变行列式，
+故 $\det$ 等于 $\det M$，包括 $m=0$ 的空行列式1。
+因此完整 Jacobian 的迹属于基环即可推出任意子式的迹。
+实际 trace\_jacobian\_mem 使用 $P=K[t_1,\ldots,t_d]$
+的 UFD 性及局部化表示 $A$。
+每个非零素元 $\pi$ 非常数，选择依赖变量，
+特征0给某偏导非零且该变量次数下降，
+所以 $\pi$ 不整除该偏导。
+若 $\pi$ 在 $A$ 不是单位，则 $A\subset P_{(\pi)}$：
+元素的单位分母不可能被 $\pi$ 整除。
+源 at\_prime\_abs 给完整 Jacobian 迹 $z$ 在此局部环无极点；
+这是实质局部迹定理，不能用整性直接替代，
+因为导数可能不保持整元素。
+取 $z=a/b$ 为 $P$ 中互素分式。
+若 $b$ 在 $A$ 不是单位，则存在素因子 $\pi\mid b$
+在 $A$ 亦非单位。局部无极点给 $z=c/e$ 且 $\pi\nmid e$，
+从 $ae=bc$ 推 $\pi\mid a$，与互素矛盾。
+故 $b$ 在 $A$ 为单位，$z\in A$。
+这是 main\_abs 的最后一步；at\_prime\_abs 仍须独立审计。
+TraceChart 证明 $F=\operatorname{Frac}(torusS)$、
+$L=\operatorname{Frac}B'$ 的标量塔，
+延拓导数到分式域后应用 trace\_minor\_mem。
+对 Jacobian 生成元 $c\det M$ 的迹存在于 torusS，
+再由迹的加法性、负号及子群生成归纳扩至 jacS。
+只有保持实际局部化、有限模、坐标导数条件，
+才可将此结论接回第458章的留数反证。
+
+\chapter{ConeTransfer 的类提升、限制与代表元唯一性}
+\label{ch:cone-transfer-466}
+固定 ConeSectionRestriction/ConeTransfer.lean、
+BlockDecomposition/ProjectiveChartAffineCoordsStatement.lean、
+ProjectiveChartAffineCoords.lean。
+真实 ConeTransfer.main 先以 ConeZarCap.main
+取得全交及各缺一交的限制双射，
+分别在权/次数 $(n+1,n+1)$ 和 $(n,n)$ 使用。
+单位 $g$ 的局部提升在 nilpotent 理想模商中为单位，
+故提升本身为单位：若 $uv=1+x$ 且 $x^r=0$，
+$(1+x)^{-1}=\sum_{i=0}^{r-1}(-x)^i$。
+各 dlog 闭元的杯积代表 $c'$；
+RepLifts.main 将不同提升运输至同一代表类，
+rep\_uniqueU 确认小范畴的 $c_0$ 为 $c'$ 的限制。
+对各 $\omega_j$ 用双射满射取 $\omega'_j$。
+ConeRepExact.exact\_lift 从低滤过上链 $f$ 得 $f'$，
+其微分满足更高滤过条件并代表 $x_f$。
+注意单纯上同调满射不自动保证这种滤过上链提升。
+抽象地若限制 $r:H(Q)\to H(P)$ 单射，
+且限制相容给 $r(c')=c_0$、$r(\omega'_j)=\omega_j|_P$、
+$r(x_f)=c_0-\sum_j\omega_j|_P$，
+则 $r(c'-\sum_j\omega'_j|_Q-x_f)=0$，
+故
+$c'=\sum_j\omega'_j|_Q+x_f$。
+这是 glue 的完整代数论证；glue\_res 再限制至公共小开集 $V$。
+源 ConeLdlog.main 将 $c'$ 的限制表示为带符号的
+对数 Jacobian 系数；
+ConeLRestr.main 给每项 $\omega'_j$ 的限制系数 $x_j$；
+ConeLocal.LExact.main 给 $x_f$ 的系数
+$\sum_i(-1)^{i-1}D_i\eta_i$。
+rep\_sum、rep\_add' 与 top\_chart.unique
+比较同一类的两个顶权代表得到所需系数等式。
+此唯一性是关于顶次代表参数的真实定理，
+并非由普通上同调的任意代表唯一得出。
+本章展开组合证明，保留 exact\_lift、top\_chart、
+ConeLdlog/LRestr/LExact 的具体几何构造。
+
+\chapter{OccMove 的有限固定集合与块三角运输}
+\label{ch:occ-move-467}
+固定 GoodCoverEigenspaces/CubeCechEquivalences/OccMoveHolds.lean。
+采用源码 HTOcc 的符号：存在有限集合 $S$ 及 $z\ne0$，
+对固定 $S$ 的 Galois 元有
+$\rho(\sigma)\sigma_C(z)=\chi(\sigma)^{-a}z$
+（矩阵系数嵌入 $C$）。
+若 $A$ 为代数闭包系数的单射且
+$\rho_0 A=A\rho_1$，取
+$S'=S\cup\{A_{ij}:i,j\}$。
+有限性保证该集合仍有限；固定 $S'$ 的子群固定 $A$ 的嵌入系数。
+$A$ 扩域后仍单射（满列秩子式非零），故 $Az\ne0$。
+计算
+\[
+ \rho_0(\sigma)\sigma_C(Az)
+ =\rho_0(\sigma)A\sigma_C(z)
+ =A\rho_1(\sigma)\sigma_C(z)
+ =\chi(\sigma)^{-a}Az.
+\]
+这给源 OccMove 第一部分的完整机制。
+第二部分设 $c(i)$ 为块编号，
+$\rho_0$ 为源 BlockTriangular，若 $c(j)<c(i)$ 则
+$(\rho_0)_{ij}=0$；$\rho$ 保留同块条目。
+从非零 $z$ 的有限支撑选 $c_*= \max\{c(i):z_i\ne0\}$，
+取 $w_i=z_i$ 若 $c(i)=c_*$，否则0。
+至少一坐标非零。对 $c(i)=c_*$，在
+$\sum_j(\rho_0)_{ij}\sigma_C(z_j)$ 中，
+$c(j)<c_*$ 时矩阵元零，$c(j)>c_*$ 时 $z_j=0$。
+故仅同块项存在，与 $\rho\sigma_C(w)$ 一致。
+对其他 $i$，$\rho$ 的同块性质使两边均零。
+于是 $w$ 为 graded 表示同一权的非零见证，原 $S$ 不变。
+这里必须按实际上三角约定选最大支撑块，
+若三角方向相反则应选最小块。
+不要求旗分裂、不推出 graded 的权能反向提升。
+
+\chapter{半线性特征基、Tate 消失与固定跳跃多重集}
+\label{ch:jump-eigenbasis-468}
+固定 PAdicWittLattices/JJumpOfHT2.lean。
+其 eig\_coord 为如下引理：设 $s$ 为域自同态，
+$Q$ 可逆、$A s(Q)=Q\operatorname{diag}(d_i)$，
+且 $A s(z)=uz$。写 $c=Q^{-1}z$，
+由 $s(z)=s(Q)s(c)$，左乘 $Q^{-1}$ 得
+$d_i s(c_i)=u c_i$。若 $z\ne0$，至少一 $c_i\ne0$。
+实际源码先由诱导嵌入与稠密性，
+将两个连续 Galois 映射在全局域上的相等延拓到局部域；
+等值集合闭，包含稠密子集，故包含闭包。
+共轭后的域 $K_1=\gamma(Bw.Kw)$、
+表示 $r_1$ 与原表示有 de Rham 维数及 multV 的对应；
+这些由 BridgeInd 定理提供，非矩阵引理的推论。
+deRham\_exists\_hodgeTate\_eigenbasis 给 $Q$ 和整数权 $k_i$，
+并给各权重数等于原 multV；
+由逐整数计数相等得到多重集 $J_m=\{k_i\}_i$。
+取有限扩张 $K''$ 包含特征基定理所需的 $K_0$、
+共轭桥的 $Bw'.Kw$ 及 $S$ 生成域，
+有限代数元素生成有限扩张。
+在 $GK(K'')$ 上半线性公式化为
+$\chi(\sigma)^{-k_i}\sigma_C(c_i)
+=\chi(\sigma)^{-a}c_i$，
+故
+$\sigma_C(c_i)=\chi(\sigma)^{k_i-a}c_i$。
+取非零 $c_i$。若 $k_i-a\ne0$，
+真实 Tate 非零 twist 不变量消失定理推出 $c_i=0$，矛盾。
+故 $a=k_i\in J_m$。不能以普通固定域定理代替 Tate 消失，
+也不能仅由特征基存在推重数匹配。
+本批至此展开实际 OccMove/jJumpOfHT2 的条件式代数机制，
+与第460章固定 $J$ 的量词衔接。
+仍待独立核查 de Rham 特征基、Tate 非零 twist 消失、
+BridgeInd、多重集计数、at\_prime\_abs、
+ConeLocal 三项、Rees 局部 NI、EtSide.dual/comp、
+DiagEt3/HodgeKill、FixK/GeoStep、Harris--Taylor、Siegel--Weil/VWin。
+第211章反例保留，终端传递依赖未证实。
+未重读原 PDF、未独立 Lean kernel replay 或确认 XeLaTeX 编译，
+本中文重构尚未独立证明 GRH。
