@@ -491,3 +491,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第四十五批：第205—212章
 
 新增八章：205 非退化 Gram 纤维定量次浸没与一致衰减尾界；206 零 Gram 整行格分层；207 好处 primitive 计数和完整零纤维 Euler 因子；208 实处矩阵极分解及零纤维绝对积分；209 全迷向框架稳定子与整轨道；210 SW1c1/c2 稳定范围数学推导（明确依赖经典 Witt、Landherr、Tamagawa 及幺幂半直积归一）；211 SchwartzBruhatConvergence 等秩 n=M 的无条件 Euler 乘积反例，固定 Mathlib 定义已核对，建议 n<M，未声称影响最终定理；212 GL5/GL3 真实依赖接口定位。主入口第19—212章，共194章，前18章未合订。IsVolMeas 的质量比、约化叶引理、GL3 三素数排除集、Theta 实际识别和上同调谱匹配仍待推进。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-27.md](LEAN-SOURCE-AUDIT-27.md)。
+
+## 第四十六批：第213—220章
+
+新增八章：213 IsVolMeas 与 CDHaar 实际归一；214 Frobenius 紧酉群体积及无穷处阶乘因子；215 CM 非分歧判据、含二进有限处单位密度及不同理想尺度；216 massRatioRightSide 精确公式、StabVol、紧 genus 质量与 VolTie 条件式递推；217 实际 GL3 两阶段 Box/MeanSquare 素数选择及 CRT；218 六个 GoodFor、三个平滑和与尾部拼合；219 ChoiceOfTwoPrimes 的组合不等式；220 等秩反例影响范围与真实依赖审计。主入口第19—220章，共202章，前18章未合订。经典 Witt/Landherr/Tamagawa 及明确解析假设作为输入；未证明实际几何排除基数、完整 Lean 调用图、Theta/上同调谱匹配。未确认独立 Lean replay 或 XeLaTeX 编译。详见 [LEAN-SOURCE-AUDIT-28.md](LEAN-SOURCE-AUDIT-28.md)。
