@@ -595,3 +595,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第七十一批：第413—420章
 
 新增八章：413 代数系数截面；414 prime-to-p 根与未分歧嵌入；415 period 环作用、Core 与固定域；416 Frobenius 单射和 AS-Witt 提升；417 1−phi 满射与联合基本序列；418 PeriodData/LocTied 组装；419 de Rham 无过滤比较及适配基；420 依赖验收。主入口第19—420章，共402章，前18章未合订。本轮在标准模型下补齐截面、未分歧嵌入、Frobenius 单射（独立 Gauss 对数凸性路线）、极点下降及 1−phi 满射、de Rham 张成与严格过滤接口。实际 Core/PeriodData/LocTied 调用已定位；保留真实 RingIface/CrisLoc/IsCrisDR 桥接、tilt 分式域代数闭、归一化赋值的具体形式类型、传递公理等验收义务。后续优先回到权一几何、HTRichEx、Galois realization、Siegel–Weil 局部首项与 VWin。第211章反例保留，未确认终端依赖。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-53.md](LEAN-SOURCE-AUDIT-53.md)。
+
+## 第七十二批：第421—428章
+
+新增八章：421 GeoOne 真实量词与三组输入；422 稳定特征块与合成旗；423 块投影半单化及连续性；424 几何上同调矩阵化；425 Plan 到 Pack 的选择与 Hodge 传递；426 扭曲的 Satake 根与 Hodge 逆移；427 HTRichEx 位构造；428 GeoOne 汇合验收。主入口第19—428章，共410章，前18章未合订。重构半单化及稳定补空间、Plan.pack/Pack.rep 的条件式逻辑、RichOf 的位构造。明确 GeoOne 的逐位存在量词不等于统一全局表示，逐成员出现不等于多重集包含。保留真实 KunnethLefschetz.Core、HopSpec/PieceStab、HTSpecGood/G3.jumpStep_of、KSHodge、Harris–Taylor 模型、PlanEx、CharEx、局部 WD 相容与 bridge 等几何和谱输入。Siegel–Weil/VWin、终端依赖未闭合，第211章反例保留。未独立执行 Lean replay 或确认 XeLaTeX 编译，GRH 尚未独立证明。详见 [LEAN-SOURCE-AUDIT-54.md](LEAN-SOURCE-AUDIT-54.md)。
