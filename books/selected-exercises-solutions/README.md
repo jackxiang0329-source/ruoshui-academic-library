@@ -17,3 +17,5 @@
 ## 审校与复现
 
 运行 `make selected-exercises-check` 进行结构检查，运行 `make selected-exercises-verify` 在检查通过后编译两册。详见 [第三十二批审校记录](qa/REVIEW-032.md)。静态检查不等同于数学终审或实际编译成功。
+
+数学复审进度：140/755（上册1–142，除12、37）。见 [第三十三批审校报告](qa/REVIEW-033.md)。来源索引的 second_pass 表示现有题解的第二轮数学审查，并非最终验收。
