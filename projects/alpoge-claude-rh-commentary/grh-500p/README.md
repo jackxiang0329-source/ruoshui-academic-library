@@ -463,3 +463,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第三十八批（2026-11-24）：第151—156章
 
 基线 15d5d76679529d82e252e906c4968955c3ac5840。新增6章：151 实际 Layout 的块坐标、Use_interlace、BalanceFormula 与 GapSumTelescoping；152 行分拆非负反单调、最高/非最高处平衡及度数（保留实际移位）；153 至多三个特殊位置、非最高处首长度、权宽、柱权及小 K 边界；154 SeparantFactorization 两侧分别消零、IntegralMultipleNormLowerBound、InterlacingLogDegreeBound、整数倍及 Inj_unit 同余刚性；155 显式 Hook 常数与 PropU_explicit 的逐处精确系数；156 ExteriorPowerNormBound、FibreMultiplicityNormBound、EmbeddingFibresEqual、平均对数和 PropZ_ii/iii_explicit 的显式斜率。主入口第19—156章，共138章，前18章尚未合订。布局是源定义的真实整数布局，但其在具体算术几何对象中存在、实际谱算子整性和斜率等式仍未独立证成。GL3 几何排除集合、Theta、上同调主链仍未闭合。未重读原PDF、未独立 Lean kernel replay、未确认 XeLaTeX。详见 LEAN-SOURCE-AUDIT-20.md。
+
+## 第三十九批（2026-11-24）：第157—164章
+
+新增八章：157 全嵌入单位圆可除性与群同态延拓、形式级数整性；158 二次偏差及有限 Gram 展开；159 Gauss 和模长、根基和奇阶唯一性；160 Heisenberg 余循环与加权范数；161 Theta 正交与高斯范数；162 局部 Fourier 支撑、Haar 变量代换；163 Weil 正性判据的平移与 Laplace 极点证明；164 条件式 Hilbert 商空间与自伴生成元。第163—164章是独立对照路线，不宣称替代原全局算术主链。正式主入口第19—164章，共146章；前18章未合订。先前对话稿第115—124章校订版作为独立补充 TeX 保存，不覆盖正式同号章节。尚未证明实际商模识别、局部 Weil 指数、GL3 几何排除集合及全局 Theta/上同调连接；不把正性等价判据当作已证正性。未执行独立 Lean kernel replay、未确认 XeLaTeX 成功。详见 [LEAN-SOURCE-AUDIT-21.md](LEAN-SOURCE-AUDIT-21.md)。
