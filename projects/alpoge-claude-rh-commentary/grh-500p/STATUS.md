@@ -558,3 +558,7 @@ https://math.mit.edu/~drew/grh/ 。
 ## 第五十九批：第317—324章
 
 新增八章：317 Kaplansky 多项式分离；318 有限陪集及统一权重近单位估计；319 FamEx 实际归一函数与误差；320 FamOf 有限维、谱投影与统一次数；321 FamSum/FamWt 前缀偏差及稀疏同余；322 实际 latT/Carries 格层及模幂覆盖；323 CoverExists 过渡及幂迹传递；324 Breuil–Kisin 有界共轭矩阵估计。主入口第19—324章，共306章，前18章未合订。真实权重族数学机制已在 NeatLev/EllC/Kap0/TwistBd、实际自守谱分解与无穷处表示等输入下贯通；CoverExists 的主要代数构造、过渡矩阵及幂迹极限已纸面重构，BK 共轭的一致矩阵估计已推导。真实 period frame 存在、统一极点控制、cocycle 可除性、晶体/de Rham 比较、权一几何与 HTRichEx、严格 Siegel–Weil 局部首项、VWin 及最终公理依赖仍待闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-41.md](LEAN-SOURCE-AUDIT-41.md)。
+
+## 第六十批：第325—332章
+
+新增八章：325 BK period 非零性；326 Frobenius 整性与双侧极点；327 Witt 饱和闭性；328 Link cocycle 及 IsCr 下降；329 Mittag–Leffler 与 Eisenstein 有限商紧性；330 IsBeta 下降及 de Rham 比较；331 crystalline defect 消失及不变基；332 闭性入口和未闭合义务。主入口第19—332章，共314章，前18章未合订。本轮在明确标准 tilt/Witt、真实 period 与 link 输入下重构双侧极点、饱和闭性、cocycle 可除性、稳定像、IsDR/IsCr 下降及 Frobenius defect 消失。统一 height frame 存在、极限 etale 基及饱和格自由基、统一 Link 指数、beta 分母与 invariant lift、Frobenius section 和实际 period 比较仍待完整验证；权一几何、HTRichEx、严格 Siegel–Weil 局部首项、VWin 及最终公理依赖仍未闭合。第211章反例保留。未确认独立 Lean replay 或 XeLaTeX 编译，最终 GRH 未闭合。详见 [LEAN-SOURCE-AUDIT-42.md](LEAN-SOURCE-AUDIT-42.md)。
