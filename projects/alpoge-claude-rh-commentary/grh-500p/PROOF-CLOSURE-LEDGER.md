@@ -519,3 +519,26 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 
 ### 文献与实际前文交叉引用补验
 已实际在线核对 NIST DLMF §27.9，二次互反律公式27.9.3（https://dlmf.nist.gov/27.9.E3）、2补充律公式27.9.2（https://dlmf.nist.gov/27.9.E2），正文已补链接。更新后的均方展开片段 blob 22aaf462b4e1eaf72acdc7c1c6610178a11596ec，与本地编译片段一致；557—564章新 blob c4e48f3af0035fb882a33d58a597f9e9504b3966。测试入口进一步实际纳入完整前18章重建源及5个改动片段，取消第10章引用占位，以真实第10章标签验证；XeLaTeX退出0，共24页，中文字体嵌入及Unicode映射均通过，日志无缺字、过宽行、未定义引用、重复标签或TeX错误。此为前18章加局部片段，非全书或两组完整章节文件编译。全文仍待验收。
+
+
+## 统一合稿阶段04（v0.119）：薄尺度与增长模数 Jacobi 和回填
+
+基线 9b0c2855052f9dc2706dba4b8012579b01ec9c39。修改原第126章（3302f75149af9117a0d5030c1b3f541b682586ec）和第557—564章文件（b294c844e734f54e6b4faade3f99f5ce91cae527，仅第557章增补），不增章节、不改编号。第126章保留原积分及 PNT 接入论证，补齐有限导子一致 NoExc、主特征 Laurent 常数、统一尾积分和 thin 组装；第557章将 twistK 归约到三项真实解析输入。前件明确：PNTAPRelW、page_across（由 ZFRDirichlet 提升模数而得）、ExcBound 指数1。第557章候选集下界与唯一例外控制均为条件式，不能声称无条件数论供给已经闭合。
+
+| 固定 Lean 源文件（7cbf7a0） | blob | 对应与边界 |
+|---|---|---|
+| MeanSquareBounds/twistK.lean | 07e569eaf54b3b91fedad4117991838a23b93603 | 557 增长模数、阈值及唯一例外；简化渐近阈值，正 U 范围 |
+| JacobiCharacterSums/MSqCount.lean | 6883d25c4f9fcd1dbe49b19e4dea23bfe8c87935 | count_a 候选集计数，保留 PNT 与 ExcBound |
+| JacobiCharacterSums/MSqOrth.lean | 95bd2dd0db29ec20c5d208ef22c8627dab591a4b | jacobi_separate、单位陪集 CRT 分离 |
+| JacobiCharacterSums/MSqPage.lean | b209f60afe70e6c96a6c59dc90d67bf8f330bccd | page_across 直接调用经典无零区，作为显式输入 |
+| JacobiCharacterSums/MSqTwistB.lean | b59dc9c511610ee5d4cc877702b18ef933e3a3c4 | twist_one 相对误差与剔除小素数 |
+| JacobiCharacterSums/MSqTwistC.lean | 96109d8c74b74048f56c1549c9f1936f84292574 | liX 上下界及指数吸收 |
+| MeanSquareBounds/SmallZeros.lean | 181f5dee248928e109c200108f64da26ec04d21a | 126 有限导子最小半径 |
+| MeanSquareBounds/GIntegral.lean | 2aec6ab92f2444079d849f50b20ec83a37343728 | 126 以绝对可积和 Laurent 展开替代源分步识别 |
+| MeanSquareBounds/Thin.lean | d322f531dc42b40bee2cddc76f83f53a2f592ba6 | 126 统一薄尺度结论，psi_thin 保留为前件 |
+
+参数：L=log Y、u=log U、Z=mY^A、log(ms)≤log Z≤8u/L²；k_M≤Y^(-B)/16、r≤Y^(-B)/32、U^(-2/5)≤Y^(-B)/4；候选计数 π≥c_e U/(4u m²)≥U^(19/20)，去掉小素数后 ≥U^(9/10)。Jacobi 总误差≤9Y^(-B)|P|/16。接入 meanSqK 时 A=800K、B=K+1，常数6826不变。薄尺度指数 2ε/15、ε/6 均大于 ε/8；阈值先于导子和 y 选定。主特征积分常数为 -1-γ。文献实际在线核对 NIST DLMF §25.15(i)、25.15.9、25.15.2、25.2.4。所有新增结论均不把 GRH 当作前提；全传递依赖、公理和专家复核未完成。原 Lean 证明项未重放。
+
+局部编译：thin 片段 71c6d06a90858cb030c6346af8f9a09ba85bf843、twist 片段 0eb1f2ada4061c39eeb5263be39fb9c0b84436af 已与本地实际编译片段 Git 哈希核对。相同 ctexbook 文档类和中文字体、两章编号测试入口，XeLaTeX/latexmk 退出0，共5页；日志无缺字、过宽行、未定义或重复引用；中文字体 emb/sub/uni=yes，文字提取和缩略渲染检查通过。PDF SHA256 560b2258e365e8a620a6f120ea39ec4eab0bd764ee9619b6bc58308ca563c740；日志 SHA256 6e75a1dea4e526144aea70c1f00a11a2499003186ca56e3159a8a94ea7217f14。仅测试两个新增片段，不是两章完整正文或全书。PDF/日志本轮对话交付，仓库保存验收证据与源码。原第126章首段积分公式在测试入口未重编，不能宣称全文已验证。
+
+后续：把 PNTAPRelW、ZFRDirichlet、ExcBound 的既有章节逐项回链，继续 zero_density_box、box_of_S、psi_thin 的真实底层证明；第211章反例隔离、主稿整本编译、最终去重与专家复核仍未达标。
