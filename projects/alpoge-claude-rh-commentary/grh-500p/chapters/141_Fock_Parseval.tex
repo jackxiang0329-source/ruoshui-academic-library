@@ -1,0 +1,35 @@
+\chapter{Fock 单项式正交、Gaussian 权与全纯 Parseval}
+\label{ch:fock-141}
+对照 ConcavityEquidistribution.lean 的 FockMonomialOrthogonality、HookFormulaTorsion/BlockOperatorNormBound.lean 的实际证明，以及 IntegralMultipleNormLowerBound.lean 的多变量接口。
+\section{单变量精确积分}
+对 $\Omega>0$、$p,q\in\mathbb N$，在 $\mathbb C$ 上采用二维 Lebesgue 测度 $dA$。绝对值积分为
+$2\pi\int_0^\infty r^{p+q+1}e^{-r^2/\Omega}dr$，近零处有限，远处指数支配任意幂，故可用极坐标 Fubini。
+令 $z=re^{i\theta}$，角积分 $\int_0^{2\pi}e^{i(p-q)\theta}d\theta$ 在 $p\ne q$ 时为零，$p=q$ 时为 $2\pi$。
+后者令 $t=r^2/\Omega$，得
+\[
+ \int_{\mathbb C}z^p\overline z^{\,q}e^{-|z|^2/\Omega}dA(z)
+ =\mathbf1_{p=q}\pi\Omega^{p+1}p!.
+\]
+这里 $p!$ 来自 $\int_0^\infty t^pe^{-t}dt=p!$，由分部积分归纳，边界因指数衰减消失。对有限多个复变量，绝对值积分为各单变量绝对积分的乘积，故 Fubini 给
+\[
+ \int_{\mathbb C^G}z^{\mathbf p}\overline z^{\,\mathbf q}
+ e^{-\sum_i|z_i|^2/\Omega_i}dA^G
+ =\mathbf1_{\mathbf p=\mathbf q}\prod_i(\pi\Omega_i^{p_i+1}p_i!).
+\]
+空变量集时积分与乘积均为1。
+\section{不预设有限范数的 Parseval}
+令 $F$ 为整函数，Taylor 系数 $c_n=F^{(n)}(0)/n!$。在每个固定半径圆上级数绝对一致收敛，故
+$\int_0^{2\pi}|F(re^{i\theta})|^2d\theta=2\pi\sum_n|c_n|^2r^{2n}$。
+对 $r$ 作非负 Tonelli 积分，允许无穷，得到
+\[
+ \int_{\mathbb C}|F(z)|^2e^{-|z|^2/\Omega}dA(z)
+ =\sum_{n\ge0}|c_n|^2\pi\Omega^{n+1}n!.
+\]
+多变量源假定对每个 $z$ 多指标级数无条件求和为 $F(z)$。在固定正实半径向量 $\mathbf R$ 处，无条件复数级数绝对收敛，故任意闭多圆盘 $|z_i|\le R_i$ 上 Weierstrass M 判别给一致绝对收敛。对每个半径向量逐角积分，利用有限截断的正交再一致极限，得角平均 $\sum_{\mathbf n}|c_{\mathbf n}|^2\prod_i r_i^{2n_i}$；径向非负 Tonelli 给源 ParsevalSeveralVariables。无需先假定 $F$ 的加权平方积分有限。
+\section{平移权的精确抵消}
+对复内积空间，$\|z-x\|^2=\|z\|^2+\|x\|^2-2\Re\langle x,z\rangle$。因此
+\[
+ |F(z-x)e^{\pi\langle x,z\rangle-\pi\|x\|^2/2}|^2e^{-\pi\|z\|^2}
+ =|F(z-x)|^2e^{-\pi\|z-x\|^2}.
+\]
+这正是 TranslateNormIdentity。Gaussian 测度是否有限、实际格是否离散、Theta 函数是否满足相应变换律，仍需在真实模型中分别证明。

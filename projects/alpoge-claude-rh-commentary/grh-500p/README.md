@@ -451,3 +451,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第三十五批（2026-11-24）：第133—138章
 
 基线 a527b7a61028c2ca9b9de38974f4f21557b91129。新增6章：133 精确引用 Thorner–Zaman, Algebra & Number Theory 13(5), 2019, Theorem 1.4, p.1042（DOI 10.2140/ant.2019.13.1039），取 F=K、H=G、C={1}，导子尺度 D_K Q n_K^n_K≤B；134 Stark 距离（文献3.3，p.1052）补平凡 Hecke 字符例外零，扣除射线模数素理想及 Li 下端归一；135 复核第129章全部常数，IntervalHyp/UptoHyp 通过准确引用无条件定理闭合，不宣称独立重证该文献全部分析；136 固定 K 的共同截断 Z=floor(x^(400K))、同一候选集的连续均方；137 统一长截断尾界；138 对实际六扭转族在 x≤v≤x^K 的同一辅助素数对筛选，仍依赖前文 PNTAPRelW 数学链。修订第129章实字符可为平凡的限制。主入口第19—138章，共120章，前18章未合订。真实 GL3 排除集合几何界、谱积分匹配、Theta 与上同调仍须推进。未重读原重构PDF，未独立 Lean kernel replay，未确认 XeLaTeX 编译。详见 LEAN-SOURCE-AUDIT-17.md。
+
+## 第三十六批（2026-11-24）：第139—144章
+
+基线 a9e413ced757d2bfbe0c9263c18122947de301ce。新增6章：139 实赋范空间装填、代数整数平均模计数（维数为域次数）、Ms_min 与 PackingCountBound；140 LayerCakeSumBound 精确阶乘积分、GaussianLatticeSumShiftLe（引用标准 Poisson）、PeriodicUnfolding；141 Fock 单/多变量正交、非负扩展积分 Parseval、TranslateNormIdentity；142 BlockOperatorNormBound、WeightedBlockNormBound、ParsevalFrame、有限 Fourier 与 JetsProductBound；143 分式理想范数、AM–GM、双陪集有限性、整 Gram 行列式、Ms_explicit 与 M_log_explicit 常数；144 WGIntegral、WeightedSumIntegralFormula、Lipschitz、TwInjective、二进实偶字符分类及 zeta/chi8 无实零。固定源码目录实际定位 HookFormulaTorsion 下多个此前同名路径404的证明文件；详见 LEAN-SOURCE-AUDIT-18.md。主入口第19—144章，共126章，前18章未合订。实际 GL3 三素数排除集合与分离几何的识别、真实谱算子积分匹配、Theta 和上同调仍未闭合；不以抽象装填或 Fock 恒等式替代。未重读原PDF、未独立 Lean kernel replay、未确认 XeLaTeX。

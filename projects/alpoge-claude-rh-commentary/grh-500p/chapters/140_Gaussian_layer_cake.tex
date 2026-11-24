@@ -1,0 +1,34 @@
+\chapter{层蛋糕积分、Gaussian 总和与平移最大值}
+\label{ch:gaussian-packing-140}
+对照 SeparatedSetPackingBound.lean 的 layer_cake_bound 及 IntegralMultipleNormLowerBound.lean 的 GaussianLatticeSumShiftLe、PeriodicUnfolding。
+\section{精确的层积分预算}
+设 $Y$ 为集合，$h:Y\to[0,\infty)$，$g$ 非负整数、$v\ge0$，且每个子水平集有限并满足
+$N(u)=\#\{y:h(y)\le u\}\le2^g(1+4uv)^g$。
+由 $e^{-\pi h(y)}=\int_{h(y)}^\infty \pi e^{-\pi u}du$，对任意有限子集求和并用单调性，
+\[
+ \sum_{y\in F}e^{-\pi h(y)}
+ \le2^g\int_0^\infty\pi e^{-\pi u}(1+4uv)^gdu .
+\]
+有限二项式展开与 $j$ 次分部积分给右边积分为
+$\sum_{j=0}^g {g\choose j}(4v/\pi)^j j!$。
+对 $j\le g$ 有 $j!\le g^j$（$g=j=0$ 时按空积1），故至多 $(1+4gv/\pi)^g$。
+所有有限部分和统一有界，且 $Y=\bigcup_{n\ge0}\{h\le n\}$ 至多可数，非负项求和收敛。因此
+\[
+ \sum_{y\in Y}e^{-\pi h(y)}\le2^g(1+4gv/\pi)^g.
+\]
+再乘 $2^g$，用 $1+4gv/\pi\le2+8gv$，得源第三项 $4^g(2+8gv)^g$。
+\section{离散子群的 Gaussian 平移}
+有限维实 Euclidean 空间中的离散加法子群 $\Lambda$ 在其线性张成 $V$ 内为满格（标准离散子群结构定理）。对 $w=w_V+w_\perp$，范数平方正交相加，故可先在 $V$ 内处理并乘 $e^{-\pi\|w_\perp\|^2}\le1$。
+格的非零点具有统一正分离距离；第139章给球内点数多项式增长，按整数半径分壳即得 Gaussian 绝对收敛，平移情形同理。
+对 $V$ 中的满格，使用标准 Poisson 求和（Schwartz Gaussian，自对偶 Fourier 归一 $\widehat f(\xi)=\int f(z)e^{-2\pi i\langle z,\xi\rangle}dz$），
+\[
+ \sum_{y\in\Lambda}e^{-\pi\|w+y\|^2}
+ =\frac1{\operatorname{covol}\Lambda}
+ \sum_{\xi\in\Lambda^*}e^{-\pi\|\xi\|^2}e^{2\pi i\langle w,\xi\rangle}.
+\]
+对偶和也绝对收敛，三角不等式即给左边不超过 $w=0$ 的值。秩零格仅含0，直接成立。
+\section{非负周期展开}
+若可数子群 $\Lambda$ 有可测基本域 $D$，其平移覆盖且几乎处处互不交叠，$\mu$ 平移不变，$\phi,g\ge0$ 可测且 $\phi$ 周期，则 Tonelli 和逐平移换元给
+$\int_E\phi(w)g(w)d\mu=\sum_y\int_D\phi(u)g(y+u)d\mu
+=\int_D\phi(u)\sum_yg(y+u)d\mu$。
+允许两侧无穷；不能在未证绝对可积时直接以有符号函数替代。本章明确引用标准 Poisson 求和，而非声称已重证其一般版本。
