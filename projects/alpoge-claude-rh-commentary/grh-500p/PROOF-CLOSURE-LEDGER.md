@@ -211,3 +211,8 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 ## 闭合阶段07（独立附录 v0.114）：薄尺度积分与素数对窗口
 
 新增 audit/v0114/thin_pair.tex（实际 XeLaTeX 退出0，3页，blob 846bf10884b026ff28191eabc97cdbdd9e2772a1）；共2定理4引理。闭合有限导子的 NoExc、尾积分、主/非主特征平滑积分识别、盒高度的对数范围和 kappa4 最后常数吸收。QH.thin 条件式归约至实际 psi_thin；其经典无零区、显式公式和零点计数输入未闭合。PairGood.bounds 直接追到 pairEx→pair_exists→pair_share→stage1/stage2，后两阶段坏集合控制尚未闭合；kappa4_loglog 的盒估计仍开放。完整映射、参数、局部循环审计及构建记录见同目录三份 Markdown。主稿维持 v0.112，不冒称全文编译或独立专家复核通过。无无条件 GRH 结论。
+
+
+## 闭合阶段08（v0.115）：中文字体修复、全窗口坏集桥梁
+
+修复 v0.114 中文字体及 Unicode 映射，新增 audit/v0115/thin_pair_zh.tex、stage_window.tex，两份实际编译退出0、均3页，源码哈希核对。条件式闭合 bad_share 的截断导数、变点均方与二进窗口和；闭合 stage 坏集并集及 stage1/2 参数相容性。真实 meanSqK、count_bad、count_a、box_of_S、诱导唯一性与同余构造仍开放。主稿维持 v0.112，全文编译及独立复核未完成。
