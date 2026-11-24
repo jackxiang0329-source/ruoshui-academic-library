@@ -44,9 +44,98 @@
 （2）在 $0\le x<1$，由几何级数逐项积分得 $\sum_{n\ge1}x^n/n=-\log(1-x)$，右侧趋于正无穷。应用（1）即得 $\sum 1/n=+\infty$。
 \end{lecturesolution}
 
-\begin{lectureproblem}{642}{283}{289}
+\begin{lectureproblem}{642}{283--284}{289--290}
 设幂级数 $\sum_{n\ge0}a_nx^n$ 的收敛半径为一，且 $\lim_{x\uparrow1}\sum a_nx^n=A\in\mathbb R$。若 $a_n\ge0$，证明 $\sum a_n=A$；删除非负条件后是否仍成立？
 \end{lectureproblem}
 \begin{lecturesolution}
 由第641题的非负系数极限定理，$\sum a_n=\lim_{x\uparrow1}\sum a_nx^n=A$，特别地该数项级数收敛。删除非负条件后不成立：取 $a_n=(-1)^n$，收敛半径为一，$|x|<1$ 时和为 $1/(1+x)$，当 $x\uparrow1$ 时趋于 $1/2$，但 $\sum(-1)^n$ 的通项不趋零，故发散。Abel 极限存在不等价于通常级数收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{643}{284--286}{290--292}
+设幂级数 $\sum_{n\ge0}a_nx^n$ 的收敛半径为一，$a_n=o(n^{-1-\alpha})$（$\alpha>0$），且 $\lim_{x\uparrow1}\sum a_nx^n=A$。证明 $\sum a_n=A$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由小 $o$ 的定义，充分大 $n$ 时 $|a_n|\le n^{-1-\alpha}$，故 $\sum|a_n|<\infty$。因此 $\sum a_nx^n$ 在 $[0,1]$ 由 Weierstrass 判别一致绝对收敛，和函数在一点连续，从而 $\sum a_n=\lim_{x\uparrow1}\sum a_nx^n=A$。原书注解提出将条件减弱为 $a_n=o(1/n)$；不能由此直接推出绝对收敛，例如 $1/(n\log n)$，但加入 Abel 极限条件后仍成立，见第644题。
+\end{lecturesolution}
+
+\begin{lectureproblem}{644}{286--288}{292--294}
+（Tauber 定理）设幂级数收敛半径为一，$a_n=o(1/n)$，且 $\lim_{x\uparrow1}\sum_{n\ge0}a_nx^n=S$。证明 $\sum_{n\ge0}a_n=S$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $r_N=1-1/N$（$N\ge2$），$F(r)=\sum a_nr^n$。比较部分和与 Abel 和：
+\[
+\left|\sum_{n=0}^Na_n-F(r_N)\right|
+\le\sum_{n=1}^N |a_n|(1-r_N^n)+\sum_{n>N}|a_n|r_N^n.
+\]
+由 $1-r_N^n\le n/N$，第一项不超过 $N^{-1}\sum_{n=1}^N n|a_n|\to0$（Cesaro 平均）。第二项不超过
+\[
+\frac{\sup_{n>N}n|a_n|}{N}\sum_{n>N}r_N^n
+\le\sup_{n>N}n|a_n|\to0.
+\]
+又 $F(r_N)\to S$，故原数项级数收敛至 $S$。这里尾部使用统一上确界，不能仅用单个 $N|a_N|$ 代替全部尾项。
+\end{lecturesolution}
+
+\begin{lectureproblem}{645}{288}{294}
+设 $\limsup_{n\to\infty}|a_n|^{1/n}=1$，$S_n=\sum_{k=0}^na_k$。证明 $\limsup_{n\to\infty}|S_n|^{1/n}=1$。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定 $q>1$，由题设存在常数 $C$ 使所有 $n\ge0$ 有 $|a_n|\le Cq^n$，故 $|S_n|\le Cq^{n+1}/(q-1)$。取上极限并令 $q\downarrow1$，得 $L=\limsup|S_n|^{1/n}\le1$。若 $L<1$，取 $L<r<1$，则充分大 $n$ 时 $|S_n|\le r^n$，从 $a_n=S_n-S_{n-1}$ 得 $|a_n|\le(1+r)r^{n-1}$，从而 $\limsup|a_n|^{1/n}\le r<1$，矛盾。故 $L=1$。原书用收敛半径的证明中将半径写为根值上极限；正确公式是其倒数，当前二者恰均为一，故结论不受影响。
+\end{lecturesolution}
+
+\begin{lectureproblem}{646}{288--289}{294--295}
+证明 $\log^2(1-x)=2\sum_{n=1}^\infty H_nx^{n+1}/(n+1)$，其中 $H_n=\sum_{k=1}^n1/k$，$-1\le x<1$。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $|x|<1$，$\log(1-x)=-\sum_{k\ge1}x^k/k$ 绝对收敛，故 Cauchy 乘积中 $x^{n+1}$ 的系数为
+\[
+\sum_{k=1}^n\frac1{k(n+1-k)}=\frac{2H_n}{n+1}.
+\]
+在 $x=-1$，振幅 $H_n/(n+1)\to0$，且
+\[
+\frac{H_n}{n+1}-\frac{H_{n+1}}{n+2}
+=\frac{H_n-1}{(n+1)(n+2)}\ge0.
+\]
+故端点级数由 Leibniz 判别收敛，再由 Abel 第二定理延拓等式至 $x=-1$。原书从渐近式直接断言单调性不充分，以上精确差分补足。
+\end{lecturesolution}
+
+\begin{lectureproblem}{647}{290--293}{296--299}
+用两种方法将 $y=\log(x+\sqrt{1+x^2})/\sqrt{1+x^2}$ 展为 $\sum_{k=0}^\infty(-1)^k(2k)!!x^{2k+1}/(2k+1)!!$（$|x|\le1$）。
+\end{lectureproblem}
+\begin{lecturesolution}
+直接求导得 $(1+x^2)y'+xy=1,y(0)=0$。
+第一法（Taylor 系数）：对微分方程求 $n$ 阶导数，$n\ge1$ 时在零点有 $y^{(n+1)}(0)=-n^2y^{(n-1)}(0)$，且 $y'(0)=1$，故偶阶导数为零，奇阶导数为 $(-1)^k[(2k)!!]^2$。函数在零点附近解析（由二项式级数及对 $\operatorname{arsinh}'x=(1+x^2)^{-1/2}$ 逐项积分，均在 $|x|<1$ 有效），故 Taylor 系数给出所求展开。
+第二法（待定系数）：设 $Y(x)=\sum a_nx^n$，比较微分方程的形式系数，得 $a_0=0,a_1=1$ 及 $(n+1)a_{n+1}=-na_{n-1}$。故 $a_{2k}=0,a_{2k+1}=(-1)^k(2k)!!/(2k+1)!!$。比值判别知所得级数在 $|x|<1$ 收敛，逐项求导验证方程；乘以积分因子 $\sqrt{1+x^2}$ 即可由零初值证明解唯一，从而 $Y=y$。
+两法的端点：$c_k=(2k)!!/(2k+1)!!$ 递减，且 $\log c_k=\sum_{j=1}^k\log(1-1/(2j+1))\le-\sum_{j=1}^k1/(2j+1)\to-\infty$，故 $c_k\to0$。两端级数均交错收敛，Abel 第二定理给出等式延拓。
+\end{lecturesolution}
+
+\begin{lectureproblem}{648}{293}{299}
+（1）从几何级数 $\sum_{n\ge0}(-1)^nx^n=(1+x)^{-1}$ 出发，两次积分证明 $\sum_{n\ge0}(-1)^nx^{n+2}/[(n+1)(n+2)]=(1+x)\log(1+x)-x$（$|x|<1$）；（2）求 $\sum_{n\ge0}(-1)^n/[(n+1)(n+2)]$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在任意紧子区间 $[-r,r]$（$0<r<1$）几何级数一致收敛，故可从零到 $x$ 逐项积分两次：第一次得到 $\log(1+x)$，第二次得到 $\int_0^x\log(1+t)\dd t=(1+x)\log(1+x)-x$。第二次积分后的级数在 $[-1,1]$ 由 $\sum[(n+1)(n+2)]^{-1}$ 控制而一致绝对收敛，因此令 $x\uparrow1$ 得所求和 $2\log2-1$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{649}{293--294}{299--300}
+证明对任意正整数 $k$，$\sum_{n\ge1}n^k/n!$ 为 $e$ 的整数倍。
+\end{lectureproblem}
+\begin{lecturesolution}
+定义算子 $D=x\frac{\dd}{\dd x}$。指数级数收敛半径无穷，故反复逐项求导得到 $D^ke^x=\sum_{n\ge1}n^kx^n/n!$。另一方面设 $P_0=1$，递归 $P_{j+1}=x(P_j'+P_j)$，则归纳得 $D^je^x=P_j(x)e^x$，且所有 $P_j$ 均为整系数多项式。因此令 $x=1$，所求为 $P_k(1)e$，其中 $P_k(1)$ 是整数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{650}{294--295}{300--301}
+求幂级数 $S(x)=\sum_{n\ge0}x^n/n!!$ 的和函数（约定 $0!!=1$）。
+\end{lectureproblem}
+\begin{lecturesolution}
+按奇偶项分为两个级数，相邻同奇偶项的绝对值比为 $x^2/(n+2)\to0$，故对任意实 $x$ 绝对收敛，收敛半径无穷。逐项求导并利用 $n/n!!=1/(n-2)!!$（$n\ge2$），得 $S'=1+xS,S(0)=1$。乘积分因子 $e^{-x^2/2}$，积分得到
+\[
+S(x)=e^{x^2/2}\left(1+\int_0^xe^{-t^2/2}\dd t\right),\quad x\in\mathbb R.
+\]
+该法无需对可能为负的 $S$ 取对数。
+\end{lecturesolution}
+
+\begin{lectureproblem}{651}{295}{301}
+证明对每个实数 $x$，$e^x+e^{-x}\le2e^{x^2/2}$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由指数级数，$e^x+e^{-x}=2\sum_{k\ge0}x^{2k}/(2k)!$。因 $(2k)!=(2k)!!(2k-1)!!\ge2^kk!$，逐项比较得到 $2\sum_{k\ge0}(x^2/2)^k/k!=2e^{x^2/2}$。当 $x\ne0$ 时 $k=2$ 项严格不等，故等号当且仅当 $x=0$。
 \end{lecturesolution}
