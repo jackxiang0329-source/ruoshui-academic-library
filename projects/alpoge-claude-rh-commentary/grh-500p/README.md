@@ -667,3 +667,7 @@ GitHub Actions 未有已确认成功的完整 XeLaTeX 运行之前，不提供�
 ## 第八十九批：第557—564章
 
 新增八章：557 Jacobi 均方参数吸收；558 变化取样点坏集及二进求和；559 零点密度与 StagePow；560 局部无零框及 kappa4；561 Selmer 共轭特征空间基变换；562 Landau 指数增长矛盾；563 极点 Taylor 系数与窗口判据；564 FormB、TopG 终端量词。主入口第19—564章，共546章，前18章未合订。固定15个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-71.md](LEAN-SOURCE-AUDIT-71.md)。明确局部 ZeroFreeBox 与终端 ZeroFreeAbove 不同，直接调用未显示预设 GRH，但完整传递依赖无循环性尚未核验。保留零点密度、均方、PNT、Siegel 下界、PoleData、窗口尾核、FamilyClassConnected、TopG 等实质义务及此前未闭合依赖。第211章反例完整隔离未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
+
+## 第九十批：第565—572章
+
+新增八章：565 有限 Möbius 卷积；566 零点检测；567 Gram 对偶及扭曲和；568 四分之一次幂坏字符计数；569 Mellin 变换与留数非抵消；570 最近极点几何二分；571 Chernoff 窗口尾积分；572 幂宽窗口积分及导数矩上界。主入口第19—572章，共554章，前18章未合订。固定17个上游 Lean 文件，详见 [LEAN-SOURCE-AUDIT-72.md](LEAN-SOURCE-AUDIT-72.md)。零点密度及 Landau 窗口的主要纸面机制已展开；保留实际 Mellin 公式、主字符处理、实部1非消失、TopG、FamilyClassConnected、level_gm_le_on_family_scales 等依赖。第211章反例完整隔离尚未完成；未重读原 PDF、未独立 Lean replay、公理审计或 XeLaTeX 编译，GRH 尚未独立证明。
