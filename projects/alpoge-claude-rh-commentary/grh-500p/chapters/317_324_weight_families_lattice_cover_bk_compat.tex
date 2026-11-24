@@ -1,0 +1,328 @@
+% Batch 59: weight families and actual trace-conjugation lattice covers.
+\chapter{Kaplansky 多项式分离的有限构造及紧集推广}
+\label{ch:kapl-317}
+固定 KaplFin.lean、KaplOf.lean 与 SepPoly.lean。设 $k$ 为超度量赋值域，
+$0<\epsilon\le1,\delta>0$。对有限集合 $S\subset k$，所有 $c\in S$ 满足
+$|c|\ge\delta$，构造 $p\in k[X]$，满足
+$|p(x)|\le1$ 当 $|x|\le\delta$，
+$|p(x)-1|\le\epsilon$ 当 $|x|\le\delta\epsilon$，
+且 $|p(x)|\le\epsilon$ 当 $|x-c|\le|c|/2$ 对某 $c\in S$。
+按中心模从小到大归纳：空集用 $p=1$；加入最大模中心 $c$，
+令 $p=p'(1-X/c)^n$。在 $|x|\le |c|$ 上该因子模$\le1$，
+故此前所有中心邻域的估计保持；在新邻域上因子模$\le1/2$，
+而 $|p'(x)|\le A=\sum_i |p'_i||c|^i$，选 $n$ 使 $A2^{-n}\le\epsilon$。
+在小球 $|x|\le\delta\epsilon$ 上，$|(1-x/c)-1|\le\epsilon$，
+且 $|1-x/c|\le1$，归纳乘方给 $|(1-x/c)^n-1|\le\epsilon$。
+乘积的误差由超度量性仍$\le\epsilon$。因此该构造不要求剩余域有限，
+也不需要完备性或整个闭球紧。
+若 $Y$ 为任意紧集，其 $\{|x|\ge\delta\}$ 部分由有限个上述中心邻域覆盖，
+取同一 $p$，则在 $Y$ 上模$\le1$，在远区模$\le\epsilon$，小球近1。
+对互不相交紧集 $Z_1,Z_2\subset k^d$，若两者非空，距离有正下界 $D$；
+以有限个中心 $a\in Z_1$ 的半径 $D\epsilon$ 开球覆盖 $Z_1$。
+令 $Y$ 为所有坐标差 $z_i-a_i$（$z\in Z_1\cup Z_2$、有限中心与坐标），是紧集。
+用上一结论选 $\delta=D$，令
+\[
+ q_a(z)=\prod_i p(z_i-a_i),\qquad Q(z)=1-\prod_a(1-q_a(z)).
+\]
+所有 $q_a$ 在两紧集上模$\le1$。在 $Z_1$ 每个点至少一个 $q_a$ 近1，
+故 $|Q-1|\le\epsilon$；在 $Z_2$ 每个中心至少一个坐标差模$\ge D$，
+故所有 $|q_a|\le\epsilon$，从而 $|Q|\le\epsilon$。
+空集用常数0或1；$d=0$ 不可能同时有不交非空集。
+原任意正精度可先换成 $\min(\epsilon,1)$。
+这完整恢复实际 KaplFin、Kapl、SepPoly，不偷用非局部紧域上的 Stone--Weierstrass。
+
+\chapter{有限陪集多项式与统一权重近单位估计}
+\label{ch:pieces-delta-318}
+固定 Pieces.lean：紧群 $C$ 的连续矩阵像 $\phi$（连续性指运输到
+$\overline{\mathbb Q}_\ell$ 的逐项拓扑），所有矩阵及逆矩阵整。
+对任意精度 $e>0$，近单位子群 $H=\{g:\|\phi(g)-I\|\le e\}$；
+若 $e>1$，可取更小精度，$0<e<1$ 时第298章的矩阵估计给开子群。
+与指定开子群 $C'$ 相交为 $K$，且 $\ker\phi\subset K$。
+有限商 $C/K$ 的各左陪集在 $\phi$ 下像为互不相交紧集：
+若 $\phi(g)=\phi(g')$，则 $g^{-1}g'\in\ker\phi\subset K$。
+对每个陪集 $q$ 与其补集的矩阵像应用第317章，得多项式 $P_q$，
+使在 $q$ 上 $|P_q-1|\le e$，其余陪集上 $|P_q|\le e$。
+实际源用抽象域同构 $\iota$ 将多项式系数和评价运输到 $\mathbb C$，
+不能用复拓扑代替上述非阿基米德连续性。
+取代表 $c_q$，若 $g\in c_qK$，则 $c_q^{-1}g\in C'$ 且
+$\|\phi(c_q^{-1}g)-I\|\le e$。
+固定 DeltaNearH.lean 的 $\delta_\nu$ 是最高权重矩阵系数，
+按源转置变量为
+\[
+ \delta_\nu(h)=\det(h)^{s}\prod_{j=1}^a \Delta_j(h)^{m_j},
+ \qquad s=\nu_a,\quad m_j\ge0
+\]
+（$m_j$ 为移位后非负支配权的相邻差，$\Delta_j$ 为前导主子式）。
+若 $h,h^{-1}$ 整，则 $|\det h|=1$，$|\Delta_j(h)|\le1$，
+所以 $|\delta_\nu(h)|\le1$，即使 $s<0$ 也成立。
+对于两个整矩阵逐项相差模$\le e$，整数系数多项式的评价差模$\le e$：
+单项式乘积逐因子替换、超度量性及整系数给该结论。
+当 $h$ 近单位，$\det h$ 与所有 $\Delta_j(h)$ 均近1。
+对单位模的 $u$，$|u-1|\le e$ 蕴含 $|u^s-1|\le e$ 对所有整数 $s$；
+正幂归纳，负幂用 $|u^{-1}-1|=|u-1|$。
+非负幂的主子式因子及有限乘积也保持误差。
+因此
+\[
+ |\delta_\nu(h)-1|\le e
+\]
+统一对所有支配权 $\nu$ 成立，常数不依赖权重大小。
+这解决 FamEx 必须先选择精度和多项式、后选择任意 $\nu$ 的量词顺序。
+
+\chapter{FamEx 的实际归一函数与统一误差拼合}
+\label{ch:famex-319}
+固定 FamExOf.lean 的输入为 NeatLev、EllC、Twist、TwistBd、Kap0、
+Pieces、DeltaNear、FamOf。源先取得紧有限处水平 $C$、原形式 $f$ 在 $C$ 固定，
+并有 $\ell(g)\in C$ 满足左有理不变、右 $C$ 协变
+$\ell(gc)=\ell(g)c$、右无穷处不变。
+$\kappa$ 为源 Kap0 给出的矩阵群同态（在有理元与无穷处满足规定律），
+定义
+\[
+ M(g)=cEmb_\tau(g)^{-1}\kappa(g),\quad
+ n(g)=\phi(\ell(g))M(g)^{-1},\qquad \phi=\kappa|_C .
+\]
+有 $n(g)M(g)=\phi(\ell(g))$。
+对右 $C$ 平移，由 $cEmb_\tau(c)=1$、$M(gc)=M(g)\kappa(c)$，
+得到 $n(gc)=n(g)$；对无穷处 $x$，由 $\kappa(x)=1$ 得
+$n(gx)=n(g)cEmb_\tau(x)$。对有理 $\gamma$，Kap0 的匹配
+$\kappa(\gamma)=cEmb_\tau(\gamma)$ 给 $n(\gamma g)=n(g)$。
+若有限处 $h$ 在指定变化处局部分量为1，Kap0 给 $\kappa(h)=1$，
+故 $M(gh)=M(g)$。这恢复源 IsNrm 与最终 Hecke 评价所需的不变性。
+实际 Twist 给 $F_q(v,g)=f(v,g\,\ell(g)^{-1}c_q)$，
+且 $F_q$ 在 $C$ 固定，TwistBd 给所有 $q,g,i$ 的统一界 $R>0$：
+$|F_q(b(g,i),g)|_\ell\le R$。
+选择第318章的精度 $e=\varepsilon/R$（可进一步取小于1），
+$C'$ 为源 $K_v$ 的逆像。注意 $R$ 先于 $q,\nu$ 选择，实际 TwistBd
+量词对所有 $c_q\in C$ 统一。对于 $q_0$ 满足 $\ell(g)\in c_{q_0}K$，
+$f$ 的 $C$ 固定性给 $F_{q_0}(v,g)=f(v,g)$。
+对任意权 $\nu$，设 $X_q=\phi(c_q)^{-1}$，定义真实族
+\[
+ B_\nu(y_1,y_2)v(g)=\sum_q P_q(n(g)y_2)
+       \delta_\nu(X_q n(g)y_1) F_q(v,g).
+\]
+在 $y_1=y_2=M(g)$ 处，其系数
+$A_q=P_q(\phi(\ell(g)))\delta_\nu(\phi(c_q^{-1}\ell(g)))$。
+第318章给 $|A_{q_0}-1|_\ell\le e$，
+对 $q\ne q_0$ 给 $|A_q|_\ell\le e$（所有第二因子模$\le1$）。
+因此超度量三角不等式给
+\[
+ |f(b(g,i),g)-B_\nu(M(g),M(g))b(g,i)(g)|_\ell\le eR\le\varepsilon.
+\]
+有限和不增加陪集数量因子。这是 FamExOf 的真实公式与误差机制。
+仍须 NeatLev 的实际无挠水平、EllC 的基本域选择、Kap0 的局部整体嵌入、
+Twist/TwistBd 的自守模型及下一章 FamOf 的有限维性。
+不把抽象 $\ell(g)$ 或 $\kappa$ 的存在视为本章已经从头构造。
+
+\chapter{FamOf 的有限维空间、谱投影与统一次数}
+\label{ch:famproj-320}
+固定 FamOfA.lean 与 FamOfOf.lean。若多项式函数及最高权矩阵系数
+各自右平移张成有限维空间，则经 $n(g)$ 拉回得到有限维函数空间。
+对矩阵坐标多项式，右平移仅线性替换变量，次数不增加；
+对固定整数权的矩阵系数，右平移由有限维表示向量变化给有限维性。
+若 $U,V,W$ 是有限维函数空间，其逐点乘积张成空间由三个基的所有乘积生成，
+维数$\le\dim U\dim V\dim W$。因此有限 $q$ 求和后的整个 $B_\nu$ 值域
+属于有限维 $S_\nu$。这恢复 FamOfA 的有限维推论；
+其实际自守性仍使用 NrmAut/AutMul（真实有理不变、水平固定、无穷处连续及有限型）。
+第319章 $n$ 的变换律使右水平不变及无穷处变换直接从 $F_q$ 的协变获得。
+对上三角 $b$，最高权向量给
+$\delta_\nu(Ab)=\chi_\nu(b)\delta_\nu(A)$，故 $B_\nu(y_1b,y_2)=\chi_\nu(b)B_\nu(y_1,y_2)$。
+设 $T_k(z)=\operatorname{diag}(z,\ldots,z,1,\ldots,1)$，前 $k$ 个坐标为 $z$，
+$0\le k\le a$，$\operatorname{psum}_k\nu=\sum_{i\le k}\nu_i$。
+矩阵 $AT_k(z)B$ 每项为 $c_0+c_1z$，故 $P_q$ 在其上的 Fourier 指数落于
+$[0,\deg P_q]$。源 SqExp 的最高权表示矩阵系数指数上界为 $\operatorname{psum}_k\nu$：
+在双 Weyl 多项式模型，每个非零单项式的前 $k$ 行次数之和不超过
+移位非负权的前缀和（DomOf 调用标准单项式定理及 bideterminant dominance）。
+加回 determinant shift $k\nu_a$ 即得上界。下界为 $-a|\nu_a|$。
+对原固定权 $W$，源 WExpH 给统一 $d_0$（可取该处权各坐标绝对值和
+加 $a$ 倍 determinant shift 的绝对值；共轭嵌入反转 Fourier 指数）。
+于是 FamOfOf 的真实选择
+\[
+ d=\max_q\deg P_q+d_0
+\]
+在 $\nu$ 之前已固定。乘法的 Fourier 指数相加、有限和不扩大范围，
+给实际 Fam.le 的上界 $\operatorname{psum}_k\nu+d$；
+当第一参数固定为1，Fam.ge 的下界为 $-d$。
+注意 $\nu$ 相关的表示维数可以增长，但 $d$ 不依赖它。
+此处标准单项式 dominance 与原无穷处型分解是经典/模型输入。
+固定 EvLemOf.lean：在有限维空间 $S$ 中，若一族线性评价分离点，
+其线性张成等于 $S^*$（否则其湮灭空间非零）。
+因此若对每个评价 $e$，$z\mapsto e(\Phi(z))$ 属于某线性函数空间 $T$，
+对任意线性泛函亦成立。
+实际 FamProj.lean 使用 SumRep 将 $S_\nu\cap autU$ 包含在有限个
+线性直和的自守不可约分量中。对这些分量选坐标投影，
+在该直和上等变（每个分量稳定），扩张到整个环境空间仅需线性。
+任意分量的投影保留上述 Fourier 条件（用 EvLem）和协变条件，
+且其和等于原族；不能声称任意选取的扩张在整个环境空间均等变。
+这恢复真实 FamProj，保留实际离散自守谱分解 SumRep 作为输入。
+
+\chapter{FamSum/FamWt 的前缀差估计与稀疏同余}
+\label{ch:famwt-321}
+固定 ExistsDual.lean 的 WtBd。设 $V_\mu$ 为紧酉群不可约最高权表示。
+若非零向量族 $A$ 在整个紧群作用下稳定，则其张成是非零子表示，故为全空间。
+若所有 $w\in A,L\in V_\mu^*$ 的系数 $L(T_k(z)w)$ 的 Fourier 指数$\le s$，
+线性性推广到最高权向量 $v_\mu$。取 $L(v_\mu)\ne0$，
+$L(T_k(z)v_\mu)=z^{\operatorname{psum}_k\mu}L(v_\mu)$，
+故 $\operatorname{psum}_k\mu\le s$。
+反向若某非零 $w$ 的所有系数指数$\ge s$，
+又由上一章 SqExp 所有系数指数$\le\operatorname{psum}_k\mu$，
+则 $s\le\operatorname{psum}_k\mu$（否则所有系数恒零，令 $z=1$ 矛盾）。
+这是 WtBd 的两条实际不等式。
+在 FamSum.lean 对一个非零谱投影 $B_U$，用真实 EmbProj 得
+从该分量到 $V_\mu$ 的等变映射 $p$，使某个 $pB_U(y_1,y_2)v\ne0$。
+其所有值构成紧群稳定族，由 Fam.le 与上一章 EvLem，
+系数上界为 $\operatorname{psum}_k\nu+d$，所以
+$\operatorname{psum}_k\mu\le\operatorname{psum}_k\nu+d$。
+另由复矩阵 QR 分解 $y_1=ub$（$u$ 酉、$b$ 可逆上三角），
+结合 Fam.inf 与 Fam.up，将任意非零值移到第一参数1：
+若所有 $B_U(1,y)v=0$，则由 $u$ 的协变与 $b$ 的标量律全部值为0，矛盾。
+取 $pB_U(1,y)v\ne0$。其环面作用可写成
+$z^{\operatorname{psum}_k\nu}pB_U(1,T_k(z)y)(W(x_z)v)$，
+按实际 Fam.ge 该后因子的指数$\ge-d$（包括原 $W$ 变量的真实变换）。
+因此 WtBd 的第二条给
+$\operatorname{psum}_k\mu\ge\operatorname{psum}_k\nu-d$。
+精确结论为
+\[
+ |\operatorname{psum}_k\mu-\operatorname{psum}_k\nu|\le d,\qquad
+ |\mu_i-\nu_i|\le2d .
+\]
+后式由相邻前缀差相减；$k=0$ 前缀为0。
+实际 FamOffHolds 在其他无穷处用原 $W$ 的 tensor 纯张量非零性及唯一权重，
+证明其权重不变；这仍依赖真实无穷处表示的张量分解及共轭嵌入规范。
+源 TopOf 选 $N=(a+1)(4d+a)+1$，$\nu_i=-N(a+1)^i$（指标从0起），
+由第285章的稀疏权重判据，所有非零投影均满足 GapJ。
+结合第319章误差和第298章 $M(gh)=M(g)$ 的 Hecke 支撑条件，
+得到 WtLacEx 的主要数学拼合，采用所列自守存在、标准单项式与局部模型输入。
+没有将某个任意权重本身宣称一定出现在真实自守谱中。
+
+\chapter{实际 latT/Carries 格层的构造与模幂覆盖}
+\label{ch:cover-layer-322}
+固定 TupMemLatT.lean、ExistsLatticeLayerCoverBasisModPow.lean。
+令 $O=\mathbb Z_\ell,K=\mathbb Q_\ell$，目标半单连续表示 $r$ 的群像
+$O$ 线性张成 $A_O$。第290章有限系数域、紧性与有限维性给 $A_O$
+包含于有限自由格（矩阵项一致有界），故为有限自由 $O$ 模且含单位；
+左乘群像给其连续整表示。取基 $b$，单位坐标 $e$。
+目标 $K$ 张成 $A_K$ 的迹测试 $X\mapsto\operatorname{tr}(Xr(g))$
+共同核为0：扩到代数闭域，半单性给矩阵像代数的非退化迹配对，
+而群像张成该代数。因此有限多个测试已分离有限维 $K$ 空间。
+在 $A_K$ 的坐标单位球面（紧，因为 $K$ 局部紧）上，
+这些测试模的最大值有正最小值，得某 $c\ge0$：
+所有测试模$\le|\ell|^{N+c}$ 蕴含 $X\in\ell^N A_O$。
+此证不要求 $K$ 上迹配对值在 $K$；它们可以落入有限扩张。
+设有限近似表示族 $r_k$，统一迹逼近
+$|\operatorname{tr}r(g)-\sum_k c_k\operatorname{tr}r_k(g)|\le|\ell|^{N+c}$。
+各自选有限扩张 $L_k$，在 $M_a(L_k)$ 中取含单位、左 $r_k$ 稳定的满 $O$ 格 $\Lambda_k$。
+构造方式为选含单位的初始满格，将其所有群平移取 $O$ 线性和；
+紧性使和仍包含于某固定放大格，故有限自由。
+令 $D=\prod_k\Lambda_k$，$T(g)=(r_k(g))_k$，
+$B=\operatorname{span}_O\{T(g)\}$，则 $B\subset D$，也是有限自由。
+真实 $latL=\ell^M D,\ latT=B+\ell^M D$。
+由 DVR 的 Smith 正规形，存在 $u\ge0$ 使
+$B\cap\ell^M D\subset\ell^{M-u}B$ 当 $M\ge u$
+（在 $D$ 的适当基中 $B$ 由 $\ell^{s_i}d_i$ 生成，取 $u=\max s_i$）。
+对群代数有限和 $F=\sum_g a_g[g]\in O[\Gamma]$，
+若 $T(F)=0$，则对每个 $h$，$\sum_k c_k\operatorname{tr}r_k(Fh)=0$。
+统一迹误差与 $|a_g|\le1$ 给目标迹测试模$\le|\ell|^{N+c}$，
+故 $r(F)\in\ell^N A_O$。
+若 $T(F)\in\ell^M D$，取 $M\ge N+u$，则 $T(F)=\ell^N T(F')$；
+应用刚证的零关系传递于 $F-\ell^N F'$，仍得 $r(F)\in\ell^N A_O$。
+所以存在良定义 $O$ 线性映射
+\[
+ \overline P:latT\longrightarrow A_O/\ell^N A_O,\qquad
+ T(F)+y\longmapsto r(F)\bmod \ell^N,\quad y\in\ell^M D .
+\]
+它是满射、与群左乘等变，且把单位送单位。
+因 $latT$ 为含满格的有限自由 $O$ 模，取基 $bb_s=T(F_s)+y_s$，
+以 $r(F_s)$ 的坐标作 $P$ 的第 $s$ 列。这正是实际 Carries：
+对任意另一分解，像的差属于 $\ell^N A_O$。
+因此 $P\rho'(g)\equiv\rho(g)P$、$Pe'\equiv e$ 模 $\ell^N$，
+且对每个 $b_i$ 选择其群代数原像的坐标给模 $\ell^N$ 右逆。
+这些包含实际 Onto 的模 $\ell^n$ 要求 ($n\le N$)。
+若 $N\ge n+K_0$，其中 $K_0$ 控制目标格迹模$\le\ell^{K_0}$，
+则所有 $\ell^N$ 关系的迹模$\le\ell^{-n}$。
+此外对上述基的 $r(F_s)$ 与 $\sum_k c_k\operatorname{tr}(bb_{s,k})$ 的迹差，
+群代数项误差$\le\ell^{-(N+c)}$，
+$y_s\in\ell^M D$ 的加权迹模$\le\ell^{-M}C_D$，
+其中 $C_D$ 为有限格基与有限 $c_k$ 的最大加权迹模。
+选择 $M$ 再足够大，使后一项$\le\ell^{-n}$，即得实际 trace 列估计。
+此为 CovLayer 的实际 saturation、relation、Carries、Onto、trace 构造的纸面重构；
+依赖经典 DVR 格理论及目标半单性，不要求逐个近似矩阵趋于目标。
+
+\chapter{CoverExists 的过渡矩阵与统一幂迹极限}
+\label{ch:cover-trace-323}
+固定 CoverExists.lean：在第 $n$ 级取迹逼近精度
+$\ell^{-(n+K_0+c)}$，把前 $n$ 级近似族取并得到递增有限集合 $U_n$，
+未被本级使用的系数设0。每个表示固定一次其稳定满格和系数域，
+选择 $M_n=\sum_{j\le n}M_{0,j}$，满足各层阈值及单调性。
+第322章构造 $latT_n=B_n+\ell^{M_n}D_n$ 与 $P_n$。
+真实过渡是从 $n+1$ 级忘掉新近似坐标的投影 $f_n$：
+因 $\ell^{M_{n+1}}D_n\subset\ell^{M_n}D_n$，映入 $latT_n$；
+群像元组投影恰为旧元组，所以 $f_n$ 严格等变。
+对同一个群代数分解 $T_{n+1}(F)+y$，投影后的分解仍用 $F$。
+两层 Carries 给
+\[
+ P_n f_n\equiv P_{n+1}\pmod{\ell^n}.
+\]
+这里过渡不必满射；只需目标覆盖模幂满射。
+这恢复实际 CovTrans/cover_exists 的主要数学构造，
+包括不同维数的近似层及固定目标维数。
+下一步 TracePowEqAlongLatticeTowerCover.lean 的实际估计：
+在非阿基米德域取矩阵逐项最大范数，乘法次乘且与维数无关。
+设 $U,U_m$ 范数$\le B$，$B\ge1$；$P_m,e_m$ 范数$\le1$，
+$\|U P_m-P_m U_m\|\le B\ell^{-N}$ 对某 $m\ge N$。
+幂差 telescoping 给
+$\|U^jP_m-P_mU_m^j\|\le B^j\ell^{-N}$（$j=0$ 为0）。
+源 $v=e,t$ 为固定单位坐标及迹行；$v_m=e_m$，
+$T_m=\sum_k c_{m,k}t_{m,k}$ 为近似加权迹行（均经实际同一嵌入 $\sigma$）。
+由真实 unit、trace 条件
+$\|v-P_mv_m\|\le\ell^{-N}$、$\|tP_m-T_m\|\le\ell^{-N}$。
+写
+\[
+ tU^jv-T_mU_m^jv_m
+ =tU^j(v-P_mv_m)+t(U^jP_m-P_mU_m^j)v_m
+ +(tP_m-T_m)U_m^jv_m .
+\]
+故误差$\le\max(1,\|t\|)B^j\ell^{-N}$。
+若每个近似层读取的幂迹都是同一 $S_j$，
+则 $T_mU_m^jv_m=C_m S_j$，$C_m=\sum_k c_{m,k}$（经嵌入）。
+用 $j=0$ 及 $t v=S_0=a\ge1$，得
+$|1-C_m|\le\max(1,\|t\|)\ell^{-N}/|a|$。
+不要求 $a$ 为 $\ell$ 进单位，只需特征0下非零。
+因此固定 $j$，$|tU^jv-S_j|$ 有常数乘 $\ell^{-N}$ 的上界对任意 $N$ 成立，
+从而严格等于0。再用第290章 Vandermonde 得整数 Hodge 多重集一致。
+本章已重构真实格塔及最后幂迹传递，而非先前仅陈述兼容格逆极限。
+仍需证明实际 period frame 如何产生上述 $U,U_m$ 与一致兼容估计。
+
+\chapter{Breuil--Kisin 有界共轭的代数估计与真实 period 缺口}
+\label{ch:bk-compat-324}
+固定 ThetaConjBoundedCompatibleBreuilKisinFrames.lean：
+在统一极点界 $N$ 下，经 $\theta$ 评价后的矩阵 $y,y_1$ 满足
+$yy_1=sI$，$s\ne0$，且 $0<|s|\le1$，$s$ 只依赖 period 与 $N$。
+同理 $y',y_1'$ 满足 $y'y_1'=sI$。
+源所有 $y,y_1,y',y_1'$ 与 cocycle 矩阵 $e,e'$ 项模$\le1$，
+$Uy=ye$、$U'y'=y'e'$。
+故 $U=s^{-1}yey_1$、$U'=s^{-1}y'e'y_1'$，
+两者范数$\le|s|^{-1}$，不依赖格层维数。
+由实际 frame congruence 与 cocycle congruence，经 $\theta$ 后
+$D=Py'-yR$ 与 $E=eR-Re'$ 的范数均$\le q=\ell^{-n}$。
+直接展开有
+\[
+ (UP-PU')y'=UD+yE-De'.
+\]
+右乘 $s^{-1}y_1'$，得
+$\|UP-PU'\|\le |s|^{-2}\ell^{-n}$。
+因此实际 HTBound 的统一常数可取 $Bd=|s|^{-2}$。
+这一推导完整复原其最后的矩阵估计，不依赖层维数或近似族个数。
+但是 $s$ 非零、统一极点界、整的 $\theta$ 评价及
+$D,E$ 的真实可除性，分别依赖
+breuilKisinPreframe_bounded_poles、breuilKisinLatticeFrame_cocycles_linked、
+period ring 与 $\theta$ 的相容性。未独立建立这些输入；
+尤其不能从任意 de Rham 表示仅凭相同 Hodge 权重直接假设存在统一 frame。
+ClosedOfCover.lean 实际先用同一局部条件构造各层 semistable frames，
+再由 exists_deRham_frame_limit_lattice_breuilKisin_tower 得目标 frame
+及兼容联系；经 IsDeRhamOfBreuilKisinFrameIsDeRham / IsCrysOfCrystallineBreuilKisinFrame
+回到目标表示，再应用第323章幂迹传递。
+采用经典 de Rham potentially semistable 定理也不足以自动给同一
+固定有限扩张上的统一 semistable 比较；源需要真实局部子族与层条件。
+本轮未核验这些深层 frame 存在、极点控制或 period 比较叶的完整证明。
+权一几何、HTRichEx 实际产生、严格 Siegel--Weil 局部首项及 VWin
+仍为未闭合义务。第211章反例保留，未确认传递依赖。
+未独立执行 Lean kernel replay 或确认 XeLaTeX 编译；最终 GRH 未独立闭合。
