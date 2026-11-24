@@ -589,3 +589,21 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 文献实际核对 NIST DLMF 25.15.1、25.15(i)、25.15.2（2026-11-24），用于定义、解析识别与 Re s>1 无零；没有引用未经确认的定理。数学依赖仅为有限和、CRT、除数分解、部分求和、Euler 乘积与初等复分析；不使用 GRH、相对 PNT、Siegel 零点或几何供给。在传统数学证明层面，该特定盒计数已重构，不声称全部零点密度或全局 GRH 已证。原 Lean 传递公理尚未审计；专家复核未进行。
 
 实际编译：第121章及完整565—568章联合 XeLaTeX/latexmk 退出0，共5页，所有新增引用真实解析，无缺字、超宽行、未定义或重复标签，中文字体嵌入及 Unicode 映射通过，缩略渲染目视检查通过。四章片段 blob fb9d88aebb94d0b8392cbf0592b50aa9fc7ff7ed 与121章 blob 均与本地测试一致。PDF SHA256 5de592d2efe5297ff0f531ad2ef065d696e0e1856730d07f8394faf4683778b8，日志 SHA256 f1663a9bcb67ccc7fec1353c24e41a10e89d9fadcf6e48a9b40bff2c32322d3f。非整本编译。贡献为纸面整理、移除不必要强前提与消除重复；无新 GRH 声明。下一轮优先 PNTAPRelW、ExcBound、ZFRDirichlet 的实际输入核查。
+
+
+## 统一合稿阶段07（v0.122）：经典无零区与 Siegel 距离的文献闭合
+
+基线 8771c1bce6f7dda5d4083be451b62b4239912124。新增第74、106章的精确文献转换及第557、559章实际回链，不增章、不另建附录。106_ZFR_zeta_assembly.tex b1eea7bb78c097278cba34c53a74f6e9d99e8bd5；74_ExcBoundOf_siegel_derivative.tex 8d721d321d7afa1e839cbfa14992114bcf14d7a2；557_564_analytic_bad_sets_selmer_landau_window.tex 776de68a51de61171a3ef847681583eb50312927。当前仅在传统数学证明层使用已发表经典定理，不声称自行重证这些经典定理或修改原 Lean。
+
+| Lean 声明或源文件（固定7cbf7a0） | blob | 对应 |
+|---|---|---|
+| Statement.lean：InRegion、IsLZero、ZFRDirichlet | a090de92b0ef66f98ad1ef8fb3a65e3c8aa4cc25 | 106 thm:zfr-cited-106；闭区域、极点排除、非主实、单重及同模数唯一 |
+| NoZeroComplex.lean | b8c132fbe9a43bd99443274dc757e14b3debdbde | zFRDirichlet 的六项直接输入；经典定理替代整条纸面重证 |
+| ExceptionalZeroBounds/ZFRDirichletOf.lean | 013d1bfadfd8fab50d27e35434f8f54348401138 | 106 闭区域常数选择 |
+| SiegelWalfiszAPOfSiegelLower.lean | 7f597a8d5c9c8f1969835cb63bd14a77e857a750 | excBound_of_siegelLower、excBound；74 thm:exc-cited-74 |
+| MSqPage.lean | b209f60afe70e6c96a6c59dc90d67bf8f330bccd | 106 cor:page-across-106，c0=cZ/3 |
+| twistK.lean | 07e569eaf54b3b91fedad4117991838a23b93603 | 557 三项输入中两项由上述定理供应，PNTAPRelW 尚待全链核验 |
+
+文献核对：Montgomery–Vaughan, Multiplicative Number Theory I: Classical Theory, §11.2, Corollaries 11.8、11.10，Theorem 11.14、Corollary 11.15，在线可检索全文文字确认；PDF 页面截图请求返回502，故未声称完成原书版面逐页检查。McCurley, J. Number Theory 19 (1984), 7–32, DOI 10.1016/0022-314X(84)90089-1，公开摘要明确乘积无零区 R=9.645908801, M=max(q,q|t|,10) 及简单实零；正文未取得。Tao 254A Notes 2 (2014-12-09) Proposition 51、Theorem 53、Exercise 54、Theorem 62(ii) 已在线核对。经典引理仅在其确切范围内采用。闭区域 cZ=min(c_zeta,1/80,1/4)，log M≤4log(q(|t|+2))；共同模数 M1M2≤Z²，log(2M1M2)≤3log Z；Siegel 非本原归约 f|q，β≤0 单独处理，cα≤1 且一般非有效。第557章只需指数1，第74章记录指数1/2。零点盒计数已引用568章，不重复计数证明。
+
+编译证据：两个新增片段 Git blob 8576d1ebe7820714882efb5db9ff1cb640b65131、5eb64de86072f86613516fe1be5470d8583cc7dc 与本地实际编译一致，XeLaTeX/latexmk 退出0，3页，新增内部引用解析；无 Missing character、Overfull、undefined、multiply-defined 或 TeX 错误。PDF SHA256 5a0f88d1d26fd7e086716724631a6806aa05a5895d3ad898b2bd0b1b71a8513c，日志 SHA256 b879e631ef9354a94a6d6abb2cbe13090d273441c6e29a9f1b4712ad69e797e8。仅两段局部测试，不是第74、106、557—559整章或全文编译；557新增引用与实际标签文本核对。贡献归属原经典文献作者及固定 Lean 原作者，本文仅重构转换和回链。未进行 Lean 内核重放、全局循环证明、独立专家复核。下一轮优先 PNTAPRelW 的相对误差及 Deuring–Heilbronn 推斥和对数密度链。
