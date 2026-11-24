@@ -1,0 +1,305 @@
+% Batch 85: finite-field counts, local densities, integral isometry and corrected equal-rank factors.
+\chapter{有限域二次型的 Gauss 和与点数误差}
+\label{ch:quadric-gauss-525}
+固定 AdelicAnalysis/FiniteFieldQuadraticFormPointCount.lean。
+设 $k$ 为奇特征有限域，$q=|k|$，$V=k^{2M}$，$M\ge1$。
+$B$ 为对称可逆矩阵，$Q(x)=\frac12x^tBx$。
+取非平凡加性特征 $\psi:k\to\mathbb C^\times$。
+有限群特征值为单位复数，且 $\overline{\psi(a)}=\psi(-a)$。
+若 $w\ne0$，线性泛函 $y\mapsto y^tw$ 满射，
+选 $y_0$ 使 $\psi(y_0^tw)\ne1$。
+平移有限求和得到
+$\sum_y\psi(y^tw)=\psi(y_0^tw)\sum_y\psi(y^tw)$，
+故和为0；$w=0$ 时和为 $q^{2M}$。
+记 $G(t)=\sum_x\psi(tQ(x))$。
+对 $t\ne0$，令 $x=y+z$，利用
+$Q(y+z)-Q(y)=Q(z)+y^tBz$，得到
+\[
+ |G(t)|^2=\sum_z\psi(tQ(z))\sum_y\psi(ty^tBz)=q^{2M}.
+\]
+因 $B$ 可逆，内和仅在 $z=0$ 非零。
+故 $|G(t)|=q^M$。这是实际 gauss_mul_conj 与 norm_gauss。
+设 $N_s=|\{x:Q(x)=s\}|$。正交关系给
+\[
+ qN_s=\sum_{t\in k}\psi(-ts)G(t)
+ =q^{2M}+\sum_{t\ne0}\psi(-ts)G(t).
+\]
+由三角不等式及 $q>0$，
+$|N_s-q^{2M-1}|\le(q-1)q^{M-1}\le q^M$。
+对 $s=0$ 也成立，不要求目标非零。
+这是实际 card_quadric_even 的较粗界。
+奇特征条件用于 $1/2$ 及极化；若 $B$ 退化，
+内和可能在非零核向量上非零，不可保留同一估计。
+全程只用有限域特征正交，不依赖任何 L 函数零点结论。
+
+\chapter{单位斜率二次替换保持 Haar 测度}
+\label{ch:local-quad-substitution-526}
+固定 LocalHaarQuadraticSubstitutionInvariant.lean。
+令 $K$ 为非 Archimedean 完备离散赋值局部域，
+$\mathcal O$ 为整数环，$\mathfrak m$ 为极大理想，
+$\lambda$ 为加法 Haar 测度，$\lambda(\mathcal O)=1$。
+若 $a\in\mathcal O^\times,c\in\mathcal O$，
+$f(t)=at+ct^2$ 对 $t,t'\in\mathfrak m$ 满足
+$f(t)-f(t')=(t-t')(a+c(t+t'))$。
+括号为单位，故 $|f(t)-f(t')|=|t-t'|$，
+且 $f(\mathfrak m)\subset\mathfrak m$。
+对 $z\in\mathfrak m$，以 $t_0=0$、
+$e_j=f(t_j)-z$、$t_{j+1}=t_j-a^{-1}e_j$ 递推。
+若 $t_j\in\mathfrak m$，则 $e_j\in\mathfrak m$ 且下一项仍在其中。
+直接展开
+$e_{j+1}=-a^{-1}e_jc(t_j+t_{j+1})$。
+以 $|\pi|<1$ 记统一离散收缩因子，
+$|e_{j+1}|\le|\pi||e_j|$。
+因此 $t_j$ Cauchy，完备性给 $t\in\mathfrak m$
+且 $f(t)=z$；等距性给唯一性。
+源 exists_approx、exists_near 只用有限精度逼近，
+不必先调用完备极限即能证明球的原像仍为同半径球。
+此纸面证明用完备性给更直接的全射。
+对于任意开球，其与 $\mathfrak m$ 的交或为空，
+或为包含整 $\mathfrak m$，或为较小球。
+在第三种情形，等距满射使原像为同半径球，
+Haar 平移不变给同测度；其他两种也相等。
+球形成生成 Borel 的 pi-system（相交球嵌套），
+$\lambda|_{\mathfrak m}$ 有限，故测度唯一性给
+$f_*(\lambda|_{\mathfrak m})=\lambda|_{\mathfrak m}$。
+从而对任意 Borel $A$，
+$\lambda\{t\in\mathfrak m:f(t)\in A\}=\lambda(A\cap\mathfrak m)$。
+这恢复 measure_quad，而不把一般等距映射未经证明
+视为 Haar 保持。若 $a$ 非单位，例如 $a=\pi,c=0$，
+映射不满且不保持该测度。
+
+\chapter{原始向量残余类及非零目标密度递推}
+\label{ch:primitive-density-527}
+固定 PrimitiveVectorQuadraticLevelMeasure.lean、
+LocalQuadraticDensityNearOne.lean、
+LocalQuadraticDensityBoundNonzero.lean。
+令 $N=2M$，$B\in M_N(\mathcal O)$ 对称且行列式为单位，
+$2\in\mathcal O^\times$，$Q(x)=x^tBx/2$。
+若 $x_0$ 原始（至少一坐标为单位），
+则模 $\pi$ 的 $Bx_0$ 非零，选其单位坐标 $i$。
+固定其他坐标在各自残余类中，取该坐标为 $x_{0i}+t$，
+$t\in\mathfrak m$。二次型为
+$Q(x^*)+at+ct^2$，其中 $a=(Bx^*)_i$ 为单位，
+$c=B_{ii}/2$ 整，$x^*$ 与 $x_0$ 同余。
+由第526章及 $Q(x^*)\equiv Q(x_0)\pmod\pi$，
+切片测度为 $\lambda(A\cap(Q(x_0)+\mathfrak m))$。
+其余 $N-1$ 坐标各有测度 $1/q$，Tonelli 得
+\[
+ \lambda^N\{x\equiv x_0\bmod\pi:Q(x)\in A\}
+ =q^{-(N-1)}\lambda(A\cap(Q(x_0)+\mathfrak m)).
+\]
+对非零残余向量按 $Q(\bar x)=\bar s$ 分类。
+匹配类数 $P_s$ 与全部类数 $N_s$ 差至多1。
+当 $A\subset s+\mathfrak m$，原始部分测度
+$D_p\lambda(A)$，$D_p=P_s/q^{2M-1}$。
+第525章给
+$|D_p-1|\le q^{-(M-1)}+q^{-(2M-1)}$。
+若 $s\ne0$ 整，令加法赋值 $h=\operatorname{ord}_\pi s$，
+取 $A\subset\{z:|z-s|<|s|\}$。
+所有 $z\in A$ 有赋值 $h$。
+当 $h=0,1$，非原始向量 $x=\pi y$ 的 $Q(x)$
+赋值至少2（零亦不在 $A$），故密度 $D=D_p$。
+若 $h\ge2$，令 $s'=s/\pi^2$，
+$A'=\pi^{-2}A$。Haar 缩放 $\lambda(A')=q^2\lambda(A)$、
+$\lambda^N(\pi C)=q^{-2M}\lambda^N(C)$ 给
+\[
+ D(s)=D_p(s)+q^{2-2M}D(s').
+\]
+对有限 $h$ 强归纳。设 $u=q^{-(M-1)}$，
+$M\ge3,q\ge2$ 给 $0<u\le1/4$。
+若 $|D(s')-1|\le2u$，则
+$|D(s)-1|\le u+u^2/q+u^2(1+2u)
+\le u+2u^2\le2u$。
+基本情形也满足。故实际 density_near_value 的界
+$|D(s)-1|\le2/q^{M-1}$ 对非零整目标成立。
+不能将无限赋值的 $s=0$ 直接纳入有限归纳；
+零目标须由另一条连续性或自由纤维证明处理。
+
+\chapter{连续密度的逐点唯一性及 Hermitian 秩一转换}
+\label{ch:rank-one-point-density-528}
+固定 ContinuousDensitiesEqOfIntegralsOnCompacts.lean、
+RankOneLocalDensityAlmostAll.lean。
+设局部紧 Hausdorff 空间的 Borel 测度 $\nu$ 局部有限
+且每个非空开集正测度，$U$ 开，$D,D':U\to[0,\infty]$ 连续。
+假定对所有紧 $C\subset U$，其限制积分相等。
+若在某 $s$ 有 $D(s)<D'(s)$，取有限实数
+$D(s)<a<b<D'(s)$（若后者无穷亦可）。
+连续性给共同开邻域使 $D<a<b<D'$。
+局部紧性取其中含 $s$ 的紧邻域 $C$，
+$0<\nu(C)<\infty$。于是
+$\int_C D\le a\nu(C)<b\nu(C)\le\int_C D'$，矛盾。
+交换得 $D=D'$。这恢复 eq_of_setLIntegral_compact_eq，
+不把仅几乎处处相等的任意可测函数误作逐点相等。
+实际 Hermitian 秩一用 $F$ 基将 $E$ 坐标化，
+$[E:F]=2$ 给 $2M$ 个标量坐标。
+迹型 $B$ 满足 $\operatorname{Tr}_{E/F} h(x,y)=x^tBy$，
+故自配对是 $Q(x)=x^tBx/2$。
+几乎所有有限处，2、$\det B$ 为单位且条目整；
+这是有限多个非零有理系数的坏处并。
+标准格子紧开，指标函数连续紧支撑，
+纤维积分在非退化目标开集连续。
+实际 hermScal 将 $K$ 的标量坐标与 rank-one Hermitian 空间
+作同胚并识别目标 Haar 测度；
+可测坐标映射将环境 Haar 测度识别为乘积。
+于是 Gram 纤维积分与第527章局部常密度
+对小球中的每个紧集积分相同，逐点唯一性给
+$m(s)(L)=D(s)$。此处首先利用紧格子和局部有限性确保质量有限，
+不可用 ENNReal.toReal 无条件反推有限。
+从而恢复 rank_one_local_density_almost_all：
+$|m(s)(L)-1|\le2/(Nv)^{M-1}$，$M\ge3,s\ne0$ 整。
+真实 trace_form_coords、坐标 Haar 及纤维连续性仍是输入。
+
+\chapter{半局部环上的单位自配对与 Schur 消元}
+\label{ch:semilocal-hermitian-529}
+固定 HermitianUnitFormRepresentsUnit.lean、
+HermitianUnitFormDiagonalizes.lean。
+设交换半局部环 $A$，自反 involution $\sigma$，
+2 为单位，且存在单位 $\delta$ 满足 $\sigma\delta=-\delta$。
+$J$ 为正秩、行列式单位的 Hermitian 矩阵。
+对任一极大理想 $P$，若全部自配对属于 $P$，
+极化给 $h(x,y)+h(y,x)\in P$。
+将 $y$ 换成 $\delta y$，得
+$\delta(h(x,y)-h(y,x))\in P$。
+因 $\delta,2$ 为单位，得所有 $h(x,y)\in P$，
+进而所有矩阵条目及行列式在 $P$，矛盾。
+故每个 $P$ 可选自配对不落其中的向量。
+$\sigma$ 置换有限极大理想，自配对固定，
+因此每个轨道取一个代表及见证 $x_P$，
+该见证自配对避开整轨道。
+中国剩余定理构造 $x$，在轨道各极大理想模下
+等于该轨道见证的对应坐标。
+其共轭坐标也模该理想相等，因为逆像仍在同一轨道。
+于是 $h(x,x)$ 避开所有极大理想，即为单位。
+这是源逐有限集合拼合的等价纸面机制。
+设 $b=h(x,x)^{-1}$。由
+$\sum_j(b\sum_i\sigma(x_i)J_{ij})x_j=1$，
+$x$ 是 unimodular column。
+半局部环中该列可补成可逆矩阵：
+模每个极大理想选择补列成为基，
+对补列用中国剩余定理提升，
+行列式在每个剩余域非零，故为单位。
+以此换基后 $K_{00}=\beta\in A^\times$ 固定，
+写 $K=\left(\begin{smallmatrix}\beta&R\\R^*&S\end{smallmatrix}\right)$。
+右乘 $U=\left(\begin{smallmatrix}1&-\beta^{-1}R\\0&I\end{smallmatrix}\right)$，
+左乘 $U^*$，直接得
+$U^*KU=\operatorname{diag}(\beta,S-R^*\beta^{-1}R)$。
+$\det U=1$，故 Schur 补的行列式仍为单位，
+且 Hermitian。有限归纳得到单位对角化。
+若进一步每个固定单位都是 $a\sigma(a)$ 的范数，
+各对角元取此表示、用 $a^{-1}$ 缩放，得到单位阵。
+不能从半局部性独自推出该范数满射。
+
+\chapter{好处整合同与 Gram 纤维 Haar 运输}
+\label{ch:gram-isometry-530}
+固定 HermitianFormsIntegrallyEquivalentAlmostAll.lean、
+LocalGramFiberMeasuresAgreeAlmostAll.lean、
+GramFiberMeasuresChangeOfForm.lean。
+实际 good_iso 在几乎所有有限处，
+tensor_integer_ring 给稳定半局部整数子环 $O$、
+反固定单位及固定单位的范数表示等。
+$J,J'$ 条目及其行列式的逆在 $O$，
+故第529章适用，存在 $h,k\in GL_M(O)$
+使 $h^*Jh=k^*J'k=I$。
+令 $g=hk^{-1}$，则 $J'=g^*Jg$。
+$g,g^{-1}$ 整，故 $gL=L$（逐列应用）。
+在局部环境上 $e(X)=gX$ 为连续加法群同构，
+$\operatorname{Gram}_J(eX)=\operatorname{Gram}_{J'}(X)$。
+推前 Haar 仍为 Haar，由唯一性 $e_*\mu=a\mu$。
+标准格子紧开且测度1，$e^{-1}L=L$，
+代入得 $a=1$，不需要猜测局部行列式模。
+更一般若 $e_*\mu'=a\mu$，$a>0$，
+纤维族 $(e_*m'_S)$ 相对 $(a\mu,\nu)$ 满足
+原来的纤维积分公式及支持、连续性条件：
+在积分中以 $e$ 换元并使用 Gram 交换图。
+而 $(a m_S)$ 也满足同一条件。
+实际 IsGramFib 的唯一性（不只任意可测分解的 a.e. 唯一）
+给 $e_*m'_S=a m_S$。
+取标准格子并用 $a=1$，得 $m'_S(L)=m_S(L)$。
+源 fibre_map_isometry 使用 IsFibreFamilyTransport、
+gram_fiber_measures_scaling 及 unique；
+其中全点唯一性的几何条件必须保留。
+若只有 a.e. 唯一性，则可在单个零测度目标改动纤维，
+不能推出任意 $S$ 的质量相等。
+此章补足第519章好处环境替换的真实代数与测度机制，
+但 tensor_integer_ring、范数满射、完整纤维唯一性还待审。
+
+\chapter{等秩一阶修正与条件式二次误差}
+\label{ch:equal-rank-correction-531}
+固定 SiegelDensities/SWMeasCAll.lean、Pieces.lean、
+MassGoodEq.lean、DensEqOfPieces.lean、MassOneBase/MassOne.lean。
+新发现：实际等秩支路不是第517章的 SWMeas，
+而是 SWMeasC，环境秩与目标秩相同。
+定义 $e_v=\Re eSp(E,v)\in\{-1,1\}$，
+$c_v=(1-e_v/Nv)^{-1}>0$，源码 cfac 取非负实数。
+对于好处单位目标的 rank-one/rank-one 情形，
+MassOne 的 count_good 给 $N=q-e_v$，
+dens_exact 给 $D=N/q=1-e_v/q$。
+实际 local_mass 将其识别为格子纤维质量；
+因 $D>0$，即使先写 toReal 也排除质量无穷。
+因此 $c_vD=1$，而未修正 $D$ 一般只有一阶误差。
+对 split 剩余域，二次范数为乘积，非零目标计数 $q-1$；
+对 inert 二次剩余域，范数满射且核大小 $q+1$，
+非零目标计数 $q+1$。此是 count_good 的预期数学机制；
+尚未逐文件审计 DensExact、CountGood 的真实局部模型。
+mass_good_eq 对等秩归纳，目标及环境的好处合同、
+块密度分解给 $a_v=x_v y_v$，
+其中 $x_v$ 为秩一目标、环境秩至少2的质量，
+$c_vy_v$ 为低一等秩的已修正质量。
+OneVecBinaryMass 经 one_vec_bound 给
+$|x_v-1|\le C_0/q^2$（包含环境秩2，不能用第527章 $M\ge3$ 代替）。
+归纳给 $|c_vy_v-1|\le C_1/q^2$。
+由乘积展开，
+$|c_va_v-1|\le(|C_0|+|C_1|+|C_0C_1|)/q^2$。
+故修正质量绝对偏离1可和，源 massCAll_of 同时验证有限性。
+SWMeasC 对修正后的局部测度给 IsEulerProd，
+且全局因子 $c$ 满足对每个 $\Lambda$，
+IsLamLim $\Lambda\Rightarrow c=\Lambda/2$。
+IsLamLim 是 $s\downarrow1$ 的解析参数极限，
+绝非未经修正的有限子集乘积极限。
+该蕴含不单独保证 $\Lambda$ 存在。
+SWMeasCAll 还要求全局 anisotropic。
+DensEqOfPieces 实际把 MassCAll 输入 stepC/notRepC，
+并经 BaseOne、IsomC、ScaleC 和 densEq_of_C 得 DensEq。
+这为第211章提供具体修正路径，但仍须证明
+OneVecBinaryMass、BaseOne、IsLamLim、stepC/notRepC
+及 DensEq 的终端传递调用；不能宣称已整体隔离反例。
+
+\chapter{Poisson 与退化系数汇合及 VWin 四计数入口}
+\label{ch:terminal-counts-532}
+固定 WeilSiegelFormula/HeadOfSiegel.lean、
+SiegelWeilStandard/SiegelWeilStd.lean、
+SiegelWeilStdOfCt.lean、SiegelWeilStdPre.lean、
+DenseThresholdCases/WindowBoundOfLiteratureLevel.lean、HVCore.lean。
+head_of_deg 以 SiegelDeg 为输入，另调用 Hand.Merge.siegelND；
+head_of_siegel 再调用 HermPoisson.poissonHerm_main，
+big_of_three 以 covolume-one、Poisson、hasSum_IfrB 的
+非退化及退化系数构造 BigCell。
+head_of_two 以 EisCells、BigCell、theta/Eisenstein 收敛、
+PullSchLI、ThetaOrbits 构成 WeilSiegelFormula。
+因此单个退化系数结论不是整个公式。
+第三支 siegelWeilStd := siegelWeilStd_of_ct
+(Act.ctSplit_of kfour.auxEx kfour.coefEx)；
+后者调用 siegelWeilStd_pre TW.Twp.poisson，
+通过 TWeyl、TAll、KFinPoly、LDEx 与 CTSplit
+送入 siegelWeilStd_mid。Poisson、constant-term split、
+真实局部 Fock 数据均待继续审。
+VWin 的 v_window_of_literal_automorphy_n 调
+v_window_of_automorphy_csd_ss_mono_odd，
+后者以 published_hypotheses_from_patching_alt hN descWeak
+构造 hH，再调用 vwin_of_hypotheses_H_E_alt。
+该证明取 lemmaK_litN_alt、ends0_alt、
+countII_and_countIII_of_printsH_of_sp4In，
+并将 CountI、II、III、V 送入 Core.of_four_alt。
+实际 of_four_alt 用 thmBab_of_lemmaK 取 B，
+调用 hB 401（自然数界已在源码证），
+配合 Odd.thmBcFree_of、ML.iv、CountI/II/III/V、
+countZ X.propZ 得 vwin_of_counts。
+这不是仅由 LemmaK 推出 VWin；四计数及 CountZ
+仍须读其类型及证明，不能自行把 401 解释为解析零点阈值。
+本轮第525--530章展开秩一密度及局部合同，
+第531章找到等秩修正因子的实际独立分支，
+第532章定位两条公式及 VWin 后续入口。
+第211章未经修正的等秩反例仍有效；
+未完成对 SchwartzBruhatConvergence 的完整常量依赖检查。
+未重读原 PDF，未独立 Lean kernel replay、公理审计或 XeLaTeX 编译。
+本中文重构尚未独立证明 GRH。
