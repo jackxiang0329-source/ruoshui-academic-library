@@ -1,0 +1,222 @@
+% Batch 42: mathematical reconstruction, not a Lean replay.
+\chapter{实际局部角色、极化及自对偶测度的前提闭合}
+\label{ch:actual-local-data-181}
+直接核对 GenusMassVolumes.lean（blob 525618b770cb535fd890f10277af11ffbe76af40）：
+IsCMExt 指 $[E:F]=2$、$F$ 全实、$E$ 全虚及所有复嵌入下 $\sigma$ 为共轭；
+IsHermND 为 Hermitian 对称与 $\det J\ne0$；
+$qR(x)=\frac12\operatorname{Tr}hR(x,x)$，
+$B_1(x,y)=\operatorname{Tr}hR(x,y)$。因此 $qR(x)=B_1(x,x)/2$，并且 $B_1$ 是对称非退化的基域双线性型，极化为 $B_1$。
+细节：$\sigma$ 的平方在任一复嵌入下为恒等，故 $\sigma^2=1$；全虚性说明 $\sigma\ne1$。
+在完备化 $k=F_v$ 上，$k\otimes_F E$ 为二次可分域或分裂二次代数，
+迹配对非退化；$J$ 的逆在基变换后仍存在，故非零向量的 Hermitian 配对取遍该代数，迹非零，给出 $B_1$ 非退化。
+源 IsSB 为局部常值且紧支撑。
+源 IsCharAF 只要求全局角色连续、单位模、在 $F$ 上平凡且非平凡，不能从定义直接声称所有局部角色非平凡。
+以下使用经典局部加法对偶（任意连续单位圆角色为固定标准角色乘唯一局部尺度），并给出全局尺度的推导。
+记标准迹角色为 $\psi^0$；任意连续 adelic 角色 $\psi$ 的局部分量为 $\psi_v^0(a_v\,\cdot)$。
+连续性给一个基本邻域，其像落在不含任何非平凡子群的单位圆小弧，故在几乎所有处的整数环的整个限制积上平凡。
+于是几乎所有有限处 $a_v$ 为整数（标准角色在几乎所有处导子整数环），$a=(a_v)$ 是 adele。
+有限支撑分量在限制积中稠密，连续性说明 $\psi(x)=\psi^0(ax)$。
+若角色在对角 $F$ 平凡，则 $a\in F$：依第175章 CRT 取 $b\in F$，
+使 $a_f-b\in\widehat{\mathfrak d^{-1}}$。对 $t\in\mathcal O_F$，有限相位平凡，
+故 $a_\infty-b$ 属于 Minkowski 迹对偶格，即某 $c\in\mathfrak d^{-1}$ 的无穷嵌入。
+再减 $c$ 得无穷分量零、有限角色在 $F$ 上平凡；$F$ 在有限 adeles 中稠密（第175章任意分式理想陪集 CRT），故有限角色恒平凡。
+局部对偶的非退化性给剩余有限尺度零。因此 $a=b+c\in F$。
+若原角色非平凡则 $a\ne0$，所以每个 $\psi_v$ 连续、非平凡、单位模。
+源 SelfDual 是 Haar 加上对连续紧支撑函数、当 Fourier 可积时的两次反演。
+现在 $\psi_v$ 非平凡且 $B_1$ 非退化，格指示的 Fourier 为紧开格指示的常数倍，满足其可积前件。
+设 $\Lambda^\perp=\{y:\psi_v(B_1(x,y))=1\ \forall x\in\Lambda\}$，
+源反演在0给 $\mu(\Lambda)\mu(\Lambda^\perp)=1$，由 Haar 唯一性确定正归一化，恰为自对偶测度。
+零维时同一反演强制单点测度1。
+至此第177--178章中 $qR/B_1$、局部角色及 SelfDual 三项数学前提得到补充；
+实际 Lean 类型实例、拓扑与基变换仍未逐 tactic 验证。
+
+\chapter{Heisenberg 表示的代数不可约性与无连续性 Schur 引理}
+\label{ch:heisenberg-schur-182}
+设 $k$ 非阿基米德局部域，$V=k^n$，$B$ 对称非退化，$\chi$ 连续非平凡单位模角色。
+在 $\mathcal S(V)$（局部常值紧支撑）定义
+\[
+ (\rho(x,y)f)(u)=\chi(B(u,y)+B(x,y)/2)f(u+x).
+\]
+采用源 rhoH 的符号，$T_x=\rho(x,0)$，$M_y=\rho(0,y)$。
+对紧开格 $L$，同时被全部 $T_x$（$x\in L$）和 $M_y$（$y\in L^\perp$）固定的函数恰为 $\mathbb C\mathbf1_L$：
+调制不变迫使支撑在 $(L^\perp)^\perp=L$，平移不变使其在 $L$ 上常值。
+若任意复线性算子 $A$ 保持 $\mathcal S$ 且交换全部 $\rho$，则
+$A\mathbf1_L=c_L\mathbf1_L$。对于 $U\subset L$ 的格，有限陪集分拆
+$\mathbf1_L=\sum_{t\in L/U}\mathbf1_{t+U}$，
+利用平移交换性得 $c_L=c_U$。任意两格有共同子格，所有 $c_L$ 相同。
+任意 $f\in\mathcal S$ 是有限个某一格陪集指示的线性组合，故 $Af=cf$。
+这证明源 WeilRepresentationIrreducible 的数学结论，尤其不假定 $A$ 连续、有界、酉或可逆；
+即使源 $A$ 在全体函数空间定义，结论也只限制在 $\mathcal S$ 上。
+另证真正的代数不可约性：非零不变子空间中取非零 $f$，使 $f$ 支撑在格 $L$ 且在小格 $U\subset L$ 陪集上常值。
+通过有限群 $L/U$ 的角色投影
+\[
+ P_t f=\frac{1}{[L:U]}\sum_{y\in U^\perp/L^\perp}
+              \chi(-B(t,y))M_y f
+\]
+（代表任选；在 $L$ 上无歧义），得 $P_t f=f(t)\mathbf1_{t+U}$。
+选 $f(t)\ne0$，用平移获得 $\mathbf1_U$，再用相同投影得到任意更小格指示，
+用平移及有限和生成所有 $\mathcal S$。
+整个论证只有有限和，不对不连续线性算子交换积分。
+零维情形 $\mathcal S=\mathbb C$，结论直接成立。
+
+\chapter{Weil 三类算子的 Schwartz 不变、酉性与协变关系}
+\label{ch:weil-operators-183}
+令 $Q(x)=B(x,x)/2$，$\mu$ 为 $B$ 自对偶 Haar 测度。定义
+\[
+ U_c f(u)=\chi(cQ(u))f(u),\quad
+ D_a f(u)=|a|^{n/2}f(au),\quad
+ W f(u)=\int f(s)\chi(B(s,u))d\mu(s).
+\]
+其中 $a\ne0$，源 modW 的精确尺度为 $|a|^n$（第178章）。
+$U_c$ 乘连续局部常值单位相位，支撑不变；$D_a$ 为可逆线性拉回；$W$ 保持 $\mathcal S$，因为
+$W\mathbf1_{t+L}(y)=\mu(L)\chi(B(t,y))\mathbf1_{L^\perp}(y)$。
+三者逆为 $U_{-c},D_{a^{-1}},W^3$，其中 $W^2f(u)=f(-u)$。
+$U_c$ 保持 $L^2$ 范数由单位模，$D_a$ 由 Haar 代换。
+对 $f,g\in\mathcal S$，Fubini（$f,Wg$ 可积）及反演给
+$\int Wf\,\overline{Wg}=\int f\,\overline g$；
+具体内积分 $\int\chi(B(s,u))\overline{Wg(u)}d\mu(u)=\overline{g(s)}$，
+由正号变换反演（或取共轭角色）成立。故 $W$ 酉。
+在 $L^2$ 完备化可连续延拓，但源 l2 只需要 Schwartz 函数平方积分相等。
+逐一计算：
+\[
+ \rho(x,y)U_c=U_c\rho(x,y+cx),\quad
+ \rho(x,y)D_a=D_a\rho(ax,a^{-1}y),\quad
+ \rho(x,y)W=W\rho(-y,x).
+\]
+第一式由 $Q(u+x)=Q(u)+B(u,x)+Q(x)$；
+第二式由 $B(au,a^{-1}y)=B(u,y)$；
+第三式在右侧 Fourier 积分作 $s=t+y$，相位为
+$B(t,u+x)+B(u,y)+B(x,y)/2$，与左侧完全一致。
+若 $h$ 为 $Q$ 的线性等距同构，则 $h$ 亦保持 $B$，$\det(h)^2=1$（基域行列式），故 Haar Jacobian 为1。
+$R_hf=f\circ h$ 与 $U_c,D_a$ 直接交换，与 $W$ 由 $s=h^{-1}t$ 代换交换。
+源 HA 为 Hermitian 等距群，因而满足这里的假设。
+这给 WeilOperatorsPreserveSchwartz 全部数学关系，包括源正号 Fourier 及 Weyl 元的符号。
+
+\chapter{SL2 算子类、精确 Bruhat 分解与射影唯一性}
+\label{ch:metaplectic-classes-184}
+设 $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in SL_2(k)$，
+在行向量 $(x,y)$ 上右乘 $g$。记
+$u(t)=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$、
+$m(a)=\operatorname{diag}(a,a^{-1})$、
+$w=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$。
+若 $c=0$，$g=m(a)u(b/a)$；
+若 $c\ne0$，直接矩阵乘法给
+\[
+ g=u(a/c)m(-c^{-1})w u(d/c).
+\]
+上右元为 $(ad-1)/c=b$，其余三元亦吻合。
+依第183章为每个词选取相应酉算子 $T_g$，满足
+$\rho(z)T_g=T_g\rho(zg)$。
+若 $T,T'$ 分别满足 $g,h$ 的协变，且保持 Schwartz、范数，则
+$\rho(z)TT'=TT'\rho(zgh)$，范数也保持；故源的组合次序确为 $gh$ 而非 $hg$。
+若任意 $T'$ 满足源 OmV 对同一 $g$ 的条件，选已构造且可逆的 $T_g$，
+则 $T_g^{-1}T'$ 在 $\mathcal S$ 上交换全部 $\rho$：
+由 $\rho(z)T_g=T_g\rho(zg)$ 将 $z$ 换为 $zg^{-1}$ 即得。
+第182章给 $T'=cT_g$，由非零测试函数的范数相等知 $|c|=1$。
+这同时证明 $T'$ 在 Schwartz 上可逆；没有预先从等距性假定满射。
+因此任意两个源 OmV 成员相差单位标量。
+源算子定义域是全体函数。构造时只需在 Schwartz 上定义，选复线性补空间将该算子线性延拓（例如补空间上置零），
+所有源约束仅针对 Schwartz，故不必声称一般函数的 Fourier 积分存在。
+射影作用的余循环由 $T_gT_h=c(g,h)T_{gh}$ 定义，结合律给
+$c(g,h)c(gh,j)=c(h,j)c(g,hj)$；改变选取只改余边界。
+本章证明源 MetaplecticOperatorClasses 的数学内容；
+仅得到单位圆中心扩张，不凭此断言双覆盖、Hilbert 符号或规范分裂。
+
+\chapter{最大紧子群的有限射影轨道及好格球向量}
+\label{ch:compact-orbit-185}
+令 $K_0=SL_2(\mathcal O_k)$，$K_r=\ker(K_0\to SL_2(\mathcal O_k/\pi^r))$，$r\ge1$。
+固定 $f\in\mathcal S$。存在格 $L,U$，$U\subset L$，使 $f$ 支撑于 $L$ 且 $U$ 平移不变。
+当 $c\in\pi^r\mathcal O$ 且 $r$ 足够大时，$cQ(L)$ 落在角色导子，故 $U_c f=f$。
+对 $W^{-1}f$ 同理，故 $W U_c W^{-1}f=f$ 对足够大的 $r$ 成立。
+当 $a\in1+\pi^r\mathcal O$，有 $aL=L$ 且 $(a-1)L\subset U$，$|a|=1$，故 $D_af=f$。
+若 $g\in K_r$，$a$ 为单位，直接乘法给
+\[
+ g=\begin{pmatrix}1&0\\c/a&1\end{pmatrix}m(a)u(b/a),
+ \qquad
+ \begin{pmatrix}1&0\\s&1\end{pmatrix}=w u(-s)w^{-1}.
+\]
+所以存在实现 $g$ 的算子逐点固定 $f$，任意其他实现至多相差单位标量。
+$K_0/K_r$ 有限，因为嵌入有限环矩阵集合。选有限个右陪集代表 $g_j$（$g=g_jh$, $h\in K_r$），
+令 $f_j=T_{g_j}f$，则任意 $T\in OmV(g)$ 满足 $Tf=c f_j$，$|c|=1$。
+若 $f=0$ 可直接取单个零向量。这里得到有限射影轨道，而非错误声称全部相位后的向量只有有限个。
+对好格 $\Lambda$，第178、181章已给 $Q(\Lambda)\subset\mathcal O$、$\Lambda^\perp=\Lambda$、$\mu(\Lambda)=1$。
+$\mathbf1_\Lambda$ 被 $U_c$（$c\in\mathcal O$）、$D_a$（$a\in\mathcal O^\times$）、$W$ 固定。
+这些矩阵生成 $K_0$：第一列至少一元为单位，若 $a$ 非单位则 $c$ 为单位，左乘 $w$ 使首元为单位，
+然后用上面的下三角分解，所有系数皆整。
+故所有 $K_0$ 的实现均在单位标量意义下固定好格指示。
+这给源 MaximalCompactFiniteness 的两项数学结论，并未假定紧群作用已有连续截面。
+
+\chapter{限制张量积、全局射影算子与有理点分裂}
+\label{ch:global-projective-186}
+设 $K$ 数域，$V$ 为有理非退化二次空间，$\psi$ 为在 $K$ 平凡的非平凡 adelic 角色，
+$Q$ 和 $B$ 定义于 $K$。由第181章 $\psi=\psi^0(a\,\cdot)$，$a\in K^\times$。
+在几乎所有有限处，选有理基的整数格，角色导子为整数环，$2$ 和 $\det B$ 为单位、系数整，得到好格。
+定义 Schwartz--Bruhat 限制张量积，以好格指示为基准。
+局部算子类 $[T_{g_v}]$ 对 $g_v\in SL_2(K_v)$；
+无穷处可用同样三类算子构造，唯一性采用经典 Stone--von Neumann 定理的 Hilbert 版本，
+因为局部算子酉且 Schwartz 稠密（这里不声称任意无穷处代数线性算子的 Schur 性）。
+有限处用第184章；对几乎所有 $v$，$g_v\in SL_2(\mathcal O_v)$，
+由第185章唯一选择使好格指示严格固定的代表。
+因此对纯限制张量可逐处作用，只有有限个非基准项，按线性延拓得到全局算子。
+改变坏处的有限个单位标量，只改变全局一个单位标量，组合符合射影群律；
+在所有好处的固定向量代表组合仍固定，故不涉及无限相位乘积。
+在有理生成元 $u(c),m(a),w$ 上，逐处选第183章的规范算子。
+全局 $\Theta(f)=\sum_{\xi\in V(K)}f(\xi)$ 对 $U_c$ 不变（有理相位为1）；
+对 $D_a$ 不变（$\prod_v|a|_v^{n/2}=1$ 且格点重编号）；
+对 $W$ 不变（第175章迹配对 Poisson；有理 $B$ 的模量乘积为1，
+角色尺度 $a$ 同样由乘积公式抵消， Fourier 后有理变量重新编号）。
+所有有限处规范算子几乎处处固定好格指示，故这些词是合法全局算子。
+任意两个有理词代表同一 $g\in SL_2(K)$，局部射影唯一性给全局算子相差一个单位标量。
+但两者均保持 $\Theta$，取 $\Theta(f)\ne0$ 的正测试函数，得该标量为1。
+因此有理生成元规范算子给真正的 $SL_2(K)$ 作用，且 $\Theta$ 不变。
+这是全局单位圆射影扩张在有理群上的分裂；
+不是证明整个 adelic 群上的双覆盖分裂，也不自动识别源具体 unitary dual pair 的归一化。
+第176章的 Weil 乘积公式与此词关系论证相容。
+
+\chapter{Theta 核的双边协变与紧商积分的合法性}
+\label{ch:theta-kernel-187}
+设 $H$ 为 $Q$ 的有理等距群的 adelic 点，定义 $\mathcal R(h)f(x)=f(h^{-1}x)$，这是真正的群表示。
+它与三类 Weil 算子交换（第183章），逐处亦保持标准 Schwartz 类，几乎处处保持好格指示。
+定义 $\theta_f(g,h)=\Theta(T_g\mathcal R(h)f)$，
+其中 $g$ 取实际算子中心扩张上的点（一般只在射影群上无规范函数）。
+对于 $\gamma\in SL_2(K)$，取第186章的有理分裂，
+$\Theta(T_\gamma F)=\Theta(F)$，故 $\theta_f(\gamma g,h)=\theta_f(g,h)$。
+对于 $\eta\in H(K)$，$\Theta(\mathcal R(\eta)F)=\Theta(F)$（有理格点重编号），
+且与 $T_g$ 交换，故 $\theta_f(g,\eta h)=\theta_f(g,h)$。
+若对给定 $g$，$H(K)\backslash H(\mathbb A_K)$ 紧，且赋予有限 Haar 商测度，
+则任意连续函数 $F$ 在该商上的 lift
+\[
+ \mathcal T_fF(g)=\int_{H(K)\backslash H(\mathbb A_K)}
+       \theta_f(g,h)F(h)\,dh
+\]
+绝对收敛。理由：第180章保证 $\theta_f(g,h)$ 对 $h$ 紧参数集连续并一致收敛；
+固定 $T_g f$ 仍为 Schwartz，交换关系允许直接应用该估计。
+商函数连续，紧商上有界，因此积分绝对可积；对 $F\in L^1$ 同样成立。
+若紧商假设不成立，局部正规收敛并不控制 cusp 方向，不能以本定理替代源 StandardLattice.lean 中
+SW1a1 有限体积或 SW1a2 在 $M\ge3$ 时的绝对积分。
+真实 SW1a2 还允许 RapidDecay 与有限部分 IsSB 的输入，而不限于光滑无穷 Schwartz；需另做归约。
+本章明确只处理紧商情形，不将其错误延伸至任意 Hermitian 群或 GL3。
+
+\chapter{非紧 Theta 群商的待证接口及定量截断原则}
+\label{ch:theta-noncompact-188}
+直接核对 StandardLattice.lean（blob cb758a6c5f78e610b8f946d4b733d07902b15f5d）
+中的 OnH、SW1a1、SW1a2、SW1b1：OnH 要求 Haar 存在及基本域存在，
+并对任意 Haar 和任意基本域施加性质；SW1a2 不是固定紧参数集的收敛，而是基本域上绝对格和积分有限。
+设可测基本域 $\mathcal D$、$F(h)=\sum_{\xi\in V(K)}|f(h^{-1}\xi)|$。
+若可建立可测分层 $\mathcal D=\bigcup_{j\ge0}\mathcal D_j$（互斥，零测边界可忽略），
+及常数 $C_1,C_2,\alpha,\beta$ 满足
+\[
+ \mu(\mathcal D_j)\le C_1e^{-\alpha j},\qquad
+ \sup_{h\in\mathcal D_j}F(h)\le C_2e^{\beta j},\qquad \alpha>\beta,
+\]
+则 Tonelli 及几何级数给
+$\int_{\mathcal D}F(h)d\mu\le C_1C_2/(1-e^{-(\alpha-\beta)})$。
+截断到 $j\le J$ 的绝对尾误差不超过
+$C_1C_2e^{-(\alpha-\beta)(J+1)}/(1-e^{-(\alpha-\beta)})$。
+一般情形只需每层积分可由可和序列控制，不必要求逐层一致上界。
+对任意有限复测度及绝对可积输入，绝对收敛支持逐项积分；对非负函数 Tonelli 不要求先证有限。
+这是后续非紧 reduction theory 的定量验收条件，不是实际算术群的层体积或格计数证明。
+目前尚未从源的 Hermitian 数据导出所需 $\alpha,\beta$ 或更精细的 cusp 多参数估计；
+GL3 实际三素数几何排除集、实际 Theta lift 的谱识别、上同调正性仍未闭合。
+本批真正新增的是局部代数 Schur、Weil 生成元酉性/协变、SL2 算子类、紧子群有限射影轨道、
+以及有理分裂与紧商 Theta；不可把上述截断验收原则计为已证 SW1a2。
