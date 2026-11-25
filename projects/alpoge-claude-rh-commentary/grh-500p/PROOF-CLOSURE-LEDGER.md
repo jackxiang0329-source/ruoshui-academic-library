@@ -2305,3 +2305,45 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 以上 23 个文件实际读取全文或关键段落。下一轮优先 Struct/Key 的真实结构论证、BK 极限格与 ClosedTr 算子，优先排查可能的错误或循环依赖，不重复本节经典代数。I 仅逻辑归约完成，II--V 尚未整体闭合，H 未由中文稿无条件证明。独立 Lean 内核重放、第211章证明项隔离未执行。
 
 编译：本轮实际容器检测 /usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无工程，git ls-remote 本仓库 DNS 失败退出128。没有完成全工程 PDF/log 编译或推送。未修改现有工作流及原定时配置。
+
+## v0.177 — DivWCoreLac 代数降维整体候选短证（2026-11-25）
+
+基线 `f4165e0af40240a0b501697a107cc63b4029f65b`。承接 v0.176，原第548章正文 [5ffb88f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5ffb88fb8d52bafd625ffed8f030b58f0752e3a2)，blob `42f52ad3c9944bde68b9da226e744b4648b9b155`，新增9033字符、原8编号章、84个唯一标签。不新增文件或编号章。此次不是继续拆出外围引理，而是给 DivWCoreLac 的十三项结构输入提供统一的候选传统证明。
+
+- lem:divcore-tangent-548：H 为 rho(Gamma) 在 GL 中的 Zariski 闭包，有限指标 U 的代数闭包含 H^circ，Lie 相同。对 Y 属 Lie，右方向导子 D_Y 保持 U 的消失理想，故 f(exp(tY)) 的所有系数均为零；不依赖解析指数收敛。次数子式条件施于 exp(tY)，仿射变换 (exp(tY)-I)/t 保持次数，取常数项得 minpoly(Y) 次数≤n。对应 TanIndex/TanField/ExpVan/TanDeg。
+- thm:divcore-struct-548：X 有 n 个互异特征值且最小多项式次数≤n，Lagrange 投影 p_i 非零、正交且和为 I。IsLac 保证非零有序差 e_i-e_j 互异，ad X 插值提取非对角块。对与 p_i 交换的 Lie 元素 Y，选一般非零 s 使 X+sY 的各块谱不交；最小多项式次数为各块次数之和且≤n，故每块次数1，Y 的对角块为标量。对角标量/非对角 Lie 条件的矩阵集合为单位代数（中间块乘积用交换子、反向为零；对角项用块对角交换子），故 A=K<Lie H> 满足 Corner 与 hOff。A 正规化、保持 rho 不变空间；rad A=J，JV 不变，rho 半单给补空间 W，Keeps 使 JW=0，JV=J²V，幂零推出 J=0。替代 Struct 的各部分，不把 rho 半单直接当作任意子代数半单。
+- thm:divcore-key-548：A 的 Artin–Wedderburn 分解，p_i 与 q_i=R⁻¹p_iR 为完整原始幂等元系；在同一简单块匹配，若 p_i,q_i 同块则优先固定 i，得 v p_j=q_pi(j)v。v=uD，u 为块内初等转移积，D 对角可逆，E_ij∈Lie 且平方零，故 I+cE_ij 属任意有限指标 U 的代数闭包。x=Ru 置换 p_j。对每两个不同循环 O,O'，公共特征值迫使 (prod_O tau)^|O'|=b(prod_O' tau)^|O|，b 取有限个非零谱比；在形式点 tau_j=exp(se_j) 上，常数项与一次项及 IsLac 排除这些禁式。零点特化给同一真实 K 点，t_tau 属 U 的闭包且跨循环谱不交。每个循环 O 从 y^|O| 的非零特征向量得到长度 |O| 的循环子空间，根 T^|O|−gamma 互异，故 y=Rut_tau 至少 n 个不同特征值；次数≤n 给恰 n 个且可对角化。固定循环单块为标量；若 p_i aR p_i≠0，则 p_i,q_i 同块，pi(i)=i，推出 p_iR=p_i w，w=c_i t_tau⁻¹u⁻¹∈A。得到 Key 两项，非仅简单谱。
+- thm:divcore-rank-reduction-548：Rcal=span{a rho(g)} 为正规化、Keeps 的单位代数；Key 的 p_iR=p_iw 及 R⁻¹aR∈A 给 p_i Rcal p_i=Kp_i；同一 Jacobson 根论证给半单。Wedderburn 块大小 k_b 之和 n，取每简单标准模一次 W，原忠实模 V 各块重复 m_b≥1，故 Inside W→V、Covers V→W^⊕k，且可构造相互交织投影/嵌入 sum T'_j T_j=I。r(g)=B0 rho(g) A0 连续且半单，W/V 的最小多项式与谱支撑一致。判别式 F(M)=disc(B0 M A0)，H⊂Rcal；U=rho^-1(H^circ) 的 GL 内闭包为 H^circ，Key 给每个分支有 F≠0。若非空开 O 上 F=0，紧性有限左平移覆盖 Gamma，H 为有限个 rho(g_j) Zcl(rho(O)) 并；不可约分支必落入其中一个，故 Zcl(rho(O)) 包含一个完整分支，矛盾。得到可分谱开稠密，不假设原拓扑群全不连通。S 与可分开稠密集合相交，前节谱判定与连续性给 det r=psi，ProdGen 再给特征多项式完整识别；全部输出同一 r。
+- 纸面候选验收：本节覆盖真实 DivWCoreLac 代数核心，仍须独立复核矩阵 Zcl 与 GL 闭包、零维及全部形式输出的逐项映射，未做 Lean 内核重放。即使 hcore 可验收，SenWLac/LacBridge、实际 VBase、DenseUs/DetFrob、ClosedAtL/ClosedTr、同余与 CoreAll 仍独立待证。I 仅逻辑归约完成，II--V 未整体闭合，终端 H 未由中文稿无条件证明。
+
+### 固定上游实际读取（相对于 src/Development/EtaleCohomology/DivisorCycles）
+
+| 路径 | blob |
+|---|---|
+| FinStruct.lean | 7efdf845e1c42391422c803297f7e7dde3f8b807 |
+| FinBigCorner.lean | dc12a4cd88624c9a44ddf54b5e02314f4c7883c8 |
+| FinRep.lean | 855be8ee3e0998345c52229278eb21807c2385a7 |
+| FinDenseAlg.lean | fd5fe30769ebce36e4c3f2eb32f9434a5d225595 |
+| FinFinDense.lean | 2f2fa1e9d692d7850229924808f314c5a68fbca2 |
+| StructPf.lean | 129eee362975b8626b55676f1aba0e3c5a55e3d0 |
+| BigCorner2.lean | 90098d27859ec3f30ecd1048062906c9d63be299 |
+| MinCongr.lean | 329984ed48db7b389ad9f384b7b86f84a86990d7 |
+| GradePf.lean | c9ca674a8076053c01b6ffcc3d526b7a47215d5e |
+| DiagScalar2.lean | 96d11bfc8656ffb79cc83a73bab923eaf822fb7c |
+| AlgStruct2.lean | f8037a09b5e79331c2a251608519b8845e80ac0b |
+| ProjPf.lean | a07167d1218e6d187beacd0c07bd9ff0cfb72686 |
+| TangentDegree.lean | 1a9e1e7b3bf6ce3e07aa6351779d4ed00ea78c02 |
+| SemisPf.lean | fbdfe0ad3abe7b5c8f3f2e309c7e8e2ce82020c8 |
+| FinEmbedPf.lean | 0627495368c34fd2d40df1deebf7ba8271cbf105 |
+| FinDensePf.lean | a40332dd07e0abb89f6880bf4f1048a2888d3c7f |
+| SumMulSum.lean | fb424fd9014531d2041e7b7e183c29a1dfa40c63 |
+| CycleCount.lean | 24bc2b1f067a9c7c8af429d608e4e39d0a1fe53d |
+| DenseAlg2.lean | 6edb4859812e26ff4285325153b11d8cd1c1d5a8 |
+| TorusPtPf.lean | fced475f74647176733ffa360e5a8fa5d7e740ea |
+| GenSpecProof.lean | 6e5037d6c5973ab989822da801bf481aad1f7262 |
+| CycleCount2.lean | 124215d882766923c99dcc76b6cc3765e5af49ad |
+| OpenCosetPf.lean | 8dfbc1b73ab1ac2af7a907d177d6d2ee6377afdd |
+
+23 个文件全文或关键段落实际读取；KeyPf.lean 路径 404，改由 SumMulSum.lean 读取实际 Key_of，不计失败路径。经典引用：Humphreys, Linear Algebraic Groups (1975)；Artin–Wedderburn、Jacobson 根幂零及初等矩阵生成。公开检索核对一般半单代数分解，未声称完整阅读专著。下一步先严格审查本候选证明，再处理 SenWLac 的实际 Lie 谱供给及 BK/ClosedTr，不重复已证明的代数分解。未执行第211章证明项隔离。
+
+编译：本轮实际 command -v xelatex/latexmk 为 /usr/bin 下工具，/mnt/data 无工程，git ls-remote 本仓库 DNS 失败（退出128）。未完成全工程编译或 PDF/log 推送，未修改现有工作流及定时配置。
