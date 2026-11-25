@@ -2789,3 +2789,44 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsPrincipalIdealRingWittPowerSeriesAwayPrime.lean | 921b2713172cce7cd65705b8723d9e9ce40c3e90 |
 
 13 个不同源文件全文或关键段读取。本轮实际运行容器检查：xelatex/latexmk 存在、/mnt/data 无工程，git ls-remote 因 DNS Could not resolve host: github.com 退出128。工作流 grh-closure-tex.yml 仍为 contents: read、push 后编译两个入口并上传 artifact；仓库 PDF 搜索无结果，不能认定不存在所有二进制文件，但未找到可安全覆盖路径。遵守不增文件，本轮未创建二进制文件或改动工作流，未取得可验证 PDF/log。既有定时任务未修改。
+
+
+## v0.189 — 圆盘范数、WSeed 高度与 II/V 共同除法数值主界（2026-11-25）
+
+基于 v0.188。原第541–548章 [fe87b8f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/fe87b8fa7ca01baef8abf7eb0157b0f90db3c50d)，blob 919137604e40849c1a0b2533d9c7dbacf96f710b，新增7126字符，8个编号章、171个唯一标签；原第701–708章 [eca9b17](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/eca9b173e24ef4e85bc30b542977cd6466b81d0f)，blob 627be0f0d7b9ea5b6e1cd86f8d188aee85de1063，新增3558字符，8个编号章、157个唯一标签。两个原章新增环境配对、内部引用及标签静态检查通过；总新增10684字符、9项主要数学桥。不新增文件或编号章。
+
+- prop:bk-disc-topbasis-548：实际 gauge 球由 ell^{a-k} X^b 的加权单项式在整环上生成；S 线性坐标保持球，收缩延拓。J 进误差在圆盘趋零，利用稠密性与超度量得 c0 系数族、展开及 sup 范数等式；任意趋零族可重组，不预设圆盘整环。
+- prop:bk-disc-gauss-548：标量 gauge 与加权 Gauss 范数由生成球下界、截断尾项 ell^k rho^m 上界一致。经典 Gauss 乘法性给 ||E||=rho^{deg E}（包括临界半径），坐标展开得 ||Ey||=rho^{deg E}||y||，ell 同理。主理想闭、Ainf 注入及半径限制单射得出；定量小范数蕴含 J^n 仍须核验。
+- prop:bk-disc-div-restrict-548：标量 Weierstrass 唯一余式在小圆盘整除时为零，逐坐标商的范数受固定倍数控制，趋零重组；迭代消去 E 得 E^m 整除上升。
+- prop:bk-acris-disc-map-548：rho0 时 theta 核范数≤ell^{-1}，除幂生成元 ||x^n/n!||≤ell^{-n+v_ell(n!)}≤1，单位球闭，ell 进 Cauchy 在圆盘收敛，延拓有界映射 gamma。接 v0.188 的圆盘 filtration 下降，gamma 及闭性已补；真实 Core.j_cris.bdd(m) 的统一分母和实际同构字段仍保留。
+- prop:bk-wseed-closed-548：V=det(W')adj(W)，VW=tau^{2Nd}I；有限坐标组合 Phi 得 Phi V L=ell^r id，J=ell^{-r}Phi V 连续左逆。LJ 的不动点集即像，故闭；整格为 ell 进闭且 ell 饱和的 S 子模。实际 WSeed 存在独立保留。
+- prop:bk-height-det-548：对 YS'=ell^k tau^M I 与 phi(Y)=Y ev(A0) 取行列式及 Frobenius，再用 tau^{Md} 的有限坐标组合得 det A0|ell^{kd+r} E^{Md}；Y 首坐标行列式非零给 ell∤det A0，消去素元 ell，取 A0'=(E^{Md}/det A0)adj(A0)。单层高度依赖维数，不宣称跨层统一。
+- prop:bk-wseed-pre-548：Wj(Z)=i_A(Y)，FixFlat 固定标量圆盘，W 的 Galois 公式经 Z 及 i_A 单射下降；T=tau^{-N}Y 得预标架，B=E^b A0、B'=E^{2N}A0'，高度 N+b。初始 Y1,Z1、有理列识别、趋零族、Frobenius 稳定和 Z 可逆的实际供给仍待核查。
+- lem:arith-exp-threshold-708：n=ceil((e+1)/eps)，由指数正项级数和 c n!≤x 得 c x^e≤exp(x^eps)，同一上界即可统一阈值。
+- prop:arith-q-constant-708：实际 main_rec、errB_rec、fo_le_pol 给 B≤16P^4 b+256P^9 b+2ce P^5 b≤(272+2ce)P^9 b≤b²。28 log|G|≤112P^5 b≤b²，x^CH≤b，Q=max(1,B+x^CH b+28log|G|)≤3b²；72fr≤b²≤b^6，故 24frQ≤b^8≤min(g0,g1)。若实际 bPol_le 仅给较弱的 K0P^9≤x^{9(max(Ct,5)+3)+1}，直接使用，不假定更强 P 界。真实 levelThree、error_bound_closed_numbers、FDef、SizesAt、DGamSize 及 arithmetic_fixed_scale 仍须验收。
+- ArithClauseRec 实际选择 C0、ce、x0F、lambda0=log|G|、Sw、C1、dgOf 与逐字 H；arithAt_rec 使用 s=1,cG=2,c13=Ce；dg 的对数界由 DGamSize，不由有限最小公倍数自动推出。保留 BigX、两个阶乘、3+|Cc| 的全部阈值。与原 Wire4F 接合，不重证数值代数，不把 q_rec 估计当成实际 ArithAt 的全部字段。
+- 五板块：I 仅逻辑归约；II/V 实际数值链推进，FoldOK/FinXC/LinkDIVt、MainX 和几何周期仍未整体闭合；III/IV 实际圆盘与有限高度桥推进，Seed、GeoOne、Row0b、VWin 未整体闭合；H 未无条件证明。独立 Lean 内核重放、第211章证明项隔离未完成。
+
+### 固定上游实际读取（完整路径相对于仓库根目录）
+
+| 路径 | blob |
+|---|---|
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/EisensteinDivClosedDiscOfTopBasis.lean | 6f43e33685f6c538aa9dfc1f55134908fe2e6eb5 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ClosedDiscToDiscInjectiveOfAdicBasis.lean | 0aecd06bbce6be2102cef908cccddcc191cf4987 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinBasisOfSemistablePeriods.lean | d12e150b3d098c00f7ea8b933bab96f97f1a33ff |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/NormEisensteinMulClosedDiscEqRpow.lean | d953c52faf7b6f98a195ef813a0c880056afd813 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ClosedDiscCoefficientsTopologicallyFree.lean | a9c64b3c6b3d0a729905b323bcc2933b39c8789c |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsFiniteHeightBreuilKisinLatticeSemistable.lean | 41fb0f9a5ef8835cf1d6c18fe5b9d145fd59df06 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodsGaloisFixingFlat.lean | e965f5add0af7bcfd7d0ca2c083cbfd9516c4991 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/EisensteinDvdOfDvdRestrictClosedDisc.lean | 23f51593bec6135e09103de43fd4142c03391768 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsAcrisRingHomBounded.lean | 5816865e51296f9a4b3ad70a68168e5f475cdda5 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsTopologicalBasisCoeffDiscExtension.lean | 6c1808ee91672b9f8d1297f4c00ea8048f8545b6 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableSeedModuleLAdicClosed.lean | 9d6f4d46647a0eff51f96e8297390889a28352bf |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinSeedDiscNormBounds.lean | fbbb548bde86aecfbd17c1d6ba399a66c9d56159 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodPowDvdByBasisAinf.lean | 34cb7c5f19c9769aed2e6a275133177b950beed0 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsFrobeniusMatrixMulEqEPowOfPeriod.lean | 8ceeb178f73a53b8274162e1b812a767ded1c85c |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ClosedDiscTopologicalBasisExpansion.lean | 6de9b7083c0feb7bda326865ab03469fb8c7bac7 |
+| src/Formalism/LocalToGlobal/Divisibility/ArithClauseRec.lean | bfc4004928cfcb5de850368628abc9642c5c1d04 |
+| src/Formalism/LocalToGlobal/Divisibility/EigenvalueSumLeClosedOf.lean | 6530fe0d24df3accbbb9470368f5bebe8ff9babf |
+
+17个不同文件全文或关键段；404的三个猜测路径不计入。当前容器实际检查 xelatex/latexmk 存在，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128。既有 Actions 工作流不变，仅上传 artifacts；未取得本轮 PDF/log，不能认定编译通过或产物已推送。既有定时配置未改。下一轮优先真实 Core.j_cris.bdd、初始有理列与趋零族、II/V 的 boundBR 与 arithmetic_fixed_scale、全局证明项审计；不重复本轮内容。
