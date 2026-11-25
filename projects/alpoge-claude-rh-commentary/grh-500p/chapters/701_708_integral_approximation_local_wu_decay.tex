@@ -460,3 +460,335 @@ Closed.lean 中该定理由 besselNVG\_of\_nv nvAll，
 本节已消除局部复现标量 $c=1$ 的独立推导及
 精确权间隙、坐标运输的数学义务，
 尚不能删除 FoldOK 的局部存在、唯一性和衰减前提。
+
+
+\section{Casimir 系数的主子式衰减及 Bessel 轨道的负幂积分}
+\label{sec:casimir-orbit-decay-708}
+本节直接证明上一节保留的两个分析供给。
+固定源 CasimirCoefficients 的 DecMoments、DecALogLower、
+DecSum、DecLog、DecPos、PhiDecayCore、SignedIdentityColumns、
+IntegrableOfDecayVG；及 MultiplicityOne/HermitianMeasures
+的 E0EqSingleNhFst、NIntStep、NHeisInt、SIntFinA 和
+LaplaceOperators 的 IntSOfSIntFin、NVHTop、TransportInt。
+记 $\|\cdot\|_F$ 为 Frobenius 范数，与算子范数区分。
+
+\begin{lemma}\label{lem:lead-moments-708}
+设 $Y=Y^*$ 且 $JY=-YJ$，$J=\operatorname{diag}(\epsilon_i)$，
+$\epsilon_i\in\{1,-1\}$，两符号基数为 $p,q$，
+$q_0=\min(p,q)\ge1$。令 $Y=U\operatorname{diag}(y_j)U^*$，
+$U$ 酉，$y_j$ 实。对 $0\le m\le n$ 定义
+$D_m(t)=\det((e^{tY})_{[m],[m]})$（$[m]=\{1,\ldots,m\}$）。
+则
+\[
+ D_m(t)=\sum_{|I|=m} w_I e^{t s_I},\qquad
+ w_I=|\det U_{[m],I}|^2,\quad s_I=\sum_{j\in I}y_j,
+\]
+且 $\sum w_I=1,\ \sum w_Is_I=0$，
+\[
+ \sum w_Is_I^2=\sum_{a>m,\ b\le m}|Y_{ab}|^2=:V_m,
+ \qquad |s_I|\le\sqrt{2q_0}\|Y\|_F .
+\]
+\end{lemma}
+\begin{proof}
+Cauchy--Binet 对 $U_{[m],:}\operatorname{diag}(e^{ty_j})
+U_{[m],:}^*$ 给第一式，$t=0$ 给质量1。
+令 $A(t)=(e^{tY})_{[m],[m]}$，
+则 $A(0)=1,\ A'(0)=Y_{[m],[m]},\
+A''(0)=(Y^2)_{[m],[m]}$。
+由行列式二阶展开
+\[
+ D_m''(0)=\operatorname{tr}A''(0)
+ +(\operatorname{tr}A'(0))^2-\operatorname{tr}(A'(0)^2).
+\]
+该展开可由 $\log\det A$ 的导数
+$\operatorname{tr}(A^{-1}A')$ 再微分得到，
+在0邻域 $A$ 正定故无分支问题。
+反交换条件给同号条目（包括对角）为0，
+所以 $D_m'(0)=0$；二阶迹之差恰为跨块平方和，
+利用 Hermitian 对称性得到 $V_m$。
+另一方面 $Y$ 的两同号对角块为0，异号矩形块
+$B,B^*$ 各秩至多 $q_0$，故 $\operatorname{rank}Y\le2q_0$。
+只有至多 $2q_0$ 个非零特征值。
+对任意 $I$，Cauchy--Schwarz 给
+$|s_I|^2\le2q_0\sum_j y_j^2=2q_0\|Y\|_F^2$。
+$m=0$ 的空子式为1；$m=n$ 时 $\operatorname{tr}Y=0$，
+故 $D_n(t)=1,V_n=0$，均满足上述恒等式。
+\end{proof}
+这独立恢复 dec\_moments 的全部四项结论，
+并避免为方差引入未经证明的独立性假设。
+
+\begin{lemma}\label{lem:logsum-708}
+设有限概率权 $w_j\ge0,\sum w_j=1$，实数 $x_j$
+满足 $\sum w_jx_j=0, |x_j|\le R$，$R>0$。
+令 $t=\min(1,1/R)$，$V=\sum w_jx_j^2$。则
+\[
+ \log\sum_jw_je^{x_j}\ge tV/4 .
+\]
+\end{lemma}
+\begin{proof}
+对 $|u|\le1$ 有 $e^u\ge1+u+u^2/3$：
+$u\ge0$ 由正项级数；$u=-a$、$0\le a\le1$，
+由 Taylor 三阶多项式及正四阶余项，
+$e^{-a}\ge1-a+a^2/2-a^3/6\ge1-a+a^2/3$。
+故 $\sum w_je^{tx_j}\ge1+t^2V/3$。
+$0\le t^2V\le1$，而对 $0\le z\le1$，
+$\log(1+z/3)=\int_0^{z/3}(1+u)^{-1}du\ge z/4$。
+由 Jensen（凸函数 $s\mapsto s^{1/t}$），
+$(\sum w_je^{tx_j})^{1/t}\le\sum w_je^{x_j}$，
+取对数即证。所有取对数的量严格正。
+\end{proof}
+对应 DecLog.logSumExp\_lower，保留精确 $1/4$。
+
+\begin{theorem}\label{thm:casimir-phi-decay-708}
+在引理 \ref{lem:lead-moments-708} 条件下，
+设实权 $\nu_1\ge\cdots\ge\nu_n$，异号且 $a>b$ 时
+$\nu_b-\nu_a\ge h>0$。置 $\nu_{n+1}=0$，
+$\Phi_\nu(e^Y)=\prod_{m=1}^n D_m(1)^{-(\nu_m-\nu_{m+1})}$。
+则
+\[
+ 0<\Phi_\nu(e^Y)\le
+ \exp\left[-\frac h8
+   \min\left(\|Y\|_F^2,\frac{\|Y\|_F}{\sqrt{2q_0}}\right)\right].
+\]
+\end{theorem}
+\begin{proof}
+所有主子式严格正，因为 $e^Y$ 正定。
+若 $Y=0$，两边均1。否则令
+$R=\sqrt{2q_0}\|Y\|_F>0$、$t=\min(1,1/R)$。
+前两引理给 $\log D_m(1)\ge tV_m/4$。
+$m<n$ 的权差非负；最后一项即使权差为负，
+也因 $D_n(1)=1,V_n=0$ 不贡献。
+有限和交换及望远镜求和给
+\[
+ \sum_{m=1}^n(\nu_m-\nu_{m+1})V_m
+ =\sum_{a>b}(\nu_b-\nu_a)|Y_{ab}|^2
+ \ge h\|Y\|_F^2/2.
+\]
+最后一步使用同号零条目、Hermitian 对称及对角零。
+因而 $\log\Phi_\nu\le-th\|Y\|_F^2/8$；
+代入 $t$ 即证。
+\end{proof}
+源 IsMu 的 $\mu_i=\lambda_i-\rho_i$ 中 $\rho_i$ 随指标递增
+（按源 rho 的实际符号，$i<j$ 时
+$\mu_i-\mu_j=\lambda_i-\lambda_j+(j-i)$），
+故 Harish--Chandra 严格递减权 $\lambda$ 的异号间隙
+传给整数 $\mu$。正主子式上的整数幂与实幂一致。
+这恢复 phi\_decay\_core 及 phiM\_exp\_le 的实际标量衰减，
+不把最后一个权差假设为非负。
+
+\begin{proposition}\label{prop:casimir-operator-decay-708}
+设 $K$ 为实际紧酉群，$\tau$ 为非零有限维不可约
+酉最低型，$d=\dim\tau$，$w$ 为单位向量，
+$P_w$ 为正交秩一投影。以正有限 Haar 质量 $m_K$
+定义源算子
+\[
+ A(Y)=\frac d{m_K}\int_K
+ \Phi_\mu(k^{-1}e^Y k)\tau(k)P_w\tau(k)^{-1}dk .
+\]
+则 $0\le A(Y)\le B(Y)I$，其中 $B(Y)$ 为定理
+\ref{thm:casimir-phi-decay-708} 的指数上界。
+因此源 $\Psi_M(k_0e^Y)=\tau(k_0)A(Y)$ 的算子范数
+亦至多 $B(Y)$。
+\end{proposition}
+\begin{proof}
+$K$ 的共轭保持非紧部分及 Frobenius 范数。
+定理给每个权因子为正且至多 $B(Y)$。
+令 $P(k)=\tau(k)P_w\tau(k)^{-1}$。
+$\int P(k)dk$ 与全部 $\tau(K)$ 交换；
+由 Schur 引理为标量恒等，取迹得
+$\frac d{m_K}\int P(k)dk=I$。
+对任意向量 $v$，
+$0\le\langle v,A(Y)v\rangle\le B(Y)\|v\|^2$，
+由有限维谱定理得到范数界。
+积分在紧群上连续，故 Bochner 可积。
+左乘酉算子不改变范数。
+\end{proof}
+这直接恢复 psM\_norm\_le 与 psiM\_dec 的估计；
+不使用粗糙的 $dB(Y)$ 上界。
+源 PsiGelfand.psiAll 还包含 Casimir 方程、
+光滑性、Gelfand 性质及构造识别，未在此证明这些字段。
+实际离散系列最低型系数通过 CoefDec 的 anyF 等距嵌入
+识别，仍须该表示论输入；衰减数值不再另作假设。
+
+\begin{theorem}\label{thm:unitary-vol-growth-708}
+设 $G=U(J)$、$n\ge1$，选同一符号的全部列集合 $Q$，
+$|Q|=q_0=\min(p,q)$，$P$ 为其标准列矩阵。
+则对任意 Haar 测度 $\mu$，存在 $C<\infty$，
+使每个 $R\ge1$ 有
+\[
+ \mu\{g:\|g\|_F\le R\}\le C R^{2nq_0}.
+\]
+\end{theorem}
+\begin{proof}
+由 $gJg^*=J$ 取对角元并求和，
+$\|g\|_F^2\le n+2\|gP\|_F^2$。
+若 $q_0=0$，$G$ 紧，结论直接成立。
+否则令 $O=\{u\in\mathbb C^{n\times q_0}:
+\|u-P\|_F<1/4\}$，$\lambda$ 为该空间 Lebesgue 测度。
+$0<\lambda(O)<\infty$，$\|u\|_F\le\sqrt n+1/4$。
+若 $k u=v$ 且 $u,v\in O$，写 $A=\|kP\|_F$，
+则
+\[
+ A\le\sqrt n+1/4+\|k\|_F/4,\quad
+ \|k\|_F\le\sqrt{n+2A^2}\le\sqrt n+2A .
+\]
+所以 $A\le(5/2)\sqrt n+1/2$，恰为源 smallRV 常数。
+因此 $k$ 在固定紧集
+$W=\{k\in G:\|k\|_F^2\le n+2((5/2)\sqrt n+1/2)^2\}$。
+其紧性由群的矩阵闭性和有限维 Heine--Borel。
+
+令 $S_R=\{g\in G:\|g\|_F\le R\}$，
+$T_R=\{(g,x):g\in S_R,\ g^{-1}x\in O\}$。
+由 $\det(g^*Jg)=\det J$ 得 $|\det_{\mathbb C}g|=1$；
+左乘 $g$ 在 $q_0$ 列矩阵空间的实行列式绝对值
+为 $|\det_{\mathbb C}g|^{2q_0}=1$。
+故 Tonelli 第一顺序给
+$(\mu\times\lambda)(T_R)=\mu(S_R)\lambda(O)$。
+若 $x$ 的纤维非空，取其中 $h$，则对同纤维 $g$，
+$u=g^{-1}x,v=h^{-1}x$ 属于 $O$，
+$(h^{-1}g)u=v$，所以 $g\in hW$。
+又 $\|x\|_F\le R(\sqrt n+1)$。
+第二顺序给
+\[
+ \mu(S_R)\lambda(O)\le
+ \mu(W)\lambda(B_1)(\sqrt n+1)^{2nq_0}R^{2nq_0},
+\]
+其中 $B_1$ 为单位 Frobenius 球。
+消去正有限 $\lambda(O)$ 即得所需常数。
+不需要选择 $h$ 为可测函数；这里只对纤维测度逐点上界。
+\end{proof}
+源 volGrowthVG 使用坐标最大范数球，等价的体积缩放
+指数同为 $2nq_0$。结合 $\|k e^Y\|_F\le\sqrt n e^{\|Y\|_F}$，
+得到上一节命题 \ref{prop:coef-dec-weight-708} 所需
+径向体积增长，指数完全一致。
+更直接地，对 $\|g\|_F$ 的二进环带，
+若 $\|f(g)\|\le M e^{-a t_g}$ 且
+$\|g\|_F^2\le n e^{2t_g}$，则在
+$2^j\le\|g\|_F<2^{j+1}$ 有
+$\|f(g)\|\le M n^{a/2}2^{-aj}$（$a>2nq_0$）。
+积分由比值 $2^{2nq_0-a}<1$ 的级数控制。
+这完成 IntegrableOfDecayVG 的实际数学核心。
+源 Integr.lean 的另一较尖锐阈值使用 HaarPolar 的
+Jacobian 界 $e^{n\sqrt{2q_0}\|Y\|_F}$，
+本节没有以较粗体积界替换该较尖锐阈值。
+
+\begin{theorem}\label{thm:nilpotent-negative-power-708}
+对实际 $N_{k,r}=\texttt{Nset}(k,r)$，任意 Haar 测度
+$\eta_r$ 及 $b>d_r:=r(2r+2k+1)$，有
+\[
+ \int_{N_{k,r}}\|g\|_F^{-b}d\eta_r(g)<\infty .
+\]
+\end{theorem}
+\begin{proof}
+源 $Hpk$ 在第一与最后坐标配成双曲对，
+中间为 $J'=Hpk(k,r-1)$。当 $r\ge1$，置
+$m=2(r-1)+k+1$。Nset 的首旗标列条件固定第一基向量；
+保型性于是固定最后一行。矩阵形为
+$\left(\begin{smallmatrix}1&a&c\\0&A&y\\0&0&1\end{smallmatrix}\right)$。
+直接计算保型方程得到
+$A^*J'A=J',\,a=-y^*J'A,\,
+c=-y^*J'y/2+it$，$t\in\mathbb R$。
+剩余旗标列条件及中间块条件恰要求
+$A\in N_{k,r-1}$，对 $y,t$ 无额外条件，
+因为所去掉的第一行允许全部早先旗标分量。
+故唯一分解为
+\[
+ g=H(y,t)\operatorname{diag}(1,A,1),\qquad
+ H(y,t)=
+ \begin{pmatrix}1&-y^*J'&-y^*J'y/2+it\\
+ 0&I_m&y\\0&0&1\end{pmatrix}.
+\]
+这与源 heis0、iotaLev 的矩阵块一致（其配对记号
+按实际 Hermitian 约定解释）。
+$H(y,t)H(y',t')$ 对应
+$(y+y',t+t'-\operatorname{Im}(y^*J'y'))$。
+左平移是实仿射剪切，Jacobian 为1，故 $dy\,dt$ 是 Haar。
+$A$ 共轭作用为 $(y,t)\mapsto(Ay,t)$，
+其实行列式为 $|\det A|^2=1$。
+故乘积 $dy\,dt\,d\eta_{r-1}(A)$
+在上述半直积分解下左不变，是 Haar 测度；
+任意 $\eta_r$ 与它相差正有限常数。
+坐标及逆由矩阵块读取，故为同胚、测度运输合法。
+这给 NRecHaar 的经典群论机制，不需假设群紧。
+
+由中间块、末列中间部分和右上角是互不重叠的条目，
+\[
+ \|g\|_F^2\ge \|A\|_F^2+\|y\|^2+t^2 .
+\]
+源 gN\_heis\_lev 正是该界。酉于 $J'$ 的矩阵
+$|\det A|=1$，故奇异值乘积为1，
+$\|A\|_F\ge1$（$m\ge1$）。
+设 $D=2m+1$，则 $d_r=d_{r-1}+D$。
+选 $e=(D+b-d_{r-1})/2$，有 $D<e<b-d_{r-1}$。
+拆分负幂（两个指数均非负）得
+\[
+ \|g\|_F^{-b}\le
+ (1+\|y\|^2+t^2)^{-e/2}\|A\|_F^{-(b-e)}.
+\]
+第一因子在 $\mathbb R^D$ 可积：
+单位球内有界，球壳 $2^j\le\|(y,t)\|<2^{j+1}$
+的积分至多常数乘 $2^{j(D-e)}$。
+第二因子由归纳假设可积，Tonelli 即得。
+$r=0$ 时源 Nset 的整个矩阵为恒等，Haar 质量有限，
+为归纳基。此时 $d_0=0$，$b>0$ 足够。
+\end{proof}
+该证明直接恢复 NIntStep、NIntAtZero 的分析递推，
+以及真实 Nset 的递归分解与 Haar 供给。
+对全部实际 Haar 见证的支撑、归一化桥接仍需
+与源 IsHaarOn 两种类型逐项识别。
+
+\begin{proposition}\label{prop:intS-orbit-power-708}
+设 $W_z=UWset(k,r,z)$，$z$ 在中间块且负范数，
+$\eta_W,\eta_N$ 为实际 Haar。则对 $b>d_r$，
+\[
+ \int\!\!\int\|wn\|_F^{-b}d\eta_W(w)d\eta_N(n)<\infty ,
+\]
+且 $nw$ 顺序及任意固定 $x_0,x\in U(Hpk)$ 下的
+$x_0^{-1}wnx$ 顺序均成立。
+\end{proposition}
+\begin{proof}
+$W_z$ 逐点固定双曲框及负向量 $z$，
+在其正定 $k$ 维正交补上作用为酉群，
+故 $W_z$ 紧（包括 $k=0$）。
+其逆的 Frobenius 范数有统一有限正界 $C_W$，
+Haar 质量有限。由次乘性
+$\|n\|_F\le C_W\|wn\|_F$，故积分至多
+$C_W^b\eta_W(W_z)\int\|n\|_F^{-b}d\eta_N$，有限。
+$nw$ 同理。写 $u=x_0^{-1}wnx$，
+则 $\|wn\|_F\le\|x_0\|_F\|x^{-1}\|_F\|u\|_F$，
+所以固定左右平移仅增加有限常数。
+\end{proof}
+真实 Mult1.S0.bS=$(2r+k)d_r\ge d_r$（$r=0$ 时均0），
+Lap.S0.bS=$2r(2r+k+1)^2$，后者不小于前者：
+若 $r>0$，令 $L=2r+k$，则
+$(2r+2k+1)=2L-2r+1\le2L$，
+故 $L d_r\le2rL^2\le2r(L+1)^2$。
+因此上述负幂积分足以恢复 SIntFin 与 IntSStatement
+的实际阈值。源 NVHTop.intS 通过
+IntSOfSIntFin.intS\_of\_sIntFin 及 JSIntFin.sIntFin
+调用这些机制。保留真实 Haar 类型桥接的核验，
+不将绝对收敛误称为非消失。
+源 TransportInt 另以 DecDerivStatement 给系数的
+负幂界 $a=h/(8\sqrt{2q_0})$；GapLap.hNeed
+使 $a>\texttt{Lap.S0.bS}$。
+由于 $\|\chiInv(\cdot)\xi\|=\|\xi\|$，
+本命题给其逐点系数轨道积分绝对可积。
+对连续性或微分，仍须相应一致主控；
+本节不由绝对可积推出 Bessel 非零。
+
+\paragraph{真实非消失主链及本轮边界。}
+已核查 NVHTop.intS 的真实证明为
+S0.IntS.intS\_of\_sIntFin (Mult1.S0.sIntFin
+Mult1.multiplicity\_one\_hypotheses\_hold)；
+Imports.nv 调用 nv\_of Base.stepIBase step hIS DecDeriv，
+其中 ParitySignEqGapSign.nv\_of 先由 GapLap 得 StepGap，
+再取 StepIBase 的初始 $t_0$，以 walkStep 传至目标参数，
+最后 TransportInt.transport\_of 把 BesselNZ 提升为 BesselAll。
+BesselNVGOfNv.besselNVG\_of\_nv 又结合 sigZero 与 psiAll。
+本轮实际消除主子式矩、对数下界、Casimir 标量及算子衰减、
+径向体积、幺幂负幂积分及固定平移积分的独立数学义务。
+尚未证明 StepIBase 的初始非零估计、StepDown/StepUp 的
+严格非消失传递、DecDeriv 全部导数估计、sigZero、
+BesselAll 的表示论运输，以及最低型识别的完整上游。
+这些正是下一轮需直接证明的核心，不能将 IntS 的
+绝对可积性当成 BesselNVGap 的全部闭合。
