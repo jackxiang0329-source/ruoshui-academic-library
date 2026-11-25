@@ -2729,3 +2729,339 @@ Rallis/Tail 等及实际 Row 相容性仍需验收。
 I 逻辑归约保持完成，II--V 未整体闭合；
 未重放 Lean 内核、未完成第211章依赖隔离，
 不宣称本稿独立证明 $H$。
+
+\section{有限奇层种子、共同多项式逼近与半单迹极限}
+\label{sec:row-trace-limit-548}
+固定上游 7cbf7a0，接续
+\ref{sec:row-geo-tlift-548}。
+本节不把模 $l^n$ 的逐点同余误认为表示极限。
+设 $k=\overline{\mathbb Q}_l$（不是其完备化），
+源 PolyApprox$(\theta,S)$ 表示
+对每个 $\epsilon>0$ 存在有限 $F\subset S$
+及系数 $c_\eta\in k$，对所有整数系数有限变量多项式
+$P$ 同时有
+\[
+ |P(\theta)-\sum_{\eta\in F}c_\eta P(\eta)|_l
+ \le\epsilon .
+\]
+同一组 $F,c$ 必须先于 $P$ 选定；
+不能只对每个 $P$ 各选不同的逼近表示。
+
+\begin{proposition}\label{prop:polyapprox-cut-trans-548}
+保持源 PolyApprox 定义。
+若 $\eta$ 可由 $T$ 作此逼近且 $Q(\eta)\ne0$
+（$Q$ 为整数系数多项式），
+则 $\eta$ 可由 $T_Q=\{\zeta\in T:Q(\zeta)\ne0\}$
+逼近。若 $\theta$ 可由 $S$ 逼近且每个
+$\eta\in S$ 可由同一个 $T$ 逼近，
+则 $\theta$ 可由 $T$ 逼近。
+\end{proposition}
+\begin{proof}
+第一项对误差 $\epsilon|Q(\eta)|_l$
+取原系数 $c_\zeta$，以
+$d_\zeta=c_\zeta Q(\zeta)/Q(\eta)$
+替代并删除 $Q(\zeta)=0$ 项。对任意 $P$，
+\[
+ P(\eta)-\sum d_\zeta P(\zeta)
+ =\frac{(PQ)(\eta)-\sum c_\zeta(PQ)(\zeta)}
+ {Q(\eta)}.
+\]
+统一误差不超过 $\epsilon$。
+不要求所有 $Q(\zeta)$ 为单位。
+第二项先对误差 $\epsilon/2$ 取 $F,c$。
+令 $M=\sum_{\eta\in F}|c_\eta|_l$；
+对每个 $\eta$ 用同一目标 $T$ 及
+误差 $\delta=\epsilon/(2(M+1))$，
+取有限 $F_\eta$ 及系数 $d_{\eta\zeta}$。
+将有限并中相同 $\zeta$ 的系数合并为
+$\sum_{\eta:\zeta\in F_\eta}c_\eta d_{\eta\zeta}$，
+三角不等式给误差
+$\epsilon/2+M\delta\le\epsilon$。
+所有选取独立于之后的 $P$。
+\end{proof}
+对应 SeparatingAlgebras.Combine。
+实际 CongFinOdd 的构造由
+congFinG\_of\_step、stepSt\_of\_ex、ellSt\_holds
+进入 congUWG\_of。
+NotApartOfOverPair.congUWG\_of 的共同水平
+$K'=K\cap cLoc(v')^{-1}(K_v)$；
+对远离 $w_0,v'$ 的素位，新增条件不改变原局部水平。
+三个算子索引集合为 $(J\sqcup(W\times\mathbb Z))\sqcup Z$，
+对应原 Hecke 系统、乘非零 $c(w,n)$ 的幂和、
+以及测试一般性的算子。
+令 $Q=\prod_{z\in Z}X_z$（空集乘积为1），
+实际非零性测试把 $Q$ 的非零精确识别为
+全部 $z$ 的 GenAt。源 toPolyX 给第一层逼近，
+StepSt 给每个中间系统的第二层逼近；
+本命题的截除与传递给 combine\_holds，
+再用变量限制删去 $Z$ 坐标。
+CongUWG.congUW4 以 $Z\cup W$ 同时强制两类素位的
+GenAt，不能各自选不同的表示。
+rational 算子对应的有限系数域由 finU\_holds
+单独供给；本命题不证明它。
+真正待核的是 toPolyX、denseGen、frameW、
+WtLacEx/StepSt 的算术供给，不将普通同余理论
+直接替代这些量词。
+
+\begin{theorem}\label{thm:trace-limit-filter-548}
+保持 ExistsTraceLimit 的实际参数：
+拓扑群 $\Gamma$，映射 $x:J\to\Gamma$，
+连续 $a$ 维表示 $\rho_i$，$t_i=\operatorname{tr}\rho_i$，
+$\eta_i:J\to k$，$D_i\subset J$ 满足
+$\eta_i(j)=t_i(x(j))$ 于 $D_i$。
+假设对每个有限 $F\subset I$，
+$x(\bigcap_{i\in F}D_i)$ 稠密于 $\Gamma$。
+设 $\theta:J\to L$，$L/k_0$ 为有限扩张，
+$k_0=\mathbb Q_l$，$L\subset k$，
+且 PolyApprox$(\theta,\{\eta_i\})$。
+则存在连续 $t:\Gamma\to L$，
+保留下述原系数传递：
+若有限 $F,c$ 的误差对全部 $P$ 不超过 $\epsilon$，
+则对每个 $g\in\Gamma$，
+\[
+ |t(g)-\sum_{i\in F}c_i t_i(g)|_l\le\epsilon .
+\]
+且在 $\Gamma$ 为变量指标集的所有整数系数多项式
+上，同一 $F,c$ 仍满足误差 $\epsilon$。
+对于任意 $A\subset I$，若
+PolyApprox$(\theta,\{\eta_i:i\in A\})$，
+则 PolyApprox$(t,\{t_i:i\in A\})$，
+且 $j\in\bigcap_{i\in A}D_i$ 时 $t(x(j))=\theta(j)$。
+\end{theorem}
+\begin{proof}
+对每个 $g$，取 $J$ 上由
+$x^{-1}(U)\cap\bigcap_{i\in F}D_i$
+生成的滤子 $\mathcal F_g$，$U$ 遍历 $g$
+的开邻域，$F$ 遍历有限子集。
+稠密性保证每个基集非空，故滤子非平凡。
+若 $F,c$ 为误差 $\epsilon$ 的一组见证，
+令 $b(y)=\sum_{i\in F}c_it_i(y)$。
+$b$ 连续；对任意 $\delta>0$，
+在足够小的邻域及共同 $D_i$ 上，
+用变量多项式 $X_j$ 得
+$|\theta(j)-b(g)|_l\le\epsilon+\delta$。
+对给定直径界 $e>0$ 取
+$\epsilon=\delta=e/5$，则同一基集上
+任意两值距离至多 $4e/5$，故
+$\theta_*\mathcal F_g$ 是 Cauchy 滤子。
+有限扩张 $L$ 完备，故收敛到唯一 $t(g)\in L$。
+不使用 $k=\overline{\mathbb Q}_l$ 完备这一错误命题。
+对每个原 $F,c$ 取极限并令 $\delta\downarrow0$，
+得上述迹的统一误差；$t$ 为连续函数的
+一致极限，因而连续。
+
+为传递一般多项式 $Q$，设其有限变量为
+$g_1,\ldots,g_m$。对原 $F,c$，各
+$\mathcal F_{g_j}$ 下 $(x(u),\theta(u))$
+趋于 $(g_j,t(g_j))$，且最终 $u$ 属全部
+$D_i$（$i\in F$）。取这些滤子的有限乘积；
+在每个元组 $(u_1,\ldots,u_m)$ 上，将
+$Q$ 的变量 $g_j$ 重命名为 $u_j$，得到合法
+整数系数多项式，允许不同变量重命名为同一个。
+因所有 $u_j$ 同时属共同 $D_i$，
+原统一误差适用于此重命名多项式。
+以多项式连续性取乘积极限，闭球不等式保留，
+故误差仍为 $\epsilon$。
+此步骤不能仅凭逐点迹逼近推出乘积或多项式逼近。
+
+限制到 $A$ 时，先从有限系统集合选代表 $i\in A$，
+若其迹函数相同，在像集上合并系数；
+即得所述 PolyApprox。若 $j$ 属所有这些 $D_i$，
+在同一组逼近中 $b(x(j))=\sum c_i\eta_i(j)$，
+故 $|t(x(j))-\theta(j)|_l\le2\epsilon$；
+令 $\epsilon\to0$ 得等式。
+\end{proof}
+这直接对应 ExistsTraceLimit，
+用有限变量乘积替代源全乘积闭包，
+没有弱化全体多项式的统一量词。
+
+\begin{proposition}\label{prop:trace-semismpl-kernel-548}
+设定理 \ref{thm:trace-limit-filter-548} 的 $t$
+由固定秩 $a$ 的真实迹作 PolyApprox。
+则存在连续半单表示
+$r:\Gamma\to GL_a(k)$，$\operatorname{tr}r=t$。
+若对于 $A\subset I$，$t$ 仍由 $A$ 的迹逼近，
+则 $\bigcap_{i\in A}\ker\rho_i\subset\ker r$。
+\end{proposition}
+\begin{proof}
+任何在所有 $\operatorname{tr}\rho_i$ 上消失的
+整数系数多项式 $P$，由统一逼近给
+$|P(t)|_l\le\epsilon$ 对所有 $\epsilon>0$，
+故 $P(t)=0$。
+特别应用于 $X_1-a$、$X_{gh}-X_{hg}$，
+及源递归交替迹恒等式
+\[
+ F_0=1,\qquad
+ F_{n+1}(g_0,\ldots,g_n)=
+ t(g_0)F_n(g_1,\ldots,g_n)
+ -\sum_{i=1}^n F_n(g_1,\ldots,g_0g_i,\ldots,g_n).
+\]
+矩阵迹满足 $F_{a+1}=0$（经典基本迹恒等式，
+即极化 Cayley--Hamilton）。
+所以 $t$ 满足 IsPsChar 的三项定义。
+直接引用特征零代数闭域上 Taylor--Procesi
+伪特征恢复定理：
+R. Taylor, \emph{Galois representations associated
+to Siegel modular forms of low weight},
+Duke Math. J. 63 (1991), Theorem 1。
+其给 $a$ 维半单表示，迹正为 $t$；
+本节只在特征零代数闭域 $k$ 上应用，不宣称
+在任意整数环或有限剩余域上也成立。
+
+设 $\mathcal A$ 为 $r(\Gamma)$ 的 $k$ 线性张成，
+它是矩阵子代数。由半单性及忠实作用，
+其 Jacobson 根为零；经典 Artin--Wedderburn
+给 $\mathcal A=\prod M_{d_j}(k)$，
+原表示中每个简单块出现正整数重数 $m_j$。
+迹配对在 $\mathcal A$ 上为
+$\sum_j m_j\operatorname{tr}(X_jY_j)$，
+特征零保证非退化。
+选有限组 $r(h_j)$ 张成 $\mathcal A$，
+则 $X\mapsto(\operatorname{tr}(Xr(h_j)))_j$
+单射，有固定线性左逆。
+所以 $r(g)$ 的矩阵元为有限个 $t(gh_j)$
+的固定线性组合，连续；
+逆矩阵由 $g^{-1}$ 同理连续，
+故 $r$ 在源 GL 拓扑下连续。
+这给 ContinuousOfContinuousTrace 的短证。
+
+若 $s$ 属所有 $\rho_i$（$i\in A$）的核，
+对 $X_g$、$X_{sg}$ 用同一组系数逼近，
+因为各 $\operatorname{tr}\rho_i(sg)=
+\operatorname{tr}\rho_i(g)$，得
+$|t(sg)-t(g)|_l\le2\epsilon$。
+因此 $\operatorname{tr}((r(s)-1)r(g))=0$
+对所有 $g$ 成立。
+$r(s)-1\in\mathcal A$，迹配对非退化给 $r(s)=1$。
+半单性不可删去，否则迹看不见非平凡幺幂扩张。
+\end{proof}
+对应 IsPseudoCharacterOfApproximatedByTraces、
+ExistsLimitRep、LinApproxOfPolyApproxTrc、
+KerOfLinApprox。
+这里只恢复同一个全局半单表示；
+没有证明其全部局部 Hodge 条件。
+Taylor 定理的书目信息及特征零恢复结论
+经公开文献与 Kisin 变形理论讲义交叉核对，
+不重复一般伪特征理论。
+
+\begin{proposition}\label{prop:joint-phi-trace-548}
+保持 SlopeTestRemainingChoices.joint 的原数据。
+若在 $J\sqcup J'$ 上有同一批 $A$ 的 PolyApprox，
+并有原迹误差传递
+（定理 \ref{thm:trace-limit-filter-548}），
+以及对 $n\ge0$ 的数列
+$S_n=u_n\theta'(p(n))$、
+$s(\rho_i)_n=u_n\eta'_i(p(n))$，
+则对每个 $N,\epsilon>0$ 存在同一组有限系数，
+同时逼近全群的迹与所有 $0\le n\le N$ 的 $S_n$，
+两者误差均不超过 $\epsilon$。
+\end{proposition}
+\begin{proof}
+取 $M=1+\sum_{n=0}^N|u_n|_l$，
+在不交并变量上以 $\epsilon/M$ 选一次
+$F,c$。把只含 $J$ 变量的多项式嵌入，
+用原迹误差传递得全群迹误差
+$\le\epsilon/M\le\epsilon$。
+再取 $J'$ 的变量 $X_{p(n)}$，乘同一个 $u_n$，
+得
+\[
+ |S_n-\sum_{i\in F}c_i s(\rho_i)_n|_l
+ \le |u_n|_l\epsilon/M\le\epsilon .
+\]
+相同表示的系数合并，不改变任何迹或数列值；
+即为源 JointApprox。
+\end{proof}
+应用于实际 $\phi$ 幂和时，$p(n)$ 为
+$(w,-\deg(\sigma)n)$，$u_n$ 为
+$\iota^{-1}(c_{\{w\}}(w,-\deg(\sigma)n))^{-1}$，
+非零缩放来自 CongFinOdd。
+若 $B$ 为球形 Satake 多重集，
+源 algSat 的元素为 $z=q_w^{(a-1)/2}b$，
+$phiSum(satWD,\sigma,n)=
+\sum_{z\in algSat}z^{-\deg(\sigma)n}$。
+保留负号及多重集重数，不能将几何 Frobenius
+替换为相反规范。
+此处不假定 $u_n$ 在所有 $n$ 上一致有界，
+JointApprox 只要求每个有限 $N$ 的共同逼近。
+
+\paragraph{SeedFinOdd 与 LimFinOdd 的实际对象清单。}
+SeedFinOddOf.seedFinOdd\_of 首先取空附加素集，
+由原 Wt 与 GapLac 得 $v'$ 的 LacWtAt；
+对每个 $w\mid l$，在 $w_0,cpl(w_0)$、
+$v',cpl(v')$ 中按 SameOr 选择两个素位，
+其下基域素位不变，故原 Apart 条件不变。
+TyConj、SatConj、LacConj 保持实际局部类型。
+geoOne 给分支几何包，但随后仅在 $v'$ 处
+由 hD=DivAll 选同一个秩 $a$ 的 $r$。
+其他 $w$ 的几何包经 hD 的 hr
+把 FrobEig、CrysAt/JumpsOcc、PhiAt
+转移至这个 $r$，不是逐位另外定义最终表示。
+DivAll 的 detEx、divDet、phiSeed、divOne、
+divUniq、isoMove、frobSeed、jumpSeed、subLoc
+仍需验收；特别 divOne 使用 DivSet、denseUs、
+detFrob、inFacts、sepPin。
+不能把一般的迹恢复定理当成此几何降维证明。
+
+LimFinOddOf.limWU4\_of 先固定有限非球形分裂素集 $S$，
+用 SatConj 保证目标的球形条件与 ApartAll 相容。
+FrobOpsIdx 给共同 $J,x$、原目标 Hecke 系统 $\theta$。
+对每个有限素集 $Y$，
+$Z_s(Y)=Z_0(Y)\cup\{w\in Y:w\text{ 分裂、
+ }w\nmid l,\text{ 目标球形}\}$；
+$W_s(Y)$ 为 $Y$ 中在 $l$ 上、远离 $w_0,v'$、
+目标球形的素位。
+CongFinOdd 同时给这些素位的 GenAt、保持水平、
+权重、原类型及缩放幂和的联合 PolyApprox。
+实际索引 $i=(Y,U',\theta')$ 必须满足全部 Good 字段；
+$\rho_i=rr(Y,U')$ 来自同一 Seed 见证，
+$D_i=\{j:\eta_i(j)=trc(\rho_i)(x(j))\}$。
+对任意有限 $F$，使用每个 Seed 的开稠密 $V_i$
+与有限坏素集 $X_i$，共同取
+$S\cup\bigcup_{i\in F}X_i$ 的补及
+$\bigcap_{i\in F}V_i$；
+实际 dense\_frob\_usable\_off 与 FrobOpsIdx 的
+覆盖、逆元规范给共同 $D_i$ 的稠密性。
+这不是未经限制的 Chebotarev 直接应用；
+仍须核验 usable Frobenius 的实际开集与素位覆盖。
+有理算子的有限域 $L$ 来自空 $Y$ 的 hcc 第二项。
+于是应用上述迹极限定理及半单恢复得同一个 $r$。
+对指定 $w$ 只用 $Y=\{w\}$ 的子族：
+远离 $l$ 的共同惯性核由
+\ref{prop:trace-semismpl-kernel-548} 保持，
+FrobOpsIdx.hconv 给完整 FrobEig；
+在 $l$ 上由 crysDRU\_of\_linApprox(closedAtL)
+及共同权重给晶体/DR，最后用
+\ref{prop:joint-phi-trace-548} 给 $\phi$ 幂和联合逼近。
+closedAtL 与 ClosedPhi 的实际局部闭性
+是独立义务，非本节一般连续性自动推出。
+
+\paragraph{向 CoreAll 接合。}
+LimOddOfLimFinOdd 的实际 toCore：
+LimFinOdd 限制至正奇秩 LimOdd；
+limU\_of\_limOdd 使用 ClosedPhi；
+joinU 使用 oneUs、isoOne、phiPol、autT、
+satAE、clConj、satPol、clAway；
+joinAll 用 TwoUpOK（来自 TLiftK）与 subtractQ；
+joinGL 使用 DescOffT；joinUp 使用 stepDown、
+二次 CM 扩张、base change 与 Jacquet--Shalika；
+joinEnd 后才得 Core。
+coreAll\_of\_core\_inp 从 .csd 到 .good 再到 .all，
+分别验收 unr、dR、crys、phi 四个实际局部字段。
+ex\_all\_of\_good 用无限二次 CM 扩张族 S，
+每个扩张上的弱表示经 CMBasePatch.main 得共同
+$\rho$，几乎所有扩张上限制同构。
+对指定 $w$ 从实际无限好扩张族删去有限例外，
+选同时局部分裂且限制同构的一个扩张，
+再用真实分解群识别下降 FrobEig；
+其余 dR/crys/phi 分支还需具体局部桥及 WDRel。
+不由单一扩张上的一个同构直接断言所有素位相容。
+
+\paragraph{验收边界。}
+本轮完成共同多项式截除、迹的滤子极限、
+半单恢复及共同核、联合幂和四项证明；
+仍保留真实几何种子、同余算子、可用 Frobenius、
+局部闭性、两次提升与 CM 下降的底层供给。
+这些正是 III/IV 共享 Row0b 的剩余义务。
+I 逻辑归约完成，II--V 尚未整体闭合；
+终端 $H$ 未由本稿无条件证明。
+不新增编号章，未执行独立 Lean 重放与第211章隔离。
