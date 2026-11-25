@@ -1411,3 +1411,54 @@ thm:nilpotent-negative-power-708：从实际 Nset 的首列、中间块及保型
 五板块：I 经典输入下终端归约保持；II/V 的 FoldOK 真实局部分析若干关键估计已有纸面证明，TopG、III Row、IV VWin、V Theta/Green 均未整体闭合。第211章反例的传递隔离未完成。原每小时续推任务未修改。
 
 实际验证：实时 HEAD、main.tex、台账、原章及上述 33 个固定源相关声明读取；审计分支回读 11184 字符的新节、8章不变、24 标签唯一、新引用目标和 LaTeX 环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环依赖审计或独立专家复核。封面历史 v0.120 保留；GRH 尚未由本中文稿独立证明。
+
+
+## 统一合稿阶段40（v0.155）：初始 Bessel 非消失的高斯分析及完整有限权路径
+
+基线 f92ce5353ab72f40dcae338d4fd1fb7ee2c27819。第708章原位新增九项结果（二引理、三定理、四命题），最终 blob 7c24d1241dde0cb2ab1465b0fef5a25e9ac1ef21；章节提交 77e7acc4d7ed66fb0a4483364f9a202b745147e2、8723e838217d188b92c2ae80fb96301948a8cdfe。保持708章、main.tex 及文件数量。修正 v0.154 本章 IsMu 的符号文字：真实定义 μ=λ+ρ，ρ_i=(n+1−2i)/2（一基）；原 μ_i−μ_j=λ_i−λ_j+(j−i) 的估计正确，衰减结论不变。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 的 35 个文件（相关声明） | blob |
+|---|---|
+| Assembly.lean | f3d8db5f89adef427cfb19b005e29380e9b324df |
+| StepDown.lean | 80b6b9fc387b66b213036b9a770a19d194de3b86 |
+| StepUp.lean | cd8b418105918863176f05bbe2ebf2e5da99ee35 |
+| StepIBase.lean | a82276a3875727e3a65a1c10e5879c162583e72c |
+| B6.lean | 9d8acdb9b98469c203d02346a74b20eff675cfad |
+| B5.lean | 28816b52158776a67525d0fca7a8cce1d811a980 |
+| B3b.lean | 4f65139cff60b06cb782070602ff937b2830ea3f |
+| B7a.lean | 28b6803393ad037ab26b201f0809937cbccf4ec1 |
+| UnipotentExpHaarSqrtBound.lean | 0a9d2805319cb62acd30f9e698fb468f89fa3b74 |
+| LaplaceFoundations/ImportsAlt.lean | 020370cf8f88db1624f75040b96564189373e665 |
+| LieExponentialMajorantHolds.lean | 9403a401aa5085b8cd0336944691aaea7d81248a |
+| Laplace.lean | 286dcc530b947dc930bdff3f0209e8b43041a420 |
+| LaplaceEstimates/Imports.lean | cf07fc158ef1377fea09e19c95f204803e6dfec1 |
+| StepDownStatement.lean | cc4d81c1427e62953bc4f252b6bdda2b6b082412 |
+| MatrixCoeffBoundsImplyBound.lean | d25ae47e1b5871a1cc3484d3a3cd98bf11edf9ed |
+| RaisingLoweringNormIdentities.lean | 3e357db75dbd194312c0377f4e6100d4f145a5dd |
+| LowerStepStatement.lean | c11e37e543a4b0ba69e9803402b0b1f122ebfc59 |
+| SumGammaNnMinus.lean | 61b4a13665df1823e245d3cb5ada3d6d16387d5c |
+| CapIdx.lean | 308c30a631aaef4db01c99429fdee7c492d9f28a |
+| OneParam.lean | decfe1005dae1b76f5974b663ee3202d7d2c2b4a |
+| PsiCoef.lean | 82cead20cabcd53c5e59fc2da6580c23a74b4228 |
+| ToL2EqZeroOfEqZeroOnUJset.lean | f602c8bb267e31ec9510e7126d0998478b725f8c |
+| ParEpsQOf.lean | c25bb8bf3ecb6de91872e3d3ec15de6e4e06ab17 |
+| Walk.lean | c66562edd257e6b439b17189e62dffe4e6851d3d |
+| FinFub.lean | 8c93a6d81e726940d78779212f475b56272da50d |
+| NoncompactLoweringNormSmall.lean | 73601d7be6e0b32d1de45a588227b4f5689f2d4e |
+| DoubleSumDiagSplit.lean | 74434047b5a23f59aad68f9f3408d0461206228a |
+| IsHWSmooth.lean | a873e58ad7053e1aea721f9e7a0b594bb642b25e |
+| AssemblyStatement.lean | c19b5a07ce3cf6621d9a7ad2201578cd08bf4dd2 |
+| WalkEnds.lean | 4e29bea93cd9960c90ddb1a041ce10362a4f8a13 |
+| RsParLamMinus.lean | 550424bef29dc5b64f1e0b2de94fdffdb95a017c |
+| InterlacesULt.lean | 7004071f2fecd7589cf4d7211b83cb7f1fa09dce |
+| IsClosedKset.lean | 73bd51b2d83cb5386fb26637145b54abe4ab9400 |
+| OneLeNoncompactRankParabolicSign.lean | 6cd4ed100c857ad1bc6c32cc7cde4054f2eefa20 |
+| EquivariantL2Space.lean | 0bc8d68142a1ae20b741566717c2f973dc1a0c2a |
+
+lem:hw-casimir-norm-708：gl_n 交换关系、符号伴随及紧正根消失给两根范数恒等式，Casimir 期望值完全平方给非紧负根平方和固定常数。prop:hw-uniform-708：真实 InNP、InLL 及任意矩阵作用的统一 C√t 界，恢复 b2Id/b2。thm:tangent-gaussian-708：以 t^{-1/2} 伸缩，按 InLL/NP/NM 分解，无穷小伴随移项及共轭二阶余项产生一阶常微分方程 U'=(√t L(Y)+s L([Y,Y_m]))U+O(t^{-1/2})；纯虚线性相位消去与积分因子给真实 qForm 的 e^{-Q/2} 极限，误差常数不依赖表示随 t 变化。lem:exp-nil-haar-708：实际 Nset 递归块给幂零三角旗标；exp/log 有限多项式、伴随与逆、BCH 分层三角 Jacobian1，恢复 b4 指数 Haar 和多项式逆界。prop:cayley-majorant-708：幺幂 g 和逆的迹均 n，极分解给 ||g−I||_F≤2ρe^ρ，结合多项式逆界及 ρ≤1、ρ≥1 两区间得固定 c log(1+||Y||²)≤min(ρ²,ρ/√(2q0))；真实 t/2 Gap 给 (1+||Y||²)^{-ct/16}。thm:gaussian-nonvanish-708：t log(1+x/t) 单调、固定 T 的可积主控，极限推出 Re B 正定；实对称白化、正交对角化、经典一维复 Gaussian 及 Fubini 得非零极限，t^{d/2} 精确伸缩，所有充分大整数 t 非零。prop:base-whittaker-average-708：实际紧型限制下 Schur 正交恢复 (dim π)^{-1}，真实 PairingProperties、LamT、PsiFor、Link 供给时合成初始 BesselNZ；保留这些表示与算术输入传递义务，不宣称 StepIBase 无条件闭合。prop:finfub-nonzero-708：目标投影复现式与 F 的 1−a 权界下，用 b=(a−1)/2 及 ||s||^{-b}||y||^{-b} 控制三重积分，Fubini 保持至少一个平移核轨道非零；finProj、quotP/M 的实际构造保留。thm:lamT-walk-708：HC 格点、前 k 位 rhoC/rhoN 根计数、仿射最低型与 t0>4B+2+2|hNeed| 的大间隙供给；先将后段 j=1,…,2r+1 升 jt 步，再从右向左降低前段 N_i=u_i−1/2−L_i 步，逐项证明严格次序、异号间隙及半整数墙避让，准确总步数 t(2r+1)(2r+2)/2+sum N_i。Walk 与 LamT 的独立数学机制已证明；实际 StepUp/StepDown 仍保留。
+
+真实非消失剩余：evalP 在 ω−1 处、evalM 在 ω 处的 Capelli 小行列式分别产生 prod_j(u_j−λ_s−1/2) 和 prod_j(u_j−λ_s+1/2)，r>0 另有非零 Whittaker 字符根因子，r=0 用 whittakerZeroStatement；需证明 capelliB、nnPlus/nnMinus 特征空间恒等式、实际 quotient 与 finProj，及其微分 DecDeriv 主控。初始 b1 的 Cayley 配对、PsiFor/Link 代表实现及紧型供给仍须核验。优先实际 Capelli 代数和目标表示商；不重复高斯、体积、负幂、参数路径证明。
+
+五板块：I 经典输入下终端归约保持；II/V 共享的初始非消失分析与有限路径义务取得纸面证明，TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例传递隔离仍待完成。原每小时任务未修改。
+
+实际验证：实时 HEAD、main.tex、台账、原章及上述 35 个固定源相关声明读取；审计分支 blob 回读、新节 12810 字符、8章不变、34 标签唯一、引用目标及 LaTeX 环境配对通过字符串检查；未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环依赖审计及独立专家复核。封面历史 v0.120 保留，GRH 尚未由本中文稿独立证明。
