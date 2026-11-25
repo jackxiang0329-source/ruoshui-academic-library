@@ -11451,3 +11451,250 @@ $\sigma(f)$ 下保持；MemOp 和 OccOf
 KSBc/OccOf 及 Steps、PlanEx 的构造仍须核验。
 本节仅闭合给定这些前件后的代数求和及回链，
 未证明 GeoOne 或 Row0b 的无条件成立。
+
+
+\section{FixK 的等层对应、固定点纤维与深浅层计数}
+\label{sec:geo-fixk-548}
+固定上游 \texttt{7cbf7a0}，承接
+\ref{prop:geo-level-index-trace-548}。
+FixK\_holds 实际调用
+tower\_fixed\_points\_of\_isogeny\_data，
+输入 SysOf、RelComp、WitUniq、IsogFEt、PowSm。
+其 bridge\_of 同时需要 TrFEt、AlFEt、LegOf、
+WtEq、TanIso、DimUniq、CxFinOf，
+以及 HeckeFixedPointCMCycleClass、FixZ。
+下面只处理真正用于该接口的接合，
+不重复经典全纯 Lefschetz 公式。
+
+\begin{proposition}\label{prop:geo-finite-etale-cancel-548}
+设 $A\xrightarrow{f}B\xrightarrow{g}C$，
+$g$ 分离且非分歧，$gf$ 有限 etale，
+则 $f$ 有限 etale。
+若另有满射 etale 覆盖 $c:A'\to A$，
+$f$ 局部有限表示且分离，
+$fc$ 有限 etale，则 $f$ 有限 etale。
+\end{proposition}
+\begin{proof}
+第一式将 $f$ 分解为图
+$A\to A\times_C B$ 后接到 $B$ 的投影。
+图为 $g$ 的对角态射的基变换；
+分离性使其为闭浸入，非分歧性使其为
+开浸入。因此图为开闭浸入，而投影是
+$gf$ 的基变换，有限 etale。
+复合即得。
+第二式直接引用 etale 态射在满射 etale
+源覆盖下的局部性，得 $f$ etale。
+对任意基变换，$c$ 仍满射；
+任意闭集在 $A$ 中的逆像闭，
+其经 $fc$ 的像与原闭集经 $f$ 的像相同，
+故 $f$ 普遍闭。
+$f$ 分离、局部有限表示且普遍闭，
+还需拟紧性：对 $B$ 的任意仿射开，
+其在 $A$ 中的逆像为 $fc$ 对应逆像的
+连续满射像，因 $fc$ 有限而拟紧。
+故 $f$ 有限型且 proper。
+etale 给局部拟有限，与 proper 合用
+经典 proper quasi-finite implies finite 定理。
+\end{proof}
+对应 PEtCancel、PDescEt、PDescFin。
+源 EtCancel 由 $f\circ g$（Lean 的先后
+记号）有限 etale 及 $g\circ f'$ 有限 etale
+先推 $g$ 分离与非分歧；另有局部有限型前件。
+源使用有限性和 etale 的消去引理，
+这里图分解给相同的数学机制。
+DescEt 须保留局部有限表示与覆盖满射，
+DescFin 须保留分离，不能只从合成有限
+推断任意后一个态射有限。
+
+实际 PTrFEt.trFEt\_of 对 admitted 的 $h$
+从 ScalEx 取中央 $z$、正整数 $d$、
+$d$ 与 $p$ 互素，$z$ 和 $zh^{-1}$
+均在实际半群中。TrScal 通过
+SysOf、RelComp、WitUniq、IsogFEt
+及纤维幂的有限 etale 性构造标量平移。
+先后从 X.deep 取 $M,M'$，
+使单位、$zh^{-1}$、$h$ 的所有要求同时
+admitted。用普通数学复合记号，
+源 c1/c2 为
+\[
+ t_h^{N',N}t_{zh^{-1}}^{M,N'}=t_z^{M,N},
+ \qquad
+ t_{zh^{-1}}^{M,N'}t_h^{M',M}=t_z^{M',N'} .
+\]
+两右端由单位平移后接中央标量平移而
+有限 etale，故用第一部分消去得到
+$t_h^{M',M}$ 有限 etale。
+再由真实 tr\_mul 有
+\[
+ t_h^{N',N}t_1^{M',N'}
+       =t_1^{M,N}t_h^{M',M}.
+\]
+$t_1^{M',N'}$ 有限 etale 且满射；
+$t_h^{N',N}$ 的分离与局部有限表示
+由 PowSm、结构态射 q 及 tr\_q 得到，
+于是第二部分下降到目标层。
+这不是对 $h^{-1}$ 任意假设 admitted，
+而是使用真正的中央补因子。
+AlFEt 对 $\alpha$ 每项非零使用
+实际纤维同源 的有限 etale 性；
+leg 为它与 $t_h$ 的复合。
+
+\begin{proposition}\label{prop:geo-tangent-transport-548}
+设 $e_Z:Z\simeq Z'$、$e_Y:Y\simeq Y'$
+为复概形同构，$e_Zc_i=c'_ie_Y$。
+则 $e_Y$ 在重合点集上诱导双射。
+若 $c_1,c'_1$ etale，
+在重合点的相对切空间算子
+$A=dc_2(dc_1)^{-1}$、
+$A'=dc'_2(dc'_1)^{-1}$ 满足
+\[
+ A'=de_Z\,A\,(de_Z)^{-1}.
+\]
+因此 $\det(I-A)$ 以及
+$\det(I-yA)$ 都保持。
+\end{proposition}
+\begin{proof}
+同构可消去，故重合点条件双向相容。
+链式法则给 $de_Z\,dc_i=dc'_i\,de_Y$，
+从第一式消去 $de_Y$ 即得共轭等式，
+行列式在相似下不变。
+在代数局部坐标中同一结论来自
+Kahler 微分的函子性及点的剩余域同构。
+\end{proof}
+对应 PTanIso.tanIso\_of：
+secEquiv 搬运仿射开上的截面，
+微分 $da$ 及系数作用相容，
+评值零的系数经同构仍评值零，
+故 IsTan 的全部见证（包括核由
+零评值系数生成）被搬运，不只是
+数值行列式。PBridge 用 $T.e(N),T.e(N')$
+把模型两腿 pw/tw 识别成真实 tr/leg。
+TrEqRe.wtEq\_of 用 $D.a=1$、
+负判别式的两个不同共轭根及 L.sig
+识别 epsD 与 epsOf、kap 的逆与 markOf，
+多项式 reverse 后的常数项归一化与
+域嵌入交换；不得只交换根而保留错误权。
+非空目标时 DimUniq 由任一点的余切秩给
+$d=D.n-1+kD.g$。目标为空时不能比较维数；
+因第一腿存在，从深层到空目标无复点，
+原固定点集合为空，PBridge 在此分支
+单独给空有限集及零和。此边界不需
+人为选择一个不存在的点。
+
+\begin{proposition}\label{prop:geo-level-coset-count-548}
+设群 $\Gamma$ 的子群 $K'\subset H\subset K$，
+$H=K\cap h^{-1}Kh$，且 $[K:K']$ 有限。
+对 $g\in\Gamma$，
+\[
+ \#\{uK'\in K/K':hu^{-1}gu\in K\}
+ = [H:K']\,{\bf1}_{Kh^{-1}K}(g).
+\]
+\end{proposition}
+\begin{proof}
+对 $u\in K$，条件等价于
+$u^{-1}g\in h^{-1}K$。
+若存在见证，必有 $g\in Kh^{-1}K$。
+反向写 $g=k_1h^{-1}k_2$，$k_i\in K$，
+则条件等价于 $hu^{-1}k_1h^{-1}\in K$，
+亦即 $u^{-1}k_1\in H$，
+亦即 $u\in k_1H$。
+因为 $K'\subset H$，条件不依赖于右乘
+$K'$ 的代表；该左陪集内恰有 $[H:K']$
+个 $K'$ 的左陪集。若不在双陪集中则为零。
+无需假设 $K'$ 正规。
+\end{proof}
+对应 PLevelChange.count\_eq、point\_sum。
+实际 $K=L.KN(N)$，$K'=L.KN(N')$，
+$H=\operatorname{heckeLevel}(K,h^{-1})$。
+PBridge.lev\_eq 将其识别为 G3.lev(K,h)，
+方向必须为 $h^{-1}$ 的双陪集指标。
+$N\mid N'$ 给 $K'\subset K$，
+admitted 给 $hK'h^{-1}\subset K$，
+所以 $K'\subset H$。relIndex 的有限
+非零前件仍由真实同余层定理给出。
+源使用 fibre\_bij 把每个粗层点的
+细层点识别为 $K/K'$；非平凡稳定子
+会改变纤维计数，故保留 StabTriv。
+term\_eq 在稳定子阶确为1时
+才可去掉其倒数；EigSame 保证换代表
+时多项式与标记特征值同时保持。
+有限非零支撑由真实固定点集合的像得到，
+不能无条件交换任意无限 finsum。
+
+\begin{proposition}\label{prop:geo-fixed-fibre-sum-548}
+设 $\pi:F\to B$ 为有限固定点集向基点集
+的映射。每个基点 $b$ 有候选群元集合
+$Y_b$，其成员同时固定一条非零线，
+并满足两个群同态下的共轭像条件：
+第一像属于 $h^{-1}K$，第二像属于子群 $J$。
+若两像条件改为 $K,J$ 时连同固定线
+只允许单位元，则 $Y_b$ 至多有一元。
+若已有实际识别
+$b\in\pi(F)\Longleftrightarrow Y_b\ne\varnothing$，
+且对 $y_b\in Y_b$ 的真实纤维权和为
+\[
+ \sum_{x\in\pi^{-1}(b)}w(x)=W(b,y_b),
+\]
+则
+\[
+ \sum_{x\in F}w(x)=
+ \sum_{b\in\pi(F)} W(b,y_b).
+\]
+\end{proposition}
+\begin{proof}
+若 $y,y'$ 为候选，$y^{-1}y'$ 仍固定该线；
+第一像为同一左陪集两个元素的商，
+属于 $K$，第二像属于 $J$。
+故由单位稳定子前件 $y^{-1}y'=1$。
+存在性由实际识别给出，因而 $y_b$ 唯一。
+有限集合按 $\pi$ 的纤维分割，
+逐纤维代入权和即得。
+\end{proof}
+对应 FixedPointsIntegralBaseOfUniformisation
+的 sees\_div、huniq、hFb、hEq 与 hSP。
+源 hGU 在同一 $\rho$ 下给粗细两层模型；
+hUG 用 PDic、RDic 构造细层复点的
+坐标双射 $\Phi$。hFwd 将基点重合送到
+Sees 群元；hLoc 对每个此类群元
+给实际纤维 Fl、成员等价、非空性及
+对任意真实 IsTan 矩阵的行列式非零和权和。
+hTan 只选切矩阵，不证明其非退化；
+hdet 必须调用 hLoc，之后才由 FixFinite
+得到有限全固定点集合。不能先假设集合有限
+再用其计数证明非退化。
+粗层 StabTriv 用于候选群元唯一性，
+细层 StabTriv 用于后续细层权及计数。
+固定点的 $\pi$ 是纤维幂到基模型的投影，
+不是任意坐标投影；hEq 逐点证明
+真实纤维等于 Fl，hFb 的反向使用
+Fl 的非空见证。最终用 SumPts 与 EigSame
+重排，不重复前述有限求和。
+
+\paragraph{剩余真实非退化供给。}
+PFixLoc.fixLoc\_of 先取 SheetOf 的局部片、
+FixGa 的 $ga,H$ 与原 Hermitian 记录。
+CspDim 给单射坐标 $co$，
+AdExists 使 $Hco(b)(\overline H)^{-1}$
+仍落在其像，故定义真实 $T$ 满足
+$co(Tb)=Hco(b)(\overline H)^{-1}$。
+RegSep 给原最小多项式的满次数与可分性；
+InvMin、MinBridge 搬到逆元并经 $L.e^{-1}$
+识别。EigTop 使用实际 mark、逆特征值、
+$\alpha$ 及该 $T$ 给 $I-T$ 与纤维线性映射
+的行列式非零。OneAt 与群态射核识别给
+纤维坐标的周期格模单射，PowCorr 给两腿
+作用，LocSum 才构造真实有限 Fl。
+零坐标点通过 CorrChart 与 PtFibre
+供给非空见证。这里不从可分性单独
+推断纤维 $I-F$ 非退化；
+$\alpha$ 的实际非零、整除条件及
+EigTop 的谱公式均须保留。
+FixZOf.fixZ\_of 再用 LevelChange，
+以上述同一 $[H:K']$ 给 FixK.hsum。
+故 \ref{prop:geo-level-index-trace-548} 中
+层指数的消除已定位到实际计数机制。
+此节的代数与下降命题不替代 GUnif、
+PDic/RDic、StabTriv、EigTop、LocSum、
+SysOf/RelComp/WitUniq/IsogFEt 的存在
+及具体识别；它们仍为主干审计义务，
+不宣称 GeoOne 或 Row0b 已无条件闭合。
