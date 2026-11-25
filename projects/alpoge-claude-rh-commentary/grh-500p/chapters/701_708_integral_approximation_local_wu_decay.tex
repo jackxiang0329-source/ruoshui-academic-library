@@ -1329,3 +1329,356 @@ $t(2r+1)(2r+2)/2+\sum_i N_i$，
 仍须 StepUp/StepDown 的 Capelli 与目标商空间证明。
 特别注意 StepClosed 要求起终点各自保持固定 $h$，
 而初始 $t/2$ 的大间隙是另一条估计，不将两者混用。
+
+
+\section{Capelli 非交换小行列式、特征空间及非零商的提取}
+\label{sec:capelli-step-708}
+本节以真实 CapelliCentralStatement、ColAnti、RowAnti、
+RowColA、RowCol、Expand、Tensor、CapelliWhittakerZero
+的零基指标和乘积顺序为准，恢复 StepUp/StepDown
+所需代数恒等式。所有算子乘法为复合，右端先作用。
+不在非交换环中使用未经证明的普通 Laplace 展开。
+
+\begin{theorem}\label{thm:capelli-minors-708}
+设 $E_{ab}$ 属于复结合含幺代数，满足
+$[E_{ab},E_{cd}]=\delta_{bc}E_{ad}-\delta_{da}E_{cb}$。
+置 $A_{ab}(x)=E_{ab}+x\delta_{ab}1$。
+对长度 $p$ 的有序指标列 $R,C$ 定义
+\[
+ M(R,C;x)=\sum_{\sigma\in S_p}\operatorname{sgn}(\sigma)
+ \prod_{j=0}^{p-1}A_{R_{\sigma(j)},C_j}(x-j)
+\]
+及
+\[
+ N(R,C;x)=\sum_{\sigma\in S_p}\operatorname{sgn}(\sigma)
+ \prod_{i=0}^{p-1}A_{R_i,C_{\sigma(i)}}(x-p+1+i).
+\]
+则 $M$ 对行、列均交替，且 $M=N$。
+删去位置 $i,j$ 分别记 $R^i,C^j$。
+对 $p\ge1$ 有
+\[
+ \begin{aligned}
+ M(R,C;x)&=\sum_i(-1)^{i+j}A_{R_i,C_j}(x)
+                       M(R^i,C^j;x-1),\\
+ M(R,C;x)&=\sum_j(-1)^j A_{R_0,C_j}(x-p+1)
+                       M(R^0,C^j;x).
+ \end{aligned}
+\]
+第一式对每个固定列 $j$ 成立，第二式为首行展开。
+\end{theorem}
+\begin{proof}
+行交替直接来自置换换元。
+列交替的关键是相邻位置的二项恒等式
+\[
+ A_{ij}(z)A_{kl}(z-1)-A_{kj}(z)A_{il}(z-1)
+ =-A_{il}(z)A_{kj}(z-1)+A_{kl}(z)A_{ij}(z-1).
+\]
+将四项移至左边展开，纯标量二次项相消；
+算子二次项为
+$[E_{ij},E_{kl}]+[E_{il},E_{kj}]$，
+等于 $\delta_{jk}E_{il}-\delta_{li}E_{kj}
++\delta_{lk}E_{ij}-\delta_{ji}E_{kl}$。
+一次标量移位项恰为其负，故和为0。
+在置换和中配对交换相邻位置所分配行的两项，
+前后因子保持原顺序，即证明相邻列交换取负。
+相邻换位生成对称群，故任意列置换按符号变化。
+重复行或列的换位不改变列表，却使值取负，
+在复代数中故为0。将第 $j$ 列移到第一位，
+再按首列分组置换，即得第一展开式。
+
+下面严格证明 $M=N$。转置指标并取反代数：
+$\widetilde E_{ab}=E_{ba}^{\rm op}$ 仍满足相同
+交换关系；同时反转两指标列，将乘积顺序反转，
+便将 $M$ 对应到 $N$（移位从 $x$ 降到 $x-p+1$
+变为从 $x-p+1$ 升到 $x$）。
+故 $N$ 有任意行的右侧展开
+$\sum_j(-1)^{i+j}N(R^i,C^j;x-1)A_{R_i,C_j}(x)$。
+对长度 $p$ 归纳，空积为1。较小长度已有 $M=N$。
+交换子逐因子 Leibniz 法则给协变公式
+\[
+ [E_{ab},M(R,C;x)]
+ =\sum_i\delta_{b,R_i} M(R[i\mapsto a],C;x)
+ -\sum_j\delta_{C_j,a} M(R,C[j\mapsto b];x).
+\]
+逐项核对时标量项之差
+$\delta_{b,R_i}\delta_{a,C_j}-
+\delta_{C_j,a}\delta_{R_i,b}=0$，
+所以带移位因子也满足该公式。
+令 $T_{sj}=-(-1)^{s+j}\delta_{R_s,C_j}
+M(R^s,C^j;x-1)$。将协变公式用于删去 $i,j$
+的子式，且将被替换行（列）移回有序删除列表，
+所得置换符号分别为 $(-1)^{i+s+1}$、
+$(-1)^{j+t+1}$。因此
+\[
+ (-1)^{i+j}[E_{R_i,C_j},M(R^i,C^j;x-1)]
+ =\sum_{s\ne i}T_{sj}-\sum_{t\ne j}T_{it}.
+\]
+例如 $s<i$ 时把新插入的 $R_i$ 移过 $i-s-1$
+项，$s>i$ 时移过 $s-i-1$ 项，奇偶相同，
+列同理；即使原列表有重复值，位置换位仍合法。
+对 $i,j$ 求和，两个右侧各为 $(p-1)\sum_{sj}T_{sj}$，
+故完全抵消。
+将全部 $p$ 个列展开和全部 $p$ 个行右展开相减，
+由归纳假设及上述交换子恒等式得 $p(M-N)=0$。
+因为 $p$ 在复代数中可逆，得到 $M=N$。
+直接按 $N$ 首行分组置换并换回 $M$，
+给第二展开式。全程未交换非交换因子的顺序。
+\end{proof}
+这恢复 ColAnti、RowAnti、RowColA、RowCol 的实际
+数学内容；两个移位 $x-1$ 与 $x-p+1$ 不可互换。
+
+\begin{proposition}\label{prop:capelli-central-708}
+令 $C_E(x)=M(I,I;x)$，$I=(0,\ldots,n-1)$。
+则 $C_E(x)$ 与全部 $E_{ab}$ 交换。
+若 $w$ 为全最高型向量，即 $E_{ab}w=0$ 对 $a<b$，
+$E_{aa}w=\mu_aw$，则在它生成的模上
+\[
+ C_E(x)=\prod_{a=0}^{n-1}(x+\mu_a-a)\,1 .
+\]
+\end{proposition}
+\begin{proof}
+由上定理的协变式，$a\ne b$ 时仅有两个重复指标
+的子式，故交换子为0；$a=b$ 时两个原式抵消。
+对 $w$ 计算列式，从最右端列开始：
+若置换最后一行不是最后指标，则为上三角根作用，
+立即为0；否则该因子为标量，归纳删去该行列。
+只有恒等置换存活，得精确乘积。
+中心性把等式传至任意生成词及其有限线性组合。
+空维度亦成立。
+\end{proof}
+对应 Central.capelliC\_central、capelliC\_hw、
+capelliC\_genSub；注意真实离散系列最低紧型
+未必是全最高型，不能直接用后半命题替代 capVal。
+
+\begin{theorem}\label{thm:capelli-cofactor-eigen-708}
+设 $n=m+1$，$S$ 为 $E$ 稳定复模，且
+$C_E(\omega)v=0$。定义
+\[
+ \begin{aligned}
+ P_d&=\sum_c y_c(-1)^{d+c}
+          M(I^d,I^c;\omega-1)v,\\
+ Q_d&=\sum_c\beta_c(-1)^{d+c}
+          M(I^c,I^d;\omega)v,\\
+ (Af)_b&=\sum_d E_{db} f_d,\qquad
+ (Bf)_a=-\sum_d E_{ad}f_d .
+ \end{aligned}
+\]
+则 $AP=-\omega P$，$BQ=(\omega-m)Q$。
+标准及对偶张量作用分别为
+$(E_{ab}^+f)_d=E_{ab}f_d+\delta_{da} f_b$，
+$(E_{ab}^-f)_d=E_{ab}f_d-\delta_{db} f_a$，
+两者仍为 $\mathfrak{gl}_n$ 表示。
+若 $C_2=\sum E_{ab}E_{ba}$，则张量 Casimir 为
+\[
+ C_2^+=C_2^{\oplus n}+n+2A,\qquad
+ C_2^-=C_2^{\oplus n}+n+2B .
+\]
+\end{theorem}
+\begin{proof}
+把完整列列表的第 $c$ 列移到首位且替换成 $b$。
+若 $b\ne c$ 有重复列，若相等则符号为 $(-1)^c$。
+首列展开后得到
+\[
+ \sum_d(-1)^{d+c}A_{db}(\omega)
+       M(I^d,I^c;\omega-1)=\delta_{bc} C_E(\omega).
+\]
+同理首行替换与首行展开给
+\[
+ \sum_d(-1)^{d+c} A_{ad}(\omega-m)
+       M(I^c,I^d;\omega)=\delta_{ac} C_E(\omega).
+\]
+分别作用于 $v$、乘 $y_c$ 或 $\beta_c$ 并求和，
+得两特征值。所有子式保持 $S$，因其为有限算子词。
+张量表示是原表示与标准（或对偶）表示之和，
+两因子作用交换，故括号关系保持。
+展开张量 Casimir，标准矩阵单位的 Casimir 为 $nI$，
+对偶的两负号相消也为 $nI$；
+两交叉项各为 $A$ 或 $B$，得公式。
+\end{proof}
+
+\begin{corollary}\label{cor:capelli-characteristic-708}
+若 $C_E(x)$ 在 $S$ 上作用为
+$\prod_s(x+\theta_s)$，其中
+$\theta_s=\lambda_s-(n-1)/2$ 且互异，则
+在 $S^n$ 上
+\[
+ \prod_s(A-\theta_s)=0,\qquad
+ \prod_s(B-\theta_s')=0,\quad
+ \theta_s'=-\lambda_s-(n-1)/2 .
+\]
+故两作用均有精确的代数特征空间直和分解。
+\end{corollary}
+\begin{proof}
+上一证明的两个完整余子式恒等式不需要
+$C_E(\omega)v=0$。将其视为形式中心变量 $x$
+的矩阵多项式恒等式，分别写作
+$(A+x)P(x)=C_E(x)I$、
+$(B-x+m)Q(x)=-C_E(x)I$，
+其中 $P,Q$ 是对应余子式矩阵。
+对第一式按系数在右定义左代入
+$\sum x^j R_j\mapsto\sum(-A)^j R_j$；
+展开左端两项逐次抵消，不要求 $R_j$ 与 $A$ 交换。
+右端为 $\prod_s(-A+\theta_s)$。
+第二式左代入 $x=B+m$ 得
+$\prod_s(B+m+\theta_s)=0$。
+这就是两多项式，$m=n-1$。
+对互异根 $\alpha_s$，Lagrange 多项式
+$p_s(X)=\prod_{j\ne s}(X-\alpha_j)/(\alpha_s-\alpha_j)$
+模 $\prod(X-\alpha_j)$ 满足 $\sum p_s=1$、
+$p_s p_j=\delta_{sj}p_s$ 及 $(X-\alpha_s)p_s=0$，
+故得到直和。允许某些特征空间为0。
+\end{proof}
+上述特征多项式是直接由 Capelli 余子式恒等式推出，
+不必另假设有限维或算子自伴。
+当实际 CapVal 供给中心特征值时，这恢复
+K1V/K1Vd 的多项式消灭义务。
+张量 Casimir 与源 $casVal(\lambda)=\|\lambda\|^2-\|\rho\|^2$
+给 $n+2\theta_s=2\lambda_s+1$，
+$n+2\theta_s'=-2\lambda_s+1$，分别等于
+$casVal(\lambda+e_s)-casVal(\lambda)$ 和
+$casVal(\lambda-e_s)-casVal(\lambda)$。
+因此目标 Casimir 标量无额外移位。
+
+\begin{theorem}\label{thm:capelli-whittaker-708}
+保留真实 $n=k+2r+1$，$r>0$。
+块标号为 $0,\ldots,r-1$ 的单点块，
+中块 $r,\ldots,r+k$，再为 $r+k+1,\ldots,k+2r$
+的单点块（块号为指标减 $k$）。
+记 $W=(r,\ldots,r+k-1)$；
+简单对为块号相邻、且两端均不在 $W$ 的有序对。
+设线性映射 $\ell$ 满足：对于严格上块的 $(a,b)$，
+$\ell E_{ab}=\psi_{ab}\ell$，非简单对 $\psi_{ab}=0$；
+且 $\ell E_{r+i,r+j}=D_{ij}\ell$。
+则
+\[
+ \ell M((0,\ldots,n-2),(1,\ldots,n-1);x)
+ =(-1)^k\kappa\, C_D(x-r)\ell ,
+\]
+其中
+\[
+ \kappa=
+ \left(\prod_{a=0}^{r-2}\psi_{a,a+1}\right)
+ \psi_{r-1,r+k}
+ \left(\prod_{a=r+k}^{k+2r-1}\psi_{a,a+1}\right).
+\]
+当 $r=0$ 时真实源使用相同行列 $W=(0,\ldots,k-1)$
+的子式，直接有 $\ell M(W,W;x)=C_D(x)\ell$。
+\end{theorem}
+\begin{proof}
+第一阶段对右端最后列反复使用定理
+\ref{thm:capelli-minors-708} 的任意列展开。
+该列处于最高剩余单点块，全部剩余行块号严格更小；
+故左端移位因子均是无对角项的 $E_{ab}$，
+可直接经 $\ell$ 化为 $\psi_{ab}$。
+只有与最后列相邻的唯一不在 $W$ 的前行存活。
+在每一步它恰是最后一行，符号为 $+1$。
+执行 $r$ 次后，移位变为 $x-r$，
+行列变成 $(0,\ldots,k+r-1),(1,\ldots,k+r)$，
+提取的字符乘积为右端的 $r$ 个简单对因子。
+第二阶段使用首行展开，先去掉左端 $r-1$ 个单点块。
+每步首行仅与首列构成简单对，故符号 $+1$，
+参数保持 $x-r$，提取 $\prod_{a=0}^{r-2}\psi_{a,a+1}$。
+此时行列为 $(r-1,\ldots,r+k-1)$、
+$(r,\ldots,r+k)$。首行对应简单对的唯一列为
+$r+k$（中块中唯一不属于 $W$ 的指标），位置 $k$。
+展开产生 $(-1)^k\psi_{r-1,r+k}$，
+留下相同行列 $W$。
+每次只对最左因子应用 $\ell$ 的关系，未交换任何
+算子乘积，且每个使用的字符等式都处于严格上块。
+最后由 $\ell E_{r+i,r+j}=D_{ij}\ell$ 逐因子搬移
+整个 $W$ 子式，包括标量移位，得到 $C_D(x-r)\ell$。
+$r=0$ 直接做最后这一步即可。
+$k=0$ 时中块仅一指标，公式为空紧子式 $C_D=1$；
+实际 StepIBase 使用 $k\ge1$。
+\end{proof}
+精确恢复 capelliB 的三阶段（phase1、phase2a、
+phase2b），及 whittakerZeroStatement。
+若实际 $D$ 为紧 $U(k)$ 表示，最高权
+$u_j-(k-1)/2+j$，则命题 \ref{prop:capelli-central-708}
+给 $C_D(x-r)=\prod_j(x-r+u_j-(k-1)/2)$。
+取 $\omega=-\lambda_s+(n-1)/2$，分别在
+$x=\omega-1,\omega$ 得
+$\prod_j(u_j-\lambda_s-1/2)$、
+$\prod_j(u_j-\lambda_s+1/2)$。
+若 $r>0$ 仍需真实字符简单对均非零，
+而 $r=0$ 无此因子。此恢复 evalP/evalM 中
+Capelli 小行列式的实际标量非零机制；
+它们的 Cayley 框传递和周期线性泛函的微分等变
+仍须实际证明，不从上述代数恒等式自动推出。
+
+\begin{proposition}\label{prop:capelli-phi-central-708}
+在 $\Omega$（所有前导主子式非零的复开集）上，
+令 $\phi_\mu(z)=\prod_{i=0}^{n-1}
+\det z_{[0,i],[0,i]}^{-(\mu_i-\mu_{i+1})}$，
+$\mu_n=0$。记 $E_{ab}=-L_{e_{ab}}$，
+其中 $L_Xf(z)=df(z)[Xz]$。
+则
+\[
+ C_E(x)\phi_\mu
+ =\prod_i(x+\mu_i-(n-1)+i)\phi_\mu .
+\]
+若 $\mu_i=\lambda_i+(n-1)/2-i$，右侧正是
+$\prod_i(x+\theta_i)\phi_\mu$。
+对紧群共轭积分 $psM$ 同一中心特征值成立。
+\end{proposition}
+\begin{proof}
+$L_X$ 的交换子为 $-L_{[X,Y]}$（对坐标函数求导，
+再用 Hessian 对称性），故 $-L$ 为 Lie 表示。
+下三角初等左乘保持前导主子式：
+当被改行落入前导块，加入的更早行也在块内；
+否则前导块不变。因此 $E_{ab}\phi=0$ 对 $a>b$。
+对角左乘 $\exp(t e_{aa})$ 使所有包含第 $a$ 行
+的前导行列式乘 $e^t$，望远镜得
+$\phi(\exp(t e_{aa})z)=e^{-t\mu_a}\phi(z)$，
+故 $E_{aa}\phi=\mu_a\phi$。
+用定理 \ref{thm:capelli-minors-708} 的行式
+从最右端（最大行）作用；若该行列不同则必为
+下三角根而消失，反复删去末行只余恒等置换，
+得所述特征值，移位为 $x-n+1+i$。
+中心性在普遍包络代数中成立，因而对所有
+$GL_n(\mathbb C)$ 内自同构不变：
+沿 $\exp(tX)$ 共轭的导数为交换子，中心元导数0，
+而任意复可逆矩阵可由指数生成（例如 Jordan
+标准形上的有限幂零对数及非零特征值复对数）。
+链式法则把共轭后的微分算子化为该自同构，
+故 $\phi(k^{-1}zk)$ 仍有同一特征值。
+对任意正定 $z_0$，紧群所有共轭的前导主子式
+均正且有严格正的统一最小值。由紧性，存在
+$z_0$ 的开球使所有共轭主子式仍非零；取较小闭球，
+任意固定阶导数在闭球乘紧群上连续有界。
+因此可逐阶在有限 Haar 平均下微分。
+秩一投影因子不依赖 $z$，中心特征值移出积分，
+即得 $psM$ 的相同公式。
+\end{proof}
+该证明覆盖 cap\_phiM、cap\_conj\_phi、cap\_psM
+的数学核心。由实际 PsiMLocal 的局部公式
+$\Psi_M(g)=\tau(k_0)psM(g^{-1}k_0)$，
+在群的右方向微分将 $g^{-1}k_0$ 的导数化为
+$-L$，逐词迭代并用固定 $\tau(k_0)$，即可得
+psiM\_capelli 的中心值。
+此处局部公式本身需要实际复解析延拓及紧型
+双边微分等变，仍保留为明确输入。
+
+\begin{proposition}\label{prop:capelli-val-transfer-708}
+设真实光滑酉表示中最低紧型 $V$ 的矩阵系数
+已识别为 $\Psi_M$，且上一命题的局部公式成立。
+则在 $S=U(\mathfrak{gl}_n)V$ 上
+$C_E(x)=\prod_s(x+\theta_s)I$。
+\end{proposition}
+\begin{proof}
+令 $P(x)$ 为该标量。对任意 $v,w\in V$，由右方向
+逐词微分及系数等式，
+$\langle w,\sigma(g)(C_E(x)-P(x))v\rangle=0$
+对所有 $g$ 成立。设 $H_V$ 为 $V$ 的闭群生成空间。
+它群不变且闭，故光滑向量的实 Lie 导数仍在其中
+（差商极限），复化亦然，故
+$u=(C_E(x)-P(x))v\in H_V$。
+由酉性，上式说明 $u$ 正交于所有 $\sigma(g^{-1})w$，
+从而正交于 $H_V$，所以 $u=0$。
+再由中心性传给整个 $S$。
+\end{proof}
+对应 CapVal.capVal\_main；这里不把仅对紧型
+的矩阵系数等式直接当作任意生成向量上的算子等式。
+连同推论 \ref{cor:capelli-characteristic-708}，
+得到实际目标标准/对偶 Euler 特征空间的多项式
+供给，保留最低型识别及 PsiMLocal 的传递义务。
