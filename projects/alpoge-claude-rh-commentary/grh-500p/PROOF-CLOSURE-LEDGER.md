@@ -1299,3 +1299,32 @@ lem:trace-dd-char-700 从 F/Q 不同理想的迹对偶及相对迹整性证明�
 五板块：I 经典输入下终端归约保持；II/V 共享的有限位字符及格子组合字符义务有纸面证明，真实结构及解析供给保留；II TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章历史反例传递隔离未完成。原每小时任务未修改。
 
 实际验证：实时 HEAD、台账、main.tex、相关原章及上述10个固定 Lean 文件相关声明读取；审计分支章节 blob 回读，8章不变，39标签唯一、新引用及 LaTeX 环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环审计或独立专家复核。封面历史 v0.120 保留。GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段37（v0.152）：正定 Levi 有限指标、真实纤维重数及轨道绝对展开
+
+基线 01c7fd4af17bb0b51bc05fe3f4f4c5f049abac3d。第700章原位新增三命题、两定理，文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex，blob fee22e658dda2da79eda314fb74e047082f932fd，提交 980c8a93d6615a3cb077633df3ad1f6a7d6b8566。不增文件、章节，main.tex 不变。重读原645—652、677—684、685—692章相关内容，补充第652章明确保留的绝对双陪集展开，而不重复已有单列折叠界。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| SlabCountPfLeviGlue.lean | 34c7a31f4c13279e509df7edcc5837698f735bdf |
+| SlabCountPf.lean | fdf27acfaec60d0818ef62bdf8c8f38401111f6f |
+| SlabCountPfFinal.lean | 617b7a6ccc8bfba02d401f93d7859ff8656e3dfd |
+| SlabMajPtPf.lean | ddbed597dc59d0c42626a9754a792e398e1cbf44 |
+| SlabCountPfLeviAlg.lean | bc5fe1558d6bd96ec49e6efc79e6d27072eb72aa |
+| SlabCountPfLeviWFin.lean | a3310c889a8cf144bb3bf4756872c285996f56ce |
+| SlabCountPfSratZ.lean | 373c87ac44a1c0ee9e532d7d23fed570af1d4902 |
+| SlabCountPfLeviPos.lean | 35aced942b1a9c6a75fd5a4daa4ef6e7fa11ae55 |
+| SlabCountPfLeviSteps.lean | 8aba3c10362fdb74fe2a94a6f3309a527c2a48ab |
+| SlabCountPfSteps.lean | 52a45b099eb608ddc59f0f81d16f9e13797ade27 |
+| PoincareSeriesInner.lean | eb472f3c376a19bf3530feb8860f722e7473354a |
+| FoldL2ComplexOf.lean | ecf9a311ab61852be3fb3508a5c0ccc8fcb41913 |
+| ComplexDoubleCoset.lean | de22d3cc1eb23183a4152be13867ec23665c0863 |
+| FoldDCUnfold.lean | 5302a1d721a2fb65d876d7d99af910a78b088384 |
+| DoubleCosetSingleUnfolding.lean | 16c471a66e633ca07826c68c05fde00dbc4619ea |
+
+prop:levi-positive-lattice-700：各无限位的 r+1 个正交负向量耗尽负惯性指数，W 在全部无限位正定，CM 绝对迹带因子2；L_W=p_W(Λ∩X^perp) 有限生成且张成，Minkowski 正定椭球与离散格子相交有限，等距元由有限个基像决定，故 LeviWFinC。thm:levi-fin-700：商 X^perp/X 上固定负直线，正定分量的表示是群同态，其格子稳定子像有限，核为 NLam；从实际像选代表，再用固定 σ0 运输两格子，得到有限 F(Λ1,Λ2)；空运输族取空集。RatLink 与有理基补的坐标单射恢复 SratZC/旗标下降。prop:slab-fibre-700：同一 δ 纤维中以 b_i=a_t^{-1}n_m、σ_i=b_i0 b_i^{-1}，编码为 (Λ'_t,f_i)，同编码推出 b_i b_j^{-1}∈N'_t，借实际 GTerm 唯一性及横截面唯一性得 i=j。M 为所有有限格子对的 F 基数和，不对全部 t 假设有限。两列模长通过有理提升与右 K2 相位消去，恢复 CountC 的独立纤维机制。prop:fold-absolute-700：共同复现紧集、FoldOK 加权积分下，用右横截面分拆得到 ∫_{F_S} f A_g=∫_{F_Γ} A_f A_g≤a J I'，再对 S'\Γ 分解 S'r^{-1}s（s 属于交群的右横截面），Tonelli 得所有双陪集非负轨道和有限；复值由同一绝对主控展开。thm:oolint-slab-700：正交基对偶列及酉性给 MajPtC 常数1；有限列折叠乘积在 F_S 上有限，经支持上的严格 slab 覆盖及正有限 μ_f(K2) 得 sum H_{ijρ}≤a_i J_i I'_j/μ_f(K2)，对同一 Λ 用真实纤维 M 及 RInvC 展开，base 单射后得 sum_t J_t≤M/μ_f(K2) sum_{i,j} a_i J_i I'_j。逐项 Bochner 可积及绝对算子和随之成立。此为 OOIntAllC/AbsConvC 的独立积分推导，保留真实 FoldOK、SlabCoverC、NeatKu、GTerm 唯一性、列构造与实际结构供给，不把条件式组装标为整体闭合。
+
+未消除的关键分析义务：FoldOK 的实际局部 Bessel 唯一性、加权衰减、紧核复现；IUnfold 的 MultPoly、SCompact、Weil 等真实上游；SlabCoverC、gterm_eq_of、实际列字典供给仍需传递核查。KppOff、KppDiag、LinkS、TopG 未整体闭合。五板块 I 经典输入下终端归约保持；II/V 共享 LeviFinC 及轨道总和的独立推导已有纸面证明；II、III Row、IV VWin、V Theta/Green 均未整体闭合。第211章历史反例的完整传递隔离仍未完成。原每小时任务未修改。
+
+实际验证：实时 HEAD、main.tex、台账、原章及上列15个固定源相关声明已读；另一次 SlabCountPfLevi.lean 路径请求404，改用实际存在的 LeviSteps/Alg/WFin/Pos/SratZ 文件，不计该失败请求。审计分支 blob 回读、8章不变、45标签唯一、引用目标和环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环审计及独立专家复核。封面历史 v0.120 保留；GRH 尚未由中文稿独立证明。
