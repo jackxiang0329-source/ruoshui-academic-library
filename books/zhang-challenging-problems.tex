@@ -3,6 +3,7 @@
 % 第1--2批：第1章知识点摘要、全部51道习题及答案。原书页1--20、121--132。
 % 第2章定义与事实及全部91道习题与答案。原书页21--44、133--152。
 % 第3章定义与事实及全部112道习题与答案，原书页45--74、153页起。
+% 第4章定义与事实及习题4.1--4.27，原书页75--82、185--193。
 % 编译：latexmk -xelatex -outdir=build books/zhang-challenging-problems.tex
 % 依赖 ElegantBook；当前未完成真实模板编译验收。
 \documentclass[lang=cn]{elegantbook}
@@ -25,7 +26,7 @@
 \chapter*{整理说明}
 本稿依据用户提供的 Fuzhen Zhang 所著 \textit{Linear Algebra: Challenging Problems for Students}, Second Edition（Johns Hopkins University Press, 2009）整理。保持原章次、题号与数学条件；知识点采用中文概括，答案参照原书提示并独立核算，非逐字译本。原著版权归原权利人，供有权访问原书者私人学习，未经许可不得公开传播。
 
-原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道习题与答案，共254道；下一步录入第4章；前言全文、原书图示、后续习题尚待转换。
+原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章4.1--4.27习题与答案，共281道；下一题4.28；前言全文、原书图示、后续习题尚待转换。
 
 \chapter*{常用记号与定理}
 数域记为 $\zF$（通常为 $\zR$ 或 $\zC$），$M_{m\times n}(\zF)$ 为矩阵空间，$M_n(\zF)=M_{n\times n}(\zF)$。
@@ -1563,7 +1564,181 @@ V=\operatorname{Im}\mathcal A\oplus\ker\mathcal A.
 V=\operatorname{Im}\mathcal A^k\oplus\ker\mathcal A^k.
 \]
 
-% NEXT-PROBLEM: 4.1（先录第4章定义与事实）
+\chapter{特殊矩阵}
+\section{定义与事实}
+% 原书第75--76页，PDF第94--95页。
+\subsection{Hermitian 矩阵}
+复方阵 $A=(a_{ij})$ 若满足 $A^*=A$，即 $a_{ij}=\overline{a_{ji}}$，则称为 Hermitian 矩阵（厄米矩阵）。实方阵若满足 $A^t=A$，称为实对称矩阵。若 $A^*=-A$，称为反 Hermitian 矩阵。Hermitian 矩阵的主对角元均为实数；$A$ 为反 Hermitian 矩阵当且仅当 $iA$ 为 Hermitian 矩阵。
+Hermitian 矩阵的特征值均为实数。事实上，若 $Ax=\lambda x$ 且 $x\ne0$，则 $x^*Ax=\lambda x^*x$。由于 $A=A^*$，标量 $x^*Ax$ 等于其共轭，而 $x^*x>0$，故 $\lambda$ 为实数。
+\subsection{半正定矩阵与正定矩阵}
+若复方阵 $A$ 对所有 $x\in\zC^n$ 满足 $x^*Ax\ge0$，称为半正定矩阵；若对所有非零 $x$ 有 $x^*Ax>0$，称为正定矩阵，分别记作 $A\ge0$ 和 $A>0$。
+半正定矩阵必为 Hermitian 矩阵，且主对角元和特征值均非负。证明 Hermitian 性时，取标准单位向量 $e_p$ 得 $a_{pp}\ge0$；再取 $x=e_p+ce_q$（$p\ne q,c\in\zC$），则
+\[
+x^*Ax=a_{pp}+|c|^2a_{qq}+ca_{pq}+\bar c a_{qp}.
+\]
+因该式总为实数，分别取 $c=1,i$，得 $a_{pq}=\bar a_{qp}$。若 $Ax=\lambda x$ 且 $x\ne0$，则 $\lambda=x^*Ax/(x^*x)\ge0$。正定时同理得到特征值均为正数。
+对于同阶 Hermitian 矩阵，若 $A-B\ge0$，记为 $A\ge B$（或 $B\le A$）。以下三条事实将在本章反复使用：
+\begin{enumerate}\renewcommand{\labelenumi}{(p$_{\arabic{enumi}}$)}
+\item 若 $A\ge0$，则对任意尺寸相容的矩阵 $X$，有 $X^*AX\ge0$。
+\item 每个半正定矩阵都有唯一的半正定平方根。
+\item 若 $A>0$ 且 $\begin{pmatrix}A&B\\B^*&C\end{pmatrix}\ge0$，则 Schur 补 $C-B^*A^{-1}B\ge0$。
+\end{enumerate}
+第一条由 $y^*X^*AXy=(Xy)^*A(Xy)\ge0$ 得到；第二条由谱分解及平方根的唯一性得到，详见后续习题；第三条可用分块合同变换证明，或在原二次型中取向量 $(-A^{-1}By,y)^t$。
+注意，仅对所有实向量要求 $x^tAx\ge0$ 不足以推出实矩阵 $A$ 半正定。例如 $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 对每个实向量均有 $x^tAx=0$，但不是对称矩阵。
+\subsection{正规矩阵与谱分解}
+复方阵 $A$ 若满足 $A^*A=AA^*$，称为正规矩阵。Hermitian、反 Hermitian 及半正定矩阵均为正规矩阵。
+谱分解定理指出，设 $A$ 的特征值为 $\lambda_1,\ldots,\lambda_n$（按代数重数计），则以下各类型分别具有对应的刻画：
+\begin{enumerate}
+\item 正规矩阵：存在酉矩阵 $U$ 使 $A=U^*\operatorname{diag}(\lambda_i)U$，其中 $\lambda_i\in\zC$。
+\item Hermitian 矩阵：上述酉对角化成立，且 $\lambda_i\in\zR$。
+\item 半正定矩阵：上述酉对角化成立，且 $\lambda_i\ge0$。
+\item 正定矩阵：上述酉对角化成立，且 $\lambda_i>0$。
+\end{enumerate}
+证明正规矩阵可酉对角化时，可先作 Schur 三角化；正规上三角矩阵必为对角矩阵，这可由比较其首行与首列的平方范数并逐阶归纳得到。反向由对角矩阵与其共轭转置可交换立即成立。其余三种类型的刻画再由实谱及二次型性质得到。
+此外还有 Hadamard 矩阵、Toeplitz 矩阵、随机矩阵、非负矩阵和 $M$-矩阵等许多特殊矩阵，它们在不同领域有广泛应用。本章重点讨论 Hermitian、半正定及正规矩阵。
+\section{习题}
+% 原书第77--82页，PDF第96--101页。
+\zProb{4.1} 证明下列条件等价：
+(a) $A\in M_n(\zC)$ 为 Hermitian 矩阵，即 $A^*=A$；
+(b) 存在酉矩阵 $U$ 使 $U^*AU$ 为实对角矩阵；
+(c) 对任意 $x\in\zC^n$，$x^*Ax$ 为实数；
+(d) $A^2=A^*A$；
+(e) $A^2=AA^*$；
+(f) $\operatorname{tr}(A^2)=\operatorname{tr}(A^*A)$；
+(g) $\operatorname{tr}(A^2)=\operatorname{tr}(AA^*)$。
+对于 (d)，若仅有 $A^*A^2=A^*(A^*A)$，$A$ 是否必为 Hermitian 矩阵？
+
+\zProb{4.2} 设 $A,B$ 为同阶 Hermitian 矩阵，判断正误：
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $A+B$ 为 Hermitian 矩阵。
+\item 对任意标量 $c$，$cA$ 为 Hermitian 矩阵。
+\item $AB$ 为 Hermitian 矩阵。
+\item $ABA$ 为 Hermitian 矩阵。
+\item $AB=0$ 蕴含 $A=0$ 或 $B=0$。
+\item $AB=0$ 蕴含 $BA=0$。
+\item $A^2=0$ 蕴含 $A=0$。
+\item $A^2=I$ 蕴含 $A=\pm I$。
+\item $A^3=I$ 蕴含 $A=I$。
+\item $-A,A^t,\bar A,A^{-1}$（若可逆）均为 Hermitian 矩阵。
+\item $A$ 的主对角元均为实数。
+\item $A$ 的特征值均为实数。
+\item $AB$ 的特征值均为实数。
+\item $\det A$ 为实数。
+\item $\operatorname{tr}(AB)$ 为实数。
+\item $BAB$ 的特征值均为实数。
+\end{enumerate}
+
+\zProb{4.3} 设 $A=(a_{ij})\in M_n(\zC)$ 的特征值为 $\lambda_1,\ldots,\lambda_n$，证明
+\[
+\sum_i\lambda_i^2=\sum_{i,j}a_{ij}a_{ji}.
+\]
+特别地，若 $A$ 为 Hermitian 矩阵，则 $\sum_i\lambda_i^2=\sum_{i,j}|a_{ij}|^2$。
+
+\zProb{4.4} 设 $A$ 为 $n$ 阶 Hermitian 矩阵，以 $\lambda_{\min}(A),\lambda_{\max}(A)$ 分别表示最小、最大特征值，$\|x\|=\sqrt{x^*x}$。证明
+\[
+\lambda_{\min}(A)=\min_{\|x\|=1}x^*Ax,\quad
+\lambda_{\max}(A)=\max_{\|x\|=1}x^*Ax.
+\]
+并证明对同阶 Hermitian 矩阵 $A,B$，
+\[
+\lambda_{\max}(A)+\lambda_{\min}(B)\le
+\lambda_{\max}(A+B)\le\lambda_{\max}(A)+\lambda_{\max}(B).
+\]
+
+\zProb{4.5} 设 $A\in M_n(\zC)$，证明：
+(a) 对所有 $x\in\zR^n$ 有 $x^*Ax=0$ 当且仅当 $A^t=-A$；
+(b) 对所有 $x,y\in\zR^n$ 有 $x^*Ay=0$ 当且仅当 $A=0$；
+(c) 对所有 $x\in\zC^n$ 有 $x^*Ax=0$ 当且仅当 $A=0$；
+(d) 对所有复单位向量 $x$，$x^*Ax$ 为同一常数，当且仅当 $A$ 为标量矩阵。
+若实方阵 $A,B$ 对所有实向量满足 $x^*Ax=x^*Bx$，能否推出 $A=B$？
+
+\zProb{4.6} 设 Hermitian 矩阵 $A$ 的特征值为 $\lambda_1,\ldots,\lambda_n$，证明 $(A-\lambda_1I)\cdots(A-\lambda_nI)=0$。
+
+\zProb{4.7} 设 $A$ 为 Hermitian 矩阵。若 $\det A<0$，证明存在 $x\in\zC^n$ 使 $x^*Ax<0$；特别地，证明半正定矩阵的行列式非负。
+
+\zProb{4.8} 设 $A,B$ 为同阶 Hermitian 矩阵。证明 $A+B$ 总为 Hermitian 矩阵，且 $AB$ 为 Hermitian 矩阵当且仅当 $AB=BA$。
+
+\zProb{4.9} 设 $A,B$ 为同阶 Hermitian 矩阵。若 $AB$ 为 Hermitian 矩阵，证明 $AB$ 的每个特征值 $\lambda$ 都可表示为 $ab$，其中 $a,b$ 分别为 $A,B$ 的特征值。
+
+\zProb{4.10} 若 $X^k=Y$，称矩阵 $X$ 为方阵 $Y$ 的 $k$ 次根。令
+\[
+A=\begin{pmatrix}1&2&1\\2&4&2\\1&2&1\end{pmatrix},\
+B=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix},\
+C=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+D=\begin{pmatrix}C&0\\0&C\end{pmatrix}.
+\]
+证明或讨论：(a) $A$ 有实对称三次根；(b) $B$ 没有复三次根；(c) $B$ 有平方根；(d) $C$ 没有平方根；(e) $D$ 有平方根；(f) 原书断言每个实对称矩阵都有实对称 $k$ 次根；(g) 若 $X^2=Y$，则多项式 $\det(tI-X)$ 整除 $\det(t^2I-Y)$。另求一个 $X\ne I_2$ 满足 $X^3=I_2$ 的二阶矩阵。
+
+\zProb{4.11} 若 $A$ 为可逆 Hermitian 矩阵，证明 $A$ 与 $A^{-1}$ 关于共轭转置合同，即存在可逆矩阵 $P$ 使 $P^*AP=A^{-1}$。
+
+\zProb{4.12} 证明对任意非零实数 $x$，矩阵
+\[
+A=\begin{pmatrix}2&3x\\3/x&2\end{pmatrix}
+\]
+满足 $A^2-4A-5I_2=0$，因此该矩阵方程有无穷多个不同的二阶矩阵解。
+
+\zProb{4.13} 设三阶 Hermitian 矩阵 $A$ 的特征值为 $\lambda_1<\lambda_2<\lambda_3$，其某个二阶主子矩阵的两个特征值为 $a<b$。证明 $\lambda_1\le a\le\lambda_2\le b\le\lambda_3$。
+
+\zProb{4.14} 设 Hermitian 矩阵分块为 $A=\begin{pmatrix}H&B\\B^*&C\end{pmatrix}$，证明
+\[
+\lambda_{\min}(A)\le\lambda_{\min}(H)\le\lambda_{\max}(H)\le\lambda_{\max}(A).
+\]
+特别地，每个主对角元 $a_{ii}$ 满足 $\lambda_{\min}(A)\le a_{ii}\le\lambda_{\max}(A)$。
+
+\zProb{4.15} 设 $A,B$ 为同阶 Hermitian 矩阵，证明：
+(a) $\operatorname{tr}(A^2)\le(\operatorname{tr}A)^2$ 与反向不等式均不普遍成立；
+(b) 对每个正整数 $k$，$\operatorname{tr}((AB)^k)$ 为实数；
+(c) $\operatorname{tr}((AB)^2)\le\operatorname{tr}(A^2B^2)$，等号成立当且仅当 $AB=BA$；
+(d) $(\operatorname{tr}(AB))^2\le\operatorname{tr}(A^2)\operatorname{tr}(B^2)$，等号成立当且仅当 $A=kB$ 或 $B=kA$。
+已知 $\operatorname{tr}(AB)$ 为实数，能否推出 $AB$ 的全部特征值为实数？
+
+\zProb{4.16} 设 $A$ 为秩为 $r$ 的 $n$ 阶 Hermitian 矩阵，证明所有非零的 $r$ 阶主子式符号相同。
+
+\zProb{4.17} 设 $A$ 为 $n$ 阶实对称矩阵，以 $S(A)$ 表示全部元素之和。原书要求证明 $S(A)/n\le S(A^2)/S(A)$。
+
+\zProb{4.18} 设 $A$ 为 $n$ 阶 Hermitian 矩阵，证明下列条件等价：
+(a) $A\ge0$；
+(b) 所有特征值非负；
+(c) 存在酉矩阵 $U$ 使 $U^*AU$ 为非负实对角矩阵；
+(d) 存在矩阵 $B$ 使 $A=B^*B$；
+(e) 存在秩为 $r=r(A)$ 的 $r\times n$ 矩阵 $T$ 使 $A=T^*T$；
+(f) 所有主子式非负；
+(g) 对所有同阶半正定矩阵 $X$，$\operatorname{tr}(AX)\ge0$；
+(h) 对所有 $n\times m$ 矩阵 $X$，$X^*AX\ge0$（$m\ge1$）。
+
+\zProb{4.19} 设 $A,B$ 为同阶半正定矩阵，证明 $A^2+AB+BA+B^2\ge0$。构造例子说明 $A^2+AB+BA$ 以及 $AB+BA$ 一般不半正定。若 $A$ 与 $AB+BA$ 均正定，证明 $B$ 正定。
+
+\zProb{4.20} 设 $A,B$ 为任意两个 $m\times n$ 矩阵，证明 $A^*A+B^*B\ge\pm(A^*B+B^*A)$。
+
+\zProb{4.21} 设同阶半正定矩阵 $A,B$ 的最大特征值均不超过 $1$，证明 $AB+BA\ge-\frac14 I$。
+
+\zProb{4.22} 求实参数 $\lambda,\mu$ 的范围，使相应矩阵正定：
+\[
+\begin{pmatrix}1&\lambda&-1\\\lambda&4&2\\-1&2&4\end{pmatrix},\qquad
+\begin{pmatrix}1&1&-1\\1&2&\mu\\-1&\mu&3\end{pmatrix}.
+\]
+
+\zProb{4.23} 设 $A=(a_{ij})$ 为 $n$ 阶 Hermitian 矩阵，所有 $a_{ii}=1$，且 $\sum_{j=1}^n|a_{ij}|\le2$ 对每个 $i$ 成立。证明：(a) $A\ge0$；(b) 任一特征值 $\lambda$ 满足 $0\le\lambda\le2$；(c) $0\le\det A\le1$。
+
+\zProb{4.24} 举出一个非 Hermitian 矩阵，它的所有主子式及特征值均非负，但不是半正定矩阵。
+
+\zProb{4.25} 是否存在非 Hermitian 矩阵 $A\in M_n(\zC)$，对所有 $x\in\zR^n$ 有 $x^tAx\ge0$？若要求对所有 $x\in\zC^n$ 有 $x^*Ax\ge0$，又如何？
+
+\zProb{4.26} 设 $A=(a_{ij})$ 为 $n$ 阶半正定矩阵，证明：
+(a) $a_{ii}\ge0$，且若 $a_{ii}=0$，第 $i$ 行与第 $i$ 列均为零；
+(b) $a_{ii}a_{jj}\ge|a_{ij}|^2$，特别地绝对值最大的元素可在主对角线上取得；
+(c) $\lambda_{\max}I-A\ge0$；
+(d) 若某个主子矩阵奇异，则 $\det A=0$；
+(e) 存在可逆矩阵 $P$ 使 $A=P^*\operatorname{diag}(I_{r(A)},0)P$，是否总能取 $P$ 为酉矩阵？
+(f) $A^t,\bar A$ 均半正定。
+
+\zProb{4.27} 设 $A$ 为 $m\times n$ 矩阵，$x$ 为 $n$ 维列向量。证明 $(A^*A)x=0$ 当且仅当 $Ax=0$，并证明
+\[
+\operatorname{tr}(A^*A)=0\quad\Longleftrightarrow\quad A^*A=0
+\quad\Longleftrightarrow\quad A=0.
+\]
+
+% NEXT-PROBLEM: 4.28
 \backmatter
 \chapter{第1章提示与答案}
 % 原书页121--125，PDF页140--144；中文重述与补充核算。
@@ -2385,5 +2560,95 @@ p_{\mathcal L}(t)=(p_A(t))^n.
 
 \zAns{3.112} 考虑下降链 $\operatorname{Im}\mathcal A\supseteq\operatorname{Im}\mathcal A^2\supseteq\cdots$。有限维保证存在正整数 $k$ 使相邻两像维数相同，且由包含关系两像相等。此等式继续作用 $\mathcal A$ 后仍成立，因此从该处开始所有像相同。特别地 $\operatorname{Im}\mathcal A^{2k}=\operatorname{Im}\mathcal A^k$。对算子 $\mathcal A^k$ 使用第3.103题即得所需直和。这是有限维情形的 Fitting 分解；若 $\dim V=n\ge1$，可取 $k=n$。
 
-% NEXT-ANSWER: 4.1
+\chapter{第4章提示与答案}
+% 原书第185--193页，PDF第204--212页；原书提示及独立解析。
+\zAns{4.1} (a) 蕴含 (b) 由谱定理，且 (b) 蕴含 (a) 由共轭转置直接验证。(a) 显然蕴含其余各项。(c) 蕴含 (a)：令 $D=A-A^*$，则 $x^*Dx=0$ 对所有复向量成立；取 $e_i,e_i+e_j,e_i+ie_j$ 可逐项推出 $D=0$。(d)(e) 均蕴含 (f)，而 (f)(g) 由迹的循环性等价。若 (f) 成立，则
+\[
+\|A-A^*\|_F^2=2\operatorname{tr}(A^*A)-2\operatorname{Re}\operatorname{tr}(A^2)=0,
+\]
+故 $A=A^*$。因此全部条件等价。末问为否：取 $A=E_{12}$，则 $A^2=(A^*)^2=0$，所以题给等式成立，但 $A\ne A^*$。
+
+\zAns{4.2} 依次为真、假、假、真、假、真、真、假、真、真、真、真、假、真、真、真。
+(a)(d)(f)(j) 由共轭转置的运算规则。(b) 取 $A=I,c=i$；实数 $c$ 时成立。(c)(m) 取 $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$B=\operatorname{diag}(1,-1)$，其积非 Hermitian，特征值为 $\pm i$。(e) 取 $A=E_{11},B=E_{22}$。(g)(i) 由实特征值分别满足 $\lambda^2=0$、$\lambda^3=1$，结合酉对角化得到。(h) 取 $A=\operatorname{diag}(1,-1)$。(k)(l)(n) 来自 Hermitian 性及谱定理。(o) 因 $\overline{\operatorname{tr}(AB)}=\operatorname{tr}(BA)=\operatorname{tr}(AB)$。(p) $BAB$ 为 Hermitian 矩阵，故特征值均实。
+
+\zAns{4.3} 由 Schur 三角化或谱映射定理，$\operatorname{tr}(A^2)=\sum_i\lambda_i^2$。另一方面，$(A^2)_{ii}=\sum_j a_{ij}a_{ji}$，取迹即得第一式。若 $A^*=A$，则 $a_{ji}=\bar a_{ij}$，从而得到第二式。
+
+\zAns{4.4} 写 $A=U\operatorname{diag}(\lambda_i)U^*$，令 $y=U^*x$。单位向量满足 $\sum_i|y_i|^2=1$，所以 $x^*Ax=\sum_i\lambda_i|y_i|^2$ 位于最小、最大特征值之间；分别取对应单位特征向量达到两端。对 $A+B$，每个单位向量的二次型不超过 $\lambda_{\max}(A)+\lambda_{\max}(B)$，故上界成立；取属于 $A$ 最大特征值的单位向量 $u$，则 $u^*(A+B)u\ge\lambda_{\max}(A)+\lambda_{\min}(B)$，从而得到下界。
+
+\zAns{4.5} (a) 取 $x=e_i$ 得 $a_{ii}=0$；取 $e_i+e_j$ 得 $a_{ij}+a_{ji}=0$。反之实向量满足 $x^*=x^t$，且反对称矩阵的二次型为零。(b) 取 $x=e_i,y=e_j$，得到全部元素为零。(c) 在 (a) 所用向量之外再取 $e_i+ie_j$，得到 $a_{ij}-a_{ji}=0$，故全部元素为零。(d) 若常数为 $c$，利用齐次性得到任意向量均满足 $x^*(A-cI)x=0$，由 (c) 得 $A=cI$；逆向显然。末问一般否，正确结论为 $(A-B)^t=-(A-B)$，即两矩阵的对称部分相同。例如 $A=E_{12}-E_{21},B=0$。若另知 $A,B$ 对称，则能推出相等。
+
+\zAns{4.6} 由谱定理取酉矩阵 $U$，使 $U^*AU=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。题给乘积在同一酉相似下成为对角矩阵，第 $j$ 个对角元包含因子 $\lambda_j-\lambda_j=0$，故乘积为零。一般方阵也满足该式，即 Cayley--Hamilton 定理。
+
+\zAns{4.7} $A$ 的特征值均为实数，且乘积为 $\det A$。若乘积为负，则至少存在一个负特征值 $\lambda$，取其非零特征向量 $x$，便有 $x^*Ax=\lambda\|x\|^2<0$。若 $A\ge0$，则所有特征值非负，其乘积也非负。负行列式是存在负方向的充分条件，不是必要条件，例如 $-I_2$。
+
+\zAns{4.8} $(A+B)^*=A^*+B^*=A+B$；而 $(AB)^*=B^*A^*=BA$，故 $(AB)^*=AB$ 恰等价于 $AB=BA$。
+
+\zAns{4.9} 由第4.8题，$A,B$ 可交换。将空间分解为 $A$ 的正交特征空间直和，各特征空间在 $B$ 下不变，而 $B$ 的限制仍为 Hermitian 算子，可分别取标准正交特征基。合并得公共标准正交特征基。在该基下 $A=\operatorname{diag}(a_i)$、$B=\operatorname{diag}(b_i)$，所以乘积的特征值为 $a_i b_i$。
+
+\zAns{4.10} (a) 令 $v=(1,2,1)^t$，则 $A=vv^t$、$A^2=6A$，因此 $X=6^{-2/3}A$ 为实对称三次根。(b) 若 $X^3=B$，因 $B$ 幂零，$X$ 的全部特征值为零，三阶矩阵满足 $X^3=0$，矛盾。(c) 取 $X=E_{13}+E_{32}$，则 $X^2=E_{12}=B$。(d) 若 $X^2=C$，同理 $X$ 为二阶幂零矩阵，故 $X^2=0$，矛盾。(e) 取分块矩阵 $X=\begin{pmatrix}0&C\\I_2&0\end{pmatrix}$，直接相乘得 $X^2=D$。
+(f) \textbf{勘误：}对奇数 $k$，实对称矩阵经实正交对角化后，可逐个取实 $k$ 次根；对偶数 $k$，存在实对称 $k$ 次根当且仅当原矩阵半正定。必要性来自实对称根的实特征值取偶次幂非负，充分性来自谱分解。反例为 $Y=-I$、$k=2$。
+(g) $(tI-X)(tI+X)=t^2I-Y$，取行列式即得整除关系。
+末问取 $X=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$，满足 $X^2+X+I=0$，故 $X^3=I$ 且 $X\ne I$。
+
+\zAns{4.11} 直接取 $P=A^{-1}$。因 $A=A^*$，故 $P^*=(A^*)^{-1}=A^{-1}$。于是 $P^*AP=A^{-1}AA^{-1}=A^{-1}$，且 $P$ 可逆。
+
+\zAns{4.12} 令 $N=A-2I_2$，则 $N=\begin{pmatrix}0&3x\\3/x&0\end{pmatrix}$，直接相乘得 $N^2=9I_2$。故 $A^2-4A-5I_2=(A-2I_2)^2-9I_2=0$。由于右上元 $3x$ 随非零实数 $x$ 取无穷多个不同值，得到无穷多解。
+
+\zAns{4.13} 设 $S$ 为该主子矩阵对应的二维坐标子空间。$a,b$ 分别是 $A$ 的 Rayleigh 商在 $S$ 中单位向量上的最小、最大值，故 $\lambda_1\le a$、$b\le\lambda_3$。令 $u_i$ 为 $A$ 的标准正交特征向量。由于 $S$ 与 $\zSpan\{u_1,u_2\}$ 都为二维子空间，二者交集至少一维，取其中单位向量 $x$，有 $a\le x^*Ax\le\lambda_2$。同理，取 $S\cap\zSpan\{u_2,u_3\}$ 中的单位向量 $y$，得 $\lambda_2\le y^*Ay\le b$。于是完整交错不等式成立。
+
+\zAns{4.14} 设 $H$ 为 $m$ 阶主子矩阵。对任意单位向量 $y\in\zC^m$，嵌入 $x=(y,0)^t$，则 $x$ 为单位向量且 $x^*Ax=y^*Hy$。应用第4.4题得到 $A$ 的最小、最大特征值对所有此类二次型的下、上界；取 $H$ 对应最小、最大特征值的单位特征向量即得结论。取 $x=e_i$ 得关于主对角元的不等式。
+
+\zAns{4.15} (a) 对 $A=\operatorname{diag}(1,-1)$，两量为 $2,0$；对 $A=I_2$，两量为 $2,4$。(b) 因 $(AB)^*=BA$，有 $\overline{\operatorname{tr}((AB)^k)}=\operatorname{tr}((BA)^k)=\operatorname{tr}((AB)^k)$。(c) 记 $D=AB-BA$，则 $D^*=-D$，展开并用迹的循环性得到
+\[
+\operatorname{tr}(A^2B^2)-\operatorname{tr}((AB)^2)
+=\tfrac12\operatorname{tr}(D^*D)=\tfrac12\|D\|_F^2.
+\]
+故取等恰为 $D=0$。(d) Hermitian 矩阵空间上的实内积 $\langle A,B\rangle=\operatorname{tr}(AB)$ 满足 Cauchy--Schwarz 不等式，且 $\langle A,A\rangle=\operatorname{tr}(A^2)$；取等恰为二者实线性相关，包含零矩阵情形。末问为否，第4.2题 (m) 的两个实对称矩阵给出特征值 $\pm i$ 的乘积，其迹为零。
+
+\zAns{4.16} 设 $r\ge1$。由谱定理，$A=U_r\Lambda U_r^*$，其中 $U_r$ 为 $n\times r$ 矩阵，列为对应非零特征值的标准正交特征向量，$\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_r)$ 可逆且为实对角矩阵。任取包含 $r$ 个指标的集合 $S$，令 $V$ 为 $U_r$ 的相应行构成的方阵，则
+\[
+\det A[S,S]=\det(V\Lambda V^*)=|\det V|^2\prod_{i=1}^r\lambda_i.
+\]
+若该子式非零，其符号即为 $\prod_i\lambda_i$ 的符号，与 $S$ 无关。$r=0$ 时没有正阶主子式需要比较。
+
+\zAns{4.17} 记全一列向量为 $e$。由对称性，
+\[
+S(A)=e^tAe,\qquad S(A^2)=e^tA^2e=\|Ae\|^2.
+\]
+Cauchy--Schwarz 不等式给出 $S(A)^2\le nS(A^2)$。
+\textbf{勘误：}原书题面遗漏 $S(A)>0$ 的条件。若 $S(A)>0$，可除以 $nS(A)$ 得到原式；若 $S(A)<0$，不等号应反向；若 $S(A)=0$，原右端没有定义。反例取 $A=\operatorname{diag}(-1,0)$，原左端为 $-1/2$，右端为 $-1$。无条件成立的是 $S(A^2)\ge S(A)^2/n$，取等当且仅当 $Ae$ 为 $e$ 的倍数，即各行元素之和相同。
+
+\zAns{4.18} (a)(b)(c) 由谱定理及二次型表达等价。(c) 蕴含 (e)：写 $A=U_r\Lambda U_r^*$，其中 $\Lambda$ 为正特征值构成的 $r$ 阶对角矩阵，取 $T=\Lambda^{1/2}U_r^*$，则满行秩且 $T^*T=A$；$r=0$ 时采用空行矩阵约定。(e) 蕴含 (d)，(d) 蕴含 (a)，因为 $x^*B^*Bx=\|Bx\|^2\ge0$。(a) 蕴含 (f)：任意主子矩阵仍半正定，故行列式非负。(f) 蕴含 (b)：若 $s_j$ 为全部 $j$ 阶主子式之和，$s_0=1$，则 $\det(tI+A)=\sum_{j=0}^n s_jt^{n-j}>0$ 对 $t>0$ 成立；若存在负特征值 $\lambda$，取 $t=-\lambda$ 将使行列式为零，矛盾。注意此处系数是主子式之和，而非任意子式之和。
+(a) 蕴含 (g)：$X$ 有半正定平方根，$\operatorname{tr}(AX)=\operatorname{tr}(X^{1/2}AX^{1/2})\ge0$。(g) 蕴含 (a)：取 $X=xx^*$，则 $\operatorname{tr}(AX)=x^*Ax\ge0$。(a) 蕴含 (h)：任意 $y$ 满足 $y^*X^*AXy=(Xy)^*A(Xy)\ge0$；反之取 $X$ 首列为任意 $x$、其余列为零，即得 (a)。
+
+\zAns{4.19} 第一式等于 Hermitian 矩阵 $(A+B)$ 的平方，故半正定。取 $A=\operatorname{diag}(1,0)$、$B=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，二者半正定，但
+\[
+A^2+AB+BA=\begin{pmatrix}3&1\\1&0\end{pmatrix},\quad
+AB+BA=\begin{pmatrix}2&1\\1&0\end{pmatrix},
+\]
+两行列式均为 $-1$，故都不是半正定矩阵。
+若 $A>0$、$AB+BA>0$，取 $B$ 的任意单位特征向量 $u$，对应实特征值 $\mu$。则 $0<u^*(AB+BA)u=2\mu u^*Au$，而 $u^*Au>0$，所以 $\mu>0$。全部特征值为正，故 $B>0$。
+
+\zAns{4.20} 对每个符号均有 $(A\pm B)^*(A\pm B)\ge0$。展开得 $A^*A+B^*B\pm(A^*B+B^*A)\ge0$，两种符号分别对应所求两个 Loewner 不等式。
+
+\zAns{4.21} 由谱分解 $0\le A,B\le I$ 蕴含 $A^2\le A,B^2\le B$。令 $S=A+B$，则
+\[
+AB+BA=S^2-A^2-B^2\ge S^2-S
+=(S-\tfrac12I)^2-\tfrac14 I\ge-\tfrac14 I.
+\]
+最后一步利用 $S-\tfrac12I$ 为 Hermitian 矩阵，其平方半正定。
+
+\zAns{4.22} 两矩阵均为实对称矩阵，应用 Sylvester 判据。第一矩阵的顺序主子式依次为 $1,4-\lambda^2,4(2-\lambda-\lambda^2)$。第三项为正等价于 $-2<\lambda<1$，该区间内第二项也为正。第二矩阵的顺序主子式依次为 $1,1,1-2\mu-\mu^2$，故正定当且仅当 $-1-\sqrt2<\mu<-1+\sqrt2$。
+
+\zAns{4.23} 取特征向量 $x\ne0$，选 $i$ 使 $|x_i|$ 最大。由 $(\lambda-1)x_i=\sum_{j\ne i}a_{ij}x_j$，得到 $|\lambda-1|\le\sum_{j\ne i}|a_{ij}|\le1$。因 $\lambda$ 实，故 $\lambda\in[0,2]$，同时证明 (a)(b)。(c) 行列式为非负特征值的乘积，而其和等于迹 $n$。由算术--几何平均不等式，$0\le\det A=\prod_i\lambda_i\le(\sum_i\lambda_i/n)^n=1$。
+
+\zAns{4.24} 取 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$。两个一阶主子式及二阶行列式均为 $1$，两个特征值均为 $1$，然而 $A^*\ne A$。例如取 $x=(1,i)^t$，得到 $x^*Ax=2+i$，并非非负实数，所以 $A$ 不半正定。这说明第4.18题的 Hermitian 假设不可删除。
+
+\zAns{4.25} 第一问在 $n\ge2$ 时可以，例如 $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$（高阶时可添零块），对每个实向量二次型均为零。第二问不可能，因为非负实数必为实数，由第4.1题 (c) 蕴含 (a)，$A$ 必为 Hermitian 矩阵。$n=1$ 时即使只测试实向量也会迫使唯一元素为非负实数。
+
+\zAns{4.26} (a) 取 $e_i$ 得 $a_{ii}\ge0$；(b) 每个二阶主子矩阵半正定，其行列式非负，故 $|a_{ij}|^2\le a_{ii}a_{jj}$。若 $a_{ii}=0$，该不等式迫使所有 $a_{ij}=0$，由 Hermitian 性对应列也为零。并有 $|a_{ij}|\le\max(a_{ii},a_{jj})$。(c) 由谱分解，$\lambda_{\max}I-A$ 的特征值为 $\lambda_{\max}-\lambda_i\ge0$。(d) 取奇异主子矩阵的非零核向量，补零得到非零 $x$，则 $x^*Ax=0$。注意仅从补零不能直接断言 $Ax=0$；由 $x^*Ax=\|A^{1/2}x\|^2$ 可知 $A^{1/2}x=0$，进而 $Ax=0$，故 $A$ 奇异。(e) 写 $A=U^*\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0,\ldots,0)U$，其中前 $r$ 项均为正。取 $P=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_r},1,\ldots,1)U$ 即可。可取酉矩阵当且仅当所有非零特征值均为 $1$，即 $A^2=A$。(f) 因 $A$ Hermitian，$A^t=\bar A$；并有 $x^*\bar A x=\overline{(\bar x)^*A\bar x}\ge0$，故二者半正定。
+
+\zAns{4.27} 若 $(A^*A)x=0$，则 $\|Ax\|^2=x^*A^*Ax=0$，故 $Ax=0$；反向显然。又 $\operatorname{tr}(A^*A)=\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2$，它为零当且仅当 $A=0$。若 $A^*A=0$，取迹即得 $A=0$；逆向显然。
+
+% NEXT-ANSWER: 4.28
 \end{document}
