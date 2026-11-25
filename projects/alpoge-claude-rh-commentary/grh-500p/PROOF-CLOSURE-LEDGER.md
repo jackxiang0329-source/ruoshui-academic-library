@@ -2620,3 +2620,46 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/OpOneHolds.lean | 72077a1dcf4df289d3565d0668cd713ba59be5af |
 
 20 个文件全文或关键段读取。本轮编译环境实测 xelatex/latexmk 在 /usr/bin，/mnt/data 无完整工程，git ls-remote DNS 失败（128）；未取得可验证的新 PDF/log，未推送编译产物，既有工作流及定时配置不改。
+
+
+## v0.185 — 统一分母、下降右逆、CoreU 与 Frobenius 收缩（2026-11-25）
+
+基于 v0.184。原第541–548章正文 [b1fb81e](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b1fb81ed233da5d94542992eedd9b74019138674)，blob 94c8252a68b0165902394155879f881bc42451be，新增9461字符，保留8编号章、135个唯一标签；新增环境及引用静态检查通过。未新增文件或编号章。
+
+- prop:bk-flat-den-548：秩一完美估值环选 h 使 flat^h/a0 整，Teichmuller 提升得 ab=x^h+ell v；几何和恒等式得 x^{hn}−at∈ell^n A。a=tau^{2N}，c(n) 与层、维数和向量无关。flat 非单位来自 theta(ev(E))=0 与 Eisenstein 模 ell 关系。
+- prop:bk-coeff-descent-548：有限个 OE 系数取公共 X 分母，模幂注入降至 A，再用 S 线性收缩 c0（TopBasis 对应1的坐标），映回 W 约去单位 X 幂，保持精度。收缩存在仍依赖 TopBasis 实际构造。
+- prop:bk-ml-den-supply-548：a=yY'_m S_m Pi_n Y_n e(s)，T_mY'_m=tau^N I，Pi_m S_m≡I mod ell^m，故 T0 R_m a≡T0 R_n e(X^c s) mod ell^n；约去 T0 后系数下降。统一子像依赖已明确落到单层 bounded poles、TopBasis 与塔字段，不假设整数塔精确分裂。
+- prop:bk-uniform-right-548：Y'=tau^M Y^{-1} 的整性由 Witt 闭性及任意精度近似得出；近似 Ye(R)Q≡tau^M I 左乘 Y^{-1}、右乘 Y，再以固定有限坐标组合 L=sum t_j c_j 得 G=L(QY)，RG≡ell^r I。坐标理想 I 的 ell 饱和 P 由 DVR 与 Nakayama 为主理想(g)，Frobenius 相容及 Krull 交给 phi(g)|E^M g；源用 Weierstrass、Eisenstein 不可约及 not_expand 得 g 单位。实际 expandCoeff、not_expand 和 TopBasis 的严格构造仍未验收。
+- prop:acris-growth-548：标准除幂 xi^ell=ell! gamma_ell(xi)，xi≡u^e mod ell，给 ell|u^{e ell}；指数压过线性得 ell^{cn+M}|u^{ell^n−1}。实际 Fontaine 周期环及除幂接口识别保留。
+- prop:acris-zero-ap-548：对 D∈uM(B) 且 ell^cD−F phi(D) F'∈ell^{ct0+M}M(B)，归纳 ell^{ct}D=u^{ell^t}N_t+ell^{ct0+M}H_t；取 t=t0 后无挠消去 ell^{ct0} 得模 ell^M。精确版由分离性得 D=0；统一精度无维数或矩阵系数界，合并 ZeroAp 与 AcrisFrobeniusMatrixEqZeroOfDvd。
+- thm:acris-coreu-548：h=2N，P_{j+1}=alpha phi(P_j) beta'，对称构造 P'，P_jP'_j=ell^{2hj}I。差分 ell Delta_j∈u^{ell^{j+1}} M(B)，经增长界与无挠性得 Delta_j=ell^{(h+1)(j+1)}u C_j（j≥j0）。显式收敛级数 S_m 保留 u 因子，不假定(u)闭；Q=ell^{j0}S，k=(2N+1)j0，QQ'=ell^{2k}I，Q,Q'≡ell^k I mod u，Q beta=alpha phi(Q)。SecU 由 f_A(E)=ell v、f_0(E)=ell w 的单位归一恢复；周期环单位性与实际比较仍待识别。
+- prop:acris-link-rec-548：D=R1Q1−QR0，s=(ell v)^N,t=(ell w)^N,h=(v^N w^{2N})^-1；ell^{3N}D−ht a phi(D)b1'=ht Da phi(Q1)b1'−hs Q Db b1'。两缺陷模 ell^n，D 模 u 为零，ZeroAp(c=3N) 给 LinkQ；两项乘积分解接 LinkA 得 LinkZ。InvQ 的晶体 cocycle 缺陷以 c=2N 精确版归零，InvU 取 U=f_I(tau)^(-N) f_I(Y) Q，仍须核对实际 twisted defect 方程、周期单位性和 LinkA。
+- 验收：I仅逻辑归约完成；II–V 未整体闭合，III/IV 共同局部闭性进一步缩减，H 未无条件证明。下一步 TopBasis 严格基、not_expand、单层 seed、LinkA、twisted defect 以及 GeoOne；独立 Lean 内核重放与第211章证明项隔离仍未完成。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/LatticeApproximationMittagLeffler.lean | 7c83664e4ad4c26122436433fdccfd82623fb3a5 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/DescendRightInverse.lean | 0e8f5279253aab1b92973818dc9fa057cc5235ea |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfExistsMulEqPowSmulOfModLPow.lean | 0809228491e97099b8ff6dc1ffb4bb39daa3549d |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfRightInverseUpToPowModLPow.lean | bf5c9cd4402701c17024cbb0e2e1f84b292b94cf |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/FlatPowDvdPerPowMod.lean | bfbfd16d536d404b2cd7fcbdb4aad9f558ab8237 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinDescentCoefficientsAinfModPow.lean | fce01acd2e6cf9a6843578792b5b8c769745e5fa |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsPowMemSpanCoeffPeriodPow.lean | 99b0ba8d15ff650e6350fa3e2993d819372defcf |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfAdicTopologicalBasisOverBreuilKisin.lean | 665edc809d2340e05b2e2e6d7de23bea1abeb486 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsUnitOfFrobeniusDvdEisensteinPowMul.lean | 69f1398331463989dd0268bf1d8d5cc9cc9821bb |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfUnitBoundedTeichmullerFlatDenominators.lean | c9951935a7df71e903ac3bc7f888857247ae8328 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsAinfLinearRetractionBreuilKisin.lean | 5ee10d639d4fab48b33f3e504c04cb3d8e3d0e5b |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/PrimePowDvdTiltUniformizerPowAcrisEventually.lean | f47c6d99ba62687512672cc4f8a57e7ceeff5411 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AcrisFrobeniusMatrixEqZeroOfDvd.lean | daad313ca7f400849587f5933805d73d14b5d674 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/SecUHolds.lean | 00f9f7ed9dabdb5dfad764474e35e3900b1537b2 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/InvQHolds.lean | 200bbdde364216e1ffe92b65f3bfd14c9d9c6836 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/InvUHolds.lean | 744a9abb1a68dd7773bb9e46cdee0659bf932036 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/LinkZHolds.lean | 5766a470d87a1d0cd70db08dd7dcf8893a9707ff |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/CoreUHolds.lean | 66b9d9bf5d776e9601689c51796ef82d13b45ba9 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/ZeroAp.lean | ff8aeeb97b15eb5a38a8c9c37d1d905ce14a707c |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/DvdMulEntriesRight.lean | 608dd41ea870301693176240445cf81697eb4cce |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/LinkRec.lean | e7820ab4809f4d649c476bd9af4c85cbdd5d8af5 |
+
+21 个文件全文或关键段读取；LinkQHolds.lean 和 ZeroApHolds.lean 404，不计入，实际分别为 DvdMulEntriesRight.lean 和 ZeroAp.lean。编译环境本轮实测：xelatex 与 latexmk 在 /usr/bin，/mnt/data 无工程，git ls-remote 返回 DNS Could not resolve host: github.com（128）。未取得可验证新 PDF/log，未推送编译产物；未改变既有工作流及定时配置。
