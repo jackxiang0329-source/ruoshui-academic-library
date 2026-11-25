@@ -2053,3 +2053,33 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 经典 Fourier 反演、L¹ Haar 平移连续、Fubini、局部 DVR 格、正定格自同构有限直接引用；以上仅重构实际应用及非标准接口，不再证明一般理论。I 逻辑归约完成，II/V 接口推进，III/IV 尚未整体闭合；H 未无条件证明。未做 Lean 内核重放及第211章证明项隔离。下一步只核验 Avg、CovPerp、Mahler、NCover、实际格与参考向量运输、GamL 满射及 PairIndep。
 
 编译：现有工作流仍为 PDF/log artifact 保存，而非提交 PDF 至 main；当前连接器未提供 dispatch。以实际工作流查询及本地可获取工程为准，不把静态检查视为编译或 PDF 上传。原定时配置未改。
+
+## v0.170 — GamL 投影提升、有限纤维与 PairIndep 双向传递（2026-11-25）
+
+基线 `dc90eb0961fa3ccac8432e2d647f1b16287302b9`。按 v0.164 工作单及 FinXHolds.finX_holds 的直接调用，在原第708章补三个定理/命题及七项接合清单；不新增文件或编号章。正文 [5b288a2](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5b288a2895887ee5bb04fb0c6edf6727ca605832)，blob `9ed4cbb725819f2c946578150c052db243c09680`，新增7132字符、原8章、140个唯一标签，新增引用及环境配对静态检查通过。
+
+- thm:gaml-projected-lift-708：U 与 U^vee 为双曲对偶，P=prV 为到 V0=(U+U^vee)^perp 的正交投影，V0≃U^perp/U。autLz 的代表 c 保格、保旗标各子空间、固定 z（不假设固定 e/f 逐点），gW(c)=(1−P)+PcP 在双曲空间恒等，在 V0 为诱导等距变换；逆 gW(c⁻¹)。源 mem_latOf_split 给 v∈latOf(h) iff (1−P)v∈L0 且 Pv∈latOf(h)，因而 gW 保格；ratMat、ratGL_UJ、ratGam 给真实有理元素，dict_K 的同一格恢复给 (hx_u)⁻¹g_f(hx_u)∈Kset。由此重构 gamL_autLz_bij 满射及忠实矩阵运输下单射。另一 gamL_levi_bij 的单射仍需 Good、mem_level_of_unitriangular、ncong_colDiff、colD_ku 与 NeatKu；不可混同两目标。实际格恢复和水平识别仍需逐项验收。
+- prop:finxc-fibre-injection-708：非空纤维固定 s0，fib_data 给 ell_s=n_s ell0 μ_s c_s。诱导商自同构相同则 c_s⁻¹c_s'∈NLam，且 c_s 正规化 NLam；右差 c_s⁻¹(μ_s⁻¹μ_s')c_s' 与左差 n_s'n_s⁻¹ 均属实际双边商的子群，故 s=s'。单射入 autLz。源 automorphism_lattice_finite 要 SigOK、Tn>0、IsRowLat；也可由上项投影提升、固定 e/f/z 和绝对迹正定格自同构有限直接得到，保留源满格分解与 posW。不是任意不定格的自同构有限。
+- thm:pairindep-two-invariants-708：相等 rowOf 给同一两格及 iota 相等；fib_decomp 给 t_i.lin=n_i m_i ell_i c_i，beta=ell2 ell1⁻¹、tau=ell1(c2c1⁻¹)ell1⁻¹，IotaKer 给 tau 在 X1^perp/X1 上恒等。实际 Apart=XLam+O_E z，UU 为两 Apart 之和；IsLift、NLam 给 z 差∈XLam，从而 UU、Hp、Xplus、Ylift/Ylift' 精确运输。IsRowLat 和 frame 运输确保 Xsp 包含于 spanE XLam。对 x∈X1^perp，m2 beta tau m1⁻¹ x−beta x∈X2；ThPairs 两个同余在 (n1,n2) 下双向保持，投影得 Th'=n1 Th，维数不变，因此 s0T 相同。SgRel 等价于 y−y'−a z_F−b z_G∈X_F+X_G；z 差进入相应 Xsp，保留同一 a,b，四个 Ylift 测试向量由 n_i⁻¹ 拉回，同余保持，原 IsScalar 给目标 IsScalar；交换 s,t 证明反向。对应 Th_move、scal_move、pairIndep_of；条件式接合，不声称 IotaKer 已无条件验收。
+- FinXC 接合：hWu(D,hg,T.X) 同时供给 WuDecay 与 ph 可积，同一 Y=T.Y、Y.hK；neatKu、InHH、HHX 有限维、fibFin、PairIndep、Greal、VolPos 七项送入 finX_of_neat。Greal 由 star_Gflag 及 CM 固定域；VolPosC 尚待核对实际紧开水平与测度。不得各接口独立选择不同 X,Y 或 hK。
+
+### 固定上游实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/XLeSpanEXLam.lean | b56801c9dcf704a294a9a246f7bbfc658f39ac56 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/IotaKerHolds.lean | ed1dda3f06454d6e25373f286c5ae96d8b990bed |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/ActMass.lean | f12faa979e7adcc31663ebea1b9df0374fabebb0 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/NormLinks.lean | da4f853378251df64c0145a08068d4f0ce6cd966 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/NormClosed.lean | bcf8e241cf502c5afc8b0afa5f371094437d26bc |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/LatSpanLeSpan.lean | 9831f2859e6ce3506f7a919c85c9f38bfd5f1181 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/LatDict.lean | 0c2d7a84f8df16a8ef2033720512f51b42012a4b |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/SaturatedPf.lean | 9f0bb33e8bc9145e042e1f983b23606fd45ca9be |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/FinXHolds.lean | 0e1250d805a862f15a06fcc8bf9530ed7df3f5c5 |
+| Formalism/SharpRestriction/CuspSpanNormBounds/IsPrimitiveSub.lean | 5806b474f3381b159d9d80ba86547df0eb0cb4ab |
+| Formalism/PeriodIntegrals/OrbitalBoundsConclusion/AutLzFinite.lean | 6a91c34bc82514966ef1eaf3224d285416057013 |
+| Formalism/PeriodIntegrals/AutLzFinite.lean | 6699616cd08570a80e704e8a16b7c463d7761e56 |
+
+以上读取全文或关键段落；采用经典双曲分解、正交商、有限维线性代数及正定格自同构有限，不重证一般理论。下一步优先检查已确认的 CovPerp、Mahler、NCover、Avg、实际格恢复与 VolPosC，并把 FinXC 送回 ComplementCountFamily，不继续任意扩写 NLam。I 逻辑归约完成，II/V 有实际传递推进；III/IV 未闭合，H 未无条件证明。未执行 Lean 内核重放或第211章依赖隔离。
+
+编译本轮实际运行 command -v xelatex/latexmk 均存在，/mnt/data 无工程，git ls-remote 返回 Could not resolve host: github.com（退出128）。现有工作流未修改，不能宣称新 PDF/log 编译或推送。定时配置未更改。
