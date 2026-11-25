@@ -6908,3 +6908,250 @@ NeatKu、IotaRepC、实际 dict\_K 的源对象匹配
 I 逻辑归约保持完成；II/V 有实际传递推进，
 III/IV 未整体闭合，终端 H 尚未无条件证明。
 未执行全量 Lean 内核重放或第211章证明项隔离。
+
+\section{实际体积正性、正交格覆盖与 FinXC 的族传递}
+\label{sec:finxc-vol-cov-selection-708}
+固定源 7cbf7a0。承接前节 FinXHolds 的七项输入。
+本节补 VolPos、GeoInf 的 CovPerp，及 FinXC
+向真实 ComplementCountFamily 的传递，
+不重复已有两素位、有限检测及折叠证明。
+
+\begin{proposition}\label{prop:volpos-fund-source-708}
+保持同一 $D,X,Y,u$，记 $N=X.NinfU(u)$，
+$\Gamma_N=NOinf(X,u)$，$F_N=Y.FN(u)$。
+设实际 $\Gamma_N$ 为可数子群，$\mu_N$ 非零、
+支撑在 $N$ 且左 $N$ 不变，$F_N$ 满足源 IsSFund；
+存在可测 $C$，$\mu_N(C)<\infty$ 且
+$N\subset\Gamma_N C$。若 $\mu_H$ 非零且
+$\mu_H(G_\infty)<\infty$，且
+$0<\mu_f(K_2)<\infty$，则
+\[
+ 0<Y.volN(u)=\mu_f(K_2)\mu_N(F_N)<\infty,
+ \qquad 0<Y.volH(u)=\mu_H(G_\infty)<\infty .
+\]
+右端有限测度均取通常实数值。
+\end{proposition}
+\begin{proof}
+源 IsSFund 给 $F_N$ 可测、左平移覆盖及
+代表唯一性；即使 $F_N$ 在 $N$ 外还有点，
+该部分测度为零。若 $\mu_N(F_N)=0$，
+则 $N\subset\bigcup_{\gamma\in\Gamma_N}\gamma^{-1}F_N$
+及可数次可加性给 $\mu_N(N)=0$，
+与测度非零且支撑在 $N$ 矛盾。
+为证明有限，定义
+$P_\gamma=C\cap\gamma^{-1}F_N$，
+$Q_\gamma=F_N\cap\gamma C$。
+左不变性给 $\mu_N(P_\gamma)=\mu_N(Q_\gamma)$。
+$P_\gamma$ 两两不交：同一 $c$ 落在两者中
+意味着 $\gamma c,\eta c\in F_N$，
+其左差 $\eta\gamma^{-1}\in\Gamma_N$，
+IsSFund 的唯一性给 $\eta=\gamma$。
+于是
+\[
+ \mu_N(F_N)=\mu_N(F_N\cap N)
+ \le\sum_{\gamma\in\Gamma_N}\mu_N(Q_\gamma)
+ =\mu_N\!\left(\bigcup_\gamma P_\gamma\right)
+ \le\mu_N(C)<\infty .
+\]
+结合 $\mu_H$ 非零且总质量有限、
+$\mu_f(K_2)$ 严格正且有限，以及源 Full.volN、
+Full.volH 的定义，即得两个实际实数正性。
+特别不可在证明有限性之前将扩展非负实数
+的 toReal 当成严格正数。
+\end{proof}
+对应 FullExists.muN\_pos\_of、muN\_fin\_of、volPos\_of。
+源 noSubC、noCountC 给子群及可数性，
+UnipFinal.noCofiniteC\_holds 由 NOCocompact
+的紧覆盖及 Haar 紧集有限性给 $C$；
+SCompact.hFinite\_holds 由 Hinf 紧性、
+源 HaarOnSet 及补集测度零给 $\mu_H$ 有限。
+复用命题 \ref{prop:ndense-nococompact-source-708}
+及前节实际紧覆盖，$K_2$ 的正性和有限性
+来自 LevelSubgroupNormalized。
+这些实际群及测度识别成立时，VolPos 无额外分析障碍。
+同样将 $\mu_N|_{F_N}/\mu_N(F_N)$ 推至商，
+标准幺幂群双侧 Haar 商积分给右不变概率测度；
+但不能把 NOinf 的水平子群直接当成 CuspInf 的
+另一实际算术群，Avg 仍需核对指定交子群。
+
+\begin{theorem}\label{thm:covperp-trace-transfer-708}
+保持 GeoInf 源 AutInst $I$，$E/F$ 为 CM 扩张，
+$J$ 为实际有理非退化 Hermitian 矩阵。
+设实位坐标运输 $A_v:E^n\to\mathbb C^n$
+（包含实际 $y_v^{-1}P_v^{-1}$），
+满足 $h_J$ 在每一位化为签名型 $J_v=J_v^*=J_v^{-1}$。
+记 $A=(A_v)_v$，
+$B=\prod_v\mathbb C^n$ 配通常实欧氏内积，
+$N=\dim_{\mathbb R}B$，$W$ 为任意 $E$ 子空间，
+$L=\mathcal O_E^n$，$S=L\cap W^{\perp_J}$。
+记 $\mathcal W=A(W)_{\mathbb R}$ 为各位
+$W$ 的复张成的乘积（不是有理点集合）。
+若 $\mathcal W$ 对 $A(L\cap W)$ 的覆盖半径
+按坐标最大范数至多 $\rho$，
+且
+\[
+ t\le\|A(u)\|_\infty\quad(u\in L\setminus W),
+ \qquad 0<t,\quad 0\le2\rho\le t ,
+\]
+则每个 $\mathcal W^{\perp_J}$ 中的向量都能
+被 $A(S)$ 以坐标最大范数误差
+至多 $C_2/t$ 逼近，其中 $C_2=(N+1)c$，
+$c$ 只依赖 $E,J$，不依赖 $y,W,t,\rho$。
+\end{theorem}
+\begin{proof}
+直接引用经典 Minkowski 嵌入格及迹对偶；
+源 Transp 给复嵌入恰为 CM 配对的代表、
+$A$ 的各位可逆及保型。
+于是 $M=A(S)$ 是其真实实张成
+$V_S=\mathcal W^{\perp_J}$ 中的满欧氏格：
+$S$ 是有理子空间与满格的交，
+清分母得满秩，Minkowski 实扩张给该张成等式。
+若 $V_S=0$，结论取零向量即可。
+
+对 $0\ne z\in M^*$（$V_S$ 内的欧氏整对偶），
+映射 $u\mapsto\langle z,A(u)\rangle_{\mathbb R}$
+在 $S$ 上取整值。$S$ 在 $L$ 中饱和，
+所以 $L/S$ 是有限生成无挠 $\mathbb Z$ 模，
+由经典自由模定理，整值泛函延拓至 $L$。
+数域迹配对非退化，故延拓形如
+$u\mapsto\operatorname{Tr}_{E/\mathbb Q}(d\cdot u)$，
+其中 $d\in(\mathfrak d_E^{-1})^n$；
+$\mathfrak d_E$ 为绝对不同理想。
+取统一正整数 $D$ 使
+$D\mathfrak d_E^{-1}\subset\mathcal O_E$，
+再取 $c_1$ 使 $c_1 J^{-1}$ 整，
+置 $c=Dc_1$。
+令 $u_0=\overline{dJ^{-1}}^{\,t}$（$d$ 为行），
+则 $h_J(u_0,u)=d\cdot u$ 且 $cu_0\in L$。
+CM 迹公式及保型给
+\[
+ \langle 2\mathcal J A(u_0),A(u)\rangle_{\mathbb R}
+ =\operatorname{Tr}_{E/\mathbb Q}h_J(u_0,u)
+ =\langle z,A(u)\rangle_{\mathbb R}\quad(u\in S),
+\]
+其中 $\mathcal J=\bigoplus_vJ_v$。
+由 $M$ 张成 $V_S$，
+$2A(u_0)-\mathcal J z\in\mathcal W$；
+这里用 $\mathcal J^2=1$ 及正交的双重取补，
+欧氏实内积的正交在复子空间上
+等价于复 Hermitian 正交（用 $i$ 倍测试）。
+若 $u_0\in W$，上述整对偶泛函在 $S$ 为零，
+由张成得 $z=0$，矛盾。
+
+利用原 $\rho$ 覆盖条件取 $u'\in L\cap W$，
+使 $\|c A(u_0)-(c/2)\mathcal Jz-A(u')\|_\infty
+\le\rho$。
+因 $cu_0-u'\in L\setminus W$，长向量条件给
+\[
+ t\le\|A(cu_0-u')\|_\infty
+ \le\rho+(c/2)\|z\|_2 .
+\]
+故每个非零对偶向量满足 $\|z\|_2\ge t/c$。
+经典欧氏格转移定理
+$\mu(M)\lambda_1(M^*)\le\dim V_S/2$
+（W. Banaszczyk, \emph{New bounds in some
+transference theorems in the geometry of numbers},
+Math. Ann. 296 (1993), DOI 10.1007/BF01445125）
+给欧氏覆盖半径 $\le Nc/(2t)$，
+坐标最大范数更小，故当然 $\le (N+1)c/t$。
+离散满格的最近点存在，不必放宽为开界。
+\end{proof}
+这对应 LogBallEstimates.covolume\_orthogonal\_complement，
+其实际 TransferenceCoverDiv 是 $\dim/(2\kappa)$；
+直接引用该经典定理，不重证转移理论。
+保留 CM 迹中的因子2，且此处使用绝对不同理想，
+不混同第708章有限位角色处的基域不同理想。
+本节在实际 Transp 的坐标识别下给 CovPerp；
+代回命题 \ref{prop:geo-inf-assembly-708}
+即消去其中正交覆盖的独立非标准假设，
+仍须验收 CovSpan、ShortIsot、Mahler、NCover
+及实际算术水平。
+
+\begin{proposition}\label{prop:finxc-selection-adm13-708}
+保持源 SelectionClosedOfWuDecay 的同一族
+$\mathcal C=D3(3,\mathcal A)$，
+同一 $sel,selS,selP,selDH,selC,selB$，
+以及从 $selB$ 构造的 $selK,selI$ 和同一 $selJ$。
+若实际 $hWu,hRF,jOn,rRows$ 以及源
+GapClosed.gapEv\_closed\_of 的供给成立，
+则在 FinXC 的七项底层输入验收后，
+得到
+\[
+ Closed(\mathcal C,\mathrm{ComplementCountFamily}).
+\]
+\end{proposition}
+\begin{proof}
+先固定任意合格 $\epsilon,F_m,h_c$。
+源 GapClosed 给同一族的阈值 $b_0$，
+对每个合格 $x,i$ 有 $GapHyp(F_m.D(x,i))$。
+源 finXC\_of 调用 finX\_holds，
+对同一个 $(selS(F_m,h_c,x,i)).toSTies$
+取得 $FinX$，其 $Y$ 正是源所选 $Y$；
+阈值仍为 $b_0$，不另选谱系。
+$rRows$ 的实际记录给 $C,x_0,H$，
+从 $H$ 的第一项 miStar 得乘重条件
+$MIstar2$ 在原阈值 $a_0=x_0$ 以上成立。
+$jOn$ 给阈值 $y_0$ 及
+$V_0(D).map(\iota)=\top$。
+源 Closed.and 首先取共同 $\epsilon_1$
+及实际族常数 $K$，保持 $F_m$ 与原 $CH$；
+此后只需取
+\[
+ x_*=\max\{a_0,b_0,y_0,sel(F_m,h_c).1,F_m.x1+1\}.
+\]
+若 $x\ge x_*$，则严格 $F_m.x1<x$，
+且满足三个输入及原选择阈值。
+对每个 $i\in F_m.Ix(x)$，使用同一个
+$R,S,Q$ 的 $selJ$；由源
+adm13\_of\_kernel\_join 得 $adm13(F_m.D(x,i))$。
+因此 $x_*$ 是真实 ComplementCountFamily 的见证。
+不能以每个 $i$ 独立选取阈值替代族量词，
+也不能把 $x_*$ 当成对所有 $F_m$ 的统一常数。
+\end{proof}
+
+\paragraph{adm13 的实际内容及剩余核连接。}
+LocalQuadraticParts.adm13 要求存在一个公共
+行酉同构 $V$，且每个 $u$ 有非零 $a_u$
+及列酉同构 $U_u$，使所有 $\phi,F$ 满足
+\[
+ Bu_u(\phi,F)=a_u\,besS_u(U_u\phi,VF).
+\]
+它不是一个仅含计数大小的估计。
+源 AdmissibleOfTransported.adm13\_of\_transported\_join
+调用 adm13\_of\_colJoin；
+具体 kernelJoin\_of\_multiplicity 从 MIstar2
+提取同一个 $d.V$ 及每个 $d.U(m(u))$，
+由 RowTie 的正比例常数 $c>0$、
+ColNorm 的 $c_u>0$，分别消去正比例常数得到
+行、列保范数；有限维自同构为酉同构。
+列变换为
+$c_\phi^{-1}J_s d.U(m(u)) J_s c_\phi$，
+$J_s$ 为恒等或复共轭，成对出现故复线性。
+非零常数为 $J_s(d.a(m(u))\lambda)\kappa$；
+三因子均由实际输入非零。
+源 bil\_expand 将标准基的双线性等式延伸至全空间，
+不是任意 sesquilinear 形式未经共轭的延伸；
+Twist、ChainTie、RowTie、ColNorm、PairTie
+以及实际坐标满射均必须匹配。
+最后 KerJoinS.besselId\_of\_joins 先取一个公共 $V$，
+对每个 $u$ 取核等式的 $a,U$ 及列连接的 $W$，
+以 $W\circ U$ 作最终列变换；
+对任意 $F$，hon 给同一底层 $q\in V_0$ 的原像，
+由 BuDefQ、sec\_iota、核等式、列连接、
+besS\_conc、行等式逐步替换即得 adm13。
+不能跳过 hon，只验证基向量而断言全空间等式。
+上述为实际调用和线性传递的纸面重构，
+MIstar2 与各 Tie 的具体供给仍未无条件核验。
+下一轮以真实 kernelJoin 与 TopShape 的
+hBR/hDIV 接合为目标，不继续扩展未使用的格理论。
+
+\paragraph{验收边界。}
+本轮完成指定基本域体积的正有限性、
+CovPerp 的数域迹对偶转移，以及 FinXC 到
+ComplementCountFamily 的阈值和实际 adm13 传递。
+保留实际 Haar/格识别、GeoInf 余项、
+MIstar2 与 Tie、hBR/hDIV 的供给。
+I 的终端归约不变，II/V 条件式证明推进，
+III/IV 尚未整体闭合，终端 H 未由本稿无条件证明。
+未执行全工程编译、独立 Lean 内核重放
+及第211章证明项隔离。
