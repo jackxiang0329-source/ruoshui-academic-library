@@ -1119,3 +1119,23 @@ Actions run 45349301049（提交 1b3a6da）实际返回 failure，作业列表 2
 下一轮优先审计 II 中尚未证明的同一主机强迹界及 each_unit_bound_statement 的几何前提，并从实际 TopShapeAlt 找九组 Closed 的供给接口；如需经典定理则给准确出处及适用条件。禁止将 ch_core 组装本身或再做一次 FormB 称为新闭合；第211章反例的全局隔离尚待核验。III–V 并行依赖须保留；不能声称五板块都已闭合。
 
 实际验证：读取基线 HEAD、台账、main.tex、相关原章及上述19个固定源；审计分支原章回读 blob 一致；8章、11个标签唯一、新节引用目标存在及环境配对通过字符串检查。容器探测 xelatex、latexmk 可用，但 curl 获取精确远端源失败（Could not resolve host: raw.githubusercontent.com，退出码6），未执行实际 XeLaTeX 编译；未做全书编译、PDF/字体检查、Lean 内核重放、全局公理/循环审计或独立专家复核。封面历史 v0.120 不变。原每小时任务未调整。GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段30（v0.145）：主机算术分类与强迹预算的真实来源
+
+基线 2e4d470c2d110b6ad37daf70db59e0c3ad3686ac。第594章原位加入三命题，文件 chapters/589_596_size_terms_strong_trace_lattice_rounding.tex，blob d3c0a90245112e525baed4dfb1148fb22a430fe1，提交 9bfc324326fc15de05e7c71dcde14bc9ad1a9dbc。不增章、不增文件，main.tex 不变。
+
+| 固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean | 70624b10f53b29e43deb89bd9dae257403ecb61e |
+| Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean | 1d1d179d111b5aa668893327264648558f30fdb6 |
+| Development/AutomorphicArithmetic/PrimitiveCosets/hostFactsS.lean | 440a45819936cf0cb7fb8e81156e94b25288459c |
+| Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean | cbccb968fd96afe14797b8890f4e5dc63bd11d26 |
+| Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean | 7828c8b1060818fe158e23f87f1ad9e2efcf79eb |
+| Formalism/SizeWindowBrackets/ChainSlopeWindows/GaloisMapComplexConjugation.lean | b08d98f83d661d021b20ccff6c405af78e9afb59 |
+
+prop:host-facts-594：在 HostAx 的实际算术字段下，以 CRT、二次互反律、有限 Artin 映射证明 HostFactsS 七字段；尤其 d 处惯性必须同时包含非平凡元，取 CRT 单位 1 mod Qq、−1 mod d，并由 d≡3 mod4 排除恒等。该局部接口已有纸面证明，HostAx 实际主机供给仍待证。prop:trace-budget-594：MatSF 的逐指标小量以 E=exp(−x^(eps/8)) 统一放大到 dB=E²,eB=2E²，etaB=5x^(−CH)+3E；从指数级数直接证明统一阈值，得强迹预算≤6b≤K x^eps nT a。源 linkCore 的 K=max(Cd,0)+Cc+Cs+C1+Cl+6，nT≥1 来自 ChosenTT。强迹标量条件从 FrameF 真实输出得到，不应重复独立假设；不从弱 ErrWindows 推出。prop:ram-share-594：由 RamRank_at 的真实秩公式与 T≥b≥3，Bernoulli/有限等比和给亏损≤2fr/b，含 r=0 分支，b=exp(x^eps) 与 f≤x^5 给统一平方根指数衰减。RamRank_at 本身保留。上述数值证明不构造 FrameReal_at、BesselId、MatKF 或真实格子；需要 LinkDIV、LinkS、LinkIRR、NuFull、MuRank、LatF、ChosenProviso、ChosenCode 等实际输入。
+
+五板块进度：I 终端经典归约保持；II FormB 保持，HostFactsS 的有限算术接口已有纸面证明，强迹标量预算及 RamShare 的数值机制已给出，完整 ch_top、CoreAtH、TopG 仍未闭合；III Row、IV VWin、V Theta/Green 尚未独立闭合。下一步应聚焦共享几何输入 LinkS 的 HS 估计、LinkDIV 的 BesselId/真实格子秩及 RamRank_at，而非继续重复指数吸收。完整各板块未闭合，禁止以本轮局部贡献冒充 GRH。
+
+实际验证：实时 HEAD、台账、main.tex 及原章读取；上述六个固定源文件读取；新增节环境配对、标签唯一性（12）、8章不变、审计分支 blob 回读通过，均为结构检查。本轮未执行 XeLaTeX 或 Lean 内核重放、全书编译、公理与循环审计、独立专家复核。第211章反例的完整隔离仍待审核。封面历史 v0.120 保留。原每小时任务不调整。
