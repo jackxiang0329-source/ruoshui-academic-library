@@ -568,9 +568,9 @@ $m<n$ 的权差非负；最后一项即使权差为负，
 因而 $\log\Phi_\nu\le-th\|Y\|_F^2/8$；
 代入 $t$ 即证。
 \end{proof}
-源 IsMu 的 $\mu_i=\lambda_i-\rho_i$ 中 $\rho_i$ 随指标递增
-（按源 rho 的实际符号，$i<j$ 时
-$\mu_i-\mu_j=\lambda_i-\lambda_j+(j-i)$），
+源 IsMu 的实际定义为 $\mu_i=\lambda_i+\rho_i$，
+其中 $\rho_i=(n+1-2i)/2$（这里使用一基指标），
+故 $i<j$ 时 $\mu_i-\mu_j=\lambda_i-\lambda_j+(j-i)$，
 故 Harish--Chandra 严格递减权 $\lambda$ 的异号间隙
 传给整数 $\mu$。正主子式上的整数幂与实幂一致。
 这恢复 phi\_decay\_core 及 phiM\_exp\_le 的实际标量衰减，
@@ -1233,3 +1233,99 @@ Capelli 恒等式及目标商的不可约性必须实际证明。
 源 walk 先经 raisePar 的 $1$ 至 $2r+2$ 层，
 再经 walkPar 的 $k$ 至0层，逐层调用 raiseStep、
 lowerStep；后两者的每个单位步的合法性仍须核验。
+
+
+\begin{theorem}\label{thm:lamT-walk-708}
+设 $k\ge1,r\ge0,n=2r+k+1$，以下指标从0起。
+真实目标权 $L$ 为 $(v_0,\ldots,v_{k-2},
+-b_0,\ldots,-b_{2r+1})$，满足 IsHCPar、Interlaces、
+HalfInts、LowGaps$(h)$。令
+\[
+ L_t=(u_0-1/2,\ldots,u_{k-1}-1/2,
+       -b_1-t,\ldots,-b_{2r+1}-(2r+1)t)
+ \quad(t\in\mathbb N).
+\]
+在源 StepClosed 假设下，任意性质 $\mathcal P$ 若在
+$L_t$ 成立，则在 $L$ 成立。对于充分大的 $t$，
+$L_t$ 同时满足 LamTStatement 中的实际权条件。
+\end{theorem}
+\begin{proof}
+由交错条件 $u_i>v_i>u_{i+1}$，
+$u_{k-1}>-b_0$，故 $u$ 严格递减。
+半整数条件给 $u_i-1/2-L_a\in\mathbb Z$，
+所以 $u_i-1/2$ 位于全部 $L_a$ 的共同 HC 格点。
+又 $u_i-(k-1)/2\in\mathbb Z$，
+因为 $L_a-(n-1)/2$ 为整数且
+$(n-1)/2+1/2-(k-1)/2=r+1$。
+故 $u$ 自身为 $U(k)$ 的 HC 参数。
+签名的前 $k$ 位为正，其后交替，故
+$p=k+r,q=r+1,q_0=r+1$。
+以 $d_a=-\max(a+1-k,0)$，有 $L_t=L_0+td$。
+由于 $\rho_N,\rho_C$ 仅依赖签名，
+$lowK(L_t)=lowK(L_0)+td$。
+对前 $k$ 位，异号正根数为 $r+1$、前方无异号，
+同号后方 $k+r-1-a$、前方 $a$；
+所以 $\rho_N=(r+1)/2$、
+$\rho_C=(k+r-1-2a)/2$，
+从而
+\[
+ lowK(L_t)_a=u_a-(k-1-2a)/2\quad(0\le a<k).
+\]
+这恰是紧 $U(k)$ 的最低型权。
+令 $B=\sum_a|L_{0,a}|$。
+若 $a<c$ 且 $c\ge k$，则 $d_a-d_c\ge1$，
+故 $L_{t,a}-L_{t,c}\ge t-2B$。
+取整数 $t_0>4B+2+2|hNeed|$，
+对 $t\ge t_0$，此差大于 $t/2$，且 $hNeed<t/2$。
+前 $k$ 位严格递减，异号对至少有一位在后段，
+故严格递减、HC 整性与 GapLap$(t/2)$ 全部成立，
+恢复 LamTStatement。
+
+现在给有限参数路径。第一阶段依次 $j=1,\ldots,2r+1$
+将第 $k-1+j$ 坐标从 $-b_j-jt$ 增加至 $-b_j$，
+每次加1；前 $k$ 位固定。
+当前升高坐标为 $x=-b_j-jt+m$，$0\le m\le jt$。
+若前邻为后段，已到目标 $-b_{j-1}$，
+其与 $x$ 的差至少 $b_j-b_{j-1}$；
+若为前段末位，则由半整数及 $u_{k-1}>-b_0$ 得
+$u_{k-1}-1/2\ge-b_0$，结论同样成立。
+后邻尚为 $-b_{j+1}-(j+1)t$，
+差至少 $b_{j+1}-b_j+t$。
+其他后段相邻差是目标差或再加 $t$；
+前段固定严格递减。
+所以严格次序不变，所有异号相邻差至少 $h$。
+对非相邻异号对，沿相邻链必有一个异号变化，
+其余差均严格正，故总差至少 $h$。
+HC 格点由整数改变量保持。
+每个升步开始时 $x\le-b_j<-b_0\le u_{k-1}-1/2$，
+故对全部 $l$ 有 $x+1/2<u_l$，
+StepUp 禁止的半整数壁不会经过。
+由有限归纳，第一阶段结束时 $\mathcal P$ 成立。
+
+第二阶段依次 $i=k-1,k-2,\ldots,0$，
+将前段 $i$ 坐标从 $u_i-1/2$ 降到 $L_i$。
+由于交错及半整数条件，$N_i=u_i-1/2-L_i$
+为非负整数。对于中间值 $y=L_i+m$，
+$0\le m\le N_i$，前面坐标仍为 $u_a-1/2$，
+后面已到目标 $L_c$。前邻严格大于 $y$，
+后邻严格小于 $y$；异号相邻对只可能在
+$a\ge k-1$，其中若 $a=i=k-1$，其差至少
+$L_i-L_{i+1}=b_1-b_0$；其余仍为目标差。
+故所有 HC 与 Gap 条件保持。
+在一个实际降步开始，$m\ge1$，
+所以 $y-1/2\ge L_i+1/2$，而
+$y-1/2\le u_i-1<u_l$ 对 $l\le i$ 成立。
+若 $l>i$，则 $i<k-1$ 且由交错
+$u_l\le u_{i+1}<v_i=L_i<y-1/2$。
+因此 StepDown 的全部半整数墙也被避开。
+再次有限归纳得到目标 $\mathcal P(L)$。
+总单位步数恰为
+$t(2r+1)(2r+2)/2+\sum_i N_i$，
+所有数有限，允许 $t=0$ 或某 $N_i=0$。
+\end{proof}
+这恢复真实 raiseStep、lowerStep、walk、walkStep
+及 lamT_facts 的参数路径数学义务，不再把 Walk
+作为独立假设。若取 $\mathcal P=BesselNZ$，
+仍须 StepUp/StepDown 的 Capelli 与目标商空间证明。
+特别注意 StepClosed 要求起终点各自保持固定 $h$，
+而初始 $t/2$ 的大间隙是另一条估计，不将两者混用。
