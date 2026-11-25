@@ -12558,3 +12558,147 @@ MainX 的几何输入、DivInputsR 的真实构造
 第211章反例的证明项隔离及完整
 Lean 传递依赖审计仍开放；
 终端 $H$ 尚未无条件闭合。
+
+
+\section{从切除族到真实 DivInputsR.val2 的整格赋值传递}
+\label{sec:linkdiv-val2-integral-708}
+固定上游 \texttt{7cbf7a0}。承接
+\ref{sec:linkdiv-word-metric-708}、
+\ref{sec:linkdiv-four-clauses-708} 与
+\ref{sec:linkdiv-family-quantifiers-708}。
+实际 DivisionPackageFace.wordFacts 调用
+ServJointF.val2AllAtRF，并以 ServJoint.nu\_into
+提供其格成员前件；本节只处理该真实切口。
+
+\begin{proposition}\label{prop:val2-shift-cancel-708}
+设 $K$ 为数域、$O$ 为其整数环，$e:V\to W$
+为 $K$ 线性同构，$N,N_C\subset V$、$L,L_0\subset W$
+为 $O$ 子模。对非零分式理想 $I$，以 $IN$
+表示全部有限和 $\sum_i a_i x_i$（$a_i\in I,x_i\in N$）。
+若 $L=e(N_C)$、$N_C=IN$、$L=IL_0$，
+则 $e(N)=L_0$，特别 $e(x)\in L_0$ 对每个 $x\in N$ 成立。
+\end{proposition}
+\begin{proof}
+$e$ 线性，故 $e(IN)=I e(N)$：一向逐项应用 $e$，
+另一向对每个有限和中的 $e(x_i)$ 取原像 $x_i$。
+由已给三等式得 $I e(N)=IL_0$。
+直接引用 Dedekind 整环非零分式理想可逆性，
+有 $I^{-1}I=O$。对两边作 $I^{-1}$ 作用，
+利用分式理想与模乘积结合律，得到
+$Oe(N)=OL_0$。因两侧是 $O$ 子模，
+即 $e(N)=L_0$。不要求 $I$ 为主理想，
+也不需要 $I$ 包含于 $O$。
+\end{proof}
+对应 ShiftIdealSgFl.nu\_map\_eq 与 nu\_into。
+实际 $I=I_u(D,L,u)$，由有限素位积定义。
+对 $w\notin L.supp$，gain、F、E 的三个
+支撑字段同时给 $L.sg(u,w)=0$，所以
+$\lfloor ur(D,w,L.sg(u,w))\rfloor=0$。
+对 $z=D.plEq(w)$，sgFl 先取该整数并嵌入实数；
+shiftZ 再取整不改变它。借 $D.plEq$ 双射，
+shiftIdeal 的全局有限乘积因此正是 $I_u$。
+每个非零素理想的整数幂是非零可逆分式理想，
+空积为单位理想，故 $I_u\ne0$。
+真实 NprimeDef 给 $L=I_u L_0$，
+hNu.lat 与 shift 给另外两式；其中
+$L_0=L.NuLat(u)$。这些必须来自同一个包，
+不可把任意坐标格的成员关系当成已识别。
+注意这里 $N$ 为原未平移格，$N_C$ 为乘 $I_u$
+后的格，不把逆理想方向颠倒。
+
+\begin{proposition}\label{prop:val2-stable-cut-708}
+设 $M$ 为复向量空间中一个加法子群，
+由有限集合 $G$ 上的整系数记录生成。
+固定数域嵌入 $\iota:K\hookrightarrow\mathbb C$；
+假定 $G\subset M$，且 $M$ 对每个
+$\iota(a)$（$a\in O$）的数乘稳定。
+若 $x=\sum_{g\in G}\iota(c_g)g$，
+$c_g\in O$，且 $x\in V_0$，
+则存在有限 $S\subset M\cap V_0$ 及整系数
+$d_y$，使 $x=\sum_{y\in S}\iota(d_y)y$。
+\end{proposition}
+\begin{proof}
+各 $g$ 在 $M$，稳定性保证每个
+$\iota(c_g)g\in M$，加法闭合给 $x\in M$。
+于是可取 $S=\{x\}$、$d_x=1$，
+包括 $x=0$ 的情形。
+\end{proof}
+对应 Cut.cutUp\_of\_stable。
+真实 Rows.OLat 的 carrier 加法闭合来自
+系数逐项相加，gen 成员来自单点系数1。
+该命题只覆盖 StabLL 分支；FormAt 分支必须
+另用 cutUpOfOTie 的整数嵌入、Dedekind 条件、
+整数水平算子和实际 OForm，不可以直接
+假定原 carrier 对全部 $O$ 稳定。
+
+\begin{theorem}\label{thm:val2-cut-span-708}
+设 $K$ 为数域、$O$ 为其整数环，$v_z$ 为
+有限素位的加法赋值，约定 $v_z(0)=+\infty$。
+给定实数 $s$，设 $N=\operatorname{span}_O A$。
+固定一个测试向量 $F$，假定有：
+\begin{enumerate}
+ \item 一个有限 $S$ 与 $c_y\in O$，
+ 使 $E(F)=\sum_{y\in S}\iota(c_y)y$，
+ 且每个 $y\in S$ 都满足实际局部格和 $V_0$ 条件；
+ \item 每个 $x\in A$ 的复周期函数 $P_x$ 对测试变量线性，
+ 且 $\iota(T(x,F))=P_x(E(F))$；
+ \item 对每个 $x\in A,y\in S$，
+ 存在 $a_{x,y}\in K$，满足
+ $\iota(a_{x,y})=P_x(y)$ 及
+ $a_{x,y}=0$ 或 $v_z(a_{x,y})\ge s$；
+ \item $x\mapsto T(x,F)$ 是 $K$ 线性映射。
+\end{enumerate}
+则对每个 $\phi\in N$，有
+$T(\phi,F)=0$ 或 $v_z(T(\phi,F))\ge s$。
+\end{theorem}
+\begin{proof}
+固定 $x\in A$。线性及嵌入的乘加相容性给
+\[
+ \iota(T(x,F))
+ =\sum_{y\in S}\iota(c_y)P_x(y)
+ =\iota\left(\sum_{y\in S}c_y a_{x,y}\right).
+\]
+由嵌入单射消去 $\iota$。若乘积非零，
+$v_z(c_y)\ge0$，所以 $v_z(c_y a_{x,y})\ge s$；
+零乘积亦满足扩展赋值界。
+非阿基米德三角不等式给有限和的同一界，
+空和为零。因此 $v_z(T(x,F))\ge s$。
+集合 $\{a\in K:v_z(a)\ge s\}$ 是 $O$ 子模：
+零在其中，加法由上述三角不等式闭合，
+整系数乘法由非负赋值闭合，取负不改变赋值。
+故线性映射 $T(\cdot,F)$ 的该子模原像
+是包含 $A$ 的 $O$ 子模，包含 $N$。
+最后单列零值即可回到源 VGeq 的表述。
+此论证对负的实数阈值同样成立，
+不将零值代入仅在非零元上定义的有限赋值。
+\end{proof}
+
+\paragraph{接回真实 val2AllAtRF。}
+ServJointF.ColBrF.Tied 的四字段为 mu、v0、gen、dcPt。
+固定 $u,z$，取 $w=D.plEq^{-1}(z)$、
+$t=B.tz(z)$，mu 给 $D.what_2.muAt(w)=B.tup(t)$。
+该等式使 Used 的素位分支成立，故可对这一
+同一元组使用 hcut，而不是为每个生成元重选元组。
+对每个 $F\in B.Df1.Mt(t)$，v0、gen 与
+CutUp 给定理 \ref{thm:val2-cut-span-708}
+的 $S,c_y$；它们先于生成元 $x$ 的选择。
+固定 $x\in Nu$，由
+\ref{prop:val2-shift-cancel-708} 得
+$eNu(u,x)\in L.NuLat(u)$。
+实际 adm2 在同一 $w$ 给 $a_{x,y}$
+及阈值
+\[
+ s=\lfloor ur(D,w,L.sg(u,w))\rfloor .
+\]
+perCol\_lin 对 base 与 twisted 两支分别将
+period、lowerMap、evz 与相应坐标逆映射复合，
+取得复线性函数；dcPt 给实际配对识别。
+因此可用上一定理（取 $A=Nu$，其整张成仍为 $Nu$），
+得到 val2AllAtRF 的全部 $u,z,\phi,F$ 结论。
+源最后用 VGeq.vw 运输到 DivisionValues.vw；
+非零处须保持同一素位赋值归一。
+这项运输将 DivInputs0R 与 val2 合成 DivInputsR，
+再由已有 DivClausesR 和 WordFacts 接入 LinkDIVt。
+尚未独立证明真实 ColBrF.Tied、CutUp 的非稳定分支、
+adm2 的周期估计或所有格识别的实际存在。
+本节不是无条件 LinkDIVt，终端 $H$ 仍开放。

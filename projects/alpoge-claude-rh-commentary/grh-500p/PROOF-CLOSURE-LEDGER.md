@@ -3336,3 +3336,15 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 - 固定上游 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4，实际读取全文或关键段的9个源文件（相对 src/Formalism/LocalToGlobal/Divisibility）：RecBridgeWire.lean 40a1898be51c995e30b150e9e8c66df60e8ddd8a、RecBridgeNum.lean 91927d490072730d635d0a43e435ef40aec7590f、RecBridgeMkF.lean bfcc5b2f50a872f772787639e7ddcc19ed383db2、LinkDIVL2R3Rec.lean f164dae187dcbafb9a940fd04f14b849f7cea7d5、Inputs.lean fd0d6f048853606c2bf71bb3f949166e7da9ff6e、RecBridgeSel.lean 2ee9576511e6bec02f0a43067c58dbe473210f82、RecBridge.lean 7feeab6e0483aeb44a7b36e75af04f8e8a792d94、DivisibilityConstruction/RBNum.lean 2149e2fdcabb1bd74de5d8331d9330498da089ef、SmallTies.lean e187d0412e4eef80370b6bbef45356aa63647d08。钩长公式采用固定源码声明定位，本轮未另行查证纸本文献定理号。
 - 质检：远端回读8个编号章，274个文件内标签（无重复）；新增两节环境栈配对，新增3处 ref 全部存在。实际按提交查询 push Actions 得 [45571810610](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/45571810610)，completed/failure，build job 139060025702 的 steps=null、logs_url=null；日志下载返回404 BlobNotFound。不能确定失败是 TeX 源码、字体还是运行环境问题。combined status 空不是成功。未获得整本 PDF/log，不声称实际编译通过，未提交未经验证的编译产物，未修改工作流或定时配置。
 - I 仍条件归约；II、III、IV 本轮保留已有成果，没有新增独立数学证明；V 细化数值及族级接口。真实 FoldOK、GeoOne/Row0b、VWin 核心计数、MainX 几何输入、DivInputsR/val2、BridgeRowsF 真实供给及最终整除仍未无条件闭合。完整 Lean 重放、第211章反例证明项隔离与独立专家复核仍未完成。终端 H 未无条件证明。继续冻结旁支，不另建文件。
+
+
+### v0.211 — DivInputsR.val2 的切除、整格赋值与分式理想消去（2026-11-25）
+
+基线 `7eca86eeec52c74d6306b9da9ed9e08146c0d5f8`。仅原地修改第701–708章及本台账，新增仓库文件0、编号章0。固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4。沿 DivisionPackageFace.wordFacts → DivInputsR.val2 → ServJointF.val2AllAtRF → perToVal2F 实际调用回溯，不增加无回链旁支。
+
+- prop:val2-shift-cancel-708：用非零分式理想的可逆性，消去同一 I_u，从 e(N_C)=I_u L_0、N_C=I_u N 得 e(N)=L_0。有限支撑、plEq 双射、sgFl 两次取整、I_u 非零及真实 NprimeDef、hNu.lat、shift 三项识别逐一保留。
+- prop:val2-stable-cut-708：对 StabLL 的实际稳定分支，有限整系数和属于 carrier，取单点 S={x} 即 CutUp。FormAt 分支需实际 OForm、整数嵌入和水平算子，不作无条件断言。
+- thm:val2-cut-span-708：固定测试 F、实际切除族 S 与整系数 c_y，利用 perCol_lin 与 dcPt、嵌入单射把配对写成有限整系数和。局部赋值下界集合是 O 子模；生成元界经线性映射原像闭合传至整个格。保留零值和负阈值，按 mu 与 plEq 选择同一素位、同一元组、同一整数阈值；adm2、ColBrF.Tied、CutUp、nu_into 为真实前件。结合旧 DivClausesR/WordFacts 而非重复经典代数。
+- 实际核读固定源（路径相对 src）：Formalism/LocalToGlobal/GroupLattices/ServJointF.lean 8528595b43c92b8a7d3a8a1409a3e3f0849a2b88；同目录 JointServices/ValIntNonneg.lean 574985b9c44b6b19d300960278a0247456939e8d、Cut.lean 660e85660c20ee4b88d9c3b4903b0664f33f1473、ShiftIdealSgFl.lean 549695d761165ada4c9bac2ad87a8869fcf88d10、PerTuple.lean c4e3bc53e590280d1acb8121c2f523eaec9e5788；RecBridge 中 wordFacts 的调用由固定源搜索片段确认。
+- 写入前静态检查：原章节数 8，文件内标签 278 个无重复；新增环境栈配对、新增 5 处 ref 均在本文件定义。新增正文 3867 字符。此为静态检查，不能当成整本 XeLaTeX 编译或 Lean 内核重放。未生成或提交未经验收的 PDF/log。
+- I 条件归约保持，II–IV 未新增独立证明；V 补实 val2 条件传递，不宣称实际 CutUp、adm2、格与周期记录供给无条件闭合。终端 H 未无条件证明，完整依赖审计、第211章反例隔离、独立复核和整本编译仍待验收。
