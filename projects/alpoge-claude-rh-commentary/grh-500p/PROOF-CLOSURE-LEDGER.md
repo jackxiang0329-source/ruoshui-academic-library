@@ -1768,3 +1768,29 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 | FlagStabilizerTensors/LocWSOf.lean | bdd96cd6896afa9333c1ffa1cfaf6d43f0804b6d |
 
 五板块仍按真实 Dirichlet GRH 终端 H 审计：I 经典输入下终端归约保持；II 局部到全局分析链新增纸面接合、算术供给及完整 FoldOK 待证；III Row/Galois 未闭；IV VWin/Selmer/统一高度未闭；V Theta/Green 真实全局匹配及体积界未闭。第211章反例隔离待证。未进行 Lean 重放或独立同行复核。现有 GitHub Actions grh-closure-tex.yml 的 push 路径包含正文及本台账，实际配置为构建 main、closure-main 并上传 PDF/log artifact，不自动提交 PDF 至分支；本次未确认编译成功或二进制产物推送。原每小时任务不修改。
+
+## v0.162 — 统一再生核、基本域、Poincaré 级数及双陪集内积（2026-11-25）
+
+实时基线 `fb7592a1bd901f834c4f7b29221c53957636e275`。不新增文件或编号章；在原第708章追加6项数学结果，正文提交 [42ba13f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/42ba13feba41a39237faccd5acfa1083089a8785)，回读 blob `d3532991cfb2502b7b2d3473c89dbff32c348c33`。新增8991个 JavaScript 字符；文件8章、107个唯一标签，新增引用均存在、环境配对静态检查通过。
+
+- fold-discrete-domain：在二可数局部紧 Hausdorff 群与离散有理子群输入下构造 Borel 基本域，精确不交覆盖及积分公式，接 SratFund。指定 X.B.fund 的 FundBridge 尚待实际识别。
+- fold-uniform-reprod：固定实际 WuReprod，连续列与绝对 Bochner 积分交换；右 K2 酉角色保持范数，选正有限 Haar 的紧邻域 C，统一 Ω₀=Ωi×C、a₀=a/μf(C)，独立于全部 T,y。较大 Ω 由单调性；Ph 的连续性含无分解零分支。
+- fold-level-character：KsetSplit、UnipotentConjugateInLevel、真实 NfinGroup/NfinConj 输入下闭合 LevelDec、PhWellDef 的精确角色相消；未构造两个算术前件。
+- fold-rational-left：RatLevi、PsiProd 及列等变性条件下证明 PhLeftInv，包括零分支；保留真实有理矩阵分解及加法角色全局归一。
+- fold-poincare-l2：真实 mΩ(x) 的有限性与 Borel 可测性（紧投影及可数并）；精确折叠界 Pabs(x)≤a mΩ(x)Q；任意基本域的 L² 界 ∫Pabs²≤aQI≤aI²，证明绝对收敛、代表无关、可测与 Γ 不变。
+- fold-poincare-inner：非负先展开，∫_{FΓ}Pabs P'abs≤aQI'；双陪集 S\Γ/S' 的 J_r=r⁻¹Sr∩S' 与 S_r=rJ_rr⁻¹ 方向、绝对积分总和及复内积恒等式。接 PoincareSeriesInner，不省略乘重积分前件。
+
+实际读取固定源 7cbf7a0，以下路径相对于 src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals：
+| 文件 | blob |
+|---|---|
+| UnitaryHaarProducts/InHHAlg.lean | a0818d20735e89ef490514da89a899443b6e90f1 |
+| UnitaryHaarProducts/InHHCut.lean | 7ead8c1bf99029cef1a4ce5384a206b76ecaa2f0 |
+| UnitaryHaarProducts/SCompact.lean | def618593bd86f09006c268414caca520779a82a |
+| WuDecay.lean | 334cf439a37c7bcbd70086a204267b822311f603 |
+| PoincareInHH.lean | 7bf59cba2a1bbcb1c81a5182c4155de354f9def4 |
+| FoldBound.lean | e3d137671dd7e7c58e32eec50b2b37745c36afc2 |
+| PoincareSeriesSquareIntegrable.lean | d81b48d3d01931080e03e226f044802999df3d96 |
+
+五板块：I 经典终端归约保持；II/V 折叠、绝对收敛、L²、内积接口条件式接合；III Row/Galois、IV VWin/Selmer 尚未闭合。下一轮优先实际 KsetSplit、UnipotentConjugateInLevel、RatLevi、PsiProd、SCompact、LatCount/TauTrans 及 FoldReadyX 的供给，再核对 FundBridge 与 Rph/Re 作为 L² 卷积算子的识别。禁止将六项桥梁定理视作全链无条件闭合。第211章反例隔离、Lean 内核重放与独立复核仍待完成。不能由章节数或历史批次估计最终数学闭合日期。
+
+构建边界：本地虽有 XeLaTeX/latexmk，但 git ls-remote 因 GitHub DNS 无法解析失败，未获得完整工程。现有 Actions 工作流按 push 构建并上传 PDF/log artifact；不自动提交 PDF 至分支。本轮不创建新 PDF 路径、不冒称编译成功。原每小时任务不修改。
