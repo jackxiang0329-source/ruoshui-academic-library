@@ -13424,3 +13424,242 @@ TransDual.nabDelDual、标准列/扭曲链匹配、
 两阶段几何供给及剩余 hA2 前件仍待核验。
 不把形式化中存在的定理声明等同于
 已通过独立 Lean 内核和文献审计。
+
+
+\section{标准 Weyl 双格、共轭素位运输与周期整数性的实际前件}
+\label{sec:linkdiv-weyl-dual-708}
+固定上游 \texttt{7cbf7a0}。
+承接 \ref{prop:period-class-integral-708}。
+实际 PeriodClassSum.pairBDual 经 pairBDualK
+使用 TransDual.nabDelDual，后者由标准 Fock 双格、
+局部自由基及多项式作用的局部化性质组装。
+
+\begin{proposition}\label{prop:weyl-extend-projective-708}
+设 $E,K$ 为数域，$f:E\hookrightarrow K$，
+$R=\mathcal O_E$，$S=\mathcal O_K$。
+设 $L\subset E^n$ 为全 $R$ 格。
+记 $L_K=\operatorname{span}_S f(L)$，
+$L^\vee=\{z\in E^n:z^tL\subset R\}$，
+其中 $t$ 表示转置而非共轭转置。
+则 $L_K$ 是全 $S$ 格，且
+\[
+ (L_K)^\vee=\operatorname{span}_S f(L^\vee).
+\]
+不要求 $L$ 有全局自由基。
+\end{proposition}
+\begin{proof}
+直接引用 Dedekind 整环上有限生成无挠模
+为有限生成投射模的经典定理。
+取满射 $R^m\to L$ 及其截面，
+由标准基及截面坐标函数得到有限对偶族
+$x_i\in L,\ \phi_i\in L^\vee$，
+使 $x=\sum_i x_i(\phi_i^t x)$ 对 $x\in L$ 成立。
+因 $L$ 张成 $E^n$，有
+$\sum_i x_i\phi_i^t=I_n$。
+由 $f$ 保持代数整数及矩阵乘积，
+\[
+ \sum_i f(x_i)f(\phi_i)^t=I_n.
+\]
+$L_K$ 由有限个 $f(x_i)$ 生成且张成 $K^n$。
+若 $z\in(L_K)^\vee$，将上式转置后作用于 $z$，
+得 $z=\sum_i f(\phi_i)(f(x_i)^tz)$，
+各系数属于 $S$。反向包含由整数性保持。
+\end{proof}
+对应 TauLat.exists\_dual\_family、
+expand\_left/right 及 tauLatLattice。
+源 pairBDual 对每个 $\tau$ 使用
+tauLat(emb,$\tau$,L)。
+Hermitian 版本须保留对合与 Gram 矩阵，
+不以双线性对偶直接替代。
+
+\begin{proposition}\label{prop:weyl-standard-normalized-708}
+设 $U$ 是有理有限维空间，
+$B$ 是非退化对称双线性配对，$N_0\ne0$。
+若 $b_i$ 为全整数格 $A$ 的基，
+且已知 $D$ 为 $A$ 在 $B/N_0$ 下的整数对偶格，
+令 $Q_{ij}=B(b_i,b_j)$，则
+\[
+ d_j=\sum_i N_0(Q^{-1})_{ij}b_i
+\]
+构成 $D$ 的整数基，并满足
+$B(b_i,d_j)=N_0\delta_{ij}$。
+数域扩张及有限多因子张量积上，
+以各因子的 $N_0$ 的乘积归一化，
+相应两格仍互为对偶。
+\end{proposition}
+\begin{proof}
+$Q$ 非奇异，矩阵恒等式给所示基配对。
+任意 $x=\sum_j c_jd_j$ 的整数对偶条件
+恰为每个 $c_j\in\mathbb Z$。
+扩张到数域整数环后，基配对仍为单位矩阵，
+故同一判据中把整数换成数域整数。
+张量基归一化配对是各单位矩阵元素的乘积，
+即多指标的 Kronecker 符号。
+第一变量为共轭线性时，整数环在对合下封闭，
+测试基仍等价于测试整个格。
+空指标族的张量积取单位；零维因子按零格处理。
+\end{proof}
+StdDual.exists\_dual\_bases 用半标准杨表基 sSBasis，
+$N_0=\operatorname{fockQ}(hw,hw)>0$。
+真正需要审计的是 $D$ 与整数 Weyl 格的识别，
+而非有理对偶基的存在。
+ApplyWordMemDualWeyl 中
+WeylDuality.nablaEqDualWeylOf 的实际证明：
+\begin{enumerate}
+ \item 对整数 dualWeyl 元素 $F$ 与
+ Weyl 的词生成元 $w(hw)$，利用 FockAdj
+ 的伴随关系将词算子移到 $F$ 上。
+ FockHighestWeight.fockQ\_hw 将归一化配对
+ 化为 idFrame 的求值。整数词作用和整点求值
+ 给整数性，再线性延伸至全 Weyl 格。
+ \item 反向假设 $F$ 属于有理 dualWeyl，
+ 且对所有整数词生成元的归一化配对为整数。
+ 对匹配列权的下三角单项式指数 $e$，
+ CoeffWord.coeffWord 选 wordOf(e)，
+ 将系数读成上述求值；不匹配列权时
+ 齐次性使系数为零。
+ \item WeylInt.lowerTriIntegral：非零 $F$ 的
+ 首项由 leadInterlaced 为交错指数，进而为下三角。
+ sSYTExists 与 column\_lex\_bideterminant
+ 供给同首项、首系数1的整数双行列式。
+ 减去整数首系数乘该双行列式后，
+ 仍在同有理 dualWeyl 内且保持下三角系数整性；
+ 若余式非零，首项严格下降。
+ 由 colLex 的良基归纳得全部系数整性。
+ dualWeylIntRat 将其还原为原整数格成员。
+ \item 逆向 WeylEqDualNablaOf 不重新做词计算：
+ weyl\_isLattice 给有限生成、满有理张成，
+ normB\_nondeg、normB\_symm 允许直接引用
+ 全格在非退化对称配对下的双对偶定理。
+\end{enumerate}
+StdDual.std\_dual 以 sSBasis、双对偶及系数扩张
+识别 nabStd 与 delStd；extNormB 是各权的极值
+Fock 范数乘积，不能删除。
+此处保留 CoeffWord、FockAdj、leadInterlaced、
+sSYTExists 等实际组合恒等式的进一步审计义务。
+
+\begin{proposition}\label{prop:weyl-conjugate-local-dual-708}
+设 $K$ 为带对合的数域，$R=\mathcal O_K$，
+$V$ 为有限维 $K$ 空间，
+$h:V\times V\to K$ 在第一变量共轭线性、
+第二变量线性。设 $T$ 为有限生成 $R$ 格，
+$D=\{x:h(T,x)\subset R\}$。
+对任意非零素理想 $\mathfrak p$，
+\[
+ D_{\mathfrak p}
+ =\{x\in V:h(T_{\overline{\mathfrak p}},x)
+                    \subset R_{\mathfrak p}\}.
+\]
+且 $D=\bigcap_{\mathfrak p}D_{\mathfrak p}$。
+若 $T_{\overline{\mathfrak p}}=
+ B R_{\overline{\mathfrak p}}^n$，
+$h(y,x)=\bar y^tGx$ 且 $G$ 非奇异，
+则 $D_{\mathfrak p}=B'R_{\mathfrak p}^n$，
+其中
+\[
+ B'=(\bar B^tG)^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+若 $sx\in D$ 且 $s\notin\mathfrak p$，
+对 $y\in T$ 有 $h(y,x)\in R_{\mathfrak p}$；
+再对第一变量除以 $t\notin\overline{\mathfrak p}$，
+其共轭 $\bar t$ 在 $R_{\mathfrak p}$ 是单位，
+故局部化第一变量不破坏整性。
+反向取 $T$ 的有限生成元 $y_i$。
+各 $h(y_i,x)\in R_{\mathfrak p}$ 有
+不在 $\mathfrak p$ 的清分母因子 $s_i$；
+取 $s=\prod_i s_i$，则全部
+$h(y_i,sx)\in R$，半线性延伸到 $T$，
+故 $sx\in D$。
+全局与局部成员等价为一般模的局部化判据：
+若 $x\notin D$，真理想
+$\{r\in R:rx\in D\}$ 被某非零极大理想包含，
+与在该素位局部化的成员条件矛盾。
+最后基向量测试条件正是
+$\bar B^tGx\in R_{\mathfrak p}^n$，给所示 $B'$。
+\end{proof}
+对应 TransDual.pair\_locP、pair\_denom、
+mem\_localization\_dual、mem\_colLat\_dual、
+isBasisAt\_hdual、exists\_dual\_frame。
+必须在第一变量使用共轭素位，
+除非对合固定该位，否则不可使用同一局部环。
+
+\begin{proposition}\label{prop:weyl-finite-local-patch-708}
+设 $T\subset U$ 为全 $R$ 格，
+$A_{\mathfrak q}\subset U$ 为每个有限素位上的
+全局部格，除有限多个 $\mathfrak q$ 外
+满足 $A_{\mathfrak q}=T_{\mathfrak q}$。
+令 $P=\bigcap_{\mathfrak q}A_{\mathfrak q}$。
+则对固定 $\mathfrak p$，
+$P_{\mathfrak p}=A_{\mathfrak p}$。
+\end{proposition}
+\begin{proof}
+一方向由包含及局部环模性。
+反向给 $x\in A_{\mathfrak p}$，
+因 $T$ 全格，可选非零 $d\in R$ 使 $dx\in T$，
+所以 $x$ 仅在有限多个素位可能不属于
+$A_{\mathfrak q}$，且其中不含 $\mathfrak p$。
+对每个坏位 $\mathfrak q$，因全局部格，
+存在 $k\ge0$ 使
+$\mathfrak q^kR_{\mathfrak q}x\subset A_{\mathfrak q}$。
+不同素理想互素，故取
+$s_{\mathfrak q}\in\mathfrak q^k\setminus\mathfrak p$。
+取有限乘积 $s$；在每个坏位消除分母，
+在其余位乘整数不破坏成员性。
+于是 $sx\in P$ 且 $s\notin\mathfrak p$，
+得到 $x\in P_{\mathfrak p}$。
+\end{proof}
+TransLoc.locP\_transLat 将 transLat 定义为
+所有有限素位与所有局部基的交；
+必须先排除基选择影响。
+NabIndep/DelIndep 使用 $B'^{-1}B$
+在局部标准格的基变换性质及其逆。
+nabStd 的局部稳定性由整数矩阵代换、
+齐次次数及 detShift 的局部单位清分母；
+delStd 的局部稳定性则在局部环上提升
+$g,g^{-1}$，用 Weyl 词格在行列式可逆矩阵
+作用下的稳定性，不能只证一个方向。
+全格在除有限素位外等于标准坐标格；
+有限嵌入指标的坏位并集有限，故可用上命题。
+std\_fg\_span、polyAction\_mem\_VV
+确认共同系数空间 VV。
+
+\paragraph{回接真实配对。}
+在每个 $w,\tau$ 选 $B_\tau$ 为 $M_\tau$
+在共轭位的局部基，取
+$B'_\tau=(\bar B_\tau^tG_\tau)^{-1}$。
+pairTransport 给
+\[
+ \operatorname{pairP}_G
+ (\operatorname{actP}(B)y,\operatorname{actP}(B')x)
+ =\operatorname{pairP}_1(y,x).
+\]
+由 \ref{prop:weyl-standard-normalized-708} 的标准双格、
+\ref{prop:weyl-conjugate-local-dual-708} 的局部对偶、
+\ref{prop:weyl-finite-local-patch-708} 的运输局部化
+及全局交，分别得到 nabP 与对偶底格上 delP 的对偶
+等式，及 delP 与对偶底格上 nabP 的对偶等式。
+这是 TransDual.dual\_of\_local、
+nabDelDual 的两条投影，不是假定自对偶。
+pairBDualK 取 $G_\tau=I$，以 hdualFr\_triv
+识别普通 dualFr；pairP\_trivial 与 pairingBSymm
+转换为 pairBK 双线性配对。
+由 \ref{prop:weyl-extend-projective-708}
+将 $E$ 上原格通过各 emb 送入 $K$，
+回到 PeriodClassSum.pairBDual，继而
+\ref{prop:period-class-integral-708} 与
+\ref{prop:period-common-denominator-708}。
+实际组合恒等式、Weyl 局部行作用及 pairTransport
+尚未独立复核或重放，不能声称已无条件审计完毕。
+
+\paragraph{OverCols 的逻辑定位修正。}
+GoodTwistCoresOverTrueColumns 的
+overCols\_goodE 由 overCols\_built 的第二投影，
+对 GoodE 记录 $g$ 读取 $g.1.choose$，
+得到同一良好核已有 Built 见证；
+OverCols.and\_left 将性质传到与任意槽 $R$ 的合取。
+这是从已有良好核提取真实列的全称蕴涵，
+不保证存在良好核，也不保证非空指数窗。
+前轮 OverCols 存在性开放项应收窄为
+GoodE/Built 的实际构造存在及同一记录匹配。
