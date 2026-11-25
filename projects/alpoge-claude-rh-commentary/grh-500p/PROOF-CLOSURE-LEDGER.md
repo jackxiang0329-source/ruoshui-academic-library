@@ -2579,3 +2579,44 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/TrLimHolds.lean | 028eaf4e61aaace2324eb283101a3871bcfe40f5 |
 
 14 个文件全文或关键段落实际读取，TrLim.lean 路径404，不计入；实际为 TrLimHolds.lean。编译实测 xelatex/latexmk 存在，/mnt/data 无完整工程，git ls-remote DNS 失败（128）。现有工作流未改变；本轮未取得可验证的新PDF/log，未推送编译产物，定时配置不改。
+
+
+## v0.184 — BK 相容极限、饱和格、晶体传递与周期算子（2026-11-25）
+
+基于 v0.183，原第541–548章正文 [e4f7a9f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e4f7a9f3a92b5a5e5b4b3eea4233f2678773071f)，blob 944e45fb6806ce5d45f7d627e7da0d35e8dfb864，新增9660字符，保留8编号章、126个唯一标签；新增环境及引用静态检查通过。不新增文件或编号章。
+
+- prop:bk-etale-adjust-548：T_{k+1}≡T_k U_k mod ell^{k+1}，由实际 OE 逆封闭，C_{k+1}=U_k^-1 C_k、D_{k+1}=D_k U_k，调整基 T_k C_k 构成 Cauchy 列且极限模 ell 可逆；R、R' 分别乘 D_k 与 C_k 保持两模幂式。单层基、过渡全忠实性、OE 逆封闭尚待识别。
+- prop:bk-image-ml-548：固定精度 n 的下降像包含共同 X^{c(n)} 倍子像，商为有限 S/(ell^n,X^c) 模的商，故稳定；取共同深层给稳定像之间满射，完备性得指定元素的相容提升。不能假称 W(C^flat)/ell^n 有限。模1（即 ell^0）为空要求；精度1用公共 X 分母得 V mod ell 为 evW(X)^h I，真实 OE 逆与 Ainf 极点识别另需供给。
+- prop:bk-saturated-free-548：实际模 ell 经可逆矩阵 P 送入 k[[X]]^d，DVR 子模自由；提升基、ell 饱和迭代及完备系数环给全格生成，满秩列迫使秩 d，模 ell 行列式非零给 W 可逆。SatLat 的 P 来自统一 flat 分母及 evRed 饱和，后续 TwistedMatrixCongruenceLiftSequence、统一有界逆、DescendRightInverse 保留。
+- lem:ainf-sat-witt-548、prop:bk-frame-cr-limit-548：完美 Witt 展开证明 ell 饱和及主理想闭性（生成元在 W 为单位）；Link 的固定 r 使 ell^r eps_0≡R eps_m g(G) mod ell^n，逐项得到 eps_0 属 Ainf；层晶体及 g(G)−G mod ev(X) 得晶体分支。IsDR 使用有限 Eisenstein 商与共同解而非晶体条件；实际统一 c,k0、gamma、周期理想闭性保留。高度升降保留 T,eps，降阶须 E 同时整除 A,A'；真实 seed 与 Hodge 极点界未验收。
+- prop:func-intbasis-548：经典估值环有限生成无挠模自由，有限输入的整坐标，选 z 最大坐标并延拓泛函得 |z|≤|lambda(z)|≤1、|lambda(x_i)|≤1；不声称全局有界，无须离散赋值或完备。
+- prop:trid-matrix-548：D=VP−PV'、b=Pe'−e，De'−Vb=Ve−PV'e'，层读出以 lambda∘(c_k·) 代入，三项抵消得到 sH(p−theta)，不将 H 当域同态。
+- prop:op-link-548：两项模理想交织用 WZ*(PZ'−ZR)Z'*−b(PW'−WR)Z'* 接合，无须除以整环中的 b。OpOne 的公共 s=phi_2(a)^{3N} ell^{4k} phi_1(a)^N，由 Z=a^NU 及反序乘积推出；固定 SecU k，先 LinkZ 所需 n，再 hlink(max(n,M))，FixW 保持两种 Frobenius 同余。实际 SecU/InvQ/InvU/LinkZ/FixW 及周期意义仍待验收。
+- 验收：III/IV 共用局部闭性进一步拆为实际格、周期环和几何供给。I 仅逻辑归约，II–V 未整体闭合，H 未无条件证明。下一步直查 LatticeApproximationMittagLeffler、单层 seed、统一右逆与 SecU/LinkZ 真实底层；不重复本轮代数。独立 Lean 内核重放及第211章隔离仍未执行。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsDeRhamFrameLimitLatticeBreuilKisinTower.lean | 06af51fbafc13bb4efecb542bfa2ccb7fa9e782b |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinFrameSemistableBoundedJumps.lean | 2c3fae97c61580219efbce22d3a2b3e56288732c |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinBasisLimitLattice.lean | 7692409a29558c5e81697aae47d98c3af7da83c3 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinLatticeFrameOfLinkedPreframe.lean | 8fb001feaa89f115b2726ecf3d7f482fc681748b |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsDROfLinks.lean | da5751f90de017d2a66e048390a3ae04980c6409 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinFrameIsCrOfLinkedTower.lean | 044fef01c547594b806bade652d28bdd9063db27 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinFrameHeightOfJumpsLe.lean | ffe59221b714a6a2f51756143f9685881d250070 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfPrincipalIdealSaturatedClosed.lean | db4ca656be09b94e4048cb98b6c503c6a2adf7e8 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinQuotientEisensteinCompactness.lean | ce379b6bdafc9e334ad03c806c16f2b2f14be0ba |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SaturatedAinfLatticeFreeOverBreuilKisin.lean | 820cebcb949727163dd7945f9092dc2c2f2ba962 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfClosedMembershipLimit.lean | e8cf649e6e1a06b701ae0e635adb788005dd1438 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/LimitVectorsInvertibleBasisOverOE.lean | 9271f89c3671b8c5a50250fe4ba3898a200e6750 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/MittagLefflerImageBreuilKisinModPow.lean | e74d826311d3212d3d7b7ef6f6b26b37e976d827 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsEtaleBasisLimitLatticeTower.lean | efc756254ebcee787ce1a8a015c6893b45b3502d |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/IntBasis.lean | fdd42d4b623cc82c6f8b01119f2133df9a357fc7 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/FuncHolds.lean | 5240397f1fb7f8dd1613e4be4f4ca8da7ecf9ed7 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/TrIdHolds.lean | 7ce72c50410175c6d72fe11a73cf12ccbf5a54f6 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/OpExHolds.lean | 0ecf1703b6c60a5c1851d3ca5c8dc3c77a4af4af |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/LinkOp.lean | 2ca5924b3ef66254c53b5ad7a45227bae9ad393d |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/OpOneHolds.lean | 72077a1dcf4df289d3565d0668cd713ba59be5af |
+
+20 个文件全文或关键段读取。本轮编译环境实测 xelatex/latexmk 在 /usr/bin，/mnt/data 无完整工程，git ls-remote DNS 失败（128）；未取得可验证的新 PDF/log，未推送编译产物，既有工作流及定时配置不改。
