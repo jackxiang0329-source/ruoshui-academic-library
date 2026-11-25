@@ -7729,3 +7729,161 @@ arithClause\_rec、hd 及共享 Row0b 的关键底层
 仍为明确义务。I 仅逻辑归约完成；
 II--V 尚未整体闭合，H 未由本稿无条件证明。
 未执行 Lean 内核独立重放或第211章证明项隔离。
+
+
+\section{共同除法包的数值主界与两端宿主下界}
+\label{sec:arith-rec-q-708}
+本节直接续接命题
+\ref{prop:wire4f-uniform-package-708}。
+固定上游 7cbf7a0，实际
+Formalism/LocalToGlobal/Divisibility/ArithClauseRec
+调用 EigenvalueSumLeClosedOf 的
+numFacts\_rec 与 arithAt\_rec，
+后者使用 q\_rec 及 arithmetic\_fixed\_scale。
+此处补足 q\_rec 的常数合并和增长吸收；
+不另证明已明确引用的经典 Mertens 界。
+
+\begin{lemma}\label{lem:arith-exp-threshold-708}
+设 $x\ge1,\epsilon>0,e\ge0,c\ge0$，
+$n=\lceil(e+1)/\epsilon\rceil$。
+若 $cn!\le x$，则
+$c x^e\le\exp(x^\epsilon)$。
+\end{lemma}
+\begin{proof}
+指数函数的正项级数给
+$\exp(x^\epsilon)\ge x^{\epsilon n}/n!$。
+由 $\epsilon n\ge e+1$ 及 $x\ge1$，
+右端至少为 $x^{e+1}/n!\ge cx^e$。
+\end{proof}
+对应 mul\_rpow\_le\_exp\_rpow。
+无需为每个字或每个 $i$ 另选阈值；
+指数 $e$ 若有共同上界，取该上界即可。
+$CH$ 为负时先用 $\max(CH,0)$。
+
+\begin{proposition}\label{prop:arith-q-constant-708}
+在同一实际 SizeData 与 RecNums 上，
+简记 $P=szPol(L)\ge1$、$b=\exp(x^\epsilon)$，
+$c_e\ge0$、$K_0=272+2c_e$。
+设 $P\le x^{\max(Ct,5)+3}$，
+$x\ge\max(9,K_0)$，且
+\[
+ x\ge
+ \left\lceil\frac{9(\max(Ct,5)+3)+2}
+ {\epsilon}\right\rceil!,\qquad
+ x\ge\left\lceil\frac{\max(CH,0)+1}
+ {\epsilon}\right\rceil!.
+\]
+若实际记录给
+$m,f,k,r\le P$、
+$0\le La\le4P$、
+$|pq_j|\le k+m$、
+$0\le w_{j\rho}\le2b$、
+$|\log Om|\le La$，
+$\#J=m$、$\#RPl\le f$，
+以及
+\[
+ 2FoOfR\le256P^9b,\qquad
+ unitE\le2P^4b,\qquad
+ \log|G|\le2m\,unitE ,
+\]
+其中 $unitE\ge0$，
+则源 q\_rec 的数值选择
+\[
+ B=\sum_{j,\rho}pq_jw_{j\rho}\log Om
+       +2FoOfR+c_e m\,unitE
+\]
+满足 $B\le b^2$。
+并令 $Q=\max(1,B+x^{CH}b+28\log|G|)$，
+则
+\[
+ Q\le3b^2,\qquad 24frQ\le b^8.
+\]
+若实际宿主 $g_0,g_1\ge(kb)^8$ 且
+$k\ge1$，便得
+$24frQ\le\min(g_0,g_1)$。
+\end{proposition}
+\begin{proof}
+主项逐项用绝对值，计数给
+\[
+ \sum_{j,\rho}pq_jw_{j\rho}\log Om
+ \le mf(k+m)2bLa\le16P^4b.
+\]
+误差项 $c_e m\,unitE\le2c_eP^5b$。
+由于 $P\ge1$，三项合并为
+$B\le(16+256+2c_e)P^9b=K_0P^9b$。
+由 $K_0\le x$ 及 $P$ 上界，
+$K_0P^9\le x^{9(\max(Ct,5)+3)+1}$。
+引理 \ref{lem:arith-exp-threshold-708}
+取 $c=1$，由第一阶乘阈值给
+$K_0P^9\le b$，所以 $B\le b^2$。
+同理 $x^{CH}\le b$。
+而 $28\log|G|\le112P^5b\le K_0P^9b
+\le b^2$。
+代入 $Q$，并用 $b\ge1$，得到
+$Q\le3b^2$。
+又 $72fr\le72P^2\le K_0P^9b
+\le b^2\le b^6$，
+故 $24frQ\le72frb^2\le b^8$。
+最后 $(kb)^8\ge b^8$，分别使用
+两个宿主下界即可，不以一端替代另一端。
+\end{proof}
+对应 main\_le\_RN、main\_rec、errB\_rec、
+logG\_rec、polyBound\_mul\_b\_le\_sq、
+QOfR\_le\_record、hg\_of\_sizeG 与 q\_rec。
+此处 $P$ 上界对应 bPol\_le 的数值输入；
+若实际源只供给较弱但足够的
+$K_0P^9\le x^{9(\max(Ct,5)+3)+1}$，
+直接使用这一式即可，不要求更强 $P$ 界。
+$Fo$ 上界的 256 来自
+HookProductWeightBounds.fo\_le\_pol
+及实际 FDef、SizesAt、经典 Mertens 界；
+没有从 $P$ 的大小单独推出该界。
+$B$ 作为 boundBR 的上界仍需真实
+boundBR\_le\_closed 的 levelThree 与
+error\_bound\_closed\_numbers 接合。
+因此上述数值推导不宣称已给实际
+ArithAt 全部字段。
+
+\paragraph{原记录的共同常数。}
+ArithClauseRec 的实际选取为
+\[
+ \begin{split}
+ C_0={}&\max\{28,2(1+|Cc|)+1,1,\\
+ &\qquad Ch(3+2CYL+\max(Ct,5)+3)\},\\
+ c_e={}&\max\{C_0,\,2C+2+Ce+c_D+1\}.
+ \end{split}
+\]
+同一 $x_0F$ 还要求 $x\ge16$、
+$x\ge3+|Cc|$ 及 BigX 的显式幂阈值；
+不能将其删除为仅两个阶乘界。
+源取 $\lambda_0=\log|G|$、
+$Sw=swRec(L)$、$C_1=constantOneChoice(L)$，
+$d_g=dgOf(A3.A,P_0,\psi_0,hTf)$，
+由有限族定义给 $d_g>0$ 及全部 DG 整除。
+其对数界由真实 DGamSize 提供，
+非由任意有限族取最小公倍数自动得到。
+每个字 $u$ 使用同一 $C_0,c_e,d_g$
+及相应 $H(u)=numFacts\_rec(\ldots,u)$。
+arithAt\_rec 使用 $s=1,c_G=2,c_{13}=Ce$，
+故 $hce$ 恰是上述 $c_e$ 第二个下界；
+$2FoOfR=L.Fo$ 由 fixedScale\_tied 与
+KapDef、FDef 运输。
+最后 arithmetic\_fixed\_scale 的真实
+算术整除字段仍保留，未用数值大界代替。
+回到 \ref{prop:wire4f-uniform-package-708}，
+上述选择由同一 Fm.Csz、Fm.Cc、Fm.CYL、
+Fm.Ct 与共同的 x0F 控制，不按 $i$ 或字
+另选阈值。下一步只审计剩余
+numFacts、boundBR\_le\_closed、
+arithmetic\_fixed\_scale 及 hd 的真实逐字
+供给，不重复本节常数吸收。
+
+\paragraph{验收边界。}
+本节补足 II/V 共同除法包中 q\_rec 的
+显式数值主界及宿主吸收。
+真实 FDef、SizesAt、DGamSize、
+有限行列及共同周期数据仍是必要输入；
+FoldOK/FinXC、LinkDIVt、TopG、
+Theta/Green 未整体闭合。
+III/IV 的周期链推进与本节分别记账；
+I 仅逻辑归约，终端 $H$ 未无条件证明。
