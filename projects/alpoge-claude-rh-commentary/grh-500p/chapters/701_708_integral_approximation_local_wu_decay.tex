@@ -12300,3 +12300,261 @@ $R.Ch\le R.C0$、$R.nV\le R.Nn$
 $boundBR$、passage、divIneqRecord
 和 DivInputsR 的全部供给仍须验收。
 不宣称五大板块或终端 $H$ 已闭合。
+
+
+\section{数值记录与整除桥的精确识别}
+\label{sec:linkdiv-record-identification-708}
+承接 \ref{sec:linkdiv-word-metric-708} 和
+\ref{sec:linkdiv-four-clauses-708}。
+本节只补实际 NumRecTieH、FTie 及
+BridgeRowsF 所使用的识别，不重证经典
+钩长公式或另建章节。固定 Lean 源
+为 \texttt{7cbf7a0}，所有恒等式均针对
+同一个 $D,L,u$，不能把不同字或不同族
+的数值记录拼成一个见证。
+
+\begin{proposition}\label{prop:linkdiv-fo-support-708}
+设 $J\simeq\{0,\ldots,m-1\}$ 的双射为 $e$，
+$p:W\simeq W'$ 为素位索引双射。
+令 $S\subset W$、$T\subset W'$ 为有限集。
+若
+\[
+ F_j'(y)=F_{e(j)+1}(p^{-1}y),\qquad
+ F_l|_{W\setminus S}=0,\quad
+ F'_j|_{W'\setminus T}=0,
+\]
+且权重满足 $a(pw)=a_0(w)$，则
+\[
+ 2\sum_{j\in J}\sum_{y\in T}a(y)F'_j(y)
+ =\sum_{l=1}^m\sum_{w\in S}2a_0(w)F_l(w).
+\]
+不要求 $T=p(S)$，也不要求函数非负。
+\end{proposition}
+\begin{proof}
+对固定 $j$ 令 $U=T\cup p(S)$。
+由 $F'_j$ 在 $T$ 外为零，左侧内和
+等于在 $U$ 上求和；由 $F_{e(j)+1}$
+在 $S$ 外为零，且 $p$ 是双射，
+同一个在 $U$ 上的和等于在 $p(S)$ 上求和。
+以 $y=p(w)$ 换元并应用权重等式，
+得 $\sum_{w\in S}a_0(w)F_{e(j)+1}(w)$。
+最后由 $j\mapsto e(j)+1$ 是从 $J$
+到 $\{1,\ldots,m\}$ 的双射换元，
+将系数2 分配至有限和即得结论。
+空集分支的和为零，同样适用。
+\end{proof}
+在 SmallTies.two\_sumTw\_eq\_Fo 中，
+$T=S_0.Tw$，$S=L.supp$，
+$p=D.plEq$，$e=eJ$；
+$a(y)=lw(y)\,ramw(y)$。
+$F'_j=N.F0(\cdot,j)$ 与 $F_l=L.F(l,\cdot)$
+的逐项等式就是 FTie，左侧零支撑由
+真实 Untwisted 的第二分量给出，右侧
+零支撑由 L.F\_supp 给出。lw\_plEq
+及 ramw\_plEq 给权重等式；SizeData2.sz
+的定义恰包含系数2。
+所以 $2FoOfR=L.Fo$ 是精确等式，
+不是用非负性估出的上界。此处不证明
+真实 FTie、Untwisted 或局部素位识别本身。
+
+\begin{proposition}\label{prop:linkdiv-hook-record-708}
+对固定 $1\le j\le m$ 及固定无限位标签，
+设 $p=(D.R.sigW(j))_1=k+j-1$。
+若实际 $a_i=DV.aPlusQ(D,j,\tau,i)$
+在 $0\le i<p$ 上为整数且
+$a_0\ge\cdots\ge a_{p-1}\ge1$，
+则源记录的 $apN_i=\operatorname{toNat}
+(\lfloor a_i\rfloor)$ 恰为 $a_i$。
+设 $\lambda=(a_0,\ldots,a_{p-1})$，
+其钩长积 $H_\lambda$ 满足
+\[
+ \log H_\lambda
+ =\sum_{i=0}^{p-1}\log\Gamma(a_i+p-i)
+ -\sum_{0\le i<l<p}\log(a_i-a_l+l-i).
+\]
+\end{proposition}
+\begin{proof}
+整数性及正性使 floor 与 toNat 都不改变
+该值。因序列已非增，源 insertionSort
+不改变 Young 图行长。直接引用经典
+钩长积公式（固定 Lean 源
+HookProducts.hookProd\_mul\_prod）：
+\[
+ H_\lambda\prod_{i<l}(a_i-a_l+l-i)
+   =\prod_{i=0}^{p-1}(a_i+p-1-i)! .
+\]
+所有差因子至少 $l-i\ge1$，阶乘均正，
+故钩长积正，可以对乘积取实对数。
+用 $\Gamma(n+1)=n!$ 即得公式。
+自然数表达式的截断减法在这些正性条件
+下等于整数差；不将零或负差送入对数。
+\end{proof}
+对应 RecBridgeNum.NumTieH 的
+apN\_cast、apN\_ge、apN\_anti、logHook\_eq。
+源中实际整数性由 DV.aPlusQ\_int；
+sigPar\_succ 先按 $i+1<k-1$、
+$i+1=k-1$、$i+1>k-1$ 三段使用
+真实交错条件，得相邻严格下降，
+整数性使下降至少1。再用 DV.aPlusQ\_eq
+得到 $a_{i+1}\le a_i$，由末项
+DV.aPlusQ\_last 与有限归纳得所有
+$a_i\ge1$。保留 $1\le j\le m$ 和
+真实权重间隙字段，不将它们作为任意
+Young 图的自动属性。经典钩长公式
+已直接引用，无需再证明组合学旁支。
+
+\begin{proposition}\label{prop:linkdiv-height-record-glue-708}
+设 NumRecTieH 的 datum、word、prime、
+del、eta 五项识别均成立。
+若真实 $h_A=SZbP$，并在每个
+$1\le j\le m$ 上有
+$h_B(j)=K_j$ 与 $h_X(j)=L_{6,j}$，
+则由同一记录构造的
+\[
+ h_u=SZbP+\sum_{j=1}^m K_j-\sum_{j=1}^m L_{6,j}.
+\]
+若同一无限位记录满足
+$hExpl6=h_u-meanLog(\kappa)$ 及
+$D.div.h(u)=hExpl6$，则
+$h_u-meanLog(\kappa)=D.div.h(u)$。
+\end{proposition}
+\begin{proof}
+先以 datum 等式替换整个记录，再以
+word 的异质等式运输依赖该记录的 Code，
+prime 识别同一个 $T$。此处不是将
+不同纤维的字直接视为同一类型。
+RecNums.ofNum\_hu 按定义给
+$h_A+\sum_j(h_B(j)-h_X(j))$。
+代入三个识别并拆分有限和得第一式。
+后两项等式直接合成给第二式。
+\end{proof}
+实际 hB\_eq 使用
+$\mathrm{Bool}\times HH(D)\simeq D.what_2.Tau$
+重编号 kerPlace 之和，保持 Del、
+La、$m^3N^2L$ 及相同 $Csz$；
+hX\_eq 使用
+\ref{prop:linkdiv-hook-record-708}
+的对数公式及 Lp\_eq，再按同一双射
+重编号。ofRecord\_hA 需要实际 hDel
+和 hEta。由此得到
+hnum\_of\_numRecTieH 的准确输入。
+hTie\_of 使用上一节全虚域的无限位
+共轭平均识别；$Z.kapR(\sigma)$
+必须是同一 $\kappa(v_\sigma)$。
+仅当这些识别和 Fm.h\_eq 实际供给时，
+才可使用 WordFacts 的高度项。
+RecBridgeMkF.DivisionPackageFace.ofOpen
+还需要真实 Pk.Zs、hRows、坐标同构、
+格框架、brTied、DivInputs0R、NprimeDef；
+其输出是 DivisionPackageFace，
+不是自动完成含 val2 的 DivInputsR。
+
+\begin{proposition}\label{prop:linkdiv-rhs-record-708}
+设 $x>1,\epsilon>0,C_{\rm abs}\ge1$，
+$A,a,L_a,m,B_0,N_c$ 均非负，
+$C\ge0$ 且 $C\ge50C_0+10,60c_e$。
+若源 NumRecTie 的九项识别使
+\[
+ r=M+(50C_0+10)AaL_a+
+      60c_e\,m x^\epsilon(B_0+N_c),
+\]
+则
+\[
+ r\le M+CAaL_a+
+       Cm(B_0+N_c)x^{C_{\rm abs}\epsilon}.
+\]
+\end{proposition}
+\begin{proof}
+$AaL_a\ge0$，故第一误差可放大系数至 $C$。
+$m x^\epsilon(B_0+N_c)\ge0$，第二误差
+也先放大系数至 $C$。再由
+$\epsilon\le C_{\rm abs}\epsilon$ 及 $x>1$
+得幂的单调性；由于
+$Cm(B_0+N_c)\ge0$，乘此量保持不等号。
+相加即得结论，不要求 $M$ 或 $r$ 非负。
+\end{proof}
+这对应 RecBridge.rhs\_le\_record，
+其中 $A=|D.host.TT|,M=L.MAIN(u)$。
+RBNum.numRecTie\_record 通过 rdTie
+及 mainTie 识别 La 与 MAIN，
+其余字段由同一 ofRecord 的定义给出。
+不允许改变 $L.Nc$、主项的素数 $T$
+或为每个字另选 $C$。
+
+\section{BridgeRowsF 的全族同一阈值与闭合量词}
+\label{sec:linkdiv-family-quantifiers-708}
+\begin{theorem}\label{thm:linkdiv-family-threshold-708}
+固定 $\epsilon,Fm,CH,C_{\rm abs}$，
+及实际族 Rw 和 BridgeRowsF。
+在 TuSize、DGamSize 及真实 DIVinN
+供给下，若 BridgeRowsF 的十字段
+具有源规定的存在量词，则
+linkDIVt\_of\_rowsF 所需的统一常数
+和统一阈值可取
+\[
+ \begin{split}
+ C&=\max(C_1,C_3,C_2,0),\\
+ X&=\max(x_1,x_3,x_H,x_2,x_5,x_b,x_r,
+          x_l,x_a,x_o,Rw.1,Fm.x1+1).
+ \end{split}
+\]
+结论在每个 $x\ge X$ 以及每个
+$i\in Fm.Ix(x)$ 同时成立。
+\end{theorem}
+\begin{proof}
+固定真实 DIVinN 见证后，由 pkg 先取
+$C_1,x_1$，由 hh 取 $x_H$。
+adm2、cut、c3、c2、c5、bu、rr、la
+分别给其阈值（c3 与 c2 还给 $C_3,C_2$）。
+这些存在量词均在全称 $x,i$ 之前。
+取上述有限最大值，对任意 $x\ge X$，
+有 $x>Fm.x1$ 以及 $x\ge Rw.1$。
+因而可在同一个 $x,i$ 上消去 pkg 的
+Nonempty 得实际包 $P$，所有字 $u$
+共同使用该包。adm2、cut 及
+Fm.nprimeDef 先给 val2 所需输入，
+随后 $P.wordFacts$ 给每个字的三个字段。
+因 $C\ge C_1$ 且 La 非负，
+WordFacts.mono 将其统一为 $C$；
+Compl3.mono 用 $C\ge C_3$，
+degree\_weight\_bound\_mono 用 $C\ge C_2$。
+其余字段取同一个 $x,i$ 的 hh、c5、bu、rr，
+ZeroAbove 来自已供给的真实
+weight-degree family。Fm.h\_eq 同样
+使用此 $x,i$，于是 linkDIV\_at\_words
+构造全部记录。整个过程不重选族或尺度。
+\end{proof}
+实际 BridgeRowsF 十字段即
+pkg、adm2、cut、c3、hh、c2、c5、
+bu、rr、la；Rw 的阈值及 Fm.x1+1
+另计，不当作第十一、十二字段。
+linkDIVt\_of\_rowsF 对第一个族前件
+使用匿名变量，对 DIVinN 使用 hN；
+不能由此推断上游 Closed 层可删除 TuSize。
+linkDIVt\_closedF 先从 Closed 的真实输入
+取得 $e_1>0$，固定 $0<e\le e_1$ 后
+取 $K$，再对任意符合 $\mathcal D$ 的
+$Fm,CH$ 及相同规模见证 hT、hG，
+取 $Rw(Fm,hc)$ 与 $hK$ 给出的
+BridgeRowsF，最后应用上述定理。
+量词顺序为 $e_1,e,K,Fm,CH$，
+其后才是依族常数及 $x,i,u$；
+不将依赖 $x,i,u$ 的上界冒充统一 $K$。
+此节只闭合该组装的逻辑和有限最大值，
+真实十字段、CutUp、DivInputsR 及
+Closed 的供给仍未得到无条件证明。
+
+\paragraph{终端反向审计。}
+本轮补足 NumRecTieH 的精确数值识别、
+FTie 的有限支撑搬移及统一族阈值，
+与已有 WordFacts、DivClausesR、
+LinkDIVt 十字段及终端全窗口归约接合。
+未引入 GRH、最右零点存在或目标非消失
+作为上述证明的前件。仍保留
+实际 FoldOK、GeoOne/Row0b、VWin 计数、
+MainX 的几何输入、DivInputsR 的真实构造
+及最终整除供给。引用经典钩长与 Gamma
+恒等式不代表深层供给已经独立验收。
+第211章反例的证明项隔离及完整
+Lean 传递依赖审计仍开放；
+终端 $H$ 尚未无条件闭合。
