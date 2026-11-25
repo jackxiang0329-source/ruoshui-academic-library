@@ -2753,3 +2753,39 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AbelianVarietyTheory/Proofs/InertiaEigenvalues/PeriodRingCoreCrystallineDeRhamInvariants.lean | ad807882d99e97567e355db64f2bb0ce94cf6552 |
 
 25 个不同文件的全文或关键段读取。当前容器实际检查：xelatex/latexmk 均在 /usr/bin，/mnt/data 无完整工程，git ls-remote 因 github.com DNS 失败退出128。实际工作流 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，push 路径匹配，matrix 编译 main 与 closure-main，但权限 contents: read，仅上传 Actions artifact，不提交 PDF 至 main。连接器 commit workflow 查询仅支持 PR 触发运行；无法由该查询证明 push 编译成败。本轮没有取得最新 PDF/log，未推送编译产物，不修改工作流或既有定时配置。
+
+
+## v0.188 — 单层 filtration 修正、圆盘下降及共同谱提取（2026-11-25）
+
+基于 v0.187。原第541–548章正文 [b136302](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b136302af9dbfe4bb6d52a1dd0a288d7993e6052)，blob 993a966ce2b4789060cd46bd9e0c5f48967be2dc，新增8244字符，保持8编号章、163个唯一标签；新增环境配对与内部引用静态检查通过。未新增文件或编号章。
+
+- prop:bk-root-lift-548：在 S[1/ell]/(E^n) 用特征零可分性、Bezout 及幂零理想简单根 Hensel 提升，取共同分母 m 给 q≡ell^m X mod E、E^n|P_{ell^m}(q)。两棱柱映射在 Witt 常数和模 I 一致、简单根导数可逆时由唯一性得 mod I^n 同余，清分母回整环。实际截面及映射相容仍须核对，不从同一多项式直接断言同余。
+- prop:bk-pid-lattice-548：S 是二维正则局部 UFD，反演 ell 后为至多一维 Noether UFD，故 PID。满秩子模 L=YR^m+E^nR^d 的基给三项矩阵恒等式；对 Q_b,R_b,Q'_b,X'_b 取共同分母 h，c=2h；不把 S 本身当 PID，也不宣称跨层统一。
+- prop:bk-modif-fil-548：输入 UC beta=I、U 的下界 −N、UC 各列 k_i、beta 各行 −k_i；s−ell^h C∈Fil^{2N}，Y=s diag(E^{N−k_i})，由 X=YQ+E^{2N}R_0 得 UX∈Fil^N；由 X'Y=E^{2N}Q' 得 ell^h X'C 各列至少 N+k_i，再以 U'=C beta 得 X'U'∈Fil^N。ell 在 BdR+ 为单位。有限带 filtration 不变列生成性须由真实比较供给。
+- prop:bk-prism-nopole-548：商 B/(f(E)^{2N}) 中 g(X)=g(s)DVg(Q)，ell^a g(s)=ell^a f(s)，ell^cf(s)D=f(X)f(Q')，f(X')f(X)=0；故 ell^{a+c} f(X')g(X)=0，得到无极点整除。a 仅对固定 f,g 的有限矩阵项统一。
+- prop:bk-period-integral-fil-548：标准圆分周期局部化识别下先取 N0 清有限矩阵的 t 分母，N≥N0；Z=t^N U、Z'=t^N U' 在 Acris，乘积/Frobenius/Galois 等式由单射下降；UX、X'U'∈Fil^N 给 ZX、X'Z'∈Fil^{2N}。真实局部化及比较映射仍须识别；不可提高 N 后沿用旧 X 的 2N 字段。
+- prop:bk-disc-fil-548：固定 m 的统一 h 由 C.j_cris.bdd(m)，y=s_r+ell^r z_r，取 a_r∈A 代表 ell^h j(z_r) mod Fil^m，得 ell^h s_r+ell^r a_r=E^m w_r；gamma 与 psi 在 A0 一致，范数误差≤2 ell^{-r}。主理想 E^mD 闭则下降，再除单位 ell^h。闭像来自真实范数等式 ||Ev||=rho_0^{degE}||v||，不能由连续性直接推出。实际范数、gamma 有界性及统一 h 未验收。
+- thm:geo-joint-projector-548：W_b=sum_w T_bw im u_b，词上交换性给 W_b 上交换；伴随标量的有限维交换代数 D⊂C×prod End(W_b)，字符 chi 的 Artin 局部分解幂等元 e，chi(e)=1，局部极大理想幂零。用有限词多项式 s 表示 e；若 s(T_b)u_b≠0，则 e_b W_b 非零，交换幂零族的共同特征向量具有指定 theta。J 可无限，D 有限维。目标谱不存在时全部 e_b 可为零，故实际 PHodgeEig 非零性是独立义务。
+- lem:geo-hodge-coeff-548：逐点多项式恒等式、h 单射、c≠0 给 h(i)≤d 且 t_{h(i)}=(-1)^{h(i)}c；交错迹非零至少一非零算子，接共同谱投影。HExpInj、GroupTop 的非零 c、SpecConj、OccOf 仍待验收；PUnifBound 的统一阈值由有限嵌入置换、有限索引与至多两种 Hodge 指数向量取得。
+- II/V 复核原第701–708章 blob f5e1f733b4d0977c3c183ce9705e36a27a8e03a5：Wire4F 的实际选择/统一常数已在原章，arithClause_rec、hd、MainX、FamilyAllConditions 及真实评价四项仍待证明；本轮未修改该章，不将局部周期/谱论计作 II/V 解析闭合。FoldOK、FinXC、LinkDIVt 的真实对象与统一估计保留。
+- 验收：I仅逻辑归约，II–V 未整体闭合，H 未无条件证明。第211章证明项隔离与独立 Lean 内核重放仍未完成。下一步仅查圆盘实际范数、有界延拓、Seed 到 WSeed、GroupTop 非零谱及 II/V 共同估计，禁止把假设包装当完成。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AcrisFilDvdEisensteinPowOnDisc.lean | de38de77c26c8fcc4f90bbab6a8bd918073540b1 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsModificationOfFiltration.lean | 3278237a177b5597c0e8b7f2d52762becd6f8351 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBdRPlusLatticeGeneratorsDdR.lean | 105d56984536fa811e74678a3925d23c40c2a050 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BcrisPeriodMatrixOverAcris.lean | aee601de785432f607b94c568fdc68fe509aa873 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/PEigOf.lean | 9a1f769f15c5e6a5ec8164e7e9baee0955ad18c5 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/PCoeffOcc.lean | 0de0c7c6b016c4908f43adde02ebe9c1fdc4573b |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/PUnifBound.lean | 606d140f2437ba5ed93ebe1dfccd386c4f95cb20 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinEisensteinLatticeBasis.lean | d7e995e84373962506074eaa3c851ba0fb75ebbc |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinChangeOfBasisNoPoleAtE.lean | a0d96e8a370c1572199e12de1996f356665a471f |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinLiftCompatibleBdRPrisms.lean | d79f1a7309887bd54c4bb434d80a1bc228b2639f |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ProjectiveAutomorphicHecke/PProjOne.lean | 16b20806f1ac8d8097e95c843617b53ffec40953 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsApproxRootEisensteinAwayPrime.lean | a6d846cf0298c0624ee655a8274d3d42fb07c886 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsPrincipalIdealRingWittPowerSeriesAwayPrime.lean | 921b2713172cce7cd65705b8723d9e9ce40c3e90 |
+
+13 个不同源文件全文或关键段读取。本轮实际运行容器检查：xelatex/latexmk 存在、/mnt/data 无工程，git ls-remote 因 DNS Could not resolve host: github.com 退出128。工作流 grh-closure-tex.yml 仍为 contents: read、push 后编译两个入口并上传 artifact；仓库 PDF 搜索无结果，不能认定不存在所有二进制文件，但未找到可安全覆盖路径。遵守不增文件，本轮未创建二进制文件或改动工作流，未取得可验证 PDF/log。既有定时任务未修改。
