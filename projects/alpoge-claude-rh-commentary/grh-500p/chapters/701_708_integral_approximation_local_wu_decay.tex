@@ -218,3 +218,241 @@ Fact 实例及 BesselMapUniq 输入。不能省掉这些量词。
 未重读原 PDF、未独立 Lean replay、公理审计
 或 XeLaTeX 编译；KerSide、hpin、分歧秩、
 CutUp/adm2 等传递义务仍待精确定位。
+
+
+\section{局部复现标量的严格消去及权间隙的定量核验}
+\label{sec:local-scalar-gap-708}
+本节补足第706章的非零标量归一化，并区分真实局部
+离散系列矩阵系数衰减与 Bessel 模型存在、唯一性。
+固定源 CompanionTheory 的 LocScalar、LocalUniquenessReduction，
+及 ReciprocityTheory 的 CoefLoc、CoefLocGap、CoefWeightedG、
+CoefIntVG、CoefDec。
+
+\begin{lemma}\label{lem:quot-right-invariant-708}
+设 $G$ 为二可数局部紧幺模群，$S$ 为闭子群，
+$\mu$ 为 $G$ 的 Haar 测度，$\eta$ 为 $S$ 的 Haar 测度。
+设实际商积分见证 $\nu$ 满足 Weil 公式
+\[
+ \int_G F\,d\mu=\int_G\int_S F(sx)\,d\eta(s)d\nu(x)
+\]
+对非负可测 $F$ 成立，且有可测 $\beta\ge0$ 使
+$\int_S\beta(sx)d\eta(s)=1$ 对每个 $x$ 成立。
+则对任意左 $S$ 不变非负可测 $F$ 及 $g\in G$，
+\[
+ \int F\,d\nu=\int F\beta\,d\mu,\qquad
+ \int F(xg)d\nu(x)=\int F\,d\nu.
+\]
+\end{lemma}
+\begin{proof}
+第一式是对 $F\beta$ 使用 Weil 公式并提出纤维常数。
+第二式的左边由第一式等于
+$\int F(xg)\beta(x)d\mu(x)$，
+用 $G$ 的右 Haar 不变性等于
+$\int F(y)\beta(yg^{-1})d\mu(y)$。
+再使用 Weil 公式与 $\beta$ 的归一化（在 $xg^{-1}$ 处），
+得到 $\int F\,d\nu$。全部积分非负，可为无穷。
+若源 $\eta=c\eta_0$，$0<c<\infty$，
+以 $\beta=c^{-1}\beta_0$ 归一化，结论不变。
+\end{proof}
+对应源 quot\_bruhat、quot\_rightInv。
+真实归一化 $\beta_0$ 来自 QPK.locPack\_of，
+这里不从任意 $\nu$ 推出 Weil 公式。
+密度测度 $\nu'=\beta\mu$ 只对左不变函数复现商积分，
+不宣称 $\nu'=\nu$ 或 $\nu'$ 对所有右平移不变。
+
+\begin{theorem}\label{thm:local-scalar-idempotent-708}
+在引理 \ref{lem:quot-right-invariant-708} 条件下，
+设 $W:G\to V$ 连续（$V$ 为有限维复 Hilbert 空间），
+$\|W\|$ 左 $S$ 不变，
+$0<L=\int\|W\|^2d\nu<\infty$。
+设 $P\in L^1(G,\mu)$ 连续，且对每个 $y$
+有绝对可积的卷积等式
+\[
+ (P*P)(y)=\int P(g)P(g^{-1}y)d\mu(g)=P(y).
+\]
+若对每个 $x$，$\int P(g)W(xg)d\mu(g)$ 绝对可积
+且等于 $cW(x)$，$c\ne0$，则 $c=1$。
+\end{theorem}
+\begin{proof}
+令 $\nu'=\beta\mu$。由上一引理，
+$\int\|W(xy)\|^2d\nu'(x)=L$ 对每个 $y$ 成立，
+因为该函数仍左 $S$ 不变。因此 Cauchy--Schwarz 给
+$\int\|W(x)\|\|W(xy)\|d\nu'(x)\le L$。
+源采用较宽界 $2L$；两者均足够。
+定义非负可测
+\[
+ A(x)=\int_G\int_G |P(g)P(h)|\,\|W(xgh)\|\,d\mu(h)d\mu(g).
+\]
+利用 Tonelli 与上述统一界，
+\[
+ \int\|W(x)\|A(x)d\nu'(x)
+ \le L\|P\|_1^2<\infty.
+\]
+这里 $\nu'$ 可取源的 $\sigma$ 有限密度版本；
+若归一化密度有无穷值，则其纤维积分为1
+及 Weil 公式保证 $\beta$ 有限 $\mu$-几乎处处，
+改为有限版本不改变积分，继而由 $\mu$ 的
+$\sigma$ 有限性得到 $\nu'$ 的 $\sigma$ 有限性。
+因 $L>0$，存在 $x_0$ 使 $W(x_0)\ne0$ 且 $A(x_0)<\infty$：
+否则正测度的 $\{W\ne0\}$ 上被积函数无穷，与有限性矛盾。
+在该点双卷积 Bochner 绝对可积。先按 $h$ 积分再按 $g$，
+标量复现两次给
+\[
+ \iint P(g)P(h)W(x_0gh)d\mu(h)d\mu(g)=c^2 W(x_0).
+\]
+另一方面映射 $(g,h)\mapsto(g,gh)$ 保持乘积 Haar
+（固定 $g$ 的左平移，非负 Tonelli），
+故同一双积分等于
+\[
+ \int\left(\int P(g)P(g^{-1}y)d\mu(g)\right)W(x_0y)d\mu(y)
+ =cW(x_0).
+\]
+消去非零向量得 $c(c-1)=0$，由 $c\ne0$ 得 $c=1$。
+不要求 $W$ 在全群上有界，也不在没有绝对控制的
+任意点直接交换双积分。
+\end{proof}
+真实 $P_v(g)=d_v\overline{\langle w,\sigma(g)w\rangle}$，
+$\|w\|=1$，$d_v>0$ 为同一 Haar 归一化的形式度。
+Schur 正交关系给
+$\int P_v(g)P_v(g^{-1}y)d\mu(g)=P_v(y)$：
+内积第二变量线性时，令 $a(g)=\langle w,\sigma(g)w\rangle$，
+$a(g^{-1}y)=\langle\sigma(g)w,\sigma(y)w\rangle$，
+正交公式给 $\int a(g)a(g^{-1}y)=d_v^{-1}a(y)$，
+取共轭并乘 $d_v^2$ 即得；绝对可积来自两个
+平方可积系数的 Cauchy--Schwarz（幺模及反演保测）。
+因此在实际形式度正交、$P_v\in L^1$、QuotWit
+及第705--706章条件下，真实 LocScalarStep 已有纸面证明，
+第706章非零标量可归一为1。不能从全局张量复现直接
+断言每个局部标量为1而跳过上述幂等性。
+
+\begin{proposition}\label{prop:cayley-gap-708}
+设 $k\ge1,r\ge0,n=2r+k+1,R=r+1$，
+Cayley 签名为前 $k-1$ 个正号，后 $2R$ 个正负交替号，
+从正号开始。令 $\lambda=(v_0,\ldots,v_{k-2},
+-b_0,\ldots,-b_{2R-1})$ 严格递减。
+源 GapBig 供给整数 $t\ge n+5$，
+$M=n+2Rt$，及每个相邻差
+\[
+ b_{j+1}-b_j>h:=2M^3+t+3 .
+\]
+则异号坐标的权差绝对值至少 $h$。
+记 $p,q$ 为正负指标，$q_0=\min(p,q)$，
+$N=4n^2\sqrt{2R}$。有
+\[
+ npq+1<h,\qquad
+ 8\sqrt{2q_0}(N+2nq_0)<h .
+\]
+\end{proposition}
+\begin{proof}
+后段不同指标之差为相邻差的有限和，绝对值大于 $h$。
+前段只有正号；其与负号的后段 $j$（奇数，$j\ge1$）
+的权差为 $v_i+b_j> -b_0+b_j>h$，
+使用严格递减性及相邻差。前段为空亦成立。
+$q=R,p=n-R$，故 $q_0\le R\le n$。
+$npq\le n^3\le M^3$，第一阈值成立。
+因 $\sqrt{2R}\le2R$，
+\[
+ 8\sqrt{2q_0}(N+2nq_0)
+ \le64 n^2R+32nR^2\le96 n^2R.
+\]
+由 $t\ge n+5$ 得 $M\ge3n$ 及 $M\ge10R$；
+所以 $96n^2R\le 2(3n)^2(10R)\le2M^3<h$。
+本证明保留源 $t$ 的量词及严格不等号。
+\end{proof}
+恢复 CoefLocGap.cayley\_weight\_gap（实际 $k\ge1$ 由
+D.R.m\_add\_three\_le\_k 保证），不是将所有相邻
+Harish--Chandra 权差都误称为 GapBig 的大间隙。
+
+\begin{proposition}\label{prop:coef-dec-weight-708}
+在真实极分解 $g=k\exp X$（$X$ Hermitian）的坐标下，
+令 $\rho=\|X\|_{\rm HS}$，$q_0\ge1$，$c_0=\sqrt{2q_0}$。
+若真实最低型矩阵系数 $a(g)$ 满足
+$|a(g)|\le1$ 及源 CoefDec 的估计
+\[
+ |a(g)|\le\exp[-(h/8)\min(\rho^2,\rho/c_0)],
+\]
+则对 $\rho\ge1$ 和 $N\ge0$，
+$|a(g)|\|g\|_{\rm op}^N\le\exp[-(h/(8c_0)-N)\rho]$。
+若真实积分域的径向体积增长满足
+$\mu\{\rho\le R_0\}\le C e^{2nq_0R_0}$（$R_0\ge1$，
+或等价的源 IntegrVGA 衰减积分接口），
+且 $h>8c_0(N+2nq_0)$，则加权系数可积。
+\end{proposition}
+\begin{proof}
+$c_0\ge1$，所以 $\rho^2\ge\rho/c_0$ 当 $\rho\ge1$。
+由谱定理 $\|g\|_{\rm op}=\|\exp X\|_{\rm op}
+\le e^{\|X\|_{\rm op}}\le e^\rho$，得第一结论。
+令 $\delta=h/(8c_0)-N>2nq_0$。
+将径向外部划为整数环带 $j\le\rho<j+1$，
+其积分至多 $C e^{2nq_0}e^{-(\delta-2nq_0)j}$，
+几何级数收敛。内部由连续有界及有限体积可积。
+若 $q_0=0$，实际酉群紧，算子范数为1，
+直接用 $|a|\le1$ 和紧集 Haar 有限，无需除 $c_0$。
+\end{proof}
+源 CoefWeightedG.coefWeightedN 调用 CoefIntVG 的
+integrable\_opPow\_of\_dec；后者使用 IntegrVGA 的实际
+径向积分结论，并不在该文件直接证明上述体积增长式。
+CoefDec.coef\_dec\_of\_isDS 用 HW.kType\_exists、
+S7.psiExists、exists\_isPsiFor、anyF 将最低型系数
+识别为 $j^*\sigma(g)j$ 的矩阵元：
+若 $j$ 等距且 $w=jv,\|v\|=1$，则
+$|\langle w,\sigma(g)w\rangle|\le\|j^*\sigma(g)j\|$。
+其指数衰减依赖真实 Casimir 系数估计，仍待独立证明。
+因此本命题是明确的积分充分条件，结合
+命题 \ref{prop:cayley-gap-708} 消除数值阈值，
+但不宣称已证明 CoefWeightedLoc 的全部上游。
+
+\begin{proposition}\label{prop:bessel-proportional-transfer-708}
+在源 besselUniq\_core 的实际 BesselOfW、
+UniqGap 条件下，两个局部连续非零平方可积、
+已归一化复现的函数 $W,W_0$，
+若由同一最低型光滑向量 $w$ 表示为
+$W(x)=B(\sigma(x)w), W_0(x)=B_0(\sigma(x)w)$，
+则 $W=a'W_0$，$a'\ne0$。
+若模型坐标变换 $C:G\to G_B$ 为闭嵌入群同构
+（或同构到闭像），实际函数坐标 $T$ 满足
+$T(xg)=T(x)C(g)$，且 $\mu_B=C_*\mu$，
+则 $W_0$ 的紧支撑复现核可运输给 $W$。
+\end{proposition}
+\begin{proof}
+UniqGap 给 $(a,b)\ne(0,0)$，在光滑向量上
+$aB+bB_0=0$。光滑向量空间在 $\sigma(x)$ 下稳定。
+若 $a=0$，则 $b\ne0$ 强迫 $W_0$ 在全部群上为零，
+矛盾。故 $a'=-b/a$，并且 $W\ne0$ 给 $a'\ne0$。
+若 $\alpha_B$ 在紧集 $\Omega_B\ni1$ 外为零，
+则 $\alpha=\alpha_B\circ C$ 在紧集
+$C^{-1}\Omega_B$ 外为零（闭嵌入的紧原像性质），
+可测且保持原范数上界。由推前测度、相容乘法及
+$W(x)=a'W_0(T(x))$，绝对积分有限且
+\[
+ \int\alpha(g)W(xg)d\mu(g)
+ =a'\int\alpha_B(h)W_0(T(x)h)d\mu_B(h)=W(x).
+\]
+若商测度实际满足 $\nu_B=c_S^{-1}T_*\nu$，
+$0<c_S<\infty$，以及高度比较
+$\nu_{\rm ht}(x)\le K\nu_{B,\rm ht}(T(x))$，
+$N\ge0$，则
+\[
+ \int\|W(x)\|\nu_{\rm ht}(x)^N d\nu(x)
+ \le |a'|K^N c_S
+ \int\|W_0(y)\|\nu_{B,\rm ht}(y)^N d\nu_B(y).
+\]
+这保留正确的 $c_S$ 而非 $c_S^{-1}$；
+实际 $K=\|Q_m\|_{\rm op}\|B_0\|_{\rm op}$。
+若真实目标指数小于模型指数，使用实际高度 $\ge1$
+降低幂次。
+\end{proof}
+源 locUniq\_gen 用 $C(g)=B_0gP_0$、
+$T(x)=Q_i xP_0$；$B_0=P_0^{-1}$、
+$Q_i=Q_m^{-1}$，故乘法相容。
+实际 $W_0$ 由 WlocExists 提供，不能由抽象唯一性构造。
+本节读取的 BesselNVGapPf.besselNVGap 明确是
+\texttt{[Fact BesselNVGap]} 下的 \texttt{Fact.out}；
+CompanionTheory 中同名 holds 不能单凭名字视为
+无条件证明，须追踪其 import 的实例来源。
+真实 WlocExists 由 scWlocExists 调用 nilpotent\_chart\_exists
+与 HCReprodDSm；BesselOfW、UniqGap、GapOK 的传递
+来源及实际 Casimir 衰减仍须核验。
+本节已消除局部复现标量 $c=1$ 的独立推导及
+精确权间隙、坐标运输的数学义务，
+尚不能删除 FoldOK 的局部存在、唯一性和衰减前提。
