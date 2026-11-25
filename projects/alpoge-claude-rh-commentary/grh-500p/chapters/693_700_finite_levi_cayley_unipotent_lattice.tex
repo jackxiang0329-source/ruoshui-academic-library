@@ -1058,3 +1058,298 @@ ChiTrivialC、WfrSpan、LeviTens、FundExistsC、OOIntAllC
 全部上游无条件闭合。下一轮应直接证明 RatMem 的
 统一分母及真实格子离散性，并核验上述字符与基本域输入，
 不再重复换元或正规形。
+
+
+\section{轨道格子的统一分母与非相关字符的显式消失}
+\label{sec:ratmem-orbit-700}
+本节直接核查上一节余紧覆盖所需 RatMem，而不将
+Cayley 有理点与格子成员混同。采用内积第二变量线性。
+固定源 \texttt{RCocompactPfMemSteps} 及其五个 Mem 子接口、
+\texttt{ConcreteLevelAdelicSubset}、
+\texttt{NilradicalLatticeZMemSpan}、
+\texttt{NonRelCharCHolds}。所有分母均允许依赖固定真实轨道、
+两格子和代表，但在选择矩阵 $Z$ 前已经固定。
+
+\begin{lemma}\label{lem:orbit-lattice-den-700}
+设 $E$ 为数域，$O=\mathcal O_E$，$\Lambda\subset E^n$
+为有限生成、张成全空间的 $O$ 模。
+存在正整数 $p,q$ 满足
+$pO^n\subseteq\Lambda\subseteq q^{-1}O^n$。
+若 $g,g^{-1}$ 的差矩阵 $g-1,g^{-1}-1$ 均属于
+$pq M_n(O)$，则 $g\Lambda=\Lambda$。
+\end{lemma}
+\begin{proof}
+对有限个生成向量清除所有坐标分母得 $q$；
+由张成性将每个标准基向量写成有限个生成向量的
+$E$ 线性组合，再清除所有系数分母得 $p$。
+清除分母只用 $E=\mathbb Q O$：对任意代数数，
+乘其整系数最小多项式的非零首项系数即成为代数整数。
+于是对 $v\in\Lambda$，$(g-1)v\in pO^n\subseteq\Lambda$，
+故 $g\Lambda\subseteq\Lambda$；对 $g^{-1}$ 同理，
+反向包含随即成立。零维时取 $p=q=1$。
+\end{proof}
+这给源 \texttt{lat\_pres} 的格子上下尺度机制。
+必须同时证明逆矩阵的条件；仅有前向包含不足以推出相等。
+
+\begin{proposition}\label{prop:ratmem-den-700}
+给定真实双曲框的基变换 $B$（源 Bm）及逆 $B^{-1}$，
+取 $b\ge1$ 使 $bB,bB^{-1}$ 为整矩阵。
+对两格子 $\Lambda_i$ 取引理 \ref{lem:orbit-lattice-den-700}
+的 $p_i,q_i$，令 $d_i=2b^2p_iq_i$。
+固定实际代表矩阵 $M$，令 $G=B^{-1}MB$，
+取 $c_0\ge1$ 使 $c_0G,c_0G^{-1}$ 整。
+则可统一取
+\[
+ d=c_0^2d_1d_2 .
+\]
+对任意 $Z\in dM_n(O)$ 同时满足
+$Z\in F^1$、$G^{-1}ZG\in F^1$、
+$Z^*J_B+J_BZ=0$，其中 $J_B=B^*JB$、$J$ 为原 Gram，
+相应 Cayley 有理等距算子及其代表共轭分别保持两格子。
+\end{proposition}
+\begin{proof}
+沿第695章记 $C(Z)=1+Z\sum_{j=0}^{m-1}(Z/2)^j$，
+$m=2r_S+2$，因 $F^m=0$，这是有限 Cayley 多项式。
+若 $Z=d_i A$、$A$ 整，则 $Z/2$ 整，故
+\[
+ B(C(Z)-1)B^{-1}
+ =2p_iq_i(bB)A
+       \left(\sum_{j=0}^{m-1}(Z/2)^j\right)(bB^{-1})
+ \in p_iq_i M_n(O).
+\]
+对 $-Z$ 同式；$C(-Z)=C(Z)^{-1}$，故由引理稳定
+$\Lambda_i$。源 \texttt{memLatOf\_holds} 正用
+$2cm_B^2$；此处把该 $c$ 取作 $p_iq_i$ 即可。
+由 $M^*JM=J$ 及 $J_B=B^*JB$，$G^*J_BG=J_B$。
+因此 $Z'=G^{-1}ZG$ 仍斜 Hermitian，且
+$C(Z')=G^{-1}C(Z)G$（有限多项式逐项共轭）。
+若 $Z=dA$，
+\[
+ Z'=d_1d_2(c_0G^{-1})A(c_0G)\in d_2M_n(O).
+\]
+而 $Z\in d_1M_n(O)$。分别应用上述格子证明得
+$n\Lambda_1=\Lambda_1$、
+$(M^{-1}nM)\Lambda_2=\Lambda_2$，
+其中 $n=B C(Z) B^{-1}$。斜条件与第695章保证 $n$
+等距可逆；其共轭亦然。
+\end{proof}
+
+\begin{proposition}\label{prop:orbit-pattern-700}
+采用真实 \texttt{UnipBasis.lvk}：
+$e_a$ 的等级为 $a+1$，中间空间 $W_0$
+（包含末向量 $z$）等级为 $r_S+1$，
+$f_a$ 的等级为 $2r_S+1-a$，$0\le a<r_S$。
+双曲框分解 $V=X\oplus W_0\oplus X^\vee$，
+$W_0$ 与双曲框正交，$h(e_a,f_b)=\delta_{ab}$。
+则等距矩阵 $g$ 满足 InN，当且仅当 $g-1\in F^1$
+（在该框坐标中）。其斜 Hermitian Lie 代数满足
+相同的 $F^1$ 模式与幂零性。
+\end{proposition}
+\begin{proof}
+$F^1$ 的矩阵只把每个等级送到严格较低等级。
+故对 $e_a$ 差分进入早先的 $e$ 张成空间，
+对 $X^\perp=X\oplus W_0$ 差分进入 $X$，
+特别 $z$ 差分进入 $X$。这是 InN 三条件。
+反向：前两块的列已由这些条件确定，
+只需核验 $f_a$ 列在 $X^\vee$ 的系数。
+$g|_X$ 为单位上三角矩阵，故 $g^{-1}|_X$ 同样。
+由 $h(e_b,g f_a)=h(g^{-1}e_b,f_a)$，
+当 $b<a$ 时为0，当 $b=a$ 时为1，
+当 $b>a$ 时可以非零。因此 $(g-1)f_a$ 的 $f_b$
+系数只可能在 $b>a$ 时非零，其等级严格低于 $f_a$；
+$X,W_0$ 的等级亦较低。故为 $F^1$。
+对斜 Hermitian Lie 元 $Y$，用
+$h(e_b,Yf_a)=-h(Ye_b,f_a)$ 得同样结论，
+包括对角系数为0。Lie 定义的 $Y(X^\perp)\subset X$
+也覆盖 $z$。反向则由模式直接得 Lie 旗标条件。
+等级和对偶配对的反对角性给第695章的伴随保持各层：
+非零 Gram 项的等级和恒为 $2r_S+2$，
+逆 Gram 亦然（中间块非退化），故确切适用上一节
+命题 \ref{prop:cay-cover-700}。零旗标时只有中间块，
+$F^1=0$、InN 仅恒等元，Lie 元为0。
+\end{proof}
+此处 $W_0$ 是 \texttt{UnipBasis.Wsub} 而非正定 $k$ 维
+WfrSpan；不能误把负末向量从分级的中间块删去。
+
+\begin{theorem}\label{thm:ratmem-700}
+在源 HidaSetting 的真实坐标、双曲框、两满格子与
+代表 RatLink 条件下，RatMem 的五个子接口可由上述
+有限代数与有理点的对角嵌入构造，且
+上一节所需轨道群具有余紧有理格子。
+\end{theorem}
+\begin{proof}
+令 $Z$ 满足 RatMem 的模式、斜条件与固定整倍数条件。
+由命题 \ref{prop:ratmem-den-700} 构造 $n$ 及
+$m=M^{-1}nM$ 为有理等距矩阵；通过实际 crd 坐标
+的线性同构即为原空间线性等距自同构，
+恢复 \texttt{MemIsomOf}。模式命题
+\ref{prop:orbit-pattern-700} 给两套 NLam 的旗标及正交补字段，
+恢复 \texttt{MemFlagOf}；分母命题给 \texttt{MemLatOf}
+和 \texttt{MemConjOf}，两格子相等而不只是单向包含。
+有理等距元的对角嵌入给实际 adelic 点 $x$：
+各无限位矩阵为 $P_v^{-1}\phi_v(n)P_v$，
+其有限位为同一有理矩阵的有限 adele 像。
+有理矩阵及逆只在有限多个素理想处有分母，
+故确为受限直积中的点，等距方程在每一处仍成立。
+坐标字典 $B_v=P_v^{-1}\phi_v(B)$ 给
+$B_v^{-1}x_vB_v=\phi_v(C(Z))$，
+即 \texttt{MemPtOf} 的精确 Mv 等式；
+RatLink 所用矩阵是同一个 $n$，并非逐位选择见证。
+源 \texttt{ROinf} 的成员定义是存在该 $x,n$，
+且 $n\in NLam(\Lambda_1)$、
+$t.lin^{-1}nt.lin\in NLam(\Lambda_2)$。
+上述五项正好给出此见证，故 $x_\infty\in ROinf$。
+固定 $d$ 不依赖 $Z$，恢复 \texttt{ratMem\_of}。
+由上一节 RatApprox 与有限层 Cayley 覆盖及
+命题 \ref{prop:orbit-pattern-700}，得 $R=\Gamma C$。
+这里实际坐标、基变换、两格子及等距代表来自
+HidaSetting、Full.rowsOK、GTerm.rep 的字段；
+定理不另外构造这些全局对象。
+\end{proof}
+
+\begin{proposition}\label{prop:ro-discrete-fund-700}
+设 $\Gamma$ 为上述真实有理轨道群的无限位像，
+其有理矩阵保持固定满格子 $\Lambda$。
+则 $\Gamma$ 在 $G_\infty$ 中离散、闭且可数，
+并存在可测严格左基本域 $\Omega\subset G_\infty$。
+\end{proposition}
+\begin{proof}
+取 $E$ 基 $l_1,\ldots,l_n$ 属于 $\Lambda$（从有限生成集
+中择基），并取 $q$ 使 $q\Lambda\subseteq O^n$。
+对任意格子保持元 $n$，$q(n-1)l_j\in O^n$。
+在无限位用 $P_v$ 消去基变换，对所有有限个 $v,i,j$
+要求其相应坐标的绝对值严格小于1。
+这是包含恒等元的开条件。
+若某坐标为非零代数整数 $\alpha$，
+因 CM 域所有嵌入由这些 $v$ 与共轭配对得到，
+\[
+ 1\le |N_{E/\mathbb Q}(\alpha)|
+   =\prod_v|\phi_v(\alpha)|^2<1 ,
+\]
+矛盾。故全部坐标为0，$n$ 固定一组基，$n=1$，
+其无限位像也为恒等。于是单位隔离，左平移给离散。
+离散子群在 Hausdorff 群中闭：取单位邻域 $U$
+使 $U^{-1}U$ 与子群仅交于1，每个 $xU$ 至多含
+一个子群元；若 $x$ 在闭包中，该唯一元即为 $x$。
+数域可数，故有理矩阵集及其像可数。
+对 $G_\infty$ 选可数开覆盖 $U_j$，每个 $U_j$
+与其非平凡 $\Gamma$ 左平移不交（在每点取小邻域，
+用二可数性取子覆盖）。令
+\[
+ \Omega=\bigcup_j\left(U_j\setminus
+                 \bigcup_{i<j,\gamma\in\Gamma}\gamma U_i\right).
+\]
+它是 Borel 集，且每条轨道恰取一代表：最早命中的
+$U_j$ 至多含一个轨道点。故 $\gamma\Omega$
+两两不交且覆盖全群。这正是 IsSFund。
+不要求 $\Omega$ 在全 $G_\infty$ 上有有限测度；
+只有其与 $R$ 的交具有有限正 Haar 质量。
+\end{proof}
+恢复 \texttt{ROsub\_discrete,roDiscreteC\_holds,
+fundExistsC\_holds}。结合定理 \ref{thm:ratmem-700}
+及上一节 Haar 引理，真实 $\Gamma\backslash R$
+的余紧性、离散性与严格基本域均有纸面证明。
+不得由此自动推出 OOIntAllC 的 Whittaker 积分可积性。
+
+\begin{proposition}\label{prop:nlam-transport-700}
+有理 NLam 元的实际 RatLink 无限位分量属于 Ninf；
+有限位分量属于 Nfin。特别 $\Gamma\subseteq R$。
+\end{proposition}
+\begin{proof}
+旗标差分的向量线性关系由坐标嵌入及 RatLink 保持。
+末向量 $z\in X^\perp$，故其差分进入 $X$，
+不必另列为有理 NLam 的独立字段。
+对于正交补条件，给任意系数扩张后的向量 $y$，
+写成有理坐标基的线性组合；每个有理向量 $w$
+先修正为 $w_0=w-\sum_a h(e_a,w)f_a$，
+则 $h(e_b,w_0)=0$。扩张后的同一分解给
+$y=y_0+\sum_a h(e_a,y)f_a$；
+当 $y\perp X$ 时，末和为0，$y_0$ 为有理正交补的
+扩张线性组合。故差分仍进入 $X$ 的扩张张成空间。
+这适用于复数域及有限 adele 系数环：只用标准基、
+双曲配对为1、有限和及线性扩张，不使用环上的域秩定理。
+由 RatLink 的两组群同态与代表共轭，
+源 \texttt{nLamNinf\_holds,nLamNfin\_holds}
+对原旗标和代表运输的旗标同时成立，故 $\Gamma\subset R$。
+\end{proof}
+
+\begin{proposition}\label{prop:psi-nonrel-700}
+给定真实旗标根坐标与正整数 $g_0=X.B.g$，
+无限位字符在 Ninf 上连续、乘法且单位模。
+若真实轨道不 relevant，则存在 $r\in R$
+使组合字符 $\chi(r)=-1$。
+\end{proposition}
+\begin{proof}
+令 $v_a=e_{a+1}$（末项取 $z$），
+$c_a(g)=h(f_a,gv_a)$。由 $h(f_a,v_a)=0$，
+可用 $g-1$ 代替 $g$。
+展开 $(gh-1)v_a=(g-1)v_a+(h-1)v_a+
+(g-1)(h-1)v_a$，第三项属于 $X_a$，
+因第二项在 $X_{a+1}$、第一层下降。与 $f_a$ 配对为0，
+故 $c_a(gh)=c_a(g)+c_a(h)$。
+源 $\psi$ 为各无限位
+$\exp(2\pi i\sum_a(c_a+\overline{c_a})/g_0)$ 的积；
+因实部和为实数且 $g_0>0$，它连续、乘法且单位模。
+这给 \texttt{PsiInfChar} 的实际根坐标证明。
+
+不 relevant 蕴含两旗标共同 LieN 中存在 $Y$
+使源 $d\psi$ 不相等：若代表的 Relevant 成立，
+取该代表自身即为 TermDef.IsRel 的见证，矛盾。
+令 $\ell,\ell'$ 为 $Y$ 的两套首根系数之和，
+$\delta=(\ell-\ell')+\overline{\ell-\ell'}\ne0$
+（$E/F$ 的迹正是 $a+\bar a$）。
+$\delta\in F$。令 $N_\infty$ 为无限位数量，
+$N_\infty\ge1$，并取
+\[
+ s=\frac{g_0}{2N_\infty\delta}\in F .
+\]
+由命题 \ref{prop:orbit-pattern-700}，$Y$ 在两组框
+坐标均严格降层，故 $Y^m=0$。
+定义 $n=\exp(sY)=\sum_{j=0}^{m-1}(sY)^j/j!$。
+因 $s=\bar s$，$Y^\sharp=-Y$，
+$\exp(sY)^\sharp=\exp(-sY)$；
+乘积系数由二项式恒等式给恒等，
+故 $n$ 等距可逆且 $n-1$ 满足两组降层条件。
+由有理点对角嵌入及命题 \ref{prop:nlam-transport-700}，
+其无限位分量 $r$ 在 $R$（此步用全模 $\top$ 的 NLam，
+不要求 $r\in\Gamma$）。
+在首根坐标中，$Y^jv_a\in X_a$ 对 $j\ge2$，
+故其与 $f_a$ 配对为0；指数的常数项同样为0。
+因而 $\ell$ 的每个首根只乘以 $s$，
+另一旗标亦然。每个无限位的字符指数差为
+$2\pi i\,\phi_v(s\delta)/g_0=\pi i/N_\infty$，
+全部位相加为 $\pi i$。于是
+$\psi_u(r)\overline{\psi_{u'}(a^{-1}ra)}=-1$。
+这恢复 \texttt{NonRelCharC\_holds}，并非仅证明
+Lie 代数上的非零差值而忽略指数周期。
+\end{proof}
+
+\paragraph{格子上的字符平凡性与 KppOff 的剩余边界。}
+源 \texttt{ChiNHomPf.chiTrivialC\_of\_nilradicalConjLevel}
+用两格子的真实有限位运输 $A,B$ 及载体
+$\kappa=A^{-1}a_f B$，得
+$A^{-1}x_fA=\kappa(B^{-1}a_f^{-1}x_f a_fB)\kappa^{-1}$。
+若源 NilradicalConjLevel 已证明这些有限位元落入
+层群字符 $\chi_N$ 的乘法域，且运输后的字符分别为
+$\psi_{u,f}(x_f)$、$\psi_{u',f}(a_f^{-1}x_f a_f)$，
+则共轭下字符不变（因为 $\chi_N$ 为乘法且
+$\chi_N(\kappa)\chi_N(\kappa^{-1})=1$），
+两有限位字符相等。实际 \texttt{psiProd\_all} 给有理点
+$\psi_\infty(x_\infty)\psi_f(x_f)=1$，
+对两旗标分别应用即得两无限位字符相等。
+这解释 ChiTrivialC 的准确输入；本轮尚未独立证明
+\texttt{unipotent\_in\_level}、层群同余乘法域与
+\texttt{psiProd\_all} 的实际字符归一化，故保留该义务。
+若该输入及 OOIntAllC 成立，
+定理 \ref{thm:avg-core-700} 与
+命题 \ref{prop:psi-nonrel-700} 即给不 relevant 的
+轨道消失（LemmaVC）。结合上一节 relevant 的协变性
+及 Schur 消失，不同词的全部退化项均零，
+再由真实 FoldOKC 和有限块字典恢复 KppOffC。
+本轮可消除 RatMem、RCocompactC、RODiscreteC、
+FundExistsC、NLamNinf/NLamNfin、PsiInfChar、
+NonRelCharC 的独立有限代数/群论证明义务，
+其真实 HidaSetting 等结构字段仍是共同上游。
+不宣称整个 KppOff、LinkS 或 TopG 已无条件闭合。
+下一轮集中核验有限位字符与 OOIntAllC 的真实解析供给，
+同时开始对角幅度估计；不再重复轨道格子的数值证明。
