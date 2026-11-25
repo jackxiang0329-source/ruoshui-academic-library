@@ -2873,3 +2873,48 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean | 9a65905721974e6b41a5c0c4e85e116a297f576c |
 
 17 个不同上游文件全文或关键段读取，另回读已有 TerminalDeps 脚本。实际容器命令确认 /usr/bin/xelatex、/usr/bin/latexmk 存在，command -v lean 无输出，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128。未取得实际 PDF/log，未推送编译产物，不改既有工作流或定时配置。下一轮优先真实初始周期列、圆盘非零因子、Core.j_cris.bdd、逐字 h11/hd 与 GeoOne 供给，避免重做本轮代数。 
+
+
+## v0.191 — 圆盘整环、初始周期列、残余核投影及 h11（2026-11-25）
+
+基于 v0.190。第541–548章正文 [893878f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/893878fee21aa9a062f11c93daf7f367e39478b1)，新增5591字符，核投影补写 [ebdb6f2](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ebdb6f2fe7dcbe9d2844fc5ff297943015cea9bf)，新增1778字符，最终 blob ac1b0337d88ba96d2567479d975eb4648c85dbae、187个唯一标签、8编号章。第701–708章 [817b86e](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/817b86e4280e2cf12e3fa4d875c0ae869187b660)，新增3070字符，blob 4b870c833a2e9c640a7e9eab00bb84895dbf33a2、164个唯一标签、8编号章。总新增正文块10439字符、8项主要数学桥；新增环境配对和内部引用静态检查通过。无新增文件或编号章。
+
+- prop:bk-disc-domain-548：取 |f|^t=rho，N_rho(sum ell^i[a_i])=max ell^{-i}|a_i|^t，直接引用 Witt–Gauss 乘法性及超度量性；实际核读两性质的证明体。普通 Witt 坐标为 a_i^{ell^i}。生成球给 N≤gauge；任取 s>N/rho，用 |a_i|^t≤rho^b≤s ell^i、估值环整除及有限截断尾项得到 rho*gauge≤N。局部化和完备化保留 rho²||x||||y||≤||xy||，故圆盘整环、非零主理想闭。前轮 WSeed 递推的 tau 非零因子由实际标准环识别及注入取得，不再独立假定。
+- prop:bk-initial-cols-548：若 v_i 列在 Frac(A)^d 张成真空间，清分母得非零行 u 消去全部 v_i；对实际 J 进求和 sum v_i b_i=ell^k tau^{2N}I 作用 u 得矛盾。取 d 个独立列并配对 Z_i 即得 det Y1≠0、Wj(Z1)=i_A(Y1)。初始列由 WSeed 的同一有界趋零族供给，不再独立存在性假设；det 非零不等于 Witt 单位。
+- prop:bk-init-frob-rational-548：由 a Phi(W)=Wj(H) 与 Wj(Z1)=i_A(Y1)，逐列 phi(Y1) 属真实周期整格，再用前轮有理列取共同 delta、A1，ev(delta)phi(Y1)=Y1 ev(A1)。FixFlat 固定标量圆盘时原 Galois 公式亦经注入下降。
+- prop:bk-oe-saturated-lattice-548：O 为 ell-DVR 且 ell 饱和，F_O=Frac(O)，L=Y1 F_O^d∩R^d；det Y1=ell^c u、伴随矩阵及 F_O∩R=O 给 Y1O^d⊂L⊂ell^{-c}Y1O^d。直接引用 PID 子模自由定理得基 Y'、ell^c Y'=Y1 P。若 Y'w∈ell R^d，ell^{-1}Y'w∈L，故 w∈ell O^d。真实 O 环识别、稳定与单位分解仍须保持实际源字段。
+- prop:bk-sat-frob-unit-gate-548：L 的 Frobenius 稳定由有理初始方程及 O 稳定得到，phi(Y')=Y'B，行列式比较赋值给 B 在 R 中单位。若残余 Y' 奇异，必须先从扩张域核下降至 O/ell 的非零向量；提升后与格饱和矛盾。未从 O 饱和直接声称 Y' 在 R 可逆。
+- prop:bk-kernel-two-copy-548：用标准基像选商空间补，核投影 Q 的 I0 行为单位对应行、其余列为零；A phi(Q) 像等于 ker Y，得 Q=A phi(Q)Lambda、QA phi(Q)=A phi(Q)。形状给两复制 Q2Q1=Q2；FixFlat 的半线性方程给 g(Q)=Q；差恒等式 Q1−Q2=(1−Q2)A_T(Q1^[ell]−Q2^[ell])i1(Lambda)，逐项差满足 Delta_j=sum c_ij Delta_i^ell。实际 TiltInvariantMemReductionOfFrobeniusEquation 还依赖 exists_fixFlat_of_tilt_maps_agree 与 descent_of_points_killed_alt；已定位但未读二者证明体，不能认定残余域下降完成。
+- prop:arith-local-lift-exponent-708：真实 cutZ、delZ 的局部满格在 hOk/blockHyp_lift 下由 lift_lattices 供给；引用 DVR 初等因子，最小指数 J_y=max(0,max_i(−a_i))，取 Jn=JJW=ramw*JJ，固定尺度 J0=JJ 给 h11。实际 Wire4F 的同一 Pk、toSub2、mu、Tw 与反身性相容已经定位，未以任意子模替代满格。
+- prop:arith-twisted-eta-708：D0>0，InEta 给 sum lw etaJW≤bd D0；DG|dg，素位赋值单调与归一化主理想范数公式 sum lw vw(n)=log n 给 sum lw eta/D0≤bd+log dg+log s，亦得 LG 界。jw_le 与最小指数 h11 接合为 biv_def。实际 dgOf 及 DGamSize 的对数界不以任意乘积替换。InpAtOf 先 inEta3_num，再从 hd/RowsU 取得列链、T/hF、X0、hn/nP、CBData/nKcb、Xc、Nu 格，依次 ofRows→toDef→toDivInputs0R，兼容数据必须同一 I/HEq。hd 真实供给未验收，numFacts_rec 亦只定位其底层界。
+- 五板块：I仅逻辑归约；II/V 局部 h11 与 eta 界推进，真实 hDIV、InEta、hd/RowsU、FoldOK、MainX、LinkDIVt 未闭；III/IV 圆盘非零因子、初始列与核投影方程推进，WSeed 实际比较、残余域下降、Core.j_cris.bdd、GeoOne、Row0b、VWin 未闭。终端 H 未获无条件证明。第211章反例 proof-term 隔离未完成；不以本轮局部桥替代全局内核审计。
+
+### 固定上游实际读取（完整路径相对于仓库根目录）
+
+| 路径 | blob |
+|---|---|
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsFiniteHeightBreuilKisinLatticeSemistable.lean | 41fb0f9a5ef8835cf1d6c18fe5b9d145fd59df06 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinAinfDiscIsDomainNormBounds.lean | 6da87840bcee415467848598c7068486c3c4ee4c |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodPowDvdByBasisAinf.lean | 34cb7c5f19c9769aed2e6a275133177b950beed0 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsGaussNormAinfDisc.lean | df8a613eca789eb351af50cd3d154849d9c12ef5 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsDomainClosedDiscGaugeCompletionOfEquivNorm.lean | 7c4feaba3646e428bfc1117653020f0306fb0051 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodFrobeniusRationalOverKisinRing.lean | 3e1a133ae729d87c90df9c85721ca0ec819054ec |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsUnitSaturatedBasisEtaleLattice.lean | af2f89e4a0d29a9a255878345990eb4391b2a6f9 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsIntegralWittLatticeBasis.lean | 6f9b0a22fabc20f3ead64a8c319422ee3e598257 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfClosedMembershipLimit.lean | e8cf649e6e1a06b701ae0e635adb788005dd1438 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsGaussNormExtensionAcris.lean | 188638faa6b4842bdebcb26e990f73f1c632796b |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IntegralElementsUnitFactorization.lean | 3a655e7fc10fa4e3c3cfa2083c1926e3b4298000 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/CrystallineLatticeFrobeniusRationalColumns.lean | 77abef31ae803f38d15f24cfbd2580b63f83b82e |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/WittVectorGaussNormMul.lean | 68602ea8a6fbb8a552b913e4fbc8dd848e7a831f |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/WittVectorGaussNormUltrametric.lean | 2f5231e4bdfc2357c884965af4de95014009d128 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsUnitOfSaturated.lean | ae2df62dc550ffa7f71213b09696f1b10d7e50db |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsKernelVectorMemOEOfFrobeniusStableStatement.lean | affddbe1ef92d051015d6f9c0b9bcc1ca58aa8e3 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsKernelVectorMemOEOfFrobeniusStable.lean | 8f231f48aa351bbe3c729150e5127cb907a5bdfa |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TiltInvariantMemReductionOfFrobeniusEquation.lean | e55ab1726359f2e190b06d746eb9179d6284f91f |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/EchelonProjectorKernelFrobenius.lean | 54f0e7c19b7588482a6cfd02f904855e93ff98a1 |
+| src/Formalism/LocalToGlobal/Divisibility/LinkDef.lean | 034514ac54b707f2dcfa56592be79f3a0ce6999f |
+| src/Formalism/LocalToGlobal/InpAtOf.lean | 9fbd2e8ef03d22b9db60fe8f079b867f0bf0abd1 |
+| src/Formalism/LocalToGlobal/Divisibility/EigenvalueSumLeClosedOf.lean | 6530fe0d24df3accbbb9470368f5bebe8ff9babf |
+| src/Formalism/LocalToGlobal/Wire4F.lean | b758ac9aa872b336c778f9a12c9924e0178217b4 |
+
+23个不同上游文件全文或关键段（含一个 Statement 文件）。本轮实际容器检查：/usr/bin/xelatex、/usr/bin/latexmk 存在，lean 无路径，/mnt/data 无工程，git ls-remote DNS Could not resolve host: github.com，退出128。回读既有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，push 路径匹配、contents:read、仅上传 artifacts；可用连接器 workflow 查询仅覆盖 PR 触发，不能用空列表判断 push 编译。未取得 PDF/log，未提交编译产物；未改工作流、定时配置。下一轮优先实际残余域 descent 两个定理、Core.j_cris.bdd、hd/RowsU 及 GeoOne，禁止重复已重构代数。
