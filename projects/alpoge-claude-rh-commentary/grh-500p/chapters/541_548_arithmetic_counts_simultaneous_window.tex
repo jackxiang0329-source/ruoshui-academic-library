@@ -13419,3 +13419,268 @@ ncard\_traceZero\_twisted\_cocycles\_le\_coboundaries\_mul
 但 DetO/DetQ/regDet、finTwO、DualNO 的
 层下降及实际全局计数仍须独立核查，
 不可据此把 b1O 或 OrdVan2Alt 标为无条件完成。
+
+
+\paragraph{RegDet 的有限检测与扭曲余循环消去。}
+固定上游 \texttt{7cbf7a0}，
+以下沿真实 RegDet.lean、FinDet.lean、
+DetGCentral.lean 和 DOSmall.lean 重构
+\ref{prop:ordvan-solcnt-uniform-548}
+所需的 DetO 完整核扭量。
+须区分系数域的 DetQ 与整系数 DetO，
+以及 RegDet 所提供的同一有限检测族。
+
+设 $k=\overline{\mathbb Q}_l$，$G=F.G_0$，
+$N=F.G'$，$\chi=F.\mathrm{eps}$。
+实际前件为 $n\ge1$，PhiCond，
+$\chi\ne1$，连续表示 $\rho$，
+TypeI 与 N3。源使用
+$[G,G]\subset N\subset\ker\chi$，
+TypeI 给 $\rho|_N$ 不可约，
+N3 给 $N$ 中特征多项式可分元素的稠密性：
+任一与 $N$ 相交的 $G$ 中开集
+含这样的元素。
+这些是输入而非本节推导出的性质。
+
+\begin{proposition}\label{prop:ordvan-regdet-finite-548}
+设扭曲伴随作用
+$R(g)X=\chi(g)\rho(g)X\rho(g)^{-1}$
+的连续余循环空间 $V=Z^1_{\rm cont}(G,R)$
+有限维。设上述不可约、群包含、
+非平凡角色及 N3 前件成立。
+则存在固定有限族 $\sigma_1,\ldots,\sigma_q\in N$，
+每个 $\rho(\sigma_j)$ 的特征多项式可分，
+使任意 $z\in V$ 若满足
+\[
+ \operatorname{tr}(z(\sigma_j)\rho(\sigma_j)^h)=0
+ \quad(1\le j\le q,\ h\ge0),
+\]
+则 $z$ 为扭曲余边界：
+\[
+ z(g)=\chi(g)\rho(g)Y\rho(g)^{-1}-Y
+ \qquad(g\in G).
+\]
+检测族独立于 $z$，并不要求先选取余循环
+再为其挑选辅助元素。
+\end{proposition}
+\begin{proof}
+设 $\mathcal S$ 为 $N$ 中所有正则元素。
+对 $\sigma\in\mathcal S$，
+令 $U_\sigma$ 为 $V$ 中所有迹线性泛函
+$z\mapsto\operatorname{tr}(z(\sigma)
+\rho(\sigma)^h)$ 的共同核（$h\ge0$）。
+有限维子空间满足降链条件；
+在有限交族中选维数最小者，
+再与任一个 $U_\sigma$ 相交不改变它。
+故全部交等于某个固定有限交，
+这正是 FinDet.finDet。
+若 $z$ 满足该有限族的条件，
+则全部正则元素上的全部指定迹均消失。
+尤其 $h=1$ 给
+$\operatorname{tr}(z(g)\rho(g))=0$ 在
+$N$ 的稠密子集成立。由连续性及 Hausdorff
+性质，它在 $N$ 上处处成立
+（等价地，非零轨迹的开集不能与 $N$ 相交）。
+此处不假定整个 $G$ 的所有元素均正则。
+
+在 $N$ 上 $\chi=1$。
+直接引用代数闭域上的 Burnside 定理，
+不可约的 $\rho(N)$ 线性张成 $M_n(k)$。
+应用 \ref{prop:ordvan-trace-inner-548}
+于 $z|_N$，得到 $Y_0$，
+使 $z|_N=dY_0|_N$，其中
+$dY_0(g)=R(g)Y_0-Y_0$。
+令 $w=z-dY_0$，则 $w|_N=0$。
+因 $N$ 含交换子群，它正规。
+对 $x\in N$，比较 $xg=g(g^{-1}xg)$
+两种余循环展开，得
+\[
+ w(g)=\rho(x)w(g)\rho(x)^{-1}.
+\]
+Burnside 与全矩阵环的中心性质
+给每个 $w(g)$ 是标量矩阵。
+故 $w(gh)=w(g)+\chi(g)w(h)$。
+又 $[g,h]\in N$，由 $gh=[g,h]hg$
+得 $w(gh)=w(hg)$。
+选择 $h_0$ 使 $\chi(h_0)\ne1$，
+比较两式得
+\[
+ (\chi(h_0)-1)w(g)=(\chi(g)-1)w(h_0).
+\]
+取中心矩阵 $A=w(h_0)/(\chi(h_0)-1)$，
+即 $w=dA$，故 $z=d(Y_0+A)$。
+对应 Det.detG 与 detG\_central；
+与源使用的余边界符号差仅为见证取负。
+\end{proof}
+RegDet.regDet 先用有限维引理作用于
+全部扭曲连续余循环，而非预先只取极化子空间；
+上命题因此给 DetQ，
+其中额外极化条件并未用于该步。
+$\chi$ 的连续性及非平凡性由
+圆分角色、系数嵌入和标量塔传递；
+$\rho(g^{-1})$ 的连续性由逆映射得到。
+$F.G_0$ 是开子群，亦闭且紧，
+实际为全不连通拓扑群。
+
+\paragraph{连续余循环有限维的必要系数归约。}
+FiniteCocyclesMatrixRepresentationOfPhiCond
+仅将 $n\times n$ 矩阵按坐标展平为
+$n^2$ 维列向量，保留作用与连续性；
+实质是 finite\_cocycles\_colRep\_of\_phiCond。
+以下记录其传统证明及所依赖的系数存在定理。
+
+固定连续列表示 $\sigma$。
+实际 intModel 给一个固定有限扩张的整数环
+$O$、可逆换基矩阵 $Q_0$ 及连续整表示
+$\sigma_0=Q_0^{-1}\sigma Q_0$；
+这里的连续性是逐模幂局部常值。
+定义 $L=Z^1_{\rm cont}(G,O^b)$，
+$G$ 的 PhiCond 通过
+locallyConstant\_cocycles\_finite\_of\_phi
+给模 $\pi$ 的有限余循环集合。
+在整系数层，若 $z$ 逐点落在
+$\pi O^b$，则唯一写成 $z=\pi u$；
+除以 $\pi$ 保持余循环恒等式，
+并由模 $\pi^{m+1}$ 局部常值推出
+$u$ 模 $\pi^m$ 局部常值。
+因此 $L/\pi L$ 嵌入有限余循环集合。
+$L$ 分离，$O$ 完备，
+直接复用 \ref{prop:ordvan-solcnt-uniform-548}
+中的完备 Nakayama 论证，
+得固定有限生成集 $w_1,\dots,w_t$。
+对任意指定子模再用 Noetherian 性，
+不需要重证 ContinuousCocyclesFgIntegralOfPhiCond
+中的一般局部环版本。
+
+对于任意一个 $k$ 值连续余循环 $z$，
+先以固定 $Q_0^{-1}$ 换基为 $z'$。
+CocField.cocField 的要点不是假设所有
+紧集已包含在有限扩张，而是用余循环构造
+连续增广表示
+\[
+ g\longmapsto
+ \begin{pmatrix}\sigma_0(g)&z'(g)\\0&1\end{pmatrix}.
+\]
+矩阵乘法与余循环律一致。
+源 cf\_entries 对此增广表示调用
+CompactRepField.exists\_finiteDimensional\_entries\_mem，
+取得包含所有矩阵条目的有限扩张；
+再与固定 $O$ 的分式域合成。
+该有限扩张可依赖 $z$；
+但整系数生成集 $w_i$ 必须保持固定。
+紧性给 $z'$ 的范数有界，
+取非零 $a=l^u$ 使 $az'$ 的所有值
+属于合成域的整数环 $O'$。
+$O'$ 为 $O$ 上有限无挠模，
+故由 DVR 上有限无挠模自由定理取有限基
+$b_1,\dots,b_v$。
+分解
+\[
+ az'(g)=\sum_{j=1}^{v}b_j u_j(g).
+\]
+因 $\sigma_0(g)$ 条目在 $O$，
+逐个基坐标给 $u_j$ 为 $O$ 值余循环。
+基坐标保持逐模幂局部常值：
+对给定 $m$，由连续性令 $az'$ 的差
+落在 $l^mO'^b$，再由 $O$ 线性基坐标
+使差落在 $l^mO^b\subseteq\pi^mO^b$。
+故每个 $u_j\in L$，而
+$z'\in\operatorname{span}_k\{w_i\}$。
+换回 $Q_0$ 得
+\[
+ Z^1_{\rm cont}(G,k^b)
+ \subseteq\operatorname{span}_k\{Q_0w_i:1\le i\le t\}.
+\]
+这给统一有限维性，不需要统一所有
+余循环的系数扩张。
+源 intModel、
+CompactRepField.exists\_finiteDimensional\_entries\_mem
+及有限剩余余循环的证明体仍须另审，
+不能用紧性本身代替有限扩张定理。
+
+\begin{proposition}\label{prop:ordvan-deto-descent-548}
+设 $O$ 为混合特征 $(0,l)$ 的 DVR，
+嵌入 $k=\overline{\mathbb Q}_l$ 且元素范数至多1。
+设 $\rho:G\to\operatorname{GL}_n(O)$、
+$\chi:G\to O^\times$，$c$ 为群的对合自同构，
+$\chi(c(g))=\chi(g)$。
+设 $P\in\operatorname{GL}_n(O)$，
+$P^t=\pm P$，且
+$\rho(c(g))^tP\rho(g)=\mu(g)P$
+其中 $\mu(g)$ 为单位。
+假设 $z:G\to M_n(O)$ 的所有模幂归约
+局部常值，满足扭曲余循环律、
+$Pz(c(g))=z(g)^tP$ 和给定检测迹条件。
+若同一表示与同一检测族的 DetQ 成立，
+则存在非零 $b\in O$ 及 $Y_*\in M_n(O)$，
+使
+\[
+ PY_*=Y_*^tP,\qquad
+ bz(g)=\chi(g)\rho(g)Y_*\rho(g)^{-1}-Y_*.
+\]
+\end{proposition}
+\begin{proof}
+由 $l=u\pi^e$，$e>0$，
+若两值之差落在 $\pi^{eN}O$，
+其在 $k$ 中的范数至多 $|l|^N$。
+故逐模幂局部常值推出 $k$ 值连续性。
+乘法、转置与迹在嵌入下保持，
+所以 DetQ 给 $Y\in M_n(k)$，
+满足 $z=dY$。
+
+设 $M$ 是 $O$ 中系数线性组合
+$1$ 与 $Y$ 的全部条目在 $k$ 内生成的
+有限无挠 $O$ 模。由 DVR 上有限无挠模
+自由定理，取坐标泛函 $\lambda:M\to O$，
+使 $a=\lambda(1)\ne0$。
+令 $Y_0=(\lambda(Y_{ij}))$。
+对于每个 $g$，$z=dY$ 的每个条目
+是 $M$ 中的 $O$ 线性等式，
+施加同一 $\lambda$ 得
+$az=dY_0$。
+这一步不要求 $Y$ 的条目属于
+$O$ 的分式域，亦不为不同 $g$
+选择不同的清分母系数。
+
+记 $X^\dagger=P^{-1}X^tP$。
+由 $P^t=\pm P$ 得
+$(X^\dagger)^\dagger=X$。
+极化关系给
+$\rho(c(g))^\dagger=\mu(g)\rho(g)^{-1}$，
+其逆的伴随亦相应互逆。
+由 $\chi(c(g))=\chi(g)$ 及标量乘子消去，
+\[
+ (dY_0(c(g)))^\dagger=d(Y_0^\dagger)(g).
+\]
+而 $z(c(g))^\dagger=z(g)$；
+故 $az=d(Y_0^\dagger)$。
+取 $Y_*=Y_0+Y_0^\dagger$，
+$b=2a$。因特征零，$b\ne0$，
+并且 $Y_*^\dagger=Y_*$、
+$dY_*=bz$，证毕。
+\end{proof}
+对应 DOSmall.dO\_small、dO\_desc、
+dO\_pol、dO\_sym 与 detO。
+实际 Coef 的整性保证范数至多1，
+剩余特征为 $l$；源 detO 另有 $l\ne2$
+前件，本环节继续保留，
+不从 $2a\ne0$ 推断2在每个模幂可逆。
+后续 cCount 的模层归一化另需该限制。
+由非零 $b$ 写成单位乘 $\pi^s$
+即得上一轮 SolCnt 的逐元素扭量前件。
+有限生成才允许统一 $s$，
+不能假定本次下降的 $a$ 独立于 $z$。
+
+\paragraph{闭合责任更新。}
+从 regDet 经 DetQ 至 DetO 的上述
+传统归约已逐项对应固定上游证明体。
+与 \ref{prop:ordvan-solcnt-uniform-548}
+合并后，实际扭曲对偶计数的必要输入
+缩减为固定表示的 TypeI/N3/PhiCond、
+圆分角色非平凡、真实极化、
+有限扩张和整模型供给及模一层有限性。
+仍须核查这些前件的实际供给，
+以及 DualNO.descendO 的共同深层下降、
+全局局部计数与 Hecke 层供给；
+不将条件化 RegDet/DetO 或 DualNO
+标为无条件成立，更不据此声明 H 已证明。
