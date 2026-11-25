@@ -8832,3 +8832,149 @@ coefficientGram\_posSemidef\_and\_normAtPlace
 仍为 II/V 的必要输入；FoldOK、
 MainX、hDIV/InEta、最终整除未闭合。
 终端 $H$ 未获无条件证明。
+
+
+\section{真实 ChainKernel 的素位运输与显式平方界}
+\label{sec:arith-chainkernel-708}
+固定上游 7cbf7a0，承接
+\ref{prop:arith-matrix-step-absorb-708}。
+本节只进入实际 kernel 界的前置
+数值与局部输入，不重复类和代数。
+
+\begin{proposition}\label{prop:arith-jet-square-708}
+设 $G,T\ge1$，$r\ge0$，
+$C,A,g$ 为非负整数且 $1\le g\le A$。
+对任意实数 $L$，令
+\[
+ J=G^{CA}(TG)^{4g}
+ \sqrt{3(2gr+1)^g}\exp(L/2).
+\]
+则
+\[
+ J^2\le\exp\bigl(L+g\log(8+16gr)
+                  +2(C+4)A\log(GT)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+平方后左边为
+$G^{2CA}(TG)^{8g}3(2gr+1)^g e^L$。
+因 $GT\ge G\ge1$、$g\le A$，
+前两因子分别不超过
+$(GT)^{2CA}$、$(GT)^{8A}$。
+又 $3\le8^g$，故第三因子
+不超过 $(8+16gr)^g$。
+各因子非负，乘积比较后用指数
+与对数的逆关系即得。
+\end{proof}
+对应 JetBlockBoundLeExpKernelBound
+的 sq\_le\_exp。
+实际 $G=g_0g_1$、$T=Pr.T(u)$、
+$r=rd$、$L=logTh$，
+$g=fN_iN_{i+1}$、
+$A=fm^2N_m^2$，由 $N_i,N_{i+1}
+\le N_m$、$m\ge2$、$f\ge1$
+得 $1\le g\le A$。
+故原 tmax\_le\_exp\_kernelBound
+可统一取 $C_K=C+4$，
+选择先于所有 $N,\delta,T,i$。
+
+\begin{proposition}\label{prop:arith-jet-weight-factor-708}
+给 $a,b\ge0$ 的整数，非负整数
+权重 $\nu_j$（$1\le j\le a$），
+置 $s=\sum_j\nu_j$，
+$P=\sum_j ph(\nu_j)$。
+若 $L$ 为任意实数，则
+\[
+ (e^L)^{-s}e(2s+2)^{2ab}e^P
+ =\exp(P-sL+1+2ab\log(2s+2)).
+\]
+\end{proposition}
+\begin{proof}
+$2s+2>0$，将各项写成指数，
+再合并即可。
+\end{proof}
+对应 factor\_eq\_exp。
+WeightsRows 的真实输入将
+$W.nuW(u,i+1,pl(z))$ 的每个整数
+权重识别为 $N.nu(\delta,i+1,z)$；
+非负性保证 toNat 不改变值。
+沿 $pl$ 换元后，各局部因子的乘积
+为上述指数的和。与
+\ref{prop:arith-jet-square-708}
+接合正是 kernelBound\_sq 的定义
+（四个附加参数均为1，对数项为0）。
+不可仅因权重总和相同而省略
+逐坐标的 $ph$ 对应。
+
+\begin{proposition}\label{prop:arith-chain-local-scales-708}
+记 $G=Pr.g(0)Pr.g(1)$。
+在真实 $\mu=1$ 的字记录下，
+若 rowSG 的素位范数乘积为 $G^f$，
+且 $f,B$ 为正整数，则源的尺度
+\[
+ c_A=G^{fA},\qquad
+ c_B=T G^{fB}
+       =(TG)G^{fB-1}.
+\]
+若 $G,T$ 为奇数，则 $c_Ac_B$
+为奇数。对任意复数 $z,z'$，
+若 $|z|,|z'|\in\{0,1\}$，则
+$|z(z')^{-1}|\le1$，其中零的逆
+按源总化逆定义为零。
+\end{proposition}
+\begin{proof}
+范数乘积取幂即第一式；
+$fB\ge1$，拆出一次 $G$ 得第二式。
+奇数乘积及幂仍为奇数。
+最后按 $z'$ 是否为零区分，
+非零时 $|z'|=1$，结论直接成立。
+\end{proof}
+对应 ChainKernelBoundAtEmbeddingAnyLevelPrime
+中的 hcA、hcB、hodd、hsc。
+实际 BadPrimesSharp 先从 $\mu=1$
+得到 rowSG=Pr.vGs，再用素位范数
+及分裂位数 $f$ 得乘积 $G^f$；
+$2\mid cond$ 与实际 Pr.Ok 保证
+$T,g_0,g_1$ 为奇素数。
+每个指定素位还需
+$g_i\in P\setminus P^2$、
+$g_{1-i},T,\pi_T\notin P$，
+并且 Sall 不含共轭素位、2 在该处
+可逆。它们不是奇数性自动推出，
+须保持真实 BadPrimesSharp 的字段。
+NormMuInvDetZeroOrOne 实际调用
+ScalarModulus.norm\_muInvDet，
+且平凡 tuple 的 twistPrimes 为空；
+在该源分支事实上取得模为1。
+这里保留其较弱的零或一接口，
+不将零逆当作域中的通常非零逆。
+
+\paragraph{真实矩阵步的剩余边界。}
+ChainKernelBoundAtEmbeddingAnyLevelPrime
+首先选 $C_K=C+4$ 的数值界；
+对同一 HypS 再运输 host 的
+rd、f、E、ccK 等参数，
+并由 FamilyVectors 与 FamilyTie
+给标准格的 baseVector 相等，
+由 PeriodLattices、CosetRefinement
+及 periodLatticeIdeal\_trivial\_at\_badPrimes
+给 hInd。
+FieldOfDefinition 的 hJ 必须是同一
+stepC 对象。实际 MeanPeriod 给
+每个 $cD(\tau)\ne0$。
+然后调用 PaddedLastEntry.block，
+使用真实 SmallDatum、IsSdLat、
+hInd、hJ、标架与 hsc，
+获得平方范数的 tmax 上界。
+最后才用本节显式平方界及权重换元
+将 tmax 压到 $\exp(kernelBound\_sq)$。
+因此本轮消去的是数值转换及尺度
+传递，实际 block、FamilyTie、
+PeriodLattices、CosetRefinement、
+SmallDatum 和 BadPrimesSharp 的
+底层算术构造仍为必要义务。
+不得将其包装成无条件 kernel 界。
+与前节普通/末端步误差吸收接合后，
+II/V 仍余真实核矩阵、FoldOK、
+MainX、hDIV/InEta 与最终整除。
+终端 $H$ 未获无条件证明。
