@@ -9530,3 +9530,167 @@ ksGood、ksCong 与 ksHodge\_of\_geo
 仍在终端路径上的义务。
 终端 $H$ 未获无条件证明；
 独立 Lean 内核及第211章隔离未验收。
+
+\section{半稳定主链的实际滤过下降、对数逼近及零点评价}
+\label{sec:bk-sst-finite-quotient-548}
+固定源 7cbf7a0。本节仅处理
+\ref{sec:bk-sst-twisted-548} 中未消去的前件，
+不再证明已经写出的幂零指数及九字段接合。
+
+\begin{proposition}\label{prop:bk-filinv-quotient-548}
+设 $K/\mathbb Q_\ell$ 有限，$F^j=t^jB_{\rm dR}^+$
+为标准整数滤过，$a,b\in\mathbb Z$。
+若 $x\in F^a$ 且对所有 $g\in G_K$ 有
+$g(x)-x\in F^b$，则存在 $c\in K\cap F^a$
+使 $x-c\in F^b$。
+特别地，$a\ge1$ 时可取 $c=0$。
+\end{proposition}
+\begin{proof}
+直接引用经典 Ax--Sen--Tate 不变量定理及 Tate twist
+不变量消失：$\mathbb C_\ell^{G_K}=K$，
+$(\mathbb C_\ell(j))^{G_K}=0$ 对 $j\ne0$。
+标准滤过的等变分次同构
+$F^j/F^{j+1}\simeq\mathbb C_\ell(j)$
+来自 $\theta:B_{\rm dR}^+\to\mathbb C_\ell$ 与
+$g(t)=\chi_{\rm cyc}(g)t$。若 $b\le a$，取 $c=0$。
+若 $a<b$，从 $j=a$ 开始作有限归纳：
+设 $r=x-c_j\in F^j$，其中 $c_j\in K\cap F^a$，
+则 $g(r)-r\in F^b\subset F^{j+1}$。
+当 $j\ne0$，其分次类为零，故 $r\in F^{j+1}$，
+保持 $c_{j+1}=c_j$。当 $j=0$，其分次类来自
+$K$，取该常数 $d$，令 $c_{j+1}=c_j+d$；
+因 $a\le0$，仍在 $K\cap F^a$。
+归纳至 $j=b$ 即得结论。若 $a\ge1$，
+所有分次均非零次数，不需任何常数修正。
+\end{proof}
+对应 ConstOfInvariantMod 的 graded\_const 和
+const\_of\_invariant\_mod；DeRhamComparisonIsFiltered
+的 graded\_invariants 明确使用
+invariants\_finExt 和 tate\_twist\_invariants。
+经典引用：Tate, \emph{p-Divisible Groups},
+Proc. Conf. Local Fields, 1967；
+亦见 Brinon--Conrad, \emph{CMI Summer School Notes
+on p-adic Hodge Theory}, 第14节。
+本证明不是由 $B_{\rm dR}^{G_K}=K$ 直接推断商不变量。
+应用于真实 LocTied/Fits 的前提是其 $\theta$、$t$、
+系数嵌入、滤过和作用均为上述标准对象的同一运输。
+在此标准识别下，
+\ref{prop:bk-sst-log-reduce-548} 的下降输入已由本命题证明：
+先在 $F^{-n}/F^1$ 减常数得 $\lambda$，
+再在 $F^1/F^m$ 直接消去误差。
+
+\begin{proposition}\label{prop:bk-sst-trunc-log-548}
+设 $m\ge1$，$S=W(k)[[X]]$，$E\in S$，
+$R$ 为含 $\mathbb Q_\ell$ 的交换环，$I^m=0$。
+设评价 $f,f_g:S\to R$ 满足
+$f(E),f_g(E)\in I$。
+若真实 $q,r\in S$ 与 $M,N\ge0$ 满足
+\[
+ q-\ell^M X\in ES,\qquad qr-\ell^N\in E^mS,
+ \qquad f_g(q)=f(q),\qquad f_g(X)=f(X)\tau_g,
+ \quad \tau_g-1\in I ,
+\]
+且评价固定系数环，则存在同一个 $s\in ES$
+（与 $g$ 无关），满足
+\[
+ f_g(s)-f(s)=e_0\ell^{m+Nm}\log(\tau_g)
+\]
+其中 $e_0=\deg E_p$，$\log$ 为幂零理想上的有限对数。
+\end{proposition}
+\begin{proof}
+取 $w_0=(\ell^MX-q)r\in ES$，
+$a=f(w_0)/\ell^N,\ b=f_g(w_0)/\ell^N$。
+由 $f(q)f(r)=f_g(q)f_g(r)=\ell^N$，
+$f(q)$ 为单位且 $f_g(r)=f(r)$。
+所以 $1+a=\ell^{M-N}f(X)f(r)$，
+$1+b=(1+a)\tau_g$，$a,b\in I$。
+在 $I$ 上截断 $\log(1+z)=
+\sum_{h=1}^{m-1}(-1)^{h-1}z^h/h$；
+形式幂级数恒等式在总次数小于 $m$ 的商中成立，
+故 $\log(1+b)-\log(1+a)=\log\tau_g$。
+置
+\[
+ s'=\sum_{h=1}^m(-1)^{h-1}
+       \frac{m!}{h} w_0^h\ell^{N(m-h)}\in ES.
+\]
+各 $m!/h$ 为整数；其在 $R$ 的像
+等于 $\ell^{Nm}m!\log(1+a)$，
+另一评价同理。因 $v_\ell(m!)\le m$，
+$d_m=\ell^m/m!\in\mathbb Z_\ell$，
+令 $s=e_0d_m s'$。
+两式相减并约去 $m!$ 得结论。
+\end{proof}
+这正是 ExistsTruncLogGalModFil 的
+$m+Nm$ 指数、$w_0,s',s$ 构造，
+非任意后选的逐 $g$ 逼近。
+真实 $R$ 为局部化 Ainf 除以 $\ker(\theta)^m$；
+$f,f_g$ 是同一评价及其 Galois 运输。
+若 $\log\tau_g$ 已由
+GaloisFactorTiltLogBdRPlus 识别为 $c_\pi(g)t$，
+上式给 $c(g)=e_0c_\pi(g)$ 的差逼近。
+再用 \ref{prop:bk-filinv-quotient-548}
+得到实际 $\lambda$ 的逐阶逼近。
+$m=0$ 的原滤过目标自动满足，可取 $s=0$。
+本节证明了有限商中的构造和清分母；
+仍须实际 ExistsApproxRootEisensteinAwayPrime、
+ExistsMulSubPrimePowDvdEPow、
+EisensteinApproxRootGaloisSubMemBdRFil
+及上述 Kummer 对数识别，不能把任意 $q,r$
+当作具有这些性质。
+
+\begin{proposition}\label{prop:bk-sst-logzero-matrix-548}
+设 $B=B_{\rm cris}$，$B_{\rm st}=B[L]$，
+以标准单值算子的符号约定使用 $\partial_L$。
+设半稳定比较在满格基上给
+$Q\in{\rm GL}_d(B[L])$，
+$\rho(g)g(Q)=Q$，且已识别标准不变环
+$B[L]^{G_K}=K_0$。
+若 $L+b$ 的 Galois 增量为 $c(g)t$，
+Frobenius 为 $\ell(L+b)$，则令
+$U=Q|_{L=-b}$，有 $U$ 可逆，
+并存在 $Y,F_0\in M_d(K_0)$，$Y^d=0$，
+$F_0$ 可逆，使
+\[
+ \varphi(U)=UF_0,\qquad
+ \rho(g)g(U)=U\sum_{i<d}\frac{(-c(g)t)^i}{i!}Y^i .
+\]
+\end{proposition}
+\begin{proof}
+标准作用在 $L$ 上为平移，故与 $\partial_L$ 交换；
+$\rho(g)$ 为常系数。由 $g(Q)=\rho(g)^{-1}Q$
+得 $Y=Q^{-1}\partial_LQ$ 不变。
+类似地 $F_0=Q^{-1}\varphi(Q)$ 及其逆
+$\varphi(Q^{-1})Q$ 不变。
+标准不变环识别给这些矩阵的系数在 $K_0$，
+特别地 $Y$ 与 $L$ 无关。
+归纳得 $\partial_L^jQ=QY^j$；
+取 $j$ 大于所有多项式项的次数得 $Y^j=0$，
+由 Cayley--Hamilton 定理得 $Y^d=0$。
+评价是环同态，故 $Q^{-1}|_{-b}=U^{-1}$。
+$L+b$ 的两条作用式给
+$g(Q|_{-b})=(gQ)|_{-b-c(g)t}$，
+$\varphi(Q|_{-b})=(\varphi Q)|_{-b}$；
+只需在常数与多项式变量上检验，便适用于全部系数。
+评价不变性等式并作有限 Taylor 展开，
+得到 Galois 式；Frobenius 式直接评价。
+$d=0$ 时矩阵字段均为空，结论平凡。
+\end{proof}
+对应 SemistablePeriodMatrixAtLogZero 的
+M\_fixed、Phi\_fixed、iter\_deriv、
+ev\_actSt、ev\_phiSt 及 period\_matrix\_at\_zero。
+直接引用标准半稳定比较及 $B_{\rm st}^{G_K}=K_0$；
+源通过 KummerNotCoboundary 与固定多项式系数
+证明其具体模型的对应结果。真实 Fits 与
+$K_0$ 嵌入识别仍须逐对象保持。
+分别清 $F_0,F_0^{-1},Y$ 的 $\ell$ 进分母：
+$F=\ell^{c_1}F_0$、$F'=\ell^{c'}F_0^{-1}$、
+$M_n=-\ell^kY$，则 $FF'=\ell^{c_1+c'}I$，
+$M_n^d=0$；Galois 指数恰变为
+$\sum_{i<d}(c(g)t)^i M_n^i/(i!\ell^{ki})$。
+负号不能丢掉。这将真实非晶体支
+的 $U,U',F,F',M_n$ 接到
+\ref{prop:bk-sst-exp-den-548}，
+而不是以晶体不变基替代非晶体周期。
+真实 $b,c$ 的 Kummer 供给、Hodge 格、
+过滤修改和圆盘比较的同一性仍是必要输入。
+
