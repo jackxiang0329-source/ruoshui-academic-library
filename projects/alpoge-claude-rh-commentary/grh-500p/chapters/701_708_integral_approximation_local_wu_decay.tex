@@ -10237,3 +10237,218 @@ $Dx\in L$ 与两格自对偶。
 真实 liftIndep/refine 公式。不能循环地以
 \ref{thm:arith-theta-regroup-708} 供给 IndTieD。
 终端 $H$ 仍未无条件闭合。
+
+
+\section{半周期提升及 Heisenberg 尺度细化的真实接合}
+\label{sec:arith-heis-refine-708}
+固定上游 7cbf7a0，接 \ref{sec:arith-period-refinement-708}。
+记 $R=\mathcal O_E$、$M=perO(AA,N,N')$，
+$S$ 与共轭集合 $\bar S$ 不交。
+记 $A_c=halfAO(S,M,c)$、$B_c=halfBO(S,M,c)$；
+在 $P\in S$ 处分别为 $c^{-1}M_P,cM_P$，
+在 $P\in\bar S$ 处交换，其他位置均为 $M_P$。
+以下使用上一节有限生成性及真实局部格识别。
+
+\begin{proposition}\label{prop:arith-half-lift-crt-708}
+设 $M$ 为数域上的全格，$D>0$ 为整数，
+$x$ 属于其环境向量空间，且
+$Dx\in M_P$ 对所有 $P\in S$ 成立。
+则存在 $s\in A_D$，使
+$s-x\in D M_P$ 对所有 $P\in S$ 成立。
+\end{proposition}
+\begin{proof}
+取有限集合 $T$ 包含 $S$ 中各素位
+及所有整除 $D$ 的素位。
+在每个 $P\in T$ 选择 $k_P\ge2v_P(D)$，
+且 $k_P\ge1$。对 $P\in S$ 规定
+$a\equiv Dx\pmod{P^{k_P}M_P}$；
+对其余 $P\in T$ 规定 $a\equiv0$。
+引用 Dedekind 域中国剩余定理的模版本：
+$M/P^kM\cong M_P/P^kM_P$，
+且互素理想幂对应的有限模商可同时提升。
+故存在 $a\in M$ 满足全部条件。
+令 $s=a/D$。
+在 $S$ 内，$Ds=a$ 整，且
+$s-x\in D M_P$；在 $\bar S$ 内，
+若 $P\mid D$，$a\in D^2M_P$，
+故 $s\in DM_P$，若 $P\nmid D$ 则 $D$ 为单位。
+其余位置同样有 $s\in M_P$。
+全局局部判据给 $s\in A_D$。
+$S=\varnothing$ 时可直接取 $s=0$。
+\end{proof}
+对应 ThDistC.ti\_exists\_lift 与其 exists\_lift 调用，
+此处以经典模 CRT 直接重构，而不重复源中整数范数清分母。
+真实 $AA_P=R_P$ 时，有限生成 $N$
+保证 $M_P=Hom_{R_P}(N_P,N'_P)$：
+在有限生成元上分别清局部分母，
+再取分母乘积；反向由 perO 生成式与
+局部化的线性性得出。
+因此 $Dx\in homAt(S,N,N')$ 给前件，
+而结论为 $s-x\in DhomAt(S,N,N')$。
+$M$ 的全秩由非零 $AA$ 与全秩 $N,N'$ 得到；
+$S$ 非空时 $AA_P=R_P$ 保证其非零。
+
+\begin{proposition}\label{prop:arith-half-gcd-708}
+设 $c,c_1,c_2>0$，$s_i\in A_{c_i}$，
+$m=s_2-s_1$，且 $m\in cM_P$ 对 $P\in S$ 成立。
+令 $g=\gcd(c_1,c_2)$，则
+$s_1,s_2\in A_g$，且 $m\in A_g\cap B_c$。
+此外对任意 $w\in A_g$，
+$w\in B_c$ 当且仅当
+$w\in cM_P$ 对所有 $P\in S$ 成立。
+\end{proposition}
+\begin{proof}
+在 $S$ 内，$c_1s_1,c_2s_2$ 整，
+且 $m$ 整，故 $c_2s_1$ 与 $c_1s_2$ 整。
+Bézout 恒等式给 $gs_i$ 整。
+在 $\bar S$ 内，$s_i\in c_iM_P\subseteq gM_P$；
+其他位置两者本来整。因此 $s_i\in A_g$，
+$m$ 也在其中。对 $w\in A_g$，
+在 $\bar S$ 内 $w$ 整，故 $cw$ 整，
+自动满足 $B_c$ 条件；其他位置亦自动满足，
+只剩 $S$ 内的 $w\in cM_P$。
+将此用于 $m$ 得结论。
+\end{proof}
+对应 lf\_gcd、lf\_halfB、lf\_halfB\_iff。
+对真实 IsLift 的两个见证，差位于
+$c homAt(S,N,N')$，故此命题适用。
+源 lf\_class 再用同一 $A_g$ 上半字符表示，
+使 $T_{-s_2}=T_{-s_1}T_{-m}$，
+其中 $T_u= \alpha(u)opU(H,u)$。
+在 $B_c$ 上的有限平均 $G$ 被 $T_{-m}$ 固定，
+于是 $T_{-s_2}G=T_{-s_1}G$。
+这给 liftIndep\_of；平均的实际公式及固定性
+对应 hatS\_ind、sumU\_fixed，需保持同一
+$SA,SB,vol$ 与原 $\theta$，不另选归一化。
+
+\begin{proposition}\label{prop:arith-half-refinement-crt-708}
+设 $c\mid D$，$c,D>0$。则
+\[
+ \begin{aligned}
+ A_D\cap B_c&\subseteq M,\\
+ B_c&=(A_D\cap B_c)+(B_D\cap B_c),\\
+ M\cap A_D&\subseteq A_c,
+ \end{aligned}
+\]
+且对任意 $r\in M\cap A_c$，
+存在 $u\in M\cap A_D$ 使 $u-r\in B_c$。
+\end{proposition}
+\begin{proof}
+第一式在 $S$ 由 $B_c$ 的整性，
+在 $\bar S$ 由 $A_D$ 的整性，其余直接成立。
+第三式在 $\bar S$ 用 $DM_P\subseteq cM_P$，
+在 $S$ 用 $M_P\subseteq c^{-1}M_P$。
+对第二式取 $y\in B_c$，由 CRT 选
+$\epsilon\in R$，使
+$1-\epsilon\in cDR_P$
+（$P\in S$），且
+$\epsilon\in cDR_P$（$P\in\bar S$）。
+令 $a=\epsilon y,b=(1-\epsilon)y$。
+两者都在 $B_c$。在 $S$ 内，$a$ 整且
+$b\in DM_P$；在 $\bar S$ 内，
+$y\in c^{-1}M_P$，故 $a\in DM_P$，
+$b\in c^{-1}M_P\subseteq D^{-1}M_P$。
+最后一个包含方向须注意：因为 $D/c$ 整，
+$c^{-1}M_P\subseteq D^{-1}M_P$。
+其余位置两者整。故 $a\in A_D,b\in B_D$，
+$a+b=y$。反向包含显然。
+最后对 $r$ 选 CRT 元 $\epsilon$，使
+$\epsilon\in DR_P$ 在 $\bar S$ 成立，
+$1-\epsilon\in DR_P$ 在 $S$ 成立。
+取 $u=\epsilon r$。因 $r\in M$，
+逐位有 $u\in M\cap A_D$；
+在 $S$ 内 $u-r\in DM_P\subseteq cM_P$，
+在其他位置其整性已足够，故 $u-r\in B_c$。
+\end{proof}
+对应 mem\_of\_mem\_twisted\_both、
+twisted\_decomposition\_sum、twisted\_mem\_of\_divides、
+exists\_twisted\_approximant 以及 rf\_facts。
+CRT 只需对 $v_P(cD)>0$ 的素位施加非平凡条件；
+$\epsilon$ 是有限局部同余元，不声称
+$\epsilon^2=\epsilon$ 在域中严格成立。
+嵌入 $embH$ 单射（取一个嵌入并消去非零 $\delta$），
+故四条格关系原样运输至复半周期格。
+
+\begin{proposition}\label{prop:arith-heis-char-refinement-708}
+设 $A,B,A_1,B_1,\Lambda$ 为复向量空间内的
+加法格，交替形式 $E_H$ 对同一半字符格内
+任意两元取整数值，$B_1$ 自对偶。
+假定
+$A\cap B_1\subseteq\Lambda$、
+$B_1=(A\cap B_1)+(B\cap B_1)$，
+且 $\Lambda\cap A\subseteq A_1$、
+$\Lambda\cap A$ 满射到
+$(\Lambda\cap A_1)/(\Lambda\cap A_1\cap B_1)$
+（经包含后取商）。
+设 $SA$ 为 $(\Lambda\cap A)/(B\cap\Lambda\cap A)$
+的有限代表元，$SA_1$ 为相应 $A_1,B_1$ 的代表元。
+则对 $y\in B$，
+\[
+ \sum_{t\in SA\cap B_1}e^{-2\pi iE_H(y,t)}
+ =\mathbf1_{B_1}(y)|SA\cap B_1|,
+ \qquad
+ |SA|=|SA_1|\,|SA\cap B_1|.
+\]
+\end{proposition}
+\begin{proof}
+若 $y\in B$ 与 $A\cap B_1$ 的配对全整，
+则其与 $B\cap B_1$ 的配对也整；
+由分解条件及自对偶性，$y\in B_1$。
+于是 $B\cap\Lambda\cap A\subseteq B_1$，
+因为对 $m$ 在这个交中，$A$ 的半字符整性
+使上述判据适用。
+因此 $SA\cap B_1$ 是
+$(A\cap B_1)/(B\cap\Lambda\cap A)$
+的代表元；这里 $A\cap B_1\subseteq\Lambda$。
+字符在分母上平凡（两元均在 $B$）。
+若 $y\in B_1$，每项为1；
+否则由刚证判据字符非平凡。
+引用有限群字符正交性，得和为0。
+第二式由上述满射的有限群核像公式，
+其核正由 $SA\cap B_1$ 表示。
+所有商均含零类，故基数至少1。
+\end{proof}
+对应 rf\_crit、rf\_hat、rf\_filter\_reps、rf\_count。
+源 hatS 的归一化因子 $vol/|SA|$ 乘
+$|SA\cap B_1|$，严格变为 $vol/|SA_1|$；
+保留共同 $vol^{-1/2}$ 的外因子。
+对 $SB$ 过滤 $B_1$，由同一判据
+$\Lambda\cap B\subseteq B_1$，再用 $B_1$
+的两子格分解，得过滤集是
+$B_1/(\Lambda\cap B_1)$ 的代表元。
+因 $\theta$ 被 $\Lambda$ 固定，实际
+$\alpha(y)opU(H,y)\theta$ 在该交上平移不变。
+据此得到 rf\_zero 的两侧 xiS 相等。
+rf\_abs 再以同一半字符表示平移 $-s$，
+将零陪集公式移至 $s$ 陪集，得到
+\[
+ xiInd_c(s,z)=\sum_{t\in T_D}
+ \mathbf1_{B_c}(t-s)xiInd_D(t,z).
+\]
+其中 $T_D$ 表示 $A_D/(A_D\cap B_D)$，
+实际半字符、twist\_expand\_series 与
+twist\_induced\_vanish 的源公式为必要输入。
+
+\paragraph{IndTieD 的真实回链。}
+取 InRange 中的 $c\mid D$ 与 $Dx\in homAt$。
+由 \ref{prop:arith-half-lift-crt-708} 选 $s$，
+既有 $D$ 层提升也是 $c$ 层提升。
+liftIndep 将 thInd 的选择见证换成此 $s$。
+上式在 $T_D$ 展开后，
+对 $t\in A_D$，$t-s\in A_D$；
+由 \ref{prop:arith-half-gcd-708} 的最后等价式，
+$t-s\in B_c$ 当且仅当
+$t-x\in c homAt$。
+同样 $A_D\cap B_D\subseteq D homAt
+\subseteq c homAt$，
+故该示性函数在细层交格上不变。
+源 twist\_expand\_lattice 将共同 $D$ 层的
+xiC 展为同一 $T_D$ 的有限和；
+因此 IndTieD 的双方逐项相等，
+公共尺度来自原 thInd 定义，不随 $c$ 改变。
+接 \ref{prop:arith-coset-indadd-708}
+即可推出 CosetRefinement 的线性细化。
+上述重构仍以真实 SplitHyp、半周期形式识别、
+Heisenberg 展开与平移公式为前件；
+尚未独立验收这些源证明或 FoldOK，
+终端 $H$ 未无条件闭合。
