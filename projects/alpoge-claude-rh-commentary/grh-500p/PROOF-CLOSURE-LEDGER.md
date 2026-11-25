@@ -2024,3 +2024,32 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 继续直接引用经典 Haar、Young、Fubini、有限维商及闭性，不重复发展。下一优先级是 Sel/GeoInf 的实际实位输运、GamL 满射与 NeatKu、PairIndep 的真实条件，以及主链共享的实际格与有限类数识别。I 逻辑归约保持完成；II/V 的接口推进，III/IV 未闭合；H 未由本稿无条件证明。未进行 Lean 内核重放及第211章证明项隔离。
 
 编译：本轮实际 container 中 /usr/bin/xelatex、/usr/bin/latexmk 存在；git ls-remote 返回 Could not resolve host: github.com，/mnt/data 无工程。远端现有 .github/workflows/grh-closure-tex.yml 已读取，push/dispatch 双入口编译并保存 PDF/log artifact，contents:read 不会推送 PDF 至分支；当前 connector 未提供 workflow dispatch，未更改工作流、不新增 PDF 路径，未确认新编译产物。原定时配置未修改。
+
+## v0.169 — Sel 尖点平均消失、GeoInf 与 NeatKu（2026-11-25）
+
+基线 `8af8be208475f7fa114c50934759e2a2741ddc5a`。严格沿 v0.168 的 HHX、IotaKer 回链，在原第708章回填五项接口，不新增文件或编号章。正文 [ab992f0](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ab992f0d4da8b2c45dde2121ce02af4996a4075b)，blob `c1cf19928a98b13495cda3436d2ec9ebd4a8a53c`，新增7646字符，原8章、136个唯一标签，新增引用及环境配对静态检查通过。
+
+- thm:sel-cusp-annihilation-708：ParData 的小共轭条件下，Q_s 作用在左 N 与 a(R) 不变有界连续函数空间；相位差链式相加与 phi*phi=phi 给幂等，min(2,|s−s'|c(y)) 支配给算子范数连续，不需 phi·c 可积。t=π/s 使相位反号，L¹ 平移连续给 ||Q_s||→0，非零幂等范数≥1、R 连通给全部 Q_s=0。冻结高度 F_r(y)=F(a(r−H(y))y)，用 Fourier 反演测试函数及 r 平移的绝对 Fubini（界 ||phi||₁||F||∞||rho||₁），得到连续函数 ψ(u)=∫phi(y)F(a(u)xy)dy 恒零，取 u=0。对应 selTw、idemZero、selP，不将尖点 Sel 与 Selmer 混淆。
+- prop:realpar-small-source-708：J=J*=J⁻¹，W 非零全各向同性，p 正交投影，q=JpJ，pq=qp=0；a(t)=1+(exp t−1)p+(exp(−t)−1)q，H(g)=−log||g⁻¹w0||。对 x⁻¹W 重作投影 a'(t)，m=x a'(t)x⁻¹ a(−t) 在旗标各商作用恒等，x⁻¹ma(t)x=a'(t)；所有投影矩阵元≤1 给一致邻域。源实际矩阵拓扑下实现 ParData/ParPi。Avg 的右不变概率平均与再生经 Sel 消去，得到 CuspInf 的分析传递，实际 Avg/GeoInf 供给保留。
+- prop:geo-inf-assembly-708：从实际 ShortIsot、CovSpan、CovPerp、Mahler、NCover 取统一 s0,η,b=s0η^(n+1)。递减短向量张成的维数给 W_j=W_(j+1)，取 t=s0η^j，s=ηt，rho=C1ηt+C2/t；s rho≤(C1+C2)η≤1，C3s rho≤κ。无短向量分支由零空间 CovPerp 得全空间覆盖半径 C2/b 再用 Mahler。记录实际 NCover 的 k=2Mc、Kc=4nk、C3=Kc+nKc²+1；两次逼近及二阶指数的常数，仍保留 NilpRep、格覆盖及 Hermitian 群的实际运输，未宣布 GeoInf 无条件完成。
+- thm:neat-two-prime-708：满格局部 DVR 自由；剩余幺幂的阶为 p 幂，主同余核逐层商为有限 p 群，核交为1；有限循环群在足够深层商中单射。两不同剩余特征迫使有限阶为1。压缩 LemmaN 实际双素位消去。
+- prop:neat-source-reduction-708：U=span(e,f,z)，W=U^perp，实际正性 posW_holds 给绝对迹正定，保格及固定 U 给有限阶。ProjModG 的 Gram 展开、互补幂等 e_w/bar e_w、K2 旗标及逆旗标、伴随配对给 (δ−1)^k(Λ∩W)⊂g(Λ∩W)；g=p1p2，应用前一定理得 δ|W=1，忠实有理运输得 γ=1。实际 Yu 稳定、hatv、reference_frame_congruences 与 Gram 展开仍须逐项核对，不把 NeatKu 当成任意水平无挠性。IotaKer 复用这一传递；GamL 满射与 PairIndep 的 Th_move/scal_move 仍需供给。
+
+### 固定上游本轮实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/SecondOrderExpAtInfinitePlace.lean | ce4593407a5861afb0288d479b16da26c42feab7 |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/IntegrableMulBc.lean | 5e51e0e6ba961055b3134423ab574881a99a614f |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/RealParabolicDecomposition.lean | 96334c0777418d7fdb02566dc98ca773105bd01c |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/NilpotentSubgroupRepresentation.lean | 52833290f5592971cf74f3321da28935a315c155 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/InHHFinOrd.lean | f3d975ccb017917b8c380ba74577004d6ae15a6e |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/InHHGamUnipKu.lean | 1f03f6c541243742c240a0ab7f259c2f2bceeea5 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/InHHGamUnipKuCore.lean | e631f9293d3190e40c5ac7e6404f10966f5b4be8 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/InHHGamUnipKuGlob.lean | 5f0c1a303547bce6b51a898f21c95098038f745d |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/InHHGamUnipKuProj.lean | 5e0552077aa1977d56bb08129a403ffb5310c6a4 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/SiegelMassRatios/LemmaN.lean | ed0dd1992661705418cfd993d3875fae4696c63a |
+
+经典 Fourier 反演、L¹ Haar 平移连续、Fubini、局部 DVR 格、正定格自同构有限直接引用；以上仅重构实际应用及非标准接口，不再证明一般理论。I 逻辑归约完成，II/V 接口推进，III/IV 尚未整体闭合；H 未无条件证明。未做 Lean 内核重放及第211章证明项隔离。下一步只核验 Avg、CovPerp、Mahler、NCover、实际格与参考向量运输、GamL 满射及 PairIndep。
+
+编译：现有工作流仍为 PDF/log artifact 保存，而非提交 PDF 至 main；当前连接器未提供 dispatch。以实际工作流查询及本地可获取工程为准，不把静态检查视为编译或 PDF 上传。原定时配置未改。
