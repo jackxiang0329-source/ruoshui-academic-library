@@ -4078,3 +4078,318 @@ WtLacEx/StepSt 如何产生这一 GapJ，
 I 仅逻辑归约完成，II--V 尚未整体闭合；
 终端 $H$ 未由中文稿无条件证明。
 未执行独立 Lean 内核重放及第211章证明项隔离。
+
+\section{疏离权重的统一误差、同余本征系与 StepSt}
+\label{sec:wtlac-step-548}
+接续 \ref{sec:sen-lac-548}，固定上游 7cbf7a0。
+实际 WtLacEx 为 WtTo GapWt，而不是任意
+权重上的表示存在性。它在两个相异分裂位
+$w_0,v'\mid l$、原水平 $K$ 及 $K_v$ 下，
+从 $K'=K\cap cLoc(v')^{-1}(K_v)$ 的原系统
+得到 $K$ 上的系统族；仅允许在 OverPair
+的嵌入处改变权重，指定 $\tau_0$ 满足 GapWt，
+且保留全部整数多项式的共同逼近。
+
+\begin{proposition}\label{prop:wt-gap-robust-548}
+设 $a\ge1$，$b=a+1$，支配权重
+$\lambda_0\ge\cdots\ge\lambda_{a-1}$，
+且 $|\lambda_i+Nb^i|\le D$。
+若 $N>(a+1)(2D+a)$，则源 GapWt 成立。
+\end{proposition}
+\begin{proof}
+源 infOfWeight 的归一化使 Hodge 跳跃为
+$j_i=i-\lambda_i$，保留重数。
+由于支配性，$j_{i+1}-j_i\ge1$，
+故这已经是递增排序。任何满足源 GapWt
+中复多重集等式的整数多重集均为这些 $j_i$，
+因为整数嵌入 $\mathbb C$ 单射。
+写 $\lambda_i=-Nb^i+\delta_i$，$|\delta_i|\le D$。
+对 $0\le i<a-1$，
+\[
+\begin{split}
+ j_{i+1}-j_0-a(j_i-j_0)
+ &=N(b^i+a-1)+1-(a-1)i\\
+ &\quad-\delta_{i+1}+a\delta_i-(a-1)\delta_0\\
+ &\ge Na+1-(a-1)i-2aD>0.
+\end{split}
+\]
+最后一步由 $N>(a+1)(2D+a)$ 及 $i<a$
+直接得到。$a=1$ 时无此指标，条件空真。
+\end{proof}
+对应 LacunaryBaseWeightAntitone.gapJ\_of\_near。
+注意实际 TopOf 先由 FamEx 取得 $d,M$，
+对所有 $\nu$ 有相同 $d$，再取
+\[
+ N=(a+1)(4d+a)+1,\qquad \nu_i=-N(a+1)^i.
+\]
+FamWt 给 $|\mu_i-\nu_i|\le2d$，
+故取 $D=2d$ 即可。
+不能在构造 $\nu$ 后才选一个可能随 $\nu$
+增长的 $d$。若每个前缀和误差
+$|\sum_{j<i}(\mu_j-\nu_j)|\le d$，
+相邻两个前缀相减便给 $2d$ 界；
+这是 FamSum 到 FamWt 的最后传递，
+不代替 FamSum 的真实圆群权重估计。
+
+\begin{theorem}\label{thm:eigen-uniform-poly-548}
+设 $k$ 为非阿基米德赋值域，$V$ 为 $k$ 线性空间，
+$T_j$ 为线性算子，$ev_x:V\to k$ 为线性泛函。
+设若所有 $|ev_x(v)|\le R$，
+则所有 $|ev_x(T_jv)|\le R$。
+若 $v_0,v_i$（有限 $i\in I$）分别为
+共同本征向量，系统为 $\theta,\eta_i$，
+$|ev_{x_0}(v_0)|=1$，且
+$|ev_x(v_0+\sum_i v_i)|\le\epsilon$ 对每个 $x$，
+则存在同一有限系数组
+$c_\eta$，对所有整数系数多项式 $P$ 有
+\[
+ |P(\theta)-\sum_\eta c_\eta P(\eta)|\le\epsilon .
+\]
+这里允许 $J$ 无限，且不必假设算子在整个
+$V$ 上相互交换。
+\end{theorem}
+\begin{proof}
+对单项式选择任一有限有序算子积。
+它作用于 $v_0+\sum v_i$ 后仍满足
+全部评估的 $\epsilon$ 界；
+各本征向量上的结果只由相应单项式值决定。
+整数系数的范数至多1，有限求和使用
+超度量不等式，故
+$u_P=P(\theta)v_0+\sum_i P(\eta_i)v_i$
+对所有 $x$ 保持该界。
+令 $b_0=ev_{x_0}(v_0)$，
+$c_\eta=-\sum_{i:\eta_i=\eta}ev_{x_0}(v_i)/b_0$。
+将 $ev_{x_0}(u_P)$ 除以范数为1的 $b_0$，
+即得结论。相同系统先合并系数，
+该系数定义与之后选取的 $P$ 无关。
+\end{proof}
+对应 EigenvectorSmallSubFiniteEigenApproxInequality。
+实际复线性空间经 $\iota^{-1}$ 转移标量
+成为 $\overline{\mathbb Q}_l$ 线性空间。
+在 TopOf 与 ToPolyX 中同样取
+$f_1=z_0^{-1}f$，$z_0=f(b(g_0,i_0),g_0)\ne0$；
+此归一化由 Loc.frame 的评估分离性保证。
+Loc.frame 的非扩张性用于任意线性映射
+$W.Sp\to(\mathrm{UA}(E,a)\to\mathbb C)$，
+不只用于自守形式的原子空间，
+故可施于误差及各算子积。
+ToPolyX 从 Dense 取得
+$f_1-G=e(g)f_1$，先用评估有界性取
+$R=\max(1,R_0)$，再令误差 $|e(g)|_l\le\epsilon/R$。
+PartFacts 将 $G$ 分成有限个非零固定水平
+自守分量，负号取为 $v_i$。
+ActsBy 供给实际共同本征关系。
+本定理得统一 PolyApprox，不另加
+全算子代数交换或全空间有限维的假设。
+
+\begin{lemma}\label{lem:delta-uniform-near-548}
+设非阿基米德域 $k$，$A,A^{-1}$ 的所有矩阵元
+在整数环中，$|A-I|_{\max}\le\epsilon$。
+若 $p_\nu$ 是整数系数多项式且 $p_\nu(I)=1$，
+$d_\nu\in\mathbb Z$，则
+\[
+ \delta_\nu(A)=\det(A)^{d_\nu}p_\nu(A)
+\]
+满足 $|\delta_\nu(A)|\le1$、
+$|\delta_\nu(A)-1|\le\epsilon$，
+且误差界不依赖次数或整数 $d_\nu$。
+\end{lemma}
+\begin{proof}
+对整数环中两个点，整数系数多项式的差
+用逐因子替换及超度量不等式，
+不超过最大坐标差；值的范数至多1。
+故 $|\det A-1|\le\epsilon$，
+$|p_\nu(A)-1|\le\epsilon$。
+$\det A$ 与 $\det A^{-1}$ 均整且互逆，
+故 $|\det A|=1$。
+任意单位 $u$ 满足 $|u^m-1|\le|u-1|$
+对所有整数 $m$：正幂逐次乘法，
+负幂用 $u^{-1}-1=-u^{-1}(u-1)$。
+将两因子相乘，利用
+$xy-1=x(y-1)+(x-1)$ 即得结论。
+\end{proof}
+对应 DeltaNearH.deltaNear\_h。
+源 $p_\nu$ 为 extremal 的整数多项式
+（主子式的非负整数幂），按源转置坐标求值，
+在单位矩阵处为1；$d_\nu=\nu.detShift$。
+特别不能用依赖 $\nu$ 的通常实范数
+Lipschitz 常数替代此统一界。
+
+\begin{proposition}\label{prop:padic-compact-separate-548}
+设 $C$ 为非阿基米德赋值域，
+$Z_1,Z_2\subset C^m$ 为不交紧集。
+对任意 $\epsilon>0$，存在多项式 $q$，
+在 $Z_1$ 上 $|q-1|\le\epsilon$，
+在 $Z_2$ 上 $|q|\le\epsilon$。
+\end{proposition}
+\begin{proof}
+空集情形用常数。取 $e=\min(\epsilon,1)$，
+两紧集距离有正下界 $\delta$。
+用有限 $\delta e$ 开球覆盖 $Z_1$，
+中心 $a$ 取自 $Z_1$。
+令 $Y$ 为所有坐标差 $z_j-a_j$ 在
+$z\in Z_1\cup Z_2$ 时的有限并，紧。
+先构造一元多项式 $p$，
+在 $|x|\le\delta$ 上 $|p|\le1$，
+在 $|x|\le\delta e$ 上 $|p-1|\le e$，
+在 $Y\cap\{|x|\ge\delta\}$ 上 $|p|\le e$。
+后一个紧集由有限球
+$|x-c|\le|c|/2$ 覆盖，$|c|\ge\delta$。
+按中心范数从小到大，以 $p=1$ 开始，
+依次乘 $(1-x/c)^{n_c}$。
+在前面各球上 $|x|\le|c|$，新因子范数至多1，
+保留旧小值界；在当前球上因子范数
+至多 $2^{-n_c}$，原多项式在 $|x|\le|c|$
+有有限系数估计，故选足够大的 $n_c$。
+在小球 $|x|\le\delta e$ 上新因子与1
+相差至多 $e$（前一引理的正幂论证），
+乘积保持误差；$|x|\le\delta$ 上所有因子有界。
+因此所需 $p$ 存在，且在 $Y$ 上 $|p|\le1$。
+
+令 $q_a(z)=\prod_j p(z_j-a_j)$，
+$q(z)=1-\prod_a(1-q_a(z))$。
+在 $Z_1$ 每点至少有一个中心使所有坐标差
+小于 $\delta e$，故该 $q_a$ 与1相差至多 $e$；
+所有其他因子范数至多1，得到 $|q-1|\le e$。
+在 $Z_2$ 对每个中心至少一个坐标差
+范数不小于 $\delta$，故 $|q_a|\le e$；
+有限个 $1-q_a$ 的积与1相差至多 $e$，
+得 $|q|\le e$。
+\end{proof}
+对应 KaplFin、KaplOf、SepPoly。
+不要求 $C$ 完备或局部紧；紧性只用于
+实际输入集合。此处多项式系数在 $C$，
+不能将它当作 PolyApprox 的整数系数测试。
+实际 Pieces 在紧水平群 $\Gamma$ 上，
+$\phi:\Gamma\to GL_a(C)$ 的矩阵及逆矩阵整，
+连续。集合 $H=\{g:|\phi(g)-I|_{\max}\le\epsilon\}$
+由 $(AB-I)=(A-I)B+(B-I)$ 与
+$A^{-1}-I=-A^{-1}(A-I)$ 成子群，
+因非阿基米德正半径闭球开，$H$ 开。
+与指定 $\Gamma'$ 交得开子群 $K_1$；
+若 $\ker\phi\subset\Gamma'$，则也包含于 $K_1$。
+紧性给有限左陪集 $c_qK_1$，
+其矩阵像为不交紧集：
+$\phi(g)=\phi(h)$ 蕴含 $g^{-1}h\in\ker\phi$。
+上述分离定理给每个陪集的 $P_q$，
+在本陪集逼近1，补集逼近0；
+同时 $c_q^{-1}g\in H$ 给 DeltaNear。
+不要求该水平子群正规。
+
+\paragraph{FamEx 的实际统一误差与权重选择。}
+FamExOf.famEx\_of 的真实调用为
+NeatLev、EllC、Twist、TwistBd、Kap0、
+Pieces、DeltaNear、FamOf。
+Kap0 以 $\iota^{-1}\tau$ 的实际 $v'$ 完备化
+连续嵌入 $j$ 定义
+$\kappa=(\iota j)\circ cLoc(v')$，
+在有理点等于 $cEmb(\tau)$，
+无穷位因子上为1，核恰为 $cLoc(v')=1$；
+矩阵及逆矩阵的整性和连续性来自局部桥。
+取 neat 紧水平 $C$、代表映射 $\ell$、
+扭曲形式 $F_q$，由 TwistBd 先取 $R>0$，
+令 $\phi=\kappa|_C$，Pieces 的误差取
+$\epsilon/R$。定义
+$M(g)=cEmb(\tau,g)^{-1}\kappa(g)$、
+$n(g)=\phi(\ell g)M(g)^{-1}$。
+FamOf 给 $d$ 及对所有 $\nu$ 的同一型
+双参数形式 $B_\nu$，不依赖新权重选 $d$。
+对于 $\ell g$ 的陪集 $q_0$，
+实际 Twist 等式使 $F_{q_0}$ 在 $g$ 处
+与原 $f_1$ 评估相同。
+插值误差为
+\[
+ \sum_q\left(1_{q=q_0}
+ -P_q(\phi(\ell g))\,
+ \delta_\nu(\phi(c_q^{-1}\ell g))\right)F_q .
+\]
+在 $q=q_0$ 时，
+$|P_q-1|,|\delta_\nu-1|\le\epsilon/R$；
+其余 $q$，$|P_q|\le\epsilon/R$、
+$|\delta_\nu|\le1$。
+再由 $|ev_x F_q|\le R$ 与超度量有限和，
+误差至多 $\epsilon$，对所有 $\nu$ 一致。
+FamEx 的真正非标准输入是 neat 水平与
+代表映射、TwistBd 的统一 $R$、
+FamOf 构造及其 $d$ 与 $\nu$ 无关；
+不能将上面插值代数直接作为这些输入的证明。
+
+\paragraph{FamProj、TopOf 与 StepSt 接合。}
+FamProj 先将 $B_\nu$ 的所有值放入有限维
+$S_0\cap autU$，SumRep 给有限独立的实际
+自守子空间族；在直和上取分量投影。
+有限维空间中的点评估分离，故评估张成其对偶，
+任意固定线性泛函的圆群频率约束由有限个
+点评估线性组合保持。分量投影与右平移
+在该直和上交换，保留固定水平、圆群约束
+及无穷位变换；不能假设任意延拓在全函数空间
+均与右平移交换。对非零分量 FamOff 保持
+远离 $\tau$ 的无穷位权重，FamSum 给前缀和
+界，FamWt 再给 $2d$。TopOf 取
+$F^t_V(v)(g)=F_V(M(g),M(g))(v)(g)$。
+算子支撑远离 $w_0,v'$，实际 $M(gh)=M(g)$，
+故 ActsBy 仍适用同一个 $F^t_V$。
+应用 \ref{thm:eigen-uniform-poly-548}
+及 \ref{prop:wt-gap-robust-548} 得 WtLacEx，
+前提仍为实际 FamEx/FamProj/FamWt。
+与 $\tau_0$ 在同一无穷位的两个嵌入仅为
+本身或 CM 共轭，OverPair 保证其余不变。
+WtBd 的真实前缀和估计、SumRep 及 FamOf
+尚待核验，故不标记 WtLacEx 无条件成立。
+
+NotApartOfOverPair.stepSt\_of\_ex 先用
+WtLacEx 取得权重 $\mu$ 与 $K$ 上系统。
+固定该 $\mu$，对任意 $K$ 固定形式 $f$，
+smoothAt 供给 $w_0$ 的稳定子 $N$；
+先选 $m_0$ 使 $|l|^{m_0}<\epsilon$，
+EllSt 给 $m\ge m_0$、紧开 $J\subset N$、
+$\theta$ 及真实类型测试。
+levFacts 把 $lev(K,w_0,J)$ 元素分解，
+故 $f$ 在该水平固定；
+tyStep 取得误差 $|l|^m\le |l|^{m_0}$ 的
+实际椭圆类型分量。由此得该 $\mu$ 的
+TyEll Dense；ToPolyX 再给共同多项式逼近。
+因原算子在改变权重的局部位分量均为1，
+intL\_congr 保持非扩张条件，且 $K$ 固定
+蕴含原 $K'$ 固定，故仍使用同一 $\eta$。
+用 \ref{prop:polyapprox-cut-trans-548}
+的传递（截除多项式取1）得到 StepSt，
+保留 $\mu$ 的 GapWt 与远离指定嵌入的不变性。
+EllSt、tyStep、Loc.frame、PartFacts 的
+真实数学供给仍须验收；上述不是凭权重
+同余就推出指定局部类型。
+
+\begin{proposition}\label{prop:dgen-nonzero-548}
+源 DGen$(a)$ 为以下三组非零多项式的积：
+$i\ne j,1\le c\le a$ 的 $X_i^c-X_j^c$；
+$j\ne i,j\ne k$ 的 $X_iX_k-X_j^2$；
+$\sum m_i=a,m\ne(1,\ldots,1)$ 的
+$\prod_iX_i^{m_i}-\prod_iX_i$，
+其中 $0\le m_i\le a$。
+故 DGen 非零；若在非零参数 $(z_i)$ 上
+取值非零，则同时满足这些有限禁式。
+\end{proposition}
+\begin{proof}
+每个因子是不同指数向量的两个单项式之差；
+第二组允许 $i=k$，仍因 $j$ 不同而非零。
+整数多项式环是整环，有限积非零，空积为1。
+在域中非零积等价于每因子非零。
+第一组含 $c=1$，给互异性；
+第三组枚举所有大小 $a$ 的参数多重集
+的重数向量，故给唯一乘积。
+参数整体乘非零标量不影响禁式：
+每个因子两项总次数相同。
+\end{proof}
+这说明 DGen 的代数非零性及 GenericMul
+的测试本身，不等于 denseGen 的实际
+自守表示密度。CongUWG 仍需在同一 $K'$
+及 $(J\sqcup(W\times\mathbb Z))\sqcup Z$
+坐标上取得真实 DenseGen、ToPolyX，
+用 $Q=\prod_{z\in Z}X_z$ 截除退化，
+再用 StepSt 保持全部条件。
+下一步重点转到 WtBd/FamOf、EllSt/tyStep、
+ClosedAtL/ClosedTr；不再重证上述插值、
+整数幂、评估或多项式代数。
+I 仅逻辑归约完成，II--V 尚未整体闭合；
+终端 $H$ 未由本稿无条件证明。
+未执行独立 Lean 内核重放及第211章依赖隔离。
