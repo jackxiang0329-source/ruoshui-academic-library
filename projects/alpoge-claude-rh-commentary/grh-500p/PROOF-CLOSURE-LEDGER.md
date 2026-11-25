@@ -2973,3 +2973,39 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/PeriodBoundLastLog.lean | f34230f0e4bdd936da303780cde45eedc8946119 |
 
 30个不同上游文件全文或关键段读取（含一个 Statement）。本轮实际容器检查 xelatex、latexmk 位于 /usr/bin，lean 无路径，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128。既有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，contents:read、仅上传 artifacts；查询 9170332 的 PR 触发 workflow 列表为空，不能据此判断 push 编译。未取得最新 PDF/log、未提交编译产物，未改工作流或定时设置。下一轮优先实际 WSeed/统一分母、RowsU 两个半链、GeoOne 的全局供给与终端依赖，不重复本轮下降或基础格论。
+
+
+## v0.193 — 典范晶体比较统一分母、核侧均值及 RowsU 矩阵范数（2026-11-25）
+
+基于 v0.192。原第541–548章 [86766c2](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/86766c2783c6d7390101332029fd8e7f8c7b8852)，blob d5f6d5483e2d96de058afd0656dc2c106282bd8c，新增4406字符、200个唯一标签、8编号章。原第701–708章 [d8aa4f45](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/d8aa4f457e0b9638a484a64b7a710387c7a59149)，新增5251字符；三处同一算子记号订正 [a42e4cb](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a42e4cb9bdffceb7b361264913bafb108d44e30a)，最终 blob 52e7d3b8a641d664e8ccd700e82ed4181a99c9bf、174个唯一标签、8编号章。正文块9657字符（记号订正前），10项主要证明桥。新增环境配对及内部引用静态检查通过，不新增文件或编号章。
+
+- prop:bk-xi-quot-complete-548：标准 Fontaine theta 满射、核(xi)，目标特征零整环给 xi|ell a ⇒ xi|a；消 xi 归纳至任意幂。若 a=xi^n b_k+ell^k c_k，饱和性与整环消去使 b_k Cauchy，故理想闭；商 Cauchy 代表逐级调整 xi^n 倍数，取 A 内极限。B_n=A/(xi^n) ell 进完备分离并注入 P/I^n。
+- prop:bk-cris0-den-548：Acris0 的真实 span 为 xi^k/k! 的有限 A 线性组合；k≥n 的项属于 I^n，k<n 用 Legendre 赋值公式 v_ell(k!)≤k，ell^n 清分母。得到 B_n⊂R_n⊂ell^{-n}B_n，统一指数 n 而非逐 x 选择。
+- lem:bk-cris-sandwich-548：B 完备分离、B⊂R、ell^N R⊂B 给 B∩ell^{k+N}R⊂ell^k B。分离由夹逼；Cauchy 序列 b_k=x_{k+N}−x_N 在 B 收敛，再加 x_N 给 R 极限。不宣称 ell 可逆环境环 ell 进分离。
+- thm:bk-cris-canonical-j-548：各 R_n 完备，D→R_n 延拓至 Acris；稠密与分离给商映射相容，逆极限构造 j。eval_n(ell^n j(x)) 来自 A，故 N=n。任意两个 on0/bdd 映射取共同分母 M，x=s+ell^k z 给 ell^M eval_n 差在 ell^k B_n 对所有 k；分离后消单位 ell^M 得唯一。实际 Core 的 j 由唯一性识别为该构造，Galois 相容由共轭与唯一性；仍须保持真实 AdicMaps.exists_acris_completion、RingIface.exists_bdRp_equiv 和 theta/xi 识别。
+- prop:bk-cris-fil-approx-548：若 x=s+ell^r z、eval_n j(s)=0 对所有 r，乘 ell^n 后进入 ell^r B_n，分离消去得 eval_n j(x)=0；s 可属于 Acris。接 JMemFilPOfApprox 和前文圆盘闭理想。bdd 的具体构造不再作为独立缺口；WSeed 的实际比较矩阵及 filtration/DR/Galois 字段未整体闭合。
+- prop:arith-kernel-log-bounds-708：SizeRowsS 给 b≥2、fN_m≤b、v≤b/2、4x≤b、a=xb。8+32fN_iN_{i+1}v≤32b^3≤b^8；nuAbs≤3aN_i≤b^3，2nuAbs+2≤4b^3≤b^5。取对数得 8L、5L，保留实际 size 字段。
+- prop:arith-kerside-mean-708：行权和为1、列平均为1/d，有限换序传递 logOm 均值及 theta 平均≤2Ct L；真实类数 h、指标数 n≤exp(EU) 给两半对数和≤2EU（源 log 0=0）。U=errUnit=fm²N_m² log(g0g1T)≥0。E=Cc+Ci+Cy，C=CK+2E+2max(Ct,0)+20+2max(CY,0) 先于 D,L,u；真实 place weights 与同一系数域 M、FactorBounds、kernelBound_wt 保留。CK 的实际矩阵步、Chowla–Selberg 公式的实际适用、类数与指标估计仍待验收。
+- prop:arith-lastside-log-708：nBr_z=lam1−D0，logc=(Nn−1)D1 log(2a)，logxi=Nn(Nn−1)log(2a)/2；正交范数上界及同一 pl 换元给 lastLog≤−sum(lam1−D0)logT+sum(2logc+logxi)。真实 D0≤Sc+m eta+1_top bT、D1≤3D0+Sc+eta 来自 bottomRank_sum_le_two_mul_totalRank、dOne_le_place 及 hcloud/hoff/tops，未将其条件消掉。orthNormLogBound 仍须核验。
+- prop:arith-cb-singleton-708：全复数域嵌入 K 在 C 稠密（Q+Q alpha，alpha 非实），实质矩阵步范数界连续延拓至复向量。取 AA,Cl 单元素，gamma=epsilon=hcl=1，Phi_i=X_i^-1，T_j=X_{j+1}^-1 sigma(K_j)X_j，tmax=exp(t)，cbSq=exp(t)，log cbSq=t；无额外维数损失。
+- prop:arith-bilin-opnorm-708：真实双线性 g(y,F)=F^T S y，连续延拓后 M=X0^T S X，取 z=conj(Mw) 给 ||Mw||^4≤exp(A)||Mw||²||w||²，分零情形消去得 ||M||op²≤exp(A)。dualFrame 的逆是转置而非共轭转置。实际 KerChainMatricesWithNormBounds 用同一 ChainTie，t_jv=sum_{min(no(l),Q.n)=j} hn.sz(l,v)，普通步按等号、末步按≥；FactorBounds 和 period 实际输入仍保留。
+- 实际周期评价：EvIpAtLeNormAtSq 由 mu=1 得 QE=空，columnEvaluationOk 同一 F' 与 ev(F) 的 zOfRow 像相等，单射识别，FramesTildeGammaValues 经 HEq 调 classSum_le_frameNorm_sq_good_part。未验收该最后的 class sum 界，不以 QE 空集替代范数。
+- 五板块：I 逻辑归约；II/V 核侧均值及末端矩阵接口推进，真实矩阵步、class sum、FoldOK、MainX、hDIV/InEta、最终整除未闭；III/IV bdd 构造及唯一性推进，真实 WSeed、GeoOne、Row0b、VWin 未闭。H 未无条件证明。第211章反例隔离、独立 Lean 内核重放均未完成。
+
+### 固定上游实际读取（相对于仓库根目录）
+
+| 路径 | blob |
+|---|---|
+| src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/IsCrisP.lean | 3eb440312bf2334c07f8070eb545949b53aa0f75 |
+| src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsCanonicalAcrisToBdRPlus.lean | 4c2ae489efab4fc5b3ef1165e7d9fa8859ca2ca3 |
+| src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/CanonicalAcrisToBdRPlusUniqueEquivariantApprox.lean | ade038a5d072a54bd0fb33e2c31167e7dacc053b |
+| src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/FontaineXiPowSaturatedQuotientComplete.lean | d7b407239660e38826f60adf82752ed8f7dcd8aa |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/KernelHalfChainNumbersAnyLevelPrime.lean | fb0cf81fac9165c468cf8e5542c7be24306f489a |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LastMapHalfRecNumsOfLogLevelPrimeLe.lean | f2c6411f791cbdafec5ff473be09858744f7e6fe |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/KerChainMatricesWithNormBounds.lean | ae50a750d5ec96d4661220800206e450cc7014fa |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsCbData.lean | 9a25a318306aca516fa8f6800df4e2f014a0d0f2 |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/OpNormAtPairingSqLeOfValueBound.lean | 24e67365573523a102c742d881756d98edad515f |
+| src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EvIpAtLeNormAtSq.lean | b7eb2cb941f8f0177c293432d1247d4151d5e1ed |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/FramesTildeGammaValues.lean | 2dd08271cc2b972c047456ffb542057acc04005a |
+
+11个不同上游文件全文或关键段，另搜索定位下游调用。实际容器检测 xelatex、latexmk 存在，lean 无路径，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128；本轮未取得 PDF/log，未提交编译产物，未修改工作流或定时配置。下一轮优先 WSeed 实际比较、classSum、实际矩阵步及 GeoOne/终端依赖，不重复上述已写出代数。
