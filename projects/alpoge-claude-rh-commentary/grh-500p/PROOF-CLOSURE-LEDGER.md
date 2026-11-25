@@ -1243,3 +1243,33 @@ prop:fixnorm-700 直接从 InN 三条件和 RatLink 证明共同固定子正规�
 五板块状态：I 经典输入下终端归约保持；II、V 共享轨道积分的独立分析及群论机制已有纸面合稿，尚缺上述结构供给及对角估计；II TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例完整依赖隔离仍待审计。原每小时任务未修改。
 
 实际核验：实时 HEAD、台账、main.tex、原章、上述12个固定 Lean 文件已读取；审计分支章节 blob 回读，8章不变，24标签唯一，新节引用目标与 LaTeX 环境配对检查通过（字符串结构检查）。本轮未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环审计、独立专家复核。封面历史 v0.120 保留；GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段35（v0.150）：真实轨道格子统一分母、离散余紧和非相关字符
+
+基线 4f89c6d4c32611a191c43377695ede40bb97d175。第700章原位新增七项数学结果及格子字符接口合稿，文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex，blob 4efd2d6f57f09f4af13b56711b6a90403a3ed7e6，提交 5b45269a5ddb804e039e6aa3b6509c8cc93c5fa9。不增章或文件，main.tex 不变。
+
+| 本轮读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| RCocompactPfMemSteps.lean | 87ae0758b68a7e5f726c397c4b6ac30c9826bb03 |
+| RCocompactPfMem.lean | d1d898ad98fed637639cd705b0a2b84d5f9c36c4 |
+| RCocompactPfMemIsom.lean | b623060043d1312f9cc14713074bcb15b70a090f |
+| RCocompactPfMemFlag.lean | 5d8f7a448a347f015d6b9afe5b9b225841e207da |
+| RCocompactPfMemLat.lean | 9af78119ef94fd174f60895bc4876b60f67b36e5 |
+| RCocompactPfMemConj.lean | 1d286eb9eab3f5916f78a87b9acd3b80765f3ba2 |
+| RCocompactPfMemPt.lean | 812ad796b8845323eb7a47c3a8041a55111b2686 |
+| ConcreteLevelAdelicSubset.lean | cb515ff8f9b9602e89b8225f2296457b4cef89ad |
+| NilradicalLatticeZMemSpan.lean | 13367dd1415a215d8d0c46f8b0219ff0bd0b47ce |
+| ChiTrivOut.lean | 92428a21199b7ced5f427930337466ced63a8963 |
+| ChiNHomPf.lean | 2187eee92cf529af8bf8eebeb42dca5dd65f5da7 |
+| VanishNConj.lean | b7f6ea6a14a3d3844095a79c9a959ebb5dbb3775 |
+| NonRelCharCHolds.lean | 6772b8154293fdb4c5cd432758789a68ced13c3a |
+| UnipBasis.lean | 738ec8bc337303663af38ffe1982037b985e8fdd |
+
+lem:orbit-lattice-den-700 从满格子有限生成及张成证明 pO^n⊂Λ⊂q^{-1}O^n，并以正逆差矩阵保证格子相等。prop:ratmem-den-700 显式选 d_i=2b²p_iq_i、d=c0²d1d2，控制原 Cayley 及其代表共轭的两套格子，统一分母在选择 Z 前固定；共轭斜 Hermitian 及 Cayley 多项式交换。prop:orbit-pattern-700 采用真实 lvk 等级 e_a=a+1、中间 Wsub=rS+1、f_a=2rS+1−a，证明 InN 与降层模式双向等价（逆元在 X 上单位三角，配对控制 f 列），Lie 元同样，Gram 与逆的反对角分级保证伴随保层，覆盖 rS=0；中间 Wsub 包含负末向量，区别正定 Wfr。thm:ratmem-700 组装五个 Mem 接口，通过同一有理等距矩阵的对角 adelic 嵌入与 B_v 坐标给 RatLink 及 Mv 精确值，从 ROinf 定义得到真实成员性；结合 v0.149 RatApprox、有限层 Cayley 覆盖证明 RCocompactC 的纸面推导。prop:ro-discrete-fund-700 用代数整数范数非零至少1排除所有无限位坐标严格小于1的非零元素，真实格子保持元单位隔离；以可数小开集最早命中构造 Borel 严格基本域，证明 RODiscreteC/FundExistsC（不宣称全 G 上有限质量或 OOIntAllC）。prop:nlam-transport-700 用双曲对偶向量显式投影正交补，保留环上证明，恢复 NLamNinf/NLamNfin 与 Γ⊂R。prop:psi-nonrel-700 给首根坐标的乘法加性、实际 PsiInfChar，非相关时取共同 Lie 元 Y、δ=两首根和之差加共轭、s=g0/(2 N∞ δ)，有限指数 exp(sY) 产生实际 R 元且组合字符精确为 −1，不误称此元必在 Γ。
+
+由此在真实 HidaSetting/Full.rowsOK/代表 RatLink 结构条件下，RatMem、RCocompactC、RODiscreteC、FundExistsC、NLamNinf/NLamNfin、PsiInfChar、NonRelCharC 的独立代数群论义务已有纸面证明。与 v0.149 Haar 和换元可合用。ChiTrivialC 的有限位共轭等式及全局字符乘积公式的拼接已写，但 NilradicalConjLevel、unipotent_in_level、同余字符乘法域与 psiProd_all 的实际归一化尚须独立证明。OOIntAllC、FoldOKC、LeviTens/WfrSpan 及实际结构供给仍待核验，KppOff、LinkS、TopG 尚未整体闭合。下一轮直接处理有限位字符与可积性、对角幅度，不重复有理格子或 Haar 换元。
+
+五板块：I 经典输入下终端归约保持；II/V 共享真实轨道格子的独立群论链明显缩短；II TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例完整依赖隔离未完成。原每小时续推任务未修改。
+
+实际核验：实时 HEAD、台账、main.tex、相关原章及上述14个固定源文件读取（部分长文件按实际相关声明摘读），审计分支章节 blob 回读，8章不变，32标签唯一、新节引用目标和环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环依赖审计或独立专家复核。封面历史 v0.120 保留；GRH 尚未由中文稿独立证明。
