@@ -4,6 +4,7 @@
 % 第2章定义与事实及全部91道习题与答案。原书页21--44、133--152。
 % 第3章定义与事实及全部112道习题与答案，原书页45--74、153页起。
 % 第4章定义与事实及全部128道习题与答案，原书页75--102、185--223。
+% 第5章定义与事实及习题5.1--5.17，原书页103--110、224--226。
 % 编译：latexmk -xelatex -outdir=build books/zhang-challenging-problems.tex
 % 依赖 ElegantBook；当前未完成真实模板编译验收。
 \documentclass[lang=cn]{elegantbook}
@@ -26,7 +27,7 @@
 \chapter*{整理说明}
 本稿依据用户提供的 Fuzhen Zhang 所著 \textit{Linear Algebra: Challenging Problems for Students}, Second Edition（Johns Hopkins University Press, 2009）整理。保持原章次、题号与数学条件；知识点采用中文概括，答案参照原书提示并独立核算，非逐字译本。原著版权归原权利人，供有权访问原书者私人学习，未经许可不得公开传播。
 
-原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章全部128道习题与答案，共382道；下一步录入第5章；前言全文、原书图示、后续习题尚待转换。
+原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章全部128道、第5章5.1--5.17习题与答案，共399道；下一题5.18；前言全文、原书图示、后续习题尚待转换。
 
 \chapter*{常用记号与定理}
 数域记为 $\zF$（通常为 $\zR$ 或 $\zC$），$M_{m\times n}(\zF)$ 为矩阵空间，$M_n(\zF)=M_{n\times n}(\zF)$。
@@ -2220,7 +2221,92 @@ A=\begin{pmatrix}0&0&1\\1&0&0\\0&-2&0\end{pmatrix},
 \]
 其中 $p,q$ 为整数。
 
-% NEXT-PROBLEM: 5.1（先录第5章定义与事实）
+\chapter{内积空间}
+\section{定义与事实}
+% 原书第103--106页，PDF第122--125页；知识点中文整理。
+\paragraph{内积空间} 设 $V$ 是实数域或复数域 $\zF$ 上的向量空间。内积是映射 $\langle\cdot,\cdot\rangle:V\times V\to\zF$，满足正定性 $\langle u,u\rangle\ge0$（等号当且仅当 $u=0$）、第一变量齐次性 $\langle\lambda u,v\rangle=\lambda\langle u,v\rangle$、第二变量可加性及 Hermitian 对称性 $\langle u,v\rangle=\overline{\langle v,u\rangle}$。由此可知第一变量线性，第二变量共轭线性。本章沿用原书第一变量线性的约定。实内积满足对称性。内积限制到任一线性子空间仍为内积。
+\paragraph{典型实例} 在 $\zR^n$ 中取 $\langle u,v\rangle=v^tu$，在 $\zC^n$ 中取 $\langle u,v\rangle=v^*u$。平方可和复序列空间 $\ell^2$ 上取 $\langle u,v\rangle=\sum_{j=1}^{\infty}u_j\bar v_j$，级数由 Cauchy--Schwarz 不等式收敛。实连续函数空间 $C[a,b]$（$a<b$）取 $\langle f,g\rangle=\int_a^b f(t)g(t)\,dt$。复矩阵空间取 Frobenius 内积 $\langle A,B\rangle=\operatorname{tr}(B^*A)$。
+\paragraph{范数与距离} 定义 $\|u\|=\sqrt{\langle u,u\rangle}$，单位向量满足 $\|u\|=1$。范数满足非负性、绝对齐次性、三角不等式 $\|u+v\|\le\|u\|+\|v\|$；三角不等式取等当且仅当某向量为零，或 $u=\lambda v$ 且 $\lambda>0$。距离为 $d(u,v)=\|u-v\|$，逆三角不等式为 $|\|u\|-\|v\||\le\|u-v\|$，平行四边形恒等式为
+\[
+\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2.
+\]
+\paragraph{Cauchy--Schwarz 不等式} 对任意 $u,v\in V$，
+$|\langle u,v\rangle|^2\le\langle u,u\rangle\langle v,v\rangle$，等价于 $|\langle u,v\rangle|\le\|u\|\|v\|$。当 $v\ne0$ 时，将 $\|u-\langle u,v\rangle v/\|v\|^2\|^2\ge0$ 展开即得；等号恰为两向量线性相关。
+\paragraph{正交与正交补} 若 $\langle u,v\rangle=0$，记 $u\perp v$。由非零且两两正交的向量组成的集合线性无关。若进一步各向量均为单位向量，则称为标准正交集。对任意集合 $S\subseteq V$，定义 $S^\perp=\{v\in V:\langle s,v\rangle=0\text{ 对所有 }s\in S\}$，这是子空间，且 $S\cap S^\perp\subseteq\{0\}$（若 $S$ 为子空间，则等号成立）。有 $\{0\}^\perp=V$、$V^\perp=\{0\}$、$S\subseteq(S^\perp)^\perp$；有限维时对任意子空间 $S$ 有 $(S^\perp)^\perp=S$。原书图5.1示意互相垂直的坐标轴，以及平面与其法向正交补；插图尚待统一复绘。
+\paragraph{正交基与标准正交基} 正交基由两两正交的非零向量组成，若各向量长度均为 $1$ 则为标准正交基 $\{\alpha_1,\ldots,\alpha_n\}$，满足 $\langle\alpha_i,\alpha_j\rangle=\delta_{ij}$。标准坐标基及酉矩阵的列（或行）向量均给出标准正交基。对于两两正交的 $u_i$，有勾股恒等式 $\|\sum_i u_i\|^2=\sum_i\|u_i\|^2$。在标准正交基下，
+\[
+u=\sum_{i=1}^n\langle u,\alpha_i\rangle\alpha_i,\qquad
+\|u\|^2=\sum_{i=1}^n|\langle u,\alpha_i\rangle|^2.
+\]
+前式给出坐标，后式为有限维 Parseval 恒等式。
+\section{习题}
+
+% 原书第107--110页，PDF第126--129页。
+\zProb{5.1} 设 $V$ 为复内积空间。证明非零向量 $u$ 的归一化 $u/\|u\|$ 是单位向量，并证明 $\langle v,\langle v,w\rangle w\rangle=|\langle v,w\rangle|^2=\langle v,w\rangle\langle w,v\rangle$。是否也有 $\langle\langle v,w\rangle v,w\rangle=|\langle v,w\rangle|^2$？
+
+\zProb{5.2} 设 $V$ 为复内积空间。证明对任意 $u,v,w\in V$ 及 $\lambda,\mu\in\zC$，
+\[
+\begin{aligned}
+\langle\lambda u+\mu v,w\rangle&=\lambda\langle u,w\rangle+\mu\langle v,w\rangle,\\
+\langle w,\lambda u+\mu v\rangle&=\bar\lambda\langle w,u\rangle+\bar\mu\langle w,v\rangle.
+\end{aligned}
+\]
+
+\zProb{5.3} 设 $u,v,w$ 属于内积空间，判断：
+(a) $|\langle u,v\rangle|\le\|u\|+\|v\|$；
+(b) $|\langle u,v\rangle|\le(\|u\|^2+\|v\|^2)/2$；
+(c) $|\langle u,v\rangle|\le|\langle u,w\rangle|+|\langle w,v\rangle|$；
+(d) $\|u+v\|\le\|u+w\|+\|w+v\|$；
+(e) $\|u+v\|\le\|u+w\|+\|w-v\|$。
+
+\zProb{5.4} 对 $x\in\zC^n$，设 $\|x\|_\infty=\max_j|x_j|$，定义 $\langle x,y\rangle_\infty=\|x\|_\infty\|y\|_\infty$。判断是否满足：(a) 正定性；(b) $\langle\lambda x,y\rangle_\infty=\lambda\langle x,y\rangle_\infty$；(c) $\langle x,y+z\rangle_\infty=\langle x,y\rangle_\infty+\langle x,z\rangle_\infty$；(d) Hermitian 对称性。
+
+\zProb{5.5} 对 $x,y\in\zC^3$，定义
+$\langle x,y\rangle=y^*Hx$，其中 $H=\begin{pmatrix}1&0&1\\0&2&0\\1&0&2\end{pmatrix}$。证明这是内积。若将 $(2,2)$ 元素 $2$ 改为 $-2$，或交换定义式右端的 $x,y$，是否仍为内积？
+
+\zProb{5.6} 设 $V=\{(x_1,x_2,x_3,x_4)^t\in\zR^4:x_1=x_3+x_4,\ x_2=x_3-x_4\}$。证明 $V$ 是子空间，求 $V,V^\perp$ 的基。
+
+\zProb{5.7} 设 $\alpha_1=(1,0,0,0)^t,\alpha_2=(0,1/2,1/2,1/\sqrt2)^t$。求 $\alpha_3,\alpha_4\in\zR^4$，使 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 成为标准正交基。
+
+\zProb{5.8} 在实多项式空间 $\zP_4[x]$ 上定义 $\langle f,g\rangle=\int_0^1 f(x)g(x)\,dx$。设 $W$ 为常数多项式子空间（含零），求 $W^\perp$ 的一组基。
+
+\zProb{5.9} 设 $u_1,\ldots,u_n\in\zC^m$ 为列向量。判断以下四个矩阵是否半正定（最后两者为 $nm$ 阶分块矩阵）：
+\[
+(u_i^*u_j)_{ij},\quad (u_j^*u_i)_{ij},\quad
+(u_i u_j^*)_{ij},\quad (u_j u_i^*)_{ij}.
+\]
+
+\zProb{5.10} 设 $u_1,\ldots,u_n$ 为内积空间 $V$ 中的向量。证明 Gram 矩阵 $G=(\langle u_j,u_i\rangle)_{ij}$ 半正定。矩阵 $H=(\langle u_i,u_j\rangle)_{ij}$ 又如何？
+
+\zProb{5.11} 设 $u,v\in\zC^n$ 且 $\|u\|,\|v\|<1$，证明
+\[
+\begin{pmatrix}
+(1-\langle u,u\rangle)^{-1}&(1-\langle u,v\rangle)^{-1}\\
+(1-\langle v,u\rangle)^{-1}&(1-\langle v,v\rangle)^{-1}
+\end{pmatrix}\ge0.
+\]
+
+\zProb{5.12} 证明 $A=(a_{ij})\in M_n(\zC)$ 半正定当且仅当存在 $u_1,\ldots,u_n\in\zC^n$ 使 $a_{ij}=\langle u_j,u_i\rangle$。
+
+\zProb{5.13} 原书要求证明 $(\cdot,\cdot)$ 为 $\zC^n$ 上的内积，当且仅当存在 $n$ 阶半正定矩阵 $A$ 使任意 $x,y$ 满足 $\langle x,y\rangle=y^*Ax$。
+
+\zProb{5.14} 在复向量空间 $V$ 上，若映射 $\langle\cdot,\cdot\rangle$ 满足第一变量齐次性、第二变量可加性、Hermitian 对称性，但不要求正定性，原书称之为不定内积。证明
+\[
+\operatorname{Re}\langle u,v\rangle=\tfrac14\bigl(\langle u+v,u+v\rangle-\langle u-v,u-v\rangle\bigr).
+\]
+
+\zProb{5.15} 对 $x,y\in\zC^n$，若 $\|x+y\|_\infty=\|x\|_\infty+\|y\|_\infty$，是否必有 $x,y$ 线性相关？
+
+\zProb{5.16} 设 $A$ 为内积空间 $V$ 上的线性变换，证明对任意单位向量 $x$，
+$\langle Ax,x\rangle\langle x,Ax\rangle\le\langle Ax,Ax\rangle$。特别地，对 $A\in M_n(\zC)$、单位向量 $x$，证明 $|x^*Ax|\le\|Ax\|_2$，且等号当且仅当 $x$ 为单位特征向量。
+
+\zProb{5.17} 设 $A\ge0$ 为 $n$ 阶矩阵，证明对任意 $x\in\zC^n$，
+\[
+\|(I-A)(I+A)^{-1}x\|_2\le\|x\|_2.
+\]
+等号当且仅当 $x\in\ker A$，亦即 $(I-A)(I+A)^{-1}x=x$。
+
+% NEXT-PROBLEM: 5.18
 \backmatter
 \chapter{第1章提示与答案}
 % 原书页121--125，PDF页140--144；中文重述与补充核算。
@@ -3561,5 +3647,61 @@ P^{-1}\begin{pmatrix}A&C\\0&-B\end{pmatrix}P
 
 \zAns{4.128} 记 $M(a)=\begin{pmatrix}0&a\\1&0\end{pmatrix}$，则 $M(a)^2=aI_2$，所以 $M(a)^4=a^2I_2$。题给标量满足 $(2pq)^2+(p^2-q^2)^2=(p^2+q^2)^2$，代入即得矩阵等式。取 $p=2,q=1$，则 $x=4,y=3,z=5$，三个矩阵均可逆，给出具体非平凡解；这与标量四次幂方程的费马大定理并不矛盾。
 
-% NEXT-ANSWER: 5.1
+\chapter{第5章提示与答案}
+% 原书第224--226页，中文整理与独立证明。
+\zAns{5.1} 由范数齐次性 $\|u/\|u\|\|=1$。内积对第二变量共轭线性，因此 $\langle v,\langle v,w\rangle w\rangle=\overline{\langle v,w\rangle}\langle v,w\rangle$，由 Hermitian 对称性即得。末问否，左端等于 $\langle v,w\rangle^2$，不一定等于其模平方。例如 $\zC$ 中 $v=i,w=1$，左端为 $-1$ 而右端为 $1$。
+
+\zAns{5.2} 由 Hermitian 对称性与第二变量可加性可推出第一变量可加性，再结合第一变量齐次性得第一式。对第一式两边取共轭并利用 Hermitian 对称性，得到第二式。
+
+\zAns{5.3} (a) 否，取 $u=v=(2,2)^t$，左端为 $8$，右端为 $4\sqrt2$。(b) 是，由 Cauchy--Schwarz 和 $2ab\le a^2+b^2$。(c) 否，取非零 $u=v$、$w=0$，右端为零。(d) 否，取非零 $u=v$、$w=-u$，右端为零而左端非零。(e) 是，因为 $u+v=(u+w)-(w-v)$，应用三角不等式。
+
+\zAns{5.4} (a) 成立，$\langle x,x\rangle_\infty=\|x\|_\infty^2$ 非负且仅在 $x=0$ 时为零。(b) 不成立，取非零 $x=y$、$\lambda=-1$，左端为正、右端为负。(c) 不成立，取非零 $x=y$、$z=-y$，左端为零、右端为正。(d) 成立，因为定义值为实数且对 $x,y$ 对称。因此该映射不是内积。
+
+\zAns{5.5} $H=H^*$，且
+$x^*Hx=|x_1+x_3|^2+2|x_2|^2+|x_3|^2$，
+故正定性成立；线性与 Hermitian 对称性由矩阵乘法和 $H^*=H$ 得到。将第二对角元改为 $-2$ 后，$e_2^*He_2=-2$，破坏正定性。交换变量得到 $x^*Hy$，它对第一变量共轭线性而不是线性，例如 $x=y=e_1$、将第一变量乘 $i$，内积值变为 $-i$ 而非 $i$。故按本书约定不是内积。
+
+\zAns{5.6} 约束为齐次线性方程，故解集为子空间。令 $x_3=s,x_4=t$，得 $x=s(1,1,1,0)^t+t(1,-1,0,1)^t$，两向量线性无关，是 $V$ 的基。$y\in V^\perp$ 当且仅当 $y_1+y_2+y_3=0$、$y_1-y_2+y_4=0$，即 $y=(a,b,-a-b,-a+b)^t$。故 $(1,0,-1,-1)^t,(0,1,-1,1)^t$ 为 $V^\perp$ 的一组基。
+
+\zAns{5.7} 可取
+\[
+\alpha_3=(0,1/\sqrt2,-1/\sqrt2,0)^t,\qquad
+\alpha_4=(0,-1/2,-1/2,1/\sqrt2)^t.
+\]
+四向量各自长度平方为 $1$。$\alpha_1$ 与其余向量的内积为零；$\alpha_2^t\alpha_3=0$，$\alpha_2^t\alpha_4=-1/4-1/4+1/2=0$，$\alpha_3^t\alpha_4=0$。因此它们构成 $\zR^4$ 的标准正交基。
+
+\zAns{5.8} 按原书 $\zP_4[x]$ 表示次数小于 $4$ 的多项式空间。$f\in W^\perp$ 当且仅当 $\int_0^1f(x)\,dx=0$。因此可取
+\[
+x-\tfrac12,\qquad x^2-\tfrac13,\qquad x^3-\tfrac14.
+\]
+三多项式积分均为零，按不同最高次数知线性无关。常数空间一维，故其正交补三维，这三者构成基。若另采用 $\zP_4$ 表示次数不超过 $4$ 的约定，则还应加入 $x^4-1/5$。
+
+\zAns{5.9} 令 $U=(u_1,\ldots,u_n)$，则第一矩阵为 $U^*U\ge0$，第二矩阵为其逐项共轭，仍半正定。令 $v=(u_1^t,\ldots,u_n^t)^t$，第三矩阵等于 $vv^*\ge0$。第四矩阵一般非半正定：取 $n=m=2,u_1=e_1,u_2=e_2$，它化为 $\begin{pmatrix}E_{11}&E_{21}\\E_{12}&E_{22}\end{pmatrix}$，对应第一块第二坐标、第二块第一坐标的主子矩阵为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，有负特征值。
+
+\zAns{5.10} 对任意 $x=(x_1,\ldots,x_n)^t\in\zC^n$，
+\[
+x^*Gx=\left\langle\sum_jx_ju_j,\sum_ix_iu_i\right\rangle=\left\|\sum_i x_i u_i\right\|^2\ge0.
+\]
+故 $G\ge0$。进一步，$G$ 非奇异当且仅当 $u_i$ 线性无关，因为二次型为零恰对应一个线性关系。由 Hermitian 对称性 $H=\overline G$，复共轭保持半正定性，故 $H\ge0$。
+
+\zAns{5.11} 由 Cauchy--Schwarz，四个内积的模均小于 $1$。令 $G=\begin{pmatrix}\langle u,u\rangle&\langle u,v\rangle\\\langle v,u\rangle&\langle v,v\rangle\end{pmatrix}\ge0$。逐项几何级数给出题给矩阵为 $\sum_{k=0}^{\infty}G^{\circ k}$，其中 $G^{\circ0}=J_2$、$G^{\circ k}$ 是 $k$ 次 Schur 幂。$J_2\ge0$，由 Schur 乘积定理每项均半正定。级数逐项绝对收敛，有限阶矩阵的半正定锥闭，故和半正定。
+
+\zAns{5.12} 若存在这些向量，则由第5.10题 $A$ 为 Gram 矩阵，故半正定。反之，若 $A\ge0$，令 $B=A^{1/2}$，其各列为 $u_i$。由 $A=B^*B$ 得 $a_{ij}=u_i^*u_j=\langle u_j,u_i\rangle$，即为所求。
+
+\zAns{5.13} \textbf{勘误：}应将半正定改为正定。反例取 $A=0$，该表达式恒为零，不满足内积正定性。若 $A>0$，矩阵表达式显然对第一变量线性、对第二变量共轭线性，且 $A^*=A$ 给出 Hermitian 对称性，$x^*Ax>0$ 对非零 $x$ 成立，故为内积。反向，对标准坐标基 $e_i$，定义 $a_{ij}=\langle e_j,e_i\rangle$，利用内积两变量的线性约定可得 $\langle x,y\rangle=y^*Ax$。Hermitian 对称性给出 $A=A^*$，内积正定性给出 $x^*Ax>0$ 对非零 $x$ 成立，所以 $A>0$。矩阵的元素由标准基内积唯一确定。
+
+\zAns{5.14} 由齐次性、可加性及 Hermitian 对称性可推出第一变量线性、第二变量共轭线性。展开括号内的差，$\langle u,u\rangle$ 和 $\langle v,v\rangle$ 抵消，余下 $2\langle u,v\rangle+2\langle v,u\rangle=4\operatorname{Re}\langle u,v\rangle$。此恒等式不依赖正定性。
+
+\zAns{5.15} 不一定。取 $x=(1,0)^t,y=(1,1)^t$，二者线性无关，但 $\|x+y\|_\infty=2=1+1=\|x\|_\infty+\|y\|_\infty$。这表明一般范数的三角不等式等号条件不同于内积诱导范数。
+
+\zAns{5.16} 由 Cauchy--Schwarz，$|\langle Ax,x\rangle|^2\le\|Ax\|^2\|x\|^2=\|Ax\|^2$。Hermitian 对称性给出左端即题设乘积。在标准内积下 $\langle Ax,x\rangle=x^*Ax$。取非负平方根得到所需式。等号当且仅当 $Ax,x$ 线性相关，因 $x\ne0$，等价于存在 $\lambda$ 使 $Ax=\lambda x$（包括 $\lambda=0$），即 $x$ 为特征向量。
+
+\zAns{5.17} 酉对角化 $A=U\operatorname{diag}(a_i)U^*$，$a_i\ge0$，并令 $y=U^*x$。$I+A$ 正定可逆，且
+\[
+\|x\|_2^2-\|(I-A)(I+A)^{-1}x\|_2^2
+=\sum_i\frac{4a_i}{(1+a_i)^2}|y_i|^2\ge0.
+\]
+等号恰当所有 $a_i>0$ 所对应的 $y_i=0$，亦即 $Ax=0$。又 $(1-a_i)/(1+a_i)=1$ 当且仅当 $a_i=0$，所以固定向量条件与此等价。注意范数取等一般不能直接假定向量是特征向量；上述谱展开避开该逻辑漏洞。
+
+% NEXT-ANSWER: 5.18
 \end{document}
