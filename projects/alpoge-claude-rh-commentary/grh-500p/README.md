@@ -6,7 +6,7 @@
 
 唯一当前审计入口：[证明义务台账及章节清单](PROOF-CLOSURE-LEDGER.md)。历史原文集中为 [历史审计合订档](AUDIT-HISTORY.md)，其中保留106份历史报告、原README、STATUS和近期附录审计；每份附原始 blob 与固定链接。旧历史相对链接可从对应固定原件打开。基线 [8e3d3d8](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/8e3d3d888d8501aafbcd5bcbc3b83a7c1f4d7c5c/projects/alpoge-claude-rh-commentary/grh-500p) 完整可恢复。
 
-正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。第126、138、557—560、565—588章优先比对与回填；第211章反例须完成依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
+正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
 ## 构建与交付
 
