@@ -4368,3 +4368,290 @@ LocUniqGen 的核心比例与局部衰减传递已接合。
 AtForm 的更广光滑域积分亦需独立核对。
 不把局部闭合称作整个 FoldOK 或 TopG 闭合；
 不宣称未执行的 Lean 重放、整书编译或独立复核。
+
+\section{有限无穷位商测度、权函数与全局折叠的精确积分桥}
+\label{sec:wu-quotient-fold-bridge-708}
+固定上游 7cbf7a0 的 QuotRaw.lean、WuDecay.lean、
+SettingBlocks.lean、IUnfold.lean、HaarOn.lean。
+本节补足第705--707章保留的实际商测度分解，
+并展开 IUnfold 中的两个不同代表元的选择。
+全程固定同一个 HidaSetting $X$ 及 word $u$。
+下文使用标准闭 Lie 子群商流形及局部光滑截面定理、
+Haar 唯一性、Weil 公式；不是 Lean 内核重放。
+
+\begin{theorem}\label{thm:wu-finite-quotient-708}
+令 $G=\prod_vG_v$ 为有限个实际实酉群之积，
+$N=\prod_vN_v$、$H=\prod_vH_v$ 为真实幺幂群和紧稳定子，
+$S_v=N_vH_v$、$S=\prod_vS_v$。
+假定真实旗标识别给出 $N_v,H_v$ 为闭 Lie 子群，
+$N_v$ 幺幂，$H_v$ 紧、正规化 $N_v$，
+$N_v\cap H_v=\{1\}$，乘积为闭子群。
+取实际 $G$ 的 Haar $\mu=\bigotimes_v\mu_v$。
+设 $\mu_N,\mu_H$ 是源中非零、$\sigma$ 有限、
+分别集中于 $N,H$ 且对相应子群左不变的测度。
+记 $\eta=(nh)_*(\mu_N\otimes\mu_H)$。
+若源给定环境测度 $\nu_Q$ 满足
+\[
+ \int_G f\,d\mu=\int_G\int_S f(sx)\,d\eta(s)d\nu_Q(x)
+ \quad(f\ge0\text{ 可测}),
+\]
+则存在实际局部 Haar $\eta_v$、环境商见证 $\nu_v$
+及 $0<C<\infty$，对任意非负可测左 $S_v$ 不变 $F_v$，
+\[
+ \int_G\prod_vF_v(x_v)d\nu_Q(x)
+   =C\prod_v\int_{G_v}F_v(y)d\nu_v(y).
+\]
+其中 $\nu_v$ 与 $\mu_v,\eta_v$ 满足局部 Weil 公式，
+且 $C$ 与所选函数无关。
+\end{theorem}
+\begin{proof}
+各闭子群的环境测度限制到子群后仍非零、
+$\sigma$ 有限、左不变，由标准 Haar 唯一性
+（$\sigma$ 有限不变 Borel 测度版本）为正有限倍 Haar；
+再由闭嵌入推回。令 $\mu_{N_v},\mu_{H_v}$ 为局部 Haar，
+则 $\mu_N=c_N\bigotimes_v\mu_{N_v}$、
+$\mu_H=c_H\bigotimes_v\mu_{H_v}$，两常数严格正且有限。
+紧群 $H_v$ 共轭作用对 $N_v$ Haar 的比例是
+连续同态 $H_v\to\mathbb R_{>0}$，其紧像必为 $\{1\}$。
+$N_v$ 的实际幺幂 Lie 代数的 $\operatorname{ad}$
+皆幂零，迹为零；真实幺幂群由有限指数坐标连通，
+所以幺模。故 $N_vH_v$ 上乘积推前
+$\eta_v=(nh)_*(\mu_{N_v}\otimes\mu_{H_v})$
+是双侧 Haar：分别对 $N_v,H_v$ 的左右平移换元即可。
+乘法坐标的唯一性由交集平凡，闭性与 Lie 半直积
+识别由真实旗标；不从集合乘积形式单独推闭性。
+有限乘积测度的置换与 Tonelli 给
+$\eta=c_Nc_H\bigotimes_v\eta_v$。
+
+各 $S_v\backslash G_v$ 为二可数局部紧商流形，
+$G_v,S_v$ 均幺模，Weil 定理给与上述 Haar 配对的
+不变 Radon 商测度 $\bar\nu_v$。
+从可数局部截面覆盖 $U_j$ 选第一个包含该点的截面，
+用 Borel 分片 $U_j\setminus\bigcup_{i<j}U_i$
+得到 Borel 截面 $r_v$；令 $\nu_v=(r_v)_*\bar\nu_v$。
+这给源 IsLocQuot 所需的环境积分公式，
+但不声称环境 $\nu_v$ 本身右不变。
+选择非负 Borel $b_v$ 于 $S_v$，其 $\eta_v$ 积分为1，
+例如正有限 Haar 紧邻域指标除以其体积。
+令 $q_v:G_v\to S_v\backslash G_v$，
+$\beta_v(x)=b_v(xr_v(q_vx)^{-1})$。
+右 Haar 不变性给 $\int_{S_v}\beta_v(sx)d\eta_v(s)=1$
+对每个 $x$ 成立。
+对 $f(x)=\prod_v(F_v(x_v)\beta_v(x_v))$ 使用全局
+Weil 公式、局部 Weil 公式和非负 Tonelli，
+\[
+ \prod_v\int F_v\,d\nu_v
+ =\int_G f\,d\mu
+ =c_Nc_H\int_G\prod_vF_v(x_v)d\nu_Q(x).
+\]
+取 $C=(c_Nc_H)^{-1}$。
+所有等式在扩展非负实数中成立，零乘无穷按
+非负积分约定处理；只除严格正有限常数。
+\end{proof}
+这给 QuotRaw.quotRaw 调用的 QuotProdK 的数学机制；
+NUnimodLoc 在上述实际连通幺幂群范围内亦成立。
+原广泛类型接口仍需核对每个真实闭群、拓扑与 Haar
+供给，不能据此宣称任意抽象输入已验证。
+
+\begin{lemma}\label{lem:wu-product-height-meas-708}
+设 $L_v(g)=\|uMat(g)\|_o$，$S=\prod_vS_v$。
+真实局部高度 $h_v(x)=\inf_{s\in S_v}L_v(sx)$，
+全局 $h(x)=\inf_{s\in S}\prod_v L_v(s_vx_v)$。
+则 $h_v,h$ 有限、至少为1、左商不变且 Borel 可测，
+并且 $h(x)=\prod_vh_v(x_v)$。
+\end{lemma}
+\begin{proof}
+实际矩阵满足 $g^{-1}=Jg^*J$，$J$ 酉，
+故 $1\le\|g\|_o$，且取 $s=1$ 给有限上界。
+下确界严格低于实数 $a$ 的集合等于
+$\bigcup_{s\in S_v}\{x:L_v(sx)<a\}$，
+是开集，故高度上半连续且 Borel。
+对全局连续乘积同理。左乘子群元素仅重排
+下确界指标，故不变。逐位下界给
+$h\ge\prod_vh_v$；对每个 $\epsilon>0$，
+有限个坐标各选 $s_v$ 使 $L_v(s_vx_v)<h_v(x_v)+\epsilon$。
+这些选择同时组成一个真实 $s\in S$，
+令 $\epsilon\downarrow0$ 得反向不等式。
+若实际 $S$ 只为子积而非全积，此等号不成立，
+必须先证明真实旗标按无限位逐坐标定义。
+\end{proof}
+
+\begin{lemma}\label{lem:wu-tensor-gram-708}
+在 SettingBlocks.RepresentationData 中，
+设实际映射 $T$ 满足
+$\langle T(x),T(y)\rangle=\prod_v\langle x_v,y_v\rangle$，
+且其像张成 $V_\pi$。
+则 $T$ 多线性，并唯一诱导从有限 Hilbert 张量积
+$\bigotimes_vV_v$ 到 $V_\pi$ 的满等距线性映射。
+\end{lemma}
+\begin{proof}
+对单个坐标的任意线性组合，$T$ 的相应线性
+缺陷与所有 $T(y)$ 的内积为零，由张成即为零。
+因此多线性并诱导线性映射。纯张量之间的
+内积公式经有限线性展开保持任意张量内积，
+故等距，像张成全空间即满射。
+由此第706--707章使用的张量积分不需要
+另假设实际 tensU 的多线性。若某一空间为零，
+张成条件迫使目标也为零；而 Wu 的全局
+平方积分为1排除该分支。有限维下 Bochner
+积分可逐坐标计算，绝对可积仍由范数的乘积
+和非负 Tonelli 给出。
+\end{proof}
+
+\begin{lemma}\label{lem:wu-section-cut-708}
+设 $S$ 为上述闭幺模子群，$\eta$ 是实际 Haar，
+$D$ 为 $G$ 中紧集。存在 Borel $a:G\to[0,1]$
+及 $B<\infty$，满足
+\[
+ \int_S a(sx)d\eta(s)\le B,\qquad
+ \forall x\ \exists t\in S\ \forall c\in D\cap S:
+                   a(ctx)=1.
+\]
+\end{lemma}
+\begin{proof}
+取前述 Borel 截面 $r$，写
+$p(x)=xr(qx)^{-1}\in S$，故 $p(sx)=sp(x)$。
+取 $D_0=(D\cap S)\cup\{1\}$，是紧集。
+令 $a(x)=\mathbf1_{D_0}(p(x))$。
+右 Haar 不变性给纤维积分恒等于
+$\eta(D_0)=B<\infty$。
+令 $t=p(x)^{-1}$，则 $p(ctx)=c$，
+故对全部 $c\in D\cap S$ 同时为1。
+这个截断一般不在 $G$ 中紧支撑，
+也不需要这一性质。注意 $B$ 取决于紧集
+及实际 Haar，不依赖 $x$。
+\end{proof}
+取 $D$ 为有理稳定子紧覆盖的无限位投影，即给
+IUnfold.SinfSection 的截面机制。
+结合上两引理、定理 \ref{thm:wu-finite-quotient-708}
+及前文真实 LocDecayX 的条件式结果，
+第705--707章的局部归一化与全局
+WuWeighted/WuReprod 不再需要另假设抽象张量和
+商积分分解；仍须保证所有局部数据来自同一 $X,u$。
+
+\begin{proposition}\label{prop:wu-mult-poly-708}
+记 $\Gamma$ 为实际有理群，$m_\Omega(x)
+=\sup_y\#\{\gamma\in\Gamma:x^{-1}\gamma y\in\Omega\}$。
+设给定紧 $\Omega,D$，Cartan/有限位覆盖由有限个
+右平移的标准集合 $\Omega_i$ 构成，
+且每个标准集合的实际格点估计为
+$m_{\Omega_i}(x)\le A_i\tau(x)^{-k}$，
+其中 $k=4n^2f$、$f>0$，$\tau>0$ 连续。
+若对 $c\in D$、$g\in G$ 有
+$\tau(c)\le\tau(c(g,1))L(g)^{1/f}$，
+$L(g)=\prod_v L_v(g_v)$，且 $N_1\ge4n^2$，
+则存在有限 $C$ 使
+\[
+ m_\Omega(c(g,1))\le C L(g)^{N_1}.
+\]
+\end{proposition}
+\begin{proof}
+固定 $x$，计数对集合单调、对有限并次可加，
+取 $y$ 的上确界保持该不等式；
+右平移 $\Omega a$ 只重排自由变量 $y$，
+故不改变 $m_\Omega(x)$。同理
+$m_\Omega(\gamma_0x)=m_\Omega(x)$ 对 $\gamma_0\in\Gamma$
+由 $\gamma=\gamma_0\delta$ 重编号成立。
+若 $D$ 空，任意常数皆可。否则
+$m=\min_{c\in D}\tau(c)>0$。
+记 $A=\sum_i A_i$，则
+$m_\Omega(c(g,1))\le A\tau(c(g,1))^{-k}
+\le A m^{-k}L(g)^{k/f}$。
+由 $L(g)\ge1$、$k/f=4n^2\le N_1$
+即得 $C=A m^{-k}$。真实
+$N_1=4n^2\sqrt{2\max_v qAt(v)}$；
+若最大 $qAt$ 至少1即满足阈值。全紧分支不应
+直接以此数值论证处理，须另用源的 NormPow。
+\end{proof}
+这证明 IUnfold.multPoly_of 的聚合与指数运输，
+保留 LatCount、DistTri、ReductionTau、TauTrans、
+NormPow 和 OmCover 的实际供给。
+
+\begin{theorem}\label{thm:wu-iunfold-majorant-708}
+固定源 IUnfold.iUnfold_of 的同一 $X,u,hK,T$。
+令 $\Gamma_0=Srat(X,u)\subset\Gamma$，$\Phi=Ph(X,u,hK,T)$，
+$w(x)=\|Wu(x)\|h(x)^{N_1}$。
+假设 $S_\infty\times S_f$ 是子群，
+$\Gamma_0$ 属于其中，且存在紧集 $C_S$ 使
+$S_\infty\times S_f\subset\Gamma_0 C_S$。
+假设有限位 level $K_2$ 紧开，$\Phi$ 在
+无分解的点为零；有分解
+$y_f=n h_f x_u k$ 时，$n h_f\in S_f,k\in K_2$，
+并由真实有限角色与列界得
+$|\Phi(y)|\le M\|Wu(y_\infty)\|$，$M\ge0$。
+假设 MultPoly 对所有紧集成立，$w$ 左 $S_\infty$
+不变且 $\int w\,d\nu_Q<\infty$。
+则对每个紧 $\Omega$ 和每个
+$\Gamma_0$ 的可测基本域 $F_s$，
+\[
+ \int_{F_s}m_\Omega(y)|\Phi(y)|\,d\mu_A(y)<\infty .
+\]
+\end{theorem}
+\begin{proof}
+取 $D=\{c(1,x_uk):c\in C_S,k\in K_2\}$，
+为紧集；MultPoly 给 $m_\Omega(d(g,1))\le C L(g)^{N_1}$。
+令 $C_f$ 为 $D$ 的有限位投影，紧且开（$K_2$
+左陪集之并），故 Haar 有限。
+在有分解的点，因 $h(y_\infty)\ge1$，
+先选 $t\in S_\infty$ 使
+$L(ty_\infty)<h(y_\infty)+1\le2h(y_\infty)$。
+用紧覆盖写 $(t^{-1},nh_f)=\sigma c$，
+$\sigma\in\Gamma_0,c\in C_S$，于是
+\[
+ y=\sigma c(1,x_uk)(ty_\infty,1).
+\]
+由 $m_\Omega$ 的左 $\Gamma$ 不变性及列界，
+$m_\Omega(y)|\Phi(y)|\le K w(y_\infty)$，
+$K=CM2^{N_1}$，与 $y$ 无关。
+这里 $t$ 不需要可测选择，因为只证明点态不等式。
+
+再用引理 \ref{lem:wu-section-cut-708}
+对 $D'=\operatorname{pr}_\infty(C_S)$ 取 $a,B$。
+对同一 $y$ 另选 $t'$ 使
+$a(c't'y_\infty)=1$ 对全部 $c'\in D'\cap S_\infty$。
+写 $(t'^{-1},nh_f)=\sigma' c'$，则 $c'_\infty\in
+S_\infty$，且 $(\sigma'^{-1}y)_f\in C_f$。
+令
+\[
+ \Psi(z)=K w(z_\infty)a(z_\infty)\mathbf1_{C_f}(z_f).
+\]
+$w$ 的不变性给 $\Psi(\sigma'^{-1}y)=K w(y_\infty)$。
+因此不论有无分解，均有
+$m_\Omega(y)|\Phi(y)|\le\sum_{\gamma\in\Gamma_0}\Psi(\gamma y)$。
+注意第二次选出的 $t'$ 不必接近高度下确界；
+强迫两个选择一致是不必要且未证的额外要求。
+
+由可测性、非负 Tonelli、基本域几乎处处平铺，
+\[
+ \int_{F_s}\sum_{\gamma\in\Gamma_0}\Psi(\gamma y)d\mu_A(y)
+ =\int_{G_A}\Psi\,d\mu_A .
+\]
+再由同一真实 Weil 公式、$w$ 的不变性及
+截面纤维上界，
+\[
+ \int_{G_A}\Psi\,d\mu_A
+ \le K\,\mu_f(C_f)\,B\int_G w\,d\nu_Q<\infty .
+\]
+所有求和及积分均为非负；无需先假设待证的乘重
+积分有限，也不要求 $F_s$ 紧。
+\end{proof}
+这恢复实际 IUnfold 的乘重积分上界形式及
+任意 $\Omega,F_s$ 的量词。尚待原工程独立给出
+SCompact、真实有限位分解与相容字符、列界、
+LatCount/TauTrans、基本域及实际 WuDecay 的所有供给。
+FoldOK 还要求同一个紧 $\Omega_0$ 和界 $a$
+对全部 $T$ 及全部更大紧集成立；
+乘重积分有限不能代替 IsFoldDatum 的再生条件。
+
+\paragraph{v0.161 的五板块边界。}
+I 仍为 Dirichlet 本原化与解析终端 H 的条件式归约，
+不把高阶自守 $L$ 函数混入目标。
+II 在实际局部旗标及 Haar 条件下，
+完成有限无穷位商测度、权高度、张量积分、
+截面与乘重积分的纸面连接；
+真实算术格点界、稳定子紧覆盖及完整 FoldOK 仍待核验。
+III Row/Galois 的存在性及局部整体相容性未因本节改变。
+IV VWin/Selmer 的统一窗口仍未闭合。
+V Theta/Green 的局部周期可接入 WuDecay 分支，
+但不意味着全局 theta 匹配、体积界或 H 已成立。
+保留第211章反例的证明项隔离义务。
