@@ -14338,3 +14338,412 @@ split/coc/trPsi/etOf 和 Hecke 层存在性；
 不得标为无条件已证明。
 经典 CohP 诸定理的精确纸本文献编号
 和源中具体归一化仍需最终对照验收。
+
+
+\paragraph{OrdVan 主链：权方向、有限模特征与迹导数。}
+固定上游 \texttt{7cbf7a0}。
+实际 Count 的输入为 Split、Coc、TrPsi、
+Et 与 $B1(y,T,D+nq)$，
+输出为固定权方向的整导子杀掉全部迹。
+本轮核读 TpSingle、DerAdjoin、Imports、
+FElMap、GenAll、RepSingle、EigChp、
+LiftSmul 及 MapRingHomSingleMulPartialCharpoly
+的实际证明体。以下只补充这些输入的必要
+清分母归约与主链衔接，不重复前述计数。
+
+\begin{proposition}\label{prop:ordvan-trpsi-uniform-548}
+设 $O$ 为整环，$x:R\to O$ 为
+$O$ 代数同态，$\delta:R\to X$ 为
+取值于任意 $O$ 模 $X$ 的 $x$ 导子。
+设实际 Pair 的普通迹关系成立，
+其在 $x$ 处由上三角表示及对角角色
+$\psi_{v,i}$ 给出。
+若每个 $v$ 有 $s_v$ 使各
+$t_{v,i}=\psi_{v,i}(s_v)$ 互异，
+且 $\delta$ 杀掉全部群元素迹，
+则存在只依赖底层点的非零 $c_\psi\in O$
+杀掉所有角色的导数。
+\end{proposition}
+\begin{proof}
+固定 $v,i,g$，省略 $v$。
+令 $\gamma_i=g$，$\gamma_j=s$（$j\ne i$），
+$a_j=p.\psi_j(\gamma_j)$。
+将普通迹关系
+\[
+ \operatorname{tr}_D\left([s^h]
+             \prod_j([\gamma_j]-a_j[1])\right)=0
+ \quad(h\ge0)
+\]
+用群代数中的线性迹展开后施加 $\delta$。
+这里群元素含实际局部到全局的映射，
+乘积按普通条件规定的次序。
+迹线性及单群元素迹导数为零，
+故只余系数导数；在 $x$ 处用上三角
+矩阵乘积的对角项公式，得到
+\[
+ \sum_k t_k^h U_k=0,\qquad
+ U_k=\left(\prod_{j\ne k}
+   (\psi_k(\gamma_j)-\psi_j(\gamma_j))\right)
+   \delta(a_k).
+\]
+负号在零等式两端消去。
+此处未假设 $X$ 无挠，亦未除以谱差。
+对固定 $i$ 取多项式
+$P_i(T)=\prod_{j\ne i}(T-t_j)$，
+将上述矩等式按其系数线性组合，得
+$P_i(t_i)U_i=0$。
+由于 $\gamma_j=s$ 对 $j\ne i$，
+$U_i=P_i(t_i)\delta(a_i)$。
+记 $\Delta_{v,i}=P_i(t_i)$，遂得
+$\Delta_{v,i}^2\delta(p.\psi_{v,i}(g))=0$。
+取
+\[
+ c_\psi=\prod_v\prod_i\Delta_{v,i}^2\ne0
+\]
+即同时覆盖各 $v,i,g$ 及任意层、
+任意导子目标模。对应 TpSingle.tp\_core、
+tp\_vand 及 trPsi。
+\end{proof}
+
+\begin{proposition}\label{prop:ordvan-etof-localize-548}
+设 $O$ 为局部整环，$B$ 为 Noetherian
+局部 $O$ 代数且结构映射局部，
+$x:B\to O$ 为 $O$ 代数同态，
+$P=\ker x$。令 $M$ 为有限 $\Lambda$ 模
+（$\Lambda$ 是实际权代数），
+$\lambda:\Lambda\to B$ 的作用与
+$\Lambda$ 模作用相容，
+$I=\operatorname{Ann}_B(M/(\ker(x\lambda))M)$。
+设 GenBy、CtrlH 及上命题的角色分离成立；
+GenBy 给成对值集合 $S$ 模 $\mathfrak m_B^2$
+代数生成，CtrlH 给迹系数子代数
+$A_0=O[S_0]$ 中
+$t^k\in I\Rightarrow t\in I$。
+则存在 $t\in B$，$x(t)\ne0$，
+且 $tP\subseteq I$，即实际 Et。
+\end{proposition}
+\begin{proof}
+$M$ 对 $\Lambda$ 有限，
+任意 $a\in B$ 的乘法为 $\Lambda$ 线性，
+由有限模行列式技巧有首一多项式关系。
+将系数通过 $x\lambda$ 专门化，
+得到首一 $q_a\in O[T]$，$q_a(a)\in I$。
+这正是 DerAdjoin.integ，
+不需要 $B$ 整体对 $O$ 有限。
+
+对 $a\in A_0\cap P$，
+写 $q_a(T)=T^k g(T)$，$g(0)\ne0$。
+于是 $g(a)a$ 的 $(k+1)$ 次幂在 $I$，
+由 CtrlH 得 $g(a)a\in I$，
+而 $x(g(a))=g(0)\ne0$。
+此为 kill\_red，不能将 CtrlH
+扩大成整个 $B/I$ 约化。
+
+令 $K=P^2+I$，
+$K^{\rm sat}=\{b:\exists c\in O\setminus\{0\},
+cb\in K\}$，取无挠 $O$ 模
+$X=B/K^{\rm sat}$。
+映射 $\delta(b)=b-x(b)\pmod{K^{\rm sat}}$
+为 $x$ 导子，因为乘法差项在 $P^2$。
+对 $a=s-x(s)$、$s\in S_0$，
+上一段给 $g(a)a\in I$，
+故
+$g(0)\delta(s)=0$，由无挠性得
+$\delta(s)=0$。
+因此迹导数为零，应用
+\ref{prop:ordvan-trpsi-uniform-548}
+及无挠性，得全部角色导数为零，
+从而 $\delta$ 杀掉 $S$。
+
+$\delta(B)$ 有限生成：$P$ 的有限理想
+生成元 $p_j$ 的导数张成它，
+因 $\delta(bp_j)=x(b)\delta(p_j)$，
+且 $\delta$ 杀常数。
+GenBy 给每个 $b$ 与 $O[S]$ 中某元
+之差在 $\mathfrak m_B^2$；
+$x(\mathfrak m_B)\subseteq\mathfrak m_O$
+（局部结构映射及 $x$ 为其左逆）。
+故 $\delta(B)\subseteq\mathfrak m_O\delta(B)$。
+普通 Nakayama 给 $\delta=0$。
+于是每个 $p\in P$ 有非零清分母
+使其倍数属于 $P^2+I$。
+对有限理想生成元取清分母乘积
+$c\ne0$，得 $cP\subseteq P^2+I$。
+设 $\overline P$ 是 $P$ 在 $B/I$ 的像，
+为有限 $B$ 模，$c\overline P\subseteq P\overline P$。
+直接引用行列式技巧，
+有首一 $f(T)$ 使 $f(c)\overline P=0$，
+且除首项外的系数在 $P$ 中
+（矩阵系数在 $P$，取特征多项式）。
+令 $t=f(c)$，则 $x(t)=c^{\deg f}\ne0$，
+且 $tP\subseteq I$。
+若 $\overline P=0$ 直接取 $t=1$。
+\end{proof}
+这给 DerAdjoin.core、der\_zero、der\_fg、
+det\_trick、etOf 的传统归约。
+实际 IsCO 负责 Noetherian/局部结构，
+实际 b.fin、b.smul\_lam 提供有限模
+及标量相容；未假定全 Hecke 环有限自由。
+$S_0$ 为单群元素全部行列式系数，
+$S$ 再加局部角色值，迹是其中的
+第一系数。无挠性只用于饱和商，
+并未施加到一般截断模。
+
+\paragraph{Split 的谱常数与真实层导子。}
+实际 Imports.split 先以 b.supp 和
+$J\subseteq\ker x$ 取得
+$\operatorname{Ann}_B M\subseteq\ker x$。
+$M$ 对 $\Lambda$ 有限，故对 $B$ 有限。
+直接引用 Nakayama 与有限维线性代数：
+局部化在 $P=\ker x$ 处，$M_P\ne0$，
+$M_P/PM_P\ne0$，
+这是 $\operatorname{Frac}(O)$ 向量空间。
+选其非零线性泛函，限制到 $M$，
+对有限 $B$ 生成元清分母，
+得 $\lambda_0:M\to O$、
+$\lambda_0(bw)=x(b)\lambda_0(w)$，
+并选 $w_0$ 使 $\lambda_0(w_0)\ne0$。
+对应 Sp.lam0；不可由支持条件
+推出自由秩一模。
+
+EigChp.eig 使用固定
+$F=fEl(\mathbf1,al)\ne0$。
+对每个辅助指标 $j$，
+固定谱 $al_{j,i}$ 互异。
+给定精度 $K$，直接引用完备 DVR 上
+简单根的 Hensel 引理的高精度版本：
+若首一同次数多项式系数充分接近
+$\prod_i(T-al_{j,i})$，则有整根
+$\alpha_{j,i}$ 接近各 $al_{j,i}$。
+可取根初值处的误差估值
+严格大于两倍导数估值，并再提高到
+所需根精度；系数接近保持导数估值，
+不同根邻域取不交。
+得到 $n$ 个互异根后按次数分解，
+而不要求谱差是单位。
+真实 Sp.close 供给各层 Frobenius
+矩阵系数的接近；并有
+$Nq_{N,j}\equiv1\bmod l^N$。
+故对固定足够大 $K>v_\pi(F)$，
+$fEl(Nq_N,\alpha)-F\in\pi^KO$，
+两者估值相同，从而
+$fEl(Nq_N,\alpha)\mid F$。
+这一步的 Sp.close 与 PL 前件
+保留为真实层输入，非由 Hensel 推出。
+
+设 $t_0$ 是 Et 见证，
+$e_{j,i}=\prod_{k\ne i}(\alpha_{j,i}-\alpha_{j,k})$，
+$g=\prod_{j,i}e_{j,i}$，
+$F_N=fEl(Nq_N,\alpha)$。
+由定义 $g\mid F_N$、$e_{j,i}\mid F_N$。
+FElMap.Sp.one 在带谱及辅助变量的
+多项式环 $\mathcal T=\mathrm{PUY}(A.R)$
+取专门化 $x_T$，其谱变量值为 $\alpha$、
+辅助变量 $y_{j,i}$ 值为0，
+系数环限制为 $x\beta$。
+源用 betaSurj 提升 $t_0$ 为 $t_1$，
+用 lamW 及层迹映射得到特征泛函
+$\lambda_N$ 与 $v_N$，
+其值 $\lambda_N(v_N)=F_N\lambda_0(w_0)$。
+选择源的清分母元 $t$，满足
+\[
+ x_T(t)=x(t_0)g F_N^{E+1}.
+\]
+GenAll.derOp 的前件为 $m\le N$、
+层群作用与 $1+y_{j,i}$ 的兼容、
+以及清分母后的增广理想作用控制。
+该定理构造每个坐标的导子 $\partial$
+使权变量或辅助变量的对应导数
+等于 $x_T(t)^2\lambda_N(v_N)$，
+其余为零，并杀掉满足
+$x_T(s)=0$、$\mathrm{act}_1(ts)=0$ 的 $s$。
+权方向来自权代数的坐标导子，
+辅助方向来自有限循环群向
+$(O/\pi^m,+)$ 的同态；
+$m\le N\le A.a_j$ 保证
+$l^{A.a_j}$ 杀掉目标模。
+真实投影与层模控制（Sp.phi、Sp.der、
+Sp.kill、Sp.trans、lamW）仍需核验，
+这里不从普通自由模假设替代它们。
+
+对实际
+\[
+ Q_{j,i}=\left(\prod_{k\ne i}
+       ([\mathrm{ph}_j]-\alpha_{j,k})\right)^{E+1}
+\]
+及 $L_{j,i}=\operatorname{tr}_D(Q_{j,i}
+([\mathrm{ta}_j]-1))$，
+RepSingle.q2op 的一阶关系为
+\[
+ \partial L_{j,i}=e_{j,i}^{E+1}\partial y_{j,i}
+\]
+（由 OpRelX 与上述杀零性质消去关系导数）。
+理由是 ta 在底层像为1，
+故谱因子的一阶变化乘以
+$[\mathrm{ta}_j]-1$ 的底层值为零；
+余下迹系数为底层矩阵多项式的迹。
+上三角化后仅 $i$ 项非零，
+等于 $e_{j,i}^{E+1}$。
+对权方向该迹导数为零。
+所以权方向的实际倍率是
+$x(t_0)^2 g^2 F_N^{2E+3}\lambda_0(w_0)$，
+辅助方向再乘 $e_{j,i}^{E+1}$。
+由于上述整除关系及 $F_N\mid F$，
+全部倍率均整除固定非零
+\[
+ c_s=x(t_0)^2\lambda_0(w_0)F^{3E+6}.
+\]
+乘对应整商并限制到 $A.R$，
+给源 Split 所要求的统一坐标导子。
+取 $N$ 同时满足谱 eventually 与 $N\ge m$，
+常数 $c_s$ 不依赖 $m,N,A$。
+此为 Imports.split 和 FElMap.num\_dvd
+的精确指数归约，不以 $F_N$ 在模环
+可逆为假设。
+
+\paragraph{Coc 的行列式导数到普通余循环。}
+实际 LiftSmul.coc 取底层 Pt.span
+的非零 $c_0$，使 $c_0M_n(O)$
+包含于表示矩阵的 $O$ 线性张成；
+层满射使同一 $c_0$ 对层表示成立。
+源 liftG 依赖剩余角色互异、
+GMA/行列式 Cayley--Hamilton 商及
+极化行列式数据，给广义导子 $d_1$，
+其迹为 $c_0^{4n}\delta(\operatorname{tr}_D)$。
+这不是对任意伪表示直接作矩阵微分；
+该 GMA 提升入口须独立核验。
+对群代数元素 $a,b$，
+IsLift 的乘法律为
+$d(ab)=d(a)\rho(b)+\rho(a)d(b)$，
+系数律保留缩放的 $\delta$ 项。
+Polar.polar 将 $d_1$ 与
+$P^{-1}d_1(a^\star)^tP$ 相加，
+得到 $d_2$，迹倍率乘2，
+并使 $Pd_2(a^\star)=d_2(a)^tP$。
+因为 $P^t=\pm P$ 且 $\star$ 是反对合，
+上述操作保持乘法律。
+不能以 $1/2$ 除法在所有系数环中
+自动成立替换此操作。
+
+Kill0.kill0 的矩阵张成论证给：
+若 $W$ 在模环上与所有 $\rho(g)$
+的迹配对为零，则 $c_0W=0$，
+逐矩阵单位测试即可；
+不能在 $O/\pi^m$ 中消去 $c_0$。
+若 $\operatorname{tr}_D([g]a)=0$
+对所有 $g$，先在整环上用非零
+$c_0$ 得 $\rho(a)=0$；
+再微分同一迹等式得到 $c_0d_2(a)=0$。
+应用 Pair 的惯性关系及普通有序乘积
+关系，分别得到惯性消去和旗关系。
+LcMat.lc 使用
+\[
+ \operatorname{tr}(d_2([g])\rho(h))=
+ c\,\delta(\operatorname{tr}_D([gh]))
+ -\operatorname{tr}(\rho(g)d_2([h])),
+\]
+其中 $c=2c_0^{4n}$。
+右侧为局部常值；以固定 $c_0$
+倍矩阵单位的有限表达测试，
+得 $c_0d_2([g])$ 的条目局部常值。
+此步依赖实际 lcDer 将行列式
+的连续性传到模 $m$ 的导子，
+不预设 $d_2$ 连续。
+
+再取固定每个局部旗常数 $c_v\ne0$
+（locAt、Coc.flag 的谱分离归约），
+令
+\[
+ d_*=(\prod_v c_v)c_0d_2,\qquad
+ z(g)=d_*([g])\rho(g)^{-1}.
+\]
+直接乘法展开给
+$z(gh)=z(g)+\rho(g)z(h)\rho(g)^{-1}$；
+极化反对合与逆矩阵微分给
+$Pz(cgc^{-1})=-z(g)^tP$。
+注意这里为普通余循环的负号，
+不同于 DualNO 扭曲余循环的正号。
+每个 $v$ 的旗见证乘其余 $c_{v'}$，
+保留上三角与惯性对角零，
+故实际 Sel 条件在 locAt 前件下成立。
+最终
+\[
+ \operatorname{tr}(z(g)\rho(g))=
+ c_c\,\delta(\operatorname{tr}_D([g])),
+ \quad c_c=2(\prod_v c_v)c_0^{4n+1}\ne0 .
+\]
+对应 ZOf.zOf 与 LiftSmul.coc；
+实际 liftG、locAt 及 lcDer 的底层
+供给仍列为未独立验收义务。
+
+\begin{proposition}\label{prop:ordvan-count-kernel-548}
+在实际 Count 的前件下，
+设 Split、Coc、TrPsi 已给固定非零常数
+$c_s,c_c,c_\psi$，且 $B1$ 给
+$Q^{mD_0+C}$ 上界，$D_0=D+nq$。
+若整导子 $\delta_0$ 杀固定权方向，
+则其全部迹导数为零。
+\end{proposition}
+\begin{proof}
+反设 $d=\delta_0(\operatorname{tr}_D([g_0]))\ne0$。
+置 $a=c_c c_\psi c_s d$，
+$v=v_\pi(a)$，取
+$k=vD_0+C+1$，$m=v+k$。
+固定此 $m$ 后取 $B1$ 与 Split
+的共同深层 $N$，选同一个 OpMod。
+记 $\delta_s$ 为 $\delta_0\beta$ 的模 $m$
+归约，$\delta_i$ 为 Split 的 $D_0$
+个坐标导子。
+取索引 $\{0\}\sqcup I$，$|I|=D_0$，
+定义线性映射
+\[
+ \Phi(t)(g)=c_c(t_0\delta_s+
+       \sum_{i\in I}t_i\delta_i)
+        (\operatorname{tr}_{D_N}([g])).
+\]
+实际 Adapted 与 A.compat 保证
+剩余惯性等式，A.beta\_pair 保证底层点
+相容；Coc 使全部 $\Phi(t)$ 落入
+同一迹像 $\operatorname{trFun}(\mathrm{Sel})$。
+若 $\Phi(t)=0$，对
+$c_c(t_0\delta_s+\sum t_i\delta_i)$
+应用 TrPsi，结合权坐标等式，
+得每个权坐标的
+$c_c c_\psi c_s t_i=0\bmod\pi^m$，
+因为 $\delta_s$ 在权变量上为零。
+对辅助坐标，由群代数线性迹及整常数
+谱多项式，迹导数为零；
+底层 ta 像为1使 $\delta_s$ 对该
+辅助迹同样为零。
+用 Split 的坐标等式得到
+$c_c c_s t_i=0\bmod\pi^m$，
+再乘 $c_\psi$。
+最后选择 $g_0$ 的层原像（层满射保持
+指数二核），其 $\delta_s$ 迹值为 $d$。
+乘 $c_\psi c_s$ 消去已知坐标贡献，
+得 $at_0=0\bmod\pi^m$。
+所有坐标遂满足 $at_i\in\pi^mO$，
+即 $t_i\in\pi^kO$。
+
+在 $(O/\pi^k)^{D_0+1}$ 中选代表，
+不同代表的 $\Phi$ 像不同，
+不要求 $\Phi$ 本身经模 $\pi^k$ 分解。
+故迹像至少有 $Q^{k(D_0+1)}$ 元。
+然而
+$k(D_0+1)-(mD_0+C)=1$，
+与 $B1$ 上界矛盾。
+此即真实 Count.cnt 的选择代表论证，
+不以截断导子独立性代替像的单射性。
+\end{proof}
+回接 TOrdVan.ordinary\_vanishing\_two\_of\_printed\_hida：
+nmAbs 经自对偶整模型、残余基变换及
+双数表示把普通余循环变为整导子，
+保留惯性权导数零；HidaX 给真实
+LevelX、$J\subseteq\ker x'$，
+CoreO 使用上面的 Count 与 b1O
+给迹导数零；经非零清分母和共轭
+回到原表示的迹零，再复用迹零内导子。
+OrdVan2Alt 的实际输入 HypothesesH'
+及 THidaX、TCoreO、nmAbs 的整模型
+供给尚须逐项审核，
+不能将上述条件主链视为该输入已无条件供应。
