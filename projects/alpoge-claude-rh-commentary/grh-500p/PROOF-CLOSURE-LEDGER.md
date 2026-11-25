@@ -1991,3 +1991,36 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/RowsDef.lean | 713c562806ba024c53e9545072004dc59435091e |
 
 本轮读取含全文或关键段落；RowsFinDimLink、AutomorphicFormsFiniteDimensional 仅通过搜索片段定位调用，下轮读取证明体。I 逻辑归约完成；II/V 主链接口推进，III/IV 未闭合，五板块整体无条件证明未完成；没有 Lean 内核重放或第211章依赖隔离。编译实测 xelatex/latexmk 存在，但 git ls-remote 返回 Could not resolve host: github.com；现有工作流保持，未取得新 PDF 或 log，不宣称编译或 PDF 推送成功。原定时配置未修改。
+
+## v0.168 — HHX 有限检测与 IotaKer 商空间消核（2026-11-25）
+
+基线 `3619fc8ecff8677204fdbe87654f164e69603bf7`。按 v0.164 终端工作单，沿 v0.167 已确认的 RowsFinDim / IotaKer 实际调用，原第708章补四项证明接口；不新增文件或编号章。正文提交 [b431555](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b4315557a0ddabe849e31f4b11d383c23a0de7e7)，回读 blob `603fe248d96c030d4fb81ca4d4cb008db8f68cce`，新增8132字符、原8章、130个唯一标签，新增环境配对及交叉引用静态检查通过。
+
+### 实质数学重构
+
+- thm:hhx-compact-detection-708：实际 CuspAt 量词（同一概率测度适用于全部 h,z），phi∈L¹ 支撑于开闭 O，选择 alpha∈C_c(O)、||phi−alpha||₁≤1/8；统一紧支撑 B，epsilon μ(B)≤1/8，再取 C；紧集 K 上乘重≤|Γ∩KK⁻¹|，由基本域展开和 Cauchy–Schwarz 控制积分。远区概率平均与小共轭平移给 |T_alpha h(x)|≤epsilon∫_B |h(xy)|；近区有限采样 p_i 消失给 |T_alpha h|²≤eta S，eta μ(C)≤1/8，μ(D∩ΓC)≤μ(C)。双侧 Haar 商右平移、Young 给两个误差积分各≤S/64；S=||h||²₂≤5S/16，故 S=0。常数与采样点不依赖于 h。
+- cor:hhx-finite-rank-detection-708：线性检测 ell:H0→C^m，ker ell⊂ker r (r 取 L² 等价类)，dim im r≤m 且闭；原算子 Re Rph 的像经有界 L² 稠密与连续性进入该闭包，HHX 公共不动点包含于其中。真实检测核 varphi=phi·1_Kp/μ(Kp)，Kp 为 e 左不变的紧开子群，varphi0=phi·e，Schur 卷积给 varphi*varphi0=varphi0。L¹ 平移连续性与有界代表给卷积连续，Fubini 给逐点再生。必须保持实际弱积分规范、正式度及 L¹，不将点值定义于任意 L² 等价类。
+- prop:cusp-adel-transfer-708：真实有限类数、CongK、CuspInf 下，按有限双陪集 s_j 选择水平 M_j，C=⋃ C_j×s_j Kp；x=γ0(y,s_j k)，近区由有理提升进入 C，远区概率 ν 通过 m↦γ0(m,1)γ0⁻¹ 推前，小共轭为 (y⁻¹my,1)，有限位平均给右 Kp 不变、实位切片的 Γ(M_j) 不变和 phi 再生，从 CuspInf 给全部 z∈O 的平均为零。实际 CuspInf 仍依赖 GeoInf、Avg、Sel，不能笼统引用 Mahler 就视为完成。
+- thm:iotaker-quotient-cancel-708：同一目标格 q 和旗标 U'，原 t_i.lin=n_i m_i ell_i c_i；ν_i=ell_i⁻¹m_i ell_i∈目标 NLam。gamL_autLz_bij 满射给 G_i=isoG(g_i) 与 c_i 在 U'^perp/U' 上相同，c_i⁻¹G_i∈NLam；取 γ_i=g_i⁻¹，经 n_i(ell_i G_i)(G_i⁻¹ν_iG_i)(c_i⁻¹G_i)⁻¹ 得 t_i=act(q,γ_i,s_i)。IotaRepC 与 iota_act 给 iota(t_i)=iota(s_i)λ_q(γ_i)⁻¹。两次等值消去并由 gamL_levi_bij（NeatKu）单射给 γ1=γ2；取 y=c1⁻¹x，两个商同余相减即 (c2 c1⁻¹)x−x∈U'。不是整个 V 上 c1=c2。XLeSpanEXLam.pair_step 的共轭及相对变换明确记录，但 Th_move、scal_move 及实际 IsLift 等仍待核验；不宣布 PairIndep 整体闭合。IotaRepC 的实际 Good、旗标同余与有限位剩余 Levi 运输及两个 GamL 双射的供给尚须核对。
+
+### 本轮实际读取的固定源（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/AutomorphicFormsFiniteDimensional.lean | 42e8bfe23f62d6f18425f02dd6e89f9d2c52aba2 |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/FiniteDimensionalFromLinearForms.lean | 2d5705a504210671ef4037e256653cd9c960a3a9 |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/CompactIntegralBoundedByQuotientNorm.lean | db2e8b53349141c827aa69d46d45ec56cfc3458b |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/ShortIsot.lean | 5822a1e7f850c0b5881addc27e94fbbde069d613 |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/PBAdel.lean | 3e2fe0abcaa843be042af584b07b2f14b4cfd665 |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/CuspidalAtInfinityOf.lean | d1b67c148e135e4f3be93e2324039e78cbb4952e |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/IntegrableMulBc.lean | 5e51e0e6ba961055b3134423ab574881a99a614f |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/IotaKerHolds.lean | ed1dda3f06454d6e25373f286c5ae96d8b990bed |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/IotaKerCore.lean | 04d4311877a73b65f1857676e4bb88d11ddc0912 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/XLeSpanEXLam.lean | b56801c9dcf704a294a9a246f7bbfc658f39ac56 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/AmpIota.lean | 34dae58d68cd93a696b2a1755109c6a64d07b4c1 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/ActMass.lean | f12faa979e7adcc31663ebea1b9df0374fabebb0 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/ToTermAct.lean | 6608b44a68fe7ccacaa7ff7c9f6c5580804b65e3 |
+
+继续直接引用经典 Haar、Young、Fubini、有限维商及闭性，不重复发展。下一优先级是 Sel/GeoInf 的实际实位输运、GamL 满射与 NeatKu、PairIndep 的真实条件，以及主链共享的实际格与有限类数识别。I 逻辑归约保持完成；II/V 的接口推进，III/IV 未闭合；H 未由本稿无条件证明。未进行 Lean 内核重放及第211章证明项隔离。
+
+编译：本轮实际 container 中 /usr/bin/xelatex、/usr/bin/latexmk 存在；git ls-remote 返回 Could not resolve host: github.com，/mnt/data 无工程。远端现有 .github/workflows/grh-closure-tex.yml 已读取，push/dispatch 双入口编译并保存 PDF/log artifact，contents:read 不会推送 PDF 至分支；当前 connector 未提供 workflow dispatch，未更改工作流、不新增 PDF 路径，未确认新编译产物。原定时配置未修改。
