@@ -9985,3 +9985,100 @@ subD/jetMap 的空间识别及精确次数运输；
 源证明体存在不等于本轮独立 Lean 核验通过。
 本节不自动关闭 theta 共轭增长、FamilyTie、
 PeriodLattices、CosetRefinement 或 FoldOK。
+
+
+\section{实际 jet 空间识别及归一化族的系数域}
+\label{sec:arith-jet-family-actual-708}
+固定上游 7cbf7a0，接 \ref{sec:arith-fock-block-708}。
+本节仅处理真实算子和归一化族中尚未展开的接口。
+
+\begin{proposition}\label{prop:arith-jet-annihilator-708}
+设 $K$ 为无限域，$W$ 为 $K$ 向量空间，
+$U\subseteq W$ 为线性子空间，
+$P(X)=\sum_{m\in M}X^m w_m$ 为有限向量值多项式，
+其中 $M$ 是互异多指标的有限集合。
+若每个 $x\in K^d$ 均有 $P(x)\in U$，
+则对任意函数 $J:M\to K$，
+$\sum_{m\in M}J(m)w_m\in U$。
+\end{proposition}
+\begin{proof}
+取任意在 $U$ 上为零的线性泛函 $\ell$，
+则标量多项式 $\ell(P(X))$ 在整个 $K^d$ 上为零。
+由无限域的多项式恒等原理，每个
+$\ell(w_m)=0$。因此该泛函亦消去
+$\sum_mJ(m)w_m$。
+若此向量不在 $U$，其在 $W/U$ 的非零像
+可扩充为一组基并取相应坐标泛函，
+与前述结论矛盾。
+\end{proof}
+对应 ExistsMulOfApprox.jetMap\_mem。
+实际取 $Q=subD(sharp(n,v))$，
+其有限支撑按 expR 聚合，
+$w_m=\sum_{\mu:expR(\mu)=m}
+ \operatorname{monomial}(expL(\mu),Q.coeff(\mu))$。
+jetMap\_ptTable 给
+$P(ap)=substAdj(ap,sharp(n,v))$。
+NormFockLSqLe.subOne\_mem 与 substAdj\_ten
+先对纯张量给目标 $VV$ 的成员关系，
+再由线性性延至 $VV$ 的张成空间。
+因此上命题适用真实目标 $U=VV(K,lam')$；
+$jetMap$ 已在 $U$ 中，故 coe\_jetOp
+的投影 retrVV 不改变它。
+不把任意有限域上的函数恒等误作多项式恒等。
+
+\begin{proposition}\label{prop:arith-family-coeff-field-708}
+设 $F,G$ 为有限维复空间上的整函数，
+$F=cG$，$G\ne0$，$c\in\mathbb C$。
+设其 Taylor 系数分别为 $a_m,b_m$，
+全部 $a_m$ 代数，且存在同一个数域 $M$
+包含全部 $b_m$。则存在一个数域 $M'$
+包含全部 $a_m$；可取 $M'=M(c)$。
+\end{proposition}
+\begin{proof}
+整函数 Taylor 唯一性给 $a_m=cb_m$。
+若所有 $b_m=0$，则 $G=0$，矛盾。
+取 $b_{m_0}\ne0$，则
+$c=a_{m_0}/b_{m_0}$ 为代数数。
+引用数域有限扩张的塔式公式，
+$[M(c):\mathbb Q]<\infty$；
+全部 $a_m=cb_m$ 同时属于该域。
+$c=0$ 也不影响结论。
+\end{proof}
+对应 NormalisedFamilyNonzeroThetaVectorsNumberField.familyVectors。
+真实 $F=B.eNat(\chi)$ 由 vector\_bound\_link
+给非零与 Theta 空间字段；
+$G$ 为 exists\_family\_of\_curve 所选
+同一曲线 datum 的非零向量，
+theta\_line 的至多一维性质给比例 $c$。
+algTAll 在平移 $0$（$U(0)F=F$）给
+所有 $a_m\in\overline{\mathbb Q}$；
+真实 $G$ 的供给含同一有限域 $M$。
+此处不能仅凭逐项代数性断言共同数域存在。
+上述源的 vector\_bound\_link、
+theta\_line、algTAll 与曲线族存在性
+仍需按实际声明核验。
+
+\paragraph{FamilyTie 的单位模归一化。}
+NormalisedFamilyEqTensorPowerVacuum.familyTie
+的真实过程固定同一曲线 datum，
+先用 base\_theta\_vector\_is\_vacuum\_even\_ranks
+在 $B.\omega_0/2$ 给标准偶秩格的真空向量。
+由 isThetaZero\_unique\_lattice，
+两个未被杀掉的二挠点的差为周期格元素；
+evenTheta\_add\_lattice\_mem 给对应 th0 值相同，
+故同一真空定义可换到所需 $t_0$。
+再用 isVacuum\_movedThetaVacuum 运输到
+实际自对偶格，不能用任意格替代。
+相对行列式理想的 normOne 由
+relDetIdeal\_selfDual\_normOne 供给；
+normOneCharacter\_modulusOne\_all\_embeddings
+给每个相应角色值代数且所有嵌入模为1。
+非零代数数的乘积、整数幂（含负幂）仍有此性质，
+故真实 chiFac 的两因子相乘仍为 Mod1All。
+若移动真空为 $\kappa G$，乘 chiFac 后
+仍是同一 $G$ 的单位模倍数。
+这完成 FamilyTie 的末端运输；
+上述真实标准真空、唯一二挠点及移动公式
+不是单位模恒等式本身的推论。
+不声明所有 FamilyTie/FamilyVectors 前件
+已通过独立 Lean 重放。
