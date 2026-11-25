@@ -9872,3 +9872,151 @@ Frobenius 相容与唯一性给该方程。
 VWin 的对象供给与公理审计。
 终端 $H$ 未获无条件证明，
 第211章隔离及 Lean 内核未验收。
+
+
+\section{晶体对数的实际构造及半稳定 Kummer 供给}
+\label{sec:bk-cris-unit-log-548}
+固定上游 7cbf7a0，承接
+\ref{thm:bk-trunclog-supply-548}。
+只消去该节末尾的 $b_x$ 存在义务。
+以下使用标准 Fontaine 周期环及其作用，
+而非假定任意抽象环自动具有这些性质。
+
+\begin{proposition}\label{prop:bk-cris-tilt-log-548}
+令 $p=\ell$，$A_{\inf}=W(\mathcal O_{\mathbb C_p}^{\flat})$，
+$\theta:A_{\inf}\to\mathcal O_{\mathbb C_p}$，
+$J=\theta^{-1}(p\mathcal O_{\mathbb C_p})$。
+在标准 $p$ 进完备、无 $p$ 挠的 $A_{\rm cris}$
+中，对每个 $w\in J$，
+级数
+\[
+ L(w)=\sum_{n\ge1}(-1)^{n-1}\frac{w^n}{n}
+\]
+以 $A_{\rm cris}$ 中的整项定义并收敛。
+\end{proposition}
+\begin{proof}
+由 $\theta$ 满射，写 $w=pa+z$，
+$a\in A_{\inf}$，$z\in\ker\theta$。
+标准除幂包络中 $z^j/j!\in A_{\rm cris}$，
+而 $p^i/i!\in\mathbb Z_p$
+（$v_p(i!)\le i$）。
+二项式展开给
+\[
+ \frac{w^n}{n!}
+ =\sum_{i+j=n}\frac{p^ia^i}{i!}\frac{z^j}{j!}
+ \in A_{\rm cris}.
+\]
+因此 $w^n/n=(n-1)!\,(w^n/n!)$。
+对 $n\ge p^r+1$，
+$p^r\mid(n-1)!$，故所有这些项
+落在 $p^rA_{\rm cris}$ 中。
+完备性给收敛，分离性给唯一极限；
+在 $A_{\rm cris}[1/p]$ 中此为普通有理系数。
+\end{proof}
+对应 ExistsAcrisLogOneAdd 的
+exists\_divPow、exists\_isLogJ 与 acris\_lim\_pt。
+标准除幂及 Fontaine 满射直接引用，
+不重新构造周期环。
+下文直接使用该对数的标准乘法公式
+$L(a+b+ab)=L(a)+L(b)$（$a,b\in J$）；
+其原源精确接口是
+IsAcrisLogOneAddAddOfMulStatement 中的
+isAcrisLogOneAdd\_add\_of\_mul。
+作用相容性由连续环同态、整项公式及唯一极限；
+Frobenius 保持 $J$，Galois 作用也保持 $J$。
+不把 $J$ 错认作 $\ker\theta$。
+
+\begin{proposition}\label{prop:bk-tilt-unit-split-548}
+设 $x\in(\mathcal O_{\mathbb C_p}^{\flat})^\times$。
+存在 $\omega,x_1,N$，使
+$x=\omega x_1$，$\omega$ 为与 $p$ 互素阶的
+单位根，$[x_1^{p^N}]-1\in J$。
+且对每个满足 $g(x)=xe$、$e^\sharp=1$
+的 Galois 元 $g$，有 $g(\omega)=\omega$。
+\end{proposition}
+\begin{proof}
+标准倾斜域的剩余域为
+$\overline{\mathbb F}_p$，其每个非零元素
+均有有限的与 $p$ 互素阶。
+取 $x$ 剩余类的唯一同阶 Teichmuller 提升
+$\omega$（简单根 Hensel 引理）。
+令 $x_1=x/\omega$，则 $|x_1-1|_\flat<1$。
+在特征 $p$ 的倾斜环中
+$x_1^{p^N}-1=(x_1-1)^{p^N}$，
+选固定 $N$ 使其范数不超过 $|p|$。
+标准倾斜与 sharp 的模 $p$ 识别
+$\mathcal O_{\mathbb C_p}^{\flat}\to
+\mathcal O_{\mathbb C_p}/p$
+是环同态，故
+$\theta([x_1^{p^N}]-1)\in p\mathcal O_{\mathbb C_p}$。
+若 $e^\sharp=1$，则 $e$ 剩余类为1，
+故 $g(x)$ 与 $x$ 剩余类相同。
+$g(\omega)$ 是同一剩余类的同阶单位根，
+由提升唯一性得 $g(\omega)=\omega$。
+$N$ 与 $g,e$ 无关。
+\end{proof}
+对应 TiltUnitTeichmullerPrincipalUnitSplit
+的 teich\_split 及 inJ\_of\_nrm。
+这里以标准倾斜域及 Hensel 提升替代
+原源对范数及有限域单位根的逐步构造。
+不需要假定 $x$ 已有有限阶，
+也不要求对数在整个单位群由同一
+未收敛的形式级数定义。
+
+\begin{theorem}\label{thm:bk-cris-unit-period-548}
+设实际倾斜单位 $x$ 对所需 Galois 元
+满足 $g(x)=x\varepsilon^{c(g)}$，
+$c(g)\in\mathbb Z_p$，且采用实际
+圆分根系 $\varepsilon$ 与 $t$。
+则存在同一个 $b_x\in B_{\rm cris}$，
+满足
+\[
+ \varphi(b_x)=p b_x,\qquad
+ g(b_x)-b_x=c(g)t
+\]
+对全部这些 $g$ 成立。
+\end{theorem}
+\begin{proof}
+取 \ref{prop:bk-tilt-unit-split-548}
+的固定 $\omega,x_1,N$，置
+$w=[x_1^{p^N}]-1$，
+$y=L(w)\in A_{\rm cris}$，
+$b_x=p^{-N}y$。
+由 Frobenius 对 Teichmuller 的作用及对数乘法，
+$\varphi(y)=L((1+w)^p-1)=py$。
+由 $g(\omega)=\omega$，
+$g(x_1)=x_1\varepsilon^{c(g)}$。
+因此
+\[
+ 1+g(w)=(1+w)[\varepsilon^{p^Nc(g)}].
+\]
+第二因子与1之差在 $\ker\theta\subset J$，
+标准 Fontaine 圆分对数为 $p^Nc(g)t$；
+对数乘法给 $g(y)=y+p^Nc(g)t$。
+在 $B_{\rm cris}$ 中除以 $p^N$，
+得到两式。所有选择均在 $g$ 之前。
+\end{proof}
+对应 ExistsTeichmullerLogUnitBcris 的
+exists\_log\_unit、exists\_gal\_log、
+isLogJ\_pow、isLogJ\_unique。
+$zA,zB,t,tB$ 的源运输必须是同一 Core，
+不得从抽象对数符号推断其相等。
+
+实际 $f_0^h=\varpi x$ 给
+$g(x)/x=\varepsilon^{hc_\pi(g)-c_p(g)}$：
+由两套相容根系的乘法关系逐层相除，
+此处需 $x$ 为单位；$h=\deg E_p$。
+应用上一定理，取标准 $B_{\rm st}$ 对数变量
+$L$，其增量 $c_p(g)t$、Frobenius 为 $pL$。
+则 $L+b_x$ 的增量确为 $hc_\pi(g)t$，
+且 Frobenius 为 $p(L+b_x)$。
+将此实际元用于
+\ref{prop:bk-sst-logzero-matrix-548}，
+再接 \ref{thm:bk-trunclog-supply-548}
+与 \ref{prop:bk-filinv-quotient-548}，
+不再额外假设晶体单位对数 $b_x$ 的存在。
+标准周期环及其实际对象识别为引用前提；
+真实 $f_0^h=\varpi x$、相容根系运输、
+$U,U'$ 的比较、Hodge 格修改、
+GeoOne/Row0b 与 VWin 仍须分别验收。
+终端 $H$ 尚未无条件闭合。
