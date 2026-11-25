@@ -11213,7 +11213,7 @@ rank1 全属 Good；比较时先用 dim 排除秩1，
 剩余 Good 尖点分支给 $k\simeq\mathbb Q_g$。
 type 的前件由有限群类型膨胀推出真实
 深度零尖点性，故只落在 Good 分支。
-由 cuspEx 的十二字段及
+由 cuspEx 的十一项 CuspT 字段及
 \ref{prop:rect-segment-extension-548}、
 \ref{prop:rect-asym-inj-548}、
 \ref{prop:rect-wild-depth-548}
@@ -11226,3 +11226,228 @@ resEx/resBase/resIndep、junkData 的实际局部域供给、
 extTw/extDual 及 Artin 归一化。
 Row0b 的 GeoOne、TLiftK 和 Galois 几何存在
 是另外的必要前件，不随 RecT 的代数重构闭合。
+
+
+\section{GeoOne 的群侧加权迹与 Hodge 非零性实际供给}
+\label{sec:geo-group-trace-548}
+固定上游 \texttt{7cbf7a0}。
+已有 \ref{prop:geo-lefschetz-clopen-548}、
+\ref{thm:geo-joint-projector-548}、
+\ref{lem:geo-hodge-coeff-548}、
+\ref{prop:geo-pack-quantifier-548}，
+本节不再证明这些经典或已重构的机制。
+实际 geoOne\_holds 经
+geometric\_realization\_of\_weight\_one，
+在 Steps、PlanEx 外取 KSAll 的六项供给。
+其中 hodge 是 ksHodge\_of\_geo：
+它不仅调用全纯 Lefschetz 公式和 FixK，
+还调用两个独立的群侧等式
+weighted\_count\_definite\_unitary 与
+trace\_definite\_forms\_identity。
+故不应把几何实现整体归入经典 Lefschetz 公式。
+
+\begin{proposition}\label{prop:geo-level-index-trace-548}
+设 $Z$ 为光滑射影复概形，纯维数 $d$，
+$Y$ 为同一深层的实际有限 etale 对应，
+两腿 $c_1,c_2:Y\to Z$，$F$ 为其有限重合点集。
+设局部切矩阵 $A_x$ 满足
+$\det(I-A_x)\ne0$。
+若实际归一化 Hecke 算子 $H_{ab}$ 与额外
+拉回算子 $U_{ab}$ 满足
+\[
+ H_{ab}U_{ab}=m^{-1}c_{1*}c_2^*
+ \quad\text{于 }H^b(Z,\Omega_Z^a),\quad m>0,
+\]
+则定义
+\[
+ \mathcal T(y)=\sum_{a,b=0}^{d}(-y)^a(-1)^b
+                \operatorname{tr}(H_{ab}U_{ab}),
+\]
+有
+\[
+ \mathcal T(y)=\frac1m\sum_{x\in F}
+                 \frac{\det(I-yA_x)}{\det(I-A_x)} .
+\]
+若真实固定点计数另给
+$\sum_{x\in F}\det(I-yA_x)/\det(I-A_x)=mC(y)$，
+则 $\mathcal T(y)=C(y)$，不留下层级倍数。
+\end{proposition}
+\begin{proof}
+由 \ref{prop:geo-lefschetz-clopen-548}，
+固定 $a$ 的交错迹为 $m^{-1}$ 乘外幂系数
+局部项之和。将有限个 $a$ 的和移入有限重合点和；
+$\det(I+TA_x)$ 的次数不超过 $d$，
+以 $T=-y$ 代入即得所示式。
+最后只消去同一个非零 $m$，
+不能消去来自其他层或另一对应的指数。
+空重合点集时两侧为零。
+\end{proof}
+实际 PGeoStep.geoStep\_of 首先从 T.X.deep
+选深层 $N_1$，再用 $N'=NN_1$；
+原层和深层的正性、与 $p$ 互素性保持，
+且 KN\_anti 给子群包含。
+a0 是单位元的 admitted 见证，b0 是
+实际 $h$ 的 admitted 见证。
+FixK 在这两见证上给同一 $F,A$、
+有限性、etale 性、重合点识别及 hsum。
+第一腿是单位元的 tr，第二腿为 leg，
+含额外的 $\alpha$，并非直接等于 $h$ 的 tr。
+实际 $m$ 为
+\[
+ [\,\operatorname{lev}(L.KN(N),h):
+                         L.KN(N')\,],
+\]
+即源 relIndex（在相应子群包含下），
+其非零性来自 HopOp 的实际第一投影，
+而非 Lean 自然数索引的任意默认值。
+OpTr、HodgeTr、hodgePull\_comp
+给归一化算子式。源 hsum 的相同 relIndex
+在最后一步消去。
+此处保留正则支撑 hreg、$\alpha$ 的非零及
+整除条件、真实 FixK 与深层 admitted 条件。
+普通光滑射影性不自动给这些条件。
+
+\begin{proposition}\label{prop:geo-marked-roots-reindex-548}
+设 $\mathcal M$ 为带标记的类集，
+每类有首一、可分、次数 $n>0$ 的多项式 $P_m$，
+及至多一个有效标记根 $\mu_m$。
+设非零项权 $a_m$ 仅有有限支撑，
+且非零项只来自 $P_m$ 不可约并有有效标记的类。
+设 $\mathcal D$ 为定型类集，
+每类有同样次数的多项式 $P_q$ 及权 $b_q$。
+对每个多项式 $P$ 任取完整根枚举
+$\mu_1(P),\ldots,\mu_n(P)$。
+假设对每个根下标 $i$，存在保持多项式及权的
+双射
+\[
+ \{m:P_m\text{ 不可约},\ \mu_m=\mu_i(P_m)\}
+ \longleftrightarrow
+ \{q:P_q\text{ 不可约}\}.
+\]
+则对任意复权函数 $c(P,\mu)$，
+\[
+ \sum_{m}a_m c(P_m,\mu_m)
+ =\sum_{q:P_q\text{ 不可约}} b_q
+                         \sum_{\mu:P_q(\mu)=0}c(P_q,\mu).
+\]
+各和只在非零支撑上取值；
+未标记项的贡献定义为零。
+\end{proposition}
+\begin{proof}
+可分性使每个根恰有一个下标，
+有效标记的唯一性使每个 $m$ 只落在一个根分支。
+先将左侧按根下标分组，再对每个 $i$
+应用给定的保权双射。
+有限支撑和双射保证每个右侧分支有限；
+因为 $n>0$，甚至用第一个分支即可证明
+不可约定型类权的非零支撑有限。
+交换有限和并合并所有根下标，
+得到右式。换枚举只置换内部根和。
+\end{proof}
+对应 MarkWeightedFixedPointDefinitePairOddOfCounts
+中 exists\_root\_enum、hL、hD，
+及 marked\_field\_pairs\_sum\_eq\_definite\_pairs\_sum。
+源的权为 Pair.term，约化到标记类时
+不可约性以外的项消失是前件 h0，
+不是任意标记计数的结论。
+实际 CxCountRegMark 先经 markSumC\_regroup
+将复固定点和按 formCls 及其共轭类重排。
+非零支撑有限来自
+finite\_markedPairClasses\_degreeOne\_term\_ne\_zero；
+纤维双射在非零项上验证正比例系数、
+同一形式代表及共轭不变性。
+cxSumAtM\_unfold 使用 finite\_fix\_core、
+finite\_pts\_reg 及可分元素的唯一正线。
+这里实际签名为 $G.a=1$，正线在指定无穷位，
+不能假定所有无穷位均可任意选取标记。
+MoveDefInv 的双射要求 $G.n$ 为奇数，
+且实际 Hecke 测试函数与扭共轭测试函数
+保持其规定的共轭不变性。
+这才允许将同一根下标的标记类移到定型类，
+不可以只凭两类多项式相同推断轨道积分相同。
+真实 markedFieldPairs\_equiv\_definiteFieldPairs\_odd
+及有限性定理仍为必要几何输入。
+
+\begin{proposition}\label{prop:geo-trace-support-548}
+设定型群迹公式已经给出有限支撑的类和
+$\operatorname{Tr}H=\sum_q a_q\chi_q$。
+设 $\mathcal R$ 为允许的正则不可约类，
+对 $q\in\mathcal R$ 有 $\chi_q=w(P_q)$，
+而对 $q\notin\mathcal R$ 有 $a_q=0$。
+再设一个固定权重证书给所有
+$q\in\mathcal R$ 的标记根和
+\[
+ S_q(y)=w(P_q)\sum_i y^{h_i}.
+\]
+则
+\[
+ \sum_{q\in\mathcal R}a_qS_q(y)
+       =(\operatorname{Tr}H)\sum_i y^{h_i}.
+\]
+\end{proposition}
+\begin{proof}
+将共同因子 $\sum_i y^{h_i}$ 移出有限和，
+再用支撑消失与迹权识别即可。
+不要求迹权实数或正数，
+也不从各项非零推断其和非零。
+\end{proof}
+对应 LieModelBaseChangeMap.trace\_definite\_forms\_identity：
+先用 bi\_invariant\_test\_function\_sum，
+再逐个形式类应用
+heckeTrace\_definiteForm\_eq\_sum\_conjClasses；
+允许项由 hxi 识别字符，排除项由 hvan
+给轨道积分为零，进而由
+centSum\_eq\_zero\_of\_orbitalIntegral\_eq\_zero
+消去。不能把 hvan 自身视为迹线性结论。
+实际 PGroupTop.groupTop\_of 先取 RootW
+提供的统一 $k_0$ 及各 $k\ge k_0$ 的同一
+有限系数族 $c$，再对每个 DPair 使用
+hDP 的非零常数项及根的共同模方 $q$。
+hMark 将根按 markOf 送入 endPol；
+逆根或共轭逆根的模方为 $q^{-1}$。
+hProps 保持次数、首一性与可分性，
+RootW 的实际两个 IsHExp 分支分别使用
+RootSumW、RootSumWOff，后者明确需要
+根等模及常数项非零；SchWEq 将权还原
+为真实 schW。故共同因子不是任意插入。
+hDS、hT 最后使用根和及定型迹等式，
+保留 $G.a=1$、奇秩、TestOf、TestOne、
+hG.reg 与 hG.forms。
+
+\paragraph{Hodge 非零性的真实回接。}
+PHodgeTr.hodgeTr\_of 从 FnDecomp 将同一
+测试函数 $f$ 展开为有限双陪集指标函数，
+各非零项的支撑仍满足原 hG.reg。
+HopWord、AltLin 与上面的层级归一化把
+每个指标函数的迹转为 cxTotalM；
+CxLin 重新组合为原 $f$，再用 GroupTop，
+并非对各项另选一个谱证书。
+PHodgeEig.hodgeEig\_of 先由 UnifBound
+固定统一 $k$，再选真实 $c$。
+在同一有限维 Hodge 空间族中，
+用 \ref{thm:geo-joint-projector-548}
+对词作用在 $\operatorname{im}u$ 的生成空间
+给投影多项式 $s$，满足 $s(\theta)=1$。
+Spec 的 hspec 对该 $s$ 给另一个词多项式
+$a$、正则测试函数及非零群侧迹标量。
+实际取 $wmul(a,s)$，不是仅取 $s$，
+再将该函数送入 HodgeTr。
+\ref{lem:geo-hodge-coeff-548} 给
+每个真实 Hodge 指数上的非零交错迹；
+某个 $b$ 的复合算子非零，进而
+$s(T_b)u_b\ne0$，故获得目标共同特征向量。
+若目标谱没有出现在几何空间中，
+单靠投影多项式不能完成这一非零性步骤。
+PKSHodge.kSHodge\_of 经 KSBc 运输真实模型
+到 $\mathbb C$，保持 $\rho$、各整数环嵌入，
+用 SpecConj 将权和特征值同取 $\sigma$；
+$(g_j).fn$ 为自然数值，故被 $\sigma$ 固定。
+原 $f$ 的非零支撑、双不变性及整性在
+$\sigma(f)$ 下保持；MemOp 和 OccOf
+把同一 Hodge 特征向量送入真实塔的 HOcc。
+于是接回 \ref{prop:geo-pack-quantifier-548}，
+不以任意同维空间代替该塔。
+真实 FixK、MoveDefInv、RootW、Spec 非零性、
+KSBc/OccOf 及 Steps、PlanEx 的构造仍须核验。
+本节仅闭合给定这些前件后的代数求和及回链，
+未证明 GeoOne 或 Row0b 的无条件成立。
