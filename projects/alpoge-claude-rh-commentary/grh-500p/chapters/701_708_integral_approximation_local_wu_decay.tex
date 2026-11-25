@@ -7417,3 +7417,314 @@ I 终端逻辑归约保持完成，II/V 条件式推进，
 III/IV 未整体闭合，H 尚未无条件证明。
 不新增编号章，不重复经典有限维线性代数或赋值理论。
 未执行 Lean 内核独立重放及第211章依赖隔离。
+
+\section{联合周期传递、非零评价锚与实际除法包}
+\label{sec:joint-eval-wire-708}
+固定源 7cbf7a0。承接
+命题 \ref{prop:mi-anchor-two-relations-708}、
+定理 \ref{thm:linkdiv-ten-field-708}；
+不重复锚定归一化与十字段最大值证明。
+本节只追踪真正供给 JointCondition、
+AnchorPairs、PairingFormCondition 与 pkg 的调用。
+
+\begin{proposition}\label{prop:unitratio-local-708}
+设 $K$ 为数域，$\sigma:K\hookrightarrow\mathbb C$，
+$w$ 为非零素理想，$S$ 为有理素数集合。
+保持源 UnitRatio：$y\ne0$，存在 $N>0$、
+$q\in\mathbb Q^\times$ 使 $(x/y)^N=q$，
+且 $v_p(q)\ne0$ 的所有有理素数均在 $S$。
+若对每个 $p\in S$ 有 $p\notin w$，并且
+$\sigma(a)=x/y$，则 $a\ne0$ 且 $v_w(a)=0$。
+\end{proposition}
+\begin{proof}
+由嵌入单射，$a^N=q$，因此 $a\ne0$。
+直接引用有理数唯一素因子分解：
+$q=\pm\prod_{p\in S}p^{v_p(q)}$，
+乘积只取有限非零指数。
+在局部 DVR $\mathcal O_{K,w}$ 中，
+所有出现的 $p$ 都是单位，
+故 $q$ 是单位；不需要非分歧假设。
+离散赋值的乘法与幂法则给
+$Nv_w(a)=v_w(q)=0$，
+而 $N>0$，故 $v_w(a)=0$。
+\end{proof}
+对应 UnitRatio 与 ValuationEqZeroOfRootOfSUnitRatio。
+此处直接引用经典局部化和赋值，不重复源中的
+分子、分母互素及逐素数递归。
+真实 FamilyServedCondition 正负责排除指定 $w$；
+不能从根式的复绝对值推得该条件。
+
+\begin{theorem}\label{thm:joint-link-rel-708}
+在源 RelOfLinks.rel\_of\_links\_alt 的同一
+$D,W,u,f,d$ 下，设 $D.R.m=2n+2$，
+$k=n+1$。假设实际 $Is,MainX,LinkVanishes,
+LinkTailCondition,LinkDescends,LinkSurjective,
+LinkCommutes,FamilyRatioCondition,FamilyServedCondition$。
+则存在复线性 $U$、正数 $r_*$ 与 $c(t)$，
+使 $\|U\phi\|=r_*\|\phi\|$、
+UnitCoefficients$(W,c)$ 与 $d.Rel(U,c)$ 同时成立。
+\end{theorem}
+\begin{proof}
+由 LinkCommutes 在 $2k=D.R.m$ 处取得
+列自同构 $S$、$r>0$ 及 $s\ne0$，
+满足 $\|S\phi\|=r\|\phi\|$ 与源尾端交换等式。
+记 $B_t=(f.t).cBot$、$A_t=(f.t).cTop(k)$；
+$Is$ 的各因子非零给 $B_t\ne0$，
+FamilyRatioCondition 给 $A_t\ne0$。
+定义
+\[
+ U=S^{-1},\qquad r_*=r^{-1},\qquad
+ c_t=s A_t/B_t .
+\]
+因此保范数至正因子且 $c_t\ne0$。
+源 UnitRatio 的两个参数为
+$A_t B_{\mu_0}$ 与 $A_{\mu_0}B_t$，
+因公共 $s$ 消去，正有
+\[
+ c_t/c_{\mu_0}=
+ (A_t B_{\mu_0})/(A_{\mu_0}B_t).
+\]
+在 $t=\mu(w)$，FamilyRatioCondition 给
+该比值的 UnitRatio，FamilyServedCondition
+给相应素数集合避开 $w$。
+若它为 $\sigma(a)$，由
+命题 \ref{prop:unitratio-local-708} 得 $v_w(a)=0$。
+由此得全部真实 UnitCoefficients。
+
+固定任意 $T$ 属源 BaseRowSpace。
+LinkSurjective 提供同一基元组的顶端向量 $G_0$，
+其下行像为 $T$。
+以 $L_t(\phi,G)$ 表示源
+$(f.t).tail(2k)$ 在
+$(f.t).up(k)(col0(f,t,\phi))$ 与 $G$ 上的值。
+对锚定列定义
+\[
+ p(\phi_0)= A_{\mu_0}L_{\mu_0}(U\phi_0,G_0)/B_{\mu_0}.
+\]
+任取真实 $t,\phi,F,F'$；LinkDescends 给
+$G$，其下行像为 $rowFormOfTuple(W,t,F')$。
+LinkCommutes 与 LinkTailCondition
+精确给 $L_t(U\phi,G)=sP_t(\phi,F)$。
+若 $d.Rel$ 中待传递的系数关系为
+$\alpha p(\phi_0)+\alpha'c_tP_t(\phi,F)=0$，
+则代入上式得
+\[
+ \frac{\alpha}{B_{\mu_0}}A_{\mu_0}
+ L_{\mu_0}(U\phi_0,G_0)
+ +\frac{\alpha'}{B_t}A_t L_t(U\phi,G)=0 .
+\]
+对这两个顶端项（源 Bool 指标），
+用同一个 MainX；LinkVanishes 的第一项给
+MainX 要求的消失前提。
+故得到底端周期两项和为零。
+在每项中 LinkVanishes 的第二项将底端周期
+识别为实际 $d.per$，而其系数正为
+$(\alpha/B_{\mu_0})B_{\mu_0}$ 与
+$(\alpha'/B_t)B_t$。
+用 LinkSurjective、LinkDescends 的原下行像识别，
+消去两个非零 $B$，即对所有实际 $y,v$ 有
+\[
+ \alpha d.per(U\phi_0,T;y,v)
+ +\alpha' d.per(U\phi,rowFormOfTuple(t,F');y,v)=0 .
+\]
+这是 $d.Rel(U,c)$ 的全部量词，
+不要求 $p(\phi_0)$ 或 $P_t$ 非零。
+\end{proof}
+由 D.R.m\_even 及 two\_le\_m 可取上述 $n$，
+不允许 $m=0$ 分支。
+JointOfFamAllQ.joint\_of\_famAllQ\_alt 的
+FamilyAllConditions 先提供一个共同有限位中心
+$z$，再对每个 $u$ 提供 $f,d,hPin,hLaws$
+及六项 Link/Ratio 条件；
+seesawTransportRelations\_of\_familyLaws
+（使用实际 CuspRapidDecay、HarishChandraModules）
+给 MainX。应用本定理，并保持同一 $z,d$ 的
+hPin，便得到 JointCondition。
+剩余义务在 FamilyAllConditions、FamilyServedCondition
+及 MainX 的真实供给，不能由形式相似的 see-saw
+恒等式直接认作已验收。
+
+\begin{theorem}\label{thm:eval-anchor-nonzero-708}
+保持源同一个实际评价空间
+$E=MultT(\theta,M,J,\chi)$、$H=HHX(X)$、
+共轭向量 $v$ 与平移 $t=zt_S$。
+设每个 $T\in E$ 的
+$ev_t(T)=evS(X,t,T(\bigotimes v))$ 有 $L^2$ 代表，
+$\overline{ev_t(T)}$ 属 $H$；
+零评价几乎处处蕴含 $T=0$，
+且每个 $\psi\in H$ 有 $T\in E$ 满足
+$ev_t(T)=\overline\psi$ 几乎处处。
+若真实列字典及 PuNZ 给每个 $u$ 的非零
+$P=PuFun(X,u,Y.hK,Y.Dt(u),C)\in H$，
+则源 AnchorPairs 所需的非零配对见证成立。
+\end{theorem}
+\begin{proof}
+设 $j(T)=[\overline{ev_t(T)}]$。
+评价关于 $T$ 复线性，取共轭使 $j$ 共轭线性；
+$L^2$ 等价类保证代表选择无关。
+零评价条件给单射，最后一个满射前提给
+$j(T)=\psi$，故 $j:E\to H$ 为共轭线性双射。
+这不是普通复线性双射。
+对任意 $T,C$，令 $\phi=\overline{j(T)}\in L^2$；
+则 $\phi=ev_t(T)$ 几乎处处，
+实际 IsPairing' 的配对值为
+$b=\langle\overline\phi,PuFun(C)\rangle
+=\langle j(T),PuFun(C)\rangle$。
+
+源 PuNZ 给 $\phi_r\in Mram$ 的指定非零像，
+以 $x=(D.s\_Cu(u))^{-1}(\phi_r)$ 及
+$C=(W.S.hI(hF)).eCu(u,x)$ 取得真实列。
+colPin 及列字典等式给
+$IsColumnForm(W,u,C,(D.eMu(u))^{-1}\phi_r)$；
+Pu\_eq 与行等距同构 eHH 给 $P\ne0$。
+由 $j$ 满射取 $T_0$ 使 $j(T_0)=P$，
+便得
+\[
+ b_0=\langle P,P\rangle=\|P\|_2^2>0.
+\]
+不将抽象的非零向量任意充作真实列；
+$C$ 与 $\phi_r$ 必须由同一个 hF 和列字典给出。
+任意列向量的存在性另由 W.S.bij 的满射给出。
+\end{proof}
+对应 TranslatedEvaluationRowsConjLinearBijection.evalAll\_rows
+及 AnchorPairs.anchor\_pairs\_alt。
+evalAll\_rows 先由 ConjVec 的局部等距性和
+X.low 得每个 $v_\tau$ 范数1、非零；
+实际四项供给依次为
+translateToSecondModel\_cuspFormMap\_value\_automorphic、
+conj\_translated\_evaluation\_mem\_all\_rows\_space、
+cuspFormMap\_eq\_zero\_of\_translatedEval\_ae\_zero、
+conj\_row\_eq\_translated\_evaluation\_cusp\_form\_map。
+上面已把其等价类传递与非零锚定消去，
+四个全局评价前提仍须真实证明，不能从 PuNZ
+单独推出评价满射。
+
+\paragraph{PairingFormCondition 的公共系数。}
+PairForm.pairForm\_alt 使用 seeEval 的 $v_0$
+与 ConjVec 的 $v$。若有非零 $l$ 使
+$\bigotimes v_0=l\bigotimes v$，
+所有实际行评价共享同一个 $l$。
+若不存在这样的 $l$，任一非零合格行
+$T_e=rowFormOfVector(W,e)$，结合 seeEval 的
+$L^2$ 评价及共轭行成员，使用实际
+unit\_vector\_rows\_conjugate\_alt 会产生这样的 $l$，
+矛盾；故所有合格行均为零，可统一取 $l=1$。
+这包含源的零空间分支，不从零行推断张量成比例。
+源 seeDef 与 inner\_join、colPin、bR\_read
+将配对运输至同一个 $L^2$ 内积。
+实际公共系数为
+$\kappa=\overline{u_S\kappa_S}\,l$；
+$|u_S|=1,\ \kappa_S>0,\ l\ne0$ 给非零。
+共轭方向由内积第一变量共轭线性及
+源 inner\_smul\_star 决定。
+仅保留真正待核的 seeEval、单位向量线判定
+及具体 inner\_join 运输，不重新证明范数正性。
+这些结果送回
+定理 \ref{thm:mi-anchor-normalization-708}。
+
+\begin{proposition}\label{prop:wire4f-uniform-package-708}
+保持源 Wire4F.wire4F\_alt 的同一个 $F_m,h_c,CH$
+及选择 $sel,selS,selP,selDH,selC,selK,selI$。
+在真实 $hPA,hTw,hD0,hPt,hR$ 及 Wire4Alt 输入下，
+若实际 arithClause\_rec、inpAt\_of\_alt、
+ptK\_of\_real\_alt 的前件按原记录供给，
+则 DivisionKernelConstantBounds 的 pkg 字段
+具有下述统一常数见证。
+\end{proposition}
+\begin{proof}
+对 $DIVinN$ 取 $Ce,x_3$，
+对 $DGamSize$ 取 $Cd,x_4$，
+对行条件取 $C,h_C,x_1$，
+对 OneMapRow 取 $x_2$。
+令
+\[
+ c_0=c0F(F_m.Csz,F_m.Cc,F_m.CYL,F_m.Ct),
+ \quad d_0=2+9\max(Cd,0),\quad
+ c_e=ceF(C,Ce,d_0,c_0).
+\]
+原源精确选择为
+\[
+ C_{\rm pkg}=\max\{0,50c_0+10,60c_e\},
+ \qquad
+ M_{\rm pkg}=\max\{x_1,x_2,x_3,x_4,
+       x0F(\epsilon,F_m.Ct,F_m.Cc,CH,c_e)\}.
+\]
+固定 $x\ge M_{\rm pkg}$、$F_m.x1<x$
+及原选择合法的证明、$i\in F_m.Ix(x)$；
+源 hRows 给同一 ra,hd。
+hPA 给 primitive rows 与 types separation，
+以 ra.w1、ra.covol、ra.onto($DIVinN$)、
+ra.lamLow(OneMapRow)、ra.seeIso、ra.miStar、
+ra.fun0($DIVinN$) 组成同一 hP。
+注意 MIstar 在此也实际进入 pkg，
+不是仅由 adm13 分支使用。
+packageOfPrimitiveLinks 必须使用 hP 与 ra.pass，
+而其 $Zs,S0,S1$ 由同一 selI 的 zs/s0/s1 钉住。
+
+由 $Cd\le\max(Cd,0)$ 的单调性取得实际 FactDGam，
+gamma\_size\_of\_sizeData\_alt 给对应 $d_0$ 的界。
+源 Fm.L\_eps、L\_x、Cc\_eq、Ct\_eq、params\_CYL
+确保 $x0F$ 的族阈值恰可代入单点记录；
+不可默认各 $L(x,i)$ 自带相同常数。
+arithClause\_rec 对同一 primitive package
+给 $\lambda_0,Sw,C_1,H,d_g$ 及
+$d_g>0$、各实际 DG 整除 $d_g$、
+所有字的 ArithAt。
+在任意实际 DivTied3 及 $I=P.I$ 的运输下，
+inpAt\_of\_alt 先由 inEta3\_num 得 $h_N$，
+再取 hd 给出的 RowsU 的链、ChainTie、FirstCols
+及数值见证，经过
+DivisionInputsWithoutNorm.ofRows、toDef($h_N$)、
+toDivInputs0R，获得同一 $I$ 的 DivInputs0R。
+这不是为每个新包任意选择一个无关的链。
+
+ptK\_of\_real\_alt 使用同一 $R_k(x,i)$，
+由 $Q.zs,Q.s0,Q.s1,Q.col$ 和实际 ColTie
+运输行列记录；用 brTied\_of、dcPt\_move
+及上述 InpAtAlt，交给 pkg\_of\_rowsK\_alt。
+$hkap$、Fm.h\_eq、fixedScale\_tied 给真实数值
+和高度兼容条件。
+$C_{\rm pkg}$ 满足三个明确的下界，
+$C_{\rm abs}\ge1$（TopShape 实际取2），
+SizesAt 给 La 非负。
+于是所得见证确为
+$DivisionPackageKernel'(R_k(x,i),C_{\rm pkg},C_{\rm abs})$，
+包括 tupTie、evTie、wuTie 三项原数据钉住，
+不是一个任意同构的除法包。
+所有 $i$ 使用同一 $C_{\rm pkg},M_{\rm pkg}$，
+故得 pkg。
+\end{proof}
+本轮只把 Wire4F 的实际选取和依赖运输写清，
+未把 arithClause\_rec 内的数值界及 hd 的
+逐字条件当成已验证的经典定理。
+下一步只针对它们尚未在原稿验收的部分，
+复用已有数值除法证明；不重复
+定理 \ref{thm:linkdiv-ten-field-708} 的接合。
+
+\paragraph{第三、第四板块的共享瓶颈。}
+MainConclusion.everyCharacter\_of\_row 以同一个
+$h:Row0b(recT)$ 同时填 OpenLiteratureStatements
+的第一、第三字段，中间字段来自 recTExists，
+并以 $vwin\_of\_row(h)$ 给 VWin。
+RowSrc.galoisLocalGlobalStrong\_recParameter
+实际调用 galoisRepresentations\_of\_thetaLift(tLiftK)，
+后者调用 galoisLocalGlobalStrong\_of\_geometry\_lift
+(geoOne\_holds,tLiftK)。
+VwinOfRow 则由
+automorphic\_window\_of\_inputs(OpenImageCondition.mk(h),
+baseChangeN,h) 给 VWin。
+因此 III 的 Row0b 与 IV 的 VWin 并非两个可独立
+假定的终端输入：应共同验收 geoOne、tLiftK 与
+实际局部全局相容性，再分别验收 VWin 的窗口构造。
+本节复核此真实回链，但没有新增 Galois 表示或
+Selmer 群的无条件证明，也不以 II/V 的篇幅充当
+III/IV 的进度。
+
+\paragraph{验收边界。}
+本轮消去 UnitRatio 的局部赋值、两项周期关系的
+联合传递、评价锚的非零性及 pkg 的统一记录接合。
+MainX、FamilyAllConditions、真实评价四项供给、
+arithClause\_rec、hd 及共享 Row0b 的关键底层
+仍为明确义务。I 仅逻辑归约完成；
+II--V 尚未整体闭合，H 未由本稿无条件证明。
+未执行 Lean 内核独立重放或第211章证明项隔离。
