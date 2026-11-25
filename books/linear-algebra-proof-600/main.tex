@@ -1,4 +1,4 @@
-% 质检阶段：第1—90题已逐题初审；第91—646题待数学复核。第228—238题原文待核。
+% 质检阶段：第1—140题已逐题初审；第141—646题待数学复核。第228—238题原文待核。
 % !TeX program = xelatex
 % 《线性代数六百证明题详解》统一七章、每章习题与解答的版式
 % 版式基于用户提供的《从中学数学到费马大定理的证明》模板。
@@ -639,7 +639,7 @@ $G=\begin{psmallmatrix}A&B\\C&0_{n\times n}\end{psmallmatrix}$。证明：
 \myproblem{92}{证明：
 \begin{enumerate}
 \item 当 $A\in\mathbb F^{n\times s},B\in\mathbb F^{s\times n}$ 时，对每一个 $1\le k\le\min(n,s)$，$AB$ 与 $BA$ 的所有 $k$ 阶主子式之和相等；
-\item 取方阵（实或复）$A\in\mathbb F^{n\times s}$，则 $A^{\tr}A$ 和 $AA^{\tr}$（复数域可改用共轭转置）的同阶主子式之和相等。
+\item 取矩阵（实或复）$A\in\mathbb F^{n\times s}$，则 $A^{\tr}A$ 和 $AA^{\tr}$（复数域可改用共轭转置）的同阶主子式之和相等。
 \end{enumerate}}
 \myproblem{93}{
 \begin{enumerate}
@@ -1565,15 +1565,22 @@ A^{\tr}A=\begin{pmatrix}B^{\tr}B&B^{\tr}C\\C^{\tr}B&C^{\tr}C\end{pmatrix}.
 \mysolution{91}{设 $I$ 为 $k$ 个主指标，$A_I=A[:,I]$ 表示取 $A$ 的相应列。则
 \[(A^{\tr}A)[I,I]=A_I^{\tr}A_I.
 \]
-按第82题展开其行列式得到
+若 $k$ 大于 $A$ 的行数，则 $\operatorname{rank}(A_I^{\tr}A_I)\le\operatorname{rank}A_I\le \text{$A$ 的行数}<k$，主子式为零；否则按第82题展开其行列式得到
 \[
 \det\bigl((A^{\tr}A)[I,I]\bigr)
 =\sum_{|S|=k}\bigl(\det A[S,I]\bigr)^2\ge0.
 \]
 对 $AA^{\tr}$ 交换行列的角色即可。若为复矩阵，以上转置换成共轭转置，平方换成绝对值的平方，结论相同。}
-\mysolution{92}{\textbf{(1)} 对任何参数 $t$，Sylvester 行列式恒等式给出
-\[\det(I_n+tAB)=\det(I_s+tBA).\]
-左边 $t^k$ 的系数正是 $AB$ 的全部 $k$ 阶主子式之和；右边同理是 $BA$ 的全部 $k$ 阶主子式之和。比较系数便得命题。亦可利用第87题，对各个主子式应用 Cauchy--Binet，再交换两次求和顺序。
+\mysolution{92}{\textbf{(1)} 记 $[m]=\{1,\ldots,m\}$。由第87题（Cauchy--Binet 公式），有
+\[
+\begin{aligned}
+\sum_{\substack{I\subseteq[n]\\|I|=k}}\det(AB)[I,I]
+&=\sum_{\substack{I\subseteq[n],\,J\subseteq[s]\\|I|=|J|=k}}
+  \det A[I,J]\det B[J,I]\\
+&=\sum_{\substack{J\subseteq[s]\\|J|=k}}\det(BA)[J,J].
+\end{aligned}
+\]
+该证明只涉及有限求和，适用于任意域。也可在形式多项式环 $\mathbb F[t]$ 中用分块消元证明 $\det(I_n+tAB)=\det(I_s+tBA)$ 后比较系数；在有限域上仅凭各点取值相等不能一般地推出多项式系数相等。
 
 \textbf{(2)} 在(1)中取 $B=A^{\tr}$（或复数域取 $A^{\herm}$），即得结果。}
 \mysolution{93}{\textbf{(1)} 第82题给出
@@ -1583,7 +1590,7 @@ A^{\tr}A=\begin{pmatrix}B^{\tr}B&B^{\tr}C\\C^{\tr}B&C^{\tr}C\end{pmatrix}.
 因每项非负，保留其中与 $A_1$ 对应的单项便得不等式。
 
 \textbf{(2)} 构造 $(s+1)\times r$ 实矩阵 $\widetilde B=\begin{psmallmatrix}B\\b^{\tr}\end{psmallmatrix}$，则
-$\widetilde B^{\tr}\widetilde B=B^{\tr}B+bb^{\tr}$。按(1)的平方子式和式，右边的所有 $r$ 阶子式平方在 $B$ 的同类项基础上只增加非负项，故行列式不小于 $\det(B^{\tr}B)$。若 $s<r$，原式右端为 $0$，结论仍成立。}
+$\widetilde B^{\tr}\widetilde B=B^{\tr}B+bb^{\tr}$。若 $s\ge r$，分别对 $B$ 与 $\widetilde B$ 应用第82题，后者的平方子式和除包含前者的全部项外，只增加含最后一行的非负项，故得所求不等式。若 $s=r-1$，则 $\det(B^{\tr}B)=0$，而 $\det(\widetilde B^{\tr}\widetilde B)=(\det\widetilde B)^2\ge0$；若 $s<r-1$，则两矩阵的列秩均小于 $r$，两个 Gram 行列式均为零。}
 \mysolution{94}{从第 $2,\ldots,n$ 行分别减去第一行，行列式不变。因 $A$ 的各元素为 $\pm1$，变换后每一行（除第一行）元素均为 $0$ 或 $\pm2$。从这 $n-1$ 行各提取公因子 $2$，故
 \[\det A=2^{n-1}m,\qquad m\in\mathbb Z.\]
 因此 $2^{n-1}$ 整除 $\det A$。}
@@ -1650,7 +1657,7 @@ $n=1$ 时直接有 $\det G_1=\alpha$，与同一公式相符。\textbf{数域说
 因此
 \[\boxed{\det B=(n-1)\det A.}\]
 这份证明只用矩阵和行列式恒等式，\textbf{不要求} $e$ 与超平面 $e^{\tr}x=0$ 构成直和，故即使在特征整除 $n$ 的有限域上也成立。$n=1$ 时 $H=P=[1]$，两边均为零。}
-\mysolution{103}{把各行、各列的公因子 $n$ 理解为整体矩阵的标量因子，设
+\mysolution{103}{从每一行各提出一个公因子 $n$（不再重复从各列提取），设
 \[
 D_n=n^n d_n,\qquad
 d_n=\det\begin{pmatrix}2&1&&0\\1&2&\ddots&\\&\ddots&\ddots&1\\0&&1&2\end{pmatrix}_{n\times n}.
@@ -1661,7 +1668,7 @@ d_n=\det\begin{pmatrix}2&1&&0\\1&2&\ddots&\\&\ddots&\ddots&1\\0&&1&2\end{pmatrix
 \[
 (A^2)_{ij}=\sum_{k=i}^j A_{ik}A_{kj}=j-i+1=B_{ij},
 \]
-而当 $i>j$ 时两者均为零，故 $B=A^2$。于是 $AX=A^2$，左右乘 $A^{-1}$ 得 $\boxed{X=A}$。}
+而当 $i>j$ 时两者均为零，故 $B=A^2$。于是 $AX=A^2$，两边左乘 $A^{-1}$ 得 $\boxed{X=A}$。}
 \mysolution{105}{设右侧 $n$ 阶行列式为 $D_n$，且约定 $D_0=1$。按第一行展开（或按最后一行展开），上、下相邻非零元分别为 $1,-1$，得到
 \[
 D_n=D_{n-1}+D_{n-2}\quad(n\ge3).
@@ -1971,14 +1978,14 @@ V_i^{(n)}(\alpha_1,\ldots,\alpha_n)
 \mysolution{118}{设已有一种表示 $b=\sum_{i=1}^s\alpha_i a_i$。若向量组线性相关，则存在不全零 $\lambda_i$ 使 $\sum_i\lambda_i a_i=0$，因而对任意非零 $t$，
 \[b=\sum_i(\alpha_i+t\lambda_i)a_i\]
 给出另一种表示，故不唯一。若向量组线性无关，假设两种表示相减得到 $\sum_i(\alpha_i-\beta_i)a_i=0$，由独立性得各系数相等，故表示唯一。}
-\mysolution{119}{令 $A=(a_1,\ldots,a_r)$ 为列满秩矩阵，$C=(b_1,\ldots,b_s)$。题给关系写成 $C=AB^{\tr}$。由于 $A$ 列满秩，存在左逆 $L$ 使 $LA=I_r$，于是 $B^{\tr}=LC$。因此
-\[\operatorname{rank}B=\operatorname{rank}B^{\tr}\le\operatorname{rank}C\le\operatorname{rank}B^{\tr},\]
+\mysolution{119}{令 $A=(a_1,\ldots,a_r)$ 为列满秩矩阵，$C=(b_1,\ldots,b_s)$。题给关系写成 $C=AB^{\tr}$。由于 $A$ 列满秩，线性映射 $u\mapsto Au$ 是单射。对于任意 $x\in\mathbb F^s$，有 $Cx=0$ 当且仅当 $B^{\tr}x=0$。故两矩阵具有相同的零空间；由秩--零度公式，
+\[\operatorname{rank}C=s-\dim\ker C=s-\dim\ker B^{\tr}=\operatorname{rank}B^{\tr}=\operatorname{rank}B.\]
 所以两者秩相同。当 $s=r$ 时，$C$ 列线性无关当且仅当 $\operatorname{rank}B=r$，即 $\det B\ne0$。}
 \mysolution{120}{若存在 $k\ge2$ 使 $a_k=\sum_{j<k}\lambda_j a_j$，全组立即相关。反之，设全组相关，取其中最短的相关前缀 $a_1,\ldots,a_k$。因为 $a_1\ne0$，故 $k\ge2$，而 $a_1,\ldots,a_{k-1}$ 独立。令 $\sum_{j=1}^k\alpha_j a_j=0$ 为不平凡线性关系，必有 $\alpha_k\ne0$，于是 $a_k=-\alpha_k^{-1}\sum_{j<k}\alpha_j a_j$。}
 \mysolution{121}{由题设 $a=\lambda b+\sum_i\mu_i c_i$，其中 $\lambda\ne0$。显然 $a,c_i$ 都能用 $b,c_i$ 线性表示；解出
 \[b=\lambda^{-1}a-\lambda^{-1}\sum_i\mu_i c_i\]
 又表明后一个向量组能用前一个向量组表示。故它们等价。}
-\mysolution{122}{用归纳法依次交换。初始时，$b_1$ 由 $a_1,\ldots,a_s$ 表示；因 $b_1\ne0$，某个 $a_j$ 的系数非零，故由第121题，可把该 $a_j$ 换为 $b_1$，张成空间不变。假设已经用 $b_1,\ldots,b_{k-1}$ 取代了原组中 $k-1$ 个不同的 $a$ 向量，且新组与原组等价。现把 $b_k$ 用这个新组表示；由于 $b_1,\ldots,b_k$ 独立，$b_k$ 的展开中必至少有一个尚未替换的 $a$ 的系数非零，否则 $b_k$ 将由 $b_1,\ldots,b_{k-1}$ 表示。再次用第121题交换，得到含 $b_1,\ldots,b_k$ 的等价向量组。过程直至 $k=r$，必须有至少 $r$ 个 $a$ 向量可供替换，因而 $r\le s$，并证明两问。}
+\mysolution{122}{用归纳法依次交换。初始时，$b_1$ 由 $a_1,\ldots,a_s$ 表示；因 $b_1\ne0$，某个 $a_j$ 的系数非零，故由第121题，可把该 $a_j$ 换为 $b_1$，张成空间不变。假设已经用 $b_1,\ldots,b_{k-1}$ 取代了原组中 $k-1$ 个不同的 $a$ 向量，且新组与原组等价。现把 $b_k$ 用这个新组表示；由于 $b_1,\ldots,b_k$ 独立，$b_k$ 的展开中必至少有一个尚未替换的 $a$ 的系数非零，否则 $b_k$ 将由 $b_1,\ldots,b_{k-1}$ 表示。再次用第121题交换，得到含 $b_1,\ldots,b_k$ 的等价向量组。若 $r>s$，完成前 $s$ 次替换后，$b_1,\ldots,b_s$ 已张成原组的空间，于是 $b_{s+1}$ 可由它们表示，违反线性无关性。因此 $r\le s$；上述过程可一直进行到 $k=r$，两问均得证。若 $r=0$，无须替换，结论直接成立。}
 \mysolution{123}{由 $b_i\in\operatorname{span}(a_1,\ldots,a_s)$ 可知
 \[\operatorname{span}(b_1,\ldots,b_t)\subseteq\operatorname{span}(a_1,\ldots,a_s).\]
 子空间维数不超过包含它的空间维数，故 $r\le s'$。}
@@ -2012,9 +2019,9 @@ B^{-1}A_\ell=(M[:,k_1],\ldots,M[:,k_\ell],e_{\ell+1},\ldots,e_n),
 \textbf{适用范围：}不能未经说明就将 $\mathbb F^r$ 写成 $\operatorname{span}(e)\oplus\{x:e^{\tr}x=0\}$：若底域特征整除 $r$，$e$ 也落在后一空间中；而此时 $r-1=-1\ne0$，命题依然正确。上述行列式论证涵盖全部合法数域。}
 \mysolution{133}{$AB$ 的每一列都是 $A$ 的列的线性组合，所以 $\operatorname{col}(AB)\subseteq\operatorname{col}A$，因此 $\operatorname{rank}(AB)\le\operatorname{rank}A$。对转置矩阵应用相同推理，有 $\operatorname{rank}(AB)=\operatorname{rank}((AB)^{\tr})\le\operatorname{rank}B^{\tr}=\operatorname{rank}B$。合并即证。}
 \mysolution{134}{$A$ 可逆，由 $AB=C$ 得 $B=A^{-1}C$，从而 $D=BA=A^{-1}CA$。可逆矩阵左乘与右乘均不改变秩，故 $\operatorname{rank}D=\operatorname{rank}C$。}
-\mysolution{135}{\textbf{(1)} 记选出的 $s$ 个向量组的秩为 $r'$。原组可由选出组和剩余 $n-s$ 个向量组成，依第138题的秩次可加性，$r\le r'+(n-s)$，故 $r'\ge r+s-n$。
+\mysolution{135}{\textbf{(1)} 记选出的 $s$ 个向量组的秩为 $r'$。将剩余 $n-s$ 个向量逐一加入选出组，每加入一个向量，张成空间的维数至多增加 $1$，于是 $r\le r'+(n-s)$，故 $r'\ge r+s-n$。这里无须假设两个子组的张成空间为直和。
 \textbf{(2)} 把矩阵各行视为向量，对 $n$ 个行向量应用(1)。矩阵行秩等于列秩，因此保留的 $s$ 行组成的 $A_1$ 满足题给不等式。}
-\mysolution{136}{每删去一行或一列，矩阵秩至多减 $1$。原矩阵删去 $n-s$ 行与 $k-t$ 列，共删去 $(n-s)+(k-t)$ 个方向上的向量，故
+\mysolution{136}{删去一行时，以行空间维数计算秩：被删行至多为剩余行空间增加一个维数；删去一列时，以列空间维数作同样论证。因此每删去一行或一列，矩阵秩至多减 $1$。逐次删去 $n-s$ 行与 $k-t$ 列，故
 \[\operatorname{rank}C\ge r-(n-s)-(k-t)=r+s+t-(n+k).\]
 若右端为负，不等式自然成立。}
 \mysolution{137}{$C$ 的列空间等于 $A$ 与 $B$ 的列空间之和。对任意两个子空间，$\dim(U+V)\le\dim U+\dim V$，故 $\operatorname{rank}C\le\operatorname{rank}A+\operatorname{rank}B$。也可把两组各自的极大线性无关组合并，再抽去相关向量。}
