@@ -1627,3 +1627,60 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 依赖边界：K2/K3、DecDeriv、周期微分此前保留的上述真实离散系列模型与 Bochner 输入已在大间隙适用范围给出纸面证明，不代表全部 StepUp/StepDown 接口核对完毕。下一轮直接核查 evalP/evalM 实际框架根字符、eig/quot 同映射与 finStep 非零周期传递、sigZero、BesselAll；不重复本轮全层及模型证明。五板块：I 经典输入下终端归约保持；II/V 共享局部非消失链实质推进；II TopG、III Row/Galois、IV VWin/Selmer、V Theta/Green 尚未整体闭合。第211章反例传递隔离仍待处理。原每小时任务未修改。
 
 实际质检：基线 HEAD、原台账、main.tex、原章、固定源相关声明读取；正文新节回读 16344 字符，12 项定理/引理/命题/推论，新增章节内标签13个（含节），全文该章文件70个唯一标签，8章不变，新增引用均有目标，环境配对通过字符串检查；未实际执行 XeLaTeX、全书编译、Lean 内核重放、全局公理/循环依赖审计及独立专家复核。封面仍保留历史 v0.120。不得据此宣布 GRH 中文独立证明完成。
+
+## v0.159 — 真实框架、升降步与 BesselNVG 终端算子非零
+
+基线 main b16cce24cb4af7a87a7ace0e137a37f7169600d6；第708章原位续写。固定 Lean 源 CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4。正文提交 6f03e7d98f3d5d127751c1588e3f35a61924728c、d320d92f123d2cc361aa0c59d5cb4027691a316c、442f38720e64bee6f24fafb440e1b9c796e1f178；正文 blob 820426ec36110f2b7a01707542d935545a7f488c。
+
+新增九项结果：
+- prop:frame-character-real-708：固定双曲框架、实 Lie 方向复化、真实字符简单根的非零性与其余根消失、紧块微分交织。r=0 无简单根因子。
+- thm:eval-up-down-real-708：标准/对偶分别用实际 Q 的末行与逆矩阵列，Capelli 删除末行和指定列；r>0 精确符号 (-1)^k，r=0 紧主子式。非共振因子 u_j−λ_s∓1/2；同一非零周期向量进入正确 Euler 特征空间。
+- prop:quot-same-period-708：固定全部 Bessel 数据及 ξ，连续代表由 Haar 满支撑识别，周期零核饱和；用 K2/K3 与闭生成空间机制取最低紧型上的线性补。
+- thm:finstep-real-708：同一 Haar 下形式度归一化，Schur 卷积逐点复现，三重域积分由 δ=a−1>4max(b_G,b_S) 支配；Fubini 将原非零周期传入目标参数 BesselNZ。
+- thm:bessel-data-transport-real-708：Witt 中间块等距、双曲对角缩放、字符匹配、Haar 正比例的逆数、Cayley 改换、双紧等变和不可约紧轨道张成；由存在见证传至任意实际数据、任意非零最低型向量。
+- prop:sigzero-model-real-708：由 v0.158 的真实 Ψ 模型供给源大间隙离散系列及最低型系数、形式度和衰减，不调用目标非消失。
+- prop:arbitrary-ds-coefficient-708：K 平均光滑近似单位产生光滑最低紧型；Vogan 最小条件排除一阶降低型，CFCore 模型比较得到 Casimir 标量；闭包、重数一和刚性给任意实际 IsDS 的最低向量系数识别。
+- prop:bessel-gapbig-exact-708：有限相邻差最小值给真实 h，源 hNeed 三项以 160q²n² 控制，严格小于 GapBig 下界。
+- thm:bessel-operator-nv-708：由目标参数非零传递和上述运输取得向量非零；算子范数绝对可积，连续线性求值与 Bochner 积分交换，给真实 BesselNVG 算子非零（并非商空间再生向量）。
+
+源文件核查表（固定 commit；路径相对于 src/ReciprocityTheory/ReductiveGroups/DiscreteSeries/；LE=LaplaceOperators/LaplaceEstimates，BV=LaplaceOperators/BesselVectors，SG=LaplaceOperators/SpectralGap，DSE=DiscreteSeriesExistence）：
+| 文件 | blob |
+|---|---|
+| LE/CapIdx.lean | 308c30a631aaef4db01c99429fdee7c492d9f28a |
+| LE/SumGammaNnMinus.lean | 61b4a13665df1823e245d3cb5ada3d6d16387d5c |
+| LE/ToL2EqZeroOfEqZeroOnUJset.lean | f602c8bb267e31ec9510e7126d0998478b725f8c |
+| DSE/SigZeroTop.lean | 7ff602fb25d6cd389ef7c79d799d71b525492e7d |
+| LE/HaarRightStatement.lean | 1e1778bc117a4b0e9950ef5dcac009eaefd4380b |
+| LE/FinFub.lean | 8c93a6d81e726940d78779212f475b56272da50d |
+| LE/FinProj.lean | b424058920ba576d5809d8f993f6653362be7012 |
+| LaplaceOperators/Transport.lean | 490464f1d9b2d15275bcfe9755f5de7654a948ea |
+| LaplaceOperators/ParitySignEqGapSign.lean | 797d9569d176062c086d3e437e10a5022e5b86f7 |
+| LE/LFSingleNe.lean | 3866de8131bc0dc8667fa74826871627aee5d2fa |
+| LE/BlockEmbeddingSkewHermitian.lean | 51087b788a2dbe861f04b1a328db47a82af720f8 |
+| LE/ProductBoundThreeFactors.lean | e28a04e85b79dd0a5419cd0d2952e9b4630ac25f |
+| LE/ListProdMemOfForall.lean | c32587483b61e929e02e2f524505919649061c23 |
+| LE/EvalPB.lean | b28511459efc766eeffcb037ef1b7afbbe920766 |
+| LE/QuotP.lean | a07ee813e91eb1c4c2efd71e0c1dd15ff75e4ae6 |
+| LE/QuotM.lean | 7bfa9093858959c95719eeb9563cde93bddf76c3 |
+| LE/StepUp.lean | cd8b418105918863176f05bbe2ebf2e5da99ee35 |
+| LE/StepDown.lean | 80b6b9fc387b66b213036b9a770a19d194de3b86 |
+| LE/ReproducingFormulaClosedInvariant.lean | 129303563bcfadb22521b567bfce749cdeba6348 |
+| LE/SIntEquiv.lean | e5d0ae70fe681e026dfb17312217e87930dcf7c1 |
+| LE/FinBFrobConjGe.lean | 24820fd5317ac3a311aed58c061ba7c255d0f4a5 |
+| LE/ImageLeClosGen.lean | 16a168262a4f8e792ed5b7cdeda95333c88eb18d |
+| BV/BesselNVGOfNv.lean | 89c9ab6ffaac8c4b40f8fbb8dd1f2b9ed2482bc5 |
+| LaplaceOperators/TransportGeo.lean | 43b18a8bcef374e52941867ef1f67db6c9ea3126 |
+| BV/BesselNV.lean | e475e7c95a51a23f17e4e63391135015535b6014 |
+| SG/GapBigLap.lean | 39f7fb2ae2fa88a3ac3ea8efd2058fa3a259955a |
+| BV/ClmInt.lean | 865f26224499ef4d9cac3b62e2f3cf4672c78d67 |
+| BV/IsClosedUWset.lean | 663f21460e5dd1b4405de106041e9fd1e377daa3 |
+| SG/DSUniv.lean | 29467b9a35b0d22dea202d43b2aec475522c0b6f |
+| SG/GapNum.lean | 4cbfa2eb86e895f6dd3261c47080aea2365831e6 |
+| DSE/EquivSigLamOfIsDS.lean | 7779cb31abae4697cde2831b1ae43c24bd95956e |
+| DSE/Arbitrary.lean | 96e3fca5e07dd25ae6812c97aab7dca820e7f6e3 |
+| DSE/VNormSqLowKSubRootLt.lean | 97d43c0981c4a5171e0cd2b28d9ce4caf4d4da44 |
+| DSE/CFPrime.lean | d8b74798732cd652aa2e8c3b7bfaf7504ddc91ce |
+
+闭合边界：在前文 StepIBase/允许参数路径及明确经典输入下，局部 BesselNVG 子链已有初始非零→升降步→目标参数→任意实际数据与最低型→算子非零的纸面接合；不是已经完成独立形式化验证。下一轮核对 TopClosed 到 BesselNVGap 的类型桥，优先 WlocExists、FoldOK 的实际局部商测度、L²、再生及唯一性接口，不重复 Bochner、Capelli 或本轮局部周期。五板块：I 经典输入下终端归约保持；II/V 局部非消失子链推进；II TopG、III Row/Galois、IV VWin/Selmer、V Theta/Green 尚未整体闭合；第211章反例隔离未完成。原每小时任务未修改。
+
+质检：实际读取实时基线、main.tex、台账、原章和上述34个固定源文件；正文回读，新增9个数学结果及1节标签，文件80个唯一标签，8章结构不变，新引用目标存在、LaTeX 环境配对通过字符串检查；纠正第一次提交中的 r>0 Capelli 符号为 (-1)^k。未执行 XeLaTeX、整书编译、Lean 内核重放、全局公理/循环依赖审计及独立专家复核。经典 Witt 延拓、紧最高权分类、PBW、光滑卷积、平方可积表示 Schur 正交、Haar 理论仍为明确输入。封面历史版本不改。不得据此宣布 GRH 独立证明完成。
