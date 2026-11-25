@@ -1876,3 +1876,44 @@ TopShape.shape_closed_link_n_of_green → selection_closed_of_wu_decay_alt → f
 ### 交付边界
 
 本轮不是新的独立 GRH 数学证明；I 是已完成的逻辑归约，II–V 尚未闭合，H 未由本书无条件证明。外部历史报告未在本轮重验，固定镜像未做 Lean 内核重放；不可将外部核验直接当作本书验收。实测本地 xelatex、latexmk 存在，但 git ls-remote 因 GitHub DNS 解析失败，整稿未编译。现有 GitHub Actions 自动构建并保存 PDF/log artifact，未确认新运行或二进制产物，不新增 PDF 路径；原有自动化配置未改。
+
+## v0.165 — 确认 FinXC 实际依赖与全有限位角色相容（2026-11-25）
+
+基线 `7dc4b5b50813519b14b287081cab1019b5f9cb88`。遵循 v0.164 工作单，实际源码直接调用确认 FoldOK/InHH 属终端路径后才继续原第708章；不新增文件或编号章。正文 [e37cb4e](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e37cb4e5ae58ffe3e7dc99088b311820eebfd4be)，记号订正 [4760081](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/4760081554376e5c135535b5e2c92a91510d5c1c)，最终 blob `8b2f9edd3a39ccf1aac1c6f55ffb11a6d7a5a8fa`，本节6028字符（后有少量记号订正）、原8章、117个唯一标签，环境及新增引用检查通过。
+
+### 真实证明路径（直接调用而非完整内核可达图）
+
+- GlobalTheory.wuDecayOfGap → wuDecayOfGap_holds' → UniqGapOfBmu.wuDecayOfGap → WuFinal.wuDecayOfGap_of_uniqGap → LocalUniquenessReduction.wuDecay_gap；实际输入为 BesselMapUniqGap/UniqGap、BesselNVGap、CoefWeightedLoc、WlocExists、QuotProdK、NUnimodLoc、LocScalarStep。WuDecayOfGap 对所有 D、GapHyp、X 同时给 WuDecay X 与 Integrable ph，不仅局部衰减。
+- finXC_of → finX_holds(hWu,hRF,FinLeviC,IotaKer)，隐含 Fact CoefWeightedLoc；固定同一 T.X,T.Y，每 u 实际使用 FoldOKC_holds、InHHC_holds、neatKu_full；再由有限维 HHX（Schur 正交、局部 phLoc 可积、RowsFinDim）、fibFin、pairIndep、Greal、VolPos 给 finX_of_neat，含 sharp 双射、puLin、cdEx 等。故不能将 FoldOK 判为无关；也不能把 L² 一项等同 FinXC。
+- FoldOKC_holds → foldOKC_holds_of(KsetSplit,UnipotentConjugateInLevel,RatLevi,PsiProd,iUnfoldAll_of)，后者实际还用 FinLeviC、NOCocompactC、NDense；InHHClosed 的组装另用 FoldReadyX、SratFund、MultPoly。InHHC 还用 FundBridge、PserMeas、PserRph、ArchimedeanConvolutionFixesInvariantL2、IdempotentFixesInvariantL2。所有供给必须与同一 X,Y,hK 对齐。
+- 本轮按必要性追踪到 HermitianETransportInvariant.unipotent_in_level_of_psi，实际还用 PsiDd（PsiTrCore、DdTraceCore），不是仅局部整性。经典不同理想迹对偶、CRT、有限维 Riesz 与 Schur 正交直接引用，不重复构造整个理论。普通 Bessel 唯一性不得直接替代 BesselMapUniqGap 的完整定义；尚待核对实际强化条件。
+
+### 实质纸面重构
+
+1. lem:fold-codifferent-character-708：基域不同理想 d_F 扩张至 E；y∈(d_F O_E)^(-1) 给 Tr_E/F(oy)∈d_F^(-1)，Tr_E/Q(oy)∈Z。非零整数 N 清分母，由 CRT 得 IntAf 中 t=iota(o)+Ns；无限位 CM 嵌入加共轭之和等于绝对迹。故 psi(t iota(y))=1，且在 Iad 线性张成上为1。精确对应 DdTraceCore、PsiTrCore 和 PsiDd，不把基域不同理想与绝对不同理想混淆。
+2. prop:fold-level-global-character-708：GoodC 取所有 basisApprox、xu_z 见证之积且与 g 互素。由 C e,C f,C z 在实际格内，先取 C^2 倍消除有理旗标系数分母；b_i 的正交修正 v_i=C²b_i−Σ h(Ce_a,b_i)Cf_a 与 C²b_i 模 gL 相同。由原 N 的过滤及 Bézout 消去 C 幂，建立 K2 三项同余。根和差 Δ=A0−B0 满足 C²Δ∈g IntAf、A0∈IntAf；源 Lam_split 与 aaD 相邻理想比、末项权给 B0∈Iad(d^−1)，而非冒称 B0 整。于是 psi(Δ)=psi(C²Δ/g)=1，以 pC²+qg=1 推 psi(Δ/g)=1。全有限位角色相容在实际格运输、整配对识别的前提下得到纸面证明，补 v0.163 的水平素位之外缺口。尚未独立核验整个上游。
+3. 不继续无回链的扩写；下一切口取真实 iUnfoldAll_of、MultPoly_holds、InHHC 的实际供给，并对照既有章节。I 逻辑归约已完成，II–V 整体仍待闭合；不计百分比、不称独立完成 H。第211章反例隔离仍待内核证明项审计。
+
+### 固定上游本轮实际读取（路径相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AbelianVarietyTheory/Proofs/FlagMeasures/WuDecayOfGap.lean | e0b82c4c36ac560e732f79a4ee4970139bc65083 |
+| CompanionTheory/AutomorphicTheory/LocalBesselUniqueness/BesselModels/MultiplicityOneUnitaryBranchingOfGapHyp.lean | 3f064ae4bf85691c48ed9b2482e69c09069403c0 |
+| CompanionTheory/AutomorphicTheory/LocalBesselUniqueness/BesselModels/WuFinal.lean | 4b7182f745b687cc3adc09cff501b615991ee92a |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/FinXClosed.lean | 2ba9664309209b107b9590b6338b80c975f27d3e |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/FinXHolds.lean | 0e1250d805a862f15a06fcc8bf9530ed7df3f5c5 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/WuDecayAll.lean | 54e6a5ca6fd3d558e1e2a9ee79521845c2c76ae9 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/FinLevi.lean | a3bddcc84fa625f101b0efcb78743dcb759ebd3b |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/IotaKerHolds.lean | ed1dda3f06454d6e25373f286c5ae96d8b990bed |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/NeatTies.lean | 247aa28d28d29e1a1c45fa55e570a5ab553e782e |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/InHHClosed.lean | 24a3eabb2cf51ee02aef1287207af60e6bb3797a |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedVolumeStatements/UnipotentInLevelSubgroup.lean | a2acc660a46841fe7f4f2842264cca29dc1b8d1f |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/HermitianETransportInvariant.lean | f04ac05788191fd5a12f12b016a05523918fd3bc |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/TraceIntegralEstimates/PsiTrCore.lean | d52c482203f3e99a48e536af98d2038c6fde5a2a |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/TraceIntegralEstimates/DdTraceCore.lean | 4cce30683395f0930896900b539ca339ea378a83 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/LevelCore.lean | 327a3e6c399a9da51fd360159b184339478492ac |
+
+另外通过固定源搜索确认 iUnfoldAll_of、MultPoly_holds、BesselMapUniqGap 等调用位置，未将搜索片段当作完整证明体。RightInvOfLattice 全文件请求曾发生远端断开；后续应重试核对。
+
+编译：本轮实际执行 command -v xelatex/latexmk，均存在；git ls-remote 报 Could not resolve host: github.com，不能获取完整工程。原工作流仍构建并保存 artifact，不宣称最新 PDF 编译或推送成功；不新增 PDF 路径、未改自动化。Lean 内核及独立复核未执行。
