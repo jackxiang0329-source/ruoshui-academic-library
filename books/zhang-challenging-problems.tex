@@ -23,7 +23,7 @@
 \chapter*{整理说明}
 本稿依据用户提供的 Fuzhen Zhang 所著 \textit{Linear Algebra: Challenging Problems for Students}, Second Edition（Johns Hopkins University Press, 2009）整理。保持原章次、题号与数学条件；知识点采用中文概括，答案参照原书提示并独立核算，非逐字译本。原著版权归原权利人，供有权访问原书者私人学习，未经许可不得公开传播。
 
-原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部习题 1.1--1.51 及答案；下一步录入第2章；前言全文、原书图示、后续习题尚待转换。
+原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部习题 1.1--1.51 及答案，第2章定义与事实、习题 2.1--2.36 及答案；下一题 2.37；前言全文、原书图示、后续习题尚待转换。
 
 \chapter*{常用记号与定理}
 数域记为 $\zF$（通常为 $\zR$ 或 $\zC$），$M_{m\times n}(\zF)$ 为矩阵空间，$M_n(\zF)=M_{n\times n}(\zF)$。
@@ -345,7 +345,323 @@ W_2=\left\{\begin{pmatrix}c&d\\d&-c\end{pmatrix}:c,d\in\zR\right\}.
 
 \zProb{1.51} 设 $C(\zR)$ 为实值连续函数空间。若对一切 $x\in\zR$ 有 $f(-x)=f(x)$，则称 $f$ 为偶函数；若 $f(-x)=-f(x)$，则称为奇函数。令 $W_1,W_2$ 分别为全体连续偶函数与奇函数的集合。证明二者为子空间，并证明 $C(\zR)=W_1\oplus W_2$。
 
-% NEXT-PROBLEM: 2.1（先录第2章定义与事实）
+\chapter{行列式、逆矩阵、矩阵的秩及线性方程组}
+\section{定义与事实}
+% 原书第21--25页，PDF第40--44页。中文逐段整理，显式注明数学修订。
+\subsection{行列式}
+行列式是按照特定方式赋予方阵的一个数，它包含有关矩阵的许多信息，尤其能立即判定矩阵是否可逆。方阵 $A$ 的行列式记作 $|A|$ 或 $\det A$，竖线也用于表示复数的模，通常可由上下文区别。
+
+一阶方阵 $A=(a_{11})$ 的行列式为 $a_{11}$。二阶方阵的行列式为
+\[
+\det\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}
+=a_{11}a_{22}-a_{12}a_{21}.
+\]
+对于更高阶矩阵，可用归纳定义：假设 $n-1$ 阶行列式已定义，记 $A_{ij}$ 为从 $A$ 删除第 $i$ 行、第 $j$ 列后得到的子矩阵，则
+\[
+\det A=\sum_{j=1}^n(-1)^{1+j}a_{1j}\det A_{1j}.
+\]
+等价地，可以沿任意第 $i$ 行作 Laplace 展开：
+\[
+\det A=\sum_{j=1}^n(-1)^{i+j}a_{ij}\det A_{ij}.
+\]
+所得值与所选行无关，沿列展开亦然。$\det A_{ij}$ 与 $(-1)^{i+j}\det A_{ij}$ 分别称为元素 $a_{ij}$ 的余子式与代数余子式。伴随矩阵 $\operatorname{adj}(A)$ 的 $(i,j)$ 元素是 $a_{ji}$ 的代数余子式，满足
+\[
+A\operatorname{adj}(A)=\operatorname{adj}(A)A=(\det A)I.
+\]
+（原书此处采用的下标说明易混淆，明确为代数余子式矩阵的转置。）
+
+行列式还可由排列定义。排列 $p$ 若经偶数次交换可恢复自然顺序，则为偶排列，否则为奇排列。例如 $(2,1,4,3)$ 为偶排列，$(1,4,3,2)$ 为奇排列。记 $S_n$ 为 $\{1,\ldots,n\}$ 的全部排列，$\operatorname{sgn}(p)$ 对偶排列取 $1$，对奇排列取 $-1$，则
+\[
+\det A=\sum_{p\in S_n}\operatorname{sgn}(p)\prod_{i=1}^n a_{i,p(i)}.
+\]
+\subsection{行列式的性质}
+设 $A$ 为 $n$ 阶方阵，则：
+\begin{enumerate}\renewcommand{\labelenumi}{(d$_{\arabic{enumi}}$)}
+\item $A$ 奇异当且仅当 $\det A=0$。
+\item $A$ 的行（列）线性相关当且仅当 $\det A=0$。
+\item 若 $A$ 是上或下三角矩阵，则 $\det A=\prod_{i=1}^n a_{ii}$。
+\item $\det A=\det A^t$。
+\item $\det(kA)=k^n\det A$。
+\item 对同阶方阵 $B$，$\det(AB)=\det A\det B$。
+\item 对可逆矩阵 $S$，$\det(S^{-1}AS)=\det A$。
+\end{enumerate}
+\subsection{初等行（列）变换}
+三种初等变换分别为：交换两行（列）；用非零标量 $k$ 乘一行（列）；将一行（列）的 $k$ 倍加到另一行（列）。若方阵 $A$ 经这三种变换分别得到 $B,C,D$，则
+\[
+\det B=-\det A,\quad\det C=k\det A,\quad\det D=\det A.
+\]
+对单位矩阵实施相应初等行变换得到的矩阵称初等矩阵 $E_1,E_2,E_3$，且 $B=E_1A,C=E_2A,D=E_3A$。初等列变换则等价于右乘相应初等矩阵。
+\subsection{逆矩阵}
+若 $AB=BA=I$，则 $B$ 是方阵 $A$ 的逆矩阵，且逆矩阵唯一，记作 $A^{-1}$。可逆当且仅当 $\det A\ne0$。有
+\[
+\det(A^{-1})=(\det A)^{-1},\quad
+(A^t)^{-1}=(A^{-1})^t,\quad
+(AB)^{-1}=B^{-1}A^{-1}.
+\]
+每个可逆矩阵都是若干初等矩阵的乘积，因为通过初等行变换可将它化为单位矩阵。伴随矩阵公式为
+\[
+A^{-1}=\frac{\operatorname{adj}(A)}{\det A}.
+\]
+此法对高阶矩阵计算量较大。特别地，
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},
+\quad ad-bc\ne0.
+\]
+一般可对增广矩阵 $(A,I)$ 作初等行变换，将其化为 $(I,B)$，所得 $B=A^{-1}$。
+\subsection{矩阵的秩}
+对于 $A\in M_{m\times n}(\zF)$，定义秩为像空间的维数：
+\[
+r(A)=\dim\operatorname{Im}A,\qquad
+\operatorname{Im}A=\{Ax:x\in\zF^n\}\subseteq\zF^m.
+\]
+若 $P,Q$ 分别为 $n$ 阶、$m$ 阶可逆矩阵，则 $\operatorname{Im}(AP)=\operatorname{Im}A$，且 $Q$ 将 $\operatorname{Im}A$ 同构地映到 $\operatorname{Im}(QA)$，因此 $r(QAP)=r(A)$。初等行、列变换均保持秩。
+非零矩阵可通过初等行列变换化为 $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$，故秩为 $r$。由此可知，行空间和列空间的维数均等于秩；最大非零子式的阶数也等于秩（零矩阵秩为零）。
+对于尺寸相容的矩阵，有
+\[
+\begin{aligned}
+r(A+B)&\le r(A)+r(B),\\
+r(AB)&\le\min\{r(A),r(B)\},\\
+r(ABC)&\ge r(AB)+r(BC)-r(B).
+\end{aligned}
+\]
+\subsection{线性方程组}
+设 $A$ 为 $m\times n$ 矩阵，$Ax=0$ 是含 $n$ 个未知量的齐次线性方程组，必有零解。若 $r(A)=n$，则零解唯一；若 $r(A)<n$，则在实数域或复数域上有无穷多解。解集为零空间 $\ker A$。
+
+取 $\ker A$ 的基 $\alpha_1,\ldots,\alpha_s$，扩充为 $\zF^n$ 的基 $\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_t$。显然 $\operatorname{Im}A$ 由 $A\beta_1,\ldots,A\beta_t$ 生成。若 $\sum_i l_iA\beta_i=0$，则 $\sum_i l_i\beta_i\in\ker A$，从而由扩充基的无关性推出所有 $l_i=0$。因此这些像向量为基，得到秩--零度定理
+\[
+r(A)+\dim\ker A=n.
+\]
+对于非齐次方程组 $Ax=b$，记增广矩阵为 $B=(A,b)$。若 $r(B)=r(A)=n$，则有唯一解；若 $r(B)=r(A)<n$，则有无穷多解；若 $r(B)\ne r(A)$，则无解（无限解的表述仍限无限数域）。
+\subsection{Cramer 法则}
+若 $A$ 为可逆 $n$ 阶矩阵，则 $Ax=b$ 有唯一解
+\[
+x_i=\frac{\det A_i}{\det A},\qquad i=1,\ldots,n,
+\]
+其中 $A_i$ 由 $A$ 的第 $i$ 列替换为 $b$ 得到。若 $A$ 奇异，则不能使用此法则。
+\section{习题}
+% 原书第26--33页，PDF第45--52页。
+\zProb{2.1} 计算下列行列式：
+\[
+\begin{vmatrix}1&2&3\\8&9&4\\7&6&5\end{vmatrix},\quad
+\begin{vmatrix}1+x&2+x&3+x\\8+x&9+x&4+x\\7+x&6+x&5+x\end{vmatrix},
+\]
+\[
+\begin{vmatrix}x&x^2&x^3\\x^8&x^9&x^4\\x^7&x^6&x^5\end{vmatrix}.
+\]
+
+\zProb{2.2} 计算
+\[
+\begin{vmatrix}
+1&1&0&0&0\\-1&1&1&0&0\\0&-1&1&1&0\\0&0&-1&1&1\\0&0&0&-1&1
+\end{vmatrix}.
+\]
+
+\zProb{2.3} 不作具体计算，说明下列行列式为何等于零：
+\[
+\begin{vmatrix}
+a_1&a_2&a_3&a_4&a_5\\
+b_1&b_2&b_3&b_4&b_5\\
+c_1&c_2&0&0&0\\d_1&d_2&0&0&0\\e_1&e_2&0&0&0
+\end{vmatrix}.
+\]
+
+\zProb{2.4} 计算
+\[
+\begin{vmatrix}0&0&a_1&b_1\\0&0&a_2&b_2\\a_3&b_3&0&0\\a_4&b_4&0&0\end{vmatrix},
+\quad
+\begin{vmatrix}a_1&0&0&b_1\\0&a_2&b_2&0\\0&b_3&a_3&0\\b_4&0&0&a_4\end{vmatrix}.
+\]
+
+\zProb{2.5} 计算六阶行列式
+\[
+\begin{vmatrix}
+0&0&0&0&0&a_1\\
+0&0&0&0&a_2&b\\
+0&0&0&a_3&c&d\\
+0&0&a_4&e&f&g\\
+0&a_5&h&i&j&k\\
+a_6&l&m&n&o&p
+\end{vmatrix}.
+\]
+
+\zProb{2.6} 令 $f(x)=\prod_{i=1}^n(p_i-x)$，设 $\Delta_n$ 为主对角元为 $p_1,\ldots,p_n$、严格上三角元素均为 $a$、严格下三角元素均为 $b$ 的矩阵的行列式。
+(a) 证明当 $a\ne b$ 时，
+\[
+\Delta_n=\frac{bf(a)-af(b)}{b-a}.
+\]
+(b) 当 $a=b$ 时，证明
+\[
+\Delta_n=a\sum_{i=1}^{n-1}f_i(a)+p_nf_n(a),
+\qquad f_i(x)=\prod_{j\ne i}(p_j-x).
+\]
+(c) 利用 (b) 计算主对角元均为 $a$、非对角元均为 $b$ 的 $n$ 阶行列式。
+
+\zProb{2.7} 证明 Vandermonde 行列式公式
+\[
+\det(a_j^{\,i-1})_{i,j=1}^n
+=\prod_{1\le i<j\le n}(a_j-a_i).
+\]
+特别地，若 $V$ 的 $(i,j)$ 元为 $j^{i-1}$，求 $\det V$。
+
+\zProb{2.8} 当 $a\ne b$ 时，证明主对角元为 $a+b$、上副对角元为 $ab$、下副对角元为 $1$、其余元为零的 $n$ 阶三对角行列式等于
+\[
+\frac{a^{n+1}-b^{n+1}}{a-b}.
+\]
+若 $a=b$，结果如何？
+
+\zProb{2.9} 求 $10$ 阶矩阵 $A$ 的特征多项式 $\det(\lambda I-A)$，其中 $a_{i,i+1}=1$（$1\le i\le9$），$a_{10,1}=10^{10}$，其余元素均为零。
+
+\zProb{2.10} 设 $a_0,\ldots,a_{n-1}\in\zR$，记 $a=(-a_1,\ldots,-a_{n-1})$，令
+\[
+A=\begin{pmatrix}0&I_{n-1}\\-a_0&a\end{pmatrix}.
+\]
+其中左上零块为 $(n-1)\times1$。证明
+\[
+\det(\lambda I-A)=\lambda^n+a_{n-1}\lambda^{n-1}+\cdots+a_0.
+\]
+
+\zProb{2.11} 设每个 $a_{ij}(t)$ 均为可微函数，记 $A(t)=(a_{ij}(t))$，第 $j$ 列为 $c_j(t)$。证明
+\[
+\frac{d}{dt}\det A(t)=\sum_{j=1}^n
+\det(c_1(t),\ldots,c'_j(t),\ldots,c_n(t)).
+\]
+并求 $\left.\frac{d}{dt}\det(I+tA)\right|_{t=0}$。
+
+\zProb{2.12} 设 $A$ 是 $n$ 阶矩阵，每个元素均为 $1$ 或 $-1$。证明 $\det A$ 能被 $2^{n-1}$ 整除。
+
+\zProb{2.13} 设 $A=(a,r_2,r_3,r_4)$、$B=(b,r_2,r_3,r_4)$ 为四阶矩阵，其中各列为 $\zR^4$ 中的向量。若 $\det A=4,\det B=1$，求 $\det(A+B)$ 及 $\det C$，其中 $C=(r_4,r_3,r_2,a+b)$。
+
+\zProb{2.14} 设 $A$ 为实 $n$ 阶矩阵。
+(a) 若 $A^t=-A$ 且 $n$ 为奇数，证明 $\det A=0$。
+(b) 若 $A^2+I=0$，证明 $n$ 必为偶数。
+(c) (b) 对复矩阵是否仍成立？
+
+\zProb{2.15} 设 $A\in M_n(\zC)$，若 $AA^t=I$ 且 $\det A<0$，求 $\det(A+I)$。
+
+\zProb{2.16} 若 $A,B,C,D$ 为同阶方阵且 $ABCD=I$，证明 $ABCD=DABC=CDAB=BCDA=I$。
+
+\zProb{2.17} 若 $A^3=2I$，证明 $B=A^2-2A+2I$ 可逆。
+
+\zProb{2.18} 通过对增广矩阵 $(A,I)$ 作初等行变换求逆矩阵。求
+\[
+A=\begin{pmatrix}1&0&0\\0&1&0\\a&b&1\end{pmatrix},\quad
+B=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\a&b&c&d\end{pmatrix}
+\]
+的逆矩阵。
+
+\zProb{2.19} 求矩阵
+$\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}$
+以及 $n$ 阶上三角矩阵 $U=(u_{ij})$（当 $i\le j$ 时 $u_{ij}=1$，否则为零）的逆矩阵。
+
+\zProb{2.20} 求 $n$ 阶矩阵 $A=(\min\{i,j\})_{i,j=1}^n$ 的逆矩阵，即
+\[
+A=\begin{pmatrix}1&1&\cdots&1\\1&2&\cdots&2\\\vdots&\vdots&\ddots&\vdots\\1&2&\cdots&n\end{pmatrix}.
+\]
+
+\zProb{2.21} 求主对角元为零、其余元均为 $1$ 的 $n$ 阶矩阵的行列式及逆矩阵。
+
+\zProb{2.22} 设 $a_1,\ldots,a_n$ 均非零。求矩阵 $A$ 的逆，其中 $A_{i,i+1}=a_i$（$1\le i<n$），$A_{n,1}=a_n$，其余元为零。
+
+\zProb{2.23} 设 $A,B,C,X,Y,Z\in M_n(\zC)$，且 $A,C$ 可逆。求
+\[
+\begin{pmatrix}A&B\\0&C\end{pmatrix}^{-1},\qquad
+\begin{pmatrix}I&X&Y\\0&I&Z\\0&0&I\end{pmatrix}^{-1}.
+\]
+
+\zProb{2.24} 设 $a_1,a_2,a_3$ 两两不同，求三阶 Vandermonde 矩阵
+\[
+V=\begin{pmatrix}1&1&1\\a_1&a_2&a_3\\a_1^2&a_2^2&a_3^2\end{pmatrix}
+\]
+的逆矩阵。
+
+\zProb{2.25} 设 $A,B$ 分别为 $m\times p,m\times q$ 矩阵，$p+q=m$，且 $A^*B=0$。若 $M=(A,B)$ 可逆，证明
+\[
+M^{-1}=\begin{pmatrix}(A^*A)^{-1}A^*\\(B^*B)^{-1}B^*\end{pmatrix}.
+\]
+
+\zProb{2.26} 假设下列各式中涉及的逆矩阵均存在，证明
+\[
+(A-B)^{-1}=A^{-1}+A^{-1}(B^{-1}-A^{-1})^{-1}A^{-1}.
+\]
+特别地，证明
+\[
+(I+A)^{-1}=I-(A^{-1}+I)^{-1},
+\quad
+\det\big((I+A)^{-1}+(I+A^{-1})^{-1}\big)=1.
+\]
+
+\zProb{2.27} 假设涉及的逆矩阵均存在，原书要求证明
+\[
+(A+iB)^{-1}=B^{-1}A(A+AB^{-1}A)^{-1}
+-i(B+AB^{-1}A)^{-1}.
+\]
+（原式第一项中的括号存在错误，见答案。）
+
+\zProb{2.28} 设 $A,B,C,D\in M_n(\zC)$，若 $AB$ 与 $CD$ 均为 Hermitian 矩阵，证明
+\[
+AD-B^*C^*=I\quad\Longrightarrow\quad DA-BC=I.
+\]
+
+\zProb{2.29} 设 $m,n$ 为正整数，$K=\operatorname{diag}(I_m,-I_n)$。记 $S_K=\{X\in M_{m+n}(\zC):X^*KX=K\}$。
+(a) 若 $A\in S_K$，证明 $A^{-1}$ 存在，且 $A^{-1},A^t,\overline A,A^*$ 均在 $S_K$ 中。
+(b) 若 $A,B\in S_K$，证明 $AB\in S_K$。$kA$ 或 $A+B$ 是否仍在其中？
+(c) 对 $K=\begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix}$（尺寸为 $2m$）讨论类似问题。
+
+\zProb{2.30} 设 $A,C$ 分别为 $m$ 阶、$n$ 阶矩阵，$B,D,E$ 的尺寸相容。
+(a) 证明
+\[
+\det\begin{pmatrix}A&B\\0&C\end{pmatrix}
+=\det\begin{pmatrix}A&0\\D&C\end{pmatrix}=\det A\det C.
+\]
+(b) 计算
+\[
+\det\begin{pmatrix}I_m&0\\0&I_n\end{pmatrix},\
+\det\begin{pmatrix}0&I_m\\I_n&0\end{pmatrix},\
+\det\begin{pmatrix}I_m&B\\0&I_n\end{pmatrix}.
+\]
+(c) 求 $\det\begin{pmatrix}0&A\\C&E\end{pmatrix}$ 的公式（零块为 $m\times n$）。
+
+\zProb{2.31} 设 $S=(s_{ij})$ 是反序单位矩阵，即当 $i+j=n+1$ 时 $s_{ij}=1$，否则为零。证明 $S^{-1}=S^t=S$，并求 $\det S$ 及 $SAS$，其中 $A=(a_{ij})\in M_n(\zC)$。
+
+\zProb{2.32} 设 $A,B,C,D$ 分别为 $m\times p,m\times q,n\times p,n\times q$ 矩阵，且 $m+n=p+q$。证明
+\[
+\det\begin{pmatrix}A&B\\C&D\end{pmatrix}
+=(-1)^{mn+pq}\det\begin{pmatrix}D&C\\B&A\end{pmatrix}.
+\]
+特别地，若四块均为同阶方阵，则两个行列式相等；若 $A$ 为方阵、$x$ 为列向量、$y$ 为行向量，则
+\[
+\det\begin{pmatrix}A&x\\y&1\end{pmatrix}
+=\det\begin{pmatrix}1&y\\x&A\end{pmatrix}.
+\]
+一般是否有 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det\begin{pmatrix}A&C\\B&D\end{pmatrix}$（假设尺寸相容）？
+
+\zProb{2.33} 设 $A,B,C,D\in M_n(\zC)$。若 $\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 的秩为 $n$，证明
+\[
+\begin{vmatrix}\det A&\det B\\\det C&\det D\end{vmatrix}=0.
+\]
+此外，若 $A$ 可逆，证明 $D=CA^{-1}B$。
+
+\zProb{2.34} 设 $A,B,C,D\in M_n(\zC)$，$M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$。
+(a) 若 $CD^t=DC^t$，证明 $\det M=\det(AD^t-BC^t)$。
+(b) 若 $CD^t+DC^t=0$ 且 $D$ 可逆，证明 $\det M=\det(AD^t+BC^t)$。
+(c) 举例说明若 $D$ 奇异，(b) 可能不成立。
+(d) 对 (c) 所构造的例子验证 $(\det M)^2=(\det(AD^t+BC^t))^2$。
+
+\zProb{2.35} 设 $A,B,C,D\in M_n(\zC)$。
+(a) 若 $A$ 可逆，证明
+\[
+\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det A\det(D-CA^{-1}B).
+\]
+(b) 若 $AC=CA$，证明左端等于 $\det(AD-CB)$。
+(c) (b) 右端中的 $B,C$ 可否交换？
+(d) 去掉 $AC=CA$ 后，(b) 是否仍成立？
+
+\zProb{2.36} 考察 $M_2(\zR)$。
+(a) 一般是否有 $\det(A+B)=\det A+\det B$？
+(b) 若 $A\ne0$，$B_1,\ldots,B_4\in M_2(\zR)$，且 $\det(A+B_i)=\det A+\det B_i$（$1\le i\le4$），证明 $B_1,\ldots,B_4$ 在实数域上线性相关。
+
+% NEXT-PROBLEM: 2.37
 \backmatter
 \chapter{第1章提示与答案}
 % 原书页121--125，PDF页140--144；中文重述与补充核算。
@@ -502,5 +818,146 @@ f_o(x)=\tfrac12(f(x)-f(-x)).
 \]
 二者连续，分别为偶、奇函数，且 $f=f_e+f_o$。同时具有奇偶性的函数满足 $f(x)=-f(x)$，只能为零函数，因此交集为零，所求直和成立。
 
-% NEXT-ANSWER: 2.1
+\chapter{第2章提示与答案}
+% 原书第133--139页，PDF第152--158页；中文整理与独立核算。
+\zAns{2.1} 第一个沿首行展开得 $-48$。第二个将第二、第三行分别减去第一行，得到关于 $x$ 的一次式 $-12(x+4)$。第三个展开并合并同次幂，得
+\[
+x^{13}+x^{17}-x^{11}-x^{19}=-x^{11}(1-x^2)(1-x^6).
+\]
+原书答案第133页所列指数应以题面展开结果为准。
+
+\zAns{2.2} 记同型 $k$ 阶行列式为 $D_k$。沿末行展开得 $D_k=D_{k-1}+D_{k-2}$，其中 $D_0=D_1=1$。故 $D_2=2,D_3=3,D_4=5,D_5=8$。原书第133页答案写为 $6$，据递推式修正为 $8$。
+
+\zAns{2.3} 末三行均处于由前两个标准行向量生成的二维空间中，因此线性相关，行列式为零。
+
+\zAns{2.4} 第一式交换两个二列块的符号为 $(-1)^4=1$，结果为 $(a_1b_2-a_2b_1)(a_3b_4-a_4b_3)$。第二式同时以顺序 $(1,4,2,3)$ 重排行列，行列式不变，得到两个二阶对角块，结果为 $(a_1a_4-b_1b_4)(a_2a_3-b_2b_3)$。
+
+\zAns{2.5} 倒序排列六列后成为下三角矩阵。倒序排列的逆序数为 $6\cdot5/2=15$，故原行列式为 $-a_1a_2a_3a_4a_5a_6$。
+
+\zAns{2.6} (a) 从第 $j$ 列减第 $j+1$ 列，按 $j=1,\ldots,n-1$ 的顺序进行，得到前 $n-1$ 列仅在第 $j,j+1$ 行有非零元 $p_j-a,b-p_{j+1}$，末列为 $(a,\ldots,a,p_n)^t$。沿末列展开即得
+\[
+\Delta_n=p_n\prod_{j<n}(p_j-a)
++a\sum_{i=1}^{n-1}\prod_{j<i}(p_j-a)\prod_{j>i}(p_j-b).
+\]
+乘以 $b-a$ 后利用乘积差的望远镜恒等式，即得 $bf(a)-af(b)$。
+(b) 令 $b=a$，上式直接成为所求公式。等价形式为 $f(a)+a\sum_{i=1}^n f_i(a)$。
+(c) 在 (b) 中将公共非对角元取为 $b$、全部 $p_i$ 取为 $a$，得 $(a-b)^{n-1}(a+(n-1)b)$。
+
+\zAns{2.7} 行列式是关于 $a_j$ 的交替多项式，故被各因子 $a_j-a_i$ 整除。两边总次数均为 $n(n-1)/2$，而单项式 $a_1^0a_2^1\cdots a_n^{n-1}$ 的系数均为 $1$，故恒等。取 $a_j=j$，得 $\prod_{j=2}^n(j-1)!=\prod_{k=1}^{n-1}k^{n-k}=(n-1)(n-2)^2\cdots2^{n-2}$。
+
+\zAns{2.8} 记行列式为 $D_n$，沿末行展开得 $D_n=(a+b)D_{n-1}-abD_{n-2}$，初值 $D_0=1,D_1=a+b$。由归纳或等比数列求和，$D_n=\sum_{k=0}^na^{n-k}b^k$。若 $a\ne b$，即为题给式；若 $a=b$，则为 $(n+1)a^n$。
+
+\zAns{2.9} 在行列式展开中只有主对角项与长度为 $10$ 的循环项可能非零，后者贡献为 $-10^{10}$，故特征多项式为 $\lambda^{10}-10^{10}$。
+
+\zAns{2.10} 在 $\lambda I-A$ 中，前 $n-1$ 行仅有对角元 $\lambda$ 和上副对角元 $-1$。沿末行展开，第 $j$ 列代数余子式为 $\lambda^{j-1}$（$1\le j\le n$），因此行列式为 $\sum_{j=1}^{n-1}a_{j-1}\lambda^{j-1}+(\lambda+a_{n-1})\lambda^{n-1}$，即所求式。
+
+\zAns{2.11} 按排列展开行列式，再对每个乘积用求导法则，将各项按被求导的列重组，即得公式。在 $t=0$ 时，第 $j$ 项是单位矩阵的第 $j$ 列替换为 $A$ 的第 $j$ 列所得行列式，等于 $a_{jj}$。求和得 $\operatorname{tr}A$。
+
+\zAns{2.12} 将首列为 $-1$ 的行乘 $-1$，使首列均为 $1$，只改变行列式的符号。再从其余每行减去首行，所得各行元素均为偶数，从这 $n-1$ 行各提出因子 $2$，即得整除性。
+
+\zAns{2.13} 由列多线性，
+$\det(A+B)=2^3\det(a+b,r_2,r_3,r_4)=8(4+1)=40$。四列完全倒序含 $6$ 个逆序，故 $\det C=5$。
+
+\zAns{2.14} (a) $\det A=\det A^t=\det(-A)=(-1)^n\det A$，奇数阶时必为零。(b) $(\det A)^2=\det(-I)=(-1)^n$，实数平方不可能为 $-1$。(c) 不成立，例如任意阶 $A=iI$。
+
+\zAns{2.15} 由 $(\det A)^2=1$ 与负号条件知 $\det A=-1$。利用 $A+I=A(I+A^t)$，得 $\det(A+I)=-\det(I+A^t)=-\det(A+I)$，故为零。
+
+\zAns{2.16} 同阶方阵满足 $XY=I$ 时均可逆，因而 $YX=I$。对 $ABCD=I$ 取 $X=ABC,Y=D$，得 $DABC=I$；依次循环移项即可。
+
+\zAns{2.17} 利用 $A^3=2I$，
+\[
+B=A(A+2I)(A-I).
+\]
+$A$ 可逆；$(A-I)(A^2+A+I)=I$，且 $(A+2I)(A^2-2A+4I)=10I$。故在实、复数域上这三个因子均可逆，$B$ 可逆。原书第134页的第二个因式分解系数需为 $-2A$ 而非 $-4A$。
+
+\zAns{2.18} 对 $A$ 的第三行减去前两行的 $a,b$ 倍，即得
+\[
+A^{-1}=\begin{pmatrix}1&0&0\\0&1&0\\-a&-b&1\end{pmatrix}.
+\]
+$B$ 可逆当且仅当 $a\ne0$。方程 $Bx=y$ 给出 $x_2=y_1,x_3=y_2,x_4=y_3,x_1=(y_4-by_1-cy_2-dy_3)/a$，这与消元所得一致，故
+\[
+B^{-1}=\begin{pmatrix}-b/a&-c/a&-d/a&1/a\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}.
+\]
+当 $a=0$ 时无逆矩阵。
+
+\zAns{2.19} 设 $N$ 为上副对角线全为 $1$ 的移位矩阵，则 $U=I+N+\cdots+N^{n-1}$，且 $N^n=0$。因此 $U^{-1}=I-N$。三阶情形为 $\begin{pmatrix}1&-1&0\\0&1&-1\\0&0&1\end{pmatrix}$。
+
+\zAns{2.20} 令 $L$ 为下三角全一矩阵，则 $A=LL^t$，$L^{-1}=I-N^t$（$N$ 为上移位矩阵）。故 $A^{-1}=(I-N)(I-N^t)$，其主对角元前 $n-1$ 个为 $2$、末项为 $1$，两条副对角元为 $-1$，其余为零。$n=1$ 时为 $(1)$。
+
+\zAns{2.21} 记全一矩阵为 $J$，所给矩阵为 $J-I$。在全一向量方向上的特征值为 $n-1$，在坐标和为零的子空间上的特征值为 $-1$，故行列式为 $(-1)^{n-1}(n-1)$。当 $n>1$ 时，利用 $J^2=nJ$ 验证
+\[
+(J-I)^{-1}=-I+\frac{J}{n-1}.
+\]
+对角元为 $(2-n)/(n-1)$，非对角元为 $1/(n-1)$。$n=1$ 时不可逆。
+
+\zAns{2.22} 由 $Ax=y$ 得 $x_{i+1}=y_i/a_i$（$i<n$）及 $x_1=y_n/a_n$。因此逆矩阵仅在 $(i+1,i)$ 处有 $1/a_i$，在 $(1,n)$ 处有 $1/a_n$，其余元素为零。
+
+\zAns{2.23} 逐块相乘验证，两者分别为
+\[
+\begin{pmatrix}A^{-1}&-A^{-1}BC^{-1}\\0&C^{-1}\end{pmatrix},
+\qquad
+\begin{pmatrix}I&-X&XZ-Y\\0&I&-Z\\0&0&I\end{pmatrix}.
+\]
+第二式中的乘法顺序不能任意交换。
+
+\zAns{2.24} 对每个 $i$，令 $\{j,k\}=\{1,2,3\}\setminus\{i\}$，定义 Lagrange 多项式 $\ell_i(t)=(t-a_j)(t-a_k)/((a_i-a_j)(a_i-a_k))$。因为 $\ell_i(a_s)=\delta_{is}$，$V^{-1}$ 的第 $i$ 行正是 $\ell_i$ 的升幂系数：
+\[
+\frac{(a_ja_k,-(a_j+a_k),1)}{(a_i-a_j)(a_i-a_k)}.
+\]
+这也给出了全部九个逆矩阵元素。
+
+\zAns{2.25} $M$ 可逆蕴含 $A,B$ 均满列秩，所以 $A^*A,B^*B$ 均正定可逆。题给右端左乘 $M$ 得对角块为 $I_p,I_q$、非对角块为零（$B^*A=(A^*B)^*=0$），故为逆矩阵。
+
+\zAns{2.26} 令 $T=B^{-1}-A^{-1}$。由于 $(A-B)A^{-1}=BT$，有
+\[
+(A-B)\big(A^{-1}+A^{-1}T^{-1}A^{-1}\big)
+=I-BA^{-1}+BA^{-1}=I.
+\]
+取首式中 $A=I,B=-A_0$ 即得第一条特例。又 $(I+A)^{-1}+(I+A^{-1})^{-1}=I$，取行列式得 $1$。
+
+\zAns{2.27} \textbf{勘误：}原式一般不成立。例如标量 $A=1,B=2$ 时，右端的实部为 $1/3$，而左端实部为 $1/5$。正确恒等式为
+\[
+(A+iB)^{-1}
+=B^{-1}A(B+AB^{-1}A)^{-1}
+-i(B+AB^{-1}A)^{-1}.
+\]
+令 $T=B+AB^{-1}A$。由于 $(A+iB)(B^{-1}A-iI)=AB^{-1}A+B=T$，右乘 $T^{-1}$ 即得正确公式。
+
+\zAns{2.28} 由 Hermitian 条件 $AB=B^*A^*$、$CD=D^*C^*$，并对题设等式取共轭转置，得
+\[
+\begin{pmatrix}A&B^*\\C&D^*\end{pmatrix}
+\begin{pmatrix}D&-B\\-C^*&A^*\end{pmatrix}=I_{2n}.
+\]
+两个方阵乘积为单位矩阵，故反序乘积也是单位矩阵。比较其左上块即得 $DA-BC=I$。
+
+\zAns{2.29} (a) $K$ 可逆，故由行列式得 $A$ 可逆。移项得 $(A^{-1})^*KA^{-1}=K$。因 $K$ 为实矩阵，取共轭知 $\overline A$ 也保持 $K$；再对原等式取逆，利用 $K^{-1}=K$ 得 $AKA^*=K$，所以 $A^*$ 保持 $K$，进而 $A^t$ 也保持 $K$。
+(b) $(AB)^*KAB=B^*KB=K$。$kA\in S_K$ 当且仅当 $|k|=1$。和一般不保持，例如 $I+I=2I$。
+(c) 第二个 $K$ 实且满足 $K^{-1}=-K$，同样的计算成立；(a)(b) 的结论不变。
+
+\zAns{2.30} (a) 由行列式排列展开，非零项只能分别选择两个对角块内的列，所以分解为两个行列式的乘积。(b) 第一、第三式为 $1$；第二式对应长度分别为 $m,n$ 的列块交换，共 $mn$ 次相邻交换，故为 $(-1)^{mn}$。(c) 将两个列块交换后得到块下三角矩阵 $\begin{pmatrix}A&0\\E&C\end{pmatrix}$，所以原行列式为 $(-1)^{mn}\det A\det C$。
+
+\zAns{2.31} $S$ 将坐标顺序反转，实施两次恢复原顺序，故 $S^2=I$，且 $S^t=S$。对应排列有 $n(n-1)/2$ 个逆序，故 $\det S=(-1)^{n(n-1)/2}$。$SAS$ 的 $(i,j)$ 元为 $a_{n+1-i,n+1-j}$。
+
+\zAns{2.32} 交换两行块需 $mn$ 次相邻行交换，交换两列块需 $pq$ 次相邻列交换，故符号为 $(-1)^{mn+pq}$。两个特例分别使指数为 $2m^2$ 与 $2m$，均为偶数。末问一般否：取 $A=\operatorname{diag}(1,2),D=I_2,B=E_{12},C=E_{21}$，用 Schur 补计算，原式为 $1$，交换 $B,C$ 后为 $0$。
+
+\zAns{2.33} 将秩为 $n$ 的 $2n$ 阶矩阵作满秩分解 $M=\begin{pmatrix}P\\Q\end{pmatrix}(R,S)$，其中 $P,Q,R,S$ 为 $n$ 阶矩阵。因此 $A=PR,B=PS,C=QR,D=QS$，由行列式乘法性即得 $\det A\det D=\det B\det C$。若 $A$ 可逆，左乘可逆块矩阵 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，得到块上三角矩阵，秩为 $n+r(D-CA^{-1}B)$，从而 $D=CA^{-1}B$。
+
+\zAns{2.34} (a) 当 $D$ 可逆时，将 $M$ 右乘 $\begin{pmatrix}D^t&0\\-C^t&I\end{pmatrix}$，得到块上三角矩阵，其对角块为 $AD^t-BC^t,D$。取行列式并约去 $\det D$ 即得。若 $D$ 奇异，先取可逆 $P,Q$ 使 $PCQ$ 为对角的秩标准形，令 $M'=\operatorname{diag}(P,P)M\operatorname{diag}(Q,Q^{-t})$（也可只左乘下行块的 $P$）。变换保持 $CD^t=DC^t$，且两边行列式同乘相应非零因子。此时下左块对称，用 $D'+\varepsilon I$ 逼近 $D'$，条件仍成立，取避开有限个根的 $\varepsilon\to0$ 即得。
+(b) 类似地右乘 $\begin{pmatrix}D^t&0\\C^t&I\end{pmatrix}$，得到对角块 $AD^t+BC^t,D$；约去 $\det D$。
+(c) 取一阶块 $A=D=0,B=C=1$，则条件成立而 $\det M=-1$，$\det(AD^t+BC^t)=1$。
+(d) 上例两边平方均为 $1$。此例仅验证题目要求的特例。
+
+\zAns{2.35} (a) 左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，其行列式为 $1$，再用块三角行列式公式。
+(b) 当 $A$ 可逆时，$A$ 与 $C$ 可交换，故 $\det A\det(D-CA^{-1}B)=\det(AD-CB)$。奇异时以 $A+\varepsilon I$ 替换 $A$，保持交换条件，避开使其奇异的有限个 $\varepsilon$，利用行列式连续性令 $\varepsilon\to0$。
+(c) 否。取 $A=C=\begin{pmatrix}1&-1\\0&0\end{pmatrix}$，$B=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，$D=\operatorname{diag}(1,0)$，则 $\det(AD-CB)=0$，而 $\det(AD-BC)=1$。
+(d) 否。取 $A=\operatorname{diag}(1,2),D=I_2,C=E_{12},B=E_{21}$，由 (a) 原式为 $1$，但 $\det(AD-CB)=0$。
+
+\zAns{2.36} (a) 否，取 $A=B=I_2$，左端为 $4$，右端为 $2$。
+(b) 设 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，$B_i=\begin{pmatrix}w_i&x_i\\y_i&z_i\end{pmatrix}$。展开题设等式得
+\[
+dw_i-cx_i-by_i+az_i=0.
+\]
+因 $A\ne0$，上述条件是关于四个矩阵元素的一个非零齐次线性约束，其解空间维数为 $3$。四个 $B_i$ 均位于其中，故线性相关。
+
+% NEXT-ANSWER: 2.37
 \end{document}
