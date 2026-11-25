@@ -2147,3 +2147,37 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 以上为全文或关键段落读取；MiStar2OfFamilies、MiStar2AtRealisationStatement 由搜索片段定位，不视为证明体全部验收。经典有限维单射满射、赋值 v_w(1)=0、域嵌入单射直接引用。I 终端逻辑归约完成，II/V 条件式推进，III/IV 未整体闭合，H 未无条件证明。下一步优先核验实际 JointCondition/PairForm/AnchorPairs 与 wire4F 的 pkg 供给，保留此前共享格/测度识别待审；不再重复阈值最大值传递。第211章证明项隔离与独立 Lean 内核重放未执行。
 
 编译：本轮实际容器 `command -v xelatex; command -v latexmk` 返回 /usr/bin 下工具，/mnt/data 无完整工程，git ls-remote 上游 DNS 解析失败（退出128）。连接器当前仅有读取、下载、重跑既有作业等 workflow 工具，无 dispatch；不能宣称全工程编译或最新 PDF/log 推送。现有工作流及定时配置未修改。
+
+## v0.173 — 联合周期、非零评价锚与实际除法包（2026-11-25）
+
+基线 `57aeea6302fbcafa212d69bbce7cab77a03744c1`。按终端反向工作单，原第708章正文 [fe9ca86](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/fe9ca8612fe6a74f2d2650cb469de1ae899e028e)，再精确校正 FamilyRatioCondition 参数 [4f4bc18](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/4f4bc187fd9f11b2ce73f0a48093f1d565e1b477)，最终正文 blob `f5e1f733b4d0977c3c183ce9705e36a27a8e03a5`。四项证明接口及 PairForm、III/IV 共享切口；原8章、154个唯一标签，不新增文件或编号章。
+
+- prop:unitratio-local-708：UnitRatio 的 (x/y)^N=q∈Q× 及有理素因子支持 S；σ(a)=x/y 时 a^N=q，指定 w 不含 S 中素数，局部 DVR 中 q 为单位，Nv_w(a)=0，故 v_w(a)=0。不需要非分歧，不从复模长推局部单位。
+- thm:joint-link-rel-708：m=2n+2、k=n+1；LinkCommutes 给 S、r>0、s≠0；A_t=cTop(k)、B_t=cBot 均非零。U=S⁻¹、r*=r⁻¹、c_t=s A_t/B_t；FamilyRatioCondition 的 UnitRatio 精确参数 A_t/B_t、A_mu0/B_mu0，qPrime_alt(W,t) 的支持由 FamilyServedCondition 排除指定素位。LinkSurjective 给 G0，LinkDescends 给 G；p(phi0)=A_mu0 L_mu0(Uphi0,G0)/B_mu0。原两项系数关系以 alpha/B_mu0、alpha'/B_t 送 MainX，LinkVanishes 供给消失并识别底层，消去非零 B 得所有 y,v 的 d.Rel。共同 z 来自 FamilyAllConditions，hPin 原样保留；MainX 来自 seesawTransportRelations_of_familyLaws (CuspRapidDecay, HarishChandraModules)。仍需核验 FamilyAllConditions、FamilyServedCondition 与 MainX 的真实供给。
+- thm:eval-anchor-nonzero-708：四项真实评价前提下 j(T)=[conj(ev_t(T))] 为共轭线性双射（L² 等价类、零核、满射）；配对用 phi=conj(j(T))，值 <j(T),PuFun(C)>。PuNZ 的实际非零列经 s_Cu、eCu、colPin、Pu_eq 与 eHH 给 P≠0；取 j(T0)=P，b0=||P||²>0。真实四项全局评价前提尚需核验，不能从 PuNZ 推出评价满射。PairForm 的公共 l：若张量非零比例不存在，则任何非零合格行经 unit_vector_rows_conjugate_alt 产生矛盾，所以全部合格行为零，统一取 l=1；不从零行推出张量比例。kappa=conj(u_S kappa_S) l≠0，保留 inner_join、seeDef、seeEval 真实运输。
+- prop:wire4f-uniform-package-708：c0=c0F(Csz,Cc,CYL,Ct)，d0=2+9max(Cd,0)，ce=ceF(C,Ce,d0,c0)；Cpkg=max(0,50c0+10,60ce)，M=max(x1,x2,x3,x4,x0F(eps,Ct,Cc,CH,ce))。同一 ra,hd、hPA、hP 与 ra.pass 构造 primitivePackage；miStar 亦进入 hP，不仅 adm13。真实族参数等式将阈值送到单点，arithClause_rec 给 lam0,Sw,C1,H,dg、整除与 ArithAt；inpAt_of_alt 由 inEta3_num、RowsU、DivisionInputsWithoutNorm.ofRows、toDef、toDivInputs0R 生成同一 I 的输入，ptK_of_real_alt 经 zs/s0/s1/col、brTied_of、dcPt_move、hkap、fixedScale_tied 交 pkg_of_rowsK_alt，保留 tupTie/evTie/wuTie。未独立验收 arithClause_rec 的数值界与 hd 的逐字供给。
+- III/IV 共享切口：MainConclusion.everyCharacter_of_row 的同一 Row0b h 填 OpenLiteratureStatements 第一、第三字段，第二为 recTExists；RowSrc → galoisRepresentations_of_thetaLift(tLiftK) → galoisLocalGlobalStrong_of_geometry_lift(geoOne_holds,tLiftK)。VwinOfRow → automorphic_window_of_inputs(OpenImageCondition.mk h,baseChangeN,h)。因此优先验收 geoOne、tLiftK、局部全局相容，不将 II/V 的条件式进展计作 III/IV 完成。
+
+### 实际读取固定上游（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/Wire4F.lean | 4c6a6c9aad66a5ee0f891a61eeaccd6e2102e469 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/JointOfFamAllQ.lean | 44f4291ace78e4c83245a488b4086d89aa6b3e89 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/AnchorPairs.lean | 2ce154cfb773de5a8b901f23365ae5b2f7e35264 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RelOfLinks.lean | af6ab2da05a81d542fae504577480e4efcdb2172 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/PairForm.lean | a391db722eade630cf8fc3198c6674dbf2fa5aee |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/PtKOfReal.lean | 5d066abf4739477ad6edb478b5451e5742a8e228 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/InpAtOf.lean | 409c1c538dbd31ca9cd8ed0aa0b604c16aac0fdc |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/FamAllQ.lean | 5e329096f1be5d8c25440e70f36f0f3799310f0c |
+| Development/AbelianVarietyTheory/Definitions/LatticeFrames/UnitRatio.lean | 220b0ce44e9dda7a1238d2b81e9bc587492beae1 |
+| Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ValuationEqZeroOfRootOfSUnitRatio.lean | d541a8b3a5d04949578e0c777a522c05923351c8 |
+| Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/TranslatedEvaluationRowsConjLinearBijection.lean | 517824c5711cec2ed4ad7e6506a8d80ba8142780 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean | f769999ac5e49241993e5efbf81e4d2cded18acd |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GaloisRepresentationsOfThetaLift.lean | 869a5e68fcff90c1ee29a6dae75594ed8a59ada9 |
+| Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean | ee340012ab19713a8acfecf8adc6a331cbc2f1a4 |
+| Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean | 4cba179acd45ac08d3cad21f51c9b9d62715a9a4 |
+
+全文或关键段落实际读取；PairingL2.lean 路径404，已改读实际 PairForm.lean，不计入读取。经典局部 DVR 赋值、有限维线性代数、Hilbert 内积正性直接引用。下一轮优先验收 Row0b 的 geoOne/tLiftK 与 FamilyAllConditions 的真实来源，而非继续重复接合；arithClause_rec 与 hd 先在原稿定位已有数值证明。I 仅逻辑归约，II--V 未整体闭合，终端 H 未由本稿无条件证明；未执行独立 Lean 内核重放、第211章证明项隔离。
+
+编译本轮实际容器检测：/usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无工程；git ls-remote 上游 DNS 解析失败（退出128）。未取得全文工程，未编译 PDF/log，未宣称推送编译产物；工作流与定时配置未修改。
