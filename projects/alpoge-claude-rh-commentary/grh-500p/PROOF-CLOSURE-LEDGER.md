@@ -1917,3 +1917,31 @@ TopShape.shape_closed_link_n_of_green → selection_closed_of_wu_decay_alt → f
 另外通过固定源搜索确认 iUnfoldAll_of、MultPoly_holds、BesselMapUniqGap 等调用位置，未将搜索片段当作完整证明体。RightInvOfLattice 全文件请求曾发生远端断开；后续应重试核对。
 
 编译：本轮实际执行 command -v xelatex/latexmk，均存在；git ls-remote 报 Could not resolve host: github.com，不能获取完整工程。原工作流仍构建并保存 artifact，不宣称最新 PDF 编译或推送成功；不新增 PDF 路径、未改自动化。Lean 内核及独立复核未执行。
+
+## v0.166 — 主链 IUnfold、MultPoly 与 InHHC 实际接合（2026-11-25）
+
+基线 `51d36555857cacc0ed2db24dce4cb213980e2243`。遵循 v0.164 工作单，在原第708章回填三个已经确认属于 FinXC 调用链的证明接口；不新增文件或编号章。正文 [73def6d](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/73def6d3d8802c6d450679bb13f847ee514f1a54)，回读 blob `48dfd34a667b4767b2f9b5f1dac27b97527d0e7f`，新增6722字符，8章保持、121个唯一标签、新增交叉引用及环境配对静态检查通过。
+
+- prop:scompact-source-cover-708：完全沿 RightInvOfLattice.sCompact_of 的实际 FinLevi、ClassFin、NOCocompact、NDenseAt 组装。K=x_u K2 x_u⁻¹；有限 Levi 双陪集代表 r_j，先除有理 Levi γ，再以有限位强逼近选 ν，最后以 NOCocompact 选 η（η_f∈K），得 (γνη)⁻¹s∈C_N H∞ × (K ⋃_j r_j K)。不以抽象 Godement 紧性替代真实子群与格识别。SinfSection 可复用原可测截断，前提是实际乘积 Haar 识别；ColBound 取有限列代表算子范数最大值，保留列连续性与酉等变。
+- prop:tau-trans-source-708：同一有限位格子对象，B_v(x)=g_v B_v(x')；经典 Gram 行列式及外幂奇异值界，取 1/(2fj) 次幂、下确界及 min(1/2,·) 截断，精确 tau1(x)≤tau1(x(g,1))L(g)^(1/f)。签名矩阵给 L≥1；q_max≥1 时 N1≥4n²，全部正定时 L=1，保留紧分支。复用前章乘重定理得 |A| C_Om / min_CC(tau1)^(4n²f) × L^N1（非空 CC）。LatCount、ReductionTau、DistTri 和实际 OmCover 坐标识别仍保留，未宣称格点计数已证明。
+- thm:pser-convolution-inhh-708：FundBridge 直接从指定 fund_spec 识别，不另换基本域；折叠给绝对收敛、可测、L²、代表独立。原始 ph∈L¹（不是紧截断 α），A(y)=Σ|Φ_T(δy)|，Tonelli 及商右不变性得 ∫_F∫|ph(z)|A(y(z,1))=||ph||₁ Q；有限积分允许交换复级数，坏集经可数平移提升至环境 Haar a.e.；有限位 e=1_K2 conj(χ2)/μf(K2)，右角色给逐点再生。弱积分规范下，任意有限测度 B 的绝对界 ||ρ||₁ μ(B)^(1/2)||w||₂ 给 Fubini，指标函数测试及 σ 有限性识别 a.e. 卷积，进而 Rph[P]=Re[P]=[P]。对应 InHHLeaf.step_sub/fix_of/pserRph_holds 和 InHHCut.pser_Re/inHH_of；保留实际 R/Rph/Re 规范和双侧 Haar，不把任意符号卷积当作源算子。
+
+经典输入直接引用：外幂奇异值乘积及 Gram 恒等式、Fubini/Tonelli、Cauchy–Schwarz、商 Haar 积分（G. B. Folland, A Course in Abstract Harmonic Analysis, 2nd ed., 2015, Ch.2）。只重构其具体参数适用与传递，不重复整个经典理论。
+
+### 固定源实际读取（路径相对于 src/Formalism/LocalToGlobal/SiegelLatticeTheory）
+
+| 路径 | blob |
+|---|---|
+| HaarTransversals/UnitaryHaarProducts/RightInvOfLattice.lean | 6bb9018fc9eea5ed616f7f62e502e6dfef0831b7 |
+| HaarTransversals/UnitaryHaarProducts/IUnfold.lean | 20deb3e16218dce2763358c37fd9e8bde3258d8c |
+| ClosedVolumeStatements/WuDefiniteHolds.lean | dc12d0dd4df0153eb625e2b12a9be8f0d7ff609c |
+| HaarTransversals/UnitaryHaarProducts/InHHFinal.lean | bdd9d13081c9ad1081919a4e981af96a2f8efb5e |
+| HaarTransversals/UnitaryHaarProducts/InHHLeaf.lean | 75897edaa6ba56bab0e0d8350ecd4f5e1fac569b |
+| HaarTransversals/UnitaryHaarProducts/InHHDef.lean | 506b5e4a26907573bc2bcc7a5b349a33fcc6fb3b |
+| HaarTransversals/UnitaryHaarProducts/InHHCut.lean | 7ead8c1bf99029cef1a4ce5384a206b76ecaa2f0 |
+
+搜索确认实际下级调用：UnipFinal.noCocompactC_holds → latStepC_holds；SlabNDensePf.nilradical_strong_approximation；LevelSubgroupProperties.LatCount_holds → lattice_count_all；SCompact.omCover_holds。未将搜索片段当作已完整读取的证明体。
+
+剩余：I 逻辑归约完成，II/V 的 FoldOK/InHHC 传递接合推进，真实 ClassFin、NOCocompactC、NDense、LatCount、ReductionTau 等供给仍待核查；FinXC 的 NeatKu、HHX、IotaKer、VolPos 仍须原对象识别；III/IV 的 Row0b、RecTExists、VWin 未整体闭合。继续按最短终端回链，不扩写未确认分支。第211章证明项隔离、独立 Lean 内核重放未执行。
+
+编译实测：本地 xelatex/latexmk 均存在，git ls-remote 再次返回 Could not resolve host: github.com；未取得完整工程，未编译 PDF。现有 GitHub Actions 配置保持，编译产物尚未确认，不创建新 PDF 路径或宣称二进制已上传。原自动化配置未修改。
