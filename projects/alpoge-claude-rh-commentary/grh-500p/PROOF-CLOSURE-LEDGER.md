@@ -2083,3 +2083,36 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 以上读取全文或关键段落；采用经典双曲分解、正交商、有限维线性代数及正定格自同构有限，不重证一般理论。下一步优先检查已确认的 CovPerp、Mahler、NCover、Avg、实际格恢复与 VolPosC，并把 FinXC 送回 ComplementCountFamily，不继续任意扩写 NLam。I 逻辑归约完成，II/V 有实际传递推进；III/IV 未闭合，H 未无条件证明。未执行 Lean 内核重放或第211章依赖隔离。
 
 编译本轮实际运行 command -v xelatex/latexmk 均存在，/mnt/data 无工程，git ls-remote 返回 Could not resolve host: github.com（退出128）。现有工作流未修改，不能宣称新 PDF/log 编译或推送。定时配置未更改。
+
+## v0.171 — VolPos、CovPerp 与 FinXC 到 adm13 的真实族传递（2026-11-25）
+
+基线 `1783cae88feb6066f0f6239c85326dd4ea4a4291`。继续按第548章终端反向工作单，仅补 FinXC 实际输入及上游真实输出；原第708章正文 [b425614](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b4256143986b81a2c70abefd0c8d0d96b1a9984a)，blob `734d71faa2085f3ac13ebdd1bf9a546307c0a126`，新增6553字符，原8章不变，144个唯一标签，新增交叉引用及环境配对静态检查通过。不新增文件或编号章。
+
+### 实质性重构
+- prop:volpos-fund-source-708：NOinf 可数子群、IsSFund、实际 muN 支撑及左不变、有限测度覆盖 C 下，假设 FN 零测度会由可数平移覆盖推出整个非零 Haar 测度为零。有限性用 P_gamma=C∩gamma⁻¹FN、Q_gamma=FN∩gamma C，左不变给同测度，基本域唯一性给 P_gamma 两两不交，故 0<muN(FN)≤muN(C)<∞。Hinf 紧性与非零 Haar 给 0<muH(Ginf)<∞，K2 的正有限体积由 LevelSubgroupNormalized；源 Full.volN=volK2·muN(FN).toReal，volH=muH(univ).toReal。避免对无限扩展实数直接取 toReal 当正数。NOCofiniteC 复用幺幂紧覆盖，HFiniteC 来自 SCompact.hFinite_holds。Avg 的不同算术交子群仍需实际识别，不混同 NOinf。
+- thm:covperp-trace-transfer-708：实际 Transp 给 CM 坐标 A_v、签名 J_v 和绝对迹因子2。S=O_E^n∩W^perp 饱和，M=A(S) 是真实实张成中的欧氏满格。非零 z∈M* 的整数泛函经无挠自由商延拓，再由绝对不同理想的迹对偶表示 d。统一 D·d_E⁻¹⊂O_E，c1 J⁻¹ 整，c=Dc1；u0=conj(dJ⁻¹)^t，cu0∈L，2JA(u0)−z 正交于 M，故 2A(u0)−Jz∈W 的实扩张。u0 不在 W，否则 z=0。原 W 覆盖半径 rho 与长向量 t 条件给 t≤rho+(c/2)||z||₂，2rho≤t ⇒ lambda1(M*)≥t/c。直接引用 Banaszczyk 1993 欧氏格转移定理 mu(M)lambda1(M*)≤dim/2，得到实际坐标覆盖半径≤Nc/(2t)≤(N+1)c/t，N 为环境实维。保留零维情形与因子2。对应 LogBallEstimates.covolume_orthogonal_complement、TransferenceCoverDiv；在真实 Transp 识别下可消去 GeoInf 的独立 CovPerp 假设。其余 CovSpan、ShortIsot、Mahler、NCover、Avg 及实际算术水平仍待验收。
+- prop:finxc-selection-adm13-708：真实 SelectionClosedOfWuDecay 中 jGap、rRows 的 miStar、jOn 三条输入在同一 D3(3,A) 及同一 sel/selS/selI/selJ 下组合。finXC_of 对实际 selS.toSTies 供给 FinX，保持 GapHyp 阈值 b0；rRows 给 a0，jOn 给 y0，Closed.and 先合并外层 epsilon1、K，随后每个 Fm 取 x*=max(a0,b0,y0,sel.1,Fm.x1+1)。x≥x* 对所有 i 保证真实 adm13，得到 ComplementCountFamily，不依 i 另选阈值，不称 x* 对所有 Fm 统一。
+- adm13 的真实内容：存在公共行酉同构 V、每 u 非零 a_u 及列酉同构 U_u，使 Bu_u(phi,F)=a_u besS_u(U_u phi,V F)。实际 MIstar2 的 d.V、d.U 经 RowTie/ColNorm 正比例消去、成对共轭给复线性保范数；非零系数 cj_s(d.a(m(u))*lambda)*kappa，双线性基展开给全空间核等式。besselId_of_joins 再用同一 I、hF 的行等式与列连接 W，取 W∘U，hon 的底层 V0 原像、BuDefQ、sec_iota、besS_conc 逐步替换给最终等式。MIstar2、Tie 实际供给以及 hBR/hDIV 仍待核，不将单纯 FinXC 视为 adm13 的充分条件。
+
+经典引用经公开检索核对：W. Banaszczyk, New bounds in some transference theorems in the geometry of numbers, Math. Ann. 296 (1993), DOI 10.1007/BF01445125；原文 DOI 与欧氏 mu·lambda1≤n/2 的文献摘要/辅助资料核对，未声称重读全篇。数域迹对偶、饱和自由商及 Haar 商积分直接引用，不重复一般理论。
+
+### 本轮实际读取固定源码（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/FinXRowOfGap.lean | 1c7c6747b39a81da1bd3ab5ecbb2cd87ccdfd3f1 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/AdmissibilityClosed.lean | 6ee3b196efdad9d797f0d7051c56914fd9dc0095 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SelectionClosedOfWuDecay.lean | 55129a90ee28157b249146f297a1b55423f13110 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/AdmissibleOfTransported.lean | d174013e62e8d4875bc17a1233c1b231a18e6ae8 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/FullExists.lean | 188dffd968da934eee30641dce487c41f20996f7 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/JoinSISel.lean | a22ca5761fea4f1f672a7c138abc7aa2d7cb25dc |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/JoinSI.lean | 39f4f465e1c2b7b4a4c85b8369ef25e260023aa3 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/AdmissibleOfTransported.lean | 604f6b1ee74e0958056db3f9516deccf34f7e4ba |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/KerJoinS.lean | 7cdbf400afaa3828fb518c78277ea1fd55e0948b |
+| Formalism/SharpRestriction/Divisibility/LocalQuadraticParts.lean | c89c0cac1fccf0ac28b4129f1d8f1ca5b689a265 |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/LogBallEstimates.lean | c244649d1ae078220c44aada249ff0e6996b43d6 |
+| Formalism/PeriodIntegrals/TransferenceCoverRad.lean | 5a0e7c4ffc799f38b24ed0eee2def11dbcd13dc2 |
+
+上述为实际全文或关键段落读取；noCofiniteC、HFiniteC、VolPosC_holds 的供给另由搜索定位，不将搜索片段视为完整验收。下一轮从真正的 kernelJoin、hBR/hDIV 接合及共享实际格识别入手；不再扩展无终端回链的格理论。I 终端逻辑归约完成，II/V 条件式推进，III/IV 未整体闭合；终端 H 未无条件证明。未执行独立 Lean 内核重放、第211章依赖隔离。
+
+编译本轮实际运行 command -v xelatex/latexmk，均为 /usr/bin 下工具，/mnt/data 无工程；git ls-remote 上游返回 Could not resolve host: github.com（128）。未取得全文工程，不能宣称编译或 PDF/log 推送成功。现有工作流及定时配置不修改。
