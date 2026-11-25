@@ -8843,3 +8843,202 @@ Core.j\_cris.bdd、AinfClosedMembershipLimit
 至有限高度的完整对象一致性；
 未独立运行 Lean 内核，终端 $H$
 未获无条件证明。
+
+
+\section{晶体至 de Rham 比较的统一分母与唯一性}
+\label{sec:bk-cris-uniform-548}
+固定上游 7cbf7a0。此节回到
+Core.j\_cris.bdd 的真正构造，
+不再将该字段作为未解释的任意界。
+记 $A=A_{\inf}$、$P=A[1/\ell]$，
+$\xi$ 为真实 Fontaine 核生成元，
+$I=(\xi)P$。用标准 Fontaine 满射
+$\theta:A\to\mathcal O_{C_\ell}$
+及其核 $(\xi)$；这是一项明确的
+经典周期环输入。
+
+\begin{proposition}\label{prop:bk-xi-quot-complete-548}
+对每个 $n\ge0$，$(\xi^n)$ 为
+$\ell$ 饱和理想，$A/(\xi^n)$
+关于 $\ell$ 完备分离，且注入
+$P/I^n$。
+\end{proposition}
+\begin{proof}
+$A$ 为 $\ell$ 进完备整环。
+若 $\xi\mid\ell a$，施加 $\theta$，
+特征零整环中 $\ell\theta(a)=0$，
+故 $\xi\mid a$。归纳：若
+$\xi^{n+1}\mid\ell a$，先写
+$a=\xi b$，消去 $\xi$，再用
+$n$ 次结论。因此对每个 $n$，
+$\xi^n\mid\ell a$ 蕴含
+$\xi^n\mid a$。迭代给局部化注入。
+置 $y=\xi^n$。若
+$a=yb_k+\ell^kc_k$ 对所有 $k$ 成立，
+对 $s\ge k$ 相减得
+$\ell^k\mid y(b_s-b_k)$。
+由饱和性，若 $yd=\ell^k z$，
+先得 $z=yz'$，再消去 $y$，
+故 $\ell^k\mid d$。
+于是 $b_k$ 为 Cauchy，极限 $b$
+满足 $a=yb$，所以 $(y)$ 闭。
+对商中 Cauchy 序列，选取其
+模 $\ell^k$ 相容的代表 $\bar a_k$，
+逐项调整提升 $a_{k+1}$ 加 $y$ 倍数，
+使 $a_{k+1}-a_k\in\ell^k A$。
+取 $A$ 中极限并取商，即给完备性。
+$n=0$ 时商为零环，结论平凡。
+\end{proof}
+对应 FontaineXiPowSaturatedQuotientComplete。
+这里的 $\ell$ 饱和用于固定的 $\xi^n$，
+不是把 $A[1/\ell]/I^n$ 误认为
+$\ell$ 进分离（后者 $\ell$ 已可逆）。
+
+\begin{proposition}\label{prop:bk-cris0-den-548}
+令 $D=A_{\rm cris}^{0}\subset P$，
+即标准除幂包络在 $P$ 的像。
+对每个 $n\ge1$，
+\[
+ \ell^n D\subset A+I^n.
+\]
+因此 $B_n=A/(\xi^n)$ 与
+$R_n=\operatorname{im}(D\to P/I^n)$
+在同一商中满足
+$B_n\subset R_n\subset\ell^{-n}B_n$。
+\end{proposition}
+\begin{proof}
+真实 AcrisMembershipSpanIff 将 $D$
+写成 $\xi^k/k!$ 的有限 $A$ 线性组合。
+当 $k\ge n$，该生成元在 $I^n$ 中，
+因 $k!$ 在 $P$ 可逆。
+当 $0\le k<n$，
+$v_\ell(k!)=\sum_{a\ge1}\lfloor k/\ell^a\rfloor
+\le k$，故 $\ell^n/k!\in\mathbb Z_\ell$。
+每一低阶项乘 $\ell^n$ 后属于 $A$，
+有限和结论成立。
+用前命题的商注入得到夹逼。
+$n=0$ 的商为零环。
+\end{proof}
+对应 ExistsCanonicalAcrisToBdRPlus
+的 CrisMap.bound。此处直接引用
+Legendre 阶乘赋值式，不重复证明。
+统一分母指数可取 $N=n$，
+与 $x\in A_{\rm cris}$ 无关，
+不是逐元素的分母指数。
+
+\begin{lemma}\label{lem:bk-cris-sandwich-548}
+设 $B$ 为 $\ell$ 进完备分离环，
+$B\subset R$，$\ell^N R\subset B$。
+则 $R$ 关于 $\ell$ 完备分离。
+\end{lemma}
+\begin{proof}
+$B\cap\ell^{k+N}R\subset\ell^k B$
+由 $\ell^N R\subset B$ 直接得到。
+若 $x\in\bigcap_k\ell^kR$，
+先取 $k=N$ 得 $x\in B$，
+再由夹逼及 $B$ 分离得 $x=0$。
+对模 $\ell^k$ 相容的序列 $x_k$，
+令 $b_k=x_{k+N}-x_N$，
+则 $b_k\in B$，且
+$b_s-b_k\in\ell^{k+N}R\cap B
+\subset\ell^k B$（$s\ge k$）。
+故 $b_k\to b\in B$。
+$x_N+b$ 在 $R$ 中是原序列极限，
+因为 $x_{k+N}-x_k\in\ell^kR$
+且 $b-b_k\in\ell^kB$。
+\end{proof}
+对应 CrisMap.complete\_of\_sandwich。
+并不需要 $B$ Noether，也不声称
+$R$ 在 $\ell$ 可逆的环境环中
+具有继承的 $\ell$ 进拓扑。
+
+\begin{theorem}\label{thm:bk-cris-canonical-j-548}
+设 $A_{\rm cris}$ 是上述 $D$ 的
+$\ell$ 进完备化，$B_{\rm dR}^{+}$
+是 $P$ 的 $I$ 进完备化。
+存在典范环同态
+$j:A_{\rm cris}\to B_{\rm dR}^{+}$，
+延拓 $D\to P\to B_{\rm dR}^{+}$，
+且在每个 $n$，
+\[
+ \forall x\in A_{\rm cris}\ \exists a\in A:
+ \quad ev_n(\ell^n j(x))=a\bmod I^n .
+\]
+在所有满足 on0 及统一分母条件
+（指数不必等于 $n$）的映射中，
+$j$ 唯一。
+\end{theorem}
+\begin{proof}
+由 \ref{prop:bk-xi-quot-complete-548}、
+\ref{prop:bk-cris0-den-548}、
+\ref{lem:bk-cris-sandwich-548}，
+$R_n$ 为 $\ell$ 进完备分离环。
+$D\to R_n$ 保持 $\ell$，
+由完备化泛性质延拓为
+$j_n:A_{\rm cris}\to R_n$。
+对 $m\le n$，商映射将 $R_n$
+送入 $R_m$；两个延拓在 $D$
+上相等，稠密性和分离性给相容性。
+取逆极限得到 $j$。
+由 $j_n(x)\in R_n$ 及夹逼，
+$\ell^n j_n(x)$ 来自 $B_n$，
+再提升至 $A$ 得所述等式。
+若 $j'$ 满足 on0 及统一分母，
+固定 $n$，取其与 $j$ 的共同
+分母指数 $M$，使
+$\ell^M ev_n(j(x)),\ell^M ev_n(j'(x))$
+均在 $B_n$。
+对任意 $k$，写
+$x=s+\ell^k z$，$s\in D$；
+两映射在 $s$ 上相同，故
+$\ell^M ev_n(j(x)-j'(x))
+\in\ell^k B_n$。
+$B_n$ 分离给差为零，再在 $P/I^n$
+中消去单位 $\ell^M$。
+全部 $n$ 的评价相等，逆极限给 $j=j'$。
+\end{proof}
+对应 ExistsCanonicalAcrisToBdRPlus
+的 range\_complete、exists\_lift、
+exists\_isCrisP 以及
+CanonicalAcrisToBdRPlusUniqueEquivariantApprox。
+实际 AdicMaps.exists\_acris\_completion
+与 RingIface.exists\_bdRp\_equiv
+须使用同一环识别；上面构造正是
+源中经这两个同构运输的映射。
+由 Core 的 $j$ 已满足 IsCrisP，
+唯一性将它与上述构造识别，
+所以 Core.j\_cris.bdd 的见证
+也可明确取 $N=n$。
+Galois 作用保持 $A,D,I$，
+故共轭后的映射仍满足 on0、
+同一分母条件；唯一性给 Galois
+相容性，不额外选择比较映射。
+
+\begin{proposition}\label{prop:bk-cris-fil-approx-548}
+固定 $n$，若 $x\in A_{\rm cris}$，
+对每个 $r$ 存在 $s\in D$、$z\in A_{\rm cris}$
+使 $x=s+\ell^r z$ 且 $ev_n(j(s))=0$，
+则 $ev_n(j(x))=0$。
+\end{proposition}
+\begin{proof}
+取 \ref{thm:bk-cris-canonical-j-548}
+的统一分母 $\ell^n$，则
+$\ell^n ev_n(j(x))=
+\ell^r \ell^n ev_n(j(z))\in\ell^r B_n$。
+对所有 $r$ 成立，且 $B_n$ 分离，
+故左侧为零。消去 $P/I^n$ 中
+的单位 $\ell^n$。
+\end{proof}
+此为 JMemFilPOfApprox 的必要
+估值分离机制；若原逼近项本身
+在 $A_{\rm cris}$ 而不在 $D$，
+同一论证仍成立，只需其评价为零。
+接前文 AcrisFilDvdEisensteinPowOnDisc
+的圆盘闭理想和 $\gamma$ 映射。
+至此统一分母的构造与唯一性已
+在标准 Fontaine 环及真实同构输入下
+写出，不再把 bdd 当作独立未知界。
+WSeed 的初始比较矩阵、实际 filtration
+和 Galois/DR 字段仍须验收；
+未宣称整个 Core 或 Row0b 已构造，
+终端 $H$ 未获无条件证明。
