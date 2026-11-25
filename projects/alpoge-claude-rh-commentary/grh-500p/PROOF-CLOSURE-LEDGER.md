@@ -2704,3 +2704,52 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AbelianVarietyTheory/Proofs/InertiaEigenvalues/CoeffEqZeroOfRootsContainLthRootsConjugates.lean | 5e56adec77ec4399c887fd6767e8ae7ac853fb22 |
 
 17 个文件全文或关键段读取，LinkAHolds.lean 404 不计入（实际为 PowDvdOfEv.lean）。本轮实测 /usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无完整工程；git ls-remote 返回 Could not resolve host: github.com，退出码128。未取得新 PDF/log，未推送编译产物；既有工作流及定时配置未改。
+
+
+## v0.187 — BK 真实周期、单层 Seed 归一与 GeoOne 几何闸门（2026-11-25）
+
+基于 v0.186。原第541–548章正文 [2c3642c](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/2c3642cfb9054abf75b73a58832e75febeb3377b)，blob c376af4f5bc94b6a2127475786766a0573166a08，新增8896字符，保持8个编号章、154个唯一标签；新增环境配对及引用静态检查通过。未新增文件或编号章。
+
+- prop:bk-lang-unit-548：代数闭倾斜域整数环内先解 a^{ell−1}=omega_0，再解 x^ell−omega_0 x=−b_n；Teichmuller 逐阶修正 eta_{n+1}=eta_n+ell^n[x]，完备性得单位 eta 满足 phi(eta)=omega eta。
+- prop:bk-actual-tau-548：标准 ker theta=(xi)=(ev(E))，ev(E)=omega xi；x=[epsilon^{1/ell}]、mu=[epsilon]−1，tau=(x−1)eta，phi(tau)=ev(E)tau=(omega eta)mu。tau 首坐标非零，在 W(C^flat) 可逆；Bcris 中的单位性另依赖真实圆分周期局部化，不以 W 中可逆替代。
+- prop:acris-frob-e-unit-548：y=zeta^ell/ell=(ell−1)! gamma_ell(zeta)，Legendre 公式 v_ell((ell^2)!)=ell+1 给 y^ell∈ell A_cris；a=ev(delta(E)) 单位，1+a^{-1}y 由 Jacobson 根基与几何和可逆，故 phi(zeta)=ell(a+y)。Eisenstein 的 delta(E) 模 (ell,X) 为非零常数。实际 LocTied/Fits 和标准环作用同构保留。
+- prop:bk-invariant-basis-548：在 Frac(B)^G=K0 下，不变向量的最短关系归一并作 Galois 差得系数固定，故 K0 独立蕴含分式域独立；有限 B 生成性给 d 列构成可逆矩阵。不能只用 B^G=K0；经典晶体张量比较亦可直接提供不变基。
+- prop:bk-invariant-frob-548：U^{-1}phi(U) 及逆矩阵均固定；Bcris^G=K0，分别清分母 F=ell^{c1}H、F'=ell^{c'}H^{-1}，FF'=ell^{c1+c'}I。不假定 c'=c1 或跨层统一。源 Core.InvB/InvdR 由 LocTied 等变同构搬运。
+- lem:bk-sst-exp-548：k0=v_ell(d!)+kd，i<d 时 v_ell(ell^{k0}/(i!ell^{ki}))≥0；nilpotent M^d=0 的指数有限截断整，kappa(0)=ell^{k0}I。实际 log-zero 矩阵、monodromy、c(g) 与 filtration coboundary 未验收。
+- Seed 归一：圆盘上 GX=E^{2N}w、X'G'=E^{2N}w'、XX'=ell^{c2}E^{2N}I、GG'=t^{2N}I、t=mu0 E tau，给 ww'=ell^{c2}mu0^{2N}tau^{2N}I；W=mu0^{-N}w、W'=ell^{-c2}mu0^{-N}w'，WW'=tau^{2N}I。实际 filtration 下降及 X、X'、Z、Z' 的供给未闭合。
+- prop:geo-clopen-lef-548：光滑有限型 Z 的积分开闭分支，Y_jk=c1^{-1}Z_j∩c2^{-1}Z_k，有限 etale 限制及 Hodge 直和；迹为对角块和，固定点只在唯一 Y_jj；共轭保持分子分母。积分分支公式仍为输入。
+- lem:geo-fixed-local-548：etale 局部参数，det(I−A)≠0 给横截及局部长度1；外幂迹=[t^a]det(I+tA)。不等于全局 Lefschetz 公式；实际 Integral 实现通过有限射影覆盖、约化纤维、Hodge–Cech 对应，调用 ExistsChartLiftOfFiniteCover；真实实现 Field0→FieldLe/YMain/YCmpG/YCmpT/EdgeB/Koszul/Cup，非仅 wrapper。
+- GeoOne：实际 Steps（crysStep、jumpStep、phiStep）、KSAll（stdEx、kSEx、kSNice、ksGood、ksCong、KSHodge）、PlanEx；KSHodge 由 HodgeTr、HodgeEig、KSBc、SpecConj、MemOp、OccOf 接合。HodgeTr 需要正则 Hecke 支集、固定点计数和群侧加权计数；HodgeEig 从交错迹非零到同一特征向量需实际谱选择/EigOf，不能只凭非零迹或经典 Lefschetz 公式断言 GeoOne。
+- 验收：I仅逻辑归约，II–V未整体闭合，H未无条件证明。第211章反例未完成证明项隔离，TerminalDeps.lean 未运行。下一步只追实际圆盘 filtration、单层修正、Field0 必要假设及 KSHodge 谱读取，不重复现有代数。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinFrobeniusPeriod.lean | 1744303e5ed3a533a2cef78b377d05a4d22abb07 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AcrisTorsionFreeCompleteFrobeniusProperties.lean | eaf6d2ca7eec348ca99ccae72d5a05061db33a7e |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsCrystallineLatticePeriodsOnDisc.lean | 296c6fafe28cfb4c42cec78414fc497e358ba528 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsSemistableLatticePeriodsAcris.lean | 005ce3c9815eeba6db53f858c64a0434595f9874 |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence.lean | e8dda5d174faa367dd7e786b98a5a68308efc83d |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/GeometricRealizationOfWeightOne.lean | a3966183e2d20f54fc7109a14dcf14979d89d8e1 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsAinfUnitFrobeniusEqMul.lean | 26db9991f6ff6b23937a1bc78735276c6b028dd5 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/CrystallineLatticeDiscPeriodDataOfAcrisPeriods.lean | 1dcb4721c0e93143c3a4f8eba5aed2bdc0b0a4fe |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsInvertibleInvariantPeriodMatrixBcris.lean | f5e647bd8deedafc26624d6ef8a7218ded3c2afa |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/HolomorphicLefschetzFiniteEtaleCorrespondence.lean | 5e48d68bd19325dec671134153387ad2e5a2f274 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/GeoOneOfParts.lean | 3954be7d48aae14c9c362152bdb3fffdb968fa05 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/KsHodgeOfGeo.lean | a7d61d0d4c186d70c262692c7344dacc013c7d83 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/HodgeTraceOfLefschetzAndGroupSide.lean | 65c990e6ffacb42c8d79f1628f3cedb04e316d2f |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/HolomorphicLefschetzFiniteEtaleIntegral.lean | 9667312963099c67e466867e2db55d65d9bd853c |
+| AbelianVarietyTheory/Proofs/SatakeParameters/ExistsChartLiftOfFiniteCover.lean | baed353857f8ee58a5072bfce6a81c2892799403 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/PHodgeEig.lean | fade68b09464cf4ee9663d1bb19e7ea34c3f5e33 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/PHodgeTr.lean | a8f89a2e09d504cae011cd0ec714a27fe06b94d3 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/PKSHodge.lean | d260f4d4d933344b3439e4c8258342ceee55228b |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/ExistsChartLiftOfFiniteCover.lean | aa898cb3ce99a811c8b03688d252f5a23a259f1b |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/EcoefQNormLe.lean | c803cfeeb012597ede13e8c63ff6ce669491a274 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableSeedOfAcrisPeriods.lean | 66e76fc194a2969d964bc91fd3c7844e1590b060 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinPeriodIsUnitWittTiltAndNeZero.lean | 6d8ce8f4e831186b5f73bbb03baadbfd9e9de04b |
+| AbelianVarietyTheory/CrystallinePeriods/CrisLoc.lean | 0ce231d3238941d8f66829d7104ce90beecb1386 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsFrobeniusMatrixCrystallineModuleOverWitt.lean | dcbeb8671465d79ea2b7e1e8b614e5b011b564a0 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/PeriodRingCoreCrystallineDeRhamInvariants.lean | ad807882d99e97567e355db64f2bb0ce94cf6552 |
+
+25 个不同文件的全文或关键段读取。当前容器实际检查：xelatex/latexmk 均在 /usr/bin，/mnt/data 无完整工程，git ls-remote 因 github.com DNS 失败退出128。实际工作流 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，push 路径匹配，matrix 编译 main 与 closure-main，但权限 contents: read，仅上传 Actions artifact，不提交 PDF 至 main。连接器 commit workflow 查询仅支持 PR 触发运行；无法由该查询证明 push 编译成败。本轮没有取得最新 PDF/log，未推送编译产物，不修改工作流或既有定时配置。
