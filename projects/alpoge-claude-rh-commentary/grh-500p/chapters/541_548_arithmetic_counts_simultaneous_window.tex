@@ -15079,3 +15079,386 @@ OpRelX 的 Hecke 几何供给，
 以及 TCoreO、THidaX、nmAbs。
 不能将已给定模记录的代数证明
 替代模记录本身的存在性。
+
+
+\paragraph{GMA 入口的 Cayley--Hamilton 结构。}
+固定上游 \texttt{7cbf7a0}。
+本轮核读 FgChi.f\_gma、DUnit.d\_unit、
+DLiftIdem.d\_lift\_idem、DIdemRank.d\_idem\_rank、
+DCorner.d\_corner 的实际证明体。
+与上一轮 \ref{prop:ordvan-gma-lift-548}
+衔接，须先建立迹广义矩阵代数，
+而不是把行列式律直接当成矩阵表示。
+
+\begin{proposition}\label{prop:ordvan-gma-entry-548}
+设 $A$ 为完备 Noetherian 局部交换环，
+$E$ 为可能非交换的 $A$ 代数，
+$D$ 为次数 $n\ge1$ 的乘法行列式律，
+具有实际 Cayley--Hamilton 性质
+（对任意交换系数基变换后的元素成立）。
+设有剩余满射 $\pi:E\to k^n$，
+$A\to k$ 为局部同态到域，
+且
+$\overline{\chi_D(a)}=\prod_i(T-\pi_i(a))$。
+则 $\ker\pi=\operatorname{Jac}(E)$，
+且存在完备正交幂等元 $e_i$，
+提升各坐标幂等元，满足
+\[
+ \operatorname{tr}_D(e_i)=1,\qquad
+ e_i a e_i=\operatorname{tr}_D(e_i a)e_i .
+\]
+\end{proposition}
+\begin{proof}
+Cayley--Hamilton 的首一关系给
+$E$ 的每个元素对 $A$ 整。
+若 $\chi_D(a)$ 常数项为单位，
+该关系给 $a$ 的双侧逆（逆为 $a$ 的多项式）。
+若 $\pi(a)=1$，其剩余多项式为
+$(T-1)^n$，常数项为单位，
+故 $a$ 可逆。若 $z\in\ker\pi$，
+对任意 $b\in E$，$1-bz$ 可逆，
+即 $z\in\operatorname{Jac}(E)$。
+反向由满射至半单环 $k^n$，
+Jacobson 根基的像为零。
+对应 DUnit 与 FgChi 的根基识别。
+
+对剩余幂等元取提升 $a\in E$。
+$C=A[a]$ 为有限交换 $A$ 代数。
+有 $a^2-a\in\operatorname{Jac}(E)\cap C
+\subseteq\operatorname{Jac}(C)$。
+后一包含可如下核验：
+对 $j$ 在此交中及 $b\in C$，
+$1-bj$ 在 $E$ 可逆，其逆对 $A$ 整；
+将逆的首一关系乘以 $(1-bj)$ 的适当幂，
+得逆属于 $C$（亦可直接得到
+$1$ 属于 $(1-bj)C$）。
+故 $1-bj$ 在 $C$ 可逆。
+有限 $A$ 代数 $C$ 对 $\mathfrak m_A C$
+完备（直接引用 Noetherian 完备环
+的有限模完备性），且
+$C/\mathfrak m_A C$ 为 Artin 环，
+其根基幂零。
+因此 $a^2-a$ 模 $\mathfrak m_A C$
+幂零。若其某个 $h$ 次幂为零，
+取 $a'=1-(1-a^h)^h$，
+则 $a'$ 模该理想为幂等元：
+$a^h(1-a)^h=0$，
+故 $a'^2=a'$ 在商中成立。
+并且 $\pi(a')=\pi(a)$。
+对 $T^2-T$ 应用 Hensel 引理，
+导数 $2a'-1$ 在商中平方为1，
+提升至 $C$ 中幂等元 $e$。
+因 $\mathfrak m_A$ 映入 $k$ 的零理想，
+$\pi(e)=\pi(a')$。
+此处只对有限交换子代数用完备性，
+不假定整个 $E$ 有限或完备。
+逐次在前面幂等元和的补角中
+选择提升 $a$，用上述方法。
+提升幂等元属于 $A[a]$，
+故与已有幂等元和交换；
+其乘积为落在根基内的幂等元，
+必为0（$1-u$ 可逆且 $(1-u)u=0$）。
+最后补幂等元 $1-\sum_i e_i$ 同理为0。
+对应 DLiftIdem，给完整正交提升。
+
+对任一幂等元 $e$，置
+$P(T)=D(1+(T-1)e)$。
+乘法性与自然性在 $A[T,U]$ 给
+$P(TU)=P(T)P(U)$，且 $P(1)=1$。
+比较二元系数，$P$ 的系数为
+两两正交幂等元；局部环中仅0、1，
+故 $P(T)=T^r$。
+对 $1-e$ 同理得指数 $s$，
+乘法及齐次性给 $r+s=n$，
+并有 $\chi_D(e)=T^s(T-1)^r$。
+若 $e=e_i$，剩余特征多项式为
+$T^{n-1}(T-1)$，比较根1的重数，
+得 $r=1$，所以
+$D(1+Te_i)=1+T$。
+这用多项式系数而非域中点值，
+即使剩余域有限也成立。
+
+对 $e=e_i$ 定义角块行列式律
+$f_B(z)=D_B(1-e+eze)$，
+其中 $B$ 为任意交换 $A$ 代数。
+由 $D(1+(b-1)e)=b$ 的自然性，
+$f_B(bz)=bf_B(z)$。
+次数一齐次自然多项式律为线性：
+可直接用双数二元平方零扩张，
+分别取两个坐标及其和，比较一次项，
+得到加法性（对应 DCorner.add\_of\_homog）。
+故在 $eEe$ 上 $f_A$ 为线性，
+$f_A(e)=1$，且由
+$D(1+Tu)=1+Tf_A(u)$
+的一次系数得 $f_A(u)=\operatorname{tr}_D(u)$
+（$u=eue$）。
+在平方零扩张 $A[\varepsilon]/(\varepsilon^2)$
+中置 $z=e+\varepsilon u$。
+乘法性分解补角与角块，得到
+\[
+ \chi_D(z)=T^{n-1}
+   (T-1-\varepsilon\operatorname{tr}_D(u)).
+\]
+将 Cayley--Hamilton 关系施于 $z$，
+再右乘 $e$，因 $eu=ue=u$，
+得到
+$\varepsilon(u-\operatorname{tr}_D(u)e)=0$。
+平方零扩张在 $A$ 上自由，
+故比较 $\varepsilon$ 系数即得
+$u=\operatorname{tr}_D(u)e$。
+特别 $\operatorname{tr}_D(e)=1$，
+循环迹给
+$\operatorname{tr}_D(eae)=\operatorname{tr}_D(ea)$。
+这正是所需秩一角块关系，
+不依赖 $E$ 无挠，也不对 $n$ 作除法。
+\end{proof}
+此命题接回 \ref{prop:ordvan-gma-lift-548}；
+实际 chQuot 的通用 CH 理想与
+f\_chars 的剩余满射、IsCO 的完备性
+仍须对应到具体 Pair。
+剩余互异角色的线性分离可直接引用
+Dedekind 角色独立性：
+若像的线性张成不为 $k^n$，
+存在非零线性泛函给角色间线性关系，
+矛盾。不能用一个群元必有全部
+不同的剩余特征值替代角色独立性。
+
+\begin{proposition}\label{prop:ordvan-der-continuity-548}
+设 $O,R$ 为局部交换环，
+$x:R\to O$ 为 $O$ 代数同态，
+$\delta:R\to X$ 为 $x$ 导子。
+则对 $m\ge0$，
+\[
+ x(\mathfrak m_R^{m+1})\subseteq
+ \mathfrak m_O^{m+1},\qquad
+ \delta(\mathfrak m_R^{m+1})\subseteq
+ \mathfrak m_O^m X .
+\]
+特别 $X=O/\mathfrak m_O^m$ 时，
+$\delta$ 杀掉 $\mathfrak m_R^{m+1}$，
+故任何逐模幂局部常值的 $R$ 值函数
+与 $\delta$ 复合后局部常值。
+\end{proposition}
+\begin{proof}
+若 $r\in\mathfrak m_R$ 而 $x(r)$ 为单位，
+则 $r-x(r)$ 为单位（标量单位映至单位），
+但其经 $x$ 映为0，矛盾。
+故 $x$ 为局部同态。
+对 $m+1$ 个极大理想元素的乘积，
+导子展开的每项含 $m$ 个
+$x$ 的极大理想值。
+通过有限和得两包含式。
+在模 $m$ 目标中该导数为零，
+由原函数模 $m+1$ 的局部常值性
+立即推出结论。
+\end{proof}
+对应 DerPow.der\_pow 与 lcDer。
+这补齐 Coc 的连续性入口：
+实际 Pair.cont 供给迹的逐模幂
+局部常值性，
+固定矩阵单位张成测试再传给
+$c_0d([g])$，不假定广义导子本身连续。
+
+\begin{proposition}\label{prop:ordvan-pl-unipotent-548}
+设 $O$ 为剩余特征 $l$ 的完备 DVR，
+$M\in\operatorname{GL}_n(O)$，
+其剩余特征多项式为 $(T-1)^n$。
+则对每个 $m\ge0$，
+$M^{l^{n+m}}\equiv1\bmod\pi^m$。
+若紧群的开正规子群 $H$
+包含于指数二核，且整表示在 $H$
+的全部元素满足该剩余条件，
+则该表示杀掉 $\mathrm{PL}_l(H)$。
+\end{proposition}
+\begin{proof}
+剩余 Cayley--Hamilton 给
+$(\bar M-1)^n=0$。
+因为 $l^n\ge n$，
+特征 $l$ 下二项式给
+$\bar M^{l^n}=1$。
+若 $A\equiv1\bmod\pi^m$，
+则
+$A^l-1=(A-1)\sum_{j=0}^{l-1}A^j$；
+当 $\bar A=1$，右边第二因子
+模 $\pi$ 为 $lI=0$。
+故从固定初始幂归纳得所需界
+（$m=0$ 平凡）。
+固定模 $m$ 表示核 $K_m$，
+由逐模幂连续性为开子群，
+在全群中取正规核 $U_m$。
+紧性给有限指数，故 $U_m$ 开。
+对 $h\in H$，其每个共轭仍在 $H$，
+上述同一指数 $l^{n+m}$ 杀全部共轭
+的模 $m$ 矩阵，故
+$h^{l^{n+m}}\in U_m$。
+由 PL 定义得 $\mathrm{PL}_l(H)\subset U_m$。
+对全部 $m$ 应用 DVR 分离性，
+得原表示在 PL 上为1。
+\end{proof}
+对应 TCoreO.unip\_pow、rhoPLO、red\_unip。
+实际 $H$ 由 ArPl 的 Pl.H\_eq 给出：
+指数二核及剩余角色在 $H$ 上均为1，
+由 Pair.red 的行列式等式和
+特征多项式基变换，恰推出上述
+$(T-1)^n$，不需要剩余表示本身
+等于单位矩阵，也不假定半单化前已对角。
+此处修补了此前 PL 消去所保留的
+原表示杀 PL 的输入；
+ArPl 真实辅助层存在性仍未验收。
+
+\paragraph{OrdVan2Alt 的整导子回收与真实前件。}
+实际 TOrdVan.nmAbs 不是单纯扩大系数环。
+先由 selfDual 选择 $Q$，
+使 $Q^{-1}\rho Q$、$P'=Q^tPQ$
+及 $P'^{-1}$ 为整矩阵；
+$P'^t=\pm P'$。
+该步使用 Midpoint 的自对偶稳定格
+（普通稳定格不足以保证极化逆整）。
+ModelSmall.model 选择有限个局部旗基
+及见证，OrdInt 使旗基及其逆整，
+以非零标量 $a$ 同时缩放余循环
+及全部局部见证；利用此前
+有限扩张命题作用于增广表示
+并合成有限个矩阵条目、谱根，
+给同一 Coef $c'$。
+额外的 $c_2$ 来自 coPt 对原点
+全部取值的整系数控制。
+必须保留 $c'\supset c_2$，
+而不只包含表示的系数。
+此处 selfDual/Midpoint、
+OrdInt、coPt 的具体供给仍为前件。
+
+在整模型 $\rho_0,z_0$ 上构造
+\[
+ \rho_\varepsilon(g)
+ =(1+\varepsilon z_0(g))\rho_0(g).
+\]
+余循环律给表示乘法，
+极化负号给原极化式的一阶项为零；
+局部见证 $Y_v$ 以 $1+\varepsilon Y_v$
+共轭后，修正项为 $z_0-dY_v$，
+故为上三角且惯性对角零。
+局部对角角色 $\psi_{\varepsilon,i}$
+由三角表示的对角项给出，
+保持剩余角色与固定惯性值。
+真实 PairDual.pairDual 还用 DualRep
+的极化及 PairOfRep 的完整普通条件；
+此处不省略 $\mu$ 上固定值。
+由 B' 的普遍性质取得
+$f:B'\to O[\varepsilon]/(\varepsilon^2)$，
+写 $f=x'+\varepsilon\delta$，
+DerOf.derOf 给
+\[
+ \delta(ab)=x'(a)\delta(b)+x'(b)\delta(a),
+ \qquad
+ \delta(\operatorname{tr}_{D'}([g]))
+ =\operatorname{tr}(z_0(g)\rho_0(g)).
+\]
+且固定惯性角色导数为0。
+实际新剩余记录由 residPush 保持
+$r'.Ip=r.Ip$ 与 V0ok，
+redOf 保持角色及行列式剩余等式；
+N4 由 n4 从同一剩余记录获得，
+DetQ 由圆分角色的系数塔相容传递，
+不能直接将原域上的 DetQ 当成
+任意新点的 DetQ。
+
+若 Count 给所有迹导数为0，
+由 $z_0=aQ^{-1}zQ$、$a\ne0$
+及共轭迹不变，
+得 $\operatorname{tr}(z(g)\rho(g))=0$。
+令 $d(g)=z(g)\rho(g)$，
+线性延伸到群代数；
+若 $\sum b_g\rho(g)=0$，
+对所有 $h$ 展开
+$\sum b_g\operatorname{tr}d(hg)=0$，
+得 $\sum b_gd(g)$ 与全部 $\rho(h)$
+迹正交。由全矩阵张成及
+非退化迹配对，此和为0。
+故 $d$ 下降为矩阵代数导子。
+直接引用中心单代数的内导子定理
+（亦可复用此前矩阵单位构造），
+得到 $d(A)=AY-YA$，
+遂 $z(g)=\rho(g)Y\rho(g)^{-1}-Y$。
+这是 TrZero.trZero 与 nmAbs 的回收，
+并非只证明迹表示相等。
+OrdVan2Alt 要求一般余边界见证，
+不额外声称见证具有未要求的极化性质。
+
+\paragraph{真实 Hida/Hecke 层：必要供给表述。}
+TOrdVan 的实际入口为 HypothesesH'，
+不是较早 OrdVan.ordVan2 的
+HypothesesH；不得把两者混用。
+THidaX.hida\_x\_of\_printed\_hida
+先由 nonempty\_unitaryHeckeData
+取空辅助位的基底数据，再由
+exists\_hecke\_ideal 取 $J$，
+同时供应点性质及 LevelIdealCondition。
+$J$ 必须是同一个理想：
+点性质应用于 $x'$，在角色相同、
+行列式相同、实际算术性、
+自守性、I0 消去及原普通旗前件下，
+得到 $J\subseteq\ker x'$；
+LevelIdealCondition 则给同一 $J$
+上的基底模 $b$、层扩张 hb、
+权惯性指标 hgamma、控制 hctrl。
+不能对 Count、EtOf 分别选择
+不同的 $J$ 或不同的 Hecke 模。
+
+HidaLevelX.s4 使用
+levelUR2WtVars 识别
+$D=n[L^+:\mathbb Q]$ 个权变量，
+每个为固定惯性角色的标量倍减1。
+basePack 组装基底有限模，
+ctrlMu\_of\_arith\_weight 在算术权
+给 CtrlH；s3 的 umod\_abs 给
+实际层表示及投射性，而非由
+有限生成推出投射性。
+层 $V$ 经 pairUp 与 b0Ex 取
+普遍环 $B'$，其到基底的 $\beta$
+由同一行列式与角色相容确定；
+levelUR2ModPack\_alt 组装
+辅助层、Iwahori 不变量及投射性。
+以上为核读后的必要供给顺序，
+umod\_abs、控制定理及几何输入
+本身仍未独立验收。
+
+THasOp.has\_operator\_statement
+对每个真实 TWPl 层使用 hb，
+在 $Q.w(N,j)$ 的实际局部域中
+由 locDataT\_alt 取得局部 Frobenius、
+惯性生成元及局部关系，
+得到 LocalLevelConditions；
+opOfX\_alt 给 $A_1$，opTransportX
+沿同一 $Q.e(N)$ 传到 Count 的 $A_2$。
+源给固定指数 $E=2n!$，
+不依赖 $m,N$；ph、ta 与 $Nq$
+均由同一 TWPl 字段逐项识别。
+TwoMaps、A.proj、OpRelX
+必须通过该实际组装供给，
+不以抽象存在量词代替局部相容。
+当前只核对组装调用和输出，
+opOfX\_alt、locDataT\_alt 及底层
+Hecke 局部关系仍待核读。
+
+TCoreO.core\_o\_of\_literal\_automorphy\_n
+由 hLev 取同一 $b$；
+ArPl 取实际 $T,Pl$，保证 $T.sg=sg$；
+ipEq 给惯性适配，GenBy 来自
+exists\_adjoin\_coeff\_character\_sub\_mem
+的逐幂生成；由
+\ref{prop:ordvan-pl-unipotent-548}
+得 hker；THasOp 给 HasOp；
+hctrl 与 EtOf 给 Et；
+b1O 给迹像界。
+最后 hgamma 保证固定惯性权导数
+正是 Count 的权变量条件。
+因此 \ref{prop:ordvan-count-kernel-548}
+与上述回收形成 OrdVan2Alt
+的完整条件调用路径。
+真正剩余集中于 HypothesesH' 的
+几何、算术及已发表定理输入；
+下一步优先核查 ArPl 与真实层
+opOfX/umod\_abs，继而回到
+TCoreOf、NumberSp4Alt/NumberU3U、VWin。
+本段未消去这些前件，亦未证明 GRH。
