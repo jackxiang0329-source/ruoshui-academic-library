@@ -2663,3 +2663,44 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/LinkRec.lean | e7820ab4809f4d649c476bd9af4c85cbdd5d8af5 |
 
 21 个文件全文或关键段读取；LinkQHolds.lean 和 ZeroApHolds.lean 404，不计入，实际分别为 DvdMulEntriesRight.lean 和 ZeroAp.lean。编译环境本轮实测：xelatex 与 latexmk 在 /usr/bin，/mnt/data 无工程，git ls-remote 返回 DNS Could not resolve host: github.com（128）。未取得可验证新 PDF/log，未推送编译产物；未改变既有工作流及定时配置。
+
+
+## v0.186 — TopBasis、not_expand、有界极点及 LinkA/InvQ（2026-11-25）
+
+基于 v0.185。原第541–548章正文 [f6c7f0c](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f6c7f0c83b71a6fd0027961a47e399aa553ddf22)，blob a6ab4701078783a40b31746f9060ccc7ff999f3b，新增9295字符，保留8编号章、145个唯一标签；新增环境配对及内部引用静态检查通过。未新增文件或编号章。
+
+- prop:bk-strict-basis-548：S=W(k)[[X]]，A=W(D)，ell 非零因子、f 在 A/ellA=D 非零因子且为非单位。直接引用有限正则序列关联分次环定理，gr A=(A/mA)[U,V]；模理想基的线性独立给有限组合的逐阶严格性。源使用矩形理想两次归纳及2n精度，正文不重复该经典代数推导，不假定 Ainf Noether。
+- thm:bk-topbasis-548：逐阶修正 r_n∈m^n A，每次只取有限支集；c_i=sum a_{n,i} 由 S 完备得出；严格性+分离性给展开唯一，从而线性、Kronecker关系、c_{i0}∘ev=id。J=(ell,E)=(ell,X^degE)，与m拓扑等价，坐标不变。实际 AinfComplete.main 环识别尚待核验。
+- prop:bk-not-expand-548：若原 E∈K0[X^ell]，d 为ell正倍数且≥2，pi'=pi+ell 仍为均匀化元；E'(X)=E(X−ell) 的 X^{d−1} 系数 −d ell 非零且 ell∤d−1。实际 NonemptyBreuilKisinDatum 的 hne 由此供给，不假定任意E满足条件。
+- prop:bk-coeff-ideal-unit-548：Weierstrass 预备与除法将非单位 g 的 distinguished 因子 P 归约到多项式整除 phi(P)|E^M P；常数项 X 阶比较排除零根，最大模根 r∈(0,1)，扭曲根的所有共轭的 ell 次根模 r^{1/ell}>r，故全为 E 的根。m(X^ell) 无重根并整除 E，Eisenstein 不可约给 E=m(X^ell)，违反 not_expand。结合上轮饱和坐标理想得固定 ell^r∈I；实际 tau 和拓扑基环识别保留。
+- lem:bk-frob-integral-548：模 ell 的最大绝对值 R 满足 R^ell≤max(R,1)，故首坐标整；剥离 Teichmuller 首项后除 ell 得同形方程，模幂嵌入保证非齐次项仍整，迭代得全矩阵整。
+- prop:bk-bounded-poles-548：phi(tau^N T)=tau^N T A，phi(tau^N T^-1)=A' tau^N T^-1；两次 Frobenius 整性给 Y,Y'∈Ainf，YY'=Y'Y=tau^{2N}I。preframe/Seed 实际存在独立保留；单层晶体/半稳定接口核对，未认定 WSeed 存在。
+- prop:bk-linka-548：D=Pi T1−TR，T(R A1−A phi(R))=E_*^N phi(D)−D A1；T可逆故保持原模幂精度。S/ell→Ainf/ell 的单射由非零级数 X^h v 及 f≠0，逐次除 ell 得各模幂单射；Pi Y1−YR=tau^N D。与上轮 LinkRec、ZeroAp 接合，LinkQ/LinkZ 无额外维数损失。
+- prop:bk-cocycle-frob-548：对 frame Frobenius/Galois 方程交叉作用并约去T，得 E_*^N eps sigma(A)=sigma(E_*)^N A phi(eps)，Y归一后另两恒等式。实际作用相容及整数固定由标准嵌入识别。
+- prop:bk-twisted-defect-548：在 ell 无挠环的局部化中，Q、A0、B 可逆；展开 phi(Q')、phi(eps)、phi(sigma Q)，三个标量恰抵消，得 phi(Q' eps sigma Q)=A0^-1 Q' eps sigma Q A0；减固定标量后乘 A0/A0'，由单射下降得 e0^{2N}D=A0 phi(D) A0'。接 ZeroAp 精确版给 InvQ 缺陷归零；真实 f_A(E)/ell 单位性及周期比较保留。
+- GeoOne：实读 WeightOneGeometricRealization，geoOne_holds=geometric_realization_of_weight_one(weight_one_geometric_realization)，后者调用 lefschetz_fixedPoint_finite_etale_correspondence。搜索定位实现 EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence；尚未读取其完整证明，不计为已重构。实际几何对应、横截性、Hodge 迹与谱识别须核查。
+- 验收：I 仅逻辑归约；II–V 未整体闭合；H 未无条件证明。下一步优先真实 BK 周期、单层 Seed、GeoOne/Lefschetz 及第211章证明项隔离。独立 Lean 内核重放未完成。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/StrictIndepPowOfRegularPair.lean | e43e45ab94f0a73707e102ca07a601313c3a97f6 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsAdicTopologicalBasisOfSpanOfStrict.lean | ac2a6b2a1d914fb2caae29bd46c8f27715fae318 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/IdealSpanPrimeVariableBasis.lean | 20695c7fa7433864ab000a9089f19a31a38df091 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/FrobeniusEquationOfTwistedCocycleDefect.lean | a4e3bfafc682b64fadef30ceada7481d4cdf2d3e |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinPreframeBoundedPoles.lean | df5de96e3c03ba3c37cd081cdf1473f1a79be5ad |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/PowDvdOfEv.lean | e981c853d2d95926c1fb31d95c3f63a1c8b2e9cb |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/NonemptyBreuilKisinDatum.lean | e8ba331c0d81e2332195c26092869033d93e36a3 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/FrobRowIntegral.lean | 0b4fec77b8c3138e19218d3d43f91cacba63d594 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsOfPowLeOfPowLeSameAdicTopology.lean | 58d89676722de5d81a9fe5ecd0de29a61f11f41f |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinFrameSemistableBoundedJumps.lean | 2c3fae97c61580219efbce22d3a2b3e56288732c |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsUniformiserEisensteinNotInXPow.lean | b5b9a21925373869d10769b2526398d91e0578d5 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/FrobeniusIntegralityWittTiltAinf.lean | 2628fc1e239ed70e2b2d54b36605d9c94de3cb39 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinEvWIsUnitInjectiveDvd.lean | f3a09427cdc96e90ff4b1c11583eb676d2e25b31 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinFrameSemistablePeriods.lean | 6bb692e2d648ccc58ef8f21c134753a2e0e6a9cc |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/FrameAinfMatrixFrobeniusGaloisEqs.lean | ba053d03dd546b3a5d77959d29439b2ac9a580f4 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean | 4af6c909184001b272f7bfc504eac4606dcda763 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/CoeffEqZeroOfRootsContainLthRootsConjugates.lean | 5e56adec77ec4399c887fd6767e8ae7ac853fb22 |
+
+17 个文件全文或关键段读取，LinkAHolds.lean 404 不计入（实际为 PowDvdOfEv.lean）。本轮实测 /usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无完整工程；git ls-remote 返回 Could not resolve host: github.com，退出码128。未取得新 PDF/log，未推送编译产物；既有工作流及定时配置未改。
