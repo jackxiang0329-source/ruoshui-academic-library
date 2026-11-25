@@ -13968,3 +13968,373 @@ PL 和 ph 比较的必要归约。
 Coef 识别、adExP 的供给仍应独立核验，
 全局 gwCntBare、oneCntO 与 Hecke 层构造
 尚不由此推出。
+
+
+\paragraph{局部及全局计数的共同有限对偶。}
+固定上游 \texttt{7cbf7a0}。
+本节直接使用局部 Tate 对偶、局部 Euler
+特征公式、全局有限性及 Greenberg--Wiles
+公式（Poitou--Tate 对偶的 Selmer 基数形式）。
+这些经典定理不在此重证；其实际源陈述
+为 ReciprocityTheory/Hypotheses/GalCoh.lean
+中的 LocalFiniteness、LocalTateDuality、
+LocalEulerChar、GlobalFiniteness、
+GreenbergWilesAt/GreenbergWiles。
+必须先核对实际系数与分解群，
+不能用这些名称直接替代层计数。
+
+\begin{proposition}\label{prop:ordvan-finite-dual-pair-548}
+设 $O$ 为剩余特征 $l$ 的 DVR，
+剩余域大小 $Q$，$R_m=O/\pi^m O$。
+对每个 $m$，存在 $k>0$ 及加法同态
+$\tau:R_m\to\mathbb Z/l^k\mathbb Z$，
+使 $(x,y)\mapsto\tau(xy)$ 双侧非退化，
+且 $\tau$ 与 $\mathbb Z_l$ 标量归约相容
+（假定给定 $\mathbb Z_l$ 代数结构）。
+同样
+\[
+ b(X,Y)=\tau(\operatorname{tr}(XY))
+\]
+给 $M_n(R_m)$ 上双侧非退化配对。
+在实际 IsAd0、IsAd1 作用下，
+后一配对的乘子恰为圆分角色模 $l^k$。
+\end{proposition}
+\begin{proof}
+取 $k=m+1$，因为 $l\in\pi O$，
+$l^k R_m=0$。
+有限被 $l^k$ 消去的 Abel 群的
+$\mathbb Z/l^k\mathbb Z$ 值加法对偶
+分离元素，且与原群等基数：
+直接引用有限 Abel 群循环因子分解，
+每个阶 $l^a$ 因子有 $l^a$ 个对偶，
+并有忠实对偶。
+若 $m>0$，选择 $\tau$ 在非零
+$\pi^{m-1}\bmod\pi^m$ 上非零。
+任一非零 $x\in R_m$ 写成单位乘
+$\pi^j$（$j<m$），可乘某个 $y$
+得到 $\pi^{m-1}$，
+故乘积配对非退化。
+$m=0$ 时零模的结论自动成立。
+$\mathbb Z_l$ 标量作用经模 $l^k$
+因子化，加法同态自动与该标量相容。
+这对应 DualZ.dualZ、PairOLin.pairO。
+
+矩阵配对以仅有 $(j,i)$ 项非零的
+矩阵测试 $X_{ij}$，由标量非退化性
+得双侧非退化。
+在指数二核上，原作用为共轭，
+对偶作用为乘圆分角色的同一共轭，
+故迹乘以 $\epsilon_m(g)$。
+对复共轭 $c$，两作用分别为
+$X\mapsto-X^\dagger$、
+$Y\mapsto-\epsilon_m(c)Y^\dagger$，
+其中 $X^\dagger=P_m^{-1}X^tP_m$。
+由 $(YX)^\dagger=X^\dagger Y^\dagger$
+和迹在转置、相似下不变，
+\[
+ \operatorname{tr}((-X^\dagger)
+ (-\epsilon_m(c)Y^\dagger))
+ =\epsilon_m(c)\operatorname{tr}(XY).
+\]
+每个群元为指数二核元素或其乘 $c$，
+故全部群元的协变性由乘法律得到。
+用 $\tau$ 的标量相容性即得所需
+DualPair，且无须将有限环误作域。
+\end{proof}
+对应 RedOne.pairP 的真实证明体。
+对任意有限模 $M,M'$ 的双侧非退化
+$\mathbb Z/l^k\mathbb Z$ 值加法配对，
+双方先由非退化性被 $l^k$ 消去；
+各自嵌入对方的有限对偶，
+由等基数性质得双射
+$M'\simeq\operatorname{Hom}(M,\mathbb Z/l^k\mathbb Z)$。
+乘子协变性将此双射识别为圆分扭曲对偶，
+这是 LocCntBare.cardInv、GwCntBare.ex\_dual
+所用的识别，不需预设 $M,M'$ 自由。
+
+\begin{proposition}\label{prop:ordvan-local-dual-count-548}
+设 $D$ 为真实有限位的绝对分解群，
+$M$ 为有限 $l$-初级连续系数模，
+$M'$ 为其圆分扭曲有限对偶。
+令 $d_v=[F_v:\mathbb Q_l]$
+若 $v\mid l$，否则 $d_v=0$。
+则连续余循环有限且
+\[
+ |Z^1(D,M)|=|M|^{1+d_v}|H^0(D,M')|.
+\]
+若 $M=R_m$，作用为固定整角色 $\chi$，
+且 $\chi\ne\epsilon$（整系数中），
+则存在固定非负整数 $C$，
+对全部 $m$ 有
+\[
+ |Z^1(D,R_m(\chi))|
+ \le Q^{m(1+d_v)+C}.
+\]
+\end{proposition}
+\begin{proof}
+局部上同调有限性给 $H^1,H^2$ 有限。
+Tate 对偶给
+$|H^2(D,M)|=|H^0(D,M')|$；
+局部 Euler 特征公式为
+\[
+ |H^1(D,M)|=
+ |H^0(D,M)|\,|H^2(D,M)|\,|M|^{d_v}.
+\]
+余边界映射 $x\mapsto(gx-x)$ 的核为
+$H^0(D,M)$，故
+$|B^1||H^0|=|M|$。
+再用 $|Z^1|=|B^1||H^1|$
+并消去正的 $|H^0|$，
+即得第一式。
+这正是 LocCntBare.locCntBare，
+不涉及全局维数假设。
+
+在角色情形，上一命题的乘积配对
+给对偶角色 $\chi'=\epsilon\chi^{-1}$。
+取固定 $g_0$ 使
+$a=\chi(g_0)-\epsilon(g_0)\ne0$，
+令 $C=v_\pi(a)$。
+若 $x$ 为 $\chi'$ 的不变量，
+则 $ax=0$ 于 $R_m$。
+乘 $a$ 的核基数为
+$Q^{\min(C,m)}\le Q^C$
+（DVR 长度公式）。
+因为 $|R_m|=Q^m$，
+第一式立刻给第二式。
+$C$ 先于 $m$ 确定，
+不要求 $\chi,\epsilon$ 模每次幂仍不同。
+\end{proof}
+对应 OneCntO.oneCntO 与 ker\_le。
+实际 PsiCont.locVO 的角色为
+$\chi_{ij}=\psi_i\psi_j^{-1}$，
+连续性由同一旗基矩阵的连续条目得到，
+$i<j$ 由 N1 排除与 $\epsilon$ 相等，
+$i=j$ 则用圆分角色非平凡。
+后者在 b1O 中由 eps\_ne、psiInj
+及 $\mathbb Z_l\hookrightarrow O$ 给出；
+经典局部域不含全部 $l$ 幂单位根
+提供同一非平凡性的传统解释，
+但实际 CM 分裂位及角色识别须保留。
+按 \ref{prop:ordvan-local-flag-count-548}
+的坐标过滤，对有限个 $(i,j)$ 取常数和
+$C_v=\sum_{i\le j}v_\pi(a_{ij})$，
+即得实际 locVO 的统一指数。
+
+\paragraph{非分歧位的基数界。}
+UnrDev.unrDev 的输入 UnrCount 只处理
+特征 $l$ 模的非分歧余循环数上界。
+对有限 $l^m$ 扭量模 $M$，
+记 $Z_J(M)$ 为在 $J$ 上为零的
+连续余循环，且 $J$ 的作用平凡。
+乘 $l$ 给
+$Z_J(M)\to Z_J(lM)$，
+核等于 $Z_J(M[l])$。
+归纳及像核计数给
+\[
+ |Z_J(M)|\le|M[l]|\,|lM|=|M|.
+\]
+这不需假设乘 $l$ 在余循环群上满射。
+在实际惯性群情形，
+连续非分歧余循环经商
+$D/J\simeq\widehat{\mathbb Z}$ 下降，
+由稠密循环子群的生成元值唯一决定，
+故基本上界可直接引用此经典描述。
+真实 UnrLoc 仍负责相应局部识别。
+
+\begin{proposition}\label{prop:ordvan-gw-cocycle-count-548}
+设 $F$ 全实，$l\ne2$，
+有限位集 $S$ 含全部 $l$ 上方位，
+$G=G_{F,S}$，$M$ 为有限 $l$-初级
+连续系数模，$M'$ 为其圆分扭曲对偶。
+每个 $v\in S$ 固定真实分解群
+及连续限制映射，令
+\[
+ B_v\subseteq\mathcal L_v\subseteq Z_v
+\]
+为加法子群，其中 $B_v,Z_v$ 分别为
+局部余边界与连续余循环。
+记 $Z$ 为满足全部 $\mathcal L_v$
+的全局余循环，$B'$ 为全局对偶余边界，
+$S'$ 为满足下述较弱对偶条件的余循环：
+每个 $\mathcal L_v=Z_v$ 的位
+其限制必须为局部余边界，
+其余位不加条件。
+设
+$A_\infty=\prod_{w\mid\infty}|M^{c_w}|$。
+则
+\[
+ |Z|\,|B'|\,|M|^{|S|}A_\infty
+ \le |M|\,|S'|\prod_{v\in S}|\mathcal L_v|.
+\]
+\end{proposition}
+\begin{proof}
+所有有限系数全局及局部 $H^1$ 有限，
+余边界也有限，故以下基数有限且为正。
+设 $L_v=\mathcal L_v/B_v$，
+$H_L$ 为这些局部条件的 Selmer 群，
+$H_{L^\perp}'$ 为局部 Tate 配对下
+正交条件的对偶 Selmer 群。
+全实、奇素数及 $S$ 含全部 $l$ 位
+条件下，直接引用 Greenberg--Wiles
+公式的交叉相乘形式：
+\[
+\begin{aligned}
+ |H_L|\,|H^0(G,M')|
+ \prod_{v\in S}|H^0(D_v,M)|\,A_\infty\\
+ =|H_{L^\perp}'|\,|H^0(G,M)|
+ \prod_{v\in S}|L_v|.
+\end{aligned}
+\]
+这与源 GreenbergWilesAt 的因子一致；
+特别不得把 $|H^0(G,M')|$ 默认为1。
+其至少为1，故删去该左侧因子
+得到较弱不等式。
+局部 Tate 对偶的非退化性使
+$L_v=H^1(D_v,M)$ 时 $L_v^\perp=0$。
+其他位的正交条件可以放松，
+所以 $B'$ 的全部对偶 Selmer 原像
+包含于 $S'$，并有
+$|B'|\,|H_{L^\perp}'|\le|S'|$。
+另一方面，记 $B$ 为全局余边界，则
+\[
+ |Z|=|B|\,|H_L|,\quad
+ |B|\,|H^0(G,M)|=|M|,
+\]
+\[
+ |\mathcal L_v|=|B_v|\,|L_v|,\qquad
+ |B_v|\,|H^0(D_v,M)|=|M|.
+\]
+将弱化的 Greenberg--Wiles 不等式
+乘以 $|B|\,|B'|\prod_v|B_v|$，
+逐项代换上述四个等式及对偶原像上界，
+即得所需公式。
+\end{proof}
+对应 GwCntBare.conc\_core、card\_cls、
+ex\_cls、conc\_congr、cup\_inj 及
+gwCntBare 的真实证明体。
+源先利用双侧非退化配对使系数
+成为 $\mathbb Z/l^k\mathbb Z$ 模，
+识别实际对偶与 twDual。
+圆分角色通过包含全部 $l$ 位的
+exists\_lift\_cycMod 下降；
+全局、局部群的连续同构及角色相容
+搬运余循环、余边界、限制及不变量，
+并以位指标双射搬运基数乘积。
+全实性使无穷位只剩
+真实复共轭固定子乘积。
+局部满条件的对偶零类由
+cup\_inj 所用的 Tate 非退化性，
+不是由全局计数反推。
+源 LocalFiniteness 虽在 gwCntBare
+签名中存在，但直接证明体未使用；
+PresCnts 的局部分支实际仍使用它。
+
+\paragraph{ArPres 到 Sys 的真实层识别。}
+不把抽象 $S$ 任意指定成所需位集。
+固定 HidaSetting $s$、TWGrp $T$、
+TWPl 证书 $P$，及 $F=L^+$。
+对每层 $N$，ArPres.arPres 的
+$\mathrm{plF}$ 由四类互不相交位组成：
+全部 $l$ 位，$s.\mathrm{St}$，
+固定基位 $s.v_0$（none），
+及 $P.v(N,j)$（some $j$）。
+前两类及基位组成 $s.S$；
+辅助位由 $P.v_{\rm not}$ 排除在 $s.S$ 外，
+由 $P.v_{\rm inj}$ 保证互异。
+基位不在 $l$ 上来自
+$s.p\ne l$ 及 $s.v_0$ 的范数条件。
+故位指标到
+$s.S\cup\operatorname{range}(P.v(N,\cdot))$
+为双射，且恰由 inl 指标识别全部 $l$ 位。
+源 $P.S_{\rm eq}$ 将此集合识别为
+实际 $(P.V\,N).S'$。
+对应各位的估值环 $\mathrm{vaF}$
+由 $s.A$ 或 $P.B(N,j)$ 取得，
+不能脱离实际分解群任选。
+
+TWPl 的 $P.e(N)$ 是保持
+$\eta,\epsilon,c$ 与局部映射的同构证书，
+连续双射由紧到 Hausdorff 得逆连续。
+$s.\mathrm{split}$ 与 $P.\mathrm{split}$
+确保各位在 CM 扩张分裂；
+通过 decSplit 将 $L$ 上分解群
+与 $L^+$ 上实际分解群识别。
+源 $P.e_\phi,P.e_{\phi u}$ 的字段
+（即 $(P.e\,N).\phi, (P.e\,N).\phi u$）
+及 decSplit 的限制等式保证
+局部映射确为同一全局同构下的限制。
+局部次数取固定 $d_v=\operatorname{locDeg}(v)$；
+经典局部次数和公式给
+$\sum_{v\mid l}d_v=[L^+:\mathbb Q]$。
+全实域的实位数等于此次数，
+由 ccEx、CcAt 选真实复共轭
+并搬运到该层；$c_w^2=1$、
+$\eta(c_w)=-1$、$\epsilon(c_w)=-1$
+保留用于无穷位与配对。
+
+对于 none，$P.e_h$ 给层映射与
+原基位分解群映射的逐点相容，
+故其像恰为固定 $D_0$。
+对于 some $j$，$P.fr,P.fr_{\rm dec}$
+提供 ph 在真实分解群中的原像，
+$P.\tau,P.\tau_{\rm gen}$ 提供 ta 的
+惯性原像；同一局部群必须同时含二者。
+因此 arPres 供给的 $a_N,p_N$ 及
+$d_0,\mathrm{ph},\mathrm{ta}$ 是同一层记录，
+而非分别为不同计数选择的见证。
+
+PresCnts.presCnts 用 CohP 的
+gw/lt/gf/lf/le 字段，
+在上述 $p_N$ 上应用
+\ref{prop:ordvan-gw-cocycle-count-548}、
+\ref{prop:ordvan-local-dual-count-548}
+及局部同构传递 LocCntCongr，
+并经 UnrDev 传递 UnrLoc 的基本界。
+$C\mathrm{nts}(a_N)$ 四个字段
+由同一实际层得到。
+CohP 的经典定理输入与 TWPl
+存在性仍是上游义务，
+不因本节证得条件式组装而自动成立。
+
+\paragraph{回接 b1O 的统一指数。}
+OneLevelO 在 $l$ 位用 $B_v+Z_{\rm bor,v}$，
+在旧非分歧位用 $Z_{J_u}(M)$，
+在 none 与全部 some $j$ 位用满 $Z_v$。
+前两类均含余边界：
+非分歧位原表示在惯性上平凡，
+普通位由 LocSup 的构造保证。
+第三类为满条件，故全局弱对偶
+必在每个 some $j$ 位为局部余边界。
+ResidualRepOne 使用 Sys.ph、Sys.ta
+将该局部同一见证代入 ph 与 ta；
+不需要局部见证在全体位相同，
+但同一 $j$ 的两个见证不得拆开。
+于是直接调用
+\ref{prop:ordvan-dualno-transfer-548}
+得到 $|S'|\le |B'|Q^{c_2}$。
+固定 $m$ 后对 DualNO 与 phEqO
+的 eventually 取交；
+全局不变量由层满射下降至底层，
+none 的不变量由 $D_0$ 控制，
+some $j$ 的不变量由 phEqO
+变为固定单谱矩阵的中心化子，
+沿用 \ref{prop:ordvan-centralizer-smith-548}。
+配对由 \ref{prop:ordvan-finite-dual-pair-548}
+给出，而无穷位仍用固定子下界。
+由 \ref{prop:ordvan-b1-exponent-548}
+消去全部基数因子，得
+\[
+ |\operatorname{trFun}(\operatorname{Sel})|
+ \le Q^{m(nd+nq)+c_1+c_2+c_0+
+                 \sum_v C_v+\sum_j C_j}.
+\]
+这完成 b1O 的局部、全局及层组装
+在明确前件下的传统推导，
+与前面 Count 的迹导数反证衔接。
+仍需审查实际 TWPl/ArPl、adExP、
+N1/N4/Eig、h0GO、SelTr 以及
+split/coc/trPsi/etOf 和 Hecke 层存在性；
+其中未独立核验的上游输入
+不得标为无条件已证明。
+经典 CohP 诸定理的精确纸本文献编号
+和源中具体归一化仍需最终对照验收。
