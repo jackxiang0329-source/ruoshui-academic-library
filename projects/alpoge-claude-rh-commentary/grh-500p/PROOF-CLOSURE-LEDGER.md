@@ -1945,3 +1945,49 @@ TopShape.shape_closed_link_n_of_green → selection_closed_of_wu_decay_alt → f
 剩余：I 逻辑归约完成，II/V 的 FoldOK/InHHC 传递接合推进，真实 ClassFin、NOCocompactC、NDense、LatCount、ReductionTau 等供给仍待核查；FinXC 的 NeatKu、HHX、IotaKer、VolPos 仍须原对象识别；III/IV 的 Row0b、RecTExists、VWin 未整体闭合。继续按最短终端回链，不扩写未确认分支。第211章证明项隔离、独立 Lean 内核重放未执行。
 
 编译实测：本地 xelatex/latexmk 均存在，git ls-remote 再次返回 Could not resolve host: github.com；未取得完整工程，未编译 PDF。现有 GitHub Actions 配置保持，编译产物尚未确认，不创建新 PDF 路径或宣称二进制已上传。原自动化配置未修改。
+
+## v0.167 — 格点分离、精确装填界与幺幂群逼近（2026-11-25）
+
+基线 `c1a7fc21f7ceb9188ed7fced9802e63f99ffb0a7`。依 v0.164 反向工作单，仅处理 v0.166 已核实的 LatCount、NDense、NOCocompact 与 HHX 接口；不新增文件或编号章。原第708章正文提交 [8ea02d5](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/8ea02d5e2d7b245459a2d9caa0210c74a8587c31)，回读 blob `0ccd113ac3e0cac0871ed971bc716da31f92bcec`，新增6811字符、原8章、125个唯一标签，新增环境配对及交叉引用静态检查通过。
+
+### 本轮实质性重构
+
+- thm:latcount-separation-source-708：设真实满格 Lambda_x,Lambda_y，DualIncl，非零 delta 映 Lambda_y 至 Lambda_x。取秩 k 的像格 B1 与核 Hermitian 正交格 B2 的 E 基，实际指数 I1,I2；共轭系数行格 Q 与像坐标格 R1 均包含 O_E^k。D=R1 的整点积对偶，经典局部 Smith 指数等式 [O:D]=I1；任意 r∈D 定义消灭核且在 Lambda_y 整值的线性泛函，非退化型与 DualIncl 给 B2 中代表，故 D⊂QM。M=(h(b_a,u_c)) 非奇异，Minkowski 余体积变换给 |Norm(det M)|≤I1 I2。实际无限位 D_v=J_v times columns(b)，ker D_v*=ker A_v；正交投影与外幂范数界给 Gram1·Gram2≤||A_v||_HS^(2k)|phi_v(det M)|²。乘各位，源 ht/size 的真实指数分母及 CM 范数公式消去 I1,I2，得 prod ||A_v||_HS≥(tau_x tau_y)^f。没有假设全局格自由或将不定型改为正定型。
+- cor:latcount-packing-source-708：实际有限位保格条件使有理矩阵之差映格，分离至少一位距离 rho=tau_x tau_y。源 BoxBound 的 R_v=sqrt(n)exp(r_v)，乘积开球半径 rho/2 两两不交；欧氏体积比得 |S|≤prod_v((2R_v+rho)/rho)^(2n²)。rho≤1/4、R_v≥1、实位数 f，得到 LatCount 精确常数 (3sqrt(n)/(tau_x tau_y))^(2n²f) exp(2n² sum r_v)。实际 Lf/IntAf 与满格、对偶识别及 symD 归一化仍需核对；不声称完全消除 LatCount 的底层识别义务。LevelSubgroupProperties.latSubEquiv 逐字段相同，tau1 不另设。
+- prop:ndense-nococompact-source-708：在真实旗标代数群及 adele 拓扑识别下，Cayley c(Z)=(1+Z/2)(1−Z/2)^−1，逆 2(n−1)(n+1)^−1 为一致有限多项式；适配矩阵空间的 skew 条件为 F 线性，经典加法强逼近经 Cayley 给 NDense。若采用源直接路线，SkewHermitianApproximation 先将误差模数扩大 2m_Jm_Jinv，再 skew 投影，不能忽略素位2。引用经典幺幂 adelic 商紧性，取 C，有限位投影以有限 q_j,f K_N 覆盖，q_j 取有理点；(x,1)=γc 且 c_f∈q_j,f K_N 时 γ_f q_j,f∈K_N，x=(γq_j)_∞ q_j,∞^−1 c_∞，故 C_N=⋃ q_j,∞^−1 C∞。精确水平需 K_N=N_f∩x_uK2x_u^−1，保留实际点及拓扑识别。源 UnipFinal → latStepC_holds → PrincipalCongruenceMemLevel 的逐级清分母路线仅保留证据，不重复证明。
+
+经典结果采用局部 Smith 指数公式、Minkowski 余体积变换、外幂范数、欧氏体积缩放、加法强逼近/CRT 与幺幂群 adelic 商紧性。Borel 1963 原文文献条目核对：https://www.numdam.org/item/PMIHES_1963__16__5_0/ （DOI 10.1007/BF02684289）；本轮未重读整篇或逐页核验其所有假设，不能视为整部原证明独立复核。
+
+### HHX 真实切口
+
+RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → RowsFinDimOf.rowsFinDim_of。RowsDef.RowsFinDim 的量词包含真实 fund、R、局部常值且支撑 Kset 的 e、局部酉不可约表示、正式度、单位向量、phLoc L¹ 及真实算子弱积分，输出 HH 公共不动点有限维。RowDictPf 的 Schur 正交正式度与 phLoc 加权积分是输入，不是有限维性本身。RowsFinDimOf 采用 ph·e 与检测核 ph·1_Kp/μ(Kp)，Kp 为实际保持 e 左不变的紧开子群，不随意取 K2；还须 Core、CuspAdel、ConvRep、RepOfConv、FiniteDimensionalFromLinearForms。下次优先查实际尖点消失/紧集检测和相应有限维引理；不重复一般自守理论。IotaKer 未推进。
+
+### 固定上游本轮实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/UnipFinal.lean | b5699b7b1ae134f2b5c1253bd03fed89b1fae57f |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/SlabNDensePf.lean | ebdd289bf36b5ca1f467fd7ddc63d007f143491d |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/RowDictPf.lean | 36ba24d4b9003ec478394baf7f659dbe9fb5d2fb |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedVolumeStatements/LevelSubgroupProperties.lean | bfe25b077beb4bd3e814c584947cce7bcc8b77fb |
+| Formalism/PeriodIntegrals/OrbitalBoundsConclusion/LatCountG.lean | 2a88e018826ac8617916fa2a0c63cb5ff1645397 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/UnipLatStepPf.lean | fdd2e206f969059d376a6ba99b2ed41cb5aedff1 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/RowDictCore.lean | c7a77954413824514afdf4de3d458c4bf1b5de53 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/Assemble.lean | 94786e8b47b76b3ed62271a65f244f245bcbf6ca |
+| Formalism/PeriodIntegrals/LatCountG.lean | 5ede843acbee1ced1cde98e1cd21e8093a1ce5a1 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/GaugeLatticeShifts/SkewHermitianApproximation.lean | 81e608f2490fc4f0c793d2f2f4300fb0497e51a3 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/LatCountAllOf.lean | bf3e13912e67f0c8894c2a33e70ee25546df4cec |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/IndexDefs.lean | f1938d2a648e11631dbcee7a8b25955ea1c7f7c1 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/PackLem.lean | f0c690afcabb3bbdf0b5763745d57527a2638f99 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/LatticeIsDiscreteGroup.lean | c3db233b564f493876e2e15121d6815d2bdc1f21 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/PrincipalCongruenceMemLevel.lean | e96bdda3ee2dadb1dc63398655525e158145302d |
+| CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/FundamentalDomainCusps/RowsFinDimOf.lean | dd7dd2d453a74945471c522a63135a4487f5496b |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/IndexOf.lean | 98bff850a500e0694a34ab2ac01f7076cf8ed998 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/ArchIneq.lean | 08b8f06c11f14974b6c6cc47ad92910f81e29a7e |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/SepDefs.lean | 9bb1a06dc6df39a52d2cee3f9f0bdbeacf25dc15 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/ArchPlace.lean | e3d665dd302d8e94f0bbed558d2e0b4981a4f525 |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/DualIncl.lean | 6679409930a5f60dbbc5665e50d764fd2bc3390c |
+| Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeCountingBound/IndexDet.lean | 8d69aa8686c05c01e2957f73b03818f4ea71deb8 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/RowsDef.lean | 713c562806ba024c53e9545072004dc59435091e |
+
+本轮读取含全文或关键段落；RowsFinDimLink、AutomorphicFormsFiniteDimensional 仅通过搜索片段定位调用，下轮读取证明体。I 逻辑归约完成；II/V 主链接口推进，III/IV 未闭合，五板块整体无条件证明未完成；没有 Lean 内核重放或第211章依赖隔离。编译实测 xelatex/latexmk 存在，但 git ls-remote 返回 Could not resolve host: github.com；现有工作流保持，未取得新 PDF 或 log，不宣称编译或 PDF 推送成功。原定时配置未修改。
