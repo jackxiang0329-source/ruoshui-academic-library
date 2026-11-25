@@ -10412,3 +10412,194 @@ central、dual、type 等源供给。
 RecTExists 或 Row0b 已独立证明。
 经典分类和局部类域论可以直接引用，但引用的
 规范及与上述源条件的对应仍须验收。
+
+
+\section{VWin 的塔层下降、统一中心与 ABound}
+\label{sec:vwin-abound-tower-548}
+固定上游 7cbf7a0。第547章已有 ThmBab 的
+窗口选择及共同异常集，直接复用；此处只回填
+ThmBabOfLemmaK 使用的 TowerBound，
+即 ABoundOfIsTower.aBound\_of\_isTower。
+
+\begin{proposition}\label{prop:vwin-cyclo-generator-548}
+设 $\ell$ 为素数，$L_0$ 满足实际 HasMuQ。
+记 $c=cZero(\ell,L_0)$。
+引用主单位群结构（奇素数 $c\ge1$，
+$\ell=2$ 时 $c\ge2$）：
+$U_c=1+\ell^c\mathbb Z_\ell$，
+$[U_c:U_{c+1}]=\ell$，
+且 $U_c$ 的拓扑生成元恰为
+$U_c\setminus U_{c+1}$ 中的元素。
+若实际 cyclotomic character 的像为 $U_c$，
+则存在 $\gamma\in G_{L_0}$，其 cyclotomic
+像 $u$ 生成 $U_c$，且 $v_\ell(u-1)=c$。
+\end{proposition}
+\begin{proof}
+指数大于1，故可取 $u\in U_c\setminus U_{c+1}$。
+由源 cycRange 的满射识别取同一 $\gamma$。
+非成员条件给精确赋值，生成性由上述经典
+主单位群结构直接得到；无需再证明一般
+$\ell$ 进对数的同构理论。
+\end{proof}
+对应 GenLevel.genLevel 的 princGen、cycRange、
+muQ 三个调用；muQ 的另一字段同时供给
+$L_0$ 中 $\ell^c$ 次本原单位根。
+实际 $c$ 与 qExp 的条件不得换成任意正整数。
+这个结论只给 cyclotomic 像的生成元，
+不声称 $\gamma$ 生成整个绝对 Galois 群。
+保留同一个 $\gamma$ 供给 Descends。
+
+\begin{proposition}\label{prop:vwin-dual-mod-ell-unip-548}
+设 $D$ 为 $\mathbb Z_\ell$ 模，
+$X=\operatorname{Hom}(D,\mathbb Q_\ell/\mathbb Z_\ell)$
+有限生成。设 $g$ 为 $D$ 的端同态，
+$T$ 为其转置，即 $(Tx)(d)=x(gd)$。
+若 $(g-1)$ 在 $D$ 上局部幂零，
+并且 $D[\ell]$ 有限，则存在 $k$ 使
+\[
+ (T-1)^k X\subseteq\ell X .
+\]
+\end{proposition}
+\begin{proof}
+对每个 $d\in D[\ell]$ 选使
+$(g-1)^{k_d}d=0$ 的整数 $k_d$，
+取有限最大值 $k$（空时取0）。
+由归纳，$((T-1)^k x)(d)=x((g-1)^kd)=0$。
+任何消去 $D[\ell]$ 的同态 $f$，
+在 $\ell D$ 上可定义 $y_0(\ell d)=f(d)$，
+因为差的核恰为 $D[\ell]$，故良定义。
+$\mathbb Q_\ell/\mathbb Z_\ell$ 为可除模，
+在 PID $\mathbb Z_\ell$ 上是内射模；
+直接引用 Baer 判据，将 $y_0$ 扩张为 $y$。
+于是 $(\ell y)(d)=y(\ell d)=f(d)$，
+即 $f\in\ell X$。应用于 $f=(T-1)^k x$ 即得。
+\end{proof}
+对应 DualUnip.dualUnip、DualDiv、TorsFin。
+实际 TorsFin 的有限性也可由同一个内射性得到：
+限制映射 $X\to\operatorname{Hom}(D[\ell],\mathbb Q_\ell/\mathbb Z_\ell)$
+满射且核为 $\ell X$；
+$X/\ell X$ 有限，右侧即 $D[\ell]$ 的
+$\mathbb F_\ell$ 线性对偶，故 $D[\ell]$ 有限。
+源 XUnip.xUnip 对同一 $\gamma$ 使用
+$dRep(\gamma^{-1})$ 的局部幂零（dinfNil）
+及 $xRep(\gamma)$ 的转置恒等式。
+结论为源 Unip 的模 $\ell$ 幂零，
+而非宣称 $T-1$ 在整个 $X$ 上严格幂零。
+
+\begin{proposition}\label{prop:vwin-centres-uniform-548}
+令 $X$ 为由至多 $R$ 个元素生成的
+$\mathbb Z_\ell$ 模，$T$ 为实际 Unip 端同态，
+$u$ 满足实际 IsLevel $\ell\,u\,c$。
+记 $j_0=jZero(\ell,R)$，以及
+\[
+ L(e,m)=\operatorname{length}
+ \operatorname{coker}((u^eT)^{\ell^m}-1).
+\]
+在源 growth 与 detBound 的真实输入下，
+存在同一个 $R$ 元中心列 $s_i\in\mathbb Z_\ell$，
+使对所有 $e,m,B\in\mathbb N$，
+\[
+ \bigl(\forall i,\ |s_i-e|_\ell\ge\ell^{-B}\bigr)
+ \Longrightarrow
+ L(e,m)\le R(\max(m,j_0)+c+B).
+\]
+\end{proposition}
+\begin{proof}
+因 $u\equiv1\pmod\ell$，
+$u^eT$ 模 $\ell$ 仍等于 $T$，
+故满足同一 Unip 条件。源 growth 给
+\[
+ L(e,m)\le L(e,j_0)+R(m-j_0)_+.
+\]
+在固定 $j_0$ 上，取 $X$ 的 $R$ 生成元
+所得满射 $\mathbb Z_\ell^R\to X$，
+将 $T^{\ell^{j_0}}$ 提升为矩阵 $S$。
+满射诱导余核满射，故长度不增。
+由
+$(u^eT)^{\ell^{j_0}}
+ =(u^{\ell^{j_0}})^eT^{\ell^{j_0}}$
+及真实 detBound，取一次中心列 $s_i$ 使
+\[
+ L(e,j_0)\le
+ \sum_{i=1}^R(j_0+c+v_\ell(s_i-e)).
+\]
+两个界在同一个 $T,u,R,j_0$ 上适用；
+合并并用
+$j_0+(m-j_0)_+=\max(m,j_0)$。
+给定距离下界，$\ell$ 进范数定义使
+$v_\ell(s_i-e)\le B$，逐项相加即得。
+若 $s_i=e$，赋值为无穷，
+但距离前件排除了该分支。
+未满足距离前件时不声称余核长度有限。
+\end{proof}
+对应 ExistsCentresLevel.exists\_centres\_level、
+twLen\_le\_growth、exists\_centres、
+exists\_centres\_norm。
+真实 detBound、growth 是尚待独立核验的
+非标准统一估计，不能由矩阵提升本身推出。
+源中的长度取 $\mathbb N_\infty$，
+上述运算均在扩展非负整数意义下成立，
+不做无穷减无穷。
+
+\begin{proposition}\label{prop:vwin-abound-transport-548}
+固定实际 IsTower $\ell\,L_0\,R$。
+设 $\gamma$ 为前述同一 cyclotomic 生成元，
+且真实 Descends 给对每个 $e\ge1,m$、
+每个 $m$ 层 $L_1$ 的等式
+\[
+ shaInv(L_1,\ell,e)=L(e,m),
+\]
+其中 $T=xRep(\gamma)$、$u=cycZ(\gamma)$。
+若真实局部有限性、局部 Tate 对偶与
+Poitou--Tate 识别给在 $j_0$ 层 $L_2$ 上
+$shaLen(D,e)=shaInv(L_2,\ell,e)$，
+且 $\Sha^2_{\mathbb Z_\ell}$ 单射至
+定义 $VLen(D,e)$ 的实际模，
+则有
+\[
+ shaInv(L_1,\ell,e)
+ \le VLen(D,e)+R(m-j_0)_+ .
+\]
+在上一命题的距离条件下，还得到
+$shaInv(L_1,\ell,e)\le R(\max(m,j_0)+c+B)$。
+\end{proposition}
+\begin{proof}
+对同一个 $T,u,e$，增长估计将 $L(e,m)$
+控制在 $L(e,j_0)+R(m-j_0)_+$。
+在真实 $L_2$ 上应用同一 Descends 等式，
+再用 shaLen 的识别及单射下长度单调性，
+得第一式。第二式直接引用
+\ref{prop:vwin-centres-uniform-548}，
+中心列在 $\gamma,T,u,R$ 固定后一次选取，
+不随 $e,m,L_1,B$ 变化。
+\end{proof}
+对应 ABoundOfDescends.aBound\_of\_descends
+的两个字段及 ShaLeV.shaLeV。
+实际 $L_2$ 为全虚域，从 IsTower.complex
+及代数扩张保持全虚性得到 PTCase；
+源 TateLimit.finite\_level、ptShaAt
+供给上述模的识别。其余严格前件是
+ExistsDescends.step0、真实 IsGen 和 HasMuQ，
+不能用一般下降原理替代该精确长度等式。
+ABoundOfIsTower 先调用 genLevel，
+再将同一 $\gamma$ 送入 descends 和 aBound\_of\_descends。
+由此准确定位 TowerBound 的剩余估计，
+而不是另行构造一个与 IsTower 无关的模。
+
+\paragraph{回到同一个 VWin 入口。}
+TopMainZj 将同一 OpenImageCondition、baseChangeN、
+RowT 与 CM、局部、Galois 上同调输入组成 hN。
+PublishedHypothesesFromPatching 以该 hN 及 descWeak
+构造实际 HypothesesH'，保留其14个字段。
+WindowBoundOfLiteratureLevel 用同一 hH 得
+LemmaK、ends0、CountII/III、CountI、CountV，
+交给 HVCore.of\_four\_alt。
+后者从 hK 及 TowerBound、Ferrero--Washington
+供给同一个 BConst，取 Ct=401，
+再用 JointWinOfCounts.vwin\_of\_counts，
+其中 CountZ 来自 countZ(X.propZ)，
+CountIV 与 CountVs 在 pointHV 内部供给，
+另需 ThmBcFree。已有第547章的窗口构造直接复用；
+不为各计数独立选择不相交的窗口。
+真实 baseChangeN、descWeak、计数、detBound、
+growth 与下降等式仍待验收；终端 H 未无条件闭合。
