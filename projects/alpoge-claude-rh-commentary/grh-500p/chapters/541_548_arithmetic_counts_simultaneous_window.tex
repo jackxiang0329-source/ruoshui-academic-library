@@ -15836,3 +15836,424 @@ umod\_abs、opOfX\_alt、
 然后接 NumberSp4Alt/NumberU3U、VWin。
 未消去 HypothesesH' 的几何供给，
 不作无条件 GRH 声明。
+
+
+\paragraph{真实 Hecke 模、局部关系及普通消失的上层衔接。}
+固定上游 \texttt{7cbf7a0}。本轮不再
+扩张 Frattini 或 Count 的代数旁支，
+核读 PiBasic.piBasic、OrdProj.ordProj、
+HidaLevelX.umod\_abs、LevelUR2ActEx、
+VLPiPts、OpOpOf、LevTwoOf、
+TLocDataT、OpRelOf、NilKill、
+PowRel、FNil、ReductionOfPolynomialElementPow、
+OrdInt 与 TCoreOf 的必要调用路径。
+
+\begin{proposition}\label{prop:ordvan-higman-norm-548}
+设 $A$ 为交换环、$\Delta$ 为有限群，
+$M$ 为 $A[\Delta]$ 模。
+若 $M$ 对 $A$ 投射，且存在
+$A$ 线性 $\varphi:M\to M$ 满足
+\[
+ \sum_{g\in\Delta}g\varphi(g^{-1}m)=m,
+\]
+则 $M$ 对 $A[\Delta]$ 投射。
+对任意 $A[\Delta]$ 投射模，
+范数映射 $N_\Delta(m)=\sum_g gm$
+满射到 $M^\Delta$，且
+$\ker N_\Delta=I_\Delta M$，
+其中 $I_\Delta$ 为增广理想。
+若 $\gamma_i$ 生成 $\Delta$ 且
+$\Delta$ 交换，则
+$I_\Delta M=\sum_i(\gamma_i-1)M$。
+\end{proposition}
+\begin{proof}
+第一结论为 Higman 投射性判据，
+直接引用即可；具体分裂为
+$m\mapsto\sum_g g\otimes\varphi(g^{-1}m)$
+到 $A[\Delta]\otimes_A M$，
+作用映射的复合为恒等，且诱导模
+对群环投射。第二结论在自由群环模
+上逐基向量成立：范数的像为
+常系数的轨道和，核为系数和零。
+再取群环线性直和因子，性质保留，
+不需要除以 $|\Delta|$。
+最后用
+$ab-1=(a-1)+a(b-1)$、
+$a^{-1}-1=-a^{-1}(a-1)$，
+及交换性即得生成式。
+\end{proof}
+此处不能以 Maschke 定理替代，
+因为 $l$ 可整除 $|\Delta|$。
+OrdProj.ordProj\_phi 的实际构造
+先在 neat 的上层 $U$ 与正规有限
+指数下层 $V$ 上取轨道特征函数
+$\chi$，使各陪集平移的和为1。
+在空间 $\mathrm{Sp}(V)$ 上
+$\chi$ 乘法保持所需变换条件；
+普通投影 $e$ 来自 ordStruct，
+定义 $\varphi=e\circ M_\chi$
+限制到 $\mathrm{Ord}(V)$。
+对普通向量 $m$，未施 $e$ 的
+各平移项和恰为 $m$。
+固定模 $\mathfrak m_A^k$，
+对有限陪集上的所有向量及 $m$
+选择共同足够大的阶乘幂 $U^{J!}$，
+它们模 $\mathfrak m_A^k$ 等于
+普通投影。$U$ 算子与陪集作用交换，
+且普通投影在普通向量上为恒等。
+故
+$\sum_g g\varphi(g^{-1}m)\equiv m
+\bmod\mathfrak m_A^k$
+对所有 $k$ 成立。
+由 Noetherian 局部环的 Krull
+分离性逐函数值取交，得到精确等式。
+ordFree 供应 $A$ 自由性，
+故 Higman 给普通模的群环投射性。
+实际 ordProj\_chi 的轨道自由性
+来自 neat，而非假定任意双陪集
+空间的作用自由。
+ordStruct、ordFree 以及 neat
+的真实几何供给仍须保留为前件。
+
+PiBasic.pb\_main 在同一个函数空间
+取各层局部化普通模
+$M_K=\operatorname{locPart}
+(\mathrm{Ord}(K),\mathrm{op},a)$。
+层交给有向并 $M=\bigcup_K M_K$，
+局部群平移把每个 $M_K$ 送入
+某个共轭细层，且与旧 Hecke 算子交换。
+于是实际表示限制到 $M$。
+若向量在 $M$ 中被 $K$ 固定，
+取共同细层并用普通条件与
+局部化相交相容，得其属于 $M_K$；
+故 $M^K=M_K$，而不只是包含。
+对 $K'\triangleleft K$，
+实际 level faithfulness 使
+$K/K'$ 与全局两层子群的商同构，
+不得额外假定没有核。
+ordProj 给 $\mathrm{Ord}(K')$
+在此群环上的投射性；
+locIdem 给投影 $\varepsilon$，
+其像为 $M_{K'}$，且与
+所有交换 Hecke 算子的陪集作用交换。
+包含与投影为群环线性分裂，
+所以 $M_{K'}$ 为投射直和因子。
+这就是 PiBasic 的第四结论，
+而不是由有限性或普通 $A$ 自由性
+直接推断 $A[\Delta]$ 自由。
+
+\paragraph{同一普遍行列式作用与特征点分离。}
+LevelUR2ActEx 在每个 $M_K$
+上由 IsJ 取得 $R$ 的作用；
+零模情形使用零作用，非零模情形
+经实际 Hecke 环的点映射取得。
+对层包含或局部平移，利用
+level\_change\_compat\_rank\_two\_of\_dense\_weight
+及普遍行列式/角色的同态唯一性，
+得到这些作用相容。
+故在有向并上可定义
+$\alpha(t)m=\alpha_K(t)m$；
+任意两种选层在共同细层中相等，
+加法、乘法和标量律由同一层验证。
+与局部群作用交换性同理由
+共轭细层相容给出。
+此处不能从逐层存在性单独推出
+有向并上作用；相容定理的
+稠密算术权输入必须明确保留。
+
+VLPiPts.piPts\_n\_alt 对非零
+$m\in M$ 取含它的有限层，
+在普通自由模基中选非零坐标 $a$。
+实际 DenseWt 给某算术权
+$x_0$ 使 $x_0(a)\ne0$；
+spec 的基独立性使专门化
+$\mathrm{sp}_0(m)\ne0$。
+在复数专门化空间中用真实
+自守分块、Hecke 特征相容及
+isoRefine/isoPick，取得
+$x:R\to\overline{\mathbb Q}_l$、
+连续 $\rho_x$、复局部表示 $\pi$
+和相容映射 $\mathrm{sp}$，
+满足
+\[
+ \mathrm{sp}(m)\ne0,\qquad
+ D_R\otimes_x=\det\rho_x,\qquad
+ \mathrm{sp}(\alpha(t)z)=
+ \iota(x(t))\mathrm{sp}(z).
+\]
+同时 $\mathrm{sp}$ 与各局部群
+作用相容，且每一辅助位上的
+局部表示为相应不可约表示的
+同型和，具实际 WOT 条件。
+这里 $\mathrm{sp}$ 是逐向量可选，
+不要求同一特征点分离所有向量，
+也不把稠密点集解释为整个 $R$
+已经约化。
+真实 spec、partAct0\_alt、
+core\_eigen\_of\_weight\_char\_hecke\_level
+及局部 WOT 供给尚须独立核验。
+这正是 umod\_abs 同时组装
+piBasic、levelUR2ActEx\_alt、
+hiComm、piPts\_n\_alt 的原因。
+
+\paragraph{局部角色与好谱关系。}
+实际 TLocDataT.locDataT\_alt
+使用 recTExists、extraV、
+artinEl 与 jqEmbed。
+此处必须保留相应 LLC 的规范化，
+不能只说 Frobenius 特征值等于
+Hecke 特征值。
+设局部域剩余基数为 $Q$，
+$x$ 为均匀化元，$\delta$ 为
+残余 $l$ 主商生成元，$\chi$
+为环面广义特征角色。
+编号 $i=0,\ldots,n-1$。
+由归一化主级数的模角色，
+\[
+ \psi_i(t)=Q^{i\,\operatorname{ord}(t)}
+ \chi(\operatorname{mulSingle}_i(t))
+ |t|^{(n-1)/2}.
+\]
+LLC 的代数规范化 algNorm
+再扭乘 $|t|^{(1-n)/2}$，
+恰消去半权因子。
+因 artinEl 中几何 Frobenius
+$\mathrm{fr}$ 对应的 Artin 元
+有 $\operatorname{ord}=1$，
+惯性 $\tau$ 对应的 Artin 元
+有 $\operatorname{ord}=0$，
+故底层谱为
+\[
+ \alpha_i=Q^i\chi(\operatorname{mulSingle}_i(x)),
+ \qquad \beta_i=\chi(\operatorname{mulSingle}_i(\delta)).
+\]
+这与 ArPl 的 $\mathrm{fr}=\sigma^{-1}$
+相容，而非将算术 Frobenius 的
+局部 Artin 赋值误用为1。
+实际 artinEl 还给驯关系及
+最大 pro-$l$ 惯性核上的
+角色平凡性。
+
+若所有 $i\ne j$ 满足
+$\alpha_i\ne\alpha_j$ 且
+$\alpha_i\ne Q\alpha_j$，
+则由上式及 $Q>1$、$\alpha_i\ne0$，
+相应单字符段不相链接；
+TLocDataT.unlinked\_of\_gen
+与 plainGd 给实际 Gd。
+若为 spherical 点，则由
+spherical LLC 条件也得 Gd；
+但第二条矩阵关系仅在好谱条件下
+使用，不能由 spherical 单独推断。
+实际 WOT 的 isWDOf 及 wdChar
+给全部 Weil 元的特征多项式
+与上述角色乘积一致，并在
+惯性核且特征多项式为 $(T-1)^n$
+时给表示为1。
+后一结论是明确的源前件，
+不可只从特征多项式推出。
+利用驯关系及 rel\_of\_chars，
+在好谱时得到
+\[
+ \chi_{\rho(\mathrm{fr})}(T)=
+ \prod_i(T-\alpha_i),\qquad
+ \prod_{k\ne i}(\rho(\mathrm{fr})-\alpha_k I)
+     (\rho(\tau)-\beta_i I)=0.
+\]
+第一式亦适用于 spherical 分支。
+recTExists、extraV 的 LLC 入口、
+jqEmbed/GeometricLemma、
+wdChar 与 rel\_of\_chars 的
+实际条件仍需逐项独立核验；
+本段不把局部特征值公式当作
+整个局部对应已经证明。
+
+\begin{proposition}\label{prop:ordvan-hecke-nilpotence-548}
+设 $K$ 为域，$S$ 为交换 $K$ 代数，
+$Q\ge2$ 为整数，$b\ge1$。
+给定 $\alpha_i\in K$、$U_i\in S$，
+$(U_i-\alpha_i)^b=0$。
+记
+\[
+ f_Q(U)=\prod_i\prod_{k\ne i}
+ (U_i-U_k)(U_i-QU_k).
+\]
+若存在 $i\ne k$ 使
+$\alpha_i=\alpha_k$ 或
+$\alpha_i=Q\alpha_k$，
+则 $f_Q(U)^{2b}=0$。
+若底层矩阵 $P,T$ 满足
+$\prod_{k\ne i}(P-\alpha_k I)(T-\beta_i I)=0$，
+则对任意 $e+1\ge b$，
+\[
+ \left(\prod_{k\ne i}(P-U_kI)\right)^{e+1}
+ (T-\beta_i I)=0
+\]
+于 $S$ 上成立。
+\end{proposition}
+\begin{proof}
+坏谱时相应差值为两个
+$b$ 次幂零元的线性组合；
+二项式展开给其 $2b$ 次幂为零。
+该差值是 $f_Q$ 的因子，
+故第一式成立。
+好谱所需的第二式实际不必
+假设谱互异：在 $S[X]$ 中
+由因式定理，
+$X-\alpha_k$ 整除 $(X-U_k)^{e+1}$，
+因为代入 $\alpha_k$ 得零。
+分别相乘给
+$\prod_{k\ne i}(X-\alpha_k)$
+整除 $\prod_{k\ne i}(X-U_k)^{e+1}$。
+在矩阵 $P$ 处代入，
+多项式彼此交换，可将整商
+置于左边，再用原矩阵关系。
+此处没有把惯性矩阵 $T$
+与 $P$ 交换，也未对 $S$
+中的幂零元作除法。
+\end{proof}
+对应 FNil.fNil 与 PowRel.powRel。
+NilKill.nilKillX 由真实
+jqLine（GeometricLemma、
+BernsteinZelevinskyFiniteness）
+给共同广义特征分量上的
+幂零指数 $b=n!$，并由 thetaFin
+使惯性环面有限阶算子在复数域
+可对角化，故 $y_i$ 没有额外
+幂零误差。
+不能仅凭不可约表示的有限维
+不变量推出 $n!$ 界；
+需要实际 Jacquet 模长度控制。
+源 absNil 用各共同广义特征
+分量的代数商测试，nilKill\_loc
+用同型和上的有限线性组合传递
+（紧开不变量在复数域可平均），
+nilKillX 再限制到全部辅助位
+不变量。这里平均只在复数域，
+不在整群环除群阶。
+
+取 $e=2n!$。
+ReductionOfPolynomialElementPow
+在每个广义谱测试中，
+好谱用第二式令相应群代数
+矩阵为零，故其迹为零；
+坏谱用第一式令 $f_Q^e=0$。
+两分支统一得
+\[
+ f_Q(U)^e\operatorname{tr}_D
+ \left(
+ \left[\prod_{k\ne i}
+      ([\mathrm{ph}]-U_k)\right]^{e+1}
+ ([\mathrm{ta}]-(1+y_i))
+ \right)=0
+\]
+在实际层作用上成立。
+精确说，先在每个复数测试商
+验证此多项式等式，再用
+relOfX\_alt 从 nilKillX 得
+复表示上算子为零。
+半线性特征映射与变量作用相容
+经多项式归纳延伸到整个多项式环；
+实际特征点分离保证对每个原向量
+的零像蕴含原向量零，
+故整模上的算子为零。
+无需假定整 Hecke 环约化。
+将单辅助位的 $f_Q$ 乘以
+其余位的谱差因子，即得到全局
+$fEl^e$ 清分母关系。
+这就是 OpRelX 的第二关系及
+固定指数 $E=2n!$，
+不依赖模深度或辅助层号。
+第一对称系数关系仍由
+SymOfVieta.symOf\_alt 与
+实际 spherical/普通谱前件供给。
+
+\paragraph{OpMod 组装与 TwoMaps 的边界。}
+OpOpOf.opOfX\_alt 在实际
+LevMod $A$ 上取两层 Iwahori
+不变量 $M_1,M_w$。
+新位剩余特征不为 $l$，
+故 $Q_j$ 在 $O$ 中为单位，
+也在 $A.R$ 中为单位。
+通过 thEx、delIso 取得
+群环作用及真实有限群
+$\Delta=\prod_{j,i}\mathbb Z/
+l^{a_j}\mathbb Z$，
+$a_j=v_l(Q_j-1)\ge N$。
+各标准生成元作用为 $1+y_{j,i}$。
+由 A.proj 及群同构搬运，
+$M_1$ 为 $\Lambda[\Delta]$ 投射模。
+trOf 给层迹是群范数，
+应用 \ref{prop:ordvan-higman-norm-548}
+得满射到 $M_w$，且
+$\ker\mathrm{tr}=\sum_{j,i}y_{j,i}M_1$。
+源 LevTwoOf.twoOf\_alt 另取
+球形不变量与基底模的真实同构 eM，
+包含至 Iwahori 模，及各位
+双陪集算子 $e_j$ 的乘积回到
+球形不变量。
+hkHypOf 给局部 Hecke 恒等式，
+twoMul/multiTwo 给实际 TwoMaps，
+其分裂多项式为基底行列式在
+$p_N(\mathrm{ph}_j)$ 的特征多项式。
+系数等式通过 $\beta$ 的
+Pair 相容及行列式 map/comap 传递。
+这些结构与上段 OpRelX 一起
+提供 Split 所需的 OpMod。
+本轮已核对范数、投射性、
+幂零指数及逐点传递，尚未
+独立验收 hkHypOf/twoMul、
+SymOfVieta、thEx/trOf 的
+实际 Hecke 恒等式，不能
+将 TwoMaps 的复合等式从
+球形包含关系单独推出。
+
+\paragraph{整旗及 TCoreOf 的上层接口。}
+OrdInt.ordInt 可直接用有限扩张
+DVR 上的 Iwasawa 分解：
+对给定旗基 $w$，有整可逆 $k$
+使 $kw$ 上三角。
+令 $w'=k^{-1}$，则 $w'$ 及逆整；
+对任意矩阵 $M$，
+$w'^{-1}Mw'$ 等于 $w^{-1}Mw$
+经上三角 $kw$ 共轭。
+上三角性及对角值不变，
+故原表示旗和修正后的余循环旗
+同时保持，局部见证 $Y$ 不变。
+这补齐 ModelSmall 的整旗选择，
+不需重复证明 Iwasawa 分解。
+
+TCoreOf.core\_of\_ord\_vanishing\_two\_phi\_all
+将 OrdVan2Alt 与 PhiAll
+接至 DenseThresholdMainCase。
+实际输入的 hN.irr 由 Burnside
+给全矩阵张成；hN.n3、PhiAll
+与非平凡圆分角色给 regDet。
+原全群余循环经 polNorm 选
+$X_0$，减去普通余边界，
+限制到指数二核后满足极化条件。
+原局部见证 $X_v$ 改为 $X_v-X_0$，
+因为 $dY$ 对见证线性，
+故修正余循环的局部旗不变。
+惯性上原表示为1，
+相减亦保留零条件。
+局部不等式
+$\psi_i\ne\psi_j\epsilon$
+分两类：$i=j$ 用真实 $l$ 位
+圆分角色非平凡性 epsDec；
+$i\ne j$ 用 hN.free 给
+圆分值1且指定角色不等的元素，
+排除上述角色等式。
+这些不能从一般不可约性推出。
+OrdVan2Alt 给限制余循环为余边界，
+再用 polNorm 的 hext 回到全群。
+所以接口本身条件清楚，
+未将 DenseThresholdMainCase
+或后续 NumberSp4Alt/NumberU3U
+直接标为完成。
+下一优先级是实际 polNorm/hext、
+regDet 的探测族供给及
+NumberSp4Alt/NumberU3U 到 VWin；
+同时保留真实 Hecke 几何的
+剩余依赖，避免无穷展开已完成
+的代数子链。
