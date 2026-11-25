@@ -1741,3 +1741,30 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 五板块：I 经典输入下终端归约保持；II TopG 的局部 Bessel 分支实质推进但全局未闭；III Row/Galois 未闭；IV VWin/Selmer/高度界部分闭；V Theta/Green 的局部周期、衰减与形式度接口进一步接合但全局未闭。原每小时任务未修改。
 
 质检：正文回读与字符串级 LaTeX 环境匹配、93个标签唯一性、新引用目标检查，8章结构不变；本轮正文净增17931个 JavaScript 字符（含换行）。未执行 XeLaTeX 编译、Lean 内核重放、全局公理/循环依赖审计与独立专家复核。不得据此宣布 GRH 独立证明完成。
+
+## v0.161 — 有限无穷位商测度及 IUnfold 乘重积分桥（2026-11-25）
+
+实时基线 main `b407526c57bf9904ca827828f81b4a9a7d707027`。原第708章内补入6项数学结果，不新增文件、不增章。正文提交 [fcacdac](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/fcacdacd501a3a00d60db3939d3e59f9ba7300d9)，回读 blob `2dcc1607f7a2e388df2fe47a9570c5c2d2b7fa28`，原文件8章、100个唯一标签，新引用目标均存在，新增环境配对静态检查通过。
+
+- wu-finite-quotient：由真实闭半直积、紧群保幺幂 Haar、局部商 Weil 及 Borel 截面归一化密度，证明 QuotRaw.quotRaw 所需正有限比例 C=(c_N c_H)^{-1} 与乘积商积分。环境测度不误称右不变；保留实际闭子群及 Haar 识别。
+- wu-product-height-meas：实际全积旗标下高度下确界等于局部下确界乘积，至少1、有限、上半连续、商不变；无需可测最小化者。
+- wu-tensor-gram：由 tensU_inner、tensU_span 直接推出多线性及满等距张量识别，排除零空间分支，补第706–707章。
+- wu-section-cut：Borel 截面纤维坐标给 a∈[0,1]、B=η((D∩S)∪{1})<∞ 及所有 c∈D∩S 的共同 t；接 SinfSection。
+- wu-mult-poly：有限覆盖、乘重右平移/左Γ不变、紧集 τ 正最小值及 4n²f 指数运输；LatCount、DistTri、ReductionTau、TauTrans、NormPow、OmCover 的实际供给仍保留。
+- wu-iunfold-majorant：区分接近高度下确界的 t 与截面选择 t'；使用紧开有限位投影、实际列界、同一稳定子覆盖及非负 Weil/Tonelli，得乘重积分 ≤ K μ_f(C_f) B∫w dν_Q。覆盖全部紧 Ω、全部基本域 Fs；不等同完整 FoldOK 的统一 Ω₀、a 及 IsFoldDatum 再生。
+
+实际固定源 7cbf7a0（路径相对于 src/Formalism/LocalToGlobal/SiegelLatticeTheory）：
+| 文件 | blob |
+|---|---|
+| HaarTransversals/WuDecay.lean | 334cf439a37c7bcbd70086a204267b822311f603 |
+| HaarTransversals/UnitaryHaarProducts/QuotRaw.lean | 463ca7578e1f408ddc40a9efffdfacf993aa04a0 |
+| HaarTransversals/UnitaryHaarProducts/BesselLevi.lean | 8b785706dc19f51ca31de8aad50f3a8cf1a402e4 |
+| HaarTransversals/UnitaryHaarProducts/SCompact.lean | def618593bd86f09006c268414caca520779a82a |
+| HaarTransversals/UnitaryHaarProducts/IUnfold.lean | 20deb3e16218dce2763358c37fd9e8bde3258d8c |
+| HaarTransversals/UnitaryHaarProducts/HaarOn.lean | 94e2ecff67bb6e9ac330225d8834fa3800ad2116 |
+| HaarTransversals/UnitaryHaarProducts/SettingBlocks.lean | ff54210e9b0112d1adc89da920cf80c019f7ee31 |
+| HaarTransversals/UnitaryHaarProducts/InHHAlg.lean | a0818d20735e89ef490514da89a899443b6e90f1 |
+| FlagStabilizerTensors/RootLatticeThresholds/LocUniqGen.lean | dc3ba297ed432ae5e3ecc9bd5733be712ce60364 |
+| FlagStabilizerTensors/LocWSOf.lean | bdd96cd6896afa9333c1ffa1cfaf6d43f0804b6d |
+
+五板块仍按真实 Dirichlet GRH 终端 H 审计：I 经典输入下终端归约保持；II 局部到全局分析链新增纸面接合、算术供给及完整 FoldOK 待证；III Row/Galois 未闭；IV VWin/Selmer/统一高度未闭；V Theta/Green 真实全局匹配及体积界未闭。第211章反例隔离待证。未进行 Lean 重放或独立同行复核。现有 GitHub Actions grh-closure-tex.yml 的 push 路径包含正文及本台账，实际配置为构建 main、closure-main 并上传 PDF/log artifact，不自动提交 PDF 至分支；本次未确认编译成功或二进制产物推送。原每小时任务不修改。
