@@ -3065,3 +3065,309 @@ $\rho$，几乎所有扩张上限制同构。
 I 逻辑归约完成，II--V 尚未整体闭合；
 终端 $H$ 未由本稿无条件证明。
 不新增编号章，未执行独立 Lean 重放与第211章隔离。
+
+\section{几何降维的谱判定与晶体极限的精确切口}
+\label{sec:divall-closedphi-548}
+固定上游 7cbf7a0，接续
+\ref{sec:row-trace-limit-548}。
+本节沿真实 DivAll、ClosedAtL、ClosedPhi，
+只消除可直接验收的数学义务。
+特别区分几何大表示中存在指定秩子表示，
+与已经存在子表示后确定其局部谱这两个问题。
+
+\begin{proposition}\label{prop:div-lie-specialize-548}
+设 $K$ 为特征零代数闭域，$K'/K$ 为域扩张，
+$\rho:\Gamma\to GL_N(K)$。
+若源 InLieZar 意义下 $X\in M_N(K')$，
+且有 $n$ 个特征值 $e_i\in K'$ 满足 IsLac，
+则存在 $X_0\in M_N(K)$ 及其 $n$ 个特征值
+$e_i^0\in K$，仍满足同一 Lie 条件和 IsLac。
+这里 IsLac 指对任意非空不交指标子集 $A,B$，
+\[
+ |B|\sum_{i\in A}e_i-|A|\sum_{i\in B}e_i\ne0,
+\]
+不只是特征值两两不同。
+\end{proposition}
+\begin{proof}
+用有限个矩阵元变量及 $n$ 个特征值变量
+组成多项式环 $R$，令 $I$ 为在 $(X,e)$
+求值到 $K'$ 的核，故 $I$ 为素理想。
+对所有上述 $A,B$，记线性多项式为 $g_{AB}$，
+其有限乘积 $G$ 在 $(X,e)$ 处非零，
+故 $G\notin\sqrt I=I$。
+由 Hilbert 零点定理
+$I(V_K(I))=\sqrt I$，存在 $K$ 点 $(X_0,e^0)$
+使 $I$ 的所有多项式为零且 $G\ne0$。
+不必假设原 Lie 条件仅由有限个特定多项式给出。
+若 $f$ 在所有 $\rho(g)$ 上消失，
+则单位点方向导数 $df_1(X)$ 是矩阵元的
+$K$ 系数线性表达式，按 InLieZar 它在原点为零，
+故属于 $I$，从而 $df_1(X_0)=0$。
+此外 $\det(e_i I_N-X)=0$ 是 $I$ 中的
+多项式关系，故 $e_i^0$ 是 $X_0$ 的特征值。
+$G\ne0$ 保持所有平均值分离；
+取单元素 $A,B$ 即得互异性。
+\end{proof}
+对应 SpecPtPf.SpecPt\_of 与 SpecLiePf.SpecLie\_of。
+直接引用经典零点定理，不发展一般代数几何。
+注意这是 Lie 方向的特化，不是将全部原表示
+或任意 $K'$ 线性代数结构下降到 $K$。
+
+\begin{proposition}\label{prop:div-minpoly-closed-548}
+在 Hausdorff 拓扑域 $K$ 上，
+设 $\rho:\Gamma\to GL_N(K)$ 的矩阵元连续，
+$S\subset\Gamma$ 稠密。若每个 $s\in S$
+有非零次数不超过 $n$ 的湮灭多项式，
+则每个 $g\in\Gamma$ 的最小多项式次数均不超过 $n$。
+\end{proposition}
+\begin{proof}
+将 $I_N,M,\ldots,M^n$ 按矩阵元展成
+$N^2\times(n+1)$ 的矩阵 $A(M)$。
+存在次数不超过 $n$ 的非零湮灭多项式
+等价于这些列线性相关，等价于秩至多 $n$。
+若 $n+1>N^2$，秩界自动成立；
+否则由所有 $(n+1)$ 阶子式为零刻画。
+每个子式是矩阵元的多项式，零集闭；
+故该条件在 $\Gamma$ 中闭，含稠密 $S$
+即为全群。由最小多项式定义得结论。
+\end{proof}
+对应 DivPlus.plus\_of 中 hDeg=DegAll 的作用；
+连续性只传递湮灭多项式的存在，
+不传递任意选取的 $P(s)$ 的系数函数连续性。
+
+\begin{theorem}\label{thm:div-spectrum-pin-548}
+设 $M\in M_a(K)$，$Q$ 为首一 $a$ 次多项式，
+$Q(M)=0$。下列任一附加条件均保证
+$\operatorname{charpol}(M)=Q$：
+\begin{enumerate}
+\item $\operatorname{charpol}(M)$ 可分；
+\item 在代数闭域中写 $Q=\prod_{z\in S}(T-z)$，
+其中 $S$ 为大小 $a$ 的非零根多重集，
+且任意大小 $a$、元素均来自 $S$ 的多重集
+$S'$ 若 $\prod S'=\prod S$ 则 $S'=S$；
+另有 $\det M=\prod S$。
+\end{enumerate}
+第二项不要求 $M$ 可对角化。
+\end{theorem}
+\begin{proof}
+可分情形在分裂域中每个特征值均为 $Q$ 的根，
+且互异的特征值有 $a$ 个。
+因 $Q$ 首一且次数为 $a$，两个多项式相等。
+第二情形由 $Q(M)=0$ 得每个特征值
+（计重数的多重集 $S'$）属于 $S$，
+而 $\operatorname{charpol}(M)$ 首一次数 $a$，
+且 $\prod S'=\det M=\prod S$。
+由给定的 GenericMul 型条件得到 $S'=S$，
+再由首一多项式的根分解即得结论。
+也可用 $\operatorname{charpol}(M)\mid Q^a$
+先取得根的支撑包含。
+不能从 $Q(M)=0$ 与次数相同直接断言两者相等：
+例如 $M=I_2,Q=(T-1)(T-2)$。
+\end{proof}
+对应 SepPin、PRootPin.rootPin\_of、
+PGenPin.genPin\_of。$P\mid rootPol(S)^m$
+的源 RootPin 版本直接使用第二项的根支撑论证，
+无须重复矩阵理论。数域嵌入的多项式求值、
+行列式与特征多项式运输均是环同态恒等式。
+
+\paragraph{实际 DivWCoreLac 的唯一未消去结构切口。}
+PDivSet.divSet\_of 用 SenWLac、LacBridge
+取得真实 $X$ 及 IsLac 谱，
+令 $S$ 为存在首一 $a$ 次湮灭多项式
+且 $(-1)^a P(0)=\psi(g)$ 的稠密元素集，
+逐点选 $P$，在补集任取1。
+LateralTheory.DivDb.goal\_holds 不是一般
+intersection number base change 定理。
+虽然其十三项输入的声明名为
+intersectionNumber\_baseChange，
+实际类型为 SpecLie、DegAll、Struct、Key、
+BigCorner、Semis、MatrixUnits2、Rep、DenseAlg、
+FinSub、FinDense、FinPoly、FinEmbed；
+FinSpecLie 与 FinKey 的实际定义和调用已核对。
+不能根据声明名援引代数循环交数的经典文献。
+DivPlus.plus\_of 先经前两项得到 $X_0,e_0$
+及全群最小多项式次数界，
+再由 Struct 得 $p$ 及实际结构 $hG$。
+Key 的全群与开子群分支分别供给 BigCorner
+和 DenseAlg；BigCorner 给 $R$，
+Semis 与 MatrixUnits2 给同一矩阵单位系，
+Rep 构造 $r,A,B$，FinSub 才给子表示、
+连续矩阵表达和双向湮灭关系，
+FinDense 给可分特征多项式的开稠密集合。
+在这些真实结构条件成立后，
+定理 \ref{thm:div-spectrum-pin-548} 和
+行列式连续性即可给后半段全部谱与行列式传递；
+FinEmbed 还须给相互交织的 $T_j,T'_j$
+满足 $\sum_jT'_jT_j=1_N$。
+将 $T_j$ 堆叠成 $\mathcal T$、
+将 $T'_j$ 并排成 $\mathcal T'$，
+则 $\mathcal T'\mathcal T=1_N$，
+故 $\mathcal T$ 单射，秩 $N$；
+按源 $Fin(n)\times Fin(k)$ 指标重排，
+其交织关系正为 $r\otimes I_k$ 与 $\rho$。
+于是 $\rho$ 嵌入 $r^{\oplus k}$，
+给实际 Covers。仅有 Inside 不足以推出 Covers。
+本节没有证明中间 Struct/Key/BigCorner/Rep
+的非标准结构构造，不把最终降维结论循环代入。
+
+\begin{proposition}\label{prop:div-unique-common-548}
+保持同一 $E,l,\iota,a,d,U$ 与 DetChar $\psi$，
+假设 DivOne、DenseUs、DetFrob 及实际 IsDivRep
+成立。对任一几何包，DivOne 所选的半单秩 $a$
+表示均属于同一个同构类，行列式均为 $\psi$。
+\end{proposition}
+\begin{proof}
+任取两个候选 $r,r'$，其 IsDivRep 各有
+有限例外素集 $X,X'$ 与开稠密集 $V,V'$。
+以 DenseUs 对 $X\cup X'$ 给原可用
+Frobenius 元素稠密集；与两个开稠密集相交
+仍稠密，再经群逆元同胚仍稠密。
+在该集合中，同一个球形 $B$、同一个素位
+及原 Frobenius 元素 $g^{-1}$ 给
+\[
+ \iota(\operatorname{charpol}r(g))
+ =\prod_{z\in algSat(a,q_w,B)}(T-z)
+ =\iota(\operatorname{charpol}r'(g)).
+\]
+嵌入单射给迹相等；连续性延拓至全群。
+直接引用特征零半单表示的
+Brauer--Nesbitt 特征标唯一性，得 $r\simeq r'$。
+同一稠密集合上，比较常数项
+$\det r(g)=(-1)^a[T^0]\operatorname{charpol}r(g)$
+与 DetFrob 的 $\psi(g)$，
+两个 $(-1)^a$ 相消。
+由连续性，$\det r=\psi$ 在全群成立。
+\end{proof}
+对应 PDivUniq.divUniq\_of、PDivDet.divDet\_of。
+PDivOne.divOne\_of 的稠密输入由 $VBase$ 的
+有限坏集及 DenseUs 取逆元给出，
+$P=\iota^{-1}\prod(T-z)$ 的次数、常数项及
+湮灭性由 ESAt、DetFrob 供给。
+在 DivSet 已给 $r$ 后，
+Inside 的交织单射传递惯性恒等及 $P(r(g))=0$，
+在可分开稠密集上应用谱判定第一项
+即可得到 IsDivRep。
+PhiOfDivOf.divAll\_of 因此先对固定包取 $r$，
+对其他任意包取 $r'$，再按唯一性将 Inside、
+Covers 转回同一个 $r$。
+FrobeniusCondition 与 PhiSeed 使用同一行列式，
+JumpCondition 使用 Covers、半单性及 SubLoc；
+不为每个局部素位另选最终表示。
+经典晶体表示范畴对子对象及直和的稳定性，
+须在源 LocBridge 的实际模型下使用，
+不得凭全局半单性断言局部限制仍半单。
+
+\begin{proposition}\label{prop:hodge-power-sums-548}
+设 $k$ 为特征零域，$z\in k^\times$ 非单位根，
+$J,J'$ 为有限整数多重集。
+若对所有自然数 $m$ 有
+\[
+ \sum_{j\in J}z^{jm}=\sum_{j'\in J'}z^{j'm},
+\]
+则 $J=J'$。实际上只需 $m=0,1,\ldots,a$，
+其中 $a=|J|=|J'|$（由 $m=0$ 得相等）。
+\end{proposition}
+\begin{proof}
+$m=0$ 的两边分别为两个基数，
+特征零保证其相等为 $a$。
+令 $S=z^J,S'=z^{J'}$，保留重数。
+经典 Newton 恒等式
+$k e_k=\sum_{i=1}^k(-1)^{i-1}e_{k-i}p_i$
+从 $e_0=1$ 递推至 $e_a$，
+因特征零可除以每个 $k\ge1$。
+两组幂和相同给初等对称多项式相同，
+故首一根多项式相同，$S=S'$。
+由于 $z$ 非单位根，整数指数映射 $j\mapsto z^j$
+单射，从而 $J=J'$。
+零维时两者均为空多重集，结论同样成立。
+\end{proof}
+
+\paragraph{ClosedAtL 的真实局部模型及闭性边界。}
+ClosedAtL.closedAtL 先取
+$jl:G_{K_w}\to G_E$ 的实际连续桥，
+$j_E:E\to K_w$，定义 $J'(\tau)=J(\tau j_E)$。
+TraceConjugationCover.cover\_exists
+对全局 $r$ 及原族 $C$ 构造同一 Cv；
+cover\_pull 经 $jl$ 限制而不要求局部半单。
+任意原族 $\rho$ 的局部有限域模型
+经同一 Bw.e 运输 IsModel 及 repE；
+SstModel 与 IsJumpsAt.count\_eq
+给半稳定及固定 Hodge 重数，
+若原族全晶体则另给 IsCrys。
+目标 $r$ 的有限系数域模型由
+CompactRepField.exists\_finExt\_entries\_mem
+及 DeRhamRead.exists\_model\_of\_mem 给出；
+对任意指定的 $LL'$ 可取同时包含 $LL'$、
+$Bw.LL$ 的域。不能假设全族共同一个有限系数域。
+
+ClosedOfCover.closed\_of\_cover 的真实链为：
+以所有嵌入的共同跳跃界 $N$ 选取层
+Breuil--Kisin frame $F_m$，
+借 exists\_deRhamFrame\_limitLattice\_breuilKisinTower
+取极限 frame $F_0$ 及 hlink；
+由 isDeRham\_of\_breuilKisinFrame\_isDeRham
+与 deRham\_crystalline\_of\_lattice\_reads 得 DR，
+在全族晶体时由实际 $F_0.IsCr$ 得 Crys。
+Hodge 重数另取非单位根的 cyclotomic 值 $z$，
+层 Hodge 算子 $U'_m$ 与极限 $U$
+满足统一矩阵元界 $B_d$，
+交织误差 $\le B_d l^{-n}$；
+真实 trace\_pow\_eq\_along\_latticeTowerCover
+将各层共同幂和传给目标，
+于是定理 \ref{prop:hodge-power-sums-548}
+恢复全部跳跃重数。
+每个诱导嵌入由原模型域扩大后仍是同一 $\tau$，
+不得只检查一个嵌入。
+BK frame 存在、极限格、reads 及有界交织的
+实际证明仍需逐项验收；
+本节不声称普通迹极限自动具有晶体性。
+
+\begin{proposition}\label{prop:closedphi-powtr-548}
+保持源 ClosedPhiOfClosedTr 的
+$r,C,J,\sigma,S$ 及 JointApprox。
+若真实 ClosedTr 对每个 Weil 元素成立，
+且 $\phiSum(W,\sigma,n)$ 定义为
+$\operatorname{charpol}(W(\sigma))$ 的根的 $n$ 次幂和，
+则 ClosedPhi 的相应幂和等式成立。
+\end{proposition}
+\begin{proof}
+对 Weil 表示的任意矩阵，
+在代数闭域上三角化，
+$W(\sigma^n)=W(\sigma)^n$
+的对角元是原特征值的 $n$ 次幂，
+保留重数；$n=0$ 时迹为维数。
+故 $\phiSum(W,\sigma,n)=
+\operatorname{tr}W(\sigma^n)$。
+固定 $n$，用 JointApprox 对有限范围
+$0\le j\le n$ 取同一组迹及幂和逼近，
+取其中 $j=n$ 的不等式，
+经上述幂和与迹的识别，正好给
+ClosedTr 在 $\sigma^n$ 处的逼近输入。
+原族晶体性经实际 IsSstAtOfIsCrysAt
+给其半稳定前提；应用 ClosedTr，
+再逆用幂和迹等式，即得原 $S(n)$。
+对每个 $n$ 重复此论证，而不是假定所有 $n$
+共享同一组有限系数。
+\end{proof}
+对应 PowTrHolds.powTr\_holds、
+ClosedPhiOfClosedTr.congPhi\_of\_closedTr。
+实际 ClosedTr 仍调用 ClosedAtL、
+CoverJ、FrEx、OpEx2、FixOf、Tie2、TrLim；
+在 $\alpha(l,g)$ 的有符号次数下，
+源以正负部分给 $\alpha=\alpha_+-\alpha_-$，
+由 FixUr 分别取得算子，Tie2 读取同一个
+Weil 迹，TrLim 将原联合逼近传给极限。
+尚未验收 OpEx2 的真实算子构造与 TrLim，
+不能把本命题冒称成 ClosedPhi 无条件证明。
+
+\paragraph{本轮闭合边界。}
+本轮给出 Lie 谱特化、最小多项式闭性、
+谱判定、同构唯一性、Hodge 幂和重构和
+ClosedPhi 的最后传递六项完整条件式论证。
+真正瓶颈缩为 DivWCoreLac 的结构构造及
+BK 极限格和 ClosedTr 的实际算子；
+不再重复零点定理、Newton 恒等式、
+Brauer--Nesbitt 等经典理论。
+I 仅逻辑归约完成，II--V 未整体闭合；
+终端 $H$ 尚未由本稿无条件证明。
+未执行独立 Lean 内核重放及第211章依赖隔离。
