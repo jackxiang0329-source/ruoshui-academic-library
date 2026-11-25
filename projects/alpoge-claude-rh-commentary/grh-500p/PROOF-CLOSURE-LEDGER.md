@@ -1195,3 +1195,23 @@ prop:deg-frame-stab-700：在真实 CplxNF 前两项及双曲框正交补输入�
 五板块状态：I 经典输入下终端归约保持；II 的 FormB 与有限算术、秩、强迹及 KppOff 部分机制已有纸面证明，TopG 整体供给未闭合；III Row、IV VWin、V Theta/Green 完整供给未闭合。真实未证接口不可标记为已消除。原第211章反例完整依赖隔离仍未完成。
 
 实际验证：读取实时 HEAD、台账、main.tex、相关原章和上述15个固定源文件；新增节环境配对、12标签唯一、8章不变、审计分支 blob 回读通过（结构检查）。本轮未执行 XeLaTeX、Lean 内核重放、全书编译、公理或循环依赖审计及独立专家复核。封面历史 v0.120 保留。原每小时任务未修改。GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段33（v0.148）：CplxNF 正规形独立线性代数义务闭合
+
+基线 d38b80eb7c14e46483ba5071e3752e5a18d0d241。第700章原位新增一引理、一完整正规形定理、一扩域命题，文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex，blob f764ad2a7be0948ca0df294a255aa4e5afe511d6，提交 ab9533c0ba0e4274f3f33886336d14d7461174b5。不增章、不增文件，main.tex 未改。
+
+| 本轮读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| Formalism/FlagUnipotentLattices/MemOfOrthogonalAnisotropic.lean | bfe4673a2fc741b79d560890f57b36145a2e73bb |
+| Formalism/FlagUnipotentLattices/MinkowskiFactorialBounds/ExistsHasLeadingCoeffOfMemSpanBelow.lean | e84b8180de977e0157635e27d4ec9ab457463b14 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/CokernelGLCounts/RankPointCounts/CplxNF.lean | 901a87d2428e40e337410a4a173551162614fe81 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/CokernelGLCounts/RankPointCounts/SpanAtMono.lean | ead426100cac23c628243983824be450f70a04cb |
+| Formalism/SharpRestriction/CuspSpanNormBounds/KappaEndpoints.lean | f41d3d7dace19d5a35c6fff40b0cdf82ad50b237 |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/CokernelGLCounts/RankPointCounts/KappaOffDiagonal.lean | 9180a63c81a83047a57dc4d4a9fd113205995186 |
+
+lem:flag-step-700 对照实际 LieN、DPsi 和 Relevant 三个定义，从斜 Hermitian 楔映射 Y_v(y)=B(y,v)x−B(y,x)v 得共同 LieN 及 DPsi 首项，逐任意 t 缩放 v 后取 t=bar d 得 2d bar d=0，借双正交补证明旗标推进关系。thm:flag-nf-700 覆盖 I 非零及零两支；非零支通过有限逐级推进与末向量不在 X+X' 的事实证明最高指标一致、共同系数比例与交空间的尾段基；零支先排除 D_r=0，再用可逆交叉 Gram 与行列变换求共同负向量，零范数余项由真实 Aniso 排除，而非误用正定 Cauchy–Schwarz。统一证明 D_j 非零、比例范数、共同张成空间的维数及根基、两交恒等式与两和恒等式，包含空旗标 r=0 和 j=0。prop:cplxnf-extension-700 用有限坐标的 K 线性基证明矩阵核的扩域，并运输交、和、正交补到每个无限位。此前 CplxNF 独立线性代数证明义务已消除：在实际旗标/Relevant/G=0 条件下不再另设 NormalForm、NFRat 或 CplxNF。源 nfH/nfF/nf_rel/nf_G/nf_pos 与 nfRat 的接口对照已写；p_posX 等真实结构的供给尚未逐层审计。并非整个 KppOff 或 LinkS 无条件闭合。
+
+五板块状态：I 经典输入下终端归约保持；II、V 共享的 CplxNF 正规形义务已给完整纸面证明，KppOff 其余真实几何与积分输入未消除；II TopG、III Row、IV VWin、V Theta/Green 整体仍未闭合。下一轮优先核验 RHaarRel0、ShiftCore、FixNormC 的真实轨道积分换元，继而 PairsDegCutC 及同一族 S30/A30 计数；不重复正规形或 Schur 代数。第211章反例完整依赖隔离仍待审计。
+
+实际核验：实时 HEAD、台账、main.tex、原章和上列六个固定源文件读取；新增节审计分支回读，8章不变，16标签唯一、新引用目标及环境配对检查通过。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环审计、独立专家复核。封面仍为历史 v0.120；原每小时任务未修改。GRH 尚未由中文稿独立证明。
