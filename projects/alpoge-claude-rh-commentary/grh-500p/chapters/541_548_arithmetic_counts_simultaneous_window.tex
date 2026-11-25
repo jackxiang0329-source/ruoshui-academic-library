@@ -17609,3 +17609,352 @@ Theta 两向递推、列包的实际满射。
 是否可由精确经典定理覆盖，
 并检查真正的全局公理依赖。
 上述条件式重构不构成 GRH 证明。
+
+
+\paragraph{Theta 端点非消失的解析依赖审计。}
+固定上游 \texttt{7cbf7a0}。
+本节优先处理 v0.236 的 PolZero、
+NonZeroBot 与 EndA/EndB。
+必须区分目标的整个右半临界带
+非消失与经典整数特殊值非消失。
+实际 Published.HeckeLEntireAndNonzeroAtOne
+只要求酉 Hecke 角色 $\chi$ 的
+两项性质：非纯虚范数幂时
+有限 L 函数全纯延拓；$\chi\ne1$
+时在1解析且非零。
+HeckeLEntireAndNonzeroAtOneHolds
+对非范数幂用理想角色级数延拓，
+对非平凡纯虚范数幂则用
+Dedekind zeta 在 $1+it$ 的非消失
+（$t\ne0$），并避免将其极点
+误判为零点。可直接引用经典
+Hecke--Tate 理论及直线
+$\Re s=1$ 非消失。
+参考 Tate, Fourier analysis in number
+fields and Hecke's zeta-functions,
+Algebraic Number Theory (1967)；
+直线非消失须另引用经典
+Hecke 非消失定理，不是由函数
+方程单独推得。未核验纸本页码。
+此输入不包含 $\Re s>1/2$
+的任意非消失断言。
+
+\begin{proposition}\label{prop:theta-integer-critical-548}
+令 $E$ 为 CM 域，$\chi$ 为酉
+Hecke 角色，每个复位的分量为
+$(z/|z|)^{m_v}$，$m_v\in\mathbb Z$，
+至少一处 $m_v\ne0$。
+若整数 $j$ 满足
+\[
+ 2j+|m_v|>0\qquad(\forall v\mid\infty),
+\]
+则有限 Hecke L 函数的全纯延拓
+满足 $L(j,\chi)\ne0$。
+\end{proposition}
+\begin{proof}
+直接引用 Hecke--Tate 延拓、
+函数方程、Euler 乘积及
+$\Re s=1$ 非消失。
+至少一个非零角权排除纯虚
+范数幂，逆角色亦然。
+令 $Q=|d_E|N\mathfrak f_\chi>0$，
+采用标准酉规范化
+\[
+ \Lambda(s,\chi)=Q^{s/2}
+ \prod_v\Gamma_{\mathbb C}(s+|m_v|/2)
+ L(s,\chi),
+ \quad\Gamma_{\mathbb C}(z)
+ =2(2\pi)^{-z}\Gamma(z).
+\]
+函数方程为
+$\Lambda(s,\chi)=W(\chi)
+\Lambda(1-s,\chi^{-1})$，
+$|W(\chi)|=1$。
+若 $j\ge1$，直接由上述
+经典非消失得结论。
+若 $j\le0$，则 $1-j\ge1$，
+逆角色在该整数处非零。
+其 Gamma 参数均为正，
+故 $\Lambda(1-j,\chi^{-1})\ne0$。
+由函数方程得 $\Lambda(j,\chi)\ne0$。
+假设 $2j+|m_v|>0$ 恰保证
+原侧每个 Gamma 参数为正，
+无极点且非零，遂得
+$L(j,\chi)\ne0$。
+这两种情形穷尽整数，
+却不穷尽实数或复数；
+不能把结论延伸到 $0<\Re s<1$。
+\end{proof}
+对应 Reductions/WeightConstants/Bridge
+的 heckeL\_ne\_zero 及
+LatticeBasics/ExistsIsHeckeLOfCompleted
+的同名参数化定理。
+源 exists\_weights 逐复位
+识别 CM type，改变代表嵌入
+可能改变 $m_v$ 符号但不改绝对值。
+params\_of 由无限位的稠密性
+将对角元上的角色恒等式
+传到全部无穷分量，并识别
+虚范数参数为0。
+ConstOfGood.lInt2 再由
+exists\_hchar\_unitary、hasExp\_nu
+与 Geo.kappa 给源角色
+$\nu,\nu^{-1}$ 的上述条件。
+写 $D=a+a'$，实际角权满足
+$|m_v|>D$（由 kappa 的严格界），
+故当 $2j\ge-D$ 时
+$2j+|m_v|>0$。
+这正是 LInt2 的量词：
+对两种角色均有同一角色的
+全纯延拓，在所有 $2j\ge-D$
+的整数点非零。
+不能删去角权约束或把 $\nu$
+替换成任意 Dirichlet 角色。
+特别是角权为零的平凡角色
+不满足此论证。
+实际桥接的局部角色及权值
+识别还须与纸本规范化复核。
+
+\paragraph{NonZeroBot 的真实 doubling 非消失。}
+BotAsm.pair\_ne\_zero 的秩
+记为 $n,d$，要求 $1\le n<d$，
+$d=2k$ 偶，谱点 $s_0=(d-n)/2$。
+源给出 $Z(s)$、归一化因子 $d_T(s)$
+及坏位积分 $H(s)$。
+在充分右侧的绝对收敛域，
+实际 Euler 分解给
+\[
+ Z(s)d_T(s)=H(s)
+       \prod_{i=0}^{n-1}L(s+n/2-i,\chi).
+\]
+这里被排除的有限位上 $\chi$
+在全部上方位分歧，
+相应标准 Euler 因子为1，
+故 hasProd\_off 可识别全 L 函数，
+不能任意删掉不分歧因子。
+在右侧所有平移参数实部大于1；
+经 NormZeta 的全纯域、离散
+异常集及 BadFactor 的全纯性，
+恒等定理将乘积等式延至
+实际包含 $s_0$ 的正实部区域。
+注意不除以 L 函数来延拓。
+若原 Theta 积分为零，
+NormZeta 给 $Z(s_0)=0$；
+BadFactor 独立给 $H(s_0)\ne0$。
+平移参数恰为
+\[
+ s_0+n/2-i=k-i\in\mathbb Z.
+\]
+因 $i\le n-1<d$，
+$2(k-i)=d-2i\ge-d$。
+逐项应用 LInt2（其实际
+$\chi$ 为 $\nu$ 或 $\nu^{-1}$），
+得到每个 L 因子非零，
+与乘积等式矛盾。
+因此所用 L 非消失是整数特殊值，
+不是 GRH。必须保留 $n<d$、
+$d$ 偶、分歧条件及坏位非零
+等真实前件；本段不独立构造
+BadFactor 或 NormZeta。
+nonZeroBottom\_of\_doubling\_integral
+分别对两侧应用上述推导，
+通过 Geo.even、限制角色相容
+和局部匹配取得 NonZeroBot。
+再由 NonZeroAn 的真实塔传递、
+SplitEx、ToSo 和常数项消去
+给 PolZero 所需非零见证。
+这条路径与 TLiftK 的
+\ref{prop:tlift-absne-548}
+不同，不能混用两种非消失的
+测试函数或收敛前件。
+
+\begin{proposition}\label{prop:theta-polzero-herm-548}
+设 $\mathcal H$ 为复内积空间
+（内积第一变量线性），
+$U_t,V_t\in\mathcal H$ 为同一
+非空指标族的向量。
+设对任意 $(s,u),(s',u')\in\mathbb C^2$
+有常数 $\lambda$（可依四个标量）
+使对全部指标 $t,t'$，
+\[
+ \langle sU_t+uV_t,s'U_{t'}+u'V_{t'}\rangle
+   =\lambda\langle V_t,V_{t'}\rangle.
+\]
+设至少一个 $V_{t_0}\ne0$，
+且至少一个 $U_{t_1}\ne0$。
+若有线性算子 $B:\mathcal H\to\mathcal W$
+（复向量空间），满足
+$B(V_{t_0})\ne0$ 且
+$B(U_{t_0}-cV_{t_0})=0$，
+其中 $c$ 是组合 $(1,0),(0,1)$
+所得共同常数。进一步设 $\mathcal W$
+为内积空间，且
+$\|B(U_{t_0}-cV_{t_0})\|^2
+=\lambda_D\|B(V_{t_0})\|^2$，
+其中 $\lambda_D$ 为差向量组合
+$(1,-c),(1,-c)$ 的比例常数。
+则所有 $t$ 满足 $U_t=cV_t$ 且 $c\ne0$。
+\end{proposition}
+\begin{proof}
+设 $D_t=U_t-cV_t$，
+则 $\langle D_t,V_{t'}\rangle=0$。
+由假设得
+$\langle D_t,D_{t'}\rangle
+=\lambda_D\langle V_t,V_{t'}\rangle$，
+但单有这两条可能有
+$\lambda_D>0$，不能直接令其为0。
+由明确假定的范数传递恒等式，
+ $B(D_{t_0})=0$ 与
+$B(V_{t_0})\ne0$ 给
+$\lambda_D=0$，
+对所有 $t$ 有 $\|D_t\|^2=0$。
+由内积正定性得 $D_t=0$；
+非零的 $U_{t_1}$ 排除 $c=0$。
+\end{proof}
+源 PolZero.polZero\_of 的核心
+不是任意抽象 Hermitian 线
+自动成比例，而是 HermLine、
+CoefLine 与 ThConst 的联合供给。
+实际使用时必须包括命题中
+明示的额外范数传递恒等式。
+具体 $U_t=I(\Phi)$、
+$V_t=I'(\Phi')$，
+$t=(\Phi,\Phi')$ 为匹配多项式对，
+在紧自守商上取 Petersson 积分。
+HermLine 给共同 $c$ 和
+差向量的 $\lambda_D$。
+在 NonZeroAn 给的非零第二侧
+向量处，ThConst 与 Fubini 给
+\[
+ B(f)=\frac{\langle f,V_{t_0}\rangle}
+              {\operatorname{vol}(V')}
+ \quad\text{（常函数）}.
+\]
+$B$ 实为对该点固定 $\Phi'$
+的 Theta 配对算子。
+CoefLine 恰提供对
+$D_{t_0}$ 与 $V_{t_0}$ 的
+上述范数比例关系（以源 pet
+内积表示）；体积非零。
+源因此推出 $\lambda_D=0$。
+紧商连续自守函数的零范数
+蕴含处处为零，故 PolConst
+对每个匹配多项式对成立。
+另一侧的独立非零见证和
+MatchEx 排除 $c=0$。
+从 PolConst 到所有 Match
+还需实际序列逼近与积分连续性；
+不能以多项式稠密性直接
+替代交换极限的条件。
+ConstOfGood 的实际路径使用
+分裂位选取、normOne\_mem
+及 StrongApproxSU，
+连续左平移稳定子为闭子群，
+由全群生成得到常函数。
+所引用 p5 仅为前述经典
+Hecke 在1非消失；
+尚未独立核验 normOne\_mem、
+HermLine、CoefLine、ThConst
+的真实供给与极限传递，
+故本轮并未完成全局无循环审计。
+
+\paragraph{EndA/EndB 的真实消去而非循环调用。}
+TowerCodimensionTwo.diff\_data
+先将同一匹配对的积分差
+$f=I(\Phi)-c I'(\Phi')$
+置入 $\mathrm{Sig}$，并把
+常数项拆为
+$fa-cfa'$ 与 $fb-cfb'$。
+EndA 由给定的常数项系数等式、
+MatchStab 与 comp\_zero
+先消去第一分量；
+在实际 $q=0,p>0$ 的分支
+BetaZero 消去第二分量。
+zero\_of\_line 再以 CuspOfLine
+给尖点性；OrthIso、OrthAn
+按 $p,q$ 的正性选择分别给
+两侧正交性；PerpZero
+给 $f=0$。不能从一个常数项
+消失直接断言任意自守函数为零。
+EndB 先消第二分量，
+剩下 Pure 的第一分量。
+sumB 对 $p$ 归纳，保持 $q\ge1$：
+$p=0$ 用 TowerB 得适配超曲平面、
+AlphaZero 与 zero\_of\_line；
+$p>0$ 时 TowerCodimensionTwo
+在实际同一域、角色与模型下降
+到 $p-1$，秩 $a$ 减2，
+$q$ 和 $a'$ 保持。
+alphaLow 给低层 $\mathrm{Sig}$，
+twoStep 给 Pure，归纳假设令
+低层函数零，comp\_zero
+令剩余系数零，再回 zero\_of\_line。
+SigRe 的平移改变用
+$R_k$ 可逆性回收。
+这不是以 EndB 自己证明 EndB，
+而是严格下降的自然数归纳。
+真实 EndCore 的
+OrthAn 通过 NonZeroAn、
+NormZeta、NonZeroBot 等供给，
+与 PolZero 同样经经典整数值
+非消失。EndA/EndB 未将待证
+StepAlpha/StepBeta 作为显式输入。
+但实际 AlphaLow、TwoStep、
+CuspOfLine、OrthIso/OrthAn、
+PerpZero 及系数等式仍须验收，
+不得从该局部调用核对断言
+全局无循环。
+
+\paragraph{chart 级 Lefschetz 的最小剩余接口。}
+ExistsChartLiftOfFiniteCover
+的实际末端是 field0\_of，
+其 $a>d$ 分支由外幂超过维数
+为零与行列式多项式次数界
+给两端同时为零。
+$a\le d$ 的分支将局部系数
+$g_l/c$ 的取值转为 Y1 记录，
+分母在固定点非零。
+PFieldLe.fieldLe\_of 则取
+全局顶次配对、ZEx/ZId 给
+对角恒等类有限分解，
+YMain 给实际对应的局部代表，
+以同一 Cech 余循环在双图覆盖
+上的提升 $bt$ 及其迹下推
+识别 $u_p$。杯积符号
+$(-1)^p$ 由总复形约定保留。
+LCupRel、EdgeB、TrTop
+保证边界项不影响顶次迹；
+ResidueOfTraceIsFiberSum 将
+该迹化为有限纤维的留数和。
+局部 ValG/YMain 给
+$\det(1+TA)$ 的系数与
+$\det(1-A)$ 之比。
+这里可直接引用 Serre 对偶
+与 Kunneth/凝聚迹的标准结果，
+但不能仅由这些结果推断 YMain
+的局部留数计算。
+经典参考已定位 SGA 5,
+Expos\'e III, appendice
+（凝聚层的 Lefschetz 公式，
+包含 Woods Hole 公式）；
+公开目录明确其 proper、
+有限 Tor 维及 Tor 独立等
+适用条件。尚未核验附录中
+与源有限 étale 对应及 $\Omega^a$
+的精确局部项编号。
+故不把整个 chart 证明替换成
+未经核对的文献引用。
+真正需再核验的是 YMain、
+ResidueOfTraceIsFiberSum、
+顶次迹与实际对角类的识别，
+以及 FixK 群侧计数。
+本轮不再重证 $a>d$、
+矩阵分块或 Gamma 非零。
+
+本次解析审计仅确认上述
+显式 Hecke 特殊值输入可由
+经典定理供给，并定位 PolZero
+与 EndA/EndB 的必要联合条件。
+全局公理依赖、几何供给和
+完整编译均未完成验收，
+不得据此宣布 GRH 已证明。
