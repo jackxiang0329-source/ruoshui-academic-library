@@ -1649,3 +1649,309 @@ $\sum_t\|OO_t\|\le\sum_tJ_t<\infty$。
 本轮核验上述源声明，但不称 OOLintSumC 已独立闭合；
 下一轮直接追踪 LeviFinC 和 FoldOK 的实际 L2 输入，
 并核查第708章所保留的局部衰减与复现条件。
+
+
+\section{正定 Levi 商的有限指标、轨道重数及绝对展开}
+\label{sec:levi-fold-700}
+本节补足第652章的双陪集绝对展开及上一节的
+LeviFinC、CountC、OOLintSumC 的实际组装。
+固定源 SlabCountPfLeviSteps、SlabCountPfLeviAlg、
+SlabCountPfLeviWFin、SlabCountPfLeviPos、SlabCountPfSratZ、
+SlabCountPf、FoldL2ComplexOf、DoubleCosetSingleUnfolding。
+以下所有有限性针对固定真实族，并非对变化的权或层给一致数值界。
+
+\begin{proposition}\label{prop:levi-positive-lattice-700}
+设实际 CM Hermitian 空间 $V$ 有双曲框 $e_a,f_a$
+（$0\le a<r$）、与双曲框正交的 $z$，$h(z,z)=-T$，
+各无限位 $T>0$，负惯性指数恰为 $r+1$。
+令 $X=\operatorname{span}_E e_a$，
+$U=\operatorname{span}_E(e_a,f_a,z)$，$W=U^\perp$。
+对任意满 $O_E$ 格子 $\Lambda$，令
+$L_W=p_W(\Lambda\cap X^\perp)$，其中 $p_W$ 是沿 $U$ 的
+正交投影。则 $L_W$ 为 $W$ 的满格子，
+且其 Hermitian 等距自同构群有限。
+\end{proposition}
+\begin{proof}
+在每个复嵌入处，$e_a-f_a$ 和 $z$ 是 $r+1$ 个
+两两正交的严格负向量，范数分别为 $-2,-T$。
+$U$ 非退化，双曲平面各有正负指标1；
+故由惯性定理，$W$ 在每个无限位正定。
+等价地，若 $W$ 有非正向量，则与上述全部负向量
+组成非正子空间，非零且多一个维度；投影到负坐标
+必须单射（核在正定部分），与负指标数矛盾。
+对 $w\ne0$，数域嵌入后的坐标非零，
+故有
+\[
+ Q(w)=\operatorname{Tr}_{E/\mathbb Q}h(w,w)
+       =2\sum_{v}h_v(w_v,w_v)>0 .
+\]
+$X^\perp=X\oplus Ez\oplus W$，且 $p_W$ 的核在
+此空间恰为 $X+Ez$。
+由于 $O_E$ Noetherian，$\Lambda\cap X^\perp$ 有限生成，
+其线性像 $L_W$ 亦有限生成。每个 $w\in W$ 有非零
+整数倍 $bw\in\Lambda$（满格子清分母），
+于是 $bw\in L_W$，从而 $L_W$ 张成 $W$。
+在 $W$ 的任意数域基下，$L_W$ 包含于 $q^{-1}O_E^k$
+（引理 \ref{lem:orbit-lattice-den-700}）。
+其 Minkowski 嵌入是离散集的一部分：$O_E$ 的整基
+在所有实、复坐标中形成实基，因迹配对非退化。
+$Q$ 在整个 Minkowski 实空间上正定，
+故任意固定 $Q$ 值的格子向量仅有限个
+（正定椭球紧与离散格子相交有限）。
+从 $L_W$ 选一组 $E$ 基 $w_1,\ldots,w_k$；
+等距自同构的每个 $w_j$ 的像只能取上述有限集合，
+且这些像唯一决定线性算子。故自同构群有限。
+$k=0$ 时该群只含恒等元。
+\end{proof}
+对应真实 \texttt{LeviPosC, lw\_isLattice, LeviWFinC}；
+源实际 trace 包含 CM 的二次扩张因子2，
+不能仅用一个无限位正定性代替全部无限位。
+
+\begin{theorem}\label{thm:levi-fin-700}
+设 $S_{\rm rat}$ 是实际旗标有理稳定子，满足对每个
+$\sigma\in S_{\rm rat}$，
+$(\sigma-1)X_{a+1}\subset X_a$ 及
+$(\sigma-1)z\in X$，且 $\sigma$ 保 Hermitian 型。
+记 $N_\Lambda=NLam(\Lambda,F)$，即满足上述旗标降层、
+$(n-1)X^\perp\subset X$ 且保持 $\Lambda$ 的有理等距元。
+则对每对固定满格子 $\Lambda_1,\Lambda_2$，
+存在有限集合 $F(\Lambda_1,\Lambda_2)$，使每个
+$\sigma\in S_{\rm rat}$ 满足 $\sigma\Lambda_2=\Lambda_1$
+时，有 $f$ 在该集合且 $f^{-1}\sigma\in N_{\Lambda_2}$。
+\end{theorem}
+\begin{proof}
+令 $H=X^\perp/X$，其诱导形式非退化；
+因为非退化性给 $(X^\perp)^\perp=X$，
+故 $X^\perp$ 的根基正是 $X$。
+该商分解为负直线 $E[z]$ 与正定的 $W$。
+$\sigma,\sigma^{-1}$ 保持 $X$ 及 $X^\perp$，
+且在商上固定 $[z]$，所以保持 $W$ 对应分量。
+其在 $W$ 上的作用是 $\Phi(\sigma)w=p_W(\sigma w)$，
+是等距自同构，并且为群同态：
+在商空间上作用复合即复合 $\Phi$。
+显式地 $\sigma w-\Phi(\sigma)w\in X$，
+以及对 $x\in X^\perp$，
+$p_W(\sigma x)=\Phi(\sigma)p_W(x)$。
+若 $\sigma\Lambda=\Lambda$，则 $\sigma$ 及逆
+保持 $\Lambda\cap X^\perp$，所以 $\Phi(\sigma)$
+保持命题 \ref{prop:levi-positive-lattice-700} 的 $L_W$。
+因此稳定子在 $\Phi$ 下的像有限；
+从实际像中逐个选择有理稳定子代表 $\tau$。
+对任意同像的 $\sigma,\tau$，$\tau^{-1}\sigma$
+在 $H$ 上恒等，故 $(\tau^{-1}\sigma-1)X^\perp\subset X$，
+且旗标降层与格子保持仍成立，即属于 $N_\Lambda$。
+反之 $N_\Lambda$ 在 $H$ 上恒等，
+故实际核恰为 $N_\Lambda$（在稳定子定义域中）。
+这里只对商的像作有限性断言，幺幂核本身可无穷。
+若两格子间不存在合格 $\sigma_0$，取 $F=\varnothing$；
+否则固定一个 $\sigma_0$，将所有候选化为
+$\rho=\sigma_0^{-1}\sigma$，它保持 $\Lambda_2$。
+取 $F=\{\sigma_0\tau:\tau\text{ 为上述有限像代表}\}$，
+则 $(\sigma_0\tau)^{-1}\sigma=\tau^{-1}\rho\in N_{\Lambda_2}$。
+\end{proof}
+源 \texttt{SratZC} 及 \texttt{srat\_flag} 的有理下降：
+有限位 RatLink 给差向量的扩张坐标落在有理旗标张成，
+选有理基补足旗标基，补空间各坐标的对角像为0；
+由 $E\to A_f^E$ 单射，原坐标为0。
+这直接恢复 \texttt{rational\_z\_condition\_holds}
+及源 StabFlagPf 的首根降层下降机制。
+源 \texttt{LeviAlg.psiE,key,leviStabFinC\_of,leviFinC\_of}
+恰是上面商空间论证的显式投影版本。
+保留真实 Srat 的两位分解、RatLink、旗标及格子字段，
+不假定任意有理等距元自动满足这些条件。
+
+\begin{proposition}\label{prop:slab-fibre-700}
+固定左格子 $\Lambda$。对实际双陪集项 $t$，
+令 $a_t=t.lin$，$\Lambda'_t=t.lam'$，
+$a_t\Lambda'_t=\Lambda$。
+令 $N=NLam(\Lambda,F_u)$，
+$N'_t=NLam(\Lambda'_t,F_{u'})$，
+$R_t=N\cap a_tN'_ta_t^{-1}$。
+对每个 $t$ 取 $R_t\backslash N$ 的右横截面，
+其中元素 $m$ 由实际 RatLink 的有理元 $n_m$ 表示。
+在实际 GTerm 唯一双陪集代表及横截面条件下，
+从 $(t,m)$ 到 $S_{\rm rat}'\backslash G_{\rm rat}$
+的映射 $[a_t^{-1}n_m]$ 每个纤维的基数至多
+\[
+ M=\sum_{\Lambda_1',\Lambda_2'\in Y.what_2(u')}
+       |F(\Lambda_1',\Lambda_2')|.
+\]
+这里用有理矩阵识别对角点；无限位投影单射使
+$R_t\backslash N$ 与源的无限位横截面对应。
+\end{proposition}
+\begin{proof}
+写 $i=(t,m)$，$b_i=a_t^{-1}n_m$。
+对同一非空纤维固定 $i_0$。
+$\sigma_i=b_{i_0}b_i^{-1}$ 属于 $S_{\rm rat}'$，
+且将 $\Lambda'_t$ 送到 $\Lambda'_{t_0}$：
+因为 $b_i\Lambda=\Lambda'_t$。
+由定理 \ref{thm:levi-fin-700} 选
+$f_i\in F(\Lambda'_{t_0},\Lambda'_t)$，
+使 $f_i^{-1}\sigma_i\in N'_t$。
+将 $i$ 映到有限集合中的 $(\Lambda'_t,f_i)$。
+若 $i,j$ 像相同，则
+\[
+ b_i b_j^{-1}=\sigma_i^{-1}\sigma_j
+ =(f_i^{-1}\sigma_i)^{-1}(f_i^{-1}\sigma_j)\in N'_t.
+\]
+展开即 $a_t^{-1}n_m n_{m'}^{-1}a_{t'}\in N'_t$，
+又 $n_m n_{m'}^{-1}\in N$。
+由相同两格子及真实 GTerm 双陪集唯一性
+（源 \texttt{gterm\_eq\_of}），$t=t'$。
+于是 $n_m n_{m'}^{-1}\in R_t$；
+横截面唯一性推出 $m=m'$。
+故纤维单射入上述有序对有限集，
+基数不超过 $\sum_{\Lambda'}|F(\Lambda'_{t_0},\Lambda')|\le M$。
+空纤维同样成立。
+对任意非负扩展实函数 $g$，
+按纤维分拆非负和（或取有限子集的上确界），得到
+$\sum_i g(\phi(i))\le M\sum_\delta g(\delta)$，
+包括 $M=0$ 及空指标族。
+\end{proof}
+这给实际 \texttt{SlabCountPf.countC\_of\_leviFin}
+的纤维单射；不把所有 $t$ 的集合错误地视为有限。
+源用 \texttt{RatLink} 的乘逆及 \texttt{gterm\_eq\_of}
+实现双陪集识别；后者的真实构造仍须核查。
+在 v0.151 的 NilradicalConjLevel 及 PhLeftInv 条件下，
+写 $a=aB(Y,u,\Lambda)$，$m=x_m^\infty$，
+$k_m=a^{-1}x_m^fa\in K2$。则
+$(mx,a)=x_m(x,a)(1,k_m^{-1})$。
+左有理不变、右水平字符单位模给
+\[
+ |\mathrm{Ph}_T(mx,a)|=|\mathrm{Ph}_T(x,a)|,\quad
+ |\mathrm{Ph}'_{T'}(t.pt^{-1}(mx,a))|
+ =|\mathrm{Ph}'_{T'}(\delta_i(x,a))|.
+\]
+第二等式使用 $t.pt^{-1}x_m=s_i\delta_i$，
+$s_i\in S_{\rm rat}'$。所以以上纤维界确实作用于
+实际 CountC 的非负被积函数，且 $M$ 不依赖 $T,T',x$。
+
+\begin{proposition}\label{prop:fold-absolute-700}
+设 $S,S'\le\Gamma\le G$ 为可数离散群，
+$G$ 为具有左 Haar 测度的二可数局部紧群。
+取相应可测基本域及右横截面 $D,D'$。
+非负可测函数 $f,g$ 分别左 $S,S'$ 不变，
+并满足第651章的紧核折叠假设，
+其乘数加权积分为 $I,I'<\infty$。
+则
+\[
+ \int_{F_S} f(x)\sum_{\delta'\in D'}g(\delta'x)d\mu(x)
+ =\int_{F_\Gamma} A_f(x)A_g(x)d\mu(x)
+ \le aJ I'<\infty,
+\]
+其中 $A_f=\sum_D f(\delta x)$、$A_g=\sum_{D'}g(\delta'x)$、
+$J=\int_{F_S}f\le I$，$a$ 为 $f$ 的折叠常数。
+此外两边等于所有双陪集轨道的非负积分之和。
+\end{proposition}
+\begin{proof}
+$A_g$ 左 $\Gamma$ 不变，因为右乘 $\gamma$ 重编号
+$S'\backslash\Gamma$；故 $f A_g$ 左 $S$ 不变。
+$\bigcup_{\delta\in D}\delta F_\Gamma$ 是 $S$ 基本域，
+由非负 Tonelli 及基本域积分不变性得到第一等式。
+取共同紧集为两原复现紧集的并，含单位；
+真实 FoldOK 对所有较大紧集给加权积分有限。
+由第651章 $A_f\le aJ m_\Omega$，
+$m_\Omega$ 左 $\Gamma$ 不变，故
+$\int_{F_\Gamma}m_\Omega A_g=\int_{F_{S'}}m_\Omega g=I'$。
+于是得到所需有限界。
+为恢复双陪集展开，选 $r\in S\backslash\Gamma/S'$ 代表；
+$S'\backslash\Gamma$ 可分拆为 $S'r^{-1}s$，
+其中 $s$ 遍历 $(S\cap rS'r^{-1})\backslash S$。
+确切地，$S'r^{-1}s=S'r^{-1}t$ 当且仅当
+$st^{-1}\in S\cap rS'r^{-1}$。
+在 $F_S$ 上对这组 $s$ 求和并左移，
+$f$ 的 $S$ 不变性给各项为
+$f(sx)g(r^{-1}sx)$。这些平移的并是交群的基本域，
+非负 Tonelli 和基本域无关性给
+\[
+ \int_{F_S}f A_g
+ =\sum_r\int_{F_{S\cap rS'r^{-1}}}
+ f(x)g(r^{-1}x)d\mu(x).
+\]
+对严格基本域，上述分割逐点成立；
+若为 a.e. 基本域，可数平移的坏零集的并仍为零，
+所以同样成立。对复值函数应用其模长所得的有限总积分
+支配原级数和各轨道积分，故 Fubini 可用于原复值函数
+（或分别对实、虚部的正负部分展开）。
+这也给内积公式的共轭版本，不需预设复数级数收敛。
+\end{proof}
+对应 \texttt{FoldL2ComplexOf.fold\_L2\_complex\_of}、
+\texttt{ComplexDoubleCoset.complex\_double\_coset} 的
+绝对展开部分；第一不等式与源 $aJ I'$ 完全一致。
+不从有抵消的 Poincare 级数平方可积性直接推出绝对展开。
+
+\begin{theorem}\label{thm:oolint-slab-700}
+在实际 Full 的有限列系统、SlabCoverC、NeatKu、
+PhWellDef、FoldOK、真实双陪集字典及上一计数命题的
+结构条件下，OOLintSumC 的积分推导成立。
+\end{theorem}
+\begin{proof}
+先恢复 MajPtC。令 $\mathcal C$ 为实际有限列双陪集集合，
+在每个代表 $c$ 处选取由列空间同构给出的
+正交基对偶列 $T_{c,j}$，其在该代表处评价为
+$\langle b_j,\xi\rangle$，其他代表处为零。
+第647--649章的列等变及真实 StabTriv 保证此同构；
+在任意 $h=\iota_f(\gamma)c\kappa$，
+单位模字符及酉性使
+$\|\xi\|\le\sum_j|\langle b_j,\pi(\gamma)^{-1}\xi\rangle|
+\le\sum_{c,j}|T_{c,j}(\xi)(1,h)|$。
+对 $\xi=W_u(x)$ 使用实际 Ph 的有限位分解，
+两词相乘及有限和乘法给 MajPtC 的常数1。
+第二词的支持分解由实际 term\_supp 供给，
+不是在所有有限位点上都有非零 Ph。
+
+固定列 $i,j$，记
+$G_{ij}(z)=|\mathrm{Ph}_i(z)|
+\sum_{\delta'\in D'}|\mathrm{Ph}'_j(\delta'z)|$。
+命题 \ref{prop:fold-absolute-700} 给
+$\int_{F_S}G_{ij}\le a_i J_i I'_j$。
+它左 $S_{\rm rat}$ 不变且右 $K2$ 不变
+（两个列均满足右字符单位模，后者在每项求和中成立）。
+实际 SlabCoverC/NeatKu 给 slabs
+$B_\rho=\Omega_\rho\times a_\rho K2$：
+两两不交，且其并对每个 $G_{ij}\ne0$ 的左轨道
+有唯一代表；支持外无需覆盖。
+由于左不变性及严格分块，将 $F_S$ 按对应左移分割，
+可将积分搬至这些 slabs 的并，零值轨道不贡献。
+乘积 Haar 及右不变性给
+\[
+ \mu_f(K2)\sum_\rho H_{ij\rho}
+ =\int_{F_S}G_{ij}
+ \le a_iJ_iI'_j,
+ \quad H_{ij\rho}=\int_{\Omega_\rho}G_{ij}(x,a_\rho)d\mu_\infty(x).
+\]
+真实 K2 为紧开群，故 $0<\mu_f(K2)<\infty$，
+得到有限性且保留精确体积分母。
+
+对固定 $\Lambda$ 的 $t$，$R_t$ 的基本域展开到
+$N$ 的基本域及右横截面（同上可数平移分割）。
+实际 RInvC 由轨道两侧有理提升及水平相位单位模
+使两模长之积不变。于是 MajPtC、Tonelli 以及
+命题 \ref{prop:slab-fibre-700} 的 CountC 给
+\[
+ \sum_{t:\,t.lam=\Lambda}J_t
+ \le M\sum_{i,j}H_{ij,\operatorname{base}(\Lambda)} .
+\]
+实际 $\operatorname{lamOf}(\operatorname{base}(\Lambda))
+=\Lambda$，故 base 在有限格子集合上单射。
+求和后得到明确有限上界
+\[
+ \sum_t J_t
+ \le \frac{M}{\mu_f(K2)}\sum_{i,j}a_i J_i I'_j<\infty .
+\]
+这里 $J_t$ 是实际两向量模长之积在 FundOf $t$ 上的
+非负积分；右边的 $J_i$ 指 $F_S$ 上单列模长积分。
+若列指标为空，主控给 $J_t=0$，结论仍成立。
+每一秩一算子的算子范数等于两向量范数乘积，
+连续性给可测性（有限维空间），故逐项 Bochner 可积；
+由三角不等式 $\sum_t\|OO_t\|\le\sum_tJ_t<\infty$。
+这给 OOIntAllC 与 AbsConvC 的独立积分推导。
+\end{proof}
+本节恢复 \texttt{termsLEC\_of,Slab.ooLintSum\_of,
+ooLintSumC\_of\_parts} 的数学组合，
+不是无条件构造真实 FoldOK 或 SlabCoverC。
+尤其第708章仍保留局部 Bessel 唯一性、加权衰减及紧核复现；
+第692章的 IUnfold 仍须真实 MultPoly、SCompact、
+Weil 公式及这些局部输入。下一轮集中核查这些供给及
+gterm\_eq\_of、slab 覆盖唯一性，不重复上述绝对展开。
+KppOff 的完整上游和五板块尚未无条件闭合。
