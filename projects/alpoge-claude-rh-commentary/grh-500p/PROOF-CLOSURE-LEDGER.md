@@ -2516,3 +2516,33 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 19 个文件全文或关键段实际读取；Step.lean、AlgC.lean、Kappa.lean、Count.lean、Small.lean 路径404，不计入。经典 Cartan 分解、轨道计数、Cramer 公式、秩-零度等直接引用。
 
 编译实测：/usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无工程，git ls-remote DNS 失败（128）。另核实此前 workflow 查询接口只返回 PR 触发的运行首屏，故空结果不能断言 push 触发的工作流未运行；此前台账所有空运行列表应按此限制理解。本轮未取得可验证的当前 PDF/log，未推送编译产物，既有工作流及定时配置不变。
+
+## v0.182 — Small/Planch/LocOp 与坏谱维数统一计数（2026-11-25）
+
+基线 87061195885e798c5d39fe8b695c7694766d5aac。原第541–548章正文 [e421a0d](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e421a0d986f6096ee38fed4e6c2f322812f9ac87)，blob 8df9f4039854dbec2ace7ccdc7cf502acd1005f3，新增5661字符、原8编号章、112个唯一标签。未新增文件或编号章。
+
+- thm:small-symmetric-test-548：P=prod_sigma Phi∘sigma 非零且对称，P* 反指数共轭系数，环面上 PP*=|P|²。非零多项式环面零集零测度，由变量归纳、非零系数截面、Fubini；c=(1+max|P|²)^−1，p_m=(1−cPP*)^m 在全部复非零参数的 Phi 零集为1，环面上由支配收敛得平方积分→0。保留非 tempered 参数，不从球形性推 Ramanujan。
+- prop:planch-locop-548：直接引用经典规范化 Satake 同构及 Macdonald 球形 Plancherel，单位环面密度为正归一常数乘 prod_{i<j}|(1−z_i/z_j)/(1−q^-1 z_i/z_j)|²，有统一有限上界。标准 Haar mu0(K0)=1 下取 f0 的 Satake 变换 p；任意 mu=m mu0 下 f=f0/m，保持变换/卷积，有限右陪集代表 h(g)=m f(g)，sum|h|²=m int|f|² dmu=int|f0|² dmu0≤C_F int|p|²。在球形固定向量上作用 p(z)，不要求 z 在单位环面。经典引用 Macdonald, Spherical Functions on a Group of p-adic Type (1971)；Aubert–Plymen, C. R. Math. 2004 DOI 10.1016/j.crma.2004.03.026（公开文献检索核对公式及书目，不声称逐页阅读）。实际 SphDict/qF/integralGL/satakeTransform 及生成元 q^{r(a−r)/2}e_r、中心元逆的归一识别仍需逐定义核验；若取逆参数，必须同步运输坏谱测试。
+- prop:count-cover-sep-548：C_n=lev(K,w0,J_n)，实际 LevFacts、LocComm 与经典有限类集给固定 S 及各层代表 s r(q)，数量≤|S||J0/Jn|。固定有限支撑 T 的碰撞 sr t'=gamma(sr t)xc，gamma=s t'(r c^-1 r^-1)t^-1 x^-1 s^-1 落在固定紧集，交闭离散有理点有限。非单位 gamma 的 cLoc(w0)(s^-1 gamma s) 非单位，由下降 J_n 最终排除；碰撞却由正规性迫使该值在 J_n，故 gamma=1。有限/无穷交平凡给 x=1、c=t^-1t'；w0 投影1及 LevFacts 核判定给 c∈K，支撑代表分离给 t=t'。先固定支撑再选共同深度，不能交换量词。实际局部因子、类集有限及群模型识别保留。
+- thm:bad-spectrum-count-548：Small 给 p=1 于坏谱，LocOp 的支撑经分裂位嵌入且系数保持；GlobOp 的实际局部组件标量运输及 PartFacts 有限和给全坏部分算子恒等。先取权重界 D=d²M0² 与 S，再令 sum|h|²≤eps/(D|S|+1)，固定支撑后取 Sep 的深度。CountCore 的评估单射、Hilbert–Schmidt 界给 dim B_n≤D|S||J0/Jn| sum|h|²≤eps|J0/Jn|。真实局部张量组件供给不能仅由群同构代替。再接 CountGen 共同层、v0.181 的有限群迭代得 DenseGen 条件式完整数学链，并接 ToPolyX、StepSt、CongUWG，不重复既有代数。
+- 验收：Small/Planch/LocOp/Count 的数学核心已重构，实际 SphDict、GlobOp、Tower/LevFacts、有限类集模型及全局自守代数分解仍须识别；未宣称 DenseGen 无条件闭合。下一步优先 ClosedAtL/ClosedTr 与 GeoOne 真正几何供给，避免继续扩写经典球形理论。I仅逻辑归约完成，II–V未整体闭合，终端H未由中文稿无条件证明，未执行独立Lean内核重放与第211章证明项隔离。
+
+### 固定上游实际读取（相对于 src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SeparatingAlgebras）
+
+| 路径 | blob |
+|---|---|
+| SmallPf.lean | 28f1e2f1d0a3737b7ec3ff9d19749a7e941e8611 |
+| EigOfHasSat.lean | 095bc41c2f8f330a09f3ee428bcfd0ea94c0eea5 |
+| GlobOp.lean | 3437c59e7f7b086cfde89a1eaa87870ad1f4ebca |
+| OpOfFinsetSum.lean | 05f77fbe0a8d36fa52425b3515bc2450617212f4 |
+| Planch.lean | e71c371626ba824b6e6a0ea1f3e60f133b365640 |
+| RatFin.lean | b92dd78e2aa8f4e37f3f0f28a3986f1bb221b3c2 |
+| StLocB.lean | 3bbf932cf3a7b1937a49c9cd5259b366711b8e30 |
+| RepsEx.lean | 4d29e397b6ec369e9391e62527c33eae3d9a7f02 |
+| EqOneOfFinInf.lean | a5fa4058f50febc9e58b2458d8d1a857c2c6a47c |
+| CoverPf.lean | 9f0fd28ffde8865c963546d14374ecc31d362a8a |
+| StarEx.lean | 655fbcc21bd60f101f24e7b65c7271c274c642bf |
+
+11个文件全文或关键段实际读取，Cover.lean、Sep.lean、SymEx.lean 路径404，不计入。SymEx 的一般对称化已直接给出证明，不声称读取其具体实现。
+
+编译实测：command -v xelatex/latexmk 均在 /usr/bin，/mnt/data 无完整工程，timeout 8 git ls-remote 本仓库 HEAD 返回 Could not resolve host: github.com（128）。工作流查询只覆盖PR运行，不能排除push构建；未取得可验证的新PDF/log，未推送编译产物，未改变工作流或定时配置。
