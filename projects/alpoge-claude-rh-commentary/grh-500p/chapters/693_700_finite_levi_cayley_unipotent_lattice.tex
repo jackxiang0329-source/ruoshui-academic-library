@@ -737,3 +737,324 @@ CplxNF 的独立线性代数义务已有完整纸面证明；
 KppOff 的其余输入（WfrSpan、LeviTens、真实轨道积分
 及其换元、LemmaVC、FoldOKC、FundExistsC）仍待核验，
 对角幅度及 S30/A30 计数亦不由本定理得到。
+
+
+\section{真实轨道群的正规化、Haar 共轭与积分换元}
+\label{sec:orbital-shift-700}
+本节连接已证明的 CplxNF 与 KppOff 的积分环节。
+固定源 \texttt{CovariantRepresentation, NinfConjIff,
+FixedDecomposition, HaarPushforward, MapConjOfBounded,
+CountableConjSub, ShiftCore}。
+记 $a=t.pt.1$，$R=N_u\cap aN_{u'}a^{-1}$ 为实际
+\texttt{Rset t}，$\Gamma=\mathrm{ROsub}$ 为实际有理轨道格子。
+不把 $\Gamma$ 与 $R$ 混同，也不假定任意稳定子正规化 $\Gamma$。
+
+\begin{proposition}\label{prop:fixnorm-700}
+设 $N_F$ 是由源 InN 条件定义的 Hermitian 等距群子群：
+$(g-1)e_i\in X_i$、$(g-1)z\in X$，
+且 $(g-1)X^\perp\subseteq X$。
+任何逐点固定 $X^+=X+Kz$ 的等距算子 $h$
+正规化 $N_F$。因此逐点固定两旗标张成空间 $S$ 的
+$h$ 正规化 $R$。
+在实际无限位上，$R$ 还是闭子群。
+\end{proposition}
+\begin{proof}
+由于 $h$ 保型且固定 $X$，它保持 $X^\perp$。
+$h^{-1}$ 同样固定 $X^+$。对于 $e_i,z$，
+\[
+ (h^{-1}gh-1)e_i=h^{-1}(g-1)e_i=(g-1)e_i,
+\]
+末向量同理。对于 $y\in X^\perp$，
+$(h^{-1}gh-1)y=h^{-1}(g-1)hy\in X$。
+故 $h^{-1}N_Fh\subseteq N_F$；以 $h^{-1}$ 重做一次得相等。
+第二旗标同理；若以 $a$ 运输，使用
+$a^{-1}(h^{-1}gh)a=(a^{-1}ha)^{-1}(a^{-1}ga)(a^{-1}ha)$，
+由真实 RatLink 将两处固定向量识别。
+故交群被正规化。每个条件是连续线性矩阵函数落入
+有限维闭子空间的逆像；对所有 $y\in X^\perp$ 取闭集交，
+再对有限无限位取交。于是 $N_u,N_{u'}$ 闭，
+而共轭为同胚，故 $R$ 闭。
+\end{proof}
+此为 \texttt{fixNormC} 和 \texttt{rClosedC\_holds} 的纸面证明。
+固定全部 $e_i,z$ 时根坐标与恒等元相同，故
+$\psi_u(h)=\psi_u(1)=1$；源 $Wu\_spec$ 的非零性和表示
+在1处为恒等，亦可直接推出 $\psi_u(1)=1$。
+第二旗标的共轭稳定子同理，不能把一般 Sinf 元的字符视为1。
+
+\begin{proposition}\label{prop:fixdec-700}
+在定理 \ref{thm:flag-nf-700} 的复化结论下，
+设实际双曲框给 $X^\perp=X\oplus\mathbb Cz\oplus W$，
+其中 $W$ 为正定 $k$ 维、垂直 $X^+$。
+则每个逐点固定 $S$ 的酉算子 $h$ 可分解
+$h=kn$（此处 $k$ 表示群元而非维数），
+其中 $n\in R$，$k$ 正规化 $R$，且 $\{k^m:m\in\mathbb Z\}$
+包含于紧群。
+\end{proposition}
+\begin{proof}
+由 CplxNF 将 $W$ 的正交归一基 $w_i$ 修正为
+$t_i=w_i-x_i\in S^\perp$、$x_i\in X$，
+它们仍正交归一（见命题 \ref{prop:deg-frame-stab-700}）。
+令 $L=\operatorname{span}(t_i)$，则
+$X^\perp=X\oplus\mathbb Cz\oplus L$。
+若 $v\in S^\perp$，按此分解，垂直 $z$ 使其 $z$ 系数为0，
+余下的 $X$ 分量亦垂直 $S$，故属于 $I$。
+反向包含显然，得到
+\[
+ S^\perp=L\oplus I,\qquad B(L,I)=B(I,I)=0 .
+\]
+$h$ 保持 $S^\perp$ 且固定 $I$。
+写 $ht_i=\sum_j M_{ji}t_j+r_i$，$r_i\in I$。
+由保型性得 $M^*M=1$。令 $k$ 在 $L$ 上按 $M$ 作用，
+在 $L^\perp$ 上恒等。因为 $S\subset L^\perp$，
+$k$ 固定 $S$，由命题 \ref{prop:fixnorm-700} 正规化 $R$。
+它属于连续嵌入的紧群 $U(\dim L)$（零维时为平凡群）。
+在各无限位取有限直积，所有整数幂包含于同一紧集。
+令 $n=k^{-1}h$，则 $n$ 固定 $S$，$nt_i=t_i+r_i$。
+对任意 $y\in I^\perp$，
+$(n-1)y\in S^\perp$，因为 $n$ 固定 $S$。
+采用本章第二变量线性约定，由 $n(t_i-r_i)=t_i$ 得
+\[
+ \langle t_i,(n-1)y\rangle
+ =\langle t_i-r_i,y\rangle-\langle t_i,y\rangle=0.
+\]
+故 $(n-1)y\in I$，利用 $S^\perp=L\oplus I$。
+由于 $X^\perp,X'^\perp\subset I^\perp$，
+且 $I\subset X,X'$，又 $n$ 固定全部旗标向量，
+$n$ 同时满足两组 InN 条件，故 $n\in R$。
+\end{proof}
+源 \texttt{fixedDecompositionZero\_holds} 中
+\texttt{dec,rad} 正是上述 $S^\perp=L\oplus I$ 的识别，
+\texttt{Phi} 为紧酉群嵌入。这里仍须真实 WfrSpan
+提供 $X^\perp$ 的双曲框分解；这可由完整双曲基直接核查，
+不是额外假定稳定子本身紧。
+
+\begin{lemma}\label{lem:orbit-haar-700}
+设 $G$ 为二可数局部紧 Hausdorff 群，$R$ 闭子群，
+$\Gamma\subset R$ 为离散子群，且存在紧集 $C$
+满足 $R=\Gamma C$（可取 $C\subset R$）。
+则 $R$ 的任一左 Haar 测度 $\nu_R$ 双侧不变，
+反演保持测度。将 $\nu_R$ 沿闭嵌入推前到 $G$
+得非零、$\sigma$ 有限、紧集有限且支撑于 $R$ 的测度 $\nu$。
+若 $h=kn$，$n\in R$，$k$ 正规化 $R$ 且全部整数幂包含
+于紧集 $D$，则共轭 $r\mapsto h^{-1}rh$ 保持 $\nu$。
+\end{lemma}
+\begin{proof}
+先构造 $\Gamma\backslash R$ 的 Borel 基本域 $B\subset C$：
+离散子群在 Hausdorff 群中闭；每点有开邻域使不同
+$\Gamma$ 左平移不交（取 $UU^{-1}$ 避开非恒等格子元）。
+二可数性给可数个这样的开集 $U_j$ 覆盖 $R$；
+令 $C_j=C\cap U_j$，从 $C_j$ 删除前面各 $C_i$ 的
+全部 $\Gamma$ 平移，再取其并，即得 $B$。
+每条轨道恰取一代表，故 $\nu_R(B)\le\nu_R(C)<\infty$。
+若为0，由可数平移覆盖 $R$ 矛盾，故严格正。
+任意两个 Borel 基本域 $B,B'$ 的积分对
+$\Gamma$ 左不变函数相同：将 $B$ 分割为
+$B\cap\gamma^{-1}B'$，用左平移配对 $B'$ 的分块；
+先用非负函数及可数可加性，再用绝对可积函数。
+特别地所有基本域 Haar 质量相同，$Br$ 仍是基本域，
+故 $\nu_R(Br)=\nu_R(B)$。由 Haar 唯一性，
+右平移引起的正比例为1。反演将左 Haar 变为右 Haar，
+现在是左 Haar 的正倍数；反演两次得比例平方为1，
+故比例为1。
+闭嵌入的推前保持上述支撑、紧集有限及非零性；
+二可数局部紧群可数紧覆盖给 $\sigma$ 有限性。
+对 $\alpha(r)=k^{-1}rk$，Haar 唯一性给
+$\alpha_*\nu_R=c\nu_R$，$c>0$。
+选紧集 $A\subset R$，$0<\nu_R(A)<\infty$
+（取有内点的紧单位邻域）。
+对所有整数 $m$，
+\[
+ c^m\nu_R(A)=\nu_R(\alpha^{-m} A)
+ \le \nu_R((DAD)\cap R)<\infty .
+\]
+故 $c=1$，否则某一方向 $m\to\pm\infty$ 发散。
+$n\in R$ 的内共轭由双侧不变性保持测度。
+合成二者即得 $h$ 的共轭不变性。
+\end{proof}
+此引理同时恢复 \texttt{pushHaar\_inv}、
+\texttt{conj\_of\_decomp} 的测度供给。
+特别地不必要求 $h$ 的幂有界，只需其紧因子有界。
+真实 $\Gamma$ 的离散性及余紧性须另由 RODiscreteC、
+RCocompactC 供给；不能由 $R$ 闭性推出。
+
+\begin{theorem}\label{thm:shift-core-700}
+保留引理 \ref{lem:orbit-haar-700} 的群和测度，
+令 $\mu$ 为 $G$ 的左 Haar 测度，$\Omega$ 为 $\Gamma$
+在 $G$ 上可测的严格左基本域。
+若 $f:G\to E$ 为 $R$ 左不变、在 $\Omega$ 上 Bochner 可积
+的 Banach 空间值函数，$h$ 正规化 $R$ 且其共轭保持 $\nu$，
+则 $f$ 在 $h^{-1}\Omega$ 上也可积，且
+\[
+ \int_{\Omega}f\,d\mu=\int_{h^{-1}\Omega}f\,d\mu .
+\]
+\end{theorem}
+\begin{proof}
+记 $A=\Omega$、$B=h^{-1}\Omega$、$c=\nu(\Omega)$。
+$A\cap R$ 是 $\Gamma$ 在 $R$ 上严格基本域，
+所以 $0<c<\infty$。
+对任意 $x\in G$，$\Omega x^{-1}\cap R$ 也是
+$\Gamma$ 在 $R$ 上的基本域：对每个 $r\in R$，
+存在唯一 $\gamma$ 使 $\gamma rx\in\Omega$。
+故 $\nu\{r:rx\in\Omega\}=c$。
+反演不变性给 $\nu\{r:r^{-1}y\in A\}=c$。
+共轭保持测度以及 $h r x=(hrh^{-1})(hx)$ 给
+$\nu\{r:rx\in B\}=c$。注意 $B$ 不必是原 $\Gamma$ 的基本域。
+对于非负可测 $R$ 不变函数 $g$，Tonelli 与 $\mu$ 左不变性给
+\[
+\begin{aligned}
+ c\int_A g(x)d\mu(x)
+ &=\int_R\int_G {\bf1}_A(x){\bf1}_B(rx)g(x)d\mu(x)d\nu_R(r)\\
+ &=\int_B g(y)\int_R{\bf1}_A(r^{-1}y)d\nu_R(r)d\mu(y)\\
+ &=c\int_B g(y)d\mu(y).
+\end{aligned}
+\]
+严格地，$f$ 在 $A$ 上的强可测版本可在可数不交分块
+$\gamma A$ 上平移得到全局几乎处处相等的可测版本，
+因为 $f(\gamma x)=f(x)$。
+使用该版本时，$f(rx)=f(x)$ 对每个 $r\in R$ 在 $\mu$ 几乎处处
+仍成立（左平移保持零集），Tonelli 给乘积测度几乎处处成立，
+所以计算同样有效。
+先取 $g=\|f\|$，消去有限正 $c$ 得在 $B$ 上的可积性；
+再用 Fubini 对 $f$ 本身作上述计算（绝对积分由
+$c\int_A\|f\|$ 有限保证），得到向量积分等式。
+\end{proof}
+这给出实际 \texttt{CountableConjSub.shift\_general}
+及 \texttt{ShiftCore} 在真实完备算子空间中的完整证明。
+无需假定 $h^{-1}\Gamma h=\Gamma$ 或 $h^{-1}\Omega=\Omega$。
+
+\begin{theorem}\label{thm:avg-core-700}
+在同一群、格子、测度条件下，设连续单位模字符
+$\chi:R\to U(1)$ 在 $\Gamma$ 上平凡但在 $R$ 上非平凡。
+若 $f(rx)=\chi(r)f(x)$，且 $f$ 在 $\Omega$ 上 Bochner 可积，
+则 $\int_\Omega f\,d\mu=0$。
+\end{theorem}
+\begin{proof}
+对任意 $\Gamma$ 左基本域 $B_R\subset R$，
+字符积分与基本域选择无关（如引理 \ref{lem:orbit-haar-700}
+的分块证明），且绝对积分为 $c<\infty$。
+取 $r_0\in R$ 使 $\chi(r_0)\ne1$，$B_Rr_0$ 仍为基本域，
+由右 Haar 不变性
+$\int_{B_R}\chi=\int_{B_Rr_0}\chi
+=\chi(r_0)\int_{B_R}\chi$，故积分为零。
+对每个 $x$ 取 $B_R=\Omega x^{-1}\cap R$，
+得到 $\int_R{\bf1}_\Omega(rx)\chi(r)d\nu_R(r)=0$。
+于是
+\[
+ \int_\Omega\int_R{\bf1}_\Omega(rx)f(rx)d\nu_R(r)d\mu(x)=0.
+\]
+其绝对积分至多且实际等于 $c\int_\Omega\|f\|$，
+故可换序，再令 $y=rx$，由反演纤维质量 $c$，
+左端等于 $c\int_\Omega f$。消去 $c$ 即证。
+全局可测版本同上一证明，因为 $\chi|_\Gamma=1$。
+\end{proof}
+该证明给出 \texttt{AvgCore} 的实际可积分支；
+不需要凭空假定非平凡字符在一个任意紧集上的积分为零。
+
+\begin{proposition}\label{prop:ratapprox-700}
+源 \texttt{RatApprox} 中的有理逼近可取统一常数：
+设 $E/F$ 为 CM 二次扩张，$F$ 全实。
+固定源矩阵 $M,JB$ 与层滤过 $k$，设 $L_F$ 为
+同时满足两组 InPat 零坐标条件和
+$Y^*JB+JBY=0$ 的矩阵空间（视作 $F$ 线性空间）。
+对任意 $d\ge1$，存在 $C_{k,d,M}$，
+使所有无限位的满足相同实线性条件的矩阵族 $P_v$，
+可由一个 $Y\in L_F\cap dM_n(\mathcal O_E)$ 逼近，
+且每个 $v,i,j$ 的坐标差范数不超过 $C_{k,d,M}$。
+\end{proposition}
+\begin{proof}
+选 $E$ 的 $F$ 基，把共轭及矩阵乘法条件写成
+有限 $F$ 线性方程组。对每个实嵌入 $\sigma_v$，
+$E\otimes_{F,\sigma_v}\mathbb R\simeq\mathbb C$，
+共轭成为复共轭，因此实核正是 $L_F\otimes_{F,\sigma_v}\mathbb R$
+（矩阵核扩域见命题 \ref{prop:cplxnf-extension-700}，
+其论证适用于任意域扩张）。
+取 $F$ 基 $b_1,\ldots,b_m$，乘一个正整数清除
+全部矩阵元的分母，令每个 $b_j$ 整。
+取 $\mathcal O_F$ 的整基 $\omega_1,\ldots,\omega_f$。
+$\bigl(\sigma_v(\omega_l)\bigr)_{v,l}$ 可逆：
+其转置乘自身是非退化的迹配对矩阵，
+因为 $F/\mathbb Q$ 可分且全实。
+故 $d\omega_l b_j$ 的同时嵌入构成全部实核直积的实基。
+将 $P$ 以该基展开，逐系数舍入至最近整数，
+所得 $Y$ 满足全部原线性条件且属于 $dM_n(\mathcal O_E)$。
+统一坐标误差至多
+\[
+ C_{k,d,M}=\frac12\max_{v,i,j}
+ \sum_{l,b}|\sigma_v(d\omega_l)(b_b)_v(i,j)|,
+\]
+零维空间直接取 $Y=0,C=0$。
+常数与 $P$ 无关，允许依赖 $k,d,M$ 及固定基，
+正符合源量词；不需要族参数上的额外统一性。
+\end{proof}
+
+\begin{proposition}\label{prop:cay-cover-700}
+设实际层滤过为矩阵代数 $\mathcal A_s$，满足
+$\mathcal A_s\mathcal A_t\subseteq\mathcal A_{s+t}$、
+$\mathcal A_{m}=0$、$m=2r_S+2$，且 Hermitian 伴随保持层。
+记 $R_s=R\cap(1+\mathcal A_s)$。
+若源 RatMem 给固定 $d$ 使每个整倍数 $Y$ 的 Cayley 元
+属于 $\Gamma$（当 $Y$ 满足两组层条件与斜 Hermitian 性），
+则由命题 \ref{prop:ratapprox-700} 得 $R=\Gamma C$，
+其中 $C$ 为紧集。
+\end{proposition}
+\begin{proof}
+在第 $s\ge1$ 层令 $A=x-1$，$x\in R_s$。
+由 $x^*x=1$（星号此处为 $JB$ 伴随）得
+$A+A^*=-A^*A\in\mathcal A_{2s}$。
+故 $P=(A-A^*)/2\equiv A\pmod{\mathcal A_{s+1}}$，
+且斜 Hermitian。共轭到第二旗标后同样保持一阶层，
+因为 $M$ 酉且第二旗标的一阶层伴随稳定。
+由 RatApprox 取 $Y$ 同时满足这些条件且为 $d$ 倍整矩阵，
+使 $Z=P-Y$ 的每个无限位矩阵元一致有界。
+定义 Cayley 元
+$\operatorname{cay}(Z)=(1+Z/2)(1-Z/2)^{-1}$，
+逆由有限几何和给出；斜 Hermitian 性直接给酉性。
+两旗标的一阶层在乘法与有限几何和下封闭，
+故 $c=\operatorname{cay}(Z)\in R$。
+同理 $\gamma=\operatorname{cay}(Y)\in\Gamma$ 由 RatMem。
+模 $\mathcal A_{s+1}$ 有 $\gamma\equiv1+Y,c\equiv1+Z$，
+故 $y=\gamma^{-1}xc^{-1}\equiv1+A-Y-Z\equiv1$，
+即 $y\in R_{s+1}$。写 $x=\gamma yc$。
+$c$ 落在有限个无限位的有界闭矩阵盒经 Cayley 多项式
+及固定基变换的像中，紧性成立；若该盒含不合格矩阵，
+先限制于斜 Hermitian 及两组层闭条件。
+从 $s=1$ 逐层替换 $y$，到 $s=m$ 为恒等，
+得到 $x$ 是有限个格子元的积乘有限个紧集元素的反序积。
+有限积紧，故 $R=\Gamma C$（紧集可交 $R$）。
+这里 $s=k+1$ 对应源 \texttt{RCocompactPfMain} 的指标，
+终止 $k=2r_S+1$。仍需 RatMem 的固定分母与
+真实滤过、伴随、坐标识别；不可由有理逼近自动推出格子成员性。
+\end{proof}
+
+\paragraph{真实协变分支的合稿。}
+取 $P=\int_\Omega R(W_u(x),W_{u'}(a^{-1}x))\,d\mu(x)$，
+组合字符为 $\chi(r)=\psi_u(r)\overline{\psi_{u'}(a^{-1}ra)}$。
+源 \texttt{NLamNinf} 给 $\Gamma\subset R$；
+\texttt{PsiInfChar} 给连续单位模字符，
+\texttt{ChiTrivialC} 给 $\chi|_\Gamma=1$。
+若 $\chi$ 非平凡，由定理 \ref{thm:avg-core-700} 直接得 $P=0$。
+若平凡，设 $A_h=\pi_u(h),B_h=\pi_{u'}(a^{-1}ha)$，
+它们酉且对应固定旗标上的字符为1。
+积分函数 $F(x)=A_hR(W_u(x),W_{u'}(a^{-1}x))$ 为
+$R$ 左不变且在 $\Omega$ 可积。
+由命题 \ref{prop:fixdec-700} 与引理 \ref{lem:orbit-haar-700}
+得源 RHaarRel0；定理 \ref{thm:shift-core-700} 给
+\[
+ A_hP=\int_{h^{-1}\Omega}F(x)d\mu(x)
+      =\int_\Omega F(h^{-1}y)d\mu(y)=PB_h.
+\]
+最后等号由 $W_u(hh^{-1}y)=W_u(y)$ 及
+$W_{u'}(a^{-1}h^{-1}y)=B_h^{-1}W_{u'}(a^{-1}y)$，
+配合秩一算子内积共轭线性得到。
+于是结合上一节 Schur 证明，真实 relevant、$G=0$、
+不同词的轨道积分为零。对不 relevant 的项仍须
+NonRelCharC 或 LemmaVC 的字符非平凡性输入。
+本轮消除 FixNormC、RClosedC、FixedDecompositionZero、
+Haar 共轭供给和 ShiftCore/AvgCore 的独立群测度推导义务；
+RatApprox 与有限层余紧归约亦已有纸面证明。
+实际 RatMem、RODiscreteC 的有理格子供给、NLamNinf、
+ChiTrivialC、WfrSpan、LeviTens、FundExistsC、OOIntAllC
+等结构条件仍须核验。不宣称 RHaarRel0 或 KppOff
+全部上游无条件闭合。下一轮应直接证明 RatMem 的
+统一分母及真实格子离散性，并核验上述字符与基本域输入，
+不再重复换元或正规形。
