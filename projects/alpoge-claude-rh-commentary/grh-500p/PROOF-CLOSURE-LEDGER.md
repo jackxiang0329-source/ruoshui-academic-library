@@ -2347,3 +2347,47 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 23 个文件全文或关键段落实际读取；KeyPf.lean 路径 404，改由 SumMulSum.lean 读取实际 Key_of，不计失败路径。经典引用：Humphreys, Linear Algebraic Groups (1975)；Artin–Wedderburn、Jacobson 根幂零及初等矩阵生成。公开检索核对一般半单代数分解，未声称完整阅读专著。下一步先严格审查本候选证明，再处理 SenWLac 的实际 Lie 谱供给及 BK/ClosedTr，不重复已证明的代数分解。未执行第211章证明项隔离。
 
 编译：本轮实际 command -v xelatex/latexmk 为 /usr/bin 下工具，/mnt/data 无工程，git ls-remote 本仓库 DNS 失败（退出128）。未完成全工程编译或 PDF/log 推送，未修改现有工作流及定时配置。
+
+## v0.178 — 降维输出复核、疏离 Hodge 跳跃与 SenWLac（2026-11-25）
+
+基线 `f2e874a7c8b49bfca410bf8e56fc1f0ea495c258`。原第541–548章正文 [c7c16b1](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/c7c16b1b243f93c337260788b51400e945de6c45)，blob `4b87a1ed2852ca29d58fae9daa6577f37cd9a673`，新增8261字符，原8章、90个唯一标签；无新增文件或编号章。继续第III/IV共享 Row0b 的真实依赖，不重复扩写一般代数。
+
+- v0.177 独立纸面复核：与 DivWCoreLacUseType.lean 的 DivWCoreLac 精确十一字段逐项对应（连续矩阵元、IsSSMat、Inside、Covers、全群 charpoly 湮灭、S 上 P 湮灭、det、可分开/稠密、可分谱等式、ProdGen 谱等式）。Covers 堆叠块副本投影 T_j，按 (i,j) 重排为 r⊗I_k；零维 N=n=0 时 P=1、psi=1、charpoly=1 可分，N>0,n=0 矛盾。矩阵闭包与 GL 内闭包通过主开集 det≠0 识别；单位处局部化导数等同分子导数；Key 的 u,tau 可逆。判别式的紧群有限平移覆盖不需额外 profinite 假设。未发现该纸面证明的新反例；不宣称独立 Lean 重放或外部评审已经完成，也不将 LacNil/LacUse/其他版本标为已证。
+- prop:gap-lac-rich-548：源 GapJ 的相邻条件 j_(i+1)−j0>a(j_i−j0)，给任意 x<y 的 a(x−j0)<y−j0。对不交非空 A,B，最大元 m 属 A 时，|A|sum_B(b−j0)<|B|(m−j0)≤|B|sum_A(x−j0)，消移位即平均值分离；Finset 有序枚举保持不交、和、基数，从 Q 注入特征零域。保留原 J0.card=a 与支撑包含，不能对任意带重数 J 仅凭 GapJ 推互异。
+- RichOf 实际桥：LacWtAt 的 tau_c,OverPl,lambda；tau0=iota⁻¹tau_c，延拓 j:Omega→Qbar_l，估值环 A={|j(x)|≤1}。整元范数≤1，若 x∉v 却范数<1，用 yx+i=1 (i∈v) 与超度量矛盾。真实 exists_locPrime_tied/exists_bridge 供给 Bw.j=j、Induces、IsPlaceOver，tau0 的诱导嵌入是恒等；同一个 wtJumps(lambda) 经 JumpsOcc 取得 J' 及 IsJumpsAt，card_wtJumps 与 LacWtAt 给 HTRichEx。仍保留实际局部桥、JumpsOcc 的几何供给。
+- prop:jump-card-model-548：在源局部模型识别为经典 de Rham 比较后，K_w⊗L=prod L，各嵌入分量秩 N，穷尽分离过滤的有限重数差望远镜求和=N。共同有限系数域内模型相同、诱导嵌入唯一、逐坐标展开保留固定向量、嵌入本征及过滤方程，跳跃重数不变。不能从单一总维数等式直接推出每嵌入秩 N。
+- lem:tate-weight-rref-548：有限系数空间 L 在 T_g(a)_i=chi(g)^w_i g(a_i) 下稳定，唯一行最简形基的第 j 行主元 i_j，T_g 后按主元缩放仍为同一行最简形；g(v_ji)=chi(g)^(w_ij−w_i)v_ji。Tate–Sen 非零扭曲不变量为零，故每行仅支撑一个权重，权重投影稳定。引用 Brinon–Conrad, CMI Summer School Notes on p-adic Hodge Theory, Thm 2.2.7（公开搜索返回定理内容；未声称阅读全书）；cyclotomic 非零幂在惯性上无限像。
+- thm:ht-cochar-vanishing-548：q(Y)=f(YP⁻¹)，固定有限支撑，L 为在 rho(gamma)P 上消失的系数子空间。列权 w_m=sum m_ij k_j；rho(gamma)P diag(chi(g)^k)=g(rho(gamma g)P) 保证 T_g 稳定；按权重投影 q_d(P)=0，故 q(P diag(t^k))=sum t^d q_d(P)=0。适用于任意 C 系数 f，不需 f 的系数固定。MemClosureOfJumps 固定同一 P 和 k，原 tau' 经 g0 延拓、K1=g0(Kw)、cj(h)=g0⁻¹hg0 运输；K''=g0(K')K1LL'，保证系数固定，chi=chi_cyc⁻¹，权 k 的实际等变指数 −k。仅引用经典 de Rham→Hodge–Tate 分次比较；源 LocTied/period rings 与经典对象识别仍待验收。
+- prop:sen-cochar-lie-548：Laurent 多项式在所有 t≠0 消失，恒等为零；代入对偶数 t=1+eps，任意整数 k 包括负数 (1+eps)^k=1+k eps，X=P diag(k)P⁻¹，方向导数为零，即 InLieZar。k 多重集=J，选取的 IsLac 权重在 C_l 保持；全局消失关系限制至真实局部分解群再运用，非反向推理。
+- DivSet 接合：实际 S 为存在首一 a 次 Q、Q(rho(g))=0、(-1)^a Q(0)=psi(g) 的稠密集合；逐点选择、补集1，SenWLac 与前节 hcore 给同一 r 连续、半单、Inside/Covers、开稠密可分，GL 连续还需逆矩阵 r(g⁻¹)。PDivOne 的 VBase、ESAt、DenseUs、DetFrob 给稠密输入，保持 Frobenius 逆元与两个 (-1)^a。没有证明几何种子本身；下一轮优先 WtLacEx/StepSt 的实际疏离权重供给、GeoOne 的 JumpsOcc 与 period data、ClosedAtL/ClosedTr。
+
+### 固定上游实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/HtCocharOf.lean | 032bb68dd88444718d1cbe34978d6fc6fcf9b25a |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PLacBridge.lean | 0ec08c6ab1aff8b3168cc2020b49753e1c0bbf18 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PGapLac.lean | 02a3317183bbd84029a7703182b77ffa3c4e892f |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PJumpCard.lean | 9ff62e4b887e742858036ba402d9f1cd78dbe34d |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PDivSet.lean | 31288fb6aa956a7f1b0564c455429cbd647a4bd5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PDivOne.lean | 0be4cbe9c162097c380c15ca11c823e62890c4e5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/InsideRefl.lean | dce71220999583ccee4d97ce933e0361ed5e592f |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/RichOf.lean | c8cde3356ea572866f048e637a57f552ec5cfe18 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/MapInvMul.lean | 5f0b07b831bbe8bf0dea7ce8a5e7378a28614f0b |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/HodgeTrAt.lean | 604ffa570273fb3b322d4418da2248f8f35cdffd |
+| Development/WeilBound/CoreStatements/PadicHodgeComparison/CocharacterLieDivisors/StGalW.lean | 07e476260a2cab5634de8883b03bc57d3b9b7cc7 |
+| Development/WeilBound/CoreStatements/PadicHodgeComparison/CocharacterLieDivisors/DivWCoreLacUseType.lean | a0a538d990d60e10576c051524f821aa2c276eb6 |
+| Development/WeilBound/CoreStatements/PadicHodgeComparison/CocharacterLieDivisors/CocharacterLieAlgebra/StCochar.lean | bdad6d1f251b662a465a275e88d2dacfe456acae |
+| Development/WeilBound/CoreStatements/PadicHodgeComparison/CocharacterLieDivisors/CocharacterLieAlgebra/PCocharToLie.lean | 341aae58ea3b1dc766e9cb5fc7ed1880f3c59a08 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/MemClosureOfJumps.lean | ef7c8ab81040f769fe4b87ab71b1ffe3d8187c1e |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/VanishAtHodgeTateCocharacter.lean | 2095d6d5482b060e2859ddbda38965c732bcf636 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/VanishAtHodgeTateCocharacterStatement.lean | aa84d833c2a0853d59fd63f5d1b5e988412d49b5 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DeRhamExistsHodgeTateEigenbasis.lean | d188e48905509ac9499c92a287f71f45de4bffeb |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DeRhamExistsHodgeTateEigenbasisStatement.lean | e64c4dcf716a3386875eba21535edc421b07a497 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TateNoTwistedInvariantsComplexPadic.lean | 48749424daa6a39a1c9ebae7f55801c8fb7946cd |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TateNoTwistedInvariantsComplexPadicStatement.lean | 97093f159d574d2cdfc142b9d98b85f31232e47c |
+| Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/FiniteDimensionalFilDR.lean | 178fe7bdc49c43c1a4c71f2933f873131178bf78 |
+
+共22个文件实际读取全文或关键段落。经典 Tate–Sen、de Rham 到 Hodge–Tate 比较直接引用，非标准源模型识别单独保留。I 仅逻辑归约完成，II–V 未整体闭合，终端 H 未由中文稿无条件证明。第211章证明项隔离、独立 Lean 内核重放未执行。
+
+编译实测：xelatex、latexmk 在 /usr/bin；/mnt/data 无完整工程；git ls-remote 本仓库 DNS 失败（128）。未完成全文编译或 PDF/log 推送，不新增文件，不修改现有工作流及定时配置。
