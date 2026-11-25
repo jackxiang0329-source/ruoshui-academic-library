@@ -6313,3 +6313,309 @@ Schur、Young、Fubini、有限维商等经典理论。
 第548章的 I 逻辑归约不变；II、V 推进，
 III、IV 未整体闭合；H 尚非本稿的无条件定理。
 未进行完整 Lean 内核重放及第211章证明项隔离。
+
+\section{尖点平均消失与两素位稳定子消去}
+\label{sec:sel-neat-708}
+固定源码 7cbf7a0，承接第548章反向工作单及
+定理 \ref{thm:hhx-compact-detection-708}、
+\ref{thm:iotaker-quotient-cancel-708}。
+只推进其实际前件 Sel、GeoInf、NeatKu，不增加编号章。
+Sel 是此处尖点卷积消失接口，并非算术 Selmer 群。
+
+\begin{theorem}\label{thm:sel-cusp-annihilation-708}
+保持源 ParData $(N,a,H)$：$N$ 为子群，
+$a:\mathbb R\to G$ 连续同态并正规化 $N$，
+$H$ 连续，$H(mx)=H(x)$、$H(a(t)x)=H(x)+t$。
+存在连续 $c\ge0$ 使 $|H(xy)-H(x)|\le c(y)$；
+每个单位邻域 $U$ 有 $\delta>0$，
+使 $|t|<\delta$ 时对每个 $x$ 存在 $m\in N$
+满足 $x^{-1}ma(t)x\in U$。
+若 $\phi\in L^1(G)$ 且 $\phi*\phi=\phi$，
+则任意有界连续左 $N$ 不变函数 $F$ 满足
+\[
+ \int_G\phi(y)F(xy)d\mu(y)=0\qquad(x\in G).
+\]
+这里使用左 Haar 测度及源逐点卷积规范，
+不要求 $F$ 本身可积。
+\end{theorem}
+\begin{proof}
+先在有界连续且同时左 $N$、左 $a(\mathbb R)$
+不变的闭子空间 $\mathcal B$ 上定义
+\[
+ Q_sF(x)=\int\phi(y)F(xy)
+           e^{is(H(xy)-H(x))}d\mu(y).
+\]
+由 $H$ 的变换律，$Q_s$ 保持 $\mathcal B$；
+连续性由支配收敛，且范数至多 $\|\phi\|_1$。
+指数差满足链式相加，
+故由 Fubini、左 Haar 换元及 $\phi*\phi=\phi$
+得 $Q_s^2=Q_s$。
+又
+\[
+ \|Q_s-Q_{s'}\|\le
+ \int |\phi(y)|\min(2,|s-s'|c(y))d\mu(y).
+\]
+支配收敛给算子范数连续，不需要
+$\int|\phi|c$ 有限。
+给定 $\epsilon>0$，直接引用 $L^1$ 左平移连续性，
+取 $U$ 使 $\int|\phi(uy)-\phi(y)|<\epsilon$。
+当 $s>0$ 足够大，令 $t=\pi/s$，
+对每个 $x$ 由 ParData.small 取
+$u=x^{-1}ma(t)x\in U$。
+积分中的 $F(xuy)=F(xy)$，
+而相位乘 $e^{ist}=-1$。
+左 Haar 换元给
+\[
+ 2Q_sF(x)=\int(\phi(y)-\phi(uy))F(xy)
+                      e^{is(H(xy)-H(x))}d\mu(y).
+\]
+因此 $\|Q_s\|\le\epsilon/2$，且常数对 $x$ 一致。
+任意非零幂等算子范数至少1，
+故 $\{s:Q_s=0\}$ 非空且开闭；
+$\mathbb R$ 连通，遂所有 $Q_s=0$。
+这一步不能用逐点收敛替代算子范数收敛。
+
+现在仅设 $F$ 左 $N$ 不变。对 $r\in\mathbb R$，
+令 $F_r(y)=F(a(r-H(y))y)$。
+由正规化及高度变换律，$F_r\in\mathcal B$，
+且 $(r,y)\mapsto F_r(y)$ 联合连续有界。
+已证结果给所有 $r,s$
+\[
+ \int\phi(y)F_r(xy)e^{isH(xy)}d\mu(y)=0 .
+\]
+取任意 $\rho\in C_c^\infty(\mathbb R)$。
+经典 Fourier 反演给
+$\rho(u)=\int g(s)e^{isu}ds$，$g\in L^1$，
+其中 $g(s)=(2\pi)^{-1}\widehat\rho(s)$
+采用 $\widehat\rho(s)=\int\rho(u)e^{-isu}du$。
+对固定 $r$ 用 Fubini 得
+$\int\phi(y)F_r(xy)\rho(r-H(xy))d\mu(y)=0$。
+再对 $r$ 积分并作平移 $u=r-H(xy)$，
+其绝对积分受 $\|\phi\|_1\|F\|_\infty\|\rho\|_1$ 控制，
+得
+\[
+ \int_{\mathbb R}\rho(u)
+       \left(\int_G\phi(y)F(a(u)xy)d\mu(y)\right)du=0 .
+\]
+括号内关于 $u$ 连续，测试函数分离给逐点为零。
+取 $u=0$ 即所求。
+不能直接在固定 $r$ 的几乎处处结论上
+代入随 $y$ 变化的 $r=H(xy)$。
+\end{proof}
+对应 IntegrableMulBc.selTw、idemZero、selP。
+Fourier 反演、Haar 平移连续性及 Fubini 直接引用。
+
+\begin{proposition}\label{prop:realpar-small-source-708}
+在源签名矩阵 $J=J^*=J^{-1}$ 下，
+设 $W\ne0$ 全各向同性，$N$ 为旗标
+$0\subset W\subset W^{\perp_J}\subset V$
+的幺幂核（各相邻商上恒等）。
+令 $p$ 为 $W$ 的 Euclidean 正交投影，
+$q=JpJ$，取 $0\ne w_0\in W$。
+则源 ParData 可用
+\[
+ a(t)=1+(e^t-1)p+(e^{-t}-1)q,\qquad
+ H(g)=-\log\|g^{-1}w_0\|
+\]
+实现。
+\end{proposition}
+\begin{proof}
+$W$ 各向同性给 $pJp=0$，
+故 $p,q$ 为互相正交的投影。
+$a(t)$ 在 $W$ 上为 $e^t$，
+在 $JW$ 上为 $e^{-t}$，余空间为1；
+$Ja(t)J=a(-t)$，所以 $a(t)^*Ja(t)=J$，
+且 $a$ 为连续同态并保持原旗标、正规化 $N$。
+由于 $N$ 固定 $w_0$，
+$H(mg)=H(g)$、$H(a(t)g)=H(g)+t$。
+用源向量最大范数及
+$S(g)=1+\sum_{ij}|g_{ij}|$，
+得 $|H(gy)-H(g)|\le\log S(y)+\log S(y^{-1})$。
+
+对任意 $x$，取 $W'=x^{-1}W$，用其 Euclidean
+投影构造 $a'(t)$，同样为 $J$-酉。
+$x a'(t)x^{-1}$ 在原旗标的三个相邻商上
+依次为 $e^t,1,e^{-t}$；与 $a(-t)$ 相乘后
+各商作用恒等，故 $m=x a'(t)x^{-1}a(-t)\in N$。
+于是 $x^{-1}ma(t)x=a'(t)$。
+所有 Euclidean 投影的矩阵元绝对值至多1，
+故 $a'(t)-1$ 的每项至多
+$|e^t-1|+|e^{-t}-1|$，与 $x$ 无关。
+实际矩阵拓扑给 ParData.small。
+多实位时嵌入任一实位分量，其他分量为1，
+高度只取该分量，得源 ParPi。
+\end{proof}
+对应 RealParabolicDecomposition.real\_parabolic\_decomposition。
+源 CuspInf 由 GeoInf 提供短有理各向同性空间与
+小共轭覆盖，Avg 在 $\Gamma\cap N\backslash N$
+上取归一化右不变概率测度 $\nu$；
+设 $F(x)=\int u(mx)d\nu$，则 $F$ 左 $N$ 不变，
+有界连续，且原再生 $T_\phi u=u$ 经 Fubini
+给 $T_\phi F=F$。
+应用定理 \ref{thm:sel-cusp-annihilation-708} 得 $F=0$。
+这与实际 CuspidalAtInfinityOf 一致；
+须保留 Avg 的基本域识别、幺幂群双侧 Haar
+及真实 GeoInf 的统一覆盖。
+
+\begin{proposition}\label{prop:geo-inf-assembly-708}
+在源 ShortIsot、CovSpan、CovPerp、Mahler、NCover
+及实际矩阵运输下，GeoInf 的统一二择一成立。
+\end{proposition}
+\begin{proof}
+令源各输入的正数为 $s_1,C_1,C_2,C_3$，
+单位邻域包含逐项矩阵误差至多 $\kappa>0$
+的邻域。取 $s_0=\min(s_1,1)$，
+再取 $0<\eta<1$ 满足
+$2C_1\eta\le1$、$(C_1+C_2)\eta\le1$、
+$C_3(C_1+C_2)\eta\le\kappa$。
+记 $b=s_0\eta^{n+1}$。
+若存在非零整向量的实际变换范数 $\le b$，
+定义 $W_j$ 为范数 $\le s_0\eta^j$
+的整向量的 $E$-张成，$0\le j\le n+1$。
+这些空间递减且均非零，故维数给某 $j\le n$
+有 $W_j=W_{j+1}$。
+取 $t=s_0\eta^j$，以长度 $\le\eta t$ 的整向量
+$w_i$ 为该空间 $W$ 的基，个数 $d\le n$。
+所有长度 $\le t$ 的整向量均在 $W$，
+且 ShortIsot 给 $W$ 全各向同性。
+CovSpan 给覆盖半径 $C_1\eta t$，
+CovPerp（因 $2C_1\eta t\le t$）
+给正交空间覆盖半径 $C_2/t$。
+取 $s=\eta t,\rho=C_1\eta t+C_2/t$，
+则
+\[
+ s\rho=C_1\eta^2t^2+C_2\eta
+ \le(C_1+C_2)\eta\le1 .
+\]
+NCover 因而给每个 $m\in N_\infty(W)$
+存在 $\gamma$ 属实际水平算术群且同在 $N_\infty(W)$，
+使 $y^{-1}\gamma my$ 逐项偏离单位至多
+$C_3s\rho\le\kappa$。
+反之，无非零整向量长度 $\le b$ 时，
+对零空间用 CovPerp（其覆盖半径0），
+得到全空间覆盖半径 $C_2/b$。
+Mahler 对此同一个常数给紧集 $C$，
+算术轨道进入 $C$。
+两分支的 $b,C$ 均与待约化 $y$ 无关。
+\end{proof}
+源 SecondOrderExpAtInfinitePlace.reduction\_geometry\_at\_infinity
+即此组装。其 NCover 的实际常数可取
+$k=2Mc$（$cJ$ 整）、$K_c=4nk$、
+$C_3=K_c+nK_c^2+1$。
+源先用 $W^\perp$ 覆盖近似幺幂对数的系数，
+再以 $W$ 覆盖消去中心误差；
+两次近似后的系数误差 $\le2k\rho$，
+逐项对数界 $\le K_cs\rho$，
+由 $Z^3=0$ 的 $\exp Z=1+Z+Z^2/2$ 得
+矩阵界 $\le C_3s\rho$。
+这里记录实际常数和两步次序；
+NilpRep、实际 CovPerp 的格覆盖、
+Mahler 对指定 Hermitian 算术群的运输
+仍需核对，不能只凭一般 Mahler 名称宣布 GeoInf 完成。
+
+\begin{theorem}\label{thm:neat-two-prime-708}
+设 $\Lambda$ 为数域 $E$ 的满整数格，
+$\beta\in\mathrm{Aut}_{\mathcal O_E}(\Lambda)$ 有限阶。
+若两个不同有理素数 $p_1,p_2$ 各有其上素理想
+$\mathfrak p_i$，且 $\beta$ 在
+$\Lambda/\mathfrak p_i\Lambda$ 上均为幺幂，
+则 $\beta=1$。
+\end{theorem}
+\begin{proof}
+在 $\mathfrak p_i$ 完备化，
+$\Lambda$ 成为有限自由 DVR 模（经典局部格理论）。
+剩余特征 $p_i$，故幺幂矩阵的阶为 $p_i$ 幂：
+若 $(\bar\beta-1)^k=0$，取 $p_i^a\ge k$，
+则 $\bar\beta^{p_i^a}=1$。
+主同余核的逐层商
+$(1+\mathfrak p_i^j M_d)/(1+\mathfrak p_i^{j+1}M_d)$
+嵌入剩余域上的加法矩阵群，故是有限 $p_i$ 群。
+逐层核交为1，由有限循环群的有限性，
+存在足够深的层使其在相应有限商中单射。
+因此 $\beta$ 的阶是 $p_i$ 幂。
+完备化在原数域线性变换上忠实，
+于是同一阶同时为 $p_1,p_2$ 幂，只能为1。
+零维格时结论直接成立。
+\end{proof}
+这压缩源 LemmaN.lemmaNcGlob\_of\_exists 的
+两素位消去，引用经典 DVR 局部自由和同余滤过。
+
+\begin{proposition}\label{prop:neat-source-reduction-708}
+保持实际 $X,u,hK$、$h\in H_{\rm fin}$，
+$\gamma\in\mathrm{Gam}$，
+$h^{-1}\gamma_fh\in Ku$。
+在真实格运输及参考向量模 $g$ 的条件下，
+源 NeatKu 的结论 $\gamma=1$ 可由
+前一定理得到。
+\end{proposition}
+\begin{proof}
+设 $U=\langle e_a,f_a,z_u\rangle_E$，
+$W=U^\perp$。双曲配对与 $h(z_u,z_u)\ne0$
+给 $V=U\oplus W$。
+有理 $\gamma$ 对应 $\delta$，固定 $U$ 逐点，
+保 $W$，且保实际 $\Lambda=\mathrm{latOf}(h)$，
+因为 $\kappa=(hx_u)^{-1}\gamma_f(hx_u)\in K_2$。
+源正性 posW\_holds 给 $W$ 上
+$\mathrm{Tr}_{E/\mathbb Q}h(w,w)$ 正定；
+$\Lambda\cap W$ 满格。其正定格自同构群有限
+（固定整数基的像在有限个等长格点中），
+故 $\delta|_W$ 有限阶。
+不需要在所有复嵌入逐一假设正定。
+源 InHHGamUnipKuProj/Core 的模 $g$ 计算可压缩如下：
+$R=\mathrm{IntAf}$，$L=L_f$，在 $L/gL$ 上
+参考 $e^0,f^0,z_0,bw,bwd$ 张成，
+Gram 模 $g$ 为双曲块、$-1$ 块及互补幂等块；
+$e_w$ 与 $\bar e_w$ 互补正交，
+分别支持 $bw$ 与 $bwd$。
+对实际正交向量的有限位像 $v$，
+与 $e^0,f^0,z_0$ 配对模 $g$ 为零
+（源 hermitian\_e0/f0/z0\_congruent），
+故模 $g$ 可写
+$v=v_1+v_2$，$v_1$ 为 $bw$ 张成，
+$v_2$ 为 $bwd$ 张成。
+置 $A=\kappa-1$（取有限位矩阵），
+$k=D.R.k$。源 K2 旗标给
+$A^k bw_i$ 及 $(\kappa^{-1}-1)^k bw_i$
+模 $gL$ 均在参考 $e^0$ 张成。
+故 $h(bw_i,A^kv)\equiv0$，由伴随运输及正交。
+又 $h(bwd_i,A^kv_1)\equiv0$，
+而 $A^kv_2$ 保持 $\bar e_w$ 分量，
+与同分量的 $bwd_i$ 配对恒零。
+实际正交向量空间稳定，故 $A^kv$ 仍满足
+三组参考正交条件；再次用上述 Gram 展开，
+得 $A^kv\in gL$。
+注意在非域 $R/gR$ 上只用张成与配对，
+不假设这些参考向量是自由基。
+由实际 $\mathrm{hatv}$ 的线性运输与
+$\Lambda$ 的成员判据，清除非零有理整数 $g$，
+得到
+\[
+ (\delta-1)^k(\Lambda\cap W)
+                   \subseteq g(\Lambda\cap W).
+\]
+源 $g=p_1p_2$ 是两个不同有理素数之积。
+故在两个其上素理想的商均为幺幂。
+由定理 \ref{thm:neat-two-prime-708}
+得 $\delta|_W=1$，结合固定 $U$，$\delta=1$。
+有理矩阵至有限位及无限位的忠实运输给 $\gamma=1$。
+\end{proof}
+对应 InHHFinOrd.delta\_finOrd、
+InHHGamUnipKuGlob.globStep\_holds。
+上述模 $g$ 的 Gram 展开必须由源
+ProjModG、reference\_frame\_congruences、
+Yu 稳定及真实 hatv 对照验收，
+不是任意水平的自动无挠性。
+IotaKer 可复用此 NeatKu 传递，
+但实际 GamL 双射的满射及 PairIndep 的
+Th\_move、scal\_move 仍有独立供给义务。
+
+\paragraph{本轮闭合边界。}
+Sel 与 ParData 的具体分析/矩阵证明已经给出；
+GeoInf 的常数组装和 NeatKu 的两素位消去
+均在明确的实际输入下完成。
+下一步只核验 Avg、CovPerp、Mahler、NCover、
+实际参考向量运输及 GamL 满射等剩余接口。
+不重证经典 Fourier、DVR 与正定格有限性；
+第548章 I 的逻辑归约保持完成，II/V 推进，
+III/IV 仍待整体闭合，H 未由本稿无条件证明。
+尚未执行 Lean 内核重放或第211章证明项隔离。
