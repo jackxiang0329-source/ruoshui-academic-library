@@ -19222,3 +19222,245 @@ SubQEx/L2 及群侧轨道公式，
 而非继续扩张已重构的
 循环表示、加权平均或
 双复形有限归纳。
+
+
+\paragraph{弱正则序列的精确性与子立方的符号识别（v0.241）。}
+固定上游 \texttt{7cbf7a0}。
+本轮不再重证上轮的双复形提升，
+而核对其真正的 SubQEx 输入。
+源 PSubQEx.subQEx\_of 的参数
+RS 与 WdBasic 在证明体中
+均以匿名未使用参数引入；
+实际使用的是指定子序列
+Koszul 复形的低次精确性 KE。
+因此不能把这两个形参误当
+本节点的实质数学依赖。
+
+\begin{proposition}\label{prop:geoone-koszul-grade-548}
+设 $R$ 为交换环，$M$ 为 $R$ 模，
+$r_1,\ldots,r_t\in R$。
+令 $K^\bullet(r;M)$ 为外乘型
+Koszul 余链复形，微分记 $D$。
+若 $(g_1,\ldots,g_d)$
+为 $M$ 上弱正则序列，
+且每个 $g_i$ 属于 $(r_1,\ldots,r_t)$，
+则 $H^j(K^\bullet(r;M))=0$ 对 $j<d$ 成立。
+\end{proposition}
+\begin{proof}
+直接引用弱正则序列的定义：
+$g_1$ 在 $M$ 上作用单射，
+后续序列在 $M/g_1M$ 上弱正则。
+对任意 $g=\sum_i a_i r_i$，
+外代数收缩
+$h_g=\sum_i a_i\iota_i$ 满足
+$Dh_g+h_gD=gI$，
+由外乘与收缩的反交换恒等式
+$\iota_i(e_j\wedge u)+e_j\wedge\iota_i(u)
+=\delta_{ij}u$ 得到。
+这是源 Htpy 的数学内容；
+这里不要求 $M$ 自由或平坦。
+乘 $g_1$ 给短正合复形列
+\[
+ 0\to K^\bullet(r;M)
+ \xrightarrow{g_1}K^\bullet(r;M)
+ \to K^\bullet(r;M/g_1M)\to0.
+\]
+逐次正合因为每项为有限直和
+$M$，不是从张量保持任意单射推得。
+由上同调长正合列，
+$H^{j-1}(K(r;M/g_1M))\to
+H^j(K(r;M))\xrightarrow{g_1}H^j(K(r;M))$。
+对长度归纳：$d=0$ 时负次数为0；
+$d>0$ 且 $j<d$ 时，
+$j-1<d-1$，左项由归纳为0。
+因同伦恒等式，右箭头是零映射；
+它又由正合性为单射，
+故中间群只能为0。
+\end{proof}
+源 KoszulExactWeaklyRegular 中
+采用等价的余链提升：
+先取 $Dy=g_1c$，模 $g_1M$
+的 $y$ 为闭链，
+由归纳有 $\bar y=D\bar t$。
+逐分量提升 $t$ 并保持次数，
+再写 $y-Dt=g_1z$。
+于是 $g_1Dz=g_1c$，
+用 $g_1$ 单射消去，得 $Dz=c$。
+这里的 $j-1$ 次归纳不能换成 $j$ 次，
+也不能在 $g_1$ 为零因子时消去。
+本命题与该源调用数学等价，
+并保留几何模块上实际弱正则性
+以及生成理想的成员关系两项前件。
+
+\begin{proposition}\label{prop:geoone-subcube-sign-548}
+令 $\kappa$ 为有限全序集，
+$Q=e(\{1,\ldots,d\})\subseteq\kappa$，
+其中 $e$ 保序。
+对互相交换的 $R$ 线性算子 $w_i$
+定义立方微分
+\[
+ (D_Qc)(s)=
+ \sum_{i\in s\cap Q}(-1)^{|\{u\in s:u<i\}|}
+ w_i c(s\setminus\{i\}).
+\]
+固定 $b\subseteq\kappa\setminus Q$，
+对 $L\subseteq\{1,\ldots,d\}$ 置
+$\epsilon_b(L)=
+ (-1)^{\sum_{j\in L}|\{u\in b:u<e(j)\}|}$。
+则 $T_bc(L)=\epsilon_b(L)c(b\cup e(L))$
+将 $D_Q$ 变为仅由 $w_{e(j)}$
+构成的标准 Koszul 微分 $D_e$。
+若 $D_e$ 在次数 $m<d$ 精确，
+则对固定总次数 $n$、$Q$ 次数 $m$
+的 $D_Q$ 闭链 $c$，
+存在总次数 $n-1$、$Q$ 次数 $m-1$
+的 $y$ 使 $D_Qy=c$。
+\end{proposition}
+\begin{proof}
+在 $s=b\cup e(L)$ 中，
+$e(j)$ 之前的元素数等于
+$b$ 中在它之前的元素数加
+$L$ 中小于 $j$ 的元素数。
+再用
+$\epsilon_b(L)=
+(-1)^{|\{u\in b:u<e(j)\}|}
+\epsilon_b(L\setminus\{j\})$，
+逐项比较即 $T_bD_Q=D_eT_b$。
+$\epsilon_b(L)^2=1$，
+故 $T_b$ 可逆于固定补集的分量。
+只有 $|b|=n-m$ 的列可能非零。
+逐个这样的 $b$ 用精确性选
+$Y_b$ 满足 $D_eY_b=T_bc$，
+并在其他列取0。
+置 $y(b\cup e(L))=\epsilon_b(L)Y_b(L)$。
+次数按 $|b|+|L|$ 相加，
+所得 $y$ 具有所需两个次数；
+各列应用逆变换得 $D_Qy=c$。
+\end{proof}
+对应 PSubQEx 中的 psi、emb、pre、
+key 与 subQEx\_of。
+保序嵌入、互不相交的补集
+和符号平方1均有实际用途。
+因此在真实 KE 已供应时，
+SubQEx 不再作为额外几何假设；
+但不能把本命题解释成任意
+局部参数自动弱正则。
+此结果接回
+\ref{prop:geoone-koszul-lift-548}。
+L2 的实际列复形及其 KE
+仍需核对，不能由 SubQEx
+自动推出任意双 Cech 拼接。
+
+\paragraph{无穷位共同不可约商的实际构造。}
+KRealAsmOne.onePlaceD
+调用 CoreLM.coreLM，而非
+任意选取两个同权模块后识别。
+CoreLM 首先由 nm\_facts
+给正整数 $n_D,m_D$ 以及
+\[
+ \kappa/2=n_D+c_{\rm pair}
+          =m_D-c_{\rm pair}.
+\]
+pair\_pos 与 pair\_neg
+分别给两侧 theta 商非零，
+combV、combV' 给各自 CombOK，
+side\_of 构造有限齐次次数的
+生成数据与紧型伴随性。
+la\_eq 使第二侧扭后的权
+与第一侧逐坐标相同。
+CoreMain.common\_quot
+在直积中以两生成元的有序对
+生成同一个稳定子模块 $G$；
+两个坐标投影的像均为稳定子模块
+且含相应循环生成元，故均满射。
+真正的困难是 local\_of
+提供一个不含循环生成元的
+子模块，并包含 $G$ 的每个
+真稳定子模块。
+这是 unique maximal 的强条件，
+不能以存在某个极大子模块代替。
+
+\begin{proposition}\label{prop:theta-common-quot-548}
+设 $G$ 为含单位代数上的非零模，
+$R\subsetneq G$ 为子模，
+包含 $G$ 的所有真子模。
+若 $p:G\twoheadrightarrow X$、
+$p':G\twoheadrightarrow X'$
+为到非零模的满射，
+则 $G/R$ 为非零简单模，
+且 $X,X'$ 均满射到 $G/R$。
+\end{proposition}
+\begin{proof}
+商的任一真子模的逆像为
+包含 $R$ 的真子模，故恰为 $R$；
+商因此简单。
+两个满射的核均为真子模，
+故包含于 $R$。
+商映射遂分别经 $p,p'$ 唯一
+因子化，诱导映射仍满射。
+\end{proof}
+对应 CoreMain.quot\_of\_local
+的公共商机制。
+onePlaceD 再以 theta 商映射
+$\operatorname{thMkC}$ 的满射
+与两个公共商映射复合，
+得到 $p,p'$。
+源 gkImage 定义共同第二群作用，
+第一侧的第一群迹角色为 $\kappa/2$，
+第二侧为 $-\kappa/2$；
+第二群扭项分别为 $0,\kappa/2$。
+两侧各自的等式须经实际商映射传递。
+IrrGK 由共同商的不可约性给出；
+ScalarEnd 由满射使商的复 Hamel 秩
+不超过有限变量多项式空间的可数秩，
+再引用 Dixmier 引理
+（见 \ref{prop:theta-finite-tensor-density-548}），
+无需再次证明。
+尚未验收 CoreMain.local\_of
+中的紧型与 Casimir 排除、
+CoreSide.exists\_gen、
+pair\_pos/pair\_neg 的非零几何输入。
+相同最高权本身不是共同商的证明。
+
+\paragraph{消去与球形接口的准确边界。}
+UnitDef.RadMaxAt 的实际结论
+只要求包含 Hermitian 形式根基的
+子空间对第二群全部 Lines 导数稳定，
+即得该子空间等于根基或全空间；
+其前件另有第一群导数落入根基、
+第二群导数斜伴随。
+不是任意半正定形式的根基都极大。
+RadOfZero 中从半正定性到根基
+直接用 Cauchy--Schwarz；
+商上的内积良定义，算子由
+根基稳定性下降。
+其更强消去证明使用局部有限
+紧群轨道及到该轨道的有限维
+交织空间，并用实际 adjoint 条件
+保持正交补，不能用一般 Hilbert
+空间的闭子空间投影替代代数结论。
+本轮没有把 RadOfZero 的这一
+机制直接认作 RadMax 的实际供给。
+HoweInert.VacInert 要求每个
+实际局部模型的真空生成与有限平均；
+SphFun 更要求两侧各自泛函
+消去增广核、紧群不变、真空值1，
+且在整个局部群上的真空系数相等。
+故上轮循环表示命题只能消费
+这些真实输入，不能证明它们。
+此处未验收这两项的构造。
+
+\paragraph{审计状态。}
+第三板块推进弱正则序列到
+子立方精确性，保留真实参数条件；
+第五板块推进共同不可约商，
+保留 local\_of 的实质排除。
+第一、第二、第四板块沿用
+现有条件成果。
+第211章等秩反例保持原文；
+尚无本轮 Lean 内核证明项
+可达性证据，不宣称隔离。
+本节不新增编号章，
+不将经典代数结果重复铺开，
+更不将上述条件式结果
+称作无条件 GRH 证明。
