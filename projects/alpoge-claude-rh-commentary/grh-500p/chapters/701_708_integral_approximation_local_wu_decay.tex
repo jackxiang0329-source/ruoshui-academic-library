@@ -12936,3 +12936,257 @@ MtStableAt 只依赖未改变的 what\_2；
 重点仍为实际 mA/mL.Laws、几何同一性、
 adm2 周期界、真实窗口供给及终端整除。
 H 未无条件闭合；不再投入 OTie 旁支。
+
+
+\section{真实层矩阵律与二次局部整除的三类素位闭合}
+\label{sec:linkdiv-level-adm2-708}
+固定上游 \texttt{7cbf7a0}，承接
+\ref{sec:linkdiv-mt-stable-708}。
+实际 rowPk\_nonempty 调用 Mats.mats\_laws
+及 mAU\_mLU\_ixOf 供给 exists\_pkT 的
+hA、hL 与两条矩阵识别，故不能将抽象 Mat1.Laws
+永远保留为独立未展开的接口。
+
+\begin{proposition}\label{prop:level-compress-laws-708}
+设 $K$ 为数域，$\mathcal O_K$ 为整数环，
+带与所选复嵌入相容的对合。
+$H$ 为正定 Hermitian 度量的矩阵，
+$\Lambda\subset K^n$ 为全整格。
+设 $Q$ 是 $H$ 自伴幂等元，
+$J:K^d\to K^n$ 单射且 $\operatorname{im}J
+=\operatorname{im}Q$，$P:K^n\to K^d$
+满足 $PJ=I_d$、$JP=Q$。
+设有限群 $\Gamma$ 的群代数在 $K^n$ 上作用为
+代数同态 $R$，与对合及 $H$ 伴随相容。
+给定正整数 $q$，定义
+\[
+ H'=q^{-1}J^*HJ,\quad
+ N'=J^{-1}(\Lambda),\quad U(a)=PR(a)J .
+\]
+则 $H'$ 正定、$N'$ 是全整格，
+$U$ 保持加法、$K$ 数乘及单位，并且对每个
+与 $Q$ 的作用相交换的 $R(b)$，
+$U(ab)=U(a)U(b)$。
+若 $e$ 是中心自伴幂等元，且 $R(e)$ 与 $Q$
+相交换，则 $U(e)$ 幂等且相对 $H'$ 自伴。
+\end{proposition}
+\begin{proof}
+$J$ 单射、$q>0$ 给正定性。
+$J(N')=\Lambda\cap\operatorname{im}J$
+为有限生成 $\mathcal O_K$ 模：直接引用
+数域整数环 Noetherian 性和有限生成模的
+子模有限生成定理。由单射搬回 $N'$。
+对任一 $z\in K^d$，全格的张成条件给
+$Jz$ 为 $\Lambda$ 元素的有限 $K$ 线性组合。
+清除这些系数的非零整数环分母，得
+$cJz\in\Lambda$、$c\ne0$，所以 $cz\in N'$，
+从而 $N'$ 的 $K$ 张成是 $K^d$。
+加法与数乘由 $R,J,P$ 线性，单位由 $PJ=I_d$。
+若 $R(b)Q=QR(b)$，则
+\[
+ JU(b)=QR(b)J=R(b)J,
+ \qquad U(a)U(b)=PR(a)R(b)J=U(ab).
+\]
+取 $a=b=e$ 给幂等性。
+对合相容性为 $R(e)^*H=HR(e)$，因此
+\[
+ \begin{aligned}
+ U(e)^*H'
+ &=q^{-1}(JU(e))^*HJ\\
+ &=q^{-1}J^*R(e)^*HJ\\
+ &=q^{-1}J^*HR(e)J=H'U(e).
+ \end{aligned}
+\]
+秩 $d=0$ 时唯一零维矩阵也是单位矩阵，
+零模是全格，正定条件对非零向量为空真；
+各式保持成立。
+\end{proof}
+对应 Mats.lvlMat\_laws 与 exponent\_index\_lattice.cut\_isLattice。
+源 $J$ 是 CSD.lvlE，$P$ 为相应投影坐标，
+$q=|\Gamma_0|$ 为水平子群的阶。
+level\_idempotent\_spec 给幂等、自伴与有理性，
+image\_idempotent\_spec 给单射，
+orthogonal\_projection\_spec 给 $PJ=I$，
+level\_operator\_spec 给中心元素的交换及
+$JU(b)=R(b)J$。正定性使用 CSD 的
+全部无限位 posH；InfinitePlace.mk 的代表
+可能为原嵌入或其共轭，Hermitian 矩阵的
+转置仍正定，所以实际 embLL 下仍正定。
+源 e=idemOf X 由 idempotent\_spec 供给中心、
+自伴与幂等，要求 X 中的全部特征标满足
+IsAbsIrrChar；不对任意函数集合断言。
+关于投影与幂等元的标准代数性质直接使用，
+不重证不可约特征标正交关系。
+源 Mat1.Laws 的 pos、lat、add、smul、one、
+mul、E\_eq、cen、idem、sa 在上述识别下分别获得。
+
+\paragraph{真实元组与层标。}
+Mats.rows\_laws 用实际 MtildeCSD 的 Good、
+posH、unipotentActionForms 的 good/rational；
+Mats.lifts\_laws 用 MtCSD 的相应字段及
+unipotentActionClassSum 的 good/rational。
+mAU 在 b=false 与 true 分别使用 lev0/chr0
+及 lev1/chr1；mLU 在 $1\le j\le m$ 时
+使用提升矩阵，字符为 $\psi_0^{-1}$，
+不能误用 $\psi_0$。越界时 mLU 取零维
+Mat1.zero，适用上命题末段。
+mAU\_mLU\_ixOf 通过 tup\_ixOf 识别
+全元组集与当前 Used 元组集中的同一底层元组，
+不要求两个元组集相等；依赖成员证明不改变
+rMat/lMat 的底层坐标。
+rowPk\_nonempty 在固定 $w,Z_0,z_0$ 下先选
+tupT 作为 ixOf 在像上的左逆（像外用参考元组），
+由 ixOf 单射得到左逆式，HdExist 得同一 y；
+随后 hLA/hLL、hy、hU 一并送入 exists\_pkT。
+固定该包后才选周期映射 per、行权重 W0 和
+数值 n；不能以另一个行包的矩阵律补齐。
+这里将 Mat1.Laws 追溯到真实 CSD、表示
+及不可约特征标供给，尚未独立证明这些几何输入。
+
+\begin{proposition}\label{prop:adm2-local-span-708}
+设 $K$ 为数域，$v$ 为有限素位的加法赋值，
+$v(0)=+\infty$，$R_v=\{a\in K:v(a)\ge0\}$。
+$\sigma:K\hookrightarrow\mathbb C$，
+$g:V\to\mathbb C$ 为 $\sigma$ 半线性，
+$\Lambda\subset V$ 为整格。设固定实数 $B$，
+对每个 $x\in\Lambda$ 存在 $y_x\in K$，
+满足 $g(x)=\sigma(y_x)$、$v(y_x)\ge B$。
+则每个 $z\in\operatorname{span}_{R_v}\Lambda$
+亦有同一阈值的数域见证。
+\end{proposition}
+\begin{proof}
+写 $z=\sum_{k=1}^r a_k x_k$，$a_k\in R_v$、
+$x_k\in\Lambda$。取 $y=\sum_k a_k y_{x_k}$。
+半线性给 $\sigma(y)=g(z)$。
+每个非零乘积的赋值为
+$v(a_k)+v(y_{x_k})\ge B$，零乘积也满足界。
+非阿基米德不等式给 $v(y)\ge B$；
+空和取零。$\sigma$ 单射保证见证唯一，
+无须在全复空间上构造数域逆映射。
+\end{proof}
+对应 WeightDegreeSizes.pair\_core。
+与 \ref{thm:val2-cut-span-708} 不同，此处
+扩张的是局部赋值环系数，不仅是全局整数环。
+pair0U 与 pairTwU 固定同一 $u,\mu,F,w$，
+以 PtL\_spec 识别从顶层格到点格的映射，
+由 PtilIntegral 将原格元素送入 ptLat，
+再使用 PeriodClassSumWeyl 或
+TwistedPeriodAdmissible 的周期界。
+扭曲分支必须同时满足 UsedT、$\mu\ne\mu_0$
+及余特征不在 Dx.Qp($\mu$) 中。
+两支取 $B=-ur(D,w,vDG(D,u,w))$。
+实际 g 由 period、lowerMap、evz、emb
+及 F 的同一坐标逆复合，故可用上命题。
+未假定周期本身对任意复输入有数域值。
+
+\begin{proposition}\label{prop:adm2-multiply-unit-708}
+设 $e_w>0$ 为分歧指数，$ur_w(t)=e_wt$。
+若列见证为 $a$ 与局部格向量 $z$，
+$v(a)\ge e_ws$，且局部周期见证 $b$ 满足
+$v(b)\ge-e_wd$，则配对的数域见证 $ab$
+满足 $v(ab)\ge e_w(s-d)$。
+若 $c\in\mathcal O_K$ 不属于该素理想，
+则 $v(c)=0$，从 $g(c\phi)=\sigma(y)$
+可恢复 $g(\phi)=\sigma(c^{-1}y)$，
+并保持 $v(c^{-1}y)=v(y)$。
+以上赋值等式在非零情形使用，
+零见证分别保留。
+\end{proposition}
+\begin{proof}
+乘法赋值相加给第一结论。
+若 $a$ 或 $b$ 为零，则乘积为零。
+$c$ 不在素理想中，故非零并是局部环单位，
+其赋值及逆的赋值皆为零。
+由半线性和域嵌入乘法相容可消去 $\sigma(c)$，
+赋值不变；若 $y=0$ 则恢复值仍为零。
+\end{proof}
+对应 period\_geTU、val\_step 及
+admissible\_at\_generator\_places 的单位消去。
+源 ColGe 将真实列元素分解为局部格向量的
+标量倍；base 用 perCol\_base\_eq\_PtilCol，
+twisted 用 perCol\_tie，均须保留 nuIn\_jN
+及 PtilCol 等式。不能只验证数值赋值而
+不验证 $\sigma(ab)$ 恰是实际 perCol。
+
+\paragraph{三类素位的无遗漏拼接。}
+固定任意 $u,w,\phi,F$，满足实际 NuLat、
+carrier、$V_0$ 条件；令 $p$ 为 $w$ 的余特征，
+$T=(D.mem(u)).A.T$，
+$\mathcal G=\{D.host.g(0),D.host.g(1)\}$。
+先判定 $p=T$，再判定 $p\in\mathcal G$。
+该顺序覆盖全部素位，且不会把水平素位重复
+送入要求 $p\ne T$ 的生成素位定理。
+\begin{enumerate}
+ \item $p=T$：NuAtTDef 给局部 Nlam 成员，
+ 取局部化乘数1。Conclusion5Sharp 与
+ TwistedColumnBoundAtT 分别给 base/twisted
+ 的列下界 $s=-m\,EatT(D,u,w)$。
+ LevelPrimeCoprimeStabiliser 使 $p\nmid DGam$，
+ 因而 $d=vDG(D,u,w)=0$。
+ sg\_atT 识别 $s=L.sg(u,w)$，
+ 由上命题得到实际未取整界。
+ \item $p\ne T,\ p\in\mathcal G$：取
+ $i\in{\rm Fin}\,2$ 使 $p=g(i)$。
+ UsedTuplesBoundByConstant 给
+ $v(y)/e_w\ge -\sum_j vNN(EX,i,u,j,w)
+ -C_1 errC(D,L)$。
+ SgAtG 给 $\sum_j(F_j-E_{u,j})$
+ 不超过此右端，乘正 $e_w$ 不反转不等号。
+ NuInM 给局部单位 $c$ 使 $c\phi\in MramL$，
+ 对其应用 atG\_coreU 后消去 $c$；
+ sg\_atG 识别上述和为 $L.sg(u,w)$。
+ \item $p\ne T,\ p\notin\mathcal G$：
+ VV 为空时由 NuInM 取得 Sram 局部成员，
+ 非空时由 ServedHasModel、NuServedDef
+ 取得服务模型及其格成员。
+ WeilJacquetShalikaLaw.Conclusion1 给
+ $s=totS(X,K,Xe,ce,1,u,w)$ 的列下界。
+ ErrDefs.edef 与 GainLe 逐项相加给
+ \[
+ L.sg(u,w)+vDG(D,u,w)\le s .
+ \]
+ 因而把列下界减去同一个 $vDG$ 的周期损失后
+ 得 $v(y)\ge ur(D,w,L.sg(u,w))$。
+ 不能将服务列界中的额外 $vDG$ 重复计入。
+\end{enumerate}
+每支都保留零见证；实际
+LocalQuadraticParts.valuation\_bound\_of\_unrounded
+只用 $\lfloor t\rfloor\le t$，
+得到 adm2 所需的取整界。
+特别不把 $\lfloor a+b\rfloor$ 替换成两个取整之和。
+实际 admissible\_level\_two 的第二投影
+FourthComplement/adm12 对 $p\ne T$ 另需
+MramL 上的未平移界；本节聚焦终端 hA2
+所取第一投影，不冒称第二投影已经单独重构。
+
+\paragraph{族级统一阈值与真实前件。}
+famU 对 pt0、ptTw、per0、perTw、serv、
+p10、dgt 及 atG 的两个共享 $C_1$ 条件
+分别取九个阈值
+$y_1,y_2,y_3,y_4,y_5,x_a,x_b,y_6,y_7$。
+另由实际 Fm.L\_ez 及 sc.ez\_pos 得 $ez>0$；
+统一取
+\[
+ X=\max\{y_1,y_2,y_3,y_4,y_5,x_a,x_b,y_6,y_7,
+          3^{5/ez}\}.
+\]
+对 $x\ge X$、$x>Fm.x1$，有
+$x^{ez/5}\ge3$，这正是 servedModel\_of\_params
+使用的额外门槛，而非任意放大常数。
+固定 $x,i$ 后调用同一 Fm.ex、err、params、
+lat、nuDef、fills 与所选服务记录。
+admissible\_family\_of\_inclusion 对八个
+Closed 条件先取正 $\epsilon$ 上界最小值，
+再对 pre、t、mid、last 分量逐点取最大值；
+源 large 条件中的 t 分量为 True，
+不额外虚构一个实际 t 约束。
+closed\_family\_admissible\_twist\_link\_alt
+从 D3 的 DGamSize 与 SelectionServed
+取得 ServF，dgt 来自实际等级素数互素性，
+最终只取 adm2 的第一投影，接回
+\ref{thm:val2-cut-span-708}。
+真实 aPt0、aPtTw、aPer0、aPerTw、aP10、
+aAtG、hServ 仍需要同一几何选择的供给，
+尤其不能把周期下界作为既有经典定理。
+本节为条件式组装及实际必要源追踪，
+不宣布任何新无条件 GRH 结论。
