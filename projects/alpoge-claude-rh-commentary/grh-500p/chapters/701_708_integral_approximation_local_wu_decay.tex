@@ -11571,3 +11571,177 @@ Std 光滑循环性、DoubleStep 展开与
 有限位局部消失仍待独立验收。
 与前一节 LinkN 的供给链相互独立，
 终端 $H$ 未获无条件证明。
+
+
+\section{真实 CutGivesAlt 的中心元、保留谱与秩控制}
+\label{sec:linkn-good-cut-708}
+固定上游 7cbf7a0，承接
+\ref{thm:linkn-cut-lattice-length-708}。
+实际入口为 CFacts.exists\_good\_cut\_facts\_tie4，
+而非另设一个抽象切除存在性公理。
+
+\begin{proposition}\label{prop:linkn-central-denominator-708}
+设有限群 $G$ 的阶为 $N$，$O$ 是特征零
+离散赋值环，具有到 $\mathbb C$ 的单射，
+其分式域含有一个 $N$ 次本原单位根
+（或已给出相应根在像域中的识别）。
+对任意 $\mathbb C[G]$ 的中心幂等元 $e$，
+若 $O$ 的分式域含该单位根，则 $Ne$
+的所有系数在 $O$ 的像内。
+\end{proposition}
+\begin{proof}
+直接引用有限群复表示的半单性及中心
+本原幂等元的经典角色公式：
+\[
+ e_\chi=\frac{\chi(1)}{N}
+         \sum_{g\in G}\chi(g^{-1})g .
+\]
+任意中心幂等元为其中某个子集的和。
+每个群元的阶整除 $N$，其表示矩阵的
+特征值为 $N$ 次单位根，故其迹在
+$\mathbb Z[\zeta_N]$ 中。
+单位根是整元素；由于 DVR 整闭且
+$\zeta_N$ 在其分式域中，$\zeta_N\in O$。
+故乘 $N$ 后的全部系数在 $O$ 中。
+嵌入单射保证系数提升唯一；中心性也
+沿单射下降，因为每个群基元的交换子
+在复群代数中为零。
+\end{proof}
+对应 CentralElementsFromIdempotentCoeffs.CentralStep.main
+调用的 card\_mul\_idem\_from\_center。
+真实群为 $G0g(D.nd)$，其阶由
+restN\_card\_levelGroup\_eq、card\_PlG
+及有限积的基数公式识别为
+$N=D.what2.restRowsFiniteGroupCard>0$；
+本原单位根由同一个 Pend 的
+zetaPrimitiveRoot 给出。
+对各 $(k,v)$ 的 eSer，atPlace 为代数映射，
+故其像仍为中心幂等元。有限个中心幂等元
+乘积仍中心且幂等，应用上命题得到同一
+整数 $N$ 乘每个完整局部标签元的整提升
+$z_p$；不逐位乘 $N$ 再得到 $N^{\#places}$。
+实际 eGood、e0\_eq 将 $e_0$ 写成所有
+goodVec 标签 $p$ 的完整张量积之和。
+取 $z=\sum_{p\ {\rm good}}z_p$，
+线性性给 $mapCoef(z)=N e_0$。
+这是 exists\_unit\_one\_add\_generator
+所需精确分母的构造。整群代数的作用
+由真实 Q.zO、Q.zO\_comm 与 hEig 供给，
+不由角色公式自动推出 Hecke 兼容。
+
+\begin{proposition}\label{prop:linkn-good-cut-witness-708}
+固定实际 Tie4 的同一个 $Q,hDZ,hEig,hSer$。
+在 GaloisPreconditions 及真实 eigenAction
+条件下，取
+\[
+ S_i=\{x:\exists PI,F\in typeV(i,PI),\
+ ptV(i,PI)=x,\ e_0F\ne0\}.
+\]
+令 $keep(i)$ 当且仅当 $Zgood(i)$ 非空。
+则 $Zgood(i)\subseteq S_i$，
+$S_i\cap Z(i)\subseteq Zgood(i)$，
+且存在同一个整端同态 $\alpha_i$，
+在 good 特征空间上为 $N I$，
+在 $S_i$ 外特征空间上为0。
+\end{proposition}
+\begin{proof}
+对 $x\in Zgood(i)$，pt\_surj 选 $PI$，
+typeV\_ne 选非零 $F$。
+源 eigenAction 在该点给 $e_0F=F$，
+故 $x\in S_i$。
+对 $x\in S_i\cap Z(i)$ 的见证，
+若 $x\notin Zgood(i)$，同一公式的第二支
+给 $e_0F=0$，矛盾。
+取上一命题后的真实整中心元 $z$，
+令 $\alpha_i=Q.zO(i,z)$。
+hEig 将 $mapCoef(z)=Ne_0$ 在全部
+对应 typeV 向量上的作用运输至实际
+Hecke 特征空间。
+good 点上 $e_0$ 为恒等；
+$S_i$ 外则按定义全部相应向量均被
+$e_0$ 消去，故 $\alpha_i$ 为0。
+Q.zO\_comm 给交换条件。
+\end{proof}
+对应 ExistsGood.exists\_good\_alt 的
+前三个选择字段与 op 字段。
+最后 CutD.Good 的 Nc 字段仍须真实局部
+类型供给：由 $e_0 F\ne0$ 的有限和
+选一个非零 goodVec 乘积项。
+中心元作用是乘法表示；若任一局部因子
+消去 $F$，因各因子交换，整个乘积消去
+$F$，故所有因子均不消去 $F$。
+对各局部因子的 eSer 展开选一个非零
+本原幂等元，得到同一 goodTuple 下的
+类型标签，应用 tuple\_labels 与 nc\_of\_type。
+tuple\_labels 使用真实 goodTuple 的平方自由性
+与两个禁根字段，不把普通多项式无重根
+自动等同于 Nc。若另一 $PI'$ 对应同一个
+$x$，Conclusion41 给同一基变换参数的
+排列关系，isBCV\_of\_perm 及
+isSplitPl\_of\_over 运输实际局部参数；
+不能对不同 Hecke 点沿用此结论。
+此处保留真实 hDZ、h1、h0、place\_cover、
+nc\_of\_label 的输入。
+
+\begin{proposition}\label{prop:linkn-mult-rank-708}
+设合法升阶 $j$、扭曲素位 $w$ 的实际
+行空间为 $M_j=\bigoplus_\sigma M_{j,\sigma}$。
+对每个 $i\in locs(j,w)$，令
+$R_i=\{\sigma:goodRow(\sigma),AtM(i,\sigma)\}$。
+若 ConclusionZ 给
+\[
+ \sum_{\pi\in Zgood(i)}mult(i,\pi)
+ \le \dim\bigoplus_{\sigma\in R_i}M_{j,\sigma},
+\]
+且 LocalisationUniqueness 使这些 $R_i$
+两两不交，则
+\[
+ \sum_{i\in locs(j,w)}\sum_{\pi\in Zgood(i)}
+ mult(i,\pi)\le \dim M_j.
+\]
+若真实 $\theta T(\mu,j)$ 在 $M_j$ 上单射，
+其像维数即 $zeroSpaceRankAtPlace(j,w)$，
+再由 adm3 得上界为 $dZ_0(j)$。
+\end{proposition}
+\begin{proof}
+有限直和的维数相加；两两不交使外层双和
+恰为并集上单和，故不超过整个直和维数。
+若位置集为空则左边为零。
+对非空位置集固定一个 $i_0$，
+locs\_mem 识别其 $j,w$。
+真实 Conclusion42 给每个非零等型块上
+$\theta P\theta T=\lambda_\sigma I$，
+其中 $\lambda_\sigma\ne0$。
+若 $\theta T v=0$，分解 $v=\sum_\sigma v_\sigma$，
+得到 $\sum_\sigma\lambda_\sigma v_\sigma=0$；
+IsotInternal 的直和性逐项给 $v_\sigma=0$。
+于是 $\theta T$ 单射，像维数保持。
+用 $i_0$ 的 mu\_w 识别像空间与实际
+zeroSpaceRankAtPlace，再用 adm3 即得。
+\end{proof}
+对应 GoodPointMultiplicityLeRankProof.multLe\_of\_rank、
+NandDIVb.theta\_injective\_of\_scalars。
+ConclusionZ 在 Zgood 非空时给准确维数和；
+空集时为0。局部化唯一性须在 TwLoc
+及同一 $j,w$ 下调用，不能用不同素位
+之间的等型分解取代。
+该命题直接接 \ref{prop:linkn-cut-budget-708}。
+
+\paragraph{CutGivesAlt 的实际供给。}
+CFacts.exists\_good\_cut\_facts\_tie4 取上述
+同一个 $c$，pre\_cut\_alt 将
+GaloisPreconditions 运输到 $(cut D c,nchCut(c,nch))$：
+rs\_cut\_of\_good\_aux41 与 admissible\_cut
+供给新 what2、adm，再重建 Conclusion1，
+其余 weight/block/depthG 等按保留位置限制。
+cutRec\_cut 从 Good 的 Nc 字段供给 CutRec；
+facts\_of\_galois\_preconditions\_of\_cutRec
+由 residualRankPartExists、de\_rham\_points\_weight\_jumps、
+prvG5/prvG6、admJ 及 duties 组成
+NormChoiceFacts，使用 Cheb、LocalFiniteness、
+LocalTateDuality、LocalEulerChar。
+compatibilityTies\_eigenRestriction 保持 Tie4。
+这是同一个切除记录，不对三个结论分别选 c。
+尚须核验 nchCut 与 LinkNFam.nchTr 的定义识别、
+真实中央作用、Nc、局部上同调及上述记录运输。
+本节不宣布 CutGivesAlt 已无条件闭合。
