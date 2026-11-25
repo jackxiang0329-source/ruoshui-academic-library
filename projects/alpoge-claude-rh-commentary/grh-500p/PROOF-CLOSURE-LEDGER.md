@@ -2181,3 +2181,41 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 全文或关键段落实际读取；PairingL2.lean 路径404，已改读实际 PairForm.lean，不计入读取。经典局部 DVR 赋值、有限维线性代数、Hilbert 内积正性直接引用。下一轮优先验收 Row0b 的 geoOne/tLiftK 与 FamilyAllConditions 的真实来源，而非继续重复接合；arithClause_rec 与 hd 先在原稿定位已有数值证明。I 仅逻辑归约，II--V 未整体闭合，终端 H 未由本稿无条件证明；未执行独立 Lean 内核重放、第211章证明项隔离。
 
 编译本轮实际容器检测：/usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无工程；git ls-remote 上游 DNS 解析失败（退出128）。未取得全文工程，未编译 PDF/log，未宣称推送编译产物；工作流与定时配置未修改。
+
+## v0.174 — III/IV 共享 Row0b：几何对应、Theta 非消失与稳定范围（2026-11-25）
+
+基线 `673fdb239f3a15a20a5fd48d356180eef67921e3`。依第548章反向工作单，主动将主工作从第708章切回 III/IV 的共享瓶颈。在已有 chapters/541_548_arithmetic_counts_simultaneous_window.tex 回填四项证明接口与实际 GeoOne/Row 调用。正文 [524d10a](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/524d10a7c04832c527303c6ecbe35fad5cc2ce59)，blob `102b6c84c42a37f6e27f7eea7e1310f5f0757495`，新增8062字符，原8个编号章、67个唯一标签；新增环境配对及引用静态检查通过。不新增文件/编号章。
+
+- prop:lefschetz-clopen-548：在真实整概形 holomorphic Lefschetz 对应公式及 Pull/Trace 运输下，Z=coprod Z_j、Y_jk=c1^-1 Z_j∩c2^-1 Z_k；上同调有限直和，迹只取对角块，Y_jj 再分开闭整分支；固定点仅落在对角块且不交，切向矩阵相似，分子 [T^a]det(1+TA)=tr(wedge^a A) 保重数，得到一般不连通版本。直接引用经典正则概形开闭分解、相干上同调有限维和块迹。整版本实际使用有限投影覆盖、零纤维、函数域、正则参数与 Cech 差分的同构、exists_chart_lift_of_finite_cover；原 holomorphic 对应公式及实际 hodgeTrace、IsTan 的归一和外部文献尚未完整核验，不能用拓扑 Lefschetz 数替代。
+- GeoOne 调用：geoOne_of_parts(Steps,KSAll,PlanEx)→packEx_of→geoOne_of；KSAll 六项 stdEx,kSEx,kSNice,ksGood,ksCong,ksHodge(hW,FixK)，Steps 十七项 rep/es/crys/jump/phi/cut/twES/twCrys/twJ/twPhi/phiOf/card/jumpsOf/rich/char/ss/cont。Pack.rep 的同一 dd,rho 及代数角色扭曲，Satake 多重集逆因子再乘回，Hodge 跳跃 j+P.m(tau) 经 -P.m(tau) 移位还原，保留真实 OverPl 与 sigma_tau。geoOne_of 三项输出分别使用基本包、远离 l 包及 l 上的两个包，不能假定它们已经是同一个最终 Row 表示；SeedFinOdd/极限接合仍需验收。
+- thm:theta-absne-548：真实 AbsNe，f 可积，H 正有限测度，K 有限；Fubini 得内积分 1_H κ s c0；由 H 正测度选可积切片并除以 κ≠0 得 sc0 可积（不预设）。K 内 s=1,c0=r>0，K 外 |c0|≤r,|s|≤w 且 ∫K^c w<μC(K)，反三角不等式给 ∫f=μB(H)κ∫sc0≠0。复用 Fubini 与积分范数界。TPGNonVan 以真实 gInf×gAt(S)×gOff(S)、水平固定邻域 N、S⊃S0∪R、bump/vacuum 同一 phi_f、Datum 的 coef(1)≠0、Schur 的 κ≠0、矩阵系数 r=mc(1)>0、严格高度尾界代入；Rallis 的零提升推出零积分与之矛盾。Rallis/Tail/Datum/SchurStep 及真实 Haar 分解、紧开水平仍需核验。
+- prop:tlift-stable-range-548：真实 tLift_of_k 先固定 E,B,X,n，由 HgtEx,HgtFst 取 t0，N>2t0，d0=max(N,2n)；对所有 d≥d0 同时 d≥2n,d/2>t0，与之后的 W、角色、权重、U 无关。pairEx/BrEx→RealPair 的非零 f0,phi 和权重→NonVan 的同一 phi_f→LiftAut 的非零 Theta→ProjEx 的同一 U',pr→ReadLift 的实位权重与每个 split place 的 LocPair，得到实际 IsLift；不为每个素位另选 U'。列出 Tools_k 十四项及真实 swFull/cpt/lie2 调用，未宣称这些已无条件供给。
+- prop:row-weight-multiset-548：固定 a、c=(a−1)/2、Z_tau=infChar，实际代数性 c−z∈Z，极化 Z_bartau={2c−wt−z} 给 HT_tau={c−z} 与 HT_bartau={wt−j}（保重数），对应 exists_weights；不替代实际 Hodge 跳跃发生及晶体性。Row0 由同一 CoreAll 的 Weak 及 r，away/above 的 Tor/mono0 与 tame/squarefree 等分支、球形 crys/dR 接合。
+- 反向共同瓶颈：Development 先 SeedFinOdd(geoOne)、CongFinOdd(wtLacEx)，limFinOdd_of，toCoreK(up,congPhi_holds,descOffT,lim)，coreAll_of_core；rest 使用同一 CoreAll 的 spherical unlinked compatibility 与 Iwahori compatibility，最后 Row0.row0b。VWin 必须使用同一个 Row0b；本轮未验收这些底层表示存在、同余极限和局部相容性。
+
+### 固定上游实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean | 4d4d9506494734f28fce7d39bac1a50650ecf148 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean | 4af6c909184001b272f7bfc504eac4606dcda763 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/GeometricRealizationOfWeightOne.lean | a3966183e2d20f54fc7109a14dcf14979d89d8e1 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/GeoOneOfParts.lean | 3954be7d48aae14c9c362152bdb3fffdb968fa05 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/MapInvMul.lean | 5f0b07b831bbe8bf0dea7ce8a5e7378a28614f0b |
+| Development/AbelianVarietyTheory/Proofs/SatakeParameters/LefschetzFixedPointFiniteEtaleCorrespondence.lean | aac9adb87289e23b0695ccf0307535f9a9f91713 |
+| Development/AutomorphicArithmetic/Foundations/EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence.lean | e8dda5d174faa367dd7e786b98a5a68308efc83d |
+| Development/AutomorphicArithmetic/Foundations/EtaleClopenDescent/HolomorphicLefschetzFiniteEtaleCorrespondence.lean | 5e48d68bd19325dec671134153387ad2e5a2f274 |
+| Development/AutomorphicArithmetic/Foundations/EtaleClopenDescent/HolomorphicLefschetzFiniteEtaleIntegral.lean | 9667312963099c67e466867e2db55d65d9bd853c |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/TLiftK.lean | e9101ee7d8551561a1d6ca3b18fdcfe84dbfc713 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/HalfIndexLattices/TLiftK.lean | 4b36fc43e988270944cef2fc1b5e9ee1493fc275 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/TPGHolds.lean | c621b46b313d554ed00af05fb0ab8eb4c5050c60 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/GalTPDefs.lean | 42831f56b9baacfaca0cde1207a1337882556e4c |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/TPGNonVan.lean | b2582efa4d9f75ff74c839246fb385a6e20a2e28 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/BlockDeterminants/AbsNe.lean | c04ecf97717ee43cc5c397098c2f425df93548fa |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/SchurStep.lean | 8941c842b256473c103e2d04ef94e902534ed4b5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/OfStar.lean | a4f73c68cdc1d7641f53b5342d12b7723df77f57 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/InertCharpoly/GaloisLocalGlobalOfLocalGlobalCompatibility.lean | eebd76fca5538c7a0156cf330cedd4b663b0d70a |
+
+以上实际读取全文或关键段落，TPGTop 与 seedFinOdd_of_geoOne 仅搜索定位，下轮读实际证明。下一轮优先 seedFinOdd、limFinOdd、toCoreK 的表示同余及极限（III/IV 共用），并审查 Rallis/Tail 与几何 Steps 真实引用，停止无回链旁支。I 仅逻辑归约完成；II--V 未整体闭合，H 尚未由中文稿无条件证明；第211章隔离与独立 Lean 内核重放未执行。
+
+编译本轮实际容器 `command -v xelatex; command -v latexmk; ls -la /mnt/data; git ls-remote`：两工具在 /usr/bin，/mnt/data 无工程，GitHub DNS 解析失败，退出128。未完成全工程编译或 PDF/log 推送，工作流及定时配置未修改。
