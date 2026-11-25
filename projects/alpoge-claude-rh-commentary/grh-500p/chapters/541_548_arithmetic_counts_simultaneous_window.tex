@@ -5534,3 +5534,391 @@ III/IV 的共享 Row0b 仍非无条件完成。
 I 仅逻辑归约完成，II--V 未整体闭合；
 终端 $H$ 未由本稿无条件证明。
 未执行独立 Lean 内核重放或第211章证明项隔离。
+
+
+\section{有界 Breuil--Kisin 格的相容极限与周期迹的整系数机制}
+\label{sec:bk-lim-op-548}
+固定上游 7cbf7a0，承接
+定理 \ref{thm:cover-trace-limit-548} 与
+命题 \ref{prop:closedtr-separated-548}。
+本节沿 limit\_frame\_exists 和 opEx\_holds
+回溯，区分真正的格存在定理、经典代数工具
+与条件已给时的精确接合。
+
+\begin{proposition}\label{prop:bk-etale-adjust-548}
+令 $W=W(C^\flat)$ 为完美域的 Witt 环，
+$\mathcal O_E\subset W$ 为源整系数环。
+设实际单层可逆基 $T_k$ 与矩阵 $R_k,R'_k$
+满足
+\[
+ \Pi_{k+1}T^{\rm lay}_{k+1}
+ \equiv T_k R_k\pmod{\ell^{k+1}},
+ \qquad R_kR'_k\equiv I\pmod{\ell^{k+1}},
+\]
+其中整数矩阵默认为经标准嵌入后的矩阵。
+设 $R_k,R'_k$ 在 $\mathcal O_E$ 中，
+真实过渡矩阵给 $U_k\in M_d(\mathcal O_E)$，
+$T_{k+1}\equiv T_kU_k\bmod\ell^{k+1}$，
+且 $\mathcal O_E$ 中在 $W$ 可逆的元素
+其逆仍在 $\mathcal O_E$。
+则有同一个可逆 $T_0^*$，对每个 $k$
+可取整系数修正 $\widetilde R_k,\widetilde R'_k$
+使上述两个模幂关系仍成立，以 $T_0^*$
+替换 $T_k$。
+\end{proposition}
+\begin{proof}
+模 $\ell$ 的可逆性给 $U_k\in GL_d(W)$。
+由行列式及伴随矩阵公式，假定的逆封闭性
+给 $U_k^{-1}\in M_d(\mathcal O_E)$。
+令 $C_0=D_0=I$，
+$C_{k+1}=U_k^{-1}C_k$，$D_{k+1}=D_kU_k$。
+则 $C_kD_k=D_kC_k=I$，且两者系数整。
+\[
+ T_{k+1}C_{k+1}-T_kC_k
+ =(T_{k+1}-T_kU_k)U_k^{-1}C_k
+ \in \ell^{k+1}M_d(W).
+\]
+由 Witt 环的 $\ell$ 进完备性得
+$T_0^*=\lim_k T_kC_k$，与首项 $T_0$
+模 $\ell$ 相同，故可逆。
+取 $\widetilde R_k=D_kR_k$，
+$\widetilde R'_k=R'_kC_k$。
+两关系在模 $\ell^{k+1}$ 下由
+$T_0^*\equiv T_kC_k$ 及 $D_kC_k=I$ 直接得到。
+\end{proof}
+对应 ExistsEtaleBasisLimitLatticeTower 的
+EtaleLimit.main，源的
+$U_k=R_k\,ev_W(Y_k)\,R'_{k+1}$；
+$Y_k$ 由实际等变过渡 $f(k+1)$ 供给，
+用 $f_{\Pi}$ 与单层基关系推出上述模幂式。
+初始编号 $n=0$ 的模1关系为空要求，
+不需要模1的非退化矩阵。
+仍待实际单层 etaleBasis、过渡的 BK 全忠实性
+与 $\mathcal O_E$ 的整性识别。
+
+\begin{proposition}\label{prop:bk-image-ml-548}
+设 $\mathfrak S=W(k)[[X]]$，$k$ 有限，
+$W$ 为 $\ell$ 进完备分离环，$e:\mathfrak S\to W$。
+对固定底层维数 $d$，设各层矩阵 $R_m$
+经整系数过渡满足
+$R_m e(Y_m)\equiv R_{m+1}\bmod\ell^m$。
+再设对每个 $n$ 有固定 $c(n)$，使
+$R_n e(X^{c(n)}\mathfrak S^{d'_n})$
+模 $\ell^n$ 包含于所有 $m\ge n$ 的
+$R_m e(\mathfrak S^{d'_m})$ 的像。
+则各固定精度的像最终稳定，且稳定像的
+每个元素均可提升为同时属于各精度像的
+一个 $W^d$ 向量。
+\end{proposition}
+\begin{proof}
+固定 $n$，记 $I_m$ 为第 $m$ 层模
+$\ell^n$ 的像。过渡关系给
+$I_n\supset I_{n+1}\supset\cdots$。
+令 $J$ 为固定的 $X^{c(n)}$ 倍子像。
+假设给 $J\subset I_m$ 对全部 $m\ge n$。
+$I_n/J$ 是有限模，因为它是
+$(\mathfrak S/(\ell^n,X^{c(n)}))^{d'_n}$
+的商；有限性由有限剩余域与有限截断。
+故下降列 $I_m/J$ 最终稳定，进而 $I_m$
+本身稳定。不能只因 $W/\ell^n$ 是 Witt
+商就断言其有限；$C^\flat$ 通常无限。
+记稳定像为 $I_n^\infty$。
+对 $x\in I_n^\infty$，取同时超过
+$n$ 与 $n+1$ 两稳定阈值的层，
+同一列向量的模 $\ell^{n+1}$ 像即为一个提升，
+故 $I_{n+1}^\infty\to I_n^\infty$ 满射。
+从指定 $x$ 递归选取相容提升，由完备性
+得到 $v\in W^d$；低于起始精度的条件
+由自然降模得到，高精度由稳定像包含于
+相应初始像得到。
+\end{proof}
+对应 MittagLefflerImageBreuilKisinModPow。
+统一的 $c(n)$ 来自
+LatticeApproximationMittagLeffler，
+并非从过渡矩阵存在自动推出。
+LimitVectorsInvertibleBasisOverOE 在精度1
+取稳定层 $m$，用 $R'_m$ 的有限个系数
+选择公共分母 $X^h$，使它们模 $\ell$ 落入
+$ev_W(\mathfrak S)$；稳定提升所得列矩阵
+满足 $V\equiv ev_W(X)^hI\bmod\ell$。
+由于 $ev_W(X)$ 在 $W$ 中为单位，
+$V$ 在 $W$ 可逆；逆的整性仍由实际
+$\mathcal O_E$ 分解及闭性。
+LimitVectorMemOEAndAinf 给列的有界极点
+$\tau^NT_0^*V\in M_d(A_{\inf})$；
+此处不得从 $V\in GL_d(W)$ 单独推断。
+
+\begin{proposition}\label{prop:bk-saturated-free-548}
+记 $A=A_{\inf}=W(\mathcal O_{C^\flat})$，
+$W=W(C^\flat)$。设 $M$ 为 $A^d$ 中
+$\mathfrak S$ 子模，满足 $\ell$ 饱和性；
+假定实际单射 $e:\mathfrak S\to A$
+模 $\ell$ 识别 $k[[X]]$ 为
+$\mathcal O_{C^\flat}$ 的子环。
+若存在 $P\in GL_d(C^\flat)$，
+使所有 $y\in M$ 的模 $\ell$ 向量
+满足 $P\bar y\in k[[X]]^d$，
+且 $M$ 含有在 $W$ 上可逆的矩阵的全部列，
+则 $M$ 自由，存在 $Y\in M_d(A)$，
+其在 $W$ 可逆且 $M=Ye(\mathfrak S^d)$。
+\end{proposition}
+\begin{proof}
+模 $\ell$ 后的像 $L=P\bar M$ 是
+$k[[X]]^d$ 的子模。直接引用 DVR 上
+子模自由定理，取其基 $b_1,\ldots,b_s$，
+$s\le d$。选 $y_j\in M$ 提升 $b_j$。
+由 $P$ 可逆，任意 $y\in M$ 可减去
+$\sum_j e(c_{0j})y_j$ 使差落入 $\ell A^d$；
+$\ell$ 饱和性给除以 $\ell$ 后的余项仍在 $M$。
+迭代得 $y=\sum_j e(c_j)y_j$，
+$c_j=\sum_{h\ge0}\ell^h c_{hj}\in\mathfrak S$，
+由 $\mathfrak S$ 的 $\ell$ 进完备性、
+$A$ 的分离性及 $e$ 保持 $\ell$ 幂得等式。
+此处不需要 $M$ 本身为完备拓扑空间，
+因为极限已写为有限个 $y_j$ 的线性组合。
+由 $M$ 含满秩矩阵的列，过 $W$ 的分式域
+比较秩给 $s\ge d$，故 $s=d$。
+又 $b_j$ 在 $k[[X]]$ 线性无关，
+其方阵行列式非零；经单射至 $C^\flat$，
+$P\bar Y$ 可逆，故 $\bar Y$ 可逆。
+Witt 环单位判据给 $Y$ 在 $W$ 可逆，
+从而列在 $\mathfrak S$ 线性无关。
+\end{proof}
+对应 AinfClosedMembershipLimit 与
+SaturatedAinfLatticeFreeOverBreuilKisin。
+实际 $M=\{y:(\tau^NT_0^*)^{-1}y
+\in\mathcal O_E^d\}$。
+源以其逆矩阵的模 $\ell$ 矩阵乘公共
+$flat^h$ 清除分母得到 $P$；
+利用 $evRed$ 的单射及 $flat$ 非单位，
+若 $flat^j z$ 属于 $k[[X]]$ 且 $z$ 整，
+则相应幂级数必可除 $X^j$，从而 $z$
+仍在像内。这是模 $\ell$ 条件的真正来源。
+源中 $Y_1$ 来自上节的极限列；
+写 $Y=(\tau^NT_0^*)W_m$，由 $Y_1=YC$
+得 $V=W_m C$；$W_m'=CV^{-1}$ 在
+$\mathcal O_E$ 中给 $W_mW_m'=I$。
+最终 TwistedMatrixCongruenceLiftSequence
+提供逐精度 $R_n,Q$，AinfExistsMulEqPowSmul
+给 $Y'$ 的统一有界逆，DescendRightInverse
+再给固定 $r$ 的近似右逆。
+这些供给与 $ev_W$ 的真实周期比较尚须核验；
+本命题不把自由性冒称为完整 limit\_pre\_exists。
+
+\begin{lemma}\label{lem:ainf-sat-witt-548}
+设 $D$ 为完美特征 $\ell$ 的整环，
+$F$ 为其完美分式域，$A=W(D)\subset W(F)$。
+若 $\iota\in A$ 在 $W(F)$ 为单位，
+固定 $r$，且 $\ell^r x$ 对每个 $n$
+模 $\ell^n$ 属于 $\iota A$，则 $x\in\iota A$。
+\end{lemma}
+\begin{proof}
+乘以 $\iota^{-1}$ 化为 $\iota=1$。
+完美 Witt 环的 Teichmuller 展开唯一，
+模 $\ell^n$ 的一致性确定前 $n$ 个展开系数。
+对 $x=\sum_{j\ge0}\ell^j[x_j]$，
+$\ell^r x$ 的第 $j+r$ 个系数为 $x_j$。
+取 $n>j+r$，该系数属于 $D$。
+故所有 $x_j\in D$，即 $x\in A$。
+也可直接使用源 Witt 坐标公式
+$(\ell^r x)_{j+r}=x_j^{\ell^r}$，
+再由 $D$ 完美性取唯一 $\ell^r$ 次根。
+\end{proof}
+这给 AinfPrincipalIdealSaturatedClosed；
+不是在任意非完美 Witt 环上的断言。
+
+\begin{proposition}\label{prop:bk-frame-cr-limit-548}
+设源 preframe $T$ 与各层 frame $T_m$
+及 Link 给模 $\ell^n$ 的关系
+$\Pi_mT_m\equiv TR$、$RG\equiv\ell^rI$，
+其中 $r$ 固定、$m\ge n$，$R,G$ 来自
+$\mathfrak S$；并有真实塔的近似等变。
+若 $\varepsilon_m(g)$ 为层 Galois 矩阵，
+则底层 $\varepsilon(g)=T^{-1}\rho(g)g(T)$
+属于 $M_d(A_{\inf})$。
+若层晶体条件
+$\varepsilon_m(g)-I\in ev(X)M(A_{\inf})$
+成立，且 $g(ev(G))-ev(G)$ 亦逐项属于
+$ev(X)A_{\inf}$，则底层同样晶体。
+\end{proposition}
+\begin{proof}
+在 $W$ 模 $\ell^n$ 中，利用
+$\rho(g)\Pi_m\equiv\Pi_m\rho_m(g)$
+及层 $\rho_m(g)g(T_m)=T_m\varepsilon_m(g)$，
+有
+$\varepsilon(g)g(R)\equiv R\varepsilon_m(g)$。
+右乘 $g(G)$ 得
+\[
+ \ell^r\varepsilon(g)\equiv
+ R\varepsilon_m(g)g(G)\pmod{\ell^n}.
+\]
+右端是 $A_{\inf}$ 矩阵，应用引理
+\ref{lem:ainf-sat-witt-548}（$\iota=1$）
+逐项得底层 frame。对晶体分支，
+$g(G)\equiv G\bmod ev(X)$ 及
+$\varepsilon_m(g)\equiv I\bmod ev(X)$，
+故 $\ell^r(\varepsilon(g)-I)$ 模
+$\ell^n$ 属于 $ev(X)A_{\inf}$。
+$ev(X)$ 在 $W$ 中为单位，再用同一引理，
+得到底层晶体条件。固定 $r$ 是关键，
+不得把 $r$ 随精度增加。
+\end{proof}
+对应 ExistsBreuilKisinLatticeFrameOfLinkedPreframe
+及 BreuilKisinFrameIsCrOfLinkedTower。
+$g(ev(G))-ev(G)$ 的条件来自源
+$G=XH+C$ 的幂级数展开，$g$ 固定常数
+且 $g(ev(X))$ 属于 $ev(X)A_{\inf}$。
+IsDROfLinks 使用另一种紧性而非简单的
+$ev(X)$ 整除闭性：固定 $M$，
+令 $I_n=(\ell^n,E^{M+1})$。
+$E$ Eisenstein 使 $\mathfrak S/I_n$ 有限，
+由 $(\ell,E)$ 进完备性
+$\mathfrak S/(E^{M+1})$ 为逆极限
+（或引用完备 Noether 局部环商的完备性），
+故有限矩阵坐标的相容非空闭条件可取交。
+源实际 $Q_n$ 同时控制
+$\beta\equiv\ell^{c+k_0+r}I\bmod(\ell^n,E)$
+及 $\varphi(\varepsilon)g(ev(\beta))-ev(\beta)
+\bmod(\ell^n,ev(E)^{M+1})$；
+层见证经 $R^\varphi\beta'\gamma$ 运输，
+取共同解后由周期理想闭性消去 $\ell^n$，
+得到 IsDR 所需精度 $M$。
+这里 $c,k_0$ 的统一性、$\gamma$ 的修正、
+实际 $Q_n$ 的同余稳定性与周期理想闭性
+仍须逐定义验收；不从晶体分支推出一般
+de Rham 分支。
+单层有界高度用真实 Hodge 跳跃给
+$E^{N'-N}$ 同时整除 $A,A'$（若 $N'\ge N$），
+约去两个因子后保留 $AA'=E^{2N}I$
+及 Frobenius 等式，若 $N'\le N$ 则乘相应
+$E$ 幂。两种调整都不改变 $T,\varepsilon$；
+源 ExistsBreuilKisinFrameSemistableBoundedJumps
+区分晶体 seed（平凡 cocycle）与半稳定 seed。
+因此仅高度运输完成，seed 与有界极点供给保留。
+
+\begin{proposition}\label{prop:func-intbasis-548}
+设 $F$ 为带非阿基米德绝对值的子域，
+$L/F$ 为带延拓绝对值的域。
+给有限个 $x_i,z\in L$，均范数至多1，
+则存在 $F$ 线性泛函 $\lambda:L\to F$，
+使 $|\lambda(x_i)|\le1$ 且
+$|z|\le|\lambda(z)|\le1$。
+\end{proposition}
+\begin{proof}
+直接引用估值环 $\mathcal O_F$ 上有限生成
+无挠模自由定理（估值环为 B\'ezout 环）。
+由 $x_i,z$ 生成的 $\mathcal O_F$ 模 $M$
+有限自由；其基 $e_j$ 属于 $M$，
+故 $|e_j|\le1$。该基在 $F$ 上线性无关，
+因为任意有限 $F$ 线性关系可清分母化为
+$\mathcal O_F$ 线性关系。
+所有输入均有整坐标。
+若 $z=0$，取零泛函。否则在 $z$ 坐标
+选绝对值最大者 $j_0$，由超度量不等式
+$|z|\le\max_j|c_j|$。
+取第 $j_0$ 个坐标泛函并线性延拓至 $L$，
+得所需三界。无须 $F$ 完备或离散赋值。
+\end{proof}
+对应 IntBasis 与 FuncHolds 的主结论，
+不声称泛函对整个单位球有界；它只控制
+指定有限集，允许随精度 $M$ 改变。
+这正足够用于 TrStep，固定的是
+$c_1,c_2$ 而不是 $\lambda$。
+
+\begin{proposition}\label{prop:trid-matrix-548}
+令 $H$ 为源 $u\circ\lambda$，
+$H$ 为加法映射且与整数系数相容；
+$P$ 为整数矩阵在周期环的像。
+设读出等式对所有允许的 $\lambda$ 成立：
+\[
+ H(t)^tVe=sH(p),\qquad
+ H(t'_k)^tV'e'=sH(pv_k).
+\]
+则写 $D=VP-PV'$、$b=Pe'-e$，
+$\delta=P_{\mathbb Z_\ell}^tt-\sum_k c_kt'_k$，
+$\eta=\theta-\sum_k c_kpv_k$，有
+\[
+ H(t)^t(De'-Vb)+H(\delta)^tV'e'
+       -sH(\eta)=sH(p-\theta).
+\]
+\end{proposition}
+\begin{proof}
+$De'-Vb=Ve-PV'e'$。
+对第 $k$ 个层读出使用
+$\lambda\circ(c_k\cdot)$，仍为允许的
+$F$ 线性映射；故
+$H(c_kt'_k)^t V'e'=sH(c_kpv_k)$。
+整数系数相容性给
+$H(P_{\mathbb Z_\ell}^tt)=P^tH(t)$。
+三式代入，含 $PV'e'$ 与
+$\sum_k H(c_kpv_k)$ 的项分别消去，
+余下即 $sH(p-\theta)$。
+\end{proof}
+这里不将 $H$ 当作域同态，
+也不把任意 $c_k$ 从 $H$ 中移出。
+对应 TrIdHolds，接前节的 TrStep 整除反证。
+
+\begin{proposition}\label{prop:op-link-548}
+在交换环中设矩阵
+$Z,Z^*,W_0$ 与 $Z',Z'^*,W'_0$，
+满足 $Z^*Z=bI$、$Z'Z'^*=bI$。
+若 $PZ'-ZR$ 及 $PW'_0-W_0R$
+逐项属于理想 $I$，则
+$bW_0Z^*P-PbW'_0Z'^*$ 逐项属于 $I$。
+\end{proposition}
+\begin{proof}
+直接展开：
+\[
+ bW_0Z^*P-PbW'_0Z'^*
+ =W_0Z^*(PZ'-ZR)Z'^*
+   -b(PW'_0-W_0R)Z'^*.
+\]
+矩阵左右乘与差保持理想成员条件，
+不需要在原环除以 $b$。
+\end{proof}
+对应 LinkOp。源 OpExHolds 取 SecU 的
+同一 $k$（依赖 $N$ 而非层维数），
+设 $a=f_I(\tau)$，$L=\ell^{2k}$，
+$Z=YQ,Z^*=Q'Y'$，则 $ZZ^*=a^{2N}LI$。
+经 $A_{\rm cris}\hookrightarrow B_{\rm cris}$
+且标量在后者为单位，方阵右逆即左逆，
+由单射给反序等式仍在整环成立。
+InvU 供给 $Z=a^NU$，$U$ 为真实周期矩阵。
+令 $\varphi_i=\varphi^{n_i}$，
+$V=\varphi_2(a^{2N}L)\varphi_1(Z)\varphi_2(Z^*)$，
+则在 $B_{\rm cris}$ 中
+\[
+ V\varphi_2(U)
+ =s\varphi_1(U),\qquad
+ s=\varphi_2(a)^{3N}L^2\varphi_1(a)^N .
+\]
+证明是将 $a^N$ 因子移入，
+使用 $\varphi_2(Z^*Z)=\varphi_2(a^{2N}L)I$
+及 $\varphi_2(L)=L$，再约去单位
+$\varphi_2(a)^N$。两侧指数必须保留
+$3N,4k,N$，不以任意标量代替。
+对给定精度 $M$，LinkZ 先给所需精度 $n$，
+再在原 hlink 取 $\max(n,M)$ 的层。
+FixW 及 $\varphi_i$ 固定整数使两种
+Frobenius 后的 LinkZ 仍模 $\ell^M$；
+用命题 \ref{prop:op-link-548}
+即得 $VP-PV'\equiv0\bmod\ell^M$。
+OpOne/LinkOp 的代数传递已明示；
+实际 SecU、InvQ、InvU、LinkZ、FixW
+及 $U$ 的周期意义仍为必要供给。
+结合前节 TrLim，已缩减 ClosedTr 的依赖，
+不能认为全部 Row0b 已无条件成立。
+
+\paragraph{验收边界。}
+本轮仅将实际 etale 换基、稳定像、饱和自由格、
+Witt 饱和、frame/晶体传递、Func、TrId 和
+LinkOp 数学核心回填原章，引用已知 DVR、
+完备局部环与估值环代数，不重复证明。
+BK 单层 seed、全忠实性、统一分母、下降右逆、
+IsDR 的统一修正、实际周期环及 OpEx2
+关键供给仍须逐项验收。下一步追踪这些
+输入的实际证明体，排查循环，不扩写
+与终端无关的格理论。
+I 仅逻辑归约完成；II--V 尚未整体闭合，
+终端 $H$ 未由中文稿无条件证明；
+独立 Lean 重放及第211章隔离未完成。
