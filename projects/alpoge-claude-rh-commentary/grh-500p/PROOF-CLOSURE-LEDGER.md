@@ -2918,3 +2918,58 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | src/Formalism/LocalToGlobal/Wire4F.lean | b758ac9aa872b336c778f9a12c9924e0178217b4 |
 
 23个不同上游文件全文或关键段（含一个 Statement 文件）。本轮实际容器检查：/usr/bin/xelatex、/usr/bin/latexmk 存在，lean 无路径，/mnt/data 无工程，git ls-remote DNS Could not resolve host: github.com，退出128。回读既有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，push 路径匹配、contents:read、仅上传 artifacts；可用连接器 workflow 查询仅覆盖 PR 触发，不能用空列表判断 push 编译。未取得 PDF/log，未提交编译产物；未改工作流、定时配置。下一轮优先实际残余域 descent 两个定理、Core.j_cris.bdd、hd/RowsU 及 GeoOne，禁止重复已重构代数。
+
+
+## v0.192 — 完备估值点下降、FixFlat 共轭与 RowsU 实际高度链（2026-11-25）
+
+基于 v0.191。原第541–548章正文 [49a5b01](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/49a5b01ffceea6cd82769b463ebe647c6cdcdf49)，blob ba71394f66d5e677c6b62a13357db55c36a56caa，新增7808字符、194个唯一标签、8编号章。原第701–708章 [9170332](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/9170332062c60fa33eac661823c64b654f0a93e5)，blob a3086d92690267878ecc1fbbde87c264d492e6ff，新增3921字符、168个唯一标签、8编号章。共11729字符、9项主要证明桥；新增环境配对和内部引用检查通过。不新增文件或编号章。
+
+- lem:bk-perfect-completion-548：V 完美估值整环，非零非单位 u。C=lim V/u^n，消去 u^n 给 C/u^nC=V/u^nV。非零 z 选 z mod u^n 非零，z=a+u^{n+1}b，估值全序给 u^n=ac，故 z=a(1+ucb)；后者单位。由非零 u 幂与此表示给整环、估值比较、完备分离。完美性由 u^{ell n} 逼近取 ell 次根，根族 Cauchy；无需 V 原先分离或秩一。
+- prop:bk-valuation-powers-548：u 非零因子、Jacobson 根基；令 T=R[1/(ux)]、v=u^M、S=R[v/x] 的像。若 u 非单位，取包含 u 的极大理想下的极小素理想，避开非零因子；引用估值环支配定理，代数闭包估值环完美，完备化后 x|u^M 但 x 被点杀掉，矛盾。于是 u 单位，1=uP(v/x)，q=1-uP、q0 单位。清分母、消 u 得 x^N sum q_i v^i x^{d-i}=0；取 C=N+d，对 j>C 用该关系乘 v^C x^{j-C} 并归纳得 v^j|v^C x^j，即共同 c=MC。
+- prop:bk-frob-all-powers-548：局部化 1-uR 使 u 进入 Jacobson 根基，取 M=h+1 与有限族共同 C。迭代 u^hD_j=sum c_ij D_i^ell，a_k=h(ell^k−1)/(ell−1)≤h ell^k；u^{(h+1)ell^k}|u^{C+a_k}D_j，取 ell^k≥C+m 消去，得 u^m|D_j。局部化整除清分母为 (1-ur)D_j=u^m a，模 u^m 的有限几何和逆传回原环。
+- thm:bk-tensor-point-descent-548：B 平坦 A 代数，R=B⊗_A B，U=u·1 非零因子由平坦性；D_j=x_j⊗1−1⊗x_j。在 R[1/U] 的两份差方程清共同分母，完备完美估值点杀差，应用任意阶整除，再作用 z⊗w↦pr(z)w，pr(1)=1，得到 u^m|pr(x_j)−x_j，B 分离即下降。无需 R 分离。实际 k[[X]] 为 DVR，D 无挠故平坦；收缩与真实 residue TopBasis 识别仍须保留。
+- lem:bk-witt-primitive-548：W(O) 关于 T=[x] 完备分离可逐 Teichmuller 系数证明；T|ell a 由模 ell 消去首坐标得 T|a。E'=T^e+ell w、w 单位给 T^n|E'a ⇒ T^n|a，故 T^n 不在 (E') 且 (E') 闭。商中 ell=−T^e w^{-1}，反复对 a=[a0]+ell a1 作估值整除二分，非零商类写为 [y] 乘单位、y|x^N。乘积非零，ell 不在 (E')，素性成立；不要求估值秩一。
+- prop:bk-fixflat-two-embeddings-548：两倾斜映射在 k[[X]] 上一致，Witt 提升在 W(k)、X 一致，T 进截断给整个 S 一致；E'=[a]^e+ell w，w 单位。商整环中 ell 非零，经 theta 下降的两个整数环嵌入单射且在 O_K 一致，经典正规代数扩张共轭给 g∈G_K；代数数稠密给全部整数环模 ell 一致。f 的相容 untilt 根均代数，两映射相等及单射给 g 固定 f。对任意 y 的 Teich 元取首系数给 a^e|psi'(y)−psi(gy)，以 ell^n 次根替代再取幂，a 进分离得相等。
+- 核投影回链：有限 Q_j 统一乘 f^m 进入 D，f 可逆的两复制同意 k((X))=OE/ell，原差方程乘 f^{m-m ell} 的系数；完备估值点由 FixFlat 与 Q 不变给点值相等。张量下降得 f^m Q_j∈k[[X]]，故 Q_j∈k((X))；非零列给残余核向量，与 Witt 饱和矛盾，Y' 可逆。在明确的标准 theta、BK 评价、倾斜坐标、OE 剩余域、收缩及实际 WSeed 输入下补足前轮两个 descent 调用。尚未验收全局公理依赖、Core.j_cris.bdd、实际 WSeed 供给及 AinfClosedMembershipLimit 的完整对象运输。
+- prop:arith-fractional-lattice-708：非零分式理想 I，M=IN 为满格，取 a∈I 非零，则 aN⊂M；O_K Noether 给 N 有限生成，K 张成性由 M⊂span_K N。实际 NprimeDef 及非零 I_u 给 NuLat 满格，再由同一 eNu(u) 逆像给 Cons.nuOf；原秩正经满格及 eNu 得 a(w)>0。
+- prop:arith-inv-frame-708：真实 H_v 正定时引用 Hermitian 谱定理取 X0=H_v^{-1/2}。实际正定由 BlockDat.HV_pos 及 ok1.ok2 的 conj/what2/irr 供给，不以可逆替代。
+- prop:arith-period-cauchy-708：在有限加权直和用 Cauchy–Schwarz，若 ||Bx||²≤t||x||²，则 |sum w_c^{-1}<Bx_c,y_c>|²≤t(sum w_c^{-1}||x_c||²)(sum w_c^{-1}||y_c||²)。真实 Gram、共轭及 branching 范数仍须验收。
+- RowsU 实际链：RowsUOfColPins→MemberRowsOfKernelDatumSizes→ColumnsMemberRowsOfLogLevelLe，先由 kernelHalf_chainNumbers_any_levelPrime(CY) 选 C≥0，C0=max(2(16+CT),6C+1+2C²,4C(CT+C))，选择先于 D,L,u。ExistsHtNumsOfKerSideLastSide 以九个 KerSide 与十一个 LastSide 字段组装 hn，hPn=A，C2/Cth/C4/c5/c6/C8/Ce=C，ev=Cev=0。实际 period_le 与 frames_tilde_gamma_values_alt 之范数传递需同一 X0、ip 非负、colPer 等式、colsIn_isometry、famFramed、interlace/sameShift。真实 KerTies/KerSizes、NumReads、T 对数界、HEq 运输保持，底层 KernelHalfChainNumbersAnyLevelPrime、LastMapHalfRecNumsOfLogLevelPrimeLe、KerChainMatricesWithNormBounds、frames_tilde_gamma_values_alt 未验收。没有将 RowsU 外层包装当作 hd 已供给。
+- 五板块：I 仅逻辑归约；II/V 真实 RowsU 链推进，仍余上述实际半链、评价、hDIV/InEta、FoldOK、MainX、LinkDIVt；III/IV 残余域下降在明确输入下接合，WSeed 实际供给、统一分母、GeoOne、Row0b、VWin 未整体闭合；H 未无条件证明。第211章反例证明项隔离及独立 Lean 内核重放未完成。
+
+### 固定上游实际读取（相对于仓库根目录）
+
+| 路径 | blob |
+|---|---|
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DescentOfPointsKilled.lean | 69e69579848933ed507ab921d6ea43a68509bb4e |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsFixFlatOfTiltMapsAgree.lean | 5d7e9788517dfc79f85e5b9c8cb11246d53d0b06 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DvdAllPowOfFrobeniusEqKilledByPerfectPoints.lean | 28a033f9d02765fae6fa61cb384a7f615addf3bd |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/RingHomEqOfPerfectOfDvdSubAdicSeparated.lean | 3b3b7695d81a4b12ca5f6d66a7a76f4f4f66ad07 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsGaloisEqEmbeddingsOCModPrime.lean | 625581cefff9cb381dc42fb22839d6f8ddc05780 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/WittVectorMapBreuilKisinEvEq.lean | 4a56860d02191521c8de4f85ed5e31f081c19d72 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/PowDvdOfVanishingAtPerfectValuationPoints.lean | 0ea8debd935ea8f4f74d0702e2992d30c5247c8f |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/FrobeniusPowEquationDvdAllPow.lean | fe76a9ab0bde70b2fc028b30f30f2469e0b7ca38 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsInjectiveMapIntegersClToWittQuotient.lean | ef1de3cb16a3adc6f36768a3771e8e8a66f1892a |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/UntiltOfTiltRootFlatAlgebraicAndGaloisFix.lean | 4071919b79c2e4679eec70834d18050232ba2d12 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/BoundedPowersOrExistsValuationSubringDvd.lean | b1fd475507d5268d29a4d530950396f9b67fb1cf |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdicCompletionValuationRingCompleteValuationDoma.lean | 6a84f857b0d3d59f4e121fa1553c9f20bc34b016 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdicCompletionPrincipalPerfect.lean | a4f1ff2ed82621f99798bcd52e3413f06162ef0e |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsValuationSubringAlgClosedNotIsUnit.lean | a94866f812611f03909ed8a17960bbd4cc42df5b |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TeichmullerDistinguishedSpanIsPrimeAndNotMem.lean | b0fa9408c7a61be1e16c56a38b31dca51b9d401a |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/BreuilKisinEisensteinImageTeichmullerPow.lean | ad2ba31784fcd59dd2c0f0e14a8a23e3ce497416 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TeichmullerDistinguishedRegularSequence.lean | 62870e8b2d319bc28d16e0ccf69263bf8625c03f |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/WittVectorTeichmullerIsAdicCompleteOfPerfect.lean | 1bf2e0f461311d59f1ecad0275cd628c4fa7f431 |
+| src/Formalism/LocalToGlobal/PtKOfReal.lean | 71efb8f1676d938b1fe05429236f0fa65e91a2a3 |
+| src/Formalism/LocalToGlobal/Wire4F.lean | b758ac9aa872b336c778f9a12c9924e0178217b4 |
+| src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RowsUOfColPins.lean | c1f4649a62514ee3f585165f3a1267cb3bde058d |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/KernelColumnsFromTies.lean | f3d1808b6197e024d36234e7f4104395ce9eb929 |
+| src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkedFamiliesFixedValues.lean | 65d4793a1085d6d7dd1970b747da816ded4e3d7d |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/MemberRowsOfKernelDatumSizesStatement.lean | 9220d1fc51cd55ea126d003c62d353af9e34b420 |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/MemberRowsOfKernelDatumSizes.lean | ed670c814e5be63694acbee70b883bb00fac231a |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ColumnsMemberRowsOfLogLevelLe.lean | db3eb3302d377cbf043347596117bbffe8bd45f1 |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/IsLatticeOfEqSpanFracSmul.lean | fa946e7e9a99ceb33e95bc9707ffcd97ddc9e160 |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsHtNumsOfKerSideLastSide.lean | fbe14950f209b506e83959ad46fb78d854459404 |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsInvFrameOfPosDef.lean | 96b1b789a2cff5a00312de10eb2e3e26ce024d2b |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/PeriodBoundLastLog.lean | f34230f0e4bdd936da303780cde45eedc8946119 |
+
+30个不同上游文件全文或关键段读取（含一个 Statement）。本轮实际容器检查 xelatex、latexmk 位于 /usr/bin，lean 无路径，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128。既有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，contents:read、仅上传 artifacts；查询 9170332 的 PR 触发 workflow 列表为空，不能据此判断 push 编译。未取得最新 PDF/log、未提交编译产物，未改工作流或定时设置。下一轮优先实际 WSeed/统一分母、RowsU 两个半链、GeoOne 的全局供给与终端依赖，不重复本轮下降或基础格论。
