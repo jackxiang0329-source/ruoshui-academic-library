@@ -11965,3 +11965,262 @@ PerNear/BaseImm/PtImm/TanChart、
 CorrChart 及第一腿单射的几何供给仍须审计；
 不能从上述代数结论宣称 FixK、GeoOne
 或 Row0b 已获无条件证明。
+
+
+\section{真实周期格有理化与数域谱的共同下降}
+\label{sec:geo-rational-spectrum-548}
+固定上游 \texttt{7cbf7a0}，承接
+\ref{prop:geo-marked-ball-spectrum-548}。
+本节用数域的可分标量扩张缩短传统证明，
+同时保留 DiagExists、KillsMat、TraceLat、
+TraceDual、PowSumRat、NewtonPoly、
+RootsFull、TypeCount、MarkDiag 的源对应。
+不再重复通用共同对角化或 Newton 恒等式的证明。
+
+\begin{proposition}\label{prop:geo-rational-period-548}
+设 $F$ 为数域，$R=\mathcal O_F$，
+$L$ 为有限自由整数模，具有含幺 $R$ 作用；
+$P:L\to W$ 为到有限维复空间的加法单射，
+像为离散实满格。设
+$\rho:R\to\operatorname{End}_{\mathbb C}(W)$
+为含幺作用，$g:L\to L$ 为 $R$ 线性，
+$H:W\to W$ 为复线性，满足
+\[
+ P(cx)=\rho(c)P(x),\qquad P(gx)=HP(x).
+\]
+则 $U=L\otimes_{\mathbb Z}\mathbb Q$
+自然为 $F$ 向量空间，$g$ 延拓为 $F$ 线性
+$g_F$，$P$ 延拓为实线性同构
+$U\otimes_{\mathbb Q}\mathbb R\simeq W_{\mathbb R}$。
+对 $q=\sum_i c_i X^i\in R[X]$，
+\[
+ q(g)=0\quad\Longleftrightarrow\quad
+ \sum_i\rho(c_i)H^i=0.
+\]
+若首一可分 $\chi\in F[X]$ 满足
+$\chi(g_F)=0$，则 $H$ 与全部 $\rho(c)$
+有共同复特征基，特征基上的整数环角色
+唯一延拓为数域嵌入。
+\end{proposition}
+\begin{proof}
+$R\otimes_{\mathbb Z}\mathbb Q=F$；
+原作用延拓后为含幺 $F$ 作用，
+而 $g$ 与该作用交换。
+由实满格的整数基也是实基，
+$P$ 的实延拓为同构。
+对 $q$ 的有限项使用原相容关系，
+得到
+$P(q(g)x)=\sum_i\rho(c_i)H^iP(x)$。
+正向用实张成，反向用 $P$ 的单射，
+故得双向零作用。
+取一个非零整数 $m$ 使 $m\chi\in R[X]$。
+由于 $L$ 无挠，$\chi(g_F)=0$
+给 $(m\chi)(g)=0$。
+在 $W$ 上，$\rho(c)$ 彼此交换，
+并与 $H$ 交换（先验于周期像，再实线性延拓）。
+每个 $\rho(c)$ 被 $c$ 在 $\mathbb Q$
+上的可分最小多项式零化，故半单。
+直接引用可交换半单算子的共同对角化定理，
+先分解整数环作用；在每个共同角色空间上，
+整数环作用成为标量 $\tau(c)$。
+这里含幺角色 $\phi:R\to\mathbb C$ 单射：
+非零核理想必含非零整数，与特征零矛盾。
+于是角色唯一延拓到分式域 $F$。
+因为 $m\chi$ 的矩阵零作用，
+每个角色空间上的 $H$ 被
+$\tau(\chi)$ 零化。该多项式可分，
+故该限制半单并可对角化。
+合并各角色空间的基即得共同特征基。
+零空间情形取空基，无须选择角色。
+\end{proof}
+对应 PKillsMat.killsMat\_of 的两个方向、
+HSepOf.hSep\_of、PDiagExists.diagExists\_of、
+PSimDiag.simDiag\_of 与 PExtendEmb.extendEmb\_of。
+Lean 的 HSepOf 采用清分母的 Bezout
+$u q+v q'=m^2$、交换代数内的
+Jordan--Chevalley 分解与幂零根唯一性；
+上述传统证明先分解整数环角色，
+每块直接应用可分多项式半单判据，
+无需重复幂零提升。
+源 IsMinOf 的整系数零作用等价在清分母后
+保证 $\chi(g_F)=0$；反向也用于下文
+识别最小多项式，不能只保留其中一个方向。
+实际 $L=D.La$，$P=P_0$，
+$g=ga$，作用为 $\rho\circ a$；
+IsPeriod 的单射、离散性及实张成缺一不可。
+不假定 $H$ 的特征值彼此不同：
+跨嵌入的重复特征值并不妨碍共同对角化。
+
+\begin{proposition}\label{prop:geo-trace-dual-descent-548}
+令 $\Sigma=\operatorname{Hom}(F,\mathbb C)$。
+设 $s:\Sigma\to\mathbb C$ 满足对所有
+$c\in R$，
+\[
+ \ell(c)=\sum_{\tau\in\Sigma}\tau(c)s(\tau)
+                    \in\mathbb Z.
+\]
+则存在唯一 $b\in F$ 使
+$s(\tau)=\tau(b)$，且
+$b$ 属于逆不同理想
+$\mathfrak D_F^{-1}
+=\{z\in F:\operatorname{Tr}_{F/\mathbb Q}(zR)
+\subseteq\mathbb Z\}$。
+若只知 $\ell(c)\in\mathbb Q$，
+则仍有唯一 $b\in F$，不必属于逆不同。
+\end{proposition}
+\begin{proof}
+$R$ 是 $F$ 的全整数格，
+故 $\ell$ 唯一延拓为 $F$ 上的
+$\mathbb Q$ 线性泛函。
+引用可分数域迹配对非退化性，
+取唯一 $b$ 满足
+$\ell(c)=\operatorname{Tr}_{F/\mathbb Q}(cb)$。
+迹等于所有嵌入之和，
+于是对整数基 $e_i$，
+\[
+ \sum_\tau\tau(e_i)(s(\tau)-\tau(b))=0.
+\]
+嵌入矩阵可逆（其行列式平方为
+非零的基判别式，或直接用嵌入线性无关），
+所以全部 $s(\tau)-\tau(b)=0$。
+整数值条件正是逆不同的定义。
+\end{proof}
+对应 PTraceDual.traceDual\_of。
+注意逆不同中的元素未必是整数，
+不能由加权迹整性断言每个 $b$ 为代数整数。
+PTraceLat.traceLat\_of 使用
+\ref{prop:geo-rational-period-548} 的同一
+实格基及复线性实化迹公式，得到
+\[
+ \operatorname{Tr}_{\mathbb Z}f
+ =\operatorname{Tr}_{\mathbb C}H_f+
+             \overline{\operatorname{Tr}_{\mathbb C}H_f}.
+\]
+这里的整数迹是实际 $f$ 的整数矩阵迹，
+不是复矩阵迹本身。
+
+\begin{proposition}\label{prop:geo-type-multiplicity-548}
+设共同对角基的嵌入标签为 $\tau_i$，
+令 $N_\tau$ 为其出现次数。
+若实际签名证书对所有 $c\in R$ 给
+\[
+ \operatorname{Tr}_{\mathbb C}\rho(c)
+    =\sum_{\tau\in\Sigma}m_\tau\tau(c),
+ \qquad m_\tau\in\mathbb Z_{\ge0},
+\]
+则 $N_\tau=m_\tau$。
+设 $F$ 无实嵌入，$\tau_0$ 为指定嵌入，
+$m_{\tau_0}=1$、$m_{\bar\tau_0}=n-1$，
+其他共轭对的两个次数为
+$n\varepsilon_\tau,n\varepsilon_{\bar\tau}$，
+且 $\varepsilon_\tau+\varepsilon_{\bar\tau}=1$。
+则每个共轭对的次数和为 $n$。
+在指定角色空间上，$H$ 的标记特征值
+存在且唯一，等于该唯一坐标的特征值。
+\end{proposition}
+\begin{proof}
+由共同对角基直接求迹，
+与签名证书比较得
+$\sum_\tau(N_\tau-m_\tau)\tau(c)=0$。
+在整数基上使用可逆嵌入矩阵，
+得到逐项相等。
+共轭对的次数和由条件直接计算；
+指定角色空间维数1，任何非零向量
+都是 $H$ 的特征向量，特征值唯一。
+在共同基上，任何满足该角色条件的向量
+只在对应的唯一坐标非零。
+\end{proof}
+对应 PTypeCount.typeCount\_of 与
+PMarkDiag.markDiag\_of。
+源 IsSig.tr、pos、cx、eps 为真实签名前件；
+这里不是从某个整数格的存在凭空确定签名，
+也不使用几何非零性来证明其一维性。
+
+\begin{proposition}\label{prop:geo-full-spectrum-descend-548}
+在 \ref{prop:geo-rational-period-548} 的条件下，
+取共同特征基，特征值 $v_i$、类型 $\tau_i$。
+令多重集
+\[
+ E_\tau=\{v_i:\tau_i=\tau\},\qquad
+ M_\tau=E_\tau\sqcup\overline{E_{\bar\tau}}.
+\]
+记 $n=\dim_F U$，$\psi=\det_F(XI-g_F)$。
+则对每个 $\tau$，
+\[
+ \tau(\psi)=\prod_{r\in M_\tau}(X-r),
+ \qquad |M_\tau|=n.
+\]
+若 $\chi$ 是 $g_F$ 的首一最小多项式，
+且 $\deg\chi=n$，则 $\chi=\psi$。
+并对每个整数 $j\ge0$ 有
+\[
+ \sum_{r\in M_\tau}r^j
+       =\tau(\operatorname{Tr}_F(g_F^j)).
+\]
+\end{proposition}
+\begin{proof}
+复化实空间的经典分解
+$W_{\mathbb R}\otimes_{\mathbb R}\mathbb C
+\simeq W\oplus\bar W$ 与复线性算子相容；
+在共轭空间中，角色及特征值都取共轭。
+另一方面由数域可分性，
+\[
+ F\otimes_{\mathbb Q}\mathbb C
+  \simeq\prod_{\tau\in\Sigma}\mathbb C,\qquad
+ U\otimes_{\mathbb Q}\mathbb C
+  \simeq\bigoplus_{\tau\in\Sigma}
+               (U\otimes_{F,\tau}\mathbb C).
+\]
+两种分解通过 $P$ 的实同构再复化而相容。
+故第 $\tau$ 分量的全部特征值计重数
+正是 $M_\tau$，其维数为 $n$。
+$F$ 上的矩阵在 $\tau$ 下逐项映射，
+特征多项式与迹均和标量扩张相容；
+这给第一式及幂和式，包括 $j=0$。
+Cayley--Hamilton 给 $\chi\mid\psi$，
+首一且次数相同即相等。
+\end{proof}
+这是传统证明对 PowSumRat、NewtonPoly、
+RootsFull 的合并写法，不增加新的存在性假设。
+源 PPowSumRat 对每个 $j$ 及 $c\in R$
+取同一个实际整数模自同态
+$f_{c,j}=c g^j$。
+实化迹及嵌入分组给
+\[
+ \operatorname{Tr}_{\mathbb Z}(f_{c,j})
+   =\sum_{\tau\in\Sigma}\tau(c)
+                          \sum_{r\in M_\tau}r^j.
+\]
+再用 \ref{prop:geo-trace-dual-descent-548}
+得到同一 $b_j\in F$，其各嵌入为对应幂和。
+上述复化论证进一步明确
+$b_j=\operatorname{Tr}_F(g_F^j)$，
+不需对每个嵌入独立选择下降见证。
+源 PNewtonPoly 直接使用 Newton 恒等式
+$ke_k=\sum_{j=1}^k(-1)^{j-1}e_{k-j}b_j$，
+$e_0=1$，构造统一首一多项式。
+传统证明可直接取 $F$ 线性特征多项式，
+不重复该递推；若要逐项对应源系数，
+同一 Newton 恒等式由唯一性即识别。
+源 PRootsFull 的清分母后 KillsMat
+及 IsMinOf 整除比较，与这里的
+最小多项式整除特征多项式相同。
+真实签名条件通过
+\ref{prop:geo-type-multiplicity-548} 给
+$|M_\tau|=n$，因此实际源的 $n$
+与这里的 $\dim_F U$ 一致，而不是
+另选一个方便的维数。
+若 $n>0$ 且 $\chi$ 可分，
+该完整多重集无重复，才可删除唯一标记根，
+回到 \ref{prop:geo-marked-ball-spectrum-548}。
+再经 \ref{prop:geo-even-integrality-548} 与
+\ref{prop:geo-torus-exact-locsum-548}，
+得到 EigTop、LocSum 的代数输入。
+本节将共同对角化、迹下降及根集识别合并为
+同一个实际周期格上的论证。
+仍需真实 IsPeriod、IsSig、IsMinOf、
+FixesPer 的几何供给、实际 $\chi$ 的
+满次数与可分性及局部全纯坐标；
+这些并不随经典线性代数自动成立。
+未进行 Lean 内核重放，亦未据此声称
+GeoOne 或 Row0b 的无条件闭合。
