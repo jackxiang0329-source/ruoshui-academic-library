@@ -3671,3 +3671,442 @@ GapBigLap 数值桥及终端算子非零。
 商测度、平方可积、再生与唯一性接口。
 本节不是上述全局接口或 GRH 的无条件闭合；
 也尚未进行 Lean 重放、整书编译及独立审阅。
+
+
+\section{实际局部 Bessel 波包、商测度与再生向量}
+\label{sec:wloc-weil-708}
+固定源 SettingBlocks、LocalWeightCharts、LocWSOf。
+前节的 BesselNVG 与 SettingBlocks.BesselNVGap
+有相同量词、同一个 psiGen 和同一个算子积分；
+FactsDS.factBesselNVGap 的构造直接是
+$\langle\texttt{TopClosed.besselNVG}\rangle$，
+并非额外假设。注意 LocWSOf.BesselOfW 的字符
+为单个非零复数 $c$ 所定义的 psi；
+下述论证适用任一实际酉字符，不以改变字符来转移非零性。
+设 $G=UH(Hpk)$，$W_z$ 为紧群，$N$ 为幂零群，
+$S=W_zN$，$d=n=2r+k+1$（以下形式度另记 $d_\sigma$）。
+$\|\cdot\|_o$ 是实际欧氏算子范数 opn，
+$\|g^{-1}\|_o=\|g\|_o\ge1$，因为 $Hpk$ 为酉对合。
+$W_z$ 正规化 $N$ 且保持字符 $\psi$；
+这些是前节框架的真实块结构。
+记 $\tau(bm)=\psi(m)\pi(b)$，为 $S$ 的酉表示：
+$W_z\cap N=1$（紧群中幺幂矩阵必为恒等），
+且字符在共轭下不变，故分解唯一及乘法相容。
+$S$ 闭：若 $b_i m_i$ 收敛，紧性取 $b_i$ 收敛子列，
+再由 $N$ 闭得极限仍在 $S$。
+下述 Haar 均为源集中于闭子群的非零
+$\sigma$ 有限不变 Borel 测度；
+用局部紧第二可数群上此类测度的 Haar 唯一性，
+它们为正有限比例的 Radon Haar。
+这与源 HM.haar\_unique 的实际输入一致。
+
+\begin{proposition}\label{prop:wloc-haar-weil-708}
+给定源 $\mu_G,\mu_S,\nu$ 满足 IsQuotMeas，
+另取任意非零 Haar $\mu_W,\mu_N$。
+令 $d\lambda=d\mu_Wd\mu_N$。
+则存在 $0<c_S<\infty$，对任意非负 Borel $f$，
+\[
+ \int\!\int f(bm x)\,d\lambda(b,m)d\nu(x)
+   =c_S\int_G f(y)\,d\mu_G(y).
+\]
+且 $\nu$ 集中于 $G$。
+\end{proposition}
+\begin{proof}
+$N$ 的幂零性给幺模性；
+$W_z$ 的共轭模因子为连续正实值同态，
+紧性使其恒为1。乘法推前 $\mu_*=(b,m)_*\lambda$
+在左乘 $b_0$ 下不变，在左乘 $m_0$ 下用
+$(b,m)\mapsto(b,b^{-1}m_0bm)$ 逐纤维换元亦不变。
+对右乘 $b_0m_0$，换元
+$(b,m)\mapsto(bb_0,b_0^{-1}mb_0m_0)$，
+同样保持积 Haar；故 $S$ 幺模。
+若 $K\subset S$ 紧，乘法的原像包含于
+$W_z\times (W_z^{-1}K\cap N)$，
+两因子均紧且 Haar 有限。
+故 $\mu_*$ 局部有限非零，由 Haar 唯一性
+$\mu_*=c_S\mu_S$，$0<c_S<\infty$。
+用源 Weil 等式（对所有非负 Borel 函数）
+及积推前得所列公式。
+对环境矩阵空间的 $G$ 外指标函数，
+因 $s\in S\subset G$ 可逆且
+$sx\in G\Longleftrightarrow x\in G$，
+源 Weil 等式给
+$0=\mu_S(S)\nu(G^{\rm c})$（非负扩展实数）。
+$\mu_S(S)>0$，故 $\nu(G^{\rm c})=0$。
+不要求 $\mu_S(S)$ 有限。
+\end{proof}
+这里恢复 ProductDecompositionHolds.sprod\_main、
+Unfold.unfold\_of、nu\_conc\_of，并保留
+实际 $c_S$ 而非将所有 Haar 假定为概率测度。
+
+\begin{proposition}\label{prop:wloc-pointwise-majorant-708}
+在实际 RealPlaceNumericalSetting 下，
+令 $w$ 为单位最低型向量，
+$w'=\sigma(x_0)w$，$x_0\in G$。
+设 $e=N1H(k,r)=4n^2\sqrt{2(r+1)}$，
+$f(y)=|\langle w',\sigma(y)w\rangle|$。
+则
+\[
+ \int_G f(y)\|y\|_o^e\,d\mu_G(y)<\infty,\qquad
+ F(x):=\int f(bm x)\,d\lambda(b,m)
+ \le C_{x_0}\|x\|_o^e.
+\]
+$F$ 为连续的 $S$ 左不变函数。
+实际波包
+\[
+ A(x)=\int\langle w',\sigma(bmx)w\rangle
+             \overline{\psi(m)}\,\pi(b)^{-1}\xi\,d\lambda
+\]
+绝对可积定义、连续，且
+$A(sx)=\tau(s)A(x)$，
+$\|A(x)\|\le\|\xi\|F(x)$。
+\end{proposition}
+\begin{proof}
+记 $q_0=r+1$（实际 $k\ge1$）。
+由命题 \ref{prop:cayley-gap-708} 的数值界，
+$h/(8\sqrt{2q_0})>e+2nq_0$。
+命题 \ref{prop:arbitrary-ds-coefficient-708}
+及前述主子式衰减给
+$|\langle w,\sigma(y)w\rangle|
+\le C\|y\|_o^{-a}$，$a=h/(8\sqrt{2q_0})$；
+固定 Cayley 的范数比较只影响常数。
+由于 $f(y)=|\langle w,\sigma(x_0^{-1}y)w\rangle|$，
+$\|x_0^{-1}y\|_o\ge\|y\|_o/\|x_0\|_o$，
+故 $f(y)\le C'\|y\|_o^{-a}$。
+径向体积定理 \ref{thm:unitary-vol-growth-708}
+与 $a-e>2nq_0$ 给全群加权可积
+（Frobenius 与算子范数仅差固定维数因子）。
+另一方面前文幺幂积分阈值 $d_r$
+满足 $e>d_r$（$d_r=r(2r+2k+1)$，$r=0$ 亦然）。
+由命题 \ref{prop:intS-orbit-power-708}，
+$\int\|bm\|_o^{-e}\,d\lambda<\infty$。
+因 $a>e$，且 $\|bmx\|_o\ge1$，
+\[
+ f(bmx)\le C'\|bmx\|_o^{-e}
+ \le C'\|x^{-1}\|_o^e\|bm\|_o^{-e}.
+\]
+最后 $\|x^{-1}\|_o=\|x\|_o$。
+这给出真实 ABound，且 $x$ 在紧邻域内
+右侧有共同可积上界。
+强连续酉表示与有限维紧型连续性，
+配合 Bochner 支配收敛，得 $A,F$ 连续。
+上一命题证明积测度对右乘 $S$ 保持；
+故 $F(sx)=F(x)$。
+对波包用 $(b,m)\mapsto(bb_0,b_0^{-1}mb_0m_0)$，
+按 $\psi$ 共轭不变及 $\pi$ 的乘法，
+得 $A(b_0m_0x)=\psi(m_0)\pi(b_0)A(x)$。
+字符及紧型作用保范数，直接得 $\|A\|\le\|\xi\|F$。
+\end{proof}
+恢复 DecayR、AInt、ACont、ABound、AEquiv
+在实际大间隙下的供给；不需另设 NChart 的
+坐标图册作为独立分析输入，因为前文直接指数坐标
+已证明足够强的幺幂负幂积分。
+
+\begin{theorem}\label{thm:wloc-quotient-norm-708}
+上述 $A$ 满足
+\[
+ \int\|A(x)\|\,d\nu(x)<\infty,\qquad
+ \int\|A(x)\|\nu_H(x)^e\,d\nu(x)<\infty,\qquad
+ \int\|A(x)\|^2\,d\nu(x)<\infty,
+\]
+其中 $\nu_H(x)=\inf_{s\in S}\|sx\|_o$。
+若 $A(x_*)\ne0$ 于某个 $x_*\in G$，
+则第三积分严格正。
+\end{theorem}
+\begin{proof}
+$\nu_H$ 是非负上半连续函数（连续函数的下确界），
+且在 $G$ 上 $\nu_H\ge1$，左 $S$ 不变。
+用命题 \ref{prop:wloc-haar-weil-708} 得
+\[
+ \int\|A(x)\|\nu_H(x)^e\,d\nu
+ \le c_S\|\xi\|\int_G f(y)\|y\|_o^e\,d\mu_G(y)<\infty .
+\]
+这也给 $L^1$（或直接用指数0）。
+不能由一般 $L^1$ 直接推出 $L^2$。
+此处使用 $F$ 的左不变性及正性：
+\[
+ \begin{aligned}
+ \int\|A\|^2d\nu
+ &\le\|\xi\|^2\int F(x)^2d\nu(x)\\
+ &=\|\xi\|^2\int\!\int f(bmx)F(bmx)d\lambda d\nu\\
+ &=c_S\|\xi\|^2\int_G f(y)F(y)d\mu_G(y)\\
+ &\le c_S\|\xi\|^2 C_{x_0}
+                   \int_G f(y)\|y\|_o^e d\mu_G(y)<\infty .
+ \end{aligned}
+\]
+全是非负可测函数的积分；无未证明的交换条件。
+
+若 $A(x_*)\ne0$，取 $\eta>0$ 与非空相对开集
+$U\subset G$，在其上 $\|A\|>\eta$。
+Haar 满支撑给 $\mu_G(U)>0$。
+令 $J(x)=\int 1_U(bmx)d\lambda$。
+由展开式 $\int J\,d\nu=c_S\mu_G(U)>0$，
+所以 $\nu\{J>0\}>0$。
+若 $J(x)>0$ 且 $x\in G$，存在 $s\in S$ 使
+$sx\in U$，由酉等变性 $\|A(x)\|>\eta$。
+故 $\int\|A\|^2d\nu\ge\eta^2\nu\{J>0\}>0$。
+此处未假定 $\nu$ 本身在环境矩阵空间满支撑；
+只用了真实 Weil 等式。
+\end{proof}
+这直接给 WavePacketL1L2OfHypotheses 的
+wave\_packet\_l1\_finite、wave\_packet\_l2\_finite、
+aWeighted\_of，及 ANonzeroOf.aNonzero\_of
+所需的商正性。
+
+\begin{lemma}\label{lem:wloc-compact-reprod-708}
+在同一大间隙离散系列中，对单位最低型 $w$，
+存在连续紧支撑 $\alpha:G\to\mathbb C$，
+使 $\int_G\alpha(g)\sigma(g)w\,d\mu_G=w$。
+其支撑包含于某紧 $\Omega\ni1$，且有界。
+\end{lemma}
+\begin{proof}
+用前文刚性和最低等型重数一，
+最低等型 $V$ 有限维且不可约。
+令 $K$ 为实际 Cayley 搬运的最大紧群，
+$P_V=\dim(V)\int_K\overline{\chi_V(k)}\sigma(k)dk$
+为最低等型正交投影（$dk$ 为概率 Haar）。
+取非负连续紧支撑近似单位 $f_j$，
+使 $\int f_jd\mu_G=1$、$\sigma(f_j)\to I$ 强收敛。
+用紧共轭平均使 $f_j$ 为 $K$ 共轭不变，
+仍有上述性质（连续作用在紧集 $K$ 上的一致性）。
+于是 $\sigma(f_j)$ 与 $K$ 交换，
+在唯一的最低等型 $V$ 上为标量 $a_j$，
+且 $a_j\to1$。取 $a_j\ne0$，$\alpha=f_j/a_j$。
+则 $\sigma(\alpha)w=w$。紧支撑并入 $\{1\}$，
+连续性给有限上界。在闭子群 $G$ 外延为0，
+得到源环境矩阵空间中的 Borel 核。
+若原表示先在 $U(J)$ 下取核、再推前至 $G$，
+Haar 比例为 $c>0$ 时将核乘 $c^{-1}$，
+从而同一积分等式保持。
+\end{proof}
+这在实际大间隙分支直接供给 HCReprodDSm 的
+所需实例，不声称证明其不带大间隙的全部量词。
+
+\begin{theorem}\label{thm:wloc-exists-real-708}
+在 SettingBlocks.WlocExists 的实际输入下，
+若前文 BesselNVG 的非零结论成立，
+则同一给定 $\mu_G,\mu_S,\nu$ 存在其所要求的
+归一化 $W$，并且满足 WlocShape 中的波包表示。
+\end{theorem}
+\begin{proof}
+因 $k\ge1$ 且为偶数，故 $k\ge2$。
+由 BesselNVGap 取 $x_0,x_*\in G$ 及非零算子；
+存在 $\xi$ 使其作用非零，波包 $A(x_*)\ne0$。
+命题 \ref{prop:wloc-pointwise-majorant-708}
+和定理 \ref{thm:wloc-quotient-norm-708} 给连续性、
+等变性、三种积分及 $0<t=\int\|A\|^2d\nu<\infty$。
+
+设 $d_\sigma>0$ 为相对于 $\mu_G$ 的形式度，
+$e_w(g)=d_\sigma\overline{\langle w,\sigma(g)w\rangle}$。
+由 Schur 正交和 $\|w\|=1$，
+$\int_G e_w(g)\sigma(g)w\,d\mu_G=w$：
+与任意 $v$ 取内积，积分为
+$d_\sigma\langle v,w\rangle/d_\sigma$。
+此向量积分绝对收敛由上述加权系数界。
+另一核 $\alpha$ 由引理
+\ref{lem:wloc-compact-reprod-708} 给出。
+任取 $\beta=e_w$ 或 $\beta=\alpha$，
+均有 $\int|\beta(g)|\|g\|_o^e d\mu_G<\infty$。
+对任意固定 $x\in G$，
+\[
+ \int_G|\beta(g)|F(xg)d\mu_G
+ \le C_{x_0}\|x\|_o^e
+               \int_G|\beta(g)|\|g\|_o^e d\mu_G<\infty .
+\]
+故三重向量积分绝对可积，允许 Bochner Fubini。
+在固定 $b,m,x$ 时，
+$\int_G\beta(g)\sigma(bmx)\sigma(g)w\,d\mu_G
+=\sigma(bmx)w$；
+因此 $\int_G\beta(g)A(xg)d\mu_G=A(x)$。
+这证明源 AKind 及 AReprod 的逐点再生，
+不是仅有 $L^2$ 等式。
+取 $W=t^{-1/2}A$，得到 $\int\|W\|^2d\nu=1$，
+其他条件及两种再生式均因常数缩放保持。
+$W$ 在环境矩阵空间外的取值可按源 Af/Wf
+直接定义为其波包积分（非可积处的约定值）；
+所有实质条件在 $G$ 或集中于 $G$ 的测度下。
+若需要 WlocShape 的全环境等式，
+按同一 Af 定义全域延拓即可，不假设全域连续。
+\end{proof}
+从而源 ScWlocExists.scWlocExists 的七个
+分析供给在实际大间隙范围内已给直接纸面证明；
+仍使用已列明的局部非零、形式度和真实 Weil 输入。
+本定理不产生全局 HidaSetting 的局部商测度本身，
+其供给须另由 MuExists 等真实接口证明。
+
+\section{商空间右正则嵌入与 BesselOfW 的直接构造}
+\label{sec:bessel-ofw-sobolev-708}
+源 BesselOfW 接受任意连续、酉等变、非零
+平方可积且由 $e_w$ 再生的函数；
+它的结论是光滑向量上的线性等变泛函与有限
+Lie 导数半范数界，而非任意 Hilbert 向量的连续泛函。
+以下不用局部唯一性作为构造前提。
+
+\begin{lemma}\label{lem:quotient-right-hilbert-708}
+在上述实际闭子群 $S\subset G$ 及 Weil 数据下，
+$\bar\nu=q_*\nu$（$q:G\to S\backslash G$）
+为右 $G$ 不变 Radon 测度。
+酉等变函数 $F(sx)=\tau(s)F(x)$ 的平方可积
+等价类组成 Hilbert 空间 $\mathcal L$，
+右平移 $R(g)F(x)=F(xg)$ 为强连续酉表示。
+对任意紧集 $C\subset G$，
+\[
+ \int_C\|F(y)\|^2d\mu_G(y)
+ \le\mu_S(S\cap CC^{-1})\|F\|_{\mathcal L}^2.
+\]
+\end{lemma}
+\begin{proof}
+$G$ 为幺模 Lie 群（可约实 Lie 代数
+$\mathfrak u(p,q)$ 的 $\operatorname{tr}\operatorname{ad}X=0$，
+群连通）；$S$ 幺模由前文。
+闭子群定理给 $q$ 的局部光滑截面 $t:U\to G$，
+且 $(s,y)\mapsto st(y)$ 给 $q^{-1}(U)$ 的局部平凡化。
+对非负 Borel $\phi$ 支撑于 $U$，
+取非负紧支撑连续 $\eta$ 于 $S$，
+$\int_S\eta d\mu_S=1$，定义
+$f(st(y))=\eta(s)\phi(y)$，其余为0。
+因 $S$ 右 Haar 不变，$\int_S f(sx)d\mu_S=\phi(qx)$。
+Weil 等式确定 $\int\phi\,d\bar\nu=\int f\,d\mu_G$，
+且 $\phi$ 为 $U$ 内紧支撑连续函数时右边有限。
+以可数局部截面覆盖与分割统一性，
+$\bar\nu$ 局部有限、正则且唯一；
+对 $f(\cdot g)$ 应用同一 Weil 等式，
+并用 $\mu_G$ 右不变，得
+$\int\phi(y g)d\bar\nu(y)=\int\phi(y)d\bar\nu(y)$。
+局部平凡化与可数可测分割将等变截面的
+平方可积空间识别为 Hilbert 空间，
+范数正是源 $\int\|F\|^2d\nu$。
+右平移保内积；局部连续紧支撑截面稠密，
+对其由局部一致连续性及紧支撑在小邻域下的
+共同紧集、Radon 有限性得强连续，
+再用酉性延拓至整个空间。
+
+对最后不等式，将 $1_C(y)\|F(y)\|^2$ 展开。
+若 $\{s:sx\in C\}$ 非空，选其中任意 $s_0$，
+则所有此类 $s$ 满足
+$s s_0^{-1}\in S\cap CC^{-1}$。
+右 Haar 给纤维质量至多 $\mu_S(S\cap CC^{-1})$；
+空纤维质量0。由等变范数不变，
+Weil 等式即给该估计。
+该证明不依赖 $s_0$ 的可测选择。
+\end{proof}
+
+\begin{theorem}\label{thm:bessel-ofw-direct-708}
+设源 BesselOfW 的实际条件成立，并有
+$e_w\in L^1(G,\mu_G)$、$w$ 光滑及相应
+平方可积不可约表示的 Schur 正交。
+若给定连续等变 $W$ 满足
+$0<\|W\|_{\mathcal L}<\infty$ 及源逐点
+$e_w$ 再生式，则存在
+$B:\mathcal H\to V_\pi$ 满足源 IsBesselMapSm
+及 $W(x)=B(\sigma(x)w)$ 对所有 $x\in G$。
+\end{theorem}
+\begin{proof}
+记 $m(g)=\langle w,\sigma(g)w\rangle$，
+$e=e_w=d_\sigma\overline{m}$。
+$e^*=e$（卷积星为 $\overline{e(g^{-1})}$）。
+在 $L^1(G)$ 的卷积代数中，对任意 $h\in G$ 有
+\[
+ e*\delta_h*e=m(h)e .
+\]
+其中 $\delta_h$ 为点质量，仅表示平移。
+事实上左边在 $x$ 为
+\[
+ d_\sigma^2\int_G
+ \overline{\langle w,\sigma(y)w\rangle}
+ \langle\sigma(x)w,\sigma(y)\sigma(h)w\rangle\,dy
+ =d_\sigma m(h)\langle\sigma(x)w,w\rangle
+ =m(h)e(x).
+\]
+积分绝对收敛由两个 $L^2$ 系数的
+Cauchy--Schwarz，等式由同一 Haar 下 Schur 正交。
+令 $P=R(e)$ 为有界算子。
+逐点再生给 $PW=W$：确切地，
+$R(e)W$ 的 Bochner 积分在 $\mathcal L$ 收敛，
+由上引理的局部 $L^2$ 连续嵌入，
+并在每个紧 $C$ 上以
+\[
+ \int_G |e(g)|\int_C\|W(xg)\|d\mu_G(x)d\mu_G(g)
+ \le\|e\|_1\mu_G(C)^{1/2}
+       \mu_S(S\cap CC^{-1})^{1/2}\|W\|_{\mathcal L}
+\]
+作 Fubini（右平移酉），故 Hilbert 代表
+几乎处处等于源逐点积分。由同一 Weil 局部截面
+或满支撑的商局部平凡化，
+等变函数的 Haar 几乎处处相等意味着商几乎处处相等。
+因此 $PW=W$。上述卷积恒等式给 $P=P^*=P^2$，
+且 $PR(h)P=m(h)P$。
+从而
+\[
+ \langle R(g)W,R(h)W\rangle_{\mathcal L}
+ =\|W\|_{\mathcal L}^2m(g^{-1}h).
+\]
+故在 $\sigma(G)w$ 的有限线性组合上定义
+$T(\sum_i c_i\sigma(g_i)w)=\sum_i c_iR(g_i)W$；
+由 Gram 恒等式良定义，且
+$\|Tv\|_{\mathcal L}=\|W\|_{\mathcal L}\|v\|$。
+源闭不可约性使 $w$ 群循环，
+故 $T$ 唯一有界延拓至 $\mathcal H$，并群交织。
+
+对于光滑向量 $v$，$Tv$ 是 $\mathcal L$ 的光滑向量。
+取 $G$ 的实 Lie 代数基 $X_1,\dots,X_D$。
+在局部坐标，沿 $x\exp(tX_j)$ 的导数
+是相应左不变向量场；由 $T$ 交织，
+其任意有序迭代的分布导数为
+$T(d\sigma(X_{i_1})\cdots d\sigma(X_{i_l})v)$。
+严格地，从 $\mathcal L$ 的差商收敛通过前引理
+进入 $L^2_{\rm loc}(G)$，再与紧支撑测试函数配对，
+用 Haar 平移换元识别分布导数，迭代即得。
+在固定相对紧坐标球中，坐标偏导是上述基场
+的光滑系数线性组合；在较小闭球系数及有限阶
+导数有界。乘光滑截断后，用普通 Euclidean
+Sobolev 嵌入（整数 $l>D/2$）及局部 $L^2$ 界，
+得到唯一连续代表在单位元的估计
+\[
+ \|(Tv)(1)\|\le
+ C\|W\|_{\mathcal L}
+ \sum_{0\le j\le l}\sum_{i_1,\dots,i_j}
+ \|d\sigma(X_{i_1})\cdots d\sigma(X_{i_j})v\|.
+\]
+其中 $j=0$ 为 $\|v\|$。对每个阶数和坐标球
+同理，给全群光滑代表。
+两连续代表 Haar 几乎处处相等即处处相等，
+所以等变性、右平移交织和线性均提升为逐点等式。
+定义 $Bv=(Tv)(1)$ 于光滑向量；
+非光滑向量置0（源只在光滑域施加条件）。
+则
+$B(\sigma(s)v)=(Tv)(s)=\tau(s)Bv$。
+上面的有限 Lie 词半范数估计正是源 IsCWCont。
+$Tw=W$ 在 $\mathcal L$ 中成立；
+原 $W$ 连续，故与光滑代表逐点一致。
+所以对所有 $x\in G$，
+$B(\sigma(x)w)=(R(x)Tw)(1)=W(x)$。
+\end{proof}
+这构造直接供给 BesselOfW 在实际大间隙内的实例，
+不使用 dDFormOne、BesselMapUniq 或未证明的
+Bessel 泛函存在。其额外写出的 $e_w\in L^1$
+不是实际 GapOK 分支的新限制：源
+$aOf=h/(8\sqrt{2(r+1)})$，
+GapOK 给 $aOf\ge9(r+1)n^2+3AG+3>2n(r+1)$
+且 $h\ge120n^3>npq+1$；
+真实矩阵系数的主子式衰减及体积界给 $L^1$，
+前文任意 IsDS 系数识别和最低等型重数一给光滑性。
+$q_0=r+1$ 来自真实 IsCayley 的签名匹配。
+源 BesselOfW 中的同一 $\psi$ 必须为 $S$ 的酉字符
+且与 $\pi$ 组合为 $\tau$，此由实际块结构给出。
+经典输入为闭子群定理、局部截面、Haar/Weil、
+Schur 正交及局部 Sobolev 嵌入。
+本构造没有证明任意两个 Bessel 泛函必成比例；
+其唯一性（UniqGap/BesselMultOne）及 dDForm
+所要求的精确秩一积分、形式度常数仍是独立义务。
+
+\paragraph{本轮真实接合边界。}
+BesselNVGap 的类型桥、实际 WlocExists 的
+非零波包/加权积分/两类再生/归一化，
+以及 BesselOfW 的大间隙直接构造已给纸面证明。
+LocUniqGen 的剩余关键是
+同一实际字符、紧型、模型和 Haar 下的
+BesselMultOne，而非再证明一个存在的波包。
+还须完成实际局部商测度供给、全局张量积、
+IUnfold、MultPoly 与 FoldOK 的同一 HidaSetting 接口。
+不把本轮结果称作全部 FoldOK 或 TopG 闭合。
