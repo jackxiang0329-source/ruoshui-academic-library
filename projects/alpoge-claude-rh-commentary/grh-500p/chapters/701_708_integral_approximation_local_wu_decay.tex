@@ -8218,3 +8218,180 @@ FoldOK 与后续整除结论。
 III/IV 的初始周期列在第548章接合。
 I 仅逻辑归约，II--V 未整体闭合，
 终端 $H$ 未获无条件证明。
+
+
+\section{逐字 RowsU 的真实供给链及统一高度参数}
+\label{sec:arith-rowsU-708}
+固定上游 7cbf7a0，承接
+\ref{sec:arith-h11-708} 与
+\ref{prop:wire4f-uniform-package-708}。
+本轮进入 RowsUOfColPins 的实际证明体，
+其并非从 ArithAt 数值字段直接生成行列，
+而是先构造真实核侧及末端范数数据。
+
+\begin{proposition}\label{prop:arith-fractional-lattice-708}
+设 $K$ 为数域，$V$ 为有限维 $K$ 空间，
+$I$ 为非零分式理想，$N,M$ 为
+$\mathcal O_K$ 子模，且 $M=IN$
+（即所有 $ay$ 的整系数有限和，
+$a\in I,y\in N$）。
+若 $M$ 为有限生成满格，则 $N$
+也是有限生成满格。
+若 $e:K^d\simeq_K V$，
+则 $e^{-1}N$ 为 $K^d$ 的满格。
+\end{proposition}
+\begin{proof}
+取 $a\in I\setminus\{0\}$，
+$aN\subset M$。$\mathcal O_K$ Noether，
+故 $aN$ 有限生成；乘 $a^{-1}$
+是整线性同构，故 $N$ 有限生成。
+另一方面 $IN\subset\operatorname{span}_K N$，
+而 $M$ 张成 $V$，所以 $N$ 也张成 $V$。
+线性同构的逆像保留有限生成性
+及 $K$ 张成性质。
+\end{proof}
+对应 IsLatticeOfEqSpanFracSmul。
+源 NprimeDef 给同一字 $u$ 的
+$(D.div.Nu\,u).L=I_u L.NuLat(u)$。
+$I_u$ 是有限个非零素理想分式幂的积，
+故非零（包括负指数）。
+由上命题经原来给定的
+$e=I.eNu(u)$ 取逆像，得到
+Cons.nuOf(L,u,e) 满格。
+若原 Nu 格的秩为正，满格条件使
+$\dim_K V>0$，而 $e$ 给
+$a(w)=\dim_K V$，所以 $a(w)>0$。
+此处不得任意选择另一个 $e$，
+原 InpAtOf 使用同一兼容记录。
+
+\begin{proposition}\label{prop:arith-inv-frame-708}
+给有限维复空间上的正定 Hermitian
+矩阵 $H_v$，存在可逆 $X_0(v)$，满足
+\[
+ (X_0(v)^{-1})^*X_0(v)^{-1}=H_v.
+\]
+\end{proposition}
+\begin{proof}
+直接引用 Hermitian 矩阵谱定理，
+$H_v$ 存在正定平方根 $B_v$，
+取 $X_0(v)=B_v^{-1}$。
+\end{proof}
+对应 ExistsInvFrameOfPosDef。
+真实 $H_v$ 为
+$(A3.side3(\cdots).HV(\mu_0))$ 在
+无限素位的嵌入，正定性由
+BlockDat.HV\_pos 及 K.ok1.ok2 的
+conj、what2、irr 字段供给。
+不能仅由可逆性推出正定性。
+
+\begin{proposition}\label{prop:arith-period-cauchy-708}
+设 $U,V$ 为有限维复内积空间，
+$B:U\to V$ 满足
+$\|Bx\|^2\le t\|x\|^2$，
+$t\ge0$。给有限族 $x_c,y_c$
+与正整数权 $w_c$，则
+\[
+ \left|\sum_c w_c^{-1}
+       \langle Bx_c,y_c\rangle\right|^2
+ \le t\left(\sum_c w_c^{-1}\|x_c\|^2\right)
+        \left(\sum_c w_c^{-1}\|y_c\|^2\right).
+\]
+零权若出现，按源逆数定义为零，
+对应项删去。
+\end{proposition}
+\begin{proof}
+在有限直和内积空间对
+$(w_c^{-1/2}Bx_c)_c$ 与
+$(w_c^{-1/2}y_c)_c$ 引用
+Cauchy--Schwarz，再逐项施加 $B$
+的范数界。两平方和非负，
+故乘法方向保持。
+\end{proof}
+对应 PeriodBoundLastLog 的 sum\_pair\_le。
+源以真实 Gram 矩阵把 pairBK、sqAt
+运输至加权内积，使用
+gramB\_posDef、map\_pairBK、
+wForm\_star；此处须保持嵌入及
+共轭兼容，不把任意环同态
+自动当作保共轭映射。
+实际 $t$ 来自 branching 算子的
+正交范数界及尺度因子，
+并非本命题凭空提供。
+
+\paragraph{真实统一高度参数与范数接合。}
+RowsUOfColPins 的实际路径为
+memberRows\_of\_kernelDatum\_sizes
+（MemberRowsOfKernelDatumSizes）
+再到 columnsMemberRows\_of\_logLevel\_le
+（ColumnsMemberRowsOfLogLevelLe）。
+后者先由
+kernelHalf\_chainNumbers\_any\_levelPrime(CY)
+选择 $C\ge0$，取
+\[
+ C_0=\max\{2(16+CT),\
+       6C+1+2C^2,\ 4C(CT+C)\}.
+\]
+该选择在所有 $D,L,u$ 之前，
+只依赖原参数 $CY,CT$ 和该 $C$；
+不能把依赖于单字的范数常数放入
+这里的 $C$。
+若 $CT\ge0$、$C_0\le R.Ch$，
+三项均不超过 $R.Ch$，是
+ExistsHtNumsOfKerSideLastSide
+接合 KerSide 与 LastSide 的恰当输入。
+实际 hn 构造取 $C2,Cth,C4,c5,c6,
+C8,Ce$ 全为 $C$，$CT$ 原样保留，
+$ev=Cev=0$，$hPn=A$ 为 LastSide
+的真实末端对数界。KerSide 的
+九个数值字段与 LastSide 的十一个
+字段分别运输，不能由 $C_0$
+大小自动推出这些字段。
+RowsU 的真实范数最后由
+kerChain\_matrices\_with\_norm\_bounds
+提供：若实际 period\_le 给
+\[
+ |P_v(\psi,F)|^2\le
+ \exp(A)\,ip_v(\psi,\psi)\,
+          ip_v(ev(F),ev(F)),
+\]
+且 frames\_tilde\_gamma\_values\_alt
+给 $ip_v(ev(F),ev(F))\le\|F\|_{X_0,v}^2$，
+则因 $ip_v(\psi,\psi)\ge0$，
+立即得
+$|P_v(\psi,F)|^2\le
+\exp(hn.hPn)\,ip_v(\psi,\psi)\|F\|_{X_0,v}^2$。
+这是实际 rowsBody\_colFace 结尾的
+乘法传递；还需要真实 colPer 等式、
+colsIn\_isometry 的行列式和首列、
+各层 famFramed、interlace、sameShift。
+不能把上式仅作为 Cauchy--Schwarz
+的结论而省略实际 branching 范数。
+
+\paragraph{实际对象运输与剩余义务。}
+RowsUOfColPins 与旧 KernelColumnsFromTies
+均先取同一个 $Pk.Zs=P.Zs$，
+通过 kerTie 的异质等式将
+fields、Pr、Ch、sel、Sg、tup、cst、
+Li、m2、Gc、Am、Mem、wd 逐项识别；
+$w=u$ 来自 HEq，$W'=W$ 来自同一
+权记录。$P.I.tup(\mu_0)=D.what_2.\mu_0$
+再与 KerTies.mu0 合成 $tup(\mu_0)=1$。
+MemberRowsOfKernelDatumSizes 使用
+KerTies 的 host/wts/chr/an/fld/sharp、
+KerSizes 的 sizes/what2/logT 和
+NumReads.ofNum\_reads；
+其中实际 $T$ 的对数界为
+$\log T\le CT\,m\,L.sc.L$。
+所以本轮将 hd/RowsU 的真正输入缩至
+上述核数据、两个半链及真实周期评价。
+仍须追踪
+KernelHalfChainNumbersAnyLevelPrime、
+LastMapHalfRecNumsOfLogLevelPrimeLe、
+KerChainMatricesWithNormBounds 和
+frames\_tilde\_gamma\_values\_alt
+的证明体及其统一常数，不能只用
+RowsU 外层的运输宣布 hd 已无条件完成。
+II/V 保留 FoldOK、MainX、hDIV、InEta、
+实际行列与最终整除；I 仅逻辑归约，
+III/IV 的残余域下降在第548章推进。
+终端 $H$ 未获无条件证明。
