@@ -2116,3 +2116,34 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 上述为实际全文或关键段落读取；noCofiniteC、HFiniteC、VolPosC_holds 的供给另由搜索定位，不将搜索片段视为完整验收。下一轮从真正的 kernelJoin、hBR/hDIV 接合及共享实际格识别入手；不再扩展无终端回链的格理论。I 终端逻辑归约完成，II/V 条件式推进，III/IV 未整体闭合；终端 H 未无条件证明。未执行独立 Lean 内核重放、第211章依赖隔离。
 
 编译本轮实际运行 command -v xelatex/latexmk，均为 /usr/bin 下工具，/mnt/data 无工程；git ls-remote 上游返回 Could not resolve host: github.com（128）。未取得全文工程，不能宣称编译或 PDF/log 推送成功。现有工作流及定时配置不修改。
+
+## v0.172 — MIstar2 非零锚定、数域下降及 LinkDIVt 十字段统一接合（2026-11-25）
+
+基线 `6ea84194be6159294f51e2a6788e3eb687f3af08`。按第548章终端反向工作单，从 v0.171 的真实 adm13 回链审查 MIstar2 的供给并向 LinkDIVt 接合。正文 [8574698](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/857469889b25e80a5b6e97bb6113455b8e5465ca)，blob `d0ea2d89bd8f88a44819b877ee2ad463b3ca3a21`，新增6876字符、原8章、149个唯一标签；新增引用及环境配对静态检查通过。不新增文件或编号章。
+
+### 实质证明重构
+
+- prop:mi-anchor-two-relations-708：实际 anchor_word_alt 固定 W,z,u,d,v，同一 BottomRelation 的 R、d.Rel、AnchorPairs 的非零 b0。正比例范数 U 在有限维单射故满射，取 U phi0=R⁻¹phi1。将 T0 代入 d.Rel 选 p0=p(phi0)；若 p0=0，用 (1,0) 两项系数经 BottomRelation 得 b0=0，矛盾。对任意真实 t,phi,F,F',C,b 取 (c(t)P_t,-p0)，关系传递得 c(t)P_t b0=p0 b，包含 P_t=0，不对其作除法。实际 AnchorPairs、PuNZ、BottomRelation 尚需供给，不把线性代数当成非消失。
+- thm:mi-anchor-normalization-708：OpsUnit、Anchored、UnitAt 下，d.V=V、d.U(u)=U_u、d.a=p_u/(b_u c_{u,mu0})、d.zetaC=c_ut/c_{u,mu0}；非零、基元组归一化、真实有限位零赋值及 MIid 由同一 d 同时满足。实际 MiStar2AtRealisation 列运输 A=r⁻¹ R U，M=J_s e_C⁻¹ A e_C J_s，复线性且保真实列度量；经 sigma0=J_s∘embLL 及 J_s²=1 传递 UnitAt；公共 V=Tw.map(s,V0)，Anchored 系数为 J_s(p_u)、J_s(kappa r_u⁻¹ b0(u))，保留 W.Q.wdD、wU_wdD 的列覆盖。exists_conjVec、PairForm、中心平移、joint_of_famAllQ_of_servedQ 尚待供给审查。
+- prop:mi-unit-field-descent-708：实际行矩阵运输给 zetaC sigma0(P)=sigma0(B)。若 zetaC 在 sigma0(K) 像内，唯一取原像并使用 UnitAt；若不在像内，任一 P≠0 会给 zetaC=sigma0(B/P)，矛盾，故所有 P,B=0，取 zeta=1 保持等式及赋值。基元组必为第一种；不声称全部复比例因子代数或为全局单位。BtVanish、L1e、PairingFactorsThroughPeriods 的实际右逆、Gram 及 SEEIso 等仍需核对；不重复 v0.171 KernelJoin。
+- thm:linkdiv-ten-field-708：同一 Rk 的 DivisionKernelConstantBounds 十字段 pkg/adm2/cut/c3/hh/c2/c5/bu/rr/la 经 toT/toF 投影实际包而保持阈值。给定 DIVinN，取 C*=max(C1,C3,C2,0)，M=max(x1,xa,xo,x3,xH,x2,x5,xb,xr,xl,Rk.1,Fm.x1+1)。对所有 x≥M,i，用同一实际 P.wordFacts 与 adm2/cut/nprimeDef，依 la 和 C1≤C* 单调传递；Compl3、adm11 同样传递；hh、adm13、BuRational、RRFull 原样使用，ZeroAbove 由 Fm；Fm.h_eq、prod_gTypes 给 linkDIV_at_words 的九字段。外层 Closed 的 epsilon、K、CH 保持不变。TopShape 的 hBR 输入 bRest/cut_of_stable/rRows/oneMap/hCsz/hA2/aC2/hC5；toRows_alt 的 c3=rbCompl3、hh=r.hh(c2)、bu/rr/la 来自 r；wire_sel_alt 由 selB.Q 的实际元组全 used、基秩等式、hDivG/hDcPtG 给 wire4F_alt，Cabs=2。未将 c5 或 MIstar2 当作 pkg，也未将单个 LinkDIVt 当作 TopG。
+
+### 本轮实际读取固定源（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/DIVRecBridgeSel.lean | 71b97c08ecfdcb6ceb1a90ddefbb43c98d40d1f3 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean | 3f791ca182db235c4a8ff582d3f038019320d5cd |
+| Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfUnitHypotheses.lean | e36d152ff6cfd309344c6e915b91ca1ce87dd8c8 |
+| Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/MiStar2OfAnchored.lean | e7842b47c630ce3c2d8f119df09b065a65abaa20 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MiStar2AtRealisation.lean | ac0535570f80974adaec046374fcc0c10d91b061 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/WireSel.lean | 2ee44cefb96bcaa4fc3bb8bf3e82f17ff3773f8e |
+| Formalism/LocalToGlobal/Divisibility/RecBridgeTied.lean | 008d3f4dffea0a919e19a0606435308eb97ad6c1 |
+| Formalism/LocalToGlobal/Divisibility/RecBridge.lean | 7feeab6e0483aeb44a7b36e75af04f8e8a792d94 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/IndefiniteRealisationChoice.lean | 9f48b3c9d62cb8f49d7d3787e40dcf496b3a66d9 |
+| Development/AbelianVarietyTheory/Definitions/LatticeFrames/PairForm.lean | 1e1c478d101a6f0347924a6e1fb16510ee84a2c9 |
+| Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfHypotheses.lean | 24aed492b6b14485f38e0c72d6eb476be843f126 |
+
+以上为全文或关键段落读取；MiStar2OfFamilies、MiStar2AtRealisationStatement 由搜索片段定位，不视为证明体全部验收。经典有限维单射满射、赋值 v_w(1)=0、域嵌入单射直接引用。I 终端逻辑归约完成，II/V 条件式推进，III/IV 未整体闭合，H 未无条件证明。下一步优先核验实际 JointCondition/PairForm/AnchorPairs 与 wire4F 的 pkg 供给，保留此前共享格/测度识别待审；不再重复阈值最大值传递。第211章证明项隔离与独立 Lean 内核重放未执行。
+
+编译：本轮实际容器 `command -v xelatex; command -v latexmk` 返回 /usr/bin 下工具，/mnt/data 无完整工程，git ls-remote 上游 DNS 解析失败（退出128）。连接器当前仅有读取、下载、重跑既有作业等 workflow 工具，无 dispatch；不能宣称全工程编译或最新 PDF/log 推送。现有工作流及定时配置未修改。
