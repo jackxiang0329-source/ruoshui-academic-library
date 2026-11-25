@@ -17159,3 +17159,453 @@ TLiftK、theta\_integrals\_agree、
 local\_matching 与 wire\_sel\_alt，
 而不重复有限最大值、级数
 预算或 Euler 因子等已重构部分。
+
+
+\paragraph{权一几何与 Theta 非消失的必要切口。}
+固定上游 \texttt{7cbf7a0}。
+承接 v0.235 的实际调用路径，
+只处理 Lefschetz、TLiftK、Theta
+匹配及真实整除包供给。
+不重复 TopG 的运输门槛与预算证明。
+
+\begin{proposition}\label{prop:geoone-lefschetz-glue-548}
+设 $Z$ 为复数域上光滑射影概形，
+纯维数 $d$，$c_1,c_2:Y\to Z$
+为有限 étale 态射。
+设重合点集合
+$F=\{y:c_1(y)=c_2(y)\}$ 有限，
+且每个重合点处
+$A_y=(dc_2)_y(dc_1)_y^{-1}$
+（在目标切空间的同一基下）
+满足 $\det(1-A_y)\ne0$。
+若整源、整目标情形的全纯
+Lefschetz 对应公式成立，并且
+Hodge 拉回与有限 étale 迹满足
+开闭分解的自然性，则一般情形有
+\[
+ \sum_{b=0}^{d}(-1)^b
+ \operatorname{tr}\bigl(c_{1*}c_2^*
+ \mid H^b(Z,\Omega_Z^a)\bigr)
+ =
+ \sum_{y\in F}
+ \frac{\operatorname{tr}(\bigwedge^a A_y)}
+      {\det(1-A_y)}.
+\]
+此处 $c_{1*}$ 为微分形式的迹，
+并非除以覆盖次数的平均。
+\end{proposition}
+\begin{proof}
+直接引用光滑 Noetherian 概形的
+有限整连通分支分解及射影概形
+凝聚层上同调有限维性。
+写 $Z=\coprod_j Z_j$，
+令 $Y_{jk}=c_1^{-1}(Z_j)\cap
+c_2^{-1}(Z_k)$。
+这些子概形两两不交且开闭，
+其到相应目标的限制仍有限 étale：
+有限态射基变换后再复合闭浸入，
+而开浸入及 étale 的复合仍 étale。
+各 $Y_{jk}$ 也光滑，故可再作
+有限整分支分解，空分支无贡献。
+
+凝聚上同调按有限开闭并分解，
+\[
+ H^b(Z,\Omega_Z^a)=
+ \bigoplus_j H^b(Z_j,\Omega_{Z_j}^a).
+\]
+有限迹的限制与开闭分解相容，
+所以算子在此分解下的 $(j,k)$ 块
+是 $Y_{jk}$ 上对应的迹复合拉回。
+线性算子的迹等于对角块迹之和；
+不要求非对角块本身为零。
+对每个对角块再分解 $Y_{jj}$，
+迹对有限和线性，应用整情形公式。
+每个重合点有唯一 $j$ 使其
+落在 $Y_{jj}$，因为两个像相同。
+开浸入的切映射为同构，
+切空间矩阵及其行列式在限制后
+不变（或相似）。有限和交换，
+即得结论。
+最后由外幂迹的标准恒等式
+\[
+ \det(1+TA_y)=
+ \sum_{a=0}^{d}T^a
+               \operatorname{tr}(\bigwedge^a A_y)
+\]
+识别源的多项式系数。
+该恒等式无需 $A_y$ 可对角化，
+可由主子式展开直接引用。
+\end{proof}
+对应 Foundations/EtaleClopenDescent
+的 LefschetzFixedPointFiniteEtaleCorrespondence
+及 HolomorphicLefschetzFiniteEtaleCorrespondence。
+前者先分目标，后者分源，
+空源时直接取射影 Hodge 有限维性。
+源 IsTan 还用具体仿射坐标记录
+相对切映射；上式采用
+$c_1$ 的切映射识别目标的约定，
+若使用源切空间则矩阵相似。
+对协变/反变转置亦须保持谱不变，
+不能换成逆矩阵而不调整分母。
+该命题仅消去开闭拼接义务。
+
+整情形 HolomorphicLefschetzFiniteEtaleIntegral
+实际先取 $Z,Y$ 的函数域，
+$c_1,c_2$ 给两种域嵌入；
+仅以 $c_1$ 定义标量塔，
+另一嵌入 $j_2$ 保留在公式中。
+选有限射影空间覆盖，使所有
+重合点的第一投影落于原点纤维，
+并保留该纤维约化性。
+pull cover、reduced quotient、
+仿射点与剩余域同态的双射，
+将重合点 $F$ 单射对应到
+函数域图中的有限集合 $F'$。
+对每个固定点，正则参数表示
+\[
+ c\,j_2(t_m)=\sum_l g_l t_l,\qquad
+ c(y)\ne0,\quad
+ A'_{ml}=g_l(y)/c(y).
+\]
+这里 $t_l$ 是局部正则参数，
+分母在该点非零，非全局单位。
+两个坐标系的切矩阵满足
+$A'=PAP^{-1}$，$\det P\ne0$，
+故分子系数和 $\det(1-A)$ 同时不变。
+随后以
+exists\_hodge\_cohomology\_equiv\_cech\_differentials
+将 Hodge 算子共轭至 Cech 微分复形，
+调用 exists\_chart\_lift\_of\_finite\_cover。
+只有该 chart 级迹公式、覆盖存在性、
+微分迹自然性和实际 IsTan
+识别全部成立时，才完成整情形。
+可用经典全纯 Lefschetz 对应定理
+替代 chart 级重证，但必须核实
+适用的是有限 étale 对应而非
+单一自映射，且系数丛、迹方向、
+横截性及代数解析比较相符；
+本轮未取得该纸本精确命题核验。
+
+HodgeTraceOfLefschetzAndGroupSide
+进一步需要 FixK、KSProj、
+MarkWeightedFixedPointEqDefinitePairOdd
+和 TraceDefinitePairsEqAutomorphicTrace。
+从 GroupTop 与 geoStep
+先得 HodgeTr，继而由
+HodgeFin、统一界、指数单射、
+谱出现性等得 HodgeEig；
+最后以 KSBc、SpecConj、MemOp、
+OccOf 取得 KSHodge。
+故即使直接引用上述固定点公式，
+也不能删掉定群侧加权计数及
+自守迹识别。这两个恒等式及
+实际权一模型的投影性、光滑性、
+有限 étale 性和固定点横截性
+仍是 GeoOne 的必要前件。
+不以一般光滑射影 Hodge 有限维性
+推出所需自守 Galois 表示存在。
+
+\begin{proposition}\label{prop:tlift-absne-548}
+设 $(A,\mu_A),(B,\mu_B),(C,\mu_C)$
+为 $\sigma$ 有限测度空间，
+$f$ 在三重积测度上绝对可积。
+设 $H\subset B,K\subset C$ 可测，
+$0<\mu_B(H)<\infty$，
+$\mu_C(K)<\infty$。
+若逐点有
+\[
+ \int_A f(a,b,c)\,d\mu_A
+   =1_H(b)\kappa\,s(c)c_0(c),
+ \qquad \kappa\ne0,
+\]
+且 $r>0$、$s(c)c_0(c)=r$ 于 $K$，
+在补集有
+$|s(c)c_0(c)|\le r w(c)$，
+$w\ge0$ 可测，并满足
+\[
+ \int_{C\setminus K}w\,d\mu_C<\mu_C(K),
+\]
+则 $\int f\ne0$。
+\end{proposition}
+\begin{proof}
+Fubini 给部分积分可积，
+且对几乎每个 $b$，
+$c\mapsto1_H(b)\kappa s(c)c_0(c)$
+可积。因 $H$ 正测度，
+可在 $H$ 中选一个满足该性质的
+$b$，除以非零 $\kappa$ 得
+$s c_0$ 可积；这里不从形式上的
+迭代积分直接假设各因子可积。
+于是再用 Fubini 得
+\[
+ \int f=\mu_B(H)\kappa\int_C s c_0.
+\]
+在 $K$ 上积分为
+$r\mu_C(K)>0$；
+其余积分的模至多
+$r\int_{C\setminus K}w$
+而严格小于前者。
+反三角不等式给
+\[
+ \left|\int_C sc_0\right|
+ \ge r\left(\mu_C(K)
+     -\int_{C\setminus K}w\right)>0.
+\]
+再乘前面两个非零因子即得。
+若仅有几乎处处等式，结论同样
+成立，但须在 Fubini 的满测度集
+内选取 $b$。
+\end{proof}
+对应 BlockDeterminants/AbsNe.absNe。
+源将内积分表示为
+$1_H(b)\kappa s(c)c_0(c)$，
+并使用扩展非负实数的积分上界；
+以上在有限主项及严格尾界下
+写成通常实数形式。
+不能将严格不等式弱化为不大于，
+否则主项与尾项可能完全抵消。
+
+TPGNonVan.nonVan\_k 的真实作用
+是构造满足该命题的测试函数。
+非零自守向量在紧商上的矩阵系数
+$mc(g)$ 有
+$r=mc(1)>0$ 及 $|mc(g)|\le r$
+（Cauchy--Schwarz 与右平移
+不变 Haar 测度）。
+开有限水平稳定子给单位邻域 $N$；
+选有限位集 $S_0$ 使其外的
+整局部群包含于该稳定条件，
+再并入所有分歧位 $R$。
+Tail 选择更大的有限 $S$，
+使坏补集高度权积分严格小于
+整紧集测度，不能只取任意有限 $S$。
+对 $v\in S$ 取 BumpAny 的
+局部函数及开子群 $H_v$，
+其余用固定真空向量。
+由 Datum 给单位矩阵系数非零、
+支撑消去及外位因子分解，
+SchurStep 给非零无穷位系数
+$\kappa$。相应乘积群的 $H$
+为开且非空，Haar 测度正；
+由整紧集控制其测度有限。
+使用 Decomp 的同一群分解
+及 Haar 乘积分解，局部稳定性
+使 $mc$ 在整外位等于 $r$，
+补集满足 absNe 所需高度主控。
+故由 \ref{prop:tlift-absne-548}
+推出配对积分非零。
+
+TPGRallis.rallis\_k 的作用是
+反向把零 Theta 提升变成
+上述配对积分为零。
+具体谱参数 $s_0=(d-n)/2$，
+高度函数正，假定指数 $t_0$
+后的高度幂可积且
+$t_0<d/2$。
+对紧的复参数邻域用两侧实指数
+的和作为控制函数，故带
+$a(g)^{z-s_0}$ 的积分在
+$\Re z>s_0+t_0-d/2$ 全纯。
+Eisenstein 平坦截面配对与其
+在右侧收敛域一致，再用
+全纯恒等定理延至包含 $s_0$
+的实际连通分量。
+不能从右半平面一致直接跨越
+未排除的极点；源 hol、hE.disc
+和 far 是该延拓的必要前件。
+在 $s_0$ 处，Siegel--Weil、
+doubling、unfold0 给 Theta
+平方配对，零提升使其为0。
+两个 Haar/截面常数 $c,c'$
+均非零，故原积分为0，
+与 absNe 矛盾。
+此处 Rallis 的已知范数公式
+可以引用，但其非零化常数、
+收敛范围和临界情形的因子
+（源为 $1$ 或 $2$）必须匹配，
+不能默认任意提升非零。
+TPGTop.tLift\_of\_tools\_k
+再使用 brEx、hgtFst、realPair、
+liftAut、projEx、readLift 和 absIso，
+将非消失升级为 TLiftK 的
+实际表示读出。Tools 的 swFull、
+boxSec、dbl、stab2、cpt、basic、
+polSch、unfold0、pairEx、split、
+vacFix、acts、lie1、lie2 是
+实际供给，不是本命题的推论。
+尤其 Tail/BumpAny/Datum/SchurStep
+及 readLift 的真实几何入口
+仍待独立验收。
+
+\paragraph{ThetaIntegralsAgree 与 LocalMatching 的精确区别。}
+核读 BlockTheory/DivisorBase/WeilTensorModels
+的实际定义，不能与同名
+Statements/HeckeThetaIntegrals
+中的命题混用。
+LocalMatching 是对每个实际
+IsTriple 构造同一个 $R,R_f$，
+满足 IsRealMaps 与 IsFinMaps。
+ThetaIntegralsAgree 的第一项
+对每个 triple 给 Decay，
+并对每个 IsMatched 给
+OneConst 与 Coinv。
+OneConst 包含非零的第二侧积分、
+比例常数的唯一性和任意合适
+比例常数均非零。
+这里 Match 还包含有限纯张量和
+及趋近序列，在每个序列项上
+保持 PolMatch，而不是只比较
+任意相同的局部特征值。
+
+\begin{proposition}\label{prop:theta-step-scope-548}
+固定实际两组相匹配的几何记录，
+其比例常数为 $c,c_1$。
+若均满足 OneConst，
+则 StepBeta 的等式
+\[
+ u C S=1,\qquad cL=u c_1
+\]
+推出 $C,S,u,L$ 全部非零。
+StepAlpha 的等式
+$c=C S L c_1$ 亦推出
+$C,S,L$ 非零。
+但是仅有比例关系在零积分上
+成立不足以推出这些非零性。
+\end{proposition}
+\begin{proof}
+由 OneConst 得 $c,c_1\ne0$。
+第一条乘积为1，所以
+$u,C,S\ne0$；第二条右边非零，
+故 $cL\ne0$，从而 $L\ne0$。
+Alpha 同理由左边非零得
+右边每个因子非零。
+若匹配积分全为0，则
+$I=cI'$ 对任意 $c$ 成立，
+既不能确定唯一常数也不能
+排除 $c=0$。故不能省略
+OneConst 的实际非零见证。
+\end{proof}
+此处 $S=\mathrm{stepFac}$，
+$L$ 是相应不完全 Hecke L 值；
+Beta 的参数为
+$\lfloor(a-(b+2))/2\rfloor+1$，
+其中减法按自然数截断；
+Alpha 为
+$\lfloor(b+2-a')/2\rfloor$。
+两条方向相反，不能将一条
+直接反解作为另一条。
+比例中的三个单位符号
+$e_1,e_2,s\in\mathbb Z^\times$
+分别在两类全局 Step 断言内
+先于数域及几何对象选定，
+不可依每个局部位另选。
+本命题只标出非零性的逻辑依赖，
+不能以目标 L 值非零反向补
+OneConst，否则可能形成循环论证。
+
+实际 theoremK\_head2 通过
+modSt2、EisBL、SiegelWeilStd
+调用 closeSph。其必要叶按作用
+分为五组：球形与分歧位
+coinvariant/重数一/有限匹配；
+实位二阶 Lie 作用及 Fock 匹配；
+Weil 收敛、衰减、常数项和
+cuspidal annihilation；
+两个方向的局部锥积分分解；
+EndA/EndB 的全局端点递推。
+AgreeOfLeaves 的真实末端为
+agree\_of\_parts(KDecay,kConst,
+KCoinv,kBeta,kAlpha)
+与 matching\_of\_parts(kReal,kFin)。
+其中 kConst 与 kBeta/kAlpha
+不由局部重数一自动产生；
+实际 EndA/EndB、PolZero 与
+端点公式仍待核验。
+尤其须确认 PolZero 使用的
+HeckeLEntireAndNonzeroAtOne
+仅为已知在1的非零性，
+没有引入欲证的右半平面断言。
+本轮完成了真实结论范围和
+依赖入口核对，不声明 closeSph
+的全部叶已经数学验收。
+
+\paragraph{wire\_sel\_alt 到整除包的实际常数。}
+WireSel 以同一 SelectionBundle
+的实际 realization 取得
+tup\_all\_used、基底秩等式
+及 dcPt；用它们将 DivRows3G
+与 DcPtG 转成同一行记录上的
+DivRows3 与 RowsHoldDcPt3。
+随后调用 Wire4F.wire4F\_alt，
+不是由 TopShape 的结论反推
+存在性。固定族、$CH$ 后，
+DIVinN、DGamSize、DefRowsFAlt、
+SingleMap 分别给
+$(C_e,x_3),(C_d,x_4),(C,x_1),x_2$，
+其中 $C$ 为原行常数。
+设
+\[
+ c_0=c0F(F.Csz,F.Cc,F.CYL,F.Ct),
+ \quad c_e=ceF(C,C_e,2+9\max(C_d,0),c_0).
+\]
+源统一包常数为
+\[
+ C_{\rm pkg}=\max(0,50c_0+10,60c_e),
+\]
+阈值为
+\[
+ x_{\rm pkg}=\max(x_1,x_2,x_3,x_4,
+        x0F(\epsilon,F.Ct,F.Cc,CH,c_e)).
+\]
+注意此处 $C_{\rm pkg}$ 不等于
+原行常数 $C$，亦不等于
+RecBridge 最终预算常数。
+对每个 $x\ge x_{\rm pkg}$，
+用 primitive、separation、同一
+行记录 ra 的 covol、onto、
+lamLow、seeIso、miStar、fun0
+组装 CovolumeOntoIsometryConditions。
+其中 onto 和 fun0 仍用 DIVinN，
+lamLow 仍用 SingleMap。
+不能将满射与等距从同维数推出。
+F.Cc、F.Ct、F.CYL 的逐点
+识别及 F.L\_eps、F.L\_x
+将共同阈值传入 arithClause\_rec。
+gamma\_size\_of\_sizeData\_alt
+使用 $2+9\max(C_d,0)$ 的同一
+放大常数与有限 TU，
+供给 $\lambda_0,Sw,C_1,H,dg$
+及整除、ArithAt 记录。
+InpAtOf.inpAt\_of\_alt
+以 inEta3\_num、TieTwRec、
+真实基底秩和 LiftExponentAtTwisted，
+再从 what2 给每个 $u$ 的 RowsU，
+构造 DivInputs0R、ChainTie、
+FirstCols。
+PtKOfReal.ptK\_of\_real\_alt
+借 Q.zs、Q.s0、Q.s1、Q.col
+及 dcPt\_move 将包的实际行列
+识别至 DivisionKernelData，
+再调用 pkg\_of\_rowsK\_alt。
+由 $C_{\rm pkg}$ 定义直接
+满足三条数值前件，固定 $Cabs=2$，
+并由实际 SizeData 给 $La\ge0$。
+此包进入
+\ref{prop:topg-div-bridge-uniform-548}。
+仍需独立验证 DefRowsFAlt 的
+covol/onto/lamLow/seeIso、
+what2 的 RowsU 以及 arithClause\_rec
+的实际算术供给；
+上面的统一常数只在这些前件下成立。
+
+本轮明确两个最短剩余几何入口：
+整情形 chart 迹公式与群侧加权迹，
+以及 TLiftK 的真实局部测试函数和
+Theta 两向递推、列包的实际满射。
+不再重证有限分块迹、Fubini 主尾
+比较、比例非零和统一最大值。
+下一步优先核对 PolZero/EndA/EndB
+是否使用目标非消失、chart 迹公式
+是否可由精确经典定理覆盖，
+并检查真正的全局公理依赖。
+上述条件式重构不构成 GRH 证明。
