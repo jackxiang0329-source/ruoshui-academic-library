@@ -239,6 +239,153 @@ $\log x\le (2/\epsilon)x^{\epsilon/2}$ 吸收。
 强迹条件的实际几何来源仍未闭合，
 并且不得从 LargeX 单独推出 ErrWindows。
 
+
+\section{强迹预算的实际供给与主机惯性分类}
+\label{sec:strong-trace-host-594}
+本节对照固定源 \texttt{LossesSmallShares.linkCore}、
+\texttt{TopDensityNGeSixteen}、\texttt{QuadraticLogDerivCongr}
+及 \texttt{hostFactsS}，补足上一节留下的两处接口。
+以下所有族数据均属于同一个 $Fm$，不拼接不同主机的见证。
+
+\begin{proposition}\label{prop:trace-budget-594}
+固定 $\epsilon>0$、$H>0$。设在同一族全部充分大的 $x$ 上，
+\texttt{MatSF} 给每个 $i$ 的非负 $d_i,e_i$ 及 $\eta_{0i},\eta_{1i}$，
+满足（记 $E=\exp(-x^{\epsilon/8})$）
+\[
+ -1\le\eta_{0i}\le E,\quad \eta_{1i}\le E,\quad
+ \sqrt{d_i},\sqrt{e_i}\le E.
+\]
+则可统一选择
+\[
+ d_B=E^2,\quad e_B=2E^2,\quad
+ s=x^{-H},\quad \eta_B=5s+3\sqrt{d_B}.
+\]
+充分大的 $x$ 满足 $s\le1/20$、$d_B,e_B\le1/4$、
+$E\le s/2$、$2e_i\le e_B$，且
+\[
+ (3\sqrt{d_B}+4\sqrt{e_B})x^H\le1,\qquad
+ (\eta_B+4\sqrt{e_B})x^H\le6.
+\]
+若 $b>0,a\ge xb,n_T\ge1,K\ge6$，遂有
+\[
+ (\eta_B+4\sqrt{e_B})x^H b
+ \le 6b\le K x^\epsilon n_T a.
+\]
+\end{proposition}
+\begin{proof}
+取整数 $j>8(H+1)/\epsilon$。由指数级数
+$\exp(x^{\epsilon/8})\ge x^{j\epsilon/8}/j!$，故
+$E x^{H+1}\le j!x^{H+1-j\epsilon/8}\to0$。
+统一要求 $x\ge18$、$E x^{H+1}\le1$、$x^H\ge20$，
+即可得 $Ex^H\le1/18$ 及 $E\le s/18$。
+因 $x^H\ge1$，亦有 $E\le1/18$。
+各平方界由非负性和平方根定义得到。
+$3+4\sqrt2\le11$，故第一迹界至多 $11/18\le1$；
+加上 $5sx^H=5$ 得第二迹界。最后 $x\ge1$，
+故 $b\le n_Ta$ 及 $6\le Kx^\epsilon$，
+乘非负量即证。全部阈值在选择 $i$ 之前确定。
+\end{proof}
+源 \texttt{matRealF\_of} 正是取 $(d_B,e_B)=(E^2,2E^2)$；
+源 \texttt{frameF\_of} 将 $\eta_B$ 加上 $5x^{-H}$。
+上式只完成从统一矩阵小量到数值强迹界，不产生矩阵本身：
+\texttt{frameReal\_at\_of} 还要求 RRFull、NuFull、正秩、
+OneMapIntoCC、$htMap$ 界以及实际 Bessel 子块；
+\texttt{frame\_at\_of} 另需 LatF、ChosenProviso、ChosenCode。
+\texttt{linkCore} 中 $H=CH$，
+$K=\max(C_d,0)+C_c+C_s+C_1+C_l+6\ge6$。
+其 $n_T$ 正性来自 ChosenTT 的正密度及有限群阶正，
+不是预设任意有限集合非空。因而真实 \texttt{ErrWindows}
+的附加强迹不等式不必作为独立假设重复列出；
+但 \texttt{FrameF} 的几何存在性及 \texttt{ErrWindows0}
+其余字段须保留。弱版 $\eta_B,e_B\le1$ 的反例不适用于
+已经给出上述统一衰减的模型。
+
+\begin{proposition}\label{prop:ram-share-594}
+设 $T\ge b\ge3$、$r,f\ge0$（$f$ 为整数），
+$d=r(1-1/(T-1))^f$。则
+\[
+ 0\le r-d\le (2f/b)r.
+\]
+若在族上 $b=\exp(x^\epsilon)$、$f\le x^5$，
+则 $d_i^{\rm def}=2f_i/b$ 满足
+$\sqrt{d_i^{\rm def}}\le\exp(-x^{\epsilon/8})$
+对充分大的 $x$ 及全部 $i$ 成立。
+\end{proposition}
+\begin{proof}
+$u=1/(T-1)\in(0,1)$。恒等式
+$1-(1-u)^f=u\sum_{j=0}^{f-1}(1-u)^j\le fu$
+（$f=0$ 时空和），给出非负差及
+$r-d\le r f/(T-1)\le 2rf/b$。
+不需除以 $r$，故 $r=0$ 同样成立。
+对固定 $\epsilon>0$，$2x^5\le\exp(x^\epsilon/2)$ 最终成立
+（同上一命题的指数级数证明），且
+$x^\epsilon\ge4x^{\epsilon/8}$ 最终成立。
+于是
+$\sqrt{2f/b}\le\exp(-x^\epsilon/4)
+\le\exp(-x^{\epsilon/8})$。
+\end{proof}
+对应 \texttt{ramShare\_at\_of,ramShareF\_of}；
+$T\ge b$ 从 $T\ge b^{m/2},m\ge2$ 得到。
+实际 \texttt{RamRank\_at} 的秩等式仍需几何证明。
+\texttt{matKF\_of} 则用 LinkS 的对角及非对角 HS 界和
+LinkDIV 的 BesselId；$e_0<1$ 与正维数排除零展开常数。
+这些是 II、IV、V 板块共享的实质输入，不得把
+纯数值的指数吸收当作证明了 BesselId 或 Selmer。
+
+\begin{proposition}\label{prop:host-facts-594}
+在实际 \texttt{HostAx} 的算术条件下，令 $N=Qq d$、
+$S=\{p:p\text{ 素},p\mid Qq\}$，其中 $Q=QS>0$、
+$q,d$ 为不同素数、$2\mid Q$、$d\nmid Qq$、
+$d\equiv3\bmod4$。令
+$r:(\mathbb Z/N)^\times\to E_0\times A$ 为源 Artin
+映射的加法坐标，$\Phi$ 为第一符号坐标为零的子群，
+$c$ 为源 \texttt{sgc0}。
+则源 \texttt{HostFactsS} 的七项分类成立：
+$ d$ 素、$2,q\in S$、$d\notin S$；
+$p\notin S\cup\{d\}$ 时惯性为零；
+$p\in S$ 时惯性及指定 Frobenius 代表均落入 $\Phi$；
+$d$ 处惯性恰为 $\{0,c\}$。
+\end{proposition}
+\begin{proof}
+使用源 \texttt{arith} 的有限群定义。写
+$N=p^{v_p(N)}N_p$，$(p,N_p)=1$。
+CRT 给唯一单位 $w_p$，满足
+$w_p\equiv p\bmod N_p$、$w_p\equiv1\bmod p^{v_p(N)}$。
+局部单位群 $I_p^0=\ker((\mathbb Z/N)^\times\to
+(\mathbb Z/N_p)^\times)$，惯性为 $r(I_p^0)$，
+指定 Frobenius 为 $r(w_p)$。
+这些正是 \texttt{mem\_localUnits\_iff}、
+\texttt{frobUnit\_modEq} 所用定义（模1条件为空条件）。
+若 $p\nmid N$，则 $N_p=N$，所以 $I_p^0=\{1\}$。
+前四个素数集合条件由整数分解立即成立。
+若 $p\in S$，则 $p\ne d$，故 $d\mid N_p$。
+对 $u\in I_p^0$ 有 $u\equiv1\bmod d$，
+由 \texttt{HostAx.der.art\_ch}，
+第一符号的乘法值为 $(u/d)=1$，故 $r(u)\in\Phi$。
+同理 $w_p\equiv p\bmod d$。
+当 $p=2$，源 \texttt{jac\_two\_d} 给 $(2/d)=1$；
+当 $p$ 为奇素数时，因 $d\equiv3\bmod4$，
+二次互反律及 $(-1/p)$ 的符号相消，给
+$(p/d)=(-d/p)$。对 $p\mid Q$ 使用 \texttt{QS\_split}，
+对 $p=q$ 使用 \texttt{HostHyp} 的分裂条件，
+两者均给 $(-d/p)=1$。所以 $r(w_p)\in\Phi$。
+最后 $N_d=Qq$，故 $u\in I_d^0$ 等价于
+$u\equiv1\bmod Qq$。源 \texttt{HostAx.art\_d}
+规定此类单位的 Artin 值只能是恒等或 iod，
+在加法坐标中即 $0,c$。恒等显然出现。
+CRT 选 $u\equiv1\bmod Qq,\ u\equiv-1\bmod d$，
+它是模 $N$ 单位且在 $I_d^0$。
+其第一符号为 $(-1/d)=-1$，因此不可能是恒等，
+只能为 iod，故 $c$ 亦出现。
+\end{proof}
+源的最后集合是用等式逐点表述，不需另加惯性生成元。
+此命题恢复 \texttt{hostFactsS\_pf} 及
+$\operatorname{insert}(q,H.small)=\operatorname{primeFactors}(Qq)$
+下的 \texttt{hostFactsS}，所用经典 CRT 与二次互反律无 GRH 输入。
+它闭合的是给定 HostAx 的有限算术分类；HostAx 的全局构造、
+Artin 坐标与实际数域惯性对应（源 \texttt{extension\_data\_field}）
+仍须在 III、V 的源接口中核验，不能以此证明主机存在。
+
 \chapter{分式理想范数与局部取整误差}
 \label{ch:mu-round-prime-support-595}
 固定 Formalism/SharpRestriction/AdmissibleParameterJoins/
