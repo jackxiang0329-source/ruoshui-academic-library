@@ -2830,3 +2830,46 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | src/Formalism/LocalToGlobal/Divisibility/EigenvalueSumLeClosedOf.lean | 6530fe0d24df3accbbb9470368f5bebe8ff9babf |
 
 17个不同文件全文或关键段；404的三个猜测路径不计入。当前容器实际检查 xelatex/latexmk 存在，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128。既有 Actions 工作流不变，仅上传 artifacts；未取得本轮 PDF/log，不能认定编译通过或产物已推送。既有定时配置未改。下一轮优先真实 Core.j_cris.bdd、初始有理列与趋零族、II/V 的 boundBR 与 arithmetic_fixed_scale、全局证明项审计；不重复本轮内容。
+
+
+## v0.190 — WSeed 有理列、统一半径递推及 ArithAt 六字段（2026-11-25）
+
+基于 v0.189。原第541–548章正文 [e6d1d34](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e6d1d34d8dacb01be269485fbcc1e4a6343aa9d8)，系数范围订正 [5ae720f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5ae720f80857ab56255734c96d46ffc873bf5e0f)，实际递推 [5039cb6](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5039cb67bcb04bdc169862cf3fed159310a02169)，明确非零因子前提 [62b46f6](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/62b46f6f6c4d36c5a347760ce6ce7cc86e6019c7)，最终 blob b1d1282213480c0224953fc1c5c9e29405983ee6，新增正文块6973+1372字符及两处文字订正，180个唯一标签，保持8编号章。原第701–708章 [ca6faa8](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ca6faa8a225099ffd337254882525cdefcd25f1c)，blob ad93936eb6e61c7ae0f3f89902d5f26f8a876889，新增3695字符，161个唯一标签，保持8编号章。合计正文块12040字符（不含订正、分隔换行），11项主要数学桥；新增环境及引用检查通过，不增文件或编号章。
+
+- lem:bk-disc-small-adic-548：rho 圆盘范数≤(1/2)ell^{-n}rho^{degE*n} 时逐坐标前 degE*n 系数皆在 ell^n W(k)，故坐标在 (ell^n,X^{degE*n})⊂J^n；拓扑基有限逼近给 A 的 J^n 成员。补足 v0.189 的小范数到 J 进趋零。
+- prop:bk-rational-intersection-548：i_A(x)j(g)=i_A(y)j(f)，y,g 非零；选 c_i0(y)≠0，交叉相乘、标量圆盘整环消去 g，坐标分离得 ev(delta)x=ev(a)y。只证实际分式相交，不主张任意线性无交。
+- prop:bk-wseed-rational-columns-548：对 Wj(Z1)=i_A(Y1) 与 Wj(x)=i_A(y) 用伴随矩阵，逐列分式相交后取非零分母积，消 det Y1 得 ev(delta)y=Y1 ev(c)。初始 Y1,Z1 仍是独立输入。
+- prop:bk-disc-phi-unit-548：phi(E)=E^ell+ell v，|| (ell v)^{-1}E^ell ||=ell^{1-ell} 的上界<1；几何级数给单位。Frobenius 的 gauge 收缩延拓及 j Psi=Phi j 由稠密性，原 WSeed 方程右乘 phi(X) 得 a Phi(W)=W j(H)，a=ell^{c1+c2}phi(E)^N 为单位，H=X'F phi(X)，格的 Frobenius 稳定由显式原像 a^{-1}H Psi(x)。
+- thm:bk-disc-phi-bounded-548：r_n=rho0^{ell^{-n}}，逐行系数 J 进趋零与 V_i 圆盘趋零给 Z_j 的趋零；除 E^h 得提升及 C_n≤C prod r_a^{-degE*h}≤C rho0^{-degE*h/(ell−1)}，共同 ell^k 缩放后所有半径范数≤1。逐坐标系数令 r_n→1 得 S 整性；重组及小范数引理给共同分母和 J 进趋零。
+- prop:bk-null-descent-548：先固定目标 J^N，n=degE*N，再用 det Y 的模 ell^n 有界分母得 m，最后取 L≥m+n；施加 c_i0 后 X^m sigma∈(ell,X)^L+ell^n S，逐系数 j<n 得 sigma∈(ell,X)^n⊂J^N。已订正 j<n，避免只覆盖目标 N 的部分系数；不循环选参。
+- prop:bk-wseed-z-unit-548：det Z 整除 ell^{kd}c_i(tau^{2Nd})；有限坐标组合及 ell 可逆给 det Z 单位。若 v_i=Yev(sigma_i) 且有真实趋零族，则 S'=sum ev(sigma_i)b_i，YS'=ell^k tau^{2N}I；接此前有限高度和 preframe。
+- prop:bk-wseed-coeff-recurrence-548：在明确 tau 非零因子条件下，a Phi(W)=Wj(H)、WW'=tau^{2N}I 给 j(H)Phi(W')=a E^{2N}W'；作用连续坐标 L_j，再消单位 a 得 sum_i Phi(V_i)ev(c_j(phi(b_i)))=E^{2N}V_j。逐行 J 进趋零来自 TopBasis；V_i=Wj(c_i(W')) 趋零。由共同缩放 v_i、Z_i=ell^k c_i(W') 得 Wj(Z_i)=i_A(v_i)、sum_i v_i b_i=ell^k tau^{2N}I；整环完备与注入识别。实际圆盘非零因子/整环、初始 WSeed、Y1,Z1、Core.j_cris.bdd 保留，不将条件式桥计为无条件供给。
+- prop:arith-fixed-reindex-708：e_J、e_Z 两个不同列等价均换元至 1..m；ZscFix3 将 Ch 损失移入 l6m 且 l6u=0，eig6 与 l3 主项按实际固定尺度为等式。
+- prop:arith-error-budget-708：U=x^eps(B0+Nc)，El3=mC l3u≤CmU，E1 和为 CmU，E2 和≤(c13+cD)mU，LG≤cGmU，1≤mU；ce≥2C+cG+c13+cD+1 吸收全部误差。两个 C 来源不同。
+- prop:arith-six-fields-708：在实际数值记录下逐项组装 eig6、hG0、l3、q、la_le、C0≥28，Q=max(1,B+hh+28la)，de=8fr/min g_i，3deQ≤1 由宿主界。真实 boundBR 定义经源搜索复核，等于 sum l3 +2FoOfR+LG+sum(E1+E2)+1；前两命题给 boundBR_le_closed 的主项及误差接合。ArithAt 是数值六字段，不是整除定理；DivisionInputsWithoutNorm.ofRows 仍需要 Nu_lat、sg_fin、Xc/X0单位、ch、hn、nP、CBData、nKcb、h11、dg_pos/dvd 等真实输入。numFacts_rec 的底层界、hd 与实际整除后续未验收。
+- 终端审计：回读既有 audit/TerminalDeps.lean blob 3727dd2674bc5429a759dc19f80bb84dd8cea1a0，确认五根、类型/定义/定理/opaque、归纳元数据与 recursor、未解析项和 #print axioms。未运行，不存在本轮 proof-term 输出。第211章 SchwartzBruhatConvergence 反例仍未隔离；零文本命中不构成隔离证明。
+- 五板块：I 仅逻辑归约；II/V 的 ArithAt 数值接合推进，FoldOK、FinXC、LinkDIVt、MainX 及真实行列供给未闭；III/IV 的 WSeed 递推与有限高度桥推进，Seed 实际存在、GeoOne、Row0b、VWin 未闭。H 未无条件证明。
+
+### 固定上游实际读取（完整路径相对于仓库根目录）
+
+| 路径 | blob |
+|---|---|
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodsRationalInColumns.lean | a6aeeb7595013c5caa48a4bf48ffbd6aec0f0ed9 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBoundedSemistablePeriodsNullFamily.lean | 631ecca1063f11f08b43607d1b2d58952caf9891 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/NullPowerSeriesOfNullAinfMul.lean | e069fc38a85cc20e8565a53030c9bfbbe7b5dd5e |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodSpanFrobeniusStable.lean | 41ca61197d4f6790ab380ca6049fe4391c5260d8 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableDiscPeriodBasisIsUnit.lean | e6069f8f19adf66df8966c8bdc411e9e79e6be83 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsClosedDiscExtensionOfPowDvd.lean | 40c3beb30f68b85c5ea07a50266dd0b71d871ae4 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AinfClosedDiscLinearDisjointOverPowerSeries.lean | bcaef1cbeb58608b04c56c1d37963f0cc731834c |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsUnitClosedDiscFrobeniusEisenstein.lean | f18085ef20045e7c78fb64019ed8dae75b2ae827 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBoundedOfPhiEquationDisc.lean | 3e28b13aed93abc4b72b56e3c37106586b3cc3ea |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/FrobeniusMatrixRelationDiscrete.lean | a854470a02bf4b6a7559bf385c864bfd57796783 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsPhiContractionDiscStep.lean | 12ca103b0d39dbca930df62f5e8fa3957428f751 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBaseEqOfClosedDiscExtendsNormLeOne.lean | 5c9e0bc872c55ce7853928a98490bf104e7038c1 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/MemBreuilKisinIdealPowOfNormLe.lean | 5a9ac49b7ee88e20be119d5240c68fc527a81468 |
+| src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableDiscCoefficientRecurrence.lean | e9dab58de33db12ee0e1969e85a2a302dd1dd74a |
+| src/Formalism/LocalToGlobal/Divisibility/EigenvalueSumLeClosedOf.lean | 6530fe0d24df3accbbb9470368f5bebe8ff9babf |
+| src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEightAlt.lean | c4befccf190b1a8bf7a95a197e44ebaf803650ed |
+| src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean | 9a65905721974e6b41a5c0c4e85e116a297f576c |
+
+17 个不同上游文件全文或关键段读取，另回读已有 TerminalDeps 脚本。实际容器命令确认 /usr/bin/xelatex、/usr/bin/latexmk 存在，command -v lean 无输出，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128。未取得实际 PDF/log，未推送编译产物，不改既有工作流或定时配置。下一轮优先真实初始周期列、圆盘非零因子、Core.j_cris.bdd、逐字 h11/hd 与 GeoOne 供给，避免重做本轮代数。 
