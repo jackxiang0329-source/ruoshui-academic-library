@@ -1794,3 +1794,27 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 五板块：I 经典终端归约保持；II/V 折叠、绝对收敛、L²、内积接口条件式接合；III Row/Galois、IV VWin/Selmer 尚未闭合。下一轮优先实际 KsetSplit、UnipotentConjugateInLevel、RatLevi、PsiProd、SCompact、LatCount/TauTrans 及 FoldReadyX 的供给，再核对 FundBridge 与 Rph/Re 作为 L² 卷积算子的识别。禁止将六项桥梁定理视作全链无条件闭合。第211章反例隔离、Lean 内核重放与独立复核仍待完成。不能由章节数或历史批次估计最终数学闭合日期。
 
 构建边界：本地虽有 XeLaTeX/latexmk，但 git ls-remote 因 GitHub DNS 无法解析失败，未获得完整工程。现有 Actions 工作流按 push 构建并上传 PDF/log artifact；不自动提交 PDF 至分支。本轮不创建新 PDF 路径、不冒称编译成功。原每小时任务不修改。
+
+## v0.163 — 实际旗标 Levi 分解、角色乘积与有限位整性（2026-11-25）
+
+基线 `586665fec0687ce849044a31f6e52dff11bb9718`，原第708章新增6项结果、6775个字符，不新增文件、编号章。正文提交 [a3ae59d](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a3ae59de9d778ccfc4a2d74936e4e2f6d8a6e998)，回读 blob `4366986c55c4dcf3ab7467dae02b959049f2078f`，8章、114个唯一标签，新增环境配对、引用检查通过。
+
+- fold-rational-levi：真实双曲分解 U⊕M⊕Y，U⊥/U 上诱导 B，Bz=z；h_s=diag(1,B,1)，n=s h_s⁻¹。唯一、定义在 F 上，保留有限位基变换，不把非零 adele 当单位。接 RatLevi。
+- fold-unipotent-roots：过滤降低、根坐标 C_a(nn')=C_a(n)+C_a(n')、H 共轭不变，接 NfinGroup/NfinConj。
+- fold-psi-product：精确 c=g⁻¹∑h_E(f_a,A t_a)，两类坐标运输与 psiEf_rat 得 PsiProd；保留源复共轭之和，未由可加性单独推单位模。
+- fold-kset-split：第704章格保持中间投影 p_M 在有限位实际识别下，从 nh 保格及逆推出 h,n 保格；无需自由格。
+- fold-level-local-congruence：在局部配对整性及参考向量同余成立时，证明 K2cong 三条件、根和同余和 bw_dual 相邻项消失；全局 UnipotentConjugateInLevel 仍待核对远离水平素位整性及 InAt/mL 的真实识别。
+- fold-scompact-assembly：实际 adele 点与拓扑识别条件下，正定实处酉群无分裂环面、无 F-有理字符，引用经典 Godement 紧性判据及幺幂商紧性，经 S=N⋊H 的两次有理分解构造紧覆盖。非独立重证约化理论。
+
+固定上游 7cbf7a0，路径相对于 src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals：
+| 文件 | blob |
+|---|---|
+| HidaSetting.lean | 7f21195438209fd7fc4d0b081fe53297f07fb9c4 |
+| PoincareInHH.lean | 7bf59cba2a1bbcb1c81a5182c4155de354f9def4 |
+| UnitaryHaarProducts/InHHAlg.lean | a0818d20735e89ef490514da89a899443b6e90f1 |
+| UnitaryHaarProducts/ConcreteLevelAdelicSubset.lean | cb515ff8f9b9602e89b8225f2296457b4cef89ad |
+| UnitaryHaarProducts/SettingBlocks.lean | ff54210e9b0112d1adc89da920cf80c019f7ee31 |
+
+五板块仍为0/5整体无条件闭合；I 经典终端归约保持，II/V 算术供给的纸面接口推进，III Row/Galois、IV VWin/Selmer 保留独立义务。不能按新增引理数量外推日期。优先完成实际有限位角色差整性、拓扑识别及 LatCount/TauTrans，再核对 FoldOK、InHH、TopG 传递链。第211章反例隔离、Lean 内核重放及独立复核仍待完成。
+
+构建：本轮实际检测 xelatex、latexmk 存在；git ls-remote 报 Could not resolve host: github.com，未取得完整工程，未编译 PDF。现有 grh-closure-tex.yml 配置保留，按 push 构建并上传 artifact，不自动提交二进制到分支；没有新增 PDF 路径，不宣称编译成功。原每小时任务未修改。
