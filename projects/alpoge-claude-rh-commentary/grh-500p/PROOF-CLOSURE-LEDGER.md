@@ -2391,3 +2391,45 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 共22个文件实际读取全文或关键段落。经典 Tate–Sen、de Rham 到 Hodge–Tate 比较直接引用，非标准源模型识别单独保留。I 仅逻辑归约完成，II–V 未整体闭合，终端 H 未由中文稿无条件证明。第211章证明项隔离、独立 Lean 内核重放未执行。
 
 编译实测：xelatex、latexmk 在 /usr/bin；/mnt/data 无完整工程；git ls-remote 本仓库 DNS 失败（128）。未完成全文编译或 PDF/log 推送，不新增文件，不修改现有工作流及定时配置。
+
+## v0.179 — WtLacEx、StepSt 与统一同余逼近（2026-11-25）
+
+基线 44d5c3b628e718a85a02b7701c8bf5f1e6723252。原第541–548章正文 [47c512e](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/47c512ead99d9af02d5be25bfa5781f0e300d675)，blob e19ca77c7ebe271873c6d26a28f12fd7f3908df9，新增7733字符，原8编号章、96个唯一标签。未新增文件及编号章。
+
+- prop:wt-gap-robust-548：b=a+1，lambda_i=−Nb^i+delta_i，|delta_i|≤D，j_i=i−lambda_i 严格递增；j_(i+1)−j0−a(j_i−j0)≥Na+1−(a−1)i−2aD>0。N>(a+1)(2D+a)。实际 TopOf 先由 FamEx 得与 nu 无关的 d,M，再取 N=(a+1)(4d+a)+1，D=2d；FamWt 的相邻前缀和差给 2d。实际 WtBd/FamSum 供给仍待核验。
+- thm:eigen-uniform-poly-548：全评估非扩张的 T_j 在有限共同本征向量和的误差上作用，单项式任意有序积、整数系数范数≤1、超度量和给所有 P 的同一误差；c_eta=−sum_{eta_i=eta}ev_x0(v_i)/ev_x0(v0)，归一化分母范数1，系数不依赖 P；不要求全空间算子交换或有限维。ToPolyX 先取 R=max(1,R0) 再取 Dense 误差 eps/R，PartFacts 分解 G，ActsBy 给本征系统。真实 Loc.frame、Dense、PartFacts 仍独立。
+- lem:delta-uniform-near-548：矩阵及逆矩阵整，det 为单位；整数多项式在整点的超度量 Lipschitz 常数≤1，任意整数幂 |u^m−1|≤|u−1|（含负幂）。delta_nu=det^detShift p_nu，其中 extremal(I)=1，故误差与 nu 无关。
+- prop:padic-compact-separate-548：不交紧集距离正，有限球覆盖；对坐标差的紧并 Y，以按范数升序的中心 c 乘 (1−x/c)^n，保留之前球的误差并压低当前球，近零球保持近1，Y 上范数≤1；q_a=prod_j p(z_j−a_j)，q=1−prod_a(1−q_a) 得紧集分离。无需赋值域完备或局部紧。Pieces 的近单位开子群与指定开子群相交，包含 ker phi，有限陪集矩阵像不交紧，由此取得插值多项式。多项式系数在域中，不混同 PolyApprox 整数测试。
+- FamEx 实际：NeatLev/EllC/Twist/TwistBd/Kap0/Pieces/DeltaNear/FamOf；kappa=(iota j)∘cLoc(v')，M(g)=cEmb(tau,g)^−1 kappa(g)，n(g)=phi(ell g)M(g)^−1；先取 TwistBd 的 R，Pieces 误差 eps/R；对 q0 主项 P_q0、delta_nu 均近1，其余 P_q 近0，乘 F_q 后统一误差≤eps。真正 FamOf 的族构造和独立 d 未证。
+- FamProj/FamWt/TopOf：有限维值域、SumRep 的独立子空间族、分量投影只在直和上与右平移交换；评估张成有限维对偶，保持圆群频率。实际 F^t_V(v)(g)=F_V(M(g),M(g))(v)(g)，算子支撑远离 w0,v' 给 M(gh)=M(g)，于是共同本征逼近及稳健 GapWt 传递。仅条件式重构 WtLacEx。
+- StepSt：先取得 WtLacEx 的 mu，再固定 mu 取 smoothAt 的 N、m0 使 |l|^m0<eps；EllSt 给 m≥m0、J⊂N 及类型测试，levFacts 与 tyStep 给误差 |l|^m 的 TyEll Dense；ToPolyX、intL_congr 保持同一算子与系统，combine 截除多项式1，保留 GapWt 及权重远离不变。EllSt/tyStep/Loc.frame/PartFacts 尚待验收。
+- prop:dgen-nonzero-548：三组因子 X_i^c−X_j^c、X_iX_k−X_j²（j≠i,k，允许 i=k）、prod X_i^m_i−prod X_i（sum m=a，m 非全1），不同单项式故非零，整环有限积非零；非零值给全部禁式及唯一乘积，整体非零缩放保持。不能从 DGen 非零推实际 denseGen。
+
+### 固定上游实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/LadicWeightEmbeddingOverPlace.lean | 27b0e6abc40fbf2fdefe4b7899b906a1fb4f4f01 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/TopOf.lean | 92ee0ec3e40fe0160a09d6aa28fb0041e7c6a66a |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CongruenceOddLevel/WtDefs.lean | 4898c226592de9be9b8ce62a1c687864065f662b |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SeparatingAlgebras/ToPolyX.lean | 21de9e08937c1b644f72f47d6da8d66fafd3a9a5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CongruenceOddLevel/LacunaryBaseWeightAntitone.lean | 5fd8dddbdbc84244460d2296a8c7b512587b16db |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/FamExOf.lean | cb979d351bb451c1203d7055c1fc267e9096f221 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/FamProj.lean | 4b18b6211c962408bc9e4f9fa0f7425d29e8da23 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/FamSum.lean | a8e10e90c499063584ef6a5df9c07d694d63f08f |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CongruenceOddLevel/NotApartOfOverPair.lean | 1bd4938fc0cc75b7d0b22d587485ec57e6bc4e51 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/DeltaNearH.lean | 4733592ecfcdbb09e49472d44ebf123d89575e1b |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/FamOffHolds.lean | ce8d7d92f6dbccfc5d29a0434aaa4e9328f92755 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/LadicWeightAtEmbeddingOverPlace.lean | 2ed68a0b5faacd251b8ad8ba926eba5a0773c004 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/Pieces.lean | 4ba09cb948a4d11e621b8c294cb82f1351fcedc2 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/NearSub.lean | 69a1573f7d062ef815e32afff9381a9099551924 |
+| Development/AbelianVarietyTheory/Proofs/SatakeParameters/EigenvectorSmallSubFiniteEigenApproxInequalityStatement.lean | 078d61947e034f2b72e31a582148e2b8d7fdaf94 |
+| Development/AbelianVarietyTheory/Proofs/SatakeParameters/EigenvectorSmallSubFiniteEigenApproxInequality.lean | f083a0f359ffadd2cc467b3054985100a16fb57a |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/SepPoly.lean | 8032fd4ef4092960d4f39beef907eb27160cbccc |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/KaplOf.lean | c247870e47c05ceb7c852d80a266ff826fc38f7d |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/WeightCharacters/KaplFin.lean | d692ed5e6f2cb5ce33f1cbe6e65e7d6477970e3c |
+| Development/AbelianVarietyTheory/Definitions/GaloisGeometry/LimWPhi.lean | c0dfe821f546e7a2016a32872f1511fa64f800b1 |
+
+20个文件实际读取全文或关键段落；WtBd.lean 路径404，不计入。后续优先定位 wtBd_of、FamOf、EllSt/tyStep、ClosedAtL/ClosedTr，不重复插值代数。I仅逻辑归约完成，II–V未整体闭合，终端H未由中文稿无条件证明；未独立 Lean 重放及第211章隔离。
+
+编译实测：xelatex、latexmk 在 /usr/bin，/mnt/data 无完整工程，git ls-remote 本仓库 DNS 失败（128）。已读现有 .github/workflows/grh-closure-tex.yml：push/dispatch，main/closure-main 双入口，contents: read，上传 Actions PDF/log 产物而不提交至主分支。本轮不改工作流或定时配置；未完成全文编译或 PDF/log 推送。
