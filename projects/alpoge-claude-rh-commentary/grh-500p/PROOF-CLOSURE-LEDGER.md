@@ -3009,3 +3009,50 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/FramesTildeGammaValues.lean | 2dd08271cc2b972c047456ffb542057acc04005a |
 
 11个不同上游文件全文或关键段，另搜索定位下游调用。实际容器检测 xelatex、latexmk 存在，lean 无路径，/mnt/data 无完整工程，git ls-remote DNS Could not resolve host: github.com，退出128；本轮未取得 PDF/log，未提交编译产物，未修改工作流或定时配置。下一轮优先 WSeed 实际比较、classSum、实际矩阵步及 GeoOne/终端依赖，不重复上述已写出代数。
+
+
+## v0.194 — 晶体 Seed 实际矩阵、Lefschetz 接口与类和等距（2026-11-25）
+
+基于 v0.193。第541–548章 [954b96b](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/954b96b1288de224084184a52d2673a2a0aa7a3d)，blob 1c9cab850ac929707ac5afe5215db996000ec7d8，新增5336字符、205个唯一标签、8编号章。第701–708章 [6266d2f](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6266d2f06f86b95621033557e063931b063433c6)，blob 7aa86ad00a42d4a95fa1a76eee82b671442b3a00，新增3993字符、179个唯一标签、8编号章。合计9329字符、8项主要数学桥，新增环境配对与内部引用静态检查通过。新增文件/编号章为0。
+
+- prop:bk-invariant-matrix-548：对真实晶体表示直接引用 Fontaine 比较同构 Dcris(V)⊗K0 Bcris≃V⊗Qell Bcris，以稳定满格基取坐标得 U、U'=U^{-1}；rho(g)g(U)=U。A0=U'phi(U)，A0^{-1}=phi(U')U；phi 与 Galois 交换且 rho 固定，二者不变；经典 Bcris^{G_K}=K0 给系数域，取共同分母 F=ell^{c1}A0、F'=ell^{c'}A0^{-1}，c3=c1+c'。源从不变列张成和 RatioInvariantInK0 构造基，中文直接引用标准比较而不重复。真实 LocTied/Fits 同构与作用识别仍须保持，晶体假设不可省。
+- prop:bk-log-disc-unit-548：m=i_A([eps]−1)∈theta 核，临界圆盘范数≤ell^{-1}；ell=2 时 delta=eps^{1/2} 的 untilt 为−1，[delta]+1 与其减2 的范数均≤1/2，乘积给 ||m||≤1/4。故 ||m||≤1/3，||m^k/(k+1)||≤(2/3)^k；v=1+sum(-m)^k/(k+1) 为单位。Core.t_log 的 ell 进逼近经有界 gamma 识别极限 gamma(t)=mv。真实 IsPer 及本原相容圆分系 Teichmuller 差相伴性给 gamma(t)=mu e a，e=i_S(E)、a=i_A(tau)。相伴性来自实际相互整除，不从范数相等推出。
+- prop:bk-seed-matrix-assembly-548：实际 GX=e^{2N}w、X'G'=e^{2N}w' 由 filtration 下降；XX'=ell^{c2}e^{2N}I、GG'=(mu ea)^{2N}I，消去 e 得 wX'=ell^{c2}G、ww'=ell^{c2}mu^{2N}a^{2N}I。W=mu^{-N}w、W'=ell^{-c2}mu^{-N}w'，WW'=a^{2N}I、V=WX'=ell^{c2}mu^{-N}G。将原 Frobenius/Galois 方程代入，利用 Phi(a)=ea，得 ell^{c1}Phi(V)=Phi(e)^N VF、(ea)^N rho(g)g(V)=g(ea)^NV。原 gamma 与圆盘作用相容、实际 fits/Hodge/noPole/IsPer/filtration 同一对象仍需核验。实际 exists_frame_sst 的晶体支为 crys_seed→exists_trivial_cocycle_crystalline_period_data，非晶体支为 exists_semistable_lattice_periods_acris→semistableSeed_of_acris_periods；本轮不把晶体支接合当作后一支 WSeed 已存在。
+- prop:geo-lefschetz-clopen-548：明确 smooth projective、有限 etale、有限重合点 F、实际切矩阵及 det(I−A_y)≠0，直接引用经典全纯 Lefschetz 重合点公式；外幂迹为 det(I+TA) 系数。有限开闭 Z_j、Y_jk 分块，迹仅取对角块，重合点唯一归属 Y_jj，局部矩阵不变。源 integral 版本另调用 chart-lift/Cech 微分比较。本轮只覆盖 weight_one_geometric_realization 所需公式的经典接口，不宣称真实模空间、非退化性、HodgeEig/GroupTop 目标谱或 GeoOne 已供给。
+- prop:arith-orbit-mass-708：H⊂G 有限指数、稳定子有限、轨道商有限。固定 Gx，H 轨道对应 H\G/G_x；G_x 在 H\G 上右作用，轨道大小 |G_x|/|H_gx|，求和为指数，乘 G 不变函数并除 |G_x|，得主层类和为 level 类和乘指数（方向明确）。
+- prop:arith-level-index-708：真实第一对角块 beta 的核为 principal 层，指定素位 diag(p_v,I) 给任意 p∈P.grp 原像，其他素位及另一积因子取单位；第一同构定理得 [G:H]=|P.grp|。实际 rowSG、HPar、rowTyKK 识别为必要输入。实际 F'∈level EqFun 且 pairAt_rho/row_act_rat 保度量，故轨道权函数 G 不变。
+- prop:arith-classsum-frame-eq-708：真实 E_L P_L v_E=v_E，HV^sigma=c^{-1}(v_E^sigma)^*H^sigma v_E^sigma，(X0^{-1})^*X0^{-1}=HV^sigma。restriction 坐标化为 v_E F，principal Gram=x^*H^sigma x，除 c 后恰等于 ||X0^{-1}sigma(F)||²。源实际得等式后取 le。good_part_hermitian_spec 的 cmMax 保证共轭转置通过嵌入，BlockDat.lf_lvl_vE 与 CSD 有理基/Gram 公式必须为真实输入；接 EvIpAtLeNormAtSq 的 zOfRow 识别，不声称任意星运算与嵌入相容。
+- prop:arith-matrix-step-absorb-708：U≥0、CK=C1+Cc+Ci+Cy；实际 liftBound L_j≥kb_j+2(Cc+Ci+Cy)U。普通步指数损失 2Ci+2Cc≤2(Cc+Ci+Cy)，末耦合 Ci+4Cc+2Cy≤4(Cc+Ci+Cy)，两项余量吸收；非负平方范数保持方向。实际 C1、Cd、类数、指标、YbSet、有限数据与 ChainKernelBound、coefficientGram 仍待验收。不能从数值吸收推出真实 kernel 估计。
+- 五板块：I 仅逻辑归约；II/V 类和等距及实际矩阵步常数接合，剩余真实有限数据、kernel、FoldOK、MainX、hDIV/InEta、最终整除；III/IV 晶体 Seed 归一及 GeoOne 经典公式接口推进，非晶体半稳定 WSeed、真实比较/几何供给、Row0b、VWin 仍未闭。H 未无条件证明。第211章反例证明项隔离与独立 Lean 内核重放未完成。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsCrystallineLatticePeriodsOnDisc.lean | 296c6fafe28cfb4c42cec78414fc497e358ba528 |
+| AbelianVarietyTheory/Proofs/DivisorProofs/ClassSumLeFrameNormSqGoodPart.lean | 88bc4225811fcd9c983e64c457099c370c919775 |
+| AbelianVarietyTheory/Proofs/SatakeParameters/LefschetzFixedPointFiniteEtaleCorrespondence.lean | aac9adb87289e23b0695ccf0307535f9a9f91713 |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence.lean | e8dda5d174faa367dd7e786b98a5a68308efc83d |
+| AbelianVarietyTheory/Proofs/DivisorProofs/GoodPartLevelFormInfinitePlaceEqClassSum.lean | 0f92ad5619080ea6eb598d9df640f53b28ab2a29 |
+| AbelianVarietyTheory/Proofs/DivisorProofs/LevelIdempotentMulLevelProjMulGoodPartEq.lean | c7949f88b75894c910272325d68ae5a80f568c95 |
+| AbelianVarietyTheory/Proofs/DivisorProofs/ClassSumMetricEqGramAtInfinitePlace.lean | a40d755723b55fea5312b16587067dbfe2cec653 |
+| AbelianVarietyTheory/Proofs/DivisorProofs/ClassSumPrincipalLevelEqCardMulClassSum.lean | 7b23d603dac0b395ab28f23431a0bc754ad2d0e1 |
+| AbelianVarietyTheory/Proofs/DivisorProofs/OrbitMassFormulaFiniteIndexSubgroup.lean | 66146947368fb386e6485be2b69ba7fd5cd05768 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/CrystallineLatticeDiscPeriodDataOfAcrisPeriods.lean | 1dcb4721c0e93143c3a4f8eba5aed2bdc0b0a4fe |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsInvertibleInvariantPeriodMatrixBcris.lean | f5e647bd8deedafc26624d6ef8a7218ded3c2afa |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/CrystallineLatticeBasisSpanInvariants.lean | 0dc5b5d6f67498923565471ae8715fbf3faf467c |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/HolomorphicLefschetzFiniteEtaleCorrespondence.lean | 5e48d68bd19325dec671134153387ad2e5a2f274 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/RatioInvariantInK0.lean | 6c04b2dd9888ff35c58f41cbc92b9346f4b2b963 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/DcrisSpanTensorBcrisRat.lean | a1a3fa423e6a961f037d1bfa83a5e3a9b6ef9207 |
+| AutomorphicArithmetic/Foundations/EtaleClopenDescent/HolomorphicLefschetzFiniteEtaleIntegral.lean | 9667312963099c67e466867e2db55d65d9bd853c |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/AcrisLogTeichmullerAssociatedSubOneOnDisc.lean | 86856b9aaded18aeaf2e6585476b6e39b3e1e2d6 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/TeichmullerTiltMinusOneAssociated.lean | 51946e0d14ce6be69bbd237e1ccdce69a051216b |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsFrobeniusMatrixCrystallineModuleOverWitt.lean | dcbeb8671465d79ea2b7e1e8b614e5b011b564a0 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/PeriodRingCoreCrystallineDeRhamInvariants.lean | ad807882d99e97567e355db64f2bb0ce94cf6552 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/NormTeichmullerTiltMinusOneLe.lean | 74a3bb75d08d763cd4ffa94d936355e6d0e4fce9 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/MemMaxUnramifiedOfCrystallineRatio.lean | ef7b41e3a10d352623c7dc82775a5a705df5588c |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsBreuilKisinFrameSemistableBoundedJumps.lean | 2c3fae97c61580219efbce22d3a2b3e56288732c |
+| AbelianVarietyTheory/Proofs/DivisorProofs/RowLevelPrincipalFirstBlockIndexEqCard.lean | f5d74cae96000fa39d592a85ccf713bf5aba7ef6 |
+| AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/NormsMatrixStepsCoupledFactorBoundedAnyLevelPrim.lean | f1885729a301c5a9ff0d9583bdbeb158ab4cce2a |
+
+25个不同上游源文件全文或关键段。实际运行容器检测：/usr/bin/xelatex、/usr/bin/latexmk 存在，lean 无路径，/mnt/data 空；git ls-remote DNS Could not resolve host: github.com，退出128。回读现有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，push 路径匹配、contents:read、仅上传 artifacts。查询 6266d2f 的 PR workflow 列表为空，不代表 push 编译结果；没有取得 PDF/log 或推送编译产物。未改工作流或定时配置。下一轮集中在非晶体 WSeed 实际供给、真实 ChainKernelBound/有限数据、GeoOne 目标谱与终端内核依赖；不重复已重构的统一分母、残余下降及类和代数。
