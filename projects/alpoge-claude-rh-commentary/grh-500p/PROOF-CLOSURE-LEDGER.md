@@ -1215,3 +1215,31 @@ lem:flag-step-700 对照实际 LieN、DPsi 和 Relevant 三个定义，从斜 He
 五板块状态：I 经典输入下终端归约保持；II、V 共享的 CplxNF 正规形义务已给完整纸面证明，KppOff 其余真实几何与积分输入未消除；II TopG、III Row、IV VWin、V Theta/Green 整体仍未闭合。下一轮优先核验 RHaarRel0、ShiftCore、FixNormC 的真实轨道积分换元，继而 PairsDegCutC 及同一族 S30/A30 计数；不重复正规形或 Schur 代数。第211章反例完整依赖隔离仍待审计。
 
 实际核验：实时 HEAD、台账、main.tex、原章和上列六个固定源文件读取；新增节审计分支回读，8章不变，16标签唯一、新引用目标及环境配对检查通过。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环审计、独立专家复核。封面仍为历史 v0.120；原每小时任务未修改。GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段34（v0.149）：轨道群正规化、紧因子分解、Haar 换元与有理逼近
+
+基线 53dc5881470762404e513d81e77692e00b9b6c36。第700章原位新增七项数学结果及协变分支合稿，文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex，blob 2cf4400acbc791d9d42a23c6883eb206830489fe，提交 d52ace23d2ecef19ccaf4618965c4387b1183ff3。原章数不变，不增文件，main.tex 不变。
+
+| 本轮实际读取的固定源（7cbf7a0c32fca1badf05931879a37c3f8a2b03b4） | blob |
+|---|---|
+| FixedDecomposition.lean | fc9dcbb39dd931eb68dfa7b03b2f9033349a02cb |
+| CovariantRepresentation.lean | 54070e52dae5a5ff61c082239b2847ef9d386c93 |
+| ShiftCore.lean | 458d18e0b23a4f9e3fd1cd5c2c0d2526488b9c2c |
+| NinfConjIff.lean | 023c390dda05aeec97ac0689f750e9835ad1de20 |
+| HaarRelevantTerms.lean | 560deffbd0552ec5047d4614097d1448900f68af |
+| CountableConjSub.lean | dddeaf181e528f09bf6f5d1f16ac0eedb8cd9f76 |
+| HaarPushforward.lean | de0f18a00253d3038132ffe1b7d221ed5d6a04fb |
+| MapConjOfBounded.lean | 11f53c752f0b1044d28f336c12ef49ee05673eef |
+| NilradicalLatticeZMemSpan.lean | 13367dd1415a215d8d0c46f8b0219ff0bd0b47ce |
+| RCocompactPfMain.lean | 6205b2b5e71b37f22b1dcfb9b6fc43a4dbe54d93 |
+| LsSetresAvgW.lean | 6ad8227542217751744b09338b9c4ef1156e491c |
+| RCocompactPf.lean | 7cba141c9c34b08943451998b49a502eebf96bf4 |
+
+prop:fixnorm-700 直接从 InN 三条件和 RatLink 证明共同固定子正规化轨道群 R，及实际无限位闭性；prop:fixdec-700 复用 v0.148 正规形和真实双曲框，从 S^perp=L⊕I 分解 h=kn，k 为紧酉因子、n 属 R，证明 (n−1)I^perp⊂I；lem:orbit-haar-700 由闭离散余紧格子的可测基本域与右平移证明双侧 Haar/反演不变，利用正负整数幂的同一紧界证明紧因子的共轭比例为1。thm:shift-core-700 不假定 h 正规化 Γ：以 ν(Ω) 的有限严格正值、两纤维质量相等、Tonelli 和 Fubini 证明 h^{-1}Ω 的可积性及积分等式，覆盖全局几乎处处可测版本。thm:avg-core-700 用 Γ\R 上字符积分和双重积分证明非平凡组合字符消失。prop:ratapprox-700 对 CM 扩张的实际 F 线性核用整基、迹配对及舍入构造统一坐标逼近常数，不依赖 P；prop:cay-cover-700 以实际层乘法、伴随及 RatMem 为输入，逐层令 y=γ^{-1}xc^{-1}，得到有限层终止的余紧覆盖。真实 relevant/G=0 的协变分支合稿明确区分组合字符非平凡（AvgCore）和平凡（ShiftCore，左乘 A_h 的可积函数），最终得 A_h P=P B_h。
+
+独立推导义务：FixNormC、RClosedC、FixedDecompositionZero 的群论机制、Haar 共轭、ShiftCore/AvgCore 及 RatApprox 已有纸面证明；RatMem 和真实格子的离散性、NLamNinf、ChiTrivialC、PsiInfChar、WfrSpan、LeviTens、FundExistsC、OOIntAllC、NonRelCharC/LemmaVC 等结构接口仍须核验。RCocompactC 的有限层证明依赖 RatMem 和真实滤过识别；RHaarRel0 及 KppOff 全部上游尚未无条件闭合。不把这些结构供给隐去。后续直接追踪 RCocompactPfMemSteps.ratMem_of、RCocompactPfMem.ratMem_holds、ConcreteLevelAdelicSubset.ROsub_discrete、NilradicalLatticeZMemSpan.nLamNinf_holds 和 ChiTrivOut.chiTrivialC_outright，已检索到声明但本轮未完整读取证明，不记为已验证。
+
+五板块状态：I 经典输入下终端归约保持；II、V 共享轨道积分的独立分析及群论机制已有纸面合稿，尚缺上述结构供给及对角估计；II TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例完整依赖隔离仍待审计。原每小时任务未修改。
+
+实际核验：实时 HEAD、台账、main.tex、原章、上述12个固定 Lean 文件已读取；审计分支章节 blob 回读，8章不变，24标签唯一，新节引用目标与 LaTeX 环境配对检查通过（字符串结构检查）。本轮未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环审计、独立专家复核。封面历史 v0.120 保留；GRH 尚未由中文稿独立证明。
