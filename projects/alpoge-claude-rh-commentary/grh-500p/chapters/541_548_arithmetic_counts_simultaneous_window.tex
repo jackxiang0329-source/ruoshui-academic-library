@@ -20082,3 +20082,439 @@ VacInert/SphFun 仍待闭合；
 第211章等秩反例保持原文，
 未完成内核证明项可达性审计，
 不以局部正定性宣称无条件 GRH。
+
+
+\paragraph{实际 Fock 权支撑、最低次数与局部几何精确性（v0.244）。}
+固定上游 \texttt{7cbf7a0}。
+本轮不重复 Casimir 谱定理、
+分次商正定性或共同商构造，
+只补前一轮尚欠的真实权约束，
+并接第三板块的 YKE。
+
+\begin{proposition}\label{prop:theta-pol-weight-support-548}
+设复多项式环中有两组不交的
+变量 $v_i$（$i\in I$）、
+$u_{ji}$（$1\le j\le N,\ i\in I$），
+$I=I_+\sqcup I_-$ 且 $|I_+|=N$。
+所有 $v_i$ 互异，且
+$u_{ji}$ 在 $i\in I_+$ 的
+$N^2$ 个位置互异。
+其余 $u_{ji}$ 允许重复，
+但与全部 $v_i$ 不交。
+若非零多项式 $P$ 满足
+\[
+ \sum_{i\in I_+}u_{ji}\partial_{v_i}P
+ =\sum_{i\in I_-}v_i\partial_{u_{ji}}P
+ \quad(1\le j\le N),
+\]
+则 $P$ 至少有一个非零系数
+单项式，其全部 $v_i$（$i\in I_+$）
+的指数为0。
+若 $P$ 又为算子
+$\sum_{I_+}v_i\partial_{v_i}
+-\sum_{I_-}v_i\partial_{v_i}$
+的特征向量，则其特征值非正。
+\end{proposition}
+\begin{proof}
+以 $I_-$ 中 $v_i$ 的总次数
+分级，其他变量次数权取0。
+令 $b$ 为 $P$ 的最小非零
+分级，$P_b$ 为该级分量。
+右端每项升高该分级1，
+左端的系数及求导保持分级，
+故比较第 $b$ 级得
+\[
+ \sum_{i\in I_+}u_{ji}\partial_{v_i}P_b=0
+ \quad(1\le j\le N).
+\]
+若 $N=0$，结论直接成立。
+否则系数矩阵是独立变量
+组成的方阵，其行列式非零：
+对角单项式不会被其他
+置换项抵消。
+在多项式环中左乘伴随矩阵，
+利用整域性消去非零行列式，
+得到所有 $\partial_{v_i}P_b=0$
+（$i\in I_+$）。
+特征0保证 $P_b$ 不含这些变量。
+选 $P_b$ 中任一非零系数项，
+它也是 $P$ 的非零系数项。
+若有给定特征值，每个非零
+系数项的带符号次数都等于
+此值，所选项的带符号次数
+非正，故结论成立。
+\end{proof}
+对应 CoreSupp.supp\_gen\_pos
+的行列式与最小支撑权论证；
+这里用齐次分量简化源的
+逐系数证明，未扩大前件。
+交换正负标记并把极化式
+乘以 $-1$，得到
+supp\_gen\_neg 的非负版本。
+对实际第二群最高权向量，
+源 supp\_gR 用矩阵单位的
+带符号极化公式识别上述方程。
+同块左侧变量 $x_{a,c}$ 与
+右侧 $x_{a,d}$ 的符号相同，
+不同列保证变量不交。
+对第一个块的列 $k$，
+当 $k\ge p$ 时可取前面
+$p$ 个不同列，正号行有 $p$ 个，
+所以移位权 $\widetilde\nu_k\le0$；
+当 $k+q<r$ 时可取后面
+$q$ 个不同列，负号行有 $q$ 个，
+所以 $\widetilde\nu_k\ge0$。
+对第二块列 $\ell$ 同理，
+分别交换 $p,q$，得到
+\[
+\begin{array}{ll}
+ k\ge p:\ \widetilde\nu_k\le0,&
+ k+q<r:\ \widetilde\nu_k\ge0,\\
+ \ell\ge q:\ \widetilde\nu_\ell\le0,&
+ \ell+p<s:\ \widetilde\nu_\ell\ge0.
+\end{array}
+\]
+两块下标分别从0计。
+移位权是
+$\mathrm{shiftNu}(c_{\rm pair}(p,q),\nu)$，
+不是未移位的原权。
+源 supp2 的四个条件逐一对应
+上述列选择；零维块时量词
+为空或行列式为1。
+这里保留实际对角与极化
+公式，不把一般最高权
+无条件视为满足这些支撑界。
+
+\begin{proposition}\label{prop:theta-fock-min-degree-548}
+在实际矩形 Fock 多项式模型中，
+行、列分为正负两块，
+变量 $x_{ac}$ 的符号
+$\epsilon_{ac}$ 在行列同号时
+为正，异号时为负。
+采用 Fock 正定内积
+$\langle x^\alpha,x^\beta\rangle
+=\delta_{\alpha\beta}\alpha!$
+（第一变量反线性）。
+设 $v\ne0$ 为第一群最高权
+$\mu$ 的齐次多项式，次数 $e$；
+假设第二群所有跨块降低
+算子杀 $v$。
+则在实际块内极化与降低
+公式下
+\[
+ e=\sum_a|\widetilde\mu_a|,
+ \qquad
+ \widetilde\mu=
+ \mathrm{shiftNu}(c_{\rm pair}(r,s),\mu).
+\]
+若只要求对角权、不要求调和，
+则右端不超过 $e$。
+\end{proposition}
+\begin{proof}
+首先说明调和加强的关键。
+对不同块的列 $c,d$，
+定义
+\[
+ g_{acd}=
+ \begin{cases}
+  \partial_{ac}\partial_{ad}v,
+   &\epsilon_{ad}=+1,\ \epsilon_{ac}=-1,\\
+  0,&\text{其他情形}.
+ \end{cases}
+\]
+同块列亦取0。
+实际第二群降低算子
+（整体符号不影响零性）
+给每个 $c,d$ 的
+$\sum_a g_{acd}=0$。
+设 $S_{ab}=\sum_{c,d}
+\langle g_{acd},g_{bcd}\rangle$，
+则 $\sum_{a,b}S_{ab}=0$，
+且 $S_{aa}$ 为平方范数和。
+不同块行的符号相反，
+故同一 $c,d$ 不可能两项非零，
+于是 $S_{ab}=0$。
+同块不同行时置
+\[
+ P_{ab}=\sum_{\epsilon_{ad}=+1}
+                  x_{ad}\partial_{bd},
+ \qquad
+ N_{ba}=\sum_{\epsilon_{bc}=-1}
+                  x_{bc}\partial_{ac}.
+\]
+Fock 内积的乘法与求导互为伴随。
+因正负列不同，
+$x_{bc}$ 与 $x_{ad}$ 变量不同；
+移伴随时不产生额外常数项，
+逐项得到
+$S_{ab}=\langle N_{ba}v,P_{ab}v\rangle$。
+在块内升高方向 $a<b$，
+实际最高权条件恰为
+$(P_{ab}-N_{ba})v=0$，
+因此 $S_{ab}\ge0$。
+逆方向由共轭对称得到
+实部非负；对角项已经非负。
+总和为0遂迫使所有
+$S_{aa}=0$，
+每个混合二阶导数 $g_{acd}=0$。
+这一步不能由
+$\sum_a g_{acd}=0$ 单独得到，
+最高权及正定性不可省。
+
+任选 $v$ 的非零系数项
+$x^\alpha$。
+实际对角作用给
+\[
+ \widetilde\mu_a
+     =\sum_c\epsilon_{ac}\alpha_{ac}.
+\]
+同一个单项式同时满足
+所有行的权等式，
+因为对角算子在单项式基
+对角化且所选系数非零。
+若同一行存在一正一负
+指数均非零，二阶求导后的
+相应系数为原系数乘两个
+正整数，且没有另一项可抵消，
+违背上述混合导数消失。
+所以每一行只有一种
+符号的变量可有非零指数，
+从而
+$|\widetilde\mu_a|=\sum_c\alpha_{ac}$。
+对行求和得 $e$。
+若不具调和，只用三角不等式
+即可得权次数不超过 $e$。
+\end{proof}
+
+这对应 FockWeightDegree/
+ExistsMonomialWeight 的 wtDeg，
+及同名 FockDegreeOne 文件的
+SS\_eq、SS\_nonneg、core、
+hwHarmDeg\_of；
+两文件不得混淆。
+交换行列由实际 Swap 的
+Kronecker 一致性供应另一半。
+对非齐次向量，必须先利用
+实际块内算子保次数、
+降低算子降2次及齐次分量
+对调和核的保持性。
+源 reduction\_of 还从
+OfType 通过稳定子空间的
+最高权供给及 Fock 伴随性
+传递到上述最高权情形，
+不能只对任一向量直接
+套最高权等式。
+实际联合最高权线的
+fock\_joint\_multiplicity
+经 FockJointMultOfCauchy：
+minHyp\_of\_mem 先识别
+两侧最低次数，非零齐次性
+使两次数相同；
+shapeOf\_of\_cauchy 依四块
+cover、segs 与 intFacts，
+rankLe\_of\_cauchy 依实际
+同一 vLine 的张成，
+exist\_of 另以非零 minor
+乘积、调和及左右最高权
+给下界1。
+经典 Cauchy 分解可直接引用，
+但它与此带符号模型及
+调和变量支撑的识别尚待
+完整独立验收，不能以普通
+Cauchy 分解无条件代替
+联合最高权线的构造。
+
+\paragraph{RealData 的严格数值供给。}
+源 Numbers.RealData.Hyp
+实际有 $a'<a$、$a'\ge1$、
+$a-a'$ 为偶数、$\kappa$ 为偶数、
+$2p+1\le a$、$2q+1\le a'$、
+$a+a'<\kappa$、
+$2(p+q)<a'$、$2p+a'<a$。
+令 $d=a+a'$、$y=p+q$，
+\[
+ R=d-y,\quad S=y,\quad
+ (P,Q)=(a-p,p),\quad
+ (P',Q')=(q,a'-q),
+\]
+\[
+ n=\frac{\kappa-d+2y}{2},
+ \qquad m=\frac{\kappa+d-2y}{2}.
+\]
+奇偶和严格大小保证
+源自然数除法及减法
+可按上述整数式解释，
+$n>y$、$m>d-y$。
+由原约束有
+$P\le R,\ Q\le S,\ Q'\le R,\
+P'\le S$；并有互补关系
+$P+Q'=R,\ Q+P'=S$。
+因此两侧块权形在边界的
+常值段恰互补。
+设 $c_1=(R-S)/2$，
+$c_2=(P-Q)/2$、
+$c'_2=(P'-Q')/2$，
+则
+\[
+ n+c_1=m-c_1=\kappa/2,\qquad
+ c_2-c'_2=c_1.
+\]
+实际 combV 与 combV' 所需
+四项严格不等式直接得到：
+\[
+\begin{aligned}
+ n+2c_2 &>a-p+q>0,\\
+ m-2c_2 &>a'+p-q>0,\\
+ m+2c'_2&>a-p+q>0,\\
+ n-2c'_2&>a'+p-q>0.
+\end{aligned}
+\]
+后两个量使用负权形的
+第一群块大小 $(P',Q')$，
+不是 $(P,Q)$。
+左块在 $k<P$ 时正侧权
+$n+c_2$，负侧扭后为
+$\kappa/2+c'_2$；在 $k\ge P$
+时分别为 $c_2$ 与
+$\kappa/2+c'_2-n$。
+右块在 $\ell<Q$ 时为
+$m-c_2$ 与 $\kappa/2-c'_2$；
+其余为 $-c_2$ 与
+$\kappa/2-c'_2-m$。
+利用以上恒等式逐项相等，
+即 CoreComb.la\_eq。
+故在真实 RealData.Hyp 下，
+四项严格数值条件及共同扭后权
+均不再需要额外假设。
+这里没有从任意 $a,a'$ 推出
+真实几何参数必满足 Hyp；
+仍须其实际供给。
+以上结论直接接回
+\ref{prop:theta-cas-extreme-548}。
+
+\paragraph{第三板块：YKE 的实际局部判别。}
+ExistsInv.yKE\_of 使用
+LG、OmLoc、RYFT、Htpy、K1、
+LocReg、ValBasic、RYBasic。
+实际 $B=RY(xv(x),j_2,I,J)$，
+模块为 $\Omega_B^d$ 在函数域
+de Rham 空间内的像，
+而非任意自由模块。
+RYFT 的真实证明把 $B$
+写成两个有限生成子代数的并生成；
+其中第二侧的整闭包有限生成
+来自实际 proper 及 finite
+输入，故 $B$ 是有限型复代数。
+源 PLocReg.locReg\_of
+的两个 DtBasic、ValBasic
+形参未在证明体使用，
+实际入口为 LocForms 和
+IsFinCover 的几何供给。
+
+\begin{proposition}\label{prop:geoone-local-koszul-548}
+设 $A=\mathbb C[t_1,\ldots,t_d]$，
+$B$ 为有限投射 $A$ 代数且为整域，
+$L$ 为其分式域。
+对极大理想 $\mathfrak m$，
+若 $M=B_{\mathfrak m}\omega$
+为 $L$ 向量空间内的顶形式模块
+（$\omega$ 允许为0），
+则 $t_1,\ldots,t_d$ 在 $M$
+上为弱正则序列。
+若另一有限型复代数 $B_1$
+上的有限模块 $M_1$
+与该局部模块在共同零点处
+识别，且每个 $t_j$ 属于
+给定生成元 $(r_i)$ 的局部理想，
+则该共同零点处的 Koszul
+余链上同调在次数 $k<d$ 为0。
+若在其他极大理想处
+至少一个 $r_i$ 为单位，
+则 $H^k(K^\bullet(r;M_1))=0$
+对 $k<d$ 整体成立。
+\end{proposition}
+\begin{proof}
+多项式变量依次模前面变量后
+仍为多项式变量，作用单射。
+直接引用平坦基变换保持单射：
+$B$ 投射故平坦，且局部化
+仍平坦，弱正则性传至
+$B_{\mathfrak m}$。
+若 $\omega=0$，模块为0，
+弱正则性平凡；
+否则 $a\mapsto a\omega$
+因 $L$ 为域而单射且满射
+到所定义的模块，
+故弱正则性传至 $M$。
+共同零点处用
+\ref{prop:geoone-koszul-grade-548}
+及局部理想成员条件。
+非共同零点处以
+$r_i^{-1}$ 乘第 $i$ 个
+收缩算子，得到 Koszul
+恒等映射的零同伦，
+故所有次数精确。
+直接引用局部化精确性及
+极大理想处的零模块判别：
+上同调与局部化交换；
+若其元素非零，湮灭理想为真，
+取包含它的极大理想，
+该元素的局部化仍非零。
+于是所有局部上同调为0
+即给整体上同调为0。
+\end{proof}
+
+实际 PLocReg 先用标准
+仿射多项式环同构识别
+$t_j=tt(L,x,j)$，
+再引用已审计的有限投射
+整闭包入口；其
+exists\_loc\_coeffs 通过
+同一个分母乘积清分母，
+分母在评价点非零，
+不能随意消去零分母。
+LocForms 在次数 $d$ 给
+$M=B_{\mathfrak m}\,
+ dt_1\wedge\cdots\wedge dt_d$，
+当顶形式为0直接结束，
+否则函数域标量作用单射。
+在 YKE 的共同零点处，
+实际 hyp 必须给同一原点
+纤维点 $e_0$ 的局部环等式，
+并给全部 $tt_j$ 的局部
+生成理想成员关系。
+其他点由 ValBasic 的逆元
+性质及 Htpy 对 $1$ 的同伦
+消去；闭链边界及模块成员
+两种局部判别经 LG、OmLoc
+搬回整体。
+在抽象命题中有限模块的
+局部化为通常代数局部化，
+实际源 LG/OmLoc 还需识别
+函数域中的分式模块与
+通常局部化。未独立验收
+该识别、真实 LocForms 及
+共同零点的实际环等式，
+不把本命题当成任意几何列
+自动精确的结论。
+此为此前 L2 与 YBig
+所需 YKE 的直接入口；
+不再重复 Koszul 同伦及
+有限双复形下降。
+
+\paragraph{验收界限。}
+本轮完成第五板块的支撑、
+最低次数和严格参数的
+纸面条件链，并在第三板块
+落实局部正则及边界判别的
+实际供给路径。第一、第二、
+第四板块沿用既有条件成果。
+Fock 联合最高权线、实际
+几何局部化识别及参数供给
+仍须独立验收；RadMax/JoinTri、
+VacInert/SphFun 和群侧
+轨道计数继续作为必要任务。
+第211章反例原文保留，
+未取得内核证明项可达图，
+不宣称已排除全局循环或
+完成无条件 GRH。
