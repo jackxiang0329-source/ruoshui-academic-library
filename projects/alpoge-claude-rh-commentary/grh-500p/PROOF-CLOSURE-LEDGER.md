@@ -1684,3 +1684,60 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 闭合边界：在前文 StepIBase/允许参数路径及明确经典输入下，局部 BesselNVG 子链已有初始非零→升降步→目标参数→任意实际数据与最低型→算子非零的纸面接合；不是已经完成独立形式化验证。下一轮核对 TopClosed 到 BesselNVGap 的类型桥，优先 WlocExists、FoldOK 的实际局部商测度、L²、再生及唯一性接口，不重复 Bochner、Capelli 或本轮局部周期。五板块：I 经典输入下终端归约保持；II/V 局部非消失子链推进；II TopG、III Row/Galois、IV VWin/Selmer、V Theta/Green 尚未整体闭合；第211章反例隔离未完成。原每小时任务未修改。
 
 质检：实际读取实时基线、main.tex、台账、原章和上述34个固定源文件；正文回读，新增9个数学结果及1节标签，文件80个唯一标签，8章结构不变，新引用目标存在、LaTeX 环境配对通过字符串检查；纠正第一次提交中的 r>0 Capelli 符号为 (-1)^k。未执行 XeLaTeX、整书编译、Lean 内核重放、全局公理/循环依赖审计及独立专家复核。经典 Witt 延拓、紧最高权分类、PBW、光滑卷积、平方可积表示 Schur 正交、Haar 理论仍为明确输入。封面历史版本不改。不得据此宣布 GRH 独立证明完成。
+
+## v0.160 — 局部 Bessel 商积分、再生、重数一与秩一周期闭合（2026-11-25）
+
+基线 main: `55cb3ffde6e909e345f6f021df5d59cf94247429`。正文仍为 `chapters/701_708_integral_approximation_local_wu_decay.tex`，原8章结构及全书708章不变。正文两次提交 `fd715e1be0b540a7c407482a942dcb421be3f339`、`6f22c528c44225f9888809a8d302d6db1787d9ec`，最终正文 blob `d4fd6c28ae86bc2f5a216f518c6473f9a1df76da`。
+
+新增10个数学结果（3节）：
+- wloc-haar-weil：真实半直积幺模性、乘积 Haar 正有限比例、非负 Weil 展开及商测度集中性。
+- wloc-pointwise-majorant：固定平移最低型系数的带权 L1，幺幂轨道积分多项式上界，紧集一致支配与 Bessel 等变波包。
+- wloc-quotient-norm：带权商 L1、通过 F² 展开得到 L2 有限性；点态非零经 Weil 与开集正 Haar 推出商 L2 严格正，不由 L1 直接推 L2。
+- wloc-compact-reprod：紧群共轭平均近似恒等，经最低型标量归一化，给实际大间隙分支紧支撑再生。
+- wloc-exists-real：BesselNVGap 到实际归一化 Wloc，形式度核与紧支撑核的逐点 Fubini 再生，保持同一数据。
+- quotient-right-hilbert：局部截面证明推前商测度右不变、Hilbert 截面与强连续右平移，局部 L2 估计。
+- bessel-ofw-direct：Schur 卷积投影、Gram 恒等构造等距倍数交织，局部 Sobolev 给光滑代表与有限 Lie 词半范数；无需预先假设重数一。
+- bessel-jsz-applicability：逐项对照实际旗标 S、N、U(k)、复字符的 generic 条件、完备离散系列的光滑 globalization、有限维对偶及连续 Hom，适用 Jiang–Sun–Zhu Theorem A。
+- bessel-rank-one-dd：群循环有限线性张成域上由唯一性、伴随及 Weil–Schur 恒等式得到非负秩一周期和准确形式度比例；全零分支单独处理。不得从该代数域直接推出任意光滑向量的 AtForm/AtFormAdm。
+- loc-w-decay-transfer：实际同一数据的 W 与 W0 比例非零，继承再生及带权 L1，坐标变换沿用前文测度比例。
+
+明确经典输入：D. Jiang, B. Sun, C.-B. Zhu, *Uniqueness of Bessel Models: The Archimedean Case*, GAFA 20 (2010), 690–709, DOI 10.1007/s00039-010-0077-4，arXiv:0908.1728v2, Theorem A, §§2.1–2.2。核对原文定理、旗标与 generic character 定义；不声称重新证明该经典定理。另使用 Harish-Chandra admissibility、Casselman–Wallach 光滑 globalization、局部 Sobolev、Haar/Weil、Schur 正交。只覆盖实际完备 Hilbert 与有限维紧型，源 UniqGap 较宽类型量词尚未全部覆盖。
+
+固定 Lean 源 `CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4`。读取下列28个相关文件与声明。缩写 UHP=src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts，LWC=UHP/LocalWeightCharts，SLT=src/Formalism/LocalToGlobal/SiegelLatticeTheory，BM=src/CompanionTheory/AutomorphicTheory/LocalBesselUniqueness/BesselModels。
+
+| 固定源路径 | blob |
+|---|---|
+| LWC/L2SGWfEqOne.lean | 5d3a88183adf98b85ed88cf123fa6aa9321e66d0 |
+| LWC/WavePacketL1L2OfNilpotentChart.lean | be5df7a67da0ab8ed70bad1bb7bc46a3a059fd64 |
+| LWC/NChartP.lean | 69c7f02a87c13d89be37400cb69655a62896361c |
+| UHP/HCReprodM.lean | 42eb9db4603332425f773e6e31d08f5e7430daf7 |
+| LWC/WavePacketL1L2OfHypotheses.lean | 54c2610a4d1a2bf3e71c2614dd5476a4edb30981 |
+| LWC/ANonzeroOf.lean | c7a059d5948dd40d6e6afad0b0d87b8cec37c310 |
+| LWC/AKindR.lean | 56cfd36762989b6e1976d2cedb525b4d81948e89 |
+| LWC/DecayR.lean | a1633c1d7205b40e79a608f0eec3061b2a9ffe9a |
+| LWC/ProductDecompositionHolds.lean | d010d6eb7595e952b27cf310545a5ac7d8579f6a |
+| LWC/StarOfInv.lean | 30dd1aae6f71dd5eee91bca607df6fce85235092 |
+| LWC/Unfold.lean | 26483578f51710d5d6cc1674fdd082c2f242e666 |
+| LWC/WavePacketL1L2.lean | 33b0d65d97532f5b954541133a3cdd9fd63a1aac |
+| UHP/SettingBlocks.lean | ff54210e9b0112d1adc89da920cf80c019f7ee31 |
+| UHP/InHHCut.lean | 7ead8c1bf99029cef1a4ce5384a206b76ecaa2f0 |
+| UHP/InHHAlg.lean | a0818d20735e89ef490514da89a899443b6e90f1 |
+| SLT/WeightedGaugeFactors/FactsDS.lean | 72a5de45aaa94f5237f4d85a7eb9ea57df073ab9 |
+| SLT/FlagStabilizerTensors/RootLatticeThresholds/LocUniqGen.lean | dc3ba297ed432ae5e3ecc9bd5733be712ce60364 |
+| SLT/FlagStabilizerTensors/LocWSOf.lean | bdd96cd6896afa9333c1ffa1cfaf6d43f0804b6d |
+| SLT/HaarTransversals/WuDecay.lean | 334cf439a37c7bcbd70086a204267b822311f603 |
+| BM/DoubleCosetBesselBoundOfGap.lean | 06ea4af68d037805111502dd28b2fd4ee9b2c7af |
+| BM/DoubleCosetBesselBoundOfGapConstantLe.lean | 704ac921d699144d47d94f81d4dc5891449fda9c |
+| BM/LocalUniquenessReduction.lean | c9503f25d86343b890c80731e7aa054959b7c46e |
+| BM/AtFormAdmOneOfSteps.lean | 21c10c7d4375e1829def8bc3942e9c15ac033a17 |
+| src/CompanionTheory/AutomorphicTheory/BesselOrbitBounds/BesselMapUniqueness/BesselMapUniqGap.lean | b66140921174285c788e053d71cfa3378bfdcd1e |
+| src/Formalism/PeriodIntegrals/BesselMapUniq.lean | caf828403012c54cab50dd52bf1460b24ccd8b6f |
+| src/Formalism/PeriodIntegrals/QuotSetU.lean | 497009981ba5924f987231836af4490f439fc7fb |
+| src/Formalism/HermitianCurvature/BesselNonvanishingReduction.lean | 380fc621afcf4dee6851794acfd80d1203957dc6 |
+| src/Formalism/FormalDegreeBessel/StatementG.lean | f2de1761fa17d24c1f50244e1da660c3193d1dfd |
+
+闭合边界：局部 WlocExists、BesselOfW、LocUniq 核心及 DDForm 循环域在上述经典输入与前文条件下完成纸面接合；不是独立形式化验证。FactsDS 的 BesselNVGap 直接接 TopClosed.besselNVG。实际商测度仍由给定 Weil 数据供给，不能凭本轮证明宣称全局数据已构造。下一轮优先同一 HidaSetting 上的有限无穷处乘积、QuotProdK/NUnimodLoc/LocScalarStep 到 WuDecay，随后 FoldOK：逐项 KsetSplit、UnipotentConjugateInLevel、RatLevi、PsiProd、SratFund、MultPoly、IUnfold、FoldReadyX。InHHAlg.phReprod_of 使用 Ωi×C、a/μf(C)（有限层紧邻域正有限 Haar），保持右角色模1；不得省略 multiplicity integral 或普遍 Ω/Fs 量词。AtForm/AtFormAdm 全域需统一导数带权积分；第211章反例隔离仍待完成。
+
+五板块：I 经典输入下终端归约保持；II TopG 的局部 Bessel 分支实质推进但全局未闭；III Row/Galois 未闭；IV VWin/Selmer/高度界部分闭；V Theta/Green 的局部周期、衰减与形式度接口进一步接合但全局未闭。原每小时任务未修改。
+
+质检：正文回读与字符串级 LaTeX 环境匹配、93个标签唯一性、新引用目标检查，8章结构不变；本轮正文净增17931个 JavaScript 字符（含换行）。未执行 XeLaTeX 编译、Lean 内核重放、全局公理/循环依赖审计与独立专家复核。不得据此宣布 GRH 独立证明完成。
