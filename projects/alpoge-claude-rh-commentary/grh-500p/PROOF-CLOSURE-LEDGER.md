@@ -1139,3 +1139,28 @@ prop:host-facts-594：在 HostAx 的实际算术字段下，以 CRT、二次互�
 五板块进度：I 终端经典归约保持；II FormB 保持，HostFactsS 的有限算术接口已有纸面证明，强迹标量预算及 RamShare 的数值机制已给出，完整 ch_top、CoreAtH、TopG 仍未闭合；III Row、IV VWin、V Theta/Green 尚未独立闭合。下一步应聚焦共享几何输入 LinkS 的 HS 估计、LinkDIV 的 BesselId/真实格子秩及 RamRank_at，而非继续重复指数吸收。完整各板块未闭合，禁止以本轮局部贡献冒充 GRH。
 
 实际验证：实时 HEAD、台账、main.tex 及原章读取；上述六个固定源文件读取；新增节环境配对、标签唯一性（12）、8章不变、审计分支 blob 回读通过，均为结构检查。本轮未执行 XeLaTeX 或 Lean 内核重放、全书编译、公理与循环审计、独立专家复核。第211章反例的完整隔离仍待审核。封面历史 v0.120 保留。原每小时任务不调整。
+
+
+## 统一合稿阶段31（v0.146）：分歧秩自由模型及两素数消扭
+
+基线 8adbd2ca27125fdc8e41f601e956980340fce617。第605章原位新增三命题一引理，文件 chapters/605_612_ramification_compression_hn_valuations.tex，blob 50236027c5d0108bbacb9a0d88dbeb13f5150f6e，提交 c4b6586c04f11f0fdae28c53beea14272f37bad7。不增章、不增文件，main.tex 不变。重读原第594、605—612、613—620、636、637—644、645—652、668及205—212章所在文件，确认已有 Bessel 拼接及数值误差推导，避免重复。
+
+| 固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| Formalism/SharpRestriction/GlobalSchurBounds/LinkPk.lean | 08b8ac2f5a183e2547b8c4adf5865a82f026f5ca |
+| Formalism/SharpRestriction/GlobalSchurBounds/FiniteModelOfAdmissibleTransports.lean | f9db57bb1ea4a0403aa3a37787d7f7eb1fc2a830 |
+| Formalism/LocalToGlobal/GlobalTheory/GL6/RamifiedRankEqFinrank.lean | 4fc3290eb21caeafed89581dc5cad61ec4aaeb45 |
+| Formalism/LocalToGlobal/Columns/AtTRank.lean | f11cd917b493c2088a93003eb3335e45f2c337a5 |
+| Formalism/LocalToGlobal/GlobalTheory/GL6/DiagonalSlopes/SlopeLineRamifiedFormula.lean | 84ca3a5c417a50ed94ab43fbe293e9c3b94f55fe |
+| Formalism/LocalToGlobal/GlobalTheory/GL6/DiagonalSlopes/GroupActionMulSingleEqDilation.lean | 9ebb38068e905d75711d5bad68050b7ea87a0717 |
+| Formalism/LocalToGlobal/GlobalTheory/GL6/DiagonalSlopes/EqOneOfCoprimeTorsionTwoPrimes.lean | 06315f457270095a6167d1312f48360379b1a09c |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/KerJoinS.lean | 7cdbf400afaa3828fb518c78277ea1fd55e0948b |
+| Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/LinkSFinal.lean | 6cc13624e00a505c30d297e38d95f7292040c040 |
+
+prop:ram-free-model-605：以自由类轨道代表、零纤维蕴含构造实际 intertwiner Theta，单射与有限维数相等给满射，不要求原字典已经纯置换。prop:ram-rank-exact-605：将每个自由轨道的函数空间张量分解为常值线和零和空间，以各坐标平均投影的交核精确计算秩，得到 d_u (T−1)^f=d_u^S (T−2)^f，覆盖 T=2、空指标、零秩，给非自由平凡单点反例。lem:prime-to-p-torsion-605：剩余上单位三角（对角为1）矩阵的 p 幂阶与 DVR 的首次非零赋值二项式展开排除素于 p 的扭元。prop:double-coset-free-605：固定双陪集先由正规化及有限阶模 U 得有理稳定子幂为1，再利用两个不同 type prime 的局部消扭与嵌入单射，得到 δ∈U；各 diamond 局部非零 T 扭功能用 Bezout 排除非平凡乘子，证明乘积群自由而非仅各坐标自由。
+
+依赖减少：在真实 Forms0 自由模型供给成立时，RamRank 可直接由上述秩计算得到，不必要求 product_first_zeroth_parts.ConclusionOnFamily 的全部斜率/长度/crystalline 比较结论。源 freeT_0 实际经 admissible_stabilisers_of_compatible_forms、splitAtT、diamond_elements_of_split 及自由模型构造。仍待独立核验真实 Forms0 族、admS 平凡稳定子、GLev 的整矩阵及上单位三角识别、真实 diamond 存在性，故 RamRankF 尚非无条件纸面闭合。BesselId 的 BuRational、KerSide 统一 V 与非零 a 及行列针映射仍待证；第636、668章的拼接不重复。LinkSFinal.theoremS_link 的实际四个 KppOff/KppDiag/ClOff/ClDiag 分支及 S30/A30 计数输入保留，下一轮应优先核查这些真实估计和 Forms0 同一族供给。
+
+五板块状态：I 经典输入下终端归约保持；II FormB、HostFactsS 条件接口、强迹数值机制保持，RamRank 的有限轨道代数和双陪集消扭有独立证明，完整 TopG 尚未闭合；III Row、IV VWin、V Theta/Green 等完整供给未独立闭合。未消除的几何输入不得改称已证明。
+
+实际验证：读取实时 HEAD、台账、main.tex、相关原章及上述9个固定源文件；审计分支新增节回读，8章不变，13个标签唯一，新引用目标与环境配对通过结构检查。未执行 XeLaTeX、Lean 内核重放、全书编译、全局公理及循环审计或独立专家复核。第211章反例完整依赖隔离仍未完成。封面历史 v0.120 保留。原每小时任务未修改。GRH 尚未由中文稿独立证明。
