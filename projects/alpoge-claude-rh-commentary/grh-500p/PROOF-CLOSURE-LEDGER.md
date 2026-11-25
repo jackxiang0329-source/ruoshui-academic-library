@@ -3095,4 +3095,44 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/BadPrimesSharp.lean | a7c52ff07d236d0e4ad3480752efa93e70703d25 |
 | AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/WeightsRows.lean | 03579fd7bc321f114efc3b931330d0ea0e2a6a37 |
 
-16 个不同上游文件全文或关键段。实际容器检测 xelatex、latexmk 位于 /usr/bin，lean 无路径，/mnt/data 无工程；git ls-remote DNS Could not resolve host: github.com，退出128。回读现有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e（只上传 PDF/log 等 artifacts）；查询 233da6e 的 PR workflow runs 及 combined statuses 均为空，不能推断 push 编译成功或失败。未取得最新 PDF/log，未推送编译产物，工作流、定时配置未修改。后续集中 FilInv 与真实逐阶对数逼近、真实 block/SmallDatum、GeoOne 的明确分叉及终端 proof-term，不重复本轮代数。 
+16 个不同上游文件全文或关键段。实际容器检测 xelatex、latexmk 位于 /usr/bin，lean 无路径，/mnt/data 无工程；git ls-remote DNS Could not resolve host: github.com，退出128。回读现有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e（只上传 PDF/log 等 artifacts）；查询 233da6e 的 PR workflow runs 及 combined statuses 均为空，不能推断 push 编译成功或失败。未取得最新 PDF/log，未推送编译产物，工作流、定时配置未修改。后续集中 FilInv 与真实逐阶对数逼近、真实 block/SmallDatum、GeoOne 的明确分叉及终端 proof-term，不重复本轮代数。
+
+
+## v0.196 — 有限滤过不变类、半稳定零点评价与真实 SmallDatum 拼接（2026-11-25）
+
+基于 v0.195。仅修改原第541–548章与第701–708章及现有台账；新增文件、编号章均为0。正文提交 [28b11944](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/28b1194410a9df30eb4327fb4275acdc155455ed)（blob 8f912aa307129f787a336394ee2f965b5302dd99，新增4480字符、215唯一标签、8编号章）及 [148c0ae7](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/148c0ae7d47f75159af38287314ce872bf5d11b4)（blob 877fa9cb3dc53f5f5333e3d91939a62d4e15d728，新增4152字符、187唯一标签、8编号章）。新增8632字符、6项主要数学命题；新增段内环境栈、引用及各文件标签唯一性检查通过，主入口208个 input 不变。章节内增加必要的证明小节而非编号章。
+
+### 六项必要桥梁与真实剩余前件
+
+- prop:bk-filinv-quotient-548：有限扩张 K/Q_l，标准 F^j/F^{j+1}=C_l(j)，直接引用 Ax–Sen–Tate 与 Tate 非零 twist 不变量消失（Tate 1967；Brinon–Conrad p-adic Hodge Theory §14）。x∈F^a 且 g(x)−x∈F^b，对整数 j=a,...,b−1 有限归纳；非零 j 的不变分次为0，j=0 从 K 减常数，得到 c∈K∩F^a，x−c∈F^b。a≥1 时 c=0；b≤a 时平凡。由此替代 v0.195 中 FilInv.const_of_invariant_mod 的额外未知条件，但必须保持真实 LocTied/Fits 的 theta、t、滤过及等变系数嵌入识别；不是由 B_dR^G=K 推出商不变量。直接回链 exists_lam 的两次使用。
+- prop:bk-sst-trunc-log-548：固定 m，真实 q−l^M X∈ES、qr−l^N∈E^mS；在局部化 Ainf 的有限商 R 中 I^m=0、l 可逆。q 的两个评价相等，因 qr=l^N 得 r 的评价也相等；w0=(l^M X−q)r∈ES，a=f(w0)/l^N，b=f_g(w0)/l^N，则 1+b=(1+a)tau_g。有限截断 log 乘法恒等式给差 log tau_g；s'=sum_{h=1}^m (−1)^{h−1}(m!/h)w0^h l^{N(m−h)}，d_m=l^m/m!∈Z_l，s=deg(E_p)d_m s'，统一指数 m+Nm。实际 tau_g 的 log=c_pi(g)t 时恢复源 c=deg(E_p)c_pi，接 FilInv 即逐阶 lambda 逼近。剩余真实 q,r 供给、q 等变到指定精度、Kummer 对数识别，不把有限商构造当作这些存在性证明。
+- prop:bk-sst-logzero-matrix-548：标准半稳定比较给 Q∈GL_d(B_st)，B_st=B_cris[L]，rho(g)g(Q)=Q；直接引用 B_st^{G_K}=K0。Y=Q^{-1}∂_LQ、F0=Q^{-1}phi(Q)及 F0^{-1} 不变，因而在 K0；∂_L^j Q=QY^j，足够高导数为0，Cayley–Hamilton 给 Y^d=0。U=Q|_{L=−b} 可逆；g(L+b)=L+b+c(g)t 和 phi(L+b)=l(L+b) 给两种评价相容，有限 Taylor 得 rho(g)g(U)=U exp(−c(g)tY)、phi(U)=UF0。实际 F,F',Mn 分别清分母，Mn=−l^kY 符号保留，FF'=l^{c1+c'}I。标准比较与实际 Fits 对象识别、Kummer 对数供给及 Hodge 格过滤修改未一并闭合。
+- prop:arith-fr-local-prod-708：真实装饰指示 phiT 与局部标架坐标 A_P=(f'_P)^−1 x f_P；非零乘积给所有 S_T∪S_B 支持；c∈P 保证模 P 装饰不变（用 −z 反向），q_P|c 保证各 LocSmall 周期；嵌入绝对值乘积≤prod beta_P。空乘积及两集合重叠均可。真实 d'.Ok 模素位线性及 liftFr 双向格识别不可替换为任意装饰或同维格。
+- prop:arith-locsmall-xiat-708：源 actual ordinary i+2<m，a=N_i+c_i,b=N_{i+1}+c_{i+1}≤M=N_m，c_i+1≤m。unfolded local function 的真实大小 q^{c_i ba} 与 inverse-volume q^{b²} 相乘，指数≤(c_i+1)M²≤mM²≤2m²M²；支持与周期保持。C=2；movedDatum、unfolding、relIndex、真实稳定子与特征根条件仍为明确的局部必要输入。
+- prop:arith-matrix-entry-sharp-prod-708：取 S_T=Pr.vT(u)、S_B=rowSG、S=Sall，c=Pr.T(u)Pr.g(0)Pr.g(1)，真实 BadPrimesSharp 给 c∈P 和 q_P|c，实际 frsF/liftFr_lifts 给标架识别。prod q_P=(Pr.g(0)Pr.g(1))^f，Pr.g(j)=N.g(j)，故统一普通矩阵项大小为 (N.g(0)N.g(1))^{2fm²N_m²}。源 smallDatum_xiEntry_sharp 的 C=2 先于 CY,D,N,X,u 与全部标架。局部前件未闭合；不覆盖 firstCoupledKernel、lastKernel，也不从 SmallDatum 推出 PaddedLastEntry.block 的真实范数。
+
+### 固定上游实际读取（路径相对 src/Development/AbelianVarietyTheory/Proofs）
+
+| 文件 | blob |
+|---|---|
+| InertiaEigenvalues/ConstOfInvariantMod.lean | 4e3546fc587c43d88ea4b57a8c6da025a28ade63 |
+| InertiaEigenvalues/DeRhamComparisonIsFiltered.lean | 6ddf120307579e0b56c897122b871e0f0347b7cf |
+| InertiaEigenvalues/ExistsTruncLogGalModFil.lean | 7f3d2cdd88677dd959723279bd3ca207d9c56662 |
+| InertiaEigenvalues/ExistsLogUniformizerTiltBdRPlusCocycle.lean | 0be499686ccd9bac9241b2e450365e9018e7d1ce |
+| InertiaEigenvalues/ExistsLogTeichmullerPowSemistablePeriods.lean | 0fe4582beabc5311476a640f9d259d12b898b381 |
+| InertiaEigenvalues/SemistablePeriodMatrixAtLogZero.lean | 702c557cdc9409a3181f156ae8f28c4bde660d1a |
+| InertiaEigenvalues/ExistsSemistableLatticePeriodsAcris.lean | 005ce3c9815eeba6db53f858c64a0434595f9874 |
+| InertiaEigenvalues/ExistsTwistedModificationAtE.lean | 016f7a347cd752f47039447dce9745ed0f6ca7e0 |
+| InertiaEigenvalues/ExistsEquivariantLogSemistableToDeRham.lean | 3c45b870416fe822837e4a861520fc91b968512e |
+| DecoratedLatticeProofs/ChainKernelBoundAtEmbeddingAnyLevelPrime.lean | 2b2bd7a5380f854ffc8ff08041c87780bac4e801 |
+| DecoratedLatticeProofs/MatrixEntryFiniteDatumBoundedLevelSize.lean | b46662e3fcd66436007274e54003dfda5c852200 |
+| DecoratedLatticeProofs/NormMuInvDetZeroOrOne.lean | 8ead8b76bce299872ba476fa71215ca3b82745f7 |
+| DecoratedLatticeProofs/BadPrimesSharp.lean | a7c52ff07d236d0e4ad3480752efa93e70703d25 |
+| DecoratedLatticeProofs/WeightsRows.lean | 03579fd7bc321f114efc3b931330d0ea0e2a6a37 |
+| DecoratedLatticeProofs/UnfoldedEntryTypePrimeSupportPeriodSizeStatement.lean | 5de73305be9544fbafe4edacca27a4ca28d17898 |
+| DecoratedLatticeProofs/UnfoldedEntryTypePrimeSupportPeriodSize.lean | e808f9717d6cdbc014e4b13fb9096df0467aa151 |
+| DivisorProofs/CharacterSumLocalConstantSixth.lean | 94bebeafd5caabb5e10327f4a11b1df4554e6410 |
+
+17个不同上游文件全文或关键段；固定上游 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4。五板块状态：I 逻辑归约既有；II/V 普通矩阵有限数据已完成条件式拼接，局部 hom、耦合/末核、真实 block、FoldOK、MainX、hDIV/InEta 及最终整除仍开放；III/IV 标准 FilInv 与半稳定矩阵接合推进，真实 q,r/Kummer、Hodge 格修改、WSeed、GeoOne、Row0b、VWin 仍开放。H 未无条件闭合；独立 Lean 内核重放及第211章反例的证明项传递隔离尚未验收。不新增旁支文件或编号章。
+
+构建实测：容器有 xelatex/latexmk，无 Lean 命令及完整本地工程，git ls-remote 因 DNS 无法解析 github.com 失败。提交 148c0ae7 的 Actions 两个真实运行 [45557181007](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/45557181007)（tex main、closure-main 均 failure）和 [45557180955](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/45557180955)（build failure）均已完成；三个 job 日志下载返回404 BlobNotFound，未确定失败根因。未取得新 PDF/log、未上传编译产物，不把静态检查视作编译。未修改工作流和定时配置。下一轮只回链 q/r 与 Kummer 对数、twisted modification 实际格、movedDatum 与 unfolding、耦合/末核、GeoOne 及终端依赖。
