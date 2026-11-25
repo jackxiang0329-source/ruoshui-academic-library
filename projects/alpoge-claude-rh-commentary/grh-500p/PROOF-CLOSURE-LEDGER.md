@@ -2546,3 +2546,36 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 11个文件全文或关键段实际读取，Cover.lean、Sep.lean、SymEx.lean 路径404，不计入。SymEx 的一般对称化已直接给出证明，不声称读取其具体实现。
 
 编译实测：command -v xelatex/latexmk 均在 /usr/bin，/mnt/data 无完整工程，timeout 8 git ls-remote 本仓库 HEAD 返回 Could not resolve host: github.com（128）。工作流查询只覆盖PR运行，不能排除push构建；未取得可验证的新PDF/log，未推送编译产物，未改变工作流或定时配置。
+
+
+## v0.183 — ClosedAtL 矩阵层、Reads 与两类迹极限（2026-11-25）
+
+基于 v0.182。原第541–548章正文 [dbcab1a](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/dbcab1adfad13b4473e911d6e5b15d2d4846c368)，blob f6eadba68082e6da1244052c8156281924916dd0，新增6544字符、原8编号章、117个唯一标签，新增环境配对、内部引用静态检查通过；不新增文件或编号章。
+
+- prop:layer-sst-548：实际 Layer 的 indep/span/reads 使 qRep 等变同构于各有限域表示限制系数后的 a 个列副本的直和；标准半稳定、晶体周期比较及限制系数维数公式直接引用，保留实际周期环识别。不从 Reads 单独推满射。
+- prop:reads-quotient-548：L 线性投影 p 与矩阵读取 Phi 给每个 v 的等变 F_v，F_v(e)=v；对有限基取直和满射。标准 de Rham/晶体范畴子商封闭传递，不将某个 F_v 假称满射或 p 假称连续。
+- thm:cover-trace-limit-548：令 t,v 为实际底层读出，T_m=sum f(c_mk)t_mk，C_m=sum f(c_mk)。同一精度 N 下取 m≥N，三误差由 unit/trace/hcomp 给界；超度量最大范数及矩阵幂伸缩得到 |X_j−C_m S_j|≤tau B^j ell^(-N)。真实 reads.one 给 X_0=a，S_0=a 由 lay_pos 及实际层的零次迹给出。故 |1−C_m|≤tau ell^(-N)/|a|；不假设 ell 与 a 互素，固定 j 令 N→∞ 得 X_j=S_j，无维数因子，无矩阵族逐项收敛假设。代入同一嵌入的 Hodge 幂和及前文 Newton 恒等式。
+- CoverExists 取同一底层整数格、c,K，有限迹组合精度 ell^(-(n+K+c))；递增 U_n、补零系数与累加 M_n 保持层参数，CoverPull 预合成不改矩阵读出、单位、迹等字段；仍待实际小迹整除、格层及过渡矩阵验收。ClosedOfCover 的 BK 有界 frame、极限 frame、周期算子及近似交织供给未由迹极限推出。
+- prop:closedtr-separated-548：固定 c1,c2 后对所有 M 得 ell^M | ell^c2 s，由 A_cris 的 ell 进分离及无挠性得 s=0，违背 s 在 B_cris 中为单位。实际 TrStep 用 Func、TrId 及整提升将非零差的 q=λ(ell^c1(p−θ))、|q|≥ell^(-c2) 运输至整除条件；不得把 c2 随 M 改变或将 B_cris 当成数值范数空间。ClosedTr 首调 ClosedAtL，FixOf 处理正负次数，Tie2 读取同一算子；保留 OpEx2、Func/TrId、周期环与实际几何供给。
+- 验收：I 仅逻辑归约完成；II–V 尚未整体闭合，III/IV 共用 Row0b 的局部闭性已经缩减为上述底层实质义务，H 未由中文稿无条件证明。下一步只攻 BK 有界极限格与 OpEx2/Func 的实际供给，并检查其是否依赖待证局部闭性。未独立 Lean 重放、未取得第211章证明项隔离。
+
+### 固定上游实际读取
+
+| 路径（相对于 src/Development） | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/SatakeParameters/ClosedAtL.lean | e753f7049a19140753f09ed6a428852c55c8ae63 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ClosedOfCover.lean | 75f051622de0fdbd68c7fd282ebc5073aa53c3d4 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/CoverExists.lean | f96471e338f7278e7910dea1f7f2f727e3ea9049 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/CoverPull.lean | a35eddb07fa131c745daaf3a3dc94144d01912c3 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/TracePowEqAlongLatticeTowerCoverStatement.lean | 20a3c4525b3493e056fd2d124d4bf8b45b85a0 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/DeRhamCrystallineOfLatticeReadsStatement.lean | 3da3352f410a0da6baeeb1ad3df1788d834968f4 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsSemistableLatticeInMatrixAlgebraLayerStatement.lean | e19505eadd3e31c4eb8c1eb3c4357a236cfe7386 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/TracePowEqAlongLatticeTowerCover.lean | 6cab4bb66c43a519e35351c6596de7f76f25e62b |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/DeRhamCrystallineOfLatticeReads.lean | bffe3404cbf57594315e5d8f2cd528c687ceb3ba |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsSemistableLatticeInMatrixAlgebraLayer.lean | 1cb974b2e6cfd4503753e44dbfd4c8b95d23bee1 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/ClosedPhiOfClosedTr.lean | 2108ef705af4162e5c4b7bd1e246e51892cdb27d |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/ClosedPhiHolds.lean | ceb6d1b66e94ecd6d8e2522b1c7daa55d079fa34 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/TrStep.lean | 079aad85d3c8f42ff1b49f07fbe90f9c7a8de08f |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/TrLimHolds.lean | 028eaf4e61aaace2324eb283101a3871bcfe40f5 |
+
+14 个文件全文或关键段落实际读取，TrLim.lean 路径404，不计入；实际为 TrLimHolds.lean。编译实测 xelatex/latexmk 存在，/mnt/data 无完整工程，git ls-remote DNS 失败（128）。现有工作流未改变；本轮未取得可验证的新PDF/log，未推送编译产物，定时配置不改。
