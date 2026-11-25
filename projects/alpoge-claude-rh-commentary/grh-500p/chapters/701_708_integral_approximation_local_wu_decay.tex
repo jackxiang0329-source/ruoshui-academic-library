@@ -5752,3 +5752,262 @@ FinXC 另需 HHX 有限维、NeatKu、IotaKer、VolPos；
 I 的经典归约保持完成，II--V 仍未整体闭合。
 本轮不再扩展无终端回链的局部理论，
 也未执行 Lean 内核重放或证明项循环审计。
+
+\section{终端格点计数的分离常数与幺幂群实际逼近}
+\label{sec:latcount-ndense-708}
+固定上游 7cbf7a0。本节依
+LevelSubgroupProperties.LatCount\_holds 的实际调用
+lattice\_count\_all，进入 LatticeCountingBound.Assemble，
+不重复 v0.166 已完成的 TauTrans、NormPow、
+乘重传递和卷积不动点。
+源 PI.LatCountG.Sub 的 ht 分母是实际子格指数，
+而非任选基的判别式；这对常数至关重要。
+
+\begin{theorem}\label{thm:latcount-separation-source-708}
+设 $E/F$ 为源 CM 扩张，$f=[F:\mathbb Q]$，
+$n\ge1$。在真实 latSet 的格识别下，
+$\Lambda_x,\Lambda_y\subset E^n$ 为满秩
+$\mathcal O_E$ 格，$\Lambda_y$ 满足
+Hermitian 整对偶包含 $\Lambda_y^\#\subseteq\Lambda_y$
+（源 DualIncl），$\tau_x,\tau_y>0$
+为源截断子格高度。对非零 $E$-线性映射
+$\delta$ 满足 $\delta\Lambda_y\subseteq\Lambda_x$，
+设 $A_v=\mathrm{amat}(x,y,v,\delta)$ 为真实无限位矩阵，
+则
+\[
+ \prod_{v\mid\infty}\|A_v\|_{\rm HS}
+       \ge(\tau_x\tau_y)^f .
+\]
+\end{theorem}
+\begin{proof}
+置 $k=\operatorname{rank}_E\delta>0$，
+$B_1=\delta\Lambda_y$，
+$B_2=\Lambda_y\cap(\ker\delta)^{\perp_h}$。
+两者均为秩 $k$ 的满格于各自张成空间；
+后者由有理 Hermitian 非退化及 $\Lambda_y$ 满秩得出。
+选 $u_c\in\Lambda_y$ 使 $\delta u_c$ 成为
+$\operatorname{im}\delta$ 的 $E$-基，
+选 $b_a\in B_2$ 为相应 $E$-基。
+令
+\[
+ I_1=[B_1:\sum_c\mathcal O_E\delta u_c],\quad
+ I_2=[B_2:\sum_a\mathcal O_E b_a],\quad
+ M_{ac}=h(b_a,u_c).
+\]
+两个指数是有限正整数（满格商为有限挠模）。
+$M$ 非奇异，因为 $(\ker\delta)^{\perp_h}$
+与 $E^n/\ker\delta$ 的配对非退化。
+
+先解释 IndexOf 的实际指数不等式。
+用 $\delta u_c$ 坐标将 $B_1$ 识别为
+$R_1\supseteq O=\mathcal O_E^k$，
+用共轭系数将 $B_2$ 识别为行格 $Q\supseteq O$。
+其指数分别为 $I_1,I_2$。
+令 $D=R_1^\vee\subseteq O$ 为普通点积整对偶。
+经典整格对偶的指数公式
+$[O:D]=[R_1:O]$ 可由 Dedekind 局部 DVR 上
+Smith 标准形及有限模基数的乘法直接引用；
+无须全局格自由。对 $r\in D$，
+定义 $E$-线性泛函 $\ell(z)=r\cdot[\delta z]$，
+其中方括号表示 $\delta u_c$ 坐标。
+其在 $\Lambda_y$ 上取整值，且消灭 $\ker\delta$。
+由非退化型存在唯一 $w$ 使 $\ell(z)=h(w,z)$；
+共轭稳定性与 DualIncl 给 $w\in B_2$。
+所以 $r\in QM$，即 $D\subseteq QM$。
+引用经典数域格余体积的变换公式
+$\operatorname{covol}(QM)=
+ |N_{E/\mathbb Q}(\det M)|\operatorname{covol}(Q)$
+（在 Minkowski 空间中取实行列式），
+得
+\[
+ |N_{E/\mathbb Q}(\det M)|\le I_1 I_2 .
+\]
+这正是 IndexIneq；不假定 $M$ 的各项为整数。
+
+在每个实位，记 $C_v$ 为 $u_c$ 的 $y$ 坐标列，
+$D_v=J_v$ 乘以 $b_a$ 的 $y$ 坐标列，
+$J_v$ 为标准签名矩阵。
+实际坐标运输给 $D_v^*C_v=\phi_v(M)$，
+$D_v^*D_v$ 等于 $b_a$ 的 Euclidean Gram，
+$A_v C_v$ 为 $\delta u_c$ 的 $x$ 坐标。
+由维数与核条件，$\ker D_v^*=\ker A_v$。
+设 $P_v=D_v(D_v^*D_v)^{-1}D_v^*$，
+则 $A_vP_v=A_v$。
+经典外幂范数界应用于 $A_vP_v C_v$，
+并用 Gram 行列式乘法得
+\[
+ \det((A_vC_v)^*A_vC_v)\det(D_v^*D_v)
+ \le \|A_v\|_{\rm HS}^{2k}|\phi_v(\det M)|^2.
+\]
+具体地，$(P_v C_v)^*(P_v C_v)=
+ C_v^*D_v(D_v^*D_v)^{-1}D_v^*C_v$，
+其行列式乘 $\det(D_v^*D_v)$ 即右端配对行列式平方。
+这复用 ArchIneq 与 ArchPlace 的真实签名运输，
+而非用正定 Hermitian 型替换原不定型。
+
+源 $\tau\le\mathrm{size}$ 给
+$\tau_x^{2fk}\le \prod_v\det G_{1,v}/I_1$、
+$\tau_y^{2fk}\le \prod_v\det G_{2,v}/I_2$。
+相乘并用 CM 范数恒等式
+$\prod_v|\phi_v(\det M)|^2=|N_{E/\mathbb Q}(\det M)|$，
+再用上式消去两个格指数：
+\[
+ (\tau_x\tau_y)^{2fk}\le
+ \left(\prod_v\|A_v\|_{\rm HS}\right)^{2k}.
+\]
+取正次根即得结论。
+\end{proof}
+
+\begin{corollary}\label{cor:latcount-packing-source-708}
+在上述实际格与坐标识别下，对源 LatCount 的
+有限集合 $S$，若
+$(x^{-1}\gamma y)_f\in K_{\rm set}$，
+$\operatorname{symD}_v(x^{-1}\gamma y)\le r_v$，
+$r_v\ge0$，则
+\[
+ |S|\le
+ \left(\frac{3\sqrt n}{\tau_x\tau_y}\right)^{2n^2f}
+ \exp\left(2n^2\sum_v r_v\right).
+\]
+\end{corollary}
+\begin{proof}
+有限位保格条件使每个有理矩阵
+$\gamma:\Lambda_y\to\Lambda_x$；
+不同元素的差 $\delta\ne0$ 仍映入该格。
+由前一定理至少有一个无限位
+$\|\mathrm{amat}(\delta)_v\|_{\rm HS}\ge
+\rho=\tau_x\tau_y$，否则乘积严格小于 $\rho^f$。
+源 BoxBound 取 $R_v=\sqrt n e^{r_v}$；
+由签名酉群 Cartan 奇异值与实际 symD 归一化，
+最大奇异值不超过 $e^{r_v}$，故 HS 范数至多 $R_v$。
+这一步保留源 symD 的实际定义核对。
+将有理矩阵元嵌入各位 $\mathbb C^{n^2}$，
+以每个点为中心取半径 $\rho/2$ 的开球之积，
+不同点的乘积球不交，并包含在半径
+$R_v+\rho/2$ 的大球之积。
+经典欧氏体积缩放给
+$|S|\le\prod_v((2R_v+\rho)/\rho)^{2n^2}$。
+因 $0<\rho\le1/4$ 且 $R_v\ge1$，
+$2R_v+\rho\le3R_v$，且实位数为 $f$。
+整理即得源常数，无额外依赖于集合 $S$ 的因子。
+\end{proof}
+上述为 LatCountAllOf 与 LatticeIsDiscreteGroup 的
+紧凑重构。实际 latSet 的满格及对偶包含在源
+LatticeIsometry、DualIncl 中供给：后者调用
+span\_recovery\_of\_integral\_adelic\_approx 和原 $I.L\_dual$。
+可采用经典有限 adele 格局部化：
+若 $L_f=L\otimes_{\mathcal O_E}\widehat{\mathcal O}_E$
+与源张成完全相容，则
+$\Lambda_y=E^n\cap y_f L_f$ 为满格，
+其有限完备化等于 $y_f L_f$；
+原 $L^\#=L$ 经局部化及 $y_f$ 酉性给
+$\Lambda_y^\#=\Lambda_y$。
+这里引用格局部化与 CRT 的标准事实，
+但实际 $E\otimes_F\mathbb A_{F,f}$、IntAf、
+Lf 运输仍须按源定义核对，不能由抽象同构直接宣布
+该接口已验收。LevelSubgroupProperties 中
+latSubEquiv 的两个 Sub 记录逐字段相同，
+ht、size、tau1 因而相同；
+无需另设一套高度或改变指数。
+
+\begin{proposition}\label{prop:ndense-nococompact-source-708}
+设源旗标的幺幂代数群 $N$ 与实际 $N_\infty,N_f$
+在 $F$ 点及 adele 拓扑下精确识别，
+$K_N=N_f\cap x_uK_2x_u^{-1}$ 为紧开子群。
+则 $N(F)$ 在 $N_f$ 稠密，并且存在紧集
+$C_N\subset N_\infty$ 使
+\[
+ N_\infty=\{\gamma_\infty:\gamma\in N(F),
+                \gamma_f\in K_N\}\,C_N .
+\]
+\end{proposition}
+\begin{proof}
+源 SlabNDensePf 采用严格升阶矩阵的 Cayley 多项式。
+在适配旗标基中，以 $J$ 为实际 Hermitian 型，
+$\mathfrak n$ 为严格升阶且 $Z^*J+JZ=0$ 的
+$F$-向量空间。$Z$ 一致幂零，故
+\[
+ c(Z)=(1+Z/2)(1-Z/2)^{-1},\qquad
+ c^{-1}(n)=2(n-1)(n+1)^{-1}
+\]
+均为有限多项式（只需 $2$ 在数域中可逆），
+互逆且保持源矩阵旗标及酉性。
+经真实基变换给 $F$-点和有限 adele 点的相容同胚；
+有限多项式的系数仅在有限多个素位有分母，
+故在受限乘积上连续。
+经典加法强逼近 $F$ 在 $\mathbb A_{F,f}$ 稠密
+由清分母和 CRT 给出，逐坐标应用于
+$\mathfrak n(F)$；经 Cayley 即得 NDenseAt。
+此处不需要半单群强逼近定理。
+若直接沿源 SkewHermitianApproximation，
+先近似矩阵 $W$ 再投影
+$(W-J^{-1}W^*J)/2$；
+先将误差模数扩大 $2m_Jm_{J^{-1}}$，
+消去矩阵分母，不能在素位2忽略半因子。
+源 KgOfClose 还须核对 $L_f$ 的双向格夹逼
+与实际主同余子群拓扑基。
+
+紧覆盖可直接引用经典幺幂群 adelic 商紧性
+（A. Borel, \emph{Some finiteness properties of adele groups
+over number fields}, Publ. Math. IHES 16 (1963), 5--30）。
+在上述点与拓扑识别下取紧 $C\subset N(\mathbb A_F)$
+使 $N(\mathbb A_F)=N(F)C$。
+有限位投影 $C_f$ 紧，用开右陪集 $q_{j,f}K_N$
+取有限覆盖；由刚证稠密性可选每个 $q_j\in N(F)$。
+对 $(x,1)=\gamma c$，
+若 $c_f\in q_{j,f}K_N$，则
+$\gamma_f q_{j,f}\in K_N$；
+而 $x=(\gamma q_j)_\infty q_{j,\infty}^{-1}c_\infty$。
+故取 $C_N=\bigcup_j q_{j,\infty}^{-1}C_\infty$。
+这是紧集，且所有有理因子满足实际水平条件。
+\end{proof}
+源 UnipFinal.noCocompactC\_holds 采用
+UnipLatStepPf.latStepC\_holds、
+PrincipalCongruenceMemLevel.noCocompact\_of；
+以上以经典 adelic 紧性替代冗长逐级清分母证明，
+但前提仍是同一个真实 $N,K_N$ 的识别。
+原源码的逐级路线保留为核对证据：共同模数
+$2^{N_0}d_Bd_{B'}g c_Ld_L$；
+逐阶 skew 投影、Cayley 乘法消去最低级，
+剩余误差进入下一升阶，统一紧残差有限次相乘。
+本稿不再重证该逐级路线，亦不将尚未核验的
+矩阵拓扑识别标记为完成。
+
+\paragraph{HHX 有限维性的真实切口。}
+RowsFinDimLink.rowsFinDim\_link 直接调用
+CompanionTheory.D.gk.RF.automorphic\_forms\_finite\_dimensional，
+不是普通有限维线性代数。
+RowsDef.RowsFinDim 要求实际基本域、右正则表示、
+局部常值且支撑于 Kset 的有限位卷积核 $e$，
+每个实位的酉不可约表示、正式度、单位向量
+和局部系数 $L^1$；结论为真实两个算子的公共
+不动点子空间 HH 有限维。
+RowDictPf 使用 Schur 正交得
+$d_v=\|w_v\|^4/\int |\langle w_v,\sigma_v(g)w_v\rangle|^2$，
+与实际 Haar 一致；局部加权可积给 phLoc 的 $L^1$。
+RowsFinDimOf.rowsFinDim\_of 将
+$T=R_{\rm ph}$ 与 $R_e$ 组装为卷积核
+$\varphi(g_\infty)e(g_f)$ 的算子，
+并取 $\varphi(g_\infty)\mathbf1_{K_p}(g_f)/\mu_f(K_p)$
+作检测核；$K_p$ 是实际保持 $e$ 左不变的紧开子群，
+不一定等于 $K_2$。
+Schur 卷积与有限位平均给检测核再生，
+但还必须证明尖点处的消失/紧集检测
+（Core、CuspAdel）、有界代表及卷积运输，
+再用 FiniteDimensionalFromLinearForms。
+不得用笼统的“自守形式有限维”替代此处
+特定核、表示、共同不动点及量词。
+因此本轮只固定真实 HHX 的引用与待审清单，
+不将 RowsFinDim 或 IotaKer 冒称已闭合。
+
+\paragraph{本轮验收边界。}
+完成 LatCount 的具体分离、指数与球装填证明，
+及以经典 adelic 紧性和有限位加法逼近为输入的
+NDense/NOCocompact 统一组装。
+保留实际格与拓扑识别、symD 归一化、
+ReductionTau 的连续正性、ClassFin 等义务。
+下一切口是这些真实识别和 HHX 的紧集检测；
+不再添加无终端回链的旁支。
+I 逻辑归约保持完成，II--V 仍未整体闭合，
+未完成独立 H 证明、Lean 内核重放及第211章
+证明项隔离。
