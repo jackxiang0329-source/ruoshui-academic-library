@@ -2260,54 +2260,150 @@ prim\_reflect, strip} 及 \texttt{CritLine.critLine}，
 并单独排除 $s=0$（$\zeta(0)=-1/2$）及负偶整数的平凡零点，
 即可恢复 \texttt{Claim.zeta} 的完整 RH 目标。
 
-\paragraph{真实顶层依赖（固定源码直接调用，非完整传递依赖图）。}
-\texttt{Main} 的五个结论共用 \texttt{allChi}；
-后者直接调用 \texttt{FinalTheorems.everyCharacter}。
-\texttt{MainConclusion} 实际由
-\texttt{galoisLocalGlobalStrong\_recParameter} 给出 Row，
-再以同一 Row 同时构造 \texttt{OpenLiteratureStatements} 和
-\texttt{vwin\_of\_row}，随后调用
-\texttt{every\_character\_of\_literature\_of\_vWin}。
-\texttt{RowSrc} 又直接使用 \texttt{galoisRepresentations\_of\_thetaLift}
-和 \texttt{tLiftK}；\texttt{VwinOfRow} 的三项输入为
-\texttt{OpenImageCondition.mk}、\texttt{baseChangeN}、Row。
-另一支 \texttt{EveryCharacterOfLiteratureOfVWin} 传入
-\texttt{published\_results\_eigen}、\texttt{published\_results\_first}、
-\texttt{ThetaIntegralsAgree}、\texttt{LocalMatching}、
-\texttt{CovolumeBoundOfX}、\texttt{RecTExists} 及 VWin。
-\texttt{SiegelEisensteinSecondTermHypotheses} 将其合为 Green、
-VWin 与非空的 definite-side \texttt{HypsAlt}。
-最终 \texttt{TopPlug} 取 $\lambda=3/2>1$，
-由 \texttt{forall\_goal\_of\_shape\_of\_hyps} 供给 TopG，
-由每个本原 $\psi$ 的 VWin 通过 \texttt{supplyChi} 供给 HostExW，
-调用 \texttt{zeroFreeAll\_of\_topG} 再调用 \texttt{imprimitive}。
-\texttt{ZeroFreeAllOfTopG} 明确要求同一族的
-\texttt{FamilyClassConnected} 与主机窗口；它使用
-\texttt{zeroFreeOn\_of\_tiedWin\_cyc}、\texttt{formB}、
-\texttt{level\_gm\_le\_on\_family\_scales}。
-因此 VWin 单独成立不是 GRH，亦不能将所有剩余任务都等同于 Kato。
-源 \texttt{TopG} 的量词覆盖每个 $\lambda>1$ 及每个合格要求，
-但在上述终点调用只需合法取 $\lambda=3/2$。
-\texttt{hypV\_of\_cls} 的阈值 $x_1+1$ 以及
-\texttt{eFamC\_of\_cls} 的常数4须保留，不能用独立窗口替代同一族。
+\paragraph{v0.164：由终端逆向确定主链切口。}
+固定上游提交 \href{https://github.com/CocoSgt/riemann-hypothesis-lean/tree/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4}{7cbf7a0}。
+令 $R=\mathrm{Row0b}(\mathrm{recT})$、
+$L=\mathrm{RecTExists}$、$W=\mathrm{VWin}$，
+$G=\mathrm{Green}$，$D=\mathrm{Nonempty}(\mathrm{HypsAlt})$
+（此处 $D$ 取源 closed LinkN 与 DefiniteSideCondition），
+$P=\mathrm{TopG}$。
+这些是同一固定源码中具有确定类型的命题，非另造的等价公理。
+五板块是编辑切口，允许共享依赖，而非五条独立证明。
 
-\paragraph{主链闭合标准与证据分级。}
-从本阶段起按以下切口推进，而非按新增引理数计进度：
-（I）终端反射与导子分解（本节给出经典输入下的完整论证）；
-（II）TopG 与分析零点排除主估计；
-（III）Row 及局部整体参数实现；
-（IV）VWin 的窗口、Selmer 与高度界；
-（V）Green、theta 匹配、covolume 及 definite-side 族供给。
-后四项是当前可见的主链切口，不声称互相独立或穷尽全部依赖；
-须继续核查实际声明，尤其不可因为有名为 Literature 的接口就认作已证。
-经典已发表定理允许准确陈述、正式引用并核对适用条件，
-无需在本书中重复数十万项基础证明。
-新颖主估计、非标准强化、常数均匀性、对象存在性和潜在循环
-则必须逐项独立论证；发现缺口须隔离，不凭引用掩盖。
-每轮只有在一个切口的全部待证输入被消除或有精确可引用出处时，
-才将其记为纸面闭合；其余标为条件式或未核验。
-局部命题数、章数和提交数不能换算为闭合百分比。
+\begin{proposition}\label{prop:reverse-terminal-cut-548}
+在源对象与参数精确识别下，下列为终端直接证明链：
+\[
+\begin{gathered}
+ R\land L\ \Longrightarrow\
+ O=\mathrm{OpenLiteratureStatements},
+ \qquad R\Longrightarrow W,\\
+ O\Longrightarrow (G,D)\quad
+ \text{经七项实际局部整体及几何输入},\\
+ G\land D\Longrightarrow P,\qquad
+ W\Longrightarrow
+     \forall\psi\;\mathrm{HostExW}(3/2,G_\psi.\mathrm{req}),\\
+ P\land W\Longrightarrow
+ \mathrm{ZeroFreeAll}\Longrightarrow H.
+\end{gathered}
+\]
+最后一行须使用同一族的尺度估计与解析窗口判据。
+$H$ 再经命题 \ref{prop:grh-terminal-reflect-548}
+及模1反射给出五个终端声明。
+本命题记录实际调用的充分切口，
+不声称该图是语义上的最小必要条件。
+\end{proposition}
+\begin{proof}
+逐一对照实际证明体，不从导入路径猜测：
+\begin{enumerate}
+\item MainTheorems.allChi 取 FinalTheorems.everyCharacter；
+MainConclusion.everyCharacter\_of\_row 将同一个 $R$
+传入 $\langle R,\mathrm{recTExists},R\rangle$ 与 vwin\_of\_row。
+RowSrc 取 galoisRepresentations\_of\_thetaLift(tLiftK)，
+其证明体再取 geoOne\_holds 与实际 theta lift。
+VwinOfRow 将 OpenImageCondition.mk $R$、baseChangeN、$R$
+送入 automorphic\_window\_of\_inputs。
+\item EveryCharacterOfLiteratureOfVWin 将
+published\_results\_eigen、published\_results\_first、
+ThetaIntegralsAgree、LocalMatching、CovolumeBoundOfX、
+RecTExists 和 $W$ 送入 every\_character\_of\_theta\_integrals\_local\_matching。
+其前六项供给 Green 和 definite-side 非空假设；
+CovolumeBoundOfX 的实际证明调用 topCovolSlim2\_use\_alt\_alt。
+不把名为 literature 的包装定理当作现成外部文献。
+\item SiegelEisensteinSecondTermHypotheses 的共同常数
+$c=\max(CF0,CF1)$ 保证评价网格、行函数、linked bundles
+及 parametersOfDependence、extensionWithOrigin、AtProperty
+使用同一个数据。hypotheses\_nonempty\_of\_unramified\_exponents\_alt
+进一步组合 large unramified exponent bundles、$N$ 行、
+allRows 及第三层实际解析输入，得到 $D$；
+不得以不同见证分别满足各条件。
+\item TopPlug 取 $\lambda=3/2>1$，由
+shape\_closed\_link\_n\_of\_green 和
+forall\_goal\_of\_shape\_of\_hyps 构造 $P$；
+SupplyChi 对每个本原 $\psi$ 只取真实 VWinAt $\psi$ 的401高度参数，
+以 supplyOfAdm 和 admissibleClassesTwistedChar 给 HostExW。
+401不是零点界，亦非可以随意改动的阈值。
+\item ZeroFreeAllOfTopG 中，固定同一个 $F_m$，
+hypV\_of\_cls 与 eFamC\_of\_cls 均用 $x_1+1$，
+后一接口取指数4；由 $P$ 得 $e_D,e_L,\epsilon_1$
+及整个窗口的 FamilyClassConnected。
+将同一族的 EFamC、类条件与 ChainTied，
+连同 level\_gm\_le\_on\_family\_scales、formB
+交给 zeroFreeOn\_of\_tiedWin\_cyc。
+最后 imprimitive 运输到所有模数及字符。
+\end{enumerate}
+这些步骤保持实际源量词和共享对象；
+第578章的 FormB 与第564章等窗口论证直接复用。
+\end{proof}
 
+\paragraph{明确第701--708章的取舍依据。}
+TopShape 的实际证明使用
+selection\_closed\_of\_wu\_decay\_alt，
+而非仅在 import 中出现 WuDecay。
+该定理将 $hWu=\mathrm{WuDecayOfGap}$、
+$hRF=\mathrm{RowsFinDim}$ 送入 $\mathrm{finXC\_of}$，
+再经 closed\_finX\_of\_gapHyp、
+complementFive\_closed\_of\_image\_v0 得
+ComplementCountFamily；TopShape 将此结果与
+行和单映射、尺寸条件组合为 DivisionKernelConstantBounds，
+进而得 closed LinkDIVt 并用于 topDesWin。
+这条直接调用路径说明 WuDecay 的供给不能整体删去。
+反向继续追踪的目标应为
+$hWu,hRF\to\mathrm{FinXC}\to\mathrm{ComplementCountFamily}$，
+而非从所有局部 Bessel、Haar 或格点命题中任意挑选。
+只有证明某项属于上述实际调用的下游，或为其中
+某个非标准输入所必需，才继续展开。
+目前没有 elaborated proof term 的全局可达集，
+不宣称任何未核对的分支已被数学上排除；
+历史第677--708章保留为支撑候选，停止无目标扩写。
+
+\paragraph{五板块工作单（闭合定义不同于篇幅）。}
+\begin{description}
+\item[I：终端归约。]
+交付物为本章从本原非消失到 $H$ 及四终端的推论；
+经典输入 NIST DLMF \href{https://dlmf.nist.gov/25.15.E4}{25.15.4}
+（导子因子）、\href{https://dlmf.nist.gov/25.15.E5}{25.15.5}
+（本原函数方程）、\href{https://dlmf.nist.gov/25.4.E1}{25.4.1}
+（模1反射）、\href{https://dlmf.nist.gov/5.2.i}{5.2(i)}
+（Gamma 无零点）、\href{https://dlmf.nist.gov/25.15.E9}{25.15.9}
+（非主字符在1非零）已重新查阅。
+式25.15.9只说明实点1，不替代整条实部1的无零线。
+模1采用单独的 zeta 函数方程，不套用非主字符的整性。
+本板块作为逻辑归约已闭合，不包含 $H$ 的证明。
+\item[II：TopG 及终端主估计。]
+复用第564、573--580、581--588章现有分析内容；
+主交付物是同一族的完整窗口估计与 TopG 供给，
+非 FormB 的又一次证明。保留实际 DivisionKernel、
+ComplementCountFamily、LinkN 的共同见证及量词。
+\item[III：Row/Galois 与参数。]
+以 $R,L$ 为交付物，分别追踪 geoOne\_holds、tLiftK
+及 RecTExists 中 artEx、cuspEx、exists\_isLExt、extDim、
+extTw、extDual、extInj、extDepth、typeIff 的调用。
+已有局部 Langlands 对应只在精确归一及强化条件
+核对后引用，不由普通对应直接断言全部 Row。
+\item[IV：VWin/Selmer。]
+交付物 $W$ 对每个本原字符的真实 VWinAt 401。
+复用第541--556章的同时窗口、计数归约及误差吸收，
+追踪实际 automorphic\_window\_of\_inputs 的
+局部表示、整体/基变换、Galois 上同调、CM 四组输入。
+要求在同一窗口上同时成立，不以点态估计替换全窗口。
+\item[V：Theta/Green/几何。]
+交付物 $G,D$ 与其实际前六项输入；
+优先明确 ThetaIntegralsAgree、LocalMatching、
+CovolumeBoundOfX 的精确陈述与共同数据，
+再追踪本板块自身及与 III、II 共享的实现。
+不得把任意紧覆盖或局部角色计算当作全局匹配。
+\end{description}
+
+经典结果的引用记录须给作者或权威来源、准确条目、
+适用范围、归一化和从原定理到源接口的运输；
+新颖统一估计、强化条件和对象存在性仍须提供论证。
+采用四类状态：已核对经典引用、纸面蕴含、固定源码直接调用、
+未核验底层义务。前两类不能替代上游对象供给。
+实际源码审计没有重放 Lean 内核，不是本书独立完成 GRH。
+以本节和最新台账作为唯一反向工作单，旧段落作为历史证据。
+第211章反例暂保留，待证明项级隔离，不能仅按文本搜索断言无关。
+
+\paragraph{历史外部核验记录（非本轮重新核验）。}
 外部核验证据：Michael Rubinstein（University of Waterloo）的
 \texttt{https://www.math.uwaterloo.ca/\string~mrubinst/alpoge\_claude\_grh/}
 报告 2026-11-21 的全模块编译、公理审计、Lean kernel replay 及
