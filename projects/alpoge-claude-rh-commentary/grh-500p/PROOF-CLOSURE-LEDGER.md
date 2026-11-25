@@ -1462,3 +1462,54 @@ lem:hw-casimir-norm-708：gl_n 交换关系、符号伴随及紧正根消失给�
 五板块：I 经典输入下终端归约保持；II/V 共享的初始非消失分析与有限路径义务取得纸面证明，TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例传递隔离仍待完成。原每小时任务未修改。
 
 实际验证：实时 HEAD、main.tex、台账、原章及上述 35 个固定源相关声明读取；审计分支 blob 回读、新节 12810 字符、8章不变、34 标签唯一、引用目标及 LaTeX 环境配对通过字符串检查；未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环依赖审计及独立专家复核。封面历史 v0.120 保留，GRH 尚未由本中文稿独立证明。
+
+
+## 统一合稿阶段41（v0.156）：Capelli 非交换代数、Euler 特征多项式及目标非零商
+
+基线 d9fdc103946bc669dd883bcbc29dbdb4385d0488。第708章新增十一项结果（含条件式定理），最终 blob ccb62dd40ca2e052612dc5d7ca7e59652591a854；章稿提交 25b628bc8ce221b1809c47830db7658c00ec7cca、ac528d629f9099ea32e78fa4d73152eb18ef7b1a。保持708章、main.tex及文件数量。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 的 31 个文件（相关声明） | blob |
+|---|---|
+| CapelliIdentity/WhittakerZeroStatement.lean | 7bffd0c534f9c9d3f8be91049d9f2e5df0541630 |
+| LaplaceEstimates/QuotP.lean | a07ee813e91eb1c4c2efd71e0c1dd15ff75e4ae6 |
+| LaplaceEstimates/QuotM.lean | 7bfa9093858959c95719eeb9563cde93bddf76c3 |
+| LaplaceEstimates/FinProj.lean | b424058920ba576d5809d8f993f6653362be7012 |
+| CapelliIdentity/CapelliWhittakerZero.lean | 600a64cd8b0ed1c19b94c5f1f635d43ad01b013f |
+| CapelliIdentity/Tensor.lean | 0624a1db339299289664da7b704cce3e830f1a1e |
+| CapelliIdentity/Central.lean | ead3259ed5e60de3fd991f63316b9a490357685d |
+| LaplaceEstimates/QuotMA.lean | 6b2780a1444ffdcbb0aee994a4d77e957f9be3bc |
+| CapelliIdentity/Expand.lean | 16c2ec0d5a11c4f2889d965ac523d59530f2ee9c |
+| CapelliIdentity/RowCol.lean | f3f1c250add1bbdb5d857b57af41409c68cc3f59 |
+| CapelliIdentity/ColAnti.lean | e72cab9ab08c4d8ffd0ba256338db693c631c2e9 |
+| LaplaceEstimates/QuotPA.lean | 86c95b979f12dcbc0269ddf2a78fc0b1ac46bda9 |
+| CapelliIdentity/RowColA.lean | f07743ea073244b35189bcf8ebb7828b5b129682 |
+| CapelliIdentity/RowAnti.lean | 6a6bbba7866516f57fce8409812edb63de822c01 |
+| CapelliIdentity/BasicCycleRangeLastCastSucc.lean | b792f72a035c0336fdd73ab810e52234012ad105 |
+| CapelliIdentity/CapelliCentralStatement.lean | 7dd8a988a9cda60e33154e8dc92e01c078799df7 |
+| KTypeLemma/ExistsCommutingProjectionImage.lean | b05cbec430f04431989f30ec56eec176c5f05633 |
+| LaplaceEstimates/ReproducingFormulaClosedInvariant.lean | 129303563bcfadb22521b567bfce749cdeba6348 |
+| LaplaceEstimates/CapVal.lean | b4627395df445e7bc53fbd48ca264cd523b32883 |
+| LaplaceEstimates/ImageLeClosGen.lean | 16a168262a4f8e792ed5b7cdeda95333c88eb18d |
+| KTypeLemma/ThreeAddLeGapBound.lean | e357d7f85aa276edcdfe383285094ba1f1b003a2 |
+| LaplaceEstimates/ClosedIrreducibleLowestTypeData.lean | e75e04a1eb7d8751f9fa47e61a40ffc51adc4834 |
+| CasimirCoefficients/TopContDiffOn.lean | b4372ddd9a6a789177127d3fd9373f4974dc3901 |
+| CasimirCoefficients/ChainHSlice.lean | 7ec5e25537e1b32a2e0ec7a9c81691182035291b |
+| CasimirCoefficients/PsiMLocal.lean | 2729addf517c732e9e0e3858705a479bde26fcd9 |
+| KTypeLemma/QuotientHighestWeightTensorStandard.lean | 6cedcc198262838985192a334e78e23e6a947611 |
+| KTypeLemma/ConeNorm.lean | a26405d1224e6d946ee5f72c13e8a4652bfe9c82 |
+| KTypeLemma/K2V.lean | 0a45364f625c06970422afaa3130ace6707df262 |
+| KTypeLemma/K2Vd.lean | 3b9f68a8f93fee212aab034f4cb4cb651bdd340f |
+| LaplaceEstimates/ExistsOrthogonalProjectionInner.lean | 1886f7ab9faf4e192151777b2709b5d1520e5848 |
+| LaplaceEstimates/ToL2CongrOnUnitaryBis.lean | 73f3597859c96d24c7fac6f30f090556a171b81d |
+
+thm:capelli-minors-708：从 gl 交换关系证明相邻两列的带移位二项反对称；置换配对得列交替、重复指标消失；列移位 x−j 与行移位 x−p+1+i 用反代数、协变交换子和全部删行删列求和抵消，严格得到 M=N。未使用普通非交换 Laplace 展开。prop:capelli-central-708：协变式在完整指标上消失，中心性及全最高型标量乘积；明确不能把紧最低型当全最高型。thm:capelli-cofactor-eigen-708：重复行列零及首行/首列展开给 nnPlus/nnMinus 两特征方程，标准与对偶张量 Casimir 分别为 C2+n+2A、C2+n+2B。cor:capelli-characteristic-708：在中心特征值已供给时，用形式变量多项式的左代入（算子系数保持在右）直接消去余子式矩阵，证明 prod(A−θ_s)=0、prod(B−θ'_s)=0，不需有限维、自伴或 Verma 多项式假设。互异根 Lagrange 分解、目标 Casimir 差值 ±2λ_s+1 精确恢复。
+
+thm:capelli-whittaker-708：严格块上字符，先右端 r 列、再左端 r−1 行、最后首行末列，恢复 (-1)^k κ C_D(x−r)ℓ，κ 为真实 2r 个简单对的乘积（跨中块 r−1→r+k）；r=0 用相同行列子式。紧最高权标量在 ω−1、ω 分别为 prod(u_j−λ_s−1/2)、prod(u_j−λ_s+1/2)，本轮真正证明小行列式恒等式，不把真实框及微分等变当作已证。prop:capelli-phi-central-708：前导主子式负幂在 −L 的下三角根上消失，对角权 μ，行式从末行逐项得到 prod(x+μ_i−(n−1)+i)；GL 内共轭不变性及紧平均逐阶微分给 psM 中心值。PsiMLocal 局部公式保留为真实输入。prop:capelli-val-transfer-708：用实际最低型系数等式及局部公式，中心算子差向量处于闭群生成空间且正交于全部群平移，故为0；中心性传至全生成模。与特征多项式推论合用消去 K1V/K1Vd 的独立代数义务。
+
+lem:capelli-kfinite-lift-708：有限词长层紧稳定、交织核的有限维正交补保持紧作用，最高型提升及源一维条件下共同最高型线。lem:root-cone-rigidity-708：反单调 λ 与正根锥 β 给 ||λ+β||²≥||λ||²+||β||²，恢复 cone_norm。thm:quotient-nonzero-extraction-708：真实 quotient 输入(a)目标最低型存在、(b)共同最高型线、(c)闭包 K 有限识别下，以正交补投影消除其他像，证明 W∩φ(Z)=0，选取基原像得到 Y'→W 同构且 Y'∩Z=0；保留 k3V、k2V、data_kfin_le 等实质表示论条件。prop:finproj-reproduction-708：Schur 正交、L² 左平移强连续、紧邻域 Fubini 得点态复现，缩放 α=Cd/||f||² 恢复实际 finProj；ClosedIrreducibleLowestTypeData 的 rigid_universal、data_unitary_equiv、isDS_sigLam、形式度仍需真实供给。
+
+下一阶段：直接追踪 k2V 的 LowestKTypeLink、LowestKTypeVectorExists、lowestKType_tensor_lift、lowestKType_trace 与标准/对偶权锥、一维性；k3V 的 Bochner/Schmid 最小权下降，data_kfin_le 及 DecDeriv、tMap_spec/per_spec 真实各阶导数主控；PsiMLocal、框架简单根非零仍保留。不要重复已经纸面证明的 Capelli、初始高斯、体积、积分、参数路径。本轮并未完成 StepUp/StepDown 整体闭合。
+
+五板块：I 经典输入下终端归约保持；II/V 共享 Bessel 非消失链的 Capelli 代数及非零商抽取有实质纸面进展；TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例传递隔离仍待完成。原每小时任务未修改。
+
+实际验证：实时 HEAD、main.tex、台账、原章和上述 31 个固定源相关声明读取；审计分支 blob 回读、新节 14093 字符、8章不变、46 标签唯一、新引用目标及 LaTeX 环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环依赖审计或独立专家复核。封面历史 v0.120 保留。GRH 尚未由本中文稿独立证明。
