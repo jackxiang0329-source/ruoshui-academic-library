@@ -24627,3 +24627,188 @@ LemmaK、ends0、CountII/III、CountI/V、HVCore
 第二、第五板块复用既有结论，不扩张无关引理。
 第211章反例保留，尚未完成全文 XeLaTeX、
 Lean 内核重放、公理审计及独立专家复核。
+
+
+\paragraph{LemmaK 的实际末端：局部不变量与全局长度常数（v0.254）。}
+固定上游 \texttt{7cbf7a0}。本轮沿第四板块
+\texttt{KFinal}、\texttt{LemmaKOfLitN} 追至 ClassCounting
+中的 \texttt{lemmaK\_of\_steps}，不再把 LemmaK
+当作仅由经典对偶直接给出的结论。
+记 $\ell$ 为素数、$n=[L:\mathbb Q]\ge1$、
+$D=|\operatorname{disc}L|\ge1$，$e\ge1$ 为整数，
+并置
+\[
+ K_C(e,n,D)=\exp\bigl((2en)^C\log(2D)\bigr).
+\]
+这与固定源的 kBound 定义相同，$C$ 须先于
+$\ell,L,e$ 及局部数据固定。
+
+\begin{proposition}\label{prop:lemk-local-nu-548}
+设 $U\le\mathbb Z_\ell^\times$ 为有限指数子群，
+$h=[\mathbb Z_\ell^\times:U]$，$e\ge1$。
+令 $\nu_\ell(U,e)$ 为满足对所有 $u\in U$
+有 $\ell^j\mid(u^e-1)$ 的最大 $j$（若无有限上界则为无穷）。
+则
+\[
+ \nu_\ell(U,e)\le2+v_\ell(h)+v_\ell(e).
+\]
+若 $L$ 的局部数据集 $S$ 由 $\ell$ 上方的不同有限素位组成，
+各局部分解群的 cyclotomic 像 $U_v$ 指数为正且不超过 $n$，
+则
+\[
+ \sum_{v\in S}\nu_\ell(U_v,e)
+ \le n(2+\lfloor\log_\ell n\rfloor+e).
+\]
+\end{proposition}
+\begin{proof}
+因单位群交换，商群的阶为 $h$，
+所以 $(1+\ell^2)^h\in U$。
+使用经典提升指数公式（LTE）的情形
+$v_\ell((1+\ell^2)^m-1)=2+v_\ell(m)$，
+对 $\ell=2$ 也成立，因为 $1+\ell^2\equiv1\pmod4$。
+取 $m=he>0$，即得第一不等式，
+并排除 $\nu_\ell(U,e)=+\infty$。
+此处不将无限指数的 Nat.index 总定义值0
+误作正整数指数。
+固定源的局部比较给惯性像包含于分解像，
+且惯性像指数为正、至多 $n$；
+分解像指数整除该指数，故仍为正且至多 $n$。
+于是 $v_\ell(h_v)\le\lfloor\log_\ell n\rfloor$。
+由 $\ell^{v_\ell(e)}\mid e$ 有 $v_\ell(e)\le e$。
+经典素理想分解次数公式给
+$\sum_{v\mid\ell}e_v f_v=n$，故 $|S|\le n$；
+相加得第二式。
+\end{proof}
+对应 SFinal.sf\_nu、sf\_loc 及 CardAbove.cardAbove。
+最后一式只在实际局部长度等于这些 $\nu_\ell$ 的和
+时才是源 sumLocalH0TwistLength 的界；
+该识别来自 local\_H0\_length\_eq\_sum，
+惯性像指数界来自 ineOpen，须核验原局部数据、
+cyclotomic 像及扭曲约定，不能用任意局部群替代。
+
+\begin{proposition}\label{prop:lemk-length-548}
+设 $M$ 是 $\mathbb Z_\ell$ 模，$s\ge0$ 为整数。
+若其扩展长度满足
+\[
+ \operatorname{length}_{\mathbb Z_\ell}M
+ \le s+n(2+\lfloor\log_\ell n\rfloor+e),
+\]
+则 $M$ 有限，令 $k$ 为其长度，有
+$|M|=\ell^k$，且若 $\ell\le n+1$，则
+\[
+ \log |M|\le s\log\ell+
+ n(3+e)\log(n+1).
+\]
+\end{proposition}
+\begin{proof}
+右边有限，故 $M$ 有有限组成列。
+直接使用经典有限长度模的组成列与
+长度可加性定理：$\mathbb Z_\ell$ 是局部环，
+其任意单模同构于剩余域 $\mathbb F_\ell$，
+所以各组成因子恰有 $\ell$ 个元素。
+沿组成列的短正合列逐次乘群阶，
+得 $M$ 有限且 $|M|=\ell^k$，零模的群阶为1。
+不能在证明有限性之前对无限群的 Nat.card 总定义
+直接取实对数。
+又 $\log\ell\le\log(n+1)$，以及
+$\lfloor\log_\ell n\rfloor\log\ell\le\log n$，
+乘长度界以正数 $\log\ell$ 并合并即得结论。
+\end{proof}
+对应 SFinal.sf\_card 与 sFinal 的有限性证明。
+实际 $M=H^2(\mathbb Z_\ell(e+1))$、
+$s=\mathrm{shaInv}(L,\ell,e)$ 的有限整数值。
+源 VLen\_le\_shaLen\_add 在 Poitou--Tate 对偶、
+局部有限性与局部 Tate 对偶及 totally complex 的
+ptCase 下给上述长度界，再经 shaLen\_eq\_shaInv
+与局部不变量识别；$\ell\le n+1$ 来自
+HasMuQ 与 K.primeLe，不能忽略根单位条件。
+尚未独立验收这些源识别及对偶的归一化。
+
+\begin{proposition}\label{prop:lemk-uniform-constant-548}
+若在上述条件下 $s\log\ell\le K_C(e,n,D)$，
+则同一个
+\[
+ C_K=\max(C,0)+9>0
+\]
+满足 $\log |M|\le K_{C_K}(e,n,D)$。
+$C_K$ 与 $\ell,L,e$ 及 $S$ 无关。
+\end{proposition}
+\begin{proof}
+设 $x=2en\ge2$、$Y=\log(2D)\ge\log2>1/2$、
+$A=x^{\max(C,0)}Y>0$。
+由于 $e,n\ge1$，
+\[
+ n(3+e)\log(n+1)
+ \le 4nY(2e)(2e+3)\log(n+1)=Q .
+\]
+由 $\log(n+1)\le n$、$2e+3\le5e$，
+$Q\le10x^2Y$。又 $x\ge2$ 给
+$x^9-1\ge10x^2$，且 $A\ge Y$，
+所以 $Q\le(x^9-1)A$。
+令 $B=(x^9-1)A\ge0$。
+指数函数经典不等式 $\exp B\ge1+B$ 给
+\[
+ K_C+Q\le \exp A+B
+ \le\exp A(1+B)
+ \le\exp(A+B)=K_{C_K}.
+\]
+结合上命题即得。未把 $C$ 当成非负，
+也没有在选择素数后另行修改 $C_K$。
+\end{proof}
+对应 GeneratorCountTuples/NumFin.numFin
+与 SFinal.sFinal，保留源精确指数 $\max(C,0)+9$。
+此处给出了 ShaK 到 LemmaK 的数值末端，
+而非从 Poitou--Tate 直接得到 ShaK。
+
+\paragraph{LemmaK 与 VWin 的实际剩余依赖。}
+ClassCounting/LemmaKOfLitN.lean 中的 lemmaK
+调用 lemmaK\_of\_steps，而其证明体准确为
+\[
+ \begin{aligned}
+ T&=h_8(h_1,h_2,h_3,h_4,h_6,h_7),\\
+ C'&=h_{12}(h_1,h_2,h_3,h_4,h_5,h_{10},h_{11}),\\
+ U'&=h_{13}(h_1,h_B),\\
+ F'&=h_{16}(T,h_9,C',U',h_{14}),\\
+ K'&=h_{20}(F',h_{15},h_{17},h_{18},h_{19}),\\
+ \mathrm{LemmaK}&=h_{21}(h_P,h_F,h_T,K').
+ \end{aligned}
+\]
+这里 $h_B$ 为 BOdd，$h_P,h_F,h_T$ 为上述三项对偶与有限性。
+$h_1,\ldots,h_{21}$ 依次为
+SChain、SPrism、SPrismMul、SZc、SRel、STrans、
+SCoc、SThetaOf、SPhi、SEta、SStein、SClassOf、
+SUpperOf、SDetect、SCount、SFewOf、SSha、
+SLayer、STors、SNum、SFinal。
+$K'$ 是存在统一 $C$ 的 ShaK，
+不是任意固定域上的有限性。实际 BOdd 取
+PositivityTheory.KB.bOdd\_zk，
+是带奇偶、稳定秩、复位数限制的秩界，
+不能将经典有限群计数当成这一输入。
+h20 的 NumThree.sNum 取
+$5(\max(C_0,9)+2)+11$，
+消费同一 STors 的常数 $C_0$ 与 SLayer 给出的
+域扩张、判别式和 Sha 不变量单调性。
+ExponentLe.sTors 的实际数值指数为24，
+其上游是 HermiteNormalForms.Assembly 的
+tors\_le 和 orbnum；这些真正的挠同调及 Selmer
+估计还未由本轮证明。下一次应沿 ShaK、SLayer、
+BOdd 与 SUpper 的秩界回溯，而非再证明长度乘法。
+
+HVCore.of\_four\_alt 对同一个 hK 调用
+Win.thmBab\_of\_lemmaK（另有 Ferrero--Washington），
+随后取其 $B=401$ 的结论及 hK 的 $C_K$ 见证。
+Odd.thmBcFree\_of 另用 ML.iv（对偶及 hN.coh.uo），
+CountZ 另用 X.propZ。
+CountI 从 ends0 的第一分量经非分歧自守性和 Kato 输入，
+CountV 使用第二分量的 reduced unitary lift，
+CountII/III 通过同一 hK 与 sp4In0。
+因此不能把四个 Count 的存在仅归因于 LemmaK，
+也不能由有限个窗口点的估计宣称 VWin。
+
+本轮三个命题是源 SFinal 末端的独立条件式纸面证明，
+第四板块实际 ShaK、BOdd 及计数供给仍开放；
+第二板块全窗口算术界、第三板块真实几何实现、
+第五板块实际 Theta 供给仍未无条件验收。
+第一板块终端归约不重复。第211章反例保留。
+全稿编译、Lean 内核重放、终端公理和传递依赖、
+独立专家复核仍须分别验收；不声明无条件 GRH。
