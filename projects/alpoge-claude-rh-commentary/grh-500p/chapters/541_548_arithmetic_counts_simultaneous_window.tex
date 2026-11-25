@@ -25100,3 +25100,291 @@ BOdd 的真实困难已缩至周期分离与权分解。
 第211章反例保留；整本编译、Lean 内核及公理闭包、
 证明项传递依赖和专家复核尚待验收。
 不声明无条件 GRH。
+
+
+\paragraph{SFew、SCount 与 SSha 的共同有限层及检测（v0.256）。}
+固定上游 \texttt{7cbf7a0}，本轮消费 v0.255
+已经重构的 SUpper 与指数运输，逆向处理
+ShaK 的三个实际计数供给，不重复整数秩估计。
+
+\begin{proposition}\label{prop:sha-pe-divisibility-548}
+设 $\ell$ 为素数、$c\ge1$、$M<\ell^c$，
+$0\le E<M$，$q=\ell^\nu$，令 $a=1+\ell^c$。
+在 $\mathbb Z/q$ 中有
+\[
+ p_E=\prod_{\substack{0\le j<M\\j\ne E}}(a^E-a^j)
+ \ \mid\ \ell^{M(c+M)}.
+\]
+\end{proposition}
+\begin{proof}
+对于 $0<d<M$，二项式公式给
+$a^d-1=\ell^c(d+\ell^ct)$，其中 $t\in\mathbb Z$。
+若 $\ell^{c+M}\mid a^d-1$，令 $j=\min(c,M)$，
+则 $\ell^j\mid d$。若 $c\le M$，
+则 $d<M<\ell^c=\ell^j$；若 $M\le c$，
+则 $d<M<\ell^M=\ell^j$，均矛盾。
+因 $a$ 与 $\ell$ 互素，
+任意不同 $i,j<M$ 有
+$v_\ell(a^i-a^j)<c+M$。
+在 $\mathbb Z/q$ 中，每个差的素于 $\ell$
+部分可逆，故每个差整除 $\ell^{c+M}$。
+乘积共有 $M-1$ 个因子，得到结论。
+$M=1$ 时空积为1，$\nu=0$ 时为零环，
+均无须除以模环中的非单位。
+\end{proof}
+对应 SFewOfCut.not\_dvd\_pow\_sub\_one、
+not\_dvd\_sub、cast\_dvd\_of\_not\_dvd、pe\_dvd。
+此证明不需要在 $\ell=2,c=1$ 时
+误用通常的奇素数 LTE 公式。
+
+\begin{proposition}\label{prop:sha-detect-kummer-548}
+设 $F/L$ 为数域扩张，$q=\ell^\nu\ge1$，
+$\mu_q\subset F$，$\beta\in F^\times$，
+$b\in\mathcal O_F\setminus\{0\}$。
+若对每个 $b\notin P$ 且
+$\mathcal O_L\to\mathcal O_F/P$ 满射的有限素位 $P$，
+$\beta$ 在 $P$ 处为单位且其残值为 $q$ 次幂，
+则 $\beta\in F^{\times q}$。
+\end{proposition}
+\begin{proof}
+$q=1$ 显然。设 $x^q=\beta$，$K=F(x)$。
+因 $\mu_q\subset F$ 且特征零，$K/F$ 为有限 Galois
+扩张。排除 $bq$ 的素因子、$K/F$ 的分歧位、
+$\beta$ 的零极点；此为有限集。
+经典 Chebotarev 密度定理对 $K/F$ 的每个共轭类
+给正密度的非分歧素位；绝对剩余次数至少2的
+素位至多 $O_F(\sqrt X)$（范数至多 $X$），
+相对于 $X/\log X$ 为零密度，
+故每类均可选绝对剩余次数1的素位。
+其剩余域为素域，$\mathcal O_L$ 的像含1，
+因而满射。对这样的 $P$，残值 $\bar\beta$
+有非零 $q$ 次根，且 $\mu_q$ 的约化仍有 $q$
+个不同元素（剩余特征不整除 $q$）。
+因此 $X^q-\bar\beta$ 在剩余域完全分裂且无重根。
+在 $K$ 的任一上方素位，$x$ 为单位，
+Frobenius 固定其残值。
+又 $\sigma(x)/x\in\mu_q$，
+其残值为1。单位根约化在 $\mu_q$ 上单射：
+若 $\eta\ne1$、$\eta^q=1$ 且 $\bar\eta=1$，
+则 $1+\eta+\cdots+\eta^{q-1}=0$
+约化给 $q=0$，矛盾。
+故 $\sigma(x)=x$。每个共轭类均如此，
+而固定 $x$ 即在 $\operatorname{Gal}(K/F)$ 中为单位元。
+因此 $K=F$，得到结论。
+\end{proof}
+对应 SDetectCut.goal、frob\_fix、root\_eq\_one；
+以有限 Galois 扩张的经典 Chebotarev 取代
+源绝对 Galois 群稠密性表述。
+这里使用无条件 Chebotarev 的定性版本，
+不需要 GRH 下的有效误差项。
+源 GlobalTheory.Published.chebotarevDegreeOne'
+的完整公理来源仍须通过 Lean 审计；
+纸面定理不从 GRH 反向引入。
+
+\begin{proposition}\label{prop:sha-few-injection-548}
+采用源 SFew 的 $L,F,\ell,c,\nu,e,\zeta,\gamma$，
+置 $M=2e+3$、$E=e+1$、$q=\ell^\nu$、
+$a=(1+\ell^c)^E$、$k=2e+2$、
+$B_0=k+M(c+M)$。
+设 STheta、SPhi、SClass、SUpper 的实际条件成立，
+且 $M<\ell^c$、$M<r_2(L)$。
+则源 Few 的任意有限候选集 $S$ 满足
+\[
+ |S|\le q^{r_2(L)}
+ tc(L,4e+10,2e+3)tc(L,4e+10,2e+2).
+\]
+\end{proposition}
+\begin{proof}
+对每个 $\alpha\in S$，SClass 在其 DivDel 见证下
+给整数阶 $N_\alpha$、模 $q$ 循环链 $y_\alpha$、
+非零 $b_\alpha\in\mathcal O_F$ 及评价等式。
+令 $b=\ell\prod_{\alpha\in S}b_\alpha\ne0$，
+$I$ 为满足 $b\notin P$ 且
+$\mathcal O_L\to\mathcal O_F/P$ 满射的全部素位。
+它可以是无限集，不能先任取有限个素位
+再假定检测仍有效。
+每个 $P\in I$ 的剩余域乘法群有限循环，
+$\zeta$ 的约化仍为原始 $q$ 次根，
+故 $q$ 整除其群阶。
+选商角色 $v_P$ 到阶 $q$ 的循环群，
+其核正好是 $q$ 次幂子群。
+STheta、SPhi 给同一个原始评价族
+$\Phi_{P,n}$，SClass 的实际公式为
+\[
+ \Phi_{P,N_\alpha}(y_\alpha)=p_E v_P(u_{\alpha,P}),
+\]
+此处 $v_P$ 用加法 $\mathbb Z/q$ 记法，
+$u_{\alpha,P}$ 是 $\operatorname{nrm}(\gamma,a)\alpha$
+的非零残值。
+重要的是每个 $P$ 只选一套评价族，
+对全部 $\alpha$ 同时适用。
+
+取乘积模 $B=(\mathbb Z/q)^I$，
+逐坐标组合 $\Phi_n=(\Phi_{P,n})_{P\in I}$，
+仍满足 IsPrimFam 的边界、稳定及重复块条件。
+定义
+$f(\alpha)=\ell^k\Phi_{N_\alpha}(y_\alpha)$。
+若 $f(\alpha)=f(\alpha')$，各坐标给
+$\ell^kp_E(v_P(u_{\alpha,P})-v_P(u_{\alpha',P}))=0$。
+由命题\ref{prop:sha-pe-divisibility-548} 的整除关系，
+乘相应模环元素，得到
+$\ell^{B_0}(v_P(u_{\alpha,P})-v_P(u_{\alpha',P}))=0$。
+所以
+\[
+ \left(u_{\alpha,P}/u_{\alpha',P}\right)^{\ell^{B_0}}
+ \in(\mathcal O_F/P)^{\times q}.
+\]
+对同一 $b$ 应用命题\ref{prop:sha-detect-kummer-548}，
+得两个 norm 值的 $\ell^{B_0}$ 次幂之比为全局 $q$
+次幂。源 Few 的分离前件遂给 $\alpha=\alpha'$。
+故 $f$ 单射。SUpper 适用于有限像 $f(S)$，
+即使环境模 $B$ 是无限乘积；
+取偶数 $k=2e+2$，$k+1=M<r_2(L)$，
+稳定阶 $2(k+1)+4=4e+10$，即得所求。
+\end{proof}
+对应 SFewOfCut.sFewOf 的同一坏素位乘积、
+isPrimFam\_pi、pe\_dvd 与 hD 检测。
+本轮将 SDetect 的纸面定理直接消费，
+STheta/SClass 的真实循环链及评价构造仍开放，
+不以模环整除证明这些前件的存在。
+
+\begin{proposition}\label{prop:sha-scount-kernel-548}
+设 $Y$ 为 Abel 群，$g\in\operatorname{Aut}(Y)$、
+$g^n=1$、$n\ge1$、$a\ge2$。令
+\[
+ \Delta=g-a,\qquad
+ N=\sum_{j=0}^{n-1}a^jg^{n-j}.
+\]
+若 $q\ge1$、$a^n-1=qu$，
+设 $R=\Delta Y+Y_{\rm tors}$，
+$R\subset U\subset Y$ 为子群，则
+$f:U/R\to Y/(qY+Y_{\rm tors})$，
+$f([y])=[sNy]$ 对任意整数 $s$ 良定义，
+且 $us\ker f=0$。
+若进一步 $W=U/R$ 有限，$\ell$ 为素数，
+$us=m\ell^t$，$\ell\nmid m$，且
+$|W[\ell]|\le\ell^h$，则
+\[
+ \ell^{v_\ell(|W|)}\le|\operatorname{im}f|\ell^{th}.
+\]
+\end{proposition}
+\begin{proof}
+由有限几何和及 $g^n=1$，
+$N\Delta=\Delta N=(1-a^n)g=-qug$。
+故 $sN$ 把 $\Delta Y$ 送入 $qY$，
+把挠子群送入挠子群，因而下降。
+若 $f([y])=0$，有 $sNy=qz+b$，$b$ 为挠元。
+应用 $\Delta$ 得
+$q(-usgy-\Delta z)=\Delta b$。
+因为 $q\ne0$，其左侧括号内元素为挠元
+（乘以任一消去 $\Delta b$ 的非零整数）。
+故 $usgy\in R$。$R$ 在 $g^{-1}$ 下不变，
+于是 $usy\in R$，即所求核消去。
+令 $K=\ker f$，其 $\ell$ 主部被 $\ell^t$ 消去，
+由有限 Abel 群主分解及
+$|W[\ell^t]|\le |W[\ell]|^t$（逐次乘 $\ell$）
+得到 $|K|_\ell\le\ell^{th}$。
+再用 $|W|=|\operatorname{im}f||K|$ 即得。
+\end{proof}
+对应 KerFDelNm.kerF、PCount.pCount。
+源 $Y=F^\times$ 用加法、$W=D.W$；
+$U,R$ 的实际包含来自 Dat，不从任意 Selmer 群得到。
+另外有限类群商 $D.ClQ$ 的等变角色
+经逐素理想评价下降为
+$\operatorname{Hom}(D.ClQ,\mathbb Z/q)$，
+源 EqHomLe.eqHomLe 证明此映射单射；
+有限 Abel 群主分解直接给同态数
+不超过 $\ell^{v_\ell(|D.ClQ|)}$。
+
+实际 SCount 令 $a=(1+\ell^c)^E$、
+$n=\ell^{\nu-c}$、$v=v_\ell(E)$。
+在 $c\ge1$ 且 $\ell=2$ 时 $c\ge2$ 的
+源 Lay 条件下，经典 LTE 给
+$v_\ell(a-1)=c+v$、
+$v_\ell(a^n-1)=\nu+v$。
+令 $q=\ell^\nu$、$s=\ell^b$，
+则上命题的 $t=b+v$。
+Ct.fewLe 给 $|\operatorname{im}f|\le B$，
+Ct.selInj、selInvLe、selLCard 给
+$|W[\ell]|\le\ell^{\operatorname{gens}(L)}$。
+源 cardW、cardEQ 给
+\[
+ |W|=|D.EQ||D.ClQ|,\qquad
+ v_\ell(|D.EQ|)+c+v=r_2(L)(\nu+v).
+\]
+因此（保留 $v\ge0$）
+\[
+ \begin{aligned}
+ |\mathrm{EqHom}|q^{r_2(L)}
+ &\le \ell^{v_\ell(|W|)+c+v}\\
+ &\le B\ell^{(b+v)\operatorname{gens}(L)+c+v}.
+ \end{aligned}
+\]
+这正是 SelmerOrderCounts.sCount 的常数，
+而不是仅对固定 $\nu$ 的估计。
+实际 DatEx、cardEQ、fewLe、selInj、
+selInvLe、selLCard 的算术构造未由本命题证明。
+
+\begin{proposition}\label{prop:sha-common-layer-548}
+设 $X$ 为一个 $\ell$ 进模，$r:X\to Z$ 为单射同态。
+对任意有限 $T\subset r(X)$，假设其每个元素
+存在某阈值 $N_z$，使每个 $\nu\ge N_z$
+都可由同一层的 $\ell^\nu$ 挠等变类群角色
+$\theta_z$ 经限制读回 $z$。
+若每层这些角色单射到相应的 $\mathrm{EqHom}_\nu$，
+且其基数有统一界 $B$（与 $\nu$ 无关），
+则 $X$ 有限且 $|X|\le B$。
+若 $X$ 是 $\mathbb Z_\ell$ 模，则其长度为有限整数 $s$，
+$\ell^s\le B$。
+\end{proposition}
+\begin{proof}
+任取有限 $T$，在 $T$ 选择后固定
+$\nu\ge\max(c,2,\max_{z\in T}N_z)$。
+空集直接处理。
+取各 $\theta_z$；若其在 $\mathrm{EqHom}_\nu$
+中的像相等，由单射得角色相等，
+再用同一层的读回映射得 $z=z'$。
+故 $|T|\le B$。若 $r(X)$ 有超过 $B$ 个元素，
+可选 $B+1$ 个构成有限反例。
+因此 $X$ 有限且基数不超过 $B$。
+最后直接应用有限 $\mathbb Z_\ell$ 模的组成列：
+每个组成因子为 $\mathbb F_\ell$，
+所以 $|X|=\ell^s$。
+\end{proof}
+对应 ShaAssumptions.good\_of、card\_le、
+ShaAsm\_holds。固定源实际 SSha 在
+OrderOfOneAddPrimePowZmodPrimePow.lean 末尾
+为 ShaAsm\_holds LayEx\_holds ClInj\_holds。
+其中 good\_of 先用 eqExt 将一个无限层角色延到
+有限层，再通过 up 提高到至少2的层，
+pullEq 将角色识别为有限类群角色；
+有限类群上的每个值为 $\ell$ 幂挠，
+取所有值消去指数的最大值，
+再向更高层限制便得到每个 $\nu\ge N_z$ 的性质。
+card\_le 对同一层的 LayEx、ClInj 与 pullEq
+取角色并使用 pullMem 的单射性保留挠条件。
+ClInj\_holds 把 $\ell^\nu$ 挠的 $\mathbb Q_\ell/\mathbb Z_\ell$
+值经 zmodToQZ 读成模 $\ell^\nu$ 值，
+在素理想类生成元上评价；主理想关系给第一条件，
+$\gamma^{-1}$ 的提升及负扭曲给正向 $a$ 的等变条件，
+素理想类生成性给单射。
+最后 ShaAsm\_holds 的 $r$ 是 resInf，
+其单射依赖 $E\ne0$、procyc\_of\_top、
+resInfInj；resInfMem 保证像在要求的等变空间中，
+shaLen\_eq\_shaInv 将长度送回源不变量。
+本轮只闭合共同层与有限性逻辑，实际 eqExt、
+pullEq、resInfInj、resInfMem 及 LayEx 的
+分圆作用构造仍需独立核验。
+
+\paragraph{五板块验收界限。}
+IV 的 SFew/SCount/SSha 的组合、核控制、检测与
+共同有限层已给可审计的条件证明；经典 Chebotarev
+仅取定性版本。III 与 V 的真实几何及周期供给、
+II 的完整算术窗口仍未闭合，I 的终端条件归约保持。
+BOdd 的周期分离未在本轮新增证明，
+不将其移出开放义务。下一优先级是 SClass、
+STheta、Selmer 数据构造、eqExt/resInfInj
+与 BOdd 的实际周期来源，而非再次证明有限集计数。
+第211章反例保留；整本 XeLaTeX、Lean 内核、
+完整公理及传递依赖、独立专家复核仍未验收。
+不声明无条件 GRH。
