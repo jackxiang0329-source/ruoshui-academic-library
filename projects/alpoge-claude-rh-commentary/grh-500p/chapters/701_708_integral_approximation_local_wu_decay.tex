@@ -8062,3 +8062,159 @@ II/V 的 ArithAt 数值六字段已在明确
 WSeed 圆盘与格链在原第548章推进。
 I 仅为逻辑归约，II--V 未整体闭合，
 终端 $H$ 未获无条件证明。
+
+
+\section{实际 h11、扭曲素位误差与逐字行列接口}
+\label{sec:arith-h11-708}
+固定上游 7cbf7a0；承接
+\ref{prop:arith-six-fields-708}、
+\ref{prop:wire4f-uniform-package-708}。
+本节处理 ArithAt 后面的局部格输入，
+不以数值估计代替真实行列。
+
+\begin{proposition}\label{prop:arith-local-lift-exponent-708}
+设 $R_y=\mathcal O_{K,y}$ 为 DVR，
+$\pi_y$ 为均匀化元，$L_c,L_d$
+为同一有限维 $K$ 空间的满格。
+令 $J_y$ 为使
+$\pi_y^n L_c\subset L_d$
+成立的最小非负整数 $n$。
+则 $J_y$ 存在；对任意
+$n\ge0$，此包含成立当且仅当
+$n\ge J_y$。
+\end{proposition}
+\begin{proof}
+引用 DVR 上的初等因子定理，
+可选 $L_d$ 的基 $e_i$，使
+$L_c=\bigoplus_i R_y\pi_y^{a_i}e_i$，
+其中 $a_i\in\mathbb Z$。
+则包含等价于所有 $n+a_i\ge0$。
+因此 $J_y=\max(0,\max_i(-a_i))$；
+零维时取 $J_y=0$。
+对全局 cut 格中的 $z$ 及
+$a\in y^{J_y}$，局部化后
+$a\in\pi_y^{J_y}R_y$，所以
+$az\in L_d$。
+\end{proof}
+对应 LinkDef 中 lift\_exponent\_of\_least
+调用的 exponent\_weight\_spectral。
+实际 $L_c,L_d$ 分别是
+cutZ 与 delZ 的局部化，二者为满格
+由 lift\_lattices 及 blockHyp\_lift(hOk)
+供给，不能从任意两个子模断言。
+源取 $Jn=JJW$，并有
+$JJW=ramw(y)\,JJ$。
+固定尺度 $J0=JJ$ 由定义相等，
+故
+\[
+ Jn\le ramw(y)J0(\mu(y),y,j)
+\]
+（实际上取等号），正是 h11。
+实际 Wire4F 对选中的同一个 $Pk$
+使用 hok1.ok2、toSub2、$\mu,Tw$，
+最后以反身性提供 $J0=JJ$，
+没有独立的逐字常数选择。
+此步骤仍以真实 hOk 及同一格的
+满秩识别为前提。
+
+\begin{proposition}\label{prop:arith-twisted-eta-708}
+设 $D_0>0$ 为实际行秩，
+$w_y=lw(y)\ge0$，$v_y=vw(y)$
+为源的素位归一化。
+对 $s,d_g>0$，若
+$DG(j,\mu(y))\mid d_g$ 且
+\[
+ \sum_{y\in Tw}w_y\,\eta JW_{jy}
+ \le bd_j D_0 ,
+\]
+令
+$\eta_{jy}=\eta JW_{jy}
++D_0(v_y(DG(j,\mu(y)))+v_y(s))$。
+则
+\[
+ \sum_{y\in Tw}w_y\eta_{jy}/D_0
+ \le bd_j+\log d_g+\log s .
+\]
+\end{proposition}
+\begin{proof}
+直接引用数域整数主理想范数公式；
+对于正整数 $n$，按源的归一化，
+$\sum_y w_yv_y(n)=\log n$，
+各项非负，因此有限子集的和
+不超过 $\log n$。
+整除性给 $v_y(DG(j,\mu(y)))\le v_y(d_g)$。
+展开左式并分别求和，第一项
+由真实 InEta 界除以正的 $D_0$，
+另两项由主理想范数公式，
+即得所需不等式。
+\end{proof}
+对应 twisted\_place\_eta\_sum\_le。
+同理若 $\log|G|\le\lambda_0$，
+则
+$\sum_{y\in Tw} w_yv_y(|G|s)
+\le\lambda_0+\log s=LG$，
+对应 bLG\_def。
+注意 $\log n$ 的归一化包含
+数域次数除数，不能把未归一化的
+$\log|N_{K/\mathbb Q}n|$
+直接当作 $\log n$。
+由真实 jw\_le，若
+$jw_{jy}\le \eta JW_{jy}
++D_0(JJW_{jy}+v_y(DG)+v_y(s))$，
+再用最小指数界 $JJW_{jy}\le Jn$
+及 h11，得到
+\[
+ jw_{jy}\le D_0\,ramw(y)J0(\mu(y),y,j)
+             +\eta_{jy}.
+\]
+这是 biv\_def 的实际消去步骤；
+不将 jw\_le 或 InEta 的供给
+归入上面的纯范数公式。
+
+\paragraph{正整数公共分母与逐字接口。}
+LinkDef 的 exists\_dg 在有限 $T$
+上取所有 $DG(j,t)$ 的乘积；
+每项为正（有限群阶与非零 lcm），
+故公共分母为正且被每项整除。
+实际 Wire4F 使用 arithClause\_rec
+的 $dgOf$ 及 DGamSize 的对数界；
+不能以任意更大的乘积替换 $dgOf$
+而保留原对数上界。
+同一 $dg$ 被送入所有字 $u$ 的 ArithAt。
+InpAtOf 的实际证明首先以 inEta3\_num
+将 hDIV、hTw、hD 和 DivTied3.num
+运输为 InEta，再从 what2/hd
+取得每个字的 RowsU：
+列链 ch、映射 $T$ 及 hF、
+基矩阵 $X_0$、高度记录 hn、
+nP、CBData、nKcb、$X_c$ 单位、
+正维数与 Nu 格。
+然后依次调用
+DivisionInputsWithoutNorm.ofRows、
+toDef(hN)、toDivInputs0R(hOk,hsep)。
+此处 $hT$ 与 $hI$ 必须对应同一个
+DivisionCompatibilityDataThreeSided
+及其异质等式 HEq，不能按字重新
+选无关兼容数据。
+本轮实际读到 Wire4F 将 hd 原样
+传给 inpAt\_of 的 what2 参数；
+hd 的真实供给仍保留，不能从
+ArithAt 六字段或 h11 推出。
+numFacts\_rec 也已定位到
+nf\_consts\_rec 的五界和 numFacts\_rows，
+后者接收 logrd、logx、Om、lam、
+rank、eta、kN、kS、blkW、Nw、bN、mkb
+等实际记录界；本轮未独立重构这些
+底层数值输入，不能将调用完成
+误作已验收全部 NumFacts。
+
+\paragraph{验收边界。}
+在同一真实局部满格、hOk、J0 定义
+与 InEta 输入下，h11 的最小指数
+及有限素位误差吸收已写出；
+原卷 II/V 的剩余义务集中为
+真实 hDIV、InEta、hd/RowsU、
+FoldOK 与后续整除结论。
+III/IV 的初始周期列在第548章接合。
+I 仅逻辑归约，II--V 未整体闭合，
+终端 $H$ 未获无条件证明。
