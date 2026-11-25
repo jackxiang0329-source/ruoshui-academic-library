@@ -13229,3 +13229,193 @@ descendO、局部 oneCntO 及全局 gwCntBare
 本节只闭合上述局部矩阵计数及总指数
 消去，不宣称 b1O、OrdVan2Alt 或
 VWin 已无条件证明。
+
+
+\paragraph{截断对偶解的统一控制：SolCnt 的传统证明。}
+固定上游 \texttt{7cbf7a0} 的
+SolCnt.lean 与 NcardTraceZeroTwistedCocyclesLeCoboundariesMul.lean。
+上一段的完整核逐元素扭量并不直接控制
+不能提升的模幂解；以下补齐这一必要环节。
+
+\begin{proposition}\label{prop:ordvan-solcnt-uniform-548}
+设 $O$ 是完备 DVR，统一化元为 $\pi$，
+剩余域大小为 $Q$。设 $C$ 为完备分离的
+$\pi$-进 $O$ 模，$D$ 为分离且 $\pi$-无挠的
+$O$ 模，$\Phi:C\to D$ 为线性映射。
+记
+\[
+ K=\ker\Phi,\quad S_m=\Phi^{-1}(\pi^mD),
+ \quad Z_m=S_m/\pi^mC .
+\]
+设 $Z_1$ 有限，$B\subset K$ 为子模，
+并且每个 $k\in K$ 都有某个 $s(k)\ge0$
+使 $\pi^{s(k)}k\in B$。
+则 $K$ 有限生成，且存在整数 $e\ge0$，
+对所有 $m\ge0$，
+\[
+ |Z_m|\le
+ |\operatorname{im}(B\to C/\pi^m C)|\,Q^e.
+\]
+特别地，此处不要求每个截断解都提升为完整核元素。
+\end{proposition}
+\begin{proof}
+写 $a=\dim_{O/\pi O}Z_1$。
+由于 $\Phi$ 线性，$\pi^mC\subset S_m$。
+由靶模无挠性，
+$\pi^j c\in S_{u+j}$ 当且仅当 $c\in S_u$。
+对 $Z_{m+1}\to Z_m$ 的核，
+每个元素由 $\pi^m c$ 表示，且 $c\in S_1$；
+因此它是 $Z_1$ 的商，基数至多 $Q^a$。
+从 $Z_0=0$ 归纳，得到
+$|Z_m|\le Q^{am}$ 及所有有限层的有限性。
+这是 scS\_div、scS\_fin 的计数内容。
+
+对 $u\ge1$，令 $I_u$ 为 $S_u$ 在 $C/\pi C$
+中的像。它们是有限 $Z_1$ 的降链，
+故存在固定 $m_0\ge1$ 使 $I_u=I_{m_0}$
+对所有 $u\ge m_0$ 成立。
+于是任给 $x\in S_{m_0}$ 及 $M\ge0$，
+可选 $s\in S_M$ 使 $x-s\in\pi C$：
+当 $M\le m_0$ 直接取 $s=x$，
+否则用 $I_M=I_{m_0}$。
+这正是 scS\_stab，稳定的是像而非 $S_u$ 本身。
+
+证明更一般的逼近：
+\[
+ \forall j,M\ge0,\quad
+ S_{m_0+j}\subseteq S_M+\pi^j C .
+\]
+$j=0$ 显然。设对 $j$ 成立，
+取 $x\in S_{m_0+j+1}$。
+由模一层稳定性选
+$s_1\in S_{\max(M,m_0+j+1)}$
+使 $x-s_1=\pi c$。
+无挠消去给 $c\in S_{m_0+j}$。
+按归纳假设写 $c=s_2+\pi^j c_2$，
+其中 $s_2\in S_M$，则
+$x=(s_1+\pi s_2)+\pi^{j+1}c_2$。
+对应 scS\_step。
+
+固定 $j$，从 $r_0=x\in S_{m_0+j}$ 开始，
+递归取
+\[
+ r_i\in S_{m_0+j+i},\qquad
+ r_i-r_{i+1}=\pi^{j+i}d_i .
+\]
+由刚证明的逼近取下一项即可。
+$C$ 完备，级数 $L=\sum_{i\ge0}\pi^i d_i$
+在 $C$ 收敛，且
+$r_i=x-\pi^j\sum_{h<i}\pi^h d_h$。
+令 $k=x-\pi^j L$，则
+$k-r_i\in\pi^{j+i}C$。
+因线性映射保持各 $\pi$ 幂滤过，
+$\Phi(k)\in\pi^{j+i}D$ 对每个 $i$ 成立。
+由 $D$ 分离得 $k\in K$。
+再从 $x-k=\pi^jL\in S_{m_0+j}$
+消去 $\pi^j$，得 $L\in S_{m_0}$。
+因此得到精确分解
+\[
+ S_{m_0+j}=K+\pi^jS_{m_0}.
+\]
+反向包含由线性立即成立。
+这给出 scS\_lim 所需结论，
+不需要假设靶模完备或映射满射。
+
+另由无挠性 $K\cap\pi C=\pi K$，
+故 $K/\pi K$ 嵌入 $Z_1$。
+令 $r=\dim_{O/\pi O}(K/\pi K)\le a$。
+取其基的提升 $k_1,\ldots,k_r$。
+逐层选系数，将任意 $k\in K$
+表示成这些生成元的有限和模 $\pi^uK$，
+并使系数在 $u$ 增大时相容。
+由 $O$ 完备取系数极限，由 $C$ 分离
+得精确等式 $k=\sum_i b_i k_i$。
+这就是本处完备 Nakayama 的应用；
+无需假定整个 $C$ 有限生成。
+对有限个生成元取 $s=\max_i s(k_i)$
+（$r=0$ 取 $s=0$），
+则 $\pi^s K\subseteq B$，从而
+$|K/B|\le Q^{rs}$。
+
+当 $m=m_0+j$ 时，从精确分解，
+取 $K/B$ 及 $S_{m_0}/\pi^{m_0}C$
+的有限代表，得
+\[
+ |Z_m|\le
+ |\operatorname{im}(B\to C/\pi^mC)|
+ |K/B|\,|Z_{m_0}|.
+\]
+因为 $\pi^j$ 乘后第二组代表的误差
+在 $\pi^mC$ 中。取 $e=rs+am_0$
+即得所需界。当 $m<m_0$ 时，
+直接用 $|Z_m|\le Q^{am}$ 及
+$|\operatorname{im} B|\ge1$。
+全部常数在 $m$ 之前选定。
+\end{proof}
+
+\paragraph{与 dg\_abs、实际扭曲对偶余循环的对应。}
+取 $P=M_n(O)$，$G=G_0.G_0$，
+$C$ 为所有 $f:G\to P$ 中每次模 $\pi^m$
+归约均局部常值的函数所成的模。
+靶 $D=P^{(G\times G)\sqcup G\sqcup
+(\{1,\ldots,q\}\times\mathbb N)}$
+此处上标表示全体函数的直积而非直和。
+dgPhi 逐坐标编码如下三族方程：
+\[
+\begin{aligned}
+ f(gh)&=f(g)+\epsilon(g)\rho(g)f(h)\rho(g)^{-1},\\
+ P_0 f(c(g))&=f(g)^t P_0,\\
+ \operatorname{tr}(f(s_j)\rho(s_j)^k)&=0
+ \qquad(j,\ k\ge0).
+\end{aligned}
+\]
+$P_0=y.P$ 为极化矩阵，勿与系数模 $P$ 混淆；
+$j$ 遍历给定的 $q$ 个元素，$k$ 为任意非负整数。
+$\Phi$ 取上述方程的差，
+最后一族在源中编码为各项相同的矩阵；
+零维情形迹自动为零。
+归约与乘法、转置、迹交换，
+故 dgPhi\_nat、dgPhi\_iff 给出同一有限层方程。
+
+若 $f$ 逐点在 $\pi^mP$ 中，
+由无挠性唯一写成 $f=\pi^m g$。
+$g$ 的模 $\pi^N$ 局部常值性
+由 $f$ 的模 $\pi^{m+N}$ 局部常值性消去
+$\pi^m$ 得到。因此归约映射 $R_m$
+在 $C$ 上的核恰为 $\pi^m C$，
+不是只在全函数模中有该结论。
+$C$ 的完备性由逐点取极限并在每个
+固定模幂上保留局部常值性得到。
+$D$ 的无挠及分离性逐坐标成立。
+每个实际模幂局部常值解都可通过
+$P\to P/\pi^m P$ 的集合截面逐点提升到 $C$；
+截面无需线性或连续，因为有限层函数局部常值。
+于是 $R_m(S_m)$ 恰为实际受限 Tw 解集，
+不要求所选提升在整系数上满足方程。
+
+取 $B=C\cap\mathrm{dgB}\cap K$，
+其中 dgB 为有 $P_0Y=Y^tP_0$ 见证的
+扭曲余边界。归约后
+$R_m(B)\subseteq\mathrm{TwB}(y,m)$，
+不需要反向包含。TwB 的有限性来自
+有限矩阵见证集合；$Z_1$ 有限由
+finTwO 与 PhiCond 给出，尚不以计数结论
+反推该前件。
+DetO 对完整核元素给非零 $b\in O$ 及
+相应对称余边界见证，写 $b=u\pi^s$
+并消去单位 $u$，得到 $\pi^s f\in B$。
+应用 \ref{prop:ordvan-solcnt-uniform-548}
+得到实际
+ncard\_traceZero\_twisted\_cocycles\_le\_coboundaries\_mul
+的统一指数：
+\[
+ |\{z\in\mathrm{Tw}(y,m):
+       \text{全部指定迹方程成立}\}|
+ \le |\mathrm{TwB}(y,m)|Q^e .
+\]
+该步对应 dg\_abs 及 solCnt 的实际证明体；
+未假定每个有限层扭曲余循环皆为整系数解。
+由此截断计数的抽象环节闭合，
+但 DetO/DetQ/regDet、finTwO、DualNO 的
+层下降及实际全局计数仍须独立核查，
+不可据此把 b1O 或 OrdVan2Alt 标为无条件完成。
