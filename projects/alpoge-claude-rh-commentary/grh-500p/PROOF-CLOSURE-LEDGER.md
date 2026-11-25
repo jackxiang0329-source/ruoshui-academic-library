@@ -1513,3 +1513,49 @@ lem:capelli-kfinite-lift-708：有限词长层紧稳定、交织核的有限维�
 五板块：I 经典输入下终端归约保持；II/V 共享 Bessel 非消失链的 Capelli 代数及非零商抽取有实质纸面进展；TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例传递隔离仍待完成。原每小时任务未修改。
 
 实际验证：实时 HEAD、main.tex、台账、原章和上述 31 个固定源相关声明读取；审计分支 blob 回读、新节 14093 字符、8章不变、46 标签唯一、新引用目标及 LaTeX 环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环依赖审计或独立专家复核。封面历史 v0.120 保留。GRH 尚未由本中文稿独立证明。
+
+
+## 统一合稿阶段42（v0.157）：最低权张量过滤、K2/K3 传递与全阶导数控制
+
+基线 cdcff6389c75878832f5e2105d3aaa3b84901f53。第708章原位新增十项结果（含明确条件式定理），最终 blob c66e99555bd8bd389fd0c0a92d2f8e78253735c5；章节提交 b83e6630be2a16f92d9832c3c267861b20075f84、e6afe6c12ac234ea29f3bdd2432cff615d4fb9d9。保持708章及 main.tex 不变。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 的 28 个文件（相关声明） | blob |
+|---|---|
+| LowestKTypeLink.lean | 357c13c38d2adafd316c8d22fca88a79605e7b49 |
+| LowestKTypeVectorExists.lean | fd7621c63e5da9583ab313d44b62efcc6fbe2045 |
+| SACommSES.lean | 4a514711b4840b33aecfcdf57c13cc3054a1bebd |
+| RightHolPowerDetDiag.lean | cce5d772f8beace1dcb84f4cfaeab91079b29e6c |
+| LowestWeightLiftLemmas.lean | 4d2dab13d3d00b1e519ab9f4f558a7168ac8d0fa |
+| LiftHighestWeightVector.lean | 492b62722b0b57edfb0ca4165b2928013d414ec3 |
+| PsiDatum.lean | f65fdaddb74a4637b89a03aecfcc66339532ca76 |
+| TransferStatement.lean | 8a14e378cde3f3b6b35cb99b585e5b3116a0821f |
+| MemEigenTensorSpaceIff.lean | c22d2c6e7b2b2416977c63618bbf1d5318ea4238 |
+| IndicatorRholMem.lean | c05490f832faa819bbf451795122e4266ff5ed49 |
+| PropsKfin.lean | ea114a998f08c045008d9d70b5f6cbe3dd1e142a |
+| DecDeriv.lean | d3b43c3ab1eb431542fe6db58307196da109c772 |
+| DecDerivA.lean | 0a15fbca8aec9ad7474560e004351581a0b004fb |
+| Transfer.lean | 6d830c278073b2f0f03bafe5bedc3d401702e8c7 |
+| StdGapOfGapLap.lean | 19795dc046823c6c30900bdeff1664eccff2d3e0 |
+| TensorActionApplyDual.lean | 861323b5a082533ec75a9422a8394789c84e8745 |
+| PartialSumRootEq.lean | 2c3fe4fc9b4ceeb3f624afdde881969fe55ea1b4 |
+| DualLowestKTypeOfStandard.lean | 890dd026873d680f36891a3d10007351ae7e4d27 |
+| ThreeAddLeGapBound.lean | e357d7f85aa276edcdfe383285094ba1f1b003a2 |
+| SchmidCas.lean | b18d684575644592654c6083ec80572b71281bd2 |
+| CasimirGapAtNoncompactWeight.lean | 99f000619d04c193f90e96dc1c84346ebd91ac58 |
+| TensVdApply.lean | 98c021e7195bc3ec083a2214fd618a914fceac6f |
+| TMapSpec.lean | 589ac938cf23990d74159ed18e602e9d24f821e8 |
+| MemLpOfBound.lean | b68513cfc37293e44062d2f59441ab9d67141376 |
+| IntOfBound.lean | 95d6dab2618c59e49ab89d9832240f414ec89b73 |
+| DecRepro.lean | 432a8b70a8f925a89d72cfe569a41df4ae151540 |
+| TmETmapSmooth.lean | 2b28d8f963f8c828d18fffc81ba4520eef5eb1fb |
+| PsiDatumStatement.lean | 4b86b3e665008ec78ff2575e82a176a3297ab5ac |
+
+thm:verma-tensor-cone-708：经典 PBW、下 Borel 标准尾旗标/对偶前缀旗标、诱导正合及张量恒等式的次数三角证明，得到逐层最低权 Verma 模 M(ν±e_s)；Casimir 值精确给互异 Euler 根，Lagrange 投影过滤正合，每个特征层仅一非零商，源任意最低权生成商中权锥与顶点重数至多一成立。prop:phiP-lowest-module-708：实际 PhiP 为 PhiM∘inv，右微分转为 −L，开集内全纯、下根消失、对角权 μ，生成模块 MMT 对应上述定理。thm:lowest-type-trace-transfer-708：真实自由词空间的紧作用为 Ad 词、V、末坐标三因子；稳定核子空间逐紧平移，撤销末坐标矩阵，真实紧共轭积分逐阶微分并反演，Schur 秩一投影给逐点零，最后闭群生成空间的正交性证明 T_0(J_0)=0；保留 PsiMLocal 和真实最低型系数识别。thm:k2-weightcone-708：自由词 Euler 插入由迹逆张量共轭不变，T_0/Θ 交织，Θ 对角权偏移 Λ−ν；有限词层正交提升，q_s(𝓔) 后紧负根词结合最低权正锥及迹核传递，得 K2V 权锥与最高型线至多一；签名反转、复共轭群变换和带符号反转坐标恢复 K2Vd。真实表示识别仍须 PsiDatum/RigidUniversal/PsiMLocal；不再将 VermaCone 或紧型迹代数传递当独立假设。
+
+prop:shifted-weight-gap-708：前缀和 γ=η−Λ 属[0,1]且整数，逐坐标∈{−1,0,1}，同号相邻根半和差及紧支配性给严格次序，异号间隙损失至多2，HC 格点、h−2>npq+1,n。thm:k3-minimal-descent-708：目标投影由原紧型 V^n 生成，非零像的初始紧型给固定前缀上界；以非负整数正根高度选最小，W_m 非零像将高度降 b−a，矛盾，Schmid 标量比较加根锥刚性确定目标最低型；仍保留 Wm_khw 和 schmid_casimir 的实质一阶 Bochner 及模型比较。prop:schmid-first-exclusion-708：实际正交分解和提升条件下，m(W_m)=0 迫使降低型提升在 W_p，异号半根计数差≥(4−n)/2，交叉 Casimir 上界 −2h'−2 与下界 2(h'−n+1) 矛盾。保留 lift_layer、ncV_one_decomp、Wp_bound、crossOp_khw 和 CFCore。prop:kfinite-closure-708：固定最高型有限层假设给等型空间有限维闭，紧群字符投影及稠密性传递每个等型分量，得闭包 K-finite 等于代数生成模；真实 Bochner 增量下界给层数 ceil_+((casValK η−casValK Λ)/(2(h−n+1)))，分层估计本身尚待证明。
+
+thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数下，光滑紧支撑近似恒等核在 V 上一致近似，等型投影与 K 共轭平均给标量 c、|c−1|≤1/2，归一化得到精确再生核；右方向微分经左 Haar 换元搬到紧核，逐词保持支撑与衰减，C_D=CR^a||β_D||_1；实际 a=h/(8√(2q0))、C=e^a n^(a/2)，常数不宣称跨权族统一。thm:tmap-period-derivative-708：真实 cJ/cJd 标准与对偶坐标微分精确符号、生成向量系数逐词、固定平移、Frobenius 逆范数相等，得到所有导数 1−a 幂；2(a−1)>2nq0 保证 L²，a−1>d_r 保证轨道支配微分，StepGap 实际阈值蕴含二者，故周期零核 Lie 稳定。保留实际表示识别、最低型重数一及光滑域供给，非无条件 StepUp/StepDown。
+
+下一阶段直接核查 BochnerInequality/NcVOneDecomp.lean 的 Wm_khw、Wp_bound、crossOp_khw，Bochner 分层 k_highest_weight_layer_decomp、CFCore.casimir_eq_casVal_of_model、RigidUniversal 与 PsiFor/PsiMLocal。实际 evalP/evalM 框架字符、sigZero、BesselAll 尚待闭合。不重复本轮 PBW、根锥、紧核微分、参数路径及 Capelli。五板块：I 经典输入下终端归约保持；II/V 共享局部非消失链的权锥、最低权下降、全阶导数机制有实质进展；TopG、III Row、IV VWin、V Theta/Green 未整体闭合。第211章反例传递隔离待完成。原每小时任务未修改。
+
+实际验证：实时 HEAD、main.tex、台账、原章及上述 28 个固定源相关声明读取；一次尝试读取猜测路径 TMapD.lean 得404，后通过实际 PsiDatumStatement、MemLpOfBound 确定定义；一次更新前 blob 比较手录错误，重读后按真实 SHA 校验提交。审计分支 blob 回读、新节 14744 字符、8章不变、57 标签唯一、新引用目标及 LaTeX 环境配对通过字符串检查；未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环依赖审计或独立专家复核。封面历史 v0.120 保留。GRH 尚未由本中文稿独立证明。
