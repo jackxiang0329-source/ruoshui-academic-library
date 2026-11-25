@@ -2477,3 +2477,42 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 24个文件全文或关键段落实际读取。下一轮优先 NeatLev/EllC、实际离散分解与 Loc.frame/PartFacts/DenseGen，或 ClosedAtL/ClosedTr 的局部闭性；不重复本轮局部类型和权重族代数。I仅逻辑归约完成，II–V未整体闭合，H未由中文稿无条件证明；独立 Lean 内核重放及第211章隔离未执行。
 
 编译实测：本轮 command -v xelatex/latexmk 均为 /usr/bin 下，/mnt/data 无完整工程，timeout 8 git ls-remote 本仓库 HEAD 返回 Could not resolve host: github.com（128）。未生成或推送新 PDF/log。既有工作流和定时配置未修改。
+
+## v0.181 — NeatLev/EllC、FrameW、有限 l 群代数与 DenseGen（2026-11-25）
+
+基线 1bc85764e797778cd78319a1a332d3ec6dd93f79。原第541–548章正文 [1a56915](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/1a56915efd239506a58fa91c9ade5ec7ea25d611)，blob 39a262f72d034efb40db154900fc4b9c7e66b6f0，新增7158字符，原8编号章、107个唯一标签。不新增文件及编号章。
+
+- prop:neat-level-frame-548：紧 CG_inf 与闭离散有理共轭群交有限，无挠局部投影迫使 c_u=1，数域嵌入单射迫使 gamma=1，有限投影给 c=1；双陪集选择 ell(gamma s c x)=c 良定义，给三条 IsEll。实际 NeatLev 取 smoothAt 的 N 内 Tower J0，C=lev(K,w0,J0) 包含 K，远离 w0 的 v' 投影不变；包含标准紧群的紧投影由 Cartan 分解及对角元整数幂有界性等于标准紧群。原 K∩cLoc(v')^-1(Kv) 固定性运输到 C 对应交集。仍须实际 Tower/LevFacts/群模型识别。
+- thm:frame-uniform-548：b(g,v)=rho(M(g))v, M=cAll^-1 kappa，v 在多项式系数单位球。系数泛函有限张成对偶及 l 幂缩放，给线性泛函界与分离性；多项式代换、det 正负幂与源 SizeLe 指数 D=a wtSize 保证 rho(A) 系数增长≤R^D。真实有限类集 g=gamma s x c 的评估变为 f(rho(M(s))rho(kappa(c))v)(s)，紧 C 在有限 l 上素位统一分母 d，有限代表线性泛函给全局有界。对任意线性 F，t_j(h)F(b(g,v))(gh)=F(b(gh,v'))(gh)，v'=t_j(h)rho(kappa(h)^-1)v 仍在单位球，由 l^-dD 与 l^dD 抵消；超度量和给非扩张。Kappa 必须选与 iota^-1 tau 相容的完成域嵌入，标准局部赋值延拓给范数界。真实系数模型、SizeLe、有限类集、水平存在仍须识别。
+- thm:groupdet-half-548：有限 l 群 H 的 F_l 模由轨道计数获非零固定向量，逐商获完整旗，整数提升换基 Q0,P0 不必互逆。A_hg=a(hg^-1)=sum a(u)R(u)，A'=Q0AP0 秩≤r，存在整系数范数≤1 的 B 使 A'+lB 上三角且对角为 s=sum a；按列行列式展开给 |s|^|H|≤|l|^(|H|−r)。右平移稳定 P 的任意范数≤1 湮灭泛函 a 使 P⊂ker A^T，故 |sum a|≤sqrt|l| 当 2dim P≥|H|。取基列最大非零行子式归一化，Cramer 给其余行系数范数≤1，构造坐标湮灭泛函并令 c 在主元坐标等于常数1，推出 max|1−c|²≤|l|。无须赋值域完备，覆盖 HB/DetLow/FixVec/Flag/TriMat/GroupDet/Alg 及 AlgC 标量运输。
+- prop:step-dense-548：实际 C' 正规、H=C/C' 有限 l 群，Psi(phi)=phi(ell(g))f(v,g)，好坏 A+B 覆盖固定空间。P=Psi^-1(A) 的余维≤dim B（映入 (A+B)/A），不要求 A∩B=0。满射和等变使 P 右平移稳定，2dim B≤|H| 时调用前证得 G=Psi(phi)，f−G=e f，|e|≤l^-1/2。逐次对余项应用，有限 m 得 |e_m|≤l^-m/2；所有 G_m 留在同一好部分，不取无限和。StepPf 的实际 J0/Jn 由 Tower 的正规、指数 l^n 与紧开给有限 l 群，LevFacts 的截面给满射和核；PartFacts 五字段中好坏覆盖依赖实际自守代数分解，其余直接由固定性/正规化/有限和定义传递。
+- CountGen：对有限 S 各坏谱 B_w(n) 最终维数≤eps|J0/Jn|，eps=1/(2(|S|+1))，共同 n=max n_w；坏谱和维数界给 2dim B≤|H|。CountCore 的评估单射、固定子空间的正交基给 dim≤HS²；真实支撑分离使每行无交叉，HS²≤|X|d²M0² sum|t(h)|²。此处为复范数，非 l 进范数。NeglAt/GlobOp/Small 的实际小 L² 算子、局部球形 Plancherel、类集数及支撑分离仍待验，不将有限群逼近冒称为完整 DenseGen。
+- 下一步直接核查 Small/LocOp/Planch/Count 的真实局部球形及坏谱计数，另保留 ClosedAtL/ClosedTr。I仅逻辑归约完成，II–V尚未整体闭合，H未由中文稿无条件证明；未执行独立 Lean 内核重放及第211章隔离。
+
+### 固定上游实际读取（相对于 src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations）
+
+| 路径 | blob |
+|---|---|
+| WeightCharacters/NeatLev.lean | 3553433af7aa290b9d0cdfdefb031402d3f1d8f9 |
+| WeightCharacters/EllCOf.lean | 9c2cb58e0a5cc7bf6284d6c65590b376121e3393 |
+| SeparatingAlgebras/FrameW.lean | 5c313ef72e7b31655ad7b65912f360fb794181c6 |
+| SeparatingAlgebras/DenseGen.lean | e5be68d5acc2307f4085a95d32e42c100d011c41 |
+| SeparatingAlgebras/StepPf.lean | c51be5053837cb0d1ddb38c09b0a4a89d9206a6c |
+| SeparatingAlgebras/StepCore.lean | c73c71093f4cfd6e7d60b09511817d4038440db9 |
+| SeparatingAlgebras/CountGen.lean | e7cc9356e1e198190b3c4f474121b858f467e9bd |
+| SeparatingAlgebras/PartFacts.lean | 643a2b13d307830c67415bc0dca2f126c80132e5 |
+| BlockCharacterApproximation/NeatOfPlace.lean | 56bb45cfd1f4f3401d838c06c3a0613dd2b3adb7 |
+| SeparatingAlgebras/GroupDetAlt.lean | b79842ba534a423cbcc38d8d51d8540299105dc8 |
+| SeparatingAlgebras/RhoBound.lean | 8dce0335d3d5a821fd442d22638a71f256e4c3a2 |
+| SeparatingAlgebras/LatFacts.lean | 7dec9d391ff0c0a927e6842e5b7514d1e6a0ccc1 |
+| SeparatingAlgebras/DenomBdd.lean | 679fc0618a88f8361b350a72b2f78ae1d914d71c |
+| SeparatingAlgebras/AlgPf.lean | 0e1ce9c40d377ae003230f464909763c92cbf719 |
+| SeparatingAlgebras/GroupDet.lean | 5129c3f062201e4c6c76d183a27c19aa0ff3555a |
+| SeparatingAlgebras/NeglAt.lean | a952ccc43ecb4d13572f9403d45b64e836af15fd |
+| SeparatingAlgebras/NormMapIntegerLeOne.lean | 72e2da6a2fcea0e3f6a10aebe1802d859634d5c9 |
+| SeparatingAlgebras/CountCore.lean | 29e2e36eb7c0f185a464f8a370ca9cd271efc581 |
+| SeparatingAlgebras/BlockBoundTheorem.lean | 915bc78a1103ee1428e9f685693439f92251d39b |
+
+19 个文件全文或关键段实际读取；Step.lean、AlgC.lean、Kappa.lean、Count.lean、Small.lean 路径404，不计入。经典 Cartan 分解、轨道计数、Cramer 公式、秩-零度等直接引用。
+
+编译实测：/usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无工程，git ls-remote DNS 失败（128）。另核实此前 workflow 查询接口只返回 PR 触发的运行首屏，故空结果不能断言 push 触发的工作流未运行；此前台账所有空运行列表应按此限制理解。本轮未取得可验证的当前 PDF/log，未推送编译产物，既有工作流及定时配置不变。
