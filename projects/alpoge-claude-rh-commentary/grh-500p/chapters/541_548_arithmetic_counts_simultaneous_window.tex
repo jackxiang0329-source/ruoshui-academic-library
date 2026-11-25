@@ -12700,3 +12700,266 @@ $(l h.N e)^{C'}$ 的加权 VLe，
 余循环传递，不是实际伴随 Selmer 消失、
 四维自守稠密性或 NumberSp4Alt；
 后三者仍为实质必要前件。
+
+
+\section{OrdVan2Alt 的迹导数反证与有限上同调入口}
+\label{sec:ordvan-trace-548}
+固定上游 \texttt{7cbf7a0}，承接
+\ref{prop:sp4-bk-tangent-inner-548}。
+实际 TOrdVan.ordinary\_vanishing\_two\_of\_printed\_hida
+先经 nmAbs 将普通余循环变为整系数的
+行列式环导数，再经 THidaX 取得同一算术点
+上的 Hecke 理想与层控制，最后由 TCoreO
+调用 Count 消去所有迹导数。
+本节将这些步骤的逻辑责任分开，
+不用待证的普通消失来供应任何计数前件。
+
+\begin{proposition}\label{prop:ordvan-trace-inner-548}
+设 $k$ 为域，$r:G\to\operatorname{GL}_n(k)$，
+$r(G)$ 的 $k$ 线性张成为 $M_n(k)$。
+设 $z$ 是伴随作用下的余循环，
+且 $\operatorname{tr}(z(g)r(g))=0$
+对每个 $g$ 成立。
+则存在 $Y\in M_n(k)$ 满足
+\[
+ z(g)=r(g)Yr(g)^{-1}-Y.
+\]
+\end{proposition}
+\begin{proof}
+令 $d(g)=z(g)r(g)$，则
+$d(gh)=d(g)r(h)+r(g)d(h)$。
+若 $\sum_i a_i r(g_i)=0$，
+对任意 $h$ 用 $\operatorname{tr}d(hg_i)=0$
+及乘法律得到
+$\operatorname{tr}(r(h)\sum_i a_i d(g_i))=0$。
+由张成前件与矩阵迹配对非退化性，
+$\sum_i a_i d(g_i)=0$。
+故 $D(r(g))=d(g)$ 延拓为良定义的
+矩阵代数线性导子。
+直接引用全矩阵代数的线性导子均为
+内导子的经典定理，得
+$D(A)=AY-YA$。右乘 $r(g)^{-1}$ 即得。
+$n=0$ 时取零矩阵。
+\end{proof}
+对应 NormsAndPolarizations/TrZero 中
+trZero 与 trZero\_inner。
+不需假设 $z$ 本身的迹为零就足够；
+真实条件是每个 $z(g)r(g)$ 的迹为零。
+TOrdVan.nmAbs 先由 selfDual、conjAll
+选择 $Q$ 与整化极化 $P'$，
+由 coPt 与 modelF 在同一扩大系数环
+取得 $z_0$，满足
+\[
+ z_0(g)\mapsto aQ^{-1}z(g)Q,\quad a\ne0.
+\]
+保持实际表示、旗字符、剩余行列式及
+全部指定可分特征多项式。
+pairDual、derOf 产生同一 $B'$ 上
+$x'$ 及其导子 $\delta$；
+对所有 $g$，
+$\delta(\operatorname{tr}_{B'}(g))$
+等于整化后的 $\operatorname{tr}(z_0(g)r_0(g))$。
+tr\_fin 通过相似迹不变性及非零 $a$
+恢复原迹零条件；不能从 $z_0$ 整化
+直接得其迹消失。导子的权惯性分量为零
+由 pairDual 的实际普通条件给出。
+shr2 将局部惯性群缩小，保持同一点的
+N4、Eig、DetQ，而非任意另选模型。
+
+\begin{proposition}\label{prop:ordvan-dvr-count-548}
+设 $O$ 为离散赋值环，统一化元 $\pi$，
+剩余域大小 $q>1$；$c\in O$ 非零，
+$v=v_\pi(c)$。固定非负整数 $D,C$。
+取 $k=vD+C+1$，$m=v+k$。
+不存在满足以下全部条件的 $O$ 线性映射
+$\Phi:O^{D+1}\to Y$ 与有限集合 $S$：
+\[
+ \Phi(O^{D+1})\subseteq S,\quad
+ |S|\le q^{mD+C},\quad
+ \Phi(t)=0\Rightarrow ct_i\in\pi^mO
+ \quad(1\le i\le D+1).
+\]
+\end{proposition}
+\begin{proof}
+选择 $O/\pi^kO$ 的集合代表，
+逐坐标提升再应用 $\Phi$。
+若两像相同，提升差在核内，
+由 $c$ 的赋值 $v$ 可消去其单位因子
+与 $\pi^v$，得每个坐标差在 $\pi^kO$。
+因此该构造给
+$(O/\pi^kO)^{D+1}\hookrightarrow S$。
+直接引用 DVR 的剩余域逐层长度公式，
+左侧基数为 $q^{k(D+1)}$。
+但
+\[
+ k(D+1)-(mD+C)=k-vD-C=1,
+\]
+与 $q>1$ 矛盾。
+代表选择不要求是环或模同态。
+\end{proof}
+对应 MapRingHomSingleMulPartialCharpoly.cnt。
+实际 Count 的固定维数
+$D_0=D+nT.q$，额外方向来自假设非零的
+$d=\delta_0(\operatorname{tr}(g_0))$。
+先由 coc、trPsi、split 取得三个固定
+非零系数 $c_1,c_2,c_3$，
+取 $c=c_1c_2c_3d$，然后按上述命题定 $m$。
+源在同一 $m$ 上取 hB 与 h3 的
+eventually 交得到共同深层 $N$，
+不能对各个方向分别选不同 $N$。
+hA 给层记录 $A$，split 给 $\alpha$
+及 $D_0$ 个导子 $\delta_a$，
+$\delta_s$ 是原 $\delta_0$ 经 $\beta$
+拉回并模 $\pi^m$。
+其共同线性映射为
+\[
+ \Phi(t)(g)=c_1\bigl(t_0\delta_s+
+             \sum_a t_a\delta_a\bigr)
+             (\operatorname{tr}_A(g)).
+\]
+coc 的实际构造保证像落在 hB 给出的
+有限集合，大小至多 $q^{mD_0+C}$。
+若 $\Phi(t)=0$，trPsi 先给
+权参数方向上的 $c_1c_2c_3t_a=0$
+（模 $\pi^m$）；其关键是原导子
+在权惯性字符上为零，不能任意取 $\delta_0$。
+对额外素数方向使用 twoPowerModulus
+的局部特征根分离与 split 导子证书；
+原 $\delta_s$ 在相应群代数元素上为零，
+因为 $\beta$ 所用群映射将 $\mathrm{ta}$
+送到单位元，因子 $(\mathrm{ta}-1)$ 消失。
+这一步使用迹在群代数上的线性延拓，
+不只测试单个群元。
+故所有 $a$ 均有 $c_1c_2c_3t_a=0$。
+由实际层映射满射提升 $g_0$，
+对该点的零迹关系乘 $c_2c_3$，
+其它方向消失，得到 $ct_0=0$。
+于是 $ct_i\in\pi^mO$ 对全部方向成立，
+与上命题矛盾，故 $d=0$。
+这给每个 $g_0$ 的迹导数为零。
+不能用计数反证证明 hB 的维数上界本身；
+coc、trPsi、split、hB 的真实供给
+仍是 OrdVan2Alt 的必要核心。
+
+\begin{proposition}\label{prop:ordvan-unipotent-kernel-548}
+设 $O$ 为剩余特征 $l$ 的 Noetherian
+局部环，极大理想 $\mathfrak m$，
+$\bigcap_{m\ge0}\mathfrak m^m=0$。
+若 $M\in M_n(O)$ 的剩余特征多项式
+为 $(X-1)^n$，则
+\[
+ M^{l^{n+m}}\equiv I\pmod{\mathfrak m^m}
+ \quad(m\ge0).
+\]
+设 $G$ 为 profinite 群，$G_0$ 为其
+开子群，$\rho:G_0\to\operatorname{GL}_n(O)$
+为连续表示（$\mathfrak m$ 进拓扑），
+$H\subseteq G_0$ 为 $G$ 的开正规子群，
+且 $\rho(h)$ 对每个 $h\in H$ 满足上述
+剩余幂零条件。
+令 $P_l(H)$ 为所有满足
+$\forall h\in H,\exists a\ge0,\ h^{l^a}\in U$
+的 $G$ 开正规子群 $U$ 的交。
+则 $\rho$ 在 $P_l(H)\cap G_0$ 上平凡。
+\end{proposition}
+\begin{proof}
+Cayley--Hamilton 给 $(\bar M-I)^n=0$；
+在特征 $l$ 的剩余域中取 $l^n$ 次幂，
+得 $\bar M^{l^n}=I$，因 $l^n\ge n$。
+若 $A=M^{l^{n+m}}\equiv I$ 模 $\mathfrak m^m$，
+则其剩余仍为 $I$，且
+\[
+ A^l-I=(A-I)(I+A+\cdots+A^{l-1}).
+\]
+第二因子模 $\mathfrak m$ 为零，
+故得模 $\mathfrak m^{m+1}$ 的递推。
+设 $K_m=\ker(\rho\bmod\mathfrak m^m)$。
+连续性给 $K_m$ 在 $G_0$ 中开，
+故在 $G$ 中开、有限指数。
+其正规核 $U_m$ 是有限多个共轭的交，
+为开正规子群。因 $H$ 在 $G$ 正规，
+上面的统一指数对 $h$ 的每个共轭均适用，
+故 $h^{l^{n+m}}\in U_m$。
+于是 $P_l(H)\subseteq U_m\subseteq K_m$，
+对每个 $m$ 成立。
+引用 Krull 交定理（或所假设的分离性），
+即得平凡性。
+\end{proof}
+对应 TCoreO.unip\_pow、rhoPLO、red\_unip。
+源 $H=T.H$ 的剩余特征多项式识别
+来自 Pl.H\_eq 和实际残余行列式对角字符，
+非任意开子群皆满足。
+TCoreO 以 arPl 选保持原 sg 的 $T,Pl$；
+hLev 给 $b,hb,hgamma,hctrl$，
+hgen 由 CA 的模幂近似生成取得。
+has\_operator\_statement 给有限层算子，
+etOf 给真实有限模层结构，
+b1O 给上述 hB 的计数供给。
+这些才允许调用 Count，不能仅凭
+$\rho$ 杀掉 $P_l(H)$ 得到所需维数。
+THidaX 通过同一 unitaryHeckeData，
+exists\_hecke\_ideal、hecke\_ideal\_point\_properties
+及 levelX 取得 $J$ 及层控制，
+TOrdVan 用真实算术点、旗、不可约自守
+及非分歧条件验证 $J\subset\ker(\bar x')$。
+因此 Count 的结论可经
+\ref{prop:ordvan-trace-inner-548} 还原余边界；
+不是所有普通变形环天然无切空间。
+
+\paragraph{PhiAll 的精确经典归约。}
+源 W.phiAll 仅由 Pa.phiGS、Det.phiSub、
+Pa.phiDec 三项组成。
+若 profinite 群 $\Gamma$ 对每个有限连续
+$\mathbb F_l[\Gamma]$ 模 $M$ 有有限
+$H^1(\Gamma,M)$，则对任一开子群 $H$，
+直接引用连续上同调的 Shapiro 引理，
+\[
+ \operatorname{Hom}_{\rm cont}(H,\mathbb F_l)
+ =H^1(H,\mathbb F_l)
+ \simeq H^1(\Gamma,
+            \operatorname{Coind}_H^\Gamma\mathbb F_l).
+\]
+开子群有限指数，故右侧系数模有限，
+从给定的全体有限模上同调有限性得到
+PhiCond。源 PhiGS/PhiDec 分别显式
+构造陪集置换模及余循环；
+传统证明无需重复这些标准构造。
+PhiSub 将开子群中的开子群视为
+原群中的开子群，直接传递 PhiCond。
+实际全局输入为 GlobalFiniteness 在
+$GS(\Omega,V.S')$、指数1的结论，
+局部输入为 LocalFiniteness 在实际
+分解群、指数1的结论；并不要求
+$H^1$ 消失。$V.S'$ 包含全部 $l$ 上方位，
+是 phiGS 使用 gf 的必要条件。
+普通余循环核心 TCoreOf 用 PhiAll 的
+第二投影取得 regDet；
+$h_0$ 给圆分角色非平凡，
+Free 给不同旗字符在圆分核上可分。
+同一指标时另由 epsDec 排除与圆分角色
+扭曲后相等，不能用 Free 的不同指标条件
+处理同指标。Det.polNorm 的全局余边界
+$X_0$ 在每个局部见证中统一改成 $X-X_0$，
+惯性上因 relKill 给原表示平凡而不改变条件。
+于是接回上一节真实辛刚性。
+PhiAll 的此项归约不证明全局与局部
+上同调有限性源的全部内容。
+
+\paragraph{循环专项审计。}
+上版待查的
+automorphic\_of\_gsp4\_rigid\_solvable\_galois
+在固定源中直接调用
+Z.Bc.solQ(Z.Bc.solC\_alt H H.cyc)：
+用 $L/K$ 可解 Galois 群、实际配对
+auPair、乘子代数性、限制不可约及 $K$ 上
+自守性，传到 $L$。
+其直接证明体未调用 rigSp4\_alt 或
+AdjointLiftingTheorem；但尚未遍历
+solC\_alt、solQ 的传递依赖与公理，
+不能据此宣布循环已排除。
+当前真正未验收的切口为
+hB/b1O、split、coc、trPsi、
+etOf、Hecke 理想层控制及真实普通点供给，
+以及上述可解基变换的内核依赖。
+本节为条件式传统证明，不代表
+OrdVan2Alt、CountII/III 或 VWin 已无条件成立。
