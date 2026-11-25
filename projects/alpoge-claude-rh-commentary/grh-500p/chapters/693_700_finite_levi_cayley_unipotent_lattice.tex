@@ -320,3 +320,196 @@ GoodOp、分歧秩及 CutUp/adm2 仍未闭合。
 第211章等秩反例的完整传递隔离尚未完成。
 本批未重读原 PDF，未独立 Lean kernel replay、
 公理审计或 XeLaTeX 编译；本中文重构尚未独立证明 GRH。
+
+
+\section{退化轨道的紧酉稳定子与 Schur 消失}
+\label{sec:offdeg-schur-700}
+本节针对 LinkS 的 KppOff 分支，固定源
+\texttt{SubOneMulVecFix.geomB\_of}、
+\texttt{ClmEqZeroOfSpan.schurCoreA\_of}、
+\texttt{SchurNFCOf}、\texttt{FixedDecomposition}、
+\texttt{KappaOffDiagonal}。本节不把正定酉群的表示论
+直接用于整个不定酉群的任意表示。
+
+\begin{proposition}\label{prop:deg-frame-stab-700}
+设 $E$ 为非退化有限维复 Hermitian 空间（允许不定），
+$S\subseteq E$，$X,X'\subseteq S$。
+设 $W,W'$ 为正定 $k$ 维子空间，分别正交于 $X,X'$。
+设有正交归一基 $w_a,w'_a$，以及 $x_a\in X,x'_a\in X'$，
+使 $t_a=w_a-x_a,\ t'_a=w'_a-x'_a$ 均在 $S^\perp$。
+另假定 $t'_a\in X+W$（在实际源中由第一双曲框、
+$X^+$ 的正交补描述及 $X^+\subseteq S$ 得到）。
+则存在固定酉矩阵 $K\in U(k)$，使每个 $M\in U(k)$
+可实现为某个 $h\in U(E)$ 在两组原框架上的压缩矩阵
+$M$ 与 $K^*MK$，且 $h$ 逐点固定 $S$。
+\end{proposition}
+\begin{proof}
+采用内积第二变量线性约定。由 $x_a\in S$、
+$t_b\perp S$、$w_a\perp X$，
+\[
+ \langle t_a,t_b\rangle
+ =\langle w_a,t_b\rangle
+ =\langle w_a,w_b\rangle=\delta_{ab}.
+\]
+对 $t'_a$ 同理。记 $T=\operatorname{span}(t_a)$，
+故 $T$ 正定非退化，$E=T\oplus T^\perp$，即使 $E$ 不定亦成立：
+显式投影 $v\mapsto\sum_a t_a\langle t_a,v\rangle$
+的余项在 $T^\perp$。因 $w_a=t_a+x_a$，
+$X+W=X+T$；且 $X\subseteq T^\perp$，
+故 $t'_b=\sum_a K_{ab}t_a+\eta_b$，
+$K_{ab}=\langle t_a,t'_b\rangle$，$\eta_b\in X$。
+同时 $\eta_b\in S^\perp$，故 $\eta_b\in S\cap S^\perp$；
+它与每个 $t_a,\eta_c$ 均正交。
+因此
+\[
+ (K^*K)_{ab}=\langle t'_a,t'_b\rangle=\delta_{ab}.
+\]
+$K$ 方阵，故 $KK^*=I$，不需要在不定空间
+把零范数向量误认为零。
+令 $h$ 在 $T$ 上按 $M$ 作用、在 $T^\perp$ 上恒等。
+正交分解证明 $h$ 保 Hermitian 型且可逆。
+因 $S\subset T^\perp$，$h$ 固定 $S$。
+由 $w_a=t_a+x_a$ 及 $x_a\in S$、
+$\langle w_a,x_b\rangle=0$，计算
+$\langle w_a,hw_b\rangle=M_{ab}$。
+对第二框架，
+$w'_a=\sum_cK_{ca}t_c+\eta_a+x'_a$；
+$\eta_a+x'_a\in S$，$h$ 固定它。
+并且 $\langle w'_a,t_c\rangle=\overline{K_{ca}}$。
+所以
+\[
+ \langle w'_a,hw'_b\rangle
+ =\langle w'_a,w'_b\rangle+
+ \bigl[K^*(M-I)K\bigr]_{ab}=(K^*MK)_{ab}.
+\]
+若 $k=0$，取 $h=1$，矩阵断言为空。
+\end{proof}
+该证明恢复源 \texttt{geomB\_of} 的两个矩阵及共同稳定子。
+源选择 $C=K^*$，第二矩阵为 $CMC^*$，
+不是 $K M K^*$。对原第二框架的共轭运输
+先用代表 $q$ 的酉性把框架搬入同一空间，
+再把 $h$ 运输为 $q^{-1}hq$。
+源 \texttt{CplxNF} 的前两项供给 $x,x'$；
+第三项还给 $\eta\in X\cap X'$，上述证明只用
+$\eta\in S\cap S^\perp$ 已足够完成矩阵计算，
+并未独立证明该正规形。
+\texttt{WfrSpan} 和双曲基给 $t'_a\in X+W$；
+\texttt{LeviTens} 才将压缩矩阵识别为实际局部表示。
+这些是真实几何输入，不能从 $G=0$ 的记号本身推导。
+
+\begin{proposition}\label{prop:tensor-schur-700}
+令 $I$ 有限，$V_i,V'_i$ 为有限维复 Hilbert 空间，
+$W,W'$ 有张量向量映射 $t,t'$，满足内积乘积公式且像张成
+相应全空间。设 $\pi_i,\pi'_i$ 为 $U(k)$ 的酉表示，
+某个 $i_0$ 的两表示之间不存在非零交织映射。
+给定固定 $C_i\in U(k)$，若 $P:W'\to W$ 对每组
+$(M_i)\in U(k)^I$ 满足
+\[
+ A(M)P=PB(M)
+\]
+其中 $A(M)t(x)=t(\pi_i(M_i)x_i)$，
+$B(M)t'(y)=t'(\pi'_i(C_iM_iC_i^*)y_i)$，
+则 $P=0$。
+\end{proposition}
+\begin{proof}
+先说明固定其余坐标时 $t$ 对第 $i_0$ 坐标线性。
+将加法或数乘的差与任意 $t(z)$ 取内积，
+由内积乘积公式所得为零；因所有 $t(z)$ 张成，
+差为零。对 $t'$ 同理，故不需额外假定这些映射
+已被构造为抽象张量积。
+任意固定其余坐标，得到线性插入
+$J:V_{i_0}\to W$、$J':V'_{i_0}\to W'$。
+只令 $M_{i_0}=g$，其余为恒等。
+由乘积内积和酉性，$A(M),B(M)$ 在张成集上
+保内积，线性延伸后为酉算子（有限维同空间单射即满射）。
+故 $J^*A(M)=\pi_{i_0}(g)J^*$，
+$B(M)J'=J'\pi'_{i_0}(CgC^*)$，其中 $C=C_{i_0}$。
+令 $Q=J^*PJ'$，得
+$\pi_{i_0}(g)Q=Q\pi'_{i_0}(CgC^*)$。
+于是 $Q\pi'_{i_0}(C)$ 是未扭曲的交织映射，
+必须为零；$\pi'_{i_0}(C)$ 可逆，故 $Q=0$。
+任意两组纯张量之间的 $P$ 矩阵元均为零；
+两组纯张量分别张成，推出 $P=0$。
+若某个空间为零，张成及同一论证仍成立。
+\end{proof}
+此为 \texttt{SchurCoreA} 的完整有限维线性代数推导。
+源 \texttt{schur\_lemma\_unitary\_distinct\_params}
+的实际 \texttt{adm7} 不仅要求不同实参数，
+还要求 \texttt{IsHCTypeU} 的不可约性、非零权向量和支配条件。
+其证明：非零交织映射的核与像在 $Kset$ 下不变，
+不可约性使它为同构；正向和逆向运输指定权向量，
+由两个支配条件得到
+$\operatorname{lowK}(\lambda')\preceq\operatorname{lowK}(\lambda)$
+及反向关系。支配序反对称，且同一固定平移
+$\operatorname{lowK}$ 单射，故 $\lambda'=\lambda$ 矛盾。
+这里不能仅从两个任意标签不同推断表示不等价。
+实际 \texttt{words\_differ} 保证不同词在每个相应位
+的参数都不同；选任一无限位即可应用命题，
+无限位非空来自数域有复嵌入。
+从 \texttt{GeomB} 与局部类型字段得 \texttt{SchurNFC}，
+不额外要求不同位之间的独立性估计。
+
+\begin{proposition}\label{prop:orbital-cov-700}
+设 $F(g)=R(W(g),W'(a^{-1}g))$，其中
+$R(v,w)z=v\langle w,z\rangle$。
+设 $F$ 在真实基本域 $\Omega$ 上 Bochner 可积。
+对某个稳定子元 $h$，令酉算子 $A,B$ 满足
+$W(hg)=AW(g)$、$W'(a^{-1}ha\,g)=BW'(g)$。
+若已证明该轨道积分在此左移下不变，即
+$\int_\Omega F(hg)\,dg=\int_\Omega F(g)\,dg$，
+则 $P=\int_\Omega F(g)\,dg$ 满足 $AP=PB$。
+若另有一元 $r$ 使 $F(rg)=\chi(r)F(g)$、
+$\chi(r)\ne1$，且积分同样不变，则 $P=0$。
+\end{proposition}
+\begin{proof}
+由 $B$ 酉及内积第一变量共轭线性，
+$R(Av,Bw)=AR(v,w)B^*$。连续线性映射
+$T\mapsto ATB^*$ 与 Bochner 积分交换，
+故 $P=APB^*$，右乘 $B$ 即得。
+第二断言由 $P=\chi(r)P$ 及非零复标量消去得到。
+\end{proof}
+实际 \texttt{covariantRepZero\_of\_lemmaV} 并非
+直接假定全稳定子保持原基本域。
+先按组合字符是否平凡分支：非平凡由 \texttt{AvgCore}
+消失；平凡时由 \texttt{RHaarRel0}、\texttt{ShiftCore}
+及 \texttt{FixNormC} 恢复换元。源的积分是实际
+\texttt{OO}，基本域通过 \texttt{FundOf} 取得。
+上述命题只补足协变的算子部分，不将一般左 Haar
+误当作任意轨道商上的平移不变测度。
+此前第699章的余紧格子 Haar 定理可用于部分
+\texttt{RHaarRel0} 输入，但尚未逐项核对该轨道的
+闭性、离散性、余紧性和共轭不变性。
+
+\paragraph{KppOff 与 LinkS 的真实消失范围。}
+固定源 \texttt{relRepC} 用 \texttt{term\_function\_const}
+将 relevance 及 $G=0$ 经等价关系生成闭包传至真实代表；
+每一步等价保持谓词/值，反射、对称、传递归纳即可。
+\texttt{kppOffC\_of\_steps0} 对不同词 $u\ne u'$、
+真实退化项 $t$，先从 $G_t=0$ 得 $G=0$。
+若不 relevant，由 \texttt{LemmaVC} 得整项零；
+若 relevant，经实际协变性及上述 Schur 消失得
+$\mathrm{OO}_t=0$，再由全部有限块的表达得到
+$aTerm_t=0$，故 HS 嵌入后的算子项零。
+所有退化项逐项为零时，指示函数乘算子的全族为零，
+其无穷和自然为零，不需另假设该零族的绝对收敛。
+该分支的 \texttt{KppOffC} 允许常数阈值 $0,0$，
+但仍须真实 \texttt{FoldOKC,FundExistsC,OOIntAllC,
+LemmaVC,ConcTie} 及正规形供给。
+不能把此精确消失应用于相同词：相同表示的恒等算子
+即为非零交织反例。
+实际 \texttt{RowsOther.kppDiag\_of\_pairs} 只给
+对角退化部分的平方范数界
+$ d_u^S\exp(-kf\log k)$，并非零。
+它需要 \texttt{PairsDegCutC} 的可和幅度估计、
+有限体 Gauss 界及同指标 Gram 正性。
+\texttt{DiagCL.diagCL\_of\_rows} 另外要求
+RowBig、RowNotScalar、RowNG、RowMain 和 IdOne，
+给根式预算
+$[\sqrt{P_g(A+2\epsilon)}+
+\sqrt{P_g(\epsilon+\epsilon')}]^2dd$；
+最后用 DiagNumC 及 $dd\ge0$ 比较至目标，
+不能省略恒等项的精确归一化。
+\texttt{LinkSFinal} 还须 TheoremSSelected、S30/A30 计数，
+同一主机族上的实际这些输入仍未独立闭合。
+本节的进展是几何稳定子及表示消失的纸面证明，
+不是整个 LinkS 已证。
