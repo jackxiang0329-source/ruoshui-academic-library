@@ -3056,3 +3056,43 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 | AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/NormsMatrixStepsCoupledFactorBoundedAnyLevelPrim.lean | f1885729a301c5a9ff0d9583bdbeb158ab4cce2a |
 
 25个不同上游源文件全文或关键段。实际运行容器检测：/usr/bin/xelatex、/usr/bin/latexmk 存在，lean 无路径，/mnt/data 空；git ls-remote DNS Could not resolve host: github.com，退出128。回读现有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e，push 路径匹配、contents:read、仅上传 artifacts。查询 6266d2f 的 PR workflow 列表为空，不代表 push 编译结果；没有取得 PDF/log 或推送编译产物。未改工作流或定时配置。下一轮集中在非晶体 WSeed 实际供给、真实 ChainKernelBound/有限数据、GeoOne 目标谱与终端内核依赖；不重复已重构的统一分母、残余下降及类和代数。
+
+
+## v0.195 — 非晶体半稳定 Seed 扭曲接合及真实 ChainKernel 平方界（2026-11-25）
+
+基于 v0.194。原第541–548章 [446928a](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/446928aea99dfffab7396b3053cb55a9bd70c6c9)，blob b7c6238342a76d7e1ac37078aedd7cbeabe0b47a，新增5660字符，211个唯一标签、8编号章。原第701–708章 [233da6e](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/233da6e62a2f53a0f46468ad50f522feeed81449)，blob 17d33a3456789c875128377a2d7dff7cf0da9d2e，新增2983字符，183个唯一标签、8编号章。合计8643字符、8项主要证明桥。新增环境配对、内部引用静态检查通过。不新增文件或编号章。
+
+- prop:bk-sst-exp-den-548：M^d=0，k0=v_ell(d!)+kd；对 i<d，v_ell(ell^{k0}/(i!ell^{ki}))≥0。有限指数乘积由二项式系数恒等式给 E_M(x)E_M(y)=E_M(x+y)，逆为 E_M(−x)。实际 kap 在 Acris 整系数定义，进入 Bcris 为 ell^{k0}E_M(ell^{-k}c(g)t)，FixFlat 上 c(g)=0，kap=ell^{k0}I。非晶体支不能置单值算子为零。
+- prop:bk-sst-exp-approx-548：若真实 lambda 满足 g(lambda)=lambda+c(g)t，f(s)−ell^{k'}lambda∈Fil^m、s∈ES，取 q=v_ell(d!)+(k+k')d，L_±=ell^q E_M(±ell^{−(k+k')}s)∈M_d(S)，乘积 ell^{2q}I，L_-≡ell^q I mod E。商滤过中有限指数参数相消得 kap*g(f(L_-))−ell^{k0}f(L_-)∈Fil^m。实际 U 的扭曲 Galois 方程使 U E_M(−ell^{−k}lambda) 为不变矩阵；源 M=−ell^k 乘原单值算子，符号与 c(g) 保持同一。真实 s 的供给独立保留。
+- prop:bk-sst-log-reduce-548：实际 y∈BdR 的差为 c(g)t∈Fil^1，若 FilInv.const_of_invariant_mod 给 c0∈K，使 lambda=y−c0∈Fil^1，则 lambda 差不变；对真实 s 的差分逼近，x=f(s)−ell^{k'}lambda∈Fil^1 且 g(x)−x∈Fil^m。再用同一下降给 c'∈K∩Fil^1=0，得到所需逼近。m≤1 直接成立。实际 ExistsLogTeichmullerPowSemistablePeriods 取 c(g)=deg(E_p)c_pi(g)；逐阶对数差逼近和 FilInv 的实际证明体尚未验收，不以 BdR^G=K 代替商不变类下降。
+- prop:bk-sst-fil-nopole-548：在 BdR+ 中 ZZ'=t^{2N}I，反向乘积由分式域消去。真实 Galois 方程左乘 X'Z'、右乘 g(X)，得 t^N ell^{k0}X'Z'rho(g)g(ZX)=g(t)^Nt^{2N}X'kap_g g(X)。两个过滤输入给左侧 t^{5N} 整除，右侧标量 t^{3N} 乘单位，消去得 X'kap_g g(X)∈t^{2N}。引用标准 BdR+ DVR、j 等变；圆盘过滤下降给 e^{2N} 整除，上一指数逼近给 e^m 扭曲余边条件。
+- prop:bk-sst-seed-assembly-548：同 v0.194 G=ell^{-c2}mu^N V，真实扭曲方程 (mu ea)^N ell^{k0}rho(g)g(G)=g(mu ea)^N G gamma(kap_g)，消共同单位得到 (ea)^N rho(g)g(V)=g(ea)^N V tildeKap_g，tildeKap_g=ell^{-k0}gamma(kap_g)。FixFlat 上为 I。乘积/Frobenius 复用前轮，未重复；实际九字段的扭曲整除与余边接合写出，仍保留 SemistablePeriodsOverAcris、ExistsTwistedModificationAtE 的真实 Z,Z',X,X' 过滤及清分母供给。
+- GeoOne 精确分叉：geometric_realization_of_weight_one 调 geoOne_of_parts steps_holds (kodaira_spencer_of_weight_one hW) Pl.planEx_holds。Steps=crysStep、jumpStep、phiStep；JumpStep 由 htSpecGood、crysStep、repEx；KSAll 六项 stdEx、kSEx、kSNice、ksGood、ksCong、ksHodge_of_geo(hW,FixK)。经典 Lefschetz 仅覆盖 hW，不覆盖剩余比较、几何供给。
+- prop:arith-jet-square-708：J=G^{CA}(TG)^{4g}sqrt(3(2gr+1)^g)exp(L/2)，G,T≥1,r≥0,1≤g≤A；平方并用 G^{2CA}≤(GT)^{2CA}、(GT)^{8g}≤(GT)^{8A}、3≤8^g，得 J²≤exp(L+g log(8+16gr)+2(C+4)A log(GT))。真实 G=g0g1,T=Pr.T,r=rd,L=logTh,g=fNiNi+1,A=fm²Nm²；统一 CK=C+4 先于具体字与参数。
+- prop:arith-jet-weight-factor-708：非负整数权重 s=sum nu，P=sum ph(nu)，(exp L)^{−s}exp(1)(2s+2)^{2ab}exp P=exp(P−sL+1+2ab log(2s+2))；实际 WeightsRows 逐坐标识别 W.nuW=N.nu、非负 toNat、pl 换元，乘积变指数和，接 kernelBound_sq 的真实定义。不能以总和相等代替逐坐标 ph。
+- prop:arith-chain-local-scales-708：实际 rowSG 的范数乘积 G^f，cA=G^{fA}，cB=T G^{fB}=(TG)G^{fB−1}，f,B>0；G,T 奇数给 cA cB 奇。muInvDet 像模零或一给比的模≤1（总化零逆），实际源在平凡 tuple 分支给模一。BadPrimesSharp 的未共轭、2 可逆、g_i∈P\P²、其他素数不入 P 等真实字段不能只从奇数性推得。
+- ChainKernel 实际链：host 参数运输→FamilyVectors/FamilyTie 的 baseVector→PeriodLattices/CosetRefinement/periodLatticeIdeal_trivial_at_badPrimes 给 hInd→同一 FieldOfDefinition hJ、MeanPeriod 非零 cD→PaddedLastEntry.block(真实 SmallDatum、IsSdLat、标架与 hsc)→tmax→显式数值界。数值吸收已重构，不宣称实际 block 或真实 kernel 估计已无条件证明。
+- 五板块：I 逻辑归约；II/V 数值和真实尺度接合推进，实际 block、SmallDatum、FamilyTie、PeriodLattices、CosetRefinement、FoldOK、MainX、hDIV/InEta 与终端整除未闭；III/IV 非晶体扭曲 Seed 代数接合推进，真实对数逼近、FilInv、比较对象、GeoOne、Row0b、VWin 未闭。H 未获无条件证明。未运行 Lean 内核，第211章反例 proof-term 隔离仍未验收。
+
+### 固定上游实际读取（相对于 src/Development）
+
+| 路径 | blob |
+|---|---|
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsSemistableLatticePeriodsAcris.lean | 005ce3c9815eeba6db53f858c64a0434595f9874 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableSeedOfAcrisPeriods.lean | 66e76fc194a2969d964bc91fd3c7844e1590b060 |
+| AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ChainKernelBoundAtEmbeddingAnyLevelPrime.lean | 2b2bd7a5380f854ffc8ff08041c87780bac4e801 |
+| AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/GeometricRealizationOfWeightOne.lean | a3966183e2d20f54fc7109a14dcf14979d89d8e1 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodMatrixAtLogZero.lean | 702c557cdc9409a3181f156ae8f28c4bde660d1a |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableExpCocycleCoboundaryModFil.lean | c752b0492209cfff3ca4d4b29e7db69e441d1279 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/EcoefQNormLe.lean | c803cfeeb012597ede13e8c63ff6ce669491a274 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistablePeriodsOverAcris.lean | a9a4b167377ac18bc7fdff175351f6a07fcce9ff |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/SemistableInvariantBdRPlusBasisApprox.lean | 3e7fe252e04747cbc2d7e2973a8e0368e3715209 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsTwistedModificationAtE.lean | 016f7a347cd752f47039447dce9745ed0f6ca7e0 |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsLogUniformizerTiltBdRPlusCocycle.lean | 0be499686ccd9bac9241b2e450365e9018e7d1ce |
+| AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsLogTeichmullerPowSemistablePeriods.lean | 0fe4582beabc5311476a640f9d259d12b898b381 |
+| AbelianVarietyTheory/Proofs/DivisorProofs/JetBlockBoundLeExpKernelBound.lean | 74429a5fc5701543c45a4015a3033e6de107b6e8 |
+| AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/NormMuInvDetZeroOrOne.lean | 8ead8b76bce299872ba476fa71215ca3b82745f7 |
+| AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/BadPrimesSharp.lean | a7c52ff07d236d0e4ad3480752efa93e70703d25 |
+| AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/WeightsRows.lean | 03579fd7bc321f114efc3b931330d0ea0e2a6a37 |
+
+16 个不同上游文件全文或关键段。实际容器检测 xelatex、latexmk 位于 /usr/bin，lean 无路径，/mnt/data 无工程；git ls-remote DNS Could not resolve host: github.com，退出128。回读现有 grh-closure-tex.yml blob f0da3d61f5ba263b3e1552c726d3f1a4f8918b5e（只上传 PDF/log 等 artifacts）；查询 233da6e 的 PR workflow runs 及 combined statuses 均为空，不能推断 push 编译成功或失败。未取得最新 PDF/log，未推送编译产物，工作流、定时配置未修改。后续集中 FilInv 与真实逐阶对数逼近、真实 block/SmallDatum、GeoOne 的明确分叉及终端 proof-term，不重复本轮代数。 
