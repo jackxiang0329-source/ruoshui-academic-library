@@ -3371,3 +3371,365 @@ Brauer--Nesbitt 等经典理论。
 I 仅逻辑归约完成，II--V 未整体闭合；
 终端 $H$ 尚未由本稿无条件证明。
 未执行独立 Lean 内核重放及第211章依赖隔离。
+
+\section{DivWCoreLac 的结构降维：经典代数群与半单代数短证}
+\label{sec:divcore-structure-548}
+接续 \ref{sec:divall-closedphi-548}，固定源 7cbf7a0。
+本节尝试用经典代数群与 Artin--Wedderburn
+重构 DivWCoreLac 的整个代数核心，而不逐行翻译
+十三个 intersectionNumber\_baseChange 的形式证明。
+以下 $K$ 为特征零代数闭域，$V=K^N$，
+$\Gamma$ 为紧拓扑群，$\rho:\Gamma\to GL(V)$
+矩阵元连续且半单。设所有 $\rho(g)$ 的
+最小多项式次数至多 $n$，并有源 IsLac 的
+Lie 谱见证 $X,e_1,\ldots,e_n$。
+该两项由前节 Lie 特化和次数闭性得到。
+若 $N=0$，源谱见证迫使 $n=0$，零维输出显然；
+若 $N>0$，稠密首一湮灭多项式条件迫使 $n>0$。
+以下讨论非零维情形。
+
+\begin{lemma}\label{lem:divcore-tangent-548}
+令 $H=\overline{\rho(\Gamma)}^{\,Zar}$ 在 $GL(V)$
+内取闭包，$\mathfrak h=\operatorname{Lie}H$。
+对任意有限指标子群 $U\le\Gamma$，
+$\operatorname{Lie}\overline{\rho(U)}^{\,Zar}=\mathfrak h$。
+每个 $Y\in\mathfrak h$ 的形式指数 $\exp(tY)$
+满足 $\rho(U)$ 的所有矩阵元多项式关系。
+因而 $\deg m_Y\le n$。
+\end{lemma}
+\begin{proof}
+直接引用经典线性代数群的基本事实：
+群的 Zariski 闭包仍是代数群，特征零下单位连通
+分支不可约、开闭、有限指标；Lie 代数为单位处
+切空间并对交换子封闭（参见 Humphreys,
+\emph{Linear Algebraic Groups}, 1975）。
+$H$ 是有限个 $\overline{\rho(U)}^{Zar}$ 的
+左陪集之并。不同陪集不交且闭，故单位连通
+分支包含于后者，两者 Lie 代数相同。
+在矩阵空间取闭包后再与 $GL(V)$ 相交，
+等于在 $GL(V)$ 中取闭包；单位处切空间相同，
+所以源 InLieZar 的矩阵多项式定义恰给 $\mathfrak h$。
+
+令 $I_U$ 为在 $\rho(U)$ 上消失的矩阵多项式理想。
+对 $f\in I_U$ 定义多项式导子
+$D_Yf(M)=\left.\frac{d}{dt}f(M(I+tY))\right|_{t=0}$。
+对每个 $M=\rho(u)$，多项式 $f(MZ)$ 仍在
+$I_U$ 中，故在单位处的 $Y$ 方向导数为零。
+因此 $D_YI_U\subset I_U$。
+形式微分方程或逐系数求导给
+$f(\exp(tY))=\sum_{j\ge0}(D_Y^jf)(I)t^j/j!=0$。
+此处不需要 $K$ 的解析指数收敛。
+用矩阵幂子式刻画次数界，取 $U=\Gamma$，
+得 $\deg m_{\exp(tY)}\le n$ 于 $K((t))$。
+仿射替换 $Z(t)=(\exp(tY)-I)/t$
+不改变最小多项式次数。
+它的矩阵元在 $K[[t]]$ 中且常数项为 $Y$；
+所有相应子式的常数项仍为零，
+故 $\deg m_Y\le n$。
+\end{proof}
+对应 TanIndex、TanField、ExpVan、TanDeg；
+使用形式幂级数避免把导数仅在一个点为零
+误作所有高阶导数为零。
+
+\begin{theorem}\label{thm:divcore-struct-548}
+上述条件下，令 $A=K\langle\mathfrak h\rangle$
+为包含单位的结合子代数。存在 $n$ 个非零正交
+幂等元 $p_i$，和为 $I$，使
+\[
+ X=\sum_i e_i p_i,\qquad
+ p_i A p_i=Kp_i,\qquad
+ p_i A p_j\subset\mathfrak h\quad(i\ne j).
+\]
+$A$ 半单，并满足源 Normd、Keeps。
+\end{theorem}
+\begin{proof}
+由 IsLac 的单元素测试得 $e_i$ 互异。
+前引理给 $\deg m_X\le n$，
+而 $n$ 个特征值均为最小多项式的根，故
+$m_X(T)=\prod_i(T-e_i)$。
+谱投影
+$p_i=\prod_{j\ne i}(X-e_j I)/(e_i-e_j)$
+属于 $A$，给所述分解。
+
+IsLac 还保证非零有序差值 $e_i-e_j$
+彼此不同。若 $e_i-e_j=e_k-e_l$，
+则 $e_i+e_l=e_k+e_j$。
+若两边有公共指标，消去后由互异性得
+$(i,j)=(k,l)$；若两边不交，
+两边各有两个不同指标时违背等大小平均值分离，
+有一边重复指标时违背单元素与双元素的
+平均值分离，两边均重复时违背互异性。
+对 $Y\in\mathfrak h$，
+$\operatorname{ad}X$ 在块 $p_iYp_j$ 上
+特征值为 $e_i-e_j$。
+以 Lagrange 插值多项式选出这个非零特征值，
+得 $p_iYp_j\in\mathfrak h$（$i\ne j$）。
+
+若 $Y\in\mathfrak h$ 与所有 $p_i$ 交换，
+取 $V_i=p_iV$。在 $V_i$ 上，
+$X+sY$ 的特征值是 $e_i+s\mu$，
+$\mu$ 遍历 $Y|_{V_i}$ 的谱。
+只需避开有限个 $s$ 及 $s=0$，
+即可保证不同块的谱不相交。
+由 Lie 次数界，$X+sY$ 的最小多项式次数
+至多 $n$；它是各块最小多项式的最小公倍数。
+因各块谱不交，该次数等于各块次数之和。
+每个非零块次数至少1，故全部等于1，
+即 $Y|_{V_i}$ 为标量。
+这个短证直接代替 DiagScalar 的额外循环计数。
+
+令 $\mathcal B$ 为所有对角块标量、
+非对角块属于 $\mathfrak h$ 的矩阵集合。
+对任意 $Y\in\mathfrak h$，减掉全部非对角块，
+余下对角矩阵仍在 $\mathfrak h$，故属于
+$\mathcal B$，于是 $\mathfrak h\subset\mathcal B$。
+$\mathcal B$ 是代数：乘积的 $(i,k)$ 块按中间
+指标 $j$ 求和。$i\ne k$ 时，若 $j=i$ 或 $k$，
+为标量乘非对角块；否则
+$(p_iap_j)(p_jbp_k)$ 等于其交换子，
+因为反向乘积为零，仍在 $\mathfrak h$。
+对角块的 $j\ne i$ 项，
+交换子
+$[p_iap_j,p_jbp_i]$ 在 $\mathfrak h$ 中且
+块对角，由上一段知其 $i$ 块为标量，
+即所求乘积为标量。其余项显然。
+加法、单位及标量稳定，故 $A\subset\mathcal B$。
+
+$\rho(\Gamma)$ 共轭保持 $H$ 及 $\mathfrak h$，
+故正规化 $A$。若 $W$ 为 $\rho$-不变子空间，
+保持 $W$ 的矩阵构成线性 Zariski 闭条件，
+故 $H$ 保持 $W$，取单位处切空间得
+$\mathfrak h$ 保持 $W$，进而 $A$ 保持 $W$。
+设 $J=\operatorname{rad}A$。
+经典有限维代数 Jacobson 根幂零，
+且所有代数自同构保持 $J$。
+因此 $JV$ 是 $\rho$-不变子空间。
+半单性给 $\rho$-不变补空间 $W$，
+由 Keeps，$W$ 亦 $A$-不变。
+所以 $JW\subset JV\cap W=0$；
+$JV=J(JV)+JW=J^2V$。
+迭代至幂零指数得 $JV=0$，由忠实矩阵作用
+得 $J=0$。这就是源 Semis 所需的 NoNil；
+更一般同一证明适用于任何满足 Normd/Keeps
+的矩阵子代数。
+\end{proof}
+对应 StructPf、ProjPf、GradePf、DiagScalar2、
+AlgStruct2、SemisPf。这里直接使用经典
+Jacobson 根理论，不把 $\rho$ 半单未经论证
+当作任意子代数半单。
+
+\begin{theorem}\label{thm:divcore-key-548}
+在定理 \ref{thm:divcore-struct-548} 的数据下，
+对任意有限指标正规子群 $U$ 及 $g\in\Gamma$，
+存在 $m$ 属于 $\rho(U)$ 的矩阵 Zariski 闭包，
+且 $\rho(g)m$ 有 $n$ 个不同特征值。
+此外对每个 $i$，
+若存在 $a\in A$ 使 $p_i a\rho(g)p_i\ne0$，
+则存在 $w\in A$ 使 $p_i\rho(g)=p_iw$。
+\end{theorem}
+\begin{proof}
+设 $R=\rho(g)$，$q_i=R^{-1}p_iR$。
+正规化性使 $q_i\in A$，
+且 $q_iAq_i=Kq_i$。
+由经典 Artin--Wedderburn
+（$K$ 代数闭）写 $A\simeq\prod_b M_{d_b}(K)$。
+$p_i,q_i$ 都是完整原始幂等元系；
+在每个简单块中各有 $d_b$ 个。
+选排列 $\pi$ 将 $p_j$ 与同一简单块中的
+$q_{\pi(j)}$ 匹配，并在 $p_i,q_i$ 同属一个块时
+优先固定 $i$。逐块在两个一维像分解之间
+取基变换，得 $v\in A^\times$，
+$v p_j=q_{\pi(j)}v$。
+若 $p_i aR p_i\ne0$，
+左乘 $R^{-1}$ 得 $q_i(R^{-1}aR)p_i\ne0$，
+因此 $p_i,q_i$ 同块，$\pi(i)=i$。
+
+在以 $p_j$ 为标准对角幂等元的矩阵块中，
+高斯消元将 $v$ 写成
+$v=uD$，$D=\sum_j d_jp_j$，$d_j\ne0$，
+$u$ 为有限个初等转移 $I+cE_{ij}$ 的乘积
+（只在同一简单块内 $i\ne j$）。
+这里引用一般初等矩阵生成 $SL_d(K)$：
+先取每块行列式为指定值的对角矩阵，
+余下行列式1矩阵由初等转移生成。
+$E_{ij}\in p_iAp_j\subset\mathfrak h$，
+且 $E_{ij}^2=0$。
+引理 \ref{lem:divcore-tangent-548}
+对 $U$ 给形式指数 $I+tE_{ij}$ 的全部
+矩阵关系，代入任意 $c\in K$ 即得
+$I+cE_{ij}\in\overline{\rho(U)}^{Zar}$。
+这些矩阵可逆，故 $u$ 也在该闭包中。
+$D$ 与各 $p_j$ 交换，故 $x=Ru$ 满足
+$x p_j=p_{\pi(j)}x$。
+
+现在构造对角修正 $t_\tau=\sum_j\tau_jp_j$。
+对排列的每个循环 $O$，记 $a_O=|O|$，
+$\beta$ 遍历 $x^{a_O}$ 的非零特征值。
+若 $y=xt_\tau$ 在循环空间
+$V_O=\bigoplus_{j\in O}V_j$ 与另一循环空间
+$V_{O'}$ 上有公共特征值 $\lambda$，则
+\[
+ \lambda^{a_O}=\beta\prod_{j\in O}\tau_j,\qquad
+ \lambda^{a_{O'}}=\beta'\prod_{j\in O'}\tau_j .
+\]
+确实 $y^{a_O}$ 在 $V_O$ 上等于
+$(\prod_{j\in O}\tau_j)x^{a_O}$。
+故公共谱必导致
+\[
+ (\prod_{j\in O}\tau_j)^{a_{O'}}
+ = b(\prod_{j\in O'}\tau_j)^{a_O},
+ \qquad b=(\beta')^{a_O}/\beta^{a_{O'}} .
+\]
+所有可能 $b$ 组成有限集。对这有限组方程
+及 $\tau_j=0$，在形式点 $\tau_j=\exp(se_j)$
+上逐一验证不成立：常数项比较迫使 $b=1$，
+一次项比较又违反 IsLac。
+同时 $\sum_j\exp(se_j)p_j=\exp(sX)$
+满足 $\rho(U)$ 的全部矩阵多项式关系。
+应用前节零点特化的同一论证
+（求值至域 $K((s))$），
+得到 $K$ 点 $\tau$，保留所有零关系、避开
+所有有限禁式。于是 $t_\tau$ 可逆并在
+$\overline{\rho(U)}^{Zar}$ 中，
+不同循环空间上的 $y$ 的谱不相交。
+置 $m=ut_\tau$，所求闭包成员性成立。
+
+在循环 $O$ 中任选 $j\in O$，
+$y^{a_O}$ 保持非零空间 $V_j$ 且可逆。
+取其非零特征向量 $v_0$ 及特征值 $\gamma\ne0$。
+$v_0,yv_0,\ldots,y^{a_O-1}v_0$ 分属互异的块，
+线性无关，张成 $y$-不变循环子空间，
+其特征多项式为 $T^{a_O}-\gamma$，
+在特征零下有 $a_O$ 个不同根。
+跨循环谱不交，故总计至少 $\sum_O a_O=n$
+个不同特征值。
+而 $y$ 在 $H$ 中，最小多项式次数界由矩阵
+多项式闭性传到 $H$，故恰为 $n$，
+且最小多项式可分，$y$ 可对角化。
+若 $\pi(i)=i$，该单元素循环只容许一个特征值
+$c_i$，所以 $yp_i=c_ip_i$。
+此时 $p_i y=c_i p_i$，故
+$p_i R=c_i p_i(t_\tau)^{-1}u^{-1}$。
+右端即 $p_iw$，其中
+$w=c_i(t_\tau)^{-1}u^{-1}\in A$。
+\end{proof}
+这重构 SumMulSum.KeyPf.Key\_of 的两个输出。
+使用 TorusPtPf、GenSpecProof、CycleCount2
+所需的精确平均值分离，而非错误要求全部
+$e_i$ 在 $\mathbb Q$ 上线性无关。
+有限指标子群不必在原拓扑下开；
+这里使用其代数闭包的单位分支，足以给 Lie 相等。
+
+\begin{theorem}\label{thm:divcore-rank-reduction-548}
+在上述条件及源连续角色 $\psi$ 下，
+若稠密集合 $S$ 上有首一 $n$ 次 $P_s$，
+$P_s(\rho(s))=0$ 且
+$\psi(s)=(-1)^nP_s(0)$，
+则存在连续半单秩 $n$ 表示 $r$，
+满足源 DivWCoreLac 的 Inside、Covers、
+双向湮灭、行列式、开稠密可分谱和谱识别结论。
+原扩域 Lie 见证和只在 $S$ 的次数界
+由前节传入；不另加不可约性。
+\end{theorem}
+\begin{proof}
+先取 $\mathcal R=\operatorname{span}_K
+\{a\rho(g):a\in A,g\in\Gamma\}$。
+由正规化性
+$(a\rho(g))(b\rho(h))=
+a(\rho(g)b\rho(g)^{-1})\rho(gh)$，
+故 $\mathcal R$ 是含 $\rho(\Gamma)$ 与 $A$
+的单位代数，且满足 Normd、Keeps。
+对任一生成元 $aR$，若 $p_i aR p_i=0$
+自然为标量块；否则 Key 给 $p_iR=p_iw$。
+利用 $a'=R^{-1}aR\in A$，
+$p_i aR p_i=p_i R a'p_i=p_iwa'p_i\in Kp_i$。
+线性延拓得 $p_i\mathcal R p_i=Kp_i$。
+前述 Jacobson 根论证给 $\mathcal R$ 半单。
+因此 $\mathcal R\simeq\prod_b M_{k_b}(K)$，
+$p_i$ 是完整原始幂等元系，故 $\sum_b k_b=n$。
+令 $W=\bigoplus_b K^{k_b}$，每个简单块的
+标准模取一次，$r$ 为 $\rho$ 经 $\mathcal R$
+在 $W$ 上的作用。
+忠实 $\mathcal R$-模 $V$ 分解为
+$\bigoplus_b(K^{k_b})^{\oplus m_b}$，
+所有 $m_b\ge1$，所以
+$W\hookrightarrow V\hookrightarrow W^{\oplus k}$
+（取 $k=\max_b m_b$）。
+选 $\mathcal R$-线性单射 $A_0:W\to V$
+及左逆 $B_0$，有 $r(g)=B_0\rho(g)A_0$，
+连续。$W$ 是半单 $\Gamma$-模，
+因为它是半单 $\rho$ 的不变子空间；
+不需 $\rho(\Gamma)$ 单独张成 $\mathcal R$。
+对任何矩阵元 $R_0\in\mathcal R$，
+在 $W,V$ 上的谱支撑和最小多项式完全一致，
+因两边含同一组简单块且每块均出现。
+故对任意 $Q$，$Q(r(g))=0$ 当且仅当
+$Q(\rho(g))=0$；特别
+$\operatorname{charpol}r(g)$ 湮灭 $\rho(g)$。
+按相同块的各副本投影、嵌入并补零，
+还可选交织 $T_j:V\to W,T'_j:W\to V$
+使 $\sum_jT'_jT_j=I_V$，即源 FinEmbed，
+并非仅声称存在一个子表示。
+
+为证明开稠密可分性，
+令 $\Delta(M)$ 为 $n$ 阶特征多项式判别式，
+$F(M)=\Delta(B_0MA_0)$ 是 $V$ 上矩阵元多项式。
+$H\subset\mathcal R$（线性子空间 Zariski 闭）。
+取 $U=\rho^{-1}(H^\circ)$，为有限指标正规子群，
+其 $GL(V)$ 内闭包恰为 $H^\circ$：
+$H^\circ$ 开闭且 $\rho(\Gamma)$ 稠密。
+Key 对每个 $g$ 给 $m\in H^\circ$，
+使 $\rho(g)m$ 有 $n$ 个不同特征值。
+由于 $\rho(g)m$ 在 $\mathcal R$ 上的作用
+与 $W$ 的谱支撑相同，
+$F(\rho(g)m)\ne0$。故 $F$ 不恒为零于
+$H$ 的任何不可约分支。
+若有非空原拓扑开集 $O\subset\Gamma$
+使 $F(\rho(O))=0$，
+紧性给有限左平移 $g_jO$ 覆盖 $\Gamma$。
+令 $Z=\overline{\rho(O)}^{Zar}$（在 $GL(V)$ 内），
+则 $H=\bigcup_j\rho(g_j)Z$。
+任取 $H$ 的一个不可约分支，
+有限闭覆盖迫使它包含于某个 $\rho(g_j)Z$，
+从而 $Z$ 包含一个完整不可约分支
+（左平移置换分支），与 $F|_Z=0$ 矛盾。
+因此 $r$ 的可分谱集合稠密；
+连续判别式给开性。
+这直接给源 DenseAlg/FinDense 所需的结论，
+不假定每个原拓扑开集都含有限指标子群陪集。
+
+最后在 $S$ 上，双向湮灭及前节
+\ref{thm:div-spectrum-pin-548}
+给可分时 $\operatorname{charpol}r(s)=P_s$。
+$S$ 与开稠密可分集合的交仍稠密，
+比较常数项得 $\det r=\psi$ 于该交集，
+由连续性传到全群。
+若 $P_s$ 满足 ProdGen，则再用前节的根多重集
+唯一乘积条件和已经得到的行列式恒等，
+无须假定 $r(s)$ 可分，亦得
+$\operatorname{charpol}r(s)=P_s$。
+所有输出由同一个 $r$ 给出。
+\end{proof}
+
+\paragraph{验收与实际主链。}
+本节是 DivWCoreLac 的候选完整传统数学短证：
+SpecLie/DegAll 由上节，Struct、Key、BigCorner、
+半单性、Rep、FinSub、FinEmbed、谱稠密性及
+FinPoly 由本节及前节。
+真实源 DivPlus、SumMulSum、BigCorner2、
+MinCongr、DenseAlg2、FinEmbedPf 的调用与量词
+均据其固定版本读取。
+经典引用为线性代数群的单位分支及 Lie 切空间、
+有限维代数 Jacobson 根幂零、Artin--Wedderburn、
+初等矩阵生成、谱投影和 Hilbert 零点定理。
+不将其声明名称误作外部交数基变换定理。
+尚需独立复核 $H^\circ$ 与源矩阵 Zcl 的识别、
+零维约定和全部形式输出的逐项映射；
+未执行 Lean 内核重放，故记为纸面候选重构，
+不作无条件全工程验收。
+即使本节通过，也只消去 DivSet 的 hcore；
+SenWLac、LacBridge、真实几何 VBase、
+DenseUs/DetFrob 及 ClosedAtL/ClosedTr、
+后续同余与 CoreAll 仍须单独供给。
+I 仅逻辑归约完成，II--V 未整体闭合，
+终端 $H$ 未由本稿无条件证明。
