@@ -1328,3 +1328,33 @@ prop:levi-positive-lattice-700：各无限位的 r+1 个正交负向量耗尽负
 未消除的关键分析义务：FoldOK 的实际局部 Bessel 唯一性、加权衰减、紧核复现；IUnfold 的 MultPoly、SCompact、Weil 等真实上游；SlabCoverC、gterm_eq_of、实际列字典供给仍需传递核查。KppOff、KppDiag、LinkS、TopG 未整体闭合。五板块 I 经典输入下终端归约保持；II/V 共享 LeviFinC 及轨道总和的独立推导已有纸面证明；II、III Row、IV VWin、V Theta/Green 均未整体闭合。第211章历史反例的完整传递隔离仍未完成。原每小时任务未修改。
 
 实际验证：实时 HEAD、main.tex、台账、原章及上列15个固定源相关声明已读；另一次 SlabCountPfLevi.lean 路径请求404，改用实际存在的 LeviSteps/Alg/WFin/Pos/SratZ 文件，不计该失败请求。审计分支 blob 回读、8章不变、45标签唯一、引用目标和环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环审计及独立专家复核。封面历史 v0.120 保留；GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段38（v0.153）：局部标量归一化、权间隙及真实 slab 覆盖
+
+基线 6dd00c15af77a5d2ea4b82647009ad52182bea92。第708章新增一引理、一定理、三命题（局部复现及衰减运输），第700章新增一引理、一定理（slab 覆盖）。保持原章数及 main.tex，不增文件。第708章文件 chapters/701_708_integral_approximation_local_wu_decay.tex 最终 blob 43f36d761e760205ae36ccda3decdf3dfab0297c，提交 d2b8e725efdd216ba74a3568987f277b16ea772b 及 7abc2e955e7923cf26b9878b83bca710ef040fa3；第700章文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex blob a44277d1c994fa20e9e0ed539510f5b259f20790，提交 136a4c381ae969d2db1c08a04b8cb9dc579863fa。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| CompanionTheory/.../LocalUniquenessReduction.lean | c9503f25d86343b890c80731e7aa054959b7c46e |
+| CompanionTheory/.../CoefWeightedLocHolds.lean | ad81c8545a7ddc4e1206f202a52bc230aae45afa |
+| CompanionTheory/.../LocScalar.lean | aeddb088f342370c26a5bd2f72db523144639c27 |
+| SlabCoverPf.lean | 5982f78150246f0b581aeb7c56f514a371b8e4c0 |
+| SlabCoverPfLam.lean | 9c2fcec4aca16c35f17496d9dd4110fcd8c310e6 |
+| CoefLoc.lean | 019cf3a57521ba8bfa6ff2aa22b3396ee7b94d6e |
+| CoefLocGap.lean | c5a7a0c56abd1f6a42d15fa1c945976b32a66ed6 |
+| CoefWeightedG.lean | 9fc25bb0bf891659eb99f20c83a8370a64511a46 |
+| CoefIntVG.lean | 9617f83b738362984dc367ae0d6d20842832d1a1 |
+| CoefDec.lean | ba330e1797239e197959fadec0491df12a2cbd96 |
+| BesselNVGapPf.lean | adf2874705bd5491737294aed2b9f87cf82ce4f0 |
+| ScWlocExists.lean | 42c6f42eb17217ca3914358a74cee04f2ade3463 |
+| FactsDS.lean | 72a5de45aaa94f5237f4d85a7eb9ea57df073ab9 |
+| ReciprocityTheory/.../BesselVectors/Closed.lean | 77a98d080577cfac9a6952c359373ff8851a8425 |
+
+lem:quot-right-invariant-708：用归一化 Bruhat 密度与真实 Weil 公式证明左不变函数的商积分右不变，不将密度测度等同于商测度。thm:local-scalar-idempotent-708：利用 0<L<∞ 的局部 L2、P∈L1、Schur 正交 P*P=P，Tonelli 给 ∫||W||A≤L||P||_1²，选 W 非零且双卷积绝对可积的点；双重积分与保测剪切分别得 c²W=cW，故非零 c=1。消除第706章标量归一化的独立义务，真实形式度、Weil、P 的 L1 仍为输入。prop:cayley-gap-708：实际 n=2r+k+1、R=r+1、t≥n+5、M=n+2Rt、h=2M³+t+3，异号间隙大于 h；8√(2q0)(N+2nq0)≤96n²R≤2M³<h，npq+1<h；N=4n²√(2R)，严格核对阈值。prop:coef-dec-weight-708：由实际 CoefDec 的径向估计得到衰减指数 h/(8√(2q0))−N>2nq0，并用体积增长充分条件证明环带积分收敛；真实 IntegrVGA 径向积分及 Casimir 系数估计仍未独立证明。prop:bessel-proportional-transfer-708：真实 UniqGap 线性关系在光滑向量上消去非零比例、紧支撑核与坐标映射、商测度 cS 的正确倍数、权指数降低；不构造参考 W0。Fact BesselNVGap 不是新发现的公理：实际 FactsDS.factBesselNVGap 已核查调用 TopClosed.besselNVG，Closed.lean 以 besselNVG_of_nv nvAll，nvAll=nv NVHTop.intS 提供，后者是下一轮真实目标。WlocExists 由 nilpotent_chart_exists 与 HCReprodDSm，UniqGap、BesselOfW、真实 Casimir 衰减和 IntegrVGA 仍保留。
+
+lem:slab-rat-lattice-700：矩阵核及嵌入单射下降无限位旗标；有限位水平群保持格子给原有理格子保持，反向由 NOinf、RatLink 与 NilradicalConjLevel 提升，恢复 NRatLam、NLift、GFInfInj。thm:slab-cover-700：先有限 Levi 双陪集再用幺幂强逼近调整到 aρK，后用 NOinf 基本域及有理提升调整无限位；唯一性借 LevelDec 分离 Levi、NeatKu 消除 Levi、NRatLam 与严格基本域消除幺幂元、GFInfInj 消除全有理点；恢复 SlabCoverC 的独立群论推导，保留 NDense、RatLevi、NeatKu、KsetSplit 等真实供给的传递审计。v0.152 OOLintSumC 仍须真实 FoldOK、SlabCoverC 上游及 GTerm 唯一性，不将条件式组装计作整体闭合。
+
+五板块：I 经典输入下终端归约保持；II/V 的局部标量归一化及 slab 覆盖机制已有纸面证明，TopG、III Row、IV VWin、V Theta/Green 均未整体闭合。优先追踪 NVHTop.intS、nv、BesselNVGOfNv、Casimir 衰减和 IntegrVGA，继而 KppDiag 实质估计。第211章历史反例完整传递隔离仍未完成。原每小时任务未修改。
+
+实际验证：实时 HEAD、main.tex、台账、相关原章、上述14个固定源相关声明已读；两原合并文件各8章不变，分别48、14标签唯一，新节引用目标与环境配对通过字符串检查，审计分支 blob 回读。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环审计、独立专家复核。封面历史 v0.120 保留；GRH 尚未由本中文稿独立证明。
