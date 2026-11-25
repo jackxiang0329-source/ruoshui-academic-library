@@ -1818,3 +1818,61 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 五板块仍为0/5整体无条件闭合；I 经典终端归约保持，II/V 算术供给的纸面接口推进，III Row/Galois、IV VWin/Selmer 保留独立义务。不能按新增引理数量外推日期。优先完成实际有限位角色差整性、拓扑识别及 LatCount/TauTrans，再核对 FoldOK、InHH、TopG 传递链。第211章反例隔离、Lean 内核重放及独立复核仍待完成。
 
 构建：本轮实际检测 xelatex、latexmk 存在；git ls-remote 报 Could not resolve host: github.com，未取得完整工程，未编译 PDF。现有 grh-closure-tex.yml 配置保留，按 push 构建并上传 artifact，不自动提交二进制到分支；没有新增 PDF 路径，不宣称编译成功。原每小时任务未修改。
+
+## v0.164 — 终端反向重构工作单（2026-11-25，现行优先级）
+
+基线 `8daf950c571708b2d7ef5b9525ca1fb71660ea0f`。依用户最新要求，将原第548章既有顶层审计段落**原位替换**为反向切口，不新增章节、文件，不再延伸第708章的旁支。正文提交 [ef25eac](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ef25eac22c9845c2277cf0caf698fad2114077f9)，六项计数订正提交 [c258105](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/c2581051abc9c127d526026528b29588e1e5e8ff)，最终 blob `e336c49a012b9d3cf2675b3df7623caa5770e330`。本文件历史版本保留；新工作单优先于旧的“下一轮”记录。62个唯一标签、原8章保持，新增环境与引用静态检查通过。
+
+### 唯一终点与六个可审计交付物
+
+H = allChi = EveryCharacter；量词覆盖全部正模数、字符、Re s>1/2，且排除主字符 s=1。五个 Main 声明中其余四个均由 H 经经典归约得到。I 的交付物是归约，不是独立证明 H。
+
+| 板块 | 交付物/核验切口 | 复用既有材料 | 本轮状态 |
+|---|---|---|---|
+| I | H 到四终端及本原化 | 548、重建3–4；不重复证明经典定理 | 纸面归约完成 |
+| II | TopG + 同一族尺度估计 + FormB/完整窗口 | 564、573–588 | 真实 TopG 与统一供给未闭 |
+| III | R=Row0b(recT)，L=RecTExists | 549–556及相关几何/参数材料 | R、L 全部强化条件待审 |
+| IV | W=VWin，逐 ψ 的 VWinAt ψ 401 | 541–556 | 计数及真实窗口供给未闭 |
+| V | G=Green，D=Nonempty HypsAlt（closed LinkN、DefiniteSideCondition） | 既有 Theta/几何/体积章节 | 真实全局匹配、共同见证未闭 |
+
+源码链：R 与 L 给 OpenLiteratureStatements O；R 给 W；O 的前六项供给经 SiegelEisensteinSecondTermHypotheses 给 G,D；G,D 给 TopG；W 给每 ψ 的 HostExW(3/2,GChi ψ.req)；TopG、HostExW、同一族的尺度上界及 FormB 给 ZeroFreeAll，再 imprimitive 得 H。七项调用输入的第七项为 W。此为充分切口，非语义最小性证明。
+
+### 实际回链决定保留与冻结
+
+TopShape.shape_closed_link_n_of_green → selection_closed_of_wu_decay_alt → finXC_of(hWu,hRF) → closed_finX_of_gapHyp → complementFive_closed_of_image_v0 → ComplementCountFamily → DivisionKernelConstantBounds → closed LinkDIVt → topDesWin。HypothesesNonemptyOfUnramifiedExponents 又实际以 GlobalTheory.wuDecayOfGap、rowsFinDim_link 等供给非空 HypsAlt。因此 WuDecayOfGap 不可整体排除；第677–708章只保留为候选支撑，不因名称相关即继续扩写。下一步优先定位 GlobalTheory.wuDecayOfGap 与 finXC_of 的真实证明体及其量词；若直接依赖不足以确认 FoldOK/LatCount 等分支，则暂不投入。第211章反例仍待 proof-term 隔离，不能仅凭搜索结论删除。
+
+### 经典定理引用规则
+
+本轮实际重新查阅 NIST DLMF [25.15.4](https://dlmf.nist.gov/25.15.E4)、[25.15.5](https://dlmf.nist.gov/25.15.E5)、[25.4.1](https://dlmf.nist.gov/25.4.E1)、[5.2(i)](https://dlmf.nist.gov/5.2.i)、[25.15.9](https://dlmf.nist.gov/25.15.E9)。导子分解和本原函数方程、Gamma 无零点、zeta 反射、非主字符在1的非消失采用直接引用，核对模1、极点及归一化；25.15.9不等同整条实部1。局部 Langlands、Selmer、几何等仅凭名称不视为引用闭合，必须准确定位定理及强化假设。不再重证已核验的经典事实。新颖主估计和共同见证不可略去。
+
+### 固定源码实际读取证据
+
+以下相对于 src；同名文件按目录区分，固定 ref 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4。
+| 路径 | blob |
+|---|---|
+| Main.lean | dbd5db70bc11b35f18fa5751216ab335321e7bfc |
+| Statements.lean | 1cd1bce93344065936b2b392b23306254e0785ef |
+| Supplements/Kernels/MainTheoremsAll.lean | dfba1103254494332179b9c893fabe94ac6a45a1 |
+| Supplements/Kernels/MainTheorems.lean | 6a542d7ce969a791fd12ce575f587e6bc29044bf |
+| Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean | ee340012ab19713a8acfecf8adc6a331cbc2f1a4 |
+| Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean | 6ac769568b67f85f33565ba3e1eef7b91f53c55f |
+| Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean | 54d1b4b84e8c4b97c98379f0bf1bd6bf2f3b2da1 |
+| Development/AutomorphicArithmetic/CharacterBoxes/SupplyChi.lean | 339885b77069601fb716a60739369805241e8222 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean | f769999ac5e49241993e5efbf81e4d2cded18acd |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GaloisRepresentationsOfThetaLift.lean | 869a5e68fcff90c1ee29a6dae75594ed8a59ada9 |
+| Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean | 268786576f96cb5a2cea5fab2da4cf4f291c1116 |
+| Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean | 4cba179acd45ac08d3cad21f51c9b9d62715a9a4 |
+| Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean | 23b7a05606074da30e6f8eb3b3821e877a968d3e |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean | a13ba1f8c38d4dbf2ddd809fbf9610a007936c24 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean | 42abe20ee235820aaa924dbabce5e1d2c2540380 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean | c51cb6b5bd4bf2944ace89e00a2990da16bd519a |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean | 3f791ca182db235c4a8ff582d3f038019320d5cd |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShapeAlt.lean | 0c6a19a019a55bd4e8b070c0384d8840cf4cd890 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SelectionClosedOfWuDecay.lean | 55129a90ee28157b249146f297a1b55423f13110 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/FinXRowOfGap.lean | 1c7c6747b39a81da1bd3ab5ecbb2cd87ccdfd3f1 |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/HypothesesNonemptyOfUnramifiedExponents.lean | c0ce994aa86f737b707b5617fb10bcfb35c0117e |
+| Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/Hyps.lean | 7e51220c82d43cf3a9345e87a9aa8751b38a5a25 |
+
+### 交付边界
+
+本轮不是新的独立 GRH 数学证明；I 是已完成的逻辑归约，II–V 尚未闭合，H 未由本书无条件证明。外部历史报告未在本轮重验，固定镜像未做 Lean 内核重放；不可将外部核验直接当作本书验收。实测本地 xelatex、latexmk 存在，但 git ls-remote 因 GitHub DNS 解析失败，整稿未编译。现有 GitHub Actions 自动构建并保存 PDF/log artifact，未确认新运行或二进制产物，不新增 PDF 路径；原有自动化配置未改。
