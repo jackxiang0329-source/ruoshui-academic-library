@@ -2219,3 +2219,45 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 以上实际读取全文或关键段落，TPGTop 与 seedFinOdd_of_geoOne 仅搜索定位，下轮读实际证明。下一轮优先 seedFinOdd、limFinOdd、toCoreK 的表示同余及极限（III/IV 共用），并审查 Rallis/Tail 与几何 Steps 真实引用，停止无回链旁支。I 仅逻辑归约完成；II--V 未整体闭合，H 尚未由中文稿无条件证明；第211章隔离与独立 Lean 内核重放未执行。
 
 编译本轮实际容器 `command -v xelatex; command -v latexmk; ls -la /mnt/data; git ls-remote`：两工具在 /usr/bin，/mnt/data 无工程，GitHub DNS 解析失败，退出128。未完成全工程编译或 PDF/log 推送，工作流及定时配置未修改。
+
+## v0.175 — III/IV 共享 Row0b：统一多项式逼近与半单迹极限（2026-11-25）
+
+基线 `748566a912876815f499b6616d380e7a5d77c9c6`。承接第548章 v0.174，实际读取 SeedFinOdd、CongFinOdd、LimFinOdd、toCoreK、CoreAll 直接调用；在原 chapters/541_548_arithmetic_counts_simultaneous_window.tex 回填四项证明与对象清单。正文 [29ace26](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/29ace2639569b7f0fa7644095e24ebed9526dbab)，blob `1cfdddff6a1112c7f3a0328a032db405556e3eff`，新增8804字符、原8编号章、72个唯一标签，新增引用及环境配对静态检查通过。无新增文件、无新增编号章。
+
+- prop:polyapprox-cut-trans-548：真实 PolyApprox 先取同一有限 F,c 再对所有整数系数 P；用 PQ 与 c_z Q(z)/Q(eta) 截除 Q=0 的项，误差先取 eps|Q(eta)|；两层逼近按 M=sum|c|、delta=eps/(2(M+1)) 合并系数，误差≤eps。真实 CongUWG 的共同水平 K'、三类坐标 J/W×Z/Z、Q=prod X_z、GenAt 非零、combine/restrict 传递；CongUW4 以 Z∪W 同时强制，不另选表示。toPolyX、denseGen、frameW、WtLacEx/StepSt、有限系数域 finU 供给仍待验收。
+- thm:trace-limit-filter-548：对每个 g，用 x^-1(U)∩∩_{i∈F}D_i 生成非平凡滤子；有限交的像稠密、连续迹逼近给 theta 的 Cauchy 滤子；只使用有限扩张 L 完备，不错误假设代数闭包完备。极限 t∈L，保持每组原 F,c 的统一误差；一般多项式按有限变量重命名及有限乘积滤子取极限，闭球保持误差。不由逐点迹逼近直接断言乘积逼近。任意实际子族 A 的 PolyApprox 保持且共同 D 上 t(x(j))=theta(j)。
+- prop:trace-semismpl-kernel-548：共同消失的整数多项式传给 t，应用 X_1−a、X_gh−X_hg、递归交替迹恒等式 F_(a+1) 得 IsPsChar。直接引用 Taylor--Procesi 特征零代数闭域的伪特征恢复（Taylor 1991 Duke Math. J. 63, Thm 1，公开文献与 Kisin 讲义核对结论，未声称重读原文全篇）。半单像代数由 Artin--Wedderburn 为矩阵块积，正整数重数保证迹配对非退化；有限组 tr r(gh_j) 的线性组合恢复矩阵元，连续；共同核由 tr((r(s)−1)r(g))=0 推出 r(s)=1。不得删去半单性。
+- prop:joint-phi-trace-548：J⊔J' 上同一组逼近，M=1+sum_{n≤N}|u_n|，用 eps/M 同时给全群迹与有限 n 的 S_n=u_n theta'(p(n))；重复表示系数合并。实际 p(n)=(w,−deg(sigma)n)，u_n=ι^-1(c_{w}(w,−deg(sigma)n))^-1；algSat=q_w^((a−1)/2)b，phiSum 的负指数与重数保留，不能将有限 N 换成全 n 一致有界。
+- SeedFinOdd 实际：空附加素集，GapLac 得 LacWtAt，SameOr 在两共轭素位中选适合 SameK 者，保持 Apart；DivAll 仅在 v' 选同一个秩 a 的 r，其他几何包经 hr 供给 FrobEig/CrysAt/JumpsOcc/PhiAt。DivAll 九项及 divOne 的真实供给未验收。
+- LimFinOdd：实际有限非球形分裂 S、FrobOpsIdx 的 J,x、目标 theta、Z_s(Y) 与 W_s(Y)、Good 索引 i=(Y,U',theta')、rho_i=rr(Y,U')、D_i；有限交稠密由共同 V_i 与有限坏集、dense_frob_usable_off、FrobOpsIdx 覆盖及逆元规范供给，非普通 Chebotarev 直接替代。空 Y 的有理算子有限域 L；固定 w 用 Y={w} 子族，远离 l 的惯性核及 FrobEig、l 上的 crysDRU/closedAtL、联合 phi 幂和。局部闭性独立待验。
+- CoreAll：toCore 从 LimOdd、ClosedPhi、LimU、joinU、TwoUpOK/subtractQ、joinGL/DescOffT、joinUp、joinEnd；Core→.good→.all 的 unr/dR/crys/phi 四字段。ex_all_of_good 用 CMBasePatch.main 的共同 rho、余有限例外，从无限好二次 CM 扩张中为指定 w 取局部分裂且限制同构者；其余局部桥和 WDRel 仍须供给。非单一扩张自动给所有素位相容。
+
+### 固定上游实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/MainFin.lean | b023ec56003f657cfae4d37daf01914aa4302922 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/SeedFinOddOf.lean | 085613b42b9d49c8b79aae4a4ebbaec019b9a9fd |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/DivisionOneGeometricRepresentation.lean | 823c43d3c01c34a5692d11efe3420f118695f4e5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CongruenceOddLevel/CongFinOddOfLvLac.lean | 9221b34460b1ebb347eb6019c3f63ac0cd714079 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CongruenceOddLevel/NotApartOfOverPair.lean | 1bd4938fc0cc75b7d0b22d587485ec57e6bc4e51 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TraceLimits/LimFinOddOf.lean | 3268147bfbbcac7babd43aa92da8ddf577e029db |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TraceLimits/ExistsTraceLimit.lean | 2b634d251aabf0cdbcc1b52d9dc41005a8162ed0 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TraceLimits/SlopeTestRemainingChoices.lean | 709d007934185d014558a3c6b4ccd7edd219e8f0 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SeparatingAlgebras/Combine.lean | 87f364f2dc1d5ea7f76521dbab6c0e01d6027cfe |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CrystallineDescent/ToCoreK.lean | e4235a62a4bce78539c94be995d8f5a0ff59fac3 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CrystallineDescent/LimOddOfLimFinOdd.lean | e4aaa0fc9f7a97c792916cf6346e3fd624fa3268 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CrystallineInputs/CoreAllOfRowStarCore.lean | a4054e96f51401b00acb7a5443040abdc94fa549 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/CrystallineInputs/CoreAllOfRowStarCoreInp.lean | 894cd3878a45a90662e07a57502169d65829ca79 |
+| Development/AbelianVarietyTheory/Definitions/GaloisGeometry/PolyApproxZeroPadic.lean | 79e89a77b5bf809bd5e1bdf6bac0d9c0f5ee0150 |
+| Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/IsPsCharOne.lean | f9b876d6a0c8ee447c67fbd79f300150dbbadde0 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsLimitRep.lean | 1fdc3fb79b4aa724e4933ecea29c6304e46d027b |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsPseudoCharacterOfApproximatedByTracesStatement.lean | a08974f7bbf780fe823311f645cbfa5ff03187b5 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsPseudoCharacterOfApproximatedByTraces.lean | 32187a8b89d2e69dfd9d2a9bdceb6a6e840a8fc4 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LinApproxOfPolyApproxTrc.lean | cbb4e927dcf35e562199039217debbe7053e55e7 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/KerOfLinApprox.lean | 40a9bf5ed3d1853a53a3ae77e4810aff0a487f74 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ContinuousOfContinuousTrace.lean | bbea9fb0b64e0485042fbb0f53b795ccf6c7755d |
+
+实际全文或关键段落读取。经典伪特征恢复、Artin--Wedderburn、有限扩张完备性直接引用。下一轮优先实际 DivAll 的降维、CongFinOdd 的 toPolyX 与 StepSt、ClosedPhi/closedAtL；复用本轮统一逼近，不重复其一般理论。I 仅逻辑归约完成，II--V 未整体闭合，H 未由中文稿无条件证明；未做独立 Lean 重放及第211章证明项隔离。
+
+编译本轮实际容器 `command -v xelatex; command -v latexmk; ls -la /mnt/data; timeout 8 git ls-remote ...`：两工具存在，/mnt/data 无工程，GitHub DNS 失败退出128。未完成全工程编译或 PDF/log 推送；工作流、原定时配置未改。
