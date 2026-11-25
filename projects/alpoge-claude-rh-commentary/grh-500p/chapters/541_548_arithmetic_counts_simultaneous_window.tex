@@ -10242,3 +10242,173 @@ ExtCont、TotCont 及 projBC。
 仍须核对真实几何模型、有限性及连续性。
 本轮未关闭 GeoOne 的这些底层供给，
 也未关闭 Row0b、VWin 或终端 $H$。
+
+
+\section{真实 RecTExists 的多段延拓、单射与深度条件}
+\label{sec:row-rect-extension-548}
+固定上游 7cbf7a0，补足 \ref{sec:row-geo-tlift-548}
+及第548章工作单的独立局部参数供给。
+经典 Langlands 多段分类作为输入，不重新证明。
+以下重构该分类到实际 CuspT、IsLExt、IsRecT
+的强化条件；普通局部对应的名称不能替代这些接口。
+
+\begin{proposition}\label{prop:rect-segment-extension-548}
+固定局部域、Weil 群及同一个尖点参数映射 $r$。
+假定经典 Langlands 分类给每个不可约表示 $\pi$
+唯一多重集 $m(\pi)$ 的多段数据。
+对段 $\Delta$，令 $\rho=\Delta.first$、
+$k=\Delta.len\ge1$，定义
+\[
+ D_\Delta=r(\rho)((k-1)/2)\otimes Sp(k),\qquad
+ rc(\pi)=\bigoplus_{\Delta\in m(\pi)}D_\Delta.
+\]
+此定义与多段的枚举顺序无关；在尖点表示上
+$rc(\rho)=r(\rho)$。
+若尖点参数保持秩及源的非分歧扭曲，
+则
+\[
+ \det(T-rc(\pi)(\sigma))=
+ \prod_{\rho'\in msupp(m(\pi))}
+ \det(T-r(\rho')(\sigma)),\qquad
+ \dim rc(\pi)=\operatorname{rank}\pi .
+\]
+这里参数在源 WD 的等价类及其特征多项式意义下理解。
+\end{proposition}
+\begin{proof}
+唯一多重集与直和结合、交换律给枚举独立。
+尖点的单段长度1，$Sp(1)$ 为平凡一维，
+扭曲指数0，故回到 $r$。
+按源 charPol\_lpTw\_lpChar\_lpSp 的归一化，
+$Sp(k)$ 的 Weil 权重为
+$j-(k-1)/2$，$0\le j<k$，
+加上外部扭曲后恰为 $j$。
+因此段的特征多项式是全部
+$r(\rho)(j)$ 的特征多项式之积。
+由 CuspT.nu，这些与 $r(\Delta.term(j))$
+一致。直和取特征多项式的积，逐段得到公式。
+每个因子首一，次数为其维数；
+在 $\sigma=1$ 处取次数，再用 HasSupport.sum\_fst
+给总秩恰为 $\operatorname{rank}\pi$。
+空多重集对应秩0，空积为1。
+\end{proof}
+对应 LanglandsExtensionUniqueOnCuspidal.exists\_isLExt、
+ExtDim.charPol\_seg、dim\_charPol。
+这里不可用对 $Sp(k)$ 的另一种中心化约定而
+保留原外部扭曲；两者必须共同核验。
+源 ExtDim 的中心角色字段另需
+centralCharacter\_eq\_prod\_supercuspidalSupport：
+真实中心角色为同一个支持多重集上角色之积，
+WD 特征值积为同一支持上特征值积。
+逐因子使用 CuspT.absCentral（取模）或
+CuspT.central（仅在 GoodCusp 支持条件下），
+即可得到整个参数的对应字段。
+保留两种中心角色条件的不同适用范围。
+
+\begin{proposition}\label{prop:rect-asym-inj-548}
+设上述尖点参数不可约，且满足源的非对称单射性：
+当 $\rho'$ 为 GoodCusp 时，
+$r(\rho)=r(\rho')$ 蕴含 $\rho=\rho'$。
+假定 WD 的不可约特殊段分解具有多重集唯一性。
+若 $\pi'$ 的所有支持尖点均 GoodCusp，
+则 $rc(\pi)=rc(\pi')$ 蕴含 $\pi=\pi'$。
+\end{proposition}
+\begin{proof}
+设 $m,m'$ 为两者的多段多重集。定义
+\[
+ f(\Delta)=\bigl(r(\Delta.first)((k-1)/2),k-1\bigr).
+\]
+非分歧扭曲保持不可约性，故特殊段分解唯一性
+给 $f_*m=f_*m'$，保留重复次数。
+若 $\Delta'$ 属于 $m'$ 且
+$f(\Delta)=f(\Delta')$，第二坐标及正长度
+先给 $k=k'$，第一坐标再消去同一扭曲，
+得 $r(\Delta.first)=r(\Delta'.first)$。
+由真实 GoodSeg 给 $\Delta'.first$ 的 GoodCusp，
+用非对称单射性得首项相等；
+段由首项和长度唯一决定，故两段相等。
+在 $f(m')$ 的有限支撑上取任一原像
+$g(p)\in m'$；刚证唯一性使 $g$ 良定义，
+并同时为 $f$ 在 $m,m'$ 两个支撑上的左逆：
+每个 $m$ 中的段有一个 $m'$ 中的像相同见证。
+于是 $g_*f_*m=m$、$g_*f_*m'=m'$，
+得 $m=m'$，再由分类唯一性得 $\pi=\pi'$。
+\end{proof}
+对应 ExtInj.extInj。
+源 WD 特殊段唯一性为
+perm\_of\_weilDeligne\_special\_decomposition\_eq；
+需真实 WD 对象而非仅所有元素的特征多项式相等。
+不把野惯性上的特征多项式等式当作整个
+带单值算子的 WD 参数相等。
+本命题严格只需右侧 GoodCusp，
+不能擅自把左侧也假定为 GoodCusp，
+亦不因此推出无条件的全域单射。
+
+\begin{proposition}\label{prop:rect-wild-depth-548}
+设 $s$ 为实际尖点支持多重集，且
+$\dim rc(\pi)=\sum_{\rho\in s}\dim r(\rho)$，
+特征多项式乘积公式如上。
+若每个 $r(\rho)$ 在野惯性上平凡，则
+$rc(\pi)$ 在野惯性上平凡。
+反之，若 $rc(\pi)$ 在野惯性上平凡，
+则每个 $r(\rho)$ 在野惯性上平凡。
+\end{proposition}
+\begin{proof}
+固定野惯性元素 $\sigma$。
+正向时逐因子特征多项式为
+$(T-1)^{\dim r(\rho)}$，乘积为
+$(T-1)^{\dim rc(\pi)}$。
+反向时每个首一因子整除该幂，
+由 $\mathbb C[T]$ 中 $T-1$ 的不可约性
+和唯一分解，因子必为对应次数的 $(T-1)$ 的幂。
+WD 的 Weil 部分在惯性上有有限像，
+故其每个元素的矩阵为有限阶；
+在特征0下最小多项式整除某个无重根的
+$T^m-1$，因此可对角化。
+全部特征值为1即为恒等。
+对所有野惯性元素应用，得结论。
+\end{proof}
+对应 ConductorRecCompatible 中
+eq\_pow\_natDegree\_of\_dvd、fixed\_ne\_bot\_iff\_isTameWD，
+及 ExtDepth.extDepth 的正向推导。
+有限像前件不能省略；一般幺幂矩阵的特征
+多项式虽为 $(T-1)^n$，矩阵不必恒等。
+ExtDepth 的实际输入还要求 $\pi$ 有 GoodSeg
+支持及深度零不动点。由源 Pr.dzs（depthZeroSupport）
+将非零不动点传给同一支持的每个尖点，
+由 GoodSeg 的支持唯一性识别 CuspT.depth
+所需的 GoodCusp，再用本命题正向结论。
+反向不动点供给另需 DepthZeroInduction；
+本轮不将其计入 ExtDepth 所需的正向结论。
+
+\paragraph{惯性类型与同一剩余角色。}
+TypeIff.typeIff 的两向并非仅改写符号。
+从扩域表述到 TypeAt，实际 ine\_lift 给
+每个基域惯性元素 $t$ 的扩域提升 $t'$；
+val\_artin\_ine 与 exists\_int\_approx\_compl
+给积分代表 $x$，red\_ne\_zero\_of\_approx
+保证 $\overline x\ne0$，故确为剩余域单位。
+实际 hR 给 $R(t)=\overline x$，
+将原类型特征多项式在 $t'$ 上的等式
+运输到 $t$，保留同一角色 $\theta$ 与诱导类型。
+反向先将给定扩域记录为同一个 Ext datum，
+由 resEx 选择一个满足 hR 的 $R$；
+对所有 $t'$，限制标量保持同一赋值环及其剩余作用，
+所以 $t'|_E$ 属惯性群；
+再用 hR 识别它与给定积分近似的剩余单位。
+不得逐个 $t'$ 重新选择 $R$，
+不得把近似代表元的存在性当成唯一性。
+源 ine\_lift、resEx、实际 Artin 归一及类型定理
+仍须独立核验。
+
+\paragraph{RecTExists 的闭合边界。}
+源先由 artEx 选 Artin 映射 $a$，再在同一 $a$
+下由 cuspEx 选 $r$，由 exists\_isLExt 选 $rc$。
+以上三命题补足 extDim、extInj、extDepth 的
+主要纸面推导；RecTExists 的十二字段还要求
+one、langlands、cusp、nu、absCentral、twist、
+central、dual、type 等源供给。
+尤其 extTw、extDual 与实际 cuspEx、Artin
+及深度零惯性类型仍需逐项核对，不宣称
+RecTExists 或 Row0b 已独立证明。
+经典分类和局部类域论可以直接引用，但引用的
+规范及与上述源条件的对应仍须验收。
