@@ -7782,3 +7782,318 @@ II/V 的数值链另在原第708章回填，
 不以周期理论替代分析界。
 上游内核重放及第211章证明项隔离
 仍未完成，终端 $H$ 未无条件证明。
+
+
+\section{WSeed 有理列、Frobenius 递推与整格基的验收}
+\label{sec:bk-wseed-rational-null-548}
+承接 \ref{prop:bk-disc-topbasis-548}、
+\ref{prop:bk-disc-div-restrict-548}、
+\ref{prop:bk-wseed-closed-548}。
+固定上游 7cbf7a0；只补有限高度格
+实际调用的必要桥。
+
+\begin{lemma}\label{lem:bk-disc-small-adic-548}
+设 $A,S$ 及坐标如前，$J=(\ell,E)$，
+$d_E=\deg E$。对 $0<\rho<1$、
+$n\ge1$，若 $y\in A$ 且
+\[
+ \|i_A(y)\|\le \tfrac12\ell^{-n}\rho^{d_En},
+\]
+则 $y\in J^nA$。
+\end{lemma}
+\begin{proof}
+每个 $c_i(y)=\sum_j a_{ij}X^j$ 属于 $S$，
+且其 Gauss 范数不超过所给界。
+对 $j<d_En$，若 $a_{ij}$ 不在
+$\ell^n W(k)$，则
+$|a_{ij}|\rho^j\ge\ell^{-(n-1)}
+\rho^j>\tfrac12\ell^{-n}\rho^{d_En}$，
+矛盾。故 $c_i(y)\in(\ell^n,X^{d_En})
+\subset J^n$。
+拓扑基展开的有限部分和均在 $J^n A$，
+余项可按任意 $J$ 精度取小，
+尤其可取余项在 $J^n A$；
+故 $y\in J^n A$。
+\end{proof}
+对应 MemBreuilKisinIdealPowOfNormLe
+与 ClosedDiscToDiscInjectiveOfAdicBasis。
+在已完成坐标范数识别后，
+可用此较短证明，不重复原 gauge
+球生成元逐项清分母的归纳。
+此量化估计补足 v0.189 留下的
+从圆盘趋零到 $J$ 进趋零的方向。
+
+\begin{proposition}\label{prop:bk-rational-intersection-548}
+设 $x,y\in A$，$f,g\in S_\rho$，
+$y\ne0$、$g\ne0$，
+$i_A(x)j(g)=i_A(y)j(f)$。
+则存在 $\delta,a\in S$，
+$\delta\ne0$，使
+$ev(\delta)x=ev(a)y$。
+\end{proposition}
+\begin{proof}
+施加连续坐标，得到
+$g c_i(x)=f c_i(y)$ 于标量圆盘。
+坐标分离给某 $i_0$ 满足
+$c_{i_0}(y)\ne0$。
+取 $\delta=c_{i_0}(y)$、
+$a=c_{i_0}(x)$。交叉相乘并相减得
+$g(\delta c_i(x)-a c_i(y))=0$。
+标量圆盘 Gauss 范数乘法性使 $g$
+非零因子，且 $S$ 注入圆盘；
+故所有差坐标为零。由坐标分离得
+$ev(\delta)x-ev(a)y=0$。
+\end{proof}
+对应 AinfClosedDiscLinearDisjointOverPowerSeries。
+无须断言整个圆盘代数与分式域
+具有任意张量积线性无交性；
+这里只用源的具体分式相交结论。
+
+\begin{proposition}\label{prop:bk-wseed-rational-columns-548}
+设初始列 $Y_1\in M_d(A)$、
+$Z_1\in M_d(S_{\rho_0})$ 满足
+$Wj(Z_1)=i_A(Y_1)$，且 $\det Y_1\ne0$。
+若 $Wj(x)=i_A(y)$，
+$x\in S_{\rho_0}^d,y\in A^d$，
+则有 $\delta\in S\setminus\{0\}$、
+$c\in S^d$ 满足
+$ev(\delta)y=Y_1ev(c)$。
+\end{proposition}
+\begin{proof}
+取行列式，$\det Z_1\ne0$，
+否则 $\det Y_1$ 的圆盘像为零。
+用伴随矩阵得到
+\[
+ i_A(\det Y_1)j(\operatorname{adj}(Z_1)x)
+ =j(\det Z_1)i_A(\operatorname{adj}(Y_1)y).
+\]
+逐项用 \ref{prop:bk-rational-intersection-548}，
+得 $\delta_i(\operatorname{adj}(Y_1)y)_i
+=a_i\det Y_1$，其中 $\delta_i,a_i$
+经 $ev$ 理解且 $\delta_i\ne0$。
+取 $\delta=\prod_i\delta_i$，
+$c_i=a_i\prod_{j\ne i}\delta_j$。
+乘 $Y_1$ 并在整环 $A$ 中消去
+$\det Y_1$，得到所需列关系。
+$d=0$ 时取 $\delta=1$。
+\end{proof}
+对应 SemistablePeriodsRationalInColumns。
+实际源 $Y_1$ 的行列式在
+$W(C^\flat)$ 非零；初始 $Y_1,Z_1$
+的存在并未由该命题推出。
+本命题仅供前文饱和格构造中的
+有理列条件，不能视为满秩基已给定。
+
+\begin{proposition}\label{prop:bk-disc-phi-unit-548}
+在 $\rho_0=\ell^{-1/d_E}$ 的标量圆盘，
+$\varphi_S(E)$ 为单位。
+且 $\varphi_S$ 与 $\varphi_A$
+由 $X\mapsto X^\ell$、
+$ev(X)\mapsto ev(X)^\ell$
+延拓为圆盘收缩映射 $\Psi,\Phi$，
+满足 $j\Psi=\Phi j$。
+\end{proposition}
+\begin{proof}
+$\varphi_S(E)=E^\ell+\ell v$，
+$v=\delta(E)$ 为 $S$ 单位。
+由前文范数，
+$\|(\ell v)^{-1}E^\ell\|
+\le\ell^{1-\ell}<1$。
+几何级数给 $1+(\ell v)^{-1}E^\ell$
+可逆，故 $\varphi_S(E)$ 可逆。
+对 gauge 的加权单项式，
+Frobenius 保持整数 $\ell$，
+而 $X^\ell$ 的范数至多 $\rho_0^\ell
+\le\rho_0$，故映射收缩，
+在稠密局部化上延拓到完备化。
+原嵌入的 Frobenius 相容性经稠密性
+保持，给 $j\Psi=\Phi j$。
+\end{proof}
+对应 IsUnitClosedDiscFrobeniusEisenstein、
+ExistsClosedDiscExtensionOfPowDvd。
+更一般地从半径 $\rho$ 到 $\rho'$
+只需 $(\rho')^\ell\le\rho$。
+若 WSeed 的真实矩阵方程为
+\[
+ \ell^{c_1}\varphi(E)^N\Phi(W)\Phi(X')
+ =W X' F,
+ \qquad XX'=\ell^{c_2}E^{2N}I,
+\]
+其中来自 $S$ 的量经 $j$ 理解，
+则右乘 $\Phi(X)$、消去单位
+$\varphi(E)^N$ 得
+\[
+ \ell^{c_1+c_2}\varphi(E)^N\Phi(W)
+ =W j(X'F\varphi_S(X)).
+\]
+记左侧标量为 $a$、右侧标量矩阵为 $H$；
+$ a\in S_{\rho_0}^{\times}$。
+若 $Wj(x)=i_A(y)$，
+则 $\Phi(i_A(y))=Wj(a^{-1}H\Psi(x))$。
+故前文整格对 Frobenius 稳定，
+且全部 IsDiscMap 由稠密性唯一。
+对应 FrobeniusMatrixRelationDiscrete
+与 SemistablePeriodSpanFrobeniusStable；
+原 WSeed 的 $\varphi$ 字段仍为输入。
+
+\begin{theorem}\label{thm:bk-disc-phi-bounded-548}
+设 $V_j$ 为 $A_{\rho_0}$ 中的趋零族，
+$c_{ij}\in A$，对每 $i,n$，
+$\{j:c_{ij}\notin J^nA\}$ 有限。
+设
+\[
+ E^h V_j=\sum_i\Phi(V_i)c_{ij}.
+\]
+则存在共同整数 $k\ge0$ 及 $J$ 进趋零族
+$v_j\in A$，使 $i_A(v_j)=\ell^k V_j$。
+\end{theorem}
+\begin{proof}
+令 $r_n=\rho_0^{\ell^{-n}}$，
+$r_{n+1}^\ell=r_n$，$r_n\uparrow1$。
+设第 $n$ 层有趋零提升 $U_i$
+于 $A_{r_n}$，范数上界 $C_n$。
+Frobenius 收缩延拓至 $A_{r_{n+1}}$；
+令 $Z_j=\sum_i\Phi'(U_i)c_{ij}$。
+各项趋零，超度量完备性给求和，
+且 $\|Z_j\|\le C_n$。
+对阈值 $\eta>0$，先去掉有限个
+$\|U_i\|>\eta$ 的指标；剩余项
+范数至多 $\eta$。对该有限集再
+用 $c_{ij}$ 的逐行 $J$ 进趋零性，
+除去有限个 $j$，使各剩余贡献
+范数至多 $\eta$。于是 $Z_j$ 趋零。
+限制至 $r_0$ 得 $E^hV_j$；
+由 \ref{prop:bk-disc-div-restrict-548}
+在 $r_{n+1}$ 上整除 $E^h$，
+得提升 $U'_j=Z_j/E^h$，其范数
+不超过 $r_{n+1}^{-d_E h}C_n$，
+且仍趋零。限制的提升一致由单射
+及 $E$ 消去保证。
+设 $m=d_Eh$，取 $\|V_j\|\le C$；
+迭代得
+\[
+ C_n\le C\prod_{a=1}^n r_a^{-m}
+ \le C\rho_0^{-m/(\ell-1)}
+ \le C\rho_0^{-m}.
+\]
+故选同一 $\ell^k\ge C\rho_0^{-m}$
+（若 $C=0$ 取 $k=0$），使
+所有半径的缩放提升范数至多1。
+对每个拓扑基坐标，标量幂级数
+系数 $a_t$ 满足 $|a_t|r_n^t\le1$
+对全部 $n$，令 $n\to\infty$ 得
+$|a_t|\le1$，故坐标来自 $S$。
+在固定 $r_0$ 上坐标趋零，
+由引理 \ref{lem:bk-disc-small-adic-548}
+的标量情形得这些 $S$ 坐标 $J$ 进趋零；
+TopBasis 重组得到 $v_j\in A$，
+其圆盘像为 $\ell^k V_j$。
+最后同一引理的 $A$ 情形将
+$\ell^k V_j$ 的圆盘趋零
+转成 $v_j$ 的 $J$ 进趋零。
+\end{proof}
+对应 ExistsPhiContractionDiscStep、
+ExistsBoundedOfPhiEquationDisc、
+ExistsBaseEqOfClosedDiscExtendsNormLeOne。
+这里指数上界利用
+$\sum_{a\ge1}\ell^{-a}=1/(\ell-1)$，
+不需要逐层重新清分母。
+实际矩阵族由
+$V_i=Wj(c_i(W'))$ 给定，
+$c_{ij}=ev(c_j(\varphi(b_i)))$；
+有限矩阵元展开将其视作乘积指标。
+SemistableDiscCoefficientRecurrence
+须供给 $h=2N$ 的实际递推恒等式；
+本定理没有独立验收该恒等式。
+
+\begin{proposition}\label{prop:bk-null-descent-548}
+设 $Y\in M_d(A)$ 在 $W(C^\flat)$ 可逆，
+$\sigma_i\in M_d(S)$，且 $Yev(\sigma_i)$
+逐项 $J$ 进趋零，则 $\sigma_i$ 逐项
+$J$ 进趋零。
+\end{proposition}
+\begin{proof}
+给定 $n$，由
+\ref{prop:bk-flat-den-548}
+对 $\det Y$ 取 $m,t,q$ 使
+$ev(X)^m=t\det Y+\ell^n q$。
+乘 $ev(\sigma_i)$，得到
+\[
+ ev(X^m\sigma_i)
+ =t\operatorname{adj}(Y)(Yev(\sigma_i))
+  +\ell^n q\,ev(\sigma_i).
+\]
+施加收缩 $c_{i_0}$，第一项最终
+在 $J^n$ 中，第二项在 $\ell^n S$，
+所以 $X^m\sigma_i$ 最终在 $J^n$。
+注意 $m$ 可能依赖 $n$；
+为推出目标精度 $N$，先取
+$n=d_EN$，或更简单用
+$J^n\subset(\ell,X)^n$，并在上式中
+把第一项的精度提升为
+$L\ge n+m$。则
+$X^m\sigma_i\in(\ell,X)^L+\ell^n S$。
+模 $\ell^n$ 比较幂级数系数：
+对 $j<N$，$j+m<L$，
+$\sigma_{i,j}$ 可被
+$\ell^{\min(n,L-m-j)}$ 整除。
+取 $L\ge m+n$，得
+$\sigma_i\in(\ell,X)^n\subset J^N$，
+其中最后包含用 $n=d_EN$。
+有限矩阵元取有限异常集的并即可。
+\end{proof}
+对应 NullPowerSeriesOfNullAinfMul。
+关键先固定目标 $N$、再固定模 $\ell$
+分母精度 $n$、再按所得 $m$ 提高
+第一项的精度 $L$；不循环选参。
+$J^L$ 的坐标仍在 $J^L$，
+因此提高精度合法。
+
+\begin{proposition}\label{prop:bk-wseed-z-unit-548}
+在前文有限高度格中设
+$Wj(Z)=i_A(Y)$、
+$YS'=\ell^k\tau^{2N}I$。
+若 $\tau^{2Nd}$ 的坐标理想包含
+$\ell^r$，则 $Z$ 在 $S_{\rho_0}$
+可逆。
+\end{proposition}
+\begin{proof}
+取行列式并置 $\Delta=\det Z$，
+\[
+ j(\Delta)\det(W)i_A(\det S')
+ =i_A(\ell^{kd}\tau^{2Nd}).
+\]
+施加圆盘坐标，得 $\Delta$ 整除
+$\ell^{kd}c_i(\tau^{2Nd})$ 于标量圆盘。
+$\ell$ 可逆，故 $\Delta$ 整除所有
+$c_i(\tau^{2Nd})$，从有限组合得
+$\Delta\mid\ell^r$，右端为单位。
+所以 $\Delta$ 为单位，伴随矩阵给
+$Z^{-1}$。
+\end{proof}
+对应 SemistableDiscPeriodBasisIsUnit。
+若真实有界趋零族满足
+$Wj(Z_i)=i_A(v_i)$、
+$\sum_i v_i b_i=\ell^k\tau^{2N}I$，
+且基 $Y$ 给 $v_i=Yev(\sigma_i)$，
+由 \ref{prop:bk-null-descent-548}
+及 TopBasis 重组，
+$S'=\sum_i ev(\sigma_i)b_i\in M_d(A)$，
+于是 $YS'=\ell^k\tau^{2N}I$。
+接 \ref{prop:bk-height-det-548}
+与 \ref{prop:bk-wseed-pre-548}，
+形成有限高度及 $Z$ 可逆的实际
+条件式数学链。
+仍须验收初始 $Y_1,Z_1$、
+SemistableDiscCoefficientRecurrence
+与 WSeed 本身的几何比较供给；
+$Core.j_{\rm cris}.bdd$ 及
+晶体/DR 后续判定没有由此解决。
+
+\paragraph{验收。}
+本节七项主要桥（含有理列、圆盘小范数、
+统一有界趋零族、Frobenius 稳定、$Z$ 可逆），
+使单层有限高度格的剩余供给更明确。
+未把上游声明或有限高度条件式结果
+当成独立 Lean 内核验收。
+终端 $H$ 未获无条件证明。
