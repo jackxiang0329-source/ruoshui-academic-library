@@ -4393,3 +4393,354 @@ ClosedAtL/ClosedTr；不再重证上述插值、
 I 仅逻辑归约完成，II--V 尚未整体闭合；
 终端 $H$ 未由本稿无条件证明。
 未执行独立 Lean 内核重放及第211章依赖隔离。
+
+\section{权重族的实际构造与椭圆局部类型的供给}
+\label{sec:famof-ellst-548}
+接续 \ref{sec:wtlac-step-548}，固定上游 7cbf7a0。
+本节处理此前尚未验收的 FamOf、WtBd、
+FamSum、EllSt 和 tyStep，使用经典最高权重理论、
+有限域及局部域线性代数，不重复一般插值理论。
+
+\begin{proposition}\label{prop:wtbd-fourier-548}
+设 $V_\kappa$ 是 $GL_a(\mathbb C)$ 的不可约
+有理表示，最高权重为支配整数列 $\kappa$，
+最高权向量 $v_\kappa\ne0$。
+记 $t_k(z)=\operatorname{diag}(z,\ldots,z,1,\ldots,1)$
+（前 $\min(k,a)$ 项为 $z$），
+$p_k(\kappa)=\sum_{i<k}\kappa_i$。
+每个矩阵系数 $L(\rho_\kappa(t_k(z))v)$
+为有限 Laurent 多项式，频率至多 $p_k(\kappa)$。
+若非零向量集合 $A$ 在 $U(a)$ 下稳定，
+且对 $v\in A$ 及所有 $L$ 频率至多 $s$，
+则 $p_k(\kappa)\le s$。
+若某个 $v\ne0$ 的所有系数频率至少 $s$，
+则 $s\le p_k(\kappa)$。
+\end{proposition}
+\begin{proof}
+直接引用特征零 $GL_a$ 最高权重定理：
+权重 $\lambda$ 为 $\kappa$ 减去非负整数
+简单根组合，故其前缀和不超过 $p_k(\kappa)$；
+中心权重相同，$k\ge a$ 也成立。
+圆群限制对角化，频率即该前缀和。
+$V_\kappa|_{U(a)}$ 不可约：
+$U(a)$ 在 $GL_a(\mathbb C)$ 中 Zariski 稠密，
+稳定子空间是 Zariski 闭条件。
+亦可直接引用紧群最高权重分类。
+因 $A$ 的线性张成非零且稳定，等于全空间。
+故其频率上界也适用于 $v_\kappa$。
+选 $L(v_\kappa)\ne0$，
+该系数恰为 $L(v_\kappa)z^{p_k(\kappa)}$，
+由圆群字符正交性（或 Laurent 多项式唯一性）
+得上界结论。
+对后一结论，若 $s>p_k(\kappa)$，
+所有系数既属上界空间又属不交下界空间，
+只能为零；取 $z=1$ 及 $L(v)\ne0$ 矛盾。
+\end{proof}
+对应 ExistsDual.wtBd\_of 的两项，
+不将第二项错误替换为一般最低权重界。
+SqExpH 在源 nablaSq 的多项式模型上
+另有明确的下界 $-a|\kappa.detShift|$：
+设 $D=\min(k,a)$，单项式 $m$ 的频率为
+$D\kappa.detShift+\sum_{i<k}\operatorname{rowDeg}_i m$；
+标准双行列式的行次数支配（DomOf）
+给上界 $p_k(\kappa)$，行次数非负给下界。
+经典最高权重理论可以代替上界证明，
+但必须识别源 sqRep 的最高权及转置约定。
+对原固定权重 $W$，WExpH 取
+\[
+ d_0=\sum_i |W_{v_0,i}|+a|W_{v_0}.detShift|,
+ \qquad v_0=\mathrm{place}(\tau).
+\]
+其圆群矩阵系数频率在 $[-d_0,d_0]$。
+若实际代表嵌入是 $\bar\tau$，则
+$t_k(z)$ 变为 $t_k(z^{-1})$，
+对称界保持。其他无穷位在该圆群上为恒等，
+张量纯张量生成给同一全局 $W.Sp$ 的界。
+
+\begin{theorem}\label{thm:famof-uniform-548}
+保持源 IsNrm 的 $n(g)$、紧开有限水平 $C$、
+旧权重 $W$、有限族 $f_q$（均 $C$ 固定）
+及多项式 $P_q$。设 $X_q\in GL_a(\mathbb C)$。
+定义
+\[
+ B_\nu(y_1,y_2)(v)(g)=
+ \sum_q P_q(n(g)y_2)\,
+ \delta_\nu(X_q n(g)y_1)\, f_q(v)(g).
+\]
+在源自守群、权重表示及其连续性
+与经典对象的识别下，该族满足 Fam 的七项字段，
+且可统一选
+$d=\max_q\deg P_q+d_0$，与 $\nu,X_q$ 无关
+（空族的最大次数取0）。
+\end{theorem}
+\begin{proof}
+先证明自守性及有限值域。
+任一多项式的右平移 $P(hy)$ 都属于
+次数不超过 $\deg P$ 的有限维多项式空间；
+任一 $\delta_\nu(Xh y)$ 是有限维表示的
+矩阵系数，固定 $X$ 后右平移只改变向量，
+故也在固定有限维空间中。
+拉回 $h=n(g)$ 后，IsNrm 的三条关系给
+有理点左不变、$C$ 右不变，
+及无穷位平移等于改变 $y$。
+源 AutCrit 使用有限位与无穷位分解：
+在单位附近有限分量属于 $C$，
+函数只随连续的无穷位分量变化，
+故函数连续，有限位光滑、无穷位有限型。
+因此两系数因子均为实际 IsAutFormU。
+两自守函数的乘积保持左不变、连续、
+共同开水平及无穷位有限型：
+两有限维平移空间的乘积包含于其基函数
+两两乘积的有限张成。有限求和亦保持。
+固定 $\nu,X$，所有 $B_\nu$ 的值位于
+上述两个有限维拉回空间与 $f_q(W.Sp)$
+的乘积张成的有限和内。该有限维空间
+可依赖 $\nu,X$；只有 $d$ 必须统一。
+
+固定性直接由 $n(gc)=n(g)$ 与 $f_q$ 固定性。
+对无穷位 $x$，
+$n(gx)=n(g)cEmb(\tau,x)$ 及 $f_q$ 等变，
+给 Fam.inf 的两个参数同时左乘及 $W.rep$。
+对上三角 $b$，最高权向量满足
+$\rho_\nu(b)v_\nu=\chi_\nu(b)v_\nu$，
+故 $\delta_\nu(hb)=\chi_\nu(b)\delta_\nu(h)$，
+给 Fam.up（不是左乘 $b$ 的公式）。
+
+设 $t_k(z)$ 为前一命题圆群。
+$P_q(A t_k(z) B)$ 的矩阵元变量
+均为 $z$ 的一次或常数多项式，
+频率在 $[0,\deg P_q]$。
+Fam.le 中第二因子是
+$\delta_\nu(X_q n(g)t_k(z)y_1)$，
+由前命题频率至多 $p_k(\nu)$；
+第三因子频率至多 $d_0$。
+乘积频率相加、有限和不扩大上界，
+得 $p_k(\nu)+d$。
+Fam.ge 中 $y_1=1$ 固定，
+第二因子完全不随 $z$ 变化；
+第一因子频率非负、第三因子频率至少 $-d_0$，
+故整体频率至少 $-d$。
+此处必须固定第一参数，否则一般无法给
+与 $\nu$ 无关的下界。
+\end{proof}
+对应 FamOfApply、FamOfOf、FamOfA、
+RFinEx、NrmAut、AutCrit、AutMul、PevExp。
+源 Fam 的 aut/fix/inf/up/le/ge/fin
+逐项对应上述证明。实际 IsAutFormU 不含
+一般非紧群上的增长估计，故本论证只用于
+源 definite unitary 的该定义。
+
+\begin{proposition}\label{prop:famsum-prefix-548}
+保持上述 Fam 的实际非零投影分量
+$B_\nu$，值均属于同一个不可约自守表示 $U$，
+其 $\tau$ 处权重为 $\kappa$。
+若存在 $\tau$ 位等变映射 $p:U\to V_\kappa$
+在指定非零值上非零（源 EmbProj），则
+\[
+ p_k(\nu)-d\le p_k(\kappa)\le p_k(\nu)+d
+\]
+对所有 $k$ 成立。
+\end{proposition}
+\begin{proof}
+对一个非零值选择这样的 $p$。
+Fam.inf 使全部 $pB_\nu(y_1,y_2)v$ 的集合
+在 $U(a)$ 下稳定，因为该局部紧群由
+实际 embU 双射实现；该集合含非零向量。
+Fam.le 和线性泛函的传递给其全部系数
+频率至多 $p_k(\nu)+d$：
+Fam.fin 中的有限维值域由点评估分离，
+点评估张成对偶，任何线性泛函的系数
+是有限个点评估的线性组合。
+应用 WtBd 第一项得上界。
+下界须另选非零值且 $y_1=1$。
+任一 $y_1$ 按经典 QR 分解为 $ub$，
+$u$ 酉，$b$ 可逆上三角。
+Fam.up 的系数 $\chi_\nu(b)\ne0$；
+Fam.inf 以 $u^{-1}$ 同时调整 $y_1,y_2,v$，
+故原非零值推出某个 $B_\nu(1,y,v')\ne0$。
+为此值选择 EmbProj 的 $p$，令
+$w=pB_\nu(1,y,v')\ne0$。
+由 Fam.inf 与 Fam.up，
+\[
+ \rho_\kappa(t_k(z))w
+ =z^{p_k(\nu)}pB_\nu(1,t_k(z)y)(W.rep(x(z))v').
+\]
+Fam.ge 及点评估传递给每个 $L$ 的左侧系数
+频率至少 $p_k(\nu)-d$。
+WtBd 第二项给下界。
+相邻前缀和相减得 $|\kappa_i-\nu_i|\le2d$。
+\end{proof}
+EmbProjHolds 的真实供给来自 $\tau$ 位群的
+直因子结构：其余分量中心化该紧群。
+一个非零不可约 $V_\kappa$ 的像在全群平移下
+仍是同型简单模（全群元素写成该紧群元素
+乘中心化元素），由全局不可约性，这些像张成
+整个 $U$。直接引用半单模是简单模直和的
+经典等价定义，取在指定非零值上非零的
+分量投影，再用该简单模同构得到 $p$。
+无需整个 $U$ 有限维，也无需任意线性投影
+对全局群等变；只对 $\tau$ 位群等变。
+实际 archimedeanUnitaryPoints\_equiv\_unitaryGroup、
+continuous retraction 与 HasWeightAt 的
+识别仍须成立。FamOff 在其他无穷位用旧
+$W$ 的非零纯张量切片给同一权重，
+不是对每个参数另选自守表示。
+
+\paragraph{TwistBd、SumRep 的剩余接口缩短。}
+TwistBd：旧 $f$ 由 levelEx 固定某个紧开 $C_0$；
+$C\cap C_0$ 在紧 $C$ 中开，故有限指标。
+扭曲 $f(g\ell(g)^{-1}c)$ 只依赖 $c$ 的
+左陪集 $c(C\cap C_0)$。
+对每个代表的 Twist 形式用原评估有界性
+取得 $R_q$，统一取 $R=1+\sum_q|R_q|$。
+这就是实际 TwistBd 的常数来源。
+SumRep：若实际正定不变 Petersson 形式和
+自守形式的代数半单分解已识别，
+对有限维 $S$ 的每个基向量只取有限个简单模，
+合并后删除冗余简单模（与已有和相交非零即
+包含于已有和），得到有限直和覆盖 $S$。
+FamProj 只在该直和上使用等变投影。
+正定内积本身对任意无限维抽象表示并不
+自动保证代数半单性；源还调用实际
+mem\_iSup\_automorphicReps\_of\_invariant\_form，
+仍须核验其光滑、有限型及全局离散谱前提。
+NeatLev、EllC、Loc.frame 也保留真实算术义务。
+
+\begin{theorem}\label{thm:ell-local-type-548}
+设 $F/\mathbb Q_l$ 为有限扩张，$\mathcal O$
+为整数环，$a\ge1$，$N$ 为 $GL_a(F)$
+单位邻域，$m_0\ge0$。
+存在 $m\ge m_0$、紧开无挠子群 $J\subset N$
+及连续满射 $\theta:J\to\mathbb Z/l^m\mathbb Z$，
+使每个非平凡复角色 $\chi$ 下，任何有
+非零 $\chi\circ\theta$ 本征向量的光滑不可约
+$GL_a(F)$ 表示，其所有真抛物 Jacquet 模为零。
+\end{theorem}
+\begin{proof}
+取 $m\ge\max(m_0,2)$ 充分大，
+$J=1+l^m M_a(\mathcal O)\subset N$。
+直接引用局部域的整数格紧性与主同余子群
+邻域基，以及矩阵 $l$ 进对数/指数在
+$l^mM_a(\mathcal O)$ 上互逆（$m\ge2$ 含 $l=2$）。
+若 $g^t=1$，$t>0$，则 $t\log g=0$
+（同一矩阵的幂可交换），故 $g=1$。
+$\mathcal O$ 是有限自由 $\mathbb Z_l$ 模，
+$1$ 不属于 $l\mathcal O$，故可扩充为
+$\mathbb Z_l$ 基；取线性坐标再模 $l^m$
+得 $\varphi:\mathcal O\to\mathbb Z/l^m$，
+$\varphi(1)=1,\ \varphi(l^m\mathcal O)=0$。
+在有限剩余域 $\mathbf k$ 上取不可约
+$a$ 次多项式的伴随矩阵 $\bar B$，
+其无非平凡不变子空间，提升为 $B$。
+定义
+\[
+ \theta(1+l^mX)=\varphi(\operatorname{tr}(BX)).
+\]
+因乘法的交叉项为 $l^mXY$，$\theta$ 为同态，
+且核含 $1+l^{2m}M_a(\mathcal O)$，故连续。
+
+当 $a\ge2$，对每个非零真 $F$ 子空间 $W$，
+$\Lambda=W\cap\mathcal O^a$ 为饱和子模。
+DVR 上有限自由模的饱和子模为直和因子，
+故其模极大理想的像是同维非零真子空间。
+$\bar B$ 不保持它，于是可选 $\bar w$ 属该像、
+$\bar f$ 湮灭该像且 $\bar f\bar B\bar w\ne0$。
+以直和基提升为 $w\in\Lambda$、$f\in(\mathcal O^a)^*$，
+使 $f|_W=0$、$fBw$ 为单位。
+令 $X=(fBw)^{-1}wf$，则
+$X^2=0,\ \operatorname{tr}(BX)=1$，
+故 $h=1+l^mX$ 满足 $\theta(h)=1$，
+给满射。且 $(h-I)F^a\subset W$、$(h-I)W=0$。
+对任意真抛物 $P$ 的旗，选一个非零真旗子空间
+$W_0$。上述条件对 $W=g^{-1}W_0$ 应用，
+得到 $ghg^{-1}\in N_P$：
+该秩一偏差保持整个旗且在每个相邻商上为零。
+于是 $\chi(\theta(h))=\chi(1)\ne1$。
+在 Jacquet 商中，若 $v$ 为指定本征向量，
+则
+\[
+ [\rho(g)v]=[\rho(gh)v]
+ =\chi(1)[\rho(g)v],
+\]
+所以每个 $[\rho(g)v]=0$。
+由不可约性，$\rho(g)v$ 张成原表示，
+故 Jacquet 商为零。
+当 $a=1$，取 $B=1$，$X=1$ 给满射，
+且没有真抛物，Jacquet 条件空真。
+\end{proof}
+对应 ExistsTorsionFreeSurjZmod.exists\_type\_surj、
+ExistsEllType，及真实 JacquetModuleCoinvariants
+判定。本证明不要求 $\chi$ 为本原角色：
+循环群的任何非平凡角色在生成元1上非平凡。
+也不要求 $l$ 是局部均匀化元，使用 $l^m$
+而非任意换为极大理想的 $m$ 次幂。
+局部完成域与有限扩张的识别是标准数域完成理论。
+该命题给 EllSt 的完整经典局部数学证明；
+尚需与源 adicCompletion、IsCuspidal 的旗及
+Jacquet 商定义逐项运输。
+
+\begin{proposition}\label{prop:ty-step-char-548}
+令 $C=lev(K,w_0,J)$，$A=\mathbb Z/l^m$，
+$\lambda:C\to A$ 为 $\theta\circ cLoc(w_0)$。
+假设实际有限水平与无穷位的分解、离散有理点、
+紧无穷位成立，且原 $f$ 为 $C$ 固定。
+则源 tyStep 的有限角色误差构造成立，
+其每个非平凡角色分量属于真实 HasTypeVec
+所定义的椭圆类型部分（使用实际自守分解）。
+\end{proposition}
+\begin{proof}
+令 $D=C\,G_\infty$，角色 $\lambda$
+在 $G_\infty$ 上延拓为零。
+对每个双陪集 $\Gamma gD$ 选代表 $g$，
+定义 $\ell(\gamma gd)=\lambda(d)$。
+若有两种表示，差属于 $D\cap g^{-1}\Gamma g$，
+此为紧集中的离散闭子群，故有限。
+其局部 $J$ 分量为有限阶元，由无挠性为1，
+于是 $\lambda$ 消去该差，$\ell$ 良定义。
+$\ell$ 左有理不变、右 $C$ 加上 $\lambda$、
+右无穷位不变。因 $\ker\lambda$ 包含开有限水平，
+$\ell$ 局部常值。故
+$F_\chi(v,g)=\chi(\ell(g))f(v,g)$
+为实际代数自守形式，且右 $C$ 按 $\chi\lambda$
+变换；在 $K$ 上仍固定（$cLoc(w_0)K=1$）。
+实际自守分解使 $F_\chi$ 分成有限个
+保持同一变换律的不可约分量；
+每个非零分量取一个非零 $v$ 的值，
+得到 HasTypeVec 的见证。
+非平凡 $\chi$ 经前一定理保证局部 cuspidal；
+不从任意非平凡角色直接推超尖点性质，
+必须是同一构造的 $\theta$。
+
+令 $G=-\sum_{\chi\ne1}F_\chi$。
+直接引用有限循环群的角色正交关系：
+\[
+ e(g)=\sum_{\chi\in\widehat A}\chi(\ell(g))
+ =\begin{cases} l^m,&\ell(g)=0,\\0,&\ell(g)\ne0.\end{cases}
+\]
+故 $f-G=e(g)f$，且经 $\iota^{-1}$ 后
+$|e(g)|_l\le|l|_l^m$。
+这精确给 TyStep 的误差与椭圆分量。
+\end{proof}
+对应 EllPf、KerOpen、TyStep、CharSum、TwistPart。
+本论证对有限角色无需平均除以 $l^m$，
+否则会丢失所需 $l$ 进小误差。
+源 EllPf 的紧共轭有理点有限阶断言
+在真实有理点闭离散时成立；
+LevFacts、实际自守代数分解及局部组件识别
+仍须验收。结合上节 ToPolyX 与 StepSt，
+局部类型构造和角色和误差已有统一纸面证明，
+剩余切口在实际全局水平、评估格与分解供给。
+
+\paragraph{验收。}
+本轮完成 WtBd、FamOf、FamSum 的主体短证，
+EllSt 的局部类型构造及 TyStep 角色和。
+与上一节的统一插值及本征逼近直接接合，
+不再重复这些数学论证。
+仍须验收源表示模型、NeatLev/EllC、
+Loc.frame 的实际有界非扩张性、
+PartFacts 与自守离散分解、DenseGen；
+ClosedAtL/ClosedTr 仍为独立局部闭性义务。
+以上纸面重构不等于 Row0b 已无条件成立。
+I 仅逻辑归约完成，II--V 尚未整体闭合，
+终端 $H$ 未由本稿无条件证明。
+未执行独立 Lean 内核重放及第211章依赖隔离。
