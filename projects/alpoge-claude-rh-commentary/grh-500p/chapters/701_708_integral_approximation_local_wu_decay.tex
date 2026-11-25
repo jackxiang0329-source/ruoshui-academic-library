@@ -9781,3 +9781,207 @@ $|R|\beta\le\beta c^d$。
 仍需核验实际 IndAdd、torsionTranslate 表示与
 共轭增长的源供给，不由有限余类计数独自推出。
 终端 $H$ 未无条件闭合。
+
+
+\section{真实 BlockBound 的高斯积分与 Fock 范数闭合}
+\label{sec:arith-fock-block-708}
+固定上游 7cbf7a0。此前
+\ref{prop:arith-jet-growth-transport-708}
+只给整函数增长，不能直接当作算子范数界。
+实际 NormFockLSqLe.blockBound 给
+PaddedWittNormSquare.BlockBound；
+再由 WeightSequenceGuards.blockBound\_iff
+运输至 PaddedLastEntry.BlockBound。
+以下重构其中的核心解析估计与范数接合。
+
+\begin{proposition}\label{prop:arith-gaussian-jet-708}
+设 $F:\mathbb C^D\to\mathbb C$ 为整函数，
+$F(u)=\sum_m a_m u^m$，且
+$|F(u)|\le S e^{\|u\|^2/2}$。
+则对任意多指标 $m\in\mathbb N^D$，
+\[
+ \frac1{\pi^D}\int_{\mathbb C^D}
+ F(u)\overline{u}^m e^{-\|u\|^2}\,du
+ =m!a_m,\qquad m!=\prod_i m_i!.
+\]
+\end{proposition}
+\begin{proof}
+由增长界，被积函数绝对值不超过
+$S\prod_i |u_i|^{m_i}e^{-|u_i|^2/2}$，
+为可积函数。先在各坐标半径 $R$ 的闭多圆盘
+积分；经典整函数 Taylor 级数在紧多圆盘
+绝对一致收敛，故可逐项积分。
+角积分给 $\int_0^{2\pi}e^{i(k-l)\theta}d\theta=0$
+（$k\ne l$），故仅剩 $m$ 项。
+令 $R\to\infty$，用支配收敛，
+再由极坐标和经典 Gamma 积分
+$\int_{\mathbb C}|z|^{2j}e^{-|z|^2}dz=\pi j!$，
+得结论。$D=0$ 时空积给相同式。
+\end{proof}
+对应 FockJet.gaussianCoeffIntegral；
+这里直接引用标准 Taylor 展开、Gamma 积分
+及 Fubini/支配收敛，不重复其一般理论。
+只在紧多圆盘逐项积分，不能先在全空间
+无条件交换无穷级数和积分。
+
+\begin{proposition}\label{prop:arith-gauss-singular-708}
+设 $\nu_i\ge0$，$N=\sum_i\nu_i$，
+$s_i\ge0$，$Q=\sum_i s_i^2$。
+定义 $ph(x)=x\log x-x$（$ph(0)=0$）。
+采用 $0^0=1$，则
+\[
+ \prod_i s_i^{\nu_i}e^{-Q/2}
+ \le e^{1/2+\frac12\sum_i ph(\nu_i)}
+ e^{-Q/(2(N+1))}.
+\]
+\end{proposition}
+\begin{proof}
+若 $N=0$，所有权重为0，直接成立。
+若 $N>0$，取 $a=N/(N+1)>0$。
+对 $\nu>0$，函数 $s^\nu e^{-as^2/2}$
+在 $s=\sqrt{\nu/a}$ 取得最大值
+$\exp(ph(\nu)/2)a^{-\nu/2}$；
+$s=0$ 时左端为0。$\nu=0$ 时最大值为1。
+逐项相乘，保留剩余高斯因子
+$e^{-(1-a)Q/2}$。又
+$-N\log a=N\log(1+1/N)\le1$，
+遂得结论。
+\end{proof}
+对应 BlockIntegralOf.placeBound。
+这里 $N=0$ 不除以 $N$，保留 $N+1$；
+常数 $e^{1/2}$ 与剩余高斯分母 $2(N+1)$
+正是源中使用的归一化。
+
+\begin{theorem}\label{thm:arith-scalar-block-gauss-708}
+设有限复坐标按素位索引 $\tau$ 分块，
+每块 $D_0=ab$ 个坐标，记 $u_\tau$。
+令 $F$ 为上述增长的整函数；
+$R(u)=\sum_m r_m\overline u^m$ 为有限和，
+每个非零系数的块总次数为 $N_\tau$。
+设
+\[
+ |R(u)|\le\prod_\tau\prod_i s_{\tau,i}(u)^{\nu_{\tau,i}},
+ \quad \sum_i s_{\tau,i}^2=\|u_\tau\|^2,
+ \quad N_\tau=\sum_i\nu_{\tau,i}.
+\]
+假设 $|c_\tau r_\tau|^2=\Omega_\tau^{-1}$、
+$\Omega_\tau,r_\tau>0$。
+则
+\[
+ \left|\sum_m r_m m!a_m
+ \prod_\tau(c_\tau r_\tau)^{N_\tau}\right|^2
+ \le S^2\prod_\tau
+ \left[\Omega_\tau^{-N_\tau} e
+ (2N_\tau+2)^{2ab}
+ e^{\sum_i ph(\nu_{\tau,i})}\right].
+\]
+\end{theorem}
+\begin{proof}
+由 \ref{prop:arith-gaussian-jet-708} 及有限线性性，
+$\sum_m r_m m!a_m$ 等于归一化高斯积分
+$\pi^{-D}\int FR e^{-\|u\|^2}du$，
+其中 $D$ 为全部复坐标数。
+用增长界及 \ref{prop:arith-gauss-singular-708}
+逐块估计，得到积分绝对值不超过
+\[
+ S\prod_\tau e^{(1+\sum_i ph(\nu_{\tau,i}))/2}
+ (2N_\tau+2)^{ab},
+\]
+因为经典复高斯积分
+$\pi^{-1}\int_{\mathbb C} e^{-|z|^2/(2(N+1))}dz
+=2(N+1)$。
+平方并乘块总次数对应的公共尺度
+$\prod_\tau\Omega_\tau^{-N_\tau}$ 即得。
+\end{proof}
+对应 HeightsoundOf.blockBound\_of、
+GaussCoord.gaussianIntegralDiagonal 及
+LiftOperatorBoundOfFockJet.blockBound。
+真实 $a_m$ 为 $G(u/r)$ 的 Taylor 系数；
+链式法则给 $jetC(cD,G)(m)
+=m!a_m\prod_\tau(cD_\tau r_\tau)^{N_\tau}$，
+不遗漏多指标阶乘。源 scalar\_block
+用 subD 的有限支撑和 expR 聚合系数，
+通过 sharp 后的次数恒等式确定 $N_\tau=wtSize(\nu_\tau)$。
+系数函数 $R$ 对应 $\phi$ 作用于点代入的值，
+即 jetMap\_ptTable；这里不能用任意无关
+多项式替代实际 expL/expR 索引。
+
+\paragraph{真实局部 Fock 代入估计。}
+FockSubstLe.exists\_sing 由经典 Hermitian 谱定理
+给 $AA^*=U\operatorname{diag}(s_i^2)U^*$，
+$s_1\ge\cdots\ge s_a\ge0$，
+$\sum_i s_i^2=\|A\|_{HS}^2$。
+在 Fock 单项式内积
+$\langle z^m,z^n\rangle=\delta_{mn}m!$ 下，
+酉行作用保持范数，坐标注入改名等距。
+dualWeyl 中单项式的行次数 $d_i$
+受列式生成元的支配条件
+$\sum_{i\le k}d_i\le\sum_{i\le k}\nu_i$、
+$\sum_i d_i=\sum_i\nu_i$。
+由 Abel 求和对降序 $\log s_i$ 得
+$\prod_i s_i^{d_i}\le\prod_i s_i^{\nu_i}$；
+$s_i=0$ 时以 $s_i+\epsilon$ 取极限。
+于是对角代入的 Fock 平方范数最多放大
+$\prod_i s_i^{2\nu_i}$。
+真实 dualWeyl 行稳定与列式生成、行次数对应
+使用 FockSubstLe.dominance 的源识别；
+不对任意同次多项式假定支配条件。
+
+源 StepWeight 令 $e=lastEntry(\nu)$，
+非负性给 $\nu_i=lam.natW_i+e$；
+$a<b$ 时填零后的最后项为0，
+$a=b$ 时 guard 要求 $e=0$。
+因此目标归一化权重恰为填零的 $\nu$。
+乘 $det^e$ 的归一化 Fock 范数不变：
+在酉群上 $|det|=1$，且共同权重平移
+不改变 Weyl 维数；引用 Schur 正交性给
+extremal 范数归一化，源 fock\_mul\_det。
+令 $E=\prod_\tau eN(lam_\tau)>0$、
+$E'=\prod_\tau eN(lam'_\tau)>0$。
+实际 subOne\_le 给逐块平方放大因子
+$(\prod_i s_i^{\nu_i})^2 eN(lam')/eN(lam)$。
+张量积估计使用 Gram 矩阵半正定序：
+$G'_{\tau}\preceq C_\tau G_\tau$，
+Schur 乘积定理逐块替换，
+得到任意有限纯张量线性组合的范数界，
+而非只对纯张量成立。
+故真实点代入 $T_u$ 满足
+\[
+ \|T_uv\|_F^2\le
+ \frac{E'}E\|v\|_F^2
+ \prod_{\tau,i}s_{\tau,i}(u)^{2\nu_{\tau,i}}.
+\]
+对应 fock\_subst\_le、subOne\_le、fock\_tensor\_le；
+真实列式空间及 jetMap\_mem 的识别保留为
+下述算子推导的前提，不由谱定理自动推出。
+
+\begin{proposition}\label{prop:arith-fock-operator-dual-708}
+设 $J$ 是上述 jet 算子，$w=Jv$，
+两侧归一化平方范数分别为
+$\|v\|_F^2/E$ 与 $\|w\|_F^2/E'$。
+若上述真实点代入估计及 scalar block
+对每个满足相应点代入界的线性泛函成立，
+则 $\|Jv\|_F^2/E'\le tmax\cdot\|v\|_F^2/E$。
+\end{proposition}
+\begin{proof}
+$w=0$ 时由平方范数非负直接成立。
+否则 $v\ne0$，Fock 正定性给
+$D=\|w\|_F^2(E'/E)\|v\|_F^2>0$。
+用源中第二变量线性的 Fock 配对，
+定义 $\phi(q)=\langle w,q\rangle_F/\sqrt D$。
+由 Cauchy--Schwarz 与点代入估计，
+$|\phi(T_uv)|\le\prod_{\tau,i}s_{\tau,i}^{\nu_{\tau,i}}$。
+应用 \ref{thm:arith-scalar-block-gauss-708}
+于对应有限系数，得
+$|\phi(w)|^2=\|w\|_F^4/D\le tmax$。
+消去正的 $\|w\|_F^2$，即得目标。
+\end{proof}
+对应 NormFockLSqLe.blockBound 的末段，
+以及 normSq\_eq。这里已写出实际高斯积分、
+奇异值主导、范数比和对偶消元的必要机制；
+通过 blockBound\_iff 传递至 PaddedLastEntry。
+仍须逐项核验实际 dualWeyl 生成与归一化、
+subD/jetMap 的空间识别及精确次数运输；
+源证明体存在不等于本轮独立 Lean 核验通过。
+本节不自动关闭 theta 共轭增长、FamilyTie、
+PeriodLattices、CosetRefinement 或 FoldOK。
