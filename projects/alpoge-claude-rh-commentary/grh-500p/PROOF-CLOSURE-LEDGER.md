@@ -2433,3 +2433,47 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 20个文件实际读取全文或关键段落；WtBd.lean 路径404，不计入。后续优先定位 wtBd_of、FamOf、EllSt/tyStep、ClosedAtL/ClosedTr，不重复插值代数。I仅逻辑归约完成，II–V未整体闭合，终端H未由中文稿无条件证明；未独立 Lean 重放及第211章隔离。
 
 编译实测：xelatex、latexmk 在 /usr/bin，/mnt/data 无完整工程，git ls-remote 本仓库 DNS 失败（128）。已读现有 .github/workflows/grh-closure-tex.yml：push/dispatch，main/closure-main 双入口，contents: read，上传 Actions PDF/log 产物而不提交至主分支。本轮不改工作流或定时配置；未完成全文编译或 PDF/log 推送。
+
+## v0.180 — FamOf、WtBd、FamSum 与 EllSt/tyStep（2026-11-25）
+
+基线 1a8fce637f312052ab85e36358d59e02e1199d1a。原第541–548章正文 [71d41bf](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/71d41bf99b75789c25c9cdc46da81738d0ce3c9f)，blob aac46d0f0b7081cc888df14cafd5b5d16d140356，新增8389字符，原8编号章、102个唯一标签，未新增文件/编号章。
+
+- prop:wtbd-fourier-548：经典最高权重支配给圆群 t_k(z) 的所有频率≤p_k(kappa)，U(a) 不可约性使非零稳定集合张成全空间，最高权向量系数非零，故统一上界 s≥p_k(kappa)；非零向量所有系数频率≥s 则 s≤p_k(kappa)，否则两频率空间相交为零。SqExpH 的真实单项式频率 D*detShift+sum rowDeg、DomOf 的行次数支配与非负性给下界 −a|detShift|；WExp 的 d0=sum|W_i|+a|detShift|，共轭嵌入 z→z^-1 保持对称界，纯张量生成保留。经典最高权重理论的引用限于识别后的实际 sqRep。
+- thm:famof-uniform-548：真实 B_nu(y1,y2)(v)(g)=sum_q P_q(n(g)y2) delta_nu(X_q n(g)y1) f_q(v)(g)。多项式右平移的次数空间与有限维表示矩阵系数空间经 n 拉回，IsNrm 的 left/lev/inf 及实际有限/无穷分解给连续、有限位光滑、无穷位有限型；点乘及有限和保持。有限值域可依赖 nu,X，而 d=max deg P_q+d0 独立。fix/inf/up 直接代入，up 是右乘上三角；le 的频率上界为 p_k(nu)+d，ge 必须固定 y1=1，delta 因子常数，得到下界 −d。逐项匹配 Fam 七字段，非一般非紧群自守增长条件。
+- prop:famsum-prefix-548：同一非零 U 分量，EmbProj 等变 p 的非零值集合在 U(a) 稳定，Fam.fin 的点评估张成对偶，le 得上界；QR 分解 y1=ub、up 非零因子及 inf 得某个 B(1,y,v')≠0，另选在此值非零的 p；t_k(z) 作用给 z^p_k(nu)*pB(1,t_k(z)y,W.rep(x(z))v')，ge 得下界 p_k(nu)−d。相邻前缀差给 2d。EmbProj 可由实际直因子/中心化及全局不可约性推出局部同型简单模和，经典半单模直和给指定非零值的分量投影，不需全局有限维。源群同构/权重模型仍需识别。
+- TwistBd：C∩C0 在紧 C 内开，有限左陪集 c(C∩C0) 上扭曲形式相同，对有限代表用原评估界，R=1+sum|R_q|。SumRep 在实际代数半单分解下有限基向量各取有限简单模、删除冗余即有限直和；正定不变内积本身不自动保证任意无限维表示代数半单性，保留实际离散谱、光滑有限型供给。
+- thm:ell-local-type-548：F/Q_l 有限，取充分大 m≥max(m0,2)，J=1+l^m M_a(O)，局部矩阵 log/exp 给无挠；O 自由 Z_l 模且 1 原始，取 phi(1)=1 mod l^m、phi(l^m O)=0。剩余域不可约 a 次伴随矩阵 Bbar 提升 B，theta(1+l^m X)=phi(tr BX)，交叉项消失、核含 1+l^(2m) M 给连续。任意非零真子空间 W 的饱和格为直和因子，Bbar 不保持其非零真剩余空间，取 w,f 整且 f|W=0、fBw 单位；X=(fBw)^−1 wf，X²=0,tr BX=1，theta(h)=1 给满射。对任意真抛物旗选 W0，对 W=g^-1 W0 取得 h，则 ghg^-1 在幺幂根基中，Jacquet 商 [rho(g)v]=chi(1)[rho(g)v]，非平凡 chi(1)≠1，原不可约性给商零。a=1 用 B=X=1，抛物条件空真。无需角色本原、无需 l 为均匀化元；实际局部模型/旗定义运输待验。经典局部 log/exp、DVR 饱和格、有限域扩张、有限群角色正交直接引用。
+- prop:ty-step-char-548：C=lev(K,w0,J)，D=C G_inf，lambda 经有限投影延拓；在每个双陪集选代表，ell(gamma g d)=lambda(d)，紧共轭离散有理点交为有限群，J 无挠消去差，故良定义，开核给局部常值。F_chi=chi(ell) f 保持 K 固定、C 角色等变，真实自守分解供给 HasTypeVec，前述局部类型给 cuspidal。G=−sum_{chi≠1} F_chi，f−G=e f，e=sum 全角色为 l^m 或0，|e|_l≤|l|^m；不除以 l^m。接上上节 ToPolyX/StepSt，仍保留 LevFacts、Loc.frame、PartFacts、实际自守分解。
+
+### 固定上游实际读取（相对于 src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations，除注明外）
+
+| 路径 | blob |
+|---|---|
+| WeightCharacters/ExistsDual.lean | a07db1d9dcbb0310812c9144f54f49add0468c32 |
+| WeightCharacters/FamOfOf.lean | 0ffd3775ca054f4468f8eeea408346edfc691b50 |
+| WeightCharacters/FamOfA.lean | e2823c9a7e8ef1947130193bc6139a34245af88c |
+| WeightCharacters/WExpH.lean | 6af9d65d9aa1d2dd1bba51bb4d9c03552664d5fc |
+| WeightCharacters/SqExpH.lean | 4706862b486bb96c5365664da6fa1e635600a74f |
+| WeightCharacters/DomOf.lean | e75ddc0fbe2d0523d84be35ccb45731962198d68 |
+| WeightCharacters/NrmAut.lean | dfbff7e9c449fe31cd2f63ea81a69d776bda0417 |
+| WeightCharacters/AutCrit.lean | 24b4cb9bf4cf05ade1bdcef9f4db0b9933fe79e5 |
+| WeightCharacters/AutMul.lean | 9c6bd36d505ae76f4ae4cda96d10dc17c5c7f2fa |
+| WeightCharacters/RFinEx.lean | ca3e7859012363ee0d7ae8e64482b6c265b82864 |
+| WeightCharacters/TopUpOf.lean | 37ea723bbd51fec5bd5f166de1cfdfc7e2bb059e |
+| SeparatingAlgebras/TyStep.lean | e825d273a60faca9a91ff2b2a961438305d47286 |
+| SeparatingAlgebras/CharSum.lean | 0ad89fc1815c07185c4895ae46e863e6c9b274de |
+| SeparatingAlgebras/TwistPart.lean | a6e281b10539b1cb99996f8e10cba21742ecf1b2 |
+| IntegralStructures/CongruenceOddLevel/ExistsEllType.lean | c8113fcdec8f5abec08f3176fec0ea145e4112c7 |
+| WeightCharacters/SumRep.lean | 2c935c93f28f01ce52274e9e6da978785bfdf87c |
+| src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsTorsionFreeSurjZmod.lean | 2731938b656081b55d2bce2fbcf913777f64c9cd |
+| WeightCharacters/PevExp.lean | d7fb2195e591de39bbeebe9b09f1f6c216ac706e |
+| WeightCharacters/FamOfApply.lean | e7c0972315cc18a38dc08221b41509a0b8c77c4a |
+| WeightCharacters/DeltaNear.lean | 4a125469bed0bd8841be05f358750e661db68d38 |
+| WeightCharacters/TwistBd.lean | f5b34505a580645e09c0293d0e141038070aca46 |
+| WeightCharacters/EmbProjHolds.lean | 4e2a02762701fe0f6cd09751dd8cd2a42bf368f3 |
+| SeparatingAlgebras/EllPf.lean | 5188829c4efa63cb10ec2ceae71fce0020840683 |
+| SeparatingAlgebras/KerOpen.lean | c404d439d31f584a9bbf0758a1e0034865346343 |
+
+24个文件全文或关键段落实际读取。下一轮优先 NeatLev/EllC、实际离散分解与 Loc.frame/PartFacts/DenseGen，或 ClosedAtL/ClosedTr 的局部闭性；不重复本轮局部类型和权重族代数。I仅逻辑归约完成，II–V未整体闭合，H未由中文稿无条件证明；独立 Lean 内核重放及第211章隔离未执行。
+
+编译实测：本轮 command -v xelatex/latexmk 均为 /usr/bin 下，/mnt/data 无完整工程，timeout 8 git ls-remote 本仓库 HEAD 返回 Could not resolve host: github.com（128）。未生成或推送新 PDF/log。既有工作流和定时配置未修改。
