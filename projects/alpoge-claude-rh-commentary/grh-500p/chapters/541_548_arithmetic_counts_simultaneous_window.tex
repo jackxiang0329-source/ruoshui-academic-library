@@ -16257,3 +16257,432 @@ NumberSp4Alt/NumberU3U 到 VWin；
 同时保留真实 Hecke 几何的
 剩余依赖，避免无穷展开已完成
 的代数子链。
+
+
+\paragraph{由普通消失回收全群余循环，并转入独立谱计数。}
+固定上游 \texttt{7cbf7a0}。
+本轮核读 PolNorm、RegDet、ThFinal、
+VWLevel、VWinNumN、KeepNumU、RootSum、
+FrobeniusTraceCountBoundOfCmEigensystemCount、
+CongNum、EisensteinTraceDifferenceLogBound、
+FrobeniusTraceNormNonzeroLogBound、
+LinkedUnlE、HVCore、JointWinOfCounts、
+WindowBoundOfLiteratureLevel 及
+PublishedHypothesesFromPatching。
+须纠正依赖图的串联误读：
+NumberSp4Alt 与 NumberU3U\_s
+并不是 OrdVan2Alt 的直接推论。
+二者是 VWin 的独立谱计数输入；
+普通消失则通过刚性、伴随提升及
+LinkedUnlE 等接口进入相关 Count。
+以下分别收束两条必要路径。
+
+\begin{proposition}\label{prop:ordvan-polnorm-return-548}
+设 $\Gamma_0=\ker\eta$ 为指数二核，
+$c^2=1,\eta(c)=-1$，
+$R$ 为特征零域上的全群表示，
+$z$ 为其余循环，$dX(g)=R(g)X-X$。
+若矩阵模上 $R|_{\Gamma_0}=\operatorname{Ad}\rho$，
+且 $R(c)X=-P^{-1}X^tP$，
+则存在修正 $X_0$，使 $w=z-dX_0$
+在 $\Gamma_0$ 上满足普通极化条件。
+若 $w|_{\Gamma_0}=dY|_{\Gamma_0}$，
+则 $z$ 在全群上为余边界。
+\end{proposition}
+\begin{proof}
+由 $z(1)=0$ 及 $c^2=1$ 得
+$R(c)z(c)=-z(c)$。
+取 $X_0=-z(c)/2$，
+有 $dX_0(c)=z(c)$，故 $w(c)=0$。
+余循环律给
+$w(cgc^{-1})=R(c)w(g)$，
+即 $Pw(cgc^{-1})=-w(g)^tP$。
+若核上 $w=dY$，由共轭公式及
+$R(c)^2=1$，
+对核上 $g$ 有
+$w(g)=R(g)R(c)Y-R(c)Y$。
+令 $Y_*=(Y+R(c)Y)/2$，
+则核上 $w=dY_*$，
+且 $R(c)Y_*=Y_*$，
+故 $w(c)=dY_*(c)=0$。
+核和 $c$ 生成全群，
+余循环律给全群 $w=dY_*$。
+从而 $z=d(X_0+Y_*)$。
+\end{proof}
+对应 PolNorm.pn\_norm、pn\_conj、
+pn\_ext 及 polNorm。
+只在特征零系数域除以2，
+不在截断整模中执行此平均。
+TCoreOf 中局部见证改为 $X_v-X_0$，
+保留上三角条件及惯性消去，
+故上一轮的 TCoreOf 接口可用。
+ThFinal.core\_alt\_bis 的实际调用
+为 TOrdVan 与 PhiAll 的合成，
+再用 locPrints 和 AdLOf
+得到 AdjointLiftingTheorem。
+此处全群回收不依赖额外
+全群不可约性；然而 TOrdVan 的
+真实算术及 Hecke 前件仍须供应。
+
+RegDet 的有限探测族见
+\ref{prop:ordvan-regdet-finite-548}，
+本轮只核对实际量词和集合。
+设 $G'=\ker(\epsilon|_{\Gamma_0})$，
+$R=\epsilon\operatorname{Ad}\rho$，
+$\mathcal Z=Z^1_{\rm cont}(\Gamma_0,R)$。
+PhiCond 与真实连续性给
+$\dim\mathcal Z<\infty$。
+在
+$S=\{s\in G':\chi_{\rho(s)}\text{ 可分}\}$
+上取线性泛函
+$\ell_{s,k}(z)=\operatorname{tr}(z(s)\rho(s)^k)$，
+$k\ge0$。
+所有泛函张成有限维对偶子空间，
+选其有限生成子族，将涉及的 $s$
+去重成 $sg_1,\ldots,sg_q$。
+于是这些 $s$ 上对所有 $k$ 的迹零
+推出全部 $S$ 上的迹零。
+hN.n3 给 $S$ 在 $G'$ 中稠密；
+连续性用 $k=1$ 即推出
+$G'$ 上全部迹零。
+DetGCentral 再用 TypeI 在 $G'$
+上不可约及 $\epsilon$ 非平凡
+回收扭曲余边界。
+故 $q,sg_j$ 先于 $m,N$ 固定，
+每个 $sg_j$ 的整圆分值为1，
+谱互异；恰是 ArPl 的实际输入。
+该探测结论不供应 hN.n3，
+也不将 TypeI 在全群的不可约
+替代在 $G'$ 的不可约。
+实际 RegDet 最后使用的是
+$k=1$ 的连续性延拓，
+不要求 $S$ 在 $\Gamma_0$ 中稠密。
+
+\paragraph{独立谱计数 CountKAlt/CountQAlt。}
+FrobeniusTraceCountBoundOfCmEigensystemCount
+中的 countK\_alt 固定 CM 域 $K$、
+秩 $n$ 后，由 card\_k\_of\_printed\_results
+取统一 $c,A$。
+对严格递减权 $m$、绝对权界 $H$、
+层 $M$，取 SigK 中自守表示的
+全体允许位 Satake 系统之像，
+而不是某个 Frobenius 迹的值域。
+其基数不超过 $c(M(H+1))^A$。
+exists\_eigData 以此有限系统为指标；
+conjK\_alt 给任意复域自同构
+下的指标置换，win\_algSat 给纯性，
+intK\_of\_prints 给整性。
+LevelKNAlt 将每个实际 admissible
+Galois 表示送到该系统。
+若两个表示的标签相同，则其
+除有限位外全部特征多项式相同；
+直接引用 Chebotarev 定性密度与
+Brauer--Nesbitt 的半单同构判据，
+得表示同构。
+故分类映射是同构类可分离，
+不只是给每个表示一个迹值。
+有限系统在选 $l,\iota$ 之前确定，
+不能把每个 $l$ 的独立有限性
+当作统一谱计数。
+countP\_alt 同理处理二次域的
+极化表示，但必须用各自的
+LevelPNAlt、cardP、conjP\_alt、
+intP'\_alt 与 safe/unl 条件；
+不能直接套用 countK\_alt。
+
+\begin{proposition}\label{prop:vwin-quadratic-class-count-548}
+设秩 $n$ 的不可约特征零表示
+在 $n^2+1$ 个互异二次扩张中
+至少有一个限制保持不可约。
+更具体地，若这些扩张对应
+互异二次角色 $\eta_i$，
+则可选择某 $i$ 使限制不可约；
+固定这样的二次域和不可约
+限制同构类，原全群延拓同构类
+至多两个。
+若固定 Frobenius 的剩余次数
+$f_i\in\{1,2\}$，且各二次域
+有 $D_i$ 个统一谱系统标签，
+则可用至多
+\[
+ 2^{n+1}\sum_i D_i
+\]
+个标签记录原全群同构类及谱。
+\end{proposition}
+\begin{proof}
+由 Schur 引理，若 $r\simeq r\otimes\eta_i$，
+则 $\operatorname{End}(r)$ 的共轭作用
+含非零 $\eta_i$ 特征向量。
+不同一维角色的特征子空间
+直和，故自扭角色至多 $n^2$ 个。
+直接引用指数二情形 Clifford 理论
+（或由限制的交换代数分解为
+共轭作用的正负特征空间得到），
+不可约限制失败等价于存在
+该非平凡二次自扭。
+故可选无自扭的域。
+若两个全群表示限制同构且不可约，
+经共轭令核上表示相等，
+则外陪集代表的两个矩阵
+之商与核上表示交换，
+为标量 $\lambda$；
+代表的平方在核内，得 $\lambda^2=1$。
+故至多两个延拓同构类，
+由一个布尔标签区分即可。
+
+固定二次域的一个谱多重集 $B$，
+其大小为 $n$。
+原谱 $C$ 满足
+$C^{(f)}=B$（逐元素取 $f$ 次幂）。
+按 $B$ 的重数逐个选择根，
+每项至多 $f\le2$ 种，
+故多重集提升至多 $2^n$ 个，
+重根不会增加此上界。
+原谱标签为
+$(i,s,C,\text{布尔位})$，
+对各 $i$ 求和即得结论。
+\end{proof}
+对应 countQ\_alt 的 twCard、resTwo、
+bit\_of\_fibre 及 RootSum.rootSum。
+实际 quadFam 先固定 $n^2+2$ 个
+判别式两两互素二次域，排除
+$p$ 整除判别式的至多一个，
+保留 $n^2+1$ 个；选位的剩余次数
+满足 $1\le f_i\le2$。
+RootSum 对提升后的谱直接
+搬运自同构置换、纯性及
+加权整性：若
+$(p^{f_i})^a b^{f_i}$ 为代数整数，
+则 $(p^a b)^{f_i}$ 为代数整数，
+由整性传递得 $p^a b$ 整。
+逆谱同理，适用于整数权 $a$。
+Frobenius 幂相容须取同一位的
+延拓，且源采用逆谱规范化。
+取 $X=M(H+1)\ge1$，
+各二次域的常数 $c_i,A_i$
+在选 $p$ 前固定，源给
+\[
+ C_Q=2^{n+1}(n^2+1)\sum_i c_i,
+ \qquad A_Q=\sum_i A_i .
+\]
+于是 $|D'.S|\le C_Q X^{A_Q}$，
+即 CountQAlt 的统一界。
+不得用同一迹的相等推出同构；
+布尔标签与完整系统都不能删除。
+本段保留 AdmResNAlt 及上述
+自守计数、局部相容、纯性与
+整性的实际供给义务。
+
+\begin{proposition}\label{prop:vwin-congruence-product-548}
+设有限指标集 $S$ 上的 $a_s$
+为非零复代数整数，
+任意 $\sigma\in\operatorname{Aut}(\mathbb C)$
+置换这些带指标的值。
+则存在非零整数
+$N=\prod_{s\in S}a_s$，
+且若 $|a_s|\le B$，$B>0$，
+则 $\log|N|\le|S|\log B$。
+对任意 $\iota:\overline{\mathbb Q}_l
+\simeq\mathbb C$ 及单射 $j:T\to S$，
+其中 $T$ 有限，
+\[
+ |N|_l\le\prod_{t\in T}|\iota^{-1}(a_{j(t)})|_l.
+\]
+\end{proposition}
+\begin{proof}
+乘积为代数整数且被所有自同构固定，
+故为有理数（代数数的非平凡
+共轭可延拓到复域自同构），
+再由 $\mathbb Z$ 整闭得整数。
+非零性及对数界由有限乘积。
+代数整数在任意 $l$ 进赋值下
+绝对值至多1，故从全乘积中
+去掉未选因子只会增大绝对值。
+单射防止重复使用同一因子；
+空集乘积为1。
+\end{proof}
+对应 CongNum.exists\_int\_prod、
+log\_abs\_le、norm\_le\_prod。
+应用时标签可以具有重复谱值，
+但必须为非同构表示给不同标签。
+所用 $\iota$ 是域同构，
+不声称它连续或保持复绝对值。
+
+\paragraph{NumberSp4Alt：四维非零整数与统一指数。}
+VWinNumN 以 CountQAlt 的秩4
+数据取权 $(e+1,e,1,0)$、总权 $e+1$、
+$H=e+1$，要求 $e\ge2,p\ge5$。
+源的 $D$ 满足
+$|D.S|\le c(M(e+2))^A$，
+几何 Frobenius 的谱迹 $t_s$
+满足整性（取加权整性 $a=0$）
+及
+$|t_s|\le (3\sqrt p+1)x$，
+$x=p^{(e+1)/2}$。
+置 $y=p^e$，有 $x^2=py$。
+由 $e\ge2,p\ge5$ 得
+$2x\le y$、$\sqrt p\,x\le y$，
+从而 $|t_s|\le 7y/2$。
+设 $z_i^k=1,k>0$，
+Eisenstein 目标为
+\[
+ E_4=p^{e+1}z_1+p^ez_2+pz_3+1.
+\]
+其主项模为 $py$，
+余项及 $t_s$ 的合计模至多
+$9y/2+p+1<py$
+（$p+1<p^2/2\le y/2$）。
+故 $t_s-E_4\ne0$，
+且 $|t_s-E_4|\le2py\le (py)^2$。
+此为源 est，不能以粗略
+$4p^{(e+1)/2}$ 代替实际纯性界。
+
+取指标 $S=D.S\times(\mathbb Z/k)^\times$，
+每项将三个 $z_i$ 同时取 $u$ 次幂。
+复域自同构在 $D.S$ 上置换，
+在单位根上以同一个单位 $b$
+作幂，故 $(s,u)\mapsto(\sigma s,bu)$
+置换全部差值。
+应用 \ref{prop:vwin-congruence-product-548}，
+得到非零整数 $N_4$，满足
+\[
+ \log|N_4|\le |D.S|\varphi(k)
+                   \,2(e+1)\log p
+ \le c\,2^{A+1}\varphi(k)
+          (M(e+1))^{A+1}\log p .
+\]
+最后使用 $e+2\le2(e+1)$、$M\ge1$。
+实际表示按 $D$ 分类，
+选择单位群的恒等标签，
+不同非同构表示对应不同指标。
+几何 Frobenius 迹与逆谱的
+对应由 CongNum.trace\_eq\_sum\_of\_inv，
+故对任意有限非同构表示集 $X$，
+\[
+ |N_4|_l\le
+ \prod_{r\in X}
+ |\operatorname{tr}r(\sigma)-
+                  \iota^{-1}(E_4)|_l .
+\]
+这里源的 $\sigma$ 是 NumberSp4Alt
+所用的 Frobenius 元，需按
+hfr 的逆元等式识别；
+不把另一种 Frobenius 约定
+直接代入该式。
+NumberSp4Alt 的 admissible 转换
+仍需 VWLevel 的 autQN'\_alt、
+levelPA\_alt、admissible\_restriction。
+常数不依赖 $p,l,k$ 或 $\iota$。
+
+\paragraph{NumberU3U：三维两类表示与同一范数。}
+KeepNumU 固定虚二次域 $K$，
+$d=|\operatorname{disc}K|$。
+不可约三维类经圆分逆扭乘，
+权变为 $(e-1,-1,-e-1)$，
+由 CountKAlt 取谱系统
+再用圆分值恢复几何迹。
+另一类 Adm2B 的真实形状为
+$\operatorname{Res}W\oplus1$，
+$W$ 为权 $(e,-e)$ 的有理域
+二阶表示；在 $w|p$ 的剩余次数
+$h\le2$ 时，迹为
+$1+\lambda_1^h+\lambda_2^h$
+（$\lambda_i$ 为相应几何谱）。
+具体 Frobenius 幂同余须用
+$W$ 在惯性上平凡的前件。
+两类通过不交并合成 $D=D_1\sqcup D_2$，
+其中
+\[
+ |D_1.S|\le c_1Y^{A_1},\quad
+ |D_2.S|\le c_2(dY)^{A_2},
+ \qquad Y=N(e+1).
+\]
+故 $|D.S|\le(c_1+c_2d^{A_2})Y^{A_1+A_2}$。
+本式不要求两类迹互异。
+源的 Adm2A 到 Adm2B 及 NewAdmAlt
+必须独立供应，不能从三维
+可约性推出必然来自有理域二阶表示。
+
+令 $q=Nw=p^h\ge7$，$e\ge1$，
+对 $D$ 的迹 $t$ 有 $|t|\le3$、
+$q^et$ 为代数整数。
+对有限自同构稳定的单位根轨道
+$\mathcal O$ 上的 $z_o$，定义
+\[
+ E_3=q^{-e}z_o+1+q^e z_o^{-1},
+ \quad a_{o,s}=q^e(t_s-E_3).
+\]
+令 $u=q^e\ge7$，则
+$a_{o,s}=ut_s-z_o-u-u^2z_o^{-1}$。
+前三项模不超过 $4u+1<u^2$，
+末项模为 $u^2$，故非零，
+且 $|a_{o,s}|\le2u^2$。
+每项整性来自 $ut_s$ 与单位根，
+无需 $t_s$ 本身为代数整数。
+用 \ref{prop:vwin-congruence-product-548}
+对 $\mathcal O\times D.S$ 乘积得
+\[
+ \log|N_3|\le|\mathcal O|\,|D.S|
+                  (2e\log q+1).
+\]
+由于 $p\ge7$、$h\le2$、
+$Y\ge e+1$ 且 $\log p\ge1$，
+有 $2e\log q+1\le5Y\log p$。
+最终
+\[
+ \log|N_3|\le
+ 5(c_1+c_2d^{A_2})|\mathcal O|\,
+ Y^{A_1+A_2+1}\log p .
+\]
+当 $l\ne p$ 时 $|q^e|_l=1$，
+逐轨道内分类单射给相同整数
+对全部所选表示迹差的 $l$ 进
+乘积控制。轨道间使用不同
+第一坐标，故无需跨轨道非同构。
+这正是 KeepNumU 中的统一常数
+和 FrobeniusTraceNormNonzeroLogBound；
+不能把 $q^e$ 的清分母删去，
+或把 $l=p$ 纳入该结论。
+
+\paragraph{VWin 的最终调用边界与剩余前件。}
+实际 WindowBoundOfLiteratureLevel
+由 HypothesesH' 取 LemmaK 与 ends0，
+再取得 CountII、CountIII，
+LinkedUnlE 的两个入口给
+CountI、CountV。
+其中 NumberU3U\_s 进入 CountI
+的 PropGK/CorGK 与 CountV
+的 hostNumberUE；NumberSp4Alt
+进入 Sp4 的非消失及刚性计数链，
+不能把两者均视为 Count 的
+局部代数消失推论。
+LinkedUnlE 另调用本轮接回的
+core\_alt\_bis，及实际模性、端点
+种子和扭乘/限制条件。
+HVCore.of\_four\_alt 再从
+Poitou--Tate、局部有限性与对偶、
+Ferrero--Washington、LemmaK
+取得 ThmBab 的常数族，
+固定 $C_t=401$，由 ThmBcFree
+与 CountZ 补齐 JointWinOfCounts。
+因此实际 VWin 的组合路径为
+PointHV、ThmHV、JointWin 401、
+VWin；第547--548章已有的
+窗口不等式只需复用。
+不得将 $401$ 改为自由参数，
+或把 LemmaK 的存在性替代其
+实际 uniform 条件。
+PublishedHypothesesFromPatching
+由 LiteratureRankNHypothesis
+与 DescWeak 组装 HypothesesH'；
+descU、galR、cohC 等字段来自
+不同的实际定理。
+源最终调用仍带 LiteratureRankNHypothesis，
+本轮未独立证明此整套文献假设，
+也未检查每个文献命题与源陈述
+是否逐项等价。
+下一步应优先核验该假设与
+最终 Row0b/RecTExists 接口、
+TopG 的统一性和 Theta/LinkDIVt，
+而不再重复上述范数、极化
+或有限谱标签计数。
