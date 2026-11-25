@@ -24812,3 +24812,291 @@ CountII/III 通过同一 hK 与 sp4In0。
 第一板块终端归约不重复。第211章反例保留。
 全稿编译、Lean 内核重放、终端公理和传递依赖、
 独立专家复核仍须分别验收；不声明无条件 GRH。
+
+
+\paragraph{ShaK 的秩计数、分圆扩域及指数运输（v0.255）。}
+继续从 LemmaK 的直接前件 ShaK 逆推，
+固定上游 \texttt{7cbf7a0}。
+只处理 SUpperOf、SLayer、SNum 与 BOdd 的实际调用，
+不重复 v0.254 的局部长度末端。
+
+\begin{proposition}\label{prop:sha-rank-fiber-548}
+设 $H,B$ 为 Abel 群，$q\ge1$ 且 $qB=0$，
+$H_{\rm tors}$ 有限，$J\le H$ 的整数秩至多 $r$。
+对任意同态 $f:H\to B$ 及有限集 $S\subset f(J)$，
+有
+\[
+ |S|\le q^r|H_{\rm tors}|.
+\]
+另设 $\beta:Y\to T$、$g:Y\to B$ 为 Abel 群同态，
+$T$ 有限。若 $g(\ker\beta)$ 的每个有限子集
+基数至多 $b$，则 $g(Y)$ 的每个有限子集
+基数至多 $b|T|$。
+\end{proposition}
+\begin{proof}
+为 $S$ 每个元素选取一个在 $J$ 内的原像，
+令 $J'$ 为这些有限个原像生成的子群。
+不要求 $J$ 或 $H$ 有限生成。
+由有限生成 Abel 群结构定理，
+$J'/J'_{\rm tors}$ 自由且秩 $s\le r$。
+选其基的提升 $v_1,\dots,v_s$。
+每个原像写成 $\sum_i a_iv_i+t$，
+其中 $t\in H_{\rm tors}$；
+应用 $f$ 后各系数只需模 $q$ 的代表，
+故最多 $q^s|H_{\rm tors}|\le q^r|H_{\rm tors}|$ 个值。
+第二断言对有限集 $S\subset g(Y)$ 逐点选原像 $y_s$，
+按 $\beta(y_s)$ 分组；每个非空组选择 $s_0$，
+平移 $s\mapsto s-s_0$ 单射入 $g(\ker\beta)$。
+每组至多 $b$ 个元素，组数至多 $|T|$。
+\end{proof}
+对应 RankCountAlt.rankCount 与 FibCount.fibCount。
+这避免将有限秩误当成有限生成，
+也不要求 $\beta$ 或 $g$ 单射、满射。
+
+\begin{proposition}\label{prop:sha-supper-548}
+沿源 SUpper 的记号，设 $k$ 为偶数，
+$k+1<r_2(L)$，$N=2(k+1)+4$，
+$q=\ell^\nu$，$\ell$ 为素数。
+假设整数群同调的稳定性、实际 BOdd 秩界、
+IsPrimFam $\Phi$ 的降同调及 ZVal 条件成立。
+则源有限值集
+\[
+ S\subset\{\ell^k\Phi_j(y):
+       j\ge0,\ y\in Z_{k+1}(GL_j(\mathcal O_L);\mathbb Z/q)\}
+\]
+满足
+\[
+ |S|\le q^{r_2(L)}\,tc(L,N,k)\,tc(L,N,k+1).
+\]
+\end{proposition}
+\begin{proof}
+选取所有有限个 $S$ 的原像，并取统一矩阵阶
+$n\ge N$，不小于全部原像的阶。
+源 SChain 的自然性与 IsPrimFam.stab
+将各原像稳定至 $GL_n$ 的循环链，
+值保持。令 $Y$ 为该阶模 $q$ 的 $(k+1)$ 次循环链群，
+$g(y)=\ell^k\Phi_n(y)$。
+使用经典系数短正合列
+$0\to\mathbb Z\xrightarrow{q}\mathbb Z
+\to\mathbb Z/q\to0$ 的 Bockstein 连接映射。
+在循环链层其值为
+$\beta(y)=[\partial\widetilde y/q]$，
+落在 $H_k(GL_n;\mathbb Z)[q]$。
+整数链群自由，故除 $q$ 后的链唯一，
+更换提升只改变一个边界；若 $\beta(y)=0$，
+则可从提升减去 $q$ 倍的一条链，
+使其成为整数循环链而模 $q$ 值不变。
+$k=0$ 时 bar 链的首个边界为零，同样可提升。
+这正是 BockAbs.bock 的接口，
+不是声称所有模 $q$ 循环链都能直接提升。
+
+由 Descend，$\Phi_n$ 在整数循环链上
+诱导 $\phi_n:H_{k+1}(GL_n;\mathbb Z)\to B$。
+原因是模约化保持边界，而 $\Phi_n$ 消去边界；
+稳定和块对角重复的性质也随自然性下降。
+故对 $y\in\ker\beta$，有某同调类 $x$ 使
+$g(y)=\ell^k\phi_n(x)$。
+令 $n_t=\ell^t n$，源 $z_0=x$、
+$z_{t+1}=\psi_*z_t-\ell^{t+2}\operatorname{stab}_*z_t$。
+IsPrimH 给
+\[
+ \phi_{n_t}(z_t)=
+ \ell^t\prod_{i=1}^t(1-\ell^i)\phi_n(x).
+\]
+积与 $\ell$ 互素（空积为1），故模 $q$
+可选一个整数逆元 $a$，同时适用于所有 $x$。
+于是 $g(y)=\phi_{n_k}(a z_k(x))$。
+这与 PhiZSeq.zVal 的有限几何级数逆元等价。
+包括 $\nu=0$ 时 $q=1$，此时 $B=0$，
+模 $q$ 的等式仍成立。
+
+BOdd 在 $H_{k+1}(GL_{n_k};\mathbb Z)$
+中给所有 $z_k(x)$ 生成的子群秩至多 $r_2(L)$。
+实际 TorsStab 在 $n,n_k\ge N$ 分别识别
+两度同调的挠子群基数为 $tc(L,N,k)$、
+$tc(L,N,k+1)$；它来自稳定范围内逐阶同调同构
+及基准挠子群有限性。
+对 $\ker\beta$ 应用命题\ref{prop:sha-rank-fiber-548}
+第一部分，再对 $\beta$ 应用第二部分，即得结论。
+\end{proof}
+对应 SUpperOf.selmer\_upper\_bound\_of\_inputs。
+实际调用 torsStab、descend、zVal、rankCount、
+bock、fibCount；本命题消费而不假定已验收的
+KStability.kStability、KT.tors\_le 和 BOdd。
+此计数上界不需要整群同调有限生成，
+也不能将两个不同次数的 tc 混为同一个。
+
+\paragraph{BOdd 的真实秩源。}
+Bridge.bOdd\_zk 先逐层识别 ZK.lev 与 KB.lev，
+再以异质等式识别 zSeq（递推系数为 $\ell^{t+2}$），
+最后调用 FinalOdd.bStarOdd。
+其实际输入为 sChain、sSep'、sBridge、sStab，
+由 sPrime、sHecke、sHt、sPU、sMom、sWhit、sCen、
+sGap、sLoc、sMean、sInv 组合的 sSurj，
+及由 sChain、sEv、sPsi、sStokes 组合的 sWtOdd。
+OddSpanRank/SBStarOddOf 的证明不是直接援引
+Borel 的稳定秩结论：先用同调桥 $\theta$、
+实循环链张成空间 $C$ 与复位周期映射 $T$，
+证明 $\ker T\subseteq\ker\theta$。
+若成立，则 $\theta$ 因子分解经 $C/\ker T$，
+所以 $\dim_{\mathbb R}\operatorname{im}\theta\le r_2(L)$。
+源 rank\_span\_le 用 $\mathbb R$ 在 $\mathbb Z$ 上平坦性，
+将整数线性独立族送入张量积，
+故得到整数秩界；这是经典平坦性及秩的直接应用。
+真正困难的是核包含：若非边界，则稳定后仍非边界，
+由 hSep 取分离泛函，再由 hSurj 取得 $\omega$，
+hWt 分解为复位周期及权 $j=2,\dots,k+1$ 的项；
+$z_k$ 在权 $j$ 上的乘子含
+$\prod_{i=2}^{k+1}(\ell^j-\ell^i)$，
+故该项消失。复位周期为零时与分离矛盾。
+$\ell=1$ 的一般 BOdd 接口仍有效（$k=0$ 空积，
+$k>0$ 对应乘子为零）。此处不把源 hSep、
+hSurj、hWt 的实际存在性当成已验收，
+后续须追踪这些证明体及其文献条件。
+
+\begin{proposition}\label{prop:sha-layer-548}
+设 $\ell$ 为素数，$E\ge1$，
+$L$ 含源 HasMuQ 要求的原始单位根
+（$\ell$ 奇时为 $\ell$ 次，$\ell=2$ 时为4次）。
+令 $c_0$ 为 $L$ 内最大 $\ell$ 幂单位根指数，
+$m=\lceil\log_\ell(4E+4)\rceil$，
+取源分圆层 $L'=L(\mu_{\ell^{c_0+m}})$，
+设其相对次数 $d=\ell^m$，并记
+$n=[L:\mathbb Q]$、$n'=dn$、
+$D=|\operatorname{disc}L|$、$D'=|\operatorname{disc}L'|$。
+若 $c$ 为 $L'$ 内最大 $\ell$ 幂单位根指数，
+则
+\[
+ \begin{gathered}
+  d\le(n+1)(4E+4),\qquad
+  2E+1<\ell^c,\qquad 2E+1<r_2(L'),\\
+  \ell^c\le2n',\qquad
+  D'\le D^d(\ell^c)^{n'} .
+ \end{gathered}
+\]
+若实际 Sha 识别对同一模上的自同态 $A$
+给出 $\operatorname{shaInv}(L,\ell,E)
+=\operatorname{length}\operatorname{coker}(A-I)$、
+$\operatorname{shaInv}(L',\ell,E)
+=\operatorname{length}\operatorname{coker}(A^d-I)$，
+则前者不超过后者（允许扩展长度为无穷）。
+\end{proposition}
+\begin{proof}
+经典分圆次数公式给 $\ell\le n+1$
+（$\ell=2$ 直接），以及
+$\varphi(\ell^c)=\ell^c(1-1/\ell)\le n'$，
+故 $\ell^c\le2n'$。
+由上整对数定义 $4E+4\le d\le\ell(4E+4)$，
+且 $c\ge c_0+m$。因 $L'$ 含非实单位根，
+是全虚数域，$r_2(L')=n'/2\ge d/2\ge2E+2$。
+所有严格不等号均保留。
+
+置 $N_0=\ell^{c_0+m}$，$z$ 为生成扩域的原始
+$N_0$ 次单位根，$f$ 为其在 $L$ 上的首一极小多项式。
+由整闭性 $f,g\in\mathcal O_L[X]$，
+其中 $X^{N_0}-1=fg$。
+在 $z$ 处求导并乘 $z$，得
+$N_0=zf'(z)g(z)$。
+直接使用经典 different 导数包含定理
+$f'(z)\in\mathfrak D_{L'/L}$，
+因此 $(N_0)\subseteq\mathfrak D_{L'/L}$。
+理想范数反向单调，结合判别式塔公式
+$D'=D^d N_{L'/\mathbb Q}(\mathfrak D_{L'/L})$，
+得到 $D'\le D^d N_0^{n'}\le D^d(\ell^c)^{n'}$。
+不要求 $\mathcal O_{L'}=\mathcal O_L[z]$。
+
+最后 $A^d-I=(A-I)\sum_{i=0}^{d-1}A^i$，
+故 $\operatorname{im}(A^d-I)\subseteq
+\operatorname{im}(A-I)$，余核间有自然满射
+$\operatorname{coker}(A^d-I)\twoheadrightarrow
+\operatorname{coker}(A-I)$。
+扩展长度在满射下不增，得到所求。
+\end{proof}
+对应 SLayerCut.goal\_of、disc\_cyc、sha\_le、
+Rootdeg.rootdeg。实际 $d=\ell^m$ 由 layerUniq
+与 layF 的层次数识别提供，不从任意扩域得到。
+ExistsDescends.step0 的共同算子
+$A=\operatorname{xTw}(\ell,\ell,\top,E,\gamma)$
+须固定同一绝对 Galois 群、同一 $\gamma$。
+exists\_descends 实际取 genGal，
+经 layerGen、desc、shaDGen、cokerDual
+及 shaLen\_eq\_shaInv 取得同一算子余核识别；
+这些关键下降及对偶输入尚未独立验收。
+本命题没有将任意扩域的 Sha 单调性作为经典事实。
+
+\begin{proposition}\label{prop:sha-num-transport-548}
+沿上一命题的数值条件，记 $u=2En'$、
+$Y=\log(2D')$、$x=2En$、$Z=\log(2D)$，
+并假设源 SFew、SCount、SSha、STors 实际给出
+有限整数 $s'\ge\operatorname{shaInv}(L,\ell,E)$，
+以及
+\[
+ s'\log\ell\le 2\exp(u^{C_0}Y)+P,\qquad
+ P\le u^9Y.
+\]
+其中 $C_0$ 先于域、素数、$E$ 固定。
+则
+\[
+ \operatorname{shaInv}(L,\ell,E)\log\ell
+ \le K_{5(\max(C_0,9)+2)+11}(E,n,D).
+\]
+\end{proposition}
+\begin{proof}
+令 $a=\max(C_0,9)$、$A=u^aY\ge1$。
+因 $u\ge2$、$Y\ge1/2$，
+$2\exp(u^{C_0}Y)+P\le2e^A+A\le e^{4A}$；
+末式由 $e^{3A}\ge1+3A$ 和 $A\ge1$ 得到。
+又 $4A\le u^{a+2}Y$，于是
+$s'\log\ell\le K_{a+2}(E,n',D')$。
+
+由 $d\le(n+1)(4E+4)\le16En=8x$，
+有 $n'\le4x^2$，且
+$2En'\le8x^2\le x^5$。
+设 $w=\ell^c\le2n'\le8x^2$。
+判别式界给
+\[
+ Y\le \log2+d\log D+n'\log w
+ \le (1+8x+64x^4)Z
+ \le 73x^4 Z\le x^{11}Z ,
+\]
+其中 $\log w\le w$、$Z\ge1/2$、$x^7\ge128$。
+故 $u^{a+2}Y\le x^{5(a+2)+11}Z$。
+对已有限的 $\operatorname{shaInv}(L,\ell,E)$
+使用单调性和 $\log\ell>0$ 即得结论。
+\end{proof}
+对应 NumThree.num\_three、num\_down。
+源实际设 $k=E-1$，两个挠群因子为
+$T_1=tc(L',4E+6,2E+1)$、
+$T_2=tc(L',4E+6,2E)$。
+SFew、SCount 的共同因子
+$(\ell^\nu)^{r_2(L')}>0$ 可消去；
+SSha 给 $\ell^{s'}\le T_1T_2\ell^X$，
+故先得到 $T_1,T_2>0$ 再取对数。
+记 $b=2E+(2E+1)(c+2E+1)$、
+$v=v_\ell(E)$、$g=\operatorname{gens}(L')$，
+$X=(b+v)g+c+v$，$P=X\log\ell$。
+源 gens\_le 给 $g\le u+2uY+2$，
+又 $b\le u+2u^2$、$c,v,\log\ell\le u$。
+因为 $u\ge2$、$Y\ge1/2$，有
+$b+v\le3u^2$、$g\le6uY$、$c+v\le4uY$，
+所以 $P\le19u^4Y\le u^9Y$，
+复现 num\_poly，不需改变源指数。
+STors 在同一个 $C_0$ 下同时控制两项。
+实际 SFew、SCount、SSha、gens\_le 的类数界、
+STors 的挠群上界及 Sha 余核识别仍待独立验收。
+若 STors 的真实指数24成立，则
+$C_{\rm Sha}=5(24+2)+11=141$，
+v0.254 的 $C_K=150$ 可作为该条件链的显式指数，
+不表示已无条件获得 LemmaK，更不表示已取得 VWin。
+
+\paragraph{验收边界。}
+第四板块本轮收束 SUpper 的条件计数与
+SLayer/SNum 的代数、数值运输；
+BOdd 的真实困难已缩至周期分离与权分解。
+第二、三、五板块不以此替代自身真实见证，
+第一板块保持终端归约。
+后续仅追 SFew/SSha、BOdd 的实际周期输入、
+同一算子的下降及终端算术几何供给。
+第211章反例保留；整本编译、Lean 内核及公理闭包、
+证明项传递依赖和专家复核尚待验收。
+不声明无条件 GRH。
