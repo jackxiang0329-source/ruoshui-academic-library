@@ -6011,3 +6011,305 @@ ReductionTau 的连续正性、ClassFin 等义务。
 I 逻辑归约保持完成，II--V 仍未整体闭合，
 未完成独立 H 证明、Lean 内核重放及第211章
 证明项隔离。
+
+\section{HHX 的有限检测与 IotaKer 的商空间消核}
+\label{sec:hhx-iotaker-708}
+固定源 7cbf7a0。本节只处理 FinXHolds 直接需要的
+RowsFinDim 与 IotaKer；承接前节的 FoldOK、InHH，
+不重复一般自守形式理论。
+以下检测核 $\varphi=\mathrm{phK}$ 与原种子再生核
+$X.ph$ 不可混为一谈；前者包含有限位平均。
+实际调用在 AutomorphicFormsFiniteDimensional、
+RowsFinDimOf、FiniteDimensionalFromLinearForms，
+以及 IotaKerHolds、IotaKerCore 中。
+
+\begin{theorem}\label{thm:hhx-compact-detection-708}
+设 $G$ 为第二可数局部紧 Hausdorff 群，
+$\mu$ 为双侧 Haar 测度，$\Gamma$ 为可数离散子群，
+$D$ 为源指定基本域（允许几乎处处不交）。
+令 $O\subset G$ 开闭，$\varphi\in L^1(G)$
+在 $O$ 外为零。定义
+$T_\theta h(x)=\int\theta(y)h(xy)d\mu(y)$。
+考虑有界连续、左 $\Gamma$ 不变且
+$T_\varphi h=h$ 的函数 $h$。
+假定源 CuspAt 覆盖条件：每个单位邻域 $U$
+有紧集 $C$，对任意 $x$，或者 $\Gamma x$ 与 $C$
+相交，或者有概率测度 $\nu_x$，
+$x^{-1}mx\in U$ 对 $\nu_x$ 几乎处处成立，
+且对上述每个 $h$ 与每个 $z\in O$ 有
+$\int h(mxz)d\nu_x(m)=0$。
+则存在同一个 $\alpha\in C_c(G)$ 和有限点集
+$p_1,\ldots,p_m$，使
+\[
+ \forall h,\quad \|h\|_{L^2(D)}<\infty,\quad
+ T_\alpha h(p_i)=0\ (1\le i\le m)
+ \ \Longrightarrow\ [h]=0\ \text{于 }L^2(D).
+\]
+这是实际 Core 的 Detects 接口。
+\end{theorem}
+\begin{proof}
+直接引用 Radon Haar 测度下 $C_c$ 在 $L^1$ 中稠密，
+再乘 $\mathbf1_O$（$O$ 开闭），选支撑于 $O$
+的 $\alpha$，$\|\varphi-\alpha\|_1\le1/8$。
+固定含单位的紧邻域 $V$，置
+$B=V\operatorname{supp}\alpha$，则对任意 $\epsilon>0$
+可取单位邻域 $U\subset V$，使
+$|\alpha(u^{-1}y)-\alpha(y)|\le\epsilon$ 对所有
+$u\in U,y\in G$ 成立，且差在 $B$ 外为零。
+这由紧集上的联合连续性和有限子覆盖得出。
+先选 $\epsilon\mu(B)\le1/8$，再选对应 $U,C$。
+记 $Z=\Gamma C$，$S=\int_D |h|^2$。
+基本域展开给 $\mu(D\cap Z)\le\mu(C)$；
+证明是将 $\mathbf1_Z$ 用 $\sum_{\gamma}
+\mathbf1_C(\gamma x)$ 控制并积分。
+对紧集 $K$，同一展开及左不变性给
+\[
+ \int_K |h|^2\le
+ |\Gamma\cap KK^{-1}|S,\qquad
+ (\int_K|h|)^2\le
+ \mu(K)|\Gamma\cap KK^{-1}|S .
+\]
+若某轨道与 $K$ 相交，固定其中一点，
+所有交点对应的群元素之比位于 $KK^{-1}$；
+故乘重不超过上述有限数。
+这一步不需要基本域本身紧。
+
+记 $h_\alpha=T_\alpha h$。
+若 $x\notin Z$，CuspAt 与 $\operatorname{supp}\alpha
+\subset O$ 给 $\int h_\alpha(mx)d\nu_x(m)=0$。
+由于 $h$ 有界、$\alpha\in L^1$，Fubini 合法。
+令 $u=x^{-1}mx$；左 Haar 换元得
+\[
+ |h_\alpha(mx)-h_\alpha(x)|
+ \le \epsilon\int_B |h(xy)|d\mu(y).
+\]
+概率平均后仍为同一界。
+若 $x\in C$，另取任意 $\eta>0$，
+以更小的单位邻域 $U'$ 控制
+$|\alpha(v^{-1}y)-\alpha(y)|$，
+并使其一致界 $d$ 满足
+$d^2\mu(CB)|\Gamma\cap(CB)(CB)^{-1}|\le\eta$；
+差仍支撑于原 $B$。由紧性取有限 $p_i\in C$
+覆盖 $C\subset\bigcup_i p_i U'$。
+若 $h_\alpha(p_i)=0$，则
+$|h_\alpha(x)|^2\le\eta S$ 对 $x\in C$ 成立，
+由左不变性延伸至 $Z$。
+取 $\eta\mu(C)\le1/8$（空 $C$ 时不需检测点）。
+整个有限点集不依赖于 $h$。
+
+记 $\theta_1=|\varphi-\alpha|$，
+$\theta_2=\epsilon\mathbf1_B$，
+$r_i(x)=(T_{\theta_i}|h|(x))^2$。
+在商上由双侧 Haar 的右平移保测性，
+直接引用 Minkowski 积分不等式（或加权
+Cauchy--Schwarz 与 Tonelli）得 Young 界
+$\int_D r_i\le\|\theta_i\|_1^2 S\le S/64$。
+$h=h_\alpha+T_{\varphi-\alpha}h$，
+按近区、远区的两种界有
+\[
+ |h(x)|^2\le2(\eta S\mathbf1_Z(x)+r_1(x)+r_2(x)).
+\]
+在 $D$ 积分，$S$ 有限，故
+$S\le 2(1/8+1/64+1/64)S=5S/16$，
+只能 $S=0$。
+所有常数的选取顺序与源
+discrete\_series\_bound\_of\_inputs 一致；
+尤其不能先选依赖于未知 $h$ 的紧集或采样点。
+\end{proof}
+
+\begin{corollary}\label{cor:hhx-finite-rank-detection-708}
+在前一定理的条件下，设 $H_0$ 是所有此类
+且 $L^2(D)$ 的实际函数空间，$r:H_0\to L^2(D)$
+为取等价类的线性映射。则
+$\dim r(H_0)\le m$，且 $r(H_0)$ 已闭。
+若源算子 $R_e R_{\rm ph}$ 的像包含于
+$\overline{r(H_0)}$，则 HHX 有限维。
+\end{corollary}
+\begin{proof}
+令 $\ell:H_0\to\mathbb C^m$，
+$\ell(h)=(T_\alpha h(p_i))_i$。
+Detects 给 $\ker\ell\subseteq\ker r$，
+故 $r$ 经 $H_0/\ker\ell\simeq\operatorname{im}\ell$
+分解，像维数不超过 $m$。
+有限维子空间闭；HHX 为两个算子的公共
+不动点子空间，其中每个 $w$ 满足
+$R_eR_{\rm ph}w=w$，故为该像的子空间。
+无须把点取值定义在任意 $L^2$ 等价类上。
+
+解释源 RowsFinDimOf 的实际像包含：
+取 $\phi=X.ph$、$e=X.B.e$，
+$\varphi_0(g)=\phi(g_\infty)e(g_f)$。
+有限位核的左稳定子在 $K_{\rm set}$ 中为紧开
+$K_p$：由局部常值性在紧 $K_{\rm set}$ 上
+对左平移统一取单位邻域；在其外，两项均为零。
+取 $\varphi(g)=\phi(g_\infty)
+\mathbf1_{K_p}(g_f)/\mu_f(K_p)$。
+源 Schur 正交与 $\phi*\phi=\phi$、
+$e$ 的左 $K_p$ 不变性给
+$\varphi*\varphi_0=\varphi_0$。
+对有界可测的左 $\Gamma$ 不变代表 $s$，
+$h=T_{\varphi_0}s$ 有界且连续，
+连续性由 $L^1$ 左平移连续性及 $s$ 有界得到；
+即使 $s$ 仅对每个 $\gamma$ 几乎处处不变，
+左 Haar 换元也给 $h$ 逐点不变。
+Fubini 与核恒等式给 $T_\varphi h=h$。
+源 ConvRep 将任意本质有界 $L^2(D)$ 向量的
+像识别为此类 $h$：可测代表 $s$ 由基本域截断并
+作可测选代表延拓；弱积分规范的识别见
+定理 \ref{thm:pser-convolution-inhh-708}。
+有界 $L^2$ 向量稠密，$R_eR_{\rm ph}$ 有界，
+故全像在上述有限维闭包内。
+此处必须保留源实际 $Rph$、$Re$ 的弱积分定义、
+局部正式度与 $L^1$ 供给，
+不以一般紧算子名义替代核再生。
+\end{proof}
+对应 FiniteDimensionalFromLinearForms 的
+finite\_dimensional\_from\_linear\_forms、
+representation\_of\_convolution 及
+RowsFinDimOf.rowsFinDim\_of。
+有限维商与闭性为经典线性/泛函分析，直接引用。
+
+\begin{proposition}\label{prop:cusp-adel-transfer-708}
+在源实际有限双陪集分类
+$G_f=\bigcup_j\Gamma_f s_jK_p$、
+CongK 与 CuspInf 输入下，
+CuspAdel 成立，且使用同一个
+$\varphi=\phi\otimes\mathbf1_{K_p}/\mu_f(K_p)$。
+\end{proposition}
+\begin{proof}
+对给定 adelic 单位邻域 $U$，令
+$U_\infty=\{g:(g,1)\in U\}$。
+有限个 $s_j$ 各取实际 CongK 水平 $M_j$，
+使每个 $\gamma_\infty\in\mathrm{GamSet}(M_j)$
+有有理提升 $(\gamma_\infty,\gamma_f)$，
+$s_j^{-1}\gamma_fs_j\in K_p$。
+由 CuspInf 对同一 $\phi,U_\infty$ 给紧 $C_j$。
+令 $C=\bigcup_j C_j\times s_jK_p$。
+写 $x=\gamma_0(y,s_jk)$，$\gamma_0\in\Gamma$。
+若 $y$ 的相应算术轨道进入 $C_j$，
+上述提升把 $x$ 的全局轨道送入 $C$。
+否则取 CuspInf 的概率测度 $\nu$，
+经 $m\mapsto\gamma_0(m,1)\gamma_0^{-1}$ 推前。
+共轭给 $x^{-1}\gamma_0(m,1)\gamma_0^{-1}x
+=(y^{-1}my,1)\in U$ 几乎处处。
+对任一 $\varphi$ 再生的有界连续左不变函数 $h$，
+归一化的 $K_p$ 平均保证右 $K_p$ 不变；
+函数 $g\mapsto h(g,s_j)$ 遂对 $\mathrm{GamSet}(M_j)$
+左不变，并由乘积积分得到 $\phi$ 的再生式。
+若 $z=(z_\infty,z_f)\in O$，
+$z_f\in K_p$，故
+$\int h(\gamma_0(m,1)\gamma_0^{-1}xz)d\nu(m)
+=\int h(myz_\infty,s_j)d\nu(m)=0$。
+这恰是 CuspAt，且概率测度不依赖于 $h$ 或 $z$。
+\end{proof}
+对应 PBAdel.adelic\_cusp\_of\_infinite\_cusp。
+其 CuspInf 的实际来源为
+CuspidalAtInfinityOf.cuspidal\_at\_infinity\_of：
+GeoInf 给短有理各向同性空间与小共轭覆盖，
+Avg 给幺幂商概率平均，Sel 消去该平均；
+实际 GeoInf 调用 successive minima gap、CovSpan、
+CovPerp、Mahler、NCover，不能只引用
+Mahler 紧性而跳过所有统一条件。
+下一步优先核查 GeoInf 与 Sel 的具体实位运输。
+因此 HHX 有限维性的分析传递已重构，
+但真实 CuspInf 供给及格、拓扑识别仍为前提。
+
+\begin{theorem}\label{thm:iotaker-quotient-cancel-708}
+在源同一个 $D,X,Y,u,u'$ 以及同一对格
+$\Lambda,\Lambda'$ 下，设 $s_i,t_i$ 为实际 TT，
+$\ell_i=s_i.\mathrm{lin}$，有源分解
+$t_i.\mathrm{lin}=n_i m_i\ell_i c_i$，$i=1,2$。
+$n_i,m_i$ 属源各自旗标的 NLam；
+$c_i$ 为保 $\Lambda'$ 且固定目标旗标向量
+$e_a,z$ 的 Hermitian 自同构。
+假定源 NeatKu、IotaRepC 及
+ActMass 的两个实际 GamL 双射、旗标运输。
+若
+$\iota(s_1)=\iota(s_2)$ 且 $\iota(t_1)=\iota(t_2)$，
+则
+\[
+ (c_2c_1^{-1})x-x\in U'
+ \quad (x\in(U')^\perp),\qquad U'=(X.Fu\,u').X.
+\]
+该结论为 IotaKer，等价于 $c_2c_1^{-1}$
+在 $(U')^\perp/U'$ 的诱导作用为恒等。
+不宣称 $c_2=c_1$ 在整个 $V$ 上成立。
+\end{theorem}
+\begin{proof}
+由源 nlam\_frame 的格旗标运输，
+$\nu_i=\ell_i^{-1}m_i\ell_i$ 属目标 NLam，
+故 $t_i.\mathrm{lin}=n_i\ell_i\nu_i c_i$。
+固定同一个 $q=\Lambda'$。
+由 gamL\_autLz\_bij 的满射，
+存在 $g_i\in\mathrm{GamL}(q)$，
+令 $G_i=\mathrm{isoG}(g_i)$，则 $c_i,G_i$
+在 $(U')^\perp/U'$ 上诱导相同作用。
+源 nlam\_of\_sub（两者保格、固定 $e,z$、
+商上相同）给 $c_i^{-1}G_i\in\mathrm{NLam}$。
+取 $\gamma_i=g_i^{-1}$，由共轭后的保格条件
+其仍属同一个 GamL，且 $\mathrm{isoG}(\gamma_i)=G_i^{-1}$。
+由于目标自同构正规化 NLam，
+\[
+ n_i\ell_i\nu_i c_i
+ =n_i(\ell_iG_i)
+       (G_i^{-1}\nu_iG_i)(c_i^{-1}G_i)^{-1}.
+\]
+右端末两因子均在目标 NLam，
+而源 act 对 $\gamma_i$ 的代表为
+$\ell_i\,\mathrm{isoG}(\gamma_i)^{-1}=\ell_i G_i$。
+因此在实际双边等价类中 $t_i=\mathrm{act}(q,\gamma_i,s_i)$。
+此外 $c_i x-G_i x\in U'$ 对 $x\in(U')^\perp$。
+
+源 IotaRepC 确保 $\iota$ 与双边 NLam 代表无关；
+具体在 AmpIota 取同一对列基，变换
+$k(q)=a k(p)a'$，由全有限位旗标同余
+（复用命题 \ref{prop:fold-level-global-character-708}
+中的参考向量同余部分及实际 Good 识别），
+$bw$ 的差模水平落在参考 $e^0$ 张成，
+以 $bw^d$ 配对后残差 Levi 为单位；
+故 $\mathrm{levi}(a)=\mathrm{levi}(a')=1$。
+由源 Good 上 levi 的乘法及逆性质，
+ToTermAct.iota\_act 给
+$\iota(t_i)=\iota(s_i)\lambda_q(\gamma_i)^{-1}$，
+其中 $\lambda_q=\mathrm{levi}\circ k_B$。
+两次等值假设及群消去推出
+$\lambda_q(\gamma_1)=\lambda_q(\gamma_2)$。
+源 gamL\_levi\_bij 的单射性正是 NeatKu 的用途：
+相等 Levi 给相对列差 Levi 为1，
+由 mem\_level\_of\_unitriangular 给该差在水平，
+colD\_ku 给稳定子条件，NeatKu 迫使
+$\gamma_1^{-1}\gamma_2=1$。
+故 $\gamma_1=\gamma_2$，$G_1=G_2$。
+将两商同余相减，再取 $y=c_1^{-1}x$；
+$c_1$ 保 $U'$ 及其正交空间，故
+\[
+ (c_2c_1^{-1})x-x
+ =(c_2y-G_1y)-(c_1y-G_1y)\in U'.
+\]
+\end{proof}
+以上对应 IotaKerCore.act\_of\_dec、iotaKer\_core。
+后续 XLeSpanEXLam.pair\_step 将
+$\tau=\ell_1(c_2c_1^{-1})\ell_1^{-1}$
+在第一框架的正交商上作用平凡，
+并以
+$t_2.lin\,t_1.lin^{-1}
+=n_2m_2(\ell_2\ell_1^{-1})\tau m_1^{-1}n_1^{-1}$
+传给 Th\_move 与 scal\_move。
+再对两组 term 等值交换方向，得
+$s0T$ 相同且 liftScalar 双向等价（PairIndep）。
+必须保留真实 IsLift、Xsp 与 XLam 张成等条件，
+而非从商上恒等直接断言完整 PairIndep。
+本轮已重构 IotaKer 的群作用消去本身，
+实际两个 GamL 双射的满射构造、NeatKu、
+Good 及旗标运输仍需与固定源严格对应。
+
+\paragraph{验收边界。}
+本节将 HHX 的剩余任务收缩到实际
+GeoInf/CuspInf（及实际有限类数、格识别）
+和 FinXC 所需其余正性、有限纤维接口；
+IotaKer 的代数传递已写明但未独立验证其全部供给。
+不新增文件或编号章，不再重证已完成的
+Schur、Young、Fubini、有限维商等经典理论。
+第548章的 I 逻辑归约不变；II、V 推进，
+III、IV 未整体闭合；H 尚非本稿的无条件定理。
+未进行完整 Lean 内核重放及第211章证明项隔离。
