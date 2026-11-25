@@ -2261,3 +2261,47 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 实际全文或关键段落读取。经典伪特征恢复、Artin--Wedderburn、有限扩张完备性直接引用。下一轮优先实际 DivAll 的降维、CongFinOdd 的 toPolyX 与 StepSt、ClosedPhi/closedAtL；复用本轮统一逼近，不重复其一般理论。I 仅逻辑归约完成，II--V 未整体闭合，H 未由中文稿无条件证明；未做独立 Lean 重放及第211章证明项隔离。
 
 编译本轮实际容器 `command -v xelatex; command -v latexmk; ls -la /mnt/data; timeout 8 git ls-remote ...`：两工具存在，/mnt/data 无工程，GitHub DNS 失败退出128。未完成全工程编译或 PDF/log 推送；工作流、原定时配置未改。
+
+## v0.176 — DivAll 几何降维谱判定、ClosedAtL 与 ClosedPhi（2026-11-25）
+
+基线 `3faf42743ad4723d700ff06fecc88ed6e1dcc8f4`。承接第548章 v0.175，原 chapters/541_548_arithmetic_counts_simultaneous_window.tex 回填六项证明及非标准结构切口。正文 [ff89b62](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ff89b627b391e4fc118bf8e7d998274906637695)，blob `8a26a13248ad91be47976c0ef3cff9f56a096d93`，新增7705字符，原8编号章、79个唯一标签；不新增文件或编号章。
+
+- prop:div-lie-specialize-548：在有限矩阵及特征值变量的环中取原 K' 点求值核 I，素理想；全部非空不交 A,B 的 IsLac 线性式之积 G 不在 radical I。直接引用 Hilbert 零点定理，取 K 点使 I 全部关系保持且 G≠0。单位处方向导数及特征多项式根关系均属于 I，保持真实 InLieZar 与 IsLac。不是仅要求谱互异，亦不是任意 K' 结构下降。
+- prop:div-minpoly-closed-548：I,M,…,M^n 的矩阵元列相关由全 (n+1) 阶子式为零刻画，矩阵元连续及 Hausdorff 给闭性，故稠密子集的最小多项式次数上界传递至全群。任意选取的 P(s) 不要求连续。
+- thm:div-spectrum-pin-548：首一 a 次 Q 湮灭 a 阶 M，若 charpoly 可分则根互异且次数相同，得到相等；若 GenericMul 型根多重集唯一乘积及 det M 给定，则根支撑、大小和乘积共同确定 charpoly，允许重根和非对角化。反例 M=I_2,Q=(T−1)(T−2) 表明仅有湮灭性与次数不足。
+- DivWCoreLac 实际结构：PDivSet 的 SenWLac/LacBridge 供给 X 与 IsLac，稠密湮灭 P 及 det 角色。GoalHolds 的十三个 intersectionNumber_baseChange 声明实际类型为 SpecLie/DegAll/Struct/Key/BigCorner/Semis/MatrixUnits2/Rep/DenseAlg/FinSub/FinDense/FinPoly/FinEmbed，并非经典交数基变换。核对 FinSpecLie、FinKey、FinDegAll、FinFinPoly、FinFinEmbed 及真实 plus_of。前两项已有短证；Struct/Key/BigCorner/Rep 等非标准结构尚待验收。后半段用谱判定与稠密连续延拓；FinEmbed 的 sum T'_j T_j=1 给堆叠交织矩阵满秩，输出 Covers，不从 Inside 直接推出 Covers。
+- prop:div-unique-common-548：同一 E,l,iota,a,d,U,psi 的两个实际 IsDivRep，合并有限坏集及两个开稠密集，DenseUs 与逆元同胚给稠密相同谱。连续迹及经典 Brauer–Nesbitt 得同构，常数项两个 (-1)^a 相消及 DetFrob 得全群 det=psi。PDivOne 先由 VBase/ESAt、DetFrob 给 DivSet 输入，再通过 Inside 传惯性核与湮灭；DivAll 以同构唯一性将任意包的 Inside/Covers 传至同一个 r，供给 FrobEig、PhiSeed、JumpCondition/SubLoc。未独立构造 r；不从全局半单性推局部半单性。
+- prop:hodge-power-sums-548：特征零、z 非单位根，幂和 m=0 确定大小 a，Newton 恒等式 m=1,…,a 确定根多重集，整数指数单射恢复全部 Hodge 重数。ClosedAtL 的真实 jl、jE、J'(tau)=J(tau jE)、cover_exists/pull、有限域模型及任意 LL' 扩域，保留每个诱导嵌入；ClosedOfCover 的有界跳跃、BK 层 frame 与极限格 F0、reads、晶体性及有界交织误差 Bd*l^(-n)、trace_pow_eq_along_latticeTowerCover 仍是待验收的实际输入，不能以幂和短证替代。
+- prop:closedphi-powtr-548：三角化给 phiSum(W,sigma,n)=tr W(sigma^n)，包括 n=0、保重数；固定 n 用 JointApprox 的同一系数取 j=n 的误差，经原族晶体⇒半稳定及真实 ClosedTr 得目标等式。ClosedTr 的 CoverJ/FrEx/OpEx2/FixOf/Tie2/TrLim 以及有符号次数正负部分构造保留，尚未无条件验收。
+
+### 固定上游实际读取（相对于 src）
+
+| 路径 | blob |
+|---|---|
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PhiOfDivOf.lean | db82432f63ea9e9c968346b2718ba06056d239bd |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PDivOne.lean | 0be4cbe9c162097c380c15ca11c823e62890c4e5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PDivUniq.lean | 62c8f40c12e553ac59ee3934426061e5c32d6b37 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PRootPin.lean | 28ed93016c22e3465ff12e6dc85bd8d1696b4107 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PDivSet.lean | 31288fb6aa956a7f1b0564c455429cbd647a4bd5 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PDivDet.lean | e35fa00dddb06f2920f7cae48e4acca230029417 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/ZetaCharacterDivisibility/PGenPin.lean | a044a35750c4da3fe98ef9fda66c501460a90130 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/ClosedPhiHolds.lean | ceb6d1b66e94ecd6d8e2522b1c7daa55d079fa34 |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/ClosedPhiOfClosedTr.lean | 2108ef705af4162e5c4b7bd1e246e51892cdb27d |
+| Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ClosedPhiFunctoriality/PowTrHolds.lean | 6ab5afb9ddf23fba21beee0bec80323aa48b15eb |
+| Development/AbelianVarietyTheory/Proofs/SatakeParameters/ClosedAtL.lean | e753f7049a19140753f09ed6a428852c55c8ae63 |
+| Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ClosedOfCover.lean | 75f051622de0fdbd68c7fd282ebc5073aa53c3d4 |
+| Development/WeilBound/CoreStatements/PadicHodgeComparison/CocharacterLieDivisors/DivWCoreLacUseType.lean | a0a538d990d60e10576c051524f821aa2c276eb6 |
+| Development/EtaleCohomology/DivisorCycles/GoalHolds.lean | b4a50ae76f688137880567e8d829c7c469b2b8d7 |
+| Development/EtaleCohomology/DivisorCycles/Imports.lean | 85178adf6b9ae6a3faa0579ac11762ad78d11e5e |
+| Development/EtaleCohomology/DivisorCycles/DivPlus.lean | 53039694fe762dba92ed71151596bec89434e13a |
+| Development/EtaleCohomology/DivisorCycles/FinSpecLie.lean | 960f70160227139fe0fb30b5dc9b71bfba1c0b0b |
+| Development/EtaleCohomology/DivisorCycles/FinKey.lean | 75adcf271757c1e930a795b4e47abc38a6c8ad29 |
+| Development/EtaleCohomology/DivisorCycles/FinFinEmbed.lean | ec56c49abb7102da7d8b06d7ec0aeb5967f58770 |
+| Development/EtaleCohomology/DivisorCycles/SpecLiePf.lean | 2acda69b83f1e34a44f1858bc5e2a42872135ca0 |
+| Development/EtaleCohomology/DivisorCycles/FinDegAll.lean | 2b0371c072166f1ca13a0e529189f6eb5d50201e |
+| Development/EtaleCohomology/DivisorCycles/SpecPtPf.lean | b1321429f0da984cf66c46a61ec2a2f1a57e816d |
+| Development/EtaleCohomology/DivisorCycles/FinFinPoly.lean | bfe814fcbe7b493940024eae6a1ab45f0c86df2c |
+
+以上 23 个文件实际读取全文或关键段落。下一轮优先 Struct/Key 的真实结构论证、BK 极限格与 ClosedTr 算子，优先排查可能的错误或循环依赖，不重复本节经典代数。I 仅逻辑归约完成，II--V 尚未整体闭合，H 未由中文稿无条件证明。独立 Lean 内核重放、第211章证明项隔离未执行。
+
+编译：本轮实际容器检测 /usr/bin/xelatex、/usr/bin/latexmk 存在，/mnt/data 无工程，git ls-remote 本仓库 DNS 失败退出128。没有完成全工程 PDF/log 编译或推送。未修改现有工作流及原定时配置。
