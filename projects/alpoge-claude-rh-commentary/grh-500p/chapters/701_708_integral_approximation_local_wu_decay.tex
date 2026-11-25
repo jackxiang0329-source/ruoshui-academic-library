@@ -867,3 +867,369 @@ $O=\{x:\|W(x)\|>\epsilon\}$ 非空且左 $S$ 不变。
 \end{proof}
 此为真实 ReproCoreStatement.lean 中 NonzeroStatement
 的商积分机制，仍须实际 BesselNZ 提供非零点。
+
+
+\section{Bessel 初始非消失：最高型范数、切向高斯与真实轨道平均}
+\label{sec:bessel-gaussian-708}
+本节对 StepIBase 的 b2、b3、b4、b5、b6、b7b
+及实际 assembly 作纸面重构。保留源 PairingProperties、
+LamT、PsiFor、Link 所要求的实际 Cayley 配对、
+权参数与表示实现，不能由抽象高斯极限构造这些输入。
+以下内积第二变量线性，所有微分作用在共同光滑向量域。
+
+\begin{lemma}\label{lem:hw-casimir-norm-708}
+设 $E_{ab}$ 满足 $\mathfrak{gl}_n$ 交换关系、
+$E_{ab}^*=\epsilon_a\epsilon_b E_{ba}$（在共同域上
+理解为内积恒等式），单位向量 $w$ 满足
+$E_{aa}w=\Lambda_a w$，同号 $a<b$ 时 $E_{ab}w=0$，
+且 $\sum_{a,b}E_{ab}E_{ba}w=(\|\lambda\|^2-\|\rho\|^2)w$。
+这里 $\rho_C,\rho_N$ 分别为同号、异号正根半和，
+$\rho=\rho_C+\rho_N$，$\Lambda=\lambda+\rho_N-\rho_C$。
+则
+\[
+ \begin{aligned}
+ \|E_{ba}w\|^2&=\Lambda_a-\Lambda_b
+ &&(a<b,\epsilon_a=\epsilon_b),\\
+ \|E_{ab}w\|^2&=\|E_{ba}w\|^2+\Lambda_a-\Lambda_b
+ &&(a<b,\epsilon_a\ne\epsilon_b),\\
+ 2\sum_{a<b,\epsilon_a\ne\epsilon_b}\|E_{ba}w\|^2
+ &=\|\rho\|^2-\|\rho_N-\rho_C\|^2 .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+取 $[E_{ab},E_{ba}]=E_{aa}-E_{bb}$ 在 $w$ 上
+的内积。伴随符号给
+$\epsilon_a\epsilon_b(\|E_{ba}w\|^2-\|E_{ab}w\|^2)
+=\Lambda_a-\Lambda_b$，结合紧正根消失得前两式。
+Casimir 的期望值按对角及无序根对分割，等于
+\[
+ \|\Lambda\|^2+2\langle\Lambda,\rho_C-\rho_N\rangle
+ -2\sum_{a<b,\epsilon_a\ne\epsilon_b}\|E_{ba}w\|^2 .
+\]
+利用 $\lambda=\Lambda-(\rho_N-\rho_C)$ 完全平方，
+与给定 Casimir 特征值比较即得第三式。
+不要求非紧负根消失；它们的平方和为与 $\lambda$
+无关的常数。这正是 b2Id 的关键。
+\end{proof}
+
+\begin{proposition}\label{prop:hw-uniform-708}
+在引理 \ref{lem:hw-casimir-norm-708} 的实际条件下，
+若 $\Lambda=t d+\Lambda_0$，$t\ge1$，
+则令
+\[
+ C=1+|\|\rho\|^2-\|\rho_N-\rho_C\|^2|
+      +2\sum_a|d_a|+2\sum_a|\Lambda_{0,a}|.
+\]
+源 InNP（同号不同 $d$ 的正根及异号负根）上的
+$\|E_{ab}w\|\le C$；InLL（同号同 $d$）上
+$\|E_{ab}w-\delta_{ab}td_aw\|\le C$；对任意 $X$，
+\[
+ \|d\sigma(X)w-t\operatorname{tr}(D X)w\|
+ \le C\sqrt t\sum_{a,b}|X_{ab}|,\qquad D=\operatorname{diag}(d).
+\]
+\end{proposition}
+\begin{proof}
+非紧负根平方逐项不超过上引理的总和，故统一有界。
+同号正根为0；同号负根若 $d_a=d_b$，其平方是
+$\Lambda_0$ 的固定差。一般异号正根、同号负根，
+用 $\Lambda_a-\Lambda_b\le
+2t(\sum|d|+\sum|\Lambda_0|)$，平方均至多 $Ct$。
+由于 $C\ge1,t\ge1$，开平方可用 $C\sqrt t$；
+对角减去 $td_a$ 后恰为 $\Lambda_{0,a}w$。
+按 $d\sigma(X)=\sum X_{ab}E_{ab}$ 求和，
+三角不等式即给末式。全部常数先于 $t$、表示及 $w$ 选择。
+\end{proof}
+恢复 NoncompactLoweringNormSmall.b2 的三项实际界，
+其 Casimir 与最低型实现仍由 Link/PsiFor 提供。
+
+\begin{theorem}\label{thm:tangent-gaussian-708}
+设 $Y\in\mathfrak u(J)$，按源 InLL、InNP、InNM
+分成 $Y_l+Y_p+Y_m$，$L(X)=\operatorname{tr}(DX)$，
+$X^\dagger=JX^*J$，$Q=-L([Y,Y_m])$。
+保留真实光滑酉表示及最高型向量 $w_t$，
+满足命题 \ref{prop:hw-uniform-708} 的统一界。
+则对固定 $Y$，
+\[
+ \left|\langle w_t,\sigma_t(e^{Y/\sqrt t})w_t\rangle
+ e^{-\sqrt t L(Y)}-e^{-Q/2}\right|=O_Y(t^{-1/2}),
+\]
+常数仅依赖固定参数与 $Y$ 的有界范数范围，
+不依赖随 $t$ 改变的表示或向量。
+\end{theorem}
+\begin{proof}
+以 Frobenius 范数替换有限维条目范数，仅改变固定
+常数。令 $\phi_t(X)=d\sigma_t(X)w_t$，
+$U(s)=\langle w_t,\sigma_t(e^{sY/\sqrt t})w_t\rangle$，
+$0\le s\le1$，$\tau=s/\sqrt t$。
+由 $\sigma_t$ 酉性，$|U(s)|\le1$。
+$L(Y)=L(Y_l)$ 为纯虚（$Y$ 的对角纯虚）。
+光滑向量微分及共轭伴随给
+\[
+ \sqrt t\,U'(s)=
+ \langle w_t,\sigma_t(e^{\tau Y})\phi_t(Y_l+Y_p)\rangle
+ +\langle\phi_t((e^{\tau Y}Y_m e^{-\tau Y})^\dagger),
+                 \sigma_t(e^{\tau Y})w_t\rangle .
+\]
+这里最后一项由
+$\sigma(g)d\sigma(X)=d\sigma(gXg^{-1})\sigma(g)$
+及无穷小伴随得到。矩阵指数二阶 Taylor 给
+$e^{\tau Y}Y_m e^{-\tau Y}=Y_m+\tau R+E_\tau$，
+$R=[Y,Y_m]$、$\|E_\tau\|\le K\tau^2$。
+例如二阶导数为 $e^{\tau Y}[Y,[Y,Y_m]]e^{-\tau Y}$，
+在 $0\le\tau\le1$ 上范数至多
+$4\|Y\|_{\rm op}^2\|Y_m\|_F e^{2\|Y\|_{\rm op}}$，
+故 $K$ 可固定于有界 $Y$。
+由 InNM 转置为 InNP，$\|\phi_t(Y_m^\dagger)\|$
+统一有界；$Y_p$ 同理。
+记统一常数 $C_1$（吸收有限条目和），使
+$\|\phi_t(Y_l)-tL(Y_l)w_t\|\le C_1$、
+$\|\phi_t(Y_p)\|,\|\phi_t(Y_m^\dagger)\|\le C_1$，
+及 $\|\phi_t(X)-tL(X)w_t\|\le C_1\sqrt t\|X\|_F$。
+又 $L(X^\dagger)=\overline{L(X)}$，
+且 $\dagger$ 保 Frobenius 范数。第二变量线性使
+最后内积中出现 $t L(\tau R+E_\tau)U(s)$，
+而非其共轭。于是
+\[
+ |U'(s)-(\sqrt t L(Y)+s L(R))U(s)|
+ \le\frac{3C_1+C_L K+C_1(\|R\|_F+K)}{\sqrt t},
+\]
+其中 $C_L$ 是 $L$ 的范数。
+确切地 $\sqrt t|L(E_\tau)|\le C_L K/\sqrt t$，
+而剩余向量误差除 $\sqrt t$ 后至多
+$C_1(\tau\|R\|_F+K\tau^2)$。
+乘积分因子 $e^{-s\sqrt t L(Y)-s^2L(R)/2}$，
+其模至多 $e^{|L(R)|/2}$，在 $[0,1]$ 积分，
+并用 $U(0)=1$，即得所需误差，常数可取上述
+括号乘 $e^{|L(R)|}$。由于 $L(R)=-Q$，符号正确。
+\end{proof}
+这给实际 TangentPairingStatement 及 OneParam.one\_param
+的证明机制（源用条目范数及显式 $C,C_d,C_s,K$）。
+未预设 $Q$ 实部严格正，下一高斯定理将从全域主控推出。
+
+\begin{lemma}\label{lem:exp-nil-haar-708}
+对实际 $N_{k,r}$，指数与对数是其 Lie 代数和群之间
+互逆的有限多项式映射，且 Lie 代数 Lebesgue 测度
+经指数推前为 Haar 测度。
+存在固定 $C,M$ 使
+\[
+ \|Y\|_F\le C\|e^Y-I\|_F(1+\|e^Y-I\|_F)^M .
+\]
+\end{lemma}
+\begin{proof}
+定理 \ref{thm:nilpotent-negative-power-708} 的递归
+矩阵块表明 $N_{k,r}$ 在实际旗标块序中为上三角
+幺幂矩阵，中间块恒等；因此 $g-I$ 的 $n$ 次幂为0。
+有限形式幂级数 $\exp,\log(1+X)$ 互逆。
+若 $g$ 保型，则 $g^\dagger=g^{-1}$（此处
+$\dagger=Hpk(\cdot)^*Hpk$），由多项式恒等
+$(\log g)^\dagger=\log(g^{-1})=-\log g$。
+对角及中间块保持零，故 $\exp(s\log g)$ 对所有实
+$s$ 属于真实 Nset，$\log g$ 属其 Lie 代数。
+反向从 $\exp(sY)\in Nset$ 对 $s$ 在0微分得同一
+块条件及 $Y^\dagger=-Y$，故 $Y$ 幂零。
+两者互逆且连续。$\log(1+X)=\sum_{j=1}^{n-1}
+(-1)^{j+1}X^j/j$，次乘性给最后估计，取
+$M=n-1,C=n$ 即足够。
+Haar 断言可直接由 BCH 证明：选适配下中心列
+$\mathfrak n^i$ 的实线性补，使坐标按层递增。
+固定 $Z$，$\log(e^Ze^Y)$ 在第 $i$ 层的坐标等于
+$Y_i+Z_i$ 加仅依赖较低层的多项式；
+因为所有交换子的层数为各输入层数之和，
+含 $Y_i$ 的非线性项只能出现在更高层。
+BCH 在幂零代数有限终止，因此该坐标换元为
+三角多项式双射，Jacobian 为1，保持 Lebesgue。
+所以指数推前左不变、非零、局部有限，是 Haar。
+零维情形是单位点质量，结论仍成立。
+\end{proof}
+这独立恢复 b4 的指数图、Haar 与多项式增长机制；
+源用 realify/unrealify 的线性等距识别实范数，
+无需额外假设指数图保持任意归一化 Haar。
+
+\begin{proposition}\label{prop:cayley-majorant-708}
+固定可逆实际 Cayley 矩阵 $P$。若
+$P e^Y P^{-1}=\kappa e^X$，$Y\in\mathfrak n_{k,r}$、
+$\kappa$ 普通酉、$X$ Hermitian 且为实际非紧部分，
+设 $\rho=\|X\|_F$，$c_0=\sqrt{2q_0}>0$。
+则存在 $c>0$，与 $Y$ 无关，使
+\[
+ c\log(1+\|Y\|_F^2)\le\min(\rho^2,\rho/c_0).
+\]
+\end{proposition}
+\begin{proof}
+写 $g=P e^Y P^{-1}$，则 $g,g^{-1}$ 都是幺幂，
+迹均 $n$。设 $X$ 特征值 $\ell_i$，
+由极分解及迹得
+\[
+ \|g-I\|_F^2=\sum_i e^{2\ell_i}-n,\quad
+ \|g^{-1}-I\|_F^2=\sum_i e^{-2\ell_i}-n.
+\]
+第二项非负，所以第一项至多
+$\sum_i(e^{2\ell_i}+e^{-2\ell_i}-2)$。
+由 $e^{2u}+e^{-2u}-2=4\sinh^2u\le4u^2e^{2|u|}$，
+得 $\|g-I\|_F\le2\rho e^\rho$。
+引理 \ref{lem:exp-nil-haar-708} 及共轭的固定
+次乘常数给
+$\|Y\|_F\le C'\rho e^\rho(1+C'\rho e^\rho)^M$，
+$C'>0$ 可固定。
+若 $0\le\rho\le1$，右侧至多 $C''\rho$，
+用 $\log(1+u)\le u$ 得对数至多 $(C'')^2\rho^2$。
+若 $\rho\ge1$，利用 $\rho\le e^\rho$ 得
+$\|Y\|_F\le C'''e^{2(M+1)\rho}$，因而
+$\log(1+\|Y\|_F^2)\le(\log(1+(C''')^2)+4(M+1))\rho$。
+综上存在 $A>0$ 使该对数至多
+$A\min(\rho^2,\rho)$，取 $c=1/(A\max(1,c_0))$ 即证。
+若 $q_0=0$，实际非紧部分为0，$g$ 同时酉和幺幂，
+由谱定理 $g=I$，故 $Y=0$，单独处理。
+\end{proof}
+恢复 LieExponentialMajorantHolds 的 b5，
+结合第708章 Casimir 衰减：若实际 GapAtLeast
+为 $h=t/2$，则
+$\|\Psi_M(Pe^YP^{-1})\|\le
+(1+\|Y\|_F^2)^{-ct/16}$。
+这里 $c$ 在所有 $t$ 前固定，不能随权变化。
+
+\begin{theorem}\label{thm:gaussian-nonvanish-708}
+设 $E$ 是实 $d$ 维向量空间、$\mu$ 为非零 Lebesgue
+型 Haar 测度。对充分大整数 $t$，可测 $f_t:E\to\mathbb C$
+满足 $|f_t(v)|\le(1+c\|v\|^2)^{-\gamma t}$，
+$c,\gamma>0$ 固定，并且
+$f_t(t^{-1/2}v)\to e^{-B(v,v)}$，$B$ 为复值实双线性型。
+则 $f_t$ 对充分大 $t$ 可积，且
+\[
+ t^{d/2}\int_E f_t\,d\mu\longrightarrow
+ \int_E e^{-B(v,v)}\,d\mu\ne0 .
+\]
+尤其对所有充分大 $t$ 原积分非零。
+\end{theorem}
+\begin{proof}
+取固定整数 $T\ge1$，使所有主控成立且
+$2\gamma T>d$。对 $x\ge0$，
+$t\log(1+x/t)$ 的导数
+$\log(1+x/t)-(x/t)/(1+x/t)\ge0$
+（后一函数从0起导数非负）。
+因此 $t\ge T$ 时
+\[
+ |f_t(t^{-1/2}v)|\le
+ (1+c\|v\|^2/T)^{-\gamma T} .
+\]
+该主控以球壳积分可积；同理未缩放 $f_t$ 可积。
+由点态极限取模及 $v\ne0$ 时主控严格小于1，
+得 $\operatorname{Re}B(v,v)>0$。即从实际主控
+自动得到复高斯的实部正定性，不另假设 Hessian 正定。
+在实基下只取 $B$ 的对称部分，写矩阵 $A+iC$，
+$A,C$ 实对称、$A>0$。用 $A^{-1/2}$ 白化后，
+正交对角化 $A^{-1/2}CA^{-1/2}$，得实可逆换元
+$v=Lx$ 使 $B(v,v)=\sum_j(1+i c_j)x_j^2$。
+每一维绝对可积且积分
+$\sqrt{\pi}(1+ic_j)^{-1/2}\ne0$，平方根为右半平面
+解析分支。该经典公式由实正参数的 Gaussian 积分
+及右半平面上的解析延拓得到；解析性由紧子集
+上的指数主控验证。
+Fubini 及正有限 Jacobian 常数给复高斯总积分非零。
+$d=0$ 时为空乘积，积分为单位点的正质量。
+支配收敛给缩放积分的极限；线性换元给恰为
+$t^{d/2}\int f_t$，而不是 $t^{-d/2}$。
+非零极限的半模邻域不含0，故所有足够大 $t$
+积分均非零，不只是存在子列。
+\end{proof}
+对应 B6.b6 与 Laplace.gauss\_ne\_zero，补齐
+初始非消失的全域分析，而非只在紧集作形式 Taylor。
+
+\begin{proposition}\label{prop:base-whittaker-average-708}
+设真实紧稳定子 $W_{z_0}\simeq U(k)$，Haar 概率测度。
+源 WCols、最低型权限制使 $T.w$ 在 $W_{z_0}$ 下
+生成与不可约酉 $\pi$ 同构的子表示，且单位向量
+$T.w,\xi$ 在该同构下对应。令
+$f_t(n)=\langle T.w,\Psi_M(PnP^{-1})T.w\rangle
+\overline{\psi_t(n)}$。若 $\|\Psi_M(PnP^{-1})\|$
+在 $N$ 上可积，则实际基点轨道积分 $\mathcal B_t$
+满足
+\[
+ \langle\xi,\mathcal B_t\rangle=(\dim\pi)^{-1}
+ \int_N f_t(n)d\eta_N(n).
+\]
+\end{proposition}
+\begin{proof}
+源左紧型等变给
+$\Psi_M(PwnP^{-1})=\tau(w)\Psi_M(PnP^{-1})$。
+对固定 $n$ 记 $a=\Psi_M(PnP^{-1})T.w$。
+设 $V$ 为 $T.w$ 生成的不可约子表示，
+其正交补 $\tau(W)$ 不变；故
+$\langle T.w,\tau(w)a\rangle$ 仅依赖 $a$ 在 $V$
+的正交投影。与 $\pi$ 的酉同构及 Schur 正交，
+\[
+ \int_W\langle\xi,\pi(w)^{-1}\xi\rangle
+             \langle T.w,\tau(w)a\rangle dw
+ =\frac{\langle T.w,a\rangle}{\dim\pi}.
+\]
+实际 $\chiInv$ 的另一因子是 $\overline{\psi_t(n)}$，
+单位模，且 $W$ 概率、两个向量单位范数，
+轨道被积向量模长至多 $\|\Psi_M(PnP^{-1})\|$，
+故绝对可积、Fubini 合法。代入得到等式。
+\end{proof}
+恢复 PsiCoef.b7b 的精确正维数因子。
+在实际 source assembly 中 $dNode$ 为前 $k$ 个零，
+后段为 $-1,-2,\ldots,-(2r+1)$；
+PairingProperties 给 $\psi_t(e^Y)=e^{tL(PYP^{-1})}$
+及 $cBase=-2it$（$t\ge1$，非零；$r=0$ 空族）。
+LamT 供给 $lowK(\lambda_t)=tdNode+\Lambda_0$
+及充分大 $t$ 的 GapAtLeast $t/2$；
+Link 将 $\Psi_M$ 系数识别为实际光滑酉最高型系数。
+取 Lie 指数图上的 $f_t(Y)$ 为该系数乘
+$e^{-tL(PYP^{-1})}$，相位模1。
+定理 \ref{thm:tangent-gaussian-708} 在 $t^{-1/2}$
+尺度给 $e^{-Q(PYP^{-1})/2}$；
+命题 \ref{prop:cayley-majorant-708} 给固定 $c$ 的
+全域主控，定理 \ref{thm:gaussian-nonvanish-708}
+给充分大 $t$ 非零积分；指数 Haar 图及本命题
+推出 $\mathcal B_t\ne0$，即源初始 BesselNZ。
+这完成 StepIBase 的分析及 Schur 平均组合，
+仍须实际 PairingProperties（b1）、LamT、PsiFor、
+Link 及紧型限制的完整传递证明，不能删除它们。
+
+\begin{proposition}\label{prop:finfub-nonzero-708}
+在源 finFub 的真实 Cayley 群坐标下，设函数 $F$
+有界 $|F(y)|\le C\|y\|_F^{1-a}$，
+并有实际投影复现式 $F(g)=\int_G F(y)K(y^{-1}g)d\mu(y)$，
+$|K(g)|\le C'\|g\|_F^{-a}$。
+若 $a-1>2\max(2nq_0,d_r)$，且实际轨道积分
+$\operatorname{per}(F)(x)\ne0$，则存在 $x_0$，
+使目标核的平移轨道积分非零。
+\end{proposition}
+\begin{proof}
+所有范数可转到签名酉坐标，固定 Cayley 共轭只改变
+有限常数。写 $s=wn$（或其固定共轭），
+$u=y^{-1}sx$，则 $\|s\|_F\le C_x\|y\|_F\|u\|_F$，
+各群元 Frobenius 范数至少1。
+令 $b=(a-1)/2>0$。则
+\[
+ |F(y)K(y^{-1}sx)|\le C''\|s\|_F^{-b}\|y\|_F^{-b},
+\]
+因为 $a-1=2b,\ a=2b+1$。
+由定理 \ref{thm:unitary-vol-growth-708} 和命题
+\ref{prop:intS-orbit-power-708}，右侧在 $G\times W\times N$
+可积，乘 $\chiInv$ 的固定范数仍可积。
+Fubini 给 $\operatorname{per}(F)(x)=
+\int_G F(y)\operatorname{per}(K(y^{-1}\cdot))(x)d\mu(y)$。
+若每个平移轨道积分为0，左侧为0，矛盾。
+实际 $x_0=P^{-1}yP$ 属原 Hermitian 群。
+源 StepGap 的 $4\max(b_G,b_S)<a-1$ 蕴含上述
+较宽松充分条件。这里不假定 $F$ 自身为目标矩阵系数。
+\end{proof}
+恢复 finFub 的核心绝对积分及非零结论。
+finStep 尚需真实 finProj 的目标投影复现式与
+quotP/quotM 的表示商空间构造。
+实际 StepUp 的 evalP 使用 Capelli 小行列式在
+$\omega-1$ 处的因子 $\prod_j(u_j-\lambda_s-1/2)$，
+StepDown 的 evalM 使用 $\omega$ 处的
+$\prod_j(u_j-\lambda_s+1/2)$，
+$\omega=-thV(\lambda,s)$。
+两者另有 $r>0$ 时 Whittaker 根字符非零因子；
+$r=0$ 用 whittakerZeroStatement。
+这些乘积的非零性由避免半整数壁给出，但核心
+Capelli 恒等式及目标商的不可约性必须实际证明。
+本轮已定位而未将其计为 StepUp/StepDown 闭合。
+源 walk 先经 raisePar 的 $1$ 至 $2r+2$ 层，
+再经 walkPar 的 $k$ 至0层，逐层调用 raiseStep、
+lowerStep；后两者的每个单位步的合法性仍须核验。
