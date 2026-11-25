@@ -1358,3 +1358,56 @@ lem:slab-rat-lattice-700：矩阵核及嵌入单射下降无限位旗标；有�
 五板块：I 经典输入下终端归约保持；II/V 的局部标量归一化及 slab 覆盖机制已有纸面证明，TopG、III Row、IV VWin、V Theta/Green 均未整体闭合。优先追踪 NVHTop.intS、nv、BesselNVGOfNv、Casimir 衰减和 IntegrVGA，继而 KppDiag 实质估计。第211章历史反例完整传递隔离仍未完成。原每小时任务未修改。
 
 实际验证：实时 HEAD、main.tex、台账、相关原章、上述14个固定源相关声明已读；两原合并文件各8章不变，分别48、14标签唯一，新节引用目标与环境配对通过字符串检查，审计分支 blob 回读。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环审计、独立专家复核。封面历史 v0.120 保留；GRH 尚未由本中文稿独立证明。
+
+
+## 统一合稿阶段39（v0.154）：Casimir 主子式衰减、真实径向体积、幺幂负幂及轨道复现
+
+基线 8f2e427ee663c8843a64a72478dbe5b108c65453。第708章原位新增三引理、三定理、三命题，实际九项结果。文件 chapters/701_708_integral_approximation_local_wu_decay.tex 最终 blob 60431af98398c4640e8679b36d1f431a6106c735；两章稿提交 1b45e06fd29de9c1d6ba7546b5441d1a3e781401、96ae100dc85a5c30ae0e424d56868916f1ef516e（均为同一第708章文件）。不增章、不增文件、main.tex 不变。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 的 33 个文件（部分读取相关声明） | blob |
+|---|---|
+| NVHTop.lean | 580b3a0604196f66b4e3ab581e4acccd5d40a430 |
+| BesselNVGOfNv.lean | 89c9ab6ffaac8c4b40f8fbb8dd1f2b9ed2482bc5 |
+| IntegrVGA.lean | 0e1511f699ed420f756a9bde38a690bf898907a7 |
+| LaplaceOperators/Imports.lean | 6bd216ede28cab7e946add4b5a209e265d821bc7 |
+| IntSOfSIntFin.lean | ea32ddf7ac31bd9c0a4f473cdac4cc6b224c1b5b |
+| IntegrableOfDecayVG.lean | 224cca3b1f8a7ae8652dae20c0d31392b37c299f |
+| StepIBase.lean | a82276a3875727e3a65a1c10e5879c162583e72c |
+| LaplaceEstimates/ImportsAlt.lean | 21e87ac696f99a62802e770f6216c11144953d95 |
+| SignedIdentityColumns.lean | 6f5604f31794f978a4fcd51384e131940316704f |
+| PsiGelfand.lean | 31a78d0f7b09bfdccdfcbc2f939365d919763fb5 |
+| JSIntFin.lean | 54dad1f9d78345927e7069467206208c8bd7de78 |
+| SIntFinA.lean | 45e8c9f2eadc8db7387df09399157192a1116725 |
+| ParitySignEqGapSign.lean | 797d9569d176062c086d3e437e10a5022e5b86f7 |
+| NIntAtZero.lean | e4b35c68a84e59a64edb51276b5dac539ef1c4a7 |
+| SharpIntegralGNOfStructuralFacts.lean | bb24f5e7e199642db97565dd1a2f602c19b157b1 |
+| TransportInt.lean | 5206efd5b0b223b5d0740792735dec2133abca07 |
+| GapStep.lean | 01f3b65e0a67c9998ad4f41c1fa019e528c1d106 |
+| NIntStep.lean | 671043f55eb53c1ac1da2f85e9e2fd4b57bef8d5 |
+| E0EqSingleNhFst.lean | dcc8728487749b7d457f66a273ec8cf9f779fc2b |
+| NHeisInt.lean | 650932c2d28ead7234b5b4bce86c6656da3b9cc9 |
+| PsiMExpFormula.lean | ae9dae8a65a42226854bb97e93d87ca9917d808a |
+| Integr.lean | ed69c997aa4598668e94c4a93ad5f617594b865f |
+| PhiDecayCore.lean | e5ac2e0eeb6a5a64e1d9fa0e7dc03091e77da672 |
+| IntegrA.lean | 2630a56139a4fb53d2a3ef2c94f1297db9c66462 |
+| HaarPolar.lean | 686ef7846b5f6ce4dd9435e33a1d4fd7a9f115d1 |
+| DecALogLower.lean | c2277bba71a180dabf08e32fd5e8755a14e56b79 |
+| DecSum.lean | 16676f34e47dbb793cd53c52b98cce9752bfe094 |
+| DecMoments.lean | 4ff84d8f4620985237223a77fe6be7500982c965 |
+| DecPos.lean | 6af484874f08340b8259d39f32052326c98aeffc |
+| DecLog.lean | e27b92594919b984a51f2cf7af736d9ff65e34d3 |
+| LongWeylElementSquare.lean | 44956f1b3e753ee4ee15e1873eebb0e28a1c220a |
+| OrbitIntegralAbsConvergent.lean | 831c44acb8dec579ef9b9b65efd1157b1572a193 |
+| ReproCoreStatement.lean | 96eb737dbe2f57b677654b323e58f3534743e7bf |
+
+lem:lead-moments-708：Cauchy–Binet 与主子式在零点一、二阶导数给概率质量1、均值0、方差跨块平方和及秩界2q0。lem:logsum-708：三阶 Taylor、Jensen 及 log(1+z/3)≥z/4 给 tV/4。thm:casimir-phi-decay-708：权差望远镜与同号零条目给 sum Δν V≥h||Y||_F²/2，最终恢复真实 1/8 常数；末主子式恒1，不要求末权非负。prop:casimir-operator-decay-708：紧群不可约最低型投影平均用 Schur 与迹给恒等归一化，正算子序 0≤A≤BI，保留精确范数上界，不多引入维数因子。真实 CoefDec 的 anyF 最低型嵌入识别、PsiGelfand 的 Casimir 方程、光滑性、Gelfand 字段仍须核验。
+
+thm:unitary-vol-growth-708：同号列空间的实维数2nq0，签名保型方程给 ||g||_F²≤n+2||gP||_F²；两列框落在半径1/4 邻域时相对群元落在固定紧球（源 smallRV 精确常数 (5/2)√n+1/2）。左乘的实 Jacobian 为1，双重 Tonelli 给实际 Haar 球增长 O(R^{2nq0})，二进环带完成 IntegrableOfDecayVG。故上一版保留的径向体积条件不再需要独立假设；较尖锐 HaarPolar Jacobian 的 n√(2q0) 指数未以较粗界冒充。
+
+thm:nilpotent-negative-power-708：从实际 Nset 的首列、中间块及保型方程直接写出 H(y,t)diag(1,A,1)，唯一递推；Heisenberg 左平移剪切及 A 实行列式1给乘积 Haar，互不重叠条目给 ||g||_F²≥||A||_F²+||y||²+t²，分配两个严格指数得到 b>r(2r+2k+1) 的负幂积分。prop:intS-orbit-power-708：紧正定稳定子与固定左右平移只引入有限常数，覆盖 Mult1.S0.bS 与 Lap.S0.bS，恢复真实 SIntFin、IntSStatement、NVHTop.intS 的经典分析核心。HaarOn 类型桥接、实际结构字段传递审计保留。prop:orbit-repro-absolute-708：群负幂积分 b>2nq0，三重积分由 ||s||_F^{-a/2}||g||_F^{-a/2} 主控；固定紧邻域上的统一主控给连续性，Schur 及 Fubini 给实际 ReproCore 复现。lem:nonzero-quot-l2-708：非零连续且范数等变的函数用非空开集、Weil 和 Haar 正性推出商平方积分非零；仍需先证明非零点存在。
+
+实际 BesselNVG 传递链：NVHTop.intS=IntSOfSIntFin.intS_of_sIntFin(JSIntFin.sIntFin ...)，Imports.nv=nv_of Base.stepIBase step hIS DecDeriv，ParitySignEqGapSign.nv_of 使用 GapLap→StepGap、初始 t0、walkStep、TransportInt.transport_of，BesselNVGOfNv.besselNVG_of_nv 还调用 sigZero 和 psiAll。故本轮消除实际 Casimir 衰减数值、径向体积、幺幂负幂积分、轨道复现分析义务，但未证明 StepIBase 初始非消失、StepDown/StepUp 的严格传递、DecDeriv 全部导数界、sigZero、BesselAll 表示论运输及最低型识别。下一轮直接处理这些非零性接口；不再重复绝对积分估计。
+
+五板块：I 经典输入下终端归约保持；II/V 的 FoldOK 真实局部分析若干关键估计已有纸面证明，TopG、III Row、IV VWin、V Theta/Green 均未整体闭合。第211章反例的传递隔离未完成。原每小时续推任务未修改。
+
+实际验证：实时 HEAD、main.tex、台账、原章及上述 33 个固定源相关声明读取；审计分支回读 11184 字符的新节、8章不变、24 标签唯一、新引用目标和 LaTeX 环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环依赖审计或独立专家复核。封面历史 v0.120 保留；GRH 尚未由本中文稿独立证明。
