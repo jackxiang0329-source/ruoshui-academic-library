@@ -2416,3 +2416,316 @@ Lean FRO 与 Mathlib Initiative 同日联合声明认证 RH 的陈述与形式�
 该稿可用来交叉核对主估计及对象，但不能代替纸面证明。
 本中文工程保留作者署名与来源，不将已有形式证明据为独创，
 也不把本轮终端归约误报成 GRH 的独立中文证明。
+
+\section{第三、第四板块共用的几何与 Theta 提升入口}
+\label{sec:row-geo-tlift-548}
+本节接续反向工作单 \ref{prop:reverse-terminal-cut-548}，
+固定上游 7cbf7a0，不另增编号章。
+本轮将第708章的条件传递与第三、第四板块
+共同的 Row0b 入口分开验收。
+Development.galoisLocalGlobal\_of\_geometry\_lift
+的实际构造是
+\[
+ \begin{split}
+ S&=seedFinOdd\_of\_geoOne(geo),\\
+ C&=congFinOdd\_of\_ex(wtLacEx),\\
+ A&=coreAll\_of(S,C,up),\\
+ R_0&=rest(A),\qquad R=Row0.row0b(R_0).
+ \end{split}
+\]
+此处 $up=tLiftK$，$A=CoreAll$。
+coreAll\_of 先取 limFinOdd\_of(S,C)，
+再以同一 up、congPhi\_holds、descOffT
+进入 toCoreK，最后 coreAll\_of\_core。
+rest 需要同一 $A$ 上的
+galoisCompat\_unlinkedSupport\_of\_spherical，
+以及从它得到的 Iwahori 固定向量相容性。
+不是仅由抽象伽罗瓦表示存在性得到 $R$。
+
+\begin{proposition}\label{prop:lefschetz-clopen-548}
+设 $Z$ 是光滑射影复概形，纯维数 $d$，
+$c_1,c_2:Y\to Z$ 为有限 etale 对应。
+记 $F=\{y:c_1(y)=c_2(y)\}$ 为有限复点集；
+在每个 $y\in F$ 假设源 IsTan 矩阵 $A_y$
+及 $\det(1-A_y)\ne0$。
+若实际整概形版本的 holomorphic Lefschetz
+对应公式成立，且源 hodgePull/hodgeTrace
+满足开闭分支限制、迹的可加性与复点运输，
+则一般（不必连通）版本成立：
+\[
+ \sum_{b=0}^d(-1)^b\operatorname{tr}
+ (c_{1*}c_2^*|H^b(Z,\Omega_Z^a))
+ =\sum_{y\in F}
+   \frac{\operatorname{tr}(\wedge^a A_y)}
+        {\det(1-A_y)} .
+\]
+\end{proposition}
+\begin{proof}
+直接引用经典光滑有限型复概形的正则性及
+有限个不交开闭整分支的分解：
+正则局部环为整环，故不可约分支不相交，
+有限型的 Noether 性保证分支有限。
+设 $Z=\coprod_j Z_j$，
+$Y_{jk}=c_1^{-1}(Z_j)\cap c_2^{-1}(Z_k)$。
+各 $Y_{jk}$ 开闭，限制对应仍有限 etale；
+各 $Z_j$ 光滑射影且维数仍为 $d$。
+经典有限不交并的层上同调直和与
+光滑射影相干上同调有限维性给
+\[
+ H^b(Z,\Omega^a)=\bigoplus_j H^b(Z_j,\Omega^a).
+\]
+在实际 Pull/Trace 的限制相容性下，
+对应算子的 $(j,k)$ 块为
+$(c_1|_{Y_{jk}})_*(c_2|_{Y_{jk}})^*$。
+由有限维块矩阵的迹公式，只有 $j=k$ 贡献迹。
+进一步将 $Y_{jj}$ 分解为有限个开闭整分支，
+利用有限 etale 迹的可加性可对各分支使用
+整概形版本；若 $Y_{jj}$ 空，算子为零。
+每个固定点的两个像在同一 $Z_j$，
+故 $F$ 被各 $Y_{jj}$ 的固定点集不交分割。
+开闭限制不改变局部环及 cotangent 空间，
+源 IsTan 的矩阵只经相似变换，
+$\det(1-A_y)$ 和 $\operatorname{tr}(\wedge^a A_y)$
+因而不变。交换有限求和即得所求。
+源分子为
+$[T^a]\det(1+TA_y)$，
+由经典外幂恒等式等于
+$\operatorname{tr}(\wedge^a A_y)$，
+即使 $A_y$ 不可对角化也成立；
+可用上三角化，$a>d$ 时两者均为零。
+\end{proof}
+对应 EtaleClopenDescent 的
+LefschetzFixedPointFiniteEtaleCorrespondence、
+HolomorphicLefschetzFiniteEtaleCorrespondence。
+真正整概形底层是 HolomorphicLefschetzFiniteEtaleIntegral：
+它先选同一有限投影覆盖及包含固定点的零纤维，
+用函数域、仿射图上的复点和正则参数得到
+$A'_y=P_y A_yP_y^{-1}$，再以
+exists\_hodge\_cohomology\_equiv\_cech\_differentials
+运输 Pull/Trace，交给 exists\_chart\_lift\_of\_finite\_cover。
+因此本节不重复一般 Hodge 有限维或块迹理论，
+但不能只引用普通拓扑 Lefschetz 数
+替代这个带 $\Omega^a$ 的 holomorphic 对应公式。
+上述整版本、实际 hodgeTrace 与解析/代数比较
+仍是精确待验收的接口；尚未独立核对外部文献
+与源 IsTan 的切向归一化。
+
+\paragraph{GeoOne 的真实三分支与扭曲。}
+WeightOneGeometricRealization 将上述公式
+交给 geometric\_realization\_of\_weight\_one，
+其三个直接输入为 Steps、KSAll、PlanEx。
+KSAll 的六项是 stdEx、kSEx、kSNice、ksGood、
+ksCong、ksHodge(hW,FixK)；
+Steps 的构造用 crysStep、jumpStep、
+crystallineComparison.phiStep，另有实际
+RepEx、ES、Cut、四种 twist、SatCard、
+JumpsOf、RichOf、CharEx、SSLeft、ContLeft。
+geoOne\_of\_parts 先以 packEx\_of(KSAll,PlanEx)
+得 PackEx，再交 geoOne\_of。
+实际 Pack.rep 对几何包 $P$ 取同一个
+$dd,\rho$ 与代数角色 $L(P.\kappa,P.m)$，
+输出扭曲 $\rho'=tw(\rho,L)$。
+Satake 多重集先乘非零角色因子之逆，
+扭曲后再乘该因子，经典恒等
+$\{(zc^{-1})c:z\in R\}=R$（保重数）
+给精确 ESAt；不能丢弃重根。
+在 $w\mid l$，源 Cut 提供晶体模型；
+对每个 $\tau$ 的 HodgeAt 跳跃
+$j+P.m(\tau)$，用 twJ 的移位 $-P.m(\tau)$
+恢复 $j$，twCrys 保持晶体性。
+在每个实际嵌入上使用原选择的 $\sigma_\tau$
+与 OverPl，不能把所有嵌入的权重合并成一个集合。
+VBase 还含连续性、半单性、几乎所有素位 ESAt、
+指定 $v$ 的 RichOf；PhiKilled 来自
+同一包的 phiOf 与 SatCard 等输入。
+MapInvMul.geoOne\_of 的三项输出分别使用
+PackEx 的基本包、远离 $l$ 的包、$l$ 上的
+两个包（晶体跳跃与 PhiKilled）。
+不要求这些不同分支由同一个 $\rho$ 实现，
+也不把它们冒称成最终固定维数的 Row 表示。
+后续 seedFinOdd 与 trace limit 才负责该接合。
+本段是实际调用审计，非 Steps 或 KSAll 的证明。
+
+\begin{theorem}\label{thm:theta-absne-548}
+设 $(A,\mu_A),(B,\mu_B),(C,\mu_C)$
+为 s-finite 测度空间，$H\subset B,K\subset C$
+可测，$0<\mu_B(H)<\infty$、$\mu_C(K)<\infty$。
+设 $f$ 对乘积测度可积，
+$f(x,b,c)=0$ 若 $b\notin H$，
+$f(x,b,c)=s(c)m(x,c)$ 若 $b\in H$，
+且源内积分满足
+$\int_A m(x,c)d\mu_A=\kappa c_0(c)$，
+$\kappa\ne0$。
+设 $r>0$，$s=1,c_0=r$ 于 $K$，
+$|c_0|\le r$、$|s|\le w$，
+$w$ 为源非负扩展实值上界，且
+$\int_{K^c} w\,d\mu_C<\mu_C(K)$。
+则 $\int f\ne0$。
+\end{theorem}
+\begin{proof}
+先用 Fubini 得对几乎处处 $(b,c)$ 的内积分
+等于 $1_H(b)\kappa s(c)c_0(c)$，
+且为 $B\times C$ 上可积函数。
+源 AbsNe 不预设 $s c_0$ 可积。
+再用 Fubini，由 $H$ 正测度，
+可选 $b\in H$ 使该切片可积，
+除以非零 $\kappa$ 得 $sc_0$ 可积。
+因此
+\[
+ \int f=\mu_B(H)\kappa\int_C sc_0\,d\mu_C .
+\]
+尾界严格性及 $r>0$ 给
+\[
+ \begin{split}
+ \left|\int_{K^c}sc_0\,d\mu_C\right|
+ &\le r\int_{K^c}w\,d\mu_C\\
+ &<r\mu_C(K)=\int_K sc_0\,d\mu_C.
+ \end{split}
+\]
+右端为正实数（严格尾界本身也迫使
+$\mu_C(K)>0$）；因此反三角不等式给
+$\left|\int_C sc_0\right|>0$，所求成立。
+\end{proof}
+对应 BlockDeterminants.AbsNe；直接引用
+Fubini、Bochner 积分范数界，不重证积分理论。
+本证明没有假定尾积分实值或非负，
+也不从各局部积分非零直接推无穷乘积非零。
+
+\paragraph{NonVan\_k 的真实应用（非一般 Theta 非消失引用）。}
+TPGNonVan.nonVan\_k 首取
+$\phi'=\phi\circ e^{-1}$ 为实际源自守函数，
+非零且左有理不变；紧商矩阵系数给
+$mc(1)=r>0$、$|mc(g)|\le r$。
+水平稳定子给单位邻域 $N$，
+取有限素集 $S_0$ 使其外整子群落入 $N$，
+再取角色分歧集 $R$。
+Tail\_k 对同一高度 $a,\epsilon$ 和指数 $d/2$
+给有限 $S\supseteq S_0\cup R$，满足
+\[
+ \int_{K^c} a(\epsilon(c,1))^{d/2}d\mu_C
+ <\mu_C(K),\quad K=\{c:\mathrm{IntAll}(c)\}.
+\]
+BumpAny\_k 选 $H_v$ 及局部 bump，
+$\phi_f$ 在 $S$ 内取 bump、其外取原 vacuum。
+Datum\_k 给同一 $\phi_f$ 的系数
+$coef(1)\ne0$ 与分解恒等式。
+真实乘积空间为
+$A=gInf,\ B=gAt(S),\ C=gOff(S)$；
+$H=\{b:b\in\bigvee_{v\in S}H_v\}$ 为正有限测度。
+其正性用 adelic 局部群的开性与含单位，
+有限性用整子群紧性；$K$ 亦紧而有限。
+由于 $H$ 固定 $\phi'$，且不同有限位分量交换，
+矩阵系数不依赖该 $b$ 分量。
+SchurStep\_k 给 $\kappa_{\rm Schur}\ne0$，
+以 $\kappa=\kappa_{\rm Schur}coef(1)$、
+$c_0(c)=\overline{mc(c)}$、
+$w(c)=a(\epsilon(c,1))^{d/2}$
+进入定理 \ref{thm:theta-absne-548}。
+在 $K$ 上，$c\in gOff(S_0)$ 且整，
+故由水平稳定性 $mc(c)=r$；Datum 给 $s(c)=1$。
+Rallis\_k 给可积性及若实际 Theta lift 为零
+则原积分为零；三重 Haar 分解将其运输至上述
+乘积积分，与 AbsNe 矛盾。
+所有输入须是同一 $M,\mu,\phi_f$，
+特别不能把另外一个局部非零测试函数代入 Rallis。
+本段消去最后非消失矛盾，保留 Rallis 恒等式、
+Tail 的严格估计、Datum 和 SchurStep 的实际供给。
+
+\begin{proposition}\label{prop:tlift-stable-range-548}
+保持源 TLiftK 的 $E,B,X,n$、$n\ge1$、
+$X.J=1$。在 HgtEx\_k、HgtFst\_k 及
+BrEx、RealPair\_k、NonVan\_k、LiftAut\_k、
+ProjEx、ReadLift\_k 的真实前件下，
+存在与其后角色及表示无关的阈值 $d_0$，
+使源 TLiftK 的全部后续量词成立。
+\end{proposition}
+\begin{proof}
+HgtEx\_k 只依赖 $E,B,X,n$ 与原正定假设，
+取 $K,a,\epsilon$；HgtFst\_k 再给 $t_0$，
+其测度条件对实际 Haar 均成立。
+取自然数 $N>2t_0$，置
+\[
+ d_0=\max\{N,2n\}.
+\]
+对每个 $d\ge d_0$，同时有
+$d\ge2n$、$d/2>t_0$。
+因此 $d_0$ 不依赖于随后选取的 $W,\delta$、
+Hecke 角色、无穷位权重或自守表示 $U$。
+源 $W.J=\delta I_d$ 的非退化签名给
+$\delta\ne0$；$d>0$ 来自 $d\ge2n$。
+实际 pairEx、BrEx 给相同模型 $M,\omega$
+和群同构 $e,e'$。
+对给定权重不等式
+$d+m_W(w)\le2\lambda_w(k)$，
+RealPair\_k 取得非零 $f_0,\phi$，
+以及 SameType 与各实位的 IsLiftWt、HasType。
+NonVan\_k 用上述统一高度和同一 $f_0,\phi$
+取得 $\phi_f$，使实际 theta 评价非零。
+LiftAut\_k 给 $\Theta$，
+其在 pure($f_0,\phi_f$) 的值与原评价
+经 $e'$ 的双射运输一致且仍非零。
+ProjEx 在该自守函数的生成表示中给不可约
+$U'$ 和投影 $pr$，满足原非零见证。
+ReadLift\_k 对同一个 $U',pr$
+给实位权重及每个 split place 的 LocPair。
+将 RealPair\_k 中 IsLiftWt 与 ReadLift\_k
+的实位结论组合，得到实际 IsLift 的全部字段。
+非零性与局部读取使用同一个 $U'$，
+不按各位重新选择提升表示。
+\end{proof}
+对应 GalTPDefs.tLift\_of\_k、
+TPGTop.tLift\_of\_tools\_k。
+TPGHolds.tools\_holds\_k 的实际十四字段
+为 swFull,boxSec,dbl,stab2,cpt,basic,polSch,
+unfold0,pairEx,split,vacFix,acts,lie1,lie2；
+其中 swFull 使用 p1.2 的各向异性 Siegel--Weil、
+Eisenstein 连续及 boxSec；cpt 使用 grpTop、
+epsOf、Siegel set、finVolU、unimodularity；
+lie2 用 localLift 与 derEx。
+此处不宣称这些工具已由普通稳定范围定理证明。
+
+\begin{proposition}\label{prop:row-weight-multiset-548}
+固定源 InScope 的同一 $\pi,\chi,l,\iota$。
+令 $a$ 为秩，$c=(a-1)/2$，
+$Z_\tau$ 为 $\iota\circ\tau$ 处的无穷特征多重集。
+假设实际代数性给 $c-z\in\mathbb Z$
+对每个 $z\in Z_\tau$，且实际极化给一个共同
+整数 $wt$，使
+$Z_{\bar\tau}=\{2c-wt-z:z\in Z_\tau\}$。
+则存在整数多重集 $HT_\tau$，满足
+\[
+ HT_\tau=\{c-z:z\in Z_\tau\},\qquad
+ HT_{\bar\tau}=\{wt-j:j\in HT_\tau\}.
+\]
+\end{proposition}
+\begin{proof}
+由代数性逐重数取唯一整数原像，
+得到 $HT_\tau$，不假定特征互异。
+直接代入 $c-(2c-wt-z)=wt-(c-z)$，
+保重数的复嵌入单射给整数多重集等式。
+\end{proof}
+对应 InertCharpoly.GaloisLocalGlobalOfLocalGlobalCompatibility
+的 exists\_weights。
+其最终 Row0 构造先以 CoreAll 的第一项取同一个
+$r$ 与 Weak，再选上述 $wt,HT$；
+away 分成 Tor 且 mono0 与 IsQp、tame、squarefree、
+mono0 的实际两支；above 先按 Tor 分支，
+另一支由 guard\_tame 给 KOne 固定向量及 Apart。
+crys 由球形 Satake 与 CoreAll 的 crys/dR 条款给出；
+所有 Hodge 跳跃继续用同一 $HT$。
+本节只消去权重多重集的传递；
+R1、Iwahori 相容性与 CoreAll 仍未验收。
+VWin 仍应由同一个 Row0b 经 OpenImageCondition、
+baseChangeN 及 automorphic\_window\_of\_inputs
+给出，不以本节 Hodge 权重公式替代统一窗口。
+
+\paragraph{验收及冻结。}
+本轮将 III/IV 共享链缩为上述几何包、稳定范围提升、
+有限奇层种子与同余、极限和局部全局相容性。
+Lefschetz 的开闭胶合、AbsNe、TLiftK 的阈值
+传递和权重多重集给出明确条件下中文证明；
+底层整对应公式、Steps/KSAll/PlanEx、
+Rallis/Tail 等及实际 Row 相容性仍需验收。
+I 逻辑归约保持完成，II--V 未整体闭合；
+未重放 Lean 内核、未完成第211章依赖隔离，
+不宣称本稿独立证明 $H$。
