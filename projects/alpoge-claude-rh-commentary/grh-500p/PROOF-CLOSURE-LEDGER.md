@@ -1273,3 +1273,29 @@ lem:orbit-lattice-den-700 从满格子有限生成及张成证明 pO^n⊂Λ⊂q^
 五板块：I 经典输入下终端归约保持；II/V 共享真实轨道格子的独立群论链明显缩短；II TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章反例完整依赖隔离未完成。原每小时续推任务未修改。
 
 实际核验：实时 HEAD、台账、main.tex、相关原章及上述14个固定源文件读取（部分长文件按实际相关声明摘读），审计分支章节 blob 回读，8章不变，32标签唯一、新节引用目标和环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理与循环依赖审计或独立专家复核。封面历史 v0.120 保留；GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段36（v0.151）：有限位层字符与全局乘积归一化
+
+基线 ffc965c8c380ec78122049e91a39571962e0e4dc。第700章原位新增三引理、两命题、一合稿定理及真实解析供给定位，文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex，blob c90ea040e6b48261e422ee7f1192e824ceb594df，提交 f6633b34cf89a7a274046871a671703c3943f18e。不增章、不增文件，main.tex 不变。重读第701—708章所在文件（blob b75044c7646de668c1d2bc3bc8361109166f94b0）的章节结构与局部衰减尾部，复用第702章同余逼近。
+
+| 本轮实际读取固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| HermitianETransportInvariant.lean | f04ac05788191fd5a12f12b016a05523918fd3bc |
+| ChiNMul.lean | 5b58e36f85e9159fcf8bf82ee538acab676a2aa7 |
+| NilradicalLatticeZMemSpan.lean | 13367dd1415a215d8d0c46f8b0219ff0bd0b47ce |
+| DdTraceCore.lean | 4cce30683395f0930896900b539ca339ea378a83 |
+| PsiTrCore.lean | d52c482203f3e99a48e536af98d2038c6fde5a2a |
+| VanishNConj.lean | b7f6ea6a14a3d3844095a79c9a959ebb5dbb3775 |
+| ChiNHomPf.lean | 2187eee92cf529af8bf8eebeb42dca5dd65f5da7 |
+| DoubleCosetSingleUnfolding.lean | 16c471a66e633ca07826c68c05fde00dbc4619ea |
+| SlabFinal.lean | 7a9f1dfa8cc1bbfe5e4b19567a051a7698ab9988 |
+| SlabMajPtPf.lean | ddbed597dc59d0c42626a9754a792e398e1cbf44 |
+
+lem:trace-dd-char-700 从 F/Q 不同理想的迹对偶及相对迹整性证明扩张理想 ddS 的逆对绝对迹整；以有限位 CRT 同余逼近和真实 psiEf 对角乘积字段恢复 PsiTrCore/PsiDd。lem:finite-root-dd-700 用 aaD(a)=ddS^(a−rS) 与非零分式理想可逆性证明相邻根系数在 ddS^{-1} 的有限位扩张中，末项用 z∈L0，故 psi_B=1，覆盖空旗标。lem:bez-cong-char-700 同时证明格子模 g 与加法字符的互素分母消去。prop:ncong-char-700 在 K∩NCong 的参考框降层同余上构造乘法字符，逆元用逐级旗标解出，交叉项由 (x−1)(y−1) 降两层而消失模 g；不将剩余环当成域，也不要求载体在更小 K2。prop:level-char-transfer-700 用 GoodC、整配对、显式双曲投影、C² 清分母及 Bezout 证明参考 e/z/b 差分与首根和的字符相等，补齐 unipotent_in_level 的数学机制；中间块根由实际配对整同余消失。thm:orbit-chi-trivial-700 对同一 RatLink 有理矩阵根和 q 识别两个位字符，使用 psiEf_rat 字段恢复 PsiProd；列运输 h x_u 及格子保持给 NilradicalConjLevel，实际载体 unitriangular ξ 和 FrameTie/ModGAt 给 NCong，在 K∩NCong 的共轭不变性下得有限位字符相等，再用乘积公式得到 ChiTrivialC。均为真实结构字段下的纸面推导，不另构造 HidaSetting、FrameTie、ModGAt、理想幂与全局字符字段本身，也未完成其全部传递审计。非相关 LemmaVC 结合 v0.149 AvgCore 与 v0.150 NonRelCharC 后，仍须 OOIntAllC。
+
+解析主链实际定位：DoubleCosetSingleUnfolding.ooLintSumC_of_parts 由 SlabCoverC、MajPtC、RInvC、CountC、NeatKu 给 OOLintSumC；SlabMajPtPf.pointwise_majorant_by_columns 以有限列和及常数1给主控；Slab.ooLintSum_of 使用 FoldOK、fold_l2_bound_c、slab 严格覆盖及有限位 K2 的正体积，有限列与格子索引求和得到总非负积分有限，而不是逐项有限即总和有限。已定位但未完整读取 SlabCountPfFinal.countC_holds、SlabCountPfLeviGlue.levi_finite_index、PoincareSeriesInner.fold_l2_bound_c（不记作本轮完整核验）。保留 LeviFinC、SlabCoverC、FoldOK 及实际局部衰减、复现输入；下一轮集中证明这些实质条件，随后转向对角估计。OOIntAllC、AbsConvC、KppOff、LinkS、TopG 尚未整体闭合。
+
+五板块：I 经典输入下终端归约保持；II/V 共享的有限位字符及格子组合字符义务有纸面证明，真实结构及解析供给保留；II TopG、III Row、IV VWin、V Theta/Green 仍未整体闭合。第211章历史反例传递隔离未完成。原每小时任务未修改。
+
+实际验证：实时 HEAD、台账、main.tex、相关原章及上述10个固定 Lean 文件相关声明读取；审计分支章节 blob 回读，8章不变，39标签唯一、新引用及 LaTeX 环境配对通过字符串检查。未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环审计或独立专家复核。封面历史 v0.120 保留。GRH 尚未由中文稿独立证明。
