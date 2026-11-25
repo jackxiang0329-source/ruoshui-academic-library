@@ -5044,3 +5044,236 @@ Plancherel、分离、类集代表数量界及
 I 仅逻辑归约完成，II--V 尚未整体闭合，
 终端 $H$ 未由本稿无条件证明。
 未执行独立 Lean 内核重放及第211章依赖隔离。
+
+\section{球形谱的小范数测试与坏谱计数}
+\label{sec:small-planch-count-548}
+固定上游 7cbf7a0，接续 \ref{sec:frame-densegen-548}。
+本节只处理 DenseGen 的坏谱计数切口；
+经典 Satake 同构及 Macdonald 球形 Plancherel
+直接引用，不重复源 GammaInt 等一般调和分析。
+
+\begin{theorem}\label{thm:small-symmetric-test-548}
+令 $a\ge1$，$\Phi\in\mathbb C[X_1,\ldots,X_a]$
+非零。对任意 $\delta>0$，存在对称 Laurent
+多项式 $p$，使对所有 $z\in(\mathbb C^\times)^a$，
+$\Phi(z)=0$ 蕴含 $p(z)=1$，且
+\[
+ \int_{\mathbb T^a}|p(z)|^2\,dz<\delta
+\]
+（归一化 Haar 测度）。
+\end{theorem}
+\begin{proof}
+置 $P=\prod_{\sigma\in S_a}\Phi(X_{\sigma(1)},
+\ldots,X_{\sigma(a)})$。
+每个置换是整环自同构，故 $P\ne0$；
+乘积对称，且在 $\Phi$ 的零集上消失。
+任意非零多项式在单位环面上的零集测度为零：
+一元由有限根数；多元对最后一个变量展开，
+至少一个系数非零，归纳知该系数在其余环面
+几乎处处非零；对这些点的一元截面仅有限根，
+由 Fubini 得结论。Laurent 情形乘单项式化为
+普通多项式，零集不变。
+令 $P^*(X)=\sum_\alpha\overline{c_\alpha}X^{-\alpha}$
+（$P=\sum_\alpha c_\alpha X^\alpha$），仍对称，
+且 $P^*(z)=\overline{P(z)}$ 于环面。
+取 $c=(1+\max_{\mathbb T^a}|P|^2)^{-1}>0$，
+令 $p_m=(1-cPP^*)^m$。
+在所有 $\Phi(z)=0$ 的非零复参数上
+$p_m(z)=1$，不要求 $z$ 属单位环面。
+在环面上 $0\le1-c|P|^2\le1$，
+且几乎处处严格小于1。
+支配收敛定理给 $\int|p_m|^2\to0$。
+取有限 $m$ 即得。
+\end{proof}
+对应 SmallPf、SymEx、StarEx、NullZero。
+特别不能把一般自守球形参数限制在单位环面；
+这里只在 Plancherel 积分处使用单位环面。
+
+\begin{proposition}\label{prop:planch-locop-548}
+设 $F$ 为非阿基米德局部域，剩余域大小 $q$，
+$G=GL_a(F)$，$K_0=GL_a(\mathcal O_F)$，
+Haar 测度 $\mu$ 取 $\mu(K_0)=m>0$。
+对任意对称 Laurent 多项式 $p$，
+存在有限支撑系数 $h$，其支撑中元素代表
+互异右陪集 $gK_0$，且
+\[
+ \sum_g|h(g)|^2\le C_F\int_{\mathbb T^a}|p(z)|^2dz,
+ \qquad \sum_g h(g)\pi(g)v=p(z_\pi)v
+\]
+对所有不可约光滑球形表示及其 $K_0$ 固定向量
+成立。常数 $C_F$ 与 $p$ 无关。
+\end{proposition}
+\begin{proof}
+直接引用规范化 Satake 同构与 Macdonald
+球形 Plancherel 定理。
+在 $\mu_0=\mu/m$（标准紧群体积1）下，
+球形 Hecke 函数 $f_0$ 的变换为 $p$，
+且
+\[
+ \int_G|f_0|^2d\mu_0=
+ c_{a,q}\int_{\mathbb T^a}|p(z)|^2
+ \prod_{i<j}\left|\frac{1-z_i/z_j}
+ {1-q^{-1}z_i/z_j}\right|^2 dz .
+\]
+$c_{a,q}>0$ 由单位 Hecke 元的范数归一化，
+含 Weyl 群阶因子；这里无需猜测其具体数值。
+每个分母范数至少 $1-q^{-1}>0$，
+分子至多2，故密度有统一有限上界。
+令 $f=f_0/m$，则 $\mu$ 下卷积及 Satake
+变换仍与 $f_0,\mu_0$ 相同。
+紧支撑右 $K_0$ 不变函数在有限个陪集非零，
+从每个陪集取一个代表 $g$，令 $h(g)=mf(g)$。
+陪集积分给
+$\sum_g|h(g)|^2=m\int_G|f|^2d\mu
+=\int_G|f_0|^2d\mu_0$，
+因此可取 $C_F$ 为上述密度上界。
+在固定向量上，有限陪集求和正是
+$\int_G f(g)\pi(g)v\,d\mu(g)$，
+规范化 Satake 本征关系给结论。
+它适用于任意球形参数，而不要求 tempered；
+固定向量为零时等式平凡。
+\end{proof}
+对应 RepsEx、Planch、LocOp（EigOfHasSat）。
+经典文献：I. G. Macdonald,
+\emph{Spherical Functions on a Group of p-adic Type},
+1971；Aubert--Plymen 关于 $GL(n)$ 的显式
+Plancherel 公式，C. R. Math. 2004,
+DOI 10.1016/j.crma.2004.03.026。
+本节引用经典定理的适用结论和密度形状，
+不声称独立重证 Macdonald 公式。
+实际源的 $qF$、integralGL、satakeTransform、
+zonalSpherical 与规范化需识别：
+SphDict 的生成元 $T_r$ 本征值
+$q^{r(a-r)/2}e_r(z)$，$r=a$ 的中心元
+及其逆给对称 Laurent 生成，故须匹配全部
+初等对称函数，非只比较 $T_1$。
+若源 Haar 体积为 $m$，其 LocOp 系数为 $mf(g)$，
+与上述公式一致。若改用逆参数规范，则在
+环面同时取逆保持 Haar 和密度，但在坏谱测试处
+必须同样运输 $\Phi$，不能任意换规范。
+尚未执行源全部规范化定义的形式验收。
+
+\begin{proposition}\label{prop:count-cover-sep-548}
+保持实际分裂位 $w_0$ 的局部嵌入、有限水平
+$K$ 在该位投影为1、Tower 的紧开正规递减
+$J_n\triangleleft J_0$ 且收缩至单位邻域基，
+$C_n=lev(K,w_0,J_n)$。
+设源有限/无穷分解、LocComm、LevFacts、
+有理点闭离散及无穷位紧性成立。
+则有固定有限代表集 $S$，
+每层覆盖代表可取 $s r(q)$，
+$s\in S,q\in J_0/J_n$。
+对于固定有限支撑 $T$，若其元素为有限位，
+在 $w_0$ 及同一实素位的相关因子上为1，
+且不同元素的相对差不属于 $K$，
+则这些代表在充分深的所有层上满足 Separates。
+\end{proposition}
+\begin{proof}
+直接引用 definite unitary 的有限类集定理，
+对 $C_0$ 取 $S$，即
+$G(\mathbb A)=G(\mathbb Q)S G_\infty C_0$。
+真实 LevFacts 把 $C_0$ 元素写为 $kj$，
+$j$ 仅在 $w_0$ 的局部因子，$j_{w_0}\in J_0$，
+且 $j$ 与 $K$ 交换。
+取商群每个陪集 $q$ 的局部提升 $r(q)$，
+则 $r(q)^{-1}j$ 的局部投影属于 $J_n$，
+从而 $kj=r(q)c_n$，$c_n\in C_n$。
+有限位与无穷位交换，故覆盖代表如所述，
+数量至多 $|S||J_0/J_n|$（不要求互异）。
+
+若有同一代表 $sr$ 的碰撞，
+$sr t'=\gamma(sr t)xc$，
+$t,t'\in T,c\in C_n,x\in G_\infty$。
+$r$ 与 $t,t'$ 交换，无穷位与有限位交换，
+所以
+\[
+ \gamma=s t'(r c^{-1}r^{-1})t^{-1}x^{-1}s^{-1}.
+\]
+$r,c\in C_0$，故所有可能 $\gamma$ 落在
+固定紧集 $S T C_0 T^{-1} G_\infty S^{-1}$，
+与有理点群的交有限。对其中非单位 $\gamma$，
+每个 $s$ 的 $cLoc(w_0)(s^{-1}\gamma s)$
+均非单位：否则局部共轭消去后由有理矩阵
+嵌入单射得 $\gamma=1$。
+收缩的 $J_n$ 最终排除这有限个非单位值。
+另一方面碰撞式在 $w_0$ 投影给
+$cLoc(w_0)(s^{-1}\gamma s)=r_{w_0}c_{w_0}^{-1}
+r_{w_0}^{-1}\in J_n$，用其在 $J_0$ 内正规性。
+故充分深时 $\gamma=1$。
+于是 $t'=txc$，有限与无穷位交平凡给 $x=1$，
+$t^{-1}t'=c$ 的 $w_0$ 投影为1；
+由 LevFacts 的核判定 $c\in K$，
+支撑分离假设给 $t=t'$。
+阈值只依赖固定 $S,T,C_0$，对所有更深层成立。
+\end{proof}
+对应 CoverPf、EqOneOfFinInf.sep\_pf、RatFin。
+类集有限性可引用经典各向异性群的 adelic
+紧性加有限水平开性，但源具体 definite
+Hermitian 群及其有理点拓扑须识别。
+不能先令 $T$ 随 $n$ 改变再使用此固定支撑论证。
+
+\begin{theorem}\label{thm:bad-spectrum-count-548}
+保持上一命题及真实 PartFacts、LocOp、GlobOp
+的模型识别。令 $w$ 为远离 $w_0$ 的分裂位，
+$K$ 在该局部因子的截面恰对应 $K_0$。
+对非零 $\Phi$，设 $B_n$ 为 $C_n$ 固定形式中
+在 $w$ 不满足 GenAt$(w,\Phi)$ 的不可约分量和。
+则对任意 $\epsilon>0$，充分深的所有层有
+\[
+ \dim_{\mathbb C}B_n\le\epsilon |J_0/J_n|.
+\]
+\end{theorem}
+\begin{proof}
+由 Small 取 $p$ 在 $\Phi$ 的全部零点等于1，
+并使环面平方积分任意小。
+LocOp 的支撑代表经分裂位局部同构嵌入全局，
+系数保持，支撑远离 $w_0$；
+若两个提升的相对差在 $K$，局部投影在
+$K_0$，故代表相同。真实 GlobOp 还用
+局部组件识别将固定向量的标量等式运输到
+全局自守分量；不能只凭两个群同构就推出
+任意全局表示的局部张量分解。
+对坏分量存在实际球形参数 $z$ 使
+$\Phi(z)=0$，故对应算子在其固定向量上为1。
+即使同一分量另有参数枚举，Satake 多重集
+唯一且 $p$ 对称，标量一致。
+PartFacts 的有限和及 $K\subset C_n$
+使算子在整个 $B_n$ 恒等。
+先固定权重基的矩阵元统一界 $M_0$
+（无穷位紧及连续），记 $D=(\dim W.Sp)^2M_0^2$。
+先选 $S$，再令局部算子的平方系数和
+$\le\epsilon/(D|S|+1)$，
+例如在 Small 中取
+$\delta=\epsilon/((D|S|+1)(C_F+1))$。
+此后才固定支撑 $T$ 并取 Sep 的共同深度。
+由前节 CountCore 的评估单射、固定子空间
+Hilbert--Schmidt 界及支撑分离，
+\[
+ \dim B_n\le D|S||J_0/J_n|\sum_t|h(t)|^2
+ \le\epsilon |J_0/J_n|.
+\]
+其有限维性也由有限点评估单射给出。
+\end{proof}
+对应 NeglAt、OpOfFinsetSum.count\_pf。
+接 CountGen 对有限素集取共同深度，再接
+\ref{prop:step-dense-548} 的有限迭代，
+获得在上述实际模型识别和自守分解条件下的
+DenseGen 完整传统数学传递。
+继续接 ToPolyX、StepSt、CongUWG 的同一
+算子系及有限多项式截除，可复用前文，
+不重复计数及插值代数。
+
+\paragraph{验收边界。}
+本节实际完成 Small 的对称测试短证，
+以经典球形 Plancherel 替代一般调和分析，
+重构 Cover/Sep 及 Count 的共同深度证明。
+尚须逐项核对 SphDict、GlobOp 的真实局部组件、
+有限类集模型、Tower/LevFacts 与自守代数分解。
+因此 DenseGen 的数学核心已有条件式完整链，
+但不能把所有源模型识别记为已经无条件证明。
+下一步优先 ClosedAtL/ClosedTr 的晶体及 Weil
+迹极限，以及实际几何 GeoOne 的供给；不再
+扩写经典球形调和分析及本节计数。
+I 仅逻辑归约完成，II--V 尚未整体闭合，
+终端 $H$ 未由本稿无条件证明。
+独立 Lean 内核重放及第211章依赖隔离未执行。
