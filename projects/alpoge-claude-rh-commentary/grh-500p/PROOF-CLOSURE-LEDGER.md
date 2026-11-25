@@ -1164,3 +1164,34 @@ prop:ram-free-model-605：以自由类轨道代表、零纤维蕴含构造实际
 五板块状态：I 经典输入下终端归约保持；II FormB、HostFactsS 条件接口、强迹数值机制保持，RamRank 的有限轨道代数和双陪集消扭有独立证明，完整 TopG 尚未闭合；III Row、IV VWin、V Theta/Green 等完整供给未独立闭合。未消除的几何输入不得改称已证明。
 
 实际验证：读取实时 HEAD、台账、main.tex、相关原章及上述9个固定源文件；审计分支新增节回读，8章不变，13个标签唯一，新引用目标与环境配对通过结构检查。未执行 XeLaTeX、Lean 内核重放、全书编译、全局公理及循环审计或独立专家复核。第211章反例完整依赖隔离仍未完成。封面历史 v0.120 保留。原每小时任务未修改。GRH 尚未由中文稿独立证明。
+
+
+## 统一合稿阶段32（v0.147）：LinkS 退化非对角分支的几何与 Schur 证明
+
+基线 d319486a36370f03c807cfadc2d37436e9e709a8。第700章原位新增三命题，文件 chapters/693_700_finite_levi_cayley_unipotent_lattice.tex，blob 3b9b3cd69f1b3b9a16021a646e2eb1433cb73dab，提交 a255701543bce3d1fa926f2e206dc0ff8aa402c2。不增章或文件，main.tex 不变。
+
+| 固定源 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 | blob |
+|---|---|
+| KloostermanDiagonalOfConditions.lean | ac40c2950e2f29f484e7d580c64d1d44732a46f8 |
+| DiagCLC.lean | d6d0b5f00353b667f340233cbacc08111120bd8c |
+| ThmSOwn.lean | a38627e2c6d69c1a56c31507dd3981dda2597e7a |
+| PairsDegCutCOfSteps.lean | 2584fc1e976ef43f74c9e067c4ac280f018b0c1a |
+| KppOffCOfSteps.lean | 7ddf12d27c05a060679b37e64cfc5c2136c82ff1 |
+| DiagCL.lean | fa7dec6d60ea45bdd99e01ed2e39ad8af6e37592 |
+| RowsOther.lean | aaf5c0210f26d701b19d98ccd15c7b8b7cf6c212 |
+| RowsConc.lean | 33aa2cac882fa5e1f0e6472274e570655235aa64 |
+| SchurNFCOf.lean | 0f389346e17371fd9a09a45e645f645b8d042850 |
+| KappaOffDiagonal.lean | 9180a63c81a83047a57dc4d4a9fd113205995186 |
+| FixedDecomposition.lean | fc9dcbb39dd931eb68dfa7b03b2f9033349a02cb |
+| SchurCoreA.lean | a9bded43ee61ee2b7c86d57c90a039755286b2df |
+| ClmEqZeroOfSpan.lean | 7d2d6c44105366af1d7995ff9da1f869f0c7a5f6 |
+| NormAdditiveCharacterTypePrimeEqOne.lean | ed946f56239c4740058490e32e820e6fccba1b1d |
+| SubOneMulVecFix.lean | 07bcd7d8103ee687015731b8345e49f25b0edb4b |
+
+prop:deg-frame-stab-700：在真实 CplxNF 前两项及双曲框正交补输入下，修正两正定框架进入共同固定子空间的正交补；第二框架与第一框架相差的余项位于 S∩S^perp，保持 Gram，K* K=I。构造共同稳定子在正定子空间按 M 作用、正交补恒等，两个压缩矩阵为 M、K* M K。无需将不定空间中的零范数向量当作零，亦无需独立假设源第三项更强的交空间结论来完成此矩阵计算；但前两项正规形、WfrSpan、LeviTens、代表酉运输仍需供给。prop:tensor-schur-700：内积乘积与张成推出坐标插入线性，以 Q=J*PJ' 切出一个不同局部表示，Q pi'(C) 为未扭曲交织映射，Schur 消失后恢复 P=0；源 adm7 的局部不同参数由不可约性及双向低权支配反对称证明，不可把任意不同标签当作不等价。prop:orbital-cov-700：保留实际轨道积分换元不变性，以秩一算子共轭与 Bochner 积分交换恢复协变或非平凡组合字符消失。固定源实际 CovariantRepresentationZero 仍依赖 AvgCore、RHaarRel0、ShiftCore、FixNormC 等群测度输入。
+
+实际 KppOffC_holds 由 FixedDecomposition.kppOffC_of_steps0 拼接；对于不 relevant 的项用 LemmaVC，relevant 且 G=0 的项用协变、SchurNFC 逐项消失，再由有限块及 HS 嵌入恢复零算子。相同词不能使用此消失（恒等交织反例）。KppDiagC 的实际界为 d_u^S exp(-kf log k)，需要 PairsDegCutC 幅度可和、Gauss 界与 Gram 正性；DiagCL 另需 RowBig/RowNotScalar、RowNG、RowMain、IdOne 及 DiagNumC。LinkS 尚未无条件闭合，不将上述三条条件式数学证明称为完整主估计。下一阶段核验实际 CplxNF、轨道换元、对角幅度和 S30/A30 计数；不重复 Schur 代数。
+
+五板块状态：I 经典输入下终端归约保持；II 的 FormB 与有限算术、秩、强迹及 KppOff 部分机制已有纸面证明，TopG 整体供给未闭合；III Row、IV VWin、V Theta/Green 完整供给未闭合。真实未证接口不可标记为已消除。原第211章反例完整依赖隔离仍未完成。
+
+实际验证：读取实时 HEAD、台账、main.tex、相关原章和上述15个固定源文件；新增节环境配对、12标签唯一、8章不变、审计分支 blob 回读通过（结构检查）。本轮未执行 XeLaTeX、Lean 内核重放、全书编译、公理或循环依赖审计及独立专家复核。封面历史 v0.120 保留。原每小时任务未修改。GRH 尚未由中文稿独立证明。
