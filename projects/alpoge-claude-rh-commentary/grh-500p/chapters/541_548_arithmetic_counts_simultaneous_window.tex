@@ -5277,3 +5277,260 @@ DenseGen 完整传统数学传递。
 I 仅逻辑归约完成，II--V 尚未整体闭合，
 终端 $H$ 未由本稿无条件证明。
 独立 Lean 内核重放及第211章依赖隔离未执行。
+
+
+\section{局部闭性中的矩阵层、读取映射与两种迹极限}
+\label{sec:closed-l-tr-limit-548}
+固定上游 7cbf7a0，承接第548章的 Hodge 幂和
+与 DenseGen 主链。以下只处理 ClosedAtL、
+ClosedTr 的实际必要输入，不重复 Newton 恒等式、
+经典有限维表示理论及局部赋值延拓。
+两种迹极限不得混同：前者在 $\mathbb C_\ell$ 中
+取数值极限，后者在 $A_{\rm cris}$ 中用整除性。
+
+\begin{proposition}\label{prop:layer-sst-548}
+设源 Layer 的第 $k$ 个表示 $r_k$ 在有限扩域
+$L_k/\mathbb Q_\ell$ 上定义，矩阵族
+$b_s=(b_{sk})_k$ 为
+$\bigoplus_k M_a(L_k)$ 的 $\mathbb Q_\ell$ 基，
+且有真实 Reads 的等变条件
+\[
+ r_k(g)b_{sk}=\sum_t\rho(g)_{ts}b_{tk}.
+\]
+则 $qRep(\rho)$ 等变同构于
+$\bigoplus_k(\operatorname{Res}_{L_k/\mathbb Q_\ell}
+r_k)^{\oplus a}$。
+若各 $r_k$ 半稳定（分别晶体），且源周期环、
+不变量与标准 Fontaine 范畴已经识别，
+则 $qRep(\rho)$ 半稳定（分别晶体）。
+\end{proposition}
+\begin{proof}
+坐标映射 $x\mapsto(\sum_s x_s b_{sk})_k$
+由实际 indep/span 两字段为双射。
+每个矩阵按列排列成 $a$ 个 $L_k^a$，
+真实 Reads 给左矩阵乘法的等变性。
+这里既不需要 $\rho$ 半单，也不要求所有
+$L_k$ 相同。限制系数到 $\mathbb Q_\ell$
+时，周期张量与群作用不变，维数乘以
+$[L_k:\mathbb Q_\ell]$；
+有限直和的周期不变量为各分量不变量的直和。
+直接引用标准半稳定及晶体表示的周期比较
+判据，即得结论。
+\end{proof}
+对应 IsSemistableLatticeInMatrixAlgebraLayer
+的 coordEquiv、isSst\_resQ 与 main。
+不能只从 Reads 的一条等式推出基的满射；
+此处真正使用 Layer 的 indep/span。
+
+\begin{proposition}\label{prop:reads-quotient-548}
+设 $V=\mathbb Q_\ell^d$ 带 $\rho$，
+$W=L^a$ 带 $r$，$L$ 为有限扩域。
+若真实 Reads 给矩阵 $b_i\in M_a(\overline{\mathbb Q}_\ell)$
+和 $e\in\mathbb Z_\ell^d$，满足
+\[
+ r(g)b_i=\sum_j\rho(g)_{ji}b_j,\qquad
+ \sum_i e_i b_i=I_a,
+\]
+则 $W$ 作为 $\mathbb Q_\ell$ 表示是有限个
+$V$ 的直和的商。故在标准周期比较理论下，
+$V$ 的 de Rham 性或晶体性分别传到 $W$，
+且保持相应的 $L$ 系数性质。
+\end{proposition}
+\begin{proof}
+取 $L$ 线性投影
+$p:\overline{\mathbb Q}_\ell\to L$，
+其在 $L$ 上为恒等（扩充向量空间基）。
+定义 $\Phi(x)=\sum_i x_i b_i$。
+对每个 $v\in W$，令 $F_v(x)=p(\Phi(x)v)$，
+逐坐标使用 $p$。由于 $r(g)$ 的系数在 $L$，
+有 $F_v(\rho(g)x)=r(g)F_v(x)$，
+且 $F_v(e)=v$。
+取 $W$ 的有限 $\mathbb Q_\ell$ 基 $v_j$，
+则 $(x_j)\mapsto\sum_j F_{v_j}(x_j)$
+为等变满射，因为其像含所有 $v_j$。
+直接引用经典 de Rham、晶体表示在有限直和
+及子商下封闭的定理；限制或恢复有限系数的
+周期维数按扩域次数转换。或者对上述满射
+逐纯张量运输不变量的周期环张成判据，
+正是源 ReadPass 的 dr\_pass 与 crys\_pass。
+投影 $p$ 不需要连续：$F_v$ 是有限维
+$\mathbb Q_\ell$ 线性映射，自动连续。
+\end{proof}
+这里不同 $v$ 的读取映射一般不同，不能
+声称某一个 $F_v$ 已满射。此处将
+DeRhamCrystallineOfLatticeReads 的
+exists\_read\_map 及其两个性质传递合为一条。
+经典子商封闭只在实际周期环比较已建立时引用。
+
+\begin{theorem}\label{thm:cover-trace-limit-548}
+保持真实 Cover、矩阵 $U,U_m$ 及 $\sigma$。
+令 $f:\overline{\mathbb Q}_\ell\to\mathbb C_\ell$
+为 $\sigma$ 后接嵌入，$Z$ 为 $\mathbb Z_\ell$
+的标准嵌入。设
+\[
+ t_i=f(\operatorname{tr}b_i),\quad v=Z(e),\quad
+ X_j=tU^jv,\quad
+ t_{mk,i}=f(\operatorname{tr} b_{m,i,k}).
+\]
+行向量 $t,t_{mk}$ 及列向量 $v,v_m$ 使用
+源约定。假定对每个 $m,k,j$ 有
+$t_{mk}U_m^jv_m=S_j$，且 $S_0=a>0$。
+若源的统一矩阵界、近似交织及 Cover 的
+unit/trace/reads 字段成立，则对所有 $j$ 有
+$X_j=S_j$。
+\end{theorem}
+\begin{proof}
+采用非阿基米德逐项最大范数（空指标取0），
+矩阵乘法与矩阵向量乘法次乘性无维数因子。
+置 $B=\max(1,Bd)$，$\tau=\max(1,\|t\|)$。
+给任意精度 $N$，由实际 hcomp 取 $m\ge N$，
+记 $P=Z(\Pi_m)$、$v_m=Z(e_m)$，
+$T_m=\sum_k f(c_{mk})t_{mk}$，
+$C_m=\sum_k f(c_{mk})$，$\epsilon=\ell^{-N}$。
+源 unit 的整除条件、trace 条件以及
+$f$ 为等距且固定 $\mathbb Q_\ell$，给
+\[
+ \|v-Pv_m\|\le\epsilon,\quad
+ \|tP-T_m\|\le\epsilon,\quad
+ \|UP-PU_m\|\le B\epsilon,\quad\|v_m\|\le1.
+\]
+由伸缩和
+$U^jP-PU_m^j=\sum_{h=0}^{j-1}
+U^{j-1-h}(UP-PU_m)U_m^h$，
+对于 $j\ge1$ 有范数界 $B^j\epsilon$；
+$j=0$ 左端为零。
+分解差为三项
+\[
+\begin{split}
+ X_j-C_m S_j={}&tU^j(v-Pv_m)\\
+ &+t(U^jP-PU_m^j)v_m\\
+ &+(tP-T_m)U_m^jv_m .
+\end{split}
+\]
+故 $\|X_j-C_m S_j\|\le \tau B^j\epsilon$。
+特别是 $X_0=a$ 来自真实 reads.one，
+而不是由近似层的非零性猜出。
+于是 $|a||1-C_m|\le\tau\epsilon$。
+虽然 $a$ 是正整数，$\ell$ 可整除 $a$；
+这里必须保留正数 $|a|^{-1}$，不能置为1。
+固定 $j$ 得
+\[
+ |X_j-S_j|\le
+ \max(\tau B^j,\tau|S_j|/|a|)\ell^{-N}.
+\]
+常数独立于精度及层维数，任意 $N$ 令右端
+趋零。无须构造 $U_m$ 的逐项极限，
+也不要求不同层有相同的维数。
+\end{proof}
+对应 TracePowEqAlongLatticeTowerCover 的
+core、trace\_pow\_eq；源使用稍宽的三项和界，
+上述最大范数界为同一输入下的加强。
+$S_0=a$ 在 ClosedOfCover 中由 lay\_pos
+与任一实际分量的零次幂迹取得。
+具体地，若第1层无分量，则 Layer 的独立性
+迫使层维数为0；mod $\ell$ 的 onto 迫使
+底层维数为0，再由 reads.one 与 $a\ge1$
+矛盾。不能直接从 $S_0=a$ 推出有分量。
+
+\paragraph{ClosedAtL 的实际回链。}
+CoverExists 先取真实底层整数格、Reads、
+小迹整除界 $c$ 与迹界 $K$，再按精度 $n$
+选择误差 $\ell^{-(n+K+c)}$ 的有限迹组合。
+以 $U_n=\bigcup_{j\le n}s_j$ 固定递增分量集，
+补零系数保留原迹组合。对每层的格参数下界
+$M_{0,n}$ 取 $M_n=\sum_{j\le n}M_{0,j}$，
+同时满足单调及逐层下界；实际
+exists\_equivariant\_transition\_matrix\_cover
+由同一分量嵌入、Carries 与格坐标产生过渡矩阵。
+CoverPull 对 $j_\ell$ 预合成全部表示，
+不改变格、单位、迹、模幂满射字段；
+$j_\ell$ 无须满射。仍须验收小迹整除、格层构造
+及过渡矩阵的真实供给。
+ClosedOfCover 对全部嵌入的固定跳跃取统一
+$N_0=\max_{\tau,h\in J(\tau)}|h|$（空集取0）。
+由命题 \ref{prop:layer-sst-548} 得各层半稳定，
+实际 layer\_DdR\_bounds\_alt 与 BK 有界跳跃
+给层 frame；真实极限格定理给 $F_0$。
+由 frame 的 de Rham/晶体判据及
+命题 \ref{prop:reads-quotient-548} 传至目标。
+对于每个指定嵌入 $\tau$，延拓并取逆
+$\sigma$，同一个非单位根 $z$ 的幂和
+$S_j=\sum_{h\in J(\tau)}(z^h)^j$。
+实际 adaptedBasis\_theta\_galoisFixed\_poles、
+theta\_conj\_bounded\_compatible\_breuilKisin\_frames
+供给 $U,U_m,Bd$ 及近似交织；真正的
+hodgeTateOperator\_pow\_eq\_sum 把各层及目标的
+迹读出识别为各自 Hodge 幂和。
+应用定理 \ref{thm:cover-trace-limit-548}，
+再用前文 Newton 恒等式，恢复全部重数。
+任给所需 $LL'$，取含 $LL'$、$Bw.LL$
+及目标矩阵系数的同一个有限域模型；
+由 $LL'$ 的原嵌入复合包含映射，
+保持 $J(\tau)$ 不变。
+BK 有界层、极限 frame、周期算子识别仍为
+非经典实质义务，不能由本节线性代数反证成立。
+
+\begin{proposition}\label{prop:closedtr-separated-548}
+设 $A=A_{\rm cris}$ 为 $\ell$ 进分离且
+无 $\ell$ 挠的环，$s\in A$ 的像在
+$B_{\rm cris}$ 中为单位。若真实 TrStep 对
+固定非零差 $p-\theta$ 及所有精度 $M$
+给出同一个 $c_2\ge0$ 使
+$\ell^M\mid\ell^{c_2}s$，则该非零差不可能存在。
+\end{proposition}
+\begin{proof}
+由分离性 $\bigcap_{M\ge0}\ell^M A=0$，
+故 $\ell^{c_2}s=0$。
+由无 $\ell$ 挠得 $s=0$，
+与其在非零周期环中的像为单位矛盾。
+这里分离性及无挠各不可由一般环的
+形式整除关系推出。
+\end{proof}
+在实际 TrLimHolds 中，先假设 $p-\theta\ne0$，
+取固定 $c_1$ 使底层迹和 $\ell^{c_1}(p-\theta)$
+的范数不超过1，再取固定 $c_2$ 使
+$0<\ell^{-c_2}\le|\ell^{c_1}(p-\theta)|$。
+此后对任意 $M$ 选择 $m\ge M$，
+把源 unit/trace、hlink 与指定 Weil 迹的
+近似误差均降至精度 $M$。
+实际 TrStep 用 Func 的线性泛函 $\lambda$
+同时控制归一化迹误差与目标非零差，
+令 $q=\lambda(\ell^{c_1}(p-\theta))$，
+$|q|\ge\ell^{-c_2}$，故 $q\ne0$。
+TrId 和 core 将交织及 unit 的整除性
+运输到周期环：乘上 $\ell^{c_1}$ 后
+各项的和是 $\ell^M Y$ 的像。
+$\ell^{c_2}/q$ 的范数至多1，由真实
+exists\_lifts\_of\_norm\_le\_one 提升至 $A$，
+乘回消去 $q$，利用 $A\hookrightarrow B_{\rm cris}$
+单射得 $\ell^M\mid\ell^{c_2}s$。
+不允许让 $c_2$ 随 $M$ 增长。
+因此由命题 \ref{prop:closedtr-separated-548}
+得到目标 Weil 迹等式。该整除论证不能
+直接替换为在 $B_{\rm cris}$ 中取范数极限；
+Func、TrId、整提升和周期环分离无挠识别待验。
+
+\paragraph{两条局部闭性的共同入口与验收。}
+ClosedPhiOfClosedTr.closedTr\_of 首先调用
+ClosedAtL 得目标晶体性，再用 CoverJ 的
+指定 Weil 迹见证、FrEx 的实际 frame，
+以及 OpEx2 的共同算子族。对整数 $\alpha$
+取 $\alpha_+=\max(\alpha,0)$、
+$\alpha_-=\max(-\alpha,0)$，
+$\alpha=\alpha_+-\alpha_-$；
+FixOf 分别给两个非负次数固定性，
+Tie2 分别在目标与各层读取实际 Weil 迹，
+TrLim 才给等式。不得只验正次数。
+ClosedPhiHolds 的六项输入完整保留，
+特别是 OpEx2 下的 SecU/CoreU、InvQ/InvU、
+LinkZ/LinkA/LinkQ、ZeroAp/LinkRec、
+LinkOp/FixW/OpOne；Tie2 的 TieRep/TrLin/
+CoordEx/CoordWD/ColInv/WeilPhi/TestTr。
+本节不重复前文 ClosedPhi 的幂迹识别。
+本轮给出四条可独立复核的数学桥及实际回链。
+真正未验收的是 BK 有界极限格、周期算子和
+Func/TrId 的实际构造、几何 GeoOne 及局部整体相容。
+III/IV 的共享 Row0b 仍非无条件完成。
+I 仅逻辑归约完成，II--V 未整体闭合；
+终端 $H$ 未由本稿无条件证明。
+未执行独立 Lean 内核重放或第211章证明项隔离。
