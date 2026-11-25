@@ -1559,3 +1559,71 @@ thm:decderiv-compact-repro-708：真实最低型等型重数一和压缩系数�
 下一阶段直接核查 BochnerInequality/NcVOneDecomp.lean 的 Wm_khw、Wp_bound、crossOp_khw，Bochner 分层 k_highest_weight_layer_decomp、CFCore.casimir_eq_casVal_of_model、RigidUniversal 与 PsiFor/PsiMLocal。实际 evalP/evalM 框架字符、sigZero、BesselAll 尚待闭合。不重复本轮 PBW、根锥、紧核微分、参数路径及 Capelli。五板块：I 经典输入下终端归约保持；II/V 共享局部非消失链的权锥、最低权下降、全阶导数机制有实质进展；TopG、III Row、IV VWin、V Theta/Green 未整体闭合。第211章反例传递隔离待完成。原每小时任务未修改。
 
 实际验证：实时 HEAD、main.tex、台账、原章及上述 28 个固定源相关声明读取；一次尝试读取猜测路径 TMapD.lean 得404，后通过实际 PsiDatumStatement、MemLpOfBound 确定定义；一次更新前 blob 比较手录错误，重读后按真实 SHA 校验提交。审计分支 blob 回读、新节 14744 字符、8章不变、57 标签唯一、新引用目标及 LaTeX 环境配对通过字符串检查；未执行 XeLaTeX、全书编译、Lean 内核重放、全局公理及循环依赖审计或独立专家复核。封面历史 v0.120 保留。GRH 尚未由本中文稿独立证明。
+
+
+## v0.158 — Bochner 全层、Schmid、离散系列刚性和真实模型供给
+
+基线 main a41452c8a2e14eb7184db159dc5b093978b59106；原第708章续写，不增章。固定 Lean 源 CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4。新节 sec:bochner-rigidity-708，正文 blob e261a0672f1c483d325c50a78379b58c8eace9c0，四个连续正文提交 4958a61fc33e67a5783148e4c02404d4b32d1ef9、73406cace159abd1c632b3c83af853e8b3bf57bc、ca39fb8a9c0989fd47c7c28b307a9173a53ad267、7a2693d69aa2791cd9af3e33dc2caf7030b49755。
+
+十二项新增结果：
+- lem:bochner-tensor-weights-708：非紧张量最高权由最大非零坐标导出原最高权加 j 个非紧根。
+- thm:bochner-cross-spectrum-708：交叉算子自伴且紧等变，紧 Casimir 张量展开给谱分支，负谱不高于 −h−1，正谱不低于 h−n+1；负谱最高权严格降低。
+- lem:schmid-casimir-energy-708：从矩阵单位交换及伴随得到全 Casimir 能量恒等式，排除真实标量下的一阶降低紧型。
+- prop:schmid-equivalence-708：Schmid 零映射等价于一阶层无降低紧型，不用预设全层结论。
+- thm:bochner-layer-full-708：相邻非紧词交换模低层不变，逐位置负谱落入映射核；取正交原像，逐切片应用正谱界，加上紧因子非负 Casimir 得 cK(η)−cK(Λ)≥2j(h−n+1)。
+- cor:bochner-admissibility-708：有限层截断、最低等型重数一及层上紧 Casimir 算子界，Vogan 最小性。
+- thm:cfcore-model-comparison-708：双模紧同构图，在不预设第一模标量时，Schmid 等价与全层界逼出相同最高权线及相同 Casimir 标量。
+- thm:analytic-closure-708：矩阵单位能量给任意固定方向迭代阶乘界；Taylor 余项、统一于起始层的小步半径、酉平移及极分解证明闭包群不变；以前轮有限重数机制识别闭包的紧有限向量。
+- thm:rigid-graph-708：图与反图正交、最低等型重数一、系数 Gram 恒等得到刚性、唯一酉等价及不可约性。
+- thm:psm-local-holo-708：紧群共轭积分全纯；三角主子式变换及紧群变系数分部积分中的 −4ρC 项，得到左右同号块微分式；实全维子空间恒等定理与极分解近邻路径给真实局部公式、双 K 等变和 Casimir 方程。
+- thm:psifor-l2-model-708：由实际 Ψ 系数 L² 构造紧型；中心算子分布方程、K 共轭不变平滑近似、差向量统一能量界和闭生成元逐词极限供给光滑域；紧字符投影逐点识别压缩系数；经典平方可积不可约酉表示定理供给离散系列与形式度。此处不调用 DecDeriv、K2/K3 或目标非消失，避免循环。
+- prop:hc-compact-weight-exists-708：真实 HC 格点推出 μ 整数和 Λ 整数支配权，按块有限维最高权分类供给 KType。
+
+本节实际适用 GapLap 的大间隙（包括 K3 的 h−2 参数）。前文 thm:casimir-phi-decay-708、prop:casimir-operator-decay-708 已给 Ψ 自身衰减；以 thm:unitary-vol-growth-708 的较粗体积指数 2nq0 得 a>nq0 时的 L²。本节不宣称恢复源 IsPsiFor 在单独 h>8nq0 下的全部较锐利积分结论。经典输入明确保留：有限维紧群最高权分类、PBW、光滑向量公共迭代生成元域判别、平方可积不可约表示定理与 Schur 正交；使用同一 Haar 归一化。
+
+实际读取固定源码 39 个相关文件（以下路径以 src/ReciprocityTheory/ReductiveGroups/DiscreteSeries/ 为根，列 blob 便于复核）：
+| 文件 | blob |
+|---|---|
+| BochnerInequality/NcVOneDecomp.lean | cdca52cda9f9d6fff6faf4d40a360cc3e1e8899c |
+| DiscreteSeriesExistence/CFCore.lean | eb85e792957a44c2e284fa2aaacea2a9f7a764ea |
+| BochnerInequality/CasimirGapAtNoncompactWeight.lean | 99f000619d04c193f90e96dc1c84346ebd91ac58 |
+| BochnerInequality/CrossOpEigGap.lean | cfcca063c8307d3026584747ef70c9ac8f1c0143 |
+| BochnerInequality/LayerBound.lean | b78b00fc8e3b200b528f22a05133b6636196ad8a |
+| BochnerInequality/SchForm.lean | 7624ed78f629d2af66cf71d64f4866be119d0f4a |
+| BochnerInequality/Numerics.lean | ed1eebbd607e4ad9d38bcf22f5d53ab9d25a757f |
+| BochnerInequality/BochIneq.lean | 3055a9e34e1a524e51cd3b9e69d1431331c4bf3c |
+| BochnerInequality/SchPhiOneApply.lean | 1fa9a3a11619b2684464d6d6d88c2d4eb1a8a74c |
+| BochnerInequality/InnerCrossOpEigEqZero.lean | 8d4f1fb410c208bcf10eac9ff18cf01b40023e5c |
+| BochnerInequality/LayerWeight.lean | 58f8b37d1ef4b6873833c45e47c22c6c460f37f1 |
+| CasimirAlgebra/KhwLowKSubRootEqZero.lean | bc0479f07d6de9a1db05be6b897646c0cf520abc |
+| BochnerInequality/Weights.lean | ebc5c2660b5f5a2eafe5525151bbc4deeda4426f |
+| BochnerInequality/BigCas.lean | 7305b3fa3816587396d01abf3afcd9176f70e36c |
+| RigidityTheorems/RigidUniversal.lean | 66d5c1d5f52e6e9c5fa29858c711c16d1fa32511 |
+| AnalyticVectors/Closure.lean | fb0ec90ebf4bea23825c4ef7386a1411c6b7d3a1 |
+| BochnerInequality/NumRho.lean | 56bac33a2cb8b2267a20f1e3777ca5e7ccaa1b2a |
+| DiscreteSeriesExistence/CFCoreA.lean | d20514de13987e28ebe7869453a20ba9fd905471 |
+| DiscreteSeriesExistence/CFCoreB.lean | 53a3974466fd01002ca7a6e9f8db424f0236a7c2 |
+| RigidityTheorems/RigidOrth.lean | 8b3ce39316a30d4f369d1142e6b7798f39f491d5 |
+| CasimirCoefficients/PsiFor.lean | 1fbb929d7a2cd53fe888b11362fb708781ae6db0 |
+| CasimirCoefficients/PsiMLocal.lean | 2729addf517c732e9e0e3858705a479bde26fcd9 |
+| CasimirCoefficients/PsMInfNhd.lean | 31e30455eaa40a5b657b9378f4d66b0d251f2147 |
+| DiscreteSeriesExistence/DatumInj.lean | 0d53f30426e545a9f4a1c9d74bf29baa5fb01b20 |
+| DiscreteSeriesExistence/FormulaF.lean | a32aa29a8e89d6265f4a6d9a3ac1eca180c1050d |
+| CasimirCoefficients/LholClmEventually.lean | c7cce3fd94324b9ec419332efafd7a14f117461a |
+| DiscreteSeriesExistence/EqZeroOfDatumEmbeddingEqZero.lean | 837514e497ed45412c343f5c12885ffa7c3ee6e5 |
+| CasimirCoefficients/CasLPsM.lean | ac93dc5a05318f9a5dd2287808b321c389410ab6 |
+| CasimirCoefficients/ToMKMulInv.lean | 8a17b9412ba9b9a6fb30740e71dcbb37fd668d68 |
+| CasimirCoefficients/InfRight.lean | 1a54c727792074a97805d2cdc41612f30c99f837 |
+| CasimirCoefficients/ContinuousConjProjection.lean | 57e1815d4b3b6b62ad5bc6bcc39c2760671ae005 |
+| CasimirCoefficients/InfRightA.lean | f6ca50f2b2a312d4dbcda42789e475e715b7e295 |
+| CasimirCoefficients/LowMinusUpExpand.lean | 605c0120f50c50b64b24e1a6a43abb85ac35cb2f |
+| LaplaceOperators/EquivariantL2Space.lean | 0bc8d68142a1ae20b741566717c2f973dc1a0c2a |
+| CasimirCoefficients/PhiCas.lean | e0c204e8e8808da2c8bd2bd1fe9d2f1e8b888c3c |
+| CasimirCoefficients/Integr.lean | ed69c997aa4598668e94c4a93ad5f617594b865f |
+| DiscreteSeriesExistence/RightDerivativeToL2.lean | b8ff07aa374f5ef14f9ab920616778f9a4f23b87 |
+| HighestWeights/Exists.lean | 25a79d93c8545bc4ea6b03aa2c9dd9ec05f4bb73 |
+| CasimirCoefficients/ExistsMu.lean | 2a7f87f2ea37aa167fca417ded3b33c055d77b3d |
+
+依赖边界：K2/K3、DecDeriv、周期微分此前保留的上述真实离散系列模型与 Bochner 输入已在大间隙适用范围给出纸面证明，不代表全部 StepUp/StepDown 接口核对完毕。下一轮直接核查 evalP/evalM 实际框架根字符、eig/quot 同映射与 finStep 非零周期传递、sigZero、BesselAll；不重复本轮全层及模型证明。五板块：I 经典输入下终端归约保持；II/V 共享局部非消失链实质推进；II TopG、III Row/Galois、IV VWin/Selmer、V Theta/Green 尚未整体闭合。第211章反例传递隔离仍待处理。原每小时任务未修改。
+
+实际质检：基线 HEAD、原台账、main.tex、原章、固定源相关声明读取；正文新节回读 16344 字符，12 项定理/引理/命题/推论，新增章节内标签13个（含节），全文该章文件70个唯一标签，8章不变，新增引用均有目标，环境配对通过字符串检查；未实际执行 XeLaTeX、全书编译、Lean 内核重放、全局公理/循环依赖审计及独立专家复核。封面仍保留历史 v0.120。不得据此宣布 GRH 中文独立证明完成。
