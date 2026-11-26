@@ -6522,6 +6522,153 @@ $\ker(\kappa|_U)$，且含 $\gamma$。
 平凡化计数指数恰为 $(D+2)+1=D+3$，
 而非未解释的额外常数。
 
+
+\subsection{IV：幂剩余互反的正向约束与逆向实现}
+核对 \texttt{SplitPrimeReciprocity.lean} 的
+\texttt{SplitPlaces.power\_residue\_reciprocity}。
+设 $U\triangleleft\Gamma=G_K$ 为开正规子群，
+固定 $m$ 阶单位根与系数模 $V$，
+$mV=0$，$F=\Omega^U$，$\Delta=\Gamma/U$。
+在源的逆向实现部分 $F$ 全虚；正向部分
+允许实处，但平凡化条件要求在无限处分解群
+零值。选有限水平处集合 $S$ 含 $m$ 上方处，
+其理想类生成 $F$ 的类群；它是源整数水平
+的全体上方处，不是旧局部条件的较小集合。
+新 split primes 为 $v_i$，在 $F$ 完全分裂，
+选上方处 $B_i$ 与 Frobenius $\phi_i$、
+驯分歧生成元 $\tau_i$。
+本节在公式中使用算术 Frobenius；
+源亦在中间使用其逆（几何 Frobenius）。
+若全部 $\phi_i$ 取逆，则相应的
+$b_i$ 同时变号，以下零和及正交条件不变；
+关系传递的最终评价点仍按源原有选择。
+$t_g=\mathrm{cyc}_m(g)$，固定 $\zeta\in\mu_m$
+为生成元。使用与该 $\zeta$ 一致的 tame
+generator，即在局部 uniformizer 的 $m$ 次根
+上作用的差为 $\zeta$。
+源 \texttt{IsTameGeneratorFor} 提供该条件，
+一般任意惯性生成元不能直接代用。
+
+在 $S$ 单位群 $C=O_{F,S}^\times$ 上定义
+$b_i(y)$ 为 $\zeta^{b_i(y)}=\phi_i(r)/r$，
+$r^m=y$。它是加法映射 $C\to\mathbb Z/m$。
+对 $g\in\Delta$ 选代表（因 $U$ 固定
+$F,\mu_m,V$，后述表达式无关代表），
+定义 $w_{i,g}=g^{-1}B_i$。
+对应的惯性及 Frobenius 可取
+$g^{-1}\tau_i g,g^{-1}\phi_i g$。
+对 $y\in C$，该处的幂剩余符号为
+$t_g^{-1}b_i(gy)$，因为将 $y$ 的根先
+作用 $g$ 再应用 $\phi_i$，最后逆共轭，
+单位根指数乘 $t_g^{-1}$。
+另一方面，共轭的 tame generator
+在 $w_{i,g}$ 处的 uniformizer 根上
+作用指数为 $t_g^{-1}$。
+源 split place 的 degree-one 及完全分裂
+条件允许直接使用下方统一的 uniformizer；
+若改用其他 uniformizer，只差局部单位，
+其根在非分歧扩张，不改变 tame 指数。
+
+取平凡化 cocycle $(f,z)$。
+因 $U$ 在 $V$ 上平凡，$z|_U$ 为同态；
+在 $S$ 上方处及无限处，平凡化关系
+$u f(x)=f(ux)+z(u)$ 对稳定 $x$ 的
+$u\in U$ 给 $z(u)=0$。
+在其他非新增处 $z$ 在惯性上零。
+若所有 $z(\tau_i)=0$，共轭公式
+$z(g^{-1}\tau_i g)=g^{-1}z(\tau_i)$
+给新增处亦不分歧。因此 $z|_U$ 通过
+$F$ 的处处不分歧且 $S$ 完全分裂的
+阿贝尔扩张；由 $S$ 生成类群而为零。
+这给前节平凡化计数的核性质。
+
+对任意加法泛函 $\lambda:V\to\mathbb Z/m$，
+用 Kummer 理论表示同态 $\lambda z|_U$
+为 $\alpha\in F^\times/F^{\times m}$ 的
+Kummer 字符。它在 $S$ 处整个分解群
+零值，故 $\alpha$ 在这些局部域为
+$m$ 次幂；在其余非新增处不分歧，
+故 $\operatorname{ord}_w(\alpha)\equiv0\bmod m$
+（此处 $m$ 素于剩余特征）。
+在新增处，由 tame 比较有
+\[
+ \operatorname{ord}_{w_{i,g}}(\alpha)
+       \equiv t_g\,\lambda(g^{-1}z(\tau_i))\pmod m .
+\]
+将 $\alpha$ 作为主 id\`ele，
+对每个 $S$ 单位 $y$ 的 Kummer 字符作
+全局 Artin 求和。在 $S$ 处是局部
+$m$ 次幂，贡献零；其他处因该单位的
+Kummer 字符不分歧，贡献为赋值乘
+Frobenius 字符。故只剩新增处：
+\[
+ 0=\sum_{i,g}t_g^{-1}b_i(gy)
+                 \operatorname{ord}_{w_{i,g}}(\alpha)
+   =\lambda\left(\sum_{i,g}b_i(gy)g^{-1}z(\tau_i)\right).
+\]
+所有加法泛函分离 $m$ 扭群的点，
+得到源正向互反
+\[
+ \sum_{i,g}b_i(gy)g^{-1}z(\tau_i)=0
+                         \quad(y\in C).
+\]
+此处若采用几何 Frobenius，所有 $b_i$
+同时换号即可；不涉及对 $t_g$ 以外的
+非单位作除法。
+
+反向设 $F$ 全虚，给定
+$c_{i,g}\in\mathbb Z/m$ 满足
+$\sum_{i,g}b_i(gy)c_{i,g}=0$ 对所有 $y\in C$。
+选有限 id\`ele $\eta$，只在 $w_{i,g}$
+有可能非单位，且该处赋值为 $t_gc_{i,g}$
+的任意整数代表；在 $S$ 上方处取1。
+对 $S$ 单位的 Kummer 字符，其 Artin 值
+由上述同一计算为0。
+应用引理 \ref{core:compact-kummer-dual}，
+得主元素 $\alpha\in F^\times$，
+它在 $S$ 处为局部 $m$ 次幂，
+在新增处的赋值模 $m$ 为 $t_gc_{i,g}$，
+其他非 $S$ 处赋值为0。
+因此 $\alpha$ 的 Kummer 字符 $\theta$ 在
+$S$ 处分解群上为0，非新增处惯性为0，
+且 $\theta(g^{-1}\tau_i g)=c_{i,g}$。
+
+对任意 $a\in V$，取 $U$ 上同态
+$z_0=\theta a$。它在 $S$ 处及无限处
+分解群为零（$F$ 全虚），故存在 $U$
+平凡化 $f_0$：在 $U$ 轨道代表取0，
+再按 cocycle 公式扩张，无歧义。
+对开正规子群 $U$ 作有限和 corestriction。
+若 $s_d$ 为 $\Delta$ 的代表，
+令 $h(g,d)=s_d^{-1}g s_{g^{-1}d}\in U$，
+定义
+\[
+ f(x)=\sum_d s_d f_0(s_d^{-1}x),\qquad
+ z(g)=\sum_d s_d z_0(h(g,d)).
+\]
+恒等式 $h(gg',d)=h(g,d)h(g',g^{-1}d)$
+与 $U$ 上 cocycle 公式、换元求和
+给 $z$ 的 cocycle 公式及全局平凡化关系；
+具体 $g f(x)-f(gx)$ 的每个换元项为
+$s_d z_0(h(g,d))$。
+在非指定处惯性上，$g$ 及其全部共轭
+均属于 $U$（水平含 $F/K$ 的分歧处），
+且 $z_0$ 杀该惯性，故 $z=0$。
+对 $\tau_i\in U$，公式变为
+\[
+ z(\tau_i)=\sum_{g\in\Delta}g\,c_{i,g}a .
+\]
+这就是源反向实现结论。
+进一步在原局部条件处，平凡化意味着
+限制为 coboundary，由 $B^1\subset L_v$
+可知 $z$ 属于相应 Selmer cocycle 模；
+无限处 $V$ 作用平凡时亦为0。
+本节只直接引用经典类域论/Kummer 与
+源局部 tame 规范化接口；逆向实现的
+有限 id\`ele 商及 corestriction 计算
+已给出，不再把一般的互反实现定理
+整体作为未展开的前件。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
