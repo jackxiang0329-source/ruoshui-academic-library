@@ -11,7 +11,8 @@
 % 2026-11-26：续录§2.3及12道习题（PDF第87--92页）。
 % 2026-11-26：续录§2.4、3例及5个大题（PDF第92--103页）。
 % 2026-11-26：整理§2.5及4例7道习题（PDF第104--110页）。
-% 下一批：PDF第111页（印刷第95页），§2.6 分块矩阵。
+% 2026-11-26：整理§2.6及5例12题（PDF第111--121页）。
+% 下一批：PDF第121页（印刷第105页），§2.7 Cauchy--Binet 公式。
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb}
 \title{高等代数学（第四版）}
@@ -21,7 +22,7 @@
 \begin{titlepage}\centering\vspace*{0.25\textheight}{\Huge 高等代数学\par}\bigskip{\Large 第四版\par}\bigskip 原编著：谢启鸿、姚慕生、吴泉水\end{titlepage}
 \tableofcontents
 \chapter*{整理说明}
-本稿按上传扫描原件章节重排，保留主要定义、原例题编号、性质编号、公式编号及论证顺序，叙述适度精简，非逐字全文转录。原书十章依次为行列式、矩阵、线性空间、线性映射、多项式、特征值、相似标准型、二次型、内积空间、双线性型。当前完成第一章学习整理（含七组课后习题及复习题一；例1.7.1一个扫描符号待复核）和第二章§2.1--2.5（含习题2.2--2.5）；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
+本稿按上传扫描原件章节重排，保留主要定义、原例题编号、性质编号、公式编号及论证顺序，叙述适度精简，非逐字全文转录。原书十章依次为行列式、矩阵、线性空间、线性映射、多项式、特征值、相似标准型、二次型、内积空间、双线性型。当前完成第一章学习整理（含七组课后习题及复习题一；例1.7.1一个扫描符号待复核）和第二章§2.1--2.6（含习题2.2--2.6）；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
 \chapter{行列式}
 \section{二阶行列式}
 \subsection*{线性方程组与二阶行列式的引入}
@@ -1829,7 +1830,159 @@ $\prod_{\omega\ne1}(1-\omega)=n$（把 $(t^n-1)/(t-1)$ 在 $t=1$ 处取值），
 \]
 与第一章的直接计算一致。
 \end{enumerate}
-% 下一批：印刷第95页（PDF第111页），§2.6 分块矩阵。
+
+% 原件印刷第95--105页（PDF第111--121页），§2.6 学习整理及独立解析。
+\section{分块矩阵}
+将一个 $m\times n$ 矩阵按连续的行组和列组划分，记为 $A=(A_{ij})_{r\times s}$。若第 $i$ 行块高为 $m_i$，第 $j$ 列块宽为 $n_j$，则 $A_{ij}$ 是 $m_i\times n_j$ 矩阵，且 $\sum_i m_i=m,\sum_j n_j=n$。分块方式并不唯一，应根据计算需要选择。分块对角矩阵的非对角块是相应尺寸的零矩阵，对角块通常取方阵。
+
+\subsection*{一、分块矩阵的加减与数乘}
+相同尺寸且分块方式一致的两个矩阵可按块相加减：
+$A\pm B=(A_{ij}\pm B_{ij})$。数乘为 $cA=(cA_{ij})$。这些记法是普通矩阵运算按块书写的结果。
+
+\subsection*{二、分块矩阵的乘法}
+若 $A$ 的列分块与 $B$ 的行分块具有相同的尺寸序列，则
+\[
+(AB)_{ij}=\sum_{k=1}^s A_{ik}B_{kj}.
+\]
+例如 $A_{ik}$ 为 $m_i\times n_k$ 矩阵，$B_{kj}$ 为 $n_k\times p_j$ 矩阵，则每项均为 $m_i\times p_j$ 矩阵。这一条件确保各乘积及求和有意义。块的乘法顺序不得颠倒。
+
+\paragraph{例2.6.1}
+原书数值例中按 $2+2$ 划分 $A$ 的行，按 $2+1+2$ 划分其列；$B$ 相应按 $2+1+2$ 划分行、按 $2+1$ 划分列。整理者独立计算：
+\[
+A=\begin{pmatrix}
+1&0&2&-1&0\\0&1&1&-2&1\\0&0&3&1&0\\1&0&-2&0&1
+\end{pmatrix},\quad
+B=\begin{pmatrix}
+1&0&2\\0&1&0\\-1&1&3\\0&1&-1\\2&0&1
+\end{pmatrix}.
+\]
+例如左上块为
+\[
+\begin{pmatrix}1&0\\0&1\end{pmatrix}
++\binom21(-1,1)
++\begin{pmatrix}-1&0\\-2&1\end{pmatrix}
+\begin{pmatrix}0&1\\2&0\end{pmatrix}
+=\begin{pmatrix}-1&1\\1&0\end{pmatrix}.
+\]
+其余块同样相乘，结果为
+\[
+AB=\left(\begin{array}{cc|c}
+-1&1&9\\1&0&6\\\hline-3&4&8\\5&-2&-3
+\end{array}\right).
+\]
+
+\paragraph{例2.6.2}
+若 $A=\operatorname{diag}(A_1,\ldots,A_k)$、$B=\operatorname{diag}(B_1,\ldots,B_k)$ 且对应方块尺寸相同，则
+$AB=\operatorname{diag}(A_1B_1,\ldots,A_kB_k)$。
+因为计算第 $(i,j)$ 块时，只有 $i=j$ 才可能有非零项。
+
+\paragraph{例2.6.3}
+若分块对角阵的各对角块均可逆，则
+\[
+\operatorname{diag}(A_1,\ldots,A_k)^{-1}
+=\operatorname{diag}(A_1^{-1},\ldots,A_k^{-1}).
+\]
+左右相乘即可验证。反之若某块奇异，取其非零核向量并在其余块填零，即得到整个矩阵的非零核向量，故原阵奇异。
+此外，把 $B$ 按列分成 $(\beta_1,\ldots,\beta_p)$，可得 $AB=(A\beta_1,\ldots,A\beta_p)$；把 $A$ 按行分块同理。
+
+\subsection*{三、转置、共轭与分块初等变换}
+转置同时交换块位置并转置各块，即 $(A')_{ij}=A_{ji}'$；共轭只对各块逐元素取共轭。
+分块初等变换分为交换整行块或整列块、用可逆矩阵缩放一个行块或列块、将一个行块左乘适当矩阵后加到另一行块（列块情形为右乘）。各操作均可用对应分块初等矩阵实现；行块操作左乘，列块操作右乘。
+第三类变换的附加矩阵块不在主对角线上，其平方为零，逆操作只需将该块变号。具体到普通矩阵元素，可以分解为若干第三类初等变换，因此不改变行列式。若交换高度分别为 $r,s$ 的两个相邻行块，符号为 $(-1)^{rs}$；非相邻情形需同时计算经过的其他行数。分块倍乘的因子为相应可逆块的行列式。
+
+\paragraph{引理2.6.1}
+若 $A,C$ 为方阵，且各块尺寸相容，则
+\[
+\det\begin{pmatrix}A&B\\0&C\end{pmatrix}
+=\det\begin{pmatrix}A&0\\B&C\end{pmatrix}
+=\det A\det C.
+\]
+证明可直接沿左上块对应列（或行）使用 Laplace 展开，唯一可能非零的项由 $A,C$ 的行列式相乘给出。不要求对角块可逆。原书还通过对左上块阶数归纳给出另一证明。
+
+\paragraph{定理2.6.1（行列式降阶公式）}
+对分块方阵 $F=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，
+若 $A$ 可逆，则
+\[
+\det F=\det A\,\det(D-CA^{-1}B).
+\]
+若 $D$ 可逆，则
+\[
+\det F=\det D\,\det(A-BD^{-1}C).
+\]
+\textbf{证明：} 左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，其行列式为1，得到上三角分块矩阵，再用引理2.6.1。第二式左乘 $\begin{pmatrix}I&-BD^{-1}\\0&I\end{pmatrix}$ 即得。两种公式分别有自己的可逆条件，不能对奇异块直接写逆矩阵。若两块均可逆，两式给出的行列式相等。
+
+\paragraph{例2.6.4}
+计算对角元为 $a_i^2$、非对角元为 $a_ia_j+1$ 的矩阵 $M$ 的行列式。
+\par\textbf{解：} 令 $U=(u\ e)$，$u=(a_i)'$、$e$ 为全1列，则 $M=-I+UU'$。对分块矩阵
+$\begin{pmatrix}-I&U\\-U'&I_2\end{pmatrix}$
+分别从两对角块应用降阶公式，得到
+\[
+\det M=(-1)^n\det(I_2-U'U)
+=(-1)^n\left[
+(1-n)(1-\sum_i a_i^2)-(\sum_i a_i)^2
+\right].
+\]
+两个被求逆的块分别是 $-I$ 和 $I_2$，故无需假设 $M$ 可逆。
+
+\paragraph{例2.6.5}
+若 $A,D$ 均为可逆方阵，则
+\[
+\begin{pmatrix}A&B\\0&D\end{pmatrix}^{-1}
+=\begin{pmatrix}A^{-1}&-A^{-1}BD^{-1}\\0&D^{-1}\end{pmatrix}.
+\]
+原书通过增广分块行消元得到该式。亦可左右相乘验证非对角块恰相消、对角块为单位阵。
+
+\subsection*{习题2.6}
+以下为原书12个大题的独立解题笔记。
+\begin{enumerate}
+\item 两组数值分块矩阵乘积。
+\par\textbf{解：} 第一小题按 $2+2$ 行、$2+3$ 中间维数、$2+2$ 列分块，结果为
+\[
+\begin{pmatrix}5&-1&2&3\\5&0&9&1\\-2&-5&0&0\\0&-4&0&0\end{pmatrix}.
+\]
+第二小题按扫描页读作
+\[
+A=\begin{pmatrix}1&0&0&1\\0&-1&1&0\\0&-1&1&0\\-1&0&0&1\end{pmatrix},
+\quad B=\begin{pmatrix}0&1&0&-1\\0&0&-1&0\\0&-1&1&-1\\1&0&0&0\end{pmatrix}.
+\]
+由逐块相乘得
+$\begin{pmatrix}1&1&0&-1\\0&-1&2&-1\\0&-1&2&-1\\1&-1&0&1\end{pmatrix}$。
+扫描中第二小题第3行的分块边界较细，以上保留所采用的读法，以便后续高清原件复核。
+\item 分别计算分块对角阵乘任意二阶分块阵、两个三阶分块上三角阵之积。
+\par\textbf{解：} 第一小题为
+$\begin{pmatrix}A_1B_{11}&A_1B_{12}\\A_2B_{21}&A_2B_{22}\end{pmatrix}$。
+第二小题的乘积仍为分块上三角阵，其中 $(i,j)$ 块在 $i\le j$ 时为 $\sum_{k=i}^j A_{ik}B_{kj}$，其余块为零。
+\item 求基础循环移位矩阵 $J$ 的正整数次幂（$1\le k\le n$）。
+\par\textbf{证明：} $Je_1=e_n$、$Je_j=e_{j-1}$（$j>1$）。归纳得 $J^ke_j=e_{j-k}$，指标按模 $n$ 解释。故
+$J^k=\begin{pmatrix}0&I_{n-k}\\ I_k&0\end{pmatrix}$，行分块为 $(n-k,k)$、列分块为 $(k,n-k)$。$k=n$ 时为单位阵，允许零尺寸块。
+\item 求上邻对角元为1、其他元素为零的矩阵 $L$ 的 $k$ 次幂（$1\le k\le n$）。
+\par\textbf{证明：} $Le_1=0$、$Le_j=e_{j-1}$（$j>1$），故 $L^ke_j=0$（$j\le k$），否则为 $e_{j-k}$。因此
+$L^k=\begin{pmatrix}0&I_{n-k}\\0&0\end{pmatrix}$，尤其 $L^n=0$。
+\item 证明分块乘法与普通矩阵乘法一致。
+\par\textbf{证明：} 对积的任一元素，按中间下标所属块将普通乘法中的有限和分组，得到 $\sum_k A_{ik}B_{kj}$ 的相应元素。由于每个中间下标恰属一个块，二者完全一致。
+\item 证明第三类分块初等变换可分解成普通第三类初等变换。
+\par\textbf{证明：} 把行块 $i$ 左乘矩阵 $C=(c_{pq})$ 加至行块 $j$。对目标块中的第 $p$ 行，依次加上源块各行的 $c_{pq}$ 倍；源块与目标块不重叠，且源行始终不变，所以结果等于所需块操作。列操作取转置即得。由此也说明该类分块变换的行列式因子为1。
+\item 若 $A,B$ 可逆，求 $\begin{pmatrix}0&A\\B&0\end{pmatrix}$ 的逆阵。
+\par\textbf{解：} 逆阵为 $\begin{pmatrix}0&B^{-1}\\A^{-1}&0\end{pmatrix}$，直接作双侧乘积即得单位阵。允许 $A,B$ 是不同阶方阵，此时两个零块必须分别采用相容的矩形尺寸。
+\item 证明 $\det\begin{pmatrix}A&B\\B&A\end{pmatrix}=\det(A+B)\det(A-B)$。
+\par\textbf{证明：} 以可逆矩阵 $P=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$ 作相似变换，得到 $\operatorname{diag}(A+B,A-B)$。因 $P^2=2I$，数域特征为零时 $P$ 可逆，无须假设 $A,B$ 可逆或交换。
+\item 证明 $\det\begin{pmatrix}A&-B\\B&A\end{pmatrix}=\det(A+iB)\det(A-iB)$。
+\par\textbf{证明：} 在复数域取 $P=\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$，其两组列块分别把原矩阵化为作用在两个不变子空间上的 $A+iB,A-iB$，即原矩阵与相应分块对角阵相似。对实矩阵亦可先扩域计算，结果仍为原行列式。
+\item 若 $AB=BA$，证明上一题行列式等于 $\det(A^2+B^2)$。
+\par\textbf{证明：} 由第9题及乘法定理，原式为 $\det((A+iB)(A-iB))$。交换条件使交叉项相消，结果为 $\det(A^2+B^2)$。
+\item 用分块法重新计算例1.5.10及例2.5.2的行列式。
+\par\textbf{解：} 对例1.5.10，置 $U=\begin{pmatrix}x&y\\y&x\end{pmatrix}$、$V=\begin{pmatrix}z&w\\w&z\end{pmatrix}$，按第8题得 $\det(U+V)\det(U-V)$，即
+\[
+(x+y+z+w)(x-y+z-w)(x+y-z-w)(x-y-z+w).
+\]
+对例2.5.2，置 $U=\begin{pmatrix}x&-y\\y&x\end{pmatrix}$、$V=\begin{pmatrix}z&w\\w&-z\end{pmatrix}$，原矩阵为 $\begin{pmatrix}U&-V\\V&U\end{pmatrix}$。按第9题，$\det(U\pm iV)=x^2+y^2+z^2+w^2$，故原行列式为 $(x^2+y^2+z^2+w^2)^2$。不需要假设 $UV=VU$。
+\item 两类特殊行列式：第一小题对角元为0、第 $j$ 列其余元素为 $j$；第二小题为 $I+uu'$，$u=(a_i)'$。
+\par\textbf{解：} 第一小题写作 $(ee'-I)\operatorname{diag}(1,\ldots,n)$。由第一章特殊行列式公式及乘法定理，结果为 $(-1)^{n-1}(n-1)n!$。
+第二小题考察 $\begin{pmatrix}I&u\\-u'&1\end{pmatrix}$，分别应用定理2.6.1的两种形式，得到
+$\det(I+uu')=1+u'u=1+\sum_i a_i^2$。此式不需要 $I+uu'$ 可逆。
+\end{enumerate}
+% 下一批：印刷第105页（PDF第121页），§2.7 Cauchy--Binet 公式。
+
 
 
 
