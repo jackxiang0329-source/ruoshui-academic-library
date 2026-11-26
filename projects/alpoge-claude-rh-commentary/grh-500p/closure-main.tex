@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.274（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.275（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -6181,6 +6181,165 @@ $2z(\phi_j)$ 乘实子域相应 tame 值为0。
 的真实关系律、计数及局部 tame 比较。
 在这些前件独立核验前，
 \texttt{exists\_isLaw} 仍未整体闭合。
+
+
+\section{第十九层：Kummer 对偶、Greenberg--Wiles 计数及关系传递（v0.275）}
+\subsection{IV：有限 id\`ele 商的 Kummer 字符分离}
+核对 \texttt{Avatars.lean} 的
+\texttt{exists\_kummer\_chars}。
+令 $F$ 为全虚数域，$\mu_m\subset F$，
+$S$ 为包含全部 $m$ 上方处的有限处集合，
+且 $S$ 中素理想类生成理想类群。
+写 $E_S=O_{F,S}^\times$，$r_2=[F:\mathbb Q]/2$。
+本节直接引用经典 Kummer 理论、局部及全局
+Artin 互反、Dirichlet $S$ 单位定理以及
+局部乘法群结构；不使用任何解析零点假设。
+
+定义有限 id\`ele 商
+\[
+ C_S=\mathbb A_{F,f}^\times/
+ \left(F^\times\prod_{v\in S}F_v^{\times m}
+                         \prod_{v\notin S}O_v^\times\right).
+\]
+由 $S$ 生成类群，每个 id\`ele 的分式理想
+可乘一个主理想变成只支撑于 $S$ 的理想，
+故 $\prod_{v\in S}F_v^\times$ 满射到 $C_S$。
+其核正由 $E_S$ 的对角像与各 $m$ 次幂生成：
+若支撑于 $S$ 的 id\`ele 属于分母，
+所用主元素在 $S$ 外的赋值为0，故为 $S$ 单位。
+所以
+\[
+ C_S\simeq
+ \left(\prod_{v\in S}F_v^\times/F_v^{\times m}\right)
+                    /\operatorname{im}(E_S).
+\]
+对每个 $v$，局部乘法群结构给
+$|F_v^\times/F_v^{\times m}|
+=m|\mu_m(F_v)|\,|m|_v^{-1}$，
+其中有限处绝对值取剩余域基数规范化。
+因为 $\mu_m\subset F$，
+$|\mu_m(F_v)|=m$。乘积公式或局部次数之和
+给 $\prod_{v\in S}|m|_v^{-1}=m^{2r_2}$，
+故局部群乘积的阶为 $m^{2|S|+2r_2}$。
+Dirichlet 定理给
+$E_S\simeq\mu(F)\oplus\mathbb Z^{r_2+|S|-1}$，
+而 $\mu(F)$ 循环且阶被 $m$ 整除，
+故 $|E_S/E_S^m|=m^{r_2+|S|}$。
+
+\begin{lemma}[Kummer 字符的完备性]\label{core:compact-kummer-dual}
+由 $u\in E_S$ 给出的 Kummer 字符与 Artin
+映射复合，恰给 $C_S$ 的全部 $\mu_m$ 值字符。
+\end{lemma}
+\begin{proof}
+在 $S$ 外，$u$ 为单位，$m$ 素于剩余特征，
+故 $m$ 次根的 Kummer 扩张非分歧。
+在 $S$ 内，局部 $m$ 次幂的 Artin 像被
+该 $m$ 扭字符杀掉；主 id\`ele 亦被杀。
+故字符通过 $C_S$ 分解。Kummer 理论和
+Artin 的稠密像给 $E_S/E_S^m$ 到其对偶的
+单射（若全局 $m$ 次根在 $F$ 中，根仍为
+$S$ 单位）。再证 $E_S/E_S^m$ 到局部乘积
+的对角映射单射：若 $u$ 在每个 $S$ 处均为
+$m$ 次幂，则 $F(u^{1/m})/F$ 为阿贝尔扩张，
+在 $S$ 外不分歧且在 $S$ 完全分裂。
+由 Hilbert 类域及 $S$ 生成类群，该扩张平凡。
+于是局部对角像恰有 $m^{r_2+|S|}$ 个元素，
+前述商阶公式给 $|C_S|=m^{r_2+|S|}$。
+它被 $m$ 杀，故其 $\mu_m$ 值对偶与自身
+等基数。刚构造的单射必满射。
+\end{proof}
+特别，若有限 id\`ele $\alpha$ 被所有
+$S$ 单位的 Kummer 字符杀掉，则
+$\alpha=y\eta$，$y\in F^\times$，
+$\eta_v\in F_v^{\times m}$ 于 $S$ 内，
+$\eta_v\in O_v^\times$ 于 $S$ 外。
+因此 $y$ 在 $S$ 内的局部 $m$ 次幂类及
+$S$ 外的赋值可按 $\alpha$ 精确指定。
+这正是源 \texttt{exists\_kummer\_chars}
+用于后续互反逆向构造的结论。
+不需要一般的 Grunwald 同余存在定理；
+包括 $\ell=2$，条件 $\mu_m\subset F$
+与全部 $m$ 上方处在 $S$ 内不能省略。
+经典互反和局部指数公式的具体文献位置
+仍须补齐并独立复核。
+
+\subsection{IV：从局部平凡化到 Greenberg--Wiles 基数}
+核对 \texttt{SelmerRelations.lean} 的
+\texttt{card\_mul\_pow\_le}。
+用源记号 $\Gamma=G_K$，$V$ 为有限离散
+$\Gamma$ 模，$v=|V|$。
+$S$ 是原局部条件集，$T$ 为整水平整数
+$N_{\rm lev}$ 的全部有限素因子，$S\subseteq T$。
+$P$ 为新 split primes，均不在 $T$；
+$X$ 为绝对代数闭包中 $T$ 及无限处上方处。
+令 $\mathcal Y$ 为 Selmer cocycle 群，
+允许在 $S\cup P$ 分歧，且在原局部条件
+$L_s$ 中，$B^1(G_s,V)\subseteq L_s$；
+源还要求无限处 cocycle 值为0。
+定义 $\mathcal T$ 为平凡化 cocycle 群，
+元素 $(f,z)$ 满足
+\[
+ z(gh)=z(g)+g z(h),\quad
+ g f(x)=f(gx)+z(g),\quad z|_I=0,
+\]
+其中 $I$ 为 $T\cup P$ 外的惯性集合。
+不将 $\mathcal T$ 误作通常的 $H^1$，
+局部平凡化的选择本身也是计数变量。
+
+对每个 $T$ 处及无限处选一个上方处代表，
+$G_s$ 为其稳定子。在每个 $T$ 中的有限处
+选定一个 Frobenius $\phi_s$。
+令 $J_s=L_s\cap Z^1(G_s,V)$。
+定义群同态
+\[
+\begin{split}
+ \Phi:\mathcal Y\times V^{T\sqcup X_\infty(K)}
+ &\longrightarrow \prod_{s\in S}J_s\times V^{T\setminus S},\\
+ (z,(a_s))&\longmapsto
+ ((z-d^0a_s)|_{G_s},\
+                 (z-d^0a_s)(\phi_s)).
+\end{split}
+\]
+第一分量属于 $J_s$ 由 $B^1\subset L_s$。
+在 $T\setminus S$ 上，$z$ 与 $V$ 在惯性上
+均平凡（因为 $P$ 不在 $T$）；故
+$z-d^0a_s$ 若在 $\phi_s$ 为0，
+即在全分解群为0，由非分歧商的
+procyclic 性及连续性。
+无限处 $z(c)=0$ 且 $c$ 作用于 $V$ 平凡，
+故任意 $a_s$ 都满足同样局部关系。
+因此对 $(z,a)\in\ker\Phi$，
+以各轨道代表 $x_s$ 的值 $a_s$ 定义
+$f(gx_s)=g a_s-z(g)$。
+如果 $g'=gh$ 且 $h$ 固定 $x_s$，
+则 $z(h)=h a_s-a_s$，故定义无歧义。
+cocycle 公式直接给全局平凡化关系。
+限制回轨道代表恢复 $a$，所以
+$\ker\Phi$ 单射至 $\mathcal T$。
+这里同时保留了无限处的自由 $a_s$，
+正是 Euler 计数中无限处因子的来源。
+
+若 $|\mathcal T|\le v^k$，各局部 $J_s$ 有限，
+则核与像均有限，从而定义域亦有限。
+比较阶数：
+\[
+ |\mathcal Y|v^{|T|+|X_\infty(K)|}
+ \le v^k\prod_{s\in S}|J_s|\,v^{|T|-|S|}.
+\]
+消去共同正整数因子，得到
+\[
+ \boxed{|\mathcal Y|v^{|S|+|X_\infty(K)|}
+       \le v^k\prod_{s\in S}|J_s|.}
+\]
+这重构实际 Greenberg--Wiles 下界所消费的
+\texttt{card\_mul\_pow\_le}，未直接调用
+一个具有不同局部条件的 Selmer Euler 公式。
+局部 $J_s$ 有限性由固定有限模上的连续
+局部 cocycle 有限性给出：
+取有限扩张使作用平凡，限制后同态通过
+局部类域商的有限幂指数商，有限商代表的
+有限个值恢复全 cocycle。
+因此该步无需把有限性作为循环前件。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
