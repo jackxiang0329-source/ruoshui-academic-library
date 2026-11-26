@@ -3467,6 +3467,206 @@ $\mathcal C$ 是有界闭凸多面体；
 相对指数及最终 HeckeSizes 常数，未宣布
 板块 II 的局部全局装配全部完成。
 
+
+\paragraph{最终 excess 维数常数。}
+沿用源 \texttt{HeckeSizes}，取 $h=y\ge1$。
+上节体积界的分界阈值为 $h+N(k+1)$。
+v0.265 的 $\sigma$ 每个分界 excess 至多 $-1$，
+其余非正且 $0\le\sigma\le P^{3r}$，
+所以用稍小的平移
+$\tau=(h+N(k+1))\sigma$ 即足够进入零阈值锥，
+不必再添加 $N$ 的平移余量。
+各字母 slab 上端至多
+\[
+ D_s=n+k+1+k(h+N(k+1))P^{3r}
+ \le n+n/h
+\]
+（源假设的左端有更强的 $k+2$）。
+$\mathcal P$ 在剩余域中的像为相应块三角群，
+其 Levi 交下三角群为两块内部 Borel；
+故 $[\mathrm{GL}:\mathcal P][L:I]$
+等于全旗数。这用到局部环上的满射：
+剩余域可逆矩阵的任意整提升仍可逆；
+块三角及 Levi 中的同样提升成立。
+在块三角群中去掉非对角幺幂根群，
+只剩两块 Levi，因而该指数乘积确为全旗数。
+乘上节维数体积界，以
+\ref{core:compact-cone} 消去全旗数，
+再用 slab 截面估计，得到
+\[
+ [\mathrm{GL}:\mathcal P]\dim\mathcal V
+ \le\left(\frac{(n+n/h)^{k-1}}{(k-1)!}\right)^N
+ \le \binom{n+k-1}{k-1}^{N}(1+1/h)^{N(k-1)} .
+\]
+源 $2(N+2)k/h\le\kappa\le1$ 保证
+$Nk/h\le1/2$，故
+$(1+1/h)^{N(k-1)}\le\exp(Nk/h)
+\le1+2Nk/h\le1+\kappa$。
+这完成 \texttt{index\_mul\_finrank\_excessCond\_le}
+的数值与体积组装（消费上一节的跨旗最小权
+及源 parahoric 不降权前件）。
+至此 II 中深度计数、excess 计数、投影及
+抽象配对已有连通纸面推导。尚不能自动认定
+\texttt{hasType\_twisted\_hecke} 的实际矩阵
+组装、标记移动和局部全局指数预算闭合；
+须独立复核整个局部子链，特别是 Levi/Iwahori
+方向与具体表示的阶数。
+
+\subsection{III：单边 Poisson 格点不等式}
+核对 \texttt{OneSidedPoisson.lean} 的
+\texttt{IsDualFamily.sum\_le\_of\_fourier}。
+设 $\mathbb A=\mathbb A_E$，$\Gamma=E$
+为离散余紧加法子群，源使用的 Haar 测度
+使 $\mathbb A/\Gamma$ 的商测度质量为1。
+经典 adelic 自对偶定理识别商群的连续字符
+恰为 $\psi(\xi x)$，$\xi\in E$。
+本节直接消费该自对偶定理与商积分公式；
+不重新证明全局类域或 adelic 对偶。
+令 $F\ge0$、$F\in L^1(\mathbb A)$，
+在有限格点集合 $T$ 各点下半连续。
+设任意有限 $Y\subset E$ 有
+$\sum_{\xi\in Y}|\widehat F(\xi)|\le S$。
+则要证 $\sum_{t\in T}F(t)\le S$。
+
+\begin{lemma}[下半连续格点和]\label{core:compact-poisson}
+在上述条件下，该不等式成立，无需 $F$ 在
+所有格点连续，亦不要求其格点周期化处处有限。
+\end{lemma}
+\begin{proof}
+取任意实数 $s<\sum_{t\in T}F(t)$。
+由有限和下半连续性，存在单位元邻域 $U$
+使 $\sum_{t\in T}F(t+x)>s$ 于 $x\in U$。
+因 $\Gamma$ 离散，可缩小 $U$ 使其到商群
+的投影为同胚到像。
+在商群上选择非负连续函数 $\varphi$，
+支撑含于该开邻域的投影且 $\varphi(0)>0$，
+例如紧 Hausdorff 群上的 Urysohn 函数。
+记 $J=\int\varphi>0$。
+令
+\[
+ H(z)=\int_{\mathbb A}F(x)\varphi(z+x\bmod\Gamma)\,dx .
+\]
+$H$ 在商群连续，由 $\varphi$ 的一致连续性
+及 $F$ 的 $L^1$ 范数即可证明。
+商积分公式及 Tonelli 定理给
+\[
+ H(0)=\int_{\mathbb A/\Gamma}\varphi(u)
+                      \sum_{\gamma\in\Gamma}F(u+\gamma)\,du
+ \ge sJ.
+\]
+这里在支撑内选 $U$ 中的代表 $x$，
+周期和与代表无关，且至少包含有限集合 $T$
+的相应非负项；无需选择整个商群的连续截面。
+商积分公式只在几乎处处意义使用周期和。
+
+另一方面，对商群字符 $\xi$，Fubini 与平移
+不变性给
+$\widehat H(\xi)=\widehat\varphi(\xi)\widehat F(-\xi)$。
+由于 $\varphi\ge0$，$|\widehat\varphi(\xi)|\le J$，
+故所有有限频率绝对值和至多 $JS$。
+因此 Fourier 级数绝对且一致收敛到连续函数。
+它与 $H$ 的 Fourier 系数相同；字符张成代数
+分离商群点且闭于共轭，由 Stone--Weierstrass
+在连续函数中稠密，故连续函数的 Fourier
+系数唯一。于是级数在0的值为 $H(0)$，
+$H(0)\le JS$。
+合并 $sJ\le JS$，除以 $J>0$，
+再令 $s$ 从下逼近格点和，即得结论。
+\end{proof}
+这重构源的 one-sided Poisson 供给，
+仅消费经典 adelic 自对偶、商 Haar 积分和
+紧群字符分离定理。经典定理的精确出处仍须
+统一文献表核验；源注释给 Tate 论文
+（Cassels--Fr\"ohlich 第 XV 章，4.1.4）。
+结合 v0.267 的筛法递推，格点不等式不再
+是未展开的分析黑箱；实际频率支撑、有限处
+限制测度、\texttt{sum\_frequencies\_le}、
+头权预算与局部 Bessel 核构造仍需闭合。
+
+\subsection{IV：奇字符 annihilator 的全局消去}
+核对 \texttt{ComponentBound.lean} 的
+\texttt{not\_cycloGalGroup\_le\_zeroSubgroup}、
+\texttt{exists\_frob\_notMem}、
+\texttt{nsmul\_component\_eq\_zero}。
+设 $M=O/\ell^\nu O$，
+$\chi=\mathrm{cyc}^e\psi$ 为源字符，
+$\chi(c)=-1$ 对复共轭 $c$，
+$z(c)=0$ 是 \texttt{component} 的实际前件。
+修正前轮的限制非零接口如下：对任意 cocycle
+$z$，若 $z((\gamma g)^{-1}g\gamma)=0$，
+则 $z(\gamma g)=z(g\gamma)$，展开 cocycle
+公式得 Sah 恒等式
+\[
+ (\chi(\gamma)-1)z(g)=(\chi(g)-1)z(\gamma).
+\]
+交换子位于任意 cyclotomic Galois 子群，
+故若 $z$ 在该子群全零，取 $\gamma=c$
+即 $2z=0$。这无需 $\chi$ 在整个群平凡。
+具体对 $z'=2X^2 z$，若 $4X^2z\ne0$，
+则 $z'$ 在 $G_K=\mathrm{Gal}(\overline{\mathbb Q}/
+\mathbb Q(\zeta_{N\ell^\nu}))$ 的限制非零。
+因为 $z'(c)=0$，上述结论直接适用。
+
+在 $G_K$ 上 $\chi$ 的作用模 $\ell^\nu$ 平凡。
+零集是开子群；选择某 $g\in G_K$ 使
+$z'(g)\ne0$，对任何 $h$，cocycle 共轭公式
+给 $z'(hgh^{-1})=\chi(h)z'(g)\ne0$。
+可取有限 Galois 商同时检测 cyclotomic 条件、
+字符模 $\ell^\nu$ 及 cocycle：连续映射取值
+有限，cocycle 与字符一起组成有限半直积
+上的同态。经典 Chebotarev 定理给该共轭类
+的一个不分歧素数 $q$，于是
+$q\equiv1\bmod N\ell^\nu$，
+相应 Frobenius $\phi$ 有 $2X^2z(\phi)\ne0$。
+若需要同时避开两个零子群，利用群不能是
+两个真子群的并，取 $g$ 在二者之外即可。
+这证明源该处存在性（不使用有效 Chebotarev，
+亦不需要 GRH 型误差）。
+
+由 v0.266 的共同整数 $X$，
+可取 $a\equiv1\bmod N$、$(a,\ell)=1$，
+且 $(a^e-1)(a^{e+1}-1)\mid X$。
+令 $m=\ell^\nu$、$K=\mathbb Q(\zeta_{Nm})$。
+源的 \texttt{exists\_jacobi\_family} 在所选
+$q$ 上方处 $B$ 给 $J(1/(Nm))\in K^\times$，
+满足 Galois 等变，且所有 $q$ 之外的有限处
+均为单位，并有
+\[
+ \operatorname{ord}_B(\sigma_u J(1/(Nm)))
+ =\mathrm{floorDiff}_a(u/(Nm))
+\]
+（$q\equiv1\bmod Nm$ 使其在 $K$ 完全分裂，
+赋值为整数）。
+源 \texttt{artin\_law\_component} 的局部假设
+在此元素上成立的路径为：在 $\ell q$ 外
+可取辅助 $r=1$，因为元素已为单位；
+在 $\ell$ 上方，源由 crystalline-free 的
+惯性消失条件及惯性元素 $\chi(\gamma)=a^e$
+构造被 $2(a^e-1)$ 缩放的限制同态，
+再以主 id\`ele 的 Artin 像为1给全局和。
+该 Artin 引理的完整局部验证尚需重构，
+这里保留它及 Jacobi 族作为明确前件。
+
+该引理的结论正为
+\[
+ F_\nu\,2(a^e-1)z(\phi)=0,\qquad
+ F_\nu=\sum_{u\in(\mathbb Z/Nm)^\times}
+ \mathrm{floorDiff}_a(u/(Nm))\,u^e\psi(u).
+\]
+上一轮已证 $F_\nu\mid(a^{e+1}-1)X$ 于 $M$。
+乘相应整系数，即
+$2(a^e-1)(a^{e+1}-1)X z(\phi)=0$。
+再用 $(a^e-1)(a^{e+1}-1)\mid X$，得
+$2X^2z(\phi)=0$，与选择矛盾。
+所以在上述两个真实供给成立时，
+$4X^2z=0$。
+本节闭合了从限制非零、Chebotarev 到最终
+整数消去的逻辑与常数，不将 Jacobi 和赋值
+定理或 Artin 局部验证视为已独立证明。
+大素数检测点的 Kolyvagin 下降仍独立开放；
+即使 $4X^2$ 消去成立，也不能直接从
+annihilator 推出有限模的生成元个数。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
