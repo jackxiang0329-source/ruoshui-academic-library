@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.266（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.267（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -2880,6 +2880,177 @@ $X_e\le2^{(N+e+3)^6}$。
 分量 annihilator 的 Kolyvagin 层、检测点、
 字符分量传递尚未完成，不可据此宣称
 \texttt{exists\_length\_shaOdd\_le} 已全闭合。
+
+
+\section{第十一层：近似投影的张量闭合与筛法递推（v0.267）}
+\subsection{II：近似投影算子的实际张量组装}
+核对 \texttt{ElementaryDivisors.lean} 的
+\texttt{exists\_tensor\_dual}、
+\texttt{exists\_projector}。沿用此前局部参数，
+$2\ell=N$，$a+1=r$，且
+$Nnk(\ell+2)+n+k<P^\ell$。
+以 $c$ 表示模 $w^c$ 的截断整数，
+$f_0=o_0N$，$D_0=Nnk(\ell+2)P^\ell$。
+则 $D_0<P^N=p^{f_0}$ 且
+$D_0+k<P^N$，满足整 class mean 的实际
+两项次数限制；不需再扩大 $P$。
+设 $\mathcal P$ 为源的泛 Frobenius 矩阵
+\texttt{frobOperator}。
+对每个字母的整泛函 $\lambda_j$，
+定义张量泛函
+\[
+ S(\lambda)(F)=\sum_\nu [X^\nu]F\,
+                    \prod_j\lambda_j(X^{\nu_j}),
+ \qquad Z_0(\lambda)=S(\lambda)(\mathcal P)
+\]
+（矩阵逐项取值）。这是多线性映射，因有限
+多项式的系数和有限，且对分字母乘积给
+$S(\lambda)(\prod_j f_j)=\prod_j\lambda_j(f_j)$。
+因此不需要有限维对偶与无限张量积交换。
+
+记 $J$ 为此前的 \texttt{indexWeight}，
+$R_j(\nu_j)$、$C_j(\nu_j)$ 为泛矩阵单项式
+的行、列 $J$ 权。令 $t_0=\theta-(2c+1)$。
+对每个字母用 v0.265 整 class mean 取两泛函：
+$\kappa^+_j$ 对全部权满足评价条件，
+$\kappa^-_j$ 对 $R_j>t_0$ 满足评价条件。
+二者均 Levi 共轭不变，均消去 $R_j\ne C_j$
+的单项式；在相应条件满足且次数不超过 $D_0$
+时取值 $p^{k^2 f_0}$ 乘单位矩阵求值。
+此外 $\kappa^-_j$ 属于所有
+$\lambda\circ\mathrm{conjSubst}(u)$ 的整张成，
+其中 $u$ 属于 Levi，$\lambda$ 消去
+$R_j\le t_0$ 的单项式。
+置 $\lambda_j^0=\kappa_j^+-\kappa_j^-$。
+则在实际 $\mathcal P$ 支持的次数范围内，
+$\lambda_j^0$ 只可能在
+$R_j=C_j\le t_0$ 的单项式非零。
+
+令 $b_\beta=\prod_j q_{\beta_j}$ 为此前整
+对称幂对角系数，$b'_\beta=\prod_j m_{\beta_j}$，
+其中 $m$ 为相应 multinomial 系数。
+故 $b_\beta b'_\beta=p^{kf_0N}$，
+并有
+\[
+ B\rho(g^T)=\rho(g)^T B,\qquad
+ B=\mathrm{diag}(b_\beta).
+\]
+奇字母亦成立，因
+$\mathrm{letterMatrix}(g^T)$ 恰是
+$\mathrm{letterMatrix}(g)^T$，
+即 $(g^T)^{-T}=g^{-1}$。
+定义 $B'=\mathrm{diag}(b'_\beta)$、
+$Z=Z_0(\lambda^0)B'$。
+
+\begin{lemma}[近似投影模 $w^c$]\label{core:compact-projector}
+在上述源参数下，对所有整列 $F$，
+$ZF$ 属于 $\mathrm{excessCond}(w^c,\theta)$；
+若 $y$ 属于
+$\mathrm{excessCond}(w^c,\theta-(4c+2))$，
+则
+\[
+ y^TBZF\equiv p^{(k+k^2)o_0N^2}y^TF
+                         \pmod{w^cO}.
+\]
+\end{lemma}
+\begin{proof}
+先核对共轭关系。对 Levi 元素 $g$，
+$g$ 保持两个行块，故保持深指标所选的
+乘积长度。偶字母的矩阵乘积共轭与行选择相容；
+奇字母使用
+$\operatorname{adj}(gMg^{-1})^T
+ =g^{-T}\operatorname{adj}(M)^Tg^T$，
+该等式由通用矩阵恒等式成立，无需 $M$ 可逆。
+取对称幂及 Kronecker 积后，
+若 $\mu_j=\lambda_j\circ\mathrm{conjSubst}(g)$，
+则
+\[
+ Z_0(\mu)=\rho(g^{-1})\,S(\lambda)(\mathcal P_g)\,\rho(g),
+\]
+其中 $\mathcal P_g$ 的输入是
+$\iota_s(g)(\iota_{s-d}(g)^{-1}X_{s-d}
+\iota_{s-d}(g))^{[P^d]}\iota_s(g)^{-1}$。
+这是源 \texttt{frobOperator\_map} 的形式。
+
+由于 $\lambda_j^0$ 均共轭不变，
+$\rho(g)ZF=S(\lambda^0)(\mathcal P_g)\rho(g)B'F$。
+任取检测行 $\beta$，某字母 $i+\ell$ 的 excess
+$E_{i+\ell}\cdot\beta>\theta$。
+若张量泛函的单项式取值非零，
+所有字母均平衡且 $R_i\le t_0$，
+故 $E_{i+\ell}\cdot\beta-R_i>2c+1$。
+前轮已重构的 Frobenius 系数整除引理
+给每个相应系数被 $w^c$ 整除。
+若泛函取值为零亦无贡献。因此该行整除，
+对任意 $g$ 及检测行均成立，得第一条。
+
+第二条：把全部 $\lambda^0_j=\kappa_j^+-\kappa_j^-$
+在 $y^TBZ_0(\lambda^0)B'F$ 中按字母展开。
+无 $\kappa^-$ 的项中，全部泛函在实际次数
+范围内等于 $p^{k^2f_0}$ 乘单位矩阵求值，
+故 $Z_0(\kappa^+)=p^{k^2 f_0N}\mathrm{Id}$：
+所有泛矩阵设为单位后，无论行选择或转置
+伴随均为单位，取对称幂仍为单位。
+再乘 $BB'$ 即得到目标标量。
+
+对任意含 $\kappa^-_i$ 的混合项，固定一个
+这样的字母 $i$，把该泛函写成上述低支撑
+泛函的 Levi 共轭的有限整和。
+其他字母的 $\kappa^\pm$ 共轭不变，
+故可在所有字母同时施加该 $u$ 的共轭，
+只需证明一个张量项被 $w^c$ 整除。
+用共轭关系及转置配对，左侧行变成
+$y^TB\rho(u^{-1})=(B\rho((u^{-1})^T)y)^T$。
+因转置逆仍属于 Levi，记
+$\widetilde y=\rho((u^{-1})^T)y$。
+若某行 $E_{i+\ell}\cdot\beta>\theta-(4c+2)$，
+则 $\widetilde y_\beta$ 已被 $w^c$ 整除。
+否则该行 excess 至多 $\theta-(4c+2)$。
+对仍有贡献的单项式，检测字母的低支撑
+泛函强制 $R_i>t_0=\theta-(2c+1)$，
+其他字母强制 $R_j=C_j$。
+因此 $R_i-E_{i+\ell}\cdot\beta>2c+1$，
+同一系数整除引理适用，方向与第一条相反。
+所以每个混合项都被 $w^c$ 整除。
+消去混合项后仅剩全正均值项，
+即 $p^{(k+k^2)f_0N}y^TF$。
+代入 $f_0=o_0N$ 得所需结论。
+\end{proof}
+该引理及转置配对给源 \texttt{exists\_projector}
+三项结论的实际传统数学推导，消费 v0.265
+整 class mean、v0.266 Frobenius 整除，
+均不依赖最终 Hecke 界，故未引入循环。
+仍须独立复核 class mean 迹构造与泛矩阵
+共轭的指标方向。II 的剩余主要依赖缩为
+跨旗 \texttt{root\_lemma}、excess 维数预算、
+标记和局部全局指数装配，而非近似投影代数本身。
+
+\paragraph{跨旗根引理的两个通用接口。}
+在 \texttt{RootLemma.lean}，
+若 $W$ 为局部环、剩余域有 $q$ 元，
+$\iota:W\to R$ 为环映射，非零 $\Phi\in R[X]$
+满足所有 $x\in W$ 有
+$X^E\mid\Phi(X+\iota(x))$，
+则 $\deg\Phi\ge Eq$，即 \texttt{stepanov\_count}。
+证明：选 $q$ 个剩余类代表 $x_j$，不同代表差
+为单位，其像亦为单位，故首一线性因子
+$X-\iota(x_j)$ 两两生成单位理想，
+各 $E$ 次幂仍两两互素。于是首一乘积
+$\prod_j(X-\iota(x_j))^E$ 整除 $\Phi$。
+即使 $R$ 有零因子，首一因子乘非零多项式
+仍使次数相加，故结论成立。
+另一个接口 \texttt{aeval\_sub\_mem\_of\_gaussFiltration}：
+若两代换 $\chi,\psi$ 保持变量过滤度 $c_i$，
+且 $\psi(X_i)-\chi(X_i)$ 多出 $\epsilon=1/20$
+过滤度，则对 $F$ 属于 Gauss 过滤 $t$，
+有 $\psi(F)\in G_t$、
+$\psi(F)-\chi(F)\in G_{t+\epsilon}$。
+逐单项式用乘积差的望远镜展开证明，
+每个差项至少含一个变量差，其他因子保持原度，
+再乘原系数并求和。该论证不需特征零。
+源根引理还需具体两次代换的 $1/20$ 余量、
+目标系数非零和 Taylor 消失阶核算；
+此处仅完成通用接口，不把跨旗根引理视为闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
