@@ -43,3 +43,24 @@ make zhang-check        # 进一步检查 PDF 文本、日志、题答锚点与�
 新增 [Zhang 教材编译与质检](../../actions/workflows/zhang-book.yml) 流程：修改教材、构建入口或质检脚本时触发，也可手动执行。使用官方 ElegantBook v4.7 标签对应提交 `0ff65a821726d945bc425b2ea560aea8227bf6c1`，在构建环境安装类文件，不向教材目录添加第三方模板。先检查源码，再用 XeLaTeX 编译，最后检查 PDF 文本、日志与题答导航。PDF 与日志仅作为私有仓库 Actions 构建产物保留 7 天，不自动发布、不提交中间文件。是否通过以实际运行日志为准；流程配置本身不代表已经编译成功。
 
 首次自动构建（[运行 #1](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/45728195731)）已失败：无步骤日志、无构建产物，故原因尚未确认，不能认定全书编译通过。2026-11-26 本轮另在单一教材源码中补强第一章16道现有解析；未重新取得英文原件，不计为新增翻译。
+
+
+## 复旦高等代数系列（第四版及习题集）
+
+三份资料均采用官方 ElegantBook 类（中文 XeLaTeX），统一放在 `books/`；每份资料仅维护一个主 TeX 文件，不另设批次目录，不提交扫描原件、临时编译文件或重复模板。保留原作者、原编号和印刷页码；扫描教材为阶段性学习整理稿，不是完整逐字转录。
+
+| 资料 | 当前录入范围 | 下次衔接 |
+| --- | --- | --- |
+| [复旦大学高等代数习题集](books/fudan-advanced-algebra-problems.tex) | §1.1，2014S01–2014S15，15道原题及独立解析；原件PDF第7–10页 | §1.2，PDF第11页 |
+| [高等代数（第四版）学习指导书](books/fudan-advanced-algebra-guide.tex) | 印刷第1–12页（PDF第11–22页），§1.1、§1.2、§1.3例1.8–1.12，合计12例 | 印刷第13页，续§1.3 |
+| [高等代数学（第四版）](books/fudan-advanced-algebra-textbook.tex) | 印刷第1–6页（PDF第17–22页），§1.1二阶行列式 | §1.2，印刷第7页 |
+
+编译示例（需安装官方 ElegantBook 类及中文 XeLaTeX 依赖；不改变原有 Makefile 默认目标）：
+
+~~~sh
+latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/fudan-advanced-algebra-problems.tex
+latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/fudan-advanced-algebra-guide.tex
+latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/fudan-advanced-algebra-textbook.tex
+~~~
+
+2026-11-26：已从 main 回读三份源码，确认环境配对、花括号平衡、15组题答编号一致及12个指导书例题编号。当前环境缺少官方 ElegantBook 类，真实模板编译与PDF版面验收尚未执行。原件参考链接保留但未在线核对；习题解析为独立推导。后续在原有三个文件内追加，不新增章节或批次文件。仅供有权访问原件者私人学习。
