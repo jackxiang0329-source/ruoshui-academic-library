@@ -6669,6 +6669,194 @@ $s_d z_0(h(g,d))$。
 已给出，不再把一般的互反实现定理
 整体作为未展开的前件。
 
+
+\subsection{IV：split primes 的共同关系与传递}
+继续核对 \texttt{SelmerRelations.lean} 的
+\texttt{exists\_split\_primes\_relations}。
+本节给一个与源等价的有限分类构造，
+只在 $U$ 内要求分类与群乘法相容。
+固定开正规 $U\triangleleft\Gamma$，
+它杀掉 $V$ 及 $\mu_m$，且不含复共轭。
+则 $F=\Omega^U$ 为全虚数域。
+选择正整数水平 $N_{\rm lev}$，使其包含
+原局部条件处、$m$ 的素因子、$F/K$
+分歧处下方素数；同时使 $F$ 及其所有
+介于 $K$ 与 $F$ 的子域的水平素理想类
+生成相应类群。
+这是可能的：各域类群有限，子域也只有
+有限多个（$F/K$ 有限 Galois），
+选有限组类代表的素因子，再取下方素数。
+可再扩大水平使 $m\mid N_{\rm lev}$。
+不要求水平本身为素数。
+
+设 $C$ 为 $F$ 的水平单位群，
+由 Dirichlet 定理有限生成。
+所有 $m$ 次根的集合生成的乘法群
+也有限生成：对一组有限单位生成元
+各选一个根，再加入 $\mu_m$ 即可。
+因此存在 $\Gamma$ 的开正规子群
+$O\subseteq U$，逐一固定这些根。
+具体取这些有限代数元素的共同稳定子，
+再取其有限指数正规核并与 $U$ 交。
+令 $I_{\rm aux}=U/O$，$D=|I_{\rm aux}|$。
+在 $U$ 上 $\pi$ 为商映射；
+在 $\Gamma\setminus U$ 上定义 $\pi$ 为
+单位类（这部分仅作局部常值延拓，
+不在该部分要求乘法）。
+这是本稿选取的等价分类，不要求全 $\Gamma$
+的商与 $U/O$ 相同。
+它是局部常值，因为 $U,O$ 均开闭。
+
+对每个 $i\in I_{\rm aux}$，用经典
+非有效 Chebotarev 在相应开陪集中
+选取 $\phi_i$，位于不在水平内的 split prime；
+选上方处实现所需共轭代表，
+并递归避开所有先选素数。
+源实际 \texttt{chebotarev} 还要求
+degree-one 处，消费其对应接口。
+因为 $\phi_i\in U$，这些处在 $F$
+完全分裂且固定 $\mu_m$。
+由于它们覆盖 $U/O$，若一个水平单位的
+$m$ 次根被全部 $\phi_i$ 固定，
+则被整个 $U$ 固定，因为 $O$ 已固定该根。
+这给前节原辅助素数的根检测性。
+选 tame generator $\tau_i$，
+沿上一节构造幂剩余符号 $b_i$。
+
+令 $\mathcal Y(P)$ 为允许这些新处
+分歧的 Selmer cocycle 群，
+$P=\{v_i:i\in I_{\rm aux}\}$。
+设有一族加法泛函 $n_i:V\to B$
+满足
+\[
+ \sum_i n_i(x(\tau_i))=0
+                  \quad(x\in\mathcal Y(P)).
+\]
+这里 $B$ 为任意加法群，不限为域。
+对 $a\in V$、$g\in\Gamma$，
+若 $\pi(\phi_i)=\pi(\phi_j g\phi_k g^{-1})$，
+则两个 Galois 元素在所有所需水平单位
+$m$ 次根上的作用相同。
+在 $b_i$ 的定义中直接复合，得到
+\[
+ b_i(y)=b_j(y)+t_g b_k(g^{-1}y).
+\]
+这里 $t_g=\mathrm{cyc}_m(g)$。
+令上一节的系数族 $c$ 由三项组成：
+在 $(i,1)$ 放1，在 $(j,1)$ 放 $-1$，
+在 $(k,g^{-1})$ 放 $-t_g$；
+若位置重合则加总，不能将三项当成互异。
+其对所有单位的加权和为0。
+逆向实现给一个平凡化 cocycle，
+且其在 $\tau_n$ 的值为
+\[
+ {\bf1}_{n=i}a-{\bf1}_{n=j}a
+       -{\bf1}_{n=k}\,t_g g^{-1}a.
+\]
+它属于 $\mathcal Y(P)$，故原零关系推出
+\[
+ n_i(a)=n_j(a)+n_k(t_g g^{-1}a).
+\]
+这就是源证明中的 \texttt{fam} 及其
+对 $n$ 的求值。特别令 $i=j=k=1,g=1$
+（单位陪集），得到 $n_1=0$。
+因此在 $U$ 上
+$N(u)=n_{\pi(u)}$ 满足
+\[
+ N(uv)(a)=N(u)(a)+N(v)(a),\qquad
+ N(gug^{-1})(a)=N(u)(t_g g^{-1}a).
+\]
+并且 $N(\phi_i)=n_i$。
+推导不要求 $|U/O|$ 素于 $\ell$，
+故适用于主关系的模 $\ell^r$，区别于
+上一节一维模 $\ell$ 平凡化计数的有限商。
+
+\paragraph{任意其他 split primes 上的互反传递。}
+令 $Q=\{w_j\}$ 为另一有限新处集，
+避开水平及原 $P$，均在 $F$ 完全分裂，
+选 Frobenius $\phi'_j\in U$ 与 tame
+generator $\tau'_j$。
+对 $x\in\mathcal Y(Q)$，
+取 $i(j)=\pi(\phi'_j)$。
+由于 $\phi'_j$ 和 $\phi_{i(j)}$
+在所需根上的作用相同，
+其幂剩余符号相同。
+对扩大的新处集合 $P\cup Q$，
+在 $(w_j,1)$ 放系数1、
+在 $(v_{i(j)},1)$ 放 $-1$。
+其他系数为0，满足逆向实现的正交条件。
+以 $a=x(\tau'_j)$ 应用上一节，得到
+$z_j\in\mathcal Y(P\cup Q)$，
+其在 $Q$ 的 tame 值只在 $w_j$
+为 $x(\tau'_j)$，在 $P$ 的 tame 值
+只在 $v_{i(j)}$ 为 $-x(\tau'_j)$。
+于是 $x-\sum_j z_j$ 在所有 $Q$
+的 tame generator 上为0，
+野惯性及其他驯分歧部分亦为0，
+故属于 $\mathcal Y(P)$。
+它在原 $P$ 上的 tame 值为
+$\sum_{j:i(j)=i}x(\tau'_j)$，因原 $x$
+在 $P$ 无分歧。代入原零关系：
+\[
+ \sum_j N(\phi'_j)(x(\tau'_j))=0.
+\]
+这给源关系在任意其他 split primes
+上的实际互反传递，不需要预先知道
+这些新处的数目或它们的 cocycle。
+
+\paragraph{零关系空间的基数。}
+有限 $V$ 时，评价映射
+$e:\mathcal Y(P)\to V^{I_{\rm aux}}$
+以 $\tau_i$ 求值。其核包含 $\mathcal Y(\varnothing)$。
+用 $\mathbb Q/\mathbb Z$ 的有限群完全对偶，
+正交零关系群 $A$ 的阶为
+$|V|^D/|\operatorname{im}e|$，从而
+$|A||\mathcal Y(P)|\ge |V|^D
+|\mathcal Y(\varnothing)|$。
+配合上一节 \texttt{card\_mul\_pow\_le}，
+当 $|\mathcal T|\le |V|^{D+1}$ 时得到
+\[
+ |\mathcal Y(\varnothing)||V|^{|S_{\rm loc}|+f}
+ \le |A||V|\prod_{s\in S_{\rm loc}}|J_s|.
+\]
+这里 $S_{\rm loc}$ 是原局部条件集，
+区别于水平全部素因子集合。
+这是源 \texttt{exists\_split\_primes\_relations}
+的基数下界。v0.274 所需原始关系的
+$Y[\ell]$ 估计则在一维 $V=A_0[\ell]$
+上增加两个根检测处，用前节
+$|\mathcal T|\le\ell^{D+3}$，
+再将原 $Y[\ell]$ 注入扩大允许分歧集
+的 Selmer cocycle 模，得到
+$|Y[\ell]|\ell^{|S_{\rm loc}|+f}
+\le\ell^{D+3}\prod|J_s|$。
+两种计数不可混淆，后者才是
+\texttt{exists\_primitive\_relation}
+在实子域应用的直接前件。
+
+\paragraph{与 v0.274 的连接及验证界限。}
+本轮已给出 Kummer 对偶、幂剩余互反、
+逆向实现、有限关系传递、平凡化计数及
+局部基数比较的纸面推导。
+配合 v0.274 的实子域降维、三角选择及
+\texttt{step}/\texttt{coboundary} 组装，
+Taylor--Wiles 三角的这一必要子链已具有
+相连的传统证明稿；前轮所列一般关系计数
+不再只作为黑箱。
+但仍需核对经典类域论、局部乘法群指数、
+Dirichlet $S$ 单位定理的精确文献位置，
+以及源 \texttt{FrobeniusDatum} 的逆向约定、
+\texttt{IsTameGeneratorFor}、degree-one
+Chebotarev 与 \texttt{mostFrobeniiAt}
+的实际接口。尤其本轮使用的有限分类及
+一维计数是必要特化而非逐行翻译，
+必须复核其全部假设与原调用一致。
+未独立重放 Lean，也不能以纸面子链的连接
+宣布整个板块 IV 已闭合。
+本轮不新增板块 II、III 的 Weil/Bessel
+局部证明；长形式 C 的辅助扭曲、Ribet 分母
+及实际 lift 体积高度仍为未完成的终端依赖。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
