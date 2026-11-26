@@ -71,10 +71,80 @@ A^k=\sum_{j=0}^{\min(2,k)}\binom{k}{j}a^{k-j}N^j.
 \[
 A^k=\left(\frac{n(n+1)(2n+1)}6\right)^{k-1}A,\qquad k\ge1.
 \]
+\subsection*{例1.2.5：满秩分解计算矩阵幂}
+原例的矩阵可写成 $A=BD$，其中
+\[
+ B=\begin{pmatrix}1&-2\\2&-3\\2&-2\\1&-1\end{pmatrix},
+ \quad D=\begin{pmatrix}1&0&-1&0\\0&1&0&-1\end{pmatrix}.
+\]
+两个因子均秩2，且 $DB=\begin{pmatrix}-1&0\\1&-2\end{pmatrix}$。设 $k\ge1$，
+\[
+ A^k=B\begin{pmatrix}
+ (-1)^{k-1}&0\\(-1)^{k-1}-(-2)^{k-1}&(-2)^{k-1}
+ \end{pmatrix}D.
+\]
+中间矩阵由下三角幂的有限几何和得到，也适用于 $k=1$。
 \subsection*{定理1.2.1：满秩分解}
 若 $\operatorname{rank}A=r$，取 $r$ 个线性无关的列组成 $B$，以其坐标构成 $C$，则 $A=BC$，$B$ 满列秩且 $C$ 满行秩。方阵情形 $A^k=B(CB)^{k-1}C$（$k\ge1$），可将高阶幂降至 $r$ 阶。
 \subsection*{定理1.2.2：相似与 Cayley--Hamilton 降幂}
 若 $A=PDP^{-1}$，则 $A^k=PD^kP^{-1}$。不可对角化时，令 $p_A(t)=\det(tI-A)$，用多项式除法写 $f=qp_A+r$，$\deg r<n$，由 Cayley--Hamilton 定理有 $f(A)=r(A)$。不需假定特征值互异。
+
+\subsection*{例1.2.6：高次矩阵多项式}
+令 $A=\begin{pmatrix}-1&1&0\\-4&3&0\\1&0&2\end{pmatrix}$，
+$g(t)=t^7-t^5-19t^4+28t^3+6t-4$。
+特征多项式 $p(t)=(t-1)^2(t-2)$，带余除法得到余式 $-3t^2+22t-8$。由 Cayley--Hamilton 定理，
+\[
+g(A)=-3A^2+22A-8I
+=\begin{pmatrix}-21&16&0\\-64&43&0\\19&-3&24\end{pmatrix}.
+\]
+\section{逆矩阵（原问题1.3，PDF第23--24页）}
+\subsection*{1.3：逆运算的左右次序}
+对于可逆方阵 $A$，方程 $AX=B$ 的解为 $A^{-1}B$，而 $XA=B$ 的解为 $BA^{-1}$；不能交换次序。非零不足以保证可逆，例如 $\operatorname{diag}(1,0)$。剪切矩阵 $I+kE_{12}$ 的逆为 $I-kE_{12}$；平面旋转的逆对应反向角度。
+\subsection*{例1.3.1：方阵单侧逆}
+若 $AB=I_n$，则 $A$ 的像为整个 $F^n$，秩为 $n$，故 $A$ 可逆而 $B=A^{-1}$，推出 $BA=I_n$。此论证不依赖行列式。矩形情形不能直接推广，例如 $(1,0)(1,0)^{\mathsf T}=1$，反序乘积不是二阶单位阵。
+\section{伴随矩阵（原问题1.4，PDF第25--27页）}
+\subsection*{1.4：伴随矩阵的基本关系}
+以 $C_{ij}$ 表示代数余子式，$\operatorname{adj}A=(C_{ji})$。由按行列展开及重复行列的行列式为零，
+\[
+ A\operatorname{adj}A=\operatorname{adj}A\,A=(\det A)I.
+\]
+因此 $\det A\ne0$ 时 $A^{-1}=\operatorname{adj}A/\det A$。
+\subsection*{例1.4.1：Cayley--Hamilton 定理的独立系数证明}
+写 $p(t)=t^n+c_1t^{n-1}+\cdots+c_n$，
+$\operatorname{adj}(tI-A)=\sum_{j=0}^{n-1}B_jt^{n-1-j}$。
+由 $\operatorname{adj}(tI-A)(tI-A)=p(t)I$ 比较系数，
+\[
+B_0=I,\quad B_j-B_{j-1}A=c_jI\ (1\le j<n),
+\qquad -B_{n-1}A=c_nI.
+\]
+各式依次右乘 $A^n,A^{n-1},\ldots,A,I$ 后相加，左边逐项抵消，得到 $p(A)=0$。这避免了未经说明地在矩阵系数多项式中直接代入 $t=A$。
+\subsection*{1.4：伴随矩阵的运算性质}
+由子式的齐次性及转置性质，
+$(kA)^*=k^{n-1}A^*$、$(A^{\mathsf T})^*=(A^*)^{\mathsf T}$（此处星号指古典伴随）。
+当 $A,B$ 可逆时，
+\[
+(AB)^*=(\det A)(\det B)B^{-1}A^{-1}=B^*A^*.
+\]
+对奇异矩阵先在有理函数域取 $A+tI,B+tI$，使用相同公式，再比较多项式并取 $t=0$；因此不限于无限数域。相同方法给出 $\det(A^*)=(\det A)^{n-1}$，$n=1$ 按空子式约定解释。
+\subsection*{1.4：伴随矩阵的秩与结构}
+若 $n\ge2$，则 $\operatorname{rank}(A^*)$ 在 $\operatorname{rank}A=n,n-1,\le n-2$ 时分别为 $n,1,0$。中间情形由非零的 $n-1$ 阶子式保证 $A^*\ne0$，而其像包含于一维核。
+实对称半正定 $A=Q\operatorname{diag}(\lambda_i)Q^{\mathsf T}$ 的伴随矩阵特征值为 $\prod_{j\ne i}\lambda_j$，仍半正定；正交矩阵则有 $A^*=(\det A)A^{\mathsf T}$，仍正交。
+\subsection*{1.4：伴随矩阵对等价关系的继承}
+若 $B=PAQ$，其中 $P,Q$ 可逆，则 $B^*=Q^*A^*P^*$，故保持矩阵等价。若 $B=P^{-1}AP$，则 $B^*=(P^*)A^*(P^*)^{-1}$。若 $B=P^{\mathsf T}AP$，则 $B^*=P^*A^*(P^*)^{\mathsf T}$，保持合同。若 $AB=BA$，取伴随得 $B^*A^*=A^*B^*$。
+\section{矩阵的秩（原问题1.5，PDF第28--30页）}
+\subsection*{例1.5.1：向量组等价}
+两组向量 $A,B$ 生成同一个空间，当且仅当
+$\operatorname{rank}A=\operatorname{rank}B=\operatorname{rank}(A,B)$。
+因为两个列空间都包含于拼接矩阵列空间，有限维下包含且同维即相等。
+\subsection*{例1.5.2：三阶非零幂等矩阵分类}
+若 $A^2=A$，则空间分解为 $\operatorname{im}A\oplus\ker A$，且 $I-A$ 是互补投影。秩3给出 $A=I$；秩2时 $A=I+uv^{\mathsf T}$ 且 $v^{\mathsf T}u=-1$；秩1时 $A=uv^{\mathsf T}$ 且 $v^{\mathsf T}u=1$。这些形式分别直接平方验证，且列举穷尽。
+\subsection*{例1.5.3：三平面的位置关系}
+设三个平面的法向量均非零，方程组 $Ax=b$，记 $r=\operatorname{rank}A$、$s=\operatorname{rank}(A,b)$。$r=s=3$ 时交于一点；$r=s=2$ 时交于直线（可能有两面重合）；$r=s=1$ 时三面重合。$r=2,s=3$ 时无公共交点，分为三面两两相交或两面平行的情况；$r=1,s=2$ 时三面平行，可能有两面重合。原图1.5.1的八种情形即由这些秩关系和法向量是否平行区分，本稿尚未重绘原图。
+\subsection*{定理1.5.1：秩的等价描述}
+行消元得到阶梯形，非零行线性无关，主元列数等于非零行数；可逆行操作保持列相关关系。最大非零子式的阶也等于该数：满秩的主元列可选出同数独立行，而更高阶子式的列必相关。
+\section{初等矩阵（原问题1.6，PDF第31页）}
+\subsection*{例1.6.1：初等变换与秩}
+初等行变换等价于左乘一个可逆初等矩阵，初等列变换等价于右乘一个可逆初等矩阵。于是 $A=PBQ$ 时，$P,Q$ 可逆，$\operatorname{rank}A=\operatorname{rank}B$。由逆变换仍初等可知任意可逆矩阵可表示为初等矩阵的有限乘积。
 \section*{续录断点}
-首批覆盖上述13个专题及例题索引，未声称完整覆盖问题1.2全部例题。下批从PDF第21页例1.2.5和第22页例1.2.6继续，并补入其余问题。
+累计27个专题、例题及定理索引（首批13，本批14）。本批回核PDF第21--31页；问题1.6自PDF第32页继续。原图未重绘，实际编译待验收。
 \end{document}
