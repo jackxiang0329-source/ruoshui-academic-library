@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.288（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.289（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -11570,6 +11570,370 @@ joint invariant 及 $N$ 处 paired chain。
 本节仅完成短列与有限截断的群论、
 系数代数和共同正规化的必要部分，
 不宣告短形式定理 A 已无条件证明。
+
+\section{第三十三层：水平素数的成对 Fourier 算子与公共整模（v0.289）}
+\subsection{II：分裂处的两套选择与剩余数据}
+核对 \texttt{New/Seesaw/NamesAtSplitLevel.lean}。
+本节 $N$ 为源水平素数，$P$ 为
+\texttt{nonInducedPlaces}，$S$ 为
+\texttt{piPlaces}；二者均从 $N$ 上方每个
+共轭对取一处，但未必取同一处。
+因此 $P\cap\bar P=S\cap\bar S=\varnothing$，
+$P\cup\bar P=S\cup\bar S$。
+置 $R=\prod_{w\in P}O_w$，
+$A=R/NR\simeq\prod_{w\in P}\mathbb F_N$。
+这一识别使用源完全分裂及 $N$ 在每个
+局部因子的估值恰为1，不可推广到
+任意分歧水平。
+源 $\mathrm{residueOverN}(y)$ 在指定处为
+剩余域代表除以 $N$，其余处为0。
+对任意 $z$，有唯一候选 $b$ 满足
+\[
+ z-\mathrm{residueOverN}(y)\text{ 在 }S\text{ 上整}
+ \ \Longleftrightarrow\
+ Nz\text{ 在 }S\text{ 上整且 }b=y .
+\]
+若 $Nz$ 不整，两边恒假，$b$ 可任取；
+否则 $b$ 为 $Nz$ 的约化。
+这是 \texttt{exists\_sub\_residueOverN\_mem\_iff}，
+唯一性须附有整性条件。
+
+设 $\epsilon$、$j$ 为 $S,P$ 的有限
+adele 幂等元，$p=1+(N-1)\epsilon$，
+$p'=N+1-p$。
+在 $P\cap S$ 有 $p=N,p'=1$，
+在 $P\setminus S$ 有 $p=1,p'=N$。
+对于末列坐标 $t$ 与末行坐标 $s$，
+源取 $z=jt+\overline{js}$。
+在 $S$ 上的整性条件分别来自
+$P$ 上的 $t$ 或共轭后的 $s$，故
+\[
+ \begin{split}
+ &j(t-\mathrm{residueOverN}(y))\in\widehat O_E,\quad
+ j(s-\overline{\mathrm{residueOverN}(y)})\in\widehat O_E\\
+ &\qquad\Longleftrightarrow\
+ jpt,jp's\in\widehat O_E,\quad y=b.
+ \end{split}
+\]
+其中两项剩余条件用同一个 $y$，
+不能分别求和。逐坐标应用，整个
+末列和末行的平移和只有一个可能非零项。
+在该项上以源 \texttt{psi0\_congr}
+及 $\mathrm{reduction\_eq\_iff}$ 比较相位，
+整误差落入字符核。
+对两边张量逐点求值，由源分离性
+及张量嵌入单射得到
+\[
+ \mathrm{translateSum}(\operatorname{proj}_S v
+              \otimes\operatorname{proj}_S v')
+ =\sum_y \mathrm{name}(b_y(\,\cdot\,D))v
+           \otimes\mathrm{name}(c_y(D'\,\cdot\,))v',
+\]
+$D,D'$ 分别在 $P\cap S,P\setminus S$
+的末坐标乘 $N$。
+这里 $b_y$ 为整矩阵末列约化等于 $y$
+的指示函数，$c_y$ 为整矩阵上
+$\psi_N(\text{末行}\cdot y)$，非整处为0。
+这是 \texttt{translateSum\_eq\_sum\_name}
+的剩余坐标机制。其完整相位正规化还须
+核对 \texttt{name\_schrodingerAct\_boxIndicator}；
+本稿没有以普通 Fourier 变换取代源
+Schrödinger 表示的实际实现。
+
+\subsection{II：末行末列与 Fourier 移动的代数}
+写 $e$ 为最后标准向量，
+$u=\operatorname{diag}(1,\ldots,1,N^{-1})$。
+当 $y_{\rm last}$ 在 $A$ 中为单位时，
+取矩阵 $C$ 为单位矩阵将末列换成 $y$；
+$\det C=y_{\rm last}$。
+令 $k_y=y_{\rm last}^{-1}CC^T$。
+则 $k_y$ 可逆且末行、末列均为 $y$：
+$C^Te=y_{\rm last}e$，
+故 $k_ye=Ce=y$，由对称性得末行。
+逐因子提升 $k_y$ 到 $\operatorname{GL}(R)$，
+因为提升的行列式约化非零即为局部单位。
+源 Fourier 算子为
+\[
+ \mathscr F_j=\rho_j(u)
+      \sum_{y:\,y_{\rm last}\in A^\times}
+      \psi_N(y_{\rm last})\rho_j(\widetilde k_y).
+\]
+这里是选定提升后的有限线性组合，
+未除以剩余域向量数；$\psi_N$ 是
+源的加法字符，不是乘法字符。
+对一般表示不声称 $\mathscr F_j$ 与
+选代表无关；源使用相应 mirabolic
+不变空间来控制代表变化。
+
+对矩阵 $X=\left(\begin{smallmatrix}B&a\\b&c\end{smallmatrix}\right)$，
+有
+$u_{\rm out}^{-1}Xu_{\rm in}
+=\left(\begin{smallmatrix}B&N^{-1}a\\Nb&c\end{smallmatrix}\right)$。
+因此右式整且末行约化为 $e^T$
+恰当且仅当 $B,b,c$ 整、$a\in NR$、
+$c\equiv1\bmod N$，即 $X$ 整且末列
+约化为 $e$。理由是 $Nb\in NR$
+等价于 $b\in R$。
+这证明 \texttt{lastRowDatum\_conj\_u0}，
+不需要 Weil 理论。
+
+对一层线性提升 $L_j$，
+源 \texttt{LiftLaw} 要求两个实际恒等式：
+整双侧作用下
+\[
+ \rho_{j+1}(b)L_j[f(\bar b\,\cdot\,\bar a)]
+                      \rho_j(a)\phi=L_j[f]\phi ,
+\]
+其中 $\bar a,\bar b$ 指剩余约化而非复共轭；
+并且
+$\rho_{j+1}(u)L_j[e_{\rm row}]
+=\gamma_j L_j[b_e]\rho_j(u)$。
+前者消费 \texttt{pairWeilFinite\_name}
+以及水平处行列式字符在整单位上平凡；
+后者消费刚才的末行末列恒等式和
+实际的行列式字符 $\gamma_j$。
+源 \texttt{ramified} 条件是每个 $w$
+均存在一个仅在该剩余分量可非平凡的
+整单位标量 $x_w$，使
+$\phi=(1-\rho_j(x_w))\phi_w$。
+这与 v0.288 的中心差分相接；
+在共轭处使用同一 norm-one 中心元，
+不得遗漏 inverse transpose。
+
+若 $f$ 在上述标量的剩余作用下不变，
+则 $L_j[f]\rho_j(x_w)=L_j[f]$，
+故 $L_j[f]\phi=0$。
+具体在按末坐标 $t$ 的有限 Fourier
+展开中，若某 $t_w=0$，
+乘在该分量的单位不改变条件
+$X_{\rm last,last}=t$，
+所以这类项全部为零。
+因此只留下各分量均非零的
+末坐标，即 $A^\times$，而不是仅
+要求 $t\ne0$。
+再按末行或末列逐向量分组，
+利用 $k_y$ 同时将 $e$ 的行和列
+送到 $y$，整双侧等变性给
+\[
+ \rho_{j+1}(u)L_j[c_e]\phi
+   =\mathscr F_{j+1}L_j[b_e]\phi
+   =\gamma_j L_j[b_e]\mathscr F_j\phi .
+\]
+这就是 \texttt{LiftLaw.u0\_charDatum\_eq\_fourierOp}。
+上述证明只在真实 LiftLaw 与分歧
+前件下成立；不将所有 theta 提升
+无条件看作这种有限 Fourier 算子。
+
+\subsection{II：成对链中标量的累积}
+令 $B_j=L_j[b_e]$。
+$\mathscr F_0$ 与整标量矩阵作用交换，
+并且由整双侧等变性，
+$B_j\rho_j(x)=\rho_{j+1}(x)B_j$
+（标量在矩阵两侧的作用相消）。
+故 $B_{j-1}\cdots B_0\mathscr F_0^q\phi$
+仍满足每一处的分歧条件。
+依次移动 Fourier 算子得
+\[
+ \mathscr F_j B_{j-1}\cdots B_0\mathscr F_0^q\phi
+  =\left(\prod_{l<j}\gamma_l\right)
+           B_{j-1}\cdots B_0\mathscr F_0^{q+1}\phi .
+\]
+对第 $i$ 对，若 $y$ 在某剩余域
+分量为零向量，则 $b_y$ 的支撑
+在该处分量标量下不变，故对应项为零。
+若每个分量的 $y$ 非零，则各域上
+可延拓成基，从而存在同一个
+$A$ 上的可逆矩阵将 $e$ 送到 $y$。
+对两个相邻 $L$ 使用整双侧等变性，
+中间的矩阵及其逆正好相消，
+该对的项等于基向量项。
+若中间秩为 $r_i$，这样的 $y$ 的
+数目为
+$o_i=\prod_{w\in P}(N^{r_i}-1)$。
+因此源 \texttt{compUpTo\_pairs\_eq\_smul}
+的准确归纳标量为
+\[
+ \prod_{i<q}\left(d_i o_i
+                      \prod_{l<2i+2}\gamma_l\right).
+\]
+实际结果为该标量乘
+$B_{2q-1}\cdots B_0\mathscr F_0^q\phi$，
+不是只乘一次 $\prod_l\gamma_l$；
+早期 $\gamma_l$ 会重复出现。
+每个 $o_i$ 是 $N$ 进单位，
+因 $N^{r_i}-1\equiv-1\bmod N$
+且 $r_i\ge1$；没有除以 $o_i$
+而增加预算的步骤。
+此处已给有限域和归纳证明，
+实际 $d_i,\gamma_l$ 的来源为
+\texttt{TwistedHeckeType.chain2\_pairTranslates\_eq\_smul\_chain}
+（源标识中的 2 实为 Unicode 下标）。
+在真实 \texttt{Data.diagPointN}
+运输及 \texttt{pairWeilFinite\_name}
+前件下，源给同一个 $t$ 使
+\[
+ \|t\|_N\le N^{2mfb},
+\]
+且同时适用于任意有限数据族 $v_j$
+与任意分歧列 $\phi$。
+源用 \texttt{norm\_detCharAt\_diagN\_le}
+估计各实际行列式字符，再消去
+相邻层的秩扭曲与模因子。
+这里保留整个源标量估计为必要前件，
+不以 $o_i$ 为单位便断言所有
+$\gamma_l$ 为单位。
+
+\subsection{II：共同整模的指数与 tableau 权}
+核对 \texttt{New/Seesaw/LiftCharacters.lean}。
+令 $C$ 为列空间，$d=\dim C$，
+$r=|X_0|$，$I$ 为自由水平类代表和
+WeylIndex 的乘积有限集。
+源在每个坐标 $a$ 定义
+$T_a=\sum_{i\in I}\sum_\tau
+               \mathrm{tableauWeight}(i,\tau,a)$。
+所有 $T_a$ 相等：交换两个坐标的
+置换矩阵将 $\operatorname{diag}(2,1,\ldots)$
+的两种位置共轭，Weyl 表示保持共轭，
+取行列式并用对角作用的 tableau
+单项式表达，得到 $2^{T_a}=2^{T_b}$。
+$T_a$ 为非负整数，故相等。
+由源 \texttt{sum\_tableauWeight}
+与 \texttt{sum\_height\_mul\_kappa\_le}，
+$\sum_a T_a\le dfa$，这里末尾 $a$
+为源权参数而非坐标。
+所以 $T_{\rm last}\le dfa/r$。
+自由水平用于 $|I|=d$，不对有稳定子
+的水平直接套用该数目。
+
+记 $\mathcal A(D)$ 为 $D$ 移动点的整列模，
+$D_j=\mathrm{diagPointN}(j)$。
+源对每个 $P$ 的子集 $B$ 给
+$\operatorname{IndexDvd}
+ (\mathcal A(D_0 d_B),\mathcal A(D_0),N^{T_{\rm last}})$，
+$d_B=\mathrm{embedGL}(\mathrm{diagN}(B))^{-1}$。
+其证明先对每个类代表选择有理点，
+把局部坐标移到 $N$ 上方的整紧群；
+在自由求值坐标中取对角算子
+$\operatorname{diag}(N^{\sum_\tau
+                       \mathrm{tableauWeight}(i,\tau,\mathrm{last})})$。
+行列式为 $N^{T_{\rm last}}$。
+对实际求值映射作 \texttt{IndexDvd.comap}
+给所需指数，关键是源
+\texttt{exists\_mul\_mem\_integralAbove}、
+\texttt{weylGauge\_embFin} 及
+\texttt{weylGauge\_mul} 的格子识别。
+这个 IndexDvd 是源有限生成整模的
+指数见证，不将可能非离散的
+$\mathbb C_N$ 估值环的商基数
+直接称为有限整数。
+
+源 \texttt{fourierOp\_mem\_column}
+使 $\mathscr F_0$ 保持列空间，
+使用 \texttt{mirabolic\_fix\_fourierOp}
+与 \texttt{atPlaces\_conj\_mem\_mirabolic}：
+$D_0^{-1}K_0D_0$ 在相应分裂处
+具有末列同余条件且逆也整，
+因此有限和可由剩余域置换重新编号。
+不能从 $\mathscr F_0$ 是有限和
+直接推出列水平不变。
+在这些源水平条件下，$\mathscr F_0$
+每个求和项的字符是根单位，
+而 $\widetilde k_y$ 在 $N$ 上方整，
+故从相应移动点的整性到下一整点的
+gauge 估计没有求和项数损失，
+由非 Archimedean 三角不等式即可。
+源先用 $B=S$ 的指数见证，然后每次
+用 $B=P$ 的见证并沿 $\mathscr F_0$
+作 comap；指数乘法给
+\[
+ \operatorname{IndexDvd}\left(
+ \mathcal A(1),(\mathscr F_0^{\varrho+1})^{-1}
+                         \mathcal A(D_0),
+ N^{(\varrho+2)T_{\rm last}}\right).
+\]
+指数见证是同一个子模，先于所有
+扭曲与 good datum 的选择。
+由源参数尺度
+$(\varrho+2)fa/r\le4mfb$，得到
+$e_N\le4mfb\,d$。
+这接通 \texttt{exists\_indexDvd\_fourierOp\_pow}；
+未独立验收有理整代表和 mirabolic
+在实际水平的矩阵识别。
+
+\subsection{II：标准数据的 raising 与水平素数终端}
+核对 \texttt{New/Curve/ConjugatesOfJets.lean}。
+源 \texttt{Kernel.raises}(d,d',c)
+要求对所有 $g,h,\xi$，
+移动后 jetMatrix 的输出 gauge
+不超过 $\max(c,0)$ 倍输入 gauge。
+它对数据加法封闭：$p$ 进最大值
+三角不等式，而非实范数三角和。
+乘系数 $z$ 时 raising 常数乘
+$\|\iota_p(z)\|$。
+源 \texttt{mem\_raises\_of\_jet\_bound}
+先用有理变换使两端处于相应
+$p$ 上方整点，再利用实际
+\texttt{Kernel.equivariant} 及
+\texttt{pairWeil\_mem\_standardData}
+把条件转到加权 jetMatrix entries。
+标准数据 $\mathrm{Std}_\delta$ 的
+\texttt{norm\_jet\_jetSeries\_le\_one}
+和 Schur jet 的齐次性给
+\[
+ \mathrm{raises}\left(1,1,
+   \left(\frac{\|\iota_p(c)\|}
+                    {\|\iota_p(\bar\delta P.d)\|}\right)^L\right),
+ \qquad L=\mathrm{boxes}(\kappa,|X_{j+1}|).
+\]
+这里 $c$ 是 jetScale 之外的伸缩量；
+$P.d$ 是源 CM 参数的判别相关整数，
+不是列维数。必须要求 $\delta\ne0$。
+该式的实际 theta jet 积分整性仍
+是开放前件，不从形式齐次性单独推出。
+
+在 $p=N$ 时，\texttt{name\_lastColDatum\_mem\_raises}
+构造 $\delta$ 使 $\bar\delta P.d$
+在所选 $N$ 进嵌入下范数至少1，
+同时在非诱导处剩余模数上满足
+\texttt{isAdmissibleComb\_name} 的
+支撑条件。源用二次子域元素
+$c_0(P.d)-c$ 及 $N$ 分裂同余条件，
+保证其共轭非零剩余；不能任取
+$\delta=N$ 来代替它。
+再由有限组合的整性、上述标准数据
+raising 及盒数参数界，
+每层预算为 $N^{fb}$。
+将 v0.288 的 jointly invariant
+有限组合沿链推进，若
+$\mathscr F_0^{\varrho+1}\phi\in\mathcal A(D_0)$，
+则成对链移动后的输出 gauge
+不超过 $N^{mfb}$；
+再乘共同 $t$，得到
+\[
+ \mathrm{GaugeLe}(1,N^{3mfb},B_\mu^\Psi\phi).
+\]
+最后一步消费源
+\texttt{GaugeLe.restrictToY\_of\_diag}
+和 \texttt{IsGoodDatum.chain\_at\_N}，
+以及 $\Psi$ 的系数在 $N$ 处整
+（扭曲导子与 $N$ 互素）。
+这正是 \texttt{gaugeLe\_Bmu\_at\_N}。
+结合上一节的公共整模指数
+$e_N\le4mfb\,d$，
+对整数 $\beta\le-3mfb$，
+乘 $N^{-\beta}$ 后 gauge 至多
+$N^{\beta+3mfb}\le1$。
+源 \texttt{LocalStatement.exists\_indexDvd\_Bmu\_divisible}
+在 $p=N$ 分支以 \texttt{allowedLoss}
+统一覆盖这两个预算（仍须核对源
+具体实数到整数的 ceiling 前件），
+因此不是为每个 $\Psi$ 单独构造子模。
+本节完成该分支的有限域分解机制、
+条件式 Fourier 代数、指数权对称性
+与预算合成。真实 Weil 名字变换、
+mirabolic 水平识别、标准数据 jet 整性
+及行列式字符的精确估值尚未独立闭合，
+不能把本节当作无条件短形式定理 A。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
