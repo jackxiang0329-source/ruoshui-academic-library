@@ -7,7 +7,9 @@
 % 第3章定义与事实及全部112道习题与答案，原书页45--74、153页起。
 % 第4章定义与事实及全部128道习题与答案，原书页75--102、185--223。
 % 第5章定义与事实及全部51道习题与答案，原书页103--120、224--237。
-% 编译：latexmk -xelatex -outdir=build books/zhang-challenging-problems.tex
+% 编译（仓库根目录）：latexmk -xelatex -halt-on-error -file-line-error -interaction=nonstopmode -outdir=build books/zhang-challenging-problems.tex
+% 先用 kpsewhich elegantbook.cls 检查官方模板是否已安装；同时检查 ctex.sty、tikz.sty、hyperref.sty。
+% 目录和题答导航需至少两轮 XeLaTeX；不将模板依赖、辅助文件或字体放入教材目录。
 % 依赖 ElegantBook；当前未完成真实模板编译验收。
 % QA-2026-11-26：原书第9--20页、第121--132页与第1章51道题答逐项对照；补强1.4、1.5、1.8、1.14、1.21、1.23、1.41及直和定义。
 % QA-2026-11-26：按原书第68页，精确有理数运算复核3.91、3.93，原数值结果正确。
@@ -31,7 +33,8 @@
 % QA-2026-11-26：原书第116--120页及第232--237页，对照复核5.36--5.51；完善14道解析，补全5.39、5.42、5.47、5.48、5.51条件与证明，恢复5.49(e)原题条件。
 % QA-2026-11-26：复核原书第ix、xi、xiii、xv页、五章定义与事实（1--8、21--25、45--50、75--76、103--106页）、记号239--240页及参考文献241页；逐条重排七条常用定理，补齐原书术语、数域与尺寸说明，核对伴随矩阵下标和图5.1。
 % QA-2026-11-26：对照原书第243--245页索引，归并中文主题与原英文词条，补充术语交叉检索；正文第49--50页、答案第174页及第79--80页已针对索引核查。原索引其余习题页码仅作为检索线索。
-% QA-NEXT: BUILD-AND-LAYOUT（433道及全部章前知识点已完成本阶段校勘；待实际ElegantBook编译、版面与余下细节验收，不再重复新增习题）
+% QA-2026-11-26：修复27个记号表标签（其中3个含内部方括号）；为433组题答建立866个双向跳转目标，恢复正文页锚点；6组长公式分行，数学数据不变。本地以ctexbook+amsmath+hyperref进行最小样例两轮XeLaTeX测试，修复前复现Missing $ inserted，修复后样例PDF双向链接正常。样例不是全书ElegantBook编译。
+% QA-NEXT: FULL-ELEGANTBOOK-BUILD（已修复记号表已知编译错误及题答导航；待安装真实模板并在同一环境取得完整源码后编译、核查日志及实际版面）
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb,tikz}
 \title{线性代数：挑战性习题}
@@ -44,15 +47,16 @@
 \newcommand{\zF}{\mathbb F}
 \newcommand{\zP}{\mathbb P}
 \newcommand{\zSpan}{\operatorname{Span}}
-\newcommand{\zProb}[1]{\par\medskip\noindent\textbf{#1}\quad}
-\newcommand{\zAns}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\zProb}[1]{\par\medskip\noindent\hypertarget{zhang-prob-#1}{\textbf{#1}}\nobreak\hfill\hyperlink{zhang-ans-#1}{\textnormal{\footnotesize 解析}}\par\nobreak\noindent\ignorespaces}
+\newcommand{\zAns}[1]{\par\medskip\noindent\hypertarget{zhang-ans-#1}{\textbf{#1}}\nobreak\hfill\hyperlink{zhang-prob-#1}{\textnormal{\footnotesize 返回题目}}\par\nobreak\noindent\ignorespaces}
 \begin{document}
 \maketitle
 \frontmatter
+\hypersetup{pageanchor=true}
 \chapter*{整理说明}
 本稿依据用户提供的 Fuzhen Zhang 所著 \textit{Linear Algebra: Challenging Problems for Students}, Second Edition（Johns Hopkins University Press, 2009）整理。保持原章次、题号与数学条件；知识点采用中文概括，答案参照原书提示并独立核算，非逐字译本。原著版权归原权利人，供有权访问原书者私人学习，未经许可不得公开传播。
 
-原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章全部128道、第5章全部51道习题与答案，共433道。全部习题已录入；两版前言、常用记号、主要参考文献及第1章定义与事实已补齐；已复绘图1.1--1.3和图5.1。原书四幅编号插图已按原图示意重绘，第5.25(c)题另有一幅内嵌几何示意图；已核对第2--4章原书定义与事实的主题覆盖，并补入第4--5章习题常用术语及中文分类索引。第1章51道题答已完成原书对照与本轮数学复核，第3.91、3.93题已专项精确复算。第2章全部91道已逐题复审，第3章全部112道已完成本阶段逐题复审，前三章共254道（含3.91、3.93专项复算，不重复计数）。第4章全部128道已完成本阶段逐题复审，累计382道。第5章全部51道已完成本阶段逐题复审；累计433道，题答编号对应。本轮重新对照两版前言、常用记号、七条常用定理、五章定义与事实及十条参考文献；原书索引已再次核对并归并为中文主题索引；部分原索引习题页码仍仅作为检索线索。下一步进行真实模板编译、版面及余下细节验收，不再重复新增习题。
+原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章全部128道、第5章全部51道习题与答案，共433道。全部习题已录入；两版前言、常用记号、主要参考文献及第1章定义与事实已补齐；已复绘图1.1--1.3和图5.1。原书四幅编号插图已按原图示意重绘，第5.25(c)题另有一幅内嵌几何示意图；已核对第2--4章原书定义与事实的主题覆盖，并补入第4--5章习题常用术语及中文分类索引。第1章51道题答已完成原书对照与本轮数学复核，第3.91、3.93题已专项精确复算。第2章全部91道已逐题复审，第3章全部112道已完成本阶段逐题复审，前三章共254道（含3.91、3.93专项复算，不重复计数）。第4章全部128道已完成本阶段逐题复审，累计382道。第5章全部51道已完成本阶段逐题复审；累计433道，题答编号对应。本轮重新对照两版前言、常用记号、七条常用定理、五章定义与事实及十条参考文献；原书索引已再次核对并归并为中文主题索引；部分原索引习题页码仍仅作为检索线索。题目标题右侧的“解析”可跳至对应答案，答案标题右侧的“返回题目”可返回原题；链接由两个题答宏统一生成，不增设文件。已修复记号表标签的方括号冲突，并对六组长公式分行。全书仍待真实 ElegantBook 编译、版面及余下细节验收，不再重复新增习题。
 
 \chapter*{第二版前言}
 \addcontentsline{toc}{chapter}{第二版前言}
@@ -82,33 +86,33 @@
 \addcontentsline{toc}{chapter}{常用记号与术语}
 % 据原书第xiii页及第239--240页归并；保留原术语，统一中文数学记号。
 \begin{description}
-\item[$\zR,\zR^+,\zC,\zQ,\zF$] 实数、正实数、复数、有理数、数域（通常为实数域或复数域）。
-\item[$\zR^n,\zC^n$] 具有 $n$ 个实分量或复分量的列向量空间。
-\item[$\zP_n[x],\zP[x]$] 次数小于 $n$ 的实多项式空间、任意有限次数的实多项式空间。个别原题记号不一致处另注。
-\item[$|c|,\bar c,\operatorname{Re}c$] 复数 $c$ 的模、共轭、实部。
-\item[$C[a,b],C(\zR),C^\infty(\zR)$] 闭区间上的实值连续函数、实轴上的实值连续函数、实轴上的无限次可微实函数。
-\item[$P\Rightarrow Q,\ P\Leftrightarrow Q$] 蕴含、当且仅当。
-\item[$V,W,W_1,W_2$] 向量空间及其子空间；$\dim V$ 为维数。
-\item[$\zSpan S,\ e_1,\ldots,e_n$] 集合 $S$ 的线性包、标准基。
-\item[$W_1+W_2,\ W_1\oplus W_2$] 子空间的和、直和。
-\item[$M_{m\times n}(\zF),M_n(\zF)$] $m\times n$ 矩阵空间、$n$ 阶方阵空间。
-\item[$H_n(\zF),S_n(\zF)$] Hermitian 矩阵、反 Hermitian 矩阵的集合。
-\item[$df/dt,\ y''$] 函数的一阶导数、二阶导数。
-\item[$A=(a_{ij}),I_n,E_{ij}$] 矩阵、单位矩阵、仅在 $(i,j)$ 位置为 $1$ 的矩阵单位。
-\item[$|A|,\det A,r(A),\operatorname{tr}A$] 行列式、行列式、秩、迹。复数模与行列式的竖线记号由上下文区分。
-\item[$A^t,\bar A,A^*,A^{-1},\operatorname{adj}(A)$] 转置、逐项共轭、共轭转置、逆矩阵、经典伴随矩阵。
-\item[$\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$] 具有给定对角元的对角矩阵。
-\item[$\ker A,\operatorname{Im}A$] 核（零空间）$\{x:Ax=0\}$、像（列空间）$\{Ax\}$。
-\item[$F(A),\det(\lambda I-A)$] 数值域 $\{x^*Ax:\|x\|=1\}$、特征多项式。
-\item[$\lambda_{\max}(A),\sigma_{\max}(A)$] 最大特征值（实谱时）、最大奇异值。
-\item[$A\ge0,A\ge B,A>0$] 半正定、$A-B$ 半正定、正定（均为 Hermitian 意义下的矩阵偏序）。
-\item[$A^{1/2},m(A)$] 半正定矩阵的唯一半正定平方根、矩阵模 $(A^*A)^{1/2}$。
-\item[$[A,B],A\circ B$] 交换子 $AB-BA$、Hadamard（逐项）乘积 $(a_{ij}b_{ij})$。
-\item[$\mathcal A,\mathcal B,\mathcal A^*$] 线性变换及其伴随；与矩阵表示按语境区别。
-\item[$\langle u,v\rangle,\|x\|$] 内积、范数；本书第一变量线性，第二变量共轭线性。
-\item[$W^\perp,V^*,P$] 正交补、对偶空间、正交投影。
-\item[$\left|\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right|$] 由四个尺寸相容的矩阵块组成的方阵的行列式。竖线作用于整个分块矩阵，不表示各矩阵块分别取行列式。
-\item[$\mathcal L(V,W)$ 或 $L(V,W)$] 从 $V$ 到 $W$ 的线性变换空间（见第三章；整理补充）。
+\item[{$\zR,\zR^+,\zC,\zQ,\zF$}] 实数、正实数、复数、有理数、数域（通常为实数域或复数域）。
+\item[{$\zR^n,\zC^n$}] 具有 $n$ 个实分量或复分量的列向量空间。
+\item[{$\zP_n[x],\zP[x]$}] 次数小于 $n$ 的实多项式空间、任意有限次数的实多项式空间。个别原题记号不一致处另注。
+\item[{$|c|,\bar c,\operatorname{Re}c$}] 复数 $c$ 的模、共轭、实部。
+\item[{$C[a,b],C(\zR),C^\infty(\zR)$}] 闭区间上的实值连续函数、实轴上的实值连续函数、实轴上的无限次可微实函数。
+\item[{$P\Rightarrow Q,\ P\Leftrightarrow Q$}] 蕴含、当且仅当。
+\item[{$V,W,W_1,W_2$}] 向量空间及其子空间；$\dim V$ 为维数。
+\item[{$\zSpan S,\ e_1,\ldots,e_n$}] 集合 $S$ 的线性包、标准基。
+\item[{$W_1+W_2,\ W_1\oplus W_2$}] 子空间的和、直和。
+\item[{$M_{m\times n}(\zF),M_n(\zF)$}] $m\times n$ 矩阵空间、$n$ 阶方阵空间。
+\item[{$H_n(\zF),S_n(\zF)$}] Hermitian 矩阵、反 Hermitian 矩阵的集合。
+\item[{$df/dt,\ y''$}] 函数的一阶导数、二阶导数。
+\item[{$A=(a_{ij}),I_n,E_{ij}$}] 矩阵、单位矩阵、仅在 $(i,j)$ 位置为 $1$ 的矩阵单位。
+\item[{$|A|,\det A,r(A),\operatorname{tr}A$}] 行列式、行列式、秩、迹。复数模与行列式的竖线记号由上下文区分。
+\item[{$A^t,\bar A,A^*,A^{-1},\operatorname{adj}(A)$}] 转置、逐项共轭、共轭转置、逆矩阵、经典伴随矩阵。
+\item[{$\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$}] 具有给定对角元的对角矩阵。
+\item[{$\ker A,\operatorname{Im}A$}] 核（零空间）$\{x:Ax=0\}$、像（列空间）$\{Ax\}$。
+\item[{$F(A),\det(\lambda I-A)$}] 数值域 $\{x^*Ax:\|x\|=1\}$、特征多项式。
+\item[{$\lambda_{\max}(A),\sigma_{\max}(A)$}] 最大特征值（实谱时）、最大奇异值。
+\item[{$A\ge0,A\ge B,A>0$}] 半正定、$A-B$ 半正定、正定（均为 Hermitian 意义下的矩阵偏序）。
+\item[{$A^{1/2},m(A)$}] 半正定矩阵的唯一半正定平方根、矩阵模 $(A^*A)^{1/2}$。
+\item[{$[A,B],A\circ B$}] 交换子 $AB-BA$、Hadamard（逐项）乘积 $(a_{ij}b_{ij})$。
+\item[{$\mathcal A,\mathcal B,\mathcal A^*$}] 线性变换及其伴随；与矩阵表示按语境区别。
+\item[{$\langle u,v\rangle,\|x\|$}] 内积、范数；本书第一变量线性，第二变量共轭线性。
+\item[{$W^\perp,V^*,P$}] 正交补、对偶空间、正交投影。
+\item[{$\left|\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right|$}] 由四个尺寸相容的矩阵块组成的方阵的行列式。竖线作用于整个分块矩阵，不表示各矩阵块分别取行列式。
+\item[{$\mathcal L(V,W)$ 或 $L(V,W)$}] 从 $V$ 到 $W$ 的线性变换空间（见第三章；整理补充）。
 \end{description}
 上三角矩阵在主对角线下方的元素均为零；矩阵可对角化是指存在可逆 $P$ 使 $P^{-1}AP$ 为对角矩阵。相似指 $P^{-1}AP=B$，酉相似指 $U^*AU=B$ 且 $U$ 酉。酉矩阵满足 $A^*A=AA^*=I$；Hermitian 矩阵满足 $A=A^*$；正规矩阵满足 $A^*A=AA^*$；半正定矩阵满足任意复向量 $x$ 的 $x^*Ax\ge0$。标量 $\lambda$ 是 $A$ 的特征值，是指存在非零 $x$ 使 $Ax=\lambda x$。
 
@@ -1327,10 +1331,12 @@ A=\begin{pmatrix}-1&1&1&-1\\1&-1&-1&1\\1&-1&-1&1\\-1&1&1&-1\end{pmatrix}.
 
 \zProb{3.13} 对正整数 $k\ge2$，计算
 \[
+\begin{gathered}
 \begin{pmatrix}2&1\\2&3\end{pmatrix}^{k},\quad
-\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}^{k},\quad
+\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}^{k},\\[4pt]
 \begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}^{k},\quad
 \begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}^{k}.
+\end{gathered}
 \]
 
 \zProb{3.14} 设 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，证明对任意正整数 $k$，$A^k$ 与 $A$ 相似。更一般地，证明任一所有特征值均为 $1$ 的复方阵也有此性质。
@@ -1899,10 +1905,12 @@ x^*Ax=a_{pp}+|c|^2a_{qq}+ca_{pq}+\bar c a_{qp}.
 
 \zProb{4.10} 若 $X^k=Y$，称矩阵 $X$ 为方阵 $Y$ 的 $k$ 次根。令
 \[
-A=\begin{pmatrix}1&2&1\\2&4&2\\1&2&1\end{pmatrix},\
-B=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix},\
+\begin{gathered}
+A=\begin{pmatrix}1&2&1\\2&4&2\\1&2&1\end{pmatrix},\quad
+B=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix},\\[4pt]
 C=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
 D=\begin{pmatrix}C&0\\0&C\end{pmatrix}.
+\end{gathered}
 \]
 证明或讨论：(a) $A$ 有实对称三次根；(b) $B$ 没有复三次根；(c) $B$ 有平方根；(d) $C$ 没有平方根；(e) $D$ 有平方根；(f) 原书断言每个实对称矩阵都有实对称 $k$ 次根；(g) 若 $X^2=Y$，则多项式 $\det(tI-X)$ 整除 $\det(t^2I-Y)$。另求一个 $X\ne I_2$ 满足 $X^3=I_2$ 的二阶矩阵。
 
@@ -2055,9 +2063,10 @@ tA^2+\bar t B^2-(tA+\bar t B)^2\le \tfrac14(a-b)^2I.
 
 \zProb{4.40} 记 $\lambda_{\max}(X),\sigma_{\max}(X)$ 分别表示具有实谱矩阵的最大特征值及矩阵的最大奇异值。对 $A\in M_n(\zC)$，证明
 \[
-\lambda_{\max}\left(\frac{A+A^*}{2}\right)\le\sigma_{\max}(A),
-\qquad
+\begin{gathered}
+\lambda_{\max}\left(\frac{A+A^*}{2}\right)\le\sigma_{\max}(A),\\[4pt]
 \operatorname{tr}\left(\left(\frac{A+A^*}{2}\right)^2\right)\le\operatorname{tr}(A^*A).
+\end{gathered}
 \]
 
 \zProb{4.41} 设 $A,B\in M_n(\zC)$ 半正定，证明：
@@ -2450,10 +2459,12 @@ A=\begin{pmatrix}0&0&1\\1&0&0\\0&-2&0\end{pmatrix},
 
 \zProb{4.128} 证明矩阵方程 $X^4+Y^4=Z^4$ 存在非平凡解：
 \[
+\begin{gathered}
 \begin{pmatrix}0&x\\1&0\end{pmatrix}^4+
 \begin{pmatrix}0&y\\1&0\end{pmatrix}^4=
-\begin{pmatrix}0&z\\1&0\end{pmatrix}^4,
-\quad x=2pq,\ y=p^2-q^2,\ z=p^2+q^2,
+\begin{pmatrix}0&z\\1&0\end{pmatrix}^4,\\[4pt]
+x=2pq,\ y=p^2-q^2,\ z=p^2+q^2,
+\end{gathered}
 \]
 其中 $p,q$ 为整数。
 
@@ -2615,11 +2626,13 @@ x=\sum_{i=1}^n\langle x,v_i\rangle v_i,\qquad
 (e) 奇异值一定属于 $F(A)$ 吗？(f) 若 $A$ Hermitian，描述 $F(A)$；(g) 若 $A\ge0$，描述 $F(A)$；
 (h) 求以下矩阵的数值域：
 \[
-\begin{pmatrix}1&0\\0&0\end{pmatrix},\
-\begin{pmatrix}0&1\\0&0\end{pmatrix},\
-\begin{pmatrix}0&0\\1&1\end{pmatrix},\
-\begin{pmatrix}1&0\\0&1+i\end{pmatrix},\
+\begin{gathered}
+\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+\begin{pmatrix}0&0\\1&1\end{pmatrix},\\[4pt]
+\begin{pmatrix}1&0\\0&1+i\end{pmatrix},\quad
 \operatorname{diag}(0,1,1+i).
+\end{gathered}
 \]
 
 \zProb{5.25} 设 $V$ 为内积空间。
@@ -2861,9 +2874,11 @@ U'=\zSpan\{a_1+a_{m+1},a_{m+2},\ldots,a_n\}
 
 \zAns{1.50} $W_1,W_2$ 均由两个独立参数生成，且任意矩阵有唯一分解
 \[
+\begin{gathered}
 \begin{pmatrix}x&y\\u&v\end{pmatrix}=
-\begin{pmatrix}(x+v)/2&(y-u)/2\\(u-y)/2&(x+v)/2\end{pmatrix}
+\begin{pmatrix}(x+v)/2&(y-u)/2\\(u-y)/2&(x+v)/2\end{pmatrix}\\[4pt]
 +\begin{pmatrix}(x-v)/2&(y+u)/2\\(y+u)/2&(v-x)/2\end{pmatrix}.
+\end{gathered}
 \]
 第一项属于 $W_1$，第二项属于 $W_2$，逐项比较系数知唯一。一般情形取 $V_2=\{A:A^t=-A\}$ 为反对称矩阵空间；分解 $A=(A+A^t)/2+(A-A^t)/2$，交集为零，故为直和。
 
