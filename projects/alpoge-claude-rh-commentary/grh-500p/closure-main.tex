@@ -4873,6 +4873,160 @@ Cyclotomic Fields}, 2nd ed., \S6.2、Theorem 15.1；
 后者仍是 \texttt{exists\_length\_shaOdd\_le}
 的必要深层供给。
 
+
+\subsection{IV：大素数检测点的 Kolyvagin 降阶归纳}
+核对 \texttt{ComponentBound.lean} 的
+\texttt{exists\_detecting\_points\_component}。
+设 $\ell>N+e+3$，$e\ge1$，
+$X\ne0$ 为统一整数，$m=v_\ell(X)+1$。
+令 $\Upsilon=\mathrm{cyc}_\ell^e\psi$，
+$\Upsilon_*=\mathrm{cyc}_\ell^{e+1}\psi$。
+取 $a\equiv1\bmod N$ 且 $a\bmod\ell$
+为生成元，由中国剩余定理存在。
+因 $0<e<e+1<\ell-1$，
+$a^e-1,a^{e+1}-1$ 均为 $\ell$ 进单位，
+且 $2\varphi(N\ell)$ 是单位（$\ell>N$）。
+选 $\gamma$ 使 $\Upsilon_*(\gamma)=a^{e+1}$，
+消费上一轮惯性字符满射。
+以下工作于源的有限系数环模 $\ell^m$；
+对待检测奇分量 $Z_\nu$ 则用原模 $\ell^\nu$。
+两者不可混淆。
+
+设 $Z$ 是 $Z_\nu$ 中被 $\ell$ 杀的非零
+cocycle 的集合。对允许分歧的有限素数集 $T$，
+令 $Y(T)$ 为源的 \texttt{vanishingCocycles}
+模，字符 $\Upsilon_*$，系数 $O/\ell^mO$，
+在 $\mathrm{inertiaOff}(N,\ell,T)$ 消失。
+写 $Y=Y(\varnothing)$。
+源 \texttt{finite\_vanishingCocycles}
+给 $Z,Y$ 为有限集；此处保留有限非分歧
+cocycle 的数域有限性前件。
+称素数 $q$ 合格若 $q\equiv1\bmod N\ell$。
+对 $z\in Z$，记 $v(q,z)$ 为 $z$ 在
+$q$ 上方全部分解群上为零。
+
+\paragraph{反证假设与辅助素数不变量。}
+反设任取 $m$ 个 Galois 元素都不能联合检测
+$Z_\nu$。则任取至多 $m$ 个合格素数 $T$，
+可选 $z\in Z$ 使 $v(r,z)$ 对 $r\in T$
+同时成立：取各素数上方一个 Frobenius
+（不足 $m$ 个用单位元补齐），反设给非零
+cocycle $x$ 在这些元素为零。
+选择最小正整数 $j$ 使 $\ell^jx=0$，
+则 $z=\ell^{j-1}x$ 非零且被 $\ell$ 杀。
+因为合格素数分解群作用于模 $\ell$
+系数平凡，惯性值为零且分解群模惯性由
+Frobenius 拓扑生成，连续性给全分解群
+消失；其他上方处由共轭公式传递。
+不需要选 $z$ 为一个未验证的 Selmer 基。
+
+定义不变量
+\[
+ \mathcal J(T):\quad
+ \text{所有 }r\in T\text{ 合格，且 }
+       Y(T)[\ell]\subseteq Y .
+\]
+$\mathcal J(\varnothing)$ 显然。
+若 $\mathcal J(T)$、$|T|\le m$，
+选上述 $z$。对合格 $q$ 若 $\neg v(q,z)$，
+必有 $q\notin T$，并且
+$\mathcal J(T\cup\{q\})$ 成立：
+对 $y\in Y(T\cup\{q\})[\ell]$，
+只需恢复在 $q$ 上方惯性的消失。
+源 \texttt{reciprocity\_mod\_ell} 给这一结论，
+因为 $z$ 杀掉 $T$ 上方分解群，
+在 $q$ 的某 Frobenius 上非零，
+且 $2(a^e-1)$ 与 $\varphi(N\ell)$ 是单位。
+再以 $\mathcal J(T)$ 得 $y\in Y$。
+这里实际的 \texttt{reciprocity\_mod\_ell}
+（Kummer 元素、Hilbert 90 及局部互反）
+是尚未独立重构的关键前件，不能仅凭
+上一节一般 Artin 和式就断言该引理。
+
+\paragraph{有限预选的 Chebotarev 素数。}
+对每一对 $(y,z)$，其中 $y\in Y$ 且
+在 $G_{\mathbb Q(\zeta_{aN\ell^m})}$ 上
+限制非零、$z\in Z$，用 Chebotarev
+选 $q(y,z)\equiv1\bmod aN\ell^m$，
+使同一 Frobenius 上 $y,z$ 均非零。
+$z$ 的非零限制由 Sah 引理及
+$\Upsilon(c)=-1$、$z(c)=0$、
+$2$ 为单位得到。
+由于 $Y,Z$ 有限，所有所选 $q$ 构成
+有限集合 $Q$；预选在导数类构造之前完成。
+取 $\mathcal J(\varnothing)$ 所给的
+$z_0\in Z$，再选素数
+$p_0\equiv1\bmod N\ell^m\prod_{q\in Q}q$
+使 $\neg v(p_0,z_0)$。
+故 $p_0\notin Q$ 且
+$\mathcal J(\{p_0\})$ 成立。
+Chebotarev 在这里仅需非有效存在性。
+
+消费源 \texttt{exists\_kolyvagin\_cocycles}
+得到各 $S\subseteq Q$ 的导数类 $\kappa_S$，
+满足 $\kappa_S\in Y(\{p_0\}\cup S)$、
+$\kappa_S(\gamma)=0$，以及对
+$q\in Q\setminus S$ 的 Frobenius $\phi_q$，
+存在该处惯性元素 $\tau$ 使
+$\kappa_{S\cup\{q\}}(\tau)=\kappa_S(\phi_q)$。
+底层条件为若 $\kappa_\varnothing$
+杀掉 $p_0$ 上方惯性，则
+$(a^{e+1}-1)F_m=0$ 于 $O/\ell^mO$，
+其中 $F_m$ 是模 $N\ell^m$ 的加权
+floorDiff 单位和。
+本节不证明导数类本身的构造及其
+Frobenius--inertia 关系。
+
+\begin{lemma}[降阶不变量]\label{core:compact-kolyvagin}
+在上述真实前件下，反证假设蕴含
+$\ell^i\kappa_S\in Y$，对所有 $0\le i\le m$、
+$S\subseteq Q$、$|S|\le i$ 且
+$\mathcal J(\{p_0\}\cup S)$ 成立的 $S$。
+\end{lemma}
+\begin{proof}
+$i=m$ 时类被 $\ell^m$ 杀，结论平凡。
+假定 $i+1$ 的结论成立，取满足 $i$ 条件
+的 $S$。令 $T=\{p_0\}\cup S$，
+则 $|T|\le i+1\le m$。
+用反设与 $\mathcal J(T)$ 选 $z\in Z$。
+令 $y=\ell^{i+1}\kappa_S$，由归纳假设
+$y\in Y$。若 $y\ne0$，
+因 $y(\gamma)=0$ 且
+$\Upsilon_*(\gamma)-1=a^{e+1}-1$ 是单位，
+Sah 引理给 $y$ 在 cyclotomic 子群
+$G_{\mathbb Q(\zeta_{aN\ell^m})}$ 上
+限制非零。故预选的 $q(y,z)$ 存在；
+其 Frobenius 上 $y,z$ 均非零。
+由上面的不变量扩张，
+$q\notin T$ 且 $\mathcal J(T\cup\{q\})$。
+而 $|S\cup\{q\}|\le i+1$，
+归纳假设给 $\ell^{i+1}\kappa_{S\cup\{q\}}\in Y$。
+在该 $q$ 的惯性上其值为零，
+Frobenius--inertia 关系乘 $\ell^{i+1}$
+却给 $y(\phi_q)\ne0$，矛盾。
+所以 $y=0$。
+因此 $\ell^i\kappa_S$ 被 $\ell$ 杀且属于
+$Y(T)$，由 $\mathcal J(T)$ 即属于 $Y$。
+降阶完成。
+\end{proof}
+
+取 $i=0,S=\varnothing$，得到
+$\kappa_\varnothing\in Y$，所以其在
+$p_0$ 上方惯性消失。底层条件及
+$a^{e+1}-1$ 为单位给 $F_m=0$。
+上一轮的 \texttt{sum\_floorDiff\_dvd}
+给 $F_m\mid(a^{e+1}-1)X$ 于 $O/\ell^mO$，
+故 $X=0$ 于该商环，矛盾：
+$X=\ell^{m-1}X'$ 且 $X'$ 为单位。
+所以存在 $m=v_\ell(X)+1$ 个检测点。
+这给源大素数检测点的降阶逻辑、量词与
+常数的纸面证明，明确消费
+\texttt{exists\_kolyvagin\_cocycles}、
+\texttt{reciprocity\_mod\_ell}、有限性。
+尚不能称检测点定理无条件闭合。
+小素数 ray class 检测点及奇字符分量向
+CM Selmer 模的传递仍需独立重构。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
