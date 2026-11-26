@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.277（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.278（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -7655,6 +7655,211 @@ $H_0=[\langle\gamma,\gamma^{-c}\rangle^{\rm normal},G]\cap U$，
 本节完整重构各向同性代数引理；
 长度消去为明确前件下的接口，不宣告
 \texttt{length\_le\_of\_unseen\_class} 整体闭合。
+
+\section{第二十二层：镜像互反律的共同见证（v0.278）}
+\subsection{IV：共轭侧的局部评价单射}
+核对 \texttt{Lib/ClassField/GaloisCohomology/TameCocycles.lean}
+的 \texttt{exists\_conj\_side\_detects}。
+设 $a\mid\ell^M$，$V=(O/a)^n$，
+$P$ 为辅助分裂处，$P\nmid\ell$，且原表示在
+$P,\bar P$ 的惯性上平凡。固定 $A$ 在 $P$ 上方，
+记 $\tau$ 为源选 tame generator，$\phi$ 为算术
+Frobenius。两侧评价使用
+$\tau,\tau^{-c}=c(\tau)^{-1}$ 与
+$\phi,\phi^{-c}=c(\phi)^{-1}$。
+
+在惯性上 cocycle 的限制为连续加法同态；
+因 $V$ 被 $\ell^M$ 杀，野惯性（剩余特征为
+$p\ne\ell$ 的 pro-$p$ 群）像为零，tame 惯性
+的 $\ell$ 部分为 procyclic 群，故评价于其
+生成元决定全部惯性值。这里引用经典局部分歧群结构，
+源对应 \texttt{tame\_affineAction} 与
+\texttt{IsTameGeneratorFor.exists\_apply\_eq\_nsmul}。
+若在所选惯性群上为零，则在其他上方处的惯性上
+亦为零：对惯性 $u$，
+\[
+ z(gug^{-1})=\rho(g)z(u)
+               +(1-\rho(gug^{-1}))z(g)
+             =\rho(g)z(u).
+\]
+若另有 $z(\phi)=0$，则在分解群上为零，
+因为惯性与 Frobenius 的整数幂生成稠密子群，
+cocycle 连续且零集为闭子群。
+共轭侧改用 $c(\tau)^{-1}$ 与 $c(\phi)^{-1}$；
+一般恒等式 $z(g^{-1})=-\rho(g)^{-1}z(g)$
+保证逆元的零条件等价。
+
+令 $L_v$ 为满足原关系及现有 ties 的
+全局 cocycle 在适当上方处分解群上的限制像。
+若两个限制在相应 Frobenius 上相等，
+取其差 $z$，则 tie 给 tame 评价为零，
+所以差在分解群上为零。
+这里必须用 Frobenius 评价作单射坐标，
+不能以 tame 评价为坐标后除以可能非单位的斜率。
+故 $L_v\hookrightarrow V$，
+$\operatorname{length}_O L_v\le d$。
+这补齐 v0.277 长度消去中 $T\setminus S$
+的局部估计，不要求斜率可逆。
+
+\subsection{IV：交换子群与共同新素处}
+仍固定 \texttt{TiltingLemma.lean} 的
+\texttt{IsPencil.length\_le\_of\_unseen\_class}。
+为避免与平衡定义中的惯性标量 $\gamma$ 混淆，
+记 helper 处 $P_0$ 的 tame generator 为 $z_0$。
+取 $m=\ell^{M+1}$，
+\[
+ U=\ker(\rho\bmod\ell^M)\cap\ker(\chi_{\rm cyc}\bmod m),
+ \quad K=\langle\gamma,c(\gamma)^{-1}\rangle^{\rm normal},
+ \quad H_0=[K,G]\cap U,\quad H=H_0\cap c^{-1}(H_0).
+\]
+$U$ 为开正规子群，因表示模 $\ell^M$ 局部常值，
+有限 cyclotomic 字符连续。$K$ 与 $[K,G]$ 正规，
+且 $c$ 保持 $K$ 及其交换子群。
+故 $H$ 正规、$c$ 稳定，且 $H\subseteq U$。
+$\rho(\gamma)=s1$ 及 $\rho(c(\gamma)^{-1})=s1$
+为标量，所以两者的所有交换子在表示核中；
+cyclotomic 字符是 Abel 字符，亦杀交换子。
+特别地 $[g,\gamma]\in H$，
+同时 $c([g,\gamma])=[c(g),c(\gamma)]$ 属于
+$[K,G]$ 且在 $U$ 内。这给出各向同性计数的交换子假设。
+$z_0$ 与 $c(z_0)$ 在 $U$ 中：
+helper 处及共轭处在 $S_0$ 外且不在 $\ell$ 上方，
+原表示及 $\ell$ 幂 cyclotomic 字符在其惯性上平凡。
+
+令 $R$ 包含 $J,S_0,\bar S_0$ 以及 split-primes
+关系给出的有限禁用集合 $T'$，记 $B=J\setminus\{P_0\}$。
+由平衡条件，$\gamma$ 属于 $S$ 中非 $\ell$ 处上方惯性；
+其共轭亦在 $\bar S$ 的相应惯性中。
+辅助处与 $S_0,\bar S_0$ 不交且 $J$ 不含共轭配对，
+故 $P_0$ 与上述两侧惯性均落在
+$R\setminus(B\cup\bar B\cup S_\ell)$ 的允许处内。
+相应惯性的正规闭包包含 $K$，因而包含 $[K,G]$。
+对任意 $h\in H$，
+\[
+ z_0h\in\left\langle
+ I_v:v\in R\setminus(B\cup\bar B\cup S_\ell)
+ \right\rangle^{\rm normal}.
+\]
+这里 $I_v$ 指全部上方处惯性。
+这就是 \texttt{exists\_isAnticyclotomicAt}
+的目标元素前件，不使用 GRH 下有效 Chebotarev。
+
+固定 dual relation 的一个成员 $w$ 及 $t\in O$。
+由 \texttt{exists\_split\_primes\_relations} 的
+共同局部常值映射 $\pi$，置
+$x_w(g)=w(\pi(g))$，并记
+$D(g)=x_w(g)(t y(g))$，其中 $y$ 为给定
+具有单位坐标的归一化 Selmer cocycle。
+$D$ 局部常值（$\pi,y$ 均局部常值）。
+取 $z_0h$ 的邻域，使同时保持 $D(g)$、$D(cg)$、
+旧有限族字符的值，以及 $g,cg\in U$。
+取该邻域内的新素处 Frobenius $\phi_P$，
+由辅助字符定理同时得到 $P$、上方处、tame
+generator $\tau_P$、字符 $h_P$。
+$P,\bar P$ 避开 $R$，且 $P$ 的范数为有理素数，
+故 $P\ne\bar P$。旧字符在 $H$ 上平凡，
+因为 $H\subseteq[K,G]$，故
+$h_v(\phi_P)=h_v(z_0)$：在 helper 字符下为
+加法值1，其余为0。新字符在旧非 helper 处的
+整个分解群上平凡，且在自身 Frobenius 上为0；
+这符合 \texttt{IsPencil.char\_frob}，
+不要求新字符在旧 helper Frobenius 上为0。
+新处的 $\phi_P$ 与 $\phi_P^{-c}$ 均在表示核，
+故不论新增处给第 $i$ 行选择何种斜率 $t'$，
+其他行斜率置零，皆满足 \texttt{IsPencil.frob\_trivial}。
+这里 $t'$ 与固定用于互反律的 $t$ 是不同变量。
+已有 helper 及旧行数据保持不变。
+这核对了 unseen-class 假设中任意新增斜率的量词。
+
+\subsection{IV：同一 tame 倍数与镜像等式}
+在上述新处 $P$，unseen-class 假设给一个
+允许在 $P,\bar P$ 额外分歧的 cocycle $x'$，
+使两侧评价同时满足
+\[
+ x'(\tau_P)=y(\phi_P),\qquad
+ x'(\tau_P^{-c})=y(\phi_P^{-c}).
+\]
+注意这是同一个 $x'$；两个分别存在的
+cocycle 不足以应用互反律。
+取在 $P$ 上方的规范化 $m$-tame generator $\delta$。
+源 \texttt{IsTameGeneratorFor.exists\_apply\_eq\_nsmul}
+对映射
+$u\mapsto (x'(u),x'(c(u)^{-1}))$
+在惯性上的限制给同一整数 $k\ge0$，使
+\[
+ \big(x'(\tau_P),x'(\tau_P^{-c})\big)
+       =k\big(x'(\delta),x'(\delta^{-c})\big).
+\]
+理由是两侧原表示在惯性上平凡，
+因此该映射为连续加法同态，值域 $V\oplus V$
+被 $m$ 杀；不能对两分量分别选倍数。
+若 $\delta r=\zeta_m r$，其中 $r^m$ 为
+uniformizer，则在共轭处取 $c(\delta r)$，
+有
+\[
+ c(\delta)^{-1}c(\delta r)
+   =c(r)=\zeta_m c(\delta r).
+\]
+因为 $c(\zeta_m)=\zeta_m^{-1}$，
+$\delta^{-c}$ 恰为共轭处同一规范的 tame generator。
+共轭处的算术 Frobenius 是 $c(\phi_P)$，
+不是 $\phi_P^{-c}$。
+
+对新处对 $(P,\bar P)$ 及 cocycle $tkx'$
+应用 \texttt{exists\_split\_primes\_relations}
+最后一个互反关系（两处不同、在 $T'$ 外、
+两 Frobenius 在 $U$ 内）。
+$c(\phi_P)$ 在 $U$ 内，故
+$y(\phi_P^{-c})=-y(c(\phi_P))$。
+由两侧共同倍数等式，
+\[
+\begin{split}
+0={}&x_w(\phi_P)(tkx'(\delta))
+      +x_w(c(\phi_P))(tkx'(\delta^{-c}))\\
+ ={}&D(\phi_P)-D(c(\phi_P)).
+\end{split}
+\]
+邻域内保持两评价，故
+$D(z_0h)=D(c(z_0h))$。
+此论证对所有 $h,w,t$ 成立，
+新素处可随这三个量变化；
+原 $y$、原 dual relation 集、$\pi$ 与 $z_0$
+始终固定。由此得到 v0.277
+\eqref{core:isotropic-mirror} 所需的镜像对角条件，
+没有循环消费待证的长度界。
+
+\subsection{IV：镜像长度引理的剩余经典接口}
+上游 \texttt{GreenbergWilesBound.lean} 中
+\texttt{SplitPlaces.hasFewCocycles\_of\_central}
+的精确前件为有限系数模被 $\ell^r$ 杀、$U$
+作用平凡、中心模 $U$ 的元素 $\gamma$ 在模上
+无非零固定向量、$\ell$ 进 cyclotomic 字符在
+$\gamma$ 为1，以及 split places 检测根。
+取 $r=M+1$；$\gamma$ 在非 $\ell$ 惯性中，
+其 cyclotomic 值为1；$\rho(\gamma)-1=(s-1)1$
+可逆；前节已核对交换子在 $U$ 内。
+因此在源 split-primes 数据供给后，
+可应用其 cocycle 基数界，得到
+trivialised cocycle 数至多
+$(\#V)^{|\iota|+1}$。这是精确调用接口，
+不是通常 Greenberg--Wiles 等式的直接换写。
+源注释引用 Darmon--Diamond--Taylor 定理2.18--2.19、
+Wiles 命题1.6 及 Milne 的算术对偶性；
+尚未逐条核验这些文献能否直接覆盖源的
+trivialised cocycle 与 tame relation 形式，
+故暂保留 \texttt{hasFewCocycles\_of\_central}
+和 \texttt{exists\_split\_primes\_relations}
+的中文供给证明义务。后一命题的关系成员
+由 $\pi$ 得到的函数在 $U$ 上可加、满足
+cyclotomic 加权共轭公式；在有限 split-prime
+Frobenius 的评价恢复原成员，故不同指标
+在 $U$ 上不同。它的基数界已在 v0.277 精确列出。
+结合本节核验的镜像、局部评价单射与上节的
+各向同性计数及长度消去，可条件性推出
+\texttt{length\_le\_of\_unseen\_class}。
+尚未核验的 Greenberg--Wiles 型供给不能
+以经典定理名称一笔带过；亦不将后续 Ribet
+及 lift 高度提前标为闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
