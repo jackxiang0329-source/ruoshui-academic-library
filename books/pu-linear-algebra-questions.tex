@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+% 2026-11-26 首批；单册单主文件。扫描页码按PDF物理页计。
+% 编译：latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/pu-linear-algebra-questions.tex
+\documentclass[lang=cn,12pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\title{线性代数疑难问题选讲}
+\subtitle{专题学习笔记与独立解析}
+\author{若水数学整理；原资料：蒲和平}
+\date{2026年11月26日}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter*{整理说明}
+本稿依据上传扫描件编写，保留原题号或问题号用于检索，采用题意索引、独立推导和必要的条件说明，不是原书完整转录。所列页码为PDF物理页。尚未完成真实 ElegantBook 编译和全书终审。
+
+\chapter{矩阵}
+\section{矩阵乘法（原问题1.1，PDF第10--18页）}
+\subsection*{1.1(1) 乘法的定义与复合}
+设 $A\in F^{m\times n}$、$B\in F^{n\times p}$。将 $B$ 作用在列向量 $z$ 上，再作用 $A$，则
+\[
+(A(Bz))_i=\sum_{k=1}^n a_{ik}\sum_{j=1}^p b_{kj}z_j
+=\sum_{j=1}^p\left(\sum_{k=1}^n a_{ik}b_{kj}\right)z_j.
+\]
+故 $(AB)_{ij}=\sum_k a_{ik}b_{kj}$。尺寸约束正来自复合映射的定义域和值域。
+\subsection*{1.1(2) 逐项积与张量积}
+逐项积满足 $(A\circ B)_{ij}=a_{ij}b_{ij}$，要求两矩阵同型。若实半正定矩阵 $A,B$ 分别为向量族 $u_i,v_i$ 的 Gram 矩阵，则
+\[
+a_{ij}b_{ij}=\langle u_i\otimes v_i,u_j\otimes v_j\rangle,
+\]
+因此 $A\circ B$ 半正定。Kronecker 积则为块矩阵 $A\otimes B=(a_{ij}B)$，尺寸是 $mp\times nq$（$B$ 为 $p\times q$）。
+\subsection*{1.1(3) 交换有限求和次序}
+矩阵乘法结合律源于有限重和可重新分组。若三矩阵尺寸相容，
+\[
+((AB)C)_{ij}=\sum_{k,\ell}a_{ik}b_{k\ell}c_{\ell j}
+=(A(BC))_{ij}.
+\]
+有限和不需要额外的收敛条件。
+\subsection*{1.1(4) 交换律、消去律及边界}
+取 $A=E_{12}$、$B=E_{21}$（二阶矩阵单位），则 $AB=E_{11}$ 而 $BA=E_{22}$，故不能无条件使用标量乘法公式。若 $AB=AC$，则 $A(B-C)=0$；对任意相容 $B,C$ 均能消去 $A$ 的充要条件为 $\ker A=\{0\}$。右消去相应要求 $A$ 满行秩。非零矩阵相乘也可能为零，例如 $E_{12}^2=0$。
+\subsection*{例1.1.4：与全部矩阵交换}
+设 $A$ 与每个 $E_{ii}$ 交换，逐项比较知 $A$ 为对角矩阵。再令 $AE_{ij}=E_{ij}A$，即 $a_{ii}=a_{jj}$，故 $A=cI$；反向显然。
+\subsection*{例1.1.5：互异对角元的交换子}
+若 $D=\operatorname{diag}(d_1,\ldots,d_n)$ 且 $d_i$ 两两不同，则 $DX=XD$ 等价于 $(d_i-d_j)x_{ij}=0$，所以 $X$ 必为对角矩阵。
+\subsection*{例1.1.6：由低次关系推出交换}
+若 $AB=\alpha A+\beta B$，且 $\alpha\beta\ne0$，则
+$(A-\beta I)(B-\alpha I)=\alpha\beta I$。方阵右逆也是左逆，反序相乘并展开得 $BA=\alpha A+\beta B=AB$。不能省略非零条件。
+\section{矩阵幂（原问题1.2，PDF第18--22页）}
+\subsection*{例1.2.1：下三角幂}
+令 $N=E_{21}+E_{31}+E_{32}$，则 $N^2=E_{31}$、$N^3=0$。因此
+\[
+(I+N)^k=I+kN+\binom{k}{2}N^2
+=\begin{pmatrix}1&0&0\\ k&1&0\\ k(k+1)/2&k&1\end{pmatrix}.
+\]
+\subsection*{例1.2.2：多项式递推}
+对原例矩阵
+$A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}$，
+直接相乘可得 $A^3=A^2+A-I$，进而 $A^{k}=A^{k-2}+A^2-I$（$k\ge3$）。迭代偶数指数得
+\[
+A^{100}=A^2+49(A^2-I)
+=\begin{pmatrix}1&0&0\\50&1&0\\50&0&1\end{pmatrix}.
+\]
+\subsection*{例1.2.3：上三角幂与零参数}
+对 $A=aI+N$，其中 $N=\begin{pmatrix}0&b&c\\0&0&b\\0&0&0\end{pmatrix}$，
+$N^3=0$，故
+\[
+A^k=\sum_{j=0}^{\min(2,k)}\binom{k}{j}a^{k-j}N^j.
+\]
+此形式允许 $b=0$，且避免 $k=0,1$ 时出现负指数。
+\subsection*{例1.2.4：秩一幂}
+令 $u=(1,2,\ldots,n)^{\mathsf T}$，$A=uu^{\mathsf T}$。则 $A^2=(u^{\mathsf T}u)A$，所以
+\[
+A^k=\left(\frac{n(n+1)(2n+1)}6\right)^{k-1}A,\qquad k\ge1.
+\]
+\subsection*{定理1.2.1：满秩分解}
+若 $\operatorname{rank}A=r$，取 $r$ 个线性无关的列组成 $B$，以其坐标构成 $C$，则 $A=BC$，$B$ 满列秩且 $C$ 满行秩。方阵情形 $A^k=B(CB)^{k-1}C$（$k\ge1$），可将高阶幂降至 $r$ 阶。
+\subsection*{定理1.2.2：相似与 Cayley--Hamilton 降幂}
+若 $A=PDP^{-1}$，则 $A^k=PD^kP^{-1}$。不可对角化时，令 $p_A(t)=\det(tI-A)$，用多项式除法写 $f=qp_A+r$，$\deg r<n$，由 Cayley--Hamilton 定理有 $f(A)=r(A)$。不需假定特征值互异。
+\section*{续录断点}
+首批覆盖上述13个专题及例题索引，未声称完整覆盖问题1.2全部例题。下批从PDF第21页例1.2.5和第22页例1.2.6继续，并补入其余问题。
+\end{document}
