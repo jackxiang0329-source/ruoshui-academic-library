@@ -2,7 +2,8 @@
 % 谢启鸿、姚慕生《高等代数（第四版）》学习指导书，复旦大学出版社，2022。
 % 2026-11-26：PDF第11--22页（印刷第1--12页），§1.1、§1.2与§1.3例1.8--1.12。
 % 2026-11-26：核对印刷第13--19页，§1.3于第12页结束；续录§1.4例1.13--1.19。
-% 下一批：印刷第19页（PDF第29页）例1.20。
+% 2026-11-26：续录印刷第19--26页例1.20--1.29，累计29例。
+% 下一批：印刷第26页（PDF第36页）例1.30。
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb}
 \title{高等代数（第四版）学习指导书}
@@ -13,7 +14,7 @@
 \begin{titlepage}\centering\vspace*{0.25\textheight}{\Huge 高等代数（第四版）\par}\bigskip{\Large 学习指导书\par}\bigskip 原编著：谢启鸿、姚慕生\end{titlepage}
 \tableofcontents
 \chapter*{整理说明}
-依据上传扫描原件重排公式及例题，叙述和解法适度精简，保留原例题号。当前完整例题覆盖印刷第1--18页及第19页例1.19，不是全文逐字转录；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
+依据上传扫描原件重排公式及例题，叙述和解法适度精简，保留原例题号。当前完整例题覆盖印刷第1--25页及第26页例1.29，不是全文逐字转录；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
 \chapter{行列式}
 \section{基本概念}
 \subsection{行列式的定义}
@@ -295,6 +296,121 @@ A_n=a_nE_{n-1}+a_{n-1}(E_{n-1}-a_{n-1}E_{n-2})
 因此归纳成立；无分母表达式 $A_n=E_n$ 还适用于某些 $a_i=0$ 的情形。
 
 原件还提示：例1.15可直接由三对角递推及 $\cos(nx)=2\cos x\cos((n-1)x)-\cos((n-2)x)$ 归纳；例1.17也可利用三对角递推验证通项。
-% 下一批从印刷第19页例1.20开始（跨页证明）。
+
+% 原件印刷第19--26页（PDF第29--36页），例1.20--1.29完整。
+\ex{1.20} 设 $n>2$，$n$ 阶行列式 $|A|$ 的所有元素均为1或 $-1$，证明
+\[
+|\det A|\le \frac23 n!.
+\]
+\textbf{证明：} 当 $n=3$，先将首列元素为 $-1$ 的行乘 $-1$，再将适当的列乘 $-1$，可使首列全为1，首行后两个元素全为 $-1$，不改变行列式的绝对值。将首列加至其余两列，得到
+\[
+|\det A|=\left|\det\begin{pmatrix}1&0&0\\1&a&b\\1&c&d\end{pmatrix}\right|
+=|ad-bc|\le4,
+\quad a,b,c,d\in\{0,2\}.
+\]
+归纳假定 $n-1$ 阶的结论成立，则沿首行展开，
+\[
+|\det A|\le\sum_{j=1}^n |A_{1j}|
+\le n\frac23(n-1)!=\frac23 n!.
+\]
+\ex{1.21} 设 $f_{ij}(t)$ 可微，$F(t)=\det(f_{ij}(t))$。令 $F_j(t)$ 表示仅对第 $j$ 列的各个元素求导所得的行列式，证明
+\[
+F'(t)=\sum_{j=1}^n F_j(t).
+\]
+\textbf{证明：} 对阶数归纳，一阶显然。对 $n$ 阶行列式沿第一列展开，
+$F=\sum_{i=1}^n f_{i1}A_{i1}$。求导得
+\[
+F'=\sum_i f_{i1}'A_{i1}+\sum_i f_{i1}A_{i1}'.
+\]
+第一项是 $F_1$。由归纳假设，每个代数余子式的导数是对其 $n-1$ 列分别求导所得行列式之和；将这些项按原矩阵列指标合并，恰为 $F_2+\cdots+F_n$。
+
+\section{拆分法}
+利用行列式对单列或单行的加法性，把较复杂的行列式拆成若干易算的行列式；若拆出的两列成比例，相应项自动消失。
+\ex{1.22} 设 $t$ 为参数，$A(t)=(a_{ij}+t)_{n\times n}$，$A_{ij}$ 为 $A(0)$ 中元素 $a_{ij}$ 的代数余子式。证明
+\[
+\det A(t)=\det A(0)+t\sum_{i,j=1}^n A_{ij}.
+\]
+\textbf{证明：} 逐列应用多线性，将第 $j$ 列写成原列与 $t\mathbf 1$ 的和。若拆分项中至少两列取 $t\mathbf 1$，则行列式为零。未替换列的项为 $\det A(0)$；仅替换第 $j$ 列的项按该列展开即为 $t\sum_iA_{ij}$。求和得证。
+
+\textbf{推论：} 若 $A(t_1,\ldots,t_n)=(a_{ij}+t_j)$，则同理有
+\[
+\det A(t_1,\ldots,t_n)=\det A(0)+
+\sum_{j=1}^n t_j\sum_{i=1}^n A_{ij}.
+\]
+\ex{1.23} 求主对角元为 $a$、上三角部分为 $b$、下三角部分为 $c$ 的 $n$ 阶行列式 $D$。
+\par\textbf{解：} 令 $D(t)$ 为原行列式所有元素均加 $t$ 后的值。由例1.22，$D(t)=D+tu$，其中 $u$ 与 $t$ 无关。取 $t=-b,-c$，分别得到下、上三角行列式：
+\[
+D-bu=(a-b)^n,\qquad D-cu=(a-c)^n.
+\]
+若 $b\ne c$，消去 $u$ 得
+\[
+D=\frac{b(a-c)^n-c(a-b)^n}{b-c}.
+\]
+若 $b=c$，由例1.11的求和法得到
+$D=(a+(n-1)b)(a-b)^{n-1}$。
+\ex{1.24} 设 $n\ge2$，$f_1(x),\ldots,f_n(x)$ 是次数不超过 $n-2$ 的多项式，证明对任意 $a_1,\ldots,a_n$，
+\[
+\det(f_j(a_i))_{i,j=1}^n=0.
+\]
+\textbf{证明：} 每一列均是 $n-1$ 个向量
+$(a_1^k,\ldots,a_n^k)^{\mathsf T}$（$0\le k\le n-2$）的线性组合。按列拆分后，每一项的 $n$ 列中至少有两列对应同一个幂次，故成比例，行列式为零。
+\ex{1.25} 求
+\[
+D_n=\begin{vmatrix}
+1+a_1^2&a_1a_2&\cdots&a_1a_n\\
+a_2a_1&1+a_2^2&\cdots&a_2a_n\\
+\vdots&\vdots&\ddots&\vdots\\
+a_na_1&a_na_2&\cdots&1+a_n^2
+\end{vmatrix}.
+\]
+\textbf{解：} 记 $v=(a_1,\ldots,a_n)^{\mathsf T}$，第 $j$ 列为 $e_j+a_jv$。拆分末列，取 $e_n$ 的项为 $D_{n-1}$；取 $a_nv$ 的项再拆分前 $n-1$ 列，凡出现第二个 $v$ 的项均为零，只剩 $\det(e_1,\ldots,e_{n-1},a_nv)=a_n^2$。故
+$D_n=D_{n-1}+a_n^2$，$D_0=1$，于是 $D_n=1+\sum_{i=1}^n a_i^2$。此论证不要求 $a_n\ne0$。
+
+\section{Vandermonde 行列式}
+将行列式化为 Vandermonde 型，需要识别各列的幂次结构、提取因子或消去低次项。
+\ex{1.26} 求
+\[
+D=\begin{vmatrix}
+a_1^{n-1}&a_1^{n-2}b_1&\cdots&a_1b_1^{n-2}&b_1^{n-1}\\
+a_2^{n-1}&a_2^{n-2}b_2&\cdots&a_2b_2^{n-2}&b_2^{n-1}\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_n^{n-1}&a_n^{n-2}b_n&\cdots&a_nb_n^{n-2}&b_n^{n-1}
+\end{vmatrix}.
+\]
+\textbf{解：} 若 $a_i\ne0$，从第 $i$ 行提出 $a_i^{n-1}$，得
+\[
+D=\prod_i a_i^{n-1}\prod_{i<j}
+\left(\frac{b_j}{a_j}-\frac{b_i}{a_i}\right)
+=\prod_{i<j}(a_ib_j-a_jb_i).
+\]
+由两端为多项式可知，等式对任意 $a_i,b_i$ 成立。也可在某个 $a_i=0$ 时按该行展开；若至少两个 $a_i=0$，相应行成比例，两端均为零。
+\ex{1.27} 设 $f_k(x)=x^k+a_{k1}x^{k-1}+\cdots+a_{kk}$（$1\le k\le n-1$），求
+\[
+D=\det\begin{pmatrix}
+1&f_1(x_1)&\cdots&f_{n-1}(x_1)\\
+1&f_1(x_2)&\cdots&f_{n-1}(x_2)\\
+\vdots&\vdots&&\vdots\\
+1&f_1(x_n)&\cdots&f_{n-1}(x_n)
+\end{pmatrix}.
+\]
+\textbf{解：} 依次用前面的列消去每个 $f_k$ 的低次项，因首项系数为1，最后得到普通Vandermonde行列式，故 $D=\prod_{i<j}(x_j-x_i)$。
+\ex{1.28} 求
+\[
+D=\det\bigl(\cos((j-1)\theta_i)\bigr)_{i,j=1}^n.
+\]
+\textbf{解：} 由De Moivre公式或递推
+$T_{k+1}(x)=2xT_k(x)-T_{k-1}(x)$，$T_0=1,T_1=x$，
+可知 $\cos(k\theta)=T_k(\cos\theta)$，$k\ge1$ 时 $T_k$ 为 $k$ 次多项式，首项系数为 $2^{k-1}$。令 $x_i=\cos\theta_i$，从后续各列提出相应首项系数，再用例1.27：
+\[
+D=2^{(n-1)(n-2)/2}\prod_{i<j}(\cos\theta_j-\cos\theta_i).
+\]
+\ex{1.29} 求 $D=\det(\sin(j\theta_i))_{i,j=1}^n$。
+\par\textbf{解：} 由 $\sin(k\theta)-\sin((k-2)\theta)=2\sin\theta\cos((k-1)\theta)$，对第 $k$ 列减第 $k-2$ 列，按 $k=n,n-1,\ldots,3$ 顺序操作；第二列已有 $\sin(2\theta)=2\sin\theta\cos\theta$。从每行提出 $\sin\theta_i$，再从第2至第 $n$ 列提出2（若某个 $\sin\theta_i=0$，整行本来为零），剩下例1.28的行列式。因此
+\[
+D=2^{n(n-1)/2}\left(\prod_{i=1}^n\sin\theta_i\right)
+\prod_{i<j}(\cos\theta_j-\cos\theta_i).
+\]
+% 下一批：印刷第26页（PDF第36页）例1.30，证明跨页。
+
 
 \end{document}
