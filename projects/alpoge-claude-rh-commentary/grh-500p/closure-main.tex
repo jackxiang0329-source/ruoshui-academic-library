@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.259（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.260（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -872,6 +872,273 @@ $O_{A,B}(W^{A+1-B})$。取 $B>A+2$，
 保持同一 $W$、所有指数与窗口量词。
 \texttt{exists\_data} 中元素阶下界、尺度相容及
 理想生成元仍须从数据结构逐项验收。
+
+
+\section{第四层闭合：共同算术数据与有限维第二矩（v0.260）}
+\subsection{V：完整 admissible data 的共同存在性}
+固定 $P=(N_0,d)$，$18480\mid N_0$，$d$ 是素数，
+$d\equiv N_0/2-1\bmod N_0$。记 $K=\mathbb Q(\sqrt{-d})$，
+$h_K$ 为类数。由同余知 $d\equiv7\bmod8$、$(N_0,d)=1$。
+对于 $s\ge1$，设
+\[
+ C_s=3^{\lfloor\log_3 s\rfloor+5},\quad
+ N_1=N_0 C_s2^s,\quad M_\omega=(N_0d)^{s+6}.
+\]
+$81s<C_s\le243s$，$N_1d\mid M_\omega$：
+因 $2,3\mid N_0$ 且 $\lfloor\log_3 s\rfloor+5\le s+5$，
+两种额外素因子的指数均由 $(N_0d)^{s+5}$ 提供。
+$d\nmid N_1$。二次域 $K$ 的判别式为 $-d$，
+故 $d$ 在 $K$ 中分歧而在 $\mathbb Q(\zeta_{N_1})$
+中不分歧，二者交为 $\mathbb Q$。
+由圆分域 Galois 理论，
+$E=K(\zeta_{N_1})$ 的无限处与
+$\operatorname{Gal}(E/K)\simeq(\mathbb Z/N_1)^\times$
+识别，取在固定 $K$ 嵌入之上的复嵌入为代表。
+约化模 $N_0$ 的单位群映射满射，故
+\[
+ f=\varphi(N_1)=\varphi(N_0)C_s2^s,\qquad
+ T_0=\#\{\tau:\tau\equiv1\bmod N_0\}=C_s2^s .
+\]
+对应 \texttt{Different.lean} 的圆分域次数、无限处及 tops 计数。
+
+\begin{theorem}[共同算术数据存在性]\label{core:compact-data}
+设 $0<\varepsilon<1/100$。对所有充分大的实 $x$，
+存在满足精简版 \texttt{Data} 记录各项要求的数据，
+且 $\log x_1=x^{\varepsilon/6}$、
+$(10^6\log x)^2\le\log x_1$、
+$\log\log b=\varepsilon\log x$，
+厚点数至少 $C_s2^s/\log b$。
+\end{theorem}
+\begin{proof}
+记 $L_x=\log x$、$W=x^{\varepsilon/6}$，
+取 $\log x_1=W$、$\log b=W^6$。
+取 $m$ 为严格大于 $\sqrt x$ 的最小2的幂，
+$r$ 为严格大于 $x^5$ 的最小3的幂。
+故 $\sqrt x<m\le2\sqrt x$、$x^5<r\le3x^5$，
+令 $s=22\log_2m$ 为正整数。
+于是 $2^s=m^{22}$，
+$s\le22+11L_x/\log2\le32L_x$ 对充分大 $x$ 成立。
+五项尺度条件由
+\[
+ \log\log b=\varepsilon L_x,\quad
+ 100\varepsilon L_x\le L_x,\quad
+ W\ge10^6L_x,\quad W^6\ge10^6W,\quad
+ 6\log W=\log\log b
+\]
+得到，其中第一项还需 $\varepsilon L_x\ge10^{12}P.c$，
+$P.c$ 固定；$W\ge(10^6L_x)^2$ 亦最终成立。
+上述覆盖 \texttt{s\_le,m\_mem,r\_mem,m\_pow,r\_pow,scale}。
+
+固定整数 $n>\max(7,99N_0d/(\varepsilon/6))$。
+因 $s+6\le32L_x+6$，
+\[
+ \log M_\omega^2=2(s+6)\log(N_0d)
+ < n(\varepsilon/6)L_x=\log W^n
+\]
+最终成立（用 $\log(N_0d)\le N_0d$）。
+同时 $2^s\le W^n$。这些界在选素数之前固定。
+应用上一节已重构的 Siegel--Walfisz 统一窗口，
+对 $U\in[100\log b,2^s]\subset[W,W^n]$
+得模 $M_\omega^2$ 为1的素数，且
+$\log p\in[U,U+W]\subset[U,U+\sqrt{\log b}]$。
+这正是 \texttt{exists\_prime\_window}，
+不是依赖 $U$ 另选数据记录。
+
+对 $i=0,\ldots,h_K$，取互不相交的窗口
+\[
+ U_i=10W^6+2iW,\qquad
+ U_i\le\log p_i\le U_i+W,\qquad
+ p_i\equiv1\bmod M_\omega^2 .
+\]
+因 $n>7$、$h_K$ 固定，全部 $U_i\in[W,W^n]$，
+素数严格递增，$10W^6\le\log p_i\le11W^6$。
+由 $p_i\equiv1\bmod d$，$(p_i/d)=1$，
+故 $p_i$ 在 $K$ 分裂。写 $(p_i)=I_iJ_i$，
+两素理想各范数 $p_i$。
+类群鸽巢原理给不同 $i,j$ 使 $I_iJ_j=(\alpha)$，
+$\alpha\in\mathcal O_K$ 且
+$\alpha\bar\alpha=N_{K/\mathbb Q}(\alpha)=p_i p_j$。
+令 $g(0)=p_i,g(1)=p_j,\pi_G=\alpha$，
+同时得到 \texttt{g\_prime,g\_modEq\_one,
+dvd\_g\_sub\_one,g\_injective,g\_mem,norm\_piG}。
+这里保留同一个生成元，不只选出两个独立素数。
+
+最后构造 thick。写 $M=N_0C_s$，$q=M+1$，
+则 $(q,N_1)=1$（$M$ 含2、3及 $N_0$ 的全部素因子）。
+以 $q$、$-1$ 所代表的无限处为 $g_*,c_*$。
+令 $\phi$ 为模 $2^{s+1}$ 的约化，此模数整除 $N_1$。
+设 $o=\operatorname{ord}(\phi(g_*))$。
+因 $q\equiv1\bmod4$，二进 LTE 恒等式给
+$v_2(q^o-1)=v_2(q-1)+v_2(o)$。
+由奇次幂几何和为奇数及平方时 $q+1$ 恰含一个2
+即可迭代得到。因此 $2^{s+1}\le Mo$，
+特别地 $o\ge2^s/(M+2)$，
+对应 \texttt{two\_pow\_le\_of\_pow\_eq\_one}。
+
+因 $2^s\ge x^{11}\ge W$，可选整数 $k\ge0$，
+令 $H=2^k$ 满足
+$H^n\le2^s/W<2^nH^n$。
+由 $2^s\le W^n$ 得 $H\le W$。
+令 $L_0=324s$。由于 $s=O(L_x)$、$M\le243N_0s$、
+$n$ 固定而 $W$ 为 $x$ 的正幂，有
+$(M+2)L_0^n\le W$。于是
+\[
+ (L_0H)^n\le L_0^n2^s/W\le2^s/(M+2)\le o.
+\]
+应用前节 Behrend 球面编码于同一 $g_*,c_*,\phi$，
+得厚点集 $\mathcal T\subset\{c_*g_*^e:e\ge0\}$，
+满足三项关系禁止条件（$0<i<j\le324s$）。
+每个元素模 $M$ 为 $-1$，故对所有同时整除
+$N_1$ 与 $M$ 的模数皆为 $-1$，正是
+\texttt{thick\_eq\_neg\_one\_mod}。
+厚点数满足
+\[
+ \#\mathcal T\ge\frac{H^n}{nH^2}
+ >\frac{2^s}{2^nnW^3}
+ \ge\frac{C_s2^s}{W^6}.
+\]
+最后一步只需 $W^3\ge2^nn C_s$，由增长成立。
+所有有限个最终阈值取最大；此后每个实 $x$
+均有同一个完整数据记录。
+\end{proof}
+逐字段对应 \texttt{AdmissibleData.lean} 与
+\texttt{DataExist.lean} 的 \texttt{exists\_data}。
+源使用较细的常数条件，纸面用最终不等式替代。
+第二尺度更新只改变 $\log x_1$：
+若 $t=10^6L_x$，选择 $u\in[t,t^2]$，
+则 $u\le W$ 且 $u\ge10^6L_x$；
+故 $10^6u\le\log b$、$6\log u\le\log\log b$，
+其余记录字段不变。这与长窗口、remainder 恒等式
+及终端星号接合，给算术端的纸面供给，
+不意味着 A、B、C 的星号证明已完成。
+
+\subsection{III：第二矩至维数的有限维桥梁}
+\begin{lemma}[迹与平均秩的桥梁]\label{core:compact-trace}
+设 $P:\mathbb C^c\to H$，$H$ 有限维复内积空间，
+$R$ 为正交投影，$F\subset\operatorname{im}R$。
+有限群 $G$ 酉作用 $\rho$，定义
+$P_s=\rho(s)P$、$U_s=(RP_s)^{-1}F$。设
+\[
+ E_0=\sum_i\|(P^*P-I)e_i\|,\quad
+ B=|G|^{-1}\sum_s\|(I-R)P_s\|_{\rm HS}^2,\quad
+ A=|G|^{-1}\sum_sP_sP_s^*.
+\]
+则存在 $s$ 使
+$\dim U_s\le E_0+B+\sqrt{\dim F\,\operatorname{tr}(A^2)}$。
+\end{lemma}
+\begin{proof}
+令 $Q_s$ 为到 $U_s$ 的正交投影。
+$\operatorname{tr}Q_s=\dim U_s$，且
+$|\operatorname{tr}(Q_s(I-P_s^*P_s))|
+\le\sum_i\|Q_se_i\|\|(I-P^*P)e_i\|\le E_0$。
+因此 $\dim U_s-E_0\le\sum_{u\in\mathcal B_s}\|P_su\|^2$，
+其中 $\mathcal B_s$ 为 $U_s$ 的正交规范基。
+对 $u\in U_s$，$RP_su\in F\subset\operatorname{im}R$，
+故 $\|P_su\|^2=\|\operatorname{pr}_FP_su\|^2+
+\|(I-R)P_su\|^2$。
+扩充正交基并用非负性，
+$\dim U_s\le E_0+\|\operatorname{pr}_FP_s\|_{\rm HS}^2+
+\|(I-R)P_s\|_{\rm HS}^2$。
+取群平均，第一项平均为
+$\operatorname{tr}(\operatorname{pr}_F A)$，
+由 Hilbert--Schmidt Cauchy--Schwarz 得结论。
+\end{proof}
+迹循环性及每个 $a^{-1}b$ 有 $|G|$ 对表示给
+\[
+ \operatorname{tr}(A^2)
+ =|G|^{-1}\sum_{s\in G}\|P^*\rho(s)P\|_{\rm HS}^2 .
+\]
+设 $\mu=|G|\deg_{\rm Bessel}\mathrm{mass}_r$，
+$d_r=\dim\operatorname{im}R>0$ 且 $d_r\le\mu$。
+若实际核估计给
+$\operatorname{tr}(A^2)\le(1+9b^{-4})c^2/\mu$，
+以 $\phi=\dim F/d_r$ 有
+\[
+ \sqrt{\dim F\,\operatorname{tr}(A^2)}
+ \le c\sqrt{\phi(1+9b^{-4})}
+ \le\tfrac c2(1+\phi+9b^{-4}).
+\]
+若第一矩及坏投影给 $E_0+B\le5cb^{-4}$，
+即恢复所需 $\tfrac c2(1+\phi+19b^{-4})$。
+此有限维桥梁对应
+\texttt{finrank\_sub\_le\_re\_inner\_dyadSum}
+及 \texttt{Fits.exists\_translate\_finrank\_comap\_le}。
+实际第二矩及坏投影数值仍待 Poincare 核验证，
+不能用 spread 倒推其前件。
+
+\subsection{II：初等因子真实构造}
+\texttt{Columns.hasType\_markOperator} 先取自由水平
+陪集代表，使整列模等于有限指标函数模的像。
+取两块 parahoric $\mathcal P$ 及对角矩阵
+$d_p=\mathrm{diag}(p,\ldots,p,1,\ldots,1)$，
+前块大小为 $\lceil\log_p m\rceil$。
+局部共轭 $d_p^{-1}\gamma d_p$ 整的条件正好是
+$\gamma\in\mathcal P$（$\gamma$ 本身在整一般线性群内）。
+Hecke 双陪集按 $\mathcal P$ 陪集展开。
+源用 classAut 平凡性证明边指标到
+(源陪集，逆转置后的 parahoric 陪集) 的映射单射，
+将实际列算子写为 \texttt{hasType\_twisted\_hecke}
+的有限矩阵作用，非标记 Weyl 因子整可逆。
+其预算 $(z+\kappa s+y)\dim\mathrm{Column}$。
+\texttt{HeckeSizes} 要求 $r_0>0,2r_0\le k$、
+$\kappa\le1\le y$、$2\ell=N$，及
+\[
+ Nnk(\ell+2)+n+k<P^\ell,\quad
+ 6c_0+2\le y,\quad 2(N+2)k/y\le\kappa ,
+\]
+\[
+ (y+N(k+1))kP^{3r_0}+k+2\le n/y,\quad
+ Nn(P^{-2r_0}+r_0^2/(kP))\le z,\quad
+ c_0=2k(k+1)dN^2+2 .
+\]
+此处 $N,d,P,n,r_0$ 是局部参数，非全局水平及判别式。
+实际初等因子证明使用两种计数
+\texttt{index\_mul\_finrank\_excessCond\_le} 与
+\texttt{sum\_finrank\_deepForms\_le}、
+近似投影 \texttt{exists\_projector}、
+深度因式分解 \texttt{exists\_depth\_factorization}
+及整配对 \texttt{of\_pairing}。
+已定位真实输入，尚未证明投影和计数，
+不能以特征多项式根的平均斜率代替整模指数。
+
+\subsection{IV：Ribet 一阶项必要输入}
+\texttt{ribet\_columns} 同时要求
+\texttt{IsPrimeTriangle} 的检测预算 $h_2h,h_2^{22}h$，
+$h\le v_\ell(C)$，列 Galois 表示分块标签与辅助处
+惯性多项式，及目标行 Selmer 截断
+$m_0>\lfloor rB_\ell\rfloor$。
+源先扩大同一个系数 DVR 以容纳全部有限个表示、
+系数与单位根；将目标列迹识别为扭曲行迹加
+循环特征幂和，用迹非退化性取得分块形式。
+调用 \texttt{ribet\_first\_order}，
+得到共同参数的 Hecke 元素，目标系数满足
+$\operatorname{val}_\ell(C^3d_*)\le rB_\ell$。
+局部 crystalline 缺陷与 odd Sha 由
+\texttt{sum\_blockLoss\_le} 和
+\texttt{exists\_length\_shaOdd\_le} 汇总。
+后者断言存在非零整数 $X_0$，
+\[
+ X_0\le2^{4(N+t+3)^{27}}h_E,\qquad
+ \mathrm{length}_O(\mathrm{shaOdd}_{\ell,E,O,e,n})
+ \le\operatorname{addVal}_O(X_0)
+\]
+对有足够单位根的相应系数环及 $e<t$ 成立。
+$N$ 为圆分导子参数，非水平素数；
+奇部 Sha 长度不能直接用一般类数公式替代。
+一阶 Fitting/trace ideal、crystalline 缺陷及
+odd Sha 供给待实际证明或精确文献认证。
+
+\subsection{I：既有解析链复核}
+复核 v0.259 的辅助符号 $J_v(n)=(-v/n_{\rm odd})$：
+对 $d\equiv7\bmod8$，二次互反律及 $(2/d)=1$
+覆盖所有正整数 $n$，包括 $d\mid n$ 的零值。
+平方与两倍平方例外集正好是奇部分为平方的情形。
+纸面均值无须与 Lean 偶分母约定逐点同一。
+三线插值在实部 $1/2+9\eta$ 处给
+$4\eta-6\eta=-2\eta$；固定模数与高度后令 $X$ 趋无穷。
+已核实 Siegel--Walfisz 讲义第10.11定理位置。
+解析板块仍为纸面闭合、待独立复核，
+不将纸面替代证明视作 Lean 内核重放。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
