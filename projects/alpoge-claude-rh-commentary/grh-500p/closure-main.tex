@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.282（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.283（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -9423,6 +9423,357 @@ theorem、其 Kummer chart 前件、
 局部对偶精确接口及前稿奇部 Sha 仍为
 独立验证项目。不能把上述条件汇总误称
 \texttt{ribet\_columns} 已获无条件证明。
+
+\section{第二十七层：局部 cup 指数的三侧预算与切点（v0.283）}
+\subsection{IV：普适侧与配对量词}
+核对 \texttt{New/Lift/ExponentTheorems.lean}。
+在 Kummer chart 中，字母集合记为 $I$，
+Frobenius 排列为 $\sigma:I\to I$。
+对于系数嵌入 $g:O\to\mathbb C_p$，
+按 $g(\zeta)=\theta(\omega_i)$ 分配到字母 $i$，
+令 $I_i$ 为相应的嵌入集合。
+各 $I_i$ 互不相交；不是每个字母都有同样多的
+系数嵌入。跳跃集合
+$U_i=\{0\}\cup\bigcup_{g\in I_i}U(g)$。
+插入0用于包含平凡扩张，不意味着格子
+新增一个跳跃重数。
+源 \texttt{universalSide} 把允许格子 $L$
+与 $C=Z_f(L)$（平凡群作用）和
+$\alpha=\operatorname{id}$ 组装成
+\texttt{PairingSide}。
+这里 $C$ 是有限自由格子，不是模 $p^m$ 的
+任意关系解模；上一轮图格子与局部对偶
+正是为从扭系数问题进入此接口。
+
+设 $\mathcal Q$ 为允许配对的格子类。
+若对每个 $Y\in\mathcal Q$、每个允许的
+侧配对 $P$、每个 $c\in Z_f(Y)$，有
+$P.\mathrm{ScaledCupBounds}(a,c,x)$，
+则 $p^a x\in\mathrm{cupOrthogonal}(\mathcal Q,L)$。
+这是源 \texttt{mem\_cupOrthogonal\_of\_scaledCupBounds}
+直接按定义的推导：对当前拓扑应用
+开嵌入假设，scaled 条件即
+$P.\mathrm{CupBounds}(c,p^a x)$。
+其中配对已经包含所有模数与配对见证，
+不能只证明某个固定模数下普通 cup
+在 $H^2$ 中为零便替换全部量词。
+
+\subsection{IV：深度提升的相对长度和低跳跃总和}
+核对 \texttt{New/Lift/FewLowJumps.lean}。
+源 $D_i(t,o)=\texttt{deepConstants}\ i\ t\ o$
+是满足指定指数及不变条件的局部元素
+在平凡商格子的像。
+改变指数 $o$ 不是改变表示；它改变可提升的
+常数子模。指数每提高一格，源成本为
+\[
+ c_a(n)=v_p(n)+d+3a,\qquad
+ d=\begin{cases}0&e=1,\\ v_p(e)+1&e\ne1.\end{cases}
+\]
+这里 $v_p(0)$ 在成本定义中约定为0，
+不使用通常扩展估值的 $+\infty$。
+对 unramified chart 有 $d=0$。
+设在字母 $i'$、第 $a$ 层、跳跃 $u$ 的指数
+从 $o_a(u)$ 提升到 $o'_a(u)$，
+总步长成本上界为
+$A+B1_{[-\eta,\eta]}(u)$。
+在源反单调性、最低指数及
+无非零 $p$ 倍数的区间前件下，
+\texttt{relLength\_deepConstants\_le}
+给相对长度上界 $A r_{i'}+B n_{i'}$，
+其中 $r_{i'}$、$n_{i'}$ 分别控制乘 $f$
+后的总跳跃及低跳跃重数。
+源逐格证明使用
+\texttt{exists\_comb\_of\_jumpMultiplicity\_le}：
+若一个跳跃重数至多 $h$，则 $fh+1$ 个
+满足深度条件的元素有一个整线性组合，
+至少一个系数为1，落入提高该指数的子模
+与 $E$ 倍子模之和。取最小估值系数
+归一化，保证该系数为1而其余系数整。
+在源无倍数区间内可用零成本操作将
+$E$ 倍子模移至 $p$ 倍与新深度子模之和。
+于是从该商中挑出 $fh+1$ 个独立模 $p$
+生成元将产生矛盾；再结合成本湮灭界，
+得到每格相应重数乘成本的长度上界。
+这一段仍消费源对 Kisin 局部格子
+的首项空间维数、提升操作与
+$E^{p^a}-\phi^a(E)\in pA_{\inf}$ 的使用，
+不是对任意过滤模都成立的断言。
+在这些格子引理成立时，有限指数步的
+相对长度次可加性给所需总界。
+
+源 \texttt{exists\_relLength\_deepConstants\_le}
+把提升分成三个阶段。设 $a$ 为窗口安全参数，
+$W$ 为窗口宽度，$b_i$ 为中心：
+\begin{enumerate}
+\item 从 $-\eta$ 到0逐个低跳跃处理，
+消耗至多 $a n_i$；
+\item 对需要反向窗口的侧，在当前字母
+将 $E$ 指数移到选定的 $p$ 倍数邻域，
+额外消耗至多 $(a+1)n_i$；
+\item 在前一个字母 $\sigma^{-1}i$，
+提高一般指数 $W+1$ 及低跳跃的额外
+$2a$，合计至多
+$3(W+1)r_{\sigma^{-1}i}+6a n_{\sigma^{-1}i}$。
+\end{enumerate}
+其阶乘成本计算在 $d=0$、$a_{\rm layer}=0$
+时为 $\sum_{j=0}^N c_0(j)=v_p(N!)$；
+$N=0$ 两边均0。上述逐阶段界仍要求
+源 \texttt{NoMultipleNear} 与
+\texttt{pointsOver\_nonempty\_of\_noMultipleNear}，
+不以一般阶乘界代替它们。
+因此存在所需深度的常数子模 $D_i$，
+使 $\mathrm{relLength}(\operatorname{im}\mathrm{constantAt}_i,D_i)$
+不超过
+\[
+ (2a+1)n_i+3(W+1)r_{\sigma^{-1}i}
+                                  +6a n_{\sigma^{-1}i}.
+\]
+在平凡参数格子 $C$ 内取
+$V=\bigcap_i \mathrm{constantAt}_i^{-1}(D_i)$。
+各商的对角注入给相对长度上界为各局部界之和。
+因 $\sigma$ 为置换，换元可得
+\[
+ \operatorname{length}_{\mathbb Z_p}(C/V)
+ \le (8a+1)\sum_i n_i+3(W+1)\sum_i r_i
+ \le 11\sum_i((a+1)n_i+(W+1)r_i).
+\]
+这就是 \texttt{exists\_scaledCupBounds\_few\_low\_jumps}
+的常数11的一个直接推导。
+其余部分是把深度见证送入三侧切点配对引理，
+对每个 $c$ 和另一侧同时给未缩放的 cup 零；
+不能为各 $c$ 重新选择一个不同的 $V$。
+上式选出的 $V$ 只由本侧的深度条件决定，
+这一量词顺序由源 $\bigcap_i$ 保证。
+
+若每嵌入的低跳跃数至多 $\mu$，
+每嵌入总跳跃数为 $r$，
+取 $n_i=f\sum_{g\in I_i}n(g)$、
+$r_i=f\sum_{g\in I_i}r(g)$。
+令 $d_O=[\operatorname{Frac}(O):\mathbb Q_p]$，
+则 $\sum_i n_i\le f d_O\mu$、
+$\sum_i r_i\le f d_O r$。
+对最终真正 $O$ 稳定的 cup 正交子模，
+$\mathbb Z_p$ 长度除以 $d_O$ 即归一化
+$O$ 长度：若 $O$ 的分歧指数为 $e_O$、
+剩余次数 $f_O$，则
+$\operatorname{length}_{\mathbb Z_p}M=f_O
+\operatorname{length}_O M$，
+$d_O=e_Of_O$。
+不必假定中间 $V$ 为 $O$ 子模，
+只要 $V$ 包含于最终正交子模即可用其
+$\mathbb Z_p$ 长度上界。
+因此实际 \texttt{few\_low\_jumps} 得
+\[
+ \mathrm{nlen}\bigl(Z_f(L)/(Z_f(L)\cap
+                  \mathcal Q^\perp)\bigr)
+ \le 11f(\mu(a+1)+r(W+1)).
+\]
+原源的未归一化长度还乘
+$\operatorname{length}_O(O/pO)$。
+此处不把系数嵌入总数重复乘一次。
+
+\subsection{IV：有限 Frobenius 切点覆盖与传播}
+核对 \texttt{New/Lift/SparseThickLetters.lean}
+及 \texttt{LongGap.lean}。
+小素数分支的 thick 集 $T\subset I$ 满足
+\[
+ i,\sigma^s i\in T,\quad 1\le s,t\le J
+                \ \Longrightarrow\ \sigma^{s+t}i\notin T .
+\]
+置切点集
+$C=\{i:\sigma^t i\notin T,\ 1\le t\le J\}$。
+对每个字母 $i$，存在
+$1\le l\le2J+1$ 使 $\sigma^{-l}i\in C$。
+证明：若 $J=0$，则 $C=I$，取 $l=1$。
+若 $J\ge1$，检查 $i_0=\sigma^{-(J+1)}i$。
+若其为切点，则完毕；否则存在 $1\le t\le J$
+使 $x=\sigma^t i_0=\sigma^{-a}i\in T$，
+其中 $1\le a=J+1-t\le J$。
+若 $x\in C$，则取 $l=a$；
+否则另有 $1\le s\le J$ 使 $\sigma^s x\in T$。
+令 $y=\sigma^{-(J+1)}x$。
+若 $\sigma^b y\in T$ 对某 $1\le b\le J$，
+则它到 $x$ 的正向间隔 $J+1-b$ 在 $[1,J]$，
+再到 $\sigma^s x$ 的间隔也在 $[1,J]$，
+违背三点禁止条件。故 $y\in C$，
+且 $y=\sigma^{-(a+J+1)}i$，
+$a+J+1\le2J+1$。
+不要求 Frobenius 轨道长度大于 $2J+1$，
+允许指数跨过周期。
+
+取 $l_i$ 为到严格前方最近切点的正距离。
+定义 $d_+(i)=0$ 若 $i\in C$，否则 $l_i$，
+$d_-(i)=l_i$。由最小性直接得
+$d_-(i)=1+d_+(\sigma^{-1}i)$。
+若每个切点有局部深度向量 $x_j$，
+对任一选择集 $Q\subset I$ 令
+$d_Q(i)=0$ 当 $i\in Q\cap C$，
+否则 $l_i$，并置
+\[
+ u_Q(x)=\sum_{i\in I}\phi^{d_Q(i)}
+                     x_{\sigma^{-d_Q(i)}i}.
+\]
+Frobenius 对字母求和换元给
+$\phi u_I(x)=u_\varnothing(x)$。
+这正是 \texttt{scaledCupBounds\_of\_points\_at\_cuts}
+的传播恒等式。它使所有字母的局部见证
+可合成为同一个 cup 构造。
+然而传播恒等式本身不证明 cup 为边界：
+还须对两个主侧与第三侧
+$(Y\otimes L)^\vee(1)$ 的深度向量，
+证明源 \texttt{IsSafe} 的所有差值条件。
+源使用 \texttt{isSafe\_of\_exponents}、
+\texttt{isSafe\_smul\_sub} 和
+\texttt{of\_isSafe}，并按是否切点、哪一侧
+leading 分四种情况检查；这些 period 格子
+的安全性引理须独立验收。
+
+在 \texttt{scaledCupBounds\_of\_cut\_windows}
+中，设辅助参数 $\kappa$ 满足
+$12(J+1)X<\kappa$，且每个切点三侧
+有相应 $\mathrm{KillsCokernel}$ 见证。
+源深度预算用 $25\kappa$、$25\kappa$、
+$\kappa$，总和 $51\kappa$。
+在 sparse-thick 分支取
+$n=2W$、$s_i=0$，使用上面覆盖；
+源最终指数为 $10^4X(J+1)$。
+在 two-sizes 分支取
+$J=1$、$n=K$，
+$s_i=\max(\lfloor b/p\rfloor-7K,0)$
+若 $\sigma i$ thick，否则0；
+切点是 $s_i<\beta_i$ 的字母。
+实际源指数为 $10^4K(\lfloor\log_p(2b)\rfloor+1)$。
+这两个专用取参仍消费源
+\texttt{killsCokernel\_at\_cut} 的理想递推、
+长间隔深度提升与 $51\kappa$ 安全条件；
+本稿已展开有限覆盖与预算传播，
+不把剩余的 period 格子定理隐去。
+
+\subsection{IV：tame 类型中与分歧指数无关的指数}
+源 \texttt{tame\_types\_exponent} 在
+$\Gamma\simeq G_{\mathbb Q_p}$ 情形要求
+$K_s$ 同时允许 $X^M-1$ 与一个整 monic
+多项式 $q_s$，其中
+$M=\operatorname{lcm}_{1\le j\le r}(p^j-1)$，
+$\deg q_s\le N$。
+源尺度 $b+6(W+\eta)+r^2(N+1)^2+2<p$
+蕴含 $p>r$（$r\ge1$）。
+取 $f_0=r!$，则 $p\nmid f_0$，
+每个 $1\le j\le r$ 整除 $f_0$，
+故 $M\mid p^{f_0}-1$。
+取未分歧 $f_0$ 次扩张并加
+$\varpi^M=p$ 的根：全部 $M$ 次单位根在
+未分歧部分，且 $p\nmid M$，故该扩张
+为 Galois tame 扩张，分歧指数 $M$。
+tame inertia 的生成元可取
+$\varpi\mapsto\zeta_M\varpi$，
+固定未分歧部分。
+这给 \texttt{exists\_tameChart} 的域论数据；
+实际 tilt、Witt Teichmuller 提升与 chart
+结构仍由该源的 period 构造给出。
+由于每个 $p^j-1<p^r$，
+$M\le\prod_{j=1}^r(p^j-1)<p^{r^2}$。
+源 chart 的 $d$ 因 tame 性至多1，
+不随 $M$ 增长。
+
+两侧惯性多项式次数均至多 $N$。
+对第三侧 $(Y\otimes L)^\vee(1)$，
+源 \texttt{exists\_isKilledBy\_tateDual\_tensor}
+给 monic 多项式次数至多 $N^2$：
+取两多项式的伴随矩阵 $A,B$，
+$A\otimes B$ 的特征多项式为整 monic，
+次数是次数之积；Cayley--Hamilton
+及两侧分别满足原多项式，将其恒等式
+沿张量表示传递。源使用 $s^{-1}$ 的作用
+以吸收对偶，惯性 cyclotomic 在潜在晶体
+线性 Frobenius 的 Tate 因子为1；
+必须使用该源相容性，不可将一般
+cyclotomic 字符在惯性上断言为1。
+
+取 $\kappa=r^2(N+1)^2$。
+三侧的次数 $D\le\max(N,N^2)$，
+$r^2(D+1)\le\kappa$。
+第三侧跳跃为 $-u-u'-1$；
+因两侧大窗口符号相反，其最大跳跃
+至多 $b+W+\eta$ 或 $2\eta$（减1只改善）。
+在源窗口尺寸及 $p$ 的严格界下，
+三侧均可调用
+\texttt{TameChart.killsCokernel\_of\_isKilledBy}。
+该引理的关键不是对全 tame 群平均，
+而是以 $Q(X)=q_s(X)(X-1)$
+在扩张格子上湮灭惯性线性 Frobenius。
+额外 $X-1$ 来自平凡商：若 $s-1$ 将
+扩张送入核，而核被 $q_s(s)$ 杀，
+则乘积杀整个扩张。
+在 $z$ 指数逐次下降的递推中，
+只有 $\bar Q(\bar\zeta_M^j)=0$ 时
+需要额外 $p$ 幂损失。
+因 $\bar Q$ monic 且 $\bar\zeta_M^j$
+互异，此类指数至多 $\deg Q\le D+1$；
+每次损失由 $M\le p^{r^2}$ 支付，
+总预算为 $r^2(D+1)$。
+其余指数的 $\bar Q$ 值为单位，
+可在 Witt 环消去对应提升系数。
+这是次数而非分歧指数乘次数的根源。
+逐步 $z$ 除性、首项格子恒等式与
+初始提升理想见证仍须由源
+\texttt{exists\_z\_smul\_eq\_sum\_tameGen}
+和 \texttt{exists\_z\_pow\_mem\_liftIdeal}
+验收，不能把根数上界本身当成完整
+\texttt{KillsCokernel} 证明。
+
+有三侧 $\mathrm{KillsCokernel}(i,\kappa,0)$ 后，
+源 \texttt{scaledCupBounds\_of\_killsCokernel}
+取 $a=0$；区间 $[-a,0)$ 为空，
+而 $p>b+6(W+\eta)$ 保证相应窗口内
+无非零 $p$ 倍数。其所需指数为
+$3(\kappa+(48(\eta+W)+4)d)$，
+利用 $d\le1$ 即至多
+\[
+ 3r^2(N+1)^2+150(\eta+W+1).
+\]
+故 tame 指数的末端常数完全与分歧指数无关。
+接回 v0.282 的 rank 乘指数与各块损失。
+此处已验证域论、根数及指数吸收，
+仍未验证实际 period 格子提升和安全性。
+
+\subsection{III：Bessel 能量的剩余直接依赖}
+核对 \texttt{New/Filling/Moments.lean} 的
+\texttt{energy\_fixingSet\_le}。
+它给出的实际估计是
+\[
+ E_\Sigma\le(1-b^{-4})(1+9b^{-4})
+                  \mathcal D\,b^{-6k|\Sigma|},
+ \qquad \mathcal D=\mathrm{mainEnergy}.
+\]
+源先用 \texttt{energy\_le\_of\_linkEnergy\_le}
+分开主项及尾项；令 $y=b^{-6k|\Sigma|}$，
+实际需要 $\mathrm{tailScale}^{20}
+\mathrm{besselEnergy}\le y\mathcal D$。
+在 linkEnergy 的有限截断上，
+\texttt{exists\_hasSum\_cosetAmplitude}
+先分解成陪集幅度，再在包含该有限支撑的
+共同额外水平上调用
+\texttt{exists\_finite\_sieveSystem}、
+\texttt{sum\_blocks\_le\_topKernel} 和
+\texttt{Sieve} 的估计。
+极限是先固定有限块集合，再增加陪集截断，
+最后利用共同额外水平的存在及
+非负能量上界取极限；不能把任意截断的
+幅度绝对值误认为原幅度的单调近似。
+局部相关积分的乘积须由
+\texttt{besselSys.band\_limits} 供给。
+末端常数另消费
+\texttt{IsAdmissible.packetConst\_mul\_mass\_le}
+与实参数尺度吸收，未由此前正型核自动得到。
+\texttt{TopFloor.floorZeroForm\_le\_main\_term}
+是底层局部核的独立输入，
+并通过 \texttt{FixedLines.lean} 接入固定条件。
+因此下一步优先核验局部 top kernel
+及 bottom floor 的实质性供给，而非
+重复主稿已有少量平移势函数。
+本节只是确定定理 B 的直接缺口，
+没有新增已闭合的 Bessel 积分证明。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
