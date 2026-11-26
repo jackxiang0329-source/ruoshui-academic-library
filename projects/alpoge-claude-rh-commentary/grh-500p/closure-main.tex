@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.270（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.271（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -4318,6 +4318,162 @@ $\sum_T\Delta(T)^{-3}
 仍须独立核对源 Siegel 引理的 Hermite
 正交格子、covolume 常数及 \texttt{one\_le\_firstMinimum}；
 本节仅消去此前的分离格点求和前件。
+
+
+\section{第十五层：jetExponent 的逐项比较及 Hecke 转移整性（v0.271）}
+\subsection{II：正指数与零指数的 couplingCount 估计}
+核读 \texttt{LiveSum.lean} 的 \texttt{couplingCount}、
+\texttt{localAsk}、\texttt{gain}，以及
+\texttt{JetExponentBound.lean} 的
+\texttt{le\_jetExponent}。
+固定 nonsplit 素数 $p<x_1$，令
+$\omega=(1-\chi_K(p))/2\in\{1/2,1\}$，
+$n=n_{j+1}$，$N_B=\mathrm{boxes}(\kappa,n)$，
+$u=a/(pm)$，$w_\sigma=\mathrm{nominalWeight}(\sigma)$。
+为避免与水平素数 $N$ 混淆，此处始终以 $N_B$
+表示 Young 图的盒数。记
+$A_\sigma=a{\bf1}_{\sigma\in\mathrm{tops}}$，
+$t_\sigma=A_\sigma{\bf1}_{\sigma\notin E}$，
+$r_\sigma=\mathrm{lowColumns}(j,\sigma)$，
+$B_\sigma=\mathrm{lowBoxes}(j,\sigma)$，
+其中 $E$ 是任意给定的排除处集合。
+实际 couplingCount 为
+\[
+ C_{\sigma,e}=
+ \min(t_\sigma/p^e,r_{\sigma'}+t_{\sigma'})
+ +r_\sigma/p^e+\min(B_\sigma/p^e,B_{\sigma'}),
+ \quad \sigma'=\mathrm{placeOfInt}(-p^e)\sigma .
+\]
+只对 $e$ 奇或 $p=d$ 计入此项。
+源的盒数界为
+\[
+ kw_\sigma\le B_\sigma\le kw_\sigma+x^{60},
+ \qquad 0\le r_\sigma\le w_\sigma+x^{60}.
+\]
+本节先消费该界（对应
+\texttt{lowColumns\_lowBoxes\_bounds}），
+以及 $a/x_1\le w_\sigma\le a/x$。
+终端充分大 $x$ 时由 $p<x_1,\ m\le2\sqrt x$、
+$x_1^{10^6}\le b,\ a\ge xb$ 可得 $x^{60}\le u$；
+更具体地，$u/x^{60}\ge
+ b/(2x_1 x^{59.5})$ 趋于无穷。
+同时 $r_\sigma/p\le u$，因
+$m(1/x+x^{60}/a)\le1$；
+若 $\sigma\notin\mathrm{thick}$，则
+$B_\sigma\le k a/x_1+x^{60}\le u$
+在 $km p/x_1$ 不小时不能直接这样估计。
+所需的正确使用场景是下文 $e=0,p=d$，
+此时 $p$ 固定，$k=O(x^5)$，$x_1\ge x^{10^6}$，
+故 $kdm/x_1+dm x^{60}/a\le1$。
+并且在 $p=d$ 时对全部 $\sigma$ 有
+$r_\sigma\le u$，因 $dm/x+dm x^{60}/a\le1$。
+这些明确区分正指数与零指数所用尺度。
+
+\begin{lemma}[正指数逐项支配]\label{core:compact-jet}
+设 $1\le e\le \lfloor\log_p N_B\rfloor$，
+且 $e$ 奇或 $p=d$。在上述盒数及尺度前件下，
+\[
+\begin{split}
+ C_{\sigma,e}
+ &+{\bf1}_{\sigma\in\mathrm{tops}}
+             (a/p^e-w_{\sigma'})^+
+ +k(w_\sigma/p^e-w_{\sigma'})^+\\
+ &+{\bf1}_{e=1,\ \sigma\in\mathrm{tops}\cap E}a/x_1\\
+ &\le (A_\sigma+B_\sigma)/p^e
+       +{\bf1}_{\mathrm{IsCollision}(p,E,\sigma,e)}a/p^e
+       +4u .
+\end{split}
+\]
+\end{lemma}
+\begin{proof}
+首先 $r_\sigma/p^e\le u$。
+利用 $\min(v+\delta,v'+\delta')\le
+\min(v,v')+\max(\delta,\delta')$，
+第三分项不超过
+$k\min(w_\sigma/p^e,w_{\sigma'})+u$。
+与 $k$ 倍正部项相加不超过
+$kw_\sigma/p^e+u\le B_\sigma/p^e+u$。
+
+对第一分项分四种情形：
+若 $\sigma$ 非 top，$t_\sigma=0$，
+第一分项及相应正部项、补偿均为0。
+若 $\sigma$ 为 top 且在 $E$，第一分项仍为0；
+当 $e=1$ 时，
+$\min(a/p,w_{\sigma'})\ge a/x_1$，
+所以加上补偿后正部仍不超过 $a/p$。
+其他 $e$ 无补偿。
+若 $\sigma$ 为 top 且不在 $E$，
+但 $\sigma'$ 不是未排除的 top，则
+$t_{\sigma'}=0$，
+$r_{\sigma'}\le w_{\sigma'}+u$，
+故第一分项不超过
+$\min(a/p^e,w_{\sigma'})+u$，
+加正部后至多 $a/p^e+u$。
+若两处均为未排除的 top，则是实际碰撞；
+第一分项至多 $a/p^e$，
+再加正部项仍至多 $2a/p^e$，
+即由额外碰撞预算支付。
+合并上述三分项，余量至多 $3u$，
+故所列较宽 $4u$ 界成立。
+\end{proof}
+
+当 $e=0$ 且 $p\ne d$ 时没有 coupling 项，
+也没有正部、补偿或碰撞项。
+当 $p=d$ 时，$\sigma'=\mathrm{placeOfInt}(-1)\sigma$。
+由 tops 的类为1、thick 的类为 $-1$
+（模 $N_0$，$N_0\ge18480$），两处不可能
+同时为 top，也不可能同时为 thick。
+若 $t_\sigma>0$，则 $t_{\sigma'}=0$，
+第一分项至多 $r_{\sigma'}\le u$；
+若 $t_\sigma=0$，则第一分项为0。
+第二分项 $r_\sigma\le u$；
+第三分项因至少一处非 thick 而至多 $u$。
+所以 $C_{\sigma,0}\le3u$，由 $4u$ 支付。
+此处没有将零指数错误计入正指数级数。
+
+对 $e>\lfloor\log_p N_B\rfloor$，
+定义中不计 coupling 项；正部项至多
+$(A_\sigma+kw_\sigma)/p^e$。
+补偿仅出现在 $e=1$，且 $N_B\ge p$
+于实际充分大尺度（tops 非空，$N_B\ge a>p$）。
+因此尾部也满足支配，且不产生额外 $4u$。
+所有求和绝对收敛，由几何级数支配。
+
+令 $h=\lfloor\log_p N_B\rfloor$，
+$\mathcal C$ 为定义中的截断 coupling 总和，
+$\mathcal L=\sum_{\sigma,e\ge1,\ e\ {\rm odd}\ {\rm or}\ p=d}
+ (A_\sigma+B_\sigma)/p^e$。
+按 \texttt{hasSum\_live\_inv\_pow}，
+$\omega\mathcal L=(1/(p-1)-\rho_p)N_B$，
+其中 $N_B=\sum_\sigma(A_\sigma+B_\sigma)$。
+正部总和乘 $\omega$ 恰是 $\mathrm{gain}(p)/m$。
+求和上面逐项界得到
+\[
+ \omega\mathcal C+\mathrm{gain}(p)/m+
+     \omega|\mathrm{tops}\cap E|a/x_1
+ \le\omega\mathcal L+\mathrm{collisionSum}(p,E)
+       +4fu(h+1),
+\]
+因 $0<\omega\le1$ 且碰撞和非负。
+源 jetExponent 为
+$\omega\mathcal L-\omega\mathcal C-fn^3(h+1)$。
+若 $n^3\le u$ 且 $5(h+1)\le(\log b)^2$，
+则恢复源的
+\[
+ \mathrm{jetExponent}\ge
+ \mathrm{gain}(p)/m-\mathrm{collisionSum}(p,E)
+ +\omega|\mathrm{tops}\cap E|a/x_1
+ -fa(\log b)^2/(pm).
+\]
+源的尺度 $n=O(x^6)$、$f\le x^{12}$、
+$a\le xb+N_1$、$N_1=O(x^{12})$，
+及盒数界给 $\log N_B\le2\log b$ 于充分大
+$x$，故 $5(h+1)\le(\log b)^2$。
+$n^3\le u$ 也由 $u\ge x^{60}$ 得出。
+至此逐项比较、正部预算及零指数已重构；
+仍消费盒数界与 thick 类条件的源实际供给。
+统一 admissible 常数版本尚待核查，
+不以终端充分大 $x$ 自动代替全部数据。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
