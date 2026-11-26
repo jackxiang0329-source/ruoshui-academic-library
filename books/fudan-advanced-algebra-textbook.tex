@@ -12,7 +12,8 @@
 % 2026-11-26：续录§2.4、3例及5个大题（PDF第92--103页）。
 % 2026-11-26：整理§2.5及4例7道习题（PDF第104--110页）。
 % 2026-11-26：整理§2.6及5例12题（PDF第111--121页）。
-% 下一批：PDF第121页（印刷第105页），§2.7 Cauchy--Binet 公式。
+% 2026-11-26：整理§2.7及2例7题（PDF第121--125页）。
+% 下一批：PDF第126页（印刷第110页），第二章后续内容。
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb}
 \title{高等代数学（第四版）}
@@ -22,7 +23,7 @@
 \begin{titlepage}\centering\vspace*{0.25\textheight}{\Huge 高等代数学\par}\bigskip{\Large 第四版\par}\bigskip 原编著：谢启鸿、姚慕生、吴泉水\end{titlepage}
 \tableofcontents
 \chapter*{整理说明}
-本稿按上传扫描原件章节重排，保留主要定义、原例题编号、性质编号、公式编号及论证顺序，叙述适度精简，非逐字全文转录。原书十章依次为行列式、矩阵、线性空间、线性映射、多项式、特征值、相似标准型、二次型、内积空间、双线性型。当前完成第一章学习整理（含七组课后习题及复习题一；例1.7.1一个扫描符号待复核）和第二章§2.1--2.6（含习题2.2--2.6）；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
+本稿按上传扫描原件章节重排，保留主要定义、原例题编号、性质编号、公式编号及论证顺序，叙述适度精简，非逐字全文转录。原书十章依次为行列式、矩阵、线性空间、线性映射、多项式、特征值、相似标准型、二次型、内积空间、双线性型。当前完成第一章学习整理（含七组课后习题及复习题一；例1.7.1一个扫描符号待复核）和第二章§2.1--2.7（含习题2.2--2.7）；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
 \chapter{行列式}
 \section{二阶行列式}
 \subsection*{线性方程组与二阶行列式的引入}
@@ -1984,7 +1985,103 @@ $L^k=\begin{pmatrix}0&I_{n-k}\\0&0\end{pmatrix}$，尤其 $L^n=0$。
 第二小题考察 $\begin{pmatrix}I&u\\-u'&1\end{pmatrix}$，分别应用定理2.6.1的两种形式，得到
 $\det(I+uu')=1+u'u=1+\sum_i a_i^2$。此式不需要 $I+uu'$ 可逆。
 \end{enumerate}
-% 下一批：印刷第105页（PDF第121页），§2.7 Cauchy--Binet 公式。
+
+% 原件印刷第105--109页（PDF第121--125页）；§2.7 学习整理与独立推导。
+\section{Cauchy--Binet 公式}
+对于矩阵 $A$，记 $A[I,J]$ 为按升序指标集 $I,J$ 取出的子矩阵。当 $|I|=|J|$ 时，$\det A[I,J]$ 表示其行列式。此记号与原书的子式双排指标记法等价。
+
+\paragraph{定理2.7.1}
+设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times m$ 矩阵。
+若 $m>n$，则 $\det(AB)=0$；若 $m\le n$，则
+\[
+\det(AB)=\sum_{\substack{J\subseteq\{1,\ldots,n\}\\|J|=m}}
+\det A[:,J]\,\det B[J,:].
+\]
+其中冒号表示保留全部对应行或列。
+
+\textbf{独立证明：} 将 $A$ 的列记为 $a_1,\ldots,a_n$，则 $AB$ 的第 $j$ 列为 $\sum_{k=1}^n b_{kj}a_k$。由行列式对列的多线性，
+\[
+\det(AB)=\sum_{k_1,\ldots,k_m=1}^n
+\left(\prod_{j=1}^m b_{k_jj}\right)
+\det(a_{k_1},\ldots,a_{k_m}).
+\]
+若两个指标相等，对应行列式为零。当 $m>n$ 时，每项必有重复指标，故和为零。当 $m\le n$ 时，对每个含 $m$ 个元素的指标集 $J=\{j_1<\cdots<j_m\}$，将所有使用这些指标的项归组。列置换的符号给出
+\[
+\begin{aligned}
+&\det(a_{j_1},\ldots,a_{j_m})
+\sum_{\sigma\in S_m}\operatorname{sgn}(\sigma)
+\prod_{\ell=1}^m b_{j_{\sigma(\ell)},\ell}\\
+&\qquad=\det A[:,J]\det B[J,:].
+\end{aligned}
+\]
+对 $J$ 求和即得结论。
+原书采用分块矩阵与 Laplace 展开证明同一定理；上述证明直接从第一章行列式多线性出发，不依赖后续秩理论。
+
+\paragraph{定理2.7.2}
+在上述尺寸条件下，设 $I,L$ 为 $\{1,\ldots,m\}$ 的两个 $r$ 元指标集，$1\le r\le m$。若 $r>n$，则 $\det((AB)[I,L])=0$；若 $r\le n$，则
+\[
+\det((AB)[I,L])
+=\sum_{\substack{J\subseteq\{1,\ldots,n\}\\|J|=r}}
+\det A[I,J]\det B[J,L].
+\]
+\textbf{证明：} 由于 $(AB)[I,L]=A[I,:]B[:,L]$，直接对这一 $r\times n$ 与 $n\times r$ 的乘积应用定理2.7.1 即可。
+
+\paragraph{推论2.7.1}
+实矩阵 $A$ 的 Gram 矩阵 $AA'$ 的任一主子式均非负。
+\par\textbf{证明：} 令 $L=I$，利用转置不改变行列式，
+\[
+\det((AA')[I,I])=\sum_{|J|=|I|}(\det A[I,J])^2\ge0.
+\]
+若 $|I|>n$，右端为空和，结果为零。若 $|I|\le n$，等号成立当且仅当所有所选行的最高阶子式均为零。
+
+\paragraph{例2.7.1}
+Lagrange 恒等式（实数情形）：
+\[
+\left(\sum_i a_i^2\right)\left(\sum_i b_i^2\right)
+-\left(\sum_i a_ib_i\right)^2
+=\sum_{i<j}(a_ib_j-a_jb_i)^2.
+\]
+\textbf{证明：} 左端是两行矩阵 $U=\begin{pmatrix}a_1&\cdots&a_n\\b_1&\cdots&b_n\end{pmatrix}$ 的 Gram 行列式。应用定理2.7.1 即得。$n=1$ 时两端均为零。
+
+\paragraph{例2.7.2}
+Cauchy--Schwarz 不等式：
+\[
+\left(\sum_i a_ib_i\right)^2\le
+\left(\sum_i a_i^2\right)\left(\sum_i b_i^2\right).
+\]
+\textbf{证明：} 例2.7.1 的右端为非负数。等号当且仅当所有二阶子式 $a_ib_j-a_jb_i$ 为零；这恰等价于两个实向量线性相关，包括任一向量为零的情形。
+
+\subsection*{习题2.7}
+按原书7个大题编排的独立解题笔记。
+\begin{enumerate}
+\item 对 $n\ge3$，证明矩阵 $(1+x_i y_j)$ 的行列式为零。
+\par\textbf{解：} 写成 $(e\ x)(e\ y)'$，其中 $e$ 为全1列、$x=(x_i)'$、$y=(y_i)'$。中间维数为2，小于 $n$，由定理2.7.1 即得。
+\item 对实正交矩阵 $A$，求固定 $r$ 行的所有 $r$ 阶子式的平方和。
+\par\textbf{解：} 若固定行指标为 $I$，则 $(AA')[I,I]=I_r$。由推论2.7.1的等式部分，$\sum_{|J|=r}(\det A[I,J])^2=1$。
+\item 证明两个同阶方阵 $A,B$ 的乘积 $AB,BA$ 的同阶主子式之和相等。
+\par\textbf{解：} 对所有 $r$ 元指标集 $I$ 应用定理2.7.2 并求和，得到 $\sum_{I,J}\det A[I,J]\det B[J,I]$。交换 $I,J$ 的求和次序，即为 $BA$ 的相应主子式之和。
+\item 对两个同型实矩阵 $A,B$，证明
+$\det(AA')\det(BB')\ge|\det(AB')|^2$。
+\par\textbf{解：} 设行数、列数为 $m,n$。若 $m>n$，三个行列式均为零；否则记 $a_J=\det A[:,J]$、$b_J=\det B[:,J]$（$|J|=m$）。由定理2.7.1，三个行列式分别为 $\sum_J a_J^2,\sum_J b_J^2,\sum_J a_Jb_J$。应用例2.7.2 即得。等号成立当且仅当两个子式坐标向量线性相关。
+\item 证明复矩阵 $A$ 的矩阵 $AA^H$ 的任一主子式均非负（$H$ 表示共轭转置）。
+\par\textbf{解：} 由定理2.7.2，$\det((AA^H)[I,I])=\sum_{|J|=|I|}|\det A[I,J]|^2\ge0$。这是推论2.7.1的复数推广；不能以普通转置替代共轭转置。
+\item 证明复数形式的 Cauchy--Schwarz 不等式。
+\par\textbf{解：} 将两行向量组成矩阵 $U$，对 $UU^H$ 用定理2.7.1，得
+\[
+\left(\sum_i|a_i|^2\right)\left(\sum_i|b_i|^2\right)
+-\left|\sum_i a_i\overline{b_i}\right|^2
+=\sum_{i<j}|a_ib_j-a_jb_i|^2\ge0.
+\]
+等号仍等价于复向量线性相关。
+\item 将第4题推广至复矩阵。
+\par\textbf{解：} 对 $m\le n$，记 $a_J,b_J$ 如第4题，则 $\det(AA^H)=\sum_J|a_J|^2$，$\det(BB^H)=\sum_J|b_J|^2$，$\det(AB^H)=\sum_J a_J\overline{b_J}$。由第6题得
+\[
+|\det(AB^H)|^2\le\det(AA^H)\det(BB^H).
+\]
+$m>n$ 时两端均为零。对于 $m\le n$，等号当且仅当相应复子式坐标向量线性相关。由此也可直接看出任一行秩不足时等式成立。
+\end{enumerate}
+% 下一批：印刷第110页（PDF第126页），第二章后续内容。
+
 
 
 
