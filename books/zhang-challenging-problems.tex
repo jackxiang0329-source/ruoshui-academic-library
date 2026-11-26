@@ -34,7 +34,9 @@
 % QA-2026-11-26：复核原书第ix、xi、xiii、xv页、五章定义与事实（1--8、21--25、45--50、75--76、103--106页）、记号239--240页及参考文献241页；逐条重排七条常用定理，补齐原书术语、数域与尺寸说明，核对伴随矩阵下标和图5.1。
 % QA-2026-11-26：对照原书第243--245页索引，归并中文主题与原英文词条，补充术语交叉检索；正文第49--50页、答案第174页及第79--80页已针对索引核查。原索引其余习题页码仅作为检索线索。
 % QA-2026-11-26：修复27个记号表标签（其中3个含内部方括号）；为433组题答建立866个双向跳转目标，恢复正文页锚点；6组长公式分行，数学数据不变。本地以ctexbook+amsmath+hyperref进行最小样例两轮XeLaTeX测试，修复前复现Missing $ inserted，修复后样例PDF双向链接正常。样例不是全书ElegantBook编译。
-% QA-NEXT: FULL-ELEGANTBOOK-BUILD（已修复记号表已知编译错误及题答导航；待安装真实模板并在同一环境取得完整源码后编译、核查日志及实际版面）
+% QA-2026-11-26：核对原书书名页、版权页及5.10题；补充出版信息及实数域Gram证明；自包含封面消除默认示例图片依赖，61处单题交叉引用改为可点击链接，整理说明加入目录，去除重复backmatter。
+% QA-2026-11-26：本地以ctexbook、amsmath、tikz、hyperref对新封面、三种记号标签、矩阵分行及题答/交叉引用导航进行latexmk XeLaTeX样例编译，成功生成9页PDF，检测到5个链接，未见Overfull、Missing character或目标引用警告。非全书、非真实ElegantBook编译。
+% QA-NEXT: FULL-ELEGANTBOOK-BUILD（自包含封面、题答及单题交叉导航已就绪；真实模板类文件仍缺失，需取得完整源码与模板后全书编译及版面验收）
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb,tikz}
 \title{线性代数：挑战性习题}
@@ -49,14 +51,38 @@
 \newcommand{\zSpan}{\operatorname{Span}}
 \newcommand{\zProb}[1]{\par\medskip\noindent\hypertarget{zhang-prob-#1}{\textbf{#1}}\nobreak\hfill\hyperlink{zhang-ans-#1}{\textnormal{\footnotesize 解析}}\par\nobreak\noindent\ignorespaces}
 \newcommand{\zAns}[1]{\par\medskip\noindent\hypertarget{zhang-ans-#1}{\textbf{#1}}\nobreak\hfill\hyperlink{zhang-prob-#1}{\textnormal{\footnotesize 返回题目}}\par\nobreak\noindent\ignorespaces}
+\newcommand{\zRef}[1]{\hyperlink{zhang-prob-#1}{第#1题}}
+% 自包含封面：仍使用 ElegantBook 类，不依赖 example-image 或外部图片。
+\newcommand{\zCover}{%
+  \begin{titlepage}
+  \thispagestyle{empty}\centering
+  \vspace*{0.13\textheight}
+  {\large Johns Hopkins Studies in the Mathematical Sciences\par}
+  \vspace{1.5em}
+  {\color{teal!70!black}\rule{0.8\textwidth}{1.5pt}\par}
+  \vspace{2em}
+  {\Huge\bfseries 线性代数：挑战性习题\par}
+  \vspace{1em}
+  {\Large\bfseries Linear Algebra\par Challenging Problems for Students\par}
+  \vspace{1em}
+  {\large 第2版 · 中文学习整理稿\par}
+  \vfill
+  {\Large 原著：Fuzhen Zhang\par}
+  \vspace{1em}
+  {\normalsize The Johns Hopkins University Press\par Baltimore, 2009\par}
+  \vspace{2em}
+  {\small 非官方中文整理稿，仅供有权访问原书者私人学习。\par}
+  \end{titlepage}}
 \begin{document}
-\maketitle
+\hypersetup{pdftitle={线性代数：挑战性习题（第2版中文整理稿）},pdfauthor={Fuzhen Zhang（原著）},pageanchor=false}
+\zCover
 \frontmatter
 \hypersetup{pageanchor=true}
 \chapter*{整理说明}
-本稿依据用户提供的 Fuzhen Zhang 所著 \textit{Linear Algebra: Challenging Problems for Students}, Second Edition（Johns Hopkins University Press, 2009）整理。保持原章次、题号与数学条件；知识点采用中文概括，答案参照原书提示并独立核算，非逐字译本。原著版权归原权利人，供有权访问原书者私人学习，未经许可不得公开传播。
+\addcontentsline{toc}{chapter}{整理说明}
+本稿依据用户提供的 Fuzhen Zhang 所著 \textit{Linear Algebra: Challenging Problems for Students}, Second Edition（Johns Hopkins University Press, 2009）整理。保持原章次、题号与数学条件；知识点采用中文概括，答案参照原书提示并独立核算，非逐字译本。原著版权归原权利人，供有权访问原书者私人学习，未经许可不得公开传播。原书版权页载明版权归 The Johns Hopkins University Press（1996、2009），第二版于2009年出版；美国国会图书馆控制号为 2008936105。原书属 Johns Hopkins Studies in the Mathematical Sciences 丛书。上述信息据原书书名页与版权页（PDF第3--5页）整理，中文稿不代表原出版社授权译本。
 
-原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章全部128道、第5章全部51道习题与答案，共433道。全部习题已录入；两版前言、常用记号、主要参考文献及第1章定义与事实已补齐；已复绘图1.1--1.3和图5.1。原书四幅编号插图已按原图示意重绘，第5.25(c)题另有一幅内嵌几何示意图；已核对第2--4章原书定义与事实的主题覆盖，并补入第4--5章习题常用术语及中文分类索引。第1章51道题答已完成原书对照与本轮数学复核，第3.91、3.93题已专项精确复算。第2章全部91道已逐题复审，第3章全部112道已完成本阶段逐题复审，前三章共254道（含3.91、3.93专项复算，不重复计数）。第4章全部128道已完成本阶段逐题复审，累计382道。第5章全部51道已完成本阶段逐题复审；累计433道，题答编号对应。本轮重新对照两版前言、常用记号、七条常用定理、五章定义与事实及十条参考文献；原书索引已再次核对并归并为中文主题索引；部分原索引习题页码仍仅作为检索线索。题目标题右侧的“解析”可跳至对应答案，答案标题右侧的“返回题目”可返回原题；链接由两个题答宏统一生成，不增设文件。已修复记号表标签的方括号冲突，并对六组长公式分行。全书仍待真实 ElegantBook 编译、版面及余下细节验收，不再重复新增习题。
+原书五章依次为：向量空间；行列式、逆矩阵、矩阵的秩及线性方程组；矩阵相似、特征值、特征向量及线性变换；特殊矩阵；内积空间。各章及答案集中于本文件。当前完成第1章全部51道、第2章全部91道及第3章全部112道、第4章全部128道、第5章全部51道习题与答案，共433道。全部习题已录入；两版前言、常用记号、主要参考文献及第1章定义与事实已补齐；已复绘图1.1--1.3和图5.1。原书四幅编号插图已按原图示意重绘，第5.25(c)题另有一幅内嵌几何示意图；已核对第2--4章原书定义与事实的主题覆盖，并补入第4--5章习题常用术语及中文分类索引。第1章51道题答已完成原书对照与本轮数学复核，第3.91、3.93题已专项精确复算。第2章全部91道已逐题复审，第3章全部112道已完成本阶段逐题复审，前三章共254道（含3.91、3.93专项复算，不重复计数）。第4章全部128道已完成本阶段逐题复审，累计382道。第5章全部51道已完成本阶段逐题复审；累计433道，题答编号对应。本轮重新对照两版前言、常用记号、七条常用定理、五章定义与事实及十条参考文献；原书索引已再次核对并归并为中文主题索引；部分原索引习题页码仍仅作为检索线索。题目标题右侧的“解析”可跳至对应答案，答案标题右侧的“返回题目”可返回原题；链接由两个题答宏统一生成，不增设文件。已修复记号表标签的方括号冲突，并对六组长公式分行。全书另将61处显式单题交叉引用转换为可跳转的题号链接；封面采用自包含文字排版，不依赖外部封面图片。全书仍待真实 ElegantBook 编译、版面及余下细节验收，不再重复新增习题。
 
 \chapter*{第二版前言}
 \addcontentsline{toc}{chapter}{第二版前言}
@@ -65,7 +91,7 @@
 
 我的目标与第一版相同：为数学、统计学、工程学及相关领域的高年级本科生和研究生提供一部有趣且富有挑战性的线性代数与矩阵理论习题集。学生通过解答和练习书中的题目，可以学习并掌握线性代数及矩阵理论的基本概念、技能和方法。
 
-过去约十年中，我曾担任《American Mathematical Monthly》习题栏合作编辑、国际线性代数学会会刊《IMAGE》习题栏副编辑，以及其他一些数学期刊的编辑。本版的一些题目即来源于此。我也从经常参加的数学会议中获益，包括国际线性代数学会（ILAS）会议、数值域与数值半径研讨会、R. C. Thompson 矩阵会议（原南加州矩阵会议），以及矩阵分析与应用国际研讨会。例如，第4.21题是我在2007年 ILAS 上海会议上从 M.-D. Choi 处得知的；第4.97题来自 G. Goodman 和 R. Horn 最近向《IMAGE》提交的题目；还有一些题目是在会议茶歇期间收集的。
+过去约十年中，我曾担任《American Mathematical Monthly》习题栏合作编辑、国际线性代数学会会刊《IMAGE》习题栏副编辑，以及其他一些数学期刊的编辑。本版的一些题目即来源于此。我也从经常参加的数学会议中获益，包括国际线性代数学会（ILAS）会议、数值域与数值半径研讨会、R. C. Thompson 矩阵会议（原南加州矩阵会议），以及矩阵分析与应用国际研讨会。例如，\zRef{4.21}是我在2007年 ILAS 上海会议上从 M.-D. Choi 处得知的；\zRef{4.97}来自 G. Goodman 和 R. Horn 最近向《IMAGE》提交的题目；还有一些题目是在会议茶歇期间收集的。
 
 感谢许多帮助我修订本书的同事和朋友，尤其感谢 Jane Day 对本版提出大量意见与建议。也感谢 Nova Southeastern University（NSU）及其 Farquhar College of Arts and Sciences（FCAS）通过多项基金给予的支持，包括校长教师研究与发展资助（奖励）、FCAS 小额资助及教师发展基金。
 
@@ -1830,13 +1856,13 @@ x^*Ax=a_{pp}+|c|^2a_{qq}+ca_{pq}+\bar c a_{qp}.
 \subsection{习题中反复使用的术语（整理补充）}
 % 以下术语由本章实际习题归纳，非原书第75--76页的逐字正文。
 \begin{description}
-\item[平方根与矩阵模] 若 $A\ge0$，$A^{1/2}$ 表示唯一半正定平方根（第4.30题等）。一般方阵的模定义为 $m(A)=(A^*A)^{1/2}$（第4.60题）。
-\item[Hadamard 不等式] 对 $A=(a_{ij})\ge0$，$\det A\le\prod_i a_{ii}$。取等当且仅当 $A$ 对角或至少有一个 $a_{ii}=0$；详见第4.56题。
-\item[Schur 乘积] 同尺寸矩阵的逐项乘积为 $A\circ B=(a_{ij}b_{ij})$。若两矩阵均半正定，其逐项乘积仍半正定（第4.65题）。
-\item[相关矩阵] 半正定且主对角元全部为 $1$ 的矩阵（第4.67题）。
-\item[酉矩阵及实正交矩阵] 酉矩阵满足 $U^*U=UU^*=I$；实正交矩阵满足 $Q^tQ=QQ^t=I$。二者分别保持复、实标准内积（第4.74题及第5章）。
+\item[平方根与矩阵模] 若 $A\ge0$，$A^{1/2}$ 表示唯一半正定平方根（\zRef{4.30}等）。一般方阵的模定义为 $m(A)=(A^*A)^{1/2}$（\zRef{4.60}）。
+\item[Hadamard 不等式] 对 $A=(a_{ij})\ge0$，$\det A\le\prod_i a_{ii}$。取等当且仅当 $A$ 对角或至少有一个 $a_{ii}=0$；详见\zRef{4.56}。
+\item[Schur 乘积] 同尺寸矩阵的逐项乘积为 $A\circ B=(a_{ij}b_{ij})$。若两矩阵均半正定，其逐项乘积仍半正定（\zRef{4.65}）。
+\item[相关矩阵] 半正定且主对角元全部为 $1$ 的矩阵（\zRef{4.67}）。
+\item[酉矩阵及实正交矩阵] 酉矩阵满足 $U^*U=UU^*=I$；实正交矩阵满足 $Q^tQ=QQ^t=I$。二者分别保持复、实标准内积（\zRef{4.74}及第5章）。
 \item[幂零、幂等与对合] 若存在正整数 $k$ 使 $A^k=0$，称幂零；若 $A^2=A$，称幂等；若 $A^2=I$，称对合。幂等不必 Hermitian；同时满足 $A^*=A$ 的幂等矩阵才是标准内积下的正交投影（第4.103、4.113题）。
-\item[置换矩阵] 各行各列恰有一个 $1$ 且其余为零的矩阵，对应有限集合的置换；其逆等于转置（第4.121题）。
+\item[置换矩阵] 各行各列恰有一个 $1$ 且其余为零的矩阵，对应有限集合的置换；其逆等于转置（\zRef{4.121}）。
 \end{description}
 
 \section{习题}
@@ -2506,11 +2532,11 @@ u=\sum_{i=1}^n\langle u,\alpha_i\rangle\alpha_i,\qquad
 \subsection{习题中反复使用的术语（整理补充）}
 % 本节按原书目录列出的术语及本章实际习题归纳，非原书第103--106页逐字正文。
 \begin{description}
-\item[数值域] 对 $A\in M_n(\zC)$，定义 $F(A)=\{x^*Ax:x\in\zC^n,\ \|x\|_2=1\}$，详见第5.24题。它包含所有特征值；对 Hermitian 矩阵，它是由最小与最大特征值确定的实闭区间。
-\item[正交分解] 对有限维内积空间的子空间 $W$，有 $V=W\oplus W^\perp$（第5.27题）。若 $e_1,\ldots,e_k$ 为 $W$ 的标准正交基，则 $P_Wx=\sum_{i=1}^k\langle x,e_i\rangle e_i$ 为到 $W$ 的正交投影。该向量是 $W$ 中距 $x$ 最近的唯一向量（第5.26、5.50题）。
+\item[数值域] 对 $A\in M_n(\zC)$，定义 $F(A)=\{x^*Ax:x\in\zC^n,\ \|x\|_2=1\}$，详见\zRef{5.24}。它包含所有特征值；对 Hermitian 矩阵，它是由最小与最大特征值确定的实闭区间。
+\item[正交分解] 对有限维内积空间的子空间 $W$，有 $V=W\oplus W^\perp$（\zRef{5.27}）。若 $e_1,\ldots,e_k$ 为 $W$ 的标准正交基，则 $P_Wx=\sum_{i=1}^k\langle x,e_i\rangle e_i$ 为到 $W$ 的正交投影。该向量是 $W$ 中距 $x$ 最近的唯一向量（第5.26、5.50题）。
 \item[伴随] 线性算子 $\mathcal A$ 的伴随 $\mathcal A^*$ 满足 $\langle \mathcal Ax,y\rangle=\langle x,\mathcal A^*y\rangle$。有限维时存在且唯一，在标准正交基下的矩阵为原矩阵的共轭转置；自伴算子满足 $\mathcal A^*=\mathcal A$（第5.36、5.39题）。
 \item[保持内积的变换] 满足 $\langle Tx,Ty\rangle=\langle x,y\rangle$ 的线性变换，在有限维实、复空间中分别对应标准正交基下的正交、酉矩阵（第5.41--5.42题）。
-\item[对偶空间] $V^*$ 是从 $V$ 到数域 $\zF$ 的所有线性泛函组成的向量空间。对有限维 $V$，$L_v(u)=\langle u,v\rangle$ 唯一表示任一线性泛函；映射 $v\mapsto L_v$ 在复数域上为共轭线性，在实数域上为线性（第5.47题）。
+\item[对偶空间] $V^*$ 是从 $V$ 到数域 $\zF$ 的所有线性泛函组成的向量空间。对有限维 $V$，$L_v(u)=\langle u,v\rangle$ 唯一表示任一线性泛函；映射 $v\mapsto L_v$ 在复数域上为共轭线性，在实数域上为线性（\zRef{5.47}）。
 \end{description}
 
 \section{习题}
@@ -3119,7 +3145,7 @@ $|a_{ss}||x_s|\le\sum_{j\ne s}|a_{sj}||x_j|\le|x_s|\sum_{j\ne s}|a_{sj}|$，与�
 
 \zAns{2.62} 令 $D=A-B$，由幂等性逐项计算 $AD=A^2-AB=A-AB$、$DB=AB-B^2=AB-B$，且 $ADB=A^2B-AB^2=AB-AB=0$。由 Frobenius 不等式 $r(ADB)\ge r(AD)+r(DB)-r(D)$ 得 $r(AD)+r(DB)\le r(D)$；反之 $D=(A-AB)-(B-AB)$，秩次可加性给出另一方向。
 
-\zAns{2.63} 若幂等，则 $A(I-A)=0$，由第2.51题及 $I=A+(I-A)$ 得秩和恰为 $n$。反之，由 $\operatorname{Im}A+\operatorname{Im}(I-A)=\zC^n$ 与秩和条件知两像空间交集为零。$A(I-A)x=(I-A)Ax$ 同时属于两者，故恒为零，即 $A^2=A$。
+\zAns{2.63} 若幂等，则 $A(I-A)=0$，由\zRef{2.51}及 $I=A+(I-A)$ 得秩和恰为 $n$。反之，由 $\operatorname{Im}A+\operatorname{Im}(I-A)=\zC^n$ 与秩和条件知两像空间交集为零。$A(I-A)x=(I-A)Ax$ 同时属于两者，故恒为零，即 $A^2=A$。
 
 \zAns{2.64} 以块行、块列消元，
 \[
@@ -3134,7 +3160,7 @@ $|a_{ss}||x_s|\le\sum_{j\ne s}|a_{sj}||x_j|\le|x_s|\sum_{j\ne s}|a_{sj}|$，与�
 
 \zAns{2.66} $A=\lambda I+J$，其中 $J$ 为三阶全一矩阵。全一向量对应特征值 $\lambda+3$，坐标和为零的二维子空间对应特征值 $\lambda$，故 $\det A=\lambda^2(\lambda+3)$。当 $\lambda\notin\{0,-3\}$ 时可逆，故 $\beta$ 属于列空间。$\lambda=0$ 时 $\beta=0$，仍属于。$\lambda=-3$ 时列空间为坐标和为零的平面，而 $\beta$ 的坐标和为 $-3+9=6\ne0$，故不属于。答案分别为 $\lambda\ne-3$ 与 $\lambda=-3$。
 
-\zAns{2.67} 对 $n\ge2$，若 $A=0$，等式成立。若 $A$ 奇异且非零，则由第2.60题的秩分类，必须 $r(A)=n-1=1$，即 $n=2$；但二阶时直接比较元素可得 $A=\begin{pmatrix}u&v\\-\bar v&\bar u\end{pmatrix}$，其行列式为 $|u|^2+|v|^2$，非零时可逆，所以不存在非零奇异解。
+\zAns{2.67} 对 $n\ge2$，若 $A=0$，等式成立。若 $A$ 奇异且非零，则由\zRef{2.60}的秩分类，必须 $r(A)=n-1=1$，即 $n=2$；但二阶时直接比较元素可得 $A=\begin{pmatrix}u&v\\-\bar v&\bar u\end{pmatrix}$，其行列式为 $|u|^2+|v|^2$，非零时可逆，所以不存在非零奇异解。
 若 $A$ 可逆，等式等价于 $AA^*=(\det A)I$，其中 $d=\det A>0$，取行列式得 $d^2=d^n$。当 $n\ne2$ 时 $d=1$，即 $A$ 是行列式为 $1$ 的酉矩阵，反之这样的矩阵满足 $\operatorname{adj}A=A^{-1}=A^*$。当 $n=2$ 时，写 $A=\begin{pmatrix}u&v\\w&z\end{pmatrix}$，由 $\begin{pmatrix}\bar u&\bar w\\\bar v&\bar z\end{pmatrix}=\begin{pmatrix}z&-v\\-w&u\end{pmatrix}$ 得 $z=\bar u,w=-\bar v$，反向代入亦成立，因此恰为上述二阶形式（允许任意 $u,v$）。若 $n=1$，按伴随矩阵的通常定义 $\operatorname{adj}(A)=(1)$，唯一解为 $A=(1)$；原书第147页所列零矩阵解须排除这一阶情形。
 
 \zAns{2.68} 从前两式分别减去第三式，得 $(\lambda-1)x_1=(\lambda-1)x_2=0$。故 $\lambda\ne1$ 时仅零解；$\lambda=1$ 时有非零解。
@@ -3180,11 +3206,11 @@ x_3=\frac{2(b-1)}{b+1},\quad x_2=-\frac2{b+1},\quad ax_1=\frac{5-b}{b+1}.
 
 \zAns{2.83} $\ker A\subseteq\ker(A^2)$，而秩相同意味着二者维数相同，故相等。
 
-\zAns{2.84} 若核相同，定义线性映射 $T:\operatorname{Im}B\to\operatorname{Im}A$，$T(Bx)=Ax$。若 $Bx=By$，则 $x-y\in\ker B=\ker A$，从而 $Ax=Ay$，故 $T$ 良定义。它是线性的；若 $T(Bx)=0$，则 $x\in\ker A=\ker B$，故 $Bx=0$，于是单射；任意 $Ax$ 都等于 $T(Bx)$，故满射。将两像空间的基分别扩充为 $\zF^m$ 的基，把 $T$ 扩充为全空间的可逆线性变换 $C$，即 $A=CB$。逆向由 $C$ 可逆立即成立。最后由第2.83题知两核相同，应用此结论即可。
+\zAns{2.84} 若核相同，定义线性映射 $T:\operatorname{Im}B\to\operatorname{Im}A$，$T(Bx)=Ax$。若 $Bx=By$，则 $x-y\in\ker B=\ker A$，从而 $Ax=Ay$，故 $T$ 良定义。它是线性的；若 $T(Bx)=0$，则 $x\in\ker A=\ker B$，故 $Bx=0$，于是单射；任意 $Ax$ 都等于 $T(Bx)$，故满射。将两像空间的基分别扩充为 $\zF^m$ 的基，把 $T$ 扩充为全空间的可逆线性变换 $C$，即 $A=CB$。逆向由 $C$ 可逆立即成立。最后由\zRef{2.83}知两核相同，应用此结论即可。
 
 \zAns{2.85} 由线性性 $A(\sum_i\lambda_i\eta_i)=(\sum_i\lambda_i)b$，因为 $b\ne0$，它等于 $b$ 当且仅当系数和为 $1$。若 $\sum_i l_i\eta_i=0$，两边乘 $A$ 得 $(\sum_i l_i)b=0$，故系数和为零。
 
-\zAns{2.86} $\operatorname{Im}(A^*A)\subseteq\operatorname{Im}A^*$，而由第2.58题二者秩相等，故像空间相同。于是 $A^*b$ 必在 $\operatorname{Im}(A^*A)$ 内，方程有解。
+\zAns{2.86} $\operatorname{Im}(A^*A)\subseteq\operatorname{Im}A^*$，而由\zRef{2.58}二者秩相等，故像空间相同。于是 $A^*b$ 必在 $\operatorname{Im}(A^*A)$ 内，方程有解。
 
 \zAns{2.87} 因为 $r(\widetilde A)=r(A)\le n<n+1$，(d) 必真，(c) 假。又 $r(A)\le r(A,b)\le r(\widetilde A)=r(A)$，故 $Ax=b$ 有解，但若 $r(A)<n$ 则有无穷多解，若 $r(A)=n$ 则唯一；(a)(b) 均非必真。例如取 $n=1,b=0$，当 $A=(1)$ 时，$\widetilde A=\operatorname{diag}(1,0)$ 满足秩条件且 $Ax=b$ 有唯一解；当 $A=(0)$ 时，$\widetilde A=0$ 同样满足秩条件，但 $Ax=b$ 的每个复数都是解。这两个例子分别否定 (a)、(b) 的普遍性。
 
@@ -3275,7 +3301,7 @@ PAP^{-1}=\begin{pmatrix}B(I+vu)&-Bv\\0&0\end{pmatrix}.
 
 \zAns{3.25} (a) 取相应特征向量 $u_i$。对 $\sum_i c_i u_i=0$ 作用 $A-\lambda_nI$，得到 $\sum_{i=1}^{n-1}c_i(\lambda_i-\lambda_n)u_i=0$。归纳起点为单个非零特征向量，这给出前 $n-1$ 个特征向量的线性关系。由归纳及 $\lambda_i\ne\lambda_n$ 得 $c_i=0$（$i<n$），再得 $c_n=0$，故 $n$ 个特征向量无关。(b) 与 $A$ 可交换的简单谱矩阵可相似化为对角矩阵 $D=\operatorname{diag}(\lambda_i)$。同一相似变换后的 $A'$ 满足 $A'D=DA'$，逐项得 $(\lambda_j-\lambda_i)a'_{ij}=0$，故非对角元全零。
 
-\zAns{3.26} 由 $AB=BA^{-1}$ 可推出 $A^{-1}B=BA$（两边先左乘 $A^{-1}$ 再右乘 $A$）。因此 $AB^2=BA^{-1}B=B^2A$。更一般地，归纳可得 $AB^{2j}=B^{2j}A$、$AB^{2j+1}=B^{2j+1}A^{-1}$（$j\ge0$），这也验证了原书提示中的奇偶次幂关系。利用第3.25题 (b)，$B^2$ 与简单谱矩阵 $A$ 可交换，故可对角化。
+\zAns{3.26} 由 $AB=BA^{-1}$ 可推出 $A^{-1}B=BA$（两边先左乘 $A^{-1}$ 再右乘 $A$）。因此 $AB^2=BA^{-1}B=B^2A$。更一般地，归纳可得 $AB^{2j}=B^{2j}A$、$AB^{2j+1}=B^{2j+1}A^{-1}$（$j\ge0$），这也验证了原书提示中的奇偶次幂关系。利用\zRef{3.25} (b)，$B^2$ 与简单谱矩阵 $A$ 可交换，故可对角化。
 
 \zAns{3.27} 设实特征值为 $\lambda_i$，按代数重数计算。由迹与特征值的关系，
 \[
@@ -3310,7 +3336,7 @@ $(\lambda-a_{kk})x_k=\sum_{j\ne k}a_{kj}x_j$。
 
 \zAns{3.37} 因 $A,A^2$ 均为实矩阵，其迹为实数。$\operatorname{tr}A=\sum_k(x_k+iy_k)$ 的虚部为零，给出 (a)；$\operatorname{tr}A^2=\sum_k(x_k^2-y_k^2+2ix_ky_k)$ 的虚部为零，给出 (b)，取实部即 (c)。
 
-\zAns{3.38} 不同特征值对应的特征向量线性无关（第3.25题），特别地 $u_1+u_2\ne0$。若 $A(u_1+u_2)=\mu(u_1+u_2)$，则 $(\lambda_1-\mu)u_1+(\lambda_2-\mu)u_2=0$，从无关性得 $\lambda_1=\mu=\lambda_2$，矛盾。
+\zAns{3.38} 不同特征值对应的特征向量线性无关（\zRef{3.25}），特别地 $u_1+u_2\ne0$。若 $A(u_1+u_2)=\mu(u_1+u_2)$，则 $(\lambda_1-\mu)u_1+(\lambda_2-\mu)u_2=0$，从无关性得 $\lambda_1=\mu=\lambda_2$，矛盾。
 
 \zAns{3.39} 三向量两两正交且范数均为 $3$。令 $P=(u_1,u_2,u_3)$，则 $P^{-1}=P^t/9$。故唯一解为
 \[
@@ -3412,7 +3438,7 @@ A=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
 (o) 令 $D=[A,A^*]$，则 $D^*=D$。由循环性，
 $\operatorname{tr}(D^2)=\operatorname{tr}(D(AA^*-A^*A))=\operatorname{tr}(A^*DA-A^*AD)=\operatorname{tr}(A^*[D,A])=0$，其中最后一步使用题设 $[A,D]=0$。因为 $\operatorname{tr}(D^*D)=\sum_{ij}|d_{ij}|^2$，必有 $D=0$。
 (p) 将三项各展开为四项，所有十二项两两抵消，此即 Jacobi 恒等式。
-(q) 令 $D=[A,B]$，由于 $D$ 与 $A$ 交换，对任意正整数 $k$ 有 $[A,BD^{k-1}]=D^k$，故 $\operatorname{tr}D^k=0$。对 $k=1,\ldots,n$ 应用第3.28题得 $D^n=0$，因此全部特征值为零。
+(q) 令 $D=[A,B]$，由于 $D$ 与 $A$ 交换，对任意正整数 $k$ 有 $[A,BD^{k-1}]=D^k$，故 $\operatorname{tr}D^k=0$。对 $k=1,\ldots,n$ 应用\zRef{3.28}得 $D^n=0$，因此全部特征值为零。
 最后 $[A,B]=[B,A]$ 等价于 $2[A,B]=0$，在复数域上等价于 $AB=BA$。
 
 \zAns{3.65} 因 $\ker(A-\lambda I)\subseteq\ker((A-\lambda I)^2)$，秩相等当且仅当两核相等。若 $A$ 可对角化，逐个对角元比较即知成立。反之，若 Jordan 标准形存在属于 $\lambda$ 的至少二阶的块，则该块内 $\ker(J-\lambda I)^2$ 的维数比 $\ker(J-\lambda I)$ 大 $1$，其余块的核维数不会下降，故两核不可能相等。因此全部 Jordan 块均为一阶，$A$ 可对角化。
@@ -3435,7 +3461,7 @@ f(t)=(2t-1)(3t-2)(4t-3)=24t^3-46t^2+29t-6.
 \]
 次数为 $3$，达到下界。逐项核验 $(2t-1)(3t-2)=6t^2-7t+2$，再乘 $4t-3$ 即得上式。\textbf{原书第170页勘误：}原答案在三个首一一次因子前取系数 $12$，但所得多项式的常数项为 $-3$、二次项系数为 $-23$、一次项系数为 $29/2$，并非整系数多项式；其后所写三个以 $12t$ 为首项的因子之积也不等于该式。本稿取首项系数 $24$，得到本原整系数多项式。
 
-\zAns{3.73} 由 $AX=XB$ 归纳得 $A^kX=XB^k$，因此对任意多项式 $p$ 有 $p(A)X=Xp(B)$。取 $p$ 为 $A$ 的特征多项式，Cayley--Hamilton 给出 $Xp(B)=0$。根据第3.20题的谱映射论证，$B$ 的所有特征值均不为 $p$ 的根，故 $p(B)$ 可逆，右乘其逆得 $X=0$。注意 $X$ 的尺寸为 $m\times n$，而 $p(A)=0_{m\times m}$、$p(B)$ 为 $n$ 阶矩阵，故各乘积尺寸相容；无需假设 $A,B$ 同阶。
+\zAns{3.73} 由 $AX=XB$ 归纳得 $A^kX=XB^k$，因此对任意多项式 $p$ 有 $p(A)X=Xp(B)$。取 $p$ 为 $A$ 的特征多项式，Cayley--Hamilton 给出 $Xp(B)=0$。根据\zRef{3.20}的谱映射论证，$B$ 的所有特征值均不为 $p$ 的根，故 $p(B)$ 可逆，右乘其逆得 $X=0$。注意 $X$ 的尺寸为 $m\times n$，而 $p(A)=0_{m\times m}$、$p(B)$ 为 $n$ 阶矩阵，故各乘积尺寸相容；无需假设 $A,B$ 同阶。
 
 \zAns{3.74} 设 $Av=\lambda v$、$v\ne0$。若 $\lambda\ne0$，左乘伴随矩阵得到 $\lambda\operatorname{adj}(A)v=(\det A)v$，同时证明 (a) 及该情形的 (b)。若 $\lambda=0$ 且 $r(A)\le n-2$，则伴随矩阵为零；若 $r(A)=n-1$，则 $\operatorname{Im}(\operatorname{adj}A)\subseteq\ker A=\zSpan\{v\}$，因此 $\operatorname{adj}(A)v$ 为 $v$ 的标量倍数。两种情形均说明 $v$ 仍为特征向量。一阶情形伴随矩阵为 $(1)$，结论也成立。
 
@@ -3451,7 +3477,7 @@ f(t)=(2t-1)(3t-2)(4t-3)=24t^3-46t^2+29t-6.
 \[
 \mathcal T^m(X)=\sum_{j=0}^m(-1)^j\binom mj A^{m-j}XA^j.
 \]
-$m\ge2k-1$ 时，每项的两个指数之和为 $m$，不可能同时小于 $k$，故为零。这比题目要求的 $\mathcal T^{2k}=0$ 更强。(d) 展开右端，中间两项抵消。(e) 若 $A=PDP^{-1}$，$D=\operatorname{diag}(\lambda_i)$，则 $PE_{ij}P^{-1}$ 构成矩阵空间的基，且为 $\mathcal T$ 的特征向量，特征值为 $\lambda_i-\lambda_j$。(f) 直接展开有 $(\mathcal T\mathcal L-\mathcal L\mathcal T)(X)=[A,B]X-X[A,B]$，若 $[A,B]=0$ 即为零。由第3.5题（与所有矩阵单位交换即为标量矩阵），与所有矩阵交换的矩阵恰为标量矩阵，故 $\mathcal T=0$ 当且仅当 $A=cI$（按原假设 $c\ne0$）。若两算子交换，则 $[A,B]$ 为标量矩阵，而其迹为零，故该标量为零。因此 (f) 的逆命题在复数域上也成立。
+$m\ge2k-1$ 时，每项的两个指数之和为 $m$，不可能同时小于 $k$，故为零。这比题目要求的 $\mathcal T^{2k}=0$ 更强。(d) 展开右端，中间两项抵消。(e) 若 $A=PDP^{-1}$，$D=\operatorname{diag}(\lambda_i)$，则 $PE_{ij}P^{-1}$ 构成矩阵空间的基，且为 $\mathcal T$ 的特征向量，特征值为 $\lambda_i-\lambda_j$。(f) 直接展开有 $(\mathcal T\mathcal L-\mathcal L\mathcal T)(X)=[A,B]X-X[A,B]$，若 $[A,B]=0$ 即为零。由\zRef{3.5}（与所有矩阵单位交换即为标量矩阵），与所有矩阵交换的矩阵恰为标量矩阵，故 $\mathcal T=0$ 当且仅当 $A=cI$（按原假设 $c\ne0$）。若两算子交换，则 $[A,B]$ 为标量矩阵，而其迹为零，故该标量为零。因此 (f) 的逆命题在复数域上也成立。
 
 \zAns{3.80} (a) 任意 $v$ 在给定基下展开，前 $s$ 项被消去，故所列像向量生成像空间。若它们有线性关系，相应原向量的线性组合落入核，可用前 $s$ 个基向量表示；由整组基无关可知所有系数为零。(b) 两空间维数分别为 $s,n-s$，故 $\dim\ker\mathcal A+\dim\operatorname{Im}\mathcal A=s+(n-s)=n$，这就是秩--零度定理。(c) 由原基按两部分分解即得。第一问否：取 $\mathcal A$ 的矩阵为 $E_{12}$，核和像都是 $\zSpan\{e_1\}$，交集非零。第二问也否：即使核非零，对于同一例，基 $(e_2,e_1+e_2)$ 的两个向量均不在核中。
 
@@ -3557,7 +3583,7 @@ $(I-\mathcal A-\mathcal B)^2=I-\mathcal A-\mathcal B+\mathcal A\mathcal B+\mathc
 
 \zAns{3.104} (a)--(c) 将各式展开，使用 $\mathcal A^2=\mathcal A$ 即得。(d) 直接相乘得到 $(I+\mathcal A)(I-\mathcal A/2)=I+\mathcal A/2-\mathcal A^2/2=I$，反序乘积相同，故 $(I+\mathcal A)^{-1}=I-\mathcal A/2$。这里使用实或复数域中 $2$ 可逆的条件。(e) 对任意 $x$，$\mathcal A(I-\mathcal A)x=0$；若 $\mathcal A x=0$，则 $x=(I-\mathcal A)x$，故两空间相等。(f) 每个 $x=\mathcal A x+(I-\mathcal A)x$；若 $x=\mathcal A y$ 且 $\mathcal A x=0$，则 $x=\mathcal A^2y=\mathcal A x=0$。(g) 若 $x=\mathcal A y$，则 $\mathcal A x=\mathcal A^2y=x$。(h) 由直和唯一分解定义 $\mathcal B(m+l)=m$，立即满足线性、幂等及指定核像；反之任一满足条件的幂等算子必在 $M$ 上恒等、在 $L$ 上为零，所以唯一。(i) 对特征向量作用幂等式得 $\lambda^2=\lambda$。(j) 分别取像、核的基并合并，利用 (g) 得对角表示。(k)--(m) 设该表示中 $1$ 的个数为 $r$，则秩为 $r$、$A-I$ 的秩为 $n-r$、迹为 $r$、$A+I$ 的对角元为 $r$ 个 $2$ 与 $n-r$ 个 $1$。直接得出全部公式。
 
-\zAns{3.105} (a) 若 $\mathcal A x=\lambda x$，则 $\mathcal A\mathcal Bx=\mathcal B\mathcal Ax=\lambda\mathcal Bx$。(b) 若 $y=\mathcal Ax$，则 $\mathcal By=\mathcal A\mathcal Bx$ 属于像；若 $\mathcal A x=0$，则 $\mathcal A\mathcal Bx=0$。(c) 复数域上 $\mathcal A$ 有非零特征空间 $V_\lambda$，根据 (a)，$\mathcal B$ 限制在此空间上仍为算子，故有特征向量，它也是 $\mathcal A$ 的特征向量。(d) 对 $n$ 归纳。取公共特征向量 $v$，两算子保持直线 $\zSpan\{v\}$，在商空间上诱导交换算子。归纳起点 $n=1$ 显然。令 $L=\zSpan\{v\}$，在 $V/L$ 中的诱导算子分别为 $\widehat{\mathcal A}(x+L)=\mathcal A x+L$、$\widehat{\mathcal B}(x+L)=\mathcal Bx+L$，因 $L$ 不变而良定义，并由原算子交换性知仍交换。由归纳选择商空间的公共上三角化基，将其提升为 $V$ 中的向量，并在首位加入 $v$，即得两者的公共上三角表示。\textbf{原书第180页证明修订：}任取 $L$ 的线性补空间并不保证它同时在两算子下不变，因此不能直接在该补空间上取两个限制算子。例如第3.96题的非平凡 Jordan 块就没有特征直线的不变补空间。商空间论证避免了这一漏洞。实数域上 (a)(b) 仍成立，(c)(d) 一般不成立，例如 $\mathcal A$ 为平面旋转九十度的算子，$\mathcal B=I$，$\mathcal A$ 无实特征向量。若两算子的特征多项式均在实数域分裂，则归纳仍可进行。
+\zAns{3.105} (a) 若 $\mathcal A x=\lambda x$，则 $\mathcal A\mathcal Bx=\mathcal B\mathcal Ax=\lambda\mathcal Bx$。(b) 若 $y=\mathcal Ax$，则 $\mathcal By=\mathcal A\mathcal Bx$ 属于像；若 $\mathcal A x=0$，则 $\mathcal A\mathcal Bx=0$。(c) 复数域上 $\mathcal A$ 有非零特征空间 $V_\lambda$，根据 (a)，$\mathcal B$ 限制在此空间上仍为算子，故有特征向量，它也是 $\mathcal A$ 的特征向量。(d) 对 $n$ 归纳。取公共特征向量 $v$，两算子保持直线 $\zSpan\{v\}$，在商空间上诱导交换算子。归纳起点 $n=1$ 显然。令 $L=\zSpan\{v\}$，在 $V/L$ 中的诱导算子分别为 $\widehat{\mathcal A}(x+L)=\mathcal A x+L$、$\widehat{\mathcal B}(x+L)=\mathcal Bx+L$，因 $L$ 不变而良定义，并由原算子交换性知仍交换。由归纳选择商空间的公共上三角化基，将其提升为 $V$ 中的向量，并在首位加入 $v$，即得两者的公共上三角表示。\textbf{原书第180页证明修订：}任取 $L$ 的线性补空间并不保证它同时在两算子下不变，因此不能直接在该补空间上取两个限制算子。例如\zRef{3.96}的非平凡 Jordan 块就没有特征直线的不变补空间。商空间论证避免了这一漏洞。实数域上 (a)(b) 仍成立，(c)(d) 一般不成立，例如 $\mathcal A$ 为平面旋转九十度的算子，$\mathcal B=I$，$\mathcal A$ 无实特征向量。若两算子的特征多项式均在实数域分裂，则归纳仍可进行。
 
 \zAns{3.106} (a) 求导的线性性给出结论。(b) $\mathcal D^n=0$，故其唯一特征值为 $0$，$I+\mathcal D$ 的唯一特征值为 $1$（代数重数均为 $n$）。原书第181页 (b) 仅给出 $0$，遗漏了 $I+\mathcal D$ 的特征值 $1$。(c) 在第一组基下，第一条上副对角线依次为 $1,2,\ldots,n-1$，其余元素为零。在第二组基下，第一条上副对角线全为 $1$，其余元素为零，因为 $(x^j/j!)'=x^{j-1}/(j-1)!$。(d) 当 $n\ge2$ 时 $\mathcal D\ne0$ 且幂零，若可对角化则对角元全零导致算子为零，矛盾；$n=1$ 时为零算子，可对角化，因为常数多项式的导数恒为零。原书第181页 (d) 的否定结论须限定 $n\ge2$；只有零特征值本身并不足以否定可对角化。
 
@@ -3581,7 +3607,7 @@ p_{\mathcal L}(t)=(p_A(t))^n.
 \]
 所以结论对所有正整数成立。
 
-\zAns{3.112} 考虑下降链 $\operatorname{Im}\mathcal A\supseteq\operatorname{Im}\mathcal A^2\supseteq\cdots$。有限维保证存在正整数 $k$ 使相邻两像维数相同，且由包含关系两像相等。此等式继续作用 $\mathcal A$ 后仍成立，因此从该处开始所有像相同。特别地 $\operatorname{Im}\mathcal A^{2k}=\operatorname{Im}\mathcal A^k$。对算子 $\mathcal A^k$ 使用第3.103题即得所需直和。这是有限维情形的 Fitting 分解；若 $\dim V=n\ge1$，可取 $k=n$，因为从 $\operatorname{Im}\mathcal A^0=V$ 开始，至多出现 $n$ 次严格维数下降，且一旦相邻两像相等便永久稳定。也可直接令 $u\in\operatorname{Im}\mathcal A^k\cap\ker\mathcal A^k$，写 $u=\mathcal A^kv$，得到 $\mathcal A^{2k}v=0$；稳定性及秩--零度定理给出 $\ker\mathcal A^{2k}=\ker\mathcal A^k$，故 $u=0$，结合维数公式即为直和。零维时取 $k=1$。
+\zAns{3.112} 考虑下降链 $\operatorname{Im}\mathcal A\supseteq\operatorname{Im}\mathcal A^2\supseteq\cdots$。有限维保证存在正整数 $k$ 使相邻两像维数相同，且由包含关系两像相等。此等式继续作用 $\mathcal A$ 后仍成立，因此从该处开始所有像相同。特别地 $\operatorname{Im}\mathcal A^{2k}=\operatorname{Im}\mathcal A^k$。对算子 $\mathcal A^k$ 使用\zRef{3.103}即得所需直和。这是有限维情形的 Fitting 分解；若 $\dim V=n\ge1$，可取 $k=n$，因为从 $\operatorname{Im}\mathcal A^0=V$ 开始，至多出现 $n$ 次严格维数下降，且一旦相邻两像相等便永久稳定。也可直接令 $u\in\operatorname{Im}\mathcal A^k\cap\ker\mathcal A^k$，写 $u=\mathcal A^kv$，得到 $\mathcal A^{2k}v=0$；稳定性及秩--零度定理给出 $\ker\mathcal A^{2k}=\ker\mathcal A^k$，故 $u=0$，结合维数公式即为直和。零维时取 $k=1$。
 
 \chapter{第4章提示与答案}
 % 原书第185--193页，PDF第204--212页；原书提示及独立解析。
@@ -3606,7 +3632,7 @@ p_{\mathcal L}(t)=(p_A(t))^n.
 
 \zAns{4.8} $(A+B)^*=A^*+B^*=A+B$；而 $(AB)^*=B^*A^*=BA$，故 $(AB)^*=AB$ 恰等价于 $AB=BA$。
 
-\zAns{4.9} 由第4.8题，$A,B$ 可交换。将空间分解为 $A$ 的正交特征空间直和，各特征空间在 $B$ 下不变，而 $B$ 的限制仍为 Hermitian 算子，可分别取标准正交特征基。合并得公共标准正交特征基。在该基下 $A=\operatorname{diag}(a_i)$、$B=\operatorname{diag}(b_i)$，所以乘积的特征值为 $a_i b_i$。这里 $a_i,b_i$ 必须来自同一个公共特征向量，而非任意两特征值的组合；例如 $A=B=\operatorname{diag}(1,2)$ 时，乘积的谱为 $\{1,4\}$，不包含 $1\cdot2$。
+\zAns{4.9} 由\zRef{4.8}，$A,B$ 可交换。将空间分解为 $A$ 的正交特征空间直和，各特征空间在 $B$ 下不变，而 $B$ 的限制仍为 Hermitian 算子，可分别取标准正交特征基。合并得公共标准正交特征基。在该基下 $A=\operatorname{diag}(a_i)$、$B=\operatorname{diag}(b_i)$，所以乘积的特征值为 $a_i b_i$。这里 $a_i,b_i$ 必须来自同一个公共特征向量，而非任意两特征值的组合；例如 $A=B=\operatorname{diag}(1,2)$ 时，乘积的谱为 $\{1,4\}$，不包含 $1\cdot2$。
 
 \zAns{4.10} (a) 令 $v=(1,2,1)^t$，则 $A=vv^t$、$A^2=6A$，所以 $A^3=36A$，因此 $X=6^{-2/3}A$ 满足 $X^3=6^{-2}36A=A$，且 $X$ 实对称。(b) 若 $X^3=B$，因 $B$ 幂零，对 $X$ 的任一特征值 $\lambda$，其三次幂 $\lambda^3$ 是 $B$ 的特征值，必为零。因此 $X$ 的特征多项式为 $t^3$，Cayley--Hamilton 定理给出 $X^3=0$，与 $B\ne0$ 矛盾。(c) 取 $X=E_{13}+E_{32}$，则 $X^2=E_{12}=B$。(d) 若 $X^2=C$，同理 $X$ 为二阶幂零矩阵，故 $X^2=0$，矛盾。(e) 取分块矩阵 $X=\begin{pmatrix}0&C\\I_2&0\end{pmatrix}$，直接相乘得 $X^2=D$。
 (f) \textbf{勘误：}对奇数 $k$，实对称矩阵经实正交对角化后，可逐个取实 $k$ 次根；对偶数 $k$，存在实对称 $k$ 次根当且仅当原矩阵半正定。必要性来自实对称根的实特征值取偶次幂非负，充分性来自谱分解。反例为 $Y=-I$、$k=2$。原书第188页的实数根式 $\lambda_i^{1/k}$ 只有在 $k$ 为奇数或 $\lambda_i\ge0$ 时才保证为实数。
@@ -3619,14 +3645,14 @@ p_{\mathcal L}(t)=(p_A(t))^n.
 
 \zAns{4.13} 设 $S$ 为该主子矩阵对应的二维坐标子空间。$a,b$ 分别是 $A$ 的 Rayleigh 商在 $S$ 中单位向量上的最小、最大值，故 $\lambda_1\le a$、$b\le\lambda_3$。令 $u_i$ 为 $A$ 的标准正交特征向量。由于 $S$ 与 $\zSpan\{u_1,u_2\}$ 都为二维子空间，二者交集至少一维，取其中单位向量 $x$，有 $a\le x^*Ax\le\lambda_2$。同理，取 $S\cap\zSpan\{u_2,u_3\}$ 中的单位向量 $y$，得 $\lambda_2\le y^*Ay\le b$。于是完整交错不等式成立。这一变分证明即使特征值重合也有效，而且不需要除以可能为零的 $t-\lambda_i$；原书第189页的有理函数证明在主子矩阵与原矩阵有公共特征值时需单独处理。
 
-\zAns{4.14} 设 $H$ 为 $m$ 阶主子矩阵。对任意单位向量 $y\in\zC^m$，嵌入 $x=(y,0)^t$，则 $x$ 为单位向量且 $x^*Ax=y^*Hy$。应用第4.4题得到 $A$ 的最小、最大特征值对所有此类二次型的下、上界；取 $H$ 对应最小、最大特征值的单位特征向量即得结论。取 $x=e_i$ 得关于主对角元的不等式。
+\zAns{4.14} 设 $H$ 为 $m$ 阶主子矩阵。对任意单位向量 $y\in\zC^m$，嵌入 $x=(y,0)^t$，则 $x$ 为单位向量且 $x^*Ax=y^*Hy$。应用\zRef{4.4}得到 $A$ 的最小、最大特征值对所有此类二次型的下、上界；取 $H$ 对应最小、最大特征值的单位特征向量即得结论。取 $x=e_i$ 得关于主对角元的不等式。
 
 \zAns{4.15} (a) 对 $A=\operatorname{diag}(1,-1)$，两量为 $2,0$；对 $A=I_2$，两量为 $2,4$。(b) 因 $(AB)^*=BA$，有 $\overline{\operatorname{tr}((AB)^k)}=\operatorname{tr}((BA)^k)=\operatorname{tr}((AB)^k)$。(c) 记 $D=AB-BA$，则 $D^*=-D$，展开并用迹的循环性得到
 \[
 \operatorname{tr}(A^2B^2)-\operatorname{tr}((AB)^2)
 =\tfrac12\operatorname{tr}(D^*D)=\tfrac12\|D\|_F^2.
 \]
-具体地，展开 $D^*D=(BA-AB)(AB-BA)=BA^2B-BABA-ABAB+AB^2A$，取迹后首尾各为 $\operatorname{tr}(A^2B^2)$，中间各为 $-\operatorname{tr}((AB)^2)$。故取等恰为 $D=0$。(d) Hermitian 矩阵空间上的实内积 $\langle A,B\rangle=\operatorname{tr}(AB)$ 满足 Cauchy--Schwarz 不等式，且 $\langle A,A\rangle=\operatorname{tr}(A^2)$；取等恰为二者实线性相关，包含零矩阵情形。末问为否，第4.2题 (m) 的两个实对称矩阵给出特征值 $\pm i$ 的乘积，其迹为零。
+具体地，展开 $D^*D=(BA-AB)(AB-BA)=BA^2B-BABA-ABAB+AB^2A$，取迹后首尾各为 $\operatorname{tr}(A^2B^2)$，中间各为 $-\operatorname{tr}((AB)^2)$。故取等恰为 $D=0$。(d) Hermitian 矩阵空间上的实内积 $\langle A,B\rangle=\operatorname{tr}(AB)$ 满足 Cauchy--Schwarz 不等式，且 $\langle A,A\rangle=\operatorname{tr}(A^2)$；取等恰为二者实线性相关，包含零矩阵情形。末问为否，\zRef{4.2} (m) 的两个实对称矩阵给出特征值 $\pm i$ 的乘积，其迹为零。
 
 \zAns{4.16} 设 $r\ge1$。由谱定理，$A=U_r\Lambda U_r^*$，其中 $U_r$ 为 $n\times r$ 矩阵，列为对应非零特征值的标准正交特征向量，$\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_r)$ 可逆且为实对角矩阵。任取包含 $r$ 个指标的集合 $S$，令 $V$ 为 $U_r$ 的相应行构成的方阵，则
 \[
@@ -3665,9 +3691,9 @@ AB+BA=S^2-A^2-B^2\ge S^2-S
 
 \zAns{4.23} 取特征向量 $x\ne0$，选 $i$ 使 $|x_i|$ 最大。由 $(\lambda-1)x_i=\sum_{j\ne i}a_{ij}x_j$，得到 $|\lambda-1|\le\sum_{j\ne i}|a_{ij}|\le1$。因 $\lambda$ 实，故 $\lambda\in[0,2]$，同时证明 (a)(b)。(c) 行列式为非负特征值的乘积，而其和等于迹 $n$。由算术--几何平均不等式，$0\le\det A=\prod_i\lambda_i\le(\sum_i\lambda_i/n)^n=1$。上界取等当且仅当全部特征值均为 $1$，由 Hermitian 矩阵谱定理等价于 $A=I$；下界取等恰为 $A$ 奇异。
 
-\zAns{4.24} 取 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$。两个一阶主子式及二阶行列式均为 $1$，两个特征值均为 $1$，然而 $A^*\ne A$。例如取 $x=(1,i)^t$，得到 $x^*Ax=2+i$，并非非负实数，所以 $A$ 不半正定。这说明第4.18题的 Hermitian 假设不可删除。
+\zAns{4.24} 取 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$。两个一阶主子式及二阶行列式均为 $1$，两个特征值均为 $1$，然而 $A^*\ne A$。例如取 $x=(1,i)^t$，得到 $x^*Ax=2+i$，并非非负实数，所以 $A$ 不半正定。这说明\zRef{4.18}的 Hermitian 假设不可删除。
 
-\zAns{4.25} 第一问在 $n\ge2$ 时可以，例如 $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$（高阶时可添零块），对每个实向量二次型均为零。第二问不可能，因为非负实数必为实数，由第4.1题 (c) 蕴含 (a)，$A$ 必为 Hermitian 矩阵。$n=1$ 时即使只测试实向量也会迫使唯一元素为非负实数。
+\zAns{4.25} 第一问在 $n\ge2$ 时可以，例如 $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$（高阶时可添零块），对每个实向量二次型均为零。第二问不可能，因为非负实数必为实数，由\zRef{4.1} (c) 蕴含 (a)，$A$ 必为 Hermitian 矩阵。$n=1$ 时即使只测试实向量也会迫使唯一元素为非负实数。
 
 \zAns{4.26} (a) 取 $e_i$ 得 $a_{ii}\ge0$；(b) 每个二阶主子矩阵半正定，其行列式非负，故 $|a_{ij}|^2\le a_{ii}a_{jj}$。若 $a_{ii}=0$，该不等式迫使所有 $a_{ij}=0$，由 Hermitian 性对应列也为零。并有 $|a_{ij}|\le\max(a_{ii},a_{jj})$。(c) 由谱分解，$\lambda_{\max}I-A$ 的特征值为 $\lambda_{\max}-\lambda_i\ge0$。(d) 取奇异主子矩阵的非零核向量，补零得到非零 $x$，则 $x^*Ax=0$。注意仅从补零不能直接断言 $Ax=0$；由 $x^*Ax=\|A^{1/2}x\|^2$ 可知 $A^{1/2}x=0$，进而 $Ax=0$，故 $A$ 奇异。原书第193页从主子矩阵的核向量补零后直接断言 $Ax=0$，须使用上述半正定性；对一般 Hermitian 矩阵，该断言错误，例如 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ 的一阶主子矩阵为零，但整个矩阵可逆。(e) 写 $A=U^*\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0,\ldots,0)U$，其中前 $r$ 项均为正。取 $P=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_r},1,\ldots,1)U$ 即可。可取酉矩阵当且仅当所有非零特征值均为 $1$，即 $A^2=A$。必要性是酉合同同时为酉相似，保持全部特征值；充分性由谱分解直接取 $P=U$ 得到。(f) 因 $A$ Hermitian，$A^t=\bar A$；并有 $x^*\bar A x=\overline{(\bar x)^*A\bar x}\ge0$，故二者半正定。
 
@@ -3688,7 +3714,7 @@ x^*y+y^*x-y^*Ay=x^*A^{-1}x-(y-A^{-1}x)^*A(y-A^{-1}x).
 \[
 0=x^*BABx=\|A^{1/2}Bx\|^2.
 \]
-故 $A^{1/2}Bx=0$，左乘 $A^{1/2}$ 得 $ABx=0$，即 $y=0$。取 $B=I$ 即得特例。此结论不要求 $A,B$ 可逆。由第3.103题，还可得 $r((AB)^2)=r(AB)$，即 $AB$ 在零特征值处的 Jordan 块全部为一阶。
+故 $A^{1/2}Bx=0$，左乘 $A^{1/2}$ 得 $ABx=0$，即 $y=0$。取 $B=I$ 即得特例。此结论不要求 $A,B$ 可逆。由\zRef{3.103}，还可得 $r((AB)^2)=r(AB)$，即 $AB$ 在零特征值处的 Jordan 块全部为一阶。
 
 \zAns{4.30} (a) 由谱定理写 $A=U\operatorname{diag}(\lambda_i)U^*$，其中 $\lambda_i\ge0$。取 $B=U\operatorname{diag}(\sqrt{\lambda_i})U^*$，即有 $B\ge0,B^2=A$。若另有 $C\ge0,C^2=A$，则 $CA=AC$，故 $C$ 保持 $A$ 的各特征空间。在属于 $\lambda$ 的空间上，$C$ 的限制为半正定且平方为 $\lambda I$，其每个特征值只能为 $\sqrt{\lambda}$，由谱定理该限制就是 $\sqrt{\lambda}I$。故 $C=B$。
 (b) 任一复正规矩阵可以酉对角化，对各复特征值选择平方根即可得到一个正规平方根，但一般不唯一，且未必半正定。存在半正定平方根当且仅当原矩阵本身半正定。
@@ -3744,7 +3770,7 @@ $\det(A+B)=\det A\prod_i(1+\lambda_i(H))\ge\det A$，取等恰为 $H=0$。
 
 \zAns{4.36} 令 $H=B^{-1/2}AB^{-1/2}$，则 $H\ge I$，全部特征值为不小于 $1$ 的实数。故 $\det A=\det B\det H\ge\det B$。等号要求 $H$ 的每个特征值均为 $1$，由 $H$ 为 Hermitian 得 $H=I$，等价于 $A=B$。又 $\det(A-\lambda B)=\det B\det(H-\lambda I)$，条件意味着 $\lambda$ 为 $H$ 的特征值，因此 $\lambda\ge1$。
 
-\zAns{4.37} (a) 对任意 $x$，$(Cx)^*(A-B)(Cx)\ge0$。(b) 两个半正定差矩阵之和仍半正定。(c) $\operatorname{tr}(A-B)\ge0$。(d) 由最大特征值的 Rayleigh 商变分公式及逐向量比较。(e) 若 $B$ 奇异则右端为零，否则应用第4.36题。(f) 若 $Ax=0$，则 $0\le x^*Bx\le x^*Ax=0$，由半正定性得 $Bx=0$。所以 $\ker A\subseteq\ker B$，秩不等式成立。(g) $H=B^{-1/2}AB^{-1/2}\ge I$，所以 $H^{-1}\le I$，合同变换得到 $A^{-1}\le B^{-1}$。
+\zAns{4.37} (a) 对任意 $x$，$(Cx)^*(A-B)(Cx)\ge0$。(b) 两个半正定差矩阵之和仍半正定。(c) $\operatorname{tr}(A-B)\ge0$。(d) 由最大特征值的 Rayleigh 商变分公式及逐向量比较。(e) 若 $B$ 奇异则右端为零，否则应用\zRef{4.36}。(f) 若 $Ax=0$，则 $0\le x^*Bx\le x^*Ax=0$，由半正定性得 $Bx=0$。所以 $\ker A\subseteq\ker B$，秩不等式成立。(g) $H=B^{-1/2}AB^{-1/2}\ge I$，所以 $H^{-1}\le I$，合同变换得到 $A^{-1}\le B^{-1}$。
 (h) 令 $S=A^{1/2},T=B^{1/2}$。若 $S-T$ 有负特征值 $d$，取单位特征向量 $x$。由 $(S-T)x=dx$ 及 Hermitian 性，
 \[
 x^*(S^2-T^2)x=\|Sx\|^2-\|Tx\|^2
@@ -3755,7 +3781,7 @@ x^*(S^2-T^2)x=\|Sx\|^2-\|Tx\|^2
 
 \zAns{4.38} (a) 具体地，$A^{-1/2}(AB)A^{1/2}=A^{1/2}BA^{1/2}$，且 $A^{1/2}(A^{-1}B)A^{-1/2}=A^{-1/2}BA^{-1/2}$，两右端均为 Hermitian 矩阵，故两左端所对应的原矩阵均具有实谱。(b) $A+B\ge0$ 等价于 $I+A^{-1/2}BA^{-1/2}\ge0$；由 (a) 和谱定理即得。(c) $AB$ 相似于 Hermitian 矩阵，故可对角化，秩等于非零特征值的个数。仅半正定时一般不成立：取 $A=E_{11}$、$B=E_{12}+E_{21}$，则 $AB=E_{12}$ 的秩为 $1$，但特征值全为零。
 
-\zAns{4.39} (a) 取 $A=\operatorname{diag}(1,-1)$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，则 $AB=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 的特征值为 $\pm i$。(b) 若 $A\ge0$，由等阶乘积 $XY,YX$ 的特征多项式相同，$AB=A^{1/2}(A^{1/2}B)$ 与 $A^{1/2}BA^{1/2}$ 具有相同特征值，后者 Hermitian。若 $B\ge0$，交换顺序同理。(c) 若 $A>0$，上述两个矩阵通过 $A^{1/2}$ 相似，故 $AB$ 可对角化；若 $B>0$，同理可证明 $AB$ 相似于 $B^{1/2}AB^{1/2}$。(d) 第4.38题的 $AB=E_{12}$ 是非零幂零矩阵，不能对角化。
+\zAns{4.39} (a) 取 $A=\operatorname{diag}(1,-1)$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，则 $AB=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 的特征值为 $\pm i$。(b) 若 $A\ge0$，由等阶乘积 $XY,YX$ 的特征多项式相同，$AB=A^{1/2}(A^{1/2}B)$ 与 $A^{1/2}BA^{1/2}$ 具有相同特征值，后者 Hermitian。若 $B\ge0$，交换顺序同理。(c) 若 $A>0$，上述两个矩阵通过 $A^{1/2}$ 相似，故 $AB$ 可对角化；若 $B>0$，同理可证明 $AB$ 相似于 $B^{1/2}AB^{1/2}$。(d) \zRef{4.38}的 $AB=E_{12}$ 是非零幂零矩阵，不能对角化。
 
 \zAns{4.40} 记 $H=(A+A^*)/2$、$K=(A-A^*)/2$，则 $H^*=H,K^*=-K$。对任意单位向量 $x$，有
 $x^*Hx=\operatorname{Re}(x^*Ax)\le |x^*Ax|\le\|Ax\|_2\le\sigma_{\max}(A)$，取最大值得第一式。又
@@ -3788,7 +3814,7 @@ C=\begin{pmatrix}1&-2\\-2&5\end{pmatrix}.
 \[
 (A+B)^2=(A-B)^2+2(AB+BA),
 \]
-所以 $C$ 与 $(A+B)^2$ 交换。因 $A+B\ge0$，由第4.44题可知 $C$ 与 $A+B$ 交换。结合已知的 $A-B$，对两式相加或相减并除以 $2$，便得结论。
+所以 $C$ 与 $(A+B)^2$ 交换。因 $A+B\ge0$，由\zRef{4.44}可知 $C$ 与 $A+B$ 交换。结合已知的 $A-B$，对两式相加或相减并除以 $2$，便得结论。
 
 \zAns{4.46} 取非零特征向量 $x$ 使 $Bx=\lambda x$，则
 \[
@@ -3801,7 +3827,7 @@ C=\begin{pmatrix}1&-2\\-2&5\end{pmatrix}.
 P^*\begin{pmatrix}A&B\\B^*&C\end{pmatrix}P
 =\begin{pmatrix}A&0\\0&C-B^*A^{-1}B\end{pmatrix}>0.
 \]
-所以 Schur 补正定。事实上，在 $A>0$ 的前提下，该结论也是原分块矩阵正定的充分条件，因为 $P$ 可逆，逆合同保持正定性。同理，在 $A>0$ 的前提下，原分块矩阵半正定当且仅当 Schur 补半正定；这也给出第4.56题所需的半正定版本。
+所以 Schur 补正定。事实上，在 $A>0$ 的前提下，该结论也是原分块矩阵正定的充分条件，因为 $P$ 可逆，逆合同保持正定性。同理，在 $A>0$ 的前提下，原分块矩阵半正定当且仅当 Schur 补半正定；这也给出\zRef{4.56}所需的半正定版本。
 
 \zAns{4.48} 令 $P=\begin{pmatrix}I\\I\end{pmatrix}$，则
 \[
@@ -3815,7 +3841,7 @@ P^*\begin{pmatrix}A&B\\B^*&C\end{pmatrix}P=A+B+B^*+C.
 $U^*\begin{pmatrix}A&B\\B&A\end{pmatrix}U=\operatorname{diag}(A+B,A-B)$。
 这里 $U^*U=I_{2n}$，且 $U=U^*$。酉相似保持半正定性，分块对角矩阵半正定当且仅当其各对角块半正定，故得等价关系。
 
-\zAns{4.51} 逐项复共轭保持 Hermitian 半正定性，故前两条件等价。记实分块矩阵为 $M$。由第3.54题的酉分块变换，$M$ 酉相似于 $\operatorname{diag}(A+iB,A-iB)$（取 $U=2^{-1/2}\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$）。因此分块矩阵半正定当且仅当两个复块均半正定。逐块验证：$M\binom{I}{-iI}=\binom{I}{-iI}(A+iB)$，$M\binom{I}{iI}=\binom{I}{iI}(A-iB)$，故上述相似公式确实成立。这里半正定性本身也保证 $A^t=A,B^t=-B$，无需预先假设。
+\zAns{4.51} 逐项复共轭保持 Hermitian 半正定性，故前两条件等价。记实分块矩阵为 $M$。由\zRef{3.54}的酉分块变换，$M$ 酉相似于 $\operatorname{diag}(A+iB,A-iB)$（取 $U=2^{-1/2}\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$）。因此分块矩阵半正定当且仅当两个复块均半正定。逐块验证：$M\binom{I}{-iI}=\binom{I}{-iI}(A+iB)$，$M\binom{I}{iI}=\binom{I}{iI}(A-iB)$，故上述相似公式确实成立。这里半正定性本身也保证 $A^t=A,B^t=-B$，无需预先假设。
 
 \zAns{4.52} 取酉矩阵 $U$ 使 $U^*AU=\operatorname{diag}(\lambda_i)$，于是 $U^*A^{-1}U=\operatorname{diag}(\lambda_i^{-1})$。以 $\operatorname{diag}(U,U)$ 作酉相似，再将对应坐标配对重排，得到 $n$ 个二阶块 $\begin{pmatrix}\lambda_i&1\\1&\lambda_i^{-1}\end{pmatrix}$ 的直和。每块行列式为零、迹为 $\lambda_i+\lambda_i^{-1}>0$。所以全部特征值为 $n$ 个零及 $\lambda_i+\lambda_i^{-1}$（$i=1,\ldots,n$）。若 $Au_i=\lambda_i u_i$，则 $\binom{u_i}{-\lambda_i u_i}$ 与 $\binom{\lambda_i u_i}{u_i}$ 分别为零特征值及 $\lambda_i+\lambda_i^{-1}$ 的特征向量；这些向量给出完整特征基。
 
@@ -3840,8 +3866,8 @@ A^2-B^2=\tfrac12[(A+B)(A-B)+(A-B)(A+B)].
 
 % 原书第204页起，PDF第223页起；中文整理与独立证明。
 \zAns{4.56} (a) 取半正定平方根 $S=A^{1/2}$，记其列为 $s_i$，于是 $a_{ij}=s_i^*s_j$。若列相关则 $\det A=0$，等号当且仅当某列为零（即某个 $a_{ii}=0$）。若列无关，Gram--Schmidt 正交化可写为 $S=QR$，其中 $Q$ 酉、$R$ 上三角且 $r_{ii}=\|\widetilde s_i\|>0$。故 $\det A=|\det S|^2=\prod_i\|\widetilde s_i\|^2\le\prod_i\|s_i\|^2$，其中 $\widetilde s_i$ 为逐步剔除先前列空间投影后的向量。取等恰为各列两两正交，即 $A$ 为对角矩阵。
-(b) 若 $B$ 或 $D$ 奇异，则取该块的非零核向量，补零构成全空间向量 $x$，满足 $x^*Ax=0$；半正定性推出 $Ax=0$，故等号成立。否则 $B,D>0$。Schur 补 $S=D-C^*B^{-1}C\ge0$，且 $\det A=\det B\det S\le\det B\det D$。由第4.35题 (c) 的严格性，等号当且仅当 $C^*B^{-1}C=0$，即 $C=0$。
-(c) 若 $B,D$ 中有奇异块，前述核向量论证给出 $C$ 或 $C^*$ 有非零核，因此 $\det(C^*C)=0$，等号成立。若均正定，$C^*B^{-1}C\le D$，取行列式并乘 $\det B$ 即得。等号时左端必须正，故 $C$ 可逆，$C^*B^{-1}C>0$；用第4.35题 (c) 得 $D=C^*B^{-1}C$，逆向显然。原书第205页直接由非零半正定差推出行列式严格增大，须先确认被加矩阵正定；本证明先由等号推出 $C$ 可逆，避免这一缺口。所列二阶矩阵的非负对角元及行列式非负等价于半正定。不同尺寸时 $\det C$ 可能无定义，$\det(C^*C)\le\det B\det D$ 也非普遍成立：取 $B=\operatorname{diag}(1,0),C=(1,0)^t,D=(1)$，原分块半正定，而左端为 $1$、右端为 $0$。
+(b) 若 $B$ 或 $D$ 奇异，则取该块的非零核向量，补零构成全空间向量 $x$，满足 $x^*Ax=0$；半正定性推出 $Ax=0$，故等号成立。否则 $B,D>0$。Schur 补 $S=D-C^*B^{-1}C\ge0$，且 $\det A=\det B\det S\le\det B\det D$。由\zRef{4.35} (c) 的严格性，等号当且仅当 $C^*B^{-1}C=0$，即 $C=0$。
+(c) 若 $B,D$ 中有奇异块，前述核向量论证给出 $C$ 或 $C^*$ 有非零核，因此 $\det(C^*C)=0$，等号成立。若均正定，$C^*B^{-1}C\le D$，取行列式并乘 $\det B$ 即得。等号时左端必须正，故 $C$ 可逆，$C^*B^{-1}C>0$；用\zRef{4.35} (c) 得 $D=C^*B^{-1}C$，逆向显然。原书第205页直接由非零半正定差推出行列式严格增大，须先确认被加矩阵正定；本证明先由等号推出 $C$ 可逆，避免这一缺口。所列二阶矩阵的非负对角元及行列式非负等价于半正定。不同尺寸时 $\det C$ 可能无定义，$\det(C^*C)\le\det B\det D$ 也非普遍成立：取 $B=\operatorname{diag}(1,0),C=(1,0)^t,D=(1)$，原分块半正定，而左端为 $1$、右端为 $0$。
 (d) 对 Gram 矩阵 $E^*E$ 应用 (a)。
 (e) 重排列不改变 Gram 矩阵的行列式，再对 $\begin{pmatrix}G^*G&G^*H\\H^*G&H^*H\end{pmatrix}$ 应用 (b)。
 (f) 构造半正定 Gram 矩阵
@@ -3854,7 +3880,7 @@ A^2-B^2=\tfrac12[(A+B)(A-B)+(A-B)(A+B)].
 
 \zAns{4.57} 若 $\lambda$ 是 $A$ 的特征值，则 $\lambda^2$ 是 $A^2$ 的特征值，因 $A^2\ge0$，有 $\lambda^2\in[0,\infty)$，故 $\lambda\in\zR$。逆命题一般不成立。例如 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 的特征值均为 $1$，但 $A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ 非 Hermitian，因而不半正定。
 
-\zAns{4.58} (a) $H^*=H$ 给出 $A^t=A,B^t=-B$。对实向量 $x$，$x^tBx=0$，故 $x^tAx=x^*Hx\ge0$，于是实对称矩阵 $A$ 半正定：任意复向量 $z=u+iv$（$u,v$ 实）满足 $z^*Az=u^tAu+v^tAv\ge0$，其中虚部由对称性消去。(b) 对 $s\ne t$ 的二阶主子矩阵取非负行列式；$s=t$ 时因 $b_{ss}=0$ 而恒取等。(c) 取实正交矩阵 $U$ 使 $U^tAU=\operatorname{diag}(\alpha_i)$。反对称矩阵 $U^tBU$ 的对角元均为零，因此 $U^tHU$ 的主对角元为 $\alpha_i$。由第4.56题 (a)，$\det H\le\prod_i\alpha_i=\det A$。取等当且仅当 $B=0$ 或某个 $\alpha_i=0$（即 $A$ 奇异）。(d) 因 $0\le\det H\le\det A$ 即得。逆向否：取 $H=\begin{pmatrix}1&i\\-i&1\end{pmatrix}$，则 $H\ge0$ 且奇异，而 $A=I$ 可逆。
+\zAns{4.58} (a) $H^*=H$ 给出 $A^t=A,B^t=-B$。对实向量 $x$，$x^tBx=0$，故 $x^tAx=x^*Hx\ge0$，于是实对称矩阵 $A$ 半正定：任意复向量 $z=u+iv$（$u,v$ 实）满足 $z^*Az=u^tAu+v^tAv\ge0$，其中虚部由对称性消去。(b) 对 $s\ne t$ 的二阶主子矩阵取非负行列式；$s=t$ 时因 $b_{ss}=0$ 而恒取等。(c) 取实正交矩阵 $U$ 使 $U^tAU=\operatorname{diag}(\alpha_i)$。反对称矩阵 $U^tBU$ 的对角元均为零，因此 $U^tHU$ 的主对角元为 $\alpha_i$。由\zRef{4.56} (a)，$\det H\le\prod_i\alpha_i=\det A$。取等当且仅当 $B=0$ 或某个 $\alpha_i=0$（即 $A$ 奇异）。(d) 因 $0\le\det H\le\det A$ 即得。逆向否：取 $H=\begin{pmatrix}1&i\\-i&1\end{pmatrix}$，则 $H\ge0$ 且奇异，而 $A=I$ 可逆。
 若仅假设 $H$ Hermitian，则仍有 $A^t=A,B^t=-B$，但 $A\ge0$ 未必成立（取 $H=-I$）。(b)(d) 可由 $A=0,B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 反驳；(c) 可取 $A=-I_3$、$B=\operatorname{diag}(\begin{pmatrix}0&1\\-1&0\end{pmatrix},0)$，此时 $\det H=0>-1=\det A$。
 
 \zAns{4.59} 取奇异值分解 $A=U\Sigma V^*$。(a) 方阵情形下 $A^*A=V\Sigma^2V^*$、$AA^*=U\Sigma^2U^*$，故以 $UV^*$ 酉共轭实现相似。(b) 取 $H=U\Sigma U^*$、$P=UV^*$，即为极分解。(c) 令 $R$ 为 $m\times n$ 矩形对角矩阵，在正奇异值 $\sigma_i$ 对应位置置入 $\sigma_i^{-1}$，其余为零。则 $\Sigma\Sigma^*R=\Sigma$，取 $Q=URV^*$ 即有 $AA^*Q=U\Sigma\Sigma^*RV^*=A$。这里 $U$ 为 $m$ 阶、$V$ 为 $n$ 阶，$\Sigma,R$ 均为 $m\times n$ 矩阵，故 $Q$ 的尺寸为 $m\times n$；该构造适用于任意秩，包括零矩阵。
@@ -3870,7 +3896,7 @@ A^2-B^2=\tfrac12[(A+B)(A-B)+(A-B)(A+B)].
 \]
 前两组的平方分别为 $(E_{22},E_{11})$、$(I_2,I_2)$；第三组利用 $J_2^2=2J_2$ 得平方为 $(J_2,2E_{11})$，恰与相应的 $A^*A,AA^*$ 一致。三个候选矩阵对均半正定，故由唯一性确认为所求。
 
-\zAns{4.61} 第一个矩阵等于 $(A,B)^*(A,B)$，故半正定。对其应用第4.56题 (c)，得到第二个标量分块矩阵半正定。第三式一般不成立：取 $A=E_{11},B=E_{12}$，则对角块为 $E_{11},E_{22}$，上右块为 $E_{21}$，下左块为 $E_{12}$。对应于第一块第二坐标和第二块第一坐标的主子矩阵为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，故非半正定。第四式恒成立，因为 $\det(B^*A)=\overline{\det(A^*B)}$，两个对角元为非负实数，所以它是第二个标量分块矩阵的逐项复共轭，而复共轭保持半正定性。结论包括 $m<n$ 的情形，此时四个 $n$ 阶行列式均为零。
+\zAns{4.61} 第一个矩阵等于 $(A,B)^*(A,B)$，故半正定。对其应用\zRef{4.56} (c)，得到第二个标量分块矩阵半正定。第三式一般不成立：取 $A=E_{11},B=E_{12}$，则对角块为 $E_{11},E_{22}$，上右块为 $E_{21}$，下左块为 $E_{12}$。对应于第一块第二坐标和第二块第一坐标的主子矩阵为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，故非半正定。第四式恒成立，因为 $\det(B^*A)=\overline{\det(A^*B)}$，两个对角元为非负实数，所以它是第二个标量分块矩阵的逐项复共轭，而复共轭保持半正定性。结论包括 $m<n$ 的情形，此时四个 $n$ 阶行列式均为零。
 
 \zAns{4.62} \textbf{原书第91页命题勘误：}充分性成立，但必要性即使在一阶情形也不成立。取 $A=((1+i)/2)$，则 $(A+A^*)/2=AA^*=(1/2)$，但 $r=1$ 时右端只能是 $(1)$。
 正确分类为
@@ -3897,7 +3923,7 @@ A=U\operatorname{diag}\left(\frac{1+e^{i\theta_j}}2\right)U^*.
 % 原书第208--212页，中文整理及独立证明。
 \zAns{4.66} 展开 $AA^*=\sum_i A_iA_i^*$、$BB^*=\sum_j B_jB_j^*$，利用 $(A_iA_i^*)\circ(B_jB_j^*)=(A_i\circ B_j)(A_i\circ B_j)^*$。其中第 $(s,t)$ 元为 $a_{si}\overline{a_{ti}}b_{sj}\overline{b_{tj}}$，与右端对应元素完全一致。双重求和中 $i=j$ 部分正是 $(A\circ B)(A\circ B)^*$，其余各项均半正定。又 $(A\circ B)^*=A^*\circ B^*$，故结论成立。若 $A,B\ge0$，则 $A^*=A,B^*=B$，代入即得特例。
 
-\zAns{4.67} 令 $M=\begin{pmatrix}A&A^{1/2}\\A^{1/2}&I\end{pmatrix}$、$N=\begin{pmatrix}I&B^{1/2}\\B^{1/2}&B\end{pmatrix}$。二者为 Gram 矩阵，均半正定。由 Schur 乘积定理，$M\circ N=\begin{pmatrix}I&X\\X&I\end{pmatrix}\ge0$，其中 $X=A^{1/2}\circ B^{1/2}$。由第4.50题，$I-X\ge0$。另一方面，$A^{1/2},B^{1/2}\ge0$，由 Schur 乘积定理得 $X\ge0$，所以实际上 $0\le X\le I$。
+\zAns{4.67} 令 $M=\begin{pmatrix}A&A^{1/2}\\A^{1/2}&I\end{pmatrix}$、$N=\begin{pmatrix}I&B^{1/2}\\B^{1/2}&B\end{pmatrix}$。二者为 Gram 矩阵，均半正定。由 Schur 乘积定理，$M\circ N=\begin{pmatrix}I&X\\X&I\end{pmatrix}\ge0$，其中 $X=A^{1/2}\circ B^{1/2}$。由\zRef{4.50}，$I-X\ge0$。另一方面，$A^{1/2},B^{1/2}\ge0$，由 Schur 乘积定理得 $X\ge0$，所以实际上 $0\le X\le I$。
 
 \zAns{4.68} (a) 若 $A>0$，Schur 补公式给出行列式为 $-\det A\,x^*A^{-1}x$，符号结论立即成立。若 $A$ 奇异，以 $A+\varepsilon I$ 代替。对每个 $\varepsilon>0$，行列式为 $-\det(A+\varepsilon I)x^*(A+\varepsilon I)^{-1}x\le0$；由行列式对矩阵元素的连续性，令 $\varepsilon\downarrow0$ 即得。原书第208页在正则化公式中仍写 $A^{-1}$，应改为 $(A+\varepsilon I)^{-1}$。(b) 原题须补充 $x\ne0$，否则矩阵奇异。记 $\delta=x^*A^{-1}x>0$，则逆为
 \[
@@ -3919,7 +3945,7 @@ $\begin{pmatrix}CD^{-1/2}\\D^{1/2}\end{pmatrix}\begin{pmatrix}D^{-1/2}C^*&D^{1/2
 
 \zAns{4.70} $G(x,x)^t=2(x,x)^t$，$G(x,-x)^t=0$，两个对应子空间均为 $n$ 维且直和为全空间。两个特征子空间的标准正交基分别为 $2^{-1/2}\binom{e_i}{e_i}$ 与 $2^{-1/2}\binom{e_i}{-e_i}$（$1\le i\le n$）。故 $2,0$ 各有 $n$ 重，且 $r(G)=n$。
 
-\zAns{4.71} (a) 对 $(A-I)^2\ge0$ 作 $A^{-1/2}$ 合同，得到 $A^{-1/2}(A-I)^2A^{-1/2}=A-2I+A^{-1}\ge0$。等号当且仅当 $A=I$。原书第210页文字所写左右乘 $A^{-1}$ 不准确，应左右乘 $A^{-1/2}$。(b) 对阶数归纳，一阶恒等。写 $A=\begin{pmatrix}a&b^*\\b&D\end{pmatrix}$、$A^{-1}=\begin{pmatrix}u&v^*\\v&W\end{pmatrix}$。由第4.69题 $W^{-1}=D-bb^*/a$，故 $A=\operatorname{diag}(0,W^{-1})+a^{-1}zz^*$，其中 $z=(a,b^t)^t$。将第4.69题 (b) 应用于 $A^{-1}$，得 $A^{-1}\ge\operatorname{diag}(a^{-1},0)$。由 Schur 乘积定理，
+\zAns{4.71} (a) 对 $(A-I)^2\ge0$ 作 $A^{-1/2}$ 合同，得到 $A^{-1/2}(A-I)^2A^{-1/2}=A-2I+A^{-1}\ge0$。等号当且仅当 $A=I$。原书第210页文字所写左右乘 $A^{-1}$ 不准确，应左右乘 $A^{-1/2}$。(b) 对阶数归纳，一阶恒等。写 $A=\begin{pmatrix}a&b^*\\b&D\end{pmatrix}$、$A^{-1}=\begin{pmatrix}u&v^*\\v&W\end{pmatrix}$。由\zRef{4.69} $W^{-1}=D-bb^*/a$，故 $A=\operatorname{diag}(0,W^{-1})+a^{-1}zz^*$，其中 $z=(a,b^t)^t$。将\zRef{4.69} (b) 应用于 $A^{-1}$，得 $A^{-1}\ge\operatorname{diag}(a^{-1},0)$。由 Schur 乘积定理，
 \[
 A\circ A^{-1}\ge \operatorname{diag}(0,W^{-1}\circ W)+a^{-1}zz^*\circ\operatorname{diag}(a^{-1},0)\ge I.
 \]
@@ -3938,7 +3964,7 @@ UU^*=\begin{pmatrix}AA^*+D_L^2&AD_R-D_LA\\D_RA^*-A^*D_L&D_R^2+A^*A\end{pmatrix}=
 \]
 其中 $A$ 为 $m\times n$ 矩阵，$U$ 总为 $(m+n)$ 阶方阵。因而 $U^*U=I_{m+n}$ 也成立。反向若原式所定义的 $U$ 酉，其左上对角块条件及第一组列的 Gram 矩阵给出 $A^*A\le I$；故收缩条件不仅充分，也是必要条件。
 
-\zAns{4.76} 必要性显然。反之若各列长度为 $1$，Gram 矩阵 $G=U^*U\ge0$ 的对角元均为 $1$，且 $\det G=1$。Hadamard 不等式达到等号，由第4.56题 (a) 得 $G$ 为对角矩阵，因此 $G=I$。行向量情形对 $UU^*$ 使用同一论证。
+\zAns{4.76} 必要性显然。反之若各列长度为 $1$，Gram 矩阵 $G=U^*U\ge0$ 的对角元均为 $1$，且 $\det G=1$。Hadamard 不等式达到等号，由\zRef{4.56} (a) 得 $G$ 为对角矩阵，因此 $G=I$。行向量情形对 $UU^*$ 使用同一论证。
 
 \zAns{4.77} 范数条件给出 $A^*A\le I$，故各奇异值 $\sigma_i\le1$。又 $\prod_i\sigma_i=|\det A|=\prod_i|\lambda_i|=1$，因此全部 $\sigma_i=1$。由谱定理 $A^*A=I$。
 
@@ -3948,7 +3974,7 @@ UU^*=\begin{pmatrix}AA^*+D_L^2&AD_R-D_LA\\D_RA^*-A^*D_L&D_R^2+A^*A\end{pmatrix}=
 \]
 当 $j=k$ 时为 $1$，否则公比不为 $1$ 而其 $n$ 次幂为 $1$，故等比级数和为零。于是 $U^*U=I$。若 $\omega$ 的乘法阶为 $d<n$，则第 $1$ 列与第 $d+1$ 列相等，矩阵必奇异。故本原性既充分又必要。原书第212页关于等比级数的公式也须限定 $n$ 不整除指数 $k$；若 $n$ 整除 $k$，其和为 $n$。一阶矩阵 $(1)$ 本身酉。
 
-\zAns{4.79} 最大奇异值不超过 Frobenius 范数。选第4.78题修正后的 Fourier 酉矩阵 $U_0$，其各元素模为 $1/\sqrt n$，故 $\|U_0\circ A\|_F^2=n^{-1}\sum_{i,j}|a_{ij}|^2$。最小值不大于此处的取值。酉群由 $U^*U=I$ 给出闭集，且 $\|U\|_F=\sqrt n$ 给出有界性，故在有限维实空间 $\zR^{2n^2}$ 中紧致；最大奇异值关于矩阵元素连续，因而目标在酉群上达到最小值。
+\zAns{4.79} 最大奇异值不超过 Frobenius 范数。选\zRef{4.78}修正后的 Fourier 酉矩阵 $U_0$，其各元素模为 $1/\sqrt n$，故 $\|U_0\circ A\|_F^2=n^{-1}\sum_{i,j}|a_{ij}|^2$。最小值不大于此处的取值。酉群由 $U^*U=I$ 给出闭集，且 $\|U\|_F=\sqrt n$ 给出有界性，故在有限维实空间 $\zR^{2n^2}$ 中紧致；最大奇异值关于矩阵元素连续，因而目标在酉群上达到最小值。
 
 \zAns{4.80} 实正交对角化 $A$，其特征值 $\lambda_j\in\zR$。因 $1\pm i\lambda_j\ne0$，二矩阵均可逆。所给 Cayley 变换在同一基下为对角矩阵，对角元 $(1-i\lambda_j)/(1+i\lambda_j)$ 的模均为 $1$，故酉。对任意 Hermitian 矩阵也适用。
 
@@ -4031,13 +4057,13 @@ M=\begin{pmatrix}\cosh t&i\sinh t\\-i\sinh t&\cosh t\end{pmatrix}
 
 \zAns{4.98} (a) 酉对角化 $A$ 后，交换条件使 $B$ 保持 $A$ 的每个特征子空间，且按这些正交子空间分块对角。$B$ 及 $B^*$ 在这些子空间上均分块对角（因为各子空间正交且直和为全空间），比较 $B^*B=BB^*$ 的对角块可知 $B$ 的每个对角块仍正规，分别酉对角化便得到公共标准正交特征基。
 (b) 同时酉对角化后，乘积也对角，故正规。不交换时不一定，例如 $A=E_{11}$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ 均 Hermitian，但 $AB=E_{12}$ 不正规。
-(c) 对正规矩阵 $B^*$ 应用第4.96题，得 $AB=BA$；再用 (b)。
+(c) 对正规矩阵 $B^*$ 应用\zRef{4.96}，得 $AB=BA$；再用 (b)。
 (d) 展开 $(A+iB)^*(A+iB)-(A+iB)(A+iB)^*$，利用 $A,B$ 正规，结果为 $i[(AB^*+A^*B)-(AB^*+A^*B)^*]$，故等价。
 (e) $AB,BA$ 的特征多项式相同：由 Sylvester 行列式恒等式，对 $t\ne0$ 有 $\det(tI-AB)=\det(tI-BA)$，再利用多项式恒等性推广至 $t=0$。又
 \[
 \|AB\|_F^2=\operatorname{tr}(A^*ABB^*)=\operatorname{tr}(AA^*B^*B)=\|BA\|_F^2.
 \]
-由第4.91题 (h)，$AB$ 正规蕴含 $BA$ 正规。末问可取 $A=E_{12},B=E_{21}$，两者均不正规而 $AB=E_{11}$ 正规。
+由\zRef{4.91} (h)，$AB$ 正规蕴含 $BA$ 正规。末问可取 $A=E_{12},B=E_{21}$，两者均不正规而 $AB=E_{11}$ 正规。
 
 \zAns{4.99} 最小多项式整除 $(x-1)(x+1)$，故 $A$ 可对角化，特征值为 $\pm1$，两种均出现。设 $1$ 的重数为 $r$，则 $r=1$ 或 $2$，且 $A+I$ 在 $1$ 的特征子空间上为 $2I$、在 $-1$ 的特征子空间上为零，$A-I$ 则反之，所以 $r(A+I)=r$、$r(A-I)=3-r$。
 
@@ -4051,13 +4077,13 @@ M=\begin{pmatrix}\cosh t&i\sinh t\\-i\sinh t&\cosh t\end{pmatrix}
 
 \zAns{4.104} 设 $A^p=B^q=0$。交换性给出 $(AB)^p=A^pB^p=0$。又二项式展开 $(A+B)^{p+q-1}$ 中每项 $A^iB^j$ 满足 $i+j=p+q-1$，必有 $i\ge p$ 或 $j\ge q$，故各项均零。交换假设不可删除，例如 $A=E_{12},B=E_{21}$ 均平方为零，而 $AB=E_{11}$ 非幂零，且 $(A+B)^2=I_2$。
 
-\zAns{4.105} 若 $A^m=0$，有限几何级数恒等式给出 $(I-A)^{-1}=\sum_{j=0}^{m-1}A^j$，将 $A$ 换成 $-A$ 即得 $(I+A)^{-1}=\sum_{j=0}^{m-1}(-A)^j$。由第4.103题，全部特征值为零，故迹为零；若可对角化，则相似于零矩阵，只能 $A=0$，与非零条件矛盾。
+\zAns{4.105} 若 $A^m=0$，有限几何级数恒等式给出 $(I-A)^{-1}=\sum_{j=0}^{m-1}A^j$，将 $A$ 换成 $-A$ 即得 $(I+A)^{-1}=\sum_{j=0}^{m-1}(-A)^j$。由\zRef{4.103}，全部特征值为零，故迹为零；若可对角化，则相似于零矩阵，只能 $A=0$，与非零条件矛盾。
 
 \zAns{4.106} 展开平方知 $A+B$ 幂等当且仅当 $AB+BA=0$。若 $AB=-BA$，利用 $A^2=A$ 得 $AB=A(AB)=-ABA=(BA)A=BA$，因此 $AB=BA=0$（此处由 $AB=BA=-AB$ 得 $2AB=0$，使用实或复数域的特征零条件）。反向代入展开式即可。
 
 \zAns{4.107} 由 $(AB)^*=BA$，对 $(AB)^2=AB$ 取共轭转置，立即得到 $(BA)^2=BA$。
 
-\zAns{4.108} 由第4.103题，若 $A^2=A$，则 $A=T\operatorname{diag}(I_r,0)T^{-1}$。取 $B=T\begin{pmatrix}I_r\\0\end{pmatrix}$、$C=\begin{pmatrix}I_r&0\end{pmatrix}T^{-1}$，二者秩均为 $r$，$BC=A,CB=I_r$。明确地，$B$ 为 $n\times r$、$C$ 为 $r\times n$；原书第98页的尺寸说明与乘积 $BC=A,CB=I_r$ 冲突，而第219页参考答案的构造采用的是这里的正确尺寸。反之 $(BC)^2=B(CB)C=BC$。由同一相似对角形式，$2I-A$ 的特征值为 $r$ 个 $1$ 和 $n-r$ 个 $2$，$A+I$ 的特征值为 $r$ 个 $2$ 和 $n-r$ 个 $1$，故两行列式如题。
+\zAns{4.108} 由\zRef{4.103}，若 $A^2=A$，则 $A=T\operatorname{diag}(I_r,0)T^{-1}$。取 $B=T\begin{pmatrix}I_r\\0\end{pmatrix}$、$C=\begin{pmatrix}I_r&0\end{pmatrix}T^{-1}$，二者秩均为 $r$，$BC=A,CB=I_r$。明确地，$B$ 为 $n\times r$、$C$ 为 $r\times n$；原书第98页的尺寸说明与乘积 $BC=A,CB=I_r$ 冲突，而第219页参考答案的构造采用的是这里的正确尺寸。反之 $(BC)^2=B(CB)C=BC$。由同一相似对角形式，$2I-A$ 的特征值为 $r$ 个 $1$ 和 $n-r$ 个 $2$，$A+I$ 的特征值为 $r$ 个 $2$ 和 $n-r$ 个 $1$，故两行列式如题。
 
 \zAns{4.109} 设 $A=T\operatorname{diag}(I_r,0_{n-r})T^{-1}$，令 $J_k$ 为零特征值的 $k$ 阶 Jordan 块，取 $B=T\operatorname{diag}(0_r,J_k,0_{n-r-k})T^{-1}$。则 $AB=BA=0$，且对 $m\ge1$，$(A+B)^m=T\operatorname{diag}(I_r,J_k^m,0)T^{-1}$。由于 $J_k$ 的第一条上副对角线为 $1$，$J_k^k=0$ 而 $J_k^{k-1}=E_{1k}\ne0$。所以 $(A+B)^k=(A+B)^{k+1}=A$，但 $(A+B)^{k-1}=A+T\operatorname{diag}(0_r,E_{1k},0_{n-r-k})T^{-1}\ne A$。当 $k=n-r$ 时末尾零块为空块；若 $n-r=1$，没有满足 $1<k\le n-r$ 的整数，命题自然成立。
 
@@ -4159,15 +4185,15 @@ x-\tfrac12,\qquad x^2-\tfrac13,\qquad x^3-\tfrac14.
 
 \zAns{5.9} 令 $U=(u_1,\ldots,u_n)$，则第一矩阵为 $U^*U\ge0$，第二矩阵为其逐项共轭，仍半正定。令 $v=(u_1^t,\ldots,u_n^t)^t$，第三矩阵等于 $vv^*\ge0$。第四矩阵一般非半正定：取 $n=m=2,u_1=e_1,u_2=e_2$，它化为 $\begin{pmatrix}E_{11}&E_{21}\\E_{12}&E_{22}\end{pmatrix}$，对应第一块第二坐标、第二块第一坐标的主子矩阵为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，有负特征值。 反例中取全矩阵向量 $z=(0,1,-1,0)^t$，二次型为 $-2$。若 $n=1$ 或 $m=1$，第四个矩阵则半正定。
 
-\zAns{5.10} 对任意 $x=(x_1,\ldots,x_n)^t\in\zC^n$，
+\zAns{5.10} 令 $\zF$ 为 $V$ 的数域（实数域或复数域）。对任意 $x=(x_1,\ldots,x_n)^t\in\zF^n$，
 \[
 x^*Gx=\left\langle\sum_jx_ju_j,\sum_ix_iu_i\right\rangle=\left\|\sum_i x_i u_i\right\|^2\ge0.
 \]
-故 $G\ge0$。进一步，$G$ 非奇异当且仅当 $u_i$ 线性无关，因为二次型为零恰对应一个线性关系。由 Hermitian 对称性 $H=\overline G$，复共轭保持半正定性，故 $H\ge0$。 令 $Lx=\sum_i x_i u_i$，由二次型及半正定性知 $\ker G=\ker L$，故 $r(G)=\dim\zSpan\{u_i\}$。
+故 $G\ge0$。进一步，$G$ 非奇异当且仅当 $u_i$ 线性无关，因为二次型为零恰对应一个线性关系。由 Hermitian 对称性 $H=\overline G$，复共轭保持半正定性，故 $H\ge0$。若 $V$ 是实内积空间，则 $G=H$ 为实对称矩阵。对任意复向量 $z=x+iy$（$x,y$ 实），有 $z^*Gz=x^tGx+y^tGy\ge0$，故实情形也符合复矩阵意义下的半正定性。令 $L:\zF^n\to V$ 为 $Lx=\sum_i x_i u_i$，由二次型及半正定性知 $\ker G=\ker L$，故 $r(G)=\dim\zSpan\{u_i\}$。
 
 \zAns{5.11} 由 Cauchy--Schwarz，四个内积的模均小于 $1$。令 $G=\begin{pmatrix}\langle u,u\rangle&\langle u,v\rangle\\\langle v,u\rangle&\langle v,v\rangle\end{pmatrix}\ge0$。逐项几何级数给出题给矩阵为 $\sum_{k=0}^{\infty}G^{\circ k}$，其中 $G^{\circ0}=J_2$、$G^{\circ k}$ 是 $k$ 次 Schur 幂。$J_2\ge0$，由 Schur 乘积定理每项均半正定。级数逐项绝对收敛，有限阶矩阵的半正定锥闭，故和半正定。 另可直接检验二阶行列式。设 $a=\|u\|^2,b=\|v\|^2,c=\langle u,v\rangle$，分母 $(1-a)(1-b)|1-c|^2>0$，分子为 $|1-c|^2-(1-a)(1-b)=\|u-v\|^2-(ab-|c|^2)$。令 $d=v-u$，则 $ab-|c|^2=a\|d\|^2-|\langle u,d\rangle|^2\le a\|d\|^2$。故分子至少为 $(1-a)\|d\|^2$，且仅在 $u=v$ 时为零；因此题给矩阵正定当且仅当 $u\ne v$。
 
-\zAns{5.12} 若存在这些向量，则由第5.10题 $A$ 为 Gram 矩阵，故半正定。反之，若 $A\ge0$，令 $B=A^{1/2}$，其各列为 $u_i$。由 $A=B^*B$ 得 $a_{ij}=u_i^*u_j=\langle u_j,u_i\rangle$，即为所求。
+\zAns{5.12} 若存在这些向量，则由\zRef{5.10} $A$ 为 Gram 矩阵，故半正定。反之，若 $A\ge0$，令 $B=A^{1/2}$，其各列为 $u_i$。由 $A=B^*B$ 得 $a_{ij}=u_i^*u_j=\langle u_j,u_i\rangle$，即为所求。
 
 \zAns{5.13} \textbf{勘误：}应将半正定改为正定。反例取 $A=0$，该表达式恒为零，不满足内积正定性。若 $A>0$，矩阵表达式显然对第一变量线性、对第二变量共轭线性，且 $A^*=A$ 给出 Hermitian 对称性，$x^*Ax>0$ 对非零 $x$ 成立，故为内积。反向，对标准坐标基 $e_i$，定义 $a_{ij}=\langle e_j,e_i\rangle$，利用内积两变量的线性约定可得 $\langle x,y\rangle=y^*Ax$。Hermitian 对称性给出 $A=A^*$，内积正定性给出 $x^*Ax>0$ 对非零 $x$ 成立，所以 $A>0$。矩阵的元素由标准基内积唯一确定。 原书第109页的半正定条件不足；第225页答案若选取关于待表示内积的标准正交基，只能直接得到该基下的坐标公式，而不能直接作为原标准坐标下的矩阵。本证明使用通常坐标基，避免混淆。
 
@@ -4208,7 +4234,7 @@ p_4=\sqrt{\tfrac{175}{8}}(x^3-\tfrac35x).
 
 \zAns{5.21} (a)(b) $\operatorname{tr}(B^*A)=\sum_{ij}a_{ij}\bar b_{ij}$ 是矩阵元素向量化后的标准内积，且 $\operatorname{tr}(A^*A)=\sum_{ij}|a_{ij}|^2$。
 (c) 将 Cauchy--Schwarz 应用于 $A,B^*$。
-(d) 由 $A^*A,BB^*\ge0$，第4.41题给出 $\operatorname{tr}(A^*ABB^*)\le\operatorname{tr}(A^*A)\operatorname{tr}(BB^*)$，结合迹循环性及 $\operatorname{tr}(BB^*)=\operatorname{tr}(B^*B)$。
+(d) 由 $A^*A,BB^*\ge0$，\zRef{4.41}给出 $\operatorname{tr}(A^*ABB^*)\le\operatorname{tr}(A^*A)\operatorname{tr}(BB^*)$，结合迹循环性及 $\operatorname{tr}(BB^*)=\operatorname{tr}(B^*B)$。
 (e) 令 $P=A^*A,Q=AA^*$，则
 $\|P-Q\|_F^2=\operatorname{tr}(P^2)+\operatorname{tr}(Q^2)-2\operatorname{tr}(PQ)\le2\operatorname{tr}(P^2)\le2(\operatorname{tr}P)^2$，
 因为 $\operatorname{tr}(PQ)\ge0$ 且 $P,Q$ 同谱。
@@ -4266,7 +4292,7 @@ $\|u-w\|^2=\|r\|^2-|\langle r,z\rangle|^2/\|z\|^2$。
 \zAns{5.27} 在有限维情形，取 $W$ 的标准正交基 $w_1,\ldots,w_k$，扩充为 $V$ 的标准正交基 $w_1,\ldots,w_n$。对任意 $v$，令 $p=\sum_{i=1}^k\langle v,w_i\rangle w_i$，则 $p\in W,v-p\in W^\perp$。又 $W\cap W^\perp=\{0\}$，故所求正交直和成立，维数公式随即成立。
 \textbf{范围说明：}无限维时任意子空间不一定如此。例如 $\ell^2$ 中有限支撑序列组成的子空间 $c_{00}$ 稠密且真包含于 $\ell^2$，其正交补为零，却不能张成 $\ell^2$。Hilbert 空间中的闭子空间仍满足正交分解。 对无限维反例，任取 $z\in c_{00}^\perp$，因所有标准坐标向量 $e_j\in c_{00}$，有 $\langle z,e_j\rangle=z_j=0$，故 $z=0$；而 $(2^{-j})_{j\ge1}\in\ell^2\setminus c_{00}$，故直和确实失败。
 
-\zAns{5.28} 在有限维情形，(a)(b) 一般错误：取 $V=\zR^2,W=\zSpan\{e_1\}$，则 $\zSpan\{e_2\}$ 与 $\zSpan\{e_1+e_2\}$ 均为不同的直和补空间，亦满足 (a) 的和条件。(c) 正确，由第5.27题可取 $W'=W^\perp$；若 $W'$ 为任一正交直和补空间，则 $W'\subseteq W^\perp$，又维数相等，故必相等。无限维任意子空间不保证 (c) 的存在性，见第5.27题反例。 (c) 的唯一性无需维数计算：若 $V=W\oplus W'$ 且 $W'\perp W$，对任意 $x\in W^\perp$ 写 $x=w+w'$，则 $0=\langle x,w\rangle=\|w\|^2$，故 $x=w'\in W'$。反向包含由正交性得到。
+\zAns{5.28} 在有限维情形，(a)(b) 一般错误：取 $V=\zR^2,W=\zSpan\{e_1\}$，则 $\zSpan\{e_2\}$ 与 $\zSpan\{e_1+e_2\}$ 均为不同的直和补空间，亦满足 (a) 的和条件。(c) 正确，由\zRef{5.27}可取 $W'=W^\perp$；若 $W'$ 为任一正交直和补空间，则 $W'\subseteq W^\perp$，又维数相等，故必相等。无限维任意子空间不保证 (c) 的存在性，见\zRef{5.27}反例。 (c) 的唯一性无需维数计算：若 $V=W\oplus W'$ 且 $W'\perp W$，对任意 $x\in W^\perp$ 写 $x=w+w'$，则 $0=\langle x,w\rangle=\|w\|^2$，故 $x=w'\in W'$。反向包含由正交性得到。
 
 \zAns{5.29} 在有限维情形：(a) 原书答案判真但应修正为 $S\cap S^\perp\subseteq\{0\}$；仅当 $0\in S$ 时等号成立，例如 $S=\{e_1\}$ 时交为空。(b) 正确，由内积的共轭对称性。(c) 一般错误，例如 $S=\{e_1\}$，其双重正交补是 $\zSpan\{e_1\}$。(d) 正确，因为 $S^\perp=(\zSpan S)^\perp$，有限维子空间双重正交补为自身。(e) 正确，由 (b) 及正交补反序性，且对 $S^\perp$ 应用 (b) 得反向包含。(f) 正确，正交条件是齐次线性约束。(g)(h) 正确，由 (d) 与正交直和定理。
 不加有限维假设时，(b)(e)(f) 仍成立，(d)(g) 一般失败；在 Hilbert 空间应以闭线性包替代 $\zSpan S$，(h) 亦不能由任意内积空间的正交分解无条件推出。 (a) 的准确结论可直接由 $x\in S\cap S^\perp$ 蕴含 $\langle x,x\rangle=0$ 得出。特别地，若 $S=\varnothing$，则按空集线性包为零空间的惯例，(b)--(h) 的有限维判断仍适用，而 (a) 的交为空集。
@@ -4296,7 +4322,7 @@ $\dim(V_2\cap V_1^\perp)=\dim V_2+\dim V_1^\perp-\dim(V_2+V_1^\perp)\ge t+(n-s)-
 
 \zAns{5.36} 对维数归纳。若 $V=0$ 则显然。否则在复数域存在单位特征向量 $u$，设 $Au=\lambda u$。自伴性给出 $\lambda=\bar\lambda$。对 $x\in u^\perp$，有 $\langle Ax,u\rangle=\langle x,Au\rangle=\bar\lambda\langle x,u\rangle=0$，故 $u^\perp$ 在 $A$ 下不变，限制算子仍自伴。由归纳假设，$u^\perp$ 有标准正交特征基，连同 $u$ 即为所求。 自伴性给出 $\lambda=\langle Au,u\rangle=\langle u,Au\rangle=\bar\lambda$，故特征值为实数。有限维复数域保证非零空间存在特征向量，且 $u^\perp$ 的维数恰为 $\dim V-1$，归纳无循环依赖。
 
-\zAns{5.37} 由第5.36题，取标准正交特征基，设正特征值共有 $m$ 个，对应特征子空间之和为 $V_+$。若 $m<k$，由第5.35题，存在 $0\ne x\in W\cap V_+^\perp$。在其余特征向量上展开 $x=\sum_{j=m+1}^n c_jv_j$，则 $\langle Ax,x\rangle=\sum_{j=m+1}^n\lambda_j|c_j|^2\le0$，与假设矛盾。故 $m\ge k$。 补充：正特征值总数 $m$ 恰等于二次型 $\langle Ax,x\rangle$ 在其上严格正定的子空间的最大可能维数；上界已证，而 $V_+$ 本身达到该维数。这也涵盖 $m=0$ 的情况。
+\zAns{5.37} 由\zRef{5.36}，取标准正交特征基，设正特征值共有 $m$ 个，对应特征子空间之和为 $V_+$。若 $m<k$，由\zRef{5.35}，存在 $0\ne x\in W\cap V_+^\perp$。在其余特征向量上展开 $x=\sum_{j=m+1}^n c_jv_j$，则 $\langle Ax,x\rangle=\sum_{j=m+1}^n\lambda_j|c_j|^2\le0$，与假设矛盾。故 $m\ge k$。 补充：正特征值总数 $m$ 恰等于二次型 $\langle Ax,x\rangle$ 在其上严格正定的子空间的最大可能维数；上界已证，而 $V_+$ 本身达到该维数。这也涵盖 $m=0$ 的情况。
 
 \zAns{5.38} 任取 $v\in V$，令 $w=(A-B)v$。题设给出 $\langle (A-B)v,w\rangle=0$，即 $\|(A-B)v\|^2=0$。由正定性 $(A-B)v=0$，对所有 $v$ 成立，故 $A=B$。
 
@@ -4322,7 +4348,7 @@ $\dim(V_2\cap V_1^\perp)=\dim V_2+\dim V_1^\perp-\dim(V_2+V_1^\perp)\ge t+(n-s)-
 \zAns{5.45} 一般不存在，例如 $\alpha_1=0,\beta_1\ne0$。若 $\alpha_i$ 线性无关，则存在唯一线性变换满足指定对应。
 在题设 Gram 矩阵相同的条件下，令 $U=\zSpan\{\alpha_i\},W=\zSpan\{\beta_i\}$，定义 $L(\sum_i c_i\alpha_i)=\sum_i c_i\beta_i$。由 Gram 矩阵相同，两个线性组合的范数平方相等；因而零组合对应零组合，$L$ 良定义。进一步，任意两个组合的内积也相等，因此 $L:U\to W$ 为线性等距同构。取 $U^\perp,W^\perp$ 的标准正交基（维数相同），在二者间任选保持内积的线性同构 $K$。由正交直和 $V=U\oplus U^\perp=W\oplus W^\perp$，定义 $A(u+u')=Lu+Ku'$，即为所需变换。 一般线性对应存在的精确判据为：每个关系 $\sum_i c_i\alpha_i=0$ 都蕴含 $\sum_i c_i\beta_i=0$。必要性由线性性得到；充分性由在 $U$ 上定义良好的映射并任意延拓至补空间得到。Gram 矩阵相同还保证反向关系成立，从而在两个线性包之间建立等距同构。
 
-\zAns{5.46} 在有限维情形，由范数相等及极化恒等式可得 $\langle Ax,Ay\rangle=\langle Bx,By\rangle$ 对所有 $x,y$ 成立。取任意基 $e_1,\ldots,e_n$，向量组 $Be_i$ 与 $Ae_i$ 的 Gram 矩阵相同。由第5.45题，存在保持内积的线性算子 $C$ 满足 $CBe_i=Ae_i$ 对所有 $i$ 成立，由线性性得 $A=CB$。
+\zAns{5.46} 在有限维情形，由范数相等及极化恒等式可得 $\langle Ax,Ay\rangle=\langle Bx,By\rangle$ 对所有 $x,y$ 成立。取任意基 $e_1,\ldots,e_n$，向量组 $Be_i$ 与 $Ae_i$ 的 Gram 矩阵相同。由\zRef{5.45}，存在保持内积的线性算子 $C$ 满足 $CBe_i=Ae_i$ 对所有 $i$ 成立，由线性性得 $A=CB$。
 \textbf{范围说明：}无限维时等距映射未必能延拓到全空间。例如在 $\ell^2$ 中，取 $B$ 为单侧右移 $Be_j=e_{j+1}$，$A=I$。若保持内积的 $C$ 满足 $CB=I$，则 $Ce_{j+1}=e_j$，从而单位向量 $Ce_1$ 与所有 $e_j$ 正交，矛盾。 复数域中须同时使用 $x+y,x-y,x+iy,x-iy$ 的范数以恢复内积的实部和虚部，仅比较 $x+y$ 的范数不足。等价地，在有限维标准正交基下，题设为 $A^*A=B^*B$，结论为存在酉矩阵 $C$ 使 $A=CB$。
 
 \zAns{5.47} (a) 内积对第一变量线性，所以 $L_v$ 为线性泛函。
@@ -4346,14 +4372,13 @@ $\langle u,x-Tx\rangle=\langle u,x\rangle-\langle Tu,Tx\rangle=0$，
 (d) 因 $0\ne W\ne V$，取 $P'=P+2(I-P)$，则在 $W$ 上与 $P$ 一致，在非零的 $W^\perp$ 上作用为两倍恒等，故既非恒等也不同于 $P$。也可选非零线性映射 $K:W^\perp\to W$，定义斜投影 $P'(w+z)=w+Kz$。
 (e) $\langle Pv,v\rangle=\langle w,w+z\rangle=\|w\|^2\ge0$。
 (g) $(I-P)(w+z)=z$，故为到 $W^\perp$ 的正交投影。
-(h) 因两个分量正交，勾股恒等式成立；(f) 由 (h) 立即推出。无限维任意子空间不保证此分解存在，须参考第5.27题的限制条件。 (f) 中等号当且仅当 $(I-P)v=0$，也就是 $v\in W$；(e) 中等号当且仅当 $Pv=0$，即 $v\in W^\perp$。有限维时在 $W$ 的标准正交基 $w_i$ 下有显式公式 $Pv=\sum_i\langle v,w_i\rangle w_i$，且 $P=P^*$。
+(h) 因两个分量正交，勾股恒等式成立；(f) 由 (h) 立即推出。无限维任意子空间不保证此分解存在，须参考\zRef{5.27}的限制条件。 (f) 中等号当且仅当 $(I-P)v=0$，也就是 $v\in W$；(e) 中等号当且仅当 $Pv=0$，即 $v\in W^\perp$。有限维时在 $W$ 的标准正交基 $w_i$ 下有显式公式 $Pv=\sum_i\langle v,w_i\rangle w_i$，且 $P=P^*$。
 
-\zAns{5.51} (a) 任意 $v=\sum_iP_iv$，所以各像空间的和为 $V$。幂等算子的秩等于迹（第4.110题），因此 $\sum_i\dim\operatorname{Im}P_i=\sum_i\operatorname{tr}P_i=\operatorname{tr}I=n$，故该和为直和。对固定 $j$，$P_jv=\sum_iP_iP_jv$，且每项属于第 $i$ 个像空间。由直和分解唯一性，当 $i\ne j$ 时 $P_iP_jv=0$，即 $P_iP_j=0$。
+\zAns{5.51} (a) 任意 $v=\sum_iP_iv$，所以各像空间的和为 $V$。幂等算子的秩等于迹（\zRef{4.110}），因此 $\sum_i\dim\operatorname{Im}P_i=\sum_i\operatorname{tr}P_i=\operatorname{tr}I=n$，故该和为直和。对固定 $j$，$P_jv=\sum_iP_iP_jv$，且每项属于第 $i$ 个像空间。由直和分解唯一性，当 $i\ne j$ 时 $P_iP_jv=0$，即 $P_iP_j=0$。
 (b) 分别选各像空间的基，合并得到全空间的一组基。在此基上定义标准内积：基向量彼此正交且长度为 $1$，再作线性和共轭线性延拓。由 (a)，$P_i$ 在第 $i$ 个分量上恒等，在其余分量上为零，故为关于该内积的正交投影。此问需要 (a) 的假设或 (c) 的两两乘积为零假设；任意一组幂等算子未必能同时成为正交投影。
-(c) 令 $Q=I-\sum_iP_i$，则 $P_iQ=P_i-P_i^2-\sum_{j\ne i}P_iP_j=0$。所以 $Qv\in\bigcap_i\ker P_i$，且 $v=\sum_iP_iv+Qv$，得到所需子空间之和。若 $\sum_ix_i+y=0$，其中 $x_i\in\operatorname{Im}P_i$、$y\in\bigcap_i\ker P_i$，对等式应用 $P_j$ 得 $x_j=0$，因为 $P_j$ 在自身像上恒等且消去其他各项。于是所有 $x_i$ 和 $y$ 均为零，故该和为直和。 对 (b)，也可在原有任一内积 $\langle\cdot,\cdot\rangle_0$ 的基础上显式定义 $[x,y]=\sum_i\langle P_ix,P_iy\rangle_0$；由 $\sum_iP_i=I$，若 $[x,x]=0$ 则各 $P_ix=0$，进而 $x=0$，故确为内积。利用 (a) 的两两乘积为零，可验证 $[P_jx,y]=[x,P_jy]$，所以各 $P_j$ 都是自伴幂等算子。若只满足 (c)，则再加入 $Q=I-\sum_iP_i$ 的对应项即可。任意幂等矩阵不一定能同时成为正交投影：例如 $E_{11}$ 和 $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 像空间相同却不相等，若关于同一内积均为正交投影，将违反第5.50题的唯一性。
+(c) 令 $Q=I-\sum_iP_i$，则 $P_iQ=P_i-P_i^2-\sum_{j\ne i}P_iP_j=0$。所以 $Qv\in\bigcap_i\ker P_i$，且 $v=\sum_iP_iv+Qv$，得到所需子空间之和。若 $\sum_ix_i+y=0$，其中 $x_i\in\operatorname{Im}P_i$、$y\in\bigcap_i\ker P_i$，对等式应用 $P_j$ 得 $x_j=0$，因为 $P_j$ 在自身像上恒等且消去其他各项。于是所有 $x_i$ 和 $y$ 均为零，故该和为直和。 对 (b)，也可在原有任一内积 $\langle\cdot,\cdot\rangle_0$ 的基础上显式定义 $[x,y]=\sum_i\langle P_ix,P_iy\rangle_0$；由 $\sum_iP_i=I$，若 $[x,x]=0$ 则各 $P_ix=0$，进而 $x=0$，故确为内积。利用 (a) 的两两乘积为零，可验证 $[P_jx,y]=[x,P_jy]$，所以各 $P_j$ 都是自伴幂等算子。若只满足 (c)，则再加入 $Q=I-\sum_iP_i$ 的对应项即可。任意幂等矩阵不一定能同时成为正交投影：例如 $E_{11}$ 和 $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 像空间相同却不相等，若关于同一内积均为正交投影，将违反\zRef{5.50}的唯一性。
 
 % NEXT-ANSWER: COMPLETE（全部433道）
-\backmatter
 \chapter*{主要参考文献}
 \addcontentsline{toc}{chapter}{主要参考文献}
 % 原书第241页，PDF第260页；沿用原书十条文献的作者、版次和出版年。
@@ -4390,7 +4415,7 @@ $\langle u,x-Tx\rangle=\langle u,x\rangle-\langle Tu,Tx\rangle=0$，
 \item[行列式] determinant（21）；Laplace expansion, minor, cofactor, adjoint, even permutation, odd permutation（22）；伴随矩阵相关习题（38--39），主子式另见第4章（80）。
 \item[初等矩阵及运算] elementary matrices, elementary operations（23）；inverse, invertible, nonsingular（4、23--24）。
 \item[秩与方程组] rank, image, range（24）；homogeneous linear system（24）；kernel, null space, solution space, Cramer's rule（25）。
-\item[若干矩阵实例] Vandermonde matrix（31；另见第3.83题答案174页），backward identity matrix（32）；余子式与伴随矩阵（38--39）；幂等矩阵（39）。
+\item[若干矩阵实例] Vandermonde matrix（31；另见\zRef{3.83}答案174页），backward identity matrix（32）；余子式与伴随矩阵（38--39）；幂等矩阵（39）。
 \end{description}
 \subsection*{第三章：矩阵相似、特征值与线性变换（原书第45--74页）}
 \begin{description}
@@ -4412,11 +4437,11 @@ $\langle u,x-Tx\rangle=\langle u,x\rangle-\langle Tu,Tx\rangle=0$，
 \subsection*{第五章：内积空间（原书第103--120页）}
 \begin{description}
 \item[内积与范数] inner product, inner product space, Euclidean space, dot product（103）；长度、范数、单位向量、距离（104）；Cauchy--Schwarz 不等式（105及常用定理）。
-\item[正交性] orthogonal vectors, orthogonal set, orthonormal set, orthogonal complement（105--106）；orthogonal basis（105、117），orthonormal basis（106、117）；Pythagorean theorem（第5.25题及原书第230页解答）。
+\item[正交性] orthogonal vectors, orthogonal set, orthonormal set, orthogonal complement（105--106）；orthogonal basis（105、117），orthonormal basis（106、117）；Pythagorean theorem（\zRef{5.25}及原书第230页解答）。
 \item[Gram 矩阵及数值域] Gram matrix, indefinite inner product（109）；field of values, numerical range（113）。Gram 矩阵表示与内积的矩阵表示分见第5.12、5.13题。
-\item[正交补与投影] orthogonal complement, projection（114）；orthogonal projection（119；另见第4章99页及第5.50题）。
+\item[正交补与投影] orthogonal complement, projection（114）；orthogonal projection（119；另见第4章99页及\zRef{5.50}）。
 \item[伴随与自伴] adjoint transformation, self-adjoint transformation, self-adjoint operator（116）；orthogonal transformation, orthogonal operator（117）；linear functional, dual space（118）。注意算子的伴随与第2章经典伴随矩阵是不同概念。
-\item[幂等投影的直和] idempotent transformations（120，第5.51题）。
+\item[幂等投影的直和] idempotent transformations（120，\zRef{5.51}）。
 \end{description}
 
 \end{document}
