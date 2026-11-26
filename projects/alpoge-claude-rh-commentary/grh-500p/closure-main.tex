@@ -4170,6 +4170,155 @@ $q_j=-\sum_{i=1}^j p_iq_{j-i}\in O$。
 uniformizer 的单位界及重标后的 $p$ 指数
 仍待核验，不凭形式逆整性宣告 $c_i$ 整。
 
+
+\subsection{II：移动后的逐层整性与局部子模}
+设 $Y_l=p^{A_l}T_{l,r_p}^{\rm source}$。
+在上一节转移关系成立的前提下，
+对第 $j$ 层数据 $D_j$ 构造
+\[
+ t_lD_j=p^{A_l-\delta_p}
+                \sum_{i\le r_p}c_iT_{l,i}^{\rm datum}D_j .
+\]
+lifting 等变性给
+$L_{t_lD_j}C_j=C_{j+1}Y_l$。
+不同标记处的数据 Hecke 动作相容；
+对无重复列表 $L$ 按源顺序递推 $t_L=t_l t_{L'}$，
+得到 $L_{t_LD_j}C_j=C_{j+1}\prod_{l\in L}Y_l$。
+每个 $c_i$ 整，而 $p^{A_l-\delta_p}$ 的局部
+范数为 $p^{\delta_p-A_l}$，故每移动一处
+raising 指数增加 $\delta_p-A_l$。
+取 $L=\Lambda$，原有 $\sum_l A_l$ 恰相消，
+得到 $|\Lambda|\delta_p+\mathrm{liftLoss}(\Lambda,j)$。
+对应 \texttt{exists\_move\_markOperator}。
+此处依赖实际目标球形性、局部 Hecke 双陪集
+的 raising 条件，不能以抽象等变性代替它们。
+
+令 $Y=\prod_{l\in\Lambda}Y_l$，第 $j$ 层
+移动后链等于 $C_jY^j$：基例为恒等，
+下一层在输入 $Y^j v$ 上应用移动等式即可。
+由源 \texttt{gaugeLe\_chain}，逐层 raising
+指数相加；good datum 有限支撑及 restrictToY
+保持 gauge 界，得
+\[
+ \operatorname{Gauge}(B_\mu(Y^mv))
+ \le p^{\sum_{j<m}(|\Lambda|\delta_p+
+                           \mathrm{liftLoss}(\Lambda,j))}.
+\]
+该归纳消费局部积分格子与稳定子整性。
+
+记 $g_p=\mathrm{gain}(p)$、$e_p=\mathrm{loss}(p)$、
+$E=\mathrm{evenPlaces}(\Lambda)$、
+$T_E=|\mathrm{tops}\cap E|$。
+源给
+\[
+ |\Lambda|\delta_p+r_p\sum_{\sigma\in E}
+          \mathrm{lowColumns}(j,\sigma)
+ \le e_p/m+T_Ea/x_1,
+\]
+及
+\[
+ \mathrm{jetExponent}(p,j,E)\ge
+ g_p/m-\mathrm{collisionSum}(p,E)
+ +\tfrac{1-\chi_K(p)}2T_Ea/x_1-C_p/m .
+\]
+其中 $C_p=fa(\log b)^2/p\le e_p$。
+full marking 时 $p$ inert、$\chi_K(p)=-1$
+且碰撞和为0，所以用
+$\mathrm{liftLoss}=r_p\sum\mathrm{lowColumns}
+-\mathrm{jetExponent}$ 相减，逐层恰得
+$(e_p+C_p-g_p)/m$，求和得
+$\operatorname{Gauge}(B_\mu(Y^mv))\le p^{2e_p-g_p}$。
+对空标记，逐层损失至多
+$-g_p/m+\mathrm{collisionSum}(p,\varnothing)+C_p/m$，
+故 $\operatorname{Gauge}(B_\mu v)\le
+p^{m\mathrm{collisionSum}+e_p-g_p}$。
+前轮的几何级数取 $o=1$ 给
+$m\mathrm{collisionSum}\le2mfa/p\le J$。
+由线性性与规范化 $|p|_p=p^{-1}$，
+$\operatorname{Gauge}(B_\mu(p^Jv))
+\le p^{e_p-g_p}$。
+这些合成恢复源三个 gauge 结论的常数；
+两个实际局部输入
+\texttt{sum\_lowColumns\_le} 与
+\texttt{le\_jetExponent} 仍须重构
+（特别是 couplingCount 对 liveSum 的逐项比较）。
+
+设 $\mathcal A$ 为整列模，
+$\beta\in\mathbb Z$ 且
+$\beta<g_p-\mathrm{allowedLoss}(p)+1$。
+不能直接推出 $\beta\le g_p-\mathrm{allowedLoss}$；
+右端是实数，而非整数。
+在 nonsplit 情形，取 $\mathrm{allowedLoss}=3e_p$；
+若 $e_p\ge1$，则 $\beta<g_p-2e_p$
+（或不严格），足以使乘 $p^{-\beta}$
+后的 gauge 至多1。
+served 时取 $\mathcal S=Y^m\mathcal A+p^J\mathcal A$，
+本节前述指数给
+$\operatorname{IndexDvd}(\mathcal A,\mathcal S,p^l)$，
+$l\le3e_p d_C$；对两个分量分别用 gauge 界，
+非 Archimedean 三角不等式给整个和的整性。
+unserved 时取 $\mathcal S=\mathcal A$，
+几何级数给 gauge 至多 $p^{2e_p-g_p}$，
+指数为0。
+普通素数（非 $N$、非 nonsplit）$g_p=0$、
+$\mathrm{allowedLoss}=0$，$\beta<1$ 且为整数，
+故 $\beta\le0$，消费 \texttt{gaugeLe\_one}
+即可。源通过 $d<x_1$ 与 $\chi_K(d)=0$
+排除该普通分支的 $p=d$。
+例外 $N$ 仍消费
+\texttt{exists\_indexDvd\_fourierOp\_pow}
+与 \texttt{gaugeLe\_Bmu\_at\_N}，
+不得用普通整性覆盖之。
+所有这些子模只依赖 $p$、$D$，而不依赖
+之后选取的 twist 或 good datum，
+因此量词顺序与 \texttt{exists\_indexDvd\_Bmu\_divisible}
+相符。在源局部 raising、数值与例外 $N$
+供给核验前，短形式 A 仍未整体闭合。
+
+\subsection{III：直线倒数和的分离格点计数}
+源 \texttt{NearTerms.siegel\_lemma} 在维数2、
+余维1时给每条直线 $T\subset E^2$
+一个非零格点 $X_T$，使
+$T=(X_T^\ast)^\perp$（即行向量 Hermite 核），
+且
+\[
+ \|X_T\|^{2f}\le (8f\,\mathrm{rd}_E)^f\,\Delta(T).
+\]
+这里 $\|\cdot\|$ 为全无限处 Euclidean 范数，
+$\Delta(T)$ 为源 \texttt{sublatticeDisc}。
+不同直线选出的向量必不同，因为向量唯一
+确定其正交超平面。故
+\[
+ \sum_T\Delta(T)^{-3}
+ \le(8f\,\mathrm{rd}_E)^{3f}
+        \sum_{0\ne X\in\mathcal L}\|X\|^{-6f}.
+\]
+源格子 $\mathcal L$ 的非零向量范数至少1
+（\texttt{one\_le\_firstMinimum}）；这也保证
+任意两个不同点的距离至少1。
+设实维数 $d=4f$，对半径 $R\ge1$，
+围绕 $\|X\|\le R$ 的每个格点取半径 $1/2$
+开球，互不相交并含于半径 $R+1/2$ 球。
+比较体积，格点数不超过 $(2R+1)^d$。
+按 $2^j\le\|X\|<2^{j+1}$ 分层，得
+\[
+ \sum_{X\ne0}\|X\|^{-6f}
+ \le\sum_{j\ge0}(5\cdot2^j)^{4f}2^{-6fj}
+ =\frac{5^{4f}}{1-2^{-2f}}
+ \le25^{3f}.
+\]
+最后不等式因 $f\ge1$，
+$1/(1-2^{-2f})\le4/3\le5^{2f}$。
+故在上述 Siegel 向量供给及最小范数前件下，
+$\sum_T\Delta(T)^{-3}
+ \le(200f\,\mathrm{rd}_E)^{3f}$，
+强于 v0.269 使用的 $(400f\,\mathrm{rd}_E)^{3f}$。
+这是实际需要的余维1情形，不重复证明一般
+余维 $s$ 的格子和定理。
+仍须独立核对源 Siegel 引理的 Hermite
+正交格子、covolume 常数及 \texttt{one\_le\_firstMinimum}；
+本节仅消去此前的分离格点求和前件。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
