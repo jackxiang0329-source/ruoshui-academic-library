@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.272（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.273（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -5160,6 +5160,226 @@ v0.271 的 jet 比较，标记预算的组合部分已具
 theta pairing、Hecke 代表与 $N$-adic Fourier
 仍是实际未闭合供给。板块 III 本轮未新增
 局部核证明，不虚报进度。
+
+
+\section{第十七层：模素数互反与奇字符分量传递（v0.273）}
+\subsection{IV：Kummer 坐标下的模 $\ell$ 互反}
+核对 \texttt{ComponentBound.lean} 的
+\texttt{reciprocity\_mod\_ell}。
+令 $K=\mathbb Q(\zeta_{N\ell})$，
+$G_K=\mathrm{Gal}(\overline{\mathbb Q}/K)$，
+$\Upsilon=\mathrm{cyc}_\ell^e\psi$，
+$\Upsilon_*=\mathrm{cyc}_\ell^{e+1}\psi$。
+$x$ 为字符 $\Upsilon^{-1}$ 的奇分量，
+$\ell x=0$；$\kappa$ 为字符 $\Upsilon_*$ 的
+cocycle，值于有限 $O$ 模 $M$，$\ell\kappa=0$，
+在源 $\mathrm{inertiaOff}(N,\ell,T)$ 上消失。
+设 $O$ 为源局部系数环，$\varphi(N\ell)$
+在 $O$ 中为单位。
+取 $q\equiv1\bmod N\ell$，$B\mid q$，
+$\phi$ 为算术 Frobenius，$\tau$ 为惯性元素。
+假设 $a\equiv1\bmod N$、$(a,\ell)=1$，
+且 $d_0x(\phi)\ne0$，$d_0=2(a^e-1)$。
+源的其余假设是：对 $q$ 外的每个有限处，
+或其下方素数不在 $T$，或 $x$ 杀掉该处分解群。
+目标为 $\kappa(\tau)=0$。
+
+\begin{lemma}[模 $\ell$ 互反消去]\label{core:compact-reciprocity}
+上述条件下 $\kappa(\tau)=0$。
+\end{lemma}
+\begin{proof}
+令 $W=O\kappa(\tau)\subset M[\ell]$。
+若 $W=0$ 即完成；否则作为有限
+$\mathbb F_\ell$ 向量空间选基 $b_i$，
+其坐标泛函 $f_i:W\to\mathbb F_\ell$
+延拓到 $M[\ell]$，只要求 $\mathbb F_\ell$
+线性，不能要求 $O$ 线性。
+固定原始 $\ell$ 次单位根 $\zeta$。
+在 $G_K$ 上，$\Upsilon_*$ 模 $\ell$ 的作用
+平凡，故 $f_i\kappa|_{G_K}$ 是连续同态。
+由经典 Kummer/Hilbert 90，取 $r_i\ne0$
+使
+\[
+ \frac{g(r_i)}{r_i}=\zeta^{f_i(\kappa(g))}
+ \quad(g\in G_K).
+\]
+于是 $y_i=r_i^\ell\in K^\times$。
+这里 $\kappa$ 的正次字符和 $x$ 的逆字符
+是不同的，不能交换。
+对非 $\ell q$ 的处，若 $x$ 不杀分解群，
+则其下方素数不在 $T$；因 $\kappa$ 的
+惯性消失，$r_i$ 被该处的 $G_K$ 惯性固定。
+在 v0.271 的 Artin 引理应用于 $y_i$ 时
+取辅助元素 $r_i$，$y_i/r_i^\ell=1$，
+所以满足真实局部前件。
+令 $U=(\mathbb Z/N\ell)^\times$，
+取 $\sigma_u$ 的 cyclotomic 类为 $u$，
+记 $k_{i,u}=\operatorname{ord}_B(\sigma_u y_i)$。
+该 Artin 引理给
+\[
+ A_i\,d_0x(\phi)=0,\qquad
+ A_i=\sum_{u\in U}k_{i,u}u^e\psi(u)\in O.
+\]
+因 $d_0x(\phi)\ne0$，$A_i$ 不可能为单位，
+故 $A_i$ 属于 $O$ 的极大理想 $\mathfrak m$。
+
+现在比较 Kummer 赋值与惯性。
+$q$ 在 $K$ 完全分裂，故 $K_B=\mathbb Q_q$，
+$q$ 是局部 uniformizer。
+选 $q^{1/\ell}$，写
+$\tau(q^{1/\ell})/q^{1/\ell}=\zeta^j$
+（$j\in\mathbb F_\ell$）。
+任何局部单位的 $\ell$ 次根在最大非分歧扩张
+中，因 $q\ne\ell$，剩余域可解后 Hensel 提升。
+所以对任意 $y\in K^\times$、$\ell$ 次根 $r$，
+\[
+ \tau(r)/r=\zeta^{j\,\operatorname{ord}_B(y)}.
+\]
+特别对 $\sigma_u r_i$，左边又等于
+$\sigma_u((\sigma_u^{-1}\tau\sigma_u)(r_i)/r_i)$。
+因 $\tau\in G_K$，cocycle 共轭公式给
+$\kappa(\sigma_u^{-1}\tau\sigma_u)
+=\Upsilon_*(\sigma_u)^{-1}\kappa(\tau)$，
+且 $\sigma_u$ 在 $\mu_\ell$ 上为 $u$ 次幂。
+故
+\[
+ j k_{i,u}
+ = f_i\big((u^e\psi(u))^{-1}\kappa(\tau)\big)
+                 \quad\text{于 }\mathbb F_\ell.
+\]
+右边的向量在 $W$，因为 $u$ 及 $\psi(u)$
+均为单位。用基坐标恢复向量，
+乘 $u^e\psi(u)$，再对 $u$ 求和，得到
+\[
+ \varphi(N\ell)\kappa(\tau)=
+             \sum_i A_i\,j b_i\in\mathfrak m W.
+\]
+由于 $\varphi(N\ell)$ 为单位，得
+$\kappa(\tau)\in\mathfrak m W$。
+而 $W=O\kappa(\tau)$，Nakayama 引理给 $W=0$。
+也可写 $\kappa(\tau)=a'\kappa(\tau)$，
+$a'\in\mathfrak m$，$1-a'$ 是单位，
+直接得到 $\kappa(\tau)=0$。
+整个计算未除以 $j$，故不要求所给 $\tau$
+是惯性的生成元。
+\end{proof}
+这对应源的 \texttt{reciprocity\_mod\_ell}：
+Kummer 坐标、局部 valuation 与根之惯性作用、
+全局 Artin 和及最后极大理想消去。
+消费经典 Hilbert 90、Hensel 引理与局部类域论，
+以及 v0.271 的实际 Artin 引理。
+该子链形成纸面推导，需独立复核
+源 \texttt{PadicIntegerRing} 与模 $\ell$ 作用
+的全部前件。与 v0.272 的降阶归纳相接后，
+大素数检测点的剩余主要供给缩为导数类构造、
+Frobenius--inertia 关系及有限性。
+
+\subsection{IV：CM 奇 Selmer 模的字符分解}
+核对 \texttt{OddShaBound.lean} 中
+\texttt{exists\_length\_shaOdd\_le} 的
+\texttt{hZ}、\texttt{hPhi} 构造。
+固定 CM 域 $E\subset\mathbb Q(\zeta_N)$，
+写 $G=G_{\mathbb Q}$、$H=G_E$，
+$H_0=G_{\mathbb Q(\zeta_N)}\subset H$，
+$c$ 为复共轭（$c^2=1$）。
+设 $e>0$，$x\in\mathrm{shaOdd}$，
+即 $x:H\to O/\ell^\nu O$ 是字符
+$\mathrm{cyc}_\ell^{-e}$ 的连续 cocycle，
+且 $x(cgc^{-1})=-x(g)$ 于 $g\in H$。
+同时它满足源在 $\ell$ 上方完整 cyclotomic
+核与非 $\ell$ 惯性的消失条件。
+因 $H_0$ 为正常交换商之核，
+\[
+ b(u,g)=u(cgc^{-1}g^{-1})u^{-1}\in H_0
+\]
+对任意 $u,g\in G$ 成立，且完整 cyclotomic
+字符在 $b(u,g)$ 上为1。
+令 $U=G/H_0=(\mathbb Z/N)^\times$，
+取截面 $s:U\to G$，$s(1)=1$。
+对每个 $O$ 值 Dirichlet 字符 $\psi$，
+令 $\Upsilon_\psi=\mathrm{cyc}_\ell^e\psi$，
+构造
+\[
+ z_\psi(g)=\sum_{t\in U}
+        \Upsilon_\psi(s(t))x(b(s(t),g)).
+\]
+
+先检验截面无关性。若 $u'=hu$、$h\in H_0$，
+则 $b(u',g)=hb(u,g)h^{-1}$。
+因 $b$ 的 cyclotomic 字符为1，
+cocycle 共轭给
+$x(hbh^{-1})=\mathrm{cyc}_\ell(h)^{-e}x(b)$。
+与 $\Upsilon_\psi(h)$ 相乘恰抵消，
+因为 $\psi(h)=1$。故求和项只依赖 $u$ 的类。
+恒等式
+$b(u,gg')=b(u,g)b(ug,g')$，
+以及 $b$ 上 cyclotomic 作用平凡，给
+$x(b(u,gg'))=x(b(u,g))+x(b(ug,g'))$。
+在第二和用 $t\mapsto t[g]$ 换元，
+得到
+\[
+ z_\psi(gg')=z_\psi(g)+
+                     \Upsilon_\psi(g)^{-1}z_\psi(g').
+\]
+有限和与连续映射复合保留局部常值性；
+$b(u,c)=1$，故 $z_\psi(c)=0$。
+若 $g\in H_0$ 且在 component 的
+局部消失集合中，则 $ugu^{-1}$ 和
+$ucgc^{-1}u^{-1}$ 均在 $H$ 的相应
+共轭局部消失集合中（完整 cyclotomic
+字符与惯性、分解群条件在共轭下保持）。
+它们的 $x$ 值均为零，cocycle 公式给
+$x(b(u,g))=0$。所以 $z_\psi$ 确为源
+\texttt{component} 中的逆字符 cocycle。
+
+设 $O$ 含阶为 $U$ 的指数的原始单位根。
+对任意 $t\in U$，
+$\sum_\psi\psi(t)=|U|$ 若 $t=1$，
+否则为0：有限交换群分解为循环群，
+对每个循环因子用几何和即可。
+在特征零整环先证明，不在模 $\ell^\nu$
+除以 $|U|$，再约化到商环。
+所以
+\[
+ \sum_\psi z_\psi(g)=\varphi(N)x(b(1,g)).
+\]
+对于 $g\in H$，由
+$b(1,g)g=cgc^{-1}$ 及 $b$ 的字符为1，
+$x(b(1,g))=x(cgc^{-1})-x(g)=-2x(g)$。
+另一方面 $z_\psi(c)=0$ 给
+$z_\psi(cgc^{-1})=\Upsilon_\psi(c)^{-1}z_\psi(g)$。
+若所有奇 $\Upsilon_\psi$ 的 $z_\psi$ 为零，
+其余偶字符的项在共轭下不变。
+比较两次字符和得
+\[
+ 4\varphi(N)x(g)=0\quad(g\in H).
+\]
+不要求 $\ell\nmid2\varphi(N)$。
+将该结论应用到 $4X_e^2x$，
+消费前面奇分量的 annihilator，
+得到实际统一杀因子
+\[
+ 16\varphi(N)X_e^2\cdot x=0 .
+\]
+这重构源的奇字符分量传递，保留小素数
+不可除的因子 $4\varphi(N)$，与 v0.265
+统一整数 $Y_e=16\varphi(N)X_e^2$ 相符。
+对于大素数 $\ell>N+e+3$，该因子
+$4\varphi(N)$ 为单位；若每个奇分量有
+$v_\ell(X_e)+1$ 个检测点 $\gamma_{\psi,i}$，
+则所有 $b(s(t),\gamma_{\psi,i})$ 联合检测
+$x$：在它们上为零即令每个
+$z_\psi(\gamma_{\psi,i})=0$，再用检测点
+及上述字符和得到 $x=0$。
+检测点数不超过
+$\varphi(N)^2(v_\ell(X_e)+1)$。
+源 $y=N+t+3$、$X_e\le2^{y^6}$，
+故 $v_\ell(X_e)\le y^6$，点数
+$\le y^2(y^6+1)\le y^{20}$（$y\ge4$）。
+配合每点 annihilator $Y_e$，长度至多
+$y^{20}v(Y_e)$，统一整数预算正如 v0.265。
+小素数的检测点构造及大素数导数类供给
+尚需闭合，未宣布全部 Selmer 长度定理完成。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
