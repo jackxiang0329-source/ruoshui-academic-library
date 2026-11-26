@@ -37,3 +37,7 @@ make zhang-check        # 进一步检查 PDF 文本、日志、题答锚点与�
 ~~~
 
 请先安装官方 ElegantBook 模板及中文 XeLaTeX 依赖；可用 `kpsewhich elegantbook.cls` 确认模板。PDF 检查还需要 Poppler 与支持 `Document.resolve_names()` 的 PyMuPDF。源码结构检查不替代原文核对、数学审校或全书版面验收。当前真实 ElegantBook 全书编译尚未验收；既有样例编译不可视为全书通过。
+
+### GitHub Actions 自动验收
+
+新增 [Zhang 教材编译与质检](../../actions/workflows/zhang-book.yml) 流程：修改教材、构建入口或质检脚本时触发，也可手动执行。使用官方 ElegantBook v4.7 标签对应提交 `0ff65a821726d945bc425b2ea560aea8227bf6c1`，在构建环境安装类文件，不向教材目录添加第三方模板。先检查源码，再用 XeLaTeX 编译，最后检查 PDF 文本、日志与题答导航。PDF 与日志仅作为私有仓库 Actions 构建产物保留 7 天，不自动发布、不提交中间文件。是否通过以实际运行日志为准；流程配置本身不代表已经编译成功。

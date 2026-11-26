@@ -1,0 +1,57 @@
+name: Zhang 教材编译与质检
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'books/zhang-challenging-problems.tex'
+      - 'tools/check.py'
+      - 'Makefile'
+      - '.github/workflows/zhang-book.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zhang-book-main
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 安装 XeLaTeX 与中文排版依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-bibtex-extra biber poppler-utils python3-pymupdf curl
+      - name: 安装固定版本的官方 ElegantBook
+        run: |
+          set -eu
+          template_dir="$(kpsewhich -var-value=TEXMFHOME)/tex/latex/elegantbook"
+          mkdir -p "$template_dir"
+          curl --fail --location --retry 3 --output "$template_dir/elegantbook.cls" https://raw.githubusercontent.com/ElegantLaTeX/ElegantBook/0ff65a821726d945bc425b2ea560aea8227bf6c1/elegantbook.cls
+          test "$(kpsewhich elegantbook.cls)" = "$template_dir/elegantbook.cls"
+          sha256sum "$template_dir/elegantbook.cls"
+          xelatex --version | head -n 1
+      - name: 源码检查
+        run: make zhang-source-check
+      - name: 全书编译
+        run: make zhang
+      - name: PDF 文本与导航验收
+        run: make zhang-check
+      - name: 保存编译日志与 PDF
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhang-build-${{ github.sha }}
+          path: |
+            build/zhang-challenging-problems.pdf
+            build/zhang-challenging-problems.log
+            build/zhang-challenging-problems.fls
+          if-no-files-found: warn
+          retention-days: 7
