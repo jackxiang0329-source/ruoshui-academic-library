@@ -3873,6 +3873,67 @@ H=C^{\mathsf T}G\bar C .
 \par 对实半正定对称 $A$，欲证 $(x^{\mathsf T}Ay)^2\le(x^{\mathsf T}Ax)(y^{\mathsf T}Ay)$。三种方法：对 $A+tI$ 的正定内积使用通常不等式再取 $t\downarrow0$；将 $A=C^{\mathsf T}C$ 后应用于 $Cx,Cy$；利用 $(tx+y)^{\mathsf T}A(tx+y)\ge0$ 的判别式，若二次项为零则 $Ax=0$，交叉项亦零。第二法还给出等号恰当 $Cx,Cy$ 线性相关（包括零向量）。
 \ex{9.10} 实、复空间中恒有 $(Tx,x)=0$ 的算子。
 \par 实空间当 $n\ge2$ 时任取非零反对称阵；补注 $n=1$ 时不存在非零解。复空间将 $x+y$、$x+\mathrm i y$ 代入条件得 $(Tx,y)+(Ty,x)=0$ 及 $-\mathrm i(Tx,y)+\mathrm i(Ty,x)=0$，故 $(Tx,y)=0$，由非退化性知 $T=0$。原书第二法从谱及 Jordan 链出发：所有特征值为零；若 $Te_2=e_1\ne0,Te_1=0$，对 $e_2$、$e_1+e_2$ 应用条件得 $(e_1,e_2)=0$ 与 $\|e_1\|^2=0$，矛盾。第三法跨页待回查。
-% 下一批：PDF第511页（印刷第501页），回查例9.10余段，续§9.2--§9.3。
+
+
+% 第六十七轮：PDF第511--519页（印刷第501--509页），例9.10回查及例9.11--9.24。
+\paragraph{例9.10第三证法回查} 令 $q(x)=(Tx,x)$。按第一变量线性的约定，
+\[
+(Tx,y)=\tfrac14[q(x+y)-q(x-y)]+\tfrac{\mathrm i}{4}[q(x+\mathrm iy)-q(x-\mathrm iy)].
+\]
+展开四项即可验证；此式不要求 $T$ 自伴随。若 $q$ 恒零，取 $y=Tx$ 即得 $Tx=0$。
+\section{Gram--Schmidt正交化方法和正交补空间}
+设实内积空间基为 $u_1,\ldots,u_n$，正交化后为 $v_i$，归一化为 $w_i$。则 $(u_i)=(v_i)B=(w_i)C$，其中 $B$ 为单位上三角阵，$C$ 为正对角上三角阵。若 $A$ 为原 Gram 阵、$D=\operatorname{diag}(\|v_i\|^2)$，则 $A=B^{\mathsf T}DB=C^{\mathsf T}C$。唯一性来自正对角 Cholesky 分解。对标准正交组 $w_i$，$p=\sum_i(u,w_i)w_i$ 是 $u$ 在其张成空间 $W$ 的正交投影；由 $\|u-z\|^2=\|u-p\|^2+\|p-z\|^2$（$z\in W$）得唯一最佳逼近，且 $\sum_i|(u,w_i)|^2\le\|u\|^2$。
+\ex{9.11} Legendre 多项式的正交归一化。
+\par 在次数不超过 $n$ 的实多项式空间上取 $(f,g)=\int_{-1}^1fg$。记 $u_k=(d/dx)^k(x^2-1)^k$（含 $u_0=1$）。因端点的前 $k-1$ 阶导数全零，分部积分 $k$ 次得 $(u_k,x^j)=0$（$j<k$），且 $(u_k,x^k)=k!\int_{-1}^1(1-x^2)^k\,dx$。首项系数为 $(2k)!/k!$，故
+\[
+\|u_k\|^2=(2k)!\int_{-1}^1(1-x^2)^k\,dx
+=\frac{2^{k+1}k!(2k)!}{(2k+1)!!}
+=\frac{2^{2k+1}(k!)^2}{2k+1}.
+\]
+积分的递推为 $I_k=2kI_{k-1}/(2k+1)$，$I_0=2$，可由 $\int_{-1}^1 (x(1-x^2)^k)'dx=0$ 得出。令 $w_k=u_k/\|u_k\|$；它在次数 $\le k$ 的空间中与所有低次多项式正交，且首项正，因此唯一，正是 Gram--Schmidt 结果。前四项为 $1/\sqrt2,\sqrt{3/2}x,\sqrt{5/8}(3x^2-1),\sqrt{7/8}(5x^3-3x)$。
+\ex{9.12} 指数函数在三次多项式空间的最佳平方逼近。
+\par 采用例9.11的内积，投影系数依次为
+\[
+c_0=(e-e^{-1})/\sqrt2,\quad c_1=\sqrt6e^{-1},\quad
+c_2=\tfrac{\sqrt{10}}2(e-7e^{-1}),\quad
+c_3=\tfrac{\sqrt{14}}2(37e^{-1}-5e).
+\]
+由分部积分逐项取得。最优多项式 $p=\sum_{k=0}^3c_kw_k$，唯一最小平方误差为 $(e^2-e^{-2})/2-\sum_{k=0}^3 c_k^2\approx 0.00002228887042$。独立核验以精确积分计算，避免浮点相消损失。
+\ex{9.13} 方阵的 QR 分解及非异情形唯一性。
+\par 对列 $a_j$ 逐次减去此前非零标准正交向量的投影，余量非零时归一化为 $w_j$，否则暂记 $w_j=0$。由构造 $a_j=\sum_{i<j}(a_j,w_i)w_i+\|r_j\|w_j$，系数阵 $R$ 上三角、对角非负，且 $w_i=0$ 时第 $i$ 行全零。用正交补的基填补所有零向量，得正交或酉矩阵 $Q$，仍有 $A=QR$。非异时 $R$ 正对角；若 $QR=Q_1R_1$，则 $Q^{-1}Q_1=RR_1^{-1}$ 为酉上三角阵，由列的正交性逐列得其为对角阵，且对角元为正实数并模为1，故为 $I$。奇异时不声称唯一。
+\paragraph{例8.12及8.78补充证法} 对实半正定阵 $A=P^{\mathsf T}P$，由例9.13取 $P=QC$，故 $A=C^{\mathsf T}C$。上面算法在 $c_{ii}=0$ 时保证该行全零；令 $D=\operatorname{diag}(c_{ii}^2)$，非零行除以 $c_{ii}$，零行用相应单位行替代，得到单位上三角 $B$，有 $A=B^{\mathsf T}DB$。反向直接由型值非负。非异时 Cholesky 与 QR 可相互构造：若 $A^{\mathsf T}A=R^{\mathsf T}R$，则 $Q=AR^{-1}$ 为正交阵。
+\ex{9.14} 半正定 Gram 矩阵的实现。
+\par 若 $m$ 阶实半正定矩阵 $A$ 秩为 $r\le n$，取满行秩 $T\in\mathbb R^{r\times m}$ 使 $A=T^{\mathsf T}T$（谱分解）。选 $n$ 维欧氏空间的标准正交基 $e_i$，用 $T$ 各列作为前 $r$ 个坐标构造 $m$ 个向量，其 Gram 阵即 $A$。$r=0$ 时全部取零。
+\ex{9.15} 正交化不改变 Gram 行列式。
+\par 无关组 $u_i$ 正交化为 $v_i$，过渡阵 $B$ 单位上三角，故 $\det G(u)=\det(B^{\mathsf T}G(v)B)=\prod_i\|v_i\|^2$。几何上该积的平方根等于逐次取底与高得到的平行多面体体积。
+\ex{9.16} Gram 行列式不等式及等号。
+\par 半正定性给出 $0\le\det G(u)$。若相关，行列式为零，右端 $\prod_i\|u_i\|^2$ 为零恰当某向量为零；若无关，例9.15及 $\|v_i\|^2=\|u_i\|^2-\sum_{j<i}|(u_i,v_j)|^2/\|v_j\|^2$ 给出
+\[
+0\le\det G(u)\le\prod_i\|u_i\|^2.
+\]
+无关情形等号恰当每个投影系数为零，即原组两两正交。两情形合并得原书等号条件。
+\ex{9.17} Hadamard 不等式。
+\par 对实方阵 $A$ 的列应用例9.16，$\det(A^{\mathsf T}A)=(\det A)^2\le\prod_j\sum_i a_{ij}^2$。若 $|a_{ij}|\le M$，则 $|\det A|\le M^n n^{n/2}$。复情形采用共轭转置得 $|\det A|^2\le\prod_j\sum_i|a_{ij}|^2$；第一变量线性时 Gram 阵为 $A^{\mathsf T}\bar A$，其行列式相同。
+\ex{9.18} 正交补的四个恒等式。
+\par 有限维内积空间内 $(U^\perp)^\perp=U$（由包含关系及等维），$(U_1+U_2)^\perp=U_1^\perp\cap U_2^\perp$（逐项正交），对后一式取双重正交补得 $(U_1\cap U_2)^\perp=U_1^\perp+U_2^\perp$；$V^\perp=0,0^\perp=V$。
+\ex{9.19} 任意子集的正交补。
+\par $S^\perp$ 是线性约束的核之交，故为子空间；按线性性 $S^\perp=(\operatorname{span}S)^\perp$，双重正交补便为 $\operatorname{span}S$（有限维）。空集也成立。
+\ex{9.20} 齐次方程解空间的正交补。
+\par 若 $U=\ker A$，选 $U$ 的基为 $B$ 的各列，则 $U^\perp=\ker B^{\mathsf T}$，亦等于 $\operatorname{im}A^{\mathsf T}$，后一结论由包含及秩零度定理得出。若 $U=0$，空矩阵 $B$ 给出无约束方程。
+\ex{9.21} 非齐次线性方程的可解性。
+\par $Ax=b$ 可解恰当 $b\in\operatorname{im}A=(\ker A^{\mathsf T})^\perp$，即 $y^{\mathsf T}b=0$ 对所有 $A^{\mathsf T}y=0$ 成立；这是列空间与左核的正交补关系。
+\ex{9.22} 对称阵与反对称阵空间的正交直和。
+\par 每个实阵唯一分解为 $(A+A^{\mathsf T})/2+(A-A^{\mathsf T})/2$。对称 $H$、反对称 $S$ 满足 $\operatorname{tr}(HS^{\mathsf T})=-\operatorname{tr}(HS)=0$，因为转置和循环迹给出 $\operatorname{tr}(HS)=-\operatorname{tr}(SH)=-\operatorname{tr}(HS)$。因此在 Frobenius 内积下两空间正交。
+\paragraph{例9.11第二证法回查} 按次数递增归纳：第 $k+1$ 次正交化的单位向量属于低次多项式空间的一维正交补，且首项正；与上面 $w_{k+1}$ 必一致。
+\section{伴随}
+\ex{9.23} 伴随的五条运算律。
+\par 标准正交基下取共轭转置，立即得到 $(T+S)^*=T^*+S^*$、$(cT)^*=\bar cT^*$、$(TS)^*=S^*T^*$、$(T^*)^*=T$ 及非异时 $(T^*)^{-1}=(T^{-1})^*$。例如 $(TSx,y)=(Sx,T^*y)=(x,S^*T^*y)$，由唯一性得到第三式；其余亦可由定义证明。
+\ex{9.24} 伴随算子的谱。
+\par 在标准正交基下，$A^*=\bar A^{\mathsf T}$，故
+\[
+\det(tI-A^*)=\overline{\det(\bar t I-A)}.
+\]
+若 $A$ 的复谱按重数列为 $\lambda_i$，则 $A^*$ 的复谱为 $\bar\lambda_i$，重数不变。实情形允许先复化，实谱或共轭成对复谱不影响公式。独立证明已闭合，原书跨页余段待核。
+% 下一批：PDF第520页（印刷第510页），回查例9.24证明余段，续§9.4。
 
 \end{document}
