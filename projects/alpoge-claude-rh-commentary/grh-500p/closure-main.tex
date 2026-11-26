@@ -2653,6 +2653,234 @@ $\deg_j\nu\le Nnk(\ell+2)P^\ell$。
 Levi 共轭与最终对角配对仍需单独组装，
 不因系数估计已闭合就标记整个投影完成。
 
+
+\subsection{III：相干主项的共同归一化}
+核对 \texttt{Moments.lean} 的
+\texttt{energy\_fixingSet\_le} 与
+\texttt{GlobalSieve.lean} 的 \texttt{sieve}，
+以及 \texttt{Setup.lean} 的
+\texttt{packetConst\_mul\_mass\_le}。
+设 $f$ 为无限处数，$k=|\kappa|$（此处不是
+源在模式匹配后的 $k-1$），$n=\varrho+1$，
+$V=\mathrm{vol}(\widehat O_E)$，
+$c_G=\mathrm{openCellConst}>0$，$I$ 为
+BesselCoord 的基数，$\nu=\mathrm{unipCovolume}$，
+$D=\mathrm{mainEnergy}$、$\mathfrak d=\mathrm{besselDegree}$。
+置
+\[
+ L_{v,j}=\mathrm{frameScaleSq}(v,j)>0,\quad
+ L_*=\prod_{v,j}L_{v,j},\quad
+ F_*=\prod_{v,j} L_{v,j}^{k+2(\varrho-j)}.
+\]
+实际 \texttt{frameScaleProd} 为 $F_*$。
+而 \texttt{Moments} 中在 $k$ 的后继模式匹配
+后出现的标量 $r_0$ 为
+\[
+ r_0=\frac{c_G^{f/2}}I
+ \prod_{v,j}L_{v,j}^{k-1+2(\varrho-j)}
+ =\frac{c_G^{f/2}F_*}{I L_*}.
+\]
+特别是 $r_0>0$，且不能把后继模式匹配后的
+指数错当成原 $k+2(\varrho-j)$。
+
+记 $a=|A|\le f$，$y=b^{-6ka}$。
+对任意有限相干 link 族，源按同一末值 $t$
+分组，用 \texttt{exists\_hasSum\_cosetAmplitude}
+展开为有限 Weyl 截断的极限。
+对每个有限截断选共同有限处集 $T$，使 Weyl
+参数为 $T$ 单位且实际项在 $T$ 外整。
+再取同一个水平群 $Z$ 及充分小的紧开邻域
+$L_0$（有限个 $t$ 的邻域条件取交）。
+有限处 sieve 系统的底层界
+$e=(1+b^{-6})y$；各无限处系统的底层界
+$(1+b^{-10})/\deg_v$。
+前轮 \texttt{sum\_blocks\_le\_topKernel}
+及 \texttt{sieve} 若满足其实际前件，给
+\[
+ r_0^2 C_{\rm cut}\le
+ (1+b^{-6})\,\mathrm{packetConst}\,
+ \frac{V^n}{L_*^2\mathfrak d}
+ \big((1+b^{-10})^f(1+b^{-6})y
+             +b^{-6kf-10}\big).
+\]
+$C_{\rm cut}$ 是未除以 $\nu^2$ 的有限相干
+link 权平方和。这里 \texttt{sieve} 的
+$\prod_j(V/\prod_v L_{v,j}^2)$ 正是
+$V^n/L_*^2$，而 $\prod_v\deg_v=\mathfrak d$。
+源的 admissibility 给
+\[
+ \mathrm{packetConst}\le
+ (1+b^{-9})\frac{D\mathfrak d c_G^f}{V^n}
+                 \left(\frac{\nu F_*}I\right)^2.
+\]
+代入并除 $r_0^2\nu^2$，所有尺度项、维数项、
+体积项和开胞常数恰好抵消：
+\[
+ \frac{C_{\rm cut}}{\nu^2}\le
+ (1+b^{-6})(1+b^{-9})D
+ \big((1+b^{-10})^f(1+b^{-6})y+b^{-6kf-10}\big).
+\]
+由 $a\le f$，最后一项不超过 $b^{-10}y$。
+且 $f\le b/1000$，由 $1+t\le e^t$、
+$e^s\le1+2s$ 于 $0\le s\le1/2$，
+得到 $(1+b^{-10})^f\le1+b^{-9}$。
+令 $t=b^{-6}\le10^{-18}$，则 $b^{-9},b^{-10}\le t$，
+总乘数不超过
+$(1+t)^2((1+t)^2+t)\le(1+t)^5$；
+最后一步因 $(1+t)^2+t\le(1+t)^3$。
+由二项式展开 $(1+t)^5\le1+6t$（$t\le10^{-2}$），
+且 $6t\le b^{-4}$，故
+\[
+ C_{\rm cut}/\nu^2\le(1+b^{-4})D y .
+\]
+对固定有限相干族，先取有限 Weyl 截断，再取
+各 cosetAmplitude 的有限处展开极限；平方范数
+及有限和连续，统一上界保持。
+最后非负可数和由所有有限子和上确界定义，
+得到同样的 \texttt{linkEnergy} 上界。
+不允许把依赖截断的 $T$ 或 $L_0$ 当作一个
+固定无穷级别；这里只要求每个截断的统一常数。
+结合 v0.263 的实际尾项，给
+\[
+ \mathrm{energy}(\mathrm{fixingSet})
+ \le(1-b^{-4})(1+9b^{-4})D y .
+\]
+这里完成的是源的共同归一化、数值吸收和有限
+截断到极限的传递；仍依赖已明确列出的
+\texttt{exists\_hasSum\_cosetAmplitude}、
+\texttt{sum\_blocks\_le\_topKernel}、
+\texttt{exists\_finite\_sieveSystem}、
+\texttt{sieve}、admissibility 的实际供给
+以及无限处 bandLimit 与有限处密度的一致性。
+这些局部分析前件尚未独立证明，故板块 III
+仍不能标为整体闭合。
+
+\subsection{IV：统一 Stickelberger 整数的显式构造}
+核读 \texttt{StickelbergerInteger.lean} 的
+\texttt{IsStickelbergerBound} 与
+\texttt{exists\_isStickelbergerBound}。
+固定整数 $N,e\ge1$。记 $B_m(X)$ 为 Bernoulli
+多项式，取
+\[
+ P(X)=(e+3)!\,N^{e+2} B_{e+2}(X/N),
+ \quad D=(e+3)!(e+2)N,\quad b(X)=P'(X).
+\]
+由 Bernoulli 数递推
+$B_m=-(m+1)^{-1}\sum_{j<m}\binom{m+1}{j}B_j$
+归纳知 $(m+1)!B_m\in\mathbb Z$，
+因此 $(m+1)!N^m B_m(X/N)$ 为整多项式。
+故 $P,b\in\mathbb Z[X]$。
+标准差分及导数恒等式给
+\[
+ P(X+N)-P(X)=D X^{e+1},\quad
+ b(X)=DN^e B_{e+1}(X/N).
+\]
+
+设 $G=(\mathbb Z/N\mathbb Z)^\times$，
+$\bar t$ 为 $0,\ldots,N-1$ 的代表。
+定义整函数
+\[
+ g(t)=2b(\bar t)+(-1)^e{\bf1}_{t=1}+{\bf1}_{t=-1},
+ \qquad T_{s,t}=g(t/s)\quad(s,t\in G).
+\]
+对任意系数域中的乘法字符 $\chi$，
+向量 $(\chi(t))_t$ 是 $T$ 的特征向量，特征值
+$\lambda_\chi=\sum_t g(t)\chi(t)$。
+在复数域，
+$\sum_t b(\bar t)\chi(t)=
+ -D(e+1)L(-e,\chi)$，由 Hurwitz zeta 的
+Bernoulli 负整数值公式直接得出。
+（因 $L(-e,\chi)=-N^e/(e+1)
+ \sum_t\chi(t)B_{e+1}(\bar t/N)$。）
+若 $\chi(-1)=(-1)^e$，该 $L$ 值为零，
+故 $\lambda_\chi=2(-1)^e\ne0$。
+若 $\chi(-1)=-(-1)^e$，修正项抵消，
+$\lambda_\chi=-2D(e+1)L(-e,\chi)\ne0$。
+后一非零性只用经典 Dirichlet 函数方程与
+$\Re s>1$ 的 Euler 乘积；非本原情形
+额外 Euler 因子 $1-\chi^*(p)p^e$ 不为零，
+因为 $e\ge1$，$\chi^*(p)$ 或为零或模1。
+全部复字符给 $G$ 的 Fourier 基，故 $\det T\ne0$。
+这不是使用 GRH，也不依赖临界带零点估计。
+
+令 $c_1=N+1,c_2=2N+1$，
+$a(c)=(c^e-1)(c^{e+1}-1)$，取
+\[
+ X_e=|\det T|\,a(c_1)a(c_2)>0.
+\]
+$\gcd(c_1,c_2)=1$，且两者模 $N$ 都为1。
+任意素数 $\ell$ 至少与一个 $c$ 互素，
+且该 $a(c)\mid X_e$。
+这给 \texttt{IsStickelbergerBound} 的第一条。
+
+对任意特征零整环 $O$ 及反奇偶 Dirichlet 字符
+$\chi$，矩阵特征向量等式仍成立。
+乘伴随矩阵并取单位元坐标（$\chi(1)=1$），
+给 $\det T\in\lambda_\chi O$。
+在反奇偶情形 $\lambda_\chi=2B$，
+$B=\sum_{t=0}^{N-1}\chi(t)b(t)$，
+故有 $u\in O$ 满足 $X_e=2uB$。
+这不要求 $O$ 中全部复字符存在，也不除以
+$\varphi(N)$ 或 $2$。
+
+现设 $c\equiv1\bmod N$、$m\ge1$、$(c,m)=1$，
+$f_0=Nm$，记
+\[
+ S=\sum_{a=0}^{f_0-1}\chi(a)a^{e+1},\qquad
+ A=\sum_{a=0}^{f_0-1}\left\lfloor\frac{ca}{f_0}\right\rfloor
+                   a^e\chi(a).
+\]
+乘 $c$ 置换模 $f_0$ 的代表，且保持字符值。
+把余数 $ca-f_0\lfloor ca/f_0\rfloor$
+的 $e+1$ 次幂按二项式展开，模 $f_0^2$ 得
+\[
+ (c^{e+1}-1)S\equiv(e+1)c^e f_0 A\pmod{f_0^2O}.
+\]
+这是实际 \texttt{voronoi\_congruence}。
+另一方面，对 $a$ 按模 $N$ 分组差分望远镜，
+\[
+ DS=\sum_{r=0}^{N-1}\chi(r)(P(r+f_0)-P(r))
+ \equiv f_0 B\pmod{f_0^2O}.
+\]
+整多项式的 Taylor 展开在此只用二项式公式，
+没有分母。两同余相结合并在特征零整环中
+消去非零 $f_0$，得到
+\[
+ (c^{e+1}-1)B\equiv D(e+1)c^e A\pmod{f_0O}.
+\]
+乘 $2u$，置 $w=uD(e+1)c^e$，
+即 $(c^{e+1}-1)X_e\equiv2wA\pmod{mO}$。
+$w$ 与 $m$ 无关，满足定义中的统一量词。
+
+最后验算整数尺度，令 $y=N+e+3\ge5$。
+Bernoulli 多项式的经典 Fourier 展开于 $[0,1]$
+及 $\zeta(e+1)\le\zeta(2)<2$ 给
+$|B_{e+1}(x)|\le 4(e+1)!$。
+令 $M=DN^e(e+1)!$，则 $|b(\bar t)|\le4M$，
+$|g(t)|\le10M$。$d=|G|\le y$，
+行列式展开给 $|\det T|\le d!(10M)^d$。
+因 $(e+3)!\le y^y$、$e+2,N\le y$、
+$N^e,(e+1)!\le y^y$，有 $M\le y^{3y+2}$。
+而 $c_1,c_2\le2y$，故 $a(c_1)a(c_2)\le(2y)^{4e+2}$。
+从而
+\[
+ \log_2 X_e
+ \le y\log_2 y+y(4+(3y+2)\log_2 y)
+          +(4y+2)(1+\log_2 y)
+ \le y^6 .
+\]
+末不等式用 $\log_2 y\le y$ 代入，
+右边多项式上界 $3y^3+7y^2+10y+2\le y^6$
+于 $y\ge5$。这证明所需
+$X_e\le2^{(N+e+3)^6}$。
+因此该统一整数构造及 Voronoi 同余已具纸面
+推导，消费的经典 Bernoulli/Fourier/Dirichlet
+函数公式仍需逐项补齐精确文献位置。
+但从 StickelbergerBound 到实际正扭曲 Selmer
+分量 annihilator 的 Kolyvagin 层、检测点、
+字符分量传递尚未完成，不可据此宣称
+\texttt{exists\_length\_shaOdd\_le} 已全闭合。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
