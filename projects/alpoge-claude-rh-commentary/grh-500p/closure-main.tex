@@ -2341,6 +2341,194 @@ HeckeSizes 的更精细 $N(k+1)$ 项逐一核验；
 其 Frobenius 放大、最小权单项式与跨旗
 \texttt{root\_lemma} 的整性条件尚需闭合。
 
+
+\subsection{II：近似投影的整求值与对角配对}
+\begin{lemma}[有限剩余域上的整求值张成]\label{core:compact-eval}
+设 $W$ 为局部环，其剩余域为 $\mathbb F_Q$，
+$d$ 为次数 $e$ 的齐次多项式，某个整点上取单位值。
+若 $n+e\le Q$，则所有满足 $d(b)\in W^\times$
+的点 $b$ 的次数 $n$ 单项式求值向量张成
+$W^{\{\alpha:|\alpha|=n\}}$。
+经任意环映射 $W\to O$ 后亦张成相应 $O$ 模。
+\end{lemma}
+\begin{proof}
+先在剩余域上证明。若不张成，则存在非零齐次
+多项式 $f$ 次数 $n$，在 $\bar d\ne0$ 的点上为零。
+因此 $f\bar d$ 在所有 $\mathbb F_Q$ 点为零，
+且齐次次数 $n+e\le Q$。
+对每变量按 $X_i^Q-X_i$ 取余，所得各变量
+次数均小于 $Q$。这样的多项式若在全网格为零，
+逐变量用一元根数界归纳可知其恒为零。
+若原齐次次数小于 $Q$，取余无变化；
+若恰等于 $Q$，唯一需替换的单项式是 $X_i^Q$，
+它们变成互异的 $X_i$，且与其他次数 $Q$
+单项式无冲突（$Q>1$）。故取余在该齐次空间
+单射。于是 $f\bar d=0$，与域上整环性质及
+$\bar d\ne0$ 矛盾。
+选择一组剩余域求值基并提升，其方阵行列式
+在模极大理想后非零，故为 $W$ 中单位，
+相应矩阵可逆。沿环映射仍可逆，结论成立。
+\end{proof}
+此即 \texttt{ClassMean.eq\_top\_of\_eval\_monomial}。
+取 $d$ 为分块对角泛矩阵的行列式，$e=k$，
+满足条件的点恰给 Levi 群的可逆块。
+所以泛矩阵的固定次数张量系数算子可由整
+Levi 群求值算子生成；不需使用无限域 Zariski
+稠密性替代有限剩余域的严格次数条件。
+
+\begin{lemma}[整数化的对称幂对角配对]\label{core:compact-diag}
+设 $O$ 为特征零赋值域的赋值环，$p$ 为非单位
+有理素数，$s$ 个变量，$n<p^f$。
+令 $m_\alpha=n!/\prod_i\alpha_i!$（$|\alpha|=n$）。
+则存在 $q_\alpha\in O$ 使
+$m_\alpha q_\alpha=p^{sf}$，且对任意整矩阵 $A$
+的线性代换 $L_A$，
+\[
+ q_\alpha [X^\alpha] L_A(X^\beta)
+ =q_\beta[X^\beta] L_{A^T}(X^\alpha).
+\]
+\end{lemma}
+\begin{proof}
+将多项式系数 $m_\alpha$ 写成逐次二项式系数的
+乘积。对于 $0\le j\le a<p^f$，
+$v_p\binom aj\le f$，由 Legendre 阶乘赋值公式
+逐级的 floor 差为0或1且仅 $f$ 级可能非零。
+故 $v_p(m_\alpha)\le sf$。
+其他有理素数为 $O$ 中单位，因为与 $p$ 互素的
+整数由 Bezout 恒等式不在含 $p$ 的极大理想中。
+因此 $q_\alpha=p^{sf}/m_\alpha\in O$。
+对称幂的配对可在分式域直接从多项式展开：
+固定各变量的传送次数 $n_{ij}\ge0$，行和为
+$\alpha$、列和为 $\beta$，代换系数相应项为
+$\prod_j\beta_j!\prod_{ij}A_{ij}^{n_{ij}}/
+\prod_{ij}n_{ij}!$；转置代换为相同单项式乘
+$\prod_i\alpha_i!/\prod n_{ij}!$。
+再分别乘 $q_\alpha=p^{sf}\prod\alpha_i!/n!$
+和 $q_\beta$，两项相等，故求和得结论。
+两边在 $O$ 中，分式域等式即整环等式。
+\end{proof}
+对于次数超过截断 $D<p^f$ 的同次块可取
+$q_\alpha=0$，不同次数代换系数本来为零。
+这完整重构 \texttt{exists\_invariant\_diagonal\_form}。
+对 $N$ 个字母取张量积，令 $f=o_0N$，
+分母补偿为 $p^{k o_0N^2}$，泛 $k^2$ 变量的
+补偿为 $p^{k^2o_0N^2}$，相乘为
+\[
+ p^{(k+k^2)o_0N^2},
+\]
+正是 \texttt{exists\_projector} 的标量，
+不允许将其误作单位。
+
+\paragraph{整 class mean 的迹构造。}
+在次数 $d\le D$ 的泛矩阵多项式空间上，
+用源转置分块矩阵 $Y_{ij}={\bf1}_{\tau(i)=\tau(j)}
+X_{ji}$，$Y^{\otimes d}$ 作用在张量基上。
+令 $A_f$ 为用对角配对
+$q_\alpha$ 乘以 $f$ 的各单项式系数后对
+$Y^{\otimes d}$ 取系数的矩阵；即源的 $S K(f)$。
+由上一引理及转置代换关系，
+$A_{f(a^{-1}Xa)}=\rho(a)A_f\rho(a)^{-1}$，
+$\rho(a)=a^{\otimes d}$，$a$ 属于 Levi。
+这是配对等式在 $k^2$ 个泛矩阵变量上的应用，
+分块遮罩因 $a$ 保持分块而相容。
+
+对张量基向量 $e_t$ 赋权 $\sum_j x(t_j)$，
+设 $U$ 为 $\rho(a)e_t$（$a$ 遍历 Levi，
+$P(\mathrm{wt}(t))$ 成立）的整线性张成。
+由求值张成引理，$U$ 亦由泛张量矩阵各
+系数算子作用在这些 $e_t$ 上张成，故有限生成。
+它是有限自由模的无挠子模，赋值环上的有限生成
+无挠模自由。所有 $A_f$ 保持 $U$：各系数
+矩阵均为 $\rho(a)$ 的整线性组合。
+定义 $\kappa_d(f)=\operatorname{tr}(A_f|_U)$。
+它在 Levi 共轭下不变，因 $\rho(a)$ 在 $U$
+上为自同构且迹具相似不变性。
+
+若 $f=X^\alpha$，其行权（对应转置后输入权）
+与列权不同，则 $A_f$ 只从固定输入权送入
+不同的输出权，故 $A_f^2=0$，
+限制到 $U$ 上亦如此，迹为0（可在分式域计算）。
+若行权满足 $P$，$A_f$ 的非零输入列全属于
+所选 $e_t$，输出都在 $U$；
+因此 $\operatorname{im}A_f\subset U$，
+分式域中选适配基即知
+$\operatorname{tr}(A_f|_U)=\operatorname{tr} A_f$。
+后者从张量对角的 $(\operatorname{tr}Y)^d$
+取相应系数，得
+$q_\alpha m_\alpha f(1)=p^{k^2 f_0} f(1)$，
+$f_0=o_0N$ 为截断指数（此处 $f$ 表示多项式）。
+若 $f$ 非对角单项式，两边均为零。
+最后取 $U$ 的整基，每个基向量写成有限个
+$\rho(a)e_t$ 的整组合。用迹的坐标和及
+$A_f\rho(a)=\rho(a)A_{f(aXa^{-1})}$，
+每项为某坐标泛函作用于 $A_{f(aXa^{-1})}e_t$。
+未满足 $P$ 的行权单项式在该 $e_t$ 上为零。
+这正给 $\kappa_d$ 属于所要求的 Levi 共轭
+低支撑泛函的整张成。对 $0\le d\le D$ 求和，
+其他次数置0，得到源 \texttt{ClassMean.exists\_mean}
+的四个性质。
+近似投影本身仍须核对
+\texttt{pow\_dvd\_coeff\_conj\_frobOperator}
+的系数整除与两种 class mean 的张量消去，
+不能仅凭标量计算宣布该算子已闭合。
+
+\subsection{IV：奇部 Selmer 的统一整数预算}
+核对 \texttt{OddShaBound.lean} 的
+\texttt{exists\_length\_shaOdd\_le}。
+先给源所用长度检测引理：若有限个群元素
+$g_i$ 的求值联合单射于函数模 $Z$，
+且 $a_i z(g_i)=0$ 对全部 $z\in Z$，
+则 $Z$ 注入
+$\bigoplus_i (O/\ell^\nu O)[a_i]$。
+在 DVR 上每项长度为
+$\min(v(a_i),v(\ell^\nu))$，故
+\[
+ \operatorname{length}_O Z\le v(\prod_i a_i).
+\]
+这正是 \texttt{length\_le\_of\_detecting\_points}。
+对 $e=0$，$\mathrm{shaOdd}$ 的 cocycle 是连续
+同态，且在全部有限处不分歧；$E$ 为 CM 域，
+全局类域论将其分解为
+$\operatorname{Hom}(\operatorname{Cl}(E),O/\ell^\nu O)$。
+有限类群循环因子阶 $a_i$ 的乘积为 $h_E$，
+所以 $\operatorname{length}\mathrm{shaOdd}
+\le v(h_E)$。这部分仅需经典类域论，
+无须再证明一般奇部控制。
+
+对于 $0<e<t$，设源的 Stickelberger 整数
+$X_e\ne0$ 满足 $X_e\le2^{(N+e+3)^6}$，
+令 $y=N+t+3$，$Y_e=16\varphi(N)X_e^2$。
+源选择的共同整数为
+\[
+ X_0=h_E\prod_{0<e<t}Y_e^{\,y^{20}} .
+\]
+非零性直接成立。因 $N\le y$、$\varphi(N)\le N$，
+$y\ge4$，有
+$16\varphi(N)\le2^{2y^6}$，
+$X_e^2\le2^{2y^6}$，故
+$\log_2Y_e\le4y^6$。
+乘积至多 $y$ 项，于是
+\[
+ X_0\le 2^{4y^{27}}h_E .
+\]
+这是源对所有 $\ell,\nu,e$ 共同选择整数的数值界，
+不为每个 $\ell$ 单独选择 $X_0$。
+实际正扭曲检测分两类：
+当 $\ell\le y^2$，\texttt{exists\_detecting\_points\_cocycles}
+从 $\mathbb Q(\zeta_{N\ell^2})$ 的 ray class
+生成元给至多 $y^{20}$ 个检测点，再通过奇字符
+分量 annihilator 及字符求和给每个点的杀因子；
+当大素数情形，源用
+\texttt{exists\_detecting\_points\_component}
+及 \texttt{nsmul\_component\_eq\_zero}
+处理奇 Dirichlet 分量。
+目前上述两类检测的实际构造、Kolyvagin/Stickelberger
+有限层控制与 $4\varphi(N)$ 传递仍是必要供给；
+不可把源注释所列 Iwasawa 主猜想文献直接当作
+此处含小素数且统一显式整数的已验证定理。
+统一整数的数值估计和 $e=0$ 情形已闭合，
+正扭曲长度主定理尚未整体闭合。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
