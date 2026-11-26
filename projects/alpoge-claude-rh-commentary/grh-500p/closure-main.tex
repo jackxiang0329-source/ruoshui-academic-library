@@ -1271,6 +1271,76 @@ $\sum_g|x(g)|^2=x(1)$，由 $x^*=x=x^2$
 取单位元系数即得；源再用 phase 二次积分，
 其主项由 \texttt{floorZeroForm\_le\_main\_term} 供应。
 
+
+\subsection{IV：Ribet 共同选择器、首项及估值}
+核读 \texttt{RibetFirstOrder.lean}。
+设 $O$ 为 DVR，有限目标集 $\mathcal X$ 上的表示
+$u_x=\rho_x\oplus\bigoplus_{e=0}^{t-1}\xi_e$，
+$\xi_0=1$。对每个 $x$ 有 $\gamma_x$ 满足
+$\rho_x(\gamma_x)=y_xI$，$y_x-1$ 是单位，
+且 $\xi_e(\gamma_x)=1$ 对所有 $e$ 成立。
+群环中的同一个元素
+\[
+ k=\prod_{x\in\mathcal X}\frac{y_x-[\gamma_x]}{y_x-1}
+\]
+按任意固定顺序相乘即可。对每个 $\xi_e$，
+$\xi_e(k)=1$；对每个 $\rho_x$，对应因子为零，
+故 $\rho_x(k)=0$。群环不要求交换。
+这同时消去全部非字符块，不能按目标分别选择。
+
+令 $a\in G$ 满足
+$\prod_{j\ne e}(\xi_e(a)-\xi_j(a))\mid C$，$C\ne0$。
+取
+\[
+ q_e=\frac{C}{\prod_{j\ne e}(\xi_e(a)-\xi_j(a))}
+           \prod_{j\ne e}([a]-\xi_j(a)).
+\]
+分母非零且比值整，$\xi_j(q_e)=C\delta_{ej}$。
+于是 $kq_e$ 在所有目标表示中只保留字符块 $e$，
+其标量是 $C$，不能直接除以 $C$ 声称整幂等元。
+
+\begin{lemma}[多变量首项的相容性]\label{core:compact-leading}
+设 $J=\coprod_e J_e$ 为有限指标分割，
+$X_*=\prod_{j\in J}X_j$，$I_*$ 为不整除 $X_*$
+的单项式生成的理想（即有某指数至少为2）。
+若 $H\equiv\prod_e(G_e\prod_{j\in J_e}X_j)\bmod I_*$，
+则所有严格整除 $X_*$ 的单项式在 $H$ 中系数为零，
+且 $[X_*]H=\prod_e G_e(0)$。
+\end{lemma}
+\begin{proof}
+乘积为 $X_*\prod_eG_e$，非负指数使其唯一
+整除 $X_*$ 的可能单项式就是 $X_*$。
+$I_*$ 中任意项不能整除 $X_*$，故结论成立。
+\end{proof}
+因此不能以高总次数代替逐变量支撑约束。
+源 \texttt{exists\_mem\_fittingIdeal\_block}
+给 $G_e\prod_{j\in J_e}X_j$ 属于相应块的 Fitting
+理想，且 $v(G_e(0))\le b_e+(|J_e|+|S|)v(C)$。
+$S$ 表示该声明中的有限检测集合，非塔指数。
+令 $A_0=C^{|S|}\prod_v o_v(1)$，
+$o_v$ 为辅助惯性多项式。
+源群环分块矩阵在字符 $e$ 上的行列式为
+$A_0$ 乘该块 Fitting 行列式：惯性块对角元
+为 $o_v(1)$，中间选择器块为单位阵，末块
+为 $C$ 倍的关系矩阵，维数 $|S|$。
+若行表示块 Cramer 行列式估值至多 $b_0$，
+经源的公共 $C$ 组装，最终 $X_*$ 系数估值至多
+\[
+ b_0+\sum_e b_e+
+ t\left(\sum_v v(o_v(1))+2|S|v(C)\right)
+       +( |J|+1 )v(C).
+\]
+核算：各块预算合计 $(|J|+t|S|)v(C)$，
+$A_0^t$ 再给 $t|S|v(C)$，公共因子给一个 $v(C)$。
+$\xi_0=1$ 使所有 $u_x(g)-1$ 的零号字符列为零，
+故正规化组合的行列式 $\beta_x=0$，对应
+\texttt{IsRibetElement} 的目标点消失条件。
+选择器与首项估值已验算，但
+\texttt{HasTriangleCost} 到每块 Fitting 元素、
+行 Cramer 构造、以及将 $f\beta$ 放入 trace ideal
+的实际关系仍为必要开放供给；不能仅凭
+$\beta_x=0$ 推出所需 Hecke 元素存在。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
