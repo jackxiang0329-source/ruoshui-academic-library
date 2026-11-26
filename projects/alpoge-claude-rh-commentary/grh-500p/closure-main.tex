@@ -3589,7 +3589,7 @@ $H(0)\le JS$。
 \texttt{exists\_frob\_notMem}、
 \texttt{nsmul\_component\_eq\_zero}。
 设 $M=O/\ell^\nu O$，
-$\chi=\mathrm{cyc}^e\psi$ 为源字符，
+$\Upsilon=\mathrm{cyc}^e\psi$，$\chi=\Upsilon^{-1}$ 为源 cocycle 字符，
 $\chi(c)=-1$ 对复共轭 $c$，
 $z(c)=0$ 是 \texttt{component} 的实际前件。
 修正前轮的限制非零接口如下：对任意 cocycle
@@ -3641,7 +3641,7 @@ $q$ 上方处 $B$ 给 $J(1/(Nm))\in K^\times$，
 在此元素上成立的路径为：在 $\ell q$ 外
 可取辅助 $r=1$，因为元素已为单位；
 在 $\ell$ 上方，源由 \texttt{component} 的
-惯性消失条件及惯性元素 $\chi(\gamma)=a^e$
+局部消失条件及惯性元素 $\Upsilon(\gamma)=a^e$
 构造被 $2(a^e-1)$ 缩放的限制同态，
 再以主 id\`ele 的 Artin 像为1给全局和。
 该 Artin 引理的完整局部验证尚需重构，
@@ -4636,6 +4636,119 @@ $\sum_T\Delta(T)^{-3}\le
 在该特化内都有纸面推导，待独立复核
 广义指数与源归一化的一致性；
 局部 Bessel 核和全筛法头权仍开放。
+
+
+\subsection{IV：奇分量的逆字符校正与 Artin 全局求和}
+核对 \texttt{Components.lean} 中真实定义：
+记 $\Upsilon=\mathrm{cyc}_\ell^e\psi$，
+$\mathrm{component}$ 是字符
+$\chi=\Upsilon^{-1}$ 的连续 cocycle 模，
+而不是 $\Upsilon$ 的 cocycle 模。
+上文 Sah 公式仍成立（用 $\chi$），
+奇性 $\chi(c)=-1$ 亦保持。此前写出的
+加权正字符 $u^e\psi(u)$ 来自对 Frobenius
+作逆向共轭，而非把 cocycle 字符取为正幂。
+以下按实际方向重构 \texttt{artin\_law\_component}。
+
+令 $M=O/\ell^\nu O$，$m=\ell^\nu$，
+$K=\mathbb Q(\zeta_{Nm})$，$G_K$ 为其绝对
+Galois 群。对 $z\in\mathrm{component}$，
+$z(gh)=z(g)+\chi(g)z(h)$，且 $mM=0$。
+因为 $\chi|_{G_K}$ 在 $M$ 上平凡，
+$z|_{G_K}$ 是连续加法同态。
+固定 $(a,\ell)=1$、$a\equiv1\bmod N$，
+设 $d_0=2(a^e-1)$，$Z=d_0 z|_{G_K}$。
+这里 $d_0$ 是标量而非基域参数 $d$。
+$Z$ 通过 $G_K^{\rm ab}$ 分解；
+以经典全局 Artin 互反及局部相容性，
+对任意 $y\in K^\times$ 有
+\[
+ \sum_v Z(\operatorname{Art}_v(y))=0.
+\]
+求和用加法记号；取统一算术 Frobenius
+约定，若互反采用相反约定，则所有项
+同时变号，不影响结论。
+也可先将有限像的同态与 $\mathbb Q/\mathbb Z$
+的各字符复合，再用角色分离，得到同一式。
+有限像来自连续映射的紧域与离散值域，
+无需假设整个 $M$ 有限。
+
+先逐处验证。对 $v\mid\ell$，
+选一个绝对分解群 $D_A$ 上方处 $A$。
+源 \texttt{exists\_inertia\_cycPowDirichlet\_eq}
+给 $\delta\in I_A$，$\Upsilon(\delta)=a^e$。
+该存在性消费局部 $\ell$ 进 cyclotomic
+惯性满射及素于 $\ell$ 的单位根在惯性下
+不变；需按照 $N$ 的 $\ell$ 部分与互素
+部分分开，而不能假设 $\ell\nmid N$。
+对 $g\in D_A\cap G_K$，
+交换子 $(\delta g)^{-1}g\delta$ 仍在 $D_A$，
+且在 cyclotomic 字符及模 $N$ 字符的核中。
+源 \texttt{shaLocalSet} 在 $e>0$ 正是
+$\ell$ 上方分解群中完整 cyclotomic 字符
+等于1的子集。因此 component 的消失条件
+给该交换子 $z=0$。
+Sah 恒等式给
+$(\chi(\delta)-1)z(g)=(\chi(g)-1)z(\delta)=0$。
+由于 $\chi(\delta)=a^{-e}$，$a^e$ 是单位，
+乘 $-a^e$ 得 $(a^e-1)z(g)=0$，
+故 $Z$ 杀掉该处分解群，$\ell$ 项为0。
+这里没有要求 $z$ 在整个 $\ell$ 惯性群为零。
+
+对 $v\nmid\ell$，$G_K$ 的惯性属于
+$\mathrm{cycloGalGroup}(N)$，
+component 的非 $\ell$ 惯性消失给
+$Z$ 不分歧。故局部互反项等于
+$\operatorname{ord}_v(y)Z(\phi_v)$，
+$\phi_v$ 为算术 Frobenius。
+若 $v\nmid q$ 且 $Z$ 杀掉分解群，该项为0；
+否则源假设存在 $r$ 固定于 $G_K$ 的该处
+惯性且 $y/r^m$ 为单位。
+因为 $r$ 位于局部最大非分歧扩张，
+按 $K_v$ 的归一化赋值有
+$\operatorname{ord}_v(r)\in\mathbb Z$，
+从而 $\operatorname{ord}_v(y)=
+m\operatorname{ord}_v(r)$，而 $mM=0$。
+故该项也为0。Jacobi 和应用中 $r=1$
+即足够，不需要额外 Kummer 元素。
+无限处的局部 Artin 群至多阶2，$Z$ 含因子2，
+所以无限处项也为0（CM 情形本来平凡）。
+
+最后 $q\equiv1\bmod Nm$，故 $q$ 在 $K$
+完全分裂。固定上方 $B$ 与 Frobenius $\phi$；
+对每个 $u\in(\mathbb Z/Nm)^\times$，
+选 $\sigma_u\in G_{\mathbb Q}$
+其 cyclotomic 类为 $u$。
+所有 $q$ 上方处分別为 $\sigma_u^{-1}B$，
+相应 Frobenius 可取 $\sigma_u^{-1}\phi\sigma_u$。
+赋值换元给
+$k_u=\operatorname{ord}_B(\sigma_u y)
+=\operatorname{ord}_{\sigma_u^{-1}B}(y)\in\mathbb Z$。
+因 $\phi\in G_K$，cocycle 共轭公式给
+\[
+ z(\sigma_u^{-1}\phi\sigma_u)
+ =\chi(\sigma_u^{-1})z(\phi)
+ =\Upsilon(\sigma_u)z(\phi)
+ =u^e\psi(u)z(\phi)
+ \quad\text{于 }M .
+\]
+代入主 id\`ele 求和只剩 $q$ 上方处分量，
+即源目标
+\[
+ \left(\sum_u k_u u^e\psi(u)\right)
+       2(a^e-1)z(\phi)=0.
+\]
+这给 \texttt{artin\_law\_component}
+的局部消去及全局求和传统证明，
+消费经典局部、全局类域论与上述
+cyclotomic 惯性满射，具体文献位置及
+源绝对处到局部完成的对应仍待独立核对。
+由 v0.268 的整数消去链，若
+\texttt{exists\_jacobi\_family} 的实际
+赋值公式成立，则 $4X^2$ 杀奇分量。
+当前剩余 Jacobi 族的构造与赋值、
+Kolyvagin 下降和统一 Selmer 检测点长度，
+不将 Artin 纸面重构当作整个 IV 闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
