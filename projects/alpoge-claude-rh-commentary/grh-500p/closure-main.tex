@@ -3,18 +3,16 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.112（条件式工作稿）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.257（精简版主链重构）}
 \author{三千弱水杂谈}
-\date{2026年11月24日}
+\date{2026年11月26日}
 \begin{document}
 \maketitle
 \begin{abstract}
-本文针对固定 Lean 形式化工程中 Dirichlet 广义黎曼猜想的五个终端命题，
-从实际依赖逆向重构其传统数学证明。建立本原化与函数方程归约，
-完整证明正权特征族 Mellin 变换、非抵消极点数据及单侧幂宽窗口
-Landau 判据，并重构有限群份额、尺寸括号、有限 Fourier 平衡及算术窗口误差吸收，
-明确共同见证、参数顺序和仍待证明的算术几何输入。
-本文是条件式中文研究工作稿，未声称独立完成 GRH 或获得同行评审。
+以约76000行 Lean 精简版为主基线，逆向重构 Dirichlet 广义黎曼猜想的
+五个终端命题。先证明终端函数方程归约，再重构 A、B、C 的共同见证、
+主不等式消去与单侧指数回收，区分源码已报告机器验证、纸面条件归约、
+尚未核对的深层供给。历史资料作为对照保留；本文不是独立完整证明。
 \end{abstract}
 \tableofcontents
 \section{唯一公共终端义务}\label{core:halfplane}
@@ -24,8 +22,8 @@ Landau 判据，并重构有限群份额、尺寸括号、有限 Fourier 平衡�
  \Re s>\tfrac12,\quad (\chi\ne1\ \lor\ s\ne1)
  \Longrightarrow L(s,\chi)\ne0.
 \]
-固定源 Main.lean 的五个定理共用 H（allChi）。
-本稿不将 H 当作已经独立证明的命题。解析窗口判据已在第\ref{core:landau-complete}节独立重构，真实算术窗口供给仍是必要义务。
+精简版 Main.lean 的五个终端定理共用 H（New.grh）。
+本稿不将 H 当作已经独立证明的命题。新版的解析判据与真实算术供给均须核对，历史归约另保留。
 原 Lean 的实际调用与本稿的证明状态分别见
 \href{https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/main/projects/alpoge-claude-rh-commentary/grh-500p/PROOF-CLOSURE-LEDGER.md}{终端义务台账}。
 \section{从 H 到全部零点终端}\label{core:terminal}
@@ -55,7 +53,7 @@ $\bar\psi=\psi^{-1}$ 在单位群上成立，扩张到非单位处
 因此为零。模1情形可由 \cite{dlmfZ} 式25.4.1
 单独处理：此时 $L(s,1)=\zeta(s)$。
 无需除以可能为零的三角因子。等价的完成函数证明
-见固定源 ClaimStrip.lean 的 prim\_reflect。
+新版终端对应 \texttt{New.zeros\_on\_line}。
 \end{proof}
 \begin{theorem}\label{core:strip}
 H 蕴含任意 Dirichlet 特征的临界带零点均在临界线上，
@@ -93,29 +91,193 @@ $k=0$ 已排除，$k\ge1$ 是被声明排除的平凡零点。
 \end{proof}
 这完成五个终端定理中四个零点结论对 H 的纸面归约；
 第五个即 H 本身。源 RH 两个别名不重复证明。
-\section{H 的真实上游输入}\label{core:open}
-固定 MainConclusion.lean 与
-SiegelEisensteinSecondTermHypotheses.lean，
-直接调用关系为
+\section{精简版的主证明链及五个核心板块}\label{core:open}
+本轮固定 Sernau 等重写版
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{72fead1}
+（2026年11月25日，约76000行代码；包含注释及空行约113000行）。
+数学证明归功于 Levent Alpöge 与 Claude；重写版归功于 Luke Sernau、
+Anthropic 同事与 Claude。本稿仅作中文重构。
+精简版与可读版存在不同证明路径，不逐字互换。
+以下源路径相对于精简版 src。
+\texttt{Lib} 不导入 \texttt{New}；这是背景与新论证的划分，
+并非文献中每个陈述均已核对的保证。
+
+\subsection{I：终端归约及单侧解析判据}
+\texttt{Main.lean} 直接使用 \texttt{New.grh}：
+右半平面无零点即 H；
+\texttt{New.zeros\_on\_line} 与
+\texttt{New.zeta\_zeros\_on\_line} 分别给临界带与 RH。
+本原情形仅限制量词，第二个 RH 声明仅为别名。
+第\ref{core:terminal}节的经典函数方程证明可直接复用。
+五个声明的类型在仅导入 Mathlib 的 \texttt{Statements.lean} 中固定，
+与旧版文件的 blob 完全一致。
+
+令反证零点为 $\rho$，模数为 $q\ge1$，且排除主特征在 $1$ 的极点。
+置
 \[
- \mathrm{Row0b}\longrightarrow
- \{\mathrm{OpenLiteratureStatements},\mathrm{VWin}\}
- \longrightarrow \mathrm{EveryCharacter}=H.
+ \varepsilon=\frac{\min(\Re\rho,1)-1/2}{51},\qquad
+ \beta=\tfrac12+8\varepsilon,\qquad M=18480q .
 \]
-其中 Row0b 来自几何实现与 theta lift；
-OpenLiteratureStatements 同时用 recTExists。
-最后一箭头具体依赖 theta 积分匹配、余体积界、
-局部 Langlands 数据、Green 系列及 definite-side
-假设供给。该箭头的底层证明尚未全部重构，
-因此第\ref{core:terminal}节不是无条件 GRH 证明。
-后续必须展开实际证明项依赖，而非遍历全部 import。
-\input{closure-joins}
-\input{closure-landau}
-\input{closure-arithmetic}
-\input{closure-balance}
+若 $\Re\rho>1/2$，则 $0<\varepsilon\le1/102<1/100$，
+且 $\beta<\Re\rho$，因为
+$8(\min(\Re\rho,1)-1/2)/51<\Re\rho-1/2$。
+令 $a_0=M/2-1$，则
+$a_0^2-1=M(M/4-1)$，故 $a_0$ 为模 $M$ 的单位；
+又 $16\mid M$，故 $a_0\equiv7\pmod8$。
+对每个素数 $d\equiv a_0\bmod M$，有 $(d,M)=1$。
+将 $\chi$ 诱导至模 $M$，有限 Euler 修正因子保持零点；
+主特征的极点已排除，故修正后的整函数
+\texttt{entireL} 仍在 $\rho$ 为零。
+\texttt{New/Endgame/OneSidedCriterion.lean} 中
+\texttt{entireL\_ne\_zero\_of\_primeError\_le} 要求对上述
+\emph{每个}素数 $d$ 有
+\[
+ R_M(x)\le x^{\beta-1}\quad(x\text{充分大}),
+\]
+其中 $R_M=\texttt{primeError}\ d\ M$；
+它选取使二次扭曲在目标高度无零点的 $d$，再应用
+\texttt{IsPolar.landau}，从而排除该零点。
+这是精简版真实调用，不以任意单一二次特征替代所需量词。
+该解析判据的完整极点及扭曲选择证明尚待按新版逐项核对。
+
+\subsection{II：短形式（定理 A）}
+固定同一个可容许数据 $D$，记 $d_r=\dim_{\mathbb C}D.\mathrm{rows}>0$，
+$\mathcal B=fa(\log b)^3$，$L=\mathcal B\log b$，
+$H_0=D.\mathrm{mainHeight}$，$R=D.\mathrm{remainder}$，
+$h=H_0-mR+L$。
+\texttt{New/Endgame/ShortAndEnough.lean} 的
+\texttt{Data.short\_forms} 给正有理数 $q_A$ 与映射
+$B_s=q_A\mathcal P_s$（投影 Poincaré 映射）。
+存在整分歧列形式的子集 $S$ 张成列空间，且
+$\|\Theta_1 B_s\phi\|_\sigma^2\le e^h$ 对所有
+$\phi\in S,s,\sigma$ 成立；从有限个 $s$ 的整像选出的任意有限族
+指数上界为 $|t|\dim(\mathrm{Column})\mathcal B$。
+同一个 $q_A$ 同时承担实范数与局部整性，不可分别选择。
+其证明直接消耗
+\texttt{span\_short\_ramifiedColumns}、\texttt{seesaw}、
+\texttt{exists\_indexDvd\_Bmu\_divisible}、
+\texttt{sum\_allowedLoss\_mul\_log\_le} 与 \texttt{heightPerRow\_le}。
+最后一个引理的实数消去如下：令
+$w=f^{-1}\sum_\tau\log\kappa(\tau)$，
+$G=\log(g\,\mathrm{rd}_E/(2\pi))$。Stirling 上界给
+\[
+ \mathrm{jetSize}(a)-\mathrm{mainAsk}
+ \le a(w+G)+1+\tfrac12\log a .
+\]
+数据的水平窗口给
+$\log N\ge m(w+G)-G-\tfrac{15}{2}\log b$。
+于是同一个 $N$ 使
+\[
+ m(\mathrm{jetSize}(a)-\mathrm{mainAsk})-a\log N
+ \le m(1+\tfrac12\log a)+a(G+\tfrac{15}{2}\log b).
+\]
+乘以 tops 的基数并用源数据的对数尺度估计得
+$\mathrm{heightPerRow}\le H_0-mR+\mathcal B$。
+此处完成消去代数；局部整性、实际 theta 映射与尺度估计仍需验收。
+
+\subsection{III：足够形式（定理 B）与共同见证}
+同文件 \texttt{Data.enough\_forms} 给有限集 $t$ 满足
+\[
+ |t|\dim(\mathrm{Column})\le5d_r\log(1+b^2),\qquad
+ \dim\sum_{s\in t}\operatorname{im}\mathcal P_s
+       \ge(1-4/b^2)d_r .
+\]
+其真实供给为 \texttt{ramifiedColumns\_fill\_rows}、
+\texttt{exists\_few\_translates} 及行列非零性。
+令 $Y=\bigcup_{s\in t} B_s S$。因为 $q_A\ne0$ 且 $S$
+张成列空间，$\operatorname{span}Y=\sum_{s\in t}\operatorname{im}\mathcal P_s$。
+从 $Y$ 取其张成空间的一组基 $y_1,\ldots,y_n$，
+则 $(1-4/b^2)d_r\le n\le d_r$。
+定理 A 对这同一族给指数界 $\delta\le5d_r\log(1+b^2)\mathcal B$；
+Hadamard 的 Gram 行列式不等式给任意共轭 $\sigma$
+的平方余体积 $\le \prod_i\|\Theta_1 y_i\|_\sigma^2\le e^{nh}$。
+这重构 \texttt{Data.exists\_family\_covolumeSq\_le} 的组装，
+不假定 theta lift 单射，也不独立证明 A、B 的实际供给。
+当 Gram 行列式为零时上述上界仍成立。
+
+\subsection{IV：长形式（定理 C）与主不等式}
+\texttt{New/Endgame/LongForms.lean} 中
+\texttt{Data.integral\_forms\_long} 对上述同一独立族断言：
+若指数至多 $\delta$、平方余体积处处至多 $e^V$，则
+$d_r(H_0-3L)\le V+2\delta$。
+证明消费 \texttt{exists\_isFitFamily}、
+\texttt{volume\_iota\_eq\_prod\_liftVolume}、
+\texttt{heightLe\_liftVolume\_ratio}、
+\texttt{heightLe\_volume\_rows} 及乘积公式。
+对每个嵌入采用同一合格扭曲，且相应体积非零，
+两个体积比的乘积才可识别为 $1$。
+这保留 Selmer、交换恒等式及局部整体相容的真实输入。
+
+\begin{theorem}[主不等式的条件式重构]\label{core:compact-star}
+若上述 A、B、C 及源尺度界成立，则
+$mR\le(\log b)^2\mathcal B$。
+\end{theorem}
+\begin{proof}
+取 $V=nh$。注意 $h$ 未必非负，不能直接用 $n\le d_r$
+替换 $nh$。源 \texttt{abs\_mainHeight\_add\_remainder\_le}
+给 $|H_0|+m|R|\le b^2x^{99}$；
+因 $L>0$，有 $-h\le b^2x^{99}$。故
+\begin{align*}
+ d_r(H_0-3L)&\le nh+2\delta\\
+ &=d_rh+(d_r-n)(-h)+2\delta\\
+ &\le d_rh+4d_rx^{99}
+       +10d_r\log(1+b^2)\mathcal B.
+\end{align*}
+除以 $d_r>0$，消去 $H_0$，得
+\[
+ mR\le4L+4x^{99}+10\log(1+b^2)\mathcal B
+       \le(\log b)^2\mathcal B.
+\]
+最后一箭头正是源 \texttt{D.le\_of\_hasLogBound}
+所验证的尺度比较。此证明对应 \texttt{star\_inequality}，
+不把其调用的 A、B、C 偷换为已证假设。
+\end{proof}
+
+\subsection{V：数据存在、素数余项与指数回收}
+\texttt{New/Data/DataExist.lean} 的 \texttt{exists\_data} 对每个固定
+$0<\varepsilon<1/100$、所有充分大的实数 $x$
+构造数据，使 $\log b=x^\varepsilon$，
+初始 $\log x_1=x^{\varepsilon/6}\ge(10^6\log x)^2$，
+且 $T/\log b\le B$，其中 $T=\#\mathrm{tops}$，
+$B=\#\mathrm{thick}$，$f=\varphi(M)T$。
+源 \texttt{remainder\_eq} 给精确等式
+\[
+ R=a\{B(R_M(x)-R_M(x_1))+TR_1(x_1)\}.
+\]
+取 $t=10^6\log x$，由 \texttt{IsPolar.exists\_window\_sub\_mul\_le}
+在 $[t,t^2]$ 内选择 $u$，满足
+$R_M(e^u)-(T/B)R_1(e^u)\le e^{-t}$。
+由于 $0<T/B\le\log b=x^\varepsilon\le e^t$，该系数合格。
+源证明更新数据的 $\log x_1$ 为 $u$ 并重新验收尺度；
+其余数据不变，不能将不同见证的余项与主不等式混用。
+由定理\ref{core:compact-star}以及 $m\ge\sqrt{x}$、$aB>0$，
+\begin{align*}
+ R_M(x)&=\frac{mR}{maB}+R_M(e^u)-\frac TB R_1(e^u)\\
+ &\le\frac{fa(\log b)^5}{maB}+x^{-10^6}\\
+ &\le\varphi(M)x^{-1/2+6\varepsilon}+x^{-10^6}\\
+ &\le x^{-1/2+8\varepsilon}\qquad(x\text{充分大}).
+\end{align*}
+末步因 $\varphi(M)$ 固定，除以右端后两项分别趋于零。
+因此得新版 \texttt{eventually\_primeError\_le\_rpow} 的指数；
+不可沿用可读版的 $6\varepsilon$ 最终界或旧窗口参数。
+将此式代回板块 I 的判据即得到 H 的条件链。
+数据存在（含 Behrend 型构造、素数窗口与理想类选择）、
+余项恒等式的实际算术识别、极点矩估计和扭曲选择，
+仍是必须逐项对应的输入。
+
+\section{验证界限与文献取舍}
+新版 README 报告五个定理均通过 Lean 内核及 Comparator，
+公理仅为 \texttt{propext}、\texttt{Classical.choice}、
+\texttt{Quot.sound}；本轮未独立重放，不将报告冒充本地结果。
+\texttt{REFERENCES.md} 所列196条中仅57条核对过具体位置，
+故不得把全部 \texttt{Lib} 视为已核实的文献引用。
+经典 Euler 乘积、函数方程、Gram 行列式不等式与乘积公式
+直接引用；特殊归一化及假设由实际声明逐一审计。
+其余历史材料保留，不据目录或名字判断不再依赖。
+本稿只闭合上述明确条件下的归约与代数，不声明中文独立证明闭合。
 \appendix
 \section{历史材料与反例审计}\label{core:appendix}
-历史第19--708章继续由 main.tex 入口保留，
+旧主链的 closure-joins、closure-landau、closure-arithmetic、closure-balance 文件原样保留；不再作为新版主入口的已核对依赖。历史第19--708章继续由 main.tex 入口保留，
 作为本主链稿的资料附卷；第1--18章尚未合订。
 第677--684与685--692章有重复主题，但保留各自独有
 Cartan 覆盖及稳定子截面内容，暂不删除。
