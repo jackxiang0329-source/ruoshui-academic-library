@@ -4359,10 +4359,8 @@ $x_1^{10^6}\le b,\ a\ge xb$ 可得 $x^{60}\le u$；
  b/(2x_1 x^{59.5})$ 趋于无穷。
 同时 $r_\sigma/p\le u$，因
 $m(1/x+x^{60}/a)\le1$；
-若 $\sigma\notin\mathrm{thick}$，则
-$B_\sigma\le k a/x_1+x^{60}\le u$
-在 $km p/x_1$ 不小时不能直接这样估计。
-所需的正确使用场景是下文 $e=0,p=d$，
+对非 thick 处的 $B_\sigma\le u$ 不能
+用于任意 $p<x_1$。所需场景是下文 $e=0,p=d$，
 此时 $p$ 固定，$k=O(x^5)$，$x_1\ge x^{10^6}$，
 故 $kdm/x_1+dm x^{60}/a\le1$。
 并且在 $p=d$ 时对全部 $\sigma$ 有
@@ -4474,6 +4472,170 @@ $n^3\le u$ 也由 $u\ge x^{60}$ 得出。
 仍消费盒数界与 thick 类条件的源实际供给。
 统一 admissible 常数版本尚待核查，
 不以终端充分大 $x$ 自动代替全部数据。
+
+
+\subsection{II：Hecke 转移中重标系数的实际整性}
+继续核对 \texttt{exists\_hecke\_transfer}。
+为区别 jet 的 $h$，记 $d_l$ 为
+$\mathrm{ord}(\mathrm{placeOfInt}(-p))/2$。
+因 $m$ 为偶数且整除该阶，$d_l$ 为正整数。
+源 \texttt{q\_eq\_inert} 给 $q_l=p^{2d_l}$，
+且 $2d_l\le f$（有限群阶上界）。
+设 $r_p=\mathrm{ceilLogM}(p)$，
+$n_e=n(e)$、$j<m$。
+源重标函数为
+\[
+ y(e,i)=(p^{d_l})^{(n_{j+1}-n_e)i}
+                              q_l^{\binom i2}.
+\]
+在 $0\le e\le j+1$、$i\ge0$ 时均为
+非负整数次 $p$ 幂。
+源的逐层特征多项式因子实际为
+\[
+ P(U)=\prod_{a=0}^{j}\prod_{s=0}^{t}
+ (1+U q_l^s p^{d_l n_j}\xi_{a+1}),
+ \quad \xi_e=(\mathrm{chainChar}(\vartheta,e)
+                              .\mathrm{baseChange})(\varpi_l).
+\]
+系数整性的关键是 $\xi_e$ 的局部范数。
+源的 \texttt{norm\_padic\_eq\_prod} 将其
+范数写作各嵌入的 $p$ 幂乘积；对上方 $l$
+和 $\bar l$ 的嵌入，贡献由行列式权
+$w_e(\tau)$ 以相反号计入。
+\texttt{sum\_inducedPlace\_sub\_star\_eq\_zero}
+利用乘 $-p$ 的处置换，把两组权和配对，
+故源得到 $|\xi_e|_p\le1$。
+此处仍消费实际 Hecke 字符的局部权公式
+及配对处置换，不能从形式多项式推出它。
+一旦此范数界成立，全部 $P(U)$ 系数整，
+且常数1，故形式逆系数 $q_i'$ 整。
+
+取 $U^{r_p}$ 后，$\mathcal H_{j+1}$ 的
+第 $i$ 项重标标量为 $y(j+1,i)$
+（另有符号，符号为单位）。
+乘 $p^{\delta_p}/y(0,r_p)$，
+于是每个转移系数是整逆系数、符号和
+$p^{\delta_p}y(j+1,i)/y(0,r_p)$ 的乘积。
+源
+$\delta_p=r_p f(n_m+r_p)$。
+显式计算
+\[
+ \log_p y(0,r_p)
+ =d_l r_p(n_{j+1}-k+r_p-1)
+ \le f r_p(n_m+r_p)=\delta_p .
+\]
+且 $\log_p y(j+1,i)=d_l i(i-1)\ge0$，
+所以重标比值是非负整数次 $p$ 幂。
+因此 $c_i$ 的整性在真实字符范数和
+单步 \texttt{hecke\_transfer\_of\_pairing}
+前件下闭合。$P$、逆系数和重标只依赖
+$j,l,D,\vartheta$，不依赖具体 good datum
+的支撑点，所以共同系数的量词顺序正确。
+本节不证明单步 theta pairing 的 Satake
+转移定理，也不把经典 Satake 同构直接
+等同于该具体归一化的转移公式。
+
+\subsection{III：余维一直线的正交格子与 Minkowski 界}
+此处只重构频率预算实际需要的
+\texttt{NearTerms.siegel\_lemma} 的
+$k=2,s=1$ 情形。
+设 $E$ 为 CM 域，$[E:\mathbb Q]=2f$，
+$\mathrm{rd}_E=|\mathrm{disc}(E)|^{1/(2f)}$。
+有限 adelic 格子 $\widehat{\mathcal L}=
+u\widehat O_E^2$，$u$ 为标准正定 Hermite 形的
+有限 adelic 酉矩阵；有理格子
+$\mathcal L=E^2\cap\widehat{\mathcal L}$。
+对任意 $E$ 直线 $T$，取非零有理列 $v$ 张成它。
+其整截面逐有限处为一阶自由模，取有限 adelic
+基 $\widetilde v=v a$，$a$ 为有限 id\`ele，
+使 $u^{-1}\widetilde v$ 在各局部整格子原始。
+这可由两个坐标的最小赋值直接构造，
+且几乎所有处的基变换为单位。
+源判别式定义为
+$\Delta(T)=\sqrt{\mathrm{genIndex}
+                           (\widetilde v^\ast\widetilde v)}$。
+原始性保证在每个局部该列生成整个整截面。
+
+设 $z=u^{-1}\widetilde v$，令
+$z^\perp=(-\bar z_2,\bar z_1)^T$。
+直接计算 $z^\ast z^\perp=0$、
+$(z^\perp)^\ast z^\perp=z^\ast z$。
+共轭交换有限处，故 $z^\perp$ 仍处处原始。
+由 $u$ 酉，$uz^\perp$ 是正交线
+$T^\perp$ 的整截面基，且其 Gram 元素
+与 $\widetilde v$ 的完全相同。故
+\[
+ \Delta(T^\perp)=\Delta(T)>0 .
+\]
+这里在 split 处也成立：正交条件涉及两处的
+共轭分量，原始列的交换共轭仍生成另一处的
+核；不是把每个分裂局部域误作自带共轭。
+正交线的 Gram 非零因全局正定性，且 id\`ele
+标量非零。
+
+取 $y\in T^\perp\setminus\{0\}$，令
+$I=\{c\in E:cy\in\mathcal L\}$。
+这是非零分式理想，整截面为 $Iy$，
+其有限基可写 $y b$，$b\widehat O_E=I\widehat O_E$。
+按有限绝对值的规范化，
+$\mathrm{genIndex}(b)=\mathrm N(I)$。
+对有理 Gram 元素 $g=y^\ast y\in E$，
+$\mathrm{genIndex}(g)=|\mathrm N_{E/\mathbb Q}(g)|$。
+于是
+\[
+ \Delta(T^\perp)
+ =\mathrm N(I)\prod_v\|\Phi_v(y)\|^2 .
+\]
+因 $g$ 在每个 CM 无限处为 $\|\Phi_v(y)\|^2$，
+其域范数开平方恰为这些平方范数之积；
+$b\bar b$ 的广义指数开平方为 $\mathrm N(I)$。
+因此在 $T^\perp$ 的实 $2f$ 维空间中，
+用各无限处正交标准坐标，
+$\mathcal L\cap T^\perp$ 的 Euclidean covolume 为
+\[
+ V_\perp=2^{-f}\sqrt{|\mathrm{disc}(E)|}\,
+           \mathrm N(I)\prod_v\|\Phi_v(y)\|^2
+         =2^{-f}\mathrm{rd}_E^f\Delta(T).
+\]
+这里直接引用经典数域 Minkowski 嵌入的
+分式理想 covolume 公式（每个复处因子
+$2^{-1}$），并使用复线标量乘法的实
+Jacobian $\|\Phi_v(y)\|^2$。
+源更一般的 \texttt{jacobi\_perp\_discriminant}
+和 \texttt{minkowski\_second} 在此不必
+重新证明全维版本。
+
+由 Minkowski 第一凸体定理，
+取实 $2f$ 维球，体积
+$\pi^f R^{2f}/f!$；若此体积大于
+$2^{2f}V_\perp$，球内有非零格点。
+取
+$R^{2f}=(8f\,\mathrm{rd}_E)^f\Delta(T)$，
+由于 $f!\le f^f$，该体积严格大于门槛。
+故存在 $X_T\in\mathcal L\cap T^\perp$ 非零，
+满足源需要的
+$\|X_T\|^{2f}\le(8f\,\mathrm{rd}_E)^f\Delta(T)$。
+$T=(X_T^\ast)^\perp$，因双方均为直线。
+这一余维一特化只使用经典凸体定理和
+理想 covolume 公式，准确文献位置仍待补齐。
+
+再核查 \texttt{one\_le\_firstMinimum}：
+若 $X\in\mathcal L$ 非零，
+$g=X^\ast X$ 是非零全正代数整数，
+因为 $u$ 酉且 $u^{-1}X$ 在所有有限处整。
+因此 $|\mathrm N_{E/\mathbb Q}(g)|\ge1$，
+即 $\prod_v\|\Phi_v(X)\|^4\ge1$，
+故至少有一个无限处范数不小于1，
+全 Euclidean 范数也不小于1。
+接上 v0.270 分离格点求和，可得
+$\sum_T\Delta(T)^{-3}\le
+(200f\,\mathrm{rd}_E)^{3f}$。
+这里取 $u=1$ 已足够于
+\texttt{sum\_frequencies\_le}。
+上述正交判别式、covolume 和最小范数
+在该特化内都有纸面推导，待独立复核
+广义指数与源归一化的一致性；
+局部 Bessel 核和全筛法头权仍开放。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
