@@ -3052,6 +3052,203 @@ $\psi(F)-\chi(F)\in G_{t+\epsilon}$。
 目标系数非零和 Taylor 消失阶核算；
 此处仅完成通用接口，不把跨旗根引理视为闭合。
 
+
+\subsection{III：正核筛法的逐层递推}
+核对 \texttt{EichlerFlag.lean} 中
+\texttt{SieveSystem.pi}、\texttt{step\_sum}、
+\texttt{nonneg\_and\_lowerSemicontinuous}
+及 \texttt{GlobalSieve.one\_sided\_poisson}。
+设 $J_i$ 为同一系统各层核，底层界 $E_n$，
+频率包络 $\beta$ 和头权 $\Lambda_i\ge0$。
+系统的实际前件为：同层公共末坐标时的
+顶层半正定性和连续性、逐层积分等式及其
+非零单位频率界、不同头末坐标的非对角界。
+这些均是局部分析输入，不能从筛法结论反推。
+
+对有限头族 $a_p$，
+$F_i(x)=\sum_{p,q}J_{i+1}(a_p[x],a_q[x])$，
+$a_p[x]$ 是在位置 $i$ 更新为公共值 $u(x)$。
+逐项积分及三角不等式直接给
+\[
+ \int F_i=\sum_{p,q}J_i(a_p,a_q),\qquad
+ \left|\int\psi(\xi x)F_i(x)\,dx\right|
+ \le\beta(\xi)\left(\sum_p\Lambda_i(a_p)\right)^2
+\]
+（第二式要求 $\xi$ 为单位）。
+对任意公共位置 $i$ 的有限族，核和非负实，
+且随头族连续变化为下半连续：从顶层的
+Gram 二次型和连续性向下归纳，
+逐层积分等式把低层核和写为高层非负核和的
+积分，下半连续性由 Fatou 引理传递。
+在源的第一可数拓扑假设下，取任意收敛序列
+即可检验这一性质。使用的是核和非负，
+不要求所有核项各自非负。
+
+无限处与有限处的核乘积仍构成同一层数的
+系统：积分等式由 Fubini 定理，频率和底层
+界相乘，半正定性由 Schur 乘积定理
+（各 Gram 向量作张量积即可见），
+连续性由有限乘积，非对角界在各分量的
+频率均为单位时相乘。
+这是源 \texttt{SieveSystem.pi}；
+局部包络和可积性需来自各系统的真实前件。
+
+\begin{lemma}[单边 Poisson 的层数损失]\label{core:compact-sieve}
+固定有限 $T$ 单位集合 $A$，$V\subset A$，
+令 $c_j=\mathrm{vol}(\widehat O_E)/
+\prod_v L_{v,j}^2>0$，$L_{v,j}$ 为
+\texttt{frameScaleSq}。
+设源的频率和上界 $\epsilon$ 对每层的
+非零 $T$ 外整频率成立，且
+\[
+ (\sum_{p\in A^i}\Lambda_i(a_p))^2
+ \le\Gamma\prod_{j<i}c_j \quad(0\le i\le n).
+\]
+在源的自对偶测度与单边 Poisson 前件下，
+记 $S_i(V)$ 为位置 $i$ 公共值遍历 $V$、
+前 $i$ 个头各遍历 $A^i$ 的 $J_{i+1}$ 核和，
+则
+\[
+ \Re S_i(V)\le
+ \left(\prod_{j=0}^{i}c_j\right)
+       (E_n+(2i+1)\Gamma\epsilon).
+\]
+\end{lemma}
+\begin{proof}
+将 $F_i$ 拉回整个 $\mathbb A_E$：
+在无限处乘 $L_{v,i}$，有限处限制为
+$\mathrm{integralOff}(T)$ 后投影到 $T$。
+拉回函数在该开集外置零。
+源 \texttt{map\_evalPlaces\_restrict\_volume}
+及实二维乘 $L_{v,i}$ 的 Jacobian $L_{v,i}^2$
+给推送测度 $c_i$ 倍原测度。
+因此零频率贡献为 $c_i\int F_i$。
+非零频率若不满足 $T$ 外整性（经
+不同理想生成元 $\varpi$ 重标），
+利用 $\mathrm{integralOff}(T)$ 核的平移不变性
+及自对偶性，选一个平移使加法字符值不为1，
+积分即为零。合法非零频率由 $h_P$ 的有限和界
+及 \texttt{step\_sum} 控制，总贡献至多
+$c_i\epsilon(\sum_p\Lambda_i(a_p))^2$。
+单边 Poisson 不等式（只需有限频率绝对值和
+统一有界，不要求经典点态 Fourier 反演）
+于是给
+\[
+ \Re S_i(V)\le c_i\left(
+  \Re\sum_{p,q\in A^i}J_i(a_p,a_q)
+  +\epsilon(\sum_p\Lambda_i(a_p))^2\right).
+\]
+对 $i=0$，头族仅有空头，底层模长至多 $E_n$，
+故上界 $c_0(E_n+\Gamma\epsilon)$。
+
+对 $i>0$，把每个头拆为长度 $i-1$ 的前缀
+和末坐标 $t\in A$。两头的末坐标相同时，
+所有这些项正好给 $S_{i-1}(A)$。
+不同末坐标 $t\ne u$ 时，
+源频率为 $g^{-1}(t^{-1}-u^{-1})$，
+非零且 $T$ 外整，因 $g^{-1}$、$t^{-1}$、
+$u^{-1}$ 皆 $T$ 外整。
+源 \texttt{off\_diagonal} 及 $h_P$ 对该
+单元素频率集的界给每项模长不超过
+$\epsilon\Lambda_i(a_p)\Lambda_i(a_q)$。
+全体非对角项的和故至多
+$\epsilon(\sum_p\Lambda_i(a_p))^2$。
+得到递推
+\[
+ \Re S_i(V)\le c_i\left(\Re S_{i-1}(A)
+       +2\Gamma\epsilon\prod_{j<i}c_j\right).
+\]
+归纳代入 $2(i-1)+1$，恰得到 $2i+1$。
+同一 $\Gamma,\epsilon$ 对所有有限 $V\subset A$
+成立，所以递推不改变频率预算。
+\end{proof}
+这里完成源 \texttt{one\_sided\_poisson} 的
+实际层数与误差递推，并隔离其测度接口。
+下一步须证明源 \texttt{sum\_frequencies\_le}
+和头权求和给出的 $\Gamma,\epsilon$ 的
+具体数值界，以及局部 sieveSystem 的构造。
+单边 Poisson 的自对偶测度、格点不等式及
+合法频率支撑仍列为明确前件；不能从抽象
+层数递推声称 \texttt{sieve} 已整体闭合。
+
+\subsection{IV：从统一整数到奇字符单位和的整除}
+核对 \texttt{ComponentBound.lean} 的
+\texttt{sum\_floorDiff\_dvd}。设 $\ell$ 为素数，
+$e\ge1$，$a\equiv1\bmod N$ 且 $(a,\ell)=1$，
+$\psi$ 是反奇偶 Dirichlet 字符
+$\psi(-1)=-(-1)^e$，$O$ 为源系数 DVR。
+取 $X$ 为上一轮构造的共同整数。
+记 $M_j=N\ell^j$，
+\[
+ A_j=\sum_{0\le x<M_j}\lfloor ax/M_j\rfloor x^e\psi(x),
+ \qquad C=(a^{e+1}-1)X.
+\]
+由实际 \texttt{IsStickelbergerBound}，
+存在同一 $w\in O$（不依赖 $j$）
+满足 $C\equiv2wA_j\bmod\ell^jO$。
+对 $j\ge1$，把 $A_j$ 分为 $\ell$ 不整除 $x$
+和 $\ell$ 整除 $x$ 两部分。
+$\psi(x)$ 在与 $N$ 不互素时为零，
+故第一部分为模 $M_j$ 的单位求和 $U_j$。
+第二部分令 $x=\ell y$，得到精确等式
+\[
+ A_j=U_j+\ell^e\psi(\ell) A_{j-1}.
+\]
+在 $O/\ell^j O$ 中，不能直接将
+$A_{j-1}$ 的同余提升一个模数；
+但乘 $\ell^e\psi(\ell)$ 后误差已被
+$\ell^j$ 整除，因 $e\ge1$。
+于是
+\[
+ (1-\ell^e\psi(\ell))C=2w U_j
+          \quad\text{于 }O/\ell^j O.
+\]
+因 $\ell^e\psi(\ell)$ 幂零，
+$1-\ell^e\psi(\ell)$ 为单位，逆元为有限几何和。
+
+对模 $M_j$ 单位 $x$，令
+$h(x)=\lfloor a\bar x/M_j\rfloor$，
+$\bar x\in[0,M_j)$ 为代表。
+定义 $\mathrm{floorDiff}(x)=h(x)-h(-x)$。
+反奇偶性及 $M_j=0$ 在商环中给
+$\overline{-x}^{\,e}\psi(-x)=-\bar x^{\,e}\psi(x)$。
+用 $x\mapsto-x$ 置换单位求和，直接得到
+\[
+ F_j:=\sum_{x\in(\mathbb Z/M_j)^\times}
+        \mathrm{floorDiff}(x)\bar x^{\,e}\psi(x)
+       =2 U_j\quad\text{于 }O/\ell^jO .
+\]
+即使 $\ell=2$，亦没有对2作除法。
+所以 $C=w(1-\ell^e\psi(\ell))^{-1}F_j$，
+即 $F_j\mid C$。$j=0$ 时商环为零，
+结论平凡。至此完成
+\texttt{sum\_floorDiff\_dvd} 的实际纸面推导。
+
+\paragraph{进入 Kolyvagin 层的严格接口。}
+源 \texttt{nsmul\_component\_eq\_zero}
+下一步以反证选出素数处 Frobenius，
+使 $2X^2 z(\phi)\ne0$。
+若 $4X^2 z\ne0$，则 $2X^2z$ 在
+$\mathbb Q(\zeta_{N\ell^\nu})$ 的绝对 Galois 群
+上的限制不能全零：若限制全零，便因该群
+作用在系数上平凡而降到有限交换 Galois 商；
+奇性与共轭 cocycle 公式给对共轭元 $c$，
+$2(2X^2 z)(g)$ 为 coboundary 型的值，
+还需使用源在 $c$ 及惯性处的实际消失前件
+才能得矛盾。此处不以仅有奇性代替源
+\texttt{not\_cycloGalGroup\_le\_zeroSubgroup}。
+Chebotarev 选择 Frobenius 后，源的
+\texttt{exists\_jacobi\_family} 与
+\texttt{artin\_law\_component} 给
+Jacobi 和赋值加权和杀掉相应 cocycle 值。
+刚证的 $F_\nu\mid(a^{e+1}-1)X$ 与
+$a(c)\mid X$ 是该消去的必要整数供给。
+Jacobi 和构造、Artin reciprocity 的实际
+局部条件及大素数 Kolyvagin 下降
+\texttt{exists\_detecting\_points\_component}
+仍须逐一重构；没有将 $4X^2$ 消去结论
+或检测点个数作为已证明结果。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
