@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.287（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.288（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -11172,6 +11172,404 @@ $(1+b^{-6})|\mathrm{Classes}|\mathrm{siegelConst}$。
 本节完成有限 Fourier 核心、zeta 预算和
 末端常数代数，仍不将未核验的局部前件
 标记为独立闭合。
+
+\section{第三十二层：短列张成与 seesaw 有限截断的整性（v0.288）}
+\subsection{II：短列的中心差分与公共像}
+核对 \texttt{New/Columns/ChainValuation.lean}。
+设 $C=D.\mathrm{Column}$，$d=\dim_{\mathbb C}C$，
+$N$ 为源分裂水平素数，$w$ 为 $\pi$ 上方的
+指定处，$Z_w$ 为中心元 $\nu_w$ 的右平移。
+源 \texttt{exists\_centralGen} 取剩余域
+$\mathbb F_N^\times$ 的生成元 $\bar u$，
+提升到局部单位 $u$，在 $w$ 处取 $u$，
+共轭处取其共轭逆，其余处取1。
+故 $\nu_w\bar\nu_w=1$ 且为整单位。
+若 $\nu_w^i\equiv1$ 于 $w$，则
+$N-1\mid i$。这并非要求 adelic
+$\nu_w$ 本身为有限阶元；有限阶的是
+其剩余域单位像。
+标量矩阵平移属于最大紧子群，并因
+中心性保持列水平和权。源的
+\texttt{scalarFin\_centralGen\_mem}
+及 \texttt{mem\_chosenLevel\_of\_supportedOn}
+核对其在指定水平内的位置。
+
+设 $K_0=D.\mathrm{columnLevel}(0)$，
+$K_1=\langle K_0,\nu_w1\rangle$。
+因 $\nu_w1$ 中心，$K_0$ 正规于 $K_1$，
+且两者均为源所控制的紧开水平。
+$K_1/K_0$ 为有限循环群。
+若其阶为 $i$，则 $\nu_w^i1\in K_0$；
+源 \texttt{mem\_columnLevel} 在 $w$
+要求最后行与单位矩阵同余，故
+$\bar u^i=1$，$N-1\mid i$。
+因此 $[K_1:K_0]\ge N-1$。
+
+$Z_w$ 的不动子空间就是原列空间
+中进一步满足 $K_1$ 右不变的形式。
+源 \texttt{classAut\_eq\_bot\_of\_le\_chosenLevel}
+保证两个水平的类稳定子均平凡；
+故按双陪集代表求值，权空间维数相同，
+类数比例为 $[K_1:K_0]$。
+具体每个 $K_1$ 类分裂成恰
+$[K_1:K_0]$ 个 $K_0$ 类：
+若两个右陪集对应同一个有理双陪集，
+有理元素属于该 $K_1$ 类的稳定子，
+只能为单位元。于是
+\[
+ \dim\ker(1-Z_w)=\frac{d}{[K_1:K_0]}
+                         \le\frac{d}{N-1}.
+\]
+若实际列空间带有额外条件，仅需源
+到相应 smoothForm 水平空间的单射
+及上述维数上界；不凭任意附加条件
+断言等式。源此处正通过
+\texttt{finrank\_mono} 给所需不等式。
+
+对有限处集 $S$，置
+$T_S=\prod_{w\in S}(1-Z_w)$。
+中心性保证所有因子交换。
+对任意线性映射 $T:C\to C$
+与子空间 $F\subset C$，
+限制到 $T^{-1}F$ 的核为 $\ker T$，
+像为 $F\cap\operatorname{im}T$，
+故秩零化度给
+$\dim T^{-1}F\le\dim F+\dim\ker T$。
+逐因子使用即得
+\[
+ \dim T_S^{-1}F\le \dim F+|S|\,d/(N-1).
+\]
+特别 $\operatorname{im}T_{\rm all}$
+为源 \texttt{ramifiedColumns}；
+任一 $\phi$ 在此像中，对每个指定 $w$
+均可写 $\phi=(1-Z_w)\psi_w$，
+其中 $\psi_w$ 可随 $w$ 变化。
+这是 \texttt{exists\_eq\_sub\_centralGen}；
+不需要同时找到一个 $\psi$ 适合所有处。
+
+设 $\phi$ 为 $B$-short，即对每个
+$p$、每个源 $p$ 进嵌入均有 Weyl
+gauge 至多1，且对每个复域自同构
+$\sigma$ 与每个 $g$，
+$\|\sigma\phi(g)\|_{\rm Weyl}^2\le B$。
+整最大紧平移保持 Weyl 格子，因此
+$\phi-Z_w\phi$ 仍整。
+在每个复嵌入上用
+$\|x-y\|^2\le2\|x\|^2+2\|y\|^2$，
+得平方范数至多 $4B$。
+迭代得 $T_S\phi$ 为 $4^{|S|}B$-short。
+源 \texttt{card\_piPlaces} 给全指定
+处集基数 $f$，故若原列由
+$B_0=\exp(\mathcal B)/4^f$-short
+的形式张成，像便由
+$\exp(\mathcal B)$-short 形式张成，
+其中 $\mathcal B=D.\mathrm{budget}$。
+此证明同时保持所有 $p$ 进嵌入，
+不允许按素数分别选择短列。
+这给 \texttt{span\_short\_ramifiedColumns}
+的像、维数与中心差分部分。
+
+\subsection{II：自由水平短基的 Weyl 整性入口}
+源 \texttt{span\_isShort\_eq\_top}
+要求类稳定子平凡、秩 $n\ge1$，
+$N_d>0$ 属于域的 different，
+且 $nf+\mathrm{boxes}(\kappa,n)\le M$、
+$R^{6M}\le B_0$，其中
+$R=6N_d(fn)^2$。
+这里 $N_d$ 是 different 中的整数，
+并非上一节水平素数 $N$。
+\texttt{MassBasic.exists\_short\_basis\_stdSpace}
+供给每个有限 adelic 类代表 $c$ 的
+$Y_c\in\operatorname{GL}_n(E)$，
+$c^{-1}Y_c$ 整，且 $Y_c$ 的每个复
+嵌入的每个矩阵元绝对值不超过 $R$。
+这只是线性无关的短格子列，
+不要求 $Y_c$ 是整格子的酉基
+或行列式为单位。
+
+在源 freeLevelEquiv 下，按类代表
+将形式空间分解为权空间的有限直和。
+对每类使用 $Y_c$ 的 Weyl 表示，
+另乘权 $e_\tau$ 所需的行列式因子：
+源实际在 $Y_{c^{e_\tau}}$ 取行列式，
+而不是简单写成 $\det(Y_c)^{e_\tau}$
+（负权时尤其不能这样替换）。
+该变换 $A_c$ 可逆，因为矩阵及
+所有行列式因子可逆。
+取根单位数组 $y$（源
+\texttt{IsOfFinOrder}），其 Weyl
+evaluation 向量 $\operatorname{ev}(y)$
+张成权空间。理由是：若线性泛函
+在这些 evaluation 上全为0，
+对应有限多项式在每个变量的所有
+根单位上为0；对变量数归纳，用
+非零单变量多项式只有有限根，
+得其恒为0；再由源
+\texttt{PolyRep.ext\_weylEval} 的
+evaluation 分离性得泛函为0。
+因此 $A_c\operatorname{ev}(y)$
+仍张成每类权空间。
+将其延拓为源 deltaForm（在该类
+支持并按等变性延拓），得到列空间
+的张成族。自由水平避免了对
+稳定子平均而引入的分母。
+
+在任意 $p$ 进嵌入下，根单位范数为1；
+$Y_c$ 的局部整性是相对于 $c$ 的格子
+而非标准基逐坐标的绝对整性。
+源 \texttt{weylGauge\_deltaForm\_le}、
+\texttt{weylRep\_map}、
+\texttt{norm\_schur\_mulVec\_le} 与
+\texttt{norm\_adeleExtension\_le\_one}
+将 $c^{-1}Y_c$ 整及各行列式权的
+相应整性传入 Weyl gauge。
+evaluation 的整数多项式表达使
+根单位代入仍整。
+这里必须保留源 Schur/Weyl 整格子
+的实际基及行列式扭曲配对；
+不能从普通多项式取值整便无条件
+断言任意 Weyl 格子坐标整。
+
+复共轭大小的源预算是
+$\prod_\tau R^{6(n+\mathrm{boxes}_\tau)}
+\le R^{6M}$，其实际证明消费
+\texttt{weylNormSq\_schur\_le}、
+\texttt{weylNormSq\_weylEval\_permArray}
+及矩阵算子范数估计。
+本节已展开可逆变换、根单位分离
+及自由水平无平均分母的理由；
+短格子基的定量存在、Schur 格子
+归一化和上述精确平方范数常数
+仍由源输入供给，待独立验收。
+在这些前件成立时，上一节
+中心差分接通定理 A 的短列张成。
+
+\subsection{II：覆盖重数为导子幂的因子}
+核对 \texttt{New/Seesaw/IntegralAsCosetSum.lean}
+的 \texttt{exists\_cut\_coverMultiplicity\_dvd}。
+设 $G$ 为有限 adelic 群，$S$ 为 Bessel
+子群，$J\le A\le B$，$J,A$ 紧开。
+令 $H=S\cap A$，$D_0\subset B$ 紧，
+且需要截取的元素集合 $W\subset SD_0$。
+假设对每个 $x\in D_0$ 存在 $j$
+使对所有 $u\in J$，
+$(xux^{-1})^{q^j}\in A$，
+其中 $q$ 为正整数（扭曲导子范数）。
+$D_0$ 在离散空间 $G/J$ 的像有限。
+在与该像相交的每个 $S$ 轨道内
+选一个代表 $xJ$，组成有限集合 $C$。
+定义 $T=HC$。
+$T$ 是有限集：它包含在紧集
+$AD_0$ 的离散商像内。
+又 $T$ 为 $H$ 稳定，且 $A,D_0,J$
+均在 $B$ 中，故 $T$ 的代表均在 $B$。
+
+源覆盖重数为
+\[
+ m_T(t)=\#\{rH:r\in S,\ r^{-1}t\in T\}.
+\]
+右乘 $H$ 不改变条件，故定义于左陪集
+$rH$；对 $s\in S$ 作 $r\mapsto sr$
+知 $m_T(st)=m_T(t)$。
+对代表 $t=xJ\in C$，令
+$L=S\cap xJx^{-1}$ 为其稳定子。
+由每轨道只选一个 $C$ 的代表，
+$r^{-1}t\in HC$ 当且仅当
+$r^{-1}t\in Ht$，等价于 $r\in LH$。
+因此
+\[
+ m_T(xJ)=[L:L\cap H].
+\]
+$L$ 紧，$L\cap H$ 开，故指数有限且
+非零。令 $L_0=\operatorname{core}_L(L\cap H)$
+为有限指数正规核。
+对任意 $g,l\in L$，
+$glg^{-1}\in L\subset xJx^{-1}$，
+故 $(glg^{-1})^{q^j}\in A\cap S$，
+于是 $l^{q^j}\in L_0$。
+因此有限群 $L/L_0$ 每个元素的阶
+整除 $q^j$。由 Cauchy 定理，其阶的
+每个素因子都整除 $q$；
+故存在整数 $h\ge0$ 使
+$[L:L_0]\mid q^h$。
+又 $[L:L\cap H]\mid[L:L_0]$，
+得到 $m_T(xJ)\mid q^h$。
+对 $T$ 上与 $W$ 的所有点，
+由 $S$ 不变性及 $W\subset SD_0$
+得同一性质（允许 $h$ 随点变化）。
+特别 $q=1$ 时 $m_T=1$。
+不假设 $q$ 为素数，也不误认为
+$L\cap H$ 本身正规；正规核是关键。
+对所有 $p\nmid q$，
+$m_T(t)^{-1}$ 在任意 $p$ 进嵌入下整。
+这证明源 finite cut 的核心群论部分。
+
+\subsection{II：逐层实际 cut 的支持与权重}
+源 \texttt{SeesawTheorem.exists\_stage\_cut}
+在第 $k$ 层先选 $A$，再遍历所有扭曲
+$\vartheta$。$k=0$ 时取
+$A=D.\mathrm{chosenLevel}$；
+需要截取的非零支撑由
+\texttt{exists\_besselFin\_mul\_mem\_of\_ne\_zero}
+送入此紧开群。
+$k>0$ 时取 $A=K_f$。
+对源 adapted basis 的有限处对数
+$\beta_i$，在 $\vartheta.Q\cup\overline{\vartheta.Q}$
+的差值定义 $\Phi_Q$；
+实际 \texttt{hasNearLines\_of\_unfoldStage\_ne\_zero}
+把每个相关差值限制在 $[-k,k]$。
+因此只需有限个差值类型的代表，
+取它们在扭曲处的 componentOn，
+再右乘 $K_f$，得到紧集 $D_0$。
+在扭曲处外该代表整；
+在扭曲处，源
+\texttt{pow\_pow\_mem\_localCongruence}
+与共轭映射连续性给
+$(xux^{-1})^{q^j}\in K_f$
+（有限处集可取共同足够大的 $j$）。
+这个条件依赖 $J=\mathrm{levelY}(\vartheta,k)$
+在扭曲处的实际同余级别，
+并非任意开子群元素的幂趋于1。
+在这些局部前件下应用上一节，
+得到支持积分所需的有限 $T$，
+代表在 $q$ 外整，且所有非零支撑的
+重数有上述导子幂整除性质。
+实际 near-lines 与 adapted basis
+的局部证明仍须独立核对。
+
+核对 \texttt{Grading.exists\_integral\_eq\_sum\_over\_cut}。
+将 $S$ 上 Haar 测度归一为 $\eta(H)=1$，
+设 $\psi_T(t)=1_T(t)/m_T(t)$，
+在 $m_T(t)=0$ 时取0。
+在被 $S T$ 覆盖的点 $t$，
+\[
+ \int_S\psi_T(r^{-1}t)d\eta(r)=1.
+\]
+因为支持为 $m_T(t)$ 个互不交的
+$rH$，每个测度1，且 $m_T$
+在整个 $S$ 轨道不变。
+不在覆盖中的点积分为0。
+于是对源 generic integrable period
+的非零支撑，该权给 partition of unity。
+源实际通过 proper action 的截止函数
+与 \texttt{integral\_quotMeasure\_stages}
+把商积分分层，得到固定的无穷处
+密度 $\alpha$，其构造只依赖 $A$ 与
+Bessel 群，不依赖 $J,T$ 或扭曲。
+若每个 $t\in T$ 的纤维周期为
+$[K_f:J]a(t_\infty)b(t_f)$，
+则有限 Haar 陪集测度
+$[K_f:J]^{-1}$ 恰好抵消该指数，
+从而
+\[
+ \int_{B(E)\backslash G} F
+ =\kappa\sum_{t\in T}\frac{b(t)}{m_T(t)},
+ \qquad \kappa=\int a\,d(\text{固定无穷处密度}).
+\]
+这里商、纤维和密度均采用源归一化；
+真正的 proper cutoff 与 quotient measure
+stages 仍为必要输入。
+核心重数抵消已经展开；
+$\kappa$ 是先选出的共同常数，
+不能为每个 $p$ 或 $\vartheta$ 重新正规化。
+
+\subsection{II：admissible 组合的乘法与共同 seesaw 常数}
+核对 \texttt{New/Seesaw/AdmissibleComb.lean}。
+令 $\mathcal R_q$ 为在所有 $p\nmid q$、
+所有源 $p$ 进嵌入下范数至多1的复数环。
+admissible combination
+$z=\sum_i c_i v_i$ 的分母条件为
+$d c_i\in\mathcal R_q$，大小条件
+（只在源命题 $P$ 成立时要求）为
+$\sum_i|\sigma(c_i)|\le B$ 对所有
+复自同构 $\sigma$。
+若每个 $v_i=\sum_j e_{ij}w_j$
+有共同分母 $d'$、大小 $B'$，
+则合成系数 $h_j=\sum_i c_i e_{ij}$ 满足
+$dd'h_j\in\mathcal R_q$，且
+\[
+ \sum_j|\sigma(h_j)|
+ \le\sum_i|\sigma(c_i)|\sum_j|\sigma(e_{ij})|
+ \le BB'.
+\]
+有限支撑并集仍有限；若某个系数因相消
+为0，不影响支持包含性。
+若 $dd'\mid d''$，乘整数 $d''/(dd')$
+保持整性。此即 \texttt{bind}。
+有限阶因子 $\zeta$ 在所有嵌入的
+范数为1（或源允许的零因子范数0），
+故 \texttt{of\_eq\_isOfFinOrder\_smul}
+不会增加分母或大小。
+对张量纯积逐次使用该结论，
+$d^m,B^m$ 为共同分母及大小预算；
+不将不同扭曲的组合混在一起。
+
+源 \texttt{exists\_isAdmissibleComb\_unfolding}
+在 $k=0$ 取单项，常数为 $a(1)$。
+递推时先用上一节选择不依赖扭曲的
+$A$ 与周期常数函数，再用归纳假设
+处理更新后的
+\[
+ S_k(y)=\sum_{t\in T_\vartheta}
+            m_T(t)^{-1}S(y[k\leftarrow t]).
+\]
+对 $p\nmid q$ 每个权都整，
+故该步分母为1。
+当 $\vartheta.Q=\varnothing$，$q=1$
+且覆盖重数为1；
+源将 $T$ 单射到
+$K_f/\mathrm{principalLevel}(\pi\bar g)$
+（实际理想为 \texttt{piGBar}），
+通过 \texttt{relIndex\_principalLevel\_le}
+及 \texttt{absNorm\_piGBar} 给
+$|T|\le D.\mathrm{cutBound}$。
+故合成的共同大小为
+$\mathrm{cutBound}^k$。
+这里未独立验证 principalLevel
+指数的精确秩预算；不凭有限性
+就声称上述具体常数。
+对列水平动作，$T$ 稳定，
+$m_T$ 在该动作下不变，
+有限和换元得 $S_k$ 保持所需不变性。
+因此所有层的有限组合同时适用于
+任意线性泛函 $L$ 及所有分歧列，
+不需为各列重新选权。
+真正的 theta 单步交换
+\texttt{integral\_mul\_formLift\_swap}
+与 \texttt{integral\_besselGroup\_unfold}
+仍是该递推的分析输入。
+
+在末端，源 \texttt{seesaw} 先选
+reducedVacuum 的共同常数 $C_0$、
+末层映射和逐层常数 $a_0$；
+组合分母为 $d_0=\mathrm{cutBound}^{2m}$。
+\texttt{normUnit\_smul} 的代数内容是：
+若 $z=\sum_i r_i(C_0 v_i)$
+且 $d_0r_i$ 整，则取
+$u=\operatorname{normUnit}(a_0C_0/d_0)$；
+当 $a_0C_0\ne0$，$u$ 的值为
+$d_0/(a_0C_0)$，所以
+\[
+ u a_0 z=\sum_i (d_0 r_i)v_i .
+\]
+当 $a_0C_0=0$ 时左侧为0，
+源取单位1，零组合即可。
+因而分母归1，大小至多 $d_0B$，
+不依赖 $p$，且共同单位 $u$ 非零。
+这解释源定理
+$\exists c\in\mathbb C^\times\
+ \forall\vartheta\ \exists\Psi\
+ \forall\phi$ 的量词顺序；
+不必假设任一周期常数本身是整单位。
+最终还需 \texttt{exists\_isGoodDatum\_of\_invariant}
+把该组合转成可允许 translations、
+joint invariant 及 $N$ 处 paired chain。
+与前稿局部 gauge 和 index 的
+合成接口一致，但这些实际 Weil
+算子前件尚未闭合。
+本节仅完成短列与有限截断的群论、
+系数代数和共同正规化的必要部分，
+不宣告短形式定理 A 已无条件证明。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
