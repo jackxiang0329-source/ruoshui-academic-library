@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.258（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.259（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -620,6 +620,258 @@ $I_i,J_i$ 满足 $[I_i][J_i]=1$，
 仍待证明的是 \texttt{exists\_data} 的实际素数短窗口
 和所有同一数据记录的尺度、元素阶、理想范数验收；
 不重复已完成的有限选择逻辑。
+
+
+\section{第三层闭合：零密度、局部预算与素数窗口（v0.259）}
+\subsection{I：二次扭曲零密度的解析证明}
+固定模数 $M$、特征 $\chi$、高度 $Y\ge0$ 与
+$0<\eta<1/18$。只用无条件 Pólya--Vinogradov、
+Poisson 求和、Gauss 和、二次互反律、Gamma 函数及三线定理。
+对应 \texttt{Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean}
+与 \texttt{Lib/Analytic/DirichletTheta/MellinTheta.lean}。
+
+令 $j\in\{0,1\}$，$g_j(u)=u^j e^{-\pi u^2}$，
+$\Theta_j(c,t)=\sum_{n\ge1}c_n g_j(nt)$，
+$\mathcal T_j(c,T)=\int_{1/T}^\infty|\Theta_j(c,t)|t^{-1/2}dt$。
+记 $n_o$ 为 $n$ 的奇部分，定义纸面辅助符号
+$J_v(n)=(-v/n_o)$（奇分母 Jacobi 符号）。
+这样不必假定源偶分母符号对偶 $v$ 的取值；
+对素数 $d\equiv7\bmod8$，二次互反律与 $(2/d)=1$
+给 $J_d(n)=(n/d)$ 对每个正整数 $n$ 成立。
+$J_v$ 对分母乘法相容，绝对值至多1。
+若 $mn$ 与 $2mn$ 均非平方，则 $(mn)_o$ 非平方；
+此时 $v\mapsto J_v(mn)$ 是非主 Dirichlet 特征
+乘常符号（CRT 可选非平凡值）。经典 Pólya--Vinogradov 给
+\[
+ \left|\sum_{1\le v\le X}J_v(mn)\right|
+ \ll\sqrt{mn}(1+\log(mn)).
+\]
+且任意 $\alpha>0$ 有 $|g_j(u)|\le C_{j,\alpha}u^{-\alpha}$。
+
+\begin{lemma}[二次符号的 Gaussian 均方界]\label{core:compact-gaussian}
+若 $T>0,\ t\ge1/T,\ X\in\mathbb N,\ X\le T^2$，
+且 $|c_n|\le1$，则
+\[
+ \sum_{v=1}^{X}|\Theta_j(c_nJ_v(n),t)|^2
+ \ll_{j,\eta}T^2t^{-1-2\eta}.
+\]
+\end{lemma}
+\begin{proof}
+展开平方，利用分母乘法性，再取绝对值。
+分为存在 $k\in\{1,2\}$ 使 $kmn$ 为平方与其补集。
+第一类取 $\alpha=1/2+\eta$，用平凡界 $X\le T^2$。
+若 $kmn$ 为平方，可写 $kn=ab^2,\ m=au^2$，
+其中 $a$ 平方自由，$b,u\ge1$，故
+\[
+ \sum_{kmn\ {\rm square}}(mn)^{-1/2-\eta}
+ \le k^{1/2+\eta}\sum_{a,b,u\ge1}(abu)^{-1-2\eta}
+ <\infty.
+\]
+第一类至多常数乘 $T^2t^{-1-2\eta}$。
+第二类取 $\alpha=3/2+\eta$，由上述特征和界及
+$1+\log y\ll_\eta y^{\eta/2}$，
+$\sum_{m,n}(mn)^{-1-\eta}(1+\log(mn))<\infty$。
+故第二类为 $O(t^{-3-2\eta})$；
+因 $t^{-2}\le T^2$，得到同一上界。
+Gaussian 的快速衰减保证展开与交换绝对收敛。
+\end{proof}
+Cauchy--Schwarz 与非负积分交换给
+\[
+ \sum_{v\le X}\mathcal T_j(c_nJ_v(n),T)
+ \ll T^2\int_{1/T}^{\infty}t^{-1-\eta}dt
+ \ll_{j,\eta}T^{2+\eta}.
+\]
+这给源 \texttt{sum\_sq\_gaussianTheta\_jacobiSym\_le}
+及 \texttt{sum\_thetaTailIntegral\_le} 所需的纸面变体；
+在目标素数上与 Legendre 权精确一致，不主张与 Lean
+内部偶分母符号逐点相同。
+
+设 $\psi$ 为非主本原特征、导子 $Q$，奇偶性为 $j$。
+Mellin 因子为
+$\Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma((s+j)/2)$。
+在 $\Re s>1$ 逐项积分得到
+$\mathcal M\Theta_j(\psi,s)=\Gamma_j(s)L(s,\psi)$。
+Poisson 求和与本原 Gauss 和模长 $\sqrt Q$ 给
+\[
+ |\Theta_j(\psi,t)|=(\sqrt Q\,t)^{-1}
+                 |\Theta_j(\psi,1/(Qt))|.
+\]
+此式控制零端，故 Mellin 恒等式延拓至 $\Re s>0$。
+若 $Q\le T^2$，令 $u=1/(Qt)$，
+\[
+ \int_0^{1/T}|\Theta_j(\psi,t)|\frac{dt}{\sqrt t}
+ =\int_{T/Q}^\infty|\Theta_j(\psi,u)|\frac{du}{\sqrt u}
+ \le\mathcal T_j(\psi,T).
+\]
+全尾积分至多截断尾积分两倍。
+
+设 $T\ge1$ 且 $\mathcal T_j(\psi,T)+
+\mathcal T_j(\mu\psi,T)\le T^{2\eta}$，
+其中 $\mu$ 为 Möbius 函数。令
+\[
+ F(s)=\Gamma_j(s)^2-\Gamma_j(s)L(s,\psi)
+     \int_{1/T}^\infty\Theta_j(\mu\psi,t)t^{s-1}dt.
+\]
+在 $\Re s=1/2$，全尾积分界和 Gamma 的有界性给
+$|F(s)|\le C T^{4\eta}$，常数与导子及虚部无关。
+在 $\Re s=2$，Euler 乘积给
+$L(s,\psi)\sum_n\mu(n)\psi(n)n^{-s}=1$。
+故 $F$ 只剩 $0<t<1/T$ 的遗漏积分乘
+$\Gamma_j(s)L(s,\psi)$。
+Gaussian 平凡界 $|\Theta_j(c,t)|\le3e^{-t}/t$
+使遗漏积分模至多 $3/T$，另一因子统一有界，
+故 $|F(s)|\le C T^{4\eta-1}$。
+对固定 $\psi,T$，Poisson 及快速衰减保证 $F$
+在闭条带连续有界、内部解析。三线定理给
+\[
+ |F(s)|\le C T^{4\eta-(\Re s-1/2)/(3/2)}.
+\]
+若 $L(\rho,\psi)=0$ 且 $\Re\rho\ge1/2+9\eta$，
+便有 $|\Gamma_j(\rho)|^2\le C T^{-2\eta}$。
+在 $1/2\le\Re\rho\le1,\ |\Im\rho|\le Y$ 的紧集上，
+Gamma 无零点且有统一正下界，故充分大 $T$ 时矛盾。
+对应 \texttt{three\_lines\_bound\_of\_LFunction\_eq\_zero}。
+
+回到模 $M$ 的 $\chi$，取本原诱导特征 $\chi_0$、
+导子 $q_0\mid M$。若 $d\equiv7\bmod8$ 为素数且
+$(d,M)=1$，则 $\chi_0(n)(n/d)$ 本原、导子 $q_0d$：
+CRT 分解单位群，降导子必降低一个本原因子，矛盾。
+原扭曲仅差有限 Euler 因子，在 $\Re s>0$ 非零；
+奇偶性由 $( -1/d)=-1$ 决定，不随 $d$ 变化。
+取 $T^2=q_0X$，每个坏素数 $d\le X$ 的导子
+至多 $T^2$，其两个尾积分之和必大于 $T^{2\eta}$。
+分别用系数 $\chi_0(n)$ 与 $\mu(n)\chi_0(n)$ 应用上界，
+得到坏素数计数
+\[
+ O(T^{2-\eta})=O_{M,Y,\eta}(X^{1-\eta/2}).
+\]
+这完成上一节所用零密度输入的传统证明；
+连同有限并集、极点非抵消与 Landau 判据，
+解析板块在引用的经典无条件定理之下闭合。
+仍须独立专家复核及 Lean 逐声明对应，非内核重放报告。
+
+\subsection{II：标记 Hecke 算子的指数预算}
+核对 \texttt{New/Columns/MarkedPrimeType.lean}
+的 \texttt{IsMarked.hasType\_markOperator}：
+每个标记有限处 $\lambda$ 的
+$A_\lambda=\mathrm{markExponent}(\lambda)$，
+$\mathcal H_\lambda=p^{A_\lambda}T_{\lambda,\mathfrak r}$
+保持整列模，模 $p^s$ 的指数指数至多
+\[
+ \left(128A_\lambda\frac{\log b}{mp}
+       +\frac{s}{x^{14}}+x^{40}\right)c,\quad
+ c=\dim_{\mathbb C}\mathrm{Column}.
+\]
+源在同一 Frobenius 轨道上以
+$c_0=(-p)^{o_0(p)}$ 构造周期指标，交替标记
+$\lambda$ 与共轭处；构造相邻嵌入模 $p$ 的
+Frobenius 相容，而非假定嵌入独立。
+由 \texttt{HasType.prod} 的乘积规则，
+$Y=\prod_{\lambda\in\Lambda}\mathcal H_\lambda$ 的 $m$ 次幂预算
+\[
+ c\left(\frac{128\log b}{p}\sum_{\lambda\in\Lambda}A_\lambda
+ +m|\Lambda|(s/x^{14}+x^{40})\right).
+\]
+源取 $s=\mathrm{jetCeil}(p)$，由
+\texttt{sum\_card\_fiberwise\_eq\_card\_filter}、
+\texttt{IsMarked.card\_le} 与 \texttt{le\_loss}
+吸收至 $3\,\mathrm{loss}(p)c$。
+局部有限域初等因子、Frobenius 相容及
+\texttt{Columns.hasType\_markOperator} 仍待验收。
+精简版允许损失为非分裂素数 $3\,\mathrm{loss}(p)$，
+水平素数 $N$ 为 $4mfb$，其他为零，不混入可读版系数2。
+
+\subsection{III：第二矩的精确接口}
+\texttt{Fits.exists\_translate\_finrank\_comap\_le}
+先按正的 unipotent covolume 归一化 Poincaré 映射，
+使矩阵系数等于 amplitude sum 除以该余体积。
+\texttt{sum\_le\_of\_positive\_type} 对非负正型核
+$\Theta(s)$ 在固定帧向量条件的集合 $A$ 上断言
+\[
+ \sum_s\Theta(s)\le(1+9b^{-4})\,
+ \mathrm{mainEnergy}(b^{-6k})^{|A|}.
+\]
+其证明对 $A$ 作逆包含归纳，通过新增一个地方的
+帧固定子空间与 \texttt{card\_mul\_sum\_det\_le} 控制补集。
+\texttt{sum\_norm\_amplitudeSum\_le} 控制非 Bessel
+补项，其归一化范数和至多 $b^{-4}c$。
+目标维数上界 \texttt{finrank\_rows\_le\_mass}
+消费 \texttt{finrank\_rows\_eq\_finrank\_goodForms}、
+\texttt{Space.algFormEquiv}、质量类和及正式度。
+不能用未验证的等维性、任意 Hilbert--Schmidt 上界
+替代带常数第二矩。保留两个核估计及实际
+Petersson 矩阵系数恒等式为开放输入；
+有限维势函数与共同基底不再重证。
+
+\subsection{IV：Selmer 合格扭曲及全局预算}
+\texttt{FitTwistsExist.lean} 先针对固定 $p$ 进嵌入
+构造全部有限个本征行及秩1辅助行。
+\texttt{exists\_mFoldTwist\_selmerLengthLe} 对同一族、
+同一个截断指数 $M_\ell=\lfloor r\,\mathrm{rowBudget}(\ell)\rfloor+1$
+给同一个 $m$ 重扭曲 $\tau$；其所有 $1\le n\le m$
+的幂同时满足局部条件、Selmer 长度和 Hecke 比值。
+嵌入改变时可重新选 $\tau$，同一嵌入内不能
+对不同 $n$ 或本征行分别选择。
+\texttt{exists\_anticyclotomic\_twist} 实际结构为
+balanced cocycle、pencil、Fitting 多项式及共同单位根；
+长度预算 $B_i+\eta$，Hecke 估值额外损失 $8c+\eta$，
+取 $c=\eta=\mathrm{crudeUnit}(\ell)$ 即 $9\,\mathrm{crudeUnit}(\ell)$。
+此处不把一般的扭曲降秩结果当作该定量定理。
+
+令 $C=D.\mathrm{chosenGroupOrder}>0$，
+$X_0>0$ 为 \texttt{exists\_length\_shaOdd\_le}
+所选择的非零自然数。记
+\[
+ c_\ell=v_\ell(C)+2^{-\ell},\quad
+ B_\ell=h_2^{27}(c_\ell+v_\ell(X_0))+4f\,\mathrm{loss}_\ell.
+\]
+最后一项为 Selmer 局部损失，非第二板块的 \texttt{Data.loss}。
+对任意有限素数集 $U$，唯一分解给
+$\sum_{\ell\in U}v_\ell(C)\log\ell\le\log C$，
+对 $X_0$ 同理；且 $\sum_{\ell\in U}2^{-\ell}\log\ell
+\le\sum_{n\ge1}n2^{-n}=2$。所以
+\begin{align*}
+ \sum_{\ell\in U} B_\ell\log\ell
+ &\le h_2^{27}(\log C+\log X_0+2)
+       +4f\sum_{\ell\in U}\mathrm{loss}_\ell\log\ell,\\
+ \sum_{\ell\in U}9c_\ell\log\ell&\le9(\log C+2).
+\end{align*}
+源分别由奇部 Sha 长度、判别式/类数与局部损失
+尺度界吸收至 $B_0$ 和 $x^{999}$；
+这些尺度界仍待独立核对。
+\texttt{denominatorLe\_rowBudget} 给投影分母
+参数 $B_\ell\log\ell$，前提是目标子空间由满足
+标签、lifting、本征行及同一 Selmer 长度的向量张成。
+真实证明经通用 Ribet 正规化、素数三角形、
+Hecke 对角算子及 \texttt{ribet\_columns}；
+这些构造仍为开放输入。
+全局预算只需对任意有限 $U$ 的界，
+不需要全部局部见证具有统一有限支撑。
+
+\subsection{V：直接引用 Siegel--Walfisz 得素数窗口}
+设 $A$ 为固定正整数，$W$ 充分大，$q=M^k\le W^A$，
+$U\in[W,W^A]$。经典无条件 Siegel--Walfisz
+（Davenport, \emph{Multiplicative Number Theory},
+第三版第22节；亦见 Kedlaya
+\href{https://kskedlaya.org/ant/chap-errorbounds2.html}{讲义第10.11定理}）
+在 $q\le(\log y)^A$、$(a,q)=1$ 时对任意固定 $B>0$ 给
+$\pi(y;q,a)=\mathrm{Li}(y)/\varphi(q)+O_{A,B}(y/\log^B y)$。
+两端 $y=e^U,z=e^{U+W}$ 均满足模数范围。
+因 $W>\log2$，
+\[
+ \frac{\mathrm{Li}(z)-\mathrm{Li}(y)}{\varphi(q)}
+ \ge\frac{z}{2(U+W)\varphi(q)}.
+\]
+又 $U+W\le2U$，故两端误差和
+$O_{A,B}(z/(U+W)^B)$ 相对主项至多
+$O_{A,B}(W^{A+1-B})$。取 $B>A+2$，
+对所有合格 $q,U$ 一致趋零。
+于是 $\pi(z;q,1)-\pi(y;q,1)>0$，所需素数存在。
+这直接替代 \texttt{exists\_prime\_modEq\_one\_log\_mem}
+长辅助证明，不使用 GRH 误差估计，也不声称有效阈值。
+保持同一 $W$、所有指数与窗口量词。
+\texttt{exists\_data} 中元素阶下界、尺度相容及
+理想生成元仍须从数据结构逐项验收。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
