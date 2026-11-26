@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.283（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.284（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -8093,19 +8093,36 @@ $A$ 达到等号。由此可知 $\mathcal T_B$
 
 对 $G$ 中任意这样的短正合列，
 取商模的平凡化数据，限制到 $B$ 后可提升。
-对提升作 corestriction，再乘 $e^{-1}$
-（$e$ 素于 $\ell$）。因原商模数据
-先限制再 corestrict 等于 $e$ 倍，
-得到原数据的 $G$ 上提升。
+对提升作 corestriction，但在乘 $e^{-1}$
+之前必须减去一个常值平凡化对。
+核对 \texttt{DiscreteUnits.lean} 的
+\texttt{trivialisedCocycles.corestrict\_mem}：
+原商模的对 $(f,z)$ 满足
+$g f(g^{-1}x)=f(x)+z(g)$。
+选左陪集代表 $s$，则先限制后余限制的
+第一分量为 $\sum_s s f(s^{-1}x)=ef(x)+a$，
+$a=\sum_s z(s)$，第二分量因此为
+$ez(g)+(g-1)a$（由非空的 $X$ 上
+任一点的平凡化恒等式唯一决定）。
+并非在平凡化对的层次直接等于 $e$ 倍。
+从系数满射选 $a$ 的提升 $\widetilde a$，
+常值对 $(\widetilde a,(g-1)\widetilde a)$
+满足全部惯性零值，因为被杀惯性在 $U$
+上作用平凡。减掉该对再乘 $e^{-1}$
+（$e$ 素于 $\ell$），即得原商模数据的
+$G$ 上提升。这对应源
+\texttt{GreenbergWilesBound.lean} 末端
+\texttt{sub\_mem} 与 \texttt{coboundary}。
 corestriction 是对陪集的有限和，
-其平凡化及惯性零值已在 v0.275 的互反
-实现中核对；此处使用一般开子群而非
-要求 $B$ 正规。每个被杀惯性及其共轭
-属于 $U\subset B$，保证零值传递。
+此处使用一般开子群而非要求 $B$ 正规；
+每个被杀惯性及其共轭属于 $U\subset B$，
+保证零值传递。
 因此 $\mathcal T_G$ 在这类模 $\ell$
-短正合列上正合。其有限性也可由限制
-和 corestriction 的复合为 $e$ 倍，
-从而限制单射，及 $B$ 的有限性得到。
+短正合列上正合。限制单射的理由更直接：
+限制不改变定义在整个 $X$ 上的 $f$；
+若限制对为零，则 $f=0$，
+由平凡化等式及 $X\ne\varnothing$ 得 $z=0$。
+故由 $B$ 的有限性得到 $G$ 的有限性。
 这一步不直接由 $B$ 的基数界推断
 $G$ 的正确指数；需要下一节的乘性消去。
 
@@ -9774,6 +9791,330 @@ $3(\kappa+(48(\eta+W)+4)d)$，
 重复主稿已有少量平移势函数。
 本节只是确定定理 B 的直接缺口，
 没有新增已闭合的 Bessel 积分证明。
+
+\section{第二十八层：Bessel 底层主项与固定向量的衰减（v0.284）}
+\subsection{III：相位、有限向量与主项的准确正规化}
+核对 \texttt{New/Filling/TopFloor.lean}。
+记 $G$ 为局部（或有限半局部）酉群，
+$K$ 为整酉群，$K_g$ 为主同余子群，
+$U$ 为源 \texttt{besselU}，
+$K_g\le Z\le K$，$M$ 为源
+\texttt{Level.groupMeasure} 的 Haar 测度。
+设 $\sigma(u)=\mathrm{simpleRootSum}(u)$，
+$\psi$ 为源自对偶加法字符。
+定义相位函数
+\[
+ \chi_g(x)=
+ \begin{cases}\psi(g^{-1}\sigma(u)),&x=uk,\ u\in U,\ k\in K_g,\\
+ 0,&x\notin UK_g.\end{cases}
+\]
+若 $uk=u'k'$，则 $u^{-1}u'\in U\cap K_g$，
+其 $\sigma$ 值属于 $gR$；
+$\sigma$ 在 $U$ 上可加且 $\psi|_R=1$，
+所以定义无歧义。
+由此 $\chi_g$ 右 $K_g$ 不变、
+左 $U$ 变换按字符，且 $|\chi_g|\le1$。
+此处若一般半局部环的字符核大于 $R$，
+只使用 $\psi|_R=1$，无须声称核恰为 $R$。
+有限右陪集 $K_ga\subset Z$ 上定义
+$W_Z(y)_a=\chi_g(ya^{-1})$。
+若代表改为 $k_0a$，则
+$ya^{-1}k_0^{-1}$ 的相位不变。
+因此向量无代表歧义，连续性来自开子群
+的右局部常值；向量范数不超过
+$\sqrt{[Z:K_g]}$。
+
+若 $\langle W_Z(x),W_Z(y)\rangle\ne0$，
+至少有共同陪集 $a$ 的两个坐标非零。
+于是存在 $u,v\in U$ 使
+$ux,vy\in K$ 且 $(ux)^{-1}vy\in K_g$。
+确切地写 $ux=k a$、$vy=k'a$，
+$k,k'\in K_g$，再用 $K$ 正规化 $K_g$。
+这给 \texttt{exists\_of\_inner\_besselVector\_ne\_zero}
+的支持条件；不能由此反推内积非零，
+因为不同陪集的相位可能相消。
+
+记 $\nu=\mathrm{unipotentMass}>0$，
+由源 \texttt{unfold\_besselU}，
+在 $U$ 上使用源 ascConv 测度 $du$，
+每个非空集合
+$\{u\in U:uy a^{-1}\in K_g\}$ 的测度为 $\nu$。
+对于 $uy\in Z$，其所属陪集唯一。
+在 $uy=ka$、$k\in K_g$ 时，
+$W_Z(y)_a=\psi(-g^{-1}\sigma(u))$，
+并由 $K_g$ 的左右位置及相位变换得到
+\[
+ \overline{W_Z(y)_a}W_Z(yx)_a
+             =\chi_g(uyx(uy)^{-1}).
+\]
+后一等式还使用右 $K_g$ 不变：
+$uyxa^{-1}=(uyx(uy)^{-1})k$。
+若 $W_Z(y)_a=0$，对应集合为空。
+逐陪集积分即得
+\[
+ \nu\langle W_Z(y),W_Z(yx)\rangle
+ =\int_U 1_Z(uy)\chi_g(uyx(uy)^{-1})\,du.
+\]
+源 $\nu$ 是各 floor modulus 的乘积，
+不是 $M(K_g)$；两者不得交换。
+对绝对值取上界得
+$\nu|\langle W_Z(y),W_Z(yx)\rangle|
+ \le\int_U1_Z(uy)\,du$。
+源再用 \texttt{stackMeasure\_zero\_eq}、
+\texttt{unfold\_besselU} 与支持条件，
+给
+\[
+ \mathrm{pairingNorm}(W_Z,W_Z)\nu
+                    \le \frac{M(Z)M(K_g)}{\nu^2}.
+\]
+这一步实际消费叠层测度分解和 $\mathrm{boxSet}=K$，
+本稿未以普通 Haar 归一化假设替代。
+通过同一测度分解与 Fubini 得
+$|\int_Z\chi_g(yxy^{-1})\,dM(y)|
+=\nu|\mathrm{upperPairing}_0(1,x)|$。
+两条精确等式的测度供给仍须核对
+\texttt{StandardLevel.lean}。
+
+令 $\kappa(Z)=\int_G|\int_Z\chi_g(yxy^{-1})dM(y)|^2dM(x)$。
+在 $x\in K_g$ 时，$yxy^{-1}\in K_g$，
+相位为1，所以
+\[
+ \int_{K_g}\left|\int_Z\chi_g(yxy^{-1})\,dM(y)\right|^2dM(x)
+       =M(Z)^2 M(K_g).
+\]
+这是主项的严格等式，而不是近似，
+并给 $\kappa(K)\ge M(K)^2M(K_g)$。
+所有测度均正且有限，因为 $K_g,Z,K$ 为
+紧开子群（$Z$ 为包含开子群的有限指数子群）。
+
+\subsection{III：非主同余支撑的一个小 pivot}
+记 $\delta=\mathrm{vol}(R\setminus R^\times)$，
+$\epsilon=\min(\delta,1/2)$。
+源 \texttt{exists\_unit\_mem\_floorValues}
+为每个非零配对和每个所需 floor $a$
+产生 $c_a\in A^\times\cap R$，
+$c_a\in\mathrm{floorValues}_a$，
+且其体积不超过 $\mathrm{md}(c_a)$。
+这里 $A^\times\cap R$ 不等于 $R^\times$。
+若 $c_a$ 不是 $R$ 的单位，
+则 $c_aR\subseteq R\setminus R^\times$，
+故 $\mathrm{md}(c_a)=\mathrm{vol}(c_aR)\le\delta$。
+同时 $c_aR$ 为严格子理想，有限指数至少2，
+所以 $\mathrm{md}(c_a)\le1/2$。
+这一步实际使用有限半局部整环的
+\texttt{exists\_ideal\_cardQuot\_eq} 及
+$\mathrm{vol}(R)=1$。
+若所有所需 $\mathrm{floorValues}_a$ 的体积
+均大于 $\epsilon$，则这些 $c_a$ 必为整单位，
+故 $c_a^{-1}\in R$。
+源 \texttt{hasMatSize\_sub\_one\_of\_floorValues}
+在零层、单位 gauge、头为1时，将
+近点及共同陪集支持条件与这些整逆元合并，
+给 $(x-1)/g$ 的源矩阵尺寸界；
+\texttt{integral\_data.mem\_unitaryLevel}
+于是推出 $x\in K_g$。
+其逆否命题：在 $x\notin K_g$ 且非零
+配对的情况下，至少存在一层
+$\mathrm{vol}(\mathrm{floorValues}_a)\le\epsilon$。
+不能只因为 $x\notin K_g$ 就断言任意
+某个指定 floor 均有小体积。
+此处仍需源矩阵尺寸引理的真实证明，
+不能仅以 Gaussian 消元的名字替代。
+
+\subsection{III：壳层积分输入及底层尾项}
+源 \texttt{Gauge.pivotModulus\_sq\_le\_of\_capped}
+的实际结论为，对每个满足上节非零支持的
+pivot，若有一个 $\mathrm{floorValues}$ 的体积
+不超过 $\epsilon$，则
+\[
+ \mathrm{pivotModulus}_l^2
+ \le \epsilon^{s}
+ \Lambda^{10^4n(\varrho-l)}
+ \frac{\mathrm{weightedSquareSum}_l}{\mathrm{floorWeight}_l},
+ \qquad s=\mathrm{volumeExponent},\ n=\varrho+1 .
+\]
+这不是逐坐标范数的简单上界；
+它涉及源的加权平方和及非零分母支持。
+将之用于零层的上配对，由源
+\texttt{isPairingKernel\_self}、
+\texttt{enorm\_upperPairing\_le}、
+\texttt{formMajorant} 及
+\texttt{selfNormProduct}，
+得到尾积分被 \texttt{lintegral\_shells\_le}
+的函数前件所控制。
+该壳层定理的精确形式是，若 $j\le\varrho$，
+$T+10^8 n^4\le k$，$p,q$ 为同一 gauge 的头，
+$f\le\mathrm{formMajorant}$，并且在
+$e<1$ 时有
+$f(x)^2\le e^{2s}\mathrm{selfNormProduct}(x)$
+于 positions 集合，则
+\[
+ \mathrm{headDensity}_j(p,q)\int f\,dM
+ \le \min(1,e)^T
+      \frac{M(Z)M(K_g)}{\nu^2}
+      \Lambda^{10^9n^4}.
+\]
+注意 $f$ 是实际 majorant 控制函数，
+不是任意非负可测函数。
+壳层证明按矩阵 entries $(x-1)/g$ 的共同
+内容理想 $I=\{\eta\in R:\eta(x-1)/g\in M_n(R)\}$
+划分 positions（此处矩阵实际维数用源
+\texttt{Form}，而非把层数 $n$ 当作矩阵秩）。
+源将 $I$ 的有限指数换为 $\mathrm{md}(c)$，
+再用理想 zeta 和按内容变化的 gauge
+积分估计。具体
+\texttt{lintegral\_positions\_le}、
+\texttt{formMajorant\_sq\_le}、
+\texttt{lintegral\_le\_idealZeta\_mul}
+提供每个壳层及求和的实际常数。
+本稿保留这些必要输入，未证明壳层定理本身。
+
+在底层取 $j=0$，头均为1，
+源 \texttt{floorZeroForm\_le\_main\_term}
+使用壳层指数
+$T=t+1+n+10^9n^4$。
+条件 $t+10^{10}n^4\le k$
+足以满足 $T+10^8n^4\le k$：
+因 $n\ge1$，
+$1+n+(10^9+10^8)n^4\le10^{10}n^4$。
+源的 capped pivot 尺度常数吸收后
+给尾项 $\nu^2$ 乘上述壳层界，其中
+$\epsilon^{10^9n^4}$ 支付
+单位 gauge 的 $\Lambda^{10^9n^4}$
+（源单位 gauge 的 $\Lambda=2$）。
+于是剩余 $\epsilon^{t+1+n}$，
+用 $\epsilon\le\delta$ 和 $\epsilon\le1/2$，
+得到
+\[
+ \int_{G\setminus K_g}
+  \left|\int_Z\chi_g(yxy^{-1})\,dM(y)\right|^2dM(x)
+ \le M(Z)M(K_g)\delta^{t+1}2^{-n}.
+\]
+此推导仍以源的 capped pivot 到壳层函数前件
+的精确尺度转换为条件；未独立证明该转换。
+加上前节的主项等式，即
+\[
+ \kappa(Z)\le M(Z)M(K_g)
+                    \bigl(M(Z)+\delta^{t+1}2^{-n}\bigr).
+\]
+这明确给出底层的两项来源及 $\nu^2$ 的消去。
+只证明主项等式不足以推出上述全局上界。
+
+\subsection{III：固定一个非零向量的质量损失}
+核对 \texttt{New/Filling/FixedLines.lean}。
+令 $b\ge1000$，$f$ 为无穷处数，
+$f\le b/1000$，选定素数 $q_i\ge b^{10}$。
+对由选定处及其共轭构成的有限处集 $T$，
+$|T|\le4f$（两类素数各 $f$ 个选定处，
+每个至多有一个共轭处）。
+乘积整环的非单位集合为
+$\bigcup_{v\in T}\{x\in R:x_v\in\mathfrak m_v\}$，
+每个坐标事件的测度是 $q_v^{-1}$，
+由有限并集次可加性，
+\[
+ \delta\le \sum_{v\in T}q_v^{-1}
+       \le4fb^{-10}\le b^{-9}.
+\]
+这甚至比源使用的 $f\le b/1000$ 略宽。
+空的 $T$ 给 $\delta=0$，不误用除以 $\delta$。
+源 \texttt{inv\_two\_pow\_le\_groupMeasure}
+在 $\delta\le b^{-9}$ 下给 $M(K)\ge2^{-n}$，
+需标准水平 box 测度下界，不能用概率
+直觉把 $M(K)$ 自行设为1。
+
+固定一个选定处 $w$，令 $\bar v$ 为
+frame 中的非零向量，源
+\texttt{vectorFixer} 为固定该向量的子群
+（另一方向取 inverse adjoint）。
+在 split 处剩余群为
+$\operatorname{GL}_k(\mathbb F_q)$；
+源中 $k$ 为中间空间维数，
+不是层数 $n$。群作用在非零向量上传递：
+任一非零向量可延拓为基，基变换将
+给定向量送到该向量。因此
+\[
+ [\operatorname{GL}_k(\mathbb F_q):
+            \operatorname{Stab}(\bar v)]=q^k-1 .
+\]
+inverse adjoint 为群自同构，故指数不变。
+注意固定的是向量而非射影直线；
+后者指数为 $(q^k-1)/(q-1)$，不足以
+得到源所需的精确预算。
+源由全局剩余约化满射与
+\texttt{toPlaces} 在局部整群的满射，
+构造该稳定子在局部整群的像 $Z$。
+必须证明主同余子群的逆像包含在固定子群中，
+并由水平外 $g^{-1}$ 整性保证局部含有
+$w$；不能将不含 $w$ 的投影直接套用指数。
+按源 \texttt{exists\_intermediateGroup\_one\_prime}
+的 $T=T_0\cap\{w,\bar w\}$ 条件，
+得到 $K_g\le Z\le K$，
+包含所有具有固定条件的元素投影，
+且 $[K:Z]=q^k-1$。
+Haar 测度给 $M(Z)/M(K)=1/(q^k-1)$。
+
+取 $H=10^{10}n^4$，
+$t=k-H$。源 \texttt{pow\_chain} 给
+$H\le n^6$、$3n^6+12\le n^7\le k$，
+所以 $k\ge3H+12$，
+$9(t+1)\ge6k+45$。
+又 $q\ge b^{10}$，$q^k\ge2$，
+故
+\[
+ b^{6k}\frac{M(Z)}{M(K)}
+ \le2b^{-4k}\le\tfrac12,\qquad
+ b^{6k}\frac{\delta^{t+1}2^{-n}}{M(K)}
+ \le b^{6k-9(t+1)}\le\tfrac12 .
+\]
+此处用 $b\ge1000,k\ge1$。
+将两式相加得
+$b^{6k}(M(Z)+\delta^{t+1}2^{-n})\le M(K)$。
+由底层上界及 $\kappa(K)$ 的主项下界，
+\[
+ \kappa(Z)M(K)b^{6k}\le\kappa(K)M(Z).
+\]
+这是在上述局部积分前件成立时的
+\texttt{exists\_intermediateGroup\_one\_prime}
+全部末端数值消去；不需要新的尾项猜测。
+
+\subsection{III：所有固定处的乘积及 Haar 常数}
+源 \texttt{exists\_intermediateGroup\_lines}
+将有限 star-stable 处集 $T$ 按每个选定
+处 $w\in\Sigma$ 及共轭 $\bar w$ 分组，
+剩余处单列一个分组。
+各分组不交，且群同构
+$G_T\simeq\prod_iG_{T_i}$。
+源的酉群同构由矩阵分量逐个拼合；
+相位函数乘积性由
+$UK_g$ 的逐分量支撑及加法字符的乘积性给出，
+不是任意 Bessel 相位的无条件乘积。
+把各分组的 $Z_i$ 拉回为 $Z$。
+Haar 测度与乘积 Haar 测度在同构下只差
+一个正常数 $a>0$。因此
+\[
+ M_T(Z)=a\prod_iM_i(Z_i),\qquad
+ \kappa_T(Z)=a^3\prod_i\kappa_i(Z_i).
+\]
+理由是内积分乘 $a$、取模平方乘 $a^2$、
+外积分再乘 $a$；对有限乘积用 Fubini。
+底层积分的有限性由上一节实际壳层界给出。
+在 $\kappa(Z)M(K)$ 与 $\kappa(K)M(Z)$
+两边各出现同一个 $a^4$，正好消去。
+对于剩余分组取 $Z_i=K_i$；
+每个固定处分组使用单处不等式并连乘，
+即得
+\[
+ \kappa_T(Z)M_T(K)b^{6k|\Sigma|}
+                       \le \kappa_T(K)M_T(Z).
+\]
+若 $\Sigma=\varnothing$，两边取 $Z=K$ 等号。
+这给源固定向量质量衰减的条件式证明，
+并接入 \texttt{Moments.energy\_fixingSet\_le}。
+后者尚需顶层核的频率界
+\texttt{enorm\_floorForm\_le}、
+实际 finite sieve system 及 packet/mass
+归一化。底层固定向量衰减并不独自推出
+完整 Bessel 能量常数 $1+9b^{-4}$。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
