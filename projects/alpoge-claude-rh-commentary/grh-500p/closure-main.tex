@@ -7047,6 +7047,180 @@ Selmer 模假定为自由模，也不把不同
 剩余必要输入是有限坐标的实际构造与
 专门化的准确量词；该输入将在后续复核。
 
+
+\subsection{IV：共同有限坐标的构造}
+核对 \texttt{Corepresentable.lean} 的
+\texttt{exists\_corepresenting\_coords}。
+固定数域 $E$、有限处分歧集合 $S$、
+整数 $m_0>0$ 和一个单位元邻域 $W$；
+对所有允许系数模 $B$，$m_0B=0$，
+且表示在 $W$ 上对 $B^n$ 作用平凡。
+在 $W$ 内取开正规子群 $U$，
+$F=\Omega^U$ 为有限 Galois 扩张。
+任何允许的 Selmer cocycle $c$，
+其限制到 $U$ 为加法同态，在 $F$
+的 $S$ 上方处以外的惯性上消失。
+固定所有这样的惯性集合，源的
+\texttt{finite\_unramified\_cocycles}
+或 v0.273 的有限类域商论证给：
+到 $\mathbb Z/m_0$ 的此类连续同态只有
+有限多个（有实处时允许有限阶2贡献）。
+取它们核的交，并在全 Galois 群中
+取开正规核 $V\subseteq U$。
+对任意 $B$，加法泛函 $B\to\mathbb Z/m_0$
+分离点：非零元素的循环子群上选非零
+$\mathbb Q/\mathbb Z$ 字符，利用该群
+可除性延拓到 $B$，其像被 $m_0$ 杀。
+在每个坐标上与 $c|_U$ 复合，
+因此 $c|_V=0$。
+这里不需要 $B$ 本身为有限集合。
+
+于是 $c(gv)=c(g)+\rho(g)c(v)=c(g)$，
+故 $c$ 通过有限集合 $G/V$ 分解。
+统一选其代表 $s_i$，所有候选 cocycle
+由 $c(s_i)$ 的 $n$ 个坐标确定。
+将 $c(gh)-c(g)-\rho(g)c(h)=0$、
+非指定惯性消失及全部给定线性关系
+写成对有限坐标的线性等式，
+并加入 $m_0$ 倍的所有坐标行。
+令 $R$ 为这些行在共同系数环上
+生成的子模。允许关系集合无限，
+但所有关系仍位于同一有限秩自由模。
+反向任取满足 $R$ 的坐标，按有限商
+延拓为局部常值函数，所有原方程
+逐项成立，故为 Selmer cocycle。
+这给实际有限坐标定理，量词对所有
+$B$ 及专门化同时成立。
+与上一节 Fitting 行列式接通，
+不再把有限坐标存在性作为黑箱。
+这里消费有限类域商、有限扩张的
+惯性群包含关系和源连续性前件，
+仍需独立核对这些局部接口。
+
+\subsection{IV：一般斜率的有限例外与长度下降}
+核对 \texttt{TiltingLemma.lean} 的
+\texttt{tilting}。令 $O$ 为 DVR，
+$B$ 为有限长度模，$Y\subseteq B$，
+$\Phi_0,\Phi_1:B\to(O/I)^n$ 线性。
+置 $Z=\sum_{s\in O}(Y\cap\ker(s\Phi_0-\Phi_1))$。
+由定义 $\Phi_1 Z\subseteq\Phi_0Z$。
+记 $A=\Phi_0 Z$，$L$ 为 $O^n$ 中
+$A$ 的完整逆像。$L$ 是有限自由 $O$ 模，
+秩至多 $n$（本节非零 $I$ 时为 $n$）。
+商映射 $p:L\to A$ 满射；
+因 $L$ 自由，可选提升
+$\sigma:L\to Z$ 使 $\Phi_0\sigma=p$。
+再因 $\Phi_1\sigma(L)\subseteq A$，
+选提升 $\Psi:L\to L$，
+$p\Psi=\Phi_1\sigma$。
+若 $s$ 的剩余类不是 $\bar\Psi$
+特征多项式的根，则 $sI-\Psi$
+行列式为单位，故为整自同构。
+因此
+$(s\Phi_0-\Phi_1)\sigma=p(sI-\Psi)$
+满射到 $A$。
+其在 $Z$ 上的像包含 $A$，
+从长度的正合列得到
+\[
+\begin{split}
+ \operatorname{length}(Y\cap\ker(s\Phi_0-\Phi_1))
+ &\le\operatorname{length}(Z)-\operatorname{length}(A)\\
+ &=\operatorname{length}(Z\cap\ker\Phi_0)\\
+ &\le\operatorname{length}
+     (Y\cap\ker\Phi_0\cap\Phi_1^{-1}(\Phi_0Y)).
+\end{split}
+\]
+首个核在 $Z$ 中由定义成立。
+例外剩余类至多 $n$，因首一特征多项式
+的次数至多 $n$。此推导仅用于源
+有限长度 Selmer 模，未要求一般 $B$
+为有限长度的源版本也由此覆盖。
+应用于共轭对评价，$n$ 换成 $2n$。
+
+\paragraph{模数逐级增加的择素下降。}
+核对 \texttt{TwistTheorem.lean} 的
+\texttt{exists\_isPencil}。
+给定有限行族 $i$，每行秩 $n_i$，
+平衡预算 $\beta_i$。
+记 $X_i(J,a)$ 为模 $a$、满足 $J$
+各处 tie 及零值 $\gamma_i$ 的 Selmer 模。
+有限坐标定理保证其有限长度。
+本段消费两个真实局部供给：
+其一，若新增处两侧的 tame 值为零，
+则可从允许分歧集去掉该处及共轭；
+其二，源 \texttt{length\_le\_of\_unseen\_class}：
+若有一个坐标为单位的 cocycle，且每个
+允许新处的 Frobenius 评价都包含于
+放宽该处后的 tame 评价像，则
+$\operatorname{length}X_i(J,a)\le\beta_i$。
+后一命题还需要源的平衡条件与
+\texttt{card\_le\_torsion\_of\_isotropic}
+实际界，暂未独立重构，不用一般
+Greenberg--Wiles 计数直接替代。
+
+对 $a\mid\ell^M$ 按不可约因子个数归纳。
+$a$ 为单位时模为零，取单个 helper
+prime（消费 \texttt{exists\_isAnticyclotomicAt}）。
+假定在 $a$ 模已有某 pencil，
+$|J|\le J_1$，全部长度 $\le\beta_i$。
+下一模数为 $\varpi a$。
+存在不依赖要求的根阶 $N$ 的初始上界：
+在固定原分歧集合上的模 $\varpi a$
+Selmer 长度有限，记为 $C_i$；
+通过 $J$ 的两侧 tame 评价，
+核包含于原分歧集合上的 Selmer 模，
+像长度至多 $2n_i J_1
+\operatorname{length}(O/(\varpi a))$。
+所以初始 pencil 满足
+\[
+ |J|+\sum_i\operatorname{length}X_i(J,\varpi a)
+ \le J_1+\sum_i(C_i+2n_iJ_1
+                       \operatorname{length}(O/(\varpi a)))=:K_1 .
+\]
+这个整数可取为下一阶段统一的处数预算。
+固定该 helper，在所有满足旧模长界
+且上式不超过 $K_1$ 的 pencil 中，
+选使 $\sum_i\operatorname{length}X_i(J,\varpi a)$
+最小者。集合非空，非负整数良序给最小。
+
+若某行在新模超过 $\beta_i$，
+则它必有某 cocycle 的某坐标为单位：
+否则所有 cocycle 的值均在
+$\varpi O/(\varpi a)$，除去公共因子
+$\varpi$ 的意思是使用
+$O/a\simeq\varpi O/(\varpi a)$
+的线性同构，而非在商环求逆；
+全部线性方程保留，故该模长度不超过
+旧模长度，矛盾。
+由上述 unseen-class 供给，存在允许新处
+$P$ 及其局部数据，旧模 $X_i(J,\varpi a)$
+的 Frobenius 对评价不包含于放宽后的
+tame 对评价像。
+对两种模数 $k=a,\varpi a$，
+在放宽 $P$ 的 Selmer 模上
+取 $\Phi_0=\operatorname{evalConjPair}(\tau_P)$、
+$\Phi_1=\operatorname{evalConjPair}(\phi_P)$。
+其 $\ker\Phi_0$ 正是旧的 $X_i(J,k)$
+（用第一项局部供给）。
+选择剩余类同时避开两种模数的例外
+和0，排除数至多 $4n_i+1$，
+源平衡假设 $4n_i+2<|\mathbf k_O|$
+保证可选。令斜率为所选 $s$ 的逆。
+新增 tie 即 $s\Phi_0-\Phi_1=0$。
+一般斜率引理给旧模长度不增加，
+新模则严格下降，因为其右端是旧模中
+Frobenius 评价落在放宽 tame 像内的
+真子模。其他行斜率取0，
+相应 tame 消失，故这些行的模不扩大。
+因此总长度至少减少1，而 $|J|$
+至多增加1，仍在 $K_1$ 约束内，
+与最小性矛盾。
+这重构处数统一有界的归纳和
+有限例外斜率选择；尚未证明
+unseen-class 供给及辅助素数的
+反循环字符构造，故不能宣告
+\texttt{exists\_isPencil} 无条件闭合。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
