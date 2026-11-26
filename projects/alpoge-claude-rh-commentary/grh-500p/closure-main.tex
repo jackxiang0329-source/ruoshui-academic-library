@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.276（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.277（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -7476,6 +7476,173 @@ $\sum_v v_\ell(\zeta_v^d-1)
 下已有传统推导。未证明 unseen-class
 isotropic 长度界，不将整个辅助扭曲
 或长形式 C 宣告为无条件闭合。
+
+\section{第二十一层：镜像各向同性计数与 Selmer 长度接口（v0.277）}
+\subsection{IV：各向同性计数的代数核心}
+固定精简版 \texttt{New/Selmer/LinePointPowers.lean}
+的 \texttt{card\_le\_torsion\_of\_isotropic}。
+以下复述其实际假设：$A=O/I$ 为有限环，$V=A^n$，
+$\rho$ 的矩阵在 $O$ 上张成全矩阵环；
+$U$ 在 $V$ 上作用平凡，$H\subseteq U$ 为正规且
+$c$ 稳定的子群，$c^2=1$，所有 $[g,\gamma]$ 属于 $H$。
+$\chi$ 是乘法字符，$\rho(\gamma)=s$、
+$\rho(c\gamma)=s^{-1}$（均为标量矩阵），
+$\chi(\gamma)=\chi(c\gamma)=1$，$s\pm1$ 为单位。
+设 $y$ 是 $V$ 值 cocycle，$y(\gamma)=0$，
+且某 $y(g_0)$ 有单位坐标。
+对每个指标 $w$，$x_w$ 在 $U$ 上是取值于
+$\operatorname{Hom}_{\mathbb Z}(V,\mathbb Q/\mathbb Z)$
+的加法同态，并满足
+\[
+ x_w(k b k^{-1})(m)=
+ x_w(b)(\chi(k)\rho(k)^{-1}m)\quad(b\in U).
+\]
+这里取 $U$ 正规，或只在源公理允许的共轭上应用；
+源给出的合成等式同时包含加法性。
+各 $x_w|_U$ 两两不同。另有 $z,cz\in U$，
+对全部 $h\in H,t\in O$ 满足
+\[
+ x_w(zh)(t y(zh))=x_w(c(zh))(t y(c(zh))).
+\]
+若某 $g$ 满足 $\rho(g)=\alpha$、
+$\rho(cg)^{-1}=\alpha'$（标量），记
+$\Delta=\alpha-\chi(cg)\alpha'$，则
+\[
+ \# W\le \# V[\Delta],\qquad
+ V[\Delta]=\{v\in V:\Delta v=0\}.
+\]
+
+\begin{proof}
+以下省略指标 $w$。取
+$\tau=[g_0,\gamma]=g_0\gamma g_0^{-1}\gamma^{-1}\in H$。
+cocycle 恒等式及 $\rho(\gamma)=s,y(\gamma)=0$
+给 $y(\tau)=(1-s)y(g_0)$，故
+$a=y(\tau)$ 有单位坐标。固定 $k$，置
+$d=k\tau k^{-1}\in H$。
+因 $H\subset U$，$y(d)=\rho(k)a$；
+而 $x(d)(m)=x(\tau)(\chi(k)\rho(k)^{-1}m)$。
+在镜像等式中用 $b$ 与 $bd$（$b\in H$）相减。
+由于 $z,b,d$ 及其共轭均在 $U$，$x,y$ 在这里
+分别可加。记差为 $D(b,t)=0$，展开为
+\[
+\begin{split}
+D(b,t)={}&x(zb)(t y(d))+x(d)(t y(zb))
+            +x(d)(t y(d))\\
+ &-x(c(zb))(t y(cd))-x(cd)(t y(c(zb)))
+            -x(cd)(t y(cd)).
+\end{split}
+\]
+把 $D(b,t)-D(1,t)$ 写成四个关于 $b$ 的项
+$P+Q-R-S$，其中
+\[
+\begin{array}{ll}
+P=x(b)(t y(d)),&Q=x(d)(t y(b)),\\
+R=x(cb)(t y(cd)),&S=x(cd)(t y(cb)).
+\end{array}
+\]
+取 $b'=b\gamma b\gamma^{-1}\in H$。
+则 $y(b')=(1+s)y(b)$，
+$x(b')(m)=x(b)((1+s^{-1})m)$；
+共轭方向交换 $s$ 与 $s^{-1}$。
+在 $D(b',st)-(s+1)D(b,st)+sD(1,st)$
+中，乘法系数 $(s+1)$ 应理解为移动到
+加法泛函的输入，亦即第二项写为
+$-D(b,(s+1)st)$，第三项写为 $D(1,s^2t)$。
+常数项、$Q$ 项、$R$ 项均消失，得到
+\[
+ x(b)((1-s^2)t y(d))=
+ x(cd)((1-s^2)t y(cb)).
+\]
+$1-s^2$ 是单位，可以吸收入任意 $t$。
+把 $d=k\tau k^{-1}$ 代入，得关键恒等式
+\begin{equation}\label{core:isotropic-mirror}
+ x(b)(t\rho(k)a)=
+ x(c\tau)(\chi(ck)t\rho(ck)^{-1}y(cb)).
+\end{equation}
+此式对应源证明的 \texttt{C}，不需除以非单位。
+
+若加法泛函 $f$ 对所有 $t\rho(k)a$ 为零，
+由矩阵张成性对所有 $B a$ 为零（$B$ 为任意矩阵）。
+由于 $a$ 有单位坐标，$Ba$ 遍历 $V$；
+所以 $f=0$。这是源证明的 \texttt{V}。
+在式\eqref{core:isotropic-mirror} 取 $b=c\tau$，
+比较 $k$ 与 $kg$，利用两个标量假设，得到
+$x(c\tau)(\Delta t\rho(k)a)=0$。
+由同一张成性，$x(c\tau)$ 杀掉 $\Delta V$，
+从而定义商模 $V/\Delta V$ 上的加法字符。
+
+若两个指标在该商模上的字符相同，
+式\eqref{core:isotropic-mirror} 与张成性
+给其 $x|_H$ 相同。对任意 $u\in U$，
+由 $[u,\gamma]\gamma u\gamma^{-1}=u$ 得
+\[
+ x([u,\gamma])(s m)=x(u)((s-1)m).
+\]
+因 $s-1$ 可逆，两个 $x|_U$ 相同，
+故指标相同。这证明向
+$\operatorname{Hom}_{\mathbb Z}(V/\Delta V,\mathbb Q/\mathbb Z)$
+的单射。有限 Abel 群的字符群与自身等势；
+乘 $\Delta$ 的核像计数又给
+$\#(V/\Delta V)=\#V[\Delta]$，遂得所需界。
+\end{proof}
+这里使用的只是源的镜像等式、矩阵张成性与单位标量，
+不假设 GRH，不把不同 $w$ 的字符合并为同一个见证。
+
+\subsection{IV：镜像计数进入 unseen-class 长度界的精确接口}
+核对 \texttt{TiltingLemma.lean} 的
+\texttt{IsPencil.length\_le\_of\_unseen\_class}
+及 \texttt{Corepresentable.lean} 的
+\texttt{IsBalanced.local\_length\_le}。
+固定 $a\mid\ell^M,a\ne0$，设
+$V=(O/a)^n$、$d=\operatorname{length}_O V$，
+$T=S\cup J\cup\bar J$，$\mathcal X$ 为满足原关系、
+已有 ties 及 $c(\gamma)=0$ 的 Selmer 模。
+令 $b_v$ 为原关系加 ties 下局部 cocycle 长度对
+$v$ 上方处的下确界，$b_v^0$ 为只取原关系的下确界。
+源的有限 split-primes 关系与上述镜像计数，
+通过 \texttt{length\_le\_of\_card\_dvd\_or\_le}，
+需要给出
+\[
+ \operatorname{length}_O\mathcal X+d+
+ (|T|+f)d
+ \ \le\ \sum_{v\in T} b_v+
+ \operatorname{length}_O V[\Delta]+d .
+\]
+这里 $f$ 为无穷处数，等式两侧的共同 $d$
+来自在 $\gamma$ 评价的满射与 coboundary：
+$\rho(\gamma)-1=(s-1)1$ 是可逆矩阵。
+对全局 cocycle 模的这一步必须先按评价核作长度分解；
+不能把未经归一的 cocycle 数直接当成上同调类数。
+消去共同项并使用
+$\operatorname{length}_O V[\Delta]\le n v_O(\Delta)$。
+对 $v\in S$，$b_v\le b_v^0$；
+对 $v\in T\setminus S$，源
+\texttt{exists\_conj\_side\_detects} 提供适当上方处，
+使满足 tie 的局部 cocycle 由一次评价决定，
+故 $b_v\le d$。因此
+\[
+\begin{split}
+ \operatorname{length}_O\mathcal X
+ &\le\sum_{v\in S} b_v^0+n v_O(\Delta)
+                       -( |S|+f)d\\
+ &\le\beta .
+\end{split}
+\]
+最后一行正是 \texttt{IsBalanced.local\_length\_le}，
+避免把平衡不等式当作无条件事实。
+
+上述长度式的有限 split-primes 输入还需完整匹配
+\texttt{hasFewCocycles\_of\_central} 的基数因子、
+镜像等式的共同新处选择及 tame generator 的两侧运输。
+源取
+$U=\ker(\rho\bmod\ell^M)\cap\ker(\chi_{\rm cyc}\bmod\ell^{M+1})$，
+$H_0=[\langle\gamma,\gamma^{-c}\rangle^{\rm normal},G]\cap U$，
+在各向同性引理中用 $H_0\cap c^{-1}(H_0)$；
+必须核验该群满足全部交换子和共轭前件，
+不能仅以它正规就断言镜像成立。
+本节完整重构各向同性代数引理；
+长度消去为明确前件下的接口，不宣告
+\texttt{length\_le\_of\_unseen\_class} 整体闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
