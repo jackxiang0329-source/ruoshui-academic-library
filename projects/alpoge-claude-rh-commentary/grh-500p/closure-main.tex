@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.273（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.274（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -5767,6 +5767,204 @@ $Y_e$ 杀 $\mathrm{shaOdd}$。
 \texttt{exists\_isFitFamily}、Taylor--Wiles
 素数三角、Ribet 分母及实际 lift 体积高度
 的全部闭合。
+
+
+\section{第十八层：Taylor--Wiles 三角递归及实子域关系（v0.274）}
+\subsection{IV：原始关系的有限模计数}
+核对 \texttt{DiscreteUnits.lean} 的
+\texttt{exists\_primitive\_relation}。
+设 $R=\mathbb Z/\ell^r$，$r>0$，
+$Y$ 为有限阿贝尔群，$p:Y\to R^I$ 为加法映射，
+给定 $k$ 个坐标 $t_j\in I$（允许重复）。
+若
+\[
+ |Y[\ell]|\ell^{k+1}\le\ell^{|I|},
+\]
+则存在 $n\in R^I$，满足
+$n\cdot p(Y)=0$、$n_{t_j}=0$ 且至少一坐标是单位。
+\begin{proof}
+定义 $F:R^I\to\operatorname{Hom}(Y,R)\oplus R^k$，
+$F(n)=(x\mapsto n\cdot p(x),(n_{t_j})_j)$。
+令 $C=\operatorname{im}F$、$K=\ker F$。
+若所求不存在，则 $K\subseteq\ell R^I$，
+从而
+$C/\ell C\simeq R^I/(\ell R^I+K)
+ \simeq\mathbb F_\ell^I$。
+对有限阿贝尔 $\ell$ 群 $C$，乘 $\ell$ 的
+核与余核等基数，故 $|C[\ell]|=\ell^{|I|}$。
+另一方面 $C[\ell]$ 注入
+$\operatorname{Hom}(Y,\mathbb F_\ell)\oplus
+\mathbb F_\ell^k$，其基数至多
+$|Y/\ell Y|\ell^k=|Y[\ell]|\ell^k$。
+结合假设给 $\ell^{|I|}\le\ell^{|I|-1}$，
+矛盾。
+\end{proof}
+这一证明直接在有限模上计数，无需假设 $Y$
+自由或 $p$ 的像饱和。源关系构造只需此结论；
+不得将模 $\ell$ 的非零向量任意提升为模
+$\ell^r$ 的精确零关系。
+
+\subsection{IV：实际三角选择的整数格子消去}
+核对 \texttt{TrianglePrimes.lean} 的
+\texttt{exists\_isPrimeTriangle}。
+固定 $\nu>0$，$m=\ell^\nu$，
+$R=\mathbb Z/m$，$G=G_E$，
+$K=\ker(\mathrm{cyc}_m)$，$c$ 为复共轭作用。
+这里 $E$ 为源 \texttt{UnramCMField}，
+特别消费其稳定不分歧条件，不任意推广到
+全部 CM 域。令 $b=\mathrm{cyc}_\ell(\gamma)$。
+源假定 $b^j-1\mid\ell^h$ 对 $0<j<t$，
+$N+t<y$，$\ell\le y^2$ 或 $h=0$。
+由前轮小素数检测集（对任意 $\ell$ 存在，
+只有小素数需要点数界）取有限 $p$，
+在 $\ell$ 外不分歧的 Tate cocycle 上联合检测。
+取字典序索引
+$J=\{1,\ldots,t-1\}\times p$，
+$\mathrm{ty}(j)$ 为第一坐标，
+并选 $p$ 的任意线性序。若 $J$ 空，
+后述递归为空；非空时必有 $t\ge2$。
+
+源 \texttt{IsLaw} 的 $z$ 在 $K$ 上为加法同态，
+且
+$z(gug^{-1})=\mathrm{cyc}_m(g)^{d+1}z(u)$，
+其中 $d=\mathrm{ty}$，并满足 $z(cuc^{-1})=-z(u)$。
+它定义于全 $G$，但只在 $K$ 上使用上述公式。
+令 $\mathcal L$ 为所有满足源 IsLaw 的关系
+（带类型、旧 Frobenius 集及例外处集）。
+设 $H$ 为整数向量 $v\in\mathbb Z^{\mathcal L}$
+满足存在 $u\in K$，使每坐标约化模 $m$
+等于相应 $z(u)$ 的集合。因 $K$ 上关系可加，
+$H$ 是整数子模；它包含每个评价向量的
+所有整数提升。不能只用模 $m$ 的向量空间，
+因为 $R$ 不是域。
+
+递归到 $j=(d,i)$，已有每个 $k<j$ 的
+关系 $z_k$、例外集 $T_k$、新处及 $\phi_k$。
+将 $H$ 投影到同类型旧关系坐标
+$I=\{k<j:\mathrm{ty}(k)=d\}$。
+所得 $H_I\subseteq\mathbb Z^I$ 为自由
+有限秩格子，秩不超过 $|I|$。
+选整数基 $v_a$，各取 $H$ 中提升，
+并取实现该提升的 $u_a\in K$。
+调用实际 \texttt{exists\_isLaw}：
+在这些 $\phi_k$（同类型）给定时，
+可选新关系 $z_j$、有限例外集 $T_j$，
+使 $z_j(u_a)=0$，且有 $w\in K$
+满足 $z_j(w)$ 为 $R$ 中单位。
+这是实子域 Greenberg--Wiles 关系计数的
+关键输入，后文单列；本节不假定它已证明。
+
+取 $w$ 的整数评价提升，其同类型坐标在
+$H_I$，故是 $\sum_a n_av_a$，$n_a\in\mathbb Z$。
+在 $K$ 上取 $w'=w\prod_a u_a^{-n_a}$。
+因关系在 $K$ 上加性，
+$z_k(w')=0$ 对所有同类型旧 $k$，
+而 $z_j(w')=z_j(w)$ 仍为单位。
+这一步避免在模 $\ell^\nu$ 中作不存在的除法。
+
+\begin{lemma}[异类型权投影]\label{core:compact-triangle-filter}
+存在 $u\in K$，使所有旧关系 $z_k(u)=0$，
+且
+\[
+ z_j(u)=z_j(w)\,\bar b^{t-1}
+                   \prod_{a\in\{0,\ldots,t-1\}\setminus\{d\}}
+                               (\bar b^d-\bar b^a).
+\]
+其中 $\bar b$ 为 $b$ 模 $m$ 的像。
+\end{lemma}
+\begin{proof}
+对每个 $a\ne d$ 定义 $K$ 到 $K$ 的映射
+$D_a(v)=(\gamma v\gamma^{-1})v^{-B^{a+1}}$，
+$B\in\mathbb Z$ 为 $\bar b$ 的任意代表。
+它不必为群同态；对类型 $d'$ 的每个关系，
+$z(D_a(v))=(\bar b^{d'+1}-\bar b^{a+1})z(v)$，
+因为 $K$ 正常、关系在其中可加。
+依任意顺序把全部 $D_a$ 作用于 $w'$。
+旧同类型关系保持零，其他旧关系在自身类型
+对应的因子处变成零，新关系取得所列乘积。
+\end{proof}
+在 $\mathbb Z_\ell$ 中，对 $a\ne d$，
+$b^d-b^a$ 等于单位乘
+$\pm(b^{|d-a|}-1)$，故整除 $\ell^h$。
+所有差的乘积整除 $\ell^{(t-1)h}$。
+又源 \texttt{four\_dvd\_cycChar\_sub\_one}
+给 $4\mid b-1$（$\ell$ 奇时4是单位，
+$\ell=2$ 时源稳定不分歧域含四次单位根）。
+当 $t\ge2$，$b-1\mid\ell^h$，
+故 $4\mid\ell^h$。
+于是
+\[
+ 2\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh},
+ \qquad
+ 4(b^d-1)^2\mid\ell^{yh}.
+\]
+更统一地，$(\ell^h)^3\prod_{a\ne d}
+(b^d-b^a)\mid\ell^{yh}$，因 $t+2\le y$。
+这些整除约化到 $R$ 后仍成立；即使某差
+约化为零，也不要求它非零或可逆。
+因此 $2z_j(u)\mid\overline{\ell^{yh}}$，
+与源新处的整除要求一致。
+
+\subsection{IV：同时控制奇关系和偶 cocycle 的 Frobenius}
+设 $i\in p$ 是当前第二坐标，记
+$g_i=(\gamma^{-1}i)^{-1}(i\gamma^{-1})$，
+此处 $i$ 表示检测集中的 Galois 元素。
+它为交换子，完整 cyclotomic 字符为1。
+令 $\bar v=cvc^{-1}$ 表示共轭，取
+$v_0=g_i\bar g_i u\bar u^{-1}\in K$。
+源的允许素数集合 $W$ 满足：
+对任意 $\nu,v_0$，可选 $\delta$，
+完整 cyclotomic 字符为1，且
+$W\in\mathrm{mostFrobeniiAt}(E,\delta^m v_0)$。
+这是实际假设，不是任意稠密集合都满足。
+令 $v=\delta^m v_0$。
+对任意 $K$ 上取值于 $m$ 扭群的同态 $f$，
+\[
+ f(v)=f(g_i)+f(\bar g_i)+f(u)-f(\bar u).
+\]
+所以对所有旧、新奇关系，
+$z_k(v)=2z_k(u)$，旧者为0。
+对任何无新增分歧的偶 Tate cocycle $x$，
+在 $K$ 上为同态且 $x(\bar w)=x(w)$，
+故 $x(v)=2x(g_i)$。
+关键是同时对任意系数环 $O$ 的偶类成立。
+先对有限系数 $R$ 上的连续 Tate cocycle
+施加有限个局部常值条件；
+该集合有限，由 v0.273 的有限性。
+对任意 $O/mO$ 值的 $x$，
+与任意加法泛函 $O/mO\to R$ 复合仍为
+同一标量 twist 的连续 cocycle，因为作用
+因子来自 $R$。这些泛函分离点：
+有限指数 $m$ 的加法群中非零元素可由
+循环子群上的非零字符延拓到 $\mathbb Q/\mathbb Z$，
+其像被 $m$ 杀，再识别为 $R$。
+故所有标量条件推出任意 $O$ 的条件，
+正是 \texttt{eq\_zero\_of\_mem\_evenClasses}。
+不需对无限多个系数环作开集无限交。
+
+取 $v$ 的开邻域，同时固定上述有限个评价、
+cyclotomic 模 $m$ 条件；再排除 $\ell$、
+所有旧处下方实素数及全部 $T_k$、$T_j$。
+源 \texttt{mostFrobeniiAt} 的 Chebotarev
+及共轭处去重接口给其中一个 degree-one
+Frobenius datum，且属于 $W$。
+该处满足源 \texttt{IsSplitPlace}，
+其范数为素数且 $\equiv1\bmod m$，
+实子域下方处与所有旧处不同。
+此处消费源关于 Frobenius 滤子与有限处
+逃逸的实际性质，不能仅从普通自然密度
+或随意的共轭类选择推出 $W$ 条件。
+于是递归得到全部 $J$，并同时有
+\[
+ z_k(\phi_j)=0\ (k<j),\qquad
+ 2z_j(\phi_j)\mid\overline{\ell^{yh}},\qquad
+ x(\phi_j)=2x(g_i)
+\]
+对上述无新增分歧偶 cocycle $x$ 成立。
+这里 $z_j(\phi_j)=2z_j(u)$，故第二式需
+使用因子4而非只用因子2：
+$4\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$，
+已由前节 $(\ell^h)^3$ 的余量保证。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
