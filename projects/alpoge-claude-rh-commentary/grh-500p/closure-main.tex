@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.267（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.268（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -3248,6 +3248,224 @@ Jacobi 和构造、Artin reciprocity 的实际
 \texttt{exists\_detecting\_points\_component}
 仍须逐一重构；没有将 $4X^2$ 消去结论
 或检测点个数作为已证明结果。
+
+
+\section{第十二层：跨旗根引理与 Frobenius 放大（v0.268）}
+\subsection{II：跨旗根引理的具体双过滤证明}
+核对 \texttt{RootLemma.lean} 的
+\texttt{TwistingData.root\_lemma}。
+沿用源的局部环 $W$、整系数环 $R$、
+$w^2=p$、$P=p^{o_0}\ge5$、$q=P^N$。
+固定字母 $i$、同一 Levi 块的不同指标 $a,a'$。
+令 $y_s=\mathrm{rootVar}(a,a',s)$，
+$x_s=\mathrm{rootVar}(a',a,s)$，其余变量称普通变量。
+给变量 $z$ 的实权 $c(z)$，假设
+$\delta_s=c(y_s)-c(x_s)\in[2/5,8/5]$。
+设 $f$ 的全部 Levi 变换均属于 Gauss 过滤
+$t=l+c\cdot\alpha$，而 $w^{l+1}\nmid f_\alpha$。
+目标是 $E_i\cdot\alpha\le0$。
+
+设 $j_s=\overline{s-i}$ 为循环代表，
+$h_s=P^{j_s}$，令 $m(x_s)=qh_s$，其他 $m=0$；
+$e(y_i)=q$，$e(y_s)=h_s$ 于 $s\ne i$，
+其他 $e=0$。则源 excess 正是
+\[
+ E_i\cdot\alpha=e\cdot\alpha/q-m\cdot\alpha/q^2.
+\]
+记 $\omega=\delta_i/q>0$；
+$\pi$ 仅合并变量 $y_i$ 到 $x_i$。
+对参数 $u$、指标权 $v$，在新增变量 $T$ 上
+赋权 $u$，原变量 $z$ 赋权 $c(z)-uv(z)$；
+相应双 Gauss 过滤记 $G(u,v)$。
+注意两套原变量权 $c+\omega m$ 与 $c-\omega e$
+均在 $\pi$ 的唯一合并对上相等。
+
+定义两个变量映射（源 \texttt{chi} 与
+\texttt{eta}），用 $X_z$ 记原变量：
+$\chi(X_z)=X_{\pi z}T^{m(z)}$；
+$\eta$ 在 $i$ 字母及普通变量上为0，
+在 $s\ne i$ 时
+\[
+ \eta(X_{x_s})=\epsilon_s X_{y_s}T^{h_s},
+ \qquad \eta(X_{y_s})=\epsilon_s X_{x_s},
+\]
+其中 $\epsilon_s=-1$ 若字母 $s$ 与 $i$ 同奇偶，
+否则 $+1$。令 $\Psi$ 是将每个变量映为
+$\chi(X_z)-\eta(X_z)$ 的环同态；这里不是
+两环同态之差。$\chi$ 保持权 $c(z)$ 于
+$G(-\omega,m)$，因为 $T$ 的负权与新增
+$m$ 权抵消，合并对权相等。
+当 $s\ne i$，有
+$5\le h_s\le q/5$。
+故 $\eta(X_{x_s})$ 比所需权至少多
+$\delta_s-\omega h_s\ge 2/5-8/25=2/25$；
+$\eta(X_{y_s})$ 则至少多
+$\omega qh_s-\delta_s=\delta_i h_s-\delta_s
+\ge2-8/5=2/5$。
+两者均超过 $1/20$。
+由前轮 Gauss 代换接口，
+\[
+ \chi(f),\Psi(f)\in G(-\omega,m)_t,\qquad
+ \Psi(f)-\chi(f)\in G(-\omega,m)_{t+1/20}.
+\]
+
+在商环 $R/(w^{l+1})$ 上，取 $\Psi(f)$
+的 $X^{\pi\alpha}$ 系数多项式 $\Phi(T)$。
+由第一过滤，$T^j$ 系数在
+$F_{l+\omega(j-m\cdot\alpha)}$，
+故 $\deg\Phi\le m\cdot\alpha$。
+在 $j=m\cdot\alpha$ 时，第二过滤给
+$\Psi(f)-\chi(f)$ 的该系数为0。
+而 $\chi(f)$ 在此项的系数恰为 $f_\alpha$：
+$\pi\beta=\pi\alpha$ 固定除合并对以外所有
+指数及该对指数和，
+$m\cdot\beta=m\cdot\alpha$ 再固定 $x_i$
+指数（$m(x_i)=q>0$），所以 $\beta=\alpha$。
+因此 $\Phi\ne0$，且次数恰为 $m\cdot\alpha$。
+没有假设商环为域。
+
+现证对每个 $r\in W$，
+$\Phi(T+\iota_i(r))$ 被 $T^{e\cdot\alpha}$ 整除。
+源的交换矩阵乘根 transvection 的 Levi 元素
+$g(r)$ 作用为
+\[
+ X_{x_s}\mapsto X_{y_s},\qquad
+ X_{y_s}\mapsto X_{x_s}+\epsilon_s\iota_s(r)X_{y_s},
+\]
+普通变量不变，$\epsilon_i=-1$。
+取 $g(r)$ 的逆像亦允许，故其作用后 $f$
+仍有初始过滤 $t$。对该变换后的多项式，
+先作 $\Psi$ 再令 $T\mapsto T+\iota_i(r)$，
+检验每个原变量的像属于 $G(\omega,e)_{c(z)}$。
+
+写 $R_s=\iota_s(r)$、$R_i=R_0$。
+模 $p$ 有 $(T+R_0)^{h_s}=T^{h_s}+R_s$，
+及 $(T+R_0)^{qh_s}=T^{qh_s}+R_s$；
+因为 Frobenius 循环，$q$ 次幂不改变嵌入。
+两等式的误差逐系数被 $w^2$ 整除。
+在 $s=i$，两个像分别为
+$X_{x_i}$、$X_{x_i}((T+R_0)^q-R_i)$；
+模 $p$ 主项分别为 $X_{x_i}$、
+$X_{x_i}T^q$，权为 $c(x_i),c(y_i)$。
+余项最低权为 $c(x_i)+2\ge c(y_i)+2/5$。
+在 $s\ne i$，两个像模 $p$ 分别为
+\[
+ X_{y_s}-\epsilon_sX_{x_s},\qquad
+ X_{x_s}T^{qh_s}-\epsilon_sX_{y_s}T^{h_s}.
+\]
+第一式中 $X_{y_s}$ 权为
+$c(y_s)-\omega h_s\ge c(x_s)+2/25$；
+第二式中 $X_{x_s}T^{qh_s}$ 权为
+$c(x_s)+\delta_i h_s\ge c(y_s)+2/5$。
+其余主项恰为原权。误差项含 $w^2$，
+且 $T$ 权非负，最低分别为
+$c(x_s)+2$ 或 $c(y_s)-\omega h_s+2$，
+均不低于所需权。普通变量权保持。
+这完成具体代换的过滤检验。
+
+由于 $g(r)$ 作用后的 $f$ 在原过滤 $t$，
+上述复合代换所得属于 $G(\omega,e)_t$。
+必须区分这一结论与直接对 $\Psi(f)$ 作
+Taylor 的结论：此处利用的是源对所有 Levi
+变换的假设。具体而言，源取原始 $f$ 为
+$g(r)$ 作用后多项式的逆变换，故要证
+$\Psi(f)(T+R_i)$ 的目标过滤，应将
+上述复合代换应用到 $g(r)^{-1}f$；
+由于 $g(r)^{-1}f$ 仍属于原过滤 $t$，
+结果正是 $\Psi(f)(T+R_i)$。
+这样避免将变换重复施加两次。
+从目标系数 $X^{\pi\alpha}$ 取 $T^j$，
+其 $w$ 阶至少
+$l+\omega(e\cdot\alpha-j)$；
+$j<e\cdot\alpha$ 时在商环中为零。
+所以所有 $r$ 的 Taylor 消失阶至少
+$e\cdot\alpha$。
+应用前轮首一互素因子的 Stepanov 计数，
+\[
+ q(e\cdot\alpha)\le\deg\Phi=m\cdot\alpha,
+ \qquad E_i\cdot\alpha\le0 .
+\]
+这完成实际非零目标系数、两套权余量及
+Taylor 消失的纸面重构。尤其 $\omega$ 的
+定义为 $\delta_i/q$，不能任意选取，
+也没有在含零因子的商环使用域上根数定理。
+仍需对源的 \texttt{polyAction} 行列方向
+逐项独立复核。
+
+\subsection{II：跨旗空间维数的 Frobenius 放大}
+使用 \texttt{Counting.lean} 的
+\texttt{finrank\_excessCond\_le\_volume}。
+设 $\mathcal V$ 是特征 $p$ 下次数 $n$ 的
+字母齐次 excessCond 空间（理想为0），
+$L$ 为两块 Levi，$I$ 为其与 Iwahori 的交。
+选 $L/I$ 的左陪集代表族 $\mathcal R$，含1。
+对每个 $M=q^t$，取 $M^{kN}$ 个独立的
+$\mathcal V$ 副本 $F_u$，
+$u=(u_{b,s})$ 各坐标取 $0,\ldots,M-1$。
+定义 $\gamma(u)$ 为 $u$ 在每个字母的
+第 $a$ 个坐标加上
+$M(k-\lfloor\sum_bu_{b,s}/M\rfloor)$。
+则 $\gamma\equiv u\bmod M$，
+且字母总次数在 $[kM,(k+1)M)$。
+定义线性映射
+\[
+ A(F)=\sum_u X^{\gamma(u)}F_u(X^M).
+\]
+不同 $u$ 的指数模 $M$ 不同，故 $A$ 单射；
+这里 $F_u(X^M)$ 不对系数取 Frobenius，
+保持 $K$ 线性。对任意 $g\in L$，
+$g$ 的字母矩阵系数由剩余域嵌入给出，
+故其 $q$ 次幂为自身；在特征 $p$ 中
+$g$ 的代换与 $X\mapsto X^M$ 交换。
+于是 $gA(F)$ 的每个非零单项式指数可写
+$M\beta+\epsilon$，其中 $\beta$ 为某 $gF_u$
+的非零项，$\epsilon$ 为 $g X^{\gamma(u)}$
+的某非零项。后者字母总次数仍在
+$[kM,(k+1)M)$，因为代换逐字母线性。
+
+设 $F\ne0$。在全部 $g\in\mathcal R$ 的
+$gA(F)$ 支持中取一个最小权项 $\alpha$，
+权取偶字母 $b$、奇字母 $-b$。
+由于所有 $I$ 元素模剩余域均为下三角
+（奇字母为逆转置），变量的非零替换项
+权不小于原变量权。故 $I$ 作用不降低最小权。
+使用 $L=\bigcup_{g\in\mathcal R}Ig$，
+对该最小权所在代表的任意 Levi 变换
+仍有全体项权至少 $c\cdot\alpha$。
+源 \texttt{p\_dvd\_letterMatrix\_of\_mem\_parahoric}
+正给上述三角方向；此处须按源左陪集及
+变量代换方向读作 $Ig$，不可任意改成 $gI$。
+在同一块的相邻根上，$c(y_s)-c(x_s)=1$，
+应用已重构的 root lemma（$l=0$，特征 $p$
+下 $w=0$，目标系数非零），
+得到该最小项所有非分界 excess 非正。
+分界根由 $\alpha=M\beta+\epsilon$ 给
+$E_i\cdot(\alpha/M)\le h+N(k+1)$：
+$E_i$ 每坐标绝对值不超过1，
+$E_i\cdot\beta\le h$，$\epsilon$ 的总次数
+小于 $MN(k+1)$。
+同时 $\alpha/M$ 位于源 slab：
+每字母总次数介于 $n+k$ 与 $n+k+1$。
+
+所以将 $F$ 映到各代表 $g\in\mathcal R$
+的 $gA(F)$ 在上述锥和 slab 内的网格系数
+是单射：若所有这些系数为零，
+便与刚取的最小非零项矛盾。
+记该交集为 $\mathcal C$，得到
+\[
+ M^{kN}\dim_K\mathcal V
+ \le [L:I]\,|\mathcal C\cap M^{-1}\mathbb Z^{kN}|.
+\]
+$\mathcal C$ 是有界闭凸多面体；
+若满维其边界包含于有限个超平面，若不满维
+整个集合零测且同样 Jordan 可测。
+故沿 $M=q^t\to\infty$ 的 Riemann 网格和
+除以 $M^{kN}$ 收敛到 $\operatorname{vol}\mathcal C$。
+这给源所需的维数体积界。
+该重构消费根引理与 Iwahori 变量不降权
+这一明确源前件，需进一步核对实际 parahoric
+相对指数及最终 HeckeSizes 常数，未宣布
+板块 II 的局部全局装配全部完成。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
