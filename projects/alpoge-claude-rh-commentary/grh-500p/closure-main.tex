@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.281（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.282（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -9023,6 +9023,405 @@ $m_0$ 是 v0.280 分母估计的全局乘数，
 与 v0.280 的共同整点与 Gram 行列式估计接通。
 未核验的局部全局声明、晶体损失和最终尺度
 不得因本节的抽象代数闭合而被标为已证明。
+
+\section{第二十六层：晶体缺陷与 Ribet 总预算（v0.282）}
+\subsection{IV：关系保持的扭系数 cocycle 与 Artin--Rees}
+核读 \texttt{New/Selmer/BlocksAndCocycles.lean}。
+固定同一系数 DVR $O$，有限列表示族 $u_x$，
+目标块表示 $\rho$，非零截断元 $a\in O$。
+令 $M=\prod_x M_n(O)$，其群作用为左乘
+$u_x(g)$；$V=(O/a)^r$ 以 $\rho$ 作用。
+定义 $b(g)=(u_x(g)-1)_x$，
+$B=\operatorname{span}_O\{b(g):g\in G\}\subset M$。
+\texttt{obeyingCocycles} 中的 $z$ 同时满足
+cocycle 恒等式及 $b(g)$ 的全部有限线性关系，
+故存在唯一 $O$ 线性映射 $p:B\to V$，
+$p(b(g))=z(g)$。因为
+\[
+ g b(h)=b(gh)-b(g),\qquad
+ z(gh)-z(g)=\rho(g)z(h),
+\]
+$B$ 是稳定子模且 $p$ 等变。
+Artin--Rees 引理（对 Noetherian 模 $M$、
+子模 $B$ 与理想 $(a)$）给某 $k$，
+$B\cap a^{k+1}M\subseteq aB$。
+因 $aV=0$，$p$ 在此交上为零，
+故可扩张到 $B'=B+a^{k+1}M$，定义
+$p'(b+a^{k+1}m)=p(b)$。
+无歧义且等变；其图
+\[
+ Y=\{(b',p'(b')):b'\in B'\}\subset M\oplus V
+\]
+投影到 $M$ 单射，并包含
+$(b(g)+a^{k+1}m,z(g))$ 对任意 $g,m$。
+这就是源 \texttt{exists\_graph\_subrepresentation}，
+注意第二分量是扭模而 $Y$ 本身无扭，
+是有限自由 $O$ 格子。
+若各局部 $u_x$ 属于同一个允许的
+\texttt{Lift.InClass} 类，源的
+\texttt{InClass.of\_jointly\_injective}
+由投影将 $Y$ 放入同一类。
+设 $u_x$ 连续，则 $p'$ 在包含
+$a^{k+1}M$ 的开核上为零，
+故 $z$ 连续；若所有 $u_x$ 在指定惯性上为1，
+则 $b(g)=0$ 导致 $z(g)=0$。
+这证明 \texttt{obeyingCocycles.mem\_selmerModule}
+的连续性及非分歧部分，不需要把抽象函数
+先假定为连续。
+
+在 $Y$ 中有
+$a^{k+1}(b(g),z(g))=g y_0-y_0$，
+其中 $y_0=(a^{k+1}1_M,0)$。
+因此 $g\mapsto(b(g),z(g))$ 是分母允许的
+coboundary（乘非零 $a^{k+1}$ 后为 coboundary）。
+在有理潜在晶体表示中它为 coboundary，
+故属于格子晶体 cocycle 群。
+不能据此断言 $z$ 来自目标块格子 $L$ 的
+晶体 cocycle；它来自另一个允许格子 $Y$。
+这一区分是局部损失非零的根源。
+
+\subsection{IV：局部对偶将缺陷转移到晶体对偶格子}
+核对 \texttt{RowBalanced.lean} 中
+\texttt{relLength\_obeyingCocycles\_le}
+及 \texttt{CrystallineDuality.lean}。
+在 $\ell$ 上方处取局部 Galois 群 $\Gamma$，
+$L$ 为目标块限制格子，$L'=L^\vee(1)$。
+记 $Z_f(L)$ 为源晶体 cocycle 模，
+$A_m$ 为其在 $L/\ell^mL$ 的函数空间中的像。
+若 $\mathcal C$ 是允许格子类，置
+$H=Z_f(L')\cap\mathcal C^\perp$；
+这里 $\mathcal C^\perp$ 的定义要求对每个
+$Y\in\mathcal C$、每个源模配对和
+每个 $Y$ 的晶体 cocycle，cup product
+为单位群系数的二阶 coboundary。
+这比只检验某一个配对强。
+
+前节将每个关系保持的模 $\ell^m$ cocycle
+在局部写为某个 $Y\in\mathcal C$ 的晶体
+cocycle 经等变映射 $t:Y\to L/\ell^mL$
+之像。于是对 $H$ 的成员，
+通过 $L,L'$ 的完美配对再与 $t$ 复合，
+其 cup product 为 coboundary。
+更精确地，选择 $O$ 线性提升 $p:Y\to L$
+（$Y$ 自由，故可提升），不要求 $p$ 等变。
+对每个 $g$，$gp-p$ 落在 $\ell^mL$，
+故 $(gp-p)/\ell^m$ 是整格子值的
+coboundary 除以分母所得 cocycle。
+它在有理表示中为 coboundary，
+因 $Y,L$ 潜在晶体而属于相关晶体条件；
+这正是源在 \texttt{Pairing} 见证中
+保留除以 $\ell^m$ 的差值的原因。
+不能把模配对无条件提升成整等变配对。
+
+记 $S_m$ 为这些关系保持 cocycle 的局部限制像。
+局部 Tate 对偶与晶体 rank 公式的源组合
+\texttt{IsPotCrys.relIndex\_dvd\_of\_orthogonal}
+给
+\[
+ [S_m:S_m\cap A_m]\mid
+ [Z_f(L'):Z_f(L')\cap\mathcal C^\perp].
+\]
+其前件包括完美 $\mathbb Z_\ell(1)$ 配对、
+局部群开嵌入、模 $\ell^m$ 的连续性、
+所有 $A_m\cup S_m$ 的上述 cup 零条件。
+对 $A_m$ 的零条件同样来自允许类中的 $L$；
+不能只证明 $S_m$ 的条件。
+本稿调用的是源所证的这一精确指数整除，
+而不是宣称一般 Bloch--Kato 正交性自动给出
+所有潜在晶体的扭系数约化。
+该源还经过有限指数开 Sylow 子群和
+不改变模表示的 Tate 扭曲建立 corestriction
+计数，仍需独立核对其具体经典局部对偶接口。
+右侧有限时，有限 $\ell$ 群基数整除推出
+$O$ 长度不等式。
+
+令 $\mathrm{relLength}(U,W)=
+\operatorname{length}_O(U/(U\cap W))$。
+源 \texttt{relationsOn} 给晶体模的关系；
+模 $\ell^m$ 的约化 $A_m$ 满足这些关系，
+故在全局限制映射 $r_v$ 下，
+\[
+ \mathrm{relLength}(Z,r_v^{-1}
+            \mathrm{obeying}(\mathrm{relationsOn}(Z_f(L))))
+ \le \mathrm{relLength}(Z_f(L'),\mathcal C^\perp).
+\]
+此处只需约化像包含在关系解模内，
+不必证明二者相等。
+由限制映射的核消去，再用上式局部指数界，
+即是 \texttt{relLength\_obeyingCocycles\_le}。
+多个局部关系的交可用对各商的对角单射
+\[
+ Z/(Z\cap\bigcap_v W_v)\ \hookrightarrow\
+                  \bigoplus_v Z/(Z\cap W_v)
+\]
+来估计长度，故各处损失可相加，
+不假设局部条件相互独立。
+
+\subsection{IV：局部 rank、湮灭指数及三类素数}
+设 $d_v=[G_\ell:\Gamma_v]$。
+若 $L$ 的 $O$ 秩为 $r_i$，
+Bloch--Kato 有限条件的源 rank 公式
+（\texttt{CrystallineRank.lean}）
+给
+\[
+ \operatorname{rank}_O Z_f(L)=r_i+
+          \sum_{\sigma\mid v}\#\{u\in J_\sigma:u<0\}
+ \le (d_v+1)r_i\le2d_vr_i.
+\]
+这里是 cocycle 而非 cohomology 的秩：
+$H^0$ 在 coboundary 秩和 $H^1_f$ 秩中抵消。
+$Z_f(L)$ 是有限自由格子。
+若 $\ell^aZ_f(L)\subset W$，
+则其相对商为 $Z_f(L)/\ell^aZ_f(L)$ 的商。
+采用源归一化长度
+$\mathrm{nlen}(O/\ell^aO)=a$，
+得 $\mathrm{nlen}(\mathrm{relLength})\le2d_vr_i a$。
+这重构 \texttt{normLength\_defect\_le}；
+不能混用 $O$ 的离散估值与 $v_\ell$，
+二者相差绝对分歧指数。
+
+核读 \texttt{CrystallineBound.lean}
+和 \texttt{OnePlaceDefect.lean}。
+定义
+\[
+ L_\ell=\frac{10^6m}{k}
+ \left(b_1v_\ell(g_{\rm prod})+
+                 \lambdaLoss(h_2,b_1,\ell)\right),
+\]
+其中 $\lambdaLoss(h,b,\ell)=v_\ell((2b)!
+\prod_{b-30h^3<j\le b+30h^3,\ j>0}
+j^{h^3})$。
+源对偶跳跃为 $u\mapsto-u-1$，
+而非简单 $-u$，所以两个跳跃窗口
+要连同端点平移核对。
+对普通晶体情形，置
+$\lambda=\lambdaLoss(h,b,\ell)$，
+$Q$ 为 \texttt{crystalline\_defect\_le} 的
+小素数阈值（实际为方向参数 $k$，不是
+辅助素数集 $Q$）。
+其精确总界形如
+\[
+ d_v y,\qquad y\ge10^5
+ (r_i\lfloor2\lambda/Q\rfloor m+\mu\lambda).
+\]
+其中 $\mu$ 是每嵌入低跳跃数上界，
+源另允许 $U'\subset[-\eta,0]$ 的分支。
+从 $\lambda\ge v_\ell((2b)!)$ 有
+$2b<\ell(\lambda+1)$，因为
+$v_\ell((2b)!)\ge\lfloor2b/\ell\rfloor$。
+这说明当 $\lambda$ 很小，素数必很大；
+不可以仅凭大权重断言晶体缺陷为零。
+源分三支：
+\begin{enumerate}
+\item $\ell\le Q$：使用
+\texttt{scaledCupBounds\_sparse\_thick}，
+窗口在小素数 Frobenius 轨道上具有稀疏
+thick 条件，且 Kummer chart 的 different
+指数在预算中被吸收。
+\item $\ell>Q$ 且 $h^3\le\lambda$：
+使用 \texttt{scaledCupBounds\_two\_sizes}，
+两种窗口尺度及 $\lambda$ 足以支付一般
+指数损失。
+\item $\ell>Q$ 且 $\lambda<h^3$：
+由上面阶乘估计及 $b$、$G$ 尺度关系
+推 $\ell\ge9G$；若某个非零整数在
+$b$ 附近指定窗口内被 $\ell$ 整除，
+则其高次乘积项令 $\lambda\ge h^3$，矛盾。
+使用 \texttt{KummerChart.few\_low\_jumps}
+的精细局部结论：在相应低跳跃条件满足时
+给较小损失，否则缺陷为零。
+\end{enumerate}
+以上精确指出三支消费的 exponent theorem；
+这些局部 cup 估计本身仍待展开，不把
+阶乘的初等界误当成晶体 lifting 定理。
+若 $\ell$ 为选定水平素数，源改用
+\texttt{tame\_types\_exponent} 与潜在晶体
+格子类，损失由 $b_1v_\ell(g_{\rm prod})$
+支付。它还消费局部 tame 类型及固定嵌入
+条件。两条路线均须先满足源 Kummer chart
+和跳跃窗口的所有前件。
+
+\subsection{IV：各块、各处损失的准确汇总}
+在 \texttt{block\_defect\_le\_at\_place}
+的前件成立时，令目标行秩 $r\ge1$，
+字符块数 $t$（$1\le t\le D.t$）。
+对行块 $i=0$，取 $x_i=1$；
+对每个字符块取 $x_i=D.t$，
+$r_0=r$，其余 $r_i=1$。
+源给每个块的局部归一化缺陷界
+$d_v r_i L_\ell/x_i$。
+对于 $v\mid\ell$，$d_v=[E_v:\mathbb Q_\ell]$，
+各 $v$ 的嵌入集合互不相交，且
+$\sum_{v\mid\ell}d_v=[E:\mathbb Q]=2D.f$。
+因此先对块求和再对处求和，
+\[
+ \sum_i \mathrm{nlen}(\mathrm{blockLoss}_i)
+ \le2D.f(r+t/D.t)L_\ell
+ \le4rD.f L_\ell.
+\]
+这正是 \texttt{sum\_blockLoss\_le} 的常数4，
+与截断指数 $M_i$ 无关，各块可以取不同的
+$M_i$。要应用上述局部定理，必须将列格子
+限制到同一个允许类，行块/字符块通过
+目标列的直和分解嵌入该类，并核对各自跳跃。
+扭曲 $\psi$ 在 $\ell$ 上方整个分解群为1，
+由源 \texttt{IsFromU1} 的条件，
+故扭曲行格子在那里等于原行格子；
+单凭 $\psi$ 在惯性上平凡并不够。
+源系数环选择在同一个 eventually-atTop
+条件中容纳有限个列、行、单位根、
+系数及所有局部缺陷估计。
+
+\subsection{IV：实际 Ribet 输入的行块与字符块}
+固定 $C=D.\mathrm{chosenGroupOrder}$，
+$c_\ell=v_\ell(C)+2^{-\ell}$，
+$X>0$ 为奇部 Sha 定理的同一个整数，
+$H=h_2 h$，$J$ 为三角素数指标集。
+源 \texttt{IsPrimeTriangle} 给检测点集 $S$
+满足 $(|J|+|S|)H\le h_2^{22}h$。
+将 $S$ 扩大为
+$S'=S\cup\{\tau_j,\tau_j^{-c}:j\in J\}$。
+则 $|S'|\le |S|+2|J|$。
+源分块通过列迹恒等式
+\[
+ \operatorname{tr}u_x(g)=
+ \operatorname{tr}(\psi(g)R_x(g))+
+                       \sum_{e<t}\chi(g)^{-e}
+\]
+在 $\mathcal X$ 上识别为扭曲行加字符块。
+非退化迹配对及行表示全矩阵跨度
+使相同迹的半单表示同构；
+应注意源 \texttt{nondeg.exists\_conj\_of\_trace\_eq}
+消费非退化性，不能对任意非半单表示
+从迹相等推同构。选定同构后把直和格子运输
+到列表示。目标行有 $\rho(\gamma)=y1$、
+$y-1$ 为单位、$\chi(\gamma)=1$。
+字符 $\xi_e=\chi^{-e}$ 满足 $\xi_0=1$，
+三角 \texttt{prod\_dvd} 给各字符的
+Lagrange 分离乘积整除 $\ell^H$。
+由 $\xi_e(\phi_j)\equiv1\bmod\ell^\nu$
+及 $e_j(1)=1$，有
+$e_j(\xi_e(\phi_j))\equiv1\bmod\ell^\nu$。
+
+共轭逆的迹关系须与同一变量 $X_j$ 绑定。
+由共轭自对偶，有
+$\operatorname{tr}u_x((g^c)^{-1})=
+\chi(g)^{-(t-1)}\operatorname{tr}u_x(g)$
+（此式按源 \texttt{trace\_conj} 使用
+$g$ 或 $g^{-1}$ 时取对应逆幂）。
+对 $(\tau_j^{-c})^i g$ 和
+$(\phi_j^{-c})^i g$，因惯性 cyclotomic
+值为1、Frobenius 值模 $\ell^\nu$ 为1，
+同源共轭逆关系的额外因子与原式之差
+被 $\ell^\nu$ 整除。
+展开 $(X-1)e_j(X)$ 的有限系数，
+其差全部在 $\ell^\nu$ 倍迹生成理想内。
+故 \texttt{isTraceIdeal\_withConjInv}
+给共轭处的同变量关系，
+没有引入独立的第二个 tie 参数。
+这里确切使用源 $\mathrm{cycInv}$ 规范，
+不可用任意共轭自对偶的权替换 $t-1$。
+
+令 $\delta_0,\delta_e$ 分别为行块与各字符块
+的实际晶体缺陷归一化长度。
+对行块的关系保持 cocycle，要求在全部
+$\tau_j,\tau_j^{-c}$ 及 $\gamma$ 为零，
+再加入晶体条件。源
+\texttt{IsNewPlaces.mem\_selmerModule\_of\_tame\_eq\_zero}
+删除三角处；留下的分歧只在 $\ell$、固定
+水平及扭曲处。扭曲和行在三角处的惯性
+均为1，故 tame 检测适用。
+因此行块长度预算可取
+\[
+ b_0=(10D.f r+1)c_\ell+\delta_0.
+\]
+这里 $b_0$ 是归一化长度上界；
+实际传入 \texttt{ribet\_first\_order}
+的是相应未归一化的整数长度。
+由总缺陷界与 $m_0>\lfloor D.r\,\mathrm{rowBudget}\rfloor$，
+结合下一段的总预算，行块严格长度小于
+$m_0$（尤其 $r\le D.r$）。
+不把 $\ell^H$ 的分离损失算成行块
+Selmer 的额外截断精度。
+字符块按 v0.275 以前的
+\texttt{hasTriangleCost\_tateTwist}
+纸面链，先消去偶部再用奇部 Sha，
+可取
+$b_e=\delta_e+v_\ell(X)$。
+检测集合 $S'$ 的零条件删除全部三角处和
+附加惯性处后，由源 \texttt{tri.detect}
+恢复 cocycle 为零。此处消费奇部长度
+及局部晶体零值的具体接口。
+
+附加惯性点为扭曲处、水平处（不含 $\ell$），
+各加共轭逆。对扭曲处取多项式
+$o_v(X)=\psi(\sigma_v)-X$，
+对固定水平处取
+$o_v(X)=1+X+\cdots+X^{C-1}$。
+源惯性表示满足 $(u_x(\sigma_v)-1)o_v(u_x(\sigma_v))=0$：
+前者由辅助扭曲的二次惯性多项式，
+后者由 prime-to-$\ell$ 惯性型及
+$u_x(\sigma_v)^C=1$（必须有实际惯性
+半单/有限型条件，不能只由根推出）。
+扭曲共轭逆的单位特征取倒数，
+$v_\ell(\psi^{-1}-1)=v_\ell(\psi-1)$。
+固定水平处的数目至多 $4D.f$，
+故
+\[
+ \sum_v v_\ell(o_v(1))\le
+                 (2+8D.f)c_\ell.
+\]
+$\ell$ 上方处不在该求和中。
+
+\subsection{IV：总估值预算的保守常数吸收}
+\texttt{ribet\_first\_order} 的精确估值项为
+$b_0+\sum_e b_e+t(\sum_v v_\ell(o_v(1))
++2|S'|H)+(|J|+1)H$，
+另有目标配对的 $3v_\ell(C)$。
+注意源多素处系数按同一 $J$ 计数，
+即使惯性点有共轭逆两个副本。
+由上述界，
+$2|S'|H\le4h_2^{22}h$，
+$(|J|+1)H\le h_2^{22}h+h_2h$。
+为了与源最后的较宽常数一致，可用
+$6h_2^{22}h$ 代替 $4h_2^{22}h$，
+$10D.f$ 代替 $8D.f$。
+于是
+\[
+\begin{aligned}
+ v_\ell(C^3d_*)&\le4rD.f L_\ell+t\,v_\ell(X)\\
+ &\quad+[4+10D.f r+
+ t(2+10D.f+6h_2^{22})+h_2^{22}+h_2]c_\ell .
+\end{aligned}
+\]
+这里 $h\le v_\ell(C)\le c_\ell$。
+由于 $r\ge1$，可把 $10D.f r$ 放入
+$rD.t(10D.f)$ 项（$D.t\ge1$）。
+取更保守的上界
+$r[4+D.t(2+20D.f+6h_2^{22})+h_2^{22}+h_2]$
+作为系数。利用源尺度约束
+$D.t,D.f\le h_2$ 及 $h_2$ 充分大，
+该系数至多 $rh_2^{27}$；
+例如对 $h_2\ge3$，代入上界
+$4+3h_2+20h_2^2+6h_2^{23}+h_2^{22}$
+直接小于 $h_2^{27}$。
+同时 $t\le h_2\le rh_2^{27}$。
+故在源局部缺陷与奇部长度前件成立时，
+\[
+ v_\ell(C^3d_*)\le
+ r\left[h_2^{27}(c_\ell+v_\ell(X))
+                  +4D.f L_\ell\right]
+ =r\,\mathrm{rowBudget}(D,\ell).
+\]
+这是 \texttt{ribet\_columns} 接入 v0.281
+顶系数消元的估值目标。
+本稿采用了比源末端更宽的初等常数界，
+未改变最终预算；需逐项核对 $D.f,D.t$ 的
+尺度来源。源的局部晶体三分支 exponent
+theorem、其 Kummer chart 前件、
+局部对偶精确接口及前稿奇部 Sha 仍为
+独立验证项目。不能把上述条件汇总误称
+\texttt{ribet\_columns} 已获无条件证明。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
