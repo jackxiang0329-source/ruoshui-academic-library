@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.260（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.261（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -1139,6 +1139,137 @@ $4\eta-6\eta=-2\eta$；固定模数与高度后令 $X$ 趋无穷。
 已核实 Siegel--Walfisz 讲义第10.11定理位置。
 解析板块仍为纸面闭合、待独立复核，
 不将纸面替代证明视作 Lean 内核重放。
+
+
+\section{第五层：整模配对与有限域正型界（v0.261）}
+\subsection{II：整模指数的真实含义及配对}
+\texttt{IndexDvd} 表示每个有限族 $(v_i)\subset M$
+都有整系数矩阵 $C$，满足 $\det C\mid z$ 且
+$\sum_jC_{ij}v_j\in N$，不是无限整模的集合基数。
+有限自由 DVR 模上可用商的长度，传递到一般像时
+应保留有限族定义。
+
+\begin{lemma}[整配对预算]\label{core:compact-pair}
+设 $O$ 为赋值环且为整域，$Q,M:O^e\to O^d$，
+$R,\beta:O^d\to O^e$，$RQ=I$。
+$a,w,z$ 非零，$w$ 非单位，$\beta M\equiv aI\bmod aw$。
+设 $L$ 是剩余域子空间，且每当 $Qu-Mv=awF$ 时
+$\bar F\in L$。则存在 $l\ge0$ 使 $e+l\le\dim L$，
+且 $\operatorname{IndexDvd}(O^e,\beta QO^e+zO^e,a^ez^l)$。
+\end{lemma}
+\begin{proof}
+令 $J=(I-QR)M$，其像在 $\ker R$。
+$O^d=QO^e\oplus\ker R$，分裂直和在局部环上自由。
+在 $\ker R$ 中对 $J$ 作 Smith 正规形，
+取源基 $v_i$，非零列 $Jv_i=t_if_i$，其余为零。
+设 $I_0=\{i:t_i\ne0,\ t_i\mid aw\}$，$l=|I_0|$。
+由 $Q(aw e_i)=awQe_i$，$\overline{Qe_i}\in L$。
+对 $i\in I_0$，取 $v=(aw/t_i)v_i,\ u=RMv$，
+得 $Qu-Mv=-awf_i$，故 $\bar f_i\in L$。
+这些剩余域向量在分裂基中独立，故 $e+l\le\dim L$。
+
+若 $i\notin I_0$，$Jv_i=0$ 或 $aw\mid t_i$，
+于是 $\beta QRMv_i=\beta Mv_i-\beta Jv_i
+\equiv av_i\bmod aw$。
+矩阵 $D$ 的第 $i$ 列在 $i\notin I_0$ 时取
+$a^{-1}\beta QRMv_i$，否则取 $v_i$。
+各列整，模极大理想与基矩阵一致，故 $D$ 可逆。
+将全部列乘 $a$，再将 $I_0$ 中的列乘 $z$，
+所得各列在 $\beta QO^e+zO^e$，
+行列式与 $a^ez^l$ 相伴。
+满秩子格的行列式控制任意有限族：Smith 化子格为
+$\operatorname{diag}(d_i)O^e$，依次对该族的第 $i$
+坐标模 $d_i$ 作整列消元。由赋值环整除关系全序，
+选取最小赋值坐标为主元；若它不被 $d_i$ 整除，
+将其列乘 $d_i$ 除以该主元（此比值整），其余列
+消成零，否则无需操作。累计行列式整除
+$\prod_i d_i$，先前已进入的坐标条件保持。
+故成立有限族定义。
+\end{proof}
+对应 \texttt{ElementaryDivisors.lean} 的
+\texttt{of\_pairing} 的实际非零参数情形，不依赖
+赋值离散性。深度分解 $J=QD$、$RQ=I$ 的预算也可
+独立解释：若 Smith 因子 $t_i\mid w^x$，
+$h_i=\min\{h:t_i\mid w^h\}$，
+且 $h_i>\tau$ 的 Smith 基向量模极大理想落入
+深度空间 $V_\tau$，则独立性给
+\[
+ \det D\mid w^{\sum_i h_i},\qquad
+ \sum_i h_i=\sum_{\tau<x}\#\{i:h_i>\tau\}
+ \le\sum_{\tau<x}\dim V_\tau.
+\]
+若 $V_\tau$ 只计单一源类，须乘源类数。
+这不是把一般实赋值直接当整数。
+源 \texttt{exists\_depth\_factorization} 还要求
+parahoric 覆盖、深度权整除与 Weyl 根引理。
+\texttt{Counting.lean} 给两项真实数值输入：
+\[
+ [G:\mathcal P]\dim(\mathrm{excessCond})
+ \le(1+\kappa)\binom{n+k-1}{k-1}^N,\qquad
+ \sum_{\tau<x}\dim V_\tau
+ \le(1+z_0)\binom{n+k-1}{k-1}^N
+\]
+（后一式为单源类）。
+前者经锥平移、旗数及体积，后者经高权系数单射
+及循环平移平均。局部根引理、锥体积与
+\texttt{exists\_projector} 的实际矩阵同余仍开放。
+
+\subsection{III：正型核的有限域 Fourier 奇异界}
+\begin{lemma}[奇异行列式控制]\label{core:compact-fourier}
+设 $\pi:G\to\mathrm{GL}_n(\mathbb F_q)$，
+$G$ 有限，$A_+,A_-$ 为 $n\times m$ 矩阵，$m\ge1$。
+$\Theta\ge0$，且 $\langle u_a,u_b\rangle=\Theta(a^{-1}b)$
+（第一变量共轭线性）。设每个非零 $v\in\mathbb F_q^m$
+满足
+\[
+ \sum_{s:\pi(s)A_-v=A_-v}\Theta(s)\le Y,\quad
+ \sum_{s:\pi(s)^{-T}A_+v=A_+v}\Theta(s)\le Y .
+\]
+则
+\[
+ q\sum_{\det(A_+^T\pi(s)A_-)=0}\Theta(s)
+ \le2\sum_s\Theta(s)+q^{m+n/2}Y .
+\]
+\end{lemma}
+\begin{proof}
+取非平凡加法特征 $\psi$。在 $\ell^2(\mathbb F_q^n)$
+中，标准基为 $\delta_z$，Fourier 正交基为
+$F_x(z)=q^{-n/2}\psi(-x^Tz)$。
+固定非零 $y,v$，置 $x=A_+y,\ z=A_-v$，
+\[
+ U=\sum_aF_{\pi(a)^{-T}x}\otimes u_a,\qquad
+ V=\sum_b\delta_{\pi(b)z}\otimes u_b .
+\]
+展开内积并以 $s=a^{-1}b$ 重编号，得到
+$\|U\|^2,\|V\|^2$ 分别为 $|G|$ 乘对应固定向量和，
+均至多 $|G|Y$。
+又 $\langle U,V\rangle=|G|q^{-n/2}
+\sum_s\psi(x^T\pi(s)z)\Theta(s)$。
+故 Cauchy--Schwarz 给该特征加权和的模至多
+$q^{n/2}Y$。无须假定 $A_\pm$ 单射。
+写 $S_0=\sum_s\Theta(s)$、$B_s=A_+^T\pi(s)A_-$。
+加法特征正交性给
+\[
+ q^{-m}\sum_y\sum_v\sum_s\psi(y^TB_sv)\Theta(s)
+ =\sum_s|\ker B_s|\Theta(s).
+\]
+奇异时核至少 $q$ 个元素；左端 $y=0$ 或 $v=0$
+贡献至多 $2S_0$，其余至多 $q^{m+n/2}Y$，
+结合非负性即得。
+\end{proof}
+完整对应 \texttt{card\_mul\_sum\_det\_le}。
+乘新增有限处的向量固定条件的指示函数仍为正型：
+以 $\delta_{\pi(a)v}\otimes u_a$ 为 Gram 表示。
+因此 \texttt{sum\_le\_of\_positive\_type} 的逆包含归纳
+可传递旧条件并加入新条件。奇异 minor 的尾部由
+$q^{-1}(2S_0+q^{m+n/2}Y)$ 控制。
+尚需各阶 minor 族求和与
+\texttt{energy\_fixingSet\_le} 的实际 Bessel 能量，
+才能验收 $1+9b^{-4}$。不能用正型性单独推出它。
+中央正交幂等元 $x$ 的系数满足
+$\sum_g|x(g)|^2=x(1)$，由 $x^*=x=x^2$
+取单位元系数即得；源再用 phase 二次积分，
+其主项由 \texttt{floorZeroForm\_le\_main\_term} 供应。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
