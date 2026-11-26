@@ -5966,6 +5966,222 @@ Frobenius datum，且属于 $W$。
 $4\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$，
 已由前节 $(\ell^h)^3$ 的余量保证。
 
+
+\subsection{IV：三角结构的 step、coboundary 与总成本}
+完成递归后，记 $w_j,\tau_j,\phi_j$ 为
+实际新处、驯分歧生成元及 Frobenius。
+各 $w_j$ 的实子域下方处互异，
+不在旧例外集，故共轭对不重叠。
+由源局部 tame generator 接口得到
+\texttt{IsNewPlaces} 及
+\texttt{TaylorWilesPlaces} 的条件。
+
+为证明 \texttt{step}，
+取类型为 $d=\mathrm{ty}(j)$ 的偶 cocycle $x$，
+其允许新增分歧处为全部 $w_k$ 及共轭。
+若先前 $k<j$ 的 $\tau_k$ 值为零，
+则偶性给共轭惯性的相应生成元亦为零。
+由于该处在 $\ell$ 外，$\ell$ 进 Tate 字符
+在惯性上平凡；惯性到 $\ell$ 幂扭加法群的
+连续同态由驯分歧的 $\ell$ 部分决定，
+野惯性为素于 $\ell$ 的 pro-$p$ 群，像为0。
+故 $x$ 在先前新增处全部惯性上消失，
+可缩小允许分歧集合为 $k\ge j$。
+对同类型 $k<j$，假设还给 $x(\phi_k)=0$，
+这正是 $z_j$ 的 \texttt{IsLaw} 中的 $\Phi$。
+所有 $k>j$ 的 $\phi_k$ 杀 $z_j$，
+且 $w_k$ 均不在 $T_j$。
+对 $k\ge j$ 的集合应用其 reciprocity，
+取整数 $n=\ell^{yh}$，
+由于 $2z_j(\phi_j)\mid\bar n$，
+得到 $\ell^{yh}x(\tau_j)=0$。
+这个证明使用实际同类型早期零值与
+所有晚期奇关系零值，两种条件不可互换。
+
+为证明 \texttt{coboundary}，
+固定 $0<d<t$，写 $a=\gamma^{-1}$、
+$\chi(g)=\mathrm{cyc}_\ell(g)^{-d}$（映入 $O$），
+$D(g)=\chi(g)-1$。
+取无新增分歧偶 cocycle $x$，
+且类型 $d$ 的所有 $\phi_{(d,i)}$ 值为0。
+由上节新处选择，$2x(g_i)=0$ 对 $i\in p$。
+令 $z=2x$，定义
+\[
+ B(g)=D(a)z(g)-D(g)z(a).
+\]
+因 $D(gg')=D(g)+\chi(g)D(g')$，
+$B$ 仍是同一字符 cocycle，
+且在 $\ell$ 外惯性为0（$x$ 与 $D$ 均如此）。
+由 $g_i=(ai)^{-1}(ia)$，
+$z(g_i)=\chi(ai)^{-1}(z(ia)-z(ai))
+ =-\chi(ai)^{-1}B(i)$。
+所以 $B(i)=0$，检测集 $p$ 给 $B=0$。
+即
+\[
+ D(a)(x+x)(g)=D(g)(x+x)(a).
+\]
+前节 $4(b^d-1)^2\mid\ell^{yh}$，
+经系数环映射给 $4D(a)^2\mid\ell^{yh}$，
+这正是结构要求的第一部分。
+无需假设 $D(a)$ 为单位或在商环中非零。
+
+对全部 $d\in\{0,\ldots,t-1\}$，
+差幂乘积整除 $\ell^{(t-1)h}$，
+故满足 \texttt{prod\_dvd}。
+检测集取同一个 $p$，
+$|J|+|p|=t|p|$（$t\ge1$；
+$t=0$ 时 $J$ 空，成本只为 $|p|yh$）。
+若 $\ell\le y^2$，由前轮
+$|p|\le y^{20}$ 及 $t<y$，
+\[
+ (|J|+|p|)yh\le y^{22}h .
+\]
+若 $h=0$，无论检测集大小成本均为0。
+因此在 \texttt{exists\_isLaw} 和
+源 Frobenius 滤子、局部驯分歧接口成立时，
+实际 \texttt{IsPrimeTriangle}
+的全部字段均有纸面组装，
+参数为 $a=\gamma^{-1}$、
+$h_{\rm tri}=yh$、$c_{\rm tri}=y^{22}h$。
+尚未证明实子域关系定理本身，
+故不能宣告 Taylor--Wiles 三角无条件闭合。
+
+\subsection{IV：实子域关系计数的关键降维接口}
+核对 \texttt{ReciprocityLaw.lean} 的
+\texttt{exists\_isLaw}，将其必要输入
+缩为以下精确计数与互反，而不复写
+一般 Greenberg--Wiles 理论。
+令 $K_+=E^+$ 为最大实子域，
+$\Gamma=G_{K_+}$、$G=G_E$。
+由复共轭 $c_0$，$\Gamma=G\rtimes\{1,c_0\}$。
+定义 $p(g)$ 为 $g$ 的 $G$ 分量，即
+$g=p(g)c_0^{\epsilon(g)}$，$\epsilon(g)\in\{0,1\}$。
+于是 $p(gg')=p(g)c_0^{\epsilon(g)}
+p(g')c_0^{-\epsilon(g)}$。
+完整 cyclotomic 字符在共轭下不变，
+故 $\kappa=\mathrm{cyc}_\ell\circ p$
+是连续乘法字符，且 $\kappa(c_0)=1$。
+由于 $E/K_+$ 的源稳定不分歧条件，
+$\Gamma$ 的有限处惯性位于 $G$，
+所以 $\kappa$ 在 $\ell$ 外惯性上平凡。
+这里实际需要 \texttt{StablyUnram}
+中存在整单位差的论证：若惯性 $g$
+限制于 $E$ 为非平凡共轭，则任取整 $u$
+都有 $u-\bar u$ 在该处最大理想内；
+与源存在 $u-\bar u$ 为单位矛盾。
+对 $\ell=2$，$\kappa$ 的值还满足模4为1。
+定义 $R$ 上实子域 twist 模 $A$，
+作用为 $(\kappa\bmod\ell^r)^{-e}$。
+
+令旧同类型 Frobenius 数为 $s_0=|I|$，
+它们下方的实素数互异且非 $\ell$。
+在 $K_+$ 取局部集合 $\mathcal S$
+为这些素数与所有 $\ell$ 上方处的并。
+记 $s_\ell$ 为 $\ell$ 上方处数，
+$f=[K_+:\mathbb Q]\ge4$。
+局部条件 $L_v$ 为：
+对旧素数，要求整个分解群零值；
+对 $\ell$ 上方处，要求 $\ker\kappa$
+与分解群的交上零值。
+令 $Y$ 为相应的有限 Selmer cocycle 模
+（允许源额外 split places），$Z=Y[\ell]$，
+$A[\ell]$ 的基数为 $\ell$。
+
+源 \texttt{exists\_split\_primes\_relations}
+构造一组辅助 split places，数为 $D$，
+与局部常值的分类映射 $\pi:\Gamma\to I_{\rm aux}$，
+使零关系 $n\in R^{I_{\rm aux}}$ 可通过
+$n\circ\pi$ 变成具有 Galois 共轭权
+$\mathrm{cyc}_{\ell^r}\cdot A^\vee$ 的函数，
+并给对局部 tame/Frobenius 的互反和。
+它的 Greenberg--Wiles 计数输入为
+\[
+ |Z|\ell^{|\mathcal S|+f}
+ \le \ell^{D+3}\prod_{v\in\mathcal S}
+                   |L_v\cap Z^1(G_v,A[\ell])|.
+\]
+具体源调用 \texttt{card\_mul\_pow\_le}
+和 \texttt{card\_trivialised\_of\_isHigmanProjective}：
+在原 $D$ 个 split places 外再加两个，
+用于检测单位根扩张与 procyclic
+cyclotomic 像的生成元；
+trivialised cocycle 的界为 $\ell^{(D+2)+1}$。
+这一特定带局部零值与 trivialisation 的
+计数不能直接以通常的 Selmer 群维数公式替代。
+本稿仍将该 Greenberg--Wiles 计数和关系
+供给明确列为待核实前件。
+但其局部数目与最终指数可以独立核算。
+
+在旧素数处局部条件为零，基数1。
+在 $\ell$ 上方处，局部 cocycle 在
+$\ker\kappa$ 上为零，故通过 $\kappa$
+的紧像分解；该像是 procyclic 的，
+因为 $\mathbb Z_\ell^\times$ 于奇素数时
+为有限循环部分与 $\mathbb Z_\ell$ 的积，
+两部分的有限阶互素，于 $\ell=2$ 时
+源模4限制使像包含于 $1+4\mathbb Z_2$。
+闭子群仍 procyclic（有限循环商取兼容生成元）。
+连续 cocycle 由一个拓扑生成元的值决定，
+故局部基数至多 $\ell$，不需要自由性。
+所以
+\[
+ |Z|\ell^{s_0+s_\ell+f}
+ \le \ell^{D+3+s_\ell}.
+\]
+消去 $\ell^{s_\ell}$，用 $f\ge4$ 与
+待杀点数 $k\le s_0$，得
+$|Z|\ell^{k+1}\le\ell^D$。
+这是源使用至少四个无限处的准确位置。
+
+应用本节首个有限模原始关系引理，
+在 $\pi(\mathrm{res}(y_i)^{-1})$ 坐标
+取零，并要求对辅助 Selmer 评价全正交，
+得至少一个单位坐标的 $n$。
+源 $\pi$ 在各辅助 split Frobenius 上
+取得对应坐标，故
+$z(g)=n(\pi(\mathrm{res}(g)^{-1}))$
+在 cyclotomic 模 $\ell^r$ 核上取单位值。
+源关系共轭律及 $A$ 的定义给
+$z(gug^{-1})=\mathrm{cyc}_{\ell^r}(g)^{e+1}z(u)$
+于 $u$ 在该核时成立。
+复共轭 $c_0$ 在 $A$ 上作用平凡，
+但在单位根上作用为 $-1$，
+所以该关系限制到 $G$ 后为奇关系。
+所有指定 $y_i$ 值为0。
+这里采用源 \texttt{res} 与逆 Frobenius
+约定，不能任意将 $\pi(\mathrm{res}(g)^{-1})$
+换为 $\pi(\mathrm{res}(g))$。
+
+对任意 $O$ 值的偶 cocycle $x$，
+先经加法泛函降至 $R$ 值，再以
+$X(g)=x(p(g))$ 扩张到 $\Gamma$。
+因为 $x$ 偶，$X$ 为字符
+$(\kappa\bmod\ell^r)^{-e}$ 的 cocycle。
+取 $2X$，在旧处的分解群上零值
+由旧 Frobenius 值为零、旧处无分歧得出；
+在 $\ell$ 上方的完整 cyclotomic 核上，
+若 $g\notin G$，则 $g^2\in G$，
+而 $\kappa(g)=1$ 给
+$2X(g)=X(g^2)=0$；
+若 $g\in G$，直接由局部消失条件。
+在无限处，$X(c_0)=0$。
+将 $2X$ 代入源关系互反，
+所有非检测处因关系值为零而消失，
+剩余一项给
+$2z(\phi_j)$ 乘实子域相应 tame 值为0。
+原 $E$ 处的 tame generator 在实子域
+同一局部惯性上，取整数倍即可比较，
+源 \texttt{exists\_apply\_eq\_nsmul}
+给出该倍数，不需取逆。
+因此当 $2z(\phi_j)\mid n_0$，
+得到 $n_0x(\tau_j)=0$；
+再以所有加法泛函分离点，
+恢复 \texttt{IsLaw.reciprocity} 的目标。
+这一组装仍消费 \texttt{exists\_split\_primes\_relations}
+的真实关系律、计数及局部 tame 比较。
+在这些前件独立核验前，
+\texttt{exists\_isLaw} 仍未整体闭合。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
