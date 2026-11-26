@@ -51,9 +51,9 @@ make zhang-check        # 进一步检查 PDF 文本、日志、题答锚点与�
 
 | 资料 | 当前录入范围 | 下次衔接 |
 | --- | --- | --- |
-| [复旦大学高等代数习题集](books/fudan-advanced-algebra-problems.tex) | §1.1，2014S01–2014S15，15道原题及独立解析；原件PDF第7–10页 | §1.2，PDF第11页 |
-| [高等代数（第四版）学习指导书](books/fudan-advanced-algebra-guide.tex) | 印刷第1–12页（PDF第11–22页），§1.1、§1.2、§1.3例1.8–1.12，合计12例 | 印刷第13页，续§1.3 |
-| [高等代数学（第四版）](books/fudan-advanced-algebra-textbook.tex) | 印刷第1–6页（PDF第17–22页），§1.1二阶行列式 | §1.2，印刷第7页 |
+| [复旦大学高等代数习题集](books/fudan-advanced-algebra-problems.tex) | §1.1–1.2，2014S01–2014S15、2014A01–2014A13，28道原题及独立解析；PDF第7–14页 | §1.3，PDF第15页 |
+| [高等代数（第四版）学习指导书](books/fudan-advanced-algebra-guide.tex) | 印刷第1–18页及第19页例1.19，§1.1–1.4，累计19例 | 印刷第19页（PDF第29页）例1.20，跨页证明 |
+| [高等代数学（第四版）](books/fudan-advanced-algebra-textbook.tex) | 印刷第1–11页（PDF第17–27页），§1.1–1.2，补齐两组习题共10个大题及独立解答 | §1.3，印刷第12页（PDF第28页） |
 
 编译示例（需安装官方 ElegantBook 类及中文 XeLaTeX 依赖；不改变原有 Makefile 默认目标）：
 
@@ -63,4 +63,4 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/fudan-advan
 latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/fudan-advanced-algebra-textbook.tex
 ~~~
 
-2026-11-26：已从 main 回读三份源码，确认环境配对、花括号平衡、15组题答编号一致及12个指导书例题编号。当前环境缺少官方 ElegantBook 类，真实模板编译与PDF版面验收尚未执行。原件参考链接保留但未在线核对；习题解析为独立推导。后续在原有三个文件内追加，不新增章节或批次文件。仅供有权访问原件者私人学习。
+2026-11-26：已从 main 回读三份源码，确认环境配对、花括号平衡、28组题答编号唯一且一致、19个指导书连续例题编号及教材两组习题编号。真实 ElegantBook 编译与PDF版面验收尚未执行，源码静态检查不等于编译通过。原件参考链接保留但未在线核对；习题解析为独立推导。后续在原有三个文件内追加，不新增章节或批次文件。仅供有权访问原件者私人学习。
