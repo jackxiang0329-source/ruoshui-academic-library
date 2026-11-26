@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.263（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.264（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -1861,6 +1861,137 @@ Fitting 理想在 $X=0$ 的像只由 $K_2$ 的行
 所需的 \texttt{HasTriangleCost} 本身仍是
 关于具体 Galois cocycle 的开放供给，不从
 Fitting 结论反推其成立。
+
+
+\section{第八层：Frobenius 插值与 Tate 三角关系（v0.264）}
+\subsection{II：深度高成本单项式的实际局部证明}
+现完成 \texttt{DeepFormCost.lean} 中
+\texttt{exists\_le\_weight\_of\_mem\_deepForms}
+的 Frobenius 插值与高阶消失供给。
+设 $W$ 为源局部环，剩余域大小 $P^N$，
+$K$ 为特征 $p$ 的域，$P=p^{o_0}\ge5$。
+源环映射 $\iota_s:W\to K$ 满足
+$\iota_{s+1}(x)=\iota_s(x)^P$，$s\in\mathbb Z/N$，
+奇偶性每次翻转，故 $N$ 为偶数。
+由循环关系 $\iota_s(x)^{P^N}=\iota_s(x)$，
+其像为有限整域（因每个元素满足同一非零多项式），
+因而是域。核为 $W$ 的唯一极大理想，
+故各 $\iota_s$ 诱导剩余域到 $K$ 的单射。
+以后把剩余域元素在 $\iota_s$ 下的像仍记 $\iota_s$。
+
+设 $2r\le k$、$2r<N$，$r>0$。
+记 $m=k-2r$，行列指标
+$T=\{(a,j):0\le a<r,\ 0\le j\le m\}$，
+按字典序排列，令
+\[
+ \rho(a,j)=a,\qquad
+ \sigma(a,j)=\begin{cases}a+r&j=0,\\ k-j&j>0.\end{cases}
+\]
+对剩余域向量 $y=(y_t)_{t\in T}$，
+任取整提升构造 $A(y)=\sum_{t\in T}
+\widetilde y_t E_{\rho(t),\sigma(t)}$。
+每项行小于 $r$、列至少 $r$，故 $A^2=0$。
+
+令 $x_{b,s}$ 为代数独立变量，$L=K(x_{b,s})$。
+记 $v_t(s)=(\sigma(t),s)$ 若 $s$ 偶，
+否则 $(\rho(t),s)$；$v_t'(s)$ 为相反端。
+$v_t(s)$ 必深、$v_t'(s)$ 必非深。
+置 $\varepsilon_s=1$（偶）或 $-1$（奇），
+\[
+ c_{v,t}=\varepsilon_s\,{\bf1}_{v=v_t(s)}x_{v_t'(s)},
+ \qquad z_v(y)=\sum_t c_{v,t}\iota_s(y_t),\quad v=(b,s).
+\]
+所有非深 $v$ 的 $z_v=0$。
+Frobenius 关系及特征 $p$ 给任意 $h\ge0$
+\[
+ z_v(y)^{P^h}=\sum_t c_{v,t}^{P^h}\iota_{s+h}(y_t).
+\]
+
+\begin{lemma}[局部低成本插值]\label{core:compact-frob}
+固定字母 $i$，任意 $u\in L^T$ 存在多项式
+$g\in L[X_v]$，其每个非零单项式成本严格小于1，
+且对全部 $y$ 有
+$g(z(y))=\sum_tu_t\iota_i(y_t)$。
+这里深变量的成本分母为
+$\kappa_v=P$（$b<2r$）或 $P^{2r}$（$b\ge2r$），
+非深变量取 $\kappa_v=1$。
+\end{lemma}
+\begin{proof}
+对每个 $a<r$，从 $2a,2a+1$ 选唯一 $J(i,a)$
+使字母 $i-J(i,a)$ 偶。
+令 $h_t=0$ 若 $t=(a,0)$，否则 $h_t=J(i,a)$；
+$s_t=i-h_t$，$v_t=v_t(s_t)$。
+构造方阵 $M=(c_{v_t,t'}^{P^{h_t}})_{t,t'\in T}$。
+证 $\det M\ne0$：对原系数变量作特化
+$x_{b,s}\mapsto0^{\max(\overline{i-s}/2\text{ 的整数部分}-b,0)}$，
+其中 $\overline{i-s}$ 为 $0,\ldots,N-1$ 的代表，
+$0^0=1$。因 $h_t\le2r-1<N$，
+在第 $t$ 行有 $\overline{i-s_t}=h_t$。
+
+若 $j=0$，则 $h_t=0$，特化值全为1。
+若 $i$ 偶，目标深行 $a+r$ 只来自同一列 $t$；
+若 $i$ 奇，目标深行 $a$ 只来自列 $(a,j')$，
+均在当前行或其后。对角值为 $\pm1$。
+若 $j>0$，则 $s_t$ 偶且目标行 $k-j$，
+只有 $t'=(a',j)$ 的系数可能非零。
+其非深变量是 $x_{a',s_t}$，特化为
+$0^{\max(a-a',0)}$。当 $a'<a$ 时为零，
+当 $a'=a$ 时为1。故整个特化矩阵上三角，
+对角值均为 $\pm1$，在任意特征均非零。
+所以 $M$ 在 $L$ 上可逆。
+
+选行向量 $w$ 使 $wM=u$，取
+$g(X)=\sum_t w_t X_{v_t}^{P^{h_t}}$。
+由 Frobenius 等式，代入 $z(y)$ 恰为
+$\sum_tu_t\iota_i(y_t)$。
+若 $j=0$，$v_t$ 的行小于 $2r$，成本 $1/P$；
+若 $j>0$，行至少 $2r$，成本
+$P^{h_t}/P^{2r}\le1/P$。故严格小于1。
+\end{proof}
+
+取 $i=0$ 且 $u$ 为各标准坐标行向量，
+便由 $z(y)$ 恢复每个 $\iota_0(y_t)$，
+由单射性知 $y\mapsto z(y)$ 单射。
+对于任意深变量 $v=(b,s)$，令
+$h=1$ 或 $2r$ 使 $\kappa_v=P^h$。
+Frobenius 等式表明 $z_v(y)^{\kappa_v}$
+为 $\iota_{s+h}(y_t)$ 的线性组合，
+以引理 \ref{core:compact-frob} 取相应 $i,u$，
+即得消失成本定理所需的低成本 $g_v$。
+非深变量取 $g_v=0$。
+
+\paragraph{高阶消失的实际传递。}
+给定非零深度空间元素 $F$，其对应多项式为
+$P_F(x)=\sum_\beta F_\beta x^\beta$。
+把非深变量当作 $L$ 中的系数，深变量换成独立
+$X_v$，所得多项式记 $\widetilde P_F$；
+它非零，因为再代入 $X_v=x_v$ 可恢复 $P_F$。
+固定 $y$，取 $g=1+A(y)$，$g^{-1}=1-A(y)$。
+偶字母下 $g^{-1}$ 作用于深变量 $x_{\sigma(t),s}$
+为 $x_{\sigma(t),s}-\sum_{\sigma(t')=\sigma(t)}
+\iota_s(y_{t'})x_{\rho(t'),s}$；
+奇字母用 $((g^{-1})^{-1})^T=1+A^T$，
+深变量 $x_{a,s}$ 变成
+$x_{a,s}+\sum_{\rho(t)=a}\iota_s(y_t)x_{\sigma(t),s}$。
+两式在系数域中均为 $X_v-z_v(y)$，
+非深变量不变。源的 $F$ 对所有框架的深度条件
+保证 $gF$ 的每个非零单项式深变量总次数至少 $\tau$。
+由 $F=g^{-1}(gF)$，$\widetilde P_F$ 属于
+点 $z(y)$ 的极大理想的 $\tau$ 次幂。
+对每个 $y$ 同时成立。
+
+此前已核对点数为 $\prod_v\kappa_v$。
+应用引理 \ref{core:compact-vanishing}，
+$\widetilde P_F$ 有成本至少 $\tau$ 的非零项；
+非深形式变量不出现，故该成本只计深变量。
+非零系数由原 $F$ 中至少一个同深指数的非零项
+供给，其实际深成本相同。
+于是高成本单项式定理及
+\texttt{sum\_finrank\_deepForms\_le} 的必要链
+现均有纸面证明。$r=0$ 不在实际 HeckeSizes
+的 $0<r$ 应用中，本稿不扩张该退化情形。
+剩余 II 为另一侧 excess 锥体积、近似投影和
+局部除性/标记移动，不能以本引理取代它们。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
