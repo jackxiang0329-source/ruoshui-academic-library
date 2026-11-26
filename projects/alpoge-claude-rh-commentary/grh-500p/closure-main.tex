@@ -11101,18 +11101,77 @@ Euler 乘积，不能借用 GRH。
 因对每个严格大于实际曲面积分的
 $c$ 都成立，取下确界即可移除 $c$ 的余量，
 不假设存在达到下确界的截断。
-源还消费 \texttt{md\_evalPlaces\_rpow\_half}
-及 \texttt{siegelConst} 的全局体积公式，
-将 $|D_E|^{1/4}$、$V^k$、
-$\mathrm{md}(\pi)$ 与 $\alpha_v^{k-1}$
-转为 $|\mathrm{Classes}|\mathrm{siegelConst}
-\prod_v(|t|_v^2-N^2)^{k-1}$；
-需要核对源 class sum 权重和这一正规化，
-本节不擅自将其标记为独立闭合。
-由此已经展开此前相干包证明所需
-Siegel 局部质量的有限 Fourier 核心；
-仍待局部 disintegration、Weil 模型
-及全局测度归一化的精确核验。
+下面核对最后两个常数，而不再将其留作
+未说明的尺度吸收。
+设 $d=[E:\mathbb Q]=2f$。
+有限指数的 $\mathcal O$ 理想与
+$\mathcal O_E$ 非零整理想对应且保持指数：
+对指数 $a$ 的理想，$a\mathcal O\subset I$，
+利用 $\mathcal O_E/a\mathcal O_E
+\simeq\mathcal O/a\mathcal O$ 收缩并扩张；
+反方向对任一非零整理想同理。
+由绝对收敛域的 Dedekind zeta Euler 乘积，
+每个有理素数上至多 $d$ 个素理想，
+各剩余次数至少1，故对实 $\mu>1$，
+$\zeta_{\mathcal O}(\mu)\le\zeta(\mu)^d$。
+对 $\mu\ge3$，
+\[
+ \log\zeta(\mu)\le \sum_{j\ge2}j^{-\mu}
+ \le2^{-\mu}+\frac{2^{1-\mu}}{\mu-1}
+ \le2^{1-\mu}.
+\]
+若 $a d\le2^v$ 且 $\mu=u+v+4$，
+则 $\log(\zeta_{\mathcal O}(\mu)^a)
+\le 2^{-u-3}\le\log(1+2^{-u})$，
+末式由 $\log(1+t)\ge t/(1+t)$
+于 $t=2^{-u}\le1$ 得到。
+因此可直接使用
+$\zeta_{\mathcal O}(\mu)^a\le1+2^{-u}$。
+源取 $a=n,u=n,v=2\varrho$，
+因为 \texttt{degree\_le} 给 $nd\le2^{2\varrho}$；
+$\mu=n+2\varrho+4=3n+2$。
+由 $\varrho\_le\_k$ 的
+$k\ge2000n$ 得 $2(\mu+1)\le k$，
+由 $a=n\ge1$ 得
+$\zeta_{\mathcal O}(\mu)\le1+2^{-n}$。
+这里 $a$ 是 zeta 幂的参数，
+并非上一段理想指数；无须任何临界带信息。
+
+源 \texttt{LatticeChart.classSum\_eq\_sum}
+由 \texttt{aut\_columnLevel} 给每个
+相关类的稳定子阶恰为1。
+所以实际列水平下加权 class sum
+等于无权类和，$\mathcal C(1)=|\mathrm{Classes}|$。
+此处明确消费稳定子平凡性，
+一般水平下并无此等式。
+又 $\pi\bar\pi=N$ 且有限处集共轭稳定，
+局部 modulus 在共轭下不变，故
+$\mathrm{md}(\pi)^2=\mathrm{md}(N)$。
+由于 $N,N^{-1}$ 在 $T$ 外整，
+积公式给 $\mathrm{md}(N)=N^{-2f}$，
+于是 $\mathrm{md}(\pi)=N^{-f}$。
+代入 $\alpha_v=(|t|_v^2-N^2)/N$，
+总常数化为
+\[
+\begin{aligned}
+ &|D_E|^{1/4}V^k\mathrm{md}(\pi)
+             \prod_v\frac{\pi_{\rm circ}^k\alpha_v^{k-1}}{(k-1)!}\\
+ &=|D_E|^{1/4}V^k
+  \left(\frac{\pi_{\rm circ}^k}{(k-1)!N^k}\right)^f
+                         \prod_v(|t|_v^2-N^2)^{k-1}\\
+ &=\mathrm{siegelConst}\prod_v(|t|_v^2-N^2)^{k-1}.
+\end{aligned}
+\]
+用 $\pi_{\rm circ}$ 区分圆周率与有限
+idele $\pi$。这给精简版 \texttt{Setup.siegelConst}
+的定义，不需另改 Haar 体积。
+故在上面实际局部 disintegration、
+Weil 向量实现和基本域归一化前件成立时，
+得到源二次曲面包界的准确常数
+$(1+b^{-6})|\mathrm{Classes}|\mathrm{siegelConst}$。
+本节完成有限 Fourier 核心、zeta 预算和
+末端常数代数，仍不将未核验的局部前件
+标记为独立闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
