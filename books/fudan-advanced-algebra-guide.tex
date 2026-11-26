@@ -1,7 +1,8 @@
 % !TeX program = xelatex
 % 谢启鸿、姚慕生《高等代数（第四版）》学习指导书，复旦大学出版社，2022。
 % 2026-11-26：PDF第11--22页（印刷第1--12页），§1.1、§1.2与§1.3例1.8--1.12。
-% 下一批：印刷第13页（PDF第23页），续§1.3。
+% 2026-11-26：核对印刷第13--19页，§1.3于第12页结束；续录§1.4例1.13--1.19。
+% 下一批：印刷第19页（PDF第29页）例1.20。
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb}
 \title{高等代数（第四版）学习指导书}
@@ -12,7 +13,7 @@
 \begin{titlepage}\centering\vspace*{0.25\textheight}{\Huge 高等代数（第四版）\par}\bigskip{\Large 学习指导书\par}\bigskip 原编著：谢启鸿、姚慕生\end{titlepage}
 \tableofcontents
 \chapter*{整理说明}
-依据上传扫描原件重排公式及例题，叙述和解法适度精简，保留原例题号。首批覆盖印刷第1--12页，不是全文逐字转录；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
+依据上传扫描原件重排公式及例题，叙述和解法适度精简，保留原例题号。当前完整例题覆盖印刷第1--18页及第19页例1.19，不是全文逐字转录；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
 \chapter{行列式}
 \section{基本概念}
 \subsection{行列式的定义}
@@ -153,5 +154,147 @@ D=-\frac{n(n+1)}2(-n)^{n-2}
 =(-1)^{n-1}\frac{n+1}{2}n^{n-1}.
 \]
 $n=1$ 时同样成立。
-% §1.3尚未完整录入，下一次从印刷第13页继续。
+
+% 原件印刷第13--19页（PDF第23--29页），例1.13--1.19完整；例1.20跨页，留待下轮。
+\section{递推法与数学归纳法}
+递推法的关键是比较原行列式和降阶行列式，建立递推关系。为统一边界情形，规定零阶行列式等于1。
+\ex{1.13（三对角行列式）} 求递推关系
+\[
+D_n=\begin{vmatrix}
+a_1&b_1&0&\cdots&0\\
+c_1&a_2&b_2&\ddots&\vdots\\
+0&c_2&a_3&\ddots&0\\
+\vdots&\ddots&\ddots&\ddots&b_{n-1}\\
+0&\cdots&0&c_{n-1}&a_n
+\end{vmatrix}.
+\]
+\textbf{解：} 按末行展开，第一项为 $a_nD_{n-1}$，另一项再按末列展开，得
+\[
+D_n=a_nD_{n-1}-b_{n-1}c_{n-1}D_{n-2},\quad n\ge2,
+\quad D_0=1,\ D_1=a_1.
+\]
+若 $a_i=1,\ b_i=1,\ c_i=-1$，则 $D_n=D_{n-1}+D_{n-2}$，且 $D_0=D_1=1$，得到Fibonacci数列。
+\ex{1.14} 计算主对角元为 $a$、上邻对角元为 $b$、下邻对角元为 $c$ 的三对角行列式 $D_n$（$bc\ne0$）。
+\par\textbf{解：} 由例1.13，
+$D_n=aD_{n-1}-bcD_{n-2}$，$D_0=1,D_1=a$。
+设 $\alpha,\beta$ 是 $t^2-at+bc=0$ 的两根，则
+\[
+D_n-\alpha D_{n-1}=\beta(D_{n-1}-\alpha D_{n-2}),
+\quad
+D_n-\beta D_{n-1}=\alpha(D_{n-1}-\beta D_{n-2}).
+\]
+结合初值递推得 $D_n-\alpha D_{n-1}=\beta^n$，
+$D_n-\beta D_{n-1}=\alpha^n$。所以
+\[
+D_n=\begin{cases}
+\dfrac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta},&a^2\ne4bc,\\[5pt]
+(n+1)(a/2)^n,&a^2=4bc.
+\end{cases}
+\]
+重根情形可由递推归纳或有限和 $\sum_{j=0}^n\alpha^{n-j}\beta^j$ 得到。
+\ex{1.15} 证明 $n$ 阶三对角行列式
+\[
+\begin{vmatrix}
+\cos x&1&0&\cdots&0\\
+1&2\cos x&1&\ddots&\vdots\\
+0&1&2\cos x&\ddots&0\\
+\vdots&\ddots&\ddots&\ddots&1\\
+0&\cdots&0&1&2\cos x
+\end{vmatrix}=\cos(nx).
+\]
+\textbf{证明：} 记例1.14在 $a=2\cos x,b=c=1$ 时的行列式为 $D_n$。原式仅首个主对角元改变，故等于 $D_n-\cos xD_{n-1}$。若 $\sin x\ne0$，则两根为 $\cos x\pm i\sin x$，由例1.14得
+\[
+D_n=\frac{\sin((n+1)x)}{\sin x},\quad
+D_n-\cos xD_{n-1}=\cos(nx).
+\]
+若 $x=k\pi$，重根为 $(-1)^k$，代入重根公式同样得到 $\cos(nx)$。
+\ex{1.16} 计算 $D_n=\det(d_{ij})$，其中
+\[
+d_{ij}=\begin{cases}x_i&i=j,\\y&i<j,\\z&i>j.\end{cases}
+\]
+\textbf{解：} 拆分末列为所有元素均为 $y$ 的列与仅末元素为 $x_n-y$ 的列。前一行列式的前 $n-1$ 行分别减去末行，成为上三角形，故
+\[
+D_n=(x_n-y)D_{n-1}+y\prod_{i=1}^{n-1}(x_i-z).
+\]
+转置后交换 $y,z$，还得到
+\[
+D_n=(x_n-z)D_{n-1}+z\prod_{i=1}^{n-1}(x_i-y).
+\]
+相减可解出 $D_{n-1}$，并结合递推或直接归纳得（$y\ne z$）
+\[
+D_n=\frac{z\prod_{i=1}^n(x_i-y)-y\prod_{i=1}^n(x_i-z)}{z-y}.
+\]
+当 $y=z$ 时，递推或取多项式极限得到
+\[
+D_n=\prod_{i=1}^n(x_i-y)+y\sum_{i=1}^n\prod_{j\ne i}(x_j-y).
+\]
+\ex{1.17} 计算
+\[
+D_n=\begin{vmatrix}
+1-a_1&a_2&0&\cdots&0\\
+-1&1-a_2&a_3&\ddots&\vdots\\
+0&-1&1-a_3&\ddots&0\\
+\vdots&\ddots&\ddots&\ddots&a_n\\
+0&\cdots&0&-1&1-a_n
+\end{vmatrix}.
+\]
+\textbf{解：} 把所有其余行加到第一行，第一行成为 $(-a_1,0,\ldots,0,1)$（$n\ge2$）。展开得
+$D_n(a_1,\ldots,a_n)=1-a_1D_{n-1}(a_2,\ldots,a_n)$，并且 $D_1=1-a_1$。逐步代入得
+\[
+D_n=1-a_1+a_1a_2-a_1a_2a_3+\cdots+(-1)^na_1\cdots a_n.
+\]
+\ex{1.18（Cauchy行列式）} 设 $a_i+b_j\ne0$（$1\le i,j\le n$），计算
+\[
+D_n=\det\left(\frac1{a_i+b_j}\right)_{i,j=1}^n.
+\]
+\textbf{解：} 对每一列 $j<n$ 减去末列，提出因子 $b_n-b_j$；每行提出 $1/(a_i+b_n)$。此时末列全为1，前 $n-1$ 列元素为 $1/(a_i+b_j)$。再将前 $n-1$ 行各减末行，展开末列，由
+\[
+\frac1{a_i+b_j}-\frac1{a_n+b_j}
+=\frac{a_n-a_i}{(a_i+b_j)(a_n+b_j)}
+\]
+可提取公因子，得到递推式
+\[
+D_n=\frac{\prod_{i=1}^{n-1}(a_n-a_i)
+\prod_{j=1}^{n-1}(b_n-b_j)}
+{\prod_{i=1}^{n}(a_i+b_n)\prod_{j=1}^{n-1}(a_n+b_j)}D_{n-1}.
+\]
+从 $D_1=1/(a_1+b_1)$ 出发，递推得
+\[
+D_n=\frac{\prod_{1\le i<j\le n}(a_j-a_i)(b_j-b_i)}
+{\prod_{i,j=1}^n(a_i+b_j)}.
+\]
+即使某些 $a_i$ 或 $b_j$ 相等，也可直接从列差、行差的因子提出过程得到结论，无须除以这些差值。
+
+\medskip
+\textbf{数学归纳法：} 已知或猜测通项时，可通过低阶验证与递推关系证明结论。
+\ex{1.19} 设
+\[
+A_n=\begin{vmatrix}
+a_0+a_1&a_1&0&\cdots&0\\
+a_1&a_1+a_2&a_2&\ddots&\vdots\\
+0&a_2&a_2+a_3&\ddots&0\\
+\vdots&\ddots&\ddots&\ddots&a_{n-1}\\
+0&\cdots&0&a_{n-1}&a_{n-1}+a_n
+\end{vmatrix}.
+\]
+证明（各 $a_i\ne0$ 时）
+\[
+A_n=a_0a_1\cdots a_n
+\left(\frac1{a_0}+\frac1{a_1}+\cdots+\frac1{a_n}\right).
+\]
+\textbf{证明：} 令 $P_k=\prod_{i=0}^k a_i$，
+$E_k=\sum_{j=0}^k\prod_{0\le i\le k,\ i\ne j}a_i$。
+$E_k=a_kE_{k-1}+P_{k-1}$，且 $E_0=1,E_1=a_0+a_1$。
+例1.13给出 $A_0=1,A_1=a_0+a_1$ 以及
+$A_n=(a_{n-1}+a_n)A_{n-1}-a_{n-1}^2A_{n-2}$。
+代入 $A_{n-1}=E_{n-1}$、$A_{n-2}=E_{n-2}$，
+\[
+A_n=a_nE_{n-1}+a_{n-1}(E_{n-1}-a_{n-1}E_{n-2})
+=a_nE_{n-1}+P_{n-1}=E_n.
+\]
+因此归纳成立；无分母表达式 $A_n=E_n$ 还适用于某些 $a_i=0$ 的情形。
+
+原件还提示：例1.15可直接由三对角递推及 $\cos(nx)=2\cos x\cos((n-1)x)-\cos((n-2)x)$ 归纳；例1.17也可利用三对角递推验证通项。
+% 下一批从印刷第19页例1.20开始（跨页证明）。
+
 \end{document}
