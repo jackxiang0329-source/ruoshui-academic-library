@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.264（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.265（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -2188,6 +2188,158 @@ Taylor--Wiles 辅助处构造、局部 crystalline
 缺陷、\texttt{exists\_length\_shaOdd\_le}
 的类群界、以及行 Selmer 长度的共同扭曲。
 不可将上述任何存在性前件作为已闭合的结论。
+
+
+\section{第九层：循环交错锥、整求值及统一长度预算（v0.265）}
+\subsection{II：循环交错锥的精确体积}
+核对 \texttt{InterlacingCone.lean} 的
+\texttt{volume\_inter\_slab\_eq\_signed\_sum}
+及 \texttt{prod\_mul\_volume\_inter\_slab}。
+固定 $P>1$、$N\ge1$、$q=P^N$，字母 $s$ 循环取值；
+每个字母有 $k$ 个实坐标。置 $\varepsilon_s=\pm1$
+为该字母的符号。对置换族 $\pi=(\pi_s)$，
+定义线性变换
+\[
+ (T_\pi\nu)_{b,s}
+ =\varepsilon_s(P\nu_{b,s+1}-\nu_{\pi_s(b),s}).
+\]
+写 $T=T_1$。slab $\Sigma_D$ 是各坐标非负且
+各字母坐标和属于 $[D_s-1,D_s]$ 的区域。
+令 $\Omega=T(\mathcal C)$，其中 $\mathcal C$
+为源 pieriCone，即对相邻 $b,b+1$，
+\[
+ \begin{cases}
+ P\nu_{b+1,s+1}\le\nu_{b,s}, &\varepsilon_s=1,\\
+ \nu_{b+1,s}\le P\nu_{b,s+1}, &\varepsilon_s=-1 .
+ \end{cases}
+\]
+\begin{lemma}[循环交错锥体积]\label{core:compact-cone}
+\[
+ \left(\prod_{j=1}^k\frac{q^j-1}{q-1}\right)
+  \operatorname{vol}(\Omega\cap\Sigma_D)
+ =\operatorname{vol}(\Sigma_D).
+\]
+\end{lemma}
+\begin{proof}
+各 $T_\pi$ 可逆：若 $T_\pi\nu=0$，
+取坐标最大绝对值即 $P\|\nu\|_\infty=\|\nu\|_\infty$，
+故 $\nu=0$。以各字母的置换重新编号，
+将连续 $N-1$ 个置换消去，最后一个为
+某个与循环乘积 $\pi_{N-1}\cdots\pi_0$
+共轭或逆的置换 $\gamma$（取决于置换作用约定）。
+逐块消去 $N-1$ 个方程，剩余方程的矩阵
+为 $P^N I-A_\gamma$，消元仅有共同非零因子，
+绝对行列式因此满足
+\[
+ |\det T_\pi|=q^k|\det(I-q^{-1}A_\gamma)|
+             =q^k\Delta_\gamma .
+\]
+直接按行块以系数 $P I$ 消元可见共同因子：
+前 $N-1$ 块给 $P^{k(N-1)}$，
+末块是 $P^{-(N-1)}(qI-A_\gamma)$，
+其行列式抵消前因子。符号矩阵行列式绝对值为1。
+$\Delta_\gamma$ 对逆及共轭不变。
+
+先忽略零测集（坐标相等及 $T_\pi\nu$ 的
+某坐标为零的有限超平面）。所有这些超平面
+非平凡；若 $k=0$，空积公式直接成立。
+在每个字母将 $\nu$ 按降序排列。
+对于严格降序 $x,y$，矩阵
+$B_{bc}={\bf1}_{y_c<x_b}$ 的行是末段的指示。
+其行长单调，行相同或零行时行列式为零；
+若 $k$ 行均不同且非零，行长必为
+$k,k-1,\ldots,1$，即上三角且对角为1。
+故行列式为1恰当两列严格交错
+$x_b>y_b>x_{b+1}$（末项只要求 $x_k>y_k$）。
+在符号为正的字母，用
+$x=P\nu_{s+1},y=\nu_s$ 排序，
+取相应指示矩阵的转置亦不改行列式；
+符号为负时交换两列。相应交错条件正是
+$T\nu>0$ 加 pieriCone。
+因此所有排序族中，满足交错条件者恰有一个或零个。
+逐字母将指示矩阵行列式展开并相乘，
+排序引入的符号每个字母出现两次而抵消，
+得到点态恒等式：左为满足交错及 slab 条件的
+排序族个数，右为
+$\sum_\pi\operatorname{sgn}(\prod_s\pi_s)
+{\bf1}_{T_\pi\nu\in\Sigma_D}$。
+slab 的坐标和条件不依赖置换，故可乘进该恒等式。
+对 $\nu$ 积分，左侧
+$(k!)^N\operatorname{vol}(\Omega\cap\Sigma_D)/|\det T|$；
+右侧由线性换元为
+$\sum_\pi\operatorname{sgn}(\prod\pi_s)
+\operatorname{vol}(\Sigma_D)/|\det T_\pi|$。
+每个循环乘积恰有 $(k!)^{N-1}$ 个置换族，
+所以
+\[
+ \operatorname{vol}(\Omega\cap\Sigma_D)
+ =\frac{\Delta_1}{k!}
+ \sum_{\gamma\in S_k}\frac{\operatorname{sgn}\gamma}{\Delta_\gamma}
+       \operatorname{vol}(\Sigma_D).
+\]
+这证明第一条源恒等式，且体积比例只依赖 $q,k$。
+
+为计算该比例，取 $N=1,P=q,\varepsilon=1$，
+$\beta=(q-1)\nu$，交错条件为
+$\beta_b\ge q\beta_{b+1}$。
+记 $d_b=(q^{b+1}-1)/(q-1)$（$0\le b<k$），
+$\beta_k=0$，线性变换
+$F(\beta)_b=d_b(\beta_b-q\beta_{b+1})$。
+其对角为 $d_b$，故行列式为 $\prod_b d_b$；
+且 $d_0=1,d_b-q d_{b-1}=1$，
+所以 $\sum F(\beta)_b=\sum\beta_b$。
+$F(\beta)\ge0$ 等价于 $\beta$ 满足交错锥及非负；
+反向由末坐标递推即得。因而 $F$ 把锥与 slab
+的交双射到整个 slab。取例如 $D=1$
+（体积严格正），换元给体积比例
+$(\prod_b d_b)^{-1}$。代入只依赖 $q,k$
+的上式，即得任意 $N,D$ 的结论，包括零体积情形。
+\end{proof}
+
+\paragraph{excess 锥的平移量与体积预算。}
+按 \texttt{Counting.lean} 设 $r=a+1$，
+$u_b=2P^{2(r-1-b)}$ 若 $b<r$，否则为0；
+$\nu_{b,s}=u_b$（偶）或 $Pu_b$（奇）。
+令 $\sigma=T\nu$，则偶字母
+$\sigma_{b,s}=(P^2-1)u_b$，奇字母为0，
+故 $0\le\sigma_{b,s}\le P^{3r}$（$P\ge5$）。
+源的 \texttt{excessWeight\_dotProduct\_permStep}
+恒等式给
+\[
+ E_{i,b,b+1}(T\nu)
+ =(1-q^{-1})((T\nu)_{v(i)}-\nu_{b,i}+\nu_{b+1,i}),
+\]
+$v(i)$ 是偶字母的 $b+1$ 或奇字母的 $b$。
+偶字母括号为 $P^2u_{b+1}-u_b$，
+奇字母为 $-P(u_b-u_{b+1})$。
+因 $u_b=P^2u_{b+1}$ 于 $b<r-1$，
+边界 $b=r-1$ 时差为 $-2$ 或 $-2P$，
+其余非正。$q\ge5$，故边界 excess 至多 $-1$。
+这就是源 \texttt{exists\_mem\_excessCone\_mem\_Icc}
+的显式向量。
+对 excess 上界 $h+N(k+1)$ 的点加上
+$\tau=(h+N(k+2))\sigma$，便进入零上界锥，
+非负性保留。每个字母的 slab 上端增加至多
+$k(h+N(k+2))P^{3r}$；源实际平移可用
+$\sum_b\sigma_{b,s}\le kP^{3r}$。
+slab 的单字母体积由单纯形截面给
+$\int_{D-1}^{D} t^{k-1}/(k-1)!\,dt$
+（负 $t$ 部取0），不超过 $D^{k-1}/(k-1)!$
+于 $D\ge0$。
+有限域全旗数为
+$\prod_{j=1}^k(q^j-1)/(q-1)$，
+因 $|\mathrm{GL}_k(\mathbb F_q)|=
+\prod_{i=0}^{k-1}(q^k-q^i)$，
+三角群大小为 $(q-1)^kq^{k(k-1)/2}$。
+故全旗倍数与引理 \ref{core:compact-cone}
+的体积因子恰相消，而非粗糙近似。
+源的数值常数 $\kappa$ 还须用真实平移和
+HeckeSizes 的更精细 $N(k+1)$ 项逐一核验；
+此处不声称最终 excess 维数界已无条件证明。
+最重要的剩余输入为
+\texttt{finrank\_excessCond\_le\_volume}：
+其 Frobenius 放大、最小权单项式与跨旗
+\texttt{root\_lemma} 的整性条件尚需闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
