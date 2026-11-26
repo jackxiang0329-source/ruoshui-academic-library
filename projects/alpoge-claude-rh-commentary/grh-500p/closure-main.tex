@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.262（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.263（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -1581,6 +1581,286 @@ crystalline 输入。这里没有证明这些深层前件。
 非负部分，其 Laplace 变换只增加一个整函数，
 留数不变，原 Taylor 与单调收敛证明仍有效。
 I、V 的纸面状态不变；II、III、IV 尚未全部闭合。
+
+
+\section{第七层：加权消失、尖锐尾部与逐块 Fitting（v0.263）}
+\subsection{II：加权消失成本定理}
+\begin{lemma}[完全交叉点集的加权消失界]\label{core:compact-vanishing}
+设 $K$ 为任意域，变量集 $I$ 有限，
+$\kappa_i\ge1$ 为整数，权重 $w_i=1/\kappa_i$。
+设有限点集 $Z\subset K^I$ 含至少 $\prod_i\kappa_i$
+个不同点。若每个 $i$ 有多项式 $g_i$，
+所有单项式成本 $\sum_j w_j\alpha_j<1$，
+且在 $Z$ 上 $x_i^{\kappa_i}=g_i(x)$，
+则每个在全部点至少 $d$ 阶消失的非零多项式
+$f$ 有成本至少 $d$ 的非零单项式。
+这里 $d$ 是非负整数，消失阶指极大理想的幂，
+不使用特征零的普通导数除以阶乘。
+\end{lemma}
+\begin{proof}
+$d=0$ 显然。令 $h_i=x_i^{\kappa_i}-g_i$，
+$\mathfrak m_z=(x_i-z_i:i\in I)$，
+$J=\bigcap_{z\in Z}\mathfrak m_z^d$。
+定义
+\[
+ B_{\alpha,\gamma}=x^\alpha\prod_i h_i^{\gamma_i},
+ \qquad 0\le\alpha_i<\kappa_i .
+\]
+先证所有多项式由这些 $B_{\alpha,\gamma}$ 张成，
+且 $x^\beta$ 的展开只用
+$\operatorname{cost}(\alpha)+|\gamma|
+ \le\operatorname{cost}(\beta)$ 的项。
+更一般地对 $x^\beta h^\eta$ 归纳其 $x^\beta$
+的成本。若某 $\beta_i\ge\kappa_i$，用
+\[
+ x^\beta h^\eta=x^{\beta-\kappa_i e_i}
+                 h^{\eta+e_i}
+   +x^{\beta-\kappa_i e_i}g_i h^\eta .
+\]
+第一项的 $x$ 部分成本下降1、总成本不变；
+后项每个单项式的 $x$ 部分及总成本严格下降。
+成本属于固定正整数分母的非负有理数，
+所以归纳终止。这也证明成本不增加。
+
+若 $|\gamma|\ge d$，因所有 $h_i$ 在 $Z$ 上消失，
+$B_{\alpha,\gamma}\in J$。
+故 $K[x]/J$ 被 $|\gamma|<d$ 的
+$B_{\alpha,\gamma}$ 的像张成。
+这些向量的数目为
+\[
+ L=\left(\prod_i\kappa_i\right)
+ \binom{|I|+d-1}{|I|}.
+\]
+不同点的极大理想及其正整数次幂两两互素，
+中国剩余定理及平移坐标的截断单项式基给
+\[
+ \dim_K K[x]/J=|Z|\binom{|I|+d-1}{|I|}\ge L .
+\]
+张成向量数至多 $L$，故恰等且这些像线性独立。
+特别地 $B_{\alpha,\gamma}$ 本身在该范围内独立。
+若 $f$ 的全部非零单项式成本小于 $d$，
+上面的成本保持展开只使用 $|\gamma|<d$，
+其在商空间中不可能为零，除非展开所有系数为零，
+即 $f=0$。这与假设矛盾。
+\end{proof}
+完整对应 \texttt{ZerosCostDegree.lean} 的
+\texttt{exists\_le\_cost\_of\_vanishing}。
+证明也表明点数前件实际强制恰有
+$\prod_i\kappa_i$ 个点，不能将其替换为仅有
+若干点的一般重数 Nullstellensatz。
+
+应用于 \texttt{DeepFormCost.lean}：
+局部 $P$ 为剩余域大小基数，非深变量成本分母1，
+深变量按行号取分母 $P$ 或 $P^{2r}$。
+将非深变量作为有理函数域中的系数。
+在前 $2r$ 行，每个字母恰有 $r$ 个深变量；
+其余 $k-2r$ 行仅偶字母深。
+故深变量分母乘积为
+\[
+ P^{Nr+(N/2)(k-2r)2r}=P^{Nr(k-2r+1)} .
+\]
+源的 $y$ 指标数为 $r(k-2r+1)$，
+剩余域大小 $P^N$，点的数目正等于上述乘积。
+这里已完成点数与成本的相容性验算。
+源尚须证 $y\mapsto z(y)$ 单射、低成本插值
+$z(y)_i^{\kappa_i}=g_i(z(y))$，以及每个点的
+实际高阶消失；它们分别由 \texttt{entry} 的
+Frobenius 三角特化、\texttt{hz} 及根群平移提供。
+本引理不证明这些具体局部前件，近似投影仍开放。
+
+\subsection{III：实际奇异 minor 尾部的常数闭合}
+使用 \texttt{CrudeBoundDefs.lean} 的
+\texttt{fixingSet}：除了 $A$ 中固定向量外，
+若 $A$ 不含全部选定处，还要求至少一个处
+的所有前导 minor 非零。否则在某个固定的
+$w\notin A$ 处必有奇异 minor。
+设 $q=q_w$、$\rho=\mathfrak s.\varrho$、
+$k=|\kappa|$。源的真实数值条件为
+$b^{10}\le q\le b^{11}$、
+$1000(2\rho+2)\le k$、$k\le b$、$b\ge1000$。
+全空间维数 $n=k+2\rho+1$，
+框架维数 $\rho+1$，非空前导 minor 的阶
+$m\le\rho+1$。两个框架矩阵取
+$A_-=\mathrm{frameImage}(1)I_m$、
+$A_+=\mathrm{frameImage}(\mathrm{splitGram})I_m$，
+其中 $I_m$ 是前 $m$ 列的包含矩阵。
+其乘积 $A_+^T s_w A_-$ 正是相应前导块；
+两个固定向量条件通过 inverse-transpose 及
+splitGram 识别为 \texttt{vectorFixer}。
+非零 $v$ 在框架坐标中的包含仍非零。
+
+对 $A$ 作逆包含归纳。设反证假设 $S>K_A$。
+对每个新处固定向量的权 $\Theta$ 乘其稳定子
+指示函数，仍正型且满足能量支配，故归纳于
+$A\cup\{w\}$ 给权和至多
+$b^{-6k}K_A<b^{-6k}S$。
+由已证明的引理 \ref{core:compact-fourier}，
+每个阶数 $m$ 的奇异 minor 权和至多
+\[
+ q^{-1}(2S+q^{m+n/2}b^{-6k}S).
+\]
+现在
+$11(m+n/2)\le11(k/2+2\rho+3/2)\le6k$
+（由 $1000(2\rho+2)\le k$），
+所以 $q^{m+n/2}\le b^{6k}$，
+每阶权和不超过 $3S/q$。
+所有可能阶数最多 $\rho+1$，故尾部不超过
+\[
+ \frac{3(\rho+1)}q S\le\frac{3b}{b^{10}}S
+ \le b^{-4}S .
+\]
+若 $A$ 为全集，尾部为零。
+因而一旦 \texttt{energy\_fixingSet\_le} 给
+$(1-b^{-4})K_A$，引理 \ref{core:compact-absorb}
+完成 \texttt{sum\_le\_of\_positive\_type}。
+此处不是预设待证的同一集合权和；
+新处固定后严格扩大 $A$，所以无循环。
+
+\paragraph{实际 CrudeEnergy 尾项的共同预算。}
+记 $f$ 为无限处数，$a=|A|\le f$，
+$\tau=b^{kf/4}$，$D_A=\mathcal M b^{-6ka}$。
+源有 $\tau^{44}\mathcal E_1\le\mathcal M$，
+其中 $\mathcal E_1=\mathrm{besselEnergy}$。
+于是
+\[
+ \tau^{20}\mathcal E_1
+ \le\tau^{-24}\mathcal M=b^{-6kf}\mathcal M
+ \le D_A,\qquad \mathcal E_1\le D_A .
+\]
+取 \texttt{energy\_le\_of\_linkEnergy\_le}
+中的 $C=D_A$，固定处的范数乘积
+$X=q^a\ge b^{10a}$。
+该调用的 link 集合在 $A$ 非全集时为全集；
+仅当 $A$ 为全集才遗漏 link，此时 $a=f$，
+\[
+ \tau^{12}\mathcal M/X^k
+ \le b^{3kf-10kf}\mathcal M
+ \le D_A .
+\]
+故三个真实尾项预算同时成立，非仅条件性假设。
+若实际相干 link 主项 $w\le(1+u)D_A$，
+$u=b^{-4}$，则源 CrudeEnergy 界给
+$(1+u)^2w+u^3D_A\le(1-u)(1+9u)D_A$，
+由 $u\le10^{-12}$ 的初等算术成立。
+剩余主要输入精确缩为
+\texttt{energy\_le\_of\_linkEnergy\_le} 本身的
+判别式分类及其局部估计，以及相干 link 主项
+的 sieve/topKernel 和 packet/mass 归一化。
+不能把上面的常数验算当作该分析主项的证明。
+
+\subsection{IV：矩阵代数商的分块行列式预算}
+\begin{lemma}[分块 Fitting 长度界]\label{core:compact-block-fitting}
+设 $O$ 为 DVR，$A$ 为 $O$ 代数，
+$\psi:A\to M_d(O)$ 满射，$N\subset A^j$
+为左子模。设 $p\ne0$、$b<v(p)$。
+若所有被 $N$ 经 $\psi$ 杀掉的
+$w\in((O/p)^d)^j$ 构成的模长度至多 $b$，
+则有 $j$ 阶矩阵 $B$ 各行属于 $N$，
+且展平矩阵 $\psi(B)$ 的行列式赋值至多 $b$。
+\end{lemma}
+\begin{proof}
+令 $L\subset O^{jd}$ 为所有
+$(\psi(t_1),\ldots,\psi(t_j))$ 的各行所张成的
+行模，$t\in N$。满射性及左子模性质保证任意
+有限个行的整线性组合可实现为一个这样的矩阵
+的指定行：分别左乘矩阵单位并求和。
+故若选 $jd$ 个行向量于 $L$，能每 $d$ 行装成
+一个来自 $N$ 的块行。
+
+设 $L$ 的 Smith 因子为 $\varpi^{a_i}$，
+零因子记 $a_i=\infty$。模 $p$ 的共同零空间
+长度为 $\sum_i\min(a_i,v(p))$，
+因为可在 Smith 基下逐坐标计算。
+它至多 $b<v(p)$，所以所有 $a_i$ 有限且
+$a_i<v(p)$，从而 $\sum_i a_i\le b$。
+取 $L$ 的 Smith 基（$jd$ 个实际整行），
+按上述矩阵单位方法每 $d$ 行装为来自 $N$
+的一个块行，即得 $B$，其行列式赋值为
+$\sum_i a_i$。没有将模 $p$ 的行列式先除以 $p$。
+\end{proof}
+完整对应 \texttt{BlockFittingBound.lean} 的
+\texttt{exists\_rows\_addVal\_det\_le}。
+在 Ribet 应用，目标行的跨度保证 $\psi$ 满射；
+Selmer 截断 $b_0<v(p_0)$ 排除零 Smith 因子，
+所以前轮 $b_0$ 的 Cramer 预算来自该真实引理。
+实际共同零空间的 Selmer 长度界仍需证明。
+
+\subsection{IV：逐 tie 的 Fitting 构造}
+记 $R=O[X_j:j\in J]$，$N\subset R^d$，
+$\Phi:O^n\to R^d$、$z_g\in O^n$，
+$p\Phi(O^n)\subset N$。记 $D_K$ 为前轮
+\texttt{formsMod}，$F(K)$ 为零阶 Fitting 理想。
+假设源 \texttt{HasTriangleCost} 对 $D_N$ 成立，
+检测集合 $L$ 使零于 $L$ 的函数满足逐 tie 条件，
+且相对长度预算之和不超过 $b$。
+以下保留 \texttt{exists\_mem\_fittingIdeal\_block}
+的其他前件：
+$\Phi(z_g)-e_g\in N$ 对检测基指标 $g$；
+$\Phi(z_{\tau_{j,\pm}})-X_j\Phi(z_{\phi_{j,\pm}})
+ \in N$；并且每个 $j\in I$ 前的不属于 $I$
+的指标 $i$ 有 $X_i R^d\subset N$（或实际源所需
+的 $X_i\Phi(O^n)\subset N$ 即足够）。
+此处 $I$ 是当前字符块的 tie 指标。
+
+第一步，令 $V_L$ 为在 $L$ 上为零的函数子模，
+用引理 \ref{core:compact-fitting} 扩张到 $K_1$，
+代价 $c_1$ 满足
+$v(c_1)\le\operatorname{length}(D_N/(D_N\cap V_L))$。
+因所有 $\Psi\circ z\in V_L$ 均杀掉 $z_g$（$g\in L$），
+得 $\Phi(z_g)\in K_1$，故 $D_{K_1}$ 零于 $L$。
+
+第二步，按 $I$ 的严格顺序加入
+$w_j=\Phi(z_{\phi_{j,+}}-z_{\phi_{j,-}})$。
+设已经加入较早的 $w_i$，当前模为 $K$。
+所有兼容对偶函数 $c\in D_K$ 既零于 $L$，
+又在较早的 $\phi$ 对（属于 $I$）取相等值。
+由原 tie 关系，较早的 $\tau$ 对取相等值：
+对属于 $I$ 的 $i$，其差向量等于 $X_iw_i$ 模 $N$；
+对不属于 $I$ 的 $i$，$X_i\Phi(O^n)\subset N$。
+故 \texttt{HasTriangleCost} 给
+$C(c(\tau_{j,+})-c(\tau_{j,-}))=0$。
+DVR 对偶分离性推出
+$C\Phi(z_{\tau_{j,+}}-z_{\tau_{j,-}})\in K$，
+也就是 $CX_j w_j\in K$。
+将 $w_j$ 加入 $K$，每个新行列式乘 $CX_j$
+即落入旧 Fitting 理想（多线性，两个同一
+新增向量的项为零）。逐次相乘得到 $K_2$，
+\[
+ C^{|I|}\prod_{j\in I}X_j\,F(K_2)\subset F(K_1).
+\]
+这给 \texttt{fittingIdeal.triangle} 的具体应用，
+并不假定全部 tie 关系一开始就同时成立。
+
+第三步，令 $\mathfrak x=(X_j:j\in J)$，
+$K_3=K_2+\mathfrak x R^d$。
+其对偶函数既零于 $L$，也零于全部 $\tau$，
+并在 $I$ 的 $\phi$ 对取相等值。
+因此 \texttt{HasTriangleCost} 的第二条给
+\[
+ v(c_1)+\operatorname{length}
+ (D_{K_3}/(D_{K_3}\cap V_C))\le b,
+\]
+$V_C$ 为被 $C$ 杀掉的函数子模。
+再次应用 Fitting 代价引理得 $K_4\supset K_3$，
+$c_2F(K_4)\subset F(K_3)$，$v(c_1c_2)\le b$。
+所有 $\Psi\circ z\in V_C$ 均杀掉 $Cz_g$，
+所以 $C\Phi(z_g)\in K_4$，进而 $Ce_g\in K_4$。
+故 $C^d\in F(K_4)$，$c_2C^d\in F(K_3)$。
+Fitting 理想在 $X=0$ 的像只由 $K_2$ 的行
+贡献，因为新增的 $\mathfrak x$ 行取值为零。
+因此存在 $H\in F(K_2)$ 且 $H(0)=c_2C^d$。
+结合前两步，令 $G=c_1 C^{|I|}H$，
+则
+\[
+ G\prod_{j\in I}X_j\in F(N),\qquad
+ v(G(0))\le b+(|I|+d)v(C).
+\]
+这完整给出源
+\texttt{exists\_mem\_fittingIdeal\_block}
+在实际多项式环上的纸面证明（$d=|S|$）。
+所需的 \texttt{HasTriangleCost} 本身仍是
+关于具体 Galois cocycle 的开放供给，不从
+Fitting 结论反推其成立。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
