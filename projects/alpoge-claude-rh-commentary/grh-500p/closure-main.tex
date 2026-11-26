@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.280（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.281（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -8588,6 +8588,441 @@ $3rB_0+10m x^{999}+6kB_0\le k\log b\,B_0$
 实际 Hecke 比值供给、比较形式的深层积分及
 分母预算仍是必要开放项，且尺度不等式须
 按源数据逐项独立验收。
+
+\section{第二十五层：局部一阶变形与多素处顶系数消元（v0.281）}
+\subsection{IV：辅助水平有限群迹的整化}
+核对 \texttt{Lib/LocalGL/TaylorWiles/AuxPlaceOperators.lean}
+的 \texttt{exists\_higman\_operator}。
+设 $\Delta$ 嵌入辅助水平的有限剩余群乘积，
+$\rho$ 是其对形式的作用；源水平的类稳定子阶
+均整除正整数 $c_{\rm lev}$。
+在深水平的有限类集合 $X$ 上，$\Delta$ 作用
+由该剩余群的提升给出。对于每个 $\Delta$
+轨道选代表 $x_0$，设 $h_0=|\Delta_{x_0}|$。
+由源类稳定子与剩余约化的比较，$h_0\mid c_{\rm lev}$：
+稳定子可由上层类稳定子在剩余群中的像描述，
+嵌入假设保证其阶整除该类稳定子的阶；
+源使用 \texttt{card\_comap\_dvd\_of\_injective}
+与 \texttt{card\_map\_dvd} 完成这一比较。
+令整数权 $w(x_0)=c_{\rm lev}/h_0$，
+在同轨道其余点取零。则对每个 $x\in X$，
+\[
+ \sum_{g\in\Delta}w(gx)=c_{\rm lev},
+\]
+因为恰有 $h_0$ 个元素把 $x$ 送到代表。
+令 $\Psi$ 为逐类乘以 $w$ 的算子。
+它保持格子，不要求稳定子阶在 $\ell$ 进整环
+中为单位；只使用上述整数整除。
+源 $X$ 用双陪集描述，权由有限群轨道代表拉回，
+对深水平及旧水平之外的相关不变性由其
+\texttt{reduceFamily} 与 \texttt{componentOn}
+的相容性保证。于是
+\[
+ \sum_{g\in\Delta}\rho(g)^{-1}\Psi\rho(g)
+                                      =c_{\rm lev}\,1 .
+\]
+这不是假设辅助群作用自由，而是带稳定子损失
+的 Higman 迹整化，适用于源两处调用：
+整辅助剩余群及单处直线稳定子。
+在本节将 $c_{\rm lev}$ 保持为基水平自身常数；
+最终 \texttt{denominatorLe\_rowBudget} 另核对
+它与 \texttt{chosenGroupOrder} 的关系。
+
+\subsection{IV：直线稳定子的对数与转移}
+核对 \texttt{New/Patching/OnePrime.lean}
+的 \texttt{exists\_line\_stabilizer\_log}。
+记 $q$ 为辅助处剩余域大小，
+$m=\ell^\nu\mid q-1$，$n\ge1$ 为列秩，
+$\Gamma=\operatorname{GL}_n(\mathbb F_q)$，
+$H$ 为第一坐标直线稳定子。
+固定 $\mathbb F_q^\times$ 的生成元 $u$，
+令 $\lambda(u^j)=j\bmod m$。
+定义 $a:H\to\mathbb Z/m$ 为
+$a(h)=\lambda(h_{11})$；因第一直线稳定，
+$(hh')_{11}=h_{11}h'_{11}$，故为同态。
+上层 block parahoric 是 $H$ 的逆像，
+pro-$p$ Iwahori 的第一对角元与行列式约化均为1，
+故该对数在其上为零。
+
+令 $\widetilde a:\Gamma\to\mathbb Z/m$ 为
+群转移后与 $a$ 的复合。它是同态，
+且通过行列式分解。确切地，$n\ge2$ 时
+$\operatorname{SL}_n(\mathbb F_q)$ 由初等转置生成，
+每个初等转置具有剩余特征 $p$ 的阶，
+而 $m\mid q-1$ 素于 $p$，故被 $\widetilde a$ 杀。
+$n=1$ 时结论直接成立。这避免在小有限域
+错误使用一般线性群的抽象交换化公式。
+取 $\gamma=\operatorname{diag}(u,1,\ldots,1)$。
+标量 $u1_n$ 在 $\Gamma$ 中中心，转移公式给
+$\widetilde a(u1_n)=[\Gamma:H]$ 于 $\mathbb Z/m$。
+另一方面通过行列式知
+$\widetilde a(u1_n)=n\widetilde a(\gamma)$。
+而
+$[\Gamma:H]=1+q+\cdots+q^{n-1}\equiv n\bmod m$，
+乘 $(n-1)!$ 得
+\[
+ n!\,\widetilde a(\gamma)=n!\quad\text{于 }\mathbb Z/m .
+\]
+不需要从 $n\widetilde a(\gamma)=n$ 除以 $n$，
+这正是源保留阶乘损失的原因。
+
+\subsection{IV：单素处抽象一阶变形}
+继续核对 \texttt{one\_prime\_first\_order}。
+令 $R$ 为整算子环，$\sigma:R\to\bar R$
+为模 $m$ 的算子表示（$m1_{\bar R}=0$），
+$\rho:\Gamma\to R^\times$。
+设 $B$ 为整数权函数
+$\mathbb Z/m\to\mathbb Z$ 的加法算子映射，
+满足 $B(f)\rho(h)=B(f(\cdot-a(h)))$。
+设 $L$ 为右 $\Gamma$ 不变算子，
+$LB(1)=0$；且 $\rho(h)B(1)=B(1)$。
+以 $c_0$ 表示此处 Higman 迹整化常数，
+$\sum_{h\in H}\rho(h)^{-1}\Psi\rho(h)=c_0$。
+源还要求 $|\Gamma|$ 在原算子环 $R$ 上
+乘法单射；只在原环使用，不在模 $m$ 环消去。
+令 $v(x)$ 为 $\mathbb Z/m$ 的整数代表函数，
+源取最小绝对值代表；以下模 $m$ 计算
+仅用 $v(x)\equiv x$。
+取左陪集代表 $s_\eta$，置
+\[
+ T_0=\sum_\eta\rho(s_\eta),\quad
+ U_0=\sum_\eta\rho(s_\eta^{-1}),\quad
+ N=\sum_{g\in\Gamma}\rho(g),\quad
+ F=T_0B(-v)U_0 .
+\]
+局部算子子环含这些 $\rho$ 和 $B$，故含 $F$。
+写 $g s_\eta=s_{g\eta}h(g,\eta)$，
+$h(g,\eta)\in H$。
+Higman 恒等式与 $H$ 对 $B(1)$ 的不变性给
+\[
+ N\Psi B(1)=c_0 T_0 B(1).
+\]
+左乘 $L$，由 $L N=|\Gamma| L$、$LT_0B(1)=0$
+和原环中的乘法单射，得 $L\Psi B(1)=0$。
+定义
+\[
+ Z_g=\Psi B(1)\sum_\eta
+                 v(a(h(g,\eta)))\rho(s_\eta^{-1}).
+\]
+所以 $LZ_g=0$。
+对 $F\rho(g)$ 按陪集换元，
+$U_0\rho(g)=\sum_\eta \rho(h(g,\eta)s_\eta^{-1})$。
+用 $B$ 的平移性质及
+$-v(x-a(h))\equiv-v(x)+v(a(h))\pmod m$，
+得到
+\[
+ \sigma(c_0 F(\rho(g)-1))=\sigma(NZ_g).
+\]
+这就是源 \texttt{one\_prime\_first\_order}
+的第一组算子关系，$Z_g$ 的零条件在原环成立。
+
+第二组关系需两条明确的加权恒等式。
+记 $W_H(f)=\sum_{h\in H}f(a(h))\rho(h)$，
+$W_\Gamma(f)=\sum_{g\in\Gamma}
+f(\widetilde a(g))\rho(g)$。
+若 $t,t',r$ 为原环中与相关局部算子交换的
+Hecke 数据（对 $r$ 不需额外交换假设），
+源假设对所有权函数 $f$：
+\[
+ B(f(\cdot-k)-f)t=W_H(f(\cdot-k)-f)t',
+ \qquad
+ W_\Gamma(f)t'=(\rho(\gamma)-1)W_\Gamma(f)r ,
+\]
+其中 $k=n!$。
+转移权恒等式在模 $m$ 下给
+\[
+ \sigma(T_0W_H(v)U_0)=\sigma(W_\Gamma(v)).
+\]
+证明：对任意 $g$，左侧的系数为
+$\sum_\eta v(a(h(g,\eta)))$，
+模 $m$ 正是转移定义 $\widetilde a(g)$；
+有限和逐项权同余可经 $\sigma$ 传递。
+取 $f(x)=-v(x)(v(x)+k)$，
+则 $f(x-k)-f(x)\equiv2k v(x)\bmod m$。
+故用第一加权恒等式及 $t,t'$ 的交换性，
+\[
+ 2k\,\sigma(Ft)=-2k\,\sigma(W_\Gamma(v)t').
+\]
+再用第二恒等式及权平移，
+$(\rho(\gamma)-1)W_\Gamma(2kv)
+\equiv -2k N$ 在模 $m$ 成立，
+因为 $k\widetilde a(\gamma)=k$。
+因此
+\[
+ 2k\,\sigma(Ft)=2k\,\sigma(Nr).
+\]
+没有在 $\bar R$ 中除以 $2k$；正是这项损失
+在最终 $\ell^\nu$ 选取中吸收。
+此节完全展开源抽象环消元，实际局部 Hecke
+恒等式须由下一节的算子供给。
+
+\subsection{IV：实际单处 tie 的输入及符号}
+核对 \texttt{OnePrimeTie.lean} 的
+\texttt{BaseLevel.exists\_tie}。
+源以 $N_x(g)=a(g)x.\mathrm{galRep}(g)$
+为归一化表示（这里 $a(g)$ 是归一化字符，
+与上节直线稳定子对数不是同一符号），
+且 $a(\tau_j)=1$。
+设 $e_j$ 是 Hecke 根串外剩余因子，
+$t$ 是非零根串长度。用源精确定义
+\texttt{HasRootString}，若 $P_x$ 为
+局部 Hecke 多项式、$d=a(\phi_j)$，则
+\[
+ P_x(d^{-1}X)=
+       \prod_{i=0}^{t-1}(X-q^i)\,S_x(X),
+                   \qquad S_x\mid e_j .
+\]
+不是任意 Satake 归一化下直接陈述
+$P_x$ 的根为 $1,q,\ldots,q^{t-1}$。
+取 $p(X)=(X-q^{t-1})e_j(X)$，
+$G(X)=p(dX)$。
+记 $U$ 为 $\operatorname{diag}(\varpi,1,\ldots,1)$
+的 pro-$p$ Iwahori Hecke 算子。
+源以直线稳定子加权和的像在 pro-$p$
+Iwahori 不变空间中这一事实，将
+$B(f)$ 实现为 $G(U)W_H(f)$。
+其整算子提升由 \texttt{exists\_localOps\_aeval\_hecke}
+供给，而不是把 $U$ 直接当作全水平端同态。
+$B(f)$ 满足前节平移性质。
+当 $f=1$ 时 $H$ 左不变性来自该局部算子
+在平凡直线字符空间上保持相应 parahoric 级别；
+源 \texttt{aeval\_apply\_smul\_mem\_of\_le\_comap}
+给出这一点。
+
+令 $\mathcal H(s)$ 为 Hecke 函数 $s$ 的
+对角作用，$T$ 为筛选因子，
+$\mathcal N$ 为全体辅助剩余群求和。
+取前节 $L=\mathcal H(T)\mathcal N$。
+则 $L$ 右剩余群不变。
+要证 $LB(1)=0$，把其像分解为旧水平本征系统：
+因 $\mathcal N$ 的像固定于剩余群，
+它在旧水平；与 $T$ 对角作用交换。
+在 $T(x)\ne0$ 的旧本征系统，
+源 \texttt{chain\_lemma} 第二结论给
+本征向量与 $G(U)$ 在 pro-$p$ Iwahori
+不变向量上的像正交。
+所以 $LB(1)=0$。
+这里实际消费的是链引理的正交结论，
+不仅是 Tadić 的根串分类或根模下界。
+
+对任意 Galois 元素 $g$，定义 Hecke 函数
+\[
+ R_j(g)(x)=\operatorname{tr}((N_x(\tau_j)-1)N_x(g)),
+\quad
+ S_j(g)(x)=\operatorname{tr}((N_x(\phi_j)-1)
+                       e_j(N_x(\phi_j))N_x(g)).
+\]
+源 \texttt{traceElem} 的可用性由
+\texttt{charpoly\_mem\_heckeAlgebra} 给出：
+迹为特征多项式的倒数第二系数之负，
+有限乘积 $N_x(h)^kN_x(g)=N_x(h^kg)$
+恢复多项式迹；特征系数属于闭 Hecke 代数，
+其证明消费 Chebotarev 稠密 Frobenius
+及局部全局相容性。
+对直线稳定子字符分量，有限加法字符
+构成复函数空间的一组基。
+加权差 $f(\cdot-k)-f$ 只保留
+$\psi(k)\ne1$ 的分量；源
+\texttt{hecke\_eq\_frob\_on\_parahoricEigenspace}
+恰要求 $\psi(u)^{n!}\ne1$。
+在这些分量上，归一化后 $G(U)$ 可替为
+$p(N_x(\phi_j))$ 的迹乘子。
+另一加权恒等式由
+\texttt{galRep\_of\_parahoric\_type}
+在行列式字符分量上给出：
+惯性作用为相应 diamond 字符，
+取逆或转移须与前节的 $a,\widetilde a$ 同向。
+此处保留这两个实际局部全局定理作为输入，
+不以一般局部互反律直接替代它们。
+取平凡权 $1$ 时，
+$(\rho(\gamma)-1)N=0$，故 $NR_j(g)=0$
+（在实际算子作用后）。
+又 $q\equiv1\pmod{\ell^\nu}$，
+$p(N_x(\phi_j))$ 在模 $\ell^\nu$
+的算子中可改用 $(N_x(\phi_j)-1)e_j(N_x(\phi_j))$；
+这是把 $q^{t-1}$ 改为1的唯一模步骤。
+因此前节一阶变形给
+\[
+ M_j\mathcal H(R_j(g))=0,\qquad
+ 2n! F_j\mathcal H(R_j(g))=
+                2n! M_j\mathcal H(S_j(g))
+\]
+于源模 $\ell^\nu$ 商算子环中。
+另有
+$c_{\rm lev}F_j(\rho_j(h)-1)=M_jZ_{j,h}$
+以及 $\mathcal H(T)\mathcal N Z_{j,h}=0$。
+这正是下节所有递推所需的条件；
+实际链引理、局部全局相容及整算子提升
+仍须以其源证明或精确可核验文献供给。
+
+\subsection{IV：多素处递推消元}
+核对 \texttt{BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}。
+固定 $J$，$o=(1)_{j\in J}$，
+$K=|J|+1$，$\kappa=2n!$，令
+$A_0$、$T=A_0p_0(b)$ 及
+$P=c_{\rm lev}^2T$ 如 v0.280。
+不同处的算子交换且均与全局 Hecke 函数作用交换。
+在被 $\ell^\nu$ 杀的循环商模上，
+省略 $\sigma\mathcal H$ 记号，即 Hecke 函数
+在该模上的算子与原函数区别由上下文指定。
+设
+\[
+ \Theta_d=\prod_{j\in J}
+ \begin{cases}
+ F_j&d_j=0,\\
+ M_j&d_j=1,\\
+ 0&d_j>1.
+ \end{cases}
+\]
+则 $\Theta_o=\mathcal N$，若 $d\not\le o$
+则 $\Theta_d=0$。
+当 $F_jt=M_jr$ 且 $M_jt=0$，
+交换异处因子给
+$\Theta_dt=\Theta_{d+\mathbf1_j}r$：
+$d_j=0$ 用第一式，$d_j=1$ 用第二式，
+其他情况两边为零。
+
+源 \texttt{F2} 的精确命题是，对任意模向量 $z$，
+\[
+ K\le |d|+a,\quad\Theta_o Tz=0
+       \quad\Longrightarrow\quad P^a\Theta_d z=0.
+\]
+按 $a$ 归纳。$a=0$ 时 $|d|\ge K>|o|$，
+所以 $\Theta_d=0$。
+设对 $a$ 已证，考虑 $a+1$。
+令 $W=P^a\Theta_d c_{\rm lev}$。
+对单处剩余元素 $h$，使用实际 tie：
+$c_{\rm lev}F_j(\rho_j(h)-1)=M_jZ_{j,h}$；
+又 $M_jc_{\rm lev}(\rho_j(h)-1)=0$，
+故由上述 step 得
+\[
+ W(\rho_j(h)-1)=P^a\Theta_{d+\mathbf1_j}Z_{j,h}=0 .
+\]
+最后的零来自归纳假设，因
+$K\le |d+\mathbf1_j|+a$，且
+$\Theta_oT Z_{j,h}=0$ 是 tie 的原环零条件
+传到商模后的结果。
+单处剩余元素生成整个乘积群，故 $W\rho(h)=W$
+对全部辅助剩余元素成立。
+全群 Higman 迹给
+\[
+ Wc_{\rm lev}
+ =W\sum_h\rho(h)^{-1}\Psi\rho(h)
+ =W\Psi\Theta_o .
+\]
+右乘 $Tz$，利用 $\Theta_o Tz=0$，
+得到 $0=Wc_{\rm lev}Tz=P^{a+1}\Theta_d z$。
+这完成 \texttt{F2}，没有在商模中消去
+$c_{\rm lev}$ 或 $P$，也不需其为非零因子。
+
+\subsection{IV：迹理想的消失及顶系数提取}
+令 $\mathscr H$ 为源整 Hecke 代数，
+$\mathscr I$ 为 $\mathscr H[X_j:j\in J]$ 中的
+迹理想，由 $\ell^\nu\operatorname{tr}(N_x(g))$
+及 $R_j(g)-X_jS_j(g)$ 生成。
+这里源实际先取多项式向有限本征系统的评价像，
+再取相应迹理想；有限系统上的多项式系数
+逐个评价，故可按源选择的原环提升计算。
+定义加法映射
+\[
+ \mathcal L(f)=\sum_{d\le o}
+                          \Theta_d\mathcal H(f_d).
+\]
+对任意单项式 $X^e s$，
+$\mathcal L(X^e s)=\Theta_e\mathcal H(s)$。
+它并非环同态，因此必须对理想生成元的
+任意单项式倍数证明消失，不能只对生成元检查。
+对 $\ell^\nu$ 生成元的倍数，商模被
+$\ell^\nu$ 杀；对 tie 生成元，前节 step
+及 $\kappa F_jR_j=\kappa M_jS_j$、
+$M_jR_j=0$ 给
+$\kappa\Theta_e R_j=\kappa\Theta_{e+\mathbf1_j}S_j$。
+对任意 Hecke 系数倍数仍成立，因为交换。
+于是
+\[
+                  \kappa\mathcal L(\mathscr I)=0 .
+\]
+设 Ribet 元为 $b f\in\mathscr I$，
+在目标集合 $\mathcal X$ 上 $b=0$ 且
+$f_d=0$ 对所有 $d<o$（逐坐标偏序下的严格小于）。
+令 $D_0=p_0(0)c_{\rm lev}^2$。
+由于 $P=c_{\rm lev}^2 A_0p_0(b)$，
+存在 $v$ 使
+$P^K-D_0^K A_0^K=bv$（整 Hecke 代数中
+多项式差被 $b$ 整除）。
+选择 $\nu$ 使 $\kappa D_0^K\mid\ell^\nu$，
+写 $\ell^\nu=w\kappa D_0^K$。
+由 $vbf\in\mathscr I$ 及商模中
+$\ell^\nu=0$，得
+\[
+             w\kappa\mathcal L(P^K f)=0 .
+\]
+这一推导不要求 $P$ 或 $D_0$ 在商模可逆。
+
+下面核对源循环商的实际使用。
+令 $l,y$ 为两个旧水平形式，$l$ 经整数 $d_l$
+整化后在格子内，$y$ 支撑于 $\mathcal X$，
+且在 $p_0(b)\ne0$ 的谱分量上与 $l$ 相同。
+源条件用任意对角函数的零条件表述支撑，
+故对每个 $s$ 若 $T\mid s$，有
+$\mathcal H(s)l=\mathcal H(s)y$。
+在原整算子环 $\mathcal E$ 中定义
+$e:\mathcal E\to V_{\rm forms}$，$e(U)=Ul$，
+并取左模
+$B=\mathcal E/e^{-1}(\ell^\nu e(\mathcal E))$。
+左乘 $\mathcal E$ 给表示，$\ell^\nu B=0$。
+置 $z=[\Psi]$，其中 $\Psi$ 为全群 Higman 算子。
+因旧水平 $l$ 被全部剩余元素固定，
+$\mathcal N\Psi l=c_{\rm lev}l$
+（Higman 等式应用于 $l$ 后换元）。
+所以对 $T\mid s$，
+\[
+ \Theta_o\mathcal H(s)z=0
+ \ \Longleftrightarrow\
+ \exists V\in\mathcal E,\
+ \ell^\nu V l=c_{\rm lev}\mathcal H(s)y .
+\]
+这里 $B$ 可能不是自由模；等价式仅用商定义
+及旧水平不变性，不用整性之外的格子性质。
+
+若 $d<o$，则 $f_d$ 在 $\mathcal X$ 上为零，
+所以 $\mathcal H(f_d)y=0$。
+用上式于 $s=Tf_d$（取 $V=0$），
+得 $\Theta_o T\mathcal H(f_d)z=0$。
+再用 \texttt{F2} 于 $a=K$，
+$P^K\Theta_d\mathcal H(f_d)z=0$。
+因此 $w\kappa\mathcal L(P^K f)z=0$
+中所有较低次数项均消失，只留下
+\[
+ \Theta_o\mathcal H(w\kappa P^K f_o)z=0.
+\]
+因 $T$ 整除 $w\kappa P^K f_o$，上式等价于
+存在整算子 $V$ 满足
+$\ell^\nu Vl=c_{\rm lev}\mathcal H(w\kappa P^K f_o)y$。
+又 $b$ 在 $\mathcal X$ 上为零，故
+$\mathcal H(bvf_o)y=0$；
+代入 $P^K-D_0^K A_0^K=bv$ 与
+$w\kappa D_0^K=\ell^\nu$，得到
+$\ell^\nu Vl=\ell^\nu c_{\rm lev}\mathcal H(A_0^K f_o)y$。
+这次是在原特征零形式空间中消去非零整数
+$\ell^\nu$，不是在商模中。
+取 $s=A_0^K f_o$，
+\[
+ d_l c_{\rm lev}\mathcal H(s)y=V(d_l l)
+                                  \quad\text{属于整格子}.
+\]
+且 $|A_0(\pi)|_\ell\ge1$，
+$f_o(\pi)$ 是 Ribet 顶系数，故
+$v_\ell(m_0s(\pi))\le v_\ell(m_0 f_o(\pi))$；
+$m_0$ 是 v0.280 分母估计的全局乘数，
+与本节 $\ell^\nu$ 无关。
+由此完成 \texttt{exists\_diagOp\_mem\_ellIntegralForms}
+的多处递推及顶系数消元的纸面证明，
+仍消费实际 \texttt{exists\_tie} 的局部算子供给
+和 \texttt{ribet\_columns} 的估值预算。
+与 v0.280 的共同整点与 Gram 行列式估计接通。
+未核验的局部全局声明、晶体损失和最终尺度
+不得因本节的抽象代数闭合而被标为已证明。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
