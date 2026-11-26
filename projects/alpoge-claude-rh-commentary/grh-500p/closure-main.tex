@@ -3849,6 +3849,200 @@ $K+1=c/2\le y$，总指数
 仍需独立复核前轮抽象 \texttt{of\_pairing}
 和当前转置、陪集方向。
 
+
+\subsection{II：标记算子与允许损失的全局合成}
+核对 \texttt{TwistedHeckeType.lean}、
+\texttt{LocalStatement.lean} 及
+\texttt{SizeEstimates.lean}。
+标记处 $l$ 上 $W$ 为局部赋值环，
+$p$ 在 $l$ 的赋值为1，取
+$d_l=\mathrm{diag}(p I_r,I_{k-r})$。
+对 $\gamma\in\mathrm{GL}_k(W)$，
+$d_l^{-1}\gamma d_l$ 的上右块除以 $p$，
+下左块乘 $p$，两对角块不变。
+故其整性等价于上右块模极大理想为0，
+即源 \texttt{parahoric}。行列式仍是单位，
+故矩阵整性已蕴含逆矩阵整性。
+这是双陪集的局部代表判据，不适用于
+$p$ 在 $l$ 分歧指数大于1 的情形。
+
+源在 columnLevel 上类自同构群平凡，
+于是选择类代表后，列空间是各类上自由系数表；
+相应整列恰为这些表的整系数，因所有水平群
+作用保持 Weyl gauge。源用
+\texttt{freeLevelEquiv} 与
+\texttt{weylGauge\_le\_one\_iff} 给此识别。
+将 tops 中诱导 $l$ 或 $\bar l$ 的嵌入作为
+字母，其余嵌入作为辅助因子 $H$。
+在非 tops 的嵌入上权为零，辅助表示为恒等；
+在未选中但属于 tops 的嵌入上局部代表是
+整可逆矩阵，故辅助矩阵 $u_e$ 整可逆。
+选中嵌入的单行 Schur 表示就是相应对称幂，
+奇字母用逆转置。标记标量
+$p^{A_l}$，$A_l=a\,|\{s:s\text{ 偶}\}|$，
+恰抵消所有偶字母在双陪集变换中的公分母，
+剩下 $p^{\mathrm{depth}}$。
+因此源 \texttt{Columns.hasType\_markOperator}
+的算子公式接到上一节的 $\mathcal A$。
+
+实际边单射由双陪集代表唯一性及
+\texttt{classAut\_columnLevel\_eq\_bot}
+给出：若两个边的源类及逆转置
+parahoric 陪集相同，由 $d_l$ 的局部判据，
+两条 rational 代表之商在 $l$ 处属于最大紧群；
+其他处的水平整性由代表构造保持。
+故该商属于相应类自同构群，必为1；
+再用局部陪集判据得到原目标类及陪集相同。
+这里仍消费源 \texttt{exists\_reps\_integralAbove}、
+\texttt{exists\_eq\_map\_mul\_rep\_mul}
+及 \texttt{heckeFun\_eq\_sum\_pullback} 的
+代表存在性与作用公式；没有在本文独立证明
+这些 adelic 前件及其 Weyl 指标方向。
+只在这些前件核验后，才能将上一节局部
+Hecke 界应用到实际标记算子。
+
+记 $Y=\prod_{l\in\Lambda}Y_l$，
+$j_p=\mathrm{jetCeil}(p)$。
+源 \texttt{HasType.prod} 将各算子指数预算
+相加，且将同一有限乘积重复 $m$ 次。
+若每个标记算子的预算为
+$(z_l+\kappa_l j_p+y_l)\dim\mathcal A$，
+则
+\[
+ Y^m\mathcal A+p^{j_p}\mathcal A
+ \subset\mathcal A,\quad
+ l_{\rm tot}\le m\dim\mathcal A
+             \sum_{l\in\Lambda}(z_l+\kappa_l j_p+y_l).
+\]
+这里用 $Y^m$ 的整性，故误差
+$p^{j_p}\mathcal A$ 在中间复合保持。
+不需要各标记算子可交换。
+实际 \texttt{hasType\_prod\_markOperator\_pow}
+尚依赖源 \texttt{IsMarked.card\_le}、
+嵌入纤维计数、jetCeil 的数值上界及
+\texttt{le\_of\_hasLogBound}，给
+$l_{\rm tot}\le3\,\mathrm{loss}(p)\dim\mathcal A$。
+本节不把这些未完全展开的数值条件视为已验收。
+
+现单独完成 \texttt{sum\_allowedLoss\_mul\_log\_le}
+的素数求和。写 $L=\log b$、$W=\log x_1$，
+$C=faL^2$。对 nonsplit 素数 $p<x_1$，
+$\mathrm{allowedLoss}(p)=3C\,m_p/p$，
+其中 $m_p=m$ 若 $p\equiv\pm1\bmod m$，
+否则 $m_p=1$。将非短素数分配到 $(c,r)=(p,2)$；
+短素数 $p=mc-1$ 分配 $(c,1)$，而
+$p=mc+1$ 分配 $(c,3)$。若两种表示都成立，
+任选其一（实际 $m>2$ 时不可能同时成立）。
+$c$ 均在 $1,\dots,\lfloor x_1\rfloor$，
+且不同素数不能占同一个槽。
+在非短情形 $m_p/p=1/c$；
+短情形 $mc-1\ge mc/2$，故 $m_p/p\le2/c$。
+因此所有这些项的 $\log p$ 加权和
+至多
+\[
+ 6CW\sum_{c\le x_1}\frac{3}{c}.
+\]
+例外素数 $N$（源 $N>x_1$）的项
+$4mfb\log N$ 分配到 $(1,0)$；
+消费源明确的尺度不等式
+$4mfb\log N\le6CW$。
+故包括例外在内，任意有限素数集合的损失和
+至多 $24CW H_{\lfloor x_1\rfloor}$。
+由 $H_j\le1+\log j$，得到
+$24CW(1+W)$。
+实际数据 $W^6\le L$ 且 $W$ 足够大
+（例如 $W\ge 4$ 已足够，因为
+$24W(1+W)\le W^6$），
+故该上界不超过 $CL=faL^3$。
+所以在上述明确的 $N$ 例外尺度前件下，
+允许损失的全局预算已得到独立求和推导。
+该前件由源 \texttt{HasLogBound} 的实际
+数值实例提供，仍须逐项展开，而不能把
+$N$ 的巨大尺度误认为可由 $\log p\le W$ 控制。
+
+\subsection{III：实际频率和的点态支配与直线计数}
+核对 \texttt{GlobalSieve.sum\_frequencies\_le}。
+设 $y\ne0$ 为 $T$ 外整数，
+$R_v=|\Phi_v(y)|>0$，
+$A_v=|c_v|^{-1}\le |x_v|\le B$，$B\ge1$，
+$d_T(y)=\mathrm{denomIndex}(y)\ge1$。
+由经典数域乘积公式及 $T$ 外整性，
+\[
+ \sqrt{\mathrm{genIndex}_T(y)}
+ \le\prod_v R_v .
+\]
+事实上全体有限处绝对值的逆积等于
+$\prod_v R_v^2$；删掉 $T$ 外绝对值不大于1
+的因子只会减小逆积。取平方根即可。
+于是源 dampedPower 定义
+$\ell_k(r)=r^k\min(1,r)^6$ 给
+\[
+ \frac{\mathrm{genIndex}_T(y)^{k/2}}{d_T(y)^6}
+   \prod_v\ell_k(A_v/R_v)
+ \le \frac{\prod_v |x_v|^k}{d_T(y)^6}
+        \prod_v \min(1,B/R_v)^6 .
+\]
+逐处若 $R_v\le B$，
+$1+R_v^2\le2B^2$；若 $R_v>B$，
+$1+R_v^2\le2R_v^2$。
+故无论哪种情形
+\[
+ \min(1,B/R_v)^6
+ \le\left(\frac{2B^2}{1+R_v^2}\right)^3.
+\]
+特别可用源较宽的 $bB^2$（$b\ge1000$）。
+
+将 $y$ 送到 $E^2$ 中的直线
+$L_y=E(1,y)$；此映射单射，因为首坐标为1。
+源 \texttt{exists\_preimageLattice\_eq\_colLattice}
+给预像整格子的一阶基 $a$。
+从 $T$ 外整性，该格子是满足
+$t,ty$ 皆整的有限 adelic $t$。
+在每个有限处 $v$，其局部理想为
+$\mathfrak p_v^{\max(0,-v(y))}$，
+故基的广义指数等于局部分母范数的乘积，
+不超过 $d_T(y)$（与源相应 denomIndex
+定义核对）。源 Gram 判别式公式给
+\[
+ 0<\Delta(L_y)=\mathrm{sublatticeDisc}(L_y)
+ \le d_T(y)\prod_v(1+R_v^2).
+\]
+这里 $\Delta$ 的定义为整格子基的
+Hermite Gram 广义指数的平方根，
+实际源对 $(1,y)^T a$ 使用
+\texttt{sublatticeDisc\_mul\_index\_sq\_le}；
+其基矩阵、判别式和指数的等价仍需逐处核验。
+因 $d_T(y)\ge1$，上述点态频率权至多
+\[
+ \Delta(L_y)^{-3}
+       \prod_v |x_v|^k(bB^2)^3.
+\]
+所以对于任意有限非零频率集合 $X$，
+用直线单射及非负求和，得到
+\[
+ \sum_{y\in X}\text{频率权}(y)
+ \le\prod_v |x_v|^k(bB^2)^3
+        \sum_{\dim_E L=1}\Delta(L)^{-3}.
+\]
+源 \texttt{NearTerms.tsum\_sublatticeDisc\_inv\_le}
+取环境维数2、余维1、单位格子，给最后一和
+至多 $(400f\,\mathrm{rd}_E)^{3f}$。
+若 $400f\le b$（源 $f\le b/1000$），
+即得到
+\[
+ (b\,\mathrm{rd}_E)^{3f}
+       \prod_v |x_v|^k(bB^2)^3.
+\]
+这是实际 \texttt{sum\_frequencies\_le}
+的点态支配、分母衰减和直线计数组装。
+该结论仍消费上述 Gram 格子判别式接口及
+Siegel 引理产生的直线判别式倒数和。
+不能仅凭数域乘积公式得到最后的求和界；
+后续须核查该 Siegel 引理、分离格点计数与
+\texttt{sieve} 的头权 $\Gamma$ 实际预算。
+本轮没有新增 IV 的 Jacobi/Kolyvagin 深层证明，
+保留上一轮未解决依赖，避免无根据地宣告闭合。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
