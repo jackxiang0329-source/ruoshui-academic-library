@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.261（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.262（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -317,7 +317,7 @@ $\sum_{n\ge1}\lambda(n)n^{-s}=G(s)+
 解析供给，非 GRH 下显式公式。
 
 \begin{lemma}[单侧 Landau 判据]\label{core:compact-landau}
-设实可测 $E(v)=O(e^v)$，其变换
+设局部有界实可测 $E(v)=O(e^v)$，其变换
 $\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}dv$ 亚纯延拓，
 在 $\Re s>0$ 至多有简单极点，留数为 $r(s)$。
 若 $\beta>0$，$E(v)\le e^{(\beta-1)v}$ 对充分大 $v$ 成立，
@@ -1340,6 +1340,247 @@ $\xi_0=1$ 使所有 $u_x(g)-1$ 的零号字符列为零，
 行 Cramer 构造、以及将 $f\beta$ 放入 trace ideal
 的实际关系仍为必要开放供给；不能仅凭
 $\beta_x=0$ 推出所需 Hecke 元素存在。
+
+
+\section{第六层：深度计数、第二矩吸收与 Fitting 对偶（v0.262）}
+\subsection{II：由深度单项式供给到全部指数预算}
+设 $N$ 为偶数，$P>1$ 为局部剩余域大小，
+$2r\le k$，$r\ge1$，$\mathcal B$ 为 $N$ 个字母上
+每个次数为 $n$ 的 $k$ 元单项式的指标集，
+$D_0=|\mathcal B|=\binom{n+k-1}{k-1}^N$。
+定义 $I(b,s)$ 在 $s$ 偶且 $b\ge r$，或 $s$ 奇且
+$b<r$ 时为1，其余为0（$b$ 从0计）。
+依 \texttt{DeepFormCost.lean}，单项式成本为
+\[
+ \omega(\beta)=\sum_{b,s}\beta_{b,s} I(b,s)
+ \begin{cases}P^{-1}& b<2r,\\ P^{-2r}&b\ge2r.\end{cases}
+\]
+深度空间 $V_\tau$ 的实际必要输入是每个非零元
+均有一个成本至少 $\tau$ 的非零系数。这正是
+\texttt{exists\_le\_weight\_of\_mem\_deepForms}，
+不能用单一固定坐标的深度替代对全部框架的深度。
+
+\begin{lemma}[深度空间总维数]\label{core:compact-deep-count}
+在上述高成本系数供给下，任意整数 $M\ge0$ 有
+\[
+ \sum_{\tau=0}^{M-1}\dim V_\tau
+ \le D_0\left(1+\frac{Nn}{2k}
+       (2rP^{-1}+(k-2r)P^{-2r})\right).
+\]
+\end{lemma}
+\begin{proof}
+限制到成本至少 $\tau$ 的系数映射在 $V_\tau$ 上
+单射，否则非零核元违反高成本供给。
+故总维数不超过 $\sum_{\beta\in\mathcal B}
+\#\{\tau<M:\tau\le\omega(\beta)\}$，
+后者至多 $\sum_\beta(1+\omega(\beta))$。
+均匀遍历 $\mathcal B$ 时，由每个字母上 $k$ 个变量
+置换对称且指数和为 $n$，每个 $\beta_{b,s}$
+的平均为 $n/k$。每个固定 $b$ 恰有 $N/2$ 个
+字母的 $I(b,s)=1$，因此求和即得所列常数。
+\end{proof}
+因 $r\ge1$，括号内超过1的部分不超过
+$Nn(P^{-2r}+r^2/(kP))$。
+代入真实 \texttt{HeckeSizes} 的最后一项即得
+\texttt{sum\_finrank\_deepForms\_le} 的 $(1+z)D_0$。
+此处已闭合实际维数推论，不重复上轮 Smith 层数证明。
+
+高成本供给的下一层实际构造：
+在系数域的有理函数域中，把非深变量吸收为系数。
+源选 $k-2r=m_0$，指标 $I_0$ 为 $r(m_0+1)$
+个位置 $(i,j)$，构造 $A(y)$ 的非零项只在从前
+$r$ 行到后 $k-r$ 列的块，故 $A(y)^2=0$，
+$(I+A)(I-A)=I$。
+对有限剩余域点 $y$，深变量的移位值是 $z(y)$；
+源的 \texttt{entry} 通过 Frobenius 幂和一次
+特化为三角矩阵的行列式非零，表示所有 $y$ 的
+坐标线性函数为成本严格小于1的多项式。
+再用 \texttt{exists\_le\_cost\_of\_vanishing}
+从每个点的高阶消失推出高成本单项式。
+这里 $A^2=0$ 的计算和上面的维数平均已经闭合；
+特化三角性、Frobenius 插值及消失成本定理仍须
+从真实局部声明继续证明，不把它们称为标准 Schur 理论。
+
+\subsection{III：尖锐第二矩的常数预算}
+令 $u=b^{-4}$，$0<u\le10^{-12}$，$K_A=
+(1+9u)\mathcal M b^{-6k|A|}$，$\mathcal M$ 为
+\texttt{mainEnergy}。源的 \texttt{energy\_fixingSet\_le}
+给固定集的能量上界 $(1-u)K_A$。
+\texttt{sum\_le\_of\_positive\_type} 的证明不靠
+粗糙的全群能量界，而是在每个新增处的奇异 minor
+集合上利用前一节正型 Fourier 引理作逆包含归纳。
+
+\begin{lemma}[固定集和尾部的归纳吸收]\label{core:compact-absorb}
+设有限集合 $W$，非负正型权 $\Theta$ 满足
+固定条件 $A\subset W$，$S=\sum_s\Theta(s)$。
+固定集 $\Omega_A$ 内权和至多 $(1-u)K_A$。
+若在假设 $S>K_A$ 时，利用严格更大的固定条件
+所得到的尾部估计为
+$\sum_{s\notin\Omega_A}\Theta(s)\le uS$，
+则 $S\le K_A$。
+\end{lemma}
+\begin{proof}
+$S\le(1-u)K_A+uS$，且 $1-u>0$，移项即矛盾。
+最大集合 $A=W$ 时 support 本身在固定集内，
+尾部为零，故逆包含归纳基例成立。
+\end{proof}
+逐处估计源用 $3S/b^{10}$ 控制每个坏 minor
+指标纤维，继而使用指标个数及剩余域大小
+将总尾部吸收为 $uS$。这一具体纤维数值证明
+仍需 \texttt{fixingSet} 的完整 minor 定义与
+\texttt{card\_mul\_sum\_det\_le} 的实参核验。
+源在更大 $A$ 上的界为 $b^{-6k}K_A$；
+在反证假设下可放宽为 $b^{-6k}S$，
+正是 Fourier 引理中的 $Y$，不是对同一 $A$
+循环使用待证结论。
+
+固定集能量的实际构造可精确拆为三项：
+\texttt{CrudeEnergy.energy\_le\_of\_linkEnergy\_le}
+将非零判别式的相干 link 主项 $w$ 转成
+$(1+u)^2w+b^{-12}C$；
+\texttt{exists\_finite\_sieveSystem} 给同一有限
+sieve 系统；\texttt{sum\_blocks\_le\_topKernel}
+给该系统的块积分上界。最后
+\texttt{IsAdmissible.packetConst\_mul\_mass\_le}
+把体积常数与质量归一化。
+若以 $D_A=\mathcal M b^{-6k|A|}$ 记尺度，
+主项界 $w\le(1+u)D_A$，尾项
+$b^{-12}C\le uD_A$（这是须验证的实际尾项预算），
+则
+\[
+ (1+u)^2w+b^{-12}C
+ \le((1+u)^3+u)D_A
+ \le(1-u)(1+9u)D_A .
+\]
+最后一步等价于 $4u-12u^2-u^3\ge0$，
+在 $0<u\le10^{-12}$ 成立。
+这个有余量的条件性吸收仅为纸面替代算术，
+不声称源的 $C$ 已满足该放宽预算。
+需要实际核对尾项尺度、有限 sieve、局部 top
+kernel 与 packet/mass 的正规化，不能从归纳
+结论倒推出这些估计。
+
+\subsection{IV：DVR 对偶与 Fitting 理想的长度代价}
+令 $O$ 为 DVR、$\varpi$ 为均匀化元，$p\ne0$。
+设 $R$ 为 Noetherian $O$ 代数，
+$\Phi:O^n\to R^d$ 为 $O$ 线性映射，$N$ 为
+$R$ 子模，$p\Phi(O^n)\subset N$。
+记 $A_N=\Phi^{-1}(N)$，
+$\mathcal D_N=\operatorname{Hom}_O(O^n/A_N,O/p)$。
+对指定族 $z_g\in O^n$，令 $D_N$ 为
+$\Psi\mapsto(\Psi(z_g))_g$ 的像，
+即源 \texttt{formsMod}。给定函数子模 $V$，
+定义 $b_N=\mathrm{length}_O(D_N/(D_N\cap V))$，
+为有限非负整数。定义 $F(N)$ 为由 $N$ 中 $d$
+个向量组成的行列式生成的理想
+（即 $\operatorname{Fitt}_0(R^d/N)$）。
+
+\begin{lemma}[Fitting 代价]\label{core:compact-fitting}
+存在 $K\supset N$、$c=\varpi^j$、$0\le j\le b_N$，
+使 $cF(K)\subset F(N)$，且
+若每个满足 $\Psi\circ z\in V$ 的 $O$ 线性
+$\Psi:O^n\to O/p$ 都杀掉 $v$，则 $\Phi(v)\in K$。
+\end{lemma}
+\begin{proof}
+先用 DVR Smith 分解知任意被 $p$ 杀掉的有限
+生成模的 $O/p$ 对偶可分离点：若一个非零分量
+在 $O/\varpi^a$ 中，$a\le v(p)$，将该循环因子
+嵌入 $O/p$ 的 $\varpi^{v(p)-a}$ 倍子模即可。
+故 $\mathcal D_N$ 的共同零空间是 $A_N$。
+
+若所需条件已成立，取 $K=N,c=1$。
+否则取反例 $v$，即所有 $\Psi\circ z\in V$
+的 $\Psi$ 均杀 $v$ 但 $\Phi(v)\notin N$。
+因 $p\Phi(v)\in N$，选最小 $a\ge1$ 使
+$\varpi^a\Phi(v)\in N$；置 $w=\varpi^{a-1}v$，
+$N'=N+R\Phi(w)$。则 $N'\supsetneq N$ 且
+$\varpi\Phi(w)\in N$。
+任一 $N'$ 向量为 $N$ 向量加 $R$ 倍 $\Phi(w)$；
+行列式多线性展开，含两个 $\Phi(w)$ 的项为零，
+其他新增项乘 $\varpi$ 即为 $N$ 向量行列式。
+故 $\varpi F(N')\subset F(N)$。
+
+又 $D_{N'}\subset D_N$。由对偶分离性，取
+$\Psi_0\in\mathcal D_N$ 不杀 $w$。
+若 $\Psi_0\circ z$ 模 $V$ 落入 $D_{N'}$ 的像，
+则有 $\Psi_1\in\mathcal D_{N'}$ 使
+$(\Psi_0-\Psi_1)\circ z\in V$。
+反例性质给 $(\Psi_0-\Psi_1)(v)=0$，
+故二者在 $w$ 上相等，而 $\Psi_1(w)=0$，
+矛盾。因此 $D_{N'}$ 在模 $V$ 后的像为真子模，
+$b_{N'}\le b_N-1$。
+对非负整数 $b_N$ 归纳，至多 $b_N$ 次即终止；
+各次代价乘积 $\varpi^j$ 得结论。
+\end{proof}
+这完整重构 \texttt{FittingDuality.lean} 的
+\texttt{fittingIdeal.exists\_cost\_le\_relLength}。
+证明保留源中全部 $\Psi$ 的量词，尤其不假设
+$\{z_g\}$ 张成 $O^n$。相对长度计算用像而非
+错误地把所有对偶泛函与函数空间直接等同。
+
+\subsection{IV：双 Cramer 公式进入 trace ideal}
+设 $\Lambda=O[G]$，$Y$ 为目标索引集，
+$u_x$ 为矩阵表示，$S$ 为共同系数代数，
+$\mathcal J$ 为函数空间的 $S$ 子模。
+假设全部群元素的特征多项式系数族在 $S$。
+用 Amitsur 特征多项式公式（源
+\texttt{amitsur\_charpoly\_mem\_of\_span} 及
+\texttt{amitsur\_charpoly\_mem\_matrix}）
+将这一条件传递给群环元素及其分块矩阵；
+此处直接使用其代数恒等式，不引入除以阶乘。
+Cayley--Hamilton 使其伴随矩阵由矩阵和 $S$
+系数多项式表示，故在扩张群环 $\Lambda_S$ 内
+可选伴随矩阵的提升。
+
+设 $V:\Lambda^d\to\Lambda$ 是左模线性映射，
+$w$ 为行向量，$M$ 为 $d$ 阶群环矩阵。
+对每行有 $V(M_i)=r_i+m_iV(w)$，
+其中 $m_i\in\mathfrak a$，且
+$\operatorname{tr}(u_x(r_i g))$ 的函数族对
+每个 $g\in G$ 落入 $\mathcal J$。
+由迹循环性与线性性，此条件也适用于任意
+扩张群环乘子（含共同系数 $S$）。
+令 $D$ 为 $u(M)$ 展平后的行列式，
+$W$ 为其伴随的群环矩阵提升，取
+$c=wW$。则在表示下 $cM=Dw$。
+置 $A=D-\sum_i c_im_i$，由左线性有
+\[
+ u(A V(w))=\sum_i u(c_ir_i).
+\]
+记 $\beta=\det u(V(w))$、$H$ 为其伴随提升，
+令 $f=\operatorname{tr}u(Ah)$。
+由于特征多项式首尾系数，$D,\beta,f\in S$。
+利用伴随等式及迹循环性，
+\[
+ \beta f=\operatorname{tr}u(A V(w) H h)
+ =\sum_i\operatorname{tr}u(c_i r_i H h)
+ \in\mathcal J .
+\]
+此处 $V(w)H$ 在表示下为 $\beta I$，
+不交换 $A,V(w),H,h$ 的乘法次序。
+在目标点 $x$，若所有 $m\in\mathfrak a$
+满足 $u_x(mh)=0$，则
+$f(x)=D(x)\operatorname{tr}u_x(h)$。
+这就是 \texttt{exists\_ribet\_element\_cramer}
+的双伴随构造：外层块行列式保证 $cM=Dw$，
+内层伴随保证乘 $\beta$ 进入 trace ideal；
+不要求 $\beta$ 非零，更不能先除以 $\beta$。
+
+Fitting 长度传递与双 Cramer 公式的代数步骤
+现已闭合。仍需从实际
+\texttt{HasTriangleCost} 构造逐 tie 的三角关系、
+目标行的行列式预算、以及具体 Selmer 和
+crystalline 输入。这里没有证明这些深层前件。
+
+\subsection{前稿复核}
+单侧 Landau 引理中的 $O(e^v)$ 应在全区间理解
+为统一上界，或附加局部有界性。一般仅在无穷远
+成立的渐近 $O$ 不能直接控制有限区间。
+实际素数余项连续分段且局部有界，故原应用成立。
+若只要求局部可积，则先在有限区间将 $F$ 换成
+非负部分，其 Laplace 变换只增加一个整函数，
+留数不变，原 Taylor 与单调收敛证明仍有效。
+I、V 的纸面状态不变；II、III、IV 尚未全部闭合。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
