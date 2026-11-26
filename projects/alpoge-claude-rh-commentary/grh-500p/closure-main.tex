@@ -6341,6 +6341,187 @@ $\ker\Phi$ 单射至 $\mathcal T$。
 有限个值恢复全 cocycle。
 因此该步无需把有限性作为循环前件。
 
+
+\subsection{IV：一维模 $\ell$ 的平凡化计数特化}
+核对 \texttt{ProjectiveCount.lean} 与
+\texttt{ReciprocityLaw.lean} 中实际调用。
+不必重构任意 Higman 投影模的全部理论：
+当前 $V=A[\ell]$ 是一维 $\mathbb F_\ell$ 模。
+设 $U$ 为同时杀掉 $V$ 作用和模 $\ell$
+cyclotomic 字符的开正规子群。
+则 $\Delta=\Gamma/U$ 的阶整除
+$(\ell-1)^2$，故素于 $\ell$（$\ell=2$
+时商平凡）。令 $F$ 为 $U$ 的不动域，
+$C=O_{F,S}^\times$，$Z=X/U$ 是 $F$
+在水平有限处及全部无限处的集合。
+此处 $F$ 不必全虚；以下只用正向互反，
+不使用全虚数域的逆向实现结论。
+设有 $D$ 个 split primes，Frobenius
+均在 $U$，且具有以下根检测性：
+若 $\ell$ 次根 $r$ 的 $\ell$ 次幂属于 $C$，
+而全部这些 Frobenius 固定 $r$，
+则 $r\in F$。该性质须由实际辅助素数保证，
+并非任意 split primes 自动满足。
+
+记 $b_i:C\to\mathbb F_\ell$ 为幂剩余符号：
+$\zeta^{b_i(y)}=\phi_i(r)/r$，$r^\ell=y$，
+固定原始 $\ell$ 次单位根 $\zeta$。
+因 $\phi_i$ 固定 $\mu_\ell$ 与 $F$，
+$b_i$ 无关根选择且可加（$C$ 用加法记号）。
+构造
+\[
+ \beta:C/\ell C\longrightarrow
+              \mathbb F_\ell^{\{1,\ldots,D\}\times\Delta},
+ \qquad \beta(y)_{i,g}=b_i(gy).
+\]
+由根检测性，若 $\beta(y)=0$，
+特别所有 $b_i(y)=0$，则 $r\in F$，
+而 $r^\ell$ 为 $S$ 单位，故 $r\in C$，
+所以 $y=0$ 于 $C/\ell C$。因此 $\beta$
+单射。源一般证明只需相关泛函消去
+$\ker\beta$，此处有较强的单射。
+不假定 $\beta$ 的像为整格子中的饱和子模。
+
+令 $V^\Delta$ 为不变向量，定义
+\[
+ j: V^D\oplus V^\Delta\longrightarrow
+               \operatorname{Hom}_\Delta(C\oplus\mathbb Z,V),
+\quad
+ j(a,v)(y,n)=
+  \sum_{i,g}g^{-1}a_i\,b_i(gy)+nv .
+\]
+这是 $\Delta$ 等变泛函：用 $g\mapsto gh$
+换元核对 $j(a,v)(hy,n)=h j(a,v)(y,n)$。
+该映射满射。事实上任取等变泛函 $L$，
+其在 $C$ 上的限制因 $\ell V=0$
+通过 $C/\ell C$，由 $\beta$ 的单射可延拓
+为环境有限维向量空间上的线性泛函，
+写作 $\sum_{i,g}v_{i,g}b_i(gy)$。
+对它作 $\Delta$ 平均，因 $|\Delta|$
+为 $\mathbb F_\ell$ 中单位，而 $L$ 等变，
+所得泛函不变。具体平均后系数可写为
+$g^{-1}a_i$，其中
+$a_i=|\Delta|^{-1}\sum_g g v_{i,g}$。
+$\mathbb Z$ 分量的值 $v=L(0,1)$ 自然不变。
+因此 $j$ 满射且
+\[
+ |\ker j|=\frac{|V|^D|V^\Delta|}
+                 {|\operatorname{Hom}_\Delta(C\oplus\mathbb Z,V)|}.
+\]
+
+取平凡化 cocycle $(f,z)\in\mathcal T$，
+在新处选驯分歧生成元 $\tau_i$。
+记 $r(f,z)=(z(\tau_i))_i$。
+源 \texttt{power\_residue\_reciprocity}
+的正向互反给 $j(r(f,z),0)=0$；
+同一定理还给若全部这些值为0，
+则 $z|_U=0$。两项正向互反将在下一节
+单独核查。因此 $|\operatorname{im}r|\le|\ker j|$。
+
+对 $\ker r$，$z$ 通过 $\Delta$ 分解，
+且 $f$ 通过 $X/U=Z$ 分解。
+因为 $|\Delta|$ 素于 $\ell$，
+每个 $\Delta$ cocycle 均为 coboundary：
+对 $z(gh)=z(g)+g z(h)$ 在 $h$ 求和，
+得到 $z(g)=m-gm$，其中
+$m=|\Delta|^{-1}\sum_h z(h)$。
+故 cocycle 数恰为 $|V|/|V^\Delta|$。
+对每个这样的 cocycle，所有平凡化 $f$
+形成 $\operatorname{Map}_\Delta(Z,V)$
+的仿射空间，且非空（可取常值平凡化）。
+于是
+\[
+ |\ker r|=\frac{|V|}{|V^\Delta|}
+                       |\operatorname{Map}_\Delta(Z,V)|.
+\]
+
+下面核对最后一个基数因子。
+Dirichlet $S$ 单位定理的对数嵌入
+把 $(C/\mathrm{tors})\otimes\mathbb R$
+识别为 $\mathbb R^Z$ 中坐标和为0的超平面
+（绝对值取复处平方规范化）。
+加一个平凡 $\mathbb Z$ 因子后，
+实表示等同于 $\mathbb R^Z$。
+令 $L=(C/\mathrm{tors})\oplus\mathbb Z$。
+在当前 $V$ 一维的情形，其 $\Delta$ 字符
+可用 Teichm\"uller 提升至 $\mathbb Z_\ell^\times$，
+得到秩1整模 $\widetilde V$。
+在 $\operatorname{Hom}_{\mathbb Z_\ell}
+(L\otimes\mathbb Z_\ell,\widetilde V)$
+上用 $|\Delta|^{-1}\sum_{g\in\Delta}g$
+取等变投影；这是整幂等算子，故其像
+自由且约化模 $\ell$ 与取不变量交换。
+其秩等于特征零的不变量维数。
+由于 $L$ 与 $\mathbb Z^Z$ 的有理特征标
+相同（由上述实表示同构），扩张到
+$\mathbb Q_\ell$ 后用平均投影的迹公式，
+两者与 $\widetilde V$ 的等变 Hom 维数相同。
+故
+\[
+ |\operatorname{Hom}_\Delta(L,V)|
+     =|\operatorname{Map}_\Delta(Z,V)|.
+\]
+这直接重构 \texttt{card\_hom\_lattice\_eq\_card\_equivariant}
+在当前素于 $\ell$ 的一维特化，
+不调用其更一般的 Higman 投影证明。
+
+$\operatorname{Hom}_\Delta(L,V)$
+自然注入 $\operatorname{Hom}_\Delta(C\oplus\mathbb Z,V)$。
+因此乘核与像的基数，得到
+\[
+ |\mathcal T|=|\ker r|\,|\operatorname{im}r|
+ \le |V|^{D+1}
+ \frac{|\operatorname{Map}_\Delta(Z,V)|}
+      {|\operatorname{Hom}_\Delta(C\oplus\mathbb Z,V)|}
+ \le |V|^{D+1}.
+\]
+此处有限性本身也由有限核、有限像得到，
+没有预先假定 $\mathcal T$ 有限。
+这是 v0.274 的实际平凡化计数所需上界。
+仍消费正向幂剩余互反及根检测性；
+不声称源任意 projective module 的一般版
+已重构，亦不需要它。
+
+\paragraph{额外两个 split primes 的根检测。}
+在 \texttt{exists\_isLaw} 的实际应用中，
+记 $\Gamma=G_{E^+}$、$\Gamma_E=G_E$，
+$U_0=\Gamma_E\cap\ker(\mathrm{cyc}_{\ell^r})$，
+$U$ 为上述一维模及 $\mu_\ell$ 的共同核。
+$U_0\subseteq U$。
+原辅助 split primes 的 Frobenius 检测
+$U_0$ 不动的水平单位的 $\ell^r$ 次根，
+由后面的有限根域选择保证。
+若 $r_0^\ell\in O_{F,S}^\times$（$F=\Omega^U$），
+则 $r_0^{\ell^r}$ 是 $U_0$ 不动的水平单位。
+若原辅助 Frobenius 均固定 $r_0$，
+因此 $U_0$ 固定 $r_0$。
+其在 $U$ 内的稳定子 $H$ 为开子群且含 $U_0$。
+
+用 v0.274 的投影 $p:\Gamma\to\Gamma_E$、
+$\kappa=\mathrm{cyc}_\ell\circ p$，
+$\kappa(U)$ 为 procyclic 紧群。
+选 $\gamma\in U$ 使 $\kappa(\gamma)$
+为其拓扑生成元。
+由 Chebotarev 再选一处，其 Frobenius
+在 $\gamma U_0$；因 $U_0\subseteq U$，
+它在 $F$ 完全分裂，并可避开全部原处。
+若 $c_0$（固定的复共轭）在 $U$ 内，
+再选一处 Frobenius 在 $c_0U_0$；
+否则第二处也可取在 $\gamma U_0$，
+但与第一处不同。
+若这两处亦固定 $r_0$，则 $\gamma\in H$，
+且在 $c_0\in U$ 时 $c_0\in H$。
+对 $g\in U\cap\ker\kappa$，
+若 $g\in\Gamma_E$ 则 $g\in U_0$。
+否则 $p(g)=gc_0\in U_0$，从而 $c_0\in U$，
+并有 $g\in H$。因此 $H$ 包含
+$\ker(\kappa|_U)$，且含 $\gamma$。
+由 $\kappa(\gamma)$ 的生成性与 $H$ 闭，
+得到 $H=U$，即 $r_0\in F$。
+所以额外两处恢复所需根检测性，
+平凡化计数指数恰为 $(D+2)+1=D+3$，
+而非未解释的额外常数。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
