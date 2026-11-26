@@ -3943,3 +3943,15 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 - I、V 维持纸面闭合、独立复核待完成。II、III、IV 未整体闭合。
 - 核读精简版：New/TwistedHecke/ElementaryDivisors.lean 1373fd6d510b5df87bfde3b6a0d7bdce4c7ee307；New/TwistedHecke/Counting.lean 42f70c497698b45ac20533664cb50929222151b9；New/Heights/OneDeterminant.lean 329f004f845b9e2becc896419c8594e82dfef0a6；New/Selmer/RibetFirstOrder.lean a05cb18d1ee62520f104d41361099db4b23cbe1f；New/Filling/Moments.lean ec2cb964ede0d5eeae41a077dc6dbfface9c0444；另搜索定位 New/Core/ModuleIndex.lean 的 IndexDvd 定义。
 - 主稿34151→39597字符，增加5446；18个标签唯一、5处引用有目标、34对环境正确嵌套。本轮没有取得完整 XeLaTeX 或 Lean 独立执行结果，不推送未经验证的 PDF/log，不将结构质检表述为编译通过。
+
+
+### v0.262 — 精简版第六层：深度计数、第二矩吸收、Fitting 对偶及双 Cramer（2026-11-26）
+
+- 上游固定 72fead102f663d5c7a407964a13dc0cf9d977207。主稿 [e57cc8d](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e57cc8d6799bda531f4c1b3b1c015d9d011aa08f)，blob ace9086b899ecae369d563fe82141306f685b996。只修改现有主稿及台账，不新增文件。
+- II：core:compact-deep-count 在高成本非零单项式供给下，用系数限制单射、每字母指数平均 n/k、每变量深指标 N/2 得 Σdim Vτ≤D₀[1+Nn(2r/P+(k−2r)/P^(2r))/(2k)]≤(1+z)D₀。对应真实 sum_finrank_deepForms_le 的数值推论。DeepFormCost 的矩阵 A(y)²=0、I+A 的逆及高成本证明的实际 Frobenius 插值/消失输入已定位；尚待证明特化三角性和 exists_le_cost_of_vanishing。近似投影、锥体积、实际局部整性仍开放。
+- III：core:compact-absorb 证明逆包含归纳的尾部吸收，S≤(1−u)K_A+uS，u=b^−4、K_A=(1+9u)mainEnergy·b^(−6k|A|)。反证 S>K_A 下新增处的固定向量和≤b^(−6k)S，保留严格更大集合，不循环。若 w≤(1+u)D_A、b^−12 C≤uD_A，(1+u)²w+b^−12C≤(1−u)(1+9u)D_A；差值4u−12u²−u³≥0。后两项为条件性吸收，实际尾项预算、minor 纤维计数、sieve/topKernel 与 packet/mass 的归一化未闭合。
+- IV：core:compact-fitting 完整证明 exists_cost_le_relLength：p 杀掉的有限模由 O/p 对偶分离；若反例 v，取 w=ϖ^(a−1)v 令 ϖΦ(w)∈N 而 Φ(w)∉N；N'=N+RΦ(w)，多线性给 ϖF(N')⊆F(N)，formsMod 模 V 的像严格下降至少一长度，归纳至多 b_N 步。保留全部 Ψ 的量词，不假设 z_g 张成。
+- IV：双 Cramer 纸面代数传递，对群环行向量 w 和分块矩阵 M，外伴随提升 W 给 c=wW、cM=Dw；A=D−Σc_i m_i，u(AV(w))=Σu(c_i r_i)。内伴随提升 H 给 βf=tr u(A V(w) H h)=Σtr u(c_i r_i H h)∈J，不除以 β 或交换非交换乘积。目标处 u(mh)=0 给 f(x)=D(x)tr u_x(h)。Amitsur 代数恒等式直接引用（源对应声明，未独立复核原文位置）。实际 HasTriangleCost 三角关系、行块 Cramer 预算、具体 Selmer/crystalline 缺陷仍开放。
+- I：原 Landau 引理的渐近 O(e^v) 不必控制有限区间，原位补上局部有界性；实际素数余项局部有界，应用不变。若局部可积，可用有限区间非负截断的整函数修正。I、V 纸面闭合，独立复核仍待完成。II–IV 不能标为整体闭合。
+- 核读精简版 New/TwistedHecke/DeepFormCost.lean f6c6a6f69b83d7b59e4b2de375e9407ca92f80d8；New/TwistedHecke/TwistingData.lean fd376cc6956e23a5cc117093e5f4083238cbc144；New/Filling/Moments.lean ec2cb964ede0d5eeae41a077dc6dbfface9c0444；Lib/General/Algebra/FittingDuality.lean 50c522f409cc0214163df1d26b77aede4aa8100a；New/Selmer/RibetCramer.lean 6f5a4b0d00c600aaa0acdbf118da2f7dffee1e69；并定位 CrudeEnergy、TopFloor、ClassMeans 等必要声明。
+- 静态质检：39597→45997 字符，增加6400；21标签唯一，5处引用有目标，41对环境正确嵌套。本轮容器 git ls-remote 实测无法解析 github.com，xelatex 在 PATH，lean 不在 PATH。未取得完整编译输出，不提交未经验证 PDF/log；不将结构检查表述为编译通过。
