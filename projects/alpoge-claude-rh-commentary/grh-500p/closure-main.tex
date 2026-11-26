@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.275（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.276（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -6856,6 +6856,196 @@ Chebotarev 与 \texttt{mostFrobeniiAt}
 本轮不新增板块 II、III 的 Weil/Bessel
 局部证明；长形式 C 的辅助扭曲、Ribet 分母
 及实际 lift 体积高度仍为未完成的终端依赖。
+
+
+\section{第二十层：辅助扭曲的根单位点与 Fitting 控制（v0.276）}
+\subsection{IV：度数无关的共同根单位点}
+核对 \texttt{RootsOfUnityPoints.lean} 的
+\texttt{exists\_root\_of\_unity\_eval\_large}。
+以下 $|\ell|=\ell^{-1}$，赋值 $v_\ell=-\log_\ell|\cdot|$。
+取 $0<r<1$ 且 $|\ell|<r^{\ell-1}$，
+有限个非零整系数多项式 $F_i$ 满足
+$\|F_i\|_r\ge y_i>0$。
+其中 $\|F\|_\rho=\max_j|F_j|\rho^j$
+为乘法性的 Gauss 范数。
+目标：存在仅依赖 $r,y_i,\ell$ 的 $N$，
+使在包含 $\ell^N$ 次单位根的系数扩张中，
+某 $\zeta^{\ell^N}=1$ 同时满足
+$|F_i(\zeta-1)|\ge r y_i$。
+不对 $F_i$ 的次数设上界。
+
+\begin{lemma}[根单位点的统一 Gauss 下界]\label{core:compact-root-point}
+上述目标成立。
+\end{lemma}
+\begin{proof}
+置 $P=\prod_iF_i$、$Y=\prod_i y_i$，
+$\rho_j=r^{1/\ell^j}$。
+若没有共同点，对每个 $\ell^N$ 次根 $\zeta$
+至少一个因子满足 $|F_i(\zeta-1)|<ry_i$。
+取正整数 $A$ 使 $r^A<|\ell|$。
+对 $0\le j<N$，置 $n=\ell^{j+1}$，
+$W=(1+X)^n-1$，其全部根为
+$x_s=\zeta_s-1$，$\zeta_s^n=1$。
+经典 cyclotomic 局部赋值
+$|\zeta_s-1|\le|\ell|^{1/((\ell-1)\ell^j)}$
+给 $|x_s|<\rho_j$。
+所以在 $\rho=\rho_j,\rho_{j+1}$ 上，
+$\|W\|_\rho=\rho^n$，且
+$|W'(x_s)|=|\ell|^{j+1}$。
+这些等式也可由首一分解和
+$W'=n(1+X)^{n-1}$ 直接验证。
+因为 $\|F_i\|_{\rho_j}\ge y_i$，
+每个 $s$ 有
+$|P(x_s)|<r\|P\|_{\rho_j}$。
+
+令 $a_j=A(j+1)$，Lagrange 插值余式为
+\[
+ R_j(X)=\sum_s
+ \frac{P(x_s)^{a_j}}{W'(x_s)}
+                  \frac{W(X)}{X-x_s}.
+\]
+因此 $P^{a_j}-R_j=WQ_j$，
+$Q_j$ 为多项式。对上述两种半径，
+非 Archimedean 三角不等式给
+\[
+ \|R_j\|_\rho
+ \le \frac{r^{a_j}}{|\ell|^{j+1}}\,
+       \|P\|_{\rho_j}^{a_j}\rho^{n-1}
+ < \|P\|_\rho^{a_j}.
+\]
+故严格不等式保证主项范数不被抵消，
+$\|Q_j\|_\rho=\|P\|_\rho^{a_j}/\rho^n$。
+由于 $Q_j$ 的 Gauss 范数随半径单调，
+\[
+ \log\|P\|_{\rho_{j+1}}-\log\|P\|_{\rho_j}
+ \ge\frac{(\ell-1)(-\log r)}{A(j+1)} .
+\]
+对 $j=0,\ldots,N-1$ 求和，
+左侧至多 $-\log Y$，
+因为 $P$ 整系数且 $\rho_N\le1$，
+$\|P\|_r\ge Y$。
+右侧随 $N$ 调和级数发散，矛盾。
+因此选取满足
+$\frac{(\ell-1)(-\log r)}A\sum_{j<N}1/(j+1)
+>-\log Y$ 的任意 $N$ 即可。
+若系数环包含全部相应单位根，
+共同点即在该环中。
+\end{proof}
+这里没有使用次数或系数环分歧次数的界。
+Lagrange 余式只在分式域计算，不需要
+除以 $\ell$ 后仍保持系数整性；
+单调 Gauss 范数适用于分式域多项式。
+源通过导数多项式恒等式表达相同的
+商范数比较。本稿的替代推导需要核对
+规范化绝对值与源一致。
+
+\subsection{IV：多变量及所有幂次的共同选择}
+核对 \texttt{exists\_roots\_of\_unity\_ellVal\_le}。
+设 $F_{i,d}$ 为至多 $q$ 个变量的整多项式，
+$1\le d\le m$，对每个 $(i,d)$ 有点
+$u_{i,d}$ 满足
+$\ell\mid(u_{i,d,j}-1)^a$ 以及
+$v_\ell(F_{i,d}(u_{i,d}))\le B_i$。
+设有限个首一多项式 $D_n$ 的次数总和
+不超过 $L$。给 $\delta>0$，选 $r<1$
+足够接近1，使
+\[
+ r^{q+L+\ell+ma+1}>
+                    \max(|\ell|,\ell^{-\delta}).
+\]
+若 $a=0$，输入条件 $\ell\mid1$ 不可能，
+除非无变量；无变量时直接取空组即可。
+以下 $a\ge1$。
+
+逐坐标替换。已替换 $s$ 个坐标为
+共同单位根的 $d$ 次幂，假设余下仍用
+各自的 $u_{i,d,j}$，且评价范数至少
+$\ell^{-B_i}r^s$（基例 $s=0$）。
+固定下一坐标 $j$，将该坐标替换为
+$(1+X)^d$，得一元整多项式 $H_{i,d}(X)$。
+存在 $w^d=u_{i,d,j}$ 且 $|w-1|\le r$：
+否则 $X^d-u$ 在1处的所有根距离乘积
+给 $|1-u|>r^d$，与
+$|1-u|^a\le|\ell|<r^{da}$ 矛盾。
+在代数闭包中评价 $H_{i,d}(w-1)$，
+得到 $\|H_{i,d}\|_r\ge\ell^{-B_i}r^s$。
+这不要求该 $w$ 已属于当前系数环。
+
+再加入一元整多项式
+$D(X)=\prod_n D_n(1+X)$。
+它首一，次数 $\le L$，故 $\|D\|_r\ge r^L$。
+应用引理 \ref{core:compact-root-point}
+于这一有限组，得到共同 $\zeta_j$，
+使替换第 $j$ 坐标后各范数
+至少 $\ell^{-B_i}r^{s+1}$，
+且 $|\prod_nD_n(\zeta_j)|\ge r^{L+1}$。
+因每个因子范数至多1，各自亦
+至少 $r^{L+1}>\ell^{-\delta}$。
+统一根阶指数 $N$ 可预先取所有
+$s=0,\ldots,q-1$ 的阈值的最大值；
+不依赖实际多项式次数、系数及变量个数。
+归纳到所有坐标，因 $r^q>\ell^{-\delta}$，
+\[
+ v_\ell(F_{i,d}(\zeta_1^d,\ldots,\zeta_q^d))
+ \le B_i+\delta,\qquad
+ v_\ell(D_n(\zeta_j))\le\delta .
+\]
+这给实际共同根单位点结论，且同一
+$\zeta$ 同时适用于全部 $1\le d\le m$。
+不存在分别为各幂次选择扭曲的问题。
+
+\subsection{IV：Selmer 长度的锐 Fitting 多项式}
+核对 \texttt{LinePointPowers.lean} 的
+\texttt{exists\_sharp\_fitting\_poly}。
+源 \texttt{exists\_corepresenting\_coords}
+提供有限坐标 $\iota$ 和关系模
+$R\subseteq\Lambda^\iota$，$\Lambda=O[X_j]$，
+含 $\ell^M\Lambda^\iota$。
+对任何允许的 $O'$ 及点 $y$，
+Selmer cocycle 通过共同的评价坐标
+识别为 $(O'/\ell^MO')^\iota$ 中
+被专门化关系 $R(y)$ 消去的向量。
+该识别需要源的有限坐标供给及
+模 $\ell^M$ 的连续表示条件；
+本节不将一般 cocycle 空间直接假设
+具有有限自由坐标。
+
+令 $s=|\iota|$。固定测试点 $y_0$，
+$R(y_0)$ 在 $O^s$ 中为满秩子格，
+因为含 $\ell^M O^s$。
+在 DVR 上取其整基 $b_1,\ldots,b_s$，
+各 $b_i$ 可取为 $R$ 中某行 $r_i(X)$
+的评价：专门化关系模由所有评价生成，
+而 $O$ 线性组合可先在 $\Lambda$ 内完成。
+令 $F(X)=\det(r_i(X))_{i=1}^s$。
+Smith 标准形给 $R(y_0)$ 的不变因子
+$\pi^{a_i}$，且 $a_i\le v_O(\ell^M)$。
+模 $\ell^M$ 的零空间长度恰为 $\sum_i a_i$
+（每个坐标为 $\pi^{a_i}$ 的零化子）。
+所以
+\[
+ v_O(F(y_0))=\operatorname{length}_O
+                              \operatorname{Sel}(y_0).
+\]
+对任何源允许的 $O'$ 与点 $y$，
+所取行仍属于专门化关系模，
+故 $\operatorname{Sel}(y)$ 注入
+这 $s$ 行在 $(O'/\ell^M)^s$ 的核。
+若行列式非零，Smith 形式给核长度
+$\sum_i\min(v_{O'}(\ell^M),v_{O'}(d_i))
+\le v_{O'}(F(y))$；
+若行列式零，右侧为 $+\infty$，界仍成立。
+因此
+\[
+ \operatorname{length}_{O'}\operatorname{Sel}(y)
+                 \le v_{O'}(F(y)).
+\]
+同一多项式在选定点锐，且在所有允许
+系数扩张和点给上界。这里无须把整个
+Selmer 模假定为自由模，也不把不同
+点的行列式分别选取后误当作同一多项式。
+剩余必要输入是有限坐标的实际构造与
+专门化的准确量词；该输入将在后续复核。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
