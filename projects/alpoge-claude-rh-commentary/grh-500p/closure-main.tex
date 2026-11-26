@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.265（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.266（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -2528,6 +2528,130 @@ $\log_2Y_e\le4y^6$。
 此处含小素数且统一显式整数的已验证定理。
 统一整数的数值估计和 $e=0$ 情形已闭合，
 正扭曲长度主定理尚未整体闭合。
+
+
+\section{第十层：Frobenius 整除、相干主项归一化与 Stickelberger 整数（v0.266）}
+\subsection{II：泛矩阵的加权系数整除}
+核对 \texttt{FrobeniusFactors.lean}，现重构
+\texttt{frobOperator\_mem} 与
+\texttt{pow\_dvd\_coeff\_conj\_frobOperator}。
+在整系数环 $O$ 中 $w^2=p$，记
+$F_t=\{a:w^{\max(0,\lceil t\rceil)}\mid a\}$。
+这是一族递减加法子群且 $F_t F_s\subset F_{t+s}$，
+因非负上取整满足
+$\max(0,\lceil t\rceil)+\max(0,\lceil s\rceil)
+\ge\max(0,\lceil t+s\rceil)$。
+对变量权 $\omega$，记
+\[
+ G_t=\{f:[X^\nu]f\in F_{t-\omega\cdot\nu}
+          \text{ 对所有 }\nu\}.
+\]
+由卷积系数公式，$G$ 同样是递减乘法过滤。
+$X_v$ 属于 $G_{\omega_v}$。以下可在任何这样的
+乘法过滤上先证明矩阵估计。
+
+\begin{lemma}[带行选择的 Frobenius 乘积过滤]\label{core:compact-frob-filter}
+设 $\sum_b\alpha_{s,d}(b)=0$，
+$|\alpha_{s,0}(b)|\le u$、$u\ge0$。
+若 $\psi(s,d)_{bc}\in G_{\alpha_{s,d+1}(b)-
+\alpha_{s,d}(c)-u}$ 对 $d\le\ell$ 成立，
+则源 \texttt{frobOperator} 的 $(\beta,\gamma)$
+项属于
+\[
+ G_{x\cdot\beta-Nnk(\ell+2)u},\quad
+ x(b,s)=\varepsilon_s\alpha_{s,\ell+\delta(b,s)}(b),
+\]
+$\varepsilon_s=\pm1$ 为奇偶号，$\delta$ 为深指标。
+\end{lemma}
+\begin{proof}
+固定 $s$，记 $H_m=\psi(s,m-1)\cdots\psi(s,0)$。
+从单位矩阵 $H_0$ 归纳，用矩阵乘法中间指标
+权抵消，得每个 $(b,c)$ 项属于
+$G_{\alpha_{s,m}(b)-(m+1)u}$。
+在偶字母，按行 $b$ 取 $m=\ell+\delta(b,s)$，
+即 $x(b,s)=\alpha_{s,m}(b)$，
+该行属于 $G_{x(b,s)-k(\ell+2)u}$。
+奇字母取 $H_m$ 的转置伴随矩阵第 $b$ 行：
+其 $(b,c)$ 项是删去原矩阵第 $b$ 行及第 $c$
+列的余子式，展开每项使用所有 $j\ne b$ 的行
+各一次，故属于
+$G_{\sum_{j\ne b}\alpha_{s,m}(j)-(k-1)(m+1)u}
+=G_{-\alpha_{s,m}(b)-(k-1)(m+1)u}$，
+也强于所需 $G_{x(b,s)-k(\ell+2)u}$。
+注意在余子式内 $m$ 固定为被删行 $b$
+所决定的值，不在各剩余行重新选 $m$。
+第 $n$ 对称幂的 $\beta_s$ 系数由每行 $b$
+恰出现 $\beta_s(b)$ 次的项相加，故过滤指数
+至少 $\sum_b x(b,s)\beta_s(b)-nk(\ell+2)u$。
+对全部字母作 Kronecker 积，相加指数即得。
+\end{proof}
+
+令 $q=P^N$，$i$ 为被检测字母，$a'=a+1$，
+$J_b=({\bf1}_{b=a'}-{\bf1}_{b=a})/P^\ell$。
+令 $\eta\in\{1,-1\}$，定义
+\[
+ A(m,b)=\frac{\eta P^m}{2q}J_b,\quad
+ u=\frac1{2P^\ell},\quad
+ \omega_{jbc}=\begin{cases}
+ A(N,b)&j=i,\\
+ A(\overline{j-i},b)-A(\overline{j-i},c)&j\ne i .
+ \end{cases}
+\]
+横线为 $0,\ldots,N-1$ 的循环代表。
+置 $\alpha_{s,d}(b)=A(d+\overline{s-d-i},b)$。
+其行权和为零，$|\alpha_{s,0}|\le u$。
+对 $j=s-d$，若 $j\ne i$，循环代表下降1，
+故 $\alpha_{s,d+1}(b)-\alpha_{s,d}(c)
+=P^d\omega_{jbc}$；若 $j=i$，则
+$\alpha_{s,d+1}(b)=A(d+N,b)$，
+$\alpha_{s,d}(c)=A(d,c)$，而 $|A(d,c)|\le u$
+于 $d\le\ell\le N$。
+因此主单项式 $X_{jbc}^{P^d}$ 属于所需过滤。
+
+实际 $\psi(s,d)$ 为
+$\iota_s(h)(\iota_j(h)^{-1}X_j\iota_j(h))^{[P^d]}
+\iota_s(h)^{-1}$，中括号是逐项幂而非矩阵幂。
+模 $p$ 时 Frobenius 是环同态且
+$\iota_s=\iota_j^{P^d}$，两边共轭矩阵抵消。
+故它与 $X_j^{[P^d]}$ 的差逐系数被 $p$ 整除，
+这就是 \texttt{p\_dvd\_cj\_frobenius\_sub}。
+差的每项次数为 $P^d$，且 $|\omega_v|\le2u$，
+故 Gauss 指数至少 $2-2uP^d\ge1$。
+而 $\alpha_{s,d+1}(b)$ 与 $\alpha_{s,d}(c)$
+绝对值均至多 $P^d u\le1/2$：
+其参数分别不超过 $N+d$，所以所需过滤指数
+不超过1。差及主项均满足引理
+\ref{core:compact-frob-filter} 的前件。
+
+最后直接代入深指标：偶字母 $b=a'$ 用
+$d=\ell+1$、$b=a$ 用 $d=\ell$；
+奇字母交换，且变号。
+于是 $x=\eta E_{i+\ell}/2$，其中 $E$ 是
+源 \texttt{excessWeight}。
+若 $\nu_j$ 在 $j\ne i$ 的行列 $J$ 权相等，
+则 $\omega\cdot\nu=(\eta/2)\mathrm{rowWt}(\nu_i)$；
+其他字母的权差完全消失。引理给该系数属于
+\[
+ F_{\frac{\eta}{2}(E_{i+\ell}\cdot\beta-
+                 \mathrm{rowWt}(\nu_i))-Nnk(\ell+2)u}.
+\]
+由 $Nnk(\ell+2)\le P^\ell$，最后误差至多 $1/2$。
+取 $\eta$ 为差的符号，若绝对差大于 $2c+1$，
+指数严格大于 $c$，故系数被 $w^c$ 整除。
+这完整重构该系数整除引理；不把逐项 Frobenius
+当成特征零环同态，只在模 $p$ 使用同态性质。
+
+同一过滤引理还给实际泛矩阵每个字母的次数上界。
+使用平凡过滤 $F_t=O$ 若 $t\le0$，否则为0，
+指定字母 $j$ 的变量权为 $-1$，其余0；
+取全部 $\alpha=0$、$u=P^\ell$。
+每个泛矩阵项次数不超过 $P^\ell$，故满足
+$G_{-u}$，结论给非零系数
+$\deg_j\nu\le Nnk(\ell+2)P^\ell$。
+这对应 \texttt{degree\_le\_of\_coeff\_frobOperator}。
+剩余近似投影的两种 class mean 张量消去、
+Levi 共轭与最终对角配对仍需单独组装，
+不因系数估计已闭合就标记整个投影完成。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
