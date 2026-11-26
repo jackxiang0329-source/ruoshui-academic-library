@@ -1,0 +1,157 @@
+% !TeX program = xelatex
+% 谢启鸿、姚慕生《高等代数（第四版）》学习指导书，复旦大学出版社，2022。
+% 2026-11-26：PDF第11--22页（印刷第1--12页），§1.1、§1.2与§1.3例1.8--1.12。
+% 下一批：印刷第13页（PDF第23页），续§1.3。
+\documentclass[lang=cn]{elegantbook}
+\usepackage{amsmath,amssymb}
+\title{高等代数（第四版）学习指导书}
+\author{原编著：谢启鸿、姚慕生}
+\date{阶段性学习整理稿}
+\newcommand{\ex}[1]{\par\medskip\noindent\textbf{例 #1}\quad}
+\begin{document}
+\begin{titlepage}\centering\vspace*{0.25\textheight}{\Huge 高等代数（第四版）\par}\bigskip{\Large 学习指导书\par}\bigskip 原编著：谢启鸿、姚慕生\end{titlepage}
+\tableofcontents
+\chapter*{整理说明}
+依据上传扫描原件重排公式及例题，叙述和解法适度精简，保留原例题号。首批覆盖印刷第1--12页，不是全文逐字转录；仅供有权访问原件者私人学习。真实ElegantBook编译待验收。
+\chapter{行列式}
+\section{基本概念}
+\subsection{行列式的定义}
+将 $n^2$ 个数排列为 $n$ 行 $n$ 列，以两条竖线表示 $n$ 阶行列式 $|A|$。删去第 $i$ 行和第 $j$ 列所得 $n-1$ 阶行列式为元素 $a_{ij}$ 的余子式 $M_{ij}$，代数余子式为
+\[
+A_{ij}=(-1)^{i+j}M_{ij}.
+\]
+一阶行列式等于其唯一元素。高阶行列式由低阶行列式递归定义。按第 $j$ 列、第 $i$ 行的展开式分别为
+\[
+|A|=\sum_{k=1}^n a_{kj}A_{kj},\qquad
+|A|=\sum_{k=1}^n a_{ik}A_{ik}.
+\]
+组合定义为
+\[
+|A|=\sum_{(k_1,\ldots,k_n)\in S_n}
+(-1)^{N(k_1,\ldots,k_n)}a_{k_1,1}\cdots a_{k_n,n},
+\]
+其中 $N$ 为排列的逆序数。
+\subsection{行列式的性质及行列式的计算}
+上、下三角行列式等于主对角线元素的乘积；零行（列）使行列式为零；某行（列）的公因子可提出；交换两行（列）改变符号；两行（列）成比例则值为零；行（列）具有线性性；某行（列）的倍数加到另一行（列）不改变值；转置不改变值。实际计算主要利用这些性质而非直接应用定义。
+\subsection{Cramer法则}
+对于 $n$ 个未知数和 $n$ 个方程的线性方程组 $Ax=b$，若 $|A|\ne0$，令 $A_i$ 为用常数项列替换 $A$ 的第 $i$ 列所得矩阵，则唯一解为
+\[
+x_i=\frac{|A_i|}{|A|},\quad i=1,\ldots,n.
+\]
+\subsection{行列式的其他性质}
+Vandermonde行列式：
+\[
+\begin{vmatrix}
+1&x_1&\cdots&x_1^{n-1}\\
+1&x_2&\cdots&x_2^{n-1}\\
+\vdots&\vdots&&\vdots\\
+1&x_n&\cdots&x_n^{n-1}
+\end{vmatrix}=\prod_{1\le i<j\le n}(x_j-x_i).
+\]
+分块上、下三角行列式：
+\[
+\begin{vmatrix}A&M\\0&B\end{vmatrix}
+=\begin{vmatrix}A&0\\N&B\end{vmatrix}=|A||B|.
+\]
+Laplace定理：固定 $k$ 个行指标 $I$，令 $J$ 遍历所有 $k$ 元列指标集合，则
+\[
+\det A=\sum_{|J|=k}(-1)^{\sum I+\sum J}\det A[I,J]\det A[I^c,J^c].
+\]
+固定列指标、遍历行指标亦成立。
+\section{降阶法}
+利用行列式性质使某行或某列只有少数非零元素，再按该行或列展开，降低阶数；也可直接化为三角形。
+\ex{1.1} 计算 $n$ 阶行列式 $D=\det(a_{ij})$，其中 $a_{ij}=\binom{i+j-2}{i-1}$。
+\par\textbf{解：} 自下而上作 $R_i\leftarrow R_i-R_{i-1}$，利用Pascal恒等式，首列除首元素外均为零，剩余子式与原式同型。递归得 $D=1$。
+\ex{1.2} 计算
+\[
+D=\begin{vmatrix}
+1&2&3&\cdots&n\\
+-1&0&3&\cdots&n\\
+-1&-2&0&\cdots&n\\
+\vdots&\vdots&\vdots&&\vdots\\
+-1&-2&-3&\cdots&0
+\end{vmatrix}.
+\]
+\textbf{解：} 第一行加到其他各行，得对角元为 $1,2,\ldots,n$ 的上三角行列式，故 $D=n!$。
+\ex{1.3} 计算 $D=\det(a_{\min(i,j)}b_{\max(i,j)})_{i,j=1}^n$。
+\par\textbf{解：} 首行提出 $a_1$，然后从第 $i$ 行减去首行的 $a_i$ 倍（$i\ge2$），按最后一列展开，剩余子式为下三角形，得
+\[
+D=a_1b_n\prod_{i=1}^{n-1}(a_{i+1}b_i-a_i b_{i+1}).
+\]
+\ex{1.4（爪型行列式）} 计算
+\[
+D=\begin{vmatrix}
+a_1&b_2&b_3&\cdots&b_n\\
+c_2&a_2&0&\cdots&0\\
+c_3&0&a_3&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+c_n&0&0&\cdots&a_n
+\end{vmatrix},\quad a_i\ne0\ (i\ge2).
+\]
+\textbf{解：} 第 $i$ 列的 $-c_i/a_i$ 倍加至第一列，得到
+\[
+D=\left(a_1-\sum_{i=2}^n\frac{b_ic_i}{a_i}\right)\prod_{i=2}^n a_i.
+\]
+无非零条件时，按排列展开或多项式恒等式可得
+$D=\prod_{i=1}^n a_i-\sum_{i=2}^n b_ic_i\prod_{2\le j\le n,\ j\ne i}a_j$。
+\ex{1.5} 计算 $D=\det(\mathbf 1 x^{\mathsf T}-\operatorname{diag}(a_1,\ldots,a_n))$，其中 $x=(x_1,\ldots,x_n)^{\mathsf T}$，$a_i\ne0$。
+\par\textbf{解：} 其他各行减去首行，再应用例1.4，得
+\[
+D=(-1)^{n-1}\prod_{i=1}^na_i
+\left(\sum_{i=1}^n\frac{x_i}{a_i}-1\right).
+\]
+去掉非零条件后的无分母形式为
+\[
+D=(-1)^{n-1}\sum_{i=1}^n x_i\prod_{j\ne i}a_j
++(-1)^n\prod_{i=1}^na_i.
+\]
+\ex{1.6} 计算对角元全为 $a$、仅 $(1,n),(n,1)$ 两个非对角元为1、其余为零的 $n$ 阶行列式（$n\ge2$）。
+\par\textbf{解：} 按首列展开得 $D=a^n-a^{n-2}$。
+\ex{1.7} 设 $A_{ij}$ 为 $A$ 的代数余子式，证明
+\[
+\det\begin{pmatrix} A&x\\y^{\mathsf T}&z\end{pmatrix}
+=z|A|-\sum_{i=1}^n\sum_{j=1}^n A_{ij}x_i y_j.
+\]
+\textbf{证明：} 先按最后一列展开，其最后一项是 $z|A|$。对第 $i$ 项再按最后一行展开，余子式的符号合并为 $-(-1)^{i+j}$，因此该项为 $-\sum_j A_{ij}x_i y_j$。相加即得。
+\section{求和法}
+若各行或各列的元素之和相等，可将各列（行）加至一列（行），提出公共因子，再结合降阶法。
+\ex{1.8} 设 $x_1,x_2,x_3$ 是 $x^3+px+q=0$ 的三个根，求
+\[
+D=\begin{vmatrix}x_1&x_2&x_3\\x_2&x_3&x_1\\x_3&x_1&x_2\end{vmatrix}.
+\]
+\textbf{解：} 由Vieta定理，$x_1+x_2+x_3=0$。将后两列加至第一列得到零列，故 $D=0$。
+\ex{1.9} 设 $b_{ij}=(a_{i1}+\cdots+a_{in})-a_{ij}$，证明
+\[
+\det B=(-1)^{n-1}(n-1)\det A.
+\]
+\textbf{证明：} 令 $J=\mathbf 1\mathbf 1^{\mathsf T}$，则 $B=A(J-I)$。当 $n\ge2$，$J-I$ 的特征值为 $n-1$（一次）及 $-1$（$n-1$ 次），所以结论成立；$n=1$ 时两边为零。
+\ex{1.10} 计算对角元为0、其余元素为1的 $n$ 阶行列式。
+\par\textbf{解：} 把其余各列加至第一列，提出 $n-1$，随后其余各行减首行；得到 $D=(-1)^{n-1}(n-1)$。$n=1$ 直接成立。
+\ex{1.11} 计算
+\[
+D=\begin{vmatrix}
+a_1+b&a_2&\cdots&a_n\\
+a_1&a_2+b&\cdots&a_n\\
+\vdots&\vdots&\ddots&\vdots\\
+a_1&a_2&\cdots&a_n+b
+\end{vmatrix}.
+\]
+\textbf{解：} 各列加至第一列，提出因子 $b+\sum a_i$；剩余各行减首行，所得子式为对角元 $b$ 的对角阵。因此 $D=(b+\sum_{i=1}^n a_i)b^{n-1}$。
+\ex{1.12} 计算循环行列式
+\[
+D=\begin{vmatrix}
+1&2&\cdots&n-1&n\\
+n&1&\cdots&n-2&n-1\\
+n-1&n&\cdots&n-3&n-2\\
+\vdots&\vdots&&\vdots&\vdots\\
+2&3&\cdots&n&1
+\end{vmatrix}.
+\]
+\textbf{解：} 各列加至第一列并提出因子 $n(n+1)/2$。后续各行减首行，按第一列展开。剩余 $n-1$ 阶矩阵的首行全为 $-1$；其他列减第一列，再按首行展开，得到对角元全为 $-n$ 的上三角矩阵。因此（$n\ge2$）
+\[
+D=-\frac{n(n+1)}2(-n)^{n-2}
+=(-1)^{n-1}\frac{n+1}{2}n^{n-1}.
+\]
+$n=1$ 时同样成立。
+% §1.3尚未完整录入，下一次从印刷第13页继续。
+\end{document}
