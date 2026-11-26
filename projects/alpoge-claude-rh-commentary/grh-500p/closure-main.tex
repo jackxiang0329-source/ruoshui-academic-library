@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.269（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.270（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -4042,6 +4042,133 @@ Siegel 引理产生的直线判别式倒数和。
 \texttt{sieve} 的头权 $\Gamma$ 实际预算。
 本轮没有新增 IV 的 Jacobi/Kolyvagin 深层证明，
 保留上一轮未解决依赖，避免无根据地宣告闭合。
+
+
+\section{第十四层：标记预算、碰撞消去及 theta 链整性（v0.270）}
+\subsection{II：实际尺度上的标记与例外素数预算}
+核对 \texttt{MarkedPrimeType.lean} 的
+\texttt{IsMarked.hasType\_markOperator} 和
+\texttt{New.Main} 的尺度说明。
+以下数值推导适用于固定 $N_0,d$、充分大的
+$x$，亦适用于满足列出显式不等式的数据，
+不自动升级为全部 admissible 数据的统一界。
+记 $L=\log b,\ W=\log x_1$。源尺度为
+\[
+ \sqrt x\le m\le2\sqrt x,\quad a\ge xb,\quad
+ f\le\varphi(N_0)x^{11}L^{1/5},\quad
+ L^{100}\le x,\quad x^{10^6}\le x_1,\quad
+ x_1^{10^6}\le b,\quad W^6\le L.
+\]
+固定 $N_0$ 后 $f\le x^{12}$ 对充分大 $x$
+成立，因为 $L^{1/5}\le x^{1/500}$。
+由 $\log N\le30mL$，上轮的例外项满足
+\[
+ 4mfb\log N\le120m^2fbL
+ \le480xfbL\le480faL\le6faL^2W
+\]
+（$LW\ge80$）。故 v0.269 的损失求和
+在终端范围不再需要额外的例外素数尺度。
+对所有 admissible 数据的版本仍须核对
+\texttt{HasLogBound} 的具体实例。
+
+记 $A_l=\mathrm{markExponent}(l)$，
+$J=\lceil2mfa/p\rceil=\mathrm{jetCeil}(p)$。
+源每个标记算子的预算为
+$(128A_lL/(mp)+J/x^{14}+x^{40})d_C$，
+$d_C=\dim_{\mathbb C}\mathrm{Column}$。
+该单算子结论仍依赖上轮的 Hecke 边及
+\texttt{HeckeSizes} 实例。
+每个 top 至多贡献一次 $a$ 到 $\sum_l A_l$，
+故 $\sum_l A_l\le fa$，且 $|\Lambda|\le f$。
+对有限乘积重复 $m$ 次，指数除以 $d_C$
+至多
+\[
+ B_p=\frac{128faL}{p}+\frac{mf}{x^{14}}
+         \left(\frac{2mfa}{p}+1\right)+mf x^{40}.
+\]
+令 $C_p=faL^2/p>0$，则
+\[
+ \frac{B_p}{C_p}\le
+ \frac{128}{L}+\frac{2m^2f}{x^{14}L^2}
+ +\frac{mp}{a x^{14}L^2}+\frac{mp x^{40}}{aL^2}.
+\]
+当 $x\ge4,L\ge128,f\le x^{12}$ 时，
+第一项不超过1，第二项至多 $8/(xL^2)\le1$。
+由 $p<x_1$、$a\ge xb$，最后两项合计
+至多
+$2(x^{-14.5}+x^{39.5})x_1/(bL^2)\le1$，
+用 $x_1/b\le x^{10^6(1-10^6)}$ 即得。
+所以 $B_p\le3C_p\le3\,\mathrm{loss}(p)$，
+恢复 \texttt{hasType\_prod\_markOperator\_pow}
+的数值合成。不遗漏上取整的误差，
+不要求各标记算子可交换。
+单算子中的 cyclic embedding、余域大小及
+\texttt{HeckeSizes} 的统一常数仍待核验。
+
+\subsection{II：非服务素数的几何级数损失}
+核对 \texttt{JetExponentBound.lean} 的
+\texttt{collisionSum\_le}、
+\texttt{mul\_collisionSum\_le\_loss}。
+每个无限处 $\tau$ 的 collisionSum 由正项
+$a/p^e$ 构成，每个 $e$ 至多出现一次。
+若全部碰撞有 $e\ge o\ge1$，则
+\[
+ \mathrm{collisionSum}(p,S)
+ \le fa\sum_{e\ge o}p^{-e}
+ =\frac{fa}{p^o(1-p^{-1})}\le\frac{2fa}{p^o}.
+\]
+对非服务 nonsplit 素数，短素数取 $o=1$，
+$m\,\mathrm{collisionSum}(p,\varnothing)
+ \le2mfa/p\le\mathrm{loss}(p)$。
+非短素数的实际碰撞要求 $e$ 为正奇数、
+$p\ne d$、$o_0(p)\mid e$；
+源 \texttt{IsServed} 的否定在此给
+$e\ge r_p+1$，$r_p=\lceil\log_p m\rceil$。
+由 $p^{r_p}\ge m$，
+\[
+ m\,\mathrm{collisionSum}(p,\varnothing)
+ \le2mfa/p^{r_p+1}\le2fa/p\le\mathrm{loss}(p).
+\]
+末不等式只用 $L^2\ge2$。
+非服务指数下界消费实际组合条件，须核对
+相应定义；几何级数及常数无余项。
+full marking 时源
+\texttt{collisionSum\_evenPlaces\_eq\_zero}
+给碰撞项为0，其证明另需有向 tops 的覆盖，
+不从单纯覆盖 $l,\bar l$ 推出碰撞方向。
+
+\subsection{II：Hecke 转移的形式逆}
+核对 \texttt{LocalStatement.lean} 的
+\texttt{exists\_hecke\_transfer}。
+设 $C_e$ 为前 $e$ 层 theta 链，
+$\mathcal H_e(U)$ 为源归一化 Hecke 多项式。
+源单步 \texttt{hecke\_transfer\_of\_pairing}
+及等变性给
+$\mathcal H_e(U)C_e=P_e(U)C_e\mathcal H_0(U)$，
+$P_e$ 为 $e$ 层乘积，各因子常数1。
+逐步复合即将 $P_e$ 乘上下一层因子；
+变量已按各秩重标，不能将未归一化多项式
+直接相乘。
+在整系数环 $O$ 中若
+$P(U)=1+\sum_{i\ge1}p_i U^i$，
+形式逆的系数满足 $q_0=1$、
+$q_j=-\sum_{i=1}^j p_iq_{j-i}\in O$。
+取逆后再取 $U^{r_p}$ 系数，得
+\[
+ \sum_{i=0}^{r_p}q_{r_p-i}
+ [U^i]\mathcal H_{j+1}(U)C_{j+1}
+ =C_{j+1}[U^{r_p}]\mathcal H_0(U).
+\]
+乘源的标量补偿 $p^{\delta_p}$ 后，
+若实际重标系数整，得到同一族 $c_i\in O$
+适用于 $\Psi$ 的全部支撑：
+\[
+ \sum_{i\le r_p}c_i T_{l,i}^{\rm target}C_{j+1}
+ =p^{\delta_p} C_{j+1} T_{l,r_p}^{\rm source}.
+\]
+形式逆与取系数已重构；Satake 因子、
+uniformizer 的单位界及重标后的 $p$ 指数
+仍待核验，不凭形式逆整性宣告 $c_i$ 整。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
