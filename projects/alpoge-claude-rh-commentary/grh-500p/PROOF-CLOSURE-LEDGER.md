@@ -3932,3 +3932,14 @@ RowsFinDimLink.rowsFinDim_link → automorphic_forms_finite_dimensional → Rows
 - I：复查奇部分 Jacobi 权、例外集、三线指数 −2η、固定模数和高度的量词。核验 Kedlaya 讲义第10.11定理 https://kskedlaya.org/ant/chap-errorbounds2.html ，保持无条件经典引用；解析纸面闭合不等同于 Lean 声明逐项内核重放。
 - 实际核读或复读精简版（grh-compact/src）：New/Data/DataExist.lean 634c6a1f88791a3bb770326785b70411e8289b41；New/Data/AdmissibleData.lean 04208a5044bb7cf6464ef142a14d939148bed834；New/Data/Different.lean 44f64349db3642e89b752cc92979999edac5c185；New/Columns/TwistedHeckeType.lean ccae44b8b21d1bface80bc3c8b10370a48c8ea48；New/Selmer/RibetElement.lean 188eeb68d437bfa58bcc30042d4eee66c2111e18；New/Filling/Moments.lean ec2cb964ede0d5eeae41a077dc6dbfface9c0444；New/Heights/OneDeterminant.lean 329f004f845b9e2becc896419c8594e82dfef0a6；另核读 ElementaryDivisors.lean 的末端证明并搜索定位 Counting、RibetFirstOrder、QuadFieldSplitting 等声明，未将搜索片段算作完整验收。
 - 静态检查：26718→34151 字符，增加7433；15个标签唯一，5处引用有目标，28对环境正确嵌套。实际 git ls-remote 本次仍报 github.com 无法解析，XeLaTeX 存在但未取得完整原件编译，Lean 不在 PATH；不提交未验证 PDF/log。不声明 II–IV 已闭合或 GRH 已完成。
+
+
+### v0.261 — 精简版第五层：整模配对、正型 Fourier 界与 Ribet 首项（2026-11-26）
+
+- 上游仍固定 72fead102f663d5c7a407964a13dc0cf9d977207。主稿依次提交 [9856a7a](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/9856a7af0e5668b6db352f0423196ca3ad498eef)、[8cc9b02](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/8cc9b02f93bb3e5a3bf68a946b221d204c208024)，最终 blob b0e5804b0505e47e4d04c0d8e5df3cf01c6d1ba1。只修改原主稿和台账，不增文件。
+- II：core:compact-pair 对实际非零参数给 of_pairing 的替代证明，RQ=I、βM≡aI mod aw，J=(I−QR)M 的 Smith 因子 t_i 非零且整除 aw 的计数 l 满足 e+l≤dim L。对剩余方向取 a⁻¹βQRMv_i，与基向量模极大理想一致；选取满秩子格，行列式与 a^e z^l 相伴。逐坐标消元把该预算传给任意有限族，保持 IndexDvd 实际定义，不以无限模基数代替。深度层数预算 Σh_i≤Σdim Vτ 的计数证明完成，深度权整除、Weyl 根引理、锥体积、近似投影仍开放。
+- III：core:compact-fourier 完整重构 card_mul_sum_det_le。Fourier 正交基与标准基的张量 Gram，固定向量和控制两向量范数，Cauchy–Schwarz 得加权特征和 ≤q^(n/2)Y；加法特征正交性得 qΣ_singular Θ≤2ΣΘ+q^(m+n/2)Y。新增固定条件保正型（张量 Gram），中央正交幂等元 Σ|x(g)|²=x(1)。实际各阶 minor 求和、energy_fixingSet_le 和 phase 二次积分的数值界仍待验收。
+- IV：core:compact-leading 及共同群环选择器：k 对全部字符为1、对每个行表示为0；q_e 的字符值 Cδ_ej，保留分母预算。分割 J_e 后模非整除 X_* 的单项式理想，首项系数为 ΠG_e(0)，无严格整除 X_* 的项。字符块、惯性块、公共 C 的估值核算给 b₀+Σb_e+t(Σv(o_v(1))+2|S|v(C))+(|J|+1)v(C)。ξ₀=1 保证 β_x=0。HasTriangleCost 到 Fitting 元素、Cramer 行构造和 trace ideal 实际关系未闭合。
+- I、V 维持纸面闭合、独立复核待完成。II、III、IV 未整体闭合。
+- 核读精简版：New/TwistedHecke/ElementaryDivisors.lean 1373fd6d510b5df87bfde3b6a0d7bdce4c7ee307；New/TwistedHecke/Counting.lean 42f70c497698b45ac20533664cb50929222151b9；New/Heights/OneDeterminant.lean 329f004f845b9e2becc896419c8594e82dfef0a6；New/Selmer/RibetFirstOrder.lean a05cb18d1ee62520f104d41361099db4b23cbe1f；New/Filling/Moments.lean ec2cb964ede0d5eeae41a077dc6dbfface9c0444；另搜索定位 New/Core/ModuleIndex.lean 的 IndexDvd 定义。
+- 主稿34151→39597字符，增加5446；18个标签唯一、5处引用有目标、34对环境正确嵌套。本轮没有取得完整 XeLaTeX 或 Lean 独立执行结果，不推送未经验证的 PDF/log，不将结构质检表述为编译通过。
