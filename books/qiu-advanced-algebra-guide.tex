@@ -58,7 +58,8 @@
 % 第五十三批：§10.5例31--82（下册第715--737页）。
 % 第五十四批：§10.5例83--94及习题1--9（下册第737--749页）。
 % 第五十五批：§10.6理论及例1--12、习题1--9（下册第749--771页）。
-% 下一批：§10.7正交群、酉群、辛群（下册第771页/PDF第1228页）。
+% 第五十六批：§10.7理论及例1--6、习题1--16、补充题十1--7（下册第771--789页）。
+% 下一批：第十章应用天地：酉空间在量子力学中的应用（下册第789页/PDF第1246页）。
 \documentclass[lang=cn]{elegantbook}
 \usepackage{amsmath,amssymb}
 \title{高等代数学习指导书}
@@ -73,7 +74,7 @@
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-原书分上、下册。上册第一至六章依次讨论线性方程组、行列式、线性方程组的进一步理论、矩阵运算、矩阵相抵与相似、二次型与矩阵合同；下册从第七章多项式环开始，印刷页码重新从第1页计。本稿依原书顺序整理，数学表达及推导重新排版，保留节内例题编号及印刷页码。当前覆盖上册印刷第4--430页及下册印刷第1--771页（至§10.6末），已整理第一至九章及§10.1--10.6知识要点、1086道例题、165道补充题、习题1.1--10.6共643个原书大题及独立解析，§10.7待续，不是全书逐字转录；仅供有权访问原件者私人学习。真实 ElegantBook 编译待验收；本稿为阶段性知识整理，部分几何原图暂用代表方程代替。
+原书分上、下册。上册第一至六章依次讨论线性方程组、行列式、线性方程组的进一步理论、矩阵运算、矩阵相抵与相似、二次型与矩阵合同；下册从第七章多项式环开始，印刷页码重新从第1页计。本稿依原书顺序整理，数学表达及推导重新排版，保留节内例题编号及印刷页码。当前覆盖上册印刷第4--430页及下册印刷第1--789页（至补充题十末），已整理第一至九章及§10.1--10.7知识要点、1092道例题、172道补充题、习题1.1--10.7共659个原书大题及独立解析，第十章应用天地待续，不是全书逐字转录；仅供有权访问原件者私人学习。真实 ElegantBook 编译待验收；本稿为阶段性知识整理，部分几何原图暂用代表方程代替。
 \part{上册}
 \chapter{线性方程组}
 \section{线性方程组的解法}
@@ -9073,6 +9074,183 @@ B^{\mathsf T}\begin{pmatrix}0&1\\-1&0\end{pmatrix}B
 \sol 不一定。取 $B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$，行列式为1，故为辛变换，但特征多项式为 $t^2+1$，在实数域无根。
 \par\noindent\textbf{9.} 判断 $B=\operatorname{diag}(K,K,K)$ 是否为六阶辛矩阵，其中 $K=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$。
 \sol 以原书分组顺序的 $J=\begin{pmatrix}0&I_3\\-I_3&0\end{pmatrix}$ 为标准度量，$Be_1=-e_2,\ Be_4=e_3$。因此 $f(Be_1,Be_4)=0$，但 $f(e_1,e_4)=1$，故不是辛矩阵。SymPy精确验证 $B^{\mathsf T}JB-J$ 的 $(1,4)$ 元为 $-1$。若更换辛基排列及标准度量矩阵，判据必须同时变换，不能仅凭行列式1或斜对称块形式断言辛性。
+\section{正交群，酉群，辛群}
+\subsection{内容精华（下册印刷第771--777页）}
+\paragraph{一、从线性变换到群。}
+保持某种度量的可逆变换在复合、取逆下封闭，并含恒等变换，但未必在加法或数乘下封闭。因此原书从正交变换、酉变换与辛变换抽象出群：非空集合 $G$ 配备结合的内部乘法，存在双侧单位元 $e$，每个 $a\in G$ 存在双侧逆元 $a^{-1}$。若 $e,e'$ 都是单位元，则 $ee'=e=e'$；若 $b,c$ 都是 $a$ 的逆元，则 $b=b(ac)=(ba)c=c$，故两者唯一。若乘法还交换，则称Abel群；此时可采用加法记号。
+由结合律可定义整数次幂，$a^0=e,\ a^{-m}=(a^{-1})^m$，并有 $a^ka^l=a^{k+l}$、$(a^k)^l=a^{kl}$。若 $ab=ba$，则 $(ab)^k=a^kb^k$ 对所有整数 $k$ 成立；一般群不能省略交换条件。有限群的元素数称为阶，记 $|G|$。
+\paragraph{二、典型群及其矩阵表示。}
+原书列出的变换群包括 $GL(V)$、$SL(V)$、$O(V)$、$SO(V)$、$U(V)$、$SU(V)$、正则正交空间的 $O(V,f)$ 与正则辛空间的 $Sp(V,f)$。其中 $GL$ 表示全体可逆线性变换，$SL$ 加上行列式1的限制；$O,U,Sp$ 分别保持相应度量，$SO,SU$ 额外要求行列式1。
+在给定基（实或复内积空间取标准正交基，辛空间取辛基）下，相应矩阵群为
+\[
+\begin{gathered}
+GL(n,F)=\{A:\det A\ne0\},\quad SL(n,F)=\{A:\det A=1\},\\
+O(n)=\{A\in M_n(\mathbb R):A^{\mathsf T}A=I\},\quad
+U(n)=\{A\in M_n(\mathbb C):A^*A=I\},\\
+SO(n)=O(n)\cap SL(n,\mathbb R),\quad
+SU(n)=U(n)\cap SL(n,\mathbb C).
+\end{gathered}
+\]
+对可逆对称矩阵 $D$，原书记 $O(D,F)=\{T\in GL(n,F):T^{\mathsf T}DT=D\}$；若 $D=\operatorname{diag}(I_p,-I_q)$、$p+q=n$，实域上记作 $O(p,q)$（$q=0$ 即 $O(n)$）。辛群为 $Sp(2r,F)=\{T:T^{\mathsf T}JT=J\}$，其中 $J=\begin{pmatrix}0&I_r\\-I_r&0\end{pmatrix}$，原书假设特征不为2。上述集合的群性质由度量保持式、行列式乘法性与取逆公式验证；由于度量矩阵可逆，保持度量的方阵必可逆。
+\paragraph{三、子群与同构。}
+定理1（子群判据）：非空子集 $H\subseteq G$ 是子群当且仅当 $a,b\in H$ 蕴含 $ab^{-1}\in H$。必要性由群的封闭性。反向，取 $a\in H$，得到 $aa^{-1}=e\in H$；再取 $e,b$ 得 $b^{-1}\in H$；于是 $a(b^{-1})^{-1}=ab\in H$，其余群公理从 $G$ 继承。原书用 $H<G$ 表示子群，不必是真子群。
+群同构是保持乘法的双射 $\sigma:G\to G'$。命题1：$\sigma(e)=e'$、$\sigma(a^{-1})=\sigma(a)^{-1}$。前者由满射性及 $\sigma(e)\sigma(a)=\sigma(a)$、$\sigma(a)\sigma(e)=\sigma(a)$ 对所有 $a$ 成立；后者由 $\sigma(aa^{-1})=\sigma(a^{-1}a)=e'$。同构的反身性、对称性、传递性分别来自恒等映射、逆映射及复合。矩阵表示是保持变换复合的双射，所以 $GL(V)\cong GL(n,F)$、$O(V)\cong O(n)$、$U(V)\cong U(n)$ 等；特殊群的对应通过行列式保持得到。
+\paragraph{四、Cayley定理（定理2）。}
+对非空集合 $\Omega$，其全体自双射在复合下构成全变换群 $S(\Omega)$；$n$ 元有限集合上的全变换群即 $S_n$。原书以群对自身的左平移构造任意群的具体实现：对 $a\in G$ 定义 $\sigma_a(x)=ax$，有
+\[
+\sigma_a^{-1}=\sigma_{a^{-1}},\qquad \sigma_a\sigma_b=\sigma_{ab}.
+\]
+因此 $G_L=\{\sigma_a:a\in G\}$ 是 $S(G)$ 的子群，而 $a\mapsto\sigma_a$ 是满射且保持乘法。若 $\sigma_a=\sigma_b$，作用于 $e$ 得 $a=b$，故同构。每个群都同构于一个变换群，有限群因而同构于某个置换群（推论1）。
+原书同时定义右正则表示 $\tau_a(x)=xa^{-1}$。之所以取逆，是因为 $\tau_a\tau_b(x)=xb^{-1}a^{-1}=x(ab)^{-1}=\tau_{ab}(x)$；直接用 $xa$ 会逆转乘法顺序。其同构性与左表示类似。
+\paragraph{五、几何对称群（命题2）。}
+在以图形中心为原点的平面欧几里得空间，保持图形 $\Gamma$ 整体不变的正交变换集合是 $O(V)$ 的子群：恒等保持图形，两个此类变换的复合仍保持图形，逆映射同样保持图形。原书由此说明群可以度量几何图形的对称性。
+等边三角形的六个对称为三次旋转（含恒等）与三个轴反射；正方形的八个对称为四次旋转与四个轴反射。设 $\rho$ 为转角 $2\pi/m$ 的旋转，$\tau$ 为经过中心的一个对称轴反射，则正 $m$ 边形的对称群为
+\[
+\{\rho^k,\tau\rho^k:0\le k<m\},\quad
+\rho^m=\tau^2=I,\quad \tau\rho\tau=\rho^{-1}.
+\]
+这一统一表示是对原书图10-3、图10-4的代数概括；原图未重绘。正多边形的每个对称由一个顶点的像及其相邻顶点的像确定，共至多 $2m$ 种，而上述构造恰有 $2m$ 个不同元素。原书还以Erlangen纲领说明研究变换群作用下的不变量是几何学的一个基本思想。
+\subsection{典型例题（下册印刷第777--786页）}
+\ex{1} 若 $A,B$ 为特征不为2的域 $F$ 上合同的可逆对称矩阵，证明 $O(A,F)\cong O(B,F)$。
+\prooftext 设 $B=P^{\mathsf T}AP$，定义 $\Phi(T)=P^{-1}TP$。则对 $T^{\mathsf T}AT=A$，
+\[
+\Phi(T)^{\mathsf T}B\Phi(T)=P^{\mathsf T}T^{\mathsf T}ATP=B.
+\]
+逆向共轭给出逆映射，且共轭保持乘积，故为群同构。此为原书通过同一正交空间的两个基所得同构的直接矩阵证明。
+\ex{2} 证明 $U(1)\cong SO(2)$。
+\prooftext $U(1)$ 为模为1的复数乘法群。映射
+\[
+e^{i\theta}\longmapsto
+\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+\]
+由模长和角度参数良定义，由二维正交变换的分类是双射，由三角函数加法公式保持乘法。故两个群同构。
+\ex{3} 求 $SU(2)$ 的元素及其Euler角分解。
+\sol 二阶酉矩阵首列若为 $(a,b)^{\mathsf T}$，则 $|a|^2+|b|^2=1$，其第二列为单位相位乘 $(-\bar b,\bar a)^{\mathsf T}$。行列式等于该相位，故
+\[
+SU(2)=\left\{\begin{pmatrix}a&-\bar b\\b&\bar a\end{pmatrix}:|a|^2+|b|^2=1\right\}.
+\]
+设 $b_\phi=\operatorname{diag}(e^{i\phi/2},e^{-i\phi/2})$、$c_\theta=\begin{pmatrix}\cos(\theta/2)&i\sin(\theta/2)\\i\sin(\theta/2)&\cos(\theta/2)\end{pmatrix}$，则
+\[
+b_\phi c_\theta b_\psi=
+\begin{pmatrix}
+\cos(\theta/2)e^{i(\phi+\psi)/2}&i\sin(\theta/2)e^{i(\phi-\psi)/2}\\
+i\sin(\theta/2)e^{i(\psi-\phi)/2}&\cos(\theta/2)e^{-i(\phi+\psi)/2}
+\end{pmatrix}.
+\]
+选 $\theta\in[0,\pi]$ 使 $\cos(\theta/2)=|a|,\ \sin(\theta/2)=|b|$；令 $\alpha=\arg a,\beta=\arg b$（零分量相位可任取），解 $(\phi+\psi)/2=\alpha,\ (\psi-\phi)/2=\beta-\pi/2$ 即得分解。原书第779页给出的 $\phi,\psi$ 同取 $[0,2\pi)$ 且全局唯一的断言不成立。例如 $a=b=1/\sqrt2$ 要求 $\theta=\pi/2$ 且 $\phi+\psi=0$（在所列区间内），从而下左元是 $i/\sqrt2$，矛盾。可改用 $\phi\in[0,4\pi),\psi\in[0,2\pi)$：同时将两角增减 $2\pi$ 不改变乘积，单独将任一角增减 $4\pi$ 也不改变乘积，所以总能选入该范围。$\theta=0,\pi$ 时仍存在参数冗余，不能断言全局唯一。
+\ex{4} 求 $SO(3)$ 的几何含义及Euler角表示。
+\sol 三阶实正交矩阵且行列式1，必有特征值1；其相应单位特征向量张成固定轴，正交补上的限制属于 $SO(2)$。所以任何 $SO(3)$ 元素都是绕过原点的某条轴的旋转（恒等变换也包括在内）。
+记
+\[
+B_\phi=\begin{pmatrix}\cos\phi&-\sin\phi&0\\\sin\phi&\cos\phi&0\\0&0&1\end{pmatrix},
+\qquad C_\theta=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}.
+\]
+原书Euler角表示为 $A=B_\phi C_\theta B_\psi$。为独立说明其存在性，设 $v=Ae_3$，取 $\theta\in[0,\pi]$ 使 $v_3=\cos\theta$。由于 $B_\phi C_\theta e_3=(\sin\phi\sin\theta,-\cos\phi\sin\theta,\cos\theta)^{\mathsf T}$，适当选 $\phi$ 即可使之等于 $v$。于是 $(B_\phi C_\theta)^{-1}A$ 固定 $e_3$ 且行列式1，必为某个 $B_\psi$，得到所需表示。原书第780页将 $\theta$ 的范围写为 $[0,\pi)$，会遗漏将 $e_3$ 映为 $-e_3$ 的变换，故必须包括 $\pi$；在 $\theta=0,\pi$ 时两个方位角也不唯一，原书的全局唯一性陈述须修正。
+\ex{5} 证明存在满群同态 $\Phi:SU(2)\to SO(3)$，且 $\ker\Phi=\{I,-I\}$。
+\prooftext 取迹零二阶Hermite矩阵的实空间 $V$，沿用原书调整后的基
+\[
+\eta_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\eta_2=\begin{pmatrix}0&i\\-i&0\end{pmatrix},\quad
+\eta_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+以 $\frac12\operatorname{tr}(HK)$ 为实内积，这三个矩阵构成标准正交基（§10.5例22）。对 $P\in SU(2)$，共轭 $H\mapsto PHP^{-1}$ 保持Hermite性、迹及内积，是 $V$ 上的正交变换。定义 $\Phi(P)$ 为此变换在 $\eta_i$ 基下的矩阵，则共轭复合直接给出 $\Phi(PQ)=\Phi(P)\Phi(Q)$。
+逐个作用于基向量得到
+\[
+\begin{aligned}
+b_\phi\eta_1 b_\phi^{-1}&=\cos\phi\,\eta_1+\sin\phi\,\eta_2,&
+b_\phi\eta_2 b_\phi^{-1}&=-\sin\phi\,\eta_1+\cos\phi\,\eta_2,\\
+b_\phi\eta_3 b_\phi^{-1}&=\eta_3,&
+c_\theta\eta_1 c_\theta^{-1}&=\eta_1,\\
+c_\theta\eta_2 c_\theta^{-1}&=\cos\theta\,\eta_2+\sin\theta\,\eta_3,&
+c_\theta\eta_3 c_\theta^{-1}&=-\sin\theta\,\eta_2+\cos\theta\,\eta_3.
+\end{aligned}
+\]
+故 $\Phi(b_\phi)=B_\phi,\Phi(c_\theta)=C_\theta$。由例3的修正分解，任意 $P$ 的像属于 $SO(3)$；由例4的修正分解，任意 $A\in SO(3)$ 都是 $\Phi(b_\phi c_\theta b_\psi)$，所以满射。
+若 $\Phi(P)=I$，则 $P$ 与所有 $\eta_i$ 交换。与 $\eta_3$ 交换迫使 $P$ 对角，再与 $\eta_1$ 交换迫使两个对角元相同，故 $P=zI$。因为 $\det P=1$，得到 $z^2=1$，所以 $P=\pm I$；反向两矩阵显然均在核中。此证明避免原书第783页核的角度取值计算中的参数边界问题。独立补充：每个像有恰好两个原像，不能把这满同态误作群同构。
+\ex{6} 探索 $U(r)$ 与 $O(2r)\cap Sp(2r,\mathbb R)$ 的关系。
+\sol 按原书实化基 $e_1,\ldots,e_r,ie_1,\ldots,ie_r$，将 $z=x+iy$ 写成实列向量 $(x^{\mathsf T},y^{\mathsf T})^{\mathsf T}$。复内积对第一变量线性，故
+\[
+(z,w)_{\mathbb C}=(z,w)_{\mathbb R}-if(z,w),\quad
+f((x,y),(u,v))=x^{\mathsf T}v-y^{\mathsf T}u.
+\]
+若复矩阵 $P=A+iB$（$A,B$ 实），其对应实矩阵为
+\[
+\mathcal R(P)=\begin{pmatrix}A&-B\\B&A\end{pmatrix}.
+\]
+实化保持乘法且单射；复酉性等价于同时保持实内积及上式辛配对，因此 $\mathcal R(U(r))\subseteq O(2r)\cap Sp(2r,\mathbb R)$。
+原书第785页正向证明从复线性变换出发，逆向尚需证明交群中的任意实矩阵具有复线性。设 $Q^{\mathsf T}Q=I,Q^{\mathsf T}JQ=J$。左乘 $Q$ 得 $JQ=QJ$，而实化后乘以 $i$ 的矩阵为 $-J$，所以 $Q$ 与复结构交换，确实对应复线性变换。也可按分块比较得 $Q=\begin{pmatrix}A&-B\\B&A\end{pmatrix}$。由同时保持两个实配对，恢复的复线性变换保持复内积，故属于 $U(r)$。因此严格结论为
+\[
+U(r)\cong O(2r)\cap Sp(2r,\mathbb R)
+\]
+（经 $\mathcal R$ 识别后可写等号）。
+原书点评以 $b_\phi=\operatorname{diag}(e^{i\phi/2},e^{-i\phi/2})$ 为例；令 $c=\cos(\phi/2),s=\sin(\phi/2)$，则
+\[
+\mathcal R(b_\phi)=\begin{pmatrix}c&0&-s&0\\0&c&0&s\\s&0&c&0\\0&-s&0&c\end{pmatrix}.
+\]
+由 $c^2+s^2=1$ 可验证该矩阵同时正交和辛。
+\subsection*{习题10.7（下册印刷第786--788页）}
+\noindent\textbf{1.} 群中方程 $ax=b$、$ya=b$ 的唯一解分别为 $x=a^{-1}b$、$y=ba^{-1}$。分别左乘或右乘逆元即得必要性，代入验证充分性。
+\par\noindent\textbf{2.} 若 $ax=ay$，两边左乘 $a^{-1}$ 得 $x=y$；若 $xa=ya$，两边右乘 $a^{-1}$ 得 $x=y$。这就是左右消去律。
+\par\noindent\textbf{3.} 对正方形，设 $\rho$ 为转角 $\pi/2$ 的旋转、$\tau_1$ 为关于一条轴的反射。四个 $\tau_1\rho^k$（$0\le k<4$）均为行列式 $-1$ 的正交变换，且彼此不同（左消去 $\tau_1$）。由于正方形恰有四个轴反射，这四个就是全部。
+\par\noindent\textbf{4.} 正六边形的对称群为 $\{I,\rho,\rho^2,\rho^3,\rho^4,\rho^5,\tau,\tau\rho,\tau\rho^2,\tau\rho^3,\tau\rho^4,\tau\rho^5\}$，其中 $\rho$ 旋转 $\pi/3$，$\tau$ 为任一对称轴反射。六条反射轴中三条通过相对顶点、三条通过相对边的中点。
+\par\noindent\textbf{5.} 设 $(H_i)_{i\in I}$ 为群 $G$ 的子群族。交集包含 $e$；若 $a,b$ 同属所有 $H_i$，则 $ab^{-1}$ 也同属所有 $H_i$。由定理1，交集是子群。空指标族时约定交集为 $G$。
+\par\noindent\textbf{6.} 证明结合的乘法有右单位元 $e_R$ 且每个元素有右逆时，$G$ 为群。
+\prooftext 记 $e=e_R$。对任意 $a$ 取 $b,c$ 使 $ab=e,bc=e$。于是 $a=ae=a(bc)=(ab)c=ec$，从而 $ba=b(ec)=(be)c=bc=e$。所以 $b$ 也是左逆。又 $ea=(ab)a=a(ba)=ae=a$，所以 $e$ 也是左单位元。由假设结合律已成立，故为群。
+\par\noindent\textbf{7.} 若非空集合上有结合乘法，且对任意 $a,b$ 方程 $ax=b$、$ya=b$ 都有解，证明是群。
+\prooftext 固定 $a_0$，取 $e$ 使 $a_0e=a_0$。对任意 $z$，由可解性写 $z=ya_0$，便有 $ze=y(a_0e)=z$。故 $e$ 是全体元素的右单位元。再对每个 $a$ 解 $ab=e$ 获得右逆，由第6题即为群。
+\par\noindent\textbf{8.} 证明中心化子 $C_G(a)=\{x\in G:xa=ax\}$ 为子群。
+\prooftext $e$ 属于该集合。若 $b$ 与 $a$ 交换，则 $b^{-1}$ 也与 $a$ 交换（由 $ba=ab$ 左右乘 $b^{-1}$）。若 $x,y$ 都与 $a$ 交换，则 $xy^{-1}$ 也与 $a$ 交换。应用定理1得结论。
+\par\noindent\textbf{9.} 求正四面体的旋转对称群。
+\sol 共有12个旋转：恒等；绕一个顶点与对面中心的连线转 $\pm2\pi/3$（四条轴，共8个）；绕相对棱的中点连线转 $\pi$（三条轴，共3个）。这些旋转确实保持正四面体。为证明无遗漏，将四个顶点标为 $1,2,3,4$。旋转诱导顶点置换，且由四个仿射无关点的像唯一确定。对任一有向体积，顶点置换的奇偶性决定符号，而旋转保持有向体积，因此只可能是偶置换，共 $4!/2=12$ 个（第10题证明计数）。上述12个旋转已达到上界。
+\par\noindent\textbf{10.} 以Vandermonde多项式 $f=\prod_{i<j}(x_i-x_j)$ 定义置换的奇偶性，并证明全体偶置换构成交错群 $A_n$，$|A_n|=n!/2$（$n\ge2$）。
+\prooftext 依原书令 $(\tilde\sigma g)(x_1,\ldots,x_n)=g(x_{\sigma^{-1}(1)},\ldots,x_{\sigma^{-1}(n)})$，约定置换乘法为函数复合。此处须审校原书第787页第(1)小问的运算顺序：直接代入实际上得到
+\[
+\tilde\sigma(\tilde\tau g)=\widetilde{\tau\sigma}g,
+\]
+因为第 $i$ 个自变量的下标成为 $\sigma^{-1}(\tau^{-1}(i))=(\tau\sigma)^{-1}(i)$。若去掉逆号，令 $(D_\sigma g)(x)=g(x_{\sigma(1)},\ldots,x_{\sigma(n)})$，则 $D_\sigma D_\tau=D_{\sigma\tau}$，才是保持上述乘法的作用。两种定义在Vandermonde多项式的符号判别上给出同样结果。
+任一置换仅重新排列差因子并可能变号，故 $\tilde\sigma f=\varepsilon(\sigma)f$，其中 $\varepsilon(\sigma)\in\{\pm1\}$。由于符号可交换，即使采用反序的作用，仍有 $\varepsilon(\sigma\tau)=\varepsilon(\sigma)\varepsilon(\tau)$。$A_n=\{\sigma:\varepsilon(\sigma)=1\}$ 包含恒等且对 $ab^{-1}$ 封闭，故为子群。任取一个对换 $t$，它使 $f$ 变号，乘以 $t$ 在偶置换与奇置换之间建立互逆双射。数域特征零保证正负符号不同，故 $n!$ 个置换中恰好一半为偶置换。
+\par\noindent\textbf{11.} 证明任一置换能写成对换的乘积，且对换个数的奇偶性由置换唯一决定。
+\prooftext 依次将排列的第 $1,2,\ldots,n$ 个位置用对换恢复至自然顺序，每步至多一个对换，故逆向得到所需分解。每个对换的符号为 $-1$，所以若分解含 $k$ 个对换，其符号为 $(-1)^k$，与分解无关。另一方面 $f$ 在置换自变量后，各反序对 $i<j,\ a_i>a_j$ 恰贡献一次负号，因此符号也等于 $(-1)^{\operatorname{inv}(a_1,\ldots,a_n)}$（取逆不改变符号）。故对换个数与排列逆序数同奇偶。
+\par\noindent\textbf{12.} 由第11题，偶置换的任意对换分解均有偶数个因子；反之若存在这样的偶数因子分解，符号为1，故为偶置换。
+\par\noindent\textbf{13.} 证明置换可唯一（不计各轮换的排列次序及轮换内部循环移位）分解为不相交轮换。
+\prooftext 从任一点 $a$ 出发依次考察 $a,\sigma(a),\sigma^2(a),\ldots$。有限性和双射性保证首次返回的是 $a$ 本身，得到一条轮换轨道。再从未使用的点开始构造，直到全部点用尽。不同轨道不相交，所得轮换彼此交换且乘积为 $\sigma$。轨道由 $\sigma$ 决定，所以分解唯一；长度1的轮换可统一省略。原书所称唯一性须理解为轮换的循环写法也等价。
+\par\noindent\textbf{14.} 长度 $r$ 的轮换可写成 $(a_1\,a_r)(a_1\,a_{r-1})\cdots(a_1\,a_2)$，共 $r-1$ 个对换。因此它为偶置换当且仅当 $r$ 为奇数。
+\par\noindent\textbf{15.} 用轮换表示 $A_3,A_4$ 的所有元素。
+\sol $A_3=\{e,(123),(132)\}$。$A_4$ 包含恒等、八个三轮换及三个双对换，具体为
+\[
+\begin{gathered}
+e,\ (123),(132),(124),(142),(134),(143),(234),(243),\\
+(12)(34),(13)(24),(14)(23).
+\end{gathered}
+\]
+三轮换与双对换的符号均为1，列出的12个互异元素由第10题计数即知无遗漏。
+\par\noindent\textbf{16.} 证明正四面体的旋转对称群同构于 $A_4$。
+\prooftext 将旋转映到其在四个顶点上的置换，所得映射保持复合。固定全部四个仿射无关顶点的变换必为恒等，故该映射单射。由第9题有向体积论证，像属于 $A_4$；两群的阶均为12，故满射，是群同构。
+\section*{补充题十（下册印刷第788--789页）}
+\supp{1} 验证矩阵交换子 $[A,B]=AB-BA$ 的双线性、反交换律与Jacobi恒等式。
+\prooftext 分配律给出 $[A+C,B]=[A,B]+[C,B]$、$[A,B+C]=[A,B]+[A,C]$；标量与矩阵乘法相容，故 $[kA,B]=k[A,B]=[A,kB]$。交换两个变量得到 $[A,B]=-[B,A]$，且 $[A,A]=0$。展开
+\[
+[A,[B,C]]=ABC-ACB-BCA+CBA
+\]
+以及循环置换所得另外两项，六种三因子乘积各以正、负号出现一次，故 $[A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0$。
+\supp{2} 证明迹零矩阵在交换子下构成李代数 $\mathfrak{sl}(n,F)$。
+\prooftext 原书以双线性、反交换律及Jacobi恒等式定义李代数，并记矩阵李代数为 $\mathfrak{gl}(n,F)$。迹零矩阵是线性子空间；$\operatorname{tr}[A,B]=\operatorname{tr}(AB)-\operatorname{tr}(BA)=0$，所以交换子封闭，其余公理由第1题继承。若底域特征2，仅反交换律不能推出交替律 $[x,x]=0$；通常李代数定义还要求交替性。矩阵交换子本身恒满足这一条件，因此本题不受该定义差异影响。
+\supp{3} 证明特征不为2时斜对称矩阵构成李代数 $\mathfrak{o}(n,F)$。
+\prooftext 若 $A^{\mathsf T}=-A,B^{\mathsf T}=-B$，则 $[A,B]^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}-A^{\mathsf T}B^{\mathsf T}=BA-AB=-[A,B]$。普通线性组合也保持斜对称性，故为交换子封闭的线性子空间，其余公理继承第1题。
+\supp{4} 证明所有斜Hermite矩阵在实数域上构成李代数 $\mathfrak u(n)$。
+\prooftext 实线性组合保持 $A^*=-A$（一般复数乘法不保持）；若 $A^*=-A,B^*=-B$，则 $[A,B]^*=BA-AB=-[A,B]$。所以它是矩阵交换子下的实李代数。
+\supp{5} 证明迹零斜Hermite矩阵构成实李代数 $\mathfrak{su}(n)$。
+\prooftext 该集合是 $\mathfrak u(n)$ 的实线性子空间，且由迹的循环性知任意两个矩阵的交换子迹为零，由第4题知其仍斜Hermite，故交换子封闭。
+\supp{6} 求上述典型李代数的维数。
+\sol 对正整数 $n$，$\dim_F\mathfrak{gl}(n,F)=n^2$。迹映射为满射的线性函数（$\operatorname{tr}E_{11}=1$），故 $\dim_F\mathfrak{sl}(n,F)=n^2-1$，即使特征整除 $n$ 亦成立。斜对称矩阵对角元为零，上三角元素自由确定下三角，故 $\dim_F\mathfrak o(n,F)=n(n-1)/2$（特征不为2）。
+斜Hermite矩阵的 $n$ 个对角元为纯虚数，各提供一个实参数；上三角 $n(n-1)/2$ 个复元素各提供两个实参数，下三角由斜共轭关系确定。因此
+\[
+\dim_{\mathbb R}\mathfrak u(n)=n+2\frac{n(n-1)}2=n^2,\qquad
+\dim_{\mathbb R}\mathfrak{su}(n)=n^2-1.
+\]
+后式因迹零恰增加一个实线性约束（迹映到 $i\mathbb R$ 且满射）。
+\supp{7} 证明复矩阵指数在 $\mathfrak u(n)$ 上的限制为到 $U(n)$ 的满射。
+\prooftext 采用补充题九第4题的标准矩阵幂级数定义。若 $X^*=-X$，则 $(e^X)^*=e^{X^*}=e^{-X}$，而 $e^{-X}e^X=I$，故指数为酉矩阵。反向任取 $U\in U(n)$，由酉谱定理写 $U=P\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_n})P^*$，$\theta_j\in\mathbb R$。令 $X=P\operatorname{diag}(i\theta_1,\ldots,i\theta_n)P^*$，则 $X^*=-X$ 且由矩阵指数的相似不变性得 $e^X=U$，故满射。角度可以增减 $2\pi$，故并非单射（独立补充）。
 \section*{阶段质检与衔接}
-第五十五批重新打开1512页扫描PDF并逐页渲染核对第1206--1228页（下册印刷第749--771页），完整整理§10.6定理1--17、相关命题推论及例1--12、习题1--9，新增12道例题、9个课后大题，共21组；累计1086道例题、643个课后大题、165道补充题，共1894组。SymPy精确验证Lorentz变换的度量保持式、例1的正交性及特征向量、例10(4)辛矩阵判据及习题9反例。补严定理17通用多项式平方根证明的统一符号论证，区分正则与正定、给定保距映射与存在保距同构、有限域上多项式恒等式与逐点求值。新增题号、环境、花括号及数学分隔符静态检查通过。下一批从§10.7正交群、酉群、辛群（下册第771页/PDF第1228页）继续。正文为知识摘要与独立解析，非逐字转录；本地kpsewhich未找到ElegantBook类，真实XeLaTeX编译及全书数学终审尚未完成。
+第五十六批重新打开完整1512页扫描原件，逐页渲染核对PDF第1228--1246页（下册印刷第771--789页），完成§10.7理论、例1--6、习题1--16及补充题十1--7，新增6道例题、16个课后大题、7道补充题，共29组；累计1092道例题、659个课后大题、172道补充题，共1923组。独立修正SU(2)、SO(3)的Euler角范围与唯一性，补严SU(2)到SO(3)的核及满射证明和酉群实化交群的逆向复线性论证；注明置换代入作用的乘法顺序问题与特征2的李代数定义边界。新增段落题号、环境、花括号与数学分隔符静态检查通过。下一批从第十章应用天地：酉空间在量子力学中的应用（下册第789页/PDF第1246页）继续。正文为知识摘要与独立解析，非逐字转录；真实ElegantBook编译及全书数学终审尚未完成。
 \end{document}
