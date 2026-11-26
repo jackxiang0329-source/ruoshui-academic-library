@@ -5607,6 +5607,167 @@ $\gamma^{-1}(\mu F(\phi,qx))
 小素数检测点仍未闭合，不宣称整个 Selmer
 长度定理已经验收。
 
+
+\subsection{IV：小素数统一检测点与 Selmer 长度预算}
+核对 \texttt{OddShaBound.lean} 的
+\texttt{exists\_detecting\_points\_cocycles}，
+\texttt{Avatars.lean} 的
+\texttt{exists\_detecting\_points\_hom} 与
+\texttt{index\_pow\_at\_places\_le}。
+这里直接使用经典类域论和局部乘法群结构，
+只重构实际需要的有限检测及计数，
+不重复证明一般 Artin 存在定理。
+
+设 $F$ 为全虚数域，$S$ 为有限处集合，
+$m_0\ge1$。连续同态
+$z:G_F\to B$（$B$ 离散加法群），若
+$m_0z=0$ 且在 $S$ 外惯性上消失，
+则由全局 Artin 互反通过有限阿贝尔群
+\[
+ A(F,S,m_0)=
+ \mathbb A_{F,f}^{\times}/
+ \left(F^\times
+       \prod_{v\notin S}O_v^\times
+       \prod_{v\in S}(F_v^\times)^{m_0}\right).
+\]
+这里乘积子群指有限 id\`ele 中各处分量的
+嵌入，商中有限处集合为 $S$。
+严格地说，可先取闭包；因为下述商有限且
+分母含开子群，分母本身闭。
+经典互反把该商识别为有限阿贝尔扩张的
+Galois 商，故可选择 Galois 元素提升其生成元。
+它映到理想类群的某个商；核由 $S$ 处的
+单位群像生成，故其阶整除
+\[
+ h_F\prod_{v\in S}
+              [F_v^\times:(F_v^\times)^{m_0}] .
+\]
+这里不声称每个局部因子在核中独立；
+只是它们的直积满射至该核。
+每个局部指数有限，来自 uniformizer 的
+$\mathbb Z$ 因子、有限单位根部分及
+开单位子群的有限秩 $\mathbb Z_p$ 模结构。
+分解有限阿贝尔群为非平凡循环因子，
+若阶为 $n_1,\ldots,n_j\ge2$，
+则 $\prod n_i=|A(F,S,m_0)|$，
+且 $j\le\log_2|A(F,S,m_0)|$。
+选各生成元的 Galois 提升即得检测点，
+每点值被相应 $n_i$ 杀。
+这给源 \texttt{exists\_detecting\_points\_hom}
+所需的实际结论。
+
+特别取 $F=\mathbb Q(\zeta_M)$、
+$M=N\ell^2$，$S$ 为 $\ell$ 上方处，
+$m_0=\ell$。
+令 $d_F=[F:\mathbb Q]\le M$。
+每个 $\ell$ 进局部域的乘法群
+$F_v^\times/(F_v^\times)^\ell$
+的阶至多 $\ell^{[F_v:\mathbb Q_\ell]+2}$：
+uniformizer 贡献1个 $\mathbb F_\ell$
+维数，主单位群自由 $\mathbb Z_\ell$ 秩
+$[F_v:\mathbb Q_\ell]$，有限 $\ell$ 幂
+单位根群循环，至多再贡献1维；
+素于 $\ell$ 的有限部分不贡献。
+包括 $\ell=2$，不假设单位群没有挠元。
+故局部指数之积至多 $\ell^{3d_F}$，
+因 $\sum_{v\mid\ell}[F_v:\mathbb Q_\ell]=d_F$
+且 $|S|\le d_F$。
+
+为控制类数，直接用经典 Minkowski 理想类
+代表界及 cyclotomic 判别式公式
+$|\mathrm{disc}(F)|\le M^{d_F}$。
+每个理想类有范数至多
+$B=2^{d_F}M^{d_F}$ 的整理想。
+对于整数 $n=\prod p^{a_p}$，
+范数为 $n$ 的理想数至多
+$\prod_p(a_p+1)^{d_F}\le n^{d_F}$：
+每个 $p$ 上方至多 $d_F$ 个素理想，
+指数均不超过 $a_p$。
+因此
+\[
+ h_F\le B^{d_F+1},\qquad
+ \log_2 h_F\le d_F(d_F+1)(1+\log_2 M)
+                    \le4M^3 .
+\]
+最后一步用 $d_F\le M$、$M\ge4$。
+这只需所用的粗类数上界，不追求最佳常数。
+由此得到 $G_F$ 上的 $\ell$ 扭、$S$ 外
+不分歧同态的检测点数至多
+$4M^3+3M\log_2\ell$。
+
+设 $E\subset\mathbb Q(\zeta_N)$，
+则 $G_F\subset G_E$，指数不超过 $M$。
+将上述检测点加入 $G_E/G_F$ 的一组代表。
+该集合只依赖 $E,N,\ell$，
+不依赖 $O,e,\nu$。
+对任意 $G_E$ 上 $\mathrm{cyc}_\ell^{-e}$
+系数的连续 cocycle $z$，在 $\ell$ 外
+不分歧，若 $\ell z=0$ 且所有测试点为零，
+则 $z|_{G_F}$ 是同态，因为 $G_F$
+的 cyclotomic 模 $\ell$ 作用平凡。
+类域论检测给该限制为零；
+再由 cocycle 公式和商代表值为零，
+得到 $z=0$。
+对 $\ell^\nu z=0$ 的一般情形，
+归纳于 $\nu$：$\ell z$ 在同一测试集
+为零且被 $\ell^{\nu-1}$ 杀，
+故 $\ell z=0$，再用刚才的基例。
+所以同一组测试点适用于所有 $\nu,e,O$。
+这里不需要对 $\varphi(M)$ 取逆。
+
+设 $y=N+t+3$，$\ell\le y^2$，
+则 $M=N\ell^2\le y^5$，$y\ge4$。
+上述总点数至多
+\[
+ M+4M^3+3M\log_2\ell\le8M^3
+ \le8y^{15}\le y^{20}.
+\]
+这恢复源小素数的统一检测点界，
+采用更简单的仅检测 $\ell$ 扭的类域商，
+因为归纳提升到全部 $\ell^\nu$ 已明确证明。
+亦可由同一有限商论证获得
+\texttt{finite\_vanishingCocycles}：
+对有限系数模，取一个固定 cyclotomic
+有限扩张使字符作用平凡，
+限制后的同态被系数模的指数杀，
+且在有限处集外不分歧；
+上述有限类域商使同态集合有限。
+连同原群商有限多个代表的值，
+cocycle 数目有限。该有限性用于 v0.272
+大素数检测点的预选 Chebotarev 素数。
+对 $e=0$ 的全部不分歧同态，
+可直接通过全局理想类群，恢复此前长度
+$\le v(h_E)$，不需要上述粗数目估计。
+
+现在对 $0<e<t$，取 v0.266 的 $X_e$，
+$Y_e=16\varphi(N)X_e^2$。
+本轮字符分解及 annihilator 子链给
+$Y_e$ 杀 $\mathrm{shaOdd}$。
+小素数 $\ell\le y^2$ 用上面的共同检测集；
+大素数 $\ell>y^2$ 用已重构的导数类、
+模 $\ell$ 互反、降阶及字符分解
+（此时 $\ell>N+e+3$）。
+两者均给至多 $y^{20}$ 个检测点。
+检测点取值的直接和注入给
+\[
+ \operatorname{length}_O\mathrm{shaOdd}
+ \le y^{20}v(Y_e)
+ \le v\left(h_E\prod_{0<j<t}Y_j^{y^{20}}\right).
+\]
+由 v0.265 的整数尺度推导，该共同非零整数
+至多 $2^{4(N+t+3)^{27}}h_E$。
+至此 \texttt{exists\_length\_shaOdd\_le}
+的奇分量、大小素数检测、长度及统一整数
+已有相连的纸面证明。仍消费经典类域论、
+局部乘法群结构、Minkowski、Gauss 和恒等式、
+非有效 Chebotarev、Kummer 与惯性理论；
+这些经典输入的适用性及源接口需要独立复核，
+未完成 Lean 内核重放。
+这只是板块 IV 的奇部长度子链，不等于
+\texttt{exists\_isFitFamily}、Taylor--Wiles
+素数三角、Ribet 分母及实际 lift 体积高度
+的全部闭合。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
