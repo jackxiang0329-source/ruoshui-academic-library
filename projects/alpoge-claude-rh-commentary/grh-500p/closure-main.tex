@@ -5027,6 +5027,140 @@ $X=\ell^{m-1}X'$ 且 $X'$ 为单位。
 小素数 ray class 检测点及奇字符分量向
 CM Selmer 模的传递仍需独立重构。
 
+
+\subsection{II：标记处的奇阶平衡及低列预算}
+核对 \texttt{JetExponentBound.lean} 的
+\texttt{IsServed.m\_dvd\_orderOf}、
+\texttt{IsMarked.notMem\_thick}、
+\texttt{sum\_inducedPlace\_sub\_star\_eq\_zero}、
+\texttt{lowColumns\_lowBoxes\_bounds} 与
+\texttt{sum\_lowColumns\_le}。
+设 $p$ 为 served 素数，$g=\mathrm{placeOfInt}(-p)$，
+$o_0$ 为其模 $N_0$ 的阶，$o_0$ 为奇数。
+源 $m$ 为 $2$ 的幂，
+$2^s\mid N_1$，且 $s\ge2\log_2 m$。
+用标准 2-adic LTE 公式核对阶：
+若 $u=-p$ 为奇数，非短条件即
+$m\nmid u-1$、$m\nmid u+1$。
+因此 $v_2(u\pm1)<\log_2m$，
+且两者之一恰为1。
+若 $u^j\equiv1\bmod2^s$ 且 $j$ 奇，
+则 $v_2(u^j-1)=v_2(u-1)<s$，矛盾。
+若 $j$ 偶，则
+$v_2(u^j-1)=v_2(u-1)+v_2(u+1)+v_2(j)-1
+\le\log_2m-1+v_2(j)$。
+故 $v_2(j)\ge s-\log_2m+1\ge\log_2m$，
+所以 $m\mid\mathrm{ord}(g)$。
+这里 $p$ 为奇数是实际小 nonsplit 素数
+范围的源前件（源还给更强 $p\ge13$）。
+
+对标记集合 $\Lambda$，任何诱导处属于
+$\Lambda$ 或 $\bar\Lambda$ 的 $\sigma$，
+都与某个 top $\tau$ 属同一 $g$ 轨道：
+这是源 \texttt{inducedPlace\_eq\_or\_star\_iff}
+的分解群识别，消费惰性 Frobenius 生成
+及复共轭处对应。故模 $N_0$ 的类
+$[\sigma]$ 属于奇阶循环群 $\langle[g]\rangle$。
+thick 的类为 $-1$，阶为2，不能属于该群。
+于是这两组诱导处的所有嵌入均非 thick。
+所以 $\sigma$ 和 $g\sigma$ 在上述集合
+具有完全相同的权 $w_j$，且源惰性条件给
+$\mathrm{inducedPlace}(g\sigma)=
+\overline{\mathrm{inducedPlace}(\sigma)}$。
+在有限嵌入集上作置换 $\sigma\mapsto g\sigma$，
+对任意权函数 $F$ 直接得到
+\[
+ \sum_{\sigma:\,l(\sigma)\in\Lambda}
+        F(w_j(\sigma),l(\sigma))
+ =
+ \sum_{\sigma:\,\bar l(\sigma)\in\Lambda}
+        F(w_j(\sigma),\bar l(\sigma)).
+\]
+这给 v0.271 所用的标记权平衡。
+对 full marking，若两个未排除的 top
+$\sigma$、$g^e\sigma$ 发生碰撞，源
+\texttt{IsCollision.ne\_and\_odd\_and\_dvd}
+给 $e$ 奇且 $p\ne d$。
+它们的诱导处互为共轭，
+full marking 恰选其中一侧，矛盾。
+因此 full marking 的碰撞和为零。
+实际存在 full marking 也可按对偶处
+无序对选择一侧；若需两侧均由 top 诱导，
+取 $g^{o_0}\sigma$，因为 $o_0$ 奇且其
+模 $N_0$ 类为1，仍为 top 且诱导共轭处。
+
+\paragraph{低列及低盒的终端尺度估计。}
+用源 $h_2=r^8,\ h=2h_2,\ t=5r$，
+$k+m=r+1$、$r\in[x^5,3x^5]$。
+$a,b_1,b_2$ 为向上取整至 $N_1$ 倍数，
+故 $0\le b_i-w_\sigma<N_1$
+（$i$ 按 thick 与否选择）。
+因此 $w_j(\sigma)=b_i+jh+h_2$，
+对 $j\le2m$ 有
+$w_\sigma+h_2\le w_j(\sigma)
+\le w_\sigma+N_1+(2j+1)h_2$。
+固定 $N_0$，源 $N_1=N_0\#\mathrm{tops}$
+及 $\#\mathrm{tops}\le x^{11}(\log b)^{1/5}$
+给 $N_1=O(x^{12})$；
+$h_2=O(x^{40}),m=O(x^{1/2})$，
+故 $N_1+(4m+1)h_2\le x^{42}$
+于充分大 $x$。
+源 $\kappa_\sigma(k)=w_1(\sigma)
+-\lfloor(k+t+1)/2\rfloor$
+为自然数差；因 $h_2\ge(k+t+1)/2$，
+它至少为 $w_\sigma$，且不超过
+$w_\sigma+x^{42}$。
+其他非高度1、非高度 $k$ 的列数
+每个高度至多 $h$，且不超过 $n_{j+1}$
+种高度；故
+\[
+ \begin{aligned}
+ w_\sigma&\le r_\sigma
+       \le w_\sigma+x^{42}+n_{j+1}h,\\
+ kw_\sigma&\le B_\sigma
+       \le kw_\sigma+kx^{42}+n_{j+1}^2 h .
+ \end{aligned}
+\]
+因为 $n_{j+1}=O(x^{11/2})$、$k=O(x^5)$、
+$h=O(x^{40})$，
+两误差均至多 $x^{60}$ 于充分大 $x$。
+由此接上 v0.271 的 jetExponent 比较，
+不再把低列低盒估计当作未展开黑箱。
+这是终端充分大范围，统一
+\texttt{HasLogBound} 的精确阈值仍待核查。
+
+在标记偶处集合 $E$，$w_\sigma=a/x_1$。
+设 $R=\mathrm{ceilLogM}(p)$、$u=a/(pm)$。
+若 $p<m$，则 $R=O(\log x)$，
+$Rp m/x_1$ 趋于0，且 $Rx^{60}/u$ 趋于0，
+由源尺度可取 $Rr_\sigma\le u$。
+若 $p\ge m$，则 $R=1$，served 强制 $o_0=1$，
+故每个标记偶处的嵌入也是 top。
+由 $x^{60}\le u$ 得
+$Rr_\sigma\le u+a/x_1$。
+所以两情形合一为
+$Rr_\sigma\le u+
+{\bf1}_{\sigma\in\mathrm{tops}}a/x_1$。
+又 $|\Lambda|\le f$，
+$\delta_p=Rf(n_m+R)$。
+由于 $f=O(x^{12})$、$n_m=O(x^{11/2})$，
+$\delta_p\le u$ 于充分大 $x$。
+故
+\[
+ |\Lambda|\delta_p+R\sum_{\sigma\in E}r_\sigma
+ \le2fu+|\mathrm{tops}\cap E|a/x_1
+ \le\mathrm{loss}(p)/m+
+             |\mathrm{tops}\cap E|a/x_1 .
+\]
+末步用 $(\log b)^2\ge2$。
+这恢复 \texttt{sum\_lowColumns\_le}
+的终端范围版本。配合 v0.270 的 gauge 合成、
+v0.271 的 jet 比较，标记预算的组合部分已具
+连通纸面推导。局部 Weil raising、单步
+theta pairing、Hecke 代表与 $N$-adic Fourier
+仍是实际未闭合供给。板块 III 本轮未新增
+局部核证明，不虚报进度。
+
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
