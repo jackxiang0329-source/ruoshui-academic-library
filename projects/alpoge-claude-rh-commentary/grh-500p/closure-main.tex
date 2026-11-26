@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.284（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.285（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -10117,6 +10117,334 @@ Haar 测度与乘积 Haar 测度在同构下只差
 实际 finite sieve system 及 packet/mass
 归一化。底层固定向量衰减并不独自推出
 完整 Bessel 能量常数 $1+9b^{-4}$。
+
+\section{第二十九层：有限频率界与顶层筛法的接口（v0.285）}
+\subsection{III：局部频率的分母与两个权函数}
+核对 \texttt{TopFloor.lean} 的
+\texttt{enorm\_floorForm\_le}。
+固定标准水平、$K_g\le Z\le K$，
+令 $\mathfrak m_Z=M(Z)M(K_g)/\nu^2$，
+$n=\varrho+1$、$k=|\kappa|$。
+记 $A=\prod_{v\in T}E_v$、
+$R=\prod_{v\in T}O_v$。
+对于 $\xi\in A^\times$（各分量非零，
+不要求 $\xi\in R^\times$），定义
+\[
+ D(\xi)=[R:R\cap\xi^{-1}R],\qquad
+ I(\xi)=\mathrm{genIndex}(\xi).
+\]
+取 $R$ 的加法 Haar 体积为1，
+则 $D(\xi)=\prod_{v\in T}q_v^{\max(0,-v(\xi_v))}$，
+$I(\xi)=\prod_{v\in T}q_v^{v(\xi_v)}$。
+因此 $D(\xi)\ge1$，$I(\xi)>0$，
+且 $\mathrm{vol}(R\cap\xi^{-1}R)=D(\xi)^{-1}$。
+对 $\xi$ 非整，$I(\xi)$ 可以小于1；
+不能将它当作总是正整数的子群指数。
+空的处集按空积1理解。
+
+源 \texttt{finHeadWeight} 定义
+\[
+ \Lambda_{K,j}(p)=\prod_{l<j}
+ \begin{cases}
+ \sqrt{I(P_l)}^{\,K},&P_l\in R,\\
+ 0,&P_l\notin R,
+ \end{cases}\qquad
+ P_l=\prod_{a=0}^{l}p_a .
+\]
+这是部分乘积的权，而非各单独 $p_l$ 的权。
+如果实际 \texttt{formMajorant} 非零，
+源 \texttt{exists\_gauge\_depth\_of\_ne\_zero}
+经 \texttt{minors\_mem\_ofSize} 给所有
+$P_l,Q_l$ 整；令
+$\beta_p=\prod_{l<j}P_l$，
+$\beta_q=\prod_{l<j}Q_l$。
+则 $\Lambda_{K,j}(p)=\sqrt{I(\beta_p)}^K$。
+源选择深度
+$\alpha=g\,\overline{\beta_p\beta_q}\,\beta_p\beta_q$
+的 gauge，在同一 gauge 中两族均为头，
+$j\ne0$ 时 $g^{-1}$ 尺寸1，
+且每个 $p_i^{-1}-q_i^{-1}$ 尺寸1。
+其关键预算是
+\[
+ \Gamma.\Lambda^{E}\le
+ (2/\mathrm{md}(g))^K\Lambda_{K,j}(p)\Lambda_{K,j}(q)
+ \quad(4E\le K).
+\]
+整头和 gauge 的尺寸条件必须从实际矩阵
+minor 引理取得；本稿仅展开其预算的消费，
+未把任意部分乘积整性视为足够条件。
+
+源频率估计允许两种不同的 $\omega$：
+一是 $\omega(x)=\psi(\xi\,\mathrm{frameGram}(x)_{jj})$；
+二是 $j=i+1,\ \omega=1$，
+$\xi=g^{-1}(p_i^{-1}-q_i^{-1})$。
+后一频率来自相邻两头的差，不是积分中
+人为插入的字符。两类都要求 $\xi\in A^\times$。
+若 majorant 恒零，则对应形式为零。
+否则以同一 gauge 取
+$\beta=\alpha^{200n^2}$，用下述有限处
+选择将频率的分母与局部字符控制连接。
+
+对于每个分量，取 $\eta_v=\xi_v$
+若 $v(\xi_v)\le v(\beta_v)$，
+否则取 $\eta_v=\beta_v$。
+于是 $\eta\in A^\times$，$\eta-\xi\in\beta R$，
+$w=\beta/\eta\in R$，$\xi/\eta\in R$。
+若 $z$ 的 gauge 尺寸保证 $\beta z\in R$，
+则 $\psi((\eta-\xi)z)=1$，
+从而 $\psi(\eta z)=\psi(\xi z)$。
+这就是源 \texttt{valPair} 选择的
+乘积分量解释，只在该有限半局部环内使用。
+在第二类权函数中源直接取 $\eta=\xi,w=\beta$，
+使用头尺寸给 $\xi\beta\in R$。
+在两种情形均有 $\xi w\in R$。
+因此 $wR\subset R\cap\xi^{-1}R$，
+\[
+ \mathrm{md}(w)\le D(\xi)^{-1}.
+\]
+第一类用 $\eta$ 代替 $\xi$ 的字符值，
+第二类用 \texttt{formModulus\_sq\_le\_of\_heads}；
+\texttt{formModulus\_sq\_le\_of\_char}
+则处理第一类。源由这些实际积分定理得到
+$\mathrm{formModulus}^2\le
+(c/\mathrm{md}(\eta))^{|\iota|}\mathrm{selfNormProduct}$。
+不能从字符在一个小集合相同推断两种
+形式在全部群上相同。
+
+源在 \texttt{lintegral\_shells\_le} 中取
+指数 $t+12$，假设 $t+10^{10}n^4\le k$。
+这是因为额外12在开平方后为
+6次分母体积损失，最终用
+$\mathrm{md}(w)^6\le D(\xi)^{-6}$；
+另有 gauge 成本经 $E=2\cdot10^9n^4$ 及
+$4E\le K$（$K\ge10^{10}n^4$）吸收。
+具体从 $\mathrm{formModulus}^2$ 到壳层
+参数的转换还消费源 \texttt{data\_mem}、
+$\mathrm{volumeExponent}$ 以及 $\Gamma.\mathrm{md\_le}$。
+在这些源输入成立时，精确末式为
+\[
+ \left|\mathrm{floorForm}_j(p,q;\omega)\right|
+ \le\mathfrak m_Z
+ \frac{\sqrt{I(\xi)}^{\,t}}{D(\xi)^6}
+ (2/\mathrm{md}(g))^K\Lambda_{K,j}(p)\Lambda_{K,j}(q).
+\]
+此处不因 $\sqrt{I(\xi)}<1$ 而随意增大
+其指数。源使用 $t$ 原值并从 $t+12$
+保留分母六次幂；本节保留上述深层
+壳层与局部加权积分的验证边界。
+
+\subsection{III：有限频率包络的指数吸收}
+取 $K=n^6$、$t=k-n^7$。
+源 \texttt{pow\_chain} 给
+$10^{10}n^4\le n^6$、
+$3n^6+12\le n^7\le k$，
+故上一节所需 $K$ 与 $t$ 条件均成立。
+设 $f=\mathrm{numInfPlaces}(E)$，
+$g_0=q_0q_1\le b^{23}$。
+源 \texttt{md\_g} 及水平外整性给
+$\mathrm{md}(g)^{-1}\le g_0^{2f}$：
+对每个有限处乘积按绝对局部范数计算，
+完全包含各素数上方处时等于
+$g_0^{[E:\mathbb Q]}$，取子集则不增。
+由 $b\ge1000$、$f\ge1$、$n\ge10^5+1$，
+有 $46f+1\le n^3 f$，于是
+\[
+ (2/\mathrm{md}(g))^{n^6}
+ \le (2b^{46f})^{n^6}
+ \le b^{(46f+1)n^6}\le b^{n^9 f}.
+\]
+这是完全初等的尺度吸收；
+无需再次推导更早的参数存在定理。
+结合 $0<\mathfrak m_Z<\infty$ 得
+\[
+ \left|\frac{\mathrm{floorForm}_j(p,q;\omega)}
+                 {\mathfrak m_Z}\right|
+ \le \beta_T(\xi)\Lambda_{n^6,j}(p)\Lambda_{n^6,j}(q),
+ \quad
+ \beta_T(\xi)=\frac{\sqrt{I(\xi)}^{\,k-n^7}}
+                         {D(\xi)^6}b^{n^9 f}.
+\]
+这对应精简版 \texttt{GlobalSieve.frequencyGain}。
+旧版 \texttt{frequencyDecay} 曾将分母六次
+放宽为三次；不能误把旧版较弱包络带入
+精简版的后续频率求和。
+除以 $\mathfrak m_Z$ 需在已证明其正且有限
+的前提下进行，不能对任意 ENNReal
+直接使用 \texttt{toReal} 保序。
+
+\subsection{III：顶层平均不是点值；频率的准确传递}
+核对 \texttt{FiniteSystem.lean} 的
+\texttt{exists\_finite\_sieveSystem}。
+记 $L$ 为紧开加法子群（$0<|L|<\infty$），
+$\sigma$ 为顶层叠层测度，$c(l)$ 为末 Gram
+坐标。固定 $p,q$ 的前 $\varrho$ 个坐标；
+顶层相关向量只依赖这些坐标及 $l$，
+不依赖作为末积分位置的 $u\in A^\times$。
+令 $F(l)=\langle\mathcal J_p(l),\mathcal J_q(l)\rangle$。
+实际顶层核为
+$K_L(u)=\int 1_L(c(l)-u)F(l)\,d\sigma(l)$。
+源 \texttt{floorForm\_top\_eq\_integral}
+给 $F$ 可积，并将字符加权积分识别为
+最后一层 \texttt{floorForm}；
+这是实际局部 unfolding，不是形式定义
+的同义反复。
+
+令 $u(x)=x$（$x\in A^\times$），
+非单位点取1，即源 \texttt{unitOrOne}。
+因 $A$ 为有限局部域乘积，
+非单位集合是某个坐标为零的有限并，
+在 Haar 测度下为零（空乘积情形仍为真）。
+注意这里的非单位指 $A$ 非可逆元，
+而非上一轮 $R\setminus R^\times$。
+对所有 $l$，
+$\int_A1_L(c(l)-x)\,dx=|L|$，
+故 Tonelli 给
+$\int_A |K_L(u(x))|\,dx\le |L|\int |F|\,d\sigma$。
+因此允许 Fubini，得到
+\[
+ \frac1{|L|}\int_A\psi(\xi x)K_L(u(x))\,dx
+  = m_L(\xi)\int\psi(\xi c(l))F(l)\,d\sigma(l),
+ \qquad
+ m_L(\xi)=\frac1{|L|}\int_L\psi(-\xi y)\,dy .
+\]
+其中 $m_L(0)=1$，$|m_L(\xi)|\le1$。
+事实上若字符在 $L$ 上不平凡，
+平移任一非平凡字符值的点给 $m_L(\xi)=0$；
+否则等于1。
+因此对零频率得到严格递推等式，
+对所有允许的单位频率得到上一节上界，
+无须要求 $L$ 小到使每个频率字符平凡。
+这正是有限系统对每个紧开 $L$ 成立的原因。
+不可将 $K_L(u)/|L|$ 当作处处存在的密度
+极限；主链只使用有限 $L$。
+
+定义
+\[
+ J_j(p,q)=
+ \begin{cases}
+ \mathrm{floorForm}_j(p,q;1)/\mathfrak m_Z,&j\le\varrho,\\
+ \mathrm{topKernel}_L(p,q)/(|L|\mathfrak m_Z),&j=\varrho+1.
+ \end{cases}
+\]
+对 $j<\varrho$ 的递推由实际
+\texttt{Gauge.integral\_floorForm\_succ} 提供，
+其可积性消费
+\texttt{lintegral\_formMajorant\_ne\_top}。
+最后一层递推由刚才 Fubini 传递。
+同末坐标族的半正定性来自前稿
+已展开的共同积分域上的 Gram 二次型；
+除正数 $|L|\mathfrak m_Z$ 保持半正定。
+顶层连续性仍需
+\texttt{eventually\_correlation\_eq}：
+在共同紧 gauge 支撑上，主同余子群开放
+使 Weyl 参数的局部常值一致，
+源 \texttt{continuous\_topKernel} 再用
+$L$ 的开性保证积分域指示函数局部不变。
+这不是从单独每点连续推出一致局部常值。
+非对角条件恰用上一节第二类权函数：
+对 $i<\varrho$，
+$\xi=g^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$
+时 $|J_{i+1}|\le\beta_T(\xi)
+\Lambda_{n^6,i+1}(p)\Lambda_{n^6,i+1}(q)$。
+至此已列明 \texttt{SieveSystem} 除底层
+预算外的每项直接供给及其开放前件。
+
+\subsection{III：底层预算的空集边界审计}
+这里记录一个必须复核的精确常数问题。
+v0.284 的多处衰减结论是
+\[
+ \kappa(Z)M(K)b^{6k|\Sigma|}\le\kappa(K)M(Z).
+\]
+结合 \texttt{floorZeroForm\_le\_main\_term}
+在 $Z=K,t=0$ 的情形，$\delta\le1$，
+以及 \texttt{groupMeasure\_boxSet\_le}
+给 $M(K)\le1+2^{-n}$，可得
+\[
+ \frac{\kappa(K)}{M(K)M(K_g)}
+ \le M(K)+2^{-n}\le1+2^{-\varrho}
+ \le1+b^{-6}.
+\]
+源底层 \texttt{floorForm} 与上配对的
+不等式给
+$|J_0|\le\kappa(Z)/(M(Z)M(K_g))$。
+因此上述条件链直接给
+\[
+ |J_0|\le (1+b^{-6})b^{-6k|\Sigma|}.
+\]
+但是精简版 \texttt{FiniteSystem.lean}
+的实际 \texttt{SieveSystem} 参数写为
+$\bigl((1+b^{-6})/b^{6k}\bigr)^{|\Sigma|}$，
+即整个比值取幂。
+当 $|\Sigma|\ge1$，本稿的较强上界
+当然蕴含这一参数；当 $\Sigma=\varnothing$，
+后者恰为1，而上述推导只给 $1+b^{-6}$。
+这两个数不能混同。
+旧展开版 \texttt{FiniteSieveSystem.lean}
+的声明也采用整个比值取幂，
+而其中 \texttt{massIntegral\_full\_le}
+仅给 $1+b^{-6}$ 的全群界。
+故不能把旧版声明当作该空集问题的
+独立解决。
+
+需要核对实际 Lean 末端 \texttt{grw}、\texttt{ring}
+所使用的额外前件，或证明对空集有更强
+底层界，或将后续筛法统一用
+$(1+b^{-6})b^{-6k|\Sigma|}$ 重新核算。
+本稿暂保留外乘常数的已推导条件式结论，
+不擅自修改上游声明，也不宣称该发现
+已构成对 Lean 定理本身的反例：
+尚未独立运行内核，且尚未排除源其他条件
+提供额外锐界。若后续 \texttt{Moments}
+必须使用空集的底层参数1，
+则在找到补足前保持开放。
+这一处直接影响最终 $1+9b^{-4}$，
+优先于继续展开旁支。
+
+\subsection{III：紧开阶梯函数及二次曲面包界的剩余接口}
+继续核对 \texttt{exists\_step\_function}。
+设 $p_z$ 为有限个指定点，$c_z\ge0$，
+在 $p_z$ 附近以及相应 $H$ 轨道上
+已知函数 $F$ 的下界 $c_z$。
+取一个共同足够小的标量 $a\in A^\times$，
+令 $B=aR^d$。有限族使可选同一个 $a$，
+且 $H\subset\operatorname{GL}_d(R)$
+保持 $B$。
+定义
+$\Phi(x)=\max(\{c_z:x\in H(p_z+B)\}\cup\{0\})$。
+每个集合是 $B$ 的陪集的并，
+因 $H\subset\operatorname{GL}_d(R)$，
+其轨道有界，故该并包含于一个紧开格子
+的有限个 $B$ 陪集中，为紧开集。
+由群作用得 $\Phi$ 为 $H$ 不变、
+$B$ 平移不变且紧支撑。
+每个非零取值来自原下界条件，
+故 $\Phi\le F$，且 $\Phi(p_z)\ge c_z$。
+这完成源阶梯函数的有限半局部特化，
+不要求原 $F$ 连续或可积。
+
+源 \texttt{siegel\_sum\_le\_lintegral\_quadric}
+将该阶梯函数拉回有限 adelic 向量空间，
+并乘水平外整条件的指示函数。
+真实 class sum 使用
+\texttt{Lib/SiegelWeil/OneVector/OneVector.lean}
+的 \texttt{classSum\_norm\_eq}，要求秩至少3、
+紧支撑局部常值、列水平不变及
+$\alpha=(t\bar t-N^2)/N$ 在每个实嵌入正。
+它不是一般质量公式的直接同义陈述；
+源还需有限 Fourier 积分的收敛、限制到
+codifferent 的逼近及
+\texttt{mass\_near\_quadric\_off\_places\_le}。
+通过共同阶梯函数与 dominated convergence
+取得对所有充分小紧开 $L$ 的不等式，
+不能仅由逐点逼近断言积分收敛。
+结合既有顶层能量不等式，
+\texttt{sum\_blocks\_le\_topKernel}
+在实际索引单射、共同 Gram 矩阵与
+packet 常数前件下，将块能量压到筛法。
+剩余的 packet 不重计数、精确 Siegel
+局部质量界及上节空集预算仍为直接依赖。
+本轮没有将这些未验证的局部公式称为
+已验证经典定理。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
