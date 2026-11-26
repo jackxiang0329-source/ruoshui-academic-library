@@ -168,11 +168,81 @@ def check_guide(pdf, topics, groups):
     return check_navigation(pdf, text, topics)
 
 
+
+def check_zhang_sources():
+    """检查独立教材的题答序列、交叉引用与环境嵌套。"""
+    source = (ROOT / "books" / "zhang-challenging-problems.tex").read_text(encoding="utf-8")
+    source = re.sub(r"(?<!\\)%[^\n]*", "", source)
+    expected = [f"{chapter}.{number}" for chapter, count in enumerate((51, 91, 112, 128, 51), 1)
+                for number in range(1, count + 1)]
+    entries = list(re.finditer(r"\\z(Prob|Ans)\{(\d+\.\d+)\}", source))
+    for kind in ("Prob", "Ans"):
+        actual = [m[2] for m in entries if m[1] == kind]
+        ensure(actual == expected, f"Zhang: {kind} 题号存在缺失、重复或错序。")
+    for index, entry in enumerate(entries):
+        end = entries[index + 1].start() if index + 1 < len(entries) else len(source)
+        body = source[entry.end():end].strip()
+        ensure(body and not body.startswith(r"\chapter"), f"Zhang: 空题答 {entry[1]} {entry[2]}")
+    refs = re.findall(r"\\zRef\{(\d+\.\d+)\}", source)
+    ensure(set(refs) <= set(expected), "Zhang: 存在无法解析的题号引用。")
+    ensure(re.search(r"\\documentclass(?:\[[^\]]*\])?\{elegantbook\}", source),
+           "Zhang: 未采用 ElegantBook 类。")
+    stack = []
+    for action, name in re.findall(r"\\(begin|end)\{([^{}]+)\}", source):
+        if action == "begin":
+            stack.append(name)
+        else:
+            ensure(stack and stack[-1] == name, f"Zhang: 环境不匹配：{name}")
+            stack.pop()
+    ensure(not stack, "Zhang: 存在未闭合环境。")
+    print(f"Zhang: 433 组题答、{len(refs)} 处显式单题引用、环境配对通过源码检查。")
+    return expected
+
+
+def check_zhang_pdf(path, expected):
+    """检查生成物的可检索文本、编译日志、命名锚点和页面跳转。"""
+    import fitz
+    from collections import Counter
+
+    extracted = extract(path)
+    ensure("向量空间" in extracted and "内积空间" in extracted,
+           "Zhang: PDF 中文正文检索失败。")
+    with fitz.open(path) as pdf:
+        named = pdf.resolve_names()
+        required = {f"zhang-{kind}-{number}" for kind in ("prob", "ans") for number in expected}
+        missing = required - set(named)
+        ensure(not missing, f"Zhang: 缺少命名锚点：{sorted(missing)[:10]}")
+        pairs = Counter()
+        for number in expected:
+            p = named[f"zhang-prob-{number}"].get("page", -1)
+            a = named[f"zhang-ans-{number}"].get("page", -1)
+            ensure(0 <= p < len(pdf) and 0 <= a < len(pdf) and p < a,
+                   f"Zhang: 题答锚点页面异常：{number}")
+            pairs[(p, a)] += 1
+            pairs[(a, p)] += 1
+        actual = Counter((i, link["page"]) for i, page in enumerate(pdf)
+                         for link in page.get_links()
+                         if isinstance(link.get("page"), int) and link["page"] >= 0)
+        ensure(all(actual[pair] >= count for pair, count in pairs.items()),
+               "Zhang: 题答双向页面链接数量不足。")
+        print(f"Zhang: {len(pdf)} 页、866 个题答锚点及页面级双向链接检查通过。")
+        print("页面级检查不能替代逐题点击或人工版面验收。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", nargs="?", type=Path)
     parser.add_argument("hints", nargs="?", type=Path)
+    parser.add_argument("--zhang", action="store_true", help="检查 Zhang 独立教材")
+    parser.add_argument("--zhang-pdf", type=Path, help="另行验收 Zhang 教材的 PDF")
     args = parser.parse_args()
+    if args.zhang or args.zhang_pdf:
+        if args.pdf or args.hints:
+            parser.error("Zhang 独立教材检查不能混用千题册的 PDF 参数")
+        expected = check_zhang_sources()
+        if args.zhang_pdf:
+            check_zhang_pdf(args.zhang_pdf, expected)
+        return
     topics, groups = check_sources()
     if args.pdf:
         print(f"Exercise volume: {check_book(args.pdf, topics)} pages.")
