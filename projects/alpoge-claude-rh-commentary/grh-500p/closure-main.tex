@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.278（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.279（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -7860,6 +7860,263 @@ Frobenius 的评价恢复原成员，故不同指标
 尚未核验的 Greenberg--Wiles 型供给不能
 以经典定理名称一笔带过；亦不将后续 Ribet
 及 lift 高度提前标为闭合。
+
+\section{第二十三层：一般中心元平凡化计数（v0.279）}
+\subsection{IV：从一维计数到 Higman 投影模}
+本节接续 v0.275 已有的幂剩余互反、逆向实现及
+split-primes 关系传递，不重写这些内容。
+实际长形式 C 的系数模可能为多维，且有限 Galois
+商的阶可能被 $\ell$ 整除，故此前一维模的普通
+平均不能直接移用。以下核对
+\texttt{ProjectiveCount.lean}、
+\texttt{ExtendCharacter.lean} 和
+\texttt{GreenbergWilesBound.lean} 的实际路径。
+
+令 $F=\Omega^U$，$\Delta=G/U$，$C$ 为 $F$ 的
+水平单位群（加法记号），$Z$ 为全部水平处及
+无限处的 $U$ 轨道，$V$ 为有限 $\mathbb F_\ell$
+系数模且 $U$ 作用平凡。设有 $D$ 个 split places，
+$\mathcal T(V)$ 为源定义的平凡化 cocycle 群：
+$(f,z)$ 满足
+$g f(x)=f(gx)+z(g)$、$z$ 连续且在规定惯性上为零。
+注意 $f$ 是平凡化的实际数据，不是从 $H^1$
+中任意选出的一个代表。
+假设有加法算子 $\tau:V\to V$ 满足 Higman 迹条件
+\[
+ \sum_{g\in\Delta}g\tau g^{-1}=1_V.
+\]
+此时不要求 $|\Delta|$ 在 $\mathbb F_\ell$ 中可逆。
+设中心元 $\gamma$ 在 $V$ 上的 $\gamma-1$
+可逆，并且在单位根 $\mu_\ell$ 上作用为1。
+实际根检测前件允许稍弱的形式：若
+$r^\ell\in C$ 且所有指定 Frobenius 固定 $r$，
+则 $\gamma(r)/r$ 是 $F$ 的水平单位。
+这足以推出每个等变 $L:C\to V$ 消去
+\[
+ \ker\beta,\qquad
+ \beta:C\longrightarrow\mathbb F_\ell^{D\times\Delta},
+ \quad\beta(y)_{i,g}=b_i(gy),
+\]
+其中 $b_i$ 为上一轮已重构的幂剩余符号。
+事实上若 $y=r^\ell\in\ker\beta$，
+则 $(\gamma-1)y=\ell(\gamma-1)r$（单位群用
+加法记号），右边属于 $\ell C$，故
+$(\gamma-1)L(y)=0$，由可逆性知 $L(y)=0$。
+
+令 $d_0:V\to Z^1(\Delta,V)$ 为 coboundary，
+$\ker d_0=V^\Delta$。定义
+\[
+ j:V^D\oplus V^\Delta\longrightarrow
+ \operatorname{Hom}_\Delta(C\oplus\mathbb Z,V),\qquad
+ j(a,v)(y,n)=\sum_{i,g}g^{-1}a_i b_i(gy)+nv .
+\]
+此映射满射：任意等变泛函 $L$ 的 $C$ 分量
+通过 $\beta$，延拓为环境向量空间的线性泛函
+$\lambda$。以 Higman 迹而非除以群阶作等变化：
+若 $L_0(y)=\lambda(\beta(y))=L(y,0)$，
+则
+\[
+ L(y,0)=\sum_{h\in\Delta}h\tau L_0(h^{-1}y).
+\]
+展开 $\lambda$ 的坐标并换元，得到系数
+$g^{-1}a_i$，其中
+$a_i=\sum_{g}g\tau\lambda(e_{i,g})$。
+$\mathbb Z$ 分量取 $L(0,1)\in V^\Delta$。
+因此 $j$ 满射。前轮正向互反给
+$r:\mathcal T(V)\to\ker j$，
+$r(f,z)=((z(\tau_i))_i,0)$。
+在 $\ker r$ 中，$z$ 在 $U$ 上为零，
+$f$ 通过 $Z$ 分解，故 $z$ 通过 $\Delta$。
+
+对 $(f,z)\in\ker r$，固定 $x_0\in Z$，
+置 $a=\sum_{g\in\Delta}g\tau(g^{-1}f(gx_0))$。
+对任意 $h\in\Delta$，利用平凡化关系
+$f(hgx_0)=h f(gx_0)-z(h)$ 及求和换元，
+得到 $ha-a=z(h)$：差值恰为 Higman 迹
+作用于 $z(h)$。于是 $z$ 是 coboundary。
+反向每个 $ha-a$ 可由常值 $f=a$ 平凡化；
+同一个 $z$ 的所有平凡化之差为
+$\operatorname{Map}_\Delta(Z,V)$。
+因此
+\[
+ |\ker r|=\frac{|V|}{|V^\Delta|}
+                |\operatorname{Map}_\Delta(Z,V)|.
+\]
+
+\subsection{IV：整格子比较及精确计数}
+令 $L=(C/\mathrm{tors})\oplus\mathbb Z$。
+Dirichlet 水平单位定理给
+$L\otimes\mathbb R\simeq\mathbb R^Z$ 为
+$\Delta$ 实表示，采用复处平方绝对值规范。
+不能直接把实表示同构约化模 $\ell$。
+在 $\operatorname{Hom}_{\mathbb F_\ell}(L/\ell L,V)$
+上用投影
+\[
+ P(f)=\sum_{g\in\Delta}g\tau f g^{-1}.
+\]
+其像是等变泛函空间：换元得等变性；
+对已经等变的 $f$，Higman 迹给 $P(f)=f$。
+于是 $P^2=P$。
+选 $V$ 的 $\mathbb F_\ell$ 基及 $L$ 的整数基，
+对每个 $g\tau$ 选一个整数矩阵提升 $N_g$。
+$P$ 的矩阵为
+$\sum_g (g^{-1}|_L)^{\mathsf T}\otimes N_g$
+的模 $\ell$ 约化。在排列格子 $\mathbb Z^Z$
+上用相同 $N_g$ 构造另一整矩阵。
+两者在实数上因 $L_\mathbb R\simeq\mathbb R^Z$
+相似，故其整特征多项式相同。
+模 $\ell$ 后仍相同；两个约化算子均幂等，
+其秩等于特征多项式中根1的重数。
+因此
+\[
+ |\operatorname{Hom}_\Delta(L,V)|
+      =|\operatorname{Map}_\Delta(Z,V)|.
+\]
+这正是 \texttt{card\_hom\_lattice\_eq\_card\_equivariant}
+的非素于 $\ell$ 版本，避免整格子同构假设。
+
+若 $\gamma$ 在 $\mu_\ell$ 上为1，则它在
+$C[\ell^\infty]$ 的模 $\ell$ 商上也为1
+（对循环 $\ell$ 幂单位根群，指数模 $\ell$
+为1）。故任何等变 $C\to V$ 杀全部 torsion：
+素于 $\ell$ 的部分因 $\ell V=0$ 自动为零，
+$\ell$ 部分的像被 $\gamma-1$ 杀，故亦为零。
+于是
+$|\operatorname{Hom}_\Delta(C\oplus\mathbb Z,V)|
+=|\operatorname{Map}_\Delta(Z,V)|$。
+不需要精确等号时，仅取包含 torsion 核的子群
+亦可给上界。
+结合 $j$ 满射与 $\ker r$ 计数，得
+\[
+ |\mathcal T(V)|\le |V|^{D+1}.
+\]
+若 $F$ 全虚，源逆向幂剩余互反还给
+$r$ 满射：对 $(a,v)\in\ker j$，先在 $(0,1)$
+评价得 $v=0$。将 $a_i$ 经 Higman 迹拆为
+$\sum_g g\tau(g^{-1}a_i)$；取 $V$ 的基
+$(e_k)$，记 $c_{i,g,k}$ 为
+$\tau(g^{-1}a_i)$ 的第 $k$ 坐标。
+对 $j(a,0)(y,0)=0$ 施加 $\tau$ 并取坐标，
+得到 $\sum_{i,g}b_i(gy)c_{i,g^{-1},k}=0$
+（这里按下一句统一索引）。
+为避免逆元索引误读，直接定义
+$d_{i,g,k}=[\tau(g^{-1}a_i)]_k$；
+所需正交式为
+$\sum_{i,g}b_i(g^{-1}y)d_{i,g,k}=0$，
+这是原 $j$ 等式换 $g\mapsto g^{-1}$ 后
+施加 $\tau$ 的结果。
+由逆向实现，取系数族
+$c_{i,g,k}=d_{i,g^{-1},k}$ 对应 $b_i(gy)$，
+得到 tame 值 $\sum_g g d_{i,g,k}e_k$
+（使用 v0.275 的逆向实现时须按其
+$g^{-1}$ 上方处索引，即将系数同样换元）。
+对 $k$ 求和恢复 $a_i$。
+因此在全虚情形及源规范的逆向实现下，
+$|\mathcal T(V)|=|V|^{D+1}$。
+上界只消费正向互反，等号还消费逆向实现。
+有限性由有限核、有限像得到，不用无穷基数的除法。
+
+\subsection{IV：中心元条件、有限模逐级化简}
+以下对应 \texttt{ProjectiveModules.lean}
+的 \texttt{devissage\_induction}。
+令 $\Delta=G/U$，$\gamma$ 在 $\Delta$ 中中心，
+且 $\gamma-1$ 在有限 $\ell^r$ 扭模 $A$ 上可逆。
+短正合列 $0\to A_1\to A\to A_2\to0$
+若为 $G$ 等变，则两个端模仍满足此条件：
+有限模上单射即满射，先在子模上再在商模
+核对可逆性。平凡化数据逐坐标取像，
+其核正是 $\mathcal T(A_1)$，故
+\[
+ |\mathcal T(A)|=
+ |\mathcal T(A_1)|\,|\operatorname{im}(\mathcal T(A)
+                         \to\mathcal T(A_2))|.
+\]
+若两个端模已满足指数 $k$ 的上界，
+则中间模亦满足；若中间模达到等号，
+则两个端模达到等号且右侧映射满射。
+此即源 \texttt{card\_le\_of\_isShortExact}。
+取 $A[\ell]$ 及商逐次归纳，充分处理模 $\ell$。
+更一般地，若 $\Delta$ 的正规 $\ell$ 子群 $P$
+作用于非零有限 $\ell$ 群 $A$，
+轨道计数给 $|A^P|\equiv|A|\equiv0\bmod\ell$，
+故 $A[\ell]^P\ne0$，它是 $\Delta$ 子模。
+沿此子模与商归纳，充分处理被 $P$ 固定的
+模 $\ell$ 系数。这一逐级化简保留
+$\gamma-1$ 可逆条件，不预设半单性。
+
+\subsection{IV：从 Sylow 正规化子返回原群的精确性}
+核对 \texttt{GreenbergWilesBound.lean} 的
+\texttt{SplitPlaces.hasFewCocycles\_of\_central}。
+在有限群 $\Delta$ 中取 Sylow $\ell$ 子群 $P$，
+令 $\Delta_B=N_\Delta(P)$，$B$ 为其在 $G$
+中的逆像，$e=[G:B]$ 素于 $\ell$。
+$P\triangleleft\Delta_B$，$\gamma\in B$。
+原 $D$ 个 split places 在 $K_B=\Omega^B$
+上方各有 $e$ 个，得到 $eD$ 个处，Frobenius
+为原 Frobenius 的适当共轭，均在 $U$ 内。
+水平包含所有中间域的类群生成处，
+这正是 v0.275 选统一水平的用途。
+当 $P$ 固定模 $\ell$ 系数时，
+在 $B$ 中改用 $P$ 的逆像 $Q$ 作平凡化核。
+$[B:Q]$ 素于 $\ell$，故
+$\tau=[B:Q]^{-1}1$ 满足 Higman 迹。
+
+根检测在该中间域的适配如下：
+若 $r^\ell$ 是 $Q$ 不动的水平单位，
+且全部提升 Frobenius 固定 $r$，
+特别原 $D$ 个 Frobenius 固定 $r$（选恒等陪集），
+而 $r^{\ell^r}$ 为 $U$ 不动的水平单位，
+故原根检测给 $r\in\Omega^U$。
+对 $q\in Q$，$q(r)/r\in\mu_\ell$；
+$\gamma$ 固定 $\mu_\ell$，且在 $\Omega^U$
+上与 $q$ 交换，因此
+$q(\gamma(r)/r)=\gamma(r)/r$。
+所以 $\gamma(r)/r$ 为 $Q$ 不动的水平单位，
+满足上节所需的较弱根条件。
+同样适用于 $Q=U$。
+由投影模计数与正规 Sylow 逐级化简，
+任意允许的有限 $\ell$ 扭 $B$ 模均有
+$|\mathcal T_B(A)|\le |A|^{eD+1}$。
+
+取 $Z_0=\langle\bar\gamma^{\ell^j}\rangle$，
+其中 $\ell^j$ 为 $\bar\gamma$ 阶的 $\ell$ 部分，
+$\bar\gamma$ 为 $\gamma$ 在 $\Delta_B$ 的像。
+则 $Z_0$ 中心且阶素于 $\ell$。
+对模 $\ell$ 的允许系数 $A$，任意
+$\Delta_B/Z_0$ 集合 $Y$ 上的函数模 $A^Y$
+具有对角作用 $(gf)(y)=g f(g^{-1}y)$。
+它仍满足 $\gamma-1$ 可逆：
+$\gamma^{\ell^j}$ 在 $Y$ 上平凡，而在 $A$
+上 $\gamma^{\ell^j}-1=(\gamma-1)^{\ell^j}$
+可逆，故 $\gamma-1$ 在函数模亦可逆。
+取正则集合 $Y=\Delta_B/Z_0$，令
+$\tau$ 在单位陪集坐标乘 $|Z_0|^{-1}$，
+其他坐标置零。迹求和等于恒等，
+所以函数模具有 Higman 性质。
+常函数嵌入 $A\hookrightarrow A^Y$，
+商模也满足中心元条件。
+函数模由全虚情况下的精确计数达到等号，
+两端模已有上界，故短正合列计数迫使
+$A$ 达到等号。由此可知 $\mathcal T_B$
+在所有允许模 $\ell$ 系数的短正合列上正合。
+
+对 $G$ 中任意这样的短正合列，
+取商模的平凡化数据，限制到 $B$ 后可提升。
+对提升作 corestriction，再乘 $e^{-1}$
+（$e$ 素于 $\ell$）。因原商模数据
+先限制再 corestrict 等于 $e$ 倍，
+得到原数据的 $G$ 上提升。
+corestriction 是对陪集的有限和，
+其平凡化及惯性零值已在 v0.275 的互反
+实现中核对；此处使用一般开子群而非
+要求 $B$ 正规。每个被杀惯性及其共轭
+属于 $U\subset B$，保证零值传递。
+因此 $\mathcal T_G$ 在这类模 $\ell$
+短正合列上正合。其有限性也可由限制
+和 corestriction 的复合为 $e$ 倍，
+从而限制单射，及 $B$ 的有限性得到。
+这一步不直接由 $B$ 的基数界推断
+$G$ 的正确指数；需要下一节的乘性消去。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
