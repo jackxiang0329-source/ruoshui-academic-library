@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.279（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.280（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -8199,6 +8199,387 @@ $A[\ell]$ 与商的短正合列作归纳，
 统一水平的局部约束以及 Kummer 互反精确
 规范化；不能将本次纸面证明视为 Lean 内核
 重放或把定理 C 的其余依赖自动消去。
+
+\section{第二十四层：分母行列式与单次提升高度（v0.280）}
+\subsection{IV：局部算子合成为同一行列式}
+核对 \texttt{New/Selmer/DeterminantBound.lean} 的
+\texttt{norm\_gram\_det\_le\_of\_operators}。
+固定有限维子空间 $Z=\operatorname{span}_{\mathbb C}A$，
+$d=\dim Z$，线性映射 $j:V\to W$，
+线性泛函 $\eta_a$ 与 $x_b\in Z$（$1\le a,b\le d$）。
+固定 $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$
+及非零整化乘数 $m$（在赋值域中）。
+对每个 $p\in A\setminus\{0\}$，源条件给线性算子
+$G_p:V\to W$，对每个 $v\in A$ 存在标量
+$\lambda_p(v)$ 使 $G_pv=\lambda_p(v)jv$，
+并且对任何满足该等式的 $\lambda_p(p)$ 有
+$|m\iota(\lambda_p(p))|_\ell\ge e^{-\gamma}$。
+另假设对于 $w\in Z$，若 $jw=G_px_b$，
+则对所有 $a$ 有 $|m\iota(\eta_a(w))|_\ell\le1$。
+目标为
+\[
+ \left|\iota\det(\eta_a(x_b))_{a,b}\right|_\ell
+                         \le e^{d\gamma}.
+\]
+若 $d=0$ 为空行列式等式。否则从 $A$ 选基
+$\omega_1,\ldots,\omega_d$，令 $G_i=G_{\omega_i}$，
+写 $x_b=\sum_k P_{kb}\omega_k$ 及
+$G_i\omega_k=\lambda_{ik}j\omega_k$。
+不能为每一列分别选择整化系数，否则
+无法得到一个可分解的行列式。
+
+对每个 $k$ 考虑线性多项式
+$f_k(X)=\sum_i m\iota(\lambda_{ik})X_i$。
+其第 $k$ 个系数非零，最大系数模 $M_k>0$。
+除以一个达到最大模的系数后，得到整系数
+且约化非零的线性多项式。赋值剩余域为
+$\overline{\mathbb F}_\ell$，是无限域；
+有限个非零多项式的乘积非零，
+故有一个共同剩余类点不使任何因子为零。
+提升为整点 $(t_i)$，得到
+$|f_k(t)|_\ell=M_k\ge e^{-\gamma}$，
+对所有 $k$ 同时成立。
+此为源 \texttt{exists\_val\_coeff\_le\_val\_eval}
+在实际线性多项式上的特化。
+
+令 $w_{ib}=\sum_k\lambda_{ik}P_{kb}\omega_k$。
+则 $jw_{ib}=G_ix_b$。把每个 $i$ 对应的
+整矩阵 $(m\iota(\eta_a(w_{ib})))_{a,b}$
+乘以整系数 $t_i$ 后求和，所得矩阵
+\[
+ E\,\operatorname{diag}(f_k(t))\,\iota(P),
+ \qquad E_{ak}=\iota(\eta_a(\omega_k)),
+\]
+逐项整，故行列式模至多1。
+另一方面其行列式的模等于
+$|\iota\det(\eta_a(x_b))|\prod_k|f_k(t)|$。
+由共同下界得目标。此证明不需要 $j$ 整体单射，
+也不需要原族 $x_b$ 独立；若行列式为零，
+不等式仍成立。
+
+\subsection{IV：实际 Ribet 分母接口及预算}
+源 \texttt{DenominatorBound.lean} 的
+\texttt{denominatorLe\_rowBudget} 对目标空间 $Z$
+的张成族使用上节，而非把单个本征形式的
+分母估计直接乘成任意 Gram 行列式。
+此处 $m=C^3$，$C=D.\mathrm{chosenGroupOrder}>0$，
+$\gamma=r\,\mathrm{rowBudget}(D,\ell)\log\ell$，
+$r$ 为源行秩。对固定非零目标向量 $p$，
+取其标签 $c$ 及本征分量 $x_0$。
+标签投影 $P_c=\texttt{tupleProj}\ O\ c$
+在不同标签上为零，在本标签上为恒等。
+同一标签内用基水平的有限本征系统构造对角算子。
+
+核对 \texttt{New/Patching/OnePrimeTie.lean} 的
+\texttt{BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}：
+以 $b(x)$ 为 Ribet 正规化行列式，
+选 $p_0(X)\in O_\ell[X]$，常数项非零，
+杀掉所有已知 $b(x)\ne0$ 的非候选系统。
+对每个可由整 Hecke 算子与目标 $\pi$ 分离
+的系统 $x$，选择 $u_x$ 满足
+$u_x(x)=0,\ |u_x(\pi)|_\ell\ge1$。
+令 $A_0=\prod_x u_x$，
+$T=A_0p_0(b)$，$P=C^2T$（这里 $C^2$
+应取该基水平局部算子引理中的整化常数，
+不是预先把所有局部常数等同于 $C^2$）。
+在源多项式迹理想中，Ribet 元表示为 $b f$；
+设 $o$ 为每个辅助处指数均1的多重指标，
+$k=|J|+1$。对角函数为 $s=A_0^k f_o$。
+由于 $f_o(\pi)=d$ 为 \texttt{IsRibetElement}
+指定的顶系数，且 $|A_0(\pi)|_\ell\ge1$，
+\[
+ v_\ell(C^3s(\pi))\le v_\ell(C^3d)
+ \le r\,\mathrm{rowBudget}(D,\ell).
+\]
+最后不等式是 \texttt{ribet\_columns} 的
+实际结论（不是任意 Ribet 行列式均满足）。
+取 $\ell$ 进模即得
+$|C^3s(\pi)|_\ell\ge e^{-\gamma}$。
+
+局部对角算子引理还要求：辅助处的 Hecke 根串、
+$\ell^\nu$ 被选到足以吸收
+$2n!\,(p_0(0)c_{\rm lev}^2)^{|J|+1}$，
+以及对任意迹理想的 Ribet 供给。
+上式仅是其顶系数预算的传递，不代替该引理
+中模 $\ell^\nu$ 的局部算子递推。
+源证明以 $T$ 为筛选因子、$P=c_{\rm lev}^2T$，
+在整算子循环模的商上使用各处的 tie。
+不同处的局部算子交换，令
+$M_j$ 为有限剩余群求和算子，$F_j$ 为
+\texttt{exists\_tie} 给出的算子。
+对 $e\le o$，$\Theta_e$ 在 $e_j=0$ 时
+取 $F_j$，在 $e_j=1$ 时取 $M_j$，
+超过 $o$ 的坐标规定为零。
+故 $\Theta_o=\prod_j M_j$。
+由 $F_jt=M_jr$ 及 $M_jt=0$ 得
+$\Theta_et=\Theta_{e+\mathbf1_j}r$；
+当 $e_j=1$ 时两端均零。这是源码的
+\texttt{step}，边界不漏。实际消元还须
+由 \texttt{exists\_higman\_operator} 的迹整化
+与 $P$ 的幂次归纳（源 \texttt{F2}）证明
+较低多重次数项消失，不能仅凭上述 step
+断言顶系数已清除分母。
+
+回到 \texttt{denominatorLe\_rowBudget}，
+令 $G=\texttt{diagOp}(s)\circ j\circ P_c$。
+对每个张成向量，$G$ 或为零或为同一
+本征系统的标量倍数，故具备上节谱对角性。
+要得到 $\eta_a(w)=\langle\Xi_a,w\rangle$
+的整性界，源使用测试形式 $\Xi'_b$ 与其
+在 $Z$ 上的投影之差：该差在共同标签下
+落入 $Z^\perp$，且对所有允许的 split 处
+与 Hecke 假提升空间正交。
+用有限本征分解及 \texttt{isRoot\_hecke\_string}
+排除筛选后仍不消失的非目标分量，
+才可把 $\Xi'_b$ 的整性传给 $Gx_b$。
+由 \texttt{exists\_diagOp\_mem\_ellIntegralForms}
+和 class automorphism 阶数整除 $C$，
+得到上节所需 $C^3$ 整配对界。
+这列明了实际分母的两个深层输入：
+局部 tie 消元及 \texttt{ribet\_columns}
+的 first-order / crystalline-loss 预算，
+尚未用其精确证明闭合，不能将条件接口
+标记为无条件分母定理。
+
+\subsection{IV：单次提升的比较形式组装}
+固定 $j$，记 $u_\vartheta=D.\mathrm{goodLift}(\vartheta,j)$，
+$g_\vartheta=\texttt{comparisonForm}\ j\ \vartheta$，
+$L_\vartheta=\operatorname{im}u_\vartheta$，
+$d=\dim L_\vartheta=D.\mathrm{rowDim}$。
+源 \texttt{ComparisonForms.lean} 中，
+$g_\vartheta$ 为
+$g_{\rm prod}^{\rm loss}$ 乘以有限族
+点形式的 class sum，表坐标为
+$\zeta(i,c)$，大分量取
+$\overline{\beta_1 y_{\vartheta,i}(h)}$，
+小分量取 $\zeta(i,c)$；$\beta_1$
+是 \texttt{lineScale} 的共同非零见证。
+胶合格子 $L_i$ 从无扭曲格子运输，
+其 Weil 标量与 $\vartheta$ 无关；
+level 由行固定条件及 $\varpi$ 给定，
+类稳定子平凡（源
+\texttt{classAut\_rowFixingLevel\_eq\_bot}）。
+
+\texttt{cosetKernelSum\_eq\_fNatural} 提供
+标量 $\kappa_\vartheta$，对同一个 $i$ 与
+所有 $g$ 识别 coset kernel sum 与
+固定函数 $f_i^\natural$。
+源 \texttt{inner\_adjoint\_comparisonForm}
+给恒等式
+\[
+ \overline{\kappa_\vartheta}
+ \langle F,u_\vartheta^*g_\vartheta\zeta\rangle
+ =C_0\sum_i\overline{\beta_{L_i}}
+     \int\overline{F f_i^\natural}\,
+                \theta^\circ(\zeta(i,\cdot)).
+\]
+其中 $C_0=\#\Gamma\,g_{\rm prod}^{\rm loss}
+\overline{\beta_1}$，$\Gamma$ 为指定模
+$\varpi^2$ 且模 $\varpi$ 为1的矩阵群。
+右侧全部与扭曲无关。
+若 $\kappa_\vartheta=0$，源对 $F$ 的
+\texttt{eq\_zero\_of\_integral\_fNatural\_tableTheta}
+分离性使整个 good forms 空间为0，
+与 $d>0$ 矛盾；此处须用源在
+$\kappa_\vartheta=0$ 时对
+$f_i^\natural$ 的恒等式，而非单靠左边为0。
+取
+$\gamma_\vartheta=\overline{\kappa_1/\kappa_\vartheta}$，
+$A=u_1^*g_1$，即
+\[
+ u_\vartheta^*g_\vartheta=\gamma_\vartheta A.
+\]
+若 $F\perp\operatorname{im}A$，
+逐个选择仅在第 $i$ 行非零的表 $\zeta$，
+上述积分全部为0，由同一分离性给 $F=0$。
+故 $A$ 满射。这保证一个共同映射，而不是
+为每个扭曲独立选择比较形式的满射。
+源 \texttt{tableTheta\_adjoint\_eq\_zero}
+则给 $g_\vartheta A^*F$ 满足
+\texttt{AuxPair.IsTested}。
+$\gamma_\vartheta$ 的范数比由源
+$\kappa_\vartheta$ 的 Hecke 值公式给
+$|\gamma_\vartheta/\gamma_1|^2=
+\Gamma_\vartheta/\Gamma_1$，
+$\Gamma_\vartheta=D.\mathrm{heckeValueProd}(j,\vartheta)$。
+本节完成共同标量和满射的条件组装；
+实际积分、分离性、Cartan 整性及
+\texttt{normSqAt\_comparisonForm\_le} 仍需核验。
+尤其不能用古典低秩 theta lift 范数公式
+代替这些任意秩及水平的具体声明。
+
+\subsection{IV：压缩 Gram 行列式的非阿基米德估计}
+令 $H_j=\texttt{smallHookNumber}\ j>0$，
+$Q_\vartheta=H_j P_{L_\vartheta}g_\vartheta
+g_\vartheta^*|_{L_\vartheta}$，
+$q_\vartheta=\det Q_\vartheta$。
+由 $u_\vartheta$ 单射、$A$ 满射，
+$g_\vartheta^*u_\vartheta=
+\overline{\gamma_\vartheta}A^*$ 单射，
+所以 $g_\vartheta^*|_{L_\vartheta}$ 单射，
+$q_\vartheta>0$（实数意义）。
+对固定 $\ell,\iota$，源
+\texttt{norm\_det\_compressedGramOp\_padic\_le}
+选取每个小类 $c$ 的整化代表 $\delta_c$。
+Weyl Gram 矩阵与整数 Fock pairing 的恒等式
+给表向量族 $f_a$，其非零坐标为
+相应整数 Fock 矩阵列经共轭及
+$\mathrm{weightRep}(\delta_c^{-1})$ 运输。
+其精确评价式是
+\[
+ \langle f_a,\zeta\rangle
+  =H_j\overline{
+      (\mathrm{weightRep}(\delta_c)\overline{\zeta_c})_a}.
+\]
+此式须用源 \texttt{weylGram\_mul\_fockPairing}
+及 Gram 运输，非任意坐标内积均等于它。
+源选择 $\delta_c$ 使该运输与所有 $\ell$
+进嵌入下的 \texttt{weylGauge} 一致。
+从而 $g_\vartheta f_a$ 在所有 $\ell$ 进嵌入整，
+且若
+$|\iota\langle f_a,g_\vartheta^*z\rangle|_\ell\le1$
+对所有 $a$ 成立，则
+$g_\vartheta(H_jg_\vartheta^*z)$ 在 $\iota$ 整。
+这里共轭 gauge 需用 $\iota\circ\mathrm{conj}$，
+不可假设它等于 $\iota$；$H_j$ 已由评价式
+包含，不再额外除以 $H_j$。
+
+在 $L_\vartheta$ 上令
+$\lambda_a(z)=\langle f_a,g_\vartheta^*z\rangle$。
+该有限族分离点，因为 $g_\vartheta^*$ 单射
+且所有运输后的表坐标分离点。
+从族中选 $d$ 个泛函，令其相对于任一固定
+基的行列式的 $\ell$ 进模最大；
+存在非零最大值。以其对偶基 $z_b$ 为新基。
+对任一 $a,b$，用第 $a$ 个泛函替换
+选定的第 $b$ 行，Cramer 法则给
+$|\iota\lambda_a(z_b)|_\ell\le1$。
+这直接重构源在有限指标上的
+\texttt{exists\_auerbach}，不需要一般紧空间版。
+
+设选中坐标为 $c_a$，取两族比较形式
+$y_a=g_\vartheta f_{c_a}$ 与
+$y'_b=g_\vartheta(H_jg_\vartheta^*z_b)$。
+第一族在所有嵌入整；第二族在当前嵌入整。
+又 $g_\vartheta^*z_b$ 属于 $\operatorname{im}A^*$，
+故第二族满足 tested 条件。
+源 \texttt{DenominatorLe} 的配对矩阵为
+\[
+ \langle y_a,P_{L_\vartheta} y'_b\rangle
+ =\langle f_{c_a},g_\vartheta^*Q_\vartheta z_b\rangle
+ =\lambda_{c_a}(Q_\vartheta z_b).
+\]
+这恰是 $Q_\vartheta$ 在基 $(z_b)$ 中的矩阵，
+不是一个额外 Gram 因子。
+若分母参数为 $\beta_\ell$，源定义
+\texttt{DenominatorLe} 给
+\[
+ |\iota q_\vartheta|_\ell
+                         \le \exp(d\,r\beta_\ell).
+\]
+本步仅消费已列出的 Weyl 整坐标识别、
+比较形式整性、tested 性及实际分母界。
+
+\subsection{IV：所有复嵌入下的谱估计及高度转移}
+源 \texttt{FitTwists.lean} 的
+\texttt{normSqAt\_starProjection\_le}
+并非对任意复子空间成立。
+固定一个允许的 split 处 $w$，令 $E_0$
+为有限群中心自伴投影，$T_w$ 为 Hecke
+多项式算子。$L\subseteq\operatorname{im}E_0
+\cap\ker T_w$；tested 给 $y$ 正交于
+该交空间内的 $L^\perp$ 部分。
+在源实际 Hecke 伴随关系及交换性下，
+$y=z+x$，$z\in L$，
+$x\in\ker E_0+\operatorname{im}T_w$，
+且 $\langle x,z\rangle_\sigma=0$ 对所有
+$\sigma$ 成立：$E_0$ 在每个共轭配对中
+自伴，而 Hecke 伴随算子取共轭处，
+其核条件通过交换性和正定性传递。
+因此 $z=P_L y$（在原内积中），并且
+$\|y\|_\sigma^2=\|z\|_\sigma^2+\|x\|_\sigma^2$。
+这里仍消费源 Hecke 伴随的精确公式；
+不可直接把 $P_L$ 与任意 $\sigma$ 交换。
+
+现在取无扭曲 $Q=Q_1$ 的任一特征值
+$\alpha$ 及特征向量 $z\ne0$，$\zeta=g_1^*z$。
+由单射性 $\zeta\ne0$。
+给定 $\sigma\in\operatorname{Aut}\mathbb C$，
+置 $\zeta'=\mathrm{conj}\circ\sigma^{-1}
+\circ\mathrm{conj}\circ\sigma(\zeta)$，
+逐坐标作用。源表 Gram 矩阵为整数，
+所以
+\[
+ \sigma(\langle\zeta',\zeta\rangle)=
+ S_\sigma:=\sum_a\mathrm{weylNormSq}(\sigma\zeta_a)>0,
+ \qquad
+ \sum_a\mathrm{weylNormSq}(\sigma\zeta'_a)=S_\sigma.
+\]
+第二式用 Gram 实对称及复共轭保范数。
+由 $Qz=\alpha z$、伴随关系，
+$\alpha\langle\zeta',\zeta\rangle
+=H_j\langle g_1\zeta',P_Lg_1\zeta\rangle$。
+应用源共轭配对的 Cauchy--Schwarz、
+tested 投影收缩及比较形式尺度
+$H_j\|g_1\xi\|_\sigma^2\le e^{2rB_0}
+\sum_a\mathrm{weylNormSq}(\sigma\xi_a)$，
+得
+\[
+ |\sigma\alpha| S_\sigma
+ \le H_j\|g_1\zeta'\|_\sigma\|P_Lg_1\zeta\|_\sigma
+ \le e^{2rB_0}S_\sigma.
+\]
+消去正数 $S_\sigma$，再对特征值连重数求积，
+得到 $|\sigma q_1|\le e^{2drB_0}$。
+不要求 $\sigma$ 保持正实数或普通 Hilbert 内积；
+$\zeta'$ 的运输不可省略。
+
+令 $\lambda_\vartheta=\det(u_\vartheta^*u_\vartheta)$。
+由压缩 Gram 行列式恒等式与
+$g_\vartheta^*u_\vartheta=\bar\gamma_\vartheta A^*$，
+\[
+ \lambda_\vartheta q_\vartheta
+ =H_j^d|\gamma_\vartheta|^{2d}
+                             \det(AA^*).
+\]
+全部因子非零，故
+\[
+ \frac{\lambda_1}{\lambda_\vartheta}
+  =\frac{q_\vartheta}{q_1}
+        \left(\frac{\Gamma_\vartheta}{\Gamma_1}\right)^{-d}.
+\]
+注意源 \texttt{liftVolume} 本身是平方 Gram
+体积（$\mathrm{normDet}^2$），不可再加平方。
+固定同一个 \texttt{IsFitFamily} $\theta$；
+在各 $\iota$ 取 $\vartheta=(\theta_\iota)^j$。
+使用精简版 \texttt{HeightLe} 的实际定义，
+选全局见证 $q_1\ne0$、无穷处指数 $2drB_0$、
+局部指数 $dr\beta_\ell$，且
+$\sum_{\ell\in U}\beta_\ell\le B_0$
+对每个有限素数集 $U$ 成立。
+故 $q_\vartheta/q_1$ 的高度至多 $3drB_0$。
+源 \texttt{heightLe\_inv\_heckeValueProd\_div}
+另给 $\Gamma_\vartheta/\Gamma_1$ 的逆比高度
+\[
+ 10m x^{999}+k(6B_0-\mathrm{dirCost}).
+\]
+两项相加得到
+$d(3rB_0+10m x^{999}+k(6B_0-\mathrm{dirCost}))$，
+用源 \texttt{D.le\_of\_hasLogBound} 的
+$3rB_0+10m x^{999}+6kB_0\le k\log b\,B_0$
+即得
+\[
+ \operatorname{HeightLe}\bigl(
+ dk(\log b\,B_0-\mathrm{dirCost}),
+             \lambda_1/\lambda_\vartheta\bigr).
+\]
+该项可为负数；它是源的族高度谓词，
+并非通常非负绝对 Weil 高度。
+由此前 m 次提升的体积分解及长形式高度相消，
+这一预算接入最终 C。不另重复定理 C 的末端消去。
+实际 Hecke 比值供给、比较形式的深层积分及
+分母预算仍是必要开放项，且尺度不等式须
+按源数据逐项独立验收。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
