@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.285（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.286（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -10350,7 +10350,7 @@ $\xi=g^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$
 预算外的每项直接供给及其开放前件。
 
 \subsection{III：底层预算的空集边界审计}
-这里记录一个必须复核的精确常数问题。
+这里核对底层预算的精确常数。
 v0.284 的多处衰减结论是
 \[
  \kappa(Z)M(K)b^{6k|\Sigma|}\le\kappa(K)M(Z).
@@ -10371,34 +10371,20 @@ $|J_0|\le\kappa(Z)/(M(Z)M(K_g))$。
 \[
  |J_0|\le (1+b^{-6})b^{-6k|\Sigma|}.
 \]
-但是精简版 \texttt{FiniteSystem.lean}
-的实际 \texttt{SieveSystem} 参数写为
-$\bigl((1+b^{-6})/b^{6k}\bigr)^{|\Sigma|}$，
-即整个比值取幂。
-当 $|\Sigma|\ge1$，本稿的较强上界
-当然蕴含这一参数；当 $\Sigma=\varnothing$，
-后者恰为1，而上述推导只给 $1+b^{-6}$。
-这两个数不能混同。
-旧展开版 \texttt{FiniteSieveSystem.lean}
-的声明也采用整个比值取幂，
-而其中 \texttt{massIntegral\_full\_le}
-仅给 $1+b^{-6}$ 的全群界。
-故不能把旧版声明当作该空集问题的
-独立解决。
-
-需要核对实际 Lean 末端 \texttt{grw}、\texttt{ring}
-所使用的额外前件，或证明对空集有更强
-底层界，或将后续筛法统一用
-$(1+b^{-6})b^{-6k|\Sigma|}$ 重新核算。
-本稿暂保留外乘常数的已推导条件式结论，
-不擅自修改上游声明，也不宣称该发现
-已构成对 Lean 定理本身的反例：
-尚未独立运行内核，且尚未排除源其他条件
-提供额外锐界。若后续 \texttt{Moments}
-必须使用空集的底层参数1，
-则在找到补足前保持开放。
-这一处直接影响最终 $1+9b^{-4}$，
-优先于继续展开旁支。
+v0.285 曾将源码括号误读为整个比值取幂。
+v0.286 回读精简版 \texttt{FiniteSystem.lean}
+的真实参数：外层括号包含除法，
+分母 $b^{6k}$ 后的集合基数幂
+整体取幂；分子 $1+b^{-6}$ 不取幂。
+因此实际 Lean 参数恰为
+$(1+b^{-6})/b^{6k|\Sigma|}$。
+当 $\Sigma=\varnothing$ 时就是 $1+b^{-6}$，
+与上述条件推导完全一致。
+撤回 v0.285 所记的空集常数疑点：
+它是本稿对源语法的误读，并非源证明缺口。
+旧展开版的相应声明也是同一种括号。
+局部积分前件仍开放，但不再需要补充
+所谓空集上界1。
 
 \subsection{III：紧开阶梯函数及二次曲面包界的剩余接口}
 继续核对 \texttt{exists\_step\_function}。
@@ -10442,9 +10428,274 @@ codifferent 的逼近及
 在实际索引单射、共同 Gram 矩阵与
 packet 常数前件下，将块能量压到筛法。
 剩余的 packet 不重计数、精确 Siegel
-局部质量界及上节空集预算仍为直接依赖。
+局部质量界仍为直接依赖；空集预算的误读已修正。
 本轮没有将这些未验证的局部公式称为
 已验证经典定理。
+
+\section{第三十层：相干包的不重计数与能量尾项（v0.286）}
+\subsection{III：相干块从有理正则元到有限陪集}
+核对 \texttt{New/Filling/GlobalToLocal.lean} 的
+\texttt{termPosition\_floorGroup\_spec} 和
+\texttt{exists\_hasSum\_cosetAmplitude}。
+记 $P=GT_\varrho$，$z$ 为末 frame 向量，
+$c,c'$ 为列水平双陪集代表。
+对 $\sigma\in P$，令
+$L_{c,c'}(\sigma)=\mathrm{termPosition}(c,c',\sigma)$，
+$\omega$ 为 $\sigma z$ 的 $X_0$ 坐标，
+$t=h(z,\sigma z)$。
+源的实际坐标式为
+\[
+ L_{c,c'}(\sigma)\in P,\quad
+ \mathrm{orbitPoint}_{\rm top}(L_{c,c'}(\sigma)^{-1})
+ =\mathrm{tailVector}(\bar\pi,t,c^{-1}\omega),\quad
+ N\bar\omega^T\omega=t\bar t-N^2 .
+\]
+最后一式由 $\sigma$ 保持酉型的 $z,z$ 项；
+第一、二式须经格子基的运输，不能省略
+$\bar\pi$ 或把 $\omega$ 当作有限处坐标。
+源同时给
+$L_{c,c'}(w_p\sigma)=w_{\phi(p)}L_{c,c'}(\sigma)$，
+$\phi$ 是有限 adele 的对角嵌入。
+因此局部 Weyl 参数与全局 Weyl 参数一致。
+
+在每个非零相干 link 块中，源
+\texttt{exists\_big\_cell\_decomp}
+与 \texttt{big\_cell\_unique}
+提供唯一的参数化
+$\gamma=u w_{p,t}\sigma v^{-1}$
+（固定该块的 $\sigma,t$）。
+由 link 对两侧 $U$ 作用不变以及实际
+\texttt{link\_big\_cell\_eq\_iff}，
+该参数化恰覆盖该 link 的非零正则项。
+原绝对可和的 amplitude 沿此单射重编号，
+得按 Weyl 参数 $p$ 的分组和；
+内层对 $u,v$ 的绝对可和性由同一绝对和
+控制。因此有限处集增大、水平外整条件
+最终成立时，可逐项用原绝对和作支配函数
+而取极限。这里不假设所有 $p,u,v$ 能在
+同一个有限处集上同时达到最终整条件；
+源 \texttt{eventually\_isIntegralOff}
+只给固定元素的最终性质。
+
+在 \texttt{FiniteSystem.sum\_blocks\_le\_topKernel}
+中，固定共同 $t$ 的有限块 $i$，其数据
+$(c_i,c'_i,\bar k_i,\sigma_i)$ 互异。
+将它们按 $(c_i,\omega_i)$ 分组。
+组内令 $l_i=L_{c_i,c'_i}(\sigma_i)_T^{-1}$；
+上式保证同一组的 $l_i^{-1}z$ 相同。
+固定中间群 $Z$，有限右陪集记为
+$C=K_g\backslash Z$。
+因 $(k_i)_T\in Z$，对每个 $a\in C$
+有唯一 $A_i(a)\in C$ 满足
+\[
+ (k_i)_T^{-1}a_{\rm rep}A_i(a)_{\rm rep}^{-1}\in K_g .
+\]
+这就是 \texttt{IntermediateGroup.exists\_coset}
+的消费。$A_i$ 为有限陪集的置换，因为
+$K_g$ 在 $K$ 中正规。
+对包指标 $(i,a)$ 取相关向量的坐标
+$(a,A_i(a))$，不是独立选取两套陪集。
+
+现检验源的包不重计数条件。
+若同组 $(i,a),(j,b)$ 满足
+$l_i l_j^{-1}\in K_g$ 且
+$(a,A_i(a))=(b,A_j(b))$，
+则 $a=b$，并从上述陪集等式相除得
+$(k_i)_T,(k_j)_T$ 模 $K_g$ 相同
+（使用 $K$ 正规化 $K_g$）。
+源 \texttt{reduction\_eq\_iff} 在 $g^{-1}$
+水平外整的前件下给 $\bar k_i=\bar k_j$。
+同组的 $c_i=c_j,\omega_i=\omega_j$，
+共同 $t$ 又给 $\sigma_i,\sigma_j$ 在
+末轨道点相同；同在 $P$ 中，
+源 \texttt{inv\_mul\_mem\_of\_orbitPoint\_eq}
+及 \texttt{unitriGroup\_inf\_floorGroup\_last}
+给 $\sigma_i^{-1}\sigma_j$ 属于最后层的
+相应幺幂群。
+另一方面 $l_i l_j^{-1}\in K_g$ 与两个
+$L$ 的水平外整性合并，经
+\texttt{mem\_principalLevel\_iff}
+及 termPosition 的乘法公式，给
+$L_{c'_i,c'_j}(\sigma_i^{-1}\sigma_j)$
+在全局 principalLevel 内。
+源 \texttt{eq\_and\_mem\_classUnip\_of\_besselS}
+于是给 $c'_i=c'_j$，且
+$\sigma_i^{-1}\sigma_j$ 属于
+$\mathrm{classUnip}(c'_i)\subset U$。
+又该元仍在 $P$，而源
+\texttt{eq\_one\_of\_mem\_floorGroup\_inf}
+给 $P\cap U=\{1\}$，故 $\sigma_i=\sigma_j$。
+四元组的单射性给 $i=j$。
+因此上述包坐标满足
+\texttt{eventually\_sum\_packets\_le\_energy}
+的精确不重计数条件。
+这里实际消费了全局类代表唯一性及
+principalLevel 识别，不把它们替换为
+普通局部陪集唯一性。
+
+\subsection{III：相关积分与全局 amplitude 的共同系数}
+核对同文件
+\texttt{correlation\_smul\_eq\_cosetAmplitude}。
+记 $\gamma=w_p\sigma$，
+$q=\phi(p)$，$l=L_{c,c'}(\sigma)_T^{-1}$，
+$B_\infty(\gamma)=\mathrm{besselCorrelation}
+(\mathrm{ratToInf}\gamma)$。
+在前节选定的 $(a,A_i(a))$ 上，
+源的真实等式为
+\[
+ \mathcal J_q(l)_{a,A_i(a)} B_\infty(\gamma)
+ =\mathrm{headDensity}(q,1)\,M(K_g)\,
+     \mathrm{cosetAmplitude}_T(c,\bar k,c',\gamma).
+\]
+左侧是复标量乘无限处向量，右侧相同向量空间。
+不能直接用两个核的范数乘积代替这个等式。
+源构造对 $U$ 的非负截止函数
+$B_c(x,u,y)=1_{\{L_{c,c}(u)x\in K_{\rm pr}\}}
+\mathrm{classCutoff}_c(u_\infty y)$。
+若有限相位非零，则
+$\sum_{u\in U(E)}B_c(x,u,y)=1$：
+先由相位支持选局部 $U$ 元，
+再用 \texttt{exists\_rat\_approx\_unipotentChar\_eq}
+获得有理近似元，最后经类幺幂群陪集换元
+调用 \texttt{tsum\_classCutoff\_eq\_one}。
+若 $B_c$ 非零，则源
+\texttt{unipotentChar\_eq\_of\_mem\_principalLevel}
+给
+$\chi_g(x_T)=\mathrm{unipotentChar}(u_f)^{-1}$。
+故在对两侧有理 $u,v$ 重新编号时，
+Bessel kernel 的两个相位因子与两个
+截止函数给出的有限相位恰好配对；
+当有限相位为零，相应项全部为零。
+这说明为什么和式按两个 partition of unity
+恢复原有限/无限相关函数。
+交换双重和与积分必须使用
+\texttt{amplitudeAbs\_lt\_top\_and\_cut\_le}
+及 \texttt{big\_cell\_unique} 的单射界；
+局部积分中的主同余陪集测度恰为 $M(K_g)$，
+因而出现上式的一个该因子，而非平方。
+有理近似、类截止函数的实际构造和
+绝对可积性仍须独立验收；
+本稿已明确源相位、群陪集与常数之间的接口。
+
+取共同 Gram 矩阵
+$R_{pq}=\langle\rho_p B_\infty(\gamma_p),
+\rho_q B_\infty(\gamma_q)\rangle$，
+其中
+$\rho_p\mathrm{headDensity}(q_p,1)=r_0\sqrt{G_t}$，
+$G_t=\prod_v(|t|_v^2-N^2)^{k-1}$。
+则对每个包坐标的二次型，
+按源的内积约定展开恰为
+\[
+ v^*Rv
+ =G_tM(K_g)^2r_0^2
+     \left\|\sum_p \mathrm{cosetAmplitude}_{T,p}\right\|^2.
+\]
+这里 $v_p=\mathcal J_{q_p}(l_i)_{a,A_i(a)}$；
+Gram 矩阵必须对同组全部 $i$ 相同，
+该事实来自无限处 \texttt{band\_limits}
+以及相关积分的乘积分解，而非 Gram 的
+半正定性自动蕴含。
+由于每个 $i$ 有 $|C|$ 个包，
+\texttt{eventually\_sum\_packets\_le\_energy}
+在指定轨道点的邻域及 $H\cap K_g$ 轨道上
+给能量下界
+\[
+ G_t M_H(K_g) M(K_g)^2 |C|
+       \sum_{i\ {\rm in\ group}} y_i,\quad
+ y_i=r_0^2\left\|\sum_p \mathrm{cosetAmplitude}_{T,i,p}
+                                               \right\|^2 .
+\]
+这一计数已经排除重复包；不允许额外
+乘一个任意陪集重数。
+源选同一个正常数 $D_0$，
+$\mathfrak m_Z\le M_H(K_g)M(K_g)^2|C|D_0$，
+$\mathrm{packetConst}
+ =D_0\,|\mathrm{Classes}|\,\mathrm{siegelConst}$。
+前一不等式来自 \texttt{card\_reducedImage\_mul}、
+\texttt{card\_reducedImage\_besselS}、
+主同余陪集体积和 $\nu$ 的尺度界；
+本稿不将 $D_0$ 当作任意可放大的常数，
+因为它同时出现在后一个精确等式中。
+故在 Siegel 二次曲面引理中可选每组权
+$G_t\mathfrak m_Z\sum_i y_i/D_0$。
+代入其结论，左侧与右侧均含正因子 $G_t$，
+并由顶层正型积分上界
+$Q=\sum_{pq}R_{pq}\mathrm{topKernel}_L(q_p,q_q)$
+得到
+\[
+ \sum_i y_i
+ \le (1+b^{-6})\mathrm{packetConst}
+                     \frac{\Re Q}{|L|\mathfrak m_Z}.
+\]
+该步消去的全部因子为正有限；
+未假定 $Q$ 的每一个分项非负，
+只用其共同 Gram 二次型的整体非负性。
+尚待证明的局部轨道邻域供给、实际 $D_0$
+的群测度界以及 Siegel 引理本身，
+仍是板块 III 的核心缺口。
+
+\subsection{III：尾项条件的精确量词及最终余量}
+前稿相干主项正规化已经给
+$w=(1+b^{-4})yD$，$D=\mathrm{mainEnergy}$，
+$y=b^{-6ks}$，$s=|\Sigma|\le f$。
+这里补齐 \texttt{CrudeEnergy.energy\_le\_of\_linkEnergy\_le}
+的实际尾项量词。
+设 $\tau=\mathrm{tailScale}$、$D_1=\mathrm{besselEnergy}$，
+$X=q_0^s$，$C=yD$。源 admissibility 给
+$\tau^{44}D_1\le D$，
+$\tau^4=b^{kf}$、$\tau\ge2$。
+于是
+\[
+ \tau^{20}D_1\le\tau^{-24}D
+ =b^{-6kf}D\le yD=C,
+ \qquad D_1\le C.
+\]
+此界同时供给存在 normal form 0 时的
+尾项条件及无条件的 $D_1\le C$。
+
+源取相干 link 的保留集合
+$R_{\rm link}=\{\Lambda:\Sigma\ne\mathrm{univ}\}$。
+这里条件与 $\Lambda$ 无关：
+若 $\Sigma$ 非全集，$R_{\rm link}$ 是全集；
+若 $\Sigma$ 为全集，$R_{\rm link}$ 为空。
+因此条件
+$(\exists\Lambda\notin R_{\rm link})
+ \Rightarrow \tau^{12}D/X^k\le C$
+只在 $\Sigma$ 为全集时需证明，绝不可
+对一般小 $s$ 强行声称此估计成立。
+此时 $s=f$，$q_0\ge b^{10}$，
+\[
+ \tau^{12}/X^k\le b^{3kf-10kf}
+ =b^{-7kf}\le b^{-6kf}=y .
+\]
+而每个 $s_0\in\mathrm{fixingSet}(\Sigma)$
+满足源 \texttt{FixesNormAtLeast} 条件：
+取 $A$ 为指定处及方向的像，因第一坐标
+$w$ 不同故单射，其范数乘积为 $q_0^s$。
+这证明粗能量引理的数值前件；
+当 $\Sigma$ 为全集时保留集合为空，
+相干项估计甚至无需 sieve。
+
+令 $x=b^{-4}$，有 $0<x\le10^{-12}$。
+源的粗能量界给
+\[
+ E_\Sigma\le (1+x)^2 w+x^3 C
+       =((1+x)^3+x^3)yD .
+\]
+所需末端常数满足
+\[
+ (1-x)(1+9x)-((1+x)^3+x^3)
+                 =5x-12x^2-2x^3\ge0
+\]
+（因 $0\le x\le1/4$ 时
+$12x+2x^2\le3+1/8<5$）。
+所以
+$E_\Sigma\le(1-b^{-4})(1+9b^{-4})yD$。
+前稿已有主项尺度相消；本节补齐粗能量
+丢弃 link 的全集边界及末端差的精确多项式。
+这不是无条件证明整个能量定理；
+它消费实际粗能量定理、局部 sieve、
+相干包和 Siegel 质量的开放前件。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
