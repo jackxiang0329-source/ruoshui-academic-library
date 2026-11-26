@@ -224,3 +224,24 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/fudan-advan
 ~~~sh
 latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/qiu-advanced-algebra-guide.tex
 ~~~
+
+
+## 三册新增线性代数与高等代数资料（2026-11-26）
+
+继续沿用 `books/` 中每册一个 ElegantBook 中文 XeLaTeX 主文件的约定。原扫描文件实测分别为182、83、328页；本轮仅整理指定题例的题意索引及独立推导，并非逐字转录或全部覆盖。
+
+| 资料 | 本轮整理 | 后续断点 |
+| --- | --- | --- |
+| [线性代数疑难问题选讲（蒲和平）](books/pu-linear-algebra-questions.tex) | PDF第10–22页的13个专题、例题及定理索引 | 例1.2.5、1.2.6及余下问题 |
+| [高等代数与解析几何补充习题900](books/advanced-algebra-geometry-900.tex) | 第一章4题，第二章26题，合计30题 | 补第一章缺项、第二章2.15、2.26起及其余未覆盖题 |
+| [高等代数考研：高频真题分类精解300例](books/advanced-algebra-exam-300.tex) | PDF第9–22页例1.1.1–1.1.13及1.2.1–1.2.12，共25例（1.2.3和1.2.4合讲） | PDF第23页 |
+
+本轮合计68个索引或解析单元，不计为68道不同原题（跨册存在同型题，蒲册含专题和定理）。高清复核考研例1.1.3末行系数并用Eisenstein判据；补充习题2.11修正边框结构、2.20修正为全部代数余子式之和32、2.23恢复逐行替换的题意。SymPy精确核验补充习题2.1、2.4、2.12及24组2.11整数参数。三册源码回读检查类声明、环境、花括号、数学分隔符，真实 ElegantBook 编译及PDF版面验收尚未执行（本环境未找到 elegantbook.cls）。
+
+~~~sh
+latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/pu-linear-algebra-questions.tex
+latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/advanced-algebra-geometry-900.tex
+latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/advanced-algebra-exam-300.tex
+~~~
+
+未新增子目录，不提交扫描原件、中间文件、独立批次文档或模板副本；不改原千题册默认构建入口。
