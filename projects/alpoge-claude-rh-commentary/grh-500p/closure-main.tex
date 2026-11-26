@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.257（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.258（精简版主链重构）}
 \author{三千弱水杂谈}
 \date{2026年11月26日}
 \begin{document}
@@ -264,6 +264,362 @@ $R_M(e^u)-(T/B)R_1(e^u)\le e^{-t}$。
 数据存在（含 Behrend 型构造、素数窗口与理想类选择）、
 余项恒等式的实际算术识别、极点矩估计和扭曲选择，
 仍是必须逐项对应的输入。
+
+
+\section{精简版必要供给的第二层重构（v0.258）}
+\subsection{I：极点数据、二次扭曲及 Landau 判据}
+固定 $M\ge1$、素数 $d\equiv7\bmod8$、$(M,d)=1$。
+记 $\xi_d(n)=(n/d)$，$\widetilde L(s,\chi)$ 为整化的
+Dirichlet $L$ 函数：非主特征原样保留，主特征乘以 $s-1$
+并在 $1$ 处以解析延拓取值。这里使用无条件的
+Euler 乘积及 $\Re s=1$ 无零点定理。
+由中国剩余定理，$\chi\xi_d$ 非主：选择 $n\equiv1\bmod M$
+且 $\xi_d(n)=-1$ 即可。
+设
+\[
+ \lambda(n)={\bf1}_{n\equiv1\bmod M}\Lambda(n)(1-\xi_d(n)),\quad
+ G(s)=\frac{\sum_{\chi\bmod M}
+  (\widetilde L'/\widetilde L(s,\chi\xi_d)
+  -\widetilde L'/\widetilde L(s,\chi))-1}{\varphi(M)} .
+\]
+由特征正交性及绝对收敛的对数导数级数，
+$\sum_{n\ge1}\lambda(n)n^{-s}=G(s)+
+ s/(\varphi(M)(s-1))$（$\Re s>1$）。
+注意这里 $-1$ 是 $G$ 定义的一部分，不能漏掉。
+令 $\kappa=\Re G(1)$，定义
+\[
+ R_M(z)=\sum_{n\le z}\lambda(n)(1/n-1/z)
+         -\frac{\log z}{\varphi(M)}-\kappa .
+\]
+在 $\Re s>2$，绝对收敛允许逐项积分：
+\[
+ \int_{\log n}^{\infty}(1/n-e^{-v})e^{(1-s)v}\,dv
+ =\frac{n^{-s}}{s(s-1)}.
+\]
+又 $\int_0^\infty v e^{(1-s)v}dv=(s-1)^{-2}$，
+故
+\[
+ \Phi(s)=\int_0^\infty R_M(e^v)e^{(1-s)v}dv
+       =\frac{G(s)/s-\kappa}{s-1}.
+\]
+对实 $s>1$，左侧及所有系数为实，故 $G(s)$ 为实，
+连续至 $1$ 得 $G(1)=\kappa$。所以 $s=1$ 可去；
+在 $\Re s\ge1$ 无极点。若 $\Re\rho>0$、$\rho\ne1$，
+局部写 $\widetilde L(s)=(s-\rho)^j u(s)$，$u(\rho)\ne0$，
+对数导数的留数为 $j$，得到
+\[
+ r(\rho)=\frac{\sum_\chi(\operatorname{ord}_\rho\widetilde L_\chi
+             -\operatorname{ord}_\rho\widetilde L_{\chi\xi_d})}
+                  {\varphi(M)\rho(1-\rho)}.
+\]
+由 $0\le\lambda(n)\le2n$ 得 $R_M(e^v)=O(e^v)$；
+有限分段和可测。此即 \texttt{isPolar\_primeError} 的
+解析供给，非 GRH 下显式公式。
+
+\begin{lemma}[单侧 Landau 判据]\label{core:compact-landau}
+设实可测 $E(v)=O(e^v)$，其变换
+$\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}dv$ 亚纯延拓，
+在 $\Re s>0$ 至多有简单极点，留数为 $r(s)$。
+若 $\beta>0$，$E(v)\le e^{(\beta-1)v}$ 对充分大 $v$ 成立，
+且每个实 $u>\beta$ 有 $\Re r(u)\ge0$，
+则 $\Phi$ 在 $\Re s>\beta$ 无极点。
+\end{lemma}
+\begin{proof}
+增大常数 $K\ge1$ 使
+$F(v)=K e^{\beta v}-E(v)e^v\ge0$ 在 $v\ge0$ 成立
+（有限区间用 $O(e^v)$ 控制）。
+其 Laplace 变换初始等于 $\Psi(s)=K/(s-\beta)-\Phi(s)$。
+令 $a$ 为绝对收敛横坐标与 $\beta$ 的最大值，
+则在 $\Re s>a$ 积分解析并由唯一性等于 $\Psi$。
+若 $a>\beta$，实轴从右逼近 $a$ 时
+$\Psi(u)\ge0$，故简单极点的留数
+$\lim_{u\downarrow a}(u-a)\Psi(u)=-r(a)$ 为非负实数；
+由假设其必为零。因此 $\Psi$ 在 $a$ 解析。
+取实 $z>a$ 充分接近 $a$，使其 Taylor 级数的收敛圆
+包含某个实 $\sigma\in(\beta,a)$。
+由在收敛半平面内的积分微分，
+$(-1)^k\Psi^{(k)}(z)=\int_0^\infty v^k e^{-zv}F(v)dv$。
+所有项非负，单调收敛定理给
+\[
+ \int_0^\infty e^{-\sigma v}F(v)dv
+ =\sum_{k\ge0}\frac{(z-\sigma)^k(-1)^k\Psi^{(k)}(z)}{k!}
+ <\infty,
+\]
+与 $a$ 的定义矛盾。故 $a=\beta$，
+而 $K/(s-\beta)$ 在该开半平面无极点，结论成立。
+\end{proof}
+对应 \texttt{Lib/Analytic/Landau/PolarLandau.lean} 的
+\texttt{IsPolar.landau}；经典非负 Laplace 变换原理的
+参考为 Montgomery--Vaughan, \emph{Multiplicative Number Theory I},
+Lemma 15.1（源注释给出；此处已直接给出所需变体）。
+
+二次扭曲选择的实际必要输入是
+\texttt{zero\_density\_quadTwist}：
+固定 $\chi,M,Y$ 和 $\eta>0$，坏素数计数
+\[
+ \#\{d\le X:\exists\rho,\ \Re\rho\ge1/2+9\eta,\
+ |\Im\rho|\le Y,\ \widetilde L(\rho,\chi\xi_d)=0\}
+ =O(X^{1-\eta/2}),
+\]
+其中仅计满足模8及互素条件的素数。
+取 $0<9\eta<\min(1,\beta-1/2)$，
+并对模 $M$ 的有限个特征取并集，坏素数仍为
+$O(X^{1-\eta/2})$。由分部求和其倒数和收敛；
+而任意既定单位剩余类的素数倒数和发散（Dirichlet 定理的
+经典对数导数/对数 Euler 乘积证明），故存在同一个素数
+$d$ 避开全部坏集合。这是
+\texttt{exists\_entireL\_quadTwist\_ne\_zero} 的选择逻辑。
+零密度的实际供给来自 Gaussian theta 尾积分均值：
+源先用 Pólya--Vinogradov 控制非平方 Jacobi 相关项，
+再用 Cauchy--Schwarz 得尾积分和 $O(T^{2+\eta})$；
+三线定理在零点处给
+$|\Gamma_j(\rho)|^2\le C T^{-2\eta}$，
+其中 $T^2$ 为本原导子乘以 $X$，紧致零点矩形上的
+Gamma 因子有正下界，故每个坏素数的尾积分和
+超过 $T^{2\eta}$，计数为 $O(T^{2-\eta})$。
+三线定理、Pólya--Vinogradov 可直接引用；实际 theta
+变换、均值常数和本原导子运输仍待完整核对，不把整个
+零密度估计当作已核实的文献定理。
+
+选 $Y=|\Im\rho|$，上述同一个 $d$ 保证全部扭曲
+在 $\rho$ 及实区间 $(\beta,1)$ 无零点。
+实 $u\in(\beta,1)$ 的留数非负，$u\ge1$ 的留数为零。
+若原特征在 $\rho$ 为零，则分子为正整数，故
+$r(\rho)\ne0$（$\rho=1$ 已排除），与引理
+\ref{core:compact-landau} 矛盾。
+于是 \texttt{entireL\_ne\_zero\_of\_primeError\_le}
+在零密度输入下的极点非抵消链闭合。
+
+\subsection{II：局部除性与全局同一正规化}
+\texttt{exists\_indexDvd\_Bmu\_divisible} 的量词为
+固定素数 $p$、固定局部嵌入及整数 $\beta_p$ 后，
+先取同一个整列子模 $S_p$ 与指数 $l_p$，
+其后才遍历所有导子与 $p$ 互素的扭曲、全部合格数据
+$\Psi$ 与 $S_p$ 中的分歧列。令 $g_p$ 为有效 gain
+（非指定素数取零），$e_p=\mathrm{allowedLoss}(p)$。
+源要求 $\beta_p<g_p-e_p+1$，给
+$l_p\le e_p\dim\mathrm{Column}$ 及
+$p^{-\beta_p}B_\mu^\Psi\phi$ 整。
+取 $\beta_p=\lceil g_p-e_p\rceil$，严格前件自动成立。
+同一正有理数 $q_A=\prod_p p^{-\beta_p}$，
+满足 $v_p(q_A)=-\beta_p$，故局部正规化正确，
+且 $\log q_A=-\sum_p\beta_p\log p$。
+这对应 \texttt{short\_forms} 的 floor/ceil 转换。
+局部子模的构造分四类：水平素数 $N$ 的 Fourier 算子；
+满标记情形的 Hecke 算子像与 $p^{j_p}$ 倍子模之和；
+小非分裂素数的碰撞和界；其余素数的直接整性。
+在满标记情形，两个子模分别由
+\texttt{gaugeLe\_Bmu\_of\_isMarked}、
+\texttt{gaugeLe\_pow\_jetCeil\_smul} 进入同一个整模，
+故其和也进入；指数由
+\texttt{hasType\_prod\_markOperator\_pow} 控制。
+不能从逐列除性推出任意独立族的公共指数；
+源 \texttt{IndexDvd.sup} 消费统一子模后才给
+$|t|\dim(\mathrm{Column})e_p\log p$，
+再用 \texttt{sum\_allowedLoss\_mul\_log\_le} 求和。
+上述量词及正规化闭合，标记移动、局部 jet 除性和指数
+组合定理的实际构造尚待验收。
+
+\texttt{seesaw} 的常数是先于所有扭曲选出的
+$c\in\mathbb C^\times$；各扭曲才选择 $\Psi$。
+\texttt{exists\_stage\_cut} 以有限陪集支撑和
+覆盖重数整除导子幂保证导子外无新分母。
+\texttt{exists\_isAdmissibleComb\_unfolding}
+逐层将积分转成有限加权和，系数为覆盖重数的倒数；
+空扭曲还有实大小控制。末层配对及 invariant 数据
+给同一个 $c$ 与所有分歧列上的恒等式。
+这里仅核读真实构造路线，不以一般 seesaw 名称
+直接替代有统一常数及分母的特殊版本。
+
+\subsection{III：近满秩张成的势函数证明}
+\begin{lemma}[少量平移]\label{core:compact-few}
+设 $V,W$ 为有限维复向量空间，$c=\dim V>0$，
+$d_r=\dim W>0$，$\eta>0$。若线性映射族 $B_s:V\to W$
+对任意子空间 $F\subset W$ 有某个 $s$ 满足
+\[
+ \dim B_s^{-1}F\le
+ \left(\frac{1+\dim F/d_r}{2}+\eta\right)c,
+\]
+则存在有限指标集 $t$，其像之和 $F_t$ 满足
+$\dim F_t\ge(1-4\eta)d_r$ 且
+$|t|c\le5d_r\log(1+\eta^{-1})$。
+\end{lemma}
+\begin{proof}
+写 $g=d_r-\dim F$，势函数
+$\psi(g)=5d_r\log(1+g/(\eta d_r))$。
+初始 $F=0$。若 $g>4\eta d_r$，由商映射的秩零化度公式，
+选出的 $s$ 使维数增加
+\[
+ \Delta=c-\dim B_s^{-1}F
+ \ge c(g/(2d_r)-\eta)>0.
+\]
+新缺口为 $g-\Delta\ge0$，且该指标从未选过。
+由 $\log(1-u)\le-u$（$0\le u<1$），
+\[
+ \psi(g-\Delta)-\psi(g)
+ \le-\frac{5d_r\Delta}{g+\eta d_r}\le-c,
+\]
+最后一步恰等价于 $g\ge4\eta d_r$ 下
+$5(g/2-\eta d_r)\ge g+\eta d_r$。
+每步保持 $|t|c+\psi(g)\le\psi(d_r)$，
+且缺口为非负整数严格下降，故有限步停止。
+势函数非负，得到所求界。
+\end{proof}
+对应 \texttt{New/Heights/OneDeterminant.lean} 的
+\texttt{exists\_few\_translates}，已独立给出精确常数5。
+应用时 $V$ 是完整列空间而非分歧子空间；
+先用 ramifying 算子映至分歧列，再经非零 $c$、
+Poincaré 映射及 good 投影。所得像包含于
+\texttt{projectedPoincare} 的像，因此同一指标集保留维数界。
+$\eta=b^{-2}$ 给定理 B 所需精确系数。
+实际 spread 来自 \texttt{Fits.exists\_translate\_finrank\_comap\_le}：
+归一化 Poincaré 系列的第二矩为正型核，
+主项常数 $1+9b^{-4}$；中心坏投影的迹与非 Bessel
+补项范数另估计，结合
+$d_r\le|\mathcal G|\deg_{\mathrm{Bessel}}\mathrm{mass}_r$
+得 spread 误差 $19b^{-4}/2$；源再吸收 ramifying 算子的
+余损失至 $b^{-2}$。正型核的尖锐估计与质量公式归一
+仍是本板块唯一需要深入的供给，不再重证有限维势函数。
+
+\subsection{IV：同一行列式及高度相消}
+令 $Z(\vartheta)=\mathfrak z(\vartheta)$，单次体积
+$\lambda_j(\vartheta)=\mathrm{liftVolume}(\vartheta,j)$。
+源 \texttt{volume\_iota\_eq\_prod\_liftVolume}
+给 $Z(\vartheta)=|c(\vartheta)|^{d_r}\prod_j\lambda_j(\vartheta)$
+（常数因子的精确平方按源的 \texttt{CostsSquares} 识别），
+且 $Z(\vartheta)\ne0$。
+先取 \texttt{exists\_isFitFamily} 的同一族 $\theta_\iota$。
+对 $j=1,\ldots,m$ 的每个单次比，源给高度
+$d_r k(\log b\,B_0-\mathrm{dirCost})$。
+由于 $mkB_0=\mathcal B$、$mk\,\mathrm{dirCost}=H_0$，
+求和得 $d_r(L-H_0)$。取平方并吸收常数比
+$2d_r L$，得
+\[
+ \mathrm{ht}\left(Z(1)^2/Z(\theta_\iota)^2\right)
+ \le 2d_r(2L-H_0).
+\]
+此处 $\mathrm{ht}(y)\le A$ 表示 \texttt{HeightLe} 谓词，
+不是预设非负的绝对 Weil 高度。
+另一方面补基后的同一个 Gram 行列式给
+$\mathrm{ht}(Z(\theta_\iota)/Z(1))\le V+2\delta+d_rb$。
+具体地，对嵌入 $j:\mathbb C\to\mathbb C_p$，
+两侧必须分别用 $j$ 与 $j\circ\mathrm{conj}$ 所选的
+整化矩阵；整配对矩阵的行列式绝对值至多1，
+两个矩阵的行列式下界相乘，故局部指数损失恰为
+$2e_p$，补基的 $k'$ 个向量产生额外标量的 $k'$ 次幂。
+这正是 \texttt{one\_determinant}，不能假定 $p$ 进嵌入
+与复共轭交换。令两个体积比的平方乘积为1，
+高度可加及乘积公式给
+\[
+ 0\le2(V+2\delta+d_rb)+2d_r(2L-H_0).
+\]
+使用 $b\le L$，即得 $d_r(H_0-3L)\le V+2\delta$。
+这闭合定理 C 的高度相消，保留实际单次体积、补基、
+Selmer 合格扭曲的供给。
+
+单次提升的关键线性代数声明为
+\texttt{det\_compressedGramOp}。
+令 $u:U\to V$，$g:T\to V$，$L_u=\operatorname{im}u$，
+$Q=k_0P_{L_u}gg^*|_{L_u}$。
+在 $U/\ker u$ 的正交代表 $\ker(u)^\perp$ 上，
+$u$ 为到 $L_u$ 的同维同构。取正交基矩阵 $A$ 表示之，
+$B$ 表示 $g^*|_{L_u}$，则
+$\det(A^*k_0 B^*BA)=|\det A|^2\det Q
+=k_0^{\dim L_u}\det((BA)^*BA)$。
+相应 \texttt{normDet} 以非零方向的 Gram 行列式
+（源具体定义需核对其秩退化约定）表示；应用中 $u$
+单射、$g^*u$ 的满秩由比较形式给出，故不涉及退化歧义。
+这说明压缩 Gram 算子行列式的非零性与高度转移，
+尚不能代替 \texttt{exists\_comparison\_forms}、
+\texttt{norm\_det\_compressedGramOp\_padic\_le} 的整性、
+Auerbach 基与 Hecke 值界。
+
+\subsection{V：第二尺度矩估计及数据的有限选择}
+\begin{lemma}[长窗口内的共同第二尺度]\label{core:compact-window}
+若两个极点数据函数 $E,E'$ 满足上述增长条件，
+其变换均在闭半平面 $\Re s\ge1$ 的邻域解析，
+则对充分大的 $t$、所有 $X\in[0,e^t]$，
+存在 $u\in[t,t^2]$ 使 $E(u)-XE'(u)\le e^{-t}$。
+\end{lemma}
+\begin{proof}
+以4为中心的半径3闭圆盘位于解析域，紧致性给某个
+$3<R<4$ 使两变换在半径 $R$ 闭圆盘解析。
+Cauchy 导数估计与积分微分给充分大 $t$ 时
+\[
+ |E(v)|,|E'(v)|\le t e^v,\quad
+ \left|\int_0^\infty v^ke^{-3v}E^{(\ast)}(v)dv\right|
+ \le k!t/R^k\quad(k\ge0).
+\]
+其中 $E^{(\ast)}$ 表示任一函数，非导数；
+$R$ 及阈值在选 $X$ 前固定。
+反设整个窗口上 $E-XE'>e^{-t}$。
+置 $k=\lceil t^2/9\rceil$，考虑非负积分的被积函数
+\[
+ v^k\{e^{7t-Rv}+e^{2t-t^2-v}
+ +e^{-3v}(E(v)-XE'(v)-e^{-t})\}.
+\]
+在窗口内显然非负；窗口外，
+$t+tX+1\le e^{2t}$，故负部至多 $e^{2t-2v}$。
+若 $v<t$，第一项支配之，因为 $(R-2)v<5t$；
+若 $v>t^2$，第二项支配之。
+用 $\int_0^\infty v^ke^{-av}dv=k!/a^{k+1}$，
+以负常数项的积分 $e^{-t}k!/3^{k+1}$ 归一，
+其余三个上界的比值分别至多
+\[
+ e^{8t}(3/R)^{k+1},\qquad
+ e^{3t-t^2}3^{k+1},\qquad
+ R(t+tX)e^t(3/R)^{k+1}.
+\]
+因 $R>3$、$k=t^2/9+O(1)$、$\log3<9$，
+三项均一致趋零。充分大 $t$ 时积分严格为负，矛盾。
+\end{proof}
+这给 \texttt{IsPolar.eventually\_moment\_le} 与
+\texttt{IsPolar.exists\_window\_sub\_mul\_le} 的
+纸面证明；源允许在 $1$ 点以可去值处理，
+由上一板块的 $\kappa$ 消去保证实际素数余项符合前件。
+不采用强素数定理或假设 GRH 的误差界。
+
+\texttt{primeError\_eq\_sum} 的有限恒等式也无需新引理：
+对 $0<z\le A$，$\nu\le z$ 时正部
+$(A/\nu-A/z)_+/A=1/\nu-1/z$；
+$\nu>z$ 时为零，故上限统一为整数 $A$。
+再用 tops 到其平移的双射，
+$-\nu\tau$ 落在 thick 的次数是 $B$ 当且仅当
+$\nu\equiv1\bmod M$（不互素的权零情况依源
+$\lambda$ 及 placeClass 定义核验）。
+将两种名义权 $A/x,A/x_1$ 的正部和分别收集，
+常数 $G_M(1)$ 在同模差值中抵消，
+模1常数为 $-1-\mathrm{chowlaSelbergConst}(d)$。
+扣去 \texttt{mainAsk} 后恢复上一节的 $R$ 恒等式。
+其中模1常数的标准 $\zeta$ Laurent 展开可直接引用。
+
+\texttt{exists\_three\_term\_free} 的有限构造：
+对正整数 $n,H$，在 $\{0,\ldots,H-1\}^n$ 中按
+平方范数分层；至多 $n(H-1)^2+1\le nH^2$ 层，
+故某层至少 $H^n/(nH^2)$ 点。
+令基数为 $LH$，映射
+$u\mapsto c_0g^{\sum_j u_j(LH)^j}$；
+若 $\operatorname{ord}\phi(g)\ge(LH)^n$，
+则在所需范围内编码单射。
+对 $0<i<j\le L$，等式
+$\phi(\tau/\sigma)^j=\phi(\rho/\sigma)^i$
+化为 $jv=iw+(j-i)u$ 的逐位等式：
+两边各位均小于 $LH$，故不发生进位，且整体编码
+小于元素阶。三点同球面，由平方范数严格凸性
+\[
+ \| (1-i/j)u+(i/j)w\|^2
+ =\|u\|^2-(i/j)(1-i/j)\|u-w\|^2
+\]
+推出 $u=v=w$。这直接给源需用的 Behrend 变体，
+不要求一般线性方程族的更强文献结论。
+类群配对选择亦闭合：设类数 $h$，有 $h+1$ 对
+$I_i,J_i$ 满足 $[I_i][J_i]=1$，
+鸽巢原理给 $i\ne j$ 且 $[I_i]=[I_j]$，
+故 $[I_i][J_j]=1$。
+源选取互不相交素数窗口确保 $i\ne j$ 对应不同素数。
+仍待证明的是 \texttt{exists\_data} 的实际素数短窗口
+和所有同一数据记录的尺度、元素阶、理想范数验收；
+不重复已完成的有限选择逻辑。
 
 \section{验证界限与文献取舍}
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
