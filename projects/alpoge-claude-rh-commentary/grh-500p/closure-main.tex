@@ -5307,46 +5307,55 @@ $y_0=(a^{k+1}1_M,0)\in Y$ 且 $a^{k+1}C(g)=gy_0-y_0$。
 
 \subsection{局部对偶与统一相对长度预算}\label{core:local-dual-loss} % 原v0.282
 记 $\mathrm{relLength}(U,W)=\operatorname{length}_O(U/(U\cap W))$，
-$\mathrm{nlen}=\operatorname{length}_O/e(O/\mathbb Z_\ell)$；
-以下长度比较限于有限长度商。对任意有限族 $W_v$，
-对角映射给
+归一化长度为该长度除以 $e(O/\mathbb Z_\ell)$；只消去有限长度。
+对有限族 $W_v$，对角映射给
 \begin{equation}\label{core:length-intersection}
- U/(U\cap\bigcap_v W_v)\hookrightarrow
- \bigoplus_v U/(U\cap W_v).
+ U/(U\cap\bigcap_v W_v)\hookrightarrow\bigoplus_v U/(U\cap W_v).
 \end{equation}
-故相对长度至多各项之和，不要求局部条件独立。
-对限制映射 $r_v$，$U/(U\cap r_v^{-1}W)$
-同构于 $r_v(U)/(r_v(U)\cap W)$；这是下文所有交条件汇总的统一接口。
+故交条件损失至多各项之和，不要求独立。
+对限制映射 $r_v$，有
+$U/(U\cap r_v^{-1}W)\simeq r_v(U)/(r_v(U)\cap W)$。
 
-固定局部 Galois 群 $\Gamma$、目标块 $L$、Tate 对偶 $L'=L^\vee(1)$
-及允许类 $\mathcal C$。设 $A_m$ 为 $Z_f(L)$ 模 $\ell^m$ 的约化像，
-$S_m$ 为关系保持 cocycle 的局部限制像。
-第\ref{core:graph-lattice}节的图格子使 $S_m$ 的每个成员来自某个 $Y\in\mathcal C$
-的晶体 cocycle 及等变映射 $t:Y\to L/\ell^mL$。
-取 $O$ 线性提升 $p:Y\to L$（自由性保证存在），
-则 $(gp-p)/\ell^m$ 为整 cocycle，有理化后为 coboundary；
-这给源 \texttt{Pairing} 所要求的晶体差值条件。
-不能要求 $p$ 等变。对 $H=Z_f(L')\cap\mathcal C^\perp$，
-源定义要求所有允许 $Y$、所有模数、配对见证及晶体 cocycle
-的 cup 为 coboundary；因此 $A_m$ 与 $S_m$ 都满足对 $H$ 的零条件
-（对 $A_m$ 使用 $L\in\mathcal C$）。
-在开嵌入、完美 $\mathbb Z_\ell(1)$ 配对及模连续性前件下，
-\texttt{IsPotCrys.relIndex\_dvd\_of\_orthogonal} 给
+源 \texttt{RowBalanced.relLength\_obeyingCocycles\_le}：
+固定开嵌入 $\Gamma\to G_{\mathbb Q_\ell}$、目标格子 $L$ 与 Tate 对偶 $L'=L^\vee(1)$，
+有限列格子及目标均属同一允许类 $\mathcal C$。
+$A_m$ 为 $Z_f(L)$ 在 $V=L/\ell^m L$ 的约化像，$S_m$ 为关系保持 cocycle 的局部限制像，
+$H=Z_f(L')\cap\mathrm{cupOrthogonal}(\mathcal C,L')$。
+由第\ref{core:graph-lattice}节，对每个 $s\in S_m$ 有 $Y\in\mathcal C$、
+$c\in Z_f(Y)$、等变 $t:Y\to V$ 且 $s=t\circ c$。
+取 $O$ 线性提升 $p:Y\to L$（自由性），不要求等变。
+以 $L$ 与 $L'$ 的 Tate 配对定义
+$\psi(y\otimes l')=\langle p(y),l'\rangle$，为 $(Y\otimes L')^\vee(1)$ 的整元素；
+模 $\ell^m$ 等变性给 $g\psi-\psi$ 被 $\ell^m$ 整除，
+$\ell^{-m}(g\psi-\psi)$ 为整晶体 cocycle（有理化后为 coboundary）。
+因此 $(m,\psi,f,\ell^{-m}d\psi)$ 是源 \texttt{Lift.Pairing}，
+其中 $f:O\to\mathbb Z_\ell$ 为选择的整线性泛函，使 $L,L'$ 复合配对为完美
+$\mathbb Z_\ell(1)$ 配对。此处用源 \texttt{exists\_perfect\_pairing}，不随意取未经归一的域迹。
+源 \texttt{CupBounds} 要求模 $\ell^m$ 配对的 cup 在
+$\overline{\mathbb Q}_\ell^\times$ 值连续上链中为 coboundary。
+由 $H$ 定义，对同一提升 $p\circ c$ 及所有 $h\in H$ 同时成立。
+$A_m$ 的情形直接取 $Y=L$、$p=1$、第三 cocycle 为零。
+两像均为连续 cocycle；不能把逐个 $h$ 存在不同提升替代上述量词。
+
+源 \texttt{CrystallineDuality.IsPotCrys.relIndex\_dvd\_of\_orthogonal} 给
 \[
  [S_m:S_m\cap A_m]\mid[Z_f(L'):H].
 \]
-源证明还使用有限指数开 Sylow 子群及不改变模表示的 Tate 扭曲
-作 corestriction 计数，尚待独立核对，不能仅引 Bloch--Kato 正交性代替。
-令 $W_v=\mathrm{obeying}(\mathrm{relationsOn}(Z_f(L)))$，
-则 $A_m\subset W_v$，不必假设二者相等。
-由上述商同构、指数整除及长度比较，
+实际证明还使用 Cartier 对偶的满射及核为 $\ell^m L'$、晶体约化像基数公式、
+开 Sylow 子群、Tate 扭曲、corestriction 与局部对偶。
+特别扭曲指数取跳跃界以上且为 $|\operatorname{Perm}(V)|$ 的倍数，
+两格子取相反 Tate 扭曲使完美配对及模表示不变，不能直接以一般 Bloch--Kato 正交性代替此整指数结论。
+上述局部对偶定理的实际证明仍待独立验收。
+
+令 $W_v=\mathrm{obeying}(\mathrm{relationsOn}(Z_f(L)))$（在模 $\ell^m$ 的函数模中），
+$A_m\subset W_v$，不需要等号。
+用限制商同构及指数整除（有限 $O$ 长度由剩余域基数换算），得
 \[
  \mathrm{relLength}(Z,r_v^{-1}W_v)
- \le \mathrm{relLength}(Z_f(L'),\mathcal C^\perp).
+ \le\mathrm{relLength}(Z_f(L'),\mathrm{cupOrthogonal}(\mathcal C,L')).
 \]
-此即 \texttt{RowBalanced.lean} 的
-\texttt{relLength\_obeyingCocycles\_le}；用式\eqref{core:length-intersection}
-即可对多个局部条件求和，保留全部模数和配对量词。
+再用式\eqref{core:length-intersection} 对局部条件求和。
+保留同一允许类、全部配对与模数的量词，不能把图格子的晶体性直接传给目标块。
 
 \subsection{局部秩、湮灭指数与三类素数}\label{core:crys-cases} % 原v0.282
 设 $d_v=[E_v:\mathbb Q_\ell]$、$r_i=\operatorname{rank}_O L$。
@@ -5376,8 +5385,16 @@ $\mathrm{nlen}(\mathrm{relLength}(Z_f(L),W))\le2d_vr_i a$，
 \[
  10^5 d_v\bigl(r_i\lfloor 2\lambda/Q\rfloor m+\mu\lambda\bigr).
 \]
-这里 $Q$ 为方向参数（应用为 $k$），非辅助素数集；
-$\mu$ 控制每嵌入低跳跃重数，另允许对偶跳跃全在 $[-\eta,0]$。
+这里 $Q>0$ 为方向参数（应用为 $k$），非辅助素数集；
+$\mu$ 控制每嵌入低跳跃重数。源要求原与对偶窗口的负跳跃皆 $\le-h/2$
+且低跳跃重数有界，或对偶窗口全在 $[-\eta,0]$，为析取而非合取。
+尺度前件还包括
+$99(Q^2+(W+1)Q+Q+W+m)\le h$、
+$99h^3\le G$、$99(Gh^3+G)\le b$、$2\log(4b)<m$、
+$\delta<\eta$、$99((\eta+W)Q+\eta+h)\le h^3$。
+Kummer chart 的 $ef=d_v,\ e\le h$，且要求非分歧并 $\ell\ge7$，
+或 $\ell\le Q$ 且符号函数常值；小素数支另有明确的 Frobenius 稀疏条件。
+这里仅记录源估计适用域，不由预算数值自动推出这些条件。
 由阶乘估值 $2b<\ell(\lambda+1)$，源分三支：
 $\ell\le Q$ 用 \texttt{scaledCupBounds\_sparse\_thick}，
 需小素数 Frobenius 稀疏与 different 预算；
