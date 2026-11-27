@@ -1790,6 +1790,215 @@ $\begin{pmatrix}3&-1&-3&1\\-1&3&1&-3\\3&-1&-3&1\\-1&3&1&-3\end{pmatrix}$。
 \item $\mathcal A,\mathcal B$ 幂等。证明同值域等价于 $\mathcal{AB}=\mathcal B,\mathcal{BA}=\mathcal A$；同核等价于 $\mathcal{AB}=\mathcal A,\mathcal{BA}=\mathcal B$。
 \end{enumerate}
 \noindent\textbf{待核.} 习题7(3)、8的 OCR 读法及23(1)缺失的第四基向量需原页确认。其余题目按可辨文本整理，未将原图或缺失内容假作完整转录。
-% 下一断点：第二分卷第5726行，第八章。
+
+% 第二分卷5726--6751行：第八章。
+\chapter{$\lambda$-矩阵}
+\section{$\lambda$-矩阵}
+元素为 $P[\lambda]$ 中多项式的矩阵称 $\lambda$-矩阵。其加法、乘法、转置及行列式与数字矩阵的定义相同。
+\par\noindent\textbf{定义1、2.} 秩定义为非零子式的最高阶数，零矩阵秩为0；也等于在有理函数域 $P(\lambda)$ 上的秩。若方阵 $A(\lambda)$ 存在同阶多项式矩阵 $B(\lambda)$ 满足 $AB=BA=E$，则称 $A(\lambda)$ 可逆。
+\par\noindent\textbf{定理1.} 多项式方阵可逆当且仅当其行列式为非零常数。
+必要性由 $\det A\det B=1$ 及多项式次数公式得到，充分性由伴随矩阵公式得到。注意 $\det A$ 非零多项式只保证在有理函数域可逆，未必在多项式环上可逆。
+
+\section{$\lambda$-矩阵在初等变换下的标准形}
+\noindent\textbf{定义3、4.} 允许交换两行（列），用非零常数乘某行（列），将某行（列）的多项式倍数加到另一行（列）。有限次初等变换相互得到的同型矩阵称等价。这些变换均可逆，并可用可逆初等多项式矩阵的左乘或右乘实现。
+\par\noindent\textbf{引理.} 若非零左上角元素 $a$ 不整除全体元素，则经初等变换可使非零左上角元素的次数严格降低。
+\begin{proof}
+若首行或首列有元素不能被 $a$ 整除，用带余除法消去其商部分，再交换列或行，把非零余式移至左上角。否则先消去首行及首列的非对角元素。若余下块中某元素不能被 $a$ 整除，将其所在行加到首行，使首行出现不能整除的元素，再作带余除法及列交换。各情形均使次数严格下降。
+\end{proof}
+\par\noindent\textbf{定理2（Smith标准形）.} 任一 $s\times n$ 多项式矩阵等价于矩形对角阵
+\[
+D=\operatorname{diag}(d_1,\ldots,d_r,0,\ldots,0),\qquad
+d_i\text{ 首一},\quad d_i\mid d_{i+1},
+\]
+其中 $r$ 为秩，零矩阵取 $r=0$。
+\begin{proof}
+非零时移一个非零元至左上角，反复应用引理，次数下降必终止，得到能整除全体元素的主元。消去其余首行、首列元素，并将主元首一化。剩余块的元素仍被主元整除，对其重复上述操作；所有初等变换保持前一主元对剩余块元素的整除性，故得到整除链。初等变换保秩，非零对角元个数即为秩。
+\end{proof}
+\par\noindent\textbf{例.} 原书矩阵
+\[
+A(\lambda)=\begin{pmatrix}
+1-\lambda&2\lambda-1&\lambda\\
+\lambda&\lambda^2&-\lambda\\
+1+\lambda^2&\lambda^3+\lambda-1&-\lambda^2
+\end{pmatrix}
+\]
+的标准形为 $\operatorname{diag}(1,\lambda,\lambda^2+\lambda)$。MD 消元式中出现 $\lambda^y$ 等损坏指数；以下节行列式因子公式及精确多项式 Smith 运算复算结果，不照抄错误中间式。
+
+\section{不变因子}
+\noindent\textbf{定义5.} 秩为 $r$ 的多项式矩阵的 $k$ 级行列式因子 $D_k$ 是所有 $k$ 级子式的首一最大公因式（$1\le k\le r$）。约定 $D_0=1$。
+\par\noindent\textbf{定理3.} 等价矩阵具有相同的秩与各级行列式因子。
+\begin{proof}
+交换或缩放行列，只可能使子式交换、变号或乘非零常数。将一行的多项式倍数加到另一行时，每个新子式由旧的同阶子式线性组合得到（若两行都在子式中，附加项为零）；列变换同理。因此旧行列式因子整除全部新子式。再对逆变换应用同一论证，得二者相差非零常数，首一化后相等。秩也随之保持。
+\end{proof}
+\par\noindent\textbf{定理4、定义6.} Smith标准形唯一，其非零对角元称不变因子，并满足
+\[
+D_k=d_1d_2\cdots d_k,\qquad d_k=D_k/D_{k-1}.
+\]
+因为标准形的非零子式为不同对角元的乘积，整除链保证前 $k$ 项的乘积整除所有 $k$ 级子式，且它本身就是一个子式。
+\par\noindent\textbf{定理5.} 同型多项式矩阵等价当且仅当秩和各级行列式因子相同，等价于不变因子相同。
+\par\noindent\textbf{定理6.} 多项式方阵可逆当且仅当等价于单位阵，当且仅当它是有限个初等矩阵的乘积：其首一最高阶行列式因子为1时所有不变因子均为1。故同型矩阵等价也可写成 $B=PAQ$，$P,Q$ 为相应阶数的可逆多项式矩阵。
+
+\section{矩阵相似的条件}
+数字方阵 $A$ 对应的特征矩阵为 $\lambda E-A$，其 $n$ 个不变因子称 $A$ 的不变因子。
+\par\noindent\textbf{定理7.} $A,B$ 在 $P$ 上相似，当且仅当 $\lambda E-A$ 与 $\lambda E-B$ 等价。
+\begin{proof}
+必要性：若 $B=T^{-1}AT$，则 $\lambda E-B=T^{-1}(\lambda E-A)T$。
+充分性给出独立的多项式向量证明，以避免原 MD 矩阵带余除法公式的符号混乱。对多项式列向量 $u(\lambda)=\sum_j\lambda^j u_j$ 定义 $\Phi_A(u)=\sum_j A^j u_j$。把 $P^n$ 上的 $\lambda$ 作用定义为 $A$，则 $\Phi_A$ 是 $P[\lambda]$ 模的满同态。
+其核恰为 $(\lambda E-A)P[\lambda]^n$：一方面 $\Phi_A((\lambda E-A)v)=0$；另一方面利用
+\[
+\lambda^j E-A^j=(\lambda E-A)\sum_{l=0}^{j-1}\lambda^{j-1-l}A^l
+\quad(j\ge1)
+\]
+可将 $u$ 写为 $\Phi_A(u)+(\lambda E-A)v$。
+所以商模 $P[\lambda]^n/(\lambda E-A)P[\lambda]^n$ 同构于带上述作用的 $P^n$。
+若 $\lambda E-B=L(\lambda E-A)R$，其中 $L,R$ 可逆，则 $L$ 在两个商模之间诱导同构。经 $\Phi_A,\Phi_B$ 得到 $P$ 线性双射 $T:P^n\to P^n$，且 $TA=BT$（因为保持 $\lambda$ 作用），于是 $B=TAT^{-1}$。
+\end{proof}
+推论：同阶数字矩阵相似当且仅当不变因子相同。特征多项式为全部不变因子的乘积；只有特征多项式相同不够。
+
+\section{初等因子}
+\noindent\textbf{定义7.} 在复数域，将每个非平凡不变因子分解为不同一次因式的正整数幂，其全体（含重复次数）称初等因子。例如原书12阶矩阵的不变因子除九个1外为
+\[
+(\lambda-1)^2,\quad
+(\lambda-1)^2(\lambda+1),\quad
+(\lambda-1)^2(\lambda+1)(\lambda^2+1)^2.
+\]
+初等因子为三个 $(\lambda-1)^2$、两个 $\lambda+1$、一个 $(\lambda-i)^2$ 及一个 $(\lambda+i)^2$，次数之和为12。
+由初等因子恢复不变因子：对每个特征值，将其初等因子的指数从小到大排列，不足 $n$ 个时左侧补零，再按位置相乘各特征值的因式。这恰满足整除链，且唯一。
+\par\noindent\textbf{定理8.} 同阶复矩阵相似当且仅当初等因子相同，来自上述双向确定关系和定理7。
+\par\noindent\textbf{定理9.} 若用初等变换将特征矩阵化为任一对角形（非零对角元首一化，不必满足整除链），其全部对角元的互异一次因式幂就是初等因子。
+\begin{proof}
+固定一次因式 $p$，记各对角元中 $p$ 的指数为 $e_1,\ldots,e_n$，从小到大重排为 $e_{(1)},\ldots,e_{(n)}$。对角阵的 $k$ 级行列式因子中 $p$ 的指数是最小的 $k$ 个指数之和，因每个非零子式为 $k$ 个不同对角元的乘积。故 $d_k=D_k/D_{k-1}$ 中 $p$ 的指数为 $e_{(k)}$。对每个 $p$ 均如此，初等因子多重集不变。
+\end{proof}
+
+\section{若尔当（Jordan）标准形的理论推导}
+对本书的下次对角若尔当块 $J(\mu,k)$，特征矩阵的行列式为 $(\lambda-\mu)^k$，且取第2至第 $k$ 行、前 $k-1$ 列可得值为 $(-1)^{k-1}$ 的子式；$k=1$ 时用空子式1。因此其不变因子是 $k-1$ 个1与 $(\lambda-\mu)^k$。若尔当形的初等因子就是每个块对应的因式幂。
+\par\noindent\textbf{定理10、11.} 每个复矩阵相似于若尔当标准形，该形除块排列外唯一。存在性可由第七章定理14得到，也可直接由全部初等因子构造块，再用定理8判定相似。每一初等因子唯一指定一个块，故唯一。
+\par\noindent\textbf{例1.} 上节12阶矩阵的标准形由三个 $J(1,2)$、两个 $J(-1,1)$、$J(i,2)$、$J(-i,2)$ 组成。
+\par\noindent\textbf{例2.} 对
+$A=\begin{pmatrix}-1&-2&6\\-1&0&3\\-1&-1&4\end{pmatrix}$，
+其特征多项式为 $(\lambda-1)^3$，$\operatorname{rank}(A-E)=1$，$(A-E)^2=0$。由此有两个块，最大块长2，故初等因子为 $\lambda-1,(\lambda-1)^2$，标准形为 $\operatorname{diag}(J(1,1),J(1,2))$。原文的 $\lambda=1$ 修正为初等因子 $\lambda-1$。
+\par\noindent\textbf{定理12、13.} 复矩阵可对角化当且仅当所有初等因子均为一次式，等价于各不变因子均无重根，亦等价于最大不变因子无重根。
+\par\noindent\textbf{计算补充.} 对特征值 $\mu$ 令 $b_j=\dim\ker(A-\mu E)^j$，$b_0=0$。则大小至少为 $j$ 的对应块数为 $b_j-b_{j-1}$，大小恰为 $j$ 的块数为 $2b_j-b_{j-1}-b_{j+1}$。这是因为每个大小为 $l$ 的对应块对 $b_j$ 的贡献是 $\min(j,l)$，其他特征值的块贡献为零。
+
+\section{矩阵的有理标准形}
+\noindent\textbf{定义8.} 首一多项式 $d(\lambda)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_k$ 的伴侣阵定义为
+\[
+C(d)=\begin{pmatrix}
+0&0&\cdots&0&-a_k\\
+1&0&\cdots&0&-a_{k-1}\\
+0&1&\cdots&0&-a_{k-2}\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&-a_1
+\end{pmatrix}.
+\]
+$k=1$ 时为 $(-a_1)$。原 MD 末行末项误写 $-a_n$，应为 $-a_1$。
+$\det(\lambda E-C(d))=d(\lambda)$，由按末列展开可证；另有 $k-1$ 阶常数非零子式，故不变因子为 $k-1$ 个1与 $d$。
+\par\noindent\textbf{定义9.} 若 $d_1\mid\cdots\mid d_s$ 为正次数首一多项式，则 $\operatorname{diag}(C(d_1),\ldots,C(d_s))$ 为有理标准形矩阵。其特征矩阵按块化简后，将所有单位因子移至前方，得到 $n-s$ 个1及 $d_1,\ldots,d_s$，已满足整除链。
+\par\noindent\textbf{定理14、15.} 数域 $P$ 上任一方阵（或有限维变换）具有唯一的有理标准形。
+\begin{proof}
+取该阵全部正次数不变因子 $d_i$，其次数之和为 $n$。由定义9构造对应的伴侣阵准对角矩阵，它与原阵不变因子完全相同，由定理7相似；不变因子唯一，故标准形唯一。
+\end{proof}
+例如不变因子 $1,\lambda-1,(\lambda-1)^2$ 对应
+$\operatorname{diag}(1,\begin{pmatrix}0&-1\\1&2\end{pmatrix})$。
+伴侣阵的最小多项式为其特征多项式 $d$：$e_1,C(d)e_1,\ldots,C(d)^{k-1}e_1$ 恰为标准基，故不存在次数小于 $k$ 的非零零化多项式。由准对角矩阵的最小公倍式公式，一般矩阵的最小多项式即最高次不变因子。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+\begin{enumerate}
+\item 化以下多项式矩阵为标准形：
+\begin{gather*}
+(1)\ \begin{pmatrix}\lambda^3-\lambda&2\lambda^2\\\lambda^2+5\lambda&3\lambda\end{pmatrix};\\
+(2)\ \begin{pmatrix}1-\lambda&\lambda^2&\lambda\\\lambda&\lambda&-\lambda\\1+\lambda^2&\lambda^2&-\lambda^2\end{pmatrix};\\
+(3)\ \operatorname{diag}(\lambda^2+\lambda,\lambda,(\lambda+1)^2);\\
+(4)\ \begin{pmatrix}0&0&0&\lambda^2\\0&0&\lambda^2-\lambda&0\\0&(\lambda-1)^2&0&0\\\lambda^2-\lambda&0&0&0\end{pmatrix};\\
+(5)\ \begin{pmatrix}3\lambda^2+2\lambda-3&2\lambda-1&\lambda^2+2\lambda-3\\
+4\lambda^2+3\lambda-5&3\lambda-2&\lambda^2+3\lambda-4\\
+\lambda^2+\lambda-4&\lambda-2&\lambda-1\end{pmatrix};\\
+(6)\ \begin{pmatrix}2\lambda&3&0&1&\lambda\\4\lambda&3\lambda+6&0&\lambda+2&2\lambda\\0&6\lambda&\lambda&2\lambda&0\\\lambda-1&0&\lambda-1&0&0\\3\lambda-3&1-\lambda&2\lambda-2&0&0\end{pmatrix}.
+\end{gather*}
+第(5)、(6)小题按 MD 中两组实际数表及顺序恢复矩阵维数。
+\item 求以下多项式矩阵的不变因子：
+\begin{gather*}
+(1)\ \begin{pmatrix}\lambda-2&-1&0\\0&\lambda-2&-1\\0&0&\lambda-2\end{pmatrix};\\
+(2)\ \begin{pmatrix}\lambda&-1&0&0\\0&\lambda&-1&0\\0&0&\lambda&-1\\5&4&3&\lambda+2\end{pmatrix};\\
+(3)\ \begin{pmatrix}\lambda+\alpha&\beta&1&0\\-\beta&\lambda+\alpha&0&1\\0&0&\lambda+\alpha&\beta\\0&0&-\beta&\lambda+\alpha\end{pmatrix};\\
+(4)\ \begin{pmatrix}0&0&1&\lambda+2\\0&1&\lambda+2&0\\1&\lambda+2&0&0\\\lambda+2&0&0&0\end{pmatrix};\\
+(5)\ \operatorname{diag}(\lambda+1,\lambda+2,\lambda-1,\lambda-2).
+\end{gather*}
+\item 证明 $\lambda E-C(f)$ 的不变因子为 $n-1$ 个1与 $f(\lambda)$，其中 $f=\lambda^n+a_1\lambda^{n-1}+\cdots+a_n$。MD 中1的个数标注损坏，按矩阵阶数校正。
+\item 证明 $A$ 与 $A^{\mathsf T}$ 相似。提示：特征矩阵转置保持各阶子式的集合及行列式因子。
+\item 设 $A=\begin{pmatrix}\lambda&0&0\\1&\lambda&0\\0&1&\lambda\end{pmatrix}$，求 $A^k$。对非负整数 $k$，写成 $\sum_{j=0}^{\min(k,2)}\binom{k}{j}\lambda^{k-j}N^j$（$N=A-\lambda E$）；这样在 $\lambda=0$ 时也有定义。负整数幂仅在 $\lambda\ne0$ 时考虑。
+\item 求以下复矩阵的若尔当标准形：
+\begin{gather*}
+(1)\ \begin{pmatrix}1&2&0\\0&2&0\\-2&-2&-1\end{pmatrix},\quad
+(2)\ \begin{pmatrix}13&16&16\\-5&-7&-6\\-6&-8&-7\end{pmatrix},\\
+(3)\ \begin{pmatrix}3&0&8\\3&-1&6\\-2&0&-5\end{pmatrix},\quad
+(4)\ \begin{pmatrix}4&5&-2\\-2&-2&1\\-1&-1&1\end{pmatrix},\\
+(5)\ \begin{pmatrix}3&7&-3\\-2&-5&2\\-4&-10&3\end{pmatrix},\quad
+(6)\ \begin{pmatrix}1&-1&2\\3&-3&6\\2&-2&4\end{pmatrix},\\
+(7)\ \begin{pmatrix}1&1&-1\\-3&-3&3\\-2&-2&2\end{pmatrix},\quad
+(8)\ \begin{pmatrix}-4&2&10\\-4&3&7\\-3&1&7\end{pmatrix},\\
+(9)\ \begin{pmatrix}0&3&3\\-1&8&6\\2&-14&-10\end{pmatrix},\quad
+(10)\ \begin{pmatrix}8&30&-14\\-6&-19&9\\-6&-23&11\end{pmatrix},\\
+(11)\ \begin{pmatrix}3&1&0&0\\-4&-1&0&0\\7&1&2&1\\-7&-6&-1&0\end{pmatrix},\\
+(12)\ \begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{pmatrix},\\
+(13)\ \begin{pmatrix}1&-3&0&3\\-2&6&0&13\\0&-3&1&3\\-1&2&0&8\end{pmatrix}.
+\end{gather*}
+(14) $n$ 阶循环置换阵，超对角及左下角元素为1，其余为零（$n=1$ 时为 $(1)$）。
+\item 将第6题矩阵视为有理矩阵，求其有理标准形。
+\end{enumerate}
+\section*{补充题}
+\addcontentsline{toc}{section}{补充题}
+\begin{enumerate}
+\item 证明伴侣阵 $C(d)$ 的最小多项式为 $d$；证明线性变换的最小多项式是其最高次不变因子。
+\end{enumerate}
+
+\section*{本章计算核验}
+\noindent 以下为新增的独立答案校验，不是原书解答的逐字转录。按现有 MD 矩阵读取，使用有理数域多项式运算；表中略去不变因子中的单位1。
+\begin{align*}
+\text{习题1(1)}:\ &\lambda,\ \lambda(\lambda^2-10\lambda-3);\\
+(2):\ &\lambda,\ \lambda(\lambda+1);\\
+(3):\ &\lambda(\lambda+1),\ \lambda(\lambda+1)^2;\\
+(4):\ &\lambda(\lambda-1),\ \lambda(\lambda-1),\
+\lambda^2(\lambda-1)^2;\\
+(5):\ &\lambda-1,\ (\lambda-1)^2(\lambda+1);\\
+(6):\ &\lambda(\lambda-1),\ \lambda^2(\lambda-1).
+\end{align*}
+习题2(1)、(2)、(4)、(5)的非平凡不变因子依次为
+\[
+\begin{gathered}
+(\lambda-2)^3,\quad
+\lambda^4+2\lambda^3+3\lambda^2+4\lambda+5,\\
+(\lambda+2)^4,\quad
+(\lambda-2)(\lambda-1)(\lambda+1)(\lambda+2).
+\end{gathered}
+对习题2(3)，令 $t=\lambda+\alpha$。若 $\beta=0$，交换行列可视为两个二阶若尔当块的特征矩阵，故非平凡不变因子为 $t^2,t^2$；若 $\beta\ne0$，将右上单位块交换到左上，分块消元得与 $\operatorname{diag}(E_2,-M^2)$ 等价，其中 $M=\begin{pmatrix}t&\beta\\-\beta&t\end{pmatrix}$。$M^2$ 的元素为 $t^2-\beta^2,\ \pm2t\beta$，其最大公因式为1，故前三个行列式因子为1，唯一非平凡因子为 $(t^2+\beta^2)^2$。
+
+\medskip
+\noindent 习题6、7可由下表直接得到标准形。记 $x=\lambda$，$J(\mu,k)$ 沿用本书的下次对角约定。最后一列给出所有正次数不变因子，分别取伴侣阵即得习题7答案。
+\begin{center}
+\small
+\begin{tabular}{c|l|l}
+题号&若尔当块（按多重集）&正次数不变因子\\ \hline
+1&$J(-1,1),J(1,1),J(2,1)$&$(x-2)(x-1)(x+1)$\\
+2&$J(-3,1),J(1,2)$&$(x-1)^2(x+3)$\\
+3&$J(-1,2),J(-1,1)$&$x+1,\ (x+1)^2$\\
+4&$J(1,3)$&$(x-1)^3$\\
+5&$J(1,1),J(i,1),J(-i,1)$&$(x-1)(x^2+1)$\\
+6&$J(0,1),J(0,1),J(2,1)$&$x,\ x(x-2)$\\
+7&$J(0,2),J(0,1)$&$x,\ x^2$\\
+8&$J(2,3)$&$(x-2)^3$\\
+9&$J(-1,2),J(0,1)$&$x(x+1)^2$\\
+10&$J(\rho_j,1),\ j=1,2,3$&$x^3+30x-8$\\
+11&$J(1,4)$&$(x-1)^4$\\
+12&$J(1,4)$&$(x-1)^4$\\
+13&$\begin{array}{l}J(1,1),J(1,1),\\J(7+\sqrt{30},1),J(7-\sqrt{30},1)\end{array}$
+&$\begin{array}{l}x-1,\\(x-1)(x^2-14x+19)\end{array}$\\
+14&$J(\zeta,1),\ \zeta^n=1$&$x^n-1$
+\end{tabular}
+\end{center}
+第10题的 $\rho_j$ 为 $x^3+30x-8$ 的三个复根，互异（与导数互素）。原 MD 所读数值确实产生该多项式，不为了得到简单整数根而擅改数据。第14题由循环向量 $e_1$ 的轨道为一组基得到最小多项式 $x^n-1$，在特征零下无重根。
+上述数值矩阵的不变因子及块长经 SymPy 精确核验；习题1六组与习题2四组 Smith 对角元已首一化。该核验不代替原扫描页对照。
+% 下一断点：第二分卷第6752行，第九章 欧几里得空间；第一分卷前284行及历史存疑项待补核。
 
 \end{document}
