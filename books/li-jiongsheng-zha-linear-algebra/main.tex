@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--5291行；累计5085源行，本轮372源行，下一断点5292（§3.3 可逆矩阵）。本轮校订§3.2正文、三道例题及十一道习题；此前习题2.5第1题第(20)小题未解及原题候选修订、章间插图待核项保留。习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--5802行；累计5596源行，本轮511源行，下一断点5803（§3.4 矩阵的秩与相抵）。本轮校订§3.3正文、四道例题及十四道习题；此前习题2.5第1题第(20)小题未解及原题候选修订、章间插图待核项保留。习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -1773,5 +1773,106 @@ $\det(AB)[\{1,2,3\},\{4,5,6\}]=
 \entry{11} 设 $A=(B,C)$ 为复方阵，$B,C$ 分别由前 $k$ 列和其余列组成。证明
 $|\det A|^2\le\det(B^*B)\det(C^*C)$。
 若 $A$ 奇异，左端为0，右端由 Binet--Cauchy 非负。否则 $B,C$ 各列独立。分别对两组列施行 Gram--Schmidt 正交化并归一化，得 $B=UR,C=VS$，其中 $U,V$ 各自列正交归一，$R,S$ 为可逆上三角方阵。于是 $\det(B^*B)=|\det R|^2$、$\det(C^*C)=|\det S|^2$，而 $|\det A|^2=|\det(U,V)|^2|\det R\det S|^2$。再对 $(U,V)$ 全部列施行 Gram--Schmidt，所得三角因子的每个对角元素是单位向量去掉正交投影后的长度，均不超过1；正交归一方阵的行列式模为1，故 $|\det(U,V)|\le1$。结论成立。这里的正交化仅使用有限维复内积与投影的基本性质，不依赖后文谱定理。
+
+
+\section{可逆矩阵}
+\entry{定义3.3.1} 若方阵 $A$ 存在同阶方阵 $B$ 满足 $AB=BA=I_n$，称 $A$ 可逆，记 $B=A^{-1}$。矩形矩阵不具有此意义下的双侧逆（左右单位矩阵若尺寸不同，仍由秩或消元可知双侧逆要求两尺寸相等）。逆矩阵唯一：若 $B,C$ 均为逆，则 $C=C(AB)=(CA)B=B$。
+\entry{定理3.3.1} $A\in F^{n\times n}$ 可逆当且仅当 $\det A\ne0$。若可逆，由乘法公式 $\det A\det A^{-1}=1$。反之，设 $A_{ij}$ 为代数余子式，记 $\operatorname{adj}A=(A_{ji})$ 为经典伴随矩阵（原书记为 $A^*$，此处避免与共轭转置混淆）。定理2.3.2给出
+\[
+ A\operatorname{adj}A=\operatorname{adj}A\,A=(\det A)I_n.
+\]
+故
+\begin{equation*}
+ A^{-1}=\frac{\operatorname{adj}A}{\det A}.\tag{3.3.1}
+\end{equation*}
+非零行列式的方阵亦称非奇异（非退化）方阵，其余称奇异（退化）方阵。伴随矩阵的乘法公式 $\operatorname{adj}(AB)=\operatorname{adj}B\operatorname{adj}A$ 对奇异矩阵亦成立，证明见习题9。
+
+逆矩阵的性质（均可直接乘回单位矩阵验证）：
+\begin{align*}
+ (A^{-1})^{-1}&=A,&(AB)^{-1}&=B^{-1}A^{-1},\\
+ (\lambda A)^{-1}&=\lambda^{-1}A^{-1}\quad(\lambda\ne0),&
+ (A^T)^{-1}&=(A^{-1})^T,\\
+ \det(A^{-1})&=(\det A)^{-1},&
+ \operatorname{diag}(A,B)^{-1}&=\operatorname{diag}(A^{-1},B^{-1}).
+\end{align*}
+多因子乘积的逆按相反顺序排列。伴随公式需计算大量余子式，实际求逆可解 $AX=I$ 或用初等行变换。
+
+\entry{例3.3.1} $n$ 阶矩阵 $A$ 的上邻对角为 $a_1,\ldots,a_{n-1}$，左下角为 $a_n$，其余为零，且各 $a_i\ne0$。由 $AX=I$，$X$ 的下邻对角为 $1/a_1,\ldots,1/a_{n-1}$，右上角为 $1/a_n$，其余为零，即 $A^{-1}=X$。对 $n=1$ 按 $A=(a_1)$ 理解。
+方程组 $Ax=\beta$（原式3.3.2--3）若 $\det A\ne0$，则 $x=A^{-1}\beta$ 是解，且任何解左乘 $A^{-1}$ 后均等于此式。取第 $k$ 分量得 $x_k=(\det A)^{-1}\sum_j A_{jk}b_j=\Delta_k/\Delta$，重新得到 Cramer 法则。
+
+\subsection*{Schur 公式与分块消元}
+设 $H=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，$A$ 为可逆的 $r$ 阶方块，$D$ 为 $s$ 阶方块，其余尺寸相容。置
+\[
+ L=\begin{pmatrix}I_r&0\\-CA^{-1}&I_s\end{pmatrix},\quad
+ R=\begin{pmatrix}I_r&-A^{-1}B\\0&I_s\end{pmatrix},
+ \quad S=D-CA^{-1}B.
+\]
+直接分块乘法给出原式(3.3.4)--(3.3.6)：
+\[
+ LH=\begin{pmatrix}A&B\\0&S\end{pmatrix},\qquad
+ HR=\begin{pmatrix}A&0\\C&S\end{pmatrix},\qquad
+ LHR=\operatorname{diag}(A,S).
+\]
+故 $\det H=\det A\det S$。若 $S$ 亦可逆，则 $H^{-1}=R\operatorname{diag}(A^{-1},S^{-1})L$。这就是分块消元（原书称矩阵打洞）；$S$ 称 Schur 补。
+
+\entry{例3.3.2} 同阶方块 $A,B,C,D$ 满足 $AC=CA$，证明 $\det H=\det(AD-CB)$。若 $A$ 可逆，则
+$\det H=\det A\det(D-CA^{-1}B)=\det(AD-CB)$。
+若 $A$ 奇异，令 $A_t=A+tI$，仍与 $C$ 交换，且 $\det A_t$ 是首一 $n$ 次多项式，仅有限个 $t$ 使其为零。上述恒等式对其余所有 $t$ 成立，两端均为多项式，故在 $t=0$ 亦成立。此微扰法不需要假定 $A$ 可逆，也不必讨论特征根的最小模。
+\entry{例3.3.3（Sylvester 行列式恒等式）} $A$ 为 $m\times n$、$B$ 为 $n\times m$ 时，考虑 $\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}$，分别以两个单位块为主元消元，得到
+\[
+ \det(I_m-AB)=\det(I_n-BA).
+\]
+特别对列向量 $x,y$，取 $A=x,B=-y^T$，得 $\det(I_n+xy^T)=1+y^Tx$。
+\entry{例3.3.4} 设实方阵 $A$ 的全部顺序主子式（左上 $k$ 阶子式）为正，且所有非对角元素为负，证明 $A^{-1}$ 各元素为正。
+对阶数归纳，一阶显然。写 $A=\begin{pmatrix}P&u\\v^T&a\end{pmatrix}$，则 $P$ 继承假设，故 $P^{-1}$ 各元素为正，$u,v$ 各元素为负。令 $s=a-v^TP^{-1}u=\det A/\det P>0$。由 Schur 公式，
+\[
+ A^{-1}=\begin{pmatrix}
+ P^{-1}+s^{-1}P^{-1}uv^TP^{-1}&-s^{-1}P^{-1}u\\
+ -s^{-1}v^TP^{-1}&s^{-1}
+ \end{pmatrix}.
+\]
+$P^{-1}u$ 与 $v^TP^{-1}$ 各分量均负，故右上、左下块为正，左上块为正矩阵与正矩阵之和，右下亦正。归纳完成。原稿多处将 $\beta^TA_1^{-1}$ 误写为 $\beta^TA_1$，末式又将 $A_1^{-1}$ 误写为 $A^{-1}$；上式统一校正。
+
+\subsection*{习题 3.3}
+\entry{1} 求四个矩阵的逆。
+\begin{enumerate}
+\item $H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$。各行两两正交、平方长度为4，且 $H^T=H$，故 $H^{-1}=H/4$。
+\item $U$ 的对角及上三角元素全1，其余为0。令 $N$ 为上邻对角全1的移位矩阵，则 $U=I+N+\cdots+N^{n-1}$，$N^n=0$，故 $U^{-1}=I-N$。
+\item $V_{ij}=\omega^{ij}$（$0\le i,j<n$，$\omega$ 本原）。由单位根几何和，$\sum_{k=0}^{n-1}\omega^{(i-j)k}=n\delta_{ij}$，故 $(V^{-1})_{ij}=n^{-1}\omega^{-ij}$。
+\item $T$ 为对角2、上下邻对角 $-1$ 的三对角矩阵。其逆为
+\[
+ (T^{-1})_{ij}=\frac{\min(i,j)(n+1-\max(i,j))}{n+1}.
+\]
+验证：固定 $j$，右式定义 $g_i$，补 $g_0=g_{n+1}=0$。在 $i<j$ 及 $i>j$ 两段分别是关于 $i$ 的一次函数，故 $2g_i-g_{i-1}-g_{i+1}=0$；在 $i=j$，两段斜率之差恰为1。故 $Tg=e_j$，逐列验证逆矩阵。
+\end{enumerate}
+\entry{2} 若 $A^k=0$，则 $(I-A)(I+A+\cdots+A^{k-1})=I-A^k=I$，反序乘积相同，故所给和式为 $(I-A)^{-1}$。
+\entry{3} 若 $A$ 奇异，取齐次方程 $Av=0$ 的非零解 $v$（消元法或后文秩定理保证存在）。令 $B=(v,0,\ldots,0)$，则 $B\ne0,AB=0$。
+\entry{4} 上三角矩阵行列式为对角乘积，故可逆当且仅当各对角元素非零。解 $Ax=e_j$ 时，自最后一行向上回代，得到 $x_i=0$ 对所有 $i>j$ 成立，故逆仍上三角。
+\entry{5} 正交矩阵的逆为 $A^T$，仍正交；酉矩阵（原稿“西方阵”）的逆为 $A^*$，仍酉。若 $A^T=\pm A$ 且 $A$ 可逆，则 $(A^{-1})^T=(A^T)^{-1}=\pm A^{-1}$，故对称性与斜对称性分别保持。
+\entry{6} 设 $K=(I_m-AB)^{-1}$。例3.3.3保证 $I_n-BA$ 可逆。由 $(I_m-AB)K=I_m$ 得 $K-ABK=I_m$，于是
+\[
+ (I_n-BA)(I_n+BKA)=I_n+B(K-I_m-ABK)A=I_n.
+\]
+故 $(I_n-BA)^{-1}=I_n+BKA$。
+\entry{7} 若 $a_0A^m+\cdots+a_{m-1}A+a_mI=0$，$a_0a_m\ne0$，则将非常数项提出 $A$，得到
+$A^{-1}=-a_m^{-1}(a_0A^{m-1}+a_1A^{m-2}+\cdots+a_{m-1}I)$。右式与 $A$ 交换，两侧乘积均为 $I$。
+\entry{8} 整系数方阵的逆仍为整系数矩阵当且仅当 $\det A=\pm1$。必要性由两个整数行列式之积为1；充分性由伴随公式及各余子式为整数。
+\entry{9} $\operatorname{adj}(\lambda A)=\lambda^{n-1}\operatorname{adj}A$，因为余子式为 $n-1$ 次齐次式，$n=1$ 时伴随矩阵恒为 $(1)$。若 $A,B$ 可逆，则
+$\operatorname{adj}(AB)=\det A\det B\,B^{-1}A^{-1}=\operatorname{adj}B\operatorname{adj}A$。
+一般情形同时用 $A+tI,B+tI$ 代替，两者除有限个 $t$ 外均可逆，等式两端为 $t$ 的多项式，故 $t=0$ 时成立。
+\entry{10} 设 $i<j,k<\ell$，记 $I=\{i,j\}$、$J=\{k,\ell\}$。证明
+\[
+ \det(\operatorname{adj}A)[J,I]
+ =(-1)^{i+j+k+\ell}\det A[I^c,J^c]\det A.
+\]
+先假设 $A$ 可逆且右端的补块 $D=A[I^c,J^c]$ 可逆。将行按 $I,I^c$ 重排，列按 $J,J^c$ 重排，得到 $M$，其行列式为 $\varepsilon\det A$，$\varepsilon=(-1)^{i+j+k+\ell}$。以 $D$ 为主元分块消元，$M^{-1}$ 左上二阶块为 $(M_{11}-M_{12}D^{-1}M_{21})^{-1}$，其行列式为 $\det D/\det M$。该逆块即 $A^{-1}[J,I]$。乘以 $(\det A)^2$ 即得结论。
+对任意 $A$，先在重排后的 $M$ 上加 $tI_n$，则整个矩阵与补块均除有限个 $t$ 外可逆；上述两端都是矩阵元素的多项式，故令 $t=0$ 得一般情形。$n=2$ 时补块为空，行列式约定1。左端的四个元素正是原题排列的代数余子式。
+\entry{11} 若 $\lambda\ne0$，将例3.3.3中的 $A$ 改为 $A/\lambda$，再提出标量得
+$\lambda^n\det(\lambda I_m-AB)=\lambda^m\det(\lambda I_n-BA)$。两端是 $\lambda$ 的多项式，故 $\lambda=0$ 时亦成立。
+\entry{12} $H=\begin{pmatrix}A&-B\\B&A\end{pmatrix}$，以 $P=\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$ 为可逆变换矩阵，则 $HP=P\operatorname{diag}(A+iB,A-iB)$（直接分块乘法验证）。取行列式并消去 $\det P$ 得 $\det H=\det(A+iB)\det(A-iB)$，不要求 $A,B$ 交换。
+\entry{13} $A=xI+e(a_1,\ldots,a_n)$，其中 $e$ 为全1列。由多重线性，至多选一个非标准列，得到 $\det A=x^n+x^{n-1}\sum_i a_i$，亦覆盖 $x=0$（$n=1$ 时按常数幂理解）。
+\entry{14} 设 $J=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix}$ 且 $AJA^T=J$。仅取行列式只能推出 $\det A=\pm1$，不足以完成证明。由习题2.5第5题的 Pfaffian 合同变换公式，
+$\operatorname{Pf}(AJA^T)=\det A\,\operatorname{Pf}(J)$。
+因 $\det J\ne0$ 且 $\operatorname{Pf}(J)^2=\det J$，可消去非零的 $\operatorname{Pf}(J)$，得 $\det A=1$。
 
 \end{document}

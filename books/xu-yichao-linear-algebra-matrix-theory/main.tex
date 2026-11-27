@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--176行；累计3442源行，本轮457源行，下一断点601--800第177行（§2.5 Cramer 法则）。本轮校订§2.4六道例题、十六道习题；此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
+源文件 401--600，第6574--9839行；601--800，第1--1038行；累计4304源行，本轮862源行，下一断点601--800第1039行（§3.2 Binet--Cauchy 公式）。本轮校订§2.5及§3.1，二十道习题及四道例题；3.1.2、3.1.7、3.1.14原题勘误保留，此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -1537,5 +1537,142 @@ $\big(\prod_{i<n}(c_i-a)-\prod_{i<n}(c_i-b)\big)/(a-b)$；
 \]
 原稿仅要求每对内部递增，未规定各对之间的次序，导致每个配对重复 $m!$ 次；若保留原求和，必须除以 $m!$ 后再平方。
 证明：令 $\Omega=\sum_{i<j}a_{ij}e_i\wedge e_j$，则 $\Omega^m=m!P(A)e_1\wedge\cdots\wedge e_{2m}$，展开即得。由外积的交替性可知合同变换使 $P$ 乘变换矩阵的行列式，块对角时 $P$ 按块相乘。若 $A$ 非零，将非零元素 $a=a_{12}$ 同时交换行列移到首对位置。对 $j>2$ 用 $e_j+(a_{2j}/a)e_1-(a_{1j}/a)e_2$ 代替 $e_j$，消去首两行列的交叉项，该基变换行列式为1。得到首块 $\begin{pmatrix}0&a\\-a&0\end{pmatrix}$ 与较低阶斜对称矩阵 $B$ 的块对角形式。由归纳，$\det A=a^2\det B=a^2P(B)^2=P(A)^2$。交换行列的变换符号平方为1，不改变结论；全零矩阵显然成立。零阶约定 $P=1$。
+
+
+\section{Cramer 法则}
+给定数域 $F$ 上的 $n\times m$ 系数矩阵 $A=(a_{jk})$、常数列 $b=(b_j)$，线性方程组为 $\sum_{k=1}^m a_{jk}x_k=b_j$（$1\le j\le n$，原式2.5.1）。解是满足全部等式的 $m$ 维列向量（原稿误写为 $n\times1$）。一般求解理论包括解的存在、全部解、唯一性及无解时的最小二乘近似；本节处理方程数等于未知数个数且系数行列式非零的情形。
+\entry{定理2.5.1} 若 $m=n$ 且 $\Delta=\det A\ne0$，则方程组有唯一解
+\[
+ x_k=\Delta_k/\Delta,\qquad
+ \Delta_k=\sum_j b_jA_{jk}.
+\]
+这里 $\Delta_k$ 为将 $A$ 的第 $k$ 列替换为 $b$ 得到的行列式。证明：由定理2.3.5，$\sum_k a_{jk}\Delta_k=\sum_i b_i\sum_k a_{jk}A_{ik}=\Delta b_j$，故所给数组为解。反之，若 $y$ 是任何解，则 $\Delta_k=\sum_j A_{jk}\sum_h a_{jh}y_h=\Delta y_k$，故解唯一。该法建立解与系数的关系，但需计算 $n+1$ 个行列式，大规模求解宜用消元法；数值结果应代回验证。
+\entry{定义2.5.2} 全部常数项均为零的方程组称齐次线性方程组。它恒有零解。
+\entry{定理2.5.3} 若 $m=n$ 且齐次组有非零解，则 $\det A=0$；否则 Cramer 法则给出唯一零解，矛盾。
+
+\subsection*{习题 2.5}
+\entry{2.5.1} 方程组的增广矩阵为
+\[
+ \left(\begin{array}{rrrr|r}
+ 1&2&3&4&5\\2&1&2&3&1\\3&2&1&2&1\\4&3&2&1&-5
+ \end{array}\right).
+\]
+精确计算得 $\Delta=-20$，各替换列行列式依次为 $40,-40,60,-60$。由 Cramer 法则，唯一解为 $(-2,2,-3,3)^T$。代回四式分别得 $5,1,1,-5$。
+\entry{2.5.2} 设 $a_1,\ldots,a_n$ 两两不同（原题另要求非零，实际不必）。定义 Lagrange 基函数
+$L_i(t)=\prod_{j\ne i}(t-a_j)/(a_i-a_j)=\sum_{k=1}^n c_{ik}t^{k-1}$。
+因 $L_i(a_j)=\delta_{ij}$，Vandermonde 矩阵 $V_{ki}=a_i^{k-1}$ 的逆为 $(c_{ik})$。
+(1) 对 $\sum_i a_i^{k-1}x_i=b_k$，解为 $x_i=\sum_k c_{ik}b_k$。
+(2) 对 $\sum_k a_i^{k-1}x_k=b_i$，解为 $x_k=\sum_i c_{ik}b_i$，即插值多项式 $\sum_i b_iL_i(t)$ 的各系数。两个系数矩阵互为转置，行列式均非零，故解均唯一。
+
+\chapter{矩阵}
+\section{矩阵的代数运算}
+\entry{定义3.1.1--3.1.4} 两矩阵相等当且仅当尺寸相同、对应元素相等。同尺寸矩阵逐元素定义 $A+B=(a_{jk}+b_{jk})$、$A-B=(a_{jk}-b_{jk})$、$cA=(ca_{jk})$。加法满足结合律与交换律，零矩阵为加法单位元，负矩阵 $-A$ 是唯一满足 $A+(-A)=0$ 的矩阵。数乘满足
+\[
+ (c+d)A=cA+dA,\quad c(A+B)=cA+cB,\quad
+ c(dA)=(cd)A,\quad 1A=A,\quad (-1)A=-A.
+\]
+$cA=0$ 当且仅当 $c=0$ 或 $A=0$。转置、共轭与加法相容，$(cA)^T=cA^T$、$\overline{cA}=\bar c\,\bar A$。各性质逐元素验证。
+记 $E_{jk}^{(n,m)}$ 为仅第 $(j,k)$ 个元素为1的 $n\times m$ 矩阵（原稿误称方阵），则任意 $A=\sum_{j,k}a_{jk}E_{jk}^{(n,m)}$，表示唯一；矩阵空白处约定为零。
+\entry{定义3.1.5} 若 $A$ 为 $n\times m$、$B$ 为 $m\times p$，定义 $AB=C$ 为 $n\times p$ 矩阵，$c_{ik}=\sum_{j=1}^m a_{ij}b_{jk}$。
+\entry{例3.1.1} 直接逐行乘列得到
+\[
+ \begin{pmatrix}1&3&2&5\\4&8&7&0\\3&2&1&5\end{pmatrix}
+ \begin{pmatrix}1&2&0&1\\1&3&1&0\\1&4&0&1\\1&5&1&0\end{pmatrix}
+ =\begin{pmatrix}11&44&8&3\\19&60&8&11\\11&41&7&4\end{pmatrix}.
+\]
+又 $(1,3,8,2)(7,0,4,0)^T=39$，
+$\begin{pmatrix}0&2&1&1\\-1&1&1&1\end{pmatrix}(3,1,2,4)^T=(8,4)^T$。
+矩阵单位满足
+$E_{ij}^{(n,m)}E_{kq}^{(m,p)}=\delta_{jk}E_{iq}^{(n,p)}$，将 $A,B$ 展为矩阵单位的线性组合，即得到上述乘积定义。
+
+矩阵乘法满足结合律：对尺寸相容的 $A,B,C$，
+$((AB)C)_{ik}=\sum_{j,t}a_{it}b_{tj}c_{jk}=(A(BC))_{ik}$。
+$s$ 个相容矩阵按原顺序连乘的第 $(i,k)$ 个元素为
+\[
+ \sum_{j_1,\ldots,j_{s-1}}
+ a^{(1)}_{ij_1}a^{(2)}_{j_1j_2}\cdots a^{(s)}_{j_{s-1}k}.
+\]
+各中间指标范围为对应内部尺寸，原稿误多列一个求和指标，并在结合律证明中错置 $BC$ 的因子。
+单位方阵 $E_n=(\delta_{ij})$（亦记 $I_n$）满足 $E_nA=AE_m=A$。在尺寸相容时有 $(A+B)C=AC+BC$、$D(A+B)=DA+DB$、$(cA)B=c(AB)=A(cB)$。
+乘法一般不交换，甚至 $AB$ 有定义而 $BA$ 未必有定义；若两者有定义但尺寸不同，亦不能相等。
+\entry{例3.1.2} $A=\begin{pmatrix}0&0\\1&0\end{pmatrix}$，$B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$，则 $AB=0,BA=A$。既说明不交换，也说明非零矩阵的乘积可为零，消去律一般不成立。
+逐元素验证 $(AB)^T=B^TA^T$、$\overline{AB}=\bar A\bar B$，归纳得 $(A_1\cdots A_s)^T=A_s^T\cdots A_1^T$。复矩阵的共轭转置 $A^*=(\bar A)^T$ 亦满足 $(AB)^*=B^*A^*$。
+
+全体 $n$ 阶方阵记作 $\operatorname{gl}(n,F)$（原书记号，不限于可逆矩阵）。对加法、数乘、乘法封闭。上（下）三角矩阵的行列式等于对角乘积，转置将两类互换；两者兼具为对角矩阵 $\operatorname{diag}(a_1,\ldots,a_n)$。
+$A^T=A$ 称对称，$A^T=-A$ 称反对称（斜对称）；对复矩阵，$A^*=A$ 称 Hermite，$A^*=-A$ 称反 Hermite。
+定义 $A^0=E_n$、$A^k=A^{k-1}A$。对形式不定元 $X$，矩阵多项式 $p(X)=\sum_{j=0}^d a_jX^j$ 的系数均为标量；当 $p(A)=0$，称 $A$ 为它的根。形式乘积的系数为 $c_i=\sum_{j+k=i}a_jb_k$，故两同一矩阵变量的多项式可交换。形式多项式的乘积次数相加，但代入固定矩阵后可能降次甚至为零，不应将两者混同。
+\entry{定义3.1.6} 方阵的迹 $\operatorname{tr}A=\sum_j a_{jj}$。由逐元素运算得
+\begin{align*}
+ \operatorname{tr}(A+B)&=\operatorname{tr}A+\operatorname{tr}B,\\
+ \operatorname{tr}(cA)&=c\operatorname{tr}A,\qquad
+ \operatorname{tr}(AB)=\operatorname{tr}(BA),\\
+ \operatorname{tr}(A^T)&=\operatorname{tr}A,\qquad
+ \operatorname{tr}(\bar A)=\operatorname{tr}(A^*)=\overline{\operatorname{tr}A}.
+\end{align*}
+最后 $\operatorname{tr}(AA^*)=\sum_{i,j}|a_{ij}|^2$，在实或复数域上为零当且仅当 $A=0$。
+\entry{例3.1.3} 若 $A^2=AA^*$，令 $K=A-A^*$。因 $\operatorname{tr}A^2=\operatorname{tr}(AA^*)$ 为实数，$\operatorname{tr}((A^*)^2)=\overline{\operatorname{tr}A^2}=\operatorname{tr}A^2$。故
+$\operatorname{tr}(KK^*)=2\operatorname{tr}(AA^*)-\operatorname{tr}A^2-\operatorname{tr}((A^*)^2)=0$，于是 $K=0$。原稿省略了该迹为实数的论证。
+
+\subsection*{分块矩阵}
+把行、列按连续指标分组，$A=(A_{ij})$，每块尺寸为 $n_i\times m_j$。同样分块时加法、数乘逐块进行。
+\entry{引理3.1.7} 若 $A$ 的列分块与 $B$ 的行分块相同，则
+$(AB)_{ik}^{\rm block}=\sum_j A_{ij}B_{jk}$。
+证明：设第 $i$ 行块内的全局行号为 $u$，第 $k$ 列块内的全局列号为 $v$，普通乘积的 $(u,v)$ 元素为 $\sum_{\ell=1}^m a_{u\ell}b_{\ell v}$，按 $\ell$ 所在块拆分成各子和即得。特别，$(C,D)\binom HG=CH+DG$。原稿分块推导中个别块指标重复，以此简洁证明代替。
+转置后的第 $(j,i)$ 块为 $A_{ij}^T$，共轭只需逐块共轭。
+若对角块以下（以上）全零，称准上（下）三角矩阵；若各对角块均方，则其行列式为对角块行列式的积（逐块 Laplace 展开）。准对角矩阵记作 $\operatorname{diag}(A_{11},\ldots,A_{pp})$。对角块可以是矩形；此时不一定存在整个矩阵的行列式。
+\entry{例3.1.4} 矩阵
+$\begin{pmatrix}1&2&0&0\\3&8&0&0\\0&0&1&3\\0&0&2&1\\0&0&0&7\end{pmatrix}$
+若行分成 $(2,3)$、列分成 $(2,2)$，为准对角；若行分成 $(3,1,1)$、列分成 $(2,1,1)$，为准上三角；若行分成 $(1,1,3)$、列分成 $(2,1,1)$，为准下三角。说明“准”的性质取决于分块方案。
+
+\subsection*{习题 3.1}
+\entry{3.1.1} 每行提出 $c$ 得 $\det(cA)=c^n\det A$。与 $c\det A$ 相等当且仅当 $c\det A=0$ 或 $c^{n-1}=1$。
+\entry{3.1.2（题面歧义）} 原稿将“$A\ne0,B\ne0,AB=0$”与“都不成立”并列，含义不统一。分别说明：对 $n\ge2$，取 $A=E_{21},B=E_{22}$，则 $AB=0,BA=A\ne0$，说明不交换且有零因子；若要举非零因子乘积非零的例子，取 $A=B=E_n$。取 $A=B=E_n$，有 $\det(A+B)=2^n\ne2=\det A+\det B$（$n\ge2$）。最后 $AB-BA=E_n$ 在数域上对任意 $A,B$ 都不成立，因为取迹将得到 $0=n$。一阶时加法性与交换性成立，不能举相应反例。
+\entry{3.1.3} 计算三个乘积。
+\begin{enumerate}
+\item $M=\begin{pmatrix}2&5&3\\3&1&2\\0&4&1\end{pmatrix}$，反复平方得
+$M^4=\begin{pmatrix}832&1313&883\\543&923&600\\408&588&413\end{pmatrix}$。
+\item $\operatorname{diag}(\lambda_1,\ldots,\lambda_n)^n=\operatorname{diag}(\lambda_1^n,\ldots,\lambda_n^n)$。
+\item 原题四因子依次为
+$\begin{pmatrix}1&2&1\\0&3&2\\1&-5&8\end{pmatrix}$、
+$\begin{pmatrix}2&1&0\\7&1&0\\1&1&2\end{pmatrix}$、
+$\begin{pmatrix}3&3&3\\2&2&2\\1&1&1\end{pmatrix}$、
+$\begin{pmatrix}1&2&1\\3&1&2\\2&1&1\end{pmatrix}$。
+逐次相乘得 $\begin{pmatrix}366&244&244\\498&332&332\\-306&-204&-204\end{pmatrix}$。
+\end{enumerate}
+\entry{3.1.4} 经典伴随矩阵 $A^{(*)}=\operatorname{adj}A=(A_{kj})_{jk}$，与共轭转置 $A^*$ 不同。由定理2.3.5，$A\operatorname{adj}A=\operatorname{adj}A\,A=(\det A)E_n$。对于可逆的 $A,B$，由逆矩阵公式及行列式乘法得 $\operatorname{adj}(AB)=\operatorname{adj}B\operatorname{adj}A$（后文§3.2--3.3证明所用性质）。一般情形将两矩阵同时加 $tE_n$，等式对除有限个 $t$ 外成立，两端为 $t$ 的多项式，故 $t=0$ 亦成立。
+\entry{3.1.5} $AB=BA$ 时，展开乘积并按 $B$ 的因子个数分组，得 $(A+B)^m=\sum_{k=0}^m\binom mk A^kB^{m-k}$，含平方公式。直接展开 $(A-B)(A+B)$、$(A-B)(A^2+AB+B^2)$，中间项相消，分别得 $A^2-B^2$、$A^3-B^3$。
+\entry{3.1.6} 求交换矩阵全体。
+\begin{enumerate}
+\item $A=I_3+N_3$，$N_3$ 为上邻对角全1的矩阵。$AX=XA$ 等价于 $N_3X=XN_3$，逐元素比较得 $X=\begin{pmatrix}a&b&c\\0&a&b\\0&0&a\end{pmatrix}$。
+\item $A=\operatorname{diag}(1,2,3)$。条件为 $(\lambda_i-\lambda_j)x_{ij}=0$，故 $X$ 为任意对角矩阵。
+\item $A=\begin{pmatrix}1&0&0\\0&1&0\\3&1&2\end{pmatrix}$。比较九个元素得到 $x_{13}=x_{23}=0$，且 $x_{31}=3x_{33}-3x_{11}-x_{21}$、$x_{32}=x_{33}-3x_{12}-x_{22}$。因此
+\[
+ X=\begin{pmatrix}a&b&0\\d&e&0\\3t-3a-d&t-3b-e&t\end{pmatrix},
+ \quad a,b,d,e,t\in F.
+\]
+代回 $AX=XA$ 即验证充分性。
+\end{enumerate}
+\entry{3.1.7（实质勘误）} 原题称“幂等”却写 $A^2=E_n$，并假设 $\det A>0$，声称 $A+E_n$ 非奇异。按所写公式，取 $A=-E_2$，有 $A^2=E_2,\det A=1$，但 $A+E_2=0$，故原命题为假。若按幂等定义改为 $A^2=A$，则 $(I+A)(I-A/2)=I$，故 $A+I$ 可逆，甚至不需要行列式为正的条件。保留两种解释，原书待核。
+\entry{3.1.8} 严格上三角矩阵 $A$ 的乘积项非零要求各中间指标严格递增，$n$ 次乘积需 $n+1$ 个不同指标，故 $A^n=0$。
+\entry{3.1.9} $n$ 个严格上三角矩阵的乘积同样要求严格递增的 $n+1$ 个指标，故为零，不要求因子相同。
+\entry{3.1.10} 设实二阶 $X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，$X^2=\varepsilon I_2$（$\varepsilon=\pm1$）等价于
+$a^2+bc=d^2+bc=\varepsilon$、$(a+d)b=(a+d)c=0$。
+当 $\varepsilon=1$，解为 $\pm I_2$ 及全部 $\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，其中 $a^2+bc=1$。
+当 $\varepsilon=-1$，若 $a+d\ne0$ 则 $b=c=0$，实数平方不可能为 $-1$，故全部解为 $\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，$bc=-1-a^2$；例如 $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$。
+\entry{3.1.11} 直接相乘验证任意二阶方阵满足 $A^2-(\operatorname{tr}A)A+(\det A)E_2=0$。
+\entry{3.1.12} 按 $A=\operatorname{diag}(\lambda_1I_{n_1},\ldots,\lambda_sI_{n_s})$ 分块，则 $AX=XA$ 等价于 $(\lambda_i-\lambda_j)X_{ij}=0$。因各 $\lambda_i$ 两两不同，所有非对角块为零，对角块任意。
+\entry{3.1.13} 与全部 $E_{ii}$ 交换迫使 $X$ 为对角矩阵，再与 $E_{ij}$ 交换迫使所有对角元素相等，故恰为 $cE_n$。
+\entry{3.1.14（遗漏条件）} 原题仅要求 $f(AB)=f(BA)$、$f(E_n)=n$，则常值函数 $f(A)=n$ 即反例。若补充 $f$ 为 $F$-线性函数，则结论成立：对 $i\ne j$，$E_{ii}E_{ij}=E_{ij}$、$E_{ij}E_{ii}=0$，故 $f(E_{ij})=0$；由 $E_{ij}E_{ji}=E_{ii}$ 和 $E_{ji}E_{ij}=E_{jj}$ 得 $f(E_{ii})=f(E_{jj})$。再由 $f(I)=\sum_i f(E_{ii})=n$，数域特征零给出各值均1。故 $f(A)=\sum_i a_{ii}=\operatorname{tr}A$。线性条件不可省略。
+\entry{3.1.15} 对同阶 $A,B$，取 $P=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，则 $\begin{pmatrix}A&B\\B&A\end{pmatrix}P=P\operatorname{diag}(A+B,A-B)$，故行列式为 $\det(A+B)\det(A-B)$。对 $\begin{pmatrix}A&-B\\B&A\end{pmatrix}$，改取 $P=\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$，得行列式为 $\det(A+iB)\det(A-iB)$；实矩阵时后两因子互为共轭，故为 $|\det(A+iB)|^2$。不需要交换条件。
+\entry{3.1.16} 令 $M=(A,B)$，其中 $A$ 为 $n\times m$、$B$ 为 $n\times(n-m)$ 实矩阵。所求左端是 $\det(M^TM)=(\det M)^2$。若 $M$ 奇异，左端为零，两个 Gram 行列式非负（可由 Binet--Cauchy 公式得到）。否则分别正交归一化 $A,B$ 的列，写为 $A=UR,B=VS$，$R,S$ 为可逆上三角因子，$U,V$ 各自列正交归一。则右端为 $(\det R\det S)^2$，左端为该值乘 $\det(U,V)^2$。对 $(U,V)$ 再正交化，各列原长度为1，正交化后的长度不超过1，故 $|\det(U,V)|\le1$，得到不等式。
+\entry{3.1.17} (1) 按原题可辨认的行排列，$R=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$，由和角公式得 $R^n$ 为将 $\theta$ 换成 $n\theta$ 的同型矩阵。(2) 令 $t=\lambda/n$（$n\ge1$），$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$，则 $(I+tJ)^n=uI+vJ$，
+$u=\sum_{2r\le n}(-1)^r\binom n{2r}t^{2r}$，
+$v=\sum_{2r+1\le n}(-1)^r\binom n{2r+1}t^{2r+1}$。因为 $J^2=-I$。
+\entry{3.1.18} $N_n$ 的上邻对角全1，其余为0，故 $N_n^n=0$，$N_n^k$（$0\le k<n$）仅第 $k$ 条上对角全1。由二项式定理，
+\[
+ (\lambda I_n+N_n)^m=\sum_{k=0}^{\min(m,n-1)}
+ \binom mk\lambda^{m-k}N_n^k.
+\]
+该有限式亦适用于 $\lambda=0$、$m=0$。
 
 \end{document}
