@@ -12,9 +12,9 @@
 \begin{document}
 \maketitle
 \tableofcontents
-% 依据用户提供的 MD 整理：已覆盖第250--3685行及答案第10104--11700行。
-% 原题号保留，解析独立校订；第一至三章及第四章4.1--4.2正文与配套练习已整理。
-% 第二批推进中；下次从第3686行（4.3 矩阵的分块）接续。
+% 依据用户提供的 MD 整理：已覆盖第250--4185行及答案第10104--11997行。
+% 原题号保留，解析独立校订；第一至四章正文与全部配套练习已整理。
+% 第二批章节范围完成；下次从第4186行（第5章 二次型）接续。
 % 原件未提供扫描图，无法确认冲突处究竟为 OCR 误读还是印刷错误。
 % 尚未通过真实 ElegantBook 编译和 PDF 版面验收。
 \chapter{多项式}
@@ -1651,7 +1651,7 @@ $A^{-1}-(A+B)^{-1}BA^{-1}=(A+B)^{-1}$。
  \qquad AB=A+2B,
 \]
 求 $B$。
-\sol $(A-2I)B=A$，且 $\det(A-2I)=1\ne0$，故
+\sol $(A-2I)B=A$，且 $\det(A-2I)=-1\ne0$，故
 \[
  B=(A-2I)^{-1}A=
  \begin{pmatrix}3&-8&-6\\2&-9&-6\\-2&12&9\end{pmatrix}.
@@ -1677,5 +1677,279 @@ $A^{-1}-(A+B)^{-1}BA^{-1}=(A+B)^{-1}$。
  (A+aI)(A+(2-a)I)=-((a-1)^2+2)I.
 \]
 右端系数恒非零，故可逆，且 $(A+aI)^{-1}=-[A+(2-a)I]/((a-1)^2+2)$。取 $a=4$ 得 $(2I-A)/11$。
+
+
+\section{矩阵的分块}
+\subsection{分块乘法与广义初等变换}
+分块乘法要求左矩阵的列块尺寸与右矩阵对应行块尺寸相同。可按行、列或矩形块划分；优先识别零块、单位块和数量矩阵。块乘法依然遵守因子次序。
+\ex{4.3.1}
+设
+\[
+ A=\operatorname{diag}(A_1,5I_2),\quad
+ B=\operatorname{diag}(3I_3,B_1),\quad
+ A_1=\begin{pmatrix}4&-5&7\\-1&2&6\\-3&1&8\end{pmatrix},
+ \quad B_1=\begin{pmatrix}-1&3\\9&4\end{pmatrix}.
+\]
+求 $AB$。
+\sol $AB=\operatorname{diag}(3A_1,5B_1)$，即
+\[
+ AB=\begin{pmatrix}12&-15&21&0&0\\-3&6&18&0&0\\
+ -9&3&24&0&0\\0&0&0&-5&15\\0&0&0&45&20\end{pmatrix}.
+\]
+广义初等变换包括互换块行（列）、以可逆矩阵左乘块行（右乘块列）、将一个块行（列）的适当矩阵倍加到另一个块行（列）。它们对应可逆的块置换、块对角矩阵及单位块三角矩阵，故保持秩；第三类还保持方阵的行列式。不同尺寸块行互换时应按整体坐标置换理解，而不是假定块尺寸相同。
+\subsection{分块矩阵的逆}
+块对角矩阵的逆为各对角块的逆组成的块对角矩阵；反对角块矩阵先通过块置换化为块对角矩阵，再求逆并恢复置换。反对角的块顺序必须反转。
+\ex{4.3.2}
+设 $A,B$ 可逆，求 $D=\begin{pmatrix}A&0\\C&B\end{pmatrix}$ 的逆。
+\sol 直接分块相乘验证
+\[
+ D^{-1}=\begin{pmatrix}A^{-1}&0\\-B^{-1}CA^{-1}&B^{-1}\end{pmatrix}.
+\]
+原 MD 乘积左下块误写为 $AX_{11}+BX_{21}$，应为 $CX_{11}+BX_{21}$。
+同理，
+\[
+ \begin{aligned}
+ \begin{pmatrix}A&C\\0&B\end{pmatrix}^{-1}
+ &=\begin{pmatrix}A^{-1}&-A^{-1}CB^{-1}\\0&B^{-1}\end{pmatrix},\\
+ \begin{pmatrix}C&A\\B&0\end{pmatrix}^{-1}
+ &=\begin{pmatrix}0&B^{-1}\\A^{-1}&-A^{-1}CB^{-1}\end{pmatrix}.
+ \end{aligned}
+\]
+各块只需尺寸相容，不要求 $A,B$ 同阶。
+\subsection{练习与解析}
+\prob{4.3.1}
+设 $A\in P^{n\times m}$、$B\in P^{m\times n}$，证明
+\[
+ \det\begin{pmatrix}I_m&B\\A&I_n\end{pmatrix}
+ =\det(I_m-BA)=\det(I_n-AB).
+\]
+\pf 见命题2.3，分别用两个单位对角块作 Schur 补。
+\prob{4.3.2}
+设 $A\in P^{s\times n}$，证明
+\[
+ r(I_n-A^{\mathsf T}A)+s=r(I_s-AA^{\mathsf T})+n.
+\]
+\pf 对 $\begin{pmatrix}I_n&A^{\mathsf T}\\A&I_s\end{pmatrix}$ 分别作上、下分块消元，所得两个块对角矩阵的秩相等。原题右侧的 $I_m$ 应为 $I_s$。
+\prob{4.3.3（1998，西北工业大学）}
+设同阶方阵 $A,B$ 可逆，求
+$M=\begin{pmatrix}A&A\\C-B&C\end{pmatrix}$ 的逆。
+\sol 解 $M\binom{x}{y}=\binom{u}{v}$，得 $x+y=A^{-1}u$ 及 $Bx=CA^{-1}u-v$。故
+\[
+ M^{-1}=\begin{pmatrix}
+ B^{-1}CA^{-1}&-B^{-1}\\
+ (I-B^{-1}C)A^{-1}&B^{-1}
+ \end{pmatrix}.
+\]
+对任意 $u,v$ 均有唯一解，因而 $M$ 可逆。
+\prob{4.3.4（1995，清华大学）}
+若 $A+B,A-B$ 可逆，求 $M=\begin{pmatrix}A&B\\B&A\end{pmatrix}$ 的逆。
+\sol 令 $P=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，则 $P^{-1}=P/2$，且 $P^{-1}MP=\operatorname{diag}(A+B,A-B)$。记 $U=(A+B)^{-1},V=(A-B)^{-1}$，有
+\[
+ M^{-1}=\tfrac12\begin{pmatrix}U+V&U-V\\U-V&U+V\end{pmatrix}.
+\]
+不需要假设 $AB=BA$。
+\prob{4.3.5（1999，华中师范大学）}
+设 $A\in P^{n\times m}, B\in P^{n\times s}, C\in P^{m\times t},D\in P^{s\times t}$，$r(B)=s$ 且 $AC+BD=0$。证明
+$r\binom CD=t$ 当且仅当 $r(C)=t$。
+\pf 若 $Cx=0$，由题设 $BDx=0$；$B$ 满列秩推出 $Dx=0$。故 $\ker C=\ker\binom CD$，二者秩相等，结论成立。
+\prob{4.3.6（1999，武汉大学）}
+原 MD 声称任意可逆 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$（$B,C$ 分别为 $p,q$ 阶方块）必使 $B,C$ 可逆。此命题不成立：取 $p=q=1$、$M=I_2$，则 $B=C=0$。
+原解答实际使用 $D=0$。恢复该条件后，题目为：设
+\[
+ M=\begin{pmatrix}A&B\\C&0\end{pmatrix}
+\]
+可逆，其中 $A\in P^{p\times q}$、$B\in P^{p\times p}$、$C\in P^{q\times q}$，求 $M^{-1}$。
+\sol 交换两块列得到 $\begin{pmatrix}B&A\\0&C\end{pmatrix}$，因此 $\det M=(-1)^{pq}\det B\det C$，推出两块均可逆。直接乘积验证
+\[
+ M^{-1}=\begin{pmatrix}0&C^{-1}\\B^{-1}&-B^{-1}AC^{-1}\end{pmatrix}.
+\]
+保留原命题反例，以免把推断的零块条件误当已确认的扫描原文。
+
+\section{初等矩阵}
+\subsection{初等矩阵及其应用}
+在单位矩阵上进行一次初等变换所得矩阵称为初等矩阵。三类分别为交换矩阵 $P(i,j)$、将第 $i$ 个对角元改为非零 $c$ 的 $D_i(c)$、以及 $T_{ij}(k)=I+kE_{ij}$（$i\ne j$）。其中 $E_{ij}$ 仅第 $(i,j)$ 元为1。
+\[
+ \begin{aligned}
+ P(i,j)^{-1}&=P(i,j),&D_i(c)^{-1}&=D_i(c^{-1}),\\
+ T_{ij}(k)^{-1}&=T_{ij}(-k),&T_{ij}(k)^{\mathsf T}&=T_{ji}(k).
+ \end{aligned}
+\]
+交换与倍乘矩阵均为对称矩阵。左乘 $T_{ij}(k)$ 将第 $j$ 行的 $k$ 倍加到第 $i$ 行；右乘它将第 $i$ 列的 $k$ 倍加到第 $j$ 列。一般地左乘初等矩阵对应行变换，右乘对应列变换。每个可逆方阵均为有限个初等矩阵的乘积。
+\ex{4.4.1（2007，陕西师范大学）}
+（1）证明 $m\times n$ 矩阵 $A$ 满列秩当且仅当存在可逆 $m$ 阶矩阵 $Q$ 使 $A=Q\binom{I_n}{0}$。
+（2）对
+\[
+ A=\begin{pmatrix}1&1&-1\\2&1&0\\1&-1&0\\4&1&-1\\5&3&-1\end{pmatrix}
+\]
+给出这样的 $Q$。
+\sol （1）若 $A$ 满列秩，将其 $n$ 列扩充为 $P^m$ 的基，以这些向量为列构造 $Q$ 即可。反向由秩在可逆左乘下不变。
+（2）前三行组成的三阶子式为3，故可取
+\[
+ Q=\begin{pmatrix}1&1&-1&0&0\\2&1&0&0&0\\1&-1&0&0&0\\
+ 4&1&-1&1&0\\5&3&-1&0&1\end{pmatrix}.
+\]
+$\det Q=3$，其前三列即为 $A$。原证明中单位块的尺寸 $I_{n-m}$ 应为 $I_{m-n}$。
+\ex{4.4.2}
+设 $n\ge2$，求 $A=(a-b)I_n+bJ_n$ 的秩。
+\sol $P^n=\operatorname{span}\{\mathbf1\}\oplus\{x:\sum_i x_i=0\}$，在两子空间上 $A$ 分别为数量乘子 $a+(n-1)b$ 与 $a-b$。故
+\[
+ r(A)=\begin{cases}
+ n,&a\ne b,\ a+(n-1)b\ne0,\\
+ n-1,&a\ne b,\ a+(n-1)b=0,\\
+ 1,&a=b\ne0,\\
+ 0,&a=b=0.
+ \end{cases}
+\]
+也可将其他列加至首列，再逐行减首行，使右下块为 $(a-b)I_{n-1}$。
+\ex{4.4.3}
+判断 $(2,1,-1,-1),(0,3,-2,0),(2,4,-3,-1)$ 的线性相关性。
+\sol 第三个向量等于前两个之和，且前两个不成比例，故秩为2，线性相关。
+\paragraph{利用初等变换求极大无关组与逆}
+将原向量作为列排成矩阵，对矩阵作初等行变换，选取阶梯形矩阵的主元列在原矩阵中对应的列，得到极大无关组。若原向量按行排列，则作列变换后选取相应主元行，或转置后使用前一方法。
+原 MD 声称不交换行的任意初等行变换保持相同行号子组的相关性，此说不成立。例如 $\begin{pmatrix}0&0\\1&0\end{pmatrix}$ 第一行加第二行后，第一行从零向量变为非零向量。必须使用保持目标列子组关系的行变换，或保持目标行子组关系的列变换。
+求逆时将 $(A\mid I)$ 同步行变换至 $(I\mid A^{-1})$；若不能将左块变为单位矩阵，则 $A$ 不可逆。
+\subsection{矩阵等价}
+同型矩阵 $A,B$ 等价，意指存在可逆 $P,Q$ 使 $B=PAQ$。任意秩为 $r$ 的 $m\times n$ 矩阵均等价于 $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$；故同型矩阵等价当且仅当秩相等。
+\ex{4.4.4}
+$n$ 阶方阵在等价意义下可分成几类？
+\sol 秩可取 $0,1,\ldots,n$，每一秩都对应唯一等价类，故共 $n+1$ 类。
+\subsection{练习与解析}
+\prob{4.4.1（2006，南开大学）}
+（1）设 $A=\begin{pmatrix}2&1&1\\3&1&2\\1&-1&0\end{pmatrix}$，
+$B=\begin{pmatrix}1&0&0\\0&1&2\\3&1&2\end{pmatrix}$，求 $A^{-1},BA^{-1}$。
+（2）将 $\begin{pmatrix}2&3\\3&5\end{pmatrix}$ 表为若干单位上、下三角剪切矩阵的乘积。
+\sol （1）$\det A=2$。计算并回代得
+\[
+ A^{-1}=\tfrac12\begin{pmatrix}2&-1&1\\2&-1&-1\\-4&3&-1\end{pmatrix},
+ \quad BA^{-1}=\tfrac12\begin{pmatrix}2&-1&1\\-6&5&-3\\0&2&0\end{pmatrix}.
+\]
+（2）记 $L(x)=\begin{pmatrix}1&0\\x&1\end{pmatrix}$，$U(y)=\begin{pmatrix}1&y\\0&1\end{pmatrix}$，则
+\[
+ \begin{pmatrix}2&3\\3&5\end{pmatrix}
+ =L(1)U(1)L(1)U(1).
+\]
+原题下三角矩阵左上元 $P$ 与后续题型不一致；此处分解仅使用左上元为1的矩阵，因此同时满足较一般读法。
+\prob{4.4.2}
+（1）当 $a\ne0$ 时将 $\operatorname{diag}(a,a^{-1})$ 写成 $L,U$ 的乘积。
+（2）证明任意行列式为1的二阶复矩阵均可这样分解。
+\sol （1）直接相乘验证
+\[
+ \operatorname{diag}(a,a^{-1})
+ =U(a-1)L(1)U(a^{-1}-1)L(-a).
+\]
+（2）若 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的 $a\ne0$，则
+\[
+ A=L(c/a)\operatorname{diag}(a,a^{-1})U(b/a)
+\]
+由 $ad-bc=1$ 成立。若 $a=0$，则 $c\ne0$，$U(1)A$ 左上元为 $c$，先分解它，再左乘 $U(-1)$ 即可。
+\prob{4.4.3（2004，江苏大学）}
+设 $A$ 为秩 $r$ 的 $n$ 阶方阵，证明存在可逆 $P$ 使 $PAP^{-1}$ 的后 $n-r$ 行为零。
+\pf 取 $\operatorname{im}A$ 的一组基并扩充为 $P^n$ 的基，设以这些基向量为列的矩阵为 $S$。$S^{-1}AS$ 的每列后 $n-r$ 个分量为零。令 $P=S^{-1}$ 即得。此结论是相似变换而非一般等价变换。
+\prob{4.4.4（2004，浙江大学）}
+设 $r(A)+r(B)\le n$，证明存在可逆 $M$ 使 $AMB=0$。
+\pf 因 $\dim\operatorname{im}B\le\dim\ker A$，将 $\operatorname{im}B$ 的基映到 $\ker A$ 中同数目的无关向量，再将两组向量分别扩充为 $P^n$ 的基。定义把前一组基映到后一组基的线性同构 $M$，即有 $M(\operatorname{im}B)\subseteq\ker A$，所以 $AMB=0$。
+\prob{4.4.5（1999，浙江大学）}
+若 $A\in P^{m\times n}$ 满行秩，证明：（1）存在可逆 $Q$ 使 $A=(I_m,0)Q$；（2）存在 $B\in P^{n\times m}$ 使 $AB=I_m$。
+\pf （1）将 $A$ 的行向量扩充为 $P^n$ 的基，以这些行为行构成 $Q$。（2）取 $B=Q^{-1}\binom{I_m}{0}$。
+\prob{4.4.6}
+设 $A,B$ 同型且存在方阵 $P,Q$ 使 $A=PB,B=QA$，证明二者可以互相经过初等行变换得到。
+\pf 两个等式分别说明 $\operatorname{row}A\subseteq\operatorname{row}B$ 及反向包含，故行空间相同。它们的简化行阶梯形矩阵由同一个行空间唯一确定，因而相同。将两条行变换序列适当取逆并连接即可。
+
+\section{若干不等式}
+\subsection{Steinitz 替换定理}
+若无关组 $\alpha_1,\ldots,\alpha_r$ 可由 $\beta_1,\ldots,\beta_s$ 表出，则 $r\le s$，并可选择 $r$ 个 $\beta_i$ 以 $\alpha_i$ 替换，使所得向量组与原 $\beta$ 组张成同一空间。
+证明思路：逐个加入 $\alpha_i$，由于它不在已加入的 $\alpha_1,\ldots,\alpha_{i-1}$ 的张成空间中，其表示式至少使用一个尚未替换的 $\beta_j$，且系数非零。解出此 $\beta_j$ 并替换，张成空间保持不变。直到所有 $\alpha_i$ 均加入，故 $r\le s$。
+\ex{4.5.1}
+证明若向量组 I 可由向量组 II 表出，则 I 的秩不超过 II 的秩。
+\pf I 的张成空间包含于 II 的张成空间，取维数即得。
+\ex{4.5.2}
+设两个向量组的秩为 $r_1,r_2$，并组的秩为 $r$，证明 $\max(r_1,r_2)\le r\le r_1+r_2$。
+\pf 设两个张成空间为 $U,V$，则 $r=\dim(U+V)=r_1+r_2-\dim(U\cap V)$。结论立即成立。
+\ex{4.5.3}
+设 $A\in P^{m\times n},B\in P^{n\times l}$，$AB=0$，证明 $r(A)+r(B)\le n$。
+\pf $\operatorname{im}B\subseteq\ker A$，故 $r(B)\le n-r(A)$。
+\ex{4.5.4}
+若 $A,B$ 行数相同，证明 $r(A,B)\le r(A)+r(B)$。
+\pf $\operatorname{im}(A,B)=\operatorname{im}A+\operatorname{im}B$，应用例4.5.2。
+\subsection{乘积秩不等式}
+\ex{4.5.5（2006，陕西师范大学）}
+设 $A\in P^{m\times n},B\in P^{n\times s}$，证明 Sylvester 不等式及上界：
+\[
+ r(A)+r(B)-n\le r(AB)\le\min(r(A),r(B)).
+\]
+\pf 将 $A$ 限制在 $\operatorname{im}B$ 上，利用秩零化度公式，
+\[
+ r(AB)=r(B)-\dim(\operatorname{im}B\cap\ker A).
+\]
+交空间维数至多 $n-r(A)$，故得下界；上界见例4.1.2。若 $A$ 可逆，则 $r(AB)=r(B)$；若 $AB=0$，得到例4.5.3。
+类似地，从 $s$ 个向量中任选 $m$ 个，其秩至少为原秩 $r$ 减去删除的向量数 $s-m$，即至少为 $r+m-s$。
+\ex{4.5.6（2001，南京大学）}
+证明 $A\in P^{m\times n}$ 的秩为 $r$ 当且仅当可分解为 $A=MN$，其中 $M\in P^{m\times r}$ 满列秩、$N\in P^{r\times n}$ 满行秩。
+\pf 若 $r(A)=r$，取 $A$ 的 $r$ 个无关列构成 $M$，将每列在此基下的系数构成 $N$。$r(A)\le r(N)\le r$，故 $N$ 满行秩。反向由 Sylvester 不等式 $r(MN)\ge r+r-r=r$，结合上界即得。$r=0$ 时采用空矩阵乘积为零矩阵的约定。
+\ex{4.5.7}
+若 $G$ 满列秩、$H$ 满行秩，证明任意尺寸相容的 $A$ 都满足 $r(GA)=r(AH)=r(A)$。
+\pf $G$ 具有左逆，故 $r(A)\le r(GA)\le r(A)$；$H$ 具有右逆，同理。原 MD 写为“存在矩阵 $A$”，实际结论对所有尺寸相容矩阵成立。
+\ex{4.5.8（1999，复旦大学）}
+证明 Frobenius 秩不等式
+\[
+ r(ABC)\ge r(AB)+r(BC)-r(B).
+\]
+\pf 将 $B=MN$ 作满秩分解，内维数 $r=r(B)$。由例4.5.7，$r(AM)=r(AB)$、$r(NC)=r(BC)$。对 $(AM)(NC)$ 使用 Sylvester 不等式即得。
+\subsection{练习与解析}
+\prob{4.5.1（2006，陕西师范大学）}
+证明同型矩阵满足 $r(A+B)\le r(A)+r(B)$。
+\pf $\operatorname{im}(A+B)\subseteq\operatorname{im}A+\operatorname{im}B$，取维数。
+\prob{4.5.2}
+若 $A+B=AB$，证明 $r(A)=r(B)$。
+\pf $B=A(B-I)$、$A=(A-I)B$，由乘积秩上界得 $r(B)\le r(A)\le r(B)$。
+\prob{4.5.3（2005，陕西师范大学）}
+证明 $n$ 阶方阵满足 $r(A)+r(B)-n\le\min(r(A),r(B))$。
+\pf 因两秩均不超过 $n$，结论直接成立；亦由 Sylvester 不等式与乘积秩上界推出。原答案末式漏写 $-n$。
+\prob{4.5.4（2004，华东师范大学）}
+设 $G=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，各块均为 $n$ 阶，$AC=CA$ 且 $A$ 可逆。证明：（1）$\det G=\det(AD-CB)$；（2）若 $AD-CB=0$，则 $n\le r(G)<2n$。
+\pf 由分块消元，$G$ 等价于 $\operatorname{diag}(A,D-CA^{-1}B)$，所用变换行列式为1。由交换条件，$A(D-CA^{-1}B)=AD-CB$，故
+\[
+ \det G=\det(AD-CB),\quad r(G)=n+r(AD-CB).
+\]
+第二问实际上有精确结论 $r(G)=n$（$n\ge1$）。
+\prob{4.5.5（2003，厦门大学）}
+证明 $r\begin{pmatrix}A&0\\B&C\end{pmatrix}\ge r(A)+r(C)$。
+\pf 分别选取 $A,C$ 的最高阶非零子式，对应选取原分块矩阵的行列，得到块下三角子式，其行列式为两个非零子式之积，故其阶数 $r(A)+r(C)$ 不超过原矩阵秩。
+\prob{4.5.6（2003，中南大学）}
+若 $AB=0$，证明 $r(A)+r(B)\le n$。
+\pf 见例4.5.3。
+\prob{4.5.7}
+证明 $m,k\ge0$ 为整数时
+$r(A^m)+r(A^{m+2k})\ge2r(A^{m+k})$。
+\pf Frobenius 不等式中取三因子 $A^k,A^m,A^k$ 即得；$A^0=I$。
+\prob{4.5.8（2000，复旦大学）}
+若 $r(A)=r(A^2)$，证明 $r(A^3)=r(A)$。
+\pf 取 $m=k=1$ 于上题，得 $r(A^3)\ge2r(A^2)-r(A)=r(A)$；反向由乘积秩上界。
+\prob{4.5.9（2005，大连理工大学）}
+若 $r(A)=r(A^2)$，证明任意正整数 $k$ 下 $r(A^k)=r(A)$。
+\pf $\operatorname{im}A^2\subseteq\operatorname{im}A$ 且维数相同，故两者相等。逐次左乘 $A$ 得 $\operatorname{im}A^k=\operatorname{im}A$（$k\ge1$），即结论。若自然数包含0，则 $k=0$ 一般不成立，故明确正整数范围。
+\prob{4.5.10}
+设 $A=B_1B_2\cdots B_k$，且 $B_i^2=B_i$，证明 $r(I-A)\le k(n-r(A))$。
+\pf 对任一幂等矩阵 $B_i$，$\operatorname{im}(I-B_i)=\ker B_i$，故 $r(I-B_i)=n-r(B_i)\le n-r(A)$。利用恒等式
+\[
+ I-A=\sum_{i=1}^k B_1\cdots B_{i-1}(I-B_i)
+\]
+（空乘积为 $I$），由和的秩上界与乘积秩上界即得。原题乘积符号误识别为逗号，现恢复为有序乘积。
+\prob{4.5.11（2005，上海交通大学）}
+设 $A,B,C,D$ 为两两交换的 $n$ 阶矩阵，且 $AC+BD=I$，证明 $r(AB)=r(A)+r(B)-n$。
+\pf 恒等式说明 $\operatorname{im}A+\operatorname{im}B=P^n$。因 $A,B$ 交换，$\operatorname{im}(AB)\subseteq\operatorname{im}A\cap\operatorname{im}B$。反之，若 $x=Ay=Bz$，则
+\[
+ x=ACx+BDx=AB(Cz+Dy).
+\]
+故交空间恰为 $\operatorname{im}(AB)$，应用维数公式即得。
+\prob{4.5.12（2007，北京大学）}
+若 $AB=BA$，证明 $r(A+B)\le r(A)+r(B)-r(AB)$。
+\pf 交换性推出 $\operatorname{im}(AB)\subseteq\operatorname{im}A\cap\operatorname{im}B$；又 $\operatorname{im}(A+B)\subseteq\operatorname{im}A+\operatorname{im}B$，故
+\[
+ \begin{aligned}
+ r(A+B)&\le r(A)+r(B)-\dim(\operatorname{im}A\cap\operatorname{im}B)\\
+ &\le r(A)+r(B)-r(AB).
+ \end{aligned}
+\]
 
 \end{document}
