@@ -1,0 +1,369 @@
+\documentclass[lang=cn,scheme=chinese]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\title{高等代数方法选讲}
+\subtitle{原书学习整理稿}
+\author{原著：曹重光、张显、唐孝敏}
+\date{2026年11月27日}
+% 原件科学出版社2011年版；实际254页，印刷第1--247页。
+% 第1轮：PDF第8--32页（印刷第1--25页）的正文学习整理，例1.1--1.18。
+% PDF第32页下半至第36页的习题1（28题）尚未录入；下轮从第32页习题1开始。
+% 参考文献目录标为印刷第248页，上传件末页为247页，不补造。
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter*{整理说明}
+依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题经有理数矩阵运算核对；原书全部习题、答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
+
+\chapter{矩阵的初等变换方法}
+\section{基础知识（印刷第1--6页）}
+设 $F$ 为数域，$A\in F^{m\times n}$。三类初等变换为：某行（列）乘非零数；某行（列）的倍数加到另一行（列）；交换两行（列）。以下将第三类中的行加法记作 $R_i\leftarrow R_i+cR_j$，列变换类似。
+
+记 $E_{ij}$ 为矩阵单位，$i\ne j$，则相应初等矩阵为
+\[
+ T_{ij}(c)=I+cE_{ij},\quad D_i(a)=I+(a-1)E_{ii},\quad
+ P_{ij}=I-E_{ii}-E_{jj}+E_{ij}+E_{ji}.
+\]
+其中 $a\ne0$。左乘为行变换，右乘为列变换（$AT_{ij}(c)$ 将第 $i$ 列的 $c$ 倍加到第 $j$ 列）。
+\[
+ T_{ij}(c)^{-1}=T_{ij}(-c),\quad
+ D_i(a)^{-1}=D_i(a^{-1}),\quad P_{ij}^{-1}=P_{ij}.
+\]
+
+\paragraph{命题1.1（交换的分解）}
+在两个相关坐标上直接相乘：
+\[
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}
+ =
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-1&1\end{pmatrix}
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}-1&0\\0&1\end{pmatrix}.
+\]
+故交换可以由三次加法与一次倍乘实现。
+
+\paragraph{定理1.1（可逆矩阵分解）}
+每个 $A\in GL_n(F)$ 都可写成若干加法型初等矩阵与一个倍乘型初等矩阵的乘积。证明：若当前主元为零，则可把含非零元素的另一行加到主元行；用加法消去该列其余元素，并继续处理剩余方阵。由此可用加法变换将 $A$ 化为非零对角阵。对任意 $t\ne0$，
+\[
+ \begin{pmatrix}t&0\\0&t^{-1}\end{pmatrix}
+ =
+ \begin{pmatrix}1&t-1\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\1&1\end{pmatrix}
+ \begin{pmatrix}1&t^{-1}-1\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-t&1\end{pmatrix}.
+\]
+逐次在第 $i$ 与第 $n$ 个坐标上应用此式，可将非零对角阵化为 $\diag(1,\ldots,1,\det A)$。逆变换仍为初等变换，即得分解。$n=1$ 时结论直接成立。
+
+\paragraph{推论1.1}
+仅用行加法即可将可逆方阵化为 $\diag(1,\ldots,1,\det A)$。
+
+\subsection{阶梯形与矩阵的等价标准形}
+初等行变换给出行阶梯形；进一步消去主元上方元素并归一化，可得行最简形。再适当变换列，矩阵化为
+\[
+ J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}_{m\times n},
+ \qquad r=\rank A.
+\]
+因而存在 $P\in GL_m(F)$、$Q\in GL_n(F)$，使 $A=PJ_rQ$。初等变换保持秩，故 $r$ 唯一确定。
+
+若 $B=PA$，则对任意系数列 $x$，$Ax=0$ 当且仅当 $Bx=0$；因此行变换保持列向量组的全部线性关系。相应地，列变换保持行向量组的线性关系。对于增广矩阵，
+\[
+ (A\mid b)\longmapsto(PA\mid Pb)
+\]
+不改变方程组的解集（定理1.2）。
+
+\subsection{分块变换与合同变换}
+在分块尺寸相容时，
+\[
+ \begin{pmatrix}I&X\\0&I\end{pmatrix}
+ \binom AB=\binom{A+XB}{B},\qquad
+ \begin{pmatrix}I&0\\Y&I\end{pmatrix}
+ \binom AB=\binom A{YA+B}.
+\]
+分块交换矩阵及可逆块对角矩阵分别对应整块交换与可逆块倍乘。若 $X=(x_{ij})_{m\times n}$，则
+\[
+ \begin{pmatrix}I_m&X\\0&I_n\end{pmatrix}
+ =\prod_{i=1}^m\prod_{j=1}^n
+   (I_{m+n}+x_{ij}E_{i,m+j}).
+\]
+右端各非单位项的两两乘积为零，故乘积与顺序无关。
+对称矩阵的合同初等变换采用 $A\mapsto S^TAS$，即同步实施对应的行、列变换；它保持对称性及秩，而一般不保持特征值。
+
+\section{应用（印刷第6--25页）}
+\subsection{行列式}
+\paragraph{例1.1（分块行列式）}
+计算 $A=\begin{pmatrix}aI_n&bI_n\\bI_n&aI_n\end{pmatrix}$ 的行列式。按坐标对重新排列行与列（相同置换），得到 $n$ 个 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 的直和，因此
+\[
+ \det A=(a^2-b^2)^n.
+\]
+此法不需要 $a$ 或 $b$ 非零。
+
+\paragraph{例1.2（Cauchy行列式）}
+设 $x_i+y_j\ne0$，计算 $D_n=\det(1/(x_i+y_j))_{i,j=1}^n$。对 $j\ge2$ 作 $C_j\leftarrow C_j-C_1$，提取列因子 $y_1-y_j$ 及各行因子 $1/(x_i+y_1)$。所得第一列全为 $1$；再对 $i\ge2$ 作 $R_i\leftarrow R_i-R_1$，从第 $i$ 行提取 $x_1-x_i$，并从第 $j$ 列提取 $1/(x_1+y_j)$。沿第一列展开，余下为删去 $x_1,y_1$ 的同型行列式。因此
+\[
+ D_n=\frac{\prod_{i=2}^n(x_i-x_1)\prod_{j=2}^n(y_j-y_1)}
+ {\prod_{i=1}^n(x_i+y_1)\prod_{j=2}^n(x_1+y_j)}
+ D_{n-1}(x_2,\ldots,x_n;y_2,\ldots,y_n).
+\]
+结合一阶情形归纳得
+\[
+ \boxed{D_n=
+ \frac{\prod_{1\le i<j\le n}(x_j-x_i)(y_j-y_i)}
+ {\prod_{i,j=1}^n(x_i+y_j)}}.
+\]
+即使节点重复也成立；推导仅提取因子而不除以节点差。
+
+\paragraph{例1.3（行列式乘法）}
+若 $A$ 可逆，将 $A$ 仅用行加法化为 $\diag(1,\ldots,1,\det A)$；对 $AB$ 同样实施这些变换，得到行列式 $\det A\det B$。若 $A$ 奇异，则 $\rank AB\le\rank A<n$，两边均为零。故 $\det(AB)=\det A\det B$。
+
+\paragraph{例1.4（块三角行列式）}
+对相容分块、方阵 $A,C$，
+\[
+ \det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\det A\det C.
+\]
+直接用排列展开：非零项中下方各行必须选择右方列，于是上方各行必须选择左方列。两个排列的符号及乘积独立分解，故即使对角块奇异也成立。
+
+\paragraph{例1.5（Schur补）}
+若 $A$ 可逆，用块行加法消去 $C$：
+\[
+ \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}
+ \begin{pmatrix}A&B\\C&D\end{pmatrix}
+ =\begin{pmatrix}A&B\\0&D-CA^{-1}B\end{pmatrix}.
+\]
+左侧乘子行列式为 $1$，从而原行列式等于
+$\det A\det(D-CA^{-1}B)$。若 $D$ 可逆，类似地得到
+$\det D\det(A-BD^{-1}C)$。两式均不能在相应逆不存在时直接使用。
+
+\subsection{秩}
+\paragraph{例1.6（块三角阵的秩下界）}
+令 $M=\begin{pmatrix}A&C\\0&B\end{pmatrix}$。投影 $\operatorname{im} M$ 到下方坐标，其像是 $\operatorname{im}B$，核包含 $\operatorname{im}A\times\{0\}$。应用秩零度定理得
+\[
+ \rank M\ge \rank A+\rank B.
+\]
+
+\paragraph{例1.7（Frobenius秩不等式）}
+设 $A,B,C$ 尺寸相容。取 $W=\operatorname{im}B$、$U=\operatorname{im}(BC)\subset W$。由秩零度定理，
+\[
+ \rank(AB)-\rank(ABC)
+ =\dim W-\dim U-\dim(W\cap\ker A)+\dim(U\cap\ker A).
+\]
+因 $U\cap\ker A\subset W\cap\ker A$，有
+\[
+ \rank(ABC)\ge\rank(AB)+\rank(BC)-\rank B.
+\]
+这是原书分块初等变换证法的等价空间证法。
+
+\paragraph{例1.8（不同阶单位阵的秩差与行列式）}
+对 $A\in F^{m\times n}$，将
+$M=\begin{pmatrix}I_m&A\\A^T&I_n\end{pmatrix}$
+分别消去上方或下方非对角块，化成
+$\diag(I_m-AA^T,I_n)$ 或 $\diag(I_m,I_n-A^TA)$。
+两次化简只需块加法，故
+\[
+ \rank(I_m-AA^T)-\rank(I_n-A^TA)=m-n,
+ \qquad
+ \det(I_m-AA^T)=\det(I_n-A^TA).
+\]
+若 $A$ 为实矩阵，也可用奇异值分解核验：两边的非平凡因子均为 $1-\sigma_i^2$，多出的单位特征值不影响行列式。
+
+\subsection{求逆及向量组}
+\paragraph{例1.9（箭头形矩阵的逆）}
+原书矩阵除第 $i$ 行、第 $i$ 列外与单位阵一致，且 $a_{ii}=1$。将第 $i$ 个坐标移至末尾，写为
+\[
+ M=\begin{pmatrix}I_{n-1}&b\\a^T&1\end{pmatrix},
+ \qquad \Delta=1-a^Tb.
+\]
+块消元得 $\det M=\Delta$。故 $M$ 可逆当且仅当 $\Delta\ne0$，此时
+\[
+ M^{-1}=
+ \begin{pmatrix}
+ I_{n-1}+ba^T/\Delta&-b/\Delta\\
+ -a^T/\Delta&1/\Delta
+ \end{pmatrix}.
+\]
+最后将坐标置换还原。直接相乘可验证两个乘积均为单位阵。
+
+\paragraph{例1.10（极大无关组及表示）}
+原书五个向量按列组成
+\[
+ A=\begin{pmatrix}
+ 2&7&3&5&1\\1&3&1&2&1\\2&1&-3&-1&7\\
+ 3&5&-1&2&7\\-2&1&5&10&1
+ \end{pmatrix}.
+\]
+其行最简形为
+\[
+ \begin{pmatrix}
+ 1&0&-2&0&38/7\\0&1&1&0&-17/7\\
+ 0&0&0&1&10/7\\0&0&0&0&0\\0&0&0&0&0
+ \end{pmatrix}.
+\]
+故主元列 $1,2,4$ 构成原列向量组的极大无关组，且
+\[
+ \alpha_3=-2\alpha_1+\alpha_2,\qquad
+ \alpha_5=\frac{38}{7}\alpha_1-\frac{17}{7}\alpha_2+
+ \frac{10}{7}\alpha_4.
+\]
+
+\subsection{线性方程组}
+\paragraph{例1.11（四元非齐次方程组）}
+以例1.10的前四列为系数矩阵、第五列为常数列。由同一行最简形直接读出
+\[
+ x_1=\frac{38}{7}+2t,\quad x_2=-\frac{17}{7}-t,\quad
+ x_3=t,\quad x_4=\frac{10}{7},\qquad t\in F.
+\]
+一般地，$\rank A=\rank(A\mid b)$ 是 $Ax=b$ 有解的充要条件，有解时自由变量数为 $n-\rank A$。
+
+\paragraph{例1.12（双参数线性方程组）}
+在实数域讨论
+\[
+ \begin{cases}
+ x_1+x_2+x_3+x_4=1,\\
+ x_1+x_2+\lambda x_3-x_4=1,\\
+ x_1+\lambda x_2+x_3+\mu x_4=1,\\
+ \lambda x_1+x_2+x_3+x_4=\mu.
+ \end{cases}
+\]
+后三式分别减第一式，得
+\[
+ (\lambda-1)x_3=2x_4,\quad
+ (\lambda-1)x_2=-(\mu-1)x_4,\quad
+ (\lambda-1)x_1=\mu-1.
+\]
+当 $\lambda\ne1$ 且 $\mu-\lambda-2\ne0$ 时唯一解为
+\[
+ \begin{aligned}
+ x_1&=\frac{\mu-1}{\lambda-1},\\
+ x_2&=-\frac{(\mu-1)(\mu-\lambda)}
+ {(\lambda-1)(\mu-\lambda-2)},\\
+ x_3&=\frac{2(\mu-\lambda)}
+ {(\lambda-1)(\mu-\lambda-2)},\qquad
+ x_4=\frac{\mu-\lambda}{\mu-\lambda-2}.
+ \end{aligned}
+\]
+若 $\lambda\ne1$ 且 $\mu-\lambda-2=0$，消元后矛盾；若 $\lambda=1$ 但 $\mu\ne1$，末式矛盾。若 $\lambda=\mu=1$，则 $x_4=0$，$x_1=1-x_2-x_3$，其中 $x_2,x_3$ 任意。
+
+\paragraph{例1.13（由等价标准形求基础解系）}
+若 $A=PJ_rQ$，则 $\ker A=Q^{-1}\ker J_r$。所以 $Q^{-1}$ 的后 $n-r$ 列构成一组基础解系。通过增广矩阵 $\binom A{I_n}$ 实施列变换（上部允许行变换），可以同步取得 $Q^{-1}$。
+原书数值例为
+\[
+ A=\begin{pmatrix}
+ 1&-2&3&-1&1\\2&-3&2&-2&1\\
+ 3&-4&1&-3&1\\-2&2&2&2&0
+ \end{pmatrix}.
+\]
+行最简形的非零行是 $(1,0,-5,-1,-1)$ 与
+$(0,1,-4,0,-1)$，故基础解系为
+\[
+ (5,4,1,0,0)^T,\quad (1,0,0,1,0)^T,\quad(1,1,0,0,1)^T.
+\]
+三个向量代入均为零，并由末三个坐标的单位矩阵判定线性无关。
+
+\subsection{矩阵方程}
+\paragraph{例1.14（求解 $AXA=A$）}
+设 $A=PJ_rQ\in F^{m\times n}$，未知量 $X\in F^{n\times m}$。令
+$Y=QXP=\begin{pmatrix}Y_{11}&Y_{12}\\Y_{21}&Y_{22}\end{pmatrix}$，
+其中 $Y_{11}$ 为 $r$ 阶方阵。等式化为 $J_rYJ_r=J_r$，恰等价于 $Y_{11}=I_r$。全部解为
+\[
+ X=Q^{-1}\begin{pmatrix}I_r&Y_{12}\\Y_{21}&Y_{22}\end{pmatrix}P^{-1},
+\]
+其余三块任意。秩为零时按空块约定，任意 $X$ 均为解。
+为同步取得 $P^{-1},Q^{-1}$，可对
+$\begin{pmatrix}A&I_m\\I_n&0\end{pmatrix}$
+的前 $m$ 行和前 $n$ 列分别实施初等变换。
+
+\paragraph{例1.15（求解 $AX=B$）}
+设 $A=PJ_rQ$，$B\in F^{m\times s}$。分块写
+\[
+ P^{-1}B=\binom CD,\qquad QX=\binom{X_1}{X_2},
+\]
+其中 $C,X_1$ 有 $r$ 行。方程等价于 $X_1=C,\ D=0$。
+因而有解的充要条件为 $D=0$（等价于
+$\rank(A\mid B)=\rank A$），全部解为
+\[
+ X=Q^{-1}\binom C{X_2},\qquad X_2\in F^{(n-r)\times s}.
+\]
+若只需判定可解性，对 $(A\mid B)$ 消元即可，无须求两个逆矩阵。
+
+\subsection{子空间的和与交}
+对 $U=\Span\{\alpha_i\}$、$V=\Span\{\beta_j\}$，先从两组向量各取一组基，记为列矩阵 $A,B$。$U+V$ 的基可取自 $(A\mid B)$ 的主元列。求交时解
+\[
+ (A\mid -B)\binom xy=0.
+\]
+把此齐次方程组的一组基础解 $(x_k^T,y_k^T)^T$ 映到 $Ax_k=By_k$，得到交空间的一组基：映射满射，而 $A,B$ 列满秩保证其单射。
+
+\paragraph{例1.16（五维向量空间中的和与交）}
+原书六个列向量组成
+\[
+ (A\mid B)=\begin{pmatrix}
+ 1&2&1&-3&1&2\\2&3&3&-5&2&7\\
+ 0&3&-1&1&1&-10\\-1&-2&-3&-1&0&0\\
+ 0&-2&2&2&2&7
+ \end{pmatrix}.
+\]
+前后三列各线性无关，合并矩阵秩为 $4$，其主元列是 $1,2,3,5$。因此 $U+V$ 的一组基为 $\alpha_1,\alpha_2,\alpha_3,\beta_2$。又
+\[
+ \begin{aligned}
+ \beta_1&=-7\alpha_1+\alpha_2+2\alpha_3,\\
+ \beta_2-2\beta_3&=-\frac{39}{2}\alpha_1+
+ \frac{15}{2}\alpha_2+\frac32\alpha_3.
+ \end{aligned}
+\]
+两向量在 $U\cap V$ 中，因 $\beta_1,\beta_2,\beta_3$ 无关而彼此无关；交空间维数为 $3+3-4=2$，所以它们正是一组基。
+
+\subsection{对称矩阵的合同对角化}
+在特征不为 $2$ 的数域，若对称矩阵非零却没有非零对角元，可将含非零非对角元的两个坐标相加，构造非零对角元。用该主元同时消去对应的行列，再在剩余块上归纳。对增广矩阵
+$\binom A{I_n}$，同步记录列变换矩阵 $C$，即
+\[
+ \begin{pmatrix}C^T&0\\0&I_n\end{pmatrix}
+ \binom A{I_n}C=\binom{C^TAC}{C}.
+\]
+这给出对角化所需的可逆矩阵，而不是相似变换矩阵。
+
+\paragraph{例1.17（具体合同变换）}
+设
+\[
+ A=\begin{pmatrix}
+ 0&1/2&-2&1\\1/2&0&3&0\\-2&3&0&1\\1&0&1&0
+ \end{pmatrix}.
+\]
+取
+\[
+ C=\begin{pmatrix}
+ 1&-1/2&-6&-5/4\\
+ 1&1/2&4&-7/6\\
+ 0&0&1&5/24\\0&0&0&1
+ \end{pmatrix}.
+\]
+有 $\det C=1$，经精确矩阵乘积验证，
+\[
+ C^TAC=\diag(1,-1/4,24,-25/24).
+\]
+实数域上的惯性指数为 $(2,2)$。原书另指出，反对称矩阵可合同化成若干
+$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 与零块的直和：选取一个非零配对，缩放成 $1$，消去其与剩余坐标的配对并归纳即可。
+
+\subsection{生成子空间的标准正交基}
+设实矩阵 $A$ 列满秩，则 Gram 矩阵 $G=A^TA$ 正定。选择可逆矩阵 $P$ 使 $P^TGP=I$，有 $(AP)^T(AP)=I$，故 $AP$ 的列给出原生成子空间的标准正交基。
+可在 $\binom{A^TA}{A}$ 上同步作合同变换与列变换，实现
+\[
+ \begin{pmatrix}P^T&0\\0&I\end{pmatrix}
+ \binom{A^TA}{A}P=\binom I{AP}.
+\]
+
+\paragraph{例1.18（具体正交化）}
+设 $\alpha_1=(1,1,0,0)^T$、$\alpha_2=(1,0,1,0)^T$、
+$\alpha_3=(1,0,0,-1)^T$。其 Gram 矩阵为
+\[
+ G=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}.
+\]
+取第一列并归一化，从第二列减去其在第一列上的投影；再从第三列减去在前两列上的投影，归一化后得到
+\[
+ q_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\\0\\0\end{pmatrix},
+ \quad q_2=\frac1{\sqrt6}\begin{pmatrix}1\\-1\\2\\0\end{pmatrix},
+ \quad q_3=\frac1{2\sqrt3}\begin{pmatrix}1\\-1\\-1\\-3\end{pmatrix}.
+\]
+三向量分别与原向量组生成空间相同，且 $Q^TQ=I_3$，其中 $Q=(q_1,q_2,q_3)$。这也可由上述 Gram 矩阵合同方法求得。
+
+% 续录断点：原书印刷第25页下半的习题1（PDF第32页），共28题。
+\end{document}
