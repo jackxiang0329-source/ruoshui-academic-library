@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.310（Siegel与Seesaw共同见证精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.311（共同整模与归一化接口核查）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -539,31 +539,12 @@ $p^{-\beta_p}B_\mu^\Psi\phi$ 整。
 满足 $v_p(q_A)=-\beta_p$，故局部正规化正确，
 且 $\log q_A=-\sum_p\beta_p\log p$。
 这对应 \texttt{short\_forms} 的 floor/ceil 转换。
-局部子模的构造分四类：水平素数 $N$ 的 Fourier 算子；
-满标记情形的 Hecke 算子像与 $p^{j_p}$ 倍子模之和；
-小非分裂素数的碰撞和界；其余素数的直接整性。
-在满标记情形，两个子模分别由
-\texttt{gaugeLe\_Bmu\_of\_isMarked}、
-\texttt{gaugeLe\_pow\_jetCeil\_smul} 进入同一个整模，
-故其和也进入；指数由
-\texttt{hasType\_prod\_markOperator\_pow} 控制。
-不能从逐列除性推出任意独立族的公共指数；
-源 \texttt{IndexDvd.sup} 消费统一子模后才给
-$|t|\dim(\mathrm{Column})e_p\log p$，
-再用 \texttt{sum\_allowedLoss\_mul\_log\_le} 求和。
-上述量词及正规化闭合，标记移动、局部 jet 除性和指数
-组合定理的实际构造尚待验收。
-
-\texttt{seesaw} 的常数是先于所有扭曲选出的
-$c\in\mathbb C^\times$；各扭曲才选择 $\Psi$。
-\texttt{exists\_stage\_cut} 以有限陪集支撑和
-覆盖重数整除导子幂保证导子外无新分母。
-\texttt{exists\_isAdmissibleComb\_unfolding}
-逐层将积分转成有限加权和，系数为覆盖重数的倒数；
-空扭曲还有实大小控制。末层配对及 invariant 数据
-给同一个 $c$ 与所有分歧列上的恒等式。
-这里仅核读真实构造路线，不以一般 seesaw 名称
-直接替代有统一常数及分母的特殊版本。
+四类局部子模的构造与整性见第\ref{core:local-divisible}节；
+\texttt{IndexDvd.sup} 消费公共子模（非逐列独立选择），
+给 $|t|\dim(\mathrm{Column})e_p\log p$，再按素数求和。
+共同 seesaw 常数、导子外分母及空扭曲预算统一见
+第\ref{core:seesaw-cut}、\ref{core:seesaw-common}节。
+实际标记移动、jet、指数合成及 theta 展开仍须验收。
 
 \subsection{近满秩张成的势函数证明} % 原v0.258
 \begin{lemma}[少量平移]\label{core:compact-few}
@@ -1919,9 +1900,10 @@ served 取 $\mathcal S=Y^m\mathcal A+p^J\mathcal A$，
 unserved 取全模，$m\mathrm{collisionSum}\le e_p$，指数0、同 gauge 界。
 普通非 $N$ 素数 $g_p=\mathrm{allowedLoss}=0$，$\beta\le0$，由 \texttt{gaugeLe\_one}；
 $p=d$ 由源 $d<x_1,\chi_K(d)=0$ 排除普通分支。
-$N$ 处单独消费第\ref{core:level-N}节的 Fourier 整模及 gauge。
-共同子模先于 $\vartheta,\Psi$ 选择；对所有 good datum、
-$p$ 素于 $\vartheta.\mathrm{levelNorm}$、$\phi\in\mathcal S\cap\mathrm{ramifiedColumns}$ 成立。
+$N$ 处由第\ref{core:level-N}节同时给指数与 gauge 预算，
+三种非 $N$ 分支及 $N$ 分支均先于 $\vartheta,\Psi$ 选共同子模；
+对所有 good datum、$p$ 素于 $\vartheta.\mathrm{levelNorm}$、
+$\phi\in\mathcal S\cap\mathrm{ramifiedColumns}$ 成立。
 实际 raising、球形性、低列与 jet 输入仍须独立验收。
 
 \subsection{正指数与零指数的 couplingCount 估计} % 原v0.271
@@ -2872,15 +2854,15 @@ $W=\sum_zc_z$、$\alpha=(t\bar t-N^2)/N$ 全正。
 第\ref{core:step-func}节取 $\Phi\le f$ 支配各点权，
 $\Phi_0=\Phi(\mathrm{tailVector}(\pi,t,y_T))1_{\text{水平外整}}$。
 实际列水平不变及紧支撑来自轨道不变及坐标变换。
-$W=0$ 平凡，否则第\ref{core:siegel-one}节的非零 class sum
-及源可积性给 $F_\alpha\in L^1$。
-$r_*=(1+b^{-6})/(1+2^{-n})>1$。
-截断指示趋1、末坐标偏移字符趋1，均由 $|F_\alpha|$ 支配，
+$W=0$ 平凡；否则源非零积分给 $F_\alpha\in L^1$。
+$r_*=(1+b^{-6})/(1+2^{-n})>1$（源数据预算）。
+置 $b_T(\tau)=\tau\bar\tau/N-N-\alpha_T$，$b_T(t_T)=0$；
+$1_{C_M}(z)\psi_f(-z\iota_T b_T(\tau)/2)F_\alpha(z)$
+在 $(M,\tau)\to(0,t_T)$（有限 adelic 拓扑）由 $|F_\alpha|$ 支配并趋 $F_\alpha$。
 故共同邻域内截断积分模乘 $r_*$ 及单向量常数严格大于 $W$。
-先取所有充分小含0紧开 $L$；固定 $L$ 后，任取
-$c>\int_{\{h(z,e)-t\in L\}}\Phi(e)d\delta_{-N}$，
-再取充分可整除的正整数 $M$，使其有限 adelic 像同时在截断与 slab 所需零邻域，
-非仅要求通常实数大小。共同局部常值使 $\tau\in t+L$ 时测试函数一致。
+先取任意充分小紧开 $L$（空集平凡），由共同局部常值使 $\tau\in t_T+L$ 时测试函数一致；
+固定 $L$ 后任取 $c>\int_{\{h(z,e)-t\in L\}}\Phi(e)d\delta_{-N}$，
+再选正整数 $M$ 在截断与 slab 所需零邻域（沿整除方向而非实数趋大）。
 式\eqref{core:codifferent}、\eqref{core:off-mass} 与 slab 界消共同体积，
 得 $V^k\zeta_{\mathcal O}(\mu_0)\mathrm{md}(\pi)c$；对严格 $c$ 取下确界。
 
@@ -2966,7 +2948,7 @@ $\prod_\tau R^{6(n+\mathrm{boxes}_\tau)}\le R^{6M}$。
 源 \texttt{IntegralAsCosetSum.exists\_cut\_coverMultiplicity\_dvd}：
 $G$ 有限 adelic 群、$S$ Bessel 子群、$J\le A\le B$、$J,A$ 紧开，
 $D_0\subset B$ 紧、$W\subset SD_0$。
-每 $x\in D_0$ 有 $j$ 使 $(xux^{-1})^{q^j}\in A$ 对所有 $u\in J$。
+$q\ge1$ 为导子预算；每 $x\in D_0$ 有 $j$ 使 $(xux^{-1})^{q^j}\in A$ 对所有 $u\in J$。
 $H=S\cap A$，从 $D_0$ 的有限 $G/J$ 像逐相交 $S$ 轨道选一代表 $C_0$，
 取 $T=HC_0$（紧集 $AD_0$ 的离散像有限）。
 $m_T(t)=\#\{rH:r^{-1}t\in T\}$ 在轨道上恒定；
@@ -3072,8 +3054,9 @@ $\rho_{j+1}(b)L_j[f(\bar b\,\cdot\,\bar a)]\rho_j(a)=L_j[f]$
 （横线为剩余约化）及
 $\rho_{j+1}(u)L_j[e_{\rm row}]=\gamma_jL_j[b_e]\rho_j(u)$；
 须消费 Weil 名字实现、整单位行列式字符平凡与实际 $\gamma_j$。
-分歧列 $\phi=(1-\rho_j(x_w))\phi_w$ 对每处有局部标量差分，
-共轭侧 inverse transpose；不变测试函数杀 $\phi$。
+源 ramified：每 $w\in P$ 各有整单位标量 $x_w$（其余处约化为1）
+及 $\phi_w$ 使 $\phi=(1-\rho_j(x_w))\phi_w$；
+共轭侧 inverse transpose；在该标量下不变的测试函数杀 $\phi$。
 因此末坐标有零分量的项消失，按 $k_y$ 分组得
 \[
  \rho_{j+1}(u)L_j[c_e]\phi
@@ -3083,7 +3066,8 @@ $\rho_{j+1}(u)L_j[e_{\rm row}]=\gamma_jL_j[b_e]\rho_j(u)$；
 链保持分歧；递推移动 $\mathscr F_j$ 给因子 $\prod_{l<j}\gamma_l$。
 第 $i$ 对中零向量分量项消失，其余逐域延拓为基，
 用可逆矩阵移到 $e$，中间矩阵与逆相消，各项相同。
-中间秩 $r_i$ 的项数 $o_i=\prod_{w\in P}(N^{r_i}-1)$ 为 $N$ 进单位。
+中间秩 $r_i=|X(2i+1)\oplus\mathrm{Unit}|\ge1$；
+每处非零向量数给 $o_i=\prod_{w\in P}(N^{r_i}-1)$，为 $N$ 进单位。
 \texttt{compUpTo\_pairs\_eq\_smul} 给 $q$ 对的标量
 $\prod_{i<q}(d_i o_i\prod_{l<2i+2}\gamma_l)$ 乘
 $B_{2q-1}\cdots B_0\mathscr F_0^q\phi$；
@@ -3112,8 +3096,10 @@ $\operatorname{IndexDvd}(\mathcal A(D_0d_B),\mathcal A(D_0),N^{T_{\rm last}})$�
  (\mathscr F_0^{\varrho+1})^{-1}\mathcal A(D_0),N^{(\varrho+2)T_{\rm last}}\bigr).
 \]
 $(\varrho+2)fa/r\le4mfb$，故 $e_N\le4mfb\,d$。
-固定 $N$ 进嵌入后子模先于扭曲、good datum；
-不把非离散估值环的商基数当作指数。
+固定 $N$ 进嵌入，记 $\mathcal S_N=(\mathscr F_0^{\varrho+1})^{-1}\mathcal A(D_0)$。
+按 \texttt{ModuleIndex.IndexDvd}，对任意有限族 $\phi_k\in\mathcal A(1)$，
+存在整系数方阵 $U$，$\det U\mid N^{e_N}$ 且 $\sum_k U_{ik}\phi_k\in\mathcal S_N$；
+不是非离散赋值环的商基数，也不要求原像子模预先包含于 $\mathcal A(1)$。
 
 源 \texttt{ConjugatesOfJets.mem\_raises\_of\_jet\_bound}
 以 jetMatrix gauge、有理变换、等变性及标准 Weil 数据转入加权 jet entries。
@@ -3130,8 +3116,13 @@ $L=\mathrm{boxes}(\kappa,|X_{j+1}|)$，$c$ 为 jetScale、$P.d$ 为 CM 参数。
 $\mathrm{GaugeLe}(1,N^{3mfb},B_\mu^\Psi\phi)$。
 消费 \texttt{GaugeLe.restrictToY\_of\_diag}、
 \texttt{IsGoodDatum.chain\_at\_N} 与导子素于 $N$。
-整数 $\beta\le-3mfb$ 时 $N^{-\beta}$ 后 gauge 至多1；
-第\ref{core:local-divisible}节的 $p=N$ 分支须核对 allowedLoss 覆盖两预算及 ceiling。
+源 \texttt{SizeEstimates.allowedLoss} 在 $p=N$（非 nonsplit）为 $4mfb$、有效 gain 为0。
+\texttt{LocalStatement.exists\_indexDvd\_Bmu\_divisible} 的前件
+$\beta<-4mfb+1$ 与源 $mfb\ge1$ 给 $\beta<-4mfb+1\le-3mfb$；
+因 $|N|_N=N^{-1}$，乘 $N^{-\beta}$ 后 gauge $\le N^{\beta+3mfb}\le1$。
+同时 $e_N\le4mfb\,d$；两预算分别满足同一 allowedLoss，而非相加。
+取 $\beta=\lceil-4mfb\rceil$ 亦满足严格前件。
+子模 $\mathcal S_N$ 先于所有扭曲、good datum，适用于其中的分歧列及导子素于 $N$ 的扭曲。
 实际 Weil 名字、标准 jet 格子及字符估值仍待验收。
 
 \section{高度比较：公共行列式与余体积下界}\label{core:block-height}
