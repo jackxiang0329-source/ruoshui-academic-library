@@ -2007,6 +2007,192 @@ $\operatorname{diag}(1,\begin{pmatrix}0&-1\\1&2\end{pmatrix})$。
 \end{center}
 第10题的 $\rho_j$ 为 $x^3+30x-8$ 的三个复根，互异（与导数互素）。原 MD 所读数值确实产生该多项式，不为了得到简单整数根而擅改数据。第14题由循环向量 $e_1$ 的轨道为一组基得到最小多项式 $x^n-1$，在特征零下无重根。
 上述数值矩阵的不变因子及块长经 SymPy 精确核验；习题1六组与习题2四组 Smith 对角元已首一化。该核验不代替原扫描页对照。
-% 下一断点：第二分卷第6752行，第九章 欧几里得空间；第一分卷前284行及历史存疑项待补核。
+
+% 第二分卷6752--7974行，第三分卷1--597行：第九章。
+\chapter{欧几里得空间}
+\section{定义与基本性质}
+\noindent\textbf{定义1.} 实线性空间 $V$ 上的内积是实值二元函数，满足对称性、第一变量的线性性和正定性：
+\[
+(u,v)=(v,u),\quad (au+bv,w)=a(u,w)+b(v,w),\quad
+(u,u)\ge0,\quad (u,u)=0\Longleftrightarrow u=0.
+\]
+于是第二变量也线性。配以内积的实线性空间称欧氏空间。
+例1：$\mathbb R^n$ 中 $(X,Y)=X^{\mathsf T}Y$；例2：$a<b$ 时，$C[a,b]$ 中 $(f,g)=\int_a^b f(t)g(t)\,\mathrm dt$。连续非负函数积分为零必恒为零，故第二例正定。
+\par\noindent\textbf{定义2.} $\|u\|=\sqrt{(u,u)}$ 为长度。由正定性知 $\|u\|=0$ 等价于 $u=0$，且 $\|ku\|=|k|\|u\|$。
+\par\noindent\textbf{Cauchy--Bunyakovsky不等式.}
+$|(u,v)|\le\|u\|\|v\|$，等号当且仅当 $u,v$ 线性相关。
+若 $v=0$ 显然；否则令 $w=u-(u,v)v/(v,v)$，则 $(w,v)=0$，故
+$\|w\|^2=\|u\|^2-(u,v)^2/\|v\|^2\ge0$，等号条件也随之得到。
+由此
+$\|u+v\|^2\le(\|u\|+\|v\|)^2$，即三角不等式。
+\par\noindent\textbf{定义3、4.} 非零向量的夹角为
+$\arccos((u,v)/(\|u\|\|v\|))$，取值于 $[0,\pi]$。当 $(u,v)=0$ 时称正交，记 $u\perp v$，零向量与一切向量正交。正交时 $\|u+v\|^2=\|u\|^2+\|v\|^2$。
+有限维空间取基 $\varepsilon_i$，度量矩阵 $G=((\varepsilon_i,\varepsilon_j))$ 实对称正定。列坐标 $X,Y$ 满足 $(u,v)=X^{\mathsf T}GY$；换基 $\eta=\varepsilon T$ 后 $G'=T^{\mathsf T}GT$。反之任意实对称正定 $G$ 都定义内积。
+
+\section{标准正交基}
+\noindent\textbf{定义5、6.} 两两正交的非零向量组称正交向量组；它必无关，因为线性关系与其中每个向量作内积即得该系数为零。$n$ 维空间中的 $n$ 个正交非零向量为正交基，全部长度为1时为标准正交基。
+在标准正交基 $\eta_i$ 下，$u=\sum_i(u,\eta_i)\eta_i$，内积为坐标逐项乘积之和，长度平方为坐标平方和。
+\par\noindent\textbf{定理1、2.} 任意正交向量组可扩充为正交基；任意无关向量组 $\alpha_1,\ldots,\alpha_r$ 可通过施密特（Gram--Schmidt）正交化得到标准正交组 $\eta_i$，且前 $j$ 个向量的生成空间保持不变。
+\[
+\beta_j=\alpha_j-\sum_{i<j}\frac{(\alpha_j,\beta_i)}{(\beta_i,\beta_i)}\beta_i,
+\qquad \eta_j=\frac{\beta_j}{\|\beta_j\|}.
+\]
+归纳可知 $\beta_j$ 与此前各 $\beta_i$ 正交；若 $\beta_j=0$，则 $\alpha_j$ 属于此前向量的生成空间，与无关性矛盾。将原无关组扩充为基再执行算法，即得定理1。
+\par\noindent\textbf{例.} 对原书向量 $(1,1,0,0),(1,0,1,0),(-1,0,0,1),(1,-1,-1,1)$，依次正交化及单位化得到
+\[
+\begin{aligned}
+\eta_1&=(1,1,0,0)/\sqrt2,\\
+\eta_2&=(1,-1,2,0)/\sqrt6,\\
+\eta_3&=(-1,1,1,3)/\sqrt{12},\\
+\eta_4&=(1,-1,-1,1)/2.
+\end{aligned}
+\]
+\par\noindent\textbf{定义7.} 实方阵 $Q$ 若 $Q^{\mathsf T}Q=E$，称正交矩阵。等价于 $Q^{-1}=Q^{\mathsf T}$，亦等价于各列（各行）组成标准正交基。两组标准正交基的过渡矩阵正交，反之亦然。
+
+\section{同构}
+\noindent\textbf{定义8.} 欧氏空间同构是保持内积的线性双射。
+\par\noindent\textbf{定理3.} 有限维欧氏空间同构当且仅当维数相同。必要性来自线性同构；充分性由将一组标准正交基对应到另一组标准正交基得到。因此每个 $n$ 维欧氏空间同构于通常内积下的 $\mathbb R^n$。
+
+\section{正交变换}
+\noindent\textbf{定义9、定理4.} 欧氏空间的线性变换 $T$ 正交是指 $(Tu,Tv)=(u,v)$。在有限维空间，下列条件等价：保持内积；保持长度；将一组标准正交基映成标准正交基；其在标准正交基下的矩阵正交。
+保持内积显然保持长度；反向由极化公式
+$2(u,v)=\|u+v\|^2-\|u\|^2-\|v\|^2$
+推出。基像的度量矩阵为 $Q^{\mathsf T}Q$，故其余等价关系成立。
+正交变换可逆，乘积与逆仍正交；行列式为 $\pm1$。行列式为1的称第一类（旋转），为 $-1$ 的称第二类。平面上第一类矩阵为
+$\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$，
+第二类为
+$\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$，可从第一列的单位长度及第二列正交直接推出。镜面反射 $v\mapsto v-2(v,\eta)\eta$（$\|\eta\|=1$）属于第二类。
+
+\section{子空间}
+\noindent\textbf{定义10、定理5.} 若子空间 $U,W$ 中任意向量互相正交，记 $U\perp W$。两两正交的若干子空间之和为直和：若 $\sum_i u_i=0$，则 $\sum_i\|u_i\|^2=0$，故各 $u_i=0$。
+\par\noindent\textbf{定义11、定理6.} 有限维欧氏空间中每个子空间 $W$ 有唯一正交补
+$W^\perp=\{v:(v,w)=0,\ \forall w\in W\}$，且 $V=W\oplus W^\perp$。
+取 $W$ 的标准正交基扩充成 $V$ 的标准正交基，新增向量张成所求补空间；与 $W$ 正交的向量恰在此空间，故唯一。特别地 $\dim W^\perp=\dim V-\dim W$，$(W^\perp)^\perp=W$。分解 $v=w+w'$ 中 $w$ 称 $v$ 在 $W$ 上的内射影（正交投影）。
+
+\section{实对称矩阵的标准形}
+\noindent\textbf{引理1--4.} 实对称矩阵 $A$ 的特征值全为实数：对复特征向量 $X\ne0$，$\lambda=X^*AX/(X^*X)$ 为实数，其中 $X^*=\bar X^{\mathsf T}$。
+定义对称变换为满足 $(Tu,v)=(u,Tv)$ 的线性变换，其在标准正交基下的矩阵对称，反之亦然。若 $W$ 为对称变换不变子空间，则 $W^\perp$ 也不变，因为对 $u\in W^\perp,w\in W$ 有 $(Tu,w)=(u,Tw)=0$。不同特征值的特征向量正交，由 $(\lambda-\mu)(u,v)=0$ 得到。
+\par\noindent\textbf{定理7（实谱定理）.} 实对称矩阵存在正交阵 $Q$ 使 $Q^{\mathsf T}AQ$ 为对角阵。
+\begin{proof}
+对维数归纳。非零维空间中由代数基本定理和引理1存在实特征值，取相应单位实特征向量。其生成的一维空间的正交补仍不变，限制仍对称。由归纳假设在补空间取标准正交特征基，合并即得。零维情形为空基。
+\end{proof}
+求法：按特征值逐个求特征子空间的基，在每个特征子空间内正交化及单位化，将所有所得向量按列组成 $Q$。
+\par\noindent\textbf{例.} 对
+\[
+A=\begin{pmatrix}0&1&1&-1\\1&0&-1&1\\1&-1&0&1\\-1&1&1&0\end{pmatrix}
+\]
+有 $\chi_A=(\lambda-1)^3(\lambda+3)$。上文施密特例的四个 $\eta_i$ 分别对应特征值 $1,1,1,-3$，故 $Q=(\eta_1^{\mathsf T},\eta_2^{\mathsf T},\eta_3^{\mathsf T},\eta_4^{\mathsf T})$ 满足 $Q^{\mathsf T}AQ=\operatorname{diag}(1,1,1,-3)$。原 MD 将 $Q$ 末行末列写为 $-1/2$，且对角化结果有多余非对角元，均按特征向量与乘积修正。若 $\det Q=-1$，将任一列变号即可令行列式为1而保持对角化结果。
+\par\noindent\textbf{定理8.} 实二次型 $X^{\mathsf T}AX$ 可经正交替换 $X=QY$ 化成 $\sum_i\lambda_i y_i^2$，其中 $\lambda_i$ 为 $A$ 全部特征值（计重数）。
+二次曲面 $X^{\mathsf T}AX+2B^{\mathsf T}X+d=0$ 通过正交替换消去交叉项，令 $b'=Q^{\mathsf T}B$，再对每个 $\lambda_i\ne0$ 作平移 $y_i=z_i-b'_i/\lambda_i$，得
+\[
+\sum_{\lambda_i\ne0}\lambda_i z_i^2+
+2\sum_{\lambda_i=0}b'_i y_i+
+d-\sum_{\lambda_i\ne0}\frac{(b'_i)^2}{\lambda_i}=0.
+\]
+零特征值对应方向的线性项须另行处理，不作零分母除法。
+
+\section{向量到子空间的距离与最小二乘法}
+\noindent\textbf{定义13.} $d(u,v)=\|u-v\|$，满足非负性、对称性和三角不等式。设 $p$ 是 $b$ 在有限维子空间 $W$ 上的正交投影，则任意 $w\in W$ 满足
+$\|b-w\|^2=\|b-p\|^2+\|p-w\|^2$，故 $p$ 是唯一最近点。
+对实矩阵 $A$ 和列向量 $b$，最小二乘解是使 $\|Ax-b\|^2$ 最小的 $x$。取 $W=\operatorname{im}A$，条件等价于 $b-Ax\perp W$，即正规方程
+\[
+A^{\mathsf T}Ax=A^{\mathsf T}b.
+\]
+原 MD 误识为不等式，已更正。正规方程总有解，因为 $b$ 在 $W$ 上的投影属于 $W$；解唯一当且仅当 $A$ 列满秩，此时 $x=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b$。一般所有解相差一个 $\ker A$ 中向量。
+\par\noindent\textbf{例.} 从原 MD 的展开方程恢复材料废品率数据（外链表图未取得）：
+\[
+\begin{array}{c|rrrrrrr}
+x&3.6&3.7&3.8&3.9&4.0&4.1&4.2\\
+y&1.00&0.90&0.90&0.81&0.60&0.56&0.35
+\end{array}
+\]
+拟合 $y=ax+b$，正规方程为
+\[
+\begin{pmatrix}106.75&27.3\\27.3&7\end{pmatrix}
+\binom ab=\binom{19.675}{5.12}.
+\]
+由精确求和得到 $a=-1.05$，$b=4.826428\ldots$（待复算以有理数结果为准），三位有效数字的截距应由精确结果舍入，而不应以已经舍入的斜率回代。原 MD 的 $b=4.81$ 待核。
+
+\section{酉空间介绍}
+\noindent\textbf{定义14.} 复线性空间内积满足
+\[
+(u,v)=\overline{(v,u)},\qquad
+(au+bw,v)=a(u,v)+b(w,v),\qquad
+(u,u)>0\ (u\ne0).
+\]
+于是第二变量共轭线性，$(0,0)=0$。这称为酉空间。本书用第一变量线性的约定；$\mathbb C^n$ 中 $(X,Y)=X^{\mathsf T}\bar Y$。原 MD 共轭横线缺失，已修复。
+长度、正交、施密特公式和 Cauchy--Bunyakovsky 不等式（取内积的模）均成立，其证明与实情形相同但须保留共轭。标准正交基之间的过渡矩阵 $U$ 满足 $U^*U=E$，其中 $U^*=\bar U^{\mathsf T}$，称酉矩阵，$|\det U|=1$。
+保持内积的线性变换称酉变换，在标准正交基下由酉矩阵表示。若 $A^*=A$，称埃尔米特（Hermite）矩阵，对应变换为 $X\mapsto AX$（原 MD 夹杂多余因子），满足 $(AX,Y)=(X,AY)$。
+有限维酉空间仍有正交补直和分解。埃尔米特矩阵特征值为实数，不同特征值的特征向量正交；用实谱定理相同的归纳法可得酉矩阵 $U$ 使 $U^*AU$ 对角化。对于本书形式的埃尔米特二次型 $X^{\mathsf T}A\bar X$，若 $U^*AU=D$，取 $X=\bar UY$，便得 $\sum_i d_i|y_i|^2$；若使用通常的 $X^*AX$ 记法，则取 $X=UY$。两种约定不得混用。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+\begin{enumerate}
+\item 实对称正定阵 $A$ 定义内积 $(u,v)=uAv^{\mathsf T}$（行向量）。证明构成欧氏空间，求标准单位基下度量矩阵并写出 Cauchy--Bunyakovsky 不等式。原 MD 最后一个单位向量末分量误为0，应为1。
+\item 求以下向量夹角：$(2,1,3,2),(1,2,-2,1)$；$(1,2,2,3),(3,1,5,1)$；$(1,1,1,2),(3,1,-1,0)$。
+\item 证明距离的三角不等式。
+\item 求与 $(1,1,-1,1),(1,-1,-1,1),(2,1,1,3)$ 均正交的单位向量。
+\item 若 $\alpha_i$ 为基且 $(\gamma,\alpha_i)=0$ 对全部 $i$ 成立，证明 $\gamma=0$；若对一切 $\alpha$ 有 $(\gamma_1,\alpha)=(\gamma_2,\alpha)$，证明 $\gamma_1=\gamma_2$。
+\item 在三维标准正交基下证明坐标 $(2,2,-1)/3,(2,-1,2)/3,(1,-2,-2)/3$ 构成标准正交基。
+\item 在五维标准正交基下求 $(1,0,0,0,1),(1,-1,0,1,0),(2,1,1,0,0)$ 生成空间的标准正交基。
+\item 求系数矩阵 $\begin{pmatrix}2&1&-1&1&-3\\1&1&-1&0&1\end{pmatrix}$ 的齐次解空间的一组标准正交基。
+\item $\mathbb R[x]_4$ 上取 $(f,g)=\int_{-1}^1f(x)g(x)\,\mathrm dx$，对 $1,x,x^2,x^3$ 作标准正交化。
+\item 固定 $\alpha\ne0$，证明 $\{v:(v,\alpha)=0\}$ 是 $n-1$ 维子空间。
+\item 证明不同基下的度量矩阵合同，并由此证明有限维欧氏空间有标准正交基。
+\item 证明向量组无关当且仅当其 Gram 矩阵 $G=((\alpha_i,\alpha_j))$ 的行列式非零。
+\item 证明上三角正交阵必为对角阵，对角元为 $\pm1$。
+\item 证明实可逆阵存在唯一分解 $A=QT$，$Q$ 正交，$T$ 上三角且对角元正；证明正定阵可写成 $T^{\mathsf T}T$，其中 $T$ 上三角。
+\item 单位向量 $\eta$ 定义 $Tu=u-2(\eta,u)\eta$。证明 $T$ 正交且为第二类；若正交变换属于特征值1的特征子空间维数为 $n-1$，证明它为镜面反射。
+\item 证明实反对称阵的特征值为零或纯虚数。
+\item 求使 $Q^{\mathsf T}AQ$ 对角化的正交矩阵：
+\begin{gather*}
+(1)\ \begin{pmatrix}2&-2&0\\-2&1&-2\\0&-2&0\end{pmatrix},\quad
+(2)\ \begin{pmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{pmatrix},\\
+(3)\ \begin{pmatrix}0&0&4&1\\0&0&1&4\\4&1&0&0\\1&4&0&0\end{pmatrix},\quad
+(4)\ \begin{pmatrix}-1&-3&3&-3\\-3&-1&-3&3\\3&-3&-1&-3\\-3&3&-3&-1\end{pmatrix},\\
+(5)\ \mathbf1\mathbf1^{\mathsf T}\quad(\text{四阶}).
+\end{gather*}
+\item 正交替换化下列二次型为标准形：
+\begin{align*}
+(1)\ &x_1^2+2x_2^2+3x_3^2-4x_1x_2-4x_2x_3;\\
+(2)\ &x_1^2-2x_2^2-2x_3^2+4x_1x_2+4x_1x_3+8x_2x_3;\\
+(3)\ &2x_1x_2+2x_3x_4;\\
+(4)\ &\sum_{i=1}^4x_i^2-2x_1x_2+6x_1x_3-4x_1x_4\\
+&-4x_2x_3+6x_2x_4-2x_3x_4.
+\end{align*}
+第(2)小题 MD 的交叉项前符号为除号，按二次型结构暂取加号，仍需原页确认。
+\item 证明实对称阵正定当且仅当所有特征值为正。
+\item 证明实矩阵可经实正交相似化为三角阵当且仅当其特征多项式全部根为实数。
+\item 证明两个同阶实对称阵正交相似当且仅当特征多项式相同（计重数）。
+\item 实对称阵 $A^2=A$，证明存在正交阵使其化为 $\operatorname{diag}(E_r,0)$。
+\item 证明有限维正交变换的不变子空间的正交补也不变。
+\item 证明 $(Tu,v)=-(u,Tv)$ 等价于 $T$ 在标准正交基下的矩阵反对称；证明其不变子空间的正交补仍不变。
+\item 证明 $\beta\in W$ 是 $\alpha$ 在 $W$ 上的内射影当且仅当 $\|\alpha-\beta\|\le\|\alpha-\xi\|$ 对一切 $\xi\in W$ 成立。
+\item 证明 $(U+W)^\perp=U^\perp\cap W^\perp$，$(U\cap W)^\perp=U^\perp+W^\perp$（有限维）。
+\item 求最小二乘解（取三位有效数字），并解释几何意义：
+\[
+\begin{pmatrix}0.39&-1.89\\0.61&-1.80\\0.93&-1.68\\1.35&-1.50\end{pmatrix}
+\binom xy\simeq\begin{pmatrix}1\\1\\1\\1\end{pmatrix}.
+\]
+\end{enumerate}
+\section*{补充题}
+\addcontentsline{toc}{section}{补充题}
+\begin{enumerate}
+\item 证明正交阵的实特征值为 $\pm1$。
+\item 证明奇数维第一类正交变换必有特征值1。
+\item 证明第二类正交变换必有特征值 $-1$。
+\item 证明保持内积的自映射必线性（不预设线性，可直接计算 $T(au+bv)-aT(u)-bT(v)$ 的长度平方）。
+\item 两组向量可经同一正交变换逐个对应，当且仅当对应 Gram 矩阵相同。
+\item 实对称阵 $A^2=E$，证明正交相似于 $\operatorname{diag}(E_r,-E_{n-r})$。
+\item 证明 $\lambda_{\min}X^{\mathsf T}X\le X^{\mathsf T}AX\le\lambda_{\max}X^{\mathsf T}X$（$A$ 实对称）。
+\item 每个实对称阵特征值 $\lambda$ 都存在非零 $X$ 使 $X^{\mathsf T}AX=\lambda X^{\mathsf T}X$。
+\item 两个不同单位向量可经一次镜面反射对应；证明有限维正交变换可表为有限次镜面反射的乘积。
+\item $A,B$ 为同阶实对称阵且 $B$ 正定，证明存在实可逆 $T$ 使 $T^{\mathsf T}AT,T^{\mathsf T}BT$ 同时对角化。
+\item 证明酉空间两组标准正交基过渡矩阵为酉矩阵。
+\item 证明酉矩阵特征值的模为1。
+\item 证明复可逆阵唯一分解为 $UT$，$U$ 酉，$T$ 上三角且对角元为正实数。
+\item 证明埃尔米特矩阵特征值为实数，属于不同特征值的特征向量正交。
+\end{enumerate}
+% 下一断点：第三分卷第598行，第十章。
 
 \end{document}
