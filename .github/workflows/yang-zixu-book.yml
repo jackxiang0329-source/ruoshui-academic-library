@@ -1,0 +1,72 @@
+name: 杨子胥高等代数习题解编译与质检
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'books/yang-zixu-algebra-exercises/main.tex'
+      - '.github/workflows/yang-zixu-book.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 安装 XeLaTeX 中文编译依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-fonts-recommended fonts-noto-cjk poppler-utils
+      - name: 编译全书
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd books/yang-zixu-algebra-exercises
+          xelatex -halt-on-error -file-line-error -interaction=nonstopmode main.tex
+          xelatex -halt-on-error -file-line-error -interaction=nonstopmode main.tex
+          test -s main.pdf
+          pdfinfo main.pdf > pdfinfo.txt
+          pdftotext -layout main.pdf main.txt
+          test -s main.txt
+      - name: 检查中文、引用及编译日志
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("books/yang-zixu-algebra-exercises/main.log").read_text(
+              encoding="utf-8", errors="replace")
+          text = Path("books/yang-zixu-algebra-exercises/main.txt").read_text(
+              encoding="utf-8", errors="replace")
+          chinese = len(re.findall(r"[\u4e00-\u9fff]", text))
+          if chinese < 1000:
+              raise SystemExit(f"PDF 中文文本异常：仅检测到 {chinese} 个汉字")
+          fatal = [line for line in log.splitlines() if re.search(
+              r"Missing character:|There were undefined references|There were undefined citations",
+              line)]
+          overfull = [line for line in log.splitlines() if "Overfull \\hbox" in line]
+          print(f"PDF 中文字符数：{chinese}")
+          print(f"Overfull \\hbox 记录数：{len(overfull)}")
+          if fatal:
+              print("\n".join(fatal[:50]))
+              raise SystemExit("发现缺字或未定义引用")
+          PY
+      - name: 保存 PDF 与编译日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yang-zixu-build-\${{ github.sha }}
+          path: |
+            books/yang-zixu-algebra-exercises/main.pdf
+            books/yang-zixu-algebra-exercises/main.log
+            books/yang-zixu-algebra-exercises/pdfinfo.txt
+            books/yang-zixu-algebra-exercises/main.txt
+          if-no-files-found: warn
+          retention-days: 7
