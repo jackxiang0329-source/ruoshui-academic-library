@@ -1,6 +1,6 @@
 # 《实分析与复分析基础》中文翻译工程
 
-[LaTeX 主稿](main.tex) · [录入进度](PROGRESS.md) · [勘误](ERRATA.md) · [质检档案](qa/)
+[LaTeX 主稿](main.tex) · [录入进度](progress.md) · [勘误](ERRATA.md) · [质检档案](qa/)
 
 > **2026-10-29 出版规范归档**：原 `PUBLICATION_EDITORIAL_STANDARD.md`、`PUBLICATION_STYLE.md` 和 `PUBLICATION_STYLE_GUIDE.md` 三份文件无损合订至 [`qa/reports/PUBLICATION_STANDARDS_ARCHIVE.md`](qa/reports/PUBLICATION_STANDARDS_ARCHIVE.md)；三节原 Git Blob SHA/字节长度可验证，仍可按原名称检索其历史版本。内容与数学质检标准未改变。
 
@@ -13,7 +13,7 @@
 
 ## 当前进度
 
-截至 2026-10-24，**八批中文 LaTeX 源码初译全部完成**：原书正文第 1—382 页、作者简介、56条参考文献和288条中文索引词条（到原版印刷第394页）。下一阶段：独立数学终审、全部插图审校、XeLaTeX 三轮复编及完整 PDF 校对。详细状态见 [PROGRESS.md](PROGRESS.md)。
+截至 2026-10-24，**八批中文 LaTeX 源码初译全部完成**：原书正文第 1—382 页、作者简介、56条参考文献和288条中文索引词条（到原版印刷第394页）。下一阶段：独立数学终审、全部插图审校、XeLaTeX 三轮复编及完整 PDF 校对。详细状态见 [progress.md](progress.md)。
 
 ## 当前 TeX 模块（2026-10-28 归并）
 
@@ -42,7 +42,7 @@
 - `build_aksoy.sh`：检查61个源文件并执行三轮XeLaTeX的独立构建脚本（尚未宣称通过）。
 - `qa/reports/FIGURE_QA.md`：原书123幅插图的逐图数学与版式核验清单。
 - `TERMS.csv`：中英数学术语对照。
-- `PROGRESS.md`：八批页码范围、状态与下次断点。
+- `progress.md`：八批页码范围、状态与下次断点。
 - `build.sh`：基础 XeLaTeX 编译脚本。
 
 ## 八轮后构建专项 M-12（2026-10-25）

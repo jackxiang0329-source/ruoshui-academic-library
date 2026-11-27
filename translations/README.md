@@ -3,7 +3,7 @@
 | 中文书名 | 作者 | 入口 |
 | --- | --- | --- |
 | 通俗易懂的高等数学 | Jim Fowler、Bart Snapp | [工程](mooculus-calculus-zh/) · [主稿](mooculus-calculus-zh/main.tex) · [进度](mooculus-calculus-zh/README.md) · [质检](mooculus-calculus-zh/qa/qa-history-combined.md) |
-| 实分析与复分析基础 | Asuman Güven Aksoy | [工程](aksoy-real-complex-analysis-zh/) · [主稿](aksoy-real-complex-analysis-zh/main.tex) · [进度](aksoy-real-complex-analysis-zh/PROGRESS.md) · [质检](aksoy-real-complex-analysis-zh/qa/reports/QUALITY_AUDIT_COMPLETE_ARCHIVE.md) |
+| 实分析与复分析基础 | Asuman Güven Aksoy | [工程](aksoy-real-complex-analysis-zh/) · [主稿](aksoy-real-complex-analysis-zh/main.tex) · [进度](aksoy-real-complex-analysis-zh/progress.md) · [质检](aksoy-real-complex-analysis-zh/qa/reports/QUALITY_AUDIT_COMPLETE_ARCHIVE.md) |
 | 分析学中的若干问题及其历史 | Lars Gärding | [工程](garding-history-of-analysis-zh/) · [主稿](garding-history-of-analysis-zh/main.tex) · [进度](garding-history-of-analysis-zh/progress.md) · [质检](garding-history-of-analysis-zh/quality-check.md) |
 | 数学分析原理 | Walter Rudin | [工程](rudin-principles-analysis-zh/) · [主稿](rudin-principles-analysis-zh/main.tex) · [进度](rudin-principles-analysis-zh/progress.md) · [质检](rudin-principles-analysis-zh/quality-check.md) |
 | 卓里奇《数学分析 I》习题翻译与详细解答 | Vladimir A. Zorich | [工程](zorich-analysis-solutions-zh/) · [主稿](zorich-analysis-solutions-zh/main.tex) · [进度](zorich-analysis-solutions-zh/progress.md) · [质检](zorich-analysis-solutions-zh/quality-check.md) |
