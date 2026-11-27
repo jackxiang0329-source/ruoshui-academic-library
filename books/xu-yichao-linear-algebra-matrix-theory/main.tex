@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--2426行；累计13990源行，本轮新增884源行，下一断点801--1000第2427行（§9.3 实方阵在实正交相似下的标准形）。本轮完整校订§9.2正文、3个例题与15道习题，修正 Gram 行列式平方、矩形矩阵乘法、正交三角分解次序及反射矩阵符号；此前待核记录保留。习题1.2.13 原文残缺，明确标记待核。
+源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--2952行；累计14516源行，本轮新增526源行，下一断点801--1000第2953行（§9.4 实对称方阵的特征根）。本轮校订§9.3正文及21道习题，修正 Schur 不等式等号证明、实对称谱范围、同时标准形符号、非零条件与矩阵范数尖锐常数；习题9.3.21原式为假，已给反例及修正结论，原版待核。此前待核记录保留。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -3927,5 +3927,186 @@ A'+A+2E_n=A'A+A'+A+E_n,
 $\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$，
 在其余坐标上作用为恒等。它正交且行列式为 $1$。对 $O\in\mathrm{SO}(n)$，依次作平面旋转消去第一列的其余坐标，使第一列为 $e_1$；若需要可再旋转 $\pi$ 修正符号。正交性迫使第一行为 $e_1'$，余下为 $\mathrm{SO}(n-1)$ 中的方阵。归纳（$\mathrm{SO}(1)=\{1\}$）并取各旋转的逆即得所求分解。对于 $\det O=-1$，先乘 $D=\operatorname{diag}(E_{n-1},-1)$，再用前述结论。原稿的末项误为 $\operatorname{diag}(E_{n-1},1)$，其行列式为 $1$，不能修正行列式符号。
 
-% SOURCE_PROGRESS: 801-1000.md through line 2426; next source line 2427 (section 9.3).
+
+\section{实方阵在实正交相似下的标准形}
+\entry{定义9.3.1} 实方阵 $A,B$ 正交相似，是指存在实正交方阵 $O$ 使
+\[
+B=O^{-1}AO=O'AO.
+\tag{9.3.1}
+\]
+这是全体实方阵 $M_n(\mathbb R)$ 上的等价关系，不仅限于可逆矩阵。源稿用 $\operatorname{gl}(n,\mathbb R)$ 表示全体实方阵，易与可逆矩阵群混淆，故采用 $M_n(\mathbb R)$。
+\entry{定义9.3.2} 满足 $AA'=A'A$ 的实方阵称为规范方阵（正规矩阵）；满足 $A'=A$ 的称为对称方阵，满足 $A'=-A$ 的称为反对称方阵。正交、对称及反对称方阵均为规范方阵，上述各性质均在正交相似下保持。
+\entry{定理9.3.3（实 Schur 形）} 每个实方阵均正交相似于实准下三角方阵
+\[
+B=\begin{pmatrix}
+B_1&0&\cdots&0\\
+*&B_2&\ddots&\vdots\\
+\vdots&\ddots&\ddots&0\\
+*&\cdots&*&B_s
+\end{pmatrix},
+\tag{9.3.2}
+\]
+其中对角块或者为实一阶方阵，或者为具有一对非实共轭特征根的二阶实方阵。所有对角块的特征根合起来即为原方阵的特征根，计重数。可将二阶块置于一阶块之前；同理存在准上三角形。若特征根全实，所得矩阵为普通三角矩阵。
+证明：对阶数归纳。若有实特征根，取其非零实特征向量并单位化为末位基向量，扩充为标准正交基，则矩阵成为 $\begin{pmatrix}A_1&0\\ *&\lambda\end{pmatrix}$。对 $A_1$ 用归纳假设。若没有实特征根，取非实特征根 $a+\mathrm ib$（$b\ne0$）的特征向量 $u+\mathrm iv$，则
+\[
+Au=au-bv,\qquad Av=bu+av.
+\]
+$u,v$ 线性无关，否则复特征向量是非零实向量的复数倍，导致非实特征根有实特征向量，矛盾。因此它们张成二维实不变子空间 $W$，在 $W$ 中取标准正交基，并扩充为全空间标准正交基的末两列。此时得到 $\begin{pmatrix}A_1&0\\ *&C\end{pmatrix}$，其中 $C$ 的特征根为 $a\pm\mathrm ib$，对 $A_1$ 继续归纳。对 $A'$ 取准下三角形后转置，即得准上三角形。原稿二维不变子空间计算中 $Av$ 的第二项符号有误，此处已修正。
+\par 一般实方阵的特征根并非正交相似的全系不变量，例如两个不同 Frobenius 范数的非零二阶幂零 Jordan 型矩阵。由 $A=S+K$，其中 $S=(A+A')/2$、$K=(A-A')/2$，正交相似分类等价于对称、反对称矩阵偶 $(S,K)$ 的同时正交相似分类，不能把二者各自独立化为标准形。
+\entry{定理9.3.4（Schur 不等式）} 若实方阵 $A$ 的特征根为 $\lambda_1,\ldots,\lambda_n$，则
+\[
+\sum_{j=1}^n|\lambda_j|^2\leq\operatorname{tr}(A'A),
+\tag{9.3.3}
+\]
+等号当且仅当 $A$ 规范。
+证明：令 $B=O'AO$ 为定理9.3.3的准下三角形，则
+$\operatorname{tr}(B'B)=\operatorname{tr}(A'A)$。非对角块的元素平方和非负；每个非实特征根对应的二阶块 $C=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 满足
+\[
+\begin{aligned}
+\operatorname{tr}(C'C)-2\det C
+&=a^2+b^2+c^2+d^2-2(ad-bc)\\
+&=(a-d)^2+(b+c)^2\geq0 .
+\end{aligned}
+\]
+又 $\det C=\lambda\bar\lambda$，故不等式成立。源稿把 $bc$ 错写成 $cd$。等号成立当且仅当所有非对角块为零，且每个二阶块为 $\begin{pmatrix}a&b\\-b&a\end{pmatrix}$；这样的块对角矩阵规范。
+反之，若 $B$ 规范，按首个对角块分块 $B=\begin{pmatrix}C&0\\D&F\end{pmatrix}$，比较 $B'B$ 与 $BB'$ 的左上角并取迹，得到 $\operatorname{tr}(D'D)=0$，故 $D=0$。归纳可知全部非对角块为零且对角块规范。二阶规范块若有非实特征根，则 $b^2=c^2$、$(a-d)(c-b)=0$；判别式 $(a-d)^2+4bc<0$ 迫使 $c=-b\ne0$、$a=d$。故等号成立。原稿缺少由整体规范性推出非对角块为零的证明，现已补齐。
+\entry{定理9.3.5} 实规范方阵正交相似于
+\[
+\operatorname{diag}(C_1,\ldots,C_t,\lambda_{2t+1},\ldots,\lambda_n),
+\qquad
+C_j=\begin{pmatrix}a_j&b_j\\-b_j&a_j\end{pmatrix},\quad b_j>0 .
+\tag{9.3.7}
+\]
+由定理9.3.4的等号条件即得；当某个 $b_j<0$ 时，将该块的一根基向量变号即可。二阶块特征根为 $a_j\pm\mathrm ib_j$，一阶块对应实特征根。故实规范方阵的特征根多重集是正交相似的全系不变量。块次序可经置换矩阵任意调整，若规定统一排序即可唯一确定标准形。
+\entry{定理9.3.6} 实正交方阵正交相似于
+\[
+\operatorname{diag}(R(\theta_1),\ldots,R(\theta_t),E_u,-E_v),
+\quad R(\theta)=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix},
+\tag{9.3.9}
+\]
+其中 $2t+u+v=n$，$0<\theta_1\leq\cdots\leq\theta_t<\pi$。证明：正交方阵规范，故适用定理9.3.5。一阶块只能为 $\pm1$，二阶块满足 $a_j^2+b_j^2=1$、$b_j>0$，故有唯一 $\theta_j\in(0,\pi)$。特征根均为单位圆上的数，且构成全系不变量。
+\entry{定理9.3.7（实对称谱定理）} 实对称方阵 $S$ 正交相似于 $\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，其中 $\lambda_1\geq\cdots\geq\lambda_n$ 均为实数。证明：$S$ 规范，且正交相似保持对称性。定理9.3.5的非实二阶块不对称，故不存在这种块。实特征根多重集是全系不变量。
+\entry{定理9.3.8} 实反对称方阵 $K$ 正交相似于
+\[
+\operatorname{diag}(J(b_1),\ldots,J(b_t),0_{n-2t}),
+\qquad J(b)=\begin{pmatrix}0&b\\-b&0\end{pmatrix},
+\tag{9.3.12}
+\]
+其中 $b_1\geq\cdots\geq b_t>0$。证明：$K$ 规范，且定理9.3.5的标准形仍反对称，故其全部实一阶块及二阶块的对角元为零。特征根为 $\pm\mathrm ib_j$ 及零，故秩为 $2t$；特征根多重集为全系不变量。
+\entry{引理9.3.9} 同一线性变换在不同标准正交基下的矩阵正交相似，因为基变换矩阵正交。更准确地说，正交相似类刻画线性变换在等距同构意义下的等价类，而非固定空间上所有不同算子的逐一对应。
+\entry{定理9.3.10（Riesz 表示定理）} 对有限维实 Euclid 空间 $\mathfrak L$ 的任意线性函数 $f$，存在唯一 $\alpha_f$ 满足
+\[
+f(\beta)=(\beta,\alpha_f)\quad(\beta\in\mathfrak L).
+\tag{9.3.14}
+\]
+证明：在标准正交基 $e_j$ 下取 $\alpha_f=\sum_j f(e_j)e_j$，逐项展开即得存在性；若两个向量表示同一函数，则其差与全空间正交，故为零。任一 $\alpha$ 对应线性函数 $(\,\cdot\,,\alpha)$，由双线性知 $f\mapsto\alpha_f$ 为线性同构。
+\entry{定理9.3.11} 对任意线性变换 $\mathcal A$，存在唯一线性变换 $\mathcal A^*$ 满足
+\[
+(\mathcal A\alpha,\beta)=(\alpha,\mathcal A^*\beta).
+\tag{9.3.16}
+\]
+称 $\mathcal A^*$ 为 $\mathcal A$ 的共轭变换（伴随变换）。对固定 $\beta$ 应用定理9.3.10构造该向量；由表示的唯一性知 $\mathcal A^*$ 线性。在标准正交基下若 $\mathcal A$ 的矩阵为 $A$、$\mathcal A^*$ 的矩阵为 $B$，则 $(\mathcal A e_i,e_j)=(e_i,\mathcal A^*e_j)$ 给出 $a_{ji}=b_{ij}$，故 $B=A'$。
+\entry{定义9.3.12--9.3.15} 线性变换 $\mathcal A$ 称为规范、正交、对称、反对称，分别指
+\[
+\begin{array}{ll}
+\mathcal A\mathcal A^*=\mathcal A^*\mathcal A,&
+\mathcal A\mathcal A^*=\mathcal A^*\mathcal A=I,\\
+\mathcal A^*=\mathcal A,&
+\mathcal A^*=-\mathcal A .
+\end{array}
+\]
+等价的内积条件依次为
+\[
+\begin{aligned}
+(\mathcal A\alpha,\mathcal A\beta)&=(\mathcal A^*\alpha,\mathcal A^*\beta),\\
+(\mathcal A\alpha,\mathcal A\beta)&=(\alpha,\beta),\\
+(\mathcal A\alpha,\beta)&=(\alpha,\mathcal A\beta),\\
+(\mathcal A\alpha,\beta)&=-(\alpha,\mathcal A\beta).
+\end{aligned}
+\]
+均由伴随定义及内积非退化性得到。
+\entry{定理9.3.16} 上述四类变换分别在某组标准正交基下具有定理9.3.5--9.3.8的标准形。规范变换分解为两两正交的一维、二维不变子空间的直和，其中二维块作用为 $\mathcal A e_{2j-1}=a_je_{2j-1}-b_je_{2j}$、$\mathcal A e_{2j}=b_je_{2j-1}+a_je_{2j}$。正交变换在二维块作旋转，在一维块乘 $\pm1$；对称变换存在标准正交特征基，其特征根可为任意实数（源稿误加 $\lambda_n>0$）；反对称变换的二维块令 $a_j=0$，一维块为零。源稿末个二维块首式的符号有误，应为 $-b_te_{2t}$。在反对称情形，零块之直和等于核。
+\subsection*{习题9.3}
+\entry{9.3.1} 任给一族两两交换的实规范方阵（允许无限族），证明它们可同时正交化为一维实块及二维共轭块。
+证明：先在复空间上工作。若全族均为纯量矩阵，任取标准正交基。否则选一个非纯量的规范矩阵，按其互异特征根作正交特征空间分解（由实规范标准形可直接复酉对角化）。其他矩阵均保持这些特征空间；因正交分解中的每个空间均不变，伴随也保持各空间，限制仍规范并两两交换。对子空间维数归纳得共同标准正交特征基，归纳次数至多 $n-1$，并不要求族有限。共同特征空间按全体特征值构成的谱组分类，共轭使谱组配对。全实谱组的空间在共轭下不变，可从其实向量空间取标准正交基；非全实谱组及共轭谱组正交，取一方的复标准正交基 $z_j$，另一方取 $\bar z_j$，以 $\sqrt2\operatorname{Re}z_j,\sqrt2\operatorname{Im}z_j$ 组成实标准正交基。每个实矩阵在这些平面上呈 $C(a,b)$ 形。注意不同矩阵不能保证在同一公共基下各自的 $b$ 都非负或各自按块排序，例如 $J(1)$ 与 $-J(1)$；同时标准形应理解为共用块结构，块内允许有符号的 $b$。
+\entry{9.3.2} 若实对称方阵 $S_j$ 满足 $\sum_{j=1}^m S_j^2=0$，则对任意 $x$，
+$0=\sum_j x'S_j^2x=\sum_j\|S_jx\|^2$，故 $S_jx=0$ 对每个 $j,x$ 成立，所有 $S_j=0$。
+\entry{9.3.3} 若 $Su=\lambda u,Sv=\mu v$ 且 $S'=S$，则 $(\lambda-\mu)(u,v)=0$，故不同特征根的特征向量正交。由实对称谱定理存在由特征向量组成的标准正交基；也可在每个特征空间内单独正交化。
+\entry{9.3.4} 若 $S=O\operatorname{diag}(\lambda_i)O'$，令 $S_1=O\operatorname{diag}(\sqrt[3]{\lambda_i})O'$，则 $S_1'=S_1$、$S_1^3=S$。唯一性：任何实对称立方根 $T$ 与 $S=T^3$ 交换，故保持 $S$ 的各特征空间。在特征空间 $E_\lambda$ 上，$T$ 的限制仍实对称，特征根均满足 $t^3=\lambda$，只有一个实解，故 $T|_{E_\lambda}=\sqrt[3]\lambda I$。
+\entry{9.3.5} 若 $S$ 为秩 $r$ 的实对称或实反对称方阵，由标准形知非零特征根恰有 $r$ 个（计代数重数）。特征多项式中 $t^{n-r}$ 的系数为 $(-1)^r$ 乘这些非零根的积，故非零。另一方面该系数为 $(-1)^r$ 乘所有 $r$ 阶主子式之和，故至少一个 $r$ 阶主子式非零。$r=0$ 时按空子式行列式为 $1$ 的约定处理。
+\entry{9.3.6} 设 $A,B$ 均规范。$AB$ 与 $BA$ 有相同特征多项式（由 $\det(I-XY)=\det(I-YX)$ 得到），且
+\[
+\begin{aligned}
+\|AB\|_F^2&=\operatorname{tr}(A'ABB'),\\
+\|BA\|_F^2&=\operatorname{tr}(AA'B'B).
+\end{aligned}
+\]
+由 $A'A=AA'$、$BB'=B'B$，两式相等。故 Schur 不等式对 $AB$ 取等当且仅当对 $BA$ 取等，由定理9.3.4得结论。
+\entry{9.3.7} 奇数阶实正交矩阵的非实特征根成共轭对，乘积为 $1$；实根为 $\pm1$。若总行列式为 $1$，则 $-1$ 的重数为偶数，故至少有一个 $1$ 特征根。
+\entry{9.3.8（Cayley 变换）} 若 $O$ 正交且无 $-1$ 特征根，令 $K=(I-O)(I+O)^{-1}$。利用 $O'=O^{-1}$，计算
+\[
+K'=(I+O^{-1})^{-1}(I-O^{-1})=-K.
+\]
+反之，若 $K'=-K$，则 $(I+K)x=0$ 蕴含 $0=x'(I+K)x=x'x$，故 $I+K$ 可逆。取 $O=(I-K)(I+K)^{-1}$，由多项式因子交换和 $K'=-K$ 得 $O'O=I$；又 $I+O=2(I+K)^{-1}$ 可逆。解上述两个关系式可知变换互逆。
+\entry{9.3.9} 若 $A^2=A$，则任一特征根属于 $\{0,1\}$，不要求二者同时出现。令 $r=\operatorname{rank}A$。选取 $\ker A$ 的标准正交基为末 $n-r$ 个基向量，并扩充至全空间。因 $A(Ax-x)=0$，商空间上的诱导变换为恒等，所以在此基下
+\[
+A\sim_{\mathrm O}\begin{pmatrix}I_r&0\\C&0\end{pmatrix}.
+\]
+又 $V=\operatorname{im}A\oplus\ker A$（分解 $x=Ax+(x-Ax)$），在适应此分解的普通基下 $A$ 相似于 $\operatorname{diag}(I_r,0)$。几何上 $A$ 是沿核到像的投影，未必为正交投影。
+\entry{9.3.10} 若 $A^2=I$，令 $P_\pm=(I\pm A)/2$，则二者幂等且互补，故 $V=E_+\oplus E_-$，其中 $E_\pm=\ker(A\mp I)$。设 $r=\dim E_+$，取 $E_-$ 的标准正交基为末 $n-r$ 个基向量并扩充，则因 $(A-I)x\in E_-$，在该基下 $A$ 为 $\begin{pmatrix}I_r&0\\C&-I_{n-r}\end{pmatrix}$。按两特征空间选取普通基则得到 $\operatorname{diag}(I_r,-I_{n-r})$。几何上它固定 $E_+$、反转 $E_-$，但只有这两空间正交时才是正交反射。
+\entry{9.3.11} 对实对称 $S$，由谱定理知 $S^2=S$ 当且仅当其特征根均属于 $\{0,1\}$。此时
+\[
+s_{jj}=(S^2)_{jj}=\sum_k s_{jk}^2\geq0.
+\]
+等号恰在第 $j$ 行全零时成立；由对称性亦等价于第 $j$ 列全零。
+\entry{9.3.12} 令 $C=A'B$，则 $\operatorname{rank}(A+B)=\operatorname{rank}(I+C)$。按正交标准形，$\dim\ker(I+C)$ 等于 $-1$ 特征根的重数 $v$，且 $\det C=(-1)^v=\det A\det B$，故所求奇偶性等价关系成立。
+\entry{9.3.13} 证明实方阵 $A$ 对称当且仅当 $A^2=AA'$。必要性显然。充分性给出四种证明：
+\par (1) 逐元素 Cauchy 不等式：取迹得 $\sum_{i,j}a_{ij}a_{ji}=\sum_{i,j}a_{ij}^2$。若 $A\ne0$，向量化 $A,A'$ 的 Cauchy 等号条件给出两向量正比例，又范数相等，故 $A=A'$；零矩阵情形显然。
+\par (2) 迹恒等式：$\|A-A'\|_F^2=2\operatorname{tr}(AA')-2\operatorname{tr}(A^2)=0$，故 $A=A'$。原稿“用途”语义残缺，本解按迹方法处理。
+\par (3) 化归可逆：若 $Ax=0$，则 $AA'x=A^2x=0$，从 $x'AA'x=0$ 得 $A'x=0$。因 $\dim\ker A=\dim\ker A'$，二者相等。$W=(\ker A)^\perp$ 同时为 $A,A'$ 的不变子空间，$A|_W$ 可逆；限制等式 $A^2=AA'$ 后消去 $A|_W$，得 $A|_W=A'|_W$，在共同核上也相等。
+\par (4) 实三角化：$A^2=AA'$ 为实对称半正定矩阵，故任一复特征根 $\lambda$ 有 $\lambda^2\geq0$，从而 $\lambda$ 为实数。由定理9.3.3，可将 $A$ 正交相似化为实上三角 $T$，仍满足 $T^2=TT'$。比较第 $i$ 个对角元得 $t_{ii}^2=\sum_{j\geq i}t_{ij}^2$，故所有严格上三角元为零，因而 $A$ 对称。
+\entry{9.3.14} 将 $A$ 的 $r$ 个独立行移至前 $r$ 行，对它们作 Schmidt 正交化，再补为标准正交行基 $O$。置换后矩阵为 $P_0A=TO$，其中 $T=\begin{pmatrix}T_r&0\\T_1&0\end{pmatrix}$ 为下三角方阵，$T_r$ 的对角元为各正交残差的正范数。取 $P=P_0^{-1}$ 得 $A=PTO$；$r=0$ 时取 $T=0$。
+\entry{9.3.15（Euler 角）} 记 $R_z(\theta)=\operatorname{diag}(R(\theta),1)$，$R_x(\varphi)=\operatorname{diag}(1,R(\varphi))$，其中 $R$ 为定理9.3.6的平面旋转块。任意 $A\in\mathrm{SO}(3)$ 的第三列 $u=Ae_3$ 为单位向量，可选 $\varphi\in[0,\pi]$、$\theta\in[0,2\pi)$ 使
+\[
+R_z(\theta)R_x(\varphi)e_3
+=(\sin\theta\sin\varphi,\cos\theta\sin\varphi,\cos\varphi)'=u.
+\]
+当 $\sin\varphi=0$ 时取任意 $\theta$。于是 $C=(R_z(\theta)R_x(\varphi))'A$ 固定 $e_3$，并为行列式 $1$ 的正交矩阵，故 $C=R_z(\psi)$。于是 $A=R_z(\theta)R_x(\varphi)R_z(\psi)$，角度不必唯一。
+\entry{9.3.16} 所求最大个数为 $n+1$（$n\geq1$）。若 $r>n+1$，则存在非零实系数 $c_i$ 使 $\sum_i c_i\beta_i=0$、$\sum_i c_i=0$。必同时有正、负系数，令 $u=\sum_{c_i>0}c_i\beta_i=\sum_{c_j<0}(-c_j)\beta_j$，则
+\[
+(u,u)=\sum_{c_i>0,c_j<0}c_i(-c_j)(\beta_i,\beta_j)<0,
+\]
+矛盾。取 $\mathbb R^{n+1}$ 中与全一向量正交的 $n$ 维超平面，令 $\beta_i=e_i-\mathbf1/(n+1)$，则对 $i\ne j$ 有 $(\beta_i,\beta_j)=-1/(n+1)$。等距映射到 $\mathfrak L$ 即达到上界。
+\entry{9.3.17} (1) $|f(\sigma)-f(\beta)|\leq\|\alpha\|\|\sigma-\beta\|$，取 $\eta=\varepsilon/\|\alpha\|$。
+(2) 原稿须补充所有 $\beta_j\ne0$，否则零向量给出反例。在此条件下，每个 $\{x:(x,\beta_j)=0\}$ 为真超平面；有限个真超平面不能覆盖实空间，因为非零多项式 $\prod_j(x,\beta_j)$ 不恒为零。因此存在同时满足全部非零内积条件的 $\beta_0$。
+(3) 对每对不同算子 $\mathcal A_i,\mathcal A_j$，其差的核为真子空间，包含于某真超平面。由 (2) 可取不属于全部这些核的向量，故各像两两不同。
+\entry{9.3.18} 设 $L_j$ 为有限个真子空间。考虑标准正交基的矩阵空间 $\mathrm O(n)$。对固定列 $i$、固定 $L_j$，条件 $Oe_i\in L_j$ 定义闭集且无内部：若 $u=Oe_i\in L_j$，取单位向量 $v\in L_j^\perp$，在 $u,v$ 张成平面内施以任意小非零角旋转，即把该列移出 $L_j$，同时仍为正交矩阵。故每个避开条件的集合开且稠密。有限个开稠密集的交仍稠密、非空，取其中矩阵便得到所求标准正交基。$n=1$ 时真子空间只能是零空间，结论直接成立。
+\entry{9.3.19} 设 $\mathcal A:L\to L$、$\mathcal B:L\to M$，内积分别为 $(\,\cdot\,,\,\cdot\,)_1,(\,\cdot\,,\,\cdot\,)_2$，伴随满足 $(\mathcal B^*\beta,\alpha)_1=(\beta,\mathcal B\alpha)_2$。令 $N=\ker\mathcal B$，$\pi:L\to N$ 为正交投影，假设 $\pi\mathcal A|_N:N\to N$ 可逆。源稿的下确界条件修正为
+\[
+\inf_{\beta\ne0}\sup_{\alpha\ne0}
+\frac{|(\beta,\mathcal B\alpha)_2|}{\|\alpha\|_1\|\beta\|_2}
+\geq\lambda_0>0.
+\]
+由 Cauchy 不等式及取 $\alpha=\mathcal B^*\beta$（非零时），内层上确界为 $\|\mathcal B^*\beta\|_1/\|\beta\|_2$，故 $\mathcal B^*$ 单射，$\mathcal B$ 满射。任给 $\xi\in L,\eta\in M$，取 $a_0\in L$ 满足 $\mathcal Ba_0=\eta$，并令
+\[
+u=(\pi\mathcal A|_N)^{-1}\pi(\xi-\mathcal Aa_0),\qquad \alpha=a_0+u .
+\]
+则 $\mathcal B\alpha=\eta$ 且 $\xi-\mathcal A\alpha\in N^\perp=\operatorname{im}\mathcal B^*$，故存在唯一 $\beta$ 使 $\mathcal B^*\beta=\xi-\mathcal A\alpha$。对齐次系统，$\alpha\in N$，投影第一式得 $\pi\mathcal A\alpha=0$，故 $\alpha=0$；再由 $\mathcal B^*$ 单射得 $\beta=0$，证明唯一性。
+\entry{9.3.20} 设 $\mathcal A$ 规范，$U$ 为其不变子空间。选取适应 $U\oplus U^\perp$ 的标准正交基，则 $A=\begin{pmatrix}C&D\\0&F\end{pmatrix}$。由 $AA'=A'A$ 比较左上角取迹，得 $\operatorname{tr}(DD')=0$，故 $D=0$，所以 $U^\perp$ 亦不变。
+\entry{9.3.21（题面纠错）} 原稿声称 $\|AB'-BA'\|_F^2\leq\|A\|_F^2\|B\|_F^2$。此式不成立：取 $n=2,m=1$，$A=(1,0)'$、$B=(0,1)'$，左端为 $2$、右端为 $1$。若要求两列以上，可在两矩阵后补零列，仍为反例。正确的普遍尖锐估计（$n\geq2,m\geq1$）为
+\[
+\|AB'-BA'\|_F^2\leq2\|A\|_F^2\|B\|_F^2 .
+\]
+证明：将矩阵补为同阶方阵（添零行列不改变范数），经公共左右正交变换令 $A=\operatorname{diag}(a_i)$，$a_i\geq0$（奇异值分解）。令变换后的 $B=(b_{ij})$，则
+\[
+\begin{aligned}
+\|AB'-BA'\|_F^2
+&=2\sum_{i<j}(a_i b_{ji}-a_j b_{ij})^2\\
+&\leq2\sum_{i<j}(a_i^2+a_j^2)(b_{ji}^2+b_{ij}^2)\\
+&\leq2\left(\sum_i a_i^2\right)\left(\sum_{i,j}b_{ij}^2\right).
+\end{aligned}
+\]
+首个反例达到修正后上界，故常数 $2$ 不能减小。若 $A,B$ 均非零，等号当且仅当 $b_{ii}=0$，且每个非零的对 $(b_{ji},b_{ij})$ 同时满足 $(b_{ji},b_{ij})=c_{ij}(a_i,-a_j)$ 以及 $a_i^2+a_j^2=\sum_k a_k^2$；这是上述两次不等式逐项的准确等号条件。若 $A=0$ 或 $B=0$ 则恒取等。原稿给出的等号矩阵形式没有覆盖零矩阵、比例参数等情况；原版仍待核，不能把错误断言列为已证明。
+
+% SOURCE_PROGRESS: 801-1000.md through line 2952; next source line 2953 (section 9.4).
 \end{document}
