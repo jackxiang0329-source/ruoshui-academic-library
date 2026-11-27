@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.318（共同Fitting多项式与择素下降）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.319（共同扭曲预算与镜像计数）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -4622,84 +4622,76 @@ Smith 形式及长度正合性给释放增量上界
 零行列式允许无穷；不只计一侧。仍消费实际局部 tame-affine 接口及 pencil 规范化。
 
 \subsection{Ribet 正规化算子的共同非零选择} % 原v0.276
-核对 \texttt{DenominatorBound.lean} 中
-\texttt{denominatorLe\_rowBudget}。
-对源有限个不具有恒定特征根1的
-eigensystem，记归一化表示 $N_x$，
-令
+源 \texttt{DenominatorBound.denominatorLe\_rowBudget} 及 \texttt{ribetNormaliser}：
+固定有限本原水平 eigensystem，$N_x$ 为归一化表示，
+$s=\{x:\forall g,\ 1\text{ 是 }N_x(g)\text{ 的特征根}\}$。
+对 $x\notin s$，固定 $j,\gamma,a,y$，取共同有限支撑 $\theta:G\to\mathbb N$ 使
 \[
- B_x(\theta)=
- (N_x(\gamma a)-1)-y(N_x(a)-1)
+ d_x=\det B_x(\theta)\ne0,\quad
+ B_x(\theta)=N_x(\gamma a)-1-y(N_x(a)-1)
        +\ell^j\sum_g\theta(g)(N_x(g)-1).
 \]
-其中 $\theta$ 为有限支撑非负整数函数。
-每个此类 $x$ 存在 $g_x$ 使
-$\det(N_x(g_x)-1)\ne0$。
-递归处理有限个 $x$。
-已有 $\theta$ 对旧 $x$ 行列式非零时，
-向 $\theta$ 加 $T{\bf1}_{g_x}$。
-新 $x$ 的行列式关于 $T$ 的最高次系数
-为 $\ell^{jn}\det(N_x(g_x)-1)\ne0$；
-旧 $x$ 则常数项非零。
-有限个非零一元多项式的根集有限，
-故可取自然数 $T$ 同时避开。
-于是共同 $\theta$ 对全部此类 $x$
-均给非零行列式。
-再对每个非零代数元 $d_x=\det B_x$
-取分式域上常数项非零的最小多项式，
-清分母后取有限乘积，得常数项非零
-的共同整多项式消去所有 $d_x$。
-这只是源 diagOp 构造的实际输入，
-不是已完成的 Hecke 投影。
-\texttt{exists\_diagOp\_mem\_ellIntegralForms}、
-Ribet 预算及 lift 体积高度仍待重构。
+递归：新 $x$ 取 $g_x$ 使 $\det(N_x(g_x)-1)\ne0$，向旧 $\theta$ 加 $T{\bf1}_{g_x}$。
+新行列式的最高次系数 $\ell^{jn}\det(N_x(g_x)-1)\ne0$，旧行列式常数项非零；
+避有限根集取自然数 $T$。故一个 $\theta$ 同时适用于所有 $x\notin s$。
+对有限非零代数元 $d_x$ 取常数项非零的最小多项式，清分母后取积，
+得共同整多项式 $z'$，$z'(0)\ne0$、$z'(d_x)=0$（空族取1）。
+不能由此断言 $s$ 内的行列式也非零；源对该类另用 Hecke string 与三角处条件。
+此共同选择先于最终截断指数 $\nu$，后者须超过
+\texttt{exists\_diagOp\_mem\_ellIntegralForms} 的实际损失常数。
+这里只是 diagOp 输入，并未独立验收实际 Hecke 投影、Ribet 分母及 lift 高度。
 
 \subsection{两次共同根单位选择的预算}\label{core:twist-budget} % 原v0.276
-核对 \texttt{exists\_anticyclotomic\_twist}，消费
-\texttt{exists\_isPencil}（含 unseen-class 长度界）及实际
-\texttt{IsBalanced}、\texttt{IsFamily}。
-$J_0$ 为独立于根阶的处数上界，$B_i$ 为 Selmer 预算、$c$ 为字符预算。
-取 $\delta>0$ 使 $(8J_0+2)\delta<\eta$。
-先取第一轮共同根点阶 $\ell^k$，再取第二轮 $N\ge k+2M$；
-次数无关阈值及首一多项式次数总界只依赖 $J_0$、有限行秩、幂次 $m$，
-故可在选择该 $N$ 的 pencil 之前确定。
+源 \texttt{TwistTheorem.exists\_anticyclotomic\_twist}：
+实际 \texttt{IsBalanced}、\texttt{IsFamily}，$B_i<\infty$、
+$\operatorname{normLength}_O(\beta_i+\sum_{b=\pm}v_O\det(\rho_i(z_b)-1))\le B_i$，
+$z_b=z,z^{-c}$，各 $\mu_{k,t}$ 满足 $v_\ell(\mu_{k,t}(z)-1)\le c$。
+先由 pencil 定理在共同邻域取独立于根阶的处数上界 $J_0$；
+邻域须同时保持两侧表示模 $\ell^M$ 的值及字符差估值上界。
+给 $\eta>0$，取 $(8J_0+2)\delta<\eta$。
+以有限输入预算、$J_0$、行秩、幂次 $m$ 确定第一轮 $k$，第二轮 $N\ge k+2M$；
+随后才选该 $N$ 的 pencil $(P_0,J,x)$，再扩张系数环以容纳全部有限整插值系数及根单位。
 
-第一轮沿 $y_v=1+t_v(U-1)$，helper 坐标为 $U$。
-$U=1$ 仅释放 helper tie，长度至多
-$\beta_i+\sum_b v_O\det(\rho_i(z_b)-1)$（$z_b=z,z^{-c}$）；
-除以 $v_O(\ell)$ 得归一化预算 $B_i$。
-由 helper 邻近 $z$ 及 \texttt{IsFamily.val\_insert\_le}，
-$v_\ell(val_k(\{P_0\},1))\le v_\ell(val_k(\varnothing,1))+8c$。
-用第\ref{core:selmer-sharp}节锐 Fitting 与 Hecke 插值多项式，
-另加入两共轭方向 $\rho_i(\phi_v^b)^{-1}$ 的首一特征多项式、
-$X-\nu_k(\phi_v)^{\pm1}$。
-共同根点给 $u^{\ell^k}=1$，在 $y_v=1+t_v(u-1)$ 处两预算各增至多
-$\delta$，每个首一多项式在 $u$ 的赋值亦至多 $\delta$。
-实际模 $\ell^M$ 同余、单位性与整插值系数仍是前件。
-释放余下 ties 时 $\det(u\rho_i(\phi_v^b)-1)$
-是上述首一特征多项式乘单位，故总长度至多 $B_i+(2J_0+1)\delta$。
-逐处加入 $J\setminus\{P_0\}$ 时，交叉 \texttt{char\_frob} 给
-当前新处的字符评价 $u$；每处 Hecke 估值增至多 $8\delta$，
-总计原值加 $8c+(8J_0+1)\delta$。
+第一轮的 Selmer 行 $i$ 沿 $y_{i,v}=1+t_{i,v}(U-1)$，$t_{i,P_0}=1$；
+Hecke 行 $k'$ 则沿 $y_{k',P_0}=U,\ y_{k',v}=1$（$v\ne P_0$）。
+Selmer 锐 Fitting 对应仅去 helper tie、保留其他 ties 的模；在 $U=1$，
+释放 helper 的双侧损失与原 $\beta_i$ 给归一化预算 $B_i$。
+Hecke 行在 $U=1$ 为 $val_{k'}(\{P_0\},1)$，邻域及 \texttt{IsFamily.val\_insert\_le}
+给 $v_\ell(val_{k'}(\{P_0\},1))\le v_\ell(val_{k'}(\varnothing,1))+8c$。
+共同应用第\ref{core:selmer-sharp}节及根单位选择，
+另加入全部 $\rho_i(\mathrm{idOrConjInv}(b,\phi_v)^{-1})$ 的首一特征多项式、
+$X-\mu_{k',t}(\phi_v)^{\pm1}$（有限指标，两侧均保留）。
+同一 $u^{\ell^k}=1$ 使两类直线评价各增至多 $\delta$，
+每个首一多项式在 $u$ 的赋值亦 $\le\delta$。
 
-第二轮在全部 $J$ 坐标的直线点取新的锐 Fitting 及最终 Hecke 插值，
-$\ell\mid(y_v-1)^{\ell^k}$ 给近1前件。
-对全部 $1\le d\le m$ 取同一测试点，加入首一 $X^d-1$，
-共同根点得 $\zeta_v^{\ell^N}=1$，各 $(\zeta_v^d)$ 处两预算再增至多
-$\delta$，且 $v_\ell(\zeta_v^d-1)\le\delta$。
-令 $\psi=\prod_v\zeta_v^{h_v}$，由 $h_v$ 的反循环及局部条件给
-实际辅助字符；$\psi^d$ 对应同一组根的 $d$ 次幂，
-$\sum_v v_\ell(\zeta_v^d-1)\le J_0\delta<\eta$。
+在 Selmer 行直线点 $y_{i,v}(u)$ 释放 $J\setminus\{P_0\}$ 的其余 ties；
+$\det(u\rho_i(\phi_v^b)-1)=\det(\rho_i(\phi_v^b))\det(uI-\rho_i(\phi_v^b)^{-1})$，
+前因子为单位（取整可逆格），每侧损失 $\le\delta$。
+故全无 ties、仍保留 $\gamma_i$ 零值和原关系的归一化长度
+$\le B_i+(2J_0+1)\delta$。
+Hecke 行保持其各自点 $y_{k',v}(u)$；逐处加入 $J\setminus\{P_0\}$ 时，
+交叉 \texttt{char\_frob} 给当前新处字符评价 $u$，源局部比较由
+$X-\mu_{k',t}(\phi_v)^{\pm1}$ 的赋值界给每处损失 $\le8\delta$。
+因此最终 $val_{k'}(J,\cdot)$ 在该点赋值
+$\le v_\ell(val_{k'}(\varnothing,1))+8c+(8J_0+1)\delta$。
+
+第二轮取全无 ties 的新锐 Fitting 及最终 Hecke 插值，
+各行使用上述各自直线点，$\ell\mid(y_{s,v}-1)^{\ell^k}$。
+对所有 $1\le d\le m$ 重用各行测试点，而非令每个 $d$ 重新选择点；
+加入首一 $X^d-1$，共同根点 $\zeta_v^{\ell^N}=1$ 使每行在 $(\zeta_v^d)$ 处
+再增至多 $\delta$，且 $v_\ell(\zeta_v^d-1)\le\delta$。
+$\psi=\prod_v\zeta_v^{h_v}$ 由反循环及局部条件给辅助字符；
+$\psi^d$ 同时对应所有根的 $d$ 次幂，$\sum_v v_\ell(\zeta_v^d-1)\le J_0\delta<\eta$。
 于是
 \[
  \begin{split}
- v_\ell(val_k(J,\psi^d))&\le v_\ell(val_k(\varnothing,1))+8c+\eta,\\
+ v_\ell(val_{k'}(J,\psi^d))&\le v_\ell(val_{k'}(\varnothing,1))+8c+\eta,\\
  \operatorname{normLength}\operatorname{Sel}(\psi^d\rho_i)&\le B_i+\eta .
  \end{split}
 \]
-同一 Fitting 多项式对允许的后续系数扩张仍有效，归一化赋值不变，
-得最终 eventual 量词；实际 Hecke 局部递推及 unseen-class
-isotropic 长度界仍开放，不将长形式 C 称为无条件闭合。
+Fitting 多项式在任意后续足够大系数环仍有效，归一化赋值不变，故得 eventual 量词。
+此为条件式预算；实际 \texttt{IsFamily} 局部递推、pencil 的 unseen-class
+及各向同性供给仍待独立验收，不能宣布长形式 C 闭合。
 
 \subsection{各向同性计数的代数核心} % 原v0.277
 固定精简版 \texttt{New/Selmer/LinePointPowers.lean}
