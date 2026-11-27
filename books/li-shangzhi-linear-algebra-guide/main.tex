@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 % 三份来源按页段1--200、201--400、401--462顺序合并。
-% 第6批推进中：第一、第二份MD全段及第三份MD第1--1329行已整理；接续9.5节。
+% 第6批推进中：第一、第二份MD全段及第三份MD第1--2079行已整理；接续9.8节。
 % 原书1.2.4题号未见于MD，待核扫描，不补造题目。实际ElegantBook编译待验收。
 \chapter*{整理说明}
 本稿依据三段 MD 整理，保留原书的知识导航、例题、核心解题思路与专题拓展。冗长重复推导以等价的严格证明替代；题面或答案有冲突时明确注明校订依据。目录由 LaTeX 自动生成。数域 $F$ 指复数域的子域；向量坐标在矩阵运算时默认列排列，书写为有序数组时按语境解释。
@@ -2656,5 +2656,140 @@ $V=\frac43\pi\sqrt{20^3/\det S}=\frac{80\sqrt2}{3}\pi$。
 \ex{9.4.9}
 若 $A$ 实对称且 $A^2=A$，证明正交相似于 $\operatorname{diag}(I_r,0)$。
 \pf 特征值满足 $\lambda^2=\lambda$，故为0或1，1的重数为秩 $r$。这是向像空间的正交投影。
+
+
+\section{规范变换与规范方阵}
+有限维实内积空间上的伴随变换 $T^*$ 由 $(Tu,v)=(u,T^*v)$ 唯一确定，在标准正交基下矩阵为 $A^{\mathsf T}$。一般基度量矩阵为 $G$ 时，伴随矩阵为 $G^{-1}A^{\mathsf T}G$。规范变换（亦称正规变换）满足 $TT^*=T^*T$。对称、斜对称及正交变换均为正规变换。实正规矩阵可正交相似于实一阶块与二阶块 $\begin{pmatrix}a&b\\-b&a\end{pmatrix}$ 的直和，其中 $b>0$；对应复特征值 $a\pm b\mathrm i$。这由复正规谱定理与共轭特征空间配对得到。有限维实内积空间中，每个线性泛函 $f$ 唯一表示为 $f(x)=(x,b)$，取标准正交基 $e_i$ 后 $b=\sum_i f(e_i)e_i$。
+\ex{9.5.1}
+证明伴随运算的加法、数乘及乘积性质。
+\pf 由定义与内积的双线性，对任意 $u,v$ 有
+$((S+T)u,v)=(u,(S^*+T^*)v)$、
+$((cT)u,v)=(u,cT^*v)$（$c\in\mathbb R$）及
+$(STu,v)=(Tu,S^*v)=(u,T^*S^*v)$。
+由唯一性得 $(S+T)^*=S^*+T^*$、$(cT)^*=cT^*$、$(ST)^*=T^*S^*$。
+\ex{9.5.2}
+设 $A$ 为实斜对称矩阵，证明 $A^2$ 的特征值非正；若 $A^2u=\lambda u$，讨论 $Au$ 及 $\operatorname{span}\{u,Au\}$ 上的限制。
+\pf $A^2=-A^{\mathsf T}A$ 半负定。若 $\lambda=0$，则 $\|Au\|^2=-u^{\mathsf T}A^2u=0$，故 $Au=0$。若 $\lambda=-b^2<0$（$b>0$），$u$ 与 $Au$ 正交，且 $\|Au\|=b\|u\|$。取 $e=u/\|u\|,f=-Au/(b\|u\|)$，则 $Ae=-bf,Af=be$，故二维限制矩阵为 $\begin{pmatrix}0&b\\-b&0\end{pmatrix}$。其正交补也在 $A$ 下不变，归纳得到所有二阶旋转型斜对称块与零块。若换用任意标准正交基，$b$ 的符号可能改变，而 $b^2=-\lambda$ 不变。
+\ex{9.5.3}
+求 $A=\begin{pmatrix}0&1&1&1\\-1&0&1&1\\-1&-1&0&1\\-1&-1&-1&0\end{pmatrix}$ 的正交相似标准形。
+\sol
+\[
+ A^2=\begin{pmatrix}-3&-2&0&2\\-2&-3&-2&0\\0&-2&-3&-2\\2&0&-2&-3\end{pmatrix}.
+\]
+特征多项式为 $(t^2+6t+1)^2$，特征值为 $-3\pm2\sqrt2$（原 MD 一处漏写2）。分别取 $u_+=(\sqrt2,-1,0,1)^{\mathsf T}$、$u_-=(-\sqrt2,-1,0,1)^{\mathsf T}$，其范数均为2。令 $b_+=\sqrt2-1,b_-=\sqrt2+1$，则
+\[
+ P=\left(\frac{u_+}{2},-\frac{Au_+}{2b_+},
+           \frac{u_-}{2},-\frac{Au_-}{2b_-}\right),\qquad
+ P^{\mathsf T}AP=\begin{pmatrix}0&b_+\\-b_+&0\end{pmatrix}
+ \oplus\begin{pmatrix}0&b_-\\-b_-&0\end{pmatrix}.
+\]
+由上题及不同特征子空间正交知 $P^{\mathsf T}P=I$。该构造避免原 MD 中 $Au_\pm$ 符号不一致的问题。
+\ex{9.5.4}
+若 $W$ 为 $T$ 的不变子空间，证明 $W^\perp$ 为 $T^*$ 的不变子空间。
+\pf 若 $v\in W^\perp,w\in W$，则 $(T^*v,w)=(v,Tw)=0$，因 $Tw\in W$。故 $T^*v\in W^\perp$。
+\ex{9.5.5}
+证明 $\operatorname{im}T^*=(\ker T)^\perp$。
+\pf $v\perp\operatorname{im}T^*$ 等价于对所有 $w$ 有 $(v,T^*w)=(Tv,w)=0$，等价于 $Tv=0$。取两边正交补即得。
+\ex{9.5.6}
+证明 $T$ 正规当且仅当对所有 $v$ 有 $\|Tv\|=\|T^*v\|$。
+\pf 范数平方之差为 $(v,(T^*T-TT^*)v)$；括号中的算子自伴，二次型恒零等价于算子为零（由极化恒等式）。因此两条件等价。
+\ex{9.5.7}
+举出不正规但平方正规的实矩阵。
+\sol 取 $A=\begin{pmatrix}1&1\\0&-1\end{pmatrix}$。$A^2=I$，而 $A^{\mathsf T}A\ne AA^{\mathsf T}$，符合要求。
+\ex{9.5.8}
+若实方阵 $A$ 与 $A^{\mathsf T}A$ 交换，证明 $A$ 正规。
+\pf 令 $S=A^{\mathsf T}A$。$A$ 保持 $S$ 的每个特征子空间 $W_\lambda$，取适配其正交直和的标准正交基，则 $A$ 为分块对角阵，且每块 $B$ 满足 $B^{\mathsf T}B=\lambda I$。若 $\lambda=0$，则 $B=0$；若 $\lambda>0$，则 $B/\sqrt\lambda$ 正交，故 $BB^{\mathsf T}=\lambda I$。各块均正规，因此 $A$ 正规。此证明同样适用于复矩阵并将转置改为共轭转置。
+\ex{9.5.9}
+在矩阵空间的内积 $(X,Y)=\operatorname{tr}(XY^{\mathsf T})$ 下，求以下泛函的表示矩阵 $B$，使 $f(X)=(X,B)$。
+\sol （1）$f(X)=\operatorname{tr}X$，$B=I$；
+（2）$f(X)=\operatorname{tr}(AXD)$，$B=(DA)^{\mathsf T}$；
+（3）$f(X)=\operatorname{tr}(AX-XD)$，$B=(A-D)^{\mathsf T}$；
+（4）$f(X)=\alpha X\beta^{\mathsf T}$（$\alpha,\beta$ 为行向量），$B=\alpha^{\mathsf T}\beta$。均由迹的循环性验证，唯一性来自内积正定性。
+
+\section{酉空间}
+复内积约定第一变量线性、第二变量共轭线性，且 $(u,v)=\overline{(v,u)}$、$(u,u)>0$（$u\ne0$）。列向量标准内积为 $v^*u$，行向量标准内积为 $uv^*$，其中矩阵 $A^*=\overline A^{\mathsf T}$。Gram--Schmidt 正交化仍使用 $w_i=v_i-\sum_{j<i}(v_i,e_j)e_j$。Cauchy--Schwarz、正交分解及 Bessel 不等式均成立，平方系数改为模平方。酉矩阵满足 $U^*U=I$，其列为标准正交基。
+\ex{9.6.1}
+问 $f(X,Y)=ax_1\bar y_1+bx_1\bar y_2+cx_2\bar y_1+dx_2\bar y_2$ 何时为复内积。
+\sol 共轭对称等价于 $a,d\in\mathbb R,c=\bar b$，正定等价于 $a>0,ad-|b|^2>0$。这是二阶 Hermite 矩阵的正定判据，可由配方或顺序主子式得到。
+\ex{9.6.2}
+将 $(1,\mathrm i,0),(1,1+\mathrm i,1-\mathrm i),(0,\mathrm i,1)$ 正交化为标准正交基。
+\sol 按行向量内积，Gram--Schmidt 得到一组正交向量
+$(1,\mathrm i,0),(\mathrm i,1,2-2\mathrm i),(-1-\mathrm i,-1+\mathrm i,-\mathrm i)$。其平方范数依次为 $2,10,5$，故分别除以 $\sqrt2,\sqrt{10},\sqrt5$ 即得所求。直接计算共轭内积可核验。
+\ex{9.6.3}
+证明 $u\perp v$ 当且仅当任意复数 $x,y$ 满足 $\|xu+yv\|^2=\|xu\|^2+\|yv\|^2$。
+\pf 两边之差为 $2\operatorname{Re}(x\bar y(u,v))$。若恒为零，分别取 $(x,y)=(1,1),(\mathrm i,1)$，得 $(u,v)$ 实部与虚部皆零。反向显然。仅取 $x=y=1$ 不足以判定复正交。
+\ex{9.6.4}
+证明矩阵空间 $M_{m,n}(\mathbb C)$ 上 $(X,Y)=\operatorname{tr}(XY^*)$ 是内积；若 $U,V$ 分别为 $m,n$ 阶酉矩阵，则 $X\mapsto UXV$ 是酉变换。
+\pf 内积等于 $\sum_{i,j}x_{ij}\bar y_{ij}$，各内积公理直接成立，矩阵单位构成标准正交基。又
+$\operatorname{tr}((UXV)(UYV)^*)=\operatorname{tr}(UXY^*U^*)=\operatorname{tr}(XY^*)$。
+\ex{9.6.5}
+求复方阵空间中对角矩阵子空间的正交补。
+\sol 对任意 $i$，$(X,E_{ii})=x_{ii}$，故正交补恰为对角元全零的矩阵空间，维数 $n^2-n$。
+\ex{9.6.6}
+证明 $\operatorname{rank}A=\operatorname{rank}(A^*A)$，特别地 $A^*A=0$ 当且仅当 $A=0$。
+\pf $\ker A=\ker(A^*A)$，因为 $A^*Ax=0$ 蕴含 $\|Ax\|^2=x^*A^*Ax=0$。由秩零化度得结论。
+\ex{9.6.7}
+设 $U=A+\mathrm iB$，其中 $A,B$ 为同阶实方阵。证明 $U$ 酉等价于 $A^{\mathsf T}B$ 对称且 $A^{\mathsf T}A+B^{\mathsf T}B=I$。
+\pf 展开 $U^*U=A^{\mathsf T}A+B^{\mathsf T}B+\mathrm i(A^{\mathsf T}B-B^{\mathsf T}A)$，比较实部虚部即可。
+
+\section{复方阵的酉相似}
+复矩阵正规指 $A^*A=AA^*$。Schur 三角化定理可通过选单位特征向量并扩充为标准正交基，再对右下块归纳证明。正规上三角阵必为对角阵：比较第一行与第一列范数，迫使第一行非对角元全零，归纳即可。因此正规等价于酉对角化。Hermite 矩阵 $H=H^*$ 的特征值全实，酉矩阵的特征值模全为1，斜 Hermite 矩阵的特征值全为纯虚数（包括0）。正定 Hermite 矩阵的特征值全正，具有唯一正定平方根。
+\ex{9.7 专题例1}
+若 $A,B$ 为同阶 Hermite 矩阵且 $A$ 正定，证明可同时共轭相合于对角阵。
+\pf 令 $C=A^{-1/2}BA^{-1/2}$，它为 Hermite 矩阵，取酉矩阵 $U$ 使 $U^*CU=D$。令 $P=A^{-1/2}U$，则 $P^*AP=I,P^*BP=D$。
+\ex{9.7 专题例2}
+求斜 Hermite 矩阵的酉相似标准形。
+\sol 若 $A^*=-A$，则 $\mathrm i A$ 为 Hermite 矩阵，故 $A$ 酉相似于纯虚对角矩阵 $\operatorname{diag}(\mathrm i b_1,\ldots,\mathrm i b_n)$（$b_i\in\mathbb R$）。
+\ex{9.7 专题例3}
+证明正规矩阵的不同特征值的特征向量正交。
+\pf 正规矩阵酉对角化后，属于不同特征值的坐标向量具有互不相交的支撑，故正交。
+\ex{9.7.1}
+证明酉矩阵及 Hermite 矩阵属于不同特征值的特征向量正交。
+\pf 二者均正规，直接应用前一专题。亦可从 $Av=\lambda v$ 推出 $A^*v=\bar\lambda v$，再比较 $u^*Av$ 的两种计算得到 $(\lambda_v-\lambda_u)u^*v=0$。
+\ex{9.7.2}
+证明可逆 Hermite 矩阵的逆仍为 Hermite 矩阵，且两个 Hermite 矩阵的积为 Hermite 矩阵当且仅当二者交换。
+\pf $(H^{-1})^*=(H^*)^{-1}=H^{-1}$；$(AB)^*=B^*A^*=BA$，故第二个结论成立。
+\ex{9.7.3}
+将 Hermite 矩阵
+\[
+ H=\begin{pmatrix}
+ 1/3&-1/(3\sqrt2)&-\mathrm i/\sqrt6\\
+ -1/(3\sqrt2)&1/6&\mathrm i/(2\sqrt3)\\
+ \mathrm i/\sqrt6&-\mathrm i/(2\sqrt3)&1/2
+ \end{pmatrix}
+\]
+酉对角化。
+\sol $H=vv^*$，其中 $v=(1/\sqrt3,-1/\sqrt6,\mathrm i/\sqrt2)^{\mathsf T}$ 且 $v^*v=1$。取
+\[
+ U=\begin{pmatrix}
+ 1/\sqrt3&1/\sqrt3&\mathrm i/\sqrt3\\
+ -1/\sqrt6&2/\sqrt6&-\mathrm i/\sqrt6\\
+ \mathrm i/\sqrt2&0&1/\sqrt2
+ \end{pmatrix}.
+\]
+其列标准正交，首列为 $v$，故 $U^*HU=\operatorname{diag}(1,0,0)$。
+\ex{9.7.4}
+若 $U$ 酉且 $-1$ 非其特征值，证明 $I+U$ 可逆及 $H=(I-U)(I+U)^{-1}$ 为斜 Hermite 矩阵。
+\pf 可逆性由特征值条件得出。用 $U^*=U^{-1}$，
+$H^*=(I+U^{-1})^{-1}(I-U^{-1})=(I+U)^{-1}(U-I)=-H$，其中各关于 $U$ 的有理式交换。此为 Cayley 变换。
+\ex{9.7.5}
+证明正规矩阵经酉相似后仍正规。
+\pf 设 $B=U^*AU$，则 $B^*B=U^*A^*AU$、$BB^*=U^*AA^*U$，由正规性相等。
+\ex{9.7.6}
+若 $A^*=-A$，证明 $A\pm I$ 均可逆。
+\pf $A$ 的特征值全为纯虚数，故 $\pm1$ 均非其特征值。
+\ex{9.7.7}
+设正规矩阵 $A$ 的特征值为 $\lambda_i$，$A^*A$ 的特征值为 $\mu_i$，证明 $\sum_i\mu_i=\sum_i|\lambda_i|^2$。
+\pf 酉对角化 $A=UDU^*$，得到 $A^*A=U\operatorname{diag}(|\lambda_i|^2)U^*$，故两组数按重数相同，求和即得。
+\ex{9.7.8}
+若 $B=U^*AU$ 且 $U$ 酉，证明 $\operatorname{tr}(B^*B)=\operatorname{tr}(A^*A)$。
+\pf $B^*B=U^*A^*AU$，取迹即得。无需假定 $A$ 正规。
+\ex{9.7.9}
+若正定 Hermite 矩阵 $H_1,H_2$ 满足 $H_1-H_2$ 正定，证明 $H_2^{-1}-H_1^{-1}$ 正定。
+\pf 令 $C=H_2^{-1/2}H_1H_2^{-1/2}>I$，故 $I-C^{-1}>0$。由
+$H_2^{-1}-H_1^{-1}=H_2^{-1/2}(I-C^{-1})H_2^{-1/2}$ 得证。
+\ex{9.7.10}
+若 $H_1,H_2$ 为 Hermite 矩阵且 $H_1$ 正定，证明 $H_1+H_2$ 正定等价于 $H_1^{-1}H_2$ 的全部特征值大于 $-1$。
+\pf 令 $C=H_1^{-1/2}H_2H_1^{-1/2}$，它与 $H_1^{-1}H_2$ 相似，故后者特征值均实。$H_1+H_2=H_1^{1/2}(I+C)H_1^{1/2}$ 正定等价于 $I+C$ 正定，即所有特征值满足所述条件。
 
 \end{document}
