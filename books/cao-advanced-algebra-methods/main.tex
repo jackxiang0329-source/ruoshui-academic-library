@@ -9,13 +9,14 @@
 \date{2026年11月27日}
 % 原件科学出版社2011年版；实际254页，印刷第1--247页。
 % 第1轮：PDF第8--36页（印刷第1--29页）的正文学习整理，例1.1--1.18、习题1.1--1.28。
-% 下一轮从PDF第37页（印刷第30页）第2讲开始。
+% 第2轮：PDF第37--53页（印刷第30--46页）第2讲正文，例2.1--2.39；习题2尚待录入。
+% 下一轮从PDF第53页下半习题2开始。
 % 参考文献目录标为印刷第248页，上传件末页为247页，不补造。
 \begin{document}
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题经有理数矩阵运算核对；第1讲28道习题的独立解析已整理；其余讲次、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
+依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题经有理数矩阵运算核对；第1讲28道习题的独立解析已整理；第2讲39个例题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
 
 \chapter{矩阵的初等变换方法}
 \section{基础知识（印刷第1--6页）}
@@ -650,5 +651,374 @@ $\alpha_1,\alpha_2,\beta_1$，维数3。
 证明 $\rank A=2$ 当且仅当 $xy=ad-bc$。
 \textbf{解：} 直接展开得 $\det A=(xy-ad+bc)^2$。非零反对称矩阵（数域上）具有偶数秩，故此处秩仅可能为2或4。行列式为零当且仅当秩为2，结论成立。
 
-% 续录断点：第2讲 行列式与矩阵计算的技巧和方法；PDF第37页，印刷第30页。
+
+\chapter{行列式与矩阵计算的技巧和方法}
+\section{行列式的计算（印刷第30--34页）}
+\paragraph{例2.1（稀疏循环型）}
+设 $n\ge2$，矩阵主对角元全为 $a$，第一超对角元全为 $b$，左下角为 $c$，其余为零。排列展开中仅恒等排列及一个 $n$ 循环可能非零，故
+\[
+ D=a^n+(-1)^{n-1}cb^{n-1}.
+\]
+
+\paragraph{例2.2（三对角递推）}
+主对角为 $1-a$、上邻对角为 $a$、下邻对角为 $-1$ 的 $n$ 阶行列式满足
+\[
+ D_0=1,\quad D_1=1-a,\quad
+ D_n=(1-a)D_{n-1}+aD_{n-2}.
+\]
+于是 $D_n-D_{n-1}=-a(D_{n-1}-D_{n-2})$，所以
+\[
+ D_n=\sum_{k=0}^{n}(-a)^k
+ =\begin{cases}
+ (1-(-a)^{n+1})/(1+a),&a\ne-1,\\
+ n+1,&a=-1.
+ \end{cases}
+\]
+原书分式须单独补出 $a=-1$ 的情形。
+
+\paragraph{例2.3（对角阵加秩一阵）}
+设 $D_n=\det(\diag(a_1,\ldots,a_n)+ee^T)$，$e=(1,\ldots,1)^T$。
+按列多线性展开；两列取自 $ee^T$ 的项均为零，故
+\[
+ D_n=\prod_{i=1}^na_i+\sum_{j=1}^n\prod_{i\ne j}a_i.
+\]
+此多项式形式也覆盖任意 $a_i=0$ 的情形。
+
+\paragraph{例2.4（上、下三角常元）}
+矩阵对角为 $x$，上三角非对角元为 $y$，下三角非对角元为 $z$。
+把第一列拆成 $(x-z)e_1+ze$，对后一项各行减第一行，得
+$D_n=(x-z)D_{n-1}+z(x-y)^{n-1}$。
+同理按第一行拆分得
+$D_n=(x-y)D_{n-1}+y(x-z)^{n-1}$。
+消去 $D_{n-1}$，得
+\[
+ D_n=\frac{z(x-y)^n-y(x-z)^n}{z-y}\quad(y\ne z).
+\]
+若 $y=z$，按例2.3 得 $D_n=(x-y)^{n-1}(x+(n-1)y)$。
+
+\paragraph{例2.5（利用乘积）}
+设
+\[
+ A=\begin{pmatrix}
+ a&b&c&d\\b&-a&d&-c\\c&-d&-a&b\\d&c&-b&-a
+ \end{pmatrix},\qquad s=a^2+b^2+c^2+d^2.
+\]
+直接相乘得 $AA^T=sI_4$，故 $(\det A)^2=s^4$。
+在多项式整环中有 $(\det A-s^2)(\det A+s^2)=0$，故二者之一恒为零。取 $b=c=d=0,a=1$，得到 $\det A=-s^2$。
+
+\paragraph{例2.6（伴随矩阵）}
+以下记 $A^*=\operatorname{adj}A$。设 $A,B$ 为 $n$ 阶可逆矩阵，$\det A=a,\det B=b$。由 $A^*=aA^{-1}$ 得
+\[
+ \begin{aligned}
+ \det A^{-1}&=1/a,&\det A^*&=a^{n-1},\\
+ \det((A^*)^*)&=a^{(n-1)^2},&
+ \det(2A^*B^{-1})&=2^na^{n-1}/b,\\
+ \det((3A)^{-1}-2A^*)&=(1/3-2a)^n/a.
+ \end{aligned}
+\]
+
+\paragraph{例2.7（元素等于代数余子式）}
+设非零实方阵 $A$ 的每个元素等于其对应的代数余子式，且 $n>2$，求 $\det A$。
+有 $A^*=A^T$，从而 $AA^T=(\det A)I$。若 $\det A=0$，由各行平方和为零得到 $A=0$，矛盾。
+因此 $AA^T$ 正定且 $\det A>0$。对等式取行列式得
+$(\det A)^2=(\det A)^n$，故 $\det A=1$。
+\textbf{校勘：} 原书按奇偶性保留了偶数阶负值分支；实矩阵的正定性已排除该分支。
+
+\subsection{特征值方法}
+在特征多项式分裂的域（必要时扩域）上，将 $A$ 上三角化。若按代数重数列出特征值 $\lambda_1,\ldots,\lambda_n$，则 $f(A)$ 的特征值多重集为 $f(\lambda_1),\ldots,f(\lambda_n)$，故
+\[
+ \det A=\prod_i\lambda_i,\qquad
+ \operatorname{tr}A=\sum_i\lambda_i.
+\]
+\textbf{校勘（性质2.1）：} 某个 $f(\lambda)$ 的代数重数是所有满足 $f(\mu)=f(\lambda)$ 的不同特征值 $\mu$ 的重数之和；不必与 $\lambda$ 的重数相同。可逆时 $A^{-1}$ 的特征值为 $1/\lambda_i$。若 $X,Y$ 分别为 $m\times n,n\times m$ 矩阵，则由习题1.11导出
+\[
+ t^n\det(tI_m-XY)=t^m\det(tI_n-YX),
+\]
+因此两个乘积的非零特征值连同代数重数一致。
+
+\paragraph{例2.8}
+设 $2BA+CB=0$，其中
+\[
+ B=\begin{pmatrix}1&-5&1\\0&-1&0\\2&-2&3\end{pmatrix},
+ \qquad C=\diag(1,2,-1).
+\]
+$\det B=-1$，故 $A=-B^{-1}CB/2$ 与 $-C/2$ 相似。
+\[
+ \det(A+3I)=\det(3I-C/2)=35/2.
+\]
+
+\paragraph{例2.9}
+四阶矩阵 $A$ 的特征值为 $1,2,2,3$。由谱映射及伴随阵公式，
+\[
+ \det(A^{-1}+3I)=4(7/2)^2(10/3)=490/3,\qquad
+ \det A^*=(12)^3=1728.
+\]
+
+\paragraph{例2.10}
+三阶方阵 $A$ 满足 $A+I,A+2I,A+3I$ 均奇异。三个互异特征值为 $-1,-2,-3$，故 $\det(A+4I)=3\cdot2\cdot1=6$。
+
+\paragraph{例2.11}
+$n$ 阶矩阵主对角元为 $a$、其余元为 $1$。由例2.3或 $A=(a-1)I+ee^T$ 得
+\[
+ \det A=(a-1)^{n-1}(a+n-1).
+\]
+
+\paragraph{例2.12}
+若 $A$ 为实对称正定矩阵，则各特征值 $\lambda_i>0$，从而 $\det(I+A)=\prod_i(1+\lambda_i)>1$（$n\ge1$）。
+
+\section{矩阵的计算（印刷第34--44页）}
+\subsection{求逆矩阵与矩阵方程}
+\paragraph{例2.13}
+已知
+$B=\begin{pmatrix}1&-3&10\\0&1&2\\6&2&1\end{pmatrix}$
+且 $AB=A+B$。移项得 $(A-I)(B-I)=I$，故
+\[
+ (A-I)^{-1}=B-I=\begin{pmatrix}0&-3&10\\0&0&2\\6&2&0\end{pmatrix}.
+\]
+
+\paragraph{例2.14}
+若 $A^3=3A(A-I)$，则 $(A-I)^3=-I$，所以
+$(A-I)^{-1}=-(A-I)^2$。左右乘积均等于 $I$。
+
+\paragraph{例2.15}
+设实数 $a_1,\ldots,a_4$ 两两不同，
+\[
+ A=\begin{pmatrix}
+ a_1&a_2&a_3&a_4\\
+ -a_2&a_1&-a_4&a_3\\
+ -a_3&a_4&a_1&-a_2\\
+ -a_4&-a_3&a_2&a_1
+ \end{pmatrix}.
+\]
+有 $AA^T=(\sum a_i^2)I_4$，$A+A^T=2a_1I_4$，故
+\[
+ (A+I)^{-1}=\frac{(2a_1+1)I-A}
+ {(a_1+1)^2+a_2^2+a_3^2+a_4^2}.
+\]
+分母为正；实际只需排除 $(a_1,a_2,a_3,a_4)=(-1,0,0,0)$。
+
+\paragraph{例2.16}
+令 $B=\begin{pmatrix}3&1\\2&-1\end{pmatrix}$，原书四阶矩阵为
+$A=\begin{pmatrix}2B&-B\\B&3B\end{pmatrix}$。
+因 $\det B=-5$，且
+$\begin{pmatrix}2&-1\\1&3\end{pmatrix}^{-1}
+ =\frac17\begin{pmatrix}3&1\\-1&2\end{pmatrix}$，得
+\[
+ A^{-1}=\frac17\begin{pmatrix}3B^{-1}&B^{-1}\\-B^{-1}&2B^{-1}\end{pmatrix}
+ =\frac1{35}\begin{pmatrix}
+ 3&3&1&1\\6&-9&2&-3\\-1&-1&2&2\\-2&3&4&-6
+ \end{pmatrix}.
+\]
+
+\paragraph{例2.17}
+若 $A^{-1}BA=7A^2+2BA$，$A=\diag(1/3,1/4,1/5)$，则右乘 $A^{-1}$ 后有 $(A^{-1}-2I)B=7A$。
+于是
+\[
+ B=7(A^{-1}-2I)^{-1}A=\diag(7/3,7/8,7/15).
+\]
+
+\paragraph{例2.18}
+设 $A$ 为 $3\times2$、$B$ 为 $2\times3$ 矩阵，且
+\[
+ AB=\begin{pmatrix}8&2&-2\\2&5&4\\-2&4&5\end{pmatrix}=M.
+\]
+直接计算 $M^2=9M$，$\rank M=2$，故 $A$ 列满秩、$B$ 行满秩。
+由 $A(BA-9I_2)B=0$，左乘 $A$ 的左逆并右乘 $B$ 的右逆，得 $BA=9I_2$。
+
+\paragraph{例2.19}
+设 $A=\begin{pmatrix}2&-2\\-1&0\\1&1\\3&-1\end{pmatrix}$，求一个 $B$ 使 $BA=I_2$。
+取前两行的可逆块 $C=\begin{pmatrix}2&-2\\-1&0\end{pmatrix}$，
+令
+\[
+ B=(C^{-1}\mid0)=\begin{pmatrix}0&-1&0&0\\-1/2&-1&0&0\end{pmatrix}.
+\]
+直接代入即验证所求。
+
+\paragraph{例2.20}
+设 $A=\begin{pmatrix}1&0&0\\1&1&0\\0&0&1\end{pmatrix}$，求使 $(AB)^{-1}=(BA)^{-1}$ 的全部 $B$。
+条件等价于 $B$ 可逆且 $AB=BA$。由于 $A=I+E_{21}$，比较 $E_{21}B$ 与 $BE_{21}$ 的元素可得
+\[
+ B=\begin{pmatrix}a&0&0\\b&a&c\\d&0&e\end{pmatrix},\qquad ae\ne0.
+\]
+其行列式为 $a^2e$，故条件充分。
+
+\paragraph{例2.21（Cayley变换）}
+设
+\[
+ A=\frac13\begin{pmatrix}2&2&1\\2&-1&-2\\-1&2&-2\end{pmatrix}.
+\]
+由 $A=(I-S)(I+S)^{-1}$ 得 $(A+I)S=I-A$。
+此处 $A+I$ 可逆，故唯一解为
+\[
+ S=(A+I)^{-1}(I-A)=
+ \begin{pmatrix}0&0&-1\\0&0&2\\1&-2&0\end{pmatrix}.
+\]
+反向验证 $I+S=2(A+I)^{-1}$ 可逆即可。
+一般地，若实正交矩阵 $A$ 的 $A+I$ 可逆，则
+$S^T=(I-A^T)(I+A^T)^{-1}=-S$；非正交的 $A$ 不必得到反对称阵。
+
+\paragraph{例2.22}
+若 $A^2=A$ 且 $A\ne0$，则 $I-aA$ 在 $a=1$ 时有非零核（取 $\operatorname{im} A$ 中非零向量），在 $a\ne1$ 时
+\[
+ (I-aA)^{-1}=I+\frac{a}{1-a}A.
+\]
+乘积展开并代入 $A^2=A$ 即证。
+
+\paragraph{例2.23}
+若 $M=\begin{pmatrix}A&B\\B&A\end{pmatrix}$ 可逆，则 $A+B,A-B$ 均可逆（习题1.12）。在数域上用
+$P=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，$P^{-1}=P/2$，有
+$P^{-1}MP=\diag(A+B,A-B)$。令 $U=(A+B)^{-1}$、$V=(A-B)^{-1}$，则
+\[
+ M^{-1}=\frac12\begin{pmatrix}U+V&U-V\\U-V&U+V\end{pmatrix}.
+\]
+该独立证法不要求 $AB=BA$。
+
+\paragraph{例2.24}
+实正交矩阵 $A,B$ 满足 $\det A=-\det B$。由
+$A^T(A+B)B^T=B^T+A^T$，两边取行列式，且
+$\det A\det B=-1$，得 $-\det(A+B)=\det(A+B)$。因此 $A+B$ 奇异。
+
+\subsection{矩阵分解}
+\paragraph{例2.25（秩一分解）}
+若 $\rank A=1$，选非零元素 $a_{ij}$。所有二阶子式为零，故
+$a_{kl}=a_{kj}a_{il}/a_{ij}$，即
+$A=\alpha\beta$，其中 $\alpha=A_{:,j}$，$\beta=A_{i,:}/a_{ij}$。
+
+\paragraph{例2.26}
+将 $\begin{pmatrix}2&1\\3&4\end{pmatrix}$ 分成可逆矩阵与对称矩阵之积。分别消元可取
+\[
+ \begin{pmatrix}1&0\\1&1\end{pmatrix}
+ \begin{pmatrix}2&1\\1&3\end{pmatrix},\qquad
+ \begin{pmatrix}2&3\\3&7\end{pmatrix}
+ \begin{pmatrix}1&-1\\0&1\end{pmatrix}.
+\]
+第二式为对称因子在前，第一式为可逆因子在前。
+
+\paragraph{例2.27}
+设 $A=\begin{pmatrix}2&1&-3\\0&1&2\\2&2&-1\end{pmatrix}$。
+将第三行减第一、二行得到零行，再将第二行加到第三行后记录逆变换，可得
+\[
+ A=\begin{pmatrix}1&0&0\\0&1&0\\1&1&1\end{pmatrix}
+ \begin{pmatrix}2&1&-3\\0&1&2\\0&0&0\end{pmatrix}.
+\]
+按原题要求分解为幂等矩阵与可逆矩阵之积，可另取
+\[
+ E=\begin{pmatrix}1&0&0\\0&1&0\\1&1&0\end{pmatrix},
+ \quad U=\begin{pmatrix}2&1&-3\\0&1&2\\0&0&1\end{pmatrix},
+ \quad A=EU.
+\]
+直接验证 $E^2=E,\det U=2$。
+
+\paragraph{例2.28（正交对角化）}
+设 $A=3I_3+ee^T$，$e=(1,1,1)^T$。$e$ 属于特征值 $6$ 的特征空间，$e^\perp$ 对应特征值 $3$。
+取
+\[
+ Q=\left(
+ \frac{(1,1,1)^T}{\sqrt3}\quad
+ \frac{(-1,0,1)^T}{\sqrt2}\quad
+ \frac{(1,-2,1)^T}{\sqrt6}
+ \right).
+\]
+则 $Q^TQ=I$，$A=Q\diag(6,3,3)Q^T$。
+
+\subsection{求方阵的幂}
+\paragraph{例2.29}
+设 $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$，
+则 $N^2=E_{13}$，$N^m=0$（$m\ge3$）。
+
+\paragraph{例2.30}
+对 $A=aI_3+N$（$N$ 同例2.29），由于 $aI_3$ 与 $N$ 可交换，且 $N^3=0$，当 $m\ge2$ 时
+\[
+ A^m=a^m I+ma^{m-1}N+\binom m2 a^{m-2}N^2.
+\]
+$m=2,a=0$ 时末项系数按多项式常数项 $1$ 解释；不使用不定式。
+
+\paragraph{例2.31}
+若 $A=P\diag(B,C)P^{-1}$，则对整数 $m\ge0$，
+$A^m=P\diag(B^m,C^m)P^{-1}$。
+由相邻 $P^{-1}P=I$ 即得；$m=0$ 两边均为单位阵。
+
+\paragraph{例2.32}
+设
+\[
+ A=\begin{pmatrix}6&-18&-15\\-10&30&25\\8&-24&-20\end{pmatrix}
+ =(6,-10,8)^T(1,-3,-5/2).
+\]
+两因子的反向乘积为 $16$，故 $A^m=16^{m-1}A$（$m\ge1$），且
+\[
+ (I+A)^{100}=I+\frac{17^{100}-1}{16}A.
+\]
+
+\paragraph{例2.33}
+沿用例2.8的 $A,B,C$，由相似关系
+\[
+ A^{100}=2^{-100}B^{-1}\diag(1,2^{100},1)B.
+\]
+令 $u=2^{100}$，矩阵乘积化为
+\[
+ A^{100}=2^{-100}\begin{pmatrix}
+ 1&13(u-1)&0\\0&u&0\\0&8(1-u)&1
+ \end{pmatrix}.
+\]
+
+\paragraph{例2.34}
+设 $A=\begin{pmatrix}0&1\\2&1\end{pmatrix}$。
+特征值为 $2,-1$，对应特征向量 $(1,2)^T,(1,-1)^T$。故
+\[
+ A^m=\frac13\begin{pmatrix}
+ 2^m+2(-1)^m&2^m-(-1)^m\\
+ 2(2^m-(-1)^m)&2^{m+1}+(-1)^m
+ \end{pmatrix}\quad(m\ge0).
+\]
+
+\paragraph{例2.35（递推证法）}
+仍求例2.34矩阵的幂。若
+$A^m=\begin{pmatrix}a_m&b_m\\c_m&d_m\end{pmatrix}$，
+由左乘 $A$ 得 $a_m=c_{m-1},c_m=2a_{m-1}+c_{m-1}$，
+$b_m=d_{m-1},d_m=2b_{m-1}+d_{m-1}$。
+故两列均服从二阶递推 $u_m=u_{m-1}+2u_{m-2}$。以 $A^0=I$、$A^1=A$ 为初值，通项由 $2^m,(-1)^m$ 线性组合确定，得到例2.34公式。
+
+\paragraph{例2.36（Cayley--Hamilton证法）}
+$A$ 同例2.34，其特征多项式为 $(t-2)(t+1)$。
+$t^m$ 对该多项式的余式为 $at+b$，由
+$2a+b=2^m,-a+b=(-1)^m$ 得
+\[
+ A^m=\frac{2^m-(-1)^m}{3}A+
+ \frac{2^m+2(-1)^m}{3}I.
+\]
+若特征多项式存在重根，求余式时还须匹配相应阶导数；也可改用更低次数的最小多项式。
+
+\paragraph{例2.37}
+设 $A=\begin{pmatrix}3&-10&-6\\1&-4&-3\\-1&5&4\end{pmatrix}$。
+特征多项式为 $(t-1)^3$，故 $(A-I)^3=0$。
+由二项式展开
+\[
+ A^{100}=I+100(A-I)+4950(A-I)^2
+ =4950A^2-9800A+4851I.
+\]
+矩阵乘积给出
+\[
+ A^{100}=\begin{pmatrix}201&-1000&-600\\100&-499&-300\\-100&500&301\end{pmatrix}.
+\]
+
+\section{综合计算举例（印刷第45--46页）}
+\paragraph{例2.38}
+设 $A=ee^T$ 为 $n$ 阶全一矩阵。$e^Te=n$，故 $A^2=nA$，
+一个零化多项式为 $t(t-n)$。原书指定四项计算依次为
+\[
+ \begin{aligned}
+ A^{100}&=n^{99}A,\\
+ (I+A)^{100}&=I+\frac{(1+n)^{100}-1}{n}A,\\
+ (I+A)^{-1}&=I-\frac1{n+1}A.
+ \end{aligned}
+\]
+以上用 $A^k=n^{k-1}A$ 与二项式展开即可证明。$n=1$ 时最小多项式是 $t-1$，不是二次多项式；原题只要求一个二次零化多项式。
+
+\paragraph{例2.39}
+设实四阶矩阵满足 $\det(\sqrt2 I+A)=0$、$AA^T=2I$、$\det A<0$。
+由行列式得 $\det A=-4$，且 $A^*=-2A^T$。
+因为 $-\sqrt2$ 是 $A$ 的特征值，也是 $A^T$ 的特征值，故 $2\sqrt2$ 是 $A^*$ 的一个特征值。
+原书注2.4指出：若第一条件换成 $\det(3I+A)=0$，则题设不相容，因为 $A/\sqrt2$ 正交，$A$ 的所有复特征值模长为 $\sqrt2$，不可能出现 $-3$。
+
+% 续录断点：PDF第53页下半（印刷第46页）习题2，共38题。
 \end{document}
