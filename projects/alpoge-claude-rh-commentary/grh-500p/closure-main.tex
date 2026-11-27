@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.321（单素处变形与迹整化）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.322（多素处递推与局部对偶预算）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5200,126 +5200,110 @@ $\mathcal H(T)\mathcal N Z_{j,h}=0$（后一式在原环）。
 实际 Jacquet 指数、局部全局相容性、链引理的正交及整算子提升仍须独立验收。
 
 \subsection{多素处递推及迹理想顶系数}\label{core:patching-top} % 原v0.281
-源 \texttt{OnePrimeTie.BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}。
-固定 $J$、$o=(1)_{j\in J}$、$K=|J|+1$、$\kappa=2n!$，
-$T=A_0p_0(b)$、$P=c_{\rm lev}^2T$（$A_0,p_0,b$ 如前述筛选因子）。
-源要求非零根串及实际 \texttt{HasRootString} 前件，
-并对任意允许迹理想有 Ribet 元素供给。
-不同处算子交换，且与全局 Hecke 函数作用交换。
-在模 $\ell^\nu$ 的循环商上定义
-$\Theta_d=\prod_j (F_j\text{ 若 }d_j=0;\ M_j\text{ 若 }d_j=1;\ 0\text{ 若 }d_j>1)$，
-故 $\Theta_o=\mathcal N$、$d\not\le o$ 时为零。
-若 $F_jt=M_jr$ 且 $M_jt=0$，则
-$\Theta_dt=\Theta_{d+\mathbf1_j}r$（$d_j=0,1,>1$ 分别使用两式或零）。
+源 \texttt{OnePrimeTie.BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}：
+固定有限本征系统及目标点 $\pi\in\mathcal X$，$J$、$o=(1)_{j\in J}$、
+$K=|J|+1$、$\kappa=2n!$。
+对每个不满足剩余同余条件的本征系统 $x$，即存在整 Hecke 函数 $u_x$ 使
+$u_x(x)=0,\ |u_x(\pi)|_\ell\ge1$，选一这样的 $u_x$。
+取有限积 $A_0=\prod_xu_x$（空积1），$|A_0(\pi)|_\ell\ge1$。
+令 $T=A_0p_0(b)$、$P=c_{\rm lev}^2T$。
+于是旧水平上 $T(x)\ne0$ 蕴含 $p_0(b(x))\ne0$ 且每个在 $x$ 零值的整 Hecke 函数
+在 $\pi$ 的范数严格小于1；这正是源非零根串 \texttt{HasRootString} 的前件。
+还要求任意允许迹理想均有 Ribet 元素供给。
 
+在整算子环的模 $\ell^\nu$ 表示上（以下省略 $\sigma,\mathcal H$）置
+$\Theta_d=\prod_j (F_j\text{ 若 }d_j=0;\ M_j\text{ 若 }d_j=1;\ 0\text{ 若 }d_j>1)$；
+不同处算子交换且与 Hecke 函数作用交换。
+$\Theta_o=\mathcal N$、$d\not\le o$ 时为0。
+若 $F_jt=M_jr,\ M_jt=0$，则 $\Theta_dt=\Theta_{d+\mathbf1_j}r$：
+将第 $j$ 个局部因子放在最右，不要求 $t,r$ 与其余局部算子交换。
 源 \texttt{F2}：
-$K\le |d|+a,\ \Theta_oTz=0\Rightarrow P^a\Theta_d z=0$。
-对 $a$ 归纳；$a=0$ 时 $|d|>|o|$，故 $\Theta_d=0$。
-归纳步令 $W=P^a\Theta_dc_{\rm lev}$，对单处剩余元素 $h$，
-实际 tie 给 $c_{\rm lev}F_j(\rho_j(h)-1)=M_jZ_{j,h}$，
-$M_jc_{\rm lev}(\rho_j(h)-1)=0$。
-由 step，$W(\rho_j(h)-1)=P^a\Theta_{d+\mathbf1_j}Z_{j,h}=0$，
-后者用归纳及实际 $\Theta_oTZ_{j,h}=0$ 算子条件。
-因此 $W$ 右不变，全群 Higman 迹给 $Wc_{\rm lev}=W\Psi\Theta_o$。
-右乘 $Tz$ 即 $P^{a+1}\Theta_d z=0$，未在商内约去非单位。
+\[
+ K\le |d|+a,\quad\Theta_oTz=0\quad\Longrightarrow\quad P^a\Theta_d z=0 .
+\]
+对 $a$ 归纳。$a=0$ 时 $|d|>|o|$，故 $\Theta_d=0$。
+证明 $a+1$ 步，令 $W=P^a\Theta_dc_{\rm lev}$。
+单处元素 $h$ 的 tie 给 $c_{\rm lev}F_j(\rho_j(h)-1)=M_jZ_{j,h}$、
+$M_jc_{\rm lev}(\rho_j(h)-1)=0$，故
+$W(\rho_j(h)-1)=P^a\Theta_{d+\mathbf1_j}Z_{j,h}=0$，
+后者由归纳对任意向量 $Z_{j,h}v$ 应用：
+$K\le |d+\mathbf1_j|+a$ 且 $\Theta_oTZ_{j,h}=0$ 为原环算子恒等式。
+单处群生成全辅助群，故 $W$ 右不变。
+全群 Higman 迹给 $Wc_{\rm lev}=W\Psi\Theta_o$；
+右乘 $Tz$ 得 $P^{a+1}\Theta_d z=0$，不除以 $c_{\rm lev}$。
 
-令 $\mathscr I$ 为整 Hecke 多项式迹理想的原环提升，
-生成元为 $\ell^\nu\operatorname{tr}(N_x(g))$、
-$R_j(g)-X_jS_j(g)$（源实际在有限本征系统评价像中取理想）。
-加法映射 $\mathcal L(f)=\sum_{d\le o}\Theta_d\mathcal H(f_d)$，
-$\mathcal L(X^es)=\Theta_e\mathcal H(s)$，非环同态。
-对每个生成元的任意单项式倍数：
-$\ell^\nu$ 项由商模零；tie 项由
-$\kappa F_jR_j=\kappa M_jS_j$、$M_jR_j=0$ 及 step 消失，
-并与 Hecke 系数交换。故 $\kappa\mathcal L(\mathscr I)=0$。
-Ribet 元 $bf\in\mathscr I$，目标集合 $\mathcal X$ 上 $b=0$、
-$f_d=0$（$d<o$，逐坐标严格偏序）。
-令 $D_0=p_0(0)c_{\rm lev}^2$，则
-$P^K-D_0^KA_0^K=bv$（多项式差整除）。
-源选 $\kappa D_0^K\mid\ell^\nu$，写 $\ell^\nu=w\kappa D_0^K$，
-所以 $w\kappa\mathcal L(P^Kf)=0$，不用 $P,D_0$ 可逆。
+令 $S$ 为整 Hecke 多项式环在有限本征系统上的评价像，
+其迹理想为下述原环理想 $\mathscr I$ 的像：
+生成元 $\ell^\nu\operatorname{tr}(N_x(g))$ 与 $R_j(g)-X_jS_j(g)$。
+源 Ribet 元在评价像中给 $b,f$ 的整 Hecke 提升，
+以及 $bf\in\mathscr I$：取源理想原像中的 $F$ 并比较全部评价系数，
+利用整 Hecke 代数本身是本征系统上的函数代数，评价嵌入逐系数单射。
+定义加法映射 $\mathcal L(f)=\sum_{d\le o}\Theta_d\mathcal H(f_d)$；
+$\mathcal L(X^es)=\Theta_e\mathcal H(s)$，不是环同态。
+对生成元的任意单项式倍数，$\ell^\nu$ 项在商模零，
+tie 项用 $\kappa F_jR_j=\kappa M_jS_j$、$M_jR_j=0$ 及 step 消去；
+故 $\kappa\mathcal L(\mathscr I)=0$。
+Ribet 元还给 $\mathcal X$ 上 $b=0,\ f_d=0$ 对所有 $d\le o,d\ne o$，
+以及 $v_\ell(m_0f_o(\pi))$ 的预算。
+令 $D_0=p_0(0)c_{\rm lev}^2$，整多项式差给
+$P^K-D_0^KA_0^K=bv$。源要求 $\kappa D_0^K\mid\ell^\nu$，
+写 $\ell^\nu=w\kappa D_0^K$，于是
+$w\kappa\mathcal L(P^Kf)=w\kappa\mathcal L(bvf)+\ell^\nu\mathcal L(A_0^K f)=0$。
 
-取旧水平形式 $l,y$，$d_l l$ 整，$y$ 支撑于 $\mathcal X$，
-且在 $p_0(b)\ne0$ 谱分量上与 $l$ 相同（源用所有对角函数表述）。
-对 $T\mid s$ 有 $\mathcal H(s)l=\mathcal H(s)y$。
-原整算子环 $\mathcal E$ 中令 $e(U)=Ul$，
-循环左商 $B=\mathcal E/e^{-1}(\ell^\nu e(\mathcal E))$、$z=[\Psi]$；
-不要求 $B$ 自由。由 $l$ 旧水平不变，$\mathcal N\Psi l=c_{\rm lev}l$。
-故对 $T\mid s$，
+取旧水平形式 $l,y$，$d_l l$ 整，$y$ 支撑 $\mathcal X$，
+且对所有支撑于 $p_0(b)\ne0$ 的对角函数，作用于 $l,y$ 相同。
+故 $T\mid s$ 时 $\mathcal H(s)l=\mathcal H(s)y$。
+令 $\mathcal E$ 为整算子环、$e(U)=Ul$，取循环左商
+$B=\mathcal E/e^{-1}(\ell^\nu e(\mathcal E))$（分母为左理想），$z=[\Psi]$。
+左乘作用给 $\sigma:\mathcal E\to\operatorname{End}(B)$，$\ell^\nu B=0$；
+由 $l$ 全群固定及 Higman 迹，$\mathcal N\Psi l=c_{\rm lev}l$。
+因此对 $T\mid s$，
 \[
  \Theta_o\mathcal H(s)z=0
  \iff \exists V\in\mathcal E:\ \ell^\nu Vl=c_{\rm lev}\mathcal H(s)y .
 \]
-若 $d<o$，$\mathcal H(f_d)y=0$，取 $s=Tf_d$ 得
-$\Theta_oT\mathcal H(f_d)z=0$，F2 给 $P^K\Theta_d\mathcal H(f_d)z=0$。
-所以 $w\kappa\mathcal L(P^K f)z=0$ 只余
+若 $d\le o,d\ne o$，$\mathcal H(f_d)y=0$，取 $s=Tf_d$ 得
+$\Theta_oT\mathcal H(f_d)z=0$；F2 给 $P^K\Theta_d\mathcal H(f_d)z=0$。
+故 $w\kappa\mathcal L(P^K f)z=0$ 仅余
 $\Theta_o\mathcal H(w\kappa P^K f_o)z=0$。
-因 $T\mid w\kappa P^K f_o$，上式给整 $V$，
+该系数被 $T$ 整除，故存在整 $V$ 使
 $\ell^\nu Vl=c_{\rm lev}\mathcal H(w\kappa P^K f_o)y$。
-$b$ 在 $\mathcal X$ 零，代入多项式差及 $\ell^\nu=w\kappa D_0^K$，
-得到 $\ell^\nu Vl=\ell^\nu c_{\rm lev}\mathcal H(A_0^K f_o)y$。
+因 $b$ 在 $\mathcal X$ 零，右侧等于
+$\ell^\nu c_{\rm lev}\mathcal H(A_0^Kf_o)y$。
 此时才在原特征零形式空间消去 $\ell^\nu$。
-置 $s=A_0^K f_o$，即 $d_l c_{\rm lev}\mathcal H(s)y=V(d_l l)$ 整，
-且 $|A_0(\pi)|_\ell\ge1$ 给
-$v_\ell(m_0s(\pi))\le v_\ell(m_0f_o(\pi))$，
-$m_0$ 为分母估计的全局乘数，非 $\ell^\nu$。
-实际 \texttt{exists\_tie} 与 \texttt{ribet\_columns} 的局部算子和估值
-仍为必要供给；接通共同整点及 Gram 行列式预算，不宣告全部闭合。
+置 $s=A_0^K f_o$，得 $d_l c_{\rm lev}\mathcal H(s)y=V(d_l l)$ 整，
+且 $v_\ell(m_0s(\pi))\le v_\ell(m_0f_o(\pi))$。
+注意 $m_0$ 为分母估计全局乘数，非 $\ell^\nu$；
+$V$ 可依赖 $l,y$，但 $s$ 在选择 $l,y$ 之前已固定。
+仍消费实际单处 tie、Ribet 元素估值及整算子接口，不等于全部分母定理闭合。
 
 \subsection{关系保持的扭系数 cocycle 与 Artin--Rees}\label{core:graph-lattice} % 原v0.282
-核读 \texttt{New/Selmer/BlocksAndCocycles.lean}。
-固定同一系数 DVR $O$，有限列表示族 $u_x$，
-目标块表示 $\rho$，非零截断元 $a\in O$。
-令 $M=\prod_x M_n(O)$，其群作用为左乘
-$u_x(g)$；$V=(O/a)^r$ 以 $\rho$ 作用。
-定义 $b(g)=(u_x(g)-1)_x$，
-$B=\operatorname{span}_O\{b(g):g\in G\}\subset M$。
-\texttt{obeyingCocycles} 中的 $z$ 同时满足
-cocycle 恒等式及 $b(g)$ 的全部有限线性关系，
-故存在唯一 $O$ 线性映射 $p:B\to V$，
-$p(b(g))=z(g)$。因为
-\[
- g b(h)=b(gh)-b(g),\qquad
- z(gh)-z(g)=\rho(g)z(h),
-\]
-$B$ 是稳定子模且 $p$ 等变。
-Artin--Rees 引理（对 Noetherian 模 $M$、
-子模 $B$ 与理想 $(a)$）给某 $k$，
-$B\cap a^{k+1}M\subseteq aB$。
-因 $aV=0$，$p$ 在此交上为零，
-故可扩张到 $B'=B+a^{k+1}M$，定义
-$p'(b+a^{k+1}m)=p(b)$。
-无歧义且等变；其图
-\[
- Y=\{(b',p'(b')):b'\in B'\}\subset M\oplus V
-\]
-投影到 $M$ 单射，并包含
-$(b(g)+a^{k+1}m,z(g))$ 对任意 $g,m$。
-这就是源 \texttt{exists\_graph\_subrepresentation}，
-注意第二分量是扭模而 $Y$ 本身无扭，
-是有限自由 $O$ 格子。
-若各局部 $u_x$ 属于同一个允许的
-\texttt{Lift.InClass} 类，源的
-\texttt{InClass.of\_jointly\_injective}
-由投影将 $Y$ 放入同一类。
-设 $u_x$ 连续，则 $p'$ 在包含
-$a^{k+1}M$ 的开核上为零，
-故 $z$ 连续；若所有 $u_x$ 在指定惯性上为1，
-则 $b(g)=0$ 导致 $z(g)=0$。
-这证明 \texttt{obeyingCocycles.mem\_selmerModule}
-的连续性及非分歧部分，不需要把抽象函数
-先假定为连续。
+源 \texttt{BlocksAndCocycles.obeyingCocycles.exists\_graph\_subrepresentation}：
+同一系数 DVR $O$、有限列表示 $u_x$、目标块 $\rho$、非零截断元 $a$。
+$M=\prod_x M_n(O)$ 以 $u_x(g)$ 左乘，$V=(O/a)^r$ 以 $\rho$ 作用；
+$b(g)=(u_x(g)-1)_x$、$B=\operatorname{span}_O\{b(g)\}$。
+关系保持的 cocycle $z$ 消去 $b(g)$ 的全部有限线性关系，故唯一线性映射
+$p:B\to V,\ p(b(g))=z(g)$；由
+$gb(h)=b(gh)-b(g)$ 与 $z(gh)-z(g)=\rho(g)z(h)$，$B$ 稳定且 $p$ 等变。
+Artin--Rees 对 Noetherian 模 $M$、子模 $B$ 及理想 $(a)$ 给 $k\ge0$ 使
+$B\cap a^{k+1}M=a(B\cap a^kM)\subseteq aB$。
+因为 $aV=0$，$p$ 延拓为 $p':B'=B+a^{k+1}M\to V$，
+$p'(b+a^{k+1}m)=p(b)$ 无歧义且等变。
+图格子 $Y=\{(b',p'(b')):b'\in B'\}\subset M\oplus V$ 含
+$(b(g)+a^{k+1}m,z(g))$（任意 $g,m$）；第一投影单射，故 $Y$ 有限自由。
+对于局部限制，$Y$ 到各列矩阵格子的逐列投影是联合单射的等变映射；
+每个列格子在同一允许类时，\texttt{InClass.of\_jointly\_injective} 给 $Y$ 亦在该类。
+若 $u_x$ 连续，则在所有 $u_x(g)\equiv1\bmod a^{k+1}$ 的开邻域，
+$b(g)\in a^{k+1}M$ 故 $z(g)=0$；cocycle 公式延至所有点，证明连续性。
+若全部 $u_x$ 在指定惯性上为1，则 $z$ 亦零。
+这不预设关系保持函数连续。
 
-在 $Y$ 中有
-$a^{k+1}(b(g),z(g))=g y_0-y_0$，
-其中 $y_0=(a^{k+1}1_M,0)$。
-因此 $g\mapsto(b(g),z(g))$ 是分母允许的
-coboundary（乘非零 $a^{k+1}$ 后为 coboundary）。
-在有理潜在晶体表示中它为 coboundary，
-故属于格子晶体 cocycle 群。
-不能据此断言 $z$ 来自目标块格子 $L$ 的
-晶体 cocycle；它来自另一个允许格子 $Y$。
-这一区分是局部损失非零的根源。
+$C(g)=(b(g),z(g))$ 是 $Y$ 值 cocycle，
+$y_0=(a^{k+1}1_M,0)\in Y$ 且 $a^{k+1}C(g)=gy_0-y_0$。
+故有理化后为 coboundary；在潜在晶体 $Y$ 上，
+源晶体 cocycle 群对非零标量的饱和性（\texttt{of\_smul}）给 $C\in Z_f(Y)$。
+经第二投影 $Y\to V$ 恢复 $z$；不是说 $z$ 来自目标块格子 $L$ 的 $Z_f(L)$。
+此差别正是下节局部损失的来源。
 
 \subsection{局部对偶与统一相对长度预算}\label{core:local-dual-loss} % 原v0.282
 记 $\mathrm{relLength}(U,W)=\operatorname{length}_O(U/(U\cap W))$，
