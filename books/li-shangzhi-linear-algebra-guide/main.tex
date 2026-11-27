@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 % 三份来源按页段1--200、201--400、401--462顺序合并。
-% 第4批推进中：第一份MD全部8066行及第二份MD第1--1705行已整理；第5章完成，下次从第二份1706行（第6章 线性变换）接续。
+% 第4批推进中：第一份MD全部8066行及第二份MD第1--2794行已整理；下次从第二份2795行（6.5 特征向量）接续。
 % 原书1.2.4题号未见于MD，待核扫描，不补造题目。实际ElegantBook编译待验收。
 \chapter*{整理说明}
 本稿依据三段 MD 整理，保留原书的知识导航、例题、核心解题思路与专题拓展。冗长重复推导以等价的严格证明替代；题面或答案有冲突时明确注明校订依据。目录由 LaTeX 自动生成。数域 $F$ 指复数域的子域；向量坐标在矩阵运算时默认列排列，书写为有序数组时按语境解释。
@@ -1592,5 +1592,183 @@ $\Delta_n=e_{n-k}\prod_{i<j}(x_j-x_i)$。
  =-24x(x+2)(x-1)(x-2)=0.
 \]
 这亦为两多项式关于 $y$ 的结式。四个候选 $x$ 均使 $7x+2\ne0$，逐个回代得全部解 $(0,-1),(-2,1),(1,2),(2,3)$。
+
+
+\chapter{线性变换}
+\section{线性映射}
+\subsection*{知识导航}
+同一数域上 $T:V\to U$ 为线性映射，若对所有 $v,w\in V$、$a,b\in F$ 有 $T(av+bw)=aT(v)+bT(w)$。它保持零元及线性关系；给定定义域一组基，基向量的像可任意指定且唯一决定线性映射。设定义域基 $\mathcal B=(v_j)$、值域基 $\mathcal C=(u_i)$，矩阵 $M$ 的第 $j$ 列为 $[Tv_j]_{\mathcal C}$，故 $[Tv]_{\mathcal C}=M[v]_{\mathcal B}$。矩阵尺寸为 $\dim U\times\dim V$；即使原向量写为行，坐标仍按列排列。线性映射空间按逐点加法及数乘构成线性空间，有限维时其维数为两空间维数之积。同空间自映射称线性变换，值域为 $F$ 的映射称线性函数（线性泛函）。复合对应矩阵乘法，双射对应同构。
+\subsection*{例题分析与解答}
+\ex{6.1.1}
+判断以下九种映射的线性。
+\sol （1）$v\mapsto\lambda v+\beta$ 当且仅当 $\beta=0$ 时线性，因为零向量必须映为零。
+（2）$(x,y,z)\mapsto(x+y+1,y-z,2z-3)$ 非线性，零向量像非零。
+（3）$X\mapsto(X+X^{\mathsf T})/2$ 线性，由转置的线性。
+（4）$\mathbb C^{n\times m}\to\mathbb C^{m\times n}$，$X\mapsto\overline X^{\mathsf T}$ 不是复线性，而是共轭线性、实线性。
+（5）$\mathbb C\to\mathbb R$，$z\mapsto|z|$ 不为实线性，因为 $|-z|=|z|$。
+（6）$z\mapsto\bar z$ 不为复线性，因 $\overline{\mathrm i}=-\mathrm i$，但为实线性。
+（7）$X\mapsto\det X$ 在 $n=1$ 时线性，$n\ge2$ 时由 $\det(2I)=2^n\ne2$ 知非线性。
+（8）$X\mapsto\operatorname{tr}X$ 线性。
+（9）固定 $A$ 时 $X\mapsto AXA$ 线性，由乘法分配律。
+\ex{6.1.2}
+求平面分别绕原点旋转 $\alpha,\beta$ 的复合矩阵，并求关于与 $x$ 轴成角 $\alpha,\beta$ 的两条直线反射的两个复合矩阵。
+\sol 逆时针旋转矩阵与反射矩阵分别为
+\[
+ R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},
+ \quad H(\theta)=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}.
+\]
+旋转复合为 $R(\beta)R(\alpha)=R(\alpha+\beta)$；反射将幅角 $\varphi$ 变为 $2\theta-\varphi$，故
+$H(\beta)H(\alpha)=R(2(\beta-\alpha))$，$H(\alpha)H(\beta)=R(2(\alpha-\beta))$。亦可逐项用三角加法公式验证，原 MD 旋转乘积右下元的展开有误。
+\ex{6.1.3}
+（1）证明平面可逆线性变换 $x\mapsto Ax$ 使平行四边形面积乘 $|\det A|$；（2）求椭圆面积；（3）讨论矩阵 $\begin{pmatrix}1.2&-0.8\\-0.4&1.1\end{pmatrix}$ 对题图的作用。
+\sol （1）若两邻边为 $u,v$，则变换后邻边为 $Au,Av$，面积为 $|\det(A(u,v))|=|\det A|\,|\det(u,v)|$。对一般可测平面区域，由线性换元公式亦有同样的面积缩放关系。
+（2）半径 $a$ 的圆经 $\operatorname{diag}(1,b/a)$ 变为 $x^2/a^2+y^2/b^2=1$，面积乘 $b/a$，故为 $\pi ab$。原答案将正向矩阵误换为逆矩阵而未说明。
+（3）各点坐标按 $(x,y)\mapsto((6x-4y)/5,(-4x+11y)/10)$ 变换；直线段映为其两端像的连线。该矩阵行列式为1，保持面积及定向。原 MD 只给图6-4外链而无图形坐标，具体图形未能核验，保留此作图规则，不补造题图。
+\ex{6.1.4}
+已知 $\alpha_1=(1,-1,1),\alpha_2=(1,2,4),\alpha_3=(1,-2,4)$；$\beta_1=(1,-1),\beta_2=(1,-2),\beta_3=(1,2)$。问两方向是否存在线性映射将对应向量逐个映到对方。
+\sol 将原像、像排成列矩阵 $K,B$。$\det K=12$，故从 $\mathbb R^3$ 到 $\mathbb R^2$ 的映射唯一存在，矩阵为
+$BK^{-1}=\begin{pmatrix}1&0&0\\-8/3&-1&2/3\end{pmatrix}$。
+反向不可能，因为 $\beta_3=4\beta_1-3\beta_2$，但 $4\alpha_1-3\alpha_2=(1,-10,-8)\ne\alpha_3$。
+\ex{6.1.5}
+求次数小于 $n$ 的多项式空间中一组基，使导数变换矩阵为 $N_n$（上副对角元为1）。
+\sol 取 $(1,x,x^2/2!,\ldots,x^{n-1}/(n-1)!)$。各多项式次数不同，故为基；首项导数为零，其余导数为前一基向量，故矩阵正是 $N_n$。
+\ex{6.1.6}
+求下列变换在指定基下的矩阵：（1）$(x,y,z)\mapsto(x,y,0)$，自然基；（2）导数变换，幂基 $1,x,\ldots,x^{n-1}$；（3）复数作为实二维空间，$z\mapsto(a+b\mathrm i)z$，基 $1,\mathrm i$。
+\sol （1）$\operatorname{diag}(1,1,0)$。（2）矩阵仅第 $(j,j+1)$ 元为 $j$（$1\le j<n$），其余为零。（3）$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$，两列分别为 $a+b\mathrm i,-b+a\mathrm i$ 的坐标。
+\ex{6.1.7}
+设变换依次将 $(0,0,1),(0,1,1),(1,1,1)$ 映为 $(2,3,5),(1,0,0),(0,1,-1)$。求自然基及原像基下的矩阵。
+\sol 令
+$K=\begin{pmatrix}0&0&1\\0&1&1\\1&1&1\end{pmatrix}$、$B=\begin{pmatrix}2&1&0\\3&0&1\\5&0&-1\end{pmatrix}$。自然基下 $A=BK^{-1}$，原像基下 $C=K^{-1}B$，具体为
+\[
+ A=\begin{pmatrix}-1&-1&2\\1&-3&3\\-1&-5&5\end{pmatrix},
+ \qquad C=\begin{pmatrix}2&0&-2\\1&-1&1\\2&1&0\end{pmatrix}.
+\]
+由 $AK=B,KC=B$ 直接验证。
+\ex{6.1.8}
+设行向量映射 $T(x)=xD$，$D=\begin{pmatrix}1&2\\2&3\\3&4\end{pmatrix}$。求自然基及定义域基 $(1,1,0),(1,0,1),(0,1,1)$、值域基 $(1,0),(1,1)$ 下的矩阵。
+\sol 矩阵右乘保持线性组合。自然基采用列坐标，故矩阵为 $D^{\mathsf T}$。记定义域、值域基列矩阵为 $P,Q$，则新矩阵为
+\[
+ Q^{-1}D^{\mathsf T}P
+ =\begin{pmatrix}-2&-2&-2\\5&6&7\end{pmatrix}.
+\]
+此处 $Q=\begin{pmatrix}1&1\\0&1\end{pmatrix}$、$P=\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}$。
+\ex{6.1.9}
+在二阶矩阵空间的基 $(E_{11},E_{12},E_{21},E_{22})$ 下求右乘 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的矩阵；证明 $X\mapsto AX-XA$ 不可逆；证明左乘 $A$ 与右乘 $B$ 交换。
+\sol （1）按行展开，矩阵为 $\operatorname{diag}(A^{\mathsf T},A^{\mathsf T})$，因为 $E_{11}A=aE_{11}+bE_{12}$、$E_{12}A=cE_{11}+dE_{12}$，另一行同理。（2）单位阵在核中，故非单射。（3）对任意 $X$，$A(XB)=(AX)B$，不要求 $AB=BA$。
+\ex{6.1.10}
+在无限维空间 $F[x]$ 上令 $D(f)=f',M(f)=xf$，证明 $DM-MD=I$。
+\pf $(xf)'-xf'=f$。这不与例4.7.3矛盾，因为此处空间无限维，有限阶迹的论证不适用。
+\ex{6.1.11}
+在次数小于 $n$ 的多项式空间中，令 $T(f)(x)=f(x+1),D(f)=f'$，证明 $T=\sum_{j=0}^{n-1}D^j/j!$。
+\pf 多项式 Taylor 公式 $f(x+1)=\sum_{j=0}^{n-1}f^{(j)}(x)/j!$ 对每个 $f$ 成立。因 $D^n=0$，该式为有限和，不涉及无穷级数收敛。
+\ex{6.1.12}
+对实 $m\times n$ 矩阵 $A$，证明 $\operatorname{tr}(A^{\mathsf T}A)=0$ 当且仅当 $A=0$。
+\pf $\operatorname{tr}(A^{\mathsf T}A)=\sum_{i,j}a_{ij}^2$，实数平方和为零恰当每项为零。复矩阵应改用共轭转置才能得同一结论。
+\ex{6.1.13}
+若线性泛函 $f:M_n(F)\to F$ 满足 $f(AB)=f(BA)$ 对所有 $A,B$ 成立，证明 $f=c\operatorname{tr}$。
+\pf $i\ne j$ 时 $E_{ii}E_{ij}=E_{ij},E_{ij}E_{ii}=0$，故 $f(E_{ij})=0$；又 $E_{ij}E_{ji}=E_{ii},E_{ji}E_{ij}=E_{jj}$，故所有对角单位的像为同一常数 $c$。由线性展开 $f(A)=c\sum_i a_{ii}$。$n=1$ 时直接取 $c=f(1)$。
+
+\section{坐标变换}
+\subsection*{知识导航}
+设有序基 $\mathcal B,\mathcal B'$ 满足 $\mathcal B'=\mathcal B P$，其中 $P$ 的列是新基向量在旧基下的坐标，称为从旧基到新基的过渡矩阵。向量的旧、新坐标分别为 $x,y$，则 $x=Py,y=P^{-1}x$。线性映射的定义域、值域分别换基 $P,Q$，矩阵由 $A$ 变为 $Q^{-1}AP$；对于自同态在同一空间同步换基，变为 $P^{-1}AP$。须区分基的变换方向与坐标的变换方向。
+\subsection*{例题分析与解答}
+\ex{6.2.1}
+设两组基为
+\[
+ \mathcal B=((1,2,3),(2,1,0),(1,0,0)),\
+ \mathcal C=((1,1,2),(2,1,3),(4,3,8)).
+\]
+求从 $\mathcal B$ 到 $\mathcal C$ 的过渡矩阵；求 $\alpha=\alpha_1+3\alpha_2-4\alpha_3$ 的两组坐标；求将 $\alpha_i$ 映为 $\beta_i$ 的变换在两组基下的矩阵。
+\sol 两基列矩阵记为 $K,T$。精确消元得
+\[
+ P=K^{-1}T=\begin{pmatrix}2/3&1&8/3\\-1/3&-1&-7/3\\1&3&6\end{pmatrix},
+ \qquad \det P=1/3.
+\]
+旧坐标 $(1,3,-4)^{\mathsf T}$，新坐标 $P^{-1}(1,3,-4)^{\mathsf T}=(17,3,-5)^{\mathsf T}$。变换在 $\mathcal B$ 下的矩阵为 $P$，在 $\mathcal C$ 下为 $P^{-1}PP=P$。
+\ex{6.2.2}
+令 $\omega_j=\exp(2\pi j\mathrm i/n)$，$f_j(x)=\prod_{k\ne j}(x-\omega_k)$（$0\le j<n$）。证明这些多项式为次数小于 $n$ 的多项式空间的一组基，求幂基到该基的过渡矩阵。
+\pf 必须假定 $F$ 包含全部 $\omega_j$，例如 $F=\mathbb C$；原题任意数域的条件不足。若 $\sum_j c_j f_j=0$，在 $\omega_i$ 处取值得 $c_i f_i(\omega_i)=0$，且 $f_i(\omega_i)\ne0$，故全部系数为零。又
+$f_j(x)=(x^n-1)/(x-\omega_j)=\sum_{k=0}^{n-1}\omega_j^{n-1-k}x^k$，
+故过渡矩阵第 $(k+1,j+1)$ 元为 $\omega_j^{n-1-k}$。原 MD 单位根角度遗漏下标 $j$。
+\ex{6.2.3}
+设变换在基 $(\alpha_1,\alpha_2,\alpha_3)$ 下矩阵为
+$A=\begin{pmatrix}1&2&3\\3&1&2\\2&3&1\end{pmatrix}$，求在（1）$(\alpha_3,\alpha_1,\alpha_2)$；（2）$(\alpha_1+\alpha_2+\alpha_3,\alpha_1+\alpha_2,\alpha_2+\alpha_3)$ 下的矩阵。
+\sol 相应过渡矩阵为 $P_1=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$、$P_2=\begin{pmatrix}1&1&0\\1&1&1\\1&0&1\end{pmatrix}$。计算 $P_i^{-1}AP_i$，分别得 $A$ 本身及
+$\begin{pmatrix}6&4&6\\0&-1&-1\\0&1&-2\end{pmatrix}$。
+\ex{6.2.4}
+令 $V=\{f(\cos x):\deg f<n\}$，求基 $(1,\cos x,\ldots,\cos^{n-1}x)$ 到 $(1,\cos x,\cos2x,\ldots,\cos(n-1)x)$ 的过渡矩阵。
+\sol 原 MD 定义 $V$ 时漏掉次数限制；全体多项式的复合空间为无限维，不能用这两个有限组作基。令 $t=\cos x$，由 $t$ 取遍 $[-1,1]$，幂基无关。定义 Chebyshev 多项式 $T_0=1,T_1=t,T_{m+1}=2tT_m-T_{m-1}$，则 $\cos mx=T_m(t)$，次数为 $m$，首项系数为 $2^{m-1}$（$m\ge1$）。新基也是一组基，过渡矩阵的第 $m+1$ 列为 $T_m$ 的升幂系数。显式地
+\[
+ T_m(t)=\sum_{j=0}^{\lfloor m/2\rfloor}
+ (-1)^j\left(\sum_{k=j}^{\lfloor m/2\rfloor}
+ \binom m{2k}\binom kj\right)t^{m-2j}.
+\]
+该式由 $(\cos x+\mathrm i\sin x)^m$ 的实部展开而来；例如 $T_2=2t^2-1,T_3=4t^3-3t,T_4=8t^4-8t^2+1,T_5=16t^5-20t^3+5t$。
+
+\section{像与核}
+\subsection*{知识导航}
+对线性映射 $T:V\to U$，$\ker T=\{v:Tv=0\}$、$\operatorname{im}T=\{Tv:v\in V\}$ 均为子空间。取核的一组基，扩充成定义域基；新添向量的像无关且张成像空间。故有限维时 $\dim V=\dim\ker T+\dim\operatorname{im}T$，秩为像的维数。矩阵模型中，核为齐次解空间，像为列空间。几何上，投影的核为被压缩方向，像为投影所在空间。
+\subsection*{例题分析与解答}
+\ex{6.3.1}
+设变换在基 $(\alpha_1,\alpha_2,\alpha_3)$ 下矩阵为
+$A=\begin{pmatrix}1&-3&2\\-3&9&-6\\2&-6&4\end{pmatrix}$。求核、像，并扩充核的基求新矩阵。
+\sol $A=(1,-3,2)^{\mathsf T}(1,-3,2)$，核由 $x_1-3x_2+2x_3=0$ 给出，基为 $\beta_1=3\alpha_1+\alpha_2,\beta_2=-2\alpha_1+\alpha_3$；像基为 $\alpha_1-3\alpha_2+2\alpha_3$。添加 $\beta_3=\alpha_1$，则 $T\beta_3=-3\beta_1+2\beta_2+14\beta_3$，故新矩阵为
+$\begin{pmatrix}0&0&-3\\0&0&2\\0&0&14\end{pmatrix}$。
+\ex{6.3.2}
+求次数小于 $n$ 的实多项式空间上导数变换的核、像及维数，判断二者是否直和为全空间。
+\sol $n\ge1$ 时核为常数多项式空间，维数1；像为次数小于 $n-1$ 的空间，维数 $n-1$，符合秩零化度公式。若 $n\ge2$，核包含于像且非零，不为直和；若 $n=1$，像为零、核为全空间，恰为直和。原答案遗漏 $n=1$ 的例外。
+\ex{6.3.3}
+设 $T:V\to U$ 为有限维线性映射，$W$ 为 $V$ 的子空间，证明 $\dim T(W)\ge\dim W-\dim V+\operatorname{rank}T$。
+\pf 原题将 $W$ 写成 $U$ 的子空间，导致限制映射未定义，应为 $V$ 的子空间。由 $T|_W$ 的秩零化度，
+$\dim T(W)=\dim W-\dim(W\cap\ker T)\ge\dim W-\dim\ker T$，代入 $\dim\ker T=\dim V-\operatorname{rank}T$ 即得。
+\ex{6.3.4}
+证明 $\operatorname{rank}T-\operatorname{rank}T^2=\dim(\ker T\cap\operatorname{im}T)$。
+\pf 将 $T$ 限制在 $\operatorname{im}T$ 上，其核为交空间，像为 $\operatorname{im}T^2$，应用秩零化度公式即得。
+\ex{6.3.5}
+若 $T^2=T$，证明 $V=\operatorname{im}T\oplus\ker T$、矩阵秩等于迹，且可在适当基下成为坐标投影。
+\pf $v=Tv+(v-Tv)$，两项分别属于像、核；若 $w=Tu$ 且 $Tw=0$，则 $w=T^2u=Tw=0$。取像基在前、核基在后，矩阵为 $\operatorname{diag}(I_r,0)$，所以是投影且迹等于秩 $r$；其他基下由相似不变性成立。
+\ex{6.3.6}
+设 $\operatorname{rank}T=r$，证明 $T^2=0$ 等价于 $\operatorname{im}T\subseteq\ker T$，等价于某基下矩阵为 $\begin{pmatrix}0_{r\times r}&N\\0&0\end{pmatrix}$，也等价于某基下矩阵为
+$\begin{pmatrix}0&I_r&0\\0&0&0\\0&0&0\end{pmatrix}$（块大小 $r,r,n-2r$）。
+\pf 前两条件由定义等价。若成立，取像基 $u_1,\ldots,u_r$，选择 $Tv_i=u_i$，并以 $w_1,\ldots,w_{n-2r}$ 扩充像基为核基。$r\le n-r$ 由维数公式成立。向量组 $(u_i,v_i,w_j)$ 无关：对零组合施行 $T$ 得 $v_i$ 系数全零，再由核基无关得其余系数全零；个数为 $n$，故为基。此基给出第三种块标准形，也属于第二种形式。任一种块形的平方均为零，故等价。
+\ex{6.3.7}
+若线性泛函 $f,g:V\to F$ 有相同的核，证明存在非零 $c$ 使 $g=cf$。
+\pf 若 $f=0$，则 $g=0$，取 $c=1$。否则取 $u$ 使 $f(u)=1$，由核相同知 $g(u)\ne0$。任意 $v$ 有 $v-f(v)u\in\ker f=\ker g$，故 $g(v)=g(u)f(v)$。
+
+\section{线性变换}
+\subsection*{知识导航}
+同阶矩阵 $A,B$ 相似，若存在可逆 $P$ 使 $B=P^{-1}AP$。它是等价关系，表示同一个线性变换在不同基下的矩阵。相似保持迹、行列式、秩、特征多项式及所有矩阵多项式的秩，因为 $f(B)=P^{-1}f(A)P$。这些不变量可用于排除相似，但单个不变量相同不保证相似。
+\subsection*{例题分析与解答}
+\ex{6.4.1}
+判断以下两对矩阵是否相似：（1）$I_3+2E_{12}+3E_{13}$ 与 $I_3+2E_{12}+3E_{23}$；（2）$I_4+2E_{12}+3E_{23}$ 与 $I_4+2E_{12}+3E_{34}$。
+\sol （1）减 $I_3$ 后秩分别为1和2，不相似。（2）减 $I_4$ 后平方分别为 $6E_{13}$ 和零，秩不同，故不相似。
+\ex{6.4.2}
+证明秩一方阵 $A$ 在 $A^2\ne0$ 时相似于 $\operatorname{diag}(a,0,\ldots,0)$（$a=\operatorname{tr}A\ne0$），在 $A^2=0$ 时相似于 $\operatorname{diag}(N_2,0)$。
+\pf 由秩一分解 $A=uv^{\mathsf T}$，有 $A^2=aA$，$a=v^{\mathsf T}u$。若 $a\ne0$，$\operatorname{im}A\cap\ker A=0$，由维数公式直和为全空间；像上一维限制为乘 $a$，核上为零。若 $a=0$，由例6.3.6（$r=1$）取得所述标准形。
+\ex{6.4.3}
+若 $\operatorname{rank}(A-I)=1,(A-I)^2=0$，证明 $A\sim\operatorname{diag}(J_2(1),1,\ldots,1)$。
+\pf 对 $A-I$ 应用上题的幂零情形，所得相似变换两边加 $I$ 即得。原 MD 在计算平方时混写 $A$ 与 $A-I$；此处只对 $A-I$ 使用平方为零条件。该类变换称为平延（transvection）。
+\ex{6.4.4}
+设 $\mathcal A$ 在基 $(1,0),(0,-1)$ 下的矩阵为 $\begin{pmatrix}2&-1\\5&-3\end{pmatrix}$；$\mathcal B$ 在基 $(0,1),(1,1)$ 下的矩阵为 $B=\begin{pmatrix}1&3\\2&7\end{pmatrix}$。求 $\mathcal A+\mathcal B,\mathcal{AB},\mathcal{BA}$ 在第二组基下的矩阵。
+\sol 正确过渡矩阵 $P=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$，由旧基列矩阵乘 $P$ 等于新基列矩阵确定。故
+$A=P^{-1}\begin{pmatrix}2&-1\\5&-3\end{pmatrix}P=\begin{pmatrix}-4&-11\\1&3\end{pmatrix}$。于是
+\[
+ A+B=\begin{pmatrix}-3&-8\\3&10\end{pmatrix},\
+ AB=\begin{pmatrix}-26&-89\\7&24\end{pmatrix},\
+ BA=\begin{pmatrix}-1&-2\\-1&-1\end{pmatrix}.
+\]
+原 MD 过渡矩阵符号有误，导致三个结果均不正确；以上由精确乘法及 $A_1P=PA$ 校验。
+\ex{6.4.5}
+求可逆 $P$ 使 $P^{-1}\operatorname{diag}(1,2,3)P=\operatorname{diag}(3,1,2)$。
+\sol 条件等价于 $AP=PB$，故 $P$ 的三列依次是属于特征值3、1、2的非零特征向量。全部解为 $P=(ce_3,ae_1,be_2)$，其中 $a,b,c\ne0$；取三参数为1即原书所给的置换矩阵。
+\ex{6.4.6}
+设变换在基 $(1,-1),(1,1)$ 下矩阵为 $\begin{pmatrix}2&3\\0&1\end{pmatrix}$，求在基 $(2,0),(-1,1)$ 下的矩阵。
+\sol 过渡矩阵 $P=\begin{pmatrix}1&-1\\1&0\end{pmatrix}$，计算 $P^{-1}AP=\begin{pmatrix}1&0\\-4&2\end{pmatrix}$。
+\ex{6.4.7}
+若同阶 $A$ 可逆，证明 $AB$ 与 $BA$ 相似。
+\pf $BA=A^{-1}(AB)A$。
+\ex{6.4.8}
+若 $A\sim B,C\sim D$，证明 $\operatorname{diag}(A,C)\sim\operatorname{diag}(B,D)$。
+\pf 若 $B=P^{-1}AP,D=Q^{-1}CQ$，则以 $\operatorname{diag}(P,Q)$ 作相似变换即得。
 
 \end{document}
