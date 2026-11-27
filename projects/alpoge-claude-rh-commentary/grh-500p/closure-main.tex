@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.323（Ribet总估值与深度提升预算）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.324（tame指数与终端依赖审计）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5715,8 +5715,8 @@ $b<Kp^2$、$2G<Kp$、$W\le K$。
 
 \subsection{tame 类型中与分歧指数无关的指数} % 原v0.283
 源 \texttt{tame\_types\_exponent} 在
-$\Gamma\simeq G_{\mathbb Q_p}$ 情形要求
-$K_s$ 同时允许 $X^M-1$ 与一个整 monic
+$\Gamma\to G_{\mathbb Q_p}$ 为开嵌入且满射的情形（故为拓扑群同构），
+要求所有 $\mathrm{IsWeilPair}(s,0)$ 的 $K_s$ 同时允许 $X^M-1$ 与一个整 monic
 多项式 $q_s$，其中
 $M=\operatorname{lcm}_{1\le j\le r}(p^j-1)$，
 $\deg q_s\le N$。
@@ -5734,7 +5734,14 @@ $\varpi\mapsto\zeta_M\varpi$，
 固定未分歧部分。
 这给 \texttt{exists\_tameChart} 的域论数据；
 实际 tilt、Witt Teichmuller 提升与 chart
-结构仍由该源的 period 构造给出。
+结构仍由该源的 period 构造给出。源在此并非断言原表示已晶体：
+对每个允许格子，以 $X^M-1$ 杀惯性线性 Frobenius，
+使用 tame 惯性分解、$\mathrm{linearFrob}$ 的乘法律和 near-one 核开性，
+证明限制到 chart 子群后惯性在潜在晶体 period 上平凡；
+再用 \texttt{isCrystalline\_of\_inertia\_fixes} 得晶体性。
+保留原 $F$ 条件及相应跳跃，才可调用上一节 $K=\bot$ 的普适侧。
+目标格子的原条件为 $\mathrm{InClass}(F,K_{s^{-1}},U')$，
+对偶方向不可省略。
 由于每个 $p^j-1<p^r$，
 $M\le\prod_{j=1}^r(p^j-1)<p^{r^2}$。
 源 chart 的 $d$ 因 tame 性至多1，
@@ -5742,15 +5749,14 @@ $M\le\prod_{j=1}^r(p^j-1)<p^{r^2}$。
 
 两侧惯性多项式次数均至多 $N$。
 对第三侧 $(Y\otimes L)^\vee(1)$，
-源 \texttt{exists\_isKilledBy\_tateDual\_tensor}
+源 \texttt{PairingDefs.exists\_isKilledBy\_tateDual\_tensor}
 给 monic 多项式次数至多 $N^2$：
-取两多项式的伴随矩阵 $A,B$，
-$A\otimes B$ 的特征多项式为整 monic，
-次数是次数之积；Cayley--Hamilton
-及两侧分别满足原多项式，将其恒等式
-沿张量表示传递。源使用 $s^{-1}$ 的作用
-以吸收对偶，惯性 cyclotomic 在潜在晶体
-线性 Frobenius 的 Tate 因子为1；
+在 $\mathbb Z_p[X]/(q)\otimes_{\mathbb Z_p}\mathbb Z_p[X]/(q')$
+上用乘 $\bar X\otimes\bar X$ 的特征多项式（两伴随矩阵的张量积），
+其秩为两次数之积，Cayley--Hamilton 给湮灭；
+经两侧线性 Frobenius 的多项式评价与张量相容性传递，再取 Tate 对偶。
+在源调用中，两侧多项式均在 $s^{-1}$ 处选取，第三侧在 $s$ 处被杀；
+惯性 Weil 对的指数0使潜在晶体线性 Frobenius 的 Tate 因子为1；
 必须使用该源相容性，不可将一般
 cyclotomic 字符在惯性上断言为1。
 
@@ -5769,15 +5775,22 @@ $r^2(D+1)\le\kappa$。
 额外 $X-1$ 来自平凡商：若 $s-1$ 将
 扩张送入核，而核被 $q_s(s)$ 杀，
 则乘积杀整个扩张。
-在 $z$ 指数逐次下降的递推中，
-只有 $\bar Q(\bar\zeta_M^j)=0$ 时
-需要额外 $p$ 幂损失。
-因 $\bar Q$ monic 且 $\bar\zeta_M^j$
-互异，此类指数至多 $\deg Q\le D+1$；
-每次损失由 $M\le p^{r^2}$ 支付，
-总预算为 $r^2(D+1)$。
-其余指数的 $\bar Q$ 值为单位，
-可在 Witt 环消去对应提升系数。
+在 \texttt{killsCokernel\_of\_isKilledBy} 中，
+设 $m=r^2$、$M\le p^m$，$I=\{1,\ldots,M-1\}$；
+初始见证 $z^\nu$ 在模 $p^{\kappa+1}$ 的 lift ideal 中，$0\le\nu<M$。
+递推保持
+\[
+ p^{m\,\#\{j:\nu<j<M,\ \bar Q(\bar\zeta_M^j)=0\}}z^\nu
+ \ \in\ \mathrm{liftIdeal}(p^{\kappa+1},0,i).
+\]
+当 $\nu$ 降1且对应根值为零时，源 \texttt{mem\_liftIdeal\_zero\_of\_mem\_one}
+由阶乘估值差及 $v_p(\nu)<m$ 支付至多 $m$；
+否则用 \texttt{exists\_z\_dvd\_sub\_const} 分解提升系数，
+对 tame 生成元的幂作 $Q$ 加权和，扩张格子上的 $Q$ 湮灭使结果可除 $z$；
+$\bar Q(\bar\zeta_M^\nu)\ne0$ 使对应 Witt 标量为单位，可消去。
+这是两个不同的递推供给，而非对 tame 群阶作平均。
+因 $\bar Q$ monic 且 $\bar\zeta_M^j$ 在 $I$ 上互异，
+坏指数至多 $\deg Q\le D+1$。降至0的总指数不超过 $m(D+1)\le\kappa$。
 这是次数而非分歧指数乘次数的根源。
 逐步 $z$ 除性、首项格子恒等式与
 初始提升理想见证仍须由源
@@ -5801,13 +5814,63 @@ $3(\kappa+(48(\eta+W)+4)d)$，
 此处已验证域论、根数及指数吸收，
 仍未验证实际 period 格子提升和安全性。
 
+\paragraph{安全性到连续 cup 边界的准确接口。}
+源 \texttt{CupProductBound.Pairing.IsSafe}$(e,w,y)$ 是
+$p^eP_{\rm Witt}(S.\mathrm{wittFst}(w),S'.\mathrm{wittFst}(y))\in\mathrm{smallPart}$；
+不是范数有界或仅在分式 period 环中成立。
+源 \texttt{LongGap.SidePairing.isSafe\_of\_exponents} 要求第三侧在最近切点
+有实际深度提升及反单调指数。对两侧允许跳跃 $u,u'$，
+相应指数和必须严格为正：
+\[
+ o(a,u)+o'(a,u')+
+ 1_{a\ge l}\,o_2(a-l,-u-u'-1)>0.
+\]
+源给带 \texttt{zTauUnit} 的两个安全性结论；
+另用 \texttt{isSafe\_smul\_sub} 处理群作用差值。
+传播后的三向量 $x,w,x'$ 分别提升 $p^{e_1}c,p^{e_1}c,p^{e_2}c'$。
+令 $\varphi$ 为 period Frobenius，\texttt{of\_isSafe} 的真实条件是
+对所有 $g,h$（源 \texttt{galMonoid}），下列四对同时满足指数 $e_3$ 的安全性：
+\[
+\begin{aligned}
+ &((g-1)x,\ g(h-1)x'),\\
+ &(w-x,\ (g-1)x'),\\
+ &((g-1)w,\ g(\varphi-1)x'),\\
+ &(\varphi x-w,\ (g-1)\varphi x').
+\end{aligned}
+\]
+且 $e_1+e_2+e_3\le E_*$。
+前两侧提升的平凡商评价必须精确等于指定值，不以同余近似替代。
+\texttt{LongGap.scaledCupBounds\_of\_points\_at\_cuts}
+将最近切点传播恒等式与这些四对条件衔接。
+\texttt{CupProductBound.Pairing.ScaledCupBounds.of\_isSafe} 使用
+\texttt{TateTwist.smallPart\_spec} 的解与单射性质，
+先解 Frobenius 差分，再构造 $\Gamma'$ 上的修正1上链 $k(g)$；
+源比较给缩放后的 cup 等于该上链的 coboundary（含源给出的单位乘数）。
+near-one 条件证明上链局部常值，限制到开子群的 $H^2$ 类为零；
+限制与余限制给原类被素于 $p$ 的指数杀，而原类被 $p^m$ 杀，
+故原类零。这解释为何需要连续性与素于 $p$ 的指数，
+不是只在开子群上获得形式等式就足够。
+以上为源接口及直接调用核对；\texttt{smallPart\_spec}、首项格子、
+指数安全性及差分解的实际整性仍待独立验收。
+
 \section{文献、Lean 对应与验证界限}\label{core:block-audit}
 \subsection{验收边界与文献取舍}
-本次仅按主题重排既有证明；原历史层标题与正文见
+本稿按主题重排既有证明并逐步补写必要前件及代数推导；原历史层标题与正文见
 \href{https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/ef12278adec89f0382f9ca50e01a190cc5a635ed/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex}{v0.300 固定原稿}，各节源码注释保留原层版本。
+固定源的 \texttt{Statements.lean} 仅导入 Mathlib，实际四种命题类型定义已核对；
+\texttt{Main.lean} 的五个声明均直接或间接消费 \texttt{New.grh}。
+\texttt{New/Main.lean} 的实际调用顺序为：
+\texttt{star\_inequality} 消费 \texttt{exists\_family\_covolumeSq\_le}
+与 \texttt{integral\_forms\_long}；
+后者消费 \texttt{exists\_isFitFamily}、\texttt{volume\_iota\_eq\_prod\_liftVolume}
+及两项高度界（乘积公式）；前者消费 \texttt{short\_forms} 与 \texttt{enough\_forms}。
+\texttt{eventually\_primeError\_le\_rpow} 再消费 \texttt{exists\_data}、
+极性窗口及主不等式；\texttt{New.grh} 最后消费单侧判据。
+已将精简版直接调用证据补入既有终端义务台账，不把旧版 allChi 调用链混同此版本。
 新版 README 报告五个定理均通过 Lean 内核及 Comparator，
 公理仅为 \texttt{propext}、\texttt{Classical.choice}、
-\texttt{Quot.sound}；本轮未独立重放，不将报告冒充本地结果。
+\texttt{Quot.sound}；本轮未独立重放，未取得展开证明项的完整传递依赖，
+不将报告冒充本地结果。
 \texttt{REFERENCES.md} 所列196条中仅57条核对过具体位置，
 故不得把全部 \texttt{Lib} 视为已核实的文献引用。
 经典 Euler 乘积、函数方程、Gram 行列式不等式与乘积公式
