@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.308（深度计数与循环锥精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.309（相干主项与频率格点精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -1203,106 +1203,50 @@ $\omega\cdot\nu=\eta\,\mathrm{rowWt}(\nu_i)/2$。
 取 $\alpha=0,u=P^\ell$，得非零系数 $\deg_j\nu\le Nnk(\ell+2)P^\ell$。
 实际 Levi 共轭、张量消去及对角配对另须验收。
 
-\subsection{相干主项的共同归一化} % 原v0.266
-核对 \texttt{Moments.lean} 的
-\texttt{energy\_fixingSet\_le} 与
-\texttt{GlobalSieve.lean} 的 \texttt{sieve}，
-以及 \texttt{Setup.lean} 的
-\texttt{packetConst\_mul\_mass\_le}。
-设 $f$ 为无限处数，$k=|\kappa|$（此处不是
-源在模式匹配后的 $k-1$），$n=\varrho+1$，
-$V=\mathrm{vol}(\widehat O_E)$，
-$c_G=\mathrm{openCellConst}>0$，$I$ 为
-BesselCoord 的基数，$\nu=\mathrm{unipCovolume}$，
+\subsection{相干主项的共同归一化}\label{core:coherent-main} % 原v0.266
+核对 \texttt{Moments.energy\_fixingSet\_le}、\texttt{GlobalSieve.sieve}、
+\texttt{Setup.packetConst\_mul\_mass\_le}。
+$f$ 为无限处数、$k=|\kappa|$、$n=\varrho+1$、
+$V=\mathrm{vol}(\widehat O_E)$、$c_G=\mathrm{openCellConst}>0$、
+$I=|\mathrm{BesselCoord}|$、$\nu=\mathrm{unipCovolume}$、
 $D=\mathrm{mainEnergy}$、$\mathfrak d=\mathrm{besselDegree}$。
-置
-\[
- L_{v,j}=\mathrm{frameScaleSq}(v,j)>0,\quad
- L_*=\prod_{v,j}L_{v,j},\quad
- F_*=\prod_{v,j} L_{v,j}^{k+2(\varrho-j)}.
-\]
-实际 \texttt{frameScaleProd} 为 $F_*$。
-而 \texttt{Moments} 中在 $k$ 的后继模式匹配
-后出现的标量 $r_0$ 为
-\[
- r_0=\frac{c_G^{f/2}}I
- \prod_{v,j}L_{v,j}^{k-1+2(\varrho-j)}
- =\frac{c_G^{f/2}F_*}{I L_*}.
-\]
-特别是 $r_0>0$，且不能把后继模式匹配后的
-指数错当成原 $k+2(\varrho-j)$。
+$L_{v,j}=\mathrm{frameScaleSq}(v,j)>0$、
+$L_*=\prod_{v,j}L_{v,j}$、$F_*=\prod_{v,j}L_{v,j}^{k+2(\varrho-j)}$，
+则 $r_0=c_G^{f/2}F_* /(I L_*)$；
+源后继模式匹配中的指数为 $k-1+2(\varrho-j)$。
 
-记 $a=|A|\le f$，$y=b^{-6ka}$。
-对任意有限相干 link 族，源按同一末值 $t$
-分组，用 \texttt{exists\_hasSum\_cosetAmplitude}
-展开为有限 Weyl 截断的极限。
-对每个有限截断选共同有限处集 $T$，使 Weyl
-参数为 $T$ 单位且实际项在 $T$ 外整。
-再取同一个水平群 $Z$ 及充分小的紧开邻域
-$L_0$（有限个 $t$ 的邻域条件取交）。
-有限处 sieve 系统的底层界
-$e=(1+b^{-6})y$；各无限处系统的底层界
-$(1+b^{-10})/\deg_v$。
-前轮 \texttt{sum\_blocks\_le\_topKernel}
-及 \texttt{sieve} 若满足其实际前件，给
+$a=|A|\le f$、$y=b^{-6ka}$。
+任一有限相干族按末值 $t$ 分组、取有限 Weyl 截断；
+共同有限处集 $T$ 使 Weyl 参数为 $T$ 单位且项在 $T$ 外整。
+取同一水平 $Z$、充分小紧开 $L_0$（有限个末值的邻域取交）。
+有限处底界 $(1+b^{-6})y$、无限处各底界 $(1+b^{-10})/\deg_v$；
+第\ref{core:amplitude-coeff}节包界与 sieve 给未除 $\nu^2$ 的平方和
 \[
  r_0^2 C_{\rm cut}\le
- (1+b^{-6})\,\mathrm{packetConst}\,
+ (1+b^{-6})\mathrm{packetConst}
  \frac{V^n}{L_*^2\mathfrak d}
- \big((1+b^{-10})^f(1+b^{-6})y
-             +b^{-6kf-10}\big).
-\]
-$C_{\rm cut}$ 是未除以 $\nu^2$ 的有限相干
-link 权平方和。这里 \texttt{sieve} 的
-$\prod_j(V/\prod_v L_{v,j}^2)$ 正是
-$V^n/L_*^2$，而 $\prod_v\deg_v=\mathfrak d$。
-源的 admissibility 给
-\[
- \mathrm{packetConst}\le
- (1+b^{-9})\frac{D\mathfrak d c_G^f}{V^n}
-                 \left(\frac{\nu F_*}I\right)^2.
-\]
-代入并除 $r_0^2\nu^2$，所有尺度项、维数项、
-体积项和开胞常数恰好抵消：
-\[
- \frac{C_{\rm cut}}{\nu^2}\le
- (1+b^{-6})(1+b^{-9})D
  \big((1+b^{-10})^f(1+b^{-6})y+b^{-6kf-10}\big).
 \]
-由 $a\le f$，最后一项不超过 $b^{-10}y$。
-且 $f\le b/1000$，由 $1+t\le e^t$、
-$e^s\le1+2s$ 于 $0\le s\le1/2$，
-得到 $(1+b^{-10})^f\le1+b^{-9}$。
-令 $t=b^{-6}\le10^{-18}$，则 $b^{-9},b^{-10}\le t$，
-总乘数不超过
-$(1+t)^2((1+t)^2+t)\le(1+t)^5$；
-最后一步因 $(1+t)^2+t\le(1+t)^3$。
-由二项式展开 $(1+t)^5\le1+6t$（$t\le10^{-2}$），
-且 $6t\le b^{-4}$，故
+这里 $\prod_j c_j=V^n/L_*^2$、$\prod_v\deg_v=\mathfrak d$。
+admissibility 给
+$\mathrm{packetConst}\le(1+b^{-9})D\mathfrak d c_G^f
+ V^{-n}(\nu F_*/I)^2$。
+代入除以 $r_0^2\nu^2$，尺度恰消：
 \[
- C_{\rm cut}/\nu^2\le(1+b^{-4})D y .
+ C_{\rm cut}/\nu^2\le(1+b^{-6})(1+b^{-9})D
+ ((1+b^{-10})^f(1+b^{-6})y+b^{-6kf-10}).
 \]
-对固定有限相干族，先取有限 Weyl 截断，再取
-各 cosetAmplitude 的有限处展开极限；平方范数
-及有限和连续，统一上界保持。
-最后非负可数和由所有有限子和上确界定义，
-得到同样的 \texttt{linkEnergy} 上界。
-不允许把依赖截断的 $T$ 或 $L_0$ 当作一个
-固定无穷级别；这里只要求每个截断的统一常数。
-结合 v0.263 的实际尾项，给
-\[
- \mathrm{energy}(\mathrm{fixingSet})
- \le(1-b^{-4})(1+9b^{-4})D y .
-\]
-这里完成的是源的共同归一化、数值吸收和有限
-截断到极限的传递；仍依赖已明确列出的
-\texttt{exists\_hasSum\_cosetAmplitude}、
-\texttt{sum\_blocks\_le\_topKernel}、
-\texttt{exists\_finite\_sieveSystem}、
-\texttt{sieve}、admissibility 的实际供给
-以及无限处 bandLimit 与有限处密度的一致性。
-这些局部分析前件尚未独立证明，故足够形式 B
-仍不能标为整体闭合。
+$a\le f$ 给尾项 $\le b^{-10}y$；$f\le b/1000$ 给
+$(1+b^{-10})^f\le1+b^{-9}$。
+令 $u=b^{-6}\le10^{-18}$，总乘数 $\le(1+u)^5\le1+6u\le1+b^{-4}$。
+故 $C_{\rm cut}/\nu^2\le(1+b^{-4})Dy$。
+每个有限截断使用同一上界，不要求统一无限级别；
+绝对可和的 amplitude 展开及有限和连续性传至有限族，
+再取所有有限子和上确界得 linkEnergy 界。
+与第\ref{core:crude-tail}段的尾项预算合成
+$\mathrm{energy}(\mathrm{fixingSet})\le(1-b^{-4})(1+9b^{-4})Dy$。
+真实 bandLimit、局部密度、有限 sieveSystem 和绝对可和性仍须验收；
+归一化不是足够形式 B 的独立完整证明。
 
 \subsection{近似投影的张量组装}\label{core:projector-assembly} % 原v0.267
 源 \texttt{ElementaryDivisors.exists\_projector}：
@@ -1793,88 +1737,30 @@ $24W(1+W)\le W^6$），
 数值实例提供，仍须逐项展开，而不能把
 $N$ 的巨大尺度误认为可由 $\log p\le W$ 控制。
 
-\subsection{实际频率和的点态支配与直线计数} % 原v0.269
-核对 \texttt{GlobalSieve.sum\_frequencies\_le}。
-设 $y\ne0$ 为 $T$ 外整数，
-$R_v=|\Phi_v(y)|>0$，
-$A_v=|c_v|^{-1}\le |x_v|\le B$，$B\ge1$，
-$d_T(y)=\mathrm{denomIndex}(y)\ge1$。
-由经典数域乘积公式及 $T$ 外整性，
+\subsection{频率权的点态支配}\label{core:frequency-sum} % 原v0.269
+源 \texttt{GlobalSieve.sum\_frequencies\_le}（$T$ 共轭稳定、WeilData）。
+$y\ne0$ 在 $T$ 外整，$R_v=|\Phi_v(y)|>0$、
+$A_v=|c_v|^{-1}\le|x_v|\le B$、$B\ge1$，$d_T=\mathrm{denomIndex}_T(y)\ge1$。
+乘积公式及 $T$ 外整性给 $\sqrt{\mathrm{genIndex}_T(y)}\le\prod_v R_v$，
+故 $\ell_k(r)=r^k\min(1,r)^6$ 满足
 \[
- \sqrt{\mathrm{genIndex}_T(y)}
- \le\prod_v R_v .
+ \frac{\mathrm{genIndex}_T(y)^{k/2}}{d_T^6}\prod_v\ell_k(A_v/R_v)
+ \le d_T^{-6}\prod_v |x_v|^k
+                 \left(\frac{2B^2}{1+R_v^2}\right)^3
 \]
-事实上全体有限处绝对值的逆积等于
-$\prod_v R_v^2$；删掉 $T$ 外绝对值不大于1
-的因子只会减小逆积。取平方根即可。
-于是源 dampedPower 定义
-$\ell_k(r)=r^k\min(1,r)^6$ 给
-\[
- \frac{\mathrm{genIndex}_T(y)^{k/2}}{d_T(y)^6}
-   \prod_v\ell_k(A_v/R_v)
- \le \frac{\prod_v |x_v|^k}{d_T(y)^6}
-        \prod_v \min(1,B/R_v)^6 .
-\]
-逐处若 $R_v\le B$，
-$1+R_v^2\le2B^2$；若 $R_v>B$，
-$1+R_v^2\le2R_v^2$。
-故无论哪种情形
-\[
- \min(1,B/R_v)^6
- \le\left(\frac{2B^2}{1+R_v^2}\right)^3.
-\]
-特别可用源较宽的 $bB^2$（$b\ge1000$）。
-
-将 $y$ 送到 $E^2$ 中的直线
-$L_y=E(1,y)$；此映射单射，因为首坐标为1。
-源 \texttt{exists\_preimageLattice\_eq\_colLattice}
-给预像整格子的一阶基 $a$。
-从 $T$ 外整性，该格子是满足
-$t,ty$ 皆整的有限 adelic $t$。
-在每个有限处 $v$，其局部理想为
-$\mathfrak p_v^{\max(0,-v(y))}$，
-故基的广义指数等于局部分母范数的乘积，
-不超过 $d_T(y)$（与源相应 denomIndex
-定义核对）。源 Gram 判别式公式给
-\[
- 0<\Delta(L_y)=\mathrm{sublatticeDisc}(L_y)
- \le d_T(y)\prod_v(1+R_v^2).
-\]
-这里 $\Delta$ 的定义为整格子基的
-Hermite Gram 广义指数的平方根，
-实际源对 $(1,y)^T a$ 使用
-\texttt{sublatticeDisc\_mul\_index\_sq\_le}；
-其基矩阵、判别式和指数的等价仍需逐处核验。
-因 $d_T(y)\ge1$，上述点态频率权至多
-\[
- \Delta(L_y)^{-3}
-       \prod_v |x_v|^k(bB^2)^3.
-\]
-所以对于任意有限非零频率集合 $X$，
-用直线单射及非负求和，得到
-\[
- \sum_{y\in X}\text{频率权}(y)
- \le\prod_v |x_v|^k(bB^2)^3
-        \sum_{\dim_E L=1}\Delta(L)^{-3}.
-\]
-源 \texttt{NearTerms.tsum\_sublatticeDisc\_inv\_le}
-取环境维数2、余维1、单位格子，给最后一和
-至多 $(400f\,\mathrm{rd}_E)^{3f}$。
-若 $400f\le b$（源 $f\le b/1000$），
-即得到
-\[
- (b\,\mathrm{rd}_E)^{3f}
-       \prod_v |x_v|^k(bB^2)^3.
-\]
-这是实际 \texttt{sum\_frequencies\_le}
-的点态支配、分母衰减和直线计数组装。
-该结论仍消费上述 Gram 格子判别式接口及
-Siegel 引理产生的直线判别式倒数和。
-不能仅凭数域乘积公式得到最后的求和界；
-后续须核查该 Siegel 引理、分离格点计数与
-\texttt{sieve} 的头权 $\Gamma$ 实际预算。
-本轮没有新增 IV 的 Jacobi/Kolyvagin 深层证明，
-保留上一轮未解决依赖，避免无根据地宣告闭合。
+（分别在 $R_v\le B$、$R_v>B$ 比较）。
+映射 $y\mapsto L_y=E(1,y)$ 单射。
+整截面基为 $(1,y)^Ta$，局部理想 $aO_v=\mathfrak p_v^{\max(0,-v(y))}$，
+故 $\mathrm{genIndex}(a)=d_T$。
+由第\ref{core:minkowski-lines}节 Gram 公式，
+$\Delta(L_y)=d_T\prod_v(1+R_v^2)>0$。
+因此点态权 $\le\Delta(L_y)^{-3}\prod_v(|x_v|^k(bB^2)^3)$
+（$d_T\ge1,b\ge2$）。
+对任意有限允许集合求和，使用第\ref{core:minkowski-lines}节
+$\sum_L\Delta(L)^{-3}\le(200f\,\mathrm{rd}_E)^{3f}$，
+及 $400f\le b$，得到源上界
+$(b\,\mathrm{rd}_E)^{3f}\prod_v(|x_v|^k(bB^2)^3)$。
+实际广义指数的规范化仍需与源逐处核验。
 
 \subsection{实际尺度上的标记与例外素数预算}\label{core:mark-budget} % 原v0.259--v0.270
 核对 \texttt{MarkedPrimeType.lean} 的
@@ -1996,153 +1882,47 @@ $\sum_{i\le r_p}c_i T_{l,i}^{\rm target}C_{j+1}
 系数仅依赖 $j,l,D,\vartheta$，不依赖支撑点；
 真实 Satake 单步公式及局部权仍为必要前件。
 
-\subsection{移动后的逐层整性与局部子模} % 原v0.270
-设 $Y_l=p^{A_l}T_{l,r_p}^{\rm source}$。
-在第\ref{core:hecke-inverse}节转移关系成立的前提下，
-对第 $j$ 层数据 $D_j$ 构造
-\[
- t_lD_j=p^{A_l-\delta_p}
-                \sum_{i\le r_p}c_iT_{l,i}^{\rm datum}D_j .
-\]
-lifting 等变性给
-$L_{t_lD_j}C_j=C_{j+1}Y_l$。
-不同标记处的数据 Hecke 动作相容；
-对无重复列表 $L$ 按源顺序递推 $t_L=t_l t_{L'}$，
-得到 $L_{t_LD_j}C_j=C_{j+1}\prod_{l\in L}Y_l$。
-每个 $c_i$ 整，而 $p^{A_l-\delta_p}$ 的局部
-范数为 $p^{\delta_p-A_l}$，故每移动一处
-raising 指数增加 $\delta_p-A_l$。
-取 $L=\Lambda$，原有 $\sum_l A_l$ 恰相消，
-得到 $|\Lambda|\delta_p+\mathrm{liftLoss}(\Lambda,j)$。
-对应 \texttt{exists\_move\_markOperator}。
-此处依赖实际目标球形性、局部 Hecke 双陪集
-的 raising 条件，不能以抽象等变性代替它们。
+\subsection{移动后的逐层整性与共同局部子模}\label{core:local-divisible} % 原v0.270
+源 \texttt{exists\_move\_markOperator}：$Y_l=p^{A_l}T_{l,r_p}^{\rm source}$，
+对第 $j$ 层 good datum $D_j$，第\ref{core:hecke-inverse}节共同系数给
+$t_lD_j=p^{A_l-\delta_p}\sum_{i\le r_p}c_iT_{l,i}^{\rm datum}D_j$。
+等变性给 $L_{t_lD_j}C_j=C_{j+1}Y_l$。
+不同标记处相容，按无重复列表 $L$ 递推，移动处的局部参数取1、
+其余仍在允许双陪集，保持 $K_f$ 等变性；
+源实际 raising 条件使指数增加 $\sum_{l\in L}(\delta_p-A_l)$。
+取全 $\Lambda$ 得 $|\Lambda|\delta_p+\mathrm{liftLoss}(\Lambda,j)$。
+共同 $Y=\prod_{l\in\Lambda}Y_l$，链归纳得 $C_jY^j$，
+逐层 gauge 指数相加，有限支撑及 restrictToY 保持界。
 
-令 $Y=\prod_{l\in\Lambda}Y_l$，第 $j$ 层
-移动后链等于 $C_jY^j$：基例为恒等，
-下一层在输入 $Y^j v$ 上应用移动等式即可。
-由源 \texttt{gaugeLe\_chain}，逐层 raising
-指数相加；good datum 有限支撑及 restrictToY
-保持 gauge 界，得
+$g_p=\mathrm{gain}(p)$、$e_p=\mathrm{loss}(p)$、
+$E=\mathrm{evenPlaces}(\Lambda)$、$T_E=|\mathrm{tops}\cap E|$、
+$C_p=fa(\log b)^2/p\le e_p$。源局部两界为
 \[
- \operatorname{Gauge}(B_\mu(Y^mv))
- \le p^{\sum_{j<m}(|\Lambda|\delta_p+
-                           \mathrm{liftLoss}(\Lambda,j))}.
+ |\Lambda|\delta_p+r_p\sum_{\sigma\in E}\mathrm{lowColumns}(j,\sigma)
+ \le e_p/m+T_Ea/x_1,\quad
+ \mathrm{jetExponent}\ge(g_p-C_p)/m-\mathrm{collisionSum}
+       +\tfrac{1-\chi_K(p)}2T_Ea/x_1 .
 \]
-该归纳消费局部积分格子与稳定子整性。
+全标记时 inert、$\chi_K(p)=-1$ 且碰撞零，作差逐层
+$\le(e_p+C_p-g_p)/m$，故 $\mathrm{Gauge}(B_\mu(Y^mv))\le p^{2e_p-g_p}$。
+空标记给 $\mathrm{Gauge}(B_\mu v)\le p^{m\mathrm{collisionSum}+e_p-g_p}$；
+几何级数 $m\mathrm{collisionSum}\le2mfa/p\le J=\mathrm{jetCeil}(p)$，
+故 $\mathrm{Gauge}(B_\mu(p^Jv))\le p^{e_p-g_p}$（$|p|_p=p^{-1}$）。
 
-记 $g_p=\mathrm{gain}(p)$、$e_p=\mathrm{loss}(p)$、
-$E=\mathrm{evenPlaces}(\Lambda)$、
-$T_E=|\mathrm{tops}\cap E|$。
-源给
-\[
- |\Lambda|\delta_p+r_p\sum_{\sigma\in E}
-          \mathrm{lowColumns}(j,\sigma)
- \le e_p/m+T_Ea/x_1,
-\]
-及
-\[
- \mathrm{jetExponent}(p,j,E)\ge
- g_p/m-\mathrm{collisionSum}(p,E)
- +\tfrac{1-\chi_K(p)}2T_Ea/x_1-C_p/m .
-\]
-其中 $C_p=fa(\log b)^2/p\le e_p$。
-full marking 时 $p$ inert、$\chi_K(p)=-1$
-且碰撞和为0，所以用
-$\mathrm{liftLoss}=r_p\sum\mathrm{lowColumns}
--\mathrm{jetExponent}$ 相减，逐层恰得
-$(e_p+C_p-g_p)/m$，求和得
-$\operatorname{Gauge}(B_\mu(Y^mv))\le p^{2e_p-g_p}$。
-对空标记，逐层损失至多
-$-g_p/m+\mathrm{collisionSum}(p,\varnothing)+C_p/m$，
-故 $\operatorname{Gauge}(B_\mu v)\le
-p^{m\mathrm{collisionSum}+e_p-g_p}$。
-前轮的几何级数取 $o=1$ 给
-$m\mathrm{collisionSum}\le2mfa/p\le J$。
-由线性性与规范化 $|p|_p=p^{-1}$，
-$\operatorname{Gauge}(B_\mu(p^Jv))
-\le p^{e_p-g_p}$。
-这些合成恢复源三个 gauge 结论的常数；
-两个实际局部输入
-\texttt{sum\_lowColumns\_le} 与
-\texttt{le\_jetExponent} 仍须重构
-（特别是 couplingCount 对 liveSum 的逐项比较）。
-
-设 $\mathcal A$ 为整列模，
-$\beta\in\mathbb Z$ 且
-$\beta<g_p-\mathrm{allowedLoss}(p)+1$。
-不能直接推出 $\beta\le g_p-\mathrm{allowedLoss}$；
-右端是实数，而非整数。
-在 nonsplit 情形，取 $\mathrm{allowedLoss}=3e_p$；
-若 $e_p\ge1$，则 $\beta<g_p-2e_p$
-（或不严格），足以使乘 $p^{-\beta}$
-后的 gauge 至多1。
-served 时取 $\mathcal S=Y^m\mathcal A+p^J\mathcal A$，
-本节前述指数给
-$\operatorname{IndexDvd}(\mathcal A,\mathcal S,p^l)$，
-$l\le3e_p d_C$；对两个分量分别用 gauge 界，
-非 Archimedean 三角不等式给整个和的整性。
-unserved 时取 $\mathcal S=\mathcal A$，
-几何级数给 gauge 至多 $p^{2e_p-g_p}$，
-指数为0。
-普通素数（非 $N$、非 nonsplit）$g_p=0$、
-$\mathrm{allowedLoss}=0$，$\beta<1$ 且为整数，
-故 $\beta\le0$，消费 \texttt{gaugeLe\_one}
-即可。源通过 $d<x_1$ 与 $\chi_K(d)=0$
-排除该普通分支的 $p=d$。
-例外 $N$ 仍消费
-\texttt{exists\_indexDvd\_fourierOp\_pow}
-与 \texttt{gaugeLe\_Bmu\_at\_N}，
-不得用普通整性覆盖之。
-所有这些子模只依赖 $p$、$D$，而不依赖
-之后选取的 twist 或 good datum，
-因此量词顺序与 \texttt{exists\_indexDvd\_Bmu\_divisible}
-相符。在源局部 raising、数值与例外 $N$
-供给核验前，短形式 A 仍未整体闭合。
-
-\subsection{直线倒数和的分离格点计数} % 原v0.270
-源 \texttt{NearTerms.siegel\_lemma} 在维数2、
-余维1时给每条直线 $T\subset E^2$
-一个非零格点 $X_T$，使
-$T=(X_T^\ast)^\perp$（即行向量 Hermite 核），
-且
-\[
- \|X_T\|^{2f}\le (8f\,\mathrm{rd}_E)^f\,\Delta(T).
-\]
-这里 $\|\cdot\|$ 为全无限处 Euclidean 范数，
-$\Delta(T)$ 为源 \texttt{sublatticeDisc}。
-不同直线选出的向量必不同，因为向量唯一
-确定其正交超平面。故
-\[
- \sum_T\Delta(T)^{-3}
- \le(8f\,\mathrm{rd}_E)^{3f}
-        \sum_{0\ne X\in\mathcal L}\|X\|^{-6f}.
-\]
-源格子 $\mathcal L$ 的非零向量范数至少1
-（\texttt{one\_le\_firstMinimum}）；这也保证
-任意两个不同点的距离至少1。
-设实维数 $d=4f$，对半径 $R\ge1$，
-围绕 $\|X\|\le R$ 的每个格点取半径 $1/2$
-开球，互不相交并含于半径 $R+1/2$ 球。
-比较体积，格点数不超过 $(2R+1)^d$。
-按 $2^j\le\|X\|<2^{j+1}$ 分层，得
-\[
- \sum_{X\ne0}\|X\|^{-6f}
- \le\sum_{j\ge0}(5\cdot2^j)^{4f}2^{-6fj}
- =\frac{5^{4f}}{1-2^{-2f}}
- \le25^{3f}.
-\]
-最后不等式因 $f\ge1$，
-$1/(1-2^{-2f})\le4/3\le5^{2f}$。
-故在上述 Siegel 向量供给及最小范数前件下，
-$\sum_T\Delta(T)^{-3}
- \le(200f\,\mathrm{rd}_E)^{3f}$，
-强于 v0.269 使用的 $(400f\,\mathrm{rd}_E)^{3f}$。
-这是实际需要的余维1情形，不重复证明一般
-余维 $s$ 的格子和定理。
-仍须独立核对源 Siegel 引理的 Hermite
-正交格子、covolume 常数及 \texttt{one\_le\_firstMinimum}；
-本节仅消去此前的分离格点求和前件。
+源 \texttt{exists\_indexDvd\_Bmu\_divisible}：
+整列模 $\mathcal A$，整数 $\beta<1_{\rm nonsplit}g_p-\mathrm{allowedLoss}(p)+1$。
+nonsplit 时 $\mathrm{allowedLoss}=3e_p$、$e_p\ge1$，
+故 $\beta\le g_p-2e_p$（不把实数预算误作整数）。
+served 取 $\mathcal S=Y^m\mathcal A+p^J\mathcal A$，
+指数整除 $p^l$、$l\le3e_pd_C$；
+两 gauge 界与非 Archimedean 三角不等式给 $p^{-\beta}B_\mu$ 整。
+unserved 取全模，$m\mathrm{collisionSum}\le e_p$，指数0、同 gauge 界。
+普通非 $N$ 素数 $g_p=\mathrm{allowedLoss}=0$，$\beta\le0$，由 \texttt{gaugeLe\_one}；
+$p=d$ 由源 $d<x_1,\chi_K(d)=0$ 排除普通分支。
+$N$ 处单独消费第\ref{core:level-N}节的 Fourier 整模及 gauge。
+共同子模先于 $\vartheta,\Psi$ 选择；对所有 good datum、
+$p$ 素于 $\vartheta.\mathrm{levelNorm}$、$\phi\in\mathcal S\cap\mathrm{ramifiedColumns}$ 成立。
+实际 raising、球形性、低列与 jet 输入仍须独立验收。
 
 \subsection{正指数与零指数的 couplingCount 估计} % 原v0.271
 核读 \texttt{LiveSum.lean} 的 \texttt{couplingCount}、
@@ -2296,107 +2076,49 @@ $n^3\le u$ 也由 $u\ge x^{60}$ 得出。
 统一 admissible 常数版本尚待核查，
 不以终端充分大 $x$ 自动代替全部数据。
 
-\subsection{余维一直线的正交格子与 Minkowski 界} % 原v0.271
-此处只重构频率预算实际需要的
-\texttt{NearTerms.siegel\_lemma} 的
-$k=2,s=1$ 情形。
-设 $E$ 为 CM 域，$[E:\mathbb Q]=2f$，
-$\mathrm{rd}_E=|\mathrm{disc}(E)|^{1/(2f)}$。
-有限 adelic 格子 $\widehat{\mathcal L}=
-u\widehat O_E^2$，$u$ 为标准正定 Hermite 形的
-有限 adelic 酉矩阵；有理格子
+\subsection{正交格子、Minkowski 与直线倒数和}\label{core:minkowski-lines} % 原v0.270--v0.271
+源 \texttt{NearTerms.siegel\_lemma}、\texttt{tsum\_sublatticeDisc\_inv\_le}
+的 $k=2,s=1$ 特化。$E$ 为 CM 域，$[E:\mathbb Q]=2f$，
+$\mathrm{rd}_E=|\mathrm{disc}E|^{1/(2f)}$。
+$\widehat{\mathcal L}=u\widehat O_E^2$（$u$ 为有限 adelic 酉矩阵）、
 $\mathcal L=E^2\cap\widehat{\mathcal L}$。
-对任意 $E$ 直线 $T$，取非零有理列 $v$ 张成它。
-其整截面逐有限处为一阶自由模，取有限 adelic
-基 $\widetilde v=v a$，$a$ 为有限 id\`ele，
-使 $u^{-1}\widetilde v$ 在各局部整格子原始。
-这可由两个坐标的最小赋值直接构造，
-且几乎所有处的基变换为单位。
-源判别式定义为
-$\Delta(T)=\sqrt{\mathrm{genIndex}
-                           (\widetilde v^\ast\widetilde v)}$。
-原始性保证在每个局部该列生成整个整截面。
+直线 $T$ 取有理生成元 $v$，逐有限处用坐标最小赋值选 id\`ele $a$，
+使 $z=u^{-1}va$ 原始，$\widetilde v=va$ 为截面基；
+$\Delta(T)=\sqrt{\mathrm{genIndex}(\widetilde v^*\widetilde v)}$。
+$z^\perp=(-\bar z_2,\bar z_1)^T$ 原始且正交、Gram 相同；
+$uz^\perp$ 生成 $T^\perp$ 整截面，故 $\Delta(T^\perp)=\Delta(T)>0$。
+split 处共轭交换两处分量，仍保持原始性。
 
-设 $z=u^{-1}\widetilde v$，令
-$z^\perp=(-\bar z_2,\bar z_1)^T$。
-直接计算 $z^\ast z^\perp=0$、
-$(z^\perp)^\ast z^\perp=z^\ast z$。
-共轭交换有限处，故 $z^\perp$ 仍处处原始。
-由 $u$ 酉，$uz^\perp$ 是正交线
-$T^\perp$ 的整截面基，且其 Gram 元素
-与 $\widetilde v$ 的完全相同。故
-\[
- \Delta(T^\perp)=\Delta(T)>0 .
-\]
-这里在 split 处也成立：正交条件涉及两处的
-共轭分量，原始列的交换共轭仍生成另一处的
-核；不是把每个分裂局部域误作自带共轭。
-正交线的 Gram 非零因全局正定性，且 id\`ele
-标量非零。
-
-取 $y\in T^\perp\setminus\{0\}$，令
-$I=\{c\in E:cy\in\mathcal L\}$。
-这是非零分式理想，整截面为 $Iy$，
-其有限基可写 $y b$，$b\widehat O_E=I\widehat O_E$。
-按有限绝对值的规范化，
-$\mathrm{genIndex}(b)=\mathrm N(I)$。
-对有理 Gram 元素 $g=y^\ast y\in E$，
-$\mathrm{genIndex}(g)=|\mathrm N_{E/\mathbb Q}(g)|$。
-于是
-\[
- \Delta(T^\perp)
- =\mathrm N(I)\prod_v\|\Phi_v(y)\|^2 .
-\]
-因 $g$ 在每个 CM 无限处为 $\|\Phi_v(y)\|^2$，
-其域范数开平方恰为这些平方范数之积；
-$b\bar b$ 的广义指数开平方为 $\mathrm N(I)$。
-因此在 $T^\perp$ 的实 $2f$ 维空间中，
-用各无限处正交标准坐标，
-$\mathcal L\cap T^\perp$ 的 Euclidean covolume 为
-\[
- V_\perp=2^{-f}\sqrt{|\mathrm{disc}(E)|}\,
-           \mathrm N(I)\prod_v\|\Phi_v(y)\|^2
-         =2^{-f}\mathrm{rd}_E^f\Delta(T).
-\]
-这里直接引用经典数域 Minkowski 嵌入的
-分式理想 covolume 公式（每个复处因子
-$2^{-1}$），并使用复线标量乘法的实
-Jacobian $\|\Phi_v(y)\|^2$。
-源更一般的 \texttt{jacobi\_perp\_discriminant}
-和 \texttt{minkowski\_second} 在此不必
-重新证明全维版本。
-
-由 Minkowski 第一凸体定理，
-取实 $2f$ 维球，体积
-$\pi^f R^{2f}/f!$；若此体积大于
-$2^{2f}V_\perp$，球内有非零格点。
-取
-$R^{2f}=(8f\,\mathrm{rd}_E)^f\Delta(T)$，
-由于 $f!\le f^f$，该体积严格大于门槛。
-故存在 $X_T\in\mathcal L\cap T^\perp$ 非零，
-满足源需要的
+任意有理 $y\in T^\perp\setminus\{0\}$，
+$I=\{c:cy\in\mathcal L\}$ 为分式理想，基 $yb$、$b\widehat O_E=I\widehat O_E$。
+$\mathrm{genIndex}(b)=\mathrm N(I)$，
+$\mathrm{genIndex}(y^*y)=|\mathrm N_{E/\mathbb Q}(y^*y)|$，
+故 $\Delta(T^\perp)=\mathrm N(I)\prod_v\|\Phi_v(y)\|^2$。
+同式也适用于 $T$ 本身。
+经典理想 Minkowski covolume 及复线乘法 Jacobian 给
+$V_\perp=2^{-f}\mathrm{rd}_E^f\Delta(T)$。
+半径 $R$ 的实 $2f$ 维球体积 $\pi^fR^{2f}/f!$；
+取 $R^{2f}=(8f\,\mathrm{rd}_E)^f\Delta(T)$，由 $f!\le f^f$
+严格超过 $2^{2f}V_\perp$。
+Minkowski 第一凸体定理给非零 $X_T\in\mathcal L\cap T^\perp$，
 $\|X_T\|^{2f}\le(8f\,\mathrm{rd}_E)^f\Delta(T)$。
-$T=(X_T^\ast)^\perp$，因双方均为直线。
-这一余维一特化只使用经典凸体定理和
-理想 covolume 公式，准确文献位置仍待补齐。
+不同 $T$ 对应不同 $X_T$，因 $T$ 为其 Hermite 正交线。
 
-再核查 \texttt{one\_le\_firstMinimum}：
-若 $X\in\mathcal L$ 非零，
-$g=X^\ast X$ 是非零全正代数整数，
-因为 $u$ 酉且 $u^{-1}X$ 在所有有限处整。
-因此 $|\mathrm N_{E/\mathbb Q}(g)|\ge1$，
-即 $\prod_v\|\Phi_v(X)\|^4\ge1$，
-故至少有一个无限处范数不小于1，
-全 Euclidean 范数也不小于1。
-接上 v0.270 分离格点求和，可得
-$\sum_T\Delta(T)^{-3}\le
-(200f\,\mathrm{rd}_E)^{3f}$。
-这里取 $u=1$ 已足够于
-\texttt{sum\_frequencies\_le}。
-上述正交判别式、covolume 和最小范数
-在该特化内都有纸面推导，待独立复核
-广义指数与源归一化的一致性；
-局部 Bessel 核和全筛法头权仍开放。
+任意非零 $X\in\mathcal L$ 的 $X^*X$ 为全正代数整数（$u$ 酉），
+域范数至少1，故 $\|X\|\ge1$；不同格点距离至少1。
+实维 $4f$，半径 $R\ge1$ 内格点的半径 $1/2$ 开球互不交且含于半径 $R+1/2$ 球，
+格点数 $\le(2R+1)^{4f}$。
+按 $2^j\le\|X\|<2^{j+1}$ 分层，
+$\sum_{X\ne0}\|X\|^{-6f}\le5^{4f}/(1-2^{-2f})\le25^{3f}$。
+因此
+\[
+ \sum_T\Delta(T)^{-3}
+ \le(8f\,\mathrm{rd}_E)^{3f}\sum_{X\ne0}\|X\|^{-6f}
+ \le(200f\,\mathrm{rd}_E)^{3f}.
+\]
+$u=1$ 即足以供第\ref{core:frequency-sum}节；
+经典凸体定理、理想 covolume 的文献位置及源广义指数规范仍待复核。
+不宣称一般余维的格子和已重证。
 
 \subsection{标记处的奇阶平衡及低列预算} % 原v0.272
 核对 \texttt{JetExponentBound.lean} 的
@@ -2853,158 +2575,60 @@ v0.285 的括号误读已撤回。
 这统一底层正规化，仍消费局部壳层估计、标准水平测度及满射前件，
 也不能单独推出完整 Bessel 第二矩。
 
-\subsection{局部频率的分母与两个权函数}\label{core:freq-denom} % 原v0.285
-核对 \texttt{TopFloor.lean} 的
-\texttt{enorm\_floorForm\_le}。
-固定标准水平、$K_g\le Z\le K$，
-令 $\mathfrak m_Z=M(Z)M(K_g)/\nu^2$，
-$n=\varrho+1$、$k=|\kappa|$。
-记 $A=\prod_{v\in T}E_v$、
-$R=\prod_{v\in T}O_v$。
-对于 $\xi\in A^\times$（各分量非零，
-不要求 $\xi\in R^\times$），定义
-\[
- D(\xi)=[R:R\cap\xi^{-1}R],\qquad
- I(\xi)=\mathrm{genIndex}(\xi).
-\]
-取 $R$ 的加法 Haar 体积为1，
-则 $D(\xi)=\prod_{v\in T}q_v^{\max(0,-v(\xi_v))}$，
-$I(\xi)=\prod_{v\in T}q_v^{v(\xi_v)}$。
-因此 $D(\xi)\ge1$，$I(\xi)>0$，
-且 $\mathrm{vol}(R\cap\xi^{-1}R)=D(\xi)^{-1}$。
-对 $\xi$ 非整，$I(\xi)$ 可以小于1；
-不能将它当作总是正整数的子群指数。
-空的处集按空积1理解。
+\subsection{局部频率分母与共同包络}\label{core:freq-denom} % 原v0.285
+源 \texttt{TopFloor.enorm\_floorForm\_le}。
+标准水平、$K_g\le Z\le K$，$\mathfrak m_Z=M(Z)M(K_g)/\nu^2>0$ 有限，
+$n=\varrho+1,k=|\kappa|$，$A=\prod_{v\in T}E_v,R=\prod O_v$。
+$\xi\in A^\times$（各分量非零，不要求整单位），
+$D(\xi)=[R:R\cap\xi^{-1}R]=\prod q_v^{\max(0,-v(\xi_v))}$、
+$I(\xi)=\mathrm{genIndex}(\xi)=\prod q_v^{v(\xi_v)}$。
+$D\ge1,I>0$（可小于1），Haar 规范 $\mathrm{vol}(R)=1$ 给交集体积 $D^{-1}$。
+头权 $\Lambda_{K,j}(p)=\prod_{l<j}I(P_l)^{K/2}$ 若各部分乘积 $P_l=\prod_{a\le l}p_a$ 整，否则0。
+非零 majorant 时源 \texttt{exists\_gauge\_depth\_of\_ne\_zero}、
+minor 条件给共同 gauge，$\beta_p=\prod_{l<j}P_l$、$\beta_q$ 类似，
+$\alpha=g\overline{\beta_p\beta_q}\beta_p\beta_q$。
+两头的尺寸及 $j\ne0$ 时 $g^{-1}$、各差 $p_i^{-1}-q_i^{-1}$ 的尺寸1
+给 $\Gamma.\Lambda^E\le(2/\mathrm{md}(g))^K\Lambda_{K,j}(p)\Lambda_{K,j}(q)$
+（$4E\le K$）；不由部分乘积整性反推全部 gauge 条件。
 
-源 \texttt{finHeadWeight} 定义
+两类权：$\omega(x)=\psi(\xi\mathrm{frameGram}(x)_{jj})$，
+或 $j=i+1,\omega=1,\xi=g^{-1}(p_i^{-1}-q_i^{-1})$。
+majorant 恒零时形式零，否则取 $\beta=\alpha^{200n^2}$。
+第一类逐处取 $\eta_v=\xi_v$ 若 $v(\xi_v)\le v(\beta_v)$、否则 $\beta_v$；
+$w=\beta/\eta$，$\eta-\xi\in\beta R$、$\xi/\eta,w\in R$、$\xi w\in R$。
+在 gauge 保证 $\beta z\in R$ 的指定点，字符值不变。
+第二类直接取 $\eta=\xi,w=\beta$，由尺寸得 $\xi w\in R$。
+共同有 $\mathrm{md}(w)\le D(\xi)^{-1}$，因 $wR\subset R\cap\xi^{-1}R$。
+两类分别消费 \texttt{formModulus\_sq\_le\_of\_char} 与
+\texttt{formModulus\_sq\_le\_of\_heads}，
+给 $\mathrm{formModulus}^2\le(c/\mathrm{md}(\eta))^{|\iota|}\mathrm{selfNormProduct}$。
+同时 $\min(1,\sqrt{I(\eta)})^2\le\mathrm{md}(w)\mathrm{md}(\beta^{-1})$；
+第一类由 $w=\beta/\eta$，第二类右端1。
+源 \texttt{lintegral\_shells\_le} 用 $t+12$、$t+10^{10}n^4\le k$，
+开平方后额外12给六次分母衰减；
+$E=2\cdot10^9n^4,4E\le K$（$K\ge10^{10}n^4$）吸收 gauge，
+结合 $\xi/\eta\in R$、实际 \texttt{data\_mem}、volumeExponent 与 $\Gamma.\mathrm{md\_le}$，
+得
 \[
- \Lambda_{K,j}(p)=\prod_{l<j}
- \begin{cases}
- \sqrt{I(P_l)}^{\,K},&P_l\in R,\\
- 0,&P_l\notin R,
- \end{cases}\qquad
- P_l=\prod_{a=0}^{l}p_a .
-\]
-这是部分乘积的权，而非各单独 $p_l$ 的权。
-如果实际 \texttt{formMajorant} 非零，
-源 \texttt{exists\_gauge\_depth\_of\_ne\_zero}
-经 \texttt{minors\_mem\_ofSize} 给所有
-$P_l,Q_l$ 整；令
-$\beta_p=\prod_{l<j}P_l$，
-$\beta_q=\prod_{l<j}Q_l$。
-则 $\Lambda_{K,j}(p)=\sqrt{I(\beta_p)}^K$。
-源选择深度
-$\alpha=g\,\overline{\beta_p\beta_q}\,\beta_p\beta_q$
-的 gauge，在同一 gauge 中两族均为头，
-$j\ne0$ 时 $g^{-1}$ 尺寸1，
-且每个 $p_i^{-1}-q_i^{-1}$ 尺寸1。
-其关键预算是
-\[
- \Gamma.\Lambda^{E}\le
- (2/\mathrm{md}(g))^K\Lambda_{K,j}(p)\Lambda_{K,j}(q)
- \quad(4E\le K).
-\]
-整头和 gauge 的尺寸条件必须从实际矩阵
-minor 引理取得；本稿仅展开其预算的消费，
-未把任意部分乘积整性视为足够条件。
-
-源频率估计允许两种不同的 $\omega$：
-一是 $\omega(x)=\psi(\xi\,\mathrm{frameGram}(x)_{jj})$；
-二是 $j=i+1,\ \omega=1$，
-$\xi=g^{-1}(p_i^{-1}-q_i^{-1})$。
-后一频率来自相邻两头的差，不是积分中
-人为插入的字符。两类都要求 $\xi\in A^\times$。
-若 majorant 恒零，则对应形式为零。
-否则以同一 gauge 取
-$\beta=\alpha^{200n^2}$，用下述有限处
-选择将频率的分母与局部字符控制连接。
-
-对于每个分量，取 $\eta_v=\xi_v$
-若 $v(\xi_v)\le v(\beta_v)$，
-否则取 $\eta_v=\beta_v$。
-于是 $\eta\in A^\times$，$\eta-\xi\in\beta R$，
-$w=\beta/\eta\in R$，$\xi/\eta\in R$。
-若 $z$ 的 gauge 尺寸保证 $\beta z\in R$，
-则 $\psi((\eta-\xi)z)=1$，
-从而 $\psi(\eta z)=\psi(\xi z)$。
-这就是源 \texttt{valPair} 选择的
-乘积分量解释，只在该有限半局部环内使用。
-在第二类权函数中源直接取 $\eta=\xi,w=\beta$，
-使用头尺寸给 $\xi\beta\in R$。
-在两种情形均有 $\xi w\in R$。
-因此 $wR\subset R\cap\xi^{-1}R$，
-\[
- \mathrm{md}(w)\le D(\xi)^{-1}.
-\]
-第一类用 $\eta$ 代替 $\xi$ 的字符值，
-第二类用 \texttt{formModulus\_sq\_le\_of\_heads}；
-\texttt{formModulus\_sq\_le\_of\_char}
-则处理第一类。源由这些实际积分定理得到
-$\mathrm{formModulus}^2\le
-(c/\mathrm{md}(\eta))^{|\iota|}\mathrm{selfNormProduct}$。
-不能从字符在一个小集合相同推断两种
-形式在全部群上相同。
-
-源在 \texttt{lintegral\_shells\_le} 中取
-指数 $t+12$，假设 $t+10^{10}n^4\le k$。
-这是因为额外12在开平方后为
-6次分母体积损失，最终用
-$\mathrm{md}(w)^6\le D(\xi)^{-6}$；
-另有 gauge 成本经 $E=2\cdot10^9n^4$ 及
-$4E\le K$（$K\ge10^{10}n^4$）吸收。
-具体从 $\mathrm{formModulus}^2$ 到壳层
-参数的转换还消费源 \texttt{data\_mem}、
-$\mathrm{volumeExponent}$ 以及 $\Gamma.\mathrm{md\_le}$。
-在这些源输入成立时，精确末式为
-\[
- \left|\mathrm{floorForm}_j(p,q;\omega)\right|
- \le\mathfrak m_Z
- \frac{\sqrt{I(\xi)}^{\,t}}{D(\xi)^6}
+ |\mathrm{floorForm}_j(p,q;\omega)|\le
+ \mathfrak m_Z\frac{\sqrt{I(\xi)}^{\,t}}{D(\xi)^6}
  (2/\mathrm{md}(g))^K\Lambda_{K,j}(p)\Lambda_{K,j}(q).
 \]
-此处不因 $\sqrt{I(\xi)}<1$ 而随意增大
-其指数。源使用 $t$ 原值并从 $t+12$
-保留分母六次幂；本节保留上述深层
-壳层与局部加权积分的验证边界。
+不把指定点字符相等扩为整个群相等，亦不在 $I<1$ 时任意增指数。
 
 \subsection{有限频率包络的指数吸收}\label{core:freq-bound} % 原v0.285
-取 $K=n^6$、$t=k-n^7$。
-源 \texttt{pow\_chain} 给
-$10^{10}n^4\le n^6$、
-$3n^6+12\le n^7\le k$，
-故第\ref{core:freq-denom}节所需 $K$ 与 $t$ 条件均成立。
-设 $f=\mathrm{numInfPlaces}(E)$，
-$g_0=q_0q_1\le b^{23}$。
-源 \texttt{md\_g} 及水平外整性给
-$\mathrm{md}(g)^{-1}\le g_0^{2f}$：
-对每个有限处乘积按绝对局部范数计算，
-完全包含各素数上方处时等于
-$g_0^{[E:\mathbb Q]}$，取子集则不增。
-由 $b\ge1000$、$f\ge1$、$n\ge10^5+1$，
-有 $46f+1\le n^3 f$，于是
+$K=n^6,t=k-n^7$，源 \texttt{pow\_chain} 给
+$10^{10}n^4\le n^6,\ 3n^6+12\le n^7\le k$，
+满足前件。$g_0=q_0q_1\le b^{23}$、$\mathrm{md}(g)^{-1}\le g_0^{2f}$，
+由有限处规范化与取子集得；$46f+1\le n^3f$，
+故 $(2/\mathrm{md}(g))^{n^6}\le b^{(46f+1)n^6}\le b^{n^9 f}$。
+除正有限 $\mathfrak m_Z$ 后，源 \texttt{frequencyGain} 为
 \[
- (2/\mathrm{md}(g))^{n^6}
- \le (2b^{46f})^{n^6}
- \le b^{(46f+1)n^6}\le b^{n^9 f}.
+ \beta_T(\xi)=\frac{\sqrt{I(\xi)}^{\,k-n^7}}{D(\xi)^6}b^{n^9 f},
+ \quad |\mathrm{floorForm}/\mathfrak m_Z|
+ \le\beta_T(\xi)\Lambda_{n^6,j}(p)\Lambda_{n^6,j}(q).
 \]
-这是完全初等的尺度吸收；
-无需再次推导更早的参数存在定理。
-结合 $0<\mathfrak m_Z<\infty$ 得
-\[
- \left|\frac{\mathrm{floorForm}_j(p,q;\omega)}
-                 {\mathfrak m_Z}\right|
- \le \beta_T(\xi)\Lambda_{n^6,j}(p)\Lambda_{n^6,j}(q),
- \quad
- \beta_T(\xi)=\frac{\sqrt{I(\xi)}^{\,k-n^7}}
-                         {D(\xi)^6}b^{n^9 f}.
-\]
-这对应精简版 \texttt{GlobalSieve.frequencyGain}。
-旧版 \texttt{frequencyDecay} 曾将分母六次
-放宽为三次；不能误把旧版较弱包络带入
-精简版的后续频率求和。
-除以 $\mathfrak m_Z$ 需在已证明其正且有限
-的前提下进行，不能对任意 ENNReal
-直接使用 \texttt{toReal} 保序。
+保留六次分母，不混入旧三次衰减；实际局部壳层积分仍须验收。
 
 \subsection{顶层平均与频率传递}\label{core:top-average} % 原v0.285
 核对 \texttt{TopFloor.lean} 的 \texttt{floorForm\_top\_eq\_integral}
