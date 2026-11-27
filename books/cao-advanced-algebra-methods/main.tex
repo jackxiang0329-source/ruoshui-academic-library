@@ -25,16 +25,17 @@
 % 第8轮：PDF第119--124页（印刷第112--117页）第9讲10例7题。
 % 第8轮续：PDF第125--137页（印刷第118--130页）第10讲前四部分、例10.1--10.25。
 % 第8轮独立精确运算：5组矩形广义逆构造、6组符号循环矩阵行列式、5组正定分块Schur补等，共36项断言通过。
-% 下一轮从PDF第137页下部（印刷第130页）第10讲第五部分及例10.26开始。
+% 第9轮：PDF第137--139页（印刷第130--132页），第10讲例10.26--10.28及习题10.1--10.19。
+% 下一轮从PDF第140页（印刷第133页）第11讲开始。
 % 第3轮独立SymPy复算：习题2.3、2.4四个子题、2.11、2.13、2.16、2.22、2.30；复查第一讲1.18、1.22两小题、1.23、1.24、1.25、例1.16的7组矩阵结果。
 % 本轮精确复算13组：例2.5、2.8、2.15、2.16、2.18、2.19、2.21、2.26、2.27、2.32、2.33、2.34、2.37；全部通过。
-% 进度：印刷第1--129页整页及第130页例10.25；第130--247页共118页待处理（含部分覆盖页）。
+% 进度：印刷第1--132页；第133--247页共115页待处理。
 % 参考文献目录标为印刷第248页，上传件末页为247页，不补造。
 \begin{document}
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题采用精确矩阵运算抽查；第1讲28道习题的独立解析已整理；第2讲39个例题与38道习题、第3讲18个例题、八种构造方法与28道习题、第4讲6个例题与7道习题、第5讲26个例题与48道习题、第6讲2例4题、第7讲3例3题、第8讲21例24题、第9讲10例7题及第10讲前25个例题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
+依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题采用精确矩阵运算抽查；第1讲28道习题的独立解析已整理；第2讲39个例题与38道习题、第3讲18个例题、八种构造方法与28道习题、第4讲6个例题与7道习题、第5讲26个例题与48道习题、第6讲2例4题、第7讲3例3题、第8讲21例24题、第9讲10例7题及第10讲28例19题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
 
 \chapter{矩阵的初等变换方法}
 \section{基础知识（印刷第1--6页）}
@@ -3566,5 +3567,174 @@ $\det(AA^T)\le\prod_i(AA^T)_{ii}$，且等号恰在 $AA^T$ 为对角阵时成立
 \]
 乘以 $\det H>0$ 即为所求。
 
-% 续录断点：PDF第137页下部（印刷第130页），第10讲第五部分及例10.26。
+
+\subsection{由正定结论推广到半正定矩阵（印刷第130--131页）}
+若 $A$ 实对称半正定，则 $A+tI$ 在 $t>0$ 时正定。若有关矩阵表达式在 $t=0$ 连续，即可将正定情形的非严格不等式取极限推广到半正定情形：对任意固定向量 $x$，非负二次型的极限仍非负。涉及矩阵逆时必须另行确认极限存在。
+
+\paragraph{例10.26}
+证明实对称半正定矩阵 $A$ 的伴随矩阵 $A^*$ 仍为实对称半正定矩阵。
+令 $B_t=A+tI$（$t>0$）。因 $B_t$ 正定，$B_t^*=(\det B_t)B_t^{-1}$ 正定。伴随矩阵的元素为原矩阵元素的多项式，故 $B_t^*\to A^*$。对任意实向量 $x$，有
+\[
+ x^TA^*x=\lim_{t\downarrow0}x^TB_t^*x\ge0.
+\]
+又极限保持对称性，故结论成立。此证明也适用于一阶矩阵（伴随阵按空子式约定为 $(1)$）。
+
+\paragraph{例10.27}
+设实对称半正定矩阵
+$A=\begin{pmatrix}A_1&A_2\\A_2^T&A_3\end{pmatrix}$，证明
+$\operatorname{tr}(A_2^TA_2)\le\operatorname{tr}A_1\,\operatorname{tr}A_3$。
+\textbf{证法一：} 对 $A+tI$（$t>0$）应用 Schur 补，得
+\[
+ A_3+tI-A_2^T(A_1+tI)^{-1}A_2\succ0.
+\]
+再对 $A_1+tI$ 与 $A_2A_2^T$ 应用例10.17，结合迹的循环性，得
+\[
+ \begin{aligned}
+ \operatorname{tr}(A_2^TA_2)
+ &\le \operatorname{tr}(A_1+tI)
+       \operatorname{tr}[A_2^T(A_1+tI)^{-1}A_2]\\
+ &\le \operatorname{tr}(A_1+tI)\operatorname{tr}(A_3+tI).
+ \end{aligned}
+\]
+令 $t\downarrow0$ 即得结论。
+
+\textbf{证法二：} 写 $A=HH^T$，按行分块 $H=\binom CD$，故 $A_1=CC^T,A_2=CD^T,A_3=DD^T$。由迹的循环性及例10.10，
+\[
+ \operatorname{tr}(A_2^TA_2)
+ =\operatorname{tr}(C^TCD^TD)
+ \le\operatorname{tr}(C^TC)\operatorname{tr}(D^TD).
+\]
+这恰为所求。原书第二证法的因子记号 $B^TB$ 与随后按行分块的乘积方向不一致，此处统一为 $HH^T$。
+
+\paragraph{例10.28}
+设实对称半正定矩阵 $A,B$ 满足 $AB=BA$，证明 $AB$ 实对称半正定。
+先设 $A,B$ 均正定。由于 $AB$ 相似于实对称正定矩阵 $A^{1/2}BA^{1/2}$，其特征值均为正；又 $(AB)^T=BA=AB$，故 $AB$ 正定。
+一般地，$A+tI,B+tI$ 正定且交换，故其积正定。令 $t\downarrow0$，其积收敛到 $AB$，对任意向量取二次型极限即可。
+也可直接用同时正交对角化：$B$ 保持 $A$ 的每个特征空间，在其中正交对角化 $B$，所得共同特征基上两者均为非负对角阵，乘积自然半正定。
+
+\section{习题10（印刷第131--132页）}
+\paragraph{习题10.1}
+证明相容实矩阵满足
+$\sigma_{\max}(AB)\le\sigma_{\max}(A)\sigma_{\max}(B)$。
+\textbf{解：} 由谱定理，$\sigma_{\max}(M)=\sup_{\|x\|=1}\|Mx\|$（即 Euclidean 算子范数）。对任意单位向量 $x$，
+$\|ABx\|\le\sigma_{\max}(A)\|Bx\|\le\sigma_{\max}(A)\sigma_{\max}(B)$。取上确界即得结论。
+
+\paragraph{习题10.2}
+设 $A,B$ 为 $n$ 阶实对称半正定矩阵，$n\ge2$，证明
+$\det(A+B)\ge\det A+\det B$，进而
+$\det(A+B)\ge2\sqrt{\det A\det B}$。
+\textbf{解：} 由例10.12，取可逆 $P$ 将二者同时合同化为非负对角阵 $\diag(a_i),\diag(b_i)$。展开
+$\prod_i(a_i+b_i)$，各项非负，且包含 $\prod_i a_i,\prod_i b_i$ 两项。除以 $(\det P)^2$ 得第一不等式；第二式由算术--几何平均不等式得到。此证明允许任一矩阵奇异。
+
+\paragraph{习题10.3}
+实对称 $A,B$ 中 $A$ 正定、$B$ 半正定，证明 $A-B$ 半正定当且仅当 $BA^{-1}$ 的所有特征值不超过1。
+\textbf{解：} 令 $M=A^{-1/2}BA^{-1/2}$。$M$ 与 $BA^{-1}$ 相似，且
+$A^{-1/2}(A-B)A^{-1/2}=I-M$。由谱定理及合同保持半正定性，结论成立。
+
+\paragraph{习题10.4}
+实对称 $A,B$ 中 $A$ 正定，证明 $A+B$ 正定当且仅当 $BA^{-1}$ 的所有特征值大于$-1$。
+\textbf{解：} 仍令 $M=A^{-1/2}BA^{-1/2}$，则 $M\sim BA^{-1}$，且 $A+B$ 与 $I+M$ 合同。正定恰等价于 $1+\lambda_i(M)>0$ 对每个 $i$ 成立。
+
+\paragraph{习题10.5}
+设 $A,C$ 对称且 $C$ 可逆，证明
+$\begin{pmatrix}A&B\\B^T&C\end{pmatrix}$ 与 $\diag(A-BC^{-1}B^T,C)$ 合同。
+\textbf{解：} 取
+\[
+ T=\begin{pmatrix}I&0\\-C^{-1}B^T&I\end{pmatrix}.
+\]
+直接相乘得到
+$T^T\begin{pmatrix}A&B\\B^T&C\end{pmatrix}T
+=\diag(A-BC^{-1}B^T,C)$。因 $T$ 可逆，所求成立。
+
+\paragraph{习题10.6（Schur 乘积）}
+设 $A\circ B=(a_{ij}b_{ij})$。证明两个实对称半正定矩阵的 Schur 乘积仍半正定；两者均正定时乘积亦正定。
+\textbf{解：} 写 $A=\sum_k u_ku_k^T,\ B=\sum_l v_lv_l^T$，其中 $u_k,v_l$ 为实列向量。令 $w_{kl}$ 的第 $i$ 个分量为 $(u_k)_i(v_l)_i$，则
+\[
+ A\circ B=\sum_{k,l} w_{kl}w_{kl}^T\succeq0.
+\]
+若 $A,B$ 正定，取 $a=\lambda_{\min}(A)>0$，则
+\[
+ A\circ B=(A-aI)\circ B+a\diag(b_{11},\ldots,b_{nn}).
+\]
+第一项半正定，第二项正定（$b_{ii}>0$），故和正定。
+
+\paragraph{习题10.7}
+实对称 $A,B$ 中 $A$ 正定、$B$ 半正定，证明 $AB$ 的特征值全为非负数。
+\textbf{解：} $A^{-1/2}(AB)A^{1/2}=A^{1/2}BA^{1/2}\succeq0$，故 $AB$ 相似于实对称半正定矩阵，结论成立。
+
+\paragraph{习题10.8}
+设 $BQ=C$，其中 $B,C$ 实对称正定，$Q$ 正交，证明 $B=C$。
+\textbf{解：} $CC^T=BQQ^TB^T=B^2$，故 $C^2=B^2$。二者均为同一正定矩阵的正定平方根，例10.7的唯一性推出 $B=C$。
+
+\paragraph{习题10.9}
+设实对称半正定矩阵
+$C=\begin{pmatrix}C_1&C_2\\C_3&C_4\end{pmatrix}$，$C_1$ 为方阵，证明 $C_1X=C_2$ 有解。
+\textbf{解：} 由对称性 $C_3=C_2^T$。若 $u\in\ker C_1$，则对 $v=\binom u0$ 有 $v^TCv=0$。半正定性推出 $Cv=0$，特别地 $C_2^Tu=0$。因此 $\ker C_1\subseteq\ker C_2^T$，取正交补得到 $\operatorname{im}C_2\subseteq\operatorname{im}C_1$，逐列求解即可。
+
+\paragraph{习题10.10}
+设 $A$ 为实方阵，$A^TA$ 的最大、最小特征值分别为 $\lambda_1,\lambda_n$。证明 $A$ 的任意复特征值 $\mu$ 满足
+$\sqrt{\lambda_n}\le|\mu|\le\sqrt{\lambda_1}$。
+\textbf{解：} 取非零复特征向量 $v$，则 $Av=\mu v$。实对称矩阵 $A^TA$ 的谱界对复向量同样成立，故
+\[
+ \lambda_n\|v\|^2\le v^*A^TAv=|\mu|^2\|v\|^2\le\lambda_1\|v\|^2.
+\]
+此处 $v^*$ 表示共轭转置。除以正数 $\|v\|^2$ 并开平方即得。
+
+\paragraph{习题10.11}
+设 $a=(a_1,\ldots,a_n)^T$，$a^Ta=1$，$A=aa^T$。证明 $\det(I-2A)=-1$。
+\textbf{解：} $Aa=a$，且在 $a^\perp$ 上 $A$ 恒为零。故 $I-2A$ 在 $\Span(a)$ 上的特征值为$-1$，在 $a^\perp$ 上为1，行列式为$-1$。
+
+\paragraph{习题10.12}
+实对称 $A,B$ 中 $A$ 半正定，$\lambda_n$ 为 $B$ 的最小特征值。证明 $\operatorname{tr}(AB)\ge\lambda_n\operatorname{tr}A$。
+\textbf{解：} $B-\lambda_nI\succeq0$。对任意半正定 $A,D$，$\operatorname{tr}(AD)=\operatorname{tr}(A^{1/2}DA^{1/2})\ge0$。取 $D=B-\lambda_nI$ 即得结论。
+
+\paragraph{习题10.13}
+实对称矩阵 $A,B$ 中 $A$ 正定，且 $AB$ 实对称正定。证明 $AB=BA$ 且 $B$ 正定。
+\textbf{解：} 由 $(AB)^T=BA$ 及 $AB$ 对称得交换性。于是 $B$ 保持 $A$ 的各特征空间，在这些空间上可正交对角化 $B$，从而二者在共同正交基下分别为 $\diag(a_i),\diag(b_i)$。由 $a_i>0,a_ib_i>0$ 得 $b_i>0$，故 $B$ 正定。
+
+\paragraph{习题10.14}
+设实对称正定 $A$ 满足
+\[
+ M_0=\begin{pmatrix}A&M\\M^T&A\end{pmatrix}
+ \quad\text{可逆},\qquad
+ M_0^{-1}=\begin{pmatrix}A&N\\N^T&A\end{pmatrix}.
+\]
+证明 $A-I$ 半正定。
+\textbf{解：} 以右下块 $A$ 为主元，Schur 补 $S=A-MA^{-1}M^T$ 可逆，且 $M_0^{-1}$ 的左上块为 $S^{-1}$。故 $S^{-1}=A$，即
+$A-A^{-1}=MA^{-1}M^T\succeq0$。对 $A$ 正交对角化，其任一特征值 $\lambda>0$ 满足 $\lambda-\lambda^{-1}\ge0$，从而 $\lambda\ge1$。于是 $A-I\succeq0$。注意题设没有假定整个 $M_0$ 正定，本证明不使用该假设。
+
+\paragraph{习题10.15}
+设 $A,B,C$ 均为秩一实对称矩阵，且 $A=B+C$。证明 $A,B$ 线性相关。
+\textbf{解：} 将 $B,C$ 写为 $buu^T,cvv^T$，其中 $b,c\ne0$，$u,v\ne0$。若 $u,v$ 独立，则 $U=(u,v)$ 列满秩，且 $U^T$ 行满秩，从而
+$\rank(U\diag(b,c)U^T)=2$，与 $\rank A=1$ 矛盾。因此 $v$ 为 $u$ 的非零倍数，$B,C$ 成比例，$A,B$ 也线性相关。
+
+\paragraph{习题10.16}
+设同阶对称矩阵
+\[
+ A=\diag(A_1,0),\quad B=\diag(B_1,0),\quad
+ C=\begin{pmatrix}C_1&C_2\\C_2^T&C_3\end{pmatrix},
+\]
+其中 $A_1,B_1,C_1$ 同阶且 $A_1\ne B_1$，$\rank(C-A)=\rank(C-B)=1$。证明 $C_2=C_3=0$。
+\textbf{解：} 令 $D=C-A,E=C-B$，则 $D,E$ 均对称秩一，且所有属于下方坐标的列在二者中相同。若有一列非零，则该列同时生成 $D,E$ 的列空间，故 $D,E$ 的列空间相同。两个非零对称秩一矩阵若列空间相同，均为同一个 $ww^T$ 的非零倍数；既有一个相同非零列，倍数必相等。因此 $D=E$，推出 $A=B$，矛盾。于是下方坐标对应的所有列均零，即 $C_2=C_3=0$。
+
+\paragraph{习题10.17}
+实对称半正定 $A$ 与实矩阵 $B$ 满足 $AB+BA=0$，证明 $AB=BA=0$。
+\textbf{解：} 正交对角化 $A$，设 $Q^TAQ=\diag(a_i)$、$H=Q^TBQ$，其中 $a_i\ge0$。题设逐元素化为 $(a_i+a_j)h_{ij}=0$。若 $h_{ij}\ne0$，则 $a_i=a_j=0$。所以 $a_ih_{ij}=h_{ij}a_j=0$ 对任意 $i,j$ 成立，还原坐标即得所求。
+
+\paragraph{习题10.18}
+设实对称 $A=(a_{ij})$ 的最大特征值为 $\lambda$，证明
+$\frac1n\sum_{i,j}a_{ij}\le\lambda$。
+\textbf{解：} 令 $e=(1,\ldots,1)^T$，则 $e/\sqrt n$ 为单位向量。由例10.5，
+$e^TAe/n\le\lambda$，左端即为所求和式。
+
+\paragraph{习题10.19}
+实对称正定 $A$ 与实列向量 $x$ 给定，证明
+$0\le x^T(A+xx^T)^{-1}x\le1$。
+\textbf{解：} 令 $s=x^TA^{-1}x\ge0$。直接验证
+\[
+ (A+xx^T)\frac{A^{-1}x}{1+s}=x.
+\]
+由于 $A+xx^T$ 正定，解唯一，故所求表达式为 $s/(1+s)$，属于 $[0,1)$。实际上有限向量下上界严格，且下界等号当且仅当 $x=0$。
+
+% 续录断点：PDF第140页（印刷第133页），第11讲 相似不变量分析方法。
 \end{document}
