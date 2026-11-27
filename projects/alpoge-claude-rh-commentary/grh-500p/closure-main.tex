@@ -5109,103 +5109,95 @@ $2k\,\sigma(Ft)=-2k\,\sigma(W_\Gamma(v)t')$。
 全程不在模环除以 $c_0,|\Gamma|,2k$；实际两条加权恒等式由下一节供给。
 
 \subsection{实际单处 tie 的输入及符号}\label{core:tie-local} % 原v0.281
-核对 \texttt{OnePrimeTie.lean} 的
-\texttt{BaseLevel.exists\_tie}。
-源以 $N_x(g)=a(g)x.\mathrm{galRep}(g)$
-为归一化表示（这里 $a(g)$ 是归一化字符，
-与第\ref{core:transfer-log}节直线稳定子对数不是同一符号），
-且 $a(\tau_j)=1$。
-设 $e_j$ 是 Hecke 根串外剩余因子，
-$t$ 是非零根串长度。用源精确定义
-\texttt{HasRootString}，若 $P_x$ 为
-局部 Hecke 多项式、$d=a(\phi_j)$，则
+源 \texttt{OnePrimeTie.BaseLevel.exists\_tie}：
+在基水平外的分裂辅助处 $w_j\nmid\ell$，$m=\ell^\nu\mid q-1$，$t>0$，
+$N_x(g)=a(g)x.\mathrm{galRep}(g)$，$a(\tau_j)=1$。
+沿源 \texttt{TypeFrobenius} 的局部 Artin 约定，$s=\mathrm{Art}(\varpi)$、
+$\tau=\mathrm{Art}(u)$，要求 \texttt{IsFrob}$(A,q,s^{-1})$，
+使用 $s$ 的 Galois 矩阵而不擅自取逆；$u$ 为局部单位且其约化生成剩余单位群。
+记 $\phi_j$ 为源 \texttt{frobData.frob} 的此一 $s$。
+在筛选函数 $T(x)\ne0$ 的旧水平本征系统，假设 \texttt{HasRootString}：
+若 $d=a(\phi_j)$、$P_x$ 为局部 Hecke 多项式（在复系数中理解相应嵌入），
 \[
- P_x(d^{-1}X)=
-       \prod_{i=0}^{t-1}(X-q^i)\,S_x(X),
-                   \qquad S_x\mid e_j .
+ P_x(d^{-1}X)=\prod_{i=0}^{t-1}(X-q^i)S_x(X),\qquad S_x\mid e_j.
 \]
-不是任意 Satake 归一化下直接陈述
-$P_x$ 的根为 $1,q,\ldots,q^{t-1}$。
-取 $p(X)=(X-q^{t-1})e_j(X)$，
-$G(X)=p(dX)$。
-记 $U$ 为 $\operatorname{diag}(\varpi,1,\ldots,1)$
-的 pro-$p$ Iwahori Hecke 算子。
-源以直线稳定子加权和的像在 pro-$p$
-Iwahori 不变空间中这一事实，将
-$B(f)$ 实现为 $G(U)W_H(f)$。
-其整算子提升由 \texttt{exists\_localOps\_aeval\_hecke}
-供给，而不是把 $U$ 直接当作全水平端同态。
-$B(f)$ 满足第\ref{core:first-order-local}节的平移性质。
-当 $f=1$ 时 $H$ 左不变性来自该局部算子
-在平凡直线字符空间上保持相应 parahoric 级别；
-源 \texttt{aeval\_apply\_smul\_mem\_of\_le\_comap}
-给出这一点。
+取 $p(X)=(X-q^{t-1})e_j(X)$、$G(X)=p(dX)$。
+$U$ 为 pro-$p$ Iwahori 的 $\operatorname{diag}(\varpi,1,\ldots,1)$ Hecke 算子。
+直线稳定子加权和 $W_H(f)$ 的像在 pro-$p$ Iwahori 不变空间：
+左平移给 $\rho(h)W_H(f)=W_H(f(\cdot-a_H(h)))$，
+其中 $a_H$ 为第\ref{core:transfer-log}节对数；故 $a_H(h)=0$ 时不变。
+源 \texttt{exists\_localOps\_aeval\_hecke} 给整局部算子提升
+$B(f)=G(U)W_H(f)$，而非将 $U$ 直接当作全水平端同态。
+$B$ 加法且右平移相容；$B(1)$ 左 $H$ 不变来自
+$G(U)$ 保持平凡直线字符 parahoric 空间。不同辅助处的局部算子交换，
+并与闭 Hecke 代数的对角作用交换（源 \texttt{localOps.commute\_heckeAction}）。
 
-令 $\mathcal H(s)$ 为 Hecke 函数 $s$ 的
-对角作用，$T$ 为筛选因子，
-$\mathcal N$ 为全体辅助剩余群求和。
-取第\ref{core:first-order-local}节的 $L=\mathcal H(T)\mathcal N$。
-则 $L$ 右剩余群不变。
-要证 $LB(1)=0$，把其像分解为旧水平本征系统：
-因 $\mathcal N$ 的像固定于剩余群，
-它在旧水平；与 $T$ 对角作用交换。
-在 $T(x)\ne0$ 的旧本征系统，
-源 \texttt{chain\_lemma} 第二结论给
-本征向量与 $G(U)$ 在 pro-$p$ Iwahori
-不变向量上的像正交。
-所以 $LB(1)=0$。
-这里实际消费的是链引理的正交结论，
-不仅是 Tadić 的根串分类或根模下界。
+令 $\mathcal H(T)$ 为筛选对角算子、$\mathcal N$ 为全辅助群求和，
+$L=\mathcal H(T)\mathcal N$，则 $L$ 右剩余群不变。
+$LB(1)$ 在旧水平（全群固定），按本征系统分解。
+对旧水平 $x$ 且 $T(x)\ne0$，\texttt{ChainLemma.chain\_lemma} 第二结论：
+在正定不变内积下，任意旧水平本征向量与
+$((X-q^{t-1})e_j(X))\circ(dX)$ 在 $U$ 上作用于 pro-$p$ Iwahori 不变向量的像正交。
+故由 $\mathcal N$ 的平均及不变内积，$LB(1)$ 对其所在旧水平各分量均正交，因而为零。
+这里只使用该正交结论，不以根模下界或 Tadic 分类直接替代；仍待独立验收链引理的局部计数证明。
 
-对任意 Galois 元素 $g$，定义 Hecke 函数
+记 $F_x=N_x(\phi_j)$、$T_x=N_x(\tau_j)$（非筛选函数 $T$），
+定义未模化的 Hecke 迹函数
 \[
- R_j(g)(x)=\operatorname{tr}((N_x(\tau_j)-1)N_x(g)),
-\quad
- S_j(g)(x)=\operatorname{tr}((N_x(\phi_j)-1)
-                       e_j(N_x(\phi_j))N_x(g)).
+ R_j(g)(x)=\operatorname{tr}((T_x-1)N_x(g)),\quad
+ S'_j(g)(x)=\operatorname{tr}(p(F_x)N_x(g)),\quad
+ S_j(g)(x)=\operatorname{tr}((F_x-1)e_j(F_x)N_x(g)).
 \]
-源 \texttt{traceElem} 的可用性由
-\texttt{charpoly\_mem\_heckeAlgebra} 给出：
-迹为特征多项式的倒数第二系数之负，
-有限乘积 $N_x(h)^kN_x(g)=N_x(h^kg)$
-恢复多项式迹；特征系数属于闭 Hecke 代数，
-其证明消费 Chebotarev 稠密 Frobenius
-及局部全局相容性。
-对直线稳定子字符分量，有限加法字符
-构成复函数空间的一组基。
-加权差 $f(\cdot-k)-f$ 只保留
-$\psi(k)\ne1$ 的分量；源
-\texttt{hecke\_eq\_frob\_on\_parahoricEigenspace}
-恰要求 $\psi(u)^{n!}\ne1$。
-在这些分量上，归一化后 $G(U)$ 可替为
-$p(N_x(\phi_j))$ 的迹乘子。
-另一加权恒等式由
-\texttt{galRep\_of\_parahoric\_type}
-在行列式字符分量上给出：
-惯性作用为相应 diamond 字符，
-取逆或转移须与第\ref{core:transfer-log}节的 $a,\widetilde a$ 同向。
-此处保留这两个实际局部全局定理作为输入，
-不以一般局部互反律直接替代它们。
-取平凡权 $1$ 时，
-$(\rho(\gamma)-1)N=0$，故 $NR_j(g)=0$
-（在实际算子作用后）。
-又 $q\equiv1\pmod{\ell^\nu}$，
-$p(N_x(\phi_j))$ 在模 $\ell^\nu$
-的算子中可改用 $(N_x(\phi_j)-1)e_j(N_x(\phi_j))$；
-这是把 $q^{t-1}$ 改为1的唯一模步骤。
-因此第\ref{core:first-order-local}节的一阶变形给
+另取 $R'_j(g)(x)=\operatorname{tr}(p(F_x)(T_x-1)N_x(g))$。
+源 \texttt{traceElem} 与 \texttt{charpoly\_mem\_heckeAlgebra} 给这些函数属于闭 Hecke 代数，
+因为迹是特征多项式系数之负，且表示乘法及有限多项式展开将其写为群元素迹的线性组合。
+注意 $\ell$ 进与复系数的转换须通过源 $\iota_\ell$；不用数值近似。
+
+第一加权恒等式用 $t=\mathcal H(R_j(g)),t'=\mathcal H(R'_j(g))$：
+有限加法字符分解权函数，$f(\cdot-n!)-f$ 只保留 $\psi(n!)\ne1$ 的分量。
+\texttt{TypeFrobenius.hecke\_eq\_frob\_on\_parahoricEigenspace} 在直线字符
+$\chi=\psi\circ a_H$ 且 $\chi(u)^{n!}\ne1$ 时给
 \[
- M_j\mathcal H(R_j(g))=0,\qquad
- 2n! F_j\mathcal H(R_j(g))=
-                2n! M_j\mathcal H(S_j(g))
+ \operatorname{tr}((T_x-1)N_x(g))\,G(U)y
+   =\operatorname{tr}(p(F_x)(T_x-1)N_x(g))\,y
 \]
-于源模 $\ell^\nu$ 商算子环中。
-另有
-$c_{\rm lev}F_j(\rho_j(h)-1)=M_jZ_{j,h}$
-以及 $\mathcal H(T)\mathcal N Z_{j,h}=0$。
-这正是第\ref{core:patching-top}节所有递推所需的条件；
-实际链引理、局部全局相容及整算子提升
-仍须以其源证明或精确可核验文献供给。
+（按 $\iota_\ell^{-1}$ 转成复标量）。
+该式的关键代数输入来自 \texttt{galRep\_of\_parahoric\_type}：
+未归一化惯性矩阵 $T_0$ 被 $(X-1)(X-\lambda)$ 杀，
+$\lambda=\iota_\ell(\chi(u))$，与 Frobenius $F_0$ 交换，
+且对每个 $b\ge0$，$F_0T_0^b$ 被
+$(X-A_0\lambda^b)Q(X)$ 杀，$Q$ 为其余 $n-1$ 个未扭曲根的多项式。
+在 $\operatorname{im}(T_0-1)$ 上 $T_0=\lambda$，
+故将上述多项式限制到该像并除单位 $\lambda^b$，得到
+$(F_0-A_0)Q(\lambda^b F_0)(T_0-1)=0$。
+$b=0,\ldots,n-1$ 的 Vandermonde 矩阵可逆：
+若 $\lambda^i=\lambda^j$ 且 $0<j-i<n$，则 $\lambda^{n!}=1$，矛盾。
+提取常数项（$Q(0)\ne0$）得 $F_0(T_0-1)=A_0(T_0-1)$。
+源 Jacquet 指数及 Hecke 双陪集计算把 $U$ 的相应标量确定为 $A_0$；
+多项式推广由该字符空间的 $U$ 不变性及归纳完成。
+归一化乘 $d$、惯性 $a(\tau)=1$ 后得上述迹式，不主张 $F_x$ 在整个表示上为标量。
+
+第二加权恒等式用 $r=\mathcal H(S'_j(g))$：
+全剩余群按转移行列式字符分解。在行列式字符分量，源
+\texttt{galRep\_of\_parahoric\_type} 取单块，惯性被 $X-\iota_\ell(\psi(d_H(u)))$ 杀，
+其中 $d_H$ 为转移的行列式字符，故惯性为该标量；
+这与 $\rho(\gamma)-1$ 的 diamond 标量一致，给
+$W_\Gamma(f)\mathcal H(R'_j(g))=(\rho(\gamma)-1)W_\Gamma(f)\mathcal H(S'_j(g))$。
+对平凡权和多项式1同样得到 $M_j\mathcal H(R_j(g))=0$，
+其中 $M_j=\sum_{\gamma'\in\Gamma}\rho_j(\gamma')$，因为 $(\rho(\gamma)-1)M_j=0$。
+这两个局部全局供给依赖实际指数相容性与归一化，不能以一般局部互反律替代。
+
+第\ref{core:first-order-local}节给 $F_j$；
+$p(X)-(X-1)e_j(X)=(1-q^{t-1})e_j(X)$ 是 $m$ 倍整多项式，
+故仅在 $\sigma$ 下可将 $S'_j$ 换为 $S_j$。最终
+\[
+ \sigma(M_j\mathcal H(R_j(g)))=0,\qquad
+ 2n!\,\sigma(F_j\mathcal H(R_j(g)))=2n!\,\sigma(M_j\mathcal H(S_j(g))).
+\]
+另有 $\sigma(c_{\rm lev}F_j(\rho_j(h)-1))=\sigma(M_jZ_{j,h})$、
+$\mathcal H(T)\mathcal N Z_{j,h}=0$（后一式在原环）。
+源 \texttt{exists\_tie} 的抽象环消元、符号、两条加权恒等式至此衔接；
+实际 Jacquet 指数、局部全局相容性、链引理的正交及整算子提升仍须独立验收。
 
 \subsection{多素处递推及迹理想顶系数}\label{core:patching-top} % 原v0.281
 源 \texttt{OnePrimeTie.BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}。
