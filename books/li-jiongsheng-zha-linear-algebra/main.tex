@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--3496行；累计14125源行，本轮504源行，下一断点201--400第3497行（§6.3 Jordan 标准形）。本轮校订§6.2正文及十二道习题；修正不变补空间基步、幂零指数与块数混淆，并补严循环判据；此前待核记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--10835行；201--400，第1--4002行；累计14631源行，本轮506源行，下一断点201--400第4003行（§6.4 λ矩阵的相抵）。本轮校订§6.3正文及三道习题（含六个Jordan形计算），精确复算五个矩阵，修正原稿重复题号及分块下标；此前待核记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -3001,5 +3001,55 @@ $m>1$ 时，令 $U=TV$，限制 $T|_U$ 的指数恰为 $m-1$，因 $T^{m-2}(Tv)=
 \entry{10} 取循环向量 $v$，将 $\mathcal Bv$ 写成 $f(\mathcal A)v$。由于 $\mathcal B$ 与 $\mathcal A$ 交换，对每个 $j$，$\mathcal B\mathcal A^jv=f(\mathcal A)\mathcal A^jv$。前 $n$ 个迭代构成基，故 $\mathcal B=f(\mathcal A)$。
 \entry{11} 先在复数域证明：由第一分解定理及定理6.2.2，各根子空间可分解成移位幂零算子的循环链；若同一特征值有至少两链，投影到其中一链、沿其余链为零的变换与 $\mathcal A$ 交换，但不可能为 $f(\mathcal A)$，因为在两链各自的非零特征向量上，$f(\mathcal A)$ 必同为 $f(\lambda)I$，投影却分别为1与0。因此每个特征值仅一链，最小多项式次数为各链长之和 $n$，由第5题得循环。对一般数域 $F\subseteq\mathbb C$，交换矩阵空间由 $AX-XA=0$ 的 $F$ 系数齐次线性方程确定；扩域至 $\mathbb C$ 不改变其维数。多项式矩阵空间由 $I,A,\ldots,A^{d-1}$ 张成，其中 $d=\deg d_A$；这些矩阵展开为坐标列后仍在扩域上无关，故其维数亦不变。原域假设两空间相等，扩域后仍相等（包含关系及同维），故复域结论给 $d=n$，在原域应用第5题即可。这不预用后续一般 Jordan 标准形。
 \entry{12} 若特征多项式不可约，则任一非零 $v$ 的 $d_v$ 为它的非恒定首一因式，故等于特征多项式，次数 $n$，所以 $v$ 循环。反之若每个非零向量循环，取一向量得 $d=\varphi$；若 $\varphi=fg$ 且 $f,g$ 都非恒定，则 $g(\mathcal A)\ne0$（次数小于 $n$），取 $u$ 使 $v=g(\mathcal A)u\ne0$，但 $f(\mathcal A)v=0$，故 $\deg d_v\le\deg f<n$，矛盾。
+
+
+\section{Jordan 标准形}
+设复线性空间 $V$ 的维数为 $n$，$\mathcal A$ 的互异特征值为 $\lambda_1,\ldots,\lambda_t$，代数重数为 $e_j$。
+\entry{定理6.3.1（空间第二分解定理）} 令 $T_j=(\mathcal A-\lambda_j I)|_{W_{\lambda_j}}$，它是幂零变换。由定理6.2.2，
+\[
+ W_{\lambda_j}=\bigoplus_{\ell=1}^{k_j}C_{j\ell},
+ \qquad m_{j1}\ge\cdots\ge m_{jk_j}>0,
+\]
+其中 $C_{j\ell}$ 是相对 $T_j$ 的循环子空间，维数为 $m_{j\ell}$。原稿末项误写为 $\lambda_{jk_j}$，限制空间下标亦混用，均统一为上述记号。由定理6.2.3，各链的长度及数目唯一确定；称 $(z-\lambda_j)^{m_{j\ell}}$ 为属于 $\lambda_j$ 的初等因子，全部初等因子构成保留重数的多重集。若 $v_{j\ell}$ 是循环生成向量，则在基 $(v_{j\ell},T_jv_{j\ell},\ldots,T_j^{m_{j\ell}-1}v_{j\ell})$ 下，$\mathcal A$ 的限制矩阵为
+\[
+ J_{m_{j\ell}}^T(\lambda_j)=\lambda_j I_{m_{j\ell}}+N_{m_{j\ell}}^T.
+\]
+该块的最小多项式及特征多项式均为对应初等因子。这里沿用原书下邻对角为1的约定；反序链基可得到通常的上邻对角约定。
+\entry{定理6.3.2} 由空间第一分解定理及上一定理，$V=\bigoplus_{j,\ell}C_{j\ell}$，拼接各循环基得到
+\begin{equation*}
+ J=\operatorname{diag}\bigl(J_{m_{j\ell}}^T(\lambda_j)\bigr)_{j,\ell}.
+ \tag{6.3.1}
+\end{equation*}
+这是 $\mathcal A$ 的 Jordan 标准形。分块行列式及最小公倍式公式给出
+\begin{align*}
+ \varphi_{\mathcal A}(z)&=\prod_{j=1}^t\prod_{\ell=1}^{k_j}
+ (z-\lambda_j)^{m_{j\ell}},\\
+ d_{\mathcal A}(z)&=\prod_{j=1}^t(z-\lambda_j)^{m_{j1}}.
+\end{align*}
+特别 $e_j=\sum_\ell m_{j\ell}$，而几何重数为 $k_j$，因为每个块的特征空间一维。原式(6.3.1)列举初等因子，此处用双下标统一列出对应块；初等因子即上述乘积中的各个幂因子（包括重复项）。
+\entry{定理6.3.3} 两线性变换等价（存在可逆 $\mathcal P$ 使 $\mathcal B=\mathcal P^{-1}\mathcal A\mathcal P$）当且仅当初等因子组相同。必要性：$\mathcal P^{-1}$ 将每个 $\mathcal A$ 的根空间及循环链分别映为 $\mathcal B$ 的相应空间及链，链长不变。充分性：按相同初等因子排列各自的循环基，将 $\mathcal B$ 的基逐项映至 $\mathcal A$ 的基即得可逆 $\mathcal P$；两基中的表示均为同一 $J$，故 $\mathcal A\mathcal P=\mathcal P\mathcal B$。等价关系的自反、对称、传递性分别由单位变换、逆及复合给出。
+\entry{定义6.3.1} 方阵 $A$ 的初等因子定义为它在任意 $n$ 维复空间的指定基下所表示的线性变换的初等因子。此定义与空间及基的选取无关：若同一 $A$ 在两组基下定义两个算子，将第一组基逐项映至第二组基的同构 $\sigma$ 满足 $\sigma\mathcal A=\widetilde{\mathcal A}\sigma$，故其链结构相同。
+\entry{定理6.3.4--6.3.5} 每个复方阵相似于由其初等因子构造的 Jordan 标准形，且两个同阶复方阵相似当且仅当初等因子多重集相同。存在性由定理6.3.2，必要性由相似保持根空间及幂零链长，充分性由相同的标准形。标准形除块次序外唯一。
+\subsection*{习题6.3}
+\entry{1} (1) 任意方阵 $T$ 的像序列递减，维数有限，故相邻两项终将相等，且一旦相等，此后均相等。(2) 对 $T=A-\lambda_j I$，其他特征值的 Jordan 块上的 $T$ 可逆；属于 $\lambda_j$ 的块上 $T=N_h^T$，其 $q$ 次幂秩为 $\max(h-q,0)$。因此令
+\[
+ r_{j,q}=\operatorname{rank}(A-\lambda_j I)^q
+ =n-e_j+\sum_{\ell=1}^{k_j}\max(m_{j\ell}-q,0).
+\]
+最小稳定指标恰为最大链长 $m_{j1}$，故最小多项式为 $\prod_j(z-\lambda_j)^{m_{j1}}$。(3) 每个属于该特征值的块长不超过 $m_{j1}$。(4) 对秩作二阶差分，只有长度恰为 $q$ 的块贡献1，故
+\[
+ n_{j,q}=r_{j,q+1}+r_{j,q-1}-2r_{j,q}.
+\]
+这里 $r_{j,0}=n$，稳定后秩为 $n-e_j$ 而非必为零。计算步骤：先分解特征多项式，再逐特征值求移位矩阵各次幂的秩至稳定，用二阶差分读出各尺寸的块数，最后拼接标准块。原注重复步骤(2)，已统一。
+\entry{2} 原稿第三、第五矩阵后各有两个标签，按出现顺序恢复六小题。以下均沿用下邻对角为1的 Jordan 块约定；五个具体矩阵的特征多项式及有理根对应各次幂秩均经精确计算复核。
+\begin{enumerate}
+\item $A=\begin{pmatrix}-4&2&10\\-4&3&7\\-3&1&7\end{pmatrix}$。$\varphi=(z-2)^3$，$A-2I$ 的各次幂秩依次为 $2,1,0$，故 $J=J_3^T(2)$。
+\item $A=\begin{pmatrix}0&3&3\\-1&8&6\\2&-14&-10\end{pmatrix}$。$\varphi=z(z+1)^2$，$A+I$ 的各次幂秩为 $2,1,1$，$A$ 的秩为2且稳定。故 $J=\operatorname{diag}(J_2^T(-1),0)$。
+\item $A=\begin{pmatrix}4&5&-2\\-2&-2&1\\-1&-1&1\end{pmatrix}$。$\varphi=(z-1)^3$，$A-I$ 的各次幂秩为 $2,1,0$，故 $J=J_3^T(1)$。
+\item $A=\begin{pmatrix}3&7&-3\\-2&-5&2\\-4&-10&-3\end{pmatrix}$。$\varphi=z^3+5z^2+13z-7$，判别式 $-10576\ne0$，故三个复根 $c_1,c_2,c_3$ 互异，$J=\operatorname{diag}(c_1,c_2,c_3)$。保留原题矩阵及精确三次方程根，不改成整数根。
+\item $A=\begin{pmatrix}3&1&0&0\\-4&-1&0&0\\7&1&2&1\\-17&-6&-1&0\end{pmatrix}$。$\varphi=(z-1)^4$，$A-I$ 的各次幂秩为 $2,0,0,\ldots$，故 $J=\operatorname{diag}(J_2^T(1),J_2^T(1))$。
+\item 原 $n$ 阶循环置换矩阵上邻对角及左下角为1，其余为零（$n=1$ 时为 $(1)$）。令 $\omega=e^{2\pi i/n}$，则 $v_k=(1,\omega^k,\ldots,\omega^{(n-1)k})^T$ 满足 $Av_k=\omega^kv_k$。各特征值互异，Vandermonde 行列式非零，故 $J=\operatorname{diag}(1,\omega,\ldots,\omega^{n-1})$，特征多项式为 $z^n-1$。
+\end{enumerate}
+\entry{3} 令 $m_j$ 为最小多项式中对应指数，即属于 $\lambda_j$ 的最大块长，$e_j$ 为这些块长之和。故 $e_j\ge m_j$。在对应根空间内 $(\mathcal A-\lambda_j I)^{m_j}$ 已为零，而在其他根空间内 $\mathcal A-\lambda_j I$ 可逆，所以两次幂（指数 $e_j,m_j$）的核都恰为 $W_{\lambda_j}$，从而相等。
 
 \end{document}
