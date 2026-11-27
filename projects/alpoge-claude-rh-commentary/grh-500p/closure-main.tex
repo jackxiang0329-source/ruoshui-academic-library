@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.328（Fontaine基本列与Frame格子）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.329（Period矩阵与有限模逐级化简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5404,7 +5404,38 @@ $\chi: G_K\to\mathbb Q/\mathbb Z$ 对所有 $a\in K^\times$ 的循环类为零�
 这才是一般逐级化简的底例。
 此处 Kummer 同构、局部单位结构及循环类不变量仍须由实际源或经典文献验收，
 不可利用待证 GRH 的任何解析结论。
-一般模的短正合列延拓条件仍待独立验收。
+一般有限模的逐级化简可展开为独立的核像计数。
+设 $0\to A\xrightarrow{i}M\xrightarrow{q}C\to0$ 为有限连续模的短正合列，
+其 Cartier 对偶序列 $0\to C^*\xrightarrow{q^*}M^*\xrightarrow{i^*}A^*\to0$
+正合（有限交换群的字符延拓，系数代数闭域的根单位群可除）。
+给正交子群 $X\subseteq Z^1(M^*)$、$W\subseteq Z^1(M)$，
+定义 $X_A=i^*X$、$X_C=(q^*)^{-1}X$，
+$W_C=qW$、$W_A=i^{-1}W$，这里的映射均指逐点诱导的 cocycle 映射。
+核像正合给 $|X|=|X_A||X_C|$、$|W|=|W_A||W_C|$：
+例如 $i^*x=0$ 时，$x(g)$ 逐点在 $C^*$ 的像中，唯一原像连续且满足 cocycle 公式
+（有限离散模的单射为到像的同胚）。这不要求 $Z^1$ 函子保持满射。
+由配对自然性，
+$\operatorname{cup}(i^*x,w_A)=\operatorname{cup}(x,i w_A)=0$，
+$\operatorname{cup}(x_C,qw)=\operatorname{cup}(q^*x_C,w)=0$。
+因此 $(X_A,W_A)$ 与 $(X_C,W_C)$ 分别正交。
+设局部次数为 $n$，对两较小模若上界已成立，
+则
+\[
+ |X||W|=|X_A||W_A|\,|X_C||W_C|
+ \le |A|^{2+n}|C|^{2+n}=|M|^{2+n}.
+\]
+源 \texttt{ProjectiveModules.devissage\_induction} 的本应用中，
+$Q$ 固定 $M$，每个群元素的某个 $\ell$ 幂落在 $Q$；
+有限作用像每元素为 $\ell$ 幂阶，由 Cauchy 定理是 $\ell$ 群。
+非零有限 $\ell$ 主模的基数被 $\ell$ 整除；轨道计数表明固定元个数亦被 $\ell$ 整除。
+固定元子群非零，其中有阶 $\ell$ 的元，故
+$A=M^\Gamma\cap M[\ell]$ 非零、稳定、被 $\ell$ 杀且作用平凡。
+若 $A=M$ 即底例；否则对 $M/A$ 的严格较小阶归纳。
+商模及子模继承 $Q$ 固定、$\ell$ 幂湮灭及相应群作用条件。
+源一般声明还保留正规子群 $P$、中心元减标量的单射条件；
+本处 $P=\Gamma$、该条件取恒等作用的 $1-0$，故上述简单计数足够。
+至此一般模乘积上界由平凡底例及有限群归纳得到；底例的
+Kummer 计数及循环类局部不变量仍是待核验的类域论输入。
 
 \paragraph{晶体余限制的有限陪集构造。}
 源 \texttt{HodgeTateProjectors.holdsCorestrictions}：
@@ -5541,6 +5572,25 @@ $t$ 是 $B_{\rm dR}^+$ 的单位（两者在相应 period 环中为同一标量�
 源最终的两个 \texttt{linear\_combination} 分别核对同余及差分；
 上述为见证结构与实际调用的核查，尚未逐项验收
 $B^+$ 近似、相关整除分解与环比较，不能宣称基本列的底层证明已闭合。
+核的实际供给为 \texttt{FundamentalKernel} 第14行
+\texttt{pow\_smul\_mem\_range\_BPlus}：
+设 $y\in B$、$a\ge0$、$\mu\mid\nu$，且对每个 $n\ge0$
+$\varphi^n y\in\mathrm{Fil}^{-a} B_{\rm dR}$，则 $\nu^ay$ 来自 $B^+$。
+其证明取 $\nu=\mu s$，选 $N$ 使 $b=\mu^N\nu^ay\in B^+$。
+若 $N>0$，所有非负 Frobenius 层上 $\varphi^n(\mu)$ 被 $\xi$ 整除，
+故 $\varphi^n b\in\mathrm{Fil}^{N+a-a}\subseteq\mathrm{Fil}^1$。
+源 \texttt{dvd\_of\_thetaBPlus\_frobEnd\_eq\_zero} 与
+\texttt{mu\_dvd\_of\_theta\_frobEnd} 给 $b=\mu b_1$，$b_1\in B^+$。
+在 $B$ 中消去 $\mu$（已可逆），重复 $N$ 次即得结论。
+这不是只对 $n=0$ 的一次过滤检查。
+特别 $\varphi(y)=y$ 且 $y\in B_{\rm dR}^+$ 时取 $a=0$ 得 $y\in B^+$；
+源随后用 \texttt{exists\_p\_pow\_mul\_eq\_amax} 清分母到 $A_{\max}$，
+再以 \texttt{exists\_Ainf\_eq\_of\_contraction} 取得 $A_{\inf}$ 中
+代表 $\ell$ 幂倍 $y$ 的 Frobenius 固定元。
+Witt 坐标固定给该代表来自 $\mathbb Z_\ell$，除原来 $\ell$ 幂得
+$y\in\mathbb Q_\ell$。反向常数显然满足。
+这给核证明的条件式下降；$B^+$ 整除与 contraction 的实际环论前件
+尚未独立验收。
 该满射进入晶体秩证明时还需要源 Hodge 基及局部不变域的维数，
 不能直接由 period 环正合列对任意表示取不变元而假定仍右正合。
 
@@ -6092,6 +6142,20 @@ $h=\mathrm{jumpBound}$ 为绝对跳跃的最小自然数上界，
 $\mathfrak S$ 为 chart 的系数环，$E$ 为 Eisenstein 元。
 源 \texttt{CrystallinePeriodMatrix.exists\_isPeriodMatrix} 对窗口 $[-a,b]$
 给 period 矩阵的高度 $a+b$，半线性因子 $v^a$，其中 $E\tau v=\mu$。
+其实际构造先由限制到 chart 群的晶体性取 $M\in\mathrm{GL}_d(B)$，
+满足 $\rho(g)g(M)=M$，再对每个 $n\ge0$ 的 $\varphi^nM$
+取 Hodge frame。跳跃窗口给 $\varphi^nM$ 的各项过滤指数 $\ge-a$，
+而其逆的各项指数 $\ge-b$。
+由上一段 \texttt{pow\_smul\_mem\_range\_BPlus}
+（$E\tau$ 与 $\mu$ 相伴），
+$U=(E\tau)^aM$ 与 $(E\tau)^bM^{-1}$ 都有 $B^+$ 矩阵提升，
+二者乘积为 $(E\tau)^{a+b}I$。
+对任意两个不变基矩阵 $M,N$，其过渡矩阵 $M^{-1}N$ 的各项固定：
+$g(M^{-1}N)=(\rho(g)^{-1}M)^{-1}\rho(g)^{-1}N=M^{-1}N$。
+源 \texttt{exists\_mem\_bicommutant\_of\_fixed} 将各项表示为 bicommutant 元；
+Frobenius 及 Galois 作用的矩阵关系由此建立。
+最后一个 \texttt{IsPeriodMatrix} 整除测试则需要
+Hodge frame 的伴随矩阵与 \texttt{dvd\_extendToBPlus}，不可从前述乘积恒等式独自推出。
 此处 $a=b=h$，故必须使用高度 $2h$ 而非 $h$。
 \texttt{PeriodMatrixFrame.IsPeriodMatrix.exists\_frame} 给出整矩阵 $Q,L$、
 bicommutant 系数矩阵 $Z$、$B^+$ 系数矩阵 $Z'$、
@@ -6135,8 +6199,61 @@ $\mathrm{kisinAinf}=A_{\inf}\cdot\mathrm{kisinModule}$，
 源还给晶体泛函检测 $d\cdot\mathrm{kisinAinf}$ 的充分条件，
 要求 $d$ 满足 $d\mid E^m r$ 在 $B^+$ 的像中成立时能推出 $d\mid r$ 于 $A_{\inf}$；
 这一整除前件不可省略。
-本段已经展开两侧夹逼并定位实际格子相等、下降及半线性条件；
-底层 \texttt{exists\_frame}、\texttt{radius\_lemma} 与逐层除性尚未独立验收。
+本段已经展开两侧夹逼并定位实际格子相等、下降及半线性条件。
+逐层除性所消费的 \texttt{ThetaKernel.mu\_dvd\_of\_theta\_frobEnd}
+对 $a\in A_{\inf}$ 要求全部 $\theta(\varphi^j a)=0$（$j\ge0$），结论 $\mu\mid a$。
+源先对理想 $I=\bigcap_{j\ge0}\ker(\theta\varphi^j)$ 使用
+\texttt{dvd\_of\_mem\_of\_constantCoeff\_dvd}，以 Witt 常数坐标的除性逐层提升；
+反证中使用倾斜整数环的赋值整除全序及 separatedness。
+因 $\varphi$ 是 $A_{\inf}$ 的自同构且 $\varphi(\tau)=\mu$，
+对 $\varphi(a)$ 应用全层结论，即得
+$\theta(\varphi^{j+1}a)=0$ 对所有 $j\ge0\Rightarrow\tau\mid a$。
+后一步不需要再作独立近似；前一步的 Witt 坐标除性仍须独立验收。
+底层 \texttt{exists\_frame} 的自由基及反向整除测试亦仍待核验。
+
+\paragraph{Radius lemma 的统一指数与最后矩阵消去。}
+源 \texttt{Comparison/CrystallineLimit.lean} 第60行
+\texttt{radius\_lemma}：
+固定 chart 及 $t$ 使 $t(z)=[\epsilon]z$ 且固定 $\Lambda$，
+$Z$ 的各项属 bicommutant，$Z'Z=E^h I$，$tZ=ZG$，$G$ 在整矩阵环。
+这里 $h$ 是该引理输入的矩阵高度（应用中可能为 $2\,\mathrm{jumpBound}$），
+另有自由指数 $b$，二者不混用。
+若 $3e_K\le p^l$，源构造 $V\in\mathrm{GL}_d(A_{\max})$ 与
+固定于 $\Lambda$ 的矩阵 $C$，使
+$\varphi^lZ=\varphi^l(E)^b CV$。
+且对每个 $A,\delta$ 满足 $e_K A\le p^l\delta$，
+$ p^{4\delta}\mathfrak S^d$ 包含于满足
+$Vy\equiv r\pmod{E^AB^+}$（某 $r\in\mathbb N^d$）的 $y$ 的 $\mathfrak S$ 张成。
+此处 $r$ 是每个向量各自选取的自然数坐标，不声称所有不变向量有同一 $r$。
+源先用 $z^{p^l}\in p^3B^+$ 构造变量代入
+$X\mapsto z^{p^l}/p^2$，并由 $Z'Z$ 及近似构造 $BZ=I+zW$；
+再利用 $tZ=ZG$ 及 $\tau z\mid G-I$ 的逐层近似，
+得到 $\varphi^l(BZ)$ 为该变量下收敛幂级数的评价。
+其常数矩阵为 $I$，故幂级数矩阵可逆。
+此处的逐层成本包含 $v_p(n!)$，源实际使用
+$p^{n-v_p(n!)+2}$ 的幂，不能把它改为线性无损近似。
+此阶段消费 \texttt{mem\_range\_of\_approx} 的收敛性与 chart 整除。
+最后对 $\delta$ 层截断，用 $e_K A\le p^l\delta$ 令幂级数尾项
+在模 $E^A$ 后获得 $p^{2\delta}$ 倍的整系数近似。
+为清楚说明最后的平方损失，记 $f$ 为幂级数评价再模 $E^A$，
+$g$ 为整系数矩阵在同一商环中的自然像（源 $g$ 是 $f$ 与整系数嵌入的复合）。
+源对任意矩阵 $F$ 选整矩阵 $N(F)$，使
+$g(N(F))=p^{2\delta}f(F)$。
+取幂级数可逆矩阵 $\mathcal V$（其评价为 $V$），
+$N_+=N(\mathcal V),\ N_-=N(\mathcal V^{-1})$，则
+\[
+ f(\mathcal V)g(N_-)=p^{2\delta}I,\qquad
+ g(N_-N_+)=p^{4\delta}I .
+\]
+故 $p^{4\delta}I-N_-N_+$ 的每列经 $V$ 后模 $E^A$ 为0，
+$N_-$ 的每列经 $V$ 后模 $E^A$ 为 $p^{2\delta}$ 倍单位坐标。
+两组列均属于所需张成集。分解
+\[
+ p^{4\delta}x=(p^{4\delta}I-N_-N_+)x+N_-(N_+x)
+\]
+即得所需 $\mathfrak S$ 张成结论，不需要在商环除 $p^{2\delta}$。
+这展开了源末尾的两次矩阵列运算；幂级数近似与
+$N(F)$ 的统一整系数供给仍需独立验收，不由最后代数分解替代。
 另用 \texttt{isSafe\_smul\_sub} 处理群作用差值，其输入为
 \texttt{pointsOver} 的 invariantsMod 深度条件，而非仅有投影相等。
 传播后的三向量 $x,w,x'$ 分别提升 $p^{e_1}c,p^{e_1}c,p^{e_2}c'$。
