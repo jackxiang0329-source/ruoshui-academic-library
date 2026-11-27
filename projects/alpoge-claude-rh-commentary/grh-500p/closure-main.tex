@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.307（跨旗过滤与Hecke筛法精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.308（深度计数与循环锥精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -716,77 +716,44 @@ $\kappa\le1\le y$、$2\ell=N$，及
 已定位真实输入，尚未证明投影和计数，
 不能以特征多项式根的平均斜率代替整模指数。
 
-\subsection{整模指数的真实含义及配对} % 原v0.261
-\texttt{IndexDvd} 表示每个有限族 $(v_i)\subset M$
-都有整系数矩阵 $C$，满足 $\det C\mid z$ 且
-$\sum_jC_{ij}v_j\in N$，不是无限整模的集合基数。
-有限自由 DVR 模上可用商的长度，传递到一般像时
-应保留有限族定义。
+\subsection{整模指数与配对}\label{core:index-pair} % 原v0.261
+$\operatorname{IndexDvd}(M,N,z)$ 指任意有限族 $(v_i)\subset M$
+存在整矩阵 $C$，$\det C\mid z$ 且 $\sum_j C_{ij}v_j\in N$，
+不是无限模集合基数；一般像上传递保留此定义。
 
 \begin{lemma}[整配对预算]\label{core:compact-pair}
-设 $O$ 为赋值环且为整域，$Q,M:O^e\to O^d$，
-$R,\beta:O^d\to O^e$，$RQ=I$。
-$a,w,z$ 非零，$w$ 非单位，$\beta M\equiv aI\bmod aw$。
-设 $L$ 是剩余域子空间，且每当 $Qu-Mv=awF$ 时
-$\bar F\in L$。则存在 $l\ge0$ 使 $e+l\le\dim L$，
-且 $\operatorname{IndexDvd}(O^e,\beta QO^e+zO^e,a^ez^l)$。
+赋值整环 $O$，$Q,M:O^e\to O^d$、$R,\beta:O^d\to O^e$，
+$RQ=I$，$a,w,z\ne0$，$w$ 非单位，$\beta M\equiv aI\bmod aw$。
+设剩余域子空间 $L$ 满足 $Qu-Mv=awF\Rightarrow\bar F\in L$。
+则存在 $l\ge0$，$e+l\le\dim L$ 且
+$\operatorname{IndexDvd}(O^e,\beta QO^e+zO^e,a^ez^l)$。
 \end{lemma}
 \begin{proof}
-令 $J=(I-QR)M$，其像在 $\ker R$。
-$O^d=QO^e\oplus\ker R$，分裂直和在局部环上自由。
-在 $\ker R$ 中对 $J$ 作 Smith 正规形，
-取源基 $v_i$，非零列 $Jv_i=t_if_i$，其余为零。
-设 $I_0=\{i:t_i\ne0,\ t_i\mid aw\}$，$l=|I_0|$。
-由 $Q(aw e_i)=awQe_i$，$\overline{Qe_i}\in L$。
-对 $i\in I_0$，取 $v=(aw/t_i)v_i,\ u=RMv$，
-得 $Qu-Mv=-awf_i$，故 $\bar f_i\in L$。
-这些剩余域向量在分裂基中独立，故 $e+l\le\dim L$。
-
-若 $i\notin I_0$，$Jv_i=0$ 或 $aw\mid t_i$，
-于是 $\beta QRMv_i=\beta Mv_i-\beta Jv_i
-\equiv av_i\bmod aw$。
-矩阵 $D$ 的第 $i$ 列在 $i\notin I_0$ 时取
-$a^{-1}\beta QRMv_i$，否则取 $v_i$。
-各列整，模极大理想与基矩阵一致，故 $D$ 可逆。
-将全部列乘 $a$，再将 $I_0$ 中的列乘 $z$，
-所得各列在 $\beta QO^e+zO^e$，
-行列式与 $a^ez^l$ 相伴。
-满秩子格的行列式控制任意有限族：Smith 化子格为
-$\operatorname{diag}(d_i)O^e$，依次对该族的第 $i$
-坐标模 $d_i$ 作整列消元。由赋值环整除关系全序，
-选取最小赋值坐标为主元；若它不被 $d_i$ 整除，
-将其列乘 $d_i$ 除以该主元（此比值整），其余列
-消成零，否则无需操作。累计行列式整除
-$\prod_i d_i$，先前已进入的坐标条件保持。
-故成立有限族定义。
+在自由直和 $O^d=QO^e\oplus\ker R$，
+对 $J=(I-QR)M$ 作 Smith 分解，输入基 $v_i$、
+非零列 $Jv_i=t_if_i$。令 $I_0=\{i:t_i\ne0,t_i\mid aw\}$、$l=|I_0|$。
+$Q(aw e_i)=awQe_i$ 给 $\overline{Qe_i}\in L$；
+$i\in I_0$ 取 $v=(aw/t_i)v_i,u=RMv$ 给 $Qu-Mv=-awf_i$，
+故 $\bar f_i\in L$，分裂基独立性给 $e+l\le\dim L$。
+其余 $i$ 有 $Jv_i=0$ 或 $aw\mid t_i$，
+故 $\beta QRMv_i\equiv av_i\bmod aw$。
+将这些列除以 $a$、其余列取 $v_i$ 得整矩阵，
+模极大理想为基矩阵故可逆。
+所有列再乘 $a$、$I_0$ 中的列另乘 $z$，
+即目标子模中的满秩格子，行列式与 $a^ez^l$ 相伴。
+对其 Smith 对角 $d_i$，任意有限族逐坐标消元：
+选最小赋值主元，若不被 $d_i$ 整除则乘整比值 $d_i/\mathrm{pivot}$，
+先用主元消去其余坐标；否则无需操作。
+先前坐标条件保持，累计行列式整除 $\prod_i d_i$，得有限族定义。
 \end{proof}
-对应 \texttt{ElementaryDivisors.lean} 的
-\texttt{of\_pairing} 的实际非零参数情形，不依赖
-赋值离散性。深度分解 $J=QD$、$RQ=I$ 的预算也可
-独立解释：若 Smith 因子 $t_i\mid w^x$，
-$h_i=\min\{h:t_i\mid w^h\}$，
-且 $h_i>\tau$ 的 Smith 基向量模极大理想落入
-深度空间 $V_\tau$，则独立性给
-\[
- \det D\mid w^{\sum_i h_i},\qquad
- \sum_i h_i=\sum_{\tau<x}\#\{i:h_i>\tau\}
- \le\sum_{\tau<x}\dim V_\tau.
-\]
-若 $V_\tau$ 只计单一源类，须乘源类数。
-这不是把一般实赋值直接当整数。
-源 \texttt{exists\_depth\_factorization} 还要求
-parahoric 覆盖、深度权整除与 Weyl 根引理。
-\texttt{Counting.lean} 给两项真实数值输入：
-\[
- [G:\mathcal P]\dim(\mathrm{excessCond})
- \le(1+\kappa)\binom{n+k-1}{k-1}^N,\qquad
- \sum_{\tau<x}\dim V_\tau
- \le(1+z_0)\binom{n+k-1}{k-1}^N
-\]
-（后一式为单源类）。
-前者经锥平移、旗数及体积，后者经高权系数单射
-及循环平移平均。局部根引理、锥体积与
-\texttt{exists\_projector} 的实际矩阵同余仍开放。
+对应 \texttt{ElementaryDivisors.of\_pairing} 的非零参数情形。
+另若 $J=QD,RQ=I$，Smith 因子 $t_i\mid w^x$，
+$h_i=\min\{h:t_i\mid w^h\}$，且 $h_i>\tau$ 的原始输入基向量约化落入深度空间 $V_\tau$，
+则 $\det D\mid w^{\sum_i h_i}$，
+$\sum_i h_i=\sum_{\tau<x}\#\{i:h_i>\tau\}\le\sum_{\tau<x}\dim V_\tau$。
+单源类维数须乘源类数；不要求赋值离散或 $w$ 生成极大理想。
+实际深度分解见第\ref{core:deep-factors}节，
+excess 维数见第\ref{core:cross-flag}节。
 
 \subsection{正型核的有限域 Fourier 奇异界} % 原v0.261
 \begin{lemma}[奇异行列式控制]\label{core:compact-fourier}
@@ -845,63 +812,29 @@ $\sum_g|x(g)|^2=x(1)$，由 $x^*=x=x^2$
 取单位元系数即得；源再用 phase 二次积分，
 其主项由 \texttt{floorZeroForm\_le\_main\_term} 供应。
 
-\subsection{由深度单项式供给到全部指数预算} % 原v0.262
-设 $N$ 为偶数，$P>1$ 为局部剩余域大小，
-$2r\le k$，$r\ge1$，$\mathcal B$ 为 $N$ 个字母上
-每个次数为 $n$ 的 $k$ 元单项式的指标集，
-$D_0=|\mathcal B|=\binom{n+k-1}{k-1}^N$。
-定义 $I(b,s)$ 在 $s$ 偶且 $b\ge r$，或 $s$ 奇且
-$b<r$ 时为1，其余为0（$b$ 从0计）。
-依 \texttt{DeepFormCost.lean}，单项式成本为
-\[
- \omega(\beta)=\sum_{b,s}\beta_{b,s} I(b,s)
- \begin{cases}P^{-1}& b<2r,\\ P^{-2r}&b\ge2r.\end{cases}
-\]
-深度空间 $V_\tau$ 的实际必要输入是每个非零元
-均有一个成本至少 $\tau$ 的非零系数。这正是
-\texttt{exists\_le\_weight\_of\_mem\_deepForms}，
-不能用单一固定坐标的深度替代对全部框架的深度。
+\subsection{深度单项式与总维数预算} % 原v0.262
+$N$ 偶，$P>1,1\le r,2r\le k$；
+$D_0=\binom{n+k-1}{k-1}^N$，$\mathcal B$ 为各字母次数 $n$ 的单项式指标。
+深指标 $I(b,s)$ 为1当 $s$ 偶且 $b\ge r$，或 $s$ 奇且 $b<r$，否则0。
+成本 $\omega(\beta)=\sum_{b,s}\beta_{b,s}I(b,s)P^{-\left(1_{b<2r}+2r1_{b\ge2r}\right)}$。
 
 \begin{lemma}[深度空间总维数]\label{core:compact-deep-count}
-在上述高成本系数供给下，任意整数 $M\ge0$ 有
+若 $V_\tau$ 每个非零元有成本 $\ge\tau$ 的非零系数，则任意整数 $M\ge0$，
 \[
- \sum_{\tau=0}^{M-1}\dim V_\tau
- \le D_0\left(1+\frac{Nn}{2k}
-       (2rP^{-1}+(k-2r)P^{-2r})\right).
+ \sum_{\tau<M}\dim V_\tau\le
+ D_0\left(1+\frac{Nn}{2k}(2rP^{-1}+(k-2r)P^{-2r})\right).
 \]
 \end{lemma}
 \begin{proof}
-限制到成本至少 $\tau$ 的系数映射在 $V_\tau$ 上
-单射，否则非零核元违反高成本供给。
-故总维数不超过 $\sum_{\beta\in\mathcal B}
-\#\{\tau<M:\tau\le\omega(\beta)\}$，
-后者至多 $\sum_\beta(1+\omega(\beta))$。
-均匀遍历 $\mathcal B$ 时，由每个字母上 $k$ 个变量
-置换对称且指数和为 $n$，每个 $\beta_{b,s}$
-的平均为 $n/k$。每个固定 $b$ 恰有 $N/2$ 个
-字母的 $I(b,s)=1$，因此求和即得所列常数。
+限制到成本 $\ge\tau$ 的系数映射单射，故总维数
+$\le\sum_{\beta\in\mathcal B}\#\{\tau<M:\tau\le\omega(\beta)\}
+\le\sum_\beta(1+\omega(\beta))$。
+各 $\beta_{b,s}$ 平均为 $n/k$，每个 $b$ 恰在 $N/2$ 个字母深，即得。
 \end{proof}
-因 $r\ge1$，括号内超过1的部分不超过
-$Nn(P^{-2r}+r^2/(kP))$。
-代入真实 \texttt{HeckeSizes} 的最后一项即得
-\texttt{sum\_finrank\_deepForms\_le} 的 $(1+z)D_0$。
-此处已闭合实际维数推论，不重复上轮 Smith 层数证明。
-
-高成本供给的实际构造见第\ref{core:deep-local}节：
-在系数域的有理函数域中，把非深变量吸收为系数。
-源选 $k-2r=m_0$，指标 $I_0$ 为 $r(m_0+1)$
-个位置 $(i,j)$，构造 $A(y)$ 的非零项只在从前
-$r$ 行到后 $k-r$ 列的块，故 $A(y)^2=0$，
-$(I+A)(I-A)=I$。
-对有限剩余域点 $y$，深变量的移位值是 $z(y)$；
-源的 \texttt{entry} 通过 Frobenius 幂和一次
-特化为三角矩阵的行列式非零，表示所有 $y$ 的
-坐标线性函数为成本严格小于1的多项式。
-再用 \texttt{exists\_le\_cost\_of\_vanishing}
-从每个点的高阶消失推出高成本单项式。
-这里 $A^2=0$ 的计算和上面的维数平均已经闭合；
-特化三角性、Frobenius 插值及消失成本定理仍须
-从真实局部声明继续证明，不把它们称为标准 Schur 理论。
+括号超过1的部分 $\le Nn(P^{-2r}+r^2/(kP))$；
+源 \texttt{HeckeSizes} 给 \texttt{sum\_finrank\_deepForms\_le} 的 $(1+z)D_0$。
+高成本系数的实际供给见第\ref{core:deep-local}节（须全部框架的深度条件），
+指数传递见第\ref{core:index-pair}节。
 
 \subsection{尖锐第二矩的常数预算} % 原v0.262
 令 $u=b^{-4}$、$K_A=(1+9u)\mathcal M b^{-6k|A|}$，
@@ -920,87 +853,28 @@ $\mathcal M=\mathrm{mainEnergy}$。
 
 \subsection{加权消失成本定理} % 原v0.263
 \begin{lemma}[完全交叉点集的加权消失界]\label{core:compact-vanishing}
-设 $K$ 为任意域，变量集 $I$ 有限，
-$\kappa_i\ge1$ 为整数，权重 $w_i=1/\kappa_i$。
-设有限点集 $Z\subset K^I$ 含至少 $\prod_i\kappa_i$
-个不同点。若每个 $i$ 有多项式 $g_i$，
-所有单项式成本 $\sum_j w_j\alpha_j<1$，
-且在 $Z$ 上 $x_i^{\kappa_i}=g_i(x)$，
-则每个在全部点至少 $d$ 阶消失的非零多项式
-$f$ 有成本至少 $d$ 的非零单项式。
-这里 $d$ 是非负整数，消失阶指极大理想的幂，
-不使用特征零的普通导数除以阶乘。
+$K$ 为域，有限变量集 $I$，整数 $\kappa_i\ge1$、权 $1/\kappa_i$。
+若有限点集 $Z\subset K^I$ 有至少 $\prod_i\kappa_i$ 个不同点，
+且在 $Z$ 上 $x_i^{\kappa_i}=g_i(x)$，$g_i$ 每项成本小于1，
+则在各点消失阶至少 $d\in\mathbb N$ 的非零多项式有成本 $\ge d$ 的非零项。
 \end{lemma}
 \begin{proof}
-$d=0$ 显然。令 $h_i=x_i^{\kappa_i}-g_i$，
-$\mathfrak m_z=(x_i-z_i:i\in I)$，
+$d=0$ 平凡。$h_i=x_i^{\kappa_i}-g_i$、
 $J=\bigcap_{z\in Z}\mathfrak m_z^d$。
-定义
-\[
- B_{\alpha,\gamma}=x^\alpha\prod_i h_i^{\gamma_i},
- \qquad 0\le\alpha_i<\kappa_i .
-\]
-先证所有多项式由这些 $B_{\alpha,\gamma}$ 张成，
-且 $x^\beta$ 的展开只用
-$\operatorname{cost}(\alpha)+|\gamma|
- \le\operatorname{cost}(\beta)$ 的项。
-更一般地对 $x^\beta h^\eta$ 归纳其 $x^\beta$
-的成本。若某 $\beta_i\ge\kappa_i$，用
-\[
- x^\beta h^\eta=x^{\beta-\kappa_i e_i}
-                 h^{\eta+e_i}
-   +x^{\beta-\kappa_i e_i}g_i h^\eta .
-\]
-第一项的 $x$ 部分成本下降1、总成本不变；
-后项每个单项式的 $x$ 部分及总成本严格下降。
-成本属于固定正整数分母的非负有理数，
-所以归纳终止。这也证明成本不增加。
-
-若 $|\gamma|\ge d$，因所有 $h_i$ 在 $Z$ 上消失，
-$B_{\alpha,\gamma}\in J$。
-故 $K[x]/J$ 被 $|\gamma|<d$ 的
-$B_{\alpha,\gamma}$ 的像张成。
-这些向量的数目为
-\[
- L=\left(\prod_i\kappa_i\right)
- \binom{|I|+d-1}{|I|}.
-\]
-不同点的极大理想及其正整数次幂两两互素，
-中国剩余定理及平移坐标的截断单项式基给
-\[
- \dim_K K[x]/J=|Z|\binom{|I|+d-1}{|I|}\ge L .
-\]
-张成向量数至多 $L$，故恰等且这些像线性独立。
-特别地 $B_{\alpha,\gamma}$ 本身在该范围内独立。
-若 $f$ 的全部非零单项式成本小于 $d$，
-上面的成本保持展开只使用 $|\gamma|<d$，
-其在商空间中不可能为零，除非展开所有系数为零，
-即 $f=0$。这与假设矛盾。
+$B_{\alpha,\gamma}=x^\alpha h^\gamma$（$0\le\alpha_i<\kappa_i$）张成：
+若 $\beta_i\ge\kappa_i$，在 $x^\beta h^\eta$ 中代入
+$x_i^{\kappa_i}=h_i+g_i$，两项的 $x$ 部分成本严格下降，
+总成本（$h_i$ 按1计）不增，固定分母有理数归纳终止。
+$|\gamma|\ge d$ 的 $B$ 属 $J$；余者共
+$L=(\prod_i\kappa_i)\binom{|I|+d-1}{|I|}$ 个。
+不同点的极大理想幂两两互素，CRT 与截断单项式基给
+$\dim K[x]/J=|Z|\binom{|I|+d-1}{|I|}\ge L$，
+故这些像为基。若非零 $f\in J$ 全部成本小于 $d$，
+上述展开只用 $|\gamma|<d$，独立性迫使 $f=0$，矛盾。
 \end{proof}
-完整对应 \texttt{ZerosCostDegree.lean} 的
-\texttt{exists\_le\_cost\_of\_vanishing}。
-证明也表明点数前件实际强制恰有
-$\prod_i\kappa_i$ 个点，不能将其替换为仅有
-若干点的一般重数 Nullstellensatz。
-
-应用于 \texttt{DeepFormCost.lean}：
-局部 $P$ 为剩余域大小基数，非深变量成本分母1，
-深变量按行号取分母 $P$ 或 $P^{2r}$。
-将非深变量作为有理函数域中的系数。
-在前 $2r$ 行，每个字母恰有 $r$ 个深变量；
-其余 $k-2r$ 行仅偶字母深。
-故深变量分母乘积为
-\[
- P^{Nr+(N/2)(k-2r)2r}=P^{Nr(k-2r+1)} .
-\]
-源的 $y$ 指标数为 $r(k-2r+1)$，
-剩余域大小 $P^N$，点的数目正等于上述乘积。
-这里已完成点数与成本的相容性验算。
-源尚须证 $y\mapsto z(y)$ 单射、低成本插值
-$z(y)_i^{\kappa_i}=g_i(z(y))$，以及每个点的
-实际高阶消失；它们分别由 \texttt{entry} 的
-Frobenius 三角特化、\texttt{hz} 及根群平移提供。
-本引理不证明这些具体局部前件，近似投影仍开放。
+对应 \texttt{ZerosCostDegree.exists\_le\_cost\_of\_vanishing}；
+消失阶为极大理想幂，适用正特征，不用阶乘除法。
+点数前件实际强制等号。具体点集见第\ref{core:deep-local}节。
 
 \subsection{实际奇异 minor 尾部与主能量预算}\label{core:moment-tail} % 原v0.263
 使用 \texttt{CrudeBoundDefs.lean} 的
@@ -1076,134 +950,57 @@ $D_A=\mathcal M b^{-6ka}$、$\mathcal E_1=\mathrm{besselEnergy}$。
 并不证明 CrudeEnergy 的判别式分类、局部估计
 或相干主项的 sieve/topKernel 与 packet/mass 归一化。
 
-\subsection{深度高成本单项式的实际局部证明}\label{core:deep-local} % 原v0.264
-现完成 \texttt{DeepFormCost.lean} 中
-\texttt{exists\_le\_weight\_of\_mem\_deepForms}
-的 Frobenius 插值与高阶消失供给。
-设 $W$ 为源局部环，剩余域大小 $P^N$，
-$K$ 为特征 $p$ 的域，$P=p^{o_0}\ge5$。
-源环映射 $\iota_s:W\to K$ 满足
-$\iota_{s+1}(x)=\iota_s(x)^P$，$s\in\mathbb Z/N$，
-奇偶性每次翻转，故 $N$ 为偶数。
-由循环关系 $\iota_s(x)^{P^N}=\iota_s(x)$，
-其像为有限整域（因每个元素满足同一非零多项式），
-因而是域。核为 $W$ 的唯一极大理想，
-故各 $\iota_s$ 诱导剩余域到 $K$ 的单射。
-以后把剩余域元素在 $\iota_s$ 下的像仍记 $\iota_s$。
-
-设 $2r\le k$、$2r<N$，$r>0$。
-记 $m=k-2r$，行列指标
-$T=\{(a,j):0\le a<r,\ 0\le j\le m\}$，
-按字典序排列，令
-\[
- \rho(a,j)=a,\qquad
- \sigma(a,j)=\begin{cases}a+r&j=0,\\ k-j&j>0.\end{cases}
-\]
-对剩余域向量 $y=(y_t)_{t\in T}$，
-任取整提升构造 $A(y)=\sum_{t\in T}
-\widetilde y_t E_{\rho(t),\sigma(t)}$。
-每项行小于 $r$、列至少 $r$，故 $A^2=0$。
-
-令 $x_{b,s}$ 为代数独立变量，$L=K(x_{b,s})$。
-记 $v_t(s)=(\sigma(t),s)$ 若 $s$ 偶，
-否则 $(\rho(t),s)$；$v_t'(s)$ 为相反端。
-$v_t(s)$ 必深、$v_t'(s)$ 必非深。
-置 $\varepsilon_s=1$（偶）或 $-1$（奇），
-\[
- c_{v,t}=\varepsilon_s\,{\bf1}_{v=v_t(s)}x_{v_t'(s)},
- \qquad z_v(y)=\sum_t c_{v,t}\iota_s(y_t),\quad v=(b,s).
-\]
-所有非深 $v$ 的 $z_v=0$。
-Frobenius 关系及特征 $p$ 给任意 $h\ge0$
-\[
- z_v(y)^{P^h}=\sum_t c_{v,t}^{P^h}\iota_{s+h}(y_t).
-\]
+\subsection{深度高成本单项式的局部证明}\label{core:deep-local} % 原v0.264
+源 \texttt{DeepFormCost.exists\_le\_weight\_of\_mem\_deepForms}：
+$W$ 局部环，剩余域大小 $P^N$，$K$ 特征 $p$，$P=p^{o_0}\ge5$，
+$\iota_{s+1}(x)=\iota_s(x)^P$，$N$ 偶；
+循环关系使像为有限域，核为极大理想，诱导剩余域单射。
+$1\le r,2r\le k,2r<N$，$m=k-2r$，
+$T=\{(a,j):0\le a<r,0\le j\le m\}$ 字典序，
+$\rho(a,j)=a,\sigma(a,0)=a+r,\sigma(a,j)=k-j$（$j>0$）。
+对剩余域向量 $y$，整提升 $A(y)=\sum_{t\in T}\widetilde y_t E_{\rho(t),\sigma(t)}$
+因行小于 $r$、列至少 $r$ 满足 $A^2=0$。
+$L=K(x_{b,s})$（变量代数独立），
+$v_t(s)=(\sigma(t),s)$（偶）或 $(\rho(t),s)$（奇）为深变量，
+$v_t'(s)$ 为非深对端，$\varepsilon_s=1$（偶）或 $-1$（奇）。
+$c_{v,t}=\varepsilon_s1_{v=v_t(s)}x_{v_t'(s)}$，
+$z_v(y)=\sum_t c_{v,t}\iota_s(y_t)$，非深处零。
+特征 $p$ 给 $z_v(y)^{P^h}=\sum_t c_{v,t}^{P^h}\iota_{s+h}(y_t)$。
 
 \begin{lemma}[局部低成本插值]\label{core:compact-frob}
-固定字母 $i$，任意 $u\in L^T$ 存在多项式
-$g\in L[X_v]$，其每个非零单项式成本严格小于1，
-且对全部 $y$ 有
-$g(z(y))=\sum_tu_t\iota_i(y_t)$。
-这里深变量的成本分母为
-$\kappa_v=P$（$b<2r$）或 $P^{2r}$（$b\ge2r$），
-非深变量取 $\kappa_v=1$。
+固定字母 $i$、$u\in L^T$，存在多项式 $g$ 每项成本小于1，
+$g(z(y))=\sum_tu_t\iota_i(y_t)$ 对全部 $y$。
+深变量分母 $\kappa_v=P$（$b<2r$）或 $P^{2r}$（$b\ge2r$），非深为1。
 \end{lemma}
 \begin{proof}
-对每个 $a<r$，从 $2a,2a+1$ 选唯一 $J(i,a)$
-使字母 $i-J(i,a)$ 偶。
-令 $h_t=0$ 若 $t=(a,0)$，否则 $h_t=J(i,a)$；
-$s_t=i-h_t$，$v_t=v_t(s_t)$。
-构造方阵 $M=(c_{v_t,t'}^{P^{h_t}})_{t,t'\in T}$。
-证 $\det M\ne0$：对原系数变量作特化
-$x_{b,s}\mapsto0^{\max(\overline{i-s}/2\text{ 的整数部分}-b,0)}$，
-其中 $\overline{i-s}$ 为 $0,\ldots,N-1$ 的代表，
-$0^0=1$。因 $h_t\le2r-1<N$，
-在第 $t$ 行有 $\overline{i-s_t}=h_t$。
-
-若 $j=0$，则 $h_t=0$，特化值全为1。
-若 $i$ 偶，目标深行 $a+r$ 只来自同一列 $t$；
-若 $i$ 奇，目标深行 $a$ 只来自列 $(a,j')$，
-均在当前行或其后。对角值为 $\pm1$。
-若 $j>0$，则 $s_t$ 偶且目标行 $k-j$，
-只有 $t'=(a',j)$ 的系数可能非零。
-其非深变量是 $x_{a',s_t}$，特化为
-$0^{\max(a-a',0)}$。当 $a'<a$ 时为零，
-当 $a'=a$ 时为1。故整个特化矩阵上三角，
-对角值均为 $\pm1$，在任意特征均非零。
-所以 $M$ 在 $L$ 上可逆。
-
-选行向量 $w$ 使 $wM=u$，取
-$g(X)=\sum_t w_t X_{v_t}^{P^{h_t}}$。
-由 Frobenius 等式，代入 $z(y)$ 恰为
-$\sum_tu_t\iota_i(y_t)$。
-若 $j=0$，$v_t$ 的行小于 $2r$，成本 $1/P$；
-若 $j>0$，行至少 $2r$，成本
-$P^{h_t}/P^{2r}\le1/P$。故严格小于1。
+$h_t=0$ 若 $t=(a,0)$，否则从 $2a,2a+1$ 选使 $s_t=i-h_t$ 偶者。
+置 $v_t=v_t(s_t)$，$M_{t,t'}=c_{v_t,t'}^{P^{h_t}}$。
+特化 $x_{b,s}\mapsto0^{\max(\lfloor\overline{i-s}/2\rfloor-b,0)}$，
+$0^0=1$、循环代表 $\overline{i-s}$，因 $h_t<N$，第 $t$ 行代表为 $h_t$。
+$j=0$ 时特化全1：$i$ 偶则仅同列非零，奇则仅 $(a,j')$ 列非零，均不早于该行。
+$j>0$ 时目标行 $k-j$，只有 $(a',j)$ 列可能非零，
+特化值 $0^{\max(a-a',0)}$，$a'<a$ 为零、对角1。
+故上三角且对角 $\pm1$，$M$ 在 $L$ 可逆。
+取 $wM=u$，$g=\sum_t w_tX_{v_t}^{P^{h_t}}$；Frobenius 恒等式给所需值，
+成本分别 $1/P$ 或 $P^{h_t}/P^{2r}\le1/P$。
 \end{proof}
+取 $i=0$、各标准坐标恢复 $y$，故 $y\mapsto z(y)$ 单射。
+每个深变量取 $h=1$ 或 $2r$，上引理表示 $z_v^{\kappa_v}$ 为低成本多项式；
+非深取零。点数 $(P^N)^{r(m+1)}=\prod_v\kappa_v$，
+因为前 $2r$ 行每字母有 $r$ 个深变量，其余仅偶字母深。
 
-取 $i=0$ 且 $u$ 为各标准坐标行向量，
-便由 $z(y)$ 恢复每个 $\iota_0(y_t)$，
-由单射性知 $y\mapsto z(y)$ 单射。
-对于任意深变量 $v=(b,s)$，令
-$h=1$ 或 $2r$ 使 $\kappa_v=P^h$。
-Frobenius 等式表明 $z_v(y)^{\kappa_v}$
-为 $\iota_{s+h}(y_t)$ 的线性组合，
-以引理 \ref{core:compact-frob} 取相应 $i,u$，
-即得消失成本定理所需的低成本 $g_v$。
-非深变量取 $g_v=0$。
-
-\paragraph{高阶消失的实际传递。}
-给定非零深度空间元素 $F$，其对应多项式为
-$P_F(x)=\sum_\beta F_\beta x^\beta$。
-把非深变量当作 $L$ 中的系数，深变量换成独立
-$X_v$，所得多项式记 $\widetilde P_F$；
-它非零，因为再代入 $X_v=x_v$ 可恢复 $P_F$。
-固定 $y$，取 $g=1+A(y)$，$g^{-1}=1-A(y)$。
-偶字母下 $g^{-1}$ 作用于深变量 $x_{\sigma(t),s}$
-为 $x_{\sigma(t),s}-\sum_{\sigma(t')=\sigma(t)}
-\iota_s(y_{t'})x_{\rho(t'),s}$；
-奇字母用 $((g^{-1})^{-1})^T=1+A^T$，
-深变量 $x_{a,s}$ 变成
-$x_{a,s}+\sum_{\rho(t)=a}\iota_s(y_t)x_{\sigma(t),s}$。
-两式在系数域中均为 $X_v-z_v(y)$，
-非深变量不变。源的 $F$ 对所有框架的深度条件
-保证 $gF$ 的每个非零单项式深变量总次数至少 $\tau$。
-由 $F=g^{-1}(gF)$，$\widetilde P_F$ 属于
-点 $z(y)$ 的极大理想的 $\tau$ 次幂。
-对每个 $y$ 同时成立。
-
-此前已核对点数为 $\prod_v\kappa_v$。
-应用引理 \ref{core:compact-vanishing}，
-$\widetilde P_F$ 有成本至少 $\tau$ 的非零项；
-非深形式变量不出现，故该成本只计深变量。
-非零系数由原 $F$ 中至少一个同深指数的非零项
-供给，其实际深成本相同。
-于是高成本单项式定理及
-\texttt{sum\_finrank\_deepForms\_le} 的必要链
-现均有纸面证明。$r=0$ 不在实际 HeckeSizes
-的 $0<r$ 应用中，本稿不扩张该退化情形。
-剩余 II 为另一侧 excess 锥体积、近似投影和
-局部除性/标记移动，不能以本引理取代它们。
+给定非零深度空间元素 $F$，将其多项式的非深变量吸收为 $L$ 系数、
+深变量改为独立 $X_v$，仍非零（代回原变量恢复 $F$）。
+$g=1+A(y)$，$g^{-1}=1-A(y)$；
+偶字母深变量变为 $x_{\sigma(t),s}-\sum_{\sigma(t')=\sigma(t)}\iota_s(y_{t'})x_{\rho(t'),s}$，
+奇字母由逆转置变为 $x_{\rho(t),s}+\sum_{\rho(t')=\rho(t)}\iota_s(y_{t'})x_{\sigma(t'),s}$。
+即 $X_v-z_v(y)$，非深不变。
+所有框架的深度条件使 $gF$ 各项深次数 $\ge\tau$；
+$F=g^{-1}(gF)$ 即在每个 $z(y)$ 消失阶 $\ge\tau$。
+应用引理\ref{core:compact-vanishing}，得非零成本 $\ge\tau$ 项，
+原多项式中同深指数的至少一个非零项给同成本。
+接通引理\ref{core:compact-deep-count}。
+此处只处理实际 $r>0$ 应用，不扩张退化情形；表示方向仍须独立验收。
 
 \subsection{顶层 Bessel 核的正型积分与能量}\label{core:top-positive} % 原v0.264
 源 \texttt{TopFloor.Level.energy}、\texttt{Level.topKernel}。
@@ -1235,155 +1032,64 @@ Tonelli 给
 块能量到 link 主项的完整接口集中见第\ref{core:amplitude-coeff}节，
 有限筛系统见第\ref{core:top-average}节。
 
-\subsection{循环交错锥的精确体积} % 原v0.265
-核对 \texttt{InterlacingCone.lean} 的
-\texttt{volume\_inter\_slab\_eq\_signed\_sum}
-及 \texttt{prod\_mul\_volume\_inter\_slab}。
-固定 $P>1$、$N\ge1$、$q=P^N$，字母 $s$ 循环取值；
-每个字母有 $k$ 个实坐标。置 $\varepsilon_s=\pm1$
-为该字母的符号。对置换族 $\pi=(\pi_s)$，
-定义线性变换
-\[
- (T_\pi\nu)_{b,s}
- =\varepsilon_s(P\nu_{b,s+1}-\nu_{\pi_s(b),s}).
-\]
-写 $T=T_1$。slab $\Sigma_D$ 是各坐标非负且
-各字母坐标和属于 $[D_s-1,D_s]$ 的区域。
-令 $\Omega=T(\mathcal C)$，其中 $\mathcal C$
-为源 pieriCone，即对相邻 $b,b+1$，
-\[
- \begin{cases}
- P\nu_{b+1,s+1}\le\nu_{b,s}, &\varepsilon_s=1,\\
- \nu_{b+1,s}\le P\nu_{b,s+1}, &\varepsilon_s=-1 .
- \end{cases}
-\]
+\subsection{循环交错锥的精确体积与平移}\label{core:cone-volume} % 原v0.265
+源 \texttt{InterlacingCone.lean}：$P>1,N\ge1,q=P^N$，
+字母循环、每字母 $k$ 坐标，符号 $\varepsilon_s=\pm1$。
+$(T_\pi\nu)_{b,s}=\varepsilon_s(P\nu_{b,s+1}-\nu_{\pi_s(b),s})$，$T=T_1$。
+$\Sigma_D$ 为非负坐标且每字母和在 $[D_s-1,D_s]$ 的 slab。
+$\Omega=T(\mathcal C)$，源 pieriCone $\mathcal C$ 的相邻条件：
+正字母 $P\nu_{b+1,s+1}\le\nu_{b,s}$，负字母 $\nu_{b+1,s}\le P\nu_{b,s+1}$。
+
 \begin{lemma}[循环交错锥体积]\label{core:compact-cone}
-\[
- \left(\prod_{j=1}^k\frac{q^j-1}{q-1}\right)
-  \operatorname{vol}(\Omega\cap\Sigma_D)
- =\operatorname{vol}(\Sigma_D).
-\]
+$\displaystyle\left(\prod_{j=1}^k\frac{q^j-1}{q-1}\right)
+\operatorname{vol}(\Omega\cap\Sigma_D)=\operatorname{vol}(\Sigma_D)$。
 \end{lemma}
 \begin{proof}
-各 $T_\pi$ 可逆：若 $T_\pi\nu=0$，
-取坐标最大绝对值即 $P\|\nu\|_\infty=\|\nu\|_\infty$，
-故 $\nu=0$。以各字母的置换重新编号，
-将连续 $N-1$ 个置换消去，最后一个为
-某个与循环乘积 $\pi_{N-1}\cdots\pi_0$
-共轭或逆的置换 $\gamma$（取决于置换作用约定）。
-逐块消去 $N-1$ 个方程，剩余方程的矩阵
-为 $P^N I-A_\gamma$，消元仅有共同非零因子，
-绝对行列式因此满足
-\[
- |\det T_\pi|=q^k|\det(I-q^{-1}A_\gamma)|
-             =q^k\Delta_\gamma .
-\]
-直接按行块以系数 $P I$ 消元可见共同因子：
-前 $N-1$ 块给 $P^{k(N-1)}$，
-末块是 $P^{-(N-1)}(qI-A_\gamma)$，
-其行列式抵消前因子。符号矩阵行列式绝对值为1。
-$\Delta_\gamma$ 对逆及共轭不变。
+$T_\pi$ 可逆（核中 $P\|\nu\|_\infty=\|\nu\|_\infty$）。
+逐字母重编号消去 $N-1$ 个置换，剩循环乘积 $\gamma$（允许逆或共轭）。
+以 $PI$ 消去 $N-1$ 块，因子 $P^{k(N-1)}$ 与末块
+$P^{-(N-1)}(qI-A_\gamma)$ 的缩放抵消，
+故 $|\det T_\pi|=q^k\Delta_\gamma$，
+$\Delta_\gamma=|\det(I-q^{-1}A_\gamma)|$。
+忽略有限坐标相等与 $T_\pi\nu$ 零坐标超平面（零测；$k=0$ 直接）。
+严格降序 $x,y$ 的矩阵 $B_{bc}=1_{y_c<x_b}$ 各行为末段指示，
+行列式非零 iff 行长恰 $k,k-1,\ldots,1$，
+即严格交错 $x_b>y_b>x_{b+1}$（末行只需前一不等式），此时行列式1。
+对正字母 $x=P\nu_{s+1},y=\nu_s$，负字母交换，
+即 $T\nu>0$ 与 pieriCone。
+所有排序族中满足者恰一或零个。
+逐字母展开行列式，排序符号各出现两次而相消，
+得到排序族计数等于
+$\sum_\pi\operatorname{sgn}(\prod_s\pi_s)1_{T_\pi\nu\in\Sigma_D}$
+（slab 坐标和与置换无关）。
+积分及线性换元，左侧为 $(k!)^N\operatorname{vol}(\Omega\cap\Sigma_D)/|\det T|$，
+每个循环乘积有 $(k!)^{N-1}$ 个族，故
+$\operatorname{vol}(\Omega\cap\Sigma_D)
+=(\Delta_1/k!)\sum_\gamma\operatorname{sgn}(\gamma)\Delta_\gamma^{-1}
+\operatorname{vol}(\Sigma_D)$，比例仅依赖 $q,k$。
 
-先忽略零测集（坐标相等及 $T_\pi\nu$ 的
-某坐标为零的有限超平面）。所有这些超平面
-非平凡；若 $k=0$，空积公式直接成立。
-在每个字母将 $\nu$ 按降序排列。
-对于严格降序 $x,y$，矩阵
-$B_{bc}={\bf1}_{y_c<x_b}$ 的行是末段的指示。
-其行长单调，行相同或零行时行列式为零；
-若 $k$ 行均不同且非零，行长必为
-$k,k-1,\ldots,1$，即上三角且对角为1。
-故行列式为1恰当两列严格交错
-$x_b>y_b>x_{b+1}$（末项只要求 $x_k>y_k$）。
-在符号为正的字母，用
-$x=P\nu_{s+1},y=\nu_s$ 排序，
-取相应指示矩阵的转置亦不改行列式；
-符号为负时交换两列。相应交错条件正是
-$T\nu>0$ 加 pieriCone。
-因此所有排序族中，满足交错条件者恰有一个或零个。
-逐字母将指示矩阵行列式展开并相乘，
-排序引入的符号每个字母出现两次而抵消，
-得到点态恒等式：左为满足交错及 slab 条件的
-排序族个数，右为
-$\sum_\pi\operatorname{sgn}(\prod_s\pi_s)
-{\bf1}_{T_\pi\nu\in\Sigma_D}$。
-slab 的坐标和条件不依赖置换，故可乘进该恒等式。
-对 $\nu$ 积分，左侧
-$(k!)^N\operatorname{vol}(\Omega\cap\Sigma_D)/|\det T|$；
-右侧由线性换元为
-$\sum_\pi\operatorname{sgn}(\prod\pi_s)
-\operatorname{vol}(\Sigma_D)/|\det T_\pi|$。
-每个循环乘积恰有 $(k!)^{N-1}$ 个置换族，
-所以
-\[
- \operatorname{vol}(\Omega\cap\Sigma_D)
- =\frac{\Delta_1}{k!}
- \sum_{\gamma\in S_k}\frac{\operatorname{sgn}\gamma}{\Delta_\gamma}
-       \operatorname{vol}(\Sigma_D).
-\]
-这证明第一条源恒等式，且体积比例只依赖 $q,k$。
-
-为计算该比例，取 $N=1,P=q,\varepsilon=1$，
-$\beta=(q-1)\nu$，交错条件为
-$\beta_b\ge q\beta_{b+1}$。
-记 $d_b=(q^{b+1}-1)/(q-1)$（$0\le b<k$），
-$\beta_k=0$，线性变换
-$F(\beta)_b=d_b(\beta_b-q\beta_{b+1})$。
-其对角为 $d_b$，故行列式为 $\prod_b d_b$；
-且 $d_0=1,d_b-q d_{b-1}=1$，
-所以 $\sum F(\beta)_b=\sum\beta_b$。
-$F(\beta)\ge0$ 等价于 $\beta$ 满足交错锥及非负；
-反向由末坐标递推即得。因而 $F$ 把锥与 slab
-的交双射到整个 slab。取例如 $D=1$
-（体积严格正），换元给体积比例
-$(\prod_b d_b)^{-1}$。代入只依赖 $q,k$
-的上式，即得任意 $N,D$ 的结论，包括零体积情形。
+取 $N=1,P=q$、正字母，则 $\beta=(q-1)\nu$ 满足 $\beta_b\ge q\beta_{b+1}$。
+$d_b=(q^{b+1}-1)/(q-1)$（$0\le b<k$），$\beta_k=0$，
+$F(\beta)_b=d_b(\beta_b-q\beta_{b+1})$ 的行列式 $\prod_b d_b$；
+$d_0=1,d_b-qd_{b-1}=1$ 给坐标和不变。
+反向递推说明 $F$ 将锥与 slab 的交双射至 slab。
+取 $D=1$ 的正体积计算比例为 $(\prod_b d_b)^{-1}$，
+代回任意 $N,D$，含零体积情形。
 \end{proof}
 
-\paragraph{excess 锥的平移量与体积预算。}
-按 \texttt{Counting.lean} 设 $r=a+1$，
-$u_b=2P^{2(r-1-b)}$ 若 $b<r$，否则为0；
-$\nu_{b,s}=u_b$（偶）或 $Pu_b$（奇）。
-令 $\sigma=T\nu$，则偶字母
-$\sigma_{b,s}=(P^2-1)u_b$，奇字母为0，
-故 $0\le\sigma_{b,s}\le P^{3r}$（$P\ge5$）。
-源的 \texttt{excessWeight\_dotProduct\_permStep}
-恒等式给
-\[
- E_{i,b,b+1}(T\nu)
- =(1-q^{-1})((T\nu)_{v(i)}-\nu_{b,i}+\nu_{b+1,i}),
-\]
-$v(i)$ 是偶字母的 $b+1$ 或奇字母的 $b$。
-偶字母括号为 $P^2u_{b+1}-u_b$，
-奇字母为 $-P(u_b-u_{b+1})$。
-因 $u_b=P^2u_{b+1}$ 于 $b<r-1$，
-边界 $b=r-1$ 时差为 $-2$ 或 $-2P$，
-其余非正。$q\ge5$，故边界 excess 至多 $-1$。
-这就是源 \texttt{exists\_mem\_excessCone\_mem\_Icc}
-的显式向量。
-对 excess 上界 $h+N(k+1)$ 的点加上
-$\tau=(h+N(k+2))\sigma$，便进入零上界锥，
-非负性保留。每个字母的 slab 上端增加至多
-$k(h+N(k+2))P^{3r}$；源实际平移可用
-$\sum_b\sigma_{b,s}\le kP^{3r}$。
-slab 的单字母体积由单纯形截面给
-$\int_{D-1}^{D} t^{k-1}/(k-1)!\,dt$
-（负 $t$ 部取0），不超过 $D^{k-1}/(k-1)!$
-于 $D\ge0$。
-有限域全旗数为
-$\prod_{j=1}^k(q^j-1)/(q-1)$，
-因 $|\mathrm{GL}_k(\mathbb F_q)|=
-\prod_{i=0}^{k-1}(q^k-q^i)$，
-三角群大小为 $(q-1)^kq^{k(k-1)/2}$。
-故全旗倍数与引理 \ref{core:compact-cone}
-的体积因子恰相消，而非粗糙近似。
-源的数值常数 $\kappa$ 还须用真实平移和
-HeckeSizes 的更精细 $N(k+1)$ 项逐一核验；
-此处不声称最终 excess 维数界已无条件证明。
-最重要的剩余输入为
-\texttt{finrank\_excessCond\_le\_volume}：
-其 Frobenius 放大、最小权单项式与跨旗
-\texttt{root\_lemma} 的整性条件尚需闭合。
+源 \texttt{Counting.exists\_mem\_excessCone\_mem\_Icc}：
+$r=a+1$，$u_b=2P^{2(r-1-b)}$ 若 $b<r$，否则0；
+$\nu_{b,s}=u_b$（偶）或 $Pu_b$（奇），$\sigma=T\nu$，
+偶字母 $(P^2-1)u_b$、奇零，$0\le\sigma\le P^{3r}$。
+源 \texttt{excessWeight\_dotProduct\_permStep} 给相邻根 excess
+为 $(1-q^{-1})$ 乘 $P^2u_{b+1}-u_b$（偶）或 $-P(u_b-u_{b+1})$（奇）。
+皆非正，分界 $b=r-1$ 时括号 $-2,-2P$，故 excess $\le-1$。
+平移 $(h+N(k+2))\sigma$ 将分界阈值 $h+N(k+1)$ 送入零阈值锥；
+较小平移亦见第\ref{core:cross-flag}节。
+slab 每字母体积 $\le D^{k-1}/(k-1)!$（$D\ge0$，截面积分，$k\ge1$），
+全旗数由 $\mathrm{GL}_k$ 与三角群阶相除为 $\prod_{j=1}^k(q^j-1)/(q-1)$，
+与引理因子恰相消。最终尺度组装见第\ref{core:cross-flag}节；
+具体 excess 与 pieriCone 的识别仍需独立核验。
 
 \subsection{近似投影的整求值与对角配对}\label{core:class-mean} % 原v0.265
 \begin{lemma}[有限剩余域上的整求值张成]\label{core:compact-eval}
@@ -1895,7 +1601,7 @@ $M^{kN}\dim\mathcal V\le[L:I]|\mathcal C\cap M^{-1}\mathbb Z^{kN}|$。
 $\dim\mathcal V\le[L:I]\mathrm{vol}(\mathcal C)$。
 
 源 \texttt{index\_mul\_finrank\_excessCond\_le}：
-取 $h=y\ge1$，原 v0.265 的 $\sigma$ 分界 excess $\le-1$、其余非正、
+取 $h=y\ge1$，第\ref{core:cone-volume}节的 $\sigma$ 分界 excess $\le-1$、其余非正、
 $0\le\sigma\le P^{3r}$；平移 $(h+N(k+1))\sigma$ 进入零阈值锥。
 每字母 slab 上端
 $n+k+1+k(h+N(k+1))P^{3r}\le n+n/h$（源较强尺度）。
