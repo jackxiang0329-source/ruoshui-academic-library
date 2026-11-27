@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.302，2026-11-27）
+## 自然语言精简主链（v0.303，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -35,6 +35,8 @@ v0.300：核对固定 Lean 基线 `ProjectiveCount.lean`、`ProjectiveModules.le
 v0.301：结构性合稿。原 v0.300 的32个历史层标题下130个技术小节重新归入解析与数据（7节）、Theta 短形式与近满秩张成（59节）、高度比较（6节）、Galois/Selmer（58节），另保留原主链总览与第五板块文献/Lean验证、历史附录。原稿固定在 ef12278，各节注释记录历史版本；44处相对位置引用改为明确标签。正文原有证明标签全保留，静态标签、引用和环境检查通过。主链9756行，较9813行减少57行，但增加1776字符（主要为标签、交叉引用及历史版本注释）；本轮为结构合稿，不是实质数学压缩。尚未完成板块内部重复证明清理与完整编译验收。
 
 v0.302：在五板块正文内统一标记 Hecke 指数、第二矩调用、顶层 Bessel 能量及相关积分共同系数，精简整求值张成、对称幂对角配对、class mean 迹构造与紧开阶梯函数，去除仅重复引用的历史小节。核对固定 Lean 基线 MarkedPrimeType、SizeEstimates、LocalStatement、FiniteSystem、GlobalSieve 的实际声明；保留任意截断参数、Frobenius 相容、同末坐标及共同 Gram、索引单射和 Weyl 移动后水平外整性。主链9541行、265214字符，本轮减少215行及4384字符，原有标签全部保留，静态引用与环境检查通过。实际局部积分、Hecke 代表、class mean 指标方向及完整 Lean/XeLaTeX 仍须独立验收。
+
+v0.303：核对固定 Lean 基线 OddShaBound、StickelbergerInteger、ComponentBound、GaussSums 的实际声明，统一奇部共同整数、检测点长度、Bernoulli/Voronoi 构造、奇字符单位和与 annihilator 消去、Gauss 和到 Jacobi 族的赋值及分布关系。明确 CM 域嵌入圆分域、系数环足够单位根、共同整数先于素数及扭曲选择、不除以2和分布关系仅差单位根。主链9240行、259807字符，减少301行及5407字符，旧标签全保留、静态引用与环境检查通过。Kolyvagin降阶原有证明保留，未完成全部导数类接口、经典文献与完整 Lean/XeLaTeX 独立验收。
 
 ## 构建与交付
 
