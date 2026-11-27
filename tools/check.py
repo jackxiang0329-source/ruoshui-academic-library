@@ -236,13 +236,90 @@ def check_zhang_pdf(path, expected):
         print("页面级检查不能替代逐题点击或人工版面验收。")
 
 
+
+def audit_all_sources():
+    """全库结构及题号审计；不把计数或正则扫描当作数学终审。"""
+    from collections import Counter
+
+    books = ROOT / "books"
+    entries = sorted(books.glob("*/main.tex"))
+    ensure(entries, "没有找到教材主文件")
+    flags = re.compile(r"原文待核|待原件核对|题面待核|题面缺失|原题缺失|原页待核|无法恢复|缺原题面")
+    issues = []
+    for path in entries:
+        source = path.read_text(encoding="utf-8")
+        if source.count(r"\begin{document}") != 1 or source.count(r"\end{document}") != 1:
+            issues.append(f"{path.parent.name}: document 环境数量异常")
+        stack = []
+        for action, name in re.findall(r"\\(begin|end)\{([^{}]+)\}", source):
+            if action == "begin":
+                stack.append(name)
+            elif not stack or stack.pop() != name:
+                issues.append(f"{path.parent.name}: 环境不匹配 {name}")
+                break
+        if stack:
+            issues.append(f"{path.parent.name}: 环境未闭合 {stack[-3:]}")
+        if "\ufffd" in source:
+            issues.append(f"{path.parent.name}: Unicode 替换字符")
+        count = sum(bool(flags.search(line)) for line in source.splitlines())
+        print(f"{path.parent.name}: 待核关键词所在行={count}（线索，非问题总数）")
+
+    def numbers(source, pattern):
+        return [int(x) for x in re.findall(pattern, source)]
+
+    def exact_sequence(values, end, label):
+        missing = sorted(set(range(1, end + 1)) - set(values))
+        repeated = sorted(k for k, v in Counter(values).items() if v > 1)
+        outside = sorted(set(values) - set(range(1, end + 1)))
+        ensure(not (missing or repeated or outside),
+               f"{label}: 缺号={missing[:20]}，重号={repeated[:20]}，越界={outside[:20]}")
+        ensure(values == list(range(1, end + 1)), f"{label}: 题号顺序异常")
+
+    proof = (books / "linear-algebra-proof-600/main.tex").read_text(encoding="utf-8")
+    exact_sequence(numbers(proof, r"\\myproblem\{(\d+)\}"), 646, "六百证明题题号")
+    exact_sequence(numbers(proof, r"\\mysolution\{(\d+)\}"), 646, "六百证明题答案")
+    reconstructed = re.findall(r"\\myproblem\{(\d+)\}\{[^\n]*原文待核", proof)
+    print("六百证明题原文待核编号:", reconstructed)
+
+    pro = (books / "proskuryakov-linear-algebra/main.tex").read_text(encoding="utf-8")
+    exact_sequence(numbers(pro, r"\\q\{(\d+)\*?\}"), 1938, "普罗斯库烈柯夫题号")
+    answer_ids = []
+    for first, last in re.findall(r"\\ans\{(\d+)(?:--(\d+))?\}", pro):
+        answer_ids.extend(range(int(first), int(last or first) + 1))
+    exact_sequence(answer_ids, 1938, "普罗斯库烈柯夫答案区间展开")
+
+    hu = (books / "hu-liu-theorems-problems-methods/main.tex").read_text(encoding="utf-8")
+    ids = re.findall(r"\\qa\{(\d+[ab]?)\}", hu)
+    ensure(len(ids) == len(set(ids)), "胡刘教辅题号重复")
+    missing = sorted(set(range(1, 801)) - {int(re.match(r"\d+", x)[0]) for x in ids})
+    print("胡刘教辅原编号缺号（另有待核占位时仍列出）:", missing)
+    print("胡刘教辅细分编号:", [x for x in ids if x.endswith(("a", "b"))])
+
+    check_sources()
+    check_zhang_sources()
+    md = sorted((books / "li-shangzhi-linear-algebra").glob("*.md"))
+    for path in md:
+        source = path.read_text(encoding="utf-8")
+        ensure("\ufffd" not in source, f"{path.name}: Unicode 替换字符")
+        print(f"李尚志 {path.name}: 已读取 {len(source)} 字符；数学逐题验收另计")
+    ensure(not issues, "\n".join(issues))
+    print(f"结构审计通过：{len(entries)} 个 TeX 主入口，{len(md)} 份 Markdown。")
+    print("警告：疑难题、数学推导、来源完整性、正式编译与 PDF 视觉验收均不能由本检查证明通过。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", nargs="?", type=Path)
     parser.add_argument("hints", nargs="?", type=Path)
     parser.add_argument("--zhang", action="store_true", help="检查 Zhang 独立教材")
     parser.add_argument("--zhang-pdf", type=Path, help="另行验收 Zhang 教材的 PDF")
+    parser.add_argument("--audit-all", action="store_true", help="全库结构及题号审计")
     args = parser.parse_args()
+    if args.audit_all:
+        if args.pdf or args.hints or args.zhang or args.zhang_pdf:
+            parser.error("--audit-all 不与专项 PDF 参数混用")
+        audit_all_sources()
+        return
     if args.zhang or args.zhang_pdf:
         if args.pdf or args.hints:
             parser.error("Zhang 独立教材检查不能混用千题册的 PDF 参数")

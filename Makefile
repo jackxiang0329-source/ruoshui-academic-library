@@ -42,3 +42,7 @@ zhang: zhang-source-check
 
 zhang-check: zhang
 	python3 tools/check.py --zhang --zhang-pdf build/zhang-challenging-problems.pdf
+
+.PHONY: audit
+audit:
+	python3 tools/check.py --audit-all

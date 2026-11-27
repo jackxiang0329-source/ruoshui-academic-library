@@ -56,6 +56,7 @@
 make                       # 千题册与提示册
 make check                 # 千题册及提示册原有导航验收
 make list                  # 可编译的书籍目录
+make audit                 # 全库结构、重点题号和疑难题线索审计
 make book BOOK=hu-liu-theorems-problems-methods
 make books                 # 尝试编译全部 main.tex，首次错误即停止
 make zhang-check           # Zhang 挑战性习题专项验收
