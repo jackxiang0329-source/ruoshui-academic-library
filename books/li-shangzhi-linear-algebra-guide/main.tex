@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 % 三份来源按页段1--200、201--400、401--462顺序合并。
-% 第3批推进中：第一份MD第1--6522行已检查并整理；下次从6523行（4.4 初等矩阵与初等变换）接续。
+% 第3批章节完成：第一份MD第1--7719行已检查并整理；下次从7720行（5.1 域上多项式的定义和运算）接续。
 % 原书1.2.4题号未见于MD，待核扫描，不补造题目。实际ElegantBook编译待验收。
 \chapter*{整理说明}
 本稿依据三段 MD 整理，保留原书的知识导航、例题、核心解题思路与专题拓展。冗长重复推导以等价的严格证明替代；题面或答案有冲突时明确注明校订依据。目录由 LaTeX 自动生成。数域 $F$ 指复数域的子域；向量坐标在矩阵运算时默认列排列，书写为有序数组时按语境解释。
@@ -1111,5 +1111,203 @@ $A^{-1}=\begin{pmatrix}B^{-1}&-B^{-1}va^{-1}\\0&a^{-1}\end{pmatrix}$，由归纳
 \ex{4.3.9}
 由逆矩阵公式证明克拉默法则。
 \pf $x=A^{-1}b$ 的第 $i$ 分量为 $\sum_j C_{ji}b_j/\det A$。分子恰为第 $i$ 列换为 $b$ 的行列式按该列展开所得，故 $x_i=\Delta_i/\det A$。
+
+
+\section{初等矩阵与初等变换}
+\subsection*{知识导航}
+将单位矩阵施行一次初等行变换所得矩阵称为初等矩阵。左乘它实现相同的行变换；右乘实现相应的列变换。三类初等矩阵为行交换矩阵、某一对角元为非零数的对角矩阵，以及 $I+cE_{ij}$（$i\ne j$）。其逆分别为自身、将缩放系数取倒数所得矩阵、$I-cE_{ij}$。可逆矩阵恰为有限个初等矩阵的乘积。
+\subsection*{例题分析与解答}
+\ex{4.4.1}
+证明秩为 $r$ 的矩阵 $A$ 仅经初等行变换及列交换即可化为 $\begin{pmatrix}I_r&B\\0&0\end{pmatrix}$。
+\pf 先作行化简得到最简阶梯形，再将 $r$ 个主元列按原先顺序移至最左边，余列随之排列。此时前 $r$ 列为上方单位阵及下方零块，所有零行位于下方，故得所求。
+\ex{4.4.2}
+（1）将 $\operatorname{diag}(\lambda,\lambda^{-1})$（$\lambda\ne0$）及 $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 写成倍加型初等矩阵的乘积；（2）证明任一行列式为1的二阶矩阵均可如此分解。
+\sol 记 $U(t)=I_2+tE_{12}$、$L(t)=I_2+tE_{21}$。逐项相乘验证
+\[
+\begin{aligned}
+ \operatorname{diag}(\lambda,\lambda^{-1})
+ &=L(-\lambda^{-1})U(\lambda-1)L(1)U(\lambda^{-1}-1),\\
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}&=U(1)L(-1)U(1).
+\end{aligned}
+\]
+对于 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 且 $\det A=1$，若 $a=0$，则 $c\ne0$，先用 $U(1)$ 左乘得到非零首元。若 $a\ne0$，用 $L(-c/a)$ 左乘将其化为 $\begin{pmatrix}a&b\\0&a^{-1}\end{pmatrix}=\operatorname{diag}(a,a^{-1})U(b/a)$。逆操作仍为倍加矩阵，故结论成立。原 MD 另一条消元路线中消去 $c$ 的倍数符号不一致，此处用上述统一分解。
+\ex{4.4.3}
+证明将 $(A,I)$、$(A,B)$ 经初等行变换化为 $(I,X)$，分别有 $X=A^{-1}$、$X=A^{-1}B$，其中 $A$ 可逆。
+\pf 设全部行变换的总矩阵为 $P$，则 $PA=I$，故 $P=A^{-1}$。右块分别为 $PI$、$PB$。
+\ex{4.4.4}
+证明初等矩阵 $P$ 满足 $\det(PA)=\det P\det A$、$\det(AP)=\det A\det P$，并推广至任意同阶方阵乘积。
+\pf 三类初等变换分别使行列式乘 $-1$、缩放系数及1，恰为初等矩阵的行列式。对任意对角矩阵，左乘缩放行、右乘缩放列，故同一公式成立，即使某些对角元为零。由初等行列变换将 $A$ 化为秩标准形 $S=\operatorname{diag}(I_r,0)$，反解得 $A=P_1\cdots P_t S Q_1\cdots Q_s$，其中各 $P_i,Q_j$ 初等。逐次应用已证的初等矩阵及对角矩阵乘法公式，得
+\[
+ \det(AB)=\prod_i\det P_i\cdot\det S\cdot\prod_j\det Q_j\cdot\det B
+ =\det A\det B.
+\]
+此证法不要求 $A,B$ 可逆，也没有预先使用待证公式。
+\ex{4.4.5}
+（1）若 $a\ne0$，求初等矩阵使 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 化为对角阵；（2）推广至可逆左上块 $A$ 的分块矩阵。
+\sol （1）取 $P=L(-c/a)$、$Q=U(-b/a)$，得 $P\begin{pmatrix}a&b\\c&d\end{pmatrix}Q=\operatorname{diag}(a,d-cb/a)$。
+（2）直接相乘得 Schur 补公式
+\[
+ \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}
+ \begin{pmatrix}A&B\\C&D\end{pmatrix}
+ \begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
+ =\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix}.
+\]
+左右因子均可逆，逆矩阵只需改变非对角块的符号。分块推广必须保持乘法次序，不能将 $CA^{-1}B$ 随意改写。
+
+\section{矩阵乘法与行列式}
+\subsection*{知识导航}
+线性变换 $x\mapsto Ax$ 对普通面积、体积的缩放倍数是 $|\det A|$，非奇异时其行列式的符号表示是否保持定向。原 MD 将普通面积倍数写为 $\det A$，应取绝对值。
+\ex{4.5 引入1}
+求椭圆 $x^2/a^2+y^2/b^2=1$（$a>b>0$）所围面积及其最大内接四边形面积。
+\sol 圆 $x^2+y^2=a^2$ 经 $(x,y)\mapsto(x,by/a)$ 变为所求椭圆，面积乘 $b/a$，故面积为 $\pi ab$。圆内接凸四边形面积为两对角线长度乘积与夹角正弦乘积的一半，至多 $2a^2$，内接正方形达到上界。因此椭圆内接四边形最大面积为 $2ab$。原 MD 最后一式误将缩放倍数写为 $a/b$，现纠正。图4-1以变换公式代替，外链原图未核。
+\ex{4.5 引入2}
+求 $x^2+2xy+5y^2=4$ 所围面积。
+\sol 令 $x'=x+y,y'=2y$，则新曲线为半径2的圆，变换行列式为2，因此原面积为 $4\pi/2=2\pi$。
+同阶方阵的乘积行列式公式已见例4.4.4。对 $A\in F^{n\times m},B\in F^{m\times n}$，若 $m<n$，则 $AB$ 的秩小于 $n$，行列式为零；若 $m\ge n$，Cauchy--Binet 公式为
+\[
+ \det(AB)=\sum_{\substack{J\subseteq\{1,\ldots,m\}\\|J|=n}}
+ \det A[:,J]\det B[J,:].
+\]
+其中按自然顺序取列和行。证明：按 $AB$ 各列是 $A$ 的列的线性组合展开，重复选列项为零；将选中同一组 $n$ 列的所有排列项合并，系数正是 $B[J,:]$ 的行列式。
+\subsection*{例题分析与解答}
+\ex{4.5.1}
+若 $A$ 可逆，$\alpha$ 为列向量，证明 $\det(A-\alpha\alpha^{\mathsf T})=(1-\alpha^{\mathsf T}A^{-1}\alpha)\det A$。
+\pf 先证明 Sylvester 行列式恒等式。对 $U\in F^{n\times m},V\in F^{m\times n}$，考虑 $\begin{pmatrix}I_n&U\\V&I_m\end{pmatrix}$，分别以两个单位块为主元作块倍加消元，得到
+\[
+ \det(I_n-UV)=\det(I_m-VU).
+\]
+取 $U=A^{-1}\alpha,V=\alpha^{\mathsf T}$，利用 $A-\alpha\alpha^{\mathsf T}=A(I-UV)$，即得结论。此法可将高阶低秩更新行列式降阶；例如例3.5.2 中 $\det(-2\operatorname{diag}(a_i))=(-2)^n\prod_i a_i$，原 MD 漏掉因子 $2^n$，按该例的二阶降阶公式计算。
+\ex{4.5.2}
+设 $\beta=(b_1,\ldots,b_n)$，$b_i\ne0$，$D=\operatorname{diag}(b_i)$，求 $\det(D-\beta^{\mathsf T}\beta)$。
+\sol $D^{-1}\beta^{\mathsf T}=\mathbf1$，应用上题一般的秩一更新公式，
+$\det(D-\beta^{\mathsf T}\beta)=(\prod_i b_i)(1-\sum_i b_i)$。两边都是关于 $b_i$ 的多项式，故含零参数时亦成立。
+\ex{4.5.3}
+举例使 $\det(AB)\ne\det(BA)$，问 $A,B$ 能否均为方阵。
+\sol 取 $A=(1,0),B=(1,0)^{\mathsf T}$，则 $AB=(1),BA=\operatorname{diag}(1,0)$，行列式分别为1、0。同阶方阵由乘积公式可知二者行列式必相等。
+\ex{4.5.4}
+若 $A\in F^{n\times m},B\in F^{m\times n}$，证明
+$\lambda^m\det(\lambda I_n-AB)=\lambda^n\det(\lambda I_m-BA)$。
+\pf $\lambda\ne0$ 时从两边提出 $\lambda$，利用 $\det(I_n-\lambda^{-1}AB)=\det(I_m-\lambda^{-1}BA)$，两边均为 $\lambda^{m+n}$ 乘相等的行列式。由多项式恒等性，$\lambda=0$ 时亦成立。这说明 $AB,BA$ 的非零特征值及其代数重数相同。
+\ex{4.5.5}
+求（1）$\det((a_i+b_j)^n)_{i,j=0}^n$；（2）$\det(\sin(j\theta_i))_{i,j=1}^n$。
+\sol （1）由二项式定理将矩阵分解为 $(a_i^{n-k})_{i,k=0}^n\operatorname{diag}(\binom nk)_{k=0}^n(b_j^k)_{k,j=0}^n$。第一个因子的幂次列逆序，故结果为
+\[
+ (-1)^{n(n+1)/2}\Big(\prod_{k=0}^n\binom nk\Big)
+ \prod_{0\le i<j\le n}(a_j-a_i)(b_j-b_i).
+\]
+原 MD 中间步骤误将 Vandermonde 乘积写成求和并遗漏下标0，现纠正。
+（2）由 $\sin((j+1)\theta)=2\cos\theta\sin(j\theta)-\sin((j-1)\theta)$，归纳得 $\sin(j\theta)=\sin\theta\,U_{j-1}(\cos\theta)$，其中 $U_0=1,U_1=2t,U_k=2tU_{k-1}-U_{k-2}$。$U_k$ 的次数为 $k$、首项系数为 $2^k$，故由幂基的三角变换，
+\[
+ \det(\sin(j\theta_i))=
+ 2^{n(n-1)/2}\prod_{i=1}^n\sin\theta_i
+ \prod_{1\le i<j\le n}(\cos\theta_j-\cos\theta_i).
+\]
+该推导不除以 $\sin\theta_i$，因此零值情形无需另外排除。
+
+\section{秩与相抵}
+\subsection*{知识导航}
+矩阵秩等于非零子式的最大阶数：非零子式给出相应无关行列，而秩为 $r$ 时取 $r$ 个无关列，再从所得列矩阵取 $r$ 个无关行，即有非零 $r$ 阶子式。全零矩阵秩为0。同型矩阵 $A,B$ 相抵，当且仅当存在可逆 $P,Q$ 使 $PAQ=B$，等价于两者秩相同，因为初等行列变换可将其化为矩形秩标准形 $S_r=\operatorname{diag}(I_r,0)$。相抵满足自反、对称、传递性。左、右乘可逆矩阵均不改变秩。
+\subsection*{例题分析与解答}
+\ex{4.6.1}
+求
+\[
+ A=\begin{pmatrix}-1&2&3&7\\1&0&3&2\\4&-3&5&2\end{pmatrix},\quad
+ B=\begin{pmatrix}1&5&3&0\\0&4&6&2\\2&0&9&1\\-1&3&0&1\end{pmatrix}
+\]
+的秩。
+\sol 精确行化简得
+\[
+ A\sim\begin{pmatrix}1&0&0&-37/4\\0&1&0&-27/4\\0&0&1&15/4\end{pmatrix},\quad
+ B\sim\begin{pmatrix}1&0&0&-1\\0&1&0&0\\0&0&1&1/3\\0&0&0&0\end{pmatrix}.
+\]
+故两者秩均为3。
+\ex{4.6.2}
+证明秩为 $r$ 的矩阵可写成 $r$ 个秩一矩阵之和。
+\pf 写 $PAQ=S_r$，则 $A=\sum_{i=1}^r P^{-1}E_{ii}Q^{-1}$，每项秩为1。$r=0$ 时取空和。此项数最少，因为秩次可加不等式表明 $k$ 个秩一矩阵之和秩至多 $k$。
+\ex{4.6.3}
+证明秩 $r>0$ 的 $m\times n$ 矩阵具有满秩分解 $A=BC$，其中 $B$ 为 $m\times r$ 列满秩阵，$C$ 为 $r\times n$ 行满秩阵。
+\pf 将 $A=P^{-1}S_rQ^{-1}$ 分解为
+$B=P^{-1}\binom{I_r}{0}$、$C=(I_r,0)Q^{-1}$，两者秩均为 $r$。也可直接取原矩阵的 $r$ 个极大无关列作为 $B$，$C$ 各列为相应表示系数。
+\ex{4.6.4}
+设秩一方阵 $A$ 的迹为 $\lambda$，证明 $A^2=\lambda A$，求 $\det(I+A)$ 及可逆时的 $(I+A)^{-1}$。
+\sol 满秩分解给出 $A=uv^{\mathsf T}$，且 $v^{\mathsf T}u=\operatorname{tr}A=\lambda$，故 $A^2=\lambda A$。由例4.5.1 的低秩公式，$\det(I+A)=1+\lambda$。当 $\lambda\ne-1$，
+$(I+A)^{-1}=I-A/(1+\lambda)$，直接相乘验证。$\lambda=-1$ 时不可逆。
+\ex{4.6.5}
+证明 $\operatorname{rank}(A,B)\le\operatorname{rank}A+\operatorname{rank}B$，并说明分块矩阵及子矩阵的秩性质。
+\pf 横拼的列空间为两列空间之和，故由维数公式成立。块对角阵的列空间是两个空间的直和，故秩恰为两块秩之和。对 $\begin{pmatrix}A&0\\C&B\end{pmatrix}$，选择对应于 $A$ 的无关列及对应于 $B$ 的无关列，先比较上方分量可证所选全组无关，故秩至少为两对角块秩之和。删行或删列对应投影或取子组，不增加秩；可逆左右乘保持秩。这些结论同时适用于矩形分块。
+\ex{4.6.6}
+若 $A^2=I$，证明 $\operatorname{rank}(A-I)+\operatorname{rank}(A+I)=n$。
+\pf 令 $P=(I+A)/2,Q=(I-A)/2$。两者幂等、$PQ=QP=0,P+Q=I$，从而 $\operatorname{im}P\oplus\operatorname{im}Q=F^n$。两个像空间的维数和即所求。
+\ex{4.6.7}
+求伴随矩阵 $A^*$ 的秩与 $A$ 的秩之间的关系。
+\sol 对 $n\ge2$，
+\[
+ \operatorname{rank} A^*=
+ \begin{cases}n,&\operatorname{rank}A=n,\\
+ 1,&\operatorname{rank}A=n-1,\\
+ 0,&\operatorname{rank}A<n-1.
+ \end{cases}
+\]
+满秩时由逆矩阵公式成立；秩 $n-1$ 时至少一个 $n-1$ 阶子式非零，故 $A^*\ne0$，而 $AA^*=0$ 使其像包含于一维核，故秩为1；秩更小时全部余子式为零。原题的充要条件必须限制 $n\ge2$，因为 $n=1$ 时任何矩阵的伴随均为 $(1)$。
+\note 一般地，若 $AB=0$，由 $\operatorname{im}B\subseteq\ker A$ 得 $\operatorname{rank}A+\operatorname{rank}B\le n$（中间空间维数为 $n$）。
+\ex{4.6.8}
+平面上任意五个不同点，是否存在经过它们的二次曲线？何时唯一？
+\sol 令 $f(x,y)=ax^2+bxy+cy^2+dx+hy+k$。五点条件是六个系数满足的齐次线性方程组，必有非零解。若要求恰为二次，可在所有点共线时取该直线方程的平方；不共线时非零解不可能是一次。以下以方程相差非零常数倍为同一二次方程。
+若无三点共线，对任一指定点 $P$，将其余四点分为两对，取两条过各对的直线方程之积；该二次多项式在其余四点为零、在 $P$ 非零。因此五个评价泛函无关，系数矩阵秩为5，方程唯一至非零常数倍。
+若恰有三点在直线 $\ell=0$ 上而没有四点共线，则限制到该直线的一元二次多项式有三个不同零点，必恒为零。因此 $f=\ell g$，$g$ 为次数至多1的多项式；余下两点决定唯一直线 $g=0$，故唯一，曲线退化为两直线。
+若四点共线，则 $g=0$ 可为任意通过第五点的直线；若五点共线，则 $g$ 可为任意一次多项式，故均不唯一。
+\note 原 MD 将“同一实点集”与“方程相差非零常数倍”直接等同，这在退化情形下并非一般事实。本题以方程比例唯一性判定；五点无三点共线时所得为非退化圆锥曲线，恰三点共线时为两条不同直线之并，两种情形的点集亦唯一。
+
+\section{更多的例子}
+\ex{4.7.1}
+证明 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$。
+\pf $\operatorname{tr}(AB)=\sum_{i,j}a_{ij}b_{ji}=\sum_{j,i}b_{ji}a_{ij}=\operatorname{tr}(BA)$。对尺寸互换的矩形矩阵也成立。由此有迹的循环性质及相似不变性；实矩阵满足 $\operatorname{tr}(AA^{\mathsf T})=\sum_{i,j}a_{ij}^2$，该值为零当且仅当 $A=0$。
+\ex{4.7.2}
+若 $A^2=A$，证明 $\operatorname{rank}A=\operatorname{tr}A$。
+\pf $F^n=\operatorname{im}A\oplus\ker A$，因为 $x=Ax+(x-Ax)$，两项分别属于像与核，交为零。在适配基下 $A$ 的矩阵为 $\operatorname{diag}(I_r,0)$，其中 $r=\operatorname{rank}A$，由相似不变性得迹为 $r$。
+\ex{4.7.3}
+证明不存在 $n$ 阶方阵 $A,B$（$n\ge1$）使 $AB-BA=I$。
+\pf 左端迹为0，右端迹为 $n\ne0$，矛盾。这里使用数域特征零。
+\ex{4.7.4}
+证明 $\operatorname{rank}(AB-I)\le\operatorname{rank}(A-I)+\operatorname{rank}(B-I)$。
+\pf $AB-I=(A-I)B+(B-I)$，由乘积秩上界与和的秩上界即得。
+\ex{4.7.5}
+设 $A$ 为 $m\times n$ 矩阵，秩为 $r$。（1）任取 $s$ 行所得矩阵 $B$ 的秩下界；（2）任取 $s$ 行、$t$ 列所得子矩阵 $D$ 的秩下界。
+\sol 每删一行，行秩至多减少1，故
+\[
+ \operatorname{rank}B\ge\max(0,r+s-m).
+\]
+原 MD 题面误写 $r+s-n$；例如 $A=\binom{I_2}{0_{2\times2}}$，取后两行，原下界为2而实际秩为0。再删去 $n-t$ 列得
+$\operatorname{rank}D\ge\max(0,r+s+t-m-n)$。两者均为普遍有效下界。
+\ex{4.7.6}
+利用分块行列式证明 $\det(AB)=\det A\det B$。
+\pf 对 $\begin{pmatrix}A&0\\-I&B\end{pmatrix}$，其行列式为 $\det A\det B$。将后 $n$ 行按 $A$ 的系数作线性组合加到前 $n$ 行，化为 $\begin{pmatrix}0&AB\\-I&B\end{pmatrix}$，行列式不变。交换两组对应列共 $n$ 次，得到 $\begin{pmatrix}AB&0\\B&-I\end{pmatrix}$，于是原值为 $(-1)^n\det(AB)\det(-I)=\det(AB)$。该块倍加操作可逐个分量实施普通初等行变换，不借用行列式乘积公式，避免循环论证。
+\ex{4.7.7}
+设 $s_k=\sum_{\ell=1}^n x_\ell^k$（$k\ge0$，$s_0=n$），求前 $n$ 列为 $(s_{i+j})_{0\le i\le n,\,0\le j<n}$、最后一列为 $(1,x,\ldots,x^n)^{\mathsf T}$ 的行列式。
+\sol 设 $V(x_1,\ldots,x_n,x)$ 为按列排节点的 Vandermonde 矩阵，$W=(x_\ell^j)_{\ell=1,\ldots,n;\,j=0,\ldots,n-1}$。所求矩阵为 $V(x_1,\ldots,x_n,x)\operatorname{diag}(W,1)$。取行列式得
+\[
+ \prod_{i=1}^n(x-x_i)\prod_{1\le i<j\le n}(x_j-x_i)^2.
+\]
+原题遗漏 $s_0$ 的定义，按幂和自然补为 $n$。
+\ex{4.7.8}
+证明若 $\operatorname{rank}A^m=\operatorname{rank}A^{m+1}$，则所有后续秩均相等；又证明 $\operatorname{rank}A^n=\operatorname{rank}A^{n+k}$ 对任意 $k\ge1$ 成立。
+\pf 记 $V_j=\operatorname{im}A^j$（$V_0=F^n$），则 $V_{j+1}\subseteq V_j$。相邻秩相等意味着两像空间相等，再作用 $A$ 得下一对相等，归纳即得第一问。若从 $V_0$ 起前 $n$ 次均严格下降，$V_n=0$；否则已有一次相等。两种情形都在第 $n$ 次稳定。原 MD 将核空间包含关系的目标下标 $m$ 误写为 $k$，现改用像空间链证明。
+\ex{4.7.9}
+若 $A\in F^{m\times n}$，证明 $\operatorname{rank}(I_m-AA^{\mathsf T})-\operatorname{rank}(I_n-A^{\mathsf T}A)=m-n$。
+\pf 对 $\begin{pmatrix}I_m&A\\A^{\mathsf T}&I_n\end{pmatrix}$ 分别用右下与左上单位块消元，所得相抵矩阵为 $\operatorname{diag}(I_m-AA^{\mathsf T},I_n)$ 与 $\operatorname{diag}(I_m,I_n-A^{\mathsf T}A)$。由秩不变性及块对角秩公式得到结论。一般地可将 $A^{\mathsf T}$ 换为任意相容矩阵 $B$。
+\ex{4.7.10（矩阵的广义逆）}
+（1）证明任意 $A\in F^{m\times n}$ 存在 $G\in F^{n\times m}$ 使 $AGA=A$，讨论唯一性；（2）证明 $Ax=b$ 有解当且仅当 $AGb=b$，并求通解。
+\sol （1）设 $PAQ=S_r$，其中 $P,Q$ 可逆。令 $H=Q^{-1}GP^{-1}$，则 $AGA=A$ 等价于 $S_rHS_r=S_r$。按前 $r$ 个行列分块，
+\[
+ H=\begin{pmatrix}I_r&H_{12}\\H_{21}&H_{22}\end{pmatrix},
+ \qquad G=QHP,
+\]
+其中其他三个块任意，尺寸分别为 $r\times(m-r),(n-r)\times r,(n-r)\times(m-r)$。故广义逆存在，正整数 $m,n$ 时仅当 $r=m=n$ 才唯一，等于 $A^{-1}$。原 MD 将 $P,Q$ 乘法顺序颠倒，且重复写 $H_{22}$，已按维数及回代修正。
+（2）若 $Ax=b$，则 $AGb=AGAx=Ax=b$；若 $AGb=b$，则 $Gb$ 为特解。又 $A(I_n-GA)=0$，且对任意 $z\in\ker A$ 有 $(I_n-GA)z=z$，故
+\[
+ x=Gb+(I_n-GA)y,\qquad y\in F^{n\times1}.
+\]
+原 MD 将自由列向量维数写为 $m$，正确为 $n$。
+\note 对相容尺寸的矩阵方程 $AXB=D$，设 $A^-,B^-$ 分别满足 $AA^-A=A,BB^-B=B$，则可解当且仅当 $AA^-DB^-B=D$。必要性代入 $D=AXB$；充分性取 $X_0=A^-DB^-$。齐次解恰为 $Y-A^-AYBB^-$：该式左乘 $A$、右乘 $B$ 得零，反过来任一齐次解可取 $Y$ 为自身。因此通解为 $A^-DB^-+Y-A^-AYBB^-$。若再要求 $GAG=G$、$(AG)^{\mathrm H}=AG$、$(GA)^{\mathrm H}=GA$，则为 Moore--Penrose 广义逆的四项条件（$\mathrm H$ 表示共轭转置）；本题仅讨论第一项，并不预设四项均成立。
 
 \end{document}
