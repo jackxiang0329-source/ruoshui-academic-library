@@ -1,5 +1,23 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.329 Period 矩阵与有限模逐级化简（2026-11-27）
+
+固定源 72fead102f663d5c7a407964a13dc0cf9d977207。实际核对：
+
+| 文件（grh-compact/src 下） | Blob SHA | 对应 |
+|---|---|---|
+| Lib/PadicHodge/WachKisin/CrystallinePeriodMatrix.lean | cf83fda104fb44177d374d62f06b4d6e68e3db08 | exists_isPeriodMatrix，第34行起 |
+| Lib/PadicHodge/PeriodRings/ThetaKernel.lean | ab5766dd9ea95412ad15247cef74b9b701250797 | mu_dvd、tau_dvd，第200行附近 |
+| Lib/PadicHodge/PeriodRings/FundamentalKernel.lean | 7d78ffa669acc35996f315cfe18ac1dc43649fb9 | pow_smul_mem_range_BPlus 与核识别 |
+| Lib/PadicHodge/Comparison/CrystallineLimit.lean | e3cf139874cd85a9e5642c277e8b51b9343add9a | radius_lemma，第60行起，末尾矩阵消去 |
+| Lib/Adelic/Cartan/ProjectiveModules.lean | 284b9007cf1c69d6bfd81a4896aa55ca42684ea6 | devissage_induction，第59行起 |
+
+补写一般有限模短正合列与 Cartier 对偶的核像计数、两组诱导正交条件和有限群归纳；该归纳只依赖平凡模底例，不要求 Z^1 右正合。核对 Fontaine 核的公共 μ 幂下降、Period 矩阵的全层过滤整化及过渡矩阵固定性，展开 τ 除性对 μ 除性的归约；补写 Radius lemma 末尾两次 p^(2δ) 整矩阵近似形成 p^(4δ) 张成的代数分解。主链 6455 行，242380 字符，136 个标签，148 个静态引用，环境嵌套检查通过。
+
+仍待独立验收：Witt 常数坐标除性、BPlus 除性与 contraction、Period 矩阵整除测试、自由基与 radius 逐层近似及收敛、Kummer 底例的局部不变量与文献、完整 Lean 依赖及当前 XeLaTeX 编译。不宣称 GRH 已独立证明。
+
+主链提交 6bc60374828d67d045c7462693d027f82deae95a，blob d12bcca695f8a8fbde0fbf1913db95d064cf5a0c。
+
 ## v0.328 Fontaine 基本列与 Frame 格子（2026-11-27）
 
 固定源 72fead102f663d5c7a407964a13dc0cf9d977207。实际回读的相关证明体及定位：
