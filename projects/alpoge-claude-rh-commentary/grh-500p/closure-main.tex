@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.324（tame指数与终端依赖审计）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.325（smallPart整性与验证证据）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5792,12 +5792,16 @@ $\bar Q(\bar\zeta_M^\nu)\ne0$ 使对应 Witt 标量为单位，可消去。
 因 $\bar Q$ monic 且 $\bar\zeta_M^j$ 在 $I$ 上互异，
 坏指数至多 $\deg Q\le D+1$。降至0的总指数不超过 $m(D+1)\le\kappa$。
 这是次数而非分歧指数乘次数的根源。
-逐步 $z$ 除性、首项格子恒等式与
-初始提升理想见证仍须由源
-\texttt{exists\_z\_smul\_eq\_sum\_tameGen}
-和 \texttt{exists\_z\_pow\_mem\_liftIdeal}
-验收，不能把根数上界本身当成完整
-\texttt{KillsCokernel} 证明。
+初始提升理想见证的确切来源为
+\texttt{CokernelKillers.exists\_z\_pow\_mem\_liftIdeal}：
+所有跳跃 $\le n$ 时，对每个模指数 $h$ 有同一个 $a\ge0$ 满足
+$z^a\in\mathrm{liftIdeal}(p^h,0,i)$ 对所有字母 $i$，且
+$(p-1)a\le M(n+h)$。源先用根理想得到某个公共幂，
+再在公共幂集合中取最小者，经 $z^M\in(p,E)$ 和跨层提升压低指数；
+不能逐字母独立选取后仍直接使用最小性。
+取 $h=\kappa+1$，$n+\kappa+2<p$ 即给 $a<M$。
+逐步 $z$ 除性、首项格子恒等式、根理想及最小幂压低的真实 period 供给
+仍待独立验收，不能把根数上界本身当成完整 \texttt{KillsCokernel} 证明。
 
 有三侧 $\mathrm{KillsCokernel}(i,\kappa,0)$ 后，
 源 \texttt{scaledCupBounds\_of\_killsCokernel}
@@ -5850,8 +5854,68 @@ near-one 条件证明上链局部常值，限制到开子群的 $H^2$ 类为零�
 限制与余限制给原类被素于 $p$ 的指数杀，而原类被 $p^m$ 杀，
 故原类零。这解释为何需要连续性与素于 $p$ 的指数，
 不是只在开子群上获得形式等式就足够。
-以上为源接口及直接调用核对；\texttt{smallPart\_spec}、首项格子、
-指数安全性及差分解的实际整性仍待独立验收。
+以上为源接口及直接调用核对；首项格子、指数安全性及差分解的实际整性仍待独立验收。
+下文单独展开其中的 \texttt{smallPart\_spec} 代数部分，不能以该部分的成立代替四组安全性证明。
+
+\paragraph{smallPart 的分离与 Frobenius 差分。}
+源 \texttt{WachGamma/KisinModuleDefs.lean} 的
+\texttt{TateTwist.smallPart\_spec}（第100行起）。
+令 $F=\mathbb C_p^\flat$、$A=W(\mathcal O_F)$、$\mathfrak m_F$ 为倾斜域整数环的极大理想，
+$J=\ker(W(\mathcal O_F)\to W(\kappa_F))=W(\mathfrak m_F)$（Witt 坐标逐项落于极大理想）。
+$\mathcal M=W(F)\otimes_{\mathbb Z_p}(\mathbb Z/p^m)(1)$，
+选 Tate 因子的底模生成元后，其加法模为 $W(F)/p^mW(F)$；
+$S$ 为 $J$ 的像，常数 $[k]$ 为 $k\in\mathbb Z_p/p^m$ 的像。
+此识别不抹去 Galois 作用中的 cyclotomic 因子；
+Witt Frobenius 在该模型上作用于第一因子。
+由于完美特征 $p$ 环中模 $p^m$ 等价于前 $m$ 个 Witt 坐标相同，
+$S\cap(\mathbb Z_p/p^m)(1)=0$：常数的坐标属于 $\mathbb F_p$，
+若与 $J$ 的元素前 $m$ 个坐标相同，则这些坐标全为0。
+$m=0$ 时模为零，结论同样成立。
+
+Artin--Schreier--Witt 方程 $\varphi v-v=b$ 在 $W(F)$ 及 $A$ 上可解。
+代数理由是倾斜域代数闭、整数环整闭：每一步 Witt 坐标方程为
+$X^p-X=c$，其中 $c$ 由此前已选坐标决定；若 $c$ 整，根亦整。
+逐次选取坐标得到无限 Witt 向量，不要求先取共同有限扩域。
+源 \texttt{ThetaKernel.Witt.artin\_schreier\_witt} 实际允许一般系数 $s$，
+此处只消费 $s=1$。
+由 Witt 坐标 Frobenius，$W(F)^{\varphi=1}=\mathbb Z_p$，
+同样 $W(\kappa_F)^{\varphi=1}=\mathbb Z_p$，因为特征 $p$ 域中
+$X^p-X$ 的根恰为 $\mathbb F_p$。
+
+若 $\varphi d-d\in S$，取 $d$ 的 Witt 代表 $x$，
+则存在 $a\in J,b\in W(F)$ 使 $\varphi x-x=a+p^m b$。
+选 $e\in A$ 解 $\varphi e-e=a$，选 $v\in W(F)$ 解 $\varphi v-v=b$。
+在剩余 Witt 环中 $\bar e$ 固定，故为某 $c\in\mathbb Z_p$ 的像；
+$e-c\in J$。又 $\varphi(x-e-p^m v)=x-e-p^m v$，故
+$x-e-p^m v\in\mathbb Z_p$。
+模 $p^m$ 即 $d\in S+(\mathbb Z_p/p^m)(1)$，
+常数部分由上面的交为零唯一确定。
+这同时解释 $\varphi-1$ 在 $\mathcal M$ 上满射及 $p^m\mathcal M=0$。
+这里不把 $S$ 误作 $W(F)$ 的理想（$J$ 是 $A$ 的理想）。
+
+\paragraph{near-one 条件与常数比较的边界。}
+源 \texttt{BdR.WittCFlat.eventually\_smul\_sub\_mem}：
+固定 $a,d\in W(F)$，对所有充分接近1的 $g$，
+$(ga-a)d\in J+p^mW(F)$。
+其有限坐标理由是 Galois 作用在倾斜域连续、Witt 运算逐坐标由有限多项式给出，
+故该乘积前 $m$ 个坐标在 $g=1$ 为0，并在共同开邻域落于 $\mathfrak m_F$。
+将此前 $m$ 个坐标补零成 $J$ 中向量，得到所需同余。
+倾斜域作用连续性使用源 untilt 坐标证明，不能从抽象域自同构直接推断。
+若表示 $\rho$ 对每个 $y$ 有 near-one 条件
+$\rho(g)y-y\in p^m\rho$（即 $p^m$ 倍底模），
+对 Witt 张量中的有限纯张量和 $v$，分解
+\[
+ g(a\otimes y)-a\otimes y=(ga-a)\otimes y+
+ ga\otimes(\rho(g)y-y).
+\]
+任取 $W(F)$ 线性映射 $L$ 至 $\mathcal M$，第二项被 $p^m$ 消去，
+第一项用上述结论（$L(1\otimes y)$ 取 Witt 代表），
+有限交邻域得 $L(gv-v)\in S$。
+这正是 \texttt{smallPart\_spec} 的最后一个量词：每个固定 $v$ 有自己的邻域。
+不能未经证明要求所有 $v$ 共用一个开子群。
+$S$ 对 Galois 作用稳定（$J$ 稳定且 cyclotomic 值为单位），
+故上节的常数提取及连续 cochain 比较有明确代数接口。
+本段已给代数条件式证明；倾斜域构造、实际 period 安全性与完整 \texttt{of\_isSafe} 的 cochain 核对仍待验收。
 
 \section{文献、Lean 对应与验证界限}\label{core:block-audit}
 \subsection{验收边界与文献取舍}
@@ -5867,10 +5931,18 @@ near-one 条件证明上链局部常值，限制到开子群的 $H^2$ 类为零�
 \texttt{eventually\_primeError\_le\_rpow} 再消费 \texttt{exists\_data}、
 极性窗口及主不等式；\texttt{New.grh} 最后消费单侧判据。
 已将精简版直接调用证据补入既有终端义务台账，不把旧版 allChi 调用链混同此版本。
-新版 README 报告五个定理均通过 Lean 内核及 Comparator，
-公理仅为 \texttt{propext}、\texttt{Classical.choice}、
-\texttt{Quot.sound}；本轮未独立重放，未取得展开证明项的完整传递依赖，
-不将报告冒充本地结果。
+固定源 README 报告五个定理均通过 Lean 内核及 Comparator，
+公理仅为 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。
+本轮实际核对了 \texttt{lean-toolchain}（Lean v4.35.0）、
+\texttt{lakefile.toml}（Mathlib 提交
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}）、
+\texttt{scripts/PrintAxioms.lean} 的五个打印命令、
+\texttt{comparator.json} 的五个目标及三公理白名单。
+\texttt{Challenge.lean} 有五个占位 \texttt{sorry}，其作用是声明待比较的题目，
+不属于默认构建的 Lib、New、Main；源码报告无导入，尚未以完整传递图独立确认。
+Comparator 配置开启 nanoda，但配置不等于运行日志。
+本轮未独立重放，未取得展开证明项的完整传递依赖或当前版的编译日志；
+故不将源报告、脚本存在或历史排版成功冒充本轮验证结果。
 \texttt{REFERENCES.md} 所列196条中仅57条核对过具体位置，
 故不得把全部 \texttt{Lib} 视为已核实的文献引用。
 经典 Euler 乘积、函数方程、Gram 行列式不等式与乘积公式
