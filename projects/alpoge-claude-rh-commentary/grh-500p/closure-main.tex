@@ -1304,147 +1304,63 @@ $(1+t)^2((1+t)^2+t)\le(1+t)^5$；
 这些局部分析前件尚未独立证明，故足够形式 B
 仍不能标为整体闭合。
 
-\subsection{近似投影算子的实际张量组装} % 原v0.267
-核对 \texttt{ElementaryDivisors.lean} 的
-\texttt{exists\_tensor\_dual}、
-\texttt{exists\_projector}。沿用此前局部参数，
-$2\ell=N$，$a+1=r$，且
-$Nnk(\ell+2)+n+k<P^\ell$。
-以 $c$ 表示模 $w^c$ 的截断整数，
-$f_0=o_0N$，$D_0=Nnk(\ell+2)P^\ell$。
-则 $D_0<P^N=p^{f_0}$ 且
-$D_0+k<P^N$，满足整 class mean 的实际
-两项次数限制；不需再扩大 $P$。
-设 $\mathcal P$ 为源的泛 Frobenius 矩阵
-\texttt{frobOperator}。
-对每个字母的整泛函 $\lambda_j$，
-定义张量泛函
-\[
- S(\lambda)(F)=\sum_\nu [X^\nu]F\,
-                    \prod_j\lambda_j(X^{\nu_j}),
- \qquad Z_0(\lambda)=S(\lambda)(\mathcal P)
-\]
-（矩阵逐项取值）。这是多线性映射，因有限
-多项式的系数和有限，且对分字母乘积给
-$S(\lambda)(\prod_j f_j)=\prod_j\lambda_j(f_j)$。
-因此不需要有限维对偶与无限张量积交换。
-
-记 $J$ 为此前的 \texttt{indexWeight}，
-$R_j(\nu_j)$、$C_j(\nu_j)$ 为泛矩阵单项式
-的行、列 $J$ 权。令 $t_0=\theta-(2c+1)$。
-对每个字母用 v0.265 整 class mean 取两泛函：
-$\kappa^+_j$ 对全部权满足评价条件，
-$\kappa^-_j$ 对 $R_j>t_0$ 满足评价条件。
-二者均 Levi 共轭不变，均消去 $R_j\ne C_j$
-的单项式；在相应条件满足且次数不超过 $D_0$
-时取值 $p^{k^2 f_0}$ 乘单位矩阵求值。
-此外 $\kappa^-_j$ 属于所有
-$\lambda\circ\mathrm{conjSubst}(u)$ 的整张成，
-其中 $u$ 属于 Levi，$\lambda$ 消去
-$R_j\le t_0$ 的单项式。
-置 $\lambda_j^0=\kappa_j^+-\kappa_j^-$。
-则在实际 $\mathcal P$ 支持的次数范围内，
-$\lambda_j^0$ 只可能在
-$R_j=C_j\le t_0$ 的单项式非零。
-
-令 $b_\beta=\prod_j q_{\beta_j}$ 为此前整
-对称幂对角系数，$b'_\beta=\prod_j m_{\beta_j}$，
-其中 $m$ 为相应 multinomial 系数。
-故 $b_\beta b'_\beta=p^{kf_0N}$，
-并有
-\[
- B\rho(g^T)=\rho(g)^T B,\qquad
- B=\mathrm{diag}(b_\beta).
-\]
-奇字母亦成立，因
-$\mathrm{letterMatrix}(g^T)$ 恰是
-$\mathrm{letterMatrix}(g)^T$，
-即 $(g^T)^{-T}=g^{-1}$。
-定义 $B'=\mathrm{diag}(b'_\beta)$、
-$Z=Z_0(\lambda^0)B'$。
+\subsection{近似投影的张量组装}\label{core:projector-assembly} % 原v0.267
+源 \texttt{ElementaryDivisors.exists\_projector}：
+$p$ 非单位，$2\ell=N,a+1=r$，
+$Nnk(\ell+2)+n+k<P^\ell$，$f_0=o_0N$、$D_0=Nnk(\ell+2)P^\ell$，
+故 $D_0+k<P^N=p^{f_0}$，满足整 class mean 的次数限制。
+对各字母泛函 $\lambda_j$，有限系数公式
+$S(\lambda)(F)=\sum_\nu[X^\nu]F\prod_j\lambda_j(X^{\nu_j})$
+定义多线性张量泛函，分字母乘积时取值为各值之积。
+令 $Z_0(\lambda)=S(\lambda)(\mathcal P)$，$\mathcal P$ 为源泛 Frobenius 矩阵。
+以 $R_j,C_j$ 表单项式的行列 $J$ 权，$t_0=\theta-(2c+1)$。
+第\ref{core:class-mean}节的两整均值 $\kappa_j^+,\kappa_j^-$ 分别对全部权、
+$R_j>t_0$ 取 $p^{k^2f_0}$ 倍单位矩阵求值（次数 $\le D_0$），
+均 Levi 共轭不变、消去 $R_j\ne C_j$。
+$\kappa_j^-$ 属消去 $R_j\le t_0$ 的泛函之 Levi 共轭的整张成。
+因此 $\lambda_j^0=\kappa_j^+-\kappa_j^-$ 只在 $R_j=C_j\le t_0$ 可能非零。
+$b_\beta=\prod_jq_{\beta_j}$、$b'_\beta=\prod_jm_{\beta_j}$（对称幂补偿与 multinomial），
+$B=\mathrm{diag}(b_\beta)$、$B'=\mathrm{diag}(b'_\beta)$，
+$BB'=p^{kf_0N}I$、$B\rho(g^T)=\rho(g)^TB$（奇字母亦由逆转置相容）。
+置 $Z=Z_0(\lambda^0)B'$。
 
 \begin{lemma}[近似投影模 $w^c$]\label{core:compact-projector}
-在上述源参数下，对所有整列 $F$，
-$ZF$ 属于 $\mathrm{excessCond}(w^c,\theta)$；
-若 $y$ 属于
-$\mathrm{excessCond}(w^c,\theta-(4c+2))$，
-则
+对所有整列 $F$，$ZF\in\mathrm{excessCond}(w^c,\theta)$；
+若 $y\in\mathrm{excessCond}(w^c,\theta-(4c+2))$，则
 \[
- y^TBZF\equiv p^{(k+k^2)o_0N^2}y^TF
-                         \pmod{w^cO}.
+ y^TBZF\equiv p^{(k+k^2)o_0N^2}y^TF\pmod{w^cO}.
 \]
 \end{lemma}
 \begin{proof}
-先核对共轭关系。对 Levi 元素 $g$，
-$g$ 保持两个行块，故保持深指标所选的
-乘积长度。偶字母的矩阵乘积共轭与行选择相容；
-奇字母使用
-$\operatorname{adj}(gMg^{-1})^T
- =g^{-T}\operatorname{adj}(M)^Tg^T$，
-该等式由通用矩阵恒等式成立，无需 $M$ 可逆。
-取对称幂及 Kronecker 积后，
-若 $\mu_j=\lambda_j\circ\mathrm{conjSubst}(g)$，
-则
-\[
- Z_0(\mu)=\rho(g^{-1})\,S(\lambda)(\mathcal P_g)\,\rho(g),
-\]
-其中 $\mathcal P_g$ 的输入是
-$\iota_s(g)(\iota_{s-d}(g)^{-1}X_{s-d}
-\iota_{s-d}(g))^{[P^d]}\iota_s(g)^{-1}$。
-这是源 \texttt{frobOperator\_map} 的形式。
+Levi 保持行块及深指标选取的乘积长度。
+偶字母矩阵共轭与行选择相容，奇字母用
+$\operatorname{adj}(gAg^{-1})^T=g^{-T}\operatorname{adj}(A)^Tg^T$（不需 $A$ 可逆）。
+取对称幂及 Kronecker 积，源 \texttt{frobOperator\_map} 给
+$Z_0(\mu)=\rho(g^{-1})S(\lambda)(\mathcal P_g)\rho(g)$，
+其中 $\mu_j=\lambda_j\circ\mathrm{conjSubst}(g)$，
+$\mathcal P_g$ 输入为
+$\iota_s(g)(\iota_{s-d}(g)^{-1}X_{s-d}\iota_{s-d}(g))^{[P^d]}\iota_s(g)^{-1}$。
+$\lambda^0$ 共轭不变，故 $\rho(g)ZF=S(\lambda^0)(\mathcal P_g)\rho(g)B'F$。
+若检测行 $E_{i+\ell}\cdot\beta>\theta$，非零泛函值强制各字母平衡且
+$R_i\le t_0$，于是差 $>2c+1$；
+引理\ref{core:compact-frob-filter}之后的实际系数整除给该行被 $w^c$ 整除。
+对全部 Levi 框架成立，即第一条。
 
-由于 $\lambda_j^0$ 均共轭不变，
-$\rho(g)ZF=S(\lambda^0)(\mathcal P_g)\rho(g)B'F$。
-任取检测行 $\beta$，某字母 $i+\ell$ 的 excess
-$E_{i+\ell}\cdot\beta>\theta$。
-若张量泛函的单项式取值非零，
-所有字母均平衡且 $R_i\le t_0$，
-故 $E_{i+\ell}\cdot\beta-R_i>2c+1$。
-前轮已重构的 Frobenius 系数整除引理
-给每个相应系数被 $w^c$ 整除。
-若泛函取值为零亦无贡献。因此该行整除，
-对任意 $g$ 及检测行均成立，得第一条。
-
-第二条：把全部 $\lambda^0_j=\kappa_j^+-\kappa_j^-$
-在 $y^TBZ_0(\lambda^0)B'F$ 中按字母展开。
-无 $\kappa^-$ 的项中，全部泛函在实际次数
-范围内等于 $p^{k^2f_0}$ 乘单位矩阵求值，
-故 $Z_0(\kappa^+)=p^{k^2 f_0N}\mathrm{Id}$：
-所有泛矩阵设为单位后，无论行选择或转置
-伴随均为单位，取对称幂仍为单位。
-再乘 $BB'$ 即得到目标标量。
-
-对任意含 $\kappa^-_i$ 的混合项，固定一个
-这样的字母 $i$，把该泛函写成上述低支撑
-泛函的 Levi 共轭的有限整和。
-其他字母的 $\kappa^\pm$ 共轭不变，
-故可在所有字母同时施加该 $u$ 的共轭，
-只需证明一个张量项被 $w^c$ 整除。
-用共轭关系及转置配对，左侧行变成
-$y^TB\rho(u^{-1})=(B\rho((u^{-1})^T)y)^T$。
-因转置逆仍属于 Levi，记
-$\widetilde y=\rho((u^{-1})^T)y$。
-若某行 $E_{i+\ell}\cdot\beta>\theta-(4c+2)$，
-则 $\widetilde y_\beta$ 已被 $w^c$ 整除。
-否则该行 excess 至多 $\theta-(4c+2)$。
-对仍有贡献的单项式，检测字母的低支撑
-泛函强制 $R_i>t_0=\theta-(2c+1)$，
-其他字母强制 $R_j=C_j$。
-因此 $R_i-E_{i+\ell}\cdot\beta>2c+1$，
-同一系数整除引理适用，方向与第一条相反。
-所以每个混合项都被 $w^c$ 整除。
-消去混合项后仅剩全正均值项，
-即 $p^{(k+k^2)f_0N}y^TF$。
-代入 $f_0=o_0N$ 得所需结论。
+展开 $\lambda^0$ 的张量乘积。全正均值项在实际次数范围等于
+$p^{k^2f_0N}$ 倍单位矩阵求值，泛 Frobenius 在单位处为单位算子，
+再乘 $BB'$ 得目标标量。
+任一含负均值的混合项，固定其中一字母 $i$，
+写 $\kappa_i^-$ 为低支撑泛函的 Levi 共轭整和；
+其余均值共轭不变，可同时共轭全部字母。
+由上述公式与转置配对，左行变为 $\widetilde y^TB$，
+$\widetilde y=\rho((g^{-1})^T)y$，逆转置仍在 Levi。
+若 $E_{i+\ell}\cdot\beta>\theta-(4c+2)$，则 $\widetilde y_\beta$ 被 $w^c$ 整除；
+否则非零低支撑泛函值强制 $R_i>t_0$，其余字母平衡，
+故 $R_i-E_{i+\ell}\cdot\beta>2c+1$，同一系数整除适用。
+每个混合项消失，仅余全正项 $p^{(k+k^2)f_0N}y^TF$。
 \end{proof}
-该引理及转置配对给源 \texttt{exists\_projector}
-三项结论的实际传统数学推导，消费 v0.265
-整 class mean、v0.266 Frobenius 整除，
-均不依赖最终 Hecke 界，故未引入循环。
-仍须独立复核 class mean 迹构造与泛矩阵
-共轭的指标方向。II 的剩余主要依赖缩为
-跨旗 \texttt{root\_lemma}、excess 维数预算、
-标记和局部全局指数装配，而非近似投影代数本身。
+保留全部三项源结论及模截断的实际间隔，不以最终 Hecke 界反推投影。
+class mean 迹、共轭指标及整系数环的独立验收仍开放。
 
 \paragraph{跨旗根引理的两个通用接口。}
 在 \texttt{RootLemma.lean}，
@@ -1689,83 +1605,42 @@ $H(0)\le JS$。
 限制测度、\texttt{sum\_frequencies\_le}、
 头权预算与局部 Bessel 核构造仍需闭合。
 
-\subsection{深度分解的原始因子满足 excess 条件}\label{core:deep-factors} % 原v0.269
-核对 \texttt{ElementaryDivisors.lean} 的
-\texttt{exists\_depth\_factorization}。记
-$D_w=\mathrm{diag}(w^{d_\beta})$，
-$d_\beta=\mathrm{depth}(\beta)$，$d_\beta\le x$。
-边索引 $e$ 有源点 $s(e)$ 与框架 $g_e$，
-映射 $e\mapsto(s(e),g_e^{-1}\mathcal P)$ 满射。
-令 $J$ 为 $F\mapsto(D_w\rho(g_e)F(s(e)))_e$。
-对于同一陪集的框架，源 parahoric 整性给
-$D_w\rho(h)D_w^{-1}$ 为整矩阵：
-在每个字母的标准矩阵上，若深度从1降到0，
-其系数被 $p=w^2$ 整除，其余情形无需除性；
-对称幂与张量积保留该整性。
-故若 $z\mid JF$ 的每个坐标，则任意点、
-任意框架的 $D_w\rho(g)F$ 各坐标被 $z$ 整除。
-这里先核对陪集取向，使任意框架与选取框架
-相差左乘 parahoric；该方向正对应 $g_e^{-1}\mathcal P$。
+\subsection{深度分解与原始因子的 excess 条件}\label{core:deep-factors} % 原v0.269
+源 \texttt{ElementaryDivisors.exists\_depth\_factorization}：
+$a<r$，$D_w=\mathrm{diag}(w^{d_\beta})$、$d_\beta=\mathrm{depth}(\beta)\le x$。
+边 $e$ 的源 $s(e)$、框架 $g_e$ 满足
+$e\mapsto(s(e),g_e^{-1}\mathcal P)$ 满射。
+$JF=(D_w\rho(g_e)F(s(e)))_e$。
+parahoric 的标准矩阵在深度从1降至0的系数被 $p=w^2$ 整除，
+故 $D_w\rho(h)D_w^{-1}$ 整（对称幂及张量积保持）。
+同陪集框架相差左乘 parahoric，故任意 $z\mid JF$ 可传至所有点及框架。
 
-在赋值环上作 Smith 分解 $J=Qd$，
-$RQ=1$，$d$ 为方阵且满秩（$J$ 在分式域
-单射，由框架满射及非零 $w$）。
-此前分层 Smith 计数给
-\[
- \det d\mid w^{|X|\sum_{\tau<x}\dim V_\tau}.
-\]
-还须说明为何 $Q$ 的列满足 excess，而不是
-仅有 $J$ 的列满足某一整性。
-Smith 对角因子均整除 $w^x$，理由是
-$J F$ 的整除可传到任意框架，尤其单位框架；
-因此任一 Smith 输入基向量的各坐标乘 $w^x$
-均被其 Smith 因子整除，且基向量为原始向量。
-从而每个整向量 $u$ 有整 $F$ 满足
-$dF=w^xu$，即 $JF=w^xQu$。
-这不需要 $w$ 生成极大理想，亦不把非离散
-赋值环当成 DVR。
+赋值环 Smith 分解 $J=Qd,RQ=1$，$J$ 在分式域单射。
+单位框架给 Smith 因子 $t_i\mid w^x$（输入基原始），
+$h_i=\min\{h:t_i\mid w^h\}$；若 $h_i>\tau$，
+则 $w^\tau$ 不被 $t_i$ 整除，因全序整除，所有框架的深度 $\le\tau$
+的输入基系数在极大理想中，故约化属于深度 $\tau$ 空间。
+第\ref{core:index-pair}节分层计数给
+$\det d\mid w^{|X|\sum_{\tau<x}\dim V_\tau}$。
+且对任意整列 $u$ 可选整 $F$ 使 $dF=w^xu$，即 $JF=w^xQu$。
 
-固定源点及检测字母 $i$，
-记 $E_i$ 为分界根 excess 线性泛函。
-在所有框架的各系数上用权
-$\omega(\beta)=d_\beta-E_i\cdot\beta/2$。
-有如下最小权论证：对每个单项式指标 $\beta$，
-设 $l_\beta$ 为最大的整数 $l$ 使所有框架
-对应系数均被 $w^l$ 整除，截断在足够大的整数
-$L_\beta=\max(0,\lceil x-\omega(\beta)\rceil)$。
-若 $l_\beta+\omega(\beta)<x$，则截断未达到，
-存在实际框架的系数不被 $w^{l_\beta+1}$ 整除。
-取使 $l_\beta+\omega(\beta)$ 最小的指标。
-反证假设最小值小于 $x$，则其框架多项式
-符合 v0.268 根引理的所有变换过滤条件：
-任意框架系数至少被 $w^{l_{\beta'}}$ 整除，
-且 $l_{\beta'}+\omega(\beta')$ 不小于该最小值。
-源分界根的深指标差为1，
-$\omega(y_s)-\omega(x_s)$ 等于
-$1-(E_i(y_s)-E_i(x_s))/2$；
-从 excessWeight 的显式公式，
-$E_i(y_i)-E_i(x_i)=1+1/q$（此处应为两权
-之差，因 $E_i(x_i)=-1/q$），
-其余字母之差为 $2P^{j_s}/q$。
-所以该差至少 $(1-1/q)/2\ge2/5$，
-且至多1，落在根引理所需区间。
-应用根引理给 $E_i\cdot\beta\le0$。
-另一方面 $w^x\mid JF$ 的整除已传至任意框架，
-故 $w^{l_\beta+1}\nmid$ 的实际系数迫使
-$l_\beta+d_\beta\ge x$。
-于是 $l_\beta+\omega(\beta)\ge x$，
-矛盾。故所有指标的截断最小权至少 $x$。
-对任何框架，若 $E_i\cdot\beta>h\ge2c$，
-则 $l_\beta+d_\beta>x+c$；
-所以 $D_w\rho(g)F$ 该坐标被 $w^{x+c}$
-整除。对选定边，$JF=w^xQu$，消去非零 $w^x$
-后得 $Qu$ 相应坐标被 $w^c$ 整除。
-还需对任意 Levi 框架验证：Levi 保持
-各深度行块，故其 $\rho$ 与 $D_w$ 交换；
-用左乘 Levi 的新框架重复上式即可。
-因此 $Qu$ 属于源
-$\mathrm{excessCond}(w^c,h)$，$h\ge2c$。
-这补足了深度分解的原始因子条件。
+固定源点及分界根 $E_i$，权 $\omega(\beta)=d_\beta-E_i\cdot\beta/2$。
+取 $l_\beta$ 为全部框架该系数的共同 $w$ 整除阶，
+截断于 $\max(0,\lceil x-\omega(\beta)\rceil)$。
+若最小 $l_\beta+\omega(\beta)<x$，截断未到，某框架该系数不被 $w^{l_\beta+1}$ 整除。
+所有框架有同一 Gauss 最小权下界。
+分界根深指标差1，故 $\omega(y_s)-\omega(x_s)=1-(E_i(y_s)-E_i(x_s))/2$；
+$i$ 字母 excess 权差 $1+1/q$，其余为 $2P^{\overline{s-i}}/q$，
+故在 $[2/5,8/5]$。
+第\ref{core:cross-flag}节根引理给 $E_i\cdot\beta\le0$；
+而 $w^x\mid JF$ 传至该框架给 $l_\beta+d_\beta\ge x$，矛盾。
+因此所有截断最小权 $\ge x$。
+若 $E_i\cdot\beta>h\ge2c$，则 $l_\beta+d_\beta>x+c$，
+故 $D_w\rho(g)F$ 该坐标被 $w^{x+c}$ 整除；
+消去 $JF=w^xQu$ 的非零 $w^x$ 得 $w^c$ 整除。
+任意 Levi 框架可左乘（与 $D_w$ 交换），
+故 $Qu$ 每边属于 $\mathrm{excessCond}(w^c,h)$。
+不要求赋值离散或 $w$ 生成极大理想；实际 parahoric 与根权方向仍须验收。
 
 \subsection{实际 Hecke 算子的双侧指数合成}\label{core:hecke-index} % 原v0.269
 $D_0=\binom{n+k-1}{k-1}^N$，$d=|X||H|D_0$（类、辅助指标 $X,H$）。
