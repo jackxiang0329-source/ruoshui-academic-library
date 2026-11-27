@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.312，2026-11-27）
+## 自然语言精简主链（v0.313，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -55,6 +55,8 @@ v0.310：核对固定 Lean 基线 FiniteSystem、SeesawTheorem、AdmissibleComb�
 v0.311：核对固定 Lean 基线 FiniteSystem、IntegralAsCosetSum、NamesAtSplitLevel、LiftCharacters、ModuleIndex、SizeEstimates、LocalStatement、TwistedHeckeType 的实际声明。合并主链总览的重复局部整性与 Seesaw 展开，明确截断偏移 b_T(τ) 与联合有限 adelic 邻域，恢复中间秩至少1及分歧标量的剩余约化条件。按 IndexDvd 的真实有限族定义说明公共原像子模；水平素数 N 处 allowedLoss=4mfb、mfb≥1，β<−4mfb+1≤−3mfb，故指数 e_N≤4mfb·dim C 与 gauge≤N^{3mfb} 分别满足预算，保留共同嵌入、扭曲及 good datum 量词。主链6819行、219764字符，较v0.310净减9行、增加212字符（明确数学前件和符号，非纯字符压缩）；136个旧标签保留、147处静态引用可解析、环境嵌套检查通过。主链提交 a980c014ddae22b8e58c30ebbeb4a6a0b6bd0cce。未独立验收 Weil 模型、局部测度、jet、字符估值、Lean 全传递公理及 XeLaTeX 编译；不宣称 GRH 已证明。
 
 v0.312：核对固定 Lean 基线 DeterminantBound、DenominatorBound、LiftVolumeHeight、ComparisonForms、RowVolume、LongForms、Heights、OneDeterminant、CrudeRows、CostOfSquares、TriangleLevelExponent 的实际声明。合并局部共同整点与 Gram 行列式、共同比较形式及族高度转移；恢复比较形式整性仅在素数与扭曲导子互素时使用的前件，区分无扭曲复大小界。补明同一补基的缺失维数 h=d_r−n、两个共轭嵌入各自的整化矩阵、额外预算 h(A_crude+g)≤d_rb；保留平方体积、原扭曲与取幂扭曲区别。恢复 Ribet 分母接口的辅助扭曲、标签投影、行字符关系及自然数下取整 Selmer 截断，并区分 rowBudget 与乘 log ℓ 后的实指数。主链6753行、219677字符，较v0.311净减66行、87字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 50e9f153dcd5bc974c581c3a2c1853396af7db27、1c372ccaec4a0a6f7344f864b6ae9ea4851d246a。实际比较形式积分、粗行投影尺度、Ribet 元及 Selmer 供给、完整 Lean 全传递公理及 XeLaTeX 编译仍未独立验收，不宣称 GRH 已证明。
+
+v0.313：核对固定 Lean 基线 RibetFirstOrder、RibetCramer、FittingDuality、BlockFittingBound 的实际声明。合并共同群环选择器、DVR 对偶及单行增广、双伴随 trace ideal 和分块 Smith 长度推导；恢复 ty 单调分块、支撑理想的 colon 关系、修正多项式模 p 整除、HasTriangleCost 同一检测集及其两项长度条件。保留非交换乘法次序、不除以 β、严格截断 b₀<v(p₀)、共同系数代数及目标点首项条件。主链6678行、219269字符，较v0.312净减75行、408字符；136个旧标签保留、149处静态引用可解析、环境嵌套检查通过。主链提交 604bdf4fe7d3e4a6f9a27308c07f155574b4600d。实际 obeyingCocycles、局部晶体、Selmer 长度与完整 Lean 全传递公理及 XeLaTeX 编译仍未独立验收，不宣称 GRH 已证明。
 
 ## 构建与交付
 
