@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.306（解析归约与共同数据精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.307（跨旗过滤与Hecke筛法精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -1444,126 +1444,58 @@ $\rho(a)e_t$ 的整张成。求值引理给同一个模由有限系数算子张�
 指标方向及真实泛矩阵整除仍为独立核验项。
 
 \subsection{泛矩阵的加权系数整除} % 原v0.266
-核对 \texttt{FrobeniusFactors.lean}，现重构
-\texttt{frobOperator\_mem} 与
-\texttt{pow\_dvd\_coeff\_conj\_frobOperator}。
-在整系数环 $O$ 中 $w^2=p$，记
-$F_t=\{a:w^{\max(0,\lceil t\rceil)}\mid a\}$。
-这是一族递减加法子群且 $F_t F_s\subset F_{t+s}$，
-因非负上取整满足
-$\max(0,\lceil t\rceil)+\max(0,\lceil s\rceil)
-\ge\max(0,\lceil t+s\rceil)$。
-对变量权 $\omega$，记
-\[
- G_t=\{f:[X^\nu]f\in F_{t-\omega\cdot\nu}
-          \text{ 对所有 }\nu\}.
-\]
-由卷积系数公式，$G$ 同样是递减乘法过滤。
-$X_v$ 属于 $G_{\omega_v}$。以下可在任何这样的
-乘法过滤上先证明矩阵估计。
+源 \texttt{FrobeniusFactors.lean}。$w^2=p$，
+$F_t=w^{\max(0,\lceil t\rceil)}O$，$G_t=\{f:[X^\nu]f\in F_{t-\omega\cdot\nu}\}$。
+上取整次可加性（两项上取整之和至少为和的上取整）及卷积公式
+给递减乘法过滤 $F_tF_s\subset F_{t+s}$、$G_tG_s\subset G_{t+s}$。
 
 \begin{lemma}[带行选择的 Frobenius 乘积过滤]\label{core:compact-frob-filter}
-设 $\sum_b\alpha_{s,d}(b)=0$，
-$|\alpha_{s,0}(b)|\le u$、$u\ge0$。
-若 $\psi(s,d)_{bc}\in G_{\alpha_{s,d+1}(b)-
-\alpha_{s,d}(c)-u}$ 对 $d\le\ell$ 成立，
-则源 \texttt{frobOperator} 的 $(\beta,\gamma)$
-项属于
-\[
- G_{x\cdot\beta-Nnk(\ell+2)u},\quad
- x(b,s)=\varepsilon_s\alpha_{s,\ell+\delta(b,s)}(b),
-\]
-$\varepsilon_s=\pm1$ 为奇偶号，$\delta$ 为深指标。
+若 $\sum_b\alpha_{s,d}(b)=0$、$|\alpha_{s,0}(b)|\le u$、$u\ge0$，
+且 $\psi(s,d)_{bc}\in G_{\alpha_{s,d+1}(b)-\alpha_{s,d}(c)-u}$（$d\le\ell$），
+则源 \texttt{frobOperator} 的 $(\beta,\gamma)$ 项在
+$G_{x\cdot\beta-Nnk(\ell+2)u}$，
+$x(b,s)=\varepsilon_s\alpha_{s,\ell+\delta(b,s)}(b)$，
+$\varepsilon_s$ 为奇偶号、$\delta$ 为深指标。
 \end{lemma}
 \begin{proof}
-固定 $s$，记 $H_m=\psi(s,m-1)\cdots\psi(s,0)$。
-从单位矩阵 $H_0$ 归纳，用矩阵乘法中间指标
-权抵消，得每个 $(b,c)$ 项属于
-$G_{\alpha_{s,m}(b)-(m+1)u}$。
-在偶字母，按行 $b$ 取 $m=\ell+\delta(b,s)$，
-即 $x(b,s)=\alpha_{s,m}(b)$，
-该行属于 $G_{x(b,s)-k(\ell+2)u}$。
-奇字母取 $H_m$ 的转置伴随矩阵第 $b$ 行：
-其 $(b,c)$ 项是删去原矩阵第 $b$ 行及第 $c$
-列的余子式，展开每项使用所有 $j\ne b$ 的行
-各一次，故属于
-$G_{\sum_{j\ne b}\alpha_{s,m}(j)-(k-1)(m+1)u}
-=G_{-\alpha_{s,m}(b)-(k-1)(m+1)u}$，
-也强于所需 $G_{x(b,s)-k(\ell+2)u}$。
-注意在余子式内 $m$ 固定为被删行 $b$
-所决定的值，不在各剩余行重新选 $m$。
-第 $n$ 对称幂的 $\beta_s$ 系数由每行 $b$
-恰出现 $\beta_s(b)$ 次的项相加，故过滤指数
-至少 $\sum_b x(b,s)\beta_s(b)-nk(\ell+2)u$。
-对全部字母作 Kronecker 积，相加指数即得。
+$H_m=\psi(s,m-1)\cdots\psi(s,0)$，从 $H_0=I$ 归纳，
+中间指标权相消，$(H_m)_{bc}\in G_{\alpha_{s,m}(b)-(m+1)u}$。
+偶字母按行取 $m=\ell+\delta(b,s)$；奇字母取转置伴随的第 $b$ 行，
+余子式删第 $b$ 行、第 $c$ 列，所有剩余行使用同一个 $m$，
+权至少 $-\alpha_{s,m}(b)-(k-1)(m+1)u$。
+两者均在 $G_{x(b,s)-k(\ell+2)u}$。
+第 $n$ 对称幂的 $\beta_s$ 项每行出现 $\beta_s(b)$ 次，
+再按字母 Kronecker 积相加即得。
 \end{proof}
-
-令 $q=P^N$，$i$ 为被检测字母，$a'=a+1$，
-$J_b=({\bf1}_{b=a'}-{\bf1}_{b=a})/P^\ell$。
-令 $\eta\in\{1,-1\}$，定义
+令 $q=P^N$，$J_b=(1_{b=a'}-1_{b=a})/P^\ell$、$a'=a+1$，
+$\eta=\pm1$、$A(m,b)=\eta P^m J_b/(2q)$、$u=1/(2P^\ell)$。
+取 $\omega_{jbc}=A(N,b)$ 若 $j=i$，否则
+$A(\overline{j-i},b)-A(\overline{j-i},c)$，
+$\alpha_{s,d}(b)=A(d+\overline{s-d-i},b)$。
+横线为循环代表，行权和零且初始绝对值 $\le u$。
+令 $j=s-d$，若 $j\ne i$，相邻循环代表下降1，
+权差等于 $P^d\omega_{jbc}$；若 $j=i$，差为
+$A(N+d,b)-A(d,c)$，末项绝对值 $\le u$（$d\le\ell\le N$）。
+故 $X_{jbc}^{P^d}$ 满足过滤前件。
+实际 $\psi(s,d)=\iota_s(h)(\iota_j(h)^{-1}X_j\iota_j(h))^{[P^d]}\iota_s(h)^{-1}$
+中括号为逐项幂；仅模 $p$ 用 Frobenius 同态及 $\iota_s=\iota_j^{P^d}$，
+与主项差逐系数被 $p$ 整除。差为次数 $P^d$ 齐次，
+$|\omega|\le2u$ 给指数 $\ge2-2uP^d\ge1$，
+而两 $\alpha$ 的绝对值 $\le P^du\le1/2$，所需指数至多1。
+代入深指标（偶字母 $a'$ 用 $\ell+1$、$a$ 用 $\ell$，奇字母交换并变号）
+得 $x=\eta E_{i+\ell}/2$。
+若 $j\ne i$ 时 $\nu_j$ 行列 $J$ 权相等，
+$\omega\cdot\nu=\eta\,\mathrm{rowWt}(\nu_i)/2$。
+由引理\ref{core:compact-frob-filter}，系数在
 \[
- A(m,b)=\frac{\eta P^m}{2q}J_b,\quad
- u=\frac1{2P^\ell},\quad
- \omega_{jbc}=\begin{cases}
- A(N,b)&j=i,\\
- A(\overline{j-i},b)-A(\overline{j-i},c)&j\ne i .
- \end{cases}
+ F_{\frac{\eta}{2}(E_{i+\ell}\cdot\beta-\mathrm{rowWt}(\nu_i))-Nnk(\ell+2)u}.
 \]
-横线为 $0,\ldots,N-1$ 的循环代表。
-置 $\alpha_{s,d}(b)=A(d+\overline{s-d-i},b)$。
-其行权和为零，$|\alpha_{s,0}|\le u$。
-对 $j=s-d$，若 $j\ne i$，循环代表下降1，
-故 $\alpha_{s,d+1}(b)-\alpha_{s,d}(c)
-=P^d\omega_{jbc}$；若 $j=i$，则
-$\alpha_{s,d+1}(b)=A(d+N,b)$，
-$\alpha_{s,d}(c)=A(d,c)$，而 $|A(d,c)|\le u$
-于 $d\le\ell\le N$。
-因此主单项式 $X_{jbc}^{P^d}$ 属于所需过滤。
-
-实际 $\psi(s,d)$ 为
-$\iota_s(h)(\iota_j(h)^{-1}X_j\iota_j(h))^{[P^d]}
-\iota_s(h)^{-1}$，中括号是逐项幂而非矩阵幂。
-模 $p$ 时 Frobenius 是环同态且
-$\iota_s=\iota_j^{P^d}$，两边共轭矩阵抵消。
-故它与 $X_j^{[P^d]}$ 的差逐系数被 $p$ 整除，
-这就是 \texttt{p\_dvd\_cj\_frobenius\_sub}。
-差的每项次数为 $P^d$，且 $|\omega_v|\le2u$，
-故 Gauss 指数至少 $2-2uP^d\ge1$。
-而 $\alpha_{s,d+1}(b)$ 与 $\alpha_{s,d}(c)$
-绝对值均至多 $P^d u\le1/2$：
-其参数分别不超过 $N+d$，所以所需过滤指数
-不超过1。差及主项均满足引理
-\ref{core:compact-frob-filter} 的前件。
-
-最后直接代入深指标：偶字母 $b=a'$ 用
-$d=\ell+1$、$b=a$ 用 $d=\ell$；
-奇字母交换，且变号。
-于是 $x=\eta E_{i+\ell}/2$，其中 $E$ 是
-源 \texttt{excessWeight}。
-若 $\nu_j$ 在 $j\ne i$ 的行列 $J$ 权相等，
-则 $\omega\cdot\nu=(\eta/2)\mathrm{rowWt}(\nu_i)$；
-其他字母的权差完全消失。引理给该系数属于
-\[
- F_{\frac{\eta}{2}(E_{i+\ell}\cdot\beta-
-                 \mathrm{rowWt}(\nu_i))-Nnk(\ell+2)u}.
-\]
-由 $Nnk(\ell+2)\le P^\ell$，最后误差至多 $1/2$。
-取 $\eta$ 为差的符号，若绝对差大于 $2c+1$，
-指数严格大于 $c$，故系数被 $w^c$ 整除。
-这完整重构该系数整除引理；不把逐项 Frobenius
-当成特征零环同态，只在模 $p$ 使用同态性质。
-
-同一过滤引理还给实际泛矩阵每个字母的次数上界。
-使用平凡过滤 $F_t=O$ 若 $t\le0$，否则为0，
-指定字母 $j$ 的变量权为 $-1$，其余0；
-取全部 $\alpha=0$、$u=P^\ell$。
-每个泛矩阵项次数不超过 $P^\ell$，故满足
-$G_{-u}$，结论给非零系数
-$\deg_j\nu\le Nnk(\ell+2)P^\ell$。
-这对应 \texttt{degree\_le\_of\_coeff\_frobOperator}。
-剩余近似投影的两种 class mean 张量消去、
-Levi 共轭与最终对角配对仍需单独组装，
-不因系数估计已闭合就标记整个投影完成。
+若 $Nnk(\ell+2)\le P^\ell$，误差 $\le1/2$，
+取差的符号 $\eta$，绝对差大于 $2c+1$ 即被 $w^c$ 整除
+（\texttt{pow\_dvd\_coeff\_conj\_frobOperator}）。
+另以平凡过滤 $F_t=O$（$t\le0$）、否则0，指定字母变量权 $-1$、其余0，
+取 $\alpha=0,u=P^\ell$，得非零系数 $\deg_j\nu\le Nnk(\ell+2)P^\ell$。
+实际 Levi 共轭、张量消去及对角配对另须验收。
 
 \subsection{相干主项的共同归一化} % 原v0.266
 核对 \texttt{Moments.lean} 的
@@ -1836,383 +1768,149 @@ $\psi(F)-\chi(F)\in G_{t+\epsilon}$。
 此处仅完成通用接口，不把跨旗根引理视为闭合。
 
 \subsection{正核筛法的逐层递推} % 原v0.267
-核对 \texttt{EichlerFlag.lean} 中
-\texttt{SieveSystem.pi}、\texttt{step\_sum}、
-\texttt{nonneg\_and\_lowerSemicontinuous}
-及 \texttt{GlobalSieve.one\_sided\_poisson}。
-设 $J_i$ 为同一系统各层核，底层界 $E_n$，
-频率包络 $\beta$ 和头权 $\Lambda_i\ge0$。
-系统的实际前件为：同层公共末坐标时的
-顶层半正定性和连续性、逐层积分等式及其
-非零单位频率界、不同头末坐标的非对角界。
-这些均是局部分析输入，不能从筛法结论反推。
-
-对有限头族 $a_p$，
-$F_i(x)=\sum_{p,q}J_{i+1}(a_p[x],a_q[x])$，
-$a_p[x]$ 是在位置 $i$ 更新为公共值 $u(x)$。
-逐项积分及三角不等式直接给
-\[
- \int F_i=\sum_{p,q}J_i(a_p,a_q),\qquad
- \left|\int\psi(\xi x)F_i(x)\,dx\right|
- \le\beta(\xi)\left(\sum_p\Lambda_i(a_p)\right)^2
-\]
-（第二式要求 $\xi$ 为单位）。
-对任意公共位置 $i$ 的有限族，核和非负实，
-且随头族连续变化为下半连续：从顶层的
-Gram 二次型和连续性向下归纳，
-逐层积分等式把低层核和写为高层非负核和的
-积分，下半连续性由 Fatou 引理传递。
-在源的第一可数拓扑假设下，取任意收敛序列
-即可检验这一性质。使用的是核和非负，
-不要求所有核项各自非负。
-
-无限处与有限处的核乘积仍构成同一层数的
-系统：积分等式由 Fubini 定理，频率和底层
-界相乘，半正定性由 Schur 乘积定理
-（各 Gram 向量作张量积即可见），
-连续性由有限乘积，非对角界在各分量的
-频率均为单位时相乘。
-这是源 \texttt{SieveSystem.pi}；
-局部包络和可积性需来自各系统的真实前件。
+源 \texttt{EichlerFlag.SieveSystem}、\texttt{GlobalSieve.one\_sided\_poisson}。
+同一系统各层核 $J_i$，底界 $E_n$，非负头权 $\Lambda_i$、频率包络 $\beta$；
+公共末坐标时顶层半正定、连续，具有逐层积分等式、单位频率及非对角界。
+令 $F_i(x)=\sum_{p,q}J_{i+1}(a_p[x],a_q[x])$（位置 $i$ 更新为公共值）。
+逐项积分给 $\int F_i=\sum_{p,q}J_i(a_p,a_q)$，
+单位频率下 $|\widehat F_i(\xi)|\le\beta(\xi)(\sum_p\Lambda_i(a_p))^2$。
+从顶层 Gram 和非负及连续向下归纳，用 Fatou 传递下半连续性
+（源第一可数拓扑）；不要求单个核项非负。
+有限处与无限处的乘积系统由 Fubini、Schur 乘积及单位频率逐分量条件成立。
 
 \begin{lemma}[单边 Poisson 的层数损失]\label{core:compact-sieve}
-固定有限 $T$ 单位集合 $A$，$V\subset A$，
-令 $c_j=\mathrm{vol}(\widehat O_E)/
-\prod_v L_{v,j}^2>0$，$L_{v,j}$ 为
-\texttt{frameScaleSq}。
-设源的频率和上界 $\epsilon$ 对每层的
-非零 $T$ 外整频率成立，且
+固定有限 $T$ 单位集合 $A$、$V\subset A$，
+$c_j=\mathrm{vol}(\widehat O_E)/\prod_v L_{v,j}^2>0$，$L_{v,j}=\mathrm{frameScaleSq}(v,j)$。
+假设源 $h_P$ 对所有允许缩放 $c$（$|c_v|^{-1}\le|\kappa_v|/g$）
+及所有非零 $T$ 外整频率有限集给包络和 $\le\epsilon$（$\epsilon\ge0$），
+且 $(\sum_{p\in A^i}\Lambda_i(a_p))^2\le\Gamma\prod_{j<i}c_j$，$0\le i\le n$。
+源自对偶测度与单边 Poisson 前件下，
+$S_i(V)$ 为位置 $i$ 公共值遍历 $V$、两头各遍历 $A^i$ 的 $J_{i+1}$ 和，则
 \[
- (\sum_{p\in A^i}\Lambda_i(a_p))^2
- \le\Gamma\prod_{j<i}c_j \quad(0\le i\le n).
-\]
-在源的自对偶测度与单边 Poisson 前件下，
-记 $S_i(V)$ 为位置 $i$ 公共值遍历 $V$、
-前 $i$ 个头各遍历 $A^i$ 的 $J_{i+1}$ 核和，
-则
-\[
- \Re S_i(V)\le
- \left(\prod_{j=0}^{i}c_j\right)
-       (E_n+(2i+1)\Gamma\epsilon).
+ \Re S_i(V)\le\prod_{j\le i}c_j\, (E_n+(2i+1)\Gamma\epsilon).
 \]
 \end{lemma}
 \begin{proof}
-将 $F_i$ 拉回整个 $\mathbb A_E$：
-在无限处乘 $L_{v,i}$，有限处限制为
-$\mathrm{integralOff}(T)$ 后投影到 $T$。
-拉回函数在该开集外置零。
-源 \texttt{map\_evalPlaces\_restrict\_volume}
-及实二维乘 $L_{v,i}$ 的 Jacobian $L_{v,i}^2$
-给推送测度 $c_i$ 倍原测度。
-因此零频率贡献为 $c_i\int F_i$。
-非零频率若不满足 $T$ 外整性（经
-不同理想生成元 $\varpi$ 重标），
-利用 $\mathrm{integralOff}(T)$ 核的平移不变性
-及自对偶性，选一个平移使加法字符值不为1，
-积分即为零。合法非零频率由 $h_P$ 的有限和界
-及 \texttt{step\_sum} 控制，总贡献至多
-$c_i\epsilon(\sum_p\Lambda_i(a_p))^2$。
-单边 Poisson 不等式（只需有限频率绝对值和
-统一有界，不要求经典点态 Fourier 反演）
-于是给
-\[
- \Re S_i(V)\le c_i\left(
-  \Re\sum_{p,q\in A^i}J_i(a_p,a_q)
-  +\epsilon(\sum_p\Lambda_i(a_p))^2\right).
-\]
-对 $i=0$，头族仅有空头，底层模长至多 $E_n$，
-故上界 $c_0(E_n+\Gamma\epsilon)$。
-
-对 $i>0$，把每个头拆为长度 $i-1$ 的前缀
-和末坐标 $t\in A$。两头的末坐标相同时，
-所有这些项正好给 $S_{i-1}(A)$。
-不同末坐标 $t\ne u$ 时，
-源频率为 $g^{-1}(t^{-1}-u^{-1})$，
-非零且 $T$ 外整，因 $g^{-1}$、$t^{-1}$、
-$u^{-1}$ 皆 $T$ 外整。
-源 \texttt{off\_diagonal} 及 $h_P$ 对该
-单元素频率集的界给每项模长不超过
-$\epsilon\Lambda_i(a_p)\Lambda_i(a_q)$。
-全体非对角项的和故至多
-$\epsilon(\sum_p\Lambda_i(a_p))^2$。
-得到递推
-\[
- \Re S_i(V)\le c_i\left(\Re S_{i-1}(A)
-       +2\Gamma\epsilon\prod_{j<i}c_j\right).
-\]
-归纳代入 $2(i-1)+1$，恰得到 $2i+1$。
-同一 $\Gamma,\epsilon$ 对所有有限 $V\subset A$
-成立，所以递推不改变频率预算。
+拉回 $F_i$ 到 $\mathbb A_E$：无限处乘 $L_{v,i}$，有限处在
+$\mathrm{integralOff}(T)$ 投影至 $T$，开集外置零。
+源测度推送及二维 Jacobian 给 $c_i$ 倍测度。
+非法非零频率因 $T$ 外整子群平移与不同理想重标的自对偶性而积分零；
+合法频率由 $h_P$ 及 \texttt{step\_sum} 给总贡献
+$\le c_i\epsilon(\sum_p\Lambda_i(a_p))^2$。
+单边 Poisson 遂给
+$\Re S_i(V)\le c_i(\Re\sum_{p,q}J_i(a_p,a_q)+\epsilon(\sum_p\Lambda_i)^2)$。
+$i=0$ 用唯一空头及底层模长界。
+$i>0$ 将头拆为前缀与末坐标 $t,u$；同末坐标项恰为 $S_{i-1}(A)$。
+异末坐标频率 $g^{-1}(t^{-1}-u^{-1})$ 非零且 $T$ 外整，
+用 \texttt{off\_diagonal} 及 $h_P$ 的单点界，和至多
+$\epsilon(\sum_p\Lambda_i)^2$。
+故递推
+$\Re S_i(V)\le c_i(\Re S_{i-1}(A)+2\Gamma\epsilon\prod_{j<i}c_j)$；
+同一 $\Gamma,\epsilon$ 对全部 $V$，归纳得 $2i+1$。
 \end{proof}
-这里完成源 \texttt{one\_sided\_poisson} 的
-实际层数与误差递推，并隔离其测度接口。
-下一步须证明源 \texttt{sum\_frequencies\_le}
-和头权求和给出的 $\Gamma,\epsilon$ 的
-具体数值界，以及局部 sieveSystem 的构造。
-单边 Poisson 的自对偶测度、格点不等式及
-合法频率支撑仍列为明确前件；不能从抽象
-层数递推声称 \texttt{sieve} 已整体闭合。
+保留 $h_P$ 的缩放与有限集合量词；实际局部系统、测度正规化、
+头权和与频率包络仍是输入，不能由层数递推推出整套筛法。
 
-\subsection{跨旗根引理的具体双过滤证明}\label{core:cross-flag} % 原v0.268
-核对 \texttt{RootLemma.lean} 的
-\texttt{TwistingData.root\_lemma}。
-沿用源的局部环 $W$、整系数环 $R$、
-$w^2=p$、$P=p^{o_0}\ge5$、$q=P^N$。
-固定字母 $i$、同一 Levi 块的不同指标 $a,a'$。
-令 $y_s=\mathrm{rootVar}(a,a',s)$，
-$x_s=\mathrm{rootVar}(a',a,s)$，其余变量称普通变量。
-给变量 $z$ 的实权 $c(z)$，假设
+\subsection{跨旗根引理与 Frobenius 维数放大}\label{core:cross-flag} % 原v0.268
+核对 \texttt{RootLemma.TwistingData.root\_lemma}。
+$w^2=p,P=p^{o_0}\ge5,q=P^N$，同一 Levi 块不同指标 $a,a'$。
+$y_s=\mathrm{rootVar}(a,a',s),x_s=\mathrm{rootVar}(a',a,s)$，
 $\delta_s=c(y_s)-c(x_s)\in[2/5,8/5]$。
-设 $f$ 的全部 Levi 变换均属于 Gauss 过滤
-$t=l+c\cdot\alpha$，而 $w^{l+1}\nmid f_\alpha$。
-目标是 $E_i\cdot\alpha\le0$。
+设所有 Levi 变换的 $f$ 在 Gauss 过滤 $t=l+c\cdot\alpha$，
+$w^{l+1}\nmid f_\alpha$，$l\in\mathbb N$。
+置 $h_s=P^{\overline{s-i}}$，
+$m(x_s)=qh_s$，$e(y_i)=q,e(y_s)=h_s$（$s\ne i$），其余权0。
+$E_i\cdot\alpha=e\cdot\alpha/q-m\cdot\alpha/q^2$。
+令 $\omega=\delta_i/q$，$\pi$ 合并 $y_i$ 至 $x_i$。
+记 $G(u,v)$ 为 $T$ 权 $u$、原变量权 $c(z)-uv(z)$ 的双 Gauss 过滤；
+$c+\omega m$ 与 $c-\omega e$ 均在合并对上相等。
 
-设 $j_s=\overline{s-i}$ 为循环代表，
-$h_s=P^{j_s}$，令 $m(x_s)=qh_s$，其他 $m=0$；
-$e(y_i)=q$，$e(y_s)=h_s$ 于 $s\ne i$，
-其他 $e=0$。则源 excess 正是
-\[
- E_i\cdot\alpha=e\cdot\alpha/q-m\cdot\alpha/q^2.
-\]
-记 $\omega=\delta_i/q>0$；
-$\pi$ 仅合并变量 $y_i$ 到 $x_i$。
-对参数 $u$、指标权 $v$，在新增变量 $T$ 上
-赋权 $u$，原变量 $z$ 赋权 $c(z)-uv(z)$；
-相应双 Gauss 过滤记 $G(u,v)$。
-注意两套原变量权 $c+\omega m$ 与 $c-\omega e$
-均在 $\pi$ 的唯一合并对上相等。
-
-定义两个变量映射（源 \texttt{chi} 与
-\texttt{eta}），用 $X_z$ 记原变量：
 $\chi(X_z)=X_{\pi z}T^{m(z)}$；
-$\eta$ 在 $i$ 字母及普通变量上为0，
-在 $s\ne i$ 时
-\[
- \eta(X_{x_s})=\epsilon_s X_{y_s}T^{h_s},
- \qquad \eta(X_{y_s})=\epsilon_s X_{x_s},
-\]
-其中 $\epsilon_s=-1$ 若字母 $s$ 与 $i$ 同奇偶，
-否则 $+1$。令 $\Psi$ 是将每个变量映为
-$\chi(X_z)-\eta(X_z)$ 的环同态；这里不是
-两环同态之差。$\chi$ 保持权 $c(z)$ 于
-$G(-\omega,m)$，因为 $T$ 的负权与新增
-$m$ 权抵消，合并对权相等。
-当 $s\ne i$，有
-$5\le h_s\le q/5$。
-故 $\eta(X_{x_s})$ 比所需权至少多
-$\delta_s-\omega h_s\ge 2/5-8/25=2/25$；
-$\eta(X_{y_s})$ 则至少多
-$\omega qh_s-\delta_s=\delta_i h_s-\delta_s
-\ge2-8/5=2/5$。
-两者均超过 $1/20$。
-由前轮 Gauss 代换接口，
-\[
- \chi(f),\Psi(f)\in G(-\omega,m)_t,\qquad
- \Psi(f)-\chi(f)\in G(-\omega,m)_{t+1/20}.
-\]
+$\eta$ 在 $i$ 与普通变量上零，其余
+$\eta(X_{x_s})=\epsilon_s X_{y_s}T^{h_s}$、
+$\eta(X_{y_s})=\epsilon_s X_{x_s}$，
+$\epsilon_s=-1$ 若与 $i$ 同奇偶，否则1。
+令 $\Psi$ 为变量映至 $\chi(X_z)-\eta(X_z)$ 的环同态。
+$\chi$ 保持 $G(-\omega,m)$ 权，
+$s\ne i$ 时 $5\le h_s\le q/5$，
+$\eta$ 的两种额外权分别
+$\delta_s-\omega h_s\ge2/25$、$\delta_i h_s-\delta_s\ge2/5$。
+故 $\chi(f),\Psi(f)\in G(-\omega,m)_t$，
+$\Psi(f)-\chi(f)\in G(-\omega,m)_{t+1/20}$。
+在 $R/(w^{l+1})$ 取 $\Psi(f)$ 的 $X^{\pi\alpha}$ 系数 $\Phi(T)$：
+第一过滤给 $T^j$ 系数在 $F_{l+\omega(j-m\cdot\alpha)}$，故次数 $\le m\cdot\alpha$；
+第二过滤使最高系数等于 $\chi(f)$ 的该系数，即 $f_\alpha$，
+因 $\pi\beta=\pi\alpha$ 固定合并对指数和与其余指数，
+$m\cdot\beta=m\cdot\alpha$ 再固定 $x_i$ 指数。
+所以 $\Phi\ne0$ 且次数恰为 $m\cdot\alpha$。
 
-在商环 $R/(w^{l+1})$ 上，取 $\Psi(f)$
-的 $X^{\pi\alpha}$ 系数多项式 $\Phi(T)$。
-由第一过滤，$T^j$ 系数在
-$F_{l+\omega(j-m\cdot\alpha)}$，
-故 $\deg\Phi\le m\cdot\alpha$。
-在 $j=m\cdot\alpha$ 时，第二过滤给
-$\Psi(f)-\chi(f)$ 的该系数为0。
-而 $\chi(f)$ 在此项的系数恰为 $f_\alpha$：
-$\pi\beta=\pi\alpha$ 固定除合并对以外所有
-指数及该对指数和，
-$m\cdot\beta=m\cdot\alpha$ 再固定 $x_i$
-指数（$m(x_i)=q>0$），所以 $\beta=\alpha$。
-因此 $\Phi\ne0$，且次数恰为 $m\cdot\alpha$。
-没有假设商环为域。
+对 $r\in W$，源 Levi 交换矩阵乘 transvection 的作用
+$X_{x_s}\mapsto X_{y_s}$、$X_{y_s}\mapsto X_{x_s}+\epsilon_s\iota_s(r)X_{y_s}$，
+普通变量不变（$\epsilon_i=-1$）。
+先该作用再 $\Psi$、$T\mapsto T+R_i$，$R_s=\iota_s(r)$。
+模 $p$ 有 $(T+R_i)^{h_s}=T^{h_s}+R_s$、
+$(T+R_i)^{qh_s}=T^{qh_s}+R_s$，误差被 $w^2$ 整除。
+在 $i$ 的两个像为 $X_{x_i}$、$X_{x_i}((T+R_i)^q-R_i)$，
+模 $p$ 主项权 $c(x_i),c(y_i)$，误差权 $\ge c(x_i)+2$。
+在 $s\ne i$ 主项为
+$X_{y_s}-\epsilon_s X_{x_s}$、
+$X_{x_s}T^{qh_s}-\epsilon_s X_{y_s}T^{h_s}$；
+额外权分别 $\delta_s-\omega h_s$、$\delta_i h_s-\delta_s$，
+误差含 $w^2$ 且 $T$ 权非负，故全部像满足 $G(\omega,e)$ 原变量权。
+将复合代换作用于 $g(r)^{-1}f$（仍在初始过滤），
+即 $\Psi(f)(T+R_i)\in G(\omega,e)_t$。
+取 $X^{\pi\alpha}T^j$，系数阶 $\ge l+\omega(e\cdot\alpha-j)$，
+故 $\Phi(T+R_i)$ 被 $T^{e\cdot\alpha}$ 整除。
+取 $q$ 个不同剩余类提升，线性首一因子两两差为单位，
+其相应幂的乘积整除 $\Phi$；首一性给
+$q(e\cdot\alpha)\le\deg\Phi=m\cdot\alpha$，即 $E_i\cdot\alpha\le0$。
+未在含零因子的商环使用域根数定理；源 \texttt{polyAction} 方向仍待独立验收。
 
-现证对每个 $r\in W$，
-$\Phi(T+\iota_i(r))$ 被 $T^{e\cdot\alpha}$ 整除。
-源的交换矩阵乘根 transvection 的 Levi 元素
-$g(r)$ 作用为
-\[
- X_{x_s}\mapsto X_{y_s},\qquad
- X_{y_s}\mapsto X_{x_s}+\epsilon_s\iota_s(r)X_{y_s},
-\]
-普通变量不变，$\epsilon_i=-1$。
-取 $g(r)$ 的逆像亦允许，故其作用后 $f$
-仍有初始过滤 $t$。对该变换后的多项式，
-先作 $\Psi$ 再令 $T\mapsto T+\iota_i(r)$，
-检验每个原变量的像属于 $G(\omega,e)_{c(z)}$。
+\paragraph{Frobenius 放大与锥体积。}
+源 \texttt{Counting.finrank\_excessCond\_le\_volume}：
+特征 $p$ 的字母齐次次数 $n$ 空间 $\mathcal V=\mathrm{excessCond}(n,a,a',0,h)$，
+$a'=a+1$，两块 Levi $L$ 与 Iwahori 交 $I$。
+选陪集代表 $\mathcal R$ 使 $L=\bigcup_{g\in\mathcal R}Ig$，含1。
+$M=q^t$，每个 $u\in\{0,\ldots,M-1\}^{kN}$ 取副本 $F_u\in\mathcal V$；
+$\gamma(u)$ 在每字母第 $a$ 坐标加
+$M(k-\lfloor\sum_bu_{b,s}/M\rfloor)$，故字母总次数在 $[kM,(k+1)M)$。
+$A(F)=\sum_u X^{\gamma(u)}F_u(X^M)$ 由指数模 $M$ 区别而单射，
+只代换变量不对系数取幂。
+剩余域嵌入系数被 $q$ 次幂固定，故 Levi 代换与 $X\mapsto X^M$ 交换，
+任意 $gA(F)$ 的非零项为 $\alpha=M\beta+\epsilon$，
+$\beta$ 为某 $gF_u$ 项、$\epsilon$ 每字母次数仍在 $[kM,(k+1)M)$。
 
-写 $R_s=\iota_s(r)$、$R_i=R_0$。
-模 $p$ 有 $(T+R_0)^{h_s}=T^{h_s}+R_s$，
-及 $(T+R_0)^{qh_s}=T^{qh_s}+R_s$；
-因为 Frobenius 循环，$q$ 次幂不改变嵌入。
-两等式的误差逐系数被 $w^2$ 整除。
-在 $s=i$，两个像分别为
-$X_{x_i}$、$X_{x_i}((T+R_0)^q-R_i)$；
-模 $p$ 主项分别为 $X_{x_i}$、
-$X_{x_i}T^q$，权为 $c(x_i),c(y_i)$。
-余项最低权为 $c(x_i)+2\ge c(y_i)+2/5$。
-在 $s\ne i$，两个像模 $p$ 分别为
-\[
- X_{y_s}-\epsilon_sX_{x_s},\qquad
- X_{x_s}T^{qh_s}-\epsilon_sX_{y_s}T^{h_s}.
-\]
-第一式中 $X_{y_s}$ 权为
-$c(y_s)-\omega h_s\ge c(x_s)+2/25$；
-第二式中 $X_{x_s}T^{qh_s}$ 权为
-$c(x_s)+\delta_i h_s\ge c(y_s)+2/5$。
-其余主项恰为原权。误差项含 $w^2$，
-且 $T$ 权非负，最低分别为
-$c(x_s)+2$ 或 $c(y_s)-\omega h_s+2$，
-均不低于所需权。普通变量权保持。
-这完成具体代换的过滤检验。
+$F\ne0$，从全部 $g\in\mathcal R$ 支持中取最小权项 $\alpha$
+（偶字母权 $b$，奇字母 $-b$）。
+源下三角 Iwahori（奇字母逆转置）不降低变量权，
+故该代表的所有 Levi 变换均满足最小权下界。
+对块内相邻根权差1，以上根引理取 $l=0,w=0$，
+得非分界 excess $\le0$；分界因 $|E_i(z)|\le1$，
+$E_i\cdot(\alpha/M)\le h+N(k+1)$。
+且每字母次数在 $[n+k,n+k+1]$。
+记相应有界锥与 slab 交集为 $\mathcal C$，
+取各代表在其中网格系数的映射单射（非零输入有上述最小项），故
+$M^{kN}\dim\mathcal V\le[L:I]|\mathcal C\cap M^{-1}\mathbb Z^{kN}|$。
+凸多面体边界零测（不满维整体零测），沿 $q^t$ 的 Riemann 网格极限给
+$\dim\mathcal V\le[L:I]\mathrm{vol}(\mathcal C)$。
 
-由于 $g(r)$ 作用后的 $f$ 在原过滤 $t$，
-上述复合代换所得属于 $G(\omega,e)_t$。
-必须区分这一结论与直接对 $\Psi(f)$ 作
-Taylor 的结论：此处利用的是源对所有 Levi
-变换的假设。具体而言，源取原始 $f$ 为
-$g(r)$ 作用后多项式的逆变换，故要证
-$\Psi(f)(T+R_i)$ 的目标过滤，应将
-上述复合代换应用到 $g(r)^{-1}f$；
-由于 $g(r)^{-1}f$ 仍属于原过滤 $t$，
-结果正是 $\Psi(f)(T+R_i)$。
-这样避免将变换重复施加两次。
-从目标系数 $X^{\pi\alpha}$ 取 $T^j$，
-其 $w$ 阶至少
-$l+\omega(e\cdot\alpha-j)$；
-$j<e\cdot\alpha$ 时在商环中为零。
-所以所有 $r$ 的 Taylor 消失阶至少
-$e\cdot\alpha$。
-应用前轮首一互素因子的 Stepanov 计数，
-\[
- q(e\cdot\alpha)\le\deg\Phi=m\cdot\alpha,
- \qquad E_i\cdot\alpha\le0 .
-\]
-这完成实际非零目标系数、两套权余量及
-Taylor 消失的纸面重构。尤其 $\omega$ 的
-定义为 $\delta_i/q$，不能任意选取，
-也没有在含零因子的商环使用域上根数定理。
-仍需对源的 \texttt{polyAction} 行列方向
-逐项独立复核。
-
-\subsection{跨旗空间维数的 Frobenius 放大} % 原v0.268
-使用 \texttt{Counting.lean} 的
-\texttt{finrank\_excessCond\_le\_volume}。
-设 $\mathcal V$ 是特征 $p$ 下次数 $n$ 的
-字母齐次 excessCond 空间（理想为0），
-$L$ 为两块 Levi，$I$ 为其与 Iwahori 的交。
-选 $L/I$ 的左陪集代表族 $\mathcal R$，含1。
-对每个 $M=q^t$，取 $M^{kN}$ 个独立的
-$\mathcal V$ 副本 $F_u$，
-$u=(u_{b,s})$ 各坐标取 $0,\ldots,M-1$。
-定义 $\gamma(u)$ 为 $u$ 在每个字母的
-第 $a$ 个坐标加上
-$M(k-\lfloor\sum_bu_{b,s}/M\rfloor)$。
-则 $\gamma\equiv u\bmod M$，
-且字母总次数在 $[kM,(k+1)M)$。
-定义线性映射
-\[
- A(F)=\sum_u X^{\gamma(u)}F_u(X^M).
-\]
-不同 $u$ 的指数模 $M$ 不同，故 $A$ 单射；
-这里 $F_u(X^M)$ 不对系数取 Frobenius，
-保持 $K$ 线性。对任意 $g\in L$，
-$g$ 的字母矩阵系数由剩余域嵌入给出，
-故其 $q$ 次幂为自身；在特征 $p$ 中
-$g$ 的代换与 $X\mapsto X^M$ 交换。
-于是 $gA(F)$ 的每个非零单项式指数可写
-$M\beta+\epsilon$，其中 $\beta$ 为某 $gF_u$
-的非零项，$\epsilon$ 为 $g X^{\gamma(u)}$
-的某非零项。后者字母总次数仍在
-$[kM,(k+1)M)$，因为代换逐字母线性。
-
-设 $F\ne0$。在全部 $g\in\mathcal R$ 的
-$gA(F)$ 支持中取一个最小权项 $\alpha$，
-权取偶字母 $b$、奇字母 $-b$。
-由于所有 $I$ 元素模剩余域均为下三角
-（奇字母为逆转置），变量的非零替换项
-权不小于原变量权。故 $I$ 作用不降低最小权。
-使用 $L=\bigcup_{g\in\mathcal R}Ig$，
-对该最小权所在代表的任意 Levi 变换
-仍有全体项权至少 $c\cdot\alpha$。
-源 \texttt{p\_dvd\_letterMatrix\_of\_mem\_parahoric}
-正给上述三角方向；此处须按源左陪集及
-变量代换方向读作 $Ig$，不可任意改成 $gI$。
-在同一块的相邻根上，$c(y_s)-c(x_s)=1$，
-应用已重构的 root lemma（$l=0$，特征 $p$
-下 $w=0$，目标系数非零），
-得到该最小项所有非分界 excess 非正。
-分界根由 $\alpha=M\beta+\epsilon$ 给
-$E_i\cdot(\alpha/M)\le h+N(k+1)$：
-$E_i$ 每坐标绝对值不超过1，
-$E_i\cdot\beta\le h$，$\epsilon$ 的总次数
-小于 $MN(k+1)$。
-同时 $\alpha/M$ 位于源 slab：
-每字母总次数介于 $n+k$ 与 $n+k+1$。
-
-所以将 $F$ 映到各代表 $g\in\mathcal R$
-的 $gA(F)$ 在上述锥和 slab 内的网格系数
-是单射：若所有这些系数为零，
-便与刚取的最小非零项矛盾。
-记该交集为 $\mathcal C$，得到
-\[
- M^{kN}\dim_K\mathcal V
- \le [L:I]\,|\mathcal C\cap M^{-1}\mathbb Z^{kN}|.
-\]
-$\mathcal C$ 是有界闭凸多面体；
-若满维其边界包含于有限个超平面，若不满维
-整个集合零测且同样 Jordan 可测。
-故沿 $M=q^t\to\infty$ 的 Riemann 网格和
-除以 $M^{kN}$ 收敛到 $\operatorname{vol}\mathcal C$。
-这给源所需的维数体积界。
-该重构消费根引理与 Iwahori 变量不降权
-这一明确源前件，需进一步核对实际 parahoric
-相对指数及最终 HeckeSizes 常数，未宣布
-短形式的这项局部全局装配完成。
-
-
-\paragraph{最终 excess 维数常数。}
-沿用源 \texttt{HeckeSizes}，取 $h=y\ge1$。
-第\ref{core:cross-flag}节体积界的分界阈值为 $h+N(k+1)$。
-v0.265 的 $\sigma$ 每个分界 excess 至多 $-1$，
-其余非正且 $0\le\sigma\le P^{3r}$，
-所以用稍小的平移
-$\tau=(h+N(k+1))\sigma$ 即足够进入零阈值锥，
-不必再添加 $N$ 的平移余量。
-各字母 slab 上端至多
-\[
- D_s=n+k+1+k(h+N(k+1))P^{3r}
- \le n+n/h
-\]
-（源假设的左端有更强的 $k+2$）。
-$\mathcal P$ 在剩余域中的像为相应块三角群，
-其 Levi 交下三角群为两块内部 Borel；
-故 $[\mathrm{GL}:\mathcal P][L:I]$
-等于全旗数。这用到局部环上的满射：
-剩余域可逆矩阵的任意整提升仍可逆；
-块三角及 Levi 中的同样提升成立。
-在块三角群中去掉非对角幺幂根群，
-只剩两块 Levi，因而该指数乘积确为全旗数。
-乘第\ref{core:cross-flag}节维数体积界，以
-\ref{core:compact-cone} 消去全旗数，
-再用 slab 截面估计，得到
+源 \texttt{index\_mul\_finrank\_excessCond\_le}：
+取 $h=y\ge1$，原 v0.265 的 $\sigma$ 分界 excess $\le-1$、其余非正、
+$0\le\sigma\le P^{3r}$；平移 $(h+N(k+1))\sigma$ 进入零阈值锥。
+每字母 slab 上端
+$n+k+1+k(h+N(k+1))P^{3r}\le n+n/h$（源较强尺度）。
+$\mathcal P$ 的块三角剩余像及 Levi 内 Borel 给
+$[\mathrm{GL}:\mathcal P][L:I]$ 为全旗数（整可逆提升与块提升满射）。
+用引理\ref{core:compact-cone} 消去旗数及 slab 截面体积，得
 \[
  [\mathrm{GL}:\mathcal P]\dim\mathcal V
- \le\left(\frac{(n+n/h)^{k-1}}{(k-1)!}\right)^N
- \le \binom{n+k-1}{k-1}^{N}(1+1/h)^{N(k-1)} .
+ \le\left((n+n/h)^{k-1}/(k-1)!\right)^N
+ \le \binom{n+k-1}{k-1}^{N}(1+1/h)^{N(k-1)}.
 \]
-源 $2(N+2)k/h\le\kappa\le1$ 保证
-$Nk/h\le1/2$，故
-$(1+1/h)^{N(k-1)}\le\exp(Nk/h)
-\le1+2Nk/h\le1+\kappa$。
-这完成 \texttt{index\_mul\_finrank\_excessCond\_le}
-的数值与体积组装（消费第\ref{core:cross-flag}节的跨旗最小权
-及源 parahoric 不降权前件）。
-至此 II 中深度计数、excess 计数、投影及
-抽象配对已有连通纸面推导。尚不能自动认定
-\texttt{hasType\_twisted\_hecke} 的实际矩阵
-组装、标记移动和局部全局指数预算闭合；
-须独立复核整个局部子链，特别是 Levi/Iwahori
-方向与具体表示的阶数。
+$2(N+2)k/h\le\kappa\le1$ 给末因子
+$\le e^{Nk/h}\le1+2Nk/h\le1+\kappa$。
+保留实际 parahoric 不降权、陪集方向、锥平移及尺度前件，
+不把维数界当作完整 Hecke 算子整性。
 
 \subsection{单边 Poisson 格点不等式} % 原v0.268
 核对 \texttt{OneSidedPoisson.lean} 的
@@ -2364,106 +2062,45 @@ $\mathrm{excessCond}(w^c,h)$，$h\ge2c$。
 这补足了深度分解的原始因子条件。
 
 \subsection{实际 Hecke 算子的双侧指数合成}\label{core:hecke-index} % 原v0.269
-记 $\mathcal M$ 为各字母次数 $n$ 的单项式指标，
-$D_0=|\mathcal M|=\binom{n+k-1}{k-1}^N$。
-辅助表示指标为 $H$，类指标为 $X$，
-$d=|X||H|D_0$ 是列空间维数。
-每条边 $(x,b)$ 有源点 $s(e)$、目标点 $x$、
-整可逆辅助矩阵 $u_e$。
-源的 Hecke 算子为
-\[
- (\mathcal AF)(x)=\sum_{e:\,\mathrm{target}=x}
- (u_e\otimes\rho(b^{-1})^TD_w^2\rho(g_e)^T)
- F(s(e)).
-\]
-这里 $b$ 表示所选 parahoric 陪集代表，
+$D_0=\binom{n+k-1}{k-1}^N$，$d=|X||H|D_0$（类、辅助指标 $X,H$）。
+每边 $e=(x,b)$ 的源点 $s(e)$、目标 $x$、整可逆辅助矩阵 $u_e$。
+源 $\mathcal AF(x)=\sum_{e:\mathrm{target}=x}
+(u_e\otimes\rho(b^{-1})^TD_w^2\rho(g_e)^T)F(s(e))$，
 $D_w^2$ 为 $p^{\mathrm{depth}}$ 对角阵。
-定义源端、目标端两矩阵（辅助指标上恒等）
-\[
- J_sF=(D_w\rho(g_e^T)F(s(e)))_e,\qquad
- J_tF=(D_w\rho(b^{-1})F(x))_e.
-\]
-源假设 $e\mapsto(s(e),(g_e^T)^{-1}\mathcal P)$
-单射，因有限集合等基数而满射；
-目标端满射由陪集枚举直接成立。
-设 $B$ 为整对角配对矩阵，并在辅助/类指标
-上扩为块对角阵，$\mathcal U$ 为边上 $u_e$
-的块对角阵。由
-$B\rho(g^T)=\rho(g)^TB$ 及 $BD_w=D_wB$，
-直接逐边乘积得到
-\[
- \mathcal AB=J_t^T(\mathcal U\otimes B)J_s .
-\]
-这里 $B$ 未必为单位矩阵，故只使用
-$\operatorname{im}(\mathcal AB)\subset
-\operatorname{im}(\mathcal A)$，
-绝不对 $B$ 作整逆。
+$J_sF=(D_w\rho(g_e^T)F(s(e)))_e$、
+$J_tF=(D_w\rho(b^{-1})F(x))_e$；
+源端 $e\mapsto(s(e),(g_e^T)^{-1}\mathcal P)$ 单射且等基数故满射，
+目标由陪集枚举满射。
+整配对 $B$ 满足 $B\rho(g^T)=\rho(g)^TB$、$BD_w=D_wB$，
+边块 $\mathcal U=(u_e)_e$，故 $\mathcal AB=J_t^T(\mathcal U\otimes B)J_s$。
+只用 $\operatorname{im}(\mathcal AB)\subset\operatorname{im}\mathcal A$，不逆 $B$。
 
-按第\ref{core:deep-factors}节取 $J_s=Q_s d_s$、$J_t=Q_t d_t$、
-$R_sQ_s=R_tQ_t=1$。记
-$K=(k+k^2)o_0N^2$，$c=2K+2$，
-投影取 $\theta=y$，补偿标量
-$a_0=p^K=w^{c-2}$。令
-\[
- M=(\mathcal U^{-1}\otimes Z)R_t^T,\qquad
- C=Q_t^T(\mathcal U\otimes B).
-\]
-$Z$ 在每条边上相同，故辅助矩阵与
-$B,Z$ 的作用可交换。$\theta-(4c+2)\ge2c$
-由 $6c+2\le y$ 保证。
-因此 $Q_t$ 的列满足投影配对所需的低阈值条件，
-逐边使用 v0.267 投影同余并求和，得到
-\[
- CM=Q_t^T(\mathrm{Id}\otimes BZ)R_t^T
- \equiv a_0 Q_t^TR_t^T=a_0 I\pmod{w^c}.
-\]
-特别满足抽象配对模 $a_0 w=w^{c-1}$ 的前件。
-$Q_s$ 的列及 $M$ 的列均在边上满足
-$\mathrm{excessCond}(w^c,y)$；
-辅助 $u_e^{-1}$ 只作整线性组合，不改变条件。
-若 $Q_su-Mv=w^{c-1}F$，则对任意边、
-任意 Levi 框架的高 excess 系数，
-$w^{c-1}$ 乘该系数被 $w^c$ 整除，
-故该系数被 $w$ 整除，在剩余域上为0。
-因而抽象配对引理适用，给某整数 $l\ge0$，
-\[
- d+l\le |X||H|[\mathrm{GL}:\mathcal P]\,
-                   \dim\mathrm{excessCond}(0,y),
-\]
-并且 $\operatorname{im}(CQ_s)+p^mO^d$
-的指数整除 $a_0^d p^{ml}$。
-用 v0.268 excess 维数界，$l\le\kappa d$。
+第\ref{core:deep-factors}节 $J_s=Q_sd_s,J_t=Q_td_t,R_sQ_s=R_tQ_t=1$。
+$K=(k+k^2)o_0N^2,c=2K+2,a_0=p^K=w^{c-2}$，投影阈值 $\theta=y$。
+置 $M=(\mathcal U^{-1}\otimes Z)R_t^T$、$C=Q_t^T(\mathcal U\otimes B)$。
+$6c+2\le y$ 给 $\theta-(4c+2)\ge2c$，
+共同投影 $Z$ 的边上同余给
+$CM=Q_t^T(\mathrm{Id}\otimes BZ)R_t^T\equiv a_0I\bmod w^c$，
+满足抽象配对所需模 $a_0w=w^{c-1}$。
+$Q_s,M$ 的列在边上满足 $\mathrm{excessCond}(w^c,y)$；
+若 $Q_su-Mv=w^{c-1}F$，每个 Levi 框架的高 excess 系数被 $w$ 整除
+（$w$ 非零、整除消去在整环），故约化满足 $\mathrm{excessCond}(0,y)$。
+抽象配对给 $l\ge0$，
+$d+l\le |X||H|[\mathrm{GL}:\mathcal P]\dim\mathrm{excessCond}(0,y)$，
+$\operatorname{im}(CQ_s)+p^mO^d$ 的指数整除 $a_0^dp^{ml}$；
+第\ref{core:cross-flag}节给 $l\le\kappa d$。
 
-令 $U'=\sum_{\tau<x}\dim V_\tau$；
-两侧 $\det d_s,\det d_t$ 均整除
-$w^{|X||H|U'}$。
-由模 $p^m$ 的指数整除在映射及复合下的性质，
-$\operatorname{im}(d_t^TCQ_sd_s)+p^mO^d$
-的指数整除两侧行列式补偿与中间配对补偿之积。
-具体先把 $d_s O^d+p^mO^d$ 的格子指数传到
-$CQ_s$ 的像，再与中间配对指数相乘；
-最后传过 $d_t^T$ 并乘其格子指数。
-这给 $w^{2|X||H|U'}p^{Kd+ml}$，
-用 $w^2=p$ 恰为
-$p^{|X||H|U'+Kd+ml}$。
-由深度计数 $U'\le(1+z)D_0$、
-$K+1=c/2\le y$，总指数
-\[
- |X||H|U'+Kd+ml
- \le (z+y+\kappa m)d .
-\]
-而 $d_t^TCQ_sd_s=\mathcal AB$。
-扩大到 $\mathcal A$ 的像后指数整除仍成立，
-再沿源的整线性映射 $f$ 传到 $\operatorname{im}f$；
-若 $Yf=f\mathcal A$，$Y$ 保持该像，
-所求 $Y\operatorname{im}f+p^m\operatorname{im}f$
-包含传来的子模，故同一指数界成立。
-这重构 \texttt{hasType\_twisted\_hecke}
-的双侧矩阵恒等式、两次深度预算及最终常数。
-此为源局部算子子链的纸面组装，不代表
-标记算子与实际 theta lift 已全部验证。
-仍需独立复核前轮抽象 \texttt{of\_pairing}
-和当前转置、陪集方向。
+$U'=\sum_{\tau<x}\dim V_\tau$，两侧 $\det d_s,\det d_t$ 均整除 $w^{|X||H|U'}$。
+沿 $CQ_s$ 传递源侧格子指数并乘中间配对指数，
+再沿 $d_t^T$ 传递并乘目标格子指数，
+得 $\operatorname{im}(\mathcal AB)+p^mO^d$ 指数整除
+$w^{2|X||H|U'}p^{Kd+ml}=p^{|X||H|U'+Kd+ml}$。
+$U'\le(1+z)D_0,K+1\le y$，指数 $\le(z+y+\kappa m)d$。
+扩大至 $\operatorname{im}\mathcal A$ 保持整除，
+若整映射 $f$ 满足 $Yf=f\mathcal A$，再传到 $\operatorname{im}f$
+即 $Y\operatorname{im}f+p^m\operatorname{im}f$ 的界。
+对应 \texttt{hasType\_twisted\_hecke}，实际转置、陪集、
+\texttt{of\_pairing} 与投影同余仍须独立核验。
 
 \subsection{标记算子与允许损失的全局合成}\label{core:marked-global} % 原v0.269
 核对 \texttt{TwistedHeckeType.lean}、
@@ -2751,38 +2388,32 @@ full marking 时源
 给碰撞项为0，其证明另需有向 tops 的覆盖，
 不从单纯覆盖 $l,\bar l$ 推出碰撞方向。
 
-\subsection{Hecke 转移的形式逆}\label{core:hecke-inverse} % 原v0.270
-核对 \texttt{LocalStatement.lean} 的
-\texttt{exists\_hecke\_transfer}。
-设 $C_e$ 为前 $e$ 层 theta 链，
-$\mathcal H_e(U)$ 为源归一化 Hecke 多项式。
-源单步 \texttt{hecke\_transfer\_of\_pairing}
-及等变性给
-$\mathcal H_e(U)C_e=P_e(U)C_e\mathcal H_0(U)$，
-$P_e$ 为 $e$ 层乘积，各因子常数1。
-逐步复合即将 $P_e$ 乘上下一层因子；
-变量已按各秩重标，不能将未归一化多项式
-直接相乘。
-在整系数环 $O$ 中若
-$P(U)=1+\sum_{i\ge1}p_i U^i$，
-形式逆的系数满足 $q_0=1$、
-$q_j=-\sum_{i=1}^j p_iq_{j-i}\in O$。
-取逆后再取 $U^{r_p}$ 系数，得
-\[
- \sum_{i=0}^{r_p}q_{r_p-i}
- [U^i]\mathcal H_{j+1}(U)C_{j+1}
- =C_{j+1}[U^{r_p}]\mathcal H_0(U).
-\]
-乘源的标量补偿 $p^{\delta_p}$ 后，
-若实际重标系数整，得到同一族 $c_i\in O$
-适用于 $\Psi$ 的全部支撑：
-\[
- \sum_{i\le r_p}c_i T_{l,i}^{\rm target}C_{j+1}
- =p^{\delta_p} C_{j+1} T_{l,r_p}^{\rm source}.
-\]
-形式逆与取系数已重构；Satake 因子、
-uniformizer 的单位界及重标后的 $p$ 指数
-仍待核验，不凭形式逆整性宣告 $c_i$ 整。
+\subsection{Hecke 转移的形式逆与实际重标}\label{core:hecke-inverse} % 原v0.270--v0.271
+源 \texttt{Data.IsGoodDatum.exists\_hecke\_transfer}：
+固定 good datum、$p$ 素于扭曲模数、标记处 $l$、$j<m$，
+同一 $c_i\in O$ 服务所有支撑点，要求目标球形性且输入为 $l$ 球形。
+$d_l=\operatorname{ord}(\mathrm{placeOfInt}(-p))/2\ge1$（偶数 $m$ 整除该阶），
+$q_l=p^{2d_l}$、$2d_l\le f$，$r_p=\mathrm{ceilLogM}(p),n_e=n(e)$。
+重标 $y(e,i)=p^{d_l(n_{j+1}-n_e)i}q_l^{\binom i2}$。
+单步 \texttt{hecke\_transfer\_of\_pairing} 及等变性给归一化链
+$\mathcal H_{j+1}(U)C_{j+1}=P(U)C_{j+1}\mathcal H_0(U)$，
+其中 $P=\prod_{a=0}^{j}\prod_{s=0}^{t}(1+Uq_l^sp^{d_ln_j}\xi_{a+1})$，
+$\xi_e=(\mathrm{chainChar}(\vartheta,e).\mathrm{baseChange})(\varpi_l)$。
+源 \texttt{norm\_padic\_eq\_prod} 与
+\texttt{sum\_inducedPlace\_sub\_star\_eq\_zero}
+用乘 $-p$ 的处置换配对 $l,\bar l$ 行列式权，得 $|\xi_e|_p\le1$；
+须消费真实字符局部权公式。
+故 $P=1+\sum_{i\ge1}p_iU^i\in O[U]$，
+形式逆 $q_0'=1,q_j'=-\sum_{i=1}^jp_iq_{j-i}'$ 整。
+取 $U^{r_p}$ 后乘 $p^{\delta_p}/y(0,r_p)$，$\delta_p=r_pf(n_m+r_p)$；
+每个 $c_i$ 为逆系数、单位符号与 $p^{\delta_p}y(j+1,i)/y(0,r_p)$ 之积。
+$\log_p y(0,r_p)=d_lr_p(n_{j+1}-k+r_p-1)\le\delta_p$，
+$\log_p y(j+1,i)=d_li(i-1)\ge0$，故整。
+得到
+$\sum_{i\le r_p}c_i T_{l,i}^{\rm target}C_{j+1}
+=p^{\delta_p}C_{j+1}T_{l,r_p}^{\rm source}$。
+系数仅依赖 $j,l,D,\vartheta$，不依赖支撑点；
+真实 Satake 单步公式及局部权仍为必要前件。
 
 \subsection{移动后的逐层整性与局部子模} % 原v0.270
 设 $Y_l=p^{A_l}T_{l,r_p}^{\rm source}$。
@@ -3083,67 +2714,6 @@ $n^3\le u$ 也由 $u\ge x^{60}$ 得出。
 仍消费盒数界与 thick 类条件的源实际供给。
 统一 admissible 常数版本尚待核查，
 不以终端充分大 $x$ 自动代替全部数据。
-
-\subsection{Hecke 转移中重标系数的实际整性} % 原v0.271
-继续核对 \texttt{exists\_hecke\_transfer}。
-为区别 jet 的 $h$，记 $d_l$ 为
-$\mathrm{ord}(\mathrm{placeOfInt}(-p))/2$。
-因 $m$ 为偶数且整除该阶，$d_l$ 为正整数。
-源 \texttt{q\_eq\_inert} 给 $q_l=p^{2d_l}$，
-且 $2d_l\le f$（有限群阶上界）。
-设 $r_p=\mathrm{ceilLogM}(p)$，
-$n_e=n(e)$、$j<m$。
-源重标函数为
-\[
- y(e,i)=(p^{d_l})^{(n_{j+1}-n_e)i}
-                              q_l^{\binom i2}.
-\]
-在 $0\le e\le j+1$、$i\ge0$ 时均为
-非负整数次 $p$ 幂。
-源的逐层特征多项式因子实际为
-\[
- P(U)=\prod_{a=0}^{j}\prod_{s=0}^{t}
- (1+U q_l^s p^{d_l n_j}\xi_{a+1}),
- \quad \xi_e=(\mathrm{chainChar}(\vartheta,e)
-                              .\mathrm{baseChange})(\varpi_l).
-\]
-系数整性的关键是 $\xi_e$ 的局部范数。
-源的 \texttt{norm\_padic\_eq\_prod} 将其
-范数写作各嵌入的 $p$ 幂乘积；对上方 $l$
-和 $\bar l$ 的嵌入，贡献由行列式权
-$w_e(\tau)$ 以相反号计入。
-\texttt{sum\_inducedPlace\_sub\_star\_eq\_zero}
-利用乘 $-p$ 的处置换，把两组权和配对，
-故源得到 $|\xi_e|_p\le1$。
-此处仍消费实际 Hecke 字符的局部权公式
-及配对处置换，不能从形式多项式推出它。
-一旦此范数界成立，全部 $P(U)$ 系数整，
-且常数1，故形式逆系数 $q_i'$ 整。
-
-取 $U^{r_p}$ 后，$\mathcal H_{j+1}$ 的
-第 $i$ 项重标标量为 $y(j+1,i)$
-（另有符号，符号为单位）。
-乘 $p^{\delta_p}/y(0,r_p)$，
-于是每个转移系数是整逆系数、符号和
-$p^{\delta_p}y(j+1,i)/y(0,r_p)$ 的乘积。
-源
-$\delta_p=r_p f(n_m+r_p)$。
-显式计算
-\[
- \log_p y(0,r_p)
- =d_l r_p(n_{j+1}-k+r_p-1)
- \le f r_p(n_m+r_p)=\delta_p .
-\]
-且 $\log_p y(j+1,i)=d_l i(i-1)\ge0$，
-所以重标比值是非负整数次 $p$ 幂。
-因此 $c_i$ 的整性在真实字符范数和
-单步 \texttt{hecke\_transfer\_of\_pairing}
-前件下闭合。$P$、逆系数和重标只依赖
-$j,l,D,\vartheta$，不依赖具体 good datum
-的支撑点，所以共同系数的量词顺序正确。
-本节不证明单步 theta pairing 的 Satake
-转移定理，也不把经典 Satake 同构直接
-等同于该具体归一化的转移公式。
 
 \subsection{余维一直线的正交格子与 Minkowski 界} % 原v0.271
 此处只重构频率预算实际需要的
