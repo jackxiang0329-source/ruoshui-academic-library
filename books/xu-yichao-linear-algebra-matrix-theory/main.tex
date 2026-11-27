@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--2788行；累计6054源行，本轮82源行，下一断点601--800第2789行（§4.3 方阵的特征根）。本轮校订§4.2正文及五道习题，修正基础解系交替符号，补全整数小解证明；此前待核记录保留。习题1.2.13 原文残缺，明确标记待核。
+源文件 401--600，第6574--9839行；601--800，第1--3224行；累计6490源行，本轮436源行，下一断点601--800第3225行（§4.4 结式和判别式）。本轮校订§4.3正文、一例及十二道习题；例4.3.1特征向量勘误、4.3.11题面疑义保留，此前待核记录保留。习题1.2.13 原文残缺，明确标记待核。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -2115,5 +2115,121 @@ $x=(-8,3+t,6+2t,t)^T$，$t\in F$。两向量分别代回原组及其相伴齐次
  <(n+1)^4,
 \]
 因为右边减左边为 $n^4+n^3+4n-1/2>0$。因此 $H(Y)<2n\log(n+1)$，与单射矛盾。存在不同的 $x,x'\in\{0,\ldots,n\}^{2n}$ 使 $Ax=Ax'$，取 $c=x-x'$ 即得所求非零整数解。这里 $H$ 使用自然对数，有限熵估计仅作为本题补充证明，不是线性代数定义。
+
+
+\section{方阵的特征根}
+\entry{定义4.3.1} $n$ 阶方阵 $A$ 的特征多项式为
+\begin{equation*}
+ p_A(\lambda)=\det(\lambda I_n-A)
+ =\lambda^n+a_1\lambda^{n-1}+\cdots+a_n.\tag{4.3.1}
+\end{equation*}
+其在 $\mathbb C$ 中的 $n$ 个根（按代数重数计）称特征根或特征值。数域 $F$ 不含某根时，可在含根的扩域中求特征向量。由根与系数关系及主子式展开，
+\[
+ \sum_j\lambda_j=-a_1=\operatorname{tr}A,\qquad
+ \prod_j\lambda_j=(-1)^na_n=\det A.
+\]
+实方阵的非实特征根按共轭成对出现，且重数相同。
+\entry{定义4.3.2} 若 $\lambda_0$ 为特征根，则 $\lambda_0 I-A$ 奇异，其齐次方程有非零解。满足 $Ax=\lambda_0x$ 的非零列 $x$ 称属于 $\lambda_0$ 的特征向量。所有该方程的解（含零向量）组成特征子空间，维数为 $n-\operatorname{rank}(\lambda_0I-A)$。实方阵的实特征根可取实特征向量；原稿最后一行方程将 $a_{n1},a_{n2}$ 写成 $a_{1n},a_{2n}$，现统一采用矩阵式。
+\entry{例4.3.1（特征向量勘误）} 原题矩阵
+\[
+ A=\begin{pmatrix}5&6&-3\\-1&0&1\\1&2&-1\end{pmatrix}.
+\]
+直接计算得 $p_A(\lambda)=(\lambda-2)(\lambda-1-\sqrt3)(\lambda-1+\sqrt3)$。三个不同特征根及其特征子空间的基分别为
+\[
+ \begin{array}{c|c}
+ 2&(-2,1,0)^T\\
+ 1+\sqrt3&(3,-1,2-\sqrt3)^T\\
+ 1-\sqrt3&(3,-1,2+\sqrt3)^T
+ \end{array}
+\]
+每个特征向量是对应基向量的非零倍数。求法：对 $\lambda=2$，从 $(A-2I)x=0$ 得 $x_3=0,x_1=-2x_2$；对 $\lambda=1\pm\sqrt3$，消元得 $x_1=-3x_2,x_3=-(2\mp\sqrt3)x_2$。原稿所列方程实为转置矩阵的方程，故其三组特征向量不能用于原矩阵。以上三组已逐一精确验证 $Ax=\lambda x$；特征多项式无须改动。
+
+\entry{定理4.3.3（Cayley--Hamilton 定理）} 方阵满足自身的特征多项式：
+\begin{equation*}
+ p_A(A)=A^n+a_1A^{n-1}+\cdots+a_nI=0.\tag{4.3.14}
+\end{equation*}
+证明：令 $\operatorname{adj}(\lambda I-A)=\sum_{j=0}^{n-1}\lambda^{n-1-j}B_j$。伴随恒等式
+$(\lambda I-A)\operatorname{adj}(\lambda I-A)=p_A(\lambda)I$
+在多项式环上成立。比较各幂次系数得
+\[
+ B_0=I,\quad B_j=AB_{j-1}+a_jI\ (1\le j<n),
+ \quad -AB_{n-1}=a_nI.
+\]
+递推给出 $B_j=A^j+a_1A^{j-1}+\cdots+a_jI$（$j=0$ 单独为 $I$）。代入末式即得结论。这一证明不依赖可对角化，也不需要把矩阵直接代入含标量变量的行列式内部。
+
+\entry{定义4.3.4} 满足 $m_A(A)=0$ 的非零首一多项式中次数最低者称 $A$ 的极小多项式。
+\entry{定理4.3.5} 极小多项式存在且唯一，并且 $f(A)=0$ 当且仅当 $m_A\mid f$；特别地 $m_A\mid p_A$，两者具有相同的不同根（重数可能不同）。
+证明：Cayley--Hamilton 定理给出非零零化多项式，故可选取次数最低的并首一化。对任一零化多项式作带余除法 $f=qm_A+r$，若 $r\ne0$，则 $r(A)=0$ 且次数更低，矛盾。因此 $r=0$，反向由多项式代入的乘法性质成立。两个首一最低次数零化多项式互相整除，故相等。由 $p_A(A)=0$ 得 $m_A\mid p_A$。反之若 $Ax=\lambda x,x\ne0$，则 $A^jx=\lambda^jx$，于是 $0=m_A(A)x=m_A(\lambda)x$，故 $m_A(\lambda)=0$。
+
+\entry{定理4.3.6} 对复矩阵，令
+\[
+ H=(A+A^*)/2,\qquad K=(A-A^*)/2,
+\]
+并记 $\rho,\sigma,\tau$ 分别为 $A,H,K$ 的元素绝对值最大值。则每个特征根 $\lambda$ 满足
+$|\lambda|\le n\rho,\ |\operatorname{Re}\lambda|\le n\sigma,\ |\operatorname{Im}\lambda|\le n\tau$。
+证明：取 $Ax=\lambda x,x\ne0$，则 $x^*x=\sum_j|x_j|^2>0$（原稿漏写共轭）。由共轭转置，
+$x^*Hx=(\operatorname{Re}\lambda)x^*x$，
+$x^*Kx=i(\operatorname{Im}\lambda)x^*x$。
+对任意矩阵 $M$，若 $\max|m_{ij}|=c$，则
+\[
+ |x^*Mx|\le c(\sum_i|x_i|)^2\le nc\,x^*x.
+\]
+分别取 $M=A,H,K$ 即得结论。
+\entry{引理4.3.7} $H^*=H$ 当且仅当 $(iH)^*=-iH$，直接由共轭转置运算得到。
+\entry{定理4.3.8} Hermite 方阵的特征根均为实数；反 Hermite 方阵的特征根均在虚轴上（非零者为纯虚数）。若 $Ax=\lambda x$，则前者满足 $x^*Ax=\overline{x^*Ax}$，故 $\lambda=\bar\lambda$；后者满足 $x^*Ax=-\overline{x^*Ax}$，故 $\lambda=-\bar\lambda$。实对称及实反对称矩阵为相应特例。亦可由定理4.3.6中 $\tau=0$ 或 $\sigma=0$ 直接得到。
+
+\entry{定理4.3.9（Gershgorin 圆盘定理）} 令
+\[
+ r_i=\sum_{j\ne i}|a_{ij}|,\qquad c_i=\sum_{j\ne i}|a_{ji}|.
+\]
+每个特征根均属于
+\[
+ \left(\bigcup_i\{z:|z-a_{ii}|\le r_i\}\right)
+ \cap
+ \left(\bigcup_i\{z:|z-a_{ii}|\le c_i\}\right).
+\]
+证明：对特征向量 $x$ 取 $|x_i|=\max_j|x_j|>0$。由第 $i$ 个特征方程，
+$|\lambda-a_{ii}|\,|x_i|\le\sum_{j\ne i}|a_{ij}||x_j|\le r_i|x_i|$。
+故 $\lambda$ 位于某个行圆盘中。转置不改变特征多项式，对 $A^T$ 应用已证结论即得列圆盘并集。注意两并集相交，不要求同一指标对应的两个圆盘都包含该根。
+
+\subsection*{习题 4.3}
+\entry{4.3.1} 求特征多项式、特征根及特征向量。
+\begin{enumerate}
+\item $A=\begin{pmatrix}2&-1&2\\5&-3&3\\-1&0&-2\end{pmatrix}$（末项按 MD 可辨认负号取 $-2$）。精确计算 $p_A(\lambda)=(\lambda+1)^3$，而 $A+I$ 的秩为2，解 $(A+I)x=0$ 得 $x_1=x_2=-x_3$。故唯一特征根 $-1$ 的代数重数3、几何重数1，全部特征向量为 $t(-1,-1,1)^T$，$t\ne0$。
+\item $A=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$。$p_A(\lambda)=(\lambda-1)^2(\lambda+1)$；特征根1的特征子空间为 $\{(u,v,u)^T\}$，特征根 $-1$ 的特征子空间为 $\{(u,0,-u)^T\}$。各取非零向量即得全部特征向量。
+\item 循环矩阵 $A_{ij}=a_{(j-i)\bmod n}$（下标从0开始）。取本原 $n$ 次单位根 $\omega$，设 $f(t)=\sum_{k=0}^{n-1}a_kt^k$，$v_j=(1,\omega^j,\ldots,\omega^{(n-1)j})^T$。则 $Av_j=f(\omega^j)v_j$，各 $v_j$ 组成 Vandermonde 基，故
+\[
+ p_A(\lambda)=\prod_{j=0}^{n-1}(\lambda-f(\omega^j)).
+\]
+对任一特征根 $\mu$，全部特征向量为所有满足 $f(\omega^j)=\mu$ 的 $v_j$ 的非零线性组合。此描述包含重根，不应只列一个对应向量。
+\end{enumerate}
+\entry{4.3.2} $A$ 可逆时所有 $\lambda_i\ne0$，且
+$\det(tI-A^{-1})=\det(A^{-1})\det(tA-I)$。由特征多项式的因式分解（先对 $t\ne0$，再用多项式恒等式延拓）得
+$p_{A^{-1}}(t)=\prod_i(t-\lambda_i^{-1})$。故全部特征根为 $\lambda_i^{-1}$，按原代数重数计；若 $Ax=\lambda x$，则 $A^{-1}x=\lambda^{-1}x$。
+\entry{4.3.3} 若 $Ax=\lambda_0x$，$x\ne0$，则归纳得 $A^kx=\lambda_0^kx$。因此 $f(A)x=f(\lambda_0)x$，故 $f(\lambda_0)$ 是 $f(A)$ 的特征根，特别 $A^k$ 有特征根 $\lambda_0^k$。
+\entry{4.3.4} 对任意列 $u,v$，由行列式的列多重线性，
+$\det(tI-uv^T)=t^{n-1}(t-v^Tu)$。因选取两个以上 $uv^T$ 的列时行列式为零，仅剩全标准列项及一个秩一列项。取 $u=v=\beta$，得 $\beta\beta^T$ 的特征根为0（列出 $n-1$ 次）及 $\sum_jb_j^2$；取 $u=\bar\beta,v=\beta$，得 $\bar\beta\beta^T$ 的特征根为0（$n-1$ 次）及 $\sum_j|b_j|^2$。后一非零根在 $\beta\ne0$ 时为正实数；前一末根可能也为零。
+\entry{4.3.5} 特征多项式中的 $\lambda$ 是标量不定元。应先在交换的标量多项式环中展开行列式，再把所得标量系数多项式代入 $A$；直接将 $\lambda I$ 内的标量 $\lambda$ 替换为整个矩阵 $A$，混淆了矩阵阶数及标量行列式与矩阵代入，不构成合法证明。
+\entry{4.3.6} 由特征方程中模最大的分量得 $|\lambda|\le\max_i\sum_j|a_{ij}|$。对转置重复得 $|\lambda|\le\max_i\sum_j|a_{ji}|$，取两个上界的较小者即为题设。
+\entry{4.3.7} 幂等时 $\lambda^2=\lambda$，所以特征根只能取0、1（不要求两者均出现）。幂零时 $\lambda^n=0$，故全部为0。反之若所有特征根为0，则特征多项式为 $t^n$，由 Cayley--Hamilton 得 $A^n=0$。
+为证明迹判据，先说明 $\operatorname{tr}(A^k)=\sum_i\lambda_i^k$：在复数域上选一个特征向量扩充为基，矩阵成为首列除首元外为零的块上三角形；对余块归纳即得相似上三角矩阵，其对角为全部特征根。其 $k$ 次幂对角为相应 $k$ 次幂，迹在相似下不变。若各迹为零，由 Newton 恒等式，前 $n$ 个零幂和迫使所有初等对称多项式为零，故 $p_A(t)=t^n$，于是幂零。反向立即成立；实际只需检查 $1\le k\le n$。
+\entry{4.3.8} 若 $A$ 可逆，则 $p_A(t)$ 的常数项 $a_n=(-1)^n\det A\ne0$。由 Cayley--Hamilton，
+$A^{-1}=-a_n^{-1}(A^{n-1}+a_1A^{n-2}+\cdots+a_{n-1}I)$，因此是 $A$ 的多项式。
+\entry{4.3.9} 实反对称矩阵的非零特征根为纯虚数，且按共轭成对出现。若其非零根为 $\pm i\mu_j$（$\mu_j\in\mathbb R\setminus\{0\}$，按重数计），零根有 $k$ 个，则
+$\det(aI+K)=a^k\prod_j(a^2+\mu_j^2)>0$，因为 $a>0$。
+\entry{4.3.10} 令 $e=(1,\ldots,1)^T$，列和条件给出 $e^TA=e^T$，故 $A^T$ 有特征根1，$A$ 亦然。若 $Ax=\lambda x,\lambda\ne1$，则 $\lambda e^Tx=e^TAx=e^Tx$，故 $e^Tx=0$。
+\entry{4.3.11（题面说明）} 原 MD 所求为
+\[
+ s=\sum_{j:\lambda_0\ne a_{jj}}
+   \frac{\sum_{k\ne j}|a_{jk}|^2}{|\lambda_0-a_{jj}|^2}\ge0.
+\]
+按字面，每项均非负，直接成立；甚至不需要 $\lambda_0$ 是特征根。原题可能有识别错误，不能擅自把下界改为1。若另外假设 $\lambda_0$ 与全部对角元素不同，则可证明更强的 $s\ge1$：取非零特征向量 $x$，由 Cauchy 不等式，
+\[
+ |x_j|^2\le
+ \frac{\sum_{k\ne j}|a_{jk}|^2}{|\lambda_0-a_{jj}|^2}
+ \sum_{k\ne j}|x_k|^2 .
+\]
+求和并以 $\sum_k|x_k|^2>0$ 约去，即得 $s\ge1$。若允许相等并删项，更强断言不成立，例如 $A=\lambda_0 I$ 时 $s=0$。保留原题及明确的附加条件，待核纸本。
+\entry{4.3.12} 对块对角矩阵 $A=\operatorname{diag}(A_1,\ldots,A_s)$，有 $f(A)=\operatorname{diag}(f(A_1),\ldots,f(A_s))$。故 $f(A)=0$ 当且仅当每个 $m_{A_i}\mid f$，亦即其首一最小公倍式整除 $f$。该最小公倍式本身零化 $A$，由极小多项式的唯一性即得 $m_A=\operatorname{lcm}(m_{A_1},\ldots,m_{A_s})$。
 
 \end{document}
