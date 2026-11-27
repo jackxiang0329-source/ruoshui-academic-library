@@ -548,6 +548,332 @@ s_k+\sum_{j=1}^{k-1}(-1)^j\sigma_j s_{k-j}+(-1)^kk\sigma_k=0
 \end{enumerate}
 
 \noindent\textbf{校订说明.} 第一章习题第24题与补充题第14题需原书影印页确认；习题第28题第(2)小题的末尾残片也需回查。补充题第10、11题补足指数与非常数条件；其余题目保留题意，未声称全部题目均已完成独立解答。
-% 下一断点：1-200 分卷第2519行，第二章 行列式。
+
+% 第二章来源：1-200 分卷第2519--4297行。
+\chapter{行列式}
+\section{引言}
+求解线性方程组是引入行列式的出发点。二元线性方程组
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2=b_1,\\
+a_{21}x_1+a_{22}x_2=b_2
+\end{cases}
+\]
+在 $d=a_{11}a_{22}-a_{12}a_{21}\ne0$ 时有唯一解：
+\[
+x_1=\frac{b_1a_{22}-a_{12}b_2}{d},\qquad
+x_2=\frac{a_{11}b_2-b_1a_{21}}{d}.
+\]
+$d$ 称为二级行列式，记作 $\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}$。
+三级行列式定义为
+\begin{align*}
+\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}
+={}&a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}\\
+&-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}-a_{13}a_{22}a_{31}.
+\end{align*}
+三元方程组在系数行列式 $d\ne0$ 时同样有唯一解 $x_j=d_j/d$，其中 $d_j$ 将 $d$ 的第 $j$ 列换为常数列。本章将其推广至一般的 $n$ 元方程组。
+
+\section{排列}
+\noindent\textbf{定义1--3.}
+由 $1,\ldots,n$ 各出现一次组成的有序数组称为 $n$ 级排列，共有 $n!$ 个。若排列 $j_1\cdots j_n$ 中 $i<k$ 而 $j_i>j_k$，则 $(j_i,j_k)$ 是一个逆序。逆序总数记为 $\tau(j_1\cdots j_n)$。逆序数为偶数、奇数的排列分别称偶排列、奇排列。
+例如 $\tau(2431)=4$，$\tau(45321)=9$。自然排列的逆序数为零。
+
+\noindent\textbf{定理1.} 交换任意两个元素（一次对换）改变排列的奇偶性。
+\begin{proof}
+相邻两个元素的对换恰改变一个逆序，其他逆序总数不变。交换位置 $i<j$ 的两个元素可由 $2(j-i)-1$ 次相邻对换实现，因此总改变奇偶性。
+\end{proof}
+当 $n\ge2$ 时，固定一次对换即建立奇、偶排列之间的双射，各有 $n!/2$ 个；$n=1$ 时仅有一个偶排列。
+
+\noindent\textbf{定理2.}
+任一排列可经有限次对换变为自然排列，所需对换次数的奇偶性总与该排列一致。
+\begin{proof}
+逐次把 $1,2,\ldots,n$ 移到相应位置可得到自然排列；每次对换改变奇偶性，故结论成立。
+\end{proof}
+
+\section{$n$ 级行列式}
+\noindent\textbf{定义4.}
+令 $S_n$ 表示 $n$ 级排列全体，$\operatorname{sgn}(\pi)=(-1)^{\tau(\pi)}$。$n$ 级行列式定义为
+\[
+D=\det(a_{ij})=\sum_{\pi\in S_n}\operatorname{sgn}(\pi)\prod_{i=1}^n a_{i,\pi(i)}.
+\]
+共有 $n!$ 个带符号乘积，每项恰从各行各列取一个元素。
+若乘积中行指标、列指标分别以任意顺序写成 $i_1\cdots i_n,j_1\cdots j_n$，其符号为
+$(-1)^{\tau(i_1\cdots i_n)+\tau(j_1\cdots j_n)}$；因为将行指标排序的每次对换同时改变两排列的奇偶性。
+例如 $a_{21}a_{32}a_{14}a_{43}$ 的符号为 $(-1)^{2+1}=-1$。
+将两组指标互换并保持每一项符号，得到 $\det A^{\mathsf T}=\det A$。
+
+\par\noindent\textbf{例1.}
+\[
+\begin{vmatrix}0&0&0&1\\0&0&2&0\\0&3&0&0\\4&0&0&0\end{vmatrix}=24,
+\]
+因仅反序排列 $4321$ 对应的乘积可能非零，逆序数为 $6$。
+\par\noindent\textbf{例2.}
+上三角形行列式为 $a_{11}a_{22}\cdots a_{nn}$：从末行开始逐次确定唯一可能非零项。下三角形由转置得到同样结论。对角行列式亦为对角元之积，单位行列式为 $1$。
+
+\section{$n$ 级行列式的性质}
+以下性质对列同样成立，因为行列式等于其转置。
+\begin{enumerate}
+\item 转置不改变行列式。
+\item 交换两行，行列式变号。证明：按定义将每个排列项一一对应，行指标交换使符号改变。
+\item 对任一固定行，行列式是该行各元素的线性函数；该行乘以常数 $c$，行列式乘以 $c$；该行写成两行向量之和，可将行列式拆为两项。
+\item 两行相同，行列式为零（交换这两行，行列式既不变又变号）。
+\item 两行成比例，行列式为零。
+\item 把某一行的 $c$ 倍加到另一行，行列式不变；按线性性拆开，新增项有两行成比例，等于零。
+\end{enumerate}
+零行使行列式为零。
+
+\par\noindent\textbf{例1.}
+设 $n$ 级行列式对角元为 $a$，其余元素为 $b$。将其余各列加到第一列，提出第一列公因子 $a+(n-1)b$，再从各后续行减去第一行，得到
+\[
+D=[a+(n-1)b](a-b)^{n-1}.
+\]
+即使提出的公因子为零，等式也由行列式线性性成立，无需除以它。
+\par\noindent\textbf{例2.}
+若 $a_{ij}=-a_{ji}$，则 $a_{ii}=-a_{ii}$，所以 $a_{ii}=0$（修复 OCR 中错误的不等号）。又有
+$D=\det A^{\mathsf T}=\det(-A)=(-1)^n D$。
+$n$ 为奇数时 $D=0$。
+
+\section{行列式的计算}
+\noindent\textbf{定义5.} 由 $s$ 行、$n$ 列元素组成的矩形数表称 $s\times n$ 矩阵；$s=n$ 时为方阵，其行列式记作 $|A|$。
+\par\noindent\textbf{定义6.} 矩阵的三种初等行变换为：某行乘非零常数；某行的倍数加到另一行；互换两行。列变换类似，两者统称初等变换。
+利用初等行变换将数字方阵化为上三角形，可将行列式计算归结为对角元之积，乘上前述变换产生的修正因子。若某一消元列的待选主元全为零，则可按行列式定义或展开说明行列式为零。计算量为 $O(n^3)$，通常远小于直接按定义的阶乘级计算量。
+
+\par\noindent\textbf{例.}
+\[
+D=\begin{vmatrix}-2&5&-1&3\\1&-9&13&7\\3&-1&5&-5\\2&8&-7&-10\end{vmatrix}.
+\]
+互换前两行，然后依次消去第一、二、三列主元下方的元素：
+\begin{align*}
+D&=-\begin{vmatrix}1&-9&13&7\\0&-13&25&17\\0&26&-34&-26\\0&26&-33&-24\end{vmatrix}\\
+&=-\begin{vmatrix}1&-9&13&7\\0&-13&25&17\\0&0&16&8\\0&0&0&3/2\end{vmatrix}=312.
+\end{align*}
+
+\section{行列式按一行（列）展开}
+\noindent\textbf{定义7、8.}
+删去 $a_{ij}$ 所在行、列得到的 $(n-1)$ 级行列式称其余子式 $M_{ij}$，$A_{ij}=(-1)^{i+j}M_{ij}$ 称代数余子式。约定零级行列式为 $1$。
+\par\noindent\textbf{定理3.}
+对于任意 $i,j$，
+\[
+D=\sum_{k=1}^n a_{ik}A_{ik}=\sum_{k=1}^n a_{kj}A_{kj}.
+\]
+\begin{proof}
+将定义中的排列按第 $i$ 行所取列 $k$ 分组。把行 $i$ 和列 $k$ 分别移到首位，符号因子为 $(-1)^{i+k}$，其余元素的带符号乘积之和恰为 $M_{ik}$，得到行展开式。转置给出列展开式。
+\end{proof}
+进一步有
+\[
+\sum_{k=1}^n a_{ik}A_{jk}=\delta_{ij}D,\qquad
+\sum_{k=1}^n a_{ki}A_{kj}=\delta_{ij}D.
+\]
+$i=j$ 是展开公式；$i\ne j$ 时将第 $j$ 行（列）替换成第 $i$ 行（列），按替换行（列）展开，其代数余子式不变，而新行列式有重复行（列），故为零。
+
+\par\noindent\textbf{例1.} 按第五列及随后第一列展开：
+\[
+\begin{vmatrix}5&3&-1&2&0\\1&7&2&5&2\\0&-2&3&1&0\\0&-4&-1&4&0\\0&2&3&5&0\end{vmatrix}
+=-10\begin{vmatrix}-2&3&1\\-4&-1&4\\2&3&5\end{vmatrix}=-1080.
+\]
+\par\noindent\textbf{例2（Vandermonde行列式）.}
+\[
+V_n=\begin{vmatrix}
+1&1&\cdots&1\\a_1&a_2&\cdots&a_n\\
+\vdots&\vdots&&\vdots\\
+a_1^{n-1}&a_2^{n-1}&\cdots&a_n^{n-1}
+\end{vmatrix}=\prod_{1\le j<i\le n}(a_i-a_j).
+\]
+从末行到第二行依次减去上一行的 $a_1$ 倍，第一列只剩首个元素 $1$；按第一列展开，在各剩余列提出因子 $a_i-a_1$，得到 $V_{n-1}(a_2,\ldots,a_n)$。归纳即得。该式为零当且仅当至少两个 $a_i$ 相等。
+\par\noindent\textbf{例3.}
+若 $A,B$ 为方阵，$C$ 尺寸相容，
+\[
+\det\begin{pmatrix}A&0\\C&B\end{pmatrix}=\det A\det B.
+\]
+按排列定义，非零项的前 $k$ 行必从前 $k$ 列取数（$k$ 为 $A$ 的阶数），其余行从其余列取数；跨两块无逆序，符号为两块内符号的乘积。求和即得。这一证明替代原 MD 中严重损坏的展开式，并包含奇异情形。
+
+\section{克拉默（Cramer）法则}
+\noindent\textbf{定理4.}
+对方阵 $A=(a_{ij})$ 的方程组 $Ax=b$，若 $d=\det A\ne0$，则有唯一解
+\[
+x_j=d_j/d,\qquad j=1,\ldots,n,
+\]
+$d_j$ 为用 $b$ 替换第 $j$ 列得到的行列式。
+\begin{proof}
+按第 $j$ 列展开，$d_j=\sum_k b_k A_{kj}$。令 $x_j=d_j/d$，则
+\[
+\sum_j a_{ij}x_j=\frac1d\sum_k b_k\sum_j a_{ij}A_{kj}=b_i.
+\]
+若 $x$ 是任一解，由 $b=\sum_j x_j A_{\cdot j}$ 和列线性性，替换第 $j$ 列后只有 $x_j$ 对应项非零，故 $d_j=x_jd$，唯一性成立。
+\end{proof}
+例：系数矩阵和常数列为
+\[
+A=\begin{pmatrix}2&1&-5&1\\1&-3&0&-6\\0&2&-1&2\\1&4&-7&6\end{pmatrix},
+\qquad b=\begin{pmatrix}8\\9\\-5\\0\end{pmatrix}.
+\]
+$d=27$，$(d_1,d_2,d_3,d_4)=(81,-108,-27,27)$，故 $x=(3,-4,-1,1)^{\mathsf T}$。
+克拉默法则揭示解与系数的关系，但一般数值计算用消元法更方便。
+
+\noindent\textbf{定理5.}
+齐次方程组 $Ax=0$ 总有零解；若 $A$ 为方阵且 $\det A\ne0$，则仅有零解。因此有非零解必有 $\det A=0$。
+例：$\lambda x_1+x_2=0,\ x_1+\lambda x_2=0$ 有非零解必有 $\lambda^2-1=0$；当 $\lambda=1$ 时 $(1,-1)$ 为解，$\lambda=-1$ 时 $(1,1)$ 为解，故条件为 $\lambda=\pm1$。
+
+\section{Laplace定理与行列式的乘法规则}
+\noindent\textbf{定义9、10.}
+设 $I=(i_1<\cdots<i_k),J=(j_1<\cdots<j_k)$ 是 $k$ 个行、列指标。$M_{I,J}=\det A[I,J]$ 为 $k$ 级子式，$M'_{I,J}=\det A[I^c,J^c]$ 为其余子式，代数余子式为
+\[
+C_{I,J}=(-1)^{\sum I+\sum J}M'_{I,J}.
+\]
+例如对
+$A=\begin{pmatrix}1&2&1&4\\0&-1&2&1\\0&0&2&1\\0&0&1&3\end{pmatrix}$，
+取 $I=(1,3),J=(2,4)$，则 $M_{I,J}=\begin{vmatrix}2&4\\0&1\end{vmatrix}$，$M'_{I,J}=\begin{vmatrix}0&2\\0&1\end{vmatrix}$，符号为正。五级行列式取 $I=(1,2,4),J=(2,3,5)$，其互余指标为 $I^c=(3,5),J^c=(1,4)$，代数余子式符号为负。
+
+\noindent\textbf{定理6（Laplace）.}
+固定 $k$ 行（$1\le k\le n-1$），则
+\[
+\det A=\sum_{\substack{J\subseteq\{1,\ldots,n\}\\|J|=k}}M_{I,J}C_{I,J}.
+\]
+固定 $k$ 列亦有相应公式。
+\begin{proof}
+按固定行组所取的列集合划分排列。把 $I,J$ 中的指标按原顺序分别移到最前方，需要 $\sum I-k(k+1)/2$ 与 $\sum J-k(k+1)/2$ 次相邻交换，总符号为 $(-1)^{\sum I+\sum J}$。组内排列分为两块，符号乘积与取值乘积分别构成两个子式的展开，故该组的和为 $M_{I,J}C_{I,J}$。各组互斥且覆盖所有排列。
+\end{proof}
+例3：对
+$A=\begin{pmatrix}1&2&1&4\\0&-1&2&1\\1&0&1&3\\0&1&3&1\end{pmatrix}$，
+固定前两行，按列组 $12,13,14,23,24,34$ 展开得到
+\[
+D=8+6-1+5-18-7=-7.
+\]
+
+\noindent\textbf{定理7（行列式的乘法规则）.}
+设 $A,B$ 为同阶方阵，$(AB)_{ij}=\sum_k a_{ik}b_{kj}$，则 $\det(AB)=\det A\det B$。
+\begin{proof}
+将 $AB$ 的第 $j$ 列写成 $\sum_k b_{kj}A_{\cdot k}$。按列的多线性展开，重复列的项皆为零，故
+\[
+\det(AB)=\sum_{\pi\in S_n}
+\left(\prod_{j=1}^n b_{\pi(j),j}\right)
+\det(A_{\cdot\pi(1)},\ldots,A_{\cdot\pi(n)})
+=\det A\det B.
+\]
+其中最后一步利用列排列的符号与行列式定义。
+\end{proof}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+\begin{enumerate}
+\item 求排列 $134782695,217986354,987654321$ 的逆序数及奇偶性。
+\item 选择 $i,k$，使 $1274i56k9$ 为偶排列，$1i25k4897$ 为奇排列（分别选择）。
+\item 写出将 $12435$ 变成 $25341$ 的一组对换。
+\item 求反序排列 $n(n-1)\cdots21$ 的逆序数并讨论奇偶性。
+\item 若某排列逆序数为 $k$，求将元素顺序完全颠倒后的逆序数。
+\item 决定六级行列式中两项的符号：
+$a_{23}a_{31}a_{42}a_{56}a_{14}a_{65}$ 与 $a_{32}a_{43}a_{14}a_{51}a_{66}a_{25}$。
+\item 写出四级行列式中含 $a_{23}$ 的所有负号项。
+\item 按定义求下列三个 $n$ 级行列式（未指明元素均为零，$n\ge2$）：
+\begin{enumerate}
+\item $a_{i,n+1-i}=i$；
+\item $a_{i,i+1}=i$（$i<n$），$a_{n1}=n$；
+\item $a_{i,n-i}=i$（$i<n$），$a_{nn}=n$。
+\end{enumerate}
+\item 由定义证明
+$\begin{vmatrix}a_1&a_2&a_3&a_4&a_5\\b_1&b_2&b_3&b_4&b_5\\c_1&c_2&0&0&0\\d_1&d_2&0&0&0\\e_1&e_2&0&0&0\end{vmatrix}=0$。
+\item 由定义计算 $\begin{vmatrix}2x&x&1&2\\1&x&1&-1\\3&2&x&1\\1&1&1&x\end{vmatrix}$ 中 $x^4,x^3$ 的系数。
+\item 由全1的 $n$ 级行列式为零（$n\ge2$），证明奇、偶排列数相等。
+\item 设 $P(x)$ 为行向量依次是 $(1,x,\ldots,x^{n-1})$ 及 $(1,a_i,\ldots,a_i^{n-1})$（$1\le i\le n-1$）的行列式，其中 $a_i$ 互异。证明 $P$ 的次数为 $n-1$ 并求其根。
+\item 计算：
+\begin{gather*}
+\text{(1)}\ \begin{vmatrix}246&427&327\\1014&543&443\\-342&721&621\end{vmatrix},\quad
+\text{(2)}\ \begin{vmatrix}x&y&x+y\\y&x+y&x\\x+y&x&y\end{vmatrix},\\
+\text{(3)}\ \begin{vmatrix}3&1&1&1\\1&3&1&1\\1&1&3&1\\1&1&1&3\end{vmatrix},\quad
+\text{(4)}\ \begin{vmatrix}1&2&3&4\\2&3&4&1\\3&4&1&2\\4&1&2&3\end{vmatrix},\\
+\text{(5)}\ \begin{vmatrix}1+x&1&1&1\\1&1-x&1&1\\1&1&1+y&1\\1&1&1&1-y\end{vmatrix},\\
+\text{(6)}\ \begin{vmatrix}a^2&(a+1)^2&(a+2)^2&(a+3)^2\\b^2&(b+1)^2&(b+2)^2&(b+3)^2\\c^2&(c+1)^2&(c+2)^2&(c+3)^2\\d^2&(d+1)^2&(d+2)^2&(d+3)^2\end{vmatrix}.
+\end{gather*}
+\item 证明
+\[
+\begin{vmatrix}b+c&c+a&a+b\\b_1+c_1&c_1+a_1&a_1+b_1\\b_2+c_2&c_2+a_2&a_2+b_2\end{vmatrix}
+=2\begin{vmatrix}a&b&c\\a_1&b_1&c_1\\a_2&b_2&c_2\end{vmatrix}.
+\]
+\item 求以下两行列式的所有代数余子式：
+\[
+\begin{vmatrix}1&2&1&4\\0&-1&2&1\\0&0&2&1\\0&0&0&3\end{vmatrix},\qquad
+\begin{vmatrix}1&-1&2\\3&2&1\\0&1&4\end{vmatrix}.
+\]
+\item 计算：
+\begin{gather*}
+\text{(1)}\ \begin{vmatrix}1&1&1&1\\2&1&1&-3\\1&2&2&5\\4&3&2&1\end{vmatrix},\quad
+\text{(2)}\ \begin{vmatrix}1&1/2&1&1\\-1/3&1&2&1\\1/3&1&-1&1/2\\-1&1&0&1/2\end{vmatrix},\\
+\text{(3)}\ \begin{vmatrix}0&1&2&-1&4\\2&0&1&2&1\\-1&3&5&1&2\\3&3&1&2&1\\2&1&0&3&5\end{vmatrix},\\
+\text{(4)}\ \begin{vmatrix}1&1/2&0&1&-1\\2&0&-1&1&2\\3&2&1&1/2&0\\1&-1&0&1&2\\2&1&3&0&1/2\end{vmatrix}.
+\end{gather*}
+\item 计算下列 $n$ 级行列式：
+\begin{enumerate}
+\item 主对角元为 $x$，超对角元及左下角为 $y$，其余为零（$n\ge2$）；
+\item 元素为 $a_i-b_j$；
+\item 元素为 $x_j-m\delta_{ij}$；
+\item 对角元依次为 $1,2,\ldots,n$，非对角元均为2；
+\item 第一行为 $(1,2,\ldots,n)$；第 $i$ 行（$2\le i\le n$）仅第 $i-1$、$i$ 列非零，分别为 $i-1,1-i$。
+\end{enumerate}
+\item 证明以下公式。为避免零分母，第一、五小题以多项式形式表述，第三小题也含相等参数情形。
+\begin{enumerate}
+\item $\det\begin{pmatrix}a_0&\mathbf1^{\mathsf T}\\\mathbf1&\operatorname{diag}(a_1,\ldots,a_n)\end{pmatrix}
+=a_0\prod_i a_i-\sum_i\prod_{j\ne i}a_j$；
+\item
+\[
+\begin{vmatrix}x&0&\cdots&0&a_0\\-1&x&\cdots&0&a_1\\
+\vdots&\vdots&&\vdots&\vdots\\0&0&\cdots&x&a_{n-2}\\0&0&\cdots&-1&x+a_{n-1}\end{vmatrix}
+=x^n+\sum_{j=0}^{n-1}a_jx^j
+\]
+（次对角元为 $-1$，$n\ge2$）。
+\item 主对角元为 $\alpha+\beta$、上下次对角元分别为 $\alpha\beta,1$ 的三对角行列式等于 $\sum_{j=0}^n\alpha^{n-j}\beta^j$。当 $\alpha\ne\beta$ 时即 $(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$。
+\item 首个对角元为 $\cos\alpha$，其余对角元为 $2\cos\alpha$，上下次对角元均为1的三对角行列式等于 $\cos(n\alpha)$。
+\item $\det(\operatorname{diag}(a_1,\ldots,a_n)+\mathbf1\mathbf1^{\mathsf T})
+=\prod_i a_i+\sum_i\prod_{j\ne i}a_j$。
+\end{enumerate}
+\item 用克拉默法则求 $Ax=b$ 的解：
+\begin{gather*}
+\text{(1)}\ A=\begin{pmatrix}2&-1&3&2\\3&-3&3&2\\3&-1&-1&2\\3&-1&3&-1\end{pmatrix},
+\ b=\begin{pmatrix}6\\5\\3\\4\end{pmatrix};\\
+\text{(2)}\ A=\begin{pmatrix}1&2&3&-2\\2&-1&-2&-3\\3&2&-1&2\\2&-3&2&1\end{pmatrix},
+\ b=\begin{pmatrix}6\\8\\4\\-8\end{pmatrix};\\
+\text{(3)}\ A=\begin{pmatrix}1&2&-2&4&-1\\2&-1&3&-4&2\\3&1&-1&2&-1\\4&3&4&2&2\\1&-1&-1&2&-3\end{pmatrix},
+\ b=\begin{pmatrix}-1\\8\\3\\-2\\-3\end{pmatrix};\\
+\text{(4)}\ A=\begin{pmatrix}5&6&0&0&0\\1&5&6&0&0\\0&1&5&6&0\\0&0&1&5&6\\0&0&0&1&5\end{pmatrix},
+\ b=\begin{pmatrix}1\\0\\0\\0\\1\end{pmatrix}.
+\end{gather*}
+\item 设 $a_i$ 互异且 $a_i,b_i\in P$（$1\le i\le n$），用克拉默法则证明存在唯一的次数小于 $n$ 的多项式 $f\in P[x]$ 使 $f(a_i)=b_i$。
+\item 水银密度 $h=a_0+a_1t+a_2t^2+a_3t^3$，给定数据如下：
+\[
+\begin{array}{c|rrrr}
+t/{}^\circ\mathrm C&0&10&20&30\\\hline
+h&13.60&13.57&13.55&13.52
+\end{array}
+\]
+求 $t=15,40$ 时的模型密度，精确到小数点后两位。这里按题设拟合，并非现代物理数据。
+\end{enumerate}
+
+\section*{补充题}
+\addcontentsline{toc}{section}{补充题}
+\begin{enumerate}
+\item 求 $\sum_{\pi\in S_n}\det(a_{i,\pi(j)})_{i,j=1}^n$。
+\item 设 $A(t)$ 每个元素可微，证明
+$\frac{\mathrm d}{\mathrm dt}\det A(t)=\sum_{j=1}^n\det(A_{\cdot1},\ldots,A'_{\cdot j},\ldots,A_{\cdot n})$。
+\item 令 $\mathbf1$ 为全1列向量，$A_{ij}$ 为矩阵 $A=(a_{ij})$ 的代数余子式。证明
+\[
+\det(A+x\mathbf1\mathbf1^{\mathsf T})=\det A+x\sum_{i,j}A_{ij},
+\]
+并证明
+\[
+\sum_{i,j}A_{ij}=\det(C_1-C_2,\ldots,C_{n-1}-C_n,\mathbf1)
+\]
+（$C_i$ 为原矩阵第 $i$ 列）。
+\item 计算下列行列式：
+\begin{enumerate}
+\item 第 $i$ 行是 $(1,2,\ldots,n)$ 循环左移 $i-1$ 位所得；
+\item 第一行为 $(\lambda,\alpha,\ldots,\alpha)$，其余各行首列为 $b$，右下 $(n-1)$ 阶块对角元为 $\alpha$，其他元素为 $\beta$；
+\item 对角元为 $x$，上三角元为 $a$，下三角元为 $-a$；
+\item 对角元为 $x$，上三角元为 $y$，下三角元为 $z$；
+\item 行向量为 $(x_1^k,\ldots,x_n^k)$，指数 $k$ 依次为 $0,1,\ldots,n-2,n$（$n\ge2$）。
+\end{enumerate}
+\item 求 $f(x+1)-f(x)$，其中
+$f$ 为 $(n+1)$ 阶行列式：第 $i$ 行前 $n$ 个元素为 $\binom{i}{0},\ldots,\binom{i}{n-1}$，末列为 $x^i$（$1\le i\le n+1$，$k>i$ 时 $\binom{i}{k}=0$）。
+\item 电路网络题：$E$ 点接地，从 $X,Y,U,Z$ 各流入 $100\,\mathrm A$，利用 Kirchhoff 定律求四点电位。原图中的连接关系及电阻数值仅保存在 MD 外链图中，本稿未取得图像，不猜造数据，待核后补全。
+\end{enumerate}
+\noindent\textbf{校订说明.} 本章第1节二元方程组修正 OCR 加号；奇偶排列等数补 $n\ge2$；反对称对角元修正错误不等号；分块行列式的严重乱码证明改为排列证明；习题18的零分母公式改成无分母形式。补充题6图像待补，暂不计作完整题面。
+% 下一断点：1-200 分卷第4298行，第三章 线性方程组。
 
 \end{document}
