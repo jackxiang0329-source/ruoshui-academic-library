@@ -1,0 +1,558 @@
+\documentclass[UTF8,11pt,a4paper,openany,fontset=fandol]{ctexbook}
+\usepackage{amsmath,amssymb,mathtools,geometry,xcolor,hyperref}
+\geometry{margin=27mm}
+\hypersetup{hidelinks,unicode=true}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\entry}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\title{线性代数与矩阵论（第二版）}
+\author{原书：许以超}
+\date{校订学习稿}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter*{校订说明}
+源文件 401--600，第6574--7115行；本轮542源行，下一断点7116。习题1.2.13 原文残缺，明确标记待核。
+\chapter{多项式理论}
+\section{一元多项式的代数运算}
+
+为了书写简便起见, 我们先引进求和符号 $\sum$ 和求积符号 $\Pi$ .
+
+给定正整数 n 以及 n 个数 $a_{1}, a_{2}, \cdots, a_{n}$ . 由于数的加法适合交换律和结合律, 所以 n 个数 $a_{1}, a_{2}, \cdots, a_{n}$ 的连加可以记作
+
+\[
+a _ {1} + a _ {2} + \dots + a _ {n} = \sum_ {j = 1} ^ {n} a _ {j}.\tag{1.1.1}
+\]
+
+这个和式中的足码 j 取遍 $1, 2, \cdots, n$ . 即 j 只是表示求和是从 1 加到 n, 所以也可以用其他足码来代替. 例如, 易 j 为 k, 或易 j 为 $i_{j}$ , 其中 $i_{1}i_{2}\cdots i_{n}$ 是 $1, 2, \cdots, n$ 的排列, 即
+
+\[
+\sum_ {j = 1} ^ {n} a _ {j} = \sum_ {k = 1} ^ {n} a _ {k} = \sum_ {j = 1} ^ {n} a _ {i _ {j}}\tag{1.1.2}
+\]
+
+等. 由此可见, 不管和式的足码用什么符号, 重要的是它实际上表示了 $n$ 个数 $a_1, a_2, \cdots, a_n$ 的和.
+
+用归纳法思想, 我们也可以引进多重和号
+
+\[
+\sum_ {i _ {1} = 1} ^ {n _ {1}} \sum_ {i _ {2} = 1} ^ {n _ {2}} \dots \sum_ {i _ {m} = 1} ^ {n _ {m}} a _ {i _ {1} i _ {2} \dots i _ {m}}.\tag{1.1.3}
+\]
+
+为了说明问题, 先从二重和号入手. 给定正整数 $m$ 和 $n$ , 将 $mn$ 个数 $a_{jk}, 1 \leqslant j \leqslant m$ ,
+
+$1 \leqslant k \leqslant n$ 排成如下矩形表:
+
+\[
+\begin{array}{c c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1, n - 1} & a _ {1 n} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2, n - 1} & a _ {2 n} \\ \vdots & \vdots & & \vdots & \vdots \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m, n - 1} & a _ {m n} \end{array}\tag{1.1.4}
+\]
+
+其中横排为行, 第 $i$ 行依次为 $a_{i1}$、$a_{i2}$、$\dots$、$a_{in}$；第 $j$ 列依次为 $a_{1j}$、$a_{2j}$、$\dots$、$a_{mj}$。 所以有 $m$ 个行, $n$ 个列. 第 $i$ 行, 第 $j$ 列的交叉元素为 $a_{ij}$ , 前指标表示行, 后指标表示列. 将这些数全部加起来, 总和记作 $S$ . 由于加法有交换律和结合律, 所以可以不计先后和次序地相加. 下面利用不同的求和方法具体地将总和 $S$ 表达出来. 例如, 先按行将 $n$ 个数加起来, 它们分别为 $\sum_{k=1}^{n} a_{ik}, 1 \leqslant i \leqslant m$ . 再将这 $m$ 个数加起来, 所以有
+
+\[
+\begin{array}{l} S = (a _ {1 1} + a _ {1 2} + \dots + a _ {1 n}) + \dots + (a _ {m 1} + a _ {m 2} + \dots + a _ {m n}) \\ = \sum_ {k = 1} ^ {n} a _ {1 k} + \dots + \sum_ {k = 1} ^ {n} a _ {m k} = \sum_ {j = 1} ^ {m} \left(\sum_ {k = 1} ^ {n} a _ {j k}\right). \end{array}
+\]
+
+也可以先按列将 $m$ 个数加起来, 它们分别为 $\sum_{i=1}^{m} a_{ik}, 1 \leqslant k \leqslant n$ . 再将这 $n$ 个数加起来, 所以有
+
+\[
+\begin{array}{l} S = (a _ {1 1} + a _ {2 1} + \dots + a _ {m 1}) + \dots + (a _ {1 n} + a _ {2 n} + \dots + a _ {m n}) \\ = \sum_ {j = 1} ^ {m} a _ {j 1} + \dots + \sum_ {j = 1} ^ {m} a _ {j n} = \sum_ {k = 1} ^ {n} \left(\sum_ {j = 1} ^ {m} a _ {j k}\right). \end{array}
+\]
+
+最后, 也可以按对角线将数加起来, 它们分别为 $a_{11}, a_{12} + a_{21}, a_{13} + a_{22} + a_{31}, a_{14} + a_{23} + a_{32} + a_{41}, \cdots$ . 由相加的规律可以看出, 上面每个数 $a_{ij}$ 的足码的和 $i + j$ 分别为定值 $1 + 1 = 2, 1 + 2 = 2 + 1 = 3, 1 + 3 = 2 + 2 = 3 + 1 = 4, 1 + 4 = 2 + 3 = 3 + 2 = 4 + 1$ . 所以总和 $S$ 为
+
+\[
+\begin{array}{l} S = a _ {1 1} + (a _ {1 2} + a _ {2 1}) + (a _ {1 3} + a _ {2 2} + a _ {3 1}) + (a _ {1 4} + a _ {2 3} + a _ {3 2} + a _ {4 1}) + \dots \\ = \sum_ {i + j = 2} a _ {i j} + \sum_ {i + j = 3} a _ {i j} + \sum_ {i + j = 4} a _ {i j} + \sum_ {i + j = 5} a _ {i j} + \dots , \end{array}
+\]
+
+其中足码 $i, j$ 有如下限制：
+
+\[
+1 \leqslant i \leqslant m, \quad 1 \leqslant j \leqslant n.\tag{1.1.5}
+\]
+
+所以, 利用同一对角线上两实数的双足码的和相等可知, 总和
+
+\[
+S = \sum_ {k = 2} ^ {m + n} \Big (\sum_ {i + j = k} a _ {i j} \Big).
+\]
+
+到现在为止, 我们给出了总和 $S$ 的三种表达式, 这时括号被省略掉了. 即
+
+\[
+S = \sum_ {i = 1} ^ {m} \sum_ {j = 1} ^ {n} a _ {i j} = \sum_ {j = 1} ^ {n} \sum_ {i = 1} ^ {m} a _ {i j} = \sum_ {k = 2} ^ {m + n} \sum_ {i + j = k} a _ {i j},\tag{1.1.6}
+\]
+
+其中第三个和式中指标适合式 (1.1.5). 当然, 我们还可以按照其他的求和规则, 将 $S$ 写成各种形式的二重和式. 不过上面三种求和法是最常用的.
+
+由上一等式还给出了和号交换的规则, 即有
+
+\[
+S = \sum_ {j = 1} ^ {m} \sum_ {k = 1} ^ {n} a _ {j k} = \sum_ {k = 1} ^ {n} \sum_ {j = 1} ^ {m} a _ {j k}.\tag{1.1.7}
+\]
+
+特别, 当 $m = n$ 时可知: 这一个二重和号可以写成一个统一的形式, 即写成
+
+\[
+S = \sum_ {j, k = 1} ^ {n} a _ {j k}.\tag{1.1.8}
+\]
+
+和上面一样, 我们可以用归纳法引进多重和号. 要注意的是, 应该从求和规则出发来了解二重和号. 例如 $\sum_{j=1}^{m} \sum_{k=1}^{n} a_{jk}$ 就是先将里面和号 $\sum_{k=1}^{n} a_{jk}$ 看作一个确定的实数, 按照外面的和号 $\sum_{j=1}^{m}$ 排成单项, 再将每一项 $\sum_{k=1}^{n} a_{jk}$ 排成单项, 这样就将全部 $a_{jk}$ 排成了单项. 利用这一原则, 不难定义 $p$ 重和号了. 例如, 给定 $n_1 n_2 \cdots n_p$ 个实数 $a_{i_1 i_2 \cdots i_p}, 1 \leqslant i_j \leqslant n_j, 1 \leqslant j \leqslant p$ . 记这 $n_1 n_2 \cdots n_p$ 个实数的总和为 $S$ , 则 $S$ 可以记成 $p$ 重和式
+
+\[
+S = \sum_ {i _ {1} = 1} ^ {n _ {1}} \sum_ {i _ {2} = 1} ^ {n _ {2}} \dots \sum_ {i _ {p} = 1} ^ {n _ {p}} a _ {i _ {1} i _ {2} \dots i _ {p}}.\tag{1.1.9}
+\]
+
+它按照关系
+
+\[
+\sum_ {i _ {1} = 1} ^ {n _ {1}} \sum_ {i _ {2} = 1} ^ {n _ {2}} \dots \sum_ {i _ {p} = 1} ^ {n _ {p}} a _ {i _ {1} i _ {2} \dots i _ {p}} = \sum_ {i _ {2} = 1} ^ {n _ {2}} \dots \sum_ {i _ {p} = 1} ^ {n _ {p}} a _ {1 i _ {2} \dots i _ {p}} + \dots + \sum_ {i _ {2} = 1} ^ {n _ {2}} \dots \sum_ {i _ {p} = 1} ^ {n _ {p}} a _ {n _ {1} i _ {2} \dots i _ {p}}\tag{1.1.10}
+\]
+
+来定义. 由于二重和号可以交换次序, 所以 p 重和号也可以交换次序. 即对 $1, 2, \cdots, p$ 的任一排列 $k_{1}k_{2}\cdots k_{p}$ , 则
+
+\[
+\sum_ {i _ {1} = 1} ^ {n _ {1}} \sum_ {i _ {2} = 1} ^ {n _ {2}} \dots \sum_ {i _ {p} = 1} ^ {n _ {p}} a _ {i _ {1} i _ {2} \dots i _ {p}} = \sum_ {i _ {k _ {1}} = 1} ^ {n _ {k _ {1}}} \sum_ {i _ {k _ {2}} = 1} ^ {n _ {k _ {2}}} \dots \sum_ {i _ {k _ {p}} = 1} ^ {n _ {k _ {p}}} a _ {i _ {k _ {1}} i _ {k _ {2}} \dots i _ {k _ {p}}}.\tag{1.1.11}
+\]
+
+特别, 当 $n_{1}=n_{2}=\cdots=n_{p}=n$ 时, 由和号的交换性可知, p 重和号可以写成一个统一的形式, 即写成
+
+\[
+\sum_ {i _ {1}, i _ {2}, \dots , i _ {p} = 1} ^ {n} a _ {i _ {1} i _ {2} \dots i _ {p}}.\tag{1.1.12}
+\]
+
+给定正整数 n 以及 n 个数 $a_{1}, a_{2}, \cdots, a_{n}$ . 由于数的乘法也适合交换律和结合律. 所以 n 个数的连乘 $a_{1}, a_{2}, \cdots, a_{n}$ 也可以简单地记作
+
+\[
+a _ {1} a _ {2} \dots a _ {n} = \prod_ {j = 1} ^ {n} a _ {j}.\tag{1.1.13}
+\]
+
+这里足码的意义对求和符号 $\sum$ 和求积符号 $\Pi$ 是一样的.
+
+和上面一样, 可以引进二重乘积, 我们有
+
+\[
+\prod_ {j = 1} ^ {m} \prod_ {k = 1} ^ {n} a _ {j k} = \prod_ {k = 1} ^ {n} \prod_ {j = 1} ^ {m} a _ {j k} = \prod_ {i = 2} ^ {m + n} \prod_ {j + k = i} a _ {j k}.\tag{1.1.14}
+\]
+
+当 $m = n$ 时, 我们有
+
+\[
+\prod_ {j = 1} ^ {n} \prod_ {k = 1} ^ {n} a _ {j k} = \prod_ {k = 1} ^ {n} \prod_ {j = 1} ^ {n} a _ {j k} = \prod_ {j, k = 1} ^ {n} a _ {j k}.\tag{1.1.15}
+\]
+
+同样可以用归纳法来定义多重乘积
+
+\[
+\prod_ {i _ {1} = 1} ^ {n _ {1}} \prod_ {i _ {2} = 1} ^ {n _ {2}} \dots \prod_ {i _ {p} = 1} ^ {n _ {p}} a _ {i _ {1} i _ {2} \dots i _ {p}} = \prod_ {i _ {1} = 1} ^ {n _ {1}} \Big (\prod_ {i _ {2} = 1} ^ {n _ {2}} \dots \prod_ {i _ {p} = 1} ^ {n _ {p}} a _ {i _ {1} i _ {2} \dots i _ {p}} \Big).\tag{1.1.16}
+\]
+
+符号 $\Pi$ 和符号 $\sum$ 的性质完全相同, 在此就不再仔细讨论了.
+
+现在开始讨论一元多项式. 本书只在复数域 $\mathbb{C}$ , 或实数域 $\mathbb{R}$ , 或有理数域 $\mathbb{Q}$ , 或整数环 $\mathbb{Z}$ 的范围内进行讨论, 这里 $\mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$ . 为方便起见, 我们记 $\mathbb{F}$ 为 $\mathbb{C}$ , 或 $\mathbb{R}$ , 或 $\mathbb{Q}$ 之一, 称 $\mathbb{F}$ 为域, 而 $\mathbb{Z}$ 不改变符号. 即
+
+\[
+\mathbb {F} = \mathbb {C}, \quad \text {或} \quad \mathbb {F} = \mathbb {R}, \quad \text {或} \quad \mathbb {F} = \mathbb {Q}.
+\]
+
+\entry{定义1.1.1}给定域 F 或整数环 Z. 给定非负整数 $m$ 及 $m+1$ 个系数 $a_{0}, a_{1}, \cdots, a_{m}$，它们均属于 $F$ 或 $\mathbb{Z}$. 记 x 为未知数, 或称为自变量, 或称为不定元, 则代数式
+
+\[
+f = f (x) = a _ {m} x ^ {m} + a _ {m - 1} x ^ {m - 1} + \dots + a _ {1} x + a _ {0} = \sum_ {j = 0} ^ {m} a _ {j} x ^ {j}\tag{1.1.17}
+\]
+
+称为一元多项式, 或称为多项式. $a_{m}, a_{m-1}, \cdots, a_{0}$ 称为多项式的系数. 多项式 $f(x)$ 称为零多项式, 如果 $a_{m} = a_{m-1} = \cdots = a_{0} = 0$ ; 称为非零多项式, 如果 $a_{m}, a_{m-1}, \cdots, a_{0}$ 不全为零. 域 F 上多项式全体构成集合 F[x], 称为域 F 上多项式环; 整数环 Z 上多项式全体构成集合 Z[x], 称为整数环 Z 上多项式环.
+
+任给非零多项式 $f(x)=\sum_{j=0}^{m}a_{j}x^{j}$ . 由 $a_{m}, a_{m-1}, \cdots, a_{0}$ 不全为零, 对系数从左向右看, 总有第一个不等于零的数 $a_{n}$ , 而 $a_{m}=\cdots=a_{n+1}=0$ . 我们约定 $0 \cdot x^{i}=0$ ,$i=0,1,\cdots$ . 所以 $f(x)=\sum_{j=0}^{n}a_{j}x^{j}, a_{n}\neq0$ 。我们称 $a_{n}$ 为非零多项式 $f(x)$ 的首项系数， $a_{0}$ 为常数项， $a_{j}$ 为 $x^{j}$ 的系数， $0\leqslant j\leqslant n$ 。非负整数 n 称为非零多项式 $f(x)$ 的多项式的次数，记作 $\deg(f(x))$ 。它是一个有限数。我们约定零多项式的首项系数 $a_{0}$ 为零，次数为 $-\infty$ 。零次多项式 $f(x)=a_{0}$ 的首项系数 $a_{0}$ 不为零。即零次多项式为非零常数。
+
+\entry{定义1.1.2}当域 $\mathbb{F} = \mathbb{C}$ 时, 即 $f(x)$ 为复数域上的多项式时, $f(x)$ 称为复多项式; 当域 $\mathbb{F} = \mathbb{R}$ 时, 即 $f(x)$ 为实数域上的多项式时, $f(x)$ 称为实多项式; 当域 $\mathbb{F} = \mathbb{Q}$ 时, 即 $f(x)$ 为有理数域上的多项式时, $f(x)$ 称为有理系数多项式; 又整数环 $\mathbb{Z}$ 上的多项式称为整系数多项式.
+
+域 $\mathbb{F}$ 或整数环 $\mathbb{Z}$ 上两个多项式
+
+\[
+\begin{array}{l} f (x) = a _ {n} x ^ {n} + a _ {n - 1} x ^ {n - 1} + \dots + a _ {1} x + a _ {0}, \quad a _ {n} \neq 0, \\ g (x) = b _ {m} x ^ {m} + b _ {m - 1} x ^ {m - 1} + \dots + b _ {1} x + b _ {0}, \quad b _ {m} \neq 0 \end{array}\tag{1.1.18}
+\]
+
+称为相等, 记作 $f(x) = g(x)$ , 如果 $m = n$ , 而且所有同类项系数相等, 即
+
+\[
+a _ {j} = b _ {j}, \quad 0 \leqslant j \leqslant n.\tag{1.1.19}
+\]
+
+下面在域 $\mathbb{F}$ 或整数环 $\mathbb{Z}$ 上多项式之间引进代数运算：
+
+\subsection*{I 加法和减法.}
+
+给定域 $\mathbb{F}$ 或整数环 $\mathbb{Z}$ 上多项式
+
+\[
+f (x) = \sum_ {j = 0} ^ {n} a _ {j} x ^ {j}, \quad g (x) = \sum_ {j = 0} ^ {n} b _ {j} x ^ {j},
+\]
+
+这里不要求 $a_{n} \neq 0$ 和 $b_{n} \neq 0$ , 则 $f(x)$ 和 $g(x)$ 的和定义为
+
+\[
+f (x) + g (x) = \sum_ {j = 0} ^ {n} a _ {j} x ^ {j} + \sum_ {j = 0} ^ {n} b _ {j} x ^ {j} = \sum_ {j = 0} ^ {n} \left(a _ {j} + b _ {j}\right) x ^ {j}.\tag{1.1.20}
+\]
+
+由定义可知加法有下面重要性质
+
+(1) 加法结合律:
+
+\[
+(f (x) + g (x)) + h (x) = f (x) + (g (x) + h (x));
+\]
+
+(2) 加法交换律:
+
+\[
+f (x) + g (x) = g (x) + f (x);
+\]
+
+(3) 零多项式 0 有性质: 对任一多项式 $f(x)$ ,
+
+\[
+f (x) + 0 = 0 + f (x) = f (x);
+\]
+
+(4) 给定多项式 $f(x)=a_{n}x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0}$ ，定义多项式 $f(x)$ 的负多项式为
+
+\[
+- f (x) = (- a _ {n}) x ^ {n} + (- a _ {n - 1}) x ^ {n - 1} + \dots + (- a _ {0}),
+\]
+
+于是有
+
+\[
+f (x) + (- f (x)) = (- f (x)) + f (x) = 0.
+\]
+
+因此可以引进多项式的减法: 多项式 $f(x)$ 和 $g(x)$ 的差定义为
+
+\[
+f (x) - g (x) = f (x) + (- g (x)).\tag{1.1.21}
+\]
+
+\subsection*{II 乘法}
+
+给定域 $\mathbb{F}$ 或整数环 $\mathbb{Z}$ 上多项式
+
+\[
+f (x) = \sum_ {i = 0} ^ {n} a _ {i} x ^ {i}, \quad g (x) = \sum_ {j = 0} ^ {m} b _ {j} x ^ {j}, \quad a _ {n} b _ {m} \neq 0,
+\]
+
+则多项式 $f(x)$ 和 $g(x)$ 的乘积定义为
+
+\[
+f (x) g (x) = \left(\sum_ {j = 0} ^ {n} a _ {j} x ^ {j}\right) \left(\sum_ {k = 0} ^ {m} b _ {k} x ^ {k}\right) = \sum_ {j = 0} ^ {n} \sum_ {k = 0} ^ {m} a _ {j} b _ {k} x ^ {j + k} = \sum_ {i = 0} ^ {m + n} c _ {i} x ^ {i},\tag{1.1.22}
+\]
+
+其中
+
+\[
+c _ {i} = \sum_ {j + k = i} a _ {j} b _ {k}, \quad 0 \leqslant j \leqslant n, \quad 0 \leqslant k \leqslant m, \quad 0 \leqslant i \leqslant n + m.\tag{1.1.23}
+\]
+
+由乘法的定义可知, 多项式的乘法有下面重要性质:
+
+(1) 乘法结合律:
+
+\[
+(f (x) g (x)) h (x) = f (x) (g (x) h (x));
+\]
+
+(2) 乘法交换律:
+
+\[
+f (x) g (x) = g (x) f (x);
+\]
+
+(3) 零多项式 0 和零次多项式 1 有 $f(x) \cdot 0 = 0 \cdot f(x) = 0, f(x) \cdot 1 = 1 \cdot f(x) = f(x)$ ;
+
+(4) 设 $f(x) \neq 0$ , 则有乘法消去律: $f(x)g(x) = f(x)h(x)$ 当且仅当 $g(x) = h(x)$ ;
+
+(5) 多项式 $f(x)$ 和 $g(x)$ 有 $f(x)g(x) = 0$ 当且仅当 $f(x) = 0$ , 或 $g(x) = 0$ ;
+
+(6) 加乘分配律:
+
+\[
+f (x) (g (x) + h (x)) = f (x) g (x) + f (x) h (x).
+\]
+
+另外有下面次数关系.
+
+\entry{引理1.1.3}域 $\mathbb{F}$ 或整数环 $\mathbb{Z}$ 上多项式 $f(x)$ 和 $g(x)$ 有下面次数关系：
+
+\[
+\deg (f (x) + g (x)) \leqslant \max (\deg (f (x)), \deg (g (x))),\tag{1.1.24}
+\]
+
+\[
+\deg (f (x) g (x)) = \deg (f (x)) + \deg (g (x)).\tag{1.1.25}
+\]
+
+这包括了多项式 $f(x)$ 或 $g(x)$ 为零多项式的情形, 这时 $\deg(0) = -\infty$ .
+
+证 由多项式的加法定义，(1.1.24) 立即成立。
+
+由多项式的乘法定义可知: 设 $\deg(f(x)) = n, \deg(g(x)) = m,$ 则
+
+\[
+f (x) = a _ {n} x ^ {n} + \dots + a _ {0}, \quad g (x) = b _ {m} x ^ {m} + \dots + b _ {0},
+\]
+
+其中 $a_{n}b_{m}\neq 0$ .而乘积
+
+\[
+f (x) g (x) = \left(a _ {n} x ^ {n} + \dots + a _ {0}\right) \left(b _ {m} x ^ {m} + \dots + b _ {0}\right) = a _ {n} b _ {m} x ^ {n + m} + \dots + a _ {0} b _ {0}.
+\]
+
+所以乘积 $f(x)g(x)$ 的首项为 $a_{n}b_{m}x^{n+m}$，首项系数 $a_{n}b_{m} \neq 0$ , 常数项为 $a_{0}b_{0}$ . 因此 $f(x)g(x)$ 的次数为 $n + m$ . 所以有 $\deg(f(x)g(x)) = n + m = \deg(f(x)) + \deg(g(x))$ . 这包括了多项式 $f(x)$ 或 $g(x)$ 为零多项式的情形, 这时 $\deg(0) = -\infty$ .
+
+由上面性质可知, 多项式的加、减、乘和整数的加、减、乘有完全相同的性质, 而且它们都不能随便作除法. 因此研究可除性, 是多项式理论的重要组成部分.
+
+\subsection*{习题 1.1}
+
+\entry{1.1.1}试证: 域 $\mathbb{F}$ 和环 $\mathbb{Z}$ 上多项式的乘法结合律和乘法消去律成立.
+
+\section{一元多项式的可除性理论}
+
+在这一节讨论域 $\mathbb{F}$ ( $\mathbb{F}$ 为 $\mathbb{C}, \mathbb{R}, \mathbb{Q}$ 之一) 上多项式全体构成的域 $\mathbb{F}$ 上多项式环 $\mathbb{F}[x]$ . 关于整数环上多项式环 $\mathbb{Z}[x]$ , 将在 §1.4 中讨论.
+
+\entry{定理1.2.1}(除法公式) 设 $g(x)$ 为域 F 上的非零多项式. 对任一多项式 $f(x)$ ，则唯一存在域 F 上两多项式 $q(x)$ 和 $r(x)$ ，使得
+
+\[
+f (x) = q (x) g (x) + r (x),\tag{1.2.1}
+\]
+
+其中 $r(x) = 0$ ，或者 $r(x)\neq 0$ ，且
+
+\[
+\deg (r (x)) <   \deg (g (x)).\tag{1.2.2}
+\]
+
+$q(x)$ 称为商式, $r(x)$ 称为余式. 式 (1.2.1) 蕴含以下同余关系；反之若另有余式次数限制，则由唯一性可恢复余式：
+
+\[
+f (x) \equiv r (x) \pmod {g (x)}.\tag{1.2.3}
+\]
+
+证 先证存在性. 设 $f(x) = 0$ , 则取 $q(x) = r(x) = 0$ 就行了. 设 $f(x) \neq 0$ , $\deg(g(x)) > \deg(f(x))$ , 则取 $q(x) = 0$ , $r(x) = f(x)$ 就行了. 设 $f(x) \neq 0$ , $\deg(g(x)) \leqslant$ 
+
+\[
+\deg (f (x)). \text {记} f (x) = a _ {n} x ^ {n} + a _ {n - 1} x ^ {n - 1} + \dots + a _ {0}, g (x) = b _ {m} x ^ {m} + b _ {m - 1} x ^ {m - 1} + \dots + b _ {0},
+\]
+
+其中 $a_{n}b_{m}\neq 0$ ，又 $n\geqslant m$ .则多项式
+
+\[
+f _ {1} (x) = f (x) - a _ {n} b _ {m} ^ {- 1} x ^ {n - m} g (x)
+\]
+
+的次数小于或等于 $n - 1$ . 由归纳法假设, 便证明了存在多项式 $q_{1}(x), r(x)$ , 使得
+
+\[
+f _ {1} (x) = q _ {1} (x) g (x) + r (x),
+\]
+
+其中 $r(x) = 0$ ，或 $r(x)\neq 0,\deg (r(x)) <   \deg (g(x))$ 因此，
+
+\[
+f (x) = a _ {n} b _ {m} ^ {- 1} x ^ {n - m} g (x) + f _ {1} (x) = (a _ {n} b _ {m} ^ {- 1} x ^ {n - m} + q _ {1} (x)) g (x) + r (x).
+\]
+
+取 $q(x) = a_{n}b_{m}^{-1}x^{n - m} + q_{1}(x)$ 便证明了分解的存在性.
+
+下面证唯一性. 今若 $f(x)$ 有两种分解
+
+\[
+f (x) = q (x) g (x) + r (x) = q _ {0} (x) g (x) + r _ {0} (x),
+\]
+
+其中 $r(x) = 0$ 或者 $\deg (r(x)) <   \deg (g(x))$ ，又 $r_0(x) = 0$ 或者 $\deg (r_0(x)) <   \deg (g(x))$ 所以
+
+\[
+r (x) - r _ {0} (x) = \left(q _ {0} (x) - q (x)\right) g (x).
+\]
+
+设 $q_0(x) = q(x)$ ，则 $r_0(x) = r(x)$ ；设 $q_0(x) \neq q(x)$ ，则 $q_0(x) - q(x) \neq 0$ ，因此有 $r_0(x) \neq r(x)$ ，且
+
+\[
+\deg (g (x)) > \deg (r (x) - r _ {0} (x)) = \deg (q _ {0} (x) - q (x)) + \deg (g (x)) \geqslant \deg (g (x)).
+\]
+
+所以导出矛盾. 因此证明了 $r_0(x) = r(x), q_0(x) = q(x)$ .
+
+\entry{定义1.2.2}设 $f(x)$ 和 $g(x)$ 为域 $\mathbb{F}$ 上两多项式, 其中 $g(x) \neq 0$ . 如果存在域 $\mathbb{F}$ 上多项式 $q(x)$ , 使得
+
+\[
+f (x) = q (x) g (x),\tag{1.2.4}
+\]
+
+则 $g(x)$ 称为 $f(x)$ 的因式, $f(x)$ 称为 $g(x)$ 的倍式. 又称 $g(x)$ 除得尽 $f(x)$ , 记作 $g(x) \mid f(x)$ . 否则称 $g(x)$ 除不尽 $f(x)$ , 记作 $g(x) \nmid f(x)$ .
+
+由定义可知, 任取域 $\mathbb{F}$ 上多项式 $g(x) \neq 0$ , 则 $g(x) \mid 0$ .
+
+\entry{引理1.2.3}设 $f(x), f_1(x), f_2(x), g(x), h(x), h_1(x), h_2(x)$ 为域 $\mathbb{F}$ 上的多项式，则除得尽关系有下面性质：
+
+(1) 设 $g(x)h(x) \neq 0$ , 且 $h(x) \mid g(x), g(x) \mid f(x)$ , 则有 $h(x) \mid f(x)$ ;
+
+(2) 设 $g(x) \neq 0$ , 且 $g(x) \mid f_1(x)$ , $g(x) \mid f_2(x)$ , 则对任意多项式 $h_1(x)$ , $h_2(x)$ 有 $g(x) \mid (h_1(x)f_1(x) + h_2(x)f_2(x))$ ;
+
+(3) 设 $f(x)g(x) \neq 0$ , 且 $f(x) \mid g(x)$ , $g(x) \mid f(x)$ , 则存在非零常数 $c \in \mathbb{F}$ , 使得 $g(x) = cf(x)$ . 这时称非零多项式 $f(x)$ 和 $g(x)$ 相伴;
+
+(4) 设 $f(x) \neq 0, \lambda, \mu$ 为域 $\mathbb{F}$ 中非零常数, 则 $f(x)$ 有因式 $\lambda$ 和 $\mu f(x)$ .
+
+证 由除得尽的定义可证 (1), (2), (4) 成立. 下面来证 (3) 成立.
+
+因为 $f(x)g(x)\neq 0$ ，且 $g(x)\mid f(x),f(x)\mid g(x)$ ，所以存在多项式 $q(x)$ 及 $q_{1}(x)$ ，使得 $f(x) = q(x)g(x),g(x) = q_1(x)f(x)$ .消去 $g(x)$ ，有 $f(x) = q(x)q_{1}(x)f(x)$ .由消去律有 $q(x)q_{1}(x) = 1$ .由次数公式有 $\deg (q(x)) + \deg (q_1(x)) = 0$ .由于次数为非负整数，所以 $\deg (q(x)) = \deg (q_1(x)) = 0,$ 即 $q_{1}(x)$ 和 $q(x)$ 为域 $\mathbb{F}$ 中非零常数.记 $q_{1}(x) = c,$ 有 $g(x) = cf(x).$ 
+
+为了给出域 $\mathbb{F}$ 上多项式的可除性理论, 最重要的是引进和计算两个不全为零的多项式的最高公因式.
+
+\entry{定义1.2.4}(1) 给定域 F 上的多项式 $f_{1}(x)$ 和 $f_{2}(x)$ ，如果域 F 上的非零多项式 $g(x)$ 是 $f_{1}(x)$ 及 $f_{2}(x)$ 的因式，则 $g(x)$ 称为 $f_{1}(x)$ 和 $f_{2}(x)$ 的公因式.
+
+(2) 域 $\mathbb{F}$ 上的多项式 $f_{1}(x)$ 和 $f_{2}(x)$ 的公因式 $d(x)$ 称为最高公因式, 如果 $f_{1}(x)$ 和 $f_{2}(x)$ 的任一公因式都是 $d(x)$ 的因式. 首项系数为 1 的最高公因式记作 $(f_{1}(x), f_{2}(x))$ , 或 $g.c.d.(f_{1}(x), f_{2}(x))$ .
+
+由最高公因式的定义可知, 设 $f_{1}(x)$ 是域 $\mathbb{F}$ 上的非零多项式, 且首项系数为 1, 则 $(f_{1}(x),0)=f_{1}(x);(f_{1}(x),c)=1,\forall c\in\mathbb{F}^{*}=\mathbb{F}-\{0\}$ .
+
+\entry{引理1.2.5}给定域 $\mathbb{F}$ 上不全为零的多项式 $f_{1}(x)$ 和 $f_{2}(x)$ . 如果 $f_{1}(x)$ 和 $f_{2}(x)$ 的最高公因式存在, 则必唯一, 且有 $(f_{1}(x), f_{2}(x)) = (f_{2}(x), f_{1}(x))$ .
+
+证 由最高公因式的定义以及引理1.2.3的(4)立即可知.
+
+\entry{定理1.2.6}给定域 $\mathbb{F}$ 上不全为零的多项式 $f_{1}(x)$ 和 $f_{2}(x)$ , 则唯一存在 $f_{1}(x)$ 和 $f_{2}(x)$ 的最高公因式 $(f_{1}(x), f_{2}(x))$ .
+
+证 由引理1.2.5, 下面只需证明存在性. 为此, 引进辗转相除法如下: 为方便起见, 无妨设 $f_{2}(x) \neq 0$ . 若 $f_2\mid f_1$，直接将 $f_2$ 首一化即可；否则有
+
+\[
+\begin{array}{c} f _ {1} (x) = q _ {1} (x) f _ {2} (x) + r _ {1} (x), \\ f _ {2} (x) = q _ {2} (x) r _ {1} (x) + r _ {2} (x), \\ r _ {1} (x) = q _ {3} (x) r _ {2} (x) + r _ {3} (x), \\ \vdots \\ r _ {t} (x) = q _ {t + 2} (x) r _ {t + 1} (x) + r _ {t + 2} (x), \end{array}
+\]
+
+其中 $r_{1}(x)$ , $r_{2}(x)$ , $\cdots$ , $r_{t}(x)$ , $\cdots$ 为非零多项式, 又
+
+\[
+\deg \left(f _ {2} (x)\right) > \deg \left(r _ {1} (x)\right) > \deg \left(r _ {2} (x)\right) > \dots > \deg \left(r _ {t} (x)\right) > \dots .
+\]
+
+但是 $\deg (f_2(x))$ 为有限数, 所以存在正整数 $s$ , 使得下面辗转相除算式成立:
+
+\[
+\begin{array}{c} f _ {1} (x) = q _ {1} (x) f _ {2} (x) + r _ {1} (x), \\ f _ {2} (x) = q _ {2} (x) r _ {1} (x) + r _ {2} (x), \\ r _ {1} (x) = q _ {3} (x) r _ {2} (x) + r _ {3} (x), \\ \vdots \\ r _ {s - 2} (x) = q _ {s} (x) r _ {s - 1} (x) + r _ {s} (x), \\ r _ {s - 1} (x) = q _ {s + 1} (x) r _ {s} (x), \end{array}\tag{1.2.5}
+\]
+
+其中 $r_{1}(x)$ , $r_{2}(x)$ , $\cdots$ , $r_{s}(x)$ 为非零多项式, 又
+
+\[
+\deg \left(f _ {2} (x)\right) > \deg \left(r _ {1} (x)\right) > \deg \left(r _ {2} (x)\right) > \dots > \deg \left(r _ {s} (x)\right) \geqslant 0.\tag{1.2.6}
+\]
+
+记 $r_{s}(x)$ 的首项系数为 $a \neq 0$ ，则有 $(f_{1}(x), f_{2}(x)) = a^{-1}r_{s}(x)$ 。事实上，从上面辗转相除的算式可以看出，对 $f_{1}(x)$ ， $f_{2}(x)$ 的任一公因式 $h(x)$ ，由上往下看，便证明了 $h(x) \mid r_{s}(x)$ 。再由下往上看，可知 $r_{s}(x) \mid r_{s-1}(x)$ ， $\cdots$ ， $r_{s}(x) \mid r_{1}(x)$ ， $r_{s}(x) \mid f_{2}(x)$ ， $r_{s}(x) \mid f_{1}(x)$ ，即 $r_{s}(x)$ 为 $f_{1}(x)$ 和 $f_{2}(x)$ 的公因式。由最高公因式的定义可知定理成立。
+
+辗转相除法还可以导出下面重要性质.
+
+\entry{定理1.2.7}给定域 $\mathbb{F}$ 上两个不全为零的多项式 $f_{1}(x)$ 和 $f_{2}(x)$ , 则存在域 $\mathbb{F}$ 上的多项式 $u(x)$ 及 $v(x)$ , 使得
+
+\[
+u (x) f _ {1} (x) + v (x) f _ {2} (x) = \left(f _ {1} (x), f _ {2} (x)\right).\tag{1.2.7}
+\]
+
+证 若一个多项式为零或 $f_2\mid f_1$（$f_2\ne0$），直接由首一化得到所需表示。其余情况，由定理 1.2.6 可知 $(f_{1}(x), f_{2}(x)) = a^{-1} r_{s}(x)$。 在辗转相除公式中, 从上往下依次消去 $r_{1}(x), r_{2}(x), \cdots, r_{s-1}(x)$ , 便证明了定理. □
+
+\entry{定义1.2.8}(1) 给定域 F 上 m 个不全为零的多项式 $f_{1}(x), \cdots, f_{m}(x)$ ，域 F 上的非零多项式 $d(x)$ 称为多项式 $f_{1}(x), \cdots, f_{m}(x)$ 的公因式，如果 $d(x) \mid f_{1}(x), \cdots, d(x) \mid f_{m}(x)$ ;
+
+(2) 域 F 上的非零多项式 $d(x)$ 称为多项式 $f_{1}(x), \cdots, f_{m}(x)$ 的最高公因式, 如果 $d(x)$ 是多项式 $f_{1}(x), \cdots, f_{m}(x)$ 的公因式, 而且任一多项式 $f_{1}(x), \cdots, f_{m}(x)$ 的公因式 $d_{0}(x)$ , 有 $d_{0}(x) \mid d(x)$ . 多项式 $f_{1}(x), \cdots, f_{m}(x)$ 首项系数为 1 的最高公因式记作 $(f_{1}(x), \cdots, f_{m}(x))$ , 或记作 g.c.d. $(f_{1}(x), \cdots, f_{m}(x))$ .
+
+\entry{定理1.2.9}给定域 F 上 m 个不全为零的多项式 $f_{1}(x), \cdots, f_{m}(x)$ ，则它们的
+
+首项系数为 1 的最高公因式唯一存在, 且有
+
+\[
+(f _ {1} (x), \dots , f _ {m} (x)) = (\dots ((f _ {1} (x), f _ {2} (x)), f _ {3} (x)), \dots , f _ {m} (x)).\tag{1.2.8}
+\]
+
+证 先约定递推中的 $(0,0)=0$（仅为记号，不称其为首一公因式）；或者先将一个非零多项式移至首位。然后用归纳法及最高公因式的定义得到结论。
+
+由定理1.2.7和1.2.9及归纳法立即有
+
+\entry{定理1.2.10}给定域 F 上 m 个不全为零的多项式 $f_{1}(x)$ , $f_{2}(x)$ , $\cdots$ , $f_{m}(x)$ ，则存在多项式 $u_{1}(x)$ , $u_{2}(x)$ , $\cdots$ , $u_{m}(x)$ ，使得
+
+\[
+u _ {1} (x) f _ {1} (x) + u _ {2} (x) f _ {2} (x) + \dots + u _ {m} (x) f _ {m} (x) = \left(f _ {1} (x), f _ {2} (x), \dots , f _ {m} (x)\right).\tag{1.2.9}
+\]
+
+\subsection*{习题 1.2}
+
+\entry{1.2.1}试求下列各组复多项式的最高公因式:
+
+(1) $x^{3} + (2 + i)x^{2} + (3 + 2i)x + 6,\quad x^{5} + ix^{4} + 10x^{3} + 28x + 21i;$ 
+
+(2) $x^{6} + 2x^{4} - 4x^{3} - 3x^{2} + 8x - 5,\quad x^{5} + x^{2} - x + 1.$ 
+
+\entry{1.2.2}试利用辗转相除法, 求有理系数多项式 $u(x)$ 和 $v(x)$ , 使得 $u(x)f(x) + v(x)g(x) = (f(x), g(x))$ , 其中
+
+\[
+f (x) = 3 x ^ {3} - 2 x ^ {2} + x + 2, \quad g (x) = x ^ {2} - x + 1; \tag {1}
+\]
+
+(2) $f(x) = x^{4} + 2x^{3} - x^{2} - 4x - 2,\quad g(x) = x^{4} + x^{3} - x^{2} - 2x - 2.$ 
+
+\entry{1.2.3}试求域 $\mathbb{F}$ 上一个次数最低的多项式, 使得它被 $x^4 - 2x^3 - 2x^2 + 10x - 7$ 除后, 余式为 $x^2 + x + 1$ ; 被 $x^4 - 2x^3 - 3x^2 + 13x - 10$ 除后余式为 $2x^2 - 3$ .
+
+\entry{1.2.4}试求域 $\mathbb{F}$ 上七次项式 $f(x)$ , 使得 $(x - 1)^4 \mid (f(x) + 1), (x + 1)^4 \mid (f(x) - 1)$ .
+
+\entry{1.2.5}试求域 $\mathbb{F}$ 上适合条件 $(x^{2} + 1) \mid f(x), (x^{3} + x^{2} + 1) \mid (f(x) + 1)$ 的次数最低的多项式 $f(x)$ .
+
+\entry{1.2.6}求正整数 $n$ , 使得
+
+(1) 域 F 上多项式 $1 + x + x^{2} + \cdots + x^{n-1}$ 除得尽多项式 $1 + x^{2} + \cdots + x^{2n-2}$ ;
+
+(2) 域 F 上多项式 $1 + x + x^{2} + \cdots + x^{n-1}$ 除得尽多项式 $1 + x + x^{2} + \cdots + x^{2n-1}$ .
+
+\entry{1.2.7}给定域 $\mathbb{F}$ 上两个不全为零的多项式 $f(x)$ 和 $g(x)$ , 记
+
+\[
+F (x) = \left(x ^ {2} + 1\right) f (x) + \left(x ^ {2} + x + 1\right) g (x), \quad G (x) = x f (x) + (x + 1) g (x),
+\]
+
+试证: $(f(x), g(x)) = 1$ 当且仅当 $(F(x), G(x)) = 1$ .
+
+\entry{1.2.8}试求实多项式 $f(x)$ 和 $g(x)$ , 使得 $\deg(f(x)) \neq \deg(g(x))$ , 而且 $f(x)^2 - g(x)^2 = x^4 + x^3 + x^2 + x + 1$ .
+
+\entry{1.2.9}试求域 $\mathbb{F}$ 上的多项式 $u(x)$ 及 $v(x)$ , 使得 $x^{m}u(x) + (1 - x)^{n}v(x) = 1$ .
+
+\entry{1.2.10}设 $f(x), g(x), h(x)$ 为域 $\mathbb{F}$ 上的非零多项式. 试证: 由 $(f(x), g(x)h(x)) = 1$ 可推出 $(f(x), g(x)) = 1, (f(x), h(x)) = 1$ .
+
+\entry{1.2.11}设 $f(x), g(x), h(x)$ 为域 $\mathbb{F}$ 上的非零多项式, $a$ 为 $h(x)$ 的首项系数. 试证: $(h(x)f(x), h(x)g(x)) = a^{-1}h(x)(f(x), g(x)).$ 
+
+\entry{1.2.12}设 $f(x)$ 和 $g(x)$ 为域 $\mathbb{F}$ 上的非零多项式, 又 $(f(x), g(x)) = 1$ . 试证: $\forall h(x) \in \mathbb{F}[x]$ , 有 $(f(x)h(x), g(x)) = (h(x), g(x))$ .
+
+\entry{1.2.13}设 $f(x), g(x)$ 是域 $\mathbb{F}$ 上的非零多项式, 原题文字为“$(f(x),g(x))$ 也是域 $\mathbb{F}$ 上的”，谓语缺失；暂待原书核对，不补造题意。
+
+\entry{1.2.14}设 $f_{1}(x), f_{2}(x)$ 为域 $\mathbb{F}$ 上的非零多项式, 试证: $f_{1}(x)$ 和 $f_{2}(x)$ 的最高公因式为 1 的条件等价于 $\forall r_{1}(x), r_{2}(x) \in \mathbb{F}[x]$ , 则存在 $q_{1}(x), q_{2}(x) \in \mathbb{F}[x]$ , 使得 $q_{1}(x)f_{1}(x) + r_{1}(x) = q_{2}(x)f_{2}(x) + r_{2}(x)$ .
+
+\entry{1.2.15}设域 $\mathbb{F}$ 上多项式 $p_i(x), 0 \leqslant i \leqslant n$ 有 $(x - 1) \mid p_n(x)$ , $\sum_{i=0}^{n-1} x^i p_i(x^{in}) = p_n(x^n)$ . 试求 $p_i(x), 0 \leqslant i \leqslant n$ .
+
+\entry{1.2.16}设域 $\mathbb{F}$ 上多项式 $f(x)$ 被 $x - 1, x - 2, x - 3$ 除后，余式分别为4,8,16. 试求 $f(x)$ 被 $(x - 1)(x - 2)(x - 3)$ 除后的余式.
+
+\entry{1.2.17}试分别求多项式 $x^{m} - 1$ 和 $x^{n} - 1$ 在有理数域, 实数域, 复数域上多项式环中的最高公因式, 它们间的关系如何?
+
+\entry{1.2.18}给定正整数 $n$ , 试证: 存在正整数 $m$ , 使得域 $\mathbb{F}$ 上多项式
+
+\[
+(1 + x) \left(1 + x ^ {2}\right) \dots \left(1 + x ^ {2 ^ {n}}\right) = 1 + x + x ^ {2} + \dots + x ^ {m}.
+\]
+
+\entry{1.2.19}给定域 $\mathbb{F}$ 上两个不全为零的多项式 $f(x)$ 和 $g(x)$ . 作多项式集合
+
+\[
+\mathfrak {S} = \left\{u (x) f (x) + v (x) g (x) \mid u (x), v (x) \in \mathbb {F} [ x ] \right\},
+\]
+
+其中 $\mathbb{F}[x]$ 是域 $\mathbb{F}$ 上的多项式环. 试证: 这个集合 $\mathfrak{S}$ 中存在次数最低, 首项系数为 1 的非零多项式, 它就是 $f(x)$ 和 $g(x)$ 的最高公因式 $(f(x), g(x))$ . 所以它也是最高公因式的等价定义.
+
+\entry{1.2.20}给定域 $\mathbb{F}$ 上三个不全为零的多项式 $a(x), b(x), c(x)$ . 试证: 存在域 $\mathbb{F}$ 上六个多项式 $f(x), g(x), h(x), u(x), v(x), w(x)$ , 使得三阶行列式
+
+\[
+\det \left( \begin{array}{c c c} a (x) & b (x) & c (x) \\ f (x) & g (x) & h (x) \\ u (x) & v (x) & w (x) \end{array} \right) = (a (x), b (x), c (x)).
+\]
+
+(提示: 辗转相除法.)
+\end{document}
