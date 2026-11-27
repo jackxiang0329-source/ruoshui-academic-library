@@ -1,5 +1,26 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.330 Witt 整除、Period 自由基与局部 Kummer 配对（2026-11-27）
+
+固定上游源提交 72fead102f663d5c7a407964a13dc0cf9d977207。实际读取证明体及 blob：
+
+| 文件（grh-compact/src 下） | Blob SHA | 本轮核查 |
+|---|---|---|
+| Lib/PadicHodge/PeriodRings/ThetaKernel.lean | ab5766dd9ea95412ad15247cef74b9b701250797 | Witt 常数坐标整除、mu_dvd、tau_dvd、OFlat shiftDiff |
+| Lib/PadicHodge/WachKisin/PeriodMatrixBasis.lean | cd91a46eb5624b88af20a96d0450bdf059994b93 | exists_basis、自由基、精确整除输出 |
+| Lib/PadicHodge/WachKisin/HodgeFrame.lean | 158f4df424f222f593b6f2baee57a294ab221f03 | chart S 完备性、adicBasis、恒等坐标 |
+| Lib/PadicHodge/PeriodRings/AmaxStructure.lean | 1be9736d2c48bece6dd038c72d14b6f807cff9df | free_finite_of_rank_le 的局部环前件 |
+| Lib/PadicHodge/Comparison/CrystallineLimit.lean | e3cf139874cd85a9e5642c277e8b51b9343add9a | radius_lemma 逐次近似、幂级数评价及矩阵消去 |
+| Lib/General/Algebra/SuccessiveApprox.lean | 1bcb1c8715abfd85113cc5a689fa53efeb9398ac | mem_range_of_approx 的差分满射/单射条件 |
+| Lib/ClassField/GaloisCohomology/CyclicNorm.lean | eb86cbd498391565d44bce3d4a2d1744035de521 | cokerKerIndex_local_units |
+| Lib/ClassField/LocalDuality/RealPlaceSymbols.lean | d97e1769676c0f51145e5266fb2234dffdd7d81c | classOfInv、cyclicClass、Kummer cocycle 计数及非退化接口 |
+
+本轮补写：先由 Witt 零次坐标整除与 p 饱和性证明全 Frobenius 核中的 mu 整除，再由 Frobenius 双射推出 tau 整除，明确避免循环；展开 Period matrix 对应模的分离、p 无挠、z 模 p 单射与秩界，说明有限自由基及 Q、Z 的输出，并保留 p 不整除 delta 的精确整除前件；展开 Radius lemma 的 z 进分离、差分逐次近似、阶乘估值校正、常数项单位及 p^(2δ) 两次近似形成 p^(4δ) 的矩阵分解；核对局部乘 n 的 cokerKerIndex、Hilbert 90 exact sequence、classOfInv/cyclicClass 与 Kummer cup 的非退化链。
+
+主稿从 6455 行/242380 字符增至 6694 行/248875 字符，净增 239 行/6495 字符。136 个旧标签保留，148 处静态引用可解析，环境嵌套检查通过；主稿回读与写入内容一致。主稿提交 f987d9d7e42bf877f73cd3fae0a69ce39c79b8f7，blob e1cd67820f9e45d428571623f39cb010a066fb23。
+
+未完成项：Witt 坐标整除底层证明的独立数学复核；Period adicBasis/有限自由基的 Lean 内核重放；Radius 逐层近似的完整传递依赖与收敛独立证明；Kummer、局部 Brauer 不变量及范数判据的原始文献版本/假设逐条比对。固定源提交的 combined status 无状态项，PR 触发 workflow runs 为空；本地容器有 XeLaTeX/latexmk，但无仓库工作树，且无 Lean/Lake 可执行文件，因此本轮未运行 Lean 或整稿编译。不能据此宣称 GRH 已独立证明。
+
 ## v0.329 Period 矩阵与有限模逐级化简（2026-11-27）
 
 固定源 72fead102f663d5c7a407964a13dc0cf9d977207。实际核对：
