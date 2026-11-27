@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.322（多素处递推与局部对偶预算）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.323（Ribet总估值与深度提升预算）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5416,11 +5416,16 @@ $\ell>Q,\ \lambda<h^3$ 由尺度得 $\ell\ge9G$，
 取 $x_0=1,r_0=r$，其余 $x_i=D.t,r_i=1$。
 源实际低跳跃参数 $\mu=\lfloor r_i m/(kx_i)\rfloor$，
 给局部归一化缺陷界 $d_v r_i L_\ell/x_i$。
-同一允许类须包含所有列格子及目标列的直和块，
-行格子与原行在 $\ell$ 上方整个分解群一致
-（不是只在惯性上相同）；系数环须同时容纳所有局部数据。
-由第\ref{core:local-dual-loss}节及源 \texttt{sum\_complexEmbOf\_le}，
-各处的嵌入数总和至多 $[E:\mathbb Q]=2D.f$，故
+对每个 $\ell$ 上方处，先由列的局部条件给同一允许类 $\mathcal C_v$。
+目标列的整直和分解给各块到目标列格子的等变单射，故各块亦属 $\mathcal C_v$；
+反向的分块投影给列的非零跳跃都出现在某个目标块中（保留重数的相应直和公式）。
+行扭曲格子 $T$ 与原行格子 $T_0$ 在该处整个分解群一致，
+因为 \texttt{IsAuxTwist} 在 $\ell$ 上方局部平凡（不只是惯性平凡）。
+系数环须同时容纳所有局部数据；源先取各处的 eventual 交，再选同一个系数环，
+其后对所有允许的整格子及各块截断 $M_i$ 同时成立。
+由第\ref{core:local-dual-loss}节对各块的关系保持 cocycle 与全部晶体限制条件求交，
+结合源 \texttt{sum\_complexEmbOf\_le}，各局部分解群指数之和
+$\sum_{v\mid\ell}d_v\le[E:\mathbb Q]=2D.f$，故
 \[
  \sum_i\mathrm{nlen}(\mathrm{blockLoss}_i)
  \le 2D.f(r+t/D.t)L_\ell\le4rD.f L_\ell.
@@ -5433,8 +5438,11 @@ $\ell>Q,\ \lambda<h^3$ 由尺度得 $\ell\ge9G$，
 固定 \texttt{IsApt}、\texttt{IsAuxTwist}，列 \texttt{IsLabelledColumn}
 及辅助处二次惯性多项式，目标行 \texttt{IsRow} 与 \texttt{SelmerLengthLe}，
 $m_0>\lfloor D.r\,\mathrm{rowBudget}\rfloor$；
-所有有限表示、系数、单位根在同一扩大 DVR。
-令 $C=D.\mathrm{chosenGroupOrder}$、$c_\ell=v_\ell(C)+2^{-\ell}$、
+所有有限表示、系数、单位根在同一扩大 DVR。特别行块截断为 $p_0=\ell^{m_0}$，
+字符块截断为 $p=\ell^\nu$；三角分离常数取 $\ell^H$，不是下文的 $C$。
+源 \texttt{ribetNormaliser} 的系数为 $\ell^{m_0+H}$，有限支撑 $\theta$ 任意；
+输出行列式必须与这一固定正规化算子一致。
+令 $C=D.\mathrm{chosenGroupOrder}$、$c_\ell=v_\ell(C)+2^{-\ell}$（源 \texttt{crudeUnit} 的确切定义）、
 $X=X_0$（第\ref{core:odd-budget}节共同整数）、
 $H=h_2h$、$h\le v_\ell(C)$，三角指标 $J$。
 检测集 $S$ 满足 $(|J|+|S|)H\le h_2^{22}h$，
@@ -5458,27 +5466,42 @@ $\operatorname{tr}u_x((g^c)^{-1})=\chi(g)^{t-1}\operatorname{tr}u_x(g)$，
 展开 $(X-1)e_j(X)$，共轭逆额外因子之差落入 $\ell^\nu$ 倍迹理想，
 故 \texttt{isTraceIdeal\_withConjInv} 绑定同一 $X_j$，不另增变量。
 
-记 $\delta_0,\delta_e$ 为行块及字符块归一化晶体缺陷。
-行关系 cocycle 在 $\tau_j,\tau_j^{-c},\gamma$ 零，
-加入晶体条件，源 \texttt{mem\_selmerModule\_of\_tame\_eq\_zero}
-删除三角处分歧（行与扭曲惯性平凡）。
-得到 $b_0=(10D.f r+1)c_\ell+\delta_0$；
-字符块用第\ref{core:tate-triangle}节及奇部长度得
-$b_e=\delta_e+v_\ell(X)$，$S'$ 零值由 \texttt{tri.detect} 检测。
-传入一阶引理时须用对应未归一化整数长度；
-行块严格小于 $m_0$ 由下述总界及 $r\le D.r$ 保证。
+记 $\delta_{\rm row},\delta_e$ 为行块及字符块归一化晶体缺陷（避免把行块与 $e=0$ 的字符混记）。
+行关系 cocycle 在 $\tau_j,\tau_j^{-c},\gamma$ 零；
+与晶体关系模求交，相对长度损失至多 $\delta_{\rm row}$。
+由图格子的连续性及非分歧性、三角处 tame 零值删去三角处分歧，
+剩余分歧限于 $\ell$、固定水平及扭曲处与其共轭。
+在晶体关系内应用 \texttt{SelmerLengthLe}，得到行块预算
+$B_{\rm row}=(10D.f r+1)c_\ell+\delta_{\rm row}$。
+必须在调用一阶引理前证明严格截断：
+由第\ref{core:block-loss}节 $\delta_{\rm row}\le4rD.f L_\ell$，
+且 $10D.f r+1\le rh_2^{27}$，直接有
+\[
+ B_{\rm row}\le r\,\mathrm{rowBudget}\le D.r\,\mathrm{rowBudget}<m_0.
+\]
+这里最后一个严格不等式由 $m_0$ 为整数及 floor 前件推出，
+不依赖 Ribet 输出的估值。乘系数环分歧指数后，实际整数长度严格小于
+$\operatorname{addVal}_O(\ell^{m_0})$；选择一阶引理的 $b_0$ 为实际整数长度。
+字符块的允许子模须同时满足附加惯性零值与源 coboundary 条件：
+若 $c(g)=(\xi_e(g)-1)m$，则 $(\xi_e(a)-1)c(g)=0$。
+第\ref{core:tate-triangle}节的三角成本及奇部长度给归一化预算
+$B_e=\delta_e+v_\ell(X)$；$S'$ 零值经删除三角处分歧后由 \texttt{tri.detect} 检测。
+一阶引理使用未归一化的 $\mathrm{HasTriangleCost}$ 长度，不把实数预算当作整数长度。
 
 附加惯性点为扭曲处及固定水平处（不含 $\ell$），加共轭逆。
 前者 $o_v(Z)=\psi(\sigma_v)-Z$，后者 $o_v(Z)=1+Z+\cdots+Z^{C-1}$。
 实际二次惯性多项式及有限惯性型 $u_x(\sigma_v)^C=1$
 给 $(u_x(\sigma_v)-1)o_v(u_x(\sigma_v))=0$，
 不由特征根条件代替整矩阵恒等式。
-倒数单位特征的损失不变，固定水平处数至多 $4D.f$，
-故 $\sum_v v_\ell(o_v(1))\le(2+8D.f)c_\ell$。
+倒数单位特征的损失不变，因为 $\psi$ 反循环，且
+$v_\ell(z^{-1}-1)=v_\ell(z-1)$ 对单位 $z$ 成立。
+\texttt{IsAuxTwist} 的总 tame 估值预算为 $c_\ell$，双侧至多 $2c_\ell$；
+固定水平非 $\ell$ 处数至多 $4D.f$，每侧 $o_v(1)=C$。
+故 $\sum_v v_\ell(o_v(1))\le(2+8D.f)c_\ell$，并非以扭曲处数乘单处预算。
 
 \paragraph{预算吸收。}
 一阶估值为
-$b_0+\sum_e b_e+t(\sum_v v_\ell(o_v(1))+2|S'|H)+(|J|+1)H$，
+$B_{\rm row}+\sum_e B_e+t(\sum_v v_\ell(o_v(1))+2|S'|H)+(|J|+1)H$（已除以分歧指数），
 配对另加 $3v_\ell(C)$。
 由 $2|S'|H\le4h_2^{22}h$、
 $(|J|+1)H\le(h_2^{22}+h_2)h$、第\ref{core:block-loss}节，
@@ -5490,15 +5513,18 @@ $(|J|+1)H\le(h_2^{22}+h_2)h$、第\ref{core:block-loss}节，
 \end{aligned}
 \]
 因 $r\ge1$、$t\le D.t$、$D.f,D.t\le h_2$，
-括号 $\le r(4+3h_2+20h_2^2+6h_2^{23}+h_2^{22})\le rh_2^{27}$
-（$h_2\ge3$）；$t\le rh_2^{27}$。
+括号 $\le r(4+3h_2+20h_2^2+6h_2^{23}+h_2^{22})\le rh_2^{27}$。
+最后一步例如 $4+3h_2+20h_2^2\le 27h_2^2\le h_2^{22}$，
+且 $6h_2^{23}+2h_2^{22}\le h_2^{27}$（$h_2\ge3$）；
+$t\le rh_2^{27}$。这些放宽只在非负预算中进行。
 遂得
 \[
  v_\ell(C^3d_*)\le r[h_2^{27}(c_\ell+v_\ell(X))+4D.f L_\ell]
  =r\,\mathrm{rowBudget}(D,\ell).
 \]
-$L_\ell$ 为源 loss；上述与源 crudeUnit 的识别及全部尺度需验收。
-这同时供严格行截断与第\ref{core:ribet-denom}节分母；
+$L_\ell$ 为源 \texttt{loss}，$X$ 为 \texttt{exists\_length\_shaOdd\_le} 对 $D.t$ 选取的同一个整数，
+不是按当前字符块另选的整数；右端与 \texttt{rowBudget} 定义一致。
+此估值供第\ref{core:ribet-denom}节分母，而严格行截断已在上文独立处理；
 实际晶体指数、局部对偶、迹关系及共同 Ribet 正规化仍为前件，
 不宣告无条件定理。
 
