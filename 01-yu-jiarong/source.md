@@ -594,7 +594,7 @@ $$
 
 例 4 作出过复平面 C 上不同两点 a, b 的直线及过不共线三点 a, b, c 的圆的表示式.
 
-由(2.8)，可见 $\arg \frac{a}{b}$ 表示向量 $a$ 及 $b$ 的一个夹角. 上述 $a, b$ 两点所决定直线上任一点 $z$ 的特征是：向量 $z - a$ 及 $b - a$ 的一个夹角是0或 $\pm \pi$ ，即
+由(2.8)，可见 $\arg \frac{a}{b}$ 表示向量 $a$ 及 $b$ 的一个夹角. 上述 $a, b$ 两点所决定直线上除 $a$ 外任一点 $z$ 的特征是：向量 $z - a$ 及 $b - a$ 的一个夹角是0或 $\pm \pi$ ，即
 
 $$
 \arg {\frac {z - a}{b - a}} = 0 \text {或} \pm \pi .
@@ -606,7 +606,7 @@ $$
 \operatorname{Im} \frac {z - a}{b - a} = 0.
 $$
 
-上述 a, b, c 三点所决定的圆上任一点的特征是: 向量 z-a 及 z-b 的夹角等于向量 c-a 及 c-b 的夹角, 或者与它互补, 即
+上述 a, b, c 三点所决定的圆上除 $a,b$ 外任一点的特征是: 向量 z-a 及 z-b 的夹角等于向量 c-a 及 c-b 的夹角, 或者与它互补, 即
 
 $$
 \arg {\frac {z - a}{z - b}} - \arg {\frac {c - a}{c - b}} = \arg \left({\frac {z - a}{z - b}} {\Big /} {\frac {c - a}{c - b}}\right) = 0   \text {或}    \pm   \pi .
@@ -615,7 +615,7 @@ $$
 从而所求圆的表示式是
 
 $$
-\operatorname{Im} \left(\frac {z - a}{z - b} / \frac {c - a}{c - b}\right) = 0.
+\operatorname{Im}\bigl((z-a)(\bar z-\bar b)(\bar c-\bar a)(c-b)\bigr)=0.
 $$
 
 最后考虑复数的乘幂. 先考虑 $z \neq 0$ 的情形. 设 $n$ 是正整数, $z^n$ 表示 $n$ 个 $z$ 的乘积, 由(2.7)递推得
@@ -751,7 +751,7 @@ $$
 
 称为以 $\alpha$ 为中心、r 为半径的闭圆盘，记作 $\overline{U}(\alpha,r)$ .
 
-设已给集 $E \subset \mathbf{C}$ . 我们可以把某些 $\alpha \in \mathbf{C}$ 加以分类. 如果 $\forall r > 0, U(\alpha, r) \cap E$ 中有无穷个点, 那么 $\alpha$ 称为集 $E$ 的一个聚点或极限点; 这时它可能属于集 $E$ , 也可能不属于集 $E$ . 如果 $\exists r > 0$ , 使得 $U(\alpha, r) \subset E$ , 那么 $\alpha$ 称为集 $E$ 的内点; 它显然属于集 $E$ , 并且是集 $E$ 的聚点. 如果 $\forall r > 0, U(\alpha, r) \cap E \neq \emptyset, U(\alpha, r) \cap E \neq \emptyset^{②}$ , 那么 $\alpha$ 称为集 $E$ 的边界点. 集 $E$ 的全部边界点所组成的集, 称为集 $E$ 的边界, 记作 $\partial E$ . $\partial E$ 中的点不一定属于集 $E$ , 也不一定是集 $E$ 的聚点. $E \cup \partial E$ 称为 $E$ 的闭包, 记作 $\overline{E}$ . 如果 $\exists r > 0$ , 使得 $U(\alpha, r) \cap E = \{\alpha\}$ , 那么 $\alpha$ 是集 $E$ 的一个边界点, 但不是聚点, 它称为集 $E$ 的孤立点.
+设已给集 $E \subset \mathbf{C}$ . 我们可以把某些 $\alpha \in \mathbf{C}$ 加以分类. 如果 $\forall r > 0, U(\alpha, r) \cap E$ 中有无穷个点, 那么 $\alpha$ 称为集 $E$ 的一个聚点或极限点; 这时它可能属于集 $E$ , 也可能不属于集 $E$ . 如果 $\exists r > 0$ , 使得 $U(\alpha, r) \subset E$ , 那么 $\alpha$ 称为集 $E$ 的内点; 它显然属于集 $E$ , 并且是集 $E$ 的聚点. 如果 $\forall r > 0, U(\alpha,r)\cap E\ne\emptyset,\ U(\alpha,r)\cap(\mathbf C\setminus E)\ne\emptyset^{②}$ , 那么 $\alpha$ 称为集 $E$ 的边界点. 集 $E$ 的全部边界点所组成的集, 称为集 $E$ 的边界, 记作 $\partial E$ . $\partial E$ 中的点不一定属于集 $E$ , 也不一定是集 $E$ 的聚点. $E \cup \partial E$ 称为 $E$ 的闭包, 记作 $\overline{E}$ . 如果 $\exists r > 0$ , 使得 $U(\alpha, r) \cap E = \{\alpha\}$ , 那么 $\alpha$ 是集 $E$ 的一个边界点, 但不是聚点, 它称为集 $E$ 的孤立点.
 
 如果集 E 中的点全部是内点, 那么集 E 称为开集. 一点 $\alpha$ 所属的任何开集都可称为 $\alpha$ 的邻域, 如果集 E 或者没有聚点, 或者所有聚点都属于集 E, 那么集 E 称为闭集; 任何集 E 的闭包 $\overline{E}$ 必然是一闭集. 如果 $\exists r > 0$ , 使得 $U(0, r) \supset E$ , 那么集 E 称为有界集；否则集 E 就称为无界集。复平面 C 上的有界闭集称为紧集 $^{①}$ 。
 
@@ -765,7 +765,7 @@ $$
 
 $\forall r > 0$ ，在扩充复平面 $\mathbf{C}_{\infty}$ 上，集 $\{z:|z| > r, z \in \mathbf{C}_{\infty}\}$ 称为无穷远点的一个邻域。有了这一概念，就可引进无穷远点是扩充复平面 $\mathbf{C}_{\infty}$ 上某一集 $E$ 的聚点、内点、边界点与孤立点的定义，以及这平面上开集与闭集的定义。在 $\mathbf{C}_{\infty}$ 上，闭集就是紧集。
 
-5. 区域·曲线 复平面 C 上具有下列性质的点集 D 称为区域：
+5. 区域·曲线 复平面 C 上具有下列性质的非空点集 D 称为区域：
 
 (1) D 是开集；
 
@@ -818,7 +818,7 @@ $$
 
 例 2 集 $\{z:2<Re z<3\}$ 为一垂直带形, 它是一个单连通无界区域, 其边界为直线 Re z=2 及 Re z=3.
 
-例 3 集 $\{z:2<\arg(z-i)<3\}$ 为一角形, 它是一个单连通无界区域, 其边界为射线
+例 3 集 $\{z:2<\arg(z-i)<3\}$ 为一角形, 它是一个单连通无界区域, 其边界为顶点 $i$ 及两条射线
 
 $$
 \arg (z - \mathrm{i}) = 2 \text {及} \arg (z - \mathrm{i}) = 3.
