@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.320（镜像见证与中心元平凡化）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.321（单素处变形与迹整化）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5020,170 +5020,93 @@ $(0,K)$ 的稳定子为 $K$。真子群类型已有 $F=1$，
 不等同于独立 Lean 内核重验。
 
 \subsection{辅助水平有限群迹的整化} % 原v0.281
-核对 \texttt{Lib/LocalGL/TaylorWiles/AuxPlaceOperators.lean}
-的 \texttt{exists\_higman\_operator}。
-设 $\Delta$ 嵌入辅助水平的有限剩余群乘积，
-$\rho$ 是其对形式的作用；源水平的类稳定子阶
-均整除正整数 $c_{\rm lev}$。
-在深水平的有限类集合 $X$ 上，$\Delta$ 作用
-由该剩余群的提升给出。对于每个 $\Delta$
-轨道选代表 $x_0$，设 $h_0=|\Delta_{x_0}|$。
-由源类稳定子与剩余约化的比较，$h_0\mid c_{\rm lev}$：
-稳定子可由上层类稳定子在剩余群中的像描述，
-嵌入假设保证其阶整除该类稳定子的阶；
-源使用 \texttt{card\_comap\_dvd\_of\_injective}
-与 \texttt{card\_map\_dvd} 完成这一比较。
-令整数权 $w(x_0)=c_{\rm lev}/h_0$，
-在同轨道其余点取零。则对每个 $x\in X$，
+源 \texttt{AuxPlaceOperators.exists\_higman\_operator}：
+固定基水平 $D$、在其水平外的辅助处族 $Q$，$\Delta$ 有限群以单射嵌入剩余一般线性群乘积，
+$\rho$ 为主同余水平上的剩余群作用，保持整形式格。
+$c_{\rm lev}$ 为基水平类稳定子阶的公倍数。
+准确的轨道模型是先在 $K_f/\Gamma_f$ 上以
+$\mathrm{reduceFamily}^{-1}(\mathrm{im}\Delta)$ 作用取轨道，
+再用约化核识别深水平类；不假设 $\Delta$ 在原类集合上自由。
+固定轨道代表，稳定子阶 $h_0$ 指能由约化到 $\Delta$ 的稳定元素所成群的阶，
+由稳定子像、单射嵌入及源 \texttt{card\_aut\_dvd} 得 $h_0\mid c_{\rm lev}$。
+对送至轨道代表的剩余群元素赋权 $c_{\rm lev}/h_0$，其余0；
+恰有 $h_0$ 个这样的元素，故每轨道上的权和为 $c_{\rm lev}$。
+以单位剩余元素的权逐类乘形式，得算子 $\Psi$；
+权的平移相容性使 $\rho(g)^{-1}\Psi\rho(g)$ 的权对应 $g$，
+且约化核不变性、\texttt{componentOn} 相容性保证 $\Psi$ 保持深水平、原有水平外不变性及整格。
+因此
 \[
- \sum_{g\in\Delta}w(gx)=c_{\rm lev},
+ \sum_{g\in\Delta}\rho(g)^{-1}\Psi\rho(g)=c_{\rm lev}\,1 .
 \]
-因为恰有 $h_0$ 个元素把 $x$ 送到代表。
-令 $\Psi$ 为逐类乘以 $w$ 的算子。
-它保持格子，不要求稳定子阶在 $\ell$ 进整环
-中为单位；只使用上述整数整除。
-源 $X$ 用双陪集描述，权由有限群轨道代表拉回，
-对深水平及旧水平之外的相关不变性由其
-\texttt{reduceFamily} 与 \texttt{componentOn}
-的相容性保证。于是
-\[
- \sum_{g\in\Delta}\rho(g)^{-1}\Psi\rho(g)
-                                      =c_{\rm lev}\,1 .
-\]
-这不是假设辅助群作用自由，而是带稳定子损失
-的 Higman 迹整化，适用于源两处调用：
-整辅助剩余群及单处直线稳定子。
-在本节将 $c_{\rm lev}$ 保持为基水平自身常数；
-最终 \texttt{denominatorLe\_rowBudget} 另核对
-它与 \texttt{chosenGroupOrder} 的关系。
+整数权不要求 $h_0$ 为 $\ell$ 进单位。分别用于全辅助群和单处直线稳定子；
+不把 $c_{\rm lev}$ 自动等同于最终 \texttt{chosenGroupOrder}，该整除比较另行核查。
 
 \subsection{直线稳定子的对数与转移}\label{core:transfer-log} % 原v0.281
-核对 \texttt{New/Patching/OnePrime.lean}
-的 \texttt{exists\_line\_stabilizer\_log}。
-记 $q$ 为辅助处剩余域大小，
-$m=\ell^\nu\mid q-1$，$n\ge1$ 为列秩，
-$\Gamma=\operatorname{GL}_n(\mathbb F_q)$，
-$H$ 为第一坐标直线稳定子。
-固定 $\mathbb F_q^\times$ 的生成元 $u$，
-令 $\lambda(u^j)=j\bmod m$。
-定义 $a:H\to\mathbb Z/m$ 为
-$a(h)=\lambda(h_{11})$；因第一直线稳定，
-$(hh')_{11}=h_{11}h'_{11}$，故为同态。
-上层 block parahoric 是 $H$ 的逆像，
-pro-$p$ Iwahori 的第一对角元与行列式约化均为1，
-故该对数在其上为零。
-
-令 $\widetilde a:\Gamma\to\mathbb Z/m$ 为
-群转移后与 $a$ 的复合。它是同态，
-且通过行列式分解。确切地，$n\ge2$ 时
-$\operatorname{SL}_n(\mathbb F_q)$ 由初等转置生成，
-每个初等转置具有剩余特征 $p$ 的阶，
-而 $m\mid q-1$ 素于 $p$，故被 $\widetilde a$ 杀。
-$n=1$ 时结论直接成立。这避免在小有限域
-错误使用一般线性群的抽象交换化公式。
-取 $\gamma=\operatorname{diag}(u,1,\ldots,1)$。
-标量 $u1_n$ 在 $\Gamma$ 中中心，转移公式给
-$\widetilde a(u1_n)=[\Gamma:H]$ 于 $\mathbb Z/m$。
-另一方面通过行列式知
-$\widetilde a(u1_n)=n\widetilde a(\gamma)$。
-而
-$[\Gamma:H]=1+q+\cdots+q^{n-1}\equiv n\bmod m$，
-乘 $(n-1)!$ 得
+源 \texttt{OnePrime.exists\_line\_stabilizer\_log}：
+$m=\ell^\nu\mid q-1,\ n\ge1,\ \Gamma=\mathrm{GL}_n(\mathbb F_q)$，
+$H$ 为第一坐标直线稳定子，$u$ 为局部单位且约化生成 $\mathbb F_q^\times$。
+记约化对数 $\lambda(\bar u^j)=j\bmod m$，$a(h)=\lambda(h_{11})$ 为加法字符
+（第一列除首项为零，故 $(hh')_{11}=h_{11}h'_{11}$）。
+$H$ 的逆像是相应 block parahoric；pro-$p$ Iwahori 的首对角元及行列式约化均为1。
+转移复合 $\widetilde a:\Gamma\to\mathbb Z/m$ 为同态；
+$n\ge2$ 时 $\mathrm{SL}_n(\mathbb F_q)$ 由初等转置生成，每个生成元阶为 $p$，
+与 $m$ 互素，故转移杀它；$n=1$ 直接成立。
+故 $\widetilde a=d\circ\det$，$d$ 为剩余行列式字符，二者均在 pro-$p$ Iwahori 平凡。
+取 $\gamma=\operatorname{diag}(\bar u,1,\ldots,1)$，则 $\widetilde a(\gamma)=d(\bar u)$。
+中心标量 $\bar u I$ 的转移为 $[\Gamma:H]$（加法记号），另一方面为 $n\widetilde a(\gamma)$。
+$[\Gamma:H]=1+q+\cdots+q^{n-1}\equiv n\bmod m$，乘 $(n-1)!$ 得
 \[
- n!\,\widetilde a(\gamma)=n!\quad\text{于 }\mathbb Z/m .
+ n!\,\widetilde a(\gamma)=n!\quad\text{于 }\mathbb Z/m.
 \]
-不需要从 $n\widetilde a(\gamma)=n$ 除以 $n$，
-这正是源保留阶乘损失的原因。
+保留阶乘损失，不在模环约去 $n$；不消费一般线性群在小有限域中的抽象交换化公式。
 
 \subsection{单素处抽象一阶变形}\label{core:first-order-local} % 原v0.281
-继续核对 \texttt{one\_prime\_first\_order}。
-令 $R$ 为整算子环，$\sigma:R\to\bar R$
-为模 $m$ 的算子表示（$m1_{\bar R}=0$），
-$\rho:\Gamma\to R^\times$。
-设 $B$ 为整数权函数
-$\mathbb Z/m\to\mathbb Z$ 的加法算子映射，
-满足 $B(f)\rho(h)=B(f(\cdot-a(h)))$。
-设 $L$ 为右 $\Gamma$ 不变算子，
-$LB(1)=0$；且 $\rho(h)B(1)=B(1)$。
-以 $c_0$ 表示此处 Higman 迹整化常数，
-$\sum_{h\in H}\rho(h)^{-1}\Psi\rho(h)=c_0$。
-源还要求 $|\Gamma|$ 在原算子环 $R$ 上
-乘法单射；只在原环使用，不在模 $m$ 环消去。
-令 $v(x)$ 为 $\mathbb Z/m$ 的整数代表函数，
-源取最小绝对值代表；以下模 $m$ 计算
-仅用 $v(x)\equiv x$。
-取左陪集代表 $s_\eta$，置
+源 \texttt{OnePrime.one\_prime\_first\_order}：
+$R$ 整算子环、$\sigma:R\to\bar R$ 环同态、$m1_{\bar R}=0$；
+$\rho:\Gamma\to R^\times$，整数权函数的加法映射 $B$ 满足
+$B(f)\rho(h)=B(f(\cdot-a(h)))$，$\rho(h)B(1)=B(1)$（$h\in H$）。
+$L\rho(g)=L$、$LB(1)=0$，Higman 迹
+$\sum_{h\in H}\rho(h)^{-1}\Psi\rho(h)=c_0$，
+且乘 $|\Gamma|$ 在原环 $R$ 单射。局部子环含 $\rho(g),B(f)$，
+相关 Hecke 数据与该子环交换；不要求 $\Psi,L$ 属于局部子环。
+$v:\mathbb Z/m\to\mathbb Z$ 取整数代表（源为最小绝对值代表）。
+凡权函数逐点模 $m$ 同余，其 $B$ 像经 $\sigma$ 相等：差为 $m$ 倍权函数。
+选左陪集代表 $s_\eta$，$g s_\eta=s_{g\eta}h(g,\eta)$，$h(g,\eta)\in H$，置
 \[
- T_0=\sum_\eta\rho(s_\eta),\quad
- U_0=\sum_\eta\rho(s_\eta^{-1}),\quad
- N=\sum_{g\in\Gamma}\rho(g),\quad
- F=T_0B(-v)U_0 .
+ T_0=\sum_\eta\rho(s_\eta),\quad U_0=\sum_\eta\rho(s_\eta^{-1}),\quad
+ N=\sum_{g\in\Gamma}\rho(g),\quad F=T_0B(-v)U_0.
 \]
-局部算子子环含这些 $\rho$ 和 $B$，故含 $F$。
-写 $g s_\eta=s_{g\eta}h(g,\eta)$，
-$h(g,\eta)\in H$。
-Higman 恒等式与 $H$ 对 $B(1)$ 的不变性给
-\[
- N\Psi B(1)=c_0 T_0 B(1).
-\]
-左乘 $L$，由 $L N=|\Gamma| L$、$LT_0B(1)=0$
-和原环中的乘法单射，得 $L\Psi B(1)=0$。
-定义
-\[
- Z_g=\Psi B(1)\sum_\eta
-                 v(a(h(g,\eta)))\rho(s_\eta^{-1}).
-\]
-所以 $LZ_g=0$。
-对 $F\rho(g)$ 按陪集换元，
-$U_0\rho(g)=\sum_\eta \rho(h(g,\eta)s_\eta^{-1})$。
-用 $B$ 的平移性质及
-$-v(x-a(h))\equiv-v(x)+v(a(h))\pmod m$，
-得到
+Higman 迹乘 $T_0$ 与 $B(1)$，由左 $H$ 不变性得 $N\Psi B(1)=c_0T_0B(1)$。
+左乘 $L$，$LN=|\Gamma|L$、$LT_0B(1)=0$，在原环消去群阶得 $L\Psi B(1)=0$。
+令 $Z_g=\Psi B(1)\sum_\eta v(a(h(g,\eta)))\rho(s_\eta^{-1})$，则 $LZ_g=0$。
+$U_0\rho(g)=\sum_\eta\rho(h(g,\eta)s_\eta^{-1})$（陪集换元），
+由 $-v(x-a(h))\equiv-v(x)+v(a(h))\pmod m$ 及上述 Higman 等式得
 \[
  \sigma(c_0 F(\rho(g)-1))=\sigma(NZ_g).
 \]
-这就是源 \texttt{one\_prime\_first\_order}
-的第一组算子关系，$Z_g$ 的零条件在原环成立。
-
-第二组关系需两条明确的加权恒等式。
-记 $W_H(f)=\sum_{h\in H}f(a(h))\rho(h)$，
-$W_\Gamma(f)=\sum_{g\in\Gamma}
-f(\widetilde a(g))\rho(g)$。
-若 $t,t',r$ 为原环中与相关局部算子交换的
-Hecke 数据（对 $r$ 不需额外交换假设），
-源假设对所有权函数 $f$：
+第二组关系：$W_H(f)=\sum_h f(a(h))\rho(h)$、
+$W_\Gamma(f)=\sum_g f(\widetilde a(g))\rho(g)$。
+$k=n!$，Hecke 算子 $t,t'$ 与局部子环交换，$r$ 不需额外交换条件；
+假设所有 $f$ 满足
 \[
- B(f(\cdot-k)-f)t=W_H(f(\cdot-k)-f)t',
- \qquad
- W_\Gamma(f)t'=(\rho(\gamma)-1)W_\Gamma(f)r ,
+ \begin{split}
+ B(f(\cdot-k)-f)t&=W_H(f(\cdot-k)-f)t',\\
+ W_\Gamma(f)t'&=(\rho(\gamma)-1)W_\Gamma(f)r .
+ \end{split}
 \]
-其中 $k=n!$。
-转移权恒等式在模 $m$ 下给
-\[
- \sigma(T_0W_H(v)U_0)=\sigma(W_\Gamma(v)).
-\]
-证明：对任意 $g$，左侧的系数为
-$\sum_\eta v(a(h(g,\eta)))$，
-模 $m$ 正是转移定义 $\widetilde a(g)$；
-有限和逐项权同余可经 $\sigma$ 传递。
-取 $f(x)=-v(x)(v(x)+k)$，
-则 $f(x-k)-f(x)\equiv2k v(x)\bmod m$。
-故用第一加权恒等式及 $t,t'$ 的交换性，
-\[
- 2k\,\sigma(Ft)=-2k\,\sigma(W_\Gamma(v)t').
-\]
-再用第二恒等式及权平移，
-$(\rho(\gamma)-1)W_\Gamma(2kv)
-\equiv -2k N$ 在模 $m$ 成立，
-因为 $k\widetilde a(\gamma)=k$。
-因此
+这里 $t,t',r$ 表示算子，源 $ac$ 的作用已写入记号。
+按每个 $g$ 的系数 $\sum_\eta v(a(h(g,\eta)))\equiv v(\widetilde a(g))\bmod m$，
+得 $\sigma(T_0W_H(v)U_0)=\sigma(W_\Gamma(v))$。
+取 $f(x)=-v(x)(v(x)+k)$，则 $f(x-k)-f(x)\equiv2kv(x)\bmod m$，
+由第一恒等式及交换性得
+$2k\,\sigma(Ft)=-2k\,\sigma(W_\Gamma(v)t')$。
+第二恒等式与左权平移 $ \rho(\gamma)W_\Gamma(f)=W_\Gamma(f(\cdot-\widetilde a(\gamma)))$
+给 $(\rho(\gamma)-1)W_\Gamma(2kv)\equiv-2kN$（在 $\sigma$ 下），
+使用的是 $k\widetilde a(\gamma)=k$。所以
 \[
  2k\,\sigma(Ft)=2k\,\sigma(Nr).
 \]
-没有在 $\bar R$ 中除以 $2k$；正是这项损失
-在最终 $\ell^\nu$ 选取中吸收。
-此节完全展开源抽象环消元，实际局部 Hecke
-恒等式须由第\ref{core:tie-local}节的算子供给。
+全程不在模环除以 $c_0,|\Gamma|,2k$；实际两条加权恒等式由下一节供给。
 
 \subsection{实际单处 tie 的输入及符号}\label{core:tie-local} % 原v0.281
 核对 \texttt{OnePrimeTie.lean} 的
