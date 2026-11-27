@@ -12,9 +12,9 @@
 \begin{document}
 \maketitle
 \tableofcontents
-% 依据用户提供的 MD 整理：已覆盖第250--6143行及答案第10104--13064行。
-% 原题号保留，解析独立校订；第一至六章及第七章7.1--7.2正文与配套练习已整理。
-% 第四批推进中；下次从第6144行（7.3 特征值与特征向量）接续。
+% 依据用户提供的 MD 整理：已覆盖第250--6459行及答案第10104--13157行。
+% 原题号保留，解析独立校订；第一至六章及第七章7.1--7.3正文与配套练习已整理。
+% 第四批推进中；下次从第6460行（7.4 对角化问题）接续。
 % 原件未提供扫描图，无法确认冲突处究竟为 OCR 误读还是印刷错误。
 % 尚未通过真实 ElegantBook 编译和 PDF 版面验收。
 \chapter{多项式}
@@ -2795,5 +2795,184 @@ $2A-A^{-1}=\begin{pmatrix}1&3&2\\0&1&3\\0&0&1\end{pmatrix}$。
  \ge n-r(\sigma)-r(\tau)>0.
 \]
 取交空间中的非零向量，即为二者属于公共特征值0的特征向量。
+
+
+\section{矩阵与线性变换的特征值及特征向量}
+\subsection{基本概念与计算}
+若 $\lambda\in P$、$v\ne0$ 满足 $Av=\lambda v$，则 $\lambda$ 为特征值，$v$ 为对应特征向量。特征多项式定义为 $\chi_A(t)=\det(tI-A)$；其在数域中的根即特征值。对每个根 $\lambda$，求 $\ker(A-\lambda I)$ 的基，即得到特征空间；其中所有非零向量才是特征向量。数域不含全部根时，不能断言存在 $n$ 个属于该域的特征值。
+若 $Av=\lambda v$，则 $f(A)v=f(\lambda)v$；$A$ 可逆时 $A^{-1}v=\lambda^{-1}v$，$A^*v=(\det A/\lambda)v$。若 $B=S^{-1}AS$，则 $B(S^{-1}v)=\lambda S^{-1}v$。
+\ex{7.3.1}
+三阶矩阵 $A$ 的特征值为 $1,-1,0$，对应特征向量为 $p_1,p_2,p_3$。令 $B=A^2-2A+3I$，求 $B^{-1}$ 的特征值及特征向量。
+\sol 三个不同特征值的特征向量无关，因而为基。$B$ 在这组基下为 $\operatorname{diag}(2,6,3)$，故可逆，$B^{-1}$ 的特征值为 $1/2,1/6,1/3$，对应特征空间分别为 $L(p_1),L(p_2),L(p_3)$，任一非零倍数均为相应特征向量。
+\ex{7.3.2}
+求 $A=\begin{pmatrix}3&2&-1\\-2&-2&2\\3&6&-1\end{pmatrix}$ 的特征值和特征向量。
+\sol $\chi_A(t)=(t-2)^2(t+4)$。解相应的齐次方程组得
+\[
+ \begin{aligned}
+ E_2&=L((-2,1,0)^{\mathsf T},(1,0,1)^{\mathsf T}),\\
+ E_{-4}&=L((1,-2,3)^{\mathsf T}).
+ \end{aligned}
+\]
+两个空间中的非零向量分别为所求特征向量。原 MD 将第二个基向量写成 $\varepsilon_1+\varepsilon_2$，实际应为 $\varepsilon_1+\varepsilon_3$。
+\subsection{降级公式与相似变换}
+\ex{7.3.3}
+设 $A\in P^{m\times n}$、$B\in P^{n\times m}$、$m\ge n$，证明
+\[
+ \chi_{AB}(t)=t^{m-n}\chi_{BA}(t).
+\]
+\pf 对 $t\ne0$，利用 Sylvester 行列式恒等式 $\det(I_m-t^{-1}AB)=\det(I_n-t^{-1}BA)$，乘以 $t^m$ 即得。两边均为多项式，数域无限，故恒等式在 $t=0$ 亦成立。特别地，矩形乘积的非零特征值及其代数重数相同。
+\ex{7.3.4}
+设 $a,b\in P^n$ 满足 $a^{\mathsf T}b=0$，求 $A=aa^{\mathsf T}+bb^{\mathsf T}$ 的特征值。
+\sol 令 $U=(a,b)$，则 $A=UU^{\mathsf T}$，而 $U^{\mathsf T}U=\operatorname{diag}(a^{\mathsf T}a,b^{\mathsf T}b)$。当 $n\ge2$，由例7.3.3，
+\[
+ \chi_A(t)=t^{n-2}(t-a^{\mathsf T}a)(t-b^{\mathsf T}b).
+\]
+故根按重数为 $n-2$ 个0及 $a^{\mathsf T}a,b^{\mathsf T}b$（两者可能为零或相等）。$n=1$ 时唯一特征值为 $a_1^2+b_1^2$。另有
+\[
+ \det A=\begin{cases}
+ a_1^2+b_1^2,&n=1,\\
+ (a_1b_2-a_2b_1)^2,&n=2,\\
+ 0,&n>2.
+ \end{cases}
+\]
+在一般数域上不能将 $a^{\mathsf T}a=0$ 直接等同于 $a=0$，此处计算不依赖该推断。
+\ex{7.3.5（2003，数学三）}
+设 $A=\begin{pmatrix}3&2&2\\2&3&2\\2&2&3\end{pmatrix}$、
+$P=\begin{pmatrix}0&1&0\\1&0&1\\0&0&1\end{pmatrix}$，$B=P^{-1}A^*P$，求 $B+2I$ 的特征值与特征向量。
+\sol $A=I_3+2J_3$，其特征值为 $7,1,1$，对应特征空间分别为 $L((1,1,1)^{\mathsf T})$ 与 $L((1,-1,0)^{\mathsf T},(1,0,-1)^{\mathsf T})$。因 $\det A=7$，$A^*$ 的对应特征值为 $1,7,7$。经 $P^{-1}$ 变换并加 $2I$，得到
+\[
+ \begin{aligned}
+ E_3&=L((0,1,1)^{\mathsf T}),\\
+ E_9&=L((-1,1,0)^{\mathsf T},(1,1,-1)^{\mathsf T}).
+ \end{aligned}
+\]
+特征值为3（一重）、9（二重），各空间非零向量为相应特征向量。
+\ex{7.3.6}
+若同阶矩阵 $A,B$ 均可在数域 $P$ 上对角化，证明其相似当且仅当特征多项式相同。
+\pf 相似保持特征多项式。反向由特征多项式相同知两矩阵的特征值及其代数重数相同，重新排列各自对角形的对角元，即可得到同一对角矩阵，因而相似。
+\ex{7.3.7}
+若 $A=\begin{pmatrix}1&-1&-1\\-1&1&a\\-1&a&1\end{pmatrix}$ 与 $B=\operatorname{diag}(2,b,2)$ 相似，求 $a,b$。
+\sol 比较迹得 $b=-1$；比较特征多项式
+\[
+ \begin{aligned}
+ \chi_A(t)&=t^3-3t^2+(1-a^2)t+(a-1)^2,\\
+ \chi_B(t)&=t^3-(4+b)t^2+(4+4b)t-4b
+ \end{aligned}
+\]
+得到 $a^2=1$、$(a-1)^2=4$，故 $a=-1,b=-1$。回代时 $A=2I_3-J_3$，其特征空间分别为 $L(\mathbf1)$（特征值 $-1$）与 $\{x:\sum_i x_i=0\}$（特征值2），维数之和为3，确实相似于 $B$。
+只比较迹与行列式会多得 $a=3$，该值甚至不满足特征多项式相同，而不只是未能保证相似。原 MD 评析混淆了这两个层次，已修正。
+\subsection{迹、行列式及重数}
+设 $\lambda_1,\ldots,\lambda_n$ 是在分裂域中计代数重数的特征根，则
+\[
+ \operatorname{tr}A=\sum_i\lambda_i,\qquad
+ \det A=\prod_i\lambda_i.
+\]
+特征根 $\lambda$ 在 $\chi_A$ 中的重数称为代数重数；特征空间维数 $n-r(A-\lambda I)$ 称为几何重数。若根不属于原数域，应在包含它的扩域中定义相应特征空间。
+\ex{7.3.8（华南理工大学）}
+证明方阵可逆当且仅当全部特征根非零。
+\pf 由 $\det A=\prod_i\lambda_i$，可逆等价于所有因子非零。
+\ex{7.3.9}
+证明任一特征值的几何重数不超过其代数重数。
+\pf 设 $\dim E_\lambda=k$，将 $E_\lambda$ 的基扩充为整个空间的基，得到相似矩阵 $\begin{pmatrix}\lambda I_k&C\\0&D\end{pmatrix}$。其特征多项式为 $(t-\lambda)^k\det(tI-D)$，故根 $\lambda$ 的代数重数至少为 $k$。原 MD 在复根情形中误用 $\mathbb R^n$ 扩充基，应在相应特征值所在的数域上进行。
+\subsection{扰动法}
+$\det(A+sI)$ 为关于 $s$ 的非零首一多项式，故至多有限个 $s$ 使 $A+sI$ 奇异。若某等式对可逆情形成立，且两边均为扰动参数的多项式，则通过恒等性可延拓至奇异情形；无需依赖实数或复数的极限理论。
+\ex{7.3.10}
+证明同阶方阵 $AB,BA$ 的特征多项式相同。
+\pf $A$ 可逆时 $BA=A^{-1}(AB)A$，故相似。一般地，将 $A$ 替换为 $A+sI$，对除有限个 $s$ 外均有
+$\det(tI-(A+sI)B)=\det(tI-B(A+sI))$。两边关于 $s$ 的多项式相同，令 $s=0$ 即得。亦可直接应用例7.3.3。
+\ex{7.3.11}
+证明同阶方阵满足 $(AB)^*=B^*A^*$。
+\pf 当两者可逆时，由 $\det(AB)(AB)^{-1}=(\det B)B^{-1}(\det A)A^{-1}$ 即得。对一般矩阵，将两矩阵同时扰动为 $A+sI,B+sI$；除有限个 $s$ 外均可逆，各对应矩阵元素均是 $s$ 的多项式，因此取 $s=0$ 后恒等式依旧成立。
+\subsection{练习与解析}
+\prob{7.3.1（2000，华中师范大学）}
+设 $A\in P^{2\times2}$、$f(t)=t^2+3t+2$，定义 $\sigma(X)=f(A)X$（$X\in P^{2\times3}$）。证明线性性，求其在基 $E_{11},E_{12},E_{13},E_{21},E_{22},E_{23}$ 下的矩阵、特征值及特征向量。
+\sol 令 $F=f(A)=(f_{ij})_{2\times2}$。左乘保持线性运算，在指定基下的矩阵为
+\[
+ M=\begin{pmatrix}f_{11}I_3&f_{12}I_3\\
+ f_{21}I_3&f_{22}I_3\end{pmatrix}.
+\]
+按列重新排列基即得到 $\operatorname{diag}(F,F,F)$，故 $\chi_M(t)=\chi_F(t)^3$。在分裂域中，若 $A$ 的根为 $\lambda_1,\lambda_2$，则 $M$ 的根为 $f(\lambda_1),f(\lambda_2)$，每个计三次；相等时合并重数。对于任一属于 $P$ 的特征值 $\mu$，取 $F-\mu I_2$ 的核的一组基 $v_1,\ldots,v_d$，则相应特征空间的基为
+\[
+ \{v_i e_j^{\mathsf T}:1\le i\le d,\ 1\le j\le3\}.
+\]
+其中 $e_j$ 是 $P^3$ 的标准基。
+原 MD 未指定 $A$，参考答案却给出 $\begin{pmatrix}0&I_3\\0&0\end{pmatrix}$ 及六重零根，这仅在 $f(A)=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 时成立。取 $A=0$ 即有 $f(A)=2I$，可否定原答案的普遍性。缺失的原题条件待扫描确认。
+\prob{7.3.2（2004，南开大学）}
+设 $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，定义 $\sigma(X)=MX-XM$。证明线性性，求标准矩阵单位有序基 $(E_{11},E_{12},E_{21},E_{22})$ 下的矩阵，并求零特征值的代数重数。
+\sol 线性性由分配律得到。逐个计算四个矩阵单位的像，得
+\[
+ N=\begin{pmatrix}
+ 0&-c&b&0\\
+ -b&a-d&0&b\\
+ c&0&d-a&-c\\
+ 0&c&-b&0
+ \end{pmatrix}.
+\]
+展开得 $\chi_N(t)=t^2[t^2-(a-d)^2-4bc]$。零根必存在，其代数重数在 $(a-d)^2+4bc=0$ 时为4，否则为2。几何重数在 $M$ 为数量矩阵时为4，否则为2：非数量二阶矩阵存在 $v$ 使 $v,Mv$ 无关，与 $M$ 交换的矩阵由其作用于 $v$ 的结果唯一确定，故交换空间恰为 $L(I,M)$。原 MD 第（2）问文字缺失，按答案恢复为求矩阵；原答案矩阵的 $(4,2)$ 元漏写 $c$。
+\prob{7.3.3（1993，北京大学）}
+设 $V=\{\begin{pmatrix}a&0&b\\0&c&0\\d&0&e\end{pmatrix}:a,b,c,d,e\in P\}$，$A=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$，定义 $\sigma(X)=AX$。证明 $V$ 是线性空间、$\sigma\in L(V)$，并求矩阵、特征值及对角化基。
+\sol $V$ 为五个矩阵单位的张成空间，基为 $(E_{11},E_{13},E_{22},E_{31},E_{33})$。左乘 $A$ 交换第一、三行而保持该空间，且是线性的。在上述基下矩阵为
+\[
+ \begin{pmatrix}
+ 0&0&0&1&0\\0&0&0&0&1\\0&0&1&0&0\\
+ 1&0&0&0&0\\0&1&0&0&0
+ \end{pmatrix}.
+\]
+特征值 $1$ 的空间基为 $E_{11}+E_{31},E_{22},E_{13}+E_{33}$；特征值 $-1$ 的空间基为 $E_{11}-E_{31},E_{13}-E_{33}$。将两组依次连接得到对角化基，矩阵为 $\operatorname{diag}(I_3,-I_2)$。原答案将第二个特征值误写为 $1$。
+\prob{7.3.4（清华大学）}
+令 $H_n=J_n$ 为全1矩阵，求 $A=\begin{pmatrix}0&H_n\\H_n&0\end{pmatrix}$ 的全部特征值及 $2n$ 个无关特征向量。
+\sol 由于 $H_n\mathbf1=n\mathbf1$，$H_n(e_1-e_j)=0$（$2\le j\le n$），可取
+\[
+ \begin{array}{c|c}
+ \lambda&\text{特征空间的一组基}\\ \hline
+ n&(\mathbf1,\mathbf1)^{\mathsf T}\\
+ -n&(\mathbf1,-\mathbf1)^{\mathsf T}\\
+ 0&(e_1-e_j,0)^{\mathsf T},(0,e_1-e_j)^{\mathsf T}
+ \quad(2\le j\le n)
+ \end{array}
+\]
+零根仅在 $n\ge2$ 时存在。两组正负向量及零空间基构成全空间的一组基，故 $\chi_A(t)=t^{2n-2}(t^2-n^2)$。原 MD 行列式中间式漏掉一半的维数，且零空间向量编号重复，现统一。
+\prob{7.3.5（中国科学院）}
+若 $P^{-1}AP=D$ 为对角阵，证明 $P$ 的各列均为 $A$ 的特征向量。
+\pf 由 $AP=PD$，逐列比较得 $Ap_i=d_{ii}p_i$；$P$ 可逆保证每列非零。
+\prob{7.3.6}
+若 $A$ 各行元素和为 $c$，证明 $c$ 为特征值且 $A^m$ 各行元素和为 $c^m$。
+\pf $A\mathbf1=c\mathbf1$，且 $\mathbf1\ne0$。归纳得 $A^m\mathbf1=c^m\mathbf1$（$m=0$ 时右侧按1理解），即为结论。
+\prob{7.3.7（2006，南开大学）}
+设 $\chi_\sigma(t)=t^n+a_{n-1}t^{n-1}+a_{n-2}t^{n-2}+\cdots+a_0$，证明
+\[
+ a_{n-2}=\tfrac12\big((\operatorname{tr}\sigma)^2-\operatorname{tr}(\sigma^2)\big).
+\]
+\pf 在分裂域上设特征根为 $\lambda_i$。由 Vieta 公式，
+$a_{n-2}=\sum_{i<j}\lambda_i\lambda_j$。上三角化表明 $\operatorname{tr}\sigma=\sum_i\lambda_i$、$\operatorname{tr}(\sigma^2)=\sum_i\lambda_i^2$，故展开平方即得。原题将两个不同的迹表达式重复写成相同符号，原答案又误把 $i<j$ 写为 $i\le j$。
+\prob{7.3.8（中国科学技术大学）}
+证明 $n$ 阶矩阵 $A=(a_{ij})$ 的全部特征根满足 $\sum_i\lambda_i^2=\sum_{i,k}a_{ik}a_{ki}$。
+\pf 上三角化得到 $\operatorname{tr}(A^2)=\sum_i\lambda_i^2$，直接计算 $A^2$ 的对角元并求和即得右边。
+\prob{7.3.9（2000，浙江大学；2004，中国科学院）}
+若 $n$ 维空间上的变换 $\sigma$ 有 $n$ 个互异特征值，证明 $\tau$ 与 $\sigma$ 交换当且仅当 $\tau=\sum_{i=0}^{n-1}c_i\sigma^i$。
+\pf 多项式显然与 $\sigma$ 交换。反之，在 $\sigma$ 的特征基下 $\sigma=\operatorname{diag}(\lambda_i)$，交换关系迫使 $\tau$ 也为对角阵，记对角元为 $\mu_i$。Lagrange 插值给出次数至多 $n-1$ 的多项式 $f$ 使 $f(\lambda_i)=\mu_i$，故 $\tau=f(\sigma)$。若在分裂域中完成计算，且两变换均定义在原数域，则由 $I,\sigma,\ldots,\sigma^{n-1}$ 的线性无关性，解出其唯一的表示系数也属于原数域。
+\prob{7.3.10（北京航空航天大学）}
+设 $\det A=0$，证明对充分小的 $0<|\varepsilon|$，$\det(A+\varepsilon I)\ne0$。
+\pf $\det(A+tI)=t^k g(t)$，其中 $k\ge1$、$g(0)\ne0$。由连续性，存在 $\delta>0$ 使 $|t|<\delta$ 时 $g(t)\ne0$。因此 $0<|\varepsilon|<\delta$ 即可。若全部特征根为零，原答案所用的最小非零根不存在；上述证明覆盖该情形。
+\prob{7.3.11（华中师范大学）}
+证明方阵任一特征值 $\lambda$ 均满足某个 $k$ 下的 Gershgorin 圆盘估计
+$|\lambda-a_{kk}|\le\sum_{j\ne k}|a_{kj}|$。
+\pf 取对应非零特征向量 $x$，选 $k$ 使 $|x_k|=\max_j|x_j|>0$。特征方程第 $k$ 行给出
+\[
+ |\lambda-a_{kk}|\,|x_k|
+ \le\sum_{j\ne k}|a_{kj}|\,|x_j|
+ \le |x_k|\sum_{j\ne k}|a_{kj}|.
+\]
+约去 $|x_k|$ 即得。原题求和下标混用了 $i,j$。
+\prob{7.3.12}
+证明 $(AB)^*=B^*A^*$。
+\pf 见例7.3.11的多项式扰动证明。
+\prob{7.3.13}
+证明 $AB$ 与 $BA$ 具有相同的特征多项式。
+\pf 见例7.3.10；原 MD 答案重复编号，合并为同一题。
+\prob{7.3.14}
+（1）若 $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ 对每行成立，证明 $A$ 可逆。（2）若 $A$ 为实矩阵且 $a_{ii}>\sum_{j\ne i}|a_{ij}|$，证明 $\det A>0$。
+\pf （1）若 $A$ 奇异，则0为特征值，由练习7.3.11，存在一行满足 $|a_{kk}|\le\sum_{j\ne k}|a_{kj}|$，矛盾。
+（2）令 $D=\operatorname{diag}(a_{11},\ldots,a_{nn})$、$A(t)=D+t(A-D)$。对每个 $t\in[0,1]$，$A(t)$ 仍严格对角占优，故其行列式连续且从不为零。由于 $\det A(0)=\prod_i a_{ii}>0$，得 $\det A(1)>0$。原题的对角元及求和下标有误，答案又将整个区间写为二点集合 $\{0,1\}$，现全部修正。
 
 \end{document}
