@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.292（晶体缺陷与Selmer预算精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.293（Bessel第二矩与张成主链精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -458,20 +458,11 @@ $5(g/2-\eta d_r)\ge g+\eta d_r$。
 势函数非负，得到所求界。
 \end{proof}
 对应 \texttt{New/Heights/OneDeterminant.lean} 的
-\texttt{exists\_few\_translates}，已独立给出精确常数5。
-应用时 $V$ 是完整列空间而非分歧子空间；
-先用 ramifying 算子映至分歧列，再经非零 $c$、
-Poincaré 映射及 good 投影。所得像包含于
-\texttt{projectedPoincare} 的像，因此同一指标集保留维数界。
-$\eta=b^{-2}$ 给定理 B 所需精确系数。
-实际 spread 来自 \texttt{Fits.exists\_translate\_finrank\_comap\_le}：
-归一化 Poincaré 系列的第二矩为正型核，
-主项常数 $1+9b^{-4}$；中心坏投影的迹与非 Bessel
-补项范数另估计，结合
-$d_r\le|\mathcal G|\deg_{\mathrm{Bessel}}\mathrm{mass}_r$
-得 spread 误差 $19b^{-4}/2$；源再吸收 ramifying 算子的
-余损失至 $b^{-2}$。正型核的尖锐估计与质量公式归一
-仍是本板块唯一需要深入的供给，不再重证有限维势函数。
+\texttt{exists\_few\_translates}。
+第\ref{core:compact-trace}节给实际 spread 的有限维接口，
+包括行空间非零与分歧算子预算；取 $\eta=b^{-2}$，
+所得分歧列平移像包含于 \texttt{projectedPoincare} 的像，
+故即为 \texttt{Data.enough\_forms} 的指标集与维数界。
 
 \subsection{IV：同一行列式及高度相消}\label{core:volume-cancel}
 固定源 \texttt{exists\_isFitFamily} 的同一族 $\theta_\iota$。
@@ -744,26 +735,13 @@ $Y=\prod_{\lambda\in\Lambda}\mathcal H_\lambda$ 的 $m$ 次幂预算
 水平素数 $N$ 为 $4mfb$，其他为零，不混入可读版系数2。
 
 \subsection{III：第二矩的精确接口}
-\texttt{Fits.exists\_translate\_finrank\_comap\_le}
-先按正的 unipotent covolume 归一化 Poincaré 映射，
-使矩阵系数等于 amplitude sum 除以该余体积。
-\texttt{sum\_le\_of\_positive\_type} 对非负正型核
-$\Theta(s)$ 在固定帧向量条件的集合 $A$ 上断言
-\[
- \sum_s\Theta(s)\le(1+9b^{-4})\,
- \mathrm{mainEnergy}(b^{-6k})^{|A|}.
-\]
-其证明对 $A$ 作逆包含归纳，通过新增一个地方的
-帧固定子空间与 \texttt{card\_mul\_sum\_det\_le} 控制补集。
-\texttt{sum\_norm\_amplitudeSum\_le} 控制非 Bessel
-补项，其归一化范数和至多 $b^{-4}c$。
-目标维数上界 \texttt{finrank\_rows\_le\_mass}
-消费 \texttt{finrank\_rows\_eq\_finrank\_goodForms}、
-\texttt{Space.algFormEquiv}、质量类和及正式度。
-不能用未验证的等维性、任意 Hilbert--Schmidt 上界
-替代带常数第二矩。保留两个核估计及实际
-Petersson 矩阵系数恒等式为开放输入；
-有限维势函数与共同基底不再重证。
+源 \texttt{Filling/Moments.lean} 的
+\texttt{sum\_le\_of\_positive\_type} 在所有集合 $A$ 上给
+$(1+9b^{-4})\mathrm{mainEnergy}\,b^{-6k|A|}$；
+其有限域归纳和尾项预算统一见第\ref{core:moment-tail}节。
+与非 Bessel 补项范数、中心坏投影迹及质量界的结合
+统一在引理\ref{core:compact-trace}后的实际应用中，
+不在此重复推导。
 
 \subsection{IV：Selmer 合格扭曲及全局预算}
 \texttt{FitTwistsExist.lean} 先针对固定 $p$ 进嵌入
@@ -973,56 +951,70 @@ $N_1$ 与 $M$ 的模数皆为 $-1$，正是
 \subsection{III：第二矩至维数的有限维桥梁}
 \begin{lemma}[迹与平均秩的桥梁]\label{core:compact-trace}
 设 $P:\mathbb C^c\to H$，$H$ 有限维复内积空间，
-$R$ 为正交投影，$F\subset\operatorname{im}R$。
-有限群 $G$ 酉作用 $\rho$，定义
-$P_s=\rho(s)P$、$U_s=(RP_s)^{-1}F$。设
+$G$ 为有限群、$\rho$ 为酉表示，$R$ 为正交投影，
+$F\subset\operatorname{im}R$。写 $P_s=\rho(s)P$、
+$U_s=(RP_s)^{-1}F$，并置
 \[
  E_0=\sum_i\|(P^*P-I)e_i\|,\quad
  B=|G|^{-1}\sum_s\|(I-R)P_s\|_{\rm HS}^2,\quad
  A=|G|^{-1}\sum_sP_sP_s^*.
 \]
-则存在 $s$ 使
+则某个 $s$ 满足
 $\dim U_s\le E_0+B+\sqrt{\dim F\,\operatorname{tr}(A^2)}$。
 \end{lemma}
 \begin{proof}
-令 $Q_s$ 为到 $U_s$ 的正交投影。
-$\operatorname{tr}Q_s=\dim U_s$，且
-$|\operatorname{tr}(Q_s(I-P_s^*P_s))|
-\le\sum_i\|Q_se_i\|\|(I-P^*P)e_i\|\le E_0$。
-因此 $\dim U_s-E_0\le\sum_{u\in\mathcal B_s}\|P_su\|^2$，
-其中 $\mathcal B_s$ 为 $U_s$ 的正交规范基。
-对 $u\in U_s$，$RP_su\in F\subset\operatorname{im}R$，
-故 $\|P_su\|^2=\|\operatorname{pr}_FP_su\|^2+
-\|(I-R)P_su\|^2$。
-扩充正交基并用非负性，
+设 $Q_s$ 为到 $U_s$ 的正交投影。
+由迹及 Cauchy--Schwarz，
+$|\operatorname{tr}(Q_s(I-P_s^*P_s))|\le E_0$。
+在 $U_s$ 上 $RP_s$ 的像属于 $F$，正交分解给
+$\|P_su\|^2=\|\operatorname{pr}_FP_su\|^2+\|(I-R)P_su\|^2$。
+对其正交规范基求和并扩充到全空间，得
 $\dim U_s\le E_0+\|\operatorname{pr}_FP_s\|_{\rm HS}^2+
 \|(I-R)P_s\|_{\rm HS}^2$。
-取群平均，第一项平均为
-$\operatorname{tr}(\operatorname{pr}_F A)$，
-由 Hilbert--Schmidt Cauchy--Schwarz 得结论。
+取群平均，第一平方范数平均为 $\operatorname{tr}(\operatorname{pr}_F A)$，
+由 Hilbert--Schmidt Cauchy--Schwarz 即得结论。
+又由迹循环性及群换元，
+\[
+ \operatorname{tr}(A^2)=|G|^{-1}\sum_s\|P^*\rho(s)P\|_{\rm HS}^2.
+\]
 \end{proof}
-迹循环性及每个 $a^{-1}b$ 有 $|G|$ 对表示给
-\[
- \operatorname{tr}(A^2)
- =|G|^{-1}\sum_{s\in G}\|P^*\rho(s)P\|_{\rm HS}^2 .
-\]
-设 $\mu=|G|\deg_{\rm Bessel}\mathrm{mass}_r$，
-$d_r=\dim\operatorname{im}R>0$ 且 $d_r\le\mu$。
-若实际核估计给
-$\operatorname{tr}(A^2)\le(1+9b^{-4})c^2/\mu$，
-以 $\phi=\dim F/d_r$ 有
-\[
- \sqrt{\dim F\,\operatorname{tr}(A^2)}
- \le c\sqrt{\phi(1+9b^{-4})}
- \le\tfrac c2(1+\phi+9b^{-4}).
-\]
-若第一矩及坏投影给 $E_0+B\le5cb^{-4}$，
-即恢复所需 $\tfrac c2(1+\phi+19b^{-4})$。
-此有限维桥梁对应
-\texttt{finrank\_sub\_le\_re\_inner\_dyadSum}
-及 \texttt{Fits.exists\_translate\_finrank\_comap\_le}。
-实际第二矩及坏投影数值仍待 Poincare 核验证，
-不能用 spread 倒推其前件。
+这在正交投影情形直接对应源
+\texttt{finrank\_sub\_le\_re\_inner\_dyadSum}。
+
+\paragraph{接入实际 Poincaré 归一化。}
+源 \texttt{Fits.exists\_translate\_finrank\_comap\_le} 将原映射乘
+$(c_0\nu)^{-1/2}$，其中 $c_0>0$ 为矩阵系数比例、
+$\nu=\mathrm{unipCovolume}>0$，使归一化系数为 amplitude sum 除以 $\nu$。
+记 $c=\mathrm{columnDim}$、$u=b^{-4}$、
+$\mu=|G|\mathrm{besselDegree}\,\mathrm{mass}_r$。
+\texttt{Setup.lean} 的 \texttt{mainEnergy} 恰为
+$c^2/(\mathrm{besselDegree}\,\mathrm{mass}_r)$，
+故实际能量上界（$A$ 为空集）给
+$\operatorname{tr}(A^2)\le(1+9u)c^2/\mu$；
+这里迹公式中的 $A$ 是平均算子，不是固定处集合。
+源 \texttt{finrank\_rows\_le\_mass} 给 $d_r\le\mu$。
+第一矩的 Bessel 单位项是恒等矩阵；
+\texttt{sum\_norm\_amplitudeSum\_le}（取恒等投影）给 $E_0\le cu$。
+两个水平群因子的中心正交投影记为 $R_0,R_1$，$R=R_0R_1$。
+因两者交换，$I-R\le(I-R_0)+(I-R_1)$；
+各坏投影的 Bessel 迹由 \texttt{re\_trace\_besselS\_le} 给 $cu$，
+非 Bessel 补迹由同一范数估计给 $cu$，故 $B\le4cu$。
+此处仍须消费实际 Bessel 单位项、中央投影及两个迹估计，不从 spread 倒推。
+
+令 $\phi=\dim F/d_r$；当 $d_r=0$ 按源取 $\phi=0$，
+且 $\dim F=0$，根式项为零。
+否则由 $d_r\le\mu$ 及均值不等式，根式项至多
+$c\sqrt{\phi(1+9u)}\le c(1+\phi+9u)/2$。
+于是总界为 $c((1+\phi)/2+19u/2)$。
+再用 \texttt{ramifyingOp\_finrank\_comap\_and\_short}
+（第三十二层）增加至多 $fc/(N-1)$，
+非零标量及群平移不改变该原像维数；
+源尺度 $19b^{-4}/2+f/(N-1)\le b^{-2}$ 给所需 spread。
+若 $d_r=0$，取 $F=0$，所有原像为完整列空间，
+得到 $c\le(1/2+b^{-2})c$，与 $c>0,b\ge1000$ 矛盾。
+故行空间非零不须预先假定。
+应用引理\ref{core:compact-few}即可得定理 B 的指标数及维数，
+仍以实际核、质量、Petersson 恒等式和数据尺度为前件。
 
 \subsection{II：初等因子真实构造}
 \texttt{Columns.hasType\_markOperator} 先取自由水平
@@ -1360,63 +1352,19 @@ $(I+A)(I-A)=I$。
 从真实局部声明继续证明，不把它们称为标准 Schur 理论。
 
 \subsection{III：尖锐第二矩的常数预算}
-令 $u=b^{-4}$，$0<u\le10^{-12}$，$K_A=
-(1+9u)\mathcal M b^{-6k|A|}$，$\mathcal M$ 为
-\texttt{mainEnergy}。源的 \texttt{energy\_fixingSet\_le}
-给固定集的能量上界 $(1-u)K_A$。
-\texttt{sum\_le\_of\_positive\_type} 的证明不靠
-粗糙的全群能量界，而是在每个新增处的奇异 minor
-集合上利用前一节正型 Fourier 引理作逆包含归纳。
-
+令 $u=b^{-4}$、$K_A=(1+9u)\mathcal M b^{-6k|A|}$，
+$\mathcal M=\mathrm{mainEnergy}$。
 \begin{lemma}[固定集和尾部的归纳吸收]\label{core:compact-absorb}
-设有限集合 $W$，非负正型权 $\Theta$ 满足
-固定条件 $A\subset W$，$S=\sum_s\Theta(s)$。
-固定集 $\Omega_A$ 内权和至多 $(1-u)K_A$。
-若在假设 $S>K_A$ 时，利用严格更大的固定条件
-所得到的尾部估计为
-$\sum_{s\notin\Omega_A}\Theta(s)\le uS$，
+若 $0<u<1$，非负权的总和 $S$ 在固定集 $\Omega_A$ 内
+至多 $(1-u)K_A$，且反证假设 $S>K_A$ 下的尾部至多 $uS$，
 则 $S\le K_A$。
 \end{lemma}
 \begin{proof}
-$S\le(1-u)K_A+uS$，且 $1-u>0$，移项即矛盾。
-最大集合 $A=W$ 时 support 本身在固定集内，
-尾部为零，故逆包含归纳基例成立。
+相加得到 $(1-u)S\le(1-u)K_A$，矛盾。
 \end{proof}
-逐处估计源用 $3S/b^{10}$ 控制每个坏 minor
-指标纤维，继而使用指标个数及剩余域大小
-将总尾部吸收为 $uS$。这一具体纤维数值证明
-仍需 \texttt{fixingSet} 的完整 minor 定义与
-\texttt{card\_mul\_sum\_det\_le} 的实参核验。
-源在更大 $A$ 上的界为 $b^{-6k}K_A$；
-在反证假设下可放宽为 $b^{-6k}S$，
-正是 Fourier 引理中的 $Y$，不是对同一 $A$
-循环使用待证结论。
-
-固定集能量的实际构造可精确拆为三项：
-\texttt{CrudeEnergy.energy\_le\_of\_linkEnergy\_le}
-将非零判别式的相干 link 主项 $w$ 转成
-$(1+u)^2w+b^{-12}C$；
-\texttt{exists\_finite\_sieveSystem} 给同一有限
-sieve 系统；\texttt{sum\_blocks\_le\_topKernel}
-给该系统的块积分上界。最后
-\texttt{IsAdmissible.packetConst\_mul\_mass\_le}
-把体积常数与质量归一化。
-若以 $D_A=\mathcal M b^{-6k|A|}$ 记尺度，
-主项界 $w\le(1+u)D_A$，尾项
-$b^{-12}C\le uD_A$（这是须验证的实际尾项预算），
-则
-\[
- (1+u)^2w+b^{-12}C
- \le((1+u)^3+u)D_A
- \le(1-u)(1+9u)D_A .
-\]
-最后一步等价于 $4u-12u^2-u^3\ge0$，
-在 $0<u\le10^{-12}$ 成立。
-这个有余量的条件性吸收仅为纸面替代算术，
-不声称源的 $C$ 已满足该放宽预算。
-需要实际核对尾项尺度、有限 sieve、局部 top
-kernel 与 packet/mass 的正规化，不能从归纳
-结论倒推出这些估计。
+实际固定集的奇异 minor 尾部及 CrudeEnergy 常数预算
+统一见第\ref{core:moment-tail}节；逆包含归纳只用严格更大的固定集合，
+不循环使用待证界。
 
 \subsection{IV：DVR 对偶与 Fitting 理想的长度代价}
 令 $O$ 为 DVR、$\varpi$ 为均匀化元，$p\ne0$。
@@ -1626,7 +1574,7 @@ $z(y)_i^{\kappa_i}=g_i(z(y))$，以及每个点的
 Frobenius 三角特化、\texttt{hz} 及根群平移提供。
 本引理不证明这些具体局部前件，近似投影仍开放。
 
-\subsection{III：实际奇异 minor 尾部的常数闭合}
+\subsection{III：实际奇异 minor 尾部与主能量预算}\label{core:moment-tail}
 使用 \texttt{CrudeBoundDefs.lean} 的
 \texttt{fixingSet}：除了 $A$ 中固定向量外，
 若 $A$ 不含全部选定处，还要求至少一个处
@@ -9599,42 +9547,18 @@ $3(\kappa+(48(\eta+W)+4)d)$，
 仍未验证实际 period 格子提升和安全性。
 
 \subsection{III：Bessel 能量的剩余直接依赖}
-核对 \texttt{New/Filling/Moments.lean} 的
-\texttt{energy\_fixingSet\_le}。
-它给出的实际估计是
-\[
- E_\Sigma\le(1-b^{-4})(1+9b^{-4})
-                  \mathcal D\,b^{-6k|\Sigma|},
- \qquad \mathcal D=\mathrm{mainEnergy}.
-\]
-源先用 \texttt{energy\_le\_of\_linkEnergy\_le}
-分开主项及尾项；令 $y=b^{-6k|\Sigma|}$，
-实际需要 $\mathrm{tailScale}^{20}
-\mathrm{besselEnergy}\le y\mathcal D$。
-在 linkEnergy 的有限截断上，
-\texttt{exists\_hasSum\_cosetAmplitude}
-先分解成陪集幅度，再在包含该有限支撑的
-共同额外水平上调用
-\texttt{exists\_finite\_sieveSystem}、
-\texttt{sum\_blocks\_le\_topKernel} 和
-\texttt{Sieve} 的估计。
-极限是先固定有限块集合，再增加陪集截断，
-最后利用共同额外水平的存在及
-非负能量上界取极限；不能把任意截断的
-幅度绝对值误认为原幅度的单调近似。
-局部相关积分的乘积须由
-\texttt{besselSys.band\_limits} 供给。
-末端常数另消费
-\texttt{IsAdmissible.packetConst\_mul\_mass\_le}
-与实参数尺度吸收，未由此前正型核自动得到。
-\texttt{TopFloor.floorZeroForm\_le\_main\_term}
-是底层局部核的独立输入，
-并通过 \texttt{FixedLines.lean} 接入固定条件。
-因此下一步优先核验局部 top kernel
-及 bottom floor 的实质性供给，而非
-重复主稿已有少量平移势函数。
-本节只是确定定理 B 的直接缺口，
-没有新增已闭合的 Bessel 积分证明。
+第\ref{core:moment-tail}节已统一 \texttt{energy\_fixingSet\_le}
+的目标常数及尾项。剩余相干 link 主项依赖
+\texttt{exists\_hasSum\_cosetAmplitude} 的有限陪集截断、
+\texttt{exists\_finite\_sieveSystem}、\texttt{sum\_blocks\_le\_topKernel}
+及 \texttt{Sieve}。先固定有限块、再增加陪集截断，
+在容纳全部支撑的共同额外水平上取极限；
+不可把截断幅度绝对值视为单调近似。
+相关积分乘积消费 \texttt{besselSys.band\_limits}，
+归一化消费 \texttt{IsAdmissible.packetConst\_mul\_mass\_le}；
+底层独立输入 \texttt{TopFloor.floorZeroForm\_le\_main\_term}
+经 \texttt{FixedLines.lean} 接入固定条件。
+这些实际分析前件仍待验收。
 
 \section{第二十八层：Bessel 底层主项与固定向量的衰减（v0.284）}
 \subsection{III：相位、有限向量与主项的准确正规化}
