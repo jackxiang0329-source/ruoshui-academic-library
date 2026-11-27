@@ -3038,146 +3038,101 @@ joint invariance 及 $N$ 处 paired chain；最终源声明为
 不按 $p$ 或扭曲重选正规化。实际 Weil 算子及 jet 整性仍待验收。
 
 \subsection{分裂处剩余坐标与成对 Fourier 链}\label{core:paired-fourier} % 原v0.289
-核对 \texttt{New/Seesaw/NamesAtSplitLevel.lean}。
-$N$ 完全分裂，$P=\mathrm{nonInducedPlaces}$、$S=\mathrm{piPlaces}$
-分别从每共轭对选一处（未必同一处），
-$P\cap\bar P=S\cap\bar S=\varnothing$、$P\cup\bar P=S\cup\bar S$。
-$R=\prod_{w\in P}O_w$、$A=R/NR\simeq\prod_{w\in P}\mathbb F_N$。
-对任一选择集（如 $S$），
-$\mathrm{residueOverN}(y)$ 为该处剩余代表除以 $N$、余处0；
-$z-\mathrm{residueOverN}(y)$ 在 $S$ 上整当且仅当
-$Nz$ 在 $S$ 上整且 $y$ 等于其约化 $b$。
-仅在 $Nz$ 整时 $b$ 唯一，否则任取，条件恒假。
-令 $\epsilon,j$ 为 $S,P$ 的幂等元，$p=1+(N-1)\epsilon$、$p'=N+1-p$。
-对末列 $t$ 与末行 $s$，在 $S$ 上应用此结论于 $z=jt+\overline{js}$，
-得两个条件 $j(t-\mathrm{residueOverN}(y))$、
-$j(s-\overline{\mathrm{residueOverN}(y)})$ 同时整
-当且仅当 $jpt,jp's$ 整且 $y=b$。
-逐坐标只有一个可能非零项，不能分别选末行末列的剩余值。
-用 \texttt{psi0\_congr} 与 \texttt{reduction\_eq\_iff} 比较相位，
-张量求值分离性给
+源 \texttt{NamesAtSplitLevel.lean}。$N$ 完全分裂；
+$P=\mathrm{nonInducedPlaces},S=\mathrm{piPlaces}$ 各从每共轭对选一处，
+$P\cup\bar P=S\cup\bar S$、各与自身共轭不交。
+$R=\prod_{w\in P}O_w$、$A=R/NR$。
+$\mathrm{residueOverN}(y)$ 为指定处剩余代表除以 $N$、余处0；
+$z-\mathrm{residueOverN}(y)$ 在指定处整 iff $Nz$ 整且 $y$ 为其约化。
+令 $j,\epsilon$ 为 $P,S$ 的幂等元，$p=1+(N-1)\epsilon,p'=N+1-p$。
+对末列 $t$、末行 $s$，在 $S$ 上将此判断用于 $jt+\overline{js}$：
+$j(t-\mathrm{residueOverN}(y))$、$j(s-\overline{\mathrm{residueOverN}(y)})$
+同时整 iff $jpt,jp's$ 整且 $y$ 为同一个约化值。
+故逐坐标至多一项非零；相位同余、张量求值分离及实际
+\texttt{name\_schrodingerAct\_boxIndicator} 给
 \[
  \mathrm{translateSum}(\operatorname{proj}_S v\otimes\operatorname{proj}_S v')
  =\sum_y\mathrm{name}(b_y(\cdot D))v\otimes\mathrm{name}(c_y(D'\cdot))v'.
 \]
-$D,D'$ 在 $P\cap S,P\setminus S$ 的末坐标乘 $N$；
-$b_y$ 为整末列约化等于 $y$ 的指示，$c_y$ 为整末行与 $y$ 的
-加法字符，非整处0。实际 \texttt{name\_schrodingerAct\_boxIndicator}
-仍是 Weil 实现前件。
+$D,D'$ 在 $P\cap S,P\setminus S$ 的末坐标乘 $N$，
+$b_y$ 为整末列的剩余指示，$c_y$ 为整末行的加法字符（非整零）。
 
-写 $e$ 为末标准向量，$u=\operatorname{diag}(1,\ldots,1,N^{-1})$。
-当 $y_{\rm last}\in A^\times$，以末列换为 $y$ 的单位矩阵 $C$，
-取 $k_y=y_{\rm last}^{-1}CC^T$，可逆且末行末列均为 $y$
-（$C^Te=y_{\rm last}e$）。逐域提升为 $\widetilde k_y\in\operatorname{GL}(R)$。
-源 Fourier 算子为
-$\mathscr F_j=\rho_j(u)\sum_{y_{\rm last}\in A^\times}
- \psi_N(y_{\rm last})\rho_j(\widetilde k_y)$，
-无除以向量数，不对任意表示断言提升无关性。
-分块 $X=(\begin{smallmatrix}B&a\\ b&c\end{smallmatrix})$，
-$u_{\rm out}^{-1}Xu_{\rm in}=(\begin{smallmatrix}B&N^{-1}a\\ Nb&c\end{smallmatrix})$
-整且末行约化 $e^T$ 等价于 $X$ 整且末列约化 $e$；
-这即 \texttt{lastRowDatum\_conj\_u0}。
-
-源 \texttt{LiftLaw} 的真实前件为整双侧等变性
+末标准向量 $e$、$u=\operatorname{diag}(1,\ldots,1,N^{-1})$。
+$y_{\rm last}$ 为单位时，单位矩阵末列换为 $y$ 得 $C$，
+$k_y=y_{\rm last}^{-1}CC^T$ 可逆且末行末列均为 $y$；
+逐域提升 $\widetilde k_y\in\operatorname{GL}(R)$。
+源 $\mathscr F_j=\rho_j(u)\sum_{y_{\rm last}\in A^\times}
+\psi_N(y_{\rm last})\rho_j(\widetilde k_y)$，
+无项数除法，不对任意表示宣称提升无关。
+对块矩阵 $X=(\begin{smallmatrix}B&a\\b&c\end{smallmatrix})$，
+$u_{\rm out}^{-1}Xu_{\rm in}=(\begin{smallmatrix}B&N^{-1}a\\Nb&c\end{smallmatrix})$，
+整且末行约化 $e^T$ iff $X$ 整且末列约化 $e$。
+实际 \texttt{LiftLaw} 要求整双侧等变性
 $\rho_{j+1}(b)L_j[f(\bar b\,\cdot\,\bar a)]\rho_j(a)=L_j[f]$
-（上横线为剩余约化），及
-$\rho_{j+1}(u)L_j[e_{\rm row}]=\gamma_j L_j[b_e]\rho_j(u)$。
-前者消费 \texttt{pairWeilFinite\_name} 及整单位上的行列式字符平凡，
-后者消费上述末行末列转换及实际 $\gamma_j$。
-分歧条件为每处 $w$ 有仅在该分量可非平凡的标量 $x_w$，
-$\phi=(1-\rho_j(x_w))\phi_w$（第\ref{core:ramified-short}节），
-共轭处为 inverse transpose。
-若 $f$ 在该标量下不变，则 $L_j[f]\phi=0$。
-故末坐标有零分量的 Fourier 项消失，只留 $A^\times$；
-按向量分组并用 $k_y$ 与整双侧等变性，源得到
-$\rho_{j+1}(u)L_j[c_e]\phi=\mathscr F_{j+1}L_j[b_e]\phi
- =\gamma_j L_j[b_e]\mathscr F_j\phi$，
-即 \texttt{LiftLaw.u0\_charDatum\_eq\_fourierOp}。
-这不是任意 theta 提升的无条件恒等式。
-
-令 $B_j=L_j[b_e]$。$\mathscr F_0$ 与整标量交换，
-$B_j\rho_j(x)=\rho_{j+1}(x)B_j$，故链仍分歧。
-移动算子得
-$\mathscr F_j B_{j-1}\cdots B_0\mathscr F_0^q\phi
- =(\prod_{l<j}\gamma_l)B_{j-1}\cdots B_0\mathscr F_0^{q+1}\phi$。
-第 $i$ 对中有零向量分量的项消失；
-其余向量逐域延拓成基，用同一个 $A$ 上可逆矩阵移到 $e$，
-中间矩阵及其逆相消，故每项相同。
-中间秩 $r_i\ge1$ 时项数 $o_i=\prod_{w\in P}(N^{r_i}-1)$，
-为 $N$ 进单位。源 \texttt{compUpTo\_pairs\_eq\_smul}
-给 $q$ 对的标量
-$\prod_{i<q}(d_i o_i\prod_{l<2i+2}\gamma_l)$，
-乘 $B_{2q-1}\cdots B_0\mathscr F_0^q\phi$；
-早期 $\gamma_l$ 重复出现，不能只乘一次。
-实际 diagPointN 运输、pairWeil 名字变换及
-\texttt{norm\_detCharAt\_diagN\_le} 给共同标量 $t$ 的界
-$\|t\|_N\le N^{2mfb}$（同一固定嵌入下适用所有数据族及分歧列）。
-不能由 $o_i$ 为单位断言 $\gamma_l$ 为单位。
+（横线为剩余约化）及
+$\rho_{j+1}(u)L_j[e_{\rm row}]=\gamma_jL_j[b_e]\rho_j(u)$；
+须消费 Weil 名字实现、整单位行列式字符平凡与实际 $\gamma_j$。
+分歧列 $\phi=(1-\rho_j(x_w))\phi_w$ 对每处有局部标量差分，
+共轭侧 inverse transpose；不变测试函数杀 $\phi$。
+因此末坐标有零分量的项消失，按 $k_y$ 分组得
+\[
+ \rho_{j+1}(u)L_j[c_e]\phi
+ =\mathscr F_{j+1}L_j[b_e]\phi=\gamma_jL_j[b_e]\mathscr F_j\phi .
+\]
+置 $B_j=L_j[b_e]$，$B_j$ 等变、$\mathscr F_0$ 与整标量交换，
+链保持分歧；递推移动 $\mathscr F_j$ 给因子 $\prod_{l<j}\gamma_l$。
+第 $i$ 对中零向量分量项消失，其余逐域延拓为基，
+用可逆矩阵移到 $e$，中间矩阵与逆相消，各项相同。
+中间秩 $r_i$ 的项数 $o_i=\prod_{w\in P}(N^{r_i}-1)$ 为 $N$ 进单位。
+\texttt{compUpTo\_pairs\_eq\_smul} 给 $q$ 对的标量
+$\prod_{i<q}(d_i o_i\prod_{l<2i+2}\gamma_l)$ 乘
+$B_{2q-1}\cdots B_0\mathscr F_0^q\phi$；
+早期 $\gamma_l$ 重复计入。实际 diagPointN 运输及
+\texttt{norm\_detCharAt\_diagN\_le} 给共同标量 $\|t\|_N\le N^{2mfb}$，
+不由 $o_i$ 为单位推出 $\gamma_l$ 为单位。
 
 \subsection{公共整模与水平素数 raising}\label{core:level-N} % 原v0.289
-核对 \texttt{New/Seesaw/LiftCharacters.lean}。
-$r=|X_0|$，$I$ 为自由类代表与 WeylIndex 乘积，$|I|=d=\dim C$。
-令 $T_a=\sum_{i\in I}\sum_\tau\mathrm{tableauWeight}(i,\tau,a)$。
-交换两个坐标将 $\operatorname{diag}(2,1,\ldots)$ 的两种位置共轭，
-Weyl 表示行列式不变，得 $2^{T_a}=2^{T_b}$，故 $T_a$ 相等。
-源 \texttt{sum\_tableauWeight}、\texttt{sum\_height\_mul\_kappa\_le}
-给 $\sum_a T_a\le dfa$（右侧 $a$ 为权参数），
-故 $T_{\rm last}\le dfa/r$。
-记 $\mathcal A(D)$ 为移动点整列模，$D_j=\mathrm{diagPointN}(j)$。
-对 $P$ 的子集 $B$，$d_B=\mathrm{embedGL}(\mathrm{diagN}(B))^{-1}$，
-源给
+源 \texttt{LiftCharacters.exists\_indexDvd\_fourierOp\_pow}。
+$r=|X_0|$，$I$ 为自由类与 WeylIndex 乘积，$|I|=d=\dim C$，
+$T_a=\sum_{i\in I,\tau}\mathrm{tableauWeight}(i,\tau,a)$。
+对角 $2$ 的位置互换为共轭，Weyl 行列式给 $2^{T_a}=2^{T_b}$，
+故 $T_a$ 相等；源总权界 $\sum_a T_a\le dfa$（右侧 $a$ 为权参数）
+给 $T_{\rm last}\le dfa/r$。
+移动整模 $\mathcal A(D)$、$D_j=\mathrm{diagPointN}(j)$；
+对 $B\subset P$，$d_B=\mathrm{embedGL}(\mathrm{diagN}(B))^{-1}$。
+有理整代表选择及自由求值下的对角算子行列式 $N^{T_{\rm last}}$、
+真实 Weyl 格子识别与 IndexDvd.comap 给
 $\operatorname{IndexDvd}(\mathcal A(D_0d_B),\mathcal A(D_0),N^{T_{\rm last}})$。
-证明用 \texttt{exists\_mul\_mem\_integralAbove} 选各类有理整代表，
-自由求值坐标中的对角算子指数为各 tableau 末权和，
-行列式 $N^{T_{\rm last}}$；用 \texttt{weylGauge\_embFin}、
-\texttt{weylGauge\_mul} 的真实格子识别及 IndexDvd.comap。
-这是有限生成整模指数见证，不把非离散估值环商的基数当整数。
-
-\texttt{fourierOp\_mem\_column} 消费
-\texttt{mirabolic\_fix\_fourierOp}、
-\texttt{atPlaces\_conj\_mem\_mirabolic}，以水平末列同余及剩余置换
-证明算子保持列空间。每个 $\widetilde k_y$ 整、字符为根单位，
-非 Archimedean 三角不等式无项数损失。
-源先用 $B=S$ 的指数见证，再沿 $\mathscr F_0$ 作 comap 并用 $B=P$，
+实际 mirabolic 末列同余及剩余置换使 $\mathscr F_0$ 保持列空间；
+整提升、根单位与超度量不等式无项数损失。
+先用 $B=S$，再沿 $\mathscr F_0$ 作 comap 并用 $B=P$，
 指数乘法给
 \[
  \operatorname{IndexDvd}\bigl(\mathcal A(1),
- (\mathscr F_0^{\varrho+1})^{-1}\mathcal A(D_0),
- N^{(\varrho+2)T_{\rm last}}\bigr).
+ (\mathscr F_0^{\varrho+1})^{-1}\mathcal A(D_0),N^{(\varrho+2)T_{\rm last}}\bigr).
 \]
-由 $(\varrho+2)fa/r\le4mfb$ 得 $e_N\le4mfb\,d$；
-同一嵌入的子模先于扭曲与 good datum 选择。
-这即 \texttt{exists\_indexDvd\_fourierOp\_pow}，
-仍消费有理整代表及实际 mirabolic 水平识别。
+$(\varrho+2)fa/r\le4mfb$，故 $e_N\le4mfb\,d$。
+固定 $N$ 进嵌入后子模先于扭曲、good datum；
+不把非离散估值环的商基数当作指数。
 
-源 \texttt{Curve/ConjugatesOfJets.lean} 的 \texttt{Kernel.raises}
-以 jetMatrix 的 gauge 控制所有输入输出；加法取最大值，乘标量取其
-$p$ 进范数。\texttt{mem\_raises\_of\_jet\_bound} 通过有理变换、
-\texttt{Kernel.equivariant}、\texttt{pairWeil\_mem\_standardData}
-转入加权 jet entries。对 $\mathrm{Std}_\delta$，$\delta\ne0$，
-\texttt{norm\_jet\_jetSeries\_le\_one} 与 Schur jet 齐次性给
-\[
- \mathrm{raises}(1,1,(\|\iota_p(c)\|/\|\iota_p(\bar\delta P.d)\|)^L),
- \qquad L=\mathrm{boxes}(\kappa,|X_{j+1}|).
-\]
-$c$ 为 jetScale 外伸缩，$P.d$ 为 CM 参数，非列维数。
-在 $p=N$ 时 \texttt{name\_lastColDatum\_mem\_raises}
-以二次子域元素 $c_0(P.d)-c$ 和分裂同余选择 $\delta$，
-使 $\|\iota_N(\bar\delta P.d)\|\ge1$ 且满足
-\texttt{isAdmissibleComb\_name} 支撑；不能任取 $\delta=N$。
-盒数预算与整组合给每层 $N^{fb}$。
+源 \texttt{ConjugatesOfJets.mem\_raises\_of\_jet\_bound}
+以 jetMatrix gauge、有理变换、等变性及标准 Weil 数据转入加权 jet entries。
+$\mathrm{Std}_\delta$、$\delta\ne0$，jetSeries 整性及 Schur 齐次性给
+$\mathrm{raises}(1,1,(\|\iota_p(c)\|/\|\iota_p(\bar\delta P.d)\|)^L)$，
+$L=\mathrm{boxes}(\kappa,|X_{j+1}|)$，$c$ 为 jetScale、$P.d$ 为 CM 参数。
+在 $p=N$，源 \texttt{name\_lastColDatum\_mem\_raises}
+用二次子域 $c_0(P.d)-c$ 与分裂同余选择 $\delta$，
+使 $\|\iota_N(\bar\delta P.d)\|\ge1$ 且满足实际 admissible 支撑，
+不能任取 $\delta=N$。
+盒数预算、整组合给每层 $N^{fb}$；
 若 $\mathscr F_0^{\varrho+1}\phi\in\mathcal A(D_0)$，
-链给 $N^{mfb}$，再乘第\ref{core:paired-fourier}节标量，
-\[
- \mathrm{GaugeLe}(1,N^{3mfb},B_\mu^\Psi\phi).
-\]
+链给 $N^{mfb}$，乘第\ref{core:paired-fourier}节共同标量界得
+$\mathrm{GaugeLe}(1,N^{3mfb},B_\mu^\Psi\phi)$。
 消费 \texttt{GaugeLe.restrictToY\_of\_diag}、
-\texttt{IsGoodDatum.chain\_at\_N} 与 $N$ 同导子互素的整系数。
-取整数 $\beta\le-3mfb$，乘 $N^{-\beta}$ 后 gauge 至多1。
-\texttt{LocalStatement.exists\_indexDvd\_Bmu\_divisible}
-的 $p=N$ 分支用 allowedLoss 覆盖两预算，仍须核对 ceiling 前件。
-实际 Weil 名字变换、标准数据 jet 整性及行列式字符估值
-尚未独立闭合，不将条件式链称为无条件定理 A。
+\texttt{IsGoodDatum.chain\_at\_N} 与导子素于 $N$。
+整数 $\beta\le-3mfb$ 时 $N^{-\beta}$ 后 gauge 至多1；
+第\ref{core:local-divisible}节的 $p=N$ 分支须核对 allowedLoss 覆盖两预算及 ceiling。
+实际 Weil 名字、标准 jet 格子及字符估值仍待验收。
 
 \section{高度比较：公共行列式与余体积下界}\label{core:block-height}
 \subsection{同一行列式及高度相消}\label{core:volume-cancel} % 原v0.258
