@@ -16,7 +16,7 @@
 \chapter*{版本与进度}
 原书：高等教育出版社，2014年，ISBN 978-7-04-041057-0。
 据用户上传的合并稿整理，保留原编号，证明独立补全；非官方版本。
-累计处理201--400文件第8298--9089行及401--600文件第1--8887行。第十八轮新增410源行，完成§10.4共轭梯度法（10.15--10.22）及6道章末习题；累计9679/17945行，剩余8266行；下一断点第8888行（第十一章构造，第四篇模）。例9.3题面与原解冲突仍待原扫描核实；区段覆盖不等于全书终审。
+累计处理201--400文件第8298--9089行、401--600文件全部9394行及601--771文件第1--134行。第十九轮新增641源行，完成第十一章§11.1直积和直和、§11.2张量积（编号11.1--11.20）；累计10320/17945行，剩余7625行；下一断点601--771文件第135行（§11.3纤维积和纤维和）。原交换图以泛性质等式表达；例9.3原扫描待核，区段覆盖不等于全书终审。
 非数学宣传、发行信息不转录；原图未取得，涉及交换图以等式或明确的箭头重建。正式 ElegantBook 编译及全书数学终审待完成。
 
 \chapter{线性代数预备知识}
@@ -2092,6 +2092,163 @@ A^{-1}-(A+E)^{-1}=\sum_{k=1}^\infty(-1)^{k+1}H^kA^{-1}.
 原题的分子分母混用两种范数符号，现统一。若 $b=0$，两个解均为0，相对误差不定义。
 \ans{10-6} (a) 设对称正定矩阵的互异特征值为 $\mu_1,\ldots,\mu_m$，将 $r_0$ 在相应本征子空间上的正交投影记为 $v_j$。则 $A^kr_0=\sum_j\mu_j^kv_j$，所以全部 Krylov 向量包含于 $\operatorname{span}(v_1,\ldots,v_m)$，维数不超过 $m$。
 (b) 由命题10.17，停止前的非零残差彼此正交且属于该 Krylov 空间；因此最多有 $m$ 个非零残差，初始残差计为 $r_0$，至迟 $r_m=0$。故精确算术下最多 $m$ 次迭代即达精确解，比原题的 $m+1$ 步上界更强。亦可用 $q(t)=\prod_{j=1}^m(1-t/\mu_j)$，其满足 $q(0)=1,q(A)=0$，代入10.19的多项式最小化公式得证。
+
+
+\chapter{构造}
+本章以含幺环上的模为对象，研究由给定模及同态构造直积、直和、张量积、纤维积、纤维和、逆极限、正极限与过滤模的方法。这些构造的泛性质可推广至第十四章的范畴理论。除张量积中特别注明右模外，默认采用左模；模的单位作用均为恒等。原书提及 Tannakian 范畴，本章不展开。
+
+\section{直积和直和}
+\subsection{直积（11.1.1）}
+\ans{定义11.1} 给定指标集 $I$ 及模族 $(M_\alpha)_{\alpha\in I}$。若模 $P$ 配有同态 $p_\alpha:P\to M_\alpha$，且对任意模 $M$ 与同态族 $f_\alpha:M\to M_\alpha$，存在唯一同态 $f:M\to P$ 使
+\[
+p_\alpha f=f_\alpha\quad(\alpha\in I),
+\]
+则称 $(P,(p_\alpha))$ 为该模族的直积。这里 $I$ 可以无限；空族的直积为零模。
+\ans{例11.2} 当 $I=\{1,2\}$ 时，给定 $f_1:M\to M_1,f_2:M\to M_2$，存在唯一 $f:M\to P$ 使 $p_1f=f_1,p_2f=f_2$。尤其若 $g:P\to P$ 满足所有 $p_\alpha g=p_\alpha$，则恒等映射也满足这些关系，由唯一性得 $g=1_P$。原书各交换图以这些复合等式表示。
+\ans{命题11.3} 同一模族的两个直积 $(P,(p_\alpha))$ 与 $(P',(p'_\alpha))$ 存在唯一保持投射的同构。由两直积的泛性质，分别得到 $u:P\to P'$ 与 $v:P'\to P$，使 $p'_\alpha u=p_\alpha$、$p_\alpha v=p'_\alpha$。于是 $p_\alpha vu=p_\alpha$、$p'_\alpha uv=p'_\alpha$，唯一性推出 $vu=1_P,uv=1_{P'}$。原命题的文字遗漏 $P'$ 也必须满足直积泛性质的条件，仅有一族同态并不足以推出同构。
+\ans{命题11.4} 任意模族的直积存在。定义
+\[
+P=\prod_{\alpha\in I}M_\alpha
+=\{(x_\alpha)_{\alpha\in I}:x_\alpha\in M_\alpha\}.
+\]
+逐分量定义加法与标量作用，零元为全零族，负元亦逐分量取得；模公理由各分量继承。投射 $p_\alpha(x)=x_\alpha$ 为模同态。
+给定 $f_\alpha:M\to M_\alpha$，令 $f(x)=(f_\alpha(x))_\alpha$，它逐分量保持加法和数乘，且 $p_\alpha f=f_\alpha$。若 $g$ 也满足，则对每个 $x$，$g(x)$ 的每个坐标与 $f(x)$ 相同，故 $g=f$。原稿把这一步留给读者，现补全。有限族时即通常的笛卡儿积，运算仍按坐标进行。
+\ans{约定11.5} 根据命题11.3，统一用 $\prod_{\alpha\in I}M_\alpha$ 表示直积；若涉及泛性质，则保留其投射同态。
+\ans{命题11.6} 有限模族 $M_1,\ldots,M_m$ 的直积可用同态 $p_j:M\to M_j,i_j:M_j\to M$ 刻画：
+\[
+p_ji_l=\delta_{jl},\qquad
+\sum_{j=1}^m i_jp_j=1_M .
+\]
+这里 $\delta_{jl}$ 表示 $j=l$ 时的恒等同态及 $j\ne l$ 时相应定义域、值域间的零同态。
+必要性：在坐标直积中取通常投射与单坐标嵌入，逐坐标验证等式；利用命题11.3可将这些同态运输至任一直积。
+充分性：给定 $f_j:X\to M_j$，令 $f=\sum_j i_j f_j$，则 $p_l f=f_l$。若 $g$ 亦满足，$g=\sum_j i_jp_jg=\sum_j i_jf_j=f$。因此 $M$ 满足直积泛性质。有限性用于保证上述同态和有定义。
+\ans{命题11.7} 对任意模 $M$，映射
+\[
+\operatorname{Hom}_R\!\left(M,\prod_\alpha M_\alpha\right)
+\longrightarrow\prod_\alpha\operatorname{Hom}_R(M,M_\alpha),
+\quad f\longmapsto(p_\alpha f)_\alpha
+\]
+为交换群同构：保持逐点加法，满射及单射恰为直积泛性质中的存在性与唯一性。若 $R$ 交换，此映射也是 $R$ 模同构；一般非交换环只能无条件断言交换群同构（亦可视为中心上的模同构），见第七章对 Hom 作用的约定。原稿证明单射时误将 $f$ 的值域写成单个 $M_\alpha$，现已修正。
+
+\subsection{和（11.1.2）}
+若 $(M_\alpha)_{\alpha\in I}$ 是同一模 $M$ 的子模族，定义其和
+\[
+\sum_{\alpha\in I}M_\alpha
+=\left\{\sum_{j=1}^k x_{\alpha_j}:
+k\ge0,\ x_{\alpha_j}\in M_{\alpha_j}\right\}.
+\]
+所有求和均为有限和，空和为0。将两个有限和拼接即可验证对加法封闭，逐项施加标量可验证标量作用封闭，故为子模。它是所有有限子族之和的并，也是包含各 $M_\alpha$ 的最小子模。
+对子集 $X\subseteq M$，令 $\langle X\rangle$ 为全部有限左线性组合 $\sum_j r_j x_j$ 所成的子模，称 $X$ 生成的子模。含幺条件保证 $X\subseteq\langle X\rangle$。
+\ans{命题11.8} 设 $\mathcal N=\{N\le M:X\subseteq N\}$，则
+\[
+\langle X\rangle=\bigcap_{N\in\mathcal N}N.
+\]
+由于 $\langle X\rangle\in\mathcal N$，右侧包含于左侧；反之任一 $N\in\mathcal N$ 对有限线性组合封闭，故包含 $\langle X\rangle$。两包含即得结论。
+
+\subsection{直和（11.1.3）}
+\ans{定义11.9} 若模 $S$ 配有同态 $i_\alpha:M_\alpha\to S$，使对任意模 $M$ 与同态族 $g_\alpha:M_\alpha\to M$，存在唯一同态 $g:S\to M$ 满足 $gi_\alpha=g_\alpha$，则称 $(S,(i_\alpha))$ 为直和。该定义是直积泛性质的对偶。
+固定 $\alpha$，将同态族取为第 $\alpha$ 项恒等、其余为零，可得 $p_\alpha:S\to M_\alpha$，满足 $p_\alpha i_\alpha=1$、$p_\alpha i_\beta=0$（$\beta\ne\alpha$）。特别地，每个 $i_\alpha$ 均为单同态。
+若两对象均满足直和泛性质，则分别取对方的嵌入同态族，得到两个保持嵌入的同态。两复合在每个嵌入上与恒等映射一致，由唯一性知互为逆，故直和在唯一保持嵌入的同构意义下唯一。
+\ans{命题11.10} 在直积中定义有限支撑子模
+\[
+S=\bigoplus_{\alpha\in I}M_\alpha
+=\{x\in\prod_\alpha M_\alpha:
+\{\alpha:x_\alpha\ne0\}\text{ 为有限集}\}.
+\]
+这里 $i_\alpha(x)$ 的第 $\alpha$ 坐标为 $x$，其他坐标为相应模的零元。$S$ 是各 $i_\alpha(M_\alpha)$ 的内部和，每个元素有唯一的有限支撑坐标展开 $x=\sum_\alpha i_\alpha(x_\alpha)$（允许写入零项）。
+原稿由各嵌入子模两两交为零直接推出有限和表示唯一，这在一般子模族中不成立：在 $F^2$ 中，三条直线 $Fe_1,Fe_2,F(e_1+e_2)$ 两两交零，却不是直和。这里唯一性应由逐坐标投射证明，即对每个 $\alpha$ 施加 $p_\alpha$ 恢复 $x_\alpha$。
+给定 $g_\alpha:M_\alpha\to M$，定义 $g(x)=\sum_\alpha g_\alpha(x_\alpha)$，因有限支撑而良定义，且保持模运算；显然 $gi_\alpha=g_\alpha$。任意满足此关系的同态必按该式作用在有限和上，故唯一。于是 $S$ 是直和。原稿末句将直和符号误写为 $\prod$，应为 $\bigoplus$。有限族的直和与直积相同；无限族一般不同，例如 $\Z^{\mathbb N}$ 中的全1序列不属于 $\bigoplus_{\mathbb N}\Z$。
+
+\subsection{自由模（11.1.4）}
+\ans{定义11.11} 子集 $X\subseteq M$ 线性无关，指任意有限个互异的 $x_1,\ldots,x_n\in X$ 及 $r_i\in R$，若 $\sum_i r_ix_i=0$ 则全部 $r_i=0$。若同时 $\langle X\rangle=M$，则 $X$ 称 $M$ 的基，$M$ 称自由模。每个元素有唯一的有限支撑系数族 $(r_x)_{x\in X}$，使 $y=\sum_x r_xx$；唯一性不要求零系数项的书写顺序固定。
+\ans{命题11.12} 对任意集合 $X$ 及非零含幺环 $R$，存在以 $X$ 的一份副本为基的自由模。构造
+\[
+F_X=\bigoplus_{x\in X}R,\qquad e_x=i_x(1_R).
+\]
+$e_x$ 在 $x$ 坐标为1、其他坐标为0，故各 $e_x$ 互异。任意有限支撑元 $y$ 等于 $\sum_x y(x)e_x$，若 $\sum_x r_xe_x=0$，逐坐标得 $r_x=0$，所以 $(e_x)_{x\in X}$ 为基。原稿把无限直积误等同于这些有限线性组合，已更正。若允许零环，则作为基的互异元素集合可能无法与任意 $X$ 双射，故此处明确 $1_R\ne0$；空基对应零模。
+\ans{命题11.13} (1) 若 $F$ 是以 $X$ 为基的自由模，任给集合映射 $\varphi:X\to N$，存在唯一模同态 $\bar\varphi:F\to N$ 延拓它。定义
+$\bar\varphi(\sum_x r_xx)=\sum_x r_x\varphi(x)$。
+因有限支撑及基坐标唯一而良定义，逐项计算可知保持加法和左作用，唯一性来自生成性。
+(2) 任意模 $M$ 是某个自由模的满同态像：以 $M$ 的底层集合为指标取 $F_M$，将基元 $e_x$ 映为 $x$，用(1)延拓。每个 $x\in M$ 均在像中，故满射。原命题陈述未明确要求满射，已补足。
+(3) 若 $\varphi:M\to M'$ 为满同态、$\psi:F\to M'$ 为同态且 $F$ 自由，则存在 $\theta:F\to M$ 使 $\varphi\theta=\psi$。对每个基元 $x$ 选 $y_x\in M$ 使 $\varphi(y_x)=\psi(x)$，再用(1)延拓 $x\mapsto y_x$，即可得所需同态。原稿第二个同态重复记为 $\varphi$，现统一为 $\psi$。该提升一般不唯一，且无限基时使用选择公理。此性质是自由模的投射性。
+
+\subsection{双积（11.1.5）}
+\ans{定义11.14} 有限族 $(M_j)_{j=1}^n$ 的双积 $B$ 配有投射 $p_j:B\to M_j$ 与嵌入 $i_j:M_j\to B$，满足
+\[
+p_ji_l=\delta_{jl},\qquad \sum_j i_jp_j=1_B.
+\]
+命题11.6已证明其满足直积泛性质；对 $g_j:M_j\to X$ 定义 $g=\sum_j g_jp_j$，则 $gi_l=g_l$，且任何满足此关系的映射 $h$ 均有 $h=\sum_j hi_jp_j=g$，故也满足直和泛性质。因此有限双积统一了这两种构造。
+\ans{命题11.15} 对有限右 $R$ 模族 $(M_j)_{j=1}^m$ 及有限左 $R$ 模族 $(N_l)_{l=1}^n$，
+\[
+\begin{aligned}
+(\prod_j M_j)\otimes_R(\prod_l N_l)&\simeq
+\prod_{j,l}(M_j\otimes_R N_l),\\
+(\bigoplus_j M_j)\otimes_R(\bigoplus_l N_l)&\simeq
+\bigoplus_{j,l}(M_j\otimes_R N_l).
+\end{aligned}
+\]
+此处张量积先使用下一节定义及命题11.19的同态运算；在非交换环上，上式一般为交换群同构，不无条件称为 $R$ 模同构。
+记 $M=\prod_j M_j,N=\prod_l N_l$，分别取双积结构 $(p_j,i_j),(q_l,r_l)$。在 $M\otimes_R N$ 上定义 $P_{jl}=p_j\otimes q_l$、$I_{jl}=i_j\otimes r_l$。由命题11.19的复合及加法公式，
+\[
+P_{jl} I_{ab}=(p_ji_a)\otimes(q_lr_b)
+=\delta_{ja}\delta_{lb},
+\]
+右边按指标相等与否表示恒等或零映射；并且
+\[
+\sum_{j,l} I_{jl}P_{jl}
+=(\sum_j i_jp_j)\otimes(\sum_l r_lq_l)
+=1_{M\otimes_R N}.
+\]
+故这些同态确实给出双积，第一式成立；有限族直积与直和相同，第二式随即成立。原稿仅指出待验证的投射与嵌入，现补全验证。无限直和也与张量积相容，但无限直积一般不能直接套用本命题。
+
+\section{张量积}
+设 $R$ 为含幺环，$M$ 为右 $R$ 模、$N$ 为左 $R$ 模，$A$ 为交换群。映射 $f:M\times N\to A$ 若分别对两变量可加，且 $f(xa,y)=f(x,ay)$ 对 $a\in R$ 成立，则称 $R$ 平衡映射，$(A,f)$ 称平衡积。必须区分左、右作用，不能在非交换环上直接使用向量空间的双线性定义。
+\ans{定义11.16} 若平衡映射 $\otimes:M\times N\to P$ 满足：对任意平衡映射 $f:M\times N\to A$，存在唯一群同态 $h:P\to A$ 使 $f=h\circ\otimes$，则称 $(P,\otimes)$ 为 $M,N$ 在 $R$ 上的张量积，记 $P=M\otimes_R N$，$(x,y)$ 的像记为 $x\otimes y$。原稿将 $h$ 的目标错写成未定义的 $G$，应为 $A$。由泛性质，两种构造之间有唯一保持纯张量的同构：分别用对方的结构映射构造同态，再以唯一性证明复合为恒等。
+\ans{命题11.17} 张量积存在。取以 $M\times N$ 为基的自由交换群 $F$，将基元记为 $[x,y]$，令 $G$ 为下列元素生成的子群：
+\[
+\begin{aligned}
+&[x_1+x_2,y]-[x_1,y]-[x_2,y],\\
+&[x,y_1+y_2]-[x,y_1]-[x,y_2],\\
+&[xa,y]-[x,ay].
+\end{aligned}
+\]
+令 $P=F/G$，定义 $x\otimes y=[x,y]+G$。商群中的三类关系恰保证此映射平衡。给定任意平衡映射 $f:M\times N\to A$，由自由交换群的泛性质得到唯一群同态 $F\to A$，在 $[x,y]$ 上取值 $f(x,y)$。由于平衡性，三类生成关系均被消去，故 $G$ 包含于核，唯一诱导 $h:P\to A$。它满足 $h(x\otimes y)=f(x,y)$。纯张量生成 $P$，因而这样的 $h$ 唯一。这证明了存在性和有限和表示（不宣称一般纯张量表示唯一）。
+\ans{命题11.18} 有自然同构 $M\otimes_R R\simeq M$ 和 $R\otimes_R N\simeq N$。对第一式，乘法映射 $(x,a)\mapsto xa$ 是 $M,R$ 的平衡映射，而非原稿所称 $M,N$ 的平衡映射。故诱导 $h(x\otimes a)=xa$。逆映射为 $x\mapsto x\otimes1_R$，因为 $xa\otimes1=x\otimes a$ 且 $x1=x$。对第二式同理，$a\otimes y\mapsto ay$ 与 $y\mapsto1_R\otimes y$ 互逆。前者还保持自然右 $R$ 作用，后者保持自然左 $R$ 作用。
+\ans{命题11.19} 若 $\phi:M\to M'$ 为右模同态、$\psi:N\to N'$ 为左模同态，则
+\[
+(\phi\otimes\psi)(x\otimes y)=\phi(x)\otimes\psi(y)
+\]
+唯一定义群同态 $M\otimes_R N\to M'\otimes_R N'$。因为右侧对 $x,y$ 可加，且 $\phi(xa)\otimes\psi(y)=\phi(x)a\otimes\psi(y)=\phi(x)\otimes a\psi(y)=\phi(x)\otimes\psi(ay)$，故为平衡映射。
+(2) 对可复合的同态 $\phi',\psi'$，
+\[
+(\phi'\otimes\psi')(\phi\otimes\psi)
+=(\phi'\phi)\otimes(\psi'\psi).
+\]
+(3) $1_M\otimes1_N=1_{M\otimes_R N}$。因此若两因子同态均同构，则其张量积同构，逆为 $\phi^{-1}\otimes\psi^{-1}$。
+(4) 张量积对同态的加法分别可加：
+\[
+\begin{aligned}
+(\phi_1+\phi_2)\otimes\psi
+&=\phi_1\otimes\psi+\phi_2\otimes\psi,\\
+\phi\otimes(\psi_1+\psi_2)
+&=\phi\otimes\psi_1+\phi\otimes\psi_2.
+\end{aligned}
+\]
+后三个性质均可在纯张量上直接核对，再由生成性推广至全部元素。
+给定含幺环 $S,R$，交换群 $M$ 若同时是左 $S$ 模和右 $R$ 模，且 $(sx)r=s(xr)$，称 $S$--$R$ 双模。若 $M$ 为 $S$--$R$ 双模、$N$ 为 $R$--$T$ 双模，则 $M\otimes_R N$ 自然为 $S$--$T$ 双模，作用由 $s(x\otimes y)t=(sx)\otimes(yt)$ 定义。固定 $s,t$，右侧保持平衡关系（由双模相容性），故诱导群同态。双模各公理在纯张量上核验即可。交换环上的通常模可用同一标量定义左右作用，从而其张量积亦为该环上的模。
+\ans{命题11.20} 若 $M,N,P$ 分别为 $S$--$R$、$R$--$T$、$T$--$U$ 双模，则有自然的 $S$--$U$ 双模同构
+\[
+(M\otimes_R N)\otimes_T P
+\xrightarrow{\ \sim\ } M\otimes_R(N\otimes_T P),
+\qquad (x\otimes y)\otimes z\longmapsto x\otimes(y\otimes z).
+\]
+原稿将结论错写成 $R$--$U$ 双模同构，左端作用实际来自 $S$。证明：固定 $z$，映射 $(x,y)\mapsto x\otimes(y\otimes z)$ 为 $R$ 平衡映射，因为 $(xr)\otimes(y\otimes z)=x\otimes((ry)\otimes z)$。故诱导 $h_z:M\otimes_R N\to M\otimes_R(N\otimes_T P)$。映射 $(w,z)\mapsto h_z(w)$ 分别可加，且对纯张量 $w=x\otimes y$，有
+\[
+h_z(wt)=x\otimes((yt)\otimes z)
+=x\otimes(y\otimes tz)=h_{tz}(w).
+\]
+由纯张量生成，这一关系对所有 $w$ 成立，故该映射 $T$ 平衡，诱导题中同态。
+反向固定 $x$，从 $(y,z)\mapsto(x\otimes y)\otimes z$ 的 $T$ 平衡性得到映射 $N\otimes_T P\to(M\otimes_R N)\otimes_T P$；再以相同方法验证关于 $x$ 与该张量积的 $R$ 平衡性，诱导反向同态。两个复合均在三重纯张量上为恒等，故互逆。两同态在纯张量上保持外侧 $S,U$ 作用，遂为双模同构。
 
 \appendix
 \chapter{后续章节预审勘误}
