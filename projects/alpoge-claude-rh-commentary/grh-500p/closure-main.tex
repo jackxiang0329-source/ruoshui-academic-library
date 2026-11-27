@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.309（相干主项与频率格点精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.310（Siegel与Seesaw共同见证精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -2767,217 +2767,143 @@ $Q=\sum_{p,q}R_{pq}\mathrm{topKernel}_L(q_p,q_q)$，
 只要求整体 Gram 二次型非负，不要求各核项非负。
 有理近似、类截止、绝对可积、轨道邻域及实际 $D_0$ 测度界仍须独立验收。
 
-\subsection{经典 Siegel--Weil 定理及单向量公式}\label{core:siegel-one} % 原v0.287
-源 \texttt{Lib/SiegelWeil/Formula/SiegelWeilFormula.lean}
-的 \texttt{siegel\_weil} 引 Weil,
+\subsection{Siegel--Weil 单向量公式}\label{core:siegel-one} % 原v0.287
+源 \texttt{SiegelWeilFormula.siegel\_weil} 引 Weil,
 \emph{Sur la formule de Siegel dans la théorie des groupes classiques},
-Acta Math. 113 (1965), n.52, Thm.5。
-本稿调用收敛域恒等式：WeilData、完全分裂秩 $2p$ 空间、
-目标秩 $k>2p$；单向量取 $p=1,k\ge3$。
-出处来自源，尚未逐页独立核对原论文及 Weil 模型正规化。
-
-设 $E$ 为 CM 域、$F=E^+$，$\mathcal O=\widehat O_E$、
-$V=\mathrm{vol}(\mathcal O)$，$\Phi_0\ge0$ 为列水平 $K_c$ 不变的
-有限 adelic Schwartz--Bruhat 函数，$\alpha=\bar\alpha$ 全正。
-源 \texttt{Lib/SiegelWeil/OneVector/OneVector.lean} 的
-\texttt{classSum\_norm\_eq} 给各类向量和收敛及
+Acta Math. 113 (1965), n.52, Thm.5；WeilData、分裂秩 $2p$、目标秩 $k>2p$，
+单向量取 $p=1,k\ge3$。文献及模型规范尚待独立核对。
+$E$ 为 CM 域、$F=E^+$、$\mathcal O=\widehat O_E$、$V=\mathrm{vol}(\mathcal O)$；
+$\Phi_0\ge0$ 为列水平 $K_c$ 不变的 Schwartz--Bruhat 函数，
+$\alpha=\bar\alpha$ 全正。源 \texttt{OneVector.classSum\_norm\_eq} 给
+各类有理向量和收敛及
 \[
- \mathcal C\left(\sum_{x^*x=\alpha}\Phi_0(h^{-1}x)\right)
- =\mathcal C(1)|D_E|^{1/4}
- \prod_v\frac{\pi^k\alpha_v^{k-1}}{(k-1)!}
- \int_{\mathbb A_f^{\rm sa}}F_\alpha(z)\,dz,\qquad
- F_\alpha(z)=\int_{\mathbb A_f^k}\Phi_0(x)
- \psi_f(z(x^*x-\alpha)/2)\,dx .
+ \mathcal C\left(\sum_{x\in E^k:x^*x=\alpha}\Phi_0(h^{-1}x)\right)
+ =\mathcal C(1)|D_E|^{1/4}\prod_v
+ \frac{\pi^k\alpha_v^{k-1}}{(k-1)!}\int_{\mathbb A_f^{\rm sa}}F_\alpha(z)\,dz,
+ \quad F_\alpha(z)=\int_{\mathbb A_f^k}\Phi_0(x)\psi_f(z(x^*x-\alpha)/2)\,dx .
 \]
-其中 $\mathcal C$ 为加权 class sum，
-$dz$ 使逆不同理想的自共轭部分体积为1，
-$dx$ 使整数格子体积为 $V^k$；保留半迹因子 $1/2$。
+$\mathcal C$ 为加权 class sum，$dz$ 使逆不同理想自共轭部分体积1，
+$dx$ 使整格子体积 $V^k$。
+源以实高斯及 $\Phi_0$ 实现 mixed model 向量，
+在 $F\backslash\mathbb A_F$ 紧基本域上由字符正交选出 $x^*x=\alpha$；
+分裂秩2的 Lagrangian 除例外直线外由 shear $\beta\in F$ 参数化，
+例外项因 $\alpha\ne0$ 消失，其余拼成 Fourier 积分。
+零项绝对范数可和及基本域可积性允许交换；不能由 $F_\alpha$ 有界推出可积。
+源基本域与 class sum 测度给补偿 $e^{\sum_v\alpha_v}|D_E|^{1/4}$。
+对 $f_j(x)=1_{x\ge0}x^je^{-x}/j!$、$j=k-1\ge2$，
+Gamma 积分给 $\widehat f_j(t)=(1+2\pi it)^{-k}$；
+两者可积、$f_j$ 连续，Fourier 反演给
+$\int e^{2\pi i\alpha_v t}(\pi/(1+2\pi it))^kdt
+=\pi^k\alpha_v^{k-1}e^{-\alpha_v}/(k-1)!$。
+指数与高斯补偿相消；实际 Weil 实现及测度仍为前件。
 
-源 \texttt{mem\_of\_cosets} 以实高斯及 $\Phi_0$ 实现 mixed model 向量，
-\texttt{sourceTerm\_radicalElt} 给幺幂平移的字符。
-在 $F\backslash\mathbb A_F$ 的紧基本域积分，以字符正交性选出
-$x^*x=\alpha$。秩2分裂空间的 Lagrangian 除一条例外直线外
-由 shear 参数 $\beta\in F$ 参数化；例外零项因 $\alpha\ne0$ 消失，
-其余项按基本域平移拼成 Fourier 积分。
-源的零项绝对范数可和及紧基本域上连续可积性允许交换和与积分。
-\texttt{exists\_fundDomain\_prod}、
-\texttt{integral\_quotMeasure\_eq\_classSum} 给补偿
-$e^{\sum_v\alpha_v}|D_E|^{1/4}$。
-不能由 $F_\alpha$ 有界推其在非紧空间可积。
-
-实地方因子独立由 Gamma 积分求得：
-$f_j(x)=1_{x\ge0}x^je^{-x}/j!$，$j=k-1\ge2$，
-Fourier 核 $e^{-2\pi ixt}$ 下 $\widehat f_j(t)=(1+2\pi it)^{-k}$；
-两者可积且 $f_j$ 连续，故反演及复极坐标积分给
-\[
- \int_{\mathbb R}e^{2\pi i\alpha_vt}
- \left(\frac{\pi}{1+2\pi it}\right)^k\,dt
- =\frac{\pi^k\alpha_v^{k-1}e^{-\alpha_v}}{(k-1)!}.
-\]
-高斯补偿恰去掉指数；Weil 向量实现及基本域规范仍为前件。
-
-\subsection{逆不同理想的截断与 Gauss 预算}\label{core:siegel-fourier} % 原v0.287
-记 $\mathfrak d^{-1}=\{z:\psi_f(z\mathcal O)=1\}$，
-正整数 $M$、$m=M^{-1}$，
+\subsection{逆不同理想与 Gauss 预算}\label{core:siegel-fourier} % 原v0.287
+$\mathfrak d^{-1}=\{z:\psi_f(z\mathcal O)=1\}$，$M\in\mathbb Z_{>0}$、$m=M^{-1}$，
 $C_M=\{z=\bar z:Mz\in\mathfrak d^{-1}\}$，$\mathrm{vol}(C_1)=1$。
-源 WeilData 的整 trace-one adele $\tau+\bar\tau=1$
-及半迹恒等式给，对 $y=\bar y$，
-\[
- [\,\psi_f(zy/2)=1\ \ (\forall z\in C_M)\,]\iff my\in\mathcal O.
-\]
-必要性取 $z=m(a+\bar a)$，$a\in\mathfrak d^{-1}$，
-得 $\psi_f(may)=1$，由加法对偶性推出；
-充分性用 $\tau my\in\mathcal O$ 得
-$\psi_f(Mz\,\tau my)=\psi_f(zy/2)=1$。
-这不是假设任意二次整数扩张的迹满射。
-对有限正测度 $\mu$ 及 $\beta=\bar\beta$，紧群 $C_M$ 上
-非平凡字符积分为零（平移证明），Fubini 给
+对 $y=\bar y$，源整 trace-one adele $\tau+\bar\tau=1$ 及半迹恒等式给
+$[\psi_f(zy/2)=1\ \forall z\in C_M]\iff my\in\mathcal O$：
+必要性取 $z=m(a+\bar a)$、$a\in\mathfrak d^{-1}$ 后用加法对偶；
+充分性取 $\tau my\in\mathcal O$。
+不假设任意二次整扩张迹满射。
+紧群非平凡字符积分零，故对有限正测度 $\mu$、$\beta=\bar\beta$，Fubini 给
 \begin{equation}\label{core:codifferent}
- \int_{C_M}\int \psi_f(z(x^*x-\beta)/2)\,d\mu(x)\,dz
- =\mathrm{vol}(C_M)\,\mu\{x:m(x^*x-\beta)\in\mathcal O\}.
+ \int_{C_M}\int\psi_f(z(x^*x-\beta)/2)\,d\mu(x)\,dz
+ =\mathrm{vol}(C_M)\mu\{x:m(x^*x-\beta)\in\mathcal O\}.
 \end{equation}
-两侧为非负实数；对应 \texttt{FinitePlaceDensity.enorm\_integral\_codifferent}。
-$C_M$ 沿整除方向穷尽紧集，已知可积函数可用绝对尾项取极限，
-不使用形式 Dirac delta。
+两侧非负；$C_M$ 沿整除方向穷尽紧集，不用形式 Dirac delta。
 
-源 \texttt{TorusMajorant.lean} 的
-\texttt{lintegral\_gauss\_sum\_le\_idealZeta}：
-对自共轭 $b$，设
-$I_b=\{r\in\mathcal O:\psi_f(brs)=1,\ \forall s\in\mathcal O\}$，
-$N_b=[\mathcal O:I_b]$。字符开核使 $I_b$ 为开有限指数理想。
-令 $G(b,\Gamma)=\int_{\mathcal O^k}\psi_f(b(w^*w-\Gamma)/2)\,dw$。
-模平方展开，以 $w'=w+u$ 换元，
-半迹将交叉项化为 $\psi_f(bw^*u)$；
-仅当 $u\in I_b^k$ 时其 $w$ 积分为 $V^k$，否则为零。
-余相位模为1，不必等于1，故
-\[
- |G(b,\Gamma)|^2\le V^{2k}N_b^{-k}.
-\]
-对固定 conductor $I$，$b$ 诱导 $\mathcal O/I$ 的字符，
-至多 $N=[\mathcal O:I]$ 个；每个非空字符纤维为 $C_1$ 的平移，
-体积1。有限指数理想可数（指数 $N$ 时包含 $N\mathcal O$）。
-故当 $k\ge2(\mu_0+1)$、$\zeta_{\mathcal O}(\mu_0)\le2$，
-按实际 conductor 壳层求和，
+源 \texttt{TorusMajorant.lintegral\_gauss\_sum\_le\_idealZeta}：
+自共轭 $b$ 的 conductor $I_b=\{r\in\mathcal O:\psi_f(brs)=1,\forall s\in\mathcal O\}$，
+$N_b=[\mathcal O:I_b]$；开核给有限指数。
+$G(b,\Gamma)=\int_{\mathcal O^k}\psi_f(b(w^*w-\Gamma)/2)dw$。
+模平方展开，$w'=w+u$，半迹使交叉项为 $\psi_f(bw^*u)$；
+$w$ 积分仅在 $u\in I_b^k$ 非零且为 $V^k$，余相位模1，
+故 $|G|^2\le V^{2k}N_b^{-k}$。
+固定 $I$ 的至多 $N=[\mathcal O:I]$ 个字符纤维为 $C_1$ 平移、体积1。
+有限指数理想可数（指数 $N$ 时含 $N\mathcal O$）。
+若 $k\ge2(\mu_0+1)$、$\zeta_{\mathcal O}(\mu_0)\le2$，则
 \begin{equation}\label{core:gauss-zeta}
- \int_{\mathbb A_f^{\rm sa}}|G(b,\Gamma)|\,db
+ \int_{\mathbb A_f^{\rm sa}}|G(b,\Gamma)|db
  \le V^k\sum_I N^{1-k/2}\le V^k\zeta_{\mathcal O}(\mu_0).
 \end{equation}
-这里 $\mu_0$ 是指数而非测度；界均匀于 $\Gamma$。
+$\mu_0$ 为指数，界均匀于 $\Gamma$。
 
-\subsection{水平外质量与局部 slab}\label{core:siegel-slab} % 原v0.287
+\subsection{水平外质量及局部 slab}\label{core:siegel-slab} % 原v0.287
 源 \texttt{mass\_near\_quadric\_off\_places\_le}：
-$T$ 为共轭稳定有限处集，$A_T,R_T$ 为局部域及整环乘积，
-$\iota_T$ 为补零截面，$\mathcal G$ 为 $x$ 与 $m(x^*x-\beta)$
-均在 $T$ 外整的集合。
-$\mathcal G$ 对 $\iota_T(A_T^k)$ 平移不变，
-限制 Haar 测度的 $T$ 投影为 $v_0$ 倍局部 Haar，
-其中 $v_0=\mathrm{vol}(\mathcal G\cap\{x_T\in R_T^k\})$ 有限
-（交集包含于 $\mathcal O^k$），可为零。
-因 $T$ 共轭稳定，对非负可测 $f$、任意 $a\in A_T$，
+共轭稳定有限集 $T$、局部乘积 $A_T,R_T$、补零截面 $\iota_T$。
+$\mathcal G$ 为 $x,m(x^*x-\beta)$ 均在 $T$ 外整的集合，
+在 $T$ 分量平移不变，限制 Haar 的投影为 $v_0$ 倍局部 Haar，
+$v_0=\mathrm{vol}(\mathcal G\cap\{x_T\in R_T^k\})$ 有限可零。
+因 $T$ 共轭稳定，对非负可测 $f$、$a\in A_T$，
 \[
- \int_{\mathcal G}1_{\{m(x^*x-\beta-\iota_Ta)\in\mathcal O\}}f(x_T)\,dx
- =v_0\int_{A_T^k}1_{\{m_T(y^*y-\beta_T-a)\in R_T\}}f(y)\,dy .
+ \int_{\mathcal G}1_{\{m(x^*x-\beta-\iota_Ta)\in\mathcal O\}}f(x_T)dx
+ =v_0\int_{A_T^k}1_{\{m_T(y^*y-\beta_T-a)\in R_T\}}f(y)dy .
 \]
-取源 skewUnit $\delta$、skewMeasure $\nu_T$（整 skew 部分体积1），
-$S_m=\{\Gamma\text{ skew}:m_T\delta^{-1}\Gamma\in R_T\}$，
+取源 skewUnit $\delta$、skewMeasure $\nu_T$（整 skew 体积1），
+$S_m=\{\Gamma\text{ skew}:m_T\delta^{-1}\Gamma\in R_T\}$、
 $\alpha_\Gamma=\beta-\iota_T(\delta^{-1}\Gamma+\beta_T)$。
-对 $x\in\mathcal G,x_T\in R_T^k$，使
-$m(x^*x-\alpha_\Gamma)\in\mathcal O$ 的 $\Gamma$ 集合为 $S_m$ 平移。
-由 $M$ 整、$\delta^{\pm1}$ 整，该平移集在整 skew 部分内：
-$x_T^*x_T+\delta^{-1}\Gamma\in MR_T\subset R_T$。
-Tonelli 因此给
-\[
- v_0\nu_T(S_m)\le\int_{\Gamma\in R_T^{\rm skew}}
- \mathrm{vol}\{x\in\mathcal O^k:m(x^*x-\alpha_\Gamma)\in\mathcal O\}\,d\nu_T.
-\]
-乘 $\mathrm{vol}(C_M)$ 并依次用式\eqref{core:codifferent}、
-\eqref{core:gauss-zeta}，得统一预算
+固定 $x\in\mathcal G,x_T\in R_T^k$，使 $m(x^*x-\alpha_\Gamma)\in\mathcal O$
+的 $\Gamma$ 为 $S_m$ 平移且在整 skew 部分（$M,\delta^{\pm1}$ 整）。
+Tonelli 给 $v_0\nu_T(S_m)\le\int_{R_T^{\rm skew}}
+ \mathrm{vol}\{x\in\mathcal O^k:m(x^*x-\alpha_\Gamma)\in\mathcal O\}d\nu_T$。
+乘 $\mathrm{vol}(C_M)$，用式\eqref{core:codifferent}、\eqref{core:gauss-zeta} 得
 \begin{equation}\label{core:off-mass}
  \mathrm{vol}(C_M)\nu_T(S_m)v_0\le V^k\zeta_{\mathcal O}(\mu_0).
 \end{equation}
-不除以可能为零的 $v_0$，也不混同全局自共轭与局部 skew 测度。
-
-局部 \texttt{StandardLevel.lean} 的
-\texttt{eventually\_mass\_near\_quadric\_le}：
-$\pi\bar\pi=N$，$e=\mathrm{tailVector}(\pi,\tau,y)$，
+不除以 $v_0$ 或混同 skew 与自共轭测度。
+源 \texttt{StandardLevel.eventually\_mass\_near\_quadric\_le}：
+$\pi\bar\pi=N$、$e=\mathrm{tailVector}(\pi,\tau,y)$，
 $h(e,e)=y^*y-\tau\bar\tau/N$、$h(z,e)=\tau$。
-对连续紧支撑 $\Phi\ge0$ 及每个 $c>\int\Phi\,d\delta_{-N}$，
-纤维积分的上半连续性给充分小的可测 $S$，且
+连续紧支撑 $\Phi\ge0$、$c>\int\Phi d\delta_{-N}$ 时，
+由源 disintegration 上半连续性及 middleBaseChange 的 Haar 行列式，
+对所有充分小可测 $S$，
 \[
- \int_{A_T}\int_{y^*y-\tau\bar\tau/N+N\in S}
- \Phi(e)\,dy\,d\tau\le\mathrm{md}(\pi)\nu_T(\delta S)c .
+ \int_{A_T}\int_{y^*y-\tau\bar\tau/N+N\in S}\Phi(e)dy\,d\tau
+ \le\mathrm{md}(\pi)\nu_T(\delta S)c .
 \]
-此处消费源 \texttt{IsDisintegration.continuousOn\_lintegral}
-及 \texttt{middleBaseChange} 的 Haar 行列式；
-对所有足够小的 $S$ 有效，不限于球。
-两项局部几何供给仍待独立验收。
+实际局部几何接口仍待验收。
 
-\subsection{Siegel 包界的常数与量词}\label{core:siegel-packet} % 原v0.287
-有限点族 $(\mathrm{class},y)$ 的非负权和记 $W$，
-$\alpha=(t\bar t-N^2)/N$ 全正。
-由第\ref{core:step-func}节阶梯函数构造取 $\Phi\le f$，在指定点支配各权，
-并将 $\Phi(\mathrm{tailVector}(\pi,t,y_T))$ 乘水平外整条件为 $\Phi_0$。
-源 \texttt{columnLevel} 不变性与紧支撑需分别由局部轨道不变性、
-格子坐标变换取得。由第\ref{core:siegel-one}节，
-$W$ 至多相应 class sum；$W=0$ 时目标直接成立。
-$W>0$ 时 class sum 非零，源利用非零积分保证 $F_\alpha$ 可积。
-设 $r_*=(1+b^{-6})/(1+2^{-n})>1$。
-源 dominated convergence 同时控制逆不同理想的截断与
-末坐标 $\tau$ 对 $t$ 的偏移：截断指示函数趋1，
-偏移字符趋1，绝对值由 $|F_\alpha|$ 支配。
-故存在截断和末坐标的共同邻域，使相应截断积分模乘 $r_*$ 和
-单向量常数后严格大于 $W$。
-准确量词为：先取所有充分小的紧开 $L$；
-固定这样的 $L$ 后，对每个严格大于
-$\int 1_{\{h(z,e)-t\in L\}}\Phi(e)\,d\delta_{-N}(e)$ 的 $c$，
-再选足够大的整数 $M$，使 $M$ 的有限 adelic 像同时落入截断邻域
-及局部 slab 所需邻域。
-源以 $\Phi$ 共同局部常值保证末坐标在 $t+L$ 时测试函数一致。
-不能预先固定一个 $M$ 适用于全部 $L,c$。
-用式\eqref{core:codifferent} 将积分变为 slab 质量，
-式\eqref{core:off-mass} 与局部 slab 相乘消去共同体积因子，
-得 $V^k\zeta_{\mathcal O}(\mu_0)\mathrm{md}(\pi)c$ 的预算。
-对每个上述 $c$ 成立，取下确界，不要求截断达到下确界。
+\subsection{Siegel 包界的共同量词}\label{core:siegel-packet} % 原v0.287
+源 \texttt{siegel\_sum\_le\_lintegral\_quadric}：
+$t\in E$ 满足各 $|t|_v^2>N^2$，有限点族 $(h,y)$ 满足
+$Ny^*y=t\bar t-N^2$、$h^{-1}y$ 在 $T$ 外整。
+每点权 $c_z\ge0$ 在对应 tailVector 邻域及 $H\cap K_g$ 轨道上被 $f$ 支配。
+$W=\sum_zc_z$、$\alpha=(t\bar t-N^2)/N$ 全正。
+第\ref{core:step-func}节取 $\Phi\le f$ 支配各点权，
+$\Phi_0=\Phi(\mathrm{tailVector}(\pi,t,y_T))1_{\text{水平外整}}$。
+实际列水平不变及紧支撑来自轨道不变及坐标变换。
+$W=0$ 平凡，否则第\ref{core:siegel-one}节的非零 class sum
+及源可积性给 $F_\alpha\in L^1$。
+$r_*=(1+b^{-6})/(1+2^{-n})>1$。
+截断指示趋1、末坐标偏移字符趋1，均由 $|F_\alpha|$ 支配，
+故共同邻域内截断积分模乘 $r_*$ 及单向量常数严格大于 $W$。
+先取所有充分小含0紧开 $L$；固定 $L$ 后，任取
+$c>\int_{\{h(z,e)-t\in L\}}\Phi(e)d\delta_{-N}$，
+再取充分可整除的正整数 $M$，使其有限 adelic 像同时在截断与 slab 所需零邻域，
+非仅要求通常实数大小。共同局部常值使 $\tau\in t+L$ 时测试函数一致。
+式\eqref{core:codifferent}、\eqref{core:off-mass} 与 slab 界消共同体积，
+得 $V^k\zeta_{\mathcal O}(\mu_0)\mathrm{md}(\pi)c$；对严格 $c$ 取下确界。
 
-zeta 常数只在绝对收敛域计算。令 $d=[E:\mathbb Q]=2f$；
-有限指数的 $\mathcal O$ 理想与非零整理想对应且保指数
-（利用 $\mathcal O_E/a\mathcal O_E\simeq\mathcal O/a\mathcal O$
-对指数 $a$ 收缩扩张）。
-Euler 乘积给 $\zeta_{\mathcal O}(\mu_0)\le\zeta(\mu_0)^d$。
-$\mu_0\ge3$ 时
-$\log\zeta(\mu_0)\le\sum_{j\ge2}j^{-\mu_0}\le2^{1-\mu_0}$。
-若 $ad\le2^v,\mu_0=u+v+4$，则
-$\log(\zeta_{\mathcal O}(\mu_0)^a)\le2^{-u-3}\le\log(1+2^{-u})$
-（$u\ge0$）。源取 $a=u=n,v=2\varrho$，
-由 \texttt{degree\_le} 得 $nd\le2^{2\varrho}$，
-故 $\mu_0=3n+2$，$k\ge2000n$ 保证 $2(\mu_0+1)\le k$，
-$\zeta_{\mathcal O}(\mu_0)\le1+2^{-n}$。
-与 $r_*$ 相乘即 $1+b^{-6}$，未使用 GRH。
-
-源 \texttt{LatticeChart.classSum\_eq\_sum} 消费
-\texttt{aut\_columnLevel} 的稳定子平凡性，
-故 $\mathcal C(1)=|\mathrm{Classes}|$。
-在共轭稳定 $T$ 且 $N^{\pm1}$ 在 $T$ 外整时，
-$\mathrm{md}(\pi)^2=\mathrm{md}(N)=N^{-2f}$。
+有限指数理想与整理想保指数，Euler 乘积给
+$\zeta_{\mathcal O}(\mu_0)\le\zeta(\mu_0)^d$、$d=2f$。
+$\mu_0\ge3$ 时 $\log\zeta(\mu_0)\le2^{1-\mu_0}$（积分比较）。
+$ad\le2^v,\mu_0=u+v+4$ 给
+$\log(\zeta_{\mathcal O}(\mu_0)^a)\le2^{-u-3}\le\log(1+2^{-u})$。
+源取 $a=u=n,v=2\varrho$、$nd\le2^{2\varrho}$，
+故 $\mu_0=3n+2$、$k\ge2000n$ 满足 $2(\mu_0+1)\le k$，
+$\zeta_{\mathcal O}(\mu_0)\le1+2^{-n}$，乘 $r_*$ 得 $1+b^{-6}$。
+稳定子平凡性给 $\mathcal C(1)=|\mathrm{Classes}|$，
+$T$ 共轭稳定且 $N^{\pm1}$ 在外整给 $\mathrm{md}(\pi)^2=N^{-2f}$。
 因此
+$\mathrm{siegelConst}=|D_E|^{1/4}V^k(\pi_{\rm circ}^k/((k-1)!N^k))^f$，
+最终为
 \[
- |D_E|^{1/4}V^k\mathrm{md}(\pi)
- \prod_v\frac{\pi_{\rm circ}^k\alpha_v^{k-1}}{(k-1)!}
- =\mathrm{siegelConst}\prod_v(|t|_v^2-N^2)^{k-1},
+ W\,\mathrm{vol}(L)\le(1+b^{-6})|\mathrm{Classes}|\mathrm{siegelConst}
+ \prod_v(|t|_v^2-N^2)^{k-1}
+ \int_{\{h(z,e)-t\in L\}}f(e)d\delta_{-N}(e).
 \]
-其中
-$\mathrm{siegelConst}=|D_E|^{1/4}V^k
- (\pi_{\rm circ}^k/((k-1)!N^k))^f$。
-源 \texttt{siegel\_sum\_le\_lintegral\_quadric} 的准确目标为
-\[
- W\,\mathrm{vol}(L)\le (1+b^{-6})|\mathrm{Classes}|
- \mathrm{siegelConst}\prod_v(|t|_v^2-N^2)^{k-1}
- \int_{\{h(z,e)-t\in L\}} f(e)\,d\delta_{-N}(e).
-\]
-保留 $\mathrm{vol}(L)$ 和末坐标限制，不能用点值代替。
-上述重构统一有限 Fourier、局部质量和常数代数；
-Weil 向量实现、基本域规范、局部 disintegration 与实际阶梯函数的
-水平不变性仍须独立验收，不将条件归约称为完整证明。
+保留末坐标限制及 $\mathrm{vol}(L)$；局部 disintegration、Weil 模型、
+水平不变及测度规范尚未独立验收。
 
 \subsection{短列的中心差分与自由水平短基}\label{core:ramified-short} % 原v0.288
 核对 \texttt{New/Columns/ChainValuation.lean}。
@@ -3019,7 +2945,7 @@ $nf+\mathrm{boxes}(\kappa,n)\le M$、$R^{6M}\le B_0$，
 给 $Y_c\in\operatorname{GL}_n(E)$，$c^{-1}Y_c$ 整，
 各复嵌入矩阵元至多 $R$；非酉基、行列式不必单位。
 自由水平按类求值分解为权空间直和。
-用 Weyl 作用及行列式权的 $Y_{c^{e_\tau}}$（不是 $\det Y_c^{e_\tau}$）
+用 Weyl 作用及行列式权的 $\det Y_{c^{e_\tau}}$（不是 $(\det Y_c)^{e_\tau}$）
 构成可逆变换 $A_c$。根单位数组的 evaluation 向量张成：
 消灭全部 evaluation 的线性泛函对应多项式在所有根单位数组为零，
 逐变量用非零单变量多项式根有限，再用 \texttt{PolyRep.ext\_weylEval}。
@@ -3038,92 +2964,78 @@ $\prod_\tau R^{6(n+\mathrm{boxes}_\tau)}\le R^{6M}$。
 
 \subsection{有限截断的覆盖重数及周期}\label{core:seesaw-cut} % 原v0.288
 源 \texttt{IntegralAsCosetSum.exists\_cut\_coverMultiplicity\_dvd}：
-设 $G$ 为有限 adelic 群，$S$ 为 Bessel 子群，$J\le A\le B$，
-$J,A$ 紧开，$D_0\subset B$ 紧、$W\subset SD_0$。
-对每个 $x\in D_0$ 假设存在 $j$ 使
-$(xux^{-1})^{q^j}\in A$（所有 $u\in J$，$q$ 为正整数导子范数）。
-令 $H=S\cap A$；从 $D_0$ 在离散 $G/J$ 中的有限像，
-每个相交的 $S$ 轨道选一个代表组成 $C_0$，置 $T=HC_0$。
-$T$ 有限（包含在紧集 $AD_0$ 的离散像中）、$H$ 稳定且代表在 $B$。
-覆盖重数
-$m_T(t)=\#\{rH:r\in S,\ r^{-1}t\in T\}$ 在 $S$ 轨道上不变。
-对 $t=xJ\in C_0$，令 $L=S\cap xJx^{-1}$，
-因每轨道仅一个代表，条件等价于 $r\in LH$，
-故 $m_T(xJ)=[L:L\cap H]$，为正有限整数。
-令 $L_0=\operatorname{core}_L(L\cap H)$，
-由 $(glg^{-1})^{q^j}\in A\cap S$（$g,l\in L$）
-得 $l^{q^j}\in L_0$，故有限群 $L/L_0$ 的元素阶整除 $q^j$。
-Cauchy 定理给其阶的素因子都整除 $q$，
-于是 $[L:L\cap H]\mid[L:L_0]\mid q^h$ 对某 $h$。
-借轨道不变性推广到 $T$ 与 $W$；$q=1$ 时重数1。
-不要求 $q$ 素，也不假设 $L\cap H$ 正规。
+$G$ 有限 adelic 群、$S$ Bessel 子群、$J\le A\le B$、$J,A$ 紧开，
+$D_0\subset B$ 紧、$W\subset SD_0$。
+每 $x\in D_0$ 有 $j$ 使 $(xux^{-1})^{q^j}\in A$ 对所有 $u\in J$。
+$H=S\cap A$，从 $D_0$ 的有限 $G/J$ 像逐相交 $S$ 轨道选一代表 $C_0$，
+取 $T=HC_0$（紧集 $AD_0$ 的离散像有限）。
+$m_T(t)=\#\{rH:r^{-1}t\in T\}$ 在轨道上恒定；
+$t=xJ\in C_0$ 时 $L=S\cap xJx^{-1}$，条件等价 $r\in LH$，
+故 $m_T(t)=[L:L\cap H]$。
+$L_0=\operatorname{core}_L(L\cap H)$，由所有共轭的 $q^j$ 幂在 $H$
+得 $L/L_0$ 元素阶整除 $q^j$，Cauchy 定理给 $[L:L_0]\mid q^h$，
+从而覆盖重数整除某 $q$ 幂（$q=1$ 时为1）。
+不要求 $q$ 素或 $L\cap H$ 正规。
+源 \texttt{exists\_stage\_cut} 先选 $A$ 再选 $\vartheta$：
+$k=0$ 取 chosenLevel、实际非零支撑在其 $S$ 饱和；
+$k>0$ 取 $K_f$，adapted basis 的共轭处 ideleLogVal 差在 $[-k,k]$
+（near-lines），有限类型代表乘 $K_f$ 给 $D_0$；
+导子处外整，处内实际 levelY 同余及 \texttt{pow\_pow\_mem\_localCongruence}
+给幂条件。不能假定任意开群元素的幂趋1。
+对所有 $p\nmid q$ 及源嵌入，支撑上的 $m_T^{-1}$ 整。
 
-实际 \texttt{SeesawTheorem.exists\_stage\_cut} 先选层 $k$ 的 $A$，再选扭曲。
-$k=0$ 取 chosenLevel，支撑用
-\texttt{exists\_besselFin\_mul\_mem\_of\_ne\_zero}；
-$k>0$ 取 $K_f$，用 adapted basis 在扭曲处及共轭处的 ideleLogVal 差
-定义 $\Phi_Q$，\texttt{hasNearLines\_of\_unfoldStage\_ne\_zero}
-将其限制于 $[-k,k]$。有限差值类型的 componentOn 代表乘 $K_f$
-给紧集 $D_0$；扭曲处外整，处内由实际
-$\mathrm{levelY}(\vartheta,k)$ 的同余级别、
-\texttt{pow\_pow\_mem\_localCongruence} 与连续共轭
-给上述幂条件（有限处取共同 $j$）。
-不能认为任意开子群元素的幂趋1。
-故对每个 $p\nmid q$ 及所有 $p$ 进嵌入，非零支撑上的 $m_T^{-1}$ 整；
-near-lines、adapted basis 及局部同余仍须验收。
+Haar 归一 $\eta(H)=1$，$\psi_T=1_T/m_T$（重数0时取0），
+则 $\int_S\psi_T(r^{-1}t)d\eta=1_{ST}(t)$。
+\texttt{Grading.exists\_integral\_eq\_sum\_over\_cut}
+对实际 generic integrable period 支撑用此分割与 proper cutoff、
+商测度分层；纤维周期 $[K_f:J]$ 与有限陪集体积倒数相消，
+固定密度的无穷处积分给共同周期系数，先于扭曲、$J,T$ 选择。
+局部同余、near-lines 及分层测度仍为实际前件。
 
-将 $S$ Haar 归一为 $\eta(H)=1$，权 $\psi_T=1_T/m_T$
-（重数0时取0），则
-$\int_S\psi_T(r^{-1}t)\,d\eta(r)=1_{ST}(t)$，
-因支持为 $m_T(t)$ 个测度1的陪集。
-源 \texttt{Grading.exists\_integral\_eq\_sum\_over\_cut}
-在 generic integrable period 支撑上用该分割，
-proper cutoff 及 \texttt{integral\_quotMeasure\_stages}
-给只依赖 $A$、Bessel 群的无穷处密度。
-纤维周期的 $[K_f:J]$ 与有限陪集测度 $[K_f:J]^{-1}$ 抵消，
-故在源商测度规范下，
-$\int F=\kappa\sum_{t\in T} b(t)/m_T(t)$，
-$\kappa$ 为固定无穷处周期积分，先于 $J,T,\vartheta$；
-proper cutoff 与实际测度分层仍是前件。
+\subsection{admissible 组合及 seesaw 的共同见证}\label{core:seesaw-common} % 原v0.288
+$\mathcal R_q$ 为所有 $p\nmid q$ 及源嵌入下的整环。
+有限组合 $z=\sum_i c_iv_i$、$dc_i\in\mathcal R_q$，
+在指定命题 $P$ 下 $\sum_i|\sigma(c_i)|\le B$；
+若 $v_i=\sum_j e_{ij}w_j$ 有共同 $d',B'$，
+则 $h_j=\sum_i c_ie_{ij}$ 有分母 $dd'$、预算 $BB'$（三角不等式）。
+分母可换其倍数，根单位或零因子不增预算，纯张量乘预算。
+源 \texttt{AdmissibleComb.bind}。
 
-\subsection{admissible 组合及共同 seesaw 常数}\label{core:seesaw-common} % 原v0.288
-源 \texttt{AdmissibleComb.lean}：
-$\mathcal R_q$ 为所有 $p\nmid q$ 及全部源嵌入下的整环。
-若 $z=\sum_i c_i v_i$ 有共同分母 $d$（$dc_i\in\mathcal R_q$），
-且在指定命题 $P$ 下 $\sum_i|\sigma(c_i)|\le B$，
-每个 $v_i=\sum_j e_{ij}w_j$ 有共同 $d',B'$，
-则 $h_j=\sum_i c_i e_{ij}$ 满足
-$dd'h_j\in\mathcal R_q$、$\sum_j|\sigma(h_j)|\le BB'$。
-这是 \texttt{bind}；支持有限，$dd'\mid d''$ 时可换更大分母，
-根单位或零因子不增预算，张量纯积给 $d^m,B^m$。
+\texttt{exists\_isAdmissibleComb\_unfolding}：
+固定 $k,l,Y,a$ 及 $s=2\varrho+1-k$，先取 $\kappa$，
+对任意 $\vartheta$、系数模与商坐标函数 $S$ 选共同组合 $w$，
+分母1、导子外整、无辅助处时大小 $\le\mathrm{cutBound}^k$。
+对所有 $z,\phi,L$（源权型、分歧列、线性泛函），若对所有 $\xi,y$
+满足 $y_{2\varrho+2}=1,y_0\in\mathrm{chosenLevel}$，
+可积的 $F=\mathrm{unfoldStage}(\vartheta,\phi,\xi,y,k,l,Y)\,z$ 满足
+$\int F\,dY.\mathrm{ratBessel.qms}=a(\xi)L(S(y))$，则
+\[
+ \int z\,\mathrm{liftChainY}(\vartheta,k,\mathrm{poincare}(\phi))
+    \,d(\mathrm{spaceY}(k).\mathrm{quotMeasure})=\kappa L(w).
+\]
+从 $k=0$ 单项及 $a(1)$ 归纳：第\ref{core:seesaw-cut}节共同周期，
+更新 $S_k(y)=\sum_{t\in T_\vartheta}m_T(t)^{-1}S(y[k\leftarrow t])$。
+无辅助处 $q=1$、重数1，$T$ 单射到 $K_f/\mathrm{principalLevel}(\overline{\pi_G})$，
+源 relIndex、absNorm 界给 $|T|\le\mathrm{cutBound}$，
+bind 得总预算；列水平下 $T$ 稳定、重数不变，组合不变性由换元得。
+实际 theta 单步交换与 Bessel 展开仍为分析前件。
 
-源 \texttt{exists\_isAdmissibleComb\_unfolding} 从 $k=0$ 的单项
-及常数 $a(1)$ 开始；每层用第\ref{core:seesaw-cut}节的
-共同周期常数与更新
-$S_k(y)=\sum_{t\in T_\vartheta}m_T(t)^{-1}S(y[k\leftarrow t])$。
-逐层分母1；当 $\vartheta.Q=\varnothing$，$q=1$、重数1，
-$T$ 单射到 $K_f/\mathrm{principalLevel}(\mathrm{piGBar})$，
-由 \texttt{relIndex\_principalLevel\_le}、\texttt{absNorm\_piGBar}
-给 $|T|\le D.\mathrm{cutBound}$，合成大小 $\mathrm{cutBound}^k$；
-具体指数秩预算仍待核对。
-列水平动作下 $T$ 稳定且重数不变，换元给组合不变性，
-故同时适用于任意线性泛函及分歧列。
-实际 theta 单步交换 \texttt{integral\_mul\_formLift\_swap}
-及 \texttt{integral\_besselGroup\_unfold} 为分析前件。
-
-源 \texttt{seesaw} 先选 reducedVacuum 常数 $C$、末层映射及逐层常数 $a$，
-共同分母 $d_0=\mathrm{cutBound}^{2m}>0$。
-若 $z=\sum_i r_i(Cv_i)$ 且 $d_0r_i$ 整，
-取 $u=\operatorname{normUnit}(aC/d_0)$。
-$aC\ne0$ 时 $u=d_0/(aC)$，于是 $uaz=\sum_i(d_0r_i)v_i$；
-$aC=0$ 时取单位1、零组合。
-这是 \texttt{normUnit\_smul}，共同分母归1、大小至多 $d_0B$。
-再用 \texttt{exists\_isGoodDatum\_of\_invariant} 取得
-translations、joint invariance 与 $N$ 处 paired chain，
-给源量词
-$\exists u\in\mathbb C^\times\ \forall\vartheta\ \exists\Psi\ \forall\phi$。
-不须周期常数本身为整单位，不按 $p$ 或扭曲重新正规化。
-实际 Weil 算子与局部 jet 整性仍开放，不宣告短形式定理 A 闭合。
+\texttt{seesaw}：先选 reducedVacuum 常数 $C$、末层映射及逐层 $a$，
+$d_0=\mathrm{cutBound}^{2m}>0$。
+由 \texttt{normUnit\_smul}，对 $z=\sum_i r_i(Cv_i)$
+且 $d_0r_i$ 导子外整的组合，取 $u=\mathrm{normUnit}(aC/d_0)$，
+$uaz$ 为以 $v_i$ 为项、分母1、预算 $d_0 B$ 的组合。
+源以 $\mathrm{normalize}(aC/d_0)$ 为零或有限阶的性质证明，
+不要求 $u=d_0/(aC)$，也不除以可能为零的 $aC$。
+再由 \texttt{exists\_isGoodDatum\_of\_invariant} 给 translations、
+joint invariance 及 $N$ 处 paired chain；最终源声明为
+\[
+ \exists u\in\mathbb C^\times\ \forall\vartheta\ \exists\Psi:
+ \quad \mathrm{IsGoodDatum}(\vartheta,\Psi)\ \land\
+ \forall\phi,\quad
+ \iota_\vartheta(\mathrm{poincare}(u\phi))=B_\mu(\vartheta,\Psi,\phi).
+\]
+不按 $p$ 或扭曲重选正规化。实际 Weil 算子及 jet 整性仍待验收。
 
 \subsection{分裂处剩余坐标与成对 Fourier 链}\label{core:paired-fourier} % 原v0.289
 核对 \texttt{New/Seesaw/NamesAtSplitLevel.lean}。
