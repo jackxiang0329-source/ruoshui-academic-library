@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.291（余体积比较精简重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.292（晶体缺陷与Selmer预算精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -9027,197 +9027,111 @@ coboundary（乘非零 $a^{k+1}$ 后为 coboundary）。
 晶体 cocycle；它来自另一个允许格子 $Y$。
 这一区分是局部损失非零的根源。
 
-\subsection{IV：局部对偶将缺陷转移到晶体对偶格子}
-核对 \texttt{RowBalanced.lean} 中
-\texttt{relLength\_obeyingCocycles\_le}
-及 \texttt{CrystallineDuality.lean}。
-在 $\ell$ 上方处取局部 Galois 群 $\Gamma$，
-$L$ 为目标块限制格子，$L'=L^\vee(1)$。
-记 $Z_f(L)$ 为源晶体 cocycle 模，
-$A_m$ 为其在 $L/\ell^mL$ 的函数空间中的像。
-若 $\mathcal C$ 是允许格子类，置
-$H=Z_f(L')\cap\mathcal C^\perp$；
-这里 $\mathcal C^\perp$ 的定义要求对每个
-$Y\in\mathcal C$、每个源模配对和
-每个 $Y$ 的晶体 cocycle，cup product
-为单位群系数的二阶 coboundary。
-这比只检验某一个配对强。
+\subsection{IV：局部对偶与统一相对长度预算}\label{core:local-dual-loss}
+记 $\mathrm{relLength}(U,W)=\operatorname{length}_O(U/(U\cap W))$，
+$\mathrm{nlen}=\operatorname{length}_O/e(O/\mathbb Z_\ell)$；
+以下长度比较限于有限长度商。对任意有限族 $W_v$，
+对角映射给
+\begin{equation}\label{core:length-intersection}
+ U/(U\cap\bigcap_v W_v)\hookrightarrow
+ \bigoplus_v U/(U\cap W_v).
+\end{equation}
+故相对长度至多各项之和，不要求局部条件独立。
+对限制映射 $r_v$，$U/(U\cap r_v^{-1}W)$
+同构于 $r_v(U)/(r_v(U)\cap W)$；这是下文所有交条件汇总的统一接口。
 
-前节将每个关系保持的模 $\ell^m$ cocycle
-在局部写为某个 $Y\in\mathcal C$ 的晶体
-cocycle 经等变映射 $t:Y\to L/\ell^mL$
-之像。于是对 $H$ 的成员，
-通过 $L,L'$ 的完美配对再与 $t$ 复合，
-其 cup product 为 coboundary。
-更精确地，选择 $O$ 线性提升 $p:Y\to L$
-（$Y$ 自由，故可提升），不要求 $p$ 等变。
-对每个 $g$，$gp-p$ 落在 $\ell^mL$，
-故 $(gp-p)/\ell^m$ 是整格子值的
-coboundary 除以分母所得 cocycle。
-它在有理表示中为 coboundary，
-因 $Y,L$ 潜在晶体而属于相关晶体条件；
-这正是源在 \texttt{Pairing} 见证中
-保留除以 $\ell^m$ 的差值的原因。
-不能把模配对无条件提升成整等变配对。
-
-记 $S_m$ 为这些关系保持 cocycle 的局部限制像。
-局部 Tate 对偶与晶体 rank 公式的源组合
-\texttt{IsPotCrys.relIndex\_dvd\_of\_orthogonal}
-给
+固定局部 Galois 群 $\Gamma$、目标块 $L$、Tate 对偶 $L'=L^\vee(1)$
+及允许类 $\mathcal C$。设 $A_m$ 为 $Z_f(L)$ 模 $\ell^m$ 的约化像，
+$S_m$ 为关系保持 cocycle 的局部限制像。
+前节图格子使 $S_m$ 的每个成员来自某个 $Y\in\mathcal C$
+的晶体 cocycle 及等变映射 $t:Y\to L/\ell^mL$。
+取 $O$ 线性提升 $p:Y\to L$（自由性保证存在），
+则 $(gp-p)/\ell^m$ 为整 cocycle，有理化后为 coboundary；
+这给源 \texttt{Pairing} 所要求的晶体差值条件。
+不能要求 $p$ 等变。对 $H=Z_f(L')\cap\mathcal C^\perp$，
+源定义要求所有允许 $Y$、所有模数、配对见证及晶体 cocycle
+的 cup 为 coboundary；因此 $A_m$ 与 $S_m$ 都满足对 $H$ 的零条件
+（对 $A_m$ 使用 $L\in\mathcal C$）。
+在开嵌入、完美 $\mathbb Z_\ell(1)$ 配对及模连续性前件下，
+\texttt{IsPotCrys.relIndex\_dvd\_of\_orthogonal} 给
 \[
- [S_m:S_m\cap A_m]\mid
- [Z_f(L'):Z_f(L')\cap\mathcal C^\perp].
+ [S_m:S_m\cap A_m]\mid[Z_f(L'):H].
 \]
-其前件包括完美 $\mathbb Z_\ell(1)$ 配对、
-局部群开嵌入、模 $\ell^m$ 的连续性、
-所有 $A_m\cup S_m$ 的上述 cup 零条件。
-对 $A_m$ 的零条件同样来自允许类中的 $L$；
-不能只证明 $S_m$ 的条件。
-本稿调用的是源所证的这一精确指数整除，
-而不是宣称一般 Bloch--Kato 正交性自动给出
-所有潜在晶体的扭系数约化。
-该源还经过有限指数开 Sylow 子群和
-不改变模表示的 Tate 扭曲建立 corestriction
-计数，仍需独立核对其具体经典局部对偶接口。
-右侧有限时，有限 $\ell$ 群基数整除推出
-$O$ 长度不等式。
-
-令 $\mathrm{relLength}(U,W)=
-\operatorname{length}_O(U/(U\cap W))$。
-源 \texttt{relationsOn} 给晶体模的关系；
-模 $\ell^m$ 的约化 $A_m$ 满足这些关系，
-故在全局限制映射 $r_v$ 下，
+源证明还使用有限指数开 Sylow 子群及不改变模表示的 Tate 扭曲
+作 corestriction 计数，尚待独立核对，不能仅引 Bloch--Kato 正交性代替。
+令 $W_v=\mathrm{obeying}(\mathrm{relationsOn}(Z_f(L)))$，
+则 $A_m\subset W_v$，不必假设二者相等。
+由上述商同构、指数整除及长度比较，
 \[
- \mathrm{relLength}(Z,r_v^{-1}
-            \mathrm{obeying}(\mathrm{relationsOn}(Z_f(L))))
+ \mathrm{relLength}(Z,r_v^{-1}W_v)
  \le \mathrm{relLength}(Z_f(L'),\mathcal C^\perp).
 \]
-此处只需约化像包含在关系解模内，
-不必证明二者相等。
-由限制映射的核消去，再用上式局部指数界，
-即是 \texttt{relLength\_obeyingCocycles\_le}。
-多个局部关系的交可用对各商的对角单射
-\[
- Z/(Z\cap\bigcap_v W_v)\ \hookrightarrow\
-                  \bigoplus_v Z/(Z\cap W_v)
-\]
-来估计长度，故各处损失可相加，
-不假设局部条件相互独立。
+此即 \texttt{RowBalanced.lean} 的
+\texttt{relLength\_obeyingCocycles\_le}；用式\eqref{core:length-intersection}
+即可对多个局部条件求和，保留全部模数和配对量词。
 
-\subsection{IV：局部 rank、湮灭指数及三类素数}
-设 $d_v=[G_\ell:\Gamma_v]$。
-若 $L$ 的 $O$ 秩为 $r_i$，
-Bloch--Kato 有限条件的源 rank 公式
-（\texttt{CrystallineRank.lean}）
-给
+\subsection{IV：局部秩、湮灭指数与三类素数}\label{core:crys-cases}
+设 $d_v=[E_v:\mathbb Q_\ell]$、$r_i=\operatorname{rank}_O L$。
+Bloch--Kato 有限条件的秩公式（源 \texttt{CrystallineRank.lean}）给
 \[
  \operatorname{rank}_O Z_f(L)=r_i+
-          \sum_{\sigma\mid v}\#\{u\in J_\sigma:u<0\}
- \le (d_v+1)r_i\le2d_vr_i.
+ \sum_{\sigma\mid v}\#\{u\in J_\sigma:u<0\}\le2d_vr_i.
 \]
-这里是 cocycle 而非 cohomology 的秩：
-$H^0$ 在 coboundary 秩和 $H^1_f$ 秩中抵消。
-$Z_f(L)$ 是有限自由格子。
-若 $\ell^aZ_f(L)\subset W$，
-则其相对商为 $Z_f(L)/\ell^aZ_f(L)$ 的商。
-采用源归一化长度
-$\mathrm{nlen}(O/\ell^aO)=a$，
-得 $\mathrm{nlen}(\mathrm{relLength})\le2d_vr_i a$。
-这重构 \texttt{normLength\_defect\_le}；
-不能混用 $O$ 的离散估值与 $v_\ell$，
-二者相差绝对分歧指数。
+这是 cocycle 的秩，$H^0$ 在 coboundary 与 $H^1_f$ 的秩中抵消。
+$Z_f(L)$ 为有限自由格子；若 $\ell^a Z_f(L)\subset W$，
+由 $O/\ell^aO$ 的归一化长度为 $a$，得
+$\mathrm{nlen}(\mathrm{relLength}(Z_f(L),W))\le2d_vr_i a$，
+即 \texttt{normLength\_defect\_le}。不可混用 $O$ 离散估值与 $v_\ell$。
 
-核读 \texttt{CrystallineBound.lean}
-和 \texttt{OnePlaceDefect.lean}。
-定义
+记源局部损失
 \[
  L_\ell=\frac{10^6m}{k}
- \left(b_1v_\ell(g_{\rm prod})+
-                 \lambdaLoss(h_2,b_1,\ell)\right),
+   (b_1v_\ell(g_{\rm prod})+\lambdaLoss(h_2,b_1,\ell)),
+ \quad
+ \lambdaLoss(h,b,\ell)=v_\ell\left((2b)!
+ \prod_{b-30h^3<j\le b+30h^3,\ j>0}j^{h^3}\right).
 \]
-其中 $\lambdaLoss(h,b,\ell)=v_\ell((2b)!
-\prod_{b-30h^3<j\le b+30h^3,\ j>0}
-j^{h^3})$。
-源对偶跳跃为 $u\mapsto-u-1$，
-而非简单 $-u$，所以两个跳跃窗口
-要连同端点平移核对。
-对普通晶体情形，置
-$\lambda=\lambdaLoss(h,b,\ell)$，
-$Q$ 为 \texttt{crystalline\_defect\_le} 的
-小素数阈值（实际为方向参数 $k$，不是
-辅助素数集 $Q$）。
-其精确总界形如
+对偶跳跃为 $u\mapsto-u-1$。
+\texttt{CrystallineBound.lean} 的 \texttt{crystalline\_defect\_le}
+在相反跳跃窗口、Kummer chart、稀疏 thick 及其尺度前件下，
+以 $\lambda=\lambdaLoss(h,b,\ell)$ 给归一化缺陷上界
 \[
- d_v y,\qquad y\ge10^5
- (r_i\lfloor2\lambda/Q\rfloor m+\mu\lambda).
+ 10^5 d_v\bigl(r_i\lfloor 2\lambda/Q\rfloor m+\mu\lambda\bigr).
 \]
-其中 $\mu$ 是每嵌入低跳跃数上界，
-源另允许 $U'\subset[-\eta,0]$ 的分支。
-从 $\lambda\ge v_\ell((2b)!)$ 有
-$2b<\ell(\lambda+1)$，因为
-$v_\ell((2b)!)\ge\lfloor2b/\ell\rfloor$。
-这说明当 $\lambda$ 很小，素数必很大；
-不可以仅凭大权重断言晶体缺陷为零。
-源分三支：
-\begin{enumerate}
-\item $\ell\le Q$：使用
-\texttt{scaledCupBounds\_sparse\_thick}，
-窗口在小素数 Frobenius 轨道上具有稀疏
-thick 条件，且 Kummer chart 的 different
-指数在预算中被吸收。
-\item $\ell>Q$ 且 $h^3\le\lambda$：
-使用 \texttt{scaledCupBounds\_two\_sizes}，
-两种窗口尺度及 $\lambda$ 足以支付一般
-指数损失。
-\item $\ell>Q$ 且 $\lambda<h^3$：
-由上面阶乘估计及 $b$、$G$ 尺度关系
-推 $\ell\ge9G$；若某个非零整数在
-$b$ 附近指定窗口内被 $\ell$ 整除，
-则其高次乘积项令 $\lambda\ge h^3$，矛盾。
-使用 \texttt{KummerChart.few\_low\_jumps}
-的精细局部结论：在相应低跳跃条件满足时
-给较小损失，否则缺陷为零。
-\end{enumerate}
-以上精确指出三支消费的 exponent theorem；
-这些局部 cup 估计本身仍待展开，不把
-阶乘的初等界误当成晶体 lifting 定理。
-若 $\ell$ 为选定水平素数，源改用
-\texttt{tame\_types\_exponent} 与潜在晶体
-格子类，损失由 $b_1v_\ell(g_{\rm prod})$
-支付。它还消费局部 tame 类型及固定嵌入
-条件。两条路线均须先满足源 Kummer chart
-和跳跃窗口的所有前件。
+这里 $Q$ 为方向参数（应用为 $k$），非辅助素数集；
+$\mu$ 控制每嵌入低跳跃重数，另允许对偶跳跃全在 $[-\eta,0]$。
+由阶乘估值 $2b<\ell(\lambda+1)$，源分三支：
+$\ell\le Q$ 用 \texttt{scaledCupBounds\_sparse\_thick}，
+需小素数 Frobenius 稀疏与 different 预算；
+$\ell>Q,\ h^3\le\lambda$ 用 \texttt{scaledCupBounds\_two\_sizes}；
+$\ell>Q,\ \lambda<h^3$ 由尺度得 $\ell\ge9G$，
+指定 $b$ 邻域非零整数若被 $\ell$ 整除将迫使 $\lambda\ge h^3$，
+故用 \texttt{KummerChart.few\_low\_jumps}。
+末支在源低跳跃及 $\lfloor h/5\rfloor\le\lambda$ 条件下用长度界，
+否则由源零缺陷分支；不由阶乘估值直接推出零缺陷。
+当 $\ell\mid g_{\rm prod}$ 且满足选定水平处的 tame 类型条件，
+\texttt{OnePlaceDefect.lean} 改用 \texttt{tame\_types\_exponent}，
+由 $b_1v_\ell(g_{\rm prod})$ 支付。
+这些指数定理及其 period 格子前件仍须证明；
+本稿只合并其秩与预算接口。
 
-\subsection{IV：各块、各处损失的准确汇总}
-在 \texttt{block\_defect\_le\_at\_place}
-的前件成立时，令目标行秩 $r\ge1$，
-字符块数 $t$（$1\le t\le D.t$）。
-对行块 $i=0$，取 $x_i=1$；
-对每个字符块取 $x_i=D.t$，
-$r_0=r$，其余 $r_i=1$。
-源给每个块的局部归一化缺陷界
-$d_v r_i L_\ell/x_i$。
-对于 $v\mid\ell$，$d_v=[E_v:\mathbb Q_\ell]$，
-各 $v$ 的嵌入集合互不相交，且
-$\sum_{v\mid\ell}d_v=[E:\mathbb Q]=2D.f$。
-因此先对块求和再对处求和，
+\subsection{IV：各块、各处损失的准确汇总}\label{core:block-loss}
+在 \texttt{OnePlaceDefect.lean} 的 \texttt{block\_defect\_le\_at\_place}
+前件成立时，行块秩 $r\ge1$、字符块数 $t\le D.t$；
+取 $x_0=1,r_0=r$，其余 $x_i=D.t,r_i=1$。
+源实际低跳跃参数 $\mu=\lfloor r_i m/(kx_i)\rfloor$，
+给局部归一化缺陷界 $d_v r_i L_\ell/x_i$。
+同一允许类须包含所有列格子及目标列的直和块，
+行格子与原行在 $\ell$ 上方整个分解群一致
+（不是只在惯性上相同）；系数环须同时容纳所有局部数据。
+由第\ref{core:local-dual-loss}节及源 \texttt{sum\_complexEmbOf\_le}，
+各处的嵌入数总和至多 $[E:\mathbb Q]=2D.f$，故
 \[
- \sum_i \mathrm{nlen}(\mathrm{blockLoss}_i)
- \le2D.f(r+t/D.t)L_\ell
- \le4rD.f L_\ell.
+ \sum_i\mathrm{nlen}(\mathrm{blockLoss}_i)
+ \le 2D.f(r+t/D.t)L_\ell\le4rD.f L_\ell.
 \]
-这正是 \texttt{sum\_blockLoss\_le} 的常数4，
-与截断指数 $M_i$ 无关，各块可以取不同的
-$M_i$。要应用上述局部定理，必须将列格子
-限制到同一个允许类，行块/字符块通过
-目标列的直和分解嵌入该类，并核对各自跳跃。
-扭曲 $\psi$ 在 $\ell$ 上方整个分解群为1，
-由源 \texttt{IsFromU1} 的条件，
-故扭曲行格子在那里等于原行格子；
-单凭 $\psi$ 在惯性上平凡并不够。
-源系数环选择在同一个 eventually-atTop
-条件中容纳有限个列、行、单位根、
-系数及所有局部缺陷估计。
+即 \texttt{RibetElement.lean} 的 \texttt{sum\_blockLoss\_le}；
+各块的截断 $M_i$ 可不同，估计与截断无关。
 
 \subsection{IV：实际 Ribet 输入的行块与字符块}
 固定 $C=D.\mathrm{chosenGroupOrder}$，
@@ -9477,7 +9391,7 @@ $N=0$ 两边均0。上述逐阶段界仍要求
 \]
 在平凡参数格子 $C$ 内取
 $V=\bigcap_i \mathrm{constantAt}_i^{-1}(D_i)$。
-各商的对角注入给相对长度上界为各局部界之和。
+由式\eqref{core:length-intersection}，相对长度至多各局部界之和。
 因 $\sigma$ 为置换，换元可得
 \[
  \operatorname{length}_{\mathbb Z_p}(C/V)
