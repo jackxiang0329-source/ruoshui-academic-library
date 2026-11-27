@@ -1,0 +1,37 @@
+name: 蓝以中三册 ElegantBook 编译检查
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lan-elegantbook-check.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XeLaTeX 中文及 ElegantBook 依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-extra fonts-noto-cjk
+      - name: 编译三册并检查日志
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TEXINPUTS="$GITHUB_WORKSPACE/templates:${TEXINPUTS:-}"
+          kpsewhich elegantbook.cls
+          for book in lan-advanced-algebra-upper lan-advanced-algebra-lower lan-linear-algebra-introduction; do
+            (
+              cd "books/$book"
+              xelatex -halt-on-error -file-line-error -interaction=nonstopmode main.tex
+              xelatex -halt-on-error -file-line-error -interaction=nonstopmode main.tex
+              test -s main.pdf
+              if grep -E 'Missing character:|There were undefined references|There were undefined citations' main.log; then
+                echo "检测到缺字或未定义引用：$book"
+                exit 1
+              fi
+            )
+          done
