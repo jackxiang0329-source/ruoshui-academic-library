@@ -1076,4 +1076,340 @@ $B=2,\ A^2=2A,\ A^4=8A$，故原式等价于 $8(A-2I)x=\gamma$。令 $x_3=t$，�
 
 \section*{第51轮审校记录}
 直接读取第七份MD第8672行及第八份MD第1--502行，共503源行；完成第三章例17--24和习题1--40，共48个编号条目。实际使用 SymPy 复算六组增广矩阵行最简形、两组向量组主元列、五组矩阵秩、三组含参行列式及一般参数解、四组零空间、例23与习题19结式、例24及习题21四组多项式方程的结式与解集、习题31约束核、32两个消元结式、33(1)结式、36参数行列式、37线性方程；并回核上一轮第二章习题11、27及第三章例5、13。修正例18、19遗漏齐次边界、例20不等式、例22符号、习题14(4)基向量、19漏根、21重复解、32有限参数轨迹缺点、39向量符号。习题19实复参数分开说明。保留纸本识别疑点，不声称完成原图复核。累计源段覆盖53254/62310行，余9056行；下一断点第八份MD第503行第四章矩阵。实际数学复算及源码结构检查不替代整册正式编译、全文终审及PDF视觉验收。
+
+\chapter{矩阵}
+\section{基本知识}
+\paragraph{矩阵与运算}
+记数域 $\K$ 上的 $m\times n$ 矩阵为 $A=(a_{ij})$。同型矩阵逐元加减与数乘；若 $A\in\K^{m\times n},B\in\K^{n\times s}$，则 $(AB)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}$。乘法满足结合律与左右分配律，但一般不交换，也不能任意消去因子。方阵幂约定 $A^0=I$（包括零方阵），非负整数幂满足 $A^sA^t=A^{s+t}$、$(A^s)^t=A^{st}$。转置满足 $(A^{\mathrm T})^{\mathrm T}=A$、$(aA+bB)^{\mathrm T}=aA^{\mathrm T}+bB^{\mathrm T}$ 及 $(AB)^{\mathrm T}=B^{\mathrm T}A^{\mathrm T}$。
+\paragraph{可逆矩阵与初等变换}
+$n$ 阶方阵 $A$ 可逆等价于 $\det A\ne0$，亦等价于 $\operatorname{rank}A=n$。逆唯一；$A^{-1}=\operatorname{adj}(A)/\det A$，其中 $\operatorname{adj}(A)=(A_{ji})$，$A_{ij}$ 为代数余子式。原书以 $A^*$ 表示伴随矩阵，此章沿用该记号，不表示共轭转置。
+三类初等矩阵分别由单位阵作交换、非零倍缩放、倍加变换得到。左乘 $I+kE_{ij}$ 对应第 $i$ 行加第 $j$ 行的 $k$ 倍；右乘对应第 $j$ 列加第 $i$ 列的 $k$ 倍（$i\ne j$）。初等行变换等价于左乘初等矩阵，初等列变换等价于右乘初等矩阵。任意秩为 $r$ 的矩阵存在可逆 $P,Q$ 使 $PAQ=\operatorname{diag}(I_r,0)$，零块尺寸按原矩阵确定。求逆可用
+\[
+ [A\mid I]\xrightarrow{\text{行变换}}[I\mid A^{-1}],
+ \qquad
+ \binom AI\xrightarrow{\text{列变换}}\binom I{A^{-1}}.
+\]
+\paragraph{分块矩阵}
+行列按一致尺寸分块时，加法、数乘逐块进行；乘法要求左因子的列分块与右因子的行分块匹配，此时 $(AB)_{ij}=\sum_k A_{ik}B_{kj}$，乘积顺序不能交换。分块对角矩阵的和、积、逆均按对应对角块计算（求逆要求各块可逆）。对于方块 $U,V$，
+\[
+ \det\begin{pmatrix}U&W\\0&V\end{pmatrix}
+ =\det U\det V.
+\]
+\paragraph{秩、行列式与特殊矩阵}
+同阶方阵乘积的行列式等于各因子行列式之积；相容尺寸下 $\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)$。对称、反对称、幂等、幂零、对合矩阵分别满足 $A^{\mathrm T}=A$、$A^{\mathrm T}=-A$、$A^2=A$、$A^k=0$（某正整数 $k$）、$A^2=I$。实正交矩阵满足 $A^{\mathrm T}A=I$，故 $A^{-1}=A^{\mathrm T}$。
+
+\section{例题与解法}
+\subsection{矩阵运算、逆与交换性}
+\ex{1}{设 $A=\begin{pmatrix}1&\alpha&\beta\\0&1&\alpha\\0&0&1\end{pmatrix}$，求 $A^2,A^3,A^n$。}
+令 $N=A-I$，则 $N^3=0$，$N^2=\alpha^2E_{13}$。由二项式公式，
+\[
+ A^n=I+nN+\binom n2N^2
+ =\begin{pmatrix}
+ 1&n\alpha&n\beta+\binom n2\alpha^2\\
+ 0&1&n\alpha\\0&0&1
+ \end{pmatrix}.
+\]
+$n=2,3$ 分别给出右上元 $2\beta+\alpha^2,3\beta+3\alpha^2$，亦可直接乘法验证。
+\ex{2}{矩阵 $A$ 的非零位置为 $(i,i+1)$（$i<n$）及 $(n,1)$，对应元素 $a_i\ne0$，求逆。}
+设 $P$ 是相同位置全为1的循环置换矩阵，则 $A=\operatorname{diag}(a_i)P$。所以 $A^{-1}=P^{-1}\operatorname{diag}(a_i^{-1})$，非零元位于 $(i+1,i)$ 的 $a_i^{-1}$ 及 $(1,n)$ 的 $a_n^{-1}$。一阶时直接为 $a_1^{-1}$。
+\ex{3}{解 $\begin{pmatrix}1&1\\0&1\end{pmatrix}X\begin{pmatrix}7&9\\4&5\end{pmatrix}=\begin{pmatrix}4&1\\-1&-3\end{pmatrix}$。}
+记三已知矩阵为 $A,B,C$。$\det A=1,\det B=-1$，故 $X=A^{-1}CB^{-1}$。精确计算得
+\[
+ X=\begin{pmatrix}-9&17\\-7&12\end{pmatrix}.
+\]
+\ex{4}{设 $A=\begin{pmatrix}1&0&1\\0&2&0\\-1&0&1\end{pmatrix}$，且 $AB+I=A^2+B$，求 $B$。}
+$(A-I)B=(A-I)(A+I)$，且 $\det(A-I)=1$，故唯一解 $B=A+I=\begin{pmatrix}2&0&1\\0&3&0\\-1&0&2\end{pmatrix}$。
+\ex{5}{设 $A=\begin{pmatrix}1&1&1\\1&2&1\\1&1&3\end{pmatrix}$，求 $(A^*)^{-1}$。}
+行差可得 $\det A=2$，故 $(A^*)^{-1}=A/2$。
+\ex{6}{设 $A=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix}$，解 $A^*X=A^{-1}+2X$。}
+$\det A=4$。左乘 $A$ 得 $(4I-2A)X=I$。该系数矩阵行列式非零，故
+\[
+ X=(4I-2A)^{-1}
+ =\frac14\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
+\]
+原MD中间式漏逆号，此处恢复。
+\ex{7}{求与 $A=\begin{pmatrix}1&0&0\\0&1&2\\3&1&2\end{pmatrix}$ 可交换的所有矩阵。}
+设 $B=(b_{ij})$，比较 $(A-I)B=B(A-I)$ 的对应元，得到 $b_{12}=b_{13}=0$、$b_{11}=b_{22}-b_{21}/3$、$b_{31}=3b_{23}/2$、$b_{32}=b_{23}/2$、$b_{33}=b_{22}+b_{23}/2$。故
+\[
+ B=\begin{pmatrix}v-u/3&0&0\\u&v&w\\3w/2&w/2&v+w/2\end{pmatrix},
+ \quad u,v,w\in\K.
+\]
+反向代入成立，且独立线性方程组的解空间维数为3。
+\ex{8}{求 $A=\begin{pmatrix}1&2&3\\2&1&2\\3&3&5\\1&-1&-1\\4&2&4\end{pmatrix}$ 的广义逆。}
+此处原书的广义逆指满足 $AGA=A$ 的任意内逆，并非唯一的 Moore--Penrose 逆。取
+\[
+ P=\begin{pmatrix}
+ 1&0&0&0&0\\-2&1&0&0&0\\-1&-1&1&0&0\\
+ 1&-1&0&1&0\\0&-2&0&0&1
+ \end{pmatrix},
+ \quad Q=\begin{pmatrix}1&2/3&-1/3\\0&-1/3&-4/3\\0&0&1\end{pmatrix}.
+\]
+直接乘得 $PAQ=J=\begin{pmatrix}I_2&0\\0&0\end{pmatrix}_{5\times3}$。故 $AGA=A$ 等价于 $J(Q^{-1}GP^{-1})J=J$，全部内逆为
+\[
+ G=Q\begin{pmatrix}I_2&C\\D&F\end{pmatrix}P,
+ \quad C\in\K^{2\times3},\ D\in\K^{1\times2},\
+ F\in\K^{1\times3}.
+\]
+共有11个自由参数。取三块均零，得一具体内逆
+\[
+ G_0=\frac13\begin{pmatrix}-1&2&0&0&0\\2&-1&0&0&0\\0&0&0&0&0\end{pmatrix}.
+\]
+经精确乘法验证 $AG_0A=A$。原MD增广矩阵抄错若干元素，且将最终公式的 $P,Q$ 错写为逆矩阵；以上依原始题面与正确等价变换修复。
+\ex{9}{若 $A+B,A-B$ 均可逆，证明 $D=\begin{pmatrix}A&B\\B&A\end{pmatrix}$ 可逆并求逆。}
+令 $S=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，则 $S^{-1}=S/2$，且 $S^{-1}DS=\operatorname{diag}(A+B,A-B)$。记 $U=(A+B)^{-1},V=(A-B)^{-1}$，得到
+\[
+ D^{-1}=\frac12\begin{pmatrix}U+V&U-V\\U-V&U+V\end{pmatrix}.
+\]
+不要求 $AB=BA$。
+\ex{10}{若同阶方阵 $I-AB$ 可逆，证明 $I-BA$ 可逆。}
+对 $\begin{pmatrix}I&B\\A&I\end{pmatrix}$ 分别消去左下块和右上块，得 $\det(I-AB)=\det(I-BA)$。前者非零，后者也非零。
+\ex{11}{设 $A$ 为实正交矩阵，证明 $a_{ij}=\pm A_{ij}$，其中 $A_{ij}$ 为代数余子式。}
+由 $AA^{\mathrm T}=I$ 得 $\det A=\pm1$，又 $A^*=(\det A)A^{\mathrm T}$。因此 $A_{ij}=(\det A)a_{ij}$，所有位置使用同一符号。
+\ex{12}{三阶实矩阵 $A$ 满足 $a_{ij}=A_{ij}$ 及 $a_{33}=-1$。证明 $\det A=1$，并解 $Ax=e_3$。}
+$AA^{\mathrm T}=AA^*=(\det A)I$，取行列式得 $(\det A)^2=(\det A)^3$。第三行展开给出 $\det A=a_{31}^2+a_{32}^2+1>0$，故 $\det A=1$ 且 $a_{31}=a_{32}=0$。因此 $x=A^{\mathrm T}e_3=(0,0,-1)^{\mathrm T}$。
+\ex{13}{设 $I+A$ 可逆，令 $f(A)=(I-A)(I+A)^{-1}$，证明 $(I+f(A))(I+A)=2I$ 和 $f(f(A))=A$。}
+前式展开即得 $2I$，故 $I+f(A)$ 可逆，逆为 $(I+A)/2$。代入第二式，
+\[
+ f(f(A))=\tfrac12[(I+A)-(I-A)]=A.
+\]
+原题第一式括号缺失，已补全。
+\ex{14}{可逆方阵 $A$ 各行元素和均为 $a$，证明 $A^{-1}$ 各行元素和均为 $a^{-1}$。}
+令 $e$ 为全1列向量，$Ae=ae$。因 $A$ 可逆且 $e\ne0$，必有 $a\ne0$。左乘逆得 $A^{-1}e=a^{-1}e$。
+
+\subsection{秩、不等式与矩阵分解}
+\ex{15}{实 $s\times n$ 矩阵 $A$，证明 $\operatorname{rank}(I_n-A^{\mathrm T}A)-\operatorname{rank}(I_s-AA^{\mathrm T})=n-s$。}
+考虑 $B=\begin{pmatrix}I_s&A\\A^{\mathrm T}&I_n\end{pmatrix}$。以左上块为主元作分块消元得 $B\sim\operatorname{diag}(I_s,I_n-A^{\mathrm T}A)$；以右下块为主元得 $B\sim\operatorname{diag}(I_s-AA^{\mathrm T},I_n)$，这里 $\sim$ 表示矩阵等价。两式取秩相等，移项即得。原MD最后两式误将 $I_s$ 写为 $I_n$。
+\ex{16}{若 $A\in\K^{s\times n},B\in\K^{n\times m}$，证明 $\operatorname{rank}(AB)\ge\operatorname{rank}A+\operatorname{rank}B-n$。}
+在 $\operatorname{im}B$ 上限制线性映射 $A$，其像为 $\operatorname{im}(AB)$，核为 $\operatorname{im}B\cap\ker A$。秩零度公式给出
+\[
+ \operatorname{rank}(AB)=\operatorname{rank}B-
+ \dim(\operatorname{im}B\cap\ker A)
+ \ge\operatorname{rank}B-(n-\operatorname{rank}A).
+\]
+\ex{17}{证明秩为 $r$ 的矩阵可表为 $r$ 个秩1矩阵之和。}
+取 $PAQ=\operatorname{diag}(I_r,0)$，用矩形矩阵单位 $E_{ii}$ 表为 $\sum_{i=1}^rE_{ii}$，于是 $A=\sum_{i=1}^r P^{-1}E_{ii}Q^{-1}$。每项秩1；$r=0$ 时为空和。
+\ex{18}{若 $n$ 阶方阵 $A_1,\ldots,A_p$ 的乘积为零，证明 $\sum_i\operatorname{rank}A_i\le(p-1)n$。}
+连续应用例16，得到 $\operatorname{rank}(A_1\cdots A_p)\ge\sum_i\operatorname{rank}A_i-(p-1)n$，左边为0即得。
+\ex{19}{若 $A$ 为可逆的 $n$ 阶反对称矩阵，$b$ 为 $n$ 元列向量，证明 $\operatorname{rank}\begin{pmatrix}A&b\\b^{\mathrm T}&0\end{pmatrix}=n$。}
+$A^{-1}$ 仍反对称，因而标量 $b^{\mathrm T}A^{-1}b=0$。对给定矩阵作分块消元得等价矩阵 $\operatorname{diag}(A,-b^{\mathrm T}A^{-1}b)=\operatorname{diag}(A,0)$，故秩为 $n$。
+\ex{20}{证明秩为 $r>0$ 的 $m\times n$ 矩阵可分解成 $A=FG$，其中 $F$ 为 $m\times r$、$G$ 为 $r\times n$ 的满秩矩阵。}
+选 $A$ 的 $r$ 个独立列组成 $F$，以各列在该基下的坐标组成 $G$。则 $FG=A$，且 $r=\operatorname{rank}A\le\operatorname{rank}G\le r$。故 $G$ 行满秩，$F$ 列满秩。
+\ex{21}{同阶方阵 $AB=0$。证明 $\operatorname{rank}A+\operatorname{rank}B\le n$；并证明对任意整数 $r\le k\le n$（$r=\operatorname{rank}A$），可构造满足 $AB=0$ 及秩和为 $k$ 的 $B$。}
+$\operatorname{im}B\subseteq\ker A$ 给出第一式。选 $\ker A$ 中 $k-r$ 个独立列，以其作为 $B$ 的前 $k-r$ 列，其余为零，即满足第二式；$k=r$ 取零矩阵。
+\ex{22}{设实矩阵 $A\in\R^{n\times s}$ 列满秩，证明存在 $B\in\R^{n\times(n-s)}$ 列满秩，使 $[A,B]$ 可逆且 $B^{\mathrm T}A=0$。}
+取 $\ker A^{\mathrm T}$ 的任一基为 $B$ 的列。该空间为 $\operatorname{im}A$ 的正交补，与其交为零，维数为 $n-s$。故合并两组列为 $\R^n$ 的基，且 $B^{\mathrm T}A=0$。$s=n$ 时 $B$ 为空列块。
+
+\subsection{伴随矩阵}
+\ex{23}{证明 $n\ge2$ 时 $\det(A^*)=(\det A)^{n-1}$。}
+可逆时由 $A^*=(\det A)A^{-1}$ 立即得到。奇异时 $AA^*=0$；若 $A^*$ 可逆则 $A=0$，而 $n\ge2$ 时零矩阵伴随为零，矛盾。因此奇异时两边均零。
+\ex{24}{求 $n\ge2$ 时 $\operatorname{rank}A^*$ 与 $\operatorname{rank}A$ 的关系。}
+\[
+ \operatorname{rank}A^*=
+ \begin{cases}n,&\operatorname{rank}A=n,\\
+ 1,&\operatorname{rank}A=n-1,\\
+ 0,&\operatorname{rank}A\le n-2.
+ \end{cases}
+\]
+满秩时伴随可逆。秩为 $n-1$ 时至少一个代数余子式非零，而 $AA^*=0$ 使其列空间包含于一维核；秩更低时所有 $n-1$ 阶子式为零。三种互斥情形同时给出反向判定。
+\ex{25}{求 $(A^*)^*$ 与 $A$ 的关系（$n\ge2$）。}
+$n=2$ 直接计算得 $(A^*)^*=A$。$n\ge3$ 且 $A$ 可逆时，由例23及逆公式得 $(A^*)^*=(\det A)^{n-2}A$；若 $A$ 奇异，例24说明 $A^*$ 秩至多1，小于 $n-1$，故其伴随为零，公式仍成立。二阶分开表述，避免 $0^0$。
+\ex{26}{设 $A,B$ 同阶可逆，证明 $(AB)^*=B^*A^*$。}
+由 $(AB)^*=\det A\det B\,B^{-1}A^{-1}$ 即得。补充：两边均为矩阵元素的多项式，因数域无限，该恒等式也可延拓到奇异矩阵。
+
+\section{习题与解析}
+\pr{1}{计算下列两组 $AB$ 与 $AB-BA$。}
+第一组 $A=\begin{pmatrix}3&1&1\\2&1&2\\1&2&3\end{pmatrix}$，$B=\begin{pmatrix}1&1&-1\\2&-1&0\\1&0&1\end{pmatrix}$。按行乘列，
+\[
+ AB=\begin{pmatrix}6&2&-2\\6&1&0\\8&-1&2\end{pmatrix},
+ \quad AB-BA=\begin{pmatrix}2&2&-2\\2&0&0\\4&-4&-2\end{pmatrix}.
+\]
+第二组 $A=\begin{pmatrix}a&b&c\\c&b&a\\1&1&1\end{pmatrix}$，$B=\begin{pmatrix}1&a&c\\1&b&b\\1&c&a\end{pmatrix}$。
+令 $S=a+b+c,\ T=a^2+b^2+c^2,\ U=2ac+b^2$，则
+\[
+ AB=\begin{pmatrix}S&T&U\\S&U&T\\3&S&S\end{pmatrix},
+ \quad
+ BA=\begin{pmatrix}
+ a+ac+c&b+ab+c&2c+a^2\\
+ a+bc+b&2b+b^2&c+ab+b\\
+ 2a+c^2&b+bc+a&c+ac+a
+ \end{pmatrix}.
+\]
+逐元相减即为所求。特别是交换子 $(2,1)$ 元为 $c-bc$，原答案误写 $b-bc$。
+\pr{2}{计算原题八组矩阵幂及乘积。}
+(1) 按题干首元为3，精确计算
+\[
+ \begin{pmatrix}3&1&1\\3&1&0\\0&1&2\end{pmatrix}^{2}
+ =\begin{pmatrix}12&5&5\\12&4&3\\3&3&4\end{pmatrix}.
+\]
+原答案首元抄成2，故不适用于题干。
+(2) $\begin{pmatrix}3&2\\-4&-2\end{pmatrix}^5=\begin{pmatrix}3&-2\\4&8\end{pmatrix}$，可逐次平方与乘法获得。
+(3) $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 满足 $A^2=A$，故 $A^n=A$（$n\ge1$），$A^0=I$。原答案误用右下元为1的矩阵。
+(4) 旋转矩阵 $R(\varphi)=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}$ 满足 $R(\varphi)^n=R(n\varphi)$，由角度加法公式归纳。
+(5) $u=(2,3,-1)$，$v=(1,-1,-1)^{\mathrm T}$。$uv=0$，$vu=\begin{pmatrix}2&3&-1\\-2&-3&1\\-2&-3&1\end{pmatrix}$。
+(6) 对 $X=(x,y,1)^{\mathrm T}$ 及 $A=\begin{pmatrix}a_{11}&a_{12}&b_1\\a_{21}&a_{22}&b_2\\b_1&b_2&c\end{pmatrix}$，
+\[
+ X^{\mathrm T}AX=a_{11}x^2+(a_{12}+a_{21})xy+a_{22}y^2
+ +2b_1x+2b_2y+c.
+\]
+仅在 $a_{12}=a_{21}$ 时交叉项才为 $2a_{12}xy$，原解漏此条件。
+(7) $A=2I_4-J_4$（$J_4$ 为全1矩阵）。由 $J_4^2=4J_4$ 得 $A^2=4I$，偶次幂为 $2^nI$，奇次幂为 $2^{n-1}A$。
+(8) $A=\lambda I_3+N$，$N=E_{12}+E_{23}$。$A^n=\sum_{j=0}^{\min(n,2)}\binom nj\lambda^{n-j}N^j$；$n=0,1$ 单独按截断式，避免负指数。
+\pr{3}{计算原题四组乘积。}
+(1) 两矩阵分别为
+$\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}$、
+$\begin{pmatrix}-1&-2&-4\\-1&-2&-4\\1&2&4\end{pmatrix}$。
+前者为 $vv^{\mathrm T}$（$v=(1,2,3)^{\mathrm T}$），后者各列与 $v$ 的内积为零，故乘积为零。
+(2)
+\[
+ \begin{pmatrix}3&-1&0&2\\-2&0&1&-4\end{pmatrix}
+ \begin{pmatrix}1&3&-2\\0&1&-3\\3&0&5\\2&-1&4\end{pmatrix}
+ =\begin{pmatrix}7&6&5\\-7&-2&-7\end{pmatrix}.
+\]
+(3) 行向量 $(a_i)$ 乘列向量 $(b_j)^{\mathrm T}$ 得 $\sum_i a_ib_i$；逆序尺寸的外积 $(a_i)^{\mathrm T}(b_j)$ 得矩阵 $(a_ib_j)$。
+(4) $A=\begin{pmatrix}1&2&1\\0&1&2\\3&1&1\end{pmatrix}$，$B=\begin{pmatrix}2&3&1\\-1&1&0\\1&2&-1\end{pmatrix}$，精确乘法得
+\[
+ ABA=\begin{pmatrix}1&9&15\\-5&5&9\\12&26&32\end{pmatrix}.
+\]
+原答案右上元16应为15。
+\pr{4}{计算矩阵多项式 $f(A)$。}
+(1) $f(t)=t^2-t-1$，$A=\begin{pmatrix}2&1&1\\3&1&2\\1&-1&0\end{pmatrix}$，得 $A^2-A-I=\begin{pmatrix}5&1&3\\8&0&3\\-2&1&-2\end{pmatrix}$。
+(2) $f(t)=t^2-5t+3$，$A=\begin{pmatrix}2&-1\\-3&3\end{pmatrix}$，得 $A^2-5A+3I=0$。
+\pr{5}{求与三组方阵可交换的全部矩阵。}
+(1) $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$：比较元素得 $B=\begin{pmatrix}a&b\\0&a\end{pmatrix}$。
+(2) $A=\begin{pmatrix}1&0&0\\0&1&2\\3&1&2\end{pmatrix}$：见例7。
+(3) $A=E_{12}+E_{23}$：比较 $AB,BA$，得
+\[
+ B=\begin{pmatrix}a&b&c\\0&a&b\\0&0&a\end{pmatrix}.
+\]
+反向可由 $B=aI+bA+cA^2$ 验证。原答案遗漏任意参数 $c$。
+\pr{6}{设 $A=E_{12}+E_{23}+E_{34}$，证明其交换矩阵恰为上三角 Toeplitz 矩阵。}
+$(AB)_{ij}=b_{i+1,j}$（末行为0），$(BA)_{ij}=b_{i,j-1}$（首列为0）。相等迫使下三角全零、每条超对角线为常数。故恰为 $aI+bA+cA^2+dA^3$，反向显然。
+\pr{7}{设 $A=\operatorname{diag}(a_1,\ldots,a_n)$，其中 $a_i$ 两两互异，证明其交换矩阵只能是对角矩阵。}
+比较元素得 $(a_i-a_j)b_{ij}=0$，故所有非对角元为0；任意对角矩阵确实与其交换。
+\pr{8}{设 $A=\operatorname{diag}(a_1I_{n_1},\ldots,a_rI_{n_r})$，其中 $a_i$ 两两互异，证明其交换矩阵恰为同分块的块对角矩阵。}
+按相同尺寸分块 $B=(B_{ij})$，条件等价于 $(a_i-a_j)B_{ij}=0$，故非对角块均零，各对角块任意。
+\pr{9}{令 $E_{ij}$ 为仅第 $(i,j)$ 元为1的矩阵单位。证明与它交换的矩阵满足相应零元条件，并推出与所有方阵交换者必为数量矩阵。}
+$(AE_{ij})_{kl}=a_{ki}\delta_{jl}$，$(E_{ij}A)_{kl}=\delta_{ki}a_{jl}$。故 $k\ne i$ 时 $a_{ki}=0$，$l\ne j$ 时 $a_{jl}=0$，且 $a_{ii}=a_{jj}$。取 $i=1,j=2$ 即得第一问；若对所有 $i,j$ 成立，则非对角元全零且对角元相等，故 $A=aI$。原题将矩阵单位的列指标误写为 $i$，已改为 $j$。
+\pr{10}{若 $AB=BA,AC=CA$，证明 $A$ 与 $B+C,BC$ 均交换。}
+$A(B+C)=AB+AC=BA+CA$；$A(BC)=(AB)C=B(AC)=BCA$。
+\pr{11}{举例说明 $AB=AC$ 未必 $B=C$。}
+取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&1\\0&1\end{pmatrix}$，$C=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，则 $AB=AC=C$，但 $B\ne C$。
+\pr{12}{设 $A=(B+I)/2$，证明 $A^2=A$ 当且仅当 $B^2=I$。}
+$A^2-A=(B^2-I)/4$，故结论成立。
+\pr{13}{实对称矩阵 $A$ 满足 $A^2=0$，证明 $A=0$。}
+$AA^{\mathrm T}=0$，第 $i$ 个对角元为 $\sum_j a_{ij}^2=0$。因各元为实数，全部为零。
+\pr{14}{对称矩阵 $A,B$，证明 $AB$ 对称当且仅当 $AB=BA$。}
+$(AB)^{\mathrm T}=B^{\mathrm T}A^{\mathrm T}=BA$，即得。
+\pr{15}{证明任意方阵为一个对称矩阵与一个反对称矩阵之和。}
+分解 $A=(A+A^{\mathrm T})/2+(A-A^{\mathrm T})/2$ 即得；数域特征零，且两类矩阵的交仅为零，故分解唯一。
+\pr{16}{证明同阶方阵 $AB-BA\ne I$。}
+$\operatorname{tr}(AB)=\operatorname{tr}(BA)$，故交换子的迹为0，但 $\operatorname{tr}I=n\ne0$。
+\pr{17}{设 $s_k=\sum_{l=1}^n x_l^k$，证明 $\det(s_{i+j-2})_{1\le i,j\le n}=\prod_{i<j}(x_i-x_j)^2$。}
+须将原题 $k$ 的上限从 $n$ 扩为 $2n-2$（亦可定义一切非负整数 $k$，约定 $s_0=n$）。令 $V_{il}=x_l^{i-1}$，则矩阵为 $VV^{\mathrm T}$，其行列式为 $\det(V)^2$，应用 Vandermonde 公式即得。
+\pr{18}{证明存在非零方阵 $B$ 使 $AB=0$ 当且仅当 $\det A=0$。}
+若 $B\ne0$，其某非零列属于 $\ker A$；反向若 $A$ 奇异，取非零核向量作为 $B$ 第一列，其余为零。
+\pr{19}{若 $Ax=0$ 对一切 $x\in\K^n$ 成立，证明 $A=0$。}
+分别取 $x=e_i$，得到 $A$ 的每列均零。
+\pr{20}{设 $B$ 为 $r$ 阶方阵、$C\in\K^{r\times n}$ 行满秩。证明 $BC=0$ 推出 $B=0$；$BC=C$ 推出 $B=I$。}
+$C$ 的列张成 $\K^r$，故 $BC=0$ 意味 $B$ 对所有向量作用为零。第二问对 $(B-I)C=0$ 应用第一问。
+\pr{21}{证明同型矩阵的秩满足 $\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B$。}
+$\operatorname{im}(A+B)\subseteq\operatorname{im}A+\operatorname{im}B$，取维数即得。
+\pr{22}{若 $A^k=0$（$k\ge1$），证明 $(I-A)^{-1}=I+A+\cdots+A^{k-1}$。}
+左右相乘均为 $I-A^k=I$。
+\pr{23}{求原题13组矩阵的逆。}
+以下各组通过 $[A\mid I]$ 的行消元求逆；数值矩阵另以 $AA^{-1}=I$ 精确验证。
+(1) $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，$ad-bc=1$，得 $A^{-1}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。
+(2) 与 (3)：
+\[
+ \begin{pmatrix}1&1&-1\\2&1&0\\1&-1&0\end{pmatrix}^{-1}
+ =\frac13\begin{pmatrix}0&1&1\\0&1&-2\\-3&2&-1\end{pmatrix},
+\]
+\[
+ \begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix}^{-1}
+ =\begin{pmatrix}1&-4&-3\\1&-5&-3\\-1&6&4\end{pmatrix}.
+\]
+(4)
+\[
+ \begin{pmatrix}1&2&3&4\\2&3&1&2\\1&1&1&-1\\1&0&-2&-6\end{pmatrix}^{-1}
+ =\begin{pmatrix}22&-6&-26&17\\-17&5&20&-13\\-1&0&2&-1\\4&-1&-5&3\end{pmatrix}.
+\]
+(5) $H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$ 满足 $H^2=4I$，故 $H^{-1}=H/4$。
+(6)
+\[
+ \begin{pmatrix}3&3&-4&-3\\0&6&1&1\\5&4&2&1\\2&3&3&2\end{pmatrix}^{-1}
+ =\begin{pmatrix}-7&5&12&-19\\3&-2&-5&8\\41&-30&-69&111\\-59&43&99&-159\end{pmatrix}.
+\]
+(7)
+\[
+ \begin{pmatrix}1&3&-5&7\\0&1&2&-3\\0&0&1&2\\0&0&0&1\end{pmatrix}^{-1}
+ =\begin{pmatrix}1&-3&11&-38\\0&1&-2&7\\0&0&1&-2\\0&0&0&1\end{pmatrix}.
+\]
+(8)
+\[
+ \begin{pmatrix}2&1&0&0\\3&2&0&0\\5&7&1&8\\-1&-3&-1&-6\end{pmatrix}^{-1}
+ =\frac12\begin{pmatrix}4&-2&0&0\\-6&4&0&0\\-10&14&-6&-8\\4&-4&1&1\end{pmatrix}.
+\]
+(9)
+\[
+ \begin{pmatrix}0&0&1&-1\\0&3&1&4\\2&7&6&-1\\1&2&2&-1\end{pmatrix}^{-1}
+ =\frac16\begin{pmatrix}-1&3&-7&20\\-7&-3&5&-10\\9&3&-3&6\\3&3&-3&6\end{pmatrix}.
+\]
+(10) $A=2I_5+N$，其中 $N$ 为五阶上移矩阵（超对角线为1）。由 $N^5=0$ 得 $A^{-1}=\sum_{k=0}^4(-1)^kN^k/2^{k+1}$。
+(11)
+\[
+ \begin{pmatrix}1&2&-1\\3&4&-2\\5&-3&1\end{pmatrix}^{-1}
+ =\begin{pmatrix}-2&1&0\\-13&6&-1\\-29&13&-2\end{pmatrix}.
+\]
+(12) $A=\begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix}$，$\omega=e^{2\pi i/3}$。由 $1+\omega+\omega^2=0,\omega^3=1$ 得
+$A^{-1}=\frac13\begin{pmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{pmatrix}$。
+(13)
+\[
+ \begin{pmatrix}1&-1&2&-3&4\\0&1&-1&2&-3\\0&0&1&-1&2\\0&0&0&1&-1\\0&0&0&0&1\end{pmatrix}^{-1}
+ =\begin{pmatrix}1&1&-1&0&1\\0&1&1&-1&0\\0&0&1&1&-1\\0&0&0&1&1\\0&0&0&0&1\end{pmatrix}.
+\]
+原MD第7至9小题答案编号错置，按题干归位。
+\pr{24}{求四组矩阵方程中的 $X$。}
+(1)
+\[
+ \begin{pmatrix}1&5\\2&3\end{pmatrix}X
+ =\begin{pmatrix}4&-6\\2&1\end{pmatrix}
+ \ \Longrightarrow\
+ X=\frac17\begin{pmatrix}-2&23\\6&-13\end{pmatrix}.
+\]
+(2) 与 (4) 共用
+\[
+ A=\begin{pmatrix}1&1&-1\\0&2&2\\1&-1&0\end{pmatrix},
+ \quad C=\begin{pmatrix}1&-1&1\\1&1&0\\2&1&1\end{pmatrix}.
+\]
+(2) $AX=C$，(4) $XA=C$，故分别为
+\[
+ A^{-1}C=\frac16\begin{pmatrix}11&3&6\\-1&-3&0\\4&6&0\end{pmatrix},
+ \quad CA^{-1}=\frac16\begin{pmatrix}-2&2&8\\4&2&2\\4&5&8\end{pmatrix}.
+\]
+(3) $AX=C$，$A_{ij}=1$（$i\le j$）而 $i>j$ 时为0，$C$ 是对角2、邻对角1的三对角矩阵。$A^{-1}=I-N$，其中 $N$ 为上移矩阵，故 $X$ 的前 $n-1$ 行为 $C$ 的相邻行之差，末行等于 $C$ 的末行。此公式适用任意正整数 $n$。原答案(1)与题干冲突、(2)第二行第二元符号错误，以上由精确求解改正。
+\pr{25}{同阶方阵 $AB=I$ 时，证明 $A,B$ 互逆。}
+$\det A\det B=1$，两者均可逆，左乘 $A^{-1}$ 得 $B=A^{-1}$。
+\pr{26}{证明可逆的对称（反对称）矩阵的逆仍为同类；奇数阶反对称矩阵不可逆。}
+$(A^{-1})^{\mathrm T}=(A^{\mathrm T})^{-1}=\pm A^{-1}$。若 $n$ 为奇数且 $A^{\mathrm T}=-A$，则 $\det A=(-1)^n\det A=-\det A$，故为零。
+\pr{27}{证明两个上（下）三角方阵的积仍为同类；可逆三角阵的逆仍为同类。}
+上三角情形中，当 $i>j$，任意 $k$ 不可能同时满足 $i\le k\le j$，故 $(AB)_{ij}=0$。求逆时逐列解 $Ax=e_j$，自末行向上回代使 $i>j$ 的解分量均零；下三角情形转置即可。
+\pr{28}{设 $A\in\K^{n\times m},B\in\K^{m\times n}$，$\lambda\ne0$，证明 $\det(\lambda I_n-AB)=\lambda^{n-m}\det(\lambda I_m-BA)$。}
+对同一个分块矩阵 $\begin{pmatrix}I_m&B\\A&\lambda I_n\end{pmatrix}$ 分别以 $I_m$、$\lambda I_n$ 消元，得到行列式分别为 $\det(\lambda I_n-AB)$ 与 $\lambda^n\det(I_m-\lambda^{-1}BA)$，即得。原MD第一种消元左因子的右下块误用 $I_n$，此处统一为 $\lambda I_n$ 的被消元块。
+\pr{29}{秩1方阵 $A$，证明 $A=ab^{\mathrm T}$，且 $A^2=kA$。}
+取非零列 $a$，其余列为 $a$ 的标量倍，系数组成 $b^{\mathrm T}$。于是 $A^2=a(b^{\mathrm T}a)b^{\mathrm T}$，$k=b^{\mathrm T}a=\operatorname{tr}A$。
+\pr{30}{二阶方阵 $A$ 满足 $A^l=0$（$l\ge2$），证明 $A^2=0$。}
+若 $A=0$ 显然；否则 $\det A=0$ 且秩为1。由上题 $A^2=kA$，归纳有 $A^l=k^{l-1}A=0$，于是 $k=0$。
+\pr{31}{若 $A^2=I$，证明 $\operatorname{rank}(A+I)+\operatorname{rank}(A-I)=n$。}
+$(A+I)(A-I)=0$，例21给出秩和至多 $n$；习题21应用于两因子之和 $2A$，给出秩和至少 $\operatorname{rank}(2A)=n$。原提示中将和式误写为 $A$，实为 $2A$，但秩相同。
+\pr{32}{若 $A^2=A$，证明 $\operatorname{rank}A+\operatorname{rank}(A-I)=n$。}
+$A(I-A)=0$，秩和至多 $n$；$A+(I-A)=I$，秩和至少 $n$，故相等。
+\pr{33}{设 $A,B,C,D$ 同阶且 $A$ 可逆、$AC=CA$，证明 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$。}
+左下块消元得原行列式为 $\det A\det(D-CA^{-1}B)$。因 $ACA^{-1}=C$，后式等于 $\det(AD-CB)$。
+\pr{34}{若 $n$ 阶方阵 $A$ 秩为 $r$，证明存在可逆 $P$ 使 $PAP^{-1}$ 的后 $n-r$ 行全零。}
+取 $PAQ=\operatorname{diag}(I_r,0)$。于是 $PAP^{-1}=\operatorname{diag}(I_r,0)Q^{-1}P^{-1}$，后 $n-r$ 行必全零。
+\pr{35}{证明 $m\times r$ 矩阵 $A$ 列满秩当且仅当存在可逆 $m$ 阶 $P$ 使 $A=P\binom{I_r}{0}$；证明对应行满秩形式。}
+列满秩时将 $A$ 的独立列扩充为 $\K^m$ 的基，以全部基列组成 $P$。反向因 $P$ 可逆，前 $r$ 列独立。行满秩情形将独立行扩充为 $\K^r$ 的基，组成可逆 $Q$，即 $A=[I_m,0]Q$。两种情形分别要求 $m\ge r$、$r\ge m$。
+
+\section*{第52轮审校记录}
+直接核对第八份MD第503--2287行，完成第四章基本知识、例1--26及习题1--35，共61个编号条目，覆盖1785源行。精确复算例1的1至8次幂、例3矩阵方程、例5伴随矩阵、例6逆矩阵、例7交换子及解空间维数、例8等价标准形及一个内逆、习题1两组乘积、2(1)(2)矩阵幂、3(2)(4)乘积、4两组矩阵多项式、23的十组数值逆矩阵及乘积验证、24(1)(2)(4)精确解及24(3)的2至7阶行差公式。修正例8广义逆公式方向及识别错元、例15单位阵维数；习题1(2)交换子、2(1)(3)(6)题解冲突与对称条件、3(4)右上元、5(3)漏参数、9矩阵单位指标、17幂和范围、23答案编号、24(1)(2)答案、28分块消元不一致、31秩公式中系数。原扫描未取得，题解冲突按可见题面独立计算，不宣称已核原印本。累计覆盖55039/62310源行，余7271行；下一断点第八份MD第2288行第五章二次型。正式整册编译与PDF视觉终审仍待执行。
 \end{document}
