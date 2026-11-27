@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.315，2026-11-27）
+## 自然语言精简主链（v0.316，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -61,6 +61,8 @@ v0.313：核对固定 Lean 基线 RibetFirstOrder、RibetCramer、FittingDuality
 v0.314：核对固定 Lean 基线 TateTwistSteps、OddShaBound、StickelbergerInteger、ComponentBound、GaussSums 的实际声明。合并 Tate 扭曲三角、奇部长度与共同整数、逆字符 Artin 互反、Gauss 赋值标记及 Jacobi 分布式，精简 Voronoi 同余和单位和消去。区分 e=0 的局部 Weil pair 条件与 e>0 的完整 cyclotomic 核；保留先选共同整数、后选局部素数的量词顺序，双倍因子与整除方向，以及 Jacobi 分布式仅模单位根成立。明确 Artin 正字符权重来自逆向共轭、非有效 Chebotarev 不依赖 GRH；共同 annihilator 不替代检测点数界。主链6546行、217171字符，较v0.313净减132行、2098字符；136个旧标签保留、150处静态引用可解析、环境嵌套检查通过。主链提交 879dcda1acad76f0385c2af2b8bf46ccd3f5d9af、274b2ac770f87d0467dad3e4e9255bcdd49dcce9。实际局部晶体、类域论接口、Kolyvagin 导数检测、完整 Lean 公理依赖及 XeLaTeX 编译仍未独立验收，不宣称 GRH 已证明。
 
 v0.315：核对固定 Lean 基线 ComponentBound、OddShaBound 的相关实际声明。合并 Kolyvagin 降阶、模 ℓ Kummer 互反、CM 奇分量字符和、小素数共同检测及导数类偏移与局部传递；区分原模 ℓ^ν 与辅助模 ℓ^m，恢复新处分解群逐处检测、有限预选顺序、底层单位条件、局部环 Nakayama 前件及不除以 tame 参数。保留 Frobenius–inertia 传递中从 A 到 γ⁻¹A 的单位根刚性及偏移无关性，不假设辅助素数彼此模对方为1。小素数检测为传统替代路径（局部指数取 ℓ 而非源 M），Artin 商阶只用上界。主链6480行、215827字符，较v0.314净减66行、1344字符；136个旧标签保留、149处静态引用可解析、环境嵌套检查通过。主链提交 06c856d18c6c47458cf4b52da8a80b9346d30e35、72d978678cec43e42a683b9d70466e9648934e00。实际类域论、局部 tame 满射、导数类根选择、完整 Lean 公理依赖及 XeLaTeX 编译仍未独立验收，不宣称 GRH 已证明。
+
+v0.316：核对固定 Lean 基线 DiscreteUnits、TrianglePrimes、ReciprocityLaw、SelmerRelations、ProjectiveCount 的实际声明。合并有限模原始关系、整数格子消去、异类型权投影、共同 Frobenius 选择、实子域关系及 Greenberg–Wiles 一维平凡化计数。明确 4 的整除在 Z_ℓ 内、逆幂差为单位倍，保留检测集先于截断、W 的滤子前件及有限开集交；恢复全部实处的 2X(c)=0，而非仅固定复共轭。保留局部 coboundary 条件、无限处自由平凡化坐标、额外两处根检测及主 idèle 覆盖；一维素于 ℓ 的平均投影为传统特化，不宣称一般 Higman 投影版已重构。主链6318行、213296字符，较v0.315净减162行、2531字符；136个旧标签保留、150处静态引用可解析、环境嵌套检查通过。主链提交 3ad28b3f42af6a2ad97ec5766568386760960a80、1b2af1145946c42fa5d80a2ecbdf861f3e203594。实际 split 关系、根域选择、正向互反、局部 tame、完整 Lean 公理依赖及 XeLaTeX 编译仍未独立验收，不宣称 GRH 已证明。
 
 ## 构建与交付
 
