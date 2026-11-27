@@ -1,5 +1,41 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.324 精简版终端反向审计（2026-11-27）
+
+当前中文主链固定源为 [72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src)。下方旧版 allChi 台账仅为历史对照，不能当作当前版的传递依赖。以下只记录实际读取的声明与直接证明体调用，不是 elaborated proof-term 全图。
+
+| 节点 | 当前直接调用 | 状态 |
+|---|---|---|
+| RH、RH 别名 | New.zeta_zeros_on_line New.grh；第二个声明引用第一个 | P/S |
+| Dirichlet 右半平面 | New.grh | S/O |
+| Dirichlet 临界带及本原特例 | New.zeros_on_line New.grh；本原声明仅限制量词 | P/S |
+| New.grh | changeLevel、entireL_ne_zero_of_primeError_le、eventually_primeError_le_rpow | S/O |
+| eventually_primeError_le_rpow | exists_data、IsPolar.exists_window_sub_mul_le、star_inequality、remainder_eq、尺度界 | P/S/O |
+| star_inequality | exists_family_covolumeSq_le、integral_forms_long、abs_mainHeight_add_remainder_le、尺度界 | P/S/O |
+| exists_family_covolumeSq_le | short_forms、enough_forms、取像张成空间的一组基、Gram 余体积上界 | P/S/O |
+| short_forms (A) | 同一正有理数缩放、seesaw、span_short_ramifiedColumns、heightPerRow_le、局部指数整性 | S/O |
+| enough_forms (B) | 非零维数、exists_few_translates、ramifiedColumns_fill_rows | S/O |
+| integral_forms_long (C) | exists_isFitFamily、volume_iota_eq_prod_liftVolume、heightLe_volume_rows、heightLe_volume_ratio_sq、乘积公式 | P/S/O |
+| C 的局部缺陷供给 | tame_types_exponent、killsCokernel_of_isKilledBy、scaledCupBounds_of_points_at_cuts、of_isSafe | S/O |
+
+固定源回读证据（路径相对于 grh-compact/src）：
+
+| 文件 | Blob SHA | 实际核对位置 |
+|---|---|---|
+| Statements.lean | 1cd1bce93344065936b2b392b23306254e0785ef | 四种命题类型 |
+| Main.lean | a5d8389131c985a0b54ce5b0e778ee5c8126a997 | 第4–13行 |
+| New/Main.lean | 198ed5bf26aa294898931e0649bc2b88f1389f65 | 第121行起至末尾 |
+| New/Endgame/OneSidedCriterion.lean | 93f9a2f5e8cde2438a3cbf030ba823c9613d0ba3 | 第28、73行声明定位 |
+| New/Endgame/LongForms.lean | 9eff36cf003ac398fbd24361e80e95a03d0b0e05 | 第63、78行起 |
+| New/Endgame/ShortAndEnough.lean | b99eea0689be372d84362c58272b705e104b6a3a | 第138、173行起 |
+| New/Data/DataExist.lean | 634c6a1f88791a3bb770326785b70411e8289b41 | 第49行起的存在性前件 |
+| Lib/PadicHodge/Crystalline/PairingDefs.lean | f977b856d5aa41125d21f6629a5f144d2da094d4 | exists_isKilledBy_tateDual_tensor |
+| New/Lift/CupProductBound.lean | a5dfa3dc1372433af295f751c4bd4917ed3e323c | IsSafe、ScaledCupBounds、of_isSafe |
+
+剩余验收：实际 period 格子与 smallPart 整性、晶体局部对偶、几何 theta 供给和文献精确对应；取得当前版完整证明项依赖及公理报告并独立重放；以当前主链 blob 重新编译 XeLaTeX。历史编译成功不适用于当前版本；未证明旧第211章反例的传递隔离。不计算数学证明闭合率，不宣称 GRH 已经由本稿证明。
+
+## 历史旧版台账（原始内容保留）
+
 基线 31bc65523cb7d9cd7e113e964168910a40292c26；固定源 [7cbf7a0](https://github.com/CocoSgt/riemann-hypothesis-lean/tree/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4)。本表只记录实际读取的证明体直接调用；不是完整传递依赖图。状态：P=中文条件式数学归约完成；S=源码直接调用已核对；O=底层义务未闭合；V=仅外部验证，不是本轮内核重放。S/P 均不表示独立证明整个定理。
 
 | ID | 节点 | 直接必要输入（按证明体） | 状态 |
