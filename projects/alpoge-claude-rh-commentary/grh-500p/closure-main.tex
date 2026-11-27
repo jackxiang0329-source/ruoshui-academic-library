@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.304（Kolyvagin导数类与检测点精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.305（Ribet总预算与晶体高度精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -4850,12 +4850,12 @@ $c$ 为 jetScale 外伸缩，$P.d$ 为 CM 参数，非列维数。
 \subsection{同一行列式及高度相消}\label{core:volume-cancel} % 原v0.258
 固定源 \texttt{exists\_isFitFamily} 的同一族 $\theta_\iota$。
 记 $Z(\vartheta)=D.\mathfrak z(\vartheta)$、$\lambda_j(\vartheta)$ 为
-\texttt{liftVolume}，均为平方体积而非体积本身；此处 $\lambda_j(\theta_\iota^j)$ 的参数是单次字符，
-源 \texttt{liftVolume} 接收原 $m$ 重扭曲并在内部取第 $j$ 次幂。
+\texttt{liftVolume}，均为平方体积。约定 $\lambda_j(\vartheta)=D.\mathrm{liftVolume}(\vartheta,j)$
+接收原扭曲，内部取第 $j$ 次幂；单次比较另用 $\lambda_\xi=\det(u_\xi^*u_\xi)$。
 \texttt{volume\_iota\_eq\_prod\_liftVolume} 给
 $Z(\vartheta)=|c(\vartheta)|^{d_r}\prod_j\lambda_j(\vartheta)\ne0$。
 以 $L=\mathcal B\log b$，单次比
-$\lambda_j(1)/\lambda_j(\theta_\iota^j)$ 的高度至多
+$\lambda_j(1)/\lambda_j(\theta_\iota)$ 的高度至多
 $d_r k(\log b\,B_0-\mathrm{dirCost})$（见第\ref{core:gram-height}节）。
 因 $mkB_0=\mathcal B$、$mk\,\mathrm{dirCost}=H_0$，
 平方后的有限乘积高度至多 $2d_r(L-H_0)$；
@@ -4943,92 +4943,37 @@ $|\iota\det(\eta_a(x_b))|\prod_k|f_k(t)|$。
 也不需要原族 $x_b$ 独立；若行列式为零，
 不等式仍成立。
 
-\subsection{实际 Ribet 分母接口及预算} % 原v0.280
-源 \texttt{DenominatorBound.lean} 的
-\texttt{denominatorLe\_rowBudget} 对目标空间 $Z$
-的张成族使用第\ref{core:denom-det}节，而非把单个本征形式的
-分母估计直接乘成任意 Gram 行列式。
-此处 $m=C^3$，$C=D.\mathrm{chosenGroupOrder}>0$，
-$\gamma=r\,\mathrm{rowBudget}(D,\ell)\log\ell$，
-$r$ 为源行秩。对固定非零目标向量 $p$，
-取其标签 $c$ 及本征分量 $x_0$。
-标签投影 $P_c=\texttt{tupleProj}\ O\ c$
-在不同标签上为零，在本标签上为恒等。
-同一标签内用基水平的有限本征系统构造对角算子。
-
-核对 \texttt{New/Patching/OnePrimeTie.lean} 的
-\texttt{BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}：
-以 $b(x)$ 为 Ribet 正规化行列式，
-选 $p_0(X)\in O_\ell[X]$，常数项非零，
-杀掉所有已知 $b(x)\ne0$ 的非候选系统。
-对每个可由整 Hecke 算子与目标 $\pi$ 分离
-的系统 $x$，选择 $u_x$ 满足
-$u_x(x)=0,\ |u_x(\pi)|_\ell\ge1$。
-源的 $p_0$ 并不区分目标与非目标，而是
-消去有限族中所有非零的正规化行列式值；
-候选目标在 $b=0$ 的部分。
-令 $A_0=\prod_x u_x$，
-$T=A_0p_0(b)$，$P=C^2T$（这里 $C^2$
-应取该基水平局部算子引理中的整化常数，
-不是预先把所有局部常数等同于 $C^2$）。
-在源多项式迹理想中，Ribet 元表示为 $b f$；
-设 $o$ 为每个辅助处指数均1的多重指标，
-$k=|J|+1$。对角函数为 $s=A_0^k f_o$。
-由于 $f_o(\pi)=d$ 为 \texttt{IsRibetElement}
-指定的顶系数，且 $|A_0(\pi)|_\ell\ge1$，
+\subsection{实际 Ribet 分母接口及预算}\label{core:ribet-denom} % 原v0.280
+源 \texttt{DenominatorBound.denominatorLe\_rowBudget}：
+固定允许辅助扭曲、嵌入 $\iota$ 与 \texttt{AuxPair}，目标 $Z$ 由满足源
+标签、\texttt{IsApt}、群代数像、实际 lift、\texttt{HasRow} 及
+$\lfloor D.r\,\mathrm{rowBudget}\rfloor+1$ 截断 Selmer 条件的向量张成。
+在第\ref{core:denom-det}节取 $m=C^3$，$C=D.\mathrm{chosenGroupOrder}$，
+$\gamma=r\,\mathrm{rowBudget}(D,\ell)\log\ell$。
+对每个非零目标向量选标签 $c$ 及本征分量 $\pi$，
+$P_c=\texttt{tupleProj}\ O\ c$，异标签为零、同标签恒等。
+源 \texttt{BaseLevel.exists\_diagOp\_mem\_ellIntegralForms}
+的筛选因子为 $p_0(b)$（消去有限族中所有 $b\ne0$ 的系统，
+$p_0(0)\ne0$）及 $A_0=\prod_x u_x$（只取可整 Hecke 分离的系统，
+$u_x(x)=0,|u_x(\pi)|_\ell\ge1$）。
+Ribet 元 $bf$ 的顶指标 $o=(1)_{j\in J}$、$K=|J|+1$，
+对角函数 $s=A_0^Kf_o$ 由第\ref{core:patching-top}节的整算子消元得到；
+须有实际 Hecke 根串、tie、任意迹理想的 Ribet 元及
+$2n!(p_0(0)c_{\rm lev}^2)^K\mid\ell^\nu$，不把 $c_{\rm lev}$ 与 $C$ 混同。
+由第\ref{core:ribet-total}节的预算，
 \[
- v_\ell(C^3s(\pi))\le v_\ell(C^3d)
+ v_\ell(C^3s(\pi))\le v_\ell(C^3 f_o(\pi))
  \le r\,\mathrm{rowBudget}(D,\ell).
 \]
-最后不等式是 \texttt{ribet\_columns} 的
-实际结论（不是任意 Ribet 行列式均满足）。
-取 $\ell$ 进模即得
-$|C^3s(\pi)|_\ell\ge e^{-\gamma}$。
-
-局部对角算子引理还要求：辅助处的 Hecke 根串、
-$\ell^\nu$ 被选到足以吸收
-$2n!\,(p_0(0)c_{\rm lev}^2)^{|J|+1}$，
-以及对任意迹理想的 Ribet 供给。
-上式仅是其顶系数预算的传递，不代替该引理
-中模 $\ell^\nu$ 的局部算子递推。
-源证明以 $T$ 为筛选因子、$P=c_{\rm lev}^2T$，
-在整算子循环模的商上使用各处的 tie。
-不同处的局部算子交换，令
-$M_j$ 为有限剩余群求和算子，$F_j$ 为
-\texttt{exists\_tie} 给出的算子。
-对 $e\le o$，$\Theta_e$ 在 $e_j=0$ 时
-取 $F_j$，在 $e_j=1$ 时取 $M_j$，
-超过 $o$ 的坐标规定为零。
-故 $\Theta_o=\prod_j M_j$。
-由 $F_jt=M_jr$ 及 $M_jt=0$ 得
-$\Theta_et=\Theta_{e+\mathbf1_j}r$；
-当 $e_j=1$ 时两端均零。这是源码的
-\texttt{step}，边界不漏。实际消元还须
-由 \texttt{exists\_higman\_operator} 的迹整化
-与 $P$ 的幂次归纳（源 \texttt{F2}）证明
-较低多重次数项消失，不能仅凭上述 step
-断言顶系数已清除分母。
-
-回到 \texttt{denominatorLe\_rowBudget}，
-令 $G=\texttt{diagOp}(s)\circ j\circ P_c$。
-对每个张成向量，$G$ 或为零或为同一
-本征系统的标量倍数，故具备第\ref{core:denom-det}节的谱对角性。
-要得到 $\eta_a(w)=\langle\Xi_a,w\rangle$
-的整性界，源使用测试形式 $\Xi'_b$ 与其
-在 $Z$ 上的投影之差：该差在共同标签下
-落入 $Z^\perp$，且对所有允许的 split 处
-与 Hecke 假提升空间正交。
-用有限本征分解及 \texttt{isRoot\_hecke\_string}
-排除筛选后仍不消失的非目标分量，
-才可把 $\Xi'_b$ 的整性传给 $Gx_b$。
-由 \texttt{exists\_diagOp\_mem\_ellIntegralForms}
-和 class automorphism 阶数整除 $C$，
-得到第\ref{core:denom-det}节所需 $C^3$ 整配对界。
-这列明了实际分母的两个深层输入：
-局部 tie 消元及 \texttt{ribet\_columns}
-的 first-order / crystalline-loss 预算，
-尚未用其精确证明闭合，不能将条件接口
-标记为无条件分母定理。
+于是 $G=\mathrm{diagOp}(s)\circ j\circ P_c$ 满足共同谱对角下界。
+对测试形式 $\Xi'_b$，其与 $Z$ 上投影之差在同标签落入 $Z^\perp$，
+并对所有允许 split 处的 Hecke 假提升空间正交。
+源有限本征分解及 \texttt{isRoot\_hecke\_string} 排除筛后残留非目标分量；
+整对角算子与 class automorphism 阶整除 $C$ 给
+$|C^3\iota(\eta_a(w))|_\ell\le1$（$jw=Gx_b$）。
+第\ref{core:denom-det}节遂给目标 Gram 行列式界。
+实际正交、根串、整算子和 Ribet 供给仍须独立验收；
+不可直接将单本征形式分母相乘代替 Gram 界。
 
 \subsection{单次提升的比较形式组装}\label{core:compare-assembly} % 原v0.280
 固定 $j$，记 $u_\vartheta=D.\mathrm{goodLift}(\vartheta,j)$，
@@ -5293,32 +5238,11 @@ Hecke 对角算子及 \texttt{ribet\_columns}；
 全局预算只需对任意有限 $U$ 的界，
 不需要全部局部见证具有统一有限支撑。
 
-\subsection{Ribet 一阶项必要输入} % 原v0.260
-\texttt{ribet\_columns} 同时要求
-\texttt{IsPrimeTriangle} 的检测预算 $h_2h,h_2^{22}h$，
-$h\le v_\ell(C)$，列 Galois 表示分块标签与辅助处
-惯性多项式，及目标行 Selmer 截断
-$m_0>\lfloor rB_\ell\rfloor$。
-源先扩大同一个系数 DVR 以容纳全部有限个表示、
-系数与单位根；将目标列迹识别为扭曲行迹加
-循环特征幂和，用迹非退化性取得分块形式。
-调用 \texttt{ribet\_first\_order}，
-得到共同参数的 Hecke 元素，目标系数满足
-$\operatorname{val}_\ell(C^3d_*)\le rB_\ell$。
-局部 crystalline 缺陷与 odd Sha 由
-\texttt{sum\_blockLoss\_le} 和
-\texttt{exists\_length\_shaOdd\_le} 汇总。
-后者断言存在非零整数 $X_0$，
-\[
- X_0\le2^{4(N+t+3)^{27}}h_E,\qquad
- \mathrm{length}_O(\mathrm{shaOdd}_{\ell,E,O,e,n})
- \le\operatorname{addVal}_O(X_0)
-\]
-对有足够单位根的相应系数环及 $e<t$ 成立。
-$N$ 为圆分导子参数，非水平素数；
-奇部 Sha 长度不能直接用一般类数公式替代。
-一阶 Fitting/trace ideal、crystalline 缺陷及
-odd Sha 供给待实际证明或精确文献认证。
+\subsection{Ribet 一阶输入的调用接口} % 原v0.260
+\texttt{ribet\_columns} 的共同系数环、三角、行列表示和严格 Selmer
+截断见第\ref{core:ribet-total}节；局部晶体与奇部长度分别见
+第\ref{core:block-loss}、\ref{core:odd-budget}节。
+以下只展开一阶代数；不由目标迹相等推出任意格子的同构。
 
 \subsection{Ribet 共同选择器、首项及估值} % 原v0.261
 核读 \texttt{RibetFirstOrder.lean}。
@@ -8244,7 +8168,7 @@ $\ell>Q,\ \lambda<h^3$ 由尺度得 $\ell\ge9G$，
 故用 \texttt{KummerChart.few\_low\_jumps}。
 末支在源低跳跃及 $\lfloor h/5\rfloor\le\lambda$ 条件下用长度界，
 否则由源零缺陷分支；不由阶乘估值直接推出零缺陷。
-当 $\ell\mid g_{\rm prod}$ 且满足选定水平处的 tame 类型条件，
+当存在 $n$ 使 $\ell=D.g(n)$ 且满足源 tame 类型条件时，
 \texttt{OnePlaceDefect.lean} 改用 \texttt{tame\_types\_exponent}，
 由 $b_1v_\ell(g_{\rm prod})$ 支付。
 这些指数定理及其 period 格子前件仍须证明；
@@ -8268,157 +8192,79 @@ $\ell>Q,\ \lambda<h^3$ 由尺度得 $\ell\ge9G$，
 即 \texttt{RibetElement.lean} 的 \texttt{sum\_blockLoss\_le}；
 各块的截断 $M_i$ 可不同，估计与截断无关。
 
-\subsection{实际 Ribet 输入的行块与字符块} % 原v0.282
-固定 $C=D.\mathrm{chosenGroupOrder}$，
-$c_\ell=v_\ell(C)+2^{-\ell}$，
-$X>0$ 为奇部 Sha 定理的同一个整数，
-$H=h_2 h$，$J$ 为三角素数指标集。
-源 \texttt{IsPrimeTriangle} 给检测点集 $S$
-满足 $(|J|+|S|)H\le h_2^{22}h$。
-将 $S$ 扩大为
-$S'=S\cup\{\tau_j,\tau_j^{-c}:j\in J\}$。
-则 $|S'|\le |S|+2|J|$。
-源分块通过列迹恒等式
-\[
- \operatorname{tr}u_x(g)=
- \operatorname{tr}(\psi(g)R_x(g))+
-                       \sum_{e<t}\chi(g)^{-e}
-\]
-在 $\mathcal X$ 上识别为扭曲行加字符块。
-非退化迹配对及行表示全矩阵跨度
-使相同迹的半单表示同构；
-应注意源 \texttt{nondeg.exists\_conj\_of\_trace\_eq}
-消费非退化性，不能对任意非半单表示
-从迹相等推同构。选定同构后把直和格子运输
-到列表示。目标行有 $\rho(\gamma)=y1$、
-$y-1$ 为单位、$\chi(\gamma)=1$。
-字符 $\xi_e=\chi^{-e}$ 满足 $\xi_0=1$，
-三角 \texttt{prod\_dvd} 给各字符的
-Lagrange 分离乘积整除 $\ell^H$。
-由 $\xi_e(\phi_j)\equiv1\bmod\ell^\nu$
-及 $e_j(1)=1$，有
-$e_j(\xi_e(\phi_j))\equiv1\bmod\ell^\nu$。
+\subsection{Ribet 行块、字符块及总估值}\label{core:ribet-total} % 原v0.282
+源 \texttt{RibetElement.ribet\_columns}：
+固定 \texttt{IsApt}、\texttt{IsAuxTwist}，列 \texttt{IsLabelledColumn}
+及辅助处二次惯性多项式，目标行 \texttt{IsRow} 与 \texttt{SelmerLengthLe}，
+$m_0>\lfloor D.r\,\mathrm{rowBudget}\rfloor$；
+所有有限表示、系数、单位根在同一扩大 DVR。
+令 $C=D.\mathrm{chosenGroupOrder}$、$c_\ell=v_\ell(C)+2^{-\ell}$、
+$X=X_0$（第\ref{core:odd-budget}节共同整数）、
+$H=h_2h$、$h\le v_\ell(C)$，三角指标 $J$。
+检测集 $S$ 满足 $(|J|+|S|)H\le h_2^{22}h$，
+扩为 $S'=S\cup\{\tau_j,\tau_j^{-c}:j\in J\}$，
+$|S'|\le|S|+2|J|$。
+目标列迹为
+$\operatorname{tr}u_x(g)=\operatorname{tr}(\psi(g)R_x(g))+\sum_{e<t}\chi(g)^{-e}$，
+源 \texttt{nondeg.exists\_conj\_of\_trace\_eq} 以非退化迹及全矩阵跨度
+识别直和并运输格子，不对任意非半单表示断言迹决定同构。
+行标量 $\rho(\gamma)=y1$、$y-1$ 单位、$\chi(\gamma)=1$；
+$\xi_e=\chi^{-e}$，$\xi_0=1$，三角分离乘积整除 $\ell^H$。
+$e_j(1)=1$ 且 $\xi_e(\phi_j)\equiv1\bmod\ell^\nu$，
+故 $e_j(\xi_e(\phi_j))\equiv1\bmod\ell^\nu$。
 
-共轭逆的迹关系须与同一变量 $X_j$ 绑定。
-由共轭自对偶，有
-$\operatorname{tr}u_x((g^c)^{-1})=
-\chi(g)^{t-1}\operatorname{tr}u_x(g)$，
-因为源 $\operatorname{tr}u_x(g^c)=
-\chi(g)^{-(t-1)}\operatorname{tr}u_x(g^{-1})$；
-代入 $g^{-1}$ 后幂号反转。
-对 $(\tau_j^{-c})^i g$ 和
-$(\phi_j^{-c})^i g$，因惯性 cyclotomic
-值为1、Frobenius 值模 $\ell^\nu$ 为1，
-同源共轭逆关系的额外因子与原式之差
-被 $\ell^\nu$ 整除。
-展开 $(X-1)e_j(X)$ 的有限系数，
-其差全部在 $\ell^\nu$ 倍迹生成理想内。
-故 \texttt{isTraceIdeal\_withConjInv}
-给共轭处的同变量关系，
-没有引入独立的第二个 tie 参数。
-这里确切使用源 $\mathrm{cycInv}$ 规范，
-不可用任意共轭自对偶的权替换 $t-1$。
+\paragraph{共轭逆的同变量关系。}
+由源共轭自对偶，
+$\operatorname{tr}u_x((g^c)^{-1})=\chi(g)^{t-1}\operatorname{tr}u_x(g)$，
+幂号来自对 $g^{-1}$ 应用原公式。
+对 $\tau_j^{-c},\phi_j^{-c}$ 的各次幂，
+惯性 cyclotomic 值1、Frobenius 模 $\ell^\nu$ 为1；
+展开 $(X-1)e_j(X)$，共轭逆额外因子之差落入 $\ell^\nu$ 倍迹理想，
+故 \texttt{isTraceIdeal\_withConjInv} 绑定同一 $X_j$，不另增变量。
 
-令 $\delta_0,\delta_e$ 分别为行块与各字符块
-的实际晶体缺陷归一化长度。
-对行块的关系保持 cocycle，要求在全部
-$\tau_j,\tau_j^{-c}$ 及 $\gamma$ 为零，
-再加入晶体条件。源
-\texttt{IsNewPlaces.mem\_selmerModule\_of\_tame\_eq\_zero}
-删除三角处；留下的分歧只在 $\ell$、固定
-水平及扭曲处。扭曲和行在三角处的惯性
-均为1，故 tame 检测适用。
-因此行块长度预算可取
-\[
- b_0=(10D.f r+1)c_\ell+\delta_0.
-\]
-这里 $b_0$ 是归一化长度上界；
-实际传入 \texttt{ribet\_first\_order}
-的是相应未归一化的整数长度。
-由总缺陷界与 $m_0>\lfloor D.r\,\mathrm{rowBudget}\rfloor$，
-结合下一段的总预算，行块严格长度小于
-$m_0$（尤其 $r\le D.r$）。
-不把 $\ell^H$ 的分离损失算成行块
-Selmer 的额外截断精度。
-字符块按 v0.275 以前的
-\texttt{hasTriangleCost\_tateTwist}
-纸面链，先消去偶部再用奇部 Sha，
-可取
-$b_e=\delta_e+v_\ell(X)$。
-检测集合 $S'$ 的零条件删除全部三角处和
-附加惯性处后，由源 \texttt{tri.detect}
-恢复 cocycle 为零。此处消费奇部长度
-及局部晶体零值的具体接口。
+记 $\delta_0,\delta_e$ 为行块及字符块归一化晶体缺陷。
+行关系 cocycle 在 $\tau_j,\tau_j^{-c},\gamma$ 零，
+加入晶体条件，源 \texttt{mem\_selmerModule\_of\_tame\_eq\_zero}
+删除三角处分歧（行与扭曲惯性平凡）。
+得到 $b_0=(10D.f r+1)c_\ell+\delta_0$；
+字符块用第\ref{core:tate-triangle}节及奇部长度得
+$b_e=\delta_e+v_\ell(X)$，$S'$ 零值由 \texttt{tri.detect} 检测。
+传入一阶引理时须用对应未归一化整数长度；
+行块严格小于 $m_0$ 由下述总界及 $r\le D.r$ 保证。
 
-附加惯性点为扭曲处、水平处（不含 $\ell$），
-各加共轭逆。对扭曲处取多项式
-$o_v(X)=\psi(\sigma_v)-X$，
-对固定水平处取
-$o_v(X)=1+X+\cdots+X^{C-1}$。
-源惯性表示满足 $(u_x(\sigma_v)-1)o_v(u_x(\sigma_v))=0$：
-前者由辅助扭曲的二次惯性多项式，
-后者由 prime-to-$\ell$ 惯性型及
-$u_x(\sigma_v)^C=1$（必须有实际惯性
-半单/有限型条件，不能只由根推出）。
-扭曲共轭逆的单位特征取倒数，
-$v_\ell(\psi^{-1}-1)=v_\ell(\psi-1)$。
-固定水平处的数目至多 $4D.f$，
-故
-\[
- \sum_v v_\ell(o_v(1))\le
-                 (2+8D.f)c_\ell.
-\]
-$\ell$ 上方处不在该求和中。
+附加惯性点为扭曲处及固定水平处（不含 $\ell$），加共轭逆。
+前者 $o_v(Z)=\psi(\sigma_v)-Z$，后者 $o_v(Z)=1+Z+\cdots+Z^{C-1}$。
+实际二次惯性多项式及有限惯性型 $u_x(\sigma_v)^C=1$
+给 $(u_x(\sigma_v)-1)o_v(u_x(\sigma_v))=0$，
+不由特征根条件代替整矩阵恒等式。
+倒数单位特征的损失不变，固定水平处数至多 $4D.f$，
+故 $\sum_v v_\ell(o_v(1))\le(2+8D.f)c_\ell$。
 
-\subsection{总估值预算的保守常数吸收} % 原v0.282
-\texttt{ribet\_first\_order} 的精确估值项为
-$b_0+\sum_e b_e+t(\sum_v v_\ell(o_v(1))
-+2|S'|H)+(|J|+1)H$，
-另有目标配对的 $3v_\ell(C)$。
-注意源多素处系数按同一 $J$ 计数，
-即使惯性点有共轭逆两个副本。
-由上述界，
-$2|S'|H\le4h_2^{22}h$，
-$(|J|+1)H\le h_2^{22}h+h_2h$。
-为了与源最后的较宽常数一致，可用
-$6h_2^{22}h$ 代替 $4h_2^{22}h$，
-$10D.f$ 代替 $8D.f$。
-于是
+\paragraph{预算吸收。}
+一阶估值为
+$b_0+\sum_e b_e+t(\sum_v v_\ell(o_v(1))+2|S'|H)+(|J|+1)H$，
+配对另加 $3v_\ell(C)$。
+由 $2|S'|H\le4h_2^{22}h$、
+$(|J|+1)H\le(h_2^{22}+h_2)h$、第\ref{core:block-loss}节，
+放宽常数得
 \[
 \begin{aligned}
- v_\ell(C^3d_*)&\le4rD.f L_\ell+t\,v_\ell(X)\\
- &\quad+[4+10D.f r+
- t(2+10D.f+6h_2^{22})+h_2^{22}+h_2]c_\ell .
+ v_\ell(C^3d_*)&\le4rD.f L_\ell+t v_\ell(X)\\
+ &+[4+10D.f r+t(2+10D.f+6h_2^{22})+h_2^{22}+h_2]c_\ell .
 \end{aligned}
 \]
-这里 $h\le v_\ell(C)\le c_\ell$。
-由于 $r\ge1$，可把 $10D.f r$ 放入
-$rD.t(10D.f)$ 项（$D.t\ge1$）。
-取更保守的上界
-$r[4+D.t(2+20D.f+6h_2^{22})+h_2^{22}+h_2]$
-作为系数。利用源尺度约束
-$D.t,D.f\le h_2$ 及 $h_2$ 充分大，
-该系数至多 $rh_2^{27}$；
-例如对 $h_2\ge3$，代入上界
-$4+3h_2+20h_2^2+6h_2^{23}+h_2^{22}$
-直接小于 $h_2^{27}$。
-同时 $t\le h_2\le rh_2^{27}$。
-故在源局部缺陷与奇部长度前件成立时，
+因 $r\ge1$、$t\le D.t$、$D.f,D.t\le h_2$，
+括号 $\le r(4+3h_2+20h_2^2+6h_2^{23}+h_2^{22})\le rh_2^{27}$
+（$h_2\ge3$）；$t\le rh_2^{27}$。
+遂得
 \[
- v_\ell(C^3d_*)\le
- r\left[h_2^{27}(c_\ell+v_\ell(X))
-                  +4D.f L_\ell\right]
+ v_\ell(C^3d_*)\le r[h_2^{27}(c_\ell+v_\ell(X))+4D.f L_\ell]
  =r\,\mathrm{rowBudget}(D,\ell).
 \]
-这是 \texttt{ribet\_columns} 接入 v0.281
-顶系数消元的估值目标。
-本稿采用了比源末端更宽的初等常数界，
-未改变最终预算；需逐项核对 $D.f,D.t$ 的
-尺度来源。源的局部晶体三分支 exponent
-theorem、其 Kummer chart 前件、
-局部对偶精确接口及前稿奇部 Sha 仍为
-独立验证项目。不能把上述条件汇总误称
-\texttt{ribet\_columns} 已获无条件证明。
+$L_\ell$ 为源 loss；上述与源 crudeUnit 的识别及全部尺度需验收。
+这同时供严格行截断与第\ref{core:ribet-denom}节分母；
+实际晶体指数、局部对偶、迹关系及共同 Ribet 正规化仍为前件，
+不宣告无条件定理。
 
 \subsection{普适侧与配对量词} % 原v0.283
 核对 \texttt{New/Lift/ExponentTheorems.lean}。
@@ -8454,118 +8300,48 @@ $P.\mathrm{CupBounds}(c,p^a x)$。
 在 $H^2$ 中为零便替换全部量词。
 
 \subsection{深度提升的相对长度和低跳跃总和} % 原v0.283
-核对 \texttt{New/Lift/FewLowJumps.lean}。
-源 $D_i(t,o)=\texttt{deepConstants}\ i\ t\ o$
-是满足指定指数及不变条件的局部元素
-在平凡商格子的像。
-改变指数 $o$ 不是改变表示；它改变可提升的
-常数子模。指数每提高一格，源成本为
-\[
- c_a(n)=v_p(n)+d+3a,\qquad
- d=\begin{cases}0&e=1,\\ v_p(e)+1&e\ne1.\end{cases}
-\]
-这里 $v_p(0)$ 在成本定义中约定为0，
-不使用通常扩展估值的 $+\infty$。
-对 unramified chart 有 $d=0$。
-设在字母 $i'$、第 $a$ 层、跳跃 $u$ 的指数
-从 $o_a(u)$ 提升到 $o'_a(u)$，
-总步长成本上界为
-$A+B1_{[-\eta,\eta]}(u)$。
-在源反单调性、最低指数及
-无非零 $p$ 倍数的区间前件下，
-\texttt{relLength\_deepConstants\_le}
-给相对长度上界 $A r_{i'}+B n_{i'}$，
-其中 $r_{i'}$、$n_{i'}$ 分别控制乘 $f$
-后的总跳跃及低跳跃重数。
-源逐格证明使用
-\texttt{exists\_comb\_of\_jumpMultiplicity\_le}：
-若一个跳跃重数至多 $h$，则 $fh+1$ 个
-满足深度条件的元素有一个整线性组合，
-至少一个系数为1，落入提高该指数的子模
-与 $E$ 倍子模之和。取最小估值系数
-归一化，保证该系数为1而其余系数整。
-在源无倍数区间内可用零成本操作将
-$E$ 倍子模移至 $p$ 倍与新深度子模之和。
-于是从该商中挑出 $fh+1$ 个独立模 $p$
-生成元将产生矛盾；再结合成本湮灭界，
-得到每格相应重数乘成本的长度上界。
-这一段仍消费源对 Kisin 局部格子
-的首项空间维数、提升操作与
-$E^{p^a}-\phi^a(E)\in pA_{\inf}$ 的使用，
-不是对任意过滤模都成立的断言。
-在这些格子引理成立时，有限指数步的
-相对长度次可加性给所需总界。
+源 \texttt{FewLowJumps.relLength\_deepConstants\_le}：
+$D_i(t,o)=\mathrm{deepConstants}(i,t,o)$ 为满足指数及不变条件的
+局部元素在平凡商格子的像，提高 $o$ 不改变表示。
+每格成本 $c_a(n)=v_p(n)+d+3a$，
+$d=0$ 若 $e=1$，否则 $v_p(e)+1$；成本中 $v_p(0)=0$。
+从 $o_a(u)$ 到 $o'_a(u)$ 的步长成本若至多
+$A+B1_{[-\eta,\eta]}(u)$，在源反单调、最低指数、无非零 $p$ 倍数区间条件下，
+相对长度至多 $Ar_i+Bn_i$（总及低跳跃重数乘 $f$）。
+源 \texttt{exists\_comb\_of\_jumpMultiplicity\_le}：
+重数至多 $h$ 时，$fh+1$ 个深度元素有整组合，
+最小估值系数归一为1，落入提高指数子模加 $E$ 倍子模。
+实际零成本操作将 $E$ 倍移入 $p$ 倍加新深度子模，
+故不能有 $fh+1$ 个独立模 $p$ 生成元。
+再用成本湮灭、逐格长度次可加性得界。
+仍消费真实 Kisin 首项空间维数、提升操作及
+$E^{p^a}-\phi^a(E)\in pA_{\inf}$。
 
-源 \texttt{exists\_relLength\_deepConstants\_le}
-把提升分成三个阶段。设 $a$ 为窗口安全参数，
-$W$ 为窗口宽度，$b_i$ 为中心：
-\begin{enumerate}
-\item 从 $-\eta$ 到0逐个低跳跃处理，
-消耗至多 $a n_i$；
-\item 对需要反向窗口的侧，在当前字母
-将 $E$ 指数移到选定的 $p$ 倍数邻域，
-额外消耗至多 $(a+1)n_i$；
-\item 在前一个字母 $\sigma^{-1}i$，
-提高一般指数 $W+1$ 及低跳跃的额外
-$2a$，合计至多
-$3(W+1)r_{\sigma^{-1}i}+6a n_{\sigma^{-1}i}$。
-\end{enumerate}
-其阶乘成本计算在 $d=0$、$a_{\rm layer}=0$
-时为 $\sum_{j=0}^N c_0(j)=v_p(N!)$；
-$N=0$ 两边均0。上述逐阶段界仍要求
-源 \texttt{NoMultipleNear} 与
-\texttt{pointsOver\_nonempty\_of\_noMultipleNear}，
-不以一般阶乘界代替它们。
-因此存在所需深度的常数子模 $D_i$，
-使 $\mathrm{relLength}(\operatorname{im}\mathrm{constantAt}_i,D_i)$
-不超过
-\[
- (2a+1)n_i+3(W+1)r_{\sigma^{-1}i}
-                                  +6a n_{\sigma^{-1}i}.
-\]
-在平凡参数格子 $C$ 内取
-$V=\bigcap_i \mathrm{constantAt}_i^{-1}(D_i)$。
-由式\eqref{core:length-intersection}，相对长度至多各局部界之和。
-因 $\sigma$ 为置换，换元可得
+源 \texttt{exists\_relLength\_deepConstants\_le} 的三阶段：
+从 $-\eta$ 至0逐低跳跃，成本 $an_i$；
+需反向窗口的侧移到指定 $p$ 倍数邻域，成本 $(a+1)n_i$；
+前一字母提升一般指数 $W+1$ 及低跳跃额外 $2a$，
+成本 $3(W+1)r_{\sigma^{-1}i}+6an_{\sigma^{-1}i}$。
+在 unramified chart、层0，$\sum_{j=0}^Nc_0(j)=v_p(N!)$，
+含 $N=0$；仍需 \texttt{NoMultipleNear}、\texttt{pointsOver\_nonempty\_of\_noMultipleNear}。
+故深度子模 $D_i$ 在 $\operatorname{im}\mathrm{constantAt}_i$ 的相对长度
+$\le (2a+1)n_i+3(W+1)r_{\sigma^{-1}i}+6an_{\sigma^{-1}i}$。
+取同一个 $V=\bigcap_i\mathrm{constantAt}_i^{-1}D_i$，
+式\eqref{core:length-intersection} 及置换换元给
 \[
  \operatorname{length}_{\mathbb Z_p}(C/V)
- \le (8a+1)\sum_i n_i+3(W+1)\sum_i r_i
- \le 11\sum_i((a+1)n_i+(W+1)r_i).
+ \le(8a+1)\sum_i n_i+3(W+1)\sum_i r_i
+ \le11\sum_i((a+1)n_i+(W+1)r_i).
 \]
-这就是 \texttt{exists\_scaledCupBounds\_few\_low\_jumps}
-的常数11的一个直接推导。
-其余部分是把深度见证送入三侧切点配对引理，
-对每个 $c$ 和另一侧同时给未缩放的 cup 零；
-不能为各 $c$ 重新选择一个不同的 $V$。
-上式选出的 $V$ 只由本侧的深度条件决定，
-这一量词顺序由源 $\bigcap_i$ 保证。
-
-若每嵌入的低跳跃数至多 $\mu$，
-每嵌入总跳跃数为 $r$，
-取 $n_i=f\sum_{g\in I_i}n(g)$、
-$r_i=f\sum_{g\in I_i}r(g)$。
-令 $d_O=[\operatorname{Frac}(O):\mathbb Q_p]$，
-则 $\sum_i n_i\le f d_O\mu$、
-$\sum_i r_i\le f d_O r$。
-对最终真正 $O$ 稳定的 cup 正交子模，
-$\mathbb Z_p$ 长度除以 $d_O$ 即归一化
-$O$ 长度：若 $O$ 的分歧指数为 $e_O$、
-剩余次数 $f_O$，则
-$\operatorname{length}_{\mathbb Z_p}M=f_O
-\operatorname{length}_O M$，
-$d_O=e_Of_O$。
-不必假定中间 $V$ 为 $O$ 子模，
-只要 $V$ 包含于最终正交子模即可用其
-$\mathbb Z_p$ 长度上界。
-因此实际 \texttt{few\_low\_jumps} 得
-\[
- \mathrm{nlen}\bigl(Z_f(L)/(Z_f(L)\cap
-                  \mathcal Q^\perp)\bigr)
- \le 11f(\mu(a+1)+r(W+1)).
-\]
-原源的未归一化长度还乘
-$\operatorname{length}_O(O/pO)$。
-此处不把系数嵌入总数重复乘一次。
+$V$ 先于所有另一侧 $c$ 选择；三侧切点配对仍是实际前件。
+$n_i=f\sum_{g\in I_i}n(g)$、$r_i=f\sum_{g\in I_i}r(g)$，
+$\sum_i n_i\le f[O:\mathbb Z_p]\mu$、$\sum_i r_i\le f[O:\mathbb Z_p]r$。
+最终 $O$ 稳定正交子模包含 $V$，不要求中间 $V$ 为 $O$ 模；
+$\operatorname{length}_{\mathbb Z_p}M=f_O\operatorname{length}_O M$，
+$[O:\mathbb Z_p]=e_Of_O$，故除以 $[O:\mathbb Z_p]$ 得
+$\mathrm{nlen}(Z_f(L)/(Z_f(L)\cap\mathcal Q^\perp))\le11f(\mu(a+1)+r(W+1))$。
+不重复乘系数嵌入数。此为 \texttt{few\_low\_jumps} 的长度接口，
+不代替 period 格子的安全性证明。
 
 \subsection{有限 Frobenius 切点覆盖与传播} % 原v0.283
 核对 \texttt{New/Lift/SparseThickLetters.lean}
