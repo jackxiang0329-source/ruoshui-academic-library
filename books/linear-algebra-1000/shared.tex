@@ -1,3 +1,33 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,mathtools}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{geometry,setspace,indentfirst,fancyhdr,titlesec,multicol}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[unicode]{hyperref}
+\IfFontExistsTF{TeXGyreTermesX-Regular.otf}
+  {\setmainfont{TeXGyreTermesX}[UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+    BoldItalicFont=*-BoldItalic,Extension=.otf]}
+  {\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{%
+    \IfFontExistsTF{NimbusRoman-Regular.otf}
+      {\setmainfont{NimbusRoman}[UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+        BoldItalicFont=*-BoldItalic,Extension=.otf]}
+      {\setmainfont{Latin Modern Roman}}}}
+\IfFontExistsTF{TeX Gyre Heros}
+  {\setsansfont[Scale=.9]{TeX Gyre Heros}}
+  {\IfFontExistsTF{NimbusSans-Regular.otf}
+    {\setsansfont{NimbusSans}[Scale=.9,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+      BoldItalicFont=*-BoldItalic,Extension=.otf]}
+    {\setsansfont[Scale=.9]{Latin Modern Sans}}}
+\newcommand{\chinesenumber}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九%
+  \or 十\or 十一\or 十二\or 十三\or 十四\or 十五\or 十六\or 十七\or 十八\or 十九\or 二十\fi}
+\newcommand{\xchaptertitle}{第\chinesenumber{\value{chapter}}章}
+
 % 版式沿用《数学分析习题集：中高难度1000例》
 \IfFontExistsTF{Noto Serif CJK SC}{%
   \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
@@ -127,3 +157,51 @@
     \makebox[2.6em][r]{\small\sffamily\hyperref[#4]{\pageref*{#4}}}%
   }\par\vspace{1.2pt}%
 }
+
+% Shared numbering for the two volumes and the topic index.
+\newcounter{guidechapter}
+\newcounter{guideslot}
+\ExplSyntaxOn
+\newcommand{\exercisechapter}[1]{\int_eval:n{1+\int_div_truncate:nn{#1-1}{50}}}
+\newcommand{\exerciseslot}[1]
+  {
+    \int_compare:nNnTF{\int_mod:nn{#1-1}{50}}<{40}
+      {\int_eval:n{1+\int_mod:nn{#1-1}{10}}}
+      {\int_eval:n{\int_mod:nn{#1-1}{50}-29}}
+  }
+\newcommand{\guideitemnumber}[1]
+  {
+    \int_eval:n
+      {50*(\value{guidechapter}-1)+\value{guideslot}+#1}
+  }
+\ExplSyntaxOff
+\newcommand{\guidenumber}[1]{%
+  \ifnum\value{guideslot}<11
+    \guideitemnumber{#1}%
+  \else
+    \guideitemnumber{30+#1}%
+  \fi
+}
+\newcommand{\guidenumbers}[1]{%
+  #1{\guidenumber{0}}%
+  \ifnum\value{guideslot}<11
+    \enspace #1{\guidenumber{10}}%
+    \enspace #1{\guidenumber{20}}%
+    \enspace #1{\guidenumber{30}}%
+  \fi
+}
+\newcommand{\guidestar}[1]{\ifcase#1\or $\star$\or $\star\star$\or $\star\star\star$\fi}
+\newcommand{\setguidechapter}[1]{%
+  \setcounter{guidechapter}{#1}\setcounter{guideslot}{0}%
+}
+\newcommand{\guidechapter}[3]{%
+  \setguidechapter{#1}%
+  \expandafter\gdef\csname guidepre:#1\endcsname{#3}%
+}
+\newcommand{\guideitem}[4]{%
+  \stepcounter{guideslot}%
+  \expandafter\gdef\csname guidetype:\arabic{guidechapter}:\arabic{guideslot}\endcsname{#2}%
+  \expandafter\gdef\csname guidegrade:\arabic{guidechapter}:\arabic{guideslot}\endcsname{#3}%
+}
+\newcommand{\exercisecategory}[1]{\csname guidetype:\exercisechapter{#1}:\exerciseslot{#1}\endcsname}
+\newcommand{\exercisegrade}[1]{\csname guidegrade:\exercisechapter{#1}:\exerciseslot{#1}\endcsname}

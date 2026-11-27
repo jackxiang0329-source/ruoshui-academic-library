@@ -48,6 +48,8 @@
 
 ## 编译
 
+千题册正文与提示现集中为六个 TeX 文件：`main.tex`、`hints.tex`、`shared.tex`、`contents.tex`、`exercises.tex`、`solutions.tex`。原20章题面和20章提示顺序不变，质检脚本按章节标记检查。
+
 需 XeLaTeX、latexmk、中文字体及所需宏包；共享 ElegantBook 类位于 [templates](templates/)。构建产物统一进入根目录 build/，不提交中间文件。仓库现存 PDF 不代表所有 TeX 已完成最新编译。
 
 ```sh

@@ -35,9 +35,15 @@ def read_csv(name):
 
 def check_sources():
     expected_files = [f"{i:02}.tex" for i in range(1, 21)]
-    for directory in ("chapters", "guide/chapters"):
-        found = [p.name for p in sorted((COLLECTION / directory).glob("*.tex"))]
-        ensure(found == expected_files, f"Expected exactly chapters 01–20 in {directory}.")
+    def load_chapters(name):
+        source = (COLLECTION / name).read_text(encoding="utf-8")
+        parts = re.split(r"^% SOURCE-CHAPTER (\d\d)\n", source, flags=re.MULTILINE)
+        ensure(not parts[0].strip(), f"Unexpected text before first chapter in {name}.")
+        ensure(parts[1::2] == [f"{i:02}" for i in range(1, 21)],
+               f"Expected exactly chapters 01–20 in {name}.")
+        return parts[2::2]
+    exercise_sources = load_chapters("exercises.tex")
+    guide_sources = load_chapters("solutions.tex")
     contents = (COLLECTION / "contents.tex").read_text(encoding="utf-8")
     all_prompts = set()
     questions = []
@@ -47,8 +53,8 @@ def check_sources():
     times = {"1": "15–25 分钟", "2": "25–40 分钟", "3": "40 分钟以上"}
 
     for chapter, filename in enumerate(expected_files, start=1):
-        source = (COLLECTION / "chapters" / filename).read_text(encoding="utf-8")
-        guide = (COLLECTION / "guide" / "chapters" / filename).read_text(encoding="utf-8")
+        source = exercise_sources[chapter - 1]
+        guide = guide_sources[chapter - 1]
         heading = CHAPTER.match(source)
         start = 50 * (chapter - 1) + 1
         end = start + 49
