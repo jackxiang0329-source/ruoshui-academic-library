@@ -18690,6 +18690,118 @@ A=U_1\Sigma U_2,\qquad
 \]
 $\sigma_1\ge\dots\ge\sigma_r>0$，$\sigma_j^2$ 为 $A^*A$ 的全部非零特征值（计重数）。
 \paragraph{定义9.23--9.25} 全体实正交变换构成正交群，全体酉变换构成酉群。对非退化双线性型或半双线性型 $g$，保持 $g$ 的可逆线性变换构成 $\operatorname{Aut}(V,g)$，即 $g(Ax,Ay)=g(x,y)$。实正定对称型、复正定 Hermite 型、非退化交错型分别给出正交群、酉群、辛群。实非退化不定对称型给出不定正交群；Lorentz 群特指符号为 $(1,n-1)$ 或 $(n-1,1)$ 的情形。
-% 下一断点：401--600第721行，9.2 解题方法介绍。
+% 原稿401--600第721--1128行，9.2及9.3习题1--3。
+\section{解题方法介绍}
+\subsection{Gram--Schmidt 正交化程序}
+对欧几里得空间的基 $\alpha_1,\dots,\alpha_n$，依次令
+\[
+\beta_k=\alpha_k-\sum_{j<k}\langle\alpha_k,e_j\rangle e_j,
+\qquad e_k=\frac{\beta_k}{\|\beta_k\|}.
+\]
+空和为零。基的线性无关性保证每个 $\beta_k\ne0$，所得 $e_k$ 为标准正交基。
+\subsection{实二次型化为平方和的方法}
+设 $Q(x)=x^{\mathrm T}Ax$，$A$ 实对称。求可逆 $P$ 使 $P^{\mathrm T}AP=D$ 对角化。
+\paragraph{方法1：正交相似} 求 $A$ 的各实特征值及特征空间的基；对同一特征空间作 Gram--Schmidt 正交规范化，异特征值的特征向量本已正交。以所得单位特征向量为列组成 $\Omega$，则 $\Omega^{\mathrm T}A\Omega=D$，$D$ 的对角元为特征值，令 $x=\Omega y$ 即得平方和。
+\paragraph{方法2：大块配方} 若 $a_{11}\ne0$，令 $y_1=x_1+\sum_{j=2}^n a_{1j}x_j/a_{11}$、$y_i=x_i$（$i\ge2$），则
+\[
+Q=a_{11}y_1^2+\sum_{i,j=2}^n
+\left(a_{ij}-\frac{a_{i1}a_{1j}}{a_{11}}\right)y_iy_j.
+\]
+若某 $a_{ii}\ne0$，可先交换变量使 $a_{11}\ne0$。若全部对角元为零而 $a_{12}\ne0$（重新编号后），令 $x_1=y_1+y_2$、$x_2=y_1-y_2$、其余不变，则 $2a_{12}x_1x_2=2a_{12}(y_1^2-y_2^2)$，转为有非零平方项的情形。对剩余二次型递推；零型直接结束。
+注意配方必须一次配完含指定变量的所有项，且代换可逆。原稿反例：
+\[
+\begin{aligned}
+Q&=x_1x_2+x_2x_3+x_3x_4+x_4x_1\\
+&=\tfrac12[(x_1+x_2)^2+(x_3+x_4)^2\\
+&\hspace{2.3em}-(x_2-x_3)^2-(x_1-x_4)^2].
+\end{aligned}
+\]
+若将四个括号依次记为 $y_1,y_2,y_3,y_4$，则 $y_1-y_2=y_3+y_4$，故代换不满秩。实际矩阵为
+\[
+A=\tfrac12\begin{bmatrix}0&1&0&1\\1&0&1&0\\0&1&0&1\\1&0&1&0\end{bmatrix},
+\qquad\operatorname{rank}A=2.
+\]
+事实上 $Q=(x_1+x_3)(x_2+x_4)$，取 $z_1=(x_1+x_3+x_2+x_4)/2$、$z_2=(x_1+x_3-x_2-x_4)/2$，并以 $z_3=x_1-x_3,z_4=x_2-x_4$ 补足可逆代换，得 $Q=z_1^2-z_2^2$。原稿漏掉矩阵中的 $1/2$ 因子且把不可逆代换误当标准形，均予纠正。
+\paragraph{方法3：成对初等变换} 从 $(A,I)$ 出发，对左、右两部分同时施行行变换，并仅对左部分施行对应列变换。若依次右乘初等矩阵 $P_1,\dots,P_s$（左乘其转置），记 $P=P_1\cdots P_s$，则得到
+\[
+(A,I)\longmapsto(P^{\mathrm T}AP,P^{\mathrm T})=(D,P^{\mathrm T}).
+\]
+成对变换包括对应行列交换、同一非零倍数缩放、将第 $i$ 行的 $\lambda$ 倍加到第 $j$ 行后对列作同样操作。可先连续做行变换再按相应次序做列变换，但不得漏做。普通相合不能保证变换矩阵正交；要求正交对角化时用方法1或等价正交算法。
+\subsection{Gram--Schmidt 正交化程序（酉空间）}
+沿用第一变量共轭线性、第二变量线性的约定：
+\[
+\beta_k=\alpha_k-\sum_{j<k}\langle e_j,\alpha_k\rangle e_j,
+\quad e_k=\beta_k/\|\beta_k\|.
+\]
+系数亦可写为 $\overline{\langle\alpha_k,e_j\rangle}$。不得漏掉共轭。
+\section{习题与解答}
+\paragraph{1.} 证明 $\alpha\perp\beta$ 当且仅当 $\|\alpha\|^2+\|\beta\|^2=\|\alpha-\beta\|^2$（实欧几里得空间）。
+解：$\|\alpha-\beta\|^2=\|\alpha\|^2+\|\beta\|^2-2\langle\alpha,\beta\rangle$，故等价。
+\paragraph{2.} 对下列 $E_4$ 中的三组基作 Gram--Schmidt 正交化，求正对角上三角矩阵 $T$ 使 $AT$ 正交，其中 $A$ 以原基为列。
+\[
+\begin{aligned}
+A_1&=\begin{bmatrix}1&2&-1&-2\\3&8&0&-4\\2&2&-4&-3\\3&8&-1&-6\end{bmatrix},\\
+A_2&=\begin{bmatrix}0&0&1&-1\\0&3&1&4\\2&7&6&-1\\1&2&2&-1\end{bmatrix},\\
+A_3&=\begin{bmatrix}1&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{bmatrix}.
+\end{aligned}
+\]
+解：为避免冗长根式，记 $U=AC$ 为两两正交的整数列向量矩阵，$D=U^{\mathrm T}U$ 为正对角矩阵，则标准正交基为 $UD^{-1/2}$ 的列，所求 $T=CD^{-1/2}$，从而 $AT=UD^{-1/2}$ 正交。依次计算如下：
+\[
+\begin{aligned}
+U_1&=\begin{bmatrix}1&-4&-5&-5\\3&11&27&0\\2&-31&1&1\\3&11&-26&1\end{bmatrix},\\
+C_1&=\begin{bmatrix}1&-27&165&-132\\0&23/2&-117/2&63\\0&0&53&-55\\0&0&0&27\end{bmatrix},\\
+D_1&=\operatorname{diag}(23,1219,1431,27).
+\end{aligned}
+\]
+\[
+\begin{aligned}
+U_2&=\begin{bmatrix}0&0&6&1\\0&5&-1&1\\2&1&1&-1\\1&-2&-2&2\end{bmatrix},\\
+C_2&=\begin{bmatrix}1&-16/3&-28/3&49/6\\0&5/3&-7/3&-35/6\\0&0&6&9/2\\0&0&0&7/2\end{bmatrix},\\
+D_2&=\operatorname{diag}(5,30,42,7).
+\end{aligned}
+\]
+\[
+\begin{aligned}
+U_3&=\begin{bmatrix}1&1&1&1\\1&-3&0&0\\1&1&-2&0\\1&1&1&-1\end{bmatrix},\\
+C_3&=\begin{bmatrix}1&-3&-3&-3\\0&4&1&1\\0&0&3&1\\0&0&0&2\end{bmatrix},\\
+D_3&=\operatorname{diag}(4,12,6,2).
+\end{aligned}
+\]
+各 $C_i$ 对角元为正且 $A_iC_i=U_i$，$U_i^{\mathrm T}U_i=D_i$，故同时验证三个小问。第二组第四个单位向量应为 $(1,1,-1,2)^{\mathrm T}/\sqrt7$（原稿下标误写）。
+\paragraph{3.} 对下列四组向量张成的子空间 $W$ 求标准正交基；选取原向量中的一组基，求正对角上三角矩阵 $T$，使原基矩阵乘 $T$ 等于标准正交基矩阵。
+\[
+\begin{aligned}
+A_1&=\begin{bmatrix}1&1&3\\2&1&2\\2&-5&8\\-1&3&-7\end{bmatrix},&
+A_2&=\begin{bmatrix}1&5&3\\1&8&9\\-1&-2&3\\-2&-3&8\end{bmatrix},\\
+A_3&=\begin{bmatrix}2&7&1&5\\1&4&1&7\\3&3&-6&7\\-1&-3&0&8\end{bmatrix},&
+A_4&=\begin{bmatrix}1&1&0&0\\0&1&1&0\\0&0&1&1\\0&0&0&1\end{bmatrix}.
+\end{aligned}
+\]
+解：四组的秩分别为 $3,2,3,4$，可分别选取列指标 $(1,2,3),(1,2),(1,2,4),(1,2,3,4)$，所得基矩阵记 $B_i$。沿用上题的 $U_i=B_iC_i$、$D_i=U_i^{\mathrm T}U_i$、$T_i=C_iD_i^{-1/2}$：
+\[
+\begin{aligned}
+U_1&=\begin{bmatrix}1&2&2\\2&3&-1\\2&-3&-1\\-1&2&-2\end{bmatrix},&
+C_1&=\begin{bmatrix}1&1&-2\\0&1&1\\0&0&1\end{bmatrix},\\
+D_1&=\operatorname{diag}(10,26,10).
+\end{aligned}
+\]
+\[
+U_2=\begin{bmatrix}1&2\\1&5\\-1&1\\-2&3\end{bmatrix},
+\quad C_2=\begin{bmatrix}1&-3\\0&1\end{bmatrix},
+\quad D_2=\operatorname{diag}(7,39).
+\]
+\[
+\begin{aligned}
+U_3&=\begin{bmatrix}2&3&1\\1&2&5\\3&-3&1\\-1&-1&10\end{bmatrix},&
+C_3&=\begin{bmatrix}1&-2&-2\\0&1&0\\0&0&1\end{bmatrix},\\
+D_3&=\operatorname{diag}(15,23,127).
+\end{aligned}
+\]
+\[
+U_4=D_4=I_4,\qquad
+C_4=\begin{bmatrix}1&-1&1&-1\\0&1&-1&1\\0&0&1&-1\\0&0&0&1\end{bmatrix}.
+\]
+每组所得 $U_iD_i^{-1/2}$ 的列即所求标准正交基。前两题七组矩阵已逐一精确复算 $B_iC_i=U_i$、$U_i^{\mathrm T}U_i=D_i$，并核对原向量矩阵的秩。
+% 下一断点：401--600第1129行，9.3习题4。
 
 \end{document}
