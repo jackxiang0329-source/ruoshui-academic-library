@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--6770行；累计17399源行，本轮新增508源行，下一断点201--400第6771行（§7.3 线性函数与伴随变换）。本轮完整校订§7.2正文、2个例题及19道习题，修正正交补公式及有限维条件，补齐 QR 分解、Gram 行列式和等号条件。此前待核记录保留；习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--10835行；201--400，第1--7162行；累计17791源行，本轮新增392源行，下一断点201--400第7163行（§7.4 规范变换）。本轮校订§7.3正文、3个例题与8道习题，澄清对偶基、伴随存在性的有限维条件及转置下标，补齐微商伴随的精确计算。此前待核记录保留；习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -3574,5 +3574,128 @@ f((\alpha_1,\beta_1),(\alpha_2,\beta_2))
 \]
 该式双线性、对称、正定，且 $V_1^\perp=V_2$；任何满足题设的内积，由双线性展开及交叉项为零，必等于此式，故唯一。
 
-% SOURCE_PROGRESS: 201-400.md through line 6770; next source line 6771 (section 7.3).
+
+\section{线性函数与伴随变换}
+\entry{定义7.3.1} 实内积空间 $V$ 上的线性函数是满足
+\[
+f(a\alpha+b\beta)=af(\alpha)+bf(\beta)
+\quad(a,b\in\mathbb R,\ \alpha,\beta\in V)
+\]
+的实值函数。因此 $f(0)=0$，且保持有限线性组合。所有线性函数在逐点加法与数乘下构成对偶空间 $V^*$。
+\entry{定理7.3.1} 有限维 Euclid 空间 $V$ 到其对偶空间的映射 $\sigma(\beta)=f_\beta$，其中 $f_\beta(\alpha)=(\alpha,\beta)$，为线性同构。
+证明：由内积的双线性知 $\sigma$ 线性；若 $f_\beta=0$，取 $\alpha=\beta$ 得 $\|\beta\|^2=0$，故 $\sigma$ 单射。取标准正交基 $\xi_1,\ldots,\xi_n$，对任意 $f\in V^*$ 令
+\[
+\beta=\sum_{j=1}^n f(\xi_j)\xi_j .
+\]
+若 $\alpha=\sum_j x_j\xi_j$，则 $(\alpha,\beta)=\sum_j x_jf(\xi_j)=f(\alpha)$，故 $\sigma$ 满射。这是有限维实 Riesz 表示定理。
+\entry{定理7.3.2} 若 $\beta_1,\ldots,\beta_n$ 是 $V$ 的基，则 $f_{\beta_1},\ldots,f_{\beta_n}$ 是 $V^*$ 的基，因 $\sigma$ 为同构。原书称这一组函数为对偶基；须区别于通常的代数对偶基 $\beta^i$，后者满足 $\beta^i(\beta_j)=\delta_{ij}$。若 $G=((\beta_i,\beta_j))$，则
+\[
+\beta^i=\sum_{k=1}^n (G^{-1})_{ik} f_{\beta_k}.
+\]
+两种基只有在原基标准正交时才逐个相同。
+\entry{定理7.3.3} 对有限维 Euclid 空间上的线性变换 $\mathcal A$ 和固定向量 $\beta$，存在唯一向量 $\bar\beta$，使对所有 $\alpha$ 有 $(\mathcal A\alpha,\beta)=(\alpha,\bar\beta)$。证明：左端关于 $\alpha$ 是线性函数，由定理7.3.1即得。
+\entry{定义7.3.2} 令 $\mathcal A^*(\beta)=\bar\beta$，称 $\mathcal A^*$ 为 $\mathcal A$ 的伴随变换。其特征恒等式为
+\[
+(\mathcal A\alpha,\beta)=(\alpha,\mathcal A^*\beta).
+\]
+\entry{定理7.3.4} $\mathcal A^*$ 为线性变换。对任意实数 $a,b$ 及向量 $\beta,\gamma$，
+\[
+\begin{aligned}
+(\alpha,\mathcal A^*(a\beta+b\gamma))
+&=(\mathcal A\alpha,a\beta+b\gamma)\\
+&=(\alpha,a\mathcal A^*\beta+b\mathcal A^*\gamma).
+\end{aligned}
+\]
+由 $\alpha$ 的任意性及内积非退化性得到线性性。
+\entry{例7.3.1} 在标准内积的实行向量空间上，$\mathcal A(x)=xA$。因为 $(xA,y)=xAy^{\mathrm T}=(x,yA^{\mathrm T})$，故 $\mathcal A^*(y)=yA^{\mathrm T}$。
+\entry{例7.3.2} 在实矩阵空间上取 Frobenius 内积 $(X,Y)=\operatorname{Tr}(XY^{\mathrm T})$，且 $\mathcal A(X)=XA$。由
+\[
+(XA,Y)=\operatorname{Tr}(XAY^{\mathrm T})
+=(X,YA^{\mathrm T})
+\]
+可知 $\mathcal A^*(Y)=YA^{\mathrm T}$。
+\entry{例7.3.3} 在实多项式空间 $\mathbb R[x]$ 上取积分内积 $(g,h)=\int_0^1gh\,\mathrm dx$。固定 $f\in\mathbb R[x]$，令 $\mathcal A_f(g)=fg$，则 $(fg,h)=(g,fh)$，故 $\mathcal A_f^*=\mathcal A_f$。这里是无限维空间，伴随存在性来自直接构造，不能援引定理7.3.3的一般有限维存在性结论。
+\entry{定理7.3.5} 对线性变换 $\mathcal A,\mathcal B$ 及实数 $a$，
+\[
+\begin{aligned}
+(\mathcal A+\mathcal B)^*&=\mathcal A^*+\mathcal B^*,\\
+(a\mathcal A)^*&=a\mathcal A^*,\\
+(\mathcal A\mathcal B)^*&=\mathcal B^*\mathcal A^*,\\
+(\mathcal A^*)^*&=\mathcal A .
+\end{aligned}
+\]
+证明：前两式由双线性和伴随唯一性推出。第三式由
+$(\mathcal A\mathcal B\alpha,\beta)
+=(\mathcal B\alpha,\mathcal A^*\beta)
+=(\alpha,\mathcal B^*\mathcal A^*\beta)$ 得到。第四式由内积对称性及伴随恒等式得到。
+\entry{定理7.3.6} 若 $\mathcal A$ 在标准正交基下的矩阵为 $A$，则 $\mathcal A^*$ 在同一基下的矩阵为 $A^{\mathrm T}$。设 $\mathcal A^*$ 的矩阵为 $B$，则
+\[
+a_{ji}=(\mathcal A\xi_i,\xi_j)
+=(\xi_i,\mathcal A^*\xi_j)=b_{ij}.
+\]
+源稿中最后一个内积第一向量 $\xi_j$ 应为 $\xi_i$。在非标准正交基下，若 Gram 方阵为 $G$，则伴随矩阵应为 $G^{-1}A^{\mathrm T}G$，不能直接取转置。
+\entry{定理7.3.7} 若 $U$ 是 $\mathcal A$ 的不变子空间，则 $U^\perp$ 是 $\mathcal A^*$ 的不变子空间。对 $\alpha\in U,\beta\in U^\perp$，有 $(\alpha,\mathcal A^*\beta)=(\mathcal A\alpha,\beta)=0$，故结论成立。
+\entry{定义7.3.3} 两个实方阵 $A,B$ 若存在正交方阵 $O$ 使 $B=O^{\mathrm T}AO$，称为正交相似。该关系是等价关系；正交相似蕴含相似及相合，但两个逆命题一般均不成立。例：$\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 与 $\begin{pmatrix}0&2\\0&0\end{pmatrix}$ 相似但 Frobenius 范数不同，故不正交相似；一阶方阵 $(1)$ 与 $(4)$ 相合但不相似。
+\entry{定理7.3.8} 同一线性变换在两组标准正交基下的矩阵 $A,B$ 正交相似。设 $(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_n)O$，则
+\[
+\begin{aligned}
+\mathcal A(\eta_1,\ldots,\eta_n)
+&=(\xi_1,\ldots,\xi_n)AO\\
+&=(\eta_1,\ldots,\eta_n)O^{\mathrm T}AO .
+\end{aligned}
+\tag{7.3.4}
+\]
+故 $B=O^{\mathrm T}AO$。
+\subsection*{习题7.3}
+\entry{1} 设 $A$ 为 $\mathcal A$ 在标准正交基下的矩阵，则
+\[
+\operatorname{Tr}(\mathcal A^*\mathcal A)
+=\operatorname{Tr}(A^{\mathrm T}A)
+=\sum_{i,j}a_{ij}^2\geq0.
+\]
+等号当且仅当 $A=0$，即 $\mathcal A$ 为零变换。
+\entry{2} 若 $AB=BA$ 且 $A^{\mathrm T}A=AA^{\mathrm T}$，证明 $AB^{\mathrm T}=B^{\mathrm T}A$。
+证明：在实方阵空间上令 $L(X)=AX$、$R(X)=XA$，则 $L^*(X)=A^{\mathrm T}X$、$R^*(X)=XA^{\mathrm T}$。左右乘算子彼此交换，且 $L,L^*$ 及 $R,R^*$ 分别交换，故 $C=L-R$ 满足 $C^*C=CC^*$。于是 $\|C(B)\|_F=\|C^*(B)\|_F$。由 $C(B)=0$ 得 $A^{\mathrm T}B=BA^{\mathrm T}$，转置即为所求。本证明不依赖后续规范变换的谱定理。
+\entry{3} 对任意 $\alpha$，$\alpha\perp\operatorname{im}\mathcal A^*$ 当且仅当 $(\mathcal A\alpha,\beta)=0$ 对所有 $\beta$ 成立，等价于 $\mathcal A\alpha=0$。因此 $(\operatorname{im}\mathcal A^*)^\perp=\ker\mathcal A$，取正交补得 $\operatorname{im}\mathcal A^*=(\ker\mathcal A)^\perp$。
+\entry{4} 若 $\mathcal A$ 可逆，对 $\mathcal A\mathcal A^{-1}=I=\mathcal A^{-1}\mathcal A$ 取伴随，得 $(\mathcal A^{-1})^*\mathcal A^*=I=\mathcal A^*(\mathcal A^{-1})^*$，故 $(\mathcal A^*)^{-1}=(\mathcal A^{-1})^*$。
+\entry{5} 固定 $\beta,\gamma\in V$，$\mathcal A(\alpha)=(\alpha,\beta)\gamma$ 显然线性，且
+\[
+(\mathcal A\alpha,\delta)
+=(\alpha,\beta)(\gamma,\delta)
+=(\alpha,(\delta,\gamma)\beta).
+\]
+故 $\mathcal A^*(\delta)=(\delta,\gamma)\beta$。
+\entry{6} 在次数小于 $4$ 的实多项式空间上，取积分内积及 §7.2 的移位 Legendre 正交基
+\[
+\begin{aligned}
+L_0&=1,&L_1&=2x-1,\\
+L_2&=6x^2-6x+1,&L_3&=20x^3-30x^2+12x-1 .
+\end{aligned}
+\]
+有 $\|L_j\|^2=1/(2j+1)$，且微商变换满足
+\[
+DL_0=0,\quad DL_1=2L_0,\quad
+DL_2=6L_1,\quad DL_3=10L_2+2L_0 .
+\]
+逐项代入 $(DL_i,L_j)=(L_i,D^*L_j)$ 得
+\[
+\begin{aligned}
+D^*L_0&=6L_1+14L_3,& D^*L_1&=10L_2,\\
+D^*L_2&=14L_3,&D^*L_3&=0 .
+\end{aligned}
+\]
+上述四式唯一确定伴随算子。不能把有限维多项式微商的伴随简单写成 $-D$，因为分部积分还含端点项。
+\entry{7} 若 $\mathcal A_P(X)=P^{-1}XP$，由迹的循环性，
+\[
+\begin{aligned}
+(\mathcal A_PX,Y)
+&=\operatorname{Tr}(P^{-1}XPY^{\mathrm T})\\
+&=\operatorname{Tr}(XPY^{\mathrm T}P^{-1})\\
+&=(X,P^{-\mathrm T}YP^{\mathrm T}).
+\end{aligned}
+\]
+因此 $\mathcal A_P^*(Y)=P^{-\mathrm T}YP^{\mathrm T}$。
+\entry{8} 在标准正交基 $\alpha_1,\ldots,\alpha_n$ 下，$a_{ij}=(\mathcal A\alpha_j,\alpha_i)=(\alpha_j,\mathcal A^*\alpha_i)=(\mathcal A^*\alpha_i,\alpha_j)$。
+
+% SOURCE_PROGRESS: 201-400.md through line 7162; next source line 7163 (section 7.4).
 \end{document}
