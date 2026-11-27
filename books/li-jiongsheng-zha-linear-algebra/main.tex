@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--11037行；累计21666源行，本轮新增897源行（§7.10、§8.1--8.2，2例及20题）。下一断点201--400第11038行（§8.3）。本轮校正复内积 Gram 换基公式、共轭映射反例与延拓符号、Schur 定理条件；回补习题7.5第6--8题、7.6第6--13题及两节全部解析，并修正逐级极值空间。历史待核与实际编译验收仍保留。
+源文件 1--200，第207--10835行；201--400，第1--11566行；累计22195源行，本轮新增529源行（§8.3--8.4，7例及16题）。下一断点201--400第11567行（第九章双线性函数）。校正奇异值重数条件、零分母及复相合标准形证明。保留历史待核记录；实际编译及逐页视觉检查待验。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -4318,5 +4318,124 @@ $(I+T+\mathrm iS)(I-T-\mathrm iS)^{-1}$ 酉。
 及一维块 $\pm1$ 的直和。
 证明：写 $O=S+\mathrm iT$，则 $S$ 实对称、$T$ 实斜对称，且 $ST=TS$、$S^2+T^2=I$。先正交对角化 $S$，各特征空间被 $T$ 保持；在其中应用实斜对称标准形，二维块满足所述关系，零块上 $a^2=1$。
 
-% SOURCE_PROGRESS: 201-400.md through line 11037; next source line 11038 (section 8.3).
+
+\section{正定 Hermite 方阵与矩阵的奇异值分解}
+\entry{定义8.3.1} 对 Hermite 方阵 $H$，若对任意非零复行向量 $x$，$xHx^*$ 分别严格正、非负、严格负、非正，则称 $H$ 正定、半正定、负定、半负定，分别记为 $H>0,H\ge0,H<0,H\le0$。
+\entry{定理8.3.1} 对 Hermite 方阵 $H$，以下条件等价：
+\begin{enumerate}
+\item $H>0$；
+\item 全部特征值为正；
+\item $H=H_1^2$，其中 $H_1>0$；
+\item $H=P^*P$，其中 $P$ 可逆；
+\item 全部主子式为正；
+\item 全部顺序主子式为正；
+\item 对每个 $k=1,\ldots,n$，全部 $k$ 阶主子式之和为正。
+\end{enumerate}
+\entry{定理8.3.2} 半正定情形中，以下条件等价：$H\ge0$；全部特征值非负；$H=H_1^2$ 且 $H_1\ge0$、$\operatorname{rank}H_1=\operatorname{rank}H$；$H=P^*P$ 且 $\operatorname{rank}P=\operatorname{rank}H$；全部主子式非负；每一阶主子式之和非负。
+\par 两定理证明：由酉谱分解得到特征值判别、平方根与 Gram 分解；正（半正）定性限制到坐标子空间即得主子式条件。正定情形的顺序主子式条件通过逐阶 Schur 补归纳推出正定性：首主元正，剩余 Schur 补的顺序主子式为原顺序主子式除以首主元。令 $e_k$ 为全部 $k$ 阶主子式之和，则
+\[
+ \det(tI+H)=t^n+e_1t^{n-1}+\cdots+e_n.
+\]
+若各 $e_k\ge0$，右式在 $t>0$ 恒正，故 $H$ 无负特征值；若再有 $e_n>0$，则无零特征值。因此主子式和判据在两种情形均成立。
+\entry{定理8.3.3} 每个半正定 Hermite 方阵 $H$ 有唯一半正定平方根 $H^{1/2}$。在酉特征基下逐特征值取非负平方根。任何半正定平方根与 $H$ 交换，并在每个特征空间上具有唯一可能的非负特征值，故唯一。任何与 $H$ 交换的矩阵保持其各特征空间，因而亦与 $H^{1/2}$ 交换。
+\entry{定义8.3.2--8.3.3} 对 $m\times n$ 复矩阵，若 $B=U_1AU_2$，其中 $U_1,U_2$ 分别为 $m,n$ 阶酉方阵，称二者酉相抵。$A^*A$ 的非零特征值的正平方根称为 $A$ 的奇异值，按重数计。
+\entry{定理8.3.4（奇异值分解）} 设 $\operatorname{rank}A=r$，奇异值为 $\mu_1\ge\cdots\ge\mu_r>0$，则
+\[
+ A=U_1\begin{pmatrix}D&0\\0&0\end{pmatrix}U_2,\qquad
+ D=\operatorname{diag}(\mu_1,\ldots,\mu_r),
+\tag{8.3.1}
+\]
+其中中间矩阵为 $m\times n$，$U_1,U_2$ 酉。证明：取 $A^*A$ 的标准正交特征基 $v_j$，对正特征值定义 $u_j=Av_j/\mu_j$；这些向量标准正交，补为 $\mathbb C^m$ 的标准正交基。若 $A^*Av_j=0$ 则 $Av_j=0$。以此两组基表示 $A$ 即得所求。由分解亦知 $AA^*$ 与 $A^*A$ 的非零谱完全相同，奇异值多重集是酉相抵下的全系不变量（矩阵尺寸固定）。
+\entry{定理8.3.5（极分解）} 任意复方阵 $A$ 可写成
+\[
+ A=H_1U=UH_2,\quad H_1=(AA^*)^{1/2},\quad H_2=(A^*A)^{1/2},
+\]
+其中 $U$ 酉。若 $A=LDR^*$ 为方阵奇异值分解（此处 $D$ 补零至方阵），取 $U=LR^*$ 即得。两半正定因子总是唯一；酉因子在 $A$ 可逆时唯一，在奇异时可自由选择从核到余核的酉同构。
+\entry{定理8.3.6（Moore--Penrose 广义逆）} 任意 $m\times n$ 矩阵 $A$ 存在唯一 $n\times m$ 矩阵 $A^+$ 满足
+\[
+ AXA=A,\quad XAX=X,\quad (AX)^*=AX,\quad(XA)^*=XA.
+\]
+若 $A=L\Sigma R^*$ 为奇异值分解，则
+\[
+ A^+=R\Sigma^+L^*,\qquad
+ \Sigma^+=\operatorname{diag}(\mu_1^{-1},\ldots,\mu_r^{-1},0)
+\]
+为 $n\times m$ 矩阵。逐项验证四式得到存在性。唯一性：在相应基下将 $X$ 分为与 $\Sigma$ 相容的四块，$AXA=A$ 强制左上块为 $D^{-1}$，后两条自伴条件强制非对角块为零，再由 $XAX=X$ 得右下块为零。$r=0$ 时直接由第二式得 $X=0$。
+\subsection*{习题8.3}
+\entry{1} 若 $A=B+\mathrm iC\ge0$，其中 $B,C$ 为实部与虚部，证明 $\operatorname{rank}A,\operatorname{rank}C\le\operatorname{rank}B$。
+证明：$B$ 实对称且半正定，$C$ 实斜对称。对实 $x\in\ker B$，$x^{\mathrm T}Ax=0$，由 $A\ge0$ 得 $Ax=0$，故 $Cx=0$。将实核复化，得到两项秩上界。
+\entry{2} 若 $H>0$、$A$ 为 $n\times m$ 满列秩矩阵，求 $\begin{psmallmatrix}H&A\\A^*&0\end{psmallmatrix}^{-1}$。
+解：令 $D=A^*H^{-1}A>0$，分块求逆得
+\[
+ \begin{pmatrix}
+ H^{-1}-H^{-1}AD^{-1}A^*H^{-1}&H^{-1}AD^{-1}\\
+ D^{-1}A^*H^{-1}&-D^{-1}
+ \end{pmatrix}.
+\]
+\entry{3} 若 $H_1\ge0$、$H_2=H_2^*$、$\operatorname{rank}H_1=r$，且左核 $K(H_1)\subseteq K(H_2)$，证明 $H_1=PP^*,H_2=PDP^*$，其中 $P$ 满列秩，$D$ 为 $r$ 阶实对角阵。
+证明：Hermite 性将左核条件化为右核条件。在适应 $\operatorname{im}H_1\oplus\ker H_1$ 的酉基下，$H_1=G\oplus0$、$H_2=F\oplus0$，$G>0$。将 $G^{-1/2}FG^{-1/2}=VDV^*$ 酉对角化，取 $P$ 为原基下 $G^{1/2}V$ 补零后的列矩阵即可。
+\entry{4} 若 $H_1,H_2>0$，证明 $H_1H_2$ 的特征值全为正。它相似于正定 Hermite 方阵 $H_1^{1/2}H_2H_1^{1/2}$。
+\entry{5} 若 $H>0$ 的最大、最小特征值为 $\lambda_1,\lambda_n$，证明对非零行向量 $x$，
+\[
+ \frac{\lambda_n}{\lambda_1}\le
+ \frac{(xx^*)^2}{(xH^{-1}x^*)(xHx^*)}\le1.
+\]
+证明：分母两项分别不超过 $\lambda_n^{-1}xx^*$ 与 $\lambda_1xx^*$，给出下界。对 $xH^{-1/2},xH^{1/2}$ 用 Cauchy--Schwarz 得上界，等号当且仅当 $x$ 为 $H$ 的特征向量。原题中额外出现的 $\lambda_n=(xx^*)^2$ 不成立，删去该误植。
+\entry{6} 若 $A,B$ Hermite，证明 $\operatorname{Tr}((AB)^2)\le\operatorname{Tr}(A^2B^2)$，等号当且仅当 $AB=BA$。
+证明：两边均为实数，且
+$\|AB-BA\|_F^2=2\operatorname{Tr}(A^2B^2)-2\operatorname{Tr}((AB)^2)$。
+\entry{7} 若 $A,B$ Hermite，证明 $2\operatorname{Tr}(AB)\le\operatorname{Tr}(A^2)+\operatorname{Tr}(B^2)$，等号恰在 $A=B$ 时成立。差为 $\operatorname{Tr}((A-B)^2)=\|A-B\|_F^2$。
+\entry{8} 证明复方阵的非零奇异值多重集包含在特征值多重集中，当且仅当它为半正定 Hermite 方阵。
+证明：若非零奇异值按重数均为特征值，则由 Schur 不等式及 $\|A\|_F^2=\sum_j\mu_j^2$，其余特征值只能为零，且 Schur 不等式取等，故 $A$ 规范并具有非负实谱。反向由谱分解显然。原题若仅按数值集合而不计重数则错误，例如 $\operatorname{diag}(1,-1)$。
+\entry{9} 若 $A$ 规范，证明 $A^+A=AA^+$。在酉特征基下，$A^+$ 对每个非零特征值取倒数，零值仍取零；两者乘积同为相应谱投影。
+\entry{10} 若 $A$ 满列秩，证明 $A^+=A^*$ 当且仅当 $A^*A=I_n$。由 $A^+=(A^*A)^{-1}A^*$，或比较奇异值与其倒数即得。
+
+\section{一些例子}
+\entry{例8.4.1} 若 $H_1>0,H_2=H_2^*$，证明 $H_1+H_2>0$ 当且仅当 $H_1^{-1}H_2$ 的全部特征值大于 $-1$。
+证明：$H_1^{-1}H_2$ 相似于 $C=H_1^{-1/2}H_2H_1^{-1/2}$，且 $H_1+H_2$ 与 $I+C$ 复相合，故结论成立。
+\entry{例8.4.2（Ky Fan 与 O. Taussky）} 若 $H_1,H_2$ Hermite、$H_1>0$ 且 $H_1H_2$ Hermite，证明 $H_1H_2>0$ 当且仅当 $H_2>0$。
+证明：自伴性给出 $H_1H_2=H_2H_1$，故 $H_1H_2=H_1^{1/2}H_2H_1^{1/2}$，由复相合保持正定性即得。
+\entry{例8.4.3（O. Taussky）} 若 $H=A+\mathrm iB>0$，$A,B$ 实，证明 $\det A\ge\det H$，等号当且仅当 $B=0$。
+证明：$A>0$、$B^{\mathrm T}=-B$。令 $K=A^{-1/2}BA^{-1/2}$，其正交标准形由二维块 $\begin{psmallmatrix}0&b_j\\-b_j&0\end{psmallmatrix}$ 及零块组成。由 $I+\mathrm iK>0$ 得 $|b_j|<1$，故
+\[
+ \det H=\det A\prod_j(1-b_j^2)\le\det A.
+\]
+等号恰在所有 $b_j=0$ 时成立。
+\entry{例8.4.4（华罗庚）} 若 $I-A^*A>0,I-B^*B>0$，证明
+\[
+ |\det(I-A^*B)|^2\ge\det(I-A^*A)\det(I-B^*B).
+\]
+证明：令 $P=I-A^*A$、$Q=I-B^*B$。直接展开得到
+\[
+ (I-B^*A)P^{-1}(I-A^*B)-Q
+ =(B-A)^*(I-AA^*)^{-1}(B-A)\ge0 .
+\]
+左边第一项半正定且不小于 $Q>0$，由行列式单调性得到所求。等号当且仅当 $A=B$，因为正定矩阵的非零半正定增量会严格增加行列式。
+\entry{例8.4.5} 若非零 Hermite 方阵 $H$ 的秩为 $r$，证明
+\[
+ r\ge\frac{(\operatorname{Tr}H)^2}{\operatorname{Tr}(H^2)}.
+\]
+证明：对 $r$ 个非零实特征值用 Cauchy--Schwarz 不等式。等号当且仅当非零特征值全相同。原稿未排除 $H=0$ 时的零分母；不作除法的形式 $(\operatorname{Tr}H)^2\le r\operatorname{Tr}(H^2)$ 对零矩阵也成立。
+\entry{例8.4.6（Mitchell）} 证明 $A$ 可对角化当且仅当存在 $H>0$ 使 $HAH^{-1}$ 规范。
+证明：若 $A=PDP^{-1}$，取极分解 $P=H_1U$，则 $H_1^{-1}AH_1=UDU^*$ 规范，令 $H=H_1^{-1}$。反向由规范矩阵酉对角化得到。
+\entry{例8.4.7（复对称方阵的酉相合标准形）} 若 $S^{\mathrm T}=S$，证明存在酉方阵 $U$ 使
+\[
+ USU^{\mathrm T}=\operatorname{diag}(\mu_1,\ldots,\mu_r,0,\ldots,0),
+\]
+其中 $\mu_j$ 为全部非零奇异值。
+证明：在列坐标空间定义反线性映射 $Tz=S\bar z$，则 $T^2=SS^*$。$T$ 保持 $SS^*$ 的各特征空间；在特征值 $\mu^2>0$ 的空间上，$C=T/\mu$ 是反线性等距对合（由 $S^*S=\overline{SS^*}$ 验证范数）。其固定点构成实 Euclid 空间，按习题8.1第3题的分解及正交化可取固定点标准正交基，故 $S\bar v_j=\mu v_j$。零特征空间中 $S\bar v=0$，任取标准正交基。合并为酉方阵 $V$，即 $V^*S\bar V=\operatorname{diag}(\mu_j,0)$，取 $U=V^*$。奇异值在酉相合下不变，故为全系不变量。
+\subsection*{习题8.4}
+\entry{1} 若 $H=(h_{ij})>0$，证明 $\det H\le\prod_i h_{ii}$。将 $H$ 表为 Gram 方阵，逐列 Gram--Schmidt 正交化得到 Gram 行列式为正交残差长度平方之积，不超过原长度平方之积；等号恰为 $H$ 对角。
+\entry{2} 对复方阵 $A$，证明 $|\det A|^2\le\prod_i\sum_j|a_{ij}|^2$。若 $A$ 可逆，对 $AA^*$ 用第1题；若奇异，左侧为零。等号当且仅当某一行全零，或行向量两两正交。
+\entry{3} 若 $H>0$，证明 $\det H\le\det H_{11}\det H_{22}$，其中两主块分别取前 $r$ 个与余下坐标。由 Schur 补
+$0<H_{22}-H_{12}^*H_{11}^{-1}H_{12}\le H_{22}$，得到不等式；等号恰为 $H_{12}=0$。零阶行列式按 $1$ 计。
+\entry{4} 若复方阵 $A$ 每个元素模为 $1$，证明 $|\det A|^2\le n^n$。第2题直接给出，等号恰在 $AA^*=nI$ 时成立。
+\entry{5} 若 $H_1>H_2>0$，证明 $H_2^{-1}>H_1^{-1}$。令 $C=H_2^{-1/2}H_1H_2^{-1/2}>I$，则 $I-C^{-1}>0$；与 $H_2^{-1/2}$ 作相合得到结论。
+\entry{6} 若 $A$ 为 $m\times n$ 满行秩矩阵，$B$ 为 $n\times p$ 矩阵，证明
+\[
+ \det[B^*(I-A^*(AA^*)^{-1}A)B]\le\det(B^*B).
+\]
+证明：$P=A^*(AA^*)^{-1}A$ 为正交投影，故 $0\le B^*(I-P)B\le B^*B$。由 Hermite 特征值单调性及非负性比较行列式。
+
+% SOURCE_PROGRESS: 201-400.md through line 11566; next source line 11567 (chapter 9).
 \end{document}
