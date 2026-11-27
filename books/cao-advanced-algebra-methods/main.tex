@@ -22,16 +22,17 @@
 % 第7轮：PDF第101--109页（印刷第94--102页），第6讲2例4题、第7讲3例3题（含7个子题）。
 % 第7轮续：PDF第110--118页（印刷第103--111页）第8讲21例24题。
 % 第7轮实际SymPy核验：20项精确断言（例7.1--7.3、习题7.1--7.3的因式、列变换、特征空间与Jordan链）全部通过；例8.9穷举54个每行有1或2个1的三阶零一矩阵，互补矩阵奇异性完全一致。实际XeLaTeX可用，但未检出ElegantBook类，未进行正式编译。
-% 下一轮从PDF第119页（印刷第112页）第9讲开始。
+% 第8轮：PDF第119--124页（印刷第112--117页）第9讲10例7题。
+% 下一轮从PDF第125页（印刷第118页）第10讲开始。
 % 第3轮独立SymPy复算：习题2.3、2.4四个子题、2.11、2.13、2.16、2.22、2.30；复查第一讲1.18、1.22两小题、1.23、1.24、1.25、例1.16的7组矩阵结果。
 % 本轮精确复算13组：例2.5、2.8、2.15、2.16、2.18、2.19、2.21、2.26、2.27、2.32、2.33、2.34、2.37；全部通过。
-% 进度：印刷第1--111页；第112--247页共136页待处理。
+% 进度：印刷第1--117页；第118--247页共130页待处理。
 % 参考文献目录标为印刷第248页，上传件末页为247页，不补造。
 \begin{document}
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题采用精确矩阵运算抽查；第1讲28道习题的独立解析已整理；第2讲39个例题与38道习题、第3讲18个例题、八种构造方法与28道习题、第4讲6个例题与7道习题、第5讲26个例题与48道习题、第6讲2例4题、第7讲3例3题、第8讲21例24题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
+依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题采用精确矩阵运算抽查；第1讲28道习题的独立解析已整理；第2讲39个例题与38道习题、第3讲18个例题、八种构造方法与28道习题、第4讲6个例题与7道习题、第5讲26个例题与48道习题、第6讲2例4题、第7讲3例3题、第8讲21例24题、第9讲10例7题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
 
 \chapter{矩阵的初等变换方法}
 \section{基础知识（印刷第1--6页）}
@@ -3142,5 +3143,163 @@ $\rank(A_{\widehat j}\mid b)=\rank A_{\widehat j}$。
 \]
 由于 $A$ 行满秩，至少一个 $\alpha_i\ne0$，该带符号的余子式向量生成一维核。同理，$B$ 的带符号向量生成其核。两核相等，故二向量相差非零常数；逐项去掉共同符号，即得 $(\alpha_1,\ldots,\alpha_n)$ 与 $(\beta_1,\ldots,\beta_n)$ 成比例。
 
-% 续录断点：PDF第119页（印刷第112页），第9讲。
+
+\chapter{利用等价分解的方法}
+\section{几何背景（印刷第112--113页）}
+设 $\sigma:V\to W$ 为数域 $F$ 上有限维线性映射，$\dim V=n,\dim W=m$。
+若定义域、值域的基分别按可逆矩阵 $R,P$ 改变，则新旧矩阵满足 $AR=PB$，即 $A=PBR^{-1}$。因此矩阵等价反映同一映射在不同基下的表示。
+
+设 $\dim\operatorname{im}\sigma=r$。由秩零度定理，取核的一组基 $v_{r+1},\ldots,v_n$，扩充为 $V$ 的基。向量 $\sigma(v_1),\ldots,\sigma(v_r)$ 线性无关：若其线性组合为零，相应的 $v_i$ 组合属于核，与上述基的独立性矛盾。将这些像向量扩充成 $W$ 的基，所得矩阵为
+\[
+ J_r^{m,n}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}_{m\times n}.
+\]
+故任意 $A\in F^{m\times n}$ 均可写作 $A=PJ_r^{m,n}Q$，其中 $P\in GL_m(F),Q\in GL_n(F)$。因可逆乘法保持秩，$r=\rank A$ 唯一确定。
+
+\section{应用（印刷第113--117页）}
+\subsection{与秩有关的问题}
+\paragraph{例9.1}
+设 $A\in\mathbb R^{m\times n},B\in\mathbb R^{n\times p}$，证明 $\rank(ABB^T)=\rank(AB)$。
+令 $A=PJ_r^{m,n}Q,\ B=MJ_s^{n,p}N$。将 $QM$ 按前 $r$ 行、前 $s$ 列分块，左上块记为 $\Delta$；将 $NN^T$ 的前 $s$ 阶主子矩阵记为 $D$。则
+\[
+ \rank(AB)=\rank\Delta,\qquad
+ \rank(ABB^T)=\rank(\Delta D).
+\]
+$NN^T$ 正定，故其主子矩阵 $D$ 也正定、可逆，得结论。$s=0$ 时两乘积均为零。也可用例8.16：$\operatorname{im}(BB^T)=\operatorname{im}B$，作用 $A$ 后像空间仍相等。
+
+\paragraph{例9.2}
+设 $A,B$ 分别为 $m,n$ 阶方阵，$C\in F^{m\times n}$，$\rank C=r>0$，且 $AC=CB$。证明 $A,B$ 至少有 $r$ 个公共特征根（按代数重数计）。
+写 $C=PJ_r^{m,n}Q$，则
+\[
+ (P^{-1}AP)J_r^{m,n}=J_r^{m,n}(QBQ^{-1}).
+\]
+比较分块，得
+\[
+ P^{-1}AP=\begin{pmatrix}H&U\\0&K\end{pmatrix},
+ \qquad QBQ^{-1}=\begin{pmatrix}H&0\\V&L\end{pmatrix},
+\]
+其中 $H$ 为 $r$ 阶方阵。故 $\det(tI_r-H)$ 同时整除二者的特征多项式，结论在分裂域（例如复数域）成立。不要求公共根互异，也不要求它们都在原数域内。
+
+\paragraph{例9.3}
+设 $A,B,C$ 尺寸分别为 $m\times n,n\times p,p\times q$（各维数为正），且对每个秩一矩阵 $B$ 都有 $\rank(ABC)=1$。证明 $A$ 列满秩且 $C$ 行满秩。
+若 $A=PJ_rQ$ 非列满秩，取 $r<j\le n$ 及任意非零 $v\in F^p$，令 $B=Q^{-1}e_jv^T$。此时 $\rank B=1$ 而 $AB=0$，矛盾。对转置乘积应用同一论证，得 $C^T$ 列满秩，即 $C$ 行满秩。
+反之，若两个满秩条件成立，则 $A$ 有左逆、$C$ 有右逆，故 $\rank(ABC)=\rank B$，特别满足题设。
+
+\paragraph{例9.4}
+若 $\rank A=\rank B$ 且 $BA=A$，证明 $B^2=B$。
+\textbf{简证：} $\operatorname{im} A\subseteq\operatorname{im} B$ 且维数相等，故两像空间相同。等式 $BA=A$ 表明 $B$ 在 $\operatorname{im}A$ 上恒等。对任意 $x$，$Bx\in\operatorname{im}A$，故 $B^2x=Bx$。
+原书分块证明中由
+$\binom{D_1}{D_3}C_1=\binom{C_1}{C_3}$ 推出 $C_1$ 可逆时，须同时利用左端乘积的秩不超过 $\rank C_1$，而非仅由右端块列满秩推出。
+
+\paragraph{例9.5}
+证明 $\rank A=r$ 当且仅当 $A$ 可以写成恰好 $r$ 个秩一矩阵的和，且不能写成更少个秩一矩阵的和。
+由等价分解，
+\[
+ A=PJ_rQ=\sum_{i=1}^r PE_{ii}Q.
+\]
+每项秩均为1。若 $A$ 是 $t$ 个秩一矩阵的和，则秩的次可加性给出 $r\le t$。所以最少项数为 $r$；反向由同一结论成立。秩零时取空和。
+
+\subsection{矩阵分解}
+\paragraph{例9.6}
+证明任意方阵 $A$ 可分别写为幂等矩阵与可逆矩阵之积、对称矩阵与可逆矩阵之积。
+写 $A=PJ_rQ$，其中 $J_r^2=J_r=J_r^T$，则
+\[
+ A=(PJ_rP^{-1})(PQ)
+   =(PJ_rP^T)(P^{-T}Q).
+\]
+第一分解的左因子幂等，第二分解的左因子对称，两个右因子均可逆。实数域上第二个左因子还半正定。
+
+\paragraph{例9.7}
+证明 $A=P\binom M0P^{-1}$，其中 $M$ 的行数及秩均为 $\rank A=r$。
+在 $A=PJ_rQ$ 中将可逆矩阵 $QP$ 按行分块为 $\binom MN$，$M$ 由前 $r$ 行构成，故行满秩。于是 $A=PJ_r(QP)P^{-1}=P\binom M0P^{-1}$。
+
+\paragraph{例9.8}
+若 $A$ 列满秩，则 $A=P\binom I0$，$P$ 可逆；若 $A$ 行满秩，则 $A=(I\ 0)Q$，$Q$ 可逆。
+列满秩时，把原列扩充为值域空间的基即可得到 $P$。行满秩时对 $A^T$ 同理并转置。也可由等价分解将另一可逆因子吸收到相应的块对角矩阵中。
+
+\subsection{等式与方程}
+\paragraph{例9.9}
+若 $B\in F^{n\times m}$ 的秩为 $m$，证明存在 $A\in F^{m\times n}$ 使 $AB=I_m$。
+由例9.8写 $B=P\binom{I_m}0$，取 $A=(I_m\ 0)P^{-1}$ 即可。
+
+\paragraph{例9.10}
+解矩阵方程组 $AXA=A,\ XAX=X$。
+设 $A\in F^{m\times n}$，$\rank A=r$，$A=PJ_r^{m,n}Q$，$X=Q^{-1}YP^{-1}$，并按相应尺寸分块
+$Y=\begin{pmatrix}Y_1&Y_2\\Y_3&Y_4\end{pmatrix}$，其中 $Y_1$ 为 $r$ 阶方阵。
+第一式化为 $J_rYJ_r=J_r$，即 $Y_1=I_r$；将此代入第二式 $YJ_rY=Y$，得 $Y_4=Y_3Y_2$。所以全部解为
+\[
+ X=Q^{-1}\begin{pmatrix}I_r&U\\V&VU\end{pmatrix}P^{-1},
+ \qquad U\in F^{r\times(m-r)},\quad V\in F^{(n-r)\times r}.
+\]
+所有上述矩阵均满足两个方程。$A=0$ 时唯一解 $X=0$；空块约定亦给出此解。
+
+\section{习题9（印刷第117页）}
+\paragraph{习题9.1}
+用等价分解证明习题8.19：若 $AB=0$，其中 $A\in F^{m\times n},B\in F^{n\times p}$，则 $\rank A+\rank B\le n$。
+\textbf{解：} 写 $A=PJ_rQ$，由 $J_rQB=0$ 知 $QB$ 的前 $r$ 行均零。故 $\rank B=\rank(QB)\le n-r$。
+
+\paragraph{习题9.2}
+证明 Sylvester 秩不等式 $\rank(AB)\ge\rank A+\rank B-n$。
+\textbf{解：} 仍令 $A=PJ_rQ$，将 $QB$ 按行分为 $\binom UV$，其中 $U$ 有 $r$ 行，$V$ 有 $n-r$ 行。则
+\[
+ \rank B=\rank\binom UV\le\rank U+n-r
+ =\rank(AB)+n-r.
+\]
+移项即得结论。
+
+\paragraph{习题9.3}
+设同型矩阵 $A,B$ 的秩分别为 $r,s$。证明 $\rank(A+B)=r+s$ 当且仅当存在可逆 $P,Q$，使
+\[
+ A=P\begin{pmatrix}I_r&0\\0&0\end{pmatrix}Q,\qquad
+ B=P\begin{pmatrix}0&0\\0&I_s\end{pmatrix}Q,
+\]
+其中块表示在行、列数不足以填满时允许中间零行、零列；两个单位块分别占互不重叠的前 $r$、末 $s$ 行列。
+\textbf{解：} 充分性由相加后秩为 $r+s$。
+必要性：分别取满秩分解 $A=UV,B=ST$，其中 $U,S$ 列满秩，$V,T$ 行满秩，内维数为 $r,s$。则
+\[
+ A+B=(U\ S)\binom VT.
+\]
+秩为 $r+s$ 迫使 $(U\ S)$ 列满秩且 $\binom VT$ 行满秩。将 $U,S$ 的列扩充为值域空间的一组基，使 $U$ 居前、$S$ 居后，得 $P$；同样将 $V,T$ 的行扩充为行向量空间的一组基，使 $V$ 居前、$T$ 居后，得 $Q$。按列、行选择对应坐标块便得到两式。此时自动有 $r+s\le\min(m,n)$。
+
+\paragraph{习题9.4}
+设 $A$ 为对称矩阵，证明存在列满秩 $P$ 及可逆方阵 $A_1$，使 $A=PA_1P^T$。
+\textbf{解：} 取 $P$ 的列为 $\operatorname{im}A$ 的一组基，并取左逆 $L$，使 $LP=I_r$。因 $\operatorname{im}A\subseteq\operatorname{im}P$，有 $PLA=A$；转置并利用对称性，得 $AL^TP^T=A$。从而
+\[
+ A=P(LAL^T)P^T.
+\]
+令 $A_1=LAL^T$，它为对称 $r$ 阶矩阵，且由 $\rank A=r\le\rank A_1\le r$ 知可逆。$A=0$ 时用空列矩阵和零阶可逆矩阵的约定；若只允许正阶矩阵，应补充 $A\ne0$。
+
+\paragraph{习题9.5}
+设非零矩阵 $A$ 的广义逆 $G$ 满足 $AGA=A$。证明存在可逆 $P,Q$，使
+\[
+ A=PJ_r^{m,n}Q,\qquad G=Q^{-1}J_s^{n,m}P^{-1},
+ \quad r=\rank A,\ s=\rank G.
+\]
+\textbf{解：} 先任取等价分解 $A=P_0J_rQ_0$，令
+$Y=Q_0GP_0=\begin{pmatrix}I_r&U\\V&W\end{pmatrix}$。
+作分块分解
+\[
+ Y=L\begin{pmatrix}I_r&0\\0&W-VU\end{pmatrix}R,\qquad
+ L=\begin{pmatrix}I_r&0\\V&I\end{pmatrix},\quad
+ R=\begin{pmatrix}I_r&U\\0&I\end{pmatrix}.
+\]
+其中 $L$ 为 $n$ 阶、$R$ 为 $m$ 阶可逆矩阵，且 $RJ_r^{m,n}L=J_r^{m,n}$。
+对 $W-VU$ 作等价分解，将其化为秩为 $s-r$ 的标准形；把相应可逆因子扩充为在前 $r$ 个坐标上恒等的块对角矩阵 $L_1,R_1$，使
+$Y=LL_1 J_s^{n,m} R_1R$。令
+\[
+ Q=(LL_1)^{-1}Q_0,\qquad P=P_0(R_1R)^{-1}.
+\]
+由于 $(R_1R)J_r^{m,n}(LL_1)=J_r^{m,n}$，所要求的两个分解同时成立。该构造也表明 $r\le s$，而 $GAG=G$ 恰对应 $s=r$。
+
+\paragraph{习题9.6}
+设 $A\ne B$ 为同阶矩阵。证明存在链 $C_0=A,C_t=B$，使每个相邻差秩为1，并求最小的 $t$。
+\textbf{解：} 令 $r=\rank(B-A)>0$。由例9.5写 $B-A=\sum_{i=1}^r M_i$，每项秩为1。取 $C_k=A+\sum_{i=1}^k M_i$，即可构造长度为 $r$ 的链。
+任意符合条件的链均有 $B-A=\sum_{i=1}^t(C_i-C_{i-1})$，故 $\rank(B-A)\le t$。所以最小值恰为 $r$。
+
+\paragraph{习题9.7}
+若方阵 $A$ 的方程 $ABA=A$ 有唯一解 $B$，证明 $BAB=B$。
+\textbf{解：} 令 $C=BAB$，由 $ABA=A$ 得
+$ACA=ABABA=ABA=A$。所以 $C$ 也是原方程的解，唯一性推出 $C=B$。
+实际上由例1.14的通解可见，对正阶方阵，唯一性等价于 $A$ 可逆；但无需此附加结论即可完成证明。
+
+% 续录断点：PDF第125页（印刷第118页），第10讲 矩阵合同及相关方法。
 \end{document}
