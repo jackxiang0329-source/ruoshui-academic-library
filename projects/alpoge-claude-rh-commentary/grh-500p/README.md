@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.304，2026-11-27）
+## 自然语言精简主链（v0.305，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -39,6 +39,8 @@ v0.302：在五板块正文内统一标记 Hecke 指数、第二矩调用、顶�
 v0.303：核对固定 Lean 基线 OddShaBound、StickelbergerInteger、ComponentBound、GaussSums 的实际声明，统一奇部共同整数、检测点长度、Bernoulli/Voronoi 构造、奇字符单位和与 annihilator 消去、Gauss 和到 Jacobi 族的赋值及分布关系。明确 CM 域嵌入圆分域、系数环足够单位根、共同整数先于素数及扭曲选择、不除以2和分布关系仅差单位根。主链9240行、259807字符，减少301行及5407字符，旧标签全保留、静态引用与环境检查通过。Kolyvagin降阶原有证明保留，未完成全部导数类接口、经典文献与完整 Lean/XeLaTeX 独立验收。
 
 v0.304：核对固定 Lean 基线 ComponentBound、Components、OddShaBound、Avatars，合并 Kolyvagin 降阶、Kummer 模互反、CM 字符分解、导数类构造及大小素数检测。保留两种截断模数、共同 Chebotarev 预选、任意有限系数模、局部单位取根与两处主单位比较，明确小素数检测的替代纸面路径。最终主链8764行、252535字符，较v0.303减少476行及7272字符；旧标签全保留，静态引用与环境检查通过。上版CI矩阵任务1–2秒失败、步骤为空，尚无XeLaTeX实际执行证据；完整内核、文献和局部接口仍未独立验收。
+
+v0.305：核对固定 Lean 基线 RibetElement、OnePlaceDefect、DenominatorBound、FewLowJumps、ExponentTheorems、LiftVolumeHeight 的实际声明。合并 Ribet 分母与总估值、深度常数相对长度及低跳跃损失；修正 liftVolume 接收原扭曲而非已取幂扭曲的记号，恢复 tame 分支存在 n 使 ℓ=D.g(n) 的条件。主链8540行、248936字符，净减224行及3599字符；旧标签全部保留，静态引用和环境检查通过。crudeUnit、实际尺度、局部 period 格子、迹关系与完整 Lean/XeLaTeX 验收仍开放；两项CI仍失败。
 
 ## 构建与交付
 
