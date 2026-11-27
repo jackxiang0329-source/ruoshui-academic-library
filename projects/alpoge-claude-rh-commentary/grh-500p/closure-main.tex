@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.301（五大核心板块合稿）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.302（Theta板块内部精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -837,50 +837,17 @@ $5(g/2-\eta d_r)\ge g+\eta d_r$。
 \end{proof}
 对应 \texttt{New/Heights/OneDeterminant.lean} 的
 \texttt{exists\_few\_translates}。
-第\ref{core:compact-trace}节给实际 spread 的有限维接口，
+引理\ref{core:compact-trace}及其应用给实际 spread 的有限维接口，
 包括行空间非零与分歧算子预算；取 $\eta=b^{-2}$，
 所得分歧列平移像包含于 \texttt{projectedPoincare} 的像，
 故即为 \texttt{Data.enough\_forms} 的指标集与维数界。
 
-\subsection{标记 Hecke 算子的指数预算} % 原v0.259
-核对 \texttt{New/Columns/MarkedPrimeType.lean}
-的 \texttt{IsMarked.hasType\_markOperator}：
-每个标记有限处 $\lambda$ 的
-$A_\lambda=\mathrm{markExponent}(\lambda)$，
-$\mathcal H_\lambda=p^{A_\lambda}T_{\lambda,\mathfrak r}$
-保持整列模，模 $p^s$ 的指数指数至多
-\[
- \left(128A_\lambda\frac{\log b}{mp}
-       +\frac{s}{x^{14}}+x^{40}\right)c,\quad
- c=\dim_{\mathbb C}\mathrm{Column}.
-\]
-源在同一 Frobenius 轨道上以
-$c_0=(-p)^{o_0(p)}$ 构造周期指标，交替标记
-$\lambda$ 与共轭处；构造相邻嵌入模 $p$ 的
-Frobenius 相容，而非假定嵌入独立。
-由 \texttt{HasType.prod} 的乘积规则，
-$Y=\prod_{\lambda\in\Lambda}\mathcal H_\lambda$ 的 $m$ 次幂预算
-\[
- c\left(\frac{128\log b}{p}\sum_{\lambda\in\Lambda}A_\lambda
- +m|\Lambda|(s/x^{14}+x^{40})\right).
-\]
-源取 $s=\mathrm{jetCeil}(p)$，由
-\texttt{sum\_card\_fiberwise\_eq\_card\_filter}、
-\texttt{IsMarked.card\_le} 与 \texttt{le\_loss}
-吸收至 $3\,\mathrm{loss}(p)c$。
-局部有限域初等因子、Frobenius 相容及
-\texttt{Columns.hasType\_markOperator} 仍待验收。
-精简版允许损失为非分裂素数 $3\,\mathrm{loss}(p)$，
-水平素数 $N$ 为 $4mfb$，其他为零，不混入可读版系数2。
-
-\subsection{第二矩的精确接口} % 原v0.259
-源 \texttt{Filling/Moments.lean} 的
-\texttt{sum\_le\_of\_positive\_type} 在所有集合 $A$ 上给
-$(1+9b^{-4})\mathrm{mainEnergy}\,b^{-6k|A|}$；
-其有限域归纳和尾项预算统一见第\ref{core:moment-tail}节。
-与非 Bessel 补项范数、中心坏投影迹及质量界的结合
-统一在引理\ref{core:compact-trace}后的实际应用中，
-不在此重复推导。
+\subsection{标记 Hecke 指数与第二矩的调用接口} % 原v0.259
+单个标记算子的 \texttt{HasType} 界、有限乘积及全局素数求和
+统一见第\ref{core:mark-budget}节；局部代表识别见第\ref{core:marked-global}节。
+源 \texttt{Filling/Moments.sum\_le\_of\_positive\_type} 对所有固定集合 $A$
+给 $(1+9b^{-4})\mathrm{mainEnergy}\,b^{-6k|A|}$，
+其归纳与尾项见第\ref{core:moment-tail}节，实际迹估计见下引理及应用。
 
 \subsection{第二矩至维数的有限维桥梁} % 原v0.260
 \begin{lemma}[迹与平均秩的桥梁]\label{core:compact-trace}
@@ -1475,91 +1442,34 @@ $\widetilde P_F$ 有成本至少 $\tau$ 的非零项；
 局部除性/标记移动，不能以本引理取代它们。
 
 \subsection{顶层 Bessel 核的正型积分与能量}\label{core:top-positive} % 原v0.264
-核对 \texttt{TopFloor.lean} 的 \texttt{Level.energy}
-与 \texttt{Level.topKernel} 定义。
-设 $R$ 为半正定 Hermite 矩阵，$\omega_p$
-为末坐标同为 $t$ 的有限族，$L_0$ 为开加法子群。
-在顶层群上写
-$v_p(l)=\mathrm{correlation}(Z,\omega_p,l)$，
-其向量坐标由两个有限陪集指标 $x$ 编号。
-定义非负函数
+源 \texttt{TopFloor.Level.energy}、\texttt{Level.topKernel}。
+对半正定 Hermite 矩阵 $R$ 及末坐标同为 $t$ 的有限族 $\omega_p$，
+记 $v_p(l)=\mathrm{correlation}(Z,\omega_p,l)$，其坐标由有限陪集 $x$ 编号。
+按内积第一变量共轭线性，
+$E_R(l)=\sum_x(v_p(l)_x)_p^*R(v_p(l)_x)_p
+=\sum_{p,q}R_{pq}\langle v_p(l),v_q(l)\rangle\ge0$。
+设 $B=\{l:h(z,l^{-1}z)-t\in L_0\}$，
+$\sigma=\mathrm{stackMeasure}(\varrho,2)$，
+在源可积性前件下，公共积分域给
 \[
- E_R(l)=\sum_x (v_p(l)_x)_p^*R(v_p(l)_x)_p
-       =\sum_{p,q}R_{pq}\langle v_p(l),v_q(l)\rangle .
+ Q=\sum_{p,q}R_{pq}\mathrm{topKernel}(L_0,Z,\omega_p,\omega_q)
+ =\int_B E_R\,d\sigma\ge0.
 \]
-第二等式按第一变量共轭线性逐坐标展开。
-第一式每项为非负实数。令
-$B=\{l:h(z,l^{-1}z)-t\in L_0\}$，
-$\sigma$ 为源的 $\mathrm{stackMeasure}(\varrho,2)$。
-由于所有末坐标相同，所有 topKernel 项均积分
-在同一个 $B$ 上。因此在源的可积性供给下，
+不同末坐标不可混用同一正型积分。
+轨道能量为
+$\mathcal E(e)=\inf_{l\in GT_\varrho:l^{-1}z=e}\int_H E_R(hl)\,d\mu_H(h)$，
+无提升时取无穷。源 \texttt{measurePreserving\_orbitPoint} 将 floorMeasure
+推送为 floorQuadric 测度 $\delta$，\texttt{stackMeasure\_top}
+将 $\sigma$ 表为 $\mu_H$ 与 floorMeasure 的乘法卷积。
+$H$ 固定 $z$，故 $B$ 左 $H$ 不变；在合法提升上能量至多相应积分。
+Tonelli 给
 \[
- Q=\sum_{p,q} R_{pq}\mathrm{topKernel}(L_0,Z,\omega_p,\omega_q)
-   =\int_B E_R(l)\,d\sigma(l)\ge0 .
+ \int_{\{e:h(z,e)-t\in L_0\}}\mathcal E(e)\,d\delta(e)\le Q .
 \]
-不可将不同末坐标的核直接混入同一正型积分。
-
-源的能量在轨道点 $e$ 上定义为
-\[
- \mathcal E(e)=\inf_{l:\,l^{-1}z=e,\ l\in GT_\varrho}
-                \int_H E_R(hl)\,d\mu_H(h).
-\]
-若无提升则取无穷；但在 floorMeasure 的像上
-几乎处处有提升。源的两个测度接口分别是
-\texttt{measurePreserving\_orbitPoint}：
-floorMeasure 经 $l\mapsto l^{-1}z$ 推送为
-floorQuadric 测度 $\delta$；以及
-\texttt{stackMeasure\_top}：
-$\sigma$ 为 $\mu_H$ 与 floorMeasure 的乘法卷积。
-对实际顶层 $H$ 固定 $z$，故
-$(hl)^{-1}z=l^{-1}z$，$B$ 的指示函数对左乘 $H$
-不变。对任意合法 $l$，
-$\mathcal E(l^{-1}z)\le\int_H E_R(hl)\,d\mu_H$。
-用非负 Tonelli 定理和上述两个测度接口得到
-\[
- \int_{h(z,e)-t\in L_0}\mathcal E(e)\,d\delta(e)
- \le \int_B E_R(l)\,d\sigma(l)=Q .
-\]
-这给 \texttt{lintegral\_energy\_le\_topKernel}
-的实际代数、非负积分传递。测度接口与
-相关函数可积性来自源的局部测度/紧支撑定理，
-尚未在本文独立推导，故标记为明确前件。
-尤其不能以抽象核半正定性代替 Haar 归一化。
-
-\paragraph{从顶层能量到相干 link 主项的真实路径。}
-\texttt{FiniteSystem.lean} 以同一个非零末值
-$t\in E^\times$ 把族分块，要求每个无限处
-$|\Phi_v(t)|^2>N^2$，置
-$G_t=\prod_v(|\Phi_v(t)|^2-N^2)^{k-1}>0$。
-每个有限 Weyl 族 $\omega_p$ 保留末坐标 $t$，
-且实际相关矩阵为
-$R_{pq}=\langle \rho_p b_p,\rho_q b_q\rangle$，
-因此半正定。密度正规化满足
-$\rho_p\,\mathrm{headDensity}(\omega_p,1)
- =r_0\sqrt{G_t}$。
-源的 \texttt{sum\_blocks\_le\_topKernel} 给
-\[
- \sum_i r_0^2\left|\sum_p a_{i,p}\right|^2
- \le (1+b^{-6})\,\mathrm{packetConst}\,
- \frac{Q}{\mathrm{vol}(L_0)\,\mathrm{massRatio}(Z)} ,
-\]
-其中 $a_{i,p}$ 是对应 cosetAmplitude，$L_0$
-为充分小的紧开邻域，要求各块实际索引单射、
-全部元素在有限处集合外整、所选水平群相同。
-该式消费
-\texttt{eventually\_sum\_packets\_le\_energy}、
-\texttt{siegel\_sum\_le\_lintegral\_quadric}
-及刚才的顶层能量不等式。
-\texttt{exists\_finite\_sieveSystem} 还需
-\texttt{exists\_intermediateGroup\_lines} 的共同
-水平群、底层与频率估计，最后给底层界
-$(1+b^{-6})b^{-6k|A|}$。
-当前已经隔离顶层正型积分本身，不再把正型核
-当作未说明的黑箱；剩余困难是轨道包的局部
-一致性与不重计数、二次曲面 Siegel 质量界、
-底层频率递推和 packetConst/mass 的同一归一化。
-上述块不等式仅登记源的真实前件与结论，
-不以此登记替代证明。
+这即 \texttt{lintegral\_energy\_le\_topKernel} 的传递。
+实际卷积、推送及相关函数可积性仍须验收；正型性不能代替 Haar 规范。
+块能量到 link 主项的完整接口集中见第\ref{core:amplitude-coeff}节，
+有限筛系统见第\ref{core:top-average}节。
 
 \subsection{循环交错锥的精确体积} % 原v0.265
 核对 \texttt{InterlacingCone.lean} 的
@@ -1711,135 +1621,63 @@ HeckeSizes 的更精细 $N(k+1)$ 项逐一核验；
 其 Frobenius 放大、最小权单项式与跨旗
 \texttt{root\_lemma} 的整性条件尚需闭合。
 
-\subsection{近似投影的整求值与对角配对} % 原v0.265
+\subsection{近似投影的整求值与对角配对}\label{core:class-mean} % 原v0.265
 \begin{lemma}[有限剩余域上的整求值张成]\label{core:compact-eval}
-设 $W$ 为局部环，其剩余域为 $\mathbb F_Q$，
-$d$ 为次数 $e$ 的齐次多项式，某个整点上取单位值。
-若 $n+e\le Q$，则所有满足 $d(b)\in W^\times$
-的点 $b$ 的次数 $n$ 单项式求值向量张成
-$W^{\{\alpha:|\alpha|=n\}}$。
-经任意环映射 $W\to O$ 后亦张成相应 $O$ 模。
+设 $W$ 为局部环、剩余域 $\mathbb F_Q$，$d$ 为次数 $e$ 的齐次多项式，
+某整点取单位值。若 $n+e\le Q$，则 $d(b)\in W^\times$ 的点 $b$
+的次数 $n$ 单项式求值向量张成整模 $W^{\{\alpha:|\alpha|=n\}}$；
+沿任意环映射 $W\to O$ 仍张成。
 \end{lemma}
 \begin{proof}
-先在剩余域上证明。若不张成，则存在非零齐次
-多项式 $f$ 次数 $n$，在 $\bar d\ne0$ 的点上为零。
-因此 $f\bar d$ 在所有 $\mathbb F_Q$ 点为零，
-且齐次次数 $n+e\le Q$。
-对每变量按 $X_i^Q-X_i$ 取余，所得各变量
-次数均小于 $Q$。这样的多项式若在全网格为零，
-逐变量用一元根数界归纳可知其恒为零。
-若原齐次次数小于 $Q$，取余无变化；
-若恰等于 $Q$，唯一需替换的单项式是 $X_i^Q$，
-它们变成互异的 $X_i$，且与其他次数 $Q$
-单项式无冲突（$Q>1$）。故取余在该齐次空间
-单射。于是 $f\bar d=0$，与域上整环性质及
-$\bar d\ne0$ 矛盾。
-选择一组剩余域求值基并提升，其方阵行列式
-在模极大理想后非零，故为 $W$ 中单位，
-相应矩阵可逆。沿环映射仍可逆，结论成立。
+否则模极大理想有非零齐次 $f$ 次数 $n$，在 $\bar d\ne0$ 时零，
+故 $f\bar d$ 在全网格零。按各 $X_i^Q-X_i$ 取余，
+逐变量根数界使余式零；在齐次次数至多 $Q$ 的固定次数空间上
+取余单射（次数 $Q$ 时仅 $X_i^Q$ 变为互异的 $X_i$）。
+与 $f\bar d\ne0$ 矛盾。提升一组求值基，行列式为单位，
+沿环映射仍可逆。
 \end{proof}
-此即 \texttt{ClassMean.eq\_top\_of\_eval\_monomial}。
-取 $d$ 为分块对角泛矩阵的行列式，$e=k$，
-满足条件的点恰给 Levi 群的可逆块。
-所以泛矩阵的固定次数张量系数算子可由整
-Levi 群求值算子生成；不需使用无限域 Zariski
-稠密性替代有限剩余域的严格次数条件。
+源 \texttt{ClassMean.eq\_top\_of\_eval\_monomial} 取 $d$ 为分块对角
+泛矩阵行列式、$e=k$，故固定次数张量系数算子由整 Levi 求值张成。
 
 \begin{lemma}[整数化的对称幂对角配对]\label{core:compact-diag}
-设 $O$ 为特征零赋值域的赋值环，$p$ 为非单位
-有理素数，$s$ 个变量，$n<p^f$。
-令 $m_\alpha=n!/\prod_i\alpha_i!$（$|\alpha|=n$）。
-则存在 $q_\alpha\in O$ 使
-$m_\alpha q_\alpha=p^{sf}$，且对任意整矩阵 $A$
-的线性代换 $L_A$，
-\[
- q_\alpha [X^\alpha] L_A(X^\beta)
- =q_\beta[X^\beta] L_{A^T}(X^\alpha).
-\]
+设 $O$ 为特征零赋值环、$p$ 为非单位素数，$s$ 个变量，$n<p^f$。
+$m_\alpha=n!/\prod_i\alpha_i!$（$|\alpha|=n$），存在 $q_\alpha\in O$，
+$m_\alpha q_\alpha=p^{sf}$，且整矩阵 $A$ 的线性代换满足
+$q_\alpha[X^\alpha]L_A(X^\beta)=q_\beta[X^\beta]L_{A^T}(X^\alpha)$。
 \end{lemma}
 \begin{proof}
-将多项式系数 $m_\alpha$ 写成逐次二项式系数的
-乘积。对于 $0\le j\le a<p^f$，
-$v_p\binom aj\le f$，由 Legendre 阶乘赋值公式
-逐级的 floor 差为0或1且仅 $f$ 级可能非零。
-故 $v_p(m_\alpha)\le sf$。
-其他有理素数为 $O$ 中单位，因为与 $p$ 互素的
-整数由 Bezout 恒等式不在含 $p$ 的极大理想中。
-因此 $q_\alpha=p^{sf}/m_\alpha\in O$。
-对称幂的配对可在分式域直接从多项式展开：
-固定各变量的传送次数 $n_{ij}\ge0$，行和为
-$\alpha$、列和为 $\beta$，代换系数相应项为
-$\prod_j\beta_j!\prod_{ij}A_{ij}^{n_{ij}}/
-\prod_{ij}n_{ij}!$；转置代换为相同单项式乘
-$\prod_i\alpha_i!/\prod n_{ij}!$。
-再分别乘 $q_\alpha=p^{sf}\prod\alpha_i!/n!$
-和 $q_\beta$，两项相等，故求和得结论。
-两边在 $O$ 中，分式域等式即整环等式。
+Legendre 公式给每个 $0\le j\le a<p^f$ 的 $v_p\binom aj\le f$，
+逐次二项式分解给 $v_p(m_\alpha)\le sf$；
+其余素数在 $O$ 为单位，故 $q_\alpha=p^{sf}/m_\alpha$ 整。
+对每个传送矩阵 $(n_{ij})$ 行和 $\alpha$、列和 $\beta$，
+两代换系数分别为 $\prod_j\beta_j!$、$\prod_i\alpha_i!$
+乘 $\prod A_{ij}^{n_{ij}}/\prod n_{ij}!$；
+乘各自 $q$ 后相同，求和得结论。
 \end{proof}
-对于次数超过截断 $D<p^f$ 的同次块可取
-$q_\alpha=0$，不同次数代换系数本来为零。
-这完整重构 \texttt{exists\_invariant\_diagonal\_form}。
-对 $N$ 个字母取张量积，令 $f=o_0N$，
-分母补偿为 $p^{k o_0N^2}$，泛 $k^2$ 变量的
-补偿为 $p^{k^2o_0N^2}$，相乘为
-\[
- p^{(k+k^2)o_0N^2},
-\]
-正是 \texttt{exists\_projector} 的标量，
-不允许将其误作单位。
+超过截断 $D<p^f$ 的块取 $q=0$；不同次数系数为零。
+源 \texttt{exists\_invariant\_diagonal\_form} 在 $N$ 字母取 $f_0=o_0N$，
+对称幂与泛矩阵补偿分别 $p^{kf_0N},p^{k^2f_0N}$，
+合为 $p^{(k+k^2)o_0N^2}$，不是单位。
 
 \paragraph{整 class mean 的迹构造。}
-在次数 $d\le D$ 的泛矩阵多项式空间上，
-用源转置分块矩阵 $Y_{ij}={\bf1}_{\tau(i)=\tau(j)}
-X_{ji}$，$Y^{\otimes d}$ 作用在张量基上。
-令 $A_f$ 为用对角配对
-$q_\alpha$ 乘以 $f$ 的各单项式系数后对
-$Y^{\otimes d}$ 取系数的矩阵；即源的 $S K(f)$。
-由上一引理及转置代换关系，
-$A_{f(a^{-1}Xa)}=\rho(a)A_f\rho(a)^{-1}$，
-$\rho(a)=a^{\otimes d}$，$a$ 属于 Levi。
-这是配对等式在 $k^2$ 个泛矩阵变量上的应用，
-分块遮罩因 $a$ 保持分块而相容。
-
-对张量基向量 $e_t$ 赋权 $\sum_j x(t_j)$，
-设 $U$ 为 $\rho(a)e_t$（$a$ 遍历 Levi，
-$P(\mathrm{wt}(t))$ 成立）的整线性张成。
-由求值张成引理，$U$ 亦由泛张量矩阵各
-系数算子作用在这些 $e_t$ 上张成，故有限生成。
-它是有限自由模的无挠子模，赋值环上的有限生成
-无挠模自由。所有 $A_f$ 保持 $U$：各系数
-矩阵均为 $\rho(a)$ 的整线性组合。
-定义 $\kappa_d(f)=\operatorname{tr}(A_f|_U)$。
-它在 Levi 共轭下不变，因 $\rho(a)$ 在 $U$
-上为自同构且迹具相似不变性。
-
-若 $f=X^\alpha$，其行权（对应转置后输入权）
-与列权不同，则 $A_f$ 只从固定输入权送入
-不同的输出权，故 $A_f^2=0$，
-限制到 $U$ 上亦如此，迹为0（可在分式域计算）。
-若行权满足 $P$，$A_f$ 的非零输入列全属于
-所选 $e_t$，输出都在 $U$；
-因此 $\operatorname{im}A_f\subset U$，
-分式域中选适配基即知
-$\operatorname{tr}(A_f|_U)=\operatorname{tr} A_f$。
-后者从张量对角的 $(\operatorname{tr}Y)^d$
-取相应系数，得
-$q_\alpha m_\alpha f(1)=p^{k^2 f_0} f(1)$，
-$f_0=o_0N$ 为截断指数（此处 $f$ 表示多项式）。
-若 $f$ 非对角单项式，两边均为零。
-最后取 $U$ 的整基，每个基向量写成有限个
-$\rho(a)e_t$ 的整组合。用迹的坐标和及
-$A_f\rho(a)=\rho(a)A_{f(aXa^{-1})}$，
-每项为某坐标泛函作用于 $A_{f(aXa^{-1})}e_t$。
-未满足 $P$ 的行权单项式在该 $e_t$ 上为零。
-这正给 $\kappa_d$ 属于所要求的 Levi 共轭
-低支撑泛函的整张成。对 $0\le d\le D$ 求和，
-其他次数置0，得到源 \texttt{ClassMean.exists\_mean}
-的四个性质。
-近似投影本身仍须核对
-\texttt{pow\_dvd\_coeff\_conj\_frobOperator}
-的系数整除与两种 class mean 的张量消去，
-不能仅凭标量计算宣布该算子已闭合。
+次数 $d\le D$，取源转置分块矩阵 $Y_{ij}=1_{\tau(i)=\tau(j)}X_{ji}$。
+令 $A_f$ 为用 $q_\alpha$ 加权 $f$ 的系数后对 $Y^{\otimes d}$ 取系数的矩阵
+（源 $SK(f)$）。对角配对给
+$A_{f(a^{-1}Xa)}=\rho(a)A_f\rho(a)^{-1}$，$\rho(a)=a^{\otimes d}$；
+分块遮罩与 Levi 相容。
+以张量基 $e_t$ 的权 $\sum_jx(t_j)$ 定义 $U$ 为满足权条件 $P$ 的
+$\rho(a)e_t$ 的整张成。求值引理给同一个模由有限系数算子张成，
+故有限生成、无挠且在赋值环上自由，所有 $A_f$ 保持 $U$。
+令 $\kappa_d(f)=\operatorname{tr}(A_f|_U)$，相似不变性给 Levi 共轭不变。
+单项式行列权不同时 $A_f^2=0$（固定输入权送入不同输出权），迹零；
+行权满足 $P$ 时非零输入列皆属于所选基，故 $\operatorname{im}A_f\subset U$，
+适配基给限制迹等于全迹。从 $(\operatorname{tr}Y)^d$ 取系数，
+得 $q_\alpha m_\alpha f(1)=p^{k^2f_0}f(1)$（非对角项两边零）。
+最后取 $U$ 的整基，写为有限 $\rho(a)e_t$ 整组合，
+迹的坐标泛函及 $A_f\rho(a)=\rho(a)A_{f(aXa^{-1})}$ 给所需低支撑泛函
+的 Levi 共轭整张成：不满足 $P$ 的行权项在相应 $e_t$ 上为零。
+对 $0\le d\le D$ 求和，其余次数置零，恢复 \texttt{ClassMean.exists\_mean}。
+指标方向及真实泛矩阵整除仍为独立核验项。
 
 \subsection{泛矩阵的加权系数整除} % 原v0.266
 核对 \texttt{FrobeniusFactors.lean}，现重构
@@ -2863,7 +2701,7 @@ $K+1=c/2\le y$，总指数
 仍需独立复核前轮抽象 \texttt{of\_pairing}
 和当前转置、陪集方向。
 
-\subsection{标记算子与允许损失的全局合成} % 原v0.269
+\subsection{标记算子与允许损失的全局合成}\label{core:marked-global} % 原v0.269
 核对 \texttt{TwistedHeckeType.lean}、
 \texttt{LocalStatement.lean} 及
 \texttt{SizeEstimates.lean}。
@@ -3056,7 +2894,7 @@ Siegel 引理产生的直线判别式倒数和。
 本轮没有新增 IV 的 Jacobi/Kolyvagin 深层证明，
 保留上一轮未解决依赖，避免无根据地宣告闭合。
 
-\subsection{实际尺度上的标记与例外素数预算} % 原v0.270
+\subsection{实际尺度上的标记与例外素数预算}\label{core:mark-budget} % 原v0.259--v0.270
 核对 \texttt{MarkedPrimeType.lean} 的
 \texttt{IsMarked.hasType\_markOperator} 和
 \texttt{New.Main} 的尺度说明。
@@ -3084,11 +2922,12 @@ $x$，亦适用于满足列出显式不等式的数据，
 
 记 $A_l=\mathrm{markExponent}(l)$，
 $J=\lceil2mfa/p\rceil=\mathrm{jetCeil}(p)$。
-源每个标记算子的预算为
-$(128A_lL/(mp)+J/x^{14}+x^{40})d_C$，
+源 \texttt{IsMarked.hasType\_markOperator} 对任意截断 $s$ 给
+$(128A_lL/(mp)+s/x^{14}+x^{40})d_C$，此处取 $s=J$；
 $d_C=\dim_{\mathbb C}\mathrm{Column}$。
-该单算子结论仍依赖上轮的 Hecke 边及
-\texttt{HeckeSizes} 实例。
+该单算子在同一 Frobenius 轨道以 $(-p)^{o_0(p)}$ 构造周期指标，
+交替标记 $l,\bar l$，相邻嵌入模 $p$ Frobenius 相容；
+仍依赖实际 Hecke 边及 \texttt{HeckeSizes}，不假定嵌入独立。
 每个 top 至多贡献一次 $a$ 到 $\sum_l A_l$，
 故 $\sum_l A_l\le fa$，且 $|\Lambda|\le f$。
 对有限乘积重复 $m$ 次，指数除以 $d_C$
@@ -3777,20 +3616,6 @@ theta pairing、Hecke 代表与 $N$-adic Fourier
 仍是实际未闭合供给。足够形式 B 本轮未新增
 局部核证明，不虚报进度。
 
-\subsection{Bessel 能量的剩余直接依赖} % 原v0.283
-第\ref{core:moment-tail}节已统一 \texttt{energy\_fixingSet\_le}
-的目标常数及尾项。剩余相干 link 主项依赖
-\texttt{exists\_hasSum\_cosetAmplitude} 的有限陪集截断、
-\texttt{exists\_finite\_sieveSystem}、\texttt{sum\_blocks\_le\_topKernel}
-及 \texttt{Sieve}。先固定有限块、再增加陪集截断，
-在容纳全部支撑的共同额外水平上取极限；
-不可把截断幅度绝对值视为单调近似。
-相关积分乘积消费 \texttt{besselSys.band\_limits}，
-归一化消费 \texttt{IsAdmissible.packetConst\_mul\_mass\_le}；
-底层独立输入 \texttt{TopFloor.floorZeroForm\_le\_main\_term}
-经 \texttt{FixedLines.lean} 接入固定条件。
-这些实际分析前件仍待验收。
-
 \subsection{相位、有限向量与主项的准确正规化}\label{core:bessel-phase}\label{core:floor-phase} % 原v0.284
 核对 \texttt{New/Filling/TopFloor.lean}。
 记 $G$ 为局部（或有限半局部）酉群，
@@ -4304,55 +4129,17 @@ $\xi=g^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$，$i<\varrho$，
 这列明 \texttt{SieveSystem} 的全部直接供给，
 仍须独立验收 unfolding、壳层频率界与共同支撑的真实证明。
 
-\subsection{底层预算的空集边界审计} % 原v0.285
-底层常数与空集边界已统一于第\ref{core:bessel-bottom}节，
-此处只调用该结论；原 v0.285 的语法误读不是源缺口。
-
-\subsection{紧开阶梯函数及二次曲面包界的剩余接口}\label{core:step-func} % 原v0.285
-继续核对 \texttt{exists\_step\_function}。
-设 $p_z$ 为有限个指定点，$c_z\ge0$，
-在 $p_z$ 附近以及相应 $H$ 轨道上
-已知函数 $F$ 的下界 $c_z$。
-取一个共同足够小的标量 $a\in A^\times$，
-令 $B=aR^d$。有限族使可选同一个 $a$，
-且 $H\subset\operatorname{GL}_d(R)$
-保持 $B$。
-定义
-$\Phi(x)=\max(\{c_z:x\in H(p_z+B)\}\cup\{0\})$。
-每个集合是 $B$ 的陪集的并，
-因 $H\subset\operatorname{GL}_d(R)$，
-其轨道有界，故该并包含于一个紧开格子
-的有限个 $B$ 陪集中，为紧开集。
-由群作用得 $\Phi$ 为 $H$ 不变、
-$B$ 平移不变且紧支撑。
-每个非零取值来自原下界条件，
-故 $\Phi\le F$，且 $\Phi(p_z)\ge c_z$。
-这完成源阶梯函数的有限半局部特化，
-不要求原 $F$ 连续或可积。
-
-源 \texttt{siegel\_sum\_le\_lintegral\_quadric}
-将该阶梯函数拉回有限 adelic 向量空间，
-并乘水平外整条件的指示函数。
-真实 class sum 使用
-\texttt{Lib/SiegelWeil/OneVector/OneVector.lean}
-的 \texttt{classSum\_norm\_eq}，要求秩至少3、
-紧支撑局部常值、列水平不变及
-$\alpha=(t\bar t-N^2)/N$ 在每个实嵌入正。
-它不是一般质量公式的直接同义陈述；
-源还需有限 Fourier 积分的收敛、限制到
-codifferent 的逼近及
-\texttt{mass\_near\_quadric\_off\_places\_le}。
-通过共同阶梯函数与 dominated convergence
-取得对所有充分小紧开 $L$ 的不等式，
-不能仅由逐点逼近断言积分收敛。
-结合既有顶层能量不等式，
-\texttt{sum\_blocks\_le\_topKernel}
-在实际索引单射、共同 Gram 矩阵与
-packet 常数前件下，将块能量压到筛法。
-剩余的 packet 不重计数、精确 Siegel
-局部质量界仍为直接依赖；空集预算的误读已修正。
-本轮没有将这些未验证的局部公式称为
-已验证经典定理。
+\subsection{紧开阶梯函数的构造}\label{core:step-func} % 原v0.285
+源 \texttt{exists\_step\_function}：有限指定点 $p_z$、$c_z\ge0$，
+在其邻域及 $H$ 轨道上有 $F\ge c_z$。
+取共同足够小的标量 $a\in A^\times$、$B=aR^d$，
+$H\subset\operatorname{GL}_d(R)$ 保持 $B$。
+置 $\Phi(x)=\max(\{c_z:x\in H(p_z+B)\}\cup\{0\})$。
+轨道有界且为 $B$ 陪集之并，包含在紧开格子的有限个 $B$ 陪集中，
+故 $\Phi$ 紧支撑、局部常值、$H$ 不变并满足 $\Phi\le F$、
+$\Phi(p_z)\ge c_z$。不要求原 $F$ 连续或可积。
+此函数的 adelic 拉回、水平外整性、单向量公式与局部质量预算
+见第\ref{core:siegel-packet}节；保留共同水平不变性和积分收敛前件。
 
 \subsection{相干块从有理正则元到有限陪集}\label{core:coherent-cosets} % 原v0.286
 核对 \texttt{New/Filling/GlobalToLocal.lean} 的
@@ -4454,9 +4241,13 @@ $\mathrm{classUnip}(c'_i)\subset U$。
 principalLevel 识别，不把它们替换为
 普通局部陪集唯一性。
 
-\subsection{相关积分与全局 amplitude 的共同系数} % 原v0.286
-核对同文件
-\texttt{correlation\_smul\_eq\_cosetAmplitude}。
+\subsection{相关积分与全局 amplitude 的共同系数}\label{core:amplitude-coeff} % 原v0.264--v0.286
+核对 \texttt{GlobalToLocal.correlation\_smul\_eq\_cosetAmplitude} 与
+\texttt{FiniteSystem.sum\_blocks\_le\_topKernel}。
+固定非零末值 $t\in E^\times$ 且每个无限处 $|t|_v^2>N^2$；
+要求 $(c_i,c_i',\mathrm{reduction}(n_i),\gamma_i)$ 单射、
+$\gamma_i\in GT_\varrho$、同一水平 $Z$，且原项与 Weyl 移动项均在 $T$ 外整。
+源结论对所有充分小的含0紧开 $L$ 成立。
 记 $\gamma=w_p\sigma$，
 $q=\phi(p)$，$l=L_{c,c'}(\sigma)_T^{-1}$，
 $B_\infty(\gamma)=\mathrm{besselCorrelation}
@@ -4554,12 +4345,6 @@ $Q=\sum_{pq}R_{pq}\mathrm{topKernel}_L(q_p,q_q)$
 尚待证明的局部轨道邻域供给、实际 $D_0$
 的群测度界以及 Siegel 引理本身，
 仍是足够形式 B 的核心缺口。
-
-\subsection{尾项条件的精确量词及最终余量} % 原v0.286
-统一见第\ref{core:crude-tail}节：正常形尾项、
-遗漏 link 的全集量词和精确差多项式均在同一预算内。
-相干主项、实际局部 sieve、Siegel 质量及粗能量引理仍是前件，
-此处不再重复数值证明。
 
 \subsection{经典 Siegel--Weil 定理及单向量公式}\label{core:siegel-one} % 原v0.287
 源 \texttt{Lib/SiegelWeil/Formula/SiegelWeilFormula.lean}
