@@ -1,5 +1,21 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.326 安全性差分与局部对偶指数（2026-11-27）
+
+固定源 72fead102f663d5c7a407964a13dc0cf9d977207；本轮实际核对如下源证明体：
+
+| 文件（grh-compact/src 下） | Blob SHA | 对应 |
+|---|---|---|
+| New/Lift/LongGap.lean | a94786663aac435dfc1ec846046c87f00ddad141 | HasDeepPoint、四组安全性与最近切点传播 |
+| New/Lift/CupProductBound.lean | a5dfa3dc1372433af295f751c4bd4917ed3e323c | of_isSafe 的连续上链比较 |
+| New/Lift/HodgeExpansion.lean | 7f8955989647bee0ddf549506d1488cf09536046 | wittPairing_mem_withExponents |
+| Lib/ClassField/LocalDuality/CrystallineDuality.lean | 85cabaf4fb3b68704ccdc040c34a6b4339ca9cc1 | index_mul_index_dual、relIndex_dvd_of_orthogonal |
+| Lib/ClassField/LocalDuality/RealPlaceSymbols.lean | d97e1769676c0f51145e5266fb2234dffdd7d81c | local_duality_card_dvd |
+
+另搜索定位 holdsCorestrictions 与 exists_coboundary_eq_smul，尚未完整独立核查证明体。主链新增实际条件式差分展开：先以第二、三、四组安全性提取唯一常数，再以第一组安全性比较群上链差分，near-one 给局部常值，素于 p 的指数给原群返回。局部对偶部分明确 Cartier 对偶约化、相反 Tate 扭曲保持模表示与配对而非保持原晶体像，通过最大正交乘积和余限制得到有限群整除，再作非零基数消去。
+
+未验收首项 period 格子整性、逐字母安全性见证、晶体秩公式、正交最大性及余限制供给；完整 Lean 依赖、内核独立重放、当前 XeLaTeX 编译仍未完成。主链固定提交 973814bcafbf42ca99a7ec3e324f9dd52cfa36b2，blob 5a6dc3a1b9a30d05fe31f05509db6822d7d30c09。以上为直接接口与条件式数学推导，不宣称 GRH 已独立证明。
+
 ## v0.325 验证证据分级（2026-11-27）
 
 固定源仍为 72fead102f663d5c7a407964a13dc0cf9d977207。以下为实际读取的文件，不是自行运行验证的输出。
