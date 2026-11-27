@@ -6,6 +6,8 @@
 \date{2026年11月27日}
 % 来源：1001--1200文件第166--456行；下一断点457行。
 % 书目：高等教育出版社，2012年8月，ISBN 978-7-04-035199-6。
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -3422,4 +3424,2797 @@ D = \left| \begin{array}{c c c c} a _ {1 1} + x & a _ {1 2} + x & \dots & a _ {1
 % 下一断点：1001--1200 文件 3763 行，第三章线性方程组。
 \paragraph{第2轮数值复核与缺项说明}
 习题2第28题第(2)小题，设 $S=\sum_{j=1}^4x_j$，则 $S-x_i=i$，求和得 $S=10/3$，解为 $(7/3,4/3,1/3,-2/3)^{\mathrm T}$。第(4)小题系数行列式为 $-6$，唯一解为 $(2,-2,1,-1)^{\mathrm T}$，代回四式均成立。第(3)小题及第42题若干子题在 Markdown 中出现缺式、混排，不编造题面。第42题可辨的两个矩阵若分别为 $(a_i+b_j)$、$(\sin(\alpha_i+\alpha_j))$，秩至多为2，因为它们各为两个秩至多1的矩阵之和；$n>2$ 时行列式为零。其余识别异常子题须用原版扫描核验。
+% 第3轮：原MD 1001--1200文件3763--6552行，按连续正文录入与定点校勘。
+\chapter{线性方程组}
+
+\section{Gauss 消元法}
+
+设 $F$ 为任一域，考虑线性方程组
+
+\[
+\left\{ \begin{array}{l} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \dots + a _ {1 n} x _ {n} = b _ {1}, \\ \dots \dots \\ a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \dots + a _ {m n} x _ {n} = b _ {m}. \end{array} \right.\tag{3.1.1}
+\]
+
+其中 $a_{ij} \in F$ 称为方程组系数， $b_{i} \in F$ 称为常数项 $(1 \leqslant i \leqslant m, 1 \leqslant j \leqslant n)$ ， $x_{1}, \cdots, x_{n}$ 称为未知元（或变元）。此方程组称为域 F 上的 n（变）元 m 个方程的方程组。 $m \times n$ 矩阵 $A = (a_{ij})$ 称为系数矩阵。此方程组也可记为
+
+\[
+A x = b,\tag{3.1.1'}
+\]
+
+其中 $x = (x_{1}, \cdots, x_{n})^{\mathrm{T}}$ 为未知元列， $b = (b_{1}, \cdots, b_{m})^{\mathrm{T}}$ 为常数项列。若 $x_{i} = t_{i}$ （ $i = 1, \cdots, n$ ）为方程组的解（即代入方程组（3.1.1）之后方程均为恒等式），则称 $t = (t_{1}, \cdots, t_{n})^{\mathrm{T}}$ 为方程组的解、解列或解（列）向量。
+
+对方程组的初等变换是指以下三种方程组的变形：
+
+(1) 交换两个方程的位置；
+
+(2) 用非零常数 $\lambda \in F$ 乘某方程的两边；
+
+(3) 把一个方程的常数倍加到另一方程上去.
+
+显然这三种变换都是可逆的，且用同种变换可以变回原来的方程组。例如第三种变换“把第 $i$ 个方程的 $\lambda$ 倍加到第 $j$ 个方程”的逆为“把第 $i$ 个方程的 $(- \lambda)$ 倍加到第 $j$ 个方程”。而且，这三种初等变换都不改变方程组的解。解相同的两个方程组称为同解方程组。
+
+以下希望运用三种初等变换来尽量简化方程组(3.1.1)
+
+例如对方程组
+
+\[
+\left\{ \begin{array}{l} x _ {1} + 2 x _ {2} + 3 x _ {3} = 1, \\ 2 x _ {1} + 5 x _ {2} + 4 x _ {3} = 3, \\ 2 x _ {1} + 4 x _ {2} + 6 x _ {3} = 2. \end{array} \right.
+\]
+
+将第1个方程的-2倍加到第2，3个方程，再将第2个方程的-2倍加到第1个方
+
+程，则原方程组化为
+
+\[
+\left\{ \begin{array}{c} x _ {1} + 0 x _ {2} + 7 x _ {3} = - 1, \\ x _ {2} - 2 x _ {3} = 1, \\ 0 = 0. \end{array} \right.
+\]
+
+其解为 $x_{1} = -7t - 1$ ， $x_{2} = 2t + 1$ ， $x_{3} = t$ （ $t$ 任意取值）.
+
+再如，方程组
+
+\[
+\left\{ \begin{array}{l} x _ {1} + 2 x _ {2} + 3 x _ {3} = 1, \\ 2 x _ {1} + 4 x _ {2} + 6 x _ {3} = 3 \end{array} \right.
+\]
+
+可化为
+
+\[
+\left\{ \begin{array}{c} x _ {1} + 2 x _ {2} + 3 x _ {3} = 1, \\ 0 = 1. \end{array} \right.
+\]
+
+可知此方程组是无解的.
+
+对于一般的方程组(3.1.1)，首先看 $x_{1}$ 的系数 $a_{11},a_{21},\cdots,a_{m1}$ ，如果全为零，我们转而看 $x_{2}$ 的系数；如果不全为零，经第1种初等变换后可设 $a_{11}\neq0$ ；再经第2种初等变换后可设 $a_{11}=1$ ；再经第3种初等变换，即把第1个方程的 $(-a_{21})$ 倍加到第i个方程上去，可设
+
+\[
+(a _ {1 1}, a _ {2 1}, \dots , a _ {m 1}) = (1, 0, \dots , 0).
+\]
+
+于是再看 $x_{2}$ 的系数 $a_{22}, \cdots, a_{n2}$ ，若不全为零，则按上述同样方法对第 $2, \cdots, m$ 个方程进行初等变换后，可设 $(a_{22}, a_{12}, \cdots, a_{n2}) = (1, 0, \cdots, 0)$ ，再把第 2 个方程的 $(-a_{12})$ 倍加到第一个方程后，可设 $a_{12} = 0$ 。如此下去，对 $x_{3}, \cdots, x_{n}$ 的系数以及常数项，依次按上述同样方法处理后，可把方程组(3.1.1)化为如下形式（最后一个方程也可能没有，这常被归于 $b'_{n+1} = 0$ 的情形）：
+
+\[
+\left\{ \begin{array}{c} x _ {i _ {1}} + a _ {1 (i _ {2} + 1)} ^ {\prime} x _ {i _ {1} + 1} + \dots + 0 x _ {i _ {2}} + \dots + 0 x _ {i _ {r}} + \dots + a _ {2 n} ^ {\prime} x _ {n} = b _ {1} ^ {\prime}, \\ x _ {i _ {2}} + \dots + 0 x _ {i _ {r}} + \dots + a _ {2 n} ^ {\prime} x _ {n} = b _ {2} ^ {\prime}, \\ \dots\dots\\ x _ {i _ {r}} + \dots + a _ {m} ^ {\prime} x _ {n} = b _ {r} ^ {\prime}, \\ 0 = b _ {r, *} ^ {\prime}. \end{array} \right.\tag{3.1.2}
+\]
+
+这样的方程组称为(既约)阶梯形方程组。此时有两种情形：
+
+（1）若 $b_{r+1}^{\prime}\neq0$ ，则最后一个方程 $0=b_{r+1}^{\prime}$ 不能成立，故方程组(3.1.2)无解，从而方程组(3.1.1)无解；
+
+(2) 若 $b_{r+1}^{\prime}=0$ ，则方程组(3.1.2)实际上只有 r 个方程， $x_{i_{1}},\cdots,x_{i_{r}}$ 之外的 n-r 个未知元均可任意取值，称为自由变元或自由未知元，且自由未知元的值唯一地决定着 $x_{i_1}, \cdots, x_{i_k}$ 的值. 此时称方程组(3.1.2)有 $n - r$ 个自由度的解. 特别当 $n - r = 0$ 时, 方程组(3.1.2)或(3.1.1)有唯一解; 当 $n - r > 0$ 时, 方程组(3.1.2)或(3.1.1)有多解(当 $F$ 为无限域时, 方程组在 $F$ 中有无限多解).
+
+上述步骤称为 Gauss 消元法，因而我们证明了下面的定理.
+
+定理3.1（Gauss 消元法）设系数矩阵经行初等变换化为阶梯形，非零系数行数为 $r$。若存在系数全零而常数项非零的一行，则无解；否则有解，且有 $n-r$ 个自由未知元。自由未知元的每组取值唯一确定一组解。
+
+注意，有理数域 $Q$ 上的线性方程组当然也是实数域R或复数域C上的方程组（即我们可以设 $F = Q, R$ 或C），故自由未知元也可取实数值或复数值。一般地，当线性方程组 $Ax = b$ 有自由未知元（即 $n > r$ ）时，自由未知元可在含方程组系数的任一域中取值；但当无自由未知元（即 $n = r$ ）时，方程组的唯一解必在系数域（即含系数的最小域）中，可由系数加减乘除得到（由Gauss消元法或Cramer法则）。
+
+例3.1 $\left\{ \begin{array}{l}x_{1} + 2x_{2} + x_{3} = 0,\\ 2x_{1} + 5x_{2} + x_{3} = 1,\\ 0x_{1} - 3x_{2} + 3x_{3} = b_{3}. \end{array} \right.$
+
+经初等变换化为阶梯形方程组
+
+\[
+\left\{ \begin{array}{c} x _ {1} + 0 x _ {2} + 3 x _ {3} = - 2, \\ x _ {2} - x _ {3} = 1, \\ 0 = b _ {1} + 3. \end{array} \right.
+\]
+
+故若 $b_{3} \neq -3$ ，则方程组无解。若 $b_{3} = -3$ ，则方程组有解， $x_{3}$ 可自由选取，
+
+\[
+\left\{ \begin{array}{l l} {x _ {1} = - 2 - 3 x _ {3},} \\ {x _ {2} = 1 + x _ {3},} \end{array} \right. \quad x _ {3} \text {任意}.
+\]
+
+方程的一般解可表示为
+
+\[
+\left\{ \begin{array}{l l} {x _ {1} = - 2 - 3 t,} \\ {x _ {2} = 1 + t,} \\ {x _ {3} = t,} \end{array} \right. \quad t \text {任意取值},
+\]
+
+或表示为
+
+\[
+\left[ \begin{array}{c} x _ {1} \\ x _ {2} \\ x _ {3} \end{array} \right] = \left[ \begin{array}{c} - 2 - 3 t \\ 1 + t \\ t \end{array} \right] = \left[ \begin{array}{c} - 2 \\ 1 \\ 0 \end{array} \right] + t \left[ \begin{array}{c} - 3 \\ 1 \\ 1 \end{array} \right]
+\]
+
+(t任意取值).
+
+例3.2
+
+\[
+\left\{ \begin{array}{l} x _ {1} + x _ {3} + 2 x _ {5} + x _ {6} = 1, \\ x _ {1} + x _ {2} + 2 x _ {3} + 3 x _ {5} + 4 x _ {6} = 3, \\ x _ {1} + x _ {3} + x _ {4} + 2 x _ {6} = 4, \\ 2 x _ {1} + 2 x _ {3} - x _ {4} + 6 x _ {5} + x _ {6} = - 1. \end{array} \right.
+\]
+
+用 Gauss 消元法化为
+
+\[
+\left\{ \begin{array}{c} x _ {1} + 0 + x _ {3} + 0 + 2 x _ {5} + x _ {6} = 1, \\ x _ {2} + x _ {3} + 0 + x _ {5} + 3 x _ {6} = 2, \\ x _ {4} - 2 x _ {5} + x _ {6} = 3. \end{array} \right.
+\]
+
+故知方程组有解．自由未知元 $x_{1}, x_{5}, x_{6}$ 可任意取值，设依次取值为 $t_{1}, t_{2}, t_{3}$ ，则得到方程组的一般解.
+
+当方程组(3.1.1)中常数项均为零时，即为方程组
+
+\[
+A x = 0,\tag{3.1.3}
+\]
+
+此线性方程组称为是齐次的。注意齐次方程组经初等变换后仍为齐次的，故在阶梯形方程组(3.1.2)中必有 $b_{r+1}^{\prime}=0$ 。故对于齐次线性方程组来说，当n=r时只有零解。当n>r时必有非零解。特别地，有下面的结论。
+
+系 未知元数多于方程个数的齐次线性方程组定有非零解.
+
+Gauss 消元法虽然以 Gauss 命名，但实际上，中国至迟在约公元 1 世纪的《九章算术》中就发现了这种方法，称为遍乘直除法，用它解三元线性方程组。西方直到 1800 年 Gauss 才得出此法并用之于测地学。
+
+\section{方程组与矩阵的秩}
+
+上节讨论的 $n$ 个变量 $m$ 个方程构成的线性方程组 $Ax = b$ 对应着域 $F$ 上两个矩阵： $A$ 和 $(A, b)$ ，分别称为方程组的系数矩阵和增广矩阵，后者由 $A$ 再增加一个常数项列构成。对方程组的3种初等变换相当于对增广矩阵 $(A, b)$ 作以下3种变换：
+
+(1) 交换矩阵的两行；
+
+(2) 以 F 中非零常数乘以矩阵某行；
+
+(3) 把矩阵某行的非零常数倍加到另一行上去.
+
+这3种变换称为对矩阵的初等行变换(elementary row operations). 类似可定义初等列变换. 由上节结果, 我们知道有下面的定理.
+
+定理3.2 每个矩阵均可经行的初等变换化为如下形式(最后的0可能为
+
+掌子矩阵，也可能没有）：
+
+\[
+\left[ \begin{array}{c c c c c c c c c} 0 & \dots & 0 & 1 & \dots & 0 & \dots & 0 & \dots \\ & & & & & 1 & \dots & 0 & \dots \\ & & & & & & \dots & \dots & \dots \\ & & & & & & & 1 & \dots \\ & & & & & & & & 0 \end{array} \right]
+\]
+
+称为行既约阶梯形(row-reduced echelon)矩阵，其特点为
+
+(1) 非 0 行的最左非 0 元素为 1，且此 1 所在列的其余元素为 0；
+
+(2) 各非0行最左非0元素1的位置，随行号增加而右移；若有零行均排在最后.
+
+定义3.1 矩阵 $M$ 的秩是最高阶非零子式的阶数，记为 $\operatorname{rank}M$；零矩阵的秩为 $0$，可约定零阶子式为 $1$。
+
+引理3.1 矩阵 $M$ 的秩为 $r$ 当且仅当 $M$ 有 $r$ 阶非零子式而无 $r + 1$ 阶非零子式.
+
+证明 若 M 的 $r+1$ 阶子式均为 0，则因 M 的 $r+2$ 阶子式按一行展开后为 $r+1$ 阶子式的线性组合，故知 $r+2$ 阶子式均为 0。由此可知 M 的 $r+2, r+3, \cdots$ 阶子式均为零。故 $\operatorname{rank}(M)=r$ 。
+
+定理3.3 行的初等变换不改变矩阵的秩.
+
+证明 第1种(交换两行)和第2种(某行乘以非0常数)行的初等变换显然均不改变矩阵的秩。现在看第3种。设矩阵 $M$ 的秩为 $r$ ，把第 $k$ 行的 $\lambda$ 倍加到第 $i$ 行上，从而化 $M$ 为 $N$ 。则 $N$ 的任意一个 $r + 1$ 阶子式 $N_{i}$ 显然为 0，因为 $N_{i}$ 或者就是 $M$ 的 $r + 1$ 阶子式，或者就是 $M$ 的 $r + 1$ 阶子式之倍的和（分别当 $N_{i}$ 不含或含第 $i$ 行元素）。故 $\tau(N) \leqslant r = r(M)$ 。同理可知 $\tau(M) \leqslant \tau(N)$ （因为第3种变换的逆仍为第3种变换），故知 $\tau(M) = r(N)$ 。
+
+上节方程组(3.1.1)经初等变换化为方程组(3.1.2)，方程组(3.1.1)的增广矩阵 $(A,b)$ 经初等行变换化为
+
+\[
+\left[ \begin{array}{c c c c c c c c c c} 0 & \dots & 0 & 1 & \dots & 0 & \dots & 0 & \dots & b _ {1} ^ {\prime} \\ & & & & & 1 & \dots & 0 & \dots & b _ {2} ^ {\prime} \\ & & & & & & & \dots & \dots & \vdots \\ & & & & & & & 1 & \dots & b _ {r} ^ {\prime} \\ & & & & & & & & 0 & b _ {r + 1} ^ {\prime} \\ & & & & & & & & & 0 \end{array} \right],
+\]
+
+记为 $(\widetilde{A},\widetilde{b})$ ，其中 $\widetilde{b}$ 为化后的常数列.
+
+显然 $\mathbf{r}(\widetilde{A}) = r$ ，因为由每行第一个非零元1构成的子式
+
+\[
+\det \widetilde {A} \left( \begin{array}{c c c c} 1 & 2 & \dots & r \\ i _ {1} & i _ {2} & \dots & i _ {r} \end{array} \right) = \det \left[ \begin{array}{c c c} 1 & & \\ & \ddots & \\ & & 1 \end{array} \right] = 1,
+\]
+
+而高于 $r$ 阶的 $\widetilde{A}$ 的子式均含0行．当 $b_{r,1}^{\prime} = 0$ 或非0时， $\mathbf{r}(\widetilde{A},\widetilde{b})$ 分别为 $r$ 或 $r + 1$ 因由定理3.1和定理3.3知：
+
+$Ax = b$ 有解 $\Leftrightarrow b_{r+1}^{\prime} = 0\Leftrightarrow \mathrm{r}(\widetilde{A}) = \mathrm{r}(\widetilde{A},\widetilde{b})\Leftrightarrow \mathrm{r}(A) = \mathrm{r}(A,b).$
+
+故有下面的定理.
+
+定理3.4 $n$ 元线性方程组 $Ax = b$ 有解的充分必要条件是系数矩阵与增广矩阵的秩相同，即 $\mathbf{r}(A) = \mathbf{r}(A, b)$ 。而且当方程组 $Ax = b$ 有解时，解由 $n - \mathbf{r}(A)$ 个自由未知元决定。
+
+系 n 元齐次线性方程组 Ax=0 有非零解的充分必要条件是 $n-r(A)>0$ .
+
+特别地，当 $A$ 为方阵时， $Ax = 0$ 有非零解的充分必要条件是 $\mathbf{r}(A) < n$ ，即 $\det A = 0$ .
+
+例3.3 在上节例3.1方程组 $Ax = b$ 中，有
+
+\[
+A = \left[ \begin{array}{c c c} 1 & 2 & 1 \\ 2 & 5 & 1 \\ 0 & - 3 & 3 \end{array} \right], \qquad b = \left[ \begin{array}{c} 0 \\ 1 \\ b _ {3} \end{array} \right].
+\]
+
+因 $\det A=0$ 而 A 有 2 阶子式非 0，故 $r(A)=2$ ，当 $b_{3}\neq-3$ 时， $r(A,b)=3\neq r(A)$ ，方程组无解。而当 $b_{3}=-3$ 时， $r(A,b)=2=r(A)$ ，方程组有解。
+
+矩阵的秩是矩阵的一个重要不变量(在行或列的初等变换下)，需仔细讨论.
+
+定理3.5 $\mathbf{r}(AB) \leqslant \min \{\mathbf{r}(A), \mathbf{r}(B)\}$ ，其中 $A, B$ 为任意矩阵（只要乘积有意义）.
+
+证明 我们知道， $C = AB$ 的任意 $r$ 阶子式 $\operatorname{det} C\left( \begin{array}{c}i_1\dots i_r\\ j_1\dots j_r \end{array} \right)$ 均可表示为
+
+\[
+\det C \binom {i _ {1} \dots i _ {r}} {j _ {1} \dots j _ {r}} = \sum_ {k _ {1} <   \dots <   k _ {r}} \det A \binom {i _ {1} \dots i _ {r}} {k _ {1} \dots k _ {r}} \cdot \det B \binom {k _ {1} \dots k _ {r}} {j _ {1} \dots j _ {r}}.
+\]
+
+因此，如果 $A$ 的所有 $r$ 阶子式均为0，则 $C$ 的所有 $r$ 阶子式也必为0，故 $\mathbf{r}(C) \leqslant \mathbf{r}(A)$ ，同理可知 $\mathbf{r}(C) \leqslant \mathbf{r}(B)$ .
+
+定义3.2 设 $A$ 为方阵，如果存在方阵 $B$ 使
+
+\[
+A B = B A = I,
+\]
+
+则称 A 是可逆的（或非奇异的，或满秩的），此时称 B 为 A 的逆，记为 $B = A^{-1}$ .
+
+定理3.6 $n$ 阶方阵 $A$ 可逆的充分必要条件为 $\operatorname{det} A \neq 0$ ，这也相当于 $r(A) = n$ 。且当 $A$ 可逆时，其逆必为 $|A|^{-1} A^*$ ，它是唯一的。
+
+证明 若 $\operatorname{det} A = |A| \neq 0$ ，则已知 $|A|^{-1}A^{*}$ 是 $A$ 的逆。反之若 $A$ 可逆，即存在方阵 $B$ 使 $AB = BA = I$ ，取行列式知 $|A||B| = 1$ ，故 $|A| \neq 0$ 。由秩的定义，可知 $|A| \neq 0$ 当且仅当 $\tau(A) = n$ 。又若 $B$ 与 $B_{1}$ 均为 $A$ 的逆，则 $AB = AB_{1} = I$ ，在左边均乘以 $B$ ，由 $BA = I$ 即知 $B = B_{1}$ 。
+
+逆方阵有如下性质：
+
+(1) $(A^{-1})^{-1}=A;$
+
+(2) $(A^{\intercal})^{-1} = (A^{-1})^{\intercal}$ ;
+
+(3) $(AB)^{-1} = B^{-1}A^{-1}$ ;
+
+(4) $(\lambda A)^{-1} = \lambda^{-1}A^{-1}\quad (\lambda \in F, \lambda \neq 0)$ ;
+
+(5) $\det(A^{-1}) = (\det A)^{-1}.$
+
+我们只证明(2)，其余可类似证明．首先
+
+\[
+(A B) ^ {\mathrm{T}} = B ^ {\mathrm{T}} A ^ {\mathrm{T}}.
+\]
+
+事实上， $(AB)^{\mathrm{T}}$ 的 $(i,j)$ 位元素是 $AB$ 的 $(j,i)$ 位元素，故是 $A$ 的第 $j$ 行与 $B$ 的第 $i$ 列元素相乘，也就是 $B^{\mathrm{T}}$ 的第 $i$ 行与 $A^{\mathrm{T}}$ 的第 $j$ 列元素的积。故 $(AB)^{\mathrm{T}} = B^{\mathrm{T}}A^{\mathrm{T}}$ 。于是
+
+\[
+\left(A ^ {- 1}\right) ^ {T} A ^ {T} = \left(A A ^ {- 1}\right) ^ {T} = I ^ {T} = I, A ^ {T} \left(A ^ {- 1}\right) ^ {T} = I.
+\]
+
+注意， $(AB)^{-1} = B^{-1}A^{-1}$ ， $(AB)^{\mathrm{T}} = B^{\mathrm{T}}A^{\mathrm{T}}$ ，即乘积求逆（或转置）后的次序与原来的次序相反，称之为脱衣原则。
+
+定理3.7 若 $P$ 是可逆方阵，则对任意矩阵（只要乘积有意义）有
+
+\[
+\mathbf {r} (P A) = \mathbf {r} (A), \quad \mathbf {r} (B P) = \mathbf {r} (B).
+\]
+
+证明 由定理3.5知， $\mathrm{r}(PA) \leqslant \mathrm{r}(A) = \mathrm{r}(P^{-1}PA) \leqslant \mathrm{r}(PA)$ ，故等号成立。同理可证 $\mathrm{r}(BP) = \mathrm{r}(B)$ 。
+
+我们已经看到，可以由行的初等变换把矩阵化为阶梯形，从而求得矩阵的秩，所以矩阵的秩应当与矩阵的行向量有密切关系，以下仔细研究.
+
+\section{行向量空间和列向量空间}
+
+设 $F$ 为任一域， $F$ 中的 $n$ 个数组成的有序数组 $(n$ -tuple)
+
+\[
+(a _ {1}, a _ {2}, \dots , a _ {n}) (a _ {i} \in F, 1 \leqslant i \leqslant n)
+\]
+
+称为 F 上的一个 n 数组行向量， $a_{i}$ 称为其第 i 分量或坐标 $(1 \leqslant i \leqslant n)$ . 全体 n 数组行向量记为 $F^{n}$ . 规定两行向量 $(a_{1}, \cdots, a_{n})$ 与 $(b_{1}, \cdots, b_{n})$ 相等意义为 $a_{i} = b_{i} (1 \leqslant i \leqslant n)$ . 行向量间的加法定义为
+
+\[
+\left(a _ {1}, \dots , a _ {n}\right) + \left(b _ {1}, \dots , b _ {n}\right) = \left(a _ {1} + b _ {1}, \dots , a _ {n} + b _ {n}\right),
+\]
+
+域 $F$ 的元素也称为常数. $\lambda \in F$ 与行向量的乘法称为数乘（scalar multiplication），定义为
+
+\[
+\lambda \left(a _ {1}, \dots , a _ {n}\right) = \left(\lambda a _ {1}, \dots , \lambda a _ {n}\right).
+\]
+
+显然 $F^{n}$ 中行向量的加法和数乘满足如下规律.
+
+\paragraph{1.} 行向量集 $F^{*}$ 对加法构成Abel群，即满足：
+
+(1) $F^{a}$ 对加法封闭；
+
+(2) 加法交换律： $\alpha + \beta = \beta + \alpha$ ;
+
+(3) 加法结合律： $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$ ;
+
+(4) 存在零元素 $0 = (0, \cdots, 0)$ 使得 $0 + \alpha = \alpha$ ;
+
+(5) 任一向量 $\alpha=(a_{1},\cdots,a_{n})$ 有负元 $-\alpha=(-a_{1},\cdots,-a_{n})$ 使 $-\alpha+\alpha=0$ .
+
+\paragraph{2.} 数乘满足(与域 F 的运算及向量加法的和谐性):
+
+(1) $F^{*}$ 对数乘封闭；
+
+(2) $\lambda (\alpha +\beta) = \lambda \alpha +\lambda \beta ;$
+
+(3) $(\lambda_{1} + \lambda_{2})\alpha = \lambda_{1}\alpha +\lambda_{2}\alpha ;$
+
+(4) $(\lambda_{1}\lambda_{2})\alpha = \lambda_{1}(\lambda_{2}\alpha)$ ;
+
+(5) $1\alpha = \alpha.$
+
+(对任意 $\lambda_{1},\lambda_{2},\lambda\in F,\alpha,\beta,\gamma\in F^{n}$ .)
+
+域 F 上 n 数组行向量集合 $F^{n}$ 对于上述定义的加法和数乘（及其满足的 10 条性质）称为域 F 上的 n 数组行向量空间（或 n 维行向量空间）（n-tuple vector space over F）.
+
+类似地，可以定义 n 数组列向量空间 $F^{(n)}$ ，即 $F^{(n)} = \left\{ (a_{1}, \cdots, a_{n})^{\top} \mid a_{1}, \cdots, a_{n} \in F \right\}$ .
+
+对 n 数组空间 $F^{*}$ 有一个几何解释，例如当 $F = R$ 为实数域而 n = 3 时，在立体几何的（三维）空间中取定一组坐标轴后，我们把三数组 $\alpha = (a_{1}, a_{2}, a_{3})$ 与从原点 O 出发到以 $a_{1}, a_{2}, a_{3}$ 为坐标的终点 P 间的有向线段 $\overrightarrow{OP}$ （称为几何向量）对应起来。这样 $\mathbb{R}^{3} = \{ (a_{1}, a_{2}, a_{3}) \}$ 就与几何向量集 $\{\overrightarrow{OP}^{3}\}$ 之间一一对应，二者可以视为等同。 $R^{3}$ 中的加法就等同于几何向量的平行四边形相加原则，$\mathbb{R}^2$ 中的数乘就等同于几何向量的伸缩或反向. 当 $n = 2$ 时, $\mathbb{R}^2$ 对应于平面上的几何向量.
+
+定义3.3 考虑 $F^n$ 中的行向量.
+
+(1) 向量 $\alpha_{1}, \cdots, \alpha_{s}$ 的一个线性组合(linear combination)是指如下形式的一个和式：
+
+\[
+\lambda_ {1} \alpha_ {1} + \dots + \lambda , \alpha , \quad (\text { 其中 } \lambda_ {1}, \dots , \lambda_ {s} \in F).
+\]
+
+(无限)向量集 S 的一个线性组合是指如下形式的一个(有限)和式：
+
+$\sum_{\alpha \in S} \lambda_{\alpha} \alpha$ （其中 $\lambda_{\alpha} \in F$ 只有有限多个非零， $\alpha \in S$ ）.
+
+（这里 $\lambda_{i}$ 和 $\lambda_{\alpha}$ 都称为组合系数，组合系数全为零的线性组合称为平凡组合。）
+
+（2）若向量 $\beta$ 可表示为向量集 $S$ 的一个线性组合，则称 $\beta$ 可由 $S$ 线性表出或线性生成。向量集 $S_{1}$ 可由 $S_{2}$ 线性表出，是指 $S_{1}$ 中的每个向量均可由 $S_{2}$ 线性表出。
+
+(3) 若向量集 $S_{1}$ 与 $S_{2}$ 可以互相线性表出，则称二者线性等价，记为 $S_{1} \sim S_{2}$ .
+
+显然零向量可由任意一组向量线性表出.
+
+单位向量组 $\varepsilon_{1}=(1,0,\cdots,0),\cdots,\varepsilon_{n}=(0,\cdots,0,1)$ 可以线性表出任一向量.
+
+也容易看到：若向量组 $S_{1}$ 可由向量组 $S_{2}$ 表出， $S_{2}$ 又可由向量组 $S_{3}$ 表出，那么 $S_{1}$ 可由 $S_{3}$ 表出。由此可知向量组之间的等价关系满足：
+
+(1) 自反性：每个向量组均与自身等价；
+
+(2) 对称性：若 $S_{1} \sim S_{2}$ ，则 $S_{2} \sim S_{1}$ ;
+
+(3) 传递性：若 $S_{1} \sim S_{2}, S_{2} \sim S_{3}$ ，则 $S_{1} \sim S_{3}$ .
+
+定义 3.4 向量组 $\alpha_{1},\cdots,\alpha_{s}\in F^{\alpha}(s\geqslant1)$ 称为线性相关的（linearly dependent），是指存在不全为 0 的常数 $\lambda_{1},\cdots,\lambda_{s}\in F$ 使
+
+\[
+\lambda_ {1} \alpha_ {1} + \dots + \lambda_ {s} \alpha_ {s} = 0;
+\]
+
+否则称 $\alpha_{1},\cdots,\alpha_{n}$ 是线性无关的或线性独立的。无限多个向量称为线性相关当且仅当其中有某有限个向量线性相关，否则称为线性无关。
+
+所以， $\alpha_{1},\cdots,\alpha_{s}$ 线性无关意味着：若 $\lambda_{1}\alpha_{1}+\cdots+\lambda_s\alpha_s=0$ ，则必有 $\lambda_{1}=\cdots=\lambda_{s}=0$ .
+
+引理3.2 向量组 $\alpha_1,\ldots,\alpha_s\in F^n$ 线性相关，当且仅当某个 $\alpha_k$ 可以表示为 $\alpha_1,\ldots,\alpha_{k-1}$ 的线性组合（空和为零）。
+
+证明 若 $\sum_{i=1}^s\lambda_i\alpha_i=0$ 为非平凡线性关系，取最后一个非零系数 $\lambda_k$，移项除以它即可。反之，任何这样的表示给出一个非平凡线性关系。
+
+若向量组 $S$ 的某个子集是线性相关的，则显然 $S$ 线性相关。若向量组 $S_{1}$ 是线性无关的，那么其子集也显然都是线性无关的。
+
+例 3.4 一个向量 $\alpha$ 构成的向量组线性相关当且仅当 $\alpha = 0$ .
+
+例3.5 两个向量构成的向量组 $\{\alpha, \beta\}$ 线性相关当且仅当二者为常数倍关系，或称成比例，即 $\alpha = \lambda \beta$ 或 $\beta = \lambda \alpha$ ， $\lambda \in F$ 。对 $F^{*} = \mathbb{R}^{3}$ 的情形， $\alpha$ 与 $\beta$ 线性相关相当于二者共线。
+
+例3.6 三个向量线性相关当且仅当其中一个可由另两个线性表出。对 $F^{\mathrm{a}} = \mathbb{R}^{3}$ 的情形，三个向量线性相关相当于三者共面。
+
+例 3.7 单位向量 $\varepsilon_{1}=(1,0,\cdots,0)$ ， $\varepsilon_{2}=(0,1,0,\cdots,0)$ ， $\cdots$ ， $\varepsilon_{n}=(0,\cdots,0,$ 1) 线性无关，而且可线性表出 $F^{*}$ 中任意行向量：
+
+\[
+\left(a _ {1}, \dots , a _ {n}\right) = a _ {1} \varepsilon_ {1} + \dots + a _ {n} \varepsilon_ {n}.
+\]
+
+引理3.3（1）若向量组 $\alpha_{i} = (a_{i1},\dots ,a_{ik},\dots ,a_{ik})(1\leqslant i\leqslant s)$ 线性相关（ $k< n$ ），则“截短”的向量组 $\alpha_{i}^{*} = (a_{i1},\dots ,a_{ik})(1\leqslant i\leqslant s)$ 也线性相关；
+
+（2）若向量组 $\beta_{i}=(b_{ii},\cdots,b_{ik})(1\leqslant i\leqslant s)$ 线性无关，则“接长”的向量组 $\widetilde{\beta}_{i}=(b_{ii},\cdots,b_{ik},\cdots,b_{ik})(1\leqslant i\leqslant s)$ 也线性无关.
+
+证明 （1）将 $\lambda_{1}\alpha_{1}+\cdots+\lambda_{s}\alpha_{s}$ 按分量写出，考虑前 k 个分量即可.
+
+(2) 等价于(1).
+
+定理 3.8 若 s < t，而 s 个向量 $\alpha_{1}, \cdots, \alpha_{s}$ 可以线性表出 t 个向量 $\beta_{1}, \cdots, \beta_{s}$ ，则 $\beta_{1}, \cdots, \beta_{s}$ 必线性相关。
+
+证明 设 $\beta_{j}=c_{ij}\alpha_{1}+\cdots+c_{q}\alpha_{i}(j=1,\cdots,t)$ . 注意, $\beta_{1},\cdots,\beta_{t}$ 线性相关当且仅当 $x_{1}\beta_{1}+\cdots+x_{q}\beta_{i}=0$ 有不全为零的解 $(x_{1},\cdots,x_{t})$ ，而此式左边可由 $\alpha_{1},\cdots,\alpha_{t}$ 线性表出：
+
+\[
+\sum_ {j = 1} ^ {i} x _ {j} \beta_ {j} = \sum_ {j = 1} ^ {i} x _ {j} \sum_ {i = 1} ^ {i} c _ {i j} \alpha_ {i} = \sum_ {i = 1} ^ {i} \left(\sum_ {j = 1} ^ {i} c _ {i j} x _ {j}\right) \alpha_ {i}.
+\]
+
+考虑线性方程组 $\sum_{j=1}^{i}c_{ij}x_{j}=0\quad(i=1,\cdots,s)$ ，方程个数少于未知元个数 $(s<t)$ ，故有不全为零的解 $x_{1},\cdots,x_{i}$ ，从而 $x_{i}\beta_{1}+\cdots+x_{i}\beta_{i}=0,\beta_{1},\cdots,\beta_{i}$ 线性相关。
+
+系1 若 $\alpha_{1},\cdots,\alpha_{s}$ 可线性表出线性无关的 $\beta_{1},\cdots,\beta_{s}$ ，则 $s\geqslant t$ .
+
+系2 $F^n$ 中任意 $n + 1$ 个向量必定线性相关.
+
+证明 这 $n+1$ 个向量均可由 n 个单位向量 $\varepsilon_{1},\cdots,\varepsilon_{n}$ 线性表出，由定理 3.8 即得.
+
+系3 两个等价的线性无关的向量组具有相同的向量个数.
+
+定义3.5 设 $S$ 是一个向量组， $T$ 是 $S$ 的子集。如果 $T$ 是线性无关的，且 $S$ 中没有包含 $T$ 的更大的线性无关子集，则称 $T$ 是 $S$ 的极大无关组或极大线性无关组。
+
+由系2可知，任意向量组 $S$ 的极大无关组是存在的（当 $S$ 非空且不是 $\{0\}$ 时）：首先取一非零的 $\alpha_{1} \in S$ ，若 $S_{1} = \{\alpha_{1}\}$ 不是极大无关组，则存在线性无关向量组 $S_{2} \subset S$ 使 $S_{1} \subset S_{2}$ 。若 $S_{2}$ 还不是极大无关组，则存在线性无关向量组 $S_{3} \subset S$ 使 $S_{1} \subset S_{2} \subset S_{3}$ ，如此续行，由系2知不可能无限进行下去，故必存在 $S_{4}$ 为 $S$ 的极大无关组。当然， $S$ 的极大无关组不是唯一的。
+
+注意，S 可由其极大无关组 T 线性表出：任取 $\alpha \in S$ 。若 $\alpha \in T$ ，那 $\alpha$ 当然可由 T 线性表出；若 $\alpha \notin T$ ，则 $T \neq T \cup \{\alpha\}$ ，故向量组 $T \cup \{\alpha\}$ 是线性相关的，从而存在不全为零的 $\lambda_{1}, \cdots, \lambda_{r}, \lambda_{0} \in F$ 使
+
+\[
+\lambda_ {1} \alpha_ {1} + \dots + \lambda , \alpha , + \lambda_ {0} \alpha = 0 (\alpha_ {1}, \dots , \alpha , \in T).
+\]
+
+若 $\lambda_0 = 0$ ，则此式说明 $T$ 是线性相关的，矛盾．故 $\lambda_0\neq 0$ ，故
+
+\[
+\alpha = - \frac {\lambda_ {1}}{\lambda_ {0}} \alpha_ {1} - \dots - \frac {\lambda_ {r}}{\lambda_ {0}} \alpha_ {r},
+\]
+
+故知 $S$ 可由 $T$ 线性表出，亦即任一向量组 $S$ 与其极大无关组 $T$ 是等价的。特别地，同一向量组 $S$ 的两个不同极大无关组 $T$ 与 $T'$ 是等价的，即有下面的定理。
+
+定理3.9 一个向量组 $S$ 的各个极大线性无关组相互等价，含有向量的个数相同（此个数称为向量组 $S$ 的秩，记为 $\mathbf{r}(S)$ ）.
+
+显然，等价的向量组 $S_{1}$ 与 $S_{2}$ 具有相同的秩 $\mathbf{r}(S_1) = \mathbf{r}(S_2)$ 。但反之不真，例如 $\mathbb{R}^3$ 中 $\{\varepsilon_1\}$ 与 $\{\varepsilon_2\}$ 的秩均为 1，但并非等价。
+
+定义3.6 设 $W$ 是 $F^{n}$ 的一个非空子集且对 $F^{n}$ 中的加法及数乘封闭，则称 $W$ 是 $F^{n}$ 的子空间，记为 $W < F^{n}$ . $W$ 的极大线性无关组称为 $W$ 的基， $W$ 的秩称为 $W$ 的维数，记为 $\dim(W)$ . 对列向量空间 $F^{(n)}$ 可作同样的定义.
+
+注意，W 对 $F^{*}$ 中的加法及数乘封闭的意思是，对任意 $\alpha, \beta \in W$ 及 $\lambda \in F$ ，均有 $\alpha + \beta \in W, \alpha \in W$ 。显然 $F^{*}$ 是自身的子空间，故可以说 $F^{*}$ 的维数是 n，而单位向量 $\varepsilon_{1}, \cdots, \varepsilon_{n}$ 是 $F^{*}$ 的基。容易看出子空间 W 也满足本节开头列出的 $F^{*}$ 满足的 10 条性质，例如由 $0 = 0, -(1)(a_{1}, \cdots, a_{n}) = (-a_{1}, \cdots, -a_{n})$ 可知 W 对加法也是 Abel 群。 $0 = |0|$ 和 $F^{*}$ 称为 $F^{*}$ 的平凡子空间，其余的子空间称为真子空间。
+
+例 3.8 我们回忆， $R^{2}$ 可与取定了坐标系的立体几何的（三维）空间中从原点出发的有向线段（几何向量）全体等同。 $R^{2}$ 的子空间即为：零空间（原点），过原点的一条直线（上所有有向线段），或过原点的一张平面（上所有有向线段）， $R^{2}$ 自身。注意，不过原点的直线或平面（意思是指终点在此直线或平面上的几何向量集）均不为子空间，但可以写成一个子空间与一个固定向量的和，例如
+
+\[
+\boldsymbol {W} = \left\{\left(a, a, 0\right) \mid a \in \mathbf {R} \right\}
+\]
+
+是平面上过原点的一条直线，是子空间．记 $v_{0} = (1,0,0)$ ，则
+
+\[
+v _ {0} + W = \left\{v _ {0} + v \mid v \in W \right\} = \left\{\left(1 + a, a, 0\right) \mid a \in R \right\}
+\]
+
+是不过原点的直线，不是子空间.
+
+例 3.9 $\alpha_{1},\cdots,\alpha_{s}\in F^{n}$ 的线性组合全体
+
+\[
+W = \left\{\lambda_ {1} \alpha_ {1} + \dots + \lambda_ {s} \alpha_ {s} \mid \lambda_ {1}, \dots , \lambda_ {s} \in F \right\}
+\]
+
+是一子空间，称为由 $\alpha_{1},\cdots,\alpha_{s}$ (在 F 上线性) 生成的子空间，或张成的子空间，记为
+
+\[
+W = F \alpha_ {1} + \dots + F \alpha_ {s} \quad \text {或} \quad \mathrm{span} \{\alpha_ {1}, \dots , \alpha_ {s} \}.
+\]
+
+特别地知 $F\alpha = \operatorname{span}\{\alpha\}$ 是子空间。注意，两个向量组 $S_{1}$ 和 $S_{2}$ （线性）等价意味着 $\operatorname{span}(S_1) = \operatorname{span}(S_2)$
+
+当 $F^{n}=R^{2}$ 或 $R^{3}$ （即实数域上2维或3维向量空间），我们知道，向量之间有内积运算．对 $F^{n}=R^{n}$ ，可以类似地定义内积，即定义两个 n 维行向量 $\alpha=(a_{1},\cdots,a_{n})$ 和 $\beta=(b_{1},\cdots,b_{n})$ 的内积为
+
+\[
+\alpha \cdot \beta = \langle \alpha , \beta \rangle = a _ {1} b _ {1} + \dots + a _ {n} b _ {n};
+\]
+
+从而定义向量 $\alpha=(a_{1},\cdots,a_{n})$ 的长度为
+
+\[
+\left| \left| \alpha \right| \right| = \sqrt {\alpha \cdot \alpha} = \sqrt {a _ {1} ^ {2} + \cdots + a _ {n} ^ {2}};
+\]
+
+定义向量 $\alpha, \beta$ 的夹角 $\theta$ 为
+
+\[
+\theta = \cos^ {- 1} (\alpha \cdot \beta / \| \alpha \| \| \beta \|),
+\]
+
+故有 $\alpha \cdot \beta = ||\alpha ||||\beta ||\cos \theta$ 当 $\theta = \pi /2$ 即内积为零时，称 $\alpha$ 与 $\beta$ 正交（或垂直）.
+
+以上讨论和结果对列向量空间 $F^{(a)}$ 同样适用，只需将“行”换为“列”
+
+\section{矩阵的行秩和列秩}
+
+定义3.7 设 $A$ 为域 $F$ 上 $m \times n$ 矩阵. $A$ 的行向量集称为其行向量组. $A$ 的行向量组张成的 $F^n$ 的子空间称为 $A$ 的行(子)空间, 记为 $\operatorname{Row}(A)$ . 行子空间的维数, 即行向量组的秩, 称为 $A$ 的行秩, 记为 $\tau_r(A)$ . 同样定义 $A$ 的列(子)空间 $\operatorname{Col}(A)$ , 列秩 $\tau_c(A)$ .
+
+按定义， $r_{r}(A)=r$ 意味着 A 的行向量组的极大线性无关组由 r 个行向量构成。也就是说，A 有 r 个行向量，它们线性无关，而其余行均可由它们线性表出。
+
+定理3.10 行的初等变换不改变矩阵的行秩，也不改变列秩。更进一步，行的初等变换不改变矩阵任意列间的线性相关性，即若矩阵的第 $j_{1},\cdots,j_{r}$ 列原是线性无关（或相关）的，则行初等变换后这些列仍是线性无关（或相关）的.
+
+证明（1）先证明行的初等变换不改变矩阵 $A = (a_0)_{m,n}$ 的行秩。记 $A$ 的行为 $\alpha_1, \dots, \alpha_n$ ，经行的初等变换后变为 $\widetilde{A}$ 的行 $\widetilde{\alpha}_1, \dots, \widetilde{\alpha}_n$ 。显然向量组 $[\alpha_1, \dots, \alpha_n]$ 与 $|\widetilde{\alpha}_1, \dots, \widetilde{\alpha}_n|$ 可以相互线性表出，这只要分别考查每一种行初等变换即可；交换两行，某行乘以非0常数，一行的常数倍加到另一行上去。由此即如此两向量组等价，即 $A$ 和 $\widetilde{A}$ 的行空间相等，行秩相等。
+
+(2) 为了书写简单，我们不妨只证明 $A = (\alpha_{ij})$ 的第 $1,2,\dots,s$ 列 $\beta_1,\beta_2,\dots,\beta_s$ 的线性相关性不随行的初等变换改变。对于 $\lambda_1,\lambda_2,\dots,\lambda_s\in F$
+
+\[
+\lambda_ {1} \beta_ {1} + \lambda_ {2} \beta_ {2} + \dots + \lambda_ {s} \beta_ {s} = 0,
+\]
+
+相当于
+
+\[
+\left\{ \begin{array}{l} \lambda_ {1} a _ {1 1} + \lambda_ {2} a _ {1 2} + \dots + \lambda_ {s} a _ {1 s} = 0, \\ \lambda_ {1} a _ {2 1} + \lambda_ {2} a _ {2 2} + \dots + \lambda_ {s} a _ {2 s} = 0, \\ \dots \dots \\ \lambda_ {1} a _ {m 1} + \lambda_ {2} a _ {m 2} + \dots + \lambda_ {s} a _ {m s} = 0. \end{array} \right.
+\]
+
+对 A 的行进行初等变换对应着对此方程组的初等变换，这些变换不改变方程组的解集 $\lambda_{1}, \lambda_{2}, \cdots, \lambda_{s}$ ，即不影响 $\lambda_{1}, \lambda_{2}, \cdots, \lambda_{s}$ 是否只能全为 0，亦即不改变 $\beta_{1}, \beta_{2}, \cdots, \beta_{s}$ 的线性相关性.
+
+定理 3.11 矩阵的秩、行秩和列秩三者相等.
+
+证明 矩阵 A 经行的初等变换可变为标准阶梯形矩阵 $\widetilde{A}$ ，由定理 3.10 知 A 与 $\widetilde{A}$ 的秩、行秩、列秩分别相等。由 $\widetilde{A}$ 的特殊形式，显然有 $r(\widetilde{A}) = r_{r}(\widetilde{A}) = r_{c}(\widetilde{A})$ ，故 $r(A) = r_{r}(A) = r_{c}(A)$ 。
+
+系 $\det A=0$ 当且仅当 A 的行向量组线性相关.
+
+注记 定理3.10的第二部分提供了求向量组 $S$ 的极大线性无关组的极好方法，即把 $S$ 中向量作为列向量排成矩阵 $A$ ，对 $A$ 作行的初等变换化为阶梯形矩阵 $\widetilde{A}$ ，易定出 $\widetilde{A}$ 的列向量组的极大无关组，设为第 $j_{1},\dots ,j_{r}$ 列，则 $A$ 的第 $j_{1},\dots ,j_{r}$ 亦为其列向量组（即 $S$ )的极大无关组.
+
+值得注意的是，若矩阵 A 的秩为 r，其 r 阶子式 $\det A\left(\begin{matrix}i_{1},\cdots,i\\ j_{1},\cdots,j_{r}\end{matrix}\right)\neq0$ ，则 A 的第 $i_{1},\cdots,i$ ，行是线性无关的，是 A 的行向量组的极大线性无关组；同理，A 的第 $j_{1},\cdots,j$ ，列也是线性无关的。事实上，子方阵 $A\left(\begin{matrix}i_{1},\cdots,i\\ j_{1},\cdots,j_{r}\end{matrix}\right)$ 的第 $i_{1},\cdots,i$ ，行是线性无关的，而 A 的第 $i_{1}, \cdots, i_{r}$ 行不过是它们的接长.
+
+\section{线性方程组解的结构}
+
+定理 3.12 （1）设 Ax=0 为域 F 上 n 元齐次线性方程组， $W_{A}$ 为其在 F 中的解（列）向量全体，则 $W_{A}$ 是列向量空间 $F^{(n)}$ 的 $n-r(A)$ 维子空间，称为解（子）空间；
+
+(2) 设 Ax=b 为域 F 上 n 元非齐次线性方程组，则其在 F 中的解(列)向量全体为
+
+\[
+x _ {0} + W _ {A} = \left\{x _ {0} + x \mid x \in W _ {A} \right\},
+\]
+
+其中 $x_0$ 是 $Ax = b$ 的任一固定解（称为特解）， $W_A$ 是相应齐次方程组 $Ax = 0$ 的解子空间 $(x_0 + W_A$ 称为 $Ax = b$ 的解陪集）.
+
+证明（1）设 $\alpha, \beta \in W_{A}$ ，则 $A(\alpha + \beta) = A\alpha + A\beta = 0, A(\lambda\alpha) = \lambda(A\alpha) = 0$ ，故 $\alpha + \beta, \lambda\alpha \in W_{A}$ ，即知 $W_{A}$ 是子空间。由 Gauss 消元法可化 Ax = 0 为阶梯形方程组，只含 $r = r(A)$ 个非零方程，这些方程的第一个非零项的未知元依次为 $x_{i_1}, \cdots, x_{i_r}$ ，不妨设这些未知元为 $x_1, x_2, \cdots, x_r$ 。于是 $x_{r+1}, \cdots, x_n$ 为自由未知元。自由未知元组的每组取值决定着方程组的唯一一个解，且方程组的解都可如此得到。现在让自由未知元组取如下 n - r 组特殊值：
+
+\[
+\left(x _ {r + 1}, \dots , x _ {n}\right) ^ {\top} = (1, 0, \dots , 0) ^ {\top}, \dots , (0, \dots , 0, 1) ^ {\top},
+\]
+
+由此得到 $Ax = 0$ 的 $n - r$ 个特殊解：
+
+\[
+\begin{array}{l} \eta_ {1} = (b _ {1 1}, \dots , b _ {1 r}, 1, 0, \dots , 0) ^ {\top}, \\ \dots \dots \\ \eta_ {n - r} = (b _ {n - r, 1}, \dots , b _ {n - r, r}, 0, \dots , 0, 1) ^ {\top}, \end{array}
+\]
+
+$\eta_{1},\cdots,\eta_{n-1}$ 就是解空间 $W_{A}$ 的基，称为基础解系。事实上， $\eta_{1},\cdots,\eta_{n-1}$ 显然线性无关。而若 $\alpha=(a_{1},\cdots,a_{r},\cdots,a_{n})^{\mathrm{T}}$ 是 Ax=0 的一个解，则必有
+
+\[
+\alpha = a _ {r + 1} \eta_ {1} + a _ {r + 2} \eta_ {2} + \dots + a _ {n} \eta_ {n - r},
+\]
+
+这是因为二者的自由未知元取值是一样的： $x_{r+1}=a_{r+1},\cdots,x_{n}=a_{n}$ 。而自由未知元组的一个取值决定唯一的解（其余未知元可由自由未知元算出）。
+
+(2) 设 $x_{1} \in W_{A}$ , 即 $Ax_{1} = 0$ , 则 $A(x_{0} + x_{1}) = Ax_{0} + Ax_{1} = b$ , 故 $x_{0} + x_{1}$ 是 $Ax = b$ 的解. 反之, 若 $x$ 是 $Ax = b$ 的一个解, 则 $A(x - x_{0}) = Ax - Ax_{0} = b - b = 0$ , 故 $x - x_{0} \in W_{A}$ , 即 $x \in x_{0} + W_{A}$ .
+
+例3.10 对于例3.2中的方程组 $Ax = b$ ，其对应齐次方程组 $Ax = 0$ 的自由未知元组为 $(x_{1}, x_{5}, x_{6})$ ，依次取为 $(1, 0, 0), (0, 1, 0), (0, 0, 1)$ ，则得 $W_{A}$ 的基为
+
+\[
+\begin{array}{l} \eta_ {1} = (- 1, - 1, 1, 0, 0, 0) ^ {\top}, \\ \eta_ {2} = (- 2, - 1, 0, 2, 1, 0) ^ {\top}, \\ \eta_ {3} = (- 1, - 3, 0, - 1, 0, 1) ^ {\top}. \end{array}
+\]
+
+令 $(x_{1},x_{5},x_{6})=(0,0,0)^{\tau}$ ，则得Ax=b的特解 $x_{0}=(1,2,0,3,0,0)^{\tau}$ .
+
+例3.11 考虑R上三元方程组 $Ax = b$ 如下：
+
+\[
+\left\{ \begin{array}{l} x _ {1} - x _ {2} + x _ {3} = 1, \\ 2 x _ {1} - 2 x _ {2} + x _ {3} = 2, \\ 3 x _ {1} - 3 x _ {2} + 2 x _ {3} = 3. \end{array} \right.
+\]
+
+经初等变换化为同解方程组
+
+\[
+\left\{ \begin{array}{c c} {x _ {1} - x _ {2} + 0   x _ {3} = 1  ,} \\ {x _ {3} = 0  ,} \end{array} \right. \quad \text {或} \quad \left\{ \begin{array}{l l} {x _ {1} = 1 + x _ {2}  ,} \\ {x _ {3} = 0.} \end{array} \right.
+\]
+
+故 Ax=b 有特解 $x_{0}=(1,0,0)^{\mathrm{T}}$ 。而齐次方程组 Ax=0 有一个自由未知量 $x_{2}$ ，取 $x_{2}=1$ 则得 Ax=0 的解
+
+\[
+\eta = (1, 1, 0) ^ {\tau},
+\]
+
+$\eta$ 生成 $Ax = 0$ 的解空间 $W = \mathbb{R}\eta = \{(a,a,0)^{\mathrm{T}}|a\in \mathbb{R}\}$ ，这是 $x_{1}x_{2}$ 平面上的直线 $x_{2} = x_{1}$ $Ax = b$ 的每个解 $x = (x_{1},x_{2},x_{3})^{\mathrm{T}}$ 由其自由未知量 $x_{2}$ 的取值唯一决定，设取值为 $x_{2} = a_{2}$ ，则因 $x_{1} - x_{2} = 1$ ，故 $x_{1} = 1 + x_{2} = 1 + a_{2}$ ，即 $x = (1 + a_2,a_2,$ $0)^{\mathrm{T}}$ 故 $Ax = b$ 的解集为
+
+\[
+\left| \left(1 + a _ {2}, a _ {2}, 0\right) ^ {\mathrm{T}} \mid a _ {2} \in \mathbb {R} \right| = x _ {0} + W,
+\]
+
+这是平行于 W 的一条直线（见图 3.1）.
+
+在考虑有关矩阵的问题时，有考虑矩阵的行向量组、列向量组或者子式三个不同的角度，变换角度可有不同的意境，适合不同情况.
+
+% 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d8e63a36-b316-4af3-a9bc-22283bfd6171/e2745c3398272547772c95dbe240aed66684de7d66ed76dd196b4751bc16cbc9.jpg)
+\par\textit{原图待核（MD 4349 行）。}\par
+
+\paragraph{1.} 首先，对方程组 Ax=b 考查 A 的列向量组 $\beta_{1},\cdots,\beta_{n}$ . 由矩阵乘法知，Ax=b 当且仅当
+
+图3.1
+
+\[
+x _ {1} \beta_ {1} + x _ {2} \beta_ {2} + \dots + x _ {n} \beta_ {n} = b.
+\]
+
+因此，Ax=b 有解当且仅当 b 可表为 A 的各列 $\beta_{1},\cdots,\beta_{n}$ 的线性组合（即 b 属于 A 的列空间）。故 Ax=b 有解当且仅当 $\tau(A)=\tau(A,b)$ 。特别地，Ax=0 有非零解相当于 $\beta_{1},\cdots,\beta_{n}$ 有系数不全为零的线性组合为零，即 $\beta_{1},\cdots,\beta_{n}$ 线性相关，
+
+亦即 $r(A) < n.$
+
+\paragraph{2.} 其次，考虑 A 的行向量组 $\alpha_{1}, \cdots, \alpha_{m}$ . 记 $\alpha_{i} = (a_{ii}, \cdots, a_{in})$ . x 是 Ax = 0 的解相当于
+
+\[
+\alpha_ {i} x = a _ {i 1} x _ {1} + \dots + a _ {i n} x _ {n} = 0 \quad (i = 1, \dots , m).
+\]
+
+而 $\alpha_{i}x$ 是列向量 $\alpha_{i}^{\mathrm{T}}$ 与 $x$ 的内积， $\alpha_{i}x = 0$ 相当于“ $x$ 与 $\alpha_{i}^{\mathrm{T}}$ 正交（垂直）”（当 $F^{(n)} = \mathbb{R}^{(3)}$ 或 $F^{(n)} = \mathbb{R}^{(n)}$ 时，已讨论过(第1章).对一般的 $F^{(n)}$ 也有类似定义，在第8章和附录中将详述．现在可设 $F^{(n)} = \mathbb{R}^{(n)}$ .故知
+
+“x 是 Ax = 0 的解”
+
+\[
+\Leftrightarrow \quad^ {\prime \prime} \alpha_ {i} x = 0 (i = 1, \dots , m) ^ {\prime \prime}
+\]
+
+$\Leftrightarrow "x$ 与 $\alpha_{1}^{T},\cdots,\alpha_{m}^{T}$ 正交"
+
+$\Leftrightarrow$ “ $x$ 与 $\operatorname{Row}(A)^{\top}$ 正交”，
+
+其中 $\operatorname{Row}(A)^{\mathsf{T}}$ 表示 $A$ 的行空间 $\operatorname{Row}(A)$ 中所有向量的转置。为了语言简明，我们仍称 $\operatorname{Row}(A)^{\mathsf{T}}$ 为 $A$ 的行空间。
+
+所以 Ax=0 的解空间 $W_{A}$ 和 A 的行空间 $\mathrm{Row}(A)^{\mathrm{T}}$ 互相正交，维数分别为 n-r 和 $r=r(A)$ ，维数之和为 n。故称解空间和行空间互为正交补。
+
+在例3.11的图3.1中，行空间即是过 $(1, - 1,0)^{\mathrm{T}}$ 和 $(0,0,1)^{\mathrm{T}}$ 的平面，与W正交.
+
+对于非齐次方程组 Ax=b，x 为解相当于
+
+\[
+\alpha_ {i} x = b _ {i} \quad (i = 1, \dots , m).
+\]
+
+我们不妨设 $\alpha_{i}$ 的长度 $\| \alpha_{i}\| = 1$ （否则在方程两边同除以 $\| \alpha_{i}\|$ 即可）．于是内积 $\alpha_{i}x = \alpha_{i}^{T}\cdot x$ 等于 $x$ 到 $\alpha_{i}^{T}$ 的投影．所以，“到各 $\alpha_{i}^{T}$ 的投影等于定值 $b_{i}^{T}$ 的向量 $x$ 即为 $Ax = b$ 的解．换句话说，不同的解到各 $\alpha_{i}^{T}$ （从而到行空间 $\operatorname{Row}(A)^{\top}$ ）的投影是相同的，这是因为 $x = x_0 + w$ 到行空间的投影就是特解 $x_0$ 的投影（ $w\in W_A$ 的投影为零).
+
+由此可知， $Ax = b$ 有一个（特）解 $\rho_0$ 是最短的，它就是所有解到行空间的共同投影，是位于行空间中的唯一解。故任一解可写为
+
+\[
+x = \rho_ {0} + w (w \in W _ {A}).
+\]
+
+例如在例3.11的图3.1中， $\rho_0 = (1 / 2, - 1 / 2,0)^{\mathrm{T}}$
+
+\paragraph{3.} 最后，考虑 $A$ 的子式。设 $Ax = b$ 有解，且 $A$ 的 $r = r(A)$ 阶非零子式在左上角（否则调整方程的次序和未知元的足标即可）。此时，方程组的后 $n - r$ 个方程可删去，因为它们均为前 $r$ 个方程的线性组合（因有解，故 $\tau(A, b) = r(A)$ ，所以 $(A, b)$ 的前 $r$ 行构成其行向量组的极大无关组）。记
+
+\[
+A = \left[ \begin{array}{c c} A _ {1} & A _ {2} \\ A _ {3} & A _ {4} \end{array} \right], \quad x = \left[ \begin{array}{c} y _ {1} \\ y _ {2} \end{array} \right], \quad b = \left[ \begin{array}{c} b _ {1} \\ b _ {2} \end{array} \right],
+\]
+
+其中 $A_{1}$ 为 $r$ 阶可逆子方阵， $y_{1}$ 和 $b_{1}$ 是 $x$ 和 $b$ 的前 $r$ 个分量。则 $Ax = b$ 的前 $r$ 个方程即为
+
+\[
+A _ {1} y _ {1} + A _ {2} y _ {2} = b _ {1},
+\]
+
+故得
+
+\[
+y _ {1} = A _ {1} ^ {- 1} \left(b _ {1} - A _ {2} y _ {2}\right).
+\]
+
+$y_{2}$ 的 $n - r$ 个分量为自由未知元，任意取值后由上式得出 $y_{1}$ ，从而得出 $x$ .
+
+\section{例题}
+
+例3.12 设矩阵 $A$ 的秩为 $r$ ，证明：其任意 $r$ 个线性无关行与 $r$ 个线性无关列交叉处元素形成的子式定非0.
+
+证明 不妨设 $A$ 的前 $\pmb{r}$ 行及前 $\pmb{r}$ 列线性无关，于是 $A$ 可记为
+
+\[
+A = \left[ \begin{array}{c c} A _ {1} & A _ {2} \\ A _ {3} & A _ {4} \end{array} \right],
+\]
+
+其中 $A_{1}$ 为 $r$ 阶子方阵。由于 $A$ 的秩为 $r$ ，故 $\left[ \begin{array}{c} A_{2} \\ A_{4} \end{array} \right]$ 的列向量均可由 $\left[ \begin{array}{c} A_{1} \\ A_{3} \end{array} \right]$ 的列向量线性表出。于是 $A_{2}$ 的列可由 $A_{1}$ 的列线性表出，故 $\tau_{\mathrm{e}}(A_{1}) = \tau_{\mathrm{e}}(A_{1}, A_{2}) = r_{\mathrm{e}}(A_{1}, A_{2}) = r$ ，即 $\mathrm{r}(A_1) = r$ ，故 $\operatorname*{det} A_1 \neq 0$ 。
+
+注记 在此例中若 $A$ 的秩大于 $r$ ，则结论不成立（例如 $A = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ ，其第1行与第1列交叉处的子式为0).
+
+例3.13 证明：对称方阵 $A$ 定有 $\mathbf{r}(A)$ 阶非0主子式（主子式即子式对角线在原方阵对角线上的子式，方阵 $A$ 对称是指 $A = A^{\mathrm{T}}$ ）
+
+证明 若 A 的第 $i_{1}, \cdots, i_{r}$ 行线性无关， $r = r(A)$ ，则第 $i_{1}, \cdots, i_{r}$ 列也线性无关（因 A 对称），它们交叉处的子式是非 0 主子式.
+
+例3.14 证明：矩阵 $A$ 的秩为 $r$ 当且仅当 $A$ 有一个 $r$ 阶非0子式 $\operatorname{det} A_1 \neq 0$ ，而所有含 $A_1$ 的 $r + 1$ 阶子式均为0.
+
+证法1 必要性显然. 现证充分性. 不妨设 $A = (a_{ij})_{n \times n}$ 的左上角 $r$ 阶子式 $\det A\left( \begin{array}{c} 12 \cdots r \\ 12 \cdots r \end{array} \right) \neq 0$ , 而 $\det A\left( \begin{array}{c} 12 \cdots rk \\ 12 \cdots rt \end{array} \right) = 0$ 对任意 $k, t$ 成立. 如果 $r(A) > r$ , 则存在 $i$ 使第 $1, 2, \cdots, r, i$ 行线性无关, 这 $r + 1$ 行所成子矩阵的行秩为 $r + 1$ , 故列秩为 $r+1$ ，故存在 j 使此子矩阵的第 $1,2,\cdots,r,j$ 列线性无关，于是知 $\det A\left(\begin{matrix}1\cdots ri\\1\cdots rj\end{matrix}\right)\neq0$ ，矛盾.
+
+证法2 仍设 $\operatorname{det} A\left( \begin{array}{l} 1 \cdots r \\ 1 \cdots r \end{array} \right) \neq 0$ ，而 $\operatorname{det} A\left( \begin{array}{l} 1 \cdots ri \\ 1 \cdots rj \end{array} \right) = 0$ 对任意 $i, j$ 成立。将后一行列式按最后一行展开得
+
+\[
+a _ {i 1} \left| B _ {1 j} \right| + a _ {i 2} \left| B _ {2 j} \right| + \dots + a _ {i r} \left| B _ {r j} \right| + a _ {i j} \left| A _ {1} \right| = 0 (i = 1, \dots , m),
+\]
+
+其中 $\left|B_{ij}\right|,\cdots,\left|B_{n}\right|$ 是 $A\left(\begin{array}{c}1\dots r\\ 1\dots rj\end{array}\right)$ 分别删去第1，…，r列后的行列式加上适当正负号， $\left|A_{1}\right|=\det A\left(\begin{array}{c}1\dots r\\ 1\dots r\end{array}\right)$ ，记A的第k列为 $\alpha_{k}(1\leqslant k\leqslant n)$ ，则按 $\alpha_{k}$ 各分量 $a_{ik}$ 看可知上式意味着
+
+\[
+\alpha_ {1} \left| B _ {1 j} \right| + \alpha_ {2} \left| B _ {2 j} \right| + \dots + \alpha_ {r} \left| B _ {r j} \right| + \alpha_ {j} \left| A _ {1} \right| = 0,
+\]
+
+即 $\alpha_{1},\cdots,\alpha_{r},\alpha_{j}$ 线性相关(对任意 j). 故知 $r(A)=r$ .
+
+例 3.15(五猴分桃问题) 在一个荒岛上，五只猴子一起采集了一整天桃子后入睡。一只猴子先醒了，决定先拿走自己的一份桃子。它把桃子均分为五份还剩一个，就把多余的一个扔了，藏好了自己的一份后仍回去睡觉。后来又有第二只猴子醒了，也扔了一个然后正好五等份，它也拿走了自己的一份后又去睡觉。剩下的猴子依次醒来分别做了同样的事。试问原来至少有几个桃子？
+
+解 设原有 $x_{0}$ 个桃子，第 i 只猴拿走了 $x_{i}$ 个 $(i=1,\cdots,5)$ ，则有 6 元方程组
+
+\[
+\left\{ \begin{array}{l} x _ {0} = 5 x _ {1} + 1, \\ 4 x _ {1} = 5 x _ {2} + 1, \\ 4 x _ {2} = 5 x _ {3} + 1, \\ 4 x _ {3} = 5 x _ {4} + 1, \\ 4 x _ {4} = 5 x _ {5} + 1. \end{array} \right.
+\]
+
+若令 $x_{1}=x_{2}=\cdots=x_{5}$ ，则立得方程组的特解 $\alpha_{0}=(-4,-1,-1,-1,-1,-1)^{T}$ .
+与原方程组相应的齐次方程组为
+
+\[
+\left\{ \begin{array}{l} x _ {0} = 5 x _ {1}, \\ 4 x _ {1} = 5 x _ {2}, \\ 4 x _ {2} = 5 x _ {3}, \\ 4 x _ {3} = 5 x _ {4}, \\ 4 x _ {4} = 5 x _ {5}. \end{array} \right.
+\]
+
+显然系数矩阵 $A$ 的秩为5，故有 $6 - 5 = 1$ 个自由未知量，易知 $\pmb{x}_{5}$ 是自由未知
+
+量，各齐次方程两边均相乘，得
+
+\[
+4 ^ {4} x _ {0} = 5 ^ {5} x _ {5},
+\]
+
+故可取自由未知量 $x_{3} = 4^{4}$ （注意 $x_{i}$ 均为整数），得齐次方程组的解
+
+\[
+\eta = (5 ^ {5}, \dots , 4 ^ {4}) ^ {\top}.
+\]
+
+故原方程组的解集即为
+
+\[
+\alpha_ {0} + \mathbb {R} \eta = | (k 5 ^ {5} - 4, \dots , k 4 ^ {4} - 1) | k \in \mathbb {R} |,
+\]
+
+即 $x_0 = 5^5 k - 4$ ，故 $x_0$ 的最小正整数解为
+
+\[
+x _ {0} = 5 ^ {5} - 4 = 3 1 2 1.
+\]
+
+例 3.16 证明：无限域 F 上的线性空间 $F^{(n)}$ 不能被其任意有限多个真子空间 $V_{1}, \cdots, V_{s}$ 覆盖，即必存在 $x_{0} \in F^{(n)}$ 使 $x_{0} \notin V_{i}$ 对任意 i 成立 ( $1 \leqslant i \leqslant s$ ).
+
+证明 不妨设 $V_{i}$ 均为 $n - 1$ 维子空间（不然将 $V_{i}$ 扩大即可）。于是 $V_{i}$ 是一个齐次线性方程的解子空间，记此方程为
+
+\[
+a _ {i 1} x _ {1} + a _ {i 2} x _ {2} + \dots + a _ {i n} x _ {n} = 0 (1 \leqslant i \leqslant s).\tag{3.6.1}
+\]
+
+我们的目的是寻找 $x_0 = (x_1, \dots, x_n)^T$ 不满足任一方程(3.6.1)；我们试一试可否寻求到如下形式的这种 $x_0$ ，即 $x_0 = (T^{n-1}, \dots, T, 1)^T$ 。为此，考虑不定元 $T$ 的多项式
+
+\[
+f _ {i} (T) = a _ {i 1} T ^ {n - 1} + a _ {i 2} T ^ {n - 2} + \dots + a _ {i n} (1 \leqslant i \leqslant s).
+\]
+
+每个 $f_{i}(T)$ 最多有 $n - 1$ 个根，故这些多项式 $(1\leqslant i\leqslant s)$ 最多有 $(n - 1)s$ 个根，而 $F$ 中有无限多元素，故存在 $\lambda \in F$ 使 $f_{i}(\lambda)\neq 0(1\leqslant i\leqslant s)$ ，即
+
+\[
+a _ {i 1} \lambda^ {n - 1} + a _ {i 2} \lambda^ {n - 2} + \dots + a _ {i n} \cdot 1 \neq 0 (1 \leqslant i \leqslant s).
+\]
+
+令
+
+\[
+x _ {0} = \left(\lambda^ {n - 1}, \lambda^ {n - 2}, \dots , 1\right) ^ {\top},
+\]
+
+则 $x_0$ 不是方程(3.6.1)的解，故 $x_0 \notin V_i (1 \leqslant i \leqslant s)$ .
+
+另一证明 不妨设 $V_{1} \not\subset V_{2} \cup \cdots \cup V_{s}$ ，任取 $\alpha_{1} \in V_{1}$ 而不属于 $V_{2}, \cdots, V_{s}$ 。取 $F^{(s)}$ 中 $\alpha_{2} \notin V_{1}$ 。令 $L = \alpha_{1} + F\alpha_{2}$ 。我们只需证明直线 L 不能被覆盖。 $V_{1}$ 仅盖住 L 的一个向量 $\alpha_{1}$ ，事实上若 $\alpha_{1} + k\alpha_{2} \in V_{1}$ ，则 $k\alpha_{2} \in V_{1}$ ，从而 $k = 0$ 。 $V_{i} (i \neq 1)$ 最多仅能驻住 L 的一个向量。事实上若 $\alpha_{1} + k_{1}\alpha_{2} \in V_{i}$ ， $\alpha_{1} + k_{2}\alpha_{2} \in V_{i}$ ，则 $k_{3}\alpha_{1} + k_{1}k_{2}\alpha_{3}$ 和 $k_{1}\alpha_{2} + k_{1}k_{2}\alpha_{3}$ 属于 $V_{i}$ ，从而 $(k_{2} - k_{1})\alpha_{1} \in V_{i}$ ，即 $k_{2} = k_{1}$ 。故 $V_{1}, \cdots, V_{s}$ 最多驻住 L 中的 s 个向量，而 L 有无限多向量。
+
+例3.17 设 $A = (a_{ij})$ 为 $n$ 阶实系数方阵，且
+
+\[
+\left| a _ {i i} a _ {j j} \right| > \left(\sum_ {k \neq i} \left| a _ {i k} \right|\right) \left(\sum_ {l \neq j} \left| a _ {j l} \right|\right)
+\]
+
+对任意 $i, j (i \neq j)$ 成立，证明： $\operatorname{det} A \neq 0$
+
+证明 若 $\det A=0$ ，则 Ax=0 有非零解 $x=(x_{1},\cdots,x_{n})^{\mathrm{T}}\neq0$ 。不妨设
+
+\[
+\left| x _ {i} \right| \geqslant \left| x _ {j} \right| \geqslant \dots \geqslant \left| x _ {i} \right| \geqslant \dots ,
+\]
+
+则由 $\sum_{k}a_{ik}x_{k} = 0$ 知
+
+\[
+\begin{array}{r l} \left| a _ {i i} x _ {i} \right| ^ {*} & \left| a _ {j j} x _ {j} \right| = \left| \sum_ {k \neq i} a _ {i k} x _ {k} \right| ^ {*} \left| \sum_ {l \neq j} a _ {j l} x _ {l} \right| \\ & \leqslant \left(\left| x _ {j} \right| \sum_ {k \neq i} \left| a _ {i k} \right|\right) ^ {*} \cdot \left(\left| x _ {i} \right| \sum_ {l \neq j} \left| a _ {j l} \right|\right), \end{array}
+\]
+
+故当 $x_{j} \neq 0$ 时有
+
+\[
+\left| a _ {i i} a _ {j j} \right| \leqslant \left(\sum_ {k \neq i} \left| a _ {i k} \right|\right) \cdot \left(\sum_ {l \neq j} \left| a _ {j l} \right|\right),
+\]
+
+与题设矛盾. 当 $x_{j} = 0$ 时, 只有一个分量 $x_{i}$ 非 0 , 故 $A$ 的第 $i$ 列为 0 列, 与题设不等式矛盾.
+
+\section{结式与消去法}
+
+我们已经看到，线性方程组的求解理论基础是 Gauss 消元法。对高次方程组的求解，也要用消元法（或称为消去法），即结式理论。这种古典理论是许多理论和应用的基础，在机器证明等现代科技中也成为基础之一。
+
+先从域 $F$ 上单变元多项式（形式） $f(x)$ ， $g(x)$ 说起（这里设 $x$ 为不定元）。因 $F[x]$ 是唯一析因环，故 $f$ 与 $g$ 的最大公因子 $d(x)$ 与最小公倍 $M(x)$ 有关系
+
+\[
+M (x) d (x) = f (x) g (x).
+\]
+
+故
+
+\[
+M (x) = \frac {g (x)}{d (x)} f (x) = \frac {f (x)}{d (x)} g (x).
+\]
+
+引理3.4 域 $F$ 上两个非零多项式
+
+\[
+\begin{array}{l} f (x) = a _ {0} x ^ {n} + a _ {1} x ^ {n - 1} + \dots + a _ {n}, \\ g (x) = b _ {0} x ^ {m} + b _ {1} x ^ {m - 1} + \dots + b _ {m} \end{array}
+\]
+
+$(a_0, b_0$ 不全为0)不互素(即有非常数公因子)的充分必要条件为：存在不全为零的两多项式 $u(x), v(x) \in F[x]$ 使得
+
+\[
+u (x) f (x) = v (x) g (x),
+\]
+
+其中
+
+\[
+\deg u (x) <   m, \deg v (x) <   n.
+\]
+
+证明 必要性上面已证过. 现证充分性. 不妨设 $a_0 \neq 0$ , 因 $uf = vg$ 是 $f$ 与g 的公倍，故 $\deg M \leqslant \deg(vg) = \deg v + \deg g < n + \deg g = \deg(fg)$ ，即知 $\deg d(x) \geqslant 1$ .
+
+可把引理3.4改写，记
+
+\[
+\begin{array}{l} u (x) = u _ {0} x ^ {n - 1} + u _ {1} x ^ {n - 2} + \dots + u _ {m - 1}, \\ v (x) = v _ {0} x ^ {n - 1} + v _ {1} x ^ {n - 2} + \dots + v _ {n - 1} \end{array}
+\]
+
+(注意 $u_{0}, v_{0}$ 可以为 0)，记 $U = (u_{0}, \cdots, u_{m-1})$ ， $V = (v_{0}, \cdots, v_{n-1})$ ，
+
+\[
+A = \left[ \begin{array}{c c c c c c} a _ {0} & a _ {1} & \dots & a _ {n} & & \\ & a _ {0} & a _ {1} & \dots & a _ {n} & \\ & & \ddots & \ddots & & \ddots \\ & & & a _ {0} & a _ {1} & \dots & a _ {n} \end{array} \right] _ {m \times (m + n)}, B = \left[ \begin{array}{c c c c c} b _ {0} & \dots & b _ {m} & & \\ & \ddots & & \ddots & \\ & & b _ {0} & \dots & b _ {m} \end{array} \right] _ {n \times (m + n)}.
+\]
+
+把等式 $u(x)f(x) - v(x)g(x) = 0$ 的各项系数依次写出，即知此等式等价于
+
+\[
+U A - V B = 0,
+\]
+
+即 $(U, -V)\begin{bmatrix} A\\ B \end{bmatrix} = 0$ ，或
+
+\[
+\left[ \begin{array}{c} A \\ B \end{array} \right] ^ {\mathrm{T}} (U, - V) ^ {\mathrm{T}} = 0.
+\]
+
+这是以 $(U,-V)^{T}=(u_{0},\cdots,u_{m-1},-v_{0},\cdots,-v_{n-1})^{\mathrm T}$ 为未知列（向量），以 $\left[\begin{matrix}A\\B\end{matrix}\right]^{T}$ 为系数矩阵的线性方程组，有 $m+n$ 个未知量，由 $m+n$ 个方程组成。于是“存在不全为0的 $u(x),v(x)$ 使得 $u(x)f(x)=v(x)g(x)$ ”当且仅当此线性方程组有非零解，其充分必要条件是系数方阵行列式 $\det\left[\begin{matrix}A\\B\end{matrix}\right]=0.\det\left[\begin{matrix}A\\B\end{matrix}\right]$ 称为 $f(x)$ 与 $g(x)$ 的结式(resultant)。我们证明了下面的定理。
+
+定理3.13 域 $F$ 上两非零多项式 $f(x) = a_0x^a + \dots + a_n, g(x) = b_0x^m + \dots + b_m(a_0, b_0$ 不全为零)不互素(即有公因子 $d(x) \notin F$ )的充分必要条件为如下定义的结式为0：
+
+\[
+R (f, g) = \det {\left[ \begin{array}{l} {A} \\ {B} \end{array} \right]} = \det {\left[ \begin{array}{l l l l} {a _ {0}} & {\dots} & {a _ {n}} & \\ & {\ddots} & & {\ddots} \\ & & {a _ {0} \dots} & {a _ {n}} \\ {b _ {0}} & {\dots} & {b _ {m}} & \\ & {\ddots} & & {\ddots} \\ & & {b _ {0} \dots} & {b _ {m}} \end{array} \right]} \left\{ \begin{array}{l} {m \text {行}} \\ \\ {n \text {行}} \end{array} \right.
+\]
+
+注意结式 $R(f,g)$ 是 $f$ 和 $g$ 的系数 $a_0,\dots ,a_n$ 和 $b_{0},\dots ,b_{m}$ 的多项式．在证明定理3.13的过程中我们并没用到域 $F$ 中的除法（即 $F$ 中非零元素的可逆性），故定理3.13（和引理3.4）当 $F$ 不是域而是唯一析因整环时仍成立.
+
+当 $F \subset \mathbb{C}$ 时，我们可以在 $\mathbb{C}$ 中把 $f(x)$ 和 $g(x)$ 分解为一次因子之积：
+
+\[
+\begin{array}{l l} f (x) = a _ {0} (x - x _ {1}) \dots (x - x _ {n}), & a _ {0} b _ {0} \neq 0 \\ g (x) = b _ {0} (x - y _ {1}) \dots (x - y _ {m}), \end{array}
+\]
+
+(当 F 不属于 C 时, 可以证明也存在域 $C_{r} \supset F$ , 使 f, g 可在 $C_{r}$ 中完全分解为一次因子之积). 于是 $f(x)$ 的系数 $a_{i}$ 是 $x_{1}, \cdots, x_{n}$ 的初等对称函数 $\sigma_{i}$ 的 $(-1)^{i}a_{0}$ 倍, $g(x)$ 的系数 $b_{i}$ 是 $y_{1}, \cdots, y_{m}$ 的 i 次初等对称函数的 $(-1)^{i}b_{0}$ 倍. 在定义结式的行列式中把前 m 行中的 $a_{0}$ 和后 n 行的 $b_{0}$ 提出, 则
+
+\[
+R (f, g) = a _ {0} ^ {m} b _ {0} ^ {*} R \left(f _ {1}, g _ {1}\right),
+\]
+
+其中 $f_{1}=f(x)/a_{0}$ ， $g_{1}=g(x)/b_{0}$ 均为首一多项式。我们假定根 $x_{1},\cdots,x_{n},y_{1},\cdots,y_{m}$ 为不定元。 $R(f_{1},g_{1})$ 是这些不定元的多项式。由定理3.13知，当 $x_{1}=y_{1}$ （即f与g有公因子 $(x-x_{1})$ ）时，结式为0，故知结式含因子 $x_{1}-y_{1}$ ，同样可知也含因子 $x_{i}-y_{i}(i=1,\cdots,n,j=1,\cdots,m)$ ，故知
+
+\[
+R (f, g) = a _ {0} ^ {m} b _ {0} ^ {n} \prod_ {\substack {1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant m}} (x _ {i} - y _ {j}) \cdot h,
+\]
+
+其中 h 为 $x_{1}, \cdots, x_{n}, y_{1}, \cdots, y_{m}$ 的多项式.
+
+由 $g(x_{i}) = b_{0}\prod_{j = 1}^{m}(x_{i} - y_{j})$ ，又有
+
+\[
+R (f, g) = a _ {0} ^ {n} \prod_ {i = 1} ^ {n} g (x _ {i}) \cdot h.
+\]
+
+由于 $g(x_{i})=b_{0}x_{i}^{*}+b_{1}e_{i}^{n-1}+\cdots+b_{m}$ 是 $b_{0},\cdots,b_{m}$ (视为不定元)的一次齐次多项式，故 $\prod_{i=1}^{n}g(x_{i})$ 是 $b_{0},\cdots,b_{m}$ 的n次齐次多项式。由 $R(f,g)$ 的定义行列式显然可见 $R(f,g)$ 是 $b_{0},\cdots,b_{m}$ 的n次齐次多项式（恰后n行含 $b_{0},\cdots,b_{m}$ ），故知h不依赖于 $b_{0},\cdots,b_{m}$ ，亦即不依赖于 $y_{1},\cdots,y_{m}$ 。同理知h不依赖于 $x_{1},\cdots,x_{m}$ ，故h为常数。又显然 $a_{i}^{n}\prod_{i=1}^{n}g(x_{i})$ 所含的 $b_{i}$ 的最高次项为 $a_{i}^{n}b_{i}^{m}$ ，与 $R(f,g)$ 的相应项相同（主对角线），故知h=1，我们得到了下面的结论。
+
+定理 3.14 两个多项式 $f(x)=a_{0}(x-x_{1})\cdots(x-x_{n})$ ， $g(x)=b_{0}(x-y_{1})\cdots(x-y_{n})$ 的结式
+
+\[
+\begin{aligned} R(f,g) & = a_{0}^{m}b_{0}^{*}\prod_{\substack{1\leqslant i <   n\\ 1\leqslant j <   m}}(x_{i} - y_{j})\\ & = a_{0}^{m}\prod_{i = 1}^{n}g(x_{i})\\ & = (-1)^{mn}b_{0}^{*}\prod_{j = 1}^{m}f(y_{j}). \end{aligned}
+\]
+
+结式与判别式有很有趣的关系. 多项式 $f(x) = a_0(x - x_1) \cdots (x - x_n)$ 的判别式定义为
+
+\[
+\operatorname{disc} (f) = a _ {0} ^ {2 n - 2} \prod_ {1 \leqslant i <   j \leqslant n} \left(x _ {i} - x _ {j}\right) ^ {2}.
+\]
+
+因此 $f(x)$ 有重根当且仅当其判别式 $\operatorname{disc}(f) = 0$ 。但 $f(x)$ 有重根当且仅当 $f(x)$ 与微商 $f'(x)$ 不互素，也即当且仅当 $R(f, f') = 0$ 。事实上由 $R(f, f') = a_0^{n-1} \prod_{i=1}^{\infty} f'(x_i)$ 及
+
+\[
+f ^ {\prime} (x) = a _ {0} \sum_ {j = 1} ^ {n} \frac {(x - x _ {1}) \cdots (x - x _ {n})}{x - x _ {j}},
+\]
+
+故
+
+\[
+R (f, f ^ {\prime}) = a _ {0} ^ {2 n - 1} \prod_ {i = 1} ^ {n} \prod_ {\substack {j = 1 \\ j \neq i}} ^ {n} (x _ {i} - x _ {j}) = a _ {0} ^ {2 n - 1} \prod_ {i \neq j} (x _ {i} - x _ {j}) = \operatorname{disc} (f) a _ {0} (- 1) ^ {n (n - 1) / 2}.
+\]
+
+定理3.15 $f(x)\in F[x]$ 的判别式是 $F$ 中元素，且
+
+\[
+\operatorname{disc} (f) = R \left(f, f ^ {\prime}\right) / a _ {0} (- 1) ^ {n (n - 1) / 2}.
+\]
+
+结式可用来逐步消去未知元求解高次方程组. 首先注意当 $F = \mathbb{C}$ 时, $f(x), g(x) \in \mathbb{C}[X]$ 均可分解为一次因子之积, 故二者不互素当且仅当有公共根, 此时定理3.13可改述如下:
+
+系 对 $f(x), g(x) \in \mathbb{C}[X]$ ，方程组 $\left\{ \begin{array}{l} f(x) = 0, \\ g(x) = 0 \end{array} \right.$ 有复数解当且仅当结式 $R(f, g) = 0$ .
+
+这就把一元方程组是否有解归纳为一个常数 $R$ 是否为0.
+
+现设 $f(x,y), g(x,y) \in F[X,Y]$ 为二变元多项式，欲解方程
+
+\[
+\left\{ \begin{array}{l} f (x, y) = 0, \\ g (x, y) = 0. \end{array} \right.
+\]
+
+可以把 $f$ 和 $\pmb{g}$ 看作不定元 $\pmb{x}$ 的（以 $\pmb{y}$ 的多项式为系数的）多项式，即
+
+\[
+\left\{ \begin{array}{l} f (x, y) = a _ {0} (y) x ^ {*} + \dots + a _ {n} (y) \in F [ y ] [ x ], \\ g (x, y) = b _ {0} (y) x ^ {*} + \dots + b _ {n} (y) \in F [ y ] [ x ]. \end{array} \right.
+\]
+
+于是由定理3.13（注意当 $F$ 换为 $F[y]$ 时，定理3.13仍然正确，这是因为证明过程中只用到 $F$ 中的乘法运算及 $F[X]$ 是唯一析因环的性质，而未涉及 $F$ 中元素的逆），我们把 $f, g$ 视为 $x$ 的多项式求其结式
+
+\[
+R _ {s} (f, g) = \left| \begin{array}{c c c c} a _ {0} (y) \dots a _ {n} (y) & & \\ \ddots & \ddots & \\ & a _ {b} (y) \dots a _ {n} (y) & \\ b _ {0} (y) \dots b _ {m} (y) & & \\ \ddots & \ddots & \\ & b _ {0} (y) \dots b _ {m} (y) & \end{array} \right|.
+\]
+
+$R_x(f,g)$ 是 $y$ 的多项式。
+
+定理3.16 设 $f,g\in\mathbb C[y][x]$ 关于 $x$ 的固定次数均为正，首项系数分别为 $a_0(y),b_0(y)$。则 $R_x(f,g)(y_0)=0$ 当且仅当 $f(x,y_0),g(x,y_0)$ 有共同有限根，或 $a_0(y_0)=b_0(y_0)=0$。后者可能是无穷远公共根，须回代检验。
+
+为了解方程组 $\left\{ \begin{array}{l} f(x, y) = 0, \\ g(x, y) = 0, \end{array} \right.$ 可以先解单变元方程 $R_x(f, g) = 0$ ，求得解 $y_{0}$ 后，再代入原方程求出 $x_{0}$ .
+
+这种消元法始于 Euler，一般称为 Sylvester（西尔维斯特）消去法（elimination method）。
+
+多元消元可逐步使用结式，但所得条件一般仅为必要条件，可能出现伪解或恒零结式，须回代核验；退化情形可使用消元理想或 Gröbner 基。
+
+例3.18 求解 $\left\{ \begin{array}{l}x^{2} + y^{2} = 1,\\ x^{2} - y^{2} = 1. \end{array} \right.$
+
+\[
+R_x=\begin{vmatrix}1&0&y^2-1&0\\0&1&0&y^2-1\\1&0&-y^2-1&0\\0&1&0&-y^2-1\end{vmatrix}=4y^4,
+\]
+
+其中第二个等号由第1，3行Laplace展开得到．故 $y_0 = 0$ ，代入解得 $x_0 = \pm 1$ 故原方程有两解(1,0)，（-1,0).这与消元法所得结果完全一致.
+
+\section*{习题3}
+
+\paragraph{1.} 用 Gauss 消元法解下列方程组：
+
+(1)
+
+\[
+\left\{ \begin{array}{l} 2 x _ {1} + x _ {2} + x _ {3} = 2, \\ x _ {1} + 3 x _ {2} + x _ {3} = 5, \\ x _ {1} + x _ {2} + 5 x _ {3} = - 7, \\ 2 x _ {1} + 3 x _ {2} - 3 x _ {3} = 1 4; \end{array} \right.
+\]
+
+\[
+\left\{ \begin{array}{l} 6 x _ {1} + 6 x _ {2} + 5 x _ {3} + 1 8 x _ {4} + 2 0 x _ {5} = 1 4, \\ 1 0 x _ {1} + 9 x _ {2} + 7 x _ {3} + 2 4 x _ {4} + 3 0 x _ {5} = 1 8, \end{array} \right.
+\]
+
+(2)
+
+\[
+\left\{ \begin{array}{l} 1 2 x _ {1} + 1 2 x _ {2} + 1 3 x _ {3} + 2 7 x _ {4} + 3 5 x _ {5} = 3 2, \\ 8 x _ {1} + 6 x _ {2} + 6 x _ {3} + 1 5 x _ {4} + 2 0 x _ {5} = 1 6, \\ 4 x _ {1} + 5 x _ {2} + 4 x _ {3} + 1 5 x _ {4} + 1 5 x _ {5} = 1 1; \end{array} \right.
+\]
+
+(3)
+
+\[
+\left\{ \begin{array}{l} 2 x _ {1} + 7 x _ {2} + 3 x _ {3} + x _ {4} = 5, \\ x _ {1} + 3 x _ {2} + 5 x _ {3} - 2 x _ {4} = 3, \\ x _ {1} + 5 x _ {2} - 9 x _ {3} + 8 x _ {4} = 1, \\ 5 x _ {1} + 1 8 x _ {2} + 4 x _ {3} + 5 x _ {4} = 1 2; \end{array} \right.
+\]
+
+(4)
+
+\[
+\left\{ \begin{array}{l} 2 x _ {1} - x _ {2} + x _ {3} - x _ {4} = 3, \\ 4 x _ {1} - 2 x _ {2} - 2 x _ {3} + 3 x _ {4} = 2, \\ 2 x _ {1} - x _ {2} + 5 x _ {3} - 6 x _ {4} = 1, \\ 2 x _ {1} - x _ {2} - 3 x _ {3} + 4 x _ {4} = 5. \end{array} \right.
+\]
+
+\paragraph{2.} $a, b$ 取什么值时，方程组
+
+\[
+\left\{ \begin{array}{l} 3 x _ {1} + 2 x _ {2} + x _ {3} + x _ {4} - 3 x _ {5} = a, \\ 5 x _ {1} + 4 x _ {2} + 3 x _ {3} + 3 x _ {4} - x _ {5} = b, \\ x _ {1} + x _ {2} + x _ {3} + x _ {4} + x _ {5} = 1, \\ x _ {2} + 2 x _ {3} + 2 x _ {4} + 6 x _ {5} = 3 \end{array} \right.
+\]
+
+有解，并求出它的解.
+
+\paragraph{3.} 对下列各矩阵，求 $\lambda$ 的值，使矩阵秩最小.
+
+(1)
+
+\[
+\left[ \begin{array}{c c c c} 3 & 1 & 1 & 4 \\ \lambda & 4 & 1 0 & 1 \\ 1 & 7 & 1 7 & 3 \\ 2 & 2 & 4 & 3 \end{array} \right];
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{c c c c} 1 & \lambda & - 1 & 2 \\ 2 & - 1 & \lambda & 5 \\ 1 & 1 0 & - 6 & 1 \end{array} \right].
+\]
+
+\paragraph{4.} 证明：如果 $m \times n$ 矩阵的秩为 $r$ ，则它的任何 $s$ 行组成一个秩不小于 $r + s - m$ 的矩阵.
+
+\paragraph{5.} 用行的初等变换把下列矩阵化为既约阶梯形并求矩阵的秩：
+
+(1)
+
+\[
+\left[ \begin{array}{c c c c} 2 5 & 3 1 & 1 7 & 4 3 \\ 7 5 & 9 4 & 5 3 & 1 3 2 \\ 7 5 & 9 4 & 5 4 & 1 3 4 \\ 2 5 & 3 2 & 2 0 & 4 8 \end{array} \right];
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{c c c c c} 2 4 & 1 9 & 3 6 & 7 2 & - 3 8 \\ 2 5 & 2 1 & 3 7 & 7 5 & - 4 2 \\ 7 3 & 5 9 & 9 8 & 2 1 9 & - 1 1 8 \\ 4 7 & 3 6 & 7 1 & 1 4 1 & - 7 2 \end{array} \right];
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c c c} 1 & 0 & 1 & 0 \\ 3 & 1 & 2 & 1 \\ 1 & 2 & - 1 & 2 \\ - 1 & 0 & - 1 & 0 \\ 0 & - 1 & 1 & - 1 \end{array} \right].
+\]
+
+\paragraph{6.} 举出一个无解的线性方程组的例子，并化为阶梯形(要求3个变元以上).
+
+\paragraph{7.} 研究下列方程组的相容性并求其通解和一个特解.
+
+(1)
+
+\[
+\left\{ \begin{array}{l} 3 x _ {1} + 4 x _ {2} + x _ {3} + 2 x _ {4} = 3, \\ 6 x _ {1} + 8 x _ {2} + 2 x _ {3} + 5 x _ {4} = 7, \\ 9 x _ {1} + 1 2 x _ {2} + 3 x _ {3} + 1 0 x _ {4} = 1 3; \end{array} \right.
+\]
+
+(2)
+
+\[
+\left\{ \begin{array}{l} 3 x _ {1} - 5 x _ {2} + 2 x _ {3} + 4 x _ {4} = 2, \\ 7 x _ {1} - 4 x _ {2} + x _ {3} + 3 x _ {4} = 5, \\ 5 x _ {1} + 7 x _ {2} - 4 x _ {3} - 6 x _ {4} = 3; \end{array} \right.
+\]
+
+(3)
+
+\[
+\left\{ \begin{array}{l} 2 x _ {1} + 5 x _ {2} - 8 x _ {3} = 8, \\ 4 x _ {1} + 3 x _ {2} - 9 x _ {3} = 9, \\ 2 x _ {1} + 3 x _ {2} - 5 x _ {3} = 7, \\ x _ {1} + 8 x _ {2} - 7 x _ {3} = 1 2. \end{array} \right.
+\]
+
+\paragraph{8.} 求线性方程组 $\left\{\begin{aligned}&2x_{1}-x_{2}+3x_{3}+4x_{4}=5,\\ &4x_{1}-2x_{2}+5x_{3}+6x_{4}=7,\\ &6x_{1}-3x_{2}+7x_{3}+8x_{4}=9,\\ &\lambda x_{1}-4x_{2}+9x_{3}+10x_{4}=11\end{aligned}\right.$ 依赖于参数 $\lambda$ 的通解.
+
+\paragraph{9.} 设 A 为实矩阵，试证： $\mathbf{r}(A^{\top}A)=\mathbf{r}(A)$ .
+
+\paragraph{10.} 举出矩阵 A, B 的例子，分别使
+
+(1) $r(AB) < \min\{r(A), r(B)\}$ ;
+
+(2) $r(AB) = \min\left\{r(A), r(B)\right\}$ .
+
+\paragraph{11.} 判断下列行向量组是否线性相关.
+
+(1) (1,2,3), (4,8,12), (3,0,1), (4,5,8);
+
+(2) $(1,2,3,4,5,6)$ , $(1,0,1,0,1,0)$ , $(-1,1,1,-1,1,1)$ , $(-2,3,2,3,4,7)$ ;
+
+(3) $(1,2,3,4)$ , $(1,0,1,0)$ , $(-1,1,1,-1)$ , $(-2,3,2,3)$ ;
+
+(4) $(1,0,0,2,3,1)$ , $(0,1,0,4,6,2)$ , $(0,0,1,-2,-3,-1)$ ;
+
+(5) $(2,-3,1)$ , $(3,-1,5)$ , $(1,-4,3)$ ;
+
+(6) $(4,-5,2,6)$ , $(2,-2,1,3)$ , $(6,-3,3,9)$ , $(4,-1,5,6)$ ;
+
+(7) (1,0,0,2,5), (0,1,0,3,4), (0,0,1,4,7), (2,-3,4,11,12).
+
+\paragraph{12.} 对上题中每组向量，求出一个极大线性无关组.
+
+\paragraph{13.} 求满足下列等式的行向量 x:
+
+(1) $\alpha_{1} + 2\alpha_{2} + 3\alpha_{3} + 4x = 0$ ，其中 $\alpha_{1} = (5, -8, -1, 2)$ ， $\alpha_{2} = (2, -1, 4, -3)$ ， $\alpha_{3} = (-3, 2, -5, 4)$ ；
+
+(2) $3(\alpha_{1} - x) + 2(\alpha_{2} + x) = 5(\alpha_{3} + x)$ ，其中 $\alpha_{1} = (2,5,1,3)$ ， $\alpha_{2} = (10,1,5,10)$ ， $\alpha_{3} = (4,1,-1,1)$ .
+
+\paragraph{14.} 证明向量组 S 的极大线性无关组可这样选取：先任取非零向量 $\alpha_{1} \in S$ ; 次取 $\alpha_{2}$ , 使之非 $\alpha_{1}$ 的线性组合；再取 $\alpha_{3}$ , 使之非 $\alpha_{1}, \alpha_{2}$ 的线性组合；如此下去，直到取得了 $\alpha_{1}, \alpha_{2}, \cdots, \alpha_{s}$ ，而不再能取得 $\alpha_{s+1}$ 非 $\alpha_{1}, \cdots, \alpha_{s}$ 的线性组合。则 $\alpha_{1}, \cdots, \alpha_{s}$ 即为 S 的极大线性无关组。
+
+\paragraph{15.} 设有 s 个行向量 $\alpha_{i}=(a_{i1},\cdots,a_{i\alpha})(1\leqslant i\leqslant s,s\leqslant n)$ ，其分量满足 $\left|a_{ij}\right|>\sum_{\substack{s=1\\ i\neq j}}^{s}\left|a_{ij}\right|\quad(1\leqslant j\leqslant s)$ ,
+
+证明这 $s$ 个向量线性无关.
+
+\paragraph{16.} 证明：若向量组 $\alpha_{1}, \cdots, \alpha_{k}$ 线性无关，而 $\alpha_{1}, \cdots, \alpha_{k}, \alpha_{k+1}$ 线性相关，则 $\alpha_{k+1}$ 可由 $\alpha_{1}, \cdots, \alpha_{k}$ 线性表出.
+
+\paragraph{17.} 证明：如果在有序线性无关向量组 $\alpha_{1}, \alpha_{2}, \dots, \alpha_{k}$ 的前面再添写一个向量 $\beta$ ，则在所得到的向量组中，能用其前面向量线性表示的向量不多于一个。
+
+\paragraph{18.} 证明：如果3个向量 $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 线性相关，且向量 $\alpha_{3}$ 不能用向量 $\alpha_{1}$ 和 $\alpha_{2}$ 线性表示，则向量 $\alpha_{1}$ 和 $\alpha_{2}$ 仅差一数值因子.
+
+\paragraph{19.} 证明：若向量 $a, b, c$ 线性无关，则向量 $a + b, b + c, c + a$ 也线性无关.
+
+\paragraph{20.} 若向量组 $\alpha_{1}, \cdots, \alpha_{r}$ 的秩为 r，证明其中任意 r 个线性无关向量都构成它的一个极大无关组.
+
+\paragraph{21.} 对第 1 题中每个线性方程组的增广矩阵，求出其列向量组的两个极大无关组，再求出其行向量组的一个极大无关组.
+
+\paragraph{22.} 证明：矩阵的非零子式所在的行向量组和列向量组均是线性无关的.
+
+\paragraph{23.} 第 22 题的逆命题是否成立，即位于线性无关行向量组及线性无关列向量组交叉处的子式是否一定非零？证明之.
+
+\paragraph{24.} 设法运用“矩阵的行秩、列秩、秩三者相等”这一事实，尽量清楚地解释线性方程组解的理论.
+
+\paragraph{25.} 写出通过点 $(1,1,1)$ , $(1,1,-1)$ , $(1,-1,1)$ , $(-1,0,0)$ 的球面方程, 并求其中心和半径.
+
+\paragraph{26.} 写出通过5点 $M_{1}(0,1)$ , $M_{2}(2,0)$ , $M_{3}(-2,0)$ , $M_{4}(1,-1)$ , $M_{5}(-1,-1)$ 的二次曲线的方程并确定其位置和大小范围.
+
+\paragraph{27.} 怎样的线性方程组，给出空间中3个没有公共点但两两相交的平面？
+
+\paragraph{28.} 给以下事实以几何解释：在3个未知量4个方程的某一线性方程组中，任意3个方程未知量的系数所组成的矩阵的秩，以及增广矩阵的秩都等于3.
+
+\paragraph{29.} 求4个平面
+
+\[
+\begin{array}{l} a _ {1} x + b _ {1} y + c _ {1} z + d _ {1} = 0, \\ a _ {2} x + b _ {2} y + c _ {2} z + d _ {2} = 0, \\ a _ {3} x + b _ {3} y + c _ {3} z + d _ {3} = 0, \\ a _ {4} x + b _ {4} y + c _ {4} z + d _ {4} = 0 \end{array}
+\]
+
+共点的充分必要条件.
+
+\paragraph{30.} 在 $\mathbb{R}^2$ 和 $\mathbb{R}^3$ 中画出下列方程组的解子空间或解陪集.
+
+(1) $\left\{ \begin{array}{l} x - 2y = 0, \\ -3x + 6y = 0; \end{array} \right.$ (2) $\left\{ \begin{array}{l} 2x - 3y = 1, \\ -6x + 9y = -3; \end{array} \right.$ (3) $\left\{ \begin{array}{l} x - y + 2z = 0, \\ 4x + y - 5z = 0, \\ 3x + 2y - 7z = 0; \end{array} \right.$ (4) $\left\{ \begin{array}{l} 2x - y - 2z = 1, \\ -6x + 3y + 6z = -3, \\ -8x + 4y + 8z = -4. \end{array} \right.$
+
+\paragraph{31.} 设 $\alpha_{1} = (1,1,0)$ , $\alpha_{2} = (2,1,2)$ , $\alpha_{3} = (3,2,2)$ .
+
+(1) 求出并画出 $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 在 $R^{3}$ 中生成的子空间 W;
+
+(2) 求出并画出陪集 $x_{0} + W$ ，其中 $x_{0} = (2,1,0)$ .
+
+\paragraph{32.} 设
+
+\[
+A = \left[ \begin{array}{r r r r} 3 & - 6 & 2 & - 1 \\ - 2 & 4 & 1 & 3 \\ 0 & 0 & 1 & 1 \\ 1 & - 2 & 1 & 0 \end{array} \right].
+\]
+
+对于什么样的 $b = (b_{1}, b_{2}, b_{3}, b_{4})^{\mathrm{T}}$ ， $Ax = b$ 有解？
+
+\paragraph{33.} 已知线性方程组
+
+\[
+\left[ \begin{array}{c c c} 1 & 2 & 1 \\ 2 & 3 & \lambda + 2 \\ 1 & \lambda & - 2 \end{array} \right] \quad \left[ \begin{array}{c} x _ {1} \\ x _ {2} \\ x _ {3} \end{array} \right] = \left[ \begin{array}{c} 1 \\ 3 \\ 0 \end{array} \right].
+\]
+
+(1) 试求：当 $\lambda$ 为何值时，方程组无解？
+
+(2) 若方程组有唯一解，则 $\lambda$ 值如何？
+
+\paragraph{34.} 设 $A = \begin{bmatrix} 1 & 2 & -2 \\ 4 & t & 3 \\ 3 & -1 & 1 \end{bmatrix}$ , $B$ 为三阶非零矩阵，且 $AB = 0$ ，则 $t$ 值如何？
+
+\paragraph{35.} 已知 $\alpha_{1} = (0,1,0)^{\mathrm{T}}$ , $\alpha_{2} = (-3,2,2)^{\mathrm{T}}$ 是线性方程组
+
+\[
+\left\{ \begin{array}{l} x _ {1} - x _ {2} + 2 x _ {3} = - 1, \\ 3 x _ {1} + x _ {2} + 4 x _ {3} = 1, \\ a x _ {1} + b x _ {2} + c x _ {3} = d \end{array} \right.
+\]
+
+的两个解，求此方程组的全部解.
+
+\paragraph{36.} 试证明： $\mathrm{r}(AB) = \mathrm{r}(B)$ 当且仅当方程组 $ABx = 0$ 的解均为 $Bx = 0$ 的解.
+
+\paragraph{37.} 设 $\mathbf{r}(AB) = \mathbf{r}(B)$ ，试证明对任意可乘的矩阵 $C$ ，均有 $\mathbf{r}(ABC) = \mathbf{r}(BC)$ .
+
+\paragraph{38.} 试证明：若有正整数 k 使 $r(A^{k}) = r(A^{k+1})$ ，则 $r(A^{k}) = r(A^{k+j}) (j = 1, 2, 3, \cdots)$ .
+
+\paragraph{39.} 设矩阵 $A_{n \times r}$ 的列向量空间是某齐次线性方程组的解子空间。试证明： $C_{n \times r}$ 的列向量空间也为该方程组的解子空间的充分必要条件为 $C = AB$ （ $B$ 为某 $r$ 阶可逆方阵，其中 $r = r(A) = r(C)$ ）。
+
+\paragraph{40.} 设向量组 $\left|\beta_{1},\cdots,\beta_{m}\right|$ 线性无关且可由向量组 $\left|\alpha_{1},\cdots,\alpha_{n}\right|$ 线性表出，则存在 $\alpha_{k}(1\leqslant k\leqslant n)$ 使 $\left|\alpha_{k},\beta_{2},\cdots,\beta_{m}\right|$ 线性无关.
+
+\paragraph{41.} 试证明斜对称方阵的秩是偶数(斜对称方阵是指满足 $A^{T}=-A$ 的方阵，又称反对称方阵).
+
+\paragraph{42.} 求证对两个二次多项式的结式 $R$ ，有
+
+\[
+4 R = \left(2 a _ {0} b _ {2} - a _ {1} b _ {1} + 2 a _ {2} b _ {0}\right) ^ {2} - \left(4 a _ {0} a _ {2} - a _ {1} ^ {2}\right) \left(4 b _ {0} b _ {2} - b _ {1} ^ {2}\right).
+\]
+
+\paragraph{43.} 若 $y_{1}, \cdots, y_{n-1}$ 是 $f(x)$ 的微商 $f'(x)$ 的零点，则
+
+\[
+\operatorname{disc} (f) = (- 1) ^ {n (n - 1) / 2} n ^ {*} a _ {0} ^ {*} \prod_ {k} f (y _ {k})
+\]
+
+\paragraph{44.} (1) 求 $f(x) = x^n + ax + b$ 的判别式；
+
+(2) 求 $f(x)=x^{n}+ax^{k}+b$ 的判别式.
+
+\paragraph{45.} 求结式：
+
+(1) $x^{*}+x+1$ 与 $x^{2}-3x+2$ ;
+
+(2) $x^{n}+1$ 与 $(x-1)^{n}$ ;
+
+(3) $x^{n}-1$ 与 $x^{m}-1$ .
+
+\paragraph{46.} 解下列方程组：
+
+(1) $\left\{ \begin{array}{l} x^3 + y^3 = 7(x + y), \\ x^2 + y^2 = 13; \end{array} \right.$
+
+\[
+\left\{ \begin{array}{l} - a y + x (1 - x ^ {2} - y ^ {2}) = 0, \\ a x + y (1 - x ^ {2} - y ^ {2}) = a; \end{array} \right. \tag {2}
+\]
+
+\[
+\left\{ \begin{array}{l} x ^ {3} - y ^ {3} - z ^ {3} = 3 x y z, \\ x ^ {2} = 2 \left(y ^ {2} + z ^ {2}\right) \end{array} \right. \tag {3}
+\]
+
+(仅求正整数解).
+
+\paragraph{47.} 试判定以下方程组无有理数解：
+
+\[
+\left\{ \begin{array}{l} y ^ {2} + 2 x ^ {2} y - 1 = 0, \\ 6 x ^ {2} - y ^ {2} - 3 y = 0. \end{array} \right.
+\]
+
+\paragraph{48.} 试计算下列多项式 $f(x)$ 的判别式：
+
+(1) $f(x) = x^{x} + a$ ;
+
+(2) $f(x) = \frac{x^* - 1}{x - 1}$ ;
+
+(3) $f(x) = x^{n} + ax^{n-1} + ax^{n-2} + \cdots + a.$
+
+\chapter{矩阵的运算与相抵}
+
+\section{矩阵的运算}
+
+Matrix(矩阵)这个名词在1848年由J.J.Sylvester首次引入，这是拉丁文，意思是原初之物，数学元素表。矩阵的乘积运算在1855年由Cayley定义，这由考虑为线性变换的连续(复合)作用而得；他还于1858年得出著名的Cayley-Hamilton(凯莱-哈密顿)定理。
+
+设 $F$ 为域， $M_{m \times n}(F)$ 为 $F$ 上（即元素取自 $F$ ）的 $m \times n$ 矩阵全体。两个 $m \times n$ 矩阵 $A = (a_{ij})$ ， $B = (b_{ij})$ 的加法，定义为
+
+\[
+A + B = \left(a _ {i j} + b _ {i j}\right).
+\]
+
+$M_{n\times n}(F)$ 对此加法成Abel群， $A = (a_{ij})$ 的负元为 $-A = (-a_{ij})$ ，加法恒元（单位元）为零矩阵0.域 $F$ 中元素 $\lambda$ 与矩阵 $A = (a_{ij})$ 的乘法(数乘)定义为
+
+\[
+\lambda A = \left(\lambda a _ {i j}\right),
+\]
+
+数乘对于矩阵加法及 $F$ 中的加法和乘法是“和谐的”，即对任意 $\lambda_1, \lambda_2, \lambda \in F$ 及 $A, B \in M_{\max}(F)$ 有
+
+\[
+\begin{array}{c} \lambda (A + B) = \lambda A + \lambda B, \\ (\lambda_ {1} + \lambda_ {2}) A = \lambda_ {1} A + \lambda_ {2} A, \\ (\lambda_ {1} \lambda_ {2}) A = \lambda_ {1} (\lambda_ {2} A), \\ 1 A = A. \end{array}
+\]
+
+容易看出， $M_{\max}(F)$ 对加法与数乘像行向量空间一样满足那10条规律（见第3章3.3节），因而对加法和数乘来说， $M_{\max}(F)$ 与 $F^{\max}$ 只是写法不同，也是向量空间.
+
+乘法是矩阵的很重要的运算，我们回忆， $A = (a_{ij})\in M_{n\times i}(F)$ 与 $B = (b_{ij})$ $\in M_{i\times n}(F)$ 的积 $C = (c_{ij})\in M_{n\times n}(F)$ 由下式定义：
+
+\[
+c _ {i j} = \sum_ {k = 1} ^ {i} a _ {i k} b _ {k j} (1 \leqslant i \leqslant m, 1 \leqslant j \leqslant n).
+\]
+
+注意矩阵乘法一般不能交换，有零因子（即当 $A \neq 0, B \neq 0$ 时可能 $AB = 0$ ），无消去律(即 AB = AC 并不意味着 B = C). 我们已经知道矩阵乘法满足结合律，对加法的分配律，并且与数乘可交换(见第 2 章 2.5 节).
+
+定理4.1 域 $F$ 上 $n$ 阶方阵全体 $M_{n}(F)$ 对方阵加法和乘法是一个环（称为 $n$ 阶全方阵环）.
+
+证明 $M_{\mathrm{a}}(F)$ 对加法为Abel群，对乘法封闭，有结合律、分配律，故构成环.
+
+*注记1 $M_{n}(F)$ 是非交换环(当 $n > 1$ ).最简单的例子有
+
+\[
+\left[ \begin{array}{c c} 0 & 0 \\ 1 & 0 \end{array} \right] \left[ \begin{array}{c c} 1 & 0 \\ 0 & 0 \end{array} \right] = \left[ \begin{array}{c c} 0 & 0 \\ 1 & 0 \end{array} \right] \neq \left[ \begin{array}{c c} 0 & 0 \\ 0 & 0 \end{array} \right] = \left[ \begin{array}{c c} 1 & 0 \\ 0 & 0 \end{array} \right] \left[ \begin{array}{c c} 0 & 0 \\ 1 & 0 \end{array} \right].
+\]
+
+它也是有零因子环，不满足消去律的环，但它有单位元 $I_{n}$
+
+$M_{n}(F)$ 除了是环之外，还是 $F$ 上的向量空间，且数乘与乘法之间有关系
+
+\[
+\lambda (A B) = (\lambda A) B = A (\lambda B)
+\]
+
+$(\lambda \in F, A, B \in M_{*}(F))$ ，因此 $M_{*}(F)$ 被称为域 $F$ 上的 $n$ 阶全方阵代数.
+
+方阵
+
+\[
+\lambda I = \left[ \begin{array}{c c c} \lambda & & \\ & \ddots & \\ & & \lambda \end{array} \right] (\lambda \in F)
+\]
+
+常称为纯量(或数量)方阵. 数乘可通过纯量方阵乘法实现:
+
+\[
+\lambda A = (\lambda I) A = A (\lambda I).
+\]
+
+由此我们也可以定义“在右面的数乘”：
+
+\[
+A \lambda = A (\lambda I) = (\lambda I) A = \lambda A,
+\]
+
+因此有 $A(\lambda B) = (A\lambda)B = (\lambda A)B = \lambda (AB)$ （这里 $A,B\in M_{*}(F),\lambda \in F$ ）.
+
+矩阵的另一重要运算是转置，设 $A = (a_{ij}) \in M_{\max}(F)$ ， $b_{ij} = a_{j}$ ，则 $A$ 的转置为
+
+\[
+A ^ {\top} = A ^ {\prime} = \left(b _ {i j}\right) \in M _ {n \times m} (F).
+\]
+
+转置有性质 $(AB)^{\mathrm{T}} = B^{\mathrm{T}}A^{\mathrm{T}}, (A^{-1})^{\mathrm{T}} = (A^{\mathrm{T}})^{-1}, (A + B)^{\mathrm{T}} = A^{\mathrm{T}} + B^{\mathrm{T}}, (\lambda A)^{\mathrm{T}} = \lambda A^{\mathrm{T}}$ 等.
+
+n 阶方阵 $A=(a_{ij})$ 的（主）对角线上元素是指 $a_{11},\cdots,a_{mn}$ 。若 A 的主对角线以外的元素均为 0，则称 A 为对角方阵，此时 A 也写为
+
+\[
+\operatorname{diag} \left(a _ {1 1}, a _ {2 2}, \dots , a _ {m}\right).
+\]
+
+方阵环 $M_{n}(F)$ 到 $F$ 上有函数 $\operatorname{det}(\text{行列式})$ ，这是积性函数（即 $\operatorname{det}(AB) = \operatorname{det}A \cdot \operatorname{det}B$ ）。 $M_{n}(F)$ 到 $F$ 上还有一个重要的加性函数，即如下定义的迹。
+
+定义4.1 方阵 $A = (a_{q}) \in M_{n}(F)$ 的迹（trace）即为其主对角线上元素的和：
+
+\[
+\operatorname{tr} (A) = a _ {1 1} + a _ {2 2} + \dots + a _ {n n}.
+\]
+
+定理4.2 设 $A, B \in M_{*}(F), \lambda \in F$ ，则
+
+(1) $\operatorname{tr}(A + B) = \operatorname{tr}(A) + \operatorname{tr}(B)$ , $\operatorname{tr}(\lambda A) = \lambda \operatorname{tr}(A)$ , $\operatorname{tr}(A^{\top}) = \operatorname{tr}(A)$ ;
+
+(2) $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ (对 $A_{m\times s}, B_{s\times m}$ 也成立);
+
+(3) $\operatorname{tr}(A\overline{A}^{\mathrm{T}}) = 0$ 当且仅当 $A = 0$ （这里设 $F = C$ ， $\overline{a}$ 是 $a$ 的复共轭， $(a_{ij}) = (\overline{a}_{ij}))$
+
+证明 (1) 显然.
+
+(2) 设 $A = (a_{ij})$ ， $B = (b_{ij})$ ，则
+
+\[
+\operatorname{tr} (A B) = \sum_ {i} \left(\sum_ {k} a _ {i k} b _ {i i}\right) = \sum_ {k} \left(\sum_ {i} b _ {k i} a _ {i k}\right) = \operatorname{tr} (B A).
+\]
+
+(3)
+
+\[
+\operatorname{tr} \left(A \overline {{A}} ^ {\mathrm{T}}\right) = \sum_ {i} \left(\sum_ {k} a _ {i k} \bar {a} _ {i k}\right) = \sum_ {i} \sum_ {k} \left| a _ {i k} \right| ^ {2},
+\]
+
+其中 $\left|a_{ik}\right|^{2}$ 为复数 $a_{ik}$ 的模(长度)平方，非负，故得定理.
+
+注记2 以上讨论的矩阵 $A = (a_{ij}) \in M_{\max}(F)$ 的系数 $a_{ij}$ 均属于一个域 $F$ 。也可以讨论系数 $a_{ij}$ 属于某一个环 $R$ （或其他代数系统）的矩阵，例如，整数系数矩阵（系数为整数）或多项式系数矩阵。环上的矩阵的加法、数乘、乘法等运算可与城上矩阵同样定义并有类似性质，但有些性质不完全相同，因为环中元素不一定可逆，乘法也不一定可交换。
+
+\section{矩阵的分块运算}
+
+设 $A = (a_{ij})$ 为 $m \times n$ 矩阵，设想在 $A$ 的某些行间和列间插入若干直线，把 $A$ 分割为许多子矩阵，例如
+
+\[
+A = \left[ \begin{array}{c c c c c} 1 & 2 & 3 & 4 & 5 \\ 6 & 7 & 8 & 9 & 0 \\ \hline a & b & c & d & e \\ 0 & 0 & 1 & 1 & 2 \end{array} \right].
+\]
+
+这些分割出的子矩阵都由相邻行、列的元素构成，称为 $A$ 的块（block），这样对 $A$ 的分割称为对 $A$ 分块。分别把这些块用符号表示，就可把 $A$ 表为由块构成的矩阵，称为分块矩阵。例如上例中，
+
+\[
+A = \left[ \begin{array}{c c c} A _ {1 1} & A _ {1 2} & A _ {1 3} \\ A _ {2 1} & A _ {2 2} & A _ {2 3} \end{array} \right] = (A _ {i j}) (1 \leqslant i \leqslant 2, 1 \leqslant j \leqslant 3),
+\]
+
+其中 $A_{11} = \begin{bmatrix} 1 & 2 \\ 6 & 7 \end{bmatrix}, A_{12} = \begin{bmatrix} 3 \\ 8 \end{bmatrix}, A_{13} = \begin{bmatrix} 4 & 5 \\ 9 & 0 \end{bmatrix}, A_{21} = \begin{bmatrix} a & b \\ 0 & 0 \end{bmatrix}, A_{22} = \begin{bmatrix} c \\ 1 \end{bmatrix}, A_{23} = \begin{bmatrix} d & e \\ 1 & 2 \end{bmatrix}$ .
+
+若把 A 的行分割为 p 组（即插入 p-1 条直线），每组行数依次为 $m_{1}, m_{2}, \cdots, m_{p}$ ，而列分割为 q 组，每组列数依次为 $n_{1}, \cdots, n_{q}$ ，则 A 被分割为 pq 块。这些块排成 p 行（称为块行）及 q 个块列，位于第 i 块行及第 j 块列的块 $A_{ij}$ 是 $m_{i} \times n_{j}$ 矩阵。
+
+下列定理说明，在作矩阵乘法时，对矩阵的块可以像对矩阵的元素一样对待（不过要注意这些块的乘法不可交换， $A_{ak}B_{ks}\neq B_{ks}A_{ak}$ ）.
+
+定理4.3 设 $A = (a_{ij})$ ， $B = (b_{ij})$ 分别为 $m \times s$ 和 $s \times n$ 矩阵，把 $A$ 和 $B$ 分块为 $A = (A_{ss})$ ， $B = (B_{ss})$ ，且 $A$ 的列与 $B$ 的行分割方式相同（即分组数相同，各组成员数依次相同） $(1 \leqslant u \leqslant p, 1 \leqslant v \leqslant q, 1 \leqslant w \leqslant q, 1 \leqslant x \leqslant r)$ ，则 $A$ ， $B$ 的积 $C = (C_{ss})$ ，其中
+
+\[
+C _ {u u} = \sum_ {k = 1} ^ {4} A _ {u k} B _ {k u} (1 \leqslant u \leqslant p, 1 \leqslant x \leqslant r),
+\]
+
+例如把矩阵 $B$ 如下分块
+
+\[
+B = \left[ \begin{array}{c c c c} a & 0 & 7 & 1 \\ b & 1 & 7 & 2 \\ \hline c & 3 & 8 & 3 \\ \hline d & 2 & 8 & 4 \\ e & 1 & 8 & 5 \end{array} \right] = \left[ \begin{array}{c c c} B _ {1 1} & B _ {1 2} & B _ {1 3} \\ B _ {2 1} & B _ {2 2} & B _ {2 3} \\ B _ {3 1} & B _ {3 2} & B _ {3 3} \end{array} \right].
+\]
+
+注意 $B$ 的行与上述例中 $A$ 的列有相同的分割方式，那么按定理4.3，则有
+
+\[
+A B = \left[ \begin{array}{c c c} C _ {1 1} & C _ {1 2} & C _ {1 3} \\ C _ {2 1} & C _ {2 2} & C _ {2 3} \end{array} \right],
+\]
+
+其中
+
+\[
+\begin{array}{c} C _ {1 1} = A _ {1 1} B _ {1 1} + A _ {1 2} B _ {2 1} + A _ {1 3} B _ {3 1}, \\ \dots \dots \\ C _ {2 3} = A _ {2 1} B _ {1 3} + A _ {2 2} B _ {2 3} + A _ {2 3} B _ {3 3}. \end{array}
+\]
+
+例如 $C = (c_{ij})$ 的(3,4)位置元素 $c_{34}$ ，按矩阵乘法有
+
+\[
+\begin{array}{r l} c _ {3 4} & = a _ {3 1} b _ {1 4} + a _ {3 2} b _ {2 4} + a _ {3 3} b _ {3 4} + a _ {3 4} b _ {4 4} + a _ {3 5} b _ {5 4} \\ & = (1 a + 2 b) + 3 c + (4 d + 5 e). \end{array}
+\]
+
+而 $c_{34}$ 是 $C_{23}$ 的(1,2)位元素， $C_{23}$ 的三项 $A_{21}B_{13}, A_{22}B_{23}, A_{23}B_{33}$ 的(1,2)位置元素恰为 $1a + 2b, 3c, 4d + 5e$ .
+
+定理 4.3 的证明 设 $A_{ak}$ 的列数 = $B_{kz}$ 的行数 = $s_{k}$ ( $k = 1, \cdots, q$ ). 记 $C = (c_{ij})$ ，则按矩阵乘法知
+
+\[
+c _ {i j} = \sum_ {k = 1} ^ {s} a _ {i k} b _ {h j} = \sum_ {k = 1} ^ {q} \sum_ {k = s _ {1} + \dots + s _ {k - 1} + 1} ^ {s _ {1} + \dots + s _ {k}} a _ {i k} b _ {h j}.
+\]
+
+设 $C$ 的 $(i,j)$ 位置处于 $C_{\mathrm{ss}}$ 的 $(i_0,j_0)$ 位置，由于
+
+\[
+C _ {a a} = \sum_ {k = 1} ^ {q} A _ {a k} B _ {k},
+\]
+
+可知 $C_{\mathrm{ss}}$ 的 $(i_{0}, j_{0})$ 位元素为 $A_{\mathrm{ak}} B_{\mathrm{kz}}$ 的 $(i_{0}, j_{0})$ 元素之和 $(k = 1, \cdots, q)$ ，而 $A_{\mathrm{ak}} B_{\mathrm{kz}}$ 的 $(i_{0}, j_{0})$ 位元素恰为
+
+\[
+\sum_ {k = s _ {1} + \dots + s _ {k - 1} + 1} ^ {s _ {1} + \dots + s _ {k}} a _ {i k} b _ {k j}.
+\]
+
+这就证明了定理4.3.
+
+例 4.1 把 A 按列分块，即 $A = (A_{1}, \cdots, A_{n})$ ，其中 $A_{i}$ 为 A 的列。设 $y = (y_{1}, \cdots, y_{n})^{\mathrm{T}}$ 为列向量，则按矩阵分块乘法知
+
+\[
+A y = (A _ {1}, \dots , A _ {n}) \left[ \begin{array}{c} y _ {1} \\ \vdots \\ y _ {n} \end{array} \right] = y _ {1} A _ {1} + \dots + y _ {n} A _ {n}.
+\]
+
+同样，若记 $\beta_{1},\cdots,\beta_{m}$ 为 B 的行， $x=(x_{1},\cdots,x_{m})$ 为行向量，则
+
+\[
+x B = (x _ {1}, \dots , x _ {m}) \left[ \begin{array}{c} \beta_ {1} \\ \vdots \\ \beta_ {m} \end{array} \right] = x _ {1} \beta_ {1} + \dots + x _ {m} \beta_ {m}.
+\]
+
+例 4.2 记矩阵 $A = (a_{ij})$ 的列为 $A_{1}, \cdots, A_{n}$ ，行为 $\alpha_{1}, \cdots, \alpha_{m}$ 。记矩阵 $B = (b_{ij})$ 的列为 $B_{1}, \cdots, B_{n}$ ，行为 $\beta_{1}, \cdots, \beta_{n}$ 。则积
+
+\[
+A B = A \left(B _ {1}, \dots , B _ {s}\right) = \left(A B _ {1}, \dots , A B _ {s}\right)
+\]
+
+\[
+A B _ {j} = \left(A _ {1}, \dots , A _ {n}\right) \left[ \begin{array}{c} b _ {i j} \\ \vdots \\ b _ {n j} \end{array} \right] = b _ {i j} A _ {1} + \dots + b _ {n j} A _ {n},
+\]
+
+\[
+A B = \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {m} \end{array} \right] B = \left[ \begin{array}{c} \alpha_ {1} B \\ \vdots \\ \alpha_ {m} B \end{array} \right],
+\]
+
+\[
+\alpha_ {i} B = \left(a _ {i 1}, \dots , a _ {i n}\right) \left[ \begin{array}{c} \beta_ {1} \\ \vdots \\ \beta_ {n} \end{array} \right] = a _ {i 1} \beta_ {1} + \dots + a _ {i n} \beta_ {n}.
+\]
+
+因而我们有下面的结论.
+
+系（1）矩阵 A 与列向量 y 的积，是 A 的各列的线性组合，组合系数为 y 的各分量；
+
+（2）行向量 $x$ 与矩阵 $B$ 的积是 $B$ 的各行的线性组合，组合系数为 $x$ 的各分量；
+
+(3) AB 的第 j 列是 A 的各列的线性组合，组合系数是 B 的第 j 列元素；
+
+(4) $AB$ 的第 $i$ 行是 $B$ 的各行的线性组合，组合系数是 $A$ 的第 $i$ 行元素.
+
+由系(3)和(4)可知，AB的列空间是A的列空间的子空间，AB的行空间是B的行空间的子空间，即
+
+\[
+\operatorname{Col} (A B) \subset \operatorname{Col} (A), \quad \operatorname{Row} (A B) \subset \operatorname{Row} (B).
+\]
+
+例 4.3 设 $A_{1}, \cdots, A_{n}$ 为 A 的列， $\alpha_{1}, \cdots, \alpha_{n}$ 为 A 的行， $\lambda_{i} \in F$ ，则
+
+\[
+\begin{array}{r l} A \left[ \begin{array}{c c c} \lambda_ {1} & & \\ & \ddots & \\ & & \lambda_ {n} \end{array} \right] = (A _ {1}, \dots , A _ {n}) \left[ \begin{array}{c c c} \lambda_ {1} & & \\ & \ddots & \\ & & \lambda_ {n} \end{array} \right] \\ = (\lambda_ {1} A _ {1}, \dots , \lambda_ {n} A _ {n}), \end{array}
+\]
+
+\[
+\left[ \begin{array}{c c c} \lambda_ {1} & & \\ & \ddots & \\ & & \lambda_ {m} \end{array} \right] A = \left[ \begin{array}{c c c} \lambda_ {1} & & \\ & \ddots & \\ & & \lambda_ {m} \end{array} \right] \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {m} \end{array} \right] = \left[ \begin{array}{c} \lambda_ {1} \alpha_ {1} \\ \vdots \\ \lambda_ {m} \alpha_ {m} \end{array} \right].
+\]
+
+例4.4
+
+\[
+\left[ \begin{array}{c c} I _ {m} & B \\ 0 & I _ {n} \end{array} \right] ^ {- 1} = \left[ \begin{array}{c c} I _ {m} & - B \\ 0 & I _ {n} \end{array} \right].
+\]
+
+设方阵 A 分块为 $(A_{uv})(1 \leqslant u, v \leqslant m)$ ， $A_{uv}$ 是 A 的块。则 $A_{11}, \cdots, A_{mn}$ 称为 A 的对角线块。若 A 只有对角线块非零，则称 A 为准对角形矩阵，记为
+
+\[
+A = \operatorname{diag} (A _ {1 1}, \dots , A _ {m}).
+\]
+
+若 $A$ 的对角线以下的块皆为零，则称 $A$ 为准上三角形矩阵。类似地定义准下三角形矩阵。注意对于分块矩阵 $(A_{\mathrm{ss}})$ ，其转置为 $(A_{\mathrm{ss}}^{\mathrm{T}})$ ，即每个块均要转置且转换位置。
+
+\section{矩阵的相抵}
+
+定义 4.2 以下三种方阵称为域 F 上的初等方阵 (elementary matrix).
+
+(1) 第一种：
+
+\[
+P _ {q} = \left[ \begin{array}{c c c c c c c c c} 1 & & & & & & & \\ & \ddots & & & & & & \\ & & 1 & & & & & \\ & & 0 & & & 1 & & \\ & & & 1 & & & & \\ & & & & \ddots & & \\ & & & & & 1 & & \\ & & 1 & & & 0 & & \\ & & & & & & 1 & \\ & & & & & & & \ddots \\ & & . \end{array} \right];
+\]
+
+(2) 第二种：
+
+\[
+P _ {i} (c) = \left[ \begin{array}{c c c c c c c c} 1 & & & & & & \\ & \ddots & & & & & \\ & & 1 & & & & \\ & & & c & & & \\ & & & & 1 & & \\ & & & & & \ddots & \\ & & & & & & 1 \end{array} \right] (c \neq 0);
+\]
+
+(3) 第三种：
+
+\[
+P _ {q} (c) = \left[ \begin{array}{c c c c c c c c} 1 & & & & & & \\ & \ddots & & & & & \\ & & 1 & & c & & \\ & & & \ddots & & \\ & & & & 1 & & \\ & & & & & \ddots & \\ & & & & & & 1 \end{array} \right] (c \neq 0).
+\]
+
+其中 $c \in F$ ， $P_{ij}$ 的非对角线上两个 1 在第 $i$ 和第 $j$ 行， $P_{i}(c)$ 的 $c$ 在第 $i$ 行， $P_{ij}(c)$ 的 $c$ 在 $(i,j)$ 位置.
+
+也就是说， $P_{ij}$ 是由单位方阵 $I$ 交换第 $i,j$ 行（或列）得到， $P_{i}(c)$ 是将 $I$ 的第 $i$ 行（或列）乘 $c$ 得到， $P_{ij}(c)$ 是将 $I$ 的第 $j$ 行乘 $c$ 加到第 $i$ 行得到（或第 $i$ 列乘 $c$ 加到第 $j$ 列得到).
+
+易知初等方阵均可逆，而且逆是同种初等方阵： $P_{ij}^{-1} = P_{ij}, P_i(c)^{-1} = P_i(c^{-1}), P_{ij}(c)^{-1} = P_{ij}(-c)$
+
+引理4.1 初等方阵左乘矩阵 $A$ 相当于对 $A$ 作行的初等变换，初等方阵右乘矩阵 $A$ 相当于对 $A$ 作列的初等变换.
+
+证明 行的初等变换有三种：(1)交换第 $i, j$ 行；(2)第 $i$ 行乘 $c$ ；(3)第 $j$ 行乘 $c$ 加到第 $i$ 行。显然三种变换分别相当于左乘同种的初等方阵 $P_{ij}, P_i(c), P_j(c)$ 。对列的初等变换同样可证。
+
+定义 4.3 矩阵 A 与 B 相抵 (equivalent, 记为 $A \sim B$ , 或称为等价) 是指对 A 作行和列的有限次初等变换后可得到 B，亦即存在初等方阵 $P_{1}, \cdots, P_{s}, Q_{1}, \cdots, Q_{s}$ ，使得
+
+\[
+P _ {i} \dots P _ {1} A Q _ {1} \dots Q _ {i} = B.
+\]
+
+定理4.4 任一矩阵 $A$ 相抵于 $\begin{bmatrix} I_r & 0 \\ 0 & 0 \end{bmatrix}$ ，其中 $r = r(A)$ 。
+
+$\left(\begin{bmatrix} I, & 0 \\ 0 & 0 \end{bmatrix}\right)$ 称为 $A$ 的相抵标准形.
+
+证明 由 Gauss 消元法知道，对矩阵 A 进行有限次的行初等变换，可化 A 为标准阶梯形，即
+
+\[
+A \sim \left[ \begin{array}{c c c c c c c c c} 0 & \dots & 0 & 1 & \dots & 0 & \dots & 0 & \dots \\ & & & & & 1 & \dots & 0 & \dots \\ & & & & & & & \dots & \dots \\ & & & & & & & 1 & \dots \\ & & & & & & & & 0 \end{array} \right].
+\]
+
+再进行列的初等变换，显然可得 $A \sim \begin{bmatrix} I_r & 0 \\ 0 & 0 \end{bmatrix}$ .
+
+注意两个 $m \times n$ 矩阵相抵，则它们的秩相等。故一个矩阵 $A$ 的相抵标准形 $\begin{bmatrix} I_r & 0 \\ 0 & 0 \end{bmatrix}$ 是唯一的。 $m \times n$ 矩阵全体 $M_{n,n}(F)$ 按相抵关系分类，相抵者归于一类，每类含一个标准形 $\begin{bmatrix} I_r & 0 \\ 0 & 0 \end{bmatrix}$ ，共分为 $\min\{m, n\} + 1$ 类。
+
+当 A 为可逆方阵时，由定理 4.4 知存在初等方阵 $P_{1}, \cdots, P_{i}$ 及 $Q_{1}, \cdots, Q_{i}$ 使得
+
+\[
+P _ {1} \dots P _ {1} A Q _ {1} \dots Q _ {1} = I,
+\]
+
+即
+
+\[
+A = P _ {1} ^ {- 1} \dots P _ {s} ^ {- 1} Q _ {t} ^ {- 1} \dots Q _ {1} ^ {- 1}.
+\]
+
+注意 $P_{i}^{-1}, Q_{j}^{-1}$ 为初等方阵，故得下面的结论.
+
+系1 域 $F$ 上方阵 $A$ 可逆当且仅当 $A$ 是初等方阵之积.
+
+系2 对任一矩阵 $A$ ，存在可逆方阵 $P, Q$ 使得
+
+\[
+P A Q = \left[ \begin{array}{c c} I, & 0 \\ 0 & 0 \end{array} \right].
+\]
+
+注记 由系1知,矩阵A与B相抵可定义为存在可逆方阵P,Q使得PAQ=B.
+
+系3 任一可逆方阵 $A$ 经有限次行的初等变换能够化为单位方阵 $I$ .
+
+证明 由系1知 $A = P_{1}P_{2}\dots P_{s}(P_{i}$ 为初等方阵），故 $P_{i}^{-1}\dots P_{2}^{-1}P_{1}^{-1}A = I.$
+
+系4(方阵求逆方法) 设 $A$ 为 $n$ 阶可逆方阵. 对 $n \times 2n$ 方阵 $(A, I_{n})$ 作行的初等变换化 $A$ 为 $I_{n}$ , 则右方单位矩阵同时化为 $A^{-1}$ .
+
+证明 作行的初等变换相当于左乘若干初等方阵，亦即乘一个可逆方阵 $P$ ，于是 $P(A, I) = (PA, PI)$ ，由于 $PA = I$ ，故 $PI = A^{-1}$ .
+
+例4.5 求 $A = \left[ \begin{array}{rrr}1 & 0 & -2\\ -1 & -1 & 2\\ 0 & 2 & 1 \end{array} \right]$ 的逆.
+
+解
+
+\[
+\left[ \begin{array}{r r r r r r} 1 & 0 & - 2 & 1 & 0 & 0 \\ - 1 & - 1 & 2 & 0 & 1 & 0 \\ 0 & 2 & 1 & 0 & 0 & 1 \end{array} \right] \sim \left[ \begin{array}{r r r r r r} 1 & 0 & - 2 & 1 & 0 & 0 \\ 0 & - 1 & 0 & 1 & 1 & 0 \\ 0 & 2 & 1 & 0 & 0 & 1 \end{array} \right] \sim
+\]
+
+\[
+\left[ \begin{array}{c c c c c c} 1 & 0 & - 2 & 1 & 0 & 0 \\ 0 & 1 & 0 & - 1 & - 1 & 0 \\ 0 & 0 & 1 & 2 & 2 & 1 \end{array} \right] \sim \left[ \begin{array}{c c c c c c} 1 & 0 & 0 & 5 & 4 & 2 \\ 0 & 1 & 0 & - 1 & - 1 & 0 \\ 0 & 0 & 1 & 2 & 2 & 1 \end{array} \right],
+\]
+
+即
+
+\[
+A ^ {- 1} = \left[ \begin{array}{r r r} 5 & 4 & 2 \\ - 1 & - 1 & 0 \\ 2 & 2 & 1 \end{array} \right].
+\]
+
+\section{矩阵运算举例}
+
+先介绍一类特殊而且重要的矩阵.
+
+定义 4.4 设 C, R 为域 F 上的矩阵，若 C 的列向量组线性无关，则称 C 为列独立阵（或列满秩阵）。若矩阵 R 的行向量组线性无关，则称 R 为行独立阵（或行满秩阵）.
+
+设 $C$ 是 $m \times n$ 矩阵，则 $C$ 是列独立阵意味着 $\mathbf{r}(C) = n$ 。故 $m \geqslant n$ 。这说明列独立阵是立柱形的（至少是方形的），是非零列向量的推广。
+
+引理4.2 对域 $F$ 上 $m \times n$ 矩阵 $C$ ，以下命题等价：
+
+(c1) C 为列独立阵；
+
+(c2) $Cx = 0$ 只有零解；
+
+(c3) $\{\beta_{1},\cdots,\beta_{s}\}$ 与 $\{C\beta_{1},\cdots,C\beta_{s}\}$ 有相同的线性相关性（对任意向量组 $\beta_{1},\cdots,\beta_{s}\in F^{(n)}, s\geqslant1$ ）；
+
+(c4) $\mathrm{r}(B)=\mathrm{r}(CB)$ (对任意矩阵 B, 只要 CB 有意义);
+
+(c5) C 有左逆(即有矩阵 X 使 XC = I);
+
+(c6) C 可扩充为可逆方阵 $(C, B)$ ;
+
+(c7) $C^{\mathrm{T}}x = b$ 总有解（对任意 $b\in F^{(n)}$ ）.
+
+证明 $(c1\Leftrightarrow c2)Cx=x_{1}C_{1}+\cdots+x_{n}C_{n}$ 是 C 的列的线性组合. 故 Cx=0 只有零解当且仅当 C 的列 $C_{1},\cdots,C_{n}$ 线性无关.
+
+（c2⇔c3）先设c2成立．若 $C\beta_{1},\cdots,C\beta_{s}$ 线性相关，则 $x_{1}C\beta_{1}+\cdots+x_{s}C\beta_{s}=0(x=(x_{1},\cdots,x_{s})$ 非零），即 $C(x_{1}\beta_{1}+\cdots+x_{s}\beta_{s})=0$ ，由c2知 $x_{1}\beta_{1}+\cdots+x_{s}\beta_{s}=0$ ，故 $\beta_{1},\cdots,\beta_{s}$ 线性相关．另外注意，若 $\beta_{1},\cdots,\beta_{s}$ 线性相关，则显然 $C\beta_{1},\cdots,C\beta_{s}$ 线性相关.
+
+再设 c3 成立，若 Cx=0 有非零解 x，则 $\{x\}$ 线性无关，而 $\{Cx\}=\{0\}$ 线性相关，则与 c3 矛盾 $(s=1,\beta_{1}=x)$ .
+
+(c3⇔c4) 记 $B = (\beta_{1}, \cdots, \beta_{r})$ ，则 $CB = (C\beta_{1}, \cdots, C\beta_{r})$ 。由 c3 可知， $|\beta_{1}, \cdots, \beta_{r}|$ 是 $B$ 的列的极大无关组当且仅当 $|C\beta_{1}, \cdots, C\beta_{r}|$ 是 $CB$ 的列的极大无关组，故 $\mathfrak{r}(B) = \mathfrak{r}(CB)$ 。反之，若 $\mathfrak{r}(B) = \mathfrak{r}(CB)$ 对任意 $B$ 成立，取 $B = I_{n}$ 即知 $\mathfrak{r}(C) = n$ 。
+
+$(c1 \Leftrightarrow c5)$ 先设 $C$ 为列独立阵. 当 $F = R$ 为实数域时, $(C^T C)^{-1} C^T$ 显然是 $C$ 的左逆 (注意 $C^T C$ 是可逆的, 因为 $\det C^T C$ 是 $C^T$ 的 $n$ 阶子式与相应的 $C$ 的子式之和, 从而是实数平方之和). 类似可知, 当 $F = C$ 为复数域时, $(\overline{C}^T C)^{-1} \overline{C}^T$ 是 $C$ 的左逆, 因为
+
+\[
+\left(\left(\overline {{{C}}} _ {c} ^ {\mathrm{T}}\right) ^ {- 1} \overline {{{C}}} ^ {\mathrm{T}}\right) C = I.
+\]
+
+对一般的域 $F$ ，对 $C$ 作行的初等变换可化 $C$ 为既约阶梯形 $C'$ 。既约阶梯形的列独立阵 $C'$ 必形如 $C' = \begin{bmatrix} I \\ 0 \end{bmatrix}$ 。故这种变换相当于有可逆方阵 $P$ 使
+
+\[
+P C = \left[ \begin{array}{c} I \\ 0 \end{array} \right].
+\]
+
+于是知
+
+\[
+(I, 0) P C = (I, 0) \left[ \begin{array}{c} I \\ 0 \end{array} \right] = I,
+\]
+
+故 $X = (I,0)P$ 是 $C$ 的左逆.
+
+反之，若 $C$ 有左逆，即 $XC = I$ ，则 $\mathbf{r}(C) \geqslant \mathbf{r}(XC) = \mathbf{r}(I) = n$ ，故 $C$ 为列独立阵.
+
+(c1⇔c6) 显然.
+
+\[
+\begin{array}{r l} {(\mathrm{cl} \Leftrightarrow \mathrm{c7})} & {C ^ {\mathsf {T}} x = b \text {总有解} \Leftrightarrow \mathrm{r} (C ^ {\mathsf {T}}, b) = \mathrm{r} (C ^ {\mathsf {T}}) (\text {任意} b \in F ^ {(s)})} \\ & {\quad \Leftrightarrow b \in \operatorname{Col} (C ^ {\mathsf {T}}) (\text {任意} b \in F ^ {(s)})} \\ & {\quad \Leftrightarrow F ^ {(n)} \subset \operatorname{Col} (C ^ {\mathsf {T}})} \\ & {\quad \Leftrightarrow \mathrm{r} (C) \geqslant n,} \end{array}
+\]
+
+其中 $\operatorname{Col}(C^{\mathrm{T}})$ 是 $C^{T}$ 的列空间。由 c7 推导 c1 的另一方法：依次取 $b = \varepsilon_{1}, \cdots, \varepsilon_{n}$ （I 的各列），得 $C^{T}x = b$ 的解 $\beta_{1}, \cdots, \beta_{n}$ ，令 $B = (\beta_{1}, \cdots, \beta_{n})$ ，则 $C^{T}B = (C^{T}\beta_{1}, \cdots, C^{T}\beta_{n}) = (\varepsilon_{1}, \cdots, \varepsilon_{n}) = I$ ， $B^{T}C = I$ 。
+
+由于行独立阵 $R$ 的转置为列独立阵．故知：
+
+$R$ 为行独立阵 $\Leftrightarrow R$ 有右逆 $\Leftrightarrow Rx = b$ 总有解.
+
+例4.6 证明：矩阵 $C$ 为列独立阵当且仅当存在可逆方阵 $P$ 使得
+
+\[
+C = P \left[ \begin{array}{c} I \\ 0 \end{array} \right].
+\]
+
+证明 显然 $P\left[ \begin{array}{l}I\\ 0 \end{array} \right]$ 为列独立阵．反之，若 $C$ 为列独立阵，则其秩 $\mathbf{r}(C)$ 等于其列数 $n$ ，故有可逆方阵 $P$ ， $Q$ 使
+
+\[
+C = P \left[ \begin{array}{c} I \\ 0 \end{array} \right] Q = P \left[ \begin{array}{c} Q \\ 0 \end{array} \right] = P \left[ \begin{array}{c c} Q & \\ & I \end{array} \right] \left[ \begin{array}{c} I \\ 0 \end{array} \right].
+\]
+
+例4.7 证明：秩为 $r$ 的矩阵 $A$ 可分解为 $A = CR$ ，其中 $C, R$ 分别为列、行独立阵，秩均为 $r$ 。而且若有两种这样的分解 $A = CR = C_1R_1$ ，则存在可逆方阵 $P$ ，使得
+
+\[
+C P = C _ {1}, \quad P ^ {- 1} R = R _ {1}.
+\]
+
+证明 由相抵标准形知存在可逆方阵 $Q_{1}, Q_{2}$ ，使
+
+\[
+A = Q _ {1} \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] Q _ {2} = Q _ {1} \left[ \begin{array}{c} I _ {r} \\ 0 \end{array} \right] (I _ {r}, 0) Q _ {2} = C R,
+\]
+
+其中 $C = Q_{1}\left[ \begin{array}{c}I_{r}\\ 0 \end{array} \right],R = (I_{r},0)Q_{2}.$
+
+现若有两种分解 $CR = C_1R_1$ ，其中 $C, C_1$ 为列独立阵，列数为 $r; R, R_1$ 为行独立阵，行数为 $r$ 。右乘 $R_1$ 的右逆 $T$ （列数为 $r$ ），则得 $CRT = C_1$ 。令 $P = RT$ （为 $r$ 阶方阵），则 $CP = C_1$ 。由于 $C$ 为列独立阵，故 $r(P) = r(CP) = r(C_1) = r$ ，所以 $P$ 可逆。再由 $CPP^{-1}R = C_1R_1$ ，左乘 $CP = C_1$ 的左逆 $S$ 即得 $P^{-1}R = R_1$ 。
+
+例4.8 设 $A$ 为 $m \times n$ 矩阵，求矩阵 $X$ 使
+
+\[
+\boldsymbol {A} ^ {\top} \boldsymbol {X} = \boldsymbol {X} ^ {\top} \boldsymbol {A}.
+\]
+
+解 要使乘法有意义及方程成立则 X 应为 $m \times n$ 矩阵.
+
+（1）先设 $A = \begin{bmatrix} I & 0 \\ 0 & 0 \end{bmatrix}$ ，对 $X$ 相应分块为 $X = \begin{bmatrix} X_1 & X_2 \\ X_3 & X_4 \end{bmatrix}$ ，则由 $A^{\mathrm{T}}X = X^{\mathrm{T}}A$ 知 $\begin{bmatrix} X_1 & X_2 \\ 0 & 0 \end{bmatrix} = \begin{bmatrix} X_1^{\mathrm{T}} & 0 \\ X_2^{\mathrm{T}} & 0 \end{bmatrix}$ ，故 $X_{1} = X_{1}^{\mathrm{T}}, X_{2} = 0$ ，故 $X = \begin{bmatrix} X_1 & 0 \\ X_3 & X_4 \end{bmatrix}$ 为方程解（其中 $X_{1}^{\mathrm{T}} = X_{1}, X_{3}, X_{4}$ 任意）.
+
+(2) 对一般的 A，存在可逆方阵 P，Q，使 $A = P \begin{bmatrix} I & 0 \\ 0 & 0 \end{bmatrix} Q$ ，于是方程即为
+
+\[
+Q ^ {\intercal} \left[ \begin{array}{c c} {{I}} & \\ & {{0}} \end{array} \right] P ^ {\intercal} X = X ^ {\intercal} P \left[ \begin{array}{c c} {{I}} & \\ & {{0}} \end{array} \right] Q, \text {即} \left[ \begin{array}{c c} {{I}} & \\ & {{0}} \end{array} \right] P ^ {\intercal} X Q ^ {- 1} = (  Q ^ {\intercal}) ^ {- 1} X ^ {\intercal} P \left[ \begin{array}{c c} {{I}} & \\ & {{0}} \end{array} \right],
+\]
+
+记 $Y = P^{\mathrm{T}}XQ^{-1}$ ，则 $\left[ \begin{array}{cc}I & \\ & 0 \end{array} \right]Y = Y^{\mathrm{T}}\left[ \begin{array}{cc}I & \\ & 0 \end{array} \right]$ ，故由(1)知 $Y = \left[ \begin{array}{cc}Y_{1} & 0\\ Y_{3} & Y_{4} \end{array} \right],Y_{1}^{\mathrm{T}} = Y_{1}$ ，故解为
+
+\[
+X = (P ^ {- 1}) ^ {\top} Y Q = (P ^ {- 1}) ^ {\top} \left[ \begin{array}{c c} Y _ {1} & 0 \\ Y _ {3} & Y _ {4} \end{array} \right] Q,
+\]
+
+其中 $Y_{1}^{T} = Y_{1}$ ， $Y_{3}$ 与 $Y_{4}$ 任意.
+
+例 4.9(矩阵分块零化技巧) 设 M 为 n 阶方阵，分块为
+
+\[
+\boldsymbol {M} = \left[ \begin{array}{c c} \boldsymbol {A} & \boldsymbol {B} \\ \boldsymbol {C} & \boldsymbol {D} \end{array} \right],
+\]
+
+其中 $A, D$ 为 $r$ 和 $n - r$ 阶方阵（ $B$ 和 $C$ 不一定是方阵），可将 $B, C$ 零化，化 $M$ 为准三角形：
+
+(1)
+
+\[
+\left[ \begin{array}{c c} {A} & {B} \\ {C} & {D} \end{array} \right] \left[ \begin{array}{c c} {I} & {- A ^ {- 1} B} \\ {0} & {I} \end{array} \right] = \left[ \begin{array}{c c} {A} & {0} \\ {C} & {D - C A ^ {- 1} B} \end{array} \right] (\text {设} A \text {可逆});
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{c c} {{I}} & {{0}} \\ {{- C A ^ {- 1}}} & {{I}} \end{array} \right] \left[ \begin{array}{c c} {{A}} & {{B}} \\ {{C}} & {{D}} \end{array} \right] = \left[ \begin{array}{c c} {{A}} & {{B}} \\ {{0}} & {{D - C A ^ {- 1} B}} \end{array} \right] (\text {设} A \text {可逆});
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c} {{A}} & {{B}} \\ {{C}} & {{D}} \end{array} \right] \left[ \begin{array}{c c} {{I}} & {{0}} \\ {{- D ^ {- 1} C}} & {{I}} \end{array} \right] = \left[ \begin{array}{c c} {{A - B D ^ {- 1} C}} & {{B}} \\ {{0}} & {{D}} \end{array} \right] (\text {设} D \text {可逆});
+\]
+
+(4)
+
+\[
+\left[ \begin{array}{c c} {{I}} & {{- B D ^ {- 1}}} \\ {{0}} & {{I}} \end{array} \right] \left[ \begin{array}{c c} {{A}} & {{B}} \\ {{C}} & {{D}} \end{array} \right] = \left[ \begin{array}{c c} {{A - B D ^ {- 1} C}} & {{0}} \\ {{C}} & {{D}} \end{array} \right] (\text {设} D \text {可逆}).
+\]
+
+还可进一步化为准对角矩阵：
+
+(1.1)
+
+\[
+\left[ \begin{array}{c c} {{I}} & {{0}} \\ {{- C A ^ {- 1}}} & {{I}} \end{array} \right] \left[ \begin{array}{c c} {{A}} & {{B}} \\ {{C}} & {{D}} \end{array} \right] \left[ \begin{array}{c c} {{I}} & {{- A ^ {- 1} B}} \\ {{0}} & {{I}} \end{array} \right] = \left[ \begin{array}{c c} {{A}} & {{0}} \\ {{0}} & {{D - C A ^ {- 1} B}} \end{array} \right] (\text {设} A \text {可逆});
+\]
+
+(3.1)
+
+\[
+\left[ \begin{array}{c c} {{I}} & {{- B D ^ {- 1}}} \\ {{0}} & {{I}} \end{array} \right] \left[ \begin{array}{c c} {{A}} & {{B}} \\ {{C}} & {{D}} \end{array} \right] \left[ \begin{array}{c c} {{I}} & {{0}} \\ {{- D ^ {- 1} C}} & {{I}} \end{array} \right] = \left[ \begin{array}{c c} {{A - B D ^ {- 1} C}} & {{0}} \\ {{0}} & {{D}} \end{array} \right] (\text {设} D \text {可逆}).
+\]
+
+例 4.10（矩阵分块与求逆）由例 4.9 中的 (1.1) 和 (3.1) 知，有求逆公式：
+
+\[
+\left[ \begin{array}{c c} A & B \\ C & D \end{array} \right] ^ {- 1} = \left[ \begin{array}{c c} I & - A ^ {- 1} B \\ 0 & I \end{array} \right] \left[ \begin{array}{c c} A ^ {- 1} & 0 \\ 0 & (D - C A ^ {- 1} B) ^ {- 1}) \end{array} \right] \left[ \begin{array}{c c} I & 0 \\ - C A ^ {- 1} & I \end{array} \right],
+\]
+
+\[
+\left[ \begin{array}{c c} A & B \\ C & D \end{array} \right] ^ {- 1} = \left[ \begin{array}{c c} I & 0 \\ - D ^ {- 1} C & I \end{array} \right] \left[ \begin{array}{c c} (A - B D ^ {- 1} C) ^ {- 1} & 0 \\ 0 & D ^ {- 1} \end{array} \right] \left[ \begin{array}{c c} I & - B D ^ {- 1} \\ 0 & I \end{array} \right].
+\]
+
+进一步，我们比较以上两等式的左上角块则得到公式：
+
+\[
+(A - B D ^ {- 1} C) ^ {- 1} = A ^ {- 1} + A ^ {- 1} B (D - C A ^ {- 1} B) ^ {- 1} C A ^ {- 1}.
+\]
+
+特别地，令 $A = I$ 有公式：
+
+\[
+(I - B D ^ {- 1} C) ^ {- 1} = I + B (D - C B) ^ {- 1} C.
+\]
+
+再令 $D = I$ 有公式：
+
+\[
+(I - B C) ^ {- 1} = I + B (I - C B) ^ {- 1} C.
+\]
+
+注意： $I - BC$ 和 $I - CB$ 的阶可不同，分别是 $\pmb{r}$ 和 $n - r$ 阶．故此式可将高阶方阵的求逆化为低阶方阵的求逆．特别地，低阶方阵可能是1阶的数（即 $r = 1$ 情形，如下）.
+
+令 $B = \alpha = (a_{1}, \cdots, a_{n})^{\mathrm{T}}$ ， $C = \beta^{\mathrm{T}} = (b_{1}, \cdots, b_{n})$ ， $k = \beta^{\mathrm{T}} \alpha = a_{1} b_{1} + \cdots + a_{n} b_{n}$ ，则得
+
+\[
+\left(I - \alpha \beta^ {\mathrm{T}}\right) ^ {- 1} = I + \left(1 - \beta^ {\mathrm{T}} \alpha\right) ^ {- 1} \alpha \beta^ {\mathrm{T}} = I + \alpha \beta^ {\mathrm{T}} / (1 - k).\tag{4.4.1}
+\]
+
+有趣的是，我们有办法直接得到(4.4.1)式而无需上述很长的过程。这要用到形式幂级数的少许知识(见第1章习题56)，即
+
+\[
+(1 - X) ^ {- 1} = 1 + X + X ^ {2} + \dots
+\]
+
+(这是因为 $(1-X)(1+X+X^{2}+\cdots)=1$ 。这种运算是形式的，无需考虑收敛问题).
+故对列向量 $\alpha, \beta$ 及 $k = \alpha^{7}\beta$ ，我们知
+
+\[
+\begin{array}{r l} (I - \alpha \beta^ {\top}) ^ {- 1} & = I + \alpha \beta^ {\top} + \alpha \beta^ {\top} \alpha \beta^ {\top} + \alpha \beta^ {\top} \alpha \beta^ {\top} \alpha \beta^ {\top} + \dots \\ & = I + \alpha \beta^ {\top} (1 + k + k ^ {2} + \dots) \\ & = I + \alpha \beta^ {\top} / (1 - k). \end{array}
+\]
+
+类似地，用这种方法也可得到上述更一般的求逆公式.
+
+例 4.11 由例 4.9 中(1)和(3)知行列式
+
+\[
+\left| \begin{array}{c c} A & B \\ C & D \end{array} \right| = | A | | D - C A ^ {- 1} B | = | A - B D ^ {- 1} C | | D |.\tag{4.4.2}
+\]
+
+若 $A$ 与 $D$ 是同阶方阵，则
+
+\[
+\begin{array}{r l} \left| \begin{array}{c c} A & B \\ C & D \end{array} \right| & = | A D - A C A ^ {- 1} B | = | D A - C A ^ {- 1} B A | \\ & = | A D - B D ^ {- 1} C D | = | D A - D B D ^ {- 1} C |, \end{array}\tag{4.4.3}
+\]
+
+故
+
+\[
+\left| \begin{array}{c c} {A} & {B} \\ {C} & {D} \end{array} \right| = \left\{ \begin{array}{l l} {\left| A D - C B \right|, \text {若} A C = C A, A ^ {- 1} \text {存在};} \\ {\left| D A - C B \right|, \text {若} A B = B A, A ^ {- 1} \text {存在};} \\ {\left| A D - B C \right|, \text {若} D C = C D, D ^ {- 1} \text {存在};} \\ {\left| D A - B C \right|, \text {若} D B = B D, D ^ {- 1} \text {存在}.} \end{array} \right.\tag{4.4.4}
+\]
+
+值得注意的是上述最后4个公式，当考虑数域上的矩阵时， $A, D$ 不可逆时也成立。事实上， $\left|A + \lambda I\right| = 0$ 是 $\lambda$ 的有限次多项式，只有有限多个零点，故除去 $\lambda$ 的这有限个值之外，我们总可设 $A + \lambda I, D + \lambda I$ 可逆，于是有
+
+\[
+\left| \begin{array}{c c} {A + \lambda I} & {B} \\ {C} & {D + \lambda I} \end{array} \right| = \left| \left(A + \lambda I\right) (D + \lambda I) - B C \right| (\text {当} D C = C D),
+\]
+
+再令 $\lambda$ 趋于 $0$ （避开 $|A + \lambda I| = |D + \lambda I| = 0$ 的有限个根），则得到 $\left| \begin{array}{cc}A & B\\ C & D \end{array} \right| =$ $|AD - BC|$ 。这种方法称为摄动法。
+
+例4.12 设 $A, B$ 为域 $F$ 上 $m \times n$ 和 $n \times m$ 矩阵， $\lambda \in F$ ，证明：
+
+\[
+\left| I _ {n} - A B \right| = \left| I _ {n} - B A \right|,
+\]
+
+\[
+\lambda^ {n} \left| \lambda I _ {m} - A B \right| = \lambda^ {m} \left| \lambda I _ {n} - B A \right|.
+\]
+
+证明 第1式中取 $A = \lambda^{-1}A_{1}$ 得 $\left|\lambda^{-1}(\lambda I_{n} - A_{1}B)\right| = \left|\lambda^{-1}(\lambda I_{n} - BA_{1})\right|$ ，即得第2式.
+
+令
+
+\[
+M = \left[ \begin{array}{c c} I _ {m} & A \\ B & I _ {n} \end{array} \right].
+\]
+
+于是
+
+\[
+\left[ \begin{array}{c c} I & A \\ B & I \end{array} \right] \left[ \begin{array}{c c} I & 0 \\ - B & I \end{array} \right] = \left[ \begin{array}{c c} I - A B & A \\ 0 & I \end{array} \right], \qquad \left[ \begin{array}{c c} I & A \\ B & I \end{array} \right] \left[ \begin{array}{c c} I & - A \\ 0 & I \end{array} \right] = \left[ \begin{array}{c c} I & 0 \\ B & I - B A \end{array} \right].
+\]
+
+取行列式即得 $\left|I_{m}-AB\right|=\det M=\left|I_{n}-BA\right|$ .
+
+例4.13 设 $A, B$ 为方阵且 $AB^{\mathrm{T}} = I$ . 设 $M$ 为 $A$ 的左上角 $s$ 阶子式, $N$ 为 $M$ 在 $B$ 的代数余子式 (即 $B$ 的左上角 $s$ 阶子式的代数余子式). 证明:
+
+\[
+\boldsymbol {M} \left| \boldsymbol {B} \right| = \boldsymbol {N}.
+\]
+
+证明 设
+
+\[
+A = \left[ \begin{array}{c c} A _ {1} & A _ {2} \\ A _ {3} & A _ {4} \end{array} \right], B = \left[ \begin{array}{c c} B _ {1} & B _ {2} \\ B _ {3} & B _ {4} \end{array} \right],
+\]
+
+则
+
+\[
+A B ^ {\mathrm{T}} = \left[ \begin{array}{c c} A _ {1} B _ {1} ^ {\mathrm{T}} + A _ {2} B _ {2} ^ {\mathrm{T}} & A _ {1} B _ {3} ^ {\mathrm{T}} + A _ {2} B _ {4} ^ {\mathrm{T}} \\ A _ {3} B _ {1} ^ {\mathrm{T}} + A _ {4} B _ {2} ^ {\mathrm{T}} & A _ {3} B _ {3} ^ {\mathrm{T}} + A _ {4} B _ {4} ^ {\mathrm{T}} \end{array} \right] = \left[ \begin{array}{c c} I & 0 \\ 0 & I \end{array} \right],
+\]
+
+故
+
+\[
+\left[ \begin{array}{c c} A _ {1} & A _ {2} \\ 0 & I \end{array} \right] B ^ {\mathrm{T}} = \left[ \begin{array}{c c} A _ {1} B _ {1} ^ {\mathrm{T}} + A _ {2} B _ {2} ^ {\mathrm{T}} & A _ {1} B _ {3} ^ {\mathrm{T}} + A _ {2} B _ {4} ^ {\mathrm{T}} \\ B _ {2} ^ {\mathrm{T}} & B _ {4} ^ {\mathrm{T}} \end{array} \right] = \left[ \begin{array}{c c} I & 0 \\ B _ {2} ^ {\mathrm{T}} & B _ {4} ^ {\mathrm{T}} \end{array} \right].
+\]
+
+两边取行列式得
+
+\[
+\left| A _ {1} \right\rVert B \mid = \left| B _ {4} \right|.
+\]
+
+由于 $M = |A_1|$ ， $N = |B_4|$ ，即得所欲证.
+
+例4.14 设实数域上 $n$ 阶方阵 $A$ 的左上角 $n$ 个主子式均为正数，非对角线上元素均为负数，证明： $A^{-1}$ 的元素均为正数.
+
+证明 对方阵的阶 n 归纳，n=1 时，显然.
+
+对 $n$ 阶方阵 $A$ ，记 $A = \begin{bmatrix} A_1 & b \\ c & a_{\mathrm{aa}} \end{bmatrix}$ ，其中 $A_1$ 为 $n - 1$ 阶方阵， $b$ 为列， $c$ 为行， $a_{\mathrm{aa}} \in \mathbb{R}$ ，则
+
+\[
+\left[ \begin{array}{c c} I & 0 \\ - c A _ {1} ^ {- 1} & 1 \end{array} \right] \left[ \begin{array}{c c} A _ {1} & b \\ c & a _ {\mathrm{ss}} \end{array} \right] \left[ \begin{array}{c c} I & - A _ {1} ^ {- 1} b \\ 0 & 1 \end{array} \right] = \left[ \begin{array}{c c} A _ {1} & 0 \\ 0 & a _ {\mathrm{ss}} - c A _ {1} ^ {- 1} b \end{array} \right].\tag{4.4.5}
+\]
+
+记 $a = a_{mn} - cA_1^{-1}b\in \mathbb{R}$ ，则
+
+\[
+A ^ {- 1} = \left[ \begin{array}{c c} I & - A _ {1} ^ {- 1} b \\ 0 & 1 \end{array} \right] \left[ \begin{array}{c c} A _ {1} ^ {- 1} & \\ & a ^ {- 1} \end{array} \right] \left[ \begin{array}{c c} I & 0 \\ - c A _ {1} ^ {- 1} & 1 \end{array} \right].
+\]
+
+由(4.4.5)式取行列式知 $|A|=|A_{1}|a$ ，故由 $|A|,|A_{1}|>0$ 知a>0。再因b与c的元素均为负数，由归纳法假设知 $A_{1}^{-1}$ 元素均为正数，故知 $A^{-1}$ 的元素均为正数。
+
+例4.15 若 $A$ 为幂等方阵（即 $A^2 = A$ ），证明：存在可逆方阵 $P$ 使
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right].
+\]
+
+证明 设有可逆方阵 $P, Q$ 使
+
+\[
+A = P \left[ \begin{array}{c c} I, & 0 \\ 0 & 0 \end{array} \right] Q.
+\]
+
+由 $A^2 = A$ 可知
+
+\[
+P \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] Q P \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] Q = P \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] Q.
+\]
+
+记 $QP = R = \left[ \begin{array}{cc}R_{1} & R_{2}\\ R_{3} & R_{4} \end{array} \right]$ ，则
+
+\[
+\begin{array}{c} \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] \left[ \begin{array}{c c} R _ {1} & R _ {2} \\ R _ {3} & R _ {4} \end{array} \right] \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] = \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right], \\ R _ {1} = I _ {r}. \end{array}
+\]
+
+故
+
+\[
+Q = R P ^ {- 1} = \left[ \begin{array}{c c} I _ {r} & R _ {2} \\ R _ {3} & R _ {4} \end{array} \right] P ^ {- 1},
+\]
+
+\[
+A = P \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] Q = P \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] \left[ \begin{array}{c c} I _ {r} & R _ {2} \\ R _ {3} & R _ {4} \end{array} \right] P ^ {- 1} = P \left[ \begin{array}{c c} I _ {r} & R _ {2} \\ 0 & 0 \end{array} \right] P ^ {- 1},
+\]
+
+再令 $S = \begin{bmatrix} I_r & -R_2 \\ 0 & I \end{bmatrix}$ ，则 $S^{-1}P^{-1}APS = \begin{bmatrix} I_r & 0 \\ 0 & 0 \end{bmatrix}$ .
+
+例4.16（1）(Sylvester不等式）设 $A$ ， $C$ 为 $m\times n$ ， $n\times q$ 矩阵，证明：
+
+\[
+\mathrm{r} (A) + \mathrm{r} (C) \leqslant \mathrm{r} (A C) + n;
+\]
+
+(2) (Frobenius(弗罗贝尼乌斯)不等式) 设 $A, B, C$ 为 $m \times n, n \times p, p \times q$ 矩阵，证明：
+
+\[
+\mathrm{r} (A B) + \mathrm{r} (B C) \leqslant \mathrm{r} (A B C) + \mathrm{r} (B).
+\]
+
+证明 注意
+
+\[
+\left[ \begin{array}{c c} I & - A \\ 0 & I \end{array} \right] \left[ \begin{array}{c c} A B & 0 \\ B & B C \end{array} \right] \left[ \begin{array}{c c} I & - C \\ 0 & I \end{array} \right] = \left[ \begin{array}{c c} 0 & - A B C \\ B & 0 \end{array} \right],
+\]
+
+故由秩与非零子式的关系知
+
+\[
+\mathrm{r} (A B) + \mathrm{r} (B C) \leqslant \mathrm{r} \left[ \begin{array}{c c} A B & 0 \\ B & B C \end{array} \right] = \mathrm{r} \left[ \begin{array}{c c} 0 & - A B C \\ B & 0 \end{array} \right] = \mathrm{r} (A B C) + \mathrm{r} (B).
+\]
+
+其中第一个符号“ $\leqslant$ ”可这样看出：在矩阵 $\begin{bmatrix} AB & 0 \\ B & BC \end{bmatrix}=M$ 中， $AB$ 的 $\tau(AB)$ 阶非零子式和 $BC$ 的 $\tau(BC)$ 阶非零子式所在的行和列，是 $M$ 的一个 $\tau(AB)+\tau(BC)$ 阶非零子式（因 $M$ 的右上角为0）。于是得Frobenius不等式。令 $B=I_{n}$ ，则得Sylvester不等式。
+
+例4.17 设 $A, B$ 分别为 $m \times n$ 和 $n \times m$ 矩阵，证明： $\mathrm{r}(A) + \mathrm{r}(B) = \mathrm{r}(AB) + n$ 的充分必要条件为存在矩阵 $X, Y$ 使得 $XA - BY = I_n$ .
+
+证明 由例4.16知只需证明
+
+\[
+\mathbf {r} \left[ \begin{array}{c c} {{A}} & {{0}} \\ {{0}} & {{B}} \end{array} \right] = \mathbf {r} \left[ \begin{array}{c c} {{A}} & {{0}} \\ {{I}} & {{B}} \end{array} \right] \Leftrightarrow \text {存在} X, Y \text {使} X A - B Y = I _ {\star}.\tag{4.4.6}
+\]
+
+( $\Leftarrow$ ) 由下式即得：
+
+\[
+\left[ \begin{array}{l l} I _ {n} & 0 \\ - X & I _ {n} \end{array} \right] \left[ \begin{array}{l l} A & 0 \\ I _ {n} & B \end{array} \right] \left[ \begin{array}{l l} I _ {n} & 0 \\ Y & I _ {n} \end{array} \right] = \left[ \begin{array}{l l} A & 0 \\ 0 & B \end{array} \right].
+\]
+
+(⇒) 设
+
+\[
+P _ {1} A Q _ {1} = \left[ \begin{array}{c c} I, & 0 \\ 0 & 0 \end{array} \right], P _ {2} B Q _ {2} = \left[ \begin{array}{c c} I, & 0 \\ 0 & 0 \end{array} \right],
+\]
+
+则
+
+\[
+\left[ \begin{array}{c c} P _ {1} & 0 \\ 0 & P _ {2} \end{array} \right] \left[ \begin{array}{c c} A & 0 \\ 0 & B \end{array} \right] \left[ \begin{array}{c c} Q _ {1} & 0 \\ 0 & Q _ {2} \end{array} \right] = \left[ \begin{array}{c c} P _ {1} A Q _ {1} & 0 \\ 0 & P _ {2} B Q _ {2} \end{array} \right] = \left[ \begin{array}{c c c c} I _ {r} & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & I _ {r} & 0 \\ 0 & 0 & 0 & 0 \end{array} \right],\tag{4.4.7}
+\]
+
+\[
+\left[ \begin{array}{c c} P _ {1} & 0 \\ 0 & P _ {2} \end{array} \right] \left[ \begin{array}{c c} A & 0 \\ I & B \end{array} \right] \left[ \begin{array}{c c} Q _ {1} & 0 \\ 0 & Q _ {2} \end{array} \right] = \left[ \begin{array}{c c} P _ {1} A Q _ {1} & 0 \\ P _ {2} Q _ {1} & P _ {2} B Q _ {2} \end{array} \right] = \left[ \begin{array}{c c c c} I, & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ C _ {1} & C _ {2} & I, & 0 \\ C _ {3} & C _ {4} & 0 & 0 \end{array} \right].\tag{4.4.8}
+\]
+
+对(4.4.8)式右端的方阵作行、列初等变换可消去 $C_1, C_3, C_2$ ，从而也就消去了 $C_4$ （因为(4.4.7)，(4.4.8)两式右端方阵的秩应相等）。把(4.4.8)式右端分块，记为
+
+\[
+\left[ \begin{array}{c c} E _ {1} & 0 \\ C & E _ {2} \end{array} \right],
+\]
+
+其中
+
+\[
+E _ {1} = \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right], E _ {2} = \left[ \begin{array}{c c} I _ {s} & 0 \\ 0 & 0 \end{array} \right], C = \left[ \begin{array}{c c} C _ {1} & C _ {2} \\ C _ {3} & C _ {4} \end{array} \right].
+\]
+
+于是上述消去 $C_1$ 的行变换相当于
+
+\[
+\left[ \begin{array}{c c} - C _ {1} & 0 \\ 0 & 0 \end{array} \right] \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & 0 \end{array} \right] + \left[ \begin{array}{c c} C _ {1} & C _ {2} \\ C _ {3} & C _ {4} \end{array} \right] = \left[ \begin{array}{c c} 0 & C _ {2} \\ C _ {3} & C _ {4} \end{array} \right].
+\]
+
+这样一来，上述消去 $C_1, C_3, C_2$ （和 $C_4$ ）的初等变换就相当于有矩阵 $U$ 和 $V$ 使
+
+\[
+U E _ {1} + E _ {2} V + C = 0,
+\]
+
+即
+
+\[
+\begin{array}{c} U P _ {1} A Q _ {1} + P _ {2} B Q _ {2} V = - P _ {2} Q _ {1}, \\ (P _ {2} ^ {- 1} U P _ {1}) A + B (Q _ {2} V Q _ {1} ^ {- 1}) = - I, \end{array}
+\]
+
+即所欲证.
+
+例4.18 证明：对任一方阵 $A$ ，有
+
+\[
+\mathrm{r} \left(A ^ {2}\right) + \mathrm{r} \left(A ^ {2} - A\right) + \mathrm{r} \left(A ^ {3} + A ^ {2}\right) = \mathrm{r} (A) + \mathrm{r} \left(A ^ {2}\right) + \mathrm{r} \left(A ^ {4} - A ^ {2}\right).
+\]
+
+证明 只需证明如下方阵 M 相抵于 N:
+
+\[
+M = \left( \begin{array}{c c c} A ^ {2} & & \\ & A ^ {2} - A & \\ & & A ^ {3} + A ^ {2} \end{array} \right), N = \left( \begin{array}{c c c} A & & \\ & A ^ {2} & \\ & & A ^ {4} - A ^ {2} \end{array} \right).
+\]
+
+对 $M$ 作相抵变换： $\mathbf{r}_2 + \mathbf{r}_1, -\mathbf{c}_1 + \mathbf{c}_2$ （意思分别是：第2（分块）行加到第1行，
+
+第1列的-1倍加到第2列）， $(A - I)r_{1} + r_{2}$ ， $A\mathbf{c}_2 + \mathbf{c}_1$ ， $\mathbf{c}_1\leftrightarrow -\mathbf{c}_2$ ，则得到
+
+\[
+M ^ {\prime} = \left( \begin{array}{c c c} A & & \\ & A ^ {3} - A ^ {2} & \\ & & A ^ {3} + A ^ {2} \end{array} \right),
+\]
+
+再对 $M^{\prime}$ 的右下方2个子方阵作变换：
+
+\[
+\mathrm{r} _ {3} + \mathrm{r} _ {2}, - \mathrm{c} _ {2} + \mathrm{c} _ {3}, \mathrm{c} _ {2} \leftrightarrow \mathrm{c} _ {3} / 2, - (A - I) \mathrm{c} _ {2} + \mathrm{c} _ {3}, - 2 ^ {- 1} (A + I) \mathrm{r} _ {2} + \mathrm{r} _ {3},
+\]
+
+末行再乘-2，即得到 $N$
+
+说明 像例4.18一类的等式，我们还可以随手写出很多，例如：
+
+\[
+\begin{array}{c} \mathrm{r} (A) + \mathrm{r} (A - I) = \mathrm{r} (I) + \mathrm{r} (A ^ {2} - A), \\ \mathrm{r} (A + I) + \mathrm{r} (A - I) = \mathrm{r} (I) + \mathrm{r} (A ^ {2} - I), \\ \mathrm{r} (A ^ {2}) + \mathrm{r} (A ^ {3} - A) + \mathrm{r} (A ^ {4} + A ^ {3}) = \mathrm{r} (A) + \mathrm{r} (A ^ {3} + A ^ {2}) + \mathrm{r} (A ^ {5} - A ^ {3}). \end{array}
+\]
+
+得到这些等式的方法如下(以最后一个为例): 把 A 换为(或视为)不定元 x。等式左面涉及 s=3 个多项式: $x^{2}$ , $x^{3}-x$ , $x^{4}+x^{3}$ , 其准素因子(即“不可约多项式的幂”因子, 也称为初等因子)为: $x^{2}$ ; $x_{1}$ , $x_{1}+1$ , $x-1$ ; $x^{7}$ , $x+1$ 。对每个不可约多项式, 由其高次幂逐渐下取, 构成 s=3 个多项式: $x^{2}(x+1)(x-1)$ , $x^{2}(x+1)$ , x(注意后者是前者的因子), 即得到等式右边的 s=3 个多项式.
+
+这些等式均可与上述类似证明。证明过程看似偶然，实则有严格的理论根据，故必能成功。由后面7.8节要讲到的多项式矩阵Smith标准形和不变因子、初等因子理论可知，任意多项式为系数的矩阵 $M=(a_{q}(x))$ 可经过行和列的初等变换化为对角形 $N=\mathrm{diag}(d_{1}(x),\cdots,d_{n}(x),0)$ ，而且 $d_{1}(x)\mid d_{n+1}(x)$ 。（特别地， $M=\mathrm{diag}(b_{1}(x),\cdots,b_{n}(x))$ 可化为 $N=\mathrm{diag}(d_{1}(x),\cdots,d_{n}(x))$ 。）
+
+\section{矩阵与映射}
+
+设 $A$ 为域 $F$ 上的 $m \times n$ 矩阵， $F^{(n)}$ 为 $F$ 上 $n$ 维列向量空间。“用 $A$ 乘”引起 $F^{(n)}$ 到 $F^{(n)}$ 的映射
+
+\[
+\begin{array}{c}\varphi_ {A}: F ^ {(n)} \rightarrow F ^ {(m)},\\x \longmapsto A x,\end{array}
+\]
+
+有时也记 $\varphi_{A}$ 为 $A$ 或 $\varphi_{A / F^{(n)}}$ 。注意 $\varphi_{A}$ 有如下性质：
+
+\[
+\begin{array}{c} \varphi_ {A} (x _ {1} + x _ {2}) = \varphi_ {A} (x _ {1}) + \varphi_ {A} (x _ {2}) \quad (x _ {1}, x _ {2} \in F ^ {(n)}), \\ \varphi_ {A} (\lambda x) = \lambda \varphi_ {A} (x) \quad (\lambda \in F, \quad x \in F ^ {(n)}). \end{array}
+\]
+
+满足这样性质的映射称为“线性映射”.
+
+\[
+\ker (A) = \{x \in F ^ {(n)} \mid A x = 0 \}
+\]
+
+称为映射 $\varphi_{A}$ 的核(kernel)，就是线性方程组 $Ax = 0$ 的解子空间 $(\subset F^{(n)})$ ，也称为 $A$ 的零(化)空间(null space)，记为 Null(A)，其维数称为 $A$ 的零度(nullity)，记为 null(A)，即 $n - r(A)$ 。而
+
+\[
+\operatorname{Im} (A) = \left| A x \right| x \in F ^ {(n)} | = A F ^ {(n)}
+\]
+
+称为映射 $\varphi_{A}$ 的像 (Image)，也记为 $AF^{(n)}$ 或 $\varphi_{A}(F^{(n)})$ ，是 $F^{(m)}$ 的子空间。若记 A 的列为 $\alpha_{1},\cdots,\alpha_{n}$ ，则像
+
+\[
+A x = \left(\alpha_ {1}, \dots , \alpha_ {n}\right) \left[ \begin{array}{c} x _ {1} \\ \vdots \\ x _ {n} \end{array} \right] = x _ {1} \alpha_ {1} + \dots + x _ {n} \alpha_ {n}
+\]
+
+是 $A$ 的列的线性组合。由于 $\pmb{x}$ 可取 $F^{(n)}$ 中任意向量，故像空间 $\operatorname{Im}(A)$ 等于 $A$ 的列生成的子空间（称为 $A$ 的列空间）：
+
+\[
+\operatorname{Im} (A) = F \alpha_ {1} + \dots + F \alpha_ {n} = \operatorname{Col} (A).
+\]
+
+特别地，像空间维数等于 $A$ 的秩，即
+
+\[
+\dim (\operatorname{Im} (A)) = \mathrm{r} \{\alpha_ {1}, \dots , \alpha_ {n} \} = \mathrm{r} (A).
+\]
+
+我们看到像空间维数与核子空间的维数之和是 $n$ ，即
+
+\[
+\dim (\operatorname{Im} (A)) + \dim (\ker (A)) = n.
+\]
+
+线性映射有一个有趣现象，即任一 $b \in \operatorname{Im}(A)$ 的原像（集合）
+
+\[
+\varphi_ {A} ^ {- 1} (b) = | x \in F ^ {(n)} | A x = b \} \quad (\text { 即方程 } A x = b \text { 的解集 })
+\]
+
+恰为核的平移(陪集) $x_{0}+\ker(A)$ ，其中 $x_{0}$ 是b的任意一个原像。事实上，对任一 $x\in\ker(A)$ ，显然 $A(x_{0}+x)=Ax_{0}+Ax=Ax_{0}=b$ ，即 $x_{0}+x\in\varphi_{A}^{-1}(b)$ 。反之，对任一 $x\in\varphi_{A}^{-1}(b)$ ，显然 $A(x-x_{0})=b-b=0$ ，即 $x-x_{0}\in\ker(A)$ ，故 $x\in x_{0}+\ker(A)$ 。因此由上节列独立阵性质，立得下面的结论。
+
+定理4.5 记 $\varphi_{A}$ 为“乘 $A$ 映射”： $F^{(n)} \to F^{(m)}$ ， $x \longmapsto Ax$ ，则
+
+(1) $\varphi_{A}$ 为单射当且仅当 A 为列独立阵（即 A 的列向量组线性无关）；
+
+(2) $\varphi_{A}$ 为满射当且仅当 A 为行独立阵(即 A 的行向量组线性无关);
+
+(3) $\varphi_{A}$ 为双射当且仅当 A 为可逆方阵.
+
+证明（1）若 $A$ 为列独立阵，则 $\ker (A) = |x\in F^{(n)}|Ax = 0| = 0$ ，故 $\varphi_{A}$ 为单射．当 $A$ 不是列独立阵时， $\ker (A)\neq 0$ ，故 $\varphi_{A}$ 不是单射.
+
+(2) $\varphi_{A}$ 为满射 $\Leftrightarrow \operatorname{Im}(A) = F^{(m)} \Leftrightarrow \dim (\operatorname{Im}(A)) = m \Leftrightarrow r(A) = m \Leftrightarrow A$ 为行独立阵.
+
+(3) 由(1)和(2)即得.
+
+例4.19 设 $A = (1,0,0)$ ，则 $Ax = (1,0,0)\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = x_1 \in F^{(1)}$ 。当 $F = R$ 时，映射 $\varphi_A$ 就是 $\mathbb{R}^3$ 中（从原点出发）的向量到 $x_1$ 轴上的投影，是满射。
+
+例4.20 设 $A = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}$ ，则 $Ax = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} x_1 = \begin{bmatrix} x_1 \\ 0 \\ 0 \end{bmatrix} \in F^{(3)}$ 。当 $F = R$ 时， $\varphi_A$ 就把 $x_1$
+
+轴嵌入到空间 $\mathbb{R}^3$ 中去，是单射.
+
+例4.21 设 $A = \begin{bmatrix} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{bmatrix}$ , $F^{(s)} = F^{(m)} = \mathbb{R}^{(2)}$ . 显然 $\varphi_A$ 把 $\varepsilon_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ 映为 $\begin{bmatrix} \cos \theta \\ \sin \theta \end{bmatrix}$ , 把 $\varepsilon_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ 映为 $\begin{bmatrix} -\sin \theta \\ \cos \theta \end{bmatrix}$ . 因而 $\varphi_A$ 是把 $\mathbb{R}^{(2)}$ 中（从原点出发的）向量均绕原点旋转 $\theta$ 角, $\varphi_A$ 是双射.
+
+注意对于任一向量组 $\alpha_{1},\cdots,\alpha_{s}\in F^{(s)}$ ，若 $\alpha_{1},\cdots,\alpha_{s}$ 线性相关，则其像 $A\alpha_{1},\cdots,A\alpha_{s}$ 必定线性相关；但当 $\alpha_{1},\cdots,\alpha_{s}$ ，线性无关时， $A\alpha_{1},\cdots,A\alpha_{s}$ 仍可能线性相关。故总有
+
+\[
+\mathrm{r} (A \alpha_ {1}, \dots , A \alpha_ {s}) \leqslant \mathrm{r} (\alpha_ {1}, \dots , \alpha_ {s}).
+\]
+
+但当 $A = C$ 是列独立阵时，亦即 $\varphi_{A}$ 是单射时，二者是相等的，即
+
+\[
+\mathrm{r} \left(C \alpha_ {1}, \dots , C \alpha_ {s}\right) = \mathrm{r} \left(\alpha_ {1}, \dots , \alpha_ {s}\right).
+\]
+
+当 $n = m$ 时，方阵 $A$ 定义了 $F^{(n)}$ 到自身的线性映射 $\varphi_{A}$ ，称为线性变换，此时 $\varphi_{A}$ 是单射 $\Leftrightarrow \varphi_{A}$ 是满射 $\Leftrightarrow \varphi_{A}$ 是双射 $\Leftrightarrow \det A \neq 0$ .
+
+现设 $V$ 是 $F^{(n)}$ 的一个子空间，则 $\varphi_{A}$ 限制到 $V$ 上给出映射 $\varphi_{A / V} = \psi_{A}$ ，即
+
+\[
+\begin{array}{c}\psi_ {A}: V \rightarrow F ^ {(m)},\\x \longmapsto A x.\end{array}
+\]
+
+定理4.5对于 $\psi_{A}$ 一般不再成立，例如当 $V = 0$ 时，无论 $A$ 如何 $\psi_{A}$ 总是单射。但对任意 $V$ 有如下重要的维数定理。
+
+定理4.6
+
+\[
+\dim (V) = \dim (\ker (\psi_ {A})) + \dim (\operatorname{Im} (\psi_ {A})).
+\]
+
+即核 $|x \in V | Ax = 0|$ 的维数与像 $AV = \psi_A V$ 的维数之和，等于原空间的维数.
+
+证明 取 $\ker(\psi_{k})$ 的基 $\alpha_{1},\cdots,\alpha_{s}$ ，扩充为 V 的基 $\alpha_{1},\cdots,\alpha_{s},\cdots,\alpha_{d}$ 。我们断言， $A\alpha_{s+1},\cdots,A\alpha_{d}$ 即为像空间 AV 的基。首先，AV 中任一向量 y 应是某 $x=s_{1}\alpha_{1}+\cdots+x_{s}\alpha_{s}+\cdots+x_{d}\alpha_{d}$ 的像，即 Ax=y，于是由于 $\alpha_{1},\cdots,\alpha_{s}$ 是核中元素，故
+
+\[
+\begin{array}{r l} y & = A x = x _ {1} A \alpha_ {1} + \dots + x _ {s} A \alpha_ {s} + \dots + x _ {d} A \alpha_ {d} \\ & = x _ {s + 1} A \alpha_ {s + 1} + \dots + x _ {d} A \alpha_ {d}. \end{array}
+\]
+
+其次，若有不全为零的 $\lambda_{i+1},\cdots,\lambda_{d}\in F$ 使
+
+\[
+\lambda_ {s + 1} A \alpha_ {s + 1} + \dots + \lambda_ {d} A \alpha_ {d} = 0,
+\]
+
+则
+
+\[
+A \left(\lambda_ {s + 1} \alpha_ {s + 1} + \dots + \lambda_ {d} \alpha_ {d}\right) = 0.
+\]
+
+故
+
+\[
+\lambda_ {s + 1} \alpha_ {s + 1} + \dots + \lambda_ {d} \alpha_ {d} \in \ker (\psi_ {A}),
+\]
+
+矛盾．故知 $A\alpha_{s+1}, \cdots, A\alpha_{d}$ 是 AV 的基，也即 $\dim(AV) = d - s$ .
+
+例 4.22 设 A, B, C 分别为域 F 上 $m \times n$ , $n \times p$ , $p \times q$ 矩阵. 证明：
+
+(1) (Sylvester 不等式) $\mathrm{r}(A) + \mathrm{r}(B) \leqslant \mathrm{r}(AB) + n;$
+
+(2) (Frobenius 不等式) $\mathbf{r}(AB) + \mathbf{r}(BC) \leqslant \mathbf{r}(ABC) + \mathbf{r}(B)$ .
+
+证明（1） $A$ 作用于 $B$ 的列空间 $\operatorname{Col}(B) = BF^{(p)}$ 上，引起线性映射
+
+\[
+\varphi_ {A / B}: B F ^ {(p)} \longrightarrow A B F ^ {(p)} \subset F ^ {(m)}, B x \longmapsto A B x.
+\]
+
+其像 $\operatorname{Im}(\varphi_{A / B}) = ABF^{(p)}$ 即 $AB$ 的列空间（列的线性组合全体），故维数 $\dim (\operatorname{Im}(\varphi_{A / B})) = r(AB)$ 而 $BF^{(p)}$ 的维数为 $r(B)$ ，故由维数公式
+
+\[
+\dim (B F ^ {(p)}) = \dim (\operatorname{Im} (\varphi_ {A / B})) + \dim (\ker (\varphi_ {A / B})),
+\]
+
+即知
+
+\[
+\begin{array}{r l} \mathrm{r} (B) & = \mathrm{r} (A B) + \dim (\ker (\varphi_ {A / B})) \\ & \leqslant \mathrm{r} (A B) + \dim (\ker (\varphi_ {A / F (n)})) \\ & = \mathrm{r} (A B) + (n - \mathrm{r} (A)), \end{array}
+\]
+
+其中小于等于号是因为 $BF^{(p)}\subset F^{(n)}$ ，故 $\ker (\varphi_{A / B})\subset \ker (\varphi_{A / F(a)})$
+
+(2) A 作用于 BC 的列空间 $\mathrm{Col}(BC)=BCF^{(q)}$ ，引起线性映射
+
+\[
+\varphi_ {A / B C}: B C F ^ {(q)} \longrightarrow A B C F ^ {(q)} \subset F ^ {(m)}, B C x \longmapsto A B C x.
+\]
+
+其像 $ABCF^{(q)}$ 是 $ABC$ 的列空间，维数为 $\mathbf{r}(ABC)$ 。而 $BCF^{(q)}$ 的维数是 $\mathbf{r}(BC)$ ，故
+
+\[
+\begin{array}{r l} \mathrm{r} (B C) & = \mathrm{r} (A B C) + \dim (\ker (\varphi_ {A / B C})) \\ & \leqslant \mathrm{r} (A B C) + \dim (\ker (\varphi_ {A / B})) \\ & = \mathrm{r} (A B C) + \mathrm{r} (B) - \mathrm{r} (A B), \end{array}
+\]
+
+其中小于等于号是因为 $BCF^{(q)} \subset BF^{(p)}$ .
+
+\section{矩阵的广义逆}
+
+E. H. Moore(穆尔)在1920年提出矩阵的广义逆概念。R. Penrose(彭罗斯)在1955年进一步提出满足4个条件的唯一的广义逆。此后广义逆在理论和应用上都渐重要。
+
+定义4.5 设 $A$ 为 $m \times n$ 复(或实)矩阵. 满足如下4个条件的矩阵 $A^{+}$ 称为 $A$ 的加号(或Moore-Penrose)广义逆：
+
+(1) $AA^{+}A = A;$
+
+(2) $A^{+}AA^{+}=A^{+}$ ;
+
+(3) $(\overline{AA^+})^{\mathrm T}=AA^+$；
+
+(4) $(\overline{A^+A})^{\mathrm T}=A^+A$（即 $AA^+,A^+A$ 均为 Hermite 方阵）。
+
+定理4.7 任意复矩阵 $A$ 的 Moore--Penrose 广义逆 $A^+$ 存在且唯一。若 $A=0$，则 $A^+=0$（尺寸为 $n\times m$）；若 $\operatorname{rank} A=r>0$，取满秩分解 $A=CR$，其中 $C\in\mathbb C^{m\times r}$ 列满秩，$R\in\mathbb C^{r\times n}$ 行满秩，则
+
+\[
+A ^ {+} = \overline {{{R}}} ^ {T} (R \overline {{{R}}} ^ {T}) ^ {- 1} (\overline {{{C}}} ^ {T} C) ^ {- 1} \overline {{{C}}} ^ {T}.
+\]
+
+证明 当 $A = C$ 为列独立（列满秩）阵时， $C$ 有左逆 $X$ 使 $XC = I$ ，当然左逆不一定是唯一的。显然下式为 $C$ 的一个左逆：
+
+\[
+C^+=(\overline C^{\mathrm T}C)^{-1}\overline C^{\mathrm T},
+\]
+
+因任意非零 $z\in\mathbb C^r$ 都满足 $z^H C^HCz=\|Cz\|^2>0$（$H$ 表示共轭转置），故 $C^HC$ 可逆。$C^+$ 满足定义4.5的四个条件。
+
+同样可知，行独立阵 $A = R$ 有如下右逆 $R^{+}$ ，它就是 $R$ 的加号广义逆：
+
+\[
+R^+=\overline R^{\mathrm T}(R\overline R^{\mathrm T})^{-1}.
+\]
+
+设 A = CR，显然 $A^{+} = R^{+} C^{+}$ 满足定义 4.5。即得定理中的加号广义逆 $A^{+}$ 。
+
+再证 $A^+$ 的唯一性. 设 $X_{1}$ 和 $X_{2}$ 均为 $A$ 的加号广义逆，则
+
+\[
+\begin{array}{r l} X _ {1} & = X _ {1} A X _ {1} = X _ {1} A X _ {2} A X _ {1} = X _ {1} \left(\overline {{A X _ {2}}}\right) ^ {\mathrm{T}} \left(\overline {{A X _ {1}}}\right) ^ {\mathrm{T}} = X _ {1} \left(\overline {{A X _ {1} A X _ {2}}}\right) ^ {\mathrm{T}} \\ & = X _ {1} \left(\overline {{A X _ {2}}}\right) ^ {\mathrm{T}} = X _ {1} A X _ {2}. \end{array}
+\]
+
+由对称性，同理可推知 $X_{1}AX_{2} = X_{2}$ ，即得 $X_{1} = X_{2}$ 详细写出为
+
+\[
+\begin{array}{r l} {X _ {2}} & {= X _ {2} A X _ {2} = X _ {2} A X _ {1} A X _ {2} = \left(\overline {{X _ {2} A}}\right) ^ {\top} \left(\overline {{X _ {1} A}}\right) ^ {\top} X _ {2}} \\ & {= \left(\overline {{X _ {1} A X _ {2} A}}\right) ^ {\top} X _ {2} = \left(\overline {{X _ {1} A}}\right) ^ {\top} X _ {2} = X _ {1} A X _ {2}.} \end{array}
+\]
+
+引理4.3 (1) $(A^{+})^{+} = A$ ，即 $A$ 与 $A^{+}$ 互为加号广义逆；
+
+(2) $r(A) = r(A^{+}) = r(A^{+}A) = r(AA^{+})$ .
+
+证明 (1) 由定义即知.
+
+(2) 由 $A = AA^{+}A$ 和 $A^{+} = A^{+}AA^{+}$ ，知 $\mathbf{r}(A) \leqslant \mathbf{r}(AA^{+}) \leqslant \mathbf{r}(A^{+})$ 和 $r(A^{+}) \leqslant \mathbf{r}(AA^{+}) \leqslant \mathbf{r}(A)$ 即得.
+
+例 4.23 $0^{+}=0$ , $\mathrm{diag}(\lambda_{1},\cdots,\lambda_{r},0,\cdots,0)^{*}=\mathrm{diag}(\lambda_{1}^{-1},\cdots,\lambda_{r}^{-1},0,\cdots,0)$
+
+\[
+\left[ \begin{array}{c c} I _ {r} & \\ & 0 \end{array} \right] ^ {*} = \left[ \begin{array}{c c} I _ {r} & \\ & 0 \end{array} \right], \left[ \begin{array}{c} I _ {r} \\ 0 \end{array} \right] ^ {*} = (I _ {r}, 0), (I _ {r}, 0) ^ {+} = \left[ \begin{array}{c} I _ {r} \\ 0 \end{array} \right].
+\]
+
+定义4.6 满足 $AA^{-}A = A$ 的矩阵 $A^{-}$ 称为 $A$ 的减号广义逆，或（一般）广
+
+义逆.
+
+定理4.8 设复矩阵 $A$ 相抵于 $PAQ = \begin{bmatrix} I_r & \\ & 0 \end{bmatrix}$ ，则 $A$ 的所有（减号）广义逆为
+
+\[
+A ^ {-} = Q \left[ \begin{array}{c c} I _ {r} & Y _ {2} \\ Y _ {3} & Y _ {4} \end{array} \right] P,
+\]
+
+其中 $Y_{2}, Y_{3}, Y_{4}$ 的元素为任意复数，故 $A^{-}$ 不唯一，其秩也不唯一（除非 $A$ 可逆）.
+
+证明 $AA^{-}A = A$ 相当于
+
+\[
+(P A Q) (Q ^ {- 1} A ^ {-} P ^ {- 1}) (P A Q) = P A Q.
+\]
+
+记 $Q^{-1}A^{-}P^{-1} = \left[ \begin{array}{cc}Y_{1} & Y_{2}\\ Y_{3} & Y_{4} \end{array} \right]$ ，则有
+
+\[
+\left[ \begin{array}{c c} {I _ {r}} & \\ & {0} \end{array} \right] \left[ \begin{array}{c c} {Y _ {1}} & {Y _ {2}} \\ {Y _ {3}} & {Y _ {4}} \end{array} \right] \left[ \begin{array}{c c} {I _ {r}} & \\ & {0} \end{array} \right] = \left[ \begin{array}{c c} {I _ {r}} & \\ & {0} \end{array} \right], \text {即} \left[ \begin{array}{c c} {Y _ {1}} & \\ & {0} \end{array} \right] = \left[ \begin{array}{c c} {I _ {r}} & \\ & {0} \end{array} \right],
+\]
+
+故 $Y_{1} = I_{r}$ 即得定理.
+
+类似地，满足定义4.5中条件(1)和(3)的矩阵记为 $A_{i}^{-}$ ，称为A的最小二乘广义逆。满足条件(1)和(4)的矩阵记为 $A_{m}^{-}$ ，称为A的极小范数广义逆。 $A_{i}^{-}, A_{m}^{-}, A^{+}$ 三种广义逆，都可在一般广义逆 $A^{-}$ 的形式(定理4.8)的基础上，继续代入各自的约束条件求得。特别地，定理4.7可另证；将定理4.8中 $A^{-}$ 代入定义4.5的后3个条件，即可得 $A^{+}$ 。
+
+定理 4.9 （1）齐次线性方程组 Ax=0 的解全体为
+
+\[
+x = (I - A ^ {-} A) x,
+\]
+
+其中 $A^{-}$ 过(即遍历) $A$ 的广义逆， $z$ 过列向量.
+
+(2) 非齐次线性方程组 Ax=b 有解当且仅当 $b=AA^{-}b(A^{-}$ 为某广义逆). 有解时解全体为 $x=A^{-}b$ ， $A^{-}$ 过 A 的广义逆.
+
+证明（1）因 $0 = A - AA^{-}A = A(I - A^{-}A)$ ，故知 $(I - A^{-}A)x$ 均为解。反之设 $x$ 为 $Ax = 0$ 的解，则 $x = x - A^{-}Ax = (I - A^{-}A)x$ 为定理中形式。
+
+(2) 若 $b = AA^{-}b$ ，则 $A(A^{-}b) = AA^{-}b = b$ ，故 $A^{-}b$ 为 $Ax = b$ 的解。反之，若 $Ax = b$ 有解，则 $AA^{-}b = AA^{-}(Ax) = (AA^{-}A)x = Ax = b$ 。现只要再证当 $Ax = b$ 有解 $x$ 时，存在 $A$ 的某广义逆 $A^{-}$ 使 $x = A^{-}b$ 。
+
+若设 $A = P\left[ \begin{array}{cc}I_r & 0\\ 0 & 0 \end{array} \right]Q$ ，则 $A^{-} = Q^{-1}\left[ \begin{array}{cc}I_r & Y_2\\ Y_3 & Y_4 \end{array} \right]P^{-1}$ ，其中 $Y_{2},Y_{3},Y_{4}$ 的元素可任取．于是由 $Ax = b$ 知
+
+\[
+\left[ \begin{array}{c c} I, & 0 \\ 0 & 0 \end{array} \right] Q x = P ^ {- 1} b.
+\]
+
+若要 $x = A^{-}b$ ，则需
+
+\[
+\begin{array}{r l} Q \mathbf {x} & = Q A ^ {-} b = \left[ \begin{array}{l l} I _ {r} & Y _ {2} \\ Y _ {3} & Y _ {4} \end{array} \right] P ^ {- 1} b \\ & = \left[ \begin{array}{l l} I _ {r} & Y _ {2} \\ Y _ {3} & Y _ {4} \end{array} \right] \left[ \begin{array}{l l} I _ {r} & 0 \\ 0 & 0 \end{array} \right] Q \mathbf {x} = \left[ \begin{array}{l l} I _ {r} & 0 \\ Y _ {3} & 0 \end{array} \right] Q \mathbf {x}. \end{array}
+\]
+
+记列向量 $Qx = \begin{bmatrix} S_1 \\ S_2 \end{bmatrix}$ ，则上式相当于
+
+$\left[\begin{array}{l}S_{1}\\ S_{2}\end{array}\right]=\left[\begin{array}{ll}I,&0\\ Y_{3}&0\end{array}\right]\left[\begin{array}{l}S_{1}\\ S_{2}\end{array}\right]$ ，即 $S_{2}=Y_{3}S_{1}$ .
+
+注意 $\begin{bmatrix}S_{1}\\ 0\end{bmatrix}=P^{-1}b\neq0$ ，故 $S_{1}\neq0$ ，设 $S_{i}=\begin{bmatrix}c_{1}\\ c_{2}\\ \vdots\end{bmatrix}$ ，其中 $c_{i}\neq0$ ，则只需取矩阵 $Y_{3}$ 的第i列为 $c_{i}^{-1}S_{2}$ ，其余列均为0，便有 $Y_{3}S_{1}=S_{2}$ 。对这样的 $Y_{3}$ 便有 $x=A^{-}b$ 。
+
+\section{最小二乘法}
+本节以实矩阵为主；若推广至复矩阵，应将转置替换为共轭转置，内积相应改为 Hermite 内积。
+
+当线性方程组无解时，希望求出其近似解。最小二乘法（method of least squares）是求近似解的最通常方法，相当于求“最相近的”解，由Gauss在1794年前后引入。
+
+设 $A s = b$ 是实系数线性方程组. 我们已知, 在 $n$ 维列向量空间 $\mathbb{R}^{(s)}$ 中可像 $\mathbb{R}^{(3)}$ 中那样定义向量的内积 $\alpha \cdot \beta = \alpha \beta$ , 向量 $\alpha$ 的长度 $\|a\| = \sqrt{\alpha \cdot \alpha}$ , 两向量正交是指内积为零. 若 $W$ 是 $\mathbb{R}^{(s)}$ 的子空间, 则 $W$ 中有正交基 $e_1, \cdots, e_i$ (即由互相正交的单位长的向量构成的基), 而且可以扩展为 $\mathbb{R}^{(s)}$ 的正交基 $e_1, \cdots, e_s, \cdots, e_{s_n}$ . 任一向量 $\alpha \in \mathbb{R}^{(s)}$ 可表为 $\alpha = a_1 e_1 + \cdots + a_e e_s + \cdots + a_{e_n}$ , 而 $\hat{\alpha} = a_1 e_1 + \cdots + a_e e_s$ 就是 $\alpha$ 到 $W$ 的正交投影 (见3.5节, 要一般情形见第8,9章).
+
+我们已知， $Ax = b$ 有解当且仅当 $b\in \operatorname {Col}(A)$ （即 $A$ 的列空间，就是 $A$ 的列的线性组合全体. 见3.4节). 事实上 $Ax$ 就是 $A$ 的列的线性组合, 组合系数是 $x$ 的各分量. 所以全部 $Ax$ (对所有 $x$ ) 就是 $\operatorname{Col}(A)$ .
+
+现设 $Ax = b$ 无解，于是 $b \notin \operatorname{Col}(A)$ 。因 $Ax - b = 0$ 不可能，我们希望求出 $x'$
+
+使 $\| Ax' - b\|$ 最小（此种 $x'$ 称为最小二乘解），即使得 $b$ 与 $Ax' \in \operatorname{Col}(A)$ 距离最小。这相当于 $Ax' = \hat{b}$ ( $\hat{b}$ 是 $b$ 到 $\operatorname{Col}(A)$ 的正交投影，也称为 $b$ 在 $\operatorname{Col}(A)$ 的最佳逼近)，即
+
+% 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d8e63a36-b316-4af3-a9bc-22283bfd6171/aba50cd1399162aad78d0240a43b85e57623ac13fcd01e71525e55a1f4ec986c.jpg)
+\par\textit{原图待核（MD 6158 行）。}\par
+
+\[
+\left(A x ^ {\prime} - b\right) \perp \operatorname{Col} (A),
+\]
+
+就是 $A^{\mathrm{T}}(Ax' - b) = 0$ ，亦即
+
+图4.1
+
+\[
+A ^ {T} A x ^ {\prime} = A ^ {T} b,\tag{4.7.1}
+\]
+
+这称为正则方程(见图4.1). 总之, 求最小二乘解 $x'$ 的问题, 已被化为求方程 $Ax' = \hat{b}$ 或 $A^{\top}Ax' = A^{\top}b$ 的(普通)解的问题.
+
+定理 4.10 （1） $x'$ 是 Ax=b 的最小二乘解 $\Leftrightarrow\|Ax'-b\|$ 最小 $\Leftrightarrow A^{T}Ax'=A^{T}b\Leftrightarrow Ax'=\hat{b}$ （ $\hat{b}$ 是 b 到 $\text{Col}(A)$ 的正交投影）.
+
+(2) 当 A 为列独立(列满秩)阵时，Ax=b 有唯一最小二乘解
+
+\[
+x ^ {\prime} = \left(A ^ {T} A\right) ^ {- 1} A ^ {T} b,
+\]
+
+且 $b$ 到 $\operatorname{Col}(A)$ 的投影为
+
+\[
+\hat {b} = A x ^ {\prime} = A \left(A ^ {\mathrm{T}} A\right) ^ {- 1} A ^ {\mathrm{T}} b.
+\]
+
+特别地，当 $A = a$ 为非0列向量时（单变量最小二乘法）， $ax = b$ 有唯一最小二乘解 $x' = a^{\top}b / (a^{\top}a)$ 。
+
+(3) 当 $A$ 不是列独立阵时, $Ax = b$ 的最小二乘解不唯一, 长度最小者 (称为最优最小二乘解) 唯一, 恰为唯一属于 $\operatorname{Row}(A)^{\mathrm{T}}$ 的最小二乘解, 即是 $x' = A^+b$ , 其中 $A^+ = R^{\mathrm{T}}(RR^{\mathrm{T}})^{-1}(C^{\mathrm{T}}C)^{-1}C^{\mathrm{T}}$ 为 $A$ 的 Moore-Penrose 广义逆 (这里设 $A = CR$ , 而 $C, R$ 分别为列独立阵、行独立阵).
+
+证明（1）由定理之前的论述可知.
+
+(2) 此时 $A^{\mathrm{T}} A$ 可逆，故正则方程 $A^{\mathrm{T}} A x' = A^{\mathrm{T}} b$ 有唯一解 $x' = (A^{\mathrm{T}} A)^{-1} A^{\mathrm{T}} b$ （唯一性另证： $A$ 的列线性无关，表出投影 $\hat{b} = A x'$ 的组合系数 $x'$ 是唯一的）.
+
+(3) 我们已经知道，求 $Ax = b$ 的最小二乘解 $x'$ 相当于求
+
+\[
+A x ^ {\prime} = \hat {b}
+\]
+
+的解 $x'$ 。齐次线性方程组 $Ax' = 0$ 的解空间 $W_A$ 与 $\operatorname{Row}(A)^{\mathrm{T}}$ 相互正交，维数分别为 $n - r$ 和 $r$ （其中 $\operatorname{Row}(A)^{\mathrm{T}}$ 表示 $A$ 的行空间 $\operatorname{Row}(A)$ 中所有向量的转置，仍称为 $A$ 的行空间，也就是 $A^{\mathrm{T}}$ 的列空间。见3.5节）。故有“正交直和分解”：
+
+\[
+\mathbb R^{(n)}=\operatorname{Row}(A)^{\mathrm T}\oplus W_A.
+\]
+
+（意即可在 $\operatorname{Row}(A)^{\mathrm{T}}$ 和 $W_{A}$ 中分别取正交基，合而为 $\mathbb{R}^{(n)}$ 的正交基）。任取 $Ax' = \hat{b}$ 的一个解 $x_0'$ ，于是按上述直和有唯一的分解 $x_0' = \rho_0 + w_0$ ，其中 $\rho_0 \in \operatorname{Row}(A)^{\mathrm{T}}$ 与 $w_0 \in W_A$ 正交。而 $\hat{b} = Ax_0' = A\rho_0 + Aw_0 = A\rho_0$ ，即 $\rho_0$ 也是 $Ax' = \hat{b}$ 的解。于是 $Ax' = \hat{b}$ 的任意解均可表为
+
+\[
+x ^ {\prime} = \rho_ {0} + w, \quad w \in W _ {A}
+\]
+
+(即特解加齐次解). 我们发现, 这就是 $x'$ 的正交直和分解. 这说明, $Ax' = \hat{b}$ 的所有解 $x'$ 在行空间 $\operatorname{Row}(A)^{\top}$ 中的直和分量是相同的, 即 $\rho_0$ . 而长度平方
+
+\[
+\left\| x ^ {\prime} \right\| ^ {2} = \left(\rho_ {0} + w\right) \cdot \left(\rho_ {0} + w\right) = \rho_ {0} \cdot \rho_ {0} + 2 w \cdot \rho_ {0} + w \cdot w = \left\| \rho_ {0} \right\| ^ {2} + \| w \| ^ {2} \geqslant \left\| \rho_ {0} \right\| ^ {2},
+\]
+
+故 $Ax' = \hat{b}$ 的长度最短的解为 $x' = \rho_0 \in \operatorname{Row}(A)^{\mathrm{T}}$ ，是唯一的.
+
+再证 $x' = A^* b$ 是最小二乘解. 而这需证 $Ax' = AA^* b$ 是 $b$ 在 $\operatorname{Col}(A)$ 的正交投影. 因 $Ax' = AA^* b = CRR^2 (RR^T)^{-1}(C^T C)^{-1}C^T b = C(C^T C)^{-1}C^T b$ , 故由已证的情形(2)(对列独立阵 $C$ )知, 此 $Ax'$ 是 $b$ 在 $\operatorname{Col}(C)$ 的正交投影. 而 $\operatorname{Col}(C) = \operatorname{Col}(A)$ , 事实上 $A = CR$ 的列均为 $C$ 的列的线性组合, 故 $\operatorname{Col}(A) \subset \operatorname{Col}(C)$ , 而二者维数相等.
+
+最后，因 $x' = A^+ b = R^{\mathrm{T}}((RR^{\mathrm{T}})^{-1}(C^{\mathrm{T}}C)^{-1}C^{\mathrm{T}}b)$ ，故 $x' \in \operatorname{Col}(R^{\mathrm{T}}) = \operatorname{Col}(A^{\mathrm{T}})$ （由 $A^{\mathrm{T}} = R^{\mathrm{T}}C^{\mathrm{T}}$ ）。即知此 $x'$ 最短。
+
+方程个数增加时，可有简捷算法。设对 $Ax = b$ ， $A$ 为列独立阵，已得出唯一最小二乘解 $x' = (A^{\mathrm{T}}A)^{-1}A^{\mathrm{T}}b$ 。若为改进结果又新做了一次实验，得出新方程 $\alpha x = c$ （这里 $\alpha$ 是行向量， $c$ 为常数）。于是连同原来的方程，就有了新方程组
+
+\[
+\left[ \begin{array}{l} {A} \\ {\alpha} \end{array} \right] x = \left[ \begin{array}{l} {b} \\ {c} \end{array} \right], \text {记为} A _ {1} X = b _ {1},\tag{4.7.2}
+\]
+
+其中 $A_{1} = \left[ \begin{array}{c}A\\ \alpha \end{array} \right]$ 也是列独立阵，故新方程组 $A_{1}X = b_{1}$ 的唯一最小二乘解应为
+
+\[
+y ^ {\prime} = \left(A _ {1} ^ {\intercal} A _ {1}\right) ^ {- 1} A _ {1} ^ {\intercal} b _ {1} = \left(A ^ {\intercal} A + \alpha^ {\intercal} \alpha\right) ^ {- 1} \left(A ^ {\intercal} b + \alpha^ {\intercal} c\right).
+\]
+
+所以问题归结为求 $A_{1}^{\mathrm{T}}A_{1} = A^{\mathrm{T}}A + \alpha^{\mathrm{T}}\alpha$ 的逆．因 $A^{\mathrm{T}}A$ 的逆原已求过，故用4.4节例4.10最后的公式可简捷求出：由 $A^{\mathrm{T}}A + \alpha^{\mathrm{T}}\alpha = A^{\mathrm{T}}A[I + (A^{\mathrm{T}}A)^{-1}\alpha^{\mathrm{T}}\alpha ]$ ，得
+
+\[
+\left(A ^ {\mathrm{T}} A + \alpha^ {\mathrm{T}} \alpha\right) ^ {- 1} = \left[ I - \frac {\left(A ^ {\mathrm{T}} A\right) ^ {- 1} \alpha^ {\mathrm{T}} \alpha}{1 + \alpha \left(A ^ {\mathrm{T}} A\right) ^ {- 1} \alpha^ {\mathrm{T}}} \right] \left(A ^ {\mathrm{T}} A\right) ^ {- 1}.
+\]
+
+本节的讨论可推广到复系数方程组和 $C^*$ ，只需将矩阵的转置 $X^T$ 都改为复共轭转置 $\overline{X}^T$ 。也易推广到 Hilbert 空间（见附录 II）。
+
+\section*{习题4}
+
+\paragraph{1.} 对下列矩阵计算 AB, BA.
+
+(1)
+
+\[
+A = \left[ \begin{array}{c c c} - 1 & - 2 & - 4 \\ - 1 & - 2 & - 4 \\ 1 & 2 & 4 \end{array} \right], B = \left[ \begin{array}{c c c} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{array} \right];
+\]
+
+\[
+A = \left[ \begin{array}{r r r} 2 & 1 & 0 \\ 1 & 1 & 2 \\ - 1 & 2 & 1 \end{array} \right], B = \left[ \begin{array}{r r r} 3 & 1 & - 2 \\ 3 & - 2 & 4 \\ - 3 & 5 & - 1 \end{array} \right]. \tag {2}
+\]
+
+\paragraph{2.} 设
+
+\[
+A = \left[ \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right], N = \left[ \begin{array}{c c c} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{array} \right],
+\]
+
+\[
+P _ {1} = \left[ \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{array} \right], P _ {2} = \left[ \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 1 \end{array} \right], P _ {3} = \left[ \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 1 & c \\ 0 & 0 & 1 \end{array} \right].
+\]
+
+计算 $P_{1}A, P_{2}A, P_{3}A, NA, AN.$
+
+\paragraph{3.} 计算
+
+(1)
+
+\[
+\left[ \begin{array}{c c} \cos \varphi & - \sin \varphi \\ \sin \varphi & \cos \varphi \end{array} \right] ^ {*};
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{c c c c} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{array} \right] ^ {3};
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c c c} \lambda & 1 & 0 & 0 \\ 0 & \lambda & 1 & 0 \\ 0 & 0 & \lambda & 1 \\ 0 & 0 & 0 & \lambda \end{array} \right] ^ {*};
+\]
+
+(4)
+
+\[
+\left[ \begin{array}{c c c} 1 & \alpha & \beta \\ & 1 & \alpha \\ & & 1 \end{array} \right] ^ {* * 1}.
+\]
+
+\paragraph{4.} 证明：如果 $A$ 是对角矩阵且主对角线上的元素互异，则任一与 $A$ 可交换的矩阵也是对角矩阵。
+
+\paragraph{5.} 求平方等于单位矩阵的所有二阶方阵.
+
+\paragraph{6.} 设 $A = (a_{ij})$ 为 $n$ 阶上三角形方阵且对角线元素均为0，求 $A^{n-1}, A^n$ .
+
+\paragraph{7.} 证明：对任意 $n$ 阶实方阵 $A, B$ ，等式 $AB - BA = I$ 都不成立。
+
+\paragraph{8.} 求 $A^{-1}$ :
+
+(6)（原MD内容可能缺失，待核。）
+
+(3)（原MD内容可能缺失，待核。）
+
+(5)
+
+\[
+A = \left[ \begin{array}{r r r} 2 & 0 & 7 \\ - 1 & 4 & 5 \\ 3 & 1 & 2 \end{array} \right];\tag{1}
+\]
+
+\[
+A = \left[ \begin{array}{c c c c} 1 & 3 & - 5 & 7 \\ 0 & 1 & 2 & - 3 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 1 \end{array} \right];
+\]
+
+\[
+A = \left[ \begin{array}{c c c c} 1 & 1 & 1 & 1 \\ 1 & 1 & - 1 & - 1 \\ 1 & - 1 & 1 & - 1 \\ 1 & - 1 & - 1 & 1 \end{array} \right];
+\]
+
+(4) $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ ，其中 ad - bc = 1；
+
+\[
+A = \left[ \begin{array}{c c c c c} 1 & a & a ^ {2} & \dots & a ^ {n} \\ 0 & 1 & a & \dots & a ^ {n - 1} \\ 0 & 0 & 1 & \ddots & \vdots \\ \vdots & \vdots & \ddots & \ddots & a \\ 0 & 0 & \dots & 0 & 1 \end{array} \right];
+\]
+
+\[
+A = \left[ \begin{array}{c c c c c} 1 & 2 & 3 & \dots & n \\ 0 & 1 & 2 & \dots & n - 1 \\ 0 & 0 & 1 & \ddots & \vdots \\ \vdots & \vdots & \ddots & \ddots & 2 \\ 0 & 0 & \dots & 0 & 1 \end{array} \right].
+\]
+
+\paragraph{9.} 解下列矩阵方程：
+
+\[
+X \left[ \begin{array}{l l l} 2 & 0 & 0 \\ 0 & 2 & 5 \\ 0 & 3 & 8 \end{array} \right] = \left[ \begin{array}{l l l} 1 & - 1 & 1 \\ 2 & - 3 & 1 \\ 3 & - 4 & 1 \end{array} \right]; \tag {1}
+\]
+
+\[
+\left[ \begin{array}{l l} 4 & 6 \\ 6 & 9 \end{array} \right] X = \left[ \begin{array}{l l} 1 & 1 \\ 1 & 1 \end{array} \right]; \tag {2}
+\]
+
+\[
+\left[ \begin{array}{r r r} 2 & - 3 & 1 \\ 4 & - 5 & 2 \\ 5 & - 7 & 3 \end{array} \right] X \left[ \begin{array}{l l l} 9 & 7 & 6 \\ 1 & 1 & 2 \\ 1 & 1 & 1 \end{array} \right] = \left[ \begin{array}{r r r} 2 & 0 & - 2 \\ 1 8 & 1 2 & 9 \\ 2 3 & 1 5 & 1 1 \end{array} \right]; \tag {3}
+\]
+
+\[
+\left[ \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ 0 & 1 & \dots & 1 \\ \vdots & \ddots & \ddots & \vdots \\ 0 & \dots & 0 & 1 \end{array} \right] X = \left[ \begin{array}{c c c c c} 1 & 2 & 3 & \dots & n \\ 0 & 1 & 2 & \dots & n - 1 \\ 0 & 0 & 1 & \ddots & \vdots \\ \vdots & \vdots & \ddots & \ddots & 2 \\ 0 & 0 & \dots & 0 & 1 \end{array} \right].
+\]
+
+\paragraph{10.} 求所有与下列方阵 A 可交换的 B(即满足 AB = BA):
+
+\[
+(1) A = \left[ \begin{array}{l l} 0 & 1 \\ 0 & 0 \end{array} \right]; \tag {1}\tag{2}
+\]
+
+\[
+\boldsymbol {A} = \left[ \begin{array}{c c c c} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{array} \right];
+\]
+
+\[
+A = \left[ \begin{array}{c c c c} 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{array} \right];\tag{4}
+\]
+
+\[
+A = \left[ \begin{array}{c c c c} 1 & & & \\ & 1 & & \\ & & 2 & \\ & & & 2 \end{array} \right].
+\]
+
+\paragraph{11.} 设多项式 $f(\lambda) = a_n \lambda^n + \cdots + a_1 \lambda + a_0$ ，对任意方阵 $A$ ，定义 $f(A) = a_n A^n + \cdots + a_1 A + a_0 I$ ，对下列 $f(\lambda)$ 和 $A$ ，求 $f(A)$ :
+
+(1) $f(\lambda) = \lambda^2 + 3\lambda + 2, A = \begin{bmatrix} 1 & 2 & -1 \\ 3 & 2 & 1 \\ 0 & 1 & 3 \end{bmatrix};$
+
+(2) $f(\lambda) = \lambda^7 + 8\lambda^6 + 9\lambda^5 + \lambda^3 + \lambda^2 - \lambda + 1, A = \begin{bmatrix} 0 & 1 & \\ & 0 & 1 \\ & & 0 \end{bmatrix};$
+
+(3) $f(\lambda) = 4\lambda^3 + 2\lambda^2 - \lambda - 1, A = \begin{bmatrix} c & 1 & 0 \\ & c & 1 \\ & & c \end{bmatrix}.$
+
+\paragraph{12.} 设 $E_{ij}$ 为 $(i,j)$ 位元素为 1，而其余元素均为零的方阵，求所有与 $E_{ij}$ 可交换的方阵 $B$ .
+
+\paragraph{13.} 设 $A = \begin{bmatrix} \lambda_{1}I & & \\ & \ddots & \\ & & \lambda_{s}I \end{bmatrix}$ ， $\lambda_{1}, \cdots, \lambda_{s}$ 互异，求与 A 可交换的所有方
+
+阵 $B$
+
+\paragraph{14.} 证明：与所有 $n$ 阶方阵均可交换的 $n$ 阶方阵必为纯量方阵.
+
+\paragraph{15.} 证明：如果 $A$ 为实对称矩阵，且 $A^2 = 0$ ，那么 $A = 0$ .
+
+\paragraph{16.} 证明：若 $A^2 = I$ ，且 $A \neq I$ ，则 $A + I$ 非可逆矩阵。
+
+\paragraph{17.} 设 $A$ 是 $n$ 阶方阵， $A^*$ 为其古典伴随方阵，试证明：
+
+(1) 当 A 可逆时， $A^{T}$ 和 $A^{*}$ 都是可逆矩阵，且
+
+\[
+\left(A ^ {T}\right) ^ {- 1} = \left(A ^ {- 1}\right) ^ {T}, \left(A ^ {*}\right) ^ {- 1} = \left(A ^ {- 1}\right) ^ {*};
+\]
+
+(2) $(A^{*})^{\mathrm{T}} = (A^{\mathrm{T}})^{*}$ .
+
+\paragraph{18.} 设 $A, B$ 都是 $n$ 阶对称方阵，证明： $AB$ 也是对称方阵的充分必要条件是 $A, B$ 可交换.
+
+\paragraph{19.} 令 $R = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ ，其中 $A$ 是非奇异 $n$ 阶方阵。证明： $R$ 的秩等于 $n$ 当且仅当 $D = CA^{-1}B$ .
+
+\paragraph{20.} 设 $A$ 是秩为 1 的 $n \times m$ 矩阵，证明：存在 $n$ 维列向量 $\alpha$ 和 $m$ 维行向量 $\beta$ ，使得 $A = \alpha \beta$ .
+
+\paragraph{21.} 方阵 $A$ 称为幂等方阵是指它满足 $A^2 = A$ ，方阵 $B$ 称为对合方阵是指它满足 $B^2 = I$ ，证明： $A$ 是幂等方阵的充要条件是 $B = 2A - I$ 为对合方阵。
+
+\paragraph{22.} 求如下方阵的逆 $A^{-1}$ :
+
+\[
+A = \left[ \begin{array}{c c c c c} 0 & 0 & \dots & 0 & \alpha_ {n} \\ \alpha_ {1} & 0 & 0 & \dots & 0 \\ 0 & \alpha_ {2} & 0 & \dots & 0 \\ \vdots & \ddots & \ddots & \ddots & \vdots \\ 0 & \dots & 0 & \alpha_ {n - 1} & 0 \end{array} \right], \alpha_ {i} \neq 0, i = 1, 2, \dots , n.
+\]
+
+\paragraph{23.} 设 $\alpha=(a_{1},\cdots,a_{n})$ ， $0\neq a_{i}\in\mathbb{R}(1\leqslant i\leqslant n)$ ， $A=\mathrm{diag}(a_{1},\cdots,a_{n})$ ，试求 $\det(A-\alpha^{\top}\alpha)$ .
+
+\paragraph{24.} 计算行列式
+
+\[
+\left| \begin{array}{c c c c} 1 + x _ {1} y _ {1} & x _ {1} y _ {2} & \dots & x _ {1} y _ {n} \\ x _ {2} y _ {1} & 1 + x _ {2} y _ {2} & \dots & x _ {2} y _ {n} \\ \vdots & \vdots & & \vdots \\ x _ {n} y _ {1} & x _ {n} y _ {2} & \dots & 1 + x _ {n} y _ {n} \end{array} \right|.
+\]
+
+\paragraph{25.} 设 A 为 n 阶可逆矩阵， $\alpha=(a_{1},a_{2},\cdots,a_{n})^{\mathrm{T}}$ 。证明：
+
+\[
+\det (A - \alpha \alpha^ {T}) = (1 - \alpha^ {T} A ^ {- 1} \alpha) \cdot \det A.
+\]
+
+\paragraph{26.} 试求第1题中4个方阵的相抵标准形.
+
+\paragraph{27.} 试求可逆方阵 $P, Q$ 使 $PAQ$ 为 $A$ 的相抵标准形，其中
+
+\[
+A = \left[ \begin{array}{c c c} 1 & - 2 & 3 \\ 3 & - 6 & 9 \\ 2 & 1 & 5 \end{array} \right], \left[ \begin{array}{c c c} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 0 & 1 & 1 \end{array} \right].
+\]
+
+\paragraph{28.} 设 $A, B$ 为同阶实方阵，求证：
+
+\[
+\left| \begin{array}{c c} A & B \\ B & A \end{array} \right| = | A + B | | A - B |; (2) \quad \left| \begin{array}{c c} A & - B \\ B & A \end{array} \right| = | \det (A + \sqrt {- 1} B) | ^ {2}. \tag {1}
+\]
+
+\paragraph{29.} 设 $A_{\mathrm{xxn}} = (B_{\mathrm{xxk}}, C)$ 为实方阵，求证： $\left|A\right|^2 \leqslant \left|B^{\mathrm{T}}B\right|\left|C^{\mathrm{T}}C\right|$ .
+
+\paragraph{30.} 设 $B$ 和 $C$ 为 $n \times k$ 和 $n \times (n - k)$ 实矩阵，求证：
+
+\[
+\left| \begin{array}{c c} B ^ {\mathsf {T}} B & B ^ {\mathsf {T}} C \\ C ^ {\mathsf {T}} B & C ^ {\mathsf {T}} C \end{array} \right| \leqslant | B ^ {\mathsf {T}} B |   | C ^ {\mathsf {T}} C |.
+\]
+
+\paragraph{31.} 证明：任一秩为 $r$ 的矩阵可以表为 $r$ 个秩为 1 的矩阵的和，但不能表为少于 $r$ 个这种矩阵的和.
+
+\paragraph{32.} 设 $A, B$ 为 $n$ 阶方阵，证明：如果 $AB = 0$ ，则 $\mathrm{r}(A) + \mathrm{r}(B) \leqslant n$ .
+
+\paragraph{33.} 设 $A$ 是 $n$ 阶方阵 $(n \geqslant 2)$ ， $A^*$ 为其古典伴随方阵，证明：
+
+\[
+\mathbf {r} (A ^ {*}) = \left\{ \begin{array}{l l} n, & \text {当} r (A) = n; \\ 1, & \text {当} r (A) = n - 1; \\ 0, & \text {当} r (A) <   n - 1. \end{array} \right.
+\]
+
+\paragraph{34.} 证明：
+
+(1) $r(AB) \leqslant \min\{r(A), r(B)\}$ ;
+
+(2) $r(A,B) \leqslant r(A) + r(B)$ ;
+
+(3) $r(A+B)\leqslant r(A)+r(B).$
+
+\paragraph{35.} 设 $A$ 是 $n$ 阶方阵，证明：
+
+(1) $A^{2}=I$ 成立的充分必要条件是 $r(A+I)+r(A-I)=n;$
+
+(2) $A^{2}=A$ 成立的充分必要条件是 $r(A)+r(A-I)=n.$
+
+\paragraph{36.} 设 $A$ 是 $n$ 阶方阵，且 $r(A) = r$ ，证明：存在 $n$ 阶可逆方阵 $P$ 使 $PAP^{-1}$ 的后 $n - r$ 行全为零。
+
+\paragraph{37.} 求下列矩阵 A 的广义逆 $A^{-}$ 和 $A^{+}$ :
+
+(1) $(a, b, c)$ ;
+
+(2) $\begin{bmatrix}a\\ b\\ c\end{bmatrix};$
+
+(3) $\begin{bmatrix}a&0&0\\ 0&b&0\\ 0&0&0\end{bmatrix};$
+
+(4) $\left[ \begin{array}{ll}a & b\\ 2a & 2b \end{array} \right];$
+
+(5) $\begin{bmatrix}a&b&c\\ e&f&g\\ 0&0&0\end{bmatrix};$
+
+(6) $\begin{bmatrix} a & e & 0 \\ b & f & 0 \\ c & g & 0 \end{bmatrix}$ ;
+
+\[
+\left[ \begin{array}{c c c} a & b & c \\ 2 a & 2 b & 2 c \\ 3 a & 3 b & 3 c \end{array} \right]; \tag {7}
+\]
+
+(8)
+
+\[
+\left[ \begin{array}{c c c c} 0 & 1 & & \\ & 0 & \ddots & \\ & & \ddots & 1 \\ & & & 0 \end{array} \right];
+\]
+
+(9)
+
+\[
+\left[ \begin{array}{c c c c} \mathbf {0} & \dots & \mathbf {0} & \mathbf {1} \\ \mathbf {0} & \dots & \mathbf {0} & \mathbf {0} \\ \vdots & & \vdots & \vdots \\ \mathbf {0} & \dots & \mathbf {0} & \mathbf {0} \end{array} \right].
+\]
+
+\paragraph{38.} 试证明若 $C$ 为实数列独立阵，则 $\operatorname{det} C^{\mathrm{T}}C > 0$ .
+
+\paragraph{39.} 试证明若 $C$ 为 $n \times r$ 列独立阵，则存在列独立阵 $X$ 使 $C^{\mathrm{T}}X = 0$ 且 $X$ 的列数 $\leqslant n - r$ .
+
+\paragraph{40.} 试证明若 C 为列独立阵，CA=B，则 B 的第 $j_{1},\cdots,j_{s}$ 列线性相关（或无关）当且仅当 A 的第 $j_{1},\cdots,j_{s}$ 列线性相关（或无关），特别 A 与 B 的列向量组的极大无关组相互对应，A 与 B 的秩相同.
+
+\paragraph{41.} 设 $A$ 为对合方阵（即满足 $A^2 = I$ ），证明：存在可逆方阵 $P$ ，使
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c} I _ {r} & 0 \\ 0 & - I _ {s} \end{array} \right].
+\]
+
+\paragraph{42.} 设 $A$ 为二次幂零方阵（即满足 $A^2 = 0$ ），证明：存在可逆方阵 $P$ ，使得
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c c} 0 & I, & 0 \\ 0 & 0 & 0 \end{array} \right].
+\]
+
+\paragraph{43.} 交换 $n$ 阶单位方阵 $I$ 的两行得到的方阵称为对换方阵，对换方阵的乘积称为置换矩阵。试证明：对于任意 $n$ 阶可逆方阵 $A$ ，存在置换矩阵 $P$ ，使得
+
+\[
+P A = L U,
+\]
+
+其中 L 是对角元都是 1 的下三角形矩阵，U 是上三角形矩阵.
+
+\paragraph{44.} （三角形分解）设 $A$ 是 $n$ 阶非奇异方阵。试证：存在对角元为1的下三角形矩阵 $L$ 和上三角形矩阵 $T$ 使得
+
+\[
+A = L T
+\]
+
+的充分必要条件是 $A$ 的各阶顺序主子式均不为零。且上述分解式中 $L, T$ 均是唯一的。
+
+\paragraph{45.} （三角形分解）设 $A$ 是 $n$ 阶可逆方阵．试证： $A$ 可分解为
+
+\[
+A = L D T
+\]
+
+(其中 L, T 是对角元为 1 的下、上三角形方阵, D 为对角方阵) 的充分必要条件是 A 的各阶顺序主子式均非零. 且上述分解中 L, D, T 均是唯一的.
+
+\paragraph{46.} 求平方为零的所有三阶方阵.
+
+% 下一断点：1001--1200文件6553行，第五章线性空间。
 \end{document}
