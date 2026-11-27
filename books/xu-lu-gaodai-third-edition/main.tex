@@ -3551,6 +3551,285 @@ Y_1=I_2,\quad Y_2=\begin{pmatrix}-1&1\\-1&1\end{pmatrix},
 \]
 三矩阵在 $X$ 基下的坐标分别为 $(1,0,1),(-1,-1,1),(-1,1,1)$，精确复算均满足对应特征方程，且组成 $W$ 的基（不是整个四维矩阵空间的基）。新矩阵为 $\operatorname{diag}(0,2,-2)$。
 
+
+\chapter{\texorpdfstring{$\lambda$}{lambda} 矩阵}
+本章以多项式矩阵的等价关系处理数字矩阵的相似分类，并由不变因子构造 Jordan 标准形和有理标准形。
+\section{内容提要}
+\subsection{多项式矩阵}
+设 $P$ 为数域，$A(\lambda)\in P[\lambda]^{s\times n}$ 称为 $\lambda$ 矩阵。矩阵的运算和子式定义与数字矩阵相同。其秩是非零多项式子式的最高阶数（零矩阵的秩为0），亦即在有理函数域 $P(\lambda)$ 上的秩；不能将其与某个特定 $\lambda$ 值处的数值矩阵秩混同。数字矩阵 $A$ 的特征矩阵 $\lambda I_n-A$ 的行列式是首一 $n$ 次多项式，故在多项式矩阵意义下总是满秩。
+方阵 $A(\lambda)$ 在多项式环上可逆当且仅当 $\det A(\lambda)\in P\setminus\{0\}$。必要性来自 $\det A\det B=1$ 及多项式次数的可加性；充分性由 $A^{-1}=A^*/\det A$ 得到。满秩不等于多项式矩阵可逆，例如一阶矩阵 $(\lambda)$。
+\subsection{初等变换与等价}
+允许三类初等行、列变换：交换两行（列）；某一行（列）乘非零常数；某一行（列）加另一行（列）的任意多项式倍。第二类不能使用非常数多项式作乘数或除数。
+对应的初等矩阵为交换矩阵、对角缩放矩阵、$I+\phi(\lambda)E_{ij}$（$i\ne j$），行列式分别为 $-1,k,1$，其逆分别为自身、缩放 $1/k$、$I-\phi(\lambda)E_{ij}$。行变换对应左乘，列变换对应右乘（倍加矩阵右乘时是第 $j$ 列加第 $i$ 列的 $\phi$ 倍）。
+同尺寸矩阵 $A,B$ 若可通过有限次初等变换互化，称为等价，记 $A\sim_{\mathrm e}B$。该关系具有反身性、对称性及传递性；等价亦可表述为 $B=UAV$，其中 $U,V$ 是相应尺寸的可逆多项式矩阵。后一个表述的充分性利用可逆多项式矩阵可分解为初等矩阵（由 Smith 标准形立即推出）。
+\subsection{Smith 标准形、不变因子与行列式因子}
+秩为 $r$ 的 $s\times n$ 多项式矩阵可化为同尺寸对角形
+$\operatorname{diag}(d_1,\ldots,d_r,0,\ldots)$，
+其中 $d_i$ 非零且首一，满足 $d_1\mid d_2\mid\cdots\mid d_r$。称其为 Smith 标准形，$d_i$ 为不变因子。矩形对角形保留原有行列数，零秩时为全零矩阵。
+构造要点：用多项式带余除法及初等变换将非零元移至左上角，若其不能整除同行或同列的某元，以除法余数替换枢轴，次数严格下降。待枢轴整除首行首列后消去其余首行首列元素；若仍不整除剩余子块的某元，将该元所在行加到首行，再用除法降低枢轴次数。最终枢轴整除整个剩余子块，递归即可得到整除链，最后以非零常数将对角元首一化。
+令 $D_0=1$，$D_k$ 为全部 $k$ 阶子式的首一最大公因式（$1\le k\le r$），称为第 $k$ 级行列式因子。初等变换不改变各级子式生成的理想：由行列式多线性，每个新子式是旧子式的多项式线性组合，施行逆变换给出反向包含。因此秩及行列式因子不变。对 Smith 形，$d_1\cdots d_k$ 是一个子式且整除所有同阶子式，故
+\[
+D_k=d_1\cdots d_k,\qquad d_k=D_k/D_{k-1}.
+\]
+由此标准形唯一；同尺寸矩阵等价当且仅当不变因子相同，或秩与各级行列式因子相同。满秩方阵可逆当且仅当所有不变因子为1，亦即可以分解为初等矩阵之积。
+\subsection{初等因子}
+将各非零不变因子分解为首一不可约多项式的正整数次幂，所得全部幂（含重复出现的项）称为初等因子；单位因子1不贡献初等因子。复数域上不可约因式均为一次式；在其他数域上应按该数域的不可约分解。
+若已通过初等变换化成任意对角形，也可从全部非零对角元的不可约幂分解直接读取初等因子。理由是对每个首一不可约式 $p$，各级行列式因子的 $p$ 指数为所有非零对角元中最小的相应个数的指数之和；因而 Smith 形中的指数就是原指数的非降序排列。对分块对角矩阵，各块分别化为对角形，初等因子合并即得。
+反向由初等因子恢复不变因子：对每个不可约式将其指数从小到大排列，在左侧补零至秩 $r$，各列对应的幂相乘得到 $d_1,\ldots,d_r$。因此同尺寸矩阵等价当且仅当秩及初等因子相同。仅初等因子相同不足以保证等价，例如 $\operatorname{diag}(\lambda,\lambda+1)$ 与 $\operatorname{diag}(\lambda(\lambda+1),0)$ 秩不同。
+\subsection{求标准形的方法}
+可直接作初等变换，也可计算行列式因子后作相邻商，或先化为任意对角形、读取初等因子，再恢复整除链。计算时优先寻找非零常数子式：若某 $k$ 阶子式为非零常数，则 $D_k=1$，其前各级也为1。原方法示意图未核，以上按可见文字重构。
+\subsection{数字矩阵的相似判据}
+对 $A\in P^{n\times n}$，称特征矩阵 $\lambda I-A$ 的行列式因子、不变因子、初等因子为 $A$ 的相应因子。同数域上同阶数字矩阵 $A,B$ 相似当且仅当特征矩阵等价，亦等价于各级行列式因子相同、不变因子相同或初等因子相同。此处特征矩阵均为秩 $n$，故初等因子判据不再另列秩条件。
+为说明该判据，将 $P^n$ 视为 $P[\lambda]$ 模，其中 $\lambda$ 对向量作用为 $A$；其关系矩阵为 $\lambda I-A$。具体地，多项式向量 $\sum_j\lambda^j v_j$ 映为 $\sum_j A^j v_j$，此映射满射，核为 $(\lambda I-A)P[\lambda]^n$，因为
+$\lambda^jI-A^j=(\lambda I-A)\sum_{h=0}^{j-1}\lambda^{j-1-h}A^h$。
+因此等价的特征矩阵给出同构模，而模同构恰为满足 $SA=BS$ 的可逆 $P$ 线性映射；反向可直接用常数相似矩阵证明。
+\subsection{Jordan 标准形与最小多项式}
+采用原书下邻对角约定 $J_k(a)=aI_k+\sum_{i=1}^{k-1}E_{i+1,i}$。其特征矩阵的前 $k-1$ 个不变因子为1（可取子对角线上组成的常数子式），末因子为 $(\lambda-a)^k$。因此在复数域上，每个初等因子 $(\lambda-a)^k$ 对应一个 $J_k(a)$，块直和即 Jordan 标准形，除块次序外唯一。
+由上述模分解，$\lambda I-A$ 的商模为 $\bigoplus_{i=1}^n P[\lambda]/(d_i)$，其湮灭多项式理想由 $\operatorname{lcm}(d_i)=d_n$ 生成，故最小多项式为第 $n$ 个不变因子。复矩阵可对角化当且仅当所有初等因子为一次式，等价于最小多项式无重根。一般数域还要求最小多项式分裂成一次因式。
+\subsection{有理标准形}
+对首一多项式 $f(\lambda)=\lambda^m+a_1\lambda^{m-1}+\cdots+a_m$（$m\ge1$），定义伴侣矩阵
+\[
+F(f)=\begin{pmatrix}
+0&0&\cdots&0&-a_m\\
+1&0&\cdots&0&-a_{m-1}\\
+0&1&\cdots&0&-a_{m-2}\\
+\vdots&\vdots&\ddots&\vdots&\vdots\\
+0&0&\cdots&1&-a_1
+\end{pmatrix}.
+\]
+$m=1$ 时取 $(-a_1)$。其特征多项式为 $f$，特征矩阵的不变因子为 $m-1$ 个1及 $f$（见本章习题3）。若 $f_1,\ldots,f_s$ 为 $A$ 的全部非常数不变因子，按整除链排列，则 $\sum_i\deg f_i=n$，其有理标准形为 $\operatorname{diag}(F(f_1),\ldots,F(f_s))$，由相似判据存在且按此顺序唯一。它在原数域上即可构造，不要求多项式分裂。
+\section{知识网络图（文字重构）}
+$\lambda$ 矩阵与初等变换 $\longrightarrow$ Smith 标准形 $\longleftrightarrow$ 行列式因子、不变因子、秩及初等因子 $\longrightarrow$ 数字矩阵相似判据 $\longrightarrow$ Jordan 标准形及有理标准形。原 MD 仅有图片链接，未核原图。
+\section{重点、难点解读}
+注意多项式环中的可逆性、等价与数字矩阵的相似不同；不得用非常数多项式直接除行或列。计算不变因子时应验证整除链及乘积等于首一化的最高阶行列式因子。求相似标准形须明确数域，Jordan 块约定与伴侣矩阵的系数排列。
+\section{典型例题解析}
+\ex{8.1}{求以下四个 $\lambda$ 矩阵的秩，判断满秩性及可逆性，并求存在的逆矩阵。}
+令
+\[
+\begin{aligned}
+A&=\begin{pmatrix}\lambda&2\lambda+1&1\\1&\lambda+1&\lambda^2+1\\\lambda-1&\lambda&-\lambda^2\end{pmatrix},\\
+B&=\begin{pmatrix}1&0&1\\0&\lambda-1&\lambda\\1&1&\lambda^2\end{pmatrix},\\
+C&=\begin{pmatrix}1&\lambda&0\\2&\lambda&1\\\lambda^2+1&2&\lambda^2+1\end{pmatrix},\\
+D&=\begin{pmatrix}P&Q\\0&P\end{pmatrix},\quad
+P=\begin{pmatrix}\lambda^3-1&\lambda\\\lambda^2&1\end{pmatrix},\quad Q=\lambda I_2.
+\end{aligned}
+\]
+$D$ 的题面把 $\lambda^3-1$ 分裂为两个元素，按原解完整分块式恢复。
+$A$ 的第三行等于第一行减第二行，而左上二阶子式为 $\lambda^2-\lambda-1\ne0$，故秩2，不满秩。精确计算 $\det B=\lambda^3-\lambda^2-2\lambda+1$，$\det C=-2$，$\det D=(\det P)^2=1$，故三者满秩，只有 $C,D$ 在多项式环上可逆。
+由伴随公式或增广矩阵消元得
+\[
+C^{-1}=\frac12\begin{pmatrix}
+2-\lambda^3-\lambda&\lambda^3+\lambda&-\lambda\\
+\lambda^2+1&-\lambda^2-1&1\\
+\lambda^3+\lambda-4&2-\lambda^3-\lambda&\lambda
+\end{pmatrix}.
+\]
+因 $P^{-1}=\begin{pmatrix}-1&\lambda\\\lambda^2&1-\lambda^3\end{pmatrix}$，
+\[
+D^{-1}=\begin{pmatrix}P^{-1}&-\lambda(P^{-1})^2\\0&P^{-1}\end{pmatrix},
+\]
+其中右上块为
+$\begin{pmatrix}-\lambda^4-\lambda&\lambda^5\\\lambda^6&-\lambda^7+\lambda^4-\lambda\end{pmatrix}$。
+四组行列式及两个逆矩阵已精确符号复算。
+\ex{8.2}{求下列四个 $\lambda$ 矩阵的各级行列式因子。}
+(1) $\begin{pmatrix}2\lambda&1&0\\0&-\lambda(\lambda+2)&-3\\0&0&\lambda^2-1\end{pmatrix}$。
+取前两行、末两列的子式为 $-3$，故 $D_1=D_2=1$，而
+$D_3=\lambda^2(\lambda+2)(\lambda^2-1)$。原 MD 展开行列式时将 $-3$ 写为 $-1$，不影响首一化结果，但矩阵元素须保持一致。
+
+(2) $\begin{pmatrix}\lambda&0&0&5\\-1&\lambda&0&4\\0&-1&\lambda&3\\0&0&-1&\lambda+2\end{pmatrix}$。
+左下三阶子式为 $-1$，故 $D_1=D_2=D_3=1$；按末列展开得 $D_4=\lambda^4+2\lambda^3+3\lambda^2+4\lambda+5$。
+
+(3) $\begin{pmatrix}\lambda+1&2&1&0\\-2&\lambda+1&0&1\\0&0&\lambda+1&2\\0&0&-2&\lambda+1\end{pmatrix}$。
+$D_4=[(\lambda+1)^2+4]^2$；取前三行、后三列的三阶子式为 $-4(\lambda+1)$，与 $D_4$ 互素，故 $D_3=1$，从而 $D_1=D_2=1$。
+
+(4) $\begin{pmatrix}\lambda-2&-2&-1&0\\1&\lambda-2&-2&0\\-1&1&\lambda+1&0\\1&1&-2&\lambda-3\end{pmatrix}$。
+$D_4=(\lambda-1)^3(\lambda-3)$。前三列与行指标 $(1,2,3)$、$(1,2,4)$ 构成的三阶子式分别为 $(\lambda-1)^3$、$-(\lambda-3)(2\lambda-5)$，互素。因此 $D_1=D_2=D_3=1$。四组结果已用多项式环上的精确 Smith 计算核验。
+\ex{8.3}{化三个 $\lambda$ 矩阵为标准形。}
+(1) 同例8.2(1)。由行列式因子得到
+$\operatorname{diag}(1,1,\lambda^2(\lambda+2)(\lambda^2-1))$。
+原 MD 一处 $D_3$ 漏写平方，以上按行列式计算修正。
+(2) $\begin{pmatrix}\lambda^3+\lambda-1&-\lambda^2&1+\lambda^2\\\lambda^2&-\lambda&\lambda\\2\lambda-1&\lambda&1-\lambda\end{pmatrix}$。
+先作 $c_3\leftarrow c_3+c_2$ 再交换第一、三列。以出现的常数1作枢轴，消去首行首列其余元素，得到
+$\operatorname{diag}(1,H)$，其中
+$H=\begin{pmatrix}-\lambda&\lambda^2\\\lambda^2+\lambda&-\lambda^3+\lambda\end{pmatrix}$。
+作 $c_2\leftarrow c_2+\lambda c_1$（此处指标指 $H$），再作 $r_2\leftarrow r_2+(\lambda+1)r_1$、$r_1\leftarrow-r_1$，得标准形 $\operatorname{diag}(1,\lambda,\lambda(\lambda+1))$。
+(3) $\begin{pmatrix}0&\lambda(\lambda-1)&0\\\lambda&0&\lambda+1\\0&0&2-\lambda\end{pmatrix}$。
+交换前两行，第三列减第一列后交换第一、三列，得到常数1枢轴。消元得到对角形 $\operatorname{diag}(1,\lambda(\lambda-1),\lambda(\lambda-2))$。初等因子为 $\lambda,\lambda,\lambda-1,\lambda-2$，故标准形为
+$\operatorname{diag}(1,\lambda,\lambda(\lambda-1)(\lambda-2))$。
+以上三个标准形均经精确 Smith 计算复核。
+\ex{8.4}{五阶 $\lambda$ 矩阵秩为4，初等因子为 $\lambda,\lambda^2,\lambda^2,\lambda-1,\lambda-1,\lambda+1,(\lambda+1)^3$，求标准形。}
+将各不可约因子的指数按非降序排列并向左补零至4项：
+\[
+\begin{array}{c|rrrr}
+p&1&2&3&4\\\hline
+\lambda&0&1&2&2\\
+\lambda-1&0&0&1&1\\
+\lambda+1&0&0&1&3
+\end{array}
+\]
+故标准形为
+$\operatorname{diag}(1,\lambda,\lambda^2(\lambda-1)(\lambda+1),\lambda^2(\lambda-1)(\lambda+1)^3,0)$。
+末项零来自秩为4，不是单位不变因子。
+\ex{8.5}{判断两组 $\lambda$ 矩阵是否等价。}
+(1) $A=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$、$B=\begin{pmatrix}1&-\lambda\\1&\lambda\end{pmatrix}$。不变因子分别为 $(1,\lambda^2)$ 与 $(1,\lambda)$，故不等价。
+(2) $A=\operatorname{diag}(\lambda(\lambda+1),\lambda,(\lambda+1)^2)$、
+$B=\begin{pmatrix}0&0&\lambda+1\\0&2\lambda&0\\\lambda(\lambda+1)^2&0&0\end{pmatrix}$。
+交换 $B$ 的第一、三列并将第二行乘 $1/2$ 后，初等因子与 $A$ 同为 $\lambda,\lambda,\lambda+1,(\lambda+1)^2$。两矩阵秩均为3，故等价；共同不变因子为
+$1,\lambda(\lambda+1),\lambda(\lambda+1)^2$。原 MD 漏记列交换，已补全。
+\ex{8.6}{若 $f,g$ 互素，证明 $\operatorname{diag}(f,g)$、$\operatorname{diag}(g,f)$、$\operatorname{diag}(1,fg)$ 彼此等价。}
+前两矩阵经行列同时交换即互化。若 $fg\ne0$，三者的 $D_1=1$，$D_2$ 均为 $fg$ 的首一化，故等价。注意若 $f,g$ 不首一，$fg$ 本身未必是行列式因子，必须首一化。若其中一个为零，由互素性另一个必为非零常数，此时三者都等价于 $\operatorname{diag}(1,0)$。
+\ex{8.7}{判断以下三个数字矩阵的相似关系。}
+\[
+\begin{aligned}
+A&=\begin{pmatrix}-1&1&0\\-4&3&0\\1&0&2\end{pmatrix},&
+B&=\begin{pmatrix}3&0&8\\3&-1&6\\-2&0&-5\end{pmatrix},\\
+C&=\begin{pmatrix}2&0&0\\0&1&1\\1&0&1\end{pmatrix}.
+\end{aligned}
+\]
+$A,C$ 的特征矩阵均有非零常数二阶子式，特征多项式同为 $(\lambda-2)(\lambda-1)^2$，故不变因子均为 $1,1,(\lambda-2)(\lambda-1)^2$。
+$B$ 的特征多项式为 $(\lambda+1)^3$，且 $B+I$ 秩1，所有二阶子式在 $\lambda=-1$ 时为零；特征矩阵中存在等于非零常数乘 $\lambda+1$ 的二阶子式（第一、二行与第二、三列），故不变因子为 $1,\lambda+1,(\lambda+1)^2$。
+所以 $A\sim C$，而 $B$ 与二者均不相似。三组 Smith 形已独立复算。
+\ex{8.8}{求三个矩阵的有理标准形及复数域上的 Jordan 标准形。}
+(1) $A=\begin{pmatrix}3&7&-3\\-2&-5&2\\-4&-10&3\end{pmatrix}$。
+特征多项式 $(\lambda-1)(\lambda^2+1)$ 的复根互异，故最小多项式与特征多项式相同。不变因子为 $1,1,(\lambda-1)(\lambda^2+1)$，因此
+\[
+F=\begin{pmatrix}0&0&1\\1&0&-1\\0&1&1\end{pmatrix},\qquad
+J=\operatorname{diag}(1,\mathrm i,-\mathrm i).
+\]
+(2) $B=\begin{pmatrix}0&1&-1&1\\-1&2&-1&1\\-1&1&1&0\\-1&1&0&1\end{pmatrix}$。
+$\chi_B=(\lambda-1)^4$，$N=B-I$ 满足 $N^2=0,\operatorname{rank}N=2$，所以有两个二阶 Jordan 块。不变因子为 $1,1,(\lambda-1)^2,(\lambda-1)^2$。故
+\[
+F=\operatorname{diag}\left(\begin{pmatrix}0&-1\\1&2\end{pmatrix},
+\begin{pmatrix}0&-1\\1&2\end{pmatrix}\right),
+\qquad J=\operatorname{diag}(J_2(1),J_2(1)).
+\]
+(3) $C=\begin{pmatrix}1&2&0&0\\-2&1&0&0\\-1&0&1&2\\0&-1&-2&1\end{pmatrix}$。
+设 $u=\lambda-1$，特征矩阵的两个三阶子式（分别取行列 $(1,2,3),(1,2,3)$ 和 $(1,3,4),(1,2,3)$）为 $u(u^2+4)$ 与 $4-u^2$，二者互素，故 $D_3=1$。又 $D_4=(u^2+4)^2$，不变因子为 $1,1,1,(u^2+4)^2$。
+展开末因子得 $\lambda^4-4\lambda^3+14\lambda^2-20\lambda+25$，所以
+\[
+F=\begin{pmatrix}0&0&0&-25\\1&0&0&20\\0&1&0&-14\\0&0&1&4\end{pmatrix},
+\quad J=\operatorname{diag}(J_2(1+2\mathrm i),J_2(1-2\mathrm i)).
+\]
+三组不变因子均经精确 Smith 计算核验。有理标准形在原数域上给出，初等因子分解和 Jordan 形在复数域上给出。
+\ex{8.9}{证明 $n$ 阶方阵为数量矩阵当且仅当其全部不变因子都不是常数。}
+若 $A=aI$，则 $\lambda I-A=(\lambda-a)I$，全部不变因子均为 $\lambda-a$。反之，$n$ 个不变因子次数均至少1，而其乘积次数为 $n$，故各次均为1；由整除链和首一性知它们相同，记作 $\lambda-a$。最小多项式即 $\lambda-a$，故 $A=aI$。此证无须复数域假设。
+\ex{8.10}{若存在正整数 $m$ 使 $A^m=I$，证明 $A$ 在复数域上可对角化。}
+最小多项式整除 $\lambda^m-1$。由于它与导数 $m\lambda^{m-1}$ 互素，该多项式无重根，且在复数域上完全分裂。因此最小多项式是互异一次因式的乘积，结论成立。原题未明确数域；若要求在实数域上对角化，则结论不成立，例如 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}^4=I$，但没有实特征值。$m=0$ 也必须排除。
+\ex{8.11}{证明任一复方阵可写成两个对称矩阵的乘积，其中一个可逆。}
+设 $A=SJS^{-1}$ 为 Jordan 分解。令 $R$ 为各 Jordan 块的反序置换矩阵的直和，则 $R^{\mathrm T}=R=R^{-1}$，且 $RJ^{\mathrm T}=JR$。因此 $C=JR$ 对称，且 $J=CR$。
+于是
+\[
+A=(SCS^{\mathrm T})(S^{-\mathrm T}RS^{-1}).
+\]
+两个因子均对称，后者可逆。这里使用普通转置而非共轭转置；原 MD 最后一个因子漏写转置。
+\ex{8.12}{设 $A$ 为 $2n$ 阶矩阵，主对角全为 $a$，副对角全为 $b$，其余元素为零，求最小多项式（$n\ge1$）。}
+设 $R$ 为反序置换矩阵，则 $A=aI+bR$，$R^2=I$。因阶数为正偶数，$R$ 的特征值 $1,-1$ 均出现，重数各为 $n$。故 $\chi_A=[(\lambda-a)^2-b^2]^n$。
+若 $b=0$，则 $m_A=\lambda-a$；若 $b\ne0$，则 $A$ 有两个不同特征值 $a+b,a-b$，且 $(A-aI)^2-b^2I=0$，故 $m_A=(\lambda-a)^2-b^2$。
+\ex{8.13}{求全1的 $n$ 阶矩阵 $A$ 的最小多项式。}
+$A^2=nA$。当 $n\ge2$，$A$ 的值域为全1向量生成的一维空间，特征值为 $n$，核维数为 $n-1$，对应0，故 $m_A=\lambda(\lambda-n)$。当 $n=1$，$A=(1)$，最小多项式为 $\lambda-1$。原解遗漏后一例外。
+\ex{8.14}{证明所有 $n$ 阶 $n-1$ 次幂零矩阵彼此相似，并求 Jordan 标准形（$n\ge2$）。}
+幂零指数为 $n-1$，故最小多项式为 $\lambda^{n-1}$，特征多项式为 $\lambda^n$。最大的 Jordan 块大小为 $n-1$，所有块大小总和为 $n$，剩余恰为一个一阶零块。因此
+$J=\operatorname{diag}(J_1(0),J_{n-1}(0))$。
+全部不变因子为 $n-2$ 个1、$\lambda,\lambda^{n-1}$。该结论在任意数域上都成立，因为幂零矩阵的特征多项式已经分裂。原 MD 将末不变因子的指数误作 $-1$，已修正。
+
+\section{课后习题全解}
+\subsection{第八章习题}
+\pr{8.1}{化六个 $\lambda$ 矩阵为标准形。}
+(1) MD 将各行的多项式加减项识别为独立列。原解的最终标准形支持如下二阶读法：
+$A=\begin{pmatrix}\lambda^3-\lambda&2\lambda^2\\\lambda^2+5\lambda&3\lambda\end{pmatrix}$。
+$D_1=\lambda$（存在元素 $3\lambda$，且各元被 $\lambda$ 整除），$\det A=\lambda^2(\lambda^2-10\lambda-3)$。故标准形为 $\operatorname{diag}(\lambda,\lambda(\lambda^2-10\lambda-3))$。
+若按字面读成 $2\times3$ 矩阵 $\begin{pmatrix}\lambda^3&-\lambda&2\lambda^2\\\lambda^2&5\lambda&3\lambda\end{pmatrix}$，则所有二阶子式的首一最大公因式为 $\lambda^2$，标准形为 $\begin{pmatrix}\lambda&0&0\\0&\lambda&0\end{pmatrix}$。两种结果均精确复算，原扫描待核。
+
+(2) 按原解消元的完整三列恢复为
+$A=\begin{pmatrix}1-\lambda&\lambda^2&\lambda\\\lambda&\lambda&-\lambda\\1+\lambda^2&\lambda^2&-\lambda^2\end{pmatrix}$。
+作第一列加第三列得到首列 $(1,0,1)^{\mathrm T}$，再消去首列、首行其余元素，余块为 $\begin{pmatrix}\lambda&-\lambda\\0&-\lambda(\lambda+1)\end{pmatrix}$。第三列加第二列、末行乘 $-1$ 后得标准形 $\operatorname{diag}(1,\lambda,\lambda(\lambda+1))$。原 MD 行宽不一致，以上为依原解的条件性恢复。
+
+(3) $A=\operatorname{diag}(\lambda(\lambda+1),\lambda,(\lambda+1)^2)$。初等因子为 $\lambda,\lambda,\lambda+1,(\lambda+1)^2$，故标准形为 $\operatorname{diag}(1,\lambda(\lambda+1),\lambda(\lambda+1)^2)$。
+
+(4) $A$ 的副对角元依次为 $\lambda^2,\lambda(\lambda-1),(\lambda-1)^2,\lambda(\lambda-1)$，其余为零。反序列置换后为对角形，对 $\lambda$ 与 $\lambda-1$ 的指数分别排序，得到标准形
+$\operatorname{diag}(1,\lambda(\lambda-1),\lambda(\lambda-1),\lambda^2(\lambda-1)^2)$。
+
+(5)
+$A=\begin{pmatrix}
+3\lambda^2+2\lambda-3&2\lambda-1&\lambda^2+2\lambda-3\\
+4\lambda^2+3\lambda-5&3\lambda-2&\lambda^2+3\lambda-4\\
+\lambda^2+\lambda-4&\lambda-2&\lambda-1
+\end{pmatrix}$。
+先作第一、三列各减第二列（原 MD 箭头漏写后者），末行第三元变为1。以此为枢轴消去该行列其余元素，得到剩余二阶块
+$\begin{pmatrix}
+-\lambda^4+7\lambda^2-6&-\lambda^3+2\lambda^2+4\lambda-5\\
+\lambda^2-1&\lambda-1
+\end{pmatrix}$。
+第一列减第二列的 $\lambda+1$ 倍，得到首列 $(-(\lambda-1)^2(\lambda+1),0)^{\mathrm T}$；再用第二行消去右上元，首行乘 $-1$，交换次序得
+$\operatorname{diag}(1,\lambda-1,(\lambda-1)^2(\lambda+1))$。
+
+(6)
+\[
+A=\begin{pmatrix}
+2\lambda&3&0&1&\lambda\\
+4\lambda&3\lambda+6&0&\lambda+2&2\lambda\\
+0&6\lambda&\lambda&2\lambda&0\\
+\lambda-1&0&\lambda-1&0&0\\
+3\lambda-3&1-\lambda&2\lambda-2&0&0
+\end{pmatrix}.
+\]
+作 $c_1\leftarrow c_1-2c_5,\ c_2\leftarrow c_2-3c_4$（原 MD 将后者的 $c_4$ 误作 $c_3$），再作 $c_1\leftarrow c_1+3c_2,\ c_3\leftarrow c_3+2c_2,\ c_3\leftarrow c_3-c_1$。接着 $r_2\leftarrow r_2-2r_1,\ r_2\leftarrow r_2-\lambda r_1,\ c_4\leftarrow c_4-2c_3,\ c_5\leftarrow c_5-\lambda c_4$。交换第一、四列及第二、五列，得对角形
+$\operatorname{diag}(1,-\lambda^2,\lambda,\lambda-1,1-\lambda)$。
+由初等因子恢复标准形
+$\operatorname{diag}(1,1,1,\lambda(\lambda-1),\lambda^2(\lambda-1))$。
+六组（含第一组不同读法）的标准形已独立使用精确 Smith 算法复算。
+\pr{8.2}{求下列五个 $\lambda$ 矩阵的不变因子。}
+(1) $\begin{pmatrix}\lambda-2&-1&0\\0&\lambda-2&-1\\0&0&\lambda-2\end{pmatrix}$。
+右上二阶子式为1，故 $D_1=D_2=1$，$D_3=(\lambda-2)^3$，不变因子为 $1,1,(\lambda-2)^3$。原 MD 答案末因子误为平方，违反乘积等于行列式的条件。
+
+(2) $\begin{pmatrix}\lambda&-1&0&0\\0&\lambda&-1&0\\0&0&\lambda&-1\\5&4&3&\lambda+2\end{pmatrix}$。
+右上三阶子式为 $-1$，行列式为 $\lambda^4+2\lambda^3+3\lambda^2+4\lambda+5$，故不变因子为 $1,1,1,\lambda^4+2\lambda^3+3\lambda^2+4\lambda+5$。
+
+(3) $A=\begin{pmatrix}H&I_2\\0&H\end{pmatrix}$，
+$H=\begin{pmatrix}\lambda+\alpha&\beta\\-\beta&\lambda+\alpha\end{pmatrix}$。
+设 $u=\lambda+\alpha$。交换两列块，再消元可得 $\operatorname{diag}(I_2,-H^2)$。$H^2$ 的对角元为 $u^2-\beta^2$，非对角元为 $\pm2u\beta$。
+若 $\beta\ne0$，这些元素互素，故不变因子为 $1,1,1,(u^2+\beta^2)^2$。
+若 $\beta=0$，则 $H^2=u^2 I_2$，故为 $1,1,u^2,u^2$。原 MD 在第一种情形计算四阶行列式时漏写平方，已修正。
+
+(4) $\begin{pmatrix}0&0&1&\lambda+2\\0&1&\lambda+2&0\\1&\lambda+2&0&0\\\lambda+2&0&0&0\end{pmatrix}$。
+左上三阶子式为 $-1$，行列式为 $(\lambda+2)^4$，故不变因子为 $1,1,1,(\lambda+2)^4$。
+
+(5) $\operatorname{diag}(\lambda+1,\lambda+2,\lambda-1,\lambda-2)$。四个对角元两两互素，故不变因子为 $1,1,1,(\lambda^2-1)(\lambda^2-4)$。
+\pr{8.3}{证明首一多项式 $f(\lambda)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_n$ 的伴侣矩阵的特征矩阵的不变因子为 $1,\ldots,1,f$。}
+设 $F=F(f)$。按 $\lambda I-F$ 的最后一列展开，得到
+\[
+\det(\lambda I-F)=(\lambda+a_1)\lambda^{n-1}
++a_2\lambda^{n-2}+\cdots+a_n=f(\lambda).
+\]
+$n\ge2$ 时左下 $n-1$ 阶子式为 $(-1)^{n-1}$，故 $D_{n-1}=1$，其前各级也为1，而 $D_n=f$。由相邻行列式因子之商即得所求。$n=1$ 时唯一不变因子为 $f$。
+\pr{8.4}{证明数域上的任意方阵与其转置相似。}
+$\lambda I-A^{\mathrm T}=(\lambda I-A)^{\mathrm T}$，转置使各级子式的行、列指标交换，行列式不变，故全部行列式因子相同。由相似判据，$A\sim A^{\mathrm T}$。不需要先扩张到复数域。
+\pr{8.5}{求含 $\lambda$ 的三阶矩阵的非负整数次幂。}
+原 MD 题面给出 $A=\begin{pmatrix}\lambda&1&0\\1&\lambda&0\\0&1&\lambda\end{pmatrix}$，原解却按下邻对角 Jordan 块计算，两矩阵并不相同，分别求解。
+按字面题面令 $N=A-\lambda I$，则 $N^3=N$。对 $k\ge0$，设
+\[
+u_k=\frac{(\lambda+1)^k-(\lambda-1)^k}{2},\qquad
+v_k=\frac{(\lambda+1)^k+(\lambda-1)^k}{2}-\lambda^k.
+\]
+由二项式展开，奇次 $N$ 的幂均为 $N$，正偶次幂均为 $N^2$，故
+\[
+A^k=\lambda^k I+u_kN+v_kN^2
+=\begin{pmatrix}
+\lambda^k+v_k&u_k&0\\u_k&\lambda^k+v_k&0\\v_k&u_k&\lambda^k
+\end{pmatrix}.
+\]
+若按原解读作 $A=J_3(\lambda)$，令 $L=A-\lambda I$，则 $L^3=0$，于是
+$A^k=\sum_{j=0}^{\min(2,k)}\binom kj\lambda^{k-j}L^j$。
+特别地 $k\ge2$ 时为
+\[
+\begin{pmatrix}
+\lambda^k&0&0\\
+k\lambda^{k-1}&\lambda^k&0\\
+\binom k2\lambda^{k-2}&k\lambda^{k-1}&\lambda^k
+\end{pmatrix}.
+\]
+$k=0,1$ 分别取 $I,A$，避免在 $\lambda=0$ 时出现无定义的负幂。原扫描待核。
+
 \chapter*{阶段审校记录与续录断点}
 第23轮：第四份MD第2546--4824行，覆盖原书前言、目录信息、第一章14项内容提要、知识网络文字重构、重点难点、27个典型例题及9个课后编号习题，共36条（内部小题不另计）。实际以SymPy精确复算例1.8的扩展欧几里得系数、例1.15的因式分解、例1.20三组可约参数的因式分解、习题1与3的四组带余除法、习题5与6的六组最大公因式或裴蜀系数、习题4第三小题复系数平移、习题7参数余式与五组复数解；并复核第二册7.4练习1第一小题。修正例1.12重数和最大公因式次数、例1.13单位根阶数条件、例1.19函数值、例1.22素数2的例外、综合除法余数、求有理根分子分母及对称多项式消首项公式等。例1.8评注末尾杂字符及知识网络原图尚待原扫描核对。当前仅完成源码结构检查，未进行全册XeLaTeX编译及视觉验收。
 
@@ -3600,5 +3879,8 @@ Y_1=I_2,\quad Y_2=\begin{pmatrix}-1&1\\-1&1\end{pmatrix},
 第38轮：第六份MD第4077--5200行，完成第七章习题1--23，共23个编号条目；第三册累计137例题、350习题类条目，共487条。本轮实际运行SymPy精确复算习题7(5)--(7)、8、9、14、15、19--20、22--23的矩阵，并回核例7.7两种读法、7.23及7.27。修正习题1(7)共轭记号、7(4)六维基所需的非零频率条件、9(2)基像下标、14核向量负号、15乱码、19(3)特征向量展开、20(5)逆矩阵负号及20(6)损坏的逆矩阵。习题1(7)、14(1)、23(1)的恢复依据原解，原扫描待核。源码静态检查及所列精确计算通过；全册XeLaTeX编译与PDF视觉验收尚未完成。
 
 
-第39轮：第六份MD第5201--6134行，完成第七章课后习题24--27、补充题1--11、检测题1--26，共41个编号条目；第三册累计137例题、391习题类条目，共528条。本轮实际运行SymPy复算习题27(2)特征多项式与核、检测题4--5基变换及坐标、7核空间、9、13--18、22、24、26特征多项式及适用的特征空间，回核上轮习题19(6)过渡矩阵、22矩阵幂和23相似对角化。修正习题26错误的首坐标假设、补充题1交换次序、4--5分裂条件、6全体对角元相等条件、8排除相同指标；检测题1最高次项边界、8中间矩阵、10因子指数冲突、15向量维数、16参数推导、17负号两种读法、23特征值未必同时出现、26交换子矩阵及基像错误。题面缺损均注明按原解恢复或并列读法，原扫描待核。全册XeLaTeX编译及PDF视觉验收未完成。下一轮从第六份MD第6135行第八章“lambda矩阵”引言继续。
+第39轮：第六份MD第5201--6134行，完成第七章课后习题24--27、补充题1--11、检测题1--26，共41个编号条目；第三册累计137例题、391习题类条目，共528条。本轮实际运行SymPy复算习题27(2)特征多项式与核、检测题4--5基变换及坐标、7核空间、9、13--18、22、24、26特征多项式及适用的特征空间，回核上轮习题19(6)过渡矩阵、22矩阵幂和23相似对角化。修正习题26错误的首坐标假设、补充题1交换次序、4--5分裂条件、6全体对角元相等条件、8排除相同指标；检测题1最高次项边界、8中间矩阵、10因子指数冲突、15向量维数、16参数推导、17负号两种读法、23特征值未必同时出现、26交换子矩阵及基像错误。题面缺损均注明按原解恢复或并列读法，原扫描待核。全册XeLaTeX编译及PDF视觉验收未完成。
+
+
+第40轮：第六份MD第6135--7250行，完成第八章引言、8项理论提要、知识网络文字重构、重点难点、例8.1--8.14和习题1--5，共19个编号条目；第三册累计151例题、396习题类条目，共547条。本轮实际使用SymPy在有理数多项式环上复算例8.1--8.8及习题1、2中共33组具体矩阵Smith形（含重复出现的矩阵及不同读法），复算例8.1四组行列式及两个逆矩阵；回核习题7.19(6)、7.22、7.T9(1)、7.T14。补全Smith形整除链、行列式因子不变性、数域相似判据与最小多项式；修正例8.2及8.3遗漏或错写的矩阵元素与幂次、8.5列交换、8.6首一化、8.10数域及正整数前提、8.11转置、8.13一阶例外、8.14幂零指数；习题1(1)(2)矩阵尺寸缺损、(5)(6)初等变换箭头，习题2(1)指数应为3、(3)行列式平方，以及习题5题面与原解矩阵冲突。例8.1的D和习题1(1)(2)、5按原解有条件恢复或并列计算，原扫描及原图待核。完整XeLaTeX编译及PDF视觉验收尚未完成。下一轮从第六份MD第7251行第八章习题6继续。
 \end{document}
