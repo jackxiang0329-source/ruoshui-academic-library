@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.298（Tate三角与共同扭曲精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.299（Kummer对偶与镜像长度精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5660,301 +5660,126 @@ $(|J|+|p|)yh\le y^{22}h$（小素数）；$t=0$ 则仅 $|p|yh$，
 得到源参数 $a=\gamma^{-1},h_{\rm tri}=yh,c_{\rm tri}=y^{22}h$。
 实子域关系定理、Frobenius 滤子及实际 tame 接口仍待独立验收。
 
-\subsection{IV：实子域关系计数的关键降维接口}
-核对 \texttt{ReciprocityLaw.lean} 的
-\texttt{exists\_isLaw}，将其必要输入
-缩为以下精确计数与互反，而不复写
-一般 Greenberg--Wiles 理论。
-令 $K_+=E^+$ 为最大实子域，
-$\Gamma=G_{K_+}$、$G=G_E$。
-由复共轭 $c_0$，$\Gamma=G\rtimes\{1,c_0\}$。
-定义 $p(g)$ 为 $g$ 的 $G$ 分量，即
-$g=p(g)c_0^{\epsilon(g)}$，$\epsilon(g)\in\{0,1\}$。
-于是 $p(gg')=p(g)c_0^{\epsilon(g)}
-p(g')c_0^{-\epsilon(g)}$。
-完整 cyclotomic 字符在共轭下不变，
-故 $\kappa=\mathrm{cyc}_\ell\circ p$
-是连续乘法字符，且 $\kappa(c_0)=1$。
-由于 $E/K_+$ 的源稳定不分歧条件，
-$\Gamma$ 的有限处惯性位于 $G$，
-所以 $\kappa$ 在 $\ell$ 外惯性上平凡。
-这里实际需要 \texttt{StablyUnram}
-中存在整单位差的论证：若惯性 $g$
-限制于 $E$ 为非平凡共轭，则任取整 $u$
-都有 $u-\bar u$ 在该处最大理想内；
-与源存在 $u-\bar u$ 为单位矛盾。
-对 $\ell=2$，$\kappa$ 的值还满足模4为1。
-定义 $R$ 上实子域 twist 模 $A$，
-作用为 $(\kappa\bmod\ell^r)^{-e}$。
+\subsection{IV：实子域关系的降维与计数}\label{core:real-law}
+源 \texttt{ReciprocityLaw.exists\_isLaw}：$E$ 稳定不分歧，
+$f=[E^+:\mathbb Q]\ge4$、$r>0$；
+给定 $s_0$ 个在 $\ell$ 外、模 $\ell^r$ cyclotomic 值1的
+degree-one 分裂 Frobenius，其在 $E^+$ 下方素数互异，
+以及 $k\le s_0$ 个待杀元素。
+令 $\Gamma=G_{E^+}=G_E\rtimes\langle c_0\rangle$，
+$p(g)$ 为 $G_E$ 分量。乘积公式
+$p(gg')=p(g)c_0^{\epsilon(g)}p(g')c_0^{-\epsilon(g)}$
+使 $\kappa=\mathrm{cyc}_\ell\circ p$ 为连续字符、$\kappa(c_0)=1$。
+稳定不分歧保证有限处惯性在 $G_E$ 内：
+否则其在 $E$ 的限制为非平凡共轭，所有整 $u$ 的
+$u-\bar u$ 均落入最大理想，与源整单位差矛盾。
+故 $\kappa$ 在 $\ell$ 外惯性平凡，$\ell=2$ 时值模4为1。
+在 $R=\mathbb Z/\ell^r$ 上取作用 $\kappa^{-e}$ 的实子域模 $A$。
 
-令旧同类型 Frobenius 数为 $s_0=|I|$，
-它们下方的实素数互异且非 $\ell$。
-在 $K_+$ 取局部集合 $\mathcal S$
-为这些素数与所有 $\ell$ 上方处的并。
-记 $s_\ell$ 为 $\ell$ 上方处数，
-$f=[K_+:\mathbb Q]\ge4$。
-局部条件 $L_v$ 为：
-对旧素数，要求整个分解群零值；
-对 $\ell$ 上方处，要求 $\ker\kappa$
-与分解群的交上零值。
-令 $Y$ 为相应的有限 Selmer cocycle 模
-（允许源额外 split places），$Z=Y[\ell]$，
-$A[\ell]$ 的基数为 $\ell$。
-
-源 \texttt{exists\_split\_primes\_relations}
-构造一组辅助 split places，数为 $D$，
-与局部常值的分类映射 $\pi:\Gamma\to I_{\rm aux}$，
-使零关系 $n\in R^{I_{\rm aux}}$ 可通过
-$n\circ\pi$ 变成具有 Galois 共轭权
-$\mathrm{cyc}_{\ell^r}\cdot A^\vee$ 的函数，
-并给对局部 tame/Frobenius 的互反和。
-它的 Greenberg--Wiles 计数输入为
+原局部条件集 $\mathcal S$ 含旧素数及 $s_\ell$ 个 $\ell$ 上方处。
+前者要求分解群零值，后者要求在分解群与 $\ker\kappa$ 的交上零值。
+令 $Y$ 为相应允许额外 split places 的 Selmer cocycle 模、$Z=Y[\ell]$。
+源 \texttt{exists\_split\_primes\_relations} 构造 $D$ 个辅助处与
+分类映射 $\pi:\Gamma\to I_{\rm aux}$，给零关系的共轭律与互反。
+\texttt{card\_mul\_pow\_le}（第\ref{core:gw-count}节）及
+\texttt{card\_trivialised\_of\_isHigmanProjective}
+在额外两个根及 cyclotomic 生成元检测处下，给
 \[
- |Z|\ell^{|\mathcal S|+f}
- \le \ell^{D+3}\prod_{v\in\mathcal S}
-                   |L_v\cap Z^1(G_v,A[\ell])|.
+ |Z|\ell^{|\mathcal S|+f}\le\ell^{D+3}
+ \prod_{v\in\mathcal S}|L_v\cap Z^1(G_v,A[\ell])|.
 \]
-具体源调用 \texttt{card\_mul\_pow\_le}
-和 \texttt{card\_trivialised\_of\_isHigmanProjective}：
-在原 $D$ 个 split places 外再加两个，
-用于检测单位根扩张与 procyclic
-cyclotomic 像的生成元；
-trivialised cocycle 的界为 $\ell^{(D+2)+1}$。
-这一特定带局部零值与 trivialisation 的
-计数不能直接以通常的 Selmer 群维数公式替代。
-本稿仍将该 Greenberg--Wiles 计数和关系
-供给明确列为待核实前件。
-但其局部数目与最终指数可以独立核算。
+这里实际平凡化计数指数为 $(D+2)+1$，非一般 Selmer 维数公式。
+旧处局部基数1；$\ell$ 上方 cocycle 通过 $\kappa$ 的局部紧像分解，
+该像 procyclic（奇素数的循环部分与 $\mathbb Z_\ell$ 阶互素，
+2处用 $1+4\mathbb Z_2$）；生成元的值决定 cocycle，基数至多 $\ell$。
+故 $|Z|\ell^{s_0+s_\ell+f}\le\ell^{D+3+s_\ell}$，
+由 $f\ge4,k\le s_0$ 得 $|Z|\ell^{k+1}\le\ell^D$。
 
-在旧素数处局部条件为零，基数1。
-在 $\ell$ 上方处，局部 cocycle 在
-$\ker\kappa$ 上为零，故通过 $\kappa$
-的紧像分解；该像是 procyclic 的，
-因为 $\mathbb Z_\ell^\times$ 于奇素数时
-为有限循环部分与 $\mathbb Z_\ell$ 的积，
-两部分的有限阶互素，于 $\ell=2$ 时
-源模4限制使像包含于 $1+4\mathbb Z_2$。
-闭子群仍 procyclic（有限循环商取兼容生成元）。
-连续 cocycle 由一个拓扑生成元的值决定，
-故局部基数至多 $\ell$，不需要自由性。
-所以
-\[
- |Z|\ell^{s_0+s_\ell+f}
- \le \ell^{D+3+s_\ell}.
-\]
-消去 $\ell^{s_\ell}$，用 $f\ge4$ 与
-待杀点数 $k\le s_0$，得
-$|Z|\ell^{k+1}\le\ell^D$。
-这是源使用至少四个无限处的准确位置。
+用有限模原始关系计数，取正交于 Selmer 评价且在
+$\pi(\mathrm{res}(y_i)^{-1})$ 坐标为零的 $n$，有单位坐标。
+源 split Frobenius 恢复对应坐标，故
+$z(g)=n(\pi(\mathrm{res}(g)^{-1}))$ 在 cyclotomic 模 $\ell^r$ 核取单位值，
+且杀全部 $y_i$；共轭权为 $\mathrm{cyc}_{\ell^r}^{e+1}$，
+$c_0$ 对 $A$ 平凡、对根单位为逆，故限制到 $G_E$ 为奇关系。
+保留逆 Frobenius 约定。
 
-应用本节首个有限模原始关系引理，
-在 $\pi(\mathrm{res}(y_i)^{-1})$ 坐标
-取零，并要求对辅助 Selmer 评价全正交，
-得至少一个单位坐标的 $n$。
-源 $\pi$ 在各辅助 split Frobenius 上
-取得对应坐标，故
-$z(g)=n(\pi(\mathrm{res}(g)^{-1}))$
-在 cyclotomic 模 $\ell^r$ 核上取单位值。
-源关系共轭律及 $A$ 的定义给
-$z(gug^{-1})=\mathrm{cyc}_{\ell^r}(g)^{e+1}z(u)$
-于 $u$ 在该核时成立。
-复共轭 $c_0$ 在 $A$ 上作用平凡，
-但在单位根上作用为 $-1$，
-所以该关系限制到 $G$ 后为奇关系。
-所有指定 $y_i$ 值为0。
-这里采用源 \texttt{res} 与逆 Frobenius
-约定，不能任意将 $\pi(\mathrm{res}(g)^{-1})$
-换为 $\pi(\mathrm{res}(g))$。
-
-对任意 $O$ 值的偶 cocycle $x$，
-先经加法泛函降至 $R$ 值，再以
-$X(g)=x(p(g))$ 扩张到 $\Gamma$。
-因为 $x$ 偶，$X$ 为字符
-$(\kappa\bmod\ell^r)^{-e}$ 的 cocycle。
-取 $2X$，在旧处的分解群上零值
-由旧 Frobenius 值为零、旧处无分歧得出；
-在 $\ell$ 上方的完整 cyclotomic 核上，
-若 $g\notin G$，则 $g^2\in G$，
-而 $\kappa(g)=1$ 给
-$2X(g)=X(g^2)=0$；
-若 $g\in G$，直接由局部消失条件。
-在无限处，$X(c_0)=0$。
-将 $2X$ 代入源关系互反，
-所有非检测处因关系值为零而消失，
-剩余一项给
-$2z(\phi_j)$ 乘实子域相应 tame 值为0。
-原 $E$ 处的 tame generator 在实子域
-同一局部惯性上，取整数倍即可比较，
-源 \texttt{exists\_apply\_eq\_nsmul}
-给出该倍数，不需取逆。
-因此当 $2z(\phi_j)\mid n_0$，
-得到 $n_0x(\tau_j)=0$；
-再以所有加法泛函分离点，
-恢复 \texttt{IsLaw.reciprocity} 的目标。
-这一组装仍消费 \texttt{exists\_split\_primes\_relations}
-的真实关系律、计数及局部 tame 比较。
-在这些前件独立核验前，
-\texttt{exists\_isLaw} 仍未整体闭合。
-
+对任意系数偶 cocycle $x$，先经加法字符降到 $R$（分离性见
+第\ref{core:selmer-sharp}节），再扩张 $X(g)=x(p(g))$。
+$X$ 为 $\kappa^{-e}$ cocycle，$2X$ 满足实子域局部条件：
+旧处由无分歧与 Frobenius 零值；在 $\ell$ 上方 $\ker\kappa$，
+若 $g\notin G_E$，则 $2X(g)=X(g^2)=0$，否则直接零；
+无限处 $X(c_0)=0$。
+代入共同互反关系，其余项因关系值零而消失，
+得到 $2z(\phi_j)$ 乘实子域 tame 值为0。
+源 \texttt{exists\_apply\_eq\_nsmul} 以整数倍比较 $E$ 的 tame 生成元，
+不除以该倍数。若 $2z(\phi_j)\mid n_0$，则 $n_0x(\tau_j)=0$；
+由加法字符分离恢复任意系数的 \texttt{IsLaw.reciprocity}。
+实际 split 关系、局部 tame 比较及平凡化计数的输入仍须核对。
 
 \section{第十九层：Kummer 对偶、Greenberg--Wiles 计数及关系传递（v0.275）}
 \subsection{IV：有限 id\`ele 商的 Kummer 字符分离}
-核对 \texttt{Avatars.lean} 的
-\texttt{exists\_kummer\_chars}。
-令 $F$ 为全虚数域，$\mu_m\subset F$，
-$S$ 为包含全部 $m$ 上方处的有限处集合，
-且 $S$ 中素理想类生成理想类群。
-写 $E_S=O_{F,S}^\times$，$r_2=[F:\mathbb Q]/2$。
-本节直接引用经典 Kummer 理论、局部及全局
-Artin 互反、Dirichlet $S$ 单位定理以及
-局部乘法群结构；不使用任何解析零点假设。
-
-定义有限 id\`ele 商
+源 \texttt{Avatars.exists\_kummer\_chars}：
+$F$ 全虚、$\mu_m\subset F$、$S$ 有限且含 $m$ 上方处、生成类群。
+令 $E_S=O_{F,S}^\times$，$r_2=[F:\mathbb Q]/2$，
 \[
  C_S=\mathbb A_{F,f}^\times/
- \left(F^\times\prod_{v\in S}F_v^{\times m}
-                         \prod_{v\notin S}O_v^\times\right).
+ (F^\times\prod_{v\in S}F_v^{\times m}\prod_{v\notin S}O_v^\times)
+ \simeq(\prod_{v\in S}F_v^\times/F_v^{\times m})/\operatorname{im}E_S .
 \]
-由 $S$ 生成类群，每个 id\`ele 的分式理想
-可乘一个主理想变成只支撑于 $S$ 的理想，
-故 $\prod_{v\in S}F_v^\times$ 满射到 $C_S$。
-其核正由 $E_S$ 的对角像与各 $m$ 次幂生成：
-若支撑于 $S$ 的 id\`ele 属于分母，
-所用主元素在 $S$ 外的赋值为0，故为 $S$ 单位。
-所以
-\[
- C_S\simeq
- \left(\prod_{v\in S}F_v^\times/F_v^{\times m}\right)
-                    /\operatorname{im}(E_S).
-\]
-对每个 $v$，局部乘法群结构给
-$|F_v^\times/F_v^{\times m}|
-=m|\mu_m(F_v)|\,|m|_v^{-1}$，
-其中有限处绝对值取剩余域基数规范化。
-因为 $\mu_m\subset F$，
-$|\mu_m(F_v)|=m$。乘积公式或局部次数之和
-给 $\prod_{v\in S}|m|_v^{-1}=m^{2r_2}$，
-故局部群乘积的阶为 $m^{2|S|+2r_2}$。
-Dirichlet 定理给
-$E_S\simeq\mu(F)\oplus\mathbb Z^{r_2+|S|-1}$，
-而 $\mu(F)$ 循环且阶被 $m$ 整除，
-故 $|E_S/E_S^m|=m^{r_2+|S|}$。
+类群生成性给满射；核的主元素在 $S$ 外赋值零，故为 $S$ 单位。
+局部乘法群结构给 $|F_v^\times/F_v^{\times m}|=m^2|m|_v^{-1}$
+（剩余域基数规范化），乘积阶 $m^{2|S|+2r_2}$。
+Dirichlet $S$ 单位定理给 $|E_S/E_S^m|=m^{r_2+|S|}$。
 
 \begin{lemma}[Kummer 字符的完备性]\label{core:compact-kummer-dual}
-由 $u\in E_S$ 给出的 Kummer 字符与 Artin
-映射复合，恰给 $C_S$ 的全部 $\mu_m$ 值字符。
+$S$ 单位的 Kummer 字符与 Artin 映射复合，恰给 $C_S$
+的全部 $\mu_m$ 值字符。
 \end{lemma}
 \begin{proof}
-在 $S$ 外，$u$ 为单位，$m$ 素于剩余特征，
-故 $m$ 次根的 Kummer 扩张非分歧。
-在 $S$ 内，局部 $m$ 次幂的 Artin 像被
-该 $m$ 扭字符杀掉；主 id\`ele 亦被杀。
-故字符通过 $C_S$ 分解。Kummer 理论和
-Artin 的稠密像给 $E_S/E_S^m$ 到其对偶的
-单射（若全局 $m$ 次根在 $F$ 中，根仍为
-$S$ 单位）。再证 $E_S/E_S^m$ 到局部乘积
-的对角映射单射：若 $u$ 在每个 $S$ 处均为
-$m$ 次幂，则 $F(u^{1/m})/F$ 为阿贝尔扩张，
-在 $S$ 外不分歧且在 $S$ 完全分裂。
-由 Hilbert 类域及 $S$ 生成类群，该扩张平凡。
-于是局部对角像恰有 $m^{r_2+|S|}$ 个元素，
-前述商阶公式给 $|C_S|=m^{r_2+|S|}$。
-它被 $m$ 杀，故其 $\mu_m$ 值对偶与自身
-等基数。刚构造的单射必满射。
+$S$ 外单位的 Kummer 扩张非分歧，$S$ 内 $m$ 次幂及主 id\`ele
+被字符杀。Kummer 理论与 Artin 稠密像给 $E_S/E_S^m$ 到对偶的单射。
+其局部对角像也单射：若在 $S$ 全为 $m$ 次幂，
+$F(u^{1/m})/F$ 全部有限处不分歧且在 $S$ 分裂；
+Hilbert 类域与类群生成性使其平凡，根仍为 $S$ 单位。
+故 $|C_S|=m^{r_2+|S|}$，被 $m$ 杀的有限群与其 $\mu_m$ 对偶等阶，
+所得字符单射为满射。
 \end{proof}
-特别，若有限 id\`ele $\alpha$ 被所有
-$S$ 单位的 Kummer 字符杀掉，则
-$\alpha=y\eta$，$y\in F^\times$，
-$\eta_v\in F_v^{\times m}$ 于 $S$ 内，
-$\eta_v\in O_v^\times$ 于 $S$ 外。
-因此 $y$ 在 $S$ 内的局部 $m$ 次幂类及
-$S$ 外的赋值可按 $\alpha$ 精确指定。
-这正是源 \texttt{exists\_kummer\_chars}
-用于后续互反逆向构造的结论。
-不需要一般的 Grunwald 同余存在定理；
-包括 $\ell=2$，条件 $\mu_m\subset F$
-与全部 $m$ 上方处在 $S$ 内不能省略。
-经典互反和局部指数公式的具体文献位置
-仍须补齐并独立复核。
+因此被全部字符杀的 $\alpha$ 为 $y\eta$，$y\in F^\times$，
+$\eta$ 在 $S$ 内为局部 $m$ 次幂、外为单位。
+这同时指定局部幂类及水平外赋值，非一般 Grunwald 定理；
+包括 $m$ 为2幂但不可省略根单位与水平条件。
+所用经典互反、局部指数及单位定理的精确文献页码仍待核对。
 
-\subsection{IV：从局部平凡化到 Greenberg--Wiles 基数}
-核对 \texttt{SelmerRelations.lean} 的
-\texttt{card\_mul\_pow\_le}。
-用源记号 $\Gamma=G_K$，$V$ 为有限离散
-$\Gamma$ 模，$v=|V|$。
-$S$ 是原局部条件集，$T$ 为整水平整数
-$N_{\rm lev}$ 的全部有限素因子，$S\subseteq T$。
-$P$ 为新 split primes，均不在 $T$；
-$X$ 为绝对代数闭包中 $T$ 及无限处上方处。
-令 $\mathcal Y$ 为 Selmer cocycle 群，
-允许在 $S\cup P$ 分歧，且在原局部条件
-$L_s$ 中，$B^1(G_s,V)\subseteq L_s$；
-源还要求无限处 cocycle 值为0。
-定义 $\mathcal T$ 为平凡化 cocycle 群，
-元素 $(f,z)$ 满足
+\subsection{IV：从局部平凡化到 Greenberg--Wiles 基数}\label{core:gw-count}
+源 \texttt{SelmerRelations.card\_mul\_pow\_le}：
+$\Gamma=G_K$、$V$ 为有限离散模、$v=|V|$，
+$T$ 为水平 $N_{\rm lev}$ 的有限素因子，原条件集 $S\subseteq T$，
+新 split primes $P$ 在 $T$ 外。$X$ 为水平及无限处上方处。
+$\mathcal Y$ 为允许 $S\cup P$ 分歧的 cocycle 群，
+$B^1(G_s,V)\subseteq L_s$；无限处 cocycle 值零、共轭作用平凡。
+$V$ 在 $S$ 外惯性上平凡。平凡化群 $\mathcal T$ 的成员 $(f,z)$
+满足 $z$ 为 cocycle、$gf(x)=f(gx)+z(g)$，在 $T\cup P$ 外惯性零值；
+它不是 $H^1$。
+选轨道代表与 $T$ 处 Frobenius $\phi_s$，$J_s=L_s\cap Z^1(G_s,V)$。
+群同态
 \[
- z(gh)=z(g)+g z(h),\quad
- g f(x)=f(gx)+z(g),\quad z|_I=0,
+ \mathcal Y\times V^{T\sqcup X_\infty(K)}
+ \longrightarrow\prod_{s\in S}J_s\times V^{T\setminus S}
 \]
-其中 $I$ 为 $T\cup P$ 外的惯性集合。
-不将 $\mathcal T$ 误作通常的 $H^1$，
-局部平凡化的选择本身也是计数变量。
-
-对每个 $T$ 处及无限处选一个上方处代表，
-$G_s$ 为其稳定子。在每个 $T$ 中的有限处
-选定一个 Frobenius $\phi_s$。
-令 $J_s=L_s\cap Z^1(G_s,V)$。
-定义群同态
+将 $(z,a)$ 送到各 $s\in S$ 的 $(z-d^0a_s)|_{G_s}$
+及其余有限处的 $(z-d^0a_s)(\phi_s)$。
+在核中，非分歧商 procyclic 性使后者在整个分解群为零，
+无限处条件允许任意 $a_s$。
+定义 $f(gx_s)=ga_s-z(g)$；稳定子条件保证无歧义，
+cocycle 方程给平凡化，限制回代表恢复 $a$，
+故核单射入 $\mathcal T$。
+若 $|\mathcal T|\le v^k$，局部 $J_s$ 有限（有限扩张使作用平凡，
+局部类域有限幂指数商与有限代表评价），
+则核像有限，且消去两边共同 $v^{|T|-|S|}$ 得
 \[
-\begin{split}
- \Phi:\mathcal Y\times V^{T\sqcup X_\infty(K)}
- &\longrightarrow \prod_{s\in S}J_s\times V^{T\setminus S},\\
- (z,(a_s))&\longmapsto
- ((z-d^0a_s)|_{G_s},\
-                 (z-d^0a_s)(\phi_s)).
-\end{split}
+ |\mathcal Y|v^{|S|+|X_\infty(K)|}\le v^k\prod_{s\in S}|J_s|.
 \]
-第一分量属于 $J_s$ 由 $B^1\subset L_s$。
-在 $T\setminus S$ 上，$z$ 与 $V$ 在惯性上
-均平凡（因为 $P$ 不在 $T$）；故
-$z-d^0a_s$ 若在 $\phi_s$ 为0，
-即在全分解群为0，由非分歧商的
-procyclic 性及连续性。
-无限处 $z(c)=0$ 且 $c$ 作用于 $V$ 平凡，
-故任意 $a_s$ 都满足同样局部关系。
-因此对 $(z,a)\in\ker\Phi$，
-以各轨道代表 $x_s$ 的值 $a_s$ 定义
-$f(gx_s)=g a_s-z(g)$。
-如果 $g'=gh$ 且 $h$ 固定 $x_s$，
-则 $z(h)=h a_s-a_s$，故定义无歧义。
-cocycle 公式直接给全局平凡化关系。
-限制回轨道代表恢复 $a$，所以
-$\ker\Phi$ 单射至 $\mathcal T$。
-这里同时保留了无限处的自由 $a_s$，
-正是 Euler 计数中无限处因子的来源。
-
-若 $|\mathcal T|\le v^k$，各局部 $J_s$ 有限，
-则核与像均有限，从而定义域亦有限。
-比较阶数：
-\[
- |\mathcal Y|v^{|T|+|X_\infty(K)|}
- \le v^k\prod_{s\in S}|J_s|\,v^{|T|-|S|}.
-\]
-消去共同正整数因子，得到
-\[
- \boxed{|\mathcal Y|v^{|S|+|X_\infty(K)|}
-       \le v^k\prod_{s\in S}|J_s|.}
-\]
-这重构实际 Greenberg--Wiles 下界所消费的
-\texttt{card\_mul\_pow\_le}，未直接调用
-一个具有不同局部条件的 Selmer Euler 公式。
-局部 $J_s$ 有限性由固定有限模上的连续
-局部 cocycle 有限性给出：
-取有限扩张使作用平凡，限制后同态通过
-局部类域商的有限幂指数商，有限商代表的
-有限个值恢复全 cocycle。
-因此该步无需把有限性作为循环前件。
-
+保留无限处自由平凡化坐标；不把 cocycle 数等同于上同调类数。
 
 \subsection{IV：一维模 $\ell$ 的平凡化计数特化}
 核对 \texttt{ProjectiveCount.lean} 与
@@ -7082,278 +6907,117 @@ $\#(V/\Delta V)=\#V[\Delta]$，遂得所需界。
 这里使用的只是源的镜像等式、矩阵张成性与单位标量，
 不假设 GRH，不把不同 $w$ 的字符合并为同一个见证。
 
-\subsection{IV：镜像计数进入 unseen-class 长度界的精确接口}
-核对 \texttt{TiltingLemma.lean} 的
-\texttt{IsPencil.length\_le\_of\_unseen\_class}
-及 \texttt{Corepresentable.lean} 的
-\texttt{IsBalanced.local\_length\_le}。
-固定 $a\mid\ell^M,a\ne0$，设
-$V=(O/a)^n$、$d=\operatorname{length}_O V$，
-$T=S\cup J\cup\bar J$，$\mathcal X$ 为满足原关系、
-已有 ties 及 $c(\gamma)=0$ 的 Selmer 模。
-令 $b_v$ 为原关系加 ties 下局部 cocycle 长度对
-$v$ 上方处的下确界，$b_v^0$ 为只取原关系的下确界。
-源的有限 split-primes 关系与上述镜像计数，
-通过 \texttt{length\_le\_of\_card\_dvd\_or\_le}，
-需要给出
+\subsection{IV：镜像计数进入 unseen-class 长度界}\label{core:unseen-length}
+源 \texttt{TiltingLemma.IsPencil.length\_le\_of\_unseen\_class}：
+$a\ne0,a\mid\ell^M$，$V=(O/a)^n$、$d=\operatorname{length}V$，
+$T=S\cup J\cup\bar J$；$\mathcal X$ 为原关系、ties、$c(\gamma)=0$
+下的 Selmer 模，假设有成员某坐标为单位。
+$b_v,b_v^0$ 分别为加 ties 与只取原关系的局部长度下确界。
+源共同 split 关系给未归一 cocycle 群 $Y$ 的计数
+$|Y||V|^{|T|+f}\le |W||V|\prod_{v\in T}|L_v|$。
+在有限 DVR 模上基数为剩余域大小的长度次幂。
+$\rho(\gamma)-1=(s-1)1$ 可逆且全部 coboundary 满足原关系与 ties
+（非零斜率处 Frobenius 和 tame 在模 $a$ 下平凡，零斜率处只需 tame），
+故评价满射，$\operatorname{length}Y=\operatorname{length}\ker(\mathrm{ev}_\gamma)+d$，
+$\mathcal X\subseteq\ker(\mathrm{ev}_\gamma)$。
+用各向同性计数 $|W|\le|V[\Delta]|$，得
 \[
- \operatorname{length}_O\mathcal X+d+
- (|T|+f)d
- \ \le\ \sum_{v\in T} b_v+
- \operatorname{length}_O V[\Delta]+d .
+ \operatorname{length}\mathcal X+d+(|T|+f)d
+ \le\sum_{v\in T}b_v+\operatorname{length}V[\Delta]+d .
 \]
-这里 $f$ 为无穷处数，等式两侧的共同 $d$
-来自在 $\gamma$ 评价的满射与 coboundary：
-$\rho(\gamma)-1=(s-1)1$ 是可逆矩阵。
-精确地说，\texttt{exists\_split\_primes\_relations} 给出
-$\#Y\,(\#V)^{|T|+f}\le\#W\,\#V\prod_{v\in T}\#L_v$，
-其中 $Y$ 为未加 $\gamma$ 归一条件的全局 cocycle 模，
-$L_v$ 为所选上方处的局部 cocycle 模。
-$\#W$ 由上节镜像条件控制。对有限 DVR 模，
-若剩余域大小为 $q_O$，基数即 $q_O$ 的长度次幂；
-取对数并由 $\operatorname{length}Y=
-\operatorname{length}\ker(\mathrm{ev}_\gamma)+d$，
-再用 $\mathcal X\subseteq\ker(\mathrm{ev}_\gamma)$，
-得前述长度式。评价满射由全部 coboundary 满足原
-关系及 ties 得到：在非零斜率处，表示在 Frobenius
-及 tame generator 上模 $a$ 平凡；零斜率处只要求
-tame generator 平凡。
-不能把未经归一的 cocycle 数直接当成上同调类数。
-消去共同项并使用
-$\operatorname{length}_O V[\Delta]\le n v_O(\Delta)$。
-对 $v\in S$，$b_v\le b_v^0$；
-对 $v\in T\setminus S$，源
-\texttt{exists\_conj\_side\_detects} 提供适当上方处，
-使满足 tie 的局部 cocycle 由一次评价决定，
-故 $b_v\le d$。因此
-\[
-\begin{split}
- \operatorname{length}_O\mathcal X+(|S|+f)d
- &\le\sum_{v\in S} b_v^0+n v_O(\Delta)\\
- &\le (|S|+f)d+\beta.
-\end{split}
-\]
-有限的共同项可消去，得到 $\operatorname{length}_O\mathcal X\le\beta$。
-最后一行正是 \texttt{IsBalanced.local\_length\_le}，
-避免把平衡不等式当作无条件事实。
-
-上述长度式的有限 split-primes 输入还需完整匹配
-\texttt{hasFewCocycles\_of\_central} 的基数因子、
-镜像等式的共同新处选择及 tame generator 的两侧运输。
-源取
-$U=\ker(\rho\bmod\ell^M)\cap\ker(\chi_{\rm cyc}\bmod\ell^{M+1})$，
-$H_0=[\langle\gamma,\gamma^{-c}\rangle^{\rm normal},G]\cap U$，
-在各向同性引理中用 $H_0\cap c^{-1}(H_0)$；
-必须核验该群满足全部交换子和共轭前件，
-不能仅以它正规就断言镜像成立。
-本节完整重构各向同性代数引理；
-长度消去为明确前件下的接口，不宣告
-\texttt{length\_le\_of\_unseen\_class} 整体闭合。
+局部下确界由有限长度的整数性可取到。
+对 $S$ 内 $b_v\le b_v^0$，外部 $b_v\le d$
+（下一节），且 $\operatorname{length}V[\Delta]\le n v_O(\Delta)$。
+消去共同有限项，\texttt{IsBalanced.local\_length\_le} 给
+$\operatorname{length}\mathcal X+(|S|+f)d
+\le\sum_{v\in S}b_v^0+n v_O(\Delta)\le(|S|+f)d+\beta$。
+所以条件式目标为 $\operatorname{length}\mathcal X\le\beta$。
 
 \section{第二十二层：镜像互反律的共同见证（v0.278）}
-\subsection{IV：共轭侧的局部评价单射}
-核对 \texttt{Lib/ClassField/GaloisCohomology/TameCocycles.lean}
-的 \texttt{exists\_conj\_side\_detects}。
-设 $a\mid\ell^M$，$V=(O/a)^n$，
-$P$ 为辅助分裂处，$P\nmid\ell$，且原表示在
-$P,\bar P$ 的惯性上平凡。固定 $A$ 在 $P$ 上方，
-记 $\tau$ 为源选 tame generator，$\phi$ 为算术
-Frobenius。两侧评价使用
-$\tau,\tau^{-c}=c(\tau)^{-1}$ 与
-$\phi,\phi^{-c}=c(\phi)^{-1}$。
+\subsection{IV：共轭侧局部评价与共同新处}\label{core:mirror-witness}
+源 \texttt{TameCocycles.exists\_conj\_side\_detects}：
+$P,\bar P$ 在 $\ell$ 外，原表示在惯性上平凡。
+惯性 cocycle 为连续加法同态，wild 部无 $\ell$ 主部像，
+tame $\ell$ 部由生成元决定；零值经共轭传递
+（一般公式 $z(gug^{-1})=\rho(g)z(u)+(1-\rho(gug^{-1}))z(g)$）。
+若 Frobenius 也零，则由非分歧 procyclic 商及连续性，
+整个分解群零。共轭侧用 $\tau^{-c},\phi^{-c}$，
+由 $z(g^{-1})=-\rho(g)^{-1}z(g)$ 零值等价。
+满足 tie 的限制像以适当侧的 Frobenius 为单射坐标：
+差在 Frobenius 为零，tie 使 tame 为零。
+故 $L_v\hookrightarrow V$，$b_v\le d$，不除以斜率。
 
-在惯性上 cocycle 的限制为连续加法同态；
-因 $V$ 被 $\ell^M$ 杀，野惯性（剩余特征为
-$p\ne\ell$ 的 pro-$p$ 群）像为零，tame 惯性
-的 $\ell$ 部分为 procyclic 群，故评价于其
-生成元决定全部惯性值。这里引用经典局部分歧群结构，
-源对应 \texttt{tame\_affineAction} 与
-\texttt{IsTameGeneratorFor.exists\_apply\_eq\_nsmul}。
-若在所选惯性群上为零，则在其他上方处的惯性上
-亦为零：对惯性 $u$，
+仍固定 \texttt{IsPencil.length\_le\_of\_unseen\_class}。
+helper tame generator 记 $z_0$（非平衡标量 $\gamma$），$m=\ell^{M+1}$，
 \[
- z(gug^{-1})=\rho(g)z(u)
-               +(1-\rho(gug^{-1}))z(g)
-             =\rho(g)z(u).
+ U=\ker(\rho\bmod\ell^M)\cap\ker(\chi_{\rm cyc}\bmod m),\quad
+ K=\langle\gamma,c(\gamma)^{-1}\rangle^{\rm normal},\quad
+ H_0=[K,G]\cap U,\quad H=H_0\cap c^{-1}(H_0).
 \]
-若另有 $z(\phi)=0$，则在分解群上为零，
-因为惯性与 Frobenius 的整数幂生成稠密子群，
-cocycle 连续且零集为闭子群。
-共轭侧改用 $c(\tau)^{-1}$ 与 $c(\phi)^{-1}$；
-一般恒等式 $z(g^{-1})=-\rho(g)^{-1}z(g)$
-保证逆元的零条件等价。
+$U$ 开正规，$K,[K,G]$ 正规且 $c$ 稳定；
+$\rho(\gamma)$、$\rho(c(\gamma)^{-1})$ 为标量，
+cyclotomic 杀交换子，故 $H$ 正规、$c$ 稳定、$[g,\gamma]\in H$。
+$z_0,c(z_0)\in U$（helper 及共轭在 $S_0$ 与 $\ell$ 外）。
+$R$ 包含 $J,S_0,\bar S_0$ 与关系禁用集 $T'$，
+$B=J\setminus\{P_0\}$。
+平衡条件的 $\gamma$ 在 $S$ 中非 $\ell$ 处惯性，且辅助处不与
+$S_0,\bar S_0$ 交，故 $z_0h$ 对 $h\in H$ 属于
+$R\setminus(B\cup\bar B\cup S_\ell)$ 上方惯性的正规闭包。
+这是 \texttt{exists\_isAnticyclotomicAt} 的实际前件。
 
-令 $L_v$ 为满足原关系及现有 ties 的
-全局 cocycle 在适当上方处分解群上的限制像。
-若两个限制在相应 Frobenius 上相等，
-取其差 $z$，则 tie 给 tame 评价为零，
-所以差在分解群上为零。
-这里必须用 Frobenius 评价作单射坐标，
-不能以 tame 评价为坐标后除以可能非单位的斜率。
-故 $L_v\hookrightarrow V$，
-$\operatorname{length}_O L_v\le d$。
-这补齐 v0.277 长度消去中 $T\setminus S$
-的局部估计，不要求斜率可逆。
-
-\subsection{IV：交换子群与共同新素处}
-仍固定 \texttt{TiltingLemma.lean} 的
-\texttt{IsPencil.length\_le\_of\_unseen\_class}。
-为避免与平衡定义中的惯性标量 $\gamma$ 混淆，
-记 helper 处 $P_0$ 的 tame generator 为 $z_0$。
-取 $m=\ell^{M+1}$，
-\[
- U=\ker(\rho\bmod\ell^M)\cap\ker(\chi_{\rm cyc}\bmod m),
- \quad K=\langle\gamma,c(\gamma)^{-1}\rangle^{\rm normal},
- \quad H_0=[K,G]\cap U,\quad H=H_0\cap c^{-1}(H_0).
-\]
-$U$ 为开正规子群，因表示模 $\ell^M$ 局部常值，
-有限 cyclotomic 字符连续。$K$ 与 $[K,G]$ 正规，
-且 $c$ 保持 $K$ 及其交换子群。
-故 $H$ 正规、$c$ 稳定，且 $H\subseteq U$。
-$\rho(\gamma)=s1$ 及 $\rho(c(\gamma)^{-1})=s1$
-为标量，所以两者的所有交换子在表示核中；
-cyclotomic 字符是 Abel 字符，亦杀交换子。
-特别地 $[g,\gamma]\in H$，
-同时 $c([g,\gamma])=[c(g),c(\gamma)]$ 属于
-$[K,G]$ 且在 $U$ 内。这给出各向同性计数的交换子假设。
-$z_0$ 与 $c(z_0)$ 在 $U$ 中：
-helper 处及共轭处在 $S_0$ 外且不在 $\ell$ 上方，
-原表示及 $\ell$ 幂 cyclotomic 字符在其惯性上平凡。
-
-令 $R$ 包含 $J,S_0,\bar S_0$ 以及 split-primes
-关系给出的有限禁用集合 $T'$，记 $B=J\setminus\{P_0\}$。
-由平衡条件，$\gamma$ 属于 $S$ 中非 $\ell$ 处上方惯性；
-其共轭亦在 $\bar S$ 的相应惯性中。
-辅助处与 $S_0,\bar S_0$ 不交且 $J$ 不含共轭配对，
-故 $P_0$ 与上述两侧惯性均落在
-$R\setminus(B\cup\bar B\cup S_\ell)$ 的允许处内。
-相应惯性的正规闭包包含 $K$，因而包含 $[K,G]$。
-对任意 $h\in H$，
-\[
- z_0h\in\left\langle
- I_v:v\in R\setminus(B\cup\bar B\cup S_\ell)
- \right\rangle^{\rm normal}.
-\]
-这里 $I_v$ 指全部上方处惯性。
-这就是 \texttt{exists\_isAnticyclotomicAt}
-的目标元素前件，不使用 GRH 下有效 Chebotarev。
-
-固定 dual relation 的一个成员 $w$ 及 $t\in O$。
-由 \texttt{exists\_split\_primes\_relations} 的
-共同局部常值映射 $\pi$，置
-$x_w(g)=w(\pi(g))$，并记
-$D(g)=x_w(g)(t y(g))$，其中 $y$ 为给定
-具有单位坐标的归一化 Selmer cocycle。
-$D$ 局部常值（$\pi,y$ 均局部常值）。
-取 $z_0h$ 的邻域，使同时保持 $D(g)$、$D(cg)$、
-旧有限族字符的值，以及 $g,cg\in U$。
-取该邻域内的新素处 Frobenius $\phi_P$，
-由辅助字符定理同时得到 $P$、上方处、tame
-generator $\tau_P$、字符 $h_P$。
-$P,\bar P$ 避开 $R$，且 $P$ 的范数为有理素数，
-故 $P\ne\bar P$。旧字符在 $H$ 上平凡，
-因为 $H\subseteq[K,G]$，故
-$h_v(\phi_P)=h_v(z_0)$：在 helper 字符下为
-加法值1，其余为0。新字符在旧非 helper 处的
-整个分解群上平凡，且在自身 Frobenius 上为0；
-这符合 \texttt{IsPencil.char\_frob}，
-不要求新字符在旧 helper Frobenius 上为0。
-新处的 $\phi_P$ 与 $\phi_P^{-c}$ 均在表示核，
-故不论新增处给第 $i$ 行选择何种斜率 $t'$，
-其他行斜率置零，皆满足 \texttt{IsPencil.frob\_trivial}。
-这里 $t'$ 与固定用于互反律的 $t$ 是不同变量。
-已有 helper 及旧行数据保持不变。
-这核对了 unseen-class 假设中任意新增斜率的量词。
+固定关系成员 $w$、$t\in O$，$x_w(g)=w(\pi(g))$、
+$D(g)=x_w(g)(t y(g))$，其中 $y$ 是固定归一化 Selmer cocycle。
+在 $z_0h$ 的开邻域保持 $D(g),D(cg)$、旧字符值、$g,cg\in U$。
+辅助字符定理给此邻域中新 $P,\phi_P,\tau_P,h_P$，
+$P,\bar P$ 避 $R$、范数为有理素数。
+旧字符杀 $H$，故 $h_v(\phi_P)=h_v(z_0)$（helper 值1、其余0）；
+新字符在旧非 helper 分解群平凡、自身 Frobenius 值0，
+不要求在旧 helper Frobenius 为零。
+两侧 Frobenius 在表示核，故任取第 $i$ 行新斜率 $t'$、
+余行斜率0，均满足 pencil 的 frob\_trivial。
+$t'$ 不等于固定互反变量 $t$；保持旧数据，得到 unseen-class 量词所需前件。
 
 \subsection{IV：同一 tame 倍数与镜像等式}
-在上述新处 $P$，unseen-class 假设给一个
-允许在 $P,\bar P$ 额外分歧的 cocycle $x'$，
-使两侧评价同时满足
+由 unseen-class 假设，同一个允许新共轭处分歧的 $x'$ 满足
+$x'(\tau_P)=y(\phi_P)$、$x'(\tau_P^{-c})=y(\phi_P^{-c})$。
+令 $\delta$ 为规范化 $m$-tame generator；
+对映射 $u\mapsto(x'(u),x'(c(u)^{-1}))$ 同时应用
+\texttt{IsTameGeneratorFor.exists\_apply\_eq\_nsmul}，
+得共同整数 $k\ge0$ 使两侧值等于 $k(x'(\delta),x'(\delta^{-c}))$。
+因表示惯性平凡，此映射为到 $V\oplus V$ 的连续加法同态，
+被 $m$ 杀，不能分别选倍数。
+若 $\delta r=\zeta_m r$ 且 $r^m$ 为 uniformizer，
+则 $c(\delta)^{-1}c(\delta r)=c(r)=\zeta_m c(\delta r)$，
+故 $\delta^{-c}$ 为共轭处同规范 tame generator；
+算术 Frobenius 是 $c(\phi_P)$，非 $\phi_P^{-c}$。
+对两新处与 $tkx'$ 用共同 split 关系的互反式（在 $T'$ 外且
+Frobenius 在 $U$），由 $y(\phi_P^{-c})=-y(c(\phi_P))$ 得
 \[
- x'(\tau_P)=y(\phi_P),\qquad
- x'(\tau_P^{-c})=y(\phi_P^{-c}).
+ 0=x_w(\phi_P)(tkx'(\delta))+
+ x_w(c(\phi_P))(tkx'(\delta^{-c}))
+ =D(\phi_P)-D(c(\phi_P)).
 \]
-注意这是同一个 $x'$；两个分别存在的
-cocycle 不足以应用互反律。
-取在 $P$ 上方的规范化 $m$-tame generator $\delta$。
-源 \texttt{IsTameGeneratorFor.exists\_apply\_eq\_nsmul}
-对映射
-$u\mapsto (x'(u),x'(c(u)^{-1}))$
-在惯性上的限制给同一整数 $k\ge0$，使
-\[
- \big(x'(\tau_P),x'(\tau_P^{-c})\big)
-       =k\big(x'(\delta),x'(\delta^{-c})\big).
-\]
-理由是两侧原表示在惯性上平凡，
-因此该映射为连续加法同态，值域 $V\oplus V$
-被 $m$ 杀；不能对两分量分别选倍数。
-若 $\delta r=\zeta_m r$，其中 $r^m$ 为
-uniformizer，则在共轭处取 $c(\delta r)$，
-有
-\[
- c(\delta)^{-1}c(\delta r)
-   =c(r)=\zeta_m c(\delta r).
-\]
-因为 $c(\zeta_m)=\zeta_m^{-1}$，
-$\delta^{-c}$ 恰为共轭处同一规范的 tame generator。
-共轭处的算术 Frobenius 是 $c(\phi_P)$，
-不是 $\phi_P^{-c}$。
+邻域条件给 $D(z_0h)=D(c(z_0h))$。
+新素处可随 $h,w,t$ 变，但 $y,\pi$、关系集及 $z_0$ 固定。
+即式\eqref{core:isotropic-mirror} 的镜像前件，不循环消费长度界。
 
-对新处对 $(P,\bar P)$ 及 cocycle $tkx'$
-应用 \texttt{exists\_split\_primes\_relations}
-最后一个互反关系（两处不同、在 $T'$ 外、
-两 Frobenius 在 $U$ 内）。
-$c(\phi_P)$ 在 $U$ 内，故
-$y(\phi_P^{-c})=-y(c(\phi_P))$。
-由两侧共同倍数等式，
-\[
-\begin{split}
-0={}&x_w(\phi_P)(tkx'(\delta))
-      +x_w(c(\phi_P))(tkx'(\delta^{-c}))\\
- ={}&D(\phi_P)-D(c(\phi_P)).
-\end{split}
-\]
-邻域内保持两评价，故
-$D(z_0h)=D(c(z_0h))$。
-此论证对所有 $h,w,t$ 成立，
-新素处可随这三个量变化；
-原 $y$、原 dual relation 集、$\pi$ 与 $z_0$
-始终固定。由此得到 v0.277
-\eqref{core:isotropic-mirror} 所需的镜像对角条件，
-没有循环消费待证的长度界。
-
-\subsection{IV：镜像长度引理的剩余经典接口}
-上游 \texttt{GreenbergWilesBound.lean} 中
-\texttt{SplitPlaces.hasFewCocycles\_of\_central}
-的精确前件为有限系数模被 $\ell^r$ 杀、$U$
-作用平凡、中心模 $U$ 的元素 $\gamma$ 在模上
-无非零固定向量、$\ell$ 进 cyclotomic 字符在
-$\gamma$ 为1，以及 split places 检测根。
-取 $r=M+1$；$\gamma$ 在非 $\ell$ 惯性中，
-其 cyclotomic 值为1；$\rho(\gamma)-1=(s-1)1$
-可逆；前节已核对交换子在 $U$ 内。
-因此在源 split-primes 数据供给后，
-可应用其 cocycle 基数界，得到
-trivialised cocycle 数至多
-$(\#V)^{|\iota|+1}$。这是精确调用接口，
-不是通常 Greenberg--Wiles 等式的直接换写。
-源注释引用 Darmon--Diamond--Taylor 定理2.18--2.19、
-Wiles 命题1.6 及 Milne 的算术对偶性；
-尚未逐条核验这些文献能否直接覆盖源的
-trivialised cocycle 与 tame relation 形式，
-故暂保留 \texttt{hasFewCocycles\_of\_central}
-和 \texttt{exists\_split\_primes\_relations}
-的中文供给证明义务。后一命题的关系成员
-由 $\pi$ 得到的函数在 $U$ 上可加、满足
-cyclotomic 加权共轭公式；在有限 split-prime
-Frobenius 的评价恢复原成员，故不同指标
-在 $U$ 上不同。它的基数界已在 v0.277 精确列出。
-结合本节核验的镜像、局部评价单射与上节的
-各向同性计数及长度消去，可条件性推出
-\texttt{length\_le\_of\_unseen\_class}。
-尚未核验的 Greenberg--Wiles 型供给不能
-以经典定理名称一笔带过；亦不将后续 Ribet
-及 lift 高度提前标为闭合。
+\subsection{IV：中心元平凡化计数的实际接口}
+源 \texttt{GreenbergWilesBound.SplitPlaces.hasFewCocycles\_of\_central}
+要求全虚基域、有限系数模被 $\ell^r$ 杀（$r>0$）、$U$ 作用平凡、
+$\gamma-1$ 可逆（源 FiniteKilledFixedInj 条件）、
+$\mathrm{cyc}_\ell(\gamma)=1$、$[\gamma,g]\in U$，
+且 split places 满足 \texttt{FrobeniiDetectRoots}。
+本应用取 $r=M+1$，$\gamma$ 在非 $\ell$ 惯性，
+其 cyclotomic 值1，$\rho(\gamma)-1=(s-1)1$ 可逆，
+交换子见第\ref{core:mirror-witness}节。
+在实际 split 数据供给下，平凡化数至多 $(|V|)^{|\iota|+1}$。
+关系成员在 $U$ 上的可加、cyclotomic 加权共轭及互异性
+由共同 $\pi$ 与 split Frobenius 的评价恢复；与
+第\ref{core:gw-count}节和第\ref{core:unseen-length}节相接。
+文献 DDT 定理2.18--2.19、Wiles 命题1.6、Milne 算术对偶
+来自源引用，未逐条验收；具体根检测、关系供给及一般中心元计数
+仍待独立验证（下一层），不能用一般 Euler 公式替代。
+本节只给 unseen-class 长度的条件归约。
 
 \section{第二十三层：一般中心元平凡化计数（v0.279）}
 \subsection{IV：从一维计数到 Higman 投影模}
