@@ -3,9 +3,9 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.289（精简版主链重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.290（第二尺度精简重构）}
 \author{三千弱水杂谈}
-\date{2026年11月26日}
+\date{2026年11月27日}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -244,27 +244,19 @@ $B=\#\mathrm{thick}$，$f=\varphi(M)T$。
 \[
  R=a\{B(R_M(x)-R_M(x_1))+TR_1(x_1)\}.
 \]
-取 $t=10^6\log x$，由 \texttt{IsPolar.exists\_window\_sub\_mul\_le}
-在 $[t,t^2]$ 内选择 $u$，满足
-$R_M(e^u)-(T/B)R_1(e^u)\le e^{-t}$。
-由于 $0<T/B\le\log b=x^\varepsilon\le e^t$，该系数合格。
-源证明更新数据的 $\log x_1$ 为 $u$ 并重新验收尺度；
-其余数据不变，不能将不同见证的余项与主不等式混用。
-由定理\ref{core:compact-star}以及 $m\ge\sqrt{x}$、$aB>0$，
+保留原数据的 $x_1$。定理\ref{core:fixed-pnt} 对 $q=M,1$
+取 $J=18/\varepsilon$，给 $R_q(x_1)=O(x^{-3})$。
+由定理\ref{core:compact-star}、$T/B\le x^\varepsilon$、$m\ge\sqrt x$、
+$aB>0$ 及 $f=\varphi(M)T$，
 \begin{align*}
- R_M(x)&=\frac{mR}{maB}+R_M(e^u)-\frac TB R_1(e^u)\\
- &\le\frac{fa(\log b)^5}{maB}+x^{-10^6}\\
- &\le\varphi(M)x^{-1/2+6\varepsilon}+x^{-10^6}\\
- &\le x^{-1/2+8\varepsilon}\qquad(x\text{充分大}).
+ R_M(x)&=\frac{mR}{maB}+R_M(x_1)-\frac TB R_1(x_1)\\
+ &\le \varphi(M)x^{-1/2+6\varepsilon}+O_{M,d,\varepsilon}(x^{-2})\\
+ &\le x^{-1/2+8\varepsilon}\quad(x\text{充分大}).
 \end{align*}
-末步因 $\varphi(M)$ 固定，除以右端后两项分别趋于零。
-因此得新版 \texttt{eventually\_primeError\_le\_rpow} 的指数；
-不可沿用可读版的 $6\varepsilon$ 最终界或旧窗口参数。
-将此式代回板块 I 的判据即得到 H 的条件链。
-数据存在（含 Behrend 型构造、素数窗口与理想类选择）、
-余项恒等式的实际算术识别、极点矩估计和扭曲选择，
-仍是必须逐项对应的输入。
-
+末步除以右端，两项均趋零；阈值可依赖固定 $d$。
+代入板块 I 即得 H 的条件链。
+这是自然语言替代路径，不是 Lean 长窗口更新步骤的逐项重放。
+数据存在、余项识别及 A、B、C 的真实供给仍须核验。
 
 \section{精简版必要供给的第二层重构（v0.258）}
 \subsection{I：极点数据、二次扭曲及 Landau 判据}
@@ -534,50 +526,32 @@ $\det(A^*k_0 B^*BA)=|\det A|^2\det Q
 \texttt{norm\_det\_compressedGramOp\_padic\_le} 的整性、
 Auerbach 基与 Hecke 值界。
 
-\subsection{V：第二尺度矩估计及数据的有限选择}
-\begin{lemma}[长窗口内的共同第二尺度]\label{core:compact-window}
-若两个极点数据函数 $E,E'$ 满足上述增长条件，
-其变换均在闭半平面 $\Re s\ge1$ 的邻域解析，
-则对充分大的 $t$、所有 $X\in[0,e^t]$，
-存在 $u\in[t,t^2]$ 使 $E(u)-XE'(u)\le e^{-t}$。
-\end{lemma}
+\subsection{V：固定模数素数定理及数据的有限选择}
+\begin{theorem}[固定模数的平滑余项]\label{core:fixed-pnt}
+固定 $q\ge1$ 及奇素数 $d$，$(q,d)=1$。
+对任意 $J>0$，$R_q(y)=O_{q,d,J}((\log y)^{-J})$。
+\end{theorem}
 \begin{proof}
-以4为中心的半径3闭圆盘位于解析域，紧致性给某个
-$3<R<4$ 使两变换在半径 $R$ 闭圆盘解析。
-Cauchy 导数估计与积分微分给充分大 $t$ 时
-\[
- |E(v)|,|E'(v)|\le t e^v,\quad
- \left|\int_0^\infty v^ke^{-3v}E^{(\ast)}(v)dv\right|
- \le k!t/R^k\quad(k\ge0).
-\]
-其中 $E^{(\ast)}$ 表示任一函数，非导数；
-$R$ 及阈值在选 $X$ 前固定。
-反设整个窗口上 $E-XE'>e^{-t}$。
-置 $k=\lceil t^2/9\rceil$，考虑非负积分的被积函数
-\[
- v^k\{e^{7t-Rv}+e^{2t-t^2-v}
- +e^{-3v}(E(v)-XE'(v)-e^{-t})\}.
-\]
-在窗口内显然非负；窗口外，
-$t+tX+1\le e^{2t}$，故负部至多 $e^{2t-2v}$。
-若 $v<t$，第一项支配之，因为 $(R-2)v<5t$；
-若 $v>t^2$，第二项支配之。
-用 $\int_0^\infty v^ke^{-av}dv=k!/a^{k+1}$，
-以负常数项的积分 $e^{-t}k!/3^{k+1}$ 归一，
-其余三个上界的比值分别至多
-\[
- e^{8t}(3/R)^{k+1},\qquad
- e^{3t-t^2}3^{k+1},\qquad
- R(t+tX)e^t(3/R)^{k+1}.
-\]
-因 $R>3$、$k=t^2/9+O(1)$、$\log3<9$，
-三项均一致趋零。充分大 $t$ 时积分严格为负，矛盾。
+令 $E_q(t)=\sum_{n\le t}\lambda_q(n)-t/\varphi(q)$。
+对模 $qd$ 单位类用无条件 Siegel--Walfisz
+（Montgomery--Vaughan, \emph{Multiplicative Number Theory I},
+2007, Corollary 11.19）。
+模 $q$ 类固定为 $1$，模 $d$ 单位类权重之和为
+$\sum_{u\in(\mathbb Z/d\mathbb Z)^\times}(1-(u/d))=d-1$。
+非单位中仅 $d$ 的素数幂可能贡献，合计 $O(\log t)$。
+故任意 $K>0$ 有 $E_q(t)=O_{q,d,K}(t(\log t)^{-K})$（$t\ge2$）。
+分部求和得 $R_q(y)=\int_1^y E_q(t)t^{-2}\,dt-\kappa_q$。
+前述 Euler 乘积恒等式给实数 $s>1$ 时
+$G_q(s)=s\int_1^\infty E_q(t)t^{-s-1}\,dt$。
+取 $K>1$，支配收敛及 $G_q$ 在 $1$ 的连续性给
+$\kappa_q=\Re G_q(1)=\int_1^\infty E_q(t)t^{-2}\,dt$。
+因此 $R_q(y)=-\int_y^\infty E_q(t)t^{-2}\,dt$，取 $K=J+1$ 即得。
 \end{proof}
-这给 \texttt{IsPolar.eventually\_moment\_le} 与
-\texttt{IsPolar.exists\_window\_sub\_mul\_le} 的
-纸面证明；源允许在 $1$ 点以可去值处理，
-由上一板块的 $\kappa$ 消去保证实际素数余项符合前件。
-不采用强素数定理或假设 GRH 的误差界。
+依照 \href{https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/main/sections/opening.tex}{自然语言稿第二尺度估计}；
+余项与固定 Lean 版 \texttt{PrimeError.lean} 定义一致。
+不使用 GRH；替代路径尚未形式化。
+原长窗口矩证明保留于
+\href{https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex}{v0.289 固定原稿}。
 
 \texttt{primeError\_eq\_sum} 的有限恒等式也无需新引理：
 对 $0<z\le A$，$\nu\le z$ 时正部
@@ -1004,13 +978,9 @@ $N_1$ 与 $M$ 的模数皆为 $-1$，正是
 逐字段对应 \texttt{AdmissibleData.lean} 与
 \texttt{DataExist.lean} 的 \texttt{exists\_data}。
 源使用较细的常数条件，纸面用最终不等式替代。
-第二尺度更新只改变 $\log x_1$：
-若 $t=10^6L_x$，选择 $u\in[t,t^2]$，
-则 $u\le W$ 且 $u\ge10^6L_x$；
-故 $10^6u\le\log b$、$6\log u\le\log\log b$，
-其余记录字段不变。这与长窗口、remainder 恒等式
-及终端星号接合，给算术端的纸面供给，
-不意味着 A、B、C 的星号证明已完成。
+初始数据已给 $\log x_1=(\log b)^{1/6}$，
+直接应用定理\ref{core:fixed-pnt}，不再更新第二尺度。
+原 Lean 更新步骤见 v0.289 固定原稿；A、B、C 尚待闭合。
 
 \subsection{III：第二矩至维数的有限维桥梁}
 \begin{lemma}[迹与平均秩的桥梁]\label{core:compact-trace}
@@ -11948,7 +11918,7 @@ mirabolic 水平识别、标准数据 jet 整性
 \appendix
 \section{历史材料与反例审计}\label{core:appendix}
 旧主链的 closure-joins、closure-landau、closure-arithmetic、closure-balance 文件原样保留；不再作为新版主入口的已核对依赖。历史第19--708章继续由 main.tex 入口保留，
-作为本主链稿的资料附卷；第1--18章尚未合订。
+作为本主链稿的资料附卷；第1--18章已在 main.tex 重建合入，非历史原件。
 第677--684与685--692章有重复主题，但保留各自独有
 Cartan 覆盖及稳定子截面内容，暂不删除。
 第211章等秩 Euler 乘积反例仍需证明项级别的
