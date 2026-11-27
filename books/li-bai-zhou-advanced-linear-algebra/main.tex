@@ -16,7 +16,7 @@
 \chapter*{版本与进度}
 原书：高等教育出版社，2014年，ISBN 978-7-04-041057-0。
 据用户上传的合并稿整理，保留原编号，证明独立补全；非官方版本。
-累计覆盖201--400文件第8298--9089行及401--600文件第1--877行，第一、二章学习整理结束。第二轮补计前一文件末尾138行，新增第二章18道习题、例2.11与2.13及相关定理。累计1807/17945源行，剩余16138行；下一断点为401--600文件第878行（第三章张量代数）。
+累计覆盖201--400文件第8298--9089行及401--600文件第1--1629行，第三章张量代数的正文及15道章末习题完成学习整理。第三轮新增752源行，累计2421/17945行，剩余15524行；下一断点为401--600文件第1630行（第二篇、第四章交错型）。
 非数学宣传、发行信息不转录；原图未取得，涉及交换图以等式或明确的箭头重建。正式 ElegantBook 编译及全书数学终审待完成。
 
 \chapter{线性代数预备知识}
@@ -256,6 +256,142 @@ e_{i_1}\otimes e^{*i_2}\otimes e_{i_3}\otimes e_{i_4},
 \simeq(V'/V)\otimes(W'/W).
 \]
 同理 $p\oplus q$ 满射，核为 $V\oplus W$，故 $(V'\oplus W')/(V\oplus W)\simeq(V'/V)\oplus(W'/W)$。
+
+
+\chapter{张量代数}
+\section{代数与商环}
+本章从张量幂的直和构造带乘法的向量空间，并讨论对称代数与外代数。除明确说明外，仍沿用原书特征零约定。
+环 $A$ 的加法构成 Abel 群，乘法结合、有单位元，且左右分配律成立。双边理想 $I$ 为加法子群并满足 $AI,IA\subseteq I$。商环的运算为
+\[
+(a+I)+(b+I)=a+b+I,\quad (a+I)(b+I)=ab+I.
+\]
+若更换代表元为 $a+c,b+d$，其中 $c,d\in I$，乘积之差为 $ad+cb+cd\in I$，故良定义。自然投影为满射环同态，核恰为 $I$。原稿代表元变换处误写 $a=a_1+c\in I$；实际仅差 $c$ 属于 $I$。
+\ans{定义3.1} $F$ 上的结合代数是具有双线性结合乘法、并含单位的 $F$ 向量空间。矩阵代数 $M_n(F)$ 和多项式环均是例子。若 $A=\bigoplus_{d\ge0}A_d$，$A_dA_e\subseteq A_{d+e}$ 且 $1\in A_0$，称为分级代数。多项式环按总次数的齐次分量分级；每个多项式仅有有限个非零齐次分量。
+
+\section{对称群与对称多项式}
+\ans{定义3.2、3.4} $S_n$ 为 $\{1,\dots,n\}$ 上全体双射，以映射合成（右侧先作用）为乘法。合成满足结合律，恒等映射为单位，反函数为逆，故为群。交换群要求乘法可交换，$S_n$ 在 $n\ge3$ 时不交换。
+\ans{例3.3} $\pi=(12),\sigma=(23)$，则 $\sigma\pi=(132)$，而 $\pi\sigma=(123)$。
+\ans{例3.5} $S_6$ 中轮换 $(135)$ 将 $1\mapsto3\mapsto5\mapsto1$，固定2、4、6。
+\ans{命题3.6} 任一置换的有限轨道构成互不相交的轮换；它们交换且乘积等于原置换。轨道分解唯一，故非平凡轮换分解除次序及轮换内的循环移位外唯一。
+\ans{例3.7、命题3.8及推论3.9} $(15)$ 为对换。一般地，
+\[
+(a_1a_2\cdots a_k)=(a_1a_k)(a_1a_{k-1})\cdots(a_1a_2).
+\]
+逐点作用验证该等式；因而对换生成 $S_n$。
+\ans{例3.10、定义3.11} 逆序数 $N(\pi)=\#\{(i,j):i<j,\pi(i)>\pi(j)\}$。原书以 $\operatorname{sgn}(\pi)$ 记逆序数，此处用 $N$，将符号记为 $\varepsilon(\pi)=(-1)^{N(\pi)}$，避免与常用符号函数混淆。相邻对换 $(23)$ 仅增加一个逆序，符号为 $-1$。
+令 $S_n$ 置换多项式变量。对称多项式即所有置换下的不变元，组成分级子代数 $\Lambda_n=F[x_1,\ldots,x_n]^{S_n}$。定义 $e_0=1$，以及
+\[
+e_r=\sum_{1\le i_1<\cdots<i_r\le n}x_{i_1}\cdots x_{i_r},
+\qquad
+\sum_{r=0}^n e_rt^r=\prod_{j=1}^n(1+x_jt).
+\]
+原书无限生成函数须理解为各有限变量公式的相容极限，而非在普通无限变量多项式环中无条件求无穷和。
+\ans{定理3.12} $\Lambda_n=F[e_1,\ldots,e_n]$，且 $e_1,\dots,e_n$ 代数无关。证明：按 $x_1>\cdots>x_n$ 的字典序，非零对称式的首项指数满足 $a_1\ge\cdots\ge a_n\ge0$。单项式
+\[
+e_1^{a_1-a_2}\cdots e_{n-1}^{a_{n-1}-a_n}e_n^{a_n}
+\]
+具有相同首项且系数为1。以适当倍数相减，保持对称性并降低首项；总次数不增，故有限步完成。各不同的 $e$ 单项式具有不同首项指数，线性组合不能消去最大首项，因而代数无关。原稿的归纳证明在从 $n-1$ 个变量提升到 $n$ 个变量时误用 $e_j^*$；这里用消首项法完整替代。
+
+\section{张量代数}
+令 $T^0V=F,T^pV=V^{\otimes p}$（$p\ge1$），定义
+\[
+TV=\bigoplus_{p\ge0}T^pV.
+\]
+将 $T^pV\times T^qV$ 的乘法规定为纯张量的拼接：
+\[
+(v_1\otimes\cdots\otimes v_p)(w_1\otimes\cdots\otimes w_q)
+=v_1\otimes\cdots\otimes v_p\otimes w_1\otimes\cdots\otimes w_q.
+\]
+由张量积的泛性质延拓为双线性乘法，再对有限和分配。纯张量拼接满足结合律，$1\in F$ 为单位，故 $TV$ 为分级代数。
+自然嵌入 $\iota:V\to TV$ 将向量视为一次元。任意线性映射 $f:V\to A$ 到含幺 $F$ 代数，唯一延拓为含幺代数同态 $\widetilde f:TV\to A$：在 $p$ 次纯张量上取乘积 $f(v_1)\cdots f(v_p)$，在零次项上取 $a\mapsto a1_A$。泛性质确保每次分量良定义，拼接确保乘法相容，生成性确保唯一。
+
+\section{对称代数}
+令 $K$ 为 $TV$ 中由 $\iota(u)\iota(v)-\iota(v)\iota(u)$ 生成的双边理想。定义 $SV=TV/K$，$\psi:V\to SV$ 为自然复合映射。生成元两两交换，因此 $SV$ 交换，且 $K$ 齐次，商仍分级。
+若 $e_1,\ldots,e_n$ 为 $V$ 的基，按因子交换关系，每个 $p$ 次元由 $\psi(e_1)^{a_1}\cdots\psi(e_n)^{a_n}$（$\sum a_i=p$）张成。映射 $e_i\mapsto X_i$ 延拓为 $TV\to F[X_1,\ldots,X_n]$，消去 $K$，于是上述单项式的像线性无关，原单项式也无关。因此
+\[
+SV\simeq F[X_1,\ldots,X_n],\quad
+\dim S^pV=\binom{n+p-1}{p}\quad(n\ge1).
+\]
+零空间的对称代数为 $F$。
+
+\section{外代数}
+\ans{定义3.13} 令 $I$ 为 $TV$ 中由 $v\otimes v$（$v\in V$）生成的双边理想，$\bigwedge V=TV/I$。理想 $I$ 齐次，且 $I_p=I\cap T^pV$ 是含相邻相同因子的纯张量的线性张成，而非每个元素都是单个纯张量。于是
+\[
+\bigwedge V=\bigoplus_{p\ge0}\bigwedge^pV,\qquad
+\bigwedge^pV=T^pV/I_p,\quad \bigwedge^0V=F.
+\]
+以 $v_1\wedge\cdots\wedge v_p$ 记纯张量的商类。由于 $v\wedge v=0$，将 $v+w$ 代入即得 $v\wedge w=-w\wedge v$。由反复交换相邻因子，齐次元 $a\in\bigwedge^pV,b\in\bigwedge^qV$ 满足 $a\wedge b=(-1)^{pq}b\wedge a$。任何两个因子相同的外积均为零，且其对应纯张量属于 $I_p$。
+若 $e_1,\ldots,e_n$ 是 $V$ 的基，则严格递增的指标组对应外积张成 $\bigwedge^pV$。对每个 $j_1<\cdots<j_p$，定义交错 $p$ 线性函数
+\[
+(v_1,\ldots,v_p)\longmapsto
+\det(e_{j_a}^*(v_b))_{a,b=1}^p.
+\]
+它经张量积延拓并消去 $I_p$，在递增基外积上取 Kronecker 值，故这些外积线性无关。由此
+\[
+\dim\bigwedge^pV=\binom np,\qquad
+\dim\bigwedge V=2^n.
+\]
+约定 $p>n$ 时二项式系数为0。对 $p=0$ 取空外积1。若 $v_1,\ldots,v_p$ 相关，展开线性关系得其外积为零；若无关，扩展为基后外积非零。因此原稿的判据应为
+\[
+v_1,\ldots,v_p\ \text{线性无关}
+\quad\Longleftrightarrow\quad v_1\wedge\cdots\wedge v_p\ne0.
+\]
+\ans{例3.14} 对 $V=\R^3$，各次外幂的维数依次为 $1,3,3,1$，其余为0，总维数8。二次基为 $e_1\wedge e_2,e_1\wedge e_3,e_2\wedge e_3$，三次基为 $e_1\wedge e_2\wedge e_3$。任意交错 $p$ 线性映射 $g:V^p\to Z$（这里 $V^p$ 表示笛卡儿积）唯一诱导 $\overline g:\bigwedge^pV\to Z$：先由张量积泛性质延拓，再因在含重复因子的纯张量上为零而通过商空间分解。交错条件是当任意两输入相等时函数值为零，不是对所有输入均为零；原稿遗漏此条件。给定任意 $p$ 线性 $h$，对其输入作带符号的全排列和即得交错映射：重复输入时按交换这两个位置的对换配对，项两两抵消。
+
+\section{斜称张量}
+取标准左作用
+\[
+\rho(\sigma)(v_1\otimes\cdots\otimes v_p)
+=v_{\sigma^{-1}(1)}\otimes\cdots\otimes v_{\sigma^{-1}(p)}.
+\]
+于是 $\rho(\sigma)\rho(\tau)=\rho(\sigma\tau)$。原书不带逆号的写法对应右作用，不能在同一乘法约定下直接称为左作用；交错化求和本身不受这一调整影响。
+\ans{例3.15} 对换 $(12)$ 交换前两个因子，故 $v_1\otimes v_2\otimes v_3$ 变为 $v_2\otimes v_1\otimes v_3$。
+\ans{定义3.16、3.17} 斜称张量满足 $\rho(\sigma)x=\varepsilon(\sigma)x$ 对所有 $\sigma\in S_p$ 成立，组成子空间 $Sk^pV$。当 $p!$ 在 $F$ 中可逆时，定义交错化算子
+\[
+A_p=\frac{1}{p!}\sum_{\sigma\in S_p}\varepsilon(\sigma)\rho(\sigma).
+\]
+由重排求和指标知 $\rho(\tau)A_p=\varepsilon(\tau)A_p$，而 $A_p$ 在 $Sk^pV$ 上为恒等，故 $A_p^2=A_p$，像恰为 $Sk^pV$。对含相等相邻因子的纯张量，求和按该对换配对抵消，因此 $I_p\subseteq\ker A_p$。设 $\pi:T^pV\to\bigwedge^pV$ 为商映射，则 $\pi\rho(\sigma)=\varepsilon(\sigma)\pi$，故 $\pi A_p=\pi$，从而 $\ker A_p\subseteq I_p$。所以
+\[
+\alpha:\bigwedge^pV\overset{\sim}{\longrightarrow}Sk^pV,\qquad
+\alpha(\pi x)=A_px,
+\]
+其逆为 $\pi$ 限制到 $Sk^pV$，且 $\alpha\pi=A_p$。不需要有限维条件；需要 $p!$ 可逆。正特征下不能直接照搬归一化平均公式。
+
+\section{第三章习题}
+\ans{3-1} 双射的合成仍双射，合成结合、恒等为单位、反函数为逆。$S_1,S_2$ 交换；$n\ge3$ 时 $(12)(23)=(123)\ne(132)=(23)(12)$，故不交换（$S_0$ 亦为平凡群）。
+\ans{3-2} 令 $L=\C[x_1^{\pm1},\ldots,x_n^{\pm1}]$。对任意 $h\in L^{S_n}$，可选 $N\ge0$ 使 $e_n^Nh$ 为普通多项式。由于 $e_n$ 对称，$e_n^Nh$ 仍对称，故由定理3.12得
+\[
+L^{S_n}=\C[e_1,\ldots,e_n,e_n^{-1}].
+\]
+严格的张量积表述为
+\[
+\begin{aligned}
+L^{S_n}&\simeq \C[e_1,\ldots,e_n]
+ \otimes_{\C[e_n]}\C[e_n,e_n^{-1}]\\
+&\simeq \C[e_1,\ldots,e_{n-1}]
+ \otimes_\C\C[e_n,e_n^{-1}].
+\end{aligned}
+\]
+原题第一步若理解成在 $\C$ 上把 $\C[e_n^{-1}]$ 作为独立多项式代数作张量积，则缺少 $e_ne_n^{-1}=1$ 的关系，并不成立；应改为上述局部化。
+\ans{3-3} 对 $\pi$ 的置换矩阵 $P_\pi$，由行列式展开仅有一项非零，$\det P_\pi=(-1)^{N(\pi)}$。又 $P_{\pi\sigma}=P_\pi P_\sigma$，行列式乘法性即给出 $\varepsilon(\pi\sigma)=\varepsilon(\pi)\varepsilon(\sigma)$。
+\ans{3-4} $n\mapsto nE_{11}$ 保持加法与乘法（$E_{11}^2=E_{11}$），单射且为到子环 $\Z E_{11}$ 的同构；但不满射到 $M_2(\Z)$，也不保持后者的单位 $I_2$。因此原命题“到 $M_2(\Z)$ 的环同构”应修正为到其像的同构（像的单位为 $E_{11}$）。另一映射 $n\mapsto nE_{12}$ 不保持乘法，因为 $E_{12}^2=0\ne E_{12}$。
+\ans{3-5} 自然投影 $A\to A/I$ 保持加法、乘法及单位，且满射，核为 $I$。原题称环同构，只有 $I=0$ 时才成立。例如 $\Z\to\Z/2\Z$ 非单射。
+\ans{3-6} $M_n(F)$ 的逐项加法和数乘构成向量空间，矩阵乘法结合、有单位 $I_n$，且在两个变量上分别线性，故为 $F$ 代数（$n\ge1$）。
+\ans{3-7} 取 $V^*$ 基 $x_1,\ldots,x_n$。把基向量送到同名形式变量，由张量代数的泛性质诱导到多项式环的同态，并消去交换关系。反向将变量送到 $SV^*$ 的一次生成元，定义多项式求值同态。两复合在全部生成元及单位上为恒等，故互逆。
+\ans{3-8} $\dim T^p\R^2=2^p$（含 $p=0$），张量代数为可数无限维。外代数各次维数为 $1,2,1,0,\ldots$，其中 $\bigwedge^2\R^2=\R(e_1\wedge e_2)$，故总维数4。
+\ans{3-9} 严格递增的基外积张成外幂；各指标组的坐标行列式函数逐项分离这些向量，故无关。维数为 $\binom np$（$p>n$ 时为0）。详见3.5节的完整证明。
+\ans{3-10} 原题等号漏掉否定号，应为 $v_1\wedge\cdots\wedge v_k\ne0$ 当且仅当向量组无关。相关时把某个向量写成其余的线性组合，每项含重复因子而为零；无关时扩展为基，所给外积是基外积，非零。
+\ans{3-11} 由3.6节，$A_p$ 消去 $I_p$ 且 $\pi A_p=\pi$，故 $\alpha$ 良定义、$\alpha\pi=A_p$。对任意 $y\in Sk^pV$ 有 $A_py=y$，得 $\alpha\pi(y)=y$；对 $\pi(x)$ 有 $\pi\alpha(\pi x)=\pi A_px=\pi x$。故互逆。交换图已用复合等式完整表达，需 $p!$ 可逆。
+\ans{3-12} 对 $f:V\to W$，张量代数的泛性质给出代数同态 $Tf:TV\to TW$。由于 $f(v)\otimes f(v)$ 属于 $W$ 的外理想，$Tf$ 诱导 $\bigwedge f$，满足所给外积公式。对 $g:W\to U$，两侧 $\bigwedge(g\circ f)$ 与 $\bigwedge g\circ\bigwedge f$ 在单位和一次生成元上相同，故相等。
+\ans{3-13} 任意满足 $\phi(u)\phi(v)=\phi(v)\phi(u)$ 的线性映射 $\phi:V\to A$ 唯一延拓到 $TV$；延拓同态消去全部交换子生成元及其理想，故唯一经 $SV$ 分解，所得同态满足 $f\psi=\phi$。
+\ans{3-14} 原题矩阵及二次外幂矩阵分别为
+\[
+M=\begin{pmatrix}0&2&0\\1&1&1\\0&3&2\end{pmatrix},
+\qquad
+C_2(M)=\begin{pmatrix}-2&0&2\\0&0&4\\3&2&-1\end{pmatrix}.
+\]
+在基 $(e_1\wedge e_2,e_1\wedge e_3,e_2\wedge e_3)$ 下，第 $(i,j)$ 个基外积的像由原矩阵第 $i,j$ 列作外积。若列指标为 $(i,j)$、行指标为 $(a,b)$，系数即 $M_{ai}M_{bj}-M_{aj}M_{bi}$。九个二阶子式逐个复算得到上式。
+\ans{3-15} (a) 定义 $M_n(F)\otimes_F A\to M_n(A)$，$E_{ij}\otimes a\mapsto$ 仅 $(i,j)$ 元为 $a$ 的矩阵。任意矩阵的逐项分解给出线性逆映射；由 $E_{ij}E_{kl}=\delta_{jk}E_{il}$ 验证乘法相容，单位亦对应。(b) 取 $A=M_n(F)$，再把 $m$ 阶分块矩阵按 $n$ 阶块展开，得到 $M_m(F)\otimes_F M_n(F)\simeq M_m(M_n(F))\simeq M_{mn}(F)$。
 
 \appendix
 \chapter{后续章节预审勘误}
