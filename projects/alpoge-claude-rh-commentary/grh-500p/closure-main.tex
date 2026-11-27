@@ -4854,12 +4854,14 @@ DDT、Wiles、Milne 的相关引用尚须逐条核验，实际 split 数据及�
 \subsection{Higman 投影模的统一平凡化计数}\label{core:higman-count} % 原v0.279
 核对 \texttt{ProjectiveCount.card\_trivialised\_of\_isHigmanProjective}、
 \texttt{ExtendCharacter.lean}、\texttt{GreenbergWilesBound.lean}。
-此处使用源声明在 $n=1$ 的特化。
+此处使用源声明中标量参数 $n=1$ 的特化（不是系数模维数为1）。
 令 $F=\Omega^U$、$\Delta=G/U$、$C$ 为 $F$ 的水平单位群（加法记号），
 $Z$ 为水平及无限处的 $U$ 轨道，$V$ 为有限 $\mathbb F_\ell$ 模且 $U$ 作用平凡。
 设 $D$ 个 split places，平凡化群 $\mathcal T(V)$ 如第\ref{core:gw-count}节，
-有加法算子 $\tau$ 满足 $\sum_{g\in\Delta}g\tau g^{-1}=1_V$。
-不要求群阶可逆。设 $\gamma-1$ 在 $V$ 可逆，$\gamma$ 固定 $\mu_\ell$。
+有 $\mathbb F_\ell$ 线性算子 $\tau$ 满足 $\sum_{g\in\Delta}g\tau g^{-1}=1_V$
+（Higman 迹条件，不要求群阶可逆）。
+设 $\rho(\gamma)-1$ 在 $V$ 可逆，且 $\gamma$ 固定 $\mu_\ell$；
+后一条件在本应用来自完整 cyclotomic 值1。
 根检测条件为：若 $r^\ell\in C$ 且全部指定 Frobenius 固定 $r$，
 则 $\gamma(r)/r$ 为 $F$ 的水平单位。
 对幂剩余符号 $b_i$ 令 $\beta:C\to\mathbb F_\ell^{D\times\Delta}$，
@@ -4876,15 +4878,17 @@ $\beta(y)_{i,g}=b_i(gy)$。若 $y=r^\ell\in\ker\beta$，
 换元即等变。任意等变泛函 $L$ 的 $C$ 分量通过 $\beta$，
 延拓至环境向量空间的线性泛函 $\lambda$；
 用 Higman 迹等变化
-$L(y,0)=\sum_h h\tau\lambda(\beta(h^{-1}y))$，
-展开并换元给 $a_i=\sum_g g\tau\lambda(e_{i,g})$；
+$L(y,0)=\sum_h h\tau\lambda(\beta(h^{-1}y))$；
+展开后令 $g h^{-1}=r$，即 $h=r^{-1}g$，得到
+$a_i=\sum_g g\tau\lambda(e_{i,g})$ 与 $r^{-1}a_i$ 的系数；
 另取 $v=L(0,1)$，故 $j$ 满射。
 正向互反给 $r:\mathcal T(V)\to\ker j$，
 $(f,z)\mapsto((z(\tau_i))_i,0)$。
 在 $\ker r$ 中，源互反使 $z|_U=0$，$f$ 通过 $Z$ 分解。
-固定 $x_0\in Z$，取 $a=\sum_g g\tau(g^{-1}f(gx_0))$，
-利用 $f(hgx_0)=hf(gx_0)-z(h)$ 换元得 $ha-a=z(h)$，
-差值为 Higman 迹作用于 $z(h)$。
+固定 $x_0\in Z$（数域有无限处，故非空），取
+$a=\sum_g g\tau(g^{-1}f(gx_0))$。
+在 $a$ 的和中令 $g=hk$，利用 $f(hkx_0)=hf(kx_0)-z(h)$，
+得 $a=ha-\sum_g g\tau g^{-1}z(h)=ha-z(h)$。
 每个 coboundary 由常值 $f=a$ 实现；平凡化之差为
 $\operatorname{Map}_\Delta(Z,V)$，故
 $|\ker r|=(|V|/|V^\Delta|)|\operatorname{Map}_\Delta(Z,V)|$。
@@ -4900,14 +4904,16 @@ $P(f)=\sum_g g\tau f g^{-1}$ 为投影，像为等变泛函：
 $P$ 是 $\sum_g(g^{-1}|_L)^{\mathsf T}\otimes N_g$ 的约化。
 在 $\mathbb Z^Z$ 用同一 $N_g$；两整矩阵在实数上相似，
 故特征多项式相同，约化后的幂等矩阵秩均为根1的重数。
-所以 $|\operatorname{Hom}_\Delta(L,V)|=|\operatorname{Map}_\Delta(Z,V)|$。
-固定 $\mu_\ell$ 使 $\gamma$ 在循环 $\ell$ 幂 torsion 的模 $\ell$ 商上恒等，
-故等变泛函由 $\gamma-1$ 可逆性杀该部分，素于 $\ell$ 部分自动为零。
+所以 $|\operatorname{Hom}_\Delta(L,V)|=|\operatorname{Map}_\Delta(Z,V)|$；
+这里比较的是两个整提升的特征多项式，而非把实同构直接约化。
+$C$ 的 torsion 为有限循环根单位群。$\gamma$ 固定 $\mu_\ell$，
+故其在 $\ell$ 主部的模 $\ell$ 商上恒等（指数模 $\ell$ 为1），
+等变泛函由 $\rho(\gamma)-1$ 可逆性杀该部分；素于 $\ell$ 的部分自动为零。
 于是 $\operatorname{Hom}_\Delta(C\oplus\mathbb Z,V)$ 有同一基数，
 结合 $j$ 满射及 $\ker r$ 得 $|\mathcal T(V)|\le|V|^{D+1}$。
 源一般上界不需要全虚；此处已固定 $n=1$ 与上述 torsion 条件。
 
-若基域全虚，源逆向互反使 $r$ 满射：
+若基域全虚，且如本节已设 $\gamma$ 固定 $\mu_\ell$，源逆向互反使 $r$ 满射：
 $(a,v)\in\ker j$ 在 $(0,1)$ 评价给 $v=0$。
 写 $a_i=\sum_g g\tau(g^{-1}a_i)$，以 $V$ 基 $e_k$ 取
 $c_{i,g,k}$ 为 $\tau(g^{-1}a_i)$ 的坐标；
@@ -4920,8 +4926,9 @@ $\sum_{i,g}b_i(gy)c_{i,g,k}=0$。
 \subsection{中心元条件、逐级化简与 Sylow 返回}\label{core:central-devissage} % 原v0.279
 核对 \texttt{ProjectiveModules.devissage\_induction} 及
 \texttt{GreenbergWilesBound.SplitPlaces.hasFewCocycles\_of\_central}。
-对有限 $\ell^r$ 扭模 $A$，$\gamma-1$ 可逆在等变短正合列
-$0\to A_1\to A\to A_2\to0$ 的两端保持。
+对有限 $\ell^r$ 扭模 $A$，$\rho(\gamma)-1$ 可逆在等变短正合列
+$0\to A_1\to A\to A_2\to0$ 的两端保持（有限性使单射、满射等价）。
+下述逐级化简始终在 $U$ 作用平凡且该算子可逆的允许模类内。
 平凡化数据逐坐标取像，核为 $\mathcal T(A_1)$，
 故两端指数 $k$ 的上界传至中间；若中间达等号，
 则两端达等号且向右满射（源 \texttt{card\_le\_of\_isShortExact}）。
@@ -4930,18 +4937,22 @@ $0\to A_1\to A\to A_2\to0$ 的两端保持。
 轨道计数给非零 $A[\ell]^P$，为等变子模；
 再沿其与商归纳，可化为 $P$ 固定系数，不假设半单。
 
-取有限商 $\Delta$ 的 Sylow $\ell$ 子群 $P$，
-$B$ 为 $N_\Delta(P)$ 的逆像，$e=[G:B]$ 素于 $\ell$，
-$\gamma\in B$。$D$ 个 split places 在中间域各提升为 $e$ 个，
-Frobenius 为相应共轭，均在 $U$；统一水平含各中间域类群生成处。
+取有限商 $\Delta=G/U$ 的 Sylow $\ell$ 子群 $P$，
+$B$ 为 $N_\Delta(P)$ 的逆像，$e=[G:B]$ 整除 $[\Delta:P]$ 因而素于 $\ell$；
+$\bar\gamma$ 中心给 $\gamma\in B$。
+$D$ 个 split places 在中间域各提升为 $e$ 个（原处分解群在 $U\subset B$），
+Frobenius 为相应共轭，均在 $U$；选单位陪集代表1，提升列表含原 $\phi_i$。
+统一水平含各中间域类群生成处并满足主 idèle 覆盖。
 被 $P$ 固定的模 $\ell$ 系数可取 $Q$ 为 $P$ 的逆像，
 $\tau=[B:Q]^{-1}1$ 给 Higman 迹。
 根检测适配：若 $\alpha^\ell$ 为 $Q$ 不动水平单位、提升 Frobenius 固定
 $\alpha$，特别原 Frobenius 固定 $\alpha$；
 $\alpha^{\ell^r}$ 为 $U$ 不动水平单位，原根检测给 $\alpha\in\Omega^U$。
-因 $q(\alpha)/\alpha\in\mu_\ell$（$q\in Q$），
-$\gamma$ 固定根单位且在 $\Omega^U$ 上与 $q$ 交换，
-$\gamma(\alpha)/\alpha$ 为 $Q$ 不动水平单位。
+因 $\alpha^\ell$ 被 $Q$ 固定，$q(\alpha)/\alpha\in\mu_\ell$（$q\in Q$）。
+由 $[\gamma,q]\in U$ 及 $\alpha\in\Omega^U$，有
+$q(\gamma(\alpha)/\alpha)=\gamma(q(\alpha))/q(\alpha)=\gamma(\alpha)/\alpha$，
+其中 $\gamma$ 固定 $\mu_\ell$；该商是水平单位（$\alpha$ 本身为水平单位）。
+这只证明所需的根差条件，不声称 $\alpha$ 必为 $Q$ 固定。
 同样适配 $Q=U$。由第\ref{core:higman-count}节与逐级化简得
 $|\mathcal T_B(A)|\le |A|^{eD+1}$。
 
@@ -4950,21 +4961,21 @@ $\ell^j$ 为其原阶的 $\ell$ 部分，$Y$ 为 $\Delta_B/Z_0$ 集合。
 模 $\ell$ 函数模 $A^Y$（对角作用）仍满足 $\gamma-1$ 可逆：
 $\gamma^{\ell^j}$ 在 $Y$ 平凡、在系数上
 $\gamma^{\ell^j}-1=(\gamma-1)^{\ell^j}$ 可逆。
-取正则 $Y=\Delta_B/Z_0$，在单位陪集坐标乘 $|Z_0|^{-1}$、
-其余零的算子给 Higman 迹。
+取正则 $Y=\Delta_B/Z_0$，在单位陪集坐标乘 $|Z_0|^{-1}$、其余零，
+每坐标的共轭迹恰有 $|Z_0|$ 次非零贡献，给 Higman 迹恒等。
 常函数嵌入 $A\hookrightarrow A^Y$，商仍允许；
 全虚逆向互反给中间达等号，两端上界迫使 $A$ 达等号，
 故 $\mathcal T_B$ 在允许模 $\ell$ 短正合列上正合。
 
 原群短正合列的商模数据限制到 $B$ 后可提升。
-再作 corestriction：选左陪集代表 $s$，
-先限制后余限制的第一分量
+再作 corestriction：选 $G/B$ 的左陪集代表 $s$（不要求 $B$ 正规），
+由平凡化公式 $sf(s^{-1}x)=f(x)+z(s)$，先限制后余限制的第一分量
 $\sum_s sf(s^{-1}x)=ef(x)+a$，$a=\sum_s z(s)$；
 第二分量为 $ez(g)+(g-1)a$，非直接 $e$ 倍。
 选 $a$ 的提升 $\widetilde a$，减常值对
 $(\widetilde a,(g-1)\widetilde a)$ 再乘 $e^{-1}$，
-恢复原商模数据；被杀惯性在 $U$ 作用平凡，常值对符合条件，
-惯性及共轭在 $U\subset B$，余限制传递零值。
+恢复原商模数据；水平外惯性在 $U$ 作用平凡，常值对符合条件；
+这些惯性及其共轭在 $U\subset B$，余限制各项均为0，故传递零值。
 不要求 $B$ 正规。原群 $\mathcal T_G$ 因此在模 $\ell$ 上正合。
 限制单射（不改变整个 $X$ 上的 $f$；若 $f=0$，非空 $X$ 上
 的平凡化恒等式给 $z=0$），故 $\mathcal T_G$ 有限。
@@ -4981,13 +4992,17 @@ $Q_0$ 左正则排列，$X_0$ 含固定点0。
 在 $X_1\times Q_0/K$ 上以 $u(1)/|Z_0|$ 为坐标权的算子
 沿 $\Delta$ 求迹为1（$X_1$ 坐标和1），故 $F(X_1\times Q_0/K)=1$。
 取 $u_1\in X_1$，以平移识别两个底集合。
-在 $\widetilde\Delta=X_0\rtimes\Delta$ 上考虑截面
-$g\mapsto(0,g)$ 与 $g\mapsto(gu_1-u_1,g)$。
+在 $\widetilde\Delta=X_0\rtimes\Delta$ 上考虑两同态截面
+$g\mapsto(0,g)$ 与 $g\mapsto(gu_1-u_1,g)$；
+后者由 $gu_1-u_1$ 的 cocycle 公式给同态。
 模 $A^{X_0\times Q_0/K}$ 上正规 $\ell$ 群 $X_0$ 只平移坐标；
-其逐级不变向量过滤的商上 $X_0$ 作用平凡，
-故两截面的 $\Delta$ 作用相同。
+每个非零商的 $X_0$ 不变向量非零（有限 $\ell$ 群在模 $\ell$ 的轨道计数），
+递归取不变向量的逆像，得有限 $\widetilde\Delta$ 稳定过滤；
+各次商上 $X_0$ 作用平凡，故两截面的 $\Delta$ 作用相同。
 各端模允许：$\gamma^{\ell^j}$ 在 $Q_0$ 上平凡，
-两截面在此元素的平移量0，减恒等在系数上可逆。
+两截面在此元素的平移量0，故该幂在函数模只作用于系数；
+$(\rho(\gamma)-1)^{\ell^j}=\rho(\gamma^{\ell^j})-1$ 可逆，
+所以两端的 $\gamma-1$ 可逆，过滤子商亦允许。
 由乘性，$F(X_0\times Q_0/K)=F(X_1\times Q_0/K)=1$；
 不声称两个仿射集合等变同构。
 按 $|K|$ 归纳，$X_0\times Q_0/K$ 各轨道稳定子共轭于 $K$ 的子群，
