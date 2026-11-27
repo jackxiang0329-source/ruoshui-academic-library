@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.319，2026-11-27）
+## 自然语言精简主链（v0.320，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -69,6 +69,8 @@ v0.317：核对固定 Lean 基线 SplitPrimeReciprocity、SelmerRelations、Avat
 v0.318：核对固定 Lean 基线 Corepresentable、LinePointPowers、TiltingLemma、TwistTheorem 的实际声明。合并共同有限坐标、锐 Fitting 行列式、一般斜率及逐级择素下降、辅助反循环字符与释放 tie 的双侧行列式损失。明确矩阵函数在形式多项式环中不必为群同态、模数消去使用线性同构而非商环求逆、统一处数预算先于根阶选择、DVR 长度与归一化估值区别、固定 helper 及全部斜率可容许的新处前件。保留原表示惯性平凡、点字符有效阶与 affine 惯性指数、逆共轭侧、释放 helper 须 u=1 等前件。主链5916行、212143字符，较v0.317净减129行、501字符；136个旧标签保留、151处静态引用可解析、环境嵌套检查通过。主链提交 0ed316c5cc233d573a989ccdfde94e2e50988955、4589b07deab0dd6816c4cac88db482997e786938。择素下降仍消费实际 unseen-class 与各向同性计数；局部 tame-affine、类域论、完整 Lean 公理依赖及 XeLaTeX 编译仍未独立验收，不宣称 GRH 已证明。
 
 v0.319：核对固定 Lean 基线 DenominatorBound、LinePointPowers、TwistTheorem、TiltingLemma、Corepresentable 的实际声明及 ribetNormaliser、localCocycles 的搜索定位。补足有限正规化算子只对非恒定特征根1类共同非零、共同消去多项式先于最终截断；修正两次根单位选择中的逐行测试点，Selmer 行沿各自斜率直线、Hecke 行仅改变 helper 坐标，分开双侧行列式损失及逐处8δ损失。核对各向同性字符单射、完整加法共轭律及标量移入泛函输入；明确 localCocycles 是全局连续 cocycle 的局部限制像、Y 可大于全局 Selmer、归一化评价满射与原平衡条件。主链5855行、212622字符，较v0.318净减61行、增加479字符（补足前件优先于压缩）；136个旧标签保留、151处静态引用可解析、环境嵌套检查通过。主链提交 1792942d2ddfe72595718d1b44e70279da93f636、f63a129066f02139e2818b77d3bbe09b3cb961eb。实际镜像新处、中心元平凡化、Hecke局部递推、完整Lean公理依赖及XeLaTeX编译仍未独立验收，不宣称GRH已证明。
+
+v0.320：核对固定 Lean 基线 TameCocycles、TiltingLemma、GreenbergWilesBound、ProjectiveCount、ProjectiveModules 的实际声明及 FrobeniiDetectRoots 定义的搜索定位。补足镜像新处中 U 不必共轭稳定、H 的正规闭包来源、全斜率量词、同一 tame 倍数及算术 Frobenius 符号，区分镜像假设与推导恒等式。明确 Higman 标量参数1并非秩1、迹等变化换元、整格子特征多项式比较、torsion 消去、Sylow 正规化子的提升根检测及根差条件、余限制常值 coboundary 修正、仿射截面及稳定过滤。主链5860行、213654字符，较v0.319增加5行、1032字符；136个旧标签保留、152处静态引用可解析、环境嵌套检查通过。主链提交 0c8aa550f6ab020bf3409f0c58f5472d90b80100、788bc38bb94ae5674120db781f45587c3dd38ffa。上述为条件式传统证明重构及源接口核查，实际类域论、split提升及局部tame规范、精确文献引用、完整Lean公理依赖和XeLaTeX编译仍未独立验收，不宣称GRH已证明。
 
 ## 构建与交付
 
