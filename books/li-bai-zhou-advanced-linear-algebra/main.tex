@@ -16,7 +16,7 @@
 \chapter*{版本与进度}
 原书：高等教育出版社，2014年，ISBN 978-7-04-041057-0。
 据用户上传的合并稿整理，保留原编号，证明独立补全；非官方版本。
-累计处理201--400文件第8298--9089行及401--600文件第1--6563行。第十三轮新增323源行，完成第六章后记与13道章末习题；累计7355/17945行，剩余10590行；下一断点第6564行（第七章）。书目版本待核，区段覆盖不等于全书终审。
+累计处理201--400文件第8298--9089行及401--600文件第1--7132行。第十四轮新增569源行，完成第七章模（定义7.1--定理7.20及18道习题）。累计7924/17945行，剩余10021行；下一断点第7133行（第八章主理想整环上的模）。人物传略精简，交换图以公式表达；区段覆盖不等于全书终审。
 非数学宣传、发行信息不转录；原图未取得，涉及交换图以等式或明确的箭头重建。正式 ElegantBook 编译及全书数学终审待完成。
 
 \chapter{线性代数预备知识}
@@ -1422,6 +1422,84 @@ $q(v_1\otimes v_2)=q_1(v_1)q_2(v_2)$。
 b_{q_1\otimes q_2}=\tfrac12(b_{q_1}\otimes b_{q_2}).
 \]
 原题(b)遗漏因子 $1/2$，只有归一化约定下原式才成立。
+
+
+\chapter{模}
+有限维空间上的线性变换 $\phi$ 可通过 $f(t)\cdot v=f(\phi)v$ 将 $V$ 视为 $F[t]$ 模，从而用模结构研究矩阵典范形。本章首先建立一般模理论。所有环均有单位，模均为含幺模；除非另有说明，采用左模约定。
+\section{模和同态}
+\ans{定义7.1} 左 $R$ 模是配有作用 $R\times M\to M$ 的交换群，满足
+\[
+r(x+y)=rx+ry,\quad (r+s)x=rx+sx,\quad
+(rs)x=r(sx),\quad 1_Rx=x.
+\]
+右模的作用写在右侧，结合律为 $(xr)s=x(rs)$。
+\ans{例7.2--7.5} 域上的向量空间是模；环 $R$ 以自身加法及左乘作用成为左正则模；任意交换群 $G$ 通过整数倍成为 $\Z$ 模，其中负倍数取加法逆元。向量空间 $V$ 也是 $\operatorname{End}_F(V)$ 的左模，作用为 $\phi v=\phi(v)$，结合律来自复合。维数大于1时该算子环一般非交换。环的非零元未必可逆，故模理论不能简单照搬向量空间结论。
+\ans{定义7.6} 非空子集 $N\subseteq M$ 若对加法与左 $R$ 作用封闭，则称子模。非空性必不可少；取标量0及 $-1$ 得零元和加法逆元属于 $N$。
+\ans{定义7.7} 模同态 $\varphi:M\to N$ 保持加法与标量作用，即 $\varphi(x+y)=\varphi(x)+\varphi(y)$、$\varphi(rx)=r\varphi(x)$。双射、单射、满射同态分别称同构、单同态、满同态。核为 $\ker\varphi=\{x:\varphi(x)=0\}$，像为 $\operatorname{im}\varphi=\{\varphi(x):x\in M\}$。
+逐点加法使 $\operatorname{Hom}_R(M,N)$ 为交换群。原稿在未假设交换环时断言 $(r\varphi)(x)=r\varphi(x)$ 总是左 $R$ 线性，实际一般不成立：取 $M=N=R$、$\varphi=\operatorname{id}$，则 $(r\varphi)(sx)=rsx$ 与 $s(r\varphi)(x)=srx$ 未必相等。若 $R$ 交换，原公式确使 $\operatorname{Hom}_R(M,N)$ 成为 $R$ 模；一般情况下至少是中心 $Z(R)$ 上的模。左模的对偶 $M^*=\operatorname{Hom}_R(M,R)$ 自然为右 $R$ 模，作用 $(fr)(x)=f(x)r$；交换环时无需区分左右。$\operatorname{Hom}_R(M,0)$、$\operatorname{Hom}_R(0,M)$ 均仅含零映射，因此零模是范畴中的零对象。
+\section{商模}
+对任意子模 $N\subseteq M$，定义 $M/N=\{x+N:x\in M\}$。运算为 $(x+N)+(y+N)=x+y+N$、$r(x+N)=rx+N$。若更换代表元，差分别属于 $N$，而 $N$ 对加法及标量作用封闭，故运算良定义；模公理由 $M$ 继承。自然投射 $\pi(x)=x+N$ 为满同态。
+\ans{命题7.8} 包含同态 $i:N\hookrightarrow M$ 与自然投射组成短正合序列
+\[
+0\longrightarrow N\xrightarrow{i}M
+\xrightarrow{\pi}M/N\longrightarrow0.
+\]
+因为 $i$ 单射，$\pi$ 满射，且 $\ker\pi=N=\operatorname{im}i$。一般地，短正合序列 $0\to M_1\xrightarrow{f}M_2\xrightarrow{g}M_3\to0$ 指 $f$ 单、$g$ 满且 $\operatorname{im}f=\ker g$。
+\ans{命题7.9} 若 $\varphi:M\to N$ 是模同态且 $M'\subseteq\ker\varphi$ 为子模，则唯一存在同态 $\bar\varphi:M/M'\to N$ 使 $\varphi=\bar\varphi\pi$。定义 $\bar\varphi(x+M')=\varphi(x)$。代表元之差在核中，故良定义；加法与数乘保持性来自 $\varphi$；唯一性来自 $\pi$ 满射。特别地取 $M'=\ker\varphi$，则诱导同构 $M/\ker\varphi\simeq\operatorname{im}\varphi$。原交换图以复合等式表示。
+\section{循环模}
+\ans{命题7.10} 对 $x\in M$，$Rx=\{rx:r\in R\}$ 为子模，因为 $rx+sx=(r+s)x$，$a(rx)=(ar)x$，且包含 $x=1_Rx$。
+\ans{定义7.11} $Rx$ 称循环模。$\operatorname{Ann}x=\{r\in R:rx=0\}$ 称零化子，是左理想；不必是双边理想。沿用本节挠元素定义：非零 $x$ 的零化子非零时称挠元素。所有非零元素均挠称挠模，无非零挠元素称无挠模。在整环上这是通常的挠性概念；一般环上不应直接断言挠元素全体构成子模。例如 $\Z/n\Z$ 是 $\Z$ 挠模（$n\ge1$）。若有非零 $r\in R$ 消去整个 $M$，则 $M$ 是挠模；原稿遗漏 $r\ne0$。双边理想 $RrR$（有限和）亦消去 $M$，故 $(a+RrR)x=ax$ 给出 $R/RrR$ 模结构。
+\ans{命题7.12、7.13} 映射 $\varphi:R\to Rx,\ r\mapsto rx$ 为满同态，其核为 $\operatorname{Ann}x$。由命题7.9，
+\[
+R/\operatorname{Ann}x\xrightarrow{\sim}Rx,\qquad
+r+\operatorname{Ann}x\longmapsto rx.
+\]
+这里左侧一般只是商左模，不是商环。单射性由核的定义得到，满射性由 $Rx$ 的定义得到。原稿证明末尾将 $\varphi(r)$ 误写为 $\varphi(x)$。
+子集 $X\subseteq M$ 的所有有限左线性组合构成子模 $\langle X\rangle$；若等于 $M$，称 $X$ 为生成集；若存在有限生成集，称有限生成模。若任意有限个互异的 $x_i\in X$ 满足 $\sum_i r_ix_i=0$ 必有所有 $r_i=0$，则称 $X$ 线性无关。由线性无关生成集生成的模称自由模，该生成集称基。
+\section{有限直和}
+有限个模 $M_1,\ldots,M_n$ 的直和为笛卡儿积，逐分量定义加法与左作用。特别地 $R^n=\bigoplus_{j=1}^n R$ 以标准向量 $e_j$ 为基，每个元素唯一表示为 $\sum_j x_je_j$。若 $M\simeq R^n$，同构将标准基送为 $M$ 的基，反向亦然。对一般非交换环，自由模有限基的基数未必不变；原稿“秩为 $n$”在本章后续交换非零环情形才可无歧义地使用，见习题7-5。
+\ans{定理7.14} 若子模 $M_1,\ldots,M_n$ 满足 $M=\sum_i M_i$ 且 $M_i\cap\sum_{j\ne i}M_j=0$ 对每个 $i$ 成立，则 $\bigoplus_i M_i\to M,\ (x_i)\mapsto\sum_i x_i$ 为同构。该映射显然为满同态；若 $\sum_i x_i=0$，则 $x_i=-\sum_{j\ne i}x_j$ 属于上述零交，故各 $x_i=0$，即单射。反之同构也推出这些条件。
+\section{Artin 模和 Noether 模}
+\ans{定义7.15、7.16} 若模的任意升链最终稳定，称 Noether 模（ACC）；若任意降链最终稳定，称 Artin 模（DCC）。ACC 等价于每个非空子模族有极大元，DCC 等价于有极小元：若不存在相应极值，可逐次选择更大或更小的子模形成严格无限链；反之链的极大或极小元使其稳定。注意“极大”不表示“最大”。历史人物传略依原书主题保留姓名，略去非数学叙述。
+环作为左正则模满足 ACC（DCC）称左 Noether（左 Artin）环。原书提到左 Artin 环必为左 Noether 环，这是 Hopkins--Levitzki 定理，并不意味着任意 Artin 模都是 Noether 模；习题7-6给出反例。本节未证明一般非交换环版本。
+有限降链 $M=M_0\supseteq M_1\supseteq\cdots\supseteq M_r=0$ 的因子为 $M_i/M_{i+1}$（$0\le i<r$）。两链等价指因子可经重排逐个同构；加细指保留原链全部子模并插入更多子模。原稿因子下标从1开始却写成 $M_i/M_{i+1}$，越界，现统一为零起始。
+\ans{引理7.17（Zassenhaus）} 设 $N_1\subseteq M_1,N_2\subseteq M_2$ 为同一模的子模，令 $X=M_1\cap M_2$、$Y=(N_1\cap M_2)+(M_1\cap N_2)$。则
+\[
+\frac{X+N_1}{(M_1\cap N_2)+N_1}
+\simeq \frac{X}{Y}
+\simeq \frac{X+N_2}{(N_1\cap M_2)+N_2}.
+\]
+原稿从群论移植公式时遗漏子模和的加号。证明：将 $X$ 映到左侧商模，映射满，因为 $N_1$ 已在分母内；其核为 $X\cap((M_1\cap N_2)+N_1)=Y$，后一等式由 $M_1\cap N_2\subseteq X$ 及元素分解得到。由同态基本定理得左同构；交换指标得右同构。
+\ans{定理7.18（Schreier 加细）} 模的任意两条有限降链有等价加细。令 $M=M_0\supseteq\cdots\supseteq M_s=0$、$M=N_0\supseteq\cdots\supseteq N_t=0$。对 $0\le i<s,0\le k\le t$ 定义
+\[
+M_{ik}=M_{i+1}+(M_i\cap N_k),
+\]
+对 $0\le k<t,0\le i\le s$ 定义 $N_{ki}=N_{k+1}+(N_k\cap M_i)$。于是 $M_{i0}=M_i,M_{it}=M_{i+1}$，以及 $N_{k0}=N_k,N_{ks}=N_{k+1}$，插入这些子模即为两链的加细。对 $i<s,k<t$，由引理7.17得 $M_{ik}/M_{i,k+1}\simeq N_{ki}/N_{k,i+1}$。因子恰按 $(i,k)\mapsto(k,i)$ 配对，故两加细等价；若要求严格降链，同时删除零因子即可。原稿链首重复 $M_1,N_1$ 且公式缺少加号，现已修正。
+合成序列是从 $M$ 到0的有限严格降链，且每对相邻子模间不存在中间子模；等价地，每个因子为非零单模。其长度为严格包含次数，因子称合成因子。
+\ans{定理7.19（Jordan--Hölder）} 任意两个合成序列等价。由定理7.18有等价加细，但合成序列不能插入新的严格中间子模，删除重复项后即回到原合成序列，因而原序列等价。特别地长度唯一，记 $\ell(M)$。原稿省略证明，现补入。
+\ans{定理7.20} 模有合成序列当且仅当同时为 Artin 模和 Noether 模。若存在长度 $s$ 的合成序列，则任何有限严格子模链可补入 $M,0$ 两端，再与合成序列作等价加细。合成序列的加细至多有 $s$ 个非零因子，所以另一链的严格步数不超过 $s$。故不可能存在无限严格升链或降链。反之由 ACC，每个非零子模都有极大真子模，从 $M$ 开始逐次选取极大真子模，DCC 保证有限步停止，且停止项只能为0。所得即为合成序列。原稿把“极大”误写成“最大”，又把 Artin 模写成 Artin 环，均已修正。
+\section{第七章习题}
+\ans{7-1} 包含映射 $\iota:N\to M,\ x\mapsto x$ 保持加法、标量作用，故为模同态。
+\ans{7-2} (a) 核含零且 $\varphi(rx+sy)=0$ 对核中 $x,y$ 成立，故为子模。(b) $\varphi(x)=\varphi(y)$ 等价于 $x-y\in\ker\varphi$，所以单射等价于核为零。(c) 像含零且 $r\varphi(x)+s\varphi(y)=\varphi(rx+sy)$，故为子模。(d) 满射等价于像为整个目标模。(e) 若 $P\le N$，则 $\varphi^{-1}(P)$ 含零且对线性组合封闭，故为子模。
+\ans{7-3} (a) 若 $x-x',y-y'\in N$，则 $(x+y)-(x'+y')\in N$，故陪集加法良定义；结合律、交换律由 $M$ 继承，零元为 $N$、逆元为 $-x+N$。(b) 若 $x-x'\in N$，则 $rx-rx'\in N$，故标量作用良定义，四条模公理逐项继承。(c) $\pi(x)=x+N$ 保持加法及作用，每个陪集均有代表元，故满射；$\pi(x)=N$ 当且仅当 $x\in N$。
+\ans{7-4} 双边理想 $I$ 是 $R$ 的左子模；商环的加法与商左模的加法一致，左 $R$ 作用为 $r(x+I)=rx+I$，即商环的左乘作用。若仅为左理想，商左模仍存在，但商环乘法未必良定义。
+\ans{7-5} 设 $R$ 为非零交换含幺环，取极大理想 $\mathfrak m$，$k=R/\mathfrak m$ 为域。若 $M$ 有基 $(u_i)_{i\in I}$，则 $M/\mathfrak m M$ 有 $k$ 基 $(u_i+\mathfrak m M)_{i\in I}$：张成性由原基得出，无关性由原基坐标唯一及 $\mathfrak m M$ 恰为所有坐标在 $\mathfrak m$ 的有限组合得出。若一组基有 $n$ 个元素，商空间维数为 $n$，故任意另一组基亦有 $n$ 个元素。原题应排除零环，否则基数结论失效。
+\ans{7-6} $M=\Z[1/p]$ 为 $\Q$ 的加法子群，$M_k=p^{-k}\Z$。链 $M_0\subsetneq M_1\subsetneq\cdots$ 严格，故 $M$ 非 Noether；$\Z\supsetneq p\Z\supsetneq p^2\Z\supsetneq\cdots$ 是其子群降链，故非 Artin。商 $G=M/\Z$ 为 $G_k=M_k/\Z$ 的升并，$G_k$ 为 $p^k$ 阶循环群，严格升链证明 $G$ 非 Noether。若子群 $H\le G$ 的元素阶无界，则对每个 $k$ 含有阶至少 $p^k$ 的元素，它生成的循环子群包含 $G_k$，故 $H=G$。若元素阶有界（至多 $p^k$），则 $H\subseteq G_k$，故为有限群。因此任意真子群有限，任何降链一旦下降到真子群就必稳定，故 $G$ 为 Artin 模。
+\ans{7-7} $\Z$ 的任意升链理想的并仍为理想，设为 $(d)$。生成元 $d$ 属于某个链项，此项已等于整个并，故链稳定。原提示将并误记为直和。严格降链 $(2)\supsetneq(4)\supsetneq(8)\supsetneq\cdots$ 表明 $\Z$ 非 Artin；若选一般整数，应要求 $|m|\ge2$，排除0。
+\ans{7-8} 有限交换群作为 $\Z$ 模的任何严格升链或降链，每一步子群基数严格增加或减少，故必有限步停止，因此既 Noether 又 Artin。
+\ans{7-9} 有限维向量空间的严格子空间包含使维数严格变化，故满足两种链条件。反之无限维空间可选可数无关组 $v_1,v_2,\ldots$，其前缀张成空间构成严格升链，而 $\operatorname{span}\{v_i:i\ge k\}$（$k=1,2,\ldots$）构成严格降链，故两种条件均不成立。
+\ans{7-10} 若 $M$ Noether，任一子模 $N$ 的有限生成子模族非空（含0），有极大元 $N'$。若 $x\in N\setminus N'$，则 $N'+Rx$ 为严格更大的有限生成子模，矛盾，故 $N=N'$。反之任意升链 $N_1\subseteq N_2\subseteq\cdots$ 的并 $N$ 为子模，按假设有有限生成集；所有生成元落在某一共同链项 $N_k$，因此 $N_k=N$，链稳定。
+\ans{7-11} 若 $M$ Noether 且 $f$ 满射，核链 $\ker f^j$ 升且稳定，取 $k$ 使 $\ker f^k=\ker f^{k+1}$。若 $f(x)=0$，由 $f^k$ 满射取 $y$ 使 $f^k(y)=x$，则 $y\in\ker f^{k+1}=\ker f^k$，故 $x=0$，即单射。若 $M$ Artin 且 $f$ 单射，像链 $f^j(M)$ 降且稳定，取 $k$ 使 $f^k(M)=f^{k+1}(M)$。对 $x\in M$，存在 $y$ 使 $f^k(x)=f^{k+1}(y)$，由 $f^k$ 单射知 $x=f(y)$，故满射。两种情形均为同构。
+\ans{7-12（Hilbert 基定理）} 设 $R$ 为交换 Noether 环。先证 $R[t]$ 的任一理想 $I$ 有限生成。对 $d\ge0$，记 $L_d$ 为 $I$ 中次数至多 $d$ 的多项式的 $t^d$ 系数所成集合；它是 $R$ 理想，且乘 $t$ 给出 $L_d\subseteq L_{d+1}$。由 ACC，存在 $D$ 使 $L_d=L_D$ 对 $d\ge D$ 成立。对 $0\le d\le D$，选 $L_d$ 的有限生成元，并各选一个 $I$ 中次数至多 $d$ 且对应系数为该生成元的多项式 $f_{dj}$。这些有限多项式生成 $I$：若 $g\in I$ 次数为 $m$，取 $d=\min(m,D)$，用 $t^{m-d}f_{dj}$ 的适当 $R$ 线性组合消去 $g$ 的首项，所得次数下降，归纳即可；零多项式自然属于所生成理想。由7-10，$R[t]$ Noether。对变量数归纳得到 $R[t_1,\ldots,t_n]$ Noether。
+\ans{7-13} 设 $R$ 为交换含幺环。零环情形显然，以下设非零。证明 Artin 当且仅当 Noether 且所有真素理想极大。
+若 $R$ Artin，任一素理想 $\mathfrak p$ 的商是 Artin 整环；对非零 $a$，$(a^n)$ 降链稳定，$a^k=ba^{k+1}$，消去非零因子得 $ba=1$，故商为域、$\mathfrak p$ 极大。由 DCC，有限个极大理想交的集合有极小元 $J=\bigcap_{i=1}^s\mathfrak m_i$；与任意极大理想再取交，极小性得 $J$ 包含于该理想。反过来极大理想包含 $J$ 就包含 $\prod_i\mathfrak m_i$，由素性必等于某个 $\mathfrak m_i$。故极大理想只有有限个，$J$ 为其交。互异极大理想两两互素，由中国剩余定理 $R/J\simeq\prod_i R/\mathfrak m_i$ 为有限个域的直积。
+再证 $J$ 幂零。降链 $J^k$ 稳定，设 $I=J^k=JI$，$k\ge1$。若 $I\ne0$，由 DCC 取满足 $IK\ne0$ 的极小理想 $K$（$R$ 即一例）。选 $x\in K$ 使 $Ix\ne0$，极小性给出 $K=(x)$。由 $Ix=JIx\ne0$，存在 $a\in J$ 使 $Iax\ne0$，故 $(ax)=K$，于是 $x=bax$。因 $a\in J$，$1-ba$ 不属于任何极大理想，故是单位，推出 $x=0$，矛盾。因此 $J^k=0$。每个 $J^j/J^{j+1}$ 是 Artin 模（降链可提升至 $R$ 的理想链），且由 $J$ 消去，故为有限个域直积上的模。按各坐标幂等元分解，每个分量是 Artin 向量空间，由7-9知有限维，遂各因子具有有限合成序列。拼接这些序列得到 $R$ 的合成序列，由定理7.20知 Noether。
+反之设 $R$ Noether 且每个素理想极大。以下证明 $R$ 有有限合成序列。任意非零 Noether 模 $M$ 中，在非零元素的零化理想族中取极大元 $\operatorname{Ann}(x)=\mathfrak p$。若 $ab\in\mathfrak p$ 且 $b\notin\mathfrak p$，则 $bx\ne0$，$\operatorname{Ann}(bx)\supseteq\mathfrak p$，极大性给出相等，故 $a\in\mathfrak p$，即 $\mathfrak p$ 为素理想。在假设下它极大，故 $Rx\simeq R/\mathfrak p$ 是单模。从 $M=R$ 的零子模开始，若当前子模 $L\ne R$，在非零商模 $R/L$ 中应用此构造（它仍 Noether），得到单子模并取其原像严格扩大 $L$。由 ACC 此过程有限步达到 $R$，每相邻因子均单，反转即为合成序列。定理7.20给出 Artin 性。
+\ans{7-14} 若 $M$ 有有限合成长度，子模 $N$ 与商 $M/N$ 继承 ACC、DCC，故各有合成序列。将商模的合成序列逐项取自然投射原像，得到从 $M$ 到 $N$ 的链，其因子与商中的对应因子同构；再拼接 $N$ 到0的合成序列。所得为 $M$ 的合成序列，故 $\ell(M)=\ell(N)+\ell(M/N)$。反之若 $N$ 与 $M/N$ 均有有限合成序列，同一拼接亦证明 $M$ 有限长及公式。
+\ans{7-15} 设 $M$ 为有限自由左 $R$ 模，基 $u_1,\ldots,u_n$。定义 $f_j(\sum_i r_i u_i)=r_j$。每个 $f\in M^*$ 唯一表示为 $\sum_j f_j f(u_j)$（右标量作用），故 $M^*$ 是自由右模，基 $f_j$。其右模对偶 $\operatorname{Hom}_{R^{\mathrm{op}}}(M^*,R)$ 自然为左模。求值映射 $x\mapsto(f\mapsto f(x))$ 为左模同态，并将 $u_j$ 送到对偶基，故同构。交换环时即原题的 $M\simeq(M^*)^*$；非交换环必须区分左右。
+\ans{7-16} $\Q$ 作为 $\Q$ 模的一组基为1，每个 $\Q$ 线性自同态为乘以 $f(1)$，故 $\operatorname{Hom}_{\Q}(\Q,\Q)\simeq\Q$。若 $f:\Q\to\Z$ 为 $\Z$ 同态，则任意 $r\in\Q$、$k\ge1$ 有 $f(r)=2^k f(r/2^k)$。整数 $f(r)$ 被所有 $2^k$ 整除，故为0，所以 $\operatorname{Hom}_{\Z}(\Q,\Z)=0$。
+\ans{7-17} 限制映射 $(M\oplus N)^*\to M^*\oplus N^*,\ f\mapsto(f|_M,f|_N)$ 的逆为 $(g,h)\mapsto((x,y)\mapsto g(x)+h(y))$，两者保持加法和右标量作用，故同构；交换环时即 $R$ 模同构。
+\ans{7-18} 若 $\phi:M\to N$ 为左模同态，定义 $\phi^*:N^*\to M^*, f\mapsto f\phi$。复合仍左模同态，且 $(f+g)\phi=f\phi+g\phi$、$(fr)\phi=(f\phi)r$，故 $\phi^*$ 是右模同态。$\phi\mapsto\phi^*$ 保持加法；若 $R$ 交换，则 $(r\phi)^*=r\phi^*$，因而是 $R$ 线性映射。一般非交换环，原题最后的 $R$ 线性陈述未必有定义，应改为交换群同态（亦为中心 $Z(R)$ 模同态）。
 
 \appendix
 \chapter{后续章节预审勘误}
