@@ -204,5 +204,350 @@ f\mid\sum_{i=1}^r u_i g_i.
 因此，$f$ 与其非零常数倍有相同的因式和倍式。
 若 $P\subseteq\overline P$ 为数域，$f,g\in P[x]$，则在 $\overline P[x]$ 中的整除关系与在 $P[x]$ 中相同：当 $g\ne0$ 时，由带余除法的唯一性，两域所得商及余式相同；当 $g=0$ 时，由 $f$ 是否为零直接判定。
 
-% 下一次：1-200 原始 MD 第735行，第一章第4节 最大公因式。
+% 本轮：1-200 分卷第735--2518行。正文采用精简校订，习题保留原编号。
+\section{最大公因式}
+\noindent\textbf{定义6（最大公因式）.}
+$d$ 是 $f,g$ 的最大公因式，若 $d\mid f,d\mid g$，且每个公因式都整除 $d$。不全为零时取首一的最大公因式，记为 $(f,g)$；约定 $(0,0)=0$。
+若 $f=qg+r$，则 $f,g$ 与 $g,r$ 具有相同的公因式，故 $(f,g)=(g,r)$。
+
+\noindent\textbf{定理2.} 任意 $f,g\in P[x]$ 有最大公因式，且存在 $u,v\in P[x]$ 使
+\[
+(f,g)=uf+vg.
+\]
+\begin{proof}
+若 $g=0$，将 $f$ 首一化即可，$f=g=0$ 时取 $u=v=0$。
+否则连续带余除法
+\[
+r_{i-1}=q_i r_i+r_{i+1},\quad r_0=f,\ r_1=g.
+\]
+非零余式的次数严格递减，故有限步后余式为零。最后一个非零余式与原来的 $f,g$ 有相同的公因式，首一化即得最大公因式。由等式 $r_{i+1}=r_{i-1}-q_ir_i$ 逐步回代，得到所需线性组合。
+\end{proof}
+两个最大公因式互相整除，故相差非零常数因子；首一化后唯一。上述算法称为辗转相除法。
+
+\noindent\textbf{例.} 设
+\[
+f=x^4+3x^3-x^2-4x-3,\quad g=3x^3+10x^2+2x-3.
+\]
+计算得
+\begin{align*}
+r_1&=f-(x/3-1/9)g=-5(x^2+5x+6)/9,\\
+r_2&=g-(-27x/5+9)r_1=9x+27,\\
+r_1&=(-5x/81-10/81)r_2.
+\end{align*}
+因此 $(f,g)=x+3$，且回代得
+\[
+x+3=(3x/5-1)f+(-x^2/5+2x/5)g.
+\]
+
+\noindent\textbf{定义7、定理3.} $f,g$ 互素是指 $(f,g)=1$；等价于存在 $u,v$ 使 $uf+vg=1$。充分性来自任何公因式均整除 $1$，必要性来自定理2。
+
+\noindent\textbf{定理4.} 若 $(f,g)=1$ 且 $f\mid gh$，则 $f\mid h$。
+\begin{proof}
+将 $uf+vg=1$ 乘以 $h$，右端的两项 $ufh,vgh$ 均被 $f$ 整除。
+\end{proof}
+推论：若 $f_1\mid g,f_2\mid g$，且 $(f_1,f_2)=1$，则 $f_1f_2\mid g$。写 $g=f_1h$，再用定理4即得。
+
+多个多项式的最大公因式按同一公因式条件定义；非全零时仍取首一者。递推
+\[
+(f_1,\ldots,f_s)=((f_1,\ldots,f_{s-1}),f_s)
+\]
+（全零时取零），并逐次使用定理2，即得
+$(f_1,\ldots,f_s)=\sum_{i=1}^s u_i f_i$。
+因此这组多项式互素当且仅当存在上述组合等于 $1$。注意整体互素不要求两两互素。
+
+\section{因式分解定理}
+\noindent\textbf{定义8.} 次数至少为 $1$ 的 $p\in P[x]$ 若不能分解为两个次数均较低的多项式的乘积，称为不可约多项式。一次多项式不可约；不可约性依赖系数域，例如 $x^2+1$ 在实数域不可约，在复数域可约。
+
+\noindent\textbf{定理5.} 若 $p$ 不可约且 $p\mid fg$，则 $p\mid f$ 或 $p\mid g$。
+若 $p\nmid f$，不可约性给出 $(p,f)=1$，由定理4得 $p\mid g$。归纳可推广到任意有限个因式。
+
+\noindent\textbf{因式分解及唯一性定理.}
+每个非常数多项式都能分解成不可约因式的乘积，除排列次序与非零常数倍外唯一。
+\begin{proof}
+存在性：对次数归纳。若本身不可约即完成，否则分解成两个次数较低的非零因式，并分别应用归纳假设。
+唯一性：若有两个不可约因式乘积分解，则第一个分解的任一因式必整除第二个分解的某个因式。因两者不可约，必相差非零常数倍。消去该因式后归纳。
+\end{proof}
+故非零多项式的标准分解式为
+\[
+f=c\prod_{i=1}^s p_i^{r_i},
+\]
+其中 $c$ 为首项系数，$p_i$ 是互不相同的首一不可约多项式，$r_i\ge1$。非零常数取空积。非零多项式的整除等价于各不可约因式指数逐项不超过；最大公因式取共同指数的较小值，最小公倍式取较大值。因式分解定理不直接提供普遍的计算分解算法。
+
+\section{重因式}
+\noindent\textbf{定义9.} 对非零 $f$，若 $p$ 不可约、$p^k\mid f$ 且 $p^{k+1}\nmid f$，则 $p$ 为 $f$ 的 $k$ 重因式。$k=1$ 时为单因式。
+
+形式微商定义为
+\[
+f'=\sum_{i=1}^n i a_i x^{i-1},\qquad f=\sum_{i=0}^n a_ix^i.
+\]
+常数的微商为零。直接比较系数可得线性律及 $(fg)'=f'g+fg'$；连续求微商记为 $f^{(k)}$。
+
+\noindent\textbf{定理6.} 在数域 $P$ 上，若 $p$ 为 $f$ 的 $k$ 重不可约因式，则 $p$ 在 $f'$ 中的指数为 $k-1$。
+\begin{proof}
+写 $f=p^kq$，$p\nmid q$，则
+$f'=p^{k-1}(kp'q+pq')$。由于 $P$ 的特征为零，$kp'\ne0$，并且 $\deg p'<\deg p$，故 $p\nmid kp'$。由定理5知括号内不被 $p$ 整除。
+\end{proof}
+推论：$p$ 整除 $f,f',\ldots,f^{(k-1)}$，不整除 $f^{(k)}$；$p$ 为重因式当且仅当它同时整除 $f,f'$。非零 $f$ 无重因式当且仅当 $(f,f')=1$。
+若 $f=c\prod p_i^{r_i}$，则
+\[
+(f,f')=\prod_i p_i^{r_i-1},\qquad
+\frac{f}{(f,f')}=c\prod_i p_i.
+\]
+故利用辗转相除法即可除去重复因式而无需预先进行不可约分解。
+
+\section{多项式函数}
+将 $\alpha\in P$ 代入形式多项式 $f$ 得数值 $f(\alpha)$。由此确定的函数称为多项式函数。对不同系数域须区分形式多项式与其函数；本书讨论数域，均为无限域。
+
+\noindent\textbf{定理7（余数定理）.}
+$f$ 除以 $x-\alpha$ 的余式等于 $f(\alpha)$。由带余除法写
+$f=(x-\alpha)q+r$，$r$ 为常数，代入即得。
+所以 $\alpha$ 为根当且仅当 $(x-\alpha)\mid f$。若 $x-\alpha$ 为 $k$ 重因式，称 $\alpha$ 为 $k$ 重根。
+
+\noindent\textbf{定理8.}
+非零 $n$ 次多项式在 $P$ 中至多有 $n$ 个根（按重数计）。因为不同根对应的首一线性因式互素，其各自幂的乘积整除 $f$，次数之和不超过 $n$。
+
+\noindent\textbf{定理9.}
+若次数不超过 $n$ 的 $f,g$ 在 $n+1$ 个互异点取值相同，则 $f=g$。否则 $f-g$ 是次数至多 $n$ 的非零多项式，却有至少 $n+1$ 个根。由此，数域上的形式多项式与多项式函数一一对应。
+
+\section{复系数与实系数多项式的因式分解}
+代数基本定理：每个非常数复系数多项式至少有一个复根。本书在此引用，不证明。结合定理7及归纳，任何 $n$ 次复系数多项式均可写成
+\[
+f(x)=a_n\prod_{i=1}^n(x-\alpha_i),
+\]
+根按重数列出，次序外唯一。
+实系数多项式满足 $f(\overline z)=\overline{f(z)}$；非实根与其共轭成对，重数相同（也可逐阶考察微商）。共轭根 $\alpha=a+bi,\overline\alpha=a-bi$ 给出实二次因式
+\[
+(x-\alpha)(x-\overline\alpha)=x^2-2ax+a^2+b^2,\quad b\ne0.
+\]
+其判别式为 $-4b^2<0$，故实数域上不可约。因此实系数多项式唯一分解为实一次因式及无实根的实二次因式的乘积（忽略常数分配及次序）。复根存在性不等于给出求根公式。
+
+\section{有理系数多项式}
+非零整系数多项式的全部系数的最大公因数为 $1$ 时，称为本原多项式。
+将非零有理系数多项式通分并提出系数公因数，可唯一（除符号外）写为有理常数乘本原多项式。例如
+\[
+\frac23x^4-2x^2-\frac25x
+=\frac2{15}(5x^4-15x^2-3x).
+\]
+唯一性：若两个本原整系数多项式相差既约有理倍数 $a/b$，则 $b$ 整除其中一个的全部系数，$a$ 整除另一个的全部系数，故 $|a|=|b|=1$。
+
+\noindent\textbf{定理10（Gauss引理）.}
+两个本原多项式的乘积仍为本原多项式。
+\begin{proof}
+若某素数 $p$ 整除乘积全部系数，在 $\mathbb F_p[x]$ 中两因子均非零而乘积为零，矛盾。
+\end{proof}
+\noindent\textbf{定理11.}
+非零整系数多项式在有理数域可分解为两个正次数因子，当且仅当它在整数系数范围可如此分解。
+\begin{proof}
+写有理因子为 $rg_0,sh_0$，其中 $g_0,h_0$ 本原。因 $g_0h_0$ 本原且 $rs g_0h_0$ 系数为整数，$rs$ 为整数。于是得到整系数分解 $(rs g_0)h_0$；反向显然。
+\end{proof}
+同理，若本原整系数 $g$ 在 $\mathbb Q[x]$ 中整除整系数 $f$，其商为整系数多项式。
+
+\noindent\textbf{定理12（有理根判别）.}
+若 $a_nx^n+\cdots+a_0$（$a_n\ne0$，均为整数）有既约有理根 $r/s$，$s>0$，则 $r\mid a_0,s\mid a_n$。零根可先除去 $x$ 的幂。对非零根，将方程乘 $s^n$，分别模 $r,s$ 考察常数项及首项，并利用互素性即得。
+\par\noindent\textbf{例1.} $2x^4-x^3+2x-3$ 的候选有理根为 $\pm1,\pm3,\pm1/2,\pm3/2$，代入仅 $1$ 为根。
+\par\noindent\textbf{例2.} $x^3-5x+1$ 的候选有理根仅 $\pm1$，均不满足。三次式可约必有一次因式，故它在 $\mathbb Q[x]$ 不可约。
+
+\noindent\textbf{定理13（Eisenstein判别法）.}
+若整系数 $f=a_nx^n+\cdots+a_0$ 有素数 $p$ 满足
+\[
+p\nmid a_n,\quad p\mid a_i\ (0\le i<n),\quad p^2\nmid a_0,
+\]
+则 $f$ 在 $\mathbb Q[x]$ 不可约。
+\begin{proof}
+若可约，由定理11设 $f=gh$，$g,h$ 均为正次数整系数多项式。模 $p$ 后首项仍非零，且两因子的积为 $\overline{a_n}x^n$，所以二者模 $p$ 均为正次数单项式。于是 $g(0),h(0)$ 都被 $p$ 整除，与 $p^2\nmid a_0$ 矛盾。
+\end{proof}
+例如 $x^n+2$ 对每个 $n\ge1$ 均在 $\mathbb Q[x]$ 不可约。
+
+\section{多元多项式}
+设 $x_1,\ldots,x_n$ 为形式符号，$P$ 上的单项式是 $a x_1^{k_1}\cdots x_n^{k_n}$，其中 $a\in P$、$k_i\ge0$ 为整数。相同指数数组的项合并。有限单项式之和为多元多项式；按系数相等定义相等，按同类项及分配律定义运算。
+\par\noindent\textbf{定义10.} 全部此类多项式构成环 $P[x_1,\ldots,x_n]$。
+非零单项式的次数为 $\sum k_i$，非零多项式的次数为其各项次数的最大值。
+
+字典序：对于不同的指数数组 $\alpha,\beta$，若第一个不同的分量满足 $\alpha_i>\beta_i$，则 $\alpha>\beta$。例如 $(3,0,0)>(2,5,1)$。该顺序对加上同一数组保持不变，并且若 $\alpha\ge\alpha',\beta\ge\beta'$ 且至少一个严格，则 $\alpha+\beta>\alpha'+\beta'$。
+按降字典序的首个非零项称首项；首项不一定具有最大总次数。
+
+\noindent\textbf{定理14.} 非零多元多项式的乘积首项等于两个因子的首项乘积。
+\begin{proof}
+设首项指数为 $\alpha,\beta$。除首项与首项相乘外，任一项相乘的指数严格小于 $\alpha+\beta$，故该项系数不发生抵消，且等于两首项系数之积。
+\end{proof}
+所以非零多项式的乘积不为零，消去律成立；首项乘积公式推广到有限个因子。
+
+若多项式所有非零项的总次数均为 $m$，称为 $m$ 次齐次多项式。任一非零多项式唯一表示为各次齐次成分之和 $f=\sum_{i=0}^m f_i$，其中 $f_m\ne0$。若 $g=\sum_{j=0}^l g_j$，则乘积的最高齐次成分为 $f_mg_l\ne0$，所以 $\deg(fg)=\deg f+\deg g$。
+代入 $x_i=c_i\in P$ 得多元多项式函数；由一元根数定理对变量个数归纳可知，若在 $P^n$ 上恒为零，则形式多项式为零。
+
+\section{对称多项式}
+设 $x_1,\ldots,x_n$ 是首一方程 $t^n+a_1t^{n-1}+\cdots+a_n=0$ 的根，按重数计。展开 $\prod_{i=1}^n(t-x_i)$ 得
+\[
+a_k=(-1)^k\sigma_k,\qquad
+\sigma_k=\sum_{1\le i_1<\cdots<i_k\le n}x_{i_1}\cdots x_{i_k}.
+\]
+$\sigma_1,\ldots,\sigma_n$ 称为初等对称多项式。
+
+\noindent\textbf{定义11.} 若多项式在任意两个变量交换下保持不变，称为对称多项式。因任意排列可分解为对换，故对所有变量排列不变；对称多项式的和、积以及多项式组合仍对称。
+
+\noindent\textbf{定理15（对称多项式基本定理）.}
+任一 $n$ 元对称多项式 $f$ 可唯一表示成 $\varphi(\sigma_1,\ldots,\sigma_n)$，其中 $\varphi\in P[y_1,\ldots,y_n]$。
+\begin{proof}
+非零对称多项式的字典序首项 $a x_1^{k_1}\cdots x_n^{k_n}$ 必有 $k_1\ge\cdots\ge k_n\ge0$，否则交换某两个变量可产生更大的非零项。由定理14，
+\[
+a\sigma_1^{k_1-k_2}\sigma_2^{k_2-k_3}\cdots
+\sigma_{n-1}^{k_{n-1}-k_n}\sigma_n^{k_n}
+\]
+有同样首项，且总次数为 $\sum k_i$。相减后得到首项严格下降的对称多项式，且总次数不超过原 $f$ 的次数。因有界总次数的单项式有限，消去过程终止，得到存在性。
+唯一性：不同的 $\sigma_1^{b_1}\cdots\sigma_n^{b_n}$ 的首项指数
+$(b_1+\cdots+b_n,b_2+\cdots+b_n,\ldots,b_n)$ 不同，故任一非零线性组合的最大首项不能抵消。
+\end{proof}
+例：逐次消去三元三次幂和的首项得
+\[
+x_1^3+x_2^3+x_3^3=\sigma_1^3-3\sigma_1\sigma_2+3\sigma_3.
+\]
+差积平方 $D=\prod_{i<j}(x_i-x_j)^2$ 对称，故能用首一多项式的系数表示。$D=0$ 当且仅当有重根。二次式与三次式的判别式分别为
+\begin{align*}
+D_2&=a_1^2-4a_2,\\
+D_3&=a_1^2a_2^2-4a_2^3-4a_1^3a_3-27a_3^2+18a_1a_2a_3.
+\end{align*}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+\noindent 下列保留原题编号；$f,g$ 表示题中给定多项式，未另指定时沿用本章数域约定。原稿无法确定之处明确标记，不猜补。
+\begin{enumerate}
+\item 求 $f$ 除以 $g$ 的商及余式：
+\begin{enumerate}
+\item $f=x^3-3x^2-x-1,\ g=3x^2-2x+1$；
+\item $f=x^4-2x+5,\ g=x^2-x+2$。
+\end{enumerate}
+\item 求 $m,p,q$ 的条件：
+\begin{enumerate}
+\item $x^2+mx-1\mid x^3+px+q$；
+\item $x^2+mx+1\mid x^4+px^2+q$。
+\end{enumerate}
+\item 求商与余式：
+\begin{enumerate}
+\item $f=2x^5-5x^3-8x,\ g=x+3$；
+\item $f=x^3-x^2-x,\ g=x+1+2i$。
+\end{enumerate}
+\item 将下列 $f$ 表成 $x-x_0$ 的幂和：
+\begin{enumerate}
+\item $f=x^5,\ x_0=1$；
+\item $f=x^4-2x^2+3,\ x_0=-2$；
+\item $f=x^4+2ix^3-(1+i)x^2-3x+7+i,\ x_0=-i$。
+\end{enumerate}
+\item 求最大公因式：
+\begin{enumerate}
+\item $f=x^4+x^3-3x^2-4x-1,\ g=x^3+x^2-x-1$；
+\item $f=x^4-4x^3+1,\ g=x^3-3x^2+1$；
+\item $f=x^4-10x^2+1,\ g=x^4-4\sqrt2x^3+6x^2+4\sqrt2x+1$。
+\end{enumerate}
+\item 求 $u,v$ 使 $uf+vg=(f,g)$：
+\begin{enumerate}
+\item $f=x^4+2x^3-x^2-4x-2,\ g=x^4+x^3-x^2-2x-2$；
+\item $f=4x^4-2x^3-16x^2+5x+9,\ g=2x^3-x^2-5x+4$；
+\item $f=x^4+x^3-4x^2+4x+1,\ g=x^2-x-1$。
+\end{enumerate}
+\item 设 $f=x^3+(1+t)x^2+2x+2u,\ g=x^3+tx+u$ 的最大公因式是二次式，求 $t,u$。
+\item 证明：若 $d\mid f,d\mid g$ 且 $d=uf+vg$，则 $d$ 是最大公因式。
+\item 若 $h$ 首一，证明 $(fh,gh)=(f,g)h$。
+\item 若 $f,g$ 不全为零，证明 $(f/(f,g),g/(f,g))=1$。
+\item 若 $f,g$ 不全为零且 $uf+vg=(f,g)$，证明 $(u,v)=1$。
+\item 证明：若 $(f,g)=(f,h)=1$，则 $(f,gh)=1$。
+\item 若 $(f_i,g_j)=1$ 对所有 $1\le i\le m,1\le j\le n$ 成立，证明 $(\prod_i f_i,\prod_j g_j)=1$。
+\item 若 $(f,g)=1$，证明 $(fg,f+g)=1$。
+\item 求 $x^3+2x^2+2x+1$ 与 $x^4+x^3+2x^2+x+1$ 的公共根。
+\item 判别是否有重因式：
+\begin{enumerate}
+\item $x^5-5x^4+7x^3-2x^2+4x-8$；
+\item $x^4+4x^2-4x-3$。
+\end{enumerate}
+\item 求 $t$ 使 $x^3-3x^2+tx-1$ 有重根。
+\item 求 $x^3+px+q$ 有重根的条件（在复数范围考察根）。
+\item 若 $(x-1)^2\mid Ax^4+Bx^2+1$，求 $A,B$。
+\item 证明 $\sum_{j=0}^n x^j/j!$ 没有重根。
+\item 若 $a$ 为 $f''$ 的 $k$ 重根（$k\ge1$），证明 $a$ 为
+\[
+g(x)=\frac{x-a}{2}[f'(x)+f'(a)]-f(x)+f(a)
+\]
+的 $k+3$ 重根。
+\item 证明：$x_0$ 是 $f$ 的 $k$ 重根当且仅当
+$f(x_0)=f'(x_0)=\cdots=f^{(k-1)}(x_0)=0$ 且 $f^{(k)}(x_0)\ne0$。
+\item 举反例说明 $f'$ 有 $m$ 重根不必推出该点为 $f$ 的 $m+1$ 重根。
+\item \textbf{原题待核。} OCR 的条件与结论均为 $(x^n-1)\mid f(x^n)$，显然重复。不能由现有 MD 确定哪一处指数误识。
+\item 若 $x^2+x+1\mid f_1(x^3)+xf_2(x^3)$，证明 $(x-1)\mid f_1(x)$ 且 $(x-1)\mid f_2(x)$。
+\item 求 $x^n-1$（$n\ge1$）在复数域及实数域上的不可约分解。
+\item 求有理根：
+\begin{enumerate}
+\item $x^3-6x^2+15x-14$；
+\item $4x^4-7x^2-5x-1$；
+\item $x^5+x^4-6x^3-14x^2-11x-3$。
+\end{enumerate}
+\item 判断在 $\mathbb Q[x]$ 中是否可约：
+\begin{enumerate}
+\item $x^2+1$；
+\item $x^4-8x^3+12x^2+2$（OCR 末尾夹杂残片，按可辨主体记录）；
+\item $x^6+x^3+1$；
+\item $x^p+px+1$，$p$ 为奇素数；
+\item $x^4+4kx+1$，$k\in\mathbb Z$。
+\end{enumerate}
+\item 用初等对称多项式表示：
+\begin{enumerate}
+\item $\sum_{i\ne j}x_i^2x_j$（三个变量）；
+\item $(x_1+x_2)(x_1+x_3)(x_2+x_3)$；
+\item $(x_1-x_2)^2(x_1-x_3)^2(x_2-x_3)^2$；
+\item $\sum_{1\le i<j\le4}x_i^2x_j^2$；
+\item $(x_1x_2+x_3)(x_2x_3+x_1)(x_3x_1+x_2)$；
+\item $(x_1+x_2+x_1x_2)(x_2+x_3+x_2x_3)(x_1+x_3+x_1x_3)$。
+\end{enumerate}
+\item 用初等对称多项式表示以下 $n$ 元对称和（对变量排列所得的互异单项式各求和一次，变量个数足够）：
+$\sum x_1^4,\ \sum x_1^2x_2x_3,\ \sum x_1^2x_2^2,\ \sum x_1^2x_2^2x_3x_4$。
+\item 设 $\alpha_1,\alpha_2,\alpha_3$ 是 $5x^3-6x^2+7x-8=0$ 的三个根，计算
+$\prod_{i<j}(\alpha_i^2+\alpha_i\alpha_j+\alpha_j^2)$。
+\item 证明：$x^3+a_1x^2+a_2x+a_3=0$ 的三个复根可排为等差数列，当且仅当 $2a_1^3-9a_1a_2+27a_3=0$。
+\end{enumerate}
+
+\section*{补充题}
+\addcontentsline{toc}{section}{补充题}
+\begin{enumerate}
+\item 若 $f_1=af+bg,g_1=cf+dg$ 且 $ad-bc\ne0$，证明 $(f,g)=(f_1,g_1)$。
+\item 若 $F=f/(f,g),G=g/(f,g)$ 都为正次数，证明可取 $uf+vg=(f,g)$ 且 $u=0$ 或 $\deg u<\deg G$，$v=0$ 或 $\deg v<\deg F$。
+\item 若 $(f,g)=1$，证明 $(f(x^m),g(x^m))=1$，$m\ge1$。
+\item 证明多项式组最大公因式的存在、递推公式及 Bézout 线性组合公式。
+\item 由最小公倍式的定义证明，首一 $f,g$ 满足 $[f,g]=fg/(f,g)$。
+\item 证明定理5的逆：正次数 $p$ 若满足 $p\mid fg$ 总推出 $p\mid f$ 或 $p\mid g$，则不可约。
+\item 证明：首一正次数 $f$ 为不可约多项式的幂，当且仅当对任意 $g$，有 $(f,g)=1$ 或存在 $m\ge1$ 使 $f\mid g^m$。
+\item 证明：首一正次数 $f$ 为不可约多项式的幂，当且仅当 $f\mid gh$ 总推出 $f\mid g$ 或存在 $m\ge1$ 使 $f\mid h^m$。
+\item 证明：$x^n+ax^{n-m}+b$ 不可能有非零的三重或更高重数的根（按三项式通常条件取 $n>m\ge1$）。
+\item 若非零多项式 $f(x)\mid f(x^n)$，证明其复根只能为零或单位根（须补 $n\ge2$；$n=1$ 时命题不成立）。
+\item 若非常数 $f$ 满足 $f'\mid f$，证明在复数域 $f$ 有一个 $\deg f$ 重根。
+\item 设 $a_i$ 互异，$F(x)=\prod_{i=1}^n(x-a_i)$。证明
+\[
+\sum_{i=1}^n\frac{F(x)}{(x-a_i)F'(a_i)}=1,
+\]
+并证明 $f$ 除以 $F$ 的余式为
+$\sum_i f(a_i)F(x)/((x-a_i)F'(a_i))$。
+\item 用 Lagrange 插值公式 $L(x)=\sum_i b_iF(x)/((x-a_i)F'(a_i))$ 求：
+\begin{enumerate}
+\item 次数小于4且 $f(2)=3,f(3)=-1,f(4)=0,f(5)=2$ 的多项式；
+\item 在 $0,\pi/2,\pi$ 处与 $\sin x$ 取值相同的二次多项式；
+\item 满足 $f(0)=1,f(1)=2,f(2)=5,f(3)=10$ 的最低次数多项式。
+\end{enumerate}
+\item \textbf{OCR 存疑。} 原文只可辨 $f(0)$ 与 $f(\pm)$ 均为奇数，要求证明整系数 $f$ 无整数根。若第二个自变量为 $1$ 或 $-1$，命题成立：任意整数模2同余于0或1，故 $f(k)$ 恒奇。原书自变量仍待核。
+\item 设 $x_1,\ldots,x_n$ 为首一方程 $x^n+a_1x^{n-1}+\cdots+a_n=0$ 的根。证明 $x_2,\ldots,x_n$ 的任意对称多项式可用 $x_1,a_1,\ldots,a_{n-1}$ 表示（系数沿用原系数域）。
+\item 记 $f(x)=\prod_i(x-x_i)$，$s_k=\sum_i x_i^k$，$s_0=n$。证明
+\[
+x^{k+1}f'(x)=\left(\sum_{j=0}^k s_jx^{k-j}\right)f(x)+g(x),
+\]
+其中 $g=0$ 或 $\deg g<n$。进而证明 Newton 恒等式
+\[
+s_k+\sum_{j=1}^{k-1}(-1)^j\sigma_j s_{k-j}+(-1)^kk\sigma_k=0
+\quad(1\le k\le n),
+\]
+以及 $s_k+\sum_{j=1}^n(-1)^j\sigma_js_{k-j}=0$（$k>n$）。
+\item 用 Newton 恒等式以初等对称多项式表示 $s_2,\ldots,s_6$。
+\item 对六次方程，若 $s_1=s_3=0$，证明 $s_7/7=(s_5/5)(s_2/2)$。
+\item 求一个 $n$ 次方程，使 $s_1=\cdots=s_{n-1}=0$。
+\item 求一个 $n$ 次方程，使 $s_2=\cdots=s_n=0$。
+\end{enumerate}
+
+\noindent\textbf{校订说明.} 第一章习题第24题与补充题第14题需原书影印页确认；习题第28题第(2)小题的末尾残片也需回查。补充题第10、11题补足指数与非常数条件；其余题目保留题意，未声称全部题目均已完成独立解答。
+% 下一断点：1-200 分卷第2519行，第二章 行列式。
+
 \end{document}
