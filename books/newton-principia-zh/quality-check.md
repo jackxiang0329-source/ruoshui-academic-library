@@ -9,4 +9,4 @@
 | 视觉质检 | 第441、443页原图已作扫描对照，整书排版视觉终校待做 |
 | 复编 | 从入库目录双轮 XeLaTeX 复编成功，分别生成 424 页和 426 页，最终 PDF 为 A4，字体均已嵌入 |
 
-[未决数学疑点](qa_round50/第50轮数学疑点.md) · [局部数值核验](qa_round50/第50轮局部独立数值核验.json)
+[未决数学疑点](qa_round50/math_open_issues.md) · [局部数值核验](qa_round50/independent_numeric_checks.json)
