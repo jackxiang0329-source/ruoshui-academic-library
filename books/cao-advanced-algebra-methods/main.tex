@@ -31,16 +31,18 @@
 % 第10轮：PDF第152--163页（印刷第145--156页），第12讲5例9题、第13讲13例14题。
 % 第10轮SymPy实际核验181项断言通过：例13.2八个矩阵特征多项式及非数量矩阵检查16项；例13.4穷举90个四阶零一矩阵；Fitting分解2项；习题13.12分块消元及半正定性2项；例13.8矩形乘积特征多项式5项；习题13.14对1至11阶整数分拆共66项。ElegantBook类未检出，正式编译未验收。
 % 第11轮：PDF第164--171页（印刷第157--164页），第14讲11例18题。
-% 下一轮从PDF第172页（印刷第165页）第15讲开始。
+% 第11轮续：PDF第172--179页（印刷第165--172页），第15讲13例13题及注15.1--15.3。
+% 第11轮实际SymPy精确核验71项通过：第14讲49项（矩阵导子30、符号选择4、伴随及边框行列式与反对称性12、Hermite插值3）；第15讲22项（注15.2构造3、复矩阵实化行列式4、平移矩阵逆8、Hilbert矩阵顺序主子式7组）。
+% 下一轮从PDF第180页（印刷第173页）第16讲开始。
 % 第3轮独立SymPy复算：习题2.3、2.4四个子题、2.11、2.13、2.16、2.22、2.30；复查第一讲1.18、1.22两小题、1.23、1.24、1.25、例1.16的7组矩阵结果。
 % 本轮精确复算13组：例2.5、2.8、2.15、2.16、2.18、2.19、2.21、2.26、2.27、2.32、2.33、2.34、2.37；全部通过。
-% 进度：印刷第1--164页；第165--247页共83页待处理。
+% 进度：印刷第1--172页；第173--247页共75页待处理。
 % 参考文献目录标为印刷第248页，上传件末页为247页，不补造。
 \begin{document}
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题采用精确矩阵运算抽查；第1讲28道习题的独立解析已整理；第2讲39个例题与38道习题、第3讲18个例题、八种构造方法与28道习题、第4讲6个例题与7道习题、第5讲26个例题与48道习题、第6讲2例4题、第7讲3例3题、第8讲21例24题、第9讲10例7题及第10讲28例19题、第11讲21例24题、第12讲5例9题、第13讲13例14题、第14讲11例18题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
+依据科学出版社2011年版扫描件，按原讲次、例题编号及印刷页码编排。本文为精简的数学学习整理与独立推导，并非逐字转录。数值例题采用精确矩阵运算抽查；第1讲28道习题的独立解析已整理；第2讲39个例题与38道习题、第3讲18个例题、八种构造方法与28道习题、第4讲6个例题与7道习题、第5讲26个例题与48道习题、第6讲2例4题、第7讲3例3题、第8讲21例24题、第9讲10例7题及第10讲28例19题、第11讲21例24题、第12讲5例9题、第13讲13例14题、第14讲11例18题、第15讲13例13题已整理；其余讲次与习题、原书答案与提示、逐式终审及正式 ElegantBook 编译和版面验收尚未完成。
 
 \chapter{矩阵的初等变换方法}
 \section{基础知识（印刷第1--6页）}
@@ -4578,5 +4580,201 @@ $\operatorname{tr}(AB)=\operatorname{tr}A+t v^TAv$ 在 $t$ 足够大时为负，
 \]
 所求条件等价于 $f\equiv r_a\pmod{(t-a)^3}$、$f\equiv r_b\pmod{(t-b)^3}$。两模多项式互素，由多项式中国剩余定理（习题5.16）存在且唯一的次数小于6的代表元满足两个同余条件；所有解在该代表元上加 $(t-a)^3(t-b)^3h(t)$ 即得。这是 Hermite 插值的两节点三重条件情形。
 
-% 续录断点：PDF第172页（印刷第165页），第15讲。
+
+\chapter{运用基底的方法}
+基底是线性无关的生成集。在线性空间中，每个向量均由基底中的有限个向量唯一线性表示；有限维空间的任意两组基所含向量个数相同，此数为维数。线性映射由一组基的像唯一确定，选取适当基可以将空间、映射及双线性型的问题转化为矩阵问题。对于无限维多项式空间，$1,t,t^2,\ldots$ 与 $1,t+1,(t+1)^2,\ldots$ 都是基，表示仍只含有限项。原书引用文献[13]，上传件没有参考文献页，暂不补造具体出处。
+
+\section{选取基底解决子空间问题（印刷第165--167页）}
+\paragraph{例15.1}
+给定 $A\in F^{n\times n}$，证明 $V=\{f(A):f\in F[t]\}$ 是线性空间，并求维数。
+设 $m_A$ 的次数为 $d$。由最小多项式定义，$I,A,\ldots,A^{d-1}$ 线性无关。对任意 $f$ 作带余除法 $f=m_Aq+r$，其中 $\deg r<d$ 或 $r=0$，则 $f(A)=r(A)$。因此
+\[
+ V=\Span(I,A,\ldots,A^{d-1}),\qquad \dim V=d.
+\]
+这同时说明 $V$ 对加法与数乘封闭。原书带余除法式中商与被除式同用 $g$，此处区分记号。
+
+\paragraph{例15.2}
+设 $\sigma$ 为有限维欧氏空间的正交变换，$W$ 为 $\sigma$ 不变子空间。证明 $W^\perp$ 也是 $\sigma$ 不变子空间，且二者均为 $\sigma^{-1}$ 不变子空间。
+取 $W$ 的标准正交基并扩充为全空间的标准正交基。由于 $\sigma$ 可逆且保持内积，$W$ 的基的像仍为 $W$ 的标准正交基；其余基向量的像与这些像正交，故构成 $W^\perp$ 的标准正交基。因此 $\sigma(W)=W,\sigma(W^\perp)=W^\perp$，施加逆映射即得 $\sigma^{-1}$ 的相应不变性。
+
+\paragraph{例15.3}
+设 $\sigma:V\to V'$ 线性，$\dim V<\infty$。证明存在子空间 $W\subseteq V,W'\subseteq V'$，使 $V=\ker\sigma\oplus W$ 且 $W\cong W'$。
+取 $\ker\sigma$ 的基 $\alpha_1,\ldots,\alpha_r$ 并扩充为 $V$ 的基 $\alpha_1,\ldots,\alpha_n$。令 $W=\Span(\alpha_{r+1},\ldots,\alpha_n)$，则 $V=\ker\sigma\oplus W$。
+$\sigma|_W$ 的核为零，且其像为 $\operatorname{im}\sigma$（核中的分量不影响像），故取 $W'=\operatorname{im}\sigma$ 即可。空基约定覆盖零映射及单射两端情况。
+
+\paragraph{例15.4}
+若 $n$ 阶矩阵 $A$ 在基域 $F$ 有 $n$ 个不同特征值 $\lambda_1,\ldots,\lambda_n$，证明 $A$ 恰有 $2^n$ 个不变子空间。
+取相应特征基 $v_1,\ldots,v_n$。对每个 $i$ 构造多项式
+\[
+ p_i(t)=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}.
+\]
+则 $p_i(A)$ 是沿其余特征方向到 $Fv_i$ 的投影。若 $W$ 为 $A$ 不变子空间，则它也是每个 $p_i(A)$ 的不变子空间。对 $w=\sum_i c_iv_i\in W$，有 $p_i(A)w=c_iv_i\in W$，故 $c_i\ne0$ 时 $v_i\in W$。所以每个 $W$ 都是某个特征基子集的生成空间；反过来任意这样的生成空间均不变，不同子集产生不同空间。子集共有 $2^n$ 个。
+\textbf{校勘：} 原书末段仅写非空子集，却给出 $2^n$；应包括空子集对应的零子空间，非零不变子空间才有 $2^n-1$ 个。
+
+\section{由基底线性表出待定向量（印刷第167--168页）}
+\paragraph{例15.5}
+给定实方阵 $A=(a_{ij})$，证明在 $n$ 维欧氏空间中可取向量 $u_j,v_i$，使 $a_{ij}=(v_i,u_j)$。
+选取标准正交基 $u_1,\ldots,u_n$，令 $v_i=\sum_j a_{ij}u_j$，则 $(v_i,u_j)=a_{ij}$，即得构造。若不预先指定 $u_j$，所求向量组一般不唯一。
+
+\paragraph{例15.6}
+设 $f$ 为有限维欧氏空间 $V$ 上的双线性函数。证明存在唯一线性变换 $\sigma$ 使 $f(\alpha,\beta)=(\alpha,\sigma\beta)$。
+取标准正交基 $e_1,\ldots,e_n$。定义
+\[
+ \sigma(\beta)=\sum_{i=1}^n f(e_i,\beta)e_i.
+\]
+由 $f$ 关于第二变量的线性性知 $\sigma$ 线性。将 $\alpha$ 按此基展开，即有 $(\alpha,\sigma\beta)=f(\alpha,\beta)$。
+若另一变换满足同样等式，则对每个 $\beta$，两像的差与所有 $\alpha$ 正交，因此为零，故唯一。此变换在所选基下的矩阵为 $(f(e_i,e_j))$。
+
+\paragraph{例15.7}
+设 $f$ 为 $n$ 维空间上的对称双线性型，$K$ 为真子空间，$\xi\notin K$。证明存在非零 $\eta\in K+\Span(\xi)$，使 $f(\eta,\alpha)=0$ 对每个 $\alpha\in K$ 成立。
+\textbf{证法一：} 设 $e_1,\ldots,e_r$ 是 $K$ 的基。从 $r+1$ 维空间 $K+\Span(\xi)$ 到 $F^r$ 定义线性映射
+$L(\eta)=(f(\eta,e_1),\ldots,f(\eta,e_r))^T$。其秩至多为 $r$，所以核维数至少为1；取其中非零向量即可。此证法甚至不需要对称性。
+\textbf{证法二（原书正交基思路）：} 若 $f$ 在 $K$ 上退化，则取非零根空间向量。否则取 $K$ 上关于 $f$ 的正交基 $e_i$，且各 $f(e_i,e_i)\ne0$，令
+\[
+ \eta=\xi-\sum_{i=1}^r\frac{f(\xi,e_i)}{f(e_i,e_i)}e_i.
+\]
+则 $f(\eta,e_j)=0$ 对每个 $j$ 成立，且 $\xi\notin K$ 保证 $\eta\ne0$。
+
+\section{通过基底进行转化（印刷第168--169页）}
+\paragraph{例15.8}
+将复 $n$ 维空间 $V$ 看作实 $2n$ 维空间 $V_{\mathbb R}$，复线性变换 $\sigma$ 相应成为实线性变换 $\sigma_0$。证明
+$\det_{\mathbb R}\sigma_0=|\det_{\mathbb C}\sigma|^2$。
+取复基 $u_1,\ldots,u_n$。每个复坐标唯一分解为实部与虚部，故 $u_1,\ldots,u_n,iu_1,\ldots,iu_n$ 为实基。若 $\sigma$ 在复基下的矩阵为 $A=B+iC$，$B,C$ 实，则其在上述实基下的矩阵为
+\[
+ M=\begin{pmatrix}B&-C\\C&B\end{pmatrix}.
+\]
+在复数域内作块行变换 $R_1\leftarrow R_1+iR_2$，再作块列变换 $C_2\leftarrow C_2-iC_1$，得到
+$\begin{pmatrix}B+iC&0\\C&B-iC\end{pmatrix}$。这些变换不改变行列式，故
+\[
+ \det M=\det(B+iC)\det(B-iC)
+ =\det A\,\overline{\det A}=|\det A|^2.
+\]
+
+\paragraph{例15.9}
+$n$ 维空间的线性变换有 $n+1$ 个特征向量，任取 $n$ 个均线性无关。证明该变换为数乘变换。
+设这些向量对应的特征值为 $\lambda_i$。删除第 $j$ 个向量后，其余构成特征基，故该基下矩阵的迹为 $\sum_i\lambda_i-\lambda_j$。对任意 $j,k$，迹的不变性推出 $\lambda_j=\lambda_k$。因此一组特征基上的矩阵为 $\lambda I$，即所求数乘变换。
+
+\paragraph{注15.1}
+例15.7也可通过基的扩充转化为分块合同问题。若 $f|_K$ 非退化，在 $K$ 的基和 $\xi$ 下，度量矩阵形为
+$\begin{pmatrix}A_1&b\\b^T&c\end{pmatrix}$，$A_1$ 可逆。取坐标列 $(-A_1^{-1}b,1)^T$，它表示非零向量，且与前 $r$ 个基向量关于 $f$ 正交。若 $f|_K$ 退化则直接取其非零根向量。
+
+\paragraph{例15.10}
+设 $\Delta_n(x)$ 为原书给出的 $(n+1)$ 阶上三角阵，用从0开始的指标记为
+\[
+ (\Delta_n(x))_{ij}=
+ \begin{cases}\binom ji x^{j-i},&0\le i\le j\le n,\\0,&i>j.\end{cases}
+\]
+求其逆矩阵。
+在次数不超过 $n$ 的多项式空间中，二项式定理给出
+\[
+ (1,t+x,\ldots,(t+x)^n)=(1,t,\ldots,t^n)\Delta_n(x).
+\]
+将 $t+x$ 记为新变量，逆向平移为减去 $x$，于是
+$\Delta_n(x)^{-1}=\Delta_n(-x)$。这也给出逐项公式：逆矩阵第 $(i,j)$ 元为 $\binom ji(-x)^{j-i}$（$i\le j$），下三角部分为零。更一般有 $\Delta_n(x)\Delta_n(y)=\Delta_n(x+y)$。
+
+\section{由基的像确定线性映射（印刷第169--171页）}
+\paragraph{例15.11}
+固定 $a\in F$，求线性函数 $\sigma:F[t]\to F$，使
+$\sigma(fg)=f(a)\sigma(g)+g(a)\sigma(f)$。
+取 $f=g=1$ 得 $\sigma(1)=0$。令 $b=\sigma(t)$，由乘积规则归纳得
+$\sigma(t^k)=ka^{k-1}b$（$k\ge1$，$k=1$ 单独理解为 $b$）。于是对任意多项式按单项式基线性延拓，得到
+\[
+ \boxed{\sigma(f)=b f'(a),\qquad b\in F}.
+\]
+反向由形式导数的乘积法则验证。这里 $a$ 是预先固定的参数；若要求同一 $\sigma$ 对所有 $a$ 同时成立，则取 $f=g=t$，$\sigma(t^2)=2a\sigma(t)$ 对所有 $a$ 成立，迫使 $b=0$，故只有零映射。
+
+\paragraph{例15.12}
+设 $V_1,V_2\subseteq V$，$\dim V_1+\dim V_2=\dim V=n$，证明存在 $\sigma$ 使 $\operatorname{im}\sigma=V_1,\ker\sigma=V_2$。
+取 $V_2$ 的基 $e_1,\ldots,e_r$，扩充为 $V$ 的基；取 $V_1$ 的基 $u_1,\ldots,u_{n-r}$。定义 $\sigma(e_i)=0$（$i\le r$），$\sigma(e_{r+j})=u_j$，再作线性延拓。像空间显然为 $V_1$；由 $u_j$ 的独立性知核恰为 $V_2$。不要求 $V_1,V_2$ 直和。
+
+\paragraph{注15.2（矩阵构造实例）}
+原书给定
+\[
+ \begin{aligned}
+ \alpha_1&=(1,2,1,0)^T,&\alpha_2&=(1,-1,4,3)^T,\\
+ \alpha_3&=(3,-2,0,2)^T,&\alpha_4&=(0,1,-2,1)^T.
+ \end{aligned}
+\]
+求 $A$ 使其核为 $\Span(\alpha_1,\alpha_2)$、像为 $\Span(\alpha_3,\alpha_4)$。
+令 $P=(\alpha_1,\alpha_2,e_3,e_4)$，则 $\det P=-3\ne0$。取
+\[
+ A=(0,0,\alpha_3,\alpha_4)P^{-1}
+ =\begin{pmatrix}
+ -9&3&3&0\\4&-1&-2&1\\4&-2&0&-2\\-8&3&2&1
+ \end{pmatrix}.
+\]
+精确相乘验证 $AP=(0,0,\alpha_3,\alpha_4)$ 且 $\rank A=2$，故像、核均恰为指定空间。
+
+\paragraph{例15.13}
+设 $\sigma_1,\sigma_2$ 为 $V$ 上的线性变换，且 $\ker\sigma_1\subseteq\ker\sigma_2$。证明存在 $\sigma$ 使 $\sigma_2=\sigma\sigma_1$。
+在 $\operatorname{im}\sigma_1$ 上定义 $L(\sigma_1x)=\sigma_2x$。若 $\sigma_1x=\sigma_1y$，则 $x-y\in\ker\sigma_1\subseteq\ker\sigma_2$，故定义与代表元无关。$L$ 线性。取 $\operatorname{im}\sigma_1$ 的一组基并扩充为 $V$ 的基，在补充的基向量上任意指定像，即得到延拓 $\sigma$，满足所求等式。
+若两核相等，则 $L:\operatorname{im}\sigma_1\to\operatorname{im}\sigma_2$ 为同构。将两个像空间的基分别扩充为 $V$ 的基，再令 $\sigma$ 将对应基向量逐个对应，便得到可逆的 $\sigma$（原书注15.3）。矩阵形式即习题8.16、8.17。
+
+\section{习题15（印刷第171--172页）}
+\paragraph{习题15.1}
+设 $\lambda\ne0$ 是 $AB,BA$ 的公共特征根，证明两乘积属于 $\lambda$ 的特征空间维数相同。
+\textbf{解：} 令 $W_\lambda=\ker(AB-\lambda I)$、$V_\lambda=\ker(BA-\lambda I)$。对 $w\in W_\lambda$，有 $BA(Bw)=B(ABw)=\lambda Bw$，故 $B$ 将 $W_\lambda$ 映入 $V_\lambda$；且若 $Bw=0$，则 $\lambda w=ABw=0$，故单射。同理 $A$ 将 $V_\lambda$ 单射映入 $W_\lambda$。更明确地，两限制 $B$ 与 $\lambda^{-1}A$ 互为逆映射，所以两空间同构，维数相同。此法适用于 $A,B$ 为互换尺寸的矩形矩阵。
+
+\paragraph{习题15.2}
+设 $W$ 为数域上有限维空间 $V$ 的非零真子空间，证明存在无穷多个 $S$ 使 $V=W\oplus S$。
+\textbf{解：} 取一个补空间 $S_0$，以及非零线性映射 $L:S_0\to W$（二者均非零）。对每个 $t\in F$ 令
+$S_t=\{x+tLx:x\in S_0\}$。此空间与 $W$ 的交为零，且维数为 $\dim S_0$，故为补空间。若 $t\ne u$，选 $x$ 使 $Lx\ne0$，由投影到 $S_0$ 的唯一性知 $x+tLx\notin S_u$，故 $S_t\ne S_u$。数域无限，结论成立。若 $W=0$ 或 $W=V$，补空间唯一，原题的非平凡须排除这两种情况。
+
+\paragraph{习题15.3}
+求 $F[x_1,\ldots,x_n]$ 中总次数不超过 $m$ 的多项式所成子空间 $W$ 的维数（$m\ge0$）。
+\textbf{解：} 单项式 $x_1^{a_1}\cdots x_n^{a_n}$，其中 $a_i\ge0,\sum_i a_i\le m$，构成基。引入松弛变量 $a_{n+1}=m-\sum_i a_i$，计数化为 $n+1$ 个非负整数之和为 $m$ 的解数。因此
+\[
+ \dim W=\binom{n+m}{n}=\binom{n+m}{m}.
+\]
+
+\paragraph{习题15.4}
+设 $\sigma$ 有互异特征值 $\lambda_1,\ldots,\lambda_s$ 与相应非零特征向量 $\alpha_i$，令 $\alpha=\sum_i\alpha_i$。求 $W=\{f(\sigma)\alpha:f\in F[t]\}$ 的维数。
+\textbf{解：} $f(\sigma)\alpha=\sum_i f(\lambda_i)\alpha_i$，故 $W$ 包含于这些特征向量的张成空间。反向由 Lagrange 插值多项式 $p_i$，使 $p_i(\lambda_j)=\delta_{ij}$，得 $p_i(\sigma)\alpha=\alpha_i\in W$。所以 $W=\Span(\alpha_i)$，因特征值互异，$\dim W=s$。
+
+\paragraph{习题15.5}
+设 $V=\{f\in\mathbb R[t]_{\le n-1}: f(1)=0\}$，证明它是子空间并求维数。
+\textbf{解：} 评价映射 $L:f\mapsto f(1)$ 为线性泛函，且 $L(1)=1$，当 $n\ge1$ 时秩为1。故 $V=\ker L$ 是子空间，$\dim V=n-1$。若 $n\ge2$，还可取 $(t-1),(t-1)t,\ldots,(t-1)t^{n-2}$ 为基；$n=1$ 时为零空间。
+
+\paragraph{习题15.6}
+设实二次型 $\varphi$ 定义在 $n$ 维实空间 $V=V_1\oplus V_2$ 上，且在 $V_1$ 上正定、在 $V_2$ 上负定。证明其符号差为 $\dim V_1-\dim V_2$。
+\textbf{解：} 设惯性指数为 $p,q$。在合同标准形中，若某正定子空间维数大于 $p$，则其与由负、零坐标生成的 $n-p$ 维空间有非零交，矛盾。因此 $\dim V_1\le p$；同理 $\dim V_2\le q$。又
+$n=\dim V_1+\dim V_2\le p+q\le n$，故两者分别相等，零惯性指数为0，符号差即为所求。
+
+\paragraph{习题15.7}
+将例15.7中的双线性函数改为反对称双线性函数，证明相同结论（两种方法）。
+\textbf{解：} 第一种：照例15.7的线性映射证明，$r+1$ 个未知量至多受 $r$ 个齐次线性约束，必有非零解。
+第二种：若限制在 $K$ 上退化，取非零根向量。否则在 $K$ 的任一基下的度量矩阵 $A$ 可逆，扩充 $\xi$ 后的度量矩阵为
+$\begin{pmatrix}A&b\\-b^T&0\end{pmatrix}$。
+取 $\eta$ 的坐标为 $(-A^{-1}b,1)^T$，则矩阵乘该列的前 $r$ 个分量为零，表示 $f(e_i,\eta)=0$；由反对称性得 $f(\eta,e_i)=0$。末坐标为1，故 $\eta\ne0$。不将反对称双线性型的零对角元用作除数。
+
+\paragraph{习题15.8}
+设 $\alpha_1,\ldots,\alpha_n$ 为欧氏空间 $V$ 的基，$c_1,\ldots,c_n$ 为实数。证明存在唯一 $\alpha$ 使 $(\alpha,\alpha_j)=c_j$。
+\textbf{解：} 写 $\alpha=\sum_i x_i\alpha_i$，则条件为 Gram 矩阵 $G=((\alpha_i,\alpha_j))$ 所对应的方程 $Gx=c$（$G$ 对称）。对非零列 $x$，$x^TGx=\|\sum_i x_i\alpha_i\|^2>0$，故 $G$ 正定可逆，$x=G^{-1}c$ 唯一。
+
+\paragraph{习题15.9}
+证明原书所给 $(n+1)$ 阶 Hilbert 矩阵 $A=(1/(i+j+1))_{0\le i,j\le n}$ 实对称正定。
+\textbf{解：} 其对称性显然。对任意非零列 $c=(c_0,\ldots,c_n)^T$，
+\[
+ c^TAc=\int_0^1\left(\sum_{i=0}^n c_it^i\right)^2\,dt>0.
+\]
+因为非零多项式不可能在区间上恒零，连续性保证其平方积分严格为正。也可视作函数内积空间中单项式基的 Gram 矩阵。
+
+\paragraph{习题15.10}
+设 $\operatorname{im}\sigma_1\subseteq\operatorname{im}\sigma_2$，证明存在 $\sigma$ 使 $\sigma_1=\sigma_2\sigma$；像相等时可取 $\sigma$ 可逆。
+\textbf{解：} 对 $V$ 的一组基 $e_i$，逐一选 $u_i$ 满足 $\sigma_2u_i=\sigma_1e_i$，定义 $\sigma e_i=u_i$ 并线性延拓即可。
+若两像相等，取像的一组基 $w_1,\ldots,w_r$，分别选取 $\sigma_1,\sigma_2$ 下的原像 $v_i,u_i$。每一组原像与对应核的一组基合并成 $V$ 的基（通过作用映射验证独立性）。两核维数同为 $n-r$，定义 $\sigma$ 将 $v_i$ 对应到 $u_i$，并将第一组核基对应到第二组核基。如此 $\sigma$ 可逆且满足所求等式。
+
+\paragraph{习题15.11}
+在 $\operatorname{Hom}(V,V)$ 中令 $C_\sigma=\{\tau:\sigma\tau=\tau\sigma\}$，求线性变换 $\varphi$ 使 $\ker\varphi=C_\sigma$。
+\textbf{解：} 取 $\varphi(\tau)=\sigma\tau-\tau\sigma$，由复合的双线性性知 $\varphi$ 为线性变换，且 $\varphi(\tau)=0$ 恰等价于 $\sigma\tau=\tau\sigma$，故核正是 $C_\sigma$。
+
+\paragraph{习题15.12}
+设 $V=V_1\oplus V_2$。证明线性变换 $\sigma$ 可逆当且仅当 $V=\sigma(V_1)\oplus\sigma(V_2)$。
+\textbf{解：} 若可逆，映射直和分解即得后式；两个像的交为零由单射性保证。反之，后式给出 $\operatorname{im}\sigma=V$，故有限维同空间上的满射为可逆。实际上此处只要求两个像的和等于 $V$，直和条件是自动成立的。
+
+\paragraph{习题15.13}
+设 $\sigma:V\to V$ 线性，证明存在两组基 $\alpha_1,\ldots,\alpha_n$ 与 $\beta_1,\ldots,\beta_n$，使对 $\xi=\sum_i k_i\alpha_i$ 有 $\sigma\xi=\sum_{i=1}^r k_i\beta_i$。
+\textbf{解：} 令 $r=\rank\sigma$。取核的一组基置于 $\alpha_{r+1},\ldots,\alpha_n$，并用 $\alpha_1,\ldots,\alpha_r$ 扩充为全空间的基。由例15.3，$\sigma\alpha_1,\ldots,\sigma\alpha_r$ 是像空间的基，令 $\beta_i=\sigma\alpha_i$（$i\le r$），再扩充为 $V$ 的基。按线性性即得公式。此时 $r$ 唯一等于秩，矩阵形式是等价标准形 $J_r$。
+
+% 续录断点：PDF第180页（印刷第173页），第16讲。
 \end{document}
