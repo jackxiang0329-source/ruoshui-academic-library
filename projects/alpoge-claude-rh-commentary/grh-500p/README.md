@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.327，2026-11-27）
+## 自然语言精简主链（v0.328，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -85,6 +85,8 @@ v0.325：固定 Lean 基线读取公理检查脚本、Comparator 白名单、Cha
 v0.326：固定 Lean 基线核对 LongGap、CupProductBound、HodgeExpansion、CrystallineDuality、RealPlaceSymbols 五个源文件的相关证明体；展开两次配对的指数条件、切点传播、四组安全性的差分比较及 near-one 局部常值，补足 Cartier 对偶、相反 Tate 扭曲、最大正交乘积与整除消去。主链6086行、228319字符，较v0.325增加117行、4176字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 973814bcafbf42ca99a7ec3e324f9dd52cfa36b2；台账提交 fa5dafa3daa6888cc26043d0b8b6a1c61826f3c3。首项period格子、逐字母安全性见证、晶体秩公式、正交最大性与余限制供给仍待独立验收；完整Lean依赖、内核独立重放和当前XeLaTeX编译未完成，不宣称GRH已证明。
 
 v0.327：固定 Lean 基线核对 HodgeExpansion、CokernelKillers、HodgeTateProjectors、RealPlaceSymbols、BlochKato 五个源文件的相关证明体；展开 Hodge 基泛函分解、配对饱和性、晶体余限制的有限左陪集求和、最大正交子群返回和有限群整除，并给出晶体 cocycle 秩的传统条件式计算及清分母。主链6215行、233110字符，较v0.326增加129行、4791字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 d4fa52d5bcafc2a69f9880a4ca11d284aa2b994b；台账提交 641632ba9c422e917345dacefb0e789c2bd525d8。实际frame theorem、Fontaine基本正合列、Hodge类型泛函、Kummer非退化性、局部不变量及投影公式和晶体秩有限生成仍待独立验收；未独立比对文献原文、重放Lean或编译XeLaTeX，不宣称GRH已证明。
+
+v0.328：固定 Lean 基线核对 BdR、FrameTheorem、PeriodMatrixFrame、AmaxStructure、RealPlaceSymbols 的相关证明体，另读取 PeriodMatrixBasis 并定位 CrystallinePeriodMatrix 与 ThetaKernel。区分 Fontaine period 环满射及上同调正合列，核查显式见证结构；展开 Frame 矩阵夹逼，复查对称跳跃窗口矩阵高度2h与格子损失h的区别；补足平凡模Kummer计数与非退化归约、有限有理秩推出整cocycle有限生成的有限评价单射证明。主链6338行、237819字符，较v0.327增加123行、4709字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 377dd2871d43089d03508f85688b46b1d2928f63、b27d35c957bed7b42ebda56bc0bdc5a76a749010；台账提交 7888c96f8f118e3a8a40b59f609b3624642e8486。period矩阵构造、逐层除性、radius_lemma、Fontaine近似及环比较、有限有理秩前件、循环类局部不变量及一般模逐级化简仍待独立验收；未运行Lean或XeLaTeX、不宣称GRH已证明。
 
 ## 构建与交付
 
