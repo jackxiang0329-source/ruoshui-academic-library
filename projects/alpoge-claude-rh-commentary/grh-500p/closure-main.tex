@@ -2680,210 +2680,92 @@ $\Phi(p_z)\ge c_z$。不要求原 $F$ 连续或可积。
 此函数的 adelic 拉回、水平外整性、单向量公式与局部质量预算
 见第\ref{core:siegel-packet}节；保留共同水平不变性和积分收敛前件。
 
-\subsection{相干块从有理正则元到有限陪集}\label{core:coherent-cosets} % 原v0.286
-核对 \texttt{New/Filling/GlobalToLocal.lean} 的
-\texttt{termPosition\_floorGroup\_spec} 和
-\texttt{exists\_hasSum\_cosetAmplitude}。
-记 $P=GT_\varrho$，$z$ 为末 frame 向量，
-$c,c'$ 为列水平双陪集代表。
-对 $\sigma\in P$，令
-$L_{c,c'}(\sigma)=\mathrm{termPosition}(c,c',\sigma)$，
-$\omega$ 为 $\sigma z$ 的 $X_0$ 坐标，
-$t=h(z,\sigma z)$。
-源的实际坐标式为
+\subsection{相干块、有理正则元与有限陪集}\label{core:coherent-cosets} % 原v0.286
+源 \texttt{GlobalToLocal.termPosition\_floorGroup\_spec}。
+$P=GT_\varrho$、末 frame 向量 $z$、列水平代表 $c,c'$。
+对 $\sigma\in P$，令 $L_{c,c'}(\sigma)=\mathrm{termPosition}(c,c',\sigma)$、
+$\omega=(\sigma z)_{X_0}$、$t=h(z,\sigma z)$，则源给
 \[
  L_{c,c'}(\sigma)\in P,\quad
  \mathrm{orbitPoint}_{\rm top}(L_{c,c'}(\sigma)^{-1})
  =\mathrm{tailVector}(\bar\pi,t,c^{-1}\omega),\quad
- N\bar\omega^T\omega=t\bar t-N^2 .
+ N\bar\omega^T\omega=t\bar t-N^2.
 \]
-最后一式由 $\sigma$ 保持酉型的 $z,z$ 项；
-第一、二式须经格子基的运输，不能省略
-$\bar\pi$ 或把 $\omega$ 当作有限处坐标。
-源同时给
-$L_{c,c'}(w_p\sigma)=w_{\phi(p)}L_{c,c'}(\sigma)$，
-$\phi$ 是有限 adele 的对角嵌入。
-因此局部 Weyl 参数与全局 Weyl 参数一致。
+末式来自酉型不变，前两式须运输格子基；有限 adele 对角嵌入 $\phi$
+给 $L_{c,c'}(w_p\sigma)=w_{\phi(p)}L_{c,c'}(\sigma)$。
+固定块的 $\sigma,t$，源 big-cell 分解、唯一性及 link 等价给非零项
+$\gamma=uw_{p,t}\sigma v^{-1}$ 的单射参数化。
+绝对可和性允许重编号及按 $p$ 分组；
+扩大有限处集时每个固定项最终在外整，用原绝对和支配取极限。
+不要求所有无穷参数同时在同一有限处集上整。
 
-在每个非零相干 link 块中，源
-\texttt{exists\_big\_cell\_decomp}
-与 \texttt{big\_cell\_unique}
-提供唯一的参数化
-$\gamma=u w_{p,t}\sigma v^{-1}$
-（固定该块的 $\sigma,t$）。
-由 link 对两侧 $U$ 作用不变以及实际
-\texttt{link\_big\_cell\_eq\_iff}，
-该参数化恰覆盖该 link 的非零正则项。
-原绝对可和的 amplitude 沿此单射重编号，
-得按 Weyl 参数 $p$ 的分组和；
-内层对 $u,v$ 的绝对可和性由同一绝对和
-控制。因此有限处集增大、水平外整条件
-最终成立时，可逐项用原绝对和作支配函数
-而取极限。这里不假设所有 $p,u,v$ 能在
-同一个有限处集上同时达到最终整条件；
-源 \texttt{eventually\_isIntegralOff}
-只给固定元素的最终性质。
-
-在 \texttt{FiniteSystem.sum\_blocks\_le\_topKernel}
-中，固定共同 $t$ 的有限块 $i$，其数据
-$(c_i,c'_i,\bar k_i,\sigma_i)$ 互异。
-将它们按 $(c_i,\omega_i)$ 分组。
-组内令 $l_i=L_{c_i,c'_i}(\sigma_i)_T^{-1}$；
-上式保证同一组的 $l_i^{-1}z$ 相同。
-固定中间群 $Z$，有限右陪集记为
-$C=K_g\backslash Z$。
-因 $(k_i)_T\in Z$，对每个 $a\in C$
-有唯一 $A_i(a)\in C$ 满足
-\[
- (k_i)_T^{-1}a_{\rm rep}A_i(a)_{\rm rep}^{-1}\in K_g .
-\]
-这就是 \texttt{IntermediateGroup.exists\_coset}
-的消费。$A_i$ 为有限陪集的置换，因为
-$K_g$ 在 $K$ 中正规。
-对包指标 $(i,a)$ 取相关向量的坐标
-$(a,A_i(a))$，不是独立选取两套陪集。
-
-现检验源的包不重计数条件。
-若同组 $(i,a),(j,b)$ 满足
-$l_i l_j^{-1}\in K_g$ 且
-$(a,A_i(a))=(b,A_j(b))$，
-则 $a=b$，并从上述陪集等式相除得
-$(k_i)_T,(k_j)_T$ 模 $K_g$ 相同
-（使用 $K$ 正规化 $K_g$）。
-源 \texttt{reduction\_eq\_iff} 在 $g^{-1}$
-水平外整的前件下给 $\bar k_i=\bar k_j$。
-同组的 $c_i=c_j,\omega_i=\omega_j$，
-共同 $t$ 又给 $\sigma_i,\sigma_j$ 在
-末轨道点相同；同在 $P$ 中，
-源 \texttt{inv\_mul\_mem\_of\_orbitPoint\_eq}
-及 \texttt{unitriGroup\_inf\_floorGroup\_last}
-给 $\sigma_i^{-1}\sigma_j$ 属于最后层的
-相应幺幂群。
-另一方面 $l_i l_j^{-1}\in K_g$ 与两个
-$L$ 的水平外整性合并，经
-\texttt{mem\_principalLevel\_iff}
-及 termPosition 的乘法公式，给
-$L_{c'_i,c'_j}(\sigma_i^{-1}\sigma_j)$
-在全局 principalLevel 内。
+固定 $t$ 的有限块数据 $(c_i,c_i',\bar k_i,\sigma_i)$ 互异，
+按 $(c_i,\omega_i)$ 分组。令 $l_i=L_{c_i,c_i'}(\sigma_i)_T^{-1}$，
+同组 $l_i^{-1}z$ 相同。$C=K_g\backslash Z$，
+$(k_i)_T\in Z$，由 $K_g$ 正规，
+$A_i:C\to C$ 为唯一满足
+$(k_i)_T^{-1}a_{\rm rep}A_i(a)_{\rm rep}^{-1}\in K_g$ 的置换。
+包坐标 $(a,A_i(a))$ 不能独立取两套陪集。
+若同组 $(i,a),(j,b)$ 满足 $l_i l_j^{-1}\in K_g$ 且包坐标相同，
+则 $a=b$ 且 $(k_i)_T,(k_j)_T$ 模 $K_g$ 同；
+源 \texttt{reduction\_eq\_iff} 在 $g^{-1}$ 水平外整下给 $\bar k_i=\bar k_j$。
+共同 $c,\omega,t$ 及源轨道点稳定子公式使 $\sigma_i^{-1}\sigma_j$
+在最后层幺幂群；由 $l_i l_j^{-1}\in K_g$ 与水平外整性、
+principalLevel 识别及 termPosition 乘法公式，
+$L_{c_i',c_j'}(\sigma_i^{-1}\sigma_j)$ 在全局 principalLevel。
 源 \texttt{eq\_and\_mem\_classUnip\_of\_besselS}
-于是给 $c'_i=c'_j$，且
-$\sigma_i^{-1}\sigma_j$ 属于
-$\mathrm{classUnip}(c'_i)\subset U$。
-又该元仍在 $P$，而源
-\texttt{eq\_one\_of\_mem\_floorGroup\_inf}
-给 $P\cap U=\{1\}$，故 $\sigma_i=\sigma_j$。
-四元组的单射性给 $i=j$。
-因此上述包坐标满足
-\texttt{eventually\_sum\_packets\_le\_energy}
-的精确不重计数条件。
-这里实际消费了全局类代表唯一性及
-principalLevel 识别，不把它们替换为
-普通局部陪集唯一性。
+给 $c'_i=c'_j$ 且差元在 $\mathrm{classUnip}(c'_i)\subset U$。
+$P\cap U=\{1\}$，故 $\sigma_i=\sigma_j$，四元组单射给 $i=j$。
+这为 \texttt{eventually\_sum\_packets\_le\_energy} 的不重计数前件；
+仍消费全局类代表唯一性而非仅局部陪集唯一性。
 
-\subsection{相关积分与全局 amplitude 的共同系数}\label{core:amplitude-coeff} % 原v0.264--v0.286
-核对 \texttt{GlobalToLocal.correlation\_smul\_eq\_cosetAmplitude} 与
+\subsection{相关积分、共同 Gram 与 amplitude}\label{core:amplitude-coeff} % 原v0.264--v0.286
+源 \texttt{GlobalToLocal.correlation\_smul\_eq\_cosetAmplitude}、
 \texttt{FiniteSystem.sum\_blocks\_le\_topKernel}。
-固定非零末值 $t\in E^\times$ 且每个无限处 $|t|_v^2>N^2$；
-要求 $(c_i,c_i',\mathrm{reduction}(n_i),\gamma_i)$ 单射、
-$\gamma_i\in GT_\varrho$、同一水平 $Z$，且原项与 Weyl 移动项均在 $T$ 外整。
+固定 $t\in E^\times$ 且各无限处 $|t|_v^2>N^2$，
+块四元组 $(c_i,c_i',\mathrm{reduction}(n_i),\gamma_i)$ 单射、
+$\gamma_i\in GT_\varrho$、同一水平 $Z$、原项及 Weyl 移动项均在 $T$ 外整。
 源结论对所有充分小的含0紧开 $L$ 成立。
-记 $\gamma=w_p\sigma$，
-$q=\phi(p)$，$l=L_{c,c'}(\sigma)_T^{-1}$，
-$B_\infty(\gamma)=\mathrm{besselCorrelation}
-(\mathrm{ratToInf}\gamma)$。
-在第\ref{core:coherent-cosets}节选定的 $(a,A_i(a))$ 上，
-源的真实等式为
+记 $\gamma=w_p\sigma,q=\phi(p),l=L_{c,c'}(\sigma)_T^{-1}$、
+$B_\infty(\gamma)=\mathrm{besselCorrelation}(\mathrm{ratToInf}\gamma)$。
+在上述共同包坐标上，源向量等式为
 \[
- \mathcal J_q(l)_{a,A_i(a)} B_\infty(\gamma)
- =\mathrm{headDensity}(q,1)\,M(K_g)\,
-     \mathrm{cosetAmplitude}_T(c,\bar k,c',\gamma).
+ \mathcal J_q(l)_{a,A_i(a)}B_\infty(\gamma)
+ =\mathrm{headDensity}(q,1)M(K_g)
+   \mathrm{cosetAmplitude}_T(c,\bar k,c',\gamma).
 \]
-左侧是复标量乘无限处向量，右侧相同向量空间。
-不能直接用两个核的范数乘积代替这个等式。
-源构造对 $U$ 的非负截止函数
-$B_c(x,u,y)=1_{\{L_{c,c}(u)x\in K_{\rm pr}\}}
-\mathrm{classCutoff}_c(u_\infty y)$。
-若有限相位非零，则
-$\sum_{u\in U(E)}B_c(x,u,y)=1$：
-先由相位支持选局部 $U$ 元，
-再用 \texttt{exists\_rat\_approx\_unipotentChar\_eq}
-获得有理近似元，最后经类幺幂群陪集换元
-调用 \texttt{tsum\_classCutoff\_eq\_one}。
-若 $B_c$ 非零，则源
-\texttt{unipotentChar\_eq\_of\_mem\_principalLevel}
-给
-$\chi_g(x_T)=\mathrm{unipotentChar}(u_f)^{-1}$。
-故在对两侧有理 $u,v$ 重新编号时，
-Bessel kernel 的两个相位因子与两个
-截止函数给出的有限相位恰好配对；
-当有限相位为零，相应项全部为零。
-这说明为什么和式按两个 partition of unity
-恢复原有限/无限相关函数。
-交换双重和与积分必须使用
-\texttt{amplitudeAbs\_lt\_top\_and\_cut\_le}
-及 \texttt{big\_cell\_unique} 的单射界；
-局部积分中的主同余陪集测度恰为 $M(K_g)$，
-因而出现上式的一个该因子，而非平方。
-有理近似、类截止函数的实际构造和
-绝对可积性仍须独立验收；
-本稿已明确源相位、群陪集与常数之间的接口。
+证明机制：非负截止
+$B_c(x,u,y)=1_{\{L_{c,c}(u)x\in K_{\rm pr}\}}\mathrm{classCutoff}_c(u_\infty y)$；
+有限相位非零时，经相位支持、有理幺幂近似及类截止陪集换元，
+$\sum_{u\in U(E)} B_c=1$。
+非零截止给 $\chi_g(x_T)=\mathrm{unipotentChar}(u_f)^{-1}$；
+两侧 $u,v$ 重编号恰抵消有限相位，零相位项皆零。
+交换和与积分用 \texttt{amplitudeAbs\_lt\_top\_and\_cut\_le}、
+big-cell 单射及绝对可积性；主同余陪集体积为一个 $M(K_g)$。
+不可用范数乘积代替向量等式。
 
-取共同 Gram 矩阵
-$R_{pq}=\langle\rho_p B_\infty(\gamma_p),
-\rho_q B_\infty(\gamma_q)\rangle$，
-其中
+取 $G_t=\prod_v(|t|_v^2-N^2)^{k-1}>0$，
 $\rho_p\mathrm{headDensity}(q_p,1)=r_0\sqrt{G_t}$，
-$G_t=\prod_v(|t|_v^2-N^2)^{k-1}$。
-则对每个包坐标的二次型，
-按源的内积约定展开恰为
+$R_{pq}=\langle\rho_p B_\infty(\gamma_p),\rho_q B_\infty(\gamma_q)\rangle$。
+同组共同 Gram 来自无限处 band limits 及乘积分解，不仅来自正型性。
+$v_p=\mathcal J_{q_p}(l_i)_{a,A_i(a)}$，向量等式给
+$v^*Rv=G_t M(K_g)^2 y_i$，
+$y_i=r_0^2\|\sum_p\mathrm{cosetAmplitude}_{T,i,p}\|^2$。
+不重计数及每块 $|C|$ 个包给指定轨道邻域及 $H\cap K_g$ 轨道的能量下界
+$G_t M_H(K_g)M(K_g)^2|C|\sum_{i\ {\rm in\ group}}y_i$。
+同一个正常数 $D_0$ 满足
+$\mathfrak m_Z\le M_H(K_g)M(K_g)^2|C|D_0$（reducedImage 计数、体积及 $\nu$ 尺度），
+$\mathrm{packetConst}=D_0|\mathrm{Classes}|\mathrm{siegelConst}$；
+不可任意放大 $D_0$。
+故在第\ref{core:siegel-packet}节取组权 $G_t\mathfrak m_Z\sum_i y_i/D_0$，
+用第\ref{core:top-positive}节的共同正型积分
+$Q=\sum_{p,q}R_{pq}\mathrm{topKernel}_L(q_p,q_q)$，
+消去正有限因子得
 \[
- v^*Rv
- =G_tM(K_g)^2r_0^2
-     \left\|\sum_p \mathrm{cosetAmplitude}_{T,p}\right\|^2.
+ \sum_i y_i\le(1+b^{-6})\mathrm{packetConst}\frac{\Re Q}{|L|\mathfrak m_Z}.
 \]
-这里 $v_p=\mathcal J_{q_p}(l_i)_{a,A_i(a)}$；
-Gram 矩阵必须对同组全部 $i$ 相同，
-该事实来自无限处 \texttt{band\_limits}
-以及相关积分的乘积分解，而非 Gram 的
-半正定性自动蕴含。
-由于每个 $i$ 有 $|C|$ 个包，
-\texttt{eventually\_sum\_packets\_le\_energy}
-在指定轨道点的邻域及 $H\cap K_g$ 轨道上
-给能量下界
-\[
- G_t M_H(K_g) M(K_g)^2 |C|
-       \sum_{i\ {\rm in\ group}} y_i,\quad
- y_i=r_0^2\left\|\sum_p \mathrm{cosetAmplitude}_{T,i,p}
-                                               \right\|^2 .
-\]
-这一计数已经排除重复包；不允许额外
-乘一个任意陪集重数。
-源选同一个正常数 $D_0$，
-$\mathfrak m_Z\le M_H(K_g)M(K_g)^2|C|D_0$，
-$\mathrm{packetConst}
- =D_0\,|\mathrm{Classes}|\,\mathrm{siegelConst}$。
-前一不等式来自 \texttt{card\_reducedImage\_mul}、
-\texttt{card\_reducedImage\_besselS}、
-主同余陪集体积和 $\nu$ 的尺度界；
-本稿不将 $D_0$ 当作任意可放大的常数，
-因为它同时出现在后一个精确等式中。
-故在 Siegel 二次曲面引理中可选每组权
-$G_t\mathfrak m_Z\sum_i y_i/D_0$。
-代入其结论，左侧与右侧均含正因子 $G_t$，
-并由顶层正型积分上界
-$Q=\sum_{pq}R_{pq}\mathrm{topKernel}_L(q_p,q_q)$
-得到
-\[
- \sum_i y_i
- \le (1+b^{-6})\mathrm{packetConst}
-                     \frac{\Re Q}{|L|\mathfrak m_Z}.
-\]
-该步消去的全部因子为正有限；
-未假定 $Q$ 的每一个分项非负，
-只用其共同 Gram 二次型的整体非负性。
-尚待证明的局部轨道邻域供给、实际 $D_0$
-的群测度界以及 Siegel 引理本身，
-仍是足够形式 B 的核心缺口。
+只要求整体 Gram 二次型非负，不要求各核项非负。
+有理近似、类截止、绝对可积、轨道邻域及实际 $D_0$ 测度界仍须独立验收。
 
 \subsection{经典 Siegel--Weil 定理及单向量公式}\label{core:siegel-one} % 原v0.287
 源 \texttt{Lib/SiegelWeil/Formula/SiegelWeilFormula.lean}
