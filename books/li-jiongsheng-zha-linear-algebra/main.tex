@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--7357行；累计7151源行，本轮426源行，下一断点7358（§3.7 矩阵的广义逆）。本轮校订§3.6正文、两道例题及九道习题；此前待核记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--7762行；累计7556源行，本轮405源行，下一断点7763（第四章 线性空间）。本轮校订§3.7正文、四道例题及五道习题；修正广义逆通解维数、Penrose分块指标，章间插图未取得；此前待核记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -2108,5 +2108,84 @@ $\left(\begin{array}{rrr|r}1&1&-3&-1\\2&1&-2&1\\1&1&1&3\\1&2&-3&1\end{array}\rig
 \entry{7} $A$ 为 $n\times(n+1)$ 矩阵。若 $AX=I_n$，由秩上界知 $\operatorname{rank}A=n$；反之若行满秩，由第4题 $\operatorname{rank}(A,I_n)=n$，故存在右逆 $X$。
 \entry{8（求和下标勘误）} 应为 $\sum_{j=1}^{n+1}a_{ij}x_j=0$（$1\le i\le n$）。设 $A$ 行满秩，记 $M_j$ 为删去第 $j$ 列后的 $n$ 阶行列式，令 $v_j=(-1)^{n-j}M_j$。将任一行复制为首行得到有重复行的方阵，沿首行展开得 $\sum_j a_{ij}(-1)^{1+j}M_j=0$；两符号仅差一个公共因子，故 $Av=0$。至少一个 $M_j\ne0$，且核的维数为1，故通解为 $x=tv$。
 \entry{9} 设 $A=PJ_rQ,B=RJ_{n-r}S$ 为固定秩分解。置 $Y=QXR$，则 $AXB=0$ 等价于 $J_rYJ_{n-r}=0$，即 $Y$ 前 $r$ 行、前 $n-r$ 列的交叉块为零，其余元素任意。因此通解为 $X=Q^{-1}YR^{-1}$。
+
+
+\section{矩阵的广义逆}
+\entry{定理3.7.1} 对 $A\in F^{m\times n}$，方程 $AXA=A$ 恒有解。固定 $A=PJ_rQ$，其中 $r=\operatorname{rank}A$，$J_r$ 为 $m\times n$ 秩标准形。令 $Y=QXP$，则原方程等价于 $J_rYJ_r=J_r$，即 $Y$ 的左上 $r$ 阶块为 $I_r$。因此全部解为
+\begin{equation*}
+ X=Q^{-1}\begin{pmatrix}I_r&B\\C&D\end{pmatrix}P^{-1}.\tag{3.7.3}
+\end{equation*}
+三任意块尺寸分别为 $r\times(m-r),(n-r)\times r,(n-r)\times(m-r)$。原稿将 $B$ 的行数写作 $m$，并将 $QXP$ 误写为 $QXB$，均已校正。
+\entry{定义3.7.1} 满足 $AXA=A$ 的 $X$ 称为 $A$ 的广义逆，记为 $A^{-}$，其尺寸为 $n\times m$。一般不唯一；其秩至少为 $r$，且任意 $r\le k\le\min(m,n)$ 均可通过取 $B=C=0,\operatorname{rank}D=k-r$ 实现。对于正尺寸矩阵，广义逆唯一当且仅当 $m=n=r$（由自由块是否为空判定），此时即通常逆矩阵。
+\entry{例3.7.1} 固定任一广义逆 $G=A^{-}$。若 $Ax=\beta$，则 $AG\beta=AGAx=Ax=\beta$；反之若 $AG\beta=\beta$，取 $x=G\beta$ 即得解。故该条件等价于相容性。
+\entry{例3.7.2} 若相容，则通解为
+\[
+ x=G\beta+(I_n-GA)z,\qquad z\in F^n.
+\]
+因为 $A(I_n-GA)=0$，右式均为解；反之对任一解 $x$ 取 $z=x$ 即恢复自身。原稿误写 $I_n-AA^{-}$，不仅乘积尺寸不一致，亦不满足所需消去关系。
+\entry{例3.7.3} 齐次组 $Ax=0$ 的通解为 $x=(I_n-GA)z$，由上例令 $\beta=0$ 得到。该参数形式允许冗余，实际独立参数数为 $n-r$。
+\entry{例3.7.4} 若 $Ax=\beta$ 相容且 $\beta\ne0$，当 $G$ 遍历全部广义逆时，$G\beta$ 遍历全部解。必要方向由例3.7.1。反之，对任一解 $x^0$，记 $Qx^0=\binom{y_1}{y_2}$，$P^{-1}\beta=\binom{y_1}{0}$；因 $\beta\ne0$，$y_1\ne0$。在式(3.7.3)中取 $B=D=0$，选择 $C$ 满足 $Cy_1=y_2$（选 $y_1$ 的非零分量 $c_i$，令第 $i$ 列为 $y_2/c_i$，其他列零），便有 $G\beta=x^0$。这里的广义逆随所求解变化；固定一个广义逆通常只得到一个特解。
+
+\subsection*{Moore--Penrose 广义逆}
+在实数域或复数域（或其中对共轭封闭的数域）上，记 $A^*=\bar A^T$。Penrose 方程组为
+\begin{align}
+ AXA&=A,\tag{P1}\\
+ XAX&=X,\tag{P2}\\
+ (AX)^*&=AX,\tag{P3}\\
+ (XA)^*&=XA.\tag{P4}
+\end{align}
+原稿标签及括号错位，此处统一恢复四式。若在一般不对共轭封闭的复数子域上讨论，应允许解位于含其共轭的扩域。
+\entry{定理3.7.2} 任意实或复矩阵的 Penrose 方程组有唯一解。若 $A=BC$ 为满秩分解（$B$ 列满秩，$C$ 行满秩），则
+\begin{equation*}
+ X=C^*(CC^*)^{-1}(B^*B)^{-1}B^*.\tag{3.7.4}
+\end{equation*}
+证明：$r=0$ 时由(P2)立即得 $X=0$。若 $r>0$，由 $B^*B,CC^*$ 的正定性（非零向量的平方范数严格为正）知二者可逆。令 $L=(B^*B)^{-1}B^*$、$R=C^*(CC^*)^{-1}$，则 $LB=CR=I_r$。取 $X=RL$，有
+$AX=BL,\ XA=RC$，两者均为 Hermite 矩阵；且 $AXA=B(LB)C=A$、$XAX=R(CR)(LB)L=X$，四式成立。
+
+唯一性：若 $X_1,X_2$ 均满足四式，则 $AX_i$ 为 Hermite 幂等矩阵且像空间均为 $\operatorname{im}A$（由 $AX_iA=A$）。同一子空间上的 Hermite 幂等投影唯一：核空间为该子空间的正交补，故其在像及核上的作用分别为恒等与零。于是 $AX_1=AX_2$。同理 $X_iA$ 的核均为 $\ker A$（由 $AX_iA=A$），Hermite 幂等矩阵由核唯一确定，故 $X_1A=X_2A$。因此
+$X_1=X_1AX_1=X_2AX_1=X_2AX_2=X_2$。
+
+也可从原书的分块推导直接得到构造式。写 $A=PJ_rQ$、$X=Q^{-1}\begin{pmatrix}I_r&E\\F&H\end{pmatrix}P^{-1}$。由(P2)得 $H=FE$。置 $U=P^*P,V=QQ^*$，按前 $r$ 行列分块，则(P3)、(P4)分别等价于
+\[
+ \begin{pmatrix}I&0\\E^*&0\end{pmatrix}U
+ =U\begin{pmatrix}I&E\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}I&0\\F&0\end{pmatrix}V
+ =V\begin{pmatrix}I&F^*\\0&0\end{pmatrix}.
+\]
+原式(3.7.6)误将 $F^*$ 写作 $E^*$。比较右上、左下块得 $E=U_{11}^{-1}U_{12}$、$F=V_{21}V_{11}^{-1}$；其中 $U_{11}=B^*B,V_{11}=CC^*$。代入并提取列、行因子，即得到式(3.7.4)，与直接构造一致。
+\entry{定义3.7.2} Penrose 方程组的唯一解记为 $A^+$。若 $A$ 可逆，则 $A^+=A^{-1}$；若 $A=0$，则 $A^+=0$（尺寸互换）。由四式及唯一性直接验证
+\[
+ (A^+)^+=A,\quad (A^*)^+=(A^+)^*,\quad
+ (\lambda A)^+=\lambda^+A^+,
+\]
+其中 $\lambda^+=1/\lambda$（$\lambda\ne0$），$0^+=0$。一般没有逆矩阵的反序乘积律。例如 $A=(1,1),B=(1,0)^T$，有 $(AB)^+=1$ 而 $B^+A^+=1/2$。
+原书简述了 Moore（1935年系统研究）及 Penrose（1955年）的相关工作，以及广义逆在统计和计算数学中的应用；此处保留历史线索，不将未经核查的文献细节作为新引文。
+
+\subsection*{习题 3.7}
+\entry{1} 设 $G=A^{-}$。$AX=B$ 可解当且仅当 $AGB=B$：必要性由 $AGA=A$，充分性取 $X=GB$。有解时全部解为 $X=GB+(I_n-GA)W$，$W$ 任意；代入验证，反之对任一解取 $W=X$。
+\entry{2} 设 $A$ 为 $m\times n$、$B$ 为 $p\times q$、$C$ 为 $m\times q$，固定广义逆 $G=A^{-},H=B^{-}$。$AXB=C$ 可解当且仅当
+$(I_m-AG)C=0,\ C(I_q-HB)=0$。
+必要性由 $AGA=A,BHB=B$；充分性取 $X_0=GCH$，则 $AX_0B=AGCHB=C$。
+令 $E=I_n-GA,F=I_p-BH$。原题通解
+\[
+ X=GCH+EY+ZF+EWF
+\]
+中 $Y,Z,W$ 均为任意 $n\times p$ 矩阵。由 $AE=0,FB=0$ 验证。反之若 $K=X-X_0$ 满足 $AKB=0$，则
+$K=EK+(I_n-E)KF$，因为 $(I_n-E)K(I_p-F)=GAKBH=0$。故仅前两个自由项已足够，第三项冗余，但原题形式仍正确。
+\entry{3} 设 $A\in F^{m\times p},B\in F^{q\times n},C\in F^{m\times n}$。固定 $G=A^{-},H=B^{-}$，记 $E=I_m-AG,F=I_n-HB$。方程 $AX-YB=C$ 可解当且仅当 $ECF=0$。必要性对原式左右乘 $E,F$ 得到。充分性及通解为
+\begin{align*}
+ X&=GC+GZB+(I_p-GA)W,\\
+ Y&=-ECH+Z-EZBH,
+\end{align*}
+其中 $W\in F^{p\times n},Z\in F^{m\times q}$ 任意。原稿第一式中 $I_p-AA^{-}$ 应为 $I_p-A^{-}A$。代入可得 $AX-YB=AGC+ECHB=C-ECF=C$。反之若 $(X,Y)$ 是解，取 $Z=Y,W=X$，第一式恢复 $X$；第二式利用 $EYB=-EC$ 即恢复 $Y$，故无遗漏。
+\entry{4} 对 $M=\begin{pmatrix}A&C\\0&B\end{pmatrix}$，$A$ 为 $m\times k$、$B$ 为 $\ell\times n$。事实上对任意广义逆 $G,H$ 均有
+\[
+ \operatorname{rank}M=\operatorname{rank}A+\operatorname{rank}B+
+ \operatorname{rank}((I_m-AG)C(I_n-HB)).
+\]
+先将右列块减左列块的 $GC$ 倍，再将上行块减下行块的 $(I_m-AG)CH$ 倍，得 $\begin{pmatrix}A&D\\0&B\end{pmatrix}$，其中 $D=(I_m-AG)C(I_n-HB)$，且 $AGD=0,DHB=0$。
+取 $F^m=\operatorname{im}A\oplus\ker(AG)$（$AG$ 为幂等投影），$F^n=\operatorname{im}(HB)\oplus\ker B$（$HB$ 为幂等投影且核为 $\ker B$）。在这些分解及相应定义域、值域基下，$A$ 只在第一值域块贡献秩，$B$ 只在第一定义域块贡献秩，而 $D$ 仅从 $\ker B$ 映入 $\ker(AG)$。三个非零块使用互不相交的行列空间，故总秩为三者之和。原题仅要求存在，现证得更强结论。
+\entry{5} 若 $X=A^+$，对四个 Penrose 等式取共轭转置，得到 $X^*$ 满足矩阵 $A^*$ 的四个方程（前两式转置，后两式交换）。由唯一性得 $(A^*)^+=X^*=(A^+)^*$。
+% 源第7761行附近的章间插图未取得，保留待核记录。
 
 \end{document}
