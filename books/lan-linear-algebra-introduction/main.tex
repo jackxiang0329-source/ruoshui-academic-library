@@ -2707,4 +2707,124 @@ $A^{-1}(AB)A=BA$，故相似。
 若 $B=T^{-1}AT$，则归纳得到 $B^k=T^{-1}A^kT$（$k\ge0$）。对多项式各项作线性组合，得到 $f(B)=T^{-1}f(A)T$。
 % 第九轮断点：MD 801--1000文件6341行，第五章第三节特征值与特征向量。
 
+
+% 第十轮：MD 801--1000文件6341--6912行，第五章第三节及习题三。
+\section{特征值与特征向量}
+\subsection{基本定义}
+设 $\mathcal A$ 为数域 $K$ 上线性空间 $V$ 的线性变换。若存在 $\lambda\in K$ 与非零向量 $\xi\in V$ 使 $\mathcal A\xi=\lambda\xi$，则称 $\lambda$ 为特征值，$\xi$ 为属于 $\lambda$ 的特征向量。必须区别非零特征向量与允许包含零向量的特征子空间
+\[
+ V_\lambda=\{\xi\in V:\mathcal A\xi=\lambda\xi\}
+ =\ker(\mathcal A-\lambda E).
+\]
+它是子空间，因为该等式对线性组合封闭。$V_\lambda\ne0$ 当且仅当 $\lambda$ 为特征值；其中全部非零向量均为属于 $\lambda$ 的特征向量。
+\subsection{特征值与特征向量的计算法}
+设 $\dim V=n$，取基 $\mathcal E=(\varepsilon_1,\ldots,\varepsilon_n)$，令 $A$ 为 $\mathcal A$ 在该基下的矩阵。定义特征多项式
+\[
+ \chi_A(t)=\det(tI-A).
+\]
+若 $\xi=\mathcal E X$，则 $\mathcal A\xi=\lambda\xi$ 等价于 $(\lambda I-A)X=0$。此齐次系统有非零解当且仅当 $\det(\lambda I-A)=0$。因此计算步骤为：
+\begin{enumerate}
+ \item 求变换在所选基下的矩阵 $A$。
+ \item 计算 $\chi_A(t)$，求其属于 $K$ 的各不同根 $\lambda_i$。
+ \item 对每个 $\lambda_i$ 求 $(\lambda_iI-A)X=0$ 的基础解系，再按基 $\mathcal E$ 转成特征子空间的基。
+\end{enumerate}
+原书称特征多项式的全部复根为矩阵的特征根；若只讨论 $K$ 上的线性变换，则特征值必须属于 $K$，这一范围不能混淆。
+\paragraph{例1}
+\[
+ A=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}
+ =2uu'-I,\qquad u=(1,1,1)' .
+\]
+在 $u$ 方向上 $Au=5u$；若 $u'X=0$，则 $AX=-X$。这两个空间维数分别为1、2，合并为整个空间，故
+$\chi_A(t)=(t-5)(t+1)^2$。
+也可把 $tI-A$ 的全部列加至第一列，再沿相应列提取 $t-5$，用行差得到 $(t+1)^2$。
+具体地，$5I-A$ 的解满足 $x_1=x_2=x_3$；$-I-A$ 的解满足 $x_1+x_2+x_3=0$。故
+\[
+ V_5=L(\varepsilon_1+\varepsilon_2+\varepsilon_3),\qquad
+ V_{-1}=L(-\varepsilon_1+\varepsilon_2,-\varepsilon_1+\varepsilon_3).
+\]
+\paragraph{例2}
+在 $K[X]_n$ 中取基 $1,X,X^2/2!,\ldots,X^{n-1}/(n-1)!$。形式微商 $D$ 的矩阵仅上邻对角线为1，故 $\chi_D(t)=t^n$。解 $DX=0$ 得除第一分量外其余分量全零。因此唯一特征值为0，$V_0=L(1)$；这也符合数域特征零下导数为零的多项式均为常数。
+\paragraph{例3}
+实平面旋转 $\theta$ 的矩阵
+\[
+ A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+\]
+有特征多项式 $t^2-2t\cos\theta+1$。当 $\theta\notin\pi\mathbb Z$，判别式 $-4\sin^2\theta<0$，故实数域上没有特征值、特征向量；复数域扩张后才有 $\cos\theta\pm i\sin\theta$。若 $\theta\in\pi\mathbb Z$ 则为数量变换，所有非零向量均为特征向量。
+\subsection{特征多项式的基本性质}
+\paragraph{命题3.1}
+相似矩阵的特征多项式相同。若 $B=T^{-1}AT$，则
+$\det(tI-B)=\det(T^{-1}(tI-A)T)=\det(tI-A)$。
+故线性变换的特征多项式与基无关。
+完全展开中只有主对角项能贡献 $t^n,t^{n-1}$，因为非恒等排列至少移动两个指标，故其余项的次数至多 $n-2$。因此
+\[
+ \chi_A(t)=t^n-\operatorname{Tr}(A)t^{n-1}+\cdots+(-1)^n\det A.
+\]
+$\operatorname{Tr}(A)=\sum_i a_{ii}$ 称为矩阵的迹。若 $\lambda_1,\ldots,\lambda_n$ 为全部复特征根（按代数重数计），比较系数得
+\[
+ \sum_i\lambda_i=\operatorname{Tr}(A),\qquad
+ \prod_i\lambda_i=\det A.
+\]
+\subsection{具有对角形矩阵的线性变换}
+\paragraph{定理1}
+$n$ 维空间中的线性变换可对角化，当且仅当它有 $n$ 个线性无关的特征向量。
+若某基下矩阵为 $\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，则基的第 $j$ 个向量满足 $\mathcal A\eta_j=\lambda_j\eta_j$；反之 $n$ 个无关特征向量构成基，各列仅在对应对角位置有可能非零，故矩阵为对角阵。
+\paragraph{命题3.2}
+分别属于互异特征值的特征向量线性无关。
+设 $\sum_{i=1}^k c_i\xi_i=0$。作用 $\lambda_1 E-\mathcal A$，得
+$\sum_{i=2}^k c_i(\lambda_1-\lambda_i)\xi_i=0$。
+对 $k$ 归纳，由后 $k-1$ 个特征向量无关及各差非零，得 $c_2=\cdots=c_k=0$，再由 $\xi_1\ne0$ 得 $c_1=0$。原MD末项误用 $\lambda_2$，应为相应的 $\lambda_k$。
+推论：若有 $n$ 个不同的 $K$ 内特征值，则可对角化。若特征根存在重根，也可能可对角化，只需特征子空间的维数之和等于 $n$。
+对矩阵 $A$，选取无关特征向量 $X_j$ 作为 $T$ 的列，使 $AX_j=\lambda_j X_j$，则
+$AT=T\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，从而 $T^{-1}AT$ 为该对角阵。必须保证对角元顺序与列向量顺序一致。
+
+\subsection*{习题三}
+\paragraph{1. 多项式作用于特征向量}
+若 $\mathcal A\alpha=\lambda_0\alpha$，归纳得 $\mathcal A^j\alpha=\lambda_0^j\alpha$（$j\ge0$）。对各次幂线性组合，即得 $f(\mathcal A)\alpha=f(\lambda_0)\alpha$。
+\paragraph{2. 可交换变换}
+由 $\mathcal A\mathcal B=\mathcal B\mathcal A$，
+$\mathcal A(\mathcal B\alpha)=\mathcal B(\mathcal A\alpha)=\lambda_0\mathcal B\alpha$，故 $\mathcal B\alpha\in V_{\lambda_0}$。像可能为零，不能直接称为特征向量。
+\paragraph{3. 幂零移位块}
+矩阵仅上邻对角线为1，其特征多项式为 $t^n$。零特征值对应方程为 $x_2=\cdots=x_n=0$，故 $V_0=L(\varepsilon_1)$。
+\paragraph{4. 两个幂零块}
+两个对角块的特征多项式相乘为 $t^n$，零特征空间为两块各自零特征空间的直和，因此 $V_0=L(\varepsilon_1,\varepsilon_{r+1})$（$1\le r<n$）。
+\paragraph{5、6. 七组矩阵的特征值、特征子空间与对角化}
+以下按题给各矩阵顺序列出特征多项式、特征空间的一组坐标基；可对角化时，把所列基向量依序作为 $T$ 的列。由于已精确核对 $AX_j=\lambda_jX_j$，且不同特征空间的基合并无关，故相应 $T^{-1}AT$ 正是列所对应的特征值构成的对角阵。
+\begin{enumerate}
+ \item $A=\begin{pmatrix}3&4\\5&2\end{pmatrix}$。
+ $\chi_A(t)=(t-7)(t+2)$。$V_{-2}$ 的基为 $(-4,5)'$，$V_7$ 的基为 $(1,1)'$。取 $T=\begin{pmatrix}-4&1\\5&1\end{pmatrix}$，$\det T=-9$，对角元为 $-2,7$。
+ \item $A=\begin{pmatrix}0&a\\-a&0\end{pmatrix}$。
+ $\chi_A(t)=t^2+a^2$。若 $a\ne0$，$V_{ia}$ 的基为 $(1,i)'$，$V_{-ia}$ 的基为 $(1,-i)'$。取
+ $T=\begin{pmatrix}1&1\\i&-i\end{pmatrix}$，对角元为 $ia,-ia$；若 $a=0$，则 $A=0$，可取 $T=I$，$V_0$ 为全空间。
+ \item $A=\begin{pmatrix}5&6&-3\\-1&0&1\\1&2&-1\end{pmatrix}$。
+ $\chi_A(t)=(t-2)(t^2-2t-2)$。特征值 $2,1-\sqrt3,1+\sqrt3$ 互异；相应基向量为
+ $(-2,1,0)'$、$(6-3\sqrt3,-2+\sqrt3,1)'$、$(6+3\sqrt3,-2-\sqrt3,1)'$。这三列构成可逆 $T$，其对角元依此顺序排列。
+ \item $A=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$。
+ $\chi_A(t)=(t-1)^2(t+1)$。$V_{-1}$ 的基为 $(-1,0,1)'$，$V_1$ 的基为 $(0,1,0)'$ 与 $(1,0,1)'$。
+ 取 $T=\begin{pmatrix}-1&0&1\\0&1&0\\1&0&1\end{pmatrix}$，$\det T=-2$，对角元为 $-1,1,1$。
+ \item $A=\begin{pmatrix}0&2&1\\-2&0&3\\-1&-3&0\end{pmatrix}$。
+ $\chi_A(t)=t(t^2+14)$。令 $q=i\sqrt{14}$，特征值为 $0,-q,q$，相应基向量为 $(3,-1,2)'$、$(-6+q,2+3q,10)'$、$(-6-q,2-3q,10)'$。取三列组成 $T$ 即可对角化。
+ \item $A=\begin{pmatrix}3&1&0\\-4&-1&0\\4&-8&-2\end{pmatrix}$。
+ $\chi_A(t)=(t-1)^2(t+2)$。$V_{-2}=L((0,0,1)')$，$V_1=L((3,-6,20)')$。后者只有一维，故所有特征子空间维数之和为2，不可对角化。
+ \item $A=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$。
+ $\chi_A(t)=(t-2)^3(t+2)$。$V_{-2}=L((-1,1,1,1)')$，$V_2$ 的基为 $(1,1,0,0)'$、$(1,0,1,0)'$、$(1,0,0,1)'$。取
+ \[
+ T=\begin{pmatrix}-1&1&1&1\\1&1&0&0\\1&0&1&0\\1&0&0&1\end{pmatrix},
+ \qquad T^{-1}AT=\operatorname{diag}(-2,2,2,2).
+ \]
+\end{enumerate}
+MD 中第(5)、(7)项的题号提前出现，第(3)、(4)、(6)项标签亦与公式分行；此处按连续七个矩阵的原出现顺序编号，原印刷小题标签仍待核。
+\paragraph{7. 幂零变换}
+若 $\mathcal A^k=0$，任一特征值 $\lambda$ 满足 $\lambda^k\xi=0$，故 $\lambda=0$。在非零空间中取 $\eta\ne0$，使 $\mathcal A^j\eta=0$ 的最小正整数 $j$ 存在且不超过 $k$；则 $\mathcal A^{j-1}\eta$ 是非零核向量，所以0确为特征值。零空间没有特征值，应排除。
+\paragraph{8. 不同特征值的特征向量之和}
+由命题3.2，$\xi_1,\xi_2$ 无关。若其和为特征向量，设对应 $\mu$，则
+$(\lambda_1-\mu)\xi_1+(\lambda_2-\mu)\xi_2=0$，迫使 $\lambda_1=\mu=\lambda_2$，矛盾。
+\paragraph{9. 所有非零向量均为特征向量}
+任取一个非零向量 $\xi$，设其特征值为 $\lambda$。若另一个非零向量与它相关，则其特征值也是 $\lambda$；若无关，则题8说明二者不可能有不同特征值。因此所有向量均满足 $\mathcal A\alpha=\lambda\alpha$，即 $\mathcal A=\lambda E$。零空间情形结论也成立。
+\paragraph{10. 可逆变换的特征值}
+若 $\lambda=0$，非零特征向量属于核，与可逆矛盾。若 $\mathcal A\xi=\lambda\xi$，作用 $\mathcal A^{-1}$，得 $\mathcal A^{-1}\xi=\lambda^{-1}\xi$。反过来也成立，故两个变换的非零特征值一一互为倒数。
+\paragraph{11. 特征子空间的直和}
+可对角化时取一组特征向量基，按特征值分类。每组张成对应特征子空间：若某向量满足 $\mathcal A\xi=\lambda\xi$，比较该基下坐标，不属于 $\lambda$ 的分量必为零。各组基合并为原完整基，故
+$V=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_s}$。
+% 第十轮断点：MD 801--1000文件6913行，第五章第四节若当标准形。
+
 \end{document}
