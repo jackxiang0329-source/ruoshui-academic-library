@@ -4588,58 +4588,38 @@ $\phi'=\phi\tau^{-h(\phi)}$（整数指数提升）仍为同处 Frobenius、$h(\
 完整 pencil 尚需已有字符、原表示及 unseen-class 的共同邻域条件。
 
 \subsection{释放 tie 的行列式损失} % 原v0.276
-核对 \texttt{IsPencil.length\_le\_of\_drop\_ties}。
-设 $B=O'/\ell^MO'$，$u^{\ell^k}=1$，
-$k+2M\le N$。斜率点
-$y_v=1+t_v(u-1)$（helper 处为 $u$）。
-模 $\ell$ 的 Frobenius 等式给
-$\ell\mid(y_v-1)^{\ell^k}$ 且
-$y_v^{\ell^k}\equiv1\bmod\ell$。
-迭代二项式公式
-$z\equiv1\bmod\ell^j\Rightarrow
-z^\ell\equiv1\bmod\ell^{j+1}$（$j\ge1$）
-得 $y_v^{\ell^{k+M}}\equiv1\bmod\ell^M$。
-因此模 $\ell^M$ 的实际字符阶整除
-$\ell^{k+M}$。
-新处范数 $\equiv1\bmod\ell^N$，
-原表示在其惯性平凡。
-对 cocycle $c$ 的 affine action
-$g:b\mapsto R(g)b+c(g)$，
-该处惯性的线性作用阶整除 $\ell^{k+M}$，
-再乘 $\ell^M$ 杀掉平移，
-故 affine 惯性阶整除 $\ell^{k+2M}$。
-野惯性作用为零：其连续像为素于
-$\ell$ 的群且落于有限 $\ell$ 群。
-局部驯分歧关系给 Frobenius 与 tame
-generator 的 affine 作用可交换。
-比较在0的值，
+源 \texttt{TiltingLemma.IsPencil.length\_le\_of\_drop\_ties}：
+$B=O'/\ell^MO'$，$O'$ 为源允许 DVR，$e:O\to O'$，$u^{\ell^k}=1$，$k+2M\le N$。
+要求原表示模 $\ell^M$ 在 $S_0$ 外惯性平凡，且在指定 $V(i)$ 上平凡。
+斜率点 $y_v=1+t_v(u-1)$，helper 处斜率1（$y_{P_0}=u$）。
+模 $\ell$ 的 Frobenius 等式给 $\ell\mid(y_v-1)^{\ell^k}$、$y_v^{\ell^k}\equiv1\bmod\ell$；
+迭代二项式 $z\equiv1\bmod\ell^j\Rightarrow z^\ell\equiv1\bmod\ell^{j+1}$，
+得 $y_v^{\ell^{k+M}}\equiv1\bmod\ell^M$（$M=0$ 时商模零）。
+因此模 $\ell^M$ 的点字符有效阶整除 $\ell^{k+M}$。
+新增处范数 $\equiv1\bmod\ell^N$；原表示惯性平凡，
+cocycle 的 affine action $g:b\mapsto R(g)b+c(g)$ 的惯性线性阶整除 $\ell^{k+M}$，
+再乘 $\ell^M$ 杀平移，故 affine 惯性阶整除 $\ell^{k+2M}$。
+连续局部常值像有限，野惯性的素于 $\ell$ 阶像在上述有限 $\ell$ 群中平凡；
+不预设 $O'/\ell^MO'$ 有限。
+局部驯分歧关系使 Frobenius 与 tame generator 的 affine 作用可交换，比较在0的值：
 \[
- (R(\phi_v)-1)c(\tau_v)
-       =(R(\tau_v)-1)c(\phi_v).
+ (R(\phi_v)-1)c(\tau_v)=(R(\tau_v)-1)c(\phi_v).
 \]
-$v\ne P_0$ 时
-$R(\phi_v)=u\rho(\phi_v)$，
-$R(\tau_v)=1+t_v(u-1)$；
-$t_v\ne0$ 时源 \texttt{frob\_trivial}
-给 $\rho(\phi_v)=1$ 模 $\ell^M$，
-$t_v=0$ 时右侧本来为0。
-两种情形均有
+$v\ne P_0$ 时 $R(\phi_v)=u\rho(\phi_v)$、$R(\tau_v)=1+t_v(u-1)$；
+$t_v\ne0$ 时源 pencil 条件给 $\rho(\phi_v)=1$ 模 $\ell^M$，$t_v=0$ 时右侧本来零。
+故 $(u\rho(\phi_v)-1)(c(\tau_v)-t_vc(\phi_v))=0$。
+释放 helper 时必须 $u=1$，全部 $y_v=1$，同式成立；
+逆共轭侧用源 \texttt{idOrConjInv}，不擅自把逆共轭改为共轭。
+
+释放集合 $I\subseteq J$，每一侧取 $w_{v,b}$ 使
+$\rho(w_{v,b})\equiv\rho(\mathrm{idOrConjInv}(b,\phi_v))\bmod\ell^M$。
+保持原分歧集与原关系，联合 tie defect 的核为附加 $I$ ties 的模；
+像在各 $u\rho(w_{v,b})-1$ 的模 $\ell^M$ 核内。
+Smith 形式及长度正合性给释放增量上界
 \[
- (u\rho(\phi_v)-1)
-        (c(\tau_v)-t_v c(\phi_v))=0.
+ \sum_{(v,b)\in I\times\{+,-\}}v_{O'}\det(u\,e(\rho(w_{v,b}))-1).
 \]
-释放 helper 时源额外要求 $u=1$，
-全部 $y_v=1$，同样成立。
-逆共轭对按源相同规范处理。
-用 $\rho(w_v)\equiv\rho(\phi_v)$ 替换，
-tie defect 的联合映射以保留 ties
-的模为核，且像在各矩阵
-$u\rho(w_v)-1$ 的模 $\ell^M$ 零空间。
-Smith 形式给释放长度增量
-不超过 $\sum_v v_{O'}\det(u\rho(w_v)-1)$
-（包括两侧；零行列式允许无穷）。
-这里仍消费源局部连续性、驯分歧
-生成元及 inverse-conjugate 约定。
+零行列式允许无穷；不只计一侧。仍消费实际局部 tame-affine 接口及 pencil 规范化。
 
 \subsection{Ribet 正规化算子的共同非零选择} % 原v0.276
 核对 \texttt{DenominatorBound.lean} 中
