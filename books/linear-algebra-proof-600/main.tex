@@ -272,7 +272,7 @@ C_{i\ell}=\sum_{h=1}^{s}A_{ih}B_{h\ell}.
 \end{enumerate}}
 \myproblem{21}{设 $X_{p\times m}$、$Y_{m\times p}$ 为任意矩阵，证明：
 \begin{enumerate}
-\item $\begin{pmatrix}I_m&0\\X&I_p\end{pmatrix}$ 与 $\begin{pmatrix}I_m&Y\\0&I_p\end{pmatrix}$（其中矩阵的维数相容）均可分解成第二类初等矩阵的乘积，即仅用第二类初等变换便可把它们化为单位矩阵；
+\item $\begin{pmatrix}I_m&0\\X&I_p\end{pmatrix}$ 与 $\begin{pmatrix}I_m&Y\\0&I_p\end{pmatrix}$（零块及单位块按 $m,p$ 分块）均可分解成第二类初等矩阵的乘积，即仅用第二类初等变换便可把它们化为单位矩阵；
 \item 第20题第(3)类列块（行块）拟初等变换可通过一系列第二类列（行）初等变换实现。
 \end{enumerate}}
 \myproblem{22}{设 $A_{n\times k}=(B_{n\times r},C)$，其中 $C$ 的各列均为 $B$ 的各列的线性组合。证明：存在 $k$ 阶矩阵 $Q$，$\det Q=1$，使得 $AQ=(B,0)$。}
@@ -702,7 +702,7 @@ F_n=\det\begin{pmatrix}
 D=\det(a_{ij})_{n\times n},\qquad
  a_{ij}=\begin{cases}(i+j-1)^i,&i+j\le n+1,\\(n+1)^i,&i+j>n+1.\end{cases}
 \]
-其行首为 $1,2,3,\ldots,n$，第二行为 $2^2,3^2,\ldots,(n+1)^2$，次对角线以下元素恒为 $(n+1)^i$。
+当 $n\ge2$ 时，首行为 $1,2,\ldots,n$，第二行为 $2^2,3^2,\ldots,n^2,(n+1)^2$（按实际列数取项）；第 $i$ 行次对角线右下方的元素均为 $(n+1)^i$。$n=1$ 时行列式为 $1$。
 \end{enumerate}}
 \myproblem{109}{设 $A$ 非奇异，$u,v$ 为列向量，$1+v^{\tr}A^{-1}u\ne0$，证明 \textbf{Sherman--Morrison 公式}：$A+uv^{\tr}$ 非奇异，且
 \[
@@ -1334,7 +1334,7 @@ $H=\begin{psmallmatrix}I_n&y\\x^{\tr}&0\end{psmallmatrix}$，将最后一行减�
 =\alpha\det A-x^{\tr}A^\ast y.
 \]
 若 $A$ 非奇异，代入 $A^\ast=(\det A)A^{-1}$ 即得最后一式。}
-\mysolution{74}{行列式关于右下角元素是一次线性的，且其系数为左上角主子式 $\det A$。因此把右下角的 $\beta$ 改为 $\gamma$，行列式恰好增加 $(\gamma-\beta)\det A$。原行列式为零，结论随即成立。}
+\mysolution{74}{行列式关于右下角元素是次数至多为一的仿射函数，且一次项系数为左上角主子式 $\det A$。因此把右下角的 $\beta$ 改为 $\gamma$，行列式恰好增加 $(\gamma-\beta)\det A$。原行列式为零，结论随即成立。}
 \mysolution{75}{由于 $\det A=0$，按最后一个元素展开，
 \[
 \det A(\varepsilon)=\det A+\varepsilon\det A^{[n-1]}
@@ -1397,17 +1397,13 @@ $A_{21}A_{11}^{-1}=A_{11}^{-1}A_{21}$，于是将两行列式相乘整理，
 \det C=(-1)^{\sum_{i\in I}i+\sum_{k=n-r+1}^{n}k}\det B[I,:].
 \]
 当 $r=0$ 或 $r=n$ 时，空子式取 $1$、空求和取 $0$，公式同样成立。}
-\mysolution{81}{将 $B$ 的行按先 $B_1$ 后 $B_2$ 重排，并设相应坐标提取矩阵为 $P\in\mathbb R^{n\times(n-r)}$，满足 $P^{\tr}P=I_{n-r}$、$P^{\tr}B=B_2$。令 $C=(P,B)$，则
+\mysolution{81}{按选取的行分组，有 $B^{\tr}B=B_1^{\tr}B_1+B_2^{\tr}B_2$，与行重排的次序无关。左乘行列式为 $1$ 的分块消元矩阵，
 \[
-C^{\tr}C=\begin{pmatrix}I_{n-r}&B_2\\B_2^{\tr}&B^{\tr}B\end{pmatrix}.
+\begin{pmatrix}I_{n-r}&0\\-B_2^{\tr}&I_r\end{pmatrix}
+\begin{pmatrix}I_{n-r}&B_2\\B_2^{\tr}&B^{\tr}B\end{pmatrix}
+=\begin{pmatrix}I_{n-r}&B_2\\0&B_1^{\tr}B_1\end{pmatrix}.
 \]
-重排后的 $C$ 呈分块形式 $\begin{psmallmatrix}0&B_1\\I_{n-r}&B_2\end{psmallmatrix}$，故 $(\det C)^2=(\det B_1)^2$。另一方面，因左上块是单位阵，按 Schur 补行列式公式，
-\[
-\det(C^{\tr}C)=\det\!\begin{pmatrix}I_{n-r}&B_2\\B_2^{\tr}&B^{\tr}B\end{pmatrix}
-=\det(B^{\tr}B-B_2^{\tr}B_2)
-=\det(B_1^{\tr}B_1)=(\det B_1)^2.
-\]
-再与 $(\det C)^2=(\det B_1)^2$ 对照，所需恒等式得证。}
+取行列式，得 $\det(B_1^{\tr}B_1)=(\det B_1)^2$，无需 $B_1$ 可逆。}
 \mysolution{82}{\textbf{(1)} 当 $r>n$ 时，$\operatorname{rank}(AB)\le n<r$，故 $\det(AB)=0$。
 
 \textbf{(2)} 将 $A$ 的各列记为 $a_1,\ldots,a_n$，$B$ 的元素记为 $b_{ij}$。于是 $AB$ 的第 $j$ 列为 $\sum_{i=1}^{n}b_{ij}a_i$。行列式的多线性给出
