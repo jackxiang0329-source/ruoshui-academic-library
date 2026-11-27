@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.315（Kolyvagin降阶与共同检测预算）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.316（三角处与Greenberg--Wiles计数）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -4033,164 +4033,113 @@ $e=0$ 由类群处理；实际局部、类域论、Minkowski、Kummer、Gauss、
 
 \subsection{有限模原始关系与整数格子消去} % 原v0.274
 源 \texttt{DiscreteUnits.exists\_primitive\_relation}：
-$R=\mathbb Z/\ell^r$、$r>0$，有限阿贝尔群 $Y$，
-$p:Y\to R^I$ 加法映射，给定 $k$ 个坐标 $t_j$（可重复）。
-若 $|Y[\ell]|\ell^{k+1}\le\ell^{|I|}$，
-则存在 $n$ 满足 $n\cdot p(Y)=0$、$n_{t_j}=0$ 且有单位坐标。
-证明：令 $F(n)=(n\cdot p(\cdot),(n_{t_j})_j)$，
-$K=\ker F,C=\operatorname{im}F$。
-反设 $K\subset\ell R^I$，则 $C/\ell C\simeq\mathbb F_\ell^I$，
-而有限 $\ell$ 群的 $|C[\ell]|=|C/\ell C|$，
-又 $C[\ell]$ 注入 $\operatorname{Hom}(Y,\mathbb F_\ell)\oplus\mathbb F_\ell^k$，
-基数至多 $|Y[\ell]|\ell^k$，矛盾。不假设 $Y$ 自由或像饱和。
+$R=\mathbb Z/\ell^r$、$r>0$，有限阿贝尔群 $Y$，$p:Y\to R^I$ 加法映射，
+给定 $k$ 个坐标 $t_j$（可重复）。若 $|Y[\ell]|\ell^{k+1}\le\ell^{|I|}$，
+则存在 $n\perp p(Y)$、$n_{t_j}=0$ 且有单位坐标。
+令 $F(n)=(n\cdot p(\cdot),(n_{t_j})_j)$、$K=\ker F,C=\operatorname{im}F$。
+反设 $K\subset\ell R^I$，则 $|C/\ell C|=\ell^{|I|}=|C[\ell]|$，
+但 $C[\ell]\hookrightarrow\operatorname{Hom}(Y,\mathbb F_\ell)\oplus\mathbb F_\ell^k$
+给 $|C[\ell]|\le |Y[\ell]|\ell^k$，矛盾。不假设 $Y$ 自由或像饱和。
 
 \subsection{共同 Taylor--Wiles 三角处的构造}\label{core:triangle-primes} % 原v0.274
-核对 \texttt{TrianglePrimes.exists\_isPrimeTriangle}。
-$E$ 为源 \texttt{UnramCMField}，嵌入 $\Omega$ 的像包含在
-$\mathrm{cycloField}(N)$（$N>0$），且 $\mathrm{numInfPlaces}(E)\ge4$。
-令 $b=\mathrm{cyc}_\ell(\gamma)$，假设 $b^j-1\mid\ell^h$（$0<j<t$），
-$N+t<y$，$\ell\le y^2$ 或 $h=0$。
-先取统一检测集 $p$（小素数时 $|p|\le y^{20}$），
-字典序 $J=\{1,\ldots,t-1\}\times p$、类型为首坐标，
-再对每个 $\nu>0$ 取 $m=\ell^\nu$、$R=\mathbb Z/m$、
-$G=G_E$、$K=\ker(\mathrm{cyc}_m)$。
-$J$ 空时递归为空，$J$ 与类型不依赖 $\nu$。
-源 \texttt{IsLaw} 的类型 $d$ 关系 $z$ 在 $K$ 上可加，
-$z(gug^{-1})=\mathrm{cyc}_m(g)^{d+1}z(u)$，$z(u^c)=-z(u)$。
-令 $H$ 为所有此类关系的整数评价向量（所有模 $m$ 提升），
-由 $K$ 上加性为整数子模。
-
-递归到 $j=(d,i)$，投影 $H$ 到同类型旧关系坐标 $I$，
-得自由有限秩格子 $H_I$。选整数基 $v_a$ 及其在 $H$ 的提升，
-取实现提升的 $u_a\in K$。
-调用实际 \texttt{exists\_isLaw}，在旧同类型 $\phi_k$ 给定时，
-取新 $z_j$、例外集 $T_j$，使 $z_j(u_a)=0$ 且存在 $w\in K$
-使 $z_j(w)$ 为单位（实子域关系计数是前件）。
-将 $w$ 的旧同类型评价写为 $\sum_a n_av_a$，
-则 $w'=w\prod_a u_a^{-n_a}$ 杀全部同类型旧关系，
-保留 $z_j(w')=z_j(w)$。无需在 $\mathbb Z/m$ 除法。
+源 \texttt{TrianglePrimes.exists\_isPrimeTriangle}：
+$E$ 为 \texttt{UnramCMField}，嵌入像在 $\mathrm{cycloField}(N)$，$N>0$、
+$\mathrm{numInfPlaces}(E)\ge4$。$b=\mathrm{cyc}_\ell(\gamma)$，
+$b^j-1\mid\ell^h$（$0<j<t$）、$N+t<y$、$\ell\le y^2$ 或 $h=0$。
+先取第\ref{core:small-detect}节统一检测集 $p$（小素数时 $|p|\le y^{20}$），
+字典序 $J=\{1,\ldots,t-1\}\times p$、类型为首坐标，独立于 $\nu>0$；
+随后取 $m=\ell^\nu$、$R=\mathbb Z/m$、$G=G_E$、$K=\ker(\mathrm{cyc}_m)$。
+\texttt{IsLaw} 类型 $d$ 关系在 $K$ 上可加，$z(gug^{-1})=\mathrm{cyc}_m(g)^{d+1}z(u)$、
+$z(u^c)=-z(u)$。所有关系的整数评价提升构成整数子模 $H$（含所有模 $m$ 提升）。
+递归到 $j=(d,i)$，投影 $H$ 到同类型旧坐标 $I$ 得自由格子 $H_I$；
+选整数基 $v_a$、其在 $H$ 的提升及实现提升的 $u_a\in K$。
+因基数不超过 $|I|$，调用 \texttt{exists\_isLaw} 取新 $z_j,T_j$，杀 $u_a$ 且
+$z_j(w)$ 为单位（$w\in K$）。若 $w$ 的旧评价提升为 $\sum n_av_a$，
+则 $w'=w\prod u_a^{-n_a}$ 杀同类型旧关系且 $z_j(w')=z_j(w)$，不在 $R$ 除法。
 
 \begin{lemma}[异类型权投影]\label{core:compact-triangle-filter}
-存在 $u\in K$ 杀所有旧关系，且
+存在 $u\in K$ 杀所有旧关系且
 $z_j(u)=z_j(w)\bar b^{t-1}\prod_{a\ne d,\,0\le a<t}(\bar b^d-\bar b^a)$，
-其中 $\bar b$ 为模 $m$ 像。
+$\bar b$ 为模 $m$ 像。
 \end{lemma}
 \begin{proof}
-对 $a\ne d$ 依次作用
-$D_a(v)=(\gamma v\gamma^{-1})v^{-B^{a+1}}$ 于 $w'$，
-$B$ 为 $\bar b$ 的整数代表。对类型 $d'$ 的评价乘
-$\bar b^{d'+1}-\bar b^{a+1}$，故杀其余旧类型并得新乘积。
-这些映射不必为群同态。
+对 $a\ne d$ 依次作用 $D_a(v)=(\gamma v\gamma^{-1})v^{-B^{a+1}}$，
+$B$ 为 $\bar b$ 的整数提升。类型 $d'$ 的评价乘
+$\bar b^{d'+1}-\bar b^{a+1}$；杀其他旧类型并得新乘积，不要求 $D_a$ 为群同态。
 \end{proof}
-差幂乘积整除 $\ell^{(t-1)h}$，$t\ge2$ 时
-源 \texttt{four\_dvd\_cycChar\_sub\_one} 给 $4\mid b-1\mid\ell^h$。
-因 $t+2\le y$，
-$(\ell^h)^3\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$，
-同时给 $4\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$ 及
-$4(b^d-1)^2\mid\ell^{yh}$。约化后不要求差为非零或可逆。
+每个差幂整除 $\ell^h$；源 \texttt{four\_dvd\_cycChar\_sub\_one}
+给 $4\mid b-1$ 于 $\mathbb Z_\ell$（奇 $\ell$ 时4是单位）。
+$t\ge2$ 时 $4\mid\ell^h$，且 $t+2\le y$，故
+\[
+ (\ell^h)^3\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}.
+\]
+特别 $4\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$ 及 $4(b^d-1)^2\mid\ell^{yh}$，
+后者亦适用于逆幂（差一个单位）；约化不要求差非零或可逆。
 
-\paragraph{Frobenius 同时检测。}
-置 $a=\gamma^{-1}$、$g_i=(ai)^{-1}(ia)$，
-$v_0=g_i g_i^c u(u^c)^{-1}\in K$。
-源对允许集合 $W$ 的假设为：任意 $\nu,g$ 有 $\delta$，
-$\mathrm{cyc}_\ell(\delta)=1$ 且
-$W\in\mathrm{mostFrobeniiAt}(E,\delta^{\ell^\nu}g)$。
-故取 $v=\delta^m v_0$；对 $K$ 上取值于 $m$ 扭群的同态，
-$\delta^m$ 无贡献。奇关系给 $z_k(v)=2z_k(u)$（旧者为0），
-无新增分歧偶 cocycle $x$ 给 $x(v)=2x(g_i)$。
-对有限系数 $R$ 的有限 cocycle 族施加局部常值条件；
-任意 $O/mO$ 值的 cocycle 与到 $R$ 的加法泛函复合，
-仍为同一标量 twist。加法字符分离点的证明见
-第\ref{core:selmer-sharp}节，故标量条件对所有系数环成立，
-不作无限开集交。
-在共同开邻域固定评价及 cyclotomic 模 $m$ 条件，
-排除 $\ell$、旧处的实子域下方素数及所有已有和当前例外集。
-源 Frobenius 滤子与有限逃逸接口给 $W$ 中 degree-one 分裂处
-（范数为素数且 $\equiv1\bmod m$），其下方实素数互异。
-于是 $z_k(\phi_j)=0$（$k<j$），
-$2z_j(\phi_j)\mid\overline{\ell^{yh}}$，$x(\phi_j)=2x(g_i)$。
-第二个整除确用因子4（$z_j(\phi_j)=2z_j(u)$），非因子2。
-不能把一般自然密度当作源对 $W$ 的假设。
+\paragraph{共同 Frobenius 选择。}
+置 $a=\gamma^{-1}$、$g_i=(ai)^{-1}(ia)$、$v_0=g_i g_i^c u(u^c)^{-1}\in K$。
+源要求 $\forall\nu,g\ \exists\delta$，$\mathrm{cyc}_\ell(\delta)=1$ 且
+$W\in\mathrm{mostFrobeniiAt}(E,\delta^{\ell^\nu}g)$，并非一般自然密度条件。
+$v=\delta^m v_0$；$K$ 上的 $m$ 扭加法评价杀 $\delta^m$；
+奇关系给 $z_k(v)=2z_k(u)$，无新增分歧偶 cocycle 给 $x(v)=2x(g_i)$。
+有限系数 $R$ 的有限 cocycle 族及所有已选关系有共同开邻域，
+固定评价与 cyclotomic 模 $m$ 条件；任意 $O/mO$ 值经加法泛函降到 $R$ 再由分离性恢复
+（第\ref{core:selmer-sharp}节），不交无限多个开集。
+排除 $\ell$、旧处下方实素数、所有已有和当前例外集；
+Frobenius 滤子及有限逃逸给 $W$ 中 degree-one 分裂处、下方实素数互异，
+范数素数且 $\equiv1\bmod m$。
+于是 $z_k(\phi_j)=0$（$k<j$）、$2z_j(\phi_j)\mid\overline{\ell^{yh}}$、
+$x(\phi_j)=2x(g_i)$；整除消费因子4而非2。
 
 \paragraph{step、coboundary 与成本。}
-源局部 tame generator 给 \texttt{IsNewPlaces} 与
-\texttt{TaylorWilesPlaces}。为证 step，取类型 $d$ 的偶类 $x$；
-早期 $\tau_k$ 零值及偶性使共轭惯性也零，
-$\ell$ 外的 tame 检测如第\ref{core:tate-triangle}节，
-故缩小分歧集合为 $k\ge j$。
-同类型早期 $\phi_k$ 的零值是 $z_j$ 的 IsLaw 前件；
-晚期 $\phi_k$ 杀 $z_j$ 且避 $T_j$，由 reciprocity 及
-$2z_j(\phi_j)\mid\overline{\ell^{yh}}$ 得 $\ell^{yh}x(\tau_j)=0$。
-两类早晚条件不可互换。
-
-无新增分歧偶类 $x$ 若在全部同类型 $\phi_j$ 零，
-则 $2x(g_i)=0$。写 $z=2x$、$\chi=\mathrm{cyc}_\ell^{-d}$、
-$D(g)=\chi(g)-1$，$B(g)=D(a)z(g)-D(g)z(a)$ 为同字符 cocycle，
-在 $\ell$ 外不分歧。由 $z(g_i)=-\chi(ai)^{-1}B(i)$，
-统一检测集给 $B=0$，即 $2D(a)x(g)=2D(g)x(a)$；
-且 $4D(a)^2\mid\ell^{yh}$，无需 $D(a)$ 可逆。
-差幂乘积给 \texttt{prod\_dvd}。
-$t\ge1$ 时 $|J|+|p|=t|p|$，故
-$(|J|+|p|)yh\le y^{22}h$（小素数）；$t=0$ 则仅 $|p|yh$，
-仍满足上界，$h=0$ 时成本为0。
-得到源参数 $a=\gamma^{-1},h_{\rm tri}=yh,c_{\rm tri}=y^{22}h$。
-实子域关系定理、Frobenius 滤子及实际 tame 接口仍待独立验收。
+局部 tame generator 给 \texttt{IsNewPlaces} 与 \texttt{TaylorWilesPlaces}。
+类型 $d$ 偶类的早期 $\tau_k$ 零及偶性消去早期共轭分歧；
+同类型早期 $\phi_k$ 零值是 IsLaw 前件，晚期 $\phi_k$ 杀 $z_j$ 且避 $T_j$；
+互反与 $2z_j(\phi_j)\mid\overline{\ell^{yh}}$ 给 $\ell^{yh}x(\tau_j)=0$。
+无新增分歧偶类在全部同类型 $\phi_j$ 零，则 $2x(g_i)=0$。
+置 $z=2x,\chi=\mathrm{cyc}_\ell^{-d},D(g)=\chi(g)-1$，
+$B(g)=D(a)z(g)-D(g)z(a)$ 为同字符且 $\ell$ 外不分歧的 cocycle；
+$z(g_i)=-\chi(ai)^{-1}B(i)$，故统一检测给 $B=0$，
+即 $2D(a)x(g)=2D(g)x(a)$，且 $4D(a)^2\mid\ell^{yh}$。
+$t\ge1$ 时 $|J|+|p|=t|p|$，$t=0$ 时 $J=\varnothing$；
+小素数时 $(|J|+|p|)yh\le y^{22}h$，$h=0$ 成本为0。
+源参数 $\gamma^{-1},yh,y^{22}h$，实子域关系、Frobenius 滤子和 tame 接口仍待独立验收。
 
 \subsection{实子域关系的降维与计数}\label{core:real-law} % 原v0.274
-源 \texttt{ReciprocityLaw.exists\_isLaw}：$E$ 稳定不分歧，
-$f=[E^+:\mathbb Q]\ge4$、$r>0$；
-给定 $s_0$ 个在 $\ell$ 外、模 $\ell^r$ cyclotomic 值1的
-degree-one 分裂 Frobenius，其在 $E^+$ 下方素数互异，
-以及 $k\le s_0$ 个待杀元素。
-令 $\Gamma=G_{E^+}=G_E\rtimes\langle c_0\rangle$，
-$p(g)$ 为 $G_E$ 分量。乘积公式
-$p(gg')=p(g)c_0^{\epsilon(g)}p(g')c_0^{-\epsilon(g)}$
-使 $\kappa=\mathrm{cyc}_\ell\circ p$ 为连续字符、$\kappa(c_0)=1$。
-稳定不分歧保证有限处惯性在 $G_E$ 内：
-否则其在 $E$ 的限制为非平凡共轭，所有整 $u$ 的
-$u-\bar u$ 均落入最大理想，与源整单位差矛盾。
-故 $\kappa$ 在 $\ell$ 外惯性平凡，$\ell=2$ 时值模4为1。
-在 $R=\mathbb Z/\ell^r$ 上取作用 $\kappa^{-e}$ 的实子域模 $A$。
-
-原局部条件集 $\mathcal S$ 含旧素数及 $s_\ell$ 个 $\ell$ 上方处。
-前者要求分解群零值，后者要求在分解群与 $\ker\kappa$ 的交上零值。
-令 $Y$ 为相应允许额外 split places 的 Selmer cocycle 模、$Z=Y[\ell]$。
-源 \texttt{exists\_split\_primes\_relations} 构造 $D$ 个辅助处与
-分类映射 $\pi:\Gamma\to I_{\rm aux}$，给零关系的共轭律与互反。
-\texttt{card\_mul\_pow\_le}（第\ref{core:gw-count}节）及
-\texttt{card\_trivialised\_of\_isHigmanProjective}
-在额外两个根及 cyclotomic 生成元检测处下，给
+源 \texttt{ReciprocityLaw.exists\_isLaw}：$E$ 稳定不分歧，$f=[E^+:\mathbb Q]\ge4$、$r>0$；
+$s_0$ 个 $\ell$ 外模 $\ell^r$ cyclotomic 值1的 degree-one 分裂 Frobenius，
+下方实素数互异，待杀元素 $k\le s_0$。
+$\Gamma=G_{E^+}=G_E\rtimes\langle c_0\rangle$，$p(g)$ 为 $G_E$ 分量；
+乘积 $p(gg')=p(g)c_0^{\epsilon(g)}p(g')c_0^{-\epsilon(g)}$ 给连续字符
+$\kappa=\mathrm{cyc}_\ell\circ p$、$\kappa(c_0)=1$。
+稳定不分歧（整单位差 $u-\bar u$）保证有限处惯性在 $G_E$，
+故 $\kappa$ 在 $\ell$ 外惯性平凡，$\ell=2$ 时模4为1。
+取 $A=\mathbb Z/\ell^r$、作用 $\kappa^{-e}$。
+条件集 $\mathcal S$ 含旧处及 $s_\ell$ 个 $\ell$ 上方处；
+旧处分解群零值，$\ell$ 处在分解群与 $\ker\kappa$ 的交上零值。
+$Y$ 为允许额外 split places 的 Selmer cocycle 模，$Z=Y[\ell]$。
+\texttt{exists\_split\_primes\_relations} 给 $D$ 个辅助处、分类映射 $\pi$、例外集及互反。
+第\ref{core:gw-count}、\ref{core:gw-one-dim}节的计数（额外两处检测根）给
 \[
  |Z|\ell^{|\mathcal S|+f}\le\ell^{D+3}
  \prod_{v\in\mathcal S}|L_v\cap Z^1(G_v,A[\ell])|.
 \]
-这里实际平凡化计数指数为 $(D+2)+1$，非一般 Selmer 维数公式。
-旧处局部基数1；$\ell$ 上方 cocycle 通过 $\kappa$ 的局部紧像分解，
-该像 procyclic（奇素数的循环部分与 $\mathbb Z_\ell$ 阶互素，
-2处用 $1+4\mathbb Z_2$）；生成元的值决定 cocycle，基数至多 $\ell$。
-故 $|Z|\ell^{s_0+s_\ell+f}\le\ell^{D+3+s_\ell}$，
-由 $f\ge4,k\le s_0$ 得 $|Z|\ell^{k+1}\le\ell^D$。
+旧处因子1；$\ell$ 处 cocycle 通过 $\kappa$ 的局部紧像，
+其 procyclic 性（$\ell=2$ 用 $1+4\mathbb Z_2$）给至多 $\ell$ 个值。
+故 $|Z|\ell^{s_0+s_\ell+f}\le\ell^{D+3+s_\ell}$，进而 $|Z|\ell^{k+1}\le\ell^D$。
+有限模原始关系给 $n$ 正交 Selmer 评价且杀 $\pi(\mathrm{res}(y_i)^{-1})$，有单位坐标。
+源 split Frobenius 恢复该坐标，$z(g)=n(\pi(\mathrm{res}(g)^{-1}))$ 在模 $\ell^r$ 核取单位，
+且杀 $y_i$；共轭权 $\mathrm{cyc}_{\ell^r}^{e+1}$，复共轭对 $A$ 平凡而根单位取逆，故为奇关系。
+保留源逆 Frobenius 约定。
 
-用有限模原始关系计数，取正交于 Selmer 评价且在
-$\pi(\mathrm{res}(y_i)^{-1})$ 坐标为零的 $n$，有单位坐标。
-源 split Frobenius 恢复对应坐标，故
-$z(g)=n(\pi(\mathrm{res}(g)^{-1}))$ 在 cyclotomic 模 $\ell^r$ 核取单位值，
-且杀全部 $y_i$；共轭权为 $\mathrm{cyc}_{\ell^r}^{e+1}$，
-$c_0$ 对 $A$ 平凡、对根单位为逆，故限制到 $G_E$ 为奇关系。
-保留逆 Frobenius 约定。
-
-对任意系数偶 cocycle $x$，先经加法字符降到 $R$（分离性见
-第\ref{core:selmer-sharp}节），再扩张 $X(g)=x(p(g))$。
-$X$ 为 $\kappa^{-e}$ cocycle，$2X$ 满足实子域局部条件：
-旧处由无分歧与 Frobenius 零值；在 $\ell$ 上方 $\ker\kappa$，
-若 $g\notin G_E$，则 $2X(g)=X(g^2)=0$，否则直接零；
-无限处 $X(c_0)=0$。
-代入共同互反关系，其余项因关系值零而消失，
-得到 $2z(\phi_j)$ 乘实子域 tame 值为0。
-源 \texttt{exists\_apply\_eq\_nsmul} 以整数倍比较 $E$ 的 tame 生成元，
-不除以该倍数。若 $2z(\phi_j)\mid n_0$，则 $n_0x(\tau_j)=0$；
-由加法字符分离恢复任意系数的 \texttt{IsLaw.reciprocity}。
-实际 split 关系、局部 tame 比较及平凡化计数的输入仍须核对。
+对任意系数偶 cocycle $x$，以加法字符降到 $R$ 后扩张 $X(g)=x(p(g))$。
+$2X$ 满足实子域条件：旧处靠不分歧及 Frobenius 零值；
+$\ell$ 处 $\ker\kappa$ 上 $g\in G_E$ 直接零，否则 $2X(g)=X(g^2)=0$；
+任意实处复共轭 $c$ 的 $\kappa(c)=1,c^2=1$ 给 $2X(c)=0$（非只检查固定 $c_0$）。
+共同互反使其余关系项消失，得 $2z(\phi_j)$ 乘实子域 tame 值为0。
+\texttt{exists\_apply\_eq\_nsmul} 以整数倍比较 $E$ 的 tame 生成元，不除以倍数；
+$2z(\phi_j)\mid n_0$ 则 $n_0x(\tau_j)=0$，加法字符分离恢复任意系数的 IsLaw。
+split 关系、tame 比较及平凡化计数的实际前件仍待验收。
 
 \subsection{有限 id\`ele 商的 Kummer 字符分离} % 原v0.275
 源 \texttt{Avatars.exists\_kummer\_chars}：
