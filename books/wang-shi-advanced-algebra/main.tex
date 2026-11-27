@@ -874,6 +874,287 @@ $f$ 为 $(n+1)$ 阶行列式：第 $i$ 行前 $n$ 个元素为 $\binom{i}{0},\ld
 \item 电路网络题：$E$ 点接地，从 $X,Y,U,Z$ 各流入 $100\,\mathrm A$，利用 Kirchhoff 定律求四点电位。原图中的连接关系及电阻数值仅保存在 MD 外链图中，本稿未取得图像，不猜造数据，待核后补全。
 \end{enumerate}
 \noindent\textbf{校订说明.} 本章第1节二元方程组修正 OCR 加号；奇偶排列等数补 $n\ge2$；反对称对角元修正错误不等号；分块行列式的严重乱码证明改为排列证明；习题18的零分母公式改成无分母形式。补充题6图像待补，暂不计作完整题面。
-% 下一断点：1-200 分卷第4298行，第三章 线性方程组。
+
+% 原件1--200分卷第4298--6225行：第三章阶段性学习整理。
+\chapter{线性方程组}
+\section{消元法}
+设 $A=(a_{ij})\in P^{s\times n}$，$b=(b_1,\ldots,b_s)^{\mathsf T}$。方程组为
+\[
+\sum_{j=1}^n a_{ij}x_j=b_i\quad(1\le i\le s).
+\]
+满足全部方程的有序数组称为解；解集相同的方程组称为同解方程组。增广矩阵为 $(A\mid b)$。
+\par\noindent\textbf{定义1.} 互换两方程、用非零数乘某方程、将一方程的倍数加到另一方程，统称初等变换。每一变换均可逆，故保持解集。
+对增广矩阵逐列寻找非零主元、交换行并消去主元下方元素，得到阶梯形。设系数部分有 $r$ 个主元。若出现 $0=c\ne0$，方程组无解；否则 $n-r$ 个非主元未知量可任意取值，主元未知量由回代唯一确定。$r=n$ 时解唯一，$r<n$ 时有无穷多解（数域为无限域）。
+\par\noindent\textbf{例1.}
+\[
+\left(\begin{array}{rrr|r}2&-1&3&1\\4&2&5&4\\2&1&2&5\end{array}\right)
+\longrightarrow
+\left(\begin{array}{rrr|r}2&-1&3&1\\0&2&-1&4\\0&0&1&-6\end{array}\right).
+\]
+回代得 $(9,-1,-6)$。原 MD 后一处将第三行第三系数识别为4，与消元及解不符；取本节首次出现的2，代入三式均成立。
+\par\noindent\textbf{例2.}
+\[
+\left(\begin{array}{rrr|r}2&-1&3&1\\4&-2&5&4\\2&-1&4&-1\end{array}\right)
+\longrightarrow
+\left(\begin{array}{rrr|r}2&-1&3&1\\0&0&1&-2\\0&0&0&0\end{array}\right).
+\]
+通解为 $((7+t)/2,t,-2)$，$t\in P$。原 MD 的自由未知量 $x_2^3$ 应为 $x_2$。若第三行常数改为0，消元得到矛盾行，故无解。
+\par\noindent\textbf{定理1.} $s<n$ 的齐次线性方程组必有非零解。因为主元数至多为 $s$，至少一个自由未知量可取非零值。
+
+\section{$n$维向量空间}
+\noindent\textbf{定义2--8.}
+数域 $P$ 上的 $n$ 维向量是有序数组 $\alpha=(a_1,\ldots,a_n)$。对应分量相等即向量相等；定义
+\[
+\alpha+\beta=(a_i+b_i)_{i=1}^n,\quad
+-\alpha=(-a_i)_{i=1}^n,\quad k\alpha=(ka_i)_{i=1}^n.
+\]
+零向量为 $(0,\ldots,0)$，减法为 $\alpha+(-\beta)$。所有向量及上述运算构成 $P^n$。
+向量加法满足交换、结合律，零向量为加法单位元，每个向量有负向量；数乘满足
+\[
+1\alpha=\alpha,\quad k(l\alpha)=(kl)\alpha,\quad
+(k+l)\alpha=k\alpha+l\alpha,\quad k(\alpha+\beta)=k\alpha+k\beta.
+\]
+均可逐分量核验。单位向量 $\varepsilon_i$ 的第 $i$ 分量为1，其余为0，有 $\alpha=\sum_i a_i\varepsilon_i$。
+
+\section{线性相关性}
+\noindent\textbf{定义9、10.} 若 $\alpha=\sum_i k_i\beta_i$，则称 $\alpha$ 可由 $\beta_1,\ldots,\beta_s$ 线性表出。若一组中每个向量均能由另一组表出，则称前一组可由后一组线性表出；两组互相表出称为等价。表出关系可传递。
+\par\noindent\textbf{定义11、12.} 向量组线性相关是指存在不全为零的 $k_i$ 使 $\sum_i k_i\alpha_i=0$；否则线性无关。对含至少两个向量的组，相关等价于某一个向量可由其余向量表出；单个向量相关当且仅当它为零。含零向量的组必相关，相关组的扩充仍相关，无关组的部分组仍无关。
+\par\noindent\textbf{例.} $\alpha_1=(2,-1,3,1)$，$\alpha_2=(4,-2,5,4)$，$\alpha_3=(2,-1,4,-1)$。有 $\alpha_3=3\alpha_1-\alpha_2$，且前两个不成比例，故秩为2。
+\par\noindent\textbf{定理2.} 若 $\alpha_1,\ldots,\alpha_r$ 可由 $\beta_1,\ldots,\beta_s$ 表出且 $r>s$，则前一组线性相关。
+\begin{proof}
+写 $\alpha_i=\sum_{j=1}^s c_{ji}\beta_j$。由定理1，$s$ 个方程 $\sum_i c_{ji}k_i=0$（$1\le j\le s$）有非零解，于是 $\sum_i k_i\alpha_i=0$。
+\end{proof}
+推论：无关组若能由 $s$ 个向量表出，其长度不超过 $s$；$n+1$ 个 $n$ 维向量必相关；两个等价的无关组长度相同。
+\par\noindent\textbf{定义13.} 极大线性无关组是本身无关而不能再从原组加入任何向量仍保持无关的部分组。可由逐次加入向量构造；全零组的极大无关组取空组。每个极大无关组与原组等价，因不在组内的向量都可由它线性表出。
+\par\noindent\textbf{定理3、定义14.} 任意两个极大无关组等价且无关，由定理2的推论有相同长度。该长度称为向量组的秩。等价组有相同的秩。
+
+\section{矩阵的秩}
+\noindent\textbf{定义15.} 行秩、列秩分别为矩阵行向量组、列向量组的秩。初等行变换不改变行空间，也保持所有列向量之间的线性关系。
+\par\noindent\textbf{定理4.} 行秩等于列秩。
+\begin{proof}
+消元化为阶梯形，设有 $r$ 个非零行。其首个非零位置依次严格右移，故非零行线性无关。主元所在 $r$ 列的前 $r$ 个分量构成可逆上三角矩阵，故这些列无关；所有列的其余分量均为零，故列秩至多为 $r$。变换前后行秩、列秩不变，结论成立。
+\end{proof}
+共同的秩记为 $\operatorname{rank}A$。例如
+\[
+A=\begin{pmatrix}1&1&3&1\\0&2&-1&4\\0&0&0&5\\0&0&0&0\end{pmatrix}
+\]
+秩为3，第一、二、四列无关，第三列为第一列的 $7/2$ 倍减第二列的 $1/2$ 倍。
+\par\noindent\textbf{定理5.} $n$ 阶方阵 $\det A=0$ 当且仅当 $\operatorname{rank}A<n$。
+消元中的行列式只可能乘非零常数；所得阶梯形满秩时为对角元非零的上三角阵，否则有零行。由此即得定理。方阵齐次组有非零解当且仅当其行列式为零。
+\par\noindent\textbf{定义16.} 矩阵任选 $k$ 行、$k$ 列交叉所得的 $k$ 阶行列式称为 $k$ 级子式。
+\par\noindent\textbf{定理6.} 矩阵秩为 $r$ 当且仅当存在非零 $r$ 级子式而所有 $r+1$ 级子式（若存在）均为零。
+\begin{proof}
+任一非零 $k$ 级子式给出 $k$ 个无关行，故 $k\le r$。取 $r$ 个无关行组成子矩阵，其行秩、列秩均为 $r$，再取 $r$ 个无关列，由定理5得到非零子式。$r=0$ 时约定空子式为1；所有一级子式为零。
+\end{proof}
+
+\section{线性方程组有解判别定理}
+\noindent\textbf{定理7.} $Ax=b$ 有解当且仅当 $\operatorname{rank}A=\operatorname{rank}(A\mid b)$。
+\begin{proof}
+方程组有解等价于 $b$ 能由 $A$ 的列向量线性表出，即增广后不增加列向量组的秩。
+\end{proof}
+若共同秩为 $r$，可选非零 $r$ 级子式作为主变量对应的子矩阵，其余 $n-r$ 个变量自由取值；余下方程由所选方程线性表出。故解唯一当且仅当共同秩为 $n$。
+
+\section{线性方程组解的结构}
+\noindent\textbf{定义17.} 齐次方程组的一组无关解若能表出全部解，称为基础解系。
+\par\noindent\textbf{定理8.} 若 $\operatorname{rank}A=r<n$，则 $Ax=0$ 有含 $n-r$ 个向量的基础解系。
+\begin{proof}
+逐次令 $n-r$ 个自由未知量取标准单位向量，回代求得 $\eta_1,\ldots,\eta_{n-r}$。比较自由分量知它们无关；任一解自由分量为 $(c_1,\ldots,c_{n-r})$ 时，必等于 $\sum_i c_i\eta_i$。其他基础解系与之等价且无关，长度相同。
+\end{proof}
+$r=n$ 时仅有零解；现代约定可将空组作为零空间的基。
+\par\noindent\textbf{定理9.} 若 $\gamma_0$ 为 $Ax=b$ 的特解，则全部解为
+\[
+\gamma=\gamma_0+\sum_{i=1}^{n-r}c_i\eta_i,\quad c_i\in P.
+\]
+这是因为两个非齐次解之差属于齐次解集，且特解加任何齐次解仍为非齐次解。非齐次组有解时，唯一性等价于导出组仅有零解。
+两个实平面（法向量非零）的交集由同一判据描述：系数秩1且增广秩1时重合，增广秩2时平行不重合；系数秩2时交于直线，通解可写为 $(d_1,d_2,0)+t(c_1,c_2,1)$（选 $x_3$ 自由时）。参数形式不要求 $c_1,c_2$ 非零，避免原对称式分母为零的问题。
+
+\section{二元高次方程组}
+设 $f=a_0x^n+\cdots+a_n$、$g=b_0x^m+\cdots+b_m$，$n,m>0$，允许指定次数上界大于实际次数。
+\par\noindent\textbf{引理.} 若 $f,g$ 均非零且 $a_0,b_0$ 不全为零，则有非常数公因式当且仅当存在非零 $u,v$，$\deg u<m,\deg v<n$，使 $uf=vg$。
+\begin{proof}
+有公因式 $d$ 时取 $u=g/d,v=f/d$。反之若 $f,g$ 互素，$f\mid v$ 且 $g\mid u$，而至少一个实际次数等于指定次数上界，与相应次数条件矛盾。
+\end{proof}
+将 $f$ 的系数行右移 $0,\ldots,m-1$ 位，再将 $g$ 的系数行右移 $0,\ldots,n-1$ 位，补零构成 $(m+n)$ 阶 Sylvester 矩阵，其行列式称为结式 $R(f,g)$。比较 $uf=vg$ 的系数所得方程组的矩阵与此矩阵相差转置及符号，故奇异性相同。
+\par\noindent\textbf{定理10.} $R(f,g)=0$ 当且仅当 $f,g$ 有非常数公因式，或 $a_0=b_0=0$。两首系数均零时第一列为零；否则上述引理适用。若一个多项式为零，另一个具有完整正次数，亦有非常数公因式；两者皆零时首系数均零。
+\par\noindent\textbf{定理11.} 对复系数二元多项式 $f(x,y),g(x,y)$，关于 $x$ 的结式 $R_x(f,g)$ 是 $y$ 的多项式。每个公共零点 $(x_0,y_0)$ 都满足 $R_x(f,g)(y_0)=0$；反之，结式根 $y_0$ 对应一个公共零点或两首系数同时消失。故须逐个回代排除伪根；若结式恒为零，不可简单枚举有限个根。
+\par\noindent\textbf{例.}
+\begin{align*}
+f&=y^2-(7x+2)y+4x^2+13x-3,\\
+g&=y^2-(14x+4)y+9x^2+28x-5.
+\end{align*}
+相减得 $(7x+2)y=5x^2+15x-2$。不除以可能为零的系数，直接取结式：
+\[
+R_y(f,g)=-24x(x-1)(x-2)(x+2).
+\]
+将四个根回代，得全部解 $(0,-1),(1,2),(2,3),(-2,1)$；四对数均经代入验证。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+\begin{enumerate}
+\item 消元法解下列增广矩阵对应的方程组：
+\begin{gather*}
+(1)\ \left(\begin{array}{rrrrr|r}1&3&5&-4&0&1\\1&3&2&-2&1&-1\\1&-2&1&-1&-1&3\\1&-4&1&1&-1&3\\1&2&1&-1&1&-1\end{array}\right),\\
+(2)\ \left(\begin{array}{rrrrr|r}1&2&0&-3&2&1\\1&-1&-3&1&-3&2\\2&-3&4&-5&2&7\\9&-9&6&-16&2&25\end{array}\right),\\
+(3)\ \left(\begin{array}{rrrr|r}1&-2&3&-4&4\\0&1&-1&1&-3\\1&3&0&1&1\\0&-7&3&1&-3\end{array}\right),\\
+(4)\ \left(\begin{array}{rrrr|r}3&4&-5&7&0\\2&-3&3&-2&0\\4&11&-13&16&0\\7&-2&1&3&0\end{array}\right),\\
+(5)\ \left(\begin{array}{rrrr|r}2&1&-1&1&1\\3&-2&2&-3&2\\5&1&-1&2&-1\\2&-1&1&-3&4\end{array}\right).
+\end{gather*}
+(6) 原 MD 前两式为 $x_1+2x_2+3x_3-x_4=1$、$3x_1+2x_2+x_3-x_4=1$；随后三式为 $2x_1+3x_2^{1/2}+x_3+x_4=1$、$2x_1+2x_2+2x_3-x_4=1$、$5x_1+5x_2+2x_3=2$。指数 $1/2$ 与线性题意冲突，且分组边界不清，待影印原件核对。
+\item 将 $\beta$ 表为 $\alpha_1,\ldots,\alpha_4$ 的线性组合。(1) MD 缺失。(2) $\beta=(0,0,0,1)$，四向量为 $(1,1,0,1),(2,1,3,1),(1,1,0,0),(0,1,-1,-1)$。
+\item 若 $\alpha_1,\ldots,\alpha_r$ 无关而加入 $\beta$ 后相关，证明 $\beta$ 可由前组表出。
+\item 证明 $n$ 阶非零行列式的各行向量无关。
+\item $t_i$ 互异，$r\le n$，证明 $(1,t_i,\ldots,t_i^{n-1})$（$1\le i\le r$）无关。
+\item 若 $\alpha_1,\alpha_2,\alpha_3$ 无关，证明 $\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+\alpha_1$ 无关。
+\item 秩为 $r$ 的向量组中任意 $r$ 个无关向量构成极大无关组。
+\item 秩为 $r$ 的向量组中，能表出全组的任意 $r$ 个向量构成极大无关组。
+\item 证明任一无关部分组均可扩充为极大无关组。
+\item 设 $\alpha_1=(1,-1,2,4),\alpha_2=(0,3,1,2),\alpha_3=(3,0,7,14),\alpha_4=(1,-1,2,0),\alpha_5=(2,1,5,6)$。证明前两者无关并扩充为极大无关组。
+\item 求极大无关组及秩：(1) $(6,4,1,-1,2),(1,0,2,3,-4),(1,4,-9,-16,22),(7,1,0,-1,3)$；(2) 第10题的五向量。
+\item 可由另一组线性表出的向量组，其秩不超过另一组的秩。
+\item $n$ 个 $n$ 维向量能表出全部单位向量，证明它们无关。
+\item $n$ 个 $n$ 维向量无关当且仅当能表出任一 $n$ 维向量。
+\item 证明方阵方程 $Ax=b$ 对任意 $b$ 有解当且仅当 $\det A\ne0$。
+\item 若一向量组及其扩充组秩相同，证明两组等价。
+\item 令 $\beta_i=\sum_{j\ne i}\alpha_j$（$1\le i\le r$），证明两组秩相同。须取 $r\ge2$；$r=1$ 时 $\beta_1=0$，原命题一般不成立。
+\item 求下列矩阵的秩：
+\begin{gather*}
+(1)\ \begin{pmatrix}0&1&1&-1&2\\0&2&-2&-2&0\\0&-1&-1&1&1\\1&1&0&1&-1\end{pmatrix},\quad
+(2)\ \begin{pmatrix}1&-1&2&1&0\\2&-2&4&-2&0\\3&0&6&-1&1\\0&3&0&0&1\end{pmatrix},\\
+(3)\ \begin{pmatrix}14&12&6&8&2\\6&104&21&9&17\\7&6&3&4&1\\35&30&15&20&5\end{pmatrix},\\
+(4)\ \begin{pmatrix}1&0&0&1&4\\0&1&0&2&5\\0&0&1&3&6\\1&2&3&14&32\\4&5&6&32&77\end{pmatrix},\quad
+(5)\ \begin{pmatrix}1&0&1&0&0\\1&1&0&0&0\\0&1&1&0&0\\0&0&1&1&0\\0&1&0&1&1\end{pmatrix}.
+\end{gather*}
+\item 讨论参数并求解：
+\begin{gather*}
+(1)\ \left(\begin{array}{ccc|c}\lambda&1&1&1\\1&\lambda&1&\lambda\\1&1&\lambda&\lambda^2\end{array}\right),\\
+(2)\ \left(\begin{array}{ccc|c}\lambda+3&1&2&\lambda\\\lambda&\lambda-1&1&2\lambda\\3(\lambda+1)&\lambda&\lambda+3&3\end{array}\right),\quad
+(3)\ \left(\begin{array}{ccc|c}a&1&1&4\\1&b&1&3\\1&2b&1&4\end{array}\right).
+\end{gather*}
+\item 求以下系数矩阵的齐次方程组基础解系及通解：
+\begin{gather*}
+(1)\ \begin{pmatrix}1&1&1&1&1\\3&2&1&1&-3\\0&1&2&2&6\\5&4&3&3&-1\end{pmatrix},\\
+(2)\ \begin{pmatrix}1&1&0&-3&-1\\1&-1&2&-1&0\\4&-2&6&3&-4\\2&4&-2&4&-7\end{pmatrix},\\
+(3)\ \begin{pmatrix}1&-2&1&1&-1\\2&1&-1&-1&-1\\1&7&-5&-5&5\\3&-1&-2&1&-1\end{pmatrix},\\
+(4)\ \begin{pmatrix}1&-2&1&-1&1\\2&1&-1&2&-3\\3&-2&-1&1&-2\\2&-5&1&-2&2\end{pmatrix}.
+\end{gather*}
+\item 用导出组基础解系表出第1题(1)、(4)、(6)的全部解；(6)待题面核定。
+\item 第20题(1)的系数矩阵配常数列 $(1,a,3,b)^{\mathsf T}$，讨论何时有解及通解。
+\item 证明 $x_i-x_{i+1}=a_i$（$1\le i\le5$，$x_6=x_1$）有解当且仅当 $\sum_i a_i=0$，并求通解。
+\item 证明与基础解系等价的无关向量组也是基础解系。
+\item 秩为 $r$ 的 $n$ 元齐次组任意 $n-r$ 个无关解均构成基础解系。
+\item 若 $\eta_i$ 均为同一非齐次组的解且 $\sum_i u_i=1$，证明 $\sum_i u_i\eta_i$ 也是解。原 MD 首项误识为减号，已改为乘积。
+\item 求 $\lambda$ 使 $2x^3-3x^2+\lambda x+2$ 与 $x^4+\lambda x^2-3x-1$ 有公共根。
+\item 解三组联立方程：
+\begin{gather*}
+(1)\ \begin{cases}5y^2-6xy+5x^2-16=0,\\y^2-xy+2x^2-y-x-4=0;\end{cases}\\
+(2)\ \begin{cases}x^2+y^2+4x-2y+3=0,\\x^2+4xy-y^2+10y-9=0;\end{cases}\\
+(3)\ \begin{cases}y^2+(x-4)y+x^2-2x+3=0,\\y^3-5y^2+(x+7)y+x^3-x^2-5x-3=0.\end{cases}
+\end{gather*}
+\end{enumerate}
+\section*{补充题}
+\addcontentsline{toc}{section}{补充题}
+\begin{enumerate}
+\item 已知 $\beta$ 可由 $\alpha_1,\ldots,\alpha_r$ 表出，证明表示唯一当且仅当该组无关。
+\item 已知 $\alpha_1,\ldots,\alpha_r$ 无关，$\beta_i=\sum_j a_{ij}\alpha_j$，证明 $\beta_i$ 组无关当且仅当 $\det(a_{ij})\ne0$。
+\item $\alpha_1\ne0$，证明 $\alpha_1,\ldots,\alpha_s$ 相关当且仅当某个 $\alpha_i$（$i>1$）可由其前面的向量表出。
+\item 同秩且其中一组可由另一组表出的两组向量必等价。
+\item 从秩 $r$ 的 $s$ 个向量中任选 $m$ 个，其秩至少为 $r+m-s$。
+\item 两组及其并组的秩分别为 $r_1,r_2,r_3$，证明 $\max(r_1,r_2)\le r_3\le r_1+r_2$。
+\item 对 $(n-1)\times n$ 矩阵 $A$，令 $M_i$ 为删去第 $i$ 列后的行列式。证明 $v=(M_1,-M_2,\ldots,(-1)^{n-1}M_n)^{\mathsf T}$ 满足 $Av=0$；若秩为 $n-1$，全部解为 $v$ 的倍数。
+\item 若 $Ax=0$ 的全部解均满足 $\beta x=0$，证明行向量 $\beta$ 是 $A$ 各行的线性组合。
+\item $\eta_0$ 为特解，$\eta_1,\ldots,\eta_t$ 为基础解系。令 $\gamma_1=\eta_0,\gamma_{i+1}=\eta_0+\eta_i$，证明任意解可写成 $\sum_{i=1}^{t+1}u_i\gamma_i$，其中 $\sum_i u_i=1$。
+\item 实方阵严格行对角占优，即 $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$，证明 $\det A\ne0$；若进一步 $a_{ii}>\sum_{j\ne i}|a_{ij}|$，证明 $\det A>0$。
+\item 求过 $(1,0,0),(1,1,0),(1,1,1),(0,1,1)$ 的球面方程。
+\item 求过 $(0,0),(1,0),(2,1),(1,1),(1,4)$ 的二次曲线方程。
+\item 消去参数：(1) $x=t^2-t+1,\ y=2t^2+t-3$；(2) $x=(2t+1)/(t^2+1),\ y=(t^2+2t-1)/(t^2+1)$。实参数情形还须核查取值范围。
+\item 求结式：(1) $(x^5-1)/(x-1)$ 与 $(x^7-1)/(x-1)$；(2) $x^n+x+1$ 与 $x^2-3x+2$；(3) $x^n+1$ 与 $(x-1)^n$。
+\end{enumerate}
+\noindent\textbf{待核.} 习题1(6)与2(1)题面缺损；习题17补充 $r\ge2$ 条件，习题26修正乘法符号。数值题保留所读数据，未逐题独立求解。
+
+% 第四章第1--5节：1--200分卷第6226--7284行，及201--400分卷第1--30行。
+\chapter{矩阵}
+\section{矩阵概念的一些背景}
+矩阵可表达线性方程组、坐标变换以及物资调运方案。设 $A=(a_{ij})_{s\times n}$，每个元素代表一对行、列指标对应的数据。把未知量与常数分别列成列矩阵 $X,B$，线性方程组可写为 $AX=B$。连续坐标变换 $X_1=AX_2,\ X_2=BX_3$ 合成为 $X_1=ABX_3$，这给出矩阵乘法的动机。
+\section{矩阵的运算}
+\noindent\textbf{定义1.} 同型矩阵对应元素相等即矩阵相等，和与差逐元素计算。
+\par\noindent\textbf{定义2.} 若 $A$ 为 $s\times n$，$B$ 为 $n\times m$，则
+\[
+(AB)_{ij}=\sum_{k=1}^n a_{ik}b_{kj},\quad AB\in P^{s\times m}.
+\]
+前者列数必须等于后者行数；一般 $AB\ne BA$，甚至 $BA$ 未必有定义。由有限和的结合、分配性质可逐元素验证 $(AB)C=A(BC)$ 以及左右分配律。
+\par\noindent\textbf{定义3、4.} 单位阵 $E_n=(\delta_{ij})$，零阵为各元素均零的矩阵。数乘 $kA=(ka_{ij})$；$E_sA=AE_n=A$。方阵的非负整数幂由乘法定义，$A^0=E$。
+\par\noindent\textbf{定义5.} 转置 $A'=A^{\mathsf T}$ 满足 $(A')_{ij}=a_{ji}$，故 $(A')'=A$、$(A+B)'=A'+B'$、$(kA)'=kA'$、$(AB)'=B'A'$。
+例如
+\[
+(1,-1,2)\begin{pmatrix}2&-1&0\\1&1&3\\4&2&1\end{pmatrix}=(9,2,-1).
+\]
+转置后等于右矩阵的转置乘原行向量的转置。
+\section{矩阵乘积的行列式与秩}
+\noindent\textbf{定理1、定义6.} 同阶方阵满足 $\det(AB)=\det A\det B$（第二章已证）。行列式非零称为非退化，否则退化；乘积退化当且仅当至少一个因子退化。
+\par\noindent\textbf{定理2.} 对尺寸相容矩阵，
+\[
+\operatorname{rank}(AB)\le \min(\operatorname{rank}A,\operatorname{rank}B).
+\]
+因为 $AB$ 的各列是 $A$ 各列的组合，各行是 $B$ 各行的组合。归纳得到多个因子的乘积秩不超过任何因子秩。
+\section{矩阵的逆}
+\noindent\textbf{定义7--9.} 方阵 $A$ 若有 $B$ 使 $AB=BA=E$，则称可逆。逆矩阵唯一，因为 $B=B(AC)=(BA)C=C$，记为 $A^{-1}$。代数余子式的转置阵称伴随矩阵 $A^*=(A_{ji})$。
+\par\noindent\textbf{定理3.} $A$ 可逆当且仅当 $\det A\ne0$，此时 $A^{-1}=A^*/\det A$。
+\begin{proof}
+若可逆，取行列式得 $\det A\det A^{-1}=1$。反之由第二章的代数余子式恒等式有 $AA^*=A^*A=(\det A)E$，除以非零行列式即得。
+\end{proof}
+进而 $\det A^{-1}=1/\det A$、$(A')^{-1}=(A^{-1})'$、$(AB)^{-1}=B^{-1}A^{-1}$，均由双侧乘积等于单位阵直接验证。方阵方程 $AX=B$ 在 $A$ 可逆时唯一解为 $A^{-1}B$，伴随式给出 Cramer 公式。
+\par\noindent\textbf{定理4.} 对 $A\in P^{s\times n}$，若 $P_0,Q_0$ 分别为 $s,n$ 阶可逆阵，则 $\operatorname{rank}(P_0AQ_0)=\operatorname{rank}A$。由定理2得一向不等式，再将 $A=P_0^{-1}(P_0AQ_0)Q_0^{-1}$ 代入得反向不等式。
+\section{矩阵的分块}
+按连续行、列分组将矩阵分成子块。设 $A_{ik}$ 为 $s_i\times n_k$，$B_{kj}$ 为 $n_k\times m_j$，则乘积的 $(i,j)$ 块为
+\[
+(AB)_{ij}=\sum_{k=1}^l A_{ik}B_{kj}.
+\]
+必须使左矩阵的列分块与右矩阵的行分块一致，不能任意交换块因子。
+\par\noindent\textbf{例.}
+\[
+A=\begin{pmatrix}1&0&0&0\\0&1&0&0\\-1&2&1&0\\1&1&0&1\end{pmatrix},
+\quad B=\begin{pmatrix}1&0&3&2\\-1&2&0&1\\1&0&4&1\\-1&-1&2&0\end{pmatrix}.
+\]
+按每两行、两列分块，$A=\begin{pmatrix}E&0\\A_1&E\end{pmatrix}$，其中 $A_1=\begin{pmatrix}-1&2\\1&1\end{pmatrix}$。相乘得
+\[
+AB=\begin{pmatrix}1&0&3&2\\-1&2&0&1\\-2&4&1&1\\-1&1&5&3\end{pmatrix}.
+\]
+对于准对角矩阵 $\operatorname{diag}(A_1,\ldots,A_l)$，同分块的和、积逐块进行。各块均可逆时，逆为 $\operatorname{diag}(A_1^{-1},\ldots,A_l^{-1})$。原 MD 最后一块逆误识为 $A_l^{-t}$，已按定义修正。第一分卷第7246行及末尾有乱码与残题，未擅自重构具体数据。
+\section{初等矩阵}
+\noindent\textbf{定义10.} 单位阵经一次初等变换得到初等矩阵。令 $E_{ij}$ 为矩阵单位，三类分别为交换 $i,j$ 行的 $P(i,j)$、将第 $i$ 行乘非零数 $c$ 的 $P(i(c))$、$P(i,j(k))=E+kE_{ij}$（$i\ne j$）。
+左乘相应初等矩阵实现行变换；右乘实现相应列变换（第三类为第 $j$ 列加第 $i$ 列的 $k$ 倍）。其逆分别为自身、$P(i(c^{-1}))$、$P(i,j(-k))$。
+\par\noindent\textbf{定义11.} 矩阵经有限次初等行列变换互相得到，称为等价。该关系具有反身、对称、传递性。
+\par\noindent\textbf{定理5.} 任意 $s\times n$ 矩阵可化为标准形 $\begin{pmatrix}E_r&0\\0&0\end{pmatrix}$，其中 $r=\operatorname{rank}A$。
+\begin{proof}
+若非零，交换行列使左上角非零，将主元下方和右方元素消为零并归一；对剩余子块重复。每一步保秩，终止时非零主元数即为秩。
+\end{proof}
+例如 $\begin{pmatrix}1&1&3&1\\1&3&2&5\\2&2&6&7\\2&4&5&6\end{pmatrix}$ 的秩为3，标准形为 $\operatorname{diag}(1,1,1,0)$。
+\par\noindent\textbf{定理6.} 方阵可逆当且仅当可表为有限个初等矩阵的乘积。因为可逆阵可经行变换化为单位阵，逆向恢复即为所需分解；每个初等矩阵可逆。等价也可表为 $A=PBQ$，其中 $P,Q$ 可逆且尺寸相容。
+\par\noindent\textbf{求逆法.} 将 $(A\mid E)$ 行化简至 $(E\mid A^{-1})$；若不能将左半化成 $E$，则 $A$ 不可逆。
+\[
+A=\begin{pmatrix}0&1&2\\1&1&4\\2&-1&0\end{pmatrix},
+\quad A^{-1}=\begin{pmatrix}2&-1&1\\4&-2&1\\-3/2&1&-1/2\end{pmatrix}.
+\]
+逆阵已作双侧乘积核验。MD 中间消元行有误，以正确结果及双侧验证为准。
+\section{分块乘法的初等变换及应用举例}
+对 $\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 左乘 $\begin{pmatrix}E&0\\P&E\end{pmatrix}$，得到 $\begin{pmatrix}A&B\\C+PA&D+PB\end{pmatrix}$。若 $A$ 可逆，取 $P=-CA^{-1}$，得到块上三角矩阵；相应列变换亦可按分块乘法验证。交换不同大小行块时，应使用相应大小的置换阵，不能把两个不同尺寸的单位块混用。
+\par\noindent\textbf{例1.} 若 $A,D$ 可逆，则
+\[
+\begin{pmatrix}A&0\\C&D\end{pmatrix}^{-1}
+=\begin{pmatrix}A^{-1}&0\\-D^{-1}CA^{-1}&D^{-1}\end{pmatrix}.
+\]
+\par\noindent\textbf{例2.} 若 $T=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 与 $D$ 均可逆，令 $S=A-BD^{-1}C$，则 $S$ 可逆，并且
+\[
+T^{-1}=\begin{pmatrix}
+S^{-1}&-S^{-1}BD^{-1}\\
+-D^{-1}CS^{-1}&D^{-1}+D^{-1}CS^{-1}BD^{-1}
+\end{pmatrix}.
+\]
+由块消元将 $T$ 化为块下三角阵，行列式等于 $\det S\det D$，得 $S$ 可逆；再直接相乘即得公式。类似地，$A$ 可逆时有
+\[
+\det T=\det A\det(D-CA^{-1}B).
+\]
+% 第四章后续原MD第320--422行的具体例题与习题尚待逐条补录。
+% 下一断点：201--400分卷第320行起；先补第四章第7节后续例题及习题，再进第五章。
 
 \end{document}
