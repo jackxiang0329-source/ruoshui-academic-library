@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.321，2026-11-27）
+## 自然语言精简主链（v0.322，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -73,6 +73,8 @@ v0.319：核对固定 Lean 基线 DenominatorBound、LinePointPowers、TwistTheo
 v0.320：核对固定 Lean 基线 TameCocycles、TiltingLemma、GreenbergWilesBound、ProjectiveCount、ProjectiveModules 的实际声明及 FrobeniiDetectRoots 定义的搜索定位。补足镜像新处中 U 不必共轭稳定、H 的正规闭包来源、全斜率量词、同一 tame 倍数及算术 Frobenius 符号，区分镜像假设与推导恒等式。明确 Higman 标量参数1并非秩1、迹等变化换元、整格子特征多项式比较、torsion 消去、Sylow 正规化子的提升根检测及根差条件、余限制常值 coboundary 修正、仿射截面及稳定过滤。主链5860行、213654字符，较v0.319增加5行、1032字符；136个旧标签保留、152处静态引用可解析、环境嵌套检查通过。主链提交 0c8aa550f6ab020bf3409f0c58f5472d90b80100、788bc38bb94ae5674120db781f45587c3dd38ffa。上述为条件式传统证明重构及源接口核查，实际类域论、split提升及局部tame规范、精确文献引用、完整Lean公理依赖和XeLaTeX编译仍未独立验收，不宣称GRH已证明。
 
 v0.321：核对固定 Lean 基线 AuxPlaceOperators、OnePrime、OnePrimeTie、ChainLemma、TypeFrobenius 的实际声明。修正辅助水平Higman权的约化轨道模型、转移与行列式字符、原环群阶消去和模环保留2n!的条件；明确单处tie的Artin与逆Frobenius约定、根串归一化、整算子提升、链引理正交与两条独立的加权恒等式。补写TypeFrobenius中非平凡惯性像上的Vandermonde消去，保留Jacquet指数与局部全局相容性的真实供给，未声称Frobenius在整个表示为标量。主链5775行、214249字符，较v0.320净减85行、增加595字符（补充必要代数推导）；136个旧标签保留、147处静态引用可解析、环境嵌套检查通过。主链提交 f060000ce65ae3bb2670c7883033f57211001e6f、59cff06184f47136556dbf010a2789c1942a6687。实际Jacquet指数、局部全局相容性、链引理正交及整算子提升、完整Lean公理依赖和XeLaTeX编译仍未独立验收，不宣称GRH已证明。
+
+v0.322：核对固定 Lean 基线 OnePrimeTie、BlocksAndCocycles、RowBalanced、CrystallineDuality、GaloisLattices、CrystallineRank、CrystallineBound、OnePlaceDefect 的实际声明。完善多素处递推筛选因子、F2归纳量词、迹理想原像、循环左商与特征零空间中的最终消去；明确输出Hecke函数先于待测形式选择。完善Artin–Rees图格子、局部联合单射及晶体cocycle饱和性；补足局部对偶中的同一提升、Tate配对、第三晶体cocycle及全部正交成员量词，记录晶体缺陷的尺度及Kummer chart前件。主链5776行、215458字符，较v0.321增加1行、1209字符；136个旧标签保留、147处静态引用可解析、环境嵌套检查通过。主链提交 3523f7c4b6a1879d10419033f13f22d003881c59、67bcd5652165ac729364c3efe0c2136cff506aa4。实际局部对偶指数定理、晶体指数定理、各块损失总估值、完整Lean公理依赖和XeLaTeX编译仍未独立验收，不宣称GRH已证明。
 
 ## 构建与交付
 
