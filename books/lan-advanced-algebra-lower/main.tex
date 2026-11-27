@@ -5,7 +5,7 @@
 \subtitle{原书学习整理稿}
 \author{原著：蓝以中}
 \date{2026年11月27日}
-% 原件300页；学习整理PDF第9--80页（印刷第1--72页）；命题4.5--4.6、习题四1--9及第六章小结；下次81页；后续220页；前置8页另计。
+% 原件300页；学习整理PDF第9--86页（印刷第1--78页）；第七章第1节命题1.1--1.3、命题1.4证明至直和性；下次87页回核张成性；后续214页；前置8页另计。
 \begin{document}
 \maketitle
 \tableofcontents
@@ -1063,5 +1063,81 @@ $S=\operatorname{diag}(-1,-1,-1,1)$ 满足 $S^{\mathsf T}JS=J$ 且 $s_{44}=1$，
 \section*{本章小结（印刷第71--72页）}
 本章以度量简化线性空间的研究。欧氏、酉空间使用标准正交基，辛空间使用辛基，过渡矩阵分别保持相应度量。欧氏与酉空间可用正交补给出唯一的正交直和分解；辛空间须限制配对非退化才有相同结论。保度量变换分别包括正交、酉、广义洛伦兹及辛变换；欧氏对称变换和酉空间厄米特变换可在标准正交基下化为实对角矩阵。原书本章至此结束。
 % 下次PDF第81页。
+
+
+\chapter{线性变换的 Jordan 标准形}
+\section{幂零线性变换的 Jordan 标准形（印刷第73页起）}
+一般线性变换未必存在特征向量组成的基，故不能总是化为对角阵。本章以准对角矩阵的形式研究线性变换，先解决幂零变换，再处理复数域上的一般变换。
+若数域 $K$ 上有限维线性空间中的变换 $A$ 存在正整数 $m$ 使 $A^m=0$，则称为幂零线性变换；矩阵满足相同的幂零条件时称为幂零矩阵。由于在不同基下的矩阵彼此相似，而 $(P^{-1}AP)^m=P^{-1}A^mP$，故幂零性不依赖所取基。
+
+\paragraph{命题1.1}
+设 $\dim V=n>0$，$A$ 幂零，则特征多项式为 $\lambda^n$，唯一特征值为0。
+证明：取一组基，将 $A$ 的矩阵视为复矩阵。对特征多项式的任一复根 $\lambda_0$，存在非零列 $X$ 使 $AX=\lambda_0X$，故 $0=A^mX=\lambda_0^mX$，推出 $\lambda_0=0$。由代数基本定理，首一特征多项式的 $n$ 个复根（计重数）全为零，所以 $f(\lambda)=\lambda^n$。由于0属于数域 $K$，相应齐次系统在 $K$ 内亦有非零解。
+
+\subsection{循环不变子空间（印刷第74--76页）}
+取非零向量 $\alpha$，令 $k$ 为满足 $A^k\alpha=0$ 的最小正整数，则 $A^{k-1}\alpha\ne0$。向量组
+\[
+ \alpha,A\alpha,\ldots,A^{k-1}\alpha
+\]
+线性无关：若存在非平凡零组合，取最小的非零系数下标 $i$，对该关系施行 $A^{k-1-i}$，只余非零项 $c_iA^{k-1}\alpha=0$，矛盾。
+记 $I(\alpha)=L(\alpha,A\alpha,\ldots,A^{k-1}\alpha)$（$L$ 为线性张成），则 $\dim I(\alpha)=k$，且 $AI(\alpha)\subseteq I(\alpha)$。称之为由 $\alpha$ 生成的循环不变子空间。
+在按逆序排列的基 $A^{k-1}\alpha,\ldots,A\alpha,\alpha$ 下，限制变换矩阵为幂零 Jordan 块
+\[
+ J_k(0)=\begin{pmatrix}
+ 0&1&&0\\ &0&\ddots&\\ &&\ddots&1\\0&&&0
+ \end{pmatrix}_{k\times k},
+ \qquad J_1(0)=(0).
+\]
+反之若某不变子空间 $M$ 的一组基 $e_1,\ldots,e_k$ 使限制矩阵为 $J_k(0)$，则 $Ae_1=0,Ae_j=e_{j-1}$（$2\le j\le k$）。取 $\alpha=e_k$ 即得 $M=I(\alpha)$。
+原书在幂零情形定义 Jordan 形矩阵为上述小块组成的准对角阵 $\operatorname{diag}(J_{k_1}(0),\ldots,J_{k_s}(0))$。
+
+\paragraph{命题1.2}
+幂零变换 $A$ 可以在某组基下化为 Jordan 形矩阵，当且仅当
+\[
+ V=I(\alpha_1)\oplus\cdots\oplus I(\alpha_s).
+\]
+必要性：按各 Jordan 块的基向量把空间分成不变子空间，每块的末尾基向量生成相应循环空间。充分性：在各循环空间内取上面的逆序基并合并为全空间的基，由不变性，矩阵块间元素全为零，各对角块恰为幂零 Jordan 块。
+
+\paragraph{商空间与诱导变换}
+设 $M$ 是 $A$ 的不变子空间，记 $\bar V=V/M$，自然映射 $\varphi:V\to\bar V$ 为 $\varphi(\alpha)=\bar\alpha=\alpha+M$。这是满射线性映射，$\ker\varphi=M$，且 $\dim\bar V=\dim V-\dim M$。
+由于 $M$ 不变，定义 $\bar A(\alpha+M)=A\alpha+M$ 与代表元选择无关：若 $\alpha-\beta\in M$，则 $A\alpha-A\beta\in M$。因此 $\bar A$ 是商空间上的诱导变换，并有
+\[
+ \varphi A=\bar A\varphi,\qquad
+ \varphi A^j=\bar A^j\varphi\quad(j\ge0).
+\]
+若 $A^m=0$，由自然映射满射性可知 $\bar A^m=0$，即诱导变换也幂零。
+
+\subsection{幂零线性变换的 Jordan 标准形（印刷第76--78页）}
+以下设 $A\ne0$，取 $M=\ker A$。它是非零不变子空间。
+\paragraph{命题1.3}
+设 $\bar\alpha=\alpha+M\ne0$，且 $\bar A$ 的循环不变子空间 $I(\bar\alpha)$ 维数为 $k$。则 $I(\alpha)$ 维数为 $k+1$，且 $A^k\alpha\in M$。
+证明：$\bar A^k\bar\alpha=0$ 推出 $A^k\alpha\in M$，故 $A^{k+1}\alpha=0$。若 $A^k\alpha=0$，则 $A^{k-1}\alpha\in M$，从而 $\bar A^{k-1}\bar\alpha=0$，与循环空间维数为 $k$ 矛盾。故 $A^k\alpha\ne0$，由循环空间的无关性结论，$\dim I(\alpha)=k+1$。
+此外
+\[
+ \varphi(I(\alpha))=I(\bar\alpha),\qquad
+ I(\alpha)\cap M=L(A^k\alpha).
+\]
+因为对 $\beta=\sum_{j=0}^k b_j A^j\alpha$，其像为 $\sum_{j=0}^{k-1}b_j\bar A^j\bar\alpha$，而像中前 $k$ 个基向量无关，故 $\varphi(\beta)=0$ 当且仅当前 $k$ 个系数全为零。
+
+\paragraph{命题1.4（原证明跨页）}
+数域 $K$ 上有限维空间的任一幂零变换可在某组基下化为 Jordan 形矩阵。
+按命题1.2，只需证明空间可分解为循环不变子空间的直和。原书对空间维数归纳：一维时幂零变换为0；若 $A=0$，任取基即得全部一阶块。否则 $M=\ker A\ne0$，商空间维数下降；由归纳假设
+\[
+ \bar V=I(\bar\alpha_1)\oplus\cdots\oplus I(\bar\alpha_s),
+ \quad k_i=\dim I(\bar\alpha_i)\ge1.
+\]
+各 $\alpha_i$ 为代表元，由命题1.3，$I(\alpha_i)$ 维数为 $k_i+1$。先证 $A^{k_i}\alpha_i$（$1\le i\le s$）在 $M$ 内线性无关。若 $\sum_i c_iA^{k_i}\alpha_i=0$，则 $\sum_i c_iA^{k_i-1}\alpha_i\in M$。施以 $\varphi$ 后得
+\[
+ \sum_i c_i\bar A^{k_i-1}\bar\alpha_i=0.
+\]
+由于商空间的循环空间之和为直和，且各末端向量非零，故全部 $c_i=0$。
+将这些无关向量扩充为 $M$ 的一组基
+\[
+ A^{k_1}\alpha_1,\ldots,A^{k_s}\alpha_s,\beta_1,\ldots,\beta_t.
+\]
+令 $N=L(\beta_1,\ldots,\beta_t)$，则 $AN=0$。
+现证明 $I(\alpha_1)+\cdots+I(\alpha_s)+N$ 为直和。设 $\sum_i u_i+v=0$，$u_i\in I(\alpha_i),v\in N$。取商空间中的像，因 $\varphi(v)=0$ 及各 $I(\bar\alpha_i)$ 直和，故各 $\varphi(u_i)=0$，从而 $u_i=b_i A^{k_i}\alpha_i$。代回后利用上述 $M$ 的基的无关性，得各 $u_i=0,v=0$。
+整理者补充闭合：任意 $x\in V$，其像可分解于各 $I(\bar\alpha_i)$，可分别提升为 $u_i\in I(\alpha_i)$，因而 $x-\sum_i u_i\in M$。而 $M$ 由各 $A^{k_i}\alpha_i$ 与 $\beta_j$ 张成，所以 $x\in\sum_i I(\alpha_i)+N$。这与直和性结合给出 $V=\bigoplus_i I(\alpha_i)\oplus N$。再将 $N$ 按其基分为一维循环空间，即由命题1.2得 Jordan 形。原书关于张成性的续页尚待下一轮回核，本段补充不冒充原文。
+% 下一轮从PDF第87页回核命题1.4原证明尾部。
 
 \end{document}
