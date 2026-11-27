@@ -5541,9 +5541,9 @@ $U_i=\{0\}\cup\bigcup_{g\in I_i}U(g)$。
 插入0用于包含平凡扩张，不意味着格子
 新增一个跳跃重数。
 源 \texttt{universalSide} 把允许格子 $L$
-与 $C=Z_f(L)$（平凡群作用）和
-$\alpha=\operatorname{id}$ 组装成
-\texttt{PairingSide}。
+与 $C=Z_f(L)$（平凡群作用）和 $\alpha=\operatorname{id}$ 组装成
+\texttt{PairingSide}，需原格子为 \texttt{InClass} 且 $K=\bot$（晶体侧）、
+chart 的子群 $\Gamma'$ 满足 $F$ 条件。
 这里 $C$ 是有限自由格子，不是模 $p^m$ 的
 任意关系解模；上一轮图格子与局部对偶
 正是为从扭系数问题进入此接口。
@@ -5557,9 +5557,10 @@ $P.\mathrm{ScaledCupBounds}(a,c,x)$，
 直接按定义的推导：对当前拓扑应用
 开嵌入假设，scaled 条件即
 $P.\mathrm{CupBounds}(c,p^a x)$。
-其中配对已经包含所有模数与配对见证，
-不能只证明某个固定模数下普通 cup
-在 $H^2$ 中为零便替换全部量词。
+此处 $\mathcal Q\subseteq\mathrm{InClass}(F,\bot,U)$，
+目标格子属 $\mathrm{InClass}(F,\bot,U')$，且 chart 到局部 Galois 群为开嵌入。
+配对已经包含所有模数与配对见证，第三侧由原配对的第三晶体 cocycle 构造；
+不能只证明某个固定模数下普通 cup 在 $H^2$ 中为零便替换全部量词。
 
 \subsection{深度提升的相对长度和低跳跃总和} % 原v0.283
 源 \texttt{FewLowJumps.relLength\_deepConstants\_le}：
@@ -5567,9 +5568,13 @@ $D_i(t,o)=\mathrm{deepConstants}(i,t,o)$ 为满足指数及不变条件的
 局部元素在平凡商格子的像，提高 $o$ 不改变表示。
 每格成本 $c_a(n)=v_p(n)+d+3a$，
 $d=0$ 若 $e=1$，否则 $v_p(e)+1$；成本中 $v_p(0)=0$。
+固定字母 $i$、层 $a$，$i'=\sigma^{-a}i$。
 从 $o_a(u)$ 到 $o'_a(u)$ 的步长成本若至多
-$A+B1_{[-\eta,\eta]}(u)$，在源反单调、最低指数、无非零 $p$ 倍数区间条件下，
-相对长度至多 $Ar_i+Bn_i$（总及低跳跃重数乘 $f$）。
+$A+B1_{[-\eta,\eta]}(u)$，需对所有层 $b$ 及其跳跃有 $-u\le o_b(u)$，
+且 $b\ne a$ 时 $o'_b(u)\le o_b(u)$，$o'_a$ 在 $U_{i'}$ 上反单调，
+开区间 $(o_0(v),o_0(v)+p^a)$ 内无 $p$ 的倍数。
+则相对长度 $\mathrm{relLength}(D_i(0,o),D_i(0,o'))\le Ar_{i'}+Bn_{i'}$，
+其中 $r_{i'},n_{i'}$ 分别控制总及低跳跃重数乘 $f$。
 源 \texttt{exists\_comb\_of\_jumpMultiplicity\_le}：
 重数至多 $h$ 时，$fh+1$ 个深度元素有整组合，
 最小估值系数归一为1，落入提高指数子模加 $E$ 倍子模。
@@ -5579,8 +5584,14 @@ $A+B1_{[-\eta,\eta]}(u)$，在源反单调、最低指数、无非零 $p$ 倍数
 仍消费真实 Kisin 首项空间维数、提升操作及
 $E^{p^a}-\phi^a(E)\in pA_{\inf}$。
 
-源 \texttt{exists\_relLength\_deepConstants\_le} 的三阶段：
-从 $-\eta$ 至0逐低跳跃，成本 $an_i$；
+源 \texttt{exists\_relLength\_deepConstants\_le} 在非分歧 chart、$p\ge5$，
+$1\le\eta$、$b_i+W+\eta\le(p-3)a$、
+$6(a+\eta+W)<b_i$、$\texttt{NoMultipleNear}(p,6(a+\eta+W),b_i)$
+及相应跳跃窗口下，构造目标指数 $o_i(l,u)$：
+若 $\varepsilon_i=1$，取 $\mathrm{raisedAtE}(2a+\eta)$；
+否则 $l=0$ 取 $b_i+W+2a$，$l=1$ 取 $W+1-u+2a1_{[-\eta,\eta]}(u)$，
+其余层取 $-u$。$\mathrm{raisedAtE}(c)$ 为第0层常指数 $c$、其余层 $-u$。
+三阶段：从 $-\eta$ 至0逐低跳跃，成本 $an_i$；
 需反向窗口的侧移到指定 $p$ 倍数邻域，成本 $(a+1)n_i$；
 前一字母提升一般指数 $W+1$ 及低跳跃额外 $2a$，
 成本 $3(W+1)r_{\sigma^{-1}i}+6an_{\sigma^{-1}i}$。
@@ -5595,15 +5606,20 @@ $\le (2a+1)n_i+3(W+1)r_{\sigma^{-1}i}+6an_{\sigma^{-1}i}$。
  \le(8a+1)\sum_i n_i+3(W+1)\sum_i r_i
  \le11\sum_i((a+1)n_i+(W+1)r_i).
 \]
-$V$ 先于所有另一侧 $c$ 选择；三侧切点配对仍是实际前件。
+$V$ 先于所有另一侧 $T,P,c$ 选择；
+源对所有字母取切点（最近严格前方距离1）、leading 由 $\varepsilon_i$ 决定，
+三侧切点配对仍是实际前件。此为 \texttt{exists\_scaledCupBounds\_few\_low\_jumps} 的全称量词。
 $n_i=f\sum_{g\in I_i}n(g)$、$r_i=f\sum_{g\in I_i}r(g)$，
 $\sum_i n_i\le f[O:\mathbb Z_p]\mu$、$\sum_i r_i\le f[O:\mathbb Z_p]r$。
 最终 $O$ 稳定正交子模包含 $V$，不要求中间 $V$ 为 $O$ 模；
 $\operatorname{length}_{\mathbb Z_p}M=f_O\operatorname{length}_O M$，
 $[O:\mathbb Z_p]=e_Of_O$，故除以 $[O:\mathbb Z_p]$ 得
 $\mathrm{nlen}(Z_f(L)/(Z_f(L)\cap\mathcal Q^\perp))\le11f(\mu(a+1)+r(W+1))$。
-不重复乘系数嵌入数。此为 \texttt{few\_low\_jumps} 的长度接口，
-不代替 period 格子的安全性证明。
+不重复乘系数嵌入数。另一个零缺陷分支需要
+所有 $U(g),U'(g)$ 均避 $[-a,0)$，或所有 $U'(g)\subseteq[-\eta,0]$；
+源以零指数的 \texttt{scaledCupBounds\_of\_killsCokernel} 证明，
+不能从上面的非零长度上界推出零缺陷。
+此为 \texttt{few\_low\_jumps} 的长度接口，不代替 period 格子的安全性证明。
 
 \subsection{有限 Frobenius 切点覆盖与传播} % 原v0.283
 核对 \texttt{New/Lift/SparseThickLetters.lean}
@@ -5662,19 +5678,34 @@ leading 分四种情况检查；这些 period 格子
 的安全性引理须独立验收。
 
 在 \texttt{scaledCupBounds\_of\_cut\_windows}
-中，设辅助参数 $\kappa$ 满足
-$12(J+1)X<\kappa$，且每个切点三侧
-有相应 $\mathrm{KillsCokernel}$ 见证。
-源深度预算用 $25\kappa$、$25\kappa$、
-$\kappa$，总和 $51\kappa$。
+中，设辅助参数 $\kappa$ 满足 $12(J+1)X<\kappa$；
+源 chart 分歧指数记为 $e_K$，目标湮灭指数记为 $E_*$（区别于分歧指数）。
+保留 $V+4\eta\le W\le n$、$W\le G$、$\beta_i+s_i+W\le2b$、
+$s_i+W\le pn$、$G\le(p-1)n$、$1\le\eta$、
+$(J+1+\mathrm{differentExp}+\lfloor\log_p(2b)\rfloor)n+
+ \mathrm{differentExp}G\le X$、
+$e_K(2b)\le p^{J+1}X$、$8e_K\le p^{J+1}$，
+及 $p\ge5$ 时 $\beta_i+W\le(p-3)s_0$。
+切点必须满足二者之一：
+$s_i=0$ 且所有未来 $1\le t\le J$ 有 $\beta_{\sigma^t i}+W\le G$；
+或 $s_i<\beta_i$、chart 非分歧、$p\ge5$、$s_0\le\kappa+s_i$。
+源 \texttt{killsCokernel\_at\_cut} 在上述条件下给三侧所需见证。
+此外最近切点之间须满足源 \texttt{scaledCupBounds\_of\_cut\_windows} 的符号／长间隔析取，
+单有 $2J+1$ 的覆盖距离不充分。
+三侧深度指数 $25\kappa,25\kappa,\kappa$，要求 $E_*\ge51\kappa$；
+不把 $51\kappa$ 与 chart 分歧指数比较。
 在 sparse-thick 分支取
-$n=2W$、$s_i=0$，使用上面覆盖；
+$n=2W$、$s_i=0$，使用上面覆盖；另需符号常值或非分歧且 $p\ge7$，
+$G+V\le\eta$、$11(p^J+1)W\le b$ 及
+$4(J+1+\mathrm{differentExp}+\lfloor\log_p(2b)\rfloor)W\le X$。
 源最终指数为 $10^4X(J+1)$。
 在 two-sizes 分支取
 $J=1$、$n=K$，
 $s_i=\max(\lfloor b/p\rfloor-7K,0)$
 若 $\sigma i$ thick，否则0；
 切点是 $s_i<\beta_i$ 的字母。
+此支需非分歧、$p\ge7$、$5W\le G\le b$、
+$b<Kp^2$、$2G<Kp$、$W\le K$。
 实际源指数为 $10^4K(\lfloor\log_p(2b)\rfloor+1)$。
 这两个专用取参仍消费源
 \texttt{killsCokernel\_at\_cut} 的理想递推、
