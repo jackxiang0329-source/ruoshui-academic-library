@@ -8,6 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+COLLECTION = ROOT / "books" / "linear-algebra-1000"
 EXERCISE = re.compile(
     r"\\begin\{(bookexercise|supplementexercise)\}\{(\d+)\}"
     r"(?:% (\d\d-\d\d) n=(\d+))?\n(.*?)\n\\end\{\1\}",
@@ -28,16 +29,16 @@ def ensure(condition, message):
 
 
 def read_csv(name):
-    with (ROOT / "docs" / name).open(encoding="utf-8-sig", newline="") as handle:
+    with (COLLECTION / "docs" / name).open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.reader(handle))[1:]
 
 
 def check_sources():
     expected_files = [f"{i:02}.tex" for i in range(1, 21)]
     for directory in ("chapters", "guide/chapters"):
-        found = [p.name for p in sorted((ROOT / directory).glob("*.tex"))]
+        found = [p.name for p in sorted((COLLECTION / directory).glob("*.tex"))]
         ensure(found == expected_files, f"Expected exactly chapters 01–20 in {directory}.")
-    contents = (ROOT / "contents.tex").read_text(encoding="utf-8")
+    contents = (COLLECTION / "contents.tex").read_text(encoding="utf-8")
     all_prompts = set()
     questions = []
     hint_groups = []
@@ -46,8 +47,8 @@ def check_sources():
     times = {"1": "15–25 分钟", "2": "25–40 分钟", "3": "40 分钟以上"}
 
     for chapter, filename in enumerate(expected_files, start=1):
-        source = (ROOT / "chapters" / filename).read_text(encoding="utf-8")
-        guide = (ROOT / "guide" / "chapters" / filename).read_text(encoding="utf-8")
+        source = (COLLECTION / "chapters" / filename).read_text(encoding="utf-8")
+        guide = (COLLECTION / "guide" / "chapters" / filename).read_text(encoding="utf-8")
         heading = CHAPTER.match(source)
         start = 50 * (chapter - 1) + 1
         end = start + 49
@@ -171,7 +172,7 @@ def check_guide(pdf, topics, groups):
 
 def check_zhang_sources():
     """检查独立教材的题答序列、交叉引用与环境嵌套。"""
-    source = (ROOT / "books" / "zhang-challenging-problems.tex").read_text(encoding="utf-8")
+    source = (ROOT / "books" / "zhang-challenging-problems" / "main.tex").read_text(encoding="utf-8")
     source = re.sub(r"(?<!\\)%[^\n]*", "", source)
     expected = [f"{chapter}.{number}" for chapter, count in enumerate((51, 91, 112, 128, 51), 1)
                 for number in range(1, count + 1)]
