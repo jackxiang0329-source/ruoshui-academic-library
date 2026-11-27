@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--6325行；累计6119源行，本轮523源行，下一断点6326（§3.5 一些例子）。本轮校订§3.4正文、两道例题及十八道习题；3.4第7题题面尺寸待核；此前残缺题目、插图及候选修订记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--6931行；累计6725源行，本轮606源行，下一断点6932（§3.6 线性方程组）。本轮校订§3.5八道例题及八道习题；补全矩形转置、实数域同号及整数环可逆条件；此前待核记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -1966,5 +1966,66 @@ $\operatorname{adj}(\operatorname{adj}A)=(\det A)^{n-2}A$；两端是矩阵元�
  \qquad 0<d_1\mid d_2\mid\cdots\mid d_r.
 \]
 证明：允许交换行列、变号及整数倍加，它们的逆也为整数初等操作。若矩阵非零，选一个非零元素移到左上并变号为正主元 $d$。用 Euclid 带余除法清除首列与首行：若某元素不能被 $d$ 整除，倍加产生绝对值严格小于 $d$ 的非零余数，将其交换到主元位置，重新开始；若能整除，直接清零。主元每次重启严格减小，故终能清出首行首列。若剩余块有元素不被 $d$ 整除，将该元素所在行加至首行（不改变首列主元），再作列带余除法，产生更小正主元。此过程同样有限终止，最终得到 $\operatorname{diag}(d,B)$ 且 $d$ 整除 $B$ 的全部元素。对 $B$ 归纳；其中所有允许操作仍保持各元素为 $d$ 的倍数，故后续非零对角元素均为 $d$ 的倍数，结合归纳所得整除链即得结论。记录所有操作的逆得到 $P,Q$。零矩阵时 $r=0$，所有块为空或零；非零对角个数由域上秩不变性知恰为 $r$。
+
+
+\section{一些例子}
+以下利用相抵标准形及分块初等变换处理矩阵方程与秩不等式。
+\entry{例3.5.1} $A\in F^{m\times n}$ 列满秩当且仅当 $m\ge n$ 且存在可逆 $P$ 使 $A=P\binom{I_n}{0}$。必要性：由秩标准形写 $A=R\binom{I_n}{0}T$，其中 $R,T$ 可逆，取 $P=R\operatorname{diag}(T,I_{m-n})$。充分性由秩在可逆左乘下不变即得。转置可得行满秩的对应结论。
+\entry{例3.5.2（满秩分解）} $\operatorname{rank}A=r\ge1$ 当且仅当 $A=BC$，其中 $B\in F^{m\times r}$ 列满秩、$C\in F^{r\times n}$ 行满秩。若 $A=PJ_rQ$，取 $B=P\binom{I_r}{0}$、$C=(I_r,0)Q$ 即得。反之由上例分别将 $B,C$ 写成此形式，故 $BC$ 的秩为 $r$。零矩阵可用零列、零行的空矩阵作统一解释。
+\entry{例3.5.3} 求 $A^TX=X^TA$（$A,X$ 同为 $m\times n$）的通解。固定分解 $A=PJ_rQ$，置 $Y=P^TXQ^{-1}$，原方程等价于 $J_r^TY=Y^TJ_r$（原稿漏写矩形标准形的转置）。按前 $r$ 行列分块，条件正是 $Y_{11}^T=Y_{11},Y_{12}=0$。因此
+\begin{equation*}
+ X=P^{-T}\begin{pmatrix}Y_{11}&0\\Y_{21}&Y_{22}\end{pmatrix}Q,
+ \qquad Y_{11}=Y_{11}^T.\tag{3.5.1}
+\end{equation*}
+$Y_{21},Y_{22}$ 任意，尺寸分别为 $(m-r)\times r,(m-r)\times(n-r)$。所有变换可逆，故无遗漏；原稿回代中误将 $Y$ 写作 $X$，已修正。
+\entry{例3.5.4} 秩为 $r$ 的实对称方阵 $S$ 至少有一个非零 $r$ 阶主子式，且全部非零 $r$ 阶主子式同号。
+证明：写 $S=PJ_rQ$，令 $R=P^{-1}Q^T$。对称性给出 $RJ_r=J_rR^T$，故 $R_{21}=0,R_{11}=R_{11}^T$，其中 $R_{11}$ 为 $r$ 阶块。由 $R$ 可逆知 $R_{11}$ 可逆。令 $U$ 为 $P$ 的前 $r$ 列，则
+$S=PJ_rR^TP^T=UR_{11}U^T$。于是任意 $r$ 元行列指标集合 $I$ 满足
+\begin{equation*}
+ \det S[I,I]=(\det U[I,[r]])^2\det R_{11}.\tag{3.5.2}
+\end{equation*}
+$U$ 列满秩，至少有一个非零 $r$ 阶子式；实数非零平方为正，故结论成立。原稿在 $R$ 的分块式中误置转置及零块，本证明统一修正。$r=0$ 以空主子式为1。
+\entry{例3.5.5} 幂等矩阵 $A^2=A$ 的秩等于迹。写 $A=PJ_rQ$，由幂等性得 $J_r(QP)J_r=J_r$。所以 $QP$ 的左上块为 $I_r$，从而
+$P^{-1}AP=J_rQP=\begin{pmatrix}I_r&R_{12}\\0&0\end{pmatrix}$。
+其特征多项式为 $\lambda^{n-r}(\lambda-1)^r$，比较 $\lambda^{n-1}$ 系数得 $\operatorname{Tr}A=r$。亦可直接用迹的循环不变性。
+
+\subsection*{分块初等变换与秩}
+交换两组行或列由相应置换矩阵实现；对某行块左乘可逆矩阵，由可逆块对角矩阵左乘实现；向另一行块加上某行块的矩阵倍，由对角为单位阵的块三角矩阵左乘实现。列变换类推。各块尺寸必须相容，逆变换分别为逆置换、逆矩阵乘法、反向倍加。
+例如 $\begin{pmatrix}I&0\\D&I\end{pmatrix}\begin{pmatrix}A&B\\C&E\end{pmatrix}=\begin{pmatrix}A&B\\C+DA&E+DB\end{pmatrix}$，令 $D=-CA^{-1}$ 即得到 Schur 消元。
+三个常用事实：子矩阵的秩不超过原矩阵的秩；$\operatorname{rank}\operatorname{diag}(A,B)=\operatorname{rank}A+\operatorname{rank}B$（分别化为标准形）；块三角矩阵 $\begin{pmatrix}A&C\\0&B\end{pmatrix}$ 的秩至少为两对角块秩之和，因为选择两个非零最高阶子式后得到非零块三角子式。下三角情况由转置得出。
+\entry{例3.5.6（Frobenius 秩不等式）} 对尺寸相容的 $A,B,C$，
+\begin{equation*}
+ \operatorname{rank}(AB)+\operatorname{rank}(BC)
+ \le\operatorname{rank}B+\operatorname{rank}(ABC).\tag{3.5.3}
+\end{equation*}
+证明：矩阵 $M=\begin{pmatrix}AB&0\\B&BC\end{pmatrix}$ 的秩至少为 $\operatorname{rank}(AB)+\operatorname{rank}(BC)$。对上行块减去下行块的 $A$ 倍，得 $\begin{pmatrix}0&-ABC\\B&BC\end{pmatrix}$；再将第二列块减去第一列块的 $C$ 倍，得 $\begin{pmatrix}0&-ABC\\B&0\end{pmatrix}$。交换列块并变号后即为 $\operatorname{diag}(ABC,B)$。因此 $\operatorname{rank}M=\operatorname{rank}(ABC)+\operatorname{rank}B$。等号成立当且仅当 $M$ 与 $\operatorname{diag}(AB,BC)$ 相抵。
+令中间因子为 $I_n$，结合乘积秩上界，得到 Sylvester 不等式
+\[
+ \operatorname{rank}A+\operatorname{rank}B-n
+ \le\operatorname{rank}(AB)\le
+ \min(\operatorname{rank}A,\operatorname{rank}B).
+\]
+\entry{例3.5.7} 若 $\sum_{i=1}^k A_i=I_n$，则全部 $A_i$ 幂等当且仅当 $\sum_i\operatorname{rank}A_i=n$。必要性由例3.5.5及迹的线性性。充分性：由满秩分解可知矩阵秩等于其列空间维数（独立列数等于非零最高阶子式阶数，亦可由初等消元得到）。记 $V_i=\operatorname{im}A_i$，因和为单位阵，任一向量 $v=\sum_i A_iv$，故 $\sum_i V_i=F^n$。秩和等于 $n$ 说明该和为直和。若 $v\in V_i$，直和分解唯一，故 $A_iv=v,A_jv=0$（$j\ne i$）。于是 $A_i^2=A_i$，并且 $A_iA_j=0$（$i\ne j$）。特别地 $A$ 幂等当且仅当 $\operatorname{rank}A+\operatorname{rank}(I-A)=n$。
+\entry{例3.5.8（Roth, 1952）} 给定 $A\in F^{m\times n},B\in F^{p\times q},C\in F^{m\times q}$，矩阵方程
+\begin{equation*}
+ AX-YB=C,\quad X\in F^{n\times q},\ Y\in F^{m\times p}\tag{3.5.7}
+\end{equation*}
+有解当且仅当 $\operatorname{diag}(A,B)$ 与 $\begin{pmatrix}A&C\\0&B\end{pmatrix}$ 相抵。
+必要性：将前一矩阵左乘 $\begin{pmatrix}I&-Y\\0&I\end{pmatrix}$、右乘 $\begin{pmatrix}I&X\\0&I\end{pmatrix}$，即得后一矩阵。
+充分性：选可逆 $P,Q,R,T$ 使 $PAQ=J_r,RBT=J_s$，其中 $r,s$ 分别为 $A,B$ 的秩。按前 $r$ 行、前 $s$ 列将 $C'=PCT$ 分成四块。对 $\begin{pmatrix}J_r&C'\\0&J_s\end{pmatrix}$ 以两个单位块为主元消去 $C'$ 的前三块，余下秩为 $r+s+\operatorname{rank}C'_{22}$。相抵假设迫使 $C'_{22}=0$。取
+\[
+ L=\begin{pmatrix}0&C'_{12}\\0&0\end{pmatrix}_{n\times q},
+ \quad K=\begin{pmatrix}C'_{11}&0\\C'_{21}&0\end{pmatrix}_{m\times p}.
+\]
+则 $J_rL+KJ_s=C'$。因此 $X=QLT^{-1},Y=-P^{-1}KR$ 即为一组解。各矩形零块尺寸由分块确定。
+\subsection*{习题 3.5}
+\entry{1} 若 $\operatorname{rank}A^k=\operatorname{rank}A^{k+1}$，因 $\operatorname{im}A^{k+1}\subseteq\operatorname{im}A^k$ 且维数相同，两空间相等。对等式反复作用 $A$，得以后各幂的像空间相等，故秩保持不变。
+\entry{2} $AB-I=(A-I)B+(B-I)$。由秩和不等式及乘积秩上界，$\operatorname{rank}(AB-I)\le\operatorname{rank}(A-I)+\operatorname{rank}(B-I)$。
+\entry{3} 对斜对称 $K$（数域特征零），若非零，选非零非对角元素 $a$，同时交换行列使其成为 $(1,2)$ 元素。用合同倍加消去该二阶块与其他块之间的交叉项（习题2.5第5题），得到 $\operatorname{diag}(\begin{pmatrix}0&a\\-a&0\end{pmatrix},K_1)$，$K_1$ 仍斜对称。归纳得秩 $r$ 为偶数，且 $K=UDU^T$，其中 $U$ 列满秩，$D$ 为 $r$ 阶可逆斜对称块。故 $\det K[I,I]=(\det U[I,[r]])^2\det D$，至少一个非零。实数域上 $\det D$ 是正数（等于各非零二阶块的 $a^2$ 之积），所以全部非零最高阶主子式为正。原题未明确实数域，同号的说法只在实数域有意义；复数域上保留偶秩和存在非零主子式的结论。
+\entry{4} $AB=BA=0$ 且 $\operatorname{rank}A^2=\operatorname{rank}A$，故 $\operatorname{im}A\cap\ker A=\{0\}$，并有 $F^n=\operatorname{im}A\oplus\ker A$。在此分解下 $A=\operatorname{diag}(A_1,0)$，$A_1$ 可逆；由 $AB=BA=0$ 得 $B=\operatorname{diag}(0,B_2)$。因此 $\operatorname{rank}(A+B)=\operatorname{rank}A+\operatorname{rank}B$。
+\entry{5} 取 $k=n$，矩阵幂的秩非增且为非负整数，由第1题知 $\operatorname{rank}A^k=\operatorname{rank}A^{k+1}$，像空间已稳定，故 $\operatorname{rank}(A^{2k})=\operatorname{rank}A^k$。又 $A^kB^k=B^kA^k=0$，应用第4题即得 $\operatorname{rank}(A^k+B^k)=\operatorname{rank}A^k+\operatorname{rank}B^k$。
+\entry{6} $\operatorname{im}(AB)\subseteq\operatorname{im}A$，秩相等当且仅当两空间相等，亦即 $A$ 每列均为 $AB$ 各列的线性组合，这等价于存在 $C\in F^{m\times n}$ 使 $A=ABC$。若再有 $(AB)^2=AB$，则 $ABA=(AB)^2C=ABC=A$，故 $(BA)^2=BABA=BA$。
+\entry{7} 用整数 Euclid 算法对行向量 $(a_1,\ldots,a_n)$ 实施列交换、变号及整数倍加，逐步把非零元素的绝对值降至正最大公因数 $d$，其余元素消为零。操作矩阵的乘积 $P$ 在整数环上可逆，故 $(a_1,\ldots,a_n)P=(d,0,\ldots,0)$。全零时取 $d=0,P=I$。
+\entry{8} 应明确要求在整数环上可逆，即行列式为 $\pm1$，否则原断言不成立（例如 $\operatorname{diag}(2,1)$）。若存在此类矩阵 $M$，沿首行展开，任何首行元素的公因数都整除 $\det M=\pm1$，故首行互素。反之若首行互素，由第7题得到 $aP=e_1^T$，从而 $a=e_1^TP^{-1}$，故 $P^{-1}$ 是所求整数可逆矩阵。
 
 \end{document}

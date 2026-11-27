@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--1284行；累计4550源行，本轮246源行，下一断点601--800第1285行（§3.3 矩阵的逆方阵和秩）。本轮校订§3.2正文、一例及十三道习题；3.2.11第二小题末项待核、3.2.12互补指标勘误；此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
+源文件 401--600，第6574--9839行；601--800，第1--1798行；累计5064源行，本轮514源行，下一断点601--800第1799行（§3.4 初等变换和矩阵的相抵）。本轮校订§3.3正文、四道例题及二十七道习题；3.3.1(1)数字疑似合并待核、3.3.25秩和条件已给反例及修订；此前待核记录保留。习题1.2.13 原文残缺，明确标记待核。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -1743,5 +1743,116 @@ $(-1)^{i+j+k+p}\det A[I^c,J^c]\det A$。
 \]
 原稿右端把补行、补列写成 $I^c,J^c$，与左端伴随矩阵的转置关系不符。证明：将 $A$ 的行按 $J,J^c$、列按 $I,I^c$ 重排为 $M$，则 $\det M=\varepsilon\det A$，其中 $\varepsilon=(-1)^{\sum I+\sum J}$，并且 $M^{-1}$ 的左上 $k$ 阶块是 $A^{-1}[I,J]$。若 $M$ 及右下块 $D=A[J^c,I^c]$ 可逆，由 Schur 消元（直接分块行倍加）得 $\det M=\det D\det(M_{11}-M_{12}D^{-1}M_{21})$，而逆矩阵左上块为括号中矩阵的逆。故 $\det A^{-1}[I,J]=\det D/\det M$。乘以 $(\det A)^k$ 得公式。一般情形在重排后的 $M$ 上加 $tI$，整体及右下块除有限个 $t$ 外可逆；两边均为多项式，故 $t=0$ 时也成立。$k=n$ 时空补块行列式为1。排列符号 $\delta_{j_1\cdots j_n}^{i_1\cdots i_n}$ 正等于 $\varepsilon$，与原题记号相容。
 \entry{3.2.13} 对 $n\ge2$，满秩 $A$ 的伴随为 $(\det A)A^{-1}$，故满秩；秩 $n-1$ 时有非零余子式且全部二阶伴随子式由上题为零，故伴随秩1；秩小于 $n-1$ 时全部余子式为零，故伴随秩0。三类互斥且穷尽，亦证明各逆命题。若 $A$ 可逆，由伴随公式及3.2.4得 $\operatorname{adj}(\operatorname{adj}A)=(\det A)^{n-2}A$；多项式微扰将结论扩展至奇异矩阵。$n=2$ 时右端直接为 $A$；$n=1$ 时伴随恒为 $(1)$，原题秩分类及负幂表达不适用。最后 $\operatorname{adj}(AB)=\operatorname{adj}B\operatorname{adj}A$ 见习题3.1.4。
+
+
+\section{矩阵的逆方阵和秩}
+\entry{定义3.3.1} 经典伴随方阵 $A^{(*)}=\operatorname{adj}A=(A_{kj})_{jk}$，其中 $A_{jk}$ 为元素 $a_{jk}$ 的代数余子式；不可与共轭转置 $A^*$ 混同。
+\entry{引理3.3.2} 由定理2.3.5的余子式正交关系，$A\operatorname{adj}A=\operatorname{adj}A\,A=(\det A)I_n$。
+\entry{定义3.3.3--3.3.4} 方阵非异指 $\det A\ne0$，可逆指存在同阶 $B$ 使 $AB=BA=I_n$。
+\entry{定理3.3.5} 非异与可逆等价，且逆唯一，公式为
+\begin{equation*}
+ A^{-1}=(\det A)^{-1}\operatorname{adj}A.\tag{3.3.6}
+\end{equation*}
+若非异，伴随恒等式验证右式为逆；若可逆，$1=\det(AB)=\det A\det B$ 保证非异。若 $B,C$ 均为逆，则 $B=B(AC)=(BA)C=C$。
+由乘回单位阵及唯一性可得
+\begin{align*}
+ (A^{-1})^{-1}&=A,&(AB)^{-1}&=B^{-1}A^{-1},\\
+ (cA)^{-1}&=c^{-1}A^{-1}\ (c\ne0),&
+ (A^T)^{-1}&=(A^{-1})^T,\\
+ (\bar A)^{-1}&=\overline{A^{-1}},&
+ (A^*)^{-1}&=(A^{-1})^*,\\
+ \det A^{-1}&=(\det A)^{-1}.
+\end{align*}
+多因子乘积的逆为各逆按反序相乘。对线性方程组 $Ax=\beta$，若 $A$ 非异，唯一解为 $A^{-1}\beta$，其第 $j$ 个分量为 $\sum_k b_kA_{kj}/\det A$，即定理2.5.1的 Cramer 公式。
+\subsection*{打洞技巧（Schur 补）}
+设 $H=\begin{pmatrix}B&C\\D&G\end{pmatrix}\in F^{n\times m}$，$B$ 为可逆 $r$ 阶块，$C,D,G$ 尺寸分别为 $r\times(m-r),(n-r)\times r,(n-r)\times(m-r)$。原稿把 $G$ 写作方阵，并在右乘矩阵中误用 $I_{n-r}$，现按矩形情形统一。
+置 $S=G-DB^{-1}C$，
+$L=\begin{pmatrix}I_r&0\\-DB^{-1}&I_{n-r}\end{pmatrix}$，
+$R=\begin{pmatrix}I_r&-B^{-1}C\\0&I_{m-r}\end{pmatrix}$。
+直接相乘有
+\[
+ LH=\begin{pmatrix}B&C\\0&S\end{pmatrix},\quad
+ HR=\begin{pmatrix}B&0\\D&S\end{pmatrix},\quad
+ LHR=\operatorname{diag}(B,S).
+\]
+\entry{定理3.3.6} 若 $H$ 是方阵，$B$ 非异，则 $\det H=\det B\det S$。这是由于 $\det L=\det R=1$，而右端块对角。若 $H$ 亦非异，$S$ 非异，且
+$H^{-1}=R\operatorname{diag}(B^{-1},S^{-1})L$。此式可直接乘回验证。
+\entry{例3.3.1} 原矩阵
+$H=\begin{pmatrix}1&2&3&7\\2&0&1&0\\0&3&0&2\\2&1&1&1\end{pmatrix}$。
+以左上二阶块 $B$ 为主元，$B^{-1}=\begin{pmatrix}0&1/2\\1/2&-1/4\end{pmatrix}$，得到
+$S=\begin{pmatrix}-15/4&-17/2\\-5/4&-5/2\end{pmatrix}$，
+故 $\det H=(-4)(-5/4)=5$。经精确整数行列式独立核验。
+\entry{例3.3.2（摄动法）} 若四个同阶块组成 $H=\begin{pmatrix}B&C\\D&G\end{pmatrix}$，且 $BC=CB$，则 $\det H=\det(GB-DC)$。
+当 $B$ 非异，$B^{-1}C=CB^{-1}$，由 Schur 公式得 $\det H=\det(G-DCB^{-1})\det B=\det(GB-DC)$。一般用 $B+tI$ 代替 $B$，仍与 $C$ 交换，且除有限个 $t$ 外非异。两端均为 $t$ 的多项式，故恒等，取 $t=0$ 即得。不必额外选择趋零序列。
+\entry{定义3.3.7} 非零矩阵的非零子式最大阶数为秩；零矩阵秩为0。
+\entry{引理3.3.8} $0\le\operatorname{rank}A\le\min(n,m)$；非零标量倍乘、转置、共轭及共轭转置均保持秩。因为各对应子式分别乘非零标量幂、转置或共轭，非零性不变。
+\entry{定义3.3.9} 矩阵满秩指秩为 $\min(n,m)$。
+\entry{定理3.3.10} 对 $n$ 阶方阵，非异、可逆、满秩三者等价，因为满秩当且仅当 $\det A\ne0$，再应用定理3.3.5。其余方阵称退化或奇异。
+\entry{定理3.3.11} 秩为 $r$ 当且仅当存在非零 $r$ 阶子式，且当 $r<\min(n,m)$ 时全部 $r+1$ 阶子式为零。必要性由定义；充分性由高阶子式沿前 $r+1$ 行作 Laplace 展开，每项均含零的 $r+1$ 阶子式，故所有更高阶子式为零。对 $r=0$ 使用空子式为1。由非零子式逐阶展开可知，每个 $1\le k\le r$ 都有非零 $k$ 阶子式。
+\entry{例3.3.3} 三行均为 $(1,1,1,0)$ 的矩阵有非零一阶子式，而所有二阶子式为零，故秩1。
+\entry{例3.3.4} $\begin{pmatrix}1&0&2&0\\0&1&0&0\\0&0&1&0\end{pmatrix}$ 左上三阶子式为1，故秩3。
+\entry{定理3.3.12} 对尺寸相容的矩形块，
+\begin{equation*}
+ \operatorname{rank}\begin{pmatrix}A&C\\0&B\end{pmatrix}
+ \ge\operatorname{rank}\operatorname{diag}(A,B)
+ =\operatorname{rank}A+\operatorname{rank}B.\tag{3.3.25}
+\end{equation*}
+取 $A,B$ 的非零最高阶子式，形成块三角子式，其行列式为两者乘积非零，得到下界。对于块对角矩阵，非零子式必须在每个对角块内选择相同数目的行列，否则排列展开中每项均含零元；故其阶数至多两块秩之和，得到等式。转置给出块下三角情形。
+\entry{定理3.3.13} $\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)$。由 Binet--Cauchy，超过任一因子秩的子式全部为零；原稿的中间指标应严格递增，且 $B$ 的列集合应为结果子式的列集合。
+\entry{定理3.3.14} 可逆矩阵左乘或右乘不改变秩。例如 $\operatorname{rank}(PA)\le\operatorname{rank}A$，而 $A=P^{-1}PA$ 给出反向不等式，右乘同理。
+\entry{定理3.3.15} 若 $A$ 为 $n\times m$、$B$ 为 $m\times p$，则
+\begin{equation*}
+ \operatorname{rank}A+\operatorname{rank}B
+ \le m+\operatorname{rank}(AB).\tag{3.3.28}
+\end{equation*}
+由定理3.3.12，$\operatorname{rank}\begin{pmatrix}A&0\\I_m&B\end{pmatrix}\ge\operatorname{rank}A+\operatorname{rank}B$。上行块减下行块的 $A$ 倍，再将右列块减左列块的 $B$ 倍，得到 $\begin{pmatrix}0&-AB\\I_m&0\end{pmatrix}$，其秩为 $m+\operatorname{rank}(AB)$，故成立。
+\subsection*{习题 3.3}
+\entry{3.3.1} 求秩。(1) 按 MD 字面矩阵为 $\begin{pmatrix}14&12\\6&104\\2&1\\5&0\end{pmatrix}$，末两行子式为 $-5$，故秩2。前两行数字可能为 OCR 合并，实际列数待核；不擅自拆分。(2) $\begin{pmatrix}1&0&1&0\\0&0&0&2\\0&2&3&0\\0&0&0&4\end{pmatrix}$，末行为第二行的2倍，取前三行、第1、2、4列所得子式非零，故秩3。
+\entry{3.3.2} $\operatorname{rank}(A+B)\le\operatorname{rank}(A,B)$，因 $A+B=(A,B)\binom{I}{I}$。又 $(A,B)$ 为 $\operatorname{diag}(A,B)$ 左乘 $(I,I)$ 的结果，故其秩不超过两块秩之和。
+\entry{3.3.3} 合并定理3.3.13及3.3.15即得 $\operatorname{rank}A+\operatorname{rank}B-m\le\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)$。
+\entry{3.3.4} 设复矩阵 $A$ 的秩为 $r$。取其非零 $r$ 阶子式的行集合 $I$，则由 Binet--Cauchy，$\det(AA^*)[I,I]=\sum_{|J|=r}|\det A[I,J]|^2>0$，故 $\operatorname{rank}(AA^*)\ge r$；乘积秩上界给出反向。对 $A^*$ 同理，得 $\operatorname{rank}(AA^*)=\operatorname{rank}(A^*A)=r$。零矩阵显然。
+\entry{3.3.5} 选非零元素 $a_{ij}$，取 $\alpha^T$ 为第 $j$ 列、$\beta$ 为第 $i$ 行除以 $a_{ij}$。因为所有二阶子式为零，$a_{kj}a_{i\ell}=a_{ij}a_{k\ell}$，故 $A=\alpha^T\beta$。
+\entry{3.3.6} 取 $A=B=I_n$，则 $(A+B)^{-1}=I_n/2\ne2I_n=A^{-1}+B^{-1}$。
+\entry{3.3.7} 对列向量 $A,B$，按列多重线性展开 $\det(I-\lambda AB^T)$，含两个比例列的项为零，得 $1-\lambda B^TA$。故可逆当且仅当此数非零，逆为
+$I+\lambda AB^T/(1-\lambda B^TA)$，直接乘回即验证。
+\entry{3.3.8} $H=\begin{pmatrix}P&Q\\0&I\end{pmatrix}$，$P-I$ 可逆。令 $K=(P-I)^{-1}Q$，则
+$H=\begin{pmatrix}I&-K\\0&I\end{pmatrix}\operatorname{diag}(P,I)\begin{pmatrix}I&K\\0&I\end{pmatrix}$。
+取幂得 $H^m=\begin{pmatrix}P^m&(P^m-I)(P-I)^{-1}Q\\0&I\end{pmatrix}$。若 $P$ 可逆，负整数幂同样成立。
+\entry{3.3.9} 当 $A_{11}$ 可逆，Schur 消元得到 $\operatorname{diag}(A_{11},A_{22}-A_{21}A_{11}^{-1}A_{12})$，故原秩为 $r$ 当且仅当后一块为零。
+\entry{3.3.10} 删去 $n-s$ 行最多减少 $n-s$ 的秩，因为把删去部分补零为矩阵，其秩不超过 $n-s$，与保留部分的补零矩阵相加即原矩阵（使用3.3.2）。故 $\operatorname{rank}B\ge r+s-n$。
+\entry{3.3.11} 分别删去 $n-s$ 行、$m-t$ 列，秩至多减少其总数，故 $\operatorname{rank}B\ge r+s+t-m-n$。
+\entry{3.3.12} 非零元素最多 $n-1$ 个，写为至多 $n-1$ 个矩阵单位的标量倍之和，由3.3.2秩至多 $n-1$。矩阵 $\operatorname{diag}(1,\ldots,1,0)$ 取得上界。
+\entry{3.3.13} 从 $a_mA^m+\cdots+a_1A+a_0I=0$ 提取 $A$，得到
+$A^{-1}=-a_0^{-1}(a_mA^{m-1}+\cdots+a_1I)$，直接验证双侧逆存在。
+\entry{3.3.14} 对称矩阵 $S$ 秩为 $r$。由非零最高阶子式及 Schur 消元，可得到满秩分解 $S=UV$，其中 $U$ 列满秩、$V$ 行满秩：选非零 $r$ 阶子式，取对应 $r$ 列为 $U$，由 Schur 补为零可知其余列均为这些列的线性组合，所得系数矩阵含单位子块。取左逆 $L$ 满足 $LU=I_r$（由非零子式构造），则 $V=LS$。由对称性，
+$S=ULS=SL^TU^T=ULSL^TU^T$。
+设 $D=LSL^T$，由 $\operatorname{rank}S=r$ 知 $D$ 可逆。取 $U$ 的非零 $r$ 阶子式（行集合 $I$），则 $\det S[I,I]=(\det U[I,[r]])^2\det D\ne0$。零秩用空子式解释。
+\entry{3.3.15} $A^k=0$ 时 $(I-A)\sum_{j=0}^{k-1}A^j=I-A^k=I$，反序相同，故该和即逆。
+\entry{3.3.16} 三个逆分别为
+$\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$，
+$\begin{pmatrix}I_r&0\\-P&I_s\end{pmatrix}$，
+以及 $-I_n+J_n/(n-1)$（$J_n$ 全1，$n\ge2$）。前两式相乘即验证；第三式用 $J_n^2=nJ_n$ 验证。$n=1$ 的第三个矩阵为零，无逆。
+\entry{3.3.17} 将 $\begin{pmatrix}B&I_n\\0&A\end{pmatrix}$ 的两列块交换，得到 $\begin{pmatrix}I_n&B\\A&0\end{pmatrix}$，其 Schur 补为 $-AB$。交换列块不改变非异性，故原矩阵非异当且仅当 $AB$ 非异。
+\entry{3.3.18} 由 $m=\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\le m$，两因子秩必为 $m$。
+\entry{3.3.19} 令 $S=I_{n-r}-QP$，由 Schur 公式得
+\[
+ \begin{pmatrix}I_r&P\\Q&I_{n-r}\end{pmatrix}^{-1}
+ =\begin{pmatrix}I_r+PS^{-1}Q&-PS^{-1}\\-S^{-1}Q&S^{-1}\end{pmatrix}.
+\]
+\entry{3.3.20} 由习题3.2.9令 $\lambda=1$，$\det(I_n-AB)=\det(I_m-BA)$，故二者非异等价。若 $K=(I_n-AB)^{-1}$，则
+$(I_m-BA)(I_m+BKA)=I_m+B(K-I_n-ABK)A=I_m$，故所求逆为 $I_m+BKA$。
+\entry{3.3.21} $V_{jk}=\omega^{jk}$（$0\le j,k<n$），由 $\sum_{k=0}^{n-1}\omega^{(j-\ell)k}=n\delta_{j\ell}$，有 $(V^{-1})_{jk}=\omega^{-jk}/n$。
+\entry{3.3.22} 设 $D_i=A_{ii}$、$U_i=A_{i,i+1}$。所求逆 $X$ 为块上三角，$X_{ii}=D_i^{-1}$，$i<j$ 时
+\[
+ X_{ij}=(-1)^{j-i}D_i^{-1}U_iD_{i+1}^{-1}
+            \cdots U_{j-1}D_j^{-1}.
+\]
+$i>j$ 时为零。由 $D_iX_{ij}+U_iX_{i+1,j}=0$ 及对角关系逐块乘回单位阵，故成立；各因子顺序不可改变。
+\entry{3.3.23} 设 $\operatorname{rank}A=r,\operatorname{rank}B=s=n-r$，取固定可逆分解 $A=PJ_rQ,B=RJ_sT$（秩标准形由下节初等变换构造）。令 $Y=QXR$，原式等价于 $J_rYJ_s=0$，即 $Y$ 的前 $r$ 行、前 $s$ 列交叉块为零，其余任意。故全部解为 $X=Q^{-1}YR^{-1}$。实际上该形式无需秩和等于 $n$。
+\entry{3.3.24} 反复应用定理3.3.15于部分乘积与下一因子，归纳得到 $\sum_{j=1}^p\operatorname{rank}A_j\le n(p-1)+\operatorname{rank}(A_1\cdots A_p)$。取所有 $A_j=I_n$ 达到等号。
+\entry{3.3.25（实质勘误）} 原题 $A\in F^{n\times m},B\in F^{m\times p},C\in F^{m\times q}$，$AB=AC=0$，却要求 $\operatorname{rank}A+\operatorname{rank}B=n$。此条件不足：取 $n=p=q=1,m=2$，$A=(0,0),B=(1,0)^T,C=(0,1)^T$，满足原条件，但不存在 $D$ 使 $C=BD$。
+应将秩和条件改为 $\operatorname{rank}A+\operatorname{rank}B=m$。此时 $\operatorname{im}B\subseteq\ker A$，两空间维数均为 $\operatorname{rank}B$（秩等于列空间维数及秩零度定理可由下节消元得到），故二者相等。由 $AC=0$ 知 $C$ 各列属于 $\operatorname{im}B$，逐列选取原像即构造 $D$。当 $q\ge1$，解唯一当且仅当 $\ker B=0$，即 $\operatorname{rank}B=p$；若有非零核向量，可加在 $D$ 任一列得到另一解。
+\entry{3.3.26（Frobenius）} $\begin{pmatrix}AB&0\\B&BC\end{pmatrix}$ 的秩至少为 $\operatorname{rank}(AB)+\operatorname{rank}(BC)$。用上行块减下行块的 $A$ 倍，再将右列块减左列块的 $C$ 倍，得到 $\begin{pmatrix}0&-ABC\\B&0\end{pmatrix}$，秩为 $\operatorname{rank}(ABC)+\operatorname{rank}B$。因此原不等式成立。将中间因子取为 $I_m$ 即得 Sylvester 下界。若 $\operatorname{rank}(AB)=\operatorname{rank}B$，则该不等式给出 $\operatorname{rank}(BC)\le\operatorname{rank}(ABC)$，乘积秩上界给出反向，故相等。
+\entry{3.3.27} $\operatorname{im}A^{N+1}\subseteq\operatorname{im}A^N$ 且二者维数相同，故相等。反复作用 $A$ 得后续像空间全部相等，故所有后续幂的秩相同。
 
 \end{document}
