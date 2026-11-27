@@ -366,3 +366,22 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/advanced-al
 2026-11-27：原书检索未取得三册原PDF，新增原书0页，累计318页，剩余767页，断点仍为129、117、117。本轮上册习题二第3题明确四个三阶子式的因式分解，7组整数参数代入精确复算；下册命题3.4补齐复内积正交性的实虚部分离，并直接验证伴随变换存在性；引论第5题补逆序置换与秩一矩阵分解及行列式公式，1至5阶各16组整数参数共80组独立复算通过。三个既有main.tex已推送并回读一致，环境嵌套、花括号、行内数学美元符号数量静态检查通过。本轮未执行正式编译，原件页码不作虚增。仅更新原三个主文件及README，前置42页、末尾非正文页和原文复核另计。
 
 2026-11-27：原件检索仍未取得三册PDF，当前运行环境无挂载原件，XeLaTeX可用但未检出elegantbook.cls，未执行正式编译。本轮上册例3.3复算特解与两个基础解向量的整数倍乘积及前三列子式-4，验证通解完整性；下册习题三第25题补证左右极分解具有相同唯一酉因子；引论习题一第5题复算A平方及矩阵多项式。三个既有主TeX环境嵌套、花括号及行内数学美元符号数量静态检查通过，推送后完整回读一致。原书新增0页、累计整理318页、剩余待推进767页（286、184、297），续录断点129、117、117。前置42页、末尾非正文及全文原件复核另计。仅修改三个既有main.tex和README。
+
+### 三册共用 ElegantBook 编译模板
+
+2026-11-27：为解决模板类缺失，本仓库统一保存官方 ElegantBook v4.7 的 `templates/elegantbook.cls`，源文件来自 [官方仓库](https://github.com/ElegantLaTeX/ElegantBook/blob/master/elegantbook.cls)，原始 Git blob SHA 为 `ad8bb9ce1d0669c8846cc90708901b823aedb72e`，与仓库回读的 blob SHA 完全一致，保留官方 LPPL 版权及许可证声明。不在各册重复放置类文件。
+
+从仓库根目录，在 Bash 中编译三册（需要安装完整 XeLaTeX、中文 ctex、模板要求的字体及宏包）：
+
+```bash
+for book in lan-advanced-algebra-upper lan-advanced-algebra-lower lan-linear-algebra-introduction; do
+  (
+    cd "books/$book" || exit 1
+    export TEXINPUTS="../../templates:${TEXINPUTS:-}"
+    xelatex -halt-on-error -interaction=nonstopmode main.tex &&
+    xelatex -halt-on-error -interaction=nonstopmode main.tex
+  ) || exit 1
+done
+```
+
+本轮仅解决官方模板类的仓库集中供给问题，尚未取得三册正式编译日志；原件仍未恢复访问，原书新增0页，累计整理318页，后续待推进767页，前置42页另计。下一起点仍为上册129页、下册117页、引论117页。三册既有主文件未改动，每册继续保持一个主编译文件。
