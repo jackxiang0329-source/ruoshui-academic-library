@@ -63,6 +63,12 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 单册输出为 build/<目录名>/main.pdf；千题册默认两册为 build/main.pdf、build/hints.pdf。
 
+## 自动编译与最新版 PDF
+
+[统一编译工作流](.github/workflows/books.yml)覆盖所有现有 main.tex 入口。推送教材修改时只编译受影响的书籍；修改共享模板、构建脚本或工作流时重新验收全部教材。也可在 [Actions](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions) 中手动运行，指定单册或留空编译全库。每册独立验收，失败不阻止其他册编译。
+
+成功构建的 PDF、日志和自动检查报告按提交 SHA 保存于 Actions Artifacts（保留14天）；失败的构建产物不可视为定稿。仓库原有千题册 PDF 保留为历史现存版，不自动覆盖。中文文本、缺字、引用、横向及纵向溢出由程序检查；数学内容和人工逐页视觉验收仍须独立完成。
+
 ## 维护规范
 
 - 书籍目录使用小写英文及连字符；每册正文入口统一 main.tex。必要的提示册、源稿分卷及原始题面保留辅助文件。

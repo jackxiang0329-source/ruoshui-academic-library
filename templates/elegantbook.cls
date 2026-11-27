@@ -172,13 +172,19 @@
   \RequirePackage[scaled=.90]{helvet}
 \else
   \RequirePackage[no-math]{fontspec}
-  \setmainfont{TeXGyreTermesX}[
-    UprightFont = *-Regular ,
-    BoldFont = *-Bold ,
-    ItalicFont = *-Italic ,
-    BoldItalicFont = *-BoldItalic ,
-    Extension = .otf ,
-    Scale = 1.0]
+  \IfFontExistsTF{TeXGyreTermesX-Regular.otf}{
+    \setmainfont{TeXGyreTermesX}[
+      UprightFont = *-Regular,
+      BoldFont = *-Bold,
+      ItalicFont = *-Italic,
+      BoldItalicFont = *-BoldItalic,
+      Extension = .otf,
+      Scale = 1.0]
+  }{
+    \IfFontExistsTF{TeX Gyre Termes}
+      {\setmainfont{TeX Gyre Termes}}
+      {\setmainfont{Latin Modern Roman}}
+  }
     
   \setsansfont{texgyreheros}[
     UprightFont = *-regular ,
