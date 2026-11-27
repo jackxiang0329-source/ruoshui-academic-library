@@ -1,5 +1,21 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.327 Hodge 展开与晶体余限制（2026-11-27）
+
+固定源 72fead102f663d5c7a407964a13dc0cf9d977207。实际核对证明体：
+
+| 文件（grh-compact/src 下） | Blob SHA | 对应 |
+|---|---|---|
+| New/Lift/HodgeExpansion.lean | 7f8955989647bee0ddf549506d1488cf09536046 | Hodge 基泛函展开、配对饱和及指数 |
+| New/Lift/CokernelKillers.lean | ba8a479cecd29393b86e3f320991c20baf108487 | Tate 格子乘 tau 幂返回整格 |
+| Lib/PadicHodge/Limit/HodgeTateProjectors.lean | 85c85f24bb9967c3756ca427557244bb92638686 | holdsCorestrictions |
+| Lib/ClassField/LocalDuality/RealPlaceSymbols.lean | d97e1769676c0f51145e5266fb2234dffdd7d81c | card_mul_card_le_of_orthogonal、局部对偶整除 |
+| Lib/PadicHodge/BlochKato/BlochKato.lean | 473db3c6fdc1933e64363113b083af69340b648b | finrank_eq、exists_coboundary_eq_smul |
+
+补写 Hodge 基展开及乘法子幺半群饱和证明、晶体余限制的左陪集有限求和和 period coboundary 见证、最大正交子群返回及有限群基数整除，给出晶体 cocycle 秩的传统条件式计算及清分母。源 Bloch–Kato、Bellaïche 的引用位置已读取，未独立查阅原文；不可将源证明改写成未经核验的文献黑箱。实际 frame theorem、Fontaine 基本正合列、Hodge 类型泛函、逐级化简的 Kummer 非退化性、局部不变量与投影公式及完整晶体秩有限生成仍待验收。未运行 Lean 独立重放或 XeLaTeX 编译，不宣称 GRH 已独立证明。
+
+主链提交 d4fa52d5bcafc2a69f9880a4ca11d284aa2b994b，blob 505d70ccdc63527aa3d3c7652451f06190a52ba4。
+
 ## v0.326 安全性差分与局部对偶指数（2026-11-27）
 
 固定源 72fead102f663d5c7a407964a13dc0cf9d977207；本轮实际核对如下源证明体：
