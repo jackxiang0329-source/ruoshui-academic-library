@@ -5,7 +5,7 @@
 \subtitle{原书学习整理稿}
 \author{原著：蓝以中}
 \date{2026年11月27日}
-% 原件300页；学习整理PDF第9--110页（印刷第1--102页）；命题3.2续、命题3.3及推论、例3.1--3.2、习题三1--9、第4节引入；下次111页；后续190页；前置8页另计。
+% 原件300页；学习整理PDF第9--116页（印刷第1--108页）；矩阵序列与级数、命题4.1、Jordan块函数引理、命题4.2开头及独立补证；下次117页回核证明；后续184页；前置8页另计。
 \begin{document}
 \maketitle
 \tableofcontents
@@ -1486,5 +1486,81 @@ $A$ 不为数量矩阵，故不存在一次化零多项式；所求为 $t^2+2t+1
 \section{矩阵函数（选读，印刷第102页起）}
 原书把矩阵作为函数的自变量和函数值，从代数与分析的联系引入矩阵函数，具体定义及收敛理论下一轮继续。
 % 下次PDF第111页。
+
+
+\subsection{矩阵序列的极限（印刷第103--104页）}
+复数序列 $a_k$ 收敛于 $a$，是指对任意 $\varepsilon>0$，存在正整数 $N$，使 $k>N$ 时 $|a_k-a|<\varepsilon$。
+设 $A_k=(a_{ij}^{(k)})\in M_n(\mathbb C)$。若对全部 $i,j$ 有 $\lim_{k\to\infty}a_{ij}^{(k)}=a_{ij}$，则称矩阵序列收敛于 $A=(a_{ij})$，记作 $\lim_{k\to\infty}A_k=A$。
+原书示例：
+\[
+ A_k=\begin{pmatrix}\frac1{2k+1}&-2\\
+ \frac{k^2+1}{1+2k^2}&\frac{2k+3}{k+5}\end{pmatrix},
+ \qquad \lim_{k\to\infty}A_k=
+ \begin{pmatrix}0&-2\\1/2&2\end{pmatrix}.
+\]
+各元素分别取极限即可，最后一项分子分母同除以 $k$。
+
+\paragraph{命题4.1}
+若 $A_k\to A$，固定 $P,Q\in M_n(\mathbb C)$，则 $PA_kQ\to PAQ$。
+证明：其第 $(i,j)$ 元为
+\[
+ (PA_kQ)_{ij}=\sum_{s=1}^n\sum_{t=1}^n p_{is}a_{st}^{(k)}q_{tj}.
+\]
+因求和有限，每项可取极限，得到 $(PAQ)_{ij}$。由逐元素收敛定义即得结论。特别地，对固定可逆 $T$，
+\[
+ \lim_{k\to\infty}T^{-1}A_kT
+ =T^{-1}\left(\lim_{k\to\infty}A_k\right)T.
+\]
+反向可对相似后的序列应用 $T$ 与 $T^{-1}$，故相似变换既保持收敛性也反映收敛性。
+
+\paragraph{矩阵级数}
+定义 $S_k=\sum_{j=1}^k A_j$。若 $S_k\to S$，称级数 $\sum_{j=1}^\infty A_j$ 收敛且和为 $S$。等价地，各位置元素组成的复数级数均收敛。命题4.1应用于部分和给出
+\[
+ P\left(\sum_{j=1}^{\infty}A_j\right)Q
+ =\sum_{j=1}^{\infty}PA_jQ.
+\]
+此式针对固定矩阵 $P,Q$ 与已经收敛的级数，不要求重新排列无穷项。
+
+\subsection{矩阵函数（印刷第105--108页）}
+复幂级数 $\sum_{k=0}^\infty a_k x^k$ 有收敛半径 $R$，圆内绝对收敛、圆外发散，圆周须另行判断。圆内定义 $f(x)$ 为其和。原书列举
+\[
+ \begin{aligned}
+ e^x&=\sum_{k=0}^\infty\frac{x^k}{k!},&
+ \sin x&=\sum_{k=0}^\infty\frac{(-1)^k x^{2k+1}}{(2k+1)!},\\
+ \cos x&=\sum_{k=0}^\infty\frac{(-1)^k x^{2k}}{(2k)!},&
+ \ln(1+x)&=\sum_{k=1}^\infty\frac{(-1)^{k+1}x^k}{k}.
+ \end{aligned}
+\]
+前三个半径为无穷大；末式半径为1，在 $|x|<1$ 内给出满足 $\ln(1)=0$ 的解析分支。
+对 $A\in M_n(\mathbb C)$，令 $A^0=I_n$，若矩阵级数 $\sum_{k=0}^\infty a_k A^k$ 收敛，则定义其和为 $f(A)$。原书称所有使该级数收敛的矩阵组成的集合为矩阵幂级数的收敛区域；函数值仍为 $n$ 阶复矩阵。若只有有限个非零系数，则退化为矩阵多项式。
+设 $T^{-1}AT=J=\operatorname{diag}(J_1,\ldots,J_s)$ 为 Jordan 标准形。因 $T^{-1}A^kT=J^k$，由命题4.1，原级数收敛当且仅当每个 Jordan 块上的级数 $\sum_k a_kJ_i^k$ 收敛。这将一般矩阵问题化为单块问题。
+
+\paragraph{引理（Jordan 块的多项式函数，印刷第107页）}
+若 $J=J_d(\lambda)=\lambda I_d+N$，其中 $N^d=0$，则
+\[
+ g(J)=\sum_{h=0}^{d-1}\frac{g^{(h)}(\lambda)}{h!}N^h.
+\]
+原书对次数至少为块阶数的多项式陈述此式；实际上任意多项式均成立（低次数的高阶导数为零）。
+证明：写 $g(t)=\sum_{k=0}^{m}b_k t^k$，按可交换矩阵的二项式公式展开并交换有限求和，
+\[
+ \begin{aligned}
+ g(J)&=\sum_{k=0}^m b_k\sum_{h=0}^k\binom kh\lambda^{k-h}N^h\\
+ &=\sum_{h=0}^{\min(m,d-1)}
+ \left(\sum_{k=h}^m b_k\binom kh\lambda^{k-h}\right)N^h\\
+ &=\sum_{h=0}^{d-1}\frac{g^{(h)}(\lambda)}{h!}N^h.
+ \end{aligned}
+\]
+其中 $h>m$ 时相应导数为0。因 $N^h$ 只有第 $h$ 条上方对角线元素为1，故 $g(J)$ 的主对角元均为 $g(\lambda)$，第 $h$ 条上方对角线元素均为 $g^{(h)}(\lambda)/h!$，下三角元素为0。
+
+\paragraph{命题4.2（印刷第108页，原证明跨页）}
+若标量幂级数收敛半径为 $R$，且 $A$ 的全部特征值满足 $|\lambda_i|<R$，则矩阵幂级数 $\sum_{k=0}^{\infty}a_k A^k$ 收敛。
+原书先化为每个 Jordan 块上的问题，并介绍圆内逐项求导的性质。独立补全证明如下：令 $g_m(x)=\sum_{k=0}^m a_kx^k$。幂级数在圆内的各阶逐项求导级数收敛于对应导数，因此 $g_m^{(h)}(\lambda_i)\to f^{(h)}(\lambda_i)$。对固定大小 $d_i$ 的 Jordan 块，应用上面引理，
+\[
+ \lim_{m\to\infty}g_m(J_i)
+ =\sum_{h=0}^{d_i-1}\frac{f^{(h)}(\lambda_i)}{h!}
+ (J_i-\lambda_i I_{d_i})^h.
+\]
+右侧求和有限，故各块均收敛。再由命题4.1，$g_m(A)=Tg_m(J)T^{-1}$ 收敛。这完成独立证明，原书下一页的证明尾部仍待回核。此命题是充分条件，不将边界 $|\lambda_i|=R$ 一概判作发散。
+% 下次PDF第117页回核命题4.2。
 
 \end{document}
