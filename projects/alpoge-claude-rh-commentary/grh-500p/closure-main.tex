@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.312（共同Gram与补基高度预算）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.313（Ribet首项与逐tie整除预算）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -3458,31 +3458,17 @@ Hecke 对角算子及 \texttt{ribet\_columns}；
 以下只展开一阶代数；不由目标迹相等推出任意格子的同构。
 
 \subsection{Ribet 共同选择器、首项及估值} % 原v0.261
-核读 \texttt{RibetFirstOrder.lean}。
-设 $O$ 为 DVR，有限目标集 $\mathcal X$ 上的表示
-$u_x=\rho_x\oplus\bigoplus_{e=0}^{t-1}\xi_e$，
-$\xi_0=1$。对每个 $x$ 有 $\gamma_x$ 满足
-$\rho_x(\gamma_x)=y_xI$，$y_x-1$ 是单位，
-且 $\xi_e(\gamma_x)=1$ 对所有 $e$ 成立。
-群环中的同一个元素
-\[
- k=\prod_{x\in\mathcal X}\frac{y_x-[\gamma_x]}{y_x-1}
-\]
-按任意固定顺序相乘即可。对每个 $\xi_e$，
-$\xi_e(k)=1$；对每个 $\rho_x$，对应因子为零，
-故 $\rho_x(k)=0$。群环不要求交换。
-这同时消去全部非字符块，不能按目标分别选择。
-
-令 $a\in G$ 满足
-$\prod_{j\ne e}(\xi_e(a)-\xi_j(a))\mid C$，$C\ne0$。
-取
+源 \texttt{RibetFirstOrder.ribet\_first\_order}：DVR $O$，有限目标 $\mathcal X$，
+$u_x=\rho_x\oplus\bigoplus_{e<t}\xi_e$（允许共同重排），$t\ge1,\xi_0=1$。
+每个 $x$ 有 $\rho_x(\gamma_x)=y_xI$、$y_x-1\in O^\times$、所有 $\xi_e(\gamma_x)=1$。
+共同群环元 $k=\prod_{x\in\mathcal X}(y_x-[\gamma_x])/(y_x-1)$ 按固定顺序相乘，
+在每个 $\rho_x$ 上为0、每个 $\xi_e$ 上为1，不要求群环交换。
+若 $\prod_{j\ne e}(\xi_e(a)-\xi_j(a))\mid C\ne0$，则
 \[
  q_e=\frac{C}{\prod_{j\ne e}(\xi_e(a)-\xi_j(a))}
-           \prod_{j\ne e}([a]-\xi_j(a)).
+ \prod_{j\ne e}([a]-\xi_j(a)).
 \]
-分母非零且比值整，$\xi_j(q_e)=C\delta_{ej}$。
-于是 $kq_e$ 在所有目标表示中只保留字符块 $e$，
-其标量是 $C$，不能直接除以 $C$ 声称整幂等元。
+故 $kq_e$ 只保留字符块 $e$，标量为 $C$，非整幂等元的断言须避免。
 
 \begin{lemma}[多变量首项的相容性]\label{core:compact-leading}
 设 $J=\coprod_e J_e$ 为有限指标分割，
@@ -3497,45 +3483,33 @@ $X_*=\prod_{j\in J}X_j$，$I_*$ 为不整除 $X_*$
 整除 $X_*$ 的可能单项式就是 $X_*$。
 $I_*$ 中任意项不能整除 $X_*$，故结论成立。
 \end{proof}
-因此不能以高总次数代替逐变量支撑约束。
-源 \texttt{exists\_mem\_fittingIdeal\_block}
-给 $G_e\prod_{j\in J_e}X_j$ 属于相应块的 Fitting
-理想，且 $v(G_e(0))\le b_e+(|J_e|+|S|)v(C)$。
-$S$ 表示该声明中的有限检测集合，非塔指数。
-令 $A_0=C^{|S|}\prod_v o_v(1)$，
-$o_v$ 为辅助惯性多项式。
-源群环分块矩阵在字符 $e$ 上的行列式为
-$A_0$ 乘该块 Fitting 行列式：惯性块对角元
-为 $o_v(1)$，中间选择器块为单位阵，末块
-为 $C$ 倍的关系矩阵，维数 $|S|$。
-若行表示块 Cramer 行列式估值至多 $b_0$，
-经源的公共 $C$ 组装，最终 $X_*$ 系数估值至多
+源将 $J_e=\{j:\operatorname{ty}(j)=e\}$（ty 单调）分块，
+在已处理指标的乘积 $P_e=\prod_{\operatorname{ty}(j)<e}X_j$ 下，
+加入 $(I_*:P_e)R^{|S|}$，使早先块的变量乘任意向量均为零模关系；
+最终乘回 $P_e$，误差落入 $I_*$（非按总次数截断）。
+第\ref{core:tie-fitting}节给 $G_e$，$v(G_e(0))\le b_e+(|J_e|+|S|)v(C)$，
+$S$ 为有限检测集合。源惯性关系要求 $\xi_e(\delta_v)=1$ 且
+$o_v(u_x(\delta_v))(u_x(\delta_v)-1)=0$；取 $A_0=C^{|S|}\prod_v o_v(1)$。
+字符块行列式由惯性对角、单位选择器及 $C$ 倍末关系块给 $A_0$ 倍 Fitting 行列式。
+配合行块在 $X=0$ 的预算 $b_0$、公共 $C$，首项估值至多
 \[
  b_0+\sum_e b_e+
- t\left(\sum_v v(o_v(1))+2|S|v(C)\right)
-       +( |J|+1 )v(C).
+ t\left(\sum_v v(o_v(1))+2|S|v(C)\right)+(|J|+1)v(C).
 \]
-核算：各块预算合计 $(|J|+t|S|)v(C)$，
-$A_0^t$ 再给 $t|S|v(C)$，公共因子给一个 $v(C)$。
-$\xi_0=1$ 使所有 $u_x(g)-1$ 的零号字符列为零，
-故正规化组合的行列式 $\beta_x=0$，对应
-\texttt{IsRibetElement} 的目标点消失条件。
-选择器与首项估值已验算，但
-\texttt{HasTriangleCost} 到每块 Fitting 元素、
-行 Cramer 构造、以及将 $f\beta$ 放入 trace ideal
-的实际关系仍为必要开放供给；不能仅凭
-$\beta_x=0$ 推出所需 Hecke 元素存在。
+两次 $|S|$ 分别来自 Fitting 与 $A_0$。
+$\beta_x=\det\sum_g\omega_g(u_x(g)-1)$（$\omega$ 为源 ribetNormaliser 的系数）
+因 $\xi_0=1$ 在目标点为0；\texttt{IsRibetElement} 还要求
+$\beta\in S_{\rm coeff}$、$f\in S_{\rm coeff}$、$f\beta\in\mathcal J$、
+所有严格整除 $X_*$ 的系数消失及指定点首项等式。
+实际 trace ideal、行块和 cocycle 供给仍待验收，不能从 $\beta_x=0$ 反推。
 
 \subsection{DVR 对偶与统一 Fitting 代价} % 原v0.262
-设 $O$ 为 DVR、$\varpi$ 为均匀化元、$p\ne0$，
-$R$ 为 Noetherian $O$ 代数，$\Phi:O^n\to R^d$，
-$N\subset R^d$ 为子模且 $p\Phi(O^n)\subset N$。
-记 $A_N=\Phi^{-1}N$，$D_N$ 为
-$\operatorname{Hom}_O(O^n/A_N,O/p)$ 经指定 $z_g\in O^n$
-的评价像（源 \texttt{formsMod}），
-$b_N=\operatorname{length}_O(D_N/(D_N\cap V))$，
-其中 $V$ 为函数子模。
-$F(N)=\operatorname{Fitt}_0(R^d/N)$ 为 $N$ 中 $d$ 向量行列式生成的理想。
+设 $O$ 为 DVR、均匀化元 $\varpi$、$p\ne0$、$R$ 为交换 Noetherian $O$ 代数，
+$\Phi:O^n\to R^d$ 为 $O$ 线性，$p\Phi(O^n)\subset N\subset R^d$（$R$ 子模）。
+$A_N=\Phi^{-1}N$，$D_N=\mathrm{formsMod}$ 为
+$\operatorname{Hom}_O(O^n/A_N,O/p)$ 在指定 $z_g$ 的评价像，
+$b_N=\operatorname{length}_O(D_N/(D_N\cap V))$（$V$ 函数子模）。
+$F(N)=\operatorname{Fitt}_0(R^d/N)$ 为 $N$ 内 $d$ 向量行列式生成的理想。
 
 \begin{lemma}[Fitting 代价]\label{core:compact-fitting}
 存在 $K\supset N$、$c=\varpi^j$、$0\le j\le b_N$，
@@ -3543,128 +3517,79 @@ $F(N)=\operatorname{Fitt}_0(R^d/N)$ 为 $N$ 中 $d$ 向量行列式生成的理�
 的 $O$ 线性 $\Psi:O^n\to O/p$ 都杀掉 $v$，则 $\Phi(v)\in K$。
 \end{lemma}
 \begin{proof}
-被 $p$ 杀掉的有限生成模由 Smith 分解为循环模，
-每个循环模嵌入 $O/p$，故其 $O/p$ 对偶分离点。
-若结论对 $N$ 不成立，取反例 $v$，
-令 $a\ge1$ 最小使 $\varpi^a\Phi(v)\in N$，
-$w=\varpi^{a-1}v$、$N'=N+R\Phi(w)$。
-则 $N'\supsetneq N$，$\varpi\Phi(w)\in N$。
-通用行列式多线性规则为：若 $K'=K+Rw$ 且 $s w\in K$，
-则 $sF(K')\subset F(K)$，因为含两次 $w$ 的项为零。
-故 $\varpi F(N')\subset F(N)$。
-取杀 $A_N$ 而不杀 $w$ 的 $\Psi_0$。
-若其评价模 $V$ 来自 $D_{N'}$，取相应 $\Psi_1$；
-$(\Psi_0-\Psi_1)\circ z\in V$，反例性质使两者在 $v$
-及 $w$ 上相等，然而 $\Psi_1(w)=0$，矛盾。
-因此 $D_{N'}$ 在模 $V$ 后的像严格缩小，$b_{N'}\le b_N-1$。
-对有限非负整数 $b_N$ 归纳，乘各步的 $\varpi$ 即得。
+Smith 分解将 $p$-杀掉的有限生成模分成可嵌入 $O/p$ 的循环模，故对偶分离点。
+若 $N$ 不满足结论的包含条件，取反例 $v$，最小 $a\ge1$ 使 $\varpi^a\Phi(v)\in N$；
+$w=\varpi^{a-1}v$、$N'=N+R\Phi(w)\supsetneq N$。
+单行增广规则：$K'=K+Ru$、$su\in K$ 蕴含 $sF(K')\subset F(K)$，
+由行列式多线性及重复行消失；故 $\varpi F(N')\subset F(N)$。
+取杀 $A_N$ 而不杀 $w$ 的 $\Psi_0$；若其评价模 $V$ 来自 $D_{N'}$ 的 $\Psi_1$，
+则 $(\Psi_0-\Psi_1)\circ z\in V$ 使二者在 $v$ 及 $w$ 上相等，
+与 $\Psi_1(w)=0$ 矛盾。故 $b_{N'}\le b_N-1$，按长度归纳并乘各步 $\varpi$。
 \end{proof}
 对应 \texttt{FittingDuality.fittingIdeal.exists\_cost\_le\_relLength}。
 不要求 $z_g$ 张成 $O^n$；长度取评价像而不是整个对偶空间。
 上述单行增广规则亦供逐 tie 构造使用。
 
 \subsection{双 Cramer 公式进入 trace ideal} % 原v0.262
-设 $\Lambda=O[G]$，$Y$ 为目标索引集，
-$u_x$ 为矩阵表示，$S$ 为共同系数代数，
-$\mathcal J$ 为函数空间的 $S$ 子模。
-假设全部群元素的特征多项式系数族在 $S$。
-用 Amitsur 特征多项式公式（源
-\texttt{amitsur\_charpoly\_mem\_of\_span} 及
-\texttt{amitsur\_charpoly\_mem\_matrix}）
-将这一条件传递给群环元素及其分块矩阵；
-此处直接使用其代数恒等式，不引入除以阶乘。
-Cayley--Hamilton 使其伴随矩阵由矩阵和 $S$
-系数多项式表示，故在扩张群环 $\Lambda_S$ 内
-可选伴随矩阵的提升。
-
-设 $V:\Lambda^d\to\Lambda$ 是左模线性映射，
-$w$ 为行向量，$M$ 为 $d$ 阶群环矩阵。
-对每行有 $V(M_i)=r_i+m_iV(w)$，
-其中 $m_i\in\mathfrak a$，且
-$\operatorname{tr}(u_x(r_i g))$ 的函数族对
-每个 $g\in G$ 落入 $\mathcal J$。
-由迹循环性与线性性，此条件也适用于任意
-扩张群环乘子（含共同系数 $S$）。
-令 $D$ 为 $u(M)$ 展平后的行列式，
-$W$ 为其伴随的群环矩阵提升，取
-$c=wW$。则在表示下 $cM=Dw$。
-置 $A=D-\sum_i c_im_i$，由左线性有
+源 \texttt{RibetCramer.exists\_ribet\_element\_cramer}：
+$\Lambda=O[G]$，非空矩阵指标的表示 $u_x$，共同系数代数 $S\subset L^Y$
+及兼容 $O\to S$，$\mathcal J$ 为 $S$ 子模。
+群元素特征多项式系数族在 $S$，Amitsur 公式传给群环及分块矩阵，
+Cayley--Hamilton 给扩张群环 $S[G]$ 内的伴随提升，无阶乘除法。
+$V:\Lambda^d\to\Lambda$ 左线性，$w$ 行向量，$M$ 方阵，
+$V(M_i)=r_i+m_iV(w)$，$m_i\in\mathfrak a$；
+$r_i$ 属于由所有 $\operatorname{tr}(u_x(rg))\in\mathcal J$（每个 $g$）的 $r$
+生成的左模。迹循环性与线性性允许任意扩张群环乘子。
+$D=\det u(M)$（展平），$W$ 为伴随提升，$c=wW$；
+表示下 $cM=Dw$，故 $A=D-\sum_i c_im_i$ 满足
+$u(AV(w))=\sum_i u(c_ir_i)$。
+令 $\beta=\det u(V(w))$、$H$ 为内层伴随提升、$f=\operatorname{tr}u(Ah)$；
+$D,\beta,f\in S$，由 $u(V(w)H)=\beta I$ 得
 \[
- u(A V(w))=\sum_i u(c_ir_i).
+ \beta f=\operatorname{tr}u(AV(w)Hh)
+ =\sum_i\operatorname{tr}u(c_ir_iHh)\in\mathcal J.
 \]
-记 $\beta=\det u(V(w))$、$H$ 为其伴随提升，
-令 $f=\operatorname{tr}u(Ah)$。
-由于特征多项式首尾系数，$D,\beta,f\in S$。
-利用伴随等式及迹循环性，
-\[
- \beta f=\operatorname{tr}u(A V(w) H h)
- =\sum_i\operatorname{tr}u(c_i r_i H h)
- \in\mathcal J .
-\]
-此处 $V(w)H$ 在表示下为 $\beta I$，
-不交换 $A,V(w),H,h$ 的乘法次序。
-在目标点 $x$，若所有 $m\in\mathfrak a$
-满足 $u_x(mh)=0$，则
-$f(x)=D(x)\operatorname{tr}u_x(h)$。
-这就是 \texttt{exists\_ribet\_element\_cramer}
-的双伴随构造：外层块行列式保证 $cM=Dw$，
-内层伴随保证乘 $\beta$ 进入 trace ideal；
-不要求 $\beta$ 非零，更不能先除以 $\beta$。
-
-Fitting 长度传递与双 Cramer 公式的代数步骤
-现已闭合。仍需从实际
-\texttt{HasTriangleCost} 构造逐 tie 的三角关系、
-目标行的行列式预算、以及具体 Selmer 和
-crystalline 输入。这里没有证明这些深层前件。
+若 $u_x(mh)=0$ 对所有 $m\in\mathfrak a$ 成立，
+则 $f(x)=D(x)\operatorname{tr}u_x(h)$。
+保留非交换乘法次序，不除以 $\beta$；实际三角、行块及 Selmer 前件另核。
 
 \subsection{矩阵代数商的分块行列式预算} % 原v0.263
 \begin{lemma}[分块 Fitting 长度界]\label{core:compact-block-fitting}
 设 $O$ 为 DVR，$A$ 为 $O$ 代数，
 $\psi:A\to M_d(O)$ 满射，$N\subset A^j$
 为左子模。设 $p\ne0$、$b<v(p)$。
-若所有被 $N$ 经 $\psi$ 杀掉的
-$w\in((O/p)^d)^j$ 构成的模长度至多 $b$，
-则有 $j$ 阶矩阵 $B$ 各行属于 $N$，
-且展平矩阵 $\psi(B)$ 的行列式赋值至多 $b$。
+若被 $N$ 经 $\psi$ 杀掉的 $w\in((O/p)^d)^j$
+均落入长度至多 $b$ 的子模 $Z$，则有 $j$ 阶矩阵 $B$ 各行属于 $N$，
+且展平 $\psi(B)$ 的行列式赋值至多 $b$。
 \end{lemma}
 \begin{proof}
-令 $L\subset O^{jd}$ 为所有
-$(\psi(t_1),\ldots,\psi(t_j))$ 的各行所张成的
-行模，$t\in N$。满射性及左子模性质保证任意
-有限个行的整线性组合可实现为一个这样的矩阵
-的指定行：分别左乘矩阵单位并求和。
-故若选 $jd$ 个行向量于 $L$，能每 $d$ 行装成
-一个来自 $N$ 的块行。
-
-设 $L$ 的 Smith 因子为 $\varpi^{a_i}$，
-零因子记 $a_i=\infty$。模 $p$ 的共同零空间
-长度为 $\sum_i\min(a_i,v(p))$，
-因为可在 Smith 基下逐坐标计算。
-它至多 $b<v(p)$，所以所有 $a_i$ 有限且
-$a_i<v(p)$，从而 $\sum_i a_i\le b$。
-取 $L$ 的 Smith 基（$jd$ 个实际整行），
-按上述矩阵单位方法每 $d$ 行装为来自 $N$
-的一个块行，即得 $B$，其行列式赋值为
-$\sum_i a_i$。没有将模 $p$ 的行列式先除以 $p$。
+$L\subset O^{jd}$ 为 $t\in N$ 的 $(\psi(t_1),\ldots,\psi(t_j))$ 各行张成的行模。
+满射性给矩阵单位的原像，左子模性质使任意整行组合可装入指定行，
+每 $d$ 行可装为一个来自 $N$ 的块行。
+Smith 因子 $\varpi^{a_i}$（零因子 $a_i=\infty$）给模 $p$ 共同零空间长度
+$\sum_i\min(a_i,v(p))\le\operatorname{length} Z\le b<v(p)$，
+故所有 $a_i<v(p)$ 且 $\sum_i a_i\le b$。
+将 $L$ 的满秩 Smith 基按 $d$ 行装为块行得 $B$，行列式赋值 $\sum_i a_i$；
+不在模 $p$ 商内作除法。
 \end{proof}
 完整对应 \texttt{BlockFittingBound.lean} 的
 \texttt{exists\_rows\_addVal\_det\_le}。
-在 Ribet 应用，目标行的跨度保证 $\psi$ 满射；
-Selmer 截断 $b_0<v(p_0)$ 排除零 Smith 因子，
-所以前轮 $b_0$ 的 Cramer 预算来自该真实引理。
-实际共同零空间的 Selmer 长度界仍需证明。
+在 Ribet 应用，$\operatorname{span}_O\{\rho_\pi(g):g\in G\}=M_r(O)$ 给 $X=0$ 的 $\psi$ 满射；
+共同零空间经评价注入 obeyingCocycles，须零于所有 $\tau$ 及 $\gamma_\pi$，
+长度 $\le b_0<v(p_0)$ 才给行块预算。实际 Selmer 长度界仍待验收。
 
 \subsection{逐 tie 的 Fitting 构造}\label{core:tie-fitting} % 原v0.263
 源 \texttt{RibetFirstOrder.exists\_mem\_fittingIdeal\_block}：
 $R=O[X_j:j\in J]$，沿用引理\ref{core:compact-fitting}的 $N,\Phi,p,z$，
-$C\ne0$，并假设 \texttt{HasTriangleCost} 对 $D_N$ 成立、
-检测集合 $L$、长度总预算 $b$，以及
-\[
- \Phi(z_g)-e_g\in N,\qquad
- \Phi(z_{\tau_k})-X_{j(k)}\Phi(z_{\phi_k})\in N.
-\]
-对 $j\in I$ 前的 $i\notin I$，保留源条件 $X_iR^d\subset N$；
-$I$ 为当前字符块的 tie 指标。
+$C\ne0$、$I$ 为当前字符块，$k$ 为 tie 的两份指标。
+$\Phi(z_g)-e_g\in N$（检测坐标）、$\Phi(z_{\tau_k})-X_{j(k)}\Phi(z_{\phi_k})\in N$，
+且对 $j\in I$ 前的 $i\notin I$ 有 $X_iR^d\subset N$。
+实际群环关系含 $\epsilon_{j(k)}([\phi_k])$，在字符 $e$ 上用
+$p\mid\epsilon_{j(k)}(\xi_e(\phi_k))-1$ 及 $p\Phi(O^n)\subset N$ 才得到上式。
+\texttt{HasTriangleCost} 给同一检测集 $L$：
+零于 $L$ 的 $c\in D_N$，若所有早先 $\tau$ 对及其中 $I$ 内 $\phi$ 对相等，
+则当前 $\tau$ 对差被 $C$ 杀；对任意 $S'\subset D_N$ 零于 $L$、全部 $\tau$ 且
+$I$ 内 $\phi$ 对相等，$\operatorname{relLength}(D_N,V_L)+\operatorname{relLength}(S',V_C)\le b$。
 
 先对零于 $L$ 的函数模 $V_L$ 用引理\ref{core:compact-fitting}，
 得 $K_1,c_1$，$v(c_1)\le\operatorname{relLength}(D_N,V_L)$，
