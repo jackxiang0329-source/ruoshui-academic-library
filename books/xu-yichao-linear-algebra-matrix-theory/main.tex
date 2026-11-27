@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--2952行；累计14516源行，本轮新增526源行，下一断点801--1000第2953行（§9.4 实对称方阵的特征根）。本轮校订§9.3正文及21道习题，修正 Schur 不等式等号证明、实对称谱范围、同时标准形符号、非零条件与矩阵范数尖锐常数；习题9.3.21原式为假，已给反例及修正结论，原版待核。此前待核记录保留。
+源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--3592行；累计15156源行，本轮新增640源行，下一断点801--1000第3593行（第十章 二次型分类）。本轮校订§9.4--9.5及两道综合习题，修正极值单位条件、Weyl 下标、交错范围和有限生成锥闭性；此前待核记录保留。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -4108,5 +4108,139 @@ u=(\pi\mathcal A|_N)^{-1}\pi(\xi-\mathcal Aa_0),\qquad \alpha=a_0+u .
 \]
 首个反例达到修正后上界，故常数 $2$ 不能减小。若 $A,B$ 均非零，等号当且仅当 $b_{ii}=0$，且每个非零的对 $(b_{ji},b_{ij})$ 同时满足 $(b_{ji},b_{ij})=c_{ij}(a_i,-a_j)$ 以及 $a_i^2+a_j^2=\sum_k a_k^2$；这是上述两次不等式逐项的准确等号条件。若 $A=0$ 或 $B=0$ 则恒取等。原稿给出的等号矩阵形式没有覆盖零矩阵、比例参数等情况；原版仍待核，不能把错误断言列为已证明。
 
-% SOURCE_PROGRESS: 801-1000.md through line 2952; next source line 2953 (section 9.4).
+
+\section{实对称方阵的特征根（选读）}
+设 $S$ 为 $n$ 阶实对称方阵，特征根按 $\lambda_1\geq\cdots\geq\lambda_n$ 排列。取对应的标准正交特征基 $\beta_1,\ldots,\beta_n$，则对单位向量 $x=\sum_i y_i\beta_i$，
+\[
+x'Sx=\sum_{i=1}^n\lambda_i y_i^2,\qquad \sum_i y_i^2=1.
+\]
+\entry{定理9.4.1（Courant--Fisher 最小最大定理）}
+\[
+\lambda_j=\min_{v_1,\ldots,v_{j-1}\in\mathbb R^n}
+\ \max_{\substack{\|x\|=1\\x\perp v_1,\ldots,v_{j-1}}} x'Sx .
+\tag{9.4.5}
+\]
+证明：取 $v_i=\beta_i$（$1\leq i<j$），此时 $x'Sx\leq\lambda_j$，且 $x=\beta_j$ 取等。反之，任取 $v_1,\ldots,v_{j-1}$，其正交补与 $\operatorname{span}(\beta_1,\ldots,\beta_j)$ 有非零交向量（维数之和大于 $n$），将其单位化得 $x'Sx\geq\lambda_j$，故最小最大值恰为 $\lambda_j$。原稿中单位球面条件误写为 $\sum y_i^2\leq1$，当 $\lambda_j<0$ 时将使上界论证失败，现已修正。等价地，
+\[
+\lambda_j=\min_{\dim U=n-j+1}\max_{\substack{x\in U\\\|x\|=1}}x'Sx.
+\]
+\entry{定理9.4.2（Courant--Fisher 最大最小定理）}
+\[
+\lambda_j=\max_{v_1,\ldots,v_{n-j}\in\mathbb R^n}
+\ \min_{\substack{\|x\|=1\\x\perp v_1,\ldots,v_{n-j}}}x'Sx .
+\tag{9.4.7}
+\]
+证明：选取 $v_i=\beta_{j+i}$，最小值为 $\lambda_j$；任取 $v_i$，其正交补与 $\operatorname{span}(\beta_j,\ldots,\beta_n)$ 的交非零，取该交空间的单位向量即得 $x'Sx\leq\lambda_j$。故最大最小值为 $\lambda_j$。等价地，
+\[
+\lambda_j=\max_{\dim U=j}\min_{\substack{x\in U\\\|x\|=1}}x'Sx.
+\]
+两个公式允许外层的 $v_i$ 线性相关；但极值总能在它们线性无关时取到。
+\entry{定理9.4.3（单调性定理）} 设 $A,B$ 为实对称方阵且 $B\geq0$（半正定），$A$ 与 $A+B$ 的降序特征根分别为 $\lambda_j,\nu_j$，则
+\[
+\nu_j\geq\lambda_j,\qquad 1\leq j\leq n .
+\tag{9.4.8}
+\]
+因为所有单位向量均满足 $x'(A+B)x\geq x'Ax$，对同一组约束先取最大值再取最小值即可。
+\entry{引理9.4.4（Rayleigh--Ritz 定理）} 实对称矩阵最大、最小特征根满足
+\[
+\lambda_1=\max_{\|x\|=1}x'Sx,\qquad
+\lambda_n=\min_{\|x\|=1}x'Sx .
+\tag{9.4.9}
+\]
+直接由标准正交特征基展开可知 $x'Sx$ 是特征根的凸组合；分别取最大、最小特征根的单位特征向量达到等号。这也分别是定理9.4.1和9.4.2的端点情形。
+\entry{引理9.4.5（Weyl 定理）} 设 $A,B,A+B$ 的降序实特征根分别为 $\lambda_i,\mu_i,\nu_i$，则
+\[
+\lambda_i+\mu_n\leq\nu_i\leq\lambda_i+\mu_1.
+\tag{9.4.10}
+\]
+由 Rayleigh--Ritz 定理有 $\mu_n I\leq B\leq\mu_1 I$（半正定序）。因而 $A+\mu_n I\leq A+B\leq A+\mu_1 I$，应用定理9.4.3得到结论。
+\entry{定理9.4.6（严格单调性定理）} 若 $B>0$（正定），其最小特征根 $\rho_n>0$，则由引理9.4.5，
+\[
+\lambda_j(A+B)\geq\lambda_j(A)+\rho_n>\lambda_j(A).
+\tag{9.4.12}
+\]
+原稿最后误将 $\rho_n$ 写成 $\rho_j$，较强的逐下标断言并不成立：例如 $A=\operatorname{diag}(10,0)$、$B=\operatorname{diag}(1,2)$，最大特征根只增加 $1$，而 $\rho_1=2$。
+\entry{定理9.4.7（分离性定理）} 设 $S_j$ 为实对称矩阵 $S$ 的左上角 $j$ 阶主子矩阵，降序特征根为 $\lambda_{j1},\ldots,\lambda_{jj}$，则
+\[
+\lambda_{j+1,k+1}\leq\lambda_{jk}\leq\lambda_{j+1,k},
+\quad 1\leq j<n,\quad 1\leq k\leq j.
+\tag{9.4.16}
+\]
+证明：将 $\mathbb R^j$ 识别为 $\mathbb R^{j+1}$ 的前 $j$ 个坐标张成的超平面 $H$。$S_j$ 的 Rayleigh 商等于 $S_{j+1}$ 的 Rayleigh 商在 $H$ 上的限制。最大最小公式在 $H$ 的 $k$ 维子空间上取最大值，不超过在整个 $\mathbb R^{j+1}$ 的 $k$ 维子空间上取最大值，故 $\lambda_{jk}\leq\lambda_{j+1,k}$；最小最大公式在 $H$ 的 $j-k+1$ 维子空间上取最小值，不小于在整个 $\mathbb R^{j+1}$ 同维子空间上取最小值，故 $\lambda_{jk}\geq\lambda_{j+1,k+1}$。原稿中 $k$ 的上界误写为 $n-1$，应依赖 $j$。
+\subsection*{习题9.4}
+\entry{9.4.1} 设 $n\geq2$，实对称半正定方阵 $S=(a_{ij})$ 的各列和为零。令 $e=(1,\ldots,1)'$，则 $Se=0$，故最小特征根 $\lambda_n=0$。由于 $S$ 对称，$e^\perp$ 在 $S$ 下不变，其特征根为 $\lambda_1,\ldots,\lambda_{n-1}$（包括其他可能的零根）。
+\par (1) 正交投影 $P=I-ee'/n$ 在 $e^\perp$ 上为恒等，在 $\mathbb Re$ 上为零。对任意 $x=te+y$（$y\perp e$），
+\[
+x'(S-\lambda_{n-1}P)x
+=y'Sy-\lambda_{n-1}\|y\|^2\geq0 .
+\]
+故 $S-\lambda_{n-1}(I-ee'/n)\geq0$。
+\par (2) 取上式各对角元，$a_{ii}-\lambda_{n-1}(1-1/n)\geq0$，所以
+\[
+\lambda_{n-1}\leq\frac{n}{n-1}\min_i a_{ii}.
+\]
+题面隐含 $n\geq2$，已补明。
+\section{实线性不等式（选读）}
+在 $\mathbb R^m,\mathbb R^n$ 中采用标准内积。线性映射 $\mathcal A:\mathbb R^m\to\mathbb R^n$ 的标准矩阵为 $A=(a_{ij})\in\mathbb R^{n\times m}$，且
+$\mathbb R^n=\operatorname{im}A\oplus(\operatorname{im}A)^\perp$。
+记非负正交锥及其内部为
+\[
+P_n=\{x:x_i\geq0\ \forall i\},\qquad
+P_n^0=\{x:x_i>0\ \forall i\}.
+\]
+\entry{定义9.5.1} 由 $m$ 个未知数构成的线性不等式组
+$\sum_{j=1}^m a_{ij}x_j-\alpha_i\geq0$（$1\leq i\leq n$）可记为 $Ax-\alpha\in P_n$，其中 $x\in\mathbb R^m,\alpha\in\mathbb R^n$。向量不等式均按分量理解。
+\entry{定义9.5.2} 满足该不等式组的 $x^{(0)}\in\mathbb R^m$ 称为一组解。原稿将解向量误写为 $n\times1$，应为 $m\times1$。
+\entry{定理9.5.3（线性不等式的可解性）} 设 $A\in\mathbb R^{n\times m}$、$\alpha\in\mathbb R^n$，则
+\[
+Ax-\alpha\in P_n
+\tag{9.5.15}
+\]
+有解，当且仅当对所有 $\beta\in P_n\cap\ker A'$ 有 $\beta'\alpha\leq0$。
+必要性：若 $Ax-\alpha\geq0$，则对 $\beta\geq0,A'\beta=0$ 有 $0\leq\beta'(Ax-\alpha)=-\beta'\alpha$。
+\par 充分性：令 $L=\operatorname{im}A$，$Q$ 为到 $L^\perp$ 的正交投影，则可解性等价于 $-Q\alpha\in QP_n$。记 $K=QP_n$，这是由有限个向量 $Qe_i$ 非负线性组合生成的凸锥。
+\par 先证明 $K$ 闭。有限生成锥中每个元素都能表示为某个线性无关子集的非负组合：若正系数支撑上的生成向量线性相关，取非零关系 $\sum_i c_iQe_i=0$，必要时将关系变号，使某个 $c_i>0$；将现有系数 $t_i$ 改为 $t_i-sc_i$，其中 $s=\min_{c_i>0}t_i/c_i$，保持非负及表示值不变并消去至少一个正系数。有限次重复即得所求。线性无关子集生成的锥在其有限维张成空间内闭（坐标逆映射连续），该空间在 $\mathbb R^n$ 中闭；有限个此类锥的并为 $K$，故 $K$ 闭。原稿仅由 $P_n$ 闭推出 $QP_n$ 闭，这对一般线性映射不成立，现补足有限生成性证明。
+\par 若 $z=-Q\alpha\notin K$，取 $K$ 中离 $z$ 最近的点 $q$，其存在性由闭性和有限维紧性得到。由凸性，对所有 $y\in K$ 有 $(z-q)'(y-q)\leq0$（沿线段求距离平方的单侧导数）。取 $y=0$ 和 $y=2q$ 得 $(z-q)'q=0$。令 $\beta=q-z\in L^\perp$，则 $\beta'y\geq0$ 对所有 $y\in K$ 成立，且
+\[
+\beta'z=-\|z-q\|^2<0 .
+\]
+特别 $\beta'e_i=\beta'Qe_i\geq0$，故 $\beta\geq0$、$A'\beta=0$，又 $\beta'\alpha=-\beta'z>0$，与条件矛盾。因此 $z\in K$，即存在 $\gamma\geq0$ 使 $Q(\gamma+\alpha)=0$，所以 $\gamma+\alpha\in L$，取 $Ax=\gamma+\alpha$ 即得解。
+\entry{定理9.5.4（严格线性不等式）} $Ax-\alpha\in P_n^0$ 有解，当且仅当对所有非零 $\beta\in P_n\cap\ker A'$ 有 $\beta'\alpha<0$。
+必要性由 $\beta'(Ax-\alpha)>0$ 立即得到。充分性：若无严格解，令 $e=(1,\ldots,1)'$，则对每个正整数 $p$，$Ax-\alpha-e/p\geq0$ 无解。由定理9.5.3，存在单位向量 $\beta_p\geq0$、$A'\beta_p=0$，且 $\beta_p'(\alpha+e/p)>0$。单位球面紧，取收敛子序列 $\beta_{p_j}\to\beta_0$，则 $\|\beta_0\|=1$、$\beta_0\geq0$、$A'\beta_0=0$，且 $\beta_0'\alpha\geq0$，矛盾。
+特别，取 $\alpha=0$，
+\[
+\exists x,\ Ax>0
+\quad\Longleftrightarrow\quad
+P_n\cap\ker A'=\{0\}.
+\tag{9.5.20}
+\]
+原稿将必要性中的非零向量约束误写为等于 $\{0\}$，并在取子序列时仍使用 $p$ 而非 $p_j$，均已校正。
+\entry{定理9.5.5} 以下两种情形恰有一种成立：
+\[
+\begin{array}{ll}
+\text{(i)}& x\geq0,\ x\ne0,\ Ax\geq0\text{ 有解};\\
+\text{(ii)}& u>0,\ -A'u>0\text{ 有解}.
+\end{array}
+\]
+证明：若二者都有解，则 $u'Ax\geq0$，但 $x'A'u<0$，矛盾。若 (ii) 无解，则矩阵 $B=\begin{pmatrix}-A'\\I_n\end{pmatrix}$ 的严格不等式 $Bu>0$ 无解。由定理9.5.4，存在 $0\ne w=(v',s')'\geq0$，其中 $v\in\mathbb R^m,s\in\mathbb R^n$，满足 $B'w=-Av+s=0$。因此 $Av=s\geq0$ 且 $v\ne0$（否则 $s=0$），即 (i) 有解。原稿末句将 $x$ 的所在锥误写为 $P_n$，正确为 $P_m$。
+\subsection*{习题9.5}
+\entry{9.5.1（不可分解广义 Cartan 矩阵）} 整数方阵 $A=(a_{ij})$ 称为广义 Cartan 矩阵，若 $a_{ii}=2$、$a_{ij}\leq0$（$i\ne j$），且 $a_{ij}=0$ 当且仅当 $a_{ji}=0$。不可分解指不能经同一个行列置换化为含两个或更多非空对角块的块对角矩阵，等价于非零非对角元定义的无向图连通。
+\par (1) 若 $u\geq0$、$Au\geq0$，且某个 $u_i=0$，则
+$(Au)_i=\sum_{j\ne i}a_{ij}u_j\leq0$。结合 $(Au)_i\geq0$ 可知每个邻接顶点 $j$ 满足 $u_j=0$；由连通性传播到全部顶点，故 $u=0$。因此非零解必满足 $u>0$。
+\par (2) $K_A=\{v:Av\geq0\}$ 是有限个过原点的闭半空间的交，故为闭凸锥；由 (1)，$K_A\cap\partial P_n=\{0\}$，且 $K_A\cap P_n\subset P_n^0\cup\{0\}$。若存在 $u>0$ 属于 $K_A$，并有 $w\in K_A\setminus P_n$，取
+\[
+t=\min_{i:w_i<0}\frac{u_i}{-w_i}>0 .
+\]
+则 $u+tw\in K_A\cap\partial P_n$，由 (1) 必为零，故 $w$ 是 $u$ 的负倍数，进而 $Au=0$（因 $Au\geq0,Aw\geq0$）。若存在 $v\in K_A$ 与 $u$ 不共线，因 $-u\in K_A$，可取足够大的 $s>0$ 使 $v-su\in K_A\setminus P_n$，按前述结论 $v-su$ 是 $u$ 的负倍数，矛盾。故 $K_A=\mathbb Ru$、$\dim K_A=1$，而 $Av=0$ 的解集也恰为该直线。这在原稿较强的内部相交假设下当然成立。
+\par (3) 分类。令 $C=2I-A$，它是不可约非负矩阵。引用 Perron--Frobenius 定理：存在正向量 $u>0$ 和实数 $\rho=\rho(C)\geq0$ 使 $Cu=\rho u$；对 $n=1$ 的零矩阵可直接取 $u=1,\rho=0$。于是
+\[
+Au=(2-\rho)u .
+\]
+下面分别讨论 $2-\rho$ 的符号；这也证明三类穷尽且互斥。
+\par (i) $\rho<2$（有限型）：$Au>0$。若 $Av\geq0$，令 $t=\min_i v_i/u_i$、$w=v-tu\geq0$，且某个 $w_i=0$。若 $t<0$，则在此坐标有 $(Aw)_i=(Av)_i-t(Au)_i>0$，与 $(Aw)_i\leq0$ 矛盾。故 $v\geq0$，由 (1) 知 $v=0$ 或 $v>0$。若 $Av=0$，同时对 $v,-v$ 应用结论，得 $v=0$，故 $A$ 非异。
+\par (ii) $\rho=2$（仿射型）：$Au=0$，且 $u>0,-u<0$ 均在 $K_A$。由 (2)，$K_A=\mathbb Ru=\ker A$，故 $\det A=0$、$\operatorname{rank}A=n-1$，并得到题设的全部符号性质。
+\par (iii) $\rho>2$（不定型）：$Au<0$。若 $v\geq0$、$Av\geq0$ 且 $v\ne0$，由 (1) 得 $v>0$。令 $t=\min_i u_i/v_i>0$，$w=u-tv\geq0$，其某个坐标为零，则 $Aw=Au-tAv<0$。为排除这种情形，改取正的左 Perron 向量 $z>0$，即 $z'C=\rho z'$（对 $C'$ 应用同一定理），有 $z'Av=(2-\rho)z'v<0$，与 $Av\geq0$ 矛盾。故仅有零解。
+\par 互斥性也可直接由正左 Perron 向量得出：对任意 $v>0$，$z'Av=(2-\rho)z'v$ 的符号固定，故不可能同时存在两种不同符号的 $Av$（全正、全零或全负）。本题采用 Perron--Frobenius 定理作为显式外部经典定理，未将其证明冒充原稿内容。
+
+% SOURCE_PROGRESS: 801-1000.md through line 3592; next source line 3593 (chapter 10).
 \end{document}
