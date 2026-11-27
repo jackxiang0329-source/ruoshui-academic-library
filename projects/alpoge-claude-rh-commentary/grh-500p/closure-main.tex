@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.290（第二尺度精简重构）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.291（余体积比较精简重构）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -473,58 +473,44 @@ $d_r\le|\mathcal G|\deg_{\mathrm{Bessel}}\mathrm{mass}_r$
 余损失至 $b^{-2}$。正型核的尖锐估计与质量公式归一
 仍是本板块唯一需要深入的供给，不再重证有限维势函数。
 
-\subsection{IV：同一行列式及高度相消}
-令 $Z(\vartheta)=\mathfrak z(\vartheta)$，单次体积
-$\lambda_j(\vartheta)=\mathrm{liftVolume}(\vartheta,j)$。
-源 \texttt{volume\_iota\_eq\_prod\_liftVolume}
-给 $Z(\vartheta)=|c(\vartheta)|^{d_r}\prod_j\lambda_j(\vartheta)$
-（常数因子的精确平方按源的 \texttt{CostsSquares} 识别），
-且 $Z(\vartheta)\ne0$。
-先取 \texttt{exists\_isFitFamily} 的同一族 $\theta_\iota$。
-对 $j=1,\ldots,m$ 的每个单次比，源给高度
-$d_r k(\log b\,B_0-\mathrm{dirCost})$。
-由于 $mkB_0=\mathcal B$、$mk\,\mathrm{dirCost}=H_0$，
-求和得 $d_r(L-H_0)$。取平方并吸收常数比
-$2d_r L$，得
+\subsection{IV：同一行列式及高度相消}\label{core:volume-cancel}
+固定源 \texttt{exists\_isFitFamily} 的同一族 $\theta_\iota$。
+记 $Z(\vartheta)=D.\mathfrak z(\vartheta)$、$\lambda_j(\vartheta)$ 为
+\texttt{liftVolume}，均为平方体积而非体积本身。
+\texttt{volume\_iota\_eq\_prod\_liftVolume} 给
+$Z(\vartheta)=|c(\vartheta)|^{d_r}\prod_j\lambda_j(\vartheta)\ne0$。
+以 $L=\mathcal B\log b$，单次比
+$\lambda_j(1)/\lambda_j(\theta_\iota^j)$ 的高度至多
+$d_r k(\log b\,B_0-\mathrm{dirCost})$（见第\ref{core:gram-height}节）。
+因 $mkB_0=\mathcal B$、$mk\,\mathrm{dirCost}=H_0$，
+平方后的有限乘积高度至多 $2d_r(L-H_0)$；
+源 \texttt{CostsSquares} 给 $|c(\theta_\iota)/c(1)|^{-2}$
+的高度至多 $2L$，故
 \[
- \mathrm{ht}\left(Z(1)^2/Z(\theta_\iota)^2\right)
- \le 2d_r(2L-H_0).
+ \mathrm{ht}\bigl(Z(1)^2/Z(\theta_\iota)^2\bigr)\le 2d_r(2L-H_0).
 \]
-此处 $\mathrm{ht}(y)\le A$ 表示 \texttt{HeightLe} 谓词，
-不是预设非负的绝对 Weil 高度。
-另一方面补基后的同一个 Gram 行列式给
-$\mathrm{ht}(Z(\theta_\iota)/Z(1))\le V+2\delta+d_rb$。
-具体地，对嵌入 $j:\mathbb C\to\mathbb C_p$，
-两侧必须分别用 $j$ 与 $j\circ\mathrm{conj}$ 所选的
-整化矩阵；整配对矩阵的行列式绝对值至多1，
-两个矩阵的行列式下界相乘，故局部指数损失恰为
-$2e_p$，补基的 $k'$ 个向量产生额外标量的 $k'$ 次幂。
-这正是 \texttt{one\_determinant}，不能假定 $p$ 进嵌入
-与复共轭交换。令两个体积比的平方乘积为1，
-高度可加及乘积公式给
+这里 $\mathrm{ht}\le C$ 专指族高度谓词 \texttt{HeightLe}：
+存在 $z\in\mathbb C^\times$ 及实数 $\alpha,e_\ell$，使
+$|\sigma z|\le e^\alpha$、$|\iota(zy_\iota)|_\ell\le e^{e_\ell}$，
+且 $\alpha+\sum_{\ell<X}e_\ell\le C$ 对充分大 $X$ 成立。
+见证相乘即得乘积界，幂次按非负整数累加；
+源 \texttt{HeightLe.nonneg} 以见证的代数性及数域乘积公式
+给 $\mathrm{ht}(1)\le C\Rightarrow C\ge0$。
+不得把一般族高度理解为非负的绝对 Weil 高度。
+另一方面 \texttt{heightLe\_volume\_rows} 使用同一补基及
+\texttt{one\_determinant}，在 $\iota$ 与 $\iota\circ\mathrm{conj}$
+分别整化两变量，损失恰为 $2e_\ell$；
+补基标量贡献按缺失维数计入 $d_rb$。
+故 $\mathrm{ht}(Z(\theta_\iota)/Z(1))\le V+2\delta+d_rb$。
+两个互逆比的平方乘积恒为1，故
 \[
- 0\le2(V+2\delta+d_rb)+2d_r(2L-H_0).
+ 0\le2(V+2\delta+d_rb)+2d_r(2L-H_0)
+ \quad\Rightarrow\quad d_r(H_0-3L)\le V+2\delta
 \]
-使用 $b\le L$，即得 $d_r(H_0-3L)\le V+2\delta$。
-这闭合定理 C 的高度相消，保留实际单次体积、补基、
-Selmer 合格扭曲的供给。
-
-单次提升的关键线性代数声明为
-\texttt{det\_compressedGramOp}。
-令 $u:U\to V$，$g:T\to V$，$L_u=\operatorname{im}u$，
-$Q=k_0P_{L_u}gg^*|_{L_u}$。
-在 $U/\ker u$ 的正交代表 $\ker(u)^\perp$ 上，
-$u$ 为到 $L_u$ 的同维同构。取正交基矩阵 $A$ 表示之，
-$B$ 表示 $g^*|_{L_u}$，则
-$\det(A^*k_0 B^*BA)=|\det A|^2\det Q
-=k_0^{\dim L_u}\det((BA)^*BA)$。
-相应 \texttt{normDet} 以非零方向的 Gram 行列式
-（源具体定义需核对其秩退化约定）表示；应用中 $u$
-单射、$g^*u$ 的满秩由比较形式给出，故不涉及退化歧义。
-这说明压缩 Gram 算子行列式的非零性与高度转移，
-尚不能代替 \texttt{exists\_comparison\_forms}、
-\texttt{norm\_det\_compressedGramOp\_padic\_le} 的整性、
-Auerbach 基与 Hecke 值界。
+（$b\le L$）。这就是源 \texttt{integral\_forms\_long}
+的末端代数；不替代真实补基、单次提升、共同扭曲及常数估计。
+压缩 Gram 算子恒等式及其局部、复嵌入预算统一在下文证明，
+此处不重复展开。
 
 \subsection{V：固定模数素数定理及数据的有限选择}
 \begin{theorem}[固定模数的平滑余项]\label{core:fixed-pnt}
@@ -8399,79 +8385,59 @@ $\Gamma_\vartheta=D.\mathrm{heckeValueProd}(j,\vartheta)$。
 尤其不能用古典低秩 theta lift 范数公式
 代替这些任意秩及水平的具体声明。
 
-\subsection{IV：压缩 Gram 行列式的非阿基米德估计}
-令 $H_j=\texttt{smallHookNumber}\ j>0$，
-$Q_\vartheta=H_j P_{L_\vartheta}g_\vartheta
-g_\vartheta^*|_{L_\vartheta}$，
-$q_\vartheta=\det Q_\vartheta$。
-由 $u_\vartheta$ 单射、$A$ 满射，
-$g_\vartheta^*u_\vartheta=
-\overline{\gamma_\vartheta}A^*$ 单射，
-所以 $g_\vartheta^*|_{L_\vartheta}$ 单射，
-$q_\vartheta>0$（实数意义）。
-对固定 $\ell,\iota$，源
-\texttt{norm\_det\_compressedGramOp\_padic\_le}
-选取每个小类 $c$ 的整化代表 $\delta_c$。
-Weyl Gram 矩阵与整数 Fock pairing 的恒等式
-给表向量族 $f_a$，其非零坐标为
-相应整数 Fock 矩阵列经共轭及
-$\mathrm{weightRep}(\delta_c^{-1})$ 运输。
-其精确评价式是
-\[
- \langle f_a,\zeta\rangle
-  =H_j\overline{
-      (\mathrm{weightRep}(\delta_c)\overline{\zeta_c})_a}.
-\]
-此式须用源 \texttt{weylGram\_mul\_fockPairing}
-及 Gram 运输，非任意坐标内积均等于它。
-源选择 $\delta_c$ 使该运输与所有 $\ell$
-进嵌入下的 \texttt{weylGauge} 一致。
-从而 $g_\vartheta f_a$ 在所有 $\ell$ 进嵌入整，
-且若
-$|\iota\langle f_a,g_\vartheta^*z\rangle|_\ell\le1$
-对所有 $a$ 成立，则
-$g_\vartheta(H_jg_\vartheta^*z)$ 在 $\iota$ 整。
-这里共轭 gauge 需用 $\iota\circ\mathrm{conj}$，
-不可假设它等于 $\iota$；$H_j$ 已由评价式
-包含，不再额外除以 $H_j$。
+\subsection{IV：压缩 Gram 恒等式与非阿基米德估计}\label{core:gram-local}
+采用上节共同比较形式。记 $H_j=\texttt{smallHookNumber}\ j>0$，
+$Q_\vartheta=H_j P_{L_\vartheta}g_\vartheta g_\vartheta^*|_{L_\vartheta}$，
+$q_\vartheta=\det Q_\vartheta$，$\lambda_\vartheta=\det(u_\vartheta^*u_\vartheta)$。
+因 $A$ 满射及 $\gamma_\vartheta\ne0$，
+$g_\vartheta^*u_\vartheta=\overline{\gamma_\vartheta}A^*$ 单射，
+故 $u_\vartheta$ 与 $g_\vartheta^*|_{L_\vartheta}$ 单射，$q_\vartheta>0$。
+在正交基下记 $U$ 为 $u_\vartheta$ 到其像的方阵，
+$B$ 为 $g_\vartheta^*|_{L_\vartheta}$ 的矩阵。
+由 $\det(U^*H_jB^*BU)=|\det U|^2\det(H_jB^*B)$，
+得到源 \texttt{det\_compressedGramOp} 在本应用（满秩）中的恒等式
+\begin{equation}\label{core:gram-identity}
+ \lambda_\vartheta q_\vartheta
+ =H_j^d|\gamma_\vartheta|^{2d}\det(AA^*).
+\end{equation}
+一般退化情形的 \texttt{normDet} 约定在此不需要。
+这也说明不能把 \texttt{liftVolume} 再平方一次。
 
-在 $L_\vartheta$ 上令
-$\lambda_a(z)=\langle f_a,g_\vartheta^*z\rangle$。
-该有限族分离点，因为 $g_\vartheta^*$ 单射
-且所有运输后的表坐标分离点。
-从族中选 $d$ 个泛函，令其相对于任一固定
-基的行列式的 $\ell$ 进模最大；
-存在非零最大值。以其对偶基 $z_b$ 为新基。
-对任一 $a,b$，用第 $a$ 个泛函替换
-选定的第 $b$ 行，Cramer 法则给
-$|\iota\lambda_a(z_b)|_\ell\le1$。
-这直接重构源在有限指标上的
-\texttt{exists\_auerbach}，不需要一般紧空间版。
-
-设选中坐标为 $c_a$，取两族比较形式
-$y_a=g_\vartheta f_{c_a}$ 与
-$y'_b=g_\vartheta(H_jg_\vartheta^*z_b)$。
-第一族在所有嵌入整；第二族在当前嵌入整。
-又 $g_\vartheta^*z_b$ 属于 $\operatorname{im}A^*$，
-故第二族满足 tested 条件。
-源 \texttt{DenominatorLe} 的配对矩阵为
+固定 $\ell,\iota$。源 \texttt{norm\_det\_compressedGramOp\_padic\_le}
+选取各小类的整化代表 $\delta_c$，
+以整数 Fock pairing 矩阵列经共轭和
+$\mathrm{weightRep}(\delta_c^{-1})$ 运输构造表向量 $f_a$。
+由 \texttt{weylGram\_mul\_fockPairing} 及 Gram 运输，
 \[
- \langle y_a,P_{L_\vartheta} y'_b\rangle
- =\langle f_{c_a},g_\vartheta^*Q_\vartheta z_b\rangle
- =\lambda_{c_a}(Q_\vartheta z_b).
+ \langle f_a,\zeta\rangle=
+ H_j\overline{(\mathrm{weightRep}(\delta_c)\overline{\zeta_c})_a}.
 \]
-这恰是 $Q_\vartheta$ 在基 $(z_b)$ 中的矩阵，
-不是一个额外 Gram 因子。
-若分母参数为 $\beta_\ell$，源定义
-\texttt{DenominatorLe} 给
-\[
- |\iota q_\vartheta|_\ell
-                         \le \exp(d\,r\beta_\ell).
-\]
-本步仅消费已列出的 Weyl 整坐标识别、
-比较形式整性、tested 性及实际分母界。
+源 \texttt{weylGauge} 与该运输相容，故 $g_\vartheta f_a$
+在所有嵌入整；若 $|\iota\langle f_a,g_\vartheta^*z\rangle|_\ell\le1$
+对所有 $a$ 成立，则 $g_\vartheta(H_jg_\vartheta^*z)$ 在 $\iota$ 整。
+这里使用 $\iota\circ\mathrm{conj}$，不能将它等同于 $\iota$；
+评价式已包含 $H_j$。
 
-\subsection{IV：所有复嵌入下的谱估计及高度转移}
+令 $\lambda_a(z)=\langle f_a,g_\vartheta^*z\rangle$；
+由单射及表坐标分离性，该有限泛函族分离 $L_\vartheta$ 的点。
+从中选相对于任一固定基的行列式 $\ell$ 进模最大的 $d$ 个
+$\lambda_{c_a}$，最大值非零。取对偶基 $z_b$。
+将第 $b$ 行换为任意 $\lambda_a$，Cramer 法则和最大性给
+$|\iota\lambda_a(z_b)|_\ell\le1$，即源 \texttt{exists\_auerbach}
+在有限族上的直接证明。
+取 $y_a=g_\vartheta f_{c_a}$、$y'_b=g_\vartheta(H_jg_\vartheta^*z_b)$，
+分别在所有嵌入、当前嵌入整，且 $g_\vartheta^*z_b\in\operatorname{im}A^*$
+使第二族满足 tested 条件。于是
+\[
+ \langle y_a,P_{L_\vartheta}y'_b\rangle
+   =\lambda_{c_a}(Q_\vartheta z_b)
+\]
+是 $Q_\vartheta$ 在对偶基中的矩阵元素，不另乘 Gram 因子。
+源 \texttt{DenominatorLe} 因而给
+$|\iota q_\vartheta|_\ell\le\exp(dr\beta_\ell)$。
+实际 Weyl 整坐标识别、tested 性及分母界仍为必要供给。
+
+\subsection{IV：所有复嵌入下的谱估计及高度转移}\label{core:gram-height}
 源 \texttt{FitTwists.lean} 的
 \texttt{normSqAt\_starProjection\_le}
 并非对任意复子空间成立。
@@ -8530,22 +8496,14 @@ $H_j\|g_1\xi\|_\sigma^2\le e^{2rB_0}
 不要求 $\sigma$ 保持正实数或普通 Hilbert 内积；
 $\zeta'$ 的运输不可省略。
 
-令 $\lambda_\vartheta=\det(u_\vartheta^*u_\vartheta)$。
-由压缩 Gram 行列式恒等式与
-$g_\vartheta^*u_\vartheta=\bar\gamma_\vartheta A^*$，
-\[
- \lambda_\vartheta q_\vartheta
- =H_j^d|\gamma_\vartheta|^{2d}
-                             \det(AA^*).
-\]
+由式\eqref{core:gram-identity} 及共同 Hecke 值比
+$|\gamma_\vartheta/\gamma_1|^2=\Gamma_\vartheta/\Gamma_1$，
 全部因子非零，故
 \[
  \frac{\lambda_1}{\lambda_\vartheta}
-  =\frac{q_\vartheta}{q_1}
-        \left(\frac{\Gamma_\vartheta}{\Gamma_1}\right)^{-d}.
+ =\frac{q_\vartheta}{q_1}
+   \left(\frac{\Gamma_\vartheta}{\Gamma_1}\right)^{-d}.
 \]
-注意源 \texttt{liftVolume} 本身是平方 Gram
-体积（$\mathrm{normDet}^2$），不可再加平方。
 固定同一个 \texttt{IsFitFamily} $\theta$；
 在各 $\iota$ 取 $\vartheta=(\theta_\iota)^j$。
 使用精简版 \texttt{HeightLe} 的实际定义，
