@@ -1602,6 +1602,167 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 \pr{4.6.7}{证明有限或无限个两两可换的可对角化矩阵均可同时对角化（同一有限维空间、同一数域）。}
 对空间维数归纳。若所有矩阵为数量矩阵，任意基均可。否则选一个非数量矩阵，将空间分解为它的多个特征空间的直和，每个特征空间维数严格较小。其他矩阵均保持各特征空间，且其限制的最小多项式整除原最小多项式，仍分裂为互异一次因式，因此限制仍可对角化。对每个子空间应用归纳，得到全族共同特征向量基。证明不依赖矩阵个数，故无限族亦成立。
 
+
+\section{矩阵的值空间与核空间的概念及应用}
+\subsection{基本内容}
+记 $R(A)=\operatorname{im}A$、$N(A)=\ker A$。若 $A\in\K^{m\times n}$，则 $\dim R(A)=\operatorname{rank}A$、$\dim N(A)=n-\operatorname{rank}A$。适型乘积满足 $R(AB)\subseteq R(A)$、$N(B)\subseteq N(AB)$，相应等号分别等价于 $\operatorname{rank}(AB)=\operatorname{rank}A$、$\operatorname{rank}(AB)=\operatorname{rank}B$。列满秩矩阵具有左消去律，行满秩矩阵具有右消去律；若 $A$ 列满秩且 $B$ 行满秩，则 $AXB=0$ 蕴含 $X=0$。
+\subsection{应用举例}
+\ex{4.7.1}{证明秩为 $r$ 的 $m\times n$ 矩阵 $A$ 存在满秩分解 $A=FG$，并说明其唯一性。}
+取 $R(A)$ 的一组基组成 $m\times r$ 矩阵 $F$，将 $A$ 各列的基坐标组成 $r\times n$ 矩阵 $G$，则 $A=FG$，二者秩均为 $r$。若另一满秩分解为 $F_1G_1$，则 $R(F_1)=R(F)$，故 $F_1=FT$，其中 $T$ 可逆。由 $F(G-TG_1)=0$ 得 $G_1=T^{-1}G$。原 MD 将 $F$ 的尺寸误作 $m\times n$；零秩情形可按空矩阵乘积理解。
+\ex{4.7.2}{证明横拼与竖拼矩阵的秩公式。}
+由 $R(A\ B)=R(A)+R(B)$ 及子空间维数公式，
+\[
+\operatorname{rank}(A\ B)=\operatorname{rank}A+\operatorname{rank}B
+-\dim(R(A)\cap R(B)).
+\]
+对竖拼矩阵取转置即得
+\[
+\operatorname{rank}\binom A B=\operatorname{rank}A+\operatorname{rank}B
+-\dim(R(A^{\mathrm T})\cap R(B^{\mathrm T})).
+\]
+两种秩可加分别等价于列空间交、行空间交为零。原评注的横拼公式误将 $R(B)$ 写成转置的值空间。
+\ex{4.7.3}{证明原书七个左消去条件等价。}
+七条件依次为：(1) 任意适型 $C$，$ABC=0\Rightarrow BC=0$；(2) $ABC=ABD\Rightarrow BC=BD$；(3) $ABx=0\Rightarrow Bx=0$；(4) $N(AB)=N(B)$；(5) $\operatorname{rank}(AB)=\operatorname{rank}B$；(6) $\dim R(AB)=\dim R(B)$；(7) $N(A)\cap R(B)=\{0\}$。
+(1)--(4) 由逐列判断、取差矩阵及 $N(B)\subseteq N(AB)$ 相互推出；(4)--(6) 由秩零化度定理等价；(7) 等价于 $A$ 在 $R(B)$ 上单射，也等价于 (3)。更一般，若比较 $ABC$ 与 $AB_1C$，用 $B-B_1$ 替换 $B$ 即得相应六个等价条件（原评注中 $C$ 应有 $l$ 行而非1行）。右消去版本见练习3。
+\ex{4.7.4}{若 $\operatorname{rank}(AB)=\operatorname{rank}B$ 且 $ABC=ABD$，证明 $BC=BD$。}
+由例3直接得结论。另一证法：取 $B=FG$ 满秩分解，则 $\operatorname{rank}(AF)=\operatorname{rank}F=r$，故由 $AFG(C-D)=0$ 左消去 $AF$。乘 $F$ 即得 $B(C-D)=0$。对偶地，若 $\operatorname{rank}(AB)=\operatorname{rank}A$ 且 $KAB=LAB$，则 $KA=LA$。特别地，若 $\operatorname{rank}B=1$ 且 $ABC=0$，写 $B=uv^{\mathrm T}$，则 $(Au)(v^{\mathrm T}C)=0$，故 $AB=0$ 或 $BC=0$。
+\ex{4.7.5}{证明方阵幂的秩最终稳定，且存在 $1\le k\le n$ 使 $\operatorname{rank}A^{k+m}=\operatorname{rank}A^k$ 对全部非负整数 $m$ 成立。}
+令 $V_j=R(A^j)$，则 $V_{j+1}\subseteq V_j$，并有 $V_{j+1}=A V_j$。一旦相邻空间维数相等，空间相等，继续作用 $A$ 即得以后均相等。从 $V_0=\K^n$ 开始至多有 $n$ 次严格下降；若前 $n$ 次均严格下降，则 $V_n=0$。因此最迟于第 $n$ 次稳定。若 $A$ 可逆或为零，直接取 $k=1$。
+\ex{4.7.6}{证明复方阵满足 $\operatorname{rank}A=\operatorname{rank}A^2$ 的十六个等价条件。}
+为避免重复证明，按原编号列为三组：
+\begin{enumerate}
+\item[(1)--(4)] $\operatorname{rank}A=\operatorname{rank}A^2$；零特征值 Jordan 块均为一阶；零特征值初等因子均为一次；$\lambda^2\nmid m_A(\lambda)$。
+\item[(5)--(8)] 方程组 $AXA=A,\ XAX=X,\ AX=XA$ 有解；该解唯一；对每个整数 $k>1$ 存在 $D$ 使 $A=DA^k$；存在 $B$ 使 $A=BA^2$。
+\item[(9)--(16)] $Ax=0$ 与 $A^2x=0$ 同解；$N(A)=N(A^2)$；对任意适型 $B,C$，$A^2B=A^2C\Rightarrow AB=AC$；$A^2B=0\Rightarrow AB=0$；$R(A)\cap N(A)=\{0\}$；$R(A)\oplus N(A)=\C^n$；$R(A)=R(A^2)$；存在 $B$ 使 $A=A^2B$。
+\end{enumerate}
+证明：(1)--(4) 由 Jordan 块的秩及最小多项式的最高指数对应关系得到；对非零特征值块，两次幂均可逆，对零特征值块，秩相等仅当块为一阶。由核空间的包含关系、秩零化度定理、逐列判断及 $A$ 在 $R(A)$ 上的单射性，(9)--(15) 均与 (1) 等价。(16) 是 (15) 的列表示形式，(8) 是其转置的对应形式。
+若 (14) 成立，$A$ 在 $R(A)$ 上是可逆算子，在 $N(A)$ 上为零。定义 $X$ 在前一空间为该限制的逆，在后一空间为零，则满足 (5)。任何满足 (5) 的 $X$ 因可换而保持两空间，在像空间由 $AXA=A$ 确定为逆，在核空间由 $XAX=X$ 确定为零，故唯一，得 (6)。由 $A=XA^2$ 反复代入得 $A=X^{k-1}A^k$，即 (7)，取 $k=2$ 得 (8)。反之 (5) 直接蕴含 $\operatorname{rank}A\le\operatorname{rank}A^2$。以上闭合全部等价条件。原 MD 第(4)、(7)、(12)项的整除号、等号与矩阵字母错误已修正；特别是第(7)项应为 $A=DA^k$ 而非不等号。
+\ex{4.7.7}{证明秩为 $r$ 的方阵 $P$ 为幂等矩阵的十四个等价条件。}
+原编号对应如下：(1) $P^2=P$；(2) $P$ 在 $R(P)$ 上为恒等；(3) $P$ 相似于 $\operatorname{diag}(I_r,0)$；(4) $I-P$ 相似于 $\operatorname{diag}(0,I_{n-r})$；(5) $\operatorname{rank}P+\operatorname{rank}(I-P)=n$；(6)、(7) 该秩和分别等于横拼、竖拼 $P,I-P$ 的秩；(8)、(9) 二者的列空间交维数为0、交为零空间；(10)、(11) 二者的行空间交维数为0、交为零空间；(12) $P=\sum_{i=1}^rP_i$，各 $P_i$ 为秩一幂等且 $P_iP_j=0$（$i\ne j$）；(13) $P=(I+H)/2,H^2=I$；(14) $P=BC,CB=I_r$，其中 $B,C$ 尺寸为 $n\times r,r\times n$。
+(1)--(4) 由幂等矩阵的像核直和及标准形得到。横拼与竖拼的秩恒为 $n$（两块之和为 $I$），所以 (5)--(11) 由例2等价；列空间交为零蕴含 $P(I-P)=0$（其列同时属于两个像空间），行空间版本取转置。由 (3) 将各 $E_{ii}$ 作相似变换即得 (12)，平方验证反向。取 $H=2P-I$ 验证 (1) 与 (13) 等价。将 (3) 的标准形作满秩分解得 (14)，而 $P^2=B(CB)C=P$ 证明反向。原 MD 写 $IF$ 等于对角块时漏写基矩阵 $F$；Hermite 幂等矩阵的附论正确形式为 $P=U\operatorname{diag}(I_r,0)U^{\mathrm H}$，$U$ 为酉矩阵。
+\subsection{练习及解析}
+\pr{4.7.1}{比较 $\operatorname{rank}(A+B)$ 与横拼、竖拼矩阵的秩。}
+由于 $R(A+B)\subseteq R(A)+R(B)$，横拼秩等号等价于 $R(A+B)=R(A)+R(B)$，也等价于 $R(A)\subseteq R(A+B)$：后者使 $B=(A+B)-A$ 的每列也在该空间内。原 MD 把横拼写为乘积 $AB$，一般尺寸不匹配。竖拼的等号条件只需将上述全部矩阵换为转置。
+\pr{4.7.2}{证明 $\operatorname{rank}(A+B)=\operatorname{rank}A+\operatorname{rank}B$ 的等价条件。}
+必要性由 $\operatorname{rank}(A+B)\le\operatorname{rank}(A\ B)\le\operatorname{rank}A+\operatorname{rank}B$ 及转置版本，得列空间交、行空间交均为零。充分性：若两交均为零，则横拼与竖拼秩均等于两秩之和。由 Frobenius 不等式的例4.4.1.2附论，$\operatorname{rank}(A+B)$ 不小于两秩之和，故相等。另外，只要求列空间交为零且和矩阵秩等于横拼秩，或其转置版本，也分别等价于该秩可加条件。
+\pr{4.7.3}{证明八个右消去条件等价。}
+原 (1)--(7) 依次为 $CAB=0\Rightarrow CA=0$、$CAB=DAB\Rightarrow CA=DA$、$x^{\mathrm T}AB=0\Rightarrow x^{\mathrm T}A=0$、$N(B^{\mathrm T}A^{\mathrm T})=N(A^{\mathrm T})$、$\operatorname{rank}(AB)=\operatorname{rank}A$、$\dim R(AB)=\dim R(A)$、$\dim R(B^{\mathrm T}A^{\mathrm T})=\dim R(A^{\mathrm T})$。取转置并应用例3即证。第(8)项 $N(A)+R(B)=\K^n$ 等价于 $A(R(B))=R(A)$：若对任意 $x$ 可取 $y\in R(B)$ 使 $Ax=Ay$，则 $x-y\in N(A)$；反向直接作用 $A$。于是也等价于 (5)。
+\pr{4.7.4}{证明实矩阵满足 $CAA^{\mathrm T}=BAA^{\mathrm T}$ 当且仅当 $CA=BA$。}
+反向显然。令 $X=(C-B)A$，若 $XA^{\mathrm T}=0$，则 $XX^{\mathrm T}=XA^{\mathrm T}(C-B)^{\mathrm T}=0$，实数域上由行向量平方和得 $X=0$。复数域须改用共轭转置。
+\pr{4.7.5}{核查原书十五项幂等矩阵等价命题。}
+统一记待判断方阵为 $P$、秩为 $r$。原 (1)、(2)、(4)--(6) 分别为 $P^2=P$、$P^{\mathrm H}$ 幂等、$I-P$ 幂等、$I-P$ 在自身像上为恒等、$P$ 在 $R(I-P)$ 上为零；均由转置与 $P(I-P)=0$ 等价。(3) 中 $P^*$ 必须解释为共轭转置而非古典伴随，并假设系数域对共轭封闭；若解释为伴随，取 $P=2I_1$ 即为反例。
+(7)--(10) 是 $P^{\mathrm T}$ 或 $P^{\mathrm H}$、$I-P^{\mathrm T}$、$I-P$、$P$ 分别相似于
+\[
+\begin{pmatrix}I_r&0\\K&0\end{pmatrix},\
+\begin{pmatrix}0&0\\-K&I_{n-r}\end{pmatrix},\
+\begin{pmatrix}0&S\\0&I_{n-r}\end{pmatrix},\
+\begin{pmatrix}I_r&S\\0&0\end{pmatrix}.
+\]
+其中 $K,S$ 尺寸如块所示。各块矩阵直接平方不变；反向幂等矩阵的标准形取 $K=0,S=0$ 即足够。
+(11) 原式 $R(P)+R(I-P)=\K^n$ 对任意 $P$ 都成立，不能作为幂等判据；改为直和才等价。(12) $N(P)=R(I-P)$、(14) $N(I-P)=R(P)$ 均与 $P^2=P$ 等价（必要性由标准形，充分性由 $P(I-P)=0$）。(13) $R(P)\oplus N(P)=\K^n$ 仅刻画秩稳定；(15) $R(I-P)\oplus N(I-P)=\K^n$ 同样不能单独推出幂等。例如 $P=2I_n$ 同时满足 (11)、(13)、(15)，却非幂等。故原十五项整体等价命题不成立，保留上述逐项修正，而不将这三项视为充分条件。
+
+\section{广义逆矩阵及其应用}
+\subsection{定义、求法与性质}
+为免与古典伴随混淆，本节以 $A^{\mathrm H}$ 表示共轭转置，$A^+$ 表示 Moore--Penrose 逆，$A^\#$ 表示群逆。给定 $A\in\C^{m\times n}$、$X\in\C^{n\times m}$，五个条件为
+\[
+\begin{gathered}
+(1)\ AXA=A,\quad (2)\ XAX=X,\\
+(3)\ (AX)^{\mathrm H}=AX,\quad (4)\ (XA)^{\mathrm H}=XA,\\
+(5)\ AX=XA\quad(m=n).
+\end{gathered}
+\]
+以 $A\{i_1,\ldots,i_s\}$ 表示满足相应条件的全体矩阵，单个元素记作 $A^{(i_1,\ldots,i_s)}$。
+ 
+第一类求法：令 $PAQ=\operatorname{diag}(I_r,0)$（矩形标准形），$P,Q$ 可逆，$r=\operatorname{rank}A$。所有 $\{1\}$ 逆与 $\{1,2\}$ 逆分别为
+\[
+Q\begin{pmatrix}I_r&L\\M&N\end{pmatrix}P,\qquad
+Q\begin{pmatrix}I_r&L\\M&ML\end{pmatrix}P.
+\]
+块尺寸为 $L:r\times(m-r)$、$M:(n-r)\times r$、$N:(n-r)\times(m-r)$。代入条件 (1) 确定左上块，再代入 (2) 得 $N=ML$。同时在增广块矩阵 $\begin{pmatrix}A&I_m\\I_n&0\end{pmatrix}$ 的前 $m$ 行、前 $n$ 列作初等变换，右上与左下块分别记录 $P,Q$。
+ 
+第二类求法：若 $PAQ=\begin{pmatrix}I_r&0\\B&0\end{pmatrix}$，$P$ 是行置换矩阵、$Q$ 可逆，令 $H=(I_r+B^{\mathrm H}B)^{-1}$。则
+\[
+A^{(1,3)}=Q\begin{pmatrix}H&HB^{\mathrm H}\\C&D\end{pmatrix}P,\qquad
+A^{(1,2,3)}=Q\begin{pmatrix}H&HB^{\mathrm H}\\C&CB^{\mathrm H}\end{pmatrix}P.
+\]
+其中 $C,D$ 尺寸分别为 $(n-r)\times r,(n-r)\times(m-r)$。证明：令中间未知块为 $\begin{pmatrix}X_1&X_2\\C&D\end{pmatrix}$，则 (1) 给出 $X_1+X_2B=I_r$，(3) 给出 $X_1=X_1^{\mathrm H}$、$X_2=X_1B^{\mathrm H}$，从而得到 $H,HB^{\mathrm H}$。条件 (2) 再确定 $D=CB^{\mathrm H}$。
+ 
+第三类求法：若 $QAP=\begin{pmatrix}I_r&B\\0&0\end{pmatrix}$，$P$ 为列置换矩阵、$Q$ 可逆，令 $H=(I_r+BB^{\mathrm H})^{-1}$。取前一方法的共轭转置版本，得到
+\[
+A^{(1,4)}=P\begin{pmatrix}H&C\\B^{\mathrm H}H&D\end{pmatrix}Q,\qquad
+A^{(1,2,4)}=P\begin{pmatrix}H&C\\B^{\mathrm H}H&B^{\mathrm H}C\end{pmatrix}Q.
+\]
+此处 $C:r\times(m-r)$，原 MD 多次误作 $(n-r)\times r$；$D:(n-r)\times(m-r)$。各式均无需对自由块附加条件。
+ 
+第四类求法：满秩分解 $A=BC$，$B$ 列满秩、$C$ 行满秩时，
+\[
+B^+=(B^{\mathrm H}B)^{-1}B^{\mathrm H},\qquad
+C^+=C^{\mathrm H}(CC^{\mathrm H})^{-1},
+\]
+\[
+A^+=C^+B^+=C^{\mathrm H}(B^{\mathrm H}AC^{\mathrm H})^{-1}B^{\mathrm H}.
+\]
+因为 $B^+B=CC^+=I_r$，且 $BB^+,C^+C$ 为 Hermite 投影，直接验证 $C^+B^+$ 满足 (1)--(4)。唯一性：任何满足四条件的 $X$，$AX$ 是到 $R(A)$ 的正交投影，$XA$ 是到 $N(A)^\perp$ 的正交投影。由 $X=XAX$，它在 $R(A)^\perp$ 上为零，在 $R(A)$ 上为 $A:N(A)^\perp\to R(A)$ 的逆，故唯一。原 MD 最后一处公式遗漏中间矩阵的逆号，已修正。$A=0$ 时 $A^+=0$。
+ 
+第五类求法：群逆存在当且仅当 $\operatorname{rank}A=\operatorname{rank}A^2$，且唯一，证明见例4.7.6。若存在，取任一 $Y\in A^3\{1\}$，则 $A^\#=AYA$：在像核直和基中 $A=\operatorname{diag}(D,0)$，$D$ 可逆，而 $Y$ 的左上块必为 $D^{-3}$，故 $AYA=\operatorname{diag}(D^{-1},0)$。若 $A=A^2B=CA^2$，可取 $Y=B^2C$，在同一基中其左上块为 $D^{-3}$（$B$ 的右上块与 $C$ 的左下块均为零），同样成立。
+ 
+可逆方阵的所有含条件 (1) 的广义逆均为通常逆。若 $A$ 列满秩，则任何 $G\in A\{1\}$ 均满足 $GA=I_n$；若行满秩，则 $AG=I_m$，由满秩消去律直接得到。
+\subsection{应用举例}
+\ex{4.8.1}{用 $\{1\}$ 逆描述线性方程组 $Ax=b$ 的相容条件与通解。}
+任取 $G\in A\{1\}$。相容当且仅当 $AGb=b$：若 $b=Ax$ 则 $AGb=AGAx=b$，反向取 $x=Gb$。相容时
+$x=Gb+(I_n-GA)y$（$y\in\C^n$）为全部解。因为 $A(I-GA)=0$，且任一解 $x$ 可取 $y=x$ 得到。$I-GA$ 为秩 $n-r$ 的幂等矩阵，其任意 $n-r$ 个独立列构成齐次组基础解系。
+\ex{4.8.2}{证明横拼矩阵的广义逆秩公式。}
+设 $A,B$ 有相同行数，$G\in A\{1\},H\in B\{1\}$。通过可逆块列倍加得到 $(A\ B)\sim_{\rm eq}(A\ (I-AG)B)$。后两块列空间交为零，因为 $I-AG$ 是在 $R(A)$ 上为零、在自身像上为恒等的投影。故
+\[
+\operatorname{rank}(A\ B)=\operatorname{rank}A+\operatorname{rank}((I-AG)B)
+=\operatorname{rank}B+\operatorname{rank}((I-BH)A).
+\]
+原 MD 的 $(AB)$ 是横拼而非乘积；通过证明中的块列操作可确定。
+\ex{4.8.3}{证明横拼矩阵秩可加的五个等价条件。}
+$\operatorname{rank}(A\ B)=\operatorname{rank}A+\operatorname{rank}B$、$\dim(R(A)\cap R(B))=0$、$R(A)\cap R(B)=\{0\}$、$\operatorname{rank}((I-AG)B)=\operatorname{rank}B$、$\operatorname{rank}((I-BH)A)=\operatorname{rank}A$，由例4.7.2及上例立即等价。
+\ex{4.8.4}{求矩阵方程 $AXB=D$ 的相容条件与通解。}
+任取 $G\in A\{1\},H\in B\{1\}$。若有解，则 $AGDHB=D$；反向该条件保证 $GDH$ 是特解。全部解为
+\[
+X=GDH+Y-GAYBH
+\]
+（$Y$ 与 $X$ 同型）。直接代入验证，反向在任一解上令 $Y=X$ 即恢复该解。此条件与所选 $\{1\}$ 逆无关。
+\ex{4.8.5}{描述 $\{1,3\}$ 逆和 $\{1,4\}$ 逆的全部参数。}
+若 $H\in A\{1,3\}$，则 $AH$ 是到 $R(A)$ 的唯一正交投影，因此 $X\in A\{1,3\}$ 当且仅当 $AX=AH$。由例1逐列求得 $X=H+(I_n-HA)Y$。对偶地，若 $K\in A\{1,4\}$，则 $KA$ 是到 $N(A)^\perp$ 的正交投影，$X\in A\{1,4\}$ 当且仅当 $XA=KA$，通解为 $X=K+Y(I_m-AK)$。
+\ex{4.8.6}{若存在 $D,D_1,D_2$ 使 $D_i\in D\{1\}$、$A=DBD_1,B=D_2AD$，证明 $A,B$ 相似，反之亦然。}
+相似时取可逆 $D$，$D_1=D_2=D^{-1}$。反向令 $PDQ=E=\operatorname{diag}(I_r,0)$，$D_i=QY_iP$，其中 $Y_i=\begin{pmatrix}I_r&L_i\\M_i&N_i\end{pmatrix}$。设 $\widehat B=Q^{-1}BQ$、$\widehat A=PAP^{-1}$，则
+$\widehat A=E\widehat B Y_1$、$\widehat B=Y_2\widehat A E$。故存在块 $K,L$ 使 $\widehat A=\begin{pmatrix}K&L\\0&0\end{pmatrix}$、$\widehat B=\begin{pmatrix}K&0\\M_2K&0\end{pmatrix}$。后者通过下三角可逆块剪切相似于 $\operatorname{diag}(K,0)$。原两式推出 $A,B$ 互相秩不超过对方，故秩相同，因而 $\operatorname{rank}(K\ L)=\operatorname{rank}K$，存在 $C$ 使 $L=KC$。以上三角块剪切同样将 $\widehat A$ 相似化为 $\operatorname{diag}(K,0)$。故结论成立，零秩情形亦包含。
+\ex{4.8.7}{整理 $G\in A\{1\}$ 的十八个等价条件。}
+设 $A$ 秩为 $r$，固定 $H\in A\{1\}$，记 $P=AG$。原 (1)--(5) 对应：$AGA=A$；$G=H+U-HAUAH$；$G=H+U(I-AH)+(I-HA)W$；对满秩分解 $A=BC$ 有 $CGB=I_r$；在 $A=TES$（$E$ 为矩形秩标准形）下 $G=S^{-1}\begin{pmatrix}I_r&L\\M&N\end{pmatrix}T^{-1}$。
+前两种参数式直接代入得 $AGA=A$；反向令 $U=G-H$，因 $AUA=0$ 即得第二式，再令 $W=UAH$ 得第三式。满秩分解可用左右消去律证明第四式等价；取标准形即可得第五式，原证明误将左上块 $I_r$ 写为0。
+ 
+原 (6)--(14) 对应 $P$ 相似于 $\begin{pmatrix}I_r&L\\0&0\end{pmatrix}$；$I_m-P$ 相似于 $\begin{pmatrix}0&-L\\0&I_{m-r}\end{pmatrix}$；$I_m-P$ 为秩 $m-r$ 幂等；$P$ 为秩 $r$ 幂等；$P$ 相似于 $\operatorname{diag}(I_r,0)$；$I_m-P$ 相似于 $\operatorname{diag}(0,I_{m-r})$；$\operatorname{rank}(I_m-P)=m-r$；$\operatorname{rank}P+\operatorname{rank}(I_m-P)=\operatorname{rank}(P\ I_m-P)$ 且 $\operatorname{rank}P=r$；$R(P)\cap R(I_m-P)=\{0\}$ 且 $\operatorname{rank}P=r$。这里 $L$ 的尺寸为 $r\times(m-r)$ 而非 $r\times(n-r)$。
+这些条件由例4.7.7等价：特别地 (12) 结合 $\operatorname{rank}P\le r$ 及 $m\le\operatorname{rank}P+\operatorname{rank}(I-P)$ 即得 $\operatorname{rank}P=r$ 及幂等。此时 $R(P)=R(A)$，$P$ 在该空间恒等，故 $AGA=A$，反向也成立。
+ 
+原 (15)--(18) 分别为 $AG$ 在 $R(A)$ 上为恒等；$AG$ 在 $R(AA^{\mathrm H})$ 上为恒等；$AGAA^{\mathrm H}=AA^{\mathrm H}$；对任意使 $Ax=b$ 相容的 $b$，$Gb$ 是其解。复数域有 $R(AA^{\mathrm H})=R(A)$，因为 $N(AA^{\mathrm H})=N(A^{\mathrm H})$，两像空间包含且维数相同。因此各条件均等价于 $AGA=A$。原 (18) 未限定相容性；若对所有 $b$ 无条件要求成立，则还必须 $A$ 行满秩。
+\ex{4.8.8}{整理 $G\in A\{1,3\}$ 的十一个等价条件。}
+原 (1)、(2) 是 $\{1,3\}$ 逆定义与本节第二类参数式；(3)--(5) 是 $P=AG$ 为秩 $r$ 的 Hermite 幂等矩阵、酉相似于 $\operatorname{diag}(I_r,0)$、$P=TT^{\mathrm H}$ 且 $T$ 具有 $r$ 个标准正交列；(6) 是 $P$ 在 $R(A)$ 上为恒等且 $P^{\mathrm H}$ 在 $R(I_m-P)$ 上为零；(7)、(8) 是 $AG=AH$ 及 $G=H+(I_n-HA)Z$，其中固定 $H\in A\{1,3\}$；(9) 为 $A^{\mathrm H}AG=A^{\mathrm H}$；(10)、(11) 分别要求对任意 $b\in\C^m$，$Gb+(I_n-GA)\xi$（任意 $\xi\in\C^n$）及 $Gb$ 是正规方程 $A^{\mathrm H}Ax=A^{\mathrm H}b$ 的解。
+(1)--(8) 均刻画 $AG$ 为到 $R(A)$ 的正交投影（由例5及谱定理）；特别是 (6) 给出 $P^2=P,P^{\mathrm H}(I-P)=0$，从而 $P=P^{\mathrm H}$。(9) 等价于 $A^{\mathrm H}(I-P)=0$，即 $b-Pb$ 总与 $R(A)$ 正交，而 $Pb\in R(A)$，故亦刻画该投影。由 (9) 可得 $A^{\mathrm H}A(I_n-GA)=0$，故 (10)、(11) 与其等价。原 MD 的 $I_n-AG$ 应为 $I_m-AG$，右端向量 $b$ 为 $m$ 维；$T$ 是相应酉基的前 $r$ 列，若酉相似写成 $U^{\mathrm H}DU$，则取 $U^{\mathrm H}$ 的前 $r$ 列。
+\subsection{练习及解析}
+\pr{4.8.1}{证明 $AG,GA$ 均为秩 $r$ 的幂等矩阵，并核对补投影的秩。}
+由 $AGA=A$，二者平方不变，且各自的秩不超过 $r$，而 $r=\operatorname{rank}(AGA)$ 不超过二者的秩，故恰为 $r$。由幂等标准形得 $\operatorname{rank}(I_m-AG)=m-r$、$\operatorname{rank}(I_n-GA)=n-r$。原 MD 将两个补矩阵及秩值连在一起，字面乘积一般尺寸不相容；以上分别为可证结论，并非声称已经恢复扫描原句。
+\pr{4.8.2}{证明竖拼矩阵的广义逆秩公式。}
+对例2的横拼公式取转置（$\{1\}$ 逆也可转置）即得 $\operatorname{rank}\binom A B=\operatorname{rank}A+\operatorname{rank}(B(I-GA))=\operatorname{rank}B+\operatorname{rank}(A(I-HB))$，其中 $A,B$ 列数相同。
+\pr{4.8.3}{证明竖拼矩阵秩可加的四个等价条件。}
+由例4.7.2及上题，秩可加等价于行空间交的维数为零、行空间交为零空间、$\operatorname{rank}(B(I-GA))=\operatorname{rank}B$、$\operatorname{rank}(A(I-HB))=\operatorname{rank}A$ 中任一项。原最后一式右端缺少秩符号。
+\pr{4.8.4}{求四个给定矩阵的 $\{1\}$、$\{1,2\}$、$\{1,3\}$ 逆及 Moore--Penrose 逆。}
+以下参数均为任意复数，但须满足列出的条件。
+\begin{enumerate}
+\item $A=(1,2,0)^{\mathrm T}$。$\{1\}$ 逆为行 $(u,v,w)$，$u+2v=1$；此时 $GA=1$，故均为 $\{1,2\}$ 逆。$\{1,3\}$ 逆唯一，为 $A^+=(1,2,0)/5$。
+\item $A=(0,0,1)$。$\{1\}$ 逆为列 $(u,v,1)^{\mathrm T}$；因 $AG=1$，均为 $\{1,2\}$、$\{1,3\}$ 逆。$A^+=(0,0,1)^{\mathrm T}$。
+\item $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$。$\{1\}$ 逆为 $\begin{pmatrix}a&b\\1&d\end{pmatrix}$；$\{1,2\}$ 逆要求 $b=ad$；$\{1,3\}$ 逆要求 $d=0$；$A^+=\begin{pmatrix}0&0\\1&0\end{pmatrix}$。
+\item $A=\begin{pmatrix}2&0\\2&0\end{pmatrix}$。$\{1\}$ 逆为 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$，$a+b=1/2$；$\{1,2\}$ 逆的第二行是第一行的任意倍；$\{1,3\}$ 逆要求 $a=b=1/4$；$A^+=\begin{pmatrix}1/4&1/4\\0&0\end{pmatrix}$。
+\end{enumerate}
+各参数限制由代入 Penrose 方程得到，四个唯一 Moore--Penrose 逆已逐一用精确矩阵运算核验全部四条件。
+\pr{4.8.5}{求全部 $\{1,4\}$ 逆。}
+固定 $K\in A\{1,4\}$，由例5，$XA=KA$ 当且仅当 $X\in A\{1,4\}$，通解 $X=K+Y(I_m-AK)$，$Y\in\C^{n\times m}$。
+\pr{4.8.6}{若 $A$ 幂等，证明 $A$ 在 $R(A)$ 上为恒等。}
+取任意 $\alpha=Ax$，则 $A\alpha=A^2x=Ax=\alpha$。
+
 \chapter*{阶段审校记录与续录断点}
 第10轮覆盖合并MD第二份第1321--2190行：前言、原目录及第一章1.1--1.4节，整理42个编号例题和22个编号练习（练习内部小题不另计），共64个编号条目。前言不复录编辑名单、二维码、群号、页码等非数学信息。保留原书方法层级，压缩重复推导，补充练习解析。精确符号复算综合除法、平移展开、插值节点、整数参数多项式除法、最大公因式及裴蜀恒等式、分圆因子乘积、重因式判定。原MD第1.1节例3、练习3，第1.2节方法一例5及练习2、3，第1.3节练习5，第1.4节练习2第二小题的字符存在识别疑点，已记录条件性读法或字面反例；未将这些疑点计为原件终审通过。此版本暂只有源码结构检查与所列精确符号复算，完整XeLaTeX编译和PDF视觉验收尚待取得。
 
@@ -1624,5 +1785,8 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 第15轮覆盖第三份MD第155--1388行，完成第四章4.1--4.4节。新增39个编号例题、25个编号练习，累计195例题、159练习（内部小题不另计）。用精确符号计算核验4.3练习2--4的逆、4.4练习2的三个矩阵方程、练习3合同变换、4.4第六类例1及练习4的Smith形、练习5两种题面裴蜀式；回核第三章3.2练习5的部分小题、3.3练习2--3、3.4例2与练习2。修正分块求逆缺失的逆号、矩阵几何级数符号与收敛论证、随机矩阵的非负条件、分块行列式错误因子、反对称矩阵块秩反例、Lagrange方程Schur补可逆条件、矩形矩阵特征多项式的尺寸及其余下标问题。对原MD缺损的块矩阵与多项式保留条件性读法。全册最新版实际XeLaTeX编译和PDF视觉验收仍未取得，不以静态检查替代。
 
 
-第16轮覆盖第三份MD第1389--1992行，完成第四章4.5--4.6节。新增28个编号例题、15个编号练习，累计223例题、174练习（内部小题不另计）。本轮实际使用精确符号计算核验4.5例1第三矩阵的特征空间、例2正交变换、例9题面特征值及幂公式、练习1第二矩阵的特征空间，并回核4.3练习2的逆及4.4矩阵方程例1、练习2第二小题。修正可对角化的分裂域条件、正交矩阵元素、例9题面与解答冲突、幂零指数与Jordan块大小、可逆与幂等矩阵乘积公式等。4.5练习3第二小题矩阵缺损，保留五阶读法下的条件性解析，待原扫描核实；4.6练习3字面命题另用射影维数定理证明，与常规Jordan分解区分。下轮从第三份MD第1993行第4.7节“矩阵的值空间与核空间的概念及应用”继续。全册最新版实际XeLaTeX编译及PDF视觉验收仍未取得。
+第16轮覆盖第三份MD第1389--1992行，完成第四章4.5--4.6节。新增28个编号例题、15个编号练习，累计223例题、174练习（内部小题不另计）。本轮实际使用精确符号计算核验4.5例1第三矩阵的特征空间、例2正交变换、例9题面特征值及幂公式、练习1第二矩阵的特征空间，并回核4.3练习2的逆及4.4矩阵方程例1、练习2第二小题。修正可对角化的分裂域条件、正交矩阵元素、例9题面与解答冲突、幂零指数与Jordan块大小、可逆与幂等矩阵乘积公式等。4.5练习3第二小题矩阵缺损，保留五阶读法下的条件性解析，待原扫描核实；4.6练习3字面命题另用射影维数定理证明，与常规Jordan分解区分。全册最新版实际XeLaTeX编译及PDF视觉验收仍未取得。
+
+
+第17轮覆盖第三份MD第1993--2836行，完成4.7--4.8节及第四章。新增15个编号例题、11个编号练习，累计238例题、185练习，共423条（内部小题不另计）。重新推导秩稳定的16项等价条件、幂等矩阵14项等价条件、广义逆各类参数式及18项和11项等价条件；4.7练习5原(11)、(13)、(15)不是幂等矩阵的充分条件，已给出反例及正确判据；4.8练习1尺寸不相容，保留两补投影的正确秩公式并标记扫描待核。明确区分古典伴随、共轭转置和群逆；修正原MD的横拼、竖拼、维数与条件缺失问题。实际用SymPy精确验证4.8练习4四个Moore--Penrose逆的四项定义条件，并回核4.5例9的两种矩阵读法和4.5练习1的特征空间。下轮从第三份MD第2837行第五章“二次型中的常用方法”继续。全册最新版实际XeLaTeX编译及PDF视觉验收仍未取得。
 \end{document}
