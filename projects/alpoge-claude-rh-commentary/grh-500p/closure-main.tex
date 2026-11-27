@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.317（幂剩余互反与split关系）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.318（共同Fitting多项式与择素下降）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -4471,230 +4471,121 @@ $|\prod_nD_n(\zeta_j)|\ge r^{L+1}$；因每因子范数 $\le1$，各自 $\ge r^{
 
 \subsection{共同有限坐标与锐 Fitting 多项式}\label{core:selmer-sharp} % 原v0.276
 源 \texttt{Corepresentable.exists\_corepresenting\_coords}：
-固定数域 $E$、有限分歧处集 $S$、$m_0>0$ 及单位元邻域 $W$，
-对所有被 $m_0$ 杀且 $W$ 作用平凡的系数模 $B$。
-取 $W$ 内开正规子群 $U$，$F=\Omega^U$ 有限 Galois。
-允许 cocycle 限制到 $U$ 为加法同态，在 $S$ 上方以外的惯性上消失。
-源 \texttt{finite\_unramified\_cocycles}（有限类域商）
-给到 $\mathbb Z/m_0$ 的此类连续同态仅有限多个，
-取其核的交内的开正规子群 $V\subset U$。
-$B$ 的到 $\mathbb Z/m_0$ 的加法字符分离点：
-先在非零元素循环群上取字符，再由 $\mathbb Q/\mathbb Z$
-的可除性延拓，像仍被 $m_0$ 杀。
-复合各坐标得 $c|_V=0$；因此 $c(gv)=c(g)$，
-共同有限坐标为 $G/V$ 代表及表示的坐标。
-把 cocycle 方程、惯性消失及给定线性关系写为行，
-加 $m_0$ 倍各坐标行，生成关系模 $R$。
-反向以有限商延拓满足关系的坐标，逐项满足所有原方程。
-这给所有允许 $B$ 同时的评价双射，不要求 $B$ 有限；
-仍消费有限类域商、惯性包含及连续性条件。
+固定数域 $E$、有限分歧处 $S$、$m_0>0$、单位邻域 $W$、矩阵函数 $\rho$ 及线性关系 $L$；
+对所有被 $m_0$ 杀且 $W$ 在 $B^n$ 上作用平凡的 $\Lambda$ 模 $B$。
+取 $W$ 内开正规 $U$，$F=\Omega^U$。允许 cocycle 限制到 $U$ 为加法同态，
+在 $S$ 上方以外惯性零；到 $\mathbb Z/m_0$ 的此类连续同态有限（有限类域商，
+若有实处则保留相应无限处分歧条件或用窄类群）。
+取其核交内的开正规 $V\subset U$。
+加法字符 $B\to\mathbb Z/m_0$ 分离点：非零元素循环群上的字符由
+$\mathbb Q/\mathbb Z$ 可除性延拓，像仍被 $m_0$ 杀。
+逐坐标复合给 $c|_V=0$；用左乘 $v\in V$ 的 cocycle 公式
+$c(vg)=c(v)+\rho(v)c(g)=c(g)$，故按正规商 $G/V$ 的代表取共同有限坐标。
+将 cocycle 方程、惯性消失、$L$ 写成行，加入 $m_0$ 倍坐标行，生成关系模 $R$。
+反向由有限商延拓，连续且满足全部原方程；评价为双射，不要求 $B$ 有限，
+也不假设 $\rho$ 在形式多项式环上是群同态。
 
 源 \texttt{LinePointPowers.exists\_sharp\_fitting\_poly}：
-令 $\Lambda=O[X_j]$、$m_0=\ell^M$，关系模
-$R\subset\Lambda^s$ 含 $\ell^M\Lambda^s$。
-固定 $y_0$，专门化 $R(y_0)$ 是满秩 DVR 子格；
-取其整基并提升为 $R$ 中 $s$ 行 $r_i(X)$
-（评价生成的 $O$ 线性组合可先在 $\Lambda$ 完成）。
-令 $F(X)=\det(r_i(X))$。
-Smith 标准形在 $y_0$ 的不变因子为 $\varpi^{a_i}$，
-$a_i\le v_O(\ell^M)$，故模 $\ell^M$ 的核长度为
-$\sum_i a_i=v_O(F(y_0))$，等于 $\operatorname{length}_O\operatorname{Sel}(y_0)$。
-对任意源允许的系数 DVR $O'$ 和点 $y$，
-Selmer 模注入这 $s$ 行的核；行列式非零时 Smith 形式给
-$\sum_i\min(v_{O'}(\ell^M),v_{O'}(d_i))\le v_{O'}(F(y))$，
-行列式零时右端无穷。
-故同一个 $F$ 在固定点锐、在所有允许专门化及系数扩张给
+$\Lambda=O[X_j]$、$m_0=\ell^M$，$R\subset\Lambda^s$ 含 $\ell^M\Lambda^s$。
+在固定点 $y_0$，专门化 $R(y_0)$ 为满秩 DVR 子格；取整基并提升为 $R$ 的 $s$ 行 $r_i(X)$，
+令 $F(X)=\det(r_i(X))$。Smith 指数 $a_i\le v_O(\ell^M)$，
+故模 $\ell^M$ 的核长度 $\sum_i a_i=v_O(F(y_0))=\operatorname{length}_O\operatorname{Sel}(y_0)$。
+对任意源允许的环同态 $O\to O'$（$O'$ 为 DVR）及点 $y$，
+Selmer 模由共同评价注入这 $s$ 行的核，Smith 形式给
 \[
  \operatorname{length}_{O'}\operatorname{Sel}(y)\le v_{O'}(F(y)).
 \]
-不分别选不同点的多项式；对扭曲参数应用共同邻域上的
-模 $\ell^M$ 表示局部常值及各指数函数局部常值。
-此条件式证明接通后续共同根单位选择。
+若行列式零，右端无穷；否则核长为 $\sum_i\min(v_{O'}(\ell^M),v_{O'}(d_i))$。
+若 $\ell$ 在目标环成为零，商模为整环本身，非零行列式时核零，仍成立。
+同一 $F$ 在 $y_0$ 锐、在全部允许点及扩张上界；
+共同邻域由模 $\ell^M$ 的表示及有限个指数函数局部常值给出。
+此处为 DVR 整数估值，进入根单位预算时须除以 $v_O(\ell)$（系数环为 $\ell$ 进 DVR）。
 
 \subsection{一般斜率的有限例外与长度下降} % 原v0.276
-核对 \texttt{TiltingLemma.lean} 的
-\texttt{tilting}。令 $O$ 为 DVR，
-$B$ 为有限长度模，$Y\subseteq B$，
-$\Phi_0,\Phi_1:B\to(O/I)^n$ 线性。
-置 $Z=\sum_{s\in O}(Y\cap\ker(s\Phi_0-\Phi_1))$。
-由定义 $\Phi_1 Z\subseteq\Phi_0Z$。
-记 $A=\Phi_0 Z$，$L$ 为 $O^n$ 中
-$A$ 的完整逆像。$L$ 是有限自由 $O$ 模，
-秩至多 $n$（本节非零 $I$ 时为 $n$）。
-商映射 $p:L\to A$ 满射；
-因 $L$ 自由，可选提升
-$\sigma:L\to Z$ 使 $\Phi_0\sigma=p$。
-再因 $\Phi_1\sigma(L)\subseteq A$，
-选提升 $\Psi:L\to L$，
-$p\Psi=\Phi_1\sigma$。
-若 $s$ 的剩余类不是 $\bar\Psi$
-特征多项式的根，则 $sI-\Psi$
-行列式为单位，故为整自同构。
-因此
-$(s\Phi_0-\Phi_1)\sigma=p(sI-\Psi)$
-满射到 $A$。
-其在 $Z$ 上的像包含 $A$，
-从长度的正合列得到
+源 \texttt{TiltingLemma.tilting}：$O$ 为 DVR，当前应用 $B$ 有限长度，
+$Y\subset B$，$\Phi_0,\Phi_1:B\to(O/I)^n$ 线性。
+$Z=\sum_{s\in O}(Y\cap\ker(s\Phi_0-\Phi_1))$，故 $\Phi_1 Z\subseteq A=\Phi_0 Z$。
+$L$ 为 $A$ 在 $O^n$ 的完整逆像，自由秩 $\le n$；商映射 $p:L\to A$ 满射。
+选提升 $\sigma:L\to Z$、$\Psi:L\to L$ 满足 $\Phi_0\sigma=p,\ p\Psi=\Phi_1\sigma$。
+若 $s$ 的剩余类避开 $\bar\Psi$ 特征多项式的根，则 $sI-\Psi$ 可逆，
+$(s\Phi_0-\Phi_1)\sigma=p(sI-\Psi)$ 满射到 $A$。
+长度正合性给
 \[
 \begin{split}
  \operatorname{length}(Y\cap\ker(s\Phi_0-\Phi_1))
  &\le\operatorname{length}(Z)-\operatorname{length}(A)\\
  &=\operatorname{length}(Z\cap\ker\Phi_0)\\
- &\le\operatorname{length}
-     (Y\cap\ker\Phi_0\cap\Phi_1^{-1}(\Phi_0Y)).
+ &\le\operatorname{length}(Y\cap\ker\Phi_0\cap\Phi_1^{-1}(\Phi_0Y)).
 \end{split}
 \]
-首个核在 $Z$ 中由定义成立。
-例外剩余类至多 $n$，因首一特征多项式
-的次数至多 $n$。此推导仅用于源
-有限长度 Selmer 模，未要求一般 $B$
-为有限长度的源版本也由此覆盖。
-应用于共轭对评价，$n$ 换成 $2n$。
+例外剩余类至多 $n$（首一特征多项式），共轭对评价为 $2n$。
+此有限长度证明不声称覆盖源任意 $B$ 的一般版。
 
-\paragraph{模数逐级增加的择素下降。}
-核对 \texttt{TwistTheorem.lean} 的
-\texttt{exists\_isPencil}。
-给定有限行族 $i$，每行秩 $n_i$，
-平衡预算 $\beta_i$。
-记 $X_i(J,a)$ 为模 $a$、满足 $J$
-各处 tie 及零值 $\gamma_i$ 的 Selmer 模。
-有限坐标定理保证其有限长度。
-本段消费两个真实局部供给：
-其一，若新增处两侧的 tame 值为零，
-则可从允许分歧集去掉该处及共轭；
-其二，源 \texttt{length\_le\_of\_unseen\_class}：
-若有一个坐标为单位的 cocycle，且每个
-允许新处的 Frobenius 评价都包含于
-放宽该处后的 tame 评价像，则
-$\operatorname{length}X_i(J,a)\le\beta_i$。
-后一命题还需要源的平衡条件与
-\texttt{card\_le\_torsion\_of\_isotropic}
-实际界，暂未独立重构，不用一般
-Greenberg--Wiles 计数直接替代。
+\paragraph{逐级择素下降。}
+源 \texttt{TwistTheorem.exists\_isPencil}：
+有限行 $i$、秩 $n_i$、预算 $\beta_i$、实际 \texttt{IsBalanced} 前件。
+$X_i(J,a)$ 为模 $a$、分歧集含 $J$ 及共轭、满足全部 ties、原关系及 $\gamma_i$ 零值的 Selmer 模。
+消费两项供给：两侧 tame 值零可去该处及共轭；\texttt{length\_le\_of\_unseen\_class}
+在有单位坐标 cocycle 时，若所有合格新处的 Frobenius 对评价包含于放宽该处后的 tame 像，
+则 $\operatorname{length}X_i(J,a)\le\beta_i$。后者需实际平衡及各向同性计数，
+见第\ref{core:unseen-length}节，不用一般 Greenberg--Wiles 计数替代。
 
-对 $a\mid\ell^M$ 按不可约因子个数归纳。
-$a$ 为单位时模为零，取单个 helper
-prime（消费 \texttt{exists\_isAnticyclotomicAt}）。
-假定在 $a$ 模已有某 pencil，
-$|J|\le J_1$，全部长度 $\le\beta_i$。
-下一模数为 $\varpi a$。
-存在不依赖要求的根阶 $N$ 的初始上界：
-在固定原分歧集合上的模 $\varpi a$
-Selmer 长度有限，记为 $C_i$；
-通过 $J$ 的两侧 tame 评价，
-核包含于原分歧集合上的 Selmer 模，
-像长度至多 $2n_i J_1
-\operatorname{length}(O/(\varpi a))$。
-所以初始 pencil 满足
+对 $a\mid\ell^M$ 按不可约因子个数归纳：单位模为零，取单 helper（下一节）。
+归纳假设先有统一处数 $J_1$，对任意根阶 $N$ 可选 pencil 使旧模长度 $\le\beta_i$。
+下一模数 $\varpi a$；固定原分歧集上的有限长度 $C_i$，
+联合 tame 评价的核注入原 Selmer 模，像长度 $\le2n_iJ_1\operatorname{length}(O/(\varpi a))$。
+故存在初始 pencil 使
 \[
  |J|+\sum_i\operatorname{length}X_i(J,\varpi a)
- \le J_1+\sum_i(C_i+2n_iJ_1
-                       \operatorname{length}(O/(\varpi a)))=:K_1 .
+ \le K_1:=J_1+\sum_i(C_i+2n_iJ_1\operatorname{length}(O/(\varpi a))).
 \]
-这个整数可取为下一阶段统一的处数预算。
-固定该 helper，在所有满足旧模长界
-且上式不超过 $K_1$ 的 pencil 中，
-选使 $\sum_i\operatorname{length}X_i(J,\varpi a)$
-最小者。集合非空，非负整数良序给最小。
-
-若某行在新模超过 $\beta_i$，
-则它必有某 cocycle 的某坐标为单位：
-否则所有 cocycle 的值均在
-$\varpi O/(\varpi a)$，除去公共因子
-$\varpi$ 的意思是使用
-$O/a\simeq\varpi O/(\varpi a)$
-的线性同构，而非在商环求逆；
-全部线性方程保留，故该模长度不超过
-旧模长度，矛盾。
-由上述 unseen-class 供给，存在允许新处
-$P$ 及其局部数据，旧模 $X_i(J,\varpi a)$
-的 Frobenius 对评价不包含于放宽后的
-tame 对评价像。
-对两种模数 $k=a,\varpi a$，
-在放宽 $P$ 的 Selmer 模上
-取 $\Phi_0=\operatorname{evalConjPair}(\tau_P)$、
-$\Phi_1=\operatorname{evalConjPair}(\phi_P)$。
-其 $\ker\Phi_0$ 正是旧的 $X_i(J,k)$
-（用第一项局部供给）。
-选择剩余类同时避开两种模数的例外
-和0，排除数至多 $4n_i+1$，
-源平衡假设 $4n_i+2<|\mathbf k_O|$
-保证可选。令斜率为所选 $s$ 的逆。
-新增 tie 即 $s\Phi_0-\Phi_1=0$。
-一般斜率引理给旧模长度不增加，
-新模则严格下降，因为其右端是旧模中
-Frobenius 评价落在放宽 tame 像内的
-真子模。其他行斜率取0，
-相应 tame 消失，故这些行的模不扩大。
-因此总长度至少减少1，而 $|J|$
-至多增加1，仍在 $K_1$ 约束内，
-与最小性矛盾。
-这重构处数统一有界的归纳和
-有限例外斜率选择；尚未证明
-unseen-class 供给及辅助素数的
-反循环字符构造，故不能宣告
-\texttt{exists\_isPencil} 无条件闭合。
+$K_1$ 与 $N$ 无关。对给定 $N$ 固定该 helper，在满足旧模预算及 $K_1$ 约束的
+pencil 中取新模总长度最小者（非空、有限长度整数良序）。
+若某行新模超预算，则存在某 cocycle 某坐标为单位：
+否则全值在 $\varpi O/(\varpi a)$，经线性同构 $O/a\simeq\varpi O/(\varpi a)$
+及线性关系反向延拓，长度 $\le$ 旧模长度，矛盾；不是在商环求逆。
+unseen-class 供给此时给合格新处 $P$，旧模 $X_i(J,\varpi a)$ 的
+Frobenius 对评价不包含于放宽后 tame 像。
+对 $k=a,\varpi a$，在放宽 $P$（分歧集 $J\cup\{P\}$，仍仅有旧 ties）的模上取
+$\Phi_0=\operatorname{evalConjPair}(\tau_P),\Phi_1=\operatorname{evalConjPair}(\phi_P)$。
+$\ker\Phi_0$ 在放宽模内正是 $X_i(J,k)$，靠两侧惯性消去。
+同时避开两模各至多 $2n_i$ 个例外及0；源 $4n_i+2<|\mathbf k_O|$ 保证单位 $s$ 可选。
+新 tie 为 $\Phi_0-s^{-1}\Phi_1=0$，即 $s\Phi_0-\Phi_1=0$；
+一般斜率引理使旧模长度不增，新模严格下降（Frobenius 不包含给真子模）。
+其他行斜率0，tame 零值使长度不增。总长至少减1、处数至多增1，
+保持 $K_1$ 约束，矛盾。故对所有 $N$ 有同一处数上界。
+此归纳为条件式重构；实际 unseen-class、反循环字符及合格新处供给仍需验收。
 
 \subsection{辅助反循环字符的存在性} % 原v0.276
-核对 \texttt{Corepresentable.lean} 中
-\texttt{exists\_isAnticyclotomicAt}。
-令 $E$ 为 CM 域，$m_0=\ell^N$，
-$S$ 为要求字符平凡的有限处集合，
-$R$ 为有限避让集合。$z$ 属于
-$R\setminus(S\cup\bar S\cup S_\ell)$
-上方惯性的正规闭包，$W$ 为其邻域。
-选有限共轭稳定处集 $T$，包含
-$S\cup\bar S\cup S_\ell$，
-新增处避开 $R\cup\bar R$，
-使 $T$ 中理想类生成类群。
-此选择可用 Hilbert 类域与非有效 Chebotarev。
-取 $T$ 单位群有限生成元 $u_j$，
-选其 $m_0$ 次根 $r_j$。
-上述惯性固定 $m_0$ 阶单位根及所有 $r_j$
-的共轭（单位的素于剩余特征次根
-在非分歧扩张）。因此其正规闭包也在
-这些根域的固定群中。
-取开正规 $V$ 使 $zV\subset W$，
-由 Chebotarev 选 degree-one 素处
-$P\notin T\cup R\cup\bar R$，避开 $V$
-的不动域的分歧处，某 Frobenius
-$\phi\in W$ 固定所有上述根。
-消费源 degree-one 与 CM 分裂处接口，
-故 $P\ne\bar P$，$q=\mathrm N P$ 为素数，
-$q\equiv1\bmod m_0$。
-各 $u_j$ 的单位约化均为 $m_0$ 次幂：
-$r_j$ 的剩余类被 Frobenius 固定。
-取 $\mathbb F_q^\times$ 到
-$\mathbb Z/m_0$ 的满射 $\lambda$，
-按源 tame generator 规范化。
-在 $E_P^\times$ 上令 uniformizer 的值
-为0，以 $\lambda$ 评价单位部分。
-此局部字符杀掉所有 $T$ 单位。
+源 \texttt{Corepresentable.exists\_isAnticyclotomicAt}：
+$E$ 为源 CM 数域、$m_0=\ell^N$，$S$ 为要求局部平凡的有限处集，$R$ 为有限避让集，
+$z\in\operatorname{normalClosure}(\mathrm{inertiaAbove}(R\setminus(\mathrm{conjClosure}S\cup S_\ell)))$，
+$W\ni z$ 为邻域。
+取有限处集 $T\supset S\cup\bar S\cup S_\ell$，新增处避 $R$，其理想类生成类群
+（Hilbert 类域及非有效 Chebotarev）；可取共轭稳定且新增处避 $R\cup\bar R$
+而不删除原必须包含处。$T$ 单位有限生成元 $u_j$，选 $r_j^{m_0}=u_j$。
+上述惯性及其全部共轭固定 $\mu_{m_0}$ 与 $r_j$（素于剩余特征的单位根扩张不分歧），
+故正规闭包亦固定。取开正规 $V$ 使 $zV\subset W$；可缩小 $V$ 至共同根域核。
+Chebotarev 在 $zV$ 选 degree-one 素处 $P\notin T\cup R\cup\bar R$，
+避 $V$ 固定域分歧；源 CM 分裂接口给 $P\ne\bar P$，
+$q=\mathrm NP$ 素且 $q\equiv1\bmod m_0$。
+Frobenius $\phi$ 固定所有 $r_j$，故 $u_j$ 约化为 $m_0$ 次幂。
+取 $\mathbb F_q^\times\to\mathbb Z/m_0$ 的满射 $\lambda$，
+按源局部 Artin 与 tame generator 规范化；在 $E_P^\times$ 杀 uniformizer、单位取 $\lambda$。
+其杀全部 $T$ 单位。
 
-因 $T$ 生成类群，
-$\mathbb A_{E,f}^\times=E^\times I_T$，
-$I_T$ 是在 $T$ 外均为单位的 id\`ele 子群，
-与 $E^\times$ 的交为 $T$ 单位群。
-故在 $I_T$ 上取上述 $P$ 单位字符，
-在 $E^\times$ 上置零，可无歧义延拓
-为全局连续字符 $\eta$（$I_T$ 开）。
-它在 $P$ 外各处单位上零，且在 $T$
-处整个局部乘法群上为零。
-取反循环字符 $\chi(a)=\eta(a)-\eta(\bar a)$，
-由全局 Artin 互反得 Galois 字符 $h$，
-满足 $h(g^c)=-h(g)$，在 $P,\bar P$ 外
-不分歧，在 $T$ 局部平凡，
-且在 $P$ 的 tame generator $\tau$ 上取1。
-以 $\phi\tau^{-h(\phi)}$ 替换 $\phi$
-（指数取任一整数代表），仍为同一处
-Frobenius，而 $h$ 值变为0。
-因选处避开 $V$ 的分歧处，
-$\tau\in V$，故仍落于 $W$。
-这给辅助处及反循环字符的实际构造，
-消费经典类域论及局部 tame 原像接口。
-完整 pencil 的新处还须满足已有字符
-的 Frobenius 评价与 unseen-class
-邻域条件，不仅由本节推出。
+$I_T$ 为 $T$ 外单位的有限 idèle 子群；类群生成性给
+$\mathbb A_{E,f}^\times=E^\times I_T$，交为 $T$ 单位群。
+在 $I_T$ 取上述 $P$ 单位字符、主 idèle 取0，得连续全局 $\eta$（$I_T$ 开），
+在 $P$ 外单位零、在 $T$ 处整个局部群零。
+$\chi(a)=\eta(a)-\eta(\bar a)$ 经 Artin 得反循环 Galois 字符 $h$，
+在 $P,\bar P$ 外不分歧、在 $S\cup S_\ell$ 局部平凡、$h(g^c)=-h(g)$、
+规范化 $h(\tau)=1$（加法记号；源乘法记号对应生成元）。
+$\phi'=\phi\tau^{-h(\phi)}$（整数指数提升）仍为同处 Frobenius、$h(\phi')=0$，
+且 $\tau\in V$ 给 $\phi'\in W$。
+当 $m_0=1$ 字符平凡，生成元等于零，仍满足结论。
+消费经典类域论、degree-one Chebotarev 及局部 tame 原像；
+完整 pencil 尚需已有字符、原表示及 unseen-class 的共同邻域条件。
 
 \subsection{释放 tie 的行列式损失} % 原v0.276
 核对 \texttt{IsPencil.length\_le\_of\_drop\_ties}。
