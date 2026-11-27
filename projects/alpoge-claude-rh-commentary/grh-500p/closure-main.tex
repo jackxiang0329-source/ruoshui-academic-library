@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.325（smallPart整性与验证证据）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.326（安全性差分与局部对偶指数）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5341,11 +5341,50 @@ $A_m$ 的情形直接取 $Y=L$、$p=1$、第三 cocycle 为零。
 \[
  [S_m:S_m\cap A_m]\mid[Z_f(L'):H].
 \]
-实际证明还使用 Cartier 对偶的满射及核为 $\ell^m L'$、晶体约化像基数公式、
-开 Sylow 子群、Tate 扭曲、corestriction 与局部对偶。
-特别扭曲指数取跳跃界以上且为 $|\operatorname{Perm}(V)|$ 的倍数，
-两格子取相反 Tate 扭曲使完美配对及模表示不变，不能直接以一般 Bloch--Kato 正交性代替此整指数结论。
-上述局部对偶定理的实际证明仍待独立验收。
+其计数消去可单独展开。完美整配对诱导
+$r:L'\to V^*$（Cartier 对偶），$r(x)(q(y))=\zeta_{\ell^m}^{b(x,y)}$，
+指数以选定 Tate 坐标理解，源使用 \texttt{zmodPowToUnits}。
+由 $q$ 满射及完美性，$\ker r=\ell^m L'$；
+比较有限群基数得 $r$ 满射，且为等变映射。
+记 $A'_m$ 为 $Z_f(L')$ 在 $V^*$ 的约化像，$H_m$ 为 $H$ 的约化像。
+源 \texttt{index\_mul\_index\_dual}（秩公式和对偶跳跃 $u\mapsto-u-1$）给
+\[
+ |A_m||A'_m|=(\ell^m)^{d(2+n)},\qquad
+ d=\operatorname{rank}_{\mathbb Z_\ell}L,\ n=[G_{\mathbb Q_\ell}:\Gamma].
+\]
+取模表示的开正规核 $Q$，源 \texttt{exists\_open\_sylow} 给开子群 $U$，
+$[\Gamma:U]$ 素于 $\ell$，有限商 $U/(Q\cap U)$ 为 $\ell$ 群。
+选大于局部跳跃界的扭曲指数 $N$，为 $|\operatorname{Perm}(V)|$ 的倍数；
+将 $L,L'$ 分别扭 $\chi^N,\chi^{-N}$ 得 $M,M'$。
+有限单位作用的置换阶整除该阶乘，故 $q,r$ 的目标模及配对保持，
+但原晶体 cocycle 像不必等于扭曲像。
+记扭曲后的全群像为 $W,X$，$U$ 上像为 $W_U,X_U$。
+指数 $N$ 的符号须使 $M'|_U$ 的所有非零重数跳跃严格正，
+源 \texttt{exists\_coboundary\_eq\_smul} 给每个 $c\in Z_f(M'|_U)$
+存在非零 $\lambda\in\mathbb Z_\ell$ 及格子元 $v$，
+$\lambda c(g)=gv-v$。
+源利用 $\mathbb Q/\mathbb Z$ 的可除性延拓
+$\lambda a\mapsto \zeta_{\ell^m}^{a}$ 为加法字符，
+其值被 $\ell^{m+v_\ell(\lambda)}$ 杀，构造与 $W_U$ 配对的连续 coboundary；
+故 $W_U$ 与 $X_U$ 正交，不是对模 $\ell^m$ 直接除 $\lambda$。
+实际连续性及 cyclotomic 作用兼容性见源 \texttt{CrystallineDuality} 第110行起。
+由秩公式，$|W_U||X_U|$ 为源
+\texttt{card\_mul\_card\_le\_of\_orthogonal} 给出的最大正交乘积。
+\texttt{HodgeTateProjectors.holdsCorestrictions} 给
+$W,X$ 含 coboundaries 及相应 $U$ 上像的余限制。
+因此 \texttt{RealPlaceSymbols.DiscreteModule.local\_duality\_card\_dvd} 给
+\[
+ |\operatorname{Ann}(H_m)|\,|H_m|\mid |W|\,|X|=|A_m|\,|A'_m|.
+\]
+这里 annihilator 在连续模 cocycle 群中，使用到单位群 $H^2$ 的配对；
+等号仅由全群秩公式，不是把扭曲像逐元素识别。
+前面的共同提升假设给 $A_m+S_m\subseteq\operatorname{Ann}(H_m)$，
+故 $|A_m+S_m||H_m|$ 也整除右端。有限群基数公式消去非零 $|A_m|$：
+$[S_m:S_m\cap A_m]\,|H_m|\mid|A'_m|$。
+再由满射 $Z_f(L')\to A'_m$，$[A'_m:H_m]\mid[Z_f(L'):H]$
+（在本应用有限指数），即得所需整除。
+这一消去避免了在扭曲后错误使用原正交群；上述正交最大性、
+晶体秩公式、余限制及延拓字符的连续性仍需独立验收。
 
 令 $W_v=\mathrm{obeying}(\mathrm{relationsOn}(Z_f(L)))$（在模 $\ell^m$ 的函数模中），
 $A_m\subset W_v$，不需要等号。
@@ -5829,8 +5868,25 @@ $p^eP_{\rm Witt}(S.\mathrm{wittFst}(w),S'.\mathrm{wittFst}(y))\in\mathrm{smallPa
  o(a,u)+o'(a,u')+
  1_{a\ge l}\,o_2(a-l,-u-u'-1)>0.
 \]
-源给带 \texttt{zTauUnit} 的两个安全性结论；
-另用 \texttt{isSafe\_smul\_sub} 处理群作用差值。
+源给带 \texttt{zTauUnit} 的两个安全性结论，不能直接删去这个因子。
+其代数接口是 \texttt{HodgeExpansion.wittPairing\_mem\_withExponents}：
+等变双线性配对的输出指数 $c''(a,v)$ 只需满足
+$c''(a,v)\le c(a,u)+c'(a,u')$ 对所有允许的 $u+u'\le v$ 成立。
+取 $c''(a,v)=1-\widetilde o_2(a,-v-1)$，
+其中 $\widetilde o_2=\mathrm{frobExponent}(l,0,o_2)$；
+由于 $o_2$ 反单调，$u+u'\le v$ 时
+$\widetilde o_2(a,-v-1)\ge\widetilde o_2(a,-u-u'-1)$。
+严格正指数和为整数，故给该配对所需不等式；
+第二次配对第三侧得到 Tate 格子的指数1。
+第三侧投影为 $p^\kappa$ 倍字母常数，源
+\texttt{wittPairing\_constantAt\_and\_thirdPairing} 将三重配对识别为
+原配对乘 $p^\kappa$，保留 $\mathrm{letterProj}$。
+再用 \texttt{tau\_pow\_smul\_mem\_ainfLattice\_of\_chi} 在 Tate 格子中消化 $\tau$，
+剩下 $z$ 的 Teichmuller 元属于 Witt 极大理想，故为 smallPart。
+这里只核对指数不等式与配对方向；两次配对的首项格子整性依赖
+\texttt{wittPairing\_mem\_withExponents} 和该 Tate 格子引理。
+另用 \texttt{isSafe\_smul\_sub} 处理群作用差值，其输入为
+\texttt{pointsOver} 的 invariantsMod 深度条件，而非仅有投影相等。
 传播后的三向量 $x,w,x'$ 分别提升 $p^{e_1}c,p^{e_1}c,p^{e_2}c'$。
 令 $\varphi$ 为 period Frobenius，\texttt{of\_isSafe} 的真实条件是
 对所有 $g,h$（源 \texttt{galMonoid}），下列四对同时满足指数 $e_3$ 的安全性：
@@ -5845,18 +5901,79 @@ $p^eP_{\rm Witt}(S.\mathrm{wittFst}(w),S'.\mathrm{wittFst}(y))\in\mathrm{smallPa
 且 $e_1+e_2+e_3\le E_*$。
 前两侧提升的平凡商评价必须精确等于指定值，不以同余近似替代。
 \texttt{LongGap.scaledCupBounds\_of\_points\_at\_cuts}
-将最近切点传播恒等式与这些四对条件衔接。
+将最近切点传播恒等式与这些四对条件衔接。准确地说，
+$l(i)$ 是严格为正的最近向后切点距离；对任意谓词 $P$，
+$d_P(i)=0$ 若 $i$ 为切点且 $P(i)$，否则 $d_P(i)=l(i)$。
+记 $\sigma$ 为字母 Frobenius，最小性给
+$d_\bot(i)=1+d_\top(\sigma^{-1}i)$。
+故 $U_P(y)=\sum_i\varphi^{d_P(i)}y(\sigma^{-d_P(i)}i)$ 满足
+$\varphi U_\top(y)=U_\bot(y)$，取 $x=U_\top(y)$、$w=U_Q(y)$、
+$x'=U_\top(y')$。每个切点必须有 \texttt{HasDeepPoint}：
+深度指数 $d(a,u)$ 满足
+$z(a,-u-v-1)+d(a,u)+\min(-v,o'(a,v))>0$；
+leading 侧另有 $\mathrm{stdExponent}(l)\le o$ 及经所选切点传播后的
+$z$、$d$ 与两种 $o'$ 的最小值之严格正和。
+另一侧取互补 leading 条件。不同字母配对为零，因为平衡的
+Teichmuller 作用给两不同特征根之差为单位；因此逐字母安全性可求和。
+源对切点与 $Q$ 分情形应用上述深度条件；该逐字母传播的具体 period 格子见证仍待验收。
 \texttt{CupProductBound.Pairing.ScaledCupBounds.of\_isSafe} 使用
 \texttt{TateTwist.smallPart\_spec} 的解与单射性质，
-先解 Frobenius 差分，再构造 $\Gamma'$ 上的修正1上链 $k(g)$；
-源比较给缩放后的 cup 等于该上链乘整数 $p^{E_*-(e_1+e_2+e_3)}$ 后的 coboundary；
-这个整数未必为单位，源不在模 $p^m$ 中消去它。
-near-one 条件证明上链局部常值，限制到开子群的 $H^2$ 类为零；
-限制与余限制给原类被素于 $p$ 的指数杀，而原类被 $p^m$ 杀，
-故原类零。这解释为何需要连续性与素于 $p$ 的指数，
-不是只在开子群上获得形式等式就足够。
-以上为源接口及直接调用核对；首项格子、指数安全性及差分解的实际整性仍待独立验收。
-下文单独展开其中的 \texttt{smallPart\_spec} 代数部分，不能以该部分的成立代替四组安全性证明。
+先解 Frobenius 差分，再构造 $\Gamma'$ 上的修正1上链。
+以下在模 $p^m$ 的 Witt 张量中给出实际代数展开，记
+$a,b,c_1$ 为 $x,w,x'$ 的第一分量，
+$A_g=p^{e_1}\alpha(c)(g)$、$B_g=p^{e_2}\alpha'(c')(g)$ 为常数张量。
+令 $P_3$ 为乘 $p^{e_3}$ 后的 Witt 配对，满足等变及双线性。
+扩张表示的第一分量公式给
+$\Delta_g a=ga+A_g-a$、$\Delta_g b=gb+A_g-b$、
+$\Delta'_g=gc_1+B_g-c_1$。
+令 $d=\varphi c_1-c_1$，
+由 smallPart 的差分满射选 $y$ 使 $(\varphi-1)y=P_3(b,d)$。
+这里不要求 $y$ 自身在 smallPart。
+构造
+\[
+ K(g)=P_3(A_g,gc_1)-P_3(a,\Delta'_g)+(g-1)y .
+\]
+Frobenius 与 $g$ 交换且固定常数张量，故
+\[
+\begin{aligned}
+(\varphi-1)K(g)={}&P_3(\Delta_g b,gd)\\
+ &+P_3(b-\varphi a,\Delta'_g+gd-d)\\
+ &+P_3(a-b,\Delta'_g).
+\end{aligned}
+\]
+三项分别由第三、第四（取负）、第二（取负）安全条件落入 smallPart。
+由下文常数分离，存在唯一 $k(g)\in(\mathbb Z/p^m)(1)$
+使 $K(g)-[k(g)]\in S$。
+注意此步未使用第一组安全条件。
+因为 $A_{gh}=A_g+gA_h$、$\Delta'_{gh}=\Delta'_g+g\Delta'_h$，
+且 $g\mapsto(g-1)y$ 是 coboundary，展开给
+\[
+\begin{aligned}
+ dK(g,h)&=gK(h)-K(gh)+K(g)\\
+ &=-P_3(A_g,g(hc_1-c_1))+P_3(a-ga,g\Delta'_h)\\
+ &=P_3(A_g,gB_h)-P_3(\Delta_ga,g\Delta'_h).
+\end{aligned}
+\]
+最后一项由第一组安全性属于 $S$；$S$ 对 $g$ 稳定，
+故 $dK-[dk]\in S$。常数交为零立即给
+$dk(g,h)=p^{e_1+e_2+e_3}\mathrm{cup}(\alpha(c),\alpha'(c'))(g,h)$。
+乘整数 $p^{E_*-(e_1+e_2+e_3)}$ 得目标指数的等式；
+该整数未必为单位，未在模 $p^m$ 中消去。
+
+连续性：源 near-one 供给使固定的 $A_h,B_h$ 在模 $p^m$ 意义下
+于 $h$ 接近1时为零，同时
+$P_3(a,\Delta'_h),(h-1)y\in S$（分别用扩张格子与 Tate 模的 near-one 条件）。
+故 $K(h)\in S$，$k(h)=0$；
+对固定 $g$，上式 $dk(g,h)=0$ 当 $h$ 充分接近1，
+所以 $k(gh)=k(g)$，即局部常值。
+用源 \texttt{zmodPowToUnits} 将常数 Tate 模送入代数闭域单位群，
+得到连续 coboundary；限制到 $\Gamma'$ 的 $H^2$ 类为零。
+chart 给 $[\Gamma:\Gamma']$ 素于 $p$，限制再余限制为乘该指数，
+而原 cup 类被 $p^m$ 杀，Bezout 给原类零。
+这里要求原拓扑使局部 Galois 映射为开嵌入，源提供连续性；
+不可将任意抽象群 cochain 当作连续上链。
+至此四组安全性到 cup 边界的代数比较已展开，但四组安全性本身的
+实际格子见证仍待独立验收。下文展开所消费的 smallPart 代数。
 
 \paragraph{smallPart 的分离与 Frobenius 差分。}
 源 \texttt{WachGamma/KisinModuleDefs.lean} 的
@@ -5916,7 +6033,7 @@ $\rho(g)y-y\in p^m V_\rho$（$V_\rho$ 为底模），
 不能未经证明要求所有 $v$ 共用一个开子群。
 $S$ 对 Galois 作用稳定（$J$ 稳定且 cyclotomic 值为单位），
 故上节的常数提取及连续 cochain 比较有明确代数接口。
-本段已给代数条件式证明；倾斜域构造、实际 period 安全性与完整 \texttt{of\_isSafe} 的 cochain 核对仍待验收。
+本段与前述 cochain 比较均为条件式代数证明；倾斜域构造、实际 period 安全性及源全部拓扑前件仍待验收。
 
 \section{文献、Lean 对应与验证界限}\label{core:block-audit}
 \subsection{验收边界与文献取舍}
