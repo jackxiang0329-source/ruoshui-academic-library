@@ -9058,4 +9058,3600 @@ A = \left[ \begin{array}{c c c} & & 1 \\ & \ddots & \\ 1 & & \end{array} \right]
 
 % 第4轮下一断点：1201--1400文件867行，第七章方阵相似标准形与空间分解。
 % 第4轮复算：习题6第1题三组Q^{-1}TP（原MD1201--1400文件497--509行）均经有理数精确计算；Jordan块数二阶差分以5组块尺寸验证。第41(1)小题标号原置于矩阵后，已移至矩阵前。
+% 第5轮：原MD 1201--1400文件867--4459行，连续录入与定点校勘。
+\chapter{方阵相似标准形与空间分解}
+
+\section{引言：孙子定理}
+
+设 $V$ 是域 $F$ 上线性空间， $\mathcal{A}$ 是其线性变换， $A$ 是 $\mathcal{A}$ 在基 $\{\epsilon_{i}\}$ 下的方阵表示。为了更好掌握 $\mathcal{A}$ 的作用规律，需要设法把 $V$ 分解为 $\mathcal{A}$ 的不变子空间 $W_{i}$ 的直和，而且要求每个 $W_{i}$ 尽量简单，这就是本章的主要内容。在每个 $W_{i}$ 中适当取基，合而为 $V$ 的基， $\mathcal{A}$ 就会有简单的方阵表示 $B$ 。因此每种空间分解都对应着方阵 $A$ 的一种相似标准形 $B$ 。
+
+线性空间 $V$ 的分解问题与下述“孙子定理”很相像。因此我们先介绍易于理解的“孙子定理”作为我们分析的萌芽，同时“孙子定理”本身也是很重要且有趣的。
+
+公元5世纪(南北朝时期)，我国《孙子算经》中有“物不知其数”问题：
+
+“今有物不知其数，三三数之剩二，五五数之剩三，七七数之剩二，问物几何？”也就是要求正整数 $x$ 使得
+
+\[
+\left\{ \begin{array}{l l} x = 2 & (\text { mod } 3), \\ x = 3 & (\text { mod } 5), \\ x = 2 & (\text { mod } 7). \end{array} \right.\tag{7.1.1}
+\]
+
+宋代秦九韶在《数书九章》中给出这种问题的完整解法(大衍求一术). 程大位在《算法统宗》(1593)更给出解上述问题的歌诀：
+
+\[
+\begin{array}{l} \text {三人同行七十稀，} \\ \text {五树梅花廿一枝，} \\ \text {七子团圆正半月，} \\ \text {除百零五便得知。} \end{array}
+\]
+
+意思是：模3的余数乘以70，模5的余数乘以21，模7的余数乘以15，总和除以 $105(= 3\times 5\times 7)$ ，余数便为答案，即
+
+\[
+x = 2 \times 7 0 + 3 \times 2 1 + 2 \times 1 5 = 2 3 3 = 2 3 \pmod {1 0 5}.
+\]
+
+因此23是最小答案， $23 + 105k(k\in \mathbb{Z})$ 均为答案.
+
+70, 21, 15 这三个数是关键，这是因为
+
+\[
+7 0 = \left\{ \begin{array}{l} 1 (\bmod 3), \\ 0 (\bmod 5), \\ 0 (\bmod 7), \end{array} \quad 2 1 = \left\{ \begin{array}{l} 0 (\bmod 3), \\ 1 (\bmod 5), \\ 0 (\bmod 7), \end{array} \quad 1 5 = \left\{ \begin{array}{l} 0 (\bmod 3), \\ 0 (\bmod 5), \\ 1 (\bmod 7), \end{array} \right. \right. \right.\tag{7.1.2}
+\]
+
+所以 $b_{1} \times 70 + b_{2} \times 21 + b_{3} \times 15$ 必是模 3 余 $b_{1}$ ，模 5 余 $b_{2}$ ，模 7 余 $b_{3}$ .
+
+怎样得到的70，21，15这三个数呢？因为3，5，7两两互素，故 $5\times7$ ， $3\times7$ ， $3\times5$ 三数互素，故存在整数 $u_{1}$ ， $u_{2}$ ， $u_{3}\in Z$ 使得Bézout等式成立：
+
+\[
+u _ {1} \times 5 \times 7 + u _ {2} \times 3 \times 7 + u _ {3} \times 3 \times 5 = 1.
+\]
+
+此式左侧三项即应为70，21，15（mod 105）。欲求 $u_{1}$ ， $u_{2}$ ， $u_{3}$ ，可用辗转相除法先求得 $s_{1}$ ， $s_{2}$ 使 $s_{1}\times35+s_{2}\times21=(35,21)=7$ ，再求得 $t_{1}$ ， $t_{2}$ 使得 $t_{1}\times7+t_{2}\times15=1$ ，代入即得 $u_{1}$ ， $u_{2}$ ， $u_{3}$ 。例如易求得 $s_{1}=-1$ ， $s_{2}=2$ ， $t_{1}=-2$ ， $t_{2}=1$ 。即得
+
+\[
+2 \times 5 \times 7 - 4 \times 3 \times 7 + 1 \times 3 \times 5 = 1.
+\]
+
+我们实际上已经证明了下述定理.
+
+\par\noindent\textbf{定理7.1}\quad (孙子定理) 整数的一次同余式组
+
+\[
+\left\{ \begin{array}{l} x = b _ {1} \pmod {m _ {1}}, \\ \dots \\ x = b, \pmod {m _ {s}}, \end{array} \right.\tag{7.1.3}
+\]
+
+当 $m_1, \dots, m_s$ 为两两互素的整数时，对任意的整数 $b_1, \dots, b_s$ 总有整数解 $x$ 且此解在模 $m = m_1 \cdots m_s$ 意义下唯一。事实上，记 $M_i = m / m_i$ ，由辗转相除法求得整数 $u_1, \dots, u_s$ 使得
+
+\[
+u _ {1} M _ {1} + \dots + u _ {s} M _ {s} = 1,\tag{7.1.4}
+\]
+
+记 $e_i = u_iM_i(1\leqslant i\leqslant s)$ ，则（7.1.3）的解为
+
+\[
+x = b _ {1} e _ {1} + \dots + b _ {r} e _ {r} \pmod {m}.\tag{7.1.5}
+\]
+
+注记 孙子方程(7.1.3)的解也可如下求出. 先求 $u_{i}$ 使
+
+\[
+u _ {i} M _ {i} = 1 \pmod {m _ {i}} (1 \leqslant i \leqslant s),\tag{7.1.6}
+\]
+
+则类似于(7.1.4)式有
+
+\[
+u _ {1} M _ {1} + \dots + u _ {s} M _ {s} = 1 \pmod {m}.\tag{7.1.4'}
+\]
+
+令 $e_i = u_iM_i$ ，则(7.1.5)式仍为解.
+
+由于多项式形式环 $F[X]$ 像 $\mathbb{Z}$ 一样也有带余除法及辗转相除法，故上述定理在把“整数”换为“多项式”后仍成立.
+
+\par\noindent\textbf{例7.1}\quad 设 $m_{1}(\lambda) = \lambda^{4} + \lambda + 1, m_{2}(\lambda) = \lambda^{3} + \lambda + 1$ ，求最低次数的多项式
+
+$h(\lambda) \in \mathbb{Q}[\lambda]$ 使得 $h(\lambda)$ 除以 $m_{1}(\lambda)$ 和 $m_{2}(\lambda)$ 分别余 $-\lambda$ 和 $\lambda + 1$ .
+
+解 按上述定理的方法，用辗转相除法求 $u(\lambda), v(\lambda)$ 使
+
+\[
+u (\lambda) m _ {2} (\lambda) + v (\lambda) m _ {1} (\lambda) = 1,
+\]
+
+则 $h(\lambda)$ 为 $-\lambda u(\lambda)m_2(\lambda)+(\lambda+1)v(\lambda)m_1(\lambda)$ 除以 $m=m_1(\lambda)m_2(\lambda)$ 的余式．实际所求为
+
+\[
+\begin{array}{r l} u (\lambda) & = - \frac {1}{3} (2 \lambda^ {3} - \lambda^ {2} + 2 \lambda + 1), \\ v (\lambda) & = \frac {1}{3} (2 \lambda^ {2} - \lambda + 4), \\ h (\lambda) & = \lambda^ {5} + \lambda^ {2}. \end{array}
+\]
+
+我们现在用另一观点来看待孙子定理. 首先回忆模 $m$ 同余类环
+
+\[
+\mathbb {Z} / m \mathbb {Z} = \{\overline {{0}}, \overline {{1}}, \overline {{2}}, \dots , \overline {{m - 1}} \},
+\]
+
+其中 $\overline{k} = k + m\mathbb{Z}$ （7.1.3）式的解 $x$ 在模 $m$ 下是唯一的，故可以认为 $x\in$ $\mathbb{Z} / m\mathbb{Z}$ ，或者更确切地记为 $\overline{x}\in \mathbb{Z} / m\mathbb{Z}$ ，其中 $\overline{a}$ 表示 $a$ 所在的模 $m$ 同余类 $a+$ $m\mathbb{Z}$ 于是(7.1.5)式说明每个 $\overline{x}\in \mathbb{Z} / m\mathbb{Z}$ 可分解为
+
+\[
+\overline {{{x}}} = b _ {1} \overline {{{e}}} _ {1} + \dots + b _ {s} \overline {{{e}}} _ {s},\tag{7.1.5'}
+\]
+
+这就给出环(或加法群)的分解：
+
+\[
+Z / m Z = Z \bar {e} _ {1} + \dots + Z \bar {e} _ {s},\tag{7.1.7}
+\]
+
+其中 $\mathbb{Z}\overline{e}_{i}=|k\overline{e}_{i}|k\in\mathbb{Z}|$ （环的和 $R_{1}+\cdots+R_{s}$ 定义为 $a_{1}+\cdots+a_{s}$ 全体 $(a_{i}\in R_{1},1\leqslant i\leqslant s)$ ）。这种分解是“直和”分解，也就是说每个 $\overline{x}\in Z/mZ$ 的形如(7.1.5')式的分解是唯一的（因为每个x对应着确定的 $b_{i}=x(\bmod m_{i})$ ）。以“物不知其数”问题为例，则有直和分解
+
+\[
+Z / 1 0 5 Z = Z \overline {{7 0}} \oplus Z \overline {{2 1}} \oplus Z \overline {{1 5}},\tag{7.1.8}
+\]
+
+\[
+2 3 = 2 \cdot \overline {{7 0}} + 3 \cdot \overline {{2 1}} + 2 \cdot \overline {{1 5}}.\tag{7.1.9}
+\]
+
+值得注意的是Z 70只有3个元素： $\overline{0}$ ， $\overline{70}$ ， $2\cdot\overline{70}$ ，分别对应于Z/3Z中的 $\overline{0}$ ， $\overline{1}$ ， $\overline{2}$ ，此对应 $\varphi$ 保持加法和乘法（即 $\varphi(a+b)=\varphi(a)+\varphi(b)$ ， $\varphi(ab)=\varphi(a)\varphi(b)$ ），又是一一对应，被称为环Z 70与Z/3Z的同构。也就是说，我们有环的同构
+
+\[
+\mathbb {Z} \overline {{7 0}} \cong \mathbb {Z} / 3 \mathbb {Z}, \mathbb {Z} \overline {{2 1}} \cong \mathbb {Z} / 5 \mathbb {Z}, \mathbb {Z} \overline {{1 5}} \cong \mathbb {Z} / 7 \mathbb {Z}.
+\]
+
+故由(7.1.8)和(7.1.9)式的分解，我们有环的同构
+
+\[
+\mathrm{Z} / 1 0 5 \mathrm{Z} = \mathrm{Z} / 3 \mathrm{Z} \oplus \mathrm{Z} / 5 \mathrm{Z} \oplus \mathrm{Z} / 7 \mathrm{Z},\tag{7.1.10}
+\]
+
+\[
+2 3 \mapsto (2, 3, 2).
+\]
+
+对一般情形有如下定理.
+
+\par\noindent\textbf{定理7.1}\quad ' (孙子分解) 设 $m = m_{1}m_{2}\cdots m_{s}$ ，其中 $m_{i}$ 为两两互素整数 $(i = 1, \cdots, s)$ 。则有直和分解
+
+\[
+\mathbb {Z} / m \mathbb {Z} = \mathbb {Z} \bar {e} _ {1} \oplus \mathbb {Z} \bar {e} _ {2} \oplus \dots \oplus \mathbb {Z} \bar {e} _ {s} \cong \mathbb {Z} / m _ {1} \mathbb {Z} \oplus \mathbb {Z} / m _ {2} \mathbb {Z} \oplus \dots \oplus \mathbb {Z} / m _ {s} \mathbb {Z},\tag{7.1.11}
+\]
+
+\[
+\overline {{{x}}} = b _ {1} \overline {{{e}}} _ {1} + \dots + b _ {s} \overline {{{e}}} _ {s} \mapsto (b _ {1}, b _ {2}, \dots , b _ {s}),\tag{7.1.12}
+\]
+
+其中 $x=b_{i}(\bmod m_{i})$ ， $Z\bar{e}_{i}\cong Z/m_{i}Z(i=1,\cdots,s)$ 。而且
+
+\[
+\overline {{{e}}} _ {1} + \overline {{{e}}} _ {2} + \dots + \overline {{{e}}} _ {s} = \overline {{{1}}},\tag{7.1.13}
+\]
+
+\[
+\overline {{{e}}} _ {i}   \overline {{{e}}} _ {j} = \overline {{{0}}} \quad (\text {当} i \neq j)  , \overline {{{e}}} _ {i} ^ {2} = \overline {{{e}}} _ {i}.\tag{7.1.14}
+\]
+
+特别地，当 $m = p_{1}^{e_1}\dots p_{i}^{e_r}$ 为 $m$ 的不可约分解时， $m_{i} = p_{i}^{e_{i}}$ 为素数幂，可得上述分解。例如
+
+\[
+\mathbb {Z} / 1 8 0 \mathbb {Z} \cong \mathbb {Z} / 4 \mathbb {Z} \oplus \mathbb {Z} / 9 \mathbb {Z} \oplus \mathbb {Z} / 5 \mathbb {Z}.
+\]
+
+古人觉得孙子定理很神奇，给予许多名称：隔墙算，鬼谷算，剪管术，秦王暗点兵等．西方到Gauss才系统地解决此问题．因此国际上称孙子定理为中国剩余定理．近现代的许多数学理论中都有它的推广和发展.
+
+\section{零化多项式与极小多项式}
+
+本章总设 V 是域 F 上的 n 维线性空间，A 是 V 的一个固定的线性变换， $\lambda$ 是不定元。每个多项式形式 $g(\lambda)=b_{r}\lambda^{r}+\cdots+b_{0}\in F[\lambda]$ 对应着 A 的一个“多项式”
+
+\[
+g (\mathcal {A}) = b _ {1} \mathcal {A} ^ {\prime} + \dots + b _ {1} \mathcal {A} + b _ {0} \in F [ \mathcal {A} ].\tag{7.2.1}
+\]
+
+我们通过 $g(\mathcal{A})$ 规定 $g(\lambda)$ 对 $V$ 中向量 $\alpha$ 的作用
+
+\[
+g (\lambda) \alpha = \alpha g (\lambda) = g (\mathscr {A}) \alpha ,\tag{7.2.2}
+\]
+
+特别有
+
+\[
+\lambda \alpha = \alpha \lambda = \mathscr {A} \alpha .\tag{7.2.3}
+\]
+
+因此可以谈论多项式 $g(\lambda)$ 对向量 $\alpha$ 的作用（或称乘法）。从而 $V$ 被称为 $F[\lambda] -$ 模.
+
+\par\noindent\textbf{定义7.1}\quad 若多项式形式 $g(\lambda) \in F[\lambda]$ 使得 $g(\mathcal{A}) = 0$ 为零变换，则 $g(\lambda)$ 称为 $\mathcal{A}$ (或 $V$ ) 的零化子或零化多项式（annihilating polynomial）。这也相当于 $g(\lambda) \alpha = 0 (\alpha \in V)$ 。
+
+\par\noindent\textbf{定理7.2}\quad 对有限维线性空间上的任一线性变换 $\mathcal A$，存在唯一首一零化多项式 $m(\lambda)$，其倍式全体 $\{m(\lambda)h(\lambda)\mid h(\lambda)\in F[\lambda]\}$ 即为 $\mathcal A$ 的零化多项式全体。
+
+\par\noindent\textbf{定义7.2}\quad 定理7.2中的多项式 $m(\lambda) = m_{\mathcal{A}}(\lambda)$ 称为 $\mathcal{A}$ 或 $V$ 的极小或最小零化子(多项式).
+
+\par\noindent\textbf{定理7.2}\quad 的证明 $V$ 上线性变换全体（对应于 $n$ 阶方阵集）是 $n^2$ 维线性空间，因此线性变换序列
+
+\[
+1, \mathscr {A}, \mathscr {A} ^ {2}, \mathscr {A} ^ {3}, \dots
+\]
+
+中最多有 $n^2$ 个线性无关．从前往后依次考查，必存在 $d$ 使1， $\mathcal{A}, \cdots, \mathcal{A}^{d-1}$ 线性无关而 $\mathcal{A}^d$ 则与它们线性相关，即存在 $a_0, a_1, \cdots, a_{d-1}$ 使得
+
+\[
+\mathcal {A} ^ {d} = a _ {0} + a _ {1} \mathcal {A} + \dots + a _ {d - 1} \mathcal {A} ^ {d - 1}.
+\]
+
+这说明
+
+\[
+m (\lambda) = \lambda^ {d} - a _ {d - 1} \lambda^ {d - 1} - \dots - a _ {1} \lambda - a _ {0}
+\]
+
+是 $\mathcal{A}$ 的零化多项式，且是零化多项式中次数最低的。事实上，若有更低次的零化多项式 $h(\lambda) = b_{c}\lambda^{c} + \dots +b_{0}, c < d$ ，则由 $0 = h(\mathcal{A}) = b_{c}\mathcal{A}^{c} + \dots +b_{0}$ 得出1， $\mathcal{A},\dots ,\mathcal{A}^{\prime}$ 线性相关，与前述1， $\mathcal{A},\dots ,\mathcal{A}^{d - 1}$ 线性无关矛盾。此外若 $g(\lambda)$ 是 $\mathcal{A}$ 的任一零化多项式，由带余除法有
+
+\[
+g (\lambda) = m (\lambda) q (\lambda) + r (\lambda), r (\lambda) = 0 \text {或} \deg r (\lambda) <   d.
+\]
+
+则
+
+\[
+0 = g (\mathcal {A}) = m (\mathcal {A}) q (\mathcal {A}) + r (\mathcal {A}) = r (\mathcal {A}).
+\]
+
+即 $r(\lambda)$ 是 $\mathcal{A}$ 的零化多项式。由 $m(\lambda)$ 的次数最低性知 $r(\lambda) = 0$ ，即知 $m(\lambda) \mid g(\lambda)$ 。又若 $m_1(\lambda)$ 与 $m_2(\lambda)$ 均有定理7.2中性质，则它们相互整除，故相等。
+
+设 $A$ 为方阵，若 $g(\lambda) \in F[\lambda]$ 使 $g(A) = 0$ ，则称 $g(\lambda)$ 为 $A$ 的零化多项式。最低次的首一零化多项式称为其极小多项式。线性变换 $\alpha$ 与其方阵表示 $A$ 的极小多项式及零化多项式集显然相同（因 $V$ 上线性变换全体与 $n$ 阶方阵全体代数同构）。
+
+\par\noindent\textbf{定理7.3}\quad (Cayley-Hamilton) 线性变换 A 的特征多项式 $f(\lambda)$ 是 A 的零化多项式.
+
+证明 设 $\alpha_{1}, \alpha_{2}, \cdots, \alpha_{n}$ 是 V 的基，A 为 A 的方阵表示，则
+
+\[
+\left(\mathscr {A} \alpha_ {1}, \dots , \mathscr {A} \alpha_ {n}\right) = \left(\alpha_ {1}, \dots , \alpha_ {n}\right) A,
+\]
+
+即 $\mathcal{A}\alpha_{j}$ 的坐标是 $A$ 的第 $j$ 列，即 $A^{\mathrm{T}}$ 的第 $j$ 行，从而
+
+\[
+\left[ \begin{array}{c c c} \mathcal {A} & & \\ & \ddots & \\ & & \mathcal {A} \end{array} \right] \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right] = \left[ \begin{array}{c} \mathcal {A}   \alpha_ {1} \\ \vdots \\ \mathcal {A}   \alpha_ {n} \end{array} \right] = A ^ {\mathrm{T}} \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right].
+\]
+
+也可记为
+
+\[
+\left[ \begin{array}{c c c} \lambda & & \\ & \ddots & \\ & & \lambda \end{array} \right] \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right] = A ^ {\mathrm{T}} \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right]
+\]
+
+( $\lambda$ 是不定元)，即
+
+\[
+(\lambda I - A ^ {T}) \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right] = 0.
+\]
+
+在左边乘 $(\lambda I - A^{\mathrm{T}})^{*}$ （即方阵 $\lambda I - A^{\mathrm{T}}$ 的古典伴随方阵），则得
+
+\[
+\det (\lambda I - A ^ {T}) \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right] = f (\lambda) \left[ \begin{array}{c} \alpha_ {1} \\ \vdots \\ \alpha_ {n} \end{array} \right] = 0.
+\]
+
+也就是说， $f(\lambda)\alpha_{i}=f(\mathcal{A})\alpha_{i}=0(i=1,\cdots,n)$ 。因为 $\alpha_{1},\cdots,\alpha_{n}$ 是基，故对任意 $\alpha\in V,f(\mathcal{A})\alpha=0$ ，即得定理（上述证明中 $\lambda$ 都换写为A，证明过程仍成立）。
+
+特征多项式 $f(\lambda)$ 是最重要的零化多项式，特别由此可知极小多项式 $m(\lambda)$ 是 $f(\lambda)$ 的因子。我们更有下面的定理。
+
+\par\noindent\textbf{定理7.4}\quad （设 $F \subset C$ 为数域）设线性变换 $\mathcal{A}$ 的特征多项式 $f(\lambda)$ 在 $F[\lambda]$ 中分解为
+
+\[
+f (\lambda) = p _ {1} (\lambda) ^ {d _ {1}} p _ {2} (\lambda) ^ {d _ {2}} \dots p _ {s} (\lambda) ^ {d _ {s}},
+\]
+
+其中 $p_{i}(\lambda)$ 为 F 上不可约多项式， $d_{i}>0(i=1,\cdots,s)$ ，则 $\alpha$ 的极小多项式 $m(\lambda)$ 为
+
+\[
+m (\lambda) = p _ {1} (\lambda) ^ {\prime_ {1}} p _ {2} (\lambda) ^ {\prime_ {2}} \dots p _ {s} (\lambda) ^ {\prime_ {s}},
+\]
+
+其中 $d_{i} \geqslant r_{i} > 0 (i = 1, \cdots, s)$ . 特别地， $f(\lambda)$ 与 $m(\lambda)$ 的根集相同（重数可不同），不可约因子集也相同.
+
+注记 定理7.4对一般的域 $F$ 均成立，将在下面7.5节循环分解的系中证明。事实上现在要给出的定理7.4的证明对一般域 $F$ 也是适用的，因为可以证明：任一域 $F$ 总属于某域 $C_F$ ，使得 $C_F$ 上的任意 $n$ 次多项式在 $C_F$ 中总有 $n$ 个根（重根计入）。这样的 $C_F$ 称为代数封闭域。
+
+\par\noindent\textbf{定理7.4}\quad 的证明 设 $\lambda_0\in C$ 是 $f(\lambda)$ 的复数根，我们要证明 $\lambda_0$ 也是 $m(\lambda)$ 的根。设 $A$ 为 $\mathcal{A}$ 的方阵表示。于是由 $\det (\lambda_0I - A) = f(\lambda_0) = 0$ 知 $(\lambda_0I - A)x = 0$ 有非0解 $x\in C^{(n)}$ ，即 $Ax = \lambda_0x$ 。故 $A^2 x = A(Ax) = A(\lambda_0x) = \lambda_0Ax = \lambda_0^2 x.$ 同理 $A^k x = \lambda_0^k x.$ 设 $m(\lambda) = \sum_{k=1}^{n}c_k\lambda_k^k (c_k\in F)$ ，则
+
+\[
+0 = m (A) x = \sum_ {k} c _ {k} A ^ {k} x = \sum_ {k} c _ {k} \lambda_ {0} ^ {k} x = m (\lambda_ {0}) x.
+\]
+
+因 $m(\lambda_{0})\in\mathbb{C}, x\neq0$ ，故 $m(\lambda_{0})=0$ ，故知 $f(\lambda)$ 的每个复根 $\lambda_{0}$ 均为 $m(\lambda)$ 的复根。现在 $m(\lambda)\left[f(\lambda),\text{故由 }f(\lambda)=p_{1}(\lambda)^{4}\cdots p_{r}(\lambda)^{4}\right]$ 可知 $m(\lambda)=p_{1}(\lambda)^{\prime}\cdots p_{r}(\lambda)^{\prime}$ ，其中 $d_{1}\geqslant r_{i}\geqslant0$ 。但若 $r_{i}=0$ ，则 $p_{1}(\lambda)$ 是 $f(\lambda)$ 的根而不是 $m(\lambda)$ 的根（由于 $p_{i}(\lambda)(i\neq1)$ 与 $p_{1}(\lambda)$ 互素，即 $u(\lambda)p_{i}(\lambda)+v(\lambda)p_{i}(\lambda)=1$ ，故 $\lambda_{0}$ 不可能是 $p_{i}(\lambda)$ 的根），这与上述矛盾，故 $r_{1}\neq0$ 。同理 $r_{2},\cdots,r_{s}$ 均大于 0。定理得证。
+
+\par\noindent\textbf{例7.2}\quad n 阶纯量方阵 $A = aI(a \in F)$ 的特征多项式为 $f(\lambda) = (\lambda - a)^{*}$ ，最小多项式 $m(\lambda) = \lambda - a$ .
+
+\par\noindent\textbf{例7.3}\quad 对角方阵 $A = \text{diag}(a_{1}, \cdots, a_{n}) (a_{i} \in F)$ ，其特征多项式为 $f(\lambda) = (\lambda - a_{1}) \cdots (\lambda - a_{n})$ 。当 $a_{1}, \cdots, a_{n}$ 互异时， $m(\lambda) = f(\lambda)$ 。
+
+\par\noindent\textbf{例7.4}\quad 
+
+\[
+J = \left[ \begin{array}{c c c c} \lambda_ {0} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {0} \end{array} \right]
+\]
+
+为 n 阶方阵(这称为 Jordan 块)，其特征多项式与极小多项式均为 $(\lambda - \lambda_{0})^{*}$ .
+
+\par\noindent\textbf{例7.5}\quad 设
+
+\[
+A = \left[ \begin{array}{c c c c} 0 & & & - c _ {0} \\ & \ddots & & - c _ {1} \\ 1 & & & \vdots \\ & \ddots & 0 & - c _ {n - 2} \\ & & 1 & - c _ {n - 1} \end{array} \right],
+\]
+
+A 称为多项式 $f(\lambda)=c_{0}+c_{1}\lambda+\cdots+c_{n-1}\lambda^{-1}+\lambda^{n}\in F[\lambda]$ 的友阵 (companion matrix).
+
+容易算得 A 的特征多项式即为 $f(\lambda)$ . 事实上，将 $\lambda I-A$ 的第 i 行乘以 $\lambda^{-1}$ 加到第 $i+1$ 行 $(i=1,2,\cdots,n-1)$ ，则化之为上三角形， $(n,n)$ 位元素为 $\lambda+c_{n-1}+c_{n-2}/\lambda+\cdots+c_{0}/\lambda^{-n}$ ，对角线其余元素均为 $\lambda$ ，即知 $\det(\lambda I-A)=f(\lambda)$ .
+
+\par\noindent\textbf{定理7.5}\quad 多项式 $f(\lambda)$ 的友阵 $A$ 的极小多项式和特征多项式均为 $f(\lambda)$ .
+
+证明 只要证明 $A$ 的极小多项式 $m(\lambda)$ 的次数为 $n = \deg f$ 即可. 记
+
+\[
+\varepsilon_ {1} = (1, 0, \dots , 0) ^ {\top}, \dots , \varepsilon_ {n} = (0, \dots , 0, 1) ^ {\top},
+\]
+
+则
+
+\[
+A \varepsilon_ {1} = \varepsilon_ {2}, A \varepsilon_ {2} = \varepsilon_ {3}, \dots , A \varepsilon_ {n - 1} = \varepsilon_ {n},
+\]
+
+即
+
+\[
+A ^ {0} \varepsilon_ {1} = \varepsilon_ {1}, A \varepsilon_ {1} = \varepsilon_ {2}, A ^ {2} \varepsilon_ {1} = \varepsilon_ {3}, A ^ {3} \varepsilon_ {1} = \varepsilon_ {4}, \dots , A ^ {n - 1} \varepsilon_ {1} = \varepsilon_ {n}.
+\]
+
+它们线性无关，所以 $\deg m(\lambda)=n$ （否则由 $m(A)\varepsilon_{1}=0$ 会得到 $\varepsilon_{1}, A\varepsilon_{1}, \cdots, A^{*-1}\varepsilon_{1}$ 的线性组合为 0）.
+
+\section{准素分解与根子空间}
+
+设 V 是域 F 上 n 维线性空间，A 是 V 的线性变换.
+
+设空间 V 分解为子空间 $W_{1}, \cdots, W_{r}$ 的直和，即
+
+\[
+V = W _ {1} \oplus \dots \oplus W _ {s},
+\]
+
+这也就意味着 V 中每个向量 x 可表示 $x = x_{1} + \cdots + x_{s}(x_{i} \in W_{i})$ ，且表示法唯一。 $x_{i}$ 常称为 x 的第 i 分量，这时对每个 $i (1 \leqslant i \leqslant s)$ 有单射
+
+\[
+\eta_ {i}: W _ {i} \longrightarrow V, x _ {i} \mapsto x _ {i}
+\]
+
+及满射
+
+\[
+\pi_ {i}: V \longrightarrow W _ {i}, x \mapsto x _ {i},
+\]
+
+分别称为正则嵌入和正则投影. $\pi_{i}$ 也可视为 $V$ 的线性变换，像是 $W_{i}$ .
+
+若 $\mathcal{A}$ 有 n 个线性无关的特征向量 $\alpha_{1}, \cdots, \alpha_{n}$ ，那么每个特征向量 $\alpha_{i}$ 生成一个一维不变子空间 $F\alpha_{i} = |\alpha_{0}, |a \in F|$ 。于是 V 分解为一维不变子空间的直和 $V = F\alpha_{1} \oplus \oplus F\alpha_{n}$ 。而 $\mathcal{A}$ 在基 $\alpha_{1}, \cdots, \alpha_{n}$ 下的方阵表示为对角矩阵。但在一般情形下，这样的分解不可能。首先 $\mathcal{A}$ 在 F 上可能没有 n 个特征根（重根计入），这是 F 的原因。其次，即使 $\mathcal{A}$ 在 F 上有 n 个特征根（重根计入），也还可能没有 n 个线性无关的特征向量，这是由于 $\mathcal{A}$ 自身的原因。例如若 $\mathcal{A}$ 的方阵表示为
+
+\[
+A = \left[ \begin{array}{c c} 1 & 1 \\ 0 & 1 \end{array} \right],
+\]
+
+则A有二重特征根但无两个线性无关的特征向量.
+
+因此，在特征子空间之外，我们要寻求别的子空间来分解 V.
+
+\par\noindent\textbf{定义7.3}\quad 设多项式形式 $f(\lambda) \in F[\lambda]$ ，则记
+
+\[
+\ker (f) = \ker (f (\lambda)) = \{\alpha \in V | f (\mathscr {A}) \alpha = 0 \}.
+\]
+
+$\ker (f)$ 就是线性变换 $f(\mathcal{A})$ 的核，有时称为属于 $f$ 的“广义特征子空间”，其向量称为“广义特征向量”（这是因为当 $f = \lambda - c$ 时， $f(\mathcal{A})\alpha = (\mathcal{A} - c)\alpha = 0$ 当且仅当 $\alpha$ 为特征向量，故 $\ker (\lambda - c) = V_c$ 是特征子空间）.
+
+\par\noindent\textbf{引理7.1}\quad 设 $f, g \in F[\lambda]$ , $m = m(\lambda)$ 是 $\mathcal{A}$ 的极小多项式, 则
+
+(1) $\ker (f)$ 是 $\mathcal{A}$ 的不变子空间；
+
+(2) $\ker (1) = 0$ , $\ker (m) = V$ ;
+
+(3) 若 $g \mid f$ , 则 $\ker(g) \subset \ker(f)$ ;
+
+(4) $\ker (f)\cap \ker (g) = \ker (d), d = (f,g)$ 为最大公因子；
+
+(5) $\ker (f) + \ker (g) = \ker (M), M = [f,g]$ 为最小公倍；
+
+(6) 若 f 与 g 互素，则 $\ker(fg) = \ker(f) \oplus \ker(g)$ .
+
+证明 (1) 若 $f(\mathcal{A})\alpha = 0$ ，则 $f(\mathcal{A})(\mathcal{A}\alpha) = \mathcal{A}(f(\mathcal{A})\alpha) = \mathcal{A}0 = 0.$ 即知.
+
+(2) 和(3)显然.
+
+(4) 显然左⊃右. 设 $u, v \in F[\lambda]$ 使 $uf + vg = d$ , 于是
+
+\[
+u (\mathcal {A}) f (\mathcal {A}) \alpha + v (\mathcal {A}) g (\mathcal {A}) \alpha = d (\mathcal {A}) \alpha ,
+\]
+
+故若 $\alpha \in$ 左，即 $f(\mathcal{A})\alpha = 0 = g(\mathcal{A})\alpha$ ，则 $d(\mathcal{A})\alpha = 0$ ，即 $\alpha \in$ 右.
+
+(5) 由(3)知左⊂右. 由最小公倍定义知, 存在互素的 $f_{1}$ 和 $g_{1} \in F[\lambda]$ 使 $ff_{1} = M = gg_{1}$ , 故有 $u, v \in F[\lambda]$ 使 $uf_{1} + vg_{1} = 1$ , 即对 $\alpha \in V$ 有
+
+\[
+u f _ {1} \alpha + v g _ {1} \alpha = \alpha
+\]
+
+(这里 $f_{1}\alpha=f_{1}(\lambda)\alpha=f_{1}(A)\alpha$ ). 若 $\alpha\in\ker(M)$ ，则 $fu_{1}\alpha=uM\alpha=0$ ， $gvg_{1}\alpha=vM\alpha=0$ ，故 $\alpha=uf_{1}\alpha+vg_{1}\alpha\in\ker(f)+\ker(g)$ .
+
+(6) 由(4)和(5)即得.
+
+系1 设 $\mathcal{A}$ 为 $V$ 的线性变换，极小多项式为 $m(\lambda) = p_1(\lambda)^{r_1} \cdots p_2(\lambda)^{r_2}$ ， $p_i$ 为互异不可约多项式，则
+
+\[
+V = \ker (p _ {1} ^ {\prime}) \oplus \dots \oplus \ker (p _ {s} ^ {\prime}).
+\]
+
+系1由引理7.1(6)立得．由于这一分解的重要性，需更系统的叙述和证明.
+
+\par\noindent\textbf{定理7.6}\quad [空间准素分解(primary decomposition)] 设域 $F$ 上线性空间 $V$ 的线性变换 $\mathcal{A}$ 的极小多项式为
+
+\[
+m (\lambda) = p _ {1} (\lambda) ^ {\prime_ {1}} p _ {2} (\lambda) ^ {\prime_ {2}} \dots p _ {s} (\lambda) ^ {\prime_ {s}} \quad (s \geqslant 2),
+\]
+
+其中 $p_i(\lambda)$ 为 $F$ 上首一不可约多项式，互异， $r_i$ 为正整数 $(1 \leqslant i \leqslant s)$ ，则
+
+\[
+W _ {i} = \ker (p _ {i} (\lambda) ^ {\prime}) = \{\alpha \in V | p _ {i} (\mathscr {A}) ^ {\prime} \alpha = 0 \}
+\]
+
+是 $\mathcal{A}$ 的不变于空间，且
+
+(1) $V = W_{1} \oplus W_{2} \oplus \cdots \oplus W_{s};$
+
+(2) $A_{i}=A\mid_{w_{i}}$ 的极小多项式为 $p_{i}(\lambda)^{r_{i}}$ ;
+
+(3) 正则投影 $\varepsilon_{i}$ : $V \longrightarrow W_{i}$ 是 A 的多项式；
+
+(4) 若线性变换与A可交换，则 $W_{i}$ 也是B的不变子空间 $(1\leqslant i\leqslant s)$ .
+
+系2 设定理7.6中 $\mathcal{A}$ 的特征多项式为
+
+\[
+f (\lambda) = p _ {1} (\lambda) ^ {d _ {1}} p _ {2} (\lambda) ^ {d _ {2}} \dots p _ {i} (\lambda) ^ {d _ {i}},
+\]
+
+则 $p_{i}(\lambda)^{4}$ 是 $A_{i}$ 的特征多项式 $(i=1,\cdots,s)$ ，且
+
+\[
+\begin{array}{r l} {W _ {i}} & {= \ker (p _ {i} (\lambda) ^ {\prime_ {i}}) = \ker (p _ {i} (\lambda) ^ {d _ {i}})} \\ & {= \{\alpha \in V   |   p _ {i} (\mathcal {A}) ^ {k} \alpha = 0 \text {对某正整数} k \text {成立} \}.} \end{array}
+\]
+
+系3(方阵的准素形) 设域 $F$ 上 $n$ 阶方阵 $A$ 的极小多项式为 $m(\lambda) = p_1(\lambda)^{r_1 \cdots r_s} (\lambda)^{r_s}$ ，特征多项式为 $f(\lambda) = p_1(\lambda)^{d_1 \cdots d_s} (p_1(\lambda) \in F[\lambda]$ 为首一不可约多项式，互异， $d_i \geqslant r_i$ 为正整数). 则
+
+(1) 存在 F 上可逆方阵 P 使
+
+\[
+A = P \left[ \begin{array}{c c c} A _ {1} & & \\ & \ddots & \\ & & A _ {s} \end{array} \right] P ^ {- 1},
+\]
+
+其中 $A_{i}$ 的极小多项式和特征多项式分别为 $p_i(\lambda)^{i}$ 和 $p_i(\lambda)^{d_i}$ ;
+
+(2) 方阵
+
+\[
+E _ {i} = P \operatorname{diag} (0, \dots , 0, I _ {n _ {i}}, 0, \dots , 0) P ^ {- 1}
+\]
+
+为 A 的多项式(这里的分块与(1)中分块一致, $n_{i}=\deg p_{i}(\lambda)^{4_{i}}$ );
+
+(3) 若方阵 B 与 A 可交换，则
+
+\[
+B = P \left[ \begin{array}{c c c} B _ {1} & & \\ & \ddots & \\ & & B _ {s} \end{array} \right] P ^ {- 1},
+\]
+
+其中分块与(1)中一致， $B_{i}$ 的阶为 $n_{i}=\deg p_{i}(\lambda)^{4}$ .
+
+\par\noindent\textbf{定理7.6}\quad 的证明 （1）令 $q_i=m(\lambda)/p_i(\lambda)^{t_i}$，则 $q_1,\ldots,q_s$ 的共同最大公因式为 $1$（不要求两两互素），故存在 $u_i\in F[\lambda]$ 使下式成立：
+
+记
+
+\[
+1=\sum_{i=1}^{s}u_iq_i.\tag{7.3.1}
+\]
+
+\[
+e _ {i} = u _ {i} q _ {i}, \mathcal {E} _ {i} = u _ {i} (\mathcal {A}) q _ {i} (\mathcal {A}),\tag{7.3.2}
+\]
+
+则
+
+\[
+1 = \delta_ {1} + \delta_ {2} + \dots + \delta_ {s},\tag{7.3.3}
+\]
+
+且
+
+\[
+\mathcal {E} _ {i} \mathcal {E} _ {j} = 0 \quad (\text {当} i \neq j),\tag{7.3.4}
+\]
+
+\[
+\mathcal {E} _ {i} ^ {2} = \mathcal {E} _ {i} \quad (i = 1, \dots , s).\tag{7.3.5}
+\]
+
+对任意一个 $x \in V$ ，由(7.3.3)式有
+
+\[
+\begin{array}{r l} x & = \mathcal {E} _ {1} x + \mathcal {E} _ {2} x + \dots + \mathcal {E} _ {s} x \\ & = x _ {1} + x _ {2} + \dots + x _ {s}, \end{array}\tag{7.3.6}
+\]
+
+其中
+
+\[
+x _ {i} = \mathcal {E} _ {i} x \in \mathcal {E} _ {i} V = \left\{\mathcal {E} _ {i} x \mid x \in V \right\}.\tag{7.3.7}
+\]
+
+我们断言
+
+\[
+\mathcal {E} _ {i} V = \ker (p _ {i} (\lambda) ^ {r _ {i}}) = W _ {i}.\tag{7.3.8}
+\]
+
+事实上，
+
+\[
+p _ {i} (\mathcal {A}) ^ {\prime i} (\mathcal {E} _ {i} x) = p _ {i} (\mathcal {A}) ^ {\prime i} u _ {i} (\mathcal {A}) q _ {i} (\mathcal {A}) x = u _ {i} (\mathcal {A}) m (\mathcal {A}) x = 0,
+\]
+
+故 $\mathcal{E}_{i}x\in\ker(p_{i}(\lambda)^{\prime})$ ；而若 $x\in\ker(p_{i}(\lambda)^{\prime})$ ，则因 $e_{j}$ 含因子 $p_{i}(\lambda)^{\prime}(j\neq i$ 时），故 $\mathcal{E}_{j}x=0$ ，从而 $x=\mathcal{E}_{1}x+\cdots+\mathcal{E}_{n}x=\mathcal{E}_{i}x\in\mathcal{E}_{i}V$ 。故由(7.3.6)和(7.3.8)式知
+
+\[
+\begin{array}{l} V = \mathcal {E} _ {1} V + \dots + \mathcal {E} _ {s} V \\ = \ker (p _ {1} (\lambda) ^ {\prime}) + \dots + \ker (p _ {s} (\lambda) ^ {\prime}). \end{array}\tag{7.3.9}
+\]
+
+再证此和为直和，为此设
+
+\[
+0 = \mathcal {E} _ {1} y _ {1} + \dots + \mathcal {E} _ {i} y _ {i}, \quad (y _ {i} \in V).
+\]
+
+以 $\delta_{i}$ 作用此式，由(7.3.4)式，(7.3.5)式知有
+
+\[
+0 = \mathcal {E} _ {i} ^ {2} y _ {i} = \mathcal {E} _ {i} y _ {i} \quad (1 \leqslant i \leqslant s).
+\]
+
+这就证明了(7.3.9)式为直和，即证明了(1).
+
+(2) $p_{i}(\lambda)^{i'}$ 显然是 $\mathscr{A}_i$ 的零化多项式 (因 $W_i = \ker(p_i^{\prime})$ ). 另一方面, 若 $g(\lambda)$ 使 $g(\mathscr{A}_i) = 0$ , 则 $g(\mathscr{A}) q_i(\mathscr{A}) = 0$ . 事实上, $V$ 中任一向量 $x$ 可表为 $x = \sum_{1} L_{x_1}$ , 其上 $x_i \in W_i$ . 故 $g(\mathscr{A}) q_i(\mathscr{A}) = \sum_{i=1}^{n} g(g_i q_i)(\lambda_i) x_{i}, \text{注意 } g(\mathscr{A}) x_i = g(\mathscr{A}_i) x_i = 0, \text{其中 } i \in W_i$ . 故 $g(\lambda_i q_i (\lambda_i)$ 是 $\mathscr{A}$ 的零化多项式, 于是 $m(\lambda) |g(\lambda_i) q_i(\lambda_i)$ , 从而知 $p_{i}(\lambda)^{i'} |g(\lambda')$ , 故 $p_{i}(\lambda)^{i'}$ 为 $\mathscr{A}_i$ 的极小多项式.
+
+(3) 由(7.3.6)式知 $x$ 的第 $i$ 分量为 $x_{i} = \mathcal{E}_{i}x$ ，故知 $\mathcal{E}_i = u_i(\mathcal{A})q_i(\mathcal{A})$ 即是正则投影 $\pi_{i}$ ，自然是 $\mathcal{A}$ 的多项式.
+
+(4) 因 $\mathfrak{B}$ 与 $\mathcal{A}$ 可交换，故 $\mathfrak{B}$ 与 $p_i(\mathcal{A})'^i$ 可交换，故 $\ker(p_i(\mathcal{A})'^i)$ 是 $\mathfrak{B}$ 的不变子空间（见第6章例6.13）.
+
+系2的证明我们对F为数域的情形利用定理7.4证明(对一般的域F由上节注记知系2也成立).由定理7.4知， $a_{i}$ 的特征多项式 $f_{i}(\lambda)$ 与极小多项式 $m_{i}(\lambda) = p_{i}(\lambda)^{\prime}$ 的不可约因子是一样的（重数不同），故可设 $f_{i}(\lambda) = p_{i}(\lambda)^{k_{i}}$ ，于是 $f(\lambda) = f_{i}(\lambda)\dots f_{i}(\lambda)$ .事实上在 $W_{1},\dots ,W_{n}$ 中分别取基，合而为V的基，则在此基下 $a$ 的方阵表示为
+
+\[
+A = \operatorname{diag} (A _ {1}, \dots , A _ {s}),
+\]
+
+其中 $A_{i}$ 为 $\mathcal{A}_{i}$ 的方阵表示. 故
+
+\[
+f (\lambda) = | \lambda I - A | = | \lambda I - A _ {1} | \dots | \lambda I - A _ {s} | = f _ {1} (\lambda) \dots f _ {s} (\lambda),
+\]
+
+故 $p_1^{d_1}\dots p_1^{d_s} = p_1^{k_1}\dots p_1^{k_s}$ ，由因子分解唯一性即知 $d_{i} = k_{i}(1\leqslant i\leqslant s)$
+
+当 $k < r_i$ 时， $p_i(\lambda)^k \mid p_i(\lambda)^{r_i}$ ，故由引理7.1知 $\ker (p_i(\lambda)^k) \subset \ker (p_i(\lambda)^{r_i})$ 。当 $k \geqslant r_i$ 时，有
+
+\[
+p _ {i} (\lambda) ^ {\prime} = (m (\lambda), p _ {i} (\lambda) ^ {k}),
+\]
+
+故由引理7.1知
+
+\[
+\ker (p _ {i} (\lambda) ^ {\prime}) = \ker (m (\lambda)) \cap \ker (p _ {i} (\lambda) ^ {k}) = \ker (p _ {i} (\lambda) ^ {k}).
+\]
+
+即知
+
+\[
+\begin{array}{r l} W _ {i} & = \ker (p _ {i} (\lambda) ^ {r _ {i}}) = \ker (p _ {i} (\lambda) ^ {d _ {i}}) = \bigcup_ {k} \ker (p _ {i} (\lambda) ^ {k}) \\ & = | \alpha \in V | p _ {i} (\mathcal {A}) ^ {k} \alpha = 0 \text {对某正整数} k \text {成立} |. \end{array}
+\]
+
+系3的证明 设 $A$ 为线性变换 $\mathcal{A}: F^{(n)} \to F^{(n)}$ , $x \mapsto Ax$ 在自然基 $e_1 = (1, 0, \cdots, 0)^{\top}$ , $\cdots$ , $e_n = (0, \cdots, 0, 1)^{\top}$ 下的方阵表示. 利用定理7.6和系2, 在 $W_1, \cdots, W_t$ 中分别取基, 合而为 $V$ 的新基, 则 $\mathcal{A}$ 在新基下的方阵表示为
+
+\[
+\widetilde {A} = \operatorname{diag} (A _ {1}, \dots , A _ {s}) = P ^ {- 1} A P,
+\]
+
+其中 $A_{i}$ 是 $\mathcal{A}_i$ 的方阵表示.
+
+在新基下，正则投影 $\pi_{i}=\mathcal{E}_{i}$ 的方阵表示为 $\widetilde{E}_{i}=\mathrm{diag}(0,\cdots,0,I_{n},0,\cdots,0)$ （因为 $\widetilde{\varepsilon}_{i}$ 是 V 的线性变换，将 $W_{i}$ 分量不变，其余化 0）。故在自然基下 $\widetilde{\varepsilon}_{i}$ 的方阵表示为 $E_{i}=P\widetilde{E}_{i}^{*}P^{-1}$ （正如 $A=P\widetilde{A}P^{-1}$ ），且 $\widetilde{E}_{i},\widetilde{E}_{i}$ ， $E_{i}$ 分别为 A， $\widetilde{A}$ ，A 的多项式。同样地，取 B 和 $\widetilde{B}$ 为在自然基和新基下的方阵表示，即得系 3.
+
+系4 域 $F$ 上方阵 $A$ 在 $F$ 上相似于对角方阵（即存在 $F$ 上方阵 $P$ 使 $P^{-1}AP$ 为对角矩阵）的充分必要条件为： $A$ 的极小多项式 $m(\lambda)$ 在 $F$ 上分解为互素的一次因子之积，即
+
+\[
+m (\lambda) = (\lambda - \lambda_ {1}) \dots (\lambda - \lambda_ {s}), \qquad \lambda_ {1}, \dots , \lambda_ {s} \in F \text {互异}.
+\]
+
+特别知，复方阵 $A$ 复相似于对角形的充分必要条件为其极小多项式的复
+
+根互异.
+
+证明 先证必要性. 设 $P^{-1}AP = \text{diag}( \lambda_1, I, \cdots, \lambda_s, I)$ , $\lambda_1, \cdots, \lambda_s$ 互异, 则显然 $m(\lambda) = (\lambda - \lambda_1) \cdots (\lambda - \lambda_s)$ . 再证充分性. 设 $p_i(\lambda)^{\prime \prime} = \lambda - \lambda_i (i = 1, \cdots, s)$ . 由系3知 $P^{-1}AP = \text{diag}( A_1, \cdots, A_s)$ , 且 $A_i$ 满足 $p_i(A_i)^{\prime \prime} = 0$ , 即 $A_i - \lambda_i I = 0$ , 故知 $A_i = \lambda_i I$ .
+
+当 $F = \mathbb{C}$ 为复数域时，或者当 $\mathcal{A}$ 在 $F$ 上有 $n$ 个特征根时（重根计入），定理7.6及其系中的 $p_i(\lambda)$ 只能为一次， $p_i(\lambda)^{\prime i} = (\lambda - \lambda_i)^{\prime i}, \lambda_i$ 是 $\mathcal{A}$ 的特征根. $\ker ((\lambda - \lambda_i)^{\prime i})$ 称为属于 $\lambda_i$ 的“根子空间”，有以下两个系.
+
+系5 设 $V$ 是 $F$ 上 $n$ 维线性空间，若其线性变换 $\mathcal{A}$ 在 $F$ 中有 $n$ 个特征根（重根计入），即若特征多项式和极小多项式在 $F$ 上分解为一次因子之积
+
+\[
+\begin{array}{l} f (\lambda) = \left(\lambda - \lambda_ {1}\right) ^ {d _ {1}} \dots \left(\lambda - \lambda_ {s}\right) ^ {d _ {s}}, \\ m (\lambda) = \left(\lambda - \lambda_ {1}\right) ^ {r _ {1}} \dots \left(\lambda - \lambda_ {s}\right) ^ {r _ {s}}, \end{array}
+\]
+
+其中 $\lambda_{1}, \cdots, \lambda_{s} \in F$ 互异， $d_{i} \geqslant r_{i} > 0 (1 \leqslant i \leqslant s)$ . 则
+
+(1) $V = W_{1} \oplus \cdots \oplus W_{s}$ ，其中
+
+$W_{i} = \ker (\lambda -\lambda_{i})^{\prime_{i}} = \{\alpha \in V\mid (\lambda_{i}I - \mathcal{A})^{k}\alpha = 0$ 对某正整数 $k$ 成立
+
+称为属于 $\lambda_{i}$ 的“根子空间”，是 $\mathcal{A}$ 的不变子空间，其中向量称为属于 $\lambda_{i}$ 的根向量；
+
+(2) $A_{i}=A\mid_{\pi_{i}}$ 的特征多项式为 $(\lambda-\lambda_{i})^{A_{i}}$ ，极小多项式为 $(\lambda-\lambda_{i})^{A_{i}}$ ，特别地知， $A_{i}$ 有唯一的特征根 $\lambda_{i}$ （这是根子空间名称的由来）；
+
+（3）正则投影 $\mathcal{E}_i$ ： $V\to W_{i}$ 是 $\mathcal{A}$ 的多项式，特别地，若 $\mathcal{B}$ 是与 $\mathcal{A}$ 可交换的线性变换，则 $W_{i}$ 是 $\mathcal{B}$ 的不变子空间 $(1\leqslant i\leqslant s)$
+
+\par\noindent\textbf{例7.6}\quad 设
+
+\[
+A = \left[ \begin{array}{c c c c} 0 & - 1 & 2 & 0 \\ 1 & 0 & - 2 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 1 & - 2 & 1 \end{array} \right],
+\]
+
+以 $x \mapsto Ax$ 定义 $\mathbb{R}^{(4)}$ 中的线性映射 $\mathcal{A}$ ，我们来分解 $\mathbb{R}^{(4)}$ 和 $A$ .
+
+注意 A 是 $\mathscr{A}$ 在自然基 $\varepsilon_{1}, \cdots, \varepsilon_{4}$ 下的方阵表示，其特征多项式
+
+\[
+f (\lambda) = \det (\lambda I - A) = (\lambda - 1) ^ {2} (\lambda^ {2} + 1).
+\]
+
+注意 $A = \begin{bmatrix} A_1 & 0 \\ \alpha & 1 \end{bmatrix}$ ，其中 $\operatorname{det}(\lambda I - A_1) = (\lambda - 1)(\lambda^2 + 1) = f_1(\lambda)$ 。易知
+
+\[
+f _ {1} (A) = \left[ \begin{array}{c c} f _ {1} (A _ {1}) & 0 \\ \beta & f _ {1} (1) \end{array} \right] = \left[ \begin{array}{c c} 0 & 0 \\ \beta & 0 \end{array} \right],
+\]
+
+其中
+
+\[
+\beta = \alpha (A _ {1} ^ {2} + I).
+\]
+
+由 $A$ 的系数可看出 $-\alpha$ 恰为 $A_{1} - I$ 的第一行. 故由
+
+\[
+0 = f _ {1} \left(A _ {1}\right) = \left(A _ {1} - I\right) \left(A _ {1} ^ {2} + I\right)
+\]
+
+知 $\beta = \alpha (A_1^2 +I) = 0$ ，故 $f_{1}(A) = 0$ ，从而知 $\mathcal{A}$ 的极小多项式为
+
+\[
+m (\lambda) = (\lambda - 1) \left(\lambda^ {2} + 1\right),
+\]
+
+故
+
+\[
+\mathbb {R} ^ {(4)} = \boldsymbol {W} _ {1} \oplus \boldsymbol {W} _ {2},
+\]
+
+其中
+
+\[
+\begin{array}{c} W _ {1} = \ker (\lambda - 1) = \ker ((\lambda - 1) ^ {2}) = \{x \in \mathbb {R} ^ {(4)} | (A - I) x = 0 \}, \\ W _ {2} = \ker (\lambda^ {2} + 1) = \{x \in \mathbb {R} ^ {(4)} | (A ^ {2} + I) x = 0 \}. \end{array}
+\]
+
+由
+
+\[
+A - I = \left[ \begin{array}{r r r r} - 1 & - 1 & 2 & 0 \\ 1 & - 1 & - 2 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 1 & - 2 & 0 \end{array} \right] \sim \left[ \begin{array}{r r r r} 1 & 0 & - 2 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{array} \right],
+\]
+
+知 $W_{1} = \mathbb{R}\alpha_{1} + \mathbb{R}\alpha_{2}$ ，其中 $\alpha_{1} = 2\varepsilon_{1} + \varepsilon_{3},\alpha_{2} = \varepsilon_{4}$ 而由
+
+\[
+A ^ {2} + I = \left[ \begin{array}{c c c c} 0 & 0 & 4 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 2 & 0 & - 4 & 2 \end{array} \right] \sim \left[ \begin{array}{c c c c} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 1 \end{array} \right],
+\]
+
+知 $W_{2} = \mathbb{R}\alpha_{3} + \mathbb{R}\alpha_{4}$ ，其中 $\alpha_{3} = \varepsilon_{2},\alpha_{4} = \varepsilon_{4} - \varepsilon_{1}$
+
+取 $\mathbf{R}^{(4)}$ 的基
+
+\[
+\alpha_ {1} = \left[ \begin{array}{l} 2 \\ 0 \\ 1 \\ 0 \end{array} \right], \quad \alpha_ {2} = \left[ \begin{array}{l} 0 \\ 0 \\ 0 \\ 1 \end{array} \right], \quad \alpha_ {3} = \left[ \begin{array}{l} 0 \\ 1 \\ 0 \\ 0 \end{array} \right], \quad \alpha_ {4} = \left[ \begin{array}{c} - 1 \\ 0 \\ 0 \\ 1 \end{array} \right],
+\]
+
+则由 $A(\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}) = (\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4})B$ ，知 $A$ 相似于
+
+\[
+P ^ {- 1} A P = B = \left[ \begin{array}{c c c c c} 1 & 0 & & & \\ 0 & 1 & & & \\ \hline & & 0 & - 1 \\ & & 1 & 0 \end{array} \right],
+\]
+
+其中
+
+\[
+P = \left(\alpha_ {1}, \alpha_ {2}, \alpha_ {3}, \alpha_ {4}\right) = \left[ \begin{array}{c c c c} 2 & 0 & 0 & - 1 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 \end{array} \right],
+\]
+
+显然 $\mathcal{A}_1 = \mathcal{A}\big|_{w_1}$ 在基 $\alpha_{1},\alpha_{2}$ 的方阵表示为 $A_{1} = I$ ，其极小多项式和特征多项式分别为 $\lambda -1,( \lambda -1)^2$ ； $\mathcal{A}_2 = \mathcal{A}\big|_{w_2}$ 在基 $\alpha_{3},\alpha_{4}$ 的方阵表示为 $A_{2} = \left[ \begin{array}{cc}0 & -1\\ 1 & 0 \end{array} \right]$ 极小多项式为 $\lambda^2 +1$
+
+现在我们来求正则投影映射 $\varepsilon_{i}$ ，按定义
+
+\[
+\begin{array}{l}\mathcal {E} _ {1}: V \rightarrow W _ {1}, \alpha = a _ {1} \alpha_ {1} + a _ {2} \alpha_ {2} + a _ {3} \alpha_ {3} + a _ {4} \alpha_ {4} \mapsto a _ {1} \alpha_ {1} + a _ {2} \alpha_ {2},\\\mathcal {E} _ {2}: V \rightarrow W _ {2}, \alpha = a _ {1} \alpha_ {1} + a _ {2} \alpha_ {2} + a _ {3} \alpha_ {3} + a _ {4} \alpha_ {4} \mapsto a _ {3} \alpha_ {3} + a _ {4} \alpha_ {4},\end{array}
+\]
+
+若记 $\hat{\varepsilon}_i$ 在基 $\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}$ 下的方阵表示为 $\hat{E}_i$ ，则
+
+\[
+\hat {E} _ {1} \left[ \begin{array}{c} a _ {1} \\ a _ {2} \\ a _ {3} \\ a _ {4} \end{array} \right] = \left[ \begin{array}{c} a _ {1} \\ a _ {2} \\ 0 \\ 0 \end{array} \right], \quad \hat {E} _ {2} \left[ \begin{array}{c} a _ {1} \\ a _ {2} \\ a _ {3} \\ a _ {4} \end{array} \right] = \left[ \begin{array}{c} 0 \\ 0 \\ a _ {3} \\ a _ {4} \end{array} \right],
+\]
+
+故
+
+\[
+\hat {\boldsymbol {E}} _ {1} = \left[ \begin{array}{c c c c} 1 & & & \\ & 1 & & \\ & & 0 & \\ & & & 0 \end{array} \right], \quad \hat {\boldsymbol {E}} _ {2} = \left[ \begin{array}{c c c c} 0 & & & \\ & 0 & & \\ & & 1 & \\ & & & 1 \end{array} \right].
+\]
+
+另一方面，由(7.3.1)式和(7.3.2)式及
+
+\[
+\frac {1}{2} (\lambda^ {2} + 1) - \frac {1}{2} (\lambda + 1) (\lambda - 1) = 1,
+\]
+
+知
+
+\[
+\mathcal {E} _ {1} = \frac {1}{2} (\mathcal {A} ^ {2} + 1), \quad \mathcal {E} _ {2} = - \frac {1}{2} (\mathcal {A} + 1) (\mathcal {A} - 1),
+\]
+
+故 $\mathcal{E}_1$ ， $\mathcal{E}_2$ 在自然基下的方阵为
+
+\[
+E _ {1} = \frac {1}{2} (A ^ {2} + I), \quad E _ {2} = - \frac {1}{2} (A + I) (A - I),
+\]
+
+而
+
+\[
+\hat {E} _ {1} = P ^ {- 1} E _ {1} P = \frac {1}{2} (B ^ {2} + I),
+\]
+
+\[
+\hat {E} _ {2} = P ^ {- 1} E _ {2} P = - \frac {1}{2} (B + I) (B - I).
+\]
+
+很容易验证最后两等式确实成立.
+
+练习设
+
+\[
+A = \left[ \begin{array}{c c c c} 2 & - 1 & 2 & 2 \\ 1 & 0 & - 2 & 0 \\ 1 & 0 & 1 & 1 \\ - 1 & 1 & - 2 & - 1 \end{array} \right],
+\]
+
+以 $x \mapsto Ax$ 分别定义 $\mathbb{R}^{(4)}$ 和 $\mathbb{C}^{(4)}$ 中线性映射 $\mathcal{A}$ ，试决定空间的准素分解， $A$ 的准素分解（相似于准对角形及变换方阵），以及投影 $\mathcal{B}$ .
+
+\section{循环子空间}
+
+为了精细地分解线性空间，最好是先考查一下含某一个向量 $\alpha$ 的最小不变子空间，这就是 $\alpha$ 生成的循环子空间.
+
+仍设 V 是域 F 上线性空间，A 是 V 的一个（固定）线性变换。设 $\alpha \in V$ ，而 W 是含 $\alpha$ 的最小不变子空间，那么 W 至少应含 $A\alpha, A^{2}\alpha, A^{3}\alpha, \cdots$ ，故 W 至少应包含多项式对 $\alpha$ 的作用像
+
+\[
+F [ \lambda ] \alpha = F [ \mathscr {A} ] \alpha = \left\{g (\mathscr {A}) \alpha \mid g (\lambda) \in F [ \lambda ] \right\}.
+\]
+
+而另一方面， $F[\lambda]\alpha$ 显然已是不变子空间，故知 $W=F[\lambda]\alpha$ .
+
+\par\noindent\textbf{定义7.4}\quad （1）设 $\alpha \in V$ ，则 $F[\lambda ]\alpha = F[\mathcal{A}]\alpha$ 称为 $\alpha$ 生成的 $\mathcal{A}$ 的循环子空间(cyclic subspace)(这是含 $\alpha$ 的最小不变子空间).
+
+(2) 若 $V$ 中有向量 $\alpha$ 使 $F[\lambda] \alpha = V$ ，则称 $V$ 是循环空间，称 $\alpha$ 是 $V$ 的循环向量。为了查明 $F[\lambda] \alpha$ 的大小，要查明有哪些多项式 $g(\lambda)$ 化 $\alpha$ 为 0，即
+
+\[
+g (\lambda) \alpha = g (\mathscr {A}) \alpha = 0,
+\]
+
+这样的多项式 $g(\lambda)$ 称为 $\alpha$ 的零化子或零化多项式(annihilator). $\alpha$ 的次数最低的首一零化多项式 $m_{\alpha}(\lambda)$ 称为 $\alpha$ 的最小零化子. 容易证明零化多项式恰为最小零化子的多项式的倍(习题). 最小零化子可按以下方法求得. 依次查
+
+\[
+\alpha , \mathcal {A} \alpha , \mathcal {A} ^ {2} \alpha , \mathcal {A} ^ {3} \alpha , \dots ,
+\]
+
+可求得正整数 k 使得 $\alpha, A\alpha, \cdots, A^{k-1}\alpha$ 线性无关而 $\alpha, A\alpha, \cdots, A^{k}\alpha$ 线性相关，即有 $c_{0}, \cdots, c_{k-1} \in F$ 使
+
+\[
+\mathcal {A} ^ {k} \alpha + c _ {k - 1} \mathcal {A} ^ {k - 1} \alpha + \dots + c _ {1} \mathcal {A} \alpha + c _ {0} \alpha = 0,
+\]
+
+即
+
+\[
+m _ {\alpha} (\mathcal {A}) \alpha = 0, \text {其中} m _ {\alpha} = \lambda^ {k} + c _ {k - 1} \lambda^ {k - 1} + \dots + c _ {0},
+\]
+
+于是 $m_{\alpha}(\lambda)$ 是 $\alpha$ 的零化多项式. 若 $g(\lambda)$ 是 $\alpha$ 的零化多项式, 而
+
+\[
+g (\lambda) = m _ {\alpha} (\lambda) q (\lambda) + r (\lambda), r = 0 \text {或} \deg r <   k,
+\]
+
+则
+
+\[
+0 = g (\mathcal {A}) \alpha = m _ {\alpha} (\mathcal {A}) q (\mathcal {A}) \alpha + r (\mathcal {A}) \alpha = r (\mathcal {A}) \alpha ,
+\]
+
+所以 $r(\mathcal{A})\alpha=0$ 。若 $r\neq0$ ，则 $\deg r<k$ ，这与 $\alpha,\mathcal{A}\alpha,\cdots,\mathcal{A}^{k-1}\alpha$ 线性无关矛盾。故 r=0 ，即 $m_{\alpha}(\lambda)\mid g(\lambda)$
+
+\par\noindent\textbf{定理7.7}\quad 设 $V$ 是域 $F$ 上 $n$ 维线性空间， $\mathcal{A}$ 是 $V$ 的线性变换。固定 $\alpha \in V$ 记 $\alpha$ 生成的循环子空间为
+
+\[
+W = F [ \mathcal {A} ] \alpha = F [ \lambda ] \alpha .
+\]
+
+（1）若 $\alpha, A\alpha, \cdots, A^{k-1}\alpha$ 线性无关，而 $\alpha, A\alpha, \cdots, A^{k}\alpha$ 线性相关，设为 $A^{k}\alpha + c_{k-1}A^{k-1}\alpha + \cdots + c_{0}\alpha = 0$ ，则 $m_{\alpha}(\lambda) = \lambda^{k} + c_{k-1}\lambda^{k-1} + \cdots + c_{0} \in F[\lambda]$ 是 $\alpha$ 的最小零化子.
+
+(2) $W = F[\mathcal{A}]\alpha$ 的维数为 $k = \deg m_{\alpha}$ , 且 $\alpha, \mathcal{A}\alpha, \cdots, \mathcal{A}^{k-1}\alpha$ 是 $W$ 的基 (称为循环基).
+
+(3) $A_{v}=A|_{v}$ 在上述基下的方阵表示为 $m_{a}$ 的友阵
+
+\[
+A _ {\text {万}} = \left[ \begin{array}{c c c c} 0 & & & - c _ {0} \\ 1 & \ddots & & \vdots \\ & \ddots & 0 & - c _ {k - 2} \\ & & 1 & - c _ {k - 1} \end{array} \right] = C (m _ {\alpha}).
+\]
+
+特别地， $A_{\mathbb{V}}$ 的极小多项式 $m_{\mathbb{V}}$ 、特征多项式 $f_{\mathbb{V}}$ 及 $\alpha$ 的最小零化子 $m_{\bullet}$ 三者相等，即
+
+\[
+m _ {\mathbf {v}} = f _ {\mathbf {v}} = m _ {a},
+\]
+
+证明 (1) 已证.
+
+(2) 已证明 $\alpha, \mathcal{A}\alpha, \cdots, \mathcal{A}^{k-1}\alpha$ 线性无关，只要再证明 $F[\mathcal{A}]\alpha$ 中任一向量均可由它们线性表出。已知 $\mathcal{A}^k\alpha = -c_{k-1}\mathcal{A}^{k-1}\alpha = \cdots - c_0\alpha$ ，两边同以 $\mathcal{A}$ 作用，可得 $\mathcal{A}^{k+1}\alpha$ 能由它们表出，如此递推可知 $F[\mathcal{A}]\alpha$ 可由它们表出。
+
+(3) 显然 $A_{v}$ 的方阵为 $A_{v}$ . 由友阵的性质即知 $m_{v}=f_{v}=m_{\sigma}$ .
+
+注记 定理 7.7 的抽象证明：考虑线性映射 $\lambda \mapsto \lambda\alpha = A\alpha$ ，即
+
+\[
+\begin{array}{c} \varphi \colon F [ \lambda ] \longrightarrow F [ \lambda ] \alpha , \\ g (\lambda) \mapsto g (\lambda) \alpha , \end{array}
+\]
+
+其核 $\ker (\varphi)$ 由 $m_{\alpha}(\lambda)$ 的倍全体组成： $\ker (\varphi) = \langle m_{\alpha}\rangle = \{m_{\alpha}(\lambda)g(\lambda)\mid g(\lambda)\in$ $F[\lambda ]\}$ ，故由线性映射基本定理有
+
+\[
+\begin{array}{c} F [ \lambda ] / \langle m _ {*} \rangle = F [ \lambda ] / \ker (\varphi) \cong F [ \lambda ] \alpha , \\ \overline {{g (\lambda)}} \mapsto g (\lambda) \alpha , \end{array}
+\]
+
+左端的基是 $\overline{1},\overline{\lambda},\cdots,\overline{\lambda}^{k-1}$ ，故右端的基是 $\alpha,\lambda\alpha,\cdots,\lambda^{k-1}\alpha$ ，即 $\alpha,\mathcal{A}\alpha,\cdots,\mathcal{A}^{k-1}\alpha.$
+
+\par\noindent\textbf{例7.7}\quad 设 $\alpha \in V$ 是线性变换 $\mathcal{A}$ 的特征向量，则 $\alpha$ 生成的循环子空间 $F[\lambda] \alpha$ 是一维的，即 $F\alpha$ .
+
+\par\noindent\textbf{例7.8}\quad 设
+
+\[
+A = \left[ \begin{array}{c c c} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{array} \right].
+\]
+
+以 $\mathcal{A}(x) = Ax$ 定义 $V = \mathbb{R}^{(3)}$ 的线性变换 $\mathcal{A}$ . 设 $\mathbb{R}^{(3)}$ 的自然基为 $\varepsilon_{1}, \varepsilon_{2}, \varepsilon_{3}$ , 显然 $\varepsilon_{1}$ 生成的循环子空间 $\mathbb{R}[\lambda] \varepsilon_{1} = \mathbb{R}^{(3)}$ . 事实上由
+
+\[
+\mathcal {A} \varepsilon_ {1} = (1, 1, 0) ^ {\top}, \mathcal {A} ^ {2} \varepsilon_ {1} = (1, 2, 1) ^ {\top},
+\]
+
+易验证 $\varepsilon_{1},\mathcal{A}\varepsilon_{1},\mathcal{A}^{2}\varepsilon_{1}$ 线性无关，故 $\mathbb{R}[\lambda ]\varepsilon_1 = V.$ 再计算 $\mathcal{A}^{\prime \prime}\varepsilon_{1} = \varepsilon_{1} + 3\varepsilon_{2}+$ $3\varepsilon_{3}$ ，易知 $\varepsilon_{1}$ 的最小零化子为
+
+\[
+m _ {1} (\lambda) = \lambda^ {3} - 3 \lambda^ {2} + 3 \lambda - 1.
+\]
+
+在基 $\varepsilon_{1},\mathcal{A}\varepsilon_{1},\mathcal{A}^{2}\varepsilon_{1}$ 下， $\mathcal{A}$ 的方阵表示为 $m_{1}(\lambda)$ 的友阵
+
+\[
+B = \left[ \begin{array}{c c c} 0 & 0 & 1 \\ 1 & 0 & - 3 \\ 0 & 1 & 3 \end{array} \right].
+\]
+
+另一方面，自然基到基 $\varepsilon_{1}$ ， $\mathcal{A}\varepsilon_1$ ， $\mathcal{A}^2\varepsilon_1$ 的过渡方阵显然为
+
+\[
+P = \left(\varepsilon_ {1}, \mathcal {A} \varepsilon_ {1}, \mathcal {A} ^ {2} \varepsilon_ {1}\right) = \left[ \begin{array}{c c c} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{array} \right],
+\]
+
+故 $\mathcal{A}$ 在基 $\varepsilon_{1},\mathcal{A}\varepsilon_{1},\mathcal{A}^{2}\varepsilon_{1}$ 下的方阵表示为 $B = P^{-1}AP$ ．读者可以验证，上述 $A$ ， $B,P$ 确实满足此式.
+
+\section{循环分解与有理标准形}
+
+\par\noindent\textbf{定理7.8}\quad (循环分解(cyclic decomposition)) 设 $V$ 是域 $F$ 上 $n$ 维线性空间，
+
+$\mathcal{A}$ 是 $V$ 的线性变换，则
+
+\[
+V = F [ \mathscr {A} ] \alpha_ {1} \oplus \dots \oplus F [ \mathscr {A} ] \alpha_ {r} \cong F [ \lambda ] / \langle m _ {1} \rangle \oplus \dots \oplus F [ \lambda ] / \langle m _ {r} \rangle ,
+\]
+
+其中 $V_{t} = F[\mathcal{A}] \alpha_{i}$ 是 $\alpha_{i} \in V$ 生成的非0循环子空间。特别地， $\mathcal{A}_{i} = \mathcal{A}|_{V_{i}}$ 的极小多项式 $m_{i} = m_{i}(\lambda)$ 、特征多项式 $f_{i} = f_{i}(\lambda)$ 及 $\alpha_{i}$ 的最小零化于 $m_{\alpha_i} = m_{\alpha_i}(\lambda)$ 三者相等，即 $m_{i} = f_{i} = m_{\alpha_i}(1 \leqslant i \leqslant r)$ 。
+
+(2) $m_{i} \mid m_{i-1} (i=2,3,\cdots,r)$ 且 $m_{1}, \cdots, m_{r}$ 由 $\mathcal{A}$ 唯一决定（称为 $\mathcal{A}$ 的不变因子（invariant factors））。 $\mathcal{A}$ 的极小多项式为 $m(\lambda)=m_{1}$ ，特征多项式为
+
+\[
+f (\lambda) = m _ {1} \dots m _ {r}.
+\]
+
+\par\noindent\textbf{定义7.5}\quad 设 $W$ 是 $\mathcal{A}$ 的不变子空间，向量 $\alpha$ 到 $W$ 的导子 $C_{\alpha / W}$ 是指使 $g(\mathcal{A})\alpha \in W$ 的最低次首一多项式 $g(\lambda)$ .
+
+*注记 考虑商空间 $V / W, \alpha \in V$ 在商空间的像（即 $\alpha$ 所在的同余类）记为 $\overline{\alpha}$ ，则 $C_{\alpha / W}$ 显然就是 $\overline{\alpha}$ 的最小零化子。自然我们有 $h(\mathcal{A}) \alpha \in W \Leftrightarrow C_{\alpha / W} | h(\lambda)$ ，又显然 $\alpha$ 和 $\alpha + \omega (\omega \in W)$ 到 $W$ 的导子相同，导子显然是零化子的因子，是 $\mathcal{A}$ 的极小多项式的因子。
+
+\par\noindent\textbf{定理7.8}\quad 的证明 （1）依次选取 $\alpha_1,\ldots,\alpha_r$。首先取 $\alpha_1$ 使 $C_1=C_{\alpha_1/0}$ 的次数最大，令 $W_1=F[\mathcal A]\alpha_1$。
+
+现在假定已选取 $\alpha_1,\ldots,\alpha_{k-1}\in V$ 并已得到子空间 $W_1\subset\cdots\subset W_{k-1}$：
+
+\[
+W _ {i} = F [ \mathscr {A} ] \alpha_ {1} \oplus \dots \oplus F [ \mathscr {A} ] \alpha_ {i} \neq V (i = 1, \dots , k - 1),
+\]
+
+且每个 $C_{i} = C_{\alpha_{i} / W_{i - 1}}$ 的次数都是最大可能的（对于 $\alpha_{i}$ 的选取），那么我们按如下程序来选取 $\alpha_{k}$ 也满足这些条件。为此先取 $\beta_{k}\in V$ 使得
+
+\[
+C _ {k} = C _ {\beta_ {k} / \mathbf {w} _ {k - 1}}
+\]
+
+的次数达到最大值(这在某种意义上也就是使 $\beta_{k}$ 最“远离” $W_{k-1}$ ). 令
+
+\[
+W _ {k} = W _ {k - 1} + F [ \mathcal {A} ] \beta_ {k},
+\]
+
+由 $C_{k}\beta_{k}\in W_{k-1}$ ，故存在 $g_{1},\cdots,g_{k-1}\in F[\lambda]$ 使得
+
+\[
+C _ {k} \beta_ {k} = g _ {1} \alpha_ {1} + \dots + g _ {k - 1} \alpha_ {k - 1}.\tag{7.5.1}
+\]
+
+我们断言：由(7.5.1)式必导致 $C_{k}|g_{i}(i=1,\cdots,k-1)$ 。为此设
+
+\[
+g _ {i} = C _ {k} h _ {i} + r _ {i} \quad (r _ {i} = 0 \text {或} \deg r _ {i} <   \deg C _ {k})
+\]
+
+(我们欲证 $r_{1}=\cdots=r_{k-1}=0$ ). 代入(7.5.1)式知
+
+\[
+C _ {k} \beta_ {k} = C _ {k} \left(h _ {1} \alpha_ {1} + \dots + h _ {k - 1} \alpha_ {k - 1}\right) + r _ {1} \alpha_ {1} + \dots + r _ {k - 1} \alpha_ {k - 1}.
+\]
+
+记
+
+\[
+\alpha_ {k} = \beta_ {k} - \left(h _ {1} \alpha_ {1} + \dots + h _ {k - 1} \alpha_ {k - 1}\right) \in \beta_ {k} + W _ {k - 1},
+\]
+
+则
+
+\[
+C _ {k} \alpha_ {k} = r _ {1} \alpha_ {1} + \dots + r _ {k - 1} \alpha_ {k - 1} \in W _ {k - 1}.\tag{7.5.2}
+\]
+
+且因 $\alpha_{k}$ 与 $\beta_{k}$ 只相差 $W_{k - 1}$ 中元素，故到 $W_{k - 1}$ 的导子相同，即
+
+\[
+C _ {k} = C _ {\beta_ {k} / \mathbf {w} _ {k - 1}} = C _ {\alpha_ {k} / \mathbf {w} _ {k - 1}}.
+\]
+
+由于 $W_{k - 2}\subset W_{k - 1}$ ，故 $\alpha_{k}$ 到 $W_{k - 2}$ 的导子应是到 $W_{k - 1}$ 导子的倍，即存在 $g\in F[\lambda ]$ 使
+
+\[
+C _ {\alpha_ {k} / \overline {{\mathbf {w}}} _ {k - 2}} = g C _ {k},
+\]
+
+以 $g$ 乘(7.5.2)式两边，因 $(gC_k)\alpha_k\in W_{k - 2}$ ，故 $gr_{k - 1}\alpha_{k - 1}\in W_{k - 2}$ ，从而 $gr_{k - 1}$ 是 $C_{k - 1}$ 的倍．故若 $r_{k - 1}\neq 0$ ，则
+
+\[
+\deg \left(g r _ {k - 1}\right) \geqslant \deg C _ {k - 1} \geqslant \deg C _ {\alpha_ {k} / \mathbf {w} _ {k - 1}} = \deg (g C _ {k})
+\]
+
+(最后的“≥”号是由于 $\alpha_{k-1}$ 的选取是使 $\deg C_{k-1}$ 最大). 故 $\deg r_{k-1} \geqslant \deg C_k$ ，这与 $r_{k-1}$ 定义矛盾. 故 $r_{k-1} = 0$ . 同理可得 $r_{k-2} = \cdots = r_1 = 0$ . 断言得证.
+
+由所证的断言及(7.5.2)式可知
+
+\[
+C _ {k} \alpha_ {k} = 0.
+\]
+
+即是说， $\alpha_{k}$ 到 $W_{k-1}$ 的导子 $C_{k}$ 就是 $\alpha_{k}$ 的最小零化子 $m_{k}$ 。由于 $\alpha_{1}, \cdots, \alpha_{k-1}$ 是以同样方式归纳选取的，故 $\alpha_{i}$ 的最小零化子 $m_{i}$ 均为
+
+\[
+m _ {i} = C _ {i} \quad (i = 1, \dots , k).
+\]
+
+显然 $W_{k} = W_{k - 1} + F[\mathcal{A}]\alpha_{k}$ ，现在证明此和为直和．若 $\alpha \in W_{k - 1}\cap F[\mathcal{A}]\alpha_k$ 记 $\alpha = u(\mathcal{A})\alpha_k\in W_{k - 1}$ ，由 $C_k$ 定义知 $C_k|u$ ，知 $u(\mathcal{A})\alpha_k = 0$ 故有直和
+
+\[
+\begin{array}{r l} W _ {k} & = W _ {k - 1} \oplus F [ \mathcal {A} ] \alpha_ {k} \\ & = F [ \mathcal {A} ] \alpha_ {1} \oplus \dots \oplus F [ \mathcal {A} ] \alpha_ {k}. \end{array}
+\]
+
+如果仍然有 $W_{k} \neq V$ ，则可继续进行选取 $\alpha_{k+1}$ 等，直到得出 $V = F[\mathcal{A}] \alpha_{1} \oplus \cdots \oplus F[\mathcal{A}] \alpha_{r}$ ，这就证明了(1).
+
+(2) 由 $m_{i}=C_{i}$ 及 $m_{i}\alpha_{i}=0$ 知，对任意 k 有
+
+\[
+m _ {k} \alpha_ {k} = m _ {1} \alpha_ {1} + \dots + m _ {k - 1} \alpha_ {k - 1},
+\]
+
+按(7.5.1)式之后的断言可知 $m_{k} \mid m_{i} (i = 1, \cdots, k - 1)$ . 从而知 $m_{k} \mid m_{k-1} (k = 2, \cdots, r)$ .
+
+再由 $m_{i}|m_{i - 1}$ 知道， $m_{1}$ 是 $\mathcal{A}$ 的极小多项式．事实上，若
+
+\[
+x = x _ {1} + \dots + x _ {r}, \quad x _ {i} \in V _ {i},
+\]
+
+则因 $m_{i} \mid m_{1}$ 可知 $m_{1}(\mathcal{A})x_{i} = 0$ ，从而 $m_{1}(\mathcal{A})x = 0$ 。同理可知 $m_{i}$ 是 $\mathcal{A}$ 在 $V_{i} \oplus \cdots \oplus V_{i}$ 上限制的极小多项式。记 $k_{i} = \deg m_{i}$ ，则在对于基
+
+\[
+\alpha_ {1}, \mathscr {A} \alpha_ {1}, \dots , \mathscr {A} ^ {k _ {1} - 1} \alpha_ {1}, \dots , \alpha_ {r}, \mathscr {A} \alpha_ {r}, \dots , \mathscr {A} ^ {k _ {r} - 1} \alpha_ {r}
+\]
+
+的 $\mathcal{A}$ 的方阵表示为
+
+\[
+A = \left[ \begin{array}{c c c} C (m _ {1}) & & \\ & \ddots & \\ & & C (m _ {r}) \end{array} \right],
+\]
+
+其中 $C(m_{i})$ 是 $m_{i}$ 的友阵，故 $f(\lambda)=m_{1}\cdots m_{r}$
+
+只需再证明 $m_{1}, \cdots, m_{r}$ 的唯一性. 设除(1)中分解外另有
+
+\[
+V = F [ \mathscr {A} ] \beta_ {1} \oplus \dots \oplus F [ \mathscr {A} ] \beta_ {s},
+\]
+
+$\beta_{i}$ 的最小零化子为 $m_{i}^{*}$ ，且 $m_{i}^{*} \mid m_{i-1}^{*}$ 。于是 $m_{1}$ 和 $m_{1}^{*}$ 均为 $\mathcal{A}$ 的极小多项式，故 $m_{1} = m_{1}^{*}$ 。
+
+在分解式两边皆乘 $m_{2}$ ，则有
+
+\[
+\begin{array}{c} m _ {2} V = F [ \mathcal {A} ] m _ {2} \alpha_ {1}, \\ m _ {2} V = F [ \mathcal {A} ] m _ {2} \beta_ {1} \oplus \dots \oplus F [ \mathcal {A} ] m _ {2} \beta_ {s}, \end{array}
+\]
+
+显然 $m_{2}\alpha_{1}$ 和 $m_{2}\beta_{1}$ 的最小零化子为 $m_{1} / m_{2} = m_{1}^{*} / m_{2}$ ，故
+
+\[
+\dim (F [ \mathcal {A} ] m _ {2} \alpha_ {1}) = \dim (F [ \mathcal {A} ] m _ {2} \beta_ {1}),
+\]
+
+故 $m_{2}\beta_{i}=0(i=2,\cdots,s)$ ，因此 $m_{2}^{*}\mid m_{2}$ 。同理 $m_{2}\mid m_{2}^{*}$ ，故 $m_{2}=m_{2}^{*}$ 。续行可知 $m_{i}=m_{i}^{*}(i=1,\cdots,r)$ ，r=s。
+
+由定理7.8知 $m_{1}$ 是 $m_{2},\dots ,m_r$ 的倍，所以 $\mathcal{A}$ 的极小多项式 $m_{1}(\lambda)$ 与特征多项式 $m_{1}(\lambda)\dots m_{r}(\lambda)$ 有同样的不可约因子（重数可不同）．事实上有下面的结论.
+
+系设 $\mathcal{A}$ 是域 $F$ 上 $n$ 维线性空间 $V$ 的线性变换，则
+
+（1）存在向量 $\alpha \in V$ 使得 $m_{\alpha} = m$ ，即 $\alpha$ 的最小零化子 $m_{\alpha}$ 等于 $\mathcal{A}$ 的极小多项式 $m$
+
+(2) V 是循环空间 (即 $V = F[\mathcal{A}] \alpha$ ) 当且仅当 m = f，即 $\mathcal{A}$ 的极小多项式 m 等于其特征多项式 f；
+
+(3) $m \mid f$ 且 $m$ 与 $f$ 有相同的不可约因子（重数可能不同），即若 $\mathcal{A}$ 的特征多项式分解为
+
+\[
+f = p _ {1} ^ {d _ {1}} \dots p _ {s} ^ {d _ {s}},
+\]
+
+其中 $p_1, \dots, p_s$ 是 $F$ 上不可约多项式，互异，则 $\mathcal{A}$ 的极小多项式为
+
+\[
+m = p _ {1} ^ {r _ {1}} \dots p _ {s} ^ {r _ {s}},
+\]
+
+其中 $d_{i} \geqslant r_{i}$ 为正整数，且 $\deg p_{i}^{d_{i}} = \dim (\ker (p_{i}^{r_{i}}))(1 \leqslant i \leqslant s)$ .
+
+证明（1）令定理7.8中的 $\alpha_{1} = \alpha$ 即可，因为 $m_{i}|m_{1}$ （ $1 \leqslant i \leqslant r$ ).
+
+(2) 若 $m = f$ ，则定理7.8中有 $m_{\alpha_1} = m = f$ ，故 $F[\mathcal{A}] \alpha_1$ 是 $n$ 维的。反之显然。
+
+(3) 因定理7.8的分解中 $F[\mathcal{A}] \alpha_i$ 的特征多项式 $f_i$ 与极小多项式 $m_i$ 相等，故 $\mathcal{A}$ 的特征多项式为 $f = f_1 \cdots f_s = m_1 \cdots m_i$ ，注意 $m = m_1$ ，故 $m \mid f$ 。而若不可约多项式 $p \mid f$ ，则 $p \mid m_i$ 对某 $i$ 成立 $(1 \leqslant i \leqslant s)$ ，从而 $p \mid m$ （因为 $m_i \mid m_1 = m$ ）。又由7.3节准素分解定理知 $p_i^k$ 是 $\mathcal{A}$ 在 $\ker(p_i')$ 上限制的特征多项式，即得(3).
+
+\par\noindent\textbf{定理7.9}\quad (方阵的有理标准形(rational form)，循环标准形) 对域 $F$ 上任一方阵 $A$ ，存在着 $F$ 上可逆方阵 $P$ 使得
+
+\[
+B = P ^ {- 1} A P = \operatorname{diag} (C (m _ {1}), \dots , C (m _ {r}))
+\]
+
+其中 $C(m_{i})$ 是 $m_{i} \in F[\lambda]$ 的友阵，且 $m_{i} \mid m_{i-1} (i = 2, \cdots, r)$ . $m_{1}, \cdots, m_{r}$ 由 A 唯一决定（称为 A 的不变因子）. 特别地，A 的极小多项式为 $m_{1}$ ，特征多项式为 $f(\lambda) = m_{1} \cdots m_{r}$ （方阵 B 称为 A 的有理标准形）.
+
+证明 $A$ 定义了 $F^{(n)}$ 的线性变换 $\mathcal{A}$ ： $x\mapsto Ax$ 再利用定理7.8.
+
+\par\noindent\textbf{例7.9}\quad 设 $V$ 是二维线性空间， $m$ 为其线性变换 $\mathcal{A}$ 的极小多项式。若 $\deg m = 2$ ，则 $V = F[\mathcal{A}] \alpha$ 是循环空间。若 $\deg m = 1$ ，设 $m(\lambda) = \lambda - c$ ，则 $\mathcal{A}$ 是数乘， $V = F[\mathcal{A}] \alpha_1 \oplus F[\mathcal{A}] \alpha_2$ 。 $\mathcal{A}$ 的方阵在两种情形下分别相似于
+
+\[
+\left[ \begin{array}{c c} 0 & - c _ {0} \\ 1 & - c _ {1} \end{array} \right], \qquad \left[ \begin{array}{c c} c & 0 \\ 0 & c \end{array} \right].
+\]
+
+\par\noindent\textbf{例7.10}\quad 设
+
+\[
+A = \left[ \begin{array}{r r r} 5 & - 6 & - 6 \\ - 1 & 4 & 2 \\ 3 & - 6 & - 4 \end{array} \right],
+\]
+
+A 是 $\mathcal{A}:\mathbb{R}^{(3)}\to\mathbb{R}^{(3)}$ ， $x\mapsto Ax$ 在自然基下的方阵表示。易知其特征多项式为
+
+\[
+f = (\lambda - 1) (\lambda - 2) ^ {2},
+\]
+
+易求得其特征向量为 $x_{1} = (3, - 1,3)^{\top}, x_{2} = (2,1,0)^{\top}, x_{3} = (2,0,1)^{\top}$ 故令 $T = (x_1,x_2,x_3)$ 知
+
+\[
+T ^ {- 1} A T = \left[ \begin{array}{c c c} 1 & & \\ & 2 & \\ & & 2 \end{array} \right].
+\]
+
+故 $\mathcal{A}$ 的极小多项式为 $m = (\lambda - 1)(\lambda - 2) = \lambda^2 - 3\lambda + 2$ .
+
+按定理7.8分解 $\mathbb{R}^{(3)}$ 时， $\alpha_{1}$ 的最小零化子应为 $m$ ， $F[\mathcal{A}]\alpha_{1}$ 是二维的。于是 $F[\mathcal{A}]\alpha_{2}$ 是一维的， $m_{2}|m_{1} = m$ ，故 $m_{2} = \lambda - 2$ （注意 $f = m_{1}m_{2}$ ），即 $\alpha_{2}$ 应是属于 $\lambda_{2} = 2$ 的特征向量。因此我们立刻知道 $A$ 的有理标准形为
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c c} 0 & - 2 & 0 \\ 1 & 3 & 0 \\ 0 & 0 & 2 \end{array} \right].
+\]
+
+我们来具体求出 $\alpha_{1}$ 和 $\alpha_{2}$ . 对 $\alpha_{1}$ 的要求是 $F[\mathcal{A}]\alpha_{1}$ 是二维的（即不是一维），按定理7.8证明知 $\alpha_{1}$ 不是特征向量即可. 以 $\alpha_{1} = \varepsilon_{1} = (1,0,0)^{\top}$ 试之，则 $\mathcal{A}(\alpha_{1}) = (5, - 1,3)^{\top}$ 与 $\alpha_{2}$ 线性无关，故可取 $\alpha_{1} = \varepsilon_{1}$ . 对 $\alpha_{2}$ 的要求是 $F[\mathcal{A}]\alpha_{2}$ 是一维的，且与 $F[\mathcal{A}]\alpha_{1}$ 的交为0，也就是说 $\alpha_{2}$ 是特征向量，不在 $F[\mathcal{A}]\alpha_{1}$ 中，取 $\alpha_{2} = (2,1,0)^{\top}$ 即可，故
+
+\[
+P = \left[ \begin{array}{c c c} 1 & 5 & 2 \\ 0 & - 1 & 1 \\ 0 & 3 & 0 \end{array} \right].
+\]
+
+\par\noindent\textbf{例7.11}\quad 设
+
+\[
+A = \left[ \begin{array}{c c c c} 0 & - 1 & 2 & 0 \\ 1 & 0 & - 2 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 1 & - 2 & 1 \end{array} \right],
+\]
+
+这是例7.6中的方阵， $\mathbb{R}^{(4)}$ 的线性变换 $\mathcal{A}$ ： $x\mapsto Ax$ 在自然基 $\varepsilon_{1},\varepsilon_{2},\varepsilon_{3},\varepsilon_{4}$ 下的方阵表示为 $A$ ，我们已知 $A$ 的特征多项式 $f$ 和极小多项式 $m$ 为
+
+\[
+\begin{array}{l} f = (\lambda - 1) ^ {2} (\lambda^ {2} + 1), \\ m = (\lambda - 1) (\lambda^ {2} + 1). \end{array}
+\]
+
+按定理7.8进行循环分解时， $\alpha_{1}$ 的最小零化子为 $m_{2} = m$ ，故 $F[\mathcal{A}]\alpha_{1}$ 是三维的，从而 $F[\mathcal{A}]\alpha_{2}$ 是一维的，零化子 $m_{2} = \lambda - 1$ ，即 $\alpha_{2}$ 是特征根1的特征向量。 $\alpha_{1}$ 的选取要求 $\alpha_{1}, \mathcal{A}\alpha_{1}, \mathcal{A}^{2}\alpha_{1}$ 线性无关，取 $\alpha_{1} = \varepsilon_{1}$ 即可，于是
+
+\[
+\alpha_ {1} = (1, 0, 0, 0) ^ {\top}, \mathscr {A} \alpha_ {1} = (0, 1, 0, 1) ^ {\top}, \mathscr {A} ^ {2} \alpha_ {1} = (- 1, 0, 0, 2) ^ {\top}.
+\]
+
+$\alpha_{2}$ 取为1的特征向量而非 $\alpha_{1},\mathcal{A}\alpha_{1},\mathcal{A}^{2}\alpha_{1}$ 的线性组合，取为
+
+\[
+\alpha_ {2} = (2, 0, 1, 0) ^ {\intercal},
+\]
+
+故 $\mathcal{A}$ 对于基 $\alpha_{1},\mathcal{A}\alpha_{1},\mathcal{A}^{2}\alpha_{1},\alpha_{2}$ 的方阵表示为
+
+\[
+T ^ {- 1} A T = \left[ \begin{array}{c c c c} 0 & 0 & 1 & \\ 1 & 0 & - 1 & \\ 0 & 1 & 1 & \\ \hline & & & 1 \end{array} \right],
+\]
+
+变换方阵
+
+\[
+T = \left(\alpha_ {1}, \mathscr {A} ^ {\prime} \alpha_ {1}, \mathscr {A} ^ {2} \alpha_ {1}, \alpha_ {2}\right) = \left[ \begin{array}{c c c c} 1 & 0 & - 1 & 2 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 1 & 2 & 0 \end{array} \right].
+\]
+
+对照 7.3 节所得 A 的准素分解为
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c c c} 1 & 0 & & \\ 0 & 1 & & \\ \hline & & 0 & - 1 \\ & & 1 & 0 \end{array} \right].
+\]
+
+\section{Jordan 标准形}
+
+前几节讨论的准素分解和循环分解，其精细程度依情况而异。将二者结合起来，才能得到最精细的分解。先将空间 V 对其线性变换 A 作准素分解 $V = \oplus W_{i}$ ，再将 $W_{i}$ 作循环分解 $W_{i} = \bigoplus_{j} W_{ij}$ ，则得到 $V = \bigoplus_{i,j} W_{ij}$ ，循环子空间 $W_{ij} \subseteq F[\lambda] / \langle p_{i}(\lambda)^{k_{i}} \rangle$ 。A 在 $W_{i}$ 的限制 $a_{i}$ 的极小多项式和特征多项式为不可约多项式的幂 $p_{i}(\lambda)^{k_{i}} (k_{i} \geqslant k_{a} \geqslant \cdots)$ ，本节的内容是在各 $W_{ij}$ 中适当取基（Jordan 队），使 $a_{i}$ 和 $a_{j}$ 的方阵表示（Jordan 块和 Jordan 标准形）具最简洁形式。先讨论复数域上情形。
+
+\subsection{复数域C上Jordan标准形}
+
+设 $A$ 为 $n$ 阶复方阵. 由准素分解知 $A$ 相似于
+
+\[
+P ^ {- 1} A P = \operatorname{diag} (A _ {1}, \dots , A _ {s}),
+\]
+
+其中 $A_{i}$ 的特征多项式为 $(\lambda - \lambda_{i})^{4_{i}}$ (其中 $\lambda_{i}$ 互异, $i = 1, \cdots, s$ ).
+
+再设 $A_{i}$ 的有理(循环)标准形为
+
+\[
+P _ {i} ^ {- 1} A _ {i} P _ {i} = \operatorname{diag} (A _ {i 1}, \dots , A _ {i r _ {i}}),
+\]
+
+其中 $A_{ij}$ 是 $m_{ij} = (\lambda - \lambda_i)^{k_v}$ 的友阵 $C(m_{ij})$ 。令 $B_{ij} = A_{ij} - \lambda_i I$ ，其特征多项式等于极小多项式 $\lambda^{k*}$ （故是幂零方阵），故相似于 $\lambda^{k\nu}$ 的友阵（由定理7.7或定理7.9），即
+
+\[
+B _ {i j} \cong C (\lambda^ {k _ {q}}) = \left( \begin{array}{c c c c} 0 & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & 0 \end{array} \right),\tag{7.6.1}
+\]
+
+\[
+A _ {i j} = \lambda_ {i} I + B _ {i j} \equiv \left( \begin{array}{c c c c} \lambda_ {i} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {i} \end{array} \right) = J _ {k _ {i}} (\lambda_ {i}),\tag{7.6.1'}
+\]
+
+这样的方阵称为 Jordan 块. 因此得到如下重要定理.
+
+\par\noindent\textbf{定理7.10}\quad （复方阵的Jordan标准形）对任一复方阵 $A$ ，存在复方阵 $P$ 使
+
+\[
+P ^ {- 1} A P = \mathrm{diag} (J _ {1 1}, J _ {1 2}, \dots , J _ {1 r _ {1}}, \dots , J _ {r _ {s}}) = J,\tag{7.6.2}
+\]
+
+其中 $J_{ij} = J_{k_{ij}}(\lambda_i)$ 为Jordan块.
+
+对任意域 $F$ 上的 $n$ 阶方阵 $A$ ，当 $A$ 在 $F$ 中有 $n$ 个特征根时（重根计入），此定理也成立， $P$ 为 $F$ 上的方阵。
+
+现在看 Jordan 标准形的几何意义. 设 V 是域 F 上 n 维线性空间. $\mathscr{A}$ 是 V 的线性变换, 设 $\mathscr{A}$ 在 F 中有 n 个特征根 (重根计入) (特别当 F = C 为复数域时总是这样). 设 $\mathscr{A}$ 在基 $\varepsilon_{1}, \cdots, \varepsilon_{n}$ 下的方阵表示为 A, 于是 $\mathscr{A}$ 和 A 的特征多项式为 $f(\lambda) = (\lambda - \lambda_{1})^{4_{1}} \cdots (\lambda - \lambda_{r})^{4_{r}}$ . 将 V 作准素分解: $V = W_{1} \oplus \cdots \oplus W_{r}$ , 再将 $W_{1}$ 作循环分析, 则
+
+\[
+V = \bigoplus_ {i = 1} ^ {s} W _ {i} = \bigoplus_ {i, j} W _ {i j},
+\]
+
+$\mathcal{A}$ 在 $W_{i}$ 和 $W_{j}$ 上限制为 $\mathcal{A}_i$ 和 $\mathcal{A}_{ij}$ ，特征多项式为 $(\lambda - \lambda_i)^{d_i}$ 和 $(\lambda - \lambda_i)^{k_j}$ 。任取一个固定的 $W_{ij}$ ，记 $W_{ij} = W, k_{ij} = k, \mathcal{A}_{ij} = \mathcal{A}_{w}, \mathcal{B}_{w} = \mathcal{A}_{w} - \lambda_i$ 。则 $W = F[\mathcal{A}_w]\alpha = F[\mathcal{B}_w]\alpha$ ，也是 $\mathcal{B}_w$ 的循环子空间， $\mathcal{B}_w$ 的极小多项式为 $\lambda^k$ ，是幂零变换。取 $W$ 对 $\mathcal{B}_w$ 的循环基：
+
+\[
+\alpha , \mathscr {B} _ {\pi} \alpha , \dots , \mathscr {B} _ {\nu} ^ {- 1} \alpha ,
+\]
+
+记 $\alpha=\alpha_{1}$ ，此基 $\alpha_{1},\alpha_{2},\cdots,\alpha_{k}$ ，满足：
+
+\[
+\left(\mathcal {A} - \lambda_ {i}\right) \alpha = \alpha_ {2}, \left(\mathcal {A} - \lambda_ {i}\right) ^ {2} \alpha = \alpha_ {3}, \dots , \left(\mathcal {A} - \lambda_ {i}\right) ^ {k - 1} \alpha = \alpha_ {k}, \left(\mathcal {A} - \lambda_ {i}\right) ^ {k} \alpha = 0,
+\]
+
+即
+
+\[
+\left(\mathcal {A} - \lambda_ {i}\right) \alpha_ {1} = \alpha_ {2}, \left(\mathcal {A} - \lambda_ {i}\right) \alpha_ {2} = \alpha_ {3}, \dots , \left(\mathcal {A} - \lambda_ {i}\right) \alpha_ {k - 1} = \alpha_ {k}, \left(\mathcal {A} - \lambda_ {i}\right) \alpha_ {k} = 0.
+\]
+
+亦即
+
+\[
+\mathscr {A} \alpha_ {1} = \lambda_ {i} \alpha_ {1} + \alpha_ {2}, \mathscr {A} \alpha_ {2} = \lambda_ {i} \alpha_ {2} + \alpha_ {3}, \dots , \mathscr {A} \alpha_ {k - 1} = \lambda_ {i} \alpha_ {k - 1} + \alpha_ {k}, \mathscr {A} \alpha_ {k} = \lambda_ {i} \alpha_ {k}.\tag{7.6.3}
+\]
+
+满足(7.6.3)式的向量 $\alpha_{1},\alpha_{2},\dots ,\alpha_{k}$ 称为一个“Jordan链”。这样的Jordan链构成 $W$ 的基。在此基下 $\mathcal{B}_W$ 和 $\mathcal{A}_W$ 的方阵表示如(7.6.1)和(7.6.1)'的Jordan块。
+
+当然这也可由定理7.10中方阵A的Jordan标准形看出．以 $W_{ij}=W_{11}$ 为例，由 $P^{-1}AP=J=\mathrm{diag}(J_{1},\cdots,J_{i})$ ，知 $J_{1}$ 的各列为 $(\lambda_{1},1,0,\cdots,0)^{\mathrm{T}},\cdots,(0,\cdots,\lambda_{1})^{\mathrm{T}}$ 。这应是新基 $\alpha_{1},\cdots,\alpha_{k}$ 在A作用下像的（新）坐标列，故知 $A_{1}=\lambda_{1}\alpha_{1}+\alpha_{2},\cdots,A_{k}=\lambda_{1}\alpha_{k}$ 。我们得到下面的结论。
+
+系1(复空间的Jordan分解) 设 $V$ 为 $F$ 上 $n$ 维线性空间， $\mathcal{A}$ 是 $V$ 的线性变换，若 $\mathcal{A}$ 在 $F$ 中有 $n$ 个特征根（重根计入）（例如 $F = C$ 时总如此），则 $V$ 分解为循环子空间的直和
+
+\[
+V = \boldsymbol {W} _ {1 1} \oplus \dots \oplus \boldsymbol {W} _ {\nu_ {i}},
+\]
+
+其中任意一个 $W_{0}$ (记为 $W$ ) 有如下性质: $W = F[\lambda]\alpha$ 为 $\mathcal{A}$ 的循环子空间, $\mathcal{A}_{W} = \mathcal{A}|_{W}$ 的特征多项式、极小多项式以及 $\alpha$ 的最小零化子相等, 为 $(\lambda - \lambda_{1})^{4}$ , 且 $\alpha = \alpha_{1}$ 满足(7.6.3)式, 在基 $\alpha_{1}, \cdots, \alpha_{4}$ (Jordan链)下 $\mathcal{A}_{W}$ 的方阵表示为 Jordan 块 $J_{4}(\lambda_{1})$ . 在各 $W_{0}$ 如此取基后, 合为 $V$ 的基, $\mathcal{A}$ 在此基下的方阵表示为 (Jordan 标准形)
+
+\[
+J = \operatorname{diag} (J _ {k _ {1 1}} (\lambda_ {1}), \dots , J _ {k _ {n _ {i}}} (\lambda_ {n})).
+\]
+
+方阵 Jordan 标准形的上述几何意义，还可有更直接的表述。设 A 为 F 上 n 阶方阵，在 F 中有 n 个特征根（重根计入）。 $\varphi_{A}:\quad x\mapsto Ax$ 是列向量空间 $F^{(n)}$ 的线性变换，在自然基 $\varepsilon_{1},\cdots,\varepsilon_{n}$ 下方阵表示为 $A(\varepsilon_{j}$ 为 I 的第 j 列）。若 $P^{-1}AP=J=\text{diag}(J_{1},\cdots,J_{l})$ 为其 Jordan 标准形，记 $P=(x_{1},\cdots,x_{n})$ ，则由 $P^{-1}AP=J$ 知 AP=PJ，即
+
+\[
+A \left(x _ {1}, \dots , x _ {n}\right) = \left(x _ {1}, \dots , x _ {n}\right) \left[ \begin{array}{c c c} \lambda_ {1} & & \\ 1 & \lambda_ {1} & \\ & 1 & \ddots \\ & & \ddots \end{array} \right].
+\]
+
+从而知 $Ax_{1}=\lambda_{1}x_{1}+x_{2},\quad Ax_{2}=\lambda_{1}x_{2}+x_{3},\quad \cdots,\quad Ax_{k}=\lambda_{1}x_{k},\quad \cdots$ 。这说明变换方阵 P 的列由多个 Jordan 链 $x_{1},\cdots,x_{k},\cdots$ 组成。求得足够多的 Jordan 链就得到了变换方阵 P，就可化 A 为 Jordan 标准形。寻求 Jordan 链的方法是求向量 $x_{1}$ 使 $(A-\lambda_{1}I)^{k}x_{1}=0$ ，而 $(A-\lambda_{1}I)^{k-1}\neq0$ 。
+
+举一个Jordan标准形的典型例子：
+
+\[
+J = P ^ {- 1} A P = \operatorname{diag} \left(J _ {3} \left(\lambda_ {1}\right), J _ {2} \left(\lambda_ {1}\right), J _ {2} \left(\lambda_ {2}\right)\right) \quad \left(\lambda_ {1} \neq \lambda_ {2}\right),
+\]
+
+注意特征根为 $\lambda_{1}$ 的Jordan块的个数，等于 $J - \lambda_{1}I$ （和 $A - \lambda_{1}I)$ 的零度（=2），这也是 $\lambda_{1}$ 的特征子空间 $V_{\lambda_1}$ 的维数。 $\varepsilon_3$ 和 $\varepsilon_5$ 是属于 $\lambda_{1}$ 的线性无关的特征向量， $V_{\lambda_1} = F\varepsilon_3 + F\varepsilon_5$ 而 $\lambda_{1}$ 的根子空间 $W_{\lambda_1} = F_{z_1} + F_{z_2} + F_{z_3} + F_{z_4} + F_{z_5}$ 属于 $\lambda_{1}$ 的Jordan块的最大阶数(3)恰为使 $(J - \lambda_1I)^k$ 的秩（即 $(A - \lambda_1I)^k$ 的秩）为 $n - \dim(W_{\lambda_1})$ 的最小 $k$
+
+注记 注意若令
+
+\[
+T = \left[ \begin{array}{c c c c} & & & 1 \\ & & \ddots & \\ & 1 & & \\ 1 & & & \end{array} \right],
+\]
+
+则
+
+\[
+T ^ {- 1} \left[ \begin{array}{c c c c} \lambda_ {1} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {1} \end{array} \right] T = \left[ \begin{array}{c c c c} \lambda_ {1} & 1 & & \\ & \ddots & \ddots & \\ & & \ddots & 1 \\ & & & \lambda_ {1} \end{array} \right].
+\]
+
+故定理 7.10 中的 Jordan 块 $J_{ij}$ 也可用 $J_{ij}^{T}$ 来代替，定理仍然成立。事实上，如果 J 是线性变换 A 在（有序）基 $\alpha_{1}, \cdots, \alpha_{n}$ 下的方阵表示，则 $J^{T}$ 即为 A 在（有序）基 $\alpha_{n}, \cdots, \alpha_{1}$ 下的方阵表示。
+
+\par\noindent\textbf{例7.12}\quad 设
+
+\[
+N = \left[ \begin{array}{c c c c} 0 & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & 0 \end{array} \right] _ {n \times n},
+\]
+
+注意，如果 $k < n$ ，则 $\mathbf{r}(N^k) = n - k$ ，而 $N^{*} = 0$
+
+假定 $n = 10$ ， $A = N^3$ ，我们来求方阵 $P$ 使 $P^{-1}N^{3}P = J$ 为Jordan标准形．注意 $A = N^{3}$ 的秩为 $10 - 3 = 7$ ，故 $J$ 应有3个Jordan块，特征根均为0．特征根为0的 $s$ 阶Jordan块 $J_{s}$ 满足 $\mathbf{r}(J_s^k) = s - k(k < s)$ ， $J_{s}^{\prime} = 0$ .设
+
+\[
+J = \left[ \begin{array}{c c c} J _ {s _ {1}} & & \\ & J _ {s _ {2}} & \\ & & J _ {s _ {3}} \end{array} \right],
+\]
+
+由 $(N^3)^4 = 0 = J^4$ ，知 $s_i \leqslant 4 (i = 1,2,3)$ 。由 $(N^3)^2 = N^9$ 秩为1知 $J$ 恰有一个4阶Jordan块，设 $s_1 = 4$ 。由 $(N^3)^2 = N^6$ 秩为4，知 $J$ 有 $4 - 2 = 2$ 个3阶Jordan块，即 $s_2 = s_3 = 3$ ，故
+
+\[
+J = \left[ \begin{array}{c c c} J _ {4} & & \\ & J _ {3} & \\ & & J _ {3} \end{array} \right].
+\]
+
+记 $P = (\alpha_{1}, \alpha_{2}, \cdots, \alpha_{30})$ ，由 $P^{-1} N^{3} P = J$ 即 $N^{3} P = PJ$ 知应有如下 3 个 Jordan 链：
+
+(1) $N^3\alpha_1 = \alpha_2$ ， $N^3\alpha_2 = \alpha_3$ ， $N^3\alpha_3 = \alpha_4$ ， $N^3\alpha_4 = 0$
+
+(2) $N^3\alpha_5 = \alpha_4$ ， $N^3\alpha_6 = \alpha_7$ ， $N^3\alpha_7 = 0$
+
+(3) $N^3\alpha_8 = \alpha_9$ ， $N^3\alpha_9 = \alpha_{10}$ ， $N^3\alpha_{10} = 0.$
+
+由(1)知 $(N^{3})^{4}\alpha_{1}=0,\quad(N^{3})^{3}\alpha_{1}\neq0$ 。而由(2)知 $(N^{3})^{2}\alpha_{3}\neq0$ 。再注意对自然基 $\varepsilon_{1},\cdots,\varepsilon_{10}$ 有
+
+\[
+\begin{array}{r l} N ^ {3} \varepsilon_ {1} & = \varepsilon_ {i + 3} (i = 1, \dots , 7), \\ N ^ {3} \varepsilon_ {6} & = N ^ {3} \varepsilon_ {9} = N ^ {3} \varepsilon_ {1 0} = 0, \end{array}
+\]
+
+由于 $10 - 3 \times 3 = 1, 9 - 2 \times 3 = 3, 8 - 2 \times 3 = 2$ ，故取 $\alpha_{1} = \varepsilon_{1}, \alpha_{5} = \varepsilon_{2}, \alpha_{8} = \varepsilon_{3}$ ，则得上述3个Jordan链，即
+
+\[
+P = \left(\varepsilon_ {1}, \varepsilon_ {4}, \varepsilon_ {7}, \varepsilon_ {1 0}, \varepsilon_ {2}, \varepsilon_ {3}, \varepsilon_ {5}, \varepsilon_ {6}, \varepsilon_ {9}, \varepsilon_ {1 0}\right).
+\]
+
+\par\noindent\textbf{例7.13}\quad 设 $N$ 如例7.12，对一般的 $n$ 和 $k (k < n)$ ，我们来求 $N^k$ 的Jordan标准形 $J$ 。设
+
+\[
+n = q k + r \quad (0 \leqslant r <   k),
+\]
+
+因 $N^{k}$ 的秩为 n-k，故 J 应有 k 个 Jordan 块 $J_{n_{1}}, \cdots, J_{n_{s}} (s_{1} \geqslant \cdots \geqslant s_{k})$ ，均以 0 为特征根。由 $(N^{k})^{t+1} = N^{nk+k} = 0$ 知 $s_{1} \leqslant q + 1$ 。由 $(N^{k})^{q} = N^{nk}$ 秩为 r，知道 J 有 r 个 Jordan 块的阶为 $q + 1$ 。由 $(N^{k})^{t-1} = N^{nk-k}$ 秩为 k + r，知道 J 有 $(k + r) - 2r = k - r$ 单为 q 的 Jordan 块（注意若阶为 $q + 1, q, q - 1, \cdots$ 的 Jordan 块数分别为 s, $s_{0}, s_{1}, \cdots$ ，则 $\tau(J^{f}) = s, \tau(J^{f-1}) = 2s + s_{0}, \tau(J^{f-2}) = 3s + 2s_{0} + s_{1}, \cdots$ ）。这就说明了 $N^{k}$ 相似于
+
+\[
+P ^ {- 1} N ^ {k} P = J = \mathrm{diag}   \overbrace {(J _ {q + 1} , \cdots , J _ {q + 1}} ^ {r   \text {个}}, \overbrace {J _ {q} , \cdots , J _ {q}} ^ {k - r   \text {个}})  ,
+\]
+
+其中 $J_{s}$ 为 $s$ 阶特征根为0的Jordan块．与例7.12类似可得
+
+\[
+P = \left(\varepsilon_ {1}, \varepsilon_ {k + 1}, \dots , \varepsilon_ {q k + 1}; \varepsilon_ {2}, \dots , \varepsilon_ {p k + 2}; \dots ; \varepsilon_ {r}, \dots , \varepsilon_ {q k + r}; \varepsilon_ {r + 1}, \dots ; \varepsilon_ {z}, \dots , \varepsilon_ {q k}\right).
+\]
+
+\subsection{一般域 $F$ 上的Jordan标准形}
+
+现在看一般情形. 设 $V$ 是域 $F$ 上 $n$ 维线性空间, $\mathcal{A}$ 是其线性变换. 将 $V$ 准素分解为 $V = W_{1} \oplus \cdots \oplus W_{n}$ , 再将各 $W_{i}$ 作循环分解
+
+\[
+V = \bigoplus_ {i} W _ {i} = \bigoplus_ {i, j} W _ {j}.
+\]
+
+任取一个 $W_{ij}$ ，记为 $W$ ，则 $W$ 是 $\mathcal{A}$ 的循环子空间。设 $W = F[\lambda]\alpha$ ， $\mathcal{A}_W = \mathcal{A}|_W$ 的特征多项式、极小多项式以及 $\alpha$ 的最小零化子相等，记为
+
+\[
+\begin{array}{c} f _ {\text {甲}} = m _ {\text {甲}} = m _ {*} = p (\lambda) ^ {k}, \\ p (\lambda) = \lambda^ {e} - c _ {e - 1} \lambda^ {e - 1} - \dots - c _ {0} \end{array}
+\]
+
+为 F 上不可约多项式. 按复数域上 Jordan 标准形的经验, 似乎应取 $\alpha, p\alpha, \cdots, p^{k-1}\alpha$ 为 W 的基, 但这些显然不够 (因为 $\dim(W) = ke$ ) (注意我们记 $p\alpha = p(\lambda)$ $\alpha = p(\mathcal{A})\alpha$ ), 故需再适当插入一些向量, 记
+
+\[
+\begin{array}{l} \alpha = \alpha_ {1}, \lambda \alpha = \alpha_ {2}, \lambda^ {2} \alpha = \alpha_ {3}, \dots , \lambda^ {s - 1} \alpha = \alpha_ {s}; \\ p \alpha = \alpha_ {s + 1}, \lambda p \alpha = \alpha_ {s + 2}, \lambda^ {2} p \alpha = \alpha_ {s + 3}, \dots , \lambda^ {s - 1} p \alpha = \alpha_ {2 s}; \\ p ^ {2} \alpha = \alpha_ {2 s + 1}, \lambda p ^ {2} \alpha = \alpha_ {2 s + 2}, \dots , \lambda^ {s - 1} p ^ {2} \alpha = \alpha_ {3 s}; \\ \dots\dots\\ p ^ {k - 1} \alpha = \alpha_ {(k - 1) s + 1}, \lambda p ^ {k - 1} \alpha = \alpha_ {(k - 1) s + 2}, \dots , \lambda^ {s - 1} p ^ {k - 1} \alpha = \alpha_ {k s}. \end{array} \tag {7.6}\tag{7.6.4}
+\]
+
+我们注意
+
+\[
+\begin{array}{r l} \lambda \alpha_ {s} & = \lambda^ {*} \alpha = (\lambda^ {*} - p) \alpha + p \alpha = c _ {s - 1} \lambda^ {* ^ {- 1}} \alpha + \dots + c _ {0} \alpha + p \alpha \\ & = c _ {0} \alpha_ {1} + c _ {1} \alpha_ {2} + \dots + c _ {s - 1} \alpha_ {s} + \alpha_ {s + 1}, \\ \lambda \alpha_ {3 s} & = \lambda^ {*} p \alpha = (\lambda^ {*} - p) p \alpha + p ^ {2} \alpha \\ & = c _ {0} \alpha_ {s + 1} + c _ {1} \alpha_ {s + 2} + \dots + c _ {s - 1} \alpha_ {2 s} + \alpha_ {2 s + 1}, \\ & \dots\dots\\ \lambda \alpha_ {4 s} & = \lambda^ {*} p ^ {4 - 1} \alpha = (\lambda^ {*} - p) p ^ {4 - 1} \alpha \\ & = c _ {0} \alpha_ {(k - 1) (s + 1)} + \dots + c _ {s - 1} \alpha_ {4 s}. \end{array}
+\]
+
+因此，在基 $\alpha_{1}, \alpha_{2}, \cdots, \alpha_{e}, \alpha_{e+1}, \cdots, \alpha_{2e}, \cdots, \alpha_{kn}$ （也称为 Jordan 链）下， $A_{w}$ 的方阵表示为
+
+\[
+J (p (\lambda) ^ {k}) = \left[ \begin{array}{c c c c} C (p) & & & \\ E & C (p) & & \\ & \ddots & \ddots & \\ & & E & C (p) \end{array} \right],\tag{7.6.5}
+\]
+
+其中 $C(p)$ 是 $p(\lambda)$ 的友阵， $E=\begin{bmatrix} & & & 1 \\ & & 0 & \\ & \ddots & & \\ 0 & & & \end{bmatrix}.$
+
+我们回忆， $\mathcal{A}_{\alpha}$ 作为在循环空间 $W$ 上的线性变换，在7.4节定理7.7（或7.5节定理7.8）中给出的方阵表示为 $m_{\alpha} = p(\lambda)^{\dagger}$ 的友阵 $C(p^{\dagger})$ 。现在(7.6.5)式给出的方阵表示 $J(p^{\dagger})$ 显然更精细，体现出了 $m_{\alpha} = p^{\dagger}$ 是 $p(\lambda)$ 的幂的特点。当 $p(\lambda) = \lambda - \lambda_{1}$ 时， $J(p^{\dagger})$ 化为 $J_{k}(\lambda_{1})$ ，故 $J(p^{\dagger})$ 称为“广义Jordan块”。这样我们证明了下面的定理。
+
+* 定理 7.11(一般域上(广义)Jordan 标准形) 设 V 是域 F 上 n 维线性空间，A 是 V 的线性变换，则 V 分解为循环子空间的直和
+
+\[
+V = W _ {1} \oplus \dots \oplus W _ {t},
+\]
+
+记 W 为任意一个 $W_{i}(i=1,\cdots,t)$ ，则 $A_{V}=A|_{V}$ 的极小多项式和特征多项式均形如 $p(\lambda)^{k}$ ， $p(\lambda)$ 为 F 上 e 次不可约多项式，且存在 $\alpha\in W$ 满足 (7.6.4) 式，使在基 $\alpha_{1},\cdots,\alpha_{k}$ 下， $A|_{V}$ 的方阵表示形如 (7.6.5) 式.
+
+* 系2(方阵广义 Jordan 标准形) 对域 $F$ 上任一方阵 $A$ , 存在 $F$ 上方阵 $P$ , 使
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c c} J _ {1} & & \\ & \ddots & \\ & & J _ {t} \end{array} \right],
+\]
+
+其中 $J_{i}$ 为形如(7.6.5)式的广义Jordan块，且 $J_{i}$ 由 $A$ 唯一决定（不计次序） $(1 \leqslant i \leqslant t)$ .
+
+* 系3(实数域R上Jordan标准形) 对实数域R上任意方阵A，存在着实可逆方阵P使
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c c} J _ {1} & & \\ & \ddots & \\ & & J _ {t} \end{array} \right],
+\]
+
+其中 $J_{i}$ 为形如(7.6.1)式的 Jordan 块，或为如下形式：
+
+<table><tr><td><eq>0 \textbackslash{}cdot c\_\{0\}</eq></td><td></td><td></td><td></td><td></td></tr><tr><td>1 <eq>c\_\{1\}</eq></td><td></td><td></td><td></td><td></td></tr><tr><td>/</td><td>1</td><td>0 <eq>c\_\{0\}</eq></td><td></td><td></td></tr><tr><td></td><td></td><td>1 <eq>c\_\{1\}</eq></td><td></td><td></td></tr><tr><td>/</td><td></td><td>1</td><td><eq>\textbackslash{}ddots</eq></td><td></td></tr><tr><td>/</td><td></td><td></td><td>1</td><td>0 <eq>c\_\{0\}</eq></td></tr><tr><td></td><td></td><td></td><td></td><td>1 <eq>c\_\{1\}</eq></td></tr></table>
+
+这里 $c_{1}^{2} + 4c_{0} < 0, c_{1}, c_{0} \in \mathbb{R}$ .
+
+注意实系数不可约多项式 $p(\lambda)$ 只能为1次或2次，且当 $p(\lambda) = \lambda^2 - c_1\lambda - c_0$ 时必有 $c_1^2 + 4c_0 < 0$ （因为 $p(\lambda)$ 无实根），故由系2即得系3.
+
+*例7.14 设
+
+\[
+A = \left[ \begin{array}{c c c c c c c c} 0 & 1 & 0 & - 2 & 0 & 0 & 1 & 1 \\ 1 & 0 & - 2 & 0 & 0 & 0 & 0 & - 1 \\ 0 & 1 & 0 & - 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\ \hline 0 & 1 & 0 & - 2 & 0 & - 1 & 0 & 0 \\ - 1 & 0 & 0 & 0 & 1 & 0 & 0 & 1 \\ \hline & & & & & & 1 & 0 \\ & & & & & & 1 & 1 \end{array} \right],
+\]
+
+求行列式 $|\lambda I - A| = f(\lambda)$ ，知特征多项式为 $f(\lambda) = (\lambda^2 + 1)^3 (\lambda - 1)^2$ 。 $A$ 是线性映射 $\mathcal{A}: \mathbb{R}^{(B)} \to \mathbb{R}^{(B)}$ ， $x \mapsto Ax$ 在自然基 $\varepsilon_1, \dots, \varepsilon_n$ 下的方阵。于是 $\mathbb{R}^{(B)}$ 可准素分解为
+
+\[
+\mathbb {R} ^ {(8)} = U _ {1} \oplus U _ {2},
+\]
+
+其中
+
+\[
+\begin{array}{l} U _ {1} = \ker ((\lambda^ {2} + 1) ^ {3}), \\ U _ {2} = \ker ((\lambda - 1) ^ {2}). \end{array}
+\]
+
+分别解方程组
+
+\[
+\left(A ^ {2} + I\right) ^ {3} x = 0
+\]
+
+和
+
+\[
+(A - I) ^ {2} x = 0,
+\]
+
+可得 $U_{1}$ 的基为
+
+\[
+x _ {1} = \varepsilon_ {1}, x _ {2} = \varepsilon_ {2}, x _ {3} = \varepsilon_ {3}, x _ {4} = \varepsilon_ {4}, x _ {5} = \varepsilon_ {5}, x _ {6} = \varepsilon_ {1} + \varepsilon_ {6};
+\]
+
+$U_{2}$ 的基为
+
+\[
+x _ {7} = \varepsilon_ {1} + \varepsilon_ {8}, x _ {8} = \varepsilon_ {7}.
+\]
+
+令
+
+\[
+P _ {1} = \left(x _ {1}, x _ {2}, \dots , x _ {k}\right),
+\]
+
+可知A在基 $x_{1},\cdots,x_{n}$ 下的方阵为
+
+\[
+P _ {1} ^ {- 1} A P _ {1} = \left[ \begin{array}{c c c c c c c c c c} 0 & 1 & 0 & - 2 & - 1 & 0 \\ 1 & 0 & - 2 & 0 & 0 & 1 \\ 0 & 1 & 0 & - 1 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 & 0 \\ \hline 0 & 1 & 0 & - 2 & 0 & - 1 \\ - 1 & 0 & 0 & 0 & 1 & - 1 \\ \hline \end{array} \right]
+\]
+
+(准素分解).
+
+再对 $U_{1}$ 进行循环分解．可直接验证 $\mathcal{A}|_{v_1}$ 的特征多项式为 $f_{1} = (\lambda^{2} + 1)^{3}$ 极小多项式为 $m_{1} = (\lambda^{2} + 1)^{2}$ ，故
+
+\[
+U _ {1} = F [ \mathscr {A} ] y _ {1} \oplus F [ \mathscr {A} ] y _ {2},
+\]
+
+其中 $W_{1} = F[\mathcal{A}]y_{1}$ ，维数为4， $W_{2} = F[\mathcal{A}]y_{2}$ 维数为2. $\gamma_{1}$ 和 $\gamma_{2}$ 的零化子分别为 $m_{1}$ 和 $m_{2} = \lambda^{2} + 1$
+
+取 $y_{1} = \varepsilon_{1}$ 试之（可从 $(A^{2} + I)^{2}x = 0$ 的解中选取），可得线性无关的向量组
+
+\[
+\varepsilon_ {1}, \mathcal {A} \varepsilon_ {1} = (0, 1, 0, 0, 0, - 1, 0, 0) ^ {\intercal},
+\]
+
+\[
+\mathcal {A} ^ {2} \varepsilon_ {1} = (1, 0, 1, 0, 2, 0, 0, 0) ^ {\top}, \mathcal {A} ^ {3} \varepsilon_ {1} = (0, - 1, 0, 1, 0, 1, 0, 0) ^ {\top}.
+\]
+
+故
+
+\[
+\boldsymbol {W} _ {1} = \boldsymbol {F} [ \mathcal {A} ] \boldsymbol {\varepsilon} _ {1}.
+\]
+
+在 $W_{1}$ 外取 $(A^{2} + I)\gamma = 0$ 的解
+
+\[
+\mathbf {y} _ {2} = (0, 0, 0, 0, 1, 1, 0, 0) ^ {\tau},
+\]
+
+则 $A y_{2} = (0,0,0,0, - 1,1,0,0)^{\top}, A^{2}y_{2} = -y_{2}$ 故 $W_{2} = F[A]y_{2}$ 类似可知 $W_{3} = U_{2} = F[A]y_{3}, y_{3} = e_{0}$ 在基 $y_{1}, A y_{1}, A^{2}y_{1}, A^{0}y_{1}, y_{2}, A y_{2}, y_{3}, A y_{3}$ 下，方阵 $A$ 相似于
+
+\[
+P _ {2} ^ {- 1} A P _ {2} = \left[ \begin{array}{c c c c c c c c c} 0 & 0 & 0 & - 1 & & & \\ 1 & 0 & 0 & 0 & & & \\ 0 & 1 & 0 & - 2 & & & \\ 0 & 0 & 1 & 0 & & & \\ \hline & & & & 0 & - 1 & \\ & & & & 1 & 0 & \\ \hline & & & & & & 0 & - 1 \\ & & & & & & 1 & 2 \end{array} \right]
+\]
+
+(准素分解后再循环分解)，其中
+
+\[
+\begin{array}{r l} P _ {2} & = (\gamma_ {1}, \mathcal {A}   \gamma_ {1}, \mathcal {A} ^ {3} \gamma_ {1}, \mathcal {A} ^ {9} \gamma_ {1}, \gamma_ {2}, \mathcal {A}   \gamma_ {2}, \gamma_ {3}, \mathcal {A}   \gamma_ {3}) \\ & = \left[ \begin{array}{c c c c c c c c} 1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & - 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 2 & 0 & 1 & - 1 & 0 & 0 \\ 0 & - 1 & 0 & 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \end{array} \right]. \end{array}
+\]
+
+现在我们再按(7.6.4)式取基求 $A$ 的广义Jordan标准形. 取 $\mathbb{W}_1$ 的生成元
+
+\[
+y _ {1} = \alpha_ {1}, \mathscr {A} \alpha_ {1} = \alpha_ {2}, (\mathscr {A} ^ {2} + 1) \alpha_ {1} = \alpha_ {3}, \mathscr {A} (\mathscr {A} ^ {2} + 1) \alpha_ {1} = \alpha_ {4},
+\]
+
+取 $\alpha_{5} = y_{2},\alpha_{6} = \mathcal{A}\alpha_{5}$ ；取 $\alpha_{7} = y_{3},\alpha_{8} = (\mathcal{A} - 1)y_{3}$ ，于是令
+
+\[
+P = (\alpha_ {1}, \alpha_ {2}, \alpha_ {3}, \dots , \alpha_ {6}) = \left[ \begin{array}{c c c c c c c c} 1 & 0 & 2 & 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 \\ \hline 0 & 0 & 2 & 0 & 1 & - 1 \\ 0 & - 1 & 0 & - 1 & 1 & 1 \\ \hline 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \end{array} \right],
+\]
+
+则有实Jordan形
+
+\[
+P ^ {- 1} A P = \left[ \begin{array}{c c c c c c c c c} 0 & - 1 & & & & & & & \\ 1 & 0 & & & & & & & \\ \hline 0 & 1 & 0 & - 1 & & & & & \\ 0 & 0 & 1 & 0 & & & & & \\ \hline \hline & & & & 0 & - 1 & & \\ & & & & 1 & 0 & & \\ \hline \hline & & & & & & 1 \\ \hline \hline \end{array} \right]
+\]
+
+\section{$\lambda$ -矩阵与空间分解}
+
+仍设 V 是域 F 上线性空间， $\alpha_{1},\cdots,\alpha_{n}$ 为其基，V 的线性变换 A 在此基下的方阵表示为 A，特征多项式为 $f(\lambda)=\det(\lambda I-A)$ 。方阵 $A_{\lambda}=\lambda I-A$ 称为特征方阵。
+
+我们看到，前面几节中空间 V 的循环分解，实质上是分离 $f(\lambda)$ 的不变因子 $m_{1}, \cdots, m_{r}$ 。如果不是分离 $f(\lambda)$ 而去直接分离特征方阵 $A_{\lambda}$ ，可以想象应当能更清楚地认清 V 的结构。这就引导我们去考虑所谓 $\lambda - 矩阵$ 。
+
+\par\noindent\textbf{定义7.6}\quad 元素属于多项式形式环 $F[\lambda]$ 的矩阵称为 $\lambda-$ 矩阵.
+
+注意 $\lambda$ 是不定元. 此处用 $\lambda$ 表示不定元(而不是用 $X$ ) 是历史的习惯. 环 $F[\lambda]$ 中元素(多项式形式)的运算性质与域 $F$ 中的运算性质有诸多相似之处, 唯一的区别是 $F[\lambda]$ 中逆元不一定存在, 因此一般不能作除法. 由此我们知道, $F$ 上的矩阵(称为常数矩阵或数字矩阵)运算的大部分定义和性质可推广到 $\lambda-$ 矩阵; 矩阵的加法、乘法、“数乘” (对于 $\lambda-$ 矩阵是用多项式乘)、结合律、分配律、方阵的行列式等. 最高阶非零子式的阶数仍称为矩阵的秩. 但关于方阵的逆性的性质不能简单推广, 因为这涉及元素的逆. 例如 $\lambda-$ 方阵
+
+\[
+\left[ \begin{array}{c c} \lambda & 0 \\ 0 & \lambda + 1 \end{array} \right]
+\]
+
+的行列式非零，满秩，但不可逆，即没有 $\lambda-$ 矩阵为其逆.
+
+\par\noindent\textbf{引理7.2}\quad 方阵 $A(\lambda)$ 可逆（即存在 $\lambda -$ 方阵 $B(\lambda)$ 使 $A(\lambda)B(\lambda) = B(\lambda)A(\lambda) = I$ ，此时 $B(\lambda)$ 称为 $A(\lambda)$ 的逆，记为 $B(\lambda) = A(\lambda)^{-1}$ 的充分必要条件为 $\operatorname *{det}A(\lambda)\in F^{*}$ 为非零常数.
+
+证明 若 $A(\lambda)B(\lambda) = I$ ，则 $|A(\lambda)||B(\lambda)| = 1$ ，即 $|A(\lambda)|$ 是 $F[\lambda]$ 中可逆元，故 $|A(\lambda)| \in F^*$ 。反之，若 $|A(\lambda)| \in F^*$ ，则易知， $|A(\lambda)|^{-1}A(\lambda)^*$ 为 $A(\lambda)$ 的逆（其中 $A(\lambda)^*$ 是 $A(\lambda)$ 的古典伴随方阵）。
+
+\par\noindent\textbf{定义7.7}\quad $\lambda$ -矩阵 $A(\lambda)$ 与 $B(\lambda)$ 相抵（或等价，equivalent）是指存在可逆 $\lambda$ -方阵 $P(\lambda)$ 和 $Q(\lambda)$ 使得 $B(\lambda) = P(\lambda)A(\lambda)Q(\lambda)$
+
+\par\noindent\textbf{定理7.12}\quad $F$ 上方阵 $A$ 与 $B$ 在 $F$ 上相似当且仅当 $\lambda I - A$ 与 $\lambda I - B$ 在 $F[\lambda]$ 上相抵.
+
+证明 若 $A$ 与 $B$ 在 $F$ 上相似，即存在 $F$ 上方阵 $P$ 使得
+
+\[
+B = P ^ {- 1} A P,
+\]
+
+则显然 $\lambda I - B = P^{-1}(\lambda I - A)P$ ，即 $\lambda I - B$ 与 $\lambda I - A$ 相抵．反之，设有 $F[\lambda ]$ 上可逆方阵 $P(\lambda)$ ， $Q(\lambda)$ 使
+
+\[
+\lambda I - B = Q (\lambda) ^ {- 1} (\lambda I - A) P (\lambda).\tag{7.7.1}
+\]
+
+我们设 A 为线性空间 V 的线性变换 $\alpha$ 在基 $\alpha_{1}, \alpha_{2}, \cdots, \alpha_{n}$ 下的方阵表示，则
+
+\[
+(\mathscr {A} \alpha_ {1}, \dots , \mathscr {A} \alpha_ {n}) = (\alpha_ {1}, \dots , \alpha_ {n}) A.\tag{7.7.2}
+\]
+
+对任意 $\alpha \in V$ 我们记
+
+\[
+\mathscr {A} \alpha = \lambda \alpha = \alpha \lambda ,\tag{7.7.3}
+\]
+
+则(7.7.2)式相当于
+
+\[
+\left(\alpha_ {1}, \dots , \alpha_ {n}\right) (\lambda I) = \left(\alpha_ {1}, \dots , \alpha_ {n}\right) A,\tag{7.7.4}
+\]
+
+即
+
+\[
+\left(\alpha_ {1}, \dots , \alpha_ {n}\right) (\lambda I - A) = 0,\tag{7.7.4'}
+\]
+
+\[
+\left(\alpha_ {1}, \dots , \alpha_ {n}\right) Q (\lambda) \cdot Q (\lambda) ^ {- 1} (\lambda I - A) P (\lambda) = 0.
+\]
+
+令
+
+\[
+\left(\beta_ {1}, \dots , \beta_ {n}\right) = \left(\alpha_ {1}, \dots , \alpha_ {n}\right) Q (\lambda),\tag{7.7.5}
+\]
+
+则得
+
+\[
+\left(\beta_ {1}, \dots , \beta_ {n}\right) (\lambda I - B) = 0,\tag{7.7.6}
+\]
+
+即
+
+\[
+\mathscr {A} \left(\beta_ {1}, \dots , \beta_ {n}\right) = \left(\beta_ {1}, \dots , \beta_ {n}\right) B.\tag{7.7.7}
+\]
+
+我们将在下面证明，由(7.7.5)式定义的 $\beta_{1},\cdots,\beta_{n}$ 是线性无关的，构成V的另一基，故由(7.7.7)式即知A对此基的方阵表示为B，从而A与B相似.
+
+注意 $\lambda$ -矩阵可以写为“以矩阵为系数的 $\lambda$ 的多项式”。例如
+
+\[
+\left[ \begin{array}{c c} \lambda^ {3} + 1 & 3 \lambda + 2 \\ 7 \lambda & 2 \lambda^ {3} + 5 \lambda^ {2} \end{array} \right] = \left[ \begin{array}{c c} 1 & 0 \\ 0 & 2 \end{array} \right] \lambda^ {3} + \left[ \begin{array}{c c} 0 & 0 \\ 0 & 5 \end{array} \right] \lambda^ {2} + \left[ \begin{array}{c c} 0 & 3 \\ 7 & 0 \end{array} \right] \lambda + \left[ \begin{array}{c c} 1 & 2 \\ 0 & 0 \end{array} \right].
+\]
+
+故可设
+
+\[
+S (\lambda) = Q (\lambda) ^ {- 1} = S _ {k} \lambda^ {k} + \dots + S _ {1} \lambda + S _ {0} = \lambda^ {k} S _ {k} + \dots + \lambda S _ {1} + S _ {0}.
+\]
+
+可记
+
+\[
+S (B) _ {R} = S _ {k} B ^ {k} + \dots + S _ {1} B + S _ {0}, \quad S (B) _ {L} = B ^ {k} S _ {k} + \dots + B S _ {1} + S _ {0}
+\]
+
+分别称为 $S(\lambda)$ 在 $B$ 的右、左取值．二者一般不等．于是由(7.7.5)知
+
+\[
+\begin{array}{r l} (\alpha_ {1}, \dots , \alpha_ {n}) & = (\beta_ {1}, \dots , \beta_ {n}) S (\lambda) = (\beta_ {1}, \dots , \beta_ {n}) \sum_ {i = 0} ^ {k} S _ {i} \lambda^ {i} \\ & = \sum_ {i} (\beta_ {1}, \dots , \beta_ {n}) \lambda^ {i} S _ {i} = \sum_ {i} (\beta_ {1}, \dots , \beta_ {n}) B ^ {i} S _ {i} \\ & = (\beta_ {1}, \dots , \beta_ {n}) \sum_ {i = 0} ^ {k} B ^ {i} S _ {i} = (\beta_ {1}, \dots , \beta_ {n}) S, \end{array}
+\]
+
+其中 $S = S(B)_{\text{L}}$ 是域 F 上方阵。此式说明 $\beta_{1}, \cdots, \beta_{n}$ 可线性表出 $\alpha_{1}, \cdots, \alpha_{n}$ ，故 $\beta_{1}, \cdots, \beta_{n}$ 线性无关，是 V 的新基，于是定理得证，A 与 B 相似（此证明由赵佳做助教时给出）。
+
+上述证明还说明“ $S=S(B)_{L}$ 是 $\beta_{1},\cdots,\beta_{n}$ 到 $\alpha_{1},\cdots,\alpha_{n}$ 的过渡方阵”，故得到 $A = S^{-1}BS$ 。同理，由 $\lambda I - A = Q(\lambda)(\lambda I - B)P(\lambda)^{-1}$ ，可得 $B = Q^{-1}AQ$ ， $Q = Q(A)_L$ ；由 $\lambda I - B^{\mathrm{T}} = P(\lambda)^{\mathrm{T}}(\lambda I - A^{\mathrm{T}})(Q(\lambda)^{-1})^{\mathrm{T}}$ ，可得 $B = P^{-1}AP$ ， $P = P(B)_R$ 。
+
+\par\noindent\textbf{定理7.12}\quad 充分性的另一证法：对(7.7.1)式，求其在 $\lambda = B$ 的右取值，有
+
+\[
+Q (\lambda) (\lambda I - B) = (\lambda I - A) P (\lambda) = P (\lambda) \lambda - A P (\lambda),
+\]
+
+\[
+\begin{array}{c} 0 = Q (B) (B - B) = P (B) B - A P (B), \\ P (B) B = A P (B). \end{array}
+\]
+
+故只需再证 $P = P(B)$ 可逆. 记 $P(\lambda)^{-1} = R(\lambda) = \sum_{i} R_{i}\lambda^{i}$ , 则
+
+\[
+\begin{array}{l} I = R (\lambda) P (\lambda) = \sum_ {i} R _ {i} \lambda^ {i} P (\lambda) = \sum_ {i} R _ {i} P (\lambda) \lambda^ {i}, \\ I = \sum_ {i} R _ {i} P (B) B ^ {i} = \sum_ {i} R _ {i} A ^ {i} P (B) = R (A) P (B), \end{array}
+\]
+
+后式第2等号用到 $P(B)B = AP(B)$ ， $P(B)B^{i} = A^{i}P(B)$ .这说明 $P = P(B)$ 可逆， $P(B)^{-1} = R(A)$ ， $B = P^{-1}AP$
+
+当然由(7.7.1)式也有
+
+\[
+\lambda Q (\lambda) - Q (\lambda) B = (\lambda I - A) P (\lambda),\tag{7.7.8}
+\]
+
+故与上述同样推理可知应有
+
+\[
+A Q (A) _ {L} = Q (A) _ {L} B,\tag{7.7.9}
+\]
+
+可知 $Q = Q(A)_{\mathrm{L}}$ 可逆，且 $Q^{-1}AQ = B$
+
+\[
+Q ^ {- 1} = Q (A) _ {L} ^ {- 1} = Q (B) _ {L} ^ {- 1}.\tag{7.7.10}
+\]
+
+\section{$\lambda$ -矩阵的相抵与Smith标准形}
+
+设 $A(\lambda) = (a_{ij}(\lambda))$ 为 $m \times n$ 阶 $\lambda-$ 矩阵，即 $a_{ij} \in F[\lambda]$ 为不定元 $\lambda$ 的多项式形式。以下三种变换称为对 $A(\lambda)$ 的“初等行变换”：
+
+(1) 交换矩阵的两行；
+
+(2) 把矩阵的某行乘一非零常数 $c \in F^{*}$ ;
+
+(3) 把矩阵的一行乘一多项式 $g(\lambda)$ 再加到另一行上去.
+
+这三种变换都有逆变换，且逆为同一种变换。易知这三种初等行变换分别相当于在矩阵左边乘以下可逆方阵（称为 $F[\lambda]$ 上的初等方阵或初等 $\lambda-$ 方阵）：
+
+\[
+P _ {i j}, \quad P _ {i} (c), \quad P _ {i j} (g (\lambda)) = \left[ \begin{array}{c c c c c c c c} 1 & & & & & & \\ & \ddots & & & & & \\ & & 1 & & g (\lambda) & & \\ & & & \ddots & & \\ & & & & 1 & & \\ & & & & & \ddots & \\ & & & & & & 1 \end{array} \right],
+\]
+
+其中 $P_{ij}$ 和 $P_{i}(c)$ 如4.3节， $c \in F^{*}$ ， $g(\lambda) \in F[\lambda]$ 为多项式.
+
+类似可以定义列的初等变换，分别相当于在矩阵右边乘以上三种初等方阵.
+
+\par\noindent\textbf{定理7.13}\quad (λ-矩阵相抵标准形) 设 $A(\lambda)$ 为 $\lambda-$ 矩阵，则存在可逆 $\lambda-$ 方阵 $P(\lambda)$ 和 $Q(\lambda)$ ，使得
+
+\[
+B (\lambda) = P (\lambda) A (\lambda) Q (\lambda) = \left[ \begin{array}{c c c c} d _ {1} (\lambda) & & & \\ & \ddots & & \\ & & d _ {r} (\lambda) & \\ & & & 0 \end{array} \right],
+\]
+
+其中 $d_{i}(\lambda) \mid d_{i+1}(\lambda)$ ， $d_{i}(\lambda)$ 为多项式 $(i=1,\cdots,r-1)$ ，右下角的 0 为零矩阵。 $(d_{1}(\lambda),\cdots,d_{r}(\lambda)$ 称为 $A(\lambda)$ 的不变因子组， $B(\lambda)$ 也称为 $A(\lambda)$ 的 smith 标准形。
+
+注记1 若 $A(\lambda) = \lambda I - A$ 为特征方阵，则总有 $r = n$ ，这是因为 $\operatorname{det}(\lambda I - A) = f(\lambda) \neq 0$ 。一般情形下 $r$ 等于 $A(\lambda)$ 的秩，即非零子式的最高阶数。
+
+证明 我们只需证明经有限次初等行或列的变换可化 $A(\lambda)$ 为定理中的形式. 不妨设 $A(\lambda) = (a_{ij}) \neq 0, a_{ij} \in F[\lambda]$ . 经第一种初等变换（即交换两行或两列），我们可使矩阵的最低次非零元素总位于 $(1,1)$ 位，仍以 $(a_{ij})$ 记此矩阵.
+
+(1) 若第一行或第一列中有元素不是 $a_{11}$ 的倍，则可经初等变换降低 (1,1) 位上元素的次数。事实上，若 $a_{1j}$ 不是 $a_{11}$ 的倍，则有 $F[\lambda]$ 中带余除法
+
+\[
+a _ {1 j} = a _ {1 1} q + r, \quad 0 \neq r \in F [ \lambda ], \quad \deg r <   \deg a _ {1 1},
+\]
+
+把第1列的-q倍加到第j列，再交换第1，j列，于是r为(1,1)位元素，次数降低了．类似地，若 $a_{i1}$ 不是 $a_{i1}$ 的倍，经行变换可降低(1,1)位元素的次数.
+
+由于(1,1)位上元素次数不可能无限降下去，故经有限次变换后，第1行和第1列中元素均为(1,1)位元素的倍．再把第1行(列)的适当倍加到各行(列)上去，则 $A(\lambda)$ 化为
+
+\[
+\left[ \begin{array}{c c} b _ {1 1} (\lambda) & 0 \\ 0 & A _ {1} (\lambda) \end{array} \right],
+\]
+
+(2) 对 $A_{1}(\lambda)$ 同样变换，可逐渐把 $A(\lambda)$ 变换为
+
+\[
+\left[ \begin{array}{c c c c} b _ {1} (\lambda) & & & \\ & \ddots & & \\ & & b _ {r} (\lambda) & \\ & & & 0 \end{array} \right],\tag{7.8.1}
+\]
+
+且可设 $b_{1}(\lambda)$ 的次数是 $b_{i}(\lambda)$ 中最小者 $(i=1,\cdots,r)$ .
+
+(3) 现若 $b_{1} \nmid b_{i} (2 \leqslant i \leqslant r)$ ，则可经初等变换，化此矩阵仍为(7.8.1)式中的形式，但降低非零元最低次数；事实上把第 $i$ 行加到第 1 行则得
+
+\[
+\left[ \begin{array}{c c c c c c} b _ {i} (\lambda) & \dots & b _ {i} (\lambda) & & & \\ & \ddots & \vdots & & \\ & & b _ {i} (\lambda) & & \\ & & & \ddots & \\ & & & & b _ {r} (\lambda) \\ & & & & 0 \end{array} \right],
+\]
+
+因 $b_{1}(\lambda) \nmid b_{i}(\lambda)$ ，故重复步骤(1)可降低(1,1)位元素的次数，再按步骤(2)可化此矩阵为
+
+\[
+\left[ \begin{array}{c c c c} b _ {1} ^ {\prime} (\lambda) & & & \\ & \ddots & & \\ & & b _ {r} ^ {\prime} (\lambda) & \\ & & & 0 \end{array} \right],
+\]
+
+而 $b_{1}^{\prime}(\lambda)$ 次数低于 $b_{1}(\lambda)$ 次数。因为次数不能无限降低，故经有限次变换可得这种形式矩阵，且 $b_{1}^{\prime} \mid b_{i}^{\prime} (i = 2, \cdots, r)$ 。同样讨论 $b_{2}^{\prime}, \cdots, b_{r}^{\prime}$ ，即得定理中矩阵 $B(\lambda)$ 。
+
+注记 2 定理 7.13 不仅适用于 $\lambda$ -矩阵，即环 $F[\lambda]$ 上矩阵，而且适用于任何欧几里得整环 R（即有带余除法的整环）上的矩阵，例如整数系数矩阵。证明完全相同，但应注意，对 R 上矩阵的第二种种等行变换是：把矩阵的某行乘 R 中的单位（即可逆元）c。进一步，定理 7.13 还适用于主理想整环 R 上的矩阵（参见附录 IV.3），主要用到：主理想整环 R 中有 Bézout 等式成立。注意
+
+$R$ 上方阵 $P$ 可逆是指 $PX = XP$ 对 $R$ 上某方阵 $X$ 成立，这相当于 $\operatorname{det} P$ 为 $R$ 中的可逆元.
+
+现证定理7.13对于主理想整环 $R$ 上的矩阵 $A$ 同样适用，即存在 $R$ 上可逆方阵 $P$ 和 $Q$ 使
+
+\[
+B = P A Q = \left[ \begin{array}{c c c c} d _ {i} & & & \\ & \ddots & & \\ & & d _ {s} & \\ & & & 0 \end{array} \right] (d _ {i} \mid d _ {i + 1}, d _ {i} \in R).
+\]
+
+为了证明，我们把 $a = p_1 \cdots p_w \in R$ 的不可约因子个数 $w$ 称为 $a$ 的次数 $\deg a$ 。于是，若 $a_{11} \nmid a_{1j}$ ，则 $a_{11}$ 与 $a_{1j}$ 的最大公因子可表为 $d = sa_{11} + ta_{ij} (s, t \in R$ ，即 $d$ 是理想 $(a_{11}, a_{1j})$ 的生成元）。令
+
+\[
+T = \left[ \begin{array}{c c c c c c c c} s & & & & - a _ {1 i} / d & & \\ & 1 & & & & & \\ & & \ddots & & & & \\ & & & 1 & & & \\ t & & & & a _ {1 i} / d & & \\ & & & & & 1 & \\ & & & & & \ddots & \\ & & & & & & 1 \end{array} \right],
+\]
+
+则 $\det T=1$ ，且 AT 的第 1 行为 $(d,*,\cdots,*,0,*,\cdots,*)$ ，而 $\deg d<\deg a_{11}$ 。证明的其余部分与定理 7.13 的证明完全一样。
+
+系1 设 $A(\lambda)$ 为 $\lambda-$ 矩阵，则存在初等 $\lambda-$ 方阵 $P_{1}(\lambda),\cdots,P_{s}(\lambda),Q_{1}(\lambda),\cdots,Q_{s}(\lambda)$ ，使
+
+\[
+P _ {s} (\lambda) \dots P _ {1} (\lambda) A (\lambda) Q _ {1} (\lambda) \dots Q _ {t} (\lambda) = \left[ \begin{array}{c c c c} d _ {1} (\lambda) & & & \\ & \ddots & & \\ & & d _ {t} (\lambda) & \\ & & & 0 \end{array} \right],
+\]
+
+$d_{i}(\lambda)\mid d_{i+1}(\lambda)(i=1,\cdots,r-1)$ ， $d_{1}(\lambda),\cdots,d_{r}(\lambda)$ 为多项式.
+
+当 $A(\lambda)$ 可逆时， $\det A(\lambda) \in F^{*}$ ，因初等方阵的行列式也为非0常数，故此时由上式两边取行列式可知右面的方阵行列式应为非0常数，故有下面的结论.
+
+系2 $\lambda$ -方阵 $A(\lambda)$ 可逆当且仅当 $A(\lambda)$ 为初等 $\lambda$ -方阵之积.
+
+我们将证明 $d_{1}(\lambda), \cdots, d_{r}(\lambda)$ 只依赖于 $A(\lambda)$ （即是相抵变换的不变量），
+
+因而被称为 $A(\lambda)$ 的不变因子(invariant factors).
+
+\par\noindent\textbf{定义7.8}\quad $\lambda$ -矩阵 $A(\lambda)$ 的所有 k 阶非零子行列式的首一最大公因子 $D_{k}$ 称为 $A(\lambda)$ 的 k 阶行列式因子. $D_{1}, \cdots, D_{r}$ 称为其行列式因子组.
+
+\par\noindent\textbf{引理7.3}\quad 初等变换不改变 $\lambda-$ 矩阵的各阶行列式因子.
+
+证明 显然第一种行的初等变换不改变 Δ $_{1}$ 行列式因子。注意行列式因子 D $_{1}$ 为首一项多项，故第二种行的初等变换也不改变 Δ $_{1}$ 。现在设想经一次第三种初等变换把 A(λ) 变换为 B(λ)，则 B(λ) 的 k 阶子式 Δ $_{1}$ (B) 是 A(λ) 的 k 阶子式的线性组合，故 A(λ) 的各 k 阶子式的最大公因子，可整除 Δ $_{1}$ (B)，从而可整除 D(λ)，即 B(λ) 的各 k 阶子式的最大公因子。由于初等变换是可逆的，同理可知 D $_{1}$ (B) D $_{1}$ ，故 D $_{1}$ (B) 的D $_{1}$ 谓言之，说把 A(λ) 的第 i 行的 g $_{1}$ 值加到第 i 行去，从而得到 B(λ)。考虑 A(λ) 与 B(λ) 的位置相同应的一个 k 阶子行列式 Δ $_{1}$ (B) 和 Δ $_{1}$ (B)，注意 A(λ) 与 B(λ) 另第 j 行不同，故若 Δ $_{1}$ (B) 不含 B(λ) 的第 i 行则 Δ $_{1}$ (A) = Δ $_{1}$ (B)；若 Δ $_{1}$ (B) 含第 i 行，则由行列式对其行的多线性知 Δ $_{1}$ (B) = Δ $_{1}$ (A) + Δ $_{1}$ (A) $g$ (λ)，其中 Δ(λ) 是将 A(λ) 的第 j 行换为第 i 行而得。因 D $_{1}$ 是的各 k 阶子行列式的最大公因子，故 D $_{1}$ |Δ $_{1}$ (A), D $_{1}$ |Δ $_{1}$ , 故 D $_{1}$ |Δ $_{1}$ (B)，从而 D $_{1}$ |D $_{1}$ . 对子列的初等变换同理呢。
+
+在定理7.13中， $B(\lambda)$ 的行列式因子显然为
+
+\[
+D _ {1} = d _ {1} (\lambda), D _ {2} = d _ {1} (\lambda) d _ {2} (\lambda), \dots , D _ {r} = d _ {1} (\lambda) \dots d _ {r} (\lambda).
+\]
+
+由引理7.3知道，这也是 $A(\lambda)$ 的行列式因子。因而 $A(\lambda)$ 的行列式因子决定着其相抵标准形中的不变因子，即
+
+\[
+d _ {1} (\lambda) = D _ {1}, d _ {2} (\lambda) = D _ {2} / D _ {1}, \dots , d _ {r} (\lambda) = D _ {r} / D _ {r - 1}.
+\]
+
+因此我们知道，初等变换也不改变 $A(\lambda)$ 的不变因子，定理7.13中Smith标准形是唯一的，于是有下面的定理.
+
+\par\noindent\textbf{定理7.14}\quad 同尺寸的 $\lambda$-矩阵 $A(\lambda),B(\lambda)$ 相抵当且仅当二者行列式因子组相同，等价地，不变因子组相同。
+
+\par\noindent\textbf{例7.15}\quad 设 s 阶方阵(Jordan 块)
+
+\[
+J_s(c)=\begin{bmatrix}c&&&\\1&\ddots&&\\&\ddots&\ddots&\\&&1&c\end{bmatrix}\quad(c\in F),
+\]
+
+则因 $\lambda I - J_{s}(c)$ 的左下角 s-1 阶子式为 1，故其行列式因子组为
+
+\[
+1, 1, \dots , 1, (\lambda - c) ^ {\prime},
+\]
+
+从而不变因子组为1，1，…，1， $(\lambda-c)^{s}$
+
+\par\noindent\textbf{例7.16}\quad 设 e 阶方阵(友阵)
+
+\[
+C (g) = \left[ \begin{array}{c c c c} 0 & & & c _ {0} \\ 1 & \ddots & & \vdots \\ & \ddots & 0 & c _ {e - 2} \\ & & 1 & c _ {e - 1} \end{array} \right]
+\]
+
+为域 F 上多项式 $g(\lambda) = \lambda^{e} - c_{e-1} \lambda^{e-1} - \cdots - c_{0}$ 的友阵，则 $\lambda I - C(g)$ 的行列式因子组为
+
+\[
+1, 1, \dots , 1, g (\lambda),
+\]
+
+从而不变因子组为 $1,1,\cdots,1,g(\lambda)$ .
+
+\par\noindent\textbf{例7.17}\quad 设 se 阶方阵(广义 Jordan 块)
+
+\[
+J (p (\lambda) ^ {\prime}) = \left[ \begin{array}{c c c c} C (p (\lambda)) & & & \\ E & \ddots & & \\ & \ddots & \ddots & \\ & & . E & C (p (\lambda)) \end{array} \right],
+\]
+
+其中 $C(p(\lambda))$ 为域 F 上不可约多项式 $p(\lambda)=\lambda^{*}-c_{e-1}\lambda^{e-1}-\cdots-c_{0}$ 的友阵，E 为 e 阶方阵
+
+\[
+E = \left[ \begin{array}{c c c c} & & & 1 \\ & & 0 \\ & \ddots & \\ 0 & & \end{array} \right].
+\]
+
+则 $\lambda I - J(p(\lambda)^{\prime})$ 的行列式因子为 $1, \cdots, 1, p(\lambda)^{\prime}$ (注意其左下角 se-1 阶子式为 1)，故不变因子为 $1, 1, \cdots, 1, p(\lambda)^{\prime}$ .
+
+以上三种方阵(两种Jordan块、友阵)很重要，它们的不变因子组均形如1, $1,\cdots,1,g(\lambda)$ . 这反映了它们的某种“不可分解性”. 反过来看，如果 $A\Gamma-A$ 的不变因子组为 $1,1,\cdots,1,g(\lambda)$ (其中 $g(\lambda)$ 为 $(\lambda-c)^{s}$ 或 $p(\lambda)^{s}$ )，则方阵 A 必相似于上述三种方阵(两种Jordan块、友阵). 这是因为方阵的相似由其特征方阵的相抵决定，从而由不变因子组决定(定理7.12, 定理7.14).
+
+注意 $\lambda I - A$ 的不变因子都是特征多项式 $f(\lambda)$ 的因子（因 $\lambda I - A$ 满秩，故有 $n$ 个非零不变因子），即
+
+\[
+\det (\lambda I - A) = f (\lambda) = d _ {1} (\lambda) \dots d _ {n} (\lambda).
+\]
+
+下例说明，方阵 $A$ 的有理(循环)标准形与 $\lambda I - A$ 的相抵(Smith)标准形本
+
+质是一致的(也可由不变因子组的唯一性得到).
+
+\par\noindent\textbf{例7.18}\quad 设方阵 A 的有理标准形为 $P^{-1}AP = \text{diag}(C(m_1), \cdots, C(m_r))$ ，其中 $m_r \mid m_{r-1}, \cdots, m_2 \mid m_1$ （如定理 7.9），则 $\lambda I - A$ 的不变因子为 $d_1 = m_r, \cdots, d_r = m_1$ 。这是因为
+
+\[
+\begin{array}{r l} \lambda I - P ^ {- 1} A P & = \mathrm{diag} (\lambda I - C (m _ {1}), \dots , \lambda I - C (m _ {r})) \\ & \sim \mathrm{diag} (1, \dots , 1, m _ {1}, \dots , 1, \dots , 1, m _ {r}) \\ & \sim \mathrm{diag} (1, \dots , 1, m _ {r}, \dots , m _ {1}). \end{array}
+\]
+
+其中符号 \textasciitilde{} 表示 $\lambda$ - 矩阵的相抵.
+
+\par\noindent\textbf{例7.19}\quad 设方阵
+
+\[
+A = \left[ \begin{array}{c c c c} 0 & - 1 & 2 & 0 \\ 1 & 0 & - 2 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 1 & - 2 & 1 \end{array} \right],
+\]
+
+则对 $\lambda I-A$ 可如下经初等变换求得相抵标准形：
+
+\[
+\lambda I - A \rightarrow \left[\begin{array}{c c c c}1&\lambda&- 2&0\\\lambda&- 1&2&0\\0&0&\lambda - 1&0\\- 1&- 1&2&\lambda - 1\end{array}\right]\rightarrow \left[\begin{array}{c c c c}1&0&0&0\\\lambda&- \lambda^ {2} - 1&2 \lambda + 2&0\\0&0&\lambda - 1&0\\- 1&\lambda - 1&0&\lambda - 1\end{array}\right]
+\]
+
+\[
+\rightarrow \left[\begin{array}{c c c c}1&0&0&0\\0&- \lambda^ {2} - 1&2 \lambda + 2&0\\0&0&\lambda - 1&0\\0&\lambda - 1&0&\lambda - 1\end{array}\right]\rightarrow \left[\begin{array}{c c c c}1&0&0&0\\0&\lambda - 1&0&\lambda - 1\\0&0&\lambda - 1&0\\0&0&2 \lambda + 2&- \lambda^ {2} - 1\end{array}\right]
+\]
+
+\[
+\rightarrow \left[\begin{array}{c c c c}1&0&0&0\\0&\lambda - 1&0&0\\0&0&\lambda - 1&0\\0&0&2 \lambda + 2&- \lambda^ {2} - 1\end{array}\right]\rightarrow \left[\begin{array}{c c c c}1&&&\\&\lambda - 1&0&0\\&&\lambda - 1&0\\&&4&- \lambda^ {2} - 1\end{array}\right]
+\]
+
+\[
+\rightarrow \left[\begin{array}{c c c c}1&&&\\&\lambda - 1&&\\&&4&- \lambda^ {2} - 1\\&&\lambda - 1&0\end{array}\right]\rightarrow \left[\begin{array}{c c c c}1&&&\\&\lambda - 1&&\\&&4&- \lambda^ {2} - 1\\&&0&\frac {1}{4} (\lambda - 1) (\lambda^ {2} + 1)\end{array}\right]
+\]
+
+\[
+\rightarrow \left[\begin{array}{c c c c}1&&&\\&\lambda - 1&&\\&&4&\\&&&(\lambda - 1) (\lambda^ {2} + 1)\end{array}\right]\rightarrow \left[\begin{array}{c c c c}1&&&\\&1&&\\&&\lambda - 1&\\&&&(\lambda - 1) (\lambda^ {2} + 1)\end{array}\right],
+\]
+
+故 $\lambda I - A$ 的不变因子为1，1， $\lambda - 1$ ， $(\lambda - 1)(\lambda^2 + 1)$ .
+
+\section{三种因子与方阵相似标准形}
+
+我们已经看到域 $F$ 上 $\lambda -$ 矩阵 $A(\lambda)$ 的不变因子和行列式因子互相决定，且都是相抵变换的全系不变量。注意这两种因子都由 $A(\lambda)$ 的系数经加、减、乘（或整除）运算得到。
+
+\par\noindent\textbf{定义7.9}\quad 设域 F 上 $\lambda-$ 矩阵 $A(\lambda)$ 的不等于 1 的不变因子为 $d_{i}(\lambda),\cdots,d_{r}(\lambda)(d_{i}(\lambda)\mid d_{i+1}(\lambda),i=1,\cdots,r-1)$ . 并设在 F 上因子分解为
+
+\[
+\begin{array}{c} d _ {1} (\lambda) = p _ {1} (\lambda) ^ {k _ {1 1}} p _ {2} (\lambda) ^ {k _ {1 2}} \dots p _ {n _ {1}} (\lambda) ^ {k _ {1 n _ {1}}} \\ \dots \dots \\ d _ {r} (\lambda) = p _ {1} (\lambda) ^ {k _ {r 1}} p _ {2} (\lambda) ^ {k _ {r 2}} \dots p _ {n _ {r}} (\lambda) ^ {k _ {n r}}, \end{array}
+\]
+
+其中 $p_{j}(\lambda)$ 为 F 上互异首一不可约多项式， $k_{ij}$ 为正整数且 $k_{ij} \leqslant k_{(i+1)j} (i=1,\cdots,r; j=1,\cdots,s_{i})$ 。则全体不可约因子幂
+
+\[
+p _ {j} (\lambda) ^ {k _ {v}} \quad (i = 1, \dots , r; \quad j = 1, \dots , s _ {i})
+\]
+
+称为 $A(\lambda)$ 的在 $F$ 上的初等因子组（elementary factors）（注意相同者均重复计入，1不计入）。简言之，初等因子组就是不变因子的准素因子全体。
+
+\par\noindent\textbf{引理7.4}\quad 若已知 $A(\lambda)$ 的秩 $r$ ，则 $A(\lambda)$ 的不变因子组与其初等因子组互相决定.
+
+证明 如果已知 $A(\lambda)$ 的初等因子组，则由 $d_{i}(\lambda) \mid d_{i+1}(\lambda)$ ，我们很容易定出 $d_{r}(\lambda)$ ，即为不同 $p_{j}(\lambda)$ 的最高次幂相乘而得。顺次可定出 $d_{r-1}(\lambda), \cdots, d_{1}(\lambda)$ 。反之显然。
+
+\par\noindent\textbf{例7.20}\quad $A(\lambda)=\mathrm{diag}(1,1,\lambda,\lambda^{2}(\lambda^{2}+1)^{2},\lambda^{2}(\lambda^{2}+1)^{2}(\lambda^{3}+\lambda-1)^{3},0,0)$ 的秩为 r=5，不变因子为 $d_{1}=1,\quad d_{2}=1,\quad d_{3}=\lambda,\quad d_{4}=\lambda^{2}(\lambda^{2}+1)^{2},\quad d_{5}=\lambda^{2}(\lambda^{2}+1)^{2}(\lambda^{3}+\lambda-1)^{3}$ . 于是在 Q 上初等因子组为
+
+\[
+\lambda , \lambda^ {2}, \lambda^ {2}; (\lambda^ {2} + 1) ^ {2}, (\lambda^ {2} + 1) ^ {2}, (\lambda^ {3} + \lambda - 1) ^ {3}.
+\]
+
+反之由于秩 $r = 5$ ，我们容易由初等因子组依次定出： $d_{3} = \lambda^{2}(\lambda^{2} + 1)^{2}(\lambda^{3} + \lambda -1)^{3}, d_{4} = \lambda^{2}(\lambda^{2} + 1)^{2}, d_{3} = \lambda, d_{2} = 1, d_{1} = 1.$
+
+初等因子便于计算，以下性质是不变因子所不具备的.
+
+\par\noindent\textbf{引理7.5}\quad 设 $A(\lambda) = \left[ \begin{array}{cc}A_{1}(\lambda) & 0\\ 0 & A_{2}(\lambda) \end{array} \right]$ ，其中 $A_{1}(\lambda)$ 和 $A_{2}(\lambda)$ 为任意 $\lambda-$ 矩阵，则 $A(\lambda)$ 的初等因子组为 $A_{1}(\lambda)$ 和 $A_{2}(\lambda)$ 的初等因子组的合并（重因子计入）.
+
+证明 先把 $A_{1}(\lambda)$ 和 $A_{2}(\lambda)$ 化为相抵标准形，则
+
+\[
+\begin{array}{r l} A (\lambda) & = \mathrm{diag} (A _ {1} (\lambda), A _ {2} (\lambda)) \\ & \sim \mathrm{diag} (d _ {1}, d _ {2}, \dots , d _ {1} ^ {\prime}, d _ {2} ^ {\prime}, \dots). \\ & \sim \mathrm{diag} (g _ {1}, \dots , g _ {t}, 0, \dots , 0). \end{array}
+\]
+
+即知只需证明矩阵
+
+\[
+A (\lambda) = \left[ \begin{array}{c c c c c c} g _ {1} (\lambda) & & & & & \\ & \ddots & & & & \\ & & g _ {s} (\lambda) & & & \\ & & & 0 & & \\ & & & & \ddots & \\ & & & & & 0 \end{array} \right]
+\]
+
+的初等因子组是多项式 $g_{1}(\lambda),\dots ,g_{t}(\lambda)$ 的初等因子(准素因子)组的合并（注意若多项式 $g(\lambda)$ 在 $F[\lambda ]$ 中的因子分解为 $g(\lambda) = p_1(\lambda)^{n}\dots p_s(\lambda)^{s}$ ，则 $g(\lambda)$ 在 $F$ 上的初等因子组（作为 $1\times 1$ 方阵为 $p_1(\lambda)^{n},\dots ,p_s(\lambda)^{s}$ ）。我们设在 $F[\lambda ]$ 中有不可约因子分解
+
+\[
+\begin{array}{c} g _ {1} (\lambda) = p _ {1} (\lambda) ^ {* 1 1} p _ {2} (\lambda) ^ {* 1 2} \dots p _ {s} (\lambda) ^ {* 1 s}, \\ \dots \dots \\ g _ {t} (\lambda) = p _ {1} (\lambda) ^ {* a} p _ {2} (\lambda) ^ {* a} \dots p _ {s} (\lambda) ^ {* u}, \end{array}
+\]
+
+其中 $p_{j}(\lambda)$ 为互异不可约多项式， $e_{ij} \geqslant 0 (i = 1, \cdots, t, j = 1, \cdots, s)$ 。我们先看 $d_{i}(\lambda)$ 因子中 $p_{1}(\lambda)$ 的幂，不妨设
+
+\[
+e _ {1 1} \leqslant e _ {2 1} \leqslant \dots \leqslant e _ {n}
+\]
+
+（必要时置换 $A(\lambda)$ 的行、列），于是可知 $A(\lambda)$ 的 $k$ 阶行列式因子 $D_{k}$ 中， $p_1(\lambda)$ 幂的因子为
+
+\[
+p _ {1} (\lambda) ^ {e _ {1 1} + \dots + e _ {k k}} (k = 1, \dots , t).
+\]
+
+这也就定出不变因子 $d_{k}(\lambda) = D_{k} / D_{k - 1}$ 中 $p_1(\lambda)$ 幂的因子为
+
+\[
+p _ {1} (\lambda) ^ {* n} (k = 1, \dots , t).
+\]
+
+故 $A(\lambda)$ 的初等因子中为 $p_1(\lambda)$ 幂者恰为 $p_1(\lambda)^{*1}, \dots, p_1(\lambda)^{*n}$ . 同样可决定为 $p_2(\lambda), \dots, p_n(\lambda)$ 的幂者.
+
+\par\noindent\textbf{例7.21}\quad 上节例 7.15，例 7.16，例 7.17 中方阵
+
+\[
+J _ {s} (c) = \left[ \begin{array}{c c c c} c & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & c \end{array} \right],
+\]
+
+\[
+C (g (\lambda)) = \left[ \begin{array}{c c c c} 0 & & & c _ {0} \\ 1 & \ddots & & \vdots \\ & \ddots & 0 & c _ {e - 2} \\ & & 1 & c _ {e - 1} \end{array} \right],
+\]
+
+\[
+J (p (\lambda) ^ {\prime}) = \left[ \begin{array}{c c c c} C (p (\lambda)) & & & \\ E & \ddots & & \\ & \ddots & \ddots & \\ & & E & C (p (\lambda)) \end{array} \right]
+\]
+
+在 $F$ 上初等因子分别为 $(1)(\lambda - c)'$ ; $(2)g(\lambda)$ 的初等因子; $(3)p(\lambda)'$ .
+
+系1 下列命题等价：
+
+(1) 方阵 A 与 B 相似；
+
+(2) $\lambda I - A$ 与 $\lambda I - B$ 相抵；
+
+(3) $\lambda I - A$ 与 $\lambda I - B$ 的不变因子组相同；
+
+(4) $\lambda I - A$ 与 $\lambda I - B$ 的行列式因子组相同；
+
+(5) $\lambda I - A$ 与 $\lambda I - B$ 的初等因子组相同.
+
+证明 注意 $\lambda I - A$ 的行列式(即 $A$ 的特征多项式)非零, 故 $\lambda I - A$ 是满秩的, 不变因子与初等因子可互相决定. (此外应注意的是, 因不变因子不因考虑域的不同而变化, 而只由 $\lambda I - A$ 的元素的加、减、乘得到, 故 $\lambda I - A$ 与 $\lambda I - B$ 的初等因子是否相同也不因域的考虑而变化.)
+
+注意，由于 $\operatorname{det}(\lambda I - A) = f(\lambda) \neq 0$ ，故可设 $\lambda I - A$ 相抵于
+
+\[
+Q (\lambda) ^ {- 1} (\lambda I - A) P (\lambda) = \left[ \begin{array}{c c c c c c c} 1 & & & & & & \\ & \ddots & & & & & \\ & & 1 & & & & \\ & & & d _ {1} (\lambda) & & & \\ & & & & \ddots & & \\ & & & & & d _ {r} (\lambda) \end{array} \right],
+\]
+
+其中 $d_{i}(\lambda) \mid d_{i+1}(\lambda) (i=1,\cdots,r-1)$ . 取行列式知 A 的特征多项式
+
+\[
+f (\lambda) = d _ {1} (\lambda) d _ {2} (\lambda) \dots d _ {r} (\lambda) = \prod_ {i, j} p _ {j} (\lambda) ^ {k _ {0}}
+\]
+
+是不变因子之积，也是初等因子之积.
+
+其次应注意， $\lambda I-A$ 的不变因子 $d_{1}(\lambda),\cdots,d_{r}(\lambda)$ 不随基域的不同考虑而不同；若 A 是 F 上方阵，则 $d_{i}(\lambda)$ 是 F 上多项式（因为 $d_{i}(\lambda)$ 是经 $\lambda I-A$ 的元素作带余除法而得）。而初等因子则不然，在 R 上和在 C 上的初等因子是不同的。例如 $x^{2}+1$ 在 R 和 C 上初等因子组分别为 $\{x^{2}+1\}$ 和 $|x-i,x+i|$ 。
+
+\par\noindent\textbf{定义7.10}\quad $\lambda I-A$ 的不变因子、行列式因子、初等因子分别称为 A 的不变因子、行列式因子、初等因子（因子 1 常不计入）.
+
+\par\noindent\textbf{定理7.15}\quad 设域 F 上方阵 A 的不变因子为 $d_{1}(\lambda), \cdots, d_{r}(\lambda)$ ，在 F 上的初等因子为 $p_{1}(\lambda)^{k_{1}}, \cdots, p_{r}(\lambda)^{k_{r}}$ （重者也计入），则 A 在 F 上相似于以下三种方阵 C, G, J（分别称为第一，二，三种相似标准形）：
+
+\[
+C = \left[ \begin{array}{c c c} {C (d _ {1})} & & \\ & {\ddots} & \\ & & {C (d _ {r})} \end{array} \right] (\text {有理标准形}),
+\]
+
+\[
+G = \left[ \begin{array}{c c c} {{C (p _ {i} ^ {k _ {1}})}} & & \\ & {{\ddots}} & \\ & & {{C (p _ {i} ^ {k _ {2}})}} \end{array} \right] (\text {初等因子友阵形}),
+\]
+
+\[
+J = \left[ \begin{array}{c c c} {{J (p _ {1} ^ {k _ {1}})}} & & \\ & {{\ddots}} & \\ & & {{J (p _ {s} ^ {k _ {s}})}} \end{array} \right] (F \text {上Jordan标准形}),
+\]
+
+其中 $C(g)$ 表示 $g(\lambda)$ 的友阵，而
+
+\[
+J (p ^ {k}) = \left[ \begin{array}{c c c c} C (p) & & & \\ E & \ddots & & \\ & \ddots & \ddots & \\ & & E & C (p) \end{array} \right]
+\]
+
+为 $k\deg p$ 阶方阵（称为广义Jordan块），
+
+\[
+E = \left[ \begin{array}{c c c c} & & & 1 \\ & & 0 \\ & \ddots & \\ 0 & & \end{array} \right],
+\]
+
+特别地，当 $F = \mathbb{C}$ 为复数域时， $p_i(\lambda) = \lambda - c_i$ 为一次， $J(p^k)$ 为Jordan块， $J$ 为Jordan标准形.
+
+证明 只需验证 $\lambda I - A$ 与 $\lambda I - C, \lambda I - J, \lambda I - G$ 的初等因子组均相同. 这由引理7.5及例7.21是显然的.
+
+\par\noindent\textbf{例7.22}\quad 设 A 为有理数域 Q 上方阵， $\lambda I - A$ 的不变因子组为
+
+\[
+1, \dots , 1, 1, (\lambda - 1) ^ {2} (\lambda^ {2} + 1), (\lambda - 1) ^ {2} (\lambda^ {2} + 1) ^ {2}.
+\]
+
+则在Q上的初等因子组为 $(\lambda-1)^{2}$ ， $(\lambda-1)^{2}$ ， $\lambda^{2}+1$ ， $(\lambda^{2}+1)^{2}$ 。故A在Q上相似于
+
+\[
+\begin{array}{r l} C & = \left[ \begin{array}{c c c} C ((\lambda - 1) ^ {2} (\lambda^ {2} + 1)) & & C ((\lambda - 1) ^ {2} (\lambda^ {2} + 1) ^ {2}) \\ 0 & & - 1 \\ 1 & 0 & 2 \\ 1 & 0 & - 2 \\ & 1 & 2 \end{array} \right] \\ & = \left[ \begin{array}{c c c c c c c c c} 0 & & & & & & & & \\ 1 & 0 & & - 1 \\ & & 2 & & & & & & \\ & 1 & 0 & & & & & & \\ & & 1 & 2 \end{array} \right], \end{array}
+\]
+
+\[
+G = \left[ \begin{array}{c c c c} C ((\lambda - 1) ^ {2}) & & & \\ & C ((\lambda - 1) ^ {2}) & & \\ & & C (\lambda^ {2} + 1) & \\ & & & C ((\lambda^ {2} + 1) ^ {2}) \end{array} \right]
+\]
+
+\[
+= \left[ \begin{array}{c c c c c c c c c} 0 & - 1 & & & & & \\ 1 & 2 & & & & & \\ \hline & & 0 & - 1 & & & \\ & & 1 & 2 & & & \\ \hline & & & & 0 & - 1 & \\ & & & & 1 & 0 & \\ \hline \hline & & & & & & 0 & & - 1 \\ & & & & & & 1 & 0 & 0 \\ & & & & & & & 1 & 0 & - 2 \\ & & & & & & & & 1 & 0 \end{array} \right],
+\]
+
+\[
+J = \left[ \begin{array}{c c c c} J ((\lambda - 1) ^ {2}) & & & \\ & J ((\lambda - 1) ^ {2}) & & \\ & & J (\lambda^ {2} + 1) & \\ & & & J ((\lambda^ {2} + 1) ^ {2}) \end{array} \right]
+\]
+
+\[
+= \left[ \begin{array}{c c c c c c c c c} 1 & & & & & & & \\ 1 & 1 & & & & & & \\ \hline & & 1 & & & & & \\ \hline & & 1 & 1 & & & & \\ \hline & & & & 0 & - 1 & & \\ \hline & & & & 1 & 0 & & \\ \hline & & & & & & 0 & - 1 \\ \hline & & & & & & 1 & 0 \\ \hline & & & & & & & 1 \end{array} \right],
+\]
+
+而 $A$ 在复数域 $\mathbb{C}$ 上的初等因子组为 $(\lambda - 1)^2, (\lambda - 1)^2, \lambda + i, (\lambda + i)^2, \lambda - i, (\lambda - i)^2$ ，故 $A$ 在 $\mathbb{C}$ 上相似于
+
+\[
+\hat {J} = \left[ \begin{array}{c c c c c c c} J _ {2} (1) & & & & & \\ & J _ {2} (1) & & & & \\ & & J _ {1} (- \mathrm{i}) & & & \\ & & & J _ {1} (\mathrm{i}) & & \\ & & & & J _ {2} (- \mathrm{i}) & \\ & & & & & J _ {2} (\mathrm{i}) \end{array} \right]
+\]
+
+% 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/507bf77e-2d78-4fb8-8e21-43212bb583ec/bc4983d2190426d78b16c4534bb9201e3eb41fdfb3503b48b745cce6c621cea5.jpg)
+\par\textit{原图待核（MD 2961 行）。}\par
+
+\[
+\widetilde {G} = \left[ \begin{array}{c c c c c c c} C ((\lambda - 1) ^ {2}) & & & & & & \\ & C ((\lambda - 1) ^ {2}) & & & & & \\ & & C (\lambda + i) & & & & \\ & & & C (\lambda - i) & & & \\ & & & & C ((\lambda + i) ^ {2}) & & \\ & & & & & & C ((\lambda - i) ^ {2}) \end{array} \right]
+\]
+
+% 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/507bf77e-2d78-4fb8-8e21-43212bb583ec/76976c321dd2f2ce25415bb2f8b3c10f821c0807f568297a8393b85819e81bca.jpg)
+\par\textit{原图待核（MD 2968 行）。}\par
+
+系2 若域 $F$ 上 $n$ 阶方阵在 $F$ 中有 $n$ 个特征根（重根计入）（特别 $F = C$ 时总有这种情形），则 $A$ 在 $F$ 上相似于Jordan标准形
+
+\[
+J = \left[ \begin{array}{c c c} J _ {k _ {1}} (\lambda_ {1}) & & \\ & \ddots & \\ & & J _ {k _ {i}} (\lambda_ {i}) \end{array} \right], \quad J _ {k _ {i}} (\lambda_ {i}) = \left[ \begin{array}{c c c c} \lambda_ {i} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {i} \end{array} \right] _ {k _ {i} \times k _ {i}}.
+\]
+
+系3 方阵 $A$ 与其转置 $A^{\mathrm{T}}$ 相似.
+
+系4 若域 $F$ 上方阵 $A$ 和 $B$ 在扩域 $E(\supset F)$ 上相似，则必在 $F$ 上相似。特别地，两实方阵 $A$ 和 $B$ 若在复数域 $\mathbb{C}$ 上相似，则必在实数域 $\mathbb{R}$ 上相似。
+
+证明 由于 A 与 B 在 E 上相似，知其不变因子组相同。不变因子均为 F 上多项式，故 A 与 B 必在 F 上相似。
+
+系5 设 $V$ 是域 $F$ 上 $n$ 维线性空间， $\mathcal{A}$ 是其线性变换，则存在 $V$ 的基 $\alpha_{1}, \cdots, \alpha_{n}$ 使 $\mathcal{A}$ 的方阵表示为 $C$ （定理7.15）；存在 $V$ 的基 $\beta_{1}, \cdots, \beta_{n}$ 使 $\mathcal{A}$ 的方阵表示为 $J$ ；存在 $V$ 的基 $\gamma_{1}, \cdots, \gamma_{n}$ 使 $\mathcal{A}$ 的方阵表示为 $G$ 。
+
+证明 由于线性变换 $a$ 在不同基下的方阵表示全体正好是其中任一方阵的相似形全体，由定理7.15即得系4.
+
+值得注意的是，由 $\mathcal{A}(\beta_{1},\cdots,\beta_{n})=(\beta_{1},\cdots,\beta_{n})J$ ，故若记 $\deg p_{i}(\lambda)=e_{i}$ ，则知
+
+\[
+\beta_ {1} = \beta_ {1}, \beta_ {2} = \mathscr {A} \beta_ {1}, \beta_ {3} = \mathscr {A} ^ {2} \beta_ {1}, \dots , \beta_ {e _ {1}} = \mathscr {A} ^ {e _ {1} - 1} \beta_ {1},
+\]
+
+\[
+\beta_ {e _ {1} + 1} = p _ {1} (\mathcal {A}) \beta_ {1}, \beta_ {e _ {1} + 2} = \mathcal {A} p _ {1} (\mathcal {A}) \beta_ {1}, \dots , \beta_ {2 e _ {1}} = \mathcal {A} ^ {* _ {1} - 1} p _ {1} (\mathcal {A}) \beta_ {1},
+\]
+
+\[
+\beta_ {(k _ {1} - 1) e _ {1} + 1} = p _ {1} (\mathcal {A}) ^ {k _ {1} - 1} \beta_ {1}, \dots , \beta_ {k _ {1} e _ {1}} = \mathcal {A} ^ {e _ {1} - 1} p _ {1} (\mathcal {A}) ^ {k _ {1} - 1} \beta_ {1},
+\]
+
+即 $\beta_{1},\cdots,\beta_{k_{1}r_{1}}$ 是对应于 $p_{1}(\lambda)^{k_{1}}$ 的一个 Jordan 链。同样可得 $p_{i}(\lambda)^{k_{i}}$ 的 Jordan 链。当每个初等因子均为一次多项式幂时，即初等因子组为
+
+\[
+\left(\lambda - \lambda_ {1}\right) ^ {k _ {1}}, \dots , \left(\lambda - \lambda_ {s}\right) ^ {k _ {s}}
+\]
+
+（即系2的情形，特别 $F = \mathbb{C}$ 时总是这样），对应于 $(\lambda -\lambda_{t})^{k_{1}}$ 的Jordan链即为
+
+\[
+\beta_ {1}, \left(\mathscr {A} - \lambda_ {1}\right) \beta_ {1}, \left(\mathscr {A} - \lambda_ {1}\right) ^ {2} \beta_ {1}, \dots , \left(\mathscr {A} - \lambda_ {1}\right) ^ {k _ {1} - 1} \beta_ {1}.
+\]
+
+\par\noindent\textbf{定理7.15}\quad 中的有理标准形C与定理7.9中的有理标准形 $B$ 是一致的（对角线块次序不同），这由不变因子的唯一性即知。详言之有下面的结论。
+
+系6 设 $A$ 为方阵， $\lambda I - A$ 的不变因子组为 $1, \cdots, 1, d_1(\lambda), \cdots, d_r(\lambda) (d_i(\lambda) | d_{i+1}(\lambda), i=1, \cdots, r-1)$ 。若 $m_1(\lambda), \cdots, m_r(\lambda)$ 为 $\mathcal{A}$ 的（循环分解）有理标准形决定的“不变因子”（见本章定理7.8和7.9），则 $d_r(\lambda) = m_1(\lambda), d_{r-1}(\lambda) = m_2(\lambda), \cdots, d_r(\lambda) = m_r(\lambda)$ 。特别地， $d_r(\lambda)$ 为 $A$ 的极小多项式。
+
+方阵 A 的 Jordan 标准形(和其余标准形)的求法，分为两个步骤：
+
+第一步，先求 $\lambda I - A$ 的初等因子组．有三种方法：
+
+（1）用初等变换化 $\lambda I-A$ 为相抵标准形 $\mathrm{diag}(1,\cdots,1,d_{1}(\lambda),\cdots,d_{r}(\lambda))$ . 再分解不变因子 $d_{1}(\lambda),\cdots,d_{r}(\lambda)$ ，即可得初等因子. 这一方法的好处是可同时求得方阵 $P(\lambda)$ ， $Q(\lambda)$ 使得
+
+\[
+P (\lambda) (\lambda I - A) Q (\lambda) = \operatorname{diag} (1, \dots , 1, d _ {1} (\lambda), \dots , d _ {r} (\lambda)).
+\]
+
+(2) 用初等变换化 $\lambda I - A$ 为对角形 $\operatorname{diag}(g_1(\lambda), \dots, g_n(\lambda))$ ，再分解诸 $g_1(\lambda), \dots, g_n(\lambda)$ ，即可得初等因子。比前一方法快捷。
+
+（3）直接求出 $\lambda I - A$ 的行列式因子 $D_{1}, \cdots, D_{n}$ ，由此求出不变因子再分解而得出初等因子.
+
+第二步，再按照初等因子组写出 A 的 Jordan 标准形 J.
+
+如果需要求出变换方阵 P 使 $PAP^{-1}=J$ ，可用 7.7 节定理 7.12 证后总结的方法或用本节系 5 后求 Jordan 链的方法求出 $\beta_{1},\cdots,\beta_{n}$ 。由 $A(\beta_{1},\cdots,\beta_{n})=(\beta_{1},\cdots,\beta_{n})J$ ，令 $P=(\beta_{1},\cdots,\beta_{n})$ 即可。
+
+系7 设 $A$ 为域 $F$ 上 $n$ 阶方阵，则以下命题等价：
+
+(1) A 在 F 上可对角化(即存在 F 上方阵 P 使得 $P^{-1}AP$ 为对角形);
+
+(2) A 在 $F^{(n)}$ 中有 n 个线性无关的特征向量；
+
+(3) A 在 F 上的初等因子均为一次；
+
+(4) A 的不变因子均为互素一次因子之积；
+
+(5) A 的极小多项式为互素一次因子之积；
+
+(6) 当 $F = \mathbb{C}$ 为复数域时， $\mathbf{r}(cI - A) = \mathbf{r}(cI - A)^2$ 对任意 $c \in \mathbb{C}$ 成立.
+
+证明 (1) 与(2)的等价见6.7节. (1)与(3)的等价由定理7.15或系2. (3)与(4)的等价由初等因子的定义. (4)与(5)的等价是因为, 极小多项式 $m(\lambda) = d_{\mathrm{r}}(\lambda)$ 是不变因子之一, 而每个不变因子 $d_{\mathrm{r}}(\lambda)$ 均为极小多项式 $d_{\mathrm{r}}(\lambda)$ 的因子.
+
+最后看(6)，当 $c$ 不是 $A$ 的特征值时， $\mathbf{r}(cI - A) = n$ ，故与 $\mathbf{r}(cI - A)^2$ 总相同。当 $c = \lambda_{1}$ 是 $A$ 的特征值时， $A$ 的Jordan标准形 $J$ 含有Jordan块
+
+\[
+J _ {i} = \left[ \begin{array}{c c c c} \lambda_ {i} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {i} \end{array} \right] _ {4} = \lambda_ {i} I + N _ {i},
+\]
+
+此时 $cI - J_{i} = N_{i}$ ，而 $(cI - J_i)^2 = N_i^2$ 因 $\mathbf{r}(N_i) = \mathbf{r}(N_i^2)$ 当且仅当 $J_{i}$ 的阶为1，故知(6)与(1)等价.
+
+* 复数域C上可对角化方阵的概念可以推广如下．F上方阵A称为半单的(semi-simple)，是指其极小多项式为F上互异不可约多项式的积(等价的说法：不变因子均为F上互异不可约多项式的积，或在F上初等因子均为不可约多项式)．这也相当于A在F上的Jordan标准形为 $\mathrm{diag}(C(p_{1}),\cdots,C(p_{N}),p_{1},\cdots,p_{N})$ 为F上不可约多项式(可能有相同者)．方阵表示能为半单方阵的线性变换称为半单变换.
+
+如果 $F$ 为数域，那么 $F$ 上方阵 $A$ 为半单的当且仅当 $A$ 在复数域上可对角化。事实上若 $A$ 半单，则由于 $F$ 上不可约多项式 $p_{i}(\lambda)$ 的复数根是互异的（因为 $p$ 与 $p^{\prime}$ 互素），故 $C(p_{i})$ 在复数域上相似于对角方阵，从而 $A$ 在复数域上可对角化。反之，若 $A$ 非半单，即其极小多项式有因子为不可约多项式的幂 $p_{i}(\lambda)^{*_{i}}$ ， $\varepsilon_{i} > 1$ 。若 $\lambda_{i}$ 是 $p_{i}(\lambda)$ 的一个复根，则 $(\lambda -\lambda_{i})^{*}$ 是 $A$ 在复数域上的初等因子。故 $A$ 在复数域上不能对角化。
+
+\section{方阵函数}
+
+从方阵集合到某集合的映射常称为方阵函数。常见的是域 $F$ 上 $n$ 阶方阵集 $M_{n}(F)$ 到自身的映射（函数）
+
+\[
+\varphi : M _ {n} (F) \rightarrow M _ {n} (F), A \mapsto \varphi (A).
+\]
+
+例如 $\varphi(A) = A^2 + 2A + I$ 。本节讨论如何由普通（数域上的）函数来决定方阵函数。我们设 $F = C$ 为复数域，利用方阵在 $C$ 上的 Jordan 标准形。
+
+先看多项式. 任一复数系数多项式 $f(\lambda) = \sum_{i=0}^{t} a_i \lambda^i \in C[\lambda]$ 决定了一个方阵函数
+
+\[
+f (A) = \sum_ {i = 0} ^ {t} a _ {i} A ^ {i}.\tag{7.10.1}
+\]
+
+$f(A)$ 仍为方阵，称为 $A$ 的多项式．我们也可以考虑用别的方法来计算 $f(A)$ 为此设有复方阵 $P$ 化 $\mathcal{A}$ 为Jordan标准形 $J$ ，即
+
+\[
+A = P J P ^ {- 1} = P \operatorname{diag} \left(J _ {1}, \dots , J _ {s}\right) P ^ {- 1},\tag{7.10.2}
+\]
+
+\[
+J _ {i} = \lambda_ {i} I + N _ {i} = \left[ \begin{array}{c c c c} \lambda_ {i} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {i} \end{array} \right] _ {k _ {i} \times k _ {i}},\tag{7.10.3}
+\]
+
+其中 $J_{i}$ 是 $k_{i}$ 阶Jordan块， $N_{i}$ 是幂零方阵
+
+\[
+N _ {i} = \left[ \begin{array}{c c c c} 0 & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & 0 \end{array} \right] = J _ {i} - \lambda_ {i} I.
+\]
+
+由于 $A^{k}=PJ^{k}P^{-1}=P\mathrm{diag}(J_{1}^{k},\cdots,J_{s}^{k})P^{-1}$ ，故
+
+\[
+f (A) = P f (J) P ^ {- 1} = P \operatorname{diag} \left(f \left(J _ {1}\right), \dots , f \left(J _ {s}\right)\right) P ^ {- 1}.\tag{7.10.4}
+\]
+
+所以我们只要求出 $f(J_{i})(1\leqslant i\leqslant s)$ ，为此在 $\lambda_{i}$ 处Taylor展开 $f(\lambda)$ ，即
+
+\[
+f (\lambda) = \sum_ {j = 0} ^ {i} b _ {i j} (\lambda - \lambda_ {i}) ^ {j}, \quad b _ {i j} = \frac {1}{j !} f ^ {(j)} (\lambda_ {i}).
+\]
+
+故
+
+\[
+f (J _ {i}) = f (\lambda_ {i} I + N _ {i}) = \sum_ {j = 0} ^ {i} b _ {i j} N _ {i} ^ {j}
+\]
+
+\[
+= \left[ \begin{array}{c c c c c} b _ {n} & & & & \\ b _ {n} & \ddots & & & \\ \ddots & \ddots & \ddots & \ddots & \\ \ddots & \ddots & \ddots & b _ {n} & b _ {n} \end{array} \right] = \left[ \begin{array}{c c c c c} f (\lambda_ {i}) & & & & \\ f ^ {\prime} (\lambda_ {i}) & \ddots & & & \\ \frac {f ^ {\prime \prime} (\lambda_ {i})}{2 !} & \ddots & \ddots & & \\ \vdots & \ddots & \ddots & \ddots & \\ \vdots & \ddots & \ddots & \ddots & \\ f ^ {(k _ {i} - 1)} (\lambda_ {i}) & \ldots & \frac {f ^ {\prime} (\lambda_ {i})}{2 !} & f ^ {\prime} (\lambda_ {i}) & f (\lambda_ {i}) \end{array} \right].\tag{7.10.5}
+\]
+
+再由(7.10.4)式就得出 $f(A)$ 。注意 $\lambda_{1},\cdots,\lambda_{n}$ 不一定互异，我们不妨设A的极小多项式 $m(\lambda)$ 为
+
+\[
+m (\lambda) = \left(\lambda - \lambda_ {1}\right) ^ {k _ {1}} \dots \left(\lambda - \lambda_ {r}\right) ^ {k _ {r}}.\tag{7.10.6}
+\]
+
+于是 $f(A)$ 完全由
+
+\[
+\left\{f ^ {(j)} \left(\lambda_ {i}\right) \mid i = 1, \dots , r, \quad j = 0, 1, \dots , k _ {i} - 1 \right\}\tag{7.10.7}
+\]
+
+决定. 这组值称为 $f$ 在 $A$ 的谱值组. 另一方面, 任给一组复数, 可以证明有多项式以其为在 $A$ 的谱值组.
+
+\par\noindent\textbf{引理7.6}\quad 设方阵 $A$ 的极小多项式如(7.10.6)式，任给一组复数
+
+\[
+\left\{b _ {i j} \mid i = 1, \dots , r, \quad j = 0, 1, \dots , k _ {i} - 1 \right\},
+\]
+
+必存在多项式 $f(\lambda)$ 使得
+
+\[
+b _ {q} = \frac {1}{j !} f ^ {(j)} (\lambda_ {i}) (i = 1, \dots , r, j = 0, 1, \dots , k _ {i} - 1).
+\]
+
+且若作限制 $\deg f(\lambda) < \deg m(\lambda)$ ，则此多项式 $f(\lambda)$ 是唯一的（称为Lagrange-Sylvester插值多项式）.
+
+证明令
+
+\[
+b _ {i} (\lambda) = \sum_ {j = 0} ^ {k _ {i} - 1} b _ {i j} (\lambda - \lambda_ {i}) ^ {j} (i = 1, \dots , r),
+\]
+
+则 $b_{ij} = b_i^{(j)}(\lambda_i) / j!$ . 由孙子定理知存在多项式 $f(\lambda)$ 满足
+
+\[
+\left\{ \begin{array}{l l} f (\lambda) = b _ {1} (\lambda) & (\text { mod } (\lambda - \lambda_ {1}) ^ {k _ {1}}), \\ \dots \dots \\ f (\lambda) = b _ {r} (\lambda) & (\text { mod } (\lambda - \lambda_ {r}) ^ {k _ {r}}), \end{array} \right.
+\]
+
+而且满足此同余式组的全体 $f(\lambda)$ 为 $\left|f_{0}(\lambda)+m(\lambda)g(\lambda)\right|\left|g(\lambda)\in\mathbb{C}\left[\lambda\right]\right|$ ，其中 $\deg f_{0}(\lambda)\leqslant\deg m(\lambda)$ 。显然 $f(\lambda)$ 和 $f_{0}(\lambda)$ 满足引理。
+
+由前述及引理7.6，我们有下面的定理.
+
+\par\noindent\textbf{定理7.16}\quad 设复方阵
+
+\[
+A = P J P ^ {- 1} = P \operatorname{diag} \left(J _ {1}, \dots , J _ {s}\right) P ^ {- 1},
+\]
+
+其中 $J_{i} = \lambda_{i}I + N_{i}$ 为 $k_{i}$ 阶Jordan块， $f(\lambda)$ 为多项式，则
+
+\[
+f (A) = P f (J) P ^ {- 1} = P \operatorname{diag} \left(f \left(J _ {1}\right), \dots , f \left(J _ {s}\right)\right) P ^ {- 1},
+\]
+
+$f(J_{i})$ 如(7.10.5)式．反之，若方阵
+
+\[
+B = P \operatorname{diag} (B _ {1}, \dots , B _ {s}) P ^ {- 1},
+\]
+
+其中
+
+\[
+B _ {i} = \sum_ {j = 0} ^ {k _ {i}} b _ {q j} N _ {1} ^ {j} = \left[ \begin{array}{c c c c c} b _ {a i} & & & & \\ b _ {a i} & \ddots & & & \\ b _ {a i} & \ddots & \ddots & & \\ \ddots & \ddots & \ddots & \ddots & \\ \ddots & \ddots & b _ {a i} & b _ {a i} & b _ {a i} \end{array} \right] (b _ {0} \in \mathbb {C}),
+\]
+
+且当 $\lambda_{i} = \lambda_{k}$ 时有 $b_{ij} = b_{kj}$ （对所有可能 $i,k,j$ ），则存在多项式 $f(\lambda)$ 使 $B = f(A)$ ，事实上 $f(\lambda)$ 由 $b_{ij} = \frac{1}{j!} f^{(j)}(\lambda_i)$ 决定.
+
+我们注意，方阵多项式 $f(J_{i})$ 只与 $f(\lambda)$ 在 $\lambda_{i}$ 处Taylor展开式的前 $k_{i}$ 项系数有关，而与此展开式的后面各项（尽管可能还有许多）无关。这使我们可处理一般函数(非多项式) $f(\lambda)$ 。由引理7.6我们可作如下定义。
+
+\par\noindent\textbf{定义7.11}\quad 设复方阵 $A$ 的极小多项式为
+
+\[
+m (\lambda) = \left(\lambda - \lambda_ {1}\right) ^ {k _ {1}} \dots \left(\lambda - \lambda_ {r}\right) ^ {k _ {r}}.
+\]
+
+如果复变量的数值函数 $f(\lambda)$ 使得数组（称为 $f(\lambda)$ 在A的谱值组）
+
+\[
+\left| f ^ {(j)} \left(\lambda_ {i}\right) \mid 1 \leqslant i \leqslant r, \quad 0 \leqslant j \leqslant k _ {i} - 1 \right|\tag{7.10.8}
+\]
+
+存在，则称 $f(A)$ 有意义（或 $f(\lambda)$ 在 $A$ 有定义）。此时有唯一的次数小于 $\deg m(\lambda)$ 的多项式 $f^{*}(\lambda)$ 使得
+
+\[
+f ^ {(j)} \left(\lambda_ {i}\right) = f ^ {* (j)} \left(\lambda_ {i}\right) (1 \leqslant i \leqslant r, 0 \leqslant j \leqslant k _ {i} - 1),
+\]
+
+于是定义 $f(\lambda)$ 在 $\pmb{A}$ 的取值为
+
+\[
+f (A) = f ^ {*} (A),
+\]
+
+$f^{*}(\lambda)$ 称为 $f(\lambda)$ 对 A 的代表多项式（或 Lagrange-Sylvester 插值多项式）。若方阵 A 在某集合 $S \subset M_{*}(C)$ 内变化时 $f(A)$ 总有意义，则称 $f: S \to M_{*}(C)$ ， $A \mapsto f(A)$ 为定义于 S 上的方阵函数。
+
+因此，若 $A = PJP^{-1} = P\text{diag}(J_{1}, \cdots, J_{s})P^{-1}$ 如 (7.10.2) 式，则
+
+\[
+f (A) = \dot {f} ^ {*} (A) = P \operatorname{diag} \left(f \left(J _ {1}\right), \dots , f \left(J _ {s}\right)\right) P ^ {- 1},
+\]
+
+其中
+
+\[
+f (J _ {i}) = f ^ {*} \left(J _ {i}\right) = \sum_ {j = 0} ^ {k _ {i} - 1} \frac {1}{j !} f ^ {(j)} (\lambda_ {i}) N _ {i} ^ {j} = \left[ \begin{array}{c c c c c} f (\lambda_ {i}) & & & & \\ \hline f ^ {\prime} (\lambda_ {i}) & \ddots & & & \\ \hline \vdots & & \ddots & & \\ \hline f ^ {(k _ {i} - 1)} (\lambda_ {i}) & & & & \\ (k _ {i} - 1)! & \dots & f ^ {\prime} (\lambda_ {i}) & & f (\lambda_ {i}) \end{array} \right].\tag{7.10.9}
+\]
+
+若 $f(\lambda)$ 为复平面(或Riemann(黎曼)面)中一区域D内的解析函数。方阵 $A\in S$ 的特征根 $\lambda_{1}$ 均在D内，则 $f(\lambda)$ 按定义7.11决定了S上的方阵函数 $f(A)$ 。事实上，因 $f(\lambda)$ 在D内解析， $\lambda_{i}\in D$ ，故 $f(\lambda)$ 在A的谱值组存在，故 $f(A)$ 有意义，而且可在 $\lambda_{i}\in D$ 点作Taylor展开 $f(\lambda)=\sum_{j=0}^{*}\frac{1}{j!}f^{(j)}(\lambda_{i})(\lambda-\lambda_{j})^{j},f(\lambda)$ 对 $J_{i}$ 的代表 $f^{*}(\lambda)$ 即为前 $k_{i}-1$ 项和。
+
+\par\noindent\textbf{例7.23}\quad 正弦函数 $\sin \lambda$ 是全复平面内的解析函数，故定义了全方阵环上的方阵函数 $\sin A$ 。设
+
+\[
+A = \left[ \begin{array}{c c c} 3 & - 1 & - 1 \\ 1 & 1 & - 1 \\ 0 & 0 & 2 \end{array} \right],
+\]
+
+则
+
+\[
+A = P J P ^ {- 1} = P \left[ \begin{array}{c c c} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 2 \end{array} \right] P ^ {- 1}, \quad P = \left[ \begin{array}{c c c} 1 & 1 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{array} \right],
+\]
+
+故
+
+\[
+\sin A = P \left[ \begin{array}{c c c} \sin 2 & 0 & 0 \\ \cos 2 & \sin 2 & 0 \\ 0 & 0 & \sin 2 \end{array} \right] P ^ {- 1}
+\]
+
+\[
+= \left[ \begin{array}{c c c} \sin 2 + \cos 2 & - \cos 2 & - \cos 2 \\ \cos 2 & \sin 2 - \cos 2 & - \cos 2 \\ 0 & 0 & \sin 2 \end{array} \right].
+\]
+
+为了求 $\sin \lambda$ 在 $A$ 上的代表 $\sin^* \lambda$ ，由引理7.6的证明知可令
+
+\[
+b _ {1} (\lambda) = \sin 2 + (\cos 2) (\lambda - 2).
+\]
+
+$A$ 的极小多项式为 $(\lambda - 2)^{2} = m(\lambda)$ . $\sin^{*}\lambda$ 即为 $f(\lambda) = b_{1}(\lambda)$ 被 $m(\lambda)$ 除的余式：
+
+\[
+\sin^ {*} \lambda = \sin 2 + (\cos 2) (\lambda - 2).
+\]
+
+\par\noindent\textbf{例7.24}\quad $\cos \lambda, e^{\lambda} = \exp (\lambda)$ 均为全复平面内解析函数，故由定义7.11可知它们决定了全方阵环上的方阵函数 $\cos A, e^{\lambda} = \exp (A)$ .
+
+\par\noindent\textbf{例7.25}\quad 函数 $f(\lambda)=\sqrt{\lambda}$ 以 0 为奇点。设 n 阶方阵 A 非奇异（即其 n 个复特征根 $\lambda_{i}\neq0$ ），我们可以取复平面上一个区域 D 不含原点使 $f(\lambda)$ 在 D 内解析且 $\lambda_{i}\in D(i=1,2,\cdots,n)$ 。例如，若 $\lambda_{i}$ 均非 “负实数”，我们从原点 0 沿负实轴分割开复平面，得到区域
+
+\[
+D = \left| \lambda \in \mathbb {C} \mid \lambda \neq 0, - \pi <   \arg (\lambda) \leqslant \pi \right|,
+\]
+
+其中 $\arg (\lambda)$ 表示复数 $\lambda = |\lambda |e^{-i\theta}$ 的辐角 $\theta$ 于是 $f(\lambda) = \sqrt{\lambda}$ 是 $D$ 内的解析函数： $\sqrt{\lambda} = \sqrt{|\lambda|}\exp (\mathrm{i}\theta /2)$ ，在定义7.11意义下， $f(A) = \sqrt{A}$ 有意义且是 $A$ 的多项式 $f^{*}(A)$ 。容易证明 $f^{*}(A)^{2} = A$
+
+由函数 $f(\lambda)$ 决定的方阵函数 $f(A)$ 保留着许多原来函数的性质，例如我们有下面的定理.
+
+\par\noindent\textbf{定理7.17}\quad 设 $A$ 为复方阵， $f(\lambda), g(\lambda), h(\lambda)$ 为复变量函数，设在定义7.11意义下 $g(A), h(A)$ 有意义.
+
+(1) 若 $f(\lambda)=g(\lambda)+h(\lambda)$ ，则 $f(A)$ 有意义且 $f(A)=g(A)+h(A)$ ;
+
+(2) 若 $f(\lambda)=g(\lambda)h(\lambda)$ ，则 $f(A)$ 有意义且 $f(A)=g(A)h(A)$ .
+
+证明 (1) 由 $f^{(j)}(\lambda) = g^{(j)}(\lambda) + h^{(j)}(\lambda)$ 即得.
+
+(2) 由微分的 Leibniz 公式知
+
+\[
+f ^ {(j)} (\lambda) = \sum_ {k = 0} ^ {j} \frac {j !}{k ! (n - k) !} g ^ {(k)} (\lambda) h ^ {(j - k)} (\lambda).
+\]
+
+而对 $A$ 的Jordan块 $J_{i}$ 有
+
+\[
+g (J _ {i}) h (J _ {i}) = \Big (\sum_ {k} \frac {1}{k !} g ^ {(k)} (\lambda_ {i}) N _ {i} ^ {k} \Big) \Big (\sum_ {l} \frac {1}{l !} h ^ {(l)} (\lambda_ {i}) N _ {i} ^ {l} \Big)
+\]
+
+\[
+= \sum_ {j} \left(\sum_ {k = 0} ^ {j} \frac {1}{k ! (j - k) !} g ^ {(k)} (\lambda_ {i}) h ^ {(j - k)} (\lambda_ {i}) N _ {i} ^ {j}\right),
+\]
+
+即知 $g(J_{i})h(J_{i}) = f(J_{i})$ ，从而知 $g(A)h(A) = f(A)$
+
+当 $f, g, h$ 在 $A$ 的特征根 $\lambda_{i}$ 附近均为解析函数时，可如下证明(2)：把 $f, g, h$ 在 $\lambda_{i}$ 均展开为Taylor级数，因 $f$ 在 $J_{i}$ 的代表多项式 $f^{*}$ 是其Taylor级数 $f$ 的前 $k_{i} - 1$ 项部分和，故由 $f(\lambda) = g(\lambda)h(\lambda)$ ，可知有
+
+\[
+f ^ {*} (\lambda) = \left(g ^ {*} (\lambda) h ^ {*} (\lambda)\right) ^ {*}
+\]
+
+这是多项式的乘积关系，以 $J_{i}$ 代入即得
+
+\[
+f (J _ {i}) = g (J _ {i}) h (J _ {i}),
+\]
+
+从而知 $f(A) = g(A)h(A)$ .
+
+由定理 7.17 可知，设 $P(X_{1},\cdots,X_{i})$ 为多变元多项式，函数 $f_{1}(\lambda),\cdots,f_{i}(\lambda)$ 在 A 均有定义，若 $P(f_{1}(\lambda),\cdots,f_{i}(\lambda))=0$ ，则 $P(f_{1}(A),\cdots,f_{i}(A))=0$ 。特别有下面的结论。
+
+系1（1）对任意方阵 $A$ 有
+
+\[
+\sin^ {2} A + \cos^ {2} A = I, \sin 2 A = 2 \sin A \cos A;
+\]
+
+(2) 对任意可逆方阵 A 及非零整数 k，存在 A 的多项式 $f(A)$ ， $g(A)$ ， $h(A)$ 使得
+
+\[
+f (A) = A ^ {- 1}, g (A) ^ {2} = A, h (A) ^ {4} = A.
+\]
+
+证明（1）由定理7.17即得.
+
+(2) 函数 $f(\lambda) = \lambda^{-1}$ 在原点 0 为奇点，因而在例 7.25 的区域 $D$ 内解析， $A$ 的特征根均属于 $D$ . 故 $f(A)$ 有定义。由定理 7.17 知，从 $f(\lambda) \lambda = 1$ 可得 $f(A)A = I$ ，即 $f(A) = A^{-1}$ 。
+
+再考虑函数 $h(\lambda) = \sqrt[k]{\lambda}$ ，也在区域 $D$ 内解析，故 $h(A)$ 也有定义。从 $h(\lambda)^k - \lambda = 0$ 即得 $h(A)^k - A = 0$ 。当 $k = 2$ 时即得 $g(A)^2 = A$ 。
+
+考虑对数函数 $\ln \lambda$ ，同样也在例7.25的区域 $D$ 中解析，因此对可逆方阵 $A$ ， $\ln A$ 总有定义．我们知道， $\ln \lambda$ 是 $\mathbf{e}^{\lambda}$ 的反函数，也就是说
+
+\[
+\exp (\ln \lambda) = \lambda ,
+\]
+
+那么 $\ln A$ 是否也是 $e^A$ 的反函数呢？答案是肯定的.
+
+系2 设 $A$ 为可逆方阵，则有 $A$ 的多项式 $\ln A$ 使
+
+\[
+\exp (\ln A) = A.
+\]
+
+证明 由上述知 $\ln \lambda$ 是区域 $D$ (见例7.25)中的解析函数，故 $\ln \lambda$ 在可逆方阵 A 上有定义且 $\ln A$ 是 A 的多项式，特征根为 $\ln \lambda_{i} (\lambda_{i} \text{ 是 } A \text{ 的特征根})$ 。因 $e^{\lambda}$ 在复平面内解析，故在方阵 $B = \ln A$ 有定义，且 $e^{B} = E(B)$ 为 B 的多项式，故若 $A = PJP^{-1}$ ，则
+
+\[
+\begin{array}{r l} \exp (\ln A) & = E (\ln (P J P ^ {- 1})) = E (P (\ln J) P ^ {- 1}) = P E (\ln J) P ^ {- 1} \\ & = P \exp (\ln J) P ^ {- 1}. \end{array}
+\]
+
+又若 $J = \text{diag}(J_{1}, \cdots, J_{s})$ ，则
+
+\[
+\begin{array}{r l} E (\ln J) & = E (\operatorname{diag} (\ln J _ {1}, \dots , \ln J _ {s})) \\ & = \operatorname{diag} (E (\ln J _ {1}), \dots , E (\ln J _ {s})). \end{array}
+\]
+
+故我们只需对 $A$ 的 $k_{i}$ 阶Jordan块 $J_{i} = \lambda_{i}I + N_{i}$ 证明
+
+\[
+\exp (\ln J _ {i}) = J _ {i}.
+\]
+
+记 $x = \lambda -\lambda_{i},y = \ln (1 + x)$ ，作Taylor级数
+
+\[
+\begin{array}{r} y = \ln (1 + x) = b _ {1} x + b _ {2} x ^ {2} + b _ {3} x ^ {3} + \dots , \\ x = e ^ {y} - 1 = a _ {1} y + a _ {2} y ^ {2} + a _ {3} y ^ {3} + \dots . \end{array}\tag{7.10.10}
+\]
+
+(7.10.11)
+
+于是代入知有
+
+\[
+x = a _ {1} \left(b _ {1} x + b _ {2} x ^ {2} + \dots\right) + a _ {2} \left(b _ {1} x + b _ {2} x ^ {2} + \dots\right) ^ {2} + \dots .\tag{7.10.12}
+\]
+
+比较系数可逐步得出两个 Taylor 展开系数的关系：
+
+\[
+\begin{array}{c} a _ {1} b _ {1} - 1 = 0, \\ a _ {1} b _ {2} + a _ {2} b _ {1} ^ {2} = 0, \\ a _ {1} b _ {3} + 2 a _ {2} b _ {1} b _ {2} + a _ {3} b _ {1} ^ {3} = 0, \\ \dots \dots \end{array}\tag{7.10.13}
+\]
+
+关系(7.10.13)正相当于
+
+\[
+\mathrm{e} ^ {y} - 1 = \mathrm{e} ^ {\ln (1 + x)} - 1 = x,
+\]
+
+即函数 $I(y) = e^r - 1$ 是 $L(x) = \ln (1 + x)$ 的反函数。以 $L^{*}(x)$ 和 $I^{*}(y)$ 分别记 $L(x)$ 和 $I(y)$ 在方阵 $N_{i}$ 及 $\ln (I + N_{i})$ 的代表多项式，也就是说说 $I^{*}(y)$ 和 $L^{*}(x)$ 是（7.10.11）和（7.10.10）式中幂级数的前 $k_{i}$ 项部分和。注意关系式（7.10.13）中前 $k_{i}$ 项的系数关系并不涉及更高次的项，因此在略去（7.10.11）和（7.10.10）式中高次项以后（7.10.12）式仍然成立（例如略去2次以上项为 $x = a_{1}b_{1}x$ ，略去3次以上项为 $x = a_{1}b_{1}x + a_{1}b_{2}x^{2} + a_{2}b_{3}x^{2}$ ，等等），换句话说有
+
+\[
+I ^ {*} (L ^ {*} (x)) = x.
+\]
+
+两边在 $N_{i}$ 的取值为
+
+\[
+N _ {i} = I ^ {*} \left(L ^ {*} \left(N _ {i}\right)\right) = \mathrm{e} ^ {\ln (I + N _ {i})} - I,
+\]
+
+即 $\exp (\ln (I + N_i)) = I + N_i$ ，又因对 $c\in F$ 由定义7.11显然有 $\exp (cI + A) =$ $\exp (cI)\cdot \exp A,\ln (cA) = (\ln c)I + \ln A$ ，故
+
+\[
+\begin{array}{r l} J _ {i} & = \exp (\ln \lambda_ {i}) \cdot (I + N _ {i} / \lambda_ {i}) = \exp (\ln (\lambda_ {i} I)) \cdot \exp (\ln (I + N _ {i} / \lambda_ {i})) \\ & = \exp (\ln (\lambda_ {i} (I + N _ {i} / \lambda_ {i}))) \\ & = \exp (\ln J _ {i}). \end{array}
+\]
+
+注记1 系2的证明方法对一般的反函数及复合函数决定的方阵函数均可利用。但应注意方阵函数是否有定义。
+
+注记2 在系2和系1(2)中，复变量函数 $\sqrt{\lambda}, \lambda^{1/k}$ ， $\ln \lambda$ 本为“多值函数”，我们在适当取区域 $D$ 之后定义了一个“单值分支”，从而得到单值函数。但这种“单值分支”的选取不是唯一的，所以可以定义多个方阵对数函数 $\ln A$ 等。或者也可以说方阵函数 $\ln A, \sqrt{A}, A^{1/k}$ 均是多值的。
+
+我们知道，方阵多项式可用(7.10.1)式和(7.10.5)式两种方法求值。因此，当函数 $f(\lambda)$ 有幂级数表示时，比如 $f(\lambda) = \sum_{k=0}^{n} a_k A^k$ ，除用定义7.11的方法外，我们还可考虑用部分和 $\sum_{k=0}^{r} a_k A^k$ 的极限求 $f(A)$ 。下面证明，当此极限存在时，与定义7.11中 $f(A)$ 一致。
+
+\par\noindent\textbf{定义7.12}\quad （1）设方阵序列 $\{B_t\}_{t=0}^{\infty}$，其中
+
+\[
+B_t=(b_{ij}^{(t)})_{1\le i,j\le n}\qquad(t=0,1,\ldots).
+\]
+
+若每个系数序列 $\{b_{ij}^{(t)}\}_{t=0}^{\infty}$ 都收敛，记 $b_{ij}=\lim_{t\to\infty}b_{ij}^{(t)}$，则称方阵序列 $\{B_t\}$ 收敛，极限为 $B=(b_{ij})$，记为
+
+\[
+\lim_{t\to\infty}B_t=(\lim_{t\to\infty}b_{ij}^{(t)})_{i,j}=B.
+\]
+
+(2) 设有级数 $f(\lambda) = \sum_{k=0}^{\infty} a_k \lambda^k$ ，A 为复方阵。记
+
+\[
+B _ {t} = \sum_ {k = 0} ^ {t} a _ {k} A ^ {k}.
+\]
+
+若 $\lim_{i\to \infty}B_i = B$ ，则称方阵幂级数 $\sum_{k = 0}^{\infty}a_kA^k$ 收敛于 $B$ ，记为 $\sum_{k = 0}^{\infty}a_kA^k = B.$ 若 $\{B_i\}$
+
+不收敛，则称此方阵幂级数发散.
+
+\par\noindent\textbf{定理7.18}\quad 设 $f(\lambda)=\sum_{k=0}^{\infty}a_k\lambda^k$ 为复系数幂级数，$A$ 为 $n$ 阶复方阵，极小多项式为 $m(\lambda)=\prod_{i=1}^{r}(\lambda-\lambda_i)^{k_i}$，其中 $\lambda_i$ 互异。
+
+(1) 若方阵幂级数 $\sum_{k=0}^{\infty}a_kA^k$ 收敛于 $B$，则按定义7.11以各特征值处的收敛导数级数值定义 $f(A)$，且 $f(A)=B$。
+
+(2) 设标量幂级数 $\sum_{k=0}^{\infty}a_k\lambda^k$ 的收敛半径为 $R$。若全部 $|\lambda_i|<R$，则 $\sum_{k=0}^{\infty}a_kA^k$ 收敛；若某 $|\lambda_i|>R$，则发散。边界须按(3)判断。
+
+(3) 方阵幂级数 $\sum_{k=0}^{\infty}a_kA^k$ 收敛当且仅当以下数值级数均收敛：
+
+\[
+f ^ {(j)} \left(\lambda_ {i}\right) = \sum_ {k = j} ^ {\infty} k (k - 1) \dots (k - j + 1) a _ {k} \lambda_ {i} ^ {k - j} \binom {1 \leqslant i \leqslant r,} {0 \leqslant j \leqslant k _ {i} - 1}.
+\]
+
+证明（1）仍设 $A$ 的Jordan标准形如(7.10.2)式．记多项式
+
+\[
+f _ {i} (\lambda) = \sum_ {k = 0} ^ {i} a _ {k} \lambda^ {k},
+\]
+
+则
+
+\[
+\begin{array}{l} B = \lim _ {i \to \infty} (A) = \lim _ {i \to \infty} (P \text {diag} (J _ {1}, \dots , J _ {r}) P ^ {- 1}) \\ = \lim _ {i \to \infty} (P \text {diag} (f _ {i} (J _ {1}), \dots , f _ {i} (J _ {r})) P ^ {- 1}) \\ = \lim _ {i \to \infty} (P \text {diag} (\sum_ {j = 1} ^ {k _ {1} - 1} \frac {1}{j !} f _ {i} ^ {(j)} (\lambda_ {1}) N _ {i} ^ {j}, \dots) P ^ {- 1}) \\ = P \text {diag} (\sum_ {j = 1} ^ {k _ {1} - 1} \frac {1}{j !} N _ {i} ^ {j} \lim _ {i \to \infty} f _ {i} ^ {(j)} (\lambda_ {1}), \dots) P ^ {- 1}. \end{array}
+\]
+
+故 $\lim_{t\to\infty}f_{t}(A)$ 的收敛性等价于以下数值级数的收敛性；
+
+\[
+\lim _ {i \rightarrow \infty} f _ {i} ^ {(j)} (\lambda_ {i}) \quad (1 \leqslant i \leqslant r, 0 \leqslant j \leqslant k _ {i} - 1).\tag{7.10.14}
+\]
+
+故知 $\lim_{i\to \infty}f_i^{(i)}(\lambda_i) = f^{(i)}(\lambda_i)$ ，由定义7.11知 $f(A) = B$
+
+(2) 当 $\max_{i} |\lambda_{i}| < R$ 时，由幂级收敛性质知 (7.10.14) 式中的级数均收敛，故 $\lim_{i \to \infty} f_{i}(A)$ 收敛。反之若 $|\lambda_{i}| > R$ ，则 $\lim_{i \to \infty} f_{i}(\lambda_{i})$ 不收敛，故得欲证。
+
+(3) (7.10.14)式中的幂级数恰为定理7.18(3)中的数值幂级数，故得
+
+欲证.
+
+系3 当方阵 $A$ 的复特征根均在圆 $\left|\lambda\right| < R$ 内时（ $R$ 见下），下列方阵函数可由相应的方阵幂级数（极限）得出：
+
+(1) $e^{A} = \sum_{k=0}^{\infty} \frac{1}{k!} A^{k} \quad (R = \infty)$ ;
+
+(2) $\sin A = \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{(2k-1)!} A^{2k-1} (R = \infty)$ ;
+
+(3) $\cos A = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k)!} A^{2k}$ ( $R = \infty$ );
+
+(4) $\ln (I + A) = \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{k} A^k$ ( $R = 1$ );
+
+\[
+(I + A) ^ {a} = \sum_ {k = 0} ^ {\infty} \binom {a} {k} A ^ {k} (R = 1, a \in \mathbb {R}),
+\]
+
+其中 $\binom{a}{k}=a(a-1)\cdots(a-k+1)/k!$ .
+
+虽然由数域上函数 $f(\lambda)$ 构作出的方阵函数 $f(A)$ 保留了许多 $f(\lambda)$ 的性质（如定理7.17\textasciitilde{}定理7.18和系1\textasciitilde{}系3），但凡涉及不同方阵交换的就与原来的函数性质大不一样．例如对不同方阵 $A$ ， $B$ 来说，
+
+\[
+\mathrm{e} ^ {A} \mathrm{e} ^ {B}, \mathrm{e} ^ {A + B}, \mathrm{e} ^ {B} \mathrm{e} ^ {A}
+\]
+
+三者一般互不相等，作为简单例子可设
+
+\[
+A = \left[ \begin{array}{c c} 0 & 1 \\ 0 & 0 \end{array} \right], B = \left[ \begin{array}{c c} 0 & 0 \\ 1 & 0 \end{array} \right],
+\]
+
+则易知
+
+\[
+\mathrm{e} ^ {A} = \left[ \begin{array}{c c} 1 & 1 \\ 0 & 1 \end{array} \right], \mathrm{e} ^ {B} = \left[ \begin{array}{c c} 1 & 0 \\ 1 & 1 \end{array} \right], \mathrm{e} ^ {A} \mathrm{e} ^ {B} = \left[ \begin{array}{c c} 2 & 1 \\ 1 & 1 \end{array} \right], \mathrm{e} ^ {B} \mathrm{e} ^ {A} = \left[ \begin{array}{c c} 1 & 1 \\ 1 & 2 \end{array} \right],
+\]
+
+而由 $A + B = PJP^{-1} = \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} 1 / 2 & 1 / 2 \\ -1 / 2 & 1 / 2 \end{bmatrix}$ ，知
+
+\[
+\begin{array}{r l} \mathrm{e} ^ {A + B} & = \left[ \begin{array}{c c} 1 & - 1 \\ 1 & 1 \end{array} \right] \left[ \begin{array}{c c} \mathrm{e} & 0 \\ 0 & \mathrm{e} ^ {- 1} \end{array} \right] \left[ \begin{array}{c c} 1 / 2 & 1 / 2 \\ - 1 / 2 & 1 / 2 \end{array} \right] \\ & = \left[ \begin{array}{c c} (\mathrm{e} + \mathrm{e} ^ {- 1}) / 2 & (\mathrm{e} - \mathrm{e} ^ {- 1}) / 2 \\ (\mathrm{e} - \mathrm{e} ^ {- 1}) / 2 & (\mathrm{e} + \mathrm{e} ^ {- 1}) / 2 \end{array} \right]. \end{array}
+\]
+
+但当 A 与 B 可交换时，我们确定有下面的结论.
+
+系4 设方阵 $A$ 与 $B$ 满足 $AB = BA$ ，则
+
+\[
+\mathrm{e} ^ {A} \mathrm{e} ^ {B} = \mathrm{e} ^ {A + B} = \mathrm{e} ^ {B} \mathrm{e} ^ {A}.
+\]
+
+证明
+
+\[
+\begin{array}{r l} \mathrm{e} ^ {A} \mathrm{e} ^ {B} & = \Big (\lim _ {t \to \infty} \sum_ {k = 0} ^ {t} \frac {1}{k !} A ^ {k} \Big) \Big (\lim _ {t \to \infty} \sum_ {j = 0} ^ {t} \frac {1}{j !} B ^ {j} \Big) \\ & = \lim _ {t \to \infty} \Big (\Big (\sum_ {k = 0} ^ {t} \frac {1}{k !} A ^ {k} \Big) \Big (\sum_ {j = 0} ^ {t} \frac {1}{j !} B ^ {j} \Big) \Big) \\ & = \lim _ {t \to \infty} \Big (\sum_ {k = 0} ^ {t} \sum_ {j = 0} ^ {t} \frac {1}{k ! j !} A ^ {k} B ^ {j} \Big). \end{array}
+\]
+
+换变数，令 $k + j = u$ 则
+
+\[
+\mathrm{e} ^ {A} \mathrm{e} ^ {B} = \lim _ {t \rightarrow \infty} \left(\sum_ {n = 0} ^ {t} \sum_ {k = 0} ^ {n} \frac {A ^ {k} B ^ {n - k}}{k ! (u - k) !} + C\right) = \lim _ {t \rightarrow \infty} \left(\sum_ {n = 0} ^ {t} \frac {1}{u !} (A + B) ^ {*} + C\right),
+\]
+
+其中 $C$ 是 $t < k + j \leqslant 2t$ 的各项之和，项数小于 $t^2$ 。记 $A$ 与 $B$ 的元素绝对值的一个上界为 $a$ ，不妨设 $a > 1$ 。容易看出 $A^k$ 的每个元素的绝对值小于 $(na)^k (n$ 为 $A$ 的阶)。于是知 $A^k B^j$ 的每个元素的绝对值均小于 $(na)^{2i}$ 。故方阵 $C$ 的每个元素的绝对值均小于
+
+\[
+t ^ {2} \cdot \frac {(n a) ^ {2 t}}{\left(\frac {t}{2}\right) !},
+\]
+
+显然此数趋于0(当 $t$ 趋于 $\infty$ )，故 $\lim C = 0$ . 故知
+
+\[
+\mathrm{e} ^ {A} \mathrm{e} ^ {B} = \lim _ {t \rightarrow \infty} \sum_ {n = 0} ^ {t} \frac {1}{u !} (A + B) ^ {n} = \mathrm{e} ^ {A + B},
+\]
+
+系4得证.
+
+\section{与 $A$ 可交换的方阵}
+
+设 n 阶复方阵 $A = PJP^{-1} = P\text{diag}(J_{1}, \cdots, J_{s})P^{-1}$ ， $J_{i} = \lambda_{i}I + N_{i}$ 为 $k_{i}$ 阶 Jordan 块。我们来求出与 A 可交换的所有可能的复方阵 B。记
+
+\[
+B = P B _ {1} P ^ {- 1},
+\]
+
+则 $AB = BA$ 相当于 $JB_{1} = B_{1}J$ ，把 $B_{1}$ 按 $J$ 的分块相应分块 $B_{1} = (B_{4})$ ，于是 $JB_{1} = B_{1}J$ 当且仅当
+
+\[
+J _ {i} B _ {i j} = B _ {i j} J _ {j} \quad (1 \leqslant i, j \leqslant s).\tag{7.11.1}
+\]
+
+当 $\lambda_{i} \neq \lambda_{j}$ 时，由第6.8节例6.14知 $B_{ij} = 0$ 。也可如下看出：
+
+\[
+\begin{array}{c} N _ {i} B _ {i j} = B _ {i j} \big (\big (\lambda_ {j} - \lambda_ {i} \big) I + N _ {j} \big), \\ 0 = N _ {i} ^ {*} B _ {i j} = B _ {i j} \big (\big (\lambda_ {j} - \lambda_ {i} \big) I + N _ {j} \big) ^ {*}. \end{array}
+\]
+
+由于 $(\lambda_{j}-\lambda_{s})I+N_{j}$ 非奇异，故 $B_{ij}=0$ .
+
+当 $\lambda_{i} = \lambda_{j}$ 时，(7.11.1)式即为
+
+\[
+N _ {i} B _ {\psi} = B _ {\psi} N _ {j}, \quad N _ {i} = \left[ \begin{array}{c c c c} 0 & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & 0 \end{array} \right],
+\]
+
+记 $B_{ij} = (b_{ss})(1\leqslant u\leqslant p,1\leqslant v\leqslant q)$ ，比较上式对应系数即知
+
+\[
+\begin{array}{c} b _ {u - 1, v} = b _ {u, v + 1}, \\ b _ {1 2} = b _ {1 3} = \dots = b _ {1 q} = 0, b _ {1 q} = b _ {2 q} = \dots = b _ {p - 1, q} = 0, \end{array}
+\]
+
+故(7.11.1)式成立当且仅当 $B_{ij}$ 形如
+
+\[
+\left[ \begin{array}{c c c c c c c} b _ {1} & 0 & \dots & \dots & \dots & \dots & 0 \\ b _ {2} & \ddots & \ddots & & & & \vdots \\ \vdots & \ddots & \ddots & \ddots & & & \vdots \\ b _ {r} & \dots & b _ {2} & b _ {1} & 0 & \dots & 0 \end{array} \right]
+\]
+
+或
+
+\[
+\left[ \begin{array}{c c c c} 0 & \dots & \dots & 0 \\ \vdots & & & \vdots \\ 0 & & & \vdots \\ b _ {1} & \ddots & & \vdots \\ b _ {2} & \ddots & \ddots & \vdots \\ \vdots & \ddots & \ddots & 0 \\ b _ {p} & \dots & b _ {2} & b _ {1} \end{array} \right],
+\]
+
+我们把这样的 $B_{ij}$ 称为下三角形分层矩阵.
+
+\par\noindent\textbf{定理7.19}\quad 设复方阵 $A$ 的Jordan标准形为 $J$ ，即
+
+\[
+A = P J P ^ {- 1} = P \operatorname{diag} \left(J _ {1}, \dots , J _ {s}\right) P ^ {- 1},
+\]
+
+其中
+
+\[
+J _ {i} = \lambda_ {i} I + N _ {i} = \left[ \begin{array}{c c c c} \lambda_ {i} & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & \lambda_ {i} \end{array} \right],
+\]
+
+那么与 $A$ 可交换的方阵恰为所有可能方阵
+
+\[
+B = P B _ {1} P ^ {- 1} = P (B _ {\bar {q}}) P ^ {- 1}.
+\]
+
+其中 $B_{1} = (B_{ij})$ 是与 $J$ 相应分块的方阵且
+
+\[
+B _ {v} = \left\{ \begin{array}{l l} 0, & \text {当} \lambda_ {i} \neq \lambda_ {j}; \\ \text {下三角形分层矩阵，} & \text {当} \lambda_ {i} = \lambda_ {j}. \end{array} \right.
+\]
+
+\par\noindent\textbf{例7.26}\quad 设
+
+\[
+A = P \left[ \begin{array}{c c c c c c c c c} \lambda_ {1} & & & & & & & \\ 1 & \lambda_ {1} & & & & & & \\ & 1 & \lambda_ {1} & & & & & \\ & & 1 & \lambda_ {1} & & & & \\ \hline \hline & & & & \lambda_ {1} & & & \\ & & & & 1 & \lambda_ {1} & & \\ \hline \hline & & & & & & \lambda_ {2} \\ \hline \hline \end{array} \right] P ^ {- 1} (\lambda_ {1} \neq \lambda_ {2}),
+\]
+
+则
+
+\[
+B = P \left[ \begin{array}{c c c c c c c c} a _ {1} & & & & 0 & & \\ a _ {2} & a _ {1} & & & 0 & & \\ a _ {3} & a _ {2} & a _ {1} & & d _ {1} & & \\ a _ {4} & a _ {3} & a _ {2} & a _ {1} & d _ {2} & d _ {1} & \\ \hline e _ {1} & 0 & 0 & 0 & b _ {1} & 0 & \\ e _ {2} & e _ {1} & 0 & 0 & b _ {2} & b _ {1} & \\ \hline \end{array} \right] P ^ {- 1}.
+\]
+
+如果和上节定理比较我们会看到，只有 A 的任意两个 Jordan 块的特征根互不相同时，与 A 可交换的方阵才只能为 A 的多项式。这也相当于 A 在 C 上的初等因子为互不相同的一次式的幂；亦即不变因子为 $1, \cdots, 1, m(\lambda)$ ；也就是说 A 相似于友阵 $C(m(\lambda))$ ；或者说 A 是循环线性空间上变换 $\omega$ 的方阵。因而有下面的结论：
+
+系1 当且仅当方阵 $A$ 相似于某多项式的友阵时，与 $A$ 可换的方阵只能是 $A$ 的多项式。换句话说，若 $\mathcal{A}$ 为线性空间 $V$ 的线性变换，则当且仅当 $V$ 是循环空间（对 $\mathcal{A}$ ）时，与 $\mathcal{A}$ 可交换的 $V$ 的线性变换只能是 $\mathcal{A}$ 的多项式。
+
+系1也可直接证明如下：若 $P^{-1}AP = C$ 为 $g(\lambda)$ 的友阵， $B$ 与 $A$ 可交换，记 $B_{1} = P^{-1}BP$ 。取 $\varepsilon = (1,0,\dots,0)^{\top}$ ，知 $\varepsilon, C\varepsilon, \dots, C^{n-1}\varepsilon$ 恰为 $F^{(n)}$ 的自然基（ $n$ 为 $A$ 的阶）。故
+
+\[
+B _ {1} = B _ {1} (\varepsilon , C \varepsilon , \dots , C ^ {n - 1} \varepsilon) = (B _ {1} \varepsilon , \dots , C ^ {n - 1} B _ {1} \varepsilon).
+\]
+
+记 $B_{1}\varepsilon = \sum_{i = 0}^{n - 1}b_{i}(C^{i}\varepsilon)$ ，则由上式知
+
+\[
+B _ {1} = \sum_ {i} b _ {i} C ^ {i} (\varepsilon , \dots , C ^ {n - 1} \varepsilon) = \sum_ {i} b _ {i} C ^ {i}.
+\]
+
+故 $B = PB_{1}P^{-1} = \sum_{i}b_{i}(PC^{i}P^{-1}) = \sum_{i}b_{i}A^{i}$ 为 $A$ 的多项式.
+
+反之，设 $A$ 不相似于友阵，即 $A$ 的有理标准形为
+
+\[
+P ^ {- 1} A P = \operatorname{diag} \left(C _ {1}, \dots , C _ {r}\right),
+\]
+
+其中 $C_i$ 是 $d_i(\lambda)$ 的友阵， $d_i \mid d_{i+1}$ ，记 $P^{-1}BP = (B_{ij})$ ，则 $AB = BA$ 相当于
+
+\[
+C _ {i} B _ {i j} = B _ {i j} C _ {j}.\tag{7.11.2}
+\]
+
+由第6.8节例6.14知道：(7.11.2)式有非零的解 $B_{ij}$ 当且仅当 $C_i$ 与 $C_j$ 有公共特征根。现因 $d_i \mid d_j$ （设 $i < j$ ），故有非零的 $B_{ij}$ 使(7.11.2)式成立。此时 $B$ 不是 $A$ 的多项式。
+
+\par\noindent\textbf{定理7.20}\quad 以 $\mathcal{C}(A)$ 记与方阵 $A$ 可变换的方阵全体，则 $\mathcal{C}(\mathcal{C}(A))$ 为 $A$ 的多项式集，也就是说，若 $M$ 与所有和 $A$ 可交换的方阵 $B$ 均可变换，则 $M$ 只能是 $A$ 的多项式.
+
+证明 仍设 $A$ 如定理7.19. 取 $B \in \mathcal{C}(A)$ 使 $B_{ij} = 0$ (当 $i \neq j$ ), 并使 $B_{ii} = a_i I + N_i$ , 且 $a_i \neq a_j$ (当 $i \neq j$ ), 若 $M$ 与 $B$ 可交换, 由定理7.19可知
+
+\[
+M = P M _ {1} P ^ {- 1} = P \left(M _ {0}\right) P ^ {- 1},
+\]
+
+其中 $M_{1} = (M_{0})$ 是与 $J$ 相应分块的方阵且 $M_{ij} = 0$ （当 $i \neq j$ ）， $M_{ii}$ 为下三角形分层方阵 $(i = 1, \dots, s)$ 。只需再证明当 $\lambda_{i} = \lambda_{j}$ 时， $M_{ii}$ 与 $M_{ji}$ 各层上元素对应相等。为此不妨设 $i < j$ 且 $k_{i} \geqslant k_{j}$ ( $k_{i}$ 为 $J_{i}$ 的阶)。并设
+
+\[
+M _ {n} = \left[ \begin{array}{c c c c} x _ {1} & & & \\ x _ {2} & \ddots & & \\ \ddots & \ddots & \ddots & \\ \ddots & \ddots & x _ {2} & x _ {1} \end{array} \right] = \left[ \begin{array}{c c} X _ {1} & 0 \\ X _ {2} & X _ {3} \end{array} \right] _ {k _ {1} \times k _ {1}}, X _ {3} = \left[ \begin{array}{c c c c} x _ {1} & & & \\ x _ {2} & \ddots & & \\ \ddots & \ddots & \ddots & \\ \ddots & \ddots & x _ {2} & x _ {1} \end{array} \right] _ {k _ {1} \times k _ {1}},
+\]
+
+\[
+M _ {\tilde {y}} = \left[ \begin{array}{c c c c} y _ {1} & & & \\ y _ {2} & \ddots & & \\ \ddots & \ddots & \ddots & \\ \ddots & \ddots & y _ {2} & y _ {1} \end{array} \right] _ {k _ {i} \times k _ {j}}
+\]
+
+我们再取 $B \in \mathcal{C}(A)$ 使 $B_{ij} = \left[ \begin{array}{c}0\\ I \end{array} \right]_{k_1 \times k_j}$ ，而 $B_{im} = 0$ （当 $u \neq i$ 或 $v \neq j$ ）。于是由 $B_{1}M_{1}$
+
+$= M_{1}B_{1}$ ，知
+
+\[
+B _ {i j} M _ {j i} = M _ {i i} B _ {i j},
+\]
+
+即
+
+\[
+\left[ \begin{array}{c} 0 \\ M _ {j i} \end{array} \right] = \left[ \begin{array}{c} 0 \\ X _ {3} \end{array} \right].
+\]
+
+故知 $M_{ij} = X_{3}$ ，即 $M_{u}$ 与 $M_{ij}$ 的前 $k_{j}$ 层元素相同。由上节定理知 $M$ 必为 $A$ 的多项式。
+
+系2 若方阵 $A$ 可逆，则 $A^{-1}$ 是 $A$ 的多项式.
+
+证明 设 B 与 A 可交换，则由 AB = BA 可知 $BA^{-1} = A^{-1}B$ 。故知 $A^{-1} \in \mathcal{C}(\mathcal{C}(A))$ ，故 $A^{-1}$ 是 A 的多项式。
+
+\par\noindent\textbf{例7.27}\quad 若一组两两可交换的方阵 $A_{i}(i \in S)$ 都可对角化，则存在方阵 P 使 $P^{-1}A_{i}P$ 均为对角形 $(i \in S)$ .
+
+证明（对方阵阶数归纳）首先若每个 $A_{i}$ 都只有一个特征根（重根不计），则 $A_{i}$ 相似于纯量矩阵 $\lambda_{i}I$ （因 $A_{i}$ 可对角化），故 $A_{i} = \lambda_{i}I$ 定理已证明。因此我们不妨设 $A_{0}$ 有两个以上互异特征根 $(0\in S)$ ，故有 $P_0$ 使
+
+\[
+P _ {0} ^ {- 1} A _ {0} P _ {0} = \left[ \begin{array}{c c c} {\lambda_ {1} I} & & \\ & {\ddots} & \\ & & {\lambda_ {i} I} \end{array} \right], t \geqslant 2, \lambda_ {i} \neq \lambda_ {j} (\text {当} i \neq j).
+\]
+
+对 $i \in S$ ，由 $A_0 A_i = A_i A_0$ 知
+
+\[
+P _ {0} ^ {- 1} A _ {i} P _ {0} = \left[ \begin{array}{c c c} B _ {i i} & & \\ & \ddots & \\ & & B _ {u} \end{array} \right].
+\]
+
+显然 $B_{ij}$ 仍相似于对角形 $(j=1,\cdots,t)$ ，由数学归纳法可设存在 $Q_{j}$ 使得 $Q_{j}^{-1}B_{ij}Q_{j}$ 对每个 i 均为对角形 $(j=1,\cdots,t)$ ，令
+
+\[
+P = P _ {0} \left[ \begin{array}{c c c} Q _ {1} & & \\ & \ddots & \\ & & Q _ {t} \end{array} \right],
+\]
+
+即知 $P^{-1}A_{i}P$ 均为对角形 $(i \in S)$ .
+
+练习 由定理7.19说明，若方阵 $A, B$ 可交换，则
+
+(1) A 的根子空间均是 B 的不变子空间；
+
+(2) A 的特征子空间均是 B 的不变子空间.
+
+\section{模及其分解}
+
+模(module)是线性空间和加法群的推广，很重要。前面的论述大多适用于模，尤其是主理想整环上的模，因此现在顺便对模作简介。由此可对空间的分解理解更深透。
+
+通俗地说，模就是“环上的线性空间”（当然不是真正的线性空间）。也就是说，线性空间 $V$ 的定义5.1中将“域 $F$ ”都换成“环 $R$ ”后，则 $V$ 就称为环 $R$ 上的模。
+
+\par\noindent\textbf{定义7.13}\quad 设 $R$ 为含幺交换环， $M$ 是加法(Abel)群。如果 $R$ 和 $M$ 的元素之间有数乘运算（即映射 $R \times M \to M$ ）满足： $k(x + y) = kx + ky$ ， $(k_1 + k_2)x = k_1x + k_2x$ ， $(k_1k_2)x = k_1(k_2x)$ ， $1x = x$ （对 $x, y \in M, k_1, k_2 \in R$ ），则称 $M$ 为 $R$ 上的模，或 $R - \text{模}$ 。
+
+例如，域 F 上的线性空间 V 是 F 上的模。带线性变换 σ 的线性空间 V 是多项式环 F[λ] 上的模 (λ 是不定元，数乘定义为 g(λ) α = g(σ)/α)。特别法 (Abel) 群 M 是整数环 Z 上的模 (数乘 nx = x + ... + x, (-n) x = -(nx))。特别地，Z/6 Z，Z 都是 Z - 模。环 R 自身是 R - 模。R $^{(a)}$ = | (a₁, ..., aₙ)ᵀ | a ∈ R, 1 ≤ i ≤ n | 是 R - 模，R' = | (a₁, ..., aₙ) | 也是 R - 模。模与线性空间相似处很多，但又有不同。最大的区别是，模不一定有基。
+
+模的以下概念的定义都完全类似于线性空间的相应定义：子模、和、直和、线性放射（同志）、线性变换（自同志）、（线性）同构、线性组合、线性生成（张成）、线性相关、线性无关、商模、零化子等。环 R作为一模，其子模 A 即为 R 的理想（即 A 是加法子群且 $\tau\omega \in A$ （对 $r \in R, a \in A$ ），例如 $R^{(*)} = R \oplus \oplus R$ 是 n 个 R （作为 R-模）的外直相。商模和商间（5.5 节）的定义完全相同，是基于加法群的商模；设方法群 A 有子群 B，将 A 的元素分类：若 $a_{1}, a_{2} \oplus B$ ，则 $a_{1}, a_{2}$ 同类。记 a 所存在的类别 $\overline{a_{1}} = A_{1} + a_{2} = a_{1} + a_{2}$ ，则所有的类构成的集合 $A/B = |A|$ 为加法群，称为商模。模 M 和子模 N 都是加法群，故可先作商模 M/N，再定义数乘 k= $\overline{k}$ ，则 M/N 成为 R，即为商模。
+
+设 $S$ 是模 $M$ 的子集合，如果 $S$ 能（在 $R$ 上线性）生成 $M$ （即 $M$ 的元素均可表为有限和 $\sum_{r,s_i}(r_i\in R,s_i\in S)$ ，则称 $S$ 为 $M$ 的生成元素。如果 $M$ 能由有限个元素生成，则称 $M$ 是有限生成的。如果 $M$ 能由一个元素生成（即存在 $\alpha \in M$ 使 $M = R\alpha = |k\alpha |k\in R|$ ），则称 $M$ 是循环模。若存在 $k\in R$ 使 $k\alpha = 0$ ，则称 $\alpha$ 为扭元素，否则称为自由元。扭元素全体是子模，称为扭子模。若 $M$ 的元素均为扭元素，则称 $M$ 为扭模。环 $R$ 作为 $R-$ 模是循环模， $R = R1$ 。Z/6Z和Z
+
+作为Z-模都是循环模，前者是扭模.
+
+如果 $R$ -模 $M$ 有子集组合 $\{a\}$ , 线性无关且成 $M$ , 则称 $|e_1|$ 是 $M$ 的墓或 $R$ -基。有的基模称为自由模。此时 $M$ 中元素可唯一表为有限和 $\alpha = \sum r_i e_i (r_e \in R)$ 。任意两基的元素个数（基数）相同，称为 $M$ 的 $R$ -秩，记为 $\mathrm{rank}_k(M)$ 。例如 $R^2$ 是自由 $R$ -模，秩为 $n$ ，有（自然）基 $e_1, \cdots, e_r$ ，其中 $e_r = (0, \cdots, 0, 1, \cdots, 0, 7)$ 的 $i$ 分量为 1。秩为 $n$ 的自由 $R$ -模同构于 $R^{C/D}$ 。 $Z$ 作为 $Z$ 模是自由模。 $Z/6$ 作为 $Z$ -模是扭模，没有基，没有线性无关的元素；例如 $\overline{1}$ 是线性相关的，因为 $\overline{6}, \overline{1} = I + +, +I + 6 - \overline{1} = 0$ 。带线性变换 $\overline{n}$ 的 $N$ 维线性空间 $V$ 作为 $\left|F\right| = \overline{1}$ 模是扭模，是有限生成的，子模即不变子空间，循环了模即循环子空间。
+
+\subsection{主理想环上的模}
+
+以下设 $R$ 为主理想整环(PID)，即每个理想都是主理想（即可写为 $Ra$ ），这相当于 $R$ 中任意两元 $a, b$ 有Bézout等式： $sa + tb = d$ （ $d$ 为 $a, b$ 的最大公因子）。主理想整环是唯一析因整环，其不可约元称为素元。欧几里得整环（即有带余除法的整环）均为主理想整环。例如整数环Z，域上多项式环 $F[\lambda]$ 。
+
+元素和模的(最小)零化子，可以和带线性变换 $s$ 的 $V(F[\lambda] - \text{模})$ 中同样定义。如果 $\alpha$ 的最小零化子为 $d$ ，则 $\alpha$ 生成的循环模 $R\alpha \cong R / Rd$ 。事实上由满射线性映射 $R \longrightarrow M$ ， $r \longmapsto r\alpha$ ，核为 $Rd$ 即知。这正如7.4节的注记。
+
+\par\noindent\textbf{引理7.7}\quad 主理想整环 $R$ 上的自由模 $M$ 的子模 $N$ 是自由模，且 $\operatorname{rank}(N) \leqslant \operatorname{rank}(M)$ .
+
+证明我们仅对 $n = \text{rank}(M)$ 有有限释证明. 不始设 $M = R^*$ . 用数学归纳法。当 $n = 1$ 时, 子模 $N$ 即是理想, 故 $N = R_{\infty} \cong R$ 是自由的. 设引差则小于 $n$ 的情形成立, 并设 $N^{\prime}$ 是 $R^{\prime}$ 的子模。令 $N_{\gamma}$ 为最后分量为 $0$ 的 $N$ 中元素集, $N_{\gamma}$ 为 $(0, \cdots, 0, x_{\gamma})$ 全体 (其中 $x_{\gamma}$ 在 $N$ 中某元素的最后分量)。 $N_{\gamma}$ 同构于 $R^{''}$ 的某子模, 设其基为 $a_{1}, \cdots, a_{k}$ ( $0 \leqslant k \leqslant n - 1$ ). $N_{\gamma}$ 同构于 $R$ 的某子模, 若非零则设基为 $(0, \cdots, 0, b_{\gamma})$ , 其中 $b = (b_{1}, \cdots, b_{k}) \in N$ . 断言 $a_{1}, \cdots, a_{k}, b$ 为 $N$ 的基: (1) 若 $a_{1} + a_{1} + \cdots + a_{k} + a_{k} + \lambda_{\gamma}$ , 则 $b_{\gamma} - b = (a_{1} + \cdots + a_{k} + a_{k}) \in N$ , 的最后分量应为 $0$ , 故 $b_{\gamma} = 0$ . 从而所有 $\lambda_{\gamma} = 0$ . (2) 若 $x = (x_{1}, \cdots, x_{\gamma}) \in N$ , 则 $(0, \cdots, 0, x_{\gamma}) = r b$ , 故 $x - r b \in N$ , 可由 $\lambda_{\gamma}, \cdots, a_{k} \in$ 生域.
+
+\par\noindent\textbf{定理7.21}\quad (主理想整环上模的基本定理,循环分解) 主理想整环 R 上的有限生成模 M 可分解为循环模的直和
+
+\[
+M = R \alpha_ {1} \oplus \dots \oplus R \alpha_ {n} \cong (R / R d _ {1}) \oplus \dots \oplus (R / R d _ {i}) \oplus R ^ {\prime},\tag{7.12.1}
+\]
+
+其中 $\alpha_{i}\in M$ 的最小零化子为 $d_{i}$ ，且 $d_{i}\mid d_{i-1}$ （这里 $d_{1},\cdots,d_{t}$ 非零， $d_{t+1}=\cdots=d_{t+r}=$
+
+0). $(M_{\mathrm{rms}} = R\alpha_{1} \oplus \dots \oplus R\alpha_{r}$ 称为 $M$ 的扭部分， $r$ 称为 $M$ 的（自由）秩， $M_{f} = R\alpha_{i+1} \oplus \dots \oplus R\alpha_{i+r} \cong R'$ 称为自由部分， $\{d_1, \dots, d_n\}$ 称为 $M$ 的不变因子。）
+
+证明 设 M 有生成元素 $\left|\alpha_{1},\cdots,\alpha_{n}\right|$ 。考虑秩为 n 的自由 R-模 $R^{(n)}$ ，以 $\left|e_{1},\cdots,e_{n}\right|$ 为基（例如可设 $\left|e_{i}\right|$ 为 $R^{(n)}$ 的自然基，或互异不定元），以对应 $e_{i}\mapsto\alpha_{i}$ 作线性映射
+
+\[
+\sigma : R ^ {(n)} \longrightarrow M, \sum r _ {i} e _ {i} \mapsto \sum r _ {i} \alpha_ {i}.\tag{7.12.2}
+\]
+
+$\sigma$ 是满射，核 $K = \ker (\sigma)$ 是 $R^{(s)}$ 的子模，故 $M \cong R^{(n)} / K$ 。由引理7.7知 $K$ 是自由模且秩不超过 $n$ 。设 $\{f_1, \dots, f_m\}$ 为 $K$ 的基（或生成元系）， $f_j = c_{ij}e_1 + \dots + c_{nj}e_n$ ， $c_{ij} \in R$ ， $C = (c_{ij})$ ，则
+
+\[
+\left(f _ {1}, \dots , f _ {n}\right) = \left(e _ {1}, \dots , e _ {n}\right) C,\tag{7.12.3}
+\]
+
+对 $R$ 上可逆方阵 $P$ ， $Q$ （方阵 $P$ 可逆当且仅当 $\operatorname{det} P$ 在 $R$ 中可逆），有
+
+\[
+\left(f _ {1}, \dots , f _ {m}\right) Q = \left(e _ {1}, \dots , e _ {n}\right) P P ^ {- 1} C Q,\tag{7.12.4}
+\]
+
+由主理想环 $R$ 上矩阵Smith标准形(定理7.13及其注记2)，可取 $P, Q$ 使
+
+\[
+P ^ {- 1} C Q = \operatorname{diag} \left(d _ {1}, \dots , d _ {i}, 0, \dots , 0\right),\tag{7.12.5}
+\]
+
+其中 $d_{i}|d_{i - 1}, d_{i}\in R$ 称为 $C$ 的不变因子. 于是(7.12.4)式化为
+
+\[
+\left(f _ {1} ^ {\prime}, \dots , f _ {m} ^ {\prime}\right) = \left(e _ {1} ^ {\prime}, \dots , e _ {n} ^ {\prime}\right) \operatorname{diag} \left(d _ {1}, \dots , d _ {t}, 0, \dots , 0\right),\tag{7.12.6}
+\]
+
+\[
+\left(f _ {1} ^ {\prime}, \dots , f _ {m} ^ {\prime}\right) = \left(d _ {1} e _ {1} ^ {\prime}, \dots , d _ {i} e _ {i} ^ {\prime}, 0, \dots , 0\right),\tag{7.12.7}
+\]
+
+其中
+
+\[
+\begin{array}{c} \left(f _ {1}, \dots , f _ {n}\right) Q = \left(f _ {1} ^ {\prime}, \dots , f _ {n} ^ {\prime}\right), \\ \left(e _ {1}, \dots , e _ {n}\right) P = \left(e _ {1} ^ {\prime}, \dots , e _ {n} ^ {\prime}\right), \quad \left(\alpha_ {1}, \dots , \alpha_ {n}\right) P = \left(\alpha_ {1} ^ {\prime}, \dots , \alpha_ {n} ^ {\prime}\right). \end{array}
+\]
+
+由此即知 $\left|f_{i}^{\prime}\right|=\left|d_{i}e_{i}^{\prime}\right|,\left|e_{i}^{\prime}\right|$ 和 $\left\{\alpha_{i}^{\prime}\right|$ 分别为K， $R^{(s)}$ 和M的新生成元系（因P，Q可逆），且 $\sigma(f_{i}^{\prime})=0,\sigma(e_{i})=\alpha_{i}\quad\sigma(e_{i}^{\prime})=\alpha_{i}^{\prime}$ .映射 $\sigma$ 的对应关系如下（ $\eta$ 是包含映射）：
+
+\[
+\begin{array}{c c c} 0 \longrightarrow K \xrightarrow {\eta} R ^ {(n)} \xrightarrow {\sigma} M \longrightarrow 0 \\ | f _ {i} | & | e _ {i} | & | \alpha_ {i} | \\ | f _ {i} ^ {\prime} = d _ {i} e _ {i} ^ {\prime} | & | e _ {i} ^ {\prime} | & | \alpha_ {i} ^ {\prime} | \end{array}\tag{7.12.8}
+\]
+
+于是得到 $M = R\alpha_{1}^{\prime} + \dots + R\alpha_{n}^{\prime}$ ，即为所求直和。事实上， $f_{i}^{\prime} = d_{i}e_{i}^{\prime}$ 在 $\sigma$ 下的像为 $0 = d_{i}\alpha_{i}^{\prime}$ ，由此易知 $d_{i}$ 为 $\alpha_{i}^{\prime}$ 的最小零化子。再证 $M = R\alpha_{1}^{\prime} + \dots + R\alpha_{n}^{\prime}$ 是直和；若 $\sum r_{i}\alpha_{i}^{\prime} = 0$ ，则其原像可表为 $\sum r_{i}e_{i}^{\prime} = \sum c_{i}f_{i}^{\prime} = \sum c_{i}d_{i}e_{i}^{\prime}, r_{i} = c_{i}d_{i}, r_{i}\alpha_{i}^{\prime} = c_{i}d_{i}\alpha_{i}^{\prime} = 0$ ，故为直和。当 $d_{i} = 1$ （或 $R$ 的可逆元）时， $R\alpha_{i}^{\prime} = 0$ ，此零项应从和式中删去。
+
+当 $d_{i} = 0$ （或 $i > m$ ）时， $R\alpha_{i}^{\prime} \cong R$ （因 $R \cong Re_{i}^{\prime} \to R\alpha_{i}^{\prime}$ 的核为 $K \cap Re_{i}^{\prime} = 0$ ）。由 $R\alpha_{i}^{\prime} \cong R / Rd_{i}$ 即得定理中同构（也可由 $M \cong R^{(n)} / K = (\oplus Re_{i}^{\prime}) / (\oplus Rd_{i}e_{i}^{\prime}) = \oplus (Re_{i}^{\prime}) / (Rd_{i}e_{i}^{\prime}) = \oplus (R) / (Rd_{i})$ 得到）。
+
+上述定理中，扭部分还可进一步准素分解，有如下定理：
+
+\par\noindent\textbf{定理7.22}\quad (PID 上扭模的准素分解) 设 M 是主理想整环 R 上有限生成的扭模. M 必有最小零化子，设为 $m=p_{1}^{r_{1}}\cdots p_{s}^{r_{s}}$ (其中 $p_{i}$ 为互异素元, $i=1,\cdots,s$ )，则
+
+\[
+M = \ker (p _ {1} ^ {\prime}) \oplus \dots \oplus \ker (p _ {s} ^ {\prime}),
+\]
+
+\[
+\ker (p _ {i} ^ {\prime}) = \{\alpha \in M   |   p _ {i} ^ {\prime} \alpha = 0 \} = \{\alpha \in M   |   p _ {i} ^ {k} \alpha = 0, \text {对某正整数} k \}.
+\]
+
+证明完全类似于孙子定理或定理7.6. 循环分解与准素分解结合，可得到如下定理.
+
+\par\noindent\textbf{定理7.23}\quad (PID 上扭模的初等因子分解) 设 M 为主理想整环 R 上有限生成的扭模，则
+
+\[
+M = R \alpha_ {1} \oplus \dots \oplus R \alpha_ {i},
+\]
+
+其中 $R\alpha_{i}$ 是准素循环子模（即 $R\alpha_{i}$ 是循环子模，零化子 $p_i^k$ 为素元的幂）.
+
+以上结果应用到 Abel 群（即 Z = 模），即得 Abel 群基本定理：有限生成的加法群 G 为循环群 $G_{i}$ 的直和， $G_{i}$ 的阶为素数幂 $p_{i}^{b}$ 或无限，即 $G_{i} \equiv Z / p_{i}^{b} Z$ 或 Z （循环群的阶即其元素个数，亦即其最小零化子）。例如 $G \equiv Z / 9 Z \oplus Z / 3 Z \oplus Z^{5}$ 。Z / 105 Z = Z 70 ⊕ Z 21 ⊕ Z 15 ≡ Z / 3 Z ⊕ Z / 5 Z ⊕ Z / 7 Z。
+
+应用到“带线性变换 $\mathcal{A}$ 的 $F$ 上 $n$ 维线性空间 $V$ ”，即 $R=F[\lambda]$ 上的模。设 $\{\alpha_{i}\}$ 是 $V$ 的 $F$ -基， $\mathcal{A}$ 的方阵表示为 $A=(a_{q})$ ， $a_{0}\in F$ 。 $A$ 的第 $j$ 列是 $\mathcal{A}_{\alpha_{j}}$ 的坐标列，即 $\lambda\alpha_{j}=\mathcal{A}\alpha_{j}=\sum_{i}a_{0}\alpha_{i}$ 。 $V$ 作为 $F[\lambda]$ -模以 $\{\alpha_{i}\}$ 为生成元。考虑映射 $\sigma: R^{(n)}\longrightarrow V$ ， $\lambda e_{i}\longmapsto \lambda\alpha_{i}=\mathcal{A}\alpha_{i}$ 。 $K=\ker(\sigma)$ 是 $R^{(n)}$ 的(自由)子模。
+
+有趣的是：特征方阵 $A_{\mathrm{r}} = \lambda I - A$ 即为 $C$ （在7.12.3式中； $m = n\pi$ ），即 $A_{\mathrm{r}}$ 的列 $\gamma_{1}, \ldots, \gamma_{s}$ 值给核 $K$ 的 $F[\lambda]$ -基（在 $R^{(s)}$ 的自然基； $\epsilon_{i}$ 下的坐标列）。事实上， $y_{i} = (-a_{i + 1}, -a_{i + 2}, -a_{i + 3}, -a_{i + 4})^{\top}A_{\mathrm{r}} = a_{\mathrm{r}}\sigma_{\mathrm{r}}$ 故 $\sigma_{\mathrm{r}}(\gamma_{1}) = a_{0} \leqslant a_{0} \leqslant a_{0}$ ，即 $y_{i} \in K$ 。而若 $\sum_{j} g_{j}(\lambda) y_{j} = 0$ ，不妨设 $|g_{j}(\lambda)|$ 中以 $g_{j}(\lambda)$ 次数最高，考虑到 $\sum_{j} g_{j}(\lambda) y_{j} = 0$ 的第1分量，得 $g_{j}(\lambda) = \sum_{j} g_{j}(\lambda) a_{0}$ ，左边的次数大于右边次数，矛盾，故 $|\gamma_{j}|$ 在 $F[\lambda]$ 上线性无其。由 rank $(K) \leqslant n$ 如 $|\gamma_{j}|$ 和 $K$ 的基。亦即 $(f_{j}, -f_{j}) = (e_{1}, \cdots, e_{k})A_{1}$ ， $C = A_{k}$ 。故 $A_{k}$ 的不变因子即是 $V$ 的循环分解的不变因子。这就是为什么要先求 $\lambda I - A$ 的不变因子(Smith相抵标准形)和初等因子，才能得到 $V$ 的分解。
+
+由此也易证明定理7.12：若 $\lambda I - B = \hat{P} (\lambda)(\lambda I - A)\hat{Q} (\lambda)$ ，则 $A$ 与 $B$ 相似 $(\hat{P} (\lambda),\hat{Q} (\lambda)$ 为可逆 $\lambda -$ 方阵).为此，在上述讨论中设 $V = F^{(n)}$ ，其线性变换 $\mathcal{A}$ 在基 $|\alpha_{i}|$ 下的方阵为 $A$ ，则有 $(f_{1},\dots ,f_{n}) = (e_{1},\dots ,e_{n})(\lambda I - A)$ .令 $(\hat{f}_j,\dots ,\hat{f}_n) =$ $(f_{1},\dots ,f_{n})\hat{Q} (\lambda),(\hat{e}_{1},\dots ,\hat{e}_{n}) = (e_{1},\dots ,e_{n})\hat{P} (\lambda)^{-1}$ 得
+
+\[
+\left(\hat {f} _ {1}, \dots , \hat {f} _ {n}\right) = \left(\hat {e} _ {1}, \dots , \hat {e} _ {n}\right) (\lambda I - B)
+\]
+
+(注意 $\hat{\epsilon}_{1}$ 和 $\hat{\epsilon}_{1}$ 是 $\hat{\epsilon}_{1}$ 和 $\kappa$ 约 $\left(\hat{\epsilon}_{1}\right)$ 的新基)。此 $\alpha$ 作用周边，得 $O=\left(\hat{\epsilon}_{1},\cdots,\hat{\epsilon}_{e}\right)$ ， $(\lambda I-B)$ ，记 $\hat{\epsilon}_{e}(\hat{\epsilon}_{1},\cdots,\hat{\epsilon}_{e})$ ， $V$ ，则为 $\hat{\mathbf{a}}_{1},\cdots,\hat{\mathbf{a}}_{e}$ （ $\hat{\mathbf{a}}_{1},\cdots,\hat{\mathbf{a}}_{e}$ ）。只需再证 $\left|\hat{\mathbf{a}}_{1}\right|$ 线性无关即知 $\mathbf{a}$ 对基 $\hat{\mathbf{a}}_{1}(\hat{\mathbf{a}})$ 的方阵为 B。从 $A$ 与 B 相似。假若 $|\hat{\mathbf{a}}_{1}|$ 线性相关， $\Sigma_{k}\hat{\epsilon}_{1}=0$ ，即 $\sum_{i\in\hat{k}}\hat{\epsilon}_{i}(1)=0$ ，则 $\left(\hat{\epsilon}_{i},\cdots,\hat{\epsilon}_{e}\right)$ ， $(k_{1},\cdots,k_{e})^{T}=\Sigma_{k}\hat{\epsilon}_{k}=\left(\hat{\epsilon}_{j},\cdots,\hat{\epsilon}_{j}\right)$ ， $(g_{1},\lambda),\cdots,g_{e}(\lambda)\bigg)^{T}$ （其中 $|k_{1}|C,F|g_{1}(\lambda)|C\setminus[F]\bigg)^{T}$ 不全为零，故 $(k_{1},\cdots,k_{e})^{T}=\Lambda(I-B)(g_{1},\lambda),\cdots,g_{e}(\lambda))^{T}$ 。设 $\deg g_{i}\geqslant\deg g_{i}(任意)$ ，考虑两边的第 i 个分量，由次数即证矛盾。证毕。
+
+\section{若干例题}
+
+\par\noindent\textbf{例7.28}\quad 存在一个 $n$ 阶方阵 $P$ ，使得对所有 $n$ 阶循环方阵
+
+\[
+A = \left[ \begin{array}{c c c c} a _ {0} & a _ {1} & \dots & a _ {n - 1} \\ a _ {n - 1} & a _ {0} & \dots & a _ {n - 2} \\ \vdots & \vdots & & \vdots \\ a _ {1} & a _ {2} & \dots & a _ {0} \end{array} \right],
+\]
+
+$P^{-1}AP$ 均为对角方阵.
+
+证法1 我们以前曾知道 $x_{i} = (1, \omega^{i}, \omega^{2i}, \omega^{3i}, \dots, \omega^{(n-1)i})^{\mathrm{T}} (i = 0, \dots, n-1)$ 是任意一个循环方阵的特征向量，故令
+
+\[
+P = \left(x _ {0}, x _ {1}, \dots , x _ {n - 1}\right),
+\]
+
+则 $P^{-1}AP$ 为对角方阵.
+
+证法 2 当 $(a_{0}, a_{1}, \cdots, a_{n-1}) = (0, 1, 0, \cdots, 1)$ 时的特殊循环方阵记为 T，则
+
+\[
+A = a _ {0} I + a _ {1} T + a _ {2} T ^ {2} + \dots + a _ {n - 1} T ^ {n - 1}.
+\]
+
+取 P 使 $P^{-1}TP$ 为对角形，则知 $P^{-1}AP$ 为对角形（对任意 $a_{0},\cdots,a_{n-1}$ ）.
+
+\par\noindent\textbf{例7.29}\quad 求数域上幂等方阵 A(即 $A^{2}=A$ ) 的 Jordan 标准形.
+
+解 设 $A = P \text{diag}(J_1, \cdots, J_s) P^{-1}$ ，则由 $A^2 = A$ 知 $J_i^2 = J_i$ 。记 $J_i = \lambda_i I + N_i$ ，则
+
+\[
+\lambda_ {i} ^ {2} I + 2 \lambda_ {i} N _ {i} + N _ {i} ^ {2} = \lambda_ {i} I + N _ {i},
+\]
+
+故 $\lambda_{i}^{2} = \lambda_{i}$ $N_{s} = 0$ ，即 $J_{s} = 0$ 或1．从而 $A$ 相似于对角形.
+
+\par\noindent\textbf{例7.30}\quad 求数域上对合方阵 A(即 $A^{2}=I$ ) 的 Jordan 标准形.
+
+解 同上可知 $J_{i}^{2} = I$ ，即 $\lambda_{i}^{2}I + 2\lambda_{i}N_{i} + N_{i}^{2} = I$ 。故 $\lambda_{i}^{2} = 1$ ， $N_{i} = 0$ ，即得 $J_{i} = -1$ 或 1。从而 $A$ 相似于对角形。
+
+\par\noindent\textbf{例7.31}\quad 设方阵 $P$ 化 $A$ 为Jordan标准形，即 $P^{-1}AP = J$ 。变换方阵 $P$ 一般不是唯一的。那么 $P$ 的选取有多大的随意性呢？
+
+设可逆方阵 $P$ ， $Q$ 均变换方阵 $A$ 为Jordan标准形 $J$ ，即
+
+\[
+P ^ {- 1} A P = J, Q ^ {- 1} A Q = J.
+\]
+
+于是
+
+\[
+P J P ^ {- 1} = A = Q J Q ^ {- 1}, J (P ^ {- 1} Q) = (P ^ {- 1} Q) J.
+\]
+
+即方阵 $T = P^{-1}Q$ 与 $J$ 可交换， $Q = PT$ 。也就是说，变换方阵 $P$ 在相差一个与 $J$ 可交换的可逆方阵 $T$ 倍的意义不是唯一的。
+
+比如若
+
+\[
+J = \left[ \begin{array}{c c c c c c c c} \lambda_ {1} & & & & & & \\ 1 & \lambda_ {1} & & & & & \\ & 1 & \lambda_ {1} & & & & \\ \hline & & & \lambda_ {1} & & & \\ & & & 1 & \lambda_ {1} & \\ \hline & & & & & \lambda_ {2} \end{array} \right] (\lambda_ {1} \neq \lambda_ {2}),
+\]
+
+则
+
+\[
+Q = P T = P \left[ \begin{array}{c c c c c c} a _ {0} & & & 0 & 0 \\ a _ {1} & a _ {0} & & e _ {0} & 0 \\ a _ {2} & a _ {1} & a _ {0} & e _ {1} & e _ {0} \\ \hline d _ {0} & 0 & 0 & b _ {0} & 0 \\ d _ {1} & d _ {0} & 0 & b _ {1} & b _ {0} \\ \hline \end{array} \right]
+\]
+
+(T 可逆, $a_{i}, b_{i}, c_{i}, d_{i}, e_{i}$ 任意).
+
+记 $P = (x_{1},\dots ,x_{6})$ ，由 $AP = PJ$ 知 $x_{1}$ 生成Jordan链
+
+\[
+\left(A - \lambda_ {1} I\right) x _ {1} = x _ {2}, \left(A - \lambda_ {1} I\right) ^ {2} x _ {1} = x _ {3}, \left(A - \lambda_ {1} I\right) ^ {3} x _ {1} = 0.
+\]
+
+也就是说， $x_{1}$ 的选取由 $(A-\lambda_{1}I)^{3}x_{1}=0$ 而 $(A-\lambda_{1}I)^{2}x_{1}=x_{3}\neq0$ 来决定。且这样一来， $x_{3}$ 即为 A 的特征向量。同样可知 $x_{4}$ 也生成一个 Jordan 链，其选取由 $(A-\lambda_{1}I)^{2}x_{4}=0$ 而 $(A-\lambda_{1}I)x_{4}=x_{5}\neq0$ 来决定， $x_{5}$ 也为特征向量。
+
+记 $Q=(y_{1},\cdots,y_{6})$ ，由 Q=PT 可知
+
+\[
+y _ {1} = a _ {0} x _ {1} + a _ {1} x _ {2} + a _ {2} x _ {3} + d _ {0} x _ {4} + d _ {1} x _ {5} \quad (a _ {0} \neq 0).
+\]
+
+注意 $x_{1}, \cdots, x_{5}$ 是 $\lambda_{1}$ 的根子空间 $W_{\lambda_{1}}$ 的基。因而 $y_{1}$ 在 $W_{\lambda_{1}}$ 中的选取几乎是任意的，唯一的限制是 $a_{0} \neq 0$ （因为 $T$ 可逆），即 $x_{1}$ 的系数非零。又由
+
+\[
+y _ {4} = e _ {0} \dot {x} _ {2} + e _ {1} x _ {3} + b _ {0} x _ {4} + b _ {1} x _ {5},
+\]
+
+可知 $y_{4}$ 在 $W_{\lambda_{1}}$ 中的选取唯一限制为 $x_{1}$ 的系数为 0（且 T 可逆）.
+
+选定 $y_{1}$ 和 $y_{4}$ 之后，分别生成Jordan链定出 $y_{1}$ 至 $y_{5}$ ，而 $y_{6}$ 取为 $x_{6}$ 的任意非零倍.
+
+\par\noindent\textbf{例7.32}\quad 两个可以交换的奇数阶实方阵必有公共的实特征向量.
+
+证明 设 A, B 为 n 非实方阵, AB = BA, n 为奇数。将 A, B 分别形成 $R^{n-1}$ 上的线性变换 (将 分别映入 As, Bs)。则 A 的特证项式是奇数在实数多项式, 故必有实根 (因根据共轭可见出现), 而且不能所有实根的重数都是偶数。所以 A 必有数称为奇数的, 实的特征极 A，其根子空间为 $W_{A}$ (即满足 $(A - \lambda_{i}I)$ 或 0 (当 kzn\_\{i\}) 的 $\alpha \in R^{n-1}$ 全体)。则 dim $(W_{A}) = n_{i}$ 。因 AB = BA, 故 W\_\{A\} 也是 B 的不变子空间对 (对 $\alpha \in W_{A_{1}}$ , 有 $(A - \lambda_{i}I)^{n}(Ba) = B$ (对 $A - \lambda_{i}I$ ) 或 $B = 0$ 否 (当 $4 \geqslant n_{i}$ ), 故 Be $\langle W_{A} \rangle$ 。记映射 A, B 在 $W_{A_{1}}$ 上的限制分别为 $A_{1}$ ，B $_{i}$ (即 $A_{1}$ ， $B_{i}$ 为 W\_\{A\} 的线性变换, 定义为 A， $f_{A}$ (x) = Ax， $B_{i}$ (x) = Bx (对 x 与 W\_\{A\}\_\{i\}))。则 A $_{i}$ 的特征多项式为 $f_{i} = (\lambda - \lambda_{i})^{-n}, n_{i}$ ，奇数为 A。
+
+因为 $\dim(W_{\lambda_1}) = n_1$ 为奇数，故 $B_{1}$ 的特征多项式为奇数次，必有实特征根 $\mu_{1}$ 记 $V_{\mu_1}$ 为 $B_{1}$ 的属于 $\mu_{1}$ 的特征子空间。则 $V_{\mu_1}$ 也是 $A_{1}$ 的不变子空间（对任意 $x \in V_{\mu_1}$ ，有 $B_{1}(A_{1}x) = A_{1}(B_{1}x) = A_{1}(\mu_{1}x) = \mu_{1}(A_{1}x)$ ，故 $A_{1}x \in V_{\mu_1}$ ）。设 $A_{1}, B_{1}$ 在 $V_{\mu_1}$ 上的限制为 $A_{2}, B_{2}$ 。
+
+因 $A_{2}$ 的特征多项式是 $A_{1}$ 的特征多项式 $f_{1} = (\lambda - \lambda_{1})^{n}$ 的因子，故 $A_{2}$ 有实特征根 $\lambda_{1}$ ，从而有实特征向量 $\beta \in V_{\mu_1}$ 。此 $\beta$ 自然也是 $B_{2}$ 的特征向量。故 $\beta$ 是 $A_{2}, B_{2}$ 的公共实特征向量，自然也就是 $A, B$ 的公共的实特征向量。
+
+\par\noindent\textbf{例7.33}\quad 定理 7.15 中，关于一般域 F 上方阵的（广义）Jordan 标准形的结论中，如果将定理中对应于初等因子 $p(\lambda)^{k}$ 的（广义）Jordan 块 $L = J(p^{k})$ 换为 $\hat{L} = \hat{J}(p^{k})$ ，其中
+
+\[
+L = J (p ^ {k}) = \left[ \begin{array}{c c c c} C (p) & & & \\ E & \ddots & & \\ & \ddots & \ddots & \\ & & E & C (p) \end{array} \right], \qquad \hat {L} = \hat {J} (p ^ {k}) = \left[ \begin{array}{c c c c} C (p) & & & \\ I & \ddots & & \\ & \ddots & \ddots & \\ & & I & C (p) \end{array} \right],
+\]
+
+定理是否仍然成立？（方阵 $E$ 只有右上角一个元素非零，是1； $C = C(p)$ 是 $F$ 上 $e(\geqslant 2)$ 次不可约多项式 $p(\lambda)$ 的友阵； $L$ 和 $\hat{L}$ 中均有 $k(\geqslant 2)$ 个 $C(p)$ .）
+
+答 当且仅当微商 $p'(\lambda) \neq 0$ 时 $L$ 和 $\hat{L}$ 可替换，亦即二者相似（注意， $F$ 为实数域等数域，或特征为 0 时，必有 $p'(\lambda) \neq 0$ 。而 $p'(\lambda) = 0$ 仅当 $F$ 是有限域上的有理函数域时才可能。以下用 2 种证法，更多证法可参见《高等代数解题方法》）。
+
+证法1 $\hat{L}$ 作为分块矩阵，其运算性质类似于古典Jordan块 $J_{\mathbf{k}}(c)$ （ $I$ 对应于整数 $1, C = C(p)$ 对应于常数 $c$ ）。考虑各次幂 $\hat{L}^i$ ，则易知
+
+\[
+p (\hat {L}) = \left[ \begin{array}{c c c c} p (C) & & & \\ p ^ {\prime} (C) & \ddots & & \\ \ddots & \ddots & \ddots & \\ \frac {p ^ {(k - 1)} (C)}{(k - 1) !} & \ddots & p ^ {\prime} (C) & p (C) \end{array} \right].
+\]
+
+注意 $p(C) = 0$ ，故
+
+\[
+p (\hat {L}) ^ {k - 1} = \left[ \begin{array}{c c c c} 0 & & & \\ \ddots & \ddots & & \\ 0 & \ddots & \ddots & \\ p ^ {\prime} (C) ^ {k - 1} & 0 & \ddots & 0 \end{array} \right], \quad p (\hat {L}) ^ {k} = 0.
+\]
+
+(1) $p^{\prime}(\lambda)\neq 0$ 时， $p^{\prime}(\lambda)$ 与 $p(\lambda)$ 互素， $u(\lambda)p^{\prime}(\lambda) + v(\lambda)p(\lambda) = 1$ $u(C)p^{\prime}(C) = I,p^{\prime}(C)$ 可逆， $p^{\prime}(C)^{k - 1}\neq 0,p(\hat{L})^{k - 1}\neq 0.$ 故 $p(\lambda)^k$ 是 $\hat{L}$ 的极小多项式，也是其非1的不变因子，与 $L = J(p^k)$ 的相同，故 $L$ 和 $\hat{L}$ 相似，可替换.
+
+(2) $p^{\prime}(\lambda) = 0$ 时， $p^{\prime}(\hat{L})^{k - 1} = 0, \hat{L}$ 的极小多项式不是 $p(\lambda)^k, \hat{L}$ 与 $L$ 不相似，不可替代.
+
+证法2 记 $T = \lambda I - C, C = C(p)$ . 将 $\lambda I - \hat{L}$ 的第 $j$ (块) 列乘 $T$ 加到第 $j + 1$ (块) 列 $(j = 1, \dots, k - 1)$ ; 再将第 $i + 1$ (块) 行乘 $T^k$ 加到第 1 (块) 行 $(i = 1, \dots, k)$ , 得到 $\lambda -$ 方阵相抵变形:
+
+\[
+\begin{array}{r l} \lambda I - \hat {L} & = \left[ \begin{array}{c c c c} T & & & \\ - I & T & & \\ & \ddots & \ddots & \\ & & - I & T \end{array} \right] \sim \left[ \begin{array}{c c c c} T & T ^ {2} & \dots & T ^ {4} \\ - I & 0 & & \\ & \ddots & \ddots & \\ & & - I & 0 \end{array} \right] \\ & \sim \left[ \begin{array}{c c c c} 0 & & & T ^ {4} \\ - I & 0 & & \\ & \ddots & \ddots & \\ & & - I & 0 \end{array} \right] \sim \left[ \begin{array}{c c c c} I & & & \\ & \ddots & & \\ & & I & \\ & & & T ^ {4} \end{array} \right]. \end{array}
+\]
+
+故 $\lambda I - \hat{L}$ 与 $T^{k}$ 的不变因子相同．设域 $\widetilde{F} \supset F$ 且 $p(\lambda)$ 在 $\widetilde{F}$ 中有 $e = \deg p$ 个根 $\lambda_{1}, \cdots, \lambda_{n}$ （例如当 F 为实数域时可取 $\widetilde{F}$ 为复数域）.
+
+（1）当 $p'(\lambda) \neq 0$ 时， $\lambda_{1}, \cdots, \lambda_{s}$ 互异。有 $\widetilde{F}$ 上可逆方阵 P 使 $P^{-1}CP = diag(\lambda_{1}, \cdots, \lambda_{s})$ ，故
+
+\[
+P ^ {- 1} T ^ {k} P = (\lambda I - P ^ {- 1} C P) ^ {k} = \operatorname{diag} \left(\left(\lambda - \lambda_ {1}\right) ^ {k}, \dots , \left(\lambda - \lambda_ {e}\right) ^ {k}\right).
+\]
+
+这说明 $T^{k}$ 在 $\hat{F}$ 上的初等因子组为 $(\lambda - \lambda_{1})^{k}, \cdots, (\lambda - \lambda_{e})^{k}$ ，从而不变因子组为 $1, \cdots, 1, p(\lambda)^{k}$ ，与 $\lambda I - L$ 的相同，故 L 和 $\hat{L}$ 相似，可替换.
+
+(2) 当 $p'(\lambda)=0$ 时 $\lambda_{1},\cdots,\lambda_{s}$ 有重者. 可设 $\lambda_{1},\cdots,\lambda_{s}$ 互异, $\lambda_{1}$ 为 $m_{i}$ 重, $m_{s}\geqslant2$ . 于是
+
+\[
+P ^ {- 1} C P = \left[ \begin{array}{c c c} J _ {m _ {1}} (\lambda_ {1}) & & \\ & \ddots & \\ & & J _ {m _ {i}} (\lambda_ {i}) \end{array} \right], \quad P ^ {- 1} T ^ {k} P \sim \left[ \begin{array}{c c c} J _ {m _ {1}} (\lambda - \lambda_ {1}) ^ {k} & & \\ & \ddots & \\ & & J _ {m _ {i}} (\lambda - \lambda_ {i}) ^ {k} \end{array} \right],
+\]
+
+考虑右下角的 $m_{s} = m \geqslant 2$ 阶方阵，记 $\delta = \lambda - \lambda_{s}$ ，知
+
+\[
+J _ {s} = J _ {m _ {s}} \left(\lambda - \lambda_ {s}\right) ^ {k} = \left[ \begin{array}{c c c c} \delta & & & \\ 1 & \delta & & \\ & \ddots & \ddots & \\ & & 1 & \delta \end{array} \right] ^ {k} = \left[ \begin{array}{c c c c} \delta^ {k} & & & \\ k \delta^ {k - 1} & \delta^ {k} & & \\ \ddots & \ddots & \ddots & \\ \ddots & \ddots & k \delta^ {k - 1} & \delta^ {k} \end{array} \right],
+\]
+
+其行列式因子 $D_{m}(J_{t}) = (\lambda - \lambda_{t})^{\mathrm{lm}}$ , $D_{m-1}(J_{t}) = (\lambda - \lambda_{t})^{(k-1)(n-1)} \neq 1$ (左下角子式各项齐次)，故其不变因子 $d_{m}(J_{t}) \neq (\lambda - \lambda_{t})^{\mathrm{lm}}$ (其行列式). 于是 $T^{k}$ (和 $\lambda I - \hat{L}$ ) 的最高次不变因子 $d_{s}(T^{k}) \neq p(\lambda)^{k}$ . 因 $\lambda I - L$ 的不变因子组是 $1, \cdots, 1, p(\lambda)^{k}$ , 故 $L$ 和 $\hat{L}$ 不相似，不可换.
+
+\section*{习题7}
+
+\paragraph{*1.} (秦王暗点兵)秦兵列队，每列百人则余一人，九九人则余二人，百零一人则不足二人。问秦兵几何？
+
+\paragraph{*2.} 求整数 $x$ 使
+
+(1) $\left\{ \begin{array}{ll} x = 3 & (\mathrm{mod}8), \\ x = 7 & (\mathrm{mod}81); \end{array} \right.$ (2) $\left\{ \begin{array}{ll} x = 1 & (\mathrm{mod}4), \\ x = 2 & (\mathrm{mod}5), \\ x = 3 & (\mathrm{mod}9). \end{array} \right.$
+
+\paragraph{*3.} 分解Z/180 Z = Z $\overline{e}_{1}$ ⊕ Z $\overline{e}_{2}$ ⊕ Z $\overline{e}_{3}$ ，其中Z $\overline{e}_{1}$ ≡ Z /4 Z，Z $\overline{e}_{2}$ ≡ Z /5 Z，
+
+$Z\overline{e}_{3}=Z/9\ Z$ ，并把任一 $x\in Z/180\ Z$ 表为 $x=x_{1}+x_{2}+x_{3}$ ， $x_{i}\in Z\overline{e}_{i}$ ，具体求出 $e_{i}$ 和 $x_{i}$ .
+
+\paragraph{4.} 求下列方阵的极小多项式：
+
+(1)
+
+\[
+\left[ \begin{array}{r r r} 5 & - 6 & - 6 \\ - 1 & 4 & 2 \\ 3 & - 6 & - 4 \end{array} \right];
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{c c c} 3 & 1 & - 1 \\ 2 & 2 & - 1 \\ 2 & 2 & 0 \end{array} \right];
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c} 0 & - 1 \\ 1 & 0 \end{array} \right];
+\]
+
+(4)
+
+\[
+\left[ \begin{array}{r r r r} 1 & 1 & 0 & 0 \\ - 1 & - 1 & 0 & 0 \\ - 2 & - 2 & 2 & 1 \\ 1 & 1 & - 1 & 0 \end{array} \right];
+\]
+
+(5)
+
+\[
+\left[ \begin{array}{c c c c} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{array} \right].
+\]
+
+\paragraph{5.} 设 $\mathcal{A}$ 为 $n$ 维线性空间 $V$ 的线性变换，若有正整数 $k$ 使 $\mathcal{A}^k = 0$ 则 $\mathcal{A}^n = 0$ .
+
+\paragraph{6.} 找一个三阶方阵 A，其极小多项式为 $x^{2}$ .
+
+\paragraph{7.} 设 $V$ 是次数不超过 $n$ 的 $\mathbb{R}$ 上多项式全体， $\mathfrak{D}$ 是 $V$ 上“求导”变换，求 $\mathfrak{D}$ 的极小多项式.
+
+\paragraph{8.} 设 $\mathcal{A}$ 为 $\mathbb{R}^{(2)}$ 上的投射： $(x, y)^{\top} \longmapsto (x, 0)^{\top}$ . 求 $\mathcal{A}$ 的极小多项式.
+
+\paragraph{9.} 设 $V$ 是域 $F$ 上 $n$ 阶方阵全体所成空间， $A$ 为其中一固定方阵。 $V$ 的线性变换 $T$ 由下式定义： $T(B) = AB$ 。证明 $T$ 与 $A$ 的极小多项式相同。
+
+\paragraph{10.} 设 $A, B$ 为域 $F$ 上 $n$ 阶方阵，我们已经知道 $AB$ 和 $BA$ 的特征多项式相同。它们的极小多项式是否相同？
+
+\paragraph{11.} 设 $\mathcal{A}$ 是 $\mathbb{R}^{(3)}$ 的线性变换，在自然基下的方阵表示为
+
+\[
+A = \left[ \begin{array}{c c c} 6 & - 3 & - 2 \\ 4 & - 1 & - 2 \\ 1 0 & - 5 & - 3 \end{array} \right],
+\]
+
+把 $\mathcal{A}$ 的极小多项式表示为 $m(x) = p_1(x)p_2(x)$ ， $p_i$ 是 $\mathbb{R}$ 上首一不可约多项式，记 $W_{i} = \ker(p_{i})$ 。求 $W_{1}$ 和 $W_{2}$ 的基，及 $\mathcal{A}_i = \mathcal{A}|_{\mathbb{R}_i}$ 的方阵表示。
+
+\paragraph{12.} 设 $\mathcal{A}$ 为 $\mathbb{R}^{(3)}$ 的线性变换，在自然基下方阵表示为
+
+\[
+A = \left[ \begin{array}{c c c} 3 & 1 & - 1 \\ 2 & 2 & - 1 \\ 2 & 2 & 0 \end{array} \right],
+\]
+
+证明 $\mathcal{A} = \mathcal{D} + \mathcal{N}$ ，其中 $\mathcal{D}$ 是 $\mathbb{R}^{(3)}$ 上可对角化线性变换， $\mathcal{N}$ 为幂零线性变换，且 $\mathcal{D}\mathcal{N} =$
+
+N，求和在自然基下的方阵表示.
+
+\paragraph{13.} （1）试证明，任一复方阵 $A$ 可表为 $A = D + N$ ，其中 $D$ 相似于对角形（称为 $A$ 的可对角化部分）， $N$ 为幂零方阵，且 $D$ 与 $N$ 唯一，均是 $A$ 的多项式.
+
+(2) 试证明： $g(A)$ 的可对角化部分为 $g(D)$ ，其中 $g(\lambda)$ 为任意多项式.
+
+\paragraph{14.} 设 $V$ 是域 $F$ 上线性空间， $\mathcal{A}$ 是 $V$ 上的线性变换，且 $\operatorname{rank}(\mathcal{A}) = 1$ 。证明： $\mathcal{A}$ 或为可对角化的，或为幂零的，二者不兼有。
+
+\paragraph{15.} 设 $V$ 是域 $F$ 上 $n$ 阶方阵所成线性空间， $A$ 是其中一固定方阵。定义 $V$ 上线性变换 $T: T(B) = AB - BA$ 。证明：若 $A$ 为幂零方阵，则 $T$ 为幂零变换。
+
+\paragraph{16.} 举出两个四阶幂零方阵的例子，它们有相同的极小多项式而不相似.
+
+\paragraph{17.} 设 $V = W_{1} \oplus \cdots \oplus W_{n}$ 是空间 V 对于线性变换 A 的准素分解（如定理 7.6），而 W 是 A 的任意一个不变子空间，证明
+
+\[
+\boldsymbol {W} = \left(\boldsymbol {W} _ {1} \cap \boldsymbol {W}\right) \oplus \dots \oplus \left(\boldsymbol {W}, \cap \boldsymbol {W}\right).
+\]
+
+\paragraph{18.} 设 $V$ 是 $F$ 上 $n$ 维线性空间， $\mathcal{A}$ 是其线性交换。证明：若 $\mathcal{A}$ 与 $V$ 上可对角化的每个线性变换均可交换，则 $\mathcal{A}$ 是纯量交换（即恒等变换的固定常数倍）。
+
+\paragraph{19.} 证明： $n$ 维复线性空间 $V$ 上任意多两两可换的线性变换必有公共特征向量。故存在基使其方阵同时为上三角形。
+
+\paragraph{20.} 证明：属于不同特征值的所有根向量是线性无关的.
+
+\paragraph{21.} 复线性空间 V 上线性变换 A 在基 $\alpha_{1}, \alpha_{2}, \cdots, \alpha_{n}$ 下的方阵表示如下，求 A 的特征值及根子空间.
+
+(1)
+
+\[
+\left[ \begin{array}{c c c} 4 & - 5 & 2 \\ 5 & - 7 & 3 \\ 6 & - 9 & 4 \end{array} \right];
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{c c c} 1 & - 3 & 4 \\ 4 & - 7 & 8 \\ 6 & - 7 & 7 \end{array} \right];
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c c} 2 & 6 & - 1 5 \\ 1 & 1 & - 5 \\ 1 & 2 & - 6 \end{array} \right];
+\]
+
+(4)
+
+\[
+\left[ \begin{array}{c c c c} 0 & - 2 & 3 & 2 \\ 1 & 1 & - 1 & - 1 \\ 0 & 0 & 2 & 0 \\ 1 & - 1 & 0 & 1 \end{array} \right].
+\]
+
+\paragraph{22.} 证明：复线性空间完全由线性变换 $\mathcal{A}$ 的根向量组成当且仅当 $\mathcal{A}$ 的所有特征值均相等.
+
+\paragraph{23.} 设 $V$ 是无限可微的实函数 $f(x)$ 全体，按通常加法和数乘而为 $\mathbb{R}$ 上无限维线性空间。②是求导函数变换。
+
+(1) 求②的所有特征值和特征向量；
+
+(2) 求②的所有根子空间.
+
+\paragraph{24.} 分别在 R 和 Q 上准素分解第 21 题中的矩阵.
+
+\paragraph{25.} 设 $\mathcal{A}$ 是 $F$ 上 $n$ 维线性空间 $V$ 上的线性变换，在某基下的方阵表示是 $F$ 上某首一多项式 $f(x)$ 的友阵。证明： $V$ 是循环空间，即存在 $\alpha \in V$ 使 $V = F[\mathcal{A}]\alpha$ ，且 $f(x)$ 是 $\mathcal{A}$ 的极小多项式。
+
+\paragraph{26.} 设 $\mathcal{A}$ 是 $n$ 维线性空间 $V$ 上线性变换， $\alpha \in V$ 。 $\alpha$ 的次数最低的首一零化多项式 $m_{n}(\lambda)$ 称为 $\alpha$ （关于 $\mathcal{A}$ ）的最小零化子。证明： $g(\lambda)$ 为 $\alpha$ 的零化多项式（即 $g(\mathcal{A})(\alpha) = 0$ ）当且仅当 $m_{n}(\lambda) \mid g(\lambda)$ 。
+
+\paragraph{27.} 设 $\mathcal{A}$ 是 $n$ 维线性空间 $V$ 上线性变换， $\alpha \in V$ 的最小零化子次数为 $k$ 。把 $\alpha, \mathcal{A}(\alpha), \cdots, \mathcal{A}^{k-1}(\alpha)$ 扩展为 $V$ 的基。求 $\mathcal{A}$ 在此基下的方阵表示（分 $k = 1, k = 2$ 和 $k \geqslant 3$ 三种情形）。若把基中向量次序换为 $\alpha, \mathcal{A}^2(\alpha), \cdots, \mathcal{A}(\alpha)$ 呢？（只需写出方阵的已知部分。）
+
+\paragraph{28.} 设 $\mathcal{A}$ 是 $F^{(2)}$ 上线性变换。证明：若非0向量 $\alpha$ 不是 $\mathcal{A}$ 的特征向量，则 $\alpha$ 生成 $F^{(2)}$ （即 $F[\mathcal{A}]\alpha = F^{(2)}$ ）。由此证明，对于非纯量变换 $\mathcal{A}$ ， $F^{(2)}$ 总是循环空间。
+
+\paragraph{29.} 设 $\mathcal{A}$ 是 $\mathbb{R}^{(3)}$ 的线性变换，在自然基下方阵表示为
+
+\[
+\left[ \begin{array}{c c c} 3 & & \\ & 3 & \\ & & - 2 \end{array} \right],
+\]
+
+证明 $\mathcal{A}$ 没有循环向量，并求 $(1, -1,3)^T$ 生成的循环子空间.
+
+\paragraph{30.} 设 $\mathcal{A}$ 是 $C^{(3)}$ 的线性变换，在自然基下方阵表示为
+
+\[
+\left[ \begin{array}{c c c} 1 & \text {i} & 0 \\ - 1 & 2 & - \text {i} \\ 0 & 1 & 1 \end{array} \right].
+\]
+
+求 $\alpha = (1,0,0)^{\mathrm{T}}$ ， $\beta = (1,0,\mathrm{i})^{\mathrm{T}}$ 的最小零化子.
+
+\paragraph{31.} 证明：若 $\mathcal{A}^2$ 有循环向量，则 $\mathcal{A}$ 也有循环向量。反过来对吗？
+
+\paragraph{32.} 设 $V$ 是 $n$ 维线性空间， $\mathcal{A}$ 为其线性变换，且设 $\mathcal{A}$ 可对角化（即有对角方阵表示）。证明：
+
+(1) 若 $\mathcal{A}$ 有循环向量，则 $\mathcal{A}$ 有 $n$ 个互异特征值；
+
+(2) 若 $\mathcal{A}$ 有 $n$ 个互异的特征值，设 $\alpha_{1}, \cdots, \alpha_{n}$ 是它们相应的特征向量，则 $\alpha_{1} + \cdots + \alpha_{n}$ 是 $\mathcal{A}$ 的循环向量.
+
+\paragraph{*33.} 设 $\mathcal{A}$ 是 $n$ 维线性空间 $V$ 的线性变换，有循环向量。证明：与 $\mathcal{A}$ 可交换的 $V$ 的任一线性变换必为 $\mathcal{A}$ 的多项式。
+
+\paragraph{34.} 设 $\mathcal{A}$ 是 $F$ 上 $n$ 维线性空间 $V$ 的线性变换，且设 $\mathcal{A}$ 可对角化（即在某基下方阵表示为对角形）。设 $\lambda_1, \cdots, \lambda_s$ 为其互异特征根， $\lambda_i$ 的特征子空间记为 $V_i$ ， $d_i = \dim(V_i)$ .
+
+(1) 证明：每个向量 $\alpha$ 可唯一表为 $\alpha = \beta_{1} + \cdots + \beta_{i}, \beta_{i} \in V_{i}$ ;
+
+(2) 证明： $\alpha$ 生成的循环子空间恰为 $\beta_{1},\cdots,\beta_{n}$ 在 F 上张成的子空间；
+
+(3) 证明： $\alpha$ 的最小零化子为 $m_{\alpha}(\lambda)=\prod_{\beta_{i}\neq0}(\lambda-\lambda_{i})$ ;
+
+(4) 取 $V_{i}$ 的基 $\beta_{ii}, \cdots, \beta_{id_{i}}$ ，记 $r = \max_{i} d_{i}$ ，取 $\alpha_{1}, \cdots, \alpha_{r}$ 如下：
+
+\[
+\alpha_ {j} = \sum_ {i, j > j} \beta_ {i j} (j = 1, \dots , r),
+\]
+
+证明： $\alpha_{j}$ 生成的循环子空间 $F[\mathcal{A}]\alpha_{j}$ 由 $|\beta_{ij}|d_i\geqslant j|$ 张成，且 $\alpha_{j}$ 的最小零化子为
+
+\[
+m _ {j} (\lambda) = \prod_ {\lambda_ {i} \geq j} (\lambda - \lambda_ {i});
+\]
+
+(5) 证明： $V = F[\mathcal{A}] \alpha_{1} \oplus \cdots \oplus F[\mathcal{A}] \alpha_{r}$ 是 $V$ 的循环分解.
+
+\paragraph{35.} 设 $\mathcal{A}$ 为 $F^{(2)}$ 上线性变换，在自然基下方阵为 $\begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$ . 设 $\alpha_{1} = (0,1)^{\top}$ , 证明 $F^{(2)} \neq F[\mathcal{A}]\alpha_{1}$ , 且对每个非零向量 $\alpha_{2}$ , $F[\mathcal{A}]\alpha_{2}$ 与 $F[\mathcal{A}]\alpha_{3}$ 总有非零交.
+
+\paragraph{36.} 设 $\mathcal{A}$ 是 $F^{(4)}$ 上线性变换，在自然基 $\varepsilon_1, \varepsilon_2, \varepsilon_3, \varepsilon_4$ 下方阵表示为
+
+\[
+\left[ \begin{array}{c c c c} c & & & \\ 1 & c & & \\ & 1 & c & \\ & & 1 & c \end{array} \right],
+\]
+
+设 $W = \ker(\mathcal{A} - cI)$ .
+
+(1) 证明：W 是由 $\varepsilon_{k}$ 张成的子空间 $F\varepsilon_{k}$ ;
+
+(2) 求 $\varepsilon_{i}$ 到 W 的导子 $C_{\varepsilon/\overline{W}}(i=4,3,2,1)$ .
+
+\paragraph{37.} 设 $\alpha$ 是 $F$ 上线性空间 $V$ 线性变换， $V_{1}, \cdots, V_{s}$ 是 $\alpha$ 的不变子空间且 $V = V_{1} \oplus \cdots \oplus V_{s}$ ， $f(\lambda) \in F[\lambda]$ 是 $F$ 上多项式。证明： $fV = fV_{1} \oplus \cdots \oplus fV_{s}$ （注意对 $\alpha \in V, f\alpha = f(\mathcal{A})\alpha$ ）。
+
+\paragraph{38.} 设 $\mathcal{A}$ 是 $F$ 上线性空间 $V$ 的线性变换，设 $\alpha, \beta \in V$ 的最小零化子相同。证明：对于任意多项式 $f \in F[\lambda]$ ， $f\alpha$ 和 $f\beta$ 的最小零化子相同。
+
+\paragraph{39.} 设 $\mathcal{A}$ 为 $\mathbb{R}^{(3)}$ 的线性变换，在自然基下的方阵表示为
+
+\[
+\left[ \begin{array}{r r r} 3 & - 4 & - 4 \\ - 1 & 3 & 2 \\ 2 & - 4 & - 3 \end{array} \right],
+\]
+
+求出满足循环分解定理中的 $\alpha_{1},\cdots,\alpha_{r}$
+
+\paragraph{40.} 证明：域 $F$ 上三阶方阵 $A$ 与 $B$ 相似的充分必要条件为 $A$ 与 $B$ 有相同的特征多项式和极小多项式。举例说明这对四阶方阵是不对的。
+
+\paragraph{41.} 设数域 $K$ 包含域 $F, A$ 与 $B$ 为 $F$ 上 $n$ 阶方阵。证明：若 $A, B$ 在 $K$ 上相似，则 $A, B$ 在 $F$ 上相似。（提示：证明方阵的有理标准形不依赖于 $K$ 或 $F$ 。）
+
+\paragraph{42.} 设 $A$ 为复方阵. 证明：若 $A$ 的每个特征值均为实数，则 $A$ 相似于实方阵.
+
+\paragraph{43.} 设 $\mathcal{A}$ 是有限维线性空间 $V$ 上线性变换。证明： $V$ 中有向量 $\alpha$ 具有如下性质：对任意一个多项式 $f$ ，若 $f(\mathcal{A})\alpha = 0$ ，则 $f(\mathcal{A}) = 0$ （此种向量 $\alpha$ 称为分离向量）。再证明：若 $\mathcal{A}$ 有循环向量，则循环向量是分离向量。
+
+\paragraph{44.} 设 $A$ 为数域 $F$ 上 $n$ 阶方阵， $m(\lambda)$ 为 $A$ 的极小多项式。若视 $A$ 为 $\mathbb{C}$ 上方阵，则 $A$ 有复数域上极小多项式 $m^{*}(\lambda)$ 。用线性方程组理论证明 $m = m^{*}$ ，这是否也可由循环分解得到？
+
+\paragraph{45.} 设 $A$ 为 $n$ 阶实方阵且 $A^2 + I = 0$ . 证明： $n$ 为偶数且 $A$ 在 $\mathbb{R}$ 上相似于 $\left[ \begin{array}{cc}0 & -I_k \\ I_k & 0 \end{array} \right]$ ，其中 $k = n / 2$ .
+
+\paragraph{46.} 设 $F$ 为数域， $\mathcal{A}$ 为 $F^{(4)}$ 的线性变换，在自然基下方阵表示为
+
+\[
+\left[ \begin{array}{c c c c} 2 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 0 & a & 2 & 0 \\ 0 & 0 & b & 2 \end{array} \right],
+\]
+
+求A的特征多项式．考虑情形a=b=1；a=b=0；a=0，b=1．在每一情形下求A的极小多项式及满足循环分解定理的 $\alpha_{1},\cdots,\alpha_{r}$
+
+\paragraph{47.} 设 $\mathcal{A}$ 是域 $F$ 上 $n$ 维线性空间 $V$ 的线性变换。证明： $V$ 中每个非零向量均为循环向量的充分必要条件为 $\mathcal{A}$ 的特征多项式在 $F$ 上不可约。
+
+\paragraph{48.} 设 $A$ 为 $n$ 阶实方阵. $\mathcal{A}$ 为 $\mathbb{R}^{(n)}$ 的线性变换, $T$ 为 $\mathbb{C}^{(n)}$ 的线性变换, 两者在各自空间自然基下的方阵表示同为 $A$ . 证明: 若 $\mathcal{A}$ 的不变子空间只有 $\mathbb{R}^{(n)}$ 和 $0$ , 则 $T$ 可对角化. (提示: 用第 47 题.)
+
+\paragraph{49.} 设复方阵
+
+\[
+A = \left[ \begin{array}{c c c} 2 & 0 & 0 \\ a & 2 & 0 \\ b & c & - 1 \end{array} \right],
+\]
+
+证明：A 相似于对角形当且仅当 a=0.
+
+\paragraph{50.} 设 $N_{1}$ 和 $N_{2}$ 是域 $F$ 上三阶幂零方阵。证明： $N_{1}$ 与 $N_{2}$ 相似当且仅当它们的极小多项式相同。
+
+\paragraph{51.} 设 $A$ 与 $B$ 为域 $F$ 上 $n$ 阶方阵，有相同的特征多项式 $f = (\lambda - \lambda_1)^{d_1} \cdots (\lambda - \lambda_s)^{d_1}$ ，也有相同的极小多项式。证明：若 $d_1 \leqslant 3 (1 \leqslant i \leqslant s)$ ，则 $A$ 与 $B$ 相似。（提示：用第50题及Jordan标准形。）
+
+\paragraph{52.} 若五阶复方阵 $A$ 的特征多项式为 $f = (\lambda - 2)^3 (\lambda + 7)^2$ ，极小多项式为 $m = (\lambda - 2)^2 (\lambda + 7)$ ，求 $A$ 的 Jordan 标准形.
+
+\paragraph{53.} 若六阶复方阵 $A$ 的特征多项式为 $f = (\lambda + 2)^4 (\lambda - 1)^2$ ，那么 $A$ 的 Jordan 标准形有几种可能？
+
+\paragraph{54.} 次数小于等于3的复系数多项式全体C[X]，是C上线性空间，求导变换②的方阵表示D的Jordan标准形是什么？
+
+\paragraph{55.} 设复方阵
+
+\[
+A = \left[ \begin{array}{c c c c c c} 2 & 0 & 0 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 & 0 & 0 \\ - 1 & 0 & 2 & 0 & 0 & 0 \\ 0 & 1 & 0 & 2 & 0 & 0 \\ 1 & 1 & 1 & 1 & 2 & 0 \\ 0 & 0 & 0 & 0 & 1 & - 1 \end{array} \right],
+\]
+
+求 $A$ 在C上Jordan标准形．在R或Q上呢？
+
+\paragraph{56.} 设 $N$ 为域 $F$ 上 $n$ 阶方阵， $N^n = 0$ 而 $N^{n-1} \neq 0$ 。证明：不存在 $n$ 阶方阵 $A$ 使 $A^2 = N$ .
+
+\paragraph{57.} 设 $N_{1}$ 与 $N_{2}$ 为域 $F$ 上六阶幂零方阵，有相同的极小多项式和零度（方阵 $A$ 的零度即 $Ax = 0$ 的解空间的维数）。证明： $N_{1}$ 与 $N_{2}$ 相似。举例说明这对七阶方阵不成立。
+
+\paragraph{58.} 利用上题及 Jordan 标准形证明以下命题：设 A 与 B 为域 F 上 n 阶方阵，有相同的特征多项式 $f = (\lambda - c_{1})^{d_{1}} \cdots (\lambda - c_{k})^{d_{k}}$ ，也有相同的极小多项式。设 $A - c_{i}I$ 与 $B - c_{i}I$ 有相同的零度，且 $d_{i} \leqslant 6 (1 \leqslant i \leqslant k)$ ，则 A 与 B 相似。
+
+\paragraph{59.} 证明：复方阵 $A$ 的转置 $A^{\mathrm{T}}$ 与 $A$ 相似。（利用Jordan标准形。）
+
+\paragraph{60.} 设 $N$ 为三阶幂零复方阵，若设 $A = I + \frac{1}{2} N - \frac{1}{8} N^2$ ，则 $A^2 = I + N$ 。类似地证明：对 $n$ 阶幂零复方阵 $N$ ，有方阵 $A$ 使 $A^2 = I + N$ .
+
+\paragraph{61.} 证明：每个可逆复方阵 $M$ 均有平方根（即有方阵 $A$ 使 $A^2 = M$ ）
+
+\paragraph{62.} 设
+
+\[
+N = \left[ \begin{array}{c c c c} 0 & & & \\ 1 & \ddots & & \\ & \ddots & \ddots & \\ & & 1 & 0 \end{array} \right]
+\]
+
+为14阶方阵，求 $N^4$ 的Jordan标准形 $J$ 。并求 $P$ 使 $P^{-1}N^4 P = J$ .
+
+\paragraph{63.} 求下列方阵 $A$ 在 $\mathbb{C}$ 上的 Jordan 标准形 $J$ ，并求复方阵 $P$ 使 $P^{-1}AP = J$ :
+
+(1)
+
+\[
+\left[ \begin{array}{c c c} 2 & 1 & 3 \\ 0 & 2 & - 1 \\ 0 & 0 & 2 \end{array} \right];
+\]
+
+(2)
+
+\[
+\left[ \begin{array}{r r r} 2 & - 1 & - 1 \\ 2 & - 1 & - 2 \\ - 1 & 1 & 2 \end{array} \right];
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c c} 4 & - 5 & 2 \\ 5 & - 7 & 3 \\ 6 & - 9 & 4 \end{array} \right];
+\]
+
+(4)
+
+\[
+\left[ \begin{array}{c c c} 2 & 6 & - 1 5 \\ 1 & 1 & - 5 \\ 1 & 2 & - 6 \end{array} \right];
+\]
+
+(5)
+
+\[
+\left[ \begin{array}{c c c} 9 & - 6 & - 2 \\ 1 8 & - 1 2 & - 3 \\ 1 8 & - 9 & - 6 \end{array} \right];
+\]
+
+(6)
+
+\[
+\left[ \begin{array}{c c c} 4 & 6 & - 1 5 \\ 1 & 3 & - 5 \\ 1 & 2 & - 4 \end{array} \right];
+\]
+
+(7)
+
+\[
+\left[ \begin{array}{r r r r} 1 & - 3 & 0 & 3 \\ - 2 & - 6 & 0 & 1 3 \\ 0 & - 3 & 1 & 3 \\ - 1 & - 4 & 0 & 8 \end{array} \right];
+\]
+
+(8)
+
+\[
+\left[ \begin{array}{c c c c} 3 & - 1 & 0 & 0 \\ 1 & 1 & 0 & 0 \\ 3 & 0 & 5 & - 3 \\ 4 & - 1 & 3 & - 1 \end{array} \right].
+\]
+
+\paragraph{64.} 求下列 $\lambda$ - 矩阵的相抵标准形：
+
+(1) $\left[ \begin{array}{cc}\lambda & 1\\ 0 & \lambda \end{array} \right];$
+
+(2)
+
+\[
+\left[ \begin{array}{c c} \lambda^ {2} - 1 & \lambda + 1 \\ \lambda + 1 & \lambda^ {2} + 2 \lambda + 1 \end{array} \right];
+\]
+
+(3)
+
+\[
+\left[ \begin{array}{c c} \lambda & 0 \\ 0 & \lambda + 5 \end{array} \right];
+\]
+
+(4)
+
+\[
+\left[ \begin{array}{c c} \lambda^ {2} - 1 & 0 \\ 0 & (\lambda - 1) ^ {3} \end{array} \right];
+\]
+
+(5)
+
+\[
+\left[ \begin{array}{c c c} \lambda + 1 & \lambda^ {2} + 1 & \lambda^ {2} \\ 3 \lambda - 1 & 3 \lambda^ {2} - 1 & \lambda^ {2} + 2 \lambda \\ \lambda - 1 & \lambda^ {2} - 1 & \lambda \end{array} \right];
+\]
+
+(6)
+
+\[
+\left[ \begin{array}{c c c} \lambda - 2 & - 1 & 0 \\ 0 & \lambda - 2 & - 1 \\ 0 & 0 & \lambda - 2 \end{array} \right].
+\]
+
+\paragraph{65.} 已知线性空间 $V$ 上的线性变换 $\mathcal{A}$ 在基 $\varepsilon_1, \varepsilon_2, \varepsilon_3, \varepsilon_4$ 下的方阵表示为
+
+\[
+A = \left[ \begin{array}{c c c c} 1 & - 1 & - 1 & 2 \\ 0 & 1 & 0 & 0 \\ 2 & 3 & 1 & - 1 \\ 1 & - 2 & - 2 & - 1 \end{array} \right].
+\]
+
+试求 $\mathcal{A}$ 的包含向量 $\varepsilon_{1}$ 的最小不变子空间.
+
+\paragraph{66.} 对下列方阵 $A$ ，求 $\lambda I - A$ 的相抵标准形，从而求出其不变因子：
+
+\[
+A _ {1} = \left[ \begin{array}{c c c} 3 & 2 & - 5 \\ 2 & 6 & - 1 0 \\ 1 & 2 & - 3 \end{array} \right], A _ {2} = \left[ \begin{array}{c c c} 6 & 2 0 & - 3 4 \\ 6 & 3 2 & - 5 1 \\ 4 & 2 0 & - 3 2 \end{array} \right],
+\]
+
+\[
+B _ {1} = \left[ \begin{array}{c c c} 6 & 6 & - 1 5 \\ 1 & 5 & - 5 \\ 1 & 2 & - 2 \end{array} \right], B _ {2} = \left[ \begin{array}{c c c} 3 7 & - 2 0 & - 4 \\ 3 4 & - 1 7 & - 4 \\ 1 1 9 & - 7 0 & - 1 1 \end{array} \right],
+\]
+
+\[
+C _ {1} = \left[ \begin{array}{c c c} 4 & 6 & - 1 5 \\ 1 & 3 & - 5 \\ 1 & 2 & - 4 \end{array} \right], C _ {2} = \left[ \begin{array}{c c c} 1 & - 3 & 3 \\ - 2 & - 6 & 1 3 \\ - 1 & - 4 & 8 \end{array} \right], C _ {3} = \left[ \begin{array}{c c c} - 1 3 & - 7 0 & 1 1 9 \\ - 4 & - 1 9 & 3 4 \\ - 4 & - 2 0 & 3 5 \end{array} \right],
+\]
+
+\[
+D _ {1} = \left[ \begin{array}{r r r r} 1 4 & - 2 & - 7 & - 1 \\ 2 0 & - 2 & - 1 1 & - 2 \\ 1 9 & - 3 & - 9 & - 1 \\ - 6 & 1 & 3 & 1 \end{array} \right], D _ {2} = \left[ \begin{array}{r r r r} 4 & 1 0 & - 1 9 & 4 \\ 1 & 6 & - 8 & 3 \\ 1 & 4 & - 6 & 2 \\ 0 & - 1 & 1 & 0 \end{array} \right],
+\]
+
+\[
+D _ {3} = \left[ \begin{array}{c c c c} 4 1 & - 4 & - 2 6 & - 7 \\ 1 4 & - 1 3 & - 9 1 & - 1 8 \\ 4 0 & - 4 & - 2 5 & - 8 \\ 0 & 0 & 0 & 1 \end{array} \right].
+\]
+
+\paragraph{67.} 对第 66 题中的方阵 $A_{1}$ 与 $A_{2}$ 是否相似？同样， $B_{i}, C_{i}, D_{i}$ 是否相似？
+
+\paragraph{68.} 对第 66 题中的前 8 个方阵 A，求出可逆 $\lambda-$ 方阵 $P(\lambda)$ 和 $Q(\lambda)$ 使 $P(\lambda)(\lambda I-A)Q(\lambda)$ 为 $\lambda I-A$ 的相抵标准形.
+
+\paragraph{69.} 对第 66 题中相似的方阵 $M_{1}$ 与 $M_{2}$ ，求出 $P$ 使 $P^{-1}M_{1}P = M_{2}$ .
+
+\paragraph{70.} 求第 66 题中方阵的行列式因子.
+
+\paragraph{71.} 分别在Q，R，C上求第66题中方阵的初等因子组.
+
+\paragraph{72.} 在域Q上求第66题中各方阵的有理标准形、Jordan标准形、初等因子友阵形.
+
+\paragraph{73.} 在域R上做如第72题.
+
+\paragraph{74.} 证明：对任 $n$ 阶复方阵 $A$ 都存在可逆方阵 $P$ ，使得 $P^{-1}AP = S_1S_2$ ，其中 $S_1, S_2$ 都是对称方阵且 $S_1$ 可逆。
+
+\paragraph{75.} 计算下列方阵函数：
+
+(1) $A^{100}, \quad A = \left[ \begin{array}{cc} 0 & 2 \\ -3 & 5 \end{array} \right]$ ;
+
+(2) $A^{90}$ , $A = \left[ \begin{array}{cc}1 & 1\\ -1 & 3 \end{array} \right]$ ;
+
+(3) $\sqrt{A}$ , $A = \begin{bmatrix} 3 & 1 \\ -1 & 5 \end{bmatrix}$ ;
+
+(4) $\sqrt{A}$ , $A = \begin{bmatrix} 6 & 2 \\ 3 & 7 \end{bmatrix}$ ;
+
+(5) $e^{A}$ , $A=\begin{bmatrix}4 & -2 \\ 6 & -3\end{bmatrix};$
+
+\[
+\text { (6) } \ln A, \quad A = \left[ \begin{array}{c c c} 4 & - 1 5 & 6 \\ 1 & - 4 & 2 \\ 1 & - 5 & 3 \end{array} \right];
+\]
+
+(7) $\sin A, A = \begin{bmatrix} \pi - 1 & 1 \\ -1 & \pi + 1 \end{bmatrix}$ ; (8) $e^A$ , $A = \begin{bmatrix} 0 & c \\ -c & 0 \end{bmatrix}$ .
+
+\paragraph{76.} 证明：对任何方阵 $A$ ，方阵 $\mathbf{e}^A$ 是非奇异的。
+
+\paragraph{77.} 求 $e^{A}$ 的行列式，其中 A 为 n 阶方阵.
+
+\paragraph{78.} 对第66题中方阵 $A_{1}, B_{1}, C_{1}, D_{1}, D_{2}$ , 分别写出与其可交换的所有方阵.
+
+\paragraph{*79.} 证明：两个可交换的奇数阶实方阵必有公共的实特征向量.
+
+\paragraph{80.} 证明： $n$ 阶方阵 $A$ 的多项式全体所成线性空间的维数，等于 $A$ 的极小多项式 $m(\lambda)$ 的次数.
+
+% 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/507bf77e-2d78-4fb8-8e21-43212bb583ec/abafb0fa07bd219b47110943fbba5b18cf56a0b717c166a32b2317f452255381.jpg)
+\par\textit{原图待核（MD 4457 行）。}\par
+
+
+% 第5轮下一断点：1201--1400文件4460行，第八章双线性型、二次型与方阵相合。
 \end{document}
