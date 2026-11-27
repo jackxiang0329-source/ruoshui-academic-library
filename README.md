@@ -129,4 +129,6 @@ python3 scripts/build_difference_books.py
 
 ---
 
+[编辑器历史归档](docs/editor_history.md)
+
 **维护原则：以源码为准、以核验为据、以真实构建为交付依据。**
