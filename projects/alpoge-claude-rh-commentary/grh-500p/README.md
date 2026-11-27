@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.326，2026-11-27）
+## 自然语言精简主链（v0.327，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -83,6 +83,8 @@ v0.324：核对固定 Lean 基线 ExponentTheorems、SparseThickLetters、LongGa
 v0.325：固定 Lean 基线读取公理检查脚本、Comparator 白名单、Challenge 题目占位、工具链及文献分类；区分配置、作者报告、独立运行日志三个证据层级。展开 smallPart 与常数模的零交、Artin–Schreier–Witt 差分、near-one 有限 Witt 坐标证明；核对 tame 初始公共幂界，纠正 cup 比较中乘数不必为单位。主链5969行、224143字符，较v0.324增加73行、2946字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 b5267b1713f99cae8815c0b178df9fffa672de6e、ee4fbbb44ef168346072aa7ee8e7ebfe235e948a；台账提交 a7ff8b28bddd12879a7ae689c91cd0343703bb3e。v0.324记录提交的combined status及PR workflow查询为空，不推断不存在所有CI。未独立重放Lean/Comparator或取得当前XeLaTeX日志；period首项格子、四组安全性、完整cochain核对、几何供给及历史反例隔离仍待验收，不宣称GRH已证明。
 
 v0.326：固定 Lean 基线核对 LongGap、CupProductBound、HodgeExpansion、CrystallineDuality、RealPlaceSymbols 五个源文件的相关证明体；展开两次配对的指数条件、切点传播、四组安全性的差分比较及 near-one 局部常值，补足 Cartier 对偶、相反 Tate 扭曲、最大正交乘积与整除消去。主链6086行、228319字符，较v0.325增加117行、4176字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 973814bcafbf42ca99a7ec3e324f9dd52cfa36b2；台账提交 fa5dafa3daa6888cc26043d0b8b6a1c61826f3c3。首项period格子、逐字母安全性见证、晶体秩公式、正交最大性与余限制供给仍待独立验收；完整Lean依赖、内核独立重放和当前XeLaTeX编译未完成，不宣称GRH已证明。
+
+v0.327：固定 Lean 基线核对 HodgeExpansion、CokernelKillers、HodgeTateProjectors、RealPlaceSymbols、BlochKato 五个源文件的相关证明体；展开 Hodge 基泛函分解、配对饱和性、晶体余限制的有限左陪集求和、最大正交子群返回和有限群整除，并给出晶体 cocycle 秩的传统条件式计算及清分母。主链6215行、233110字符，较v0.326增加129行、4791字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 d4fa52d5bcafc2a69f9880a4ca11d284aa2b994b；台账提交 641632ba9c422e917345dacefb0e789c2bd525d8。实际frame theorem、Fontaine基本正合列、Hodge类型泛函、Kummer非退化性、局部不变量及投影公式和晶体秩有限生成仍待独立验收；未独立比对文献原文、重放Lean或编译XeLaTeX，不宣称GRH已证明。
 
 ## 构建与交付
 
