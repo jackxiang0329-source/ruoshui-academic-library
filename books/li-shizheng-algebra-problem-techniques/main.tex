@@ -2202,4 +2202,166 @@ $B=T^{-1}AT$ 蕴含 $\det B=\det A$ 及 $B^{-1}=T^{-1}A^{-1}T$，故 $B^*=T^{-1}
 
 \section*{第55轮审校记录}
 第八份MD第4963--6914行，共1952源行；按原题顺序整理第七章基本知识、40道例题及19道习题，共59个编号条目。实际使用SymPy精确计算例1三组相似矩阵、核及像、例2指定坐标和逆矩阵、例3核及像、例4至6特征基验证、例5八个正整数次幂、例7大整数次幂及递推；习题1、2、4的矩阵、坐标和相关核像或逆，以及习题5四组特征多项式与特征空间。修正例1像基矩阵错元、例2逆变换、例3核基与矩阵单位定义、例26有限维假设、例36一阶边界、例39平方和为零的分支、习题8有限维前提、习题13基记号、习题17恒等与幂等混淆。习题5(3)按可见非对称矩阵计算，原扫描待核。累计按既有源区段台账覆盖59666/62310行，余2644行；下一断点第八份MD第6915行第八章。区段覆盖不等于逐字转录或全文终审；正式XeLaTeX编译及PDF视觉验收仍待完成。
+
+\chapter{\texorpdfstring{$\lambda$}{lambda}-矩阵}
+\section{基本知识}
+\paragraph{多项式矩阵与等价}
+数域 $P$ 上元素均在 $P[\lambda]$ 中的矩阵称为 $\lambda$-矩阵，其秩为非零多项式子式的最大阶数，亦等于在有理函数域 $P(\lambda)$ 上的秩。方阵在 $P[\lambda]$ 上可逆当且仅当行列式为非零常数。初等变换包括交换两行（列）、乘以非零常数、将另一行（列）的多项式倍加到本行（列）；不可将一行乘以非常数多项式而仍称为等价变换。
+同型矩阵等价当且仅当存在多项式可逆矩阵 $U,V$ 使 $B=UAV$。Smith 标准形为矩形对角矩阵
+$\operatorname{diag}(d_1,\ldots,d_r,0)$，非零对角元首一且 $d_i\mid d_{i+1}$。该形唯一。其存在性来自多项式 Euclidean 算法：选非零主元，通过带余除法及交换减小其次数，直至主元整除对应行列；消去其余元素。若主元不能整除剩余块中某元，将该元通过行列倍加引入主元行列，再作带余除法降低主元次数。有限步后主元整除余块所有元素，递归处理余块即可。
+\paragraph{行列式因子与不变因子}
+令 $D_0=1$，$D_k$ 为全部 $k$ 阶子式的首一最大公因式（$1\le k\le r$）。Cauchy--Binet 公式及可逆变换的反向应用说明等价变换保持各 $D_k$。标准形中 $D_k=d_1\cdots d_k$，所以 $d_k=D_k/D_{k-1}$。这也证明唯一性。同尺寸矩阵等价当且仅当秩与全部非零不变因子相同。
+\paragraph{相似、Frobenius 与 Jordan 标准形}
+常数方阵 $A,B$ 在 $P$ 上相似，当且仅当特征矩阵 $\lambda I-A,\lambda I-B$ 在 $P[\lambda]$ 上等价。其不变因子的积为特征多项式。若 $p(\lambda)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_k$，定义伴侣矩阵 $C(p)$ 的次对角线为1、末列为 $(-a_k,\ldots,-a_1)^{\mathrm T}$，其他位置为零（$k=1$ 时仅有末列）。有理标准形为各非常数不变因子的伴侣矩阵的直和。
+在分裂域上，将各不变因子分解为不同一次因子的幂，所得幂连同重复次数称为初等因子。$(\lambda-a)^k$ 对应 Jordan 块 $J_k(a)=aI+N_k$，其中 $N_k$ 次对角线为1，其余为零。本章统一采用下三角 Jordan 块。一般数域上可定义不可约多项式的幂为初等因子，不能假定其全为一次因子的幂。Jordan 标准形在分裂域上存在，除块排列外唯一。
+\paragraph{最小多项式}
+首一且次数最低的非零零化多项式记作 $m_A$，任何零化多项式均被它整除。由带余除法可证其唯一性；Cayley--Hamilton 定理给出 $m_A\mid\chi_A$。分块对角矩阵的最小多项式为各块最小多项式的首一最小公倍式；$m_{J_k(a)}=(\lambda-a)^k$。矩阵 $A$ 的最小多项式为其最后一个不变因子。可对角化当且仅当 $m_A$ 在所讨论数域上为互异一次因子的乘积。
+
+\section{例题与解法}
+\ex{1}{求 $A(\lambda)=\begin{pmatrix}1-\lambda&\lambda^2&\lambda\\\lambda&\lambda&-\lambda\\1+\lambda^2&\lambda^2&-\lambda^2\end{pmatrix}$ 的标准形。}
+第一列前两元之和为1，故 $D_1=1$。所有二阶子式被 $\lambda$ 整除，且第一、二行与第二、三列的子式为 $-\lambda^2(\lambda+1)$，第一、二行与第一、二列的子式为 $\lambda(1-\lambda-\lambda^2)$，另第一、二行与第一、三列的子式为 $-\lambda$。因此 $D_2=\lambda$。直接计算 $\det A=-\lambda^2(\lambda+1)$，故标准形为 $\operatorname{diag}(1,\lambda,\lambda(\lambda+1))$。原初等变换首步显示错元，本解改用子式。
+\ex{2}{求分块矩阵 $\begin{pmatrix}H&I_2\\0&H\end{pmatrix}$ 的不变因子，其中 $H=\begin{pmatrix}\lambda+\alpha&\beta\\-\beta&\lambda+\alpha\end{pmatrix}$。}
+交换两组列后以 $I_2$ 为主元消去非对角块，得到 $\operatorname{diag}(I_2,-H^2)$。记 $u=\lambda+\alpha$。若 $\beta=0$，标准形为 $\operatorname{diag}(1,1,u^2,u^2)$；若 $\beta\ne0$，$H^2$ 的元素 $u^2-\beta^2,2u\beta,-2u\beta$ 的最大公因式为1，且 $\det H^2=(u^2+\beta^2)^2$，故标准形为 $\operatorname{diag}(1,1,1,(u^2+\beta^2)^2)$。
+\ex{3}{证明 $D_k^2\mid D_{k-1}D_{k+1}$（$1\le k<r$）。}
+由 $D_{k-1}D_{k+1}=D_k^2(d_{k+1}/d_k)$ 及不变因子的整除链即得。
+\ex{4}{求 $\lambda I-C(p)$ 的不变因子，其中 $p=\lambda^n+a_1\lambda^{n-1}+\cdots+a_n$。}
+删除第一行和最后一列的 $n-1$ 阶子式为 $(-1)^{n-1}$。故 $D_{n-1}=1$，前 $n-1$ 个不变因子全为1。将第 $i$ 行的 $\lambda^{i-1}$ 倍（$i=2,\ldots,n$）加到第一行，沿首行展开得行列式为 $p$。最后一个不变因子即 $p$。
+\ex{5}{判断 $A=\begin{pmatrix}-2&1\\0&3\end{pmatrix}$ 与 $B=\begin{pmatrix}-10&-4\\26&11\end{pmatrix}$ 是否相似。}
+两特征矩阵的 $D_1=1$，行列式同为 $(\lambda+2)(\lambda-3)$，故相似。具体取
+$T=\begin{pmatrix}-1/4&0\\2&1\end{pmatrix}$，
+直接乘法可核对 $AT=TB$，且 $T$ 可逆。
+\ex{6}{数域 $P\subseteq K$，若 $P$ 上的方阵 $A,B$ 在 $K$ 上相似，证明在 $P$ 上亦相似。}
+一组 $P[\lambda]$ 中多项式的首一最大公因式在扩大数域后不变：它整除每项，又由 Bézout 恒等式是这些项在 $P[\lambda]$ 中的线性组合。故各行列式因子及不变因子不变，相似判据给出结论。
+\ex{7}{证明 $\lambda I-A,\lambda I-B$ 等价当且仅当 $A=TS,B=ST$，其中 $T,S$ 至少一个可逆。}
+若 $B=T^{-1}AT$，取 $S=T^{-1}A$。反向 $T$ 可逆时 $B=T^{-1}AT$；若 $S$ 可逆则 $B=SAS^{-1}$。均推出相似及特征矩阵等价。
+\ex{8}{实数 $a,b$ 且 $b\ne0$，$2n$ 阶矩阵 $A$ 以 $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ 为各对角块，另有 $a_{2j,2j+1}=1$（$1\le j<n$），其余为零。求初等因子及 Jordan 形。}
+特征多项式为 $[(\lambda-a)^2+b^2]^n$。在 $\lambda I-A$ 中删第一列与末行，所得子式为非零常数（其绝对值为 $|b|^n$），故前 $2n-1$ 个不变因子均为1。复数域上的两个初等因子为 $(\lambda-a-ib)^n,(\lambda-a+ib)^n$，Jordan 形为 $J_n(a+ib)\oplus J_n(a-ib)$。
+\ex{9}{求超对角线与左下角为1的 $n$ 阶循环置换矩阵的 Jordan 形。}
+特征多项式为 $\lambda^n-1$，右上 $n-1$ 阶子式为 $(-1)^{n-1}$，故最后一个不变因子为 $\lambda^n-1$，其余为1。复数域中所有根互异，Jordan 形为 $\operatorname{diag}(1,\omega,\ldots,\omega^{n-1})$，$\omega=e^{2\pi i/n}$。
+\ex{10}{证明属于特征值 $a$ 的 Jordan 块个数等于 $\dim\ker(A-aI)$。}
+在 Jordan 形中，属于 $a$ 的每块减去 $aI$ 后核维数为1；其他块减去 $aI$ 可逆。逐块取核维数即可。
+\ex{11}{证明同阶 $n$ 阶、幂零指数均为 $n-1$ 的矩阵相似。}
+$n\ge2$。Jordan 块大小之和为 $n$，最大块为 $n-1$，故块大小恰为 $n-1,1$（$n=2$ 时两个一阶零块）。幂零 Jordan 形可在原数域构造，故结论成立。
+\ex{12}{若 $\chi_A(\lambda)=(\lambda-1)^n$，证明 $A^k$ 与 $A$ 相似（$k$ 为正整数）。}
+写 $A=I+N$，$N$ 幂零。$A^k-I=Nq(N)$，其中 $q(0)=k\ne0$，故 $q(N)$ 可逆且与 $N$ 交换。对每个 $j\ge1$，$(A^k-I)^j$ 与 $N^j$ 秩相同。因此两者幂零块大小完全相同，$A^k\sim A$。若 $k=0$，一般不成立。
+\ex{13}{证明任意复方阵是两个对称矩阵的乘积，且其中一个可逆。}
+取 $A=TJT^{-1}$。令 $H$ 为各 Jordan 块对应反序单位矩阵的直和，则 $H=H^{\mathrm T}=H^{-1}$，且 $HJ=J^{\mathrm T}H$，所以 $JH$ 对称。于是
+$A=(TJHT^{\mathrm T})(T^{-\mathrm T}HT^{-1})$。
+两个因子均对称，第二个可逆。
+\ex{14}{证明任意复矩阵可分解为 $A=B+C$，其中 $B$ 可对角化、$C$ 幂零且 $BC=CB$。}
+在 Jordan 形中每块写为 $aI+N_k$，将标量对角部分及幂零部分分别合并，再由同一相似变换恢复，即得。
+\ex{15}{证明任意复可逆矩阵 $M$ 存在平方根。}
+对每个 Jordan 块 $J_k(a)=aI+N_k$，$a\ne0$。任选复数 $b$ 满足 $b^2=a$，置
+\[
+ R=b\sum_{j=0}^{k-1}\binom{1/2}{j}(N_k/a)^j.
+\]
+形式幂级数恒等式 $(1+t)^{1/2}(1+t)^{1/2}=1+t$ 模 $t^k$ 成立，故 $R^2=J_k(a)$。逐块合并再相似变回，即得 $M$ 的平方根。
+\ex{16}{求 $A=\begin{pmatrix}3&-1&-3&1\\-1&3&1&-3\\3&-1&-3&1\\-1&3&1&-3\end{pmatrix}$ 的最小多项式。}
+写作 $\begin{pmatrix}H&-H\\H&-H\end{pmatrix}$，直接乘得 $A^2=0$ 而 $A\ne0$，故 $m_A=\lambda^2$。又 $H$ 可逆，秩2，Jordan 形为两个 $J_2(0)$。
+\ex{17}{证明最小多项式与特征多项式有相同的根；特征根全部互异时两多项式相等。}
+$m_A\mid\chi_A$。反向在分裂域中取特征向量 $v$，由 $m_A(A)v=m_A(a)v=0$ 得 $m_A(a)=0$。若 $\chi_A$ 无重根，则两个首一多项式因整除及根集相同而相等。
+\ex{18}{证明 $W=\{f(A):f\in P[x]\}$ 是子空间，且 $\dim W=\deg m_A$。}
+多项式求值保持加法与数乘。令 $d=\deg m_A$，带余除法表明 $I,A,\ldots,A^{d-1}$ 生成 $W$；若相关，则存在更低次数的非零零化多项式，矛盾。故所列为基。
+\ex{19}{证明非零幂零矩阵不可对角化。}
+幂零矩阵只有特征值0；若可对角化便是零矩阵，矛盾。零矩阵是例外。
+\ex{20}{判断 $A=\begin{pmatrix}0&1&0\\0&0&1\\-2&3&-1\end{pmatrix}$ 在 $\Q,\C$ 上是否可对角化。}
+$\chi_A=\lambda^3+\lambda^2-3\lambda+2$。有理根候选 $\pm1,\pm2$ 均非根，故在 $\Q$ 上不可对角化。其判别式为 $-139\ne0$，故三个复根互异，在 $\C$ 上可对角化。
+\ex{21}{设 $f=\chi_A$，$g=f/\gcd(f,f')$，给出对角化判据。}
+在特征多项式完全分裂的数域上，$g$ 是所有不同一次因子的乘积。由例17及最小多项式判据，$g(A)=0$ 当且仅当 $A$ 可对角化。原题未明确分裂条件；例如有理数域上的 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 满足 $g(A)=0$，但没有有理特征值，不能在 $\Q$ 上对角化。
+\ex{22}{若 $\chi_A=gh$ 且 $\gcd(g,h)=1$，证明 $\operatorname{rank}g(A)=\deg h$、$\operatorname{rank}h(A)=\deg g$。}
+在分裂域中按 $g,h$ 的根归类 Jordan 块。属于 $g$ 的块总阶数为 $\deg g$，在这些块上 $g(J)=0$；属于 $h$ 的块上 $g(J)$ 对角元非零，故可逆，秩为 $\deg h$。交换二者即得另一式。扩大数域不改变秩。
+\ex{23}{证明复矩阵可对角化当且仅当每个 $k$ 重特征值 $a$ 均满足 $\operatorname{rank}(aI-A)=n-k$。}
+该条件等价于几何重数等于代数重数；由例10，属于 $a$ 的块有 $k$ 个且总大小为 $k$，所以每块大小均为1。反向显然。
+\ex{24}{求 $A=\begin{pmatrix}-1&-2&6\\-1&0&3\\-1&-1&4\end{pmatrix}$ 的 $k$ 次幂。}
+记 $N=A-I$，直接计算 $N^2=0,N\ne0$，秩为1。故 $A$ 的 Jordan 形为 $J=\operatorname{diag}(1,J_2(1))$。取
+$T=\begin{pmatrix}3&-1&2\\0&0&1\\1&0&1\end{pmatrix}$，满足 $AT=TJ$。
+利用二项式公式，
+\[
+ A^k=I+kN=\begin{pmatrix}1-2k&-2k&6k\\-k&1-k&3k\\-k&-k&1+3k\end{pmatrix}.
+\]
+\ex{25}{设 $A,B$ 同阶，$\operatorname{rank}A=n-1$ 且 $AB=BA=0$，证明 $B=g(A)$。}
+若 $B=0$ 取零多项式。一般地，$B$ 消去 $\operatorname{im}A$，像包含于 $\ker A$，故它是从一维商空间 $P^n/\operatorname{im}A$ 到一维 $\ker A$ 的线性映射。这样的映射空间维数为1。伴随矩阵 $\operatorname{adj}A$ 是其中非零元素（有非零 $n-1$ 阶子式），故 $B=c\operatorname{adj}A$。若 $\chi_A=t^n+a_1t^{n-1}+\cdots+a_n$，由多项式伴随恒等式比较系数，
+\[
+ \operatorname{adj}A=(-1)^{n-1}(A^{n-1}+a_1A^{n-2}+\cdots+a_{n-1}I).
+\]
+故所求多项式存在。原题“伴侣阵”按参考证明的适用范围理解为同阶矩阵，无需额外假设为伴侣矩阵。
+
+\section{习题与解析}
+\pr{1}{求下列两矩阵的不变因子及标准形。}
+\[
+ A=\begin{pmatrix}2\lambda&3&0&1&\lambda\\4\lambda&3\lambda+6&0&\lambda+2&2\lambda\\0&6\lambda&\lambda&2\lambda&0\\\lambda-1&0&\lambda-1&0&0\\3\lambda-3&1-\lambda&2\lambda-2&0&0\end{pmatrix},
+\]
+\[
+ B=\begin{pmatrix}0&0&1&\lambda+2\\0&1&\lambda+2&0\\1&\lambda+2&0&0\\\lambda+2&0&0&0\end{pmatrix}.
+\]
+在 $\Q[\lambda]$ 上作 Smith 消元并将非零对角元首一化，$A$ 的不变因子为 $1,1,1,\lambda(\lambda-1),\lambda^2(\lambda-1)$；$B$ 的为 $1,1,1,(\lambda+2)^4$。依次组成对角阵即为标准形。数域扩大不改变这些首一因子。
+\pr{2}{判断两组矩阵是否相似。}
+(1) $\begin{pmatrix}5&-1\\9&-1\end{pmatrix}$ 与 $\begin{pmatrix}38&-81\\16&-34\end{pmatrix}$。二者特征多项式均为 $(\lambda-2)^2$，且均非数量矩阵，最小多项式均为 $(\lambda-2)^2$，故相似。
+(2) $\begin{pmatrix}2&-2&1\\1&-1&1\\1&-2&2\end{pmatrix}$ 与 $\begin{pmatrix}1&-3&3\\-2&-6&13\\-1&-4&8\end{pmatrix}$。特征多项式均为 $(\lambda-1)^3$，但前者减 $I$ 的核维数为2，后者为1，故不相似。
+\pr{3}{证明 $A$ 与 $A^{\mathrm T}$ 相似。}
+两特征矩阵互为转置，各阶子式集合相同，故不变因子相同，应用相似判据。
+\pr{4}{求有理标准形及 Jordan 形。}
+(1) $A=J_3^{\rm all}-I$，其中 $J_3^{\rm all}$ 为全1阵。特征值 $-1,-1,2$，可对角化。有理标准形为 $\operatorname{diag}(-1,C((\lambda+1)(\lambda-2)))$，Jordan 形为 $\operatorname{diag}(-1,-1,2)$。
+(2) $\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{pmatrix}$。减 $I$ 后三次幂非零、四次幂零，故有理标准形为 $C((\lambda-1)^4)$，Jordan 形为 $J_4(1)$。
+\pr{5}{求幂等矩阵的 Jordan 形。}
+$m_A\mid\lambda(\lambda-1)$，故 $A\sim\operatorname{diag}(I_r,0)$，$r=\operatorname{rank}A$。
+\pr{6}{求对合矩阵的 Jordan 形。}
+$m_A\mid(\lambda-1)(\lambda+1)$，故 $A\sim\operatorname{diag}(I_r,-I_{n-r})$，$r=\dim\ker(A-I)$。
+\pr{7}{若 $A^k=0$，证明 $\det(I+A)=1$。}
+所有特征值为零，故 $I+A$ 的特征值均为1，乘积为1。
+\pr{8}{证明幂零矩阵任意正整数次幂的迹为零。}
+$A^k$ 仍幂零，全部特征值为0，迹为0。
+\pr{9}{若 $AB=BA,A^s=0$，证明 $\det(A+B)=\det B$。}
+$B$ 可逆时 $(B^{-1}A)^s=0$，由习题7得 $\det(B+A)=\det B$。一般将 $B$ 换为 $B+tI$，对除有限多个以外的 $t$ 成立；两边都是多项式，故在 $t=0$ 亦成立。
+\pr{10}{证明矩阵幂的秩从某个 $1\le k\le n$ 起稳定。}
+像空间序列 $\operatorname{im}A^j$ 递减；若相邻两个维数相同，则空间相等，施加 $A$ 后后续均相等。初始维数 $n$，故至多严格下降 $n$ 次；不晚于第 $n$ 次幂稳定。
+\pr{11}{若 $a$ 是 $r$ 重特征值，证明 $\operatorname{rank}(aI-A)\ge n-r$ 且 $\operatorname{rank}((aI-A)^r)=n-r$。}
+在分裂域中，属于 $a$ 的 Jordan 块总大小为 $r$，其他块可逆；前者 $r$ 次幂全零。第一式因其他块已贡献 $n-r$，第二式由逐块取秩。扩大数域不改变秩。
+\pr{12}{讨论同阶幂零矩阵的幂零指数与相似。}
+指数为 $n$ 时只有一个 $n$ 阶零特征值 Jordan 块，故皆相似。指数相同一般不足，如 $J_2(0)\oplus0_2$ 与 $J_2(0)\oplus J_2(0)$ 都是四阶且指数2，但秩分别1、2。
+\pr{13}{若 $\chi_A=(\lambda-1)^n$，证明 $A\sim A^{-1}$。}
+$A^{-1}-I=-A^{-1}(A-I)$，可逆因子 $-A^{-1}$ 与 $A-I$ 交换，故两者各次幂的秩相同。幂零 Jordan 块大小相同，所以结论成立。
+\pr{14}{给出 $M$ 使 $M^{-1}A^{\mathrm T}M=A$。}
+取分裂域中的 $A=TJT^{-1}$，各 Jordan 块的反序单位矩阵直和 $H$ 满足 $HJ=J^{\mathrm T}H$。令 $M=T^{-\mathrm T}HT^{-1}$，可直接验证 $A^{\mathrm T}M=MA$。若要求在原数域构造，可先求有理标准形，再在该数域中解线性方程 $A^{\mathrm T}M=MA$ 并选可逆解（习题3保证存在）。
+\pr{15}{求与 $J_n(a)$ 交换的矩阵，并证明它们是该块的多项式。}
+令 $N=J_n(a)-aI$。逐元比较 $BN=NB$，得到 $B$ 为下三角 Toeplitz 矩阵，即 $B=b_0I+b_1N+\cdots+b_{n-1}N^{n-1}$；反向显然。
+\pr{16}{若 $A^2=kA,k\ne0,\operatorname{rank}A=r$，证明 $A\sim\operatorname{diag}(kI_r,0)$。}
+$A/k$ 幂等，直接应用习题5。
+\pr{17}{设 $n\ge2$ 且 $N^n=0,N^{n-1}\ne0$，证明不存在同阶矩阵 $A$ 使 $A^2=N$。}
+若存在，则 $A^{2n}=0$，所以 $A$ 幂零，幂零指数至多 $n$。从 $2(n-1)\ge n$ 得 $N^{n-1}=A^{2(n-1)}=0$，矛盾。原题须排除 $n=1$，此时 $N=0,A=0$ 是反例。
+\pr{18}{求 $n$ 阶全1矩阵的最小多项式。}
+$n\ge2$ 时 $A^2=nA$，且 $A$ 不是数量矩阵，故 $m_A=\lambda(\lambda-n)$。$n=1$ 时 $m_A=\lambda-1$。
+\pr{19}{三阶矩阵 $A$ 的特征值为 $1,-1,2$，求 $B=A^3-5A^2$ 的最小多项式。}
+$A$ 可对角化，$B$ 的三个互异特征值为 $-4,-6,-12$。故 $m_B=(\lambda+4)(\lambda+6)(\lambda+12)$。
+\pr{20}{证明 $\chi_A\mid m_A^k$ 对某个自然数 $k$ 成立。}
+最小多项式与特征多项式有相同不可约因子；取 $k=n$ 即足够。
+\pr{21}{设 $m=m_A$，$d=\gcd(\varphi,m)$，证明关于 $\varphi(A)$ 的秩与可逆性的四个结论。}
+由 $d=u\varphi+vm$ 及 $\varphi=dq$，有 $d(A)=u(A)\varphi(A)$、$\varphi(A)=d(A)q(A)$，从而两矩阵的秩相等。若非常数 $\varphi\mid m$ 而 $\varphi(A)$ 可逆，则由 $m(A)=\varphi(A)(m/\varphi)(A)=0$ 推出次数更低的零化多项式，矛盾。故 $d\ne1$ 时 $d(A)$ 奇异，$\varphi(A)$ 亦奇异；$d=1$ 时 $u(A)\varphi(A)=I$，故可逆且逆为 $u(A)$，即 $A$ 的多项式。
+\pr{22}{若 $A^m=I$，证明 $A$ 在复数域可对角化。}
+$m_A\mid\lambda^m-1$，后者在复数域分裂且无重根。原题若要求任意数域上的对角化，则需补充分裂条件。
+\pr{23}{复线性变换 $A^3-7A=-6I$，判断是否可对角化。}
+$m_A\mid\lambda^3-7\lambda+6=(\lambda-1)(\lambda-2)(\lambda+3)$，根互异，故可对角化。
+\pr{24}{判断 $A=\begin{pmatrix}-3&-9&-12\\1&3&4\\0&0&1\end{pmatrix}$ 是否可对角化。}
+$\chi_A=\lambda^2(\lambda-1)$，而 $\ker A=L((-3,1,0)^{\mathrm T})$ 只有一维，故不能对角化。
+\pr{25}{若 $A^2+A=2I$，给出 $A=I$ 的充要条件。}
+$m_A\mid(\lambda-1)(\lambda+2)$，因此 $A$ 可对角化，且特征值只能为1、$-2$。故 $A=I$ 当且仅当全部特征值均为1（亦即 $-2$ 不是特征值）。原题仅要求“以1为特征值”，错误：$\operatorname{diag}(1,-2)$ 满足原方程且以1为特征值，但不是 $I$。
+\pr{26}{已知 $m_A=(\lambda+1)^2(\lambda-1)$，证明 $A$ 可逆而 $A\pm I$ 不可逆；若 $\chi_A=(\lambda-1)^2(\lambda+1)^3$，求 Jordan 形。}
+因最小多项式的根集为 $\{1,-1\}$，第一问成立。特征值1的最大块大小为1，总大小2，故两个一阶块；特征值 $-1$ 的最大块大小为2，总大小3，故一块二阶、一块一阶。Jordan 形为 $\operatorname{diag}(1,1,-1,J_2(-1))$（允许重排）。
+\pr{27}{在 $P^{n\times n}$ 上取 $\sigma(A)=A^{\mathrm T}$，求特征值、特征向量及 Jordan 形。}
+$\sigma^2=I$。特征值1的空间为对称矩阵，基由 $E_{ii},E_{ij}+E_{ji}$（$i<j$）组成；特征值 $-1$ 的空间为反对称矩阵，基为 $E_{ij}-E_{ji}$（$i<j$）。故标准形为 $\operatorname{diag}(I_{n(n+1)/2},-I_{n(n-1)/2})$。$n=1$ 时无 $-1$ 特征向量。
+\pr{28}{若 $\operatorname{rank}A=\operatorname{rank}A^2$，证明其后各正整数次幂秩相等。}
+$\operatorname{im}A^2\subseteq\operatorname{im}A$ 且等维，故相等。反复施加 $A$ 即得。
+\pr{29}{将 $A=\begin{pmatrix}-5&1&4\\-12&3&8\\-6&1&5\end{pmatrix}$ 化为 Jordan 形，并求相似矩阵。}
+取
+\[
+ J=\begin{pmatrix}1&0&0\\0&1&0\\0&1&1\end{pmatrix},
+ \quad T=\begin{pmatrix}1&1&1\\6&7&2\\0&0&1\end{pmatrix},
+ \quad T^{-1}=\begin{pmatrix}7&-1&-5\\-6&1&4\\0&0&1\end{pmatrix}.
+\]
+精确计算 $TT^{-1}=I,AT=TJ$，故成立。
+\pr{30}{若 $A,B$ 在数域 $P$ 上均可对角化且交换，证明二者可同时对角化。}
+$B$ 保持 $A$ 的每个特征空间。限制变换的最小多项式整除 $m_B$，故限制变换也在 $P$ 上可对角化。在各特征空间内分别取 $B$ 的特征基，合并即共同特征基。
+
+\section*{第56轮审校记录}
+直接读取第八份MD第6915--8258行，覆盖1344源行，整理第八章25道例题、30道习题及基本知识。实际以SymPy精确求例1、习题1两组Smith标准形（首一化）、习题2两组特征多项式及核维数、习题24特征多项式及特征空间、习题29相似矩阵与逆。修复例21分裂域条件、例12正整数条件、习题17一阶反例、习题18一阶最小多项式、习题22分裂条件、习题25错误的充要条件。删去重复证明及严重损坏的OCR矩阵展开，改用明确指标或等价的独立证明。累计按已有源段台账覆盖61010/62310行，余1300行；下一断点第八份MD第8259行第九章欧几里得空间，后接第九份MD。未完成整册正式编译和PDF视觉验收，纸本原扫描亦待核。
 \end{document}
