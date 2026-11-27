@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.329（Period矩阵与有限模逐级化简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.330（Witt整除、Period自由基与Kummer配对）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -6403,6 +6403,245 @@ $\rho(g)y-y\in p^m V_\rho$（$V_\rho$ 为底模），
 $S$ 对 Galois 作用稳定（$J$ 稳定且 cyclotomic 值为单位），
 故上节的常数提取及连续 cochain 比较有明确代数接口。
 本段与前述 cochain 比较均为条件式代数证明；倾斜域构造、实际 period 安全性及源全部拓扑前件仍待验收。
+
+\section{v0.330：Witt 整除、Period 自由基与局部 Kummer 配对}
+本节固定上游 Lean 源提交
+\texttt{72fead102f663d5c7a407964a13dc0cf9d977207}。
+只把已读取的源证明体转写为可审计的数学步骤；源中的 known-result 注释、
+未展开的辅助引理及其文献声明不自动视为本轮独立验收。
+
+\paragraph{一、先证 $\mu$ 的全 Frobenius 核整除，避免 $\tau$ 的循环依赖。}
+令
+\[
+ I=\bigcap_{j\ge0}\ker(\theta\circ\varphi^j)
+ \subset A_{\inf}=W(\mathcal O_F^\flat),\qquad
+ c_0:W(\mathcal O_F^\flat)\to\mathcal O_F^\flat
+\]
+为零次 Witt 坐标。源 \texttt{ThetaKernel.mu\_dvd\_of\_theta\_frobEnd}
+所用的三个前件分别是：
+\[
+ \mu\in I,\qquad pI\subseteq I,\qquad c_0(\mu)\ne0.
+\]
+第一项由 $\theta(\varphi^j\mu)=0$；第二项由
+$\theta(\varphi^j(px))=p\,\theta(\varphi^jx)$ 及
+$\operatorname{char}\mathbb C_p=0$。第三项不能只从 $\theta(\mu)=0$ 推出：
+源先用 $\theta(\tau)\ne0$ 得 $p\nmid\tau$，再用
+$\varphi(\tau)=\mu$ 与 $c_0(\varphi x)=c_0(x)^p$，得到
+$c_0(\mu)=c_0(\tau)^p\ne0$。
+
+关键是证明每个 $a\in I$ 均满足
+\[
+ c_0(\mu)\mid c_0(a).
+\]
+若不成立，倾斜整数环 $\mathcal O_F^\flat$ 的赋值整除全序
+（源 \texttt{ValuationRing.dvd\_total}）可选出非单位比较因子 $t$。
+源 \texttt{OFlat.isHausdorff\_and\_shiftDiff\_surjective} 同时给出
+$t$-进分离性及序列差分
+$(x_j)\mapsto(x_j-tx_{j+1})$ 的满射性。
+利用前者，源对 Witt 坐标层数归纳，证明
+$c_0(\mu)\in(t)^n$ 对每个 $n$ 成立：
+归纳步从 $\theta(a)=0$ 得 $a=\xi b$；
+对所有 $j\ge0$，由
+$\theta(\varphi^{j+1}\xi)=p$ 和
+$\theta(\varphi^{j+1}a)=0$ 得
+$\theta(\varphi^{j+1}b)=0$，故 $\varphi(b)\in I$；
+再用 $c_0(\varphi b)=c_0(b)^p$ 将比较因子提升一层。
+这正是源中 \texttt{pow\_mul'}、\texttt{theta\_eq\_zero\_iff\_xi\_dvd}
+和 \texttt{frobEnd\_tau} 的归纳位置。于是
+$c_0(\mu)\in\bigcap_n(t)^n=0$，与前述非零性矛盾。
+这里的无限下降由 $\mathcal O_F^\flat$ 的分离性排除，
+不是把有限层同余误当成精确等式。
+
+最后消费源的 Witt 提升引理
+\texttt{Witt.dvd\_of\_mem\_of\_constantCoeff\_dvd}：
+若 $I$ 对 $p$ 饱和、$\mu\in I$ 且 $c_0(\mu)$ 整除每个 $I$ 元素的零次坐标，
+则 $\mu$ 整除 $I$ 中每个元素。其证明将
+$a=\mu b_0+p a_1$ 逐次展开；$p$ 饱和保证每个余项仍在 $I$，
+Witt 环的 $p$-进完备及分离性把近似提升为精确整除。
+因此 $\mu\mid a$ 对所有 $a\in I$ 成立。
+
+现在才推出 $\tau$ 版本：若
+$\theta(\varphi^{j+1}a)=0$ 对所有 $j\ge0$，
+则 $\varphi(a)\in I$，从而 $\mu\mid\varphi(a)$；
+由 $\mu=\varphi(\tau)$ 及 $\varphi$ 的双射性得 $\tau\mid a$。
+这条方向不反过来作为 $\mu$ 引理的前提，故无循环论证。
+
+\paragraph{二、Period 矩阵的自由基：先构造模，再取基。}
+固定 chart $c$，其系数环
+$S=\operatorname{im}(\Lambda[[X]]\to A_{\inf})$，
+最大理想 $\mathfrak m=(p,z)$，且
+$S\simeq\Lambda[[X]]$。源
+\texttt{HodgeFrame.exists\_adicBasis\_coord\_eq\_self}
+给 $A_{\inf}$ 一个 $\mathfrak m$-进拓扑基及坐标映射，
+其中一个坐标在 $S$ 上恒等。
+这一步提供有限截断逼近所需的坐标系，不意味着
+$A_{\inf}$ 是有限生成 $S$-模。
+
+对 period matrix $U$，源 \texttt{IsPeriodMatrix} 先给
+\[
+ UW=(E\tau)^h I,\qquad F'F=I,\qquad
+ \varphi(U)=v\,UF,
+\]
+以及 Galois 作用和 \texttt{extendToBPlus} 的稳定性。
+第一式保证 $U$ 的乘向量映射单射。
+源 \texttt{PeriodMatrixBasis.exists\_basis} 定义的模 $P$
+是 bicommutant 坐标列经 $U$ 作用后的像，
+再沿 $E^h(A_{\inf}\to B^+)^d$ 回拉到 $S$。
+对 $P$ 检查：
+\[
+ \mathfrak m\text{-进分离性},\qquad
+ px=0\Rightarrow x=0,\qquad
+ zx=py\Rightarrow x=pw.
+\]
+最后一项使用 $p$ 在 $A_{\inf}$ 中为素元及 $p\nmid z$；
+它不是对任意 $S$-子模自动成立的饱和性。
+有限秩上界 $\operatorname{rank}_S P\le d$ 则由上述拓扑基的坐标
+及其线性独立性给出。
+
+因此可以应用
+\texttt{AmaxStructure.free\_finite\_of\_rank\_le}：
+在完备局部环 $(S,\mathfrak m)$ 上，分离、$p$-无挠、
+$z$ 在模 $p$ 后单射且秩有界的模是有限自由模。
+取其有限基，按列组成矩阵 $Q$，并用对应的 bicommutant
+向量组成 $Z$。源证明
+\[
+ \det Q\ne0,\qquad UZ=E^h Q,\qquad Z_{ij}\in\mathrm{bicommutant}.
+\]
+$\det Q\ne0$ 由 $U$ 的乘向量单射和基的线性独立性得到；
+不能只由 $UZ=E^hQ$ 的形式推断。
+
+还需要保留第二个、比自由性更强的整除结论。若
+$Uy=E^h x$ 且 $y$ 的坐标在 bicommutant 中，则
+$x=Qs$ 对某 $s\in S^d$。进一步若
+\[
+ \delta\mid lQ,\qquad p\nmid\delta,
+\]
+则 $\delta\mid l\,x$。源证明先取
+$N=h+1+k+n$ 清除 period 矩阵的统一分母，
+再用拓扑基的有限部分和把误差压入任意高的
+$(p,\xi)$-进幂；最后应用
+\texttt{ThetaKernel.dvd\_of\_approx}。
+该引理的关键前件是 $\delta$ 不被 $p$ 整除：
+由 $p,\xi$ 的素性可将 $\xi$ 放入 $(p,\delta)$ 的根理想，
+再用有限生成理想的根理想幂包含，逐层把近似整除提升为精确整除。
+最后从 $\delta\mid p^N(lx)$ 消去 $p^N$，仍须使用 $p\nmid\delta$。
+因此不得在 $A_{\inf}$ 或其商中把非单位 $p$ 直接约掉。
+
+\paragraph{三、Radius lemma：逐次近似、收敛与统一分母。}
+源 \texttt{CrystallineLimit.radius\_lemma} 的数据是
+$t(z)=[\epsilon]z$、$Z_{ij}$ 属 bicommutant、
+$Z'Z=E^hI$、$tZ=ZG$，以及 $3e\le p^l$。
+这里 $h$ 是矩阵高度，$b$ 是 Frobenius 后 $E$ 的指数，
+二者不可混写。chart 给出
+\[
+ z^{p^l}=p^2\,\operatorname{ev}(X).
+\]
+先用 $Z'Z=E^hI$、bicommutant 的统一分母及 chart 的
+$z$-整除，构造 $B$ 使
+\[
+ BZ=I+zW,\qquad t(BZ)=BZ\,G.
+\]
+由 $tZ-Z$ 的逐项整除和 $Z'Z=E^hI$，得到
+$\tau z\mid(G-I)_{ij}$。再由
+$z^{p^l}=p^2\operatorname{ev}(X)$ 把误差编码到幂级数变量。
+
+此处并非形式上写一个无限级数便宣称收敛。
+源调用 \texttt{mem\_range\_of\_approx}：形式幂级数侧的
+shift-difference 可解，目标侧由
+\texttt{c.eq\_zero\_of\_z\_pow\_dvd} 给出的 $z$-进分离性
+保证相应差分单射。对每一层误差，使用
+\[
+ p^{\,n-v_p(n!)+2}\,\varphi^l(W)
+\]
+作为校正项；其中 $v_p(n!)$ 不能省略。
+源 \texttt{exists\_tau\_mul\_E\_eq\_mul\_epsTilt\_pow\_sub}
+把单位根幂差改写为 $\tau E$ 与 $p^{v_p(n)}$ 的整除关系，
+再结合 $\tau z\mid G-I$ 递归构造下一层系数。
+差分迭代的极限由目标分离性唯一确定。
+
+得到幂级数矩阵后，源取常数项为单位矩阵的形式
+$1+XF$；其行列式常数项为 $1$，故在 $S[[X]]$ 中可逆。
+由此得到 $V\in\mathrm{GL}_d(A_{\max})$ 和被 chart 固定子群固定的 $C$，
+满足
+\[
+ \varphi^l Z=\varphi^l(E)^b\,C\,V.
+\]
+统一分母来自固定 chart 与固定 $l$，不是逐个向量选择不同的分母。
+
+最后的 $p^{4\delta}$ 损失可精确追踪。模 $E^A$ 后记幂级数评价为 $f$，
+并令 $g$ 为其与整系数矩阵嵌入的复合。源对任意矩阵 $F_0$
+构造整矩阵 $N(F_0)$，满足
+$g(N(F_0))=p^{2\delta}f(F_0)$。
+令 $N_-=N(V^{-1})$、$N_+=N(V)$，于是
+\[
+ f(V)g(N_-)=p^{2\delta}I,\qquad
+ g(N_-N_+)=p^{4\delta}I.
+\]
+故
+\[
+ p^{4\delta}x
+ =(p^{4\delta}I-N_-N_+)x+N_-(N_+x).
+\]
+两项分别由源的列空间包含关系落入所需生成模。
+该代数分解不需要在模 $E^A$ 的商环中除以 $p^{2\delta}$；
+但幂级数逐层近似、$N(F_0)$ 的统一整系数供给及其收敛
+仍是独立的底层义务，不能由最后这条恒等式替代。
+
+\paragraph{四、Kummer 计数与局部不变量非退化。}
+源 \texttt{CyclicNorm.cokerKerIndex\_local\_units} 先取局部域的
+uniformizer $\pi$，将乘法群的估值方向与单位方向分开，
+并通过单位群的局部幂映射、有限商及导数估值控制，得到
+\[
+ \operatorname{cokerKerIndex}(n:k^\times\to k^\times)
+ =n\,|\mathcal O_k/n\mathcal O_k|.
+\]
+这里的 cokerKerIndex 按定义是
+$|\operatorname{coker}(n)|/|\ker(n)|$；
+源并未把它误写成单独的商群阶。
+
+再用 Hilbert 90 使单位模的 coboundary 映射满射，
+并对乘 $n$ 的核像短正合列应用
+\texttt{cokerKerIndex\_mul\_of\_exact}。
+根单位群贡献额外因子 $n$，得到
+\[
+ |Z^1(\Gamma,\mu_n)|
+ =n^2\,|\mathcal O_k/n\mathcal O_k|.
+\]
+这正是 \texttt{RealPlaceSymbols.card\_kummer\_cocycles}
+用于平凡模底例的计数输入。
+
+非退化性使用局部 Brauer 不变量而不是假定 cup 配对完美。
+源 \texttt{classOfInv\_bijective} 给
+\[
+ \mathbb Q/\mathbb Z
+ \xrightarrow{\;\sim\;}
+ H^2(\Gamma,\overline{k}^{\,\times}),
+\]
+其限制公式把开子群 $U$ 上的类对应到
+$[\Gamma:U]$ 倍的不变量。源
+\texttt{QZChar.cyclicClass\_spec} 说明：
+限制到 $U=\ker\chi$ 为零的 $H^2$ 类恰为
+$\operatorname{cyclicClass}(\chi,w)$，而该符号为零等价于
+$w$ 是固定域扩张的范数。
+
+因此若所有 $w\in k^\times$ 的 cyclicClass 符号均为零，
+固定 $g\in\Gamma$，指数 $[\Gamma:U]$ 杀掉 $\chi(g)$；
+相应不变量类限制到 $U$ 为零，由 cyclicClass 表示成某个符号，
+假设使该符号为零，再由 \texttt{classOfInv} 的单射性得
+$\chi(g)=0$。这就是
+\texttt{char\_eq\_zero\_of\_cyclicClass\_eq\_zero}。
+源 \texttt{kummer\_cup\_eq\_neg\_cyclicClass} 将 Kummer cocycle
+的 cup 乘积识别为该循环符号（差一个不影响零性的负号），
+从而给出平凡 $\mathbb F_\ell$ 模底例的正交非退化性。
+一般有限 $\ell^r$ 模再由
+\texttt{ProjectiveModules.devissage\_induction} 与
+Cartier 对偶的核像计数归纳；底例以外不假设所有连续
+$Z^1$ 短正合列右正合。
+
+上述 Kummer、局部 Brauer 不变量、循环代数与范数判据在源中
+有 Serre、Neukirch--Schmidt--Wingberg 等文献注释；
+本轮核对的是固定 Lean 证明体及其调用关系，
+尚未逐条独立比对原文版本、定理编号与全部局部域假设。
 
 \section{文献、Lean 对应与验证界限}\label{core:block-audit}
 \subsection{验收边界与文献取舍}
