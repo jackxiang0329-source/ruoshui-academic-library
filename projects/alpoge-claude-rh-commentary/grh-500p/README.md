@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.307，2026-11-27）
+## 自然语言精简主链（v0.308，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -45,6 +45,8 @@ v0.305：核对固定 Lean 基线 RibetElement、OnePlaceDefect、DenominatorBou
 v0.306：核对固定 Lean 基线 New/Main、DataExist、AdmissibleData、Different、OneSidedCriterion、ZeroFreeTwist、ShortAndEnough、LongForms 的实际接口，合并五个终端归约、极点留数和 Landau 判据、Gaussian 均方及二次扭曲零密度、固定模数平滑余项、Behrend 球面编码与完整共同算术数据。保留五项尺度、所有允许素数及共同扭曲量词、缺失维数项；明确 Poisson 对偶为共轭字符及 gProd 的记号。固定模数第二尺度替代回收并非原 Lean 长窗口内核重放。主链8304行、244661字符，净减236行及4275字符，旧标签全部保留，静态引用及环境检查通过。实际 A/B/C 深层供给、文献精确对应与完整 Lean/XeLaTeX 验收仍开放。
 
 v0.307：核对固定 Lean 基线 FrobeniusFactors、RootLemma、Counting、GlobalSieve、LocalStatement 的实际声明，合并泛矩阵带行过滤、跨旗双过滤与 Frobenius 放大、正核筛法递推、双侧 Hecke 指数及共同重标。保留商环首一因子计数、陪集方向、频率包络对允许缩放及有限集的量词、同一 Hecke 系数服务所有支撑点的条件。主链7874行、238090字符，净减430行及6571字符，累计减少4090行，八千行阶段达成。全部原有标签保留，静态引用及环境检查通过。实际局部算子、投影同余、测度及 Satake 接口、完整 Lean/XeLaTeX 验收仍开放。
+
+v0.308：核对固定 Lean 基线 DeepFormCost、ElementaryDivisors、InterlacingCone 的相关声明；统一整模有限族指数与配对、加权消失成本、深度局部插值与维数、循环锥精确体积及平移、近似投影张量消去、原始深度因子。保留非离散赋值环、CRT 重数、共同框架、Jacobians、正负均值及模截断间隔条件。两次证明稿提交后主链7455行、230982字符，净减419行及7108字符，全部原有标签保留，静态交叉引用及环境检查通过。实际表示方向、class mean、parahoric 及根权识别仍需独立验收；完整 Lean/XeLaTeX 尚未验收。
 
 ## 构建与交付
 
