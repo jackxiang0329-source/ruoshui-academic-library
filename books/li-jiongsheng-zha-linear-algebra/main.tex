@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--11566行；累计22195源行，本轮新增529源行（§8.3--8.4，7例及16题）。下一断点201--400第11567行（第九章双线性函数）。校正奇异值重数条件、零分母及复相合标准形证明。保留历史待核记录；实际编译及逐页视觉检查待验。
+源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--342行；累计22811源行，本轮新增1145源行（§8.3--8.4、§9.1，7例及26题）。下一断点401--600第343行（§9.2）。校正复双线性变量约定、矩阵维数、奇异值重数及非退化条件。历史待核及实际编译验收仍保留。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -4437,5 +4437,103 @@ $0<H_{22}-H_{12}^*H_{11}^{-1}H_{12}\le H_{22}$，得到不等式；等号恰为 
 \]
 证明：$P=A^*(AA^*)^{-1}A$ 为正交投影，故 $0\le B^*(I-P)B\le B^*B$。由 Hermite 特征值单调性及非负性比较行列式。
 
-% SOURCE_PROGRESS: 201-400.md through line 11566; next source line 11567 (chapter 9).
+
+\chapter{双线性函数}
+本章讨论双线性函数的矩阵表示与相合分类，继而研究对称、斜对称双线性函数和二次型，以及复空间的共轭双线性函数与 Hermite 型。
+\section{双线性函数}
+\entry{定义9.1.1} 设 $V$ 为数域 $\mathbb F$ 上的有限维线性空间。若 $f:V\times V\to\mathbb F$ 关于两个变量分别线性，即
+\[
+\begin{aligned}
+ f(a x+b y,z)&=af(x,z)+bf(y,z),\\
+ f(x,a y+b z)&=af(x,y)+bf(x,z),
+\end{aligned}
+\]
+则称 $f$ 为双线性函数。
+\par 例如，两个线性函数的乘积 $f(x,y)=L_1(x)L_2(y)$ 为双线性函数。又若 $V=\mathbb F^{m\times n}$、$A\in\mathbb F^{m\times m}$，则
+$f_A(X,Y)=\operatorname{Tr}(X^{\mathrm T}AY)$ 为双线性函数。原稿误将 $A$ 取为一般 $m\times n$ 矩阵，并把第二变量写为共轭；此处修正矩阵维数并以独立变量 $Y$ 表示。
+\entry{命题9.1.1--9.1.2} 双线性函数满足 $f(x,0)=f(0,y)=0$，且
+\[
+ f\left(\sum_i a_ix_i,\sum_j b_jy_j\right)=\sum_{i,j}a_ib_jf(x_i,y_j).
+\tag{9.1.3}
+\]
+由定义逐项展开即得。
+\entry{定理9.1.1} 在 $V$ 的基 $\xi_1,\ldots,\xi_n$ 下，双线性函数的矩阵为 $A=(f(\xi_i,\xi_j))$。若 $x,y$ 为相应行坐标，则
+\[
+ f(\alpha,\beta)=xAy^{\mathrm T}.
+\tag{9.1.4}
+\]
+逐点定义加法和数乘，全部双线性函数构成线性空间 $L(V,V,\mathbb F)$；映射 $f\mapsto A$ 为到 $\mathbb F^{n\times n}$ 的线性同构，因为任一矩阵均通过上式唯一确定一个双线性函数。因此 $\dim L(V,V,\mathbb F)=n^2$。
+\entry{定理9.1.2} 若 $(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_n)P$，则同一双线性函数在新基下的矩阵为 $B=P^{\mathrm T}AP$。逐项展开 $f(\eta_i,\eta_j)$ 即得。存在此类可逆 $P$ 的矩阵称相合；相合保持秩，故定义 $\operatorname{rank}f=\operatorname{rank}A$，与基的选取无关。若秩等于 $n$ 则称非退化，否则称退化。
+\entry{定义9.1.2--9.1.3} 若 $f(x,y)=0$，称 $x$ 左正交于 $y$，$y$ 右正交于 $x$。对任一子空间 $W$，定义
+\[
+\begin{aligned}
+ W^{\perp_L}&=\{x:f(x,w)=0,\ \forall w\in W\},\\
+ W^{\perp_R}&=\{x:f(w,x)=0,\ \forall w\in W\}.
+\end{aligned}
+\]
+二者均为子空间；特别 $V^{\perp_L},V^{\perp_R}$ 称为左根基、右根基。
+\entry{命题9.1.3} 若 $W\subseteq U$，则 $U^{\perp_L}\subseteq W^{\perp_L}$、$U^{\perp_R}\subseteq W^{\perp_R}$，且 $(W^{\perp_L})^{\perp_R}\supseteq W$、$(W^{\perp_R})^{\perp_L}\supseteq W$。均直接由定义得到。
+\entry{定理9.1.3、推论9.1.1} 有
+\[
+ \dim V^{\perp_L}=\dim V^{\perp_R}=n-\operatorname{rank}f.
+\]
+证明：由矩阵表示，左、右根基分别对应 $xA=0$、$Ay^{\mathrm T}=0$ 的解空间；应用秩--零度定理。故非退化当且仅当任一根基为零。
+\entry{命题9.1.4--9.1.5} 定义 $L:V\to V^*$，$(Lx)(y)=f(x,y)$，则 $L$ 线性，且 $\ker L=V^{\perp_L}$。同理 $R:V\to V^*$、$(Ry)(x)=f(x,y)$ 线性且 $\ker R=V^{\perp_R}$。
+\entry{定理9.1.4--9.1.5} 下列条件等价：$f$ 非退化；每个线性函数 $g(y)$ 都可表示为 $f(x,y)$；每个线性函数 $g(x)$ 都可表示为 $f(x,y)$。事实上两个表示条件分别等价于 $L,R$ 满射，而定义域与值域等维，故满射等价于零核。此时表示向量均唯一。
+\entry{定义9.1.4} 若 $f(y,x)=f(x,y)$，称对称；若 $f(y,x)=-f(x,y)$，称斜对称或交替。由于数域特征为零，斜对称等价于 $f(x,x)=0$ 对任意 $x$ 成立。
+\entry{定理9.1.6} 正交性对称，即 $f(x,y)=0\Rightarrow f(y,x)=0$，当且仅当 $f$ 对称或斜对称。
+证明：若正交性对称，则对 $z=f(x,y)w-f(x,w)y$ 有 $f(x,z)=f(z,x)=0$，所以
+\[
+ f(x,y)f(w,x)-f(x,w)f(y,x)=0.
+\]
+令 $y=x$ 得 $f(x,x)(f(w,x)-f(x,w))=0$。固定 $w$，此式是关于 $x$ 的多项式恒等式（数域无限），而多项式环无零因子。若二次多项式 $f(x,x)$ 非零，则对每个 $w$ 均有 $f(w,x)=f(x,w)$，即对称；否则 $f(x,x)\equiv0$，由极化得斜对称。反向显然。对于这两类形式，左、右根基一致，记为 $V^\perp$。
+\entry{定理9.1.7} 任意双线性函数唯一分解为对称与斜对称部分：
+\[
+ g(x,y)=\tfrac12(f(x,y)+f(y,x)),\qquad
+ h(x,y)=\tfrac12(f(x,y)-f(y,x)).
+\]
+两式分别满足对称、斜对称条件且 $f=g+h$，任何此类分解由交换变量后相加、相减只能得到上述两式。故
+$L(V,V,\mathbb F)=S(V,V,\mathbb F)\oplus K(V,V,\mathbb F)$。
+\subsection*{习题9.1}
+\entry{1} 判断 $\mathbb R^2$ 上下列函数是否双线性：
+\[
+ 1,\quad(x_1-y_1)^2+x_2y_2,\quad
+ (x_1+y_1)^2-(x_2-y_2)^2,\quad x_1y_2-x_2y_1.
+\]
+解：前三个在某一变量为零时不恒为零，故不是；第四个关于两个变量分别线性。
+\entry{2} 在 $\mathbb R^{2\times3}$ 上令 $A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$、$f(X,Y)=\operatorname{Tr}(X^{\mathrm T}AY)$，求其在基 $E_{11},E_{12},E_{13},E_{21},E_{22},E_{23}$ 下的矩阵并判断非退化性。
+解：$f(E_{ij},E_{kl})=a_{ik}\delta_{jl}$，故矩阵为
+$\begin{psmallmatrix}I_3&2I_3\\3I_3&4I_3\end{psmallmatrix}$。行列式为 $(\det A)^3=-8\ne0$，故非退化。
+\entry{3} 在 $\mathbb C^{n\times n}$ 上令
+$f(X,Z)=n\operatorname{Tr}(XZ)-(\operatorname{Tr}X)(\operatorname{Tr}Z)$，其中原稿的 $\bar Y$ 作为独立第二变量 $Z$。若将 $Y$ 本身作为变量则是共轭双线性函数，不是复双线性函数。证明：
+(1) $f$ 退化；(2) 在迹零子空间 $W$ 上限制后非退化；(3) 若 $A^*=-A$，则 $f(A,A)\le0$。
+解：(1) $f(I,Z)=0$。
+(2) 若 $X\in W$ 且 $\operatorname{Tr}(XZ)=0$ 对所有 $Z\in W$ 成立，则取 $E_{ij}$（$i\ne j$）及 $E_{ii}-E_{jj}$，得 $X=cI$；又迹零，故 $c=0$。
+(3) 写 $A=\mathrm iH$，$H$ Hermite，则
+$f(A,A)=(\operatorname{Tr}H)^2-n\operatorname{Tr}(H^2)\le0$，由实特征值的 Cauchy--Schwarz 不等式得到。
+\entry{4} 证明对任意子空间 $U,W$，
+\[
+ (U+W)^{\perp_L}=U^{\perp_L}\cap W^{\perp_L},
+ \quad (U+W)^{\perp_R}=U^{\perp_R}\cap W^{\perp_R}.
+\]
+若 $f$ 非退化，证明
+\[
+ (U\cap W)^{\perp_L}=U^{\perp_L}+W^{\perp_L},
+ \quad (U\cap W)^{\perp_R}=U^{\perp_R}+W^{\perp_R}.
+\]
+证明：首组由双线性直接得到。非退化时通过 $L,R$ 与对偶空间的同构，知 $\dim W^{\perp_L}=\dim W^{\perp_R}=n-\dim W$；第二组右侧包含于左侧，由维数公式和首组等式知两边等维，故相等。
+\entry{5} 若 $f$ 限制到子空间 $W$ 非退化，证明 $V=W\oplus W^{\perp_L}=W\oplus W^{\perp_R}$。
+证明：对任意 $x$，将 $f(x,\cdot)|_W$ 用 $W$ 中唯一向量 $w$ 表示，则 $x-w\in W^{\perp_L}$；交为零由限制非退化得到。右侧同理。
+\entry{6} 若 $f$ 非退化、$h$ 为任意双线性函数，证明存在唯一线性变换 $A_h$ 使 $h(x,y)=f(A_hx,y)$；$h$ 非退化当且仅当 $A_h$ 可逆；并证明存在唯一可逆 $B$ 使 $f(y,x)=f(Bx,y)$。
+证明：令 $L_hx=h(x,\cdot)$，则 $A_h=L_f^{-1}L_h$，唯一性和线性性显然；非退化等价于 $L_h$ 可逆。取 $h(x,y)=f(y,x)$ 即得最后一项。
+\entry{7} 若 $f$ 非退化、$A$ 为线性变换，证明存在唯一 $A^*$ 使 $f(Ax,y)=f(x,A^*y)$。
+证明：对右侧表示映射 $R_f$，令 $A^\vee$ 为对偶变换（$A^\vee g=g\circ A$），则 $A^*=R_f^{-1}A^\vee R_f$。若 $f$ 的矩阵为 $M$，使用列坐标可写为 $A^*=M^{-1}A^{\mathrm T}M$。
+\entry{8} 证明存在两组基 $\alpha_i,\beta_j$ 使 $(f(\alpha_i,\beta_j))=\operatorname{diag}(I_r,0)$，其中 $r=\operatorname{rank}f$。
+证明：矩阵相抵标准形给出可逆 $P,Q$ 使 $P^{\mathrm T}MQ=\operatorname{diag}(I_r,0)$；两组基分别取过渡矩阵 $P,Q$。原稿矩阵下标 $(i,i)$ 应为 $(i,j)$。
+\entry{9} 定义 $(\beta\otimes\gamma)(x)=f(x,\beta)\gamma$，求其迹。
+解：列坐标下矩阵为 $\gamma(M\beta)^{\mathrm T}$ 的写法须按 $f(x,\beta)=x^{\mathrm T}M\beta$ 理解；迹即 $(M\beta)^{\mathrm T}\gamma=f(\gamma,\beta)$。
+\entry{10} 证明非零双线性函数可分解为两个非零线性函数的乘积，当且仅当其秩为 $1$。
+证明：乘积矩阵为两个非零坐标列的外积，秩为 $1$。反之秩为 $1$ 的矩阵必可写为 $uv^{\mathrm T}$，故 $f(x,y)=(xu)(yv)$（行坐标）。原题需排除零函数，否则秩零也能分解为乘积。
+
+% SOURCE_PROGRESS: 401-600.md through line 342; next source line 343 (section 9.2).
 \end{document}
