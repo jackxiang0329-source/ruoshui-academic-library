@@ -1664,7 +1664,7 @@ D_n=\sum_{k=0}^n\alpha^{n-k}\beta^k
 (n+1)(a/2)^n,&\alpha=\beta.
 \end{cases}
 \]
-\note MD 根式最终分母误为 $2^{n-1}\sqrt{a^2-4bc}$；正确为 $2^{n+1}\sqrt{a^2-4bc}$。以上用特征根形式避免重复符号错误。
+\note MD 根式最终分母误为 $2^{n-1}\sqrt{a^2-4bc}$；正确为 $2^n\sqrt{a^2-4bc}$。以上用特征根形式避免重复符号错误。
 \qitem{321} 证明主对角元 $x+y$、上副对角元 $xy$、下副对角元1的三对角行列式等于 $\sum_{k=0}^n x^{n-k}y^k$。
 \sol 第320题中 $a=x+y,b=xy,c=1$，递推特征根即 $x,y$，直接得到结论。MD 中 $ay^{n-1}$ 应为 $xy^{n-1}$。
 \qitem{322} 求主对角元9、上副对角元5、下副对角元4的三对角行列式。
@@ -2676,9 +2676,313 @@ B^{-1}=\sum_{k=0}^4(-1)^k2^{-k-1}N_5^k.
 \sol 令 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。前一条件恰为 $AA^{\mathsf T}=I$，后一条件恰为 $A^{\mathsf T}A=I$；由第519题两式等价。
 \note 原MD 一处转置矩阵末元误写为 $a$，应为 $d$。
 
-% 第7轮：447--520，共74个题号；累计520/1112，尚未录入521--1112，共592题。
-% 来源：401--600 MD 第447至520题；第453(2--4)疑有方程缺失，第454、475(4)、481(1,6)存在题面冲突，第517标签错位。
-% 本轮用SymPy精确计算基础解系、466--468、476--477结式、481消元、483--486乘法及幂、501(2)交换条件、517--518逆矩阵；题意重述非逐字重印。
+
+\qitem{521} 设 $A,B,C$ 为同阶方阵且 $ABC=I$。问将三个因子的次序改变后，哪些乘积必为 $I$？
+\sol 由 $\det A\det B\det C=1$，三矩阵均可逆，故 $BC=A^{-1}$、$CA=B^{-1}$，得到 $BCA=CAB=I$。其他三个排列 $ACB,BAC,CBA$ 一般不成立。取
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+B=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad C=(AB)^{-1}.
+\]
+此时 $AB\ne BA$，故 $BAC\ne I$，另外两个是 $BAC$ 的循环排列，也不等于 $I$。
+\note MD 重复列出 $BCA$，按六种排列补足 $BAC$。
+\qitem{522} 若 $A^k=0$（$k\ge1$），证明 $I-A$ 可逆，并求逆矩阵。
+\sol 由有限几何级数恒等式，
+\[
+(I-A)\sum_{j=0}^{k-1}A^j=I-A^k=I.
+\]
+故 $(I-A)^{-1}=\sum_{j=0}^{k-1}A^j$。原MD逆矩阵指数漏负号。
+\qitem{523} 若 $aA^2+bA+cI=0$ 且 $c\ne0$，证明 $A$ 可逆并求其逆。
+\sol 移项得 $A[-(a/c)A-(b/c)I]=I$，故 $A^{-1}=-(a/c)A-(b/c)I$。
+\qitem{524} 若 $A^2=A$ 且 $A\ne I$，证明 $A$ 为降秩方阵。
+\sol 若 $A$ 可逆，则 $A(A-I)=0$ 左乘 $A^{-1}$ 得 $A=I$，矛盾，故 $\det A=0$。
+\qitem{525} 若同阶方阵满足 $A+B=AB$，证明 $A-I$ 可逆并求其逆。
+\sol $(A-I)(B-I)=AB-A-B+I=I$，故 $(A-I)^{-1}=B-I$，并且 $BA=AB$。
+\qitem{526} 若 $B=I+AB$，证明 $AB=BA$。
+\sol $(I-A)B=I$，故 $B(I-A)=I$，两式分别给出 $AB=B-I=BA$。
+\qitem{527} 已知三阶方阵 $\det A=1/2$，求 $\det((3A)^{-1}-2A^*)$，其中 $A^*=\operatorname{adj}A$。
+\sol $A^*=(\det A)A^{-1}=A^{-1}/2$，所以所求为
+\[
+\det(-2A^{-1}/3)=(-2/3)^3\cdot2=-16/27.
+\]
+\qitem{528} 证明：(1) 非奇异对称（反对称）矩阵的逆仍对称（反对称）；(2) 奇数阶反对称方阵必奇异。
+\sol (1) 若 $A^{\mathsf T}=\varepsilon A$（$\varepsilon=\pm1$），则 $(A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}=\varepsilon A^{-1}$。(2) 当 $n$ 为奇数，$\det A=\det A^{\mathsf T}=\det(-A)=-\det A$，数域特征零，故 $\det A=0$。
+\note MD 第1问括号内的“非对称”按原证明应为“反对称”。
+\qitem{529} 证明同为上（下）三角矩阵的乘积仍为上（下）三角矩阵，且可逆三角矩阵的逆仍为同类三角矩阵。
+\sol 对上三角 $A,B$，$(AB)_{ij}=\sum_k a_{ik}b_{kj}$ 中非零项要求 $i\le k\le j$，故 $i>j$ 时为零。可逆上三角阵的对角元非零，逐列解 $Ax=e_j$ 时从下向上回代，得 $x_i=0$（$i>j$），故逆为上三角。下三角情形由转置得到。
+\qitem{530} 设非奇异矩阵 $A$ 的每行元素和均为 $c$，证明 $c\ne0$，且 $A^{-1}$ 的每行元素和为 $c^{-1}$。
+\sol 记全1列向量为 $\boldsymbol1$，则 $A\boldsymbol1=c\boldsymbol1$。若 $c=0$，与非奇异性矛盾。左乘 $A^{-1}$ 得 $A^{-1}\boldsymbol1=c^{-1}\boldsymbol1$。
+\qitem{531} 证明 $A$ 为数量矩阵当且仅当它与一切同阶非奇异矩阵可交换。
+\sol 数量矩阵显然满足条件。反向，任取矩阵 $X$，选择 $t\in F$ 使 $X+tI$ 非奇异（$\det(X+tI)$ 为非零多项式，数域无限）。由 $A(X+tI)=(X+tI)A$ 消去 $tA$ 得 $AX=XA$，于是第504题推出 $A=\lambda I$。
+\qitem{532} 设 $f(t)=\sum_{j=0}^{n-1}a_jt^j$，$A$ 是首行为 $(a_0,\ldots,a_{n-1})$、其余各行依次循环右移的循环矩阵。证明 $f$ 在全部 $n$ 次单位根中恰有 $k$ 个不同的零点，当且仅当 $r(A)=n-k$。
+\sol 对每个 $t^n=1$，向量 $(1,t,\ldots,t^{n-1})^{\mathsf T}$ 是特征向量，特征值 $f(t)$。这些向量组成 Vandermonde 基，故在复数域上秩为非零特征值数 $n-k$。若矩阵元素在子数域中，秩不因扩域改变，结论仍成立。
+\note MD 末行末元 $a_n$ 应为 $a_0$；$k$ 统计不同的单位根而非零点重数。
+\section{伴随矩阵及逆矩阵恒等式}
+本节用 $A^*=\operatorname{adj}A$ 表示经典伴随矩阵，不表示共轭转置。基本恒等式为 $AA^*=A^*A=(\det A)I$。
+\qitem{533} 证明 $(A^*)^{\mathsf T}=(A^{\mathsf T})^*$。
+\sol 转置将第 $i,j$ 元的代数余子式对应为第 $j,i$ 元的代数余子式，其子式行列式和符号 $(-1)^{i+j}$ 均不变，故结论成立。
+\qitem{534} 若 $A$ 非奇异，证明 $(A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}$ 及 $(A^{-1})^*=(A^*)^{-1}$。
+\sol 第一式由 $AA^{-1}=I$ 转置得到。第二式两边均等于 $A/\det A$，因为 $\det(A^{-1})=(\det A)^{-1}$。
+\qitem{535} 证明 $\det(A^*)=(\det A)^{n-1}$。
+\sol 非奇异时由 $A^*=(\det A)A^{-1}$ 直接取行列式。任意 $A$ 可用 $A+tI$ 的非奇异情形建立关于 $t$ 的多项式恒等式，再取 $t=0$。$n=1$ 时 $A^*=(1)$，右侧零次幂约定为1。
+\qitem{536} 若 $A$ 为 $n\ge2$ 阶方阵，证明
+\[
+r(A^*)=\begin{cases}
+n,&r(A)=n,\\
+1,&r(A)=n-1,\\
+0,&r(A)\le n-2.
+\end{cases}
+\]
+\sol 满秩时 $A^*=(\det A)A^{-1}$ 可逆；秩不超过 $n-2$ 时所有 $n-1$ 阶子式均为零。秩为 $n-1$ 时至少一个代数余子式非零，且 $AA^*=0$，伴随矩阵各列属于一维零空间，故其秩恰为1。
+\qitem{537} 对 $n\ge2$ 证明 $(A^*)^*=(\det A)^{n-2}A$。
+\sol 非奇异时由第535题及 $(A^*)^{-1}=A/\det A$ 得结论。两边关于矩阵元素均为多项式，用 $A+tI$ 的非奇异值推广至所有 $A$。$n=2$ 时因指数0，结论就是二次取伴随恢复原矩阵。
+\qitem{538} 证明 $(AB)^*=B^*A^*$。
+\sol 若 $A,B$ 均非奇异，则
+\[
+(AB)^*=(\det A)(\det B)B^{-1}A^{-1}=B^*A^*.
+\]
+以 $A+tI,B+tI$ 同时替换，除有限个 $t$ 外均非奇异；两边关于 $t$ 为多项式，取 $t=0$ 得一般情形。
+\qitem{539} 若 $A$ 为奇异对称矩阵，证明其代数余子式满足 $C_{ii}C_{jj}=C_{ij}^2$。
+\sol 第533题表明 $A^*$ 对称。第536题表明 $r(A^*)\le1$（一阶时结论也直接成立），故任取两个不同指标的二阶主子式均为零，即所求等式。相同指标时显然成立。
+\note 原MD 左侧首个下标 $it$ 恢复为 $ii$。
+\qitem{540} 求满足 $A^*=A$ 的全部 $n$ 阶方阵。
+\sol $n=1$ 时仅 $A=(1)$；$n=2$ 时逐元比较得所有数量矩阵 $A=aI_2$。当 $n\ge3$，若 $A$ 奇异，由第536题，非零的 $A^*$ 只能在 $r(A)=n-1$ 时有秩1，与 $r(A)=r(A^*)$ 矛盾，故奇异解只有零矩阵。
+非奇异情形等价于 $A^2=dI$ 且 $d=\det A\ne0$。在复数域选 $t^2=d$，则 $A$ 可对角化（$z^2-d$ 根互异），全部非零解为
+\[
+A=P\operatorname{diag}(tI_{n-q},-tI_q)P^{-1},
+\quad t^{n-2}=(-1)^q,\quad 0\le q\le n,
+\]
+其中 $P$ 可逆，$t\ne0$。反向由 $\det A=(-1)^qt^n=t^2$ 与 $A^2=t^2I$ 得 $A^*=A$。若指定数域为 $F\subseteq\C$，只取上述矩阵中元素均属于 $F$ 的解。
+\qitem{541} 求满足 $(A^*)^*=A$ 的全部 $n$ 阶方阵。
+\sol $n=1$ 时仅 $(1)$；$n=2$ 时所有矩阵均满足。对 $n\ge3$，第537题给 $(d^{n-2}-1)A=0$，故全部解为 $A=0$ 或 $\det A$ 是 $n-2$ 次单位根。若在实数域，非零解要求 $\det A=1$，或在 $n$ 偶时也允许 $\det A=-1$。
+\qitem{542} 设 $I,J$ 是 $n$ 阶矩阵 $A$ 的两个递增 $m$ 元指标集（$1\le m\le n$），证明 Jacobi 互补子式公式
+\[
+\det A^*[J,I]=(\det A)^{m-1}
+(-1)^{\sum I+\sum J}\det A[I^c,J^c].
+\]
+\sol 分别重排行列，使 $I,J$ 移到首 $m$ 位，行列置换总符号为 $(-1)^{\sum I+\sum J}$。先设 $A$ 及其互补块均非奇异。记重排矩阵为 $H=\begin{pmatrix}B&C\\D&E\end{pmatrix}$。分块消元给 $\det H=\det E\det(B-CE^{-1}D)$，且 $H^{-1}$ 左上块为 $(B-CE^{-1}D)^{-1}$，故其行列式为 $\det E/\det H$。还原重排并利用 $A^*=(\det A)A^{-1}$ 即得公式。两边均为多项式，故非奇异性假设可去掉：对任一 $A$，取扰动 $A+tP_0$，其中置换矩阵 $P_0$ 在重排后为 $I_n$，则两个所需行列式关于 $t$ 均非零多项式，除有限个值外适用上述证明，最后取 $t=0$。$m=n$ 时互补块为空，约定其行列式为1。
+\qitem{543} 设 $C_{ij}$ 为 $A$ 中元素 $a_{ij}$ 的代数余子式，$\widehat C_{ij}$ 为 $A^*$ 中元素 $C_{ij}$（位于第 $j,i$ 位）的代数余子式。证明 $\widehat C_{ij}=a_{ij}(\det A)^{n-2}$（$n\ge2$）。
+\sol 由伴随矩阵的转置定义，$(A^*)^*_{ij}=\widehat C_{ij}$，再取第537题矩阵恒等式的第 $i,j$ 元即得。
+\qitem{544} 若 $n>1$，证明 $(kA)^*=k^{n-1}A^*$（任意标量 $k$）。
+\sol 每个代数余子式均为 $n-1$ 阶行列式，整体乘 $k$ 使其乘 $k^{n-1}$，转置后仍成立，包括 $k=0$。
+\qitem{545} 若 $A$ 为反对称 $n$ 阶矩阵，证明 $n$ 奇时 $A^*$ 对称，$n$ 偶时 $A^*$ 反对称。
+\sol 第533、544题给 $(A^*)^{\mathsf T}=(A^{\mathsf T})^*=(-A)^*=(-1)^{n-1}A^*$。$n=1$ 时 $A^*=(1)$，仍成立。
+\qitem{546} 若 $I+A$ 可逆，定义 $f(A)=(I-A)(I+A)^{-1}$。证明 $[I+f(A)](I+A)=2I$ 及 $f(f(A))=A$。
+\sol 直接乘得第一式，因而 $I+f(A)=2(I+A)^{-1}$ 可逆，二次代入有意义。又 $I-f(A)=2A(I+A)^{-1}$，故
+\[
+f(f(A))=2A(I+A)^{-1}(I+A)/2=A.
+\]
+\qitem{547} 若 $A,B,A+B$ 均可逆，证明 $A^{-1}+B^{-1}$ 可逆并求其逆。
+\sol 分解为 $A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}$，故
+\[
+(A^{-1}+B^{-1})^{-1}=B(A+B)^{-1}A=A(A+B)^{-1}B.
+\]
+后一个表达式由另一种分解 $B^{-1}(A+B)A^{-1}$ 得出。
+\qitem{548} 设 $A$ 为可逆方阵，$X,Y$ 为相应维数的列向量，且 $1+Y^{\mathsf T}A^{-1}X\ne0$。证明秩一更新逆矩阵公式。
+\sol 令 $s=Y^{\mathsf T}A^{-1}X$，直接验证
+\[
+(A+XY^{\mathsf T})\left(A^{-1}-
+\frac{A^{-1}XY^{\mathsf T}A^{-1}}{1+s}\right)=I,
+\]
+因为附加项的系数为 $1-(1+s)/(1+s)=0$。括号内即所求逆矩阵。若 $s=-1$，则 $X\ne0$，且 $(A+XY^{\mathsf T})A^{-1}X=0$，故矩阵奇异。
+\section{分块矩阵}
+相容分块可按普通矩阵加法、乘法规则运算；块的顺序不得随意交换。分块三角矩阵若各对角块为方阵，则其行列式为各对角块行列式之积。
+\qitem{549} 设 $A=(A_{ij})_{m\times n}$ 为相容分块矩阵，证明 $A^{\mathsf T}=(A_{ji}^{\mathsf T})_{n\times m}$。
+\sol 转置交换原矩阵的行列指标，因此第 $i,j$ 块移至第 $j,i$ 块并内部转置，逐元素即得所求。
+\note MD 证明中竖向拼接公式左边漏转置号。
+\qitem{550} 设 $A=(A_1^{\mathsf T},\ldots,A_s^{\mathsf T})^{\mathsf T}$，其中 $A_i$ 为 $1\times n$ 行向量。证明 $A^{\mathsf T}A=\sum_{i=1}^s A_i^{\mathsf T}A_i$。
+\sol 由第549题，$A^{\mathsf T}=(A_1^{\mathsf T},\ldots,A_s^{\mathsf T})$，与纵向分块 $A$ 相乘即得。
+\note MD 题面求和上限错写为 $n$，实际是行数 $s$。
+\qitem{551} 设 $H=\begin{pmatrix}A&D\\C&B\end{pmatrix}$，$A,B$ 分别为 $m,n$ 阶方阵。证明当 $A$ 可逆时 $\det H=\det A\det(B-CA^{-1}D)$；当 $B$ 可逆时 $\det H=\det(A-DB^{-1}C)\det B$。
+\sol 第一式通过左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$ 消去左下块，第二式通过左乘 $\begin{pmatrix}I&-DB^{-1}\\0&I\end{pmatrix}$ 消去右上块。两乘子行列式均为1，所得块三角矩阵取对角块行列式即得。
+\qitem{552} 若 $A,B,C,D$ 均为 $n$ 阶方阵且 $AC=CA$，证明
+\[
+\det\begin{pmatrix}A&D\\C&B\end{pmatrix}=\det(AB-CD).
+\]
+\sol 若 $A$ 可逆，第551题给 $\det A\det(B-CA^{-1}D)$。因 $ACA^{-1}=C$，右端等于 $\det(AB-CD)$。任意 $A$ 用 $A+tI$ 替换，交换条件不变，两边为多项式且除有限个 $t$ 外相等，故取 $t=0$ 即得。
+\qitem{553} 求 $2n$ 阶行列式，主对角元均为 $a$，副对角元均为 $b$（原题 $a\ne0$）。
+\sol 令 $J$ 为 $n$ 阶反序置换阵，则矩阵为 $\begin{pmatrix}aI&bJ\\bJ&aI\end{pmatrix}$。第551题及 $J^2=I$ 给
+\[
+D=a^n\det(aI-b^2I/a)=(a^2-b^2)^n.
+\]
+多项式恒等性允许 $a=0$。MD 题面的右上角单独写成 $a$ 而非 $b$；若按字面保留该元，则同时配对重排行列后，有一个二阶块为 $\begin{pmatrix}a&a\\b&a\end{pmatrix}$，其余为 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$，行列式改为 $(a^2-ab)(a^2-b^2)^{n-1}$。两种读法分别给出，原印本待核。
+\qitem{554} 利用分块矩阵求 $\det(\operatorname{diag}(a_1,\ldots,a_n)+\boldsymbol1\boldsymbol1^{\mathsf T})$，各 $a_i\ne0$。
+\sol 记 $D=\operatorname{diag}(a_i)$。对 $\begin{pmatrix}D&\boldsymbol1\\-\boldsymbol1^{\mathsf T}&1\end{pmatrix}$ 分别使用第551题的两式，得
+\[
+\det(D+\boldsymbol1\boldsymbol1^{\mathsf T})
+=\prod_i a_i\left(1+\sum_i a_i^{-1}\right).
+\]
+允许零参数的表达式为 $\prod_i a_i+\sum_i\prod_{j\ne i}a_j$。
+\qitem{555} 若 $A,B$ 为同阶方阵，证明 $\det\begin{pmatrix}A&B\\B&A\end{pmatrix}=\det(A+B)\det(A-B)$。
+\sol 将第一块列加到第二块列，再将第一块行减去第二块行，得到
+\[
+\begin{pmatrix}A-B&0\\B&A+B\end{pmatrix}.
+\]
+两步均不改变行列式，块三角公式即得，不需要 $AB=BA$。
+\qitem{556} 若 $A,D$ 均可逆，$H=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，证明：(1) $H$ 可逆当且仅当 $A-BD^{-1}C$ 与 $D-CA^{-1}B$ 均可逆；(2) 求 $B=0$ 时的逆。
+\sol (1) 第551题给 $\det H=\det A\det(D-CA^{-1}B)=\det D\det(A-BD^{-1}C)$。因此任一个 Schur 补可逆便等价于 $H$ 可逆，亦等价于二者均可逆。(2) 直接分块相乘验证
+\[
+\begin{pmatrix}A&0\\C&D\end{pmatrix}^{-1}
+=\begin{pmatrix}A^{-1}&0\\-D^{-1}CA^{-1}&D^{-1}\end{pmatrix}.
+\]
+\note MD 将 $D-CA^{-1}B$ 写成 $D=CA^{-1}B$，应为减号。
+\qitem{557} 若 $X=\begin{pmatrix}0&A\\C&0\end{pmatrix}$ 且 $A,C$ 分别为可逆方阵（允许阶数不同），求 $X^{-1}$。
+\sol 按相容尺寸相乘得到
+\[
+X^{-1}=\begin{pmatrix}0&C^{-1}\\A^{-1}&0\end{pmatrix}.
+\]
+逆矩阵的块行、块列分割与原矩阵互换，故结论也覆盖 $A,C$ 阶数不等的情形。
+\qitem{558} 用分块求逆法求
+\[
+H_1=\begin{pmatrix}2&1&0&0\\1&1&0&0\\0&0&2&5\\0&0&1&3\end{pmatrix},
+\quad
+H_2=\begin{pmatrix}2&1&0&0\\1&1&0&0\\-1&2&2&5\\1&-1&1&3\end{pmatrix}
+\]
+的逆。
+\sol 两矩阵的对角块均为 $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ 和 $D=\begin{pmatrix}2&5\\1&3\end{pmatrix}$，二者行列式为1，逆分别为 $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$、$\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$。由第556题得到
+\[
+\begin{aligned}
+H_1^{-1}&=\begin{pmatrix}1&-1&0&0\\-1&2&0&0\\0&0&3&-5\\0&0&-1&2\end{pmatrix},\\
+H_2^{-1}&=\begin{pmatrix}1&-1&0&0\\-1&2&0&0\\19&-30&3&-5\\-7&11&-1&2\end{pmatrix}.
+\end{aligned}
+\]
+两式均经精确矩阵乘法检验。MD 第1问中间的 $A^{-1}$ 末元误为1，应为2。
+\qitem{559} 设 $H$ 的上副对角元依次为 $a_1,\ldots,a_{n-1}$，左下角为 $a_n$，其余为0，且 $\prod_i a_i\ne0$。利用分块求逆。
+\sol 将 $H$ 按前 $n-1$ 行与末行、首列与后 $n-1$ 列分块，得到 $\begin{pmatrix}0&D\\a_n&0\end{pmatrix}$，其中 $D=\operatorname{diag}(a_1,\ldots,a_{n-1})$。由第557题，$H^{-1}$ 的下副对角元依次为 $a_1^{-1},\ldots,a_{n-1}^{-1}$，右上角为 $a_n^{-1}$，其他元素为0。
+\qitem{560} 设 $A=\operatorname{diag}(a_1I_{n_1},\ldots,a_rI_{n_r})$，其中 $a_i$ 互异，求全部与 $A$ 可交换的矩阵。
+\sol 按相同尺寸将 $X$ 分块，则 $AX=XA$ 等价于 $(a_i-a_j)X_{ij}=0$。因此非对角块均为零，而每个对角块可任意取相应阶方阵，即 $X=\operatorname{diag}(X_1,\ldots,X_r)$。
+\qitem{561} 设 $A=(B,C)$ 为 $n$ 阶实矩阵，$B$ 有 $s$ 列。证明 $(\det A)^2\le\det(B^{\mathsf T}B)\det(C^{\mathsf T}C)$。
+\sol 按前 $s$ 列作 Laplace 展开，
+\[
+\det A=\sum_{|I|=s}\varepsilon_I\det B[I,:]\det C[I^c,:].
+\]
+用 Cauchy--Schwarz 不等式，再用 Cauchy--Binet 公式将两个子式平方和分别还原为 $\det(B^{\mathsf T}B)$、$\det(C^{\mathsf T}C)$，即得。
+\qitem{562} 设 $A=(B,C)$ 为矩阵，$B^{\mathsf T}C=0$。证明 $\det(A^{\mathsf T}A)=\det(B^{\mathsf T}B)\det(C^{\mathsf T}C)$。
+\sol 因 $C^{\mathsf T}B=(B^{\mathsf T}C)^{\mathsf T}=0$，
+\[
+A^{\mathsf T}A=\operatorname{diag}(B^{\mathsf T}B,C^{\mathsf T}C),
+\]
+取行列式即得。
+\qitem{563} 设 $A=(B,C)$ 为 $n\times m$ 实矩阵。证明 $\det(A^{\mathsf T}A)\le\det(B^{\mathsf T}B)\det(C^{\mathsf T}C)$。
+\sol 当 $m>n$ 时左端为0，右端非负；$m=n$ 时即第561题。若 $m<n$，从 $\ker A^{\mathsf T}$ 选取 $n-m$ 个无关向量组成 $D$，于是 $A^{\mathsf T}D=0$ 且 $\det(D^{\mathsf T}D)>0$。将第561题用于方阵 $(B,C,D)$，按块分为 $B$ 与 $(C,D)$；再用第562题对两端消去正因子 $\det(D^{\mathsf T}D)$，即得结论。
+\qitem{564} 若 $A$ 可逆，$\alpha,\beta$ 为相应维数的列向量，证明
+\[
+\det(A+\alpha\beta^{\mathsf T})=\det A(1+\beta^{\mathsf T}A^{-1}\alpha).
+\]
+\sol 对分块矩阵 $\begin{pmatrix}A&\alpha\\-\beta^{\mathsf T}&1\end{pmatrix}$ 分别使用第551题的两个消元公式，便得到所求恒等式。
+\note MD 第二个消元乘子的左下块漏写 $A^{-1}$，正确为 $\beta^{\mathsf T}A^{-1}$。
+\qitem{565} 求 $n$ 阶行列式，其第 $j$ 列的非对角元均为 $j$，主对角元全为0。
+\sol 矩阵为 $D+\boldsymbol1(1,\ldots,n)$，其中 $D=-\operatorname{diag}(1,\ldots,n)$。第564题给
+\[
+\det=(-1)^nn!(1-n).
+\]
+MD 末行末元写成 $n$；若按字面保留该元，则前 $n-1$ 行分别减末行，所得前 $n-1$ 行仅主对角元为 $-1,-2,\ldots,-(n-1)$，故行列式为 $(-1)^{n-1}n!$。两种读法均已计算，原印本待核。
+\qitem{566} 求主对角元 $x_i$、第 $j$ 列非对角元均为 $a_j$ 的 $n>1$ 阶行列式。
+\sol 令 $d_i=x_i-a_i$，矩阵为 $\operatorname{diag}(d_i)+\boldsymbol1 a^{\mathsf T}$。当所有 $d_i\ne0$ 时应用第564题，整理并以多项式恒等性推广，得
+\[
+\prod_i(x_i-a_i)+\sum_i a_i\prod_{j\ne i}(x_j-a_j).
+\]
+该形式也覆盖 $x_i=a_i$。
+\qitem{567} 求 $\det(xI+ab^{\mathsf T})$（$n>1$，$a,b$ 为 $n$ 维列向量）。
+\sol 当 $x\ne0$ 时，第564题给 $x^n(1+x^{-1}b^{\mathsf T}a)$，故恒有
+\[
+\det(xI+ab^{\mathsf T})=x^{n-1}(x+\sum_i a_ib_i).
+\]
+$x=0$ 时秩至多1，因 $n>1$ 行列式为0，公式亦成立。
+\section{初等矩阵与矩阵分解}
+\qitem{568} 设 $A$ 可逆、$B$ 为 $n\times s$ 矩阵。证明对 $(A,B)$ 施行使 $A$ 化为 $I$ 的初等行变换，所得为 $(I,A^{-1}B)$。
+\sol 若初等变换对应左乘 $P=P_k\cdots P_1$，则 $PA=I$ 蕴含 $P=A^{-1}$，故 $PB=A^{-1}B$。
+\qitem{569} 令 $U(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix}$，$L(y)=\begin{pmatrix}1&0\\y&1\end{pmatrix}$。(1) 将 $\operatorname{diag}(a,a^{-1})$（$a\ne0$）表示为此类矩阵的乘积；(2) 证明任意二阶行列式为1的矩阵均可如此表示。
+\sol (1) 直接相乘可得
+\[
+\operatorname{diag}(a,a^{-1})=
+U(a-1)L(1)U(a^{-1}-1)L(-a).
+\]
+(2) 对 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，若 $a\ne0$，先右乘 $U(-b/a)$，再左乘 $L(-c/a)$，得 $\operatorname{diag}(a,1/a)$，由第1问并取逆即可表示原矩阵。若 $a=0$，则 $c\ne0$，先左乘 $U(1)$ 使首元非零，归入前一情形。
+\note MD 中 $a^{-1}$ 多处误识为 $a-1$，并有对角元符号不一致，已采用直接乘法可检验的分解。
+\qitem{570} 若 $n$ 阶矩阵 $A$ 的行列式为1，证明 $A$ 可表为第三类初等矩阵（某行加另一行的倍数）的乘积。
+\sol 仅用加行变换完成消元：某主元为零时，因尚待消元的子阵非奇异，可将下方相应非零行加到该行取得非零主元，再消去其下方元素；之后消去上方元素，得到非零对角矩阵 $\operatorname{diag}(d_1,\ldots,d_n)$，且 $\prod_i d_i=1$。该对角矩阵等于对 $i=1,\ldots,n-1$ 分别在第 $i,n$ 个坐标嵌入 $\operatorname{diag}(d_i,d_i^{-1})$ 后所得矩阵的乘积。每个嵌入块由第569题分解为第三类初等矩阵。加行变换的逆仍为同类，故 $A$ 亦可如此分解。$n=1$ 时 $A=I_1$，取空乘积。
+\qitem{571} 证明任何可逆矩阵均可只用初等行变换，或只用初等列变换，化为单位矩阵。
+\sol 对可逆方阵行化简，因秩为 $n$，每列均有主元，最终简化为 $I_n$。对其转置使用同一行变换结论，再转置即得到原矩阵的列变换结论。
+\qitem{572} 用初等变换求下列三个矩阵的逆：
+\[
+A_1=\begin{pmatrix}1&2&3\\2&1&2\\1&3&4\end{pmatrix},\quad
+A_2=\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix},\quad
+A_3=\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix}.
+\]
+\sol 将各 $[A_i\mid I]$ 行化简为 $[I\mid B_i]$，得到
+\[
+\begin{aligned}
+B_1&=\begin{pmatrix}-2&1&1\\-6&1&4\\5&-1&-3\end{pmatrix},\\
+B_2&=\begin{pmatrix}1&-2&1\\0&1&-2\\0&0&1\end{pmatrix},\\
+B_3&=\begin{pmatrix}1&-4&-3\\1&-5&-3\\-1&6&4\end{pmatrix}.
+\end{aligned}
+\]
+精确计算 $\det A_1=\det A_2=1,\det A_3=-1$，且 $A_iB_i=I$，因此三式即唯一逆矩阵。
+\qitem{573} 用初等变换求以下矩阵的逆：(1) $H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$；(2) $J_n-I_n$（$J_n$ 为全1阵）；(3) 第559题的循环移位矩阵，且 $\prod_i a_i\ne0$。
+\sol (1) 对 $[H\mid I]$ 行化简，得 $[I\mid H/4]$，也可由 $H^2=4I$ 验证。(2) 当 $n>1$ 时，先把第2至末行加到首行，首行除以 $n-1$；再从其他行减去首行，使其余各行仅在各自对角位置为 $-1$；将这些行变号，并从首行减去它们，即得
+\[
+(J_n-I_n)^{-1}=-I_n+\frac{J_n}{n-1}.
+\]
+乘法验证利用 $J_n^2=nJ_n$；$n=1$ 时原阵为零，不可逆。(3) 将末行移至首行，所得矩阵为 $\operatorname{diag}(a_n,a_1,\ldots,a_{n-1})$，各行除以对角元即成单位阵；对右侧单位阵执行同样操作，得到与第559题相同的逆矩阵。
+\note MD 第3问逆元指数漏负号，标签错位；按三组题面分别处理。
+\qitem{574} 设 $U$ 为主对角线及上方全为1、下方全为0的矩阵，$T$ 为主对角元2、上下副对角元1、其余为0的三对角矩阵。求 $UX=T$ 的 $X$。
+\sol 记 $N$ 为上副对角元1、其余为0的矩阵，则 $U=I+N+\cdots+N^{n-1}$，由 $N^n=0$ 得 $U^{-1}=I-N$。所以 $X=(I-N)T$，即前 $n-1$ 行分别为 $T$ 的相邻行差 $R_i-R_{i+1}$，末行为 $T$ 末行。明确地，以 $\delta_{ij}$ 表示 Kronecker 符号，令 $t_{ij}=2\delta_{ij}+\delta_{i,j+1}+\delta_{i+1,j}$，则 $x_{ij}=t_{ij}-t_{i+1,j}$（$i<n$），$x_{nj}=t_{nj}$，适用于所有阶数。
+\qitem{575} 若 $A^2=A$ 且 $r(A)=r$，证明 $\operatorname{tr}A=r$。
+\sol 对任意向量 $v$ 有 $v=Av+(v-Av)$，两项分别属于 $\operatorname{im}A$ 与 $\ker A$。二空间交为零，且 $A$ 在像空间上为恒等映射。因此 $A$ 相似于 $\operatorname{diag}(I_r,0)$，迹为 $r$。
+\qitem{576} 证明任意方阵可表为可逆矩阵与幂等矩阵的乘积。
+\sol 设 $r(A)=r$，存在可逆 $P,Q$ 使 $A=PJQ$，其中 $J=\operatorname{diag}(I_r,0)$。分解为
+\[
+A=(PQ)(Q^{-1}JQ).
+\]
+前者可逆，后者平方为自身，故结论成立。
+\qitem{577} 若 $A$ 的全部顺序主子式均非零，证明可分解为可逆下三角阵 $B$ 与可逆上三角阵 $C$ 的乘积。
+\sol 不交换行作 Gauss 消元。第 $k$ 个主元等于 $\Delta_k/\Delta_{k-1}$，其中 $\Delta_k$ 为前 $k$ 阶顺序主子式，$\Delta_0=1$：此前消元矩阵在对应左上块为单位下三角，保持该块行列式，故三角化后 $\Delta_k$ 为前 $k$ 个主元的乘积。由假设，每步主元均非零，消元顺利完成。设各消元乘子的乘积为 $P$（单位下三角），则 $PA=C$ 为可逆上三角阵，$A=P^{-1}C$ 即所求。
+\qitem{578} 在第577题的条件下，证明 $A$ 唯一分解为 $LDU$，其中 $L,U$ 分别为单位下、上三角阵，$D$ 为可逆对角阵。
+\sol 第577题给 $A=LC$，其中 $L$ 为单位下三角。取 $D$ 为 $C$ 的对角部分，则 $U=D^{-1}C$ 为单位上三角，存在性得证。若 $L_1D_1U_1=L_2D_2U_2$，则
+\[
+L_2^{-1}L_1=D_2U_2U_1^{-1}D_1^{-1}.
+\]
+左为单位下三角，右为上三角，故等于 $I$。比较对角元得 $D_1=D_2$，再得 $U_1=U_2,L_1=L_2$。
+\section{矩阵秩的性质}
+\qitem{579} 设 $A$ 为 $m\times n$、$B$ 为 $n\times m$，且 $m>n$。证明 $AB$ 不可逆。
+\sol $r(AB)\le r(A)\le n<m$，故 $m$ 阶矩阵 $AB$ 奇异。
+\qitem{580} 设 $A$ 为二阶方阵，$A^2=I$ 且 $A\ne\pm I$。证明 $r(A+I)=r(A-I)=1$。
+\sol $(A+I)(A-I)=0$，而两因子均非零，故二者均非奇异是不可能的，且任一因子可逆都会迫使另一为零。因此二者均为非零奇异二阶阵，秩均为1。
+\note MD 的 $\bot E$ 按题意恢复为 $\pm I$。
+\qitem{581} 若 $A$ 为秩1方阵，证明可写 $A=ab^{\mathsf T}$，且 $A^2=kA$。
+\sol 取一非零列 $a$，各列均为其倍数，将倍数排为 $b^{\mathsf T}$ 即得第一式。然后 $A^2=a(b^{\mathsf T}a)b^{\mathsf T}=kA$，其中 $k=b^{\mathsf T}a=\operatorname{tr}A$。
+\qitem{582} 若二阶方阵 $A^m=0$（$m\ge2$），证明 $A^2=0$。
+\sol 若 $A=0$ 显然。否则 $A$ 奇异且非零，秩为1。由第581题 $A^2=kA$，归纳得 $A^m=k^{m-1}A=0$，因 $A\ne0$ 而 $k=0$，所以 $A^2=0$。
+\qitem{583} 设 $A,B$ 为同阶方阵，$b_j$ 是 $B$ 的第 $j$ 列。证明 $AX=B$ 有解当且仅当所有增广矩阵 $[A\mid b_j]$ 都与 $A$ 同秩。
+\sol 将 $X$ 按列写为 $(x_1,\ldots,x_n)$，原式等价于 $Ax_j=b_j$（各 $j$）。每组列方程相容恰当其增广矩阵与系数矩阵同秩，合并即得。
+\qitem{584} 若 $A$ 为 $n$ 阶且 $r(A)=r$，证明存在秩为 $n-r$ 的方阵 $B$ 使 $AB=0$。
+\sol 取 $\ker A$ 的一组基 $v_1,\ldots,v_{n-r}$，将其作为 $B$ 的前 $n-r$ 列，其余列取零。则 $AB=0$，且列秩恰为 $n-r$。
+\qitem{585} 若 $A$ 为 $n$ 阶秩 $r$ 矩阵，证明存在秩均为 $n-r$ 的 $B,C$ 使 $AB-CA=0$。
+\sol 由第584题取 $B$ 使 $AB=0$、秩 $n-r$。对 $A^{\mathsf T}$ 同样取 $D$ 使 $A^{\mathsf T}D=0$、秩 $n-r$。令 $C=D^{\mathsf T}$，则 $CA=0$、秩 $n-r$，满足要求。
+\qitem{586} 设 $C$ 为 $r\times n$ 矩阵。证明 $r(C)=r$ 当且仅当对所有 $r$ 阶矩阵 $B$，有：(1) $BC=0\Rightarrow B=0$；(2) $BC=C\Rightarrow B=I$。
+\sol 若 $C$ 满行秩，其左零空间为零，故 $BC=0$ 时 $B$ 每行均为零。若 $C$ 不满行秩，取非零行向量 $u$ 使 $uC=0$，构造首行为 $u$、其余行为零的非零 $B$，否定(1)。(2) 等价于 $(B-I)C=0\Rightarrow B-I=0$，因 $B-I$ 可遍历所有方阵，故与(1)等价。
+\note MD 证明将 $r(C^{\mathsf T})=r(C)=r$ 的末等号误为减号。
+\qitem{587} 设 $A,B$ 为 $n$ 阶矩阵。证明 $r(AB)=r(B)$ 当且仅当 $(AB)x=0$ 与 $Bx=0$ 同解。
+\sol $\ker B\subseteq\ker(AB)$。由秩零度定理，二者秩相同恰当其零空间同维，因包含而同维恰当零空间相等。
+\qitem{588} 若 $r(A)=r(BA)$，证明 $r(AC)=r(BAC)$。
+\sol 第587题给 $\ker A=\ker(BA)$。对任意 $x$，$ACx=0\iff BACx=0$，故两矩阵零空间相同，再由秩零度定理得秩相等。
+\qitem{589} 证明 $n$ 阶矩阵 $A$ 满足 $r(A^n)=r(A^{n+1})=\cdots$。
+\sol $\operatorname{im}A^{k+1}\subseteq\operatorname{im}A^k$，故秩构成从 $n$ 开始的非增非负整数列。若某步秩相等，则像空间相等，对其反复施加 $A$ 后仍相等，故以后秩恒定。若前 $n$ 步均严格下降，则 $r(A^n)=0$；否则已在此前稳定。两种情形均得结论。
+\qitem{590} 设 $A,B$ 同为 $m\times n$ 矩阵，证明 $r(A\pm B)\le r(A)+r(B)$。
+\sol $\operatorname{im}(A\pm B)\subseteq\operatorname{im}A+\operatorname{im}B$，右侧维数至多为两维数之和。
+\qitem{591} 证明 $r(A\pm B)\ge r(A)-r(B)$。
+\sol 由 $A=(A\pm B)\mp B$ 及第590题得 $r(A)\le r(A\pm B)+r(B)$。交换 $A,B$ 还可得更强的下界 $|r(A)-r(B)|$。
+\qitem{592} 若 $A,B$ 为 $n$ 阶矩阵且 $AB=0$，证明 $r(A)+r(B)\le n$。
+\sol $\operatorname{im}B\subseteq\ker A$，故 $r(B)\le n-r(A)$，即所求。
+\qitem{593} 若 $A^2=I$，证明 $r(A+I)+r(A-I)=n$。
+\sol 令 $P=(I+A)/2,Q=(I-A)/2$。则 $P^2=P,Q^2=Q,PQ=QP=0$ 且 $P+Q=I$，故两像空间直和为 $F^n$，维数和为 $n$。由于 $A+I=2P,A-I=-2Q$，结论成立。
+\qitem{594} 原MD题面：三阶方阵 $A$ 满足 $A^2\ne I,A\ne\pm I$，声称 $A+I,A-I$ 的秩分别为1与2（次序任意）。判断并修正。
+\sol 字面结论不成立。取 $A=2I_3$，则满足两假设，而 $A+I=3I_3,A-I=I_3$ 均秩3。原解实际使用 $A^2=I$。若将假设改为 $A^2=I,A\ne\pm I$，则两个矩阵均非零，且由第593题秩之和为3，只能一个秩1、另一个秩2，结论成立。
+\note 等号与不等号冲突，明确保留字面反例和符合原解的修正命题。
+
+% 第8轮：521--594，共74个题号；累计594/1112，尚未录入595--1112，共518题。
+% 来源：401--600 Markdown 第521至594题；第553、565、594题面与原解冲突，双重读法均给出。
+% 本轮数值复核：558、572共5个逆矩阵，用SymPy精确求逆并检验乘积；其余以独立推导、边界检查和校勘说明为主。
 % 15轮边界：1--75；76--150；151--224；225--298；299--372；373--446；447--520；521--594；595--668；669--742；743--816；817--890；891--964；965--1038；1039--1112。
-% 仅维护主文件；原件缺失及历史疑点、全书数学终审、实际XeLaTeX编译与PDF视觉验收尚待完成。
+% 仅维护主文件；历史题面疑点、缺失原图、全文数学复审及完整XeLaTeX编译和PDF视觉验收尚未完成。
 \end{document}
