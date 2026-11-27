@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--4380行；累计15009源行，本轮378源行，下一断点201--400第4381行（§6.5 Jordan 标准形的求法）。本轮校订§6.4正文及三道习题（含六个Smith形计算），精确复算五个多项式矩阵各阶子式最大公因子，修正逆矩阵和消元下标；此前待核记录保留。习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--10835行；201--400，第1--6262行；累计16891源行，本轮新增565源行，下一断点201--400第6263行（§7.2 正交性）。§7.1 校订内积、Gram 方阵、6个例题及6道习题；纠正例7.1.6 的单射与可逆混淆、习题7.1第3题的错误收敛条件。此前待核记录保留；习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -3336,5 +3336,141 @@ $m>1$ 时，令 $U=TV$，限制 $T|_U$ 的指数恰为 $m-1$，因 $T^{m-2}(Tv)=
 \entry{5} 每个 $k$ 阶子式均属于 $F[\lambda]$。其在 $F[\lambda]$ 中的首一最大公因式由 Bézout 恒等式刻画；同一恒等式在 $\mathbb C[\lambda]$ 中仍成立，故扩域后最大公因式不变。于是全部行列式因子 $D_k$ 不变，商 $d_k=D_k/D_{k-1}$ 所得不变因子也不变。
 \entry{6} 若 $A,B$ 在 $F$ 上相似，则当然在 $\mathbb C$ 上相似。反之，若它们在 $\mathbb C$ 上相似，则其特征方阵在 $\mathbb C[\lambda]$ 上有相同 Smith 不变因子。由第5题，这些首一多项式仍是 $F[\lambda]$ 上的相同不变因子，故特征方阵在 $F[\lambda]$ 上相抵，进而 $A,B$ 在 $F$ 上相似。
 
-% SOURCE_PROGRESS: 201-400.md through line 5697; next source line 5698 (Euclid spaces).
+
+\chapter{Euclid 空间}
+本章从内积与正交性出发，研究线性变换的伴随、规范变换及实矩阵的正交相似分类，并讨论正定矩阵和奇异值等应用。
+\section{内积}
+在通常的三维空间中，向量的数量积为 $(x,y)=\sum_{i=1}^3x_iy_i$。长度与非零向量间的夹角分别由 $\sqrt{(x,x)}$ 和 $(x,y)/\sqrt{(x,x)(y,y)}$ 确定。以下推广这一结构。
+\entry{定义7.1.1} 实线性空间 $V$ 上的实值函数 $(\alpha,\beta)$ 称为内积，若满足对称性 $(\alpha,\beta)=(\beta,\alpha)$、恒正性 $(\alpha,\alpha)>0$（$\alpha\ne0$）及双线性性，即
+\[
+\begin{aligned}
+(a\alpha+b\gamma,\beta)&=a(\alpha,\beta)+b(\gamma,\beta),\\
+(\alpha,a\beta+b\gamma)&=a(\alpha,\beta)+b(\alpha,\gamma)
+\end{aligned}
+\]
+对任意实数 $a,b$ 和相应向量成立。对称性与第一变量的线性性蕴含第二变量的线性性。内积的选取通常不唯一。
+\entry{命题7.1.1} $(0,\beta)=(\beta,0)=0$。证明：由线性性，$(0,\beta)=0(\alpha,\beta)=0$，再用对称性。
+\entry{命题7.1.2} 对有限向量组及实系数 $\lambda_i,\mu_j$，有
+\[
+\left(\sum_{i=1}^p\lambda_i\alpha_i,\sum_{j=1}^q\mu_j\beta_j\right)
+=\sum_{i=1}^p\sum_{j=1}^q\lambda_i\mu_j(\alpha_i,\beta_j).
+\tag{7.1.1}
+\]
+证明：先对第一变量的有限和使用归纳法，再对第二变量作同样展开。
+\entry{命题7.1.3（Cauchy--Schwarz 不等式）} 对任意 $\alpha,\beta\in V$，
+\[
+(\alpha,\beta)^2\leq(\alpha,\alpha)(\beta,\beta),
+\tag{7.1.2}
+\]
+等号成立当且仅当两向量线性相关。证明：若 $\alpha=0$，结论立即成立；否则
+\[
+0\leq(t\alpha+\beta,t\alpha+\beta)
+=t^2(\alpha,\alpha)+2t(\alpha,\beta)+(\beta,\beta).
+\]
+取 $t=-(\alpha,\beta)/(\alpha,\alpha)$ 得所需不等式。等号等价于 $t\alpha+\beta=0$，故等价于线性相关。
+\entry{定理7.1.1} 取 $n$ 维实线性空间 $V$ 的基 $\alpha_1,\ldots,\alpha_n$，用行向量 $x,y$ 表示 $\alpha,\beta$ 的坐标。设 $G=(g_{ij})$，其中 $g_{ij}=(\alpha_i,\alpha_j)$，称为 Gram 方阵，则
+\[
+(\alpha,\beta)=xGy^{\mathrm T}.
+\tag{7.1.3}
+\]
+证明：由命题7.1.2展开即可。对称性给出 $G^{\mathrm T}=G$；若 $x\ne0$，相应的 $\alpha\ne0$，故 $xGx^{\mathrm T}>0$，即 $G$ 正定。
+\entry{定理7.1.2} 反之，任意 $n$ 阶实正定对称方阵 $S$ 都通过 $(\alpha,\beta)=xSy^{\mathrm T}$ 唯一确定一个内积，其 Gram 方阵就是 $S$。证明：双线性由矩阵乘法得到；对称性由 $S^{\mathrm T}=S$ 得到；恒正性由正定性得到。取坐标为标准单位行向量 $e_i,e_j$ 即有 $(\alpha_i,\alpha_j)=s_{ij}$。因此固定基后，内积和正定对称方阵一一对应。
+\entry{定义7.1.2} 两个 $n$ 阶实对称方阵 $S_1,S_2$ 称为相合，若存在实可逆方阵 $P$ 使 $S_2=P^{\mathrm T}S_1P$。
+\entry{定理7.1.3} 设两组基满足
+\[
+(\beta_1,\ldots,\beta_n)=(\alpha_1,\ldots,\alpha_n)P.
+\]
+若相同内积在两组基下的 Gram 方阵分别为 $G_1,G_2$，则 $G_2=P^{\mathrm T}G_1P$。
+证明：由 $\beta_j=\sum_k p_{kj}\alpha_k$，有
+\[
+(\beta_i,\beta_j)=\sum_{k,\ell}p_{ki}p_{\ell j}(\alpha_k,\alpha_\ell)
+=(P^{\mathrm T}G_1P)_{ij}.
+\]
+这里基向量下标为 $k$，不是源稿中的 $j$。
+\entry{定义7.1.3} 实线性空间 $V$ 连同一个指定的内积称为 Euclid 空间（实内积空间）。同一线性空间配备不同内积时，可得到不同的内积结构。定义
+\[
+\|\alpha\|=\sqrt{(\alpha,\alpha)},\qquad
+\theta=\arccos\frac{(\alpha,\beta)}{\|\alpha\|\|\beta\|}
+\quad(\alpha,\beta\ne0).
+\]
+范数为 $1$ 的向量称为单位向量，非零向量 $\alpha$ 可化为单位向量 $\alpha/\|\alpha\|$。若 $(\alpha,\beta)=0$，称 $\alpha\perp\beta$；零向量与任何向量正交，不必定义零向量的夹角。
+\entry{命题7.1.4（三角形不等式）}
+\[
+\|\alpha+\beta\|\leq\|\alpha\|+\|\beta\|.
+\tag{7.1.4}
+\]
+证明：由命题7.1.3，
+\[
+\begin{aligned}
+\|\alpha+\beta\|^2
+&=\|\alpha\|^2+2(\alpha,\beta)+\|\beta\|^2\\
+&\leq(\|\alpha\|+\|\beta\|)^2 .
+\end{aligned}
+\]
+两边非负，开平方即得结论；该证明也适用于零向量。
+\entry{例7.1.1} $\mathbb R^n$ 的标准内积为 $(x,y)=\sum_{i=1}^nx_iy_i$，对称性、双线性和恒正性均由实数运算直接得到。
+\entry{例7.1.2} 在 $\mathbb R^2$ 上令 $(x,y)=x_1y_1-x_2y_1-x_1y_2+4x_2y_2$。其 Gram 方阵为
+\[
+G=\begin{pmatrix}1&-1\\-1&4\end{pmatrix},\qquad
+(x,x)=(x_1-x_2)^2+3x_2^2.
+\]
+故 $G$ 对称正定，该函数是内积。
+\entry{例7.1.3} 实矩阵空间 $\mathbb R^{n\times n}$ 上定义
+\[
+(A,B)=\operatorname{Tr}(AB^{\mathrm T})=\sum_{i,j}a_{ij}b_{ij}.
+\]
+这是矩阵元素的标准内积，因而具有对称性、双线性及恒正性。
+\entry{例7.1.4} 对任意实可逆矩阵 $P$，行向量空间 $\mathbb R^n$ 上的 $(x,y)=xPP^{\mathrm T}y^{\mathrm T}$ 是内积：它等于 $xP,yP$ 的标准内积，且 $x\ne0$ 蕴含 $xP\ne0$。取 $P=I_n$ 即为标准内积。
+\entry{例7.1.5} 连续实函数空间 $C[0,1]$（原书记为 $L_2$）上的
+\[
+(f,g)=\int_0^1 f(x)g(x)\,\mathrm dx
+\]
+是内积。若 $f\ne0$，连续性保证 $f^2$ 在某个正长度子区间内严格为正，故积分严格为正。
+\entry{例7.1.6} 在同一函数空间上定义线性变换 $(\mathcal A f)(x)=xf(x)$。函数
+\[
+P_{\mathcal A}(f,g)=\int_0^1 x^2 f(x)g(x)\,\mathrm dx
+\]
+是内积。事实上，若 $\mathcal A f=0$，则 $f$ 在 $(0,1]$ 上恒为零，连续性又给出 $f(0)=0$。因此 $\mathcal A$ 单射，结合例7.1.5可知 $P_{\mathcal A}$ 恒正、对称且双线性。注意 $\mathcal A$ 并不满射，例如常函数 $1$ 不在其像中；源稿把单射误推为可逆，现予纠正。
+\subsection*{习题7.1}
+\entry{1} 设 $A=(a_{ij})$ 为二阶实对称矩阵，证明 $f_A(x,y)=xAy^{\mathrm T}$ 为内积当且仅当 $a_{11}>0,a_{22}>0,\det A>0$。
+证明：根据定理7.1.1和7.1.2，只需考察正定性。必要性由代入单位向量及 $( -a_{12}/a_{11},1)$ 得到；充分性来自配方
+\[
+xAx^{\mathrm T}=a_{11}\left(x_1+\frac{a_{12}}{a_{11}}x_2\right)^2
++\frac{\det A}{a_{11}}x_2^2.
+\]
+事实上 $a_{22}>0$ 已由其余两条件推出。
+\entry{2} 对 $\mathcal A(x_1,x_2)=(-x_2,x_1)$，构造满足 $[x,\mathcal A x]=0$ 的内积。解：标准内积即可，因为 $x_1(-x_2)+x_2x_1=0$。
+\entry{3（题面纠错）} 原题要求在所有收敛实数序列构成的空间上，以 $(x,y)=\sum_{k\ge1}x_ky_k$ 定义内积。此结论不成立：取 $x=y=(1,1,\ldots)$，级数发散；即使要求序列趋零，取 $x_k=y_k=k^{-1/2}$ 仍发散。可将空间修正为
+\[
+\ell^2(\mathbb R)=\{x=(x_k):\sum_{k=1}^{\infty}x_k^2<\infty\}.
+\]
+逐项加法、数乘封闭，由有限维 Cauchy--Schwarz 不等式，
+\[
+\sum_{k=1}^m|x_ky_k|
+\leq\left(\sum_{k=1}^m x_k^2\right)^{1/2}
+\left(\sum_{k=1}^m y_k^2\right)^{1/2}.
+\]
+令 $m\to\infty$ 可知内积级数绝对收敛。对称、双线性及恒正性成立。该修订是数学上有效的替代题面，原版文字仍待核。
+\entry{4} 若 $V_1,V_2$ 是 Euclid 空间，在 $V_1\times V_2$ 上逐分量定义线性运算，并令
+\[
+[(\alpha,\beta),(\gamma,\delta)]
+=[\alpha,\gamma]_1+[\beta,\delta]_2.
+\]
+证明：两个分量的内积均对称且双线性，平方范数之和非负，并且只有两个分量均为零时取零，故定义成立。
+\entry{5} 证明下述三条性质。由
+\[
+\|\alpha\pm\beta\|^2=\|\alpha\|^2+\|\beta\|^2
+\pm2(\alpha,\beta)
+\]
+可知：(1) $\alpha\perp\beta$ 当且仅当 $\|\alpha+\beta\|^2=\|\alpha\|^2+\|\beta\|^2$；
+(2) 若 $\|\alpha\|=\|\beta\|$，则 $(\alpha+\beta,\alpha-\beta)=0$；
+(3) 两式相加即得平行四边形法则
+\[
+\|\alpha+\beta\|^2+\|\alpha-\beta\|^2
+=2\|\alpha\|^2+2\|\beta\|^2.
+\]
+\entry{6} 证明 $n$ 个向量 $\alpha_1,\ldots,\alpha_n$ 线性无关当且仅当 $G=((\alpha_i,\alpha_j))$ 可逆。
+证明：对任意列向量 $c$，有 $c^{\mathrm T}Gc=\|\sum_i c_i\alpha_i\|^2$。若向量组无关，则 $G$ 正定而可逆；若相关，则存在 $c\ne0$ 使 $\sum_i c_i\alpha_i=0$，从而 $Gc=0$，故 $G$ 奇异。
+
+% SOURCE_PROGRESS: 201-400.md through line 6262; next source line 6263 (section 7.2).
 \end{document}
