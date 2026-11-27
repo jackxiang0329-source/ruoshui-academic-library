@@ -1,5 +1,23 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.328 Fontaine 基本列与 Frame 格子（2026-11-27）
+
+固定源 72fead102f663d5c7a407964a13dc0cf9d977207。实际回读的相关证明体及定位：
+
+| 文件（grh-compact/src 下） | Blob SHA | 对应 |
+|---|---|---|
+| Lib/PadicHodge/PeriodRings/BdR.lean | 326d41233ac7638a50194f3ade22350c9b038ad5 | fundamental_sequence_surjective，第209行起 |
+| Lib/PadicHodge/WachKisin/FrameTheorem.lean | 57d6daa6060f9f00eb27be6525460ba942a73f08 | frame_theorem，第52行起 |
+| Lib/PadicHodge/WachKisin/PeriodMatrixFrame.lean | 348d083320f3e9f59100db1a2f96f5a3f8e92923 | exists_frame，第53行起 |
+| Lib/PadicHodge/PeriodRings/AmaxStructure.lean | 1be9736d2c48bece6dd038c72d14b6f807cff9df | free_finite_of_rank_le，第97行起 |
+| Lib/ClassField/LocalDuality/RealPlaceSymbols.lean | d97e1769676c0f51145e5266fb2234dffdd7d81c | char_eq_zero_of_cyclicClass_eq_zero，第173行起 |
+
+另读取 PeriodMatrixBasis 的相关段落，搜索定位 CrystallinePeriodMatrix.exists_isPeriodMatrix 与 ThetaKernel.tau_dvd_of_theta_frobEnd。复查对称跳跃窗口 [-h,h] 的矩阵高度为 2h，而格子夹逼损失为 h；已纠正本轮初稿混淆的高度。给出两侧夹逼的矩阵推导，明确逐层除性才供格子相等，并保留 radius_lemma 的尺度前件。区分 Fontaine period 环满射与 Bloch–Kato 上同调正合列，不以取不变元保持右正合作假设。补足平凡有限模 Kummer 计数及循环类非退化的条件式归约；在有理秩有限的前提下，用有限评价联合单射到有限自由整模证明晶体 cocycle 有限生成。
+
+仍待验收：period 矩阵构造、逐层除性、radius_lemma、Fontaine 近似与环比较、有限有理秩的深层前件、循环类局部不变量和一般有限模逐级化简。未独立比对文献、运行 Lean 或 XeLaTeX，不宣称 GRH 已独立证明。
+
+主链提交 377dd2871d43089d03508f85688b46b1d2928f63、b27d35c957bed7b42ebda56bc0bdc5a76a749010，最终 blob 0093aff7d667ca04b98fd207d5776fb62960a25c。
+
 ## v0.327 Hodge 展开与晶体余限制（2026-11-27）
 
 固定源 72fead102f663d5c7a407964a13dc0cf9d977207。实际核对证明体：
