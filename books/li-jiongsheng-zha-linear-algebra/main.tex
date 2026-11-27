@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--6262行；累计16891源行，本轮新增565源行，下一断点201--400第6263行（§7.2 正交性）。§7.1 校订内积、Gram 方阵、6个例题及6道习题；纠正例7.1.6 的单射与可逆混淆、习题7.1第3题的错误收敛条件。此前待核记录保留；习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--10835行；201--400，第1--6770行；累计17399源行，本轮新增508源行，下一断点201--400第6771行（§7.3 线性函数与伴随变换）。本轮完整校订§7.2正文、2个例题及19道习题，修正正交补公式及有限维条件，补齐 QR 分解、Gram 行列式和等号条件。此前待核记录保留；习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -3475,5 +3475,104 @@ xAx^{\mathrm T}=a_{11}\left(x_1+\frac{a_{12}}{a_{11}}x_2\right)^2
 \entry{6} 证明 $n$ 个向量 $\alpha_1,\ldots,\alpha_n$ 线性无关当且仅当 $G=((\alpha_i,\alpha_j))$ 可逆。
 证明：对任意列向量 $c$，有 $c^{\mathrm T}Gc=\|\sum_i c_i\alpha_i\|^2$。若向量组无关，则 $G$ 正定而可逆；若相关，则存在 $c\ne0$ 使 $\sum_i c_i\alpha_i=0$，从而 $Gc=0$，故 $G$ 奇异。
 
-% SOURCE_PROGRESS: 201-400.md through line 6262; next source line 6263 (section 7.2).
+
+\section{正交性}
+\entry{定理7.2.1} 两两正交的非零向量 $\alpha_1,\ldots,\alpha_k$ 线性无关。若 $\sum_i c_i\alpha_i=0$，与 $\alpha_j$ 作内积得 $c_j\|\alpha_j\|^2=0$，故所有 $c_j=0$。逆命题一般不成立。
+\entry{定理7.2.2（Gram--Schmidt 正交化）} 设 $\alpha_1,\ldots,\alpha_n$ 为 $V$ 的基。递推定义
+\[
+\beta_1=\alpha_1,\qquad
+\beta_k=\alpha_k-\sum_{j=1}^{k-1}
+\frac{(\alpha_k,\beta_j)}{(\beta_j,\beta_j)}\beta_j.
+\]
+归纳可知 $\beta_1,\ldots,\beta_k$ 两两正交，且与 $\alpha_1,\ldots,\alpha_k$ 张成同一子空间：内积展开给出正交性，而 $\beta_k=0$ 将与原基线性无关矛盾。因此每一步分母均非零，所得向量组为正交基。
+\entry{定义7.2.1} 由单位向量组成的正交基称为标准正交基。
+\entry{定理7.2.3} 每个有限维 Euclid 空间都有标准正交基。对任意基作上述正交化后，令 $\xi_j=\beta_j/\|\beta_j\|$ 即可。
+\entry{定理7.2.4} 任一标准正交向量组均可扩充为标准正交基。先将其扩充为普通基，再作 Gram--Schmidt 正交化，原有向量保持不变。
+\entry{定理7.2.5} 两组标准正交基之间的过渡矩阵 $P$ 为正交矩阵，即 $P^{\mathrm T}P=PP^{\mathrm T}=I_n$。证明：两组基的 Gram 方阵均为 $I_n$，故由定理7.1.3知 $P^{\mathrm T}P=I_n$，从而 $P^{-1}=P^{\mathrm T}$。
+\entry{定理7.2.6} 若 $\xi_1,\ldots,\xi_n$ 是标准正交基且 $P$ 为正交矩阵，则
+\[
+(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_n)P
+\tag{7.2.1}
+\]
+仍为标准正交基。其 Gram 方阵为 $P^{\mathrm T}P=I_n$，且 $P$ 可逆。源稿求和上界 $p$ 应为 $n$。正交方阵对乘法、转置及求逆封闭，行与列各自构成标准正交基。固定一组标准正交基后，全部有序标准正交基与 $\mathrm O_n(\mathbb R)$ 一一对应。
+\entry{定义7.2.2} 子空间 $U$ 的正交补为
+\[
+U^\perp=\{\beta\in V:(\alpha,\beta)=0\ \forall\alpha\in U\}.
+\]
+由双线性可知它是子空间。
+\entry{定理7.2.7} 有限维 Euclid 空间满足 $V=U\oplus U^\perp$。取 $U$ 的标准正交基 $\xi_1,\ldots,\xi_k$ 并扩充至 $V$ 的标准正交基。向量 $\beta=\sum_{i=1}^n c_i\xi_i$ 属于 $U^\perp$ 当且仅当前 $k$ 个坐标为零，因此 $U^\perp=\operatorname{span}(\xi_{k+1},\ldots,\xi_n)$，结论成立。特别有 $U\cap U^\perp=\{0\}$，$\dim U^\perp=n-k$ 及 $(U^\perp)^\perp=U$。最后一式依赖有限维性，不应在任意无限维内积空间中未经说明使用。
+\entry{例7.2.1（QR 分解）} 任意实可逆方阵 $A$ 唯一分解为 $A=OT$，其中 $O$ 正交，$T$ 上三角且对角元为正。将 $A$ 的列向量 $a_j$ 正交化并单位化为 $q_j$，则 $a_j=\sum_{i\leq j}t_{ij}q_i$，$t_{ij}=(q_i,a_j)$，$t_{jj}$ 为第 $j$ 步正交残差的范数，严格大于零。令 $O=(q_1,\ldots,q_n)$ 即得分解。若 $A=O_1T_1$，则 $O_1^{\mathrm T}O=T_1T^{-1}$ 既正交又为正对角上三角矩阵；其逆既上三角又为转置下三角，故它是对角矩阵，正交性及正对角条件迫使其为 $I_n$，从而分解唯一。
+\entry{例7.2.2} 正交方阵 $O$ 的任一 $r$ 阶子式 $N$ 与其代数余子式 $M$ 满足 $N=M\det O$。先设 $N=\det O_{11}$ 为左上角子式。由 $OO^{\mathrm T}=I_n$ 得
+\[
+\begin{pmatrix}O_{11}&O_{12}\\O_{21}&O_{22}\end{pmatrix}
+\begin{pmatrix}I_r&O_{21}^{\mathrm T}\\0&O_{22}^{\mathrm T}\end{pmatrix}
+=
+\begin{pmatrix}O_{11}&0\\O_{21}&I_{n-r}\end{pmatrix}.
+\]
+取行列式即得结论。一般情形将行指标 $I$、列指标 $J$ 按原顺序移动至前 $r$ 位；行列置换合计符号为 $(-1)^{\sum I+\sum J-r(r+1)}=(-1)^{\sum I+\sum J}$，正是代数余子式的符号，故同样成立，不要求子方阵可逆。
+\subsection*{习题7.2}
+\entry{1（Bessel 不等式）} 设 $\alpha_i$ 为两两正交的单位向量，$a_i=(\alpha,\alpha_i)$，$\beta=\alpha-\sum_{i=1}^ka_i\alpha_i$。直接计算 $(\beta,\alpha_j)=0$；Pythagoras 等式给出 $\|\alpha\|^2=\|\beta\|^2+\sum_i|a_i|^2$，故所求不等式成立。
+\entry{2（Parseval 等式）} 标准正交基的坐标为 $(\alpha,\alpha_i)$，故
+\[
+(\alpha,\beta)=\sum_i(\alpha,\alpha_i)(\alpha_i,\beta),
+\qquad
+\|\alpha\|^2=\sum_i|(\alpha,\alpha_i)|^2.
+\]
+第二式由第一式取 $\beta=\alpha$ 得到。反之，若第二式对所有 $\alpha$ 成立，取任意标准正交坐标并令 $X$ 的列为 $\alpha_i$ 的坐标，则 $x^{\mathrm T}(I-XX^{\mathrm T})x=0$ 对所有 $x$ 成立。对称矩阵的极化恒等式给出 $XX^{\mathrm T}=I$；$X$ 为方阵，遂有 $X^{\mathrm T}X=I$，故原向量组为标准正交基。
+\entry{3} 在次数不超过 $n$ 的实多项式空间，内积为 $\int_0^1fg\,\mathrm dx$。与 $1,x,\ldots,x^{n-1}$ 正交的全部多项式为 $cL_n(x)$，$c\in\mathbb R$，其中
+\[
+L_n(x)=\frac1{n!}\frac{\mathrm d^n}{\mathrm dx^n}
+[x^n(x-1)^n].
+\]
+分部积分 $n$ 次，因端点处前 $n-1$ 阶导数均为零，得 $\int_0^1 L_n x^j\,\mathrm dx=0$（$j<n$）。$L_n$ 的首项系数为 $\binom{2n}{n}$，故非零；正交补维数为一。$n=0$ 时仍成立。
+\entry{4} Gram--Schmidt 正交化 $1,x,\ldots,x^n$ 得标准正交基 $\sqrt{2j+1}L_j(x)$，$0\leq j\leq n$。事实上第3题已证不同次数的 $L_j$ 正交，且
+\[
+\int_0^1 L_j^2\,\mathrm dx
+=\binom{2j}{j}\int_0^1 x^j(1-x)^j\,\mathrm dx
+=\frac1{2j+1}.
+\]
+第一式由 Rodrigues 公式分部积分 $j$ 次，第二式由整数阶 Beta 积分（反复分部积分可得）$\int_0^1x^j(1-x)^j\,\mathrm dx=(j!)^2/(2j+1)!$ 得到。首项系数为正，故正好符合 Gram--Schmidt 的正归一化约定。
+\entry{5} 设第 $i$ 个向量的坐标为 $x_i$，令 $X$ 的第 $i$ 行为 $x_i^{\mathrm T}$。则 $G=XX^{\mathrm T}$，故 $\det G=(\det X)^2$；转置坐标约定不改变结论。
+\entry{6} 设 $\beta_j$ 是 $\alpha_j$ 正交化所得非单位化向量。前 $j$ 个向量的过渡矩阵为单位上三角，故其 Gram 行列式为 $\prod_{i=1}^j\|\beta_i\|^2$。相邻两个行列式相除得
+\[
+\|\beta_j\|^2=\frac{\det G(\alpha_1,\ldots,\alpha_j)}
+{\det G(\alpha_1,\ldots,\alpha_{j-1})},
+\]
+约定空 Gram 行列式为 $1$。
+\entry{7（Hadamard 不等式）} 对线性无关的向量组，由第6题及正交投影的 Pythagoras 等式，
+\[
+\det G=\prod_i\|\beta_i\|^2\leq\prod_i\|\alpha_i\|^2.
+\]
+等号当且仅当每步投影为零，即向量两两正交。若线性相关，则 $\det G=0$，等号恰在某向量为零时成立。将 $A$ 的各行作为向量，得 $(\det A)^2\leq\prod_i\sum_j a_{ij}^2$。
+\entry{8} 取 $A=\begin{pmatrix}1&1\\2&-2\end{pmatrix}$。两行内积为零，两列内积为 $1-4=-3$，故列不正交。
+\entry{9} 对 $OA z=\lambda z$（$z\ne0$，允许复向量），实正交方阵保持复 Euclid 范数，故 $|\lambda|\|z\|=\|Az\|$。由 $m^2\|z\|^2\leq\sum_j |a_jz_j|^2\leq M^2\|z\|^2$ 得 $m\leq|\lambda|\leq M$。
+\entry{10} 任取等阶行、列指标形成的子方阵 $B=R O C$，其中 $C$ 为坐标嵌入，$R$ 为坐标抽取。二者的算子范数不超过 $1$，故 $\|Bz\|\leq\|z\|$。代入非零复特征向量即有 $|\lambda|\leq1$，不限于主子矩阵。
+\entry{11} 行列式为 $1$ 的正交方阵是有限个平面旋转的乘积。对第一列依次作 $(1,k)$ 平面旋转消去其余坐标，使之成为 $e_1$；正交性迫使第一行为 $e_1^{\mathrm T}$，剩余块仍属 $\mathrm{SO}(n-1)$，归纳即得。最后若第一分量为 $-1$，可在任一二维坐标面旋转 $\pi$ 修正（$n=1$ 时 $\mathrm{SO}(1)=\{1\}$）。行列式为 $-1$ 时先乘 $\operatorname{diag}(1,\ldots,1,-1)$，再应用前述结论。旋转块可写为
+\[
+I_n+(\cos\theta-1)(E_{jj}+E_{kk})
++\sin\theta(E_{jk}-E_{kj}).
+\]
+\entry{12} 若 $Oz=\lambda z$，$z=\beta+\mathrm i\gamma\ne0$，则保持 Hermite 范数给出 $|\lambda|=1$。当 $\lambda$ 非实，$\lambda^2\ne1$；又 $z^{\mathrm T}z=(Oz)^{\mathrm T}(Oz)=\lambda^2z^{\mathrm T}z$，故 $z^{\mathrm T}z=0$。取实、虚部得 $\|\beta\|=\|\gamma\|$、$(\beta,\gamma)=0$。
+\entry{13} 若 $K^{\mathrm T}=-K$，$Kz=\lambda z$，则 $\overline{z^*Kz}=-z^*Kz$，故 $\lambda=(z^*Kz)/(z^*z)$ 为纯虚数。若 $\lambda\ne0$，由 $z^{\mathrm T}Kz=0$ 得 $z^{\mathrm T}z=0$，其余同第12题。
+\entry{14} 直接由定义得 $(U+W)^\perp=U^\perp\cap W^\perp$。对 $U^\perp,W^\perp$ 应用此式再取正交补，得
+\[
+(U\cap W)^\perp=U^\perp+W^\perp.
+\]
+原稿右端将 $U^\perp$ 误作 $W^\perp$。
+\entry{15} 与 $(1,0,-1,1)$、$(2,3,-1,2)$ 正交等价于 $x_1-x_3+x_4=0$、$2x_1+3x_2-x_3+2x_4=0$，即 $x_3=-3x_2$、$x_1=-3x_2-x_4$。可取正交基 $u=(-1,0,0,1)$、$v=(-3,2,-6,-3)$，满足 $u\cdot v=0$、$\|u\|^2=2$、$\|v\|^2=58$。所求标准正交基为 $u/\sqrt2,v/\sqrt{58}$。
+\entry{16} 在次数小于 $4$ 的多项式空间中，常数子空间的正交补是满足 $\int_0^1f=0$ 的多项式全体。若 $f=a+bx+cx^2+dx^3$，条件为 $a+b/2+c/3+d/4=0$。一组基为 $x-1/2,x^2-1/3,x^3-1/4$。
+\entry{17} 若 $\operatorname{rank}A=r$，以置换矩阵 $P_0$ 将 $r$ 个独立行移至前 $r$ 行，对其依次作 Gram--Schmidt 单位化，再扩充为 $\mathbb R^n$ 的标准正交行基，组成正交矩阵 $O$。于是
+\[
+P_0A=\begin{pmatrix}T_1&0\\T_2&0\end{pmatrix}O,
+\]
+其中 $T_1$ 下三角且对角元严格为正；余下各行属于前 $r$ 行的张成空间。取 $P=P_0^{-1}$ 得 $A=PTO$。$r=0$ 时取 $T=0$ 即可。
+\entry{18} 矩阵内积为 $\operatorname{Tr}(XY^{\mathrm T})$，纯量矩阵子空间为 $\mathbb RI_n$，故其正交补为全部迹为零的实方阵。
+\entry{19} 在直积空间中识别 $V_1=V_1\times\{0\}$、$V_2=\{0\}\times V_2$。所求内积为
+\[
+f((\alpha_1,\beta_1),(\alpha_2,\beta_2))
+=f_1(\alpha_1,\alpha_2)+f_2(\beta_1,\beta_2).
+\]
+该式双线性、对称、正定，且 $V_1^\perp=V_2$；任何满足题设的内积，由双线性展开及交叉项为零，必等于此式，故唯一。
+
+% SOURCE_PROGRESS: 201-400.md through line 6770; next source line 6771 (section 7.3).
 \end{document}
