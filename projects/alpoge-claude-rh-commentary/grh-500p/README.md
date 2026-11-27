@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.296，2026-11-27）
+## 自然语言精简主链（v0.297，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -23,6 +23,8 @@ v0.294：核对固定 Lean 基线 `TopFloor.lean`、`FixedLines.lean`、`FiniteS
 v0.295：核对固定 Lean 基线 `OneVector.lean`、`FinitePlaceDensity.lean`、`TorusMajorant.lean`、`StandardLevel.lean`、`FiniteSystem.lean` 与 `Setup.lean`，精简 Siegel 单向量公式、逆不同理想正交性、Gauss/zeta 预算及水平外质量。修正邻域与截断参数的量词顺序，保留半迹因子、Haar 正规化、末坐标紧开集合与最终包界的体积因子。全部旧标签保留，静态引用及环境检查通过。Weil 原论文逐页核对、模型实现、局部 disintegration、完整 Lean 与 XeLaTeX 验收仍未完成；上一版 CI 两个矩阵任务在约两秒内失败且步骤为空，尚不能定位编译错误。
 
 v0.296：核对固定 Lean 基线 `ChainValuation.lean`、`IntegralAsCosetSum.lean`、`SeesawTheorem.lean`、`AdmissibleComb.lean`、`NamesAtSplitLevel.lean`、`LiftCharacters.lean`、`ConjugatesOfJets.lean`，统一中心差分的原像维数、自由水平短基、有限截断覆盖重数、admissible 组合及共同 seesaw 常数，合并成对 Fourier 链与 N 处公共整模预算。保留每处独立的分歧见证、正规核的导子幂整除、成对标量的重复乘积、嵌入与扭曲的量词；不把有限生成整模 IndexDvd 当作非离散估值环的有限商基数。静态检查通过；实际 theta/Weil 交换、局部 jet 整性、mirabolic 水平识别、完整 Lean 与 XeLaTeX 验收仍开放。
+
+v0.297：核对固定 Lean 基线 `FittingDuality.lean`、`RibetFirstOrder.lean`、`Corepresentable.lean` 与 `LinePointPowers.lean`；统一 Fitting 单行增广规则及逐 tie 代价、共同有限坐标与锐 Fitting 多项式。恢复源对较早非当前块指标的完整条件 X_i R^d ⊆ N，保留兼容泛函的量词、共同多项式在所有允许专门化与扩张的长度界。静态引用、标签、环境检查通过；实际 HasTriangleCost、有限类域商与局部表示接口仍须验收，完整 Lean 与 XeLaTeX 未验收。
 
 ## 构建与交付
 
