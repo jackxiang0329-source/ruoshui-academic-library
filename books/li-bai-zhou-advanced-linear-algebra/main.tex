@@ -16,7 +16,7 @@
 \chapter*{版本与进度}
 原书：高等教育出版社，2014年，ISBN 978-7-04-041057-0。
 据用户上传的合并稿整理，保留原编号，证明独立补全；非官方版本。
-累计处理201--400文件第8298--9089行、401--600文件全部9394行及601--771文件第1--4703行。第二十七轮累计新增1170源行，完成§13.5.4--13.7（编号13.60--13.78）及第十三章习题1--23；累计14889/17945行，剩余3056行；下一断点601--771文件第4704行（第十四章范畴）。13-2原交换图依据题意恢复，外链原图、例9.3及微分算子主符号定理仍待核，区段覆盖不等于全书终审。
+累计处理201--400文件第8298--9089行、401--600文件全部9394行及601--771文件第1--5635行。第二十八轮新增932源行，完成第十四章§14.1--14.4（编号14.1--14.17）；累计15821/17945行，剩余2124行；下一断点601--771文件第5636行（§14.5极限）。箭图例图、原交换图、例9.3及微分算子主符号定理仍待核；区段覆盖不等于全书终审。
 非数学宣传、发行信息不转录；原图未取得，涉及交换图以等式或明确的箭头重建。正式 ElegantBook 编译及全书数学终审待完成。
 
 \chapter{线性代数预备知识}
@@ -3545,6 +3545,108 @@ $\operatorname{Tor}_n^R(M,\varinjlim N_\lambda)\simeq\varinjlim\operatorname{Tor
 \xrightarrow{\mu}M\to(R/I)\otimes_R M\to0 .
 \]
 其中 $\mu(r\otimes m)=rm$。故 $\mu$ 单射当且仅当 $\operatorname{Tor}_1^R(R/I,M)=0$，原题 $A/I$ 应为 $R/I$。
+
+
+\chapter{范畴}
+本章讨论范畴、函子、自然变换、可表性、伴随、极限、纤维范畴、Abel 范畴、剖分范畴及导出范畴。张量范畴不一定是淡中（Tannaka）范畴，后者需要进一步的刚性、纤维函子等条件。范畴理论起源于 Eilenberg、Mac Lane 的工作（原书引 Ann. of Math. 46 (1945), 480--509）。
+原书推荐阅读 Grothendieck 的同调代数论文（Tohoku Math. J. 9 (1957), 119--221）、Gabriel 的 Abel 范畴论文、Verdier 的导出范畴论文、Deligne 的紧支撑上同调与 Tannaka 范畴论文、Beilinson--Bernstein--Deligne 的 \textit{Faisceaux pervers}、Gabriel--Zisman 的 \textit{Calculus of Fractions and Homotopy Theory}、Hakim 的 \textit{Topos annelés et schémas relatifs}。书目据原稿整理，未另行核验。
+\section{函子}
+\subsection{范畴的概念（14.1.1）}
+范畴 $\mathcal C$ 由对象类、每对对象 $X,Y$ 的态射集 $\operatorname{Hom}_{\mathcal C}(X,Y)$ 及复合运算组成。不同定义域、值域的态射可用带标记的方式区分。复合
+\[
+\operatorname{Hom}(Y,Z)\times\operatorname{Hom}(X,Y)
+\longrightarrow\operatorname{Hom}(X,Z),\quad(g,f)\mapsto gf
+\]
+满足结合律；每个 $X$ 有双侧恒等态射 $1_X$。恒等态射由单位律唯一确定。允许对象构成真类，Hom 为集合；使用适当集合论层级处理大范畴。原稿“集合不是类”不准确，集合也是类，但真类不是集合。
+子范畴须含其对象的恒等态射并对复合封闭；若任意两个所属对象之间的态射与原范畴完全相同，则为全子范畴。例：集合范畴 Sets、群范畴 Gp、拓扑空间范畴 Top、拓扑群范畴 TGp 的态射分别为集合映射、群同态、连续映射、连续群同态，复合均为映射复合。
+态射 $m:X\to Y$ 为单态射，指对任意 $f,g:Z\to X$，$mf=mg$ 蕴含 $f=g$；为满态射，指对任意 $f,g:Y\to Z$，$fm=gm$ 蕴含 $f=g$。同构为存在双侧逆的态射。一般范畴中单且满未必为同构。
+\subsection{函子（14.1.2）}
+协变函子 $F:\mathcal C\to\mathcal D$ 将对象、态射分别映到相应对象、态射，保持恒等与复合：$F(1_X)=1_{FX}$、$F(gf)=F(g)F(f)$。反变函子反转箭头及复合次序：$F(gf)=F(f)F(g)$。反范畴 $\mathcal C^{\rm op}$ 与 $\mathcal C$ 有相同对象，箭头及复合方向反转，故反变函子可视为定义在反范畴上的协变函子。
+自然变换 $\phi:F\to G$ 由态射 $\phi_X:FX\to GX$ 组成，对每个 $f:X\to Y$ 满足 $G(f)\phi_X=\phi_YF(f)$；若各分量为同构，则为自然同构（取各分量逆即得逆自然变换）。记自然变换类为 $\operatorname{Nat}(F,G)$，在小定义域等适当大小条件下为集合。
+若存在 $G:\mathcal D\to\mathcal C$ 使 $GF=1_{\mathcal C},FG=1_{\mathcal D}$，称范畴同构；若仅有自然同构 $GF\simeq1_{\mathcal C},FG\simeq1_{\mathcal D}$，称范畴等价。不能将二者混同。函子的全像由其对象像张成全子范畴；本质像还包括与对象像同构的所有对象。若本质像为目标范畴，称本质满（原书称要满）。对任意 $X,Y$，若 Hom 上的映射 $F$ 为单射称忠实，为满射称全，为双射称全忠实。原稿将满射单独称为全忠实，缺少单射条件。
+\ans{命题14.1} 函子 $F$ 是等价当且仅当全忠实且本质满（在可选择所需代表的集合论约定下）。
+若有准逆 $G$ 及自然同构 $\eta:1\to GF,\epsilon:FG\to1$，则 $F$ 忠实，因为 $GF$ 忠实；$G$ 同理忠实。对 $v:FX\to FY$，令 $u=\eta_Y^{-1}G(v)\eta_X$，由 $\eta$ 自然性得 $GF(u)=G(v)$，再由 $G$ 忠实得 $F(u)=v$。故全忠实；本质满由 $\epsilon$。此证明无需假定任选的两自然同构已经满足三角恒等式，避免原稿中无依据地将 $F\eta$ 与另一自然同构混同。
+反之，对每个 $Y$ 选 $GY$ 及同构 $v_Y:Y\to FGY$。对 $w:Y\to Z$，由全忠实唯一确定 $G(w)$，使 $FG(w)=v_Zwv_Y^{-1}$。由 $F$ 忠实及复合计算知 $G$ 为函子，$v:1\to FG$ 自然。再以全忠实唯一提升 $v_{FX}$ 为 $\eta_X:X\to GFX$；其逆也可提升，故为同构，自然性由 $F$ 忠实得出。于是 $G$ 为准逆。
+原书参考书：Mac Lane, \textit{Categories for the Working Mathematician}；H. Schubert, \textit{Categories}；N. Popescu, \textit{Abelian Categories with Applications to Rings and Modules}；S. Awodey, \textit{Category Theory}；F. Borceux, \textit{Handbook of Categorical Algebra}。
+\section{箭图表示}
+\subsection{箭图（14.2.1）}
+箭图 $Q=(Q_0,Q_1,s,t)$ 由顶点集、箭集及起点、终点映射 $s,t:Q_1\to Q_0$ 构成；二者皆有限时称有限箭图。原书两幅箭图例图为外链，未取得原图，暂以一般定义及例 $1\to2$ 说明，非声称恢复原图。
+在域 $F$ 上的表示 $V$ 由有限维空间 $V_i$ 及线性映射 $V_\alpha:V_{s(\alpha)}\to V_{t(\alpha)}$ 组成，维数向量为 $(\dim V_i)_{i\in Q_0}$（非负整数）。表示态射 $f:V\to W$ 为线性映射族 $f_i$，满足 $W_\alpha f_{s(\alpha)}=f_{t(\alpha)}V_\alpha$。逐顶点复合保持此关系，得表示范畴 $\operatorname{Rep}_F(Q)$；各 $f_i$ 可逆当且仅当 $f$ 为同构。
+矩阵范畴 $\mathcal M_Q$ 的对象须包括维数向量 $d$ 及各箭矩阵 $M_\alpha\in M_{d_{t(\alpha)}\times d_{s(\alpha)}}(F)$，不能只取未标记矩阵族（孤立顶点的维数会丢失）。从 $(d,M)$ 到 $(e,N)$ 的态射为矩阵族 $U_i\in M_{e_i\times d_i}(F)$，满足 $N_\alpha U_{s(\alpha)}=U_{t(\alpha)}M_\alpha$，逐顶点矩阵乘法为复合。
+\ans{定理14.2} 有限箭图的矩阵范畴与表示范畴等价。
+定义 $T:\mathcal M_Q\to\operatorname{Rep}_F(Q)$，取顶点空间 $F^{d_i}$，箭映射为相应矩阵定义的线性映射，态射同理。矩阵乘法对应线性映射复合，所以为函子。每个表示选各顶点基，得到矩阵对象及从 $T(M)$ 到原表示的同构（各坐标同构与箭映射交换），故 $T$ 本质满。标准基下线性映射与矩阵一一对应，且态射条件恰为矩阵等式，故 $T$ 全忠实。由14.1得等价。原书用选基构造准逆 $S$；在 $F^n$ 选标准基时可令 $ST=1$，坐标同构逐顶点给出自然同构 $TS\simeq1$。
+\subsection{路（14.2.2）}
+长 $\ell$ 的路 $w=(j\mid\alpha_\ell,\ldots,\alpha_1\mid i)$ 满足 $s(\alpha_1)=i$、$t(\alpha_k)=s(\alpha_{k+1})$、$t(\alpha_\ell)=j$。长0的路为 $e_i$；正长度的首尾相同路称闭路，长度1称圈。两路首尾可接时按顺序拼接，不可接时在路代数中定义乘积为零。路范畴 $FQ$ 以顶点为对象，$\operatorname{Hom}(i,j)$ 为从 $i$ 到 $j$ 的路生成的自由 $F$ 向量空间，复合由拼接双线性延拓，结合律来自拼接。有限箭图的路代数
+\[
+A_Q=\bigoplus_{i,j\in Q_0}\operatorname{Hom}_{FQ}(i,j),\qquad
+1=\sum_i e_i
+\]
+为含幺 $F$ 代数（可无限维），$e_i$ 两两正交幂等。原书提及 Gabriel 定理：对代数闭域上的有限箭图，有限表示型当且仅当各连通分支的底层无向图为 Dynkin 图 $A,D,E$。原稿遗漏代数闭域这一标准版本的条件，且应限定有限维表示；本书不证明该定理。参考黎景辉、赵春来《模曲线导引》第二章。
+\ans{定理14.3} 有限维左 $A_Q$ 模范畴与 $\operatorname{Rep}_F(Q)$ 自然等价；若另作严格对象识别可表述为同构，通常直接构造只给自然等价。
+对表示 $V$，取 $M=\bigoplus_iV_i$，路 $w:i\to j$ 作用于 $M$ 时仅取第 $i$ 分量，将其经相应箭映射复合放入第 $j$ 分量（其余分量零）；$e_i$ 为第 $i$ 分量投射。由路拼接及不可接时作用为零知满足代数作用，单位作用为恒等。表示态射的直和是模同态。
+反之，对模 $M$，由正交幂等分解 $M=\bigoplus_i e_iM$；对箭 $\alpha:i\to j$，左乘 $\alpha$ 将 $e_iM$ 映入 $e_jM$，因为 $\alpha=e_j\alpha e_i$。模同态限制到各分量给出表示态射。两构造均保持恒等与复合。复合后从 $\bigoplus_i e_iM$ 到 $M$ 的求和映射是自然模同构；在表示侧各分量的坐标识别给出自然表示同构。由此得到等价，补足原书留给读者的证明。
+\section{可表函子}
+\subsection{Yoneda 引理（14.3.1）}
+对对象 $X$，令 $h_X=\operatorname{Hom}_{\mathcal C}(-,X):\mathcal C^{\rm op}\to\mathrm{Sets}$，态射 $f:Z\to Y$ 诱导 $g\mapsto gf$。对偶地 $h^X=\operatorname{Hom}_{\mathcal C}(X,-)$ 为协变函子。
+\ans{引理14.4（Yoneda）} 对反变集合值函子 $F$，有双射
+\[
+\operatorname{Nat}(h_X,F)\longrightarrow F(X),\quad
+\Phi\longmapsto\Phi_X(1_X).
+\]
+逆为 $a\mapsto\beta(a)$，其中 $\beta(a)_Y(f)=F(f)(a)$（$f:Y\to X$）。若 $g:Z\to Y$，则 $F(g)F(f)(a)=F(fg)(a)$，故为自然变换。取 $f=1_X$ 得一方向的复合为恒等；反向由 $\Phi$ 自然性，
+$\Phi_Y(f)=F(f)\Phi_X(1_X)$。故互逆。对偶形式 $\operatorname{Nat}(h^X,F)\simeq F(X)$ 对协变 $F$ 成立，逆的分量为 $f:X\to Y\mapsto F(f)(a)$。
+\subsection{定义（14.3.2）}
+\ans{定义14.5} 若反变 $F$ 自然同构于某 $h_X$，称可表，表示为自然同构 $\rho:h_X\to F$，称 $X$ 为代表对象。协变可表性相应使用 $h^X$。
+\ans{说明14.6} 由 Yoneda 引理，$\rho$ 由 $u=\rho_X(1_X)\in F(X)$ 完全决定，称 $u$ 为泛元。
+\ans{定理14.7} 对任意 $Y$ 及 $c\in F(Y)$，存在唯一 $f:Y\to X$ 使 $c=F(f)(u)$。由 Yoneda 公式 $\rho_Y(f)=F(f)(u)$，且 $\rho_Y$ 双射，直接得存在唯一性。反之若 $(X,u)$ 具此性质，则该公式构成表示。两个表示之间由唯一与泛元相容的同构联系。
+\ans{定理14.8（Yoneda 嵌入）} $X\mapsto h_X$、$f:X\to Y\mapsto(g\mapsto fg)$ 定义全忠实函子
+$\mathcal C\to\operatorname{Funct}(\mathcal C^{\rm op},\mathrm{Sets})$（采用适当大小约定）。由14.4取 $F=h_Y$ 得
+$\operatorname{Nat}(h_X,h_Y)\simeq h_Y(X)=\operatorname{Hom}(X,Y)$，恰为所述态射映射的逆，故全忠实。在原书规定不同端点的 Hom 集互不相交的带标记约定下，$X\mapsto h_X$ 也严格单射，因为 $h_X(X)$ 含 $1_X$，不可能等于 $h_Y(X)$（$Y\ne X$）。不依赖具体集合实现的结论为全忠实及反映同构，而非强求对象字面相等。
+给定小指标范畴 $\mathcal I$ 和图表 $D:\mathcal I\to\mathcal C$，对 $X$ 定义常值函子 $c_X$，各箭映为 $1_X$。协变函子 $X\mapsto\operatorname{Nat}(D,c_X)$ 可表时，其代表对象 $L$ 与泛余锥 $\phi:D\to c_L$ 称余极限；有自然双射
+\[
+\operatorname{Hom}_{\mathcal C}(L,X)\simeq\operatorname{Nat}(D,c_X).
+\]
+原稿双射左侧误将 $c_X$ 写作 $c_L$。记 $L=\varinjlim D$（一般余极限不必为有向直极限）。
+\ans{命题14.9} 对小范畴 $\mathcal I$ 的任一图表 $D:\mathcal I\to\mathrm{Ab}$，上述余锥函子可表。
+令 $L=(\bigoplus_iD(i))/K$，其中 $K$ 由 $\iota_i(x)-\iota_j(D(\alpha)x)$（$\alpha:i\to j$）生成。商后各嵌入给出相容余锥。任意相容映射族 $D(i)\to X$ 由直和泛性质唯一合成同态，且消去 $K$，故唯一下降为 $L\to X$。反向复合各商后嵌入得到余锥，所以满足泛性质。
+\ans{说明14.10} 原书提到概形范畴上可表函子为层的 Grothendieck 结论；该结论须指定拓扑（如 Zariski、étale 或 fppf 等标准次典范拓扑），并非任意拓扑下自动成立。参考原书所引《模曲线导引》3.4节。
+\section{伴随函子}
+设 $L:\mathcal B\to\mathcal A$、$R:\mathcal A\to\mathcal B$。若存在对两变量自然的双射
+\[
+\rho_{B,A}:\operatorname{Hom}_{\mathcal A}(LB,A)
+\simeq\operatorname{Hom}_{\mathcal B}(B,RA),
+\]
+称 $L$ 左伴随于 $R$，记 $L\dashv R$。两 Hom 函子定义于 $\mathcal B^{\rm op}\times\mathcal A$。
+\ans{命题14.11} 若 $L\dashv R$、$L_1\dashv R_1$，且 $f:L\to L_1$ 自然，则唯一对应自然变换 $g:R_1\to R$（原稿陈述误为 $R\to R_1$），使
+\[
+g_A\circ\rho^1_{B,A}(u)=\rho_{B,A}(u f_B),
+\qquad u:L_1B\to A .
+\]
+固定 $A$，右式经 $\rho^1$ 的逆定义 $h_{R_1 A}\to h_{RA}$ 的自然变换，由14.8唯一对应 $g_A$。对 $v:A\to A'$，两复合 $R(v)g_A$ 与 $g_{A'}R_1(v)$ 在每个 Hom 集上给出相同映射，因为 $v(uf_B)=(vu)f_B$ 及两伴随自然性；Yoneda 忠实性得二者相等。故 $g$ 自然。
+\ans{推论14.12} 伴随对应逆转自然变换的复合：若 $f:L\to L_1,f_1:L_1\to L_2$ 对应 $g:R_1\to R,g_1:R_2\to R_1$，则 $f_1f$ 对应 $gg_1$，由14.11等式连续代入及唯一性得到。恒等对应恒等，故若同一左函子有两个右伴随，则存在与伴随双射相容的唯一自然同构；左伴随的唯一性对偶成立。所有函子必须在同一对范畴间，原稿不同范畴下标不应保留。
+\ans{命题14.13} 从 $\operatorname{Hom}(L)$ 到 $\operatorname{Hom}(R)$ 的自然变换 $\psi$ 与 $1_{\mathcal B}\to RL$ 的自然变换 $\eta$ 一一对应，公式
+$\eta_B=\psi_{B,LB}(1_{LB}):B\to RLB$、
+$\psi_{B,A}(u)=R(u)\eta_B$。
+前者的自然性来自双变量自然性：对 $\mu:B\to C$，$RL(\mu)\eta_B=\psi_{B,LC}(L\mu)=\eta_C\mu$。反向由 $\eta$ 自然性，对 $\mu:B'\to B,\nu:A\to A'$，
+$R(\nu u L\mu)\eta_{B'}=R(\nu)R(u)\eta_B\mu$，故 $\psi$ 自然。取 $u=1_{LB}$ 及对第二变量自然性知两构造互逆。
+\ans{命题14.14} 对偶地，$LR\to1_{\mathcal A}$ 的自然变换 $\epsilon$ 与 $\operatorname{Hom}(R)\to\operatorname{Hom}(L)$ 的自然变换 $\phi$ 一一对应，公式
+$\phi_{B,A}(v)=\epsilon_A L(v)$、$\epsilon_A=\phi_{RA,A}(1_{RA})$。
+对 $\mu:B'\to B,\nu:A\to A'$，由 $\epsilon$ 自然性，
+$\epsilon_{A'}L(R(\nu)v\mu)=\nu\epsilon_A L(v)L(\mu)$，故自然。反向自然性由在恒等态射处取值得到，且两式互逆。
+\ans{命题14.15（单位、余单位）} $L\dashv R$ 等价于存在自然变换 $\eta:1_{\mathcal B}\to RL,\epsilon:LR\to1_{\mathcal A}$，满足三角恒等式
+\[
+\epsilon_{LB}L(\eta_B)=1_{LB},\qquad
+R(\epsilon_A)\eta_{RA}=1_{RA}.
+\]
+若有伴随，令 $\psi=\rho,\phi=\rho^{-1}$，由14.13、14.14 得 $\eta,\epsilon$；在 $1_{LB},1_{RA}$ 上计算 $\phi\psi,\psi\phi$ 即得恒等式。反之定义 $\psi(u)=R(u)\eta_B,\phi(v)=\epsilon_AL(v)$，则
+$\phi\psi(u)=\epsilon_A LR(u)L(\eta_B)=u\epsilon_{LB}L(\eta_B)=u$；
+$\psi\phi(v)=R(\epsilon_A)RL(v)\eta_B=R(\epsilon_A)\eta_{RA}v=v$。
+故为自然双射。原稿第一复合式漏写 $L$，现纠正。
+\ans{命题14.16} 给定 $R$，若对每个 $B$ 选择对象 $LB$ 及 $\eta_B:B\to RLB$，使 $u\mapsto R(u)\eta_B$ 从 $\operatorname{Hom}(LB,A)$ 到 $\operatorname{Hom}(B,RA)$ 对每个 $A$ 均为双射，则 $R$ 有左伴随。
+对 $\mu:B\to C$ 唯一确定 $L\mu:LB\to LC$ 使 $R(L\mu)\eta_B=\eta_C\mu$。恒等和复合均由此唯一性保持（对 $\nu:C\to D$，$R(L\nu L\mu)\eta_B=\eta_D\nu\mu$）。因此 $L$ 为函子，$\eta$ 自然，由14.13得给定双射对两变量自然，故为伴随。
+\ans{命题14.17} (1) $R$ 有左伴随当且仅当每个协变函子 $\operatorname{Hom}_{\mathcal B}(B,R-)$ 可表（可选择代表的约定下）。必要性由伴随定义；充分性以所选代表 $LB$ 及泛元 $\eta_B$ 应用14.16。若另选 $L'B$ 及表示 $\rho'_B$，Yoneda 给出唯一相容同构 $\kappa_B:LB\to L'B$，满足 $\operatorname{Hom}(\kappa_B,-)=\rho_B^{-1}\rho'_B$；对 $B$ 的自然性由泛性质唯一性得出。因此左伴随在相容自然同构意义下唯一。
+(2) 对偶地 $L$ 有右伴随当且仅当每个反变函子 $\operatorname{Hom}_{\mathcal A}(L-,A)$ 可表。代表为 $RA$，泛元 $\epsilon_A:LRA\to A$；对 $u:LB\to A$ 唯一存在 $v:B\to RA$ 满足 $u=\epsilon_A L(v)$。原图以该等式替代，未读取原图。
+单位、余单位分别为 $\eta_B=\rho_{B,LB}(1_{LB})$、$\epsilon_A=\rho_{RA,A}^{-1}(1_{RA})$。若 $L$ 全忠实，利用伴随得到 $\operatorname{Hom}(C,B)\to\operatorname{Hom}(C,RLB)$（后复合 $\eta_B$）对所有 $C$ 双射，由 Yoneda 知 $\eta_B$ 同构；反之若单位同构，该映射为双射，经伴随得 $L$ 全忠实。对偶地 $R$ 全忠实当且仅当余单位为自然同构。
 
 \appendix
 \chapter{后续章节预审勘误}
