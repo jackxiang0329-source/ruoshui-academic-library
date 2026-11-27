@@ -12,9 +12,9 @@
 \begin{document}
 \maketitle
 \tableofcontents
-% 依据用户提供的 MD 整理：已覆盖第250--1825行及答案第10104--10947行。
-% 原题号保留，解析独立校订；第一章及第二章第2.1--2.2节正文与练习已整理。
-% 第一轮计划尚未完成，下次从第1826行（2.3 利用降级公式计算行列式）接续。
+% 依据用户提供的 MD 整理：已覆盖第250--2285行及答案第10104--11156行。
+% 原题号保留，解析独立校订；第一、二章正文及配套练习已整理。
+% 第一批章节范围完成；下次从第2286行（第3章 线性方程组）接续。
 % 原件未提供扫描图，无法确认冲突处究竟为 OCR 误读还是印刷错误。
 % 尚未通过真实 ElegantBook 编译和 PDF 版面验收。
 \chapter{多项式}
@@ -788,5 +788,239 @@ $(n+1)$ 阶矩阵前 $n$ 行为 $(1,x_i,\ldots,x_i^n)$，末行为 $(0,-2,\ldots
  D=\left(\prod_{i=0}^{n-1}a_i\right)V(b_1,\ldots,b_n).
 \]
 原 MD 的“$f_1$ 是二次多项式”与原答案不一致，按次数序列及系数矩阵恢复题意。
+
+
+\section{利用降级公式计算行列式}
+\paragraph{命题2.2（Schur 补）}
+设 $P=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，其中 $A,D$ 分别为 $r,s$ 阶方阵，$B,C$ 的尺寸分别为 $r\times s,s\times r$。
+若 $A$ 可逆，则
+\[
+ \det P=\det A\det(D-CA^{-1}B).
+\]
+若 $D$ 可逆，则
+\[
+ \det P=\det D\det(A-BD^{-1}C).
+\]
+\pf 左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$ 即得上块三角矩阵，乘子行列式为1。第二式由对应的上块消元得到。
+\paragraph{命题2.1}
+若四块均为同阶方阵，且 $AC=CA$，则
+\[
+ \det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB).
+\]
+\pf 当 $A$ 可逆时，由命题2.2及 $ACA^{-1}=C$ 得证。若 $A$ 奇异，以 $A+tI$ 替换 $A$，仍与 $C$ 交换；除有限多个 $t$ 外可逆。两边关于 $t$ 的多项式恒等，取 $t=0$ 即得。本段将原命题的可逆假设推广至奇异情形；一般不能把 $CB$ 改成 $BC$。
+\ex{2.3.1}
+计算箭头形行列式
+\[
+ \det\begin{pmatrix}a_0&\mathbf1^{\mathsf T}\\
+ \mathbf1&\operatorname{diag}(a_1,\ldots,a_n)\end{pmatrix}.
+\]
+\sol 若各 $a_i\ne0$（$i\ge1$），由 Schur 补得 $(\prod_i a_i)(a_0-\sum_i a_i^{-1})$。由多项式恒等性，任意 $a_i$ 下均为
+\[
+ a_0\prod_i a_i-\sum_i\prod_{j\ne i}a_j.
+\]
+\ex{2.3.2}
+求矩阵 $P$ 的行列式，其前 $n-1$ 行只有对角元 $x$ 及上副对角元 $-1$，末行为 $(a_n,a_{n-1},\ldots,a_2,x+a_1)$。
+\sol 当 $x\ne0$ 时，左上块 $A=xI_{n-1}-N$，$N$ 为上副对角元为1的幂零矩阵。由
+\[
+ A^{-1}=\sum_{k=0}^{n-2}x^{-k-1}N^k
+\]
+及 Schur 补，得
+\[
+ \det P=x^n+a_1x^{n-1}+\cdots+a_n.
+\]
+该式为多项式恒等式，在 $x=0$ 时亦成立；$n=1$ 直接得 $x+a_1$。
+\ex{2.3.3}
+求 $2n$ 阶矩阵 $aI_{2n}+bR_{2n}$ 的行列式，$R_{2n}$ 为反对角元全为1的反序矩阵。
+\sol 对每对坐标 $i,2n+1-i$ 同时重排行列，得到 $n$ 个 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 对角块，故答案为 $(a^2-b^2)^n$，无需除以 $a$。
+\ex{2.3.4}
+求 $P=\operatorname{diag}(a_1,\ldots,a_n)+J_n$ 的行列式。
+\sol 对加边矩阵 $\begin{pmatrix}1&\mathbf1^{\mathsf T}\\-\mathbf1&\operatorname{diag}(a_i)\end{pmatrix}$ 分别使用两种 Schur 补。各 $a_i$ 非零时得到 $(\prod_i a_i)(1+\sum_i a_i^{-1})$。一般形式为
+\[
+ \det P=\prod_i a_i+\sum_i\prod_{j\ne i}a_j.
+\]
+\ex{2.3.5}
+令 $a=(a_1,\ldots,a_n)^{\mathsf T}$，求 $\det(I_n+\mathbf1 a^{\mathsf T})$。
+\sol 在例2.3.4的加边矩阵中将对角块改为 $I_n$、首行右块改为 $a^{\mathsf T}$，立即得到 $1+\sum_i a_i$。
+\ex{2.3.6}
+设 $\det D\ne0$，$D=(d_{ij})$，将 $D$ 的第 $j$ 列全部元素加 $x_j$，求新行列式。
+\sol 记 $x=(x_1,\ldots,x_n)^{\mathsf T}$，新矩阵为 $D+\mathbf1x^{\mathsf T}$。由 Schur 补及 $D^*=(\det D)D^{-1}$，
+\[
+ \det(D+\mathbf1x^{\mathsf T})
+ =\det D+x^{\mathsf T}D^*\mathbf1
+ =\det D+\sum_j x_j\sum_i D_{ij},
+\]
+其中 $D_{ij}$ 为 $d_{ij}$ 的代数余子式。右式无分母，对奇异 $D$ 也成立。
+\paragraph{命题2.3}
+若 $A$ 为 $n\times m$ 矩阵、$B$ 为 $m\times n$ 矩阵，则
+\[
+ \det\begin{pmatrix}I_m&B\\A&I_n\end{pmatrix}
+ =\det(I_n-AB)=\det(I_m-BA).
+\]
+证明为分别对两个单位对角块作 Schur 补。将 $A$ 换为 $-A$ 即得加号版本。
+\subsection{练习与解析}
+\prob{2.3.1}
+用降级公式重新求练习2.2.8第1问、2.2.11、2.2.12、2.2.14及2.2.17。
+\sol 对2.2.8(1)，以对角块为 Schur 补主元，得 $-\sum_i\prod_{j\ne i}a_j$；对2.2.11及2.2.14，分别使用 $\operatorname{diag}(i)+tJ$（$t=1,x$），得到 $n!(1+t\sum_i1/i)$。对2.2.12，令 $U=(a,\mathbf1), V=(\mathbf1,a)$，由命题2.3降为二阶行列式，得到 $(1+\sum_i a_i)^2-n\sum_i a_i^2$。
+对2.2.17(1)，用例2.3.2的分块，将末对角元改为 $a_1$，结果为 $\sum_{i=1}^n a_i x^{n-i}$；第2问为其转置并重新编号、加上首一项，结果为 $x^n+\sum_{i=0}^{n-1}a_ix^i$。亦可直接对左上双对角块作 Schur 补，再以多项式恒等性涵盖 $x=0$。
+\prob{2.3.2（2004，武汉大学）}
+求对角元为0、非对角元为 $a_i+a_j$ 的 $n$ 阶行列式。
+\sol 令 $M=-2\operatorname{diag}(a_i)$，$U=(a,\mathbf1),V=(\mathbf1,a)$，原矩阵为 $M+UV^{\mathsf T}$。若所有 $a_i\ne0$，则
+\[
+ \det(M+UV^{\mathsf T})
+ =(-2)^n\prod_i a_i
+ \left[\left(1-\frac n2\right)^2
+ -\frac14\left(\sum_i a_i\right)\left(\sum_i a_i^{-1}\right)\right].
+\]
+$n\ge2$ 时统一的无分母式为
+\[
+ (-2)^{n-2}\left[(n-2)^2\prod_i a_i
+ -\left(\sum_i a_i\right)\sum_j\prod_{i\ne j}a_i\right].
+\]
+由多项式恒等性，它在有零参数时仍成立；$n=1$ 时直接为0。原答案遗漏了可逆条件。
+\prob{2.3.3（2004，上海交通大学）}
+求 $f(x)=\det((x-2)I_n-uu^{\mathsf T})$ 的所有根，其中 $u=(1,a_2,\ldots,a_n)^{\mathsf T}$。
+\sol 题面末行首元 $-a_1$ 与其余首列及原答案不一致，按对称读法校订为 $-a_n$。由秩一更新公式，
+\[
+ f(x)=(x-2)^{n-1}\left(x-3-\sum_{i=2}^n a_i^2\right).
+\]
+若 $a_i$ 为实数，$n\ge2$ 时根2的重数为 $n-1$，另一个单根为 $3+\sum_{i=2}^n a_i^2$。复参数情形若 $1+\sum_{i=2}^n a_i^2=0$，两个根合并为 $n$ 重根2。$n=1$ 时只有根3。
+若坚持原题末行首元 $-a_1$ 的字面读法（$n\ge2$），其矩阵为上述对称矩阵加 $(a_n-a_1)E_{n1}$。原答案未处理这个额外参数；对应的行列式为
+\[
+ (x-2)^{n-2}
+ \left[(x-2)\left(x-3-\sum_{i=2}^n a_i^2\right)
+ +(a_n-a_1)a_n\right].
+\]
+该式可由秩二更新公式求得，实际根由二次因子及 $x-2$ 决定，待扫描确认采用哪一种题面。
+\prob{2.3.4（2002，华东师范大学）}
+求 $n$ 阶行列式，其首行为 $(x,4,\ldots,4)$、首列为 $(x,1,\ldots,1)^{\mathsf T}$，右下块对角为 $x$、其余元素为2。
+\sol 第2至第 $n$ 列各减第一列的2倍，右下块变成 $(x-2)I_{n-1}$，首行对应项为 $-2(x-2)$。由 Schur 补，
+\[
+ D_n=(x-2)^{n-1}(x+2(n-1)).
+\]
+该多项式恒等式也涵盖 $x=2$，一阶情形为 $x$。
+\prob{2.3.5（2004，南开大学）}
+设 $A^{\mathsf T}=-A$ 且 $\det A=1$，求 $\det(A+bJ_n)$。
+\sol $A^{-1}$ 亦为反对称矩阵，故在数域上 $\mathbf1^{\mathsf T}A^{-1}\mathbf1=0$。由秩一更新公式，
+\[
+ \det(A+bJ_n)=1+b\mathbf1^{\mathsf T}A^{-1}\mathbf1=1.
+\]
+原答案最后误写成0；取 $b=0$ 即可发现矛盾。另由 $\det A=(-1)^n\det A$ 知题设要求 $n$ 为偶数。
+
+\section{有关行列式的证明题}
+\ex{2.4.1}
+若 $A$ 可逆，$\alpha,\beta$ 为 $n$ 维列向量，证明
+\[
+ \det(A+\alpha\beta^{\mathsf T})
+ =\det A(1+\beta^{\mathsf T}A^{-1}\alpha).
+\]
+\pf 对 $\begin{pmatrix}A&\alpha\\-\beta^{\mathsf T}&1\end{pmatrix}$ 分别以左上、右下块作 Schur 补，即得两边相等。
+\ex{2.4.2}
+若 $A$ 可逆，$B_1$ 为 $n\times2$ 矩阵、$B_2$ 为 $2\times n$ 矩阵，证明
+\[
+ \det(A+B_1B_2)=\det A\det(I_2+B_2A^{-1}B_1).
+\]
+\pf 对 $\begin{pmatrix}A&B_1\\-B_2&I_2\end{pmatrix}$ 作两种 Schur 补。证明亦适用于任意共同的内维数 $k$。
+\ex{2.4.3}
+对任意方阵 $A$，证明
+\[
+ \det(A+\alpha\beta^{\mathsf T})=\det A+\beta^{\mathsf T}A^*\alpha.
+\]
+\pf 可逆时由例2.4.1得证。奇异时使用 $A+tI$，两边关于 $t$ 为多项式，在无限多个 $t$ 上相等，故在 $t=0$ 相等。另一证明是按列多线性展开：若取至少两列更新向量，列成比例而行列式为零；仅取一列时，按该列展开，所得和为 $\beta^{\mathsf T}A^*\alpha$。
+\ex{2.4.4（换元公式）}
+证明
+\[
+ \det(A+xJ_n)=\det A+x\sum_{i,j=1}^n A_{ij}.
+\]
+\pf 在例2.4.3取 $\alpha=x\mathbf1,\beta=\mathbf1$。
+\subsection{练习与解析}
+\prob{2.4.1}
+若同阶方阵 $A,B$ 仅第 $j$ 列不同，证明
+$2^{1-n}\det(A+B)=\det A+\det B$。
+\pf 从其余 $n-1$ 列提出2，再按第 $j$ 列线性拆分。原答案结尾丢失了 $\det(A+B)$。
+\prob{2.4.2（1998，武汉大学）}
+设 $n\ge2$，$f_1,\ldots,f_n$ 的次数不超过 $n-2$，证明任意节点 $a_i$ 下 $\det(f_j(a_i))=0$，并说明次数条件不能放宽至 $n-1$。
+\pf 求值矩阵为 $n\times(n-1)$ 的幂矩阵与 $(n-1)\times n$ 的系数矩阵之积，故秩至多 $n-1$。取 $f_j(x)=x^{j-1}$ 及两两不同的节点，则行列式为非零 Vandermonde 行列式。原答案示例 $n=3$、节点 $-1,0,1$、多项式 $1,x+1,x^2+1$ 的行列式为2而非1。
+\prob{2.4.3（中山大学）}
+设 $x$ 为 $n\times1$ 列向量、$y$ 为 $1\times n$ 行向量，$a\in\mathbb R$。证明 $\det(I_n-axy)=1-ayx$。
+\pf 用命题2.3，取其矩形块为 $ax$ 与 $y$，即可降为一阶行列式。
+\prob{2.4.4（北京航空航天大学）}
+设 $n\ge2$，三对角矩阵 $A$ 的主对角元为2，下副对角元为 $1/2$，上副对角元除首项为 $x$ 外均为 $1/2$。证明 $x<4$ 时 $A$ 非奇异。
+\pf 记全体上、下副对角元均为 $1/2$ 的 $k$ 阶三对角行列式为 $d_k$，则
+\[
+ d_0=1,\quad d_1=2,\quad d_k=2d_{k-1}-\tfrac14d_{k-2}.
+\]
+由归纳 $d_k>d_{k-1}>0$（$k\ge1$）：若已成立，则 $d_k>\tfrac74 d_{k-1}>d_{k-1}$。沿 $A$ 首行展开，
+\[
+ \det A=2d_{n-1}-\tfrac x2d_{n-2}>
+ 2(d_{n-1}-d_{n-2})>0.
+\]
+$n=1$ 时原矩阵直接为 $(2)$。不依赖原答案中冗长的根式估计。
+\prob{2.4.5}
+证明给方阵所有元素加同一数后，全部代数余子式之和不变。
+\pf 记 $S(A)=\sum_{i,j}A_{ij}$，由换元公式
+\[
+ \det(A+(x+t)J)=\det A+(x+t)S(A)
+ =\det(A+xJ)+tS(A+xJ).
+\]
+比较 $t$ 的系数即得 $S(A+xJ)=S(A)$。
+\prob{2.4.6（2006，南开大学）}
+（1）求四阶矩阵 $A=2I_4-J_4$ 的全部代数余子式之和。
+（2）证明下列整数行列式可被8整除：
+\[
+ D=\begin{vmatrix}127&91&35&69\\77&133&251&17\\
+ 51&43&25&99\\13&155&87&71\end{vmatrix}.
+\]
+\sol （1）由上题，$S(A)=S(2I_4)=4\cdot2^3=32$。
+（2）所有元素均为奇数，将第2至第4列分别减第1列，后三列元素全为偶数，逐列提出2即得 $D=8D'$，其中 $D'$ 是整数行列式。原答案错误地将 $D'$ 再写成 $D$，已区分。
+
+\section{一个行列式的计算与推广}
+\subsection{特殊行列式的七种求法}
+原书以2003年研究生入学考试数学三第9题中的行列式为背景。令
+\[
+ M=bI_n+\mathbf1a^{\mathsf T},\qquad
+ a=(a_1,\ldots,a_n)^{\mathsf T},\quad D_n=\det M.
+\]
+结论为
+\[
+ D_n=b^{n-1}\left(b+\sum_{i=1}^n a_i\right)
+ \qquad(n\ge1).
+\]
+其中 $n=1$ 时按 $D_1=b+a_1$ 理解。
+\paragraph{方法1：列相加与提出公因子}
+其余列加至第一列，得到常列 $(b+\sum_i a_i)\mathbf1$；按多线性提出这一因子，所得新矩阵第一列为 $\mathbf1$。第 $j$ 列再减第一列的 $a_j$ 倍（$j\ge2$），沿首行展开即得结果。这一步是多线性恒等式，不需要假设行和非零。
+\paragraph{方法2：先作行差}
+第2至第 $n$ 行减第一行，再将其他列加到第一列，得到上三角矩阵，其对角元依次为 $b+\sum_i a_i,b,\ldots,b$。
+\paragraph{方法3：加边}
+考虑
+\[
+ \begin{pmatrix}1&0\\\mathbf1&M\end{pmatrix}
+ \longrightarrow
+ \begin{pmatrix}1&-a^{\mathsf T}\\\mathbf1&bI_n\end{pmatrix}.
+\]
+右侧是从第 $j+1$ 列减第一列的 $a_j$ 倍所得。当 $b\ne0$，对右下块作 Schur 补得 $b^n(1+b^{-1}\sum_i a_i)$。$b=0$ 时原矩阵秩至多1，$n\ge2$ 的行列式为零。
+\paragraph{方法4：拆分递推}
+将末列拆为 $a_n\mathbf1+b e_n$。第一项经其他列消去常列部分后为 $a_nb^{n-1}$，第二项沿末列展开为 $bD_{n-1}$，故 $D_n=bD_{n-1}+a_nb^{n-1}$。反复代入 $D_1=a_1+b$ 即得闭式。
+\paragraph{方法5：数学归纳}
+对上述递推式用归纳法，直接验证闭式满足初值及递推。
+\paragraph{方法6：矩阵行列式公式}
+当 $b\ne0$，用命题2.3将 $\det(I_n+b^{-1}\mathbf1a^{\mathsf T})$ 降为一阶；在 $b=0$ 处由多项式恒等性延拓。亦可直接应用例2.4.3。
+\paragraph{方法7：特征值}
+矩阵 $T=\mathbf1a^{\mathsf T}$ 的像包含于 $\operatorname{span}\{\mathbf1\}$，且 $T\mathbf1=(\sum_i a_i)\mathbf1$。取以 $\mathbf1$ 为首向量的基，$T$ 的矩阵为上三角，对角元为 $\sum_i a_i,0,\ldots,0$。因此 $M$ 的特征值（按代数重数）为 $b+\sum_i a_i$ 及 $n-1$ 个 $b$，其乘积即为 $D_n$。此论证并不要求 $\sum_i a_i\ne0$，也不假设 $T$ 可对角化。
+\subsection{一般对角元的推广}
+设 $B_n$ 的对角元为 $\lambda_i$，第 $j$ 列其他元素为 $a_j$。令 $d_i=\lambda_i-a_i$，则
+\[
+ B_n=\operatorname{diag}(d_1,\ldots,d_n)+\mathbf1a^{\mathsf T}.
+\]
+对末列拆分得递推
+\[
+ \det B_n=d_n\det B_{n-1}+a_n\prod_{i<n}d_i,
+ \qquad \det B_1=\lambda_1.
+\]
+归纳或使用秩一更新公式，得到无分母的通式
+\[
+ \boxed{\det B_n=\prod_{i=1}^n d_i+
+ \sum_{i=1}^n a_i\prod_{j\ne i}d_j.}
+\]
+所有 $d_i$ 均允许为零。当 $d_i=b$ 时即退化为前述特殊行列式。原 MD 在递推过程中将两个未降阶的行列式误标为 $(n-1)\times(n-1)$ 阶，已恢复正确的维数。
 
 \end{document}
