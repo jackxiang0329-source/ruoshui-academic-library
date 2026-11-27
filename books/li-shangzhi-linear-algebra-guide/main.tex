@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 % 三份来源按页段1--200、201--400、401--462顺序合并。
-% 第5批推进中：第一份MD全部8066行及第二份MD第1--5850行已整理；第7章完成，接续第8章。
+% 第5批推进中：第一份MD全部8066行及第二份MD第1--6660行已整理；接续8.3节。
 % 原书1.2.4题号未见于MD，待核扫描，不补造题目。实际ElegantBook编译待验收。
 \chapter*{整理说明}
 本稿依据三段 MD 整理，保留原书的知识导航、例题、核心解题思路与专题拓展。冗长重复推导以等价的严格证明替代；题面或答案有冲突时明确注明校订依据。目录由 LaTeX 自动生成。数域 $F$ 指复数域的子域；向量坐标在矩阵运算时默认列排列，书写为有序数组时按语境解释。
@@ -2260,5 +2260,88 @@ $B=\begin{pmatrix}2&2&-1&-1\\0&2&0&-1\\1&1&2&2\\0&1&0&2\end{pmatrix}$
 设 $A$ 为可逆 $n$ 阶矩阵，且其最小多项式 $d_A$ 等于特征多项式，求 $d_{A^{-1}}$。
 \sol 更一般地，设 $\deg d_A=m$，常数项非零，定义
 $q(t)=d_A(0)^{-1}t^md_A(t^{-1})$。则 $q$ 首一且 $q(A^{-1})=0$。若存在更低次非零零化多项式 $f$，利用 $A^{-1}$ 可逆可除去 $f$ 的零根因子，再作反序变换得到次数低于 $m$ 的 $A$ 的零化多项式，矛盾。故 $d_{A^{-1}}=q$，题设下 $m=n$。
+
+
+\chapter{二次型}
+\section*{引入例}
+\ex{第8章引入}
+求下列函数的最值：$f_\pm(x,y,z)=x^2+5y^2+5z^2+4xy-2xz+c yz$，其中 $c$ 分别为4与 $-2$。
+\sol 当 $c=4$ 时，配方得 $(x+2y-z)^2+(y+4z)^2-12z^2$，三个新变量可独立取值，故值域为 $\mathbb R$，无最大、最小值。当 $c=-2$ 时，配方得 $(x+2y-z)^2+(y+z)^2+3z^2$，最小值0仅在原点取得，无最大值。二次型可唯一写成 $X^{\mathsf T}SX$，其中 $S$ 对称；非对称系数矩阵的斜对称部分不影响二次型。原 MD 第一问的非对称矩阵 $(2,3)$ 元应为4而非1。
+\section{用配方法化二次型为标准形}
+二次型 $Q=\sum_i s_{ii}x_i^2+2\sum_{i<j}s_{ij}x_ix_j$ 对应对称矩阵 $S=(s_{ij})$。若某平方项系数非零，将该变量与其交叉项配成平方；若所有平方项系数为零而存在非零交叉项，先以 $x_i=u+v,x_j=u-v$ 产生平方项。反复执行，得到可逆线性代换下的对角二次型。该论证适用于特征不为2的域。
+\ex{8.1.1}
+用可逆实线性代换将下列六个二次型化为标准形。
+\sol （1）$x_1^2+x_2^2-2x_3^2+2x_1x_2-4x_2x_3$
+$=(x_1+x_2)^2+2x_2^2-2(x_3+x_2)^2$。
+取三个括号内的线性形式为新变量，得 $\operatorname{diag}(1,2,-2)$。
+\par （2）$-4x_1x_2+2x_1x_3+2x_2x_3$。令 $s=x_1+x_2,d=x_1-x_2,z=x_3$，则 $Q=d^2-(s-z)^2+z^2$，取 $(d,s-z,z)$ 为新坐标，得 $\operatorname{diag}(1,-1,1)$。
+\par （3）$x_1^2+5x_2^2-4x_3^2+2x_1x_3-4x_2x_3$
+$=(x_1+x_3)^2+5(x_2-2x_3/5)^2-\frac{29}{5}x_3^2$，对应可逆代换。
+\par （4）$x_1x_2+x_2x_3+x_3x_4+x_4x_1=(x_1+x_3)(x_2+x_4)$。令 $u=(x_1+x_3+x_2+x_4)/2$、$v=(x_1+x_3-x_2-x_4)/2$，另取 $x_3,x_4$，组成可逆代换，得 $u^2-v^2$。
+\par （5）$Q=\sum_{i<j}x_ix_j=\frac12[(\sum_i x_i)^2-\sum_i x_i^2]$。取第一行是 $(1,\ldots,1)/\sqrt n$ 的实正交矩阵 $U$，令 $Y=UX$，则
+$Q=\frac{n-1}{2}y_1^2-\frac12\sum_{i=2}^n y_i^2$。$n=1$ 时为零型。
+\par （6）$Q=\sum_{i=1}^{n-1}x_ix_{i+1}$。先以 $s=x_1+x_3$（$n=2$ 时 $s=x_1$），$v=x_2$，将首两项合成 $sv$，余项为从 $x_3$ 开始的同类二次型；再令 $u=(s+v)/2,w=(s-v)/2$ 得 $u^2-w^2$。重复处理，得到 $\lfloor n/2\rfloor$ 对正负平方，奇数阶剩一个零变量。各步可逆，故规范形为 $\operatorname{diag}(I_{\lfloor n/2\rfloor},-I_{\lfloor n/2\rfloor},0_{n\bmod2})$。
+\ex{8.1.2}
+设 $A,B,C$ 为三角形内角，证明任意实数 $x,y,z$ 满足
+\[
+ x^2+y^2+z^2\ge2xy\cos A+2xz\cos B+2yz\cos C.
+\]
+\pf 两边之差为
+\[
+ (x-y\cos A-z\cos B)^2+(y\sin A-z\sin B)^2\ge0.
+\]
+使用 $\cos C=-\cos(A+B)$ 展开验证。原 MD 最后两式误将第二平方中的减号写为加号。等号当且仅当 $y\sin A=z\sin B$ 且 $x=y\cos A+z\cos B$，即 $(x,y,z)=t(\sin C,\sin B,\sin A)$（$t\in\mathbb R$）。
+\ex{8.1.3}
+设 $n\ge2$，实数 $x_i$ 满足 $\sum_{i=1}^n x_i^2+\sum_{i=1}^{n-1}x_ix_{i+1}=1$，求固定 $k$ 的 $|x_k|$ 最大值。
+\sol 左端二次型的矩阵 $S$ 为对角元1、相邻副对角元 $1/2$ 的三对角矩阵。由逐次配方，主元满足 $a_1=1,a_{j+1}=1-1/(4a_j)$，归纳得 $a_j=(j+1)/(2j)>0$，故正定。固定 $x_k$ 后从两端向 $k$ 配方，余下的 $x_k^2$ 系数为
+\[
+ c_k=1-\frac{k-1}{2k}-\frac{n-k}{2(n-k+1)}
+ =\frac{n+1}{2k(n-k+1)}.
+\]
+端点缺失的项取0。每一步被配出的平方都可通过依次反解取零，故在约束下
+\[
+ \max |x_k|=\sqrt{\frac{2k(n-k+1)}{n+1}}.
+\]
+亦可用 $S$ 内积的 Cauchy--Schwarz 不等式得 $|x_k|\le\sqrt{(S^{-1})_{kk}}$，其中相等时 $X$ 与 $S^{-1}e_k$ 成比例。由三对角行列式递推 $\det S_j=(j+1)/2^j$，余子式公式给出同一结果。
+\section*{借题发挥8.1：分式线性递推}
+递推 $a_{j+1}=(4a_j-1)/(4a_j)$ 可令 $a_j=p_j/q_j$，取
+$(p_{j+1},q_{j+1})^{\mathsf T}=M(p_j,q_j)^{\mathsf T}$，其中 $M=\begin{pmatrix}4&-1\\4&0\end{pmatrix}$，初始向量为 $(1,1)^{\mathsf T}$。因 $(M-2I)^2=0$，
+\[
+ M^{j-1}=2^{j-1}\left[I+\frac{j-1}{2}(M-2I)\right].
+\]
+故 $p_j=2^{j-2}(j+1),q_j=2^{j-2}(2j)$，即 $a_j=(j+1)/(2j)$。一般 $u_{j+1}=(au_j+b)/(cu_j+d)$ 可由矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的幂计算，只要相关分母非零；若矩阵可逆，则可扩展至射影直线（包含无穷远点）。乘以非零常数不改变射影作用。
+
+\section{对称方阵的相合}
+可逆代换 $X=PY$ 将二次型矩阵 $S$ 变为 $P^{\mathsf T}SP$，称矩阵相合。区别于相似 $P^{-1}SP$，相合保持秩与实惯性指数，但通常不保持特征值。配方在矩阵上对应同步初等行列变换：先右乘初等矩阵 $E$，再左乘 $E^{\mathsf T}$。记录所有右乘矩阵的乘积即为 $P$。若主元 $s_{11}=0$ 而其他对角元非零，先交换对应行列；若对角全零而 $s_{ij}\ne0$，以 $e_i+e_j$ 作新基向量，产生非零主元 $2s_{ij}$。
+\ex{8.2.1}
+求下列实对称矩阵的相合标准形及代换。
+\sol （1）$S=\begin{pmatrix}2&4&-2\\4&5&-1\\-2&-1&0\end{pmatrix}$，
+取 $P=\begin{pmatrix}1&-2&-1\\0&1&1\\0&0&1\end{pmatrix}$，得 $P^{\mathsf T}SP=\operatorname{diag}(2,-3,1)$。
+（2）$S=\begin{pmatrix}1&2&3\\2&3&4\\3&4&6\end{pmatrix}$，
+取 $P=\begin{pmatrix}1&-2&1\\0&1&-2\\0&0&1\end{pmatrix}$，得 $\operatorname{diag}(1,-1,1)$。
+（3）$S=\begin{pmatrix}0&I_n\\I_n&I_n\end{pmatrix}$。原 MD 答案中计算时把右下块 $I_n$ 改为0。按题面，令 $X=(u,v)^{\mathsf T}$，$Q=2u^{\mathsf T}v+v^{\mathsf T}v=\|u+v\|^2-\|u\|^2$，取
+$P=\begin{pmatrix}0&I_n\\I_n&-I_n\end{pmatrix}$，得 $\operatorname{diag}(I_n,-I_n)$。若右下块实际为0，亦可取 $P=\begin{pmatrix}I&-I\\I/2&I/2\end{pmatrix}$，但二者的代换不得混用。
+（4）反序单位矩阵 $S$：每对 $e_i,e_{n+1-i}$ 上的限制为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，取 $(e_i+e_{n+1-i})/\sqrt2,(e_i-e_{n+1-i})/\sqrt2$，中间向量（奇数阶）保持不变，得 $\operatorname{diag}(I_{\lceil n/2\rceil},-I_{\lfloor n/2\rfloor})$。
+（5）对角全为2、相邻副对角全为1的三对角矩阵。逐次配方主元 $a_1=2,a_{j+1}=2-1/a_j$，故 $a_j=(j+1)/j$。取上三角 $P$，$p_{ij}=(-1)^{j-i}i/j$（$i\le j$），其余为0，即
+$P^{\mathsf T}SP=\operatorname{diag}(2,3/2,\ldots,(n+1)/n)$。这是正定矩阵。
+\ex{8.2.2}
+利用矩阵相合求例8.1.1六个二次型的标准形。
+\sol 若例8.1.1的线性代换写作 $Y=TX$，则 $P=T^{-1}$，故 $P^{\mathsf T}SP$ 为其配方所得的对角矩阵。这正是同步初等行列变换的矩阵表达。前四问依次为 $\operatorname{diag}(1,2,-2),\operatorname{diag}(1,-1,1),\operatorname{diag}(1,5,-29/5),\operatorname{diag}(1,-1,0,0)$。第五问 $S=(\mathbf1\mathbf1^{\mathsf T}-I)/2$，沿 $\mathbf1$ 与其正交补分别取基，得到对角元 $(n-1)/2,-1/2,\ldots,-1/2$。第六问的矩阵可先用同步变换消去首对变量与第三变量的耦合，得到 $\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}$ 与剩余同类矩阵的直和；归纳并将每个二阶块化为 $\operatorname{diag}(1,-1)$，得到例8.1.1的规范形。
+\ex{8.2.3}
+证明相合是等价关系。
+\pf 自反性取 $P=I$；若 $B=P^{\mathsf T}AP$，则 $A=(P^{-1})^{\mathsf T}BP^{-1}$；若另有 $C=Q^{\mathsf T}BQ$，则 $C=(PQ)^{\mathsf T}A(PQ)$。三性质成立。
+\ex{8.2.4}
+证明任意可逆复对称矩阵相合于单位矩阵。
+\pf 配方化为对角矩阵 $\operatorname{diag}(d_1,\ldots,d_n)$，由可逆性每个 $d_i\ne0$。复数域上取 $\gamma_i$ 使 $\gamma_i^2d_i=1$，再作对角代换即可。一般秩 $r$ 时标准形为 $\operatorname{diag}(I_r,0)$。
+\ex{8.2.5}
+证明秩 $r$ 的对称矩阵可写成 $r$ 个秩一对称矩阵之和。
+\pf 对称矩阵 $S$ 相合于 $D=\operatorname{diag}(d_1,\ldots,d_r,0)$（$d_i\ne0$），设 $S=PDP^{\mathsf T}$，记 $P$ 的列为 $p_i$，则 $S=\sum_{i=1}^r d_ip_ip_i^{\mathsf T}$，每项对称且秩一。$r=0$ 时为空和。
+\ex{8.2.6}
+若实对称矩阵 $A$ 的行列式为负，证明存在 $X\ne0$ 使 $X^{\mathsf T}AX<0$。
+\pf 相合化为非零对角元组成的对角矩阵 $D$，$\det D=(\det P)^2\det A<0$，故至少一个对角元为负。取 $X=Pe_i$ 即得。
+\ex{8.2.7}
+求整系数二阶矩阵 $P$ 使 $P^{\mathsf T}(2I)P=10I$。
+\sol 等价于 $P^{\mathsf T}P=5I$。第一列 $(a,b)^{\mathsf T}$ 必满足 $a^2+b^2=5$，故 $(a,b)$ 是 $(\pm1,\pm2)$ 或 $(\pm2,\pm1)$，各符号独立；第二列与第一列正交且同长，必为 $\varepsilon(-b,a)^{\mathsf T}$，$\varepsilon=\pm1$。全部16个解为
+$P=\begin{pmatrix}a&-\varepsilon b\\b&\varepsilon a\end{pmatrix}$。
 
 \end{document}
