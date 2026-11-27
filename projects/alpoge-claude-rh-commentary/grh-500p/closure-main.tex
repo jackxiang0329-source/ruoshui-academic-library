@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.297（Ribet与Fitting长度精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.298（Tate三角与共同扭曲精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -1923,114 +1923,57 @@ $(1+b^{-6})b^{-6k|A|}$。
 上述块不等式仅登记源的真实前件与结论，
 不以此登记替代证明。
 
-\subsection{IV：Tate 扭曲的三角条件及奇部注入}
-核读 \texttt{TateTwistSteps.lean} 的
-\texttt{hasTriangleCost\_tateTwist} 与
-\texttt{Corepresentable.lean} 的
-\texttt{IsPrimeTriangle}。
-写 $\chi=\mathrm{cycInv}^e$，$B=O/\ell^\nu O$，
-$\mathcal Z$ 为允许在 $\ell$ 及辅助处分歧的
-连续一维 Tate cocycle 子模。
-记 $\sigma:g\mapsto g^c$ 为复共轭诱导的群自同构，
-$\chi\circ\sigma=\chi$，$\sigma^2=1$。
-对 cocycle $z$，$z^\sigma(g)=z(\sigma g)$
-仍为 cocycle。设 $L=\mathrm{shaLocalSet}$，
-$\mathcal Z_0$ 为 $\mathcal Z$ 中零于 $L$ 的子模。
-因 $L$ 及允许分歧集共轭稳定，
-$z+z^\sigma$ 连续、共轭偶且零于 $L$，
-所以在 $e\ne0$ 时属于源的 \texttt{evenClasses}。
-
-写 $\widehat\tau_{j,+}=\tau_j$、
-$\widehat\tau_{j,-}=\sigma(\tau_j)^{-1}$，
-$\widehat\phi$ 同样定义。
-新素数前件给 $\chi(\widehat\tau)=1$，
-$\chi(\widehat\phi)=1$ 在 $B$ 中成立。
+\subsection{IV：Tate 扭曲的三角条件及奇部注入}\label{core:tate-triangle}
+核对 \texttt{TateTwistSteps.hasTriangleCost\_tateTwist}。
+$\chi=\mathrm{cycInv}^e$、$B=O/\ell^\nu O$，
+$\mathcal Z$ 为允许在 $\ell$ 及共轭辅助处分歧的 Tate cocycle 子模；
+$\sigma$ 为复共轭自同构，$\chi\circ\sigma=\chi$、$\sigma^2=1$。
+$L=\mathrm{shaLocalSet}$，$\mathcal Z_0$ 为零于 $L$ 的子模。
+$L$ 与分歧集共轭稳定，故 $z+z^\sigma$ 在 $e>0$ 时属于相应偶类。
+令 $\widehat\tau_{j,+}=\tau_j$、$\widehat\tau_{j,-}=\sigma(\tau_j)^{-1}$，
+$\widehat\phi$ 同样定义。新处条件给这些元素的 $\chi=1$（在 $B$ 中），
 由 $z(g^{-1})=-\chi(g)^{-1}z(g)$，
-\[
- (z+z^\sigma)(\tau_j)
- =z(\widehat\tau_{j,+})-z(\widehat\tau_{j,-}),
-\]
-$\phi$ 也有同一等式。
-对 $\operatorname{ty}(j)=e$ 的指标 $j$，
-$e>0$。若此前各 $\widehat\tau$ 对及同字符
-$\widehat\phi$ 对相等，则偶类在对应早期指标
-为零。用三角数据的 \texttt{step} 前件得
-$\ell^h(z(\widehat\tau_{j,+})
--z(\widehat\tau_{j,-}))=0$。
-这就是 \texttt{HasTriangleCost} 第一条，
-没有对 $2$ 作除法，也覆盖 $\ell=2$。
+$(z+z^\sigma)(\tau_j)=z(\widehat\tau_{j,+})-z(\widehat\tau_{j,-})$，
+$\phi$ 同理。对 $\operatorname{ty}(j)=e>0$，
+此前 $\widehat\tau$ 对及同字符 $\widehat\phi$ 对相等，
+即偶类早期值为零；调用三角 step 得
+$\ell^h(z(\widehat\tau_{j,+})-z(\widehat\tau_{j,-}))=0$。
+不除以2，覆盖 $\ell=2$。
 
-第二条的第一项：若 $\mathcal C$ 为满足 crystalline
-关系的子模，源局部引理
+若 $\mathcal C$ 为 crystalline 关系子模，源
 \texttt{crysCocycles.apply\_eq\_zero\_of\_cyclotomicGp}
-保证其在选定的 $\ell$ 上方局部 $L$ 条件为零。
-对任意 $x,g$，cocycle 关系给
-\[
- z(xgx^{-1})=\chi(x)z(g)+(1-\chi(g))z(x).
-\]
-当 $g\in L$ 时 $\chi(g)=1$（$e=0$ 本来平凡），
-故零值经共轭传递至该素数上的所有分解群。
-于是 $\mathcal Z\cap\mathcal C\subset\mathcal Z_0$，
-\[
- \operatorname{length}(\mathcal Z/\mathcal Z_0)
- \le\operatorname{relLength}(\mathcal Z,\mathcal C).
-\]
-实际 crystalline 局部消失是待验证的深层前件。
-
-第二条的第二项：取 $\mathcal S\subset\mathcal Z_0$
-且全部 $\widehat\tau$ 值为零、在 $I$ 中的
-$\widehat\phi$ 对相等。源
-\texttt{mem\_selmerModule\_of\_tame\_eq\_zero}
-使 $\mathcal S$ 无辅助处分歧（Tate 特征在
-这些惯性群平凡，wild pro-$p$ 部对
-$\ell$ 主部无贡献，tame $\ell$ 部由所选
-生成元检测；实际连续性条件由源保证）。
-若 $e=0$，这就是 \texttt{shaOdd} 的定义，
-直接有 $\operatorname{length}(\mathcal S/
-\mathcal S[\ell^h])\le\operatorname{length}(\mathrm{shaOdd})$。
+给选定局部 $L$ 的消失；由
+$z(xgx^{-1})=\chi(x)z(g)+(1-\chi(g))z(x)$
+及 $g\in L$ 时 $\chi(g)=1$，零值传至共轭分解群。
+故 $\mathcal Z\cap\mathcal C\subset\mathcal Z_0$，
+$\operatorname{length}(\mathcal Z/\mathcal Z_0)
+\le\operatorname{relLength}(\mathcal Z,\mathcal C)$。
+该实际晶体局部消失仍是前件。
+若 $\mathcal S\subset\mathcal Z_0$ 在全部 $\widehat\tau$ 为零且
+$I$ 中 $\widehat\phi$ 对相等，源
+\texttt{mem\_selmerModule\_of\_tame\_eq\_zero} 给无辅助处分歧：
+$\ell$ 外惯性上的 Tate 特征平凡，wild pro-$p$ 部无 $\ell$ 主部像，
+tame $\ell$ 部由选定生成元检测。$e=0$ 时由 shaOdd 定义直接得长度界。
 
 \begin{lemma}[不除以2的奇部长度界]\label{core:compact-odd}
-在 $e>0$ 情形，设源的 \texttt{coboundary}
-前件成立：记 $d(g)=\chi(g)-1$，$a$ 为共同
-分离元素，$4d(a)^2\mid\ell^h$，且无辅助处分歧、
-零于 $L$ 的偶类 $u$ 若在同字符的 $\phi_j$ 为零，
-则 $2d(a)u(g)=2d(g)u(a)$。
-另假设 $\mathcal Z$ 中的 coboundary
-$z(g)=d(g)m$ 均被 $d(a)$ 杀掉。
-则
-\[
- \operatorname{length}(\mathcal S/\mathcal S[\ell^h])
- \le\operatorname{length}(\mathrm{shaOdd}) .
-\]
+$e>0$ 时，设 $d(g)=\chi(g)-1$、共同分离元素 $a$，
+$4d(a)^2\mid\ell^h$；无辅助处分歧、零于 $L$ 的偶类 $u$
+若在同字符 $\phi_j$ 为零，则 $2d(a)u(g)=2d(g)u(a)$。
+且 $\mathcal Z$ 中的 coboundary $z(g)=d(g)m$ 均被 $d(a)$ 杀。
+则 $\operatorname{length}(\mathcal S/\mathcal S[\ell^h])
+\le\operatorname{length}(\mathrm{shaOdd})$。
 \end{lemma}
 \begin{proof}
-线性映射 $T:z\mapsto z^\sigma-z$ 的像为奇类，
-且零于 $L$、无辅助处分歧，故在 \texttt{shaOdd} 中。
-若 $z\in\ker T$，则 $z^\sigma=z$，令
-$u=z+z^\sigma=2z$。
-同字符的 $\widehat\phi$ 对相等给 $u(\phi_j)=0$。
-coboundary 前件给
-$4d(a)z(g)=4d(g)z(a)$。
-于是 $4d(a)z$ 是仍属于 $\mathcal Z$ 的
-coboundary，被 $d(a)$ 杀掉。
-从 $4d(a)^2z=0$ 及 $4d(a)^2\mid\ell^h$
-得 $\ker T\subset\mathcal S[\ell^h]$。
-所以 $\mathcal S/\mathcal S[\ell^h]$
-是 $\mathcal S/\ker T\simeq\operatorname{im}T$
-的商，长度不超过 \texttt{shaOdd}。
+$T:z\mapsto z^\sigma-z$ 的像为零于 $L$、无辅助处分歧的奇类。
+若 $z\in\ker T$，则 $u=2z$ 是偶类且在同字符 $\phi_j$ 为零。
+由前件 $4d(a)z(g)=4d(g)z(a)$，故 $4d(a)z$ 是 $\mathcal Z$
+中的 coboundary，被 $d(a)$ 杀，推出 $\ell^h z=0$。
+于是 $\mathcal S/\mathcal S[\ell^h]$ 是
+$\mathcal S/\ker T\simeq\operatorname{im}T$ 的商，得结论。
 \end{proof}
-合并两项，若局部 loss 与 \texttt{shaOdd} 长度之和
-至多 $b$，即有 \texttt{HasTriangleCost} 的第二条。
-这给 \texttt{hasTriangleCost\_tateTwist}
-的纸面重构，保留源的具体 prime triangle、
-coboundary 消去及 crystalline 输入。
-剩余 IV 的核心不再是抽象三角 Fitting 公式，
-而是 \texttt{exists\_isPrimeTriangle} 的实际
-Taylor--Wiles 辅助处构造、局部 crystalline
-缺陷、\texttt{exists\_length\_shaOdd\_le}
-的类群界、以及行 Selmer 长度的共同扭曲。
-不可将上述任何存在性前件作为已闭合的结论。
-
+合并两项，局部 loss 与 shaOdd 长度和不超过 $b$ 即给
+\texttt{HasTriangleCost}。三角数据的构造见第\ref{core:triangle-primes}节，
+实际 crystalline 输入与类群长度界仍待验收。
 
 \section{第九层：循环交错锥、整求值及统一长度预算（v0.265）}
 \subsection{II：循环交错锥的精确体积}
@@ -5612,281 +5555,110 @@ $Y_e$ 杀 $\mathrm{shaOdd}$。
 
 
 \section{第十八层：Taylor--Wiles 三角递归及实子域关系（v0.274）}
-\subsection{IV：原始关系的有限模计数}
-核对 \texttt{DiscreteUnits.lean} 的
-\texttt{exists\_primitive\_relation}。
-设 $R=\mathbb Z/\ell^r$，$r>0$，
-$Y$ 为有限阿贝尔群，$p:Y\to R^I$ 为加法映射，
-给定 $k$ 个坐标 $t_j\in I$（允许重复）。
-若
-\[
- |Y[\ell]|\ell^{k+1}\le\ell^{|I|},
-\]
-则存在 $n\in R^I$，满足
-$n\cdot p(Y)=0$、$n_{t_j}=0$ 且至少一坐标是单位。
-\begin{proof}
-定义 $F:R^I\to\operatorname{Hom}(Y,R)\oplus R^k$，
-$F(n)=(x\mapsto n\cdot p(x),(n_{t_j})_j)$。
-令 $C=\operatorname{im}F$、$K=\ker F$。
-若所求不存在，则 $K\subseteq\ell R^I$，
-从而
-$C/\ell C\simeq R^I/(\ell R^I+K)
- \simeq\mathbb F_\ell^I$。
-对有限阿贝尔 $\ell$ 群 $C$，乘 $\ell$ 的
-核与余核等基数，故 $|C[\ell]|=\ell^{|I|}$。
-另一方面 $C[\ell]$ 注入
-$\operatorname{Hom}(Y,\mathbb F_\ell)\oplus
-\mathbb F_\ell^k$，其基数至多
-$|Y/\ell Y|\ell^k=|Y[\ell]|\ell^k$。
-结合假设给 $\ell^{|I|}\le\ell^{|I|-1}$，
-矛盾。
-\end{proof}
-这一证明直接在有限模上计数，无需假设 $Y$
-自由或 $p$ 的像饱和。源关系构造只需此结论；
-不得将模 $\ell$ 的非零向量任意提升为模
-$\ell^r$ 的精确零关系。
+\subsection{IV：有限模原始关系与整数格子消去}
+源 \texttt{DiscreteUnits.exists\_primitive\_relation}：
+$R=\mathbb Z/\ell^r$、$r>0$，有限阿贝尔群 $Y$，
+$p:Y\to R^I$ 加法映射，给定 $k$ 个坐标 $t_j$（可重复）。
+若 $|Y[\ell]|\ell^{k+1}\le\ell^{|I|}$，
+则存在 $n$ 满足 $n\cdot p(Y)=0$、$n_{t_j}=0$ 且有单位坐标。
+证明：令 $F(n)=(n\cdot p(\cdot),(n_{t_j})_j)$，
+$K=\ker F,C=\operatorname{im}F$。
+反设 $K\subset\ell R^I$，则 $C/\ell C\simeq\mathbb F_\ell^I$，
+而有限 $\ell$ 群的 $|C[\ell]|=|C/\ell C|$，
+又 $C[\ell]$ 注入 $\operatorname{Hom}(Y,\mathbb F_\ell)\oplus\mathbb F_\ell^k$，
+基数至多 $|Y[\ell]|\ell^k$，矛盾。不假设 $Y$ 自由或像饱和。
 
-\subsection{IV：实际三角选择的整数格子消去}
-核对 \texttt{TrianglePrimes.lean} 的
-\texttt{exists\_isPrimeTriangle}。
-固定 $\nu>0$，$m=\ell^\nu$，
-$R=\mathbb Z/m$，$G=G_E$，
-$K=\ker(\mathrm{cyc}_m)$，$c$ 为复共轭作用。
-这里 $E$ 为源 \texttt{UnramCMField}，
-特别消费其稳定不分歧条件，不任意推广到
-全部 CM 域。令 $b=\mathrm{cyc}_\ell(\gamma)$。
-源假定 $b^j-1\mid\ell^h$ 对 $0<j<t$，
+\subsection{IV：共同 Taylor--Wiles 三角处的构造}\label{core:triangle-primes}
+核对 \texttt{TrianglePrimes.exists\_isPrimeTriangle}。
+$E$ 为源 \texttt{UnramCMField}，嵌入 $\Omega$ 的像包含在
+$\mathrm{cycloField}(N)$（$N>0$），且 $\mathrm{numInfPlaces}(E)\ge4$。
+令 $b=\mathrm{cyc}_\ell(\gamma)$，假设 $b^j-1\mid\ell^h$（$0<j<t$），
 $N+t<y$，$\ell\le y^2$ 或 $h=0$。
-由前轮小素数检测集（对任意 $\ell$ 存在，
-只有小素数需要点数界）取有限 $p$，
-在 $\ell$ 外不分歧的 Tate cocycle 上联合检测。
-取字典序索引
-$J=\{1,\ldots,t-1\}\times p$，
-$\mathrm{ty}(j)$ 为第一坐标，
-并选 $p$ 的任意线性序。若 $J$ 空，
-后述递归为空；非空时必有 $t\ge2$。
+先取统一检测集 $p$（小素数时 $|p|\le y^{20}$），
+字典序 $J=\{1,\ldots,t-1\}\times p$、类型为首坐标，
+再对每个 $\nu>0$ 取 $m=\ell^\nu$、$R=\mathbb Z/m$、
+$G=G_E$、$K=\ker(\mathrm{cyc}_m)$。
+$J$ 空时递归为空，$J$ 与类型不依赖 $\nu$。
+源 \texttt{IsLaw} 的类型 $d$ 关系 $z$ 在 $K$ 上可加，
+$z(gug^{-1})=\mathrm{cyc}_m(g)^{d+1}z(u)$，$z(u^c)=-z(u)$。
+令 $H$ 为所有此类关系的整数评价向量（所有模 $m$ 提升），
+由 $K$ 上加性为整数子模。
 
-源 \texttt{IsLaw} 的 $z$ 在 $K$ 上为加法同态，
-且
-$z(gug^{-1})=\mathrm{cyc}_m(g)^{d+1}z(u)$，
-其中 $d=\mathrm{ty}$，并满足 $z(cuc^{-1})=-z(u)$。
-它定义于全 $G$，但只在 $K$ 上使用上述公式。
-令 $\mathcal L$ 为所有满足源 IsLaw 的关系
-（带类型、旧 Frobenius 集及例外处集）。
-设 $H$ 为整数向量 $v\in\mathbb Z^{\mathcal L}$
-满足存在 $u\in K$，使每坐标约化模 $m$
-等于相应 $z(u)$ 的集合。因 $K$ 上关系可加，
-$H$ 是整数子模；它包含每个评价向量的
-所有整数提升。不能只用模 $m$ 的向量空间，
-因为 $R$ 不是域。
-
-递归到 $j=(d,i)$，已有每个 $k<j$ 的
-关系 $z_k$、例外集 $T_k$、新处及 $\phi_k$。
-将 $H$ 投影到同类型旧关系坐标
-$I=\{k<j:\mathrm{ty}(k)=d\}$。
-所得 $H_I\subseteq\mathbb Z^I$ 为自由
-有限秩格子，秩不超过 $|I|$。
-选整数基 $v_a$，各取 $H$ 中提升，
-并取实现该提升的 $u_a\in K$。
-调用实际 \texttt{exists\_isLaw}：
-在这些 $\phi_k$（同类型）给定时，
-可选新关系 $z_j$、有限例外集 $T_j$，
-使 $z_j(u_a)=0$，且有 $w\in K$
-满足 $z_j(w)$ 为 $R$ 中单位。
-这是实子域 Greenberg--Wiles 关系计数的
-关键输入，后文单列；本节不假定它已证明。
-
-取 $w$ 的整数评价提升，其同类型坐标在
-$H_I$，故是 $\sum_a n_av_a$，$n_a\in\mathbb Z$。
-在 $K$ 上取 $w'=w\prod_a u_a^{-n_a}$。
-因关系在 $K$ 上加性，
-$z_k(w')=0$ 对所有同类型旧 $k$，
-而 $z_j(w')=z_j(w)$ 仍为单位。
-这一步避免在模 $\ell^\nu$ 中作不存在的除法。
+递归到 $j=(d,i)$，投影 $H$ 到同类型旧关系坐标 $I$，
+得自由有限秩格子 $H_I$。选整数基 $v_a$ 及其在 $H$ 的提升，
+取实现提升的 $u_a\in K$。
+调用实际 \texttt{exists\_isLaw}，在旧同类型 $\phi_k$ 给定时，
+取新 $z_j$、例外集 $T_j$，使 $z_j(u_a)=0$ 且存在 $w\in K$
+使 $z_j(w)$ 为单位（实子域关系计数是前件）。
+将 $w$ 的旧同类型评价写为 $\sum_a n_av_a$，
+则 $w'=w\prod_a u_a^{-n_a}$ 杀全部同类型旧关系，
+保留 $z_j(w')=z_j(w)$。无需在 $\mathbb Z/m$ 除法。
 
 \begin{lemma}[异类型权投影]\label{core:compact-triangle-filter}
-存在 $u\in K$，使所有旧关系 $z_k(u)=0$，
-且
-\[
- z_j(u)=z_j(w)\,\bar b^{t-1}
-                   \prod_{a\in\{0,\ldots,t-1\}\setminus\{d\}}
-                               (\bar b^d-\bar b^a).
-\]
-其中 $\bar b$ 为 $b$ 模 $m$ 的像。
+存在 $u\in K$ 杀所有旧关系，且
+$z_j(u)=z_j(w)\bar b^{t-1}\prod_{a\ne d,\,0\le a<t}(\bar b^d-\bar b^a)$，
+其中 $\bar b$ 为模 $m$ 像。
 \end{lemma}
 \begin{proof}
-对每个 $a\ne d$ 定义 $K$ 到 $K$ 的映射
-$D_a(v)=(\gamma v\gamma^{-1})v^{-B^{a+1}}$，
-$B\in\mathbb Z$ 为 $\bar b$ 的任意代表。
-它不必为群同态；对类型 $d'$ 的每个关系，
-$z(D_a(v))=(\bar b^{d'+1}-\bar b^{a+1})z(v)$，
-因为 $K$ 正常、关系在其中可加。
-依任意顺序把全部 $D_a$ 作用于 $w'$。
-旧同类型关系保持零，其他旧关系在自身类型
-对应的因子处变成零，新关系取得所列乘积。
+对 $a\ne d$ 依次作用
+$D_a(v)=(\gamma v\gamma^{-1})v^{-B^{a+1}}$ 于 $w'$，
+$B$ 为 $\bar b$ 的整数代表。对类型 $d'$ 的评价乘
+$\bar b^{d'+1}-\bar b^{a+1}$，故杀其余旧类型并得新乘积。
+这些映射不必为群同态。
 \end{proof}
-在 $\mathbb Z_\ell$ 中，对 $a\ne d$，
-$b^d-b^a$ 等于单位乘
-$\pm(b^{|d-a|}-1)$，故整除 $\ell^h$。
-所有差的乘积整除 $\ell^{(t-1)h}$。
-又源 \texttt{four\_dvd\_cycChar\_sub\_one}
-给 $4\mid b-1$（$\ell$ 奇时4是单位，
-$\ell=2$ 时源稳定不分歧域含四次单位根）。
-当 $t\ge2$，$b-1\mid\ell^h$，
-故 $4\mid\ell^h$。
-于是
-\[
- 2\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh},
- \qquad
- 4(b^d-1)^2\mid\ell^{yh}.
-\]
-更统一地，$(\ell^h)^3\prod_{a\ne d}
-(b^d-b^a)\mid\ell^{yh}$，因 $t+2\le y$。
-这些整除约化到 $R$ 后仍成立；即使某差
-约化为零，也不要求它非零或可逆。
-因此 $2z_j(u)\mid\overline{\ell^{yh}}$，
-与源新处的整除要求一致。
+差幂乘积整除 $\ell^{(t-1)h}$，$t\ge2$ 时
+源 \texttt{four\_dvd\_cycChar\_sub\_one} 给 $4\mid b-1\mid\ell^h$。
+因 $t+2\le y$，
+$(\ell^h)^3\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$，
+同时给 $4\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$ 及
+$4(b^d-1)^2\mid\ell^{yh}$。约化后不要求差为非零或可逆。
 
-\subsection{IV：同时控制奇关系和偶 cocycle 的 Frobenius}
-设 $i\in p$ 是当前第二坐标，记
-$g_i=(\gamma^{-1}i)^{-1}(i\gamma^{-1})$，
-此处 $i$ 表示检测集中的 Galois 元素。
-它为交换子，完整 cyclotomic 字符为1。
-令 $\bar v=cvc^{-1}$ 表示共轭，取
-$v_0=g_i\bar g_i u\bar u^{-1}\in K$。
-源的允许素数集合 $W$ 满足：
-对任意 $\nu,v_0$，可选 $\delta$，
-完整 cyclotomic 字符为1，且
-$W\in\mathrm{mostFrobeniiAt}(E,\delta^m v_0)$。
-这是实际假设，不是任意稠密集合都满足。
-令 $v=\delta^m v_0$。
-对任意 $K$ 上取值于 $m$ 扭群的同态 $f$，
-\[
- f(v)=f(g_i)+f(\bar g_i)+f(u)-f(\bar u).
-\]
-所以对所有旧、新奇关系，
-$z_k(v)=2z_k(u)$，旧者为0。
-对任何无新增分歧的偶 Tate cocycle $x$，
-在 $K$ 上为同态且 $x(\bar w)=x(w)$，
-故 $x(v)=2x(g_i)$。
-关键是同时对任意系数环 $O$ 的偶类成立。
-先对有限系数 $R$ 上的连续 Tate cocycle
-施加有限个局部常值条件；
-该集合有限，由 v0.273 的有限性。
-对任意 $O/mO$ 值的 $x$，
-与任意加法泛函 $O/mO\to R$ 复合仍为
-同一标量 twist 的连续 cocycle，因为作用
-因子来自 $R$。这些泛函分离点：
-有限指数 $m$ 的加法群中非零元素可由
-循环子群上的非零字符延拓到 $\mathbb Q/\mathbb Z$，
-其像被 $m$ 杀，再识别为 $R$。
-故所有标量条件推出任意 $O$ 的条件，
-正是 \texttt{eq\_zero\_of\_mem\_evenClasses}。
-不需对无限多个系数环作开集无限交。
+\paragraph{Frobenius 同时检测。}
+置 $a=\gamma^{-1}$、$g_i=(ai)^{-1}(ia)$，
+$v_0=g_i g_i^c u(u^c)^{-1}\in K$。
+源对允许集合 $W$ 的假设为：任意 $\nu,g$ 有 $\delta$，
+$\mathrm{cyc}_\ell(\delta)=1$ 且
+$W\in\mathrm{mostFrobeniiAt}(E,\delta^{\ell^\nu}g)$。
+故取 $v=\delta^m v_0$；对 $K$ 上取值于 $m$ 扭群的同态，
+$\delta^m$ 无贡献。奇关系给 $z_k(v)=2z_k(u)$（旧者为0），
+无新增分歧偶 cocycle $x$ 给 $x(v)=2x(g_i)$。
+对有限系数 $R$ 的有限 cocycle 族施加局部常值条件；
+任意 $O/mO$ 值的 cocycle 与到 $R$ 的加法泛函复合，
+仍为同一标量 twist。加法字符分离点的证明见
+第\ref{core:selmer-sharp}节，故标量条件对所有系数环成立，
+不作无限开集交。
+在共同开邻域固定评价及 cyclotomic 模 $m$ 条件，
+排除 $\ell$、旧处的实子域下方素数及所有已有和当前例外集。
+源 Frobenius 滤子与有限逃逸接口给 $W$ 中 degree-one 分裂处
+（范数为素数且 $\equiv1\bmod m$），其下方实素数互异。
+于是 $z_k(\phi_j)=0$（$k<j$），
+$2z_j(\phi_j)\mid\overline{\ell^{yh}}$，$x(\phi_j)=2x(g_i)$。
+第二个整除确用因子4（$z_j(\phi_j)=2z_j(u)$），非因子2。
+不能把一般自然密度当作源对 $W$ 的假设。
 
-取 $v$ 的开邻域，同时固定上述有限个评价、
-cyclotomic 模 $m$ 条件；再排除 $\ell$、
-所有旧处下方实素数及全部 $T_k$、$T_j$。
-源 \texttt{mostFrobeniiAt} 的 Chebotarev
-及共轭处去重接口给其中一个 degree-one
-Frobenius datum，且属于 $W$。
-该处满足源 \texttt{IsSplitPlace}，
-其范数为素数且 $\equiv1\bmod m$，
-实子域下方处与所有旧处不同。
-此处消费源关于 Frobenius 滤子与有限处
-逃逸的实际性质，不能仅从普通自然密度
-或随意的共轭类选择推出 $W$ 条件。
-于是递归得到全部 $J$，并同时有
-\[
- z_k(\phi_j)=0\ (k<j),\qquad
- 2z_j(\phi_j)\mid\overline{\ell^{yh}},\qquad
- x(\phi_j)=2x(g_i)
-\]
-对上述无新增分歧偶 cocycle $x$ 成立。
-这里 $z_j(\phi_j)=2z_j(u)$，故第二式需
-使用因子4而非只用因子2：
-$4\prod_{a\ne d}(b^d-b^a)\mid\ell^{yh}$，
-已由前节 $(\ell^h)^3$ 的余量保证。
+\paragraph{step、coboundary 与成本。}
+源局部 tame generator 给 \texttt{IsNewPlaces} 与
+\texttt{TaylorWilesPlaces}。为证 step，取类型 $d$ 的偶类 $x$；
+早期 $\tau_k$ 零值及偶性使共轭惯性也零，
+$\ell$ 外的 tame 检测如第\ref{core:tate-triangle}节，
+故缩小分歧集合为 $k\ge j$。
+同类型早期 $\phi_k$ 的零值是 $z_j$ 的 IsLaw 前件；
+晚期 $\phi_k$ 杀 $z_j$ 且避 $T_j$，由 reciprocity 及
+$2z_j(\phi_j)\mid\overline{\ell^{yh}}$ 得 $\ell^{yh}x(\tau_j)=0$。
+两类早晚条件不可互换。
 
-
-\subsection{IV：三角结构的 step、coboundary 与总成本}
-完成递归后，记 $w_j,\tau_j,\phi_j$ 为
-实际新处、驯分歧生成元及 Frobenius。
-各 $w_j$ 的实子域下方处互异，
-不在旧例外集，故共轭对不重叠。
-由源局部 tame generator 接口得到
-\texttt{IsNewPlaces} 及
-\texttt{TaylorWilesPlaces} 的条件。
-
-为证明 \texttt{step}，
-取类型为 $d=\mathrm{ty}(j)$ 的偶 cocycle $x$，
-其允许新增分歧处为全部 $w_k$ 及共轭。
-若先前 $k<j$ 的 $\tau_k$ 值为零，
-则偶性给共轭惯性的相应生成元亦为零。
-由于该处在 $\ell$ 外，$\ell$ 进 Tate 字符
-在惯性上平凡；惯性到 $\ell$ 幂扭加法群的
-连续同态由驯分歧的 $\ell$ 部分决定，
-野惯性为素于 $\ell$ 的 pro-$p$ 群，像为0。
-故 $x$ 在先前新增处全部惯性上消失，
-可缩小允许分歧集合为 $k\ge j$。
-对同类型 $k<j$，假设还给 $x(\phi_k)=0$，
-这正是 $z_j$ 的 \texttt{IsLaw} 中的 $\Phi$。
-所有 $k>j$ 的 $\phi_k$ 杀 $z_j$，
-且 $w_k$ 均不在 $T_j$。
-对 $k\ge j$ 的集合应用其 reciprocity，
-取整数 $n=\ell^{yh}$，
-由于 $2z_j(\phi_j)\mid\bar n$，
-得到 $\ell^{yh}x(\tau_j)=0$。
-这个证明使用实际同类型早期零值与
-所有晚期奇关系零值，两种条件不可互换。
-
-为证明 \texttt{coboundary}，
-固定 $0<d<t$，写 $a=\gamma^{-1}$、
-$\chi(g)=\mathrm{cyc}_\ell(g)^{-d}$（映入 $O$），
-$D(g)=\chi(g)-1$。
-取无新增分歧偶 cocycle $x$，
-且类型 $d$ 的所有 $\phi_{(d,i)}$ 值为0。
-由上节新处选择，$2x(g_i)=0$ 对 $i\in p$。
-令 $z=2x$，定义
-\[
- B(g)=D(a)z(g)-D(g)z(a).
-\]
-因 $D(gg')=D(g)+\chi(g)D(g')$，
-$B$ 仍是同一字符 cocycle，
-且在 $\ell$ 外惯性为0（$x$ 与 $D$ 均如此）。
-由 $g_i=(ai)^{-1}(ia)$，
-$z(g_i)=\chi(ai)^{-1}(z(ia)-z(ai))
- =-\chi(ai)^{-1}B(i)$。
-所以 $B(i)=0$，检测集 $p$ 给 $B=0$。
-即
-\[
- D(a)(x+x)(g)=D(g)(x+x)(a).
-\]
-前节 $4(b^d-1)^2\mid\ell^{yh}$，
-经系数环映射给 $4D(a)^2\mid\ell^{yh}$，
-这正是结构要求的第一部分。
-无需假设 $D(a)$ 为单位或在商环中非零。
-
-对全部 $d\in\{0,\ldots,t-1\}$，
-差幂乘积整除 $\ell^{(t-1)h}$，
-故满足 \texttt{prod\_dvd}。
-检测集取同一个 $p$，
-$|J|+|p|=t|p|$（$t\ge1$；
-$t=0$ 时 $J$ 空，成本只为 $|p|yh$）。
-若 $\ell\le y^2$，由前轮
-$|p|\le y^{20}$ 及 $t<y$，
-\[
- (|J|+|p|)yh\le y^{22}h .
-\]
-若 $h=0$，无论检测集大小成本均为0。
-因此在 \texttt{exists\_isLaw} 和
-源 Frobenius 滤子、局部驯分歧接口成立时，
-实际 \texttt{IsPrimeTriangle}
-的全部字段均有纸面组装，
-参数为 $a=\gamma^{-1}$、
-$h_{\rm tri}=yh$、$c_{\rm tri}=y^{22}h$。
-尚未证明实子域关系定理本身，
-故不能宣告 Taylor--Wiles 三角无条件闭合。
+无新增分歧偶类 $x$ 若在全部同类型 $\phi_j$ 零，
+则 $2x(g_i)=0$。写 $z=2x$、$\chi=\mathrm{cyc}_\ell^{-d}$、
+$D(g)=\chi(g)-1$，$B(g)=D(a)z(g)-D(g)z(a)$ 为同字符 cocycle，
+在 $\ell$ 外不分歧。由 $z(g_i)=-\chi(ai)^{-1}B(i)$，
+统一检测集给 $B=0$，即 $2D(a)x(g)=2D(g)x(a)$；
+且 $4D(a)^2\mid\ell^{yh}$，无需 $D(a)$ 可逆。
+差幂乘积给 \texttt{prod\_dvd}。
+$t\ge1$ 时 $|J|+|p|=t|p|$，故
+$(|J|+|p|)yh\le y^{22}h$（小素数）；$t=0$ 则仅 $|p|yh$，
+仍满足上界，$h=0$ 时成本为0。
+得到源参数 $a=\gamma^{-1},h_{\rm tri}=yh,c_{\rm tri}=y^{22}h$。
+实子域关系定理、Frobenius 滤子及实际 tame 接口仍待独立验收。
 
 \subsection{IV：实子域关系计数的关键降维接口}
 核对 \texttt{ReciprocityLaw.lean} 的
@@ -7152,111 +6924,52 @@ $\det(N_x(g_x)-1)\ne0$。
 Ribet 预算及 lift 体积高度仍待重构。
 
 
-\subsection{IV：两次根单位选择的预算合成}
-核对 \texttt{exists\_anticyclotomic\_twist}。
-此节明确消费 \texttt{exists\_isPencil}
-的完整供给（尤其尚未重构的 unseen-class
-长度界），以及实际行的
-\texttt{IsBalanced} 和 \texttt{IsFamily}。
-令 $J_0$ 为 pencil 的统一处数上界，
-$B_i$ 为 Selmer 预算，$c$ 为原字符预算。
+\subsection{IV：两次共同根单位选择的预算}\label{core:twist-budget}
+核对 \texttt{exists\_anticyclotomic\_twist}，消费
+\texttt{exists\_isPencil}（含 unseen-class 长度界）及实际
+\texttt{IsBalanced}、\texttt{IsFamily}。
+$J_0$ 为独立于根阶的处数上界，$B_i$ 为 Selmer 预算、$c$ 为字符预算。
 取 $\delta>0$ 使 $(8J_0+2)\delta<\eta$。
-先选根阶 $\ell^k$ 足以使用第一次
-共同根点引理，再选 $N\ge k+2M$
-足以使用第二次引理。
-两次选择的阈值在 pencil 之前确定，
-因引理与多项式次数无关，
-$J_0$ 与要求的 $N$ 无关。
-首一多项式的次数总和则由 $J_0$
-和有限行族的秩及要求幂次 $m$ 控制。
-随后取该 $N$ 的 pencil。
+先取第一轮共同根点阶 $\ell^k$，再取第二轮 $N\ge k+2M$；
+次数无关阈值及首一多项式次数总界只依赖 $J_0$、有限行秩、幂次 $m$，
+故可在选择该 $N$ 的 pencil 之前确定。
 
-第一次沿直线 $y_v=1+t_v(U-1)$，
-helper 坐标为 $U$。
-在 $U=1$ 时，释放 helper tie，
-保留其他 ties；由上一节释放界与
-helper Frobenius 在源指定邻域内，
-其长度预算不超过
-$\beta_i+\sum_b v_O\det(\rho_i(z_b)-1)$，
-其中 $z_b=z,z^{-c}$。
-用源 $\operatorname{normLength}$ 将
-DVR 长度除以 $v_O(\ell)$ 后与
-$\ell$ 规范化赋值比较，预算为 $B_i$。
-同时 $I=\{P_0\}$ 上的无扭曲 Hecke 值
-由 \texttt{IsFamily.val\_insert\_le}
-及 helper 邻近 $z$ 得
-$v_\ell(val_k(I,1))\le v_\ell(val_k(\varnothing,1))+8c$。
-取锐 Fitting 多项式及 Hecke 插值多项式；
-沿上述直线评价于 $U=1$ 满足这些预算。
-在共同根点引理中另加入
-$\rho_i(\phi_v^b)^{-1}$ 的首一特征多项式、
-源所需 character 首一线性多项式
-$X-\nu_k(\phi_v)^{\pm1}$，
-均取两个共轭方向的实际有限族。
-得到 $u^{\ell^k}=1$，在 $y_v=1+t_v(u-1)$
-处两种预算均仅增加 $\delta$，
-且所有这些首一多项式在 $u$ 的赋值
-均不超过 $\delta$。
-原表示在该邻域的模 $\ell^M$ 同余、
-连续字符的单位性及插值系数整性
-是此应用的实际源前件。
+第一轮沿 $y_v=1+t_v(U-1)$，helper 坐标为 $U$。
+$U=1$ 仅释放 helper tie，长度至多
+$\beta_i+\sum_b v_O\det(\rho_i(z_b)-1)$（$z_b=z,z^{-c}$）；
+除以 $v_O(\ell)$ 得归一化预算 $B_i$。
+由 helper 邻近 $z$ 及 \texttt{IsFamily.val\_insert\_le}，
+$v_\ell(val_k(\{P_0\},1))\le v_\ell(val_k(\varnothing,1))+8c$。
+用第\ref{core:selmer-sharp}节锐 Fitting 与 Hecke 插值多项式，
+另加入两共轭方向 $\rho_i(\phi_v^b)^{-1}$ 的首一特征多项式、
+$X-\nu_k(\phi_v)^{\pm1}$。
+共同根点给 $u^{\ell^k}=1$，在 $y_v=1+t_v(u-1)$ 处两预算各增至多
+$\delta$，每个首一多项式在 $u$ 的赋值亦至多 $\delta$。
+实际模 $\ell^M$ 同余、单位性与整插值系数仍是前件。
+释放余下 ties 时 $\det(u\rho_i(\phi_v^b)-1)$
+是上述首一特征多项式乘单位，故总长度至多 $B_i+(2J_0+1)\delta$。
+逐处加入 $J\setminus\{P_0\}$ 时，交叉 \texttt{char\_frob} 给
+当前新处的字符评价 $u$；每处 Hecke 估值增至多 $8\delta$，
+总计原值加 $8c+(8J_0+1)\delta$。
 
-在此点释放余下的 ties。
-每处的两侧行列式
-$\det(u\rho_i(\phi_v^b)-1)$
-等于对应逆矩阵的首一特征多项式乘
-一个单位（Galois 表示行列式为单位）。
-所以释放全部余下 ties 后的
-归一化长度至多 $B_i+(2J_0+1)\delta$。
-对 Hecke 值逐处加入 $J\setminus\{P_0\}$，
-加入前字符只支撑于已加入的处，
-在当前新处的 Frobenius 上取 $u$，
-由 \texttt{char\_frob} 的交叉评价，
-故 $1-\nu_k(\phi_v)u^{\pm1}$
-的赋值由第一轮首一线性多项式控制。
-每次增加至多 $8\delta$，
-总值不超过
-$v_\ell(val_k(\varnothing,1))+8c+
- (8J_0+1)\delta$。
-这里实际 Hecke \texttt{IsFamily}
-的局部递推尚须与源值公式核对。
-
-在直线点取新的锐 Fitting 多项式，
-这次在全部 $J$ 坐标上；
-与最终 $val_k(J,\chi)$ 的插值同时
-应用第二次共同根点引理。
-因为 $\ell\mid(y_v-1)^{\ell^k}$，
-满足近1条件。
-对所有 $1\le d\le m$ 使用同一测试点，
-同时加入首一 $X^d-1$。
-得到同一组 $\zeta_v^{\ell^N}=1$，
-在各 $(\zeta_v^d)$ 处两类多项式
-赋值再增加至多 $\delta$，
-并有 $v_\ell(\zeta_v^d-1)\le\delta$。
-定义 $\psi=\prod_v\zeta_v^{h_v}$，
-其 $d$ 次幂对应 $(\zeta_v^d)$，
-而不是为每个 $d$ 重新选字符。
-各 $h_v$ 的反循环和局部条件
-给实际辅助字符条件，且
-$\sum_v v_\ell(\zeta_v^d-1)
-\le J_0\delta<\eta$。
-于是恢复
+第二轮在全部 $J$ 坐标的直线点取新的锐 Fitting 及最终 Hecke 插值，
+$\ell\mid(y_v-1)^{\ell^k}$ 给近1前件。
+对全部 $1\le d\le m$ 取同一测试点，加入首一 $X^d-1$，
+共同根点得 $\zeta_v^{\ell^N}=1$，各 $(\zeta_v^d)$ 处两预算再增至多
+$\delta$，且 $v_\ell(\zeta_v^d-1)\le\delta$。
+令 $\psi=\prod_v\zeta_v^{h_v}$，由 $h_v$ 的反循环及局部条件给
+实际辅助字符；$\psi^d$ 对应同一组根的 $d$ 次幂，
+$\sum_v v_\ell(\zeta_v^d-1)\le J_0\delta<\eta$。
+于是
 \[
-\begin{split}
- v_\ell(val_k(J,\psi^d))&
- \le v_\ell(val_k(\varnothing,1))+8c+\eta,\\
- \operatorname{normLength}\operatorname{Sel}(\psi^d\rho_i)
- &\le B_i+\eta .
-\end{split}
+ \begin{split}
+ v_\ell(val_k(J,\psi^d))&\le v_\ell(val_k(\varnothing,1))+8c+\eta,\\
+ \operatorname{normLength}\operatorname{Sel}(\psi^d\rho_i)&\le B_i+\eta .
+ \end{split}
 \]
-同一 Fitting 多项式在所有允许的
-后续系数环上仍给长度界；
-归一化赋值在扩张后不变，
-故得到最终系数环的 eventual 量词。
-两次点选择及误差预算在上述明确前件
-下已有传统推导。未证明 unseen-class
-isotropic 长度界，不将整个辅助扭曲
-或长形式 C 宣告为无条件闭合。
+同一 Fitting 多项式对允许的后续系数扩张仍有效，归一化赋值不变，
+得最终 eventual 量词；实际 Hecke 局部递推及 unseen-class
+isotropic 长度界仍开放，不将长形式 C 称为无条件闭合。
 
 \section{第二十一层：镜像各向同性计数与 Selmer 长度接口（v0.277）}
 \subsection{IV：各向同性计数的代数核心}
