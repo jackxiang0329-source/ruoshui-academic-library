@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.311（共同整模与归一化接口核查）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.312（共同Gram与补基高度预算）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -3127,100 +3127,69 @@ $\beta<-4mfb+1$ 与源 $mfb\ge1$ 给 $\beta<-4mfb+1\le-3mfb$；
 
 \section{高度比较：公共行列式与余体积下界}\label{core:block-height}
 \subsection{同一行列式及高度相消}\label{core:volume-cancel} % 原v0.258
-固定源 \texttt{exists\_isFitFamily} 的同一族 $\theta_\iota$。
-记 $Z(\vartheta)=D.\mathfrak z(\vartheta)$、$\lambda_j(\vartheta)$ 为
-\texttt{liftVolume}，均为平方体积。约定 $\lambda_j(\vartheta)=D.\mathrm{liftVolume}(\vartheta,j)$
-接收原扭曲，内部取第 $j$ 次幂；单次比较另用 $\lambda_\xi=\det(u_\xi^*u_\xi)$。
-\texttt{volume\_iota\_eq\_prod\_liftVolume} 给
-$Z(\vartheta)=|c(\vartheta)|^{d_r}\prod_j\lambda_j(\vartheta)\ne0$。
-以 $L=\mathcal B\log b$，单次比
-$\lambda_j(1)/\lambda_j(\theta_\iota)$ 的高度至多
-$d_r k(\log b\,B_0-\mathrm{dirCost})$（见第\ref{core:gram-height}节）。
-因 $mkB_0=\mathcal B$、$mk\,\mathrm{dirCost}=H_0$，
-平方后的有限乘积高度至多 $2d_r(L-H_0)$；
-源 \texttt{CostsSquares} 给 $|c(\theta_\iota)/c(1)|^{-2}$
-的高度至多 $2L$，故
-\[
- \mathrm{ht}\bigl(Z(1)^2/Z(\theta_\iota)^2\bigr)\le 2d_r(2L-H_0).
-\]
-这里 $\mathrm{ht}\le C$ 专指族高度谓词 \texttt{HeightLe}：
-存在 $z\in\mathbb C^\times$ 及实数 $\alpha,e_\ell$，使
-$|\sigma z|\le e^\alpha$、$|\iota(zy_\iota)|_\ell\le e^{e_\ell}$，
-且 $\alpha+\sum_{\ell<X}e_\ell\le C$ 对充分大 $X$ 成立。
-见证相乘即得乘积界，幂次按非负整数累加；
-源 \texttt{HeightLe.nonneg} 以见证的代数性及数域乘积公式
-给 $\mathrm{ht}(1)\le C\Rightarrow C\ge0$。
-不得把一般族高度理解为非负的绝对 Weil 高度。
-另一方面 \texttt{heightLe\_volume\_rows} 使用同一补基及
-\texttt{one\_determinant}，在 $\iota$ 与 $\iota\circ\mathrm{conj}$
-分别整化两变量，损失恰为 $2e_\ell$；
-补基标量贡献按缺失维数计入 $d_rb$。
-故 $\mathrm{ht}(Z(\theta_\iota)/Z(1))\le V+2\delta+d_rb$。
-两个互逆比的平方乘积恒为1，故
+固定同一 \texttt{IsFitFamily} $\theta_\iota$，$d_r=\dim\mathrm{rows}$。
+$Z(\vartheta)=D.\mathfrak z(\vartheta)$、$\lambda_j(\vartheta)=D.\mathrm{liftVolume}(\vartheta,j)$
+均为平方体积，后者接收原扭曲并内部取第 $j$ 次幂。
+源 \texttt{volume\_iota\_eq\_prod\_liftVolume} 给
+$Z(\vartheta)=|c(\vartheta)|^{d_r}\prod_j\lambda_j(\vartheta)\ne0$，
+$c$ 满足 $\mathrm{CostsSquares}(m^2,c)$。
+以 $L=\mathcal B\log b$，第\ref{core:gram-height}节单次高度及
+$mkB_0=\mathcal B,mk\,\mathrm{dirCost}=H_0$ 给乘积高度 $d_r(L-H_0)$；
+$|c(\theta_\iota)/c(1)|^{-2}$ 的高度至多 $2L$，故
+$\mathrm{ht}(Z(1)^2/Z(\theta_\iota)^2)\le2d_r(2L-H_0)$。
+此处 $\mathrm{ht}(y)\le C$ 即源 \texttt{HeightLe}：
+存在 $z\in\mathbb C^\times$、实 $\alpha,e_\ell$，
+对所有 $\sigma,\iota$ 有 $|\sigma z|\le e^\alpha$、
+$|\iota(zy_\iota)|_\ell\le e^{e_\ell}$，
+且 $\alpha+\sum_{\ell<X,\ \ell\ {\rm prime}}e_\ell\le C$ 对充分大 $X$ 成立。
+见证相乘及非负整数幂给高度相加；\texttt{HeightLe.nonneg} 由乘积公式
+仅对常数族1给 $C\ge0$，非一般绝对 Weil 高度。
+
+源 \texttt{heightLe\_volume\_rows}：$n$ 个独立行满足
+$n\ge(1-4/b^2)d_r$、公共指数预算 $\sum_{\ell\in U}e_\ell\le\delta$（任意有限 $U$）、
+无扭曲平方余体积所有共轭至多 $e^V$。
+用 \texttt{crude\_rows} 完成同一基，缺失维数 $h=d_r-n$；
+粗行共同乘数 $\gamma_\iota=c_{\rm crude}(\theta_\iota)/c_{\rm crude}(1)\ne0$，
+源 $\mathrm{CostsSquares}(2m^2,c_{\rm crude})$ 给其逆平方高度 $g$。
+对每个嵌入 $j$ 分别以 $\operatorname{diag}(M_{\iota,j},\gamma_\iota I_h)$
+整化全基，行列式模至少 $e^{-e_\ell}|j(\gamma_\iota)|_\ell^h$；
+\texttt{one\_determinant} 用 $j\circ\mathrm{conj}$ 与 $j$ 的两矩阵，
+整配对给 Gram 行列式上界 $e^{2e_\ell}|j(\bar\gamma_\iota\gamma_\iota)|_\ell^{-h}$。
+若完成基的无穷处预算为 $V+hA_{\rm crude}$，则
+高度至多 $V+2\delta+h(A_{\rm crude}+g)$；
+源粗行投影范数及尺度界给 $A_{\rm crude}+g\le b^3/4$，
+故 $h(A_{\rm crude}+g)\le d_rb$。
+于是 $\mathrm{ht}(Z(\theta_\iota)/Z(1))\le V+2\delta+d_rb$。
+互逆比的平方乘积为1，结合 $b\le L$ 得
 \[
  0\le2(V+2\delta+d_rb)+2d_r(2L-H_0)
- \quad\Rightarrow\quad d_r(H_0-3L)\le V+2\delta
+ \ \Rightarrow\ d_r(H_0-3L)\le V+2\delta.
 \]
-（$b\le L$）。这就是源 \texttt{integral\_forms\_long}
-的末端代数；不替代真实补基、单次提升、共同扭曲及常数估计。
-压缩 Gram 算子恒等式及其局部、复嵌入预算统一在下文证明，
-此处不重复展开。
+此为 \texttt{integral\_forms\_long} 的条件式末端，真实补基、粗行尺度及各深层供给仍待验收。
 
 \subsection{局部算子合成为同一行列式}\label{core:denom-det} % 原v0.280
-核对 \texttt{New/Selmer/DeterminantBound.lean} 的
-\texttt{norm\_gram\_det\_le\_of\_operators}。
-固定有限维子空间 $Z=\operatorname{span}_{\mathbb C}A$，
-$d=\dim Z$，线性映射 $j:V\to W$，
-线性泛函 $\eta_a$ 与 $x_b\in Z$（$1\le a,b\le d$）。
-固定 $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$
-及非零整化乘数 $m$（在赋值域中）。
-对每个 $p\in A\setminus\{0\}$，源条件给线性算子
-$G_p:V\to W$，对每个 $v\in A$ 存在标量
-$\lambda_p(v)$ 使 $G_pv=\lambda_p(v)jv$，
-并且对任何满足该等式的 $\lambda_p(p)$ 有
-$|m\iota(\lambda_p(p))|_\ell\ge e^{-\gamma}$。
-另假设对于 $w\in Z$，若 $jw=G_px_b$，
-则对所有 $a$ 有 $|m\iota(\eta_a(w))|_\ell\le1$。
-目标为
-\[
- \left|\iota\det(\eta_a(x_b))_{a,b}\right|_\ell
-                         \le e^{d\gamma}.
-\]
-若 $d=0$ 为空行列式等式。否则从 $A$ 选基
-$\omega_1,\ldots,\omega_d$，令 $G_i=G_{\omega_i}$，
-写 $x_b=\sum_k P_{kb}\omega_k$ 及
+源 \texttt{DeterminantBound.norm\_gram\_det\_le\_of\_operators}：
+$Z=\operatorname{span}_{\mathbb C}A$、$d=\dim Z$，
+$j:V\to W$、$\eta_a\in V^*$、$x_b\in Z$（$1\le a,b\le d$），固定 $\iota,m$。
+每个 $p\in A\setminus\{0\}$ 有 $G_p$，对所有 $v\in A$ 存在
+$G_pv=\lambda_p(v)jv$；对任何满足此式的 $\lambda_p(p)$ 有
+$|m\iota(\lambda_p(p))|_\ell\ge e^{-\gamma}$，
+且 $w\in Z,jw=G_px_b$ 蕴含 $|m\iota(\eta_a(w))|_\ell\le1$。
+$d=0$ 平凡，否则从 $A$ 取基 $\omega_k$，
+$G_i=G_{\omega_i}$、$x_b=\sum_kP_{kb}\omega_k$、
 $G_i\omega_k=\lambda_{ik}j\omega_k$。
-不能为每一列分别选择整化系数，否则
-无法得到一个可分解的行列式。
-
-对每个 $k$ 考虑线性多项式
-$f_k(X)=\sum_i m\iota(\lambda_{ik})X_i$。
-其第 $k$ 个系数非零，最大系数模 $M_k>0$。
-除以一个达到最大模的系数后，得到整系数
-且约化非零的线性多项式。赋值剩余域为
-$\overline{\mathbb F}_\ell$，是无限域；
-有限个非零多项式的乘积非零，
-故有一个共同剩余类点不使任何因子为零。
-提升为整点 $(t_i)$，得到
-$|f_k(t)|_\ell=M_k\ge e^{-\gamma}$，
-对所有 $k$ 同时成立。
-此为源 \texttt{exists\_val\_coeff\_le\_val\_eval}
-在实际线性多项式上的特化。
-
-令 $w_{ib}=\sum_k\lambda_{ik}P_{kb}\omega_k$。
-则 $jw_{ib}=G_ix_b$。把每个 $i$ 对应的
-整矩阵 $(m\iota(\eta_a(w_{ib})))_{a,b}$
-乘以整系数 $t_i$ 后求和，所得矩阵
+$f_k(X)=\sum_i m\iota(\lambda_{ik})X_i$ 的最大系数模 $M_k\ge e^{-\gamma}$；
+除以最大模系数后约化非零，有限个约化多项式之积在无限剩余域上不恒零，
+故存在同一整点 $t$ 使所有 $|f_k(t)|_\ell=M_k$
+（\texttt{exists\_val\_coeff\_le\_val\_eval} 的线性特化）。
+$w_{ib}=\sum_k\lambda_{ik}P_{kb}\omega_k$ 满足 $jw_{ib}=G_ix_b$；
+整矩阵 $(m\iota(\eta_a(w_{ib})))_{a,b}$ 按同一 $t_i$ 求和即
 \[
- E\,\operatorname{diag}(f_k(t))\,\iota(P),
- \qquad E_{ak}=\iota(\eta_a(\omega_k)),
+ E\operatorname{diag}(f_k(t))\iota(P),\qquad E_{ak}=\iota(\eta_a(\omega_k)).
 \]
-逐项整，故行列式模至多1。
-另一方面其行列式的模等于
-$|\iota\det(\eta_a(x_b))|\prod_k|f_k(t)|$。
-由共同下界得目标。此证明不需要 $j$ 整体单射，
-也不需要原族 $x_b$ 独立；若行列式为零，
-不等式仍成立。
+取行列式得 $|\iota\det(\eta_a(x_b))|\prod_k|f_k(t)|\le1$，
+故 $|\iota\det(\eta_a(x_b))|_\ell\le e^{d\gamma}$。
+不要求 $j$ 整体单射或 $x_b$ 独立，不能按列另选 $t$。
 
 \subsection{实际 Ribet 分母接口及预算}\label{core:ribet-denom} % 原v0.280
 源 \texttt{DenominatorBound.denominatorLe\_rowBudget}：
@@ -3255,71 +3224,33 @@ $|C^3\iota(\eta_a(w))|_\ell\le1$（$jw=Gx_b$）。
 不可直接将单本征形式分母相乘代替 Gram 界。
 
 \subsection{单次提升的比较形式组装}\label{core:compare-assembly} % 原v0.280
-固定 $j$，记 $u_\vartheta=D.\mathrm{goodLift}(\vartheta,j)$，
-$g_\vartheta=\texttt{comparisonForm}\ j\ \vartheta$，
-$L_\vartheta=\operatorname{im}u_\vartheta$，
-$d=\dim L_\vartheta=D.\mathrm{rowDim}$。
-源 \texttt{ComparisonForms.lean} 中，
-$g_\vartheta$ 为
-$g_{\rm prod}^{\rm loss}$ 乘以有限族
-点形式的 class sum，表坐标为
-$\zeta(i,c)$，大分量取
-$\overline{\beta_1 y_{\vartheta,i}(h)}$，
-小分量取 $\zeta(i,c)$；$\beta_1$
-是 \texttt{lineScale} 的共同非零见证。
-胶合格子 $L_i$ 从无扭曲格子运输，
-其 Weil 标量与 $\vartheta$ 无关；
-level 由行固定条件及 $\varpi$ 给定，
-类稳定子平凡（源
-\texttt{classAut\_rowFixingLevel\_eq\_bot}）。
-
-\texttt{cosetKernelSum\_eq\_fNatural} 提供
-标量 $\kappa_\vartheta$，对同一个 $i$ 与
-所有 $g$ 识别 coset kernel sum 与
-固定函数 $f_i^\natural$。
-源 \texttt{inner\_adjoint\_comparisonForm}
-给恒等式
+固定 $j$，$u_\vartheta=D.\mathrm{goodLift}(\vartheta,j)$、
+$g_\vartheta=\texttt{comparisonForm}\ j\ \vartheta$、
+$L_\vartheta=\operatorname{im}u_\vartheta$、$d=\dim L_\vartheta=D.\mathrm{rowDim}>0$。
+比较形式为 $g_{\rm prod}^{\rm loss}$ 乘点形式 class sum，
+大小分量取 $\overline{\beta_1 y_{\vartheta,i}(h)},\zeta(i,c)$；
+$\beta_1$ 为 lineScale 共同非零见证，胶合格子 $L_i$ 的 Weil 标量不随扭曲变，
+行固定水平及 $\varpi$ 给平凡类稳定子。
+\texttt{cosetKernelSum\_eq\_fNatural} 给 $f_i^\natural=\kappa_\vartheta\,\mathrm{cosetKernelSum}$；
+\texttt{inner\_adjoint\_comparisonForm} 给
 \[
- \overline{\kappa_\vartheta}
- \langle F,u_\vartheta^*g_\vartheta\zeta\rangle
- =C_0\sum_i\overline{\beta_{L_i}}
-     \int\overline{F f_i^\natural}\,
-                \theta^\circ(\zeta(i,\cdot)).
+ \overline{\kappa_\vartheta}\langle F,u_\vartheta^*g_\vartheta\zeta\rangle
+ =C_0\sum_i\overline{\beta_{L_i}}\int\overline{F f_i^\natural}\,
+ \theta^\circ(\zeta(i,\cdot)),
 \]
-其中 $C_0=\#\Gamma\,g_{\rm prod}^{\rm loss}
-\overline{\beta_1}$，$\Gamma$ 为指定模
-$\varpi^2$ 且模 $\varpi$ 为1的矩阵群。
-右侧全部与扭曲无关。
-若 $\kappa_\vartheta=0$，源对 $F$ 的
-\texttt{eq\_zero\_of\_integral\_fNatural\_tableTheta}
-分离性使整个 good forms 空间为0，
-与 $d>0$ 矛盾；此处须用源在
-$\kappa_\vartheta=0$ 时对
-$f_i^\natural$ 的恒等式，而非单靠左边为0。
-取
-$\gamma_\vartheta=\overline{\kappa_1/\kappa_\vartheta}$，
-$A=u_1^*g_1$，即
-\[
- u_\vartheta^*g_\vartheta=\gamma_\vartheta A.
-\]
-若 $F\perp\operatorname{im}A$，
-逐个选择仅在第 $i$ 行非零的表 $\zeta$，
-上述积分全部为0，由同一分离性给 $F=0$。
-故 $A$ 满射。这保证一个共同映射，而不是
-为每个扭曲独立选择比较形式的满射。
-源 \texttt{tableTheta\_adjoint\_eq\_zero}
-则给 $g_\vartheta A^*F$ 满足
-\texttt{AuxPair.IsTested}。
-$\gamma_\vartheta$ 的范数比由源
-$\kappa_\vartheta$ 的 Hecke 值公式给
-$|\gamma_\vartheta/\gamma_1|^2=
-\Gamma_\vartheta/\Gamma_1$，
+$C_0=\#\Gamma\,g_{\rm prod}^{\rm loss}\overline{\beta_1}$，
+$\Gamma$ 为模 $\varpi^2$ 且模 $\varpi$ 为1的矩阵群，右侧无扭曲。
+若 $\kappa_\vartheta=0$，则 $f_i^\natural=0$，源分离性与 $d>0$ 矛盾。
+取 $\gamma_\vartheta=\overline{\kappa_1/\kappa_\vartheta}$、$A=u_1^*g_1$，
+得 $u_\vartheta^*g_\vartheta=\gamma_\vartheta A$；
+若 $F\perp\operatorname{im}A$，逐行单独取表，分离性给 $F=0$，故 $A$ 满射。
+源 \texttt{exists\_comparison\_forms} 同时给
+$g_\vartheta A^*F$ tested、$|\gamma_\vartheta/\gamma_1|^2=\Gamma_\vartheta/\Gamma_1$，
 $\Gamma_\vartheta=D.\mathrm{heckeValueProd}(j,\vartheta)$。
-本节完成共同标量和满射的条件组装；
-实际积分、分离性、Cartan 整性及
-\texttt{normSqAt\_comparisonForm\_le} 仍需核验。
-尤其不能用古典低秩 theta lift 范数公式
-代替这些任意秩及水平的具体声明。
+其整性前件为 $\ell$ 素于 $\vartheta.\mathrm{levelNorm}$，
+且表的共轭在 $\iota\circ\mathrm{conj}$ 的 Weyl gauge 至多1；
+复嵌入大小界用于无扭曲 $g_1$。
+实际积分、分离性、Cartan 整性及尺度仍待验收。
 
 \subsection{压缩 Gram 恒等式与非阿基米德估计}\label{core:gram-local} % 原v0.280
 采用第\ref{core:compare-assembly}节的共同比较形式。记 $H_j=\texttt{smallHookNumber}\ j>0$，
@@ -3339,7 +3270,8 @@ $B$ 为 $g_\vartheta^*|_{L_\vartheta}$ 的矩阵。
 一般退化情形的 \texttt{normDet} 约定在此不需要。
 这也说明不能把 \texttt{liftVolume} 再平方一次。
 
-固定 $\ell,\iota$。源 \texttt{norm\_det\_compressedGramOp\_padic\_le}
+固定 $\ell,\iota$，且 $\ell$ 素于 $\vartheta.\mathrm{levelNorm}$。
+源 \texttt{norm\_det\_compressedGramOp\_padic\_le}
 选取各小类的整化代表 $\delta_c$，
 以整数 Fock pairing 矩阵列经共轭和
 $\mathrm{weightRep}(\delta_c^{-1})$ 运输构造表向量 $f_a$。
@@ -3463,13 +3395,10 @@ $3rB_0+10m x^{999}+6kB_0\le k\log b\,B_0$
  dk(\log b\,B_0-\mathrm{dirCost}),
              \lambda_1/\lambda_\vartheta\bigr).
 \]
-该项可为负数；它是源的族高度谓词，
-并非通常非负绝对 Weil 高度。
-由此前 m 次提升的体积分解及长形式高度相消，
-这一预算接入最终 C。不另重复定理 C 的末端消去。
-实际 Hecke 比值供给、比较形式的深层积分及
-分母预算仍是必要开放项，且尺度不等式须
-按源数据逐项独立验收。
+源 \texttt{IsFitFamily.heightLe\_of\_eq\_zpow\_mul} 允许模数范数的整数次幂，
+因为各 $\iota$ 的素数与该模数互素；此处恒等式取幂次0。
+所得族高度可为负，接入第\ref{core:volume-cancel}节。
+实际 Hecke 值、深层积分、分母及尺度仍待独立验收。
 
 \section{Galois、Selmer 与局部整体技术供给}\label{core:block-selmer}
 \subsection{Selmer 合格扭曲及全局预算} % 原v0.259
