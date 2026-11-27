@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.326（安全性差分与局部对偶指数）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.327（Hodge展开与晶体余限制）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5368,23 +5368,110 @@ $\lambda a\mapsto \zeta_{\ell^m}^{a}$ 为加法字符，
 其值被 $\ell^{m+v_\ell(\lambda)}$ 杀，构造与 $W_U$ 配对的连续 coboundary；
 故 $W_U$ 与 $X_U$ 正交，不是对模 $\ell^m$ 直接除 $\lambda$。
 实际连续性及 cyclotomic 作用兼容性见源 \texttt{CrystallineDuality} 第110行起。
-由秩公式，$|W_U||X_U|$ 为源
-\texttt{card\_mul\_card\_le\_of\_orthogonal} 给出的最大正交乘积。
-\texttt{HodgeTateProjectors.holdsCorestrictions} 给
-$W,X$ 含 coboundaries 及相应 $U$ 上像的余限制。
+由秩公式，$|W_U||X_U|=|V|^{2+[G_{\mathbb Q_\ell}:U]}$。
+源 \texttt{RealPlaceSymbols.card\_mul\_card\_le\_of\_orthogonal} 的
+有限模条件包括 $\ell^m$ 杀模、模作用经 $U/(Q\cap U)$，
+且每个 $g\in U$ 有某 $\ell^j$ 次幂落入 $Q\cap U$；
+局部整数环除 $\ell$ 的商基数为 $\ell^{[G_{\mathbb Q_\ell}:U]}$。
+上界为同一 $|V|^{2+[G_{\mathbb Q_\ell}:U]}$。
+源逐级化简至平凡 $\mathbb F_\ell$ 模：Kummer cocycle 计数给对偶侧的上界，
+局部循环类的非退化性排除非零公共 annihilator；
+一般有限模通过短正合列及其 Cartier 对偶反向短正合列，
+对两侧 cocycle 子群使用核像基数，配对的自然性给两组诱导正交条件，
+将两个较小模的乘积上界相乘。
+不假定连续 $Z^1$ 对短正合列右正合；源使用实际像、核及相应延拓。
+逐级化简的底层 Kummer、循环类非退化和延拓条件仍待独立验收。
+
+\paragraph{晶体余限制的有限陪集构造。}
+源 \texttt{HodgeTateProjectors.holdsCorestrictions}：
+取 $\Gamma/U$ 左陪集的截面 $s(x)$，令 $s(U)=1$，
+$m(x,g)=s(x)^{-1}g s(g^{-1}x)\in U$。
+则 $m(x,gh)=m(x,g)m(g^{-1}x,h)$。
+给 $U$ 上晶体格子 cocycle $z$，定义
+\[
+ C_z(g)=\sum_{x\in\Gamma/U}s(x)z(m(x,g)).
+\]
+由 cocycle 公式及换元 $x=gy$，
+$C_z(gh)=C_z(g)+gC_z(h)$。
+陪集有限且开，$m(x,g)$ 连续，故连续性由有限和保持。
+若 $z(u)=uY-Y$ 在晶体 period 张量中成立，
+取 $Y_*=\sum_x s(x)Y$，则
+\[
+ C_z(g)=\sum_x\bigl(g s(g^{-1}x)Y-s(x)Y\bigr)=gY_*-Y_* .
+\]
+所以 $C_z$ 仍是晶体 cocycle 且在原整格取值；不要求 $U$ 正规，
+也不需要除以 $[\Gamma:U]$。
+源先构造陪集指标上的模 cocycle，再求和；
+上式就是其求和像，等变的 $q$ 与有限和交换。
+目标模任意 coboundary $g\bar v-\bar v$ 则由满射 $q$ 选整 $v$ 提升，
+故全群约化像含 coboundaries。
+这给 $W,X$ 所需 \texttt{HoldsCorestrictions}，而非声称限制映射满射。
 因此 \texttt{RealPlaceSymbols.DiscreteModule.local\_duality\_card\_dvd} 给
 \[
  |\operatorname{Ann}(H_m)|\,|H_m|\mid |W|\,|X|=|A_m|\,|A'_m|.
 \]
 这里 annihilator 在连续模 cocycle 群中，使用到单位群 $H^2$ 的配对；
 等号仅由全群秩公式，不是把扭曲像逐元素识别。
+为解释整除而不只是大小上界，令 $C$、$D$ 为全群有限连续 cocycle 群及其对偶侧，
+$B:C\times D\to\mathbb Q/\mathbb Z$ 为源局部不变量识别后的配对。
+设 $R_C,R_D$ 为左右根。有限群对偶给
+$|\operatorname{Ann}_C(L)||L|=|C|\,|L\cap R_D|$（任意 $L\subset D$）。
+故左端整除 $|C|\,|R_D|$。
+在 $U$ 上的正交最大性蕴含 $W_U=\operatorname{Ann}(X_U)$、
+$X_U=\operatorname{Ann}(W_U)$：扩大任一侧仍正交，最大基数迫使相等。
+源 \texttt{HoldsCorestrictions.pairingAnnihilator\_le} 用投影公式、
+限制与余限制以及模阶和指数互素，将两包含传到全群，给
+$\operatorname{Ann}_C(X)\subset W$、$\operatorname{Ann}_D(W)\subset X$。
+特别 $R_D\subset X$；并且
+$|C|\,|X\cap R_D|=|\operatorname{Ann}_C(X)||X|\mid|W||X|$。
+故 $|C|\,|R_D|\mid |W||X|$，得到任意 $L$ 所需整除。
+此处不要求全群 $W,X$ 本身正交。局部不变量同构与投影公式仍为明确源前件。
 前面的共同提升假设给 $A_m+S_m\subseteq\operatorname{Ann}(H_m)$，
 故 $|A_m+S_m||H_m|$ 也整除右端。有限群基数公式消去非零 $|A_m|$：
 $[S_m:S_m\cap A_m]\,|H_m|\mid|A'_m|$。
 再由满射 $Z_f(L')\to A'_m$，$[A'_m:H_m]\mid[Z_f(L'):H]$
 （在本应用有限指数），即得所需整除。
-这一消去避免了在扭曲后错误使用原正交群；上述正交最大性、
-晶体秩公式、余限制及延拓字符的连续性仍需独立验收。
+这一消去避免了在扭曲后错误使用原正交群。
+
+\paragraph{晶体 cocycle 秩及约化基数。}
+源 \texttt{BlochKato.crysCocycles.finrank\_eq} 使用
+Fontaine 基本正合列、Hodge 基与局部不变域。
+设 $T$ 为有限自由 $\mathbb Z_\ell$ 格子，$V_{\mathbb Q}=T[1/\ell]$，
+$K$ 为开嵌入对应的局部域，$J$ 为源在 $\mathbb Q_\ell$ 上的跳跃多重集。
+按源符号，$t_V=D_{\rm dR}(V_{\mathbb Q})/\mathrm{Fil}^0$ 的
+$K$ 维数为 $J$ 的严格负跳跃个数。
+标准 Bloch--Kato 有限条件正合列（需潜在晶体的适用性）为
+\[
+ 0\to H^0(K,V_{\mathbb Q})\to D_{\rm cris}(V_{\mathbb Q})
+ \to D_{\rm cris}(V_{\mathbb Q})\oplus t_V
+ \to H^1_f(K,V_{\mathbb Q})\to0 .
+\]
+中间映射由 $1-\varphi$ 与自然投影给出。
+故 $\dim_{\mathbb Q_\ell}H^1_f=\dim H^0+[K:\mathbb Q_\ell]\dim_K t_V$，
+而 coboundary 空间维数为 $\operatorname{rank}T-\dim H^0$。
+相加得到
+$\dim Z_f^1(V_{\mathbb Q})=\operatorname{rank}T+[K:\mathbb Q_\ell]\#\{j\in J:j<0\}$。
+源实际以 period 原像的秩零化及 Fontaine 基本列的满射消去中间秩，
+并用有限 Hodge 坐标的范数界清分母；
+上述经典正合列只是同一秩计算的传统接口，未核验文献版本及全部前件。
+$Z_f(T)$ 是源晶体 coboundary 条件在整函数模中的原像；
+有理晶体 cocycle 连续时，紧群上的像有界，乘统一 $\ell$ 幂可整化。
+源证明有限生成性，不从无限函数模的 Noetherian 性（一般不成立）推出。
+由非零标量饱和性，
+$Z_f(T)\cap\ell^m T^\Gamma_{\rm fun}=\ell^m Z_f(T)$，
+其中 $T^\Gamma_{\rm fun}$ 表示所有函数而非不变向量。
+故约化像的基数为 $\ell^{m\,\operatorname{rank}Z_f(T)}$。
+两侧完美对偶跳跃 $u,-u-1$ 为整数，每对恰有一个严格负跳跃，
+故两秩和为 $d(2+[K:\mathbb Q_\ell])$。
+这是 cocycle 秩，不是 $H_f^1$ 的秩。
+若所有跳跃严格正，平凡表示不能等变注入 $V_{\mathbb Q}$（否则出现跳跃0），
+故 $H^0=0$、$H_f^1=0$；每个整晶体 cocycle 在有理化后为 coboundary，
+清分母得非零 $\lambda$ 的整 coboundary。这与源
+\texttt{exists\_coboundary\_eq\_smul} 的秩零商论证相符。
+源引用 Bloch--Kato (1990) Prop.\ 3.8、Cor.\ 3.8.4 与 Bellaïche (2009)
+Prop.\ 2.8、Thm.\ 2.1；本轮只核对源码引用位置，未独立比对原文。
+底层 Fontaine 正合列、晶体秩有限生成、局部正交最大性的具体供给、
+延拓字符的连续性仍待独立验收。
 
 令 $W_v=\mathrm{obeying}(\mathrm{relationsOn}(Z_f(L)))$（在模 $\ell^m$ 的函数模中），
 $A_m\subset W_v$，不需要等号。
@@ -5883,8 +5970,50 @@ $\widetilde o_2(a,-v-1)\ge\widetilde o_2(a,-u-u'-1)$。
 原配对乘 $p^\kappa$，保留 $\mathrm{letterProj}$。
 再用 \texttt{tau\_pow\_smul\_mem\_ainfLattice\_of\_chi} 在 Tate 格子中消化 $\tau$，
 剩下 $z$ 的 Teichmuller 元属于 Witt 极大理想，故为 smallPart。
-这里只核对指数不等式与配对方向；两次配对的首项格子整性依赖
-\texttt{wittPairing\_mem\_withExponents} 和该 Tate 格子引理。
+这里指数不等式与配对方向已核对。两次配对的实际首项格子整性使用下述 Hodge 展开。
+
+\paragraph{Hodge 基展开与配对的饱和性。}
+源 \texttt{HodgeExpansion.mem\_hodgeFil\_of\_hodge\_basis}：
+在固定整基的坐标下，潜在晶体性给 Hodge 基矩阵
+$A=P\operatorname{diag}(t^{\kappa_j})$（在 $B_{\rm dR}$ 中理解），
+$P\in\mathrm{GL}_d(B_{\rm dR}^+)$，以及源半线性等变关系。
+对泛函 $\mu$，用 $D_j(\mu)=(\mathrm{basisValues}(\mu)A)_j$，
+将 $A^{-1}$ 的第 $j$ 行延拓为泛函 $\nu_j$。
+在整基上有 $\mu=\sum_j D_j(\mu)\nu_j$；
+源 \texttt{apply\_eq\_of\_mem\_fracSpan} 将等式延至
+$\operatorname{Frac}(A_{\inf})$ 张成空间中的待测 $x$。
+不是在所有任意 Witt 张量元素上由有限基取值自动推出相等。
+由 $P$ 整性，若 $\mu(1\otimes T)\subset t^m B_{\rm dR}^+$，
+则 $D_j(\mu)\in t^{m+\kappa_j}B_{\rm dR}^+$。
+矩阵等变关系给 $D_j$ 的相应半线性条件及
+$\nu_j\in\mathrm{formsOfType}(i,\kappa_j)$；
+故若每个 $D_j(\mu)\nu_j(x)$ 属 $\mathrm{Fil}^n$，
+有限和给 $\mu(x)\in\mathrm{Fil}^n$。
+实际 Hodge 基的存在与这些泛函的延拓仍消费源
+\texttt{exists\_hodge\_basis}、\texttt{exists\_functional\_extend}。
+
+对配对 $b$，先在未饱和的整格上使用双线性与
+$\mathrm{Fil}^a\mathrm{Fil}^b\subset\mathrm{Fil}^{a+b}$；
+若 $sy,tx$ 分别落入两侧格子（$s,t$ 属同一允许乘法子幺半群），
+则 $st\,b(y,x)=b(sy,tx)$ 落入目标格子，故有
+\texttt{wittPairing\_mem\_saturateBy}。
+不能由饱和性反推 $b(y,x)$ 已在未饱和格子。
+对每一层及每个目标类型 $v$，将 $\mu\circ b$ 按 Hodge 基展开，
+源类型约束只消费 $u+u'\le v$ 的项；
+相应两因子属于各自深度，乘积在所需 $\mathrm{Fil}^{c''(a,v)}$，
+有限和及 letter projector 给 \texttt{wittPairing\_mem\_withExponents}。
+其中配对须对源群等变，不能仅有 $O$ 双线性。
+此为展开与饱和性的条件式证明，实际 Hodge 类型泛函与
+$\mathrm{valueAt}$ 的逐层识别仍由源接口供给。
+
+Tate 格子的最后一步不能直接由 Witt 范数推出。
+源 \texttt{CokernelKillers.tau\_pow\_smul\_mem\_ainfLattice\_of\_chi}
+要求 $x\in\mathrm{withExponents}(i,\mathrm{stdExponent}(0))$
+且作用为 $\chi^c$，$c\ge0$。
+由 \texttt{mem\_withExponents\_stdExponent\_iff} 得 $x$ 在第0层
+Frobenius 格子，\texttt{frame\_theorem} 给 $\tau^c x$ 落回整格子
+（使用 Tate 跳跃的源符号与幂成员引理）。
+这里 $c=1$；实际 frame theorem 仍须验收，不把其结论当作定义。
 另用 \texttt{isSafe\_smul\_sub} 处理群作用差值，其输入为
 \texttt{pointsOver} 的 invariantsMod 深度条件，而非仅有投影相等。
 传播后的三向量 $x,w,x'$ 分别提升 $p^{e_1}c,p^{e_1}c,p^{e_2}c'$。
