@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--1038行；累计4304源行，本轮862源行，下一断点601--800第1039行（§3.2 Binet--Cauchy 公式）。本轮校订§2.5及§3.1，二十道习题及四道例题；3.1.2、3.1.7、3.1.14原题勘误保留，此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
+源文件 401--600，第6574--9839行；601--800，第1--1284行；累计4550源行，本轮246源行，下一断点601--800第1285行（§3.3 矩阵的逆方阵和秩）。本轮校订§3.2正文、一例及十三道习题；3.2.11第二小题末项待核、3.2.12互补指标勘误；此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -1674,5 +1674,74 @@ $v=\sum_{2r+1\le n}(-1)^r\binom n{2r+1}t^{2r+1}$。因为 $J^2=-I$。
  \binom mk\lambda^{m-k}N_n^k.
 \]
 该有限式亦适用于 $\lambda=0$、$m=0$。
+
+
+\section{Binet--Cauchy 公式}
+\entry{定理3.2.1} 设 $A\in F^{n\times m}$、$B\in F^{m\times n}$，记 $[k]=\{1,\ldots,k\}$，则
+\begin{equation*}
+ \det(AB)=\sum_{\substack{J\subseteq[m]\\|J|=n}}
+       \det A[[n],J]\det B[J,[n]].\tag{3.2.1}
+\end{equation*}
+其中 $n>m$ 时为空和0，$n=m$ 时为 $\det A\det B$。
+证明：记 $A$ 的列为 $a_j$，将 $AB$ 的第 $k$ 列写作 $\sum_j b_{jk}a_j$。由多重线性，
+\[
+ \det(AB)=\sum_{j_1,\ldots,j_n}
+    b_{j_11}\cdots b_{j_nn}\det(a_{j_1},\ldots,a_{j_n}).
+\]
+重复指标项为零。其余项按互异指标的集合 $J=\{i_1<\cdots<i_n\}$ 分组。对每个排列 $\pi$，列行列式等于 $\operatorname{sgn}(\pi)\det A[[n],J]$，相应系数之和正是 $\det B[J,[n]]$，从而得到公式。原稿个别排列项与分组符号错位，此证明按集合与排列明确区分。
+\entry{定理3.2.2} 若 $A$ 为 $n\times m$、$B$ 为 $m\times s$，对 $|I|=|J|=r$ 的行列集合，有
+\begin{equation*}
+ \det(AB)[I,J]=
+ \sum_{\substack{K\subseteq[m]\\|K|=r}}\det A[I,K]\det B[K,J].
+ \tag{3.2.3}
+\end{equation*}
+证明：$(AB)[I,J]=A[I,[m]]B[[m],J]$，应用定理3.2.1。原稿将中间指标 $1,\ldots,m$ 误写为 $1,\ldots,r$，并误写结果列指标上限，现修正。$r>m$ 时为空和0；$r=m$ 时仅有全中间集合这一项。
+若能找到行列式易计算的可逆 $B$，且 $AB$ 易计算，则 $\det A=\det(AB)/\det B$，这也是行列式的一种计算技巧。
+\entry{例3.2.1} 轮回（循环）矩阵 $A_{ij}=a_{(j-i)\bmod n}$，下标从0起。取 $\omega=\exp(2\pi i/n)$、$V_{ij}=\omega^{ij}$ 及 $f(t)=\sum_{k=0}^{n-1}a_kt^k$，则
+$(AV)_{ij}=\omega^{ij}f(\omega^j)$，故 $AV=V\operatorname{diag}(f(1),\ldots,f(\omega^{n-1}))$。$\omega^j$ 两两不同，故 Vandermonde 行列式 $\det V\ne0$，取行列式并消去 $\det V$ 得
+\[
+ \det A=\prod_{j=0}^{n-1}f(\omega^j).
+\]
+系数域不含单位根时可在复数扩域中计算。
+
+\subsection*{习题 3.2}
+\entry{3.2.1} (1) 原题
+$A=\begin{pmatrix}2&0&0&1\\1&3&8&2\\5&1&0&0\end{pmatrix}$、
+$B=\begin{pmatrix}2&3&1\\5&1&1\\7&7&2\\4&2&3\end{pmatrix}$。
+计算 $AB=\begin{pmatrix}8&8&5\\81&66&26\\15&16&6\end{pmatrix}$，行列式为602。按中间指标集合 $123,124,134,234$ 使用公式，各项依次为 $-144,450,760,-464$，和亦为602。
+(2) $A=\begin{pmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\end{pmatrix}$，$B=A^T$，故
+$\det(AB)=(a_1b_2-a_2b_1)^2+(a_1c_2-a_2c_1)^2+(b_1c_2-b_2c_1)^2$。
+\entry{3.2.2} $A$ 为 $5\times6$ 矩阵，对角为0、其余为1；$B$ 的六行依次为
+$(1,3,5,7,9,1),(2,4,6,8,10,1),(0,1,1,1,1,2),(1,0,1,1,1,2),(1,1,0,1,1,2),(1,1,1,0,1,2)$。
+$AB$ 第 $i$ 行为 $B$ 的所有行之和减去其第 $i$ 行，故所求子式
+\[
+ \det(AB)[\{1,3,5\},\{2,4,6\}]
+ =\begin{vmatrix}7&11&9\\9&17&8\\9&17&8\end{vmatrix}=0.
+\]
+\entry{3.2.3} 设 $H=\begin{pmatrix}A&0\\-I&B\end{pmatrix}$。由 Laplace 展开 $\det H=\det A\det B$。对上方行块加下方行块的 $A$ 倍，得到 $\begin{pmatrix}0&AB\\-I&B\end{pmatrix}$。交换两组各 $n$ 列后为块下三角矩阵，故 $\det H=(-1)^{n^2+n}\det(AB)=\det(AB)$。由此独立证明方阵乘法公式。
+\entry{3.2.4} 若 $A$ 可逆，$\operatorname{adj}A=(\det A)A^{-1}$，故 $\det(\operatorname{adj}A)=(\det A)^{n-1}$。一般情形将 $A$ 替换为 $A+tI$，等式两端为多项式且对除有限个 $t$ 外成立，故在 $t=0$ 成立；$n=1$ 时伴随为 $(1)$，右端按零次幂为1解释。
+\entry{3.2.5} 对实 $2\times n$ 矩阵 $A$ 的两行 $a,b$，直接展开 $\det(AA^T)$ 并与 Binet--Cauchy 比较，得
+\[
+ \left(\sum_j a_j^2\right)\left(\sum_j b_j^2\right)
+ -\left(\sum_j a_jb_j\right)^2
+ =\sum_{j<k}(a_jb_k-a_kb_j)^2\ge0.
+\]
+等号成立当且仅当全部二阶子式为零，即两行线性相关（含零向量）。原稿用逐分量比值表述，未覆盖分母为零，现改为无除法条件。
+\entry{3.2.6} 对实 $n\times m$ 矩阵 $A,B$，令 $u_J=\det A[[n],J]$、$v_J=\det B[[n],J]$。由 Binet--Cauchy，三个行列式分别为 $\sum_Ju_J^2,\sum_Jv_J^2,\sum_Ju_Jv_J$。对这些实数应用 Cauchy 不等式即得
+$\det(AA^T)\det(BB^T)\ge(\det(AB^T))^2$；$n>m$ 时均为0。
+\entry{3.2.7} 取 $A$ 的行集合 $I$，则 $(AA^T)[I,I]=A[I,[m]]A[I,[m]]^T$，故其行列式为对应子式平方之和，非负。
+\entry{3.2.8} 对同阶 $A,B$，全部 $k$ 阶主子式之和为 $\sum_{|I|=|J|=k}\det A[I,J]\det B[J,I]$。交换 $I,J$ 即得到 $BA$ 的同阶主子式之和。结合习题2.4.15的特征多项式系数公式，$\det(\lambda I-AB)=\det(\lambda I-BA)$。
+\entry{3.2.9} $C=\begin{pmatrix}\lambda I_n&-A\\-B&I_m\end{pmatrix}$，取 $P=\operatorname{diag}(I_n,\lambda I_m)$。在 $PC=\begin{pmatrix}\lambda I_n&-A\\-\lambda B&\lambda I_m\end{pmatrix}$ 中将上方行块加上下方行块的 $A/\lambda$ 倍（$\lambda\ne0$），得行列式 $\lambda^m\det(\lambda I_n-AB)$。对 $CP=\begin{pmatrix}\lambda I_n&-\lambda A\\-B&\lambda I_m\end{pmatrix}$ 用左上块消去左下块，得行列式 $\lambda^n\det(\lambda I_m-BA)$。两边均为多项式，故 $\lambda=0$ 时两式仍成立。由 $\det(PC)=\det(CP)$ 得原式(3.2.5)。
+\entry{3.2.10} 令 $I=\{i,j\}$、$J=\{k,p\}$。原题左端是 $\det(\operatorname{adj}A)[J,I]$。应用下题3.2.12的互补子式公式（取 $k=2$）即得
+$(-1)^{i+j+k+p}\det A[I^c,J^c]\det A$。
+\entry{3.2.11} (1) 设 $S$ 的上邻对角为1、左下角为 $\mu$，其余为0。原矩阵为 $f(S)$，$f(t)=\sum_{k=0}^{n-1}a_kt^k$。当 $\mu\ne0$，$z^n=\mu$ 的根互异，向量 $(1,z,\ldots,z^{n-1})^T$ 为 $S$ 的特征向量，并组成可逆 Vandermonde 矩阵。故行列式为 $\prod_{z^n=\mu}f(z)$。$\mu=0$ 时原矩阵上三角，值为 $a_0^n$，与按重数计根的乘积一致。$n=1$ 时直接为 $a_0$。
+(2) 原稿末列的矩指标依照 Hankel 规律应为 $s_{2n-2}$ 而非 $s_{2n-1}$。按 $H_{ij}=s_{i+j-2}$、$s_k=\sum_{\ell=1}^n x_\ell^k$，则 $H=VV^T$，$V_{ij}=x_j^{i-1}$，故 $\det H=\prod_{i<j}(x_j-x_i)^2$。若原稿末项确为 $s_{2n-1}$ 而其余均按 Hankel 规律，则另加 $(s_{2n-1}-s_{2n-2})\det(s_{i+j-2})_{1\le i,j<n}$，由行列式对该元素线性得到。确切原题待核。
+\entry{3.2.12（Jacobi 互补子式公式，指标勘误）} 对 $|I|=|J|=k$，
+\[
+ \det(\operatorname{adj}A)[I,J]
+ =(-1)^{\sum I+\sum J}(\det A)^{k-1}\det A[J^c,I^c].
+\]
+原稿右端把补行、补列写成 $I^c,J^c$，与左端伴随矩阵的转置关系不符。证明：将 $A$ 的行按 $J,J^c$、列按 $I,I^c$ 重排为 $M$，则 $\det M=\varepsilon\det A$，其中 $\varepsilon=(-1)^{\sum I+\sum J}$，并且 $M^{-1}$ 的左上 $k$ 阶块是 $A^{-1}[I,J]$。若 $M$ 及右下块 $D=A[J^c,I^c]$ 可逆，由 Schur 消元（直接分块行倍加）得 $\det M=\det D\det(M_{11}-M_{12}D^{-1}M_{21})$，而逆矩阵左上块为括号中矩阵的逆。故 $\det A^{-1}[I,J]=\det D/\det M$。乘以 $(\det A)^k$ 得公式。一般情形在重排后的 $M$ 上加 $tI$，整体及右下块除有限个 $t$ 外可逆；两边均为多项式，故 $t=0$ 时也成立。$k=n$ 时空补块行列式为1。排列符号 $\delta_{j_1\cdots j_n}^{i_1\cdots i_n}$ 正等于 $\varepsilon$，与原题记号相容。
+\entry{3.2.13} 对 $n\ge2$，满秩 $A$ 的伴随为 $(\det A)A^{-1}$，故满秩；秩 $n-1$ 时有非零余子式且全部二阶伴随子式由上题为零，故伴随秩1；秩小于 $n-1$ 时全部余子式为零，故伴随秩0。三类互斥且穷尽，亦证明各逆命题。若 $A$ 可逆，由伴随公式及3.2.4得 $\operatorname{adj}(\operatorname{adj}A)=(\det A)^{n-2}A$；多项式微扰将结论扩展至奇异矩阵。$n=2$ 时右端直接为 $A$；$n=1$ 时伴随恒为 $(1)$，原题秩分类及负幂表达不适用。最后 $\operatorname{adj}(AB)=\operatorname{adj}B\operatorname{adj}A$ 见习题3.1.4。
 
 \end{document}
