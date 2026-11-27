@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.327（Hodge展开与晶体余限制）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.328（Fontaine基本列与Frame格子）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -5380,7 +5380,31 @@ $\lambda a\mapsto \zeta_{\ell^m}^{a}$ 为加法字符，
 对两侧 cocycle 子群使用核像基数，配对的自然性给两组诱导正交条件，
 将两个较小模的乘积上界相乘。
 不假定连续 $Z^1$ 对短正合列右正合；源使用实际像、核及相应延拓。
-逐级化简的底层 Kummer、循环类非退化和延拓条件仍待独立验收。
+平凡模的 Kummer 非退化可具体归约如下。
+令 $M=\mathbb F_\ell^d$ 带平凡作用，$D=Z^1(K,M^*)$，
+$C=Z^1(K,M)$。此处 $M^*=\operatorname{Hom}(M,\mu_\ell)$
+仍有 cyclotomic 作用，不假设 $K$ 含 $\mu_\ell$。
+若 $z\in C$ 杀全部 $D$ 的 cup，则对每个线性坐标
+$f:M\to\mathbb F_\ell$，以及每个 $a\in K^\times$ 的 Kummer cocycle，
+$f\circ z$ 与该 Kummer 类的 cup 为零（利用配对自然性）。
+源 \texttt{kummer\_cup\_eq\_neg\_cyclicClass} 将其识别为相应循环类，
+允许整体负号，但零值不受影响。
+局部类域论的循环类不变量给：若连续字符
+$\chi: G_K\to\mathbb Q/\mathbb Z$ 对所有 $a\in K^\times$ 的循环类为零，
+则 $\chi=0$（源 \texttt{char\_eq\_zero\_of\_cyclicClass\_eq\_zero}，
+利用有限核指数及 \texttt{cyclicClass\_spec}）。
+因此每个 $f\circ z=0$，由坐标分离得 $z=0$；
+这是平凡作用侧的零根，不要求对偶侧 cocycle 的根也为零。
+源 Kummer 计数给 $|Z^1(K,\mu_\ell)|=\ell^{[K:\mathbb Q_\ell]+2}$：
+经典解释为 $H^1(K,\mu_\ell)\simeq K^\times/(K^\times)^\ell$，
+其阶为 $\ell^{[K:\mathbb Q_\ell]+1}|\mu_\ell(K)|$，
+再乘 $|B^1(K,\mu_\ell)|=\ell/|\mu_\ell(K)|$。
+故 $|D|=|M|^{[K:\mathbb Q_\ell]+2}$。
+有限群配对的零根给任意 $C$ 子群与其正交侧的乘积至多 $|D|$，
+这才是一般逐级化简的底例。
+此处 Kummer 同构、局部单位结构及循环类不变量仍须由实际源或经典文献验收，
+不可利用待证 GRH 的任何解析结论。
+一般模的短正合列延拓条件仍待独立验收。
 
 \paragraph{晶体余限制的有限陪集构造。}
 源 \texttt{HodgeTateProjectors.holdsCorestrictions}：
@@ -5456,7 +5480,17 @@ $\dim Z_f^1(V_{\mathbb Q})=\operatorname{rank}T+[K:\mathbb Q_\ell]\#\{j\in J:j<0
 上述经典正合列只是同一秩计算的传统接口，未核验文献版本及全部前件。
 $Z_f(T)$ 是源晶体 coboundary 条件在整函数模中的原像；
 有理晶体 cocycle 连续时，紧群上的像有界，乘统一 $\ell$ 幂可整化。
-源证明有限生成性，不从无限函数模的 Noetherian 性（一般不成立）推出。
+有限生成性还可用下列独立代数论证（源使用
+\texttt{AmaxStructure.free\_finite\_of\_rank\_le} 的 adic basis 版本）。
+设 $U=\mathbb Q_\ell Z_f(T)\subseteq\operatorname{Map}(\Gamma,T[1/\ell])$
+已有有限维数 $d_0$。所有取值映射的核的交为0。
+若当前有限个取值映射的共同核非零，选其中一个非零函数及其非零取值点；
+加入该点严格降低核维数。至多 $d_0$ 次后有有限点集 $F_0$，
+评价 $U\to(T[1/\ell])^{F_0}$ 单射。
+限制到整 $Z_f(T)$ 得单射到有限自由 $\mathbb Z_\ell$ 模 $T^{F_0}$；
+DVR 的子模定理给有限自由性，无须假定无限函数模 Noetherian，
+亦无须先证明 $Z_f(T)$ 在函数空间拓扑中闭。
+此论证只消费有限有理秩（不能反向用于证明该秩公式）。
 由非零标量饱和性，
 $Z_f(T)\cap\ell^m T^\Gamma_{\rm fun}=\ell^m Z_f(T)$，
 其中 $T^\Gamma_{\rm fun}$ 表示所有函数而非不变向量。
@@ -5470,8 +5504,45 @@ $Z_f(T)\cap\ell^m T^\Gamma_{\rm fun}=\ell^m Z_f(T)$，
 \texttt{exists\_coboundary\_eq\_smul} 的秩零商论证相符。
 源引用 Bloch--Kato (1990) Prop.\ 3.8、Cor.\ 3.8.4 与 Bellaïche (2009)
 Prop.\ 2.8、Thm.\ 2.1；本轮只核对源码引用位置，未独立比对原文。
-底层 Fontaine 正合列、晶体秩有限生成、局部正交最大性的具体供给、
-延拓字符的连续性仍待独立验收。
+底层 Fontaine 正合列、局部正交最大性的具体供给、
+延拓字符的连续性仍待独立验收；有限生成已归约到有限有理秩。
+
+\paragraph{Fontaine 基本列：源的实际满射与核。}
+源 \texttt{PeriodRings/BdR.lean} 第209行
+\texttt{Bcris.fundamental\_sequence\_surjective} 不是直接陈述上面的上同调正合列，
+而是对任意 $a\in B$、$\beta\in B_{\rm dR}$ 给
+$y\in B$、$x\in B_{\rm dR}^+$，使
+\[
+ \varphi y-y=a,\qquad x=y-\beta .
+\]
+此处 $B$ 指源名为 \texttt{Bcris} 的具体 period 环；
+在未核对环比较前不将它与文献中每一种 $B_{\rm cris}$ 记号互换。
+于是映射 $B\to B\oplus B_{\rm dR}/B_{\rm dR}^+$，
+$y\mapsto(\varphi y-y,\bar y)$ 满射。
+核是 $B^{\varphi=1}\cap B_{\rm dR}^+$，源使用
+\texttt{exists\_padic\_eq\_of\_frobEnd\_fixed} 识别为 $\mathbb Q_\ell$。
+满射的源证明分两次修正：
+先由 $\mu=\xi\tau$、$\tau$ 在 $B_{\rm dR}^+$ 为单位、
+$\xi$ 为 uniformizer 及 $\xi$ 幂近似，选 $y_0\in B$
+与 $\beta$ 同余模 $B_{\rm dR}^+$；
+再对 $a_0=a-(\varphi-1)y_0$ 清 $\mu$ 的幂至源 $B^+$。
+源 \texttt{exists\_Ainf\_approx} 以 $\ell$ 幂清分母后作整近似，
+解 $A_{\inf}$ 中 $\varphi(c)-\xi^m c=e$，
+并用 $\varphi(\xi)$ 与 $\ell$ 的相关整除关系分解剩余项。
+这里一般系数的 Witt 方程亦可逐坐标解：
+第 $j$ 坐标方程为 $X^\ell-s_0^{\ell^j}X=b_j$，
+其中 $b_j$ 由前 $j$ 个坐标确定；整系数给整根。
+源最后选的见证形为
+$y=y_0+c/s-\mu d$，$x=c/t-\mu d-x_0$，
+其中 $x_0=\beta-y_0$，$s$ 是 $B$ 的单位，
+$t$ 是 $B_{\rm dR}^+$ 的单位（两者在相应 period 环中为同一标量的像）。
+因此只在已证明可逆的环中使用 $s^{-1},t^{-1}$，
+不在 $A_{\inf}$ 中把 $\mu,\xi$ 或 $\ell$ 当成单位。
+源最终的两个 \texttt{linear\_combination} 分别核对同余及差分；
+上述为见证结构与实际调用的核查，尚未逐项验收
+$B^+$ 近似、相关整除分解与环比较，不能宣称基本列的底层证明已闭合。
+该满射进入晶体秩证明时还需要源 Hodge 基及局部不变域的维数，
+不能直接由 period 环正合列对任意表示取不变元而假定仍右正合。
 
 令 $W_v=\mathrm{obeying}(\mathrm{relationsOn}(Z_f(L)))$（在模 $\ell^m$ 的函数模中），
 $A_m\subset W_v$，不需要等号。
@@ -6013,7 +6084,56 @@ Tate 格子的最后一步不能直接由 Witt 范数推出。
 由 \texttt{mem\_withExponents\_stdExponent\_iff} 得 $x$ 在第0层
 Frobenius 格子，\texttt{frame\_theorem} 给 $\tau^c x$ 落回整格子
 （使用 Tate 跳跃的源符号与幂成员引理）。
-这里 $c=1$；实际 frame theorem 仍须验收，不把其结论当作定义。
+这里 $c=1$；所消费的 frame theorem 可进一步追踪如下。
+
+\paragraph{Frame theorem 的矩阵见证与格子整性。}
+源 \texttt{WachKisin/FrameTheorem.lean} 第52行，令
+$h=\mathrm{jumpBound}$ 为绝对跳跃的最小自然数上界，
+$\mathfrak S$ 为 chart 的系数环，$E$ 为 Eisenstein 元。
+源 \texttt{PeriodMatrixFrame.IsPeriodMatrix.exists\_frame} 对已构造的 period 矩阵 $U$
+给出整矩阵 $Q,L$、bicommutant 系数矩阵 $Z$、$B^+$ 系数矩阵 $Z'$、
+$\mathfrak S$ 上矩阵 $B_0$，满足（不同环中的像省略）
+\[
+ QL=\tau^hI,\quad UZ=E^hQ,\quad Z'Z=E^hI,\qquad
+ \varphi(Q)=vQB_0 ,
+\]
+其中 $v$ 为源的单位；对固定 $\Lambda,\theta(z)$ 的 $g$，有 $gZ=ZG_g$，
+$G_g$ 系数在 $A_{\inf}$ 的像中。
+不主张 $Q,L$ 可在 $A_{\inf}$ 中求逆，也不假设 $B_0$ 可逆。
+以原整基 $e_i$ 记 $s(t)=\sum_i t_i e_i$，
+定义 $n_i$ 使 $\tau^h n_i=s(Qe_i^{\rm coord})$；
+$\tau$ 在 $W(F)$ 中为单位，故存在且唯一。
+令 $\nu(t)=\sum_i t_i n_i$，则
+$\tau^h\nu(t)=s(Qt)$。设 $N_0$ 为 $n_i$ 的 $A_{\inf}$ 张成。
+立即有 $\tau^h N_0\subseteq A_{\inf}\otimes T$；
+对任意 $x=s(t)$，取 $Lt$ 得
+$\tau^h\nu(Lt)=s(QLt)=\tau^h s(\tau^h t)$，
+从而 $\nu(Lt)=\tau^h x$，
+即 $\tau^h(A_{\inf}\otimes T)\subseteq N_0$。
+这里消去发生在 $\tau$ 可逆的环境 Witt 模。
+源证明 $N_0=\mathrm{kisinAinf}$ 的关键不是这两个夹逼本身：
+对 $x$ 在定义的 Kisin 格子，先乘某 $\tau$ 幂取得 $\nu(t)$ 表达；
+源 \texttt{tau\_dvd\_of\_theta\_frobEnd} 由所有正 Frobenius 层的
+$\theta(\varphi^{j+1}t_i)=0$ 给 $\tau\mid t_i$。
+通过 \texttt{FrameTheorem} 中的泛函反向检测恒等式
+（以 $Z'Z=E^hI$ 消去矩阵 $Z$），将 Kisin 格子的逐层过滤条件
+转成这一整除。对公共 $\tau$ 幂归纳下降，才得到 $x\in N_0$。
+反向 $n_i\in\mathrm{kisinAinf}$ 则由 $UZ=E^hQ$ 的泛函公式、
+bicommutant 取值与其余层 $E$ 因子互素给出。
+实际逐层除性仍须审计；不以夹逼替代等号。
+源再利用系数回缩保持关系，得到
+$\mathrm{kisinAinf}=A_{\inf}\cdot\mathrm{kisinModule}$，
+并给 $E^h$（源单位写法 $\mathrm{frobEUnit}(0)^h$）
+乘 Frobenius 后的 $\mathfrak S$ 格子稳定性。
+另外，只有 $3e_K\le p^l,\ e_K A\le p^l\delta$ 时，
+第 $l$ 层 valueFieldPoints 乘 $p^{4\delta}$ 后才由
+模 $\mathrm{Fil}^A$ 不变的向量在 $\mathfrak S$ 上张成；
+该结论独立消费 \texttt{radius\_lemma}，不可由前述整矩阵等式直接推出。
+源还给晶体泛函检测 $d\cdot\mathrm{kisinAinf}$ 的充分条件，
+要求 $d$ 满足 $d\mid E^m r$ 在 $B^+$ 的像中成立时能推出 $d\mid r$ 于 $A_{\inf}$；
+这一整除前件不可省略。
+本段已经展开两侧夹逼并定位实际格子相等、下降及半线性条件；
+底层 \texttt{exists\_frame}、\texttt{radius\_lemma} 与逐层除性尚未独立验收。
 另用 \texttt{isSafe\_smul\_sub} 处理群作用差值，其输入为
 \texttt{pointsOver} 的 invariantsMod 深度条件，而非仅有投影相等。
 传播后的三向量 $x,w,x'$ 分别提升 $p^{e_1}c,p^{e_1}c,p^{e_2}c'$。
