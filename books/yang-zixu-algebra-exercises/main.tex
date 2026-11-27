@@ -2981,9 +2981,426 @@ L_2^{-1}L_1=D_2U_2U_1^{-1}D_1^{-1}.
 \sol 字面结论不成立。取 $A=2I_3$，则满足两假设，而 $A+I=3I_3,A-I=I_3$ 均秩3。原解实际使用 $A^2=I$。若将假设改为 $A^2=I,A\ne\pm I$，则两个矩阵均非零，且由第593题秩之和为3，只能一个秩1、另一个秩2，结论成立。
 \note 等号与不等号冲突，明确保留字面反例和符合原解的修正命题。
 
-% 第8轮：521--594，共74个题号；累计594/1112，尚未录入595--1112，共518题。
-% 来源：401--600 Markdown 第521至594题；第553、565、594题面与原解冲突，双重读法均给出。
-% 本轮数值复核：558、572共5个逆矩阵，用SymPy精确求逆并检验乘积；553与565两种读法共20次精确行列式复算；569初等矩阵分解用符号乘法检验。其余以独立推导、边界检查和校勘说明为主。
+
+\qitem{595} 设 $n$ 阶方阵 $A$ 满足 $A^2=A$，证明 $r(A)+r(A-I)=n$。
+\sol $\operatorname{im}(I-A)=\ker A$：一方面 $A(I-A)=0$，另一方面对 $v\in\ker A$ 有 $(I-A)v=v$。故由秩零度定理得 $r(I-A)=n-r(A)$。
+\qitem{596} 证明秩为 $r$ 的矩阵可写成 $r$ 个秩1矩阵的和。
+\sol 取 $A$ 的列空间的一组基 $u_1,\ldots,u_r$，写 $A=UV$，其中 $U=(u_1,\ldots,u_r)$，$V$ 为表示各列的系数矩阵。因 $r(V)=r$，其每行 $v_i^{\mathsf T}$ 非零；故
+\[
+A=\sum_{i=1}^r u_i v_i^{\mathsf T}
+\]
+是 $r$ 个秩1矩阵的和。$r=0$ 时为空和。
+\qitem{597} 证明 $r(AB-I)\le r(A-I)+r(B-I)$。
+\sol 由 $AB-I=A(B-I)+(A-I)$，应用和的秩不等式及乘积秩上界即得。
+\qitem{598} 设 $A,B,C$ 分别为 $m\times n,n\times s,s\times t$ 矩阵，证明 Frobenius 不等式
+\[
+r(ABC)\ge r(AB)+r(BC)-r(B).
+\]
+\sol 令 $W=\operatorname{im}B,V=\operatorname{im}(BC)\subseteq W$。将线性映射 $A$ 限制在两空间，由秩零度定理，
+\[
+r(AB)-r(ABC)=\dim W-\dim V
+-\dim(W\cap\ker A)+\dim(V\cap\ker A)
+\le\dim W-\dim V.
+\]
+移项即得。
+\qitem{599} 证明对任意整数 $m\ge0$，
+\[
+(m+1)r(A^2)\le r(A^{m+2})+mr(A).
+\]
+\sol 第598题用于 $A^{k-1},A,A$ 得 $r(A^{k+1})\ge r(A^k)+r(A^2)-r(A)$（$k\ge2$）。从 $k=2$ 到 $m+1$ 逐项相加，得 $r(A^{m+2})-r(A^2)\ge m[r(A^2)-r(A)]$，即所求。
+\note MD 的归纳起步将减去 $r(A)$ 误识为等号；上式为正确递推。
+\qitem{600} 设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times s$ 矩阵，证明 Sylvester 不等式 $r(AB)\ge r(A)+r(B)-n$。
+\sol $r(AB)=\dim\operatorname{im}B-\dim(\operatorname{im}B\cap\ker A)\ge r(B)-(n-r(A))$。亦可在第598题取中间矩阵为 $I_n$。
+\qitem{601} 证明 $r(AB+A+B)\le r(A)+r(B)$。
+\sol 将左侧矩阵写为 $A(B+I)+B$，由和及乘积的秩不等式即得。
+\qitem{602} 设 $A,C$ 为 $m\times n$ 矩阵，$B,D$ 为 $n\times s$ 矩阵，证明 $r(AB-CD)\le r(A-C)+r(B-D)$。
+\sol $AB-CD=(A-C)B+C(B-D)$，由秩的基本不等式得结论。
+\qitem{603} 设 $r(A)=r$，$A$ 为 $m\times n$ 矩阵。证明存在可逆 $P,Q$，使 $PA$ 后 $m-r$ 行为零、$AQ$ 后 $n-r$ 列为零。
+\sol 初等行变换将 $A$ 化为行阶梯形矩阵，非零行恰有 $r$ 个；其变换矩阵即 $P$。对 $A^{\mathsf T}$ 同样操作并转置，得到所需 $Q$。
+\qitem{604} 设 $A$ 为秩 $r$ 的 $n$ 阶方阵，证明存在可逆 $P$ 使 $PAP^{-1}$ 后 $n-r$ 行为零。
+\sol 取第603题中的 $P$ 使 $PA$ 后 $n-r$ 行为零；右乘任意矩阵均保持这些零行，尤其右乘 $P^{-1}$ 即得。
+\qitem{605} 若 $A,B$ 同为 $m\times n$ 矩阵，且 $A=BU,B=AV$，证明存在可逆 $T$ 使 $B=AT$。
+\sol 两矩阵列空间相同，秩均为 $r$。取共同列空间的一组基 $u_1,\ldots,u_r$。分别取 $a_i,b_i$ 满足 $Aa_i=Bb_i=u_i$，再分别以 $\ker A,\ker B$ 的基补足为 $F^n$ 的基。令 $T$ 将每个 $b_i$ 映到 $a_i$，并将补足的 $\ker B$ 基逐个映到 $\ker A$ 基。此映射可逆，且在所取基上均满足 $AT=B$，故矩阵相等。
+\qitem{606} 设 $A$ 为 $m\times n$、$B$ 为 $n\times s$ 矩阵。证明：(1) $r(A)=n$ 时 $r(AB)=r(B)$；(2) $r(B)=n$ 时 $r(AB)=r(A)$。
+\sol (1) $\ker A=0$，故 $A$ 在 $\operatorname{im}B$ 上单射，保持其维数。(2) $\operatorname{im}B=F^n$，故 $\operatorname{im}(AB)=\operatorname{im}A$。
+\qitem{607} 证明 $m\times n$ 矩阵 $A$ 的秩为 $r$ 当且仅当 $A=GC$，其中 $G,C$ 分别为秩均为 $r$ 的 $m\times r,r\times n$ 矩阵。
+\sol 必要性：取 $r$ 个基列组成 $G$，以各列表示系数组成 $C$；$G$ 满列秩，第606题推出 $r(C)=r(A)=r$。充分性同样由第606题得 $r(GC)=r(C)=r$。$r=0$ 时取空内维的零乘积。
+\section{矩阵方程}
+\qitem{608} 解
+\[
+\begin{pmatrix}3&5\\1&2\end{pmatrix}X=
+\begin{pmatrix}4&-1&2\\3&0&-1\end{pmatrix}.
+\]
+\sol 左系数矩阵行列式为1，逆为 $\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$，故唯一解
+\[
+X=\begin{pmatrix}-7&-2&9\\5&1&-5\end{pmatrix}.
+\]
+\note MD 两种解法的第1行第2元符号不一致；代回第二列可知必须为 $-2$。
+\qitem{609} 解
+\[
+X\begin{pmatrix}1&0&5\\1&1&2\\1&2&5\end{pmatrix}
+=\begin{pmatrix}1&1&2\\0&0&-6\end{pmatrix}.
+\]
+\sol 右系数矩阵 $A$ 的行列式为6，且
+\[
+A^{-1}=\tfrac16\begin{pmatrix}1&10&-5\\-3&0&3\\1&-2&1\end{pmatrix}.
+\]
+右乘此逆矩阵得到唯一解 $X=\begin{pmatrix}0&1&0\\-1&2&-1\end{pmatrix}$。
+\qitem{610} 解
+\[
+\begin{pmatrix}2&1\\-2&3\end{pmatrix}X
+\begin{pmatrix}-2&-1\\1&1\end{pmatrix}
+=\begin{pmatrix}-2&3\\-6&1\end{pmatrix}.
+\]
+\sol 两系数矩阵分别记为 $A,B$，右端为 $C$。$\det A=8,\det B=-1$，故唯一解为
+\[
+X=A^{-1}CB^{-1}
+=\begin{pmatrix}0&1\\-2&1\end{pmatrix}
+\begin{pmatrix}-1&-1\\1&2\end{pmatrix}
+=\begin{pmatrix}1&2\\3&4\end{pmatrix}.
+\]
+\note MD 将 $C$ 漏写一列，并把求解等号识为减号。
+\qitem{611} 设 $A=\begin{pmatrix}4&2&3\\1&1&0\\-1&2&3\end{pmatrix}$，解 $AX=A+2X$。
+\sol 化为 $(A-2I)X=A$，其中 $\det(A-2I)=-1$，故唯一解为
+\[
+X=\begin{pmatrix}3&-8&-6\\2&-9&-6\\-2&12&9\end{pmatrix}.
+\]
+直接相乘可验证 $(A-2I)X=A$。
+\qitem{612} 设 $A,B$ 分别为 $m\times n,m\times s$ 矩阵，证明 $AX=B$ 有解当且仅当 $r(A)=r([A\mid B])$，并讨论解的个数。
+\sol 按列分解为 $Ax_j=b_j$，相容性等价于 $B$ 的每列属于 $A$ 的列空间，即所给秩条件。有解时每列的自由参数数为 $n-r(A)$，故总自由参数数为 $s(n-r(A))$。$s>0$ 时，$r(A)=n$ 唯一可解，$r(A)<n$ 在数域上有无穷多解。
+\qitem{613} 判断下列矩阵方程 $AX=B$ 的可解性，并给出解：
+\[
+\begin{aligned}
+A_1&=\begin{pmatrix}1&0&1\\2&0&2\end{pmatrix},&
+B_1&=\begin{pmatrix}1&0&1&-1\\1&0&1&-1\end{pmatrix},\\
+A_2&=\begin{pmatrix}1&0&1\\2&1&0\end{pmatrix},&
+B_2&=\begin{pmatrix}1&0&1&0\\2&0&2&0\end{pmatrix}.
+\end{aligned}
+\]
+\sol (1) $r(A_1)=1$，但 $r([A_1\mid B_1])=2$，无解。(2) $r(A_2)=2$，满行秩，故有解。令 $u=(1,0,1,0)$，任取四维行向量 $v$，所有解为
+\[
+X=\begin{pmatrix}u-v\\2v\\v\end{pmatrix}.
+\]
+自由参数4个。
+\qitem{614} 设 $A,B$ 分别为 $n\times s,m\times s$ 矩阵，证明 $XA=B$ 有解当且仅当 $r(A)=r\binom AB$，并讨论解的个数。
+\sol 转置化为 $A^{\mathsf T}X^{\mathsf T}=B^{\mathsf T}$，第612题给所需秩条件。相容时自由参数数为 $m(n-r(A))$，$m>0$ 时，秩为 $n$ 恰当唯一可解，否则有无穷多解。
+\qitem{615} 设 $A$ 为 $m\times n$ 矩阵，证明对任意 $n\times s$ 矩阵 $B,C$（$s>0$），$AB=AC\Rightarrow B=C$ 当且仅当 $r(A)=n$。
+\sol 满列秩时，$A(B-C)=0$ 的每列只能为零。若 $r(A)<n$，取非零 $v\in\ker A$，令 $B$ 首列为 $v$、其他列为零，$C=0$，即得反例。
+\qitem{616} 证明任意 $m\times n$ 矩阵 $A$ 的方程 $AXA=A$ 必有解。
+\sol 设 $PAQ=J=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$，其中 $P,Q$ 可逆，$J$ 为 $m\times n$ 矩阵。因 $JJ^{\mathsf T}J=J$，取 $X=QJ^{\mathsf T}P$ 即满足原式。
+\qitem{617} 设 $A,B,C$ 分别为 $m\times n,s\times t,m\times t$ 矩阵，证明 $AXB=C$ 有解当且仅当
+\[
+r(A)=r([A\mid C]),\qquad r(B)=r\binom BC.
+\]
+\sol 必要性：$C= A(XB)=(AX)B$，分别应用第612、614题。充分性：由第616题取 $G,H$ 满足 $AGA=A,BHB=B$。秩条件意味着存在 $U,V$ 使 $C=AU=VB$，故 $AGC=C,CHB=C$。取 $X=GCH$，则 $AXB=AGCHB=C$。
+\qitem{618} 在第617题尺寸下，若 $r(A)=r([A\mid C])=n$ 且 $r(B)=r\binom BC=s$，证明 $AXB=C$ 唯一可解。
+\sol 第617题保证存在解。$A$ 满列秩、$B$ 满行秩，故分别存在左逆 $L$ 和右逆 $R$，使 $LA=I_n,BR=I_s$。任一解均满足 $X=LCR$，故唯一。
+\note MD 第二个秩条件中两秩之间误用减号，改为等号。
+\part{下册}
+\chapter{二次型}
+\section{二次型的矩阵与合同}
+在特征零数域上，二次型 $f(x)=x^{\mathsf T}Ax$ 约定用唯一的对称矩阵 $A$ 表示：平方项系数等于对角元，混合项系数等于相应非对角元的两倍。可逆线性代换 $x=Cy$ 对应合同变换 $A\mapsto C^{\mathsf T}AC$。
+\qitem{619} 写出下列二次型的矩阵：
+\[
+\begin{aligned}
+f_1&=3x_1^2-2x_1x_2+x_2^2,\\
+f_2&=(a_1x_1+a_2x_2+a_3x_3)^2,\\
+f_3&=x_1^2+3x_2^2-x_3^2+x_1x_2-2x_1x_3+3x_2x_3,\\
+f_4&=f_3\quad\text{（作为四元二次型）}.
+\end{aligned}
+\]
+\sol 令 $a=(a_1,a_2,a_3)^{\mathsf T}$，则各矩阵分别为
+\[
+A_1=\begin{pmatrix}3&-1\\-1&1\end{pmatrix},\quad A_2=aa^{\mathsf T},\quad
+A_3=\begin{pmatrix}1&1/2&-1\\1/2&3&3/2\\-1&3/2&-1\end{pmatrix},
+\quad A_4=\operatorname{diag}(A_3,0).
+\]
+\note 第4问的题号在两份MD中均脱落，保留四元题面的零行零列。
+\qitem{620} 写出以下六个对称矩阵对应的二次型：
+\[
+\begin{aligned}
+A_1&=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},&
+A_2&=\operatorname{diag}(3,-1,2),\\
+A_3&=\begin{pmatrix}1&1&2\\1&2&3\\2&3&3\end{pmatrix},&
+A_4&=\operatorname{diag}(A_3,0),\\
+A_5&=\begin{pmatrix}0&1/2&1&0\\1/2&1&-1&-3\\1&-1&2&0\\0&-3&0&-1\end{pmatrix},\\
+A_6&=\begin{pmatrix}0&1/2&0&0\\1/2&1&0&-3\\0&0&0&0\\0&-3&0&-1\end{pmatrix}.
+\end{aligned}
+\]
+\sol 由 $f=\sum_i a_{ii}x_i^2+2\sum_{i<j}a_{ij}x_ix_j$，得到
+\[
+\begin{aligned}
+f_1&=2x_1x_3+x_2^2,\quad f_2=3x_1^2-x_2^2+2x_3^2,\\
+f_3&=x_1^2+2x_2^2+3x_3^2+2x_1x_2+4x_1x_3+6x_2x_3,\\
+f_4&=f_3\quad\text{（四元）},\\
+f_5&=x_2^2+2x_3^2-x_4^2+x_1x_2+2x_1x_3-2x_2x_3-6x_2x_4,\\
+f_6&=x_2^2-x_4^2+x_1x_2-6x_2x_4.
+\end{aligned}
+\]
+\qitem{621} 求 $x^{\mathsf T}Mx$ 的对称矩阵，其中
+\[
+M_1=\begin{pmatrix}2&1\\3&1\end{pmatrix},\qquad
+M_2=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}.
+\]
+\sol 反对称部分不贡献二次型，故矩阵为 $(M+M^{\mathsf T})/2$，分别是 $\begin{pmatrix}2&2\\2&1\end{pmatrix}$ 与 $\begin{pmatrix}1&3&5\\3&5&7\\5&7&9\end{pmatrix}$。
+\qitem{622} 若 $A,B$ 对称且 $x^{\mathsf T}Ax=x^{\mathsf T}Bx$ 恒成立，证明 $A=B$。
+\sol 比较平方项得 $a_{ii}=b_{ii}$；比较混合项得 $2a_{ij}=2b_{ij}$（$i<j$）。特征零且矩阵对称，故所有元素相等。
+\note MD 统一将平方项系数写成 $2a_{ii}$，此处单独处理对角项。
+\qitem{623} 证明对称矩阵只能与对称矩阵合同。
+\sol 若 $B=C^{\mathsf T}AC$，$A^{\mathsf T}=A$，则 $B^{\mathsf T}=C^{\mathsf T}A^{\mathsf T}C=B$。反向由 $C$ 可逆亦成立。
+\qitem{624} 证明合同矩阵同秩；同秩是否必合同？证明二次型经过满秩代换后秩不变。
+\sol 合同变换左右乘可逆矩阵，保持秩。逆命题一般不成立，如实数域的 $(1),(-1)$ 同秩却不合同。即使在复数域，任意方阵同秩也未必合同，例如可逆对称矩阵 $I_2$ 与可逆反对称矩阵不合同。二次型满秩代换是合同变换，故秩不变。
+\qitem{625} 若 $B=C^{\mathsf T}AC$ 且 $C$ 可逆，问 $C$ 是否唯一。
+\sol 不唯一。例如 $A=B=I_n$ 时 $C=I_n$ 与 $C=-I_n$ 均满足。事实上任一可逆解 $C$ 都有不同的解 $-C$（$n>0$）。
+\qitem{626} 证明 $I_n$ 与 $-I_n$ 在复数域合同，而在实数域不合同。
+\sol 复数域取 $C=iI_n$。实数域若 $C$ 可逆，则对非零实向量 $x$，$x^{\mathsf T}C^{\mathsf T}Cx=\|Cx\|^2>0$，不可能等于 $-\|x\|^2$。
+\qitem{627} 证明实对角矩阵 $\operatorname{diag}(a_i)$ 与 $I_n$ 实合同当且仅当所有 $a_i>0$。
+\sol 正向若 $D=C^{\mathsf T}C$，取第 $i$ 个单位向量可知 $a_i=\|Ce_i\|^2>0$。反向取 $C=\operatorname{diag}(\sqrt{a_i})$ 即得 $D=C^{\mathsf T}I_nC$。
+\qitem{628} 若实可逆 $n$ 阶矩阵 $A$ 与 $-A$ 实合同，证明 $n$ 为偶数。
+\sol 由 $-A=C^{\mathsf T}AC$ 取行列式并除以 $\det A\ne0$，得 $(-1)^n=(\det C)^2>0$，故 $n$ 偶。
+\qitem{629} 若实矩阵 $A$ 与 $I_n$ 实合同，证明 $\det A>0$；逆命题是否成立？
+\sol $A=C^{\mathsf T}C$，故 $\det A=(\det C)^2>0$。逆命题不成立，例如 $-I_2$ 的行列式为1，但其二次型负定，不能实合同于 $I_2$。
+\qitem{630} 若 $A_i$ 与 $B_i$ 合同（$i=1,2$），证明 $\operatorname{diag}(A_1,A_2)$ 与 $\operatorname{diag}(B_1,B_2)$ 合同。
+\sol 若 $B_i=C_i^{\mathsf T}A_iC_i$，取 $C=\operatorname{diag}(C_1,C_2)$。直接分块相乘即得结论。
+\qitem{631} 证明初等矩阵 $Q$ 产生的 $Q^{\mathsf T}AQ$ 相当于对行、列施行配对的相同初等变换，并证明两个矩阵合同当且仅当可经此类变换互化。
+\sol 对于 $Q=I+kE_{ij}$（$i\ne j$），右乘 $Q$ 将第 $i$ 列的 $k$ 倍加到第 $j$ 列，左乘 $Q^{\mathsf T}$ 将第 $i$ 行的 $k$ 倍加到第 $j$ 行。交换、非零倍乘的情形同理。可逆矩阵可分解为初等矩阵乘积，故任意合同变换可分解为配对初等变换；反向每步都合同，合成仍合同。
+\qitem{632} 证明对角元仅相差一个排列的两个对角矩阵合同。
+\sol 设 $B$ 的第 $j$ 个对角元为 $A$ 的第 $\pi(j)$ 个对角元。令置换矩阵 $P$ 的第 $j$ 列为 $e_{\pi(j)}$，则 $P^{\mathsf T}AP=B$。
+\qitem{633} 求 $f(x)=\sum_{i=1}^m(\sum_{j=1}^n a_{ij}x_j)^2$ 的矩阵。
+\sol 记 $M=(a_{ij})$，则 $f=(Mx)^{\mathsf T}Mx=x^{\mathsf T}M^{\mathsf T}Mx$，故对称矩阵为 $M^{\mathsf T}M$，其 $j,k$ 元为 $\sum_i a_{ij}a_{ik}$。
+\qitem{634} 证明 $f(x)=\det\begin{pmatrix}0&x^{\mathsf T}\\-x&A\end{pmatrix}$ 是二次型，并求其对称矩阵。
+\sol 若 $A$ 可逆，分块行列式公式给
+\[
+f(x)=\det A\,x^{\mathsf T}A^{-1}x=x^{\mathsf T}A^*x.
+\]
+两侧为矩阵元素及 $x$ 的多项式，使用 $A+tI$ 推广至奇异 $A$。故二次型矩阵为 $(A^*+(A^*)^{\mathsf T})/2$；若 $A$ 本身对称，则直接为 $A^*$。
+\qitem{635} 证明：(1) $x^{\mathsf T}Ax=0$ 对所有 $x$ 成立当且仅当 $A$ 反对称；(2) 若另有 $A$ 对称，则 $A=0$；(3) 两个对称矩阵的二次型恒等则矩阵相等。
+\sol (1) 反对称时标量转置给 $x^{\mathsf T}Ax=-x^{\mathsf T}Ax$。反向依次取 $x=e_i,e_i+e_j$ 得 $a_{ii}=0,a_{ij}+a_{ji}=0$。(2) 对称兼反对称只能为零。(3) 将(2)用于 $A-B$。
+\qitem{636} 设实对称矩阵 $A$ 的迹以及全部二阶主子式之和均为零，证明 $A=0$。
+\sol 利用恒等式
+\[
+(\operatorname{tr}A)^2-2\sum_{i<j}(a_{ii}a_{jj}-a_{ij}^2)
+=\sum_i a_{ii}^2+2\sum_{i<j}a_{ij}^2.
+\]
+左侧为零，右侧是非负平方项之和，故所有元素均为零。
+\qitem{637} 设实对称矩阵 $A$ 秩为 $r$，证明存在非零 $r$ 阶主子式，且所有非零 $r$ 阶主子式同号。
+\sol 由实对称矩阵正交对角化，写 $A=U D U^{\mathsf T}$，其中 $U$ 为 $n\times r$ 满列秩矩阵，$D$ 为非奇异实对角阵。对任意 $r$ 元指标集 $I$，
+\[
+\det A[I,I]=\det D\,(\det U[I,:])^2.
+\]
+因 $U$ 满列秩，至少一个 $r$ 阶子式非零，故存在非零主子式；每个非零值符号均为 $\operatorname{sgn}(\det D)$。$r=0$ 时按空子式为1理解。
+\qitem{638} 设 $A$ 对称或反对称，存在非零 $r$ 阶主子式，且包含该主子式的所有 $r+1,r+2$ 阶主子式为零。证明 $r(A)=r$。
+\sol 同时重排行列，使指定主块 $B$ 位于左上角。写 $A=\begin{pmatrix}B&C\\D&E\end{pmatrix}$，Schur 补为 $S=E-DB^{-1}C$，它与 $A$ 同为对称或反对称。由分块消元，包含 $B$ 的扩展一阶、二阶主子式分别等于 $\det B$ 乘 $S$ 的相应一阶、二阶主子式。故 $s_{ii}=0$，且 $s_{ij}s_{ji}=0$。结合 $s_{ji}=\pm s_{ij}$，得 $S=0$。于是 $r(A)=r(B)+r(S)=r$。剩余块不足两阶时同一论证仍适用。
+\section{二次型的标准形与惯性定律}
+对称矩阵可经可逆合同变换化为对角矩阵。计算中记 $x=Cy$，必须同时满足 $\det C\ne0$ 与 $C^{\mathsf T}AC=D$，其中 $D$ 为所求标准形的对角矩阵。实二次型的正、负惯性指数分别为正、负对角元个数；符号差为二者之差。
+\qitem{639} 将 $f=-4x_1x_2+2x_1x_3+2x_2x_3$ 化为标准形，并矩阵验算。
+\sol 对称矩阵 $A=\begin{pmatrix}0&-2&1\\-2&0&1\\1&1&0\end{pmatrix}$。取
+\[
+C=\begin{pmatrix}1&-1/2&1/2\\1&1/2&1/2\\0&0&1\end{pmatrix}.
+\]
+其行列式为1，直接相乘得 $C^{\mathsf T}AC=\operatorname{diag}(-4,1,1)$，故标准形为 $-4y_1^2+y_2^2+y_3^2$。
+\qitem{640} 将下列二次型化为标准形并矩阵验算：
+\[
+\begin{aligned}
+f&=x_1^2+2x_1x_2+2x_2^2+4x_2x_3+4x_3^2,\\
+g&=x_1^2-3x_2^2-2x_1x_2+2x_1x_3-6x_2x_3.
+\end{aligned}
+\]
+\sol 配方得 $f=(x_1+x_2)^2+(x_2+2x_3)^2$，$g=(x_1-x_2+x_3)^2-4(x_2+x_3/2)^2$。分别取代换矩阵
+\[
+C_1=\begin{pmatrix}1&-1&2\\0&1&-2\\0&0&1\end{pmatrix},\quad
+C_2=\begin{pmatrix}1&1&-3/2\\0&1&-1/2\\0&0&1\end{pmatrix}.
+\]
+两者行列式为1。对相应对称矩阵相乘，得到 $C_1^{\mathsf T}A_f C_1=\operatorname{diag}(1,1,0)$、$C_2^{\mathsf T}A_g C_2=\operatorname{diag}(1,-4,0)$，即标准形 $y_1^2+y_2^2$ 与 $y_1^2-4y_2^2$。
+\qitem{641} 将 $f=8x_1x_4+2x_3x_4+2x_2x_3+8x_2x_4$ 化为标准形并矩阵验算。
+\sol 由配方 $f=8(x_1+x_2+x_3/4)x_4+2x_2x_3$，令 $u=x_1+x_2+x_3/4$，取 $u=y_1+y_2,\ x_4=y_1-y_2,\ x_2=y_3+y_4,\ x_3=y_3-y_4$。于是
+\[
+C=\begin{pmatrix}1&1&-5/4&-3/4\\0&0&1&1\\0&0&1&-1\\1&-1&0&0\end{pmatrix},\quad
+A=\begin{pmatrix}0&0&0&4\\0&0&1&4\\0&1&0&1\\4&4&1&0\end{pmatrix}.
+\]
+代换可逆，直接计算 $C^{\mathsf T}AC=\operatorname{diag}(8,-8,2,-2)$，即所求。
+\note MD 变量表中重复 $x_2$，根据多项式恢复为 $x_3$。
+\qitem{642} 将 $f=\sum_{1\le i<j\le4}x_ix_j$ 化为标准形并矩阵验算。
+\sol $A=(J_4-I_4)/2$。取 $C$ 为第353题的 Hadamard 矩阵 $H$ 除以2，则 $C^{\mathsf T}C=I_4$，第一列沿全1方向，其余列和为0。故
+\[
+C^{\mathsf T}AC=\operatorname{diag}(3/2,-1/2,-1/2,-1/2).
+\]
+由此得相应标准形。
+\qitem{643} 将MD可辨认的二次型
+\[
+\begin{aligned}
+f={}&x_1^2+2x_2^2+x_4^2+4x_1x_2+4x_3^2+2x_1x_4\\
+&+2x_2x_3+2x_2x_4+2x_3x_4
+\end{aligned}
+\]
+化为标准形并矩阵验算。
+\sol 按字面题面，取
+\[
+A=\begin{pmatrix}1&2&0&1\\2&2&1&1\\0&1&4&1\\1&1&1&1\end{pmatrix},\quad
+C=\begin{pmatrix}1&-2&-1&1/9\\0&1&1/2&-5/9\\0&0&1&-1/9\\0&0&0&1\end{pmatrix}.
+\]
+直接有 $\det C=1$，$C^{\mathsf T}AC=\operatorname{diag}(1,-2,9/2,4/9)$，故秩4，标准形为 $y_1^2-2y_2^2+(9/2)y_3^2+(4/9)y_4^2$。
+\note 两份MD均给出重复项 $4x_3x_3$，原解则声称标准形 $y_1^2-2y_2^2-y_3^2/2$。将原解代换矩阵
+\[
+C_0=\begin{pmatrix}1&-2&1&-1\\0&1&-3/2&1\\0&0&1&-1\\0&0&0&1\end{pmatrix}
+\]
+与该标准形反推，得到的矩阵为
+\[
+C_0^{-\mathsf T}\operatorname{diag}(1,-2,-1/2,0)C_0^{-1}
+=\begin{pmatrix}1&2&2&1\\2&2&1&1\\2&1&-1&0\\1&1&0&0\end{pmatrix},
+\]
+并非字面矩阵。因此不能确认原印本题面；保留两者的确切计算，不擅自认定其中之一是原题。
+\qitem{644} 将 $f=x_1^2+x_2^2+x_3^2+x_4^2+2x_1x_2+2x_2x_3+2x_3x_4$ 化为标准形并验算。
+\sol 取
+\[
+A=\begin{pmatrix}1&1&0&0\\1&1&1&0\\0&1&1&1\\0&0&1&1\end{pmatrix},\quad
+C=\begin{pmatrix}1&0&-1&1\\0&0&1&-1\\0&1&-1&0\\0&0&0&1\end{pmatrix}.
+\]
+$\det C=-1$，且 $C^{\mathsf T}AC=\operatorname{diag}(1,1,-1,1)$。故标准形为 $y_1^2+y_2^2-y_3^2+y_4^2$。
+\qitem{645} 将配对二次型 $f=\sum_{i=1}^n x_ix_{2n+1-i}$ 化为标准形并验算。
+\sol 对 $1\le i\le n$ 令 $x_i=y_i+y_{2n+1-i},\ x_{2n+1-i}=y_i-y_{2n+1-i}$。每对坐标的代换矩阵为 $\begin{pmatrix}1&1\\1&-1\end{pmatrix}$，行列式为 $-2$；原二次型对应的配对块为 $\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}$，合同变换后为 $\operatorname{diag}(1,-1)$。因此
+\[
+f=\sum_{i=1}^n y_i^2-\sum_{i=n+1}^{2n}y_i^2.
+\]
+\note 两份MD的末项均写成 $x_nx_{n-1}$，与前面的配对规律及原解代换冲突。以上取原解所明确采用的末项 $x_nx_{n+1}$，印本待核。
+\qitem{646} 化 $f=\sum_{i=1}^{n-1}x_ix_{i+1}$ 为标准形并矩阵验算。
+\sol 对称矩阵 $A$ 上下副对角元为 $1/2$、其余为零。令 $\theta_k=k\pi/(n+1)$，$v^{(k)}_j=\sin(j\theta_k)$，则以 $v^{(k)}_0=v^{(k)}_{n+1}=0$ 补边界，由和角公式得 $Av^{(k)}=\cos\theta_k\,v^{(k)}$。特征值互异，故这些非零向量正交；又 $\sum_{j=1}^n\sin^2(j\theta_k)=(n+1)/2$（用有限几何和展开）。于是取
+\[
+C_{jk}=\sqrt{\frac2{n+1}}\sin\frac{jk\pi}{n+1}.
+\]
+有 $C^{\mathsf T}C=I$ 及 $C^{\mathsf T}AC=\operatorname{diag}(\cos\theta_k)_{k=1}^n$，标准形为 $\sum_k\cos\theta_k\,y_k^2$。正负惯性指数均为 $\lfloor n/2\rfloor$。
+\qitem{647} 将 $f=\sum_i x_i^2+\sum_{i<j}x_ix_j$ 化为标准形并矩阵验算。
+\sol $A=(I_n+J_n)/2$。取正交矩阵 $C$ 的第一列为 $\boldsymbol1/\sqrt n$，其余列取分量和为零的子空间的一组标准正交基。则
+\[
+C^{\mathsf T}AC=\operatorname{diag}((n+1)/2,1/2,\ldots,1/2).
+\]
+故 $f=(n+1)y_1^2/2+\sum_{i=2}^n y_i^2/2$。也可按顺序配方获得对角系数 $(k+1)/(2k)$（$k=1,\ldots,n$）。
+\qitem{648} 化 $f=\sum_i(x_i-\bar x)^2$ 为标准形并验算，其中 $\bar x=(\sum_i x_i)/n$。
+\sol 展开得 $A=I_n-J_n/n$。使用第647题中的正交矩阵 $C$，有 $C^{\mathsf T}AC=\operatorname{diag}(0,1,\ldots,1)$。故标准形为 $\sum_{i=2}^n y_i^2$，秩为 $n-1$。$n=1$ 时为零型。
+\qitem{649} 证明秩为 $r$ 的对称矩阵可以表示为 $r$ 个秩1对称矩阵的和。
+\sol 取可逆 $C$ 使 $C^{\mathsf T}AC=D=\operatorname{diag}(d_1,\ldots,d_r,0,\ldots,0)$，各 $d_i\ne0$。设 $u_i$ 是 $C^{-\mathsf T}$ 第 $i$ 列，则 $A=\sum_{i=1}^r d_i u_i u_i^{\mathsf T}$，每项对称且秩1。
+\qitem{650} (1) 若 $P$ 为单位上三角矩阵，证明 $A,P^{\mathsf T}AP$ 对应顺序主子式相等。(2) 对实对称 $A$，证明存在单位上三角 $P$ 使 $P^{\mathsf T}AP$ 为非奇异对角阵，当且仅当全部顺序主子式 $\Delta_k\ne0$，并求对角元。
+\sol (1) 前 $k$ 列在第 $k$ 行之后均为零，故左上 $k$ 阶块满足 $(P^{\mathsf T}AP)_k=P_k^{\mathsf T}A_kP_k$，而 $\det P_k=1$。(2) 必要性由(1)。充分性：按顺序用首个主元消去第一行、列的非对角元，每次为单位上三角合同变换。第 $k$ 步主元为 $d_k=\Delta_k/\Delta_{k-1}$（$\Delta_0=1$），由(1)及此前对角块乘积得到；均非零，故消元可完成，所得对角元即 $d_k$。
+\qitem{651} 设实对称矩阵 $A$ 秩为 $r$。证明存在单位上三角 $P$ 使 $P^{\mathsf T}AP=\operatorname{diag}(d_1,\ldots,d_r,0,\ldots,0)$（$d_i\ne0$），当且仅当 $\Delta_k\ne0$（$k\le r$）且 $\Delta_k=0$（$k>r$）；求 $d_k$。
+\sol 必要性由第650题(1)。充分性：前 $r$ 步按第650题消元得到非奇异对角块，其对角元 $d_k=\Delta_k/\Delta_{k-1}$。此时后部 Schur 补的秩为 $r-r=0$，故为零矩阵。全部变换均为单位上三角。$r=0$ 时 $A=0$，取 $P=I$。
+\qitem{652} 证明反对称矩阵合同于若干 $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 与零矩阵的直和。
+\sol 若矩阵非零，存在 $a_{ij}\ne0$。配对重排行列使它位于第1行第2列，再对第2坐标作非零倍乘，将首二阶主块化为 $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$。写其余块为 $\begin{pmatrix}J&C\\-C^{\mathsf T}&D\end{pmatrix}$，右上消元矩阵 $P=\begin{pmatrix}I&-J^{-1}C\\0&I\end{pmatrix}$ 产生合同变换
+\[
+P^{\mathsf T}AP=\operatorname{diag}(J,D+C^{\mathsf T}J^{-1}C).
+\]
+后块仍反对称，归纳至零块即得。特别地反对称矩阵的秩为偶数。
+\qitem{653} 将实 $n$ 阶对称矩阵按实合同关系分类，问有多少类？
+\sol 由惯性定律，类别由正、负惯性指数 $(p,q)$ 唯一决定，条件为 $p,q\ge0,p+q\le n$。故类别数
+\[
+\sum_{p=0}^n(n-p+1)=\frac{(n+1)(n+2)}2.
+\]
+\qitem{654} 证明非零实二次型可以分解为两个实一次齐次多项式的乘积，当且仅当其秩为1，或秩为2且符号差为0。
+\sol 若 $f=l_1l_2$，两个线性式成比例时是非零平方的常数倍，秩1；若无关，将其扩充为坐标，则 $f=uv=((u+v)/2)^2-((u-v)/2)^2$，正负惯性指数各1。反向秩1的正规形为 $\pm y_1^2$，可分解；秩2且符号差0时正规形为 $y_1^2-y_2^2=(y_1+y_2)(y_1-y_2)$。逆代换保持线性。
+\note 原命题若允许零线性式作因子，则还应加入零二次型；此处限定非零二次型。
+\qitem{655} 若 $f=\sum_{i=1}^p l_i^2-\sum_{i=p+1}^{p+q}l_i^2$，各 $l_i$ 为实一次齐次式，证明正惯性指数不超过 $p$、负惯性指数不超过 $q$。
+\sol 设正惯性指数为 $s$，则存在 $s$ 维子空间 $U$，在其非零向量上 $f>0$。若 $s>p$，将前 $p$ 个线性式限制到 $U$，所得齐次方程必有非零公共解 $u$；此时 $f(u)\le0$，矛盾。对 $-f$ 应用同一论证得负惯性指数上界。
+\qitem{656} 证明两个复 $n$ 元二次型可经复可逆线性代换互化当且仅当秩相同。
+\sol 必要性由合同保持秩。充分性：对称矩阵合同对角化后，每个非零对角元 $d_i$ 都有非零复平方根，用坐标倍乘把它化为1，因此同秩二次型均合同于 $\operatorname{diag}(I_r,0)$。
+\qitem{657} 证明两个实 $n$ 元二次型可经实可逆线性代换互化当且仅当秩与符号差均相同。
+\sol 若正、负惯性指数为 $p,q$，则秩 $r=p+q$，符号差 $s=p-q$。惯性定律保证二者在实合同下不变；反向由 $p=(r+s)/2,q=(r-s)/2$ 唯一确定正规形 $\operatorname{diag}(I_p,-I_q,0)$，故同秩同符号差必合同。
+\qitem{658} 证明实二次型的秩 $r$ 与符号差 $s$ 奇偶性相同，且 $-r\le s\le r$。
+\sol $r-s=2q,\ r+s=2p$，其中 $p,q$ 为非负整数，故结论成立。
+\qitem{659} 求三个二次型的秩与符号差：
+\[
+\begin{aligned}
+f_1&=x_1^2+5x_1x_2-3x_2x_3,\\
+f_2&=x_1x_2+x_2x_3+x_3x_4,\\
+f_3&=x_1^2-2x_1x_2+2x_1x_3-2x_1x_4+x_2^2\\
+&\quad+2x_2x_3-4x_2x_4+x_3^2-2x_4^2.
+\end{aligned}
+\]
+\sol 对相应对称矩阵作配对消元，分别得到对角矩阵
+\[
+\begin{aligned}
+D_1&=\operatorname{diag}(1,-25/4,9/25),\\
+D_2&=\operatorname{diag}(1,-1/4,1,-1/4),\\
+D_3&=\operatorname{diag}(1,-3,1/3,0).
+\end{aligned}
+\]
+其中第1组可直接配方为 $(x_1+5x_2/2)^2-(25/4)(x_2+6x_3/25)^2+(9/25)x_3^2$。第2组由第646题亦知正负惯性指数各2。第3组对应的可逆代换矩阵可取
+\[
+C_3=\begin{pmatrix}1&1&-2/3&2\\0&0&0&1\\0&0&1&-3\\0&1&1/3&-2\end{pmatrix},
+\]
+直接乘法得到 $D_3$。故 $(r,s)$ 依次为 $(3,1),(4,0),(3,1)$。
+\qitem{660} 设 $A$ 为实对称矩阵，证明存在 $c>0$，对任意实向量 $x$ 有 $|x^{\mathsf T}Ax|\le c x^{\mathsf T}x$。
+\sol 取正交矩阵 $Q$ 使 $Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_i)$，令 $y=Q^{\mathsf T}x$，则
+\[
+|x^{\mathsf T}Ax|\le(\max_i|\lambda_i|)\sum_i y_i^2
+=(\max_i|\lambda_i|)x^{\mathsf T}x.
+\]
+取 $c=1+\max_i|\lambda_i|$ 即满足严格正的要求。
+\qitem{661} 设 $A,B$ 对称，$\lambda_1\ne\lambda_2$，且 $(A-\lambda_1B)\alpha=0,(A-\lambda_2B)\beta=0$。证明 $\alpha^{\mathsf T}A\beta=\alpha^{\mathsf T}B\beta=0$。
+\sol 由对称性及两个方程，
+\[
+\alpha^{\mathsf T}A\beta=\lambda_1\alpha^{\mathsf T}B\beta
+=\lambda_2\alpha^{\mathsf T}B\beta.
+\]
+故 $(\lambda_1-\lambda_2)\alpha^{\mathsf T}B\beta=0$，得两式。
+\qitem{662} 若 $B$ 可逆，且 $\det(A-\lambda B)=0$ 的 $n$ 个根 $\lambda_i$ 互异，证明各取一个非零解 $X_i$ 满足 $(A-\lambda_iB)X_i=0$ 时，$X_1,\ldots,X_n$ 无关。
+\sol 每个 $X_i$ 是 $B^{-1}A$ 的非零特征向量，对应特征值 $\lambda_i$。若 $\sum_i c_iX_i=0$，对该式作用 $\prod_{j\ne k}(B^{-1}A-\lambda_jI)$，只剩 $c_k\prod_{j\ne k}(\lambda_k-\lambda_j)X_k=0$，故 $c_k=0$。各 $k$ 均如此，得无关。
+\note MD 原题只称“解”，遗漏“非零”，否则可任选零向量而否定结论。
+\qitem{663} 设 $A,B$ 对称、$B$ 可逆，且 $\det(A-\lambda B)=0$ 的 $n$ 个根互异。讨论是否存在可逆 $Q$ 使 $Q^{\mathsf T}BQ=I$、$Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。
+\sol 在复数域，取非零解 $X_i$ 并组成 $P=(X_1,\ldots,X_n)$，由第662题可逆。第661题给
+\[
+P^{\mathsf T}BP=\operatorname{diag}(b_i),\quad
+P^{\mathsf T}AP=\operatorname{diag}(\lambda_i b_i),\qquad b_i\ne0.
+\]
+取 $D=\operatorname{diag}(\sqrt{b_i})$，$Q=PD^{-1}$ 即得所需两式。
+在实数域，原命题若不要求 $B$ 正定则一般不成立。例如 $B=-I_2,A=\operatorname{diag}(1,2)$，广义特征值互异，但 $Q^{\mathsf T}BQ$ 恒为负定矩阵，不可能等于 $I_2$。若 $A,B$ 为实对称且 $B$ 正定，则广义特征值均实：取实可逆 $S$ 使 $B=S^{\mathsf T}S$，矩阵 $S^{-\mathsf T}AS^{-1}$ 实对称，且与 $B^{-1}A$ 相似。可选取实 $X_i$，各 $b_i>0$，故同一归一化给实 $Q$。
+\note 原解直接取 $\sqrt{b_i}$，须明确复数域；实数域须补充 $B$ 正定。
+\section{正定二次型与正定矩阵}
+实对称矩阵 $A$ 正定指对所有非零实向量 $x$ 有 $x^{\mathsf T}Ax>0$。Sylvester 判据为所有顺序主子式严格为正；它由第650题的顺序合同消元及惯性定律得到。
+\qitem{664} 判定以下四个二次型是否正定：
+\[
+\begin{aligned}
+f_1={}&99x_1^2-12x_1x_2+48x_1x_3-130x_2^2-60x_2x_3+71x_3^2,\\
+f_2={}&10x_1^2+8x_1x_2+24x_1x_3-2x_2^2-28x_2x_3+x_3^2,\\
+f_3={}&\sum_{i=1}^n x_i^2+\sum_{i<j}x_ix_j,\\
+f_4={}&\sum_{i=1}^n x_i^2-\sum_{i=1}^{n-1}x_ix_{i+1}.
+\end{aligned}
+\]
+\sol (1)、(2) 按MD字面，取 $x=e_2$ 均得负值，因此不正定。若按原解析分别将 $-130x_2^2,-2x_2^2$ 改为 $+130x_2^2,+2x_2^2$，精确计算顺序主子式依次为
+\[
+(99,12834,755874),\qquad (10,4,-3588).
+\]
+故修正读法中第1个正定、第2个不正定。
+(3) $f_3=\tfrac12\sum_i x_i^2+\tfrac12(\sum_i x_i)^2$，正定。
+(4)
+\[
+f_4=\tfrac12\left[x_1^2+x_n^2+\sum_{i=1}^{n-1}(x_i-x_{i+1})^2\right].
+\]
+各平方同时为零时所有 $x_i=0$，故正定（$n=1$ 时同样成立）。
+\note 两份MD的第1、2小问题面与解析均有对角元符号冲突，第4问解析的副对角元亦漏负号。分别保留字面和解析读法；第1问的判定随符号改变，必须核对印本。
+\qitem{665} 求使以下二次型正定的实参数 $t$：
+\[
+\begin{aligned}
+f_1&=x_1^2+x_2^2+5x_3^2+2tx_1x_2-2x_1x_3+4x_2x_3,\\
+f_2&=x_1^2+4x_2^2+x_3^2+2tx_1x_2+10x_1x_3+6x_2x_3.
+\end{aligned}
+\]
+\sol (1) 对称矩阵 $\begin{pmatrix}1&t&-1\\t&1&2\\-1&2&5\end{pmatrix}$ 的顺序主子式为 $1,1-t^2,-5t^2-4t$。同时为正恰当 $-4/5<t<0$。(2) 限制于 $x_2=0$，取 $x_1=1,x_3=-1$，得 $f_2=-8<0$，故任何 $t$ 均不正定。
+\qitem{666} 求使以下二次型正定的实参数 $t$：
+\[
+\begin{aligned}
+f_1&=2x_1^2+x_2^2+x_3^2+2x_1x_2+tx_2x_3,\\
+f_2&=x_1^2+x_2^2+x_3^2+2x_1x_2+2tx_2x_3,\\
+f_3&=t(x_1^2+x_2^2+x_3^2)+2x_1x_2-2x_2x_3+2x_1x_3+x_4^2.
+\end{aligned}
+\]
+\sol (1) 顺序主子式 $2,1,1-t^2/2$，故 $|t|<\sqrt2$。(2) 取 $(1,-1,0)$ 得零，任何 $t$ 均不正定。(3) 三阶主块的顺序主子式依次为 $t,t^2-1,(t+1)^2(t-2)$，第四个坐标独立且系数1，因此正定恰当 $t>2$。
+\qitem{667} 证明实对称矩阵 $A$ 正定分别等价于：(1) 与单位矩阵实合同；(2) 存在实可逆 $C$ 使 $A=C^{\mathsf T}C$；(3) 任意实可逆 $C$ 均使 $C^{\mathsf T}AC$ 正定。
+\sol 正定等价于正规形为 $I$，故(1)成立；(1)即存在可逆 $C$ 使 $A=C^{\mathsf T}I C$，故与(2)等价。若 $A$ 正定，任意非零 $x$ 有 $Cx\ne0$，从而 $x^{\mathsf T}C^{\mathsf T}ACx>0$，即(3)；反向在(3)取 $C=I$。
+\qitem{668} 证明实对称矩阵 $A$ 正定当且仅当存在实可逆上三角矩阵 $S$ 使 $A=S^{\mathsf T}S$。
+\sol 必要性：正定矩阵的顺序主子式皆正，由第650题存在单位上三角 $P$ 使 $P^{\mathsf T}AP=D$，其中 $D$ 为正对角阵。令 $S=D^{1/2}P^{-1}$，它为实可逆上三角矩阵，且 $S^{\mathsf T}S=P^{-\mathsf T}DP^{-1}=A$。充分性：对任意非零实向量 $x$，$x^{\mathsf T}Ax=\|Sx\|^2>0$，故正定。取 $S$ 对角元正时还具有唯一性：若 $S_1^{\mathsf T}S_1=S_2^{\mathsf T}S_2$，则 $S_1S_2^{-1}$ 是正对角的上三角正交矩阵，只能为 $I$。
+
+% 第9轮：595--668，共74个题号；累计668/1112，尚未录入669--1112，共444题。
+% 原书上册1--618已覆盖；下册619--668已覆盖。来源：401--600 MD第595--600题，601--800 MD第601--668题，并与1001--1200 MD重复的第619--668题交叉核对（不重复录入）。
+% 第643、645、664题原件仍待核对；第662、663题补充必要条件。第639--644、659、664等数值合同与主子式采用精确符号计算；题意重述、独立证明。
 % 15轮边界：1--75；76--150；151--224；225--298；299--372；373--446；447--520；521--594；595--668；669--742；743--816；817--890；891--964；965--1038；1039--1112。
-% 仅维护主文件；历史题面疑点、缺失原图、全文数学复审及完整XeLaTeX编译和PDF视觉验收尚未完成。
+% 单一主文件；历史缺图及印本疑点、全文数学复审、完整XeLaTeX编译及PDF视觉验收仍待完成。
 \end{document}
