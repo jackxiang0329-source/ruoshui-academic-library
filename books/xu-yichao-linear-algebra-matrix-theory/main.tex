@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--6636行；累计18200源行，本轮新增586源行（§11.2--11.3，全部定理及10题）。下一断点801--1000第6637行（§11.4）。本轮修正 Riesz 共轭线性、伴随定义、惯性符号及共同相合证明；回补习题10.2第6--31题及前5题解析；修复第十章标题层级并逐项完成11.2.1；10.2.31全部标准形、9.3.21原实题等号分类与11.3.2(iii)闭式惯性待补，历史待核及实际编译验收仍保留。
+源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--6941行；累计18505源行，本轮新增305源行（§11.4全部正文及22题）。下一断点801--1000第6942行（§11.5）。校正半正定平方根唯一性、行列式等号、辛基排列及矩阵组分类；历史待核项目及实际编译验收仍保留。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -5008,5 +5008,152 @@ n-1-\mathrm i&0&0&\cdots&1
 $z^*Mz=-(2\sqrt\pi)^{-1}\int_0^\infty|\sum_j z_j e^{-sj^2}|^2s^{-3/2}\,ds<0$；严格性由不同指数的线性无关性得到。又 $M_{11}>0$，故标准形为 $\operatorname{diag}(1,-I_{n-1})$。
 (iii) 对应 Hermite 矩阵 $M$ 的上三角元为 $j+\mathrm ik$、下三角元为其共轭、对角元为零（采用行坐标表示）。求其惯性可用 Hermite 相合消元：有非零对角元时作一阶 Schur 补；否则选非零非对角元所成二阶块 $\begin{psmallmatrix}0&a\\\bar a&0\end{psmallmatrix}$，贡献一正一负，再作二阶 Schur 补，直至剩余块为零。此处保留确定任意 $n$ 的算法，闭式惯性指数仍待进一步核算。
 
-% SOURCE_PROGRESS: 801-1000.md through line 6636; next source line 6637 (section 11.4).
+
+\section{正定 Hermite 方阵和复方阵的极分解}
+\entry{定义11.4.1} 若 Hermite 方阵 $H$ 对任意非零复列向量 $x$ 满足 $x^*Hx>0,\ge0,<0,\le0$，则分别称为正定、半正定、负定、半负定，记为 $H>0,H\ge0,H<0,H\le0$。§9.4 的特征根变分公式及单调性、交错性同样适用于 Hermite 方阵，证明只需把实正交基改为酉基。
+\entry{定理11.4.2} 对 Hermite 方阵 $H$，下列条件等价：$H>0$；任意取定可逆 $P$ 有 $P^*HP>0$；全部特征根为正；存在可逆 $Q$ 使 $H=Q^*Q$；全部主子式为正；全部顺序主子式为正。
+\entry{定理11.4.3} 半正定的等价条件为：$H\ge0$；任意取定可逆 $P$ 有 $P^*HP\ge0$；全部特征根非负；存在 $Q$ 使 $H=Q^*Q$ 且 $\operatorname{rank}Q=\operatorname{rank}H$；全部主子式非负。
+\par 证明：酉谱分解给出特征根及 Gram 分解条件，正（半正）定性在复相合下保持，限制到坐标子空间即得主子式条件。顺序主子式全正时，通过首主元 Schur 补归纳得正定性。若全部主子式非负，则 $\det(tI+H)$ 的系数均非负，在 $t>0$ 不可能有零点，因此不存在负特征根。原稿式(11.4.3)将主子矩阵与其行列式混写，判据中的数值应为行列式。
+\entry{定理11.4.4} 若 $A,B\ge0$，令 $r=\operatorname{rank}(A+B)$，则存在可逆 $P$ 使
+\[
+\begin{aligned}
+ P^*AP&=\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0_{n-r}),\\
+ P^*BP&=\operatorname{diag}(1-\lambda_1,\ldots,1-\lambda_r,0_{n-r}),
+\end{aligned}
+\tag{11.4.4}
+\]
+其中 $1\ge\lambda_1\ge\cdots\ge\lambda_r\ge0$（原稿末端严格正不成立）。
+证明：$\ker(A+B)=\ker A\cap\ker B$。在其正交补上先将 $A+B$ 复相合为 $I_r$，再酉对角化 $A$ 的对应块；因 $0\le A\le A+B$，得到所示区间。
+\par 此外
+\[
+ \det(A+B)\ge\det A+\det B.
+\tag{11.4.5}
+\]
+若 $r<n$，三项皆零；若 $r=n$，将对角式代入后归结为 $\prod\lambda_j+\prod(1-\lambda_j)\le1$，由 $\prod_j(\lambda_j+(1-\lambda_j))=1$ 的展开得到。$n=1$ 时恒取等；$n\ge2,r=n$ 时，等号当且仅当所有 $\lambda_j$ 全为 $0$ 或全为 $1$，即 $A=0$ 或 $B=0$。事实上任取一个 $\lambda_i>0$ 及另一个 $\lambda_j<1$（$i\ne j$）即有正的混合项，故排除两者同时非零；若只能取同一个指标，其余指标将同时必须为 $0$ 和 $1$，矛盾。原稿遗漏奇异情形及一阶情形。
+\entry{定理11.4.5} 每个半正定 Hermite 方阵 $H$ 都存在唯一半正定平方根 $H^{1/2}$，正定时平方根正定。任一与 $H$ 交换的矩阵也与 $H^{1/2}$ 交换。证明：在酉特征基下逐特征根取非负平方根；任何平方根与 $H$ 交换，若要求其半正定，则在每个特征空间上只能取相应非负标量。交换性来自各特征空间的不变性。原稿称奇异时半正定平方根不唯一，错误；非唯一的是下一定理的酉因子。
+\entry{定理11.4.6（极分解）} 任意复方阵 $A$ 可写为
+\[
+ A=H_1U=UH_2,\quad H_1=(AA^*)^{1/2},\quad H_2=(A^*A)^{1/2},
+\tag{11.4.7}
+\]
+其中 $U$ 酉。由奇异值分解 $A=LDR^*$ 取 $U=LR^*$ 即可。两半正定因子总唯一；$A$ 可逆时 $U$ 唯一，奇异时可在核空间自由选取酉延拓。标量情形即 $a=re^{\mathrm i\theta}$ 的极坐标式。
+\entry{定义11.4.7} 两个 $n\times m$ 复矩阵若满足 $B=UAV$，其中 $U,V$ 分别为 $n,m$ 阶酉矩阵，则称酉相抵；这是等价关系。
+\entry{定理11.4.8--11.4.9} 若 $\operatorname{rank}A=r$，则 $A$ 酉相抵于矩形对角阵
+\[
+ \begin{pmatrix}\operatorname{diag}(\lambda_1,\ldots,\lambda_r)&0\\0&0\end{pmatrix},
+ \qquad \lambda_1\ge\cdots\ge\lambda_r>0 .
+\]
+其中 $\lambda_j^2$ 为 $m$ 阶方阵 $A^*A$ 的全部非零特征根（原稿误作 $n$ 阶）。证明：取 $A^*A$ 的标准正交特征向量 $v_j$，对正特征根取 $u_j=Av_j/\lambda_j$，两组补成标准正交基即得。由该分解知 $AA^*,A^*A$ 的非零谱相同，
+\[
+ \operatorname{rank}A=\operatorname{rank}(A^*A)=\operatorname{rank}(AA^*).
+\]
+非零奇异值多重集（固定尺寸）为酉相抵的全系不变量。
+\subsection*{习题11.4}
+\entry{11.4.1} 讨论习题10.2的复数推广。
+\par (1)--(10) 将实对称改为 Hermite、实正交改为酉、转置改为伴随，原证明均成立；第5题须规定正实对角元才有唯一 Cholesky 因子。第8题的 Schur 乘积仍为正定，复 Gram 张量积证明不变。
+\par (11)--(15) Hadamard 不等式取行列式绝对值；第12--15题的半正定序、分块 Schur 补及谱区间论证直接成立，等号条件沿用已修订的实版。
+\par (16) 若 $H_1\ge0,H_2=H_2^*$，则 $\ker(H_1+\mathrm iH_2)=\ker H_1\cap\ker H_2$，证明同实版；但不能保证有非零实核向量，例如 $H_1=H_2=\begin{psmallmatrix}1&\mathrm i\\-\mathrm i&1\end{psmallmatrix}$。
+(17) 内积不等式左边改为 $|xHy^*|^2$。
+(18) 改为 $\sum|x_j|^2-\operatorname{Re}\sum x_j\bar x_{j+1}$，差分平方证明不变。
+(19) 实值函数改为 $x^*Hx+2\operatorname{Re}(b^*x)+c$，极小点仍为 $-H^{-1}b$。
+(20)--(22) 用伴随代替转置，分块正定判别、逆矩阵及平方根谱证明不变。
+(23) 若 $S=(A+A^*)/2>0$，则 $|\det A|\ge\det S$：归一化后 $I+K$ 的反 Hermite 部分 $K$ 的谱为纯虚数，故行列式模为 $\prod_j\sqrt{1+b_j^2}$。
+(24) 用 $x^*Cx$ 表示 Hermite Schur 补。
+(25) 复空间视为 $2n$ 维实空间，椭球体积为 $\pi^n/(n!\det H)$，因为复线性变换的实 Jacobian 为复行列式模平方。
+(26)--(29) 正定平方根迭代、奇异值估计、核相等及 Gram 行列式证明均可推广；第27题结论改为 $|\det(I-AU)|\ge\det(I-A)$，第29题的谱乘积证明用 $W^*W$。
+(30) 实值复变量函数应用于底层 $2n$ 维实 Hessian，不以复 Hessian 的符号直接代替。
+(31) 复 Hurwicz 方阵组推广见本节第21题。
+\entry{11.4.2} 若 $H=(h_{jk})>0$，证明 $\det H\le\prod_jh_{jj}$。将 $H$ 表为 Gram 方阵，正交化后的残差长度不超过原长度，故结论成立。等号恰为 $H$ 对角。
+\entry{11.4.3} 证明复方阵 $A$ 满足
+$|\det A|^2\le\prod_j\sum_k|a_{jk}|^2$。若 $A$ 可逆，对 $AA^*$ 用第2题；奇异时左侧为零。等号为有零行或各行两两正交。
+\entry{11.4.4} 若 $H>0$，证明 $\det H\le h_{11}\det H_{2:n,2:n}$。对首个主元取 Schur 补，应用行列式单调性；等号当且仅当首行及首列的非对角元全零。
+\entry{11.4.5} 若 $|a_{jk}|=1$，证明 $|\det A|^2\le n^n$。代入第3题；等号当且仅当 $AA^*=nI$。
+\entry{11.4.6} 若 $H>0,H_1=H_1^*$，证明存在可逆 $P$ 使 $H=P^*P,H_1=P^*DP$，$D$ 为实对角阵。取 $H^{-1/2}H_1H^{-1/2}=VDV^*$ 的谱分解，令 $P=V^*H^{1/2}$。
+\entry{11.4.7} 若 $H_1,H_2>0$，证明：
+(1) $H_2>H_1$ 推出 $H_1^{-1}>H_2^{-1}$；
+(2) $\det(H_1)^{1/n}+\det(H_2)^{1/n}\le\det(H_1+H_2)^{1/n}$，等号当且仅当二者正比例。
+证明：(1) 用 $H_1^{-1/2}$ 归一化再逐谱取倒数。
+(2) 令 $\lambda_j>0$ 为 $H_1^{-1/2}H_2H_1^{-1/2}$ 的谱，$g=(\prod_j\lambda_j)^{1/n}$。每阶初等对称和 $e_k$ 由算术几何平均不等式满足 $e_k\ge\binom nk g^k$，故 $\prod_j(1+\lambda_j)\ge(1+g)^n$，再乘 $\det H_1$。等号由 $k=1$ 的条件知 $\lambda_j$ 全相等。
+\entry{11.4.8} 若 $A$ 为 $n\times m$ 满行秩矩阵、$B$ 为 $m\times p$ 矩阵，证明
+\[
+ \det[B^*(I-A^*(AA^*)^{-1}A)B]\le\det(B^*B).
+\]
+证明：括号中为正交投影，介于 $0,I$ 之间；由半正定序比较行列式。
+\entry{11.4.9} 若 $H=A+\mathrm iB\ge0$，其中 $A,B$ 实，证明 $A$ 实对称、$B$ 实斜对称，且 $\max(\operatorname{rank}H,\operatorname{rank}B)\le\operatorname{rank}A$。若实向量 $x\in\ker A$，则 $x^*Hx=0$，由半正定得 $Hx=0$，故 $Bx=0$；将实核复化即可。
+\entry{11.4.10} 若 $H>0$，证明逐次分离首坐标的主子式乘积单调增大，并证明 $\det H\le\det\operatorname{Re}H$，等号当且仅当 $H$ 实；另证 $\det\operatorname{Im}H\le\det\operatorname{Re}H$。
+证明：反复应用第4题即得主子式链。写 $H=A+\mathrm iB$，$A>0$，令 $K=A^{-1/2}BA^{-1/2}$。实斜对称标准形的非零块参数 $b_j>0$ 满足 $b_j<1$，因为 $I+\mathrm iK>0$。故 $\det H=\det A\prod_j(1-b_j^2)\le\det A$，等号恰在 $B=0$；$\det B/\det A=\det K$，有零块则为零，否则为 $\prod_j b_j^2\le1$。
+\entry{11.4.11} 若 $H>0$ 且 $HJ=J\bar H$，其中 $J=\begin{psmallmatrix}0&I_n\\-I_n&0\end{psmallmatrix}$，证明存在可逆 $Q$ 满足 $QJ=J\bar Q$、$H=Q^*Q$。
+证明：令反线性映射 $Cx=J\bar x$，则 $C^2=-I$、$CH=HC$，故 $H^{1/2}$ 也与 $C$ 交换，取 $Q=H^{1/2}$。
+\par 原稿进一步要求在当前坐标排列中 $Q$ 为普通上三角矩阵，此断言不成立。任何满足 $QJ=J\bar Q$ 的矩阵均形如 $\begin{psmallmatrix}X&Y\\-\bar Y&\bar X\end{psmallmatrix}$，若为上三角必有 $Y=0$，于是 $Q^*Q$ 为分块对角。取 $n=2$、$D=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$、
+$H=\begin{psmallmatrix}2I_2&D\\-D&2I_2\end{psmallmatrix}>0$ 即为反例。将基按辛对成对排列后可作上三角分解，见第17--18题。
+\entry{11.4.12} 与第3题相同，保留原题号；结论及证明见第3题。
+\entry{11.4.13} 若 $A>0,B=B^*$，证明 $\det(\lambda A+B)$ 的根全实。将其写为 $\det A\det(\lambda I+A^{-1/2}BA^{-1/2})$，后者的根为 Hermite 方阵特征根的相反数。
+\entry{11.4.14} 若 $A,B$ 复对称、$B$ 非异且 $\det(A+\lambda B)$ 无重根，证明 $A,B$ 同时相合为对角形。取 $B^{-1}A$ 的互异特征根 $\mu_j$ 的特征向量 $v_j$，由 $v_i^{\mathrm T}Av_j=\mu_jv_i^{\mathrm T}Bv_j=\mu_iv_i^{\mathrm T}Bv_j$ 得异根对应向量关于 $B$ 正交，因而也关于 $A$ 正交。取这些向量为基即得同时相合。
+\entry{11.4.15} 设 $S=S^{\mathrm T}$ 且 $SS^*=I$，称酉对称方阵。证明以下性质。
+\par (1) 写 $S=X+\mathrm iY$，则 $X,Y$ 实对称且交换，$X^2+Y^2=I$。同时正交对角化得到 $S=O^{\mathrm T}DO$，其中 $D=\operatorname{diag}(e^{\mathrm i\theta_j})$。
+(2) 取 $U=O^{\mathrm T}\operatorname{diag}(e^{\mathrm i\theta_j/2})$，则 $S=UU^{\mathrm T}$。
+(3) 取 $S_1=O^{\mathrm T}\operatorname{diag}(\theta_j)O$，由矩阵指数幂级数得 $S=e^{\mathrm iS_1}$。
+(4) 任意酉方阵 $V$，令 $S_0$ 为酉对称方阵 $V^{\mathrm T}V$ 的酉对称平方根（由 (1) 取平方根），则 $O_0=VS_0^{-1}$ 既酉又复正交，因而实正交，$V=O_0S_0$。所有此类分解与 $V^{\mathrm T}V$ 的酉对称平方根一一对应；至少 $S_0,-S_0$ 两种，故不唯一。
+(5) 对 $S_0$ 应用 (1)，得到 $O_1VO_2$ 为单位复数构成的对角方阵。
+\entry{11.4.16} 设 $O$ 为正交 Hermite 方阵，即 $OO^{\mathrm T}=I$ 且 $O^*=O$。
+\par (1) 写 $O=X+\mathrm iY$，则 $X$ 实对称、$Y$ 实斜对称，$XY=YX$、$X^2+Y^2=I$。先正交对角化 $X$，再于各特征空间将 $Y$ 化为实斜对称标准形，得到一维块 $\pm1$ 与二维块
+\[
+ \begin{pmatrix}a&\mathrm ib\\-\mathrm ib&a\end{pmatrix},
+ \quad b>0,\ a^2-b^2=1.
+\]
+(2) 令 $A=\operatorname{sgn}(O)$（在谱上取符号），$P=(O^2)^{1/2}>0$，则 $O=AP$、$A^2=I$。由 (1) 知 $A$ 为实对称正交方阵且 $P^{\mathrm T}=P^{-1}$。正定 Hermite 对数 $L=\log P$ 唯一，$L^{\mathrm T}=\log(P^{\mathrm T})=-L$，故 $L=\mathrm iK$，$K$ 实斜对称。于是 $O=Ae^{\mathrm iK}$ 且 $AK=KA$。由极分解唯一性及 Hermite 对数唯一性知分解唯一；$O>0$ 时 $A=I$。
+(3) 任意复正交方阵 $O$ 的极分解 $O=UP$ 中，$P=(O^*O)^{1/2}$ 为正定复正交矩阵：$(O^*O)^{\mathrm T}=(O^*O)^{-1}$，由正定平方根唯一性得 $P^{\mathrm T}=P^{-1}$。故 $U$ 既酉又复正交而为实正交。由 (2)，$P=e^{\mathrm iK}$，从而分解唯一。
+\entry{11.4.17} 令 $J_0=\operatorname{diag}(J_2,\ldots,J_2)$，$J_2=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$。若 Hermite 方阵 $H$ 满足 $HJ_0=J_0\bar H$，证明：
+\par (1) 若 $H\alpha=\lambda\alpha$，则 $\bar H J_0\alpha=\lambda J_0\alpha$，即 $J_0\alpha$ 为 $H^{\mathrm T}$ 的相应特征向量。原稿 $J$ 应为 $J_0$。
+(2)--(3) 令 $Cx=J_0\bar x$，则 $C$ 为反线性等距映射、$C^2=-I$ 且与 $H$ 交换。对单位特征向量 $v$，$Cv$ 同属一个特征空间，且 $v^*Cv=0$；两者的正交补对 $H,C$ 均不变。归纳得到成对标准正交特征基 $v,-Cv$，于是各特征根重数为偶数，且存在酉方阵 $U$ 满足 $UJ_0=J_0\bar U$（等价于 $J_0U=\bar UJ_0$）及
+$H=U\operatorname{diag}(\lambda_1 I_2,\ldots,\lambda_n I_2)U^*$。
+(4) 若 $H>0$，取 $A=H^{1/2}$，其与 $C$ 交换，故 $J_0A=\bar AJ_0$ 且 $H=AA^*$。
+(5) 若一般方阵 $A$ 与 $C$ 交换，其列按 $(a,-Ca)$ 成对出现。依次正交化每对列：投影到已选基对的正交补，若残差 $w\ne0$，选 $w/\|w\|,-Cw/\|w\|$ 为下一基对；若残差为零，任取正交补中的单位向量及其配对。所得酉基矩阵 $V$ 与 $C$ 交换，而 $V^*A$ 为上三角（每个对角二阶块为非负实数乘 $I_2$）。令 $U=V^*$。
+\entry{11.4.18} 若 $H>0$ 且 $J_0H=\bar HJ_0$，证明存在上三角 $B$ 满足 $J_0B=\bar BJ_0$、$B^*B=H$。对 $H^{1/2}$ 应用第17题(5)的成对正交化，取 $B=UH^{1/2}$ 即得。
+\entry{11.4.19} （华罗庚不等式）若 $I-AA^*\ge0,I-BB^*\ge0$，证明
+\[
+ |\det(I-AB^*)|^2\ge\det(I-AA^*)\det(I-BB^*).
+\]
+证明：先设两差均正定，令 $P=I-AA^*$，应用下列恒等式（令 $X=A^*,Y=B^*$）：
+\[
+ (I-Y^*X)(I-X^*X)^{-1}(I-X^*Y)-(I-Y^*Y)
+ =(Y-X)^*(I-XX^*)^{-1}(Y-X)\ge0.
+\]
+取行列式得到所需结论。半正定情形将 $A,B$ 同乘 $t\in(0,1)$，再令 $t\uparrow1$，由连续性即得。
+\entry{11.4.20} 设 $A$ 为 $n\times m$、$B$ 为 $m\times n$ 矩阵。证明 $AB,BA$ 同时规范当且仅当
+\[
+ A^*AB=BAA^*,\qquad B^*BA=ABB^*.
+\]
+证明：若 $AB,BA$ 规范，由 $(AB)A=A(BA)$ 及规范谱定理推出 $(AB)^*A=A(BA)^*$（在各自酉特征基下，交织矩阵仅在相同特征根间有非零元）。取伴随得第一式；交换 $A,B$ 得第二式。反之，
+$(AB)^*AB=B^*BAA^*=ABB^*A^*=(AB)(AB)^*$；交换二者得 $BA$ 规范。
+\entry{11.4.21} 给定 $n\times m$ 复矩阵组 $A_1,\ldots,A_p$，若 $B_j=UA_jV$（$U,V$ 酉），称两组酉相抵。证明条件
+\[
+ A_j^*A_k+A_k^*A_j=2\delta_{jk}I_m
+\]
+在酉相抵下不变，并在 $n=m$ 时求标准形及全系不变量。
+\par 解：代入后左侧变为 $V^*(A_j^*A_k+A_k^*A_j)V$。方阵情形先左乘 $A_1^*$ 令 $A_1=I$；其余 $q=p-1$ 个矩阵 $C_j$ 满足 $C_j^*=-C_j$、$C_j^2=-I$、$C_jC_k=-C_kC_j$。余下的酉相抵恰为公共酉相似。因此分类归结为复 Clifford 代数 $\mathrm{Cl}_q(\mathbb C)$ 的有限维酉表示。
+\par 令
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-\mathrm i\\\mathrm i&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+从 $q=0$ 的标量代数和 $q=1$ 的两个一维表示 $C_1=\pm\mathrm i$ 出发，每次以旧生成元 $C_j\otimes Z$ 和新生成元 $I\otimes\mathrm iX,I\otimes\mathrm iY$ 构造 $q+2$ 的表示。相应代数同构
+$\mathrm{Cl}_{q+2}(\mathbb C)\cong\mathrm{Cl}_{q}(\mathbb C)\otimes M_2(\mathbb C)$：生成元满足反交换关系，新两生成元的乘积生成 $I\otimes Z$，故生成整个张量积；有序单项式张成至多 $2^{q+2}$ 维，目标恰为此维数，故同构。归纳得到 $q=2k$ 时为 $M_{2^k}(\mathbb C)$，$q=2k+1$ 时为两份 $M_{2^k}(\mathbb C)$ 的直和。酉表示分解为上述不可约表示的正交直和（不变子空间的正交补仍不变）。因此 $2^{\lfloor(p-1)/2\rfloor}\mid n$；偶数 $q$ 时只有一种不可约块，奇数 $q$ 时有两种由初始正负号区分的不可约块，重数是全系不变量。标准形由 $A_1=I$ 及这些生成元块的直和给出。
+\entry{11.4.22} 给定 $n\times m$ 矩阵组，若 $B_j=OA_jU$，其中 $O$ 实正交、$U$ 酉，称实正交酉相抵。证明条件
+\[
+ A_jA_k^*+\bar A_k A_j^{\mathrm T}=2\delta_{jk}I_n
+\]
+在该关系下不变，并求 $p=1$ 时的标准形。
+\par 解：代入后两项均由 $O$ 左乘、$O^{\mathrm T}$ 右乘，故保持等式。$p=1$ 时条件为 $\operatorname{Re}(AA^*)=I_n$，故 $AA^*=I+\mathrm iK$，$K$ 实斜对称。正交化 $K$ 后，它由零块及 $aJ_2$ 块组成，且 $0<a\le1$（由 $AA^*\ge0$）。对于 $0<a<1$，相应 Gram 块可由
+\[
+ R_a=\begin{pmatrix}1&0\\-\mathrm ia&\sqrt{1-a^2}\end{pmatrix}
+\]
+实现，因为 $R_aR_a^*=\begin{psmallmatrix}1&\mathrm ia\\-\mathrm ia&1\end{psmallmatrix}$；$a=1$ 时仅需一列 $(1,-\mathrm i)^{\mathrm T}$；零块用 $(1)$。拼接各块并补零列到 $m$ 列，即为标准形。若零块重数为 $e_0$、$0<a_1<\cdots<a_s<1$ 的块重数为 $e_j$、$a=1$ 的块重数为 $e$，则
+\[
+ n=e_0+2\sum_j e_j+2e,\qquad m\ge e_0+2\sum_j e_j+e .
+\]
+原稿行数公式漏掉因子 $2$，末块虚部的特征根应为 $\pm\mathrm i$ 而非 $\pm\mathrm i/2$，且应从整个 $AA^*$ 的虚部读取不变量。若两个矩阵具有相同的左 Gram 方阵，则由奇异值分解或行向量等距映射的酉延拓知它们相差一个右酉因子。因此 $K$ 的实正交标准形参数和重数构成全系不变量。一般 $p>1$ 的分类不在此题要求内。
+
+% SOURCE_PROGRESS: 801-1000.md through line 6941; next source line 6942 (section 11.5).
 \end{document}
