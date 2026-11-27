@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.329，2026-11-27）
+## 自然语言精简主链（v0.330，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -89,6 +89,8 @@ v0.327：固定 Lean 基线核对 HodgeExpansion、CokernelKillers、HodgeTatePr
 v0.328：固定 Lean 基线核对 BdR、FrameTheorem、PeriodMatrixFrame、AmaxStructure、RealPlaceSymbols 的相关证明体，另读取 PeriodMatrixBasis 并定位 CrystallinePeriodMatrix 与 ThetaKernel。区分 Fontaine period 环满射及上同调正合列，核查显式见证结构；展开 Frame 矩阵夹逼，复查对称跳跃窗口矩阵高度2h与格子损失h的区别；补足平凡模Kummer计数与非退化归约、有限有理秩推出整cocycle有限生成的有限评价单射证明。主链6338行、237819字符，较v0.327增加123行、4709字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 377dd2871d43089d03508f85688b46b1d2928f63、b27d35c957bed7b42ebda56bc0bdc5a76a749010；台账提交 7888c96f8f118e3a8a40b59f609b3624642e8486。period矩阵构造、逐层除性、radius_lemma、Fontaine近似及环比较、有限有理秩前件、循环类局部不变量及一般模逐级化简仍待独立验收；未运行Lean或XeLaTeX、不宣称GRH已证明。
 
 v0.329：固定 Lean 基线核对 CrystallinePeriodMatrix、ThetaKernel、FundamentalKernel、CrystallineLimit、ProjectiveModules 的相关证明体；补写一般有限模短正合列、Cartier 对偶核像基数与正交归纳，Fontaine 核的公共 μ 幂下降，Period 矩阵全层整化与过渡矩阵固定性、τ 除性归约，以及 Radius lemma 末尾两次 p^(2δ) 近似形成 p^(4δ) 张成的代数分解。主链6455行、242380字符，较v0.328增加117行、4561字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主链提交 6bc60374828d67d045c7462693d027f82deae95a；台账提交 24af0fcbff623f788c7e76609ec9f458d296d95a。Witt常数坐标除性、BPlus除性及contraction、Period矩阵整除测试与自由基、Radius近似收敛、Kummer底例局部不变量与文献仍待独立验收；未独立重放Lean或编译XeLaTeX，不宣称GRH已证明。
+
+v0.330：固定 Lean 基线核对 ThetaKernel、PeriodMatrixBasis、HodgeFrame、AmaxStructure、CrystallineLimit、SuccessiveApprox、CyclicNorm、RealPlaceSymbols 八个源文件的相关证明体；补写 Witt 全 Frobenius 核中先证 μ 再推出 τ 的无循环整除链，Period 模的分离/无挠/饱和/秩界与有限自由基，Radius lemma 的 z 进分离、阶乘估值校正和 p^(2δ) 两次近似的 p^(4δ) 矩阵消去，以及局部 Kummer 计数和 classOfInv/cyclicClass 非退化链。主链6694行、248875字符，较v0.329增加239行、6495字符；136个旧标签保留、148处静态引用可解析、环境嵌套检查通过。主稿提交 f987d9d7e42bf877f73cd3fae0a69ce39c79b8f7；台账提交 8fdbede8a4cebe54f9a14c14559e47884a76a4a6。固定源 combined status 无状态项、PR workflow runs 为空；容器有XeLaTeX/latexmk但无仓库工作树及Lean/Lake，故未做内核重放或整稿编译。Witt底层坐标整除、Period自由基Lean重放、Radius完整传递依赖及Kummer/局部Brauer原始文献仍待独立验收；不宣称GRH已证明。
 
 ## 构建与交付
 
