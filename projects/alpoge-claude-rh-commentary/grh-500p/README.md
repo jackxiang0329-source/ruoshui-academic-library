@@ -8,7 +8,7 @@
 
 正文不新增章节以堆积篇幅。closure-main.tex 与 audit/v0113—v0115 仅作待回填证明来源，不是第二套主稿；保留直到核对并完成整本编译。当前研究策略（v0.164）：以[第548章反向终端审计](chapters/541_548_arithmetic_counts_simultaneous_window.tex)及[台账最新工作单](PROOF-CLOSURE-LEDGER.md#v0164--终端反向重构工作单2026-11-25现行优先级)为准。唯一终点为 Dirichlet 右半平面非消失 H；五板块按终端调用逆向追踪，已核验经典定理准确引用，不重复证明；未确认回链的旁支暂冻结，历史正文保留。第211章反例须完成证明项依赖隔离。未完成原始 Lean 全传递公理审计、专家复核及整本 PDF 验收，禁止宣称无条件 GRH。
 
-## 自然语言精简主链（v0.308，2026-11-27）
+## 自然语言精简主链（v0.309，2026-11-27）
 
 现有 [closure-main.tex](closure-main.tex) 采用固定模数素数定理替代第二尺度长窗口矩估计；与固定 [自然语言来源](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/163ad1f1289299b14dad7f48aa292cd5f85c69ca/sections/opening.tex) 及 Lean 精简版的余项定义对照。原 Lean 路径保留于 [v0.289 固定原稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/f34c974d5f5410fa8ccf1ba4731a3887914a0ddd/projects/alpoge-claude-rh-commentary/grh-500p/closure-main.tex)。这只是条件式归约的压缩，不是完整 GRH 证明，也不宣称替代路径已形式化。第一轮静态检查未新增未定义引用，环境成对；提交 07e3fa3 的两项 XeLaTeX 工作流失败，日志下载返回 404，原因待核实。未通过编译验收前不替换 main.tex 或删减历史数学正文。
 
@@ -47,6 +47,8 @@ v0.306：核对固定 Lean 基线 New/Main、DataExist、AdmissibleData、Differ
 v0.307：核对固定 Lean 基线 FrobeniusFactors、RootLemma、Counting、GlobalSieve、LocalStatement 的实际声明，合并泛矩阵带行过滤、跨旗双过滤与 Frobenius 放大、正核筛法递推、双侧 Hecke 指数及共同重标。保留商环首一因子计数、陪集方向、频率包络对允许缩放及有限集的量词、同一 Hecke 系数服务所有支撑点的条件。主链7874行、238090字符，净减430行及6571字符，累计减少4090行，八千行阶段达成。全部原有标签保留，静态引用及环境检查通过。实际局部算子、投影同余、测度及 Satake 接口、完整 Lean/XeLaTeX 验收仍开放。
 
 v0.308：核对固定 Lean 基线 DeepFormCost、ElementaryDivisors、InterlacingCone 的相关声明；统一整模有限族指数与配对、加权消失成本、深度局部插值与维数、循环锥精确体积及平移、近似投影张量消去、原始深度因子。保留非离散赋值环、CRT 重数、共同框架、Jacobians、正负均值及模截断间隔条件。两次证明稿提交后主链7455行、230982字符，净减419行及7108字符，全部原有标签保留，静态交叉引用及环境检查通过。实际表示方向、class mean、parahoric 及根权识别仍需独立验收；完整 Lean/XeLaTeX 尚未验收。
+
+v0.309：核对固定 Lean 基线 NearTerms、GlobalSieve、TopFloor、GlobalToLocal、Moments、LocalStatement 的相关声明。合并相干主项归一化、频率点态支配、余维一 Minkowski 正交格子及倒数和、逐层移动与共同局部子模、六次分母包络、相干块不重计数及共同 Gram/amplitude。保留共同有限处截断量词、实际局部 raising、向量相位等式及正有限测度条件；余维一格点证明为纸面特化，不称为一般 Lean 证明重放。主链6961行、222897字符，本轮净减494行及8085字符；全部旧标签保留、静态交叉引用及环境检查通过。实际广义指数规范、壳层积分、局部轨道邻域及完整 Lean/XeLaTeX 仍待验收。
 
 ## 构建与交付
 
