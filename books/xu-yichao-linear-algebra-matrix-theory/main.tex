@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9558行；累计2985源行，本轮393源行，下一断点9559（§2.4 行列式计算的一些技巧）。本轮校订§2.3正文及十道习题；此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
+源文件 401--600，第6574--9839行；601--800，第1--176行；累计3442源行，本轮457源行，下一断点601--800第177行（§2.5 Cramer 法则）。本轮校订§2.4六道例题、十六道习题；此前待核项保留。习题1.2.13 原文残缺，明确标记待核。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -1430,5 +1430,107 @@ $\sum_j\det A_j=\sum_k u_k\sum_j A_{jk}$。
 $\det B=\big((-\lambda)^n+n(-\lambda)^{n-1}\big)\det A=(-\lambda)^{n-1}(n-\lambda)\det A$。
 此式不仅对原题 $\lambda=1,2$ 成立，而且对任意 $\lambda\in F$ 成立。
 \entry{2.3.10} 若 $A$ 各行和、各列和均为0，证明全部代数余子式相等。固定删除的第 $j$ 列；余下的 $n$ 个行向量之和为零。任取两个不同的删行位置 $i,k$，在删除第 $i$ 行后的子矩阵中用 $r_i=-\sum_{h\ne i}r_h$ 替换第 $k$ 行，行列式变号（其余加项均有重复行）。再将该行移动到原 $i$ 的有序位置，需要 $|i-k|-1$ 次交换；合计符号 $(-1)^{|i-k|}$，恰与代数余子式的删行符号变化抵消。故 $A_{ij}=A_{kj}$。固定删行位置并对列同理，得所有 $A_{ij}$ 相等。$n=1$ 时唯一代数余子式为1。
+
+
+\section{行列式计算的一些技巧}
+\entry{例2.4.1（Vandermonde）} $V_n(a)=\det(a_j^{i-1})_{i,j=1}^n$。自下而上作 $R_i\leftarrow R_i-a_1R_{i-1}$，沿首列展开，余列各提出 $a_j-a_1$，得到 $V_n=\prod_{j=2}^n(a_j-a_1)V_{n-1}(a_2,\ldots,a_n)$。由 $V_1=1$ 归纳，
+$V_n=\prod_{i<j}(a_j-a_i)$，允许参数重合。
+\entry{例2.4.2} 三对角矩阵主对角为 $a$、上邻为 $b$、下邻为 $c$。首行展开得 $D_n=aD_{n-1}-bcD_{n-2}$，$D_0=1,D_1=a$。在含有 $t^2-at+bc$ 两根 $u,v$ 的扩域中，由递推
+$D_n-uD_{n-1}=v^n$、$D_n-vD_{n-1}=u^n$。若 $u\ne v$，解为 $(u^{n+1}-v^{n+1})/(u-v)$；若 $u=v$，归纳得 $(n+1)u^n$。统一为 $\sum_{j=0}^nu^{n-j}v^j$。若 $bc=0$，直接由三角形得 $a^n$。
+\entry{例2.4.3} 给 $A=(a_{ij})$ 的第 $j$ 列所有元素加 $x_j$。由列多重线性，含两列全1向量的项为零，含一列者按此列展开，故
+\[
+ \det(a_{ij}+x_j)=\det A+\sum_j x_j\sum_k A_{kj}.
+\]
+\entry{例2.4.4} 若 $r_i$ 为 $A$ 的各行，令 $D=\det(\mathbf1,r_2-r_1,r_3-r_2,\ldots,r_n-r_{n-1})$。将第 $i$ 行加上前 $i-1$ 个原始行（从下往上），得到各行 $r_i+\mathbf1-r_1$。由上例及定理2.3.5，
+\[
+ D=\det A+\sum_j(1-a_{1j})\sum_k A_{kj}
+   =\sum_{k,j} A_{kj}.
+\]
+因而 $\det(A+xJ_n)=\det A+xD$，其中 $J_n$ 为全1矩阵。
+应用：原题 $H_{ij}=1+x_i y_j^i$（$1\le i,j\le n$）。令 $V=V_n(y_1,\ldots,y_n)$，$\sigma_r$ 为 $y$ 的初等对称多项式。展开各行的全1部分，至多一行取全1；将该行移到首位，再用缺项 Vandermonde 公式（习题2.4.12），得
+\[
+ \det H=V\left(\prod_i x_i\prod_j y_j+
+    \sum_{i=1}^n(-1)^{i-1}\sigma_{n-i}\prod_{k\ne i}x_k\right).
+\]
+该式是多项式恒等式，原稿的 $y_j\ne1$ 限制并非必要。
+\entry{例2.4.5（加边，系数勘误）} 设 $A$ 对角全零、非对角 $a_i+a_j$，且各 $a_i\ne0$。记 $u=(a_i)^T,e=\mathbf1^T$（列向量），$D=-2\operatorname{diag}(a_i)$。原矩阵为 $D+ue^T+eu^T$。原书两次加边可合并为
+\[
+ \det A=\det\begin{pmatrix}
+ 1&0&-e^T\\0&1&-u^T\\u&e&D
+ \end{pmatrix}.
+\]
+利用首两行消去左下块可直接验证等式。反过来用右下对角块消去右上块，得到
+\[
+ \det A=(-2)^n\prod_i a_i\,
+ \det\begin{pmatrix}
+ 1-n/2&-\frac12\sum_i1/a_i\\
+ -\frac12\sum_i a_i&1-n/2
+ \end{pmatrix}.
+\]
+故正确结果为
+\[
+ \boxed{\det A=\frac{(-2)^n}{4}\prod_i a_i
+       \left((2-n)^2-\left(\sum_i a_i\right)\left(\sum_i1/a_i\right)\right).}
+\]
+原稿最后一步漏掉因子 $1/4$；二阶时结果恰为 $-(a_1+a_2)^2$，可直接验证。若某 $a_i=0$，先展开乘积消去分母，再作为多项式恒等式代入。
+\entry{例2.4.6} 主对角为 $x$、其他元素全为 $a$，记行列式 $d_n$。原书给出五种方法，均得
+\[
+ d_n=(x-a)^{n-1}(x+(n-1)a).
+\]
+\begin{enumerate}
+\item 行和法：将其余各行加到首行，提出公共行和 $x+(n-1)a$，然后从其他各行减去所得全1行的 $a$ 倍，得到三角矩阵。
+\item 行列变换：其余各行减首行，再将其余各列加到首列，得到对角为 $x+(n-1)a,x-a,\ldots,x-a$ 的上三角矩阵。
+\item 加边：添首行 $(1,a,\ldots,a)$、首列 $(1,0,\ldots,0)^T$，从其余各行减首行，得到 $\begin{pmatrix}1&a\mathbf1\\-\mathbf1^T&(x-a)I\end{pmatrix}$。若 $x\ne a$，用对角块消去首列，得到 $(x-a)^n(1+na/(x-a))$；若 $x=a$，由多项式恒等式或直接计算（$n=1$ 例外）仍成立。
+\item 拆列递推：首列写成 $(x-a)e_1+a\mathbf1^T$，第一项为 $(x-a)d_{n-1}$，第二项经行差为 $a(x-a)^{n-1}$。由 $d_1=x$ 归纳得公式。
+\item 利用例2.4.3--4：$A=(x-a)I+aJ$，由该公式，$\det A=(x-a)^n+na(x-a)^{n-1}$，与前式相同。
+\end{enumerate}
+
+\subsection*{习题 2.4}
+\entry{2.4.1} (1) $a_{ij}=i+j-1$，各行由首行与全1行线性生成，故 $n\ge3$ 时为0；$n=2$ 为 $-1$，$n=1$ 为1。(2) 前 $n-1$ 行对角为 $x$、上邻对角为 $-1$，末行为 $(a_n,a_{n-1},\ldots,a_1)$。沿末行展开，每项的代数余子式为对应的 $x$ 幂，故为 $\sum_{j=1}^na_jx^{n-j}$。
+\entry{2.4.2} (1) $\det(\sin(j\theta_i))$。由 $\sin(j\theta)=\sin\theta\,U_{j-1}(\cos\theta)$，其中 $U_0=1,U_1=2t,U_{r+1}=2tU_r-U_{r-1}$，首项系数为 $2^r$。提出各行的 $\sin\theta_i$，用低次列消去低次项，得
+$2^{n(n-1)/2}\prod_i\sin\theta_i\prod_{i<j}(\cos\theta_j-\cos\theta_i)$。
+(2) $\det(a_i-b_j)$ 各列为 $(a_i)^T$ 与全1列的线性组合，$n\ge3$ 时为0；$n=2$ 时为 $(a_1-a_2)(b_1-b_2)$，$n=1$ 时为 $a_1-b_1$。
+\entry{2.4.3} (1) 对角为 $c_i$，上三角非对角为 $b$，下三角为 $a$。拆末列并从其他行减末行，得到递推 $D_n=(c_n-b)D_{n-1}+b\prod_{i<n}(c_i-a)$。归纳得当 $a\ne b$，
+\[
+ D_n=\frac{a\prod_i(c_i-b)-b\prod_i(c_i-a)}{a-b}.
+\]
+当 $a=b$，由例2.4.3得 $\prod_i(c_i-a)+a\sum_j\prod_{i\ne j}(c_i-a)$。
+(2) 原题为上述 $n-1$ 阶矩阵 $M$ 加末行末列全1、右下角为0。沿末列及末行展开得 $-\sum_{i,j}M_{ij}^{\rm cof}$，即 $-\left.\frac{d}{dt}\det(M+tJ)\right|_{t=0}$。在(1)式中同时将 $a,b,c_i$ 加 $t$，可得当 $a\ne b$，答案为
+$\big(\prod_{i<n}(c_i-a)-\prod_{i<n}(c_i-b)\big)/(a-b)$；
+当 $a=b$ 为 $-\sum_{j<n}\prod_{i<n,i\ne j}(c_i-a)$。
+\entry{2.4.4} (1) 对角为 $a$，仅右上角、左下角另为1。按中间 $n-2$ 个行列展开，得 $a^{n-2}(a^2-1)$（$n\ge2$）。
+(2) $H_{ij}=1+x_i^j y_j$。用例2.4.4的转置形式（或逐列拆开），记 $V_n(x)=\prod_{i<j}(x_j-x_i)$，得
+\[
+ \det H=V_n(x)\left(\prod_i x_i\prod_j y_j+
+      \sum_{j=1}^n(-1)^{j-1}\sigma_{n-j}(x)\prod_{k\ne j}y_k\right).
+\]
+\entry{2.4.5} 每列 $j$ 的对角为 $c_j$，其余为 $a_j$。置 $d_j=c_j-a_j$，拆成标准列的 $d_j$ 倍与全1列的 $a_j$ 倍。含两个全1列的项为零，故为 $\prod_i d_i+\sum_j a_j\prod_{i\ne j}d_i$。令 $c_j=x,a_j=a$ 即得例2.4.6。
+\entry{2.4.6} 求将原矩阵的列按所有排列重排所得行列式之和。每项为 $\operatorname{sgn}(\pi)\det A$，$n>1$ 时奇偶排列数相等，和为0；$n=1$ 时为 $a_{11}$。
+\entry{2.4.7} Cauchy 行列式，各 $a_i+b_j\ne0$。令 $P=\det(1/(a_i+b_j))\prod_{i,j}(a_i+b_j)$，这是总次数至多 $n(n-1)$ 的多项式，分别对两组变量交替，因此必为两组 Vandermonde 乘积的常数倍。代 $a_n=-b_n$，仅末行选末列的排列项保留，所得 $P_{n-1}$ 乘 $\prod_{i<n}(a_i+b_n)\prod_{j<n}(b_j-b_n)$，与 Vandermonde 乘积增加的因子相同。由一阶常数为1归纳得
+\[
+ \det(1/(a_i+b_j))=\frac{\prod_{i<j}(a_j-a_i)(b_j-b_i)}{\prod_{i,j}(a_i+b_j)} .
+\]
+\entry{2.4.8} $\det(\binom{m+i-1}{j-1})_{i,j=1}^n$。列多项式的次数依次为 $0,\ldots,n-1$，首项系数为 $1/(j-1)!$。消去低次项，得到连续整数节点的 Vandermonde 行列式除以 $\prod_{j=1}^n(j-1)!$，正好为1。
+\entry{2.4.9} 若 $a_{11}\ne0$，将第 $i$ 行减首行的 $a_{i1}/a_{11}$ 倍（$i\ge2$），沿首列展开，再从余下 $n-1$ 行提出 $1/a_{11}$，得到
+\[
+ \det A=a_{11}^{2-n}
+       \det(a_{11}a_{ij}-a_{i1}a_{1j})_{i,j=2}^n.
+\]
+右端每个元素恰为题设二阶子式，矩阵阶数为 $n-1$。
+\entry{2.4.10} 原题 $n+1$ 阶三对角矩阵主对角 $x-2i$（$0\le i\le n$）、上邻元素 $i+1$、下邻元素 $-(n-i)$（$0\le i<n$）；MD 倒数第二行将 $x-2(n-1)$ 拆成两个元素，按一致结构校订。在二元 $n$ 次齐次多项式空间中，取基 $u^{n-i}v^i$，则该矩阵表示算子 $(x-n)I+(u-v)(\partial_u+\partial_v)$。作坐标变换 $s=u-v,t=(u+v)/2$，第二项变为 $s\partial_t$，在 $s^{n-i}t^i$ 基下严格上三角。因此答案为 $(x-n)^{n+1}$。
+\entry{2.4.11} 首行为 $(a_1,\ldots,a_n)$，其余各行第 $i$ 个对角元素为 $a_i$、左侧元素为 $-a_j$、右侧元素为任意 $b_{ij}$。将首行加到每个后续行，得到上三角矩阵，对角为 $a_1,2a_2,\ldots,2a_n$，故为 $2^{n-1}\prod_i a_i$。
+\entry{2.4.12} 缺项 Vandermonde 行列式，幂次为 $0,\ldots,n$ 除去 $k+1$。在 Vandermonde 行列式中加入不定元 $t$ 作为最后节点，沿对应行展开，与 $V_n(a)\prod_i(t-a_i)$ 的 $t^{k+1}$ 系数比较，符号相消，得 $V_n(a)\sigma_{n-k-1}(a)$。
+\entry{2.4.13} 严格行对角占优条件 $2|a_{jj}|>\sum_k|a_{jk}|$ 等价于 $|a_{jj}|>\sum_{k\ne j}|a_{jk}|$。若 $\det A=0$，齐次组 $Av=0$ 有非零解（后文消元法证明）。取 $|v_j|=\max_i|v_i|>0$，第 $j$ 个方程给出 $|a_{jj}||v_j|\le\sum_{k\ne j}|a_{jk}||v_k|<|a_{jj}||v_j|$，矛盾。故严格占优时行列式非零，取逆否命题即原题。
+\entry{2.4.14} 实矩阵对角正、非对角负且各行和正。将其非对角元素同时乘 $t\in[0,1]$，始终严格行对角占优，故由上题行列式始终非零。连续性保证符号不变；$t=0$ 时为正对角乘积，故 $t=1$ 时仍为正。
+\entry{2.4.15} 将 $\det(\lambda I-A)$ 的各列拆成标准列与 $-A$ 的对应列。选 $k$ 个后者的项沿其余标准列展开，得到 $(-1)^k\lambda^{n-k}\det A[I,I]$。对所有 $|I|=k$ 求和，即得系数为 $(-1)^k$ 乘全部 $k$ 阶主子式之和。
+\entry{2.4.16（Burnside，归一化勘误）} 斜对称矩阵 $A^T=-A$。奇数阶时 $\det A=(-1)^n\det A$，故为0。偶数阶 $2m$ 时，定义
+\[
+ P(A)=\sum_{\substack{\pi\in S_{2m}\\
+ \pi(2j-1)<\pi(2j)\ (1\le j\le m)\\
+ \pi(1)<\pi(3)<\cdots<\pi(2m-1)}}
+ \operatorname{sgn}(\pi)\prod_{j=1}^m a_{\pi(2j-1),\pi(2j)} .
+\]
+原稿仅要求每对内部递增，未规定各对之间的次序，导致每个配对重复 $m!$ 次；若保留原求和，必须除以 $m!$ 后再平方。
+证明：令 $\Omega=\sum_{i<j}a_{ij}e_i\wedge e_j$，则 $\Omega^m=m!P(A)e_1\wedge\cdots\wedge e_{2m}$，展开即得。由外积的交替性可知合同变换使 $P$ 乘变换矩阵的行列式，块对角时 $P$ 按块相乘。若 $A$ 非零，将非零元素 $a=a_{12}$ 同时交换行列移到首对位置。对 $j>2$ 用 $e_j+(a_{2j}/a)e_1-(a_{1j}/a)e_2$ 代替 $e_j$，消去首两行列的交叉项，该基变换行列式为1。得到首块 $\begin{pmatrix}0&a\\-a&0\end{pmatrix}$ 与较低阶斜对称矩阵 $B$ 的块对角形式。由归纳，$\det A=a^2\det B=a^2P(B)^2=P(A)^2$。交换行列的变换符号平方为1，不改变结论；全零矩阵显然成立。零阶约定 $P=1$。
 
 \end{document}

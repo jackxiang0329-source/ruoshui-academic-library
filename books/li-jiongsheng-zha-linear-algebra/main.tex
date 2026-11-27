@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--4919行；累计4713源行，本轮596源行，下一断点4920（§3.2 Binet-Cauchy 公式）。本轮校订第三章导言、§3.1正文与十八道习题；此前习题2.5第1题第(20)小题未解及原题候选修订、章间插图待核项保留。习题1.2第5题原断言为假，保留反例，待核原版。
+源文件 1--200，第207--5291行；累计5085源行，本轮372源行，下一断点5292（§3.3 可逆矩阵）。本轮校订§3.2正文、三道例题及十一道习题；此前习题2.5第1题第(20)小题未解及原题候选修订、章间插图待核项保留。习题1.2第5题原断言为假，保留反例，待核原版。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -1667,5 +1667,104 @@ $\begin{pmatrix}a&b\\c&1-a\end{pmatrix}$，$bc=a(1-a)$；逐元素平方亦可�
 \entry{16} 准上三角方阵幂零当且仅当每个对角块幂零。必要性：任意幂的对角块恰为对应块的幂。充分性：设各对角块幂零指数为 $r_i$，块数为 $\ell$。取 $R=\sum_i r_i$，$R$ 个因子的任何可能非零块乘积项对应非降块指标链；严格上升至多 $\ell-1$ 次，各块上的停留乘积若少于 $r_i$ 次，总停留次数至多 $\sum_i(r_i-1)=R-\ell$，与总步数 $R$ 矛盾。因此 $A^R=0$。
 \entry{17} 与所有 $n$ 阶方阵可交换的矩阵必为纯量方阵。先与所有 $E_{ii}$ 交换，得到非对角元素全零；再与 $E_{ij}$ 交换，得到第 $i,j$ 个对角元素相等。因此恰为 $\lambda I$。
 \entry{18} 若 $A$ 为零一矩阵，每行恰有两个1，且 $A^2+2A=2J$（$J$ 全1），求全部 $A$。每行和为2，故左端每行和为8，右端为 $2n$，得到 $n=4$。记第 $i$ 行的支持集为 $S_i$，大小为2。等式的第 $i$ 行表明：对两个 $j\in S_i$，第 $j$ 行均恰为第 $i$ 行的逐位补集，因为两个零一行之和在 $S_i$ 上为0、在补集上为2。取任一 $S=S_i$，则属于 $S$ 的两行支持均为 $S^c$；再对其中一行应用同理，属于 $S^c$ 的两行支持均为 $S$。因此全部解为把四个指标分为两个无序二元组，在同组位置填0、异组填1，共 $\binom42/2=3$ 个矩阵。按组重排均为 $\begin{pmatrix}0&J_2\\J_2&0\end{pmatrix}$，直接平方验证。
+
+
+\section{Binet--Cauchy 公式}
+\entry{定义3.2.1} 方阵 $A=(a_{ij})$ 的迹为 $\operatorname{Tr}A=\sum_i a_{ii}$。由逐元素计算，
+\begin{align*}
+ \operatorname{Tr}(A+B)&=\operatorname{Tr}A+\operatorname{Tr}B,\\
+ \operatorname{Tr}(\lambda A)&=\lambda\operatorname{Tr}A,\\
+ \operatorname{Tr}(AB)&=\sum_{i,j}a_{ij}b_{ji}=\operatorname{Tr}(BA),\\
+ \operatorname{Tr}(A^T)&=\operatorname{Tr}A.
+\end{align*}
+复矩阵满足 $\operatorname{Tr}(AA^*)=\sum_{i,j}|a_{ij}|^2$，故迹为零当且仅当 $A=0$。迹是线性函数；行列式在阶数大于1时一般不是线性函数，但具有乘法性质。
+
+\entry{定理3.2.1} 同阶方阵满足 $\det(AB)=\det A\det B$。
+证明：记 $A$ 的列为 $u_i$，则 $AB$ 的第 $j$ 列为 $\sum_i b_{ij}u_i$。逐列展开，
+\[
+ \det(AB)=\sum_{i_1,\ldots,i_n}
+     \left(\prod_{j=1}^n b_{i_jj}\right)\det(u_{i_1},\ldots,u_{i_n}).
+\]
+重复指标的项为零；其余指标为排列，列行列式为 $\operatorname{sgn}(\pi)\det A$。提取 $\det A$ 后的和即 $\det B^T=\det B$，故成立。证明不要求矩阵可逆。
+
+\entry{定理3.2.2（Binet--Cauchy）} 若 $A\in F^{p\times q},B\in F^{q\times p}$，记 $[r]=\{1,\ldots,r\}$，则
+\[
+ \det(AB)=\sum_{\substack{J\subseteq[q]\\|J|=p}}
+             \det A[[p],J]\det B[J,[p]].
+\]
+当 $q<p$ 时为空和0；当 $q=p$ 时退化为乘法公式。证明：如前逐列展开。若中间指标重复，相应子行列式为零。对每个互异指标集合 $J=\{j_1<\cdots<j_p\}$ 分组，所有排列的列行列式为 $\operatorname{sgn}(\pi)\det A[[p],J]$，其系数之和正是 $\det B[J,[p]]$。原书将证明留作练习，此处补全。
+
+\entry{定理3.2.3} 若 $A$ 为 $p\times q$、$B$ 为 $q\times s$，$C=AB$，则对 $I\subseteq[p],J\subseteq[s]$ 且 $|I|=|J|=r$，
+\[
+ \det C[I,J]=\sum_{\substack{K\subseteq[q]\\|K|=r}}
+                  \det A[I,K]\det B[K,J].
+\]
+证明：$C[I,J]=A[I,[q]]B[[q],J]$，应用定理3.2.2即可；当 $r>q$ 时为0。
+
+\entry{例3.2.1} 循环矩阵 $A_{ij}=a_{(j-i)\bmod n}$（指标从0开始）。令 $f(t)=\sum_{r=0}^{n-1}a_rt^r$（原稿误多出 $a_nt^n$），取本原 $n$ 次单位根 $\omega$，以及 $V_{ij}=\omega^{ij}$。由习题3.1第1题，
+$AV=V\operatorname{diag}(f(1),f(\omega),\ldots,f(\omega^{n-1}))$。
+由于 $\det V=\prod_{i<j}(\omega^j-\omega^i)\ne0$，取行列式并消去 $\det V$ 得
+\[
+ \det A=\prod_{j=0}^{n-1} f(\omega^j).
+\]
+若 $F$ 不含该单位根，可在扩域中计算；结果仍在 $F$ 中。
+
+\entry{例3.2.2} $A_{ij}=\gcd(i,j)$（$1\le i,j\le n$）。令 $B_{ij}=1$ 当 $j\mid i$，否则为0；令 $D=\operatorname{diag}(\varphi(1),\ldots,\varphi(n))$。因 $\sum_{d\mid m}\varphi(d)=m$（按与 $m$ 的最大公因数分类计数），
+$(BDB^T)_{ij}=\sum_{d\mid\gcd(i,j)}\varphi(d)=A_{ij}$。
+$B$ 为单位下三角矩阵，故 $\det A=\prod_{i=1}^n\varphi(i)$。
+
+\entry{例3.2.3（Cauchy--Bunyakovsky 不等式）} 对实向量 $a,b$，
+\[
+ \left(\sum_i a_ib_i\right)^2\le
+ \left(\sum_i a_i^2\right)\left(\sum_i b_i^2\right).
+\]
+原稿右端误写成分量之和的平方，现修正。取以 $a,b$ 为两行的矩阵 $M$，由 Binet--Cauchy，
+\[
+ \det(MM^T)=\sum_{i<j}(a_ib_j-a_jb_i)^2\ge0.
+\]
+左端展开即上式两边之差。等号成立当且仅当所有二阶子式为零，即 $a,b$ 线性相关（含零向量）；若 $b\ne0$，取 $b_j\ne0$ 即得 $a_i=(a_j/b_j)b_i$。原稿用所有分量的商描述等号，遗漏分母为零的情况。
+
+\subsection*{习题 3.2}
+\entry{1} 直接计算及 Binet--Cauchy 验证。
+\begin{enumerate}
+\item $A=\begin{pmatrix}2&1&1\\3&0&1\end{pmatrix}$，
+$B=\begin{pmatrix}3&1\\2&1\\1&0\end{pmatrix}$。
+$AB=\begin{pmatrix}9&3\\10&3\end{pmatrix}$，行列式为 $-3$；三个二阶子式乘积依次为 $-3,1,-1$，和为 $-3$。
+\item $A=\begin{pmatrix}3&4\\2&1\\1&1\\2&3\end{pmatrix}$，
+$B=\begin{pmatrix}1&5&2&1\\2&1&3&4\end{pmatrix}$。
+$AB=\begin{pmatrix}11&19&18&19\\4&11&7&6\\3&6&5&5\\8&13&13&14\end{pmatrix}$。
+四行均为 $B$ 的两行的线性组合，故行列式为0；由公式 $q=2<p=4$ 亦为0。
+\end{enumerate}
+\entry{2} 利用分块三角行列式证明乘法公式。取
+$H=\begin{pmatrix}A&0\\-I&B\end{pmatrix}$，则 $\det H=\det A\det B$。将上方每行加上下方各行的相应 $A$ 元素倍数，得到 $\begin{pmatrix}0&AB\\-I&B\end{pmatrix}$。交换两组各 $n$ 列，符号为 $(-1)^{n^2}$，所得矩阵块下三角，行列式为 $\det(AB)\det(-I)$。因 $n^2+n$ 为偶数，原值为 $\det(AB)$。
+\entry{3} 计算四个行列式。
+\begin{enumerate}
+\item 令 $s_k=\sum_{i=1}^n x_i^k$（补定义 $s_0=n$）。原题 $n+1$ 阶矩阵前 $n$ 列为 $(s_{r+j})_{0\le r\le n,0\le j<n}$，末列为 $(x^r)_{r=0}^n$。它是 $V_{n+1}(x_1,\ldots,x_n,x)$ 的矩阵乘以 $\operatorname{diag}(V_n^T,1)$，故行列式为
+$\prod_{i<j}(x_j-x_i)^2\prod_i(x-x_i)$。
+\item 设 $D=\det(a_{ri})_{0\le r,i<n}$，$\varphi_i(t)=\sum_{r=0}^{n-1}a_{ri}t^r$。求 $\det(\varphi_i(x_j))$。矩阵等于系数矩阵的转置乘 Vandermonde 矩阵，故为 $D\prod_{i<j}(x_j-x_i)$。
+\item 首行为 $(1^2,2^2,\ldots,n^2)$ 的右循环矩阵。令 $\omega$ 为本原 $n$ 次单位根，例3.2.1给出
+$\prod_{j=0}^{n-1}\sum_{r=0}^{n-1}(r+1)^2\omega^{jr}$。
+该有限乘积即所求；$n=1$ 时为1。
+\item 斜循环矩阵首行为 $(a_1,\ldots,a_n)$，每下一行右移一次、移回首列的元素变号。取 $S$ 为上邻对角为1、左下角为 $-1$ 的移位矩阵。原矩阵为 $f(S)$，$f(t)=\sum_{r=0}^{n-1}a_{r+1}t^r$。对每个 $z^n=-1$，$(1,z,\ldots,z^{n-1})^T$ 满足 $Sv=zv$；各根互异，向量构成 Vandermonde 矩阵，故答案为 $\prod_{z^n=-1}f(z)$。
+\end{enumerate}
+\entry{4} $A=J_6-I_6$，其中 $J_6$ 全1；$B$ 的六行依次为
+$(1,3,5,7,9,1),(2,4,6,8,10,1),(0,1,1,1,1,2),(1,0,1,1,1,2),(1,1,0,1,1,2),(1,1,1,0,1,2)$。
+$AB$ 的第 $i$ 行为 $B$ 的列和行减去 $B$ 的第 $i$ 行，故
+$\det(AB)[\{1,2,3\},\{4,5,6\}]=
+\begin{vmatrix}11&14&9\\10&13&9\\17&22&8\end{vmatrix}=-21$。
+\entry{5} 对二阶 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，直接相乘即得 $A^2-(a+d)A+(ad-bc)I_2=0$，即 $A^2-(\operatorname{Tr}A)A+(\det A)I_2=0$。
+\entry{6} 若 $AB-BA=I_n$，取迹得 $0=n$，在数域特征零时矛盾。因此不存在这样的矩阵。
+\entry{7} 正交矩阵满足 $AA^T=A^TA=I_n$。取行列式得 $(\det A)^2=1$，故 $\det A=\pm1$。任取 $k$ 行的子矩阵 $R$，有 $RR^T=I_k$，由 Binet--Cauchy 得 $\sum_{|J|=k}(\det R[[k],J])^2=1$。
+\entry{8} 酉矩阵满足 $AA^*=A^*A=I_n$。取行列式得 $|\det A|^2=1$。任取 $k$ 行组成 $R$，有 $RR^*=I_k$，由公式得 $\sum_{|J|=k}|\det R[[k],J]|^2=1$。原稿“西方阵”校为“酉方阵”。
+\entry{9} 对任意 $A\in\mathbb C^{m\times n}$ 及任意 $k$ 个行指标 $I\subseteq[m]$，取对应行组成 $R$，则 $(AA^*)[I,I]=RR^*$。故其行列式为 $\sum_{|J|=k}|\det R[[k],J]|^2\ge0$，当 $k>n$ 时为空和0。原稿主子式指标上界应为 $m$。
+\entry{10} 用定理3.2.3，
+\[
+ \sum_{|I|=k}\det(AB)[I,I]
+ =\sum_{|I|=|J|=k}\det A[I,J]\det B[J,I].
+\]
+交换求和集合并交换标量因子，即为 $BA$ 的全部 $k$ 阶主子式之和。由特征多项式的主子式展开（习题2.5第6题），$\det(\lambda I-AB)=\det(\lambda I-BA)$。
+\entry{11} 设 $A=(B,C)$ 为复方阵，$B,C$ 分别由前 $k$ 列和其余列组成。证明
+$|\det A|^2\le\det(B^*B)\det(C^*C)$。
+若 $A$ 奇异，左端为0，右端由 Binet--Cauchy 非负。否则 $B,C$ 各列独立。分别对两组列施行 Gram--Schmidt 正交化并归一化，得 $B=UR,C=VS$，其中 $U,V$ 各自列正交归一，$R,S$ 为可逆上三角方阵。于是 $\det(B^*B)=|\det R|^2$、$\det(C^*C)=|\det S|^2$，而 $|\det A|^2=|\det(U,V)|^2|\det R\det S|^2$。再对 $(U,V)$ 全部列施行 Gram--Schmidt，所得三角因子的每个对角元素是单位向量去掉正交投影后的长度，均不超过1；正交归一方阵的行列式模为1，故 $|\det(U,V)|\le1$。结论成立。这里的正交化仅使用有限维复内积与投影的基本性质，不依赖后文谱定理。
 
 \end{document}
