@@ -1,5 +1,25 @@
 # 终端证明义务台账（闭合阶段 01，v0.108）
 
+## v0.325 验证证据分级（2026-11-27）
+
+固定源仍为 72fead102f663d5c7a407964a13dc0cf9d977207。以下为实际读取的文件，不是自行运行验证的输出。
+
+| 固定文件 | Blob SHA | 核对结果 |
+|---|---|---|
+| grh-compact/README.md | 85d43d83a7fa3b496968ce9216f4a7d75e44e84a | 作者报告内核、Comparator v4.35.0 验证通过；未独立重放 |
+| grh-compact/lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 | Lean v4.35.0 |
+| grh-compact/lakefile.toml | 171c6a3a8cf59aaf629a4a2c8b5533ae1e80c611 | 默认 Lib、New、Main；Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 |
+| grh-compact/scripts/PrintAxioms.lean | ec5adcfd7baeff36130db9a763720ba1a6567c57 | import Main；逐一打印五个终端公理 |
+| grh-compact/comparator.json | 41af22dfbc5566ecd62268b4fed5548c30a8f529 | Challenge/Main、五个目标、三公理白名单、enable_nanoda=true |
+| grh-compact/Challenge.lean | 4230ff8fe8b0265a44db348c22cd5f03a7c3f3fe | 五个题目占位 sorry；非默认构建目标，不等同 Main 证明含 sorry |
+| grh-compact/REFERENCES.md | bc5207de20acf124d1f70c078a5157be639089b1 | 196条中57条直接核对位置，30条二手核对，7条未比对且无位置，102条无位置；另76文件未纳入核查 |
+
+复现命令（仅记录，未执行）：在 grh-compact 运行 lake exe cache get、lake build、lake env lean scripts/PrintAxioms.lean。还需完整证明项依赖及独立核验 Comparator 输出，不用 import 搜索替代。
+
+当前中文仓库 v0.324 记录提交 504e8ddc5bdff4b80e9b14ec582f781366ad1e96：combined status 返回空数组，PR 触发的 workflow runs 查询也为空；不能据此声称所有 Actions 均不存在或编译通过。仓库 README 列有 build.sh 与结构检查脚本；本轮没有可确认的现成远程编译运行结果，未新增 workflow 或本地交付文件。
+
+本轮补写 smallPart 的分离、Artin–Schreier–Witt 差分、near-one 有限坐标证明，及 tame 初始公共幂的尺度前件；依赖源 KisinModuleDefs（344ef024f5ddaee84ab62c0753b8beafbfd602cb）、BdR（326d41233ac7638a50194f3ade22350c9b038ad5）、CokernelKillers（ba8a479cecd29393b86e3f320991c20baf108487）。仍未验收 period 首项格子、四对安全性、完整 cochain 比较及几何供给；不声明 GRH 已由中文稿独立证明。
+
 ## v0.324 精简版终端反向审计（2026-11-27）
 
 当前中文主链固定源为 [72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src)。下方旧版 allChi 台账仅为历史对照，不能当作当前版的传递依赖。以下只记录实际读取的声明与直接证明体调用，不是 elaborated proof-term 全图。
