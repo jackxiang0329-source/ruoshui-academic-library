@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.313（Ribet首项与逐tie整除预算）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.314（奇部Selmer与Jacobi互反）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -3621,77 +3621,58 @@ $v(c_1)+\operatorname{relLength}(D_{K_3},V_C)\le b$。
 实际 Galois cocycle 供给不能由结论反推。
 
 \subsection{Tate 扭曲的三角条件及奇部注入}\label{core:tate-triangle} % 原v0.264
-核对 \texttt{TateTwistSteps.hasTriangleCost\_tateTwist}。
-$\chi=\mathrm{cycInv}^e$、$B=O/\ell^\nu O$，
-$\mathcal Z$ 为允许在 $\ell$ 及共轭辅助处分歧的 Tate cocycle 子模；
-$\sigma$ 为复共轭自同构，$\chi\circ\sigma=\chi$、$\sigma^2=1$。
-$L=\mathrm{shaLocalSet}$，$\mathcal Z_0$ 为零于 $L$ 的子模。
-$L$ 与分歧集共轭稳定，故 $z+z^\sigma$ 在 $e>0$ 时属于相应偶类。
-令 $\widehat\tau_{j,+}=\tau_j$、$\widehat\tau_{j,-}=\sigma(\tau_j)^{-1}$，
-$\widehat\phi$ 同样定义。新处条件给这些元素的 $\chi=1$（在 $B$ 中），
-由 $z(g^{-1})=-\chi(g)^{-1}z(g)$，
-$(z+z^\sigma)(\tau_j)=z(\widehat\tau_{j,+})-z(\widehat\tau_{j,-})$，
-$\phi$ 同理。对 $\operatorname{ty}(j)=e>0$，
-此前 $\widehat\tau$ 对及同字符 $\widehat\phi$ 对相等，
-即偶类早期值为零；调用三角 step 得
-$\ell^h(z(\widehat\tau_{j,+})-z(\widehat\tau_{j,-}))=0$。
-不除以2，覆盖 $\ell=2$。
-
-若 $\mathcal C$ 为 crystalline 关系子模，源
-\texttt{crysCocycles.apply\_eq\_zero\_of\_cyclotomicGp}
-给选定局部 $L$ 的消失；由
-$z(xgx^{-1})=\chi(x)z(g)+(1-\chi(g))z(x)$
-及 $g\in L$ 时 $\chi(g)=1$，零值传至共轭分解群。
-故 $\mathcal Z\cap\mathcal C\subset\mathcal Z_0$，
-$\operatorname{length}(\mathcal Z/\mathcal Z_0)
-\le\operatorname{relLength}(\mathcal Z,\mathcal C)$。
-该实际晶体局部消失仍是前件。
-若 $\mathcal S\subset\mathcal Z_0$ 在全部 $\widehat\tau$ 为零且
-$I$ 中 $\widehat\phi$ 对相等，源
-\texttt{mem\_selmerModule\_of\_tame\_eq\_zero} 给无辅助处分歧：
-$\ell$ 外惯性上的 Tate 特征平凡，wild pro-$p$ 部无 $\ell$ 主部像，
-tame $\ell$ 部由选定生成元检测。$e=0$ 时由 shaOdd 定义直接得长度界。
+源 \texttt{TateTwistSteps.hasTriangleCost\_tateTwist}：$\chi=\mathrm{cycInv}^e$、
+$B=O/\ell^\nu O$，$\mathcal Z$ 为允许在 $\ell$ 与共轭辅助处分歧的连续 cocycle 子模。
+$\sigma$ 为复共轭，$\chi\circ\sigma=\chi,\sigma^2=1$；
+$L=\mathrm{shaLocalSet}(\ell,E,e)$，$\mathcal Z_0$ 为零于 $L$ 的子模。
+取 $\widehat\tau_{j,+}=\tau_j,\widehat\tau_{j,-}=\sigma(\tau_j)^{-1}$，$\widehat\phi$ 同理。
+新处条件给 $\chi=1$ 于 $B$，故
+$(z+z^\sigma)(\tau_j)=z(\widehat\tau_{j,+})-z(\widehat\tau_{j,-})$。
+$e>0$ 时 $z\in\mathcal Z_0$ 给偶类 $z+z^\sigma$；早期 $\widehat\tau$ 对、
+同字符 $\widehat\phi$ 对相等，三角 step 给当前 $\widehat\tau$ 对差被 $\ell^h$ 杀。
+不除以2；$e=0$ 无对应正字符 tie。
+晶体关系模 $\mathcal C$ 经 \texttt{crysCocycles.apply\_eq\_zero\_of\_cyclotomicGp}
+及共轭公式 $z(xgx^{-1})=\chi(x)z(g)+(1-\chi(g))z(x)$，
+给 $\mathcal Z\cap\mathcal C\subset\mathcal Z_0$，故
+$\operatorname{relLength}(\mathcal Z,\mathcal Z_0)\le\operatorname{relLength}(\mathcal Z,\mathcal C)$。
+这里 $e=0$ 采用源局部 Weil pair 的零条件，$e>0$ 用完整 cyclotomic 核，
+不要求整个 $\ell$ 惯性零值。
+若 $\mathcal S\subset\mathcal Z_0$ 零于全部 $\widehat\tau$ 且同字符 $\widehat\phi$ 对相等，
+\texttt{mem\_selmerModule\_of\_tame\_eq\_zero} 去除辅助处分歧
+（wild pro-$p$ 部无 $\ell$ 主部像，tame $\ell$ 部由生成元检测）；$e=0$ 直接进入 shaOdd。
 
 \begin{lemma}[不除以2的奇部长度界]\label{core:compact-odd}
-$e>0$ 时，设 $d(g)=\chi(g)-1$、共同分离元素 $a$，
-$4d(a)^2\mid\ell^h$；无辅助处分歧、零于 $L$ 的偶类 $u$
-若在同字符 $\phi_j$ 为零，则 $2d(a)u(g)=2d(g)u(a)$。
-且 $\mathcal Z$ 中的 coboundary $z(g)=d(g)m$ 均被 $d(a)$ 杀。
-则 $\operatorname{length}(\mathcal S/\mathcal S[\ell^h])
-\le\operatorname{length}(\mathrm{shaOdd})$。
+$e>0$，$d(g)=\chi(g)-1$，取三角共同元素 $a$。
+假设 $4d(a)^2\mid\ell^h$，零于 $L$、无辅助处分歧的偶类 $u$
+若在同字符 $\phi_j$ 为零，则 $2d(a)u(g)=2d(g)u(a)$；
+$\mathcal Z$ 中的 coboundary 均被 $d(a)$ 杀。
+则 $\operatorname{length}_O(\mathcal S/\mathcal S[\ell^h])
+\le\operatorname{length}_O(\mathrm{shaOdd})$。
 \end{lemma}
 \begin{proof}
-$T:z\mapsto z^\sigma-z$ 的像为零于 $L$、无辅助处分歧的奇类。
-若 $z\in\ker T$，则 $u=2z$ 是偶类且在同字符 $\phi_j$ 为零。
-由前件 $4d(a)z(g)=4d(g)z(a)$，故 $4d(a)z$ 是 $\mathcal Z$
-中的 coboundary，被 $d(a)$ 杀，推出 $\ell^h z=0$。
-于是 $\mathcal S/\mathcal S[\ell^h]$ 是
-$\mathcal S/\ker T\simeq\operatorname{im}T$ 的商，得结论。
+$T:z\mapsto z^\sigma-z$ 的像为奇类，零于 $L$ 且无辅助处分歧。
+若 $Tz=0$，偶类 $u=2z$ 在同字符 $\phi_j$ 为零；
+$4d(a)z(g)=4d(g)z(a)$，故 $4d(a)z$ 为 $\mathcal Z$ 中的 coboundary，
+被 $d(a)$ 杀，从而 $\ell^h z=0$。
+于是 $\mathcal S/\mathcal S[\ell^h]$ 为 $\mathcal S/\ker T\simeq\operatorname{im}T$ 的商。
 \end{proof}
-合并两项，局部 loss 与 shaOdd 长度和不超过 $b$ 即给
-\texttt{HasTriangleCost}。三角数据的构造见第\ref{core:triangle-primes}节，
-实际 crystalline 输入与类群长度界仍待验收。
+源总前件为 $\operatorname{relLength}(\mathcal Z,\mathcal C)+\operatorname{length}_O(\mathrm{shaOdd})\le b$；
+合并两项即得 \texttt{HasTriangleCost}。三角构造见第\ref{core:triangle-primes}节，
+实际晶体及类群长度仍待验收。
 
 \subsection{奇部 Selmer 的共同整数与检测原则}\label{core:odd-budget} % 原v0.265
-源 \texttt{OddShaBound.exists\_length\_shaOdd\_le}：
-$N>0$，CM 域 $E$ 的指定嵌入像包含于 $\mathbb Q(\zeta_N)$。
-先于 $\ell,O,e,\nu$ 取共同非零整数
+源 \texttt{OddShaBound.exists\_length\_shaOdd\_le}：$N>0$、CM 数域 $E$ 的指定嵌入像在 $\mathbb Q(\zeta_N)$。
+先于 $\ell,O,e,\nu$ 取 $y=N+t+3$、$Y_e=16\varphi(N)X_e^2$、
+$0<X_e\le2^{(N+e+3)^6}$（$0<e<t$），
 \[
- X_0=h_E\prod_{0<e<t}Y_e^{y^{20}},\quad
- y=N+t+3,\quad Y_e=16\varphi(N)X_e^2,\quad
- 0<X_e\le2^{(N+e+3)^6}.
+ X_0=h_E\left(\prod_{0<e<t}Y_e\right)^{y^{20}}\le2^{4y^{27}}h_E.
 \]
-因 $\log_2Y_e\le4y^6$、项数至多 $y$，有 $X_0\le2^{4y^{27}}h_E$。
-系数为源 $\ell$ 进整数环 $O$，含阶为
-$\operatorname{exp}((\mathbb Z/N)^\times)$ 的足够单位根。
-对 $e<t$、任意 $\nu$，目标为
-$\operatorname{length}_O\mathrm{shaOdd}_{\ell,E,O,e,\nu}\le\operatorname{addVal}_O X_0$。
-若联合求值于有限点 $g_i$ 单射且 $a_i z(g_i)=0$，
-则注入 $\bigoplus_i(O/\ell^\nu O)[a_i]$，长度至多
-$\sum_i\min(v_O(a_i),v_O(\ell^\nu))\le v_O(\prod_i a_i)$。
-这是 \texttt{length\_le\_of\_detecting\_points}。
-$e=0$ 时全不分歧同态通过理想类群，循环因子阶的乘积为 $h_E$，
-立即得长度至多 $v_O(h_E)$。正扭曲消去及检测数见后续各节。
+由 $\log_2Y_e\le4y^6$、项数 $\le y$ 得尺度。
+对任意素数 $\ell$、含足够阶 $\operatorname{exp}((\mathbb Z/N)^\times)$ 单位根的 $\ell$ 进整数环 $O$、
+$e<t,\nu$，目标 $\operatorname{length}_O(\mathrm{shaOdd}_{\ell,E,O,e,\nu})\le v_O(X_0)$。
+\texttt{length\_le\_of\_detecting\_points}：若有限点 $g_i$ 联合求值单射且 $a_i z(g_i)=0$，
+注入 $\bigoplus_i(O/\ell^\nu O)[a_i]$，长度 $\le\sum_i\min(v_O(a_i),v_O(\ell^\nu))\le v_O(\prod_i a_i)$。
+$e=0$ 经理想类群得 $v_O(h_E)$；正扭曲用第\ref{core:odd-components}节字符检测和第\ref{core:small-detect}节点数预算。
 
 \subsection{统一 Stickelberger 整数与 Voronoi 同余}\label{core:stickelberger-int} % 原v0.266
 源 \texttt{StickelbergerInteger.exists\_isStickelbergerBound}，$N,e\ge1$。
@@ -3790,165 +3771,74 @@ $F_\nu\,2(a^e-1)z(\phi)=0$。
 局部互反及 Jacobi 族的实际前件仍须验收。
 
 \subsection{奇分量的逆字符校正与 Artin 全局求和}\label{core:artin-correction} % 原v0.271
-核对 \texttt{Components.lean} 中真实定义：
-记 $\Upsilon=\mathrm{cyc}_\ell^e\psi$，
-$\mathrm{component}$ 是字符
-$\chi=\Upsilon^{-1}$ 的连续 cocycle 模，
-而不是 $\Upsilon$ 的 cocycle 模。
-上文 Sah 公式仍成立（用 $\chi$），
-奇性 $\chi(c)=-1$ 亦保持。此前写出的
-加权正字符 $u^e\psi(u)$ 来自对 Frobenius
-作逆向共轭，而非把 cocycle 字符取为正幂。
-以下按实际方向重构 \texttt{artin\_law\_component}。
+源 \texttt{Components.lean}：$\Upsilon=\mathrm{cyc}_\ell^e\psi$、$\chi=\Upsilon^{-1}$，
+component 是 $\chi$ 的连续 cocycle 模，而非 $\Upsilon$ 的。
+\texttt{artin\_law\_component} 中 $m=\ell^\nu$、$M=O/mO$、$K=\mathbb Q(\zeta_{Nm})$；
+$z(gh)=z(g)+\chi(g)z(h)$，$\chi|_{G_K}=1$ 于 $M$，故 $z|_{G_K}$ 为加法同态。
+$a\equiv1\bmod N,(\ell,a)=1$，$Z=2(a^e-1)z|_{G_K}$。
+经典全局 Artin 互反给任意 $y\in K^\times$ 的
+$\sum_v Z(\operatorname{Art}_v(y))=0$；统一算术 Frobenius 约定（反约定整体变号）。
+连续同态像有限，可经 $\mathbb Q/\mathbb Z$ 的角色分离，不必假定整个 $M$ 有限。
 
-令 $M=O/\ell^\nu O$，$m=\ell^\nu$，
-$K=\mathbb Q(\zeta_{Nm})$，$G_K$ 为其绝对
-Galois 群。对 $z\in\mathrm{component}$，
-$z(gh)=z(g)+\chi(g)z(h)$，且 $mM=0$。
-因为 $\chi|_{G_K}$ 在 $M$ 上平凡，
-$z|_{G_K}$ 是连续加法同态。
-固定 $(a,\ell)=1$、$a\equiv1\bmod N$，
-设 $d_0=2(a^e-1)$，$Z=d_0 z|_{G_K}$。
-这里 $d_0$ 是标量而非基域参数 $d$。
-$Z$ 通过 $G_K^{\rm ab}$ 分解；
-以经典全局 Artin 互反及局部相容性，
-对任意 $y\in K^\times$ 有
+$v\mid\ell$：源 \texttt{exists\_inertia\_cycPowDirichlet\_eq} 取 $\delta$ 在该处惯性，
+$\Upsilon(\delta)=a^e$；需区分 $N$ 的 $\ell$ 部分及素于 $\ell$ 的部分，不假设 $\ell\nmid N$。
+对 $g\in D_A\cap G_K$，交换子 $(\delta g)^{-1}g\delta$ 落在完整 cyclotomic 核，
+且在 $D_A$，由 component 局部零条件及 Sah 式得
+$(a^{-e}-1)z(g)=0$，故 $Z$ 杀该处分解群。
+$v\nmid\ell$：惯性位于 $\mathrm{cycloGalGroup}(N)$，故局部项为
+$\operatorname{ord}_v(y)Z(\phi_v)$。若 $v\nmid q$，源前件为 $z$ 杀该处分解群，
+或有被 $G_K$ 惯性固定的 $r$ 使 $y/r^m$ 为单位；
+后者因最大非分歧扩张赋值群为 $\mathbb Z$，给 $\operatorname{ord}_v(y)\in m\mathbb Z$。
+两者均使局部项为0（Jacobi 应用取 $r=1$）。
+无限处项由因子2杀掉。
+
+$q\equiv1\bmod Nm$，故完全分裂；取 $B\mid q$、Frobenius $\phi$，
+每个 $u\in(\mathbb Z/Nm)^\times$ 取 cyclotomic 类为 $u$ 的 $\sigma_u$。
+$q$ 上方处为 $\sigma_u^{-1}B$，$k_u=\operatorname{ord}_B(\sigma_u y)\in\mathbb Z$，
+对应 Frobenius 为 $\sigma_u^{-1}\phi\sigma_u$。
+因 $\phi\in G_K$，有
+$z(\sigma_u^{-1}\phi\sigma_u)=\chi(\sigma_u^{-1})z(\phi)=u^e\psi(u)z(\phi)$。
+故全局求和化为
 \[
- \sum_v Z(\operatorname{Art}_v(y))=0.
+ \left(\sum_u k_u u^e\psi(u)\right)2(a^e-1)z(\phi)=0.
 \]
-求和用加法记号；取统一算术 Frobenius
-约定，若互反采用相反约定，则所有项
-同时变号，不影响结论。
-也可先将有限像的同态与 $\mathbb Q/\mathbb Z$
-的各字符复合，再用角色分离，得到同一式。
-有限像来自连续映射的紧域与离散值域，
-无需假设整个 $M$ 有限。
-
-先逐处验证。对 $v\mid\ell$，
-选一个绝对分解群 $D_A$ 上方处 $A$。
-源 \texttt{exists\_inertia\_cycPowDirichlet\_eq}
-给 $\delta\in I_A$，$\Upsilon(\delta)=a^e$。
-该存在性消费局部 $\ell$ 进 cyclotomic
-惯性满射及素于 $\ell$ 的单位根在惯性下
-不变；需按照 $N$ 的 $\ell$ 部分与互素
-部分分开，而不能假设 $\ell\nmid N$。
-对 $g\in D_A\cap G_K$，
-交换子 $(\delta g)^{-1}g\delta$ 仍在 $D_A$，
-且在 cyclotomic 字符及模 $N$ 字符的核中。
-源 \texttt{shaLocalSet} 在 $e>0$ 正是
-$\ell$ 上方分解群中完整 cyclotomic 字符
-等于1的子集。因此 component 的消失条件
-给该交换子 $z=0$。
-Sah 恒等式给
-$(\chi(\delta)-1)z(g)=(\chi(g)-1)z(\delta)=0$。
-由于 $\chi(\delta)=a^{-e}$，$a^e$ 是单位，
-乘 $-a^e$ 得 $(a^e-1)z(g)=0$，
-故 $Z$ 杀掉该处分解群，$\ell$ 项为0。
-这里没有要求 $z$ 在整个 $\ell$ 惯性群为零。
-
-对 $v\nmid\ell$，$G_K$ 的惯性属于
-$\mathrm{cycloGalGroup}(N)$，
-component 的非 $\ell$ 惯性消失给
-$Z$ 不分歧。故局部互反项等于
-$\operatorname{ord}_v(y)Z(\phi_v)$，
-$\phi_v$ 为算术 Frobenius。
-若 $v\nmid q$ 且 $Z$ 杀掉分解群，该项为0；
-否则源假设存在 $r$ 固定于 $G_K$ 的该处
-惯性且 $y/r^m$ 为单位。
-因为 $r$ 位于局部最大非分歧扩张，
-按 $K_v$ 的归一化赋值有
-$\operatorname{ord}_v(r)\in\mathbb Z$，
-从而 $\operatorname{ord}_v(y)=
-m\operatorname{ord}_v(r)$，而 $mM=0$。
-故该项也为0。Jacobi 和应用中 $r=1$
-即足够，不需要额外 Kummer 元素。
-无限处的局部 Artin 群至多阶2，$Z$ 含因子2，
-所以无限处项也为0（CM 情形本来平凡）。
-
-最后 $q\equiv1\bmod Nm$，故 $q$ 在 $K$
-完全分裂。固定上方 $B$ 与 Frobenius $\phi$；
-对每个 $u\in(\mathbb Z/Nm)^\times$，
-选 $\sigma_u\in G_{\mathbb Q}$
-其 cyclotomic 类为 $u$。
-所有 $q$ 上方处分別为 $\sigma_u^{-1}B$，
-相应 Frobenius 可取 $\sigma_u^{-1}\phi\sigma_u$。
-赋值换元给
-$k_u=\operatorname{ord}_B(\sigma_u y)
-=\operatorname{ord}_{\sigma_u^{-1}B}(y)\in\mathbb Z$。
-因 $\phi\in G_K$，cocycle 共轭公式给
-\[
- z(\sigma_u^{-1}\phi\sigma_u)
- =\chi(\sigma_u^{-1})z(\phi)
- =\Upsilon(\sigma_u)z(\phi)
- =u^e\psi(u)z(\phi)
- \quad\text{于 }M .
-\]
-代入主 id\`ele 求和只剩 $q$ 上方处分量，
-即源目标
-\[
- \left(\sum_u k_u u^e\psi(u)\right)
-       2(a^e-1)z(\phi)=0.
-\]
-这给 \texttt{artin\_law\_component}
-的局部消去及全局求和传统证明，
-消费经典局部、全局类域论与上述
-cyclotomic 惯性满射，具体文献位置及
-源绝对处到局部完成的对应仍待独立核对。
-由第\ref{core:component-kill}节的整数消去链，若
-\texttt{exists\_jacobi\_family} 的实际
-赋值公式成立，则 $4X^2$ 杀奇分量。
-当前剩余 Jacobi 族的构造与赋值、
-Kolyvagin 下降和统一 Selmer 检测点长度，
-不将 Artin 纸面重构当作整个 IV 闭合。
+正字符权重来自逆向共轭，不是改变 cocycle 字符。
+代入第\ref{core:jacobi-family}节赋值即接第\ref{core:component-kill}节的共同 annihilator；
+经典类域论、惯性满射与绝对处对应仍待文献及独立验收。
 
 \subsection{从素域 Gauss 和构造 Jacobi 族}\label{core:jacobi-family} % 原v0.272
-核对 \texttt{GaussSums.stickelberger}、\texttt{exists\_jacobi\_family}。
-素数 $q$，$n=q-1$，取阶 $n$ 乘法字符 $\theta$ 及非平凡加法字符 $\lambda$，
+源 \texttt{GaussSums.stickelberger}、\texttt{exists\_jacobi\_family}：
+素数 $q$，$n=q-1$，阶 $n$ 乘法字符 $\theta$ 与非平凡加法字符 $\lambda$，
 $G_t=\sum_{a\in\mathbb F_q^\times}\theta(a)^t\lambda(a)$（$t\in\mathbb Z/n$）。
-经典恒等式 $G_0=-1$、$G_tG_{-t}=\theta(-1)^t q$（$t\ne0$）、
-非平凡 $t$ 的全部复共轭模 $\sqrt q$ 给非零性、整性和 $q$ 外单位性。
-固定上方处 $B$，$v_B(q)=1$。
-$q$ 次根约化为1，素于 $q$ 的根保持阶，故非平凡字符和约化零；
-乘积恒等式给 $0<v_B(G_t)<1$，$v_B(G_0)=0$。
+$G_0=-1$、$G_tG_{-t}=\theta(-1)^tq$（$t\ne0$），非平凡 $t$ 的各复共轭模 $\sqrt q$；
+故非零、整、$q$ 外单位。固定 $B\mid q$、$v_B(q)=1$：
+$q$ 次根约化为1，素于 $q$ 的根保持阶，非平凡字符和约化为0，
+故 $0<v_B(G_t)<1$（$t\ne0$），$v_B(G_0)=0$。
 
 \begin{lemma}[以赋值标记字符]\label{core:compact-jacobi}
-$S:t\mapsto v_B(G_t)\bmod\mathbb Z$ 为 $\mathbb Z/n\to\mathbb Q/\mathbb Z$
-单射群同态，且 $v_B(G_t)=\{S(t)\}$。
+$S:t\mapsto v_B(G_t)\bmod\mathbb Z$ 为 $\mathbb Z/n\to\mathbb Q/\mathbb Z$ 的单射群同态，
+且 $v_B(G_t)=\{S(t)\}$。
 \end{lemma}
 \begin{proof}
-对 Galois 元素 $\sigma$，令 $a=\mathrm{cyc}_n(\sigma)$、
-$b=\mathrm{cyc}_q(\sigma)$，换元得 $\sigma G_t=\theta(b)^{-at}G_{at}$。
-$B$ 的惯性上 $a=1$，故 $G_sG_t/G_{s+t}$ 被惯性固定，
-属于局部非分歧扩张，赋值为整数；这给同态性，严格范围给单射。
+对 $\sigma$，$a=\mathrm{cyc}_n(\sigma),b=\mathrm{cyc}_q(\sigma)$，
+换元得 $\sigma G_t=\theta(b)^{-at}G_{at}$。
+$B$ 的惯性上 $a=1$，故 $G_sG_t/G_{s+t}$ 被惯性固定，赋值为整数；
+严格范围给单射。
 \end{proof}
-$S$ 的像为全部 $n$ 阶挠元。给定 $c\ge1$，在 $x=S(t)$ 上置
-$j(x)=G_t^c/G_{ct}$、$J(x)=j(x)/j(-x)$，其余 $x$ 置 $J(x)=1$。
-只在 $M\mid n$、$Mx=0$ 使用下列性质：
-Galois 相位在 $j$ 中抵消，故 $\sigma J(x)=J(ax)$（$a$ 模 $M$），
-特别 $J(x)\in\mathbb Q(\zeta_M)^\times$；
-所有 $q$ 外处为单位，且
-\[
- v_B(J(x))=\lfloor c\{x\}\rfloor-\lfloor c\{-x\}\rfloor
- =\mathrm{floorDiff}_c(x).
-\]
-含 $x=0,cx=0$；全部复共轭模1（$G_t,G_{-t}$ 同模，包括平凡字符）。
-若素数 $\ell\mid n$、$\ell b=0$，在 $\ell$ 上方处
-相差的乘法字符为 $\ell$ 次根、约化为1；Gauss 和分母是局部单位，
-故 $J(x+b)/J(x)$ 属主单位群。
+$S$ 的像为全部 $n$ 阶挠元。$x=S(t)$ 时置 $j(x)=G_t^c/G_{ct}$、$J(x)=j(x)/j(-x)$，
+其余置 $J(x)=1$。只在 $M\mid n,Mx=0$ 使用：
+相位抵消给 $\sigma J(x)=J(ax)$，$J(x)\in\mathbb Q(\zeta_M)^\times$；
+$q$ 外单位、各复共轭模1，且
+$v_B(J(x))=\lfloor c\{x\}\rfloor-\lfloor c\{-x\}\rfloor=\mathrm{floorDiff}_c(x)$，
+含 $x=0,cx=0$。若素数 $\ell\mid n,\ell b=0$，在 $\ell$ 上方处
+相差字符为 $\ell$ 次根、约化为1，Gauss 分母局部单位，故 $J(x+b)/J(x)$ 为主单位。
 
-若 $r\mid M$、$(c,r)=1$，写 $s=\{rx\}$，
-$\{x+b/r\}$ 的多重集为 $\{(s+j)/r:0\le j<r\}$。
-$cj$ 置换模 $r$ 的类，故
-$\sum_{j<r}\lfloor c(s+j)/r\rfloor=\lfloor cs\rfloor+(c-1)(r-1)/2$。
-对 $-x$ 相减得 floorDiff 分布式。
-$U=\prod_{b\bmod r}J(x+b/r)/J(rx)$ 在 $B$ 赋值零，
-其他 $q$ 上方处由 Galois 等变与剩余类置换亦零，
-$q$ 外为单位、复共轭模1，Kronecker 定理给 $U$ 为单位根。
-不把分布式写成严格等式，不需另选 Davenport--Hasse 相位。
-这给源六类性质，消费经典 Gauss 恒等式、惯性理论、Kronecker；
-Washington \emph{Introduction to Cyclotomic Fields}（第2版）
-\S6.2、Theorem 15.1 为源引文，仍需核对准确位置及适用性。
-与第\ref{core:component-kill}节相接，非检测点 Kolyvagin 界。
+若 $r\mid M,(c,r)=1$，$s=\{rx\}$，$\{x+b/r\}$ 的多重集为 $\{(s+j)/r:0\le j<r\}$。
+$cj$ 置换模 $r$ 类，故 $\sum_{j<r}\lfloor c(s+j)/r\rfloor=\lfloor cs\rfloor+(c-1)(r-1)/2$。
+对 $-x$ 相减得分布式；$U=\prod_{b\bmod r}J(x+b/r)/J(rx)$ 在 $B$ 赋值零，
+其他 $q$ 上方处由等变性及置换亦零；全处为单位、各复共轭模1，Kronecker 给 $U$ 为单位根。
+分布式只模单位根成立，不宣称严格等式。
+经典 Gauss、惯性及 Kronecker 输入的文献位置仍待独立复核。
 
 \subsection{大素数检测点的 Kolyvagin 降阶}\label{core:large-detect} % 原v0.272
 源 \texttt{ComponentBound.exists\_detecting\_points\_component}。
