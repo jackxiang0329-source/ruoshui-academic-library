@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\title{广义黎曼猜想：主证明链闭合稿\\\large v0.293（Bessel第二矩与张成主链精简）}
+\title{广义黎曼猜想：主证明链闭合稿\\\large v0.294（Bessel底层与顶层筛法精简）}
 \author{三千弱水杂谈}
 \date{2026年11月27日}
 \begin{document}
@@ -1622,37 +1622,31 @@ $(1-b^{-4})K_A$，引理 \ref{core:compact-absorb}
 此处不是预设待证的同一集合权和；
 新处固定后严格扩大 $A$，所以无循环。
 
-\paragraph{实际 CrudeEnergy 尾项的共同预算。}
-记 $f$ 为无限处数，$a=|A|\le f$，
-$\tau=b^{kf/4}$，$D_A=\mathcal M b^{-6ka}$。
-源有 $\tau^{44}\mathcal E_1\le\mathcal M$，
-其中 $\mathcal E_1=\mathrm{besselEnergy}$。
-于是
+\paragraph{实际 CrudeEnergy 尾项的共同预算。}\label{core:crude-tail}
+设 $f$ 为无限处数、$a=|A|\le f$、$\tau=b^{kf/4}\ge2$，
+$D_A=\mathcal M b^{-6ka}$、$\mathcal E_1=\mathrm{besselEnergy}$。
+源 admissibility 给 $\tau^{44}\mathcal E_1\le\mathcal M$，故
 \[
- \tau^{20}\mathcal E_1
- \le\tau^{-24}\mathcal M=b^{-6kf}\mathcal M
- \le D_A,\qquad \mathcal E_1\le D_A .
+ \tau^{20}\mathcal E_1\le\tau^{-24}\mathcal M
+ =b^{-6kf}\mathcal M\le D_A,\qquad \mathcal E_1\le D_A.
 \]
-取 \texttt{energy\_le\_of\_linkEnergy\_le}
-中的 $C=D_A$，固定处的范数乘积
-$X=q^a\ge b^{10a}$。
-该调用的 link 集合在 $A$ 非全集时为全集；
-仅当 $A$ 为全集才遗漏 link，此时 $a=f$，
+在 \texttt{energy\_le\_of\_linkEnergy\_le} 中取 $C=D_A$。
+对固定条件 $A$，各处及方向构成单射指标族，
+所以 \texttt{FixesNormAtLeast} 的范数积为 $X=q_0^a\ge b^{10a}$。
+保留集合 $R_{\rm link}=\{\Lambda:A\ne\mathrm{univ}\}$；
+仅当存在遗漏 link，即 $A$ 为全集、$a=f$ 时，
+才要求 $\tau^{12}\mathcal M/X^k\le C$，
+此时左边至多 $b^{-7kf}\mathcal M\le D_A$；
+保留集合为空，相干项无需 sieve。
+若实际相干主项 $w\le(1+u)D_A$，$u=b^{-4}$，
+粗能量界给
 \[
- \tau^{12}\mathcal M/X^k
- \le b^{3kf-10kf}\mathcal M
- \le D_A .
+ E_A\le((1+u)^3+u^3)D_A\le(1-u)(1+9u)D_A,
 \]
-故三个真实尾项预算同时成立，非仅条件性假设。
-若实际相干 link 主项 $w\le(1+u)D_A$，
-$u=b^{-4}$，则源 CrudeEnergy 界给
-$(1+u)^2w+u^3D_A\le(1-u)(1+9u)D_A$，
-由 $u\le10^{-12}$ 的初等算术成立。
-剩余主要输入精确缩为
-\texttt{energy\_le\_of\_linkEnergy\_le} 本身的
-判别式分类及其局部估计，以及相干 link 主项
-的 sieve/topKernel 和 packet/mass 归一化。
-不能把上面的常数验算当作该分析主项的证明。
+因两系数差为 $5u-12u^2-2u^3\ge0$（$0<u\le10^{-12}$）。
+这统一三个真实尾项前件、全集边界与最终常数；
+并不证明 CrudeEnergy 的判别式分类、局部估计
+或相干主项的 sieve/topKernel 与 packet/mass 归一化。
 
 \subsection{IV：矩阵代数商的分块行列式预算}
 \begin{lemma}[分块 Fitting 长度界]\label{core:compact-block-fitting}
@@ -1900,7 +1894,7 @@ $\widetilde P_F$ 有成本至少 $\tau$ 的非零项；
 局部除性/标记移动，不能以本引理取代它们。
 
 
-\subsection{III：顶层 Bessel 核的正型积分与能量}
+\subsection{III：顶层 Bessel 核的正型积分与能量}\label{core:top-positive}
 核对 \texttt{TopFloor.lean} 的 \texttt{Level.energy}
 与 \texttt{Level.topKernel} 定义。
 设 $R$ 为半正定 Hermite 矩阵，$\omega_p$
@@ -9561,7 +9555,7 @@ $3(\kappa+(48(\eta+W)+4)d)$，
 这些实际分析前件仍待验收。
 
 \section{第二十八层：Bessel 底层主项与固定向量的衰减（v0.284）}
-\subsection{III：相位、有限向量与主项的准确正规化}
+\subsection{III：相位、有限向量与主项的准确正规化}\label{core:bessel-phase}
 核对 \texttt{New/Filling/TopFloor.lean}。
 记 $G$ 为局部（或有限半局部）酉群，
 $K$ 为整酉群，$K_g$ 为主同余子群，
@@ -9847,44 +9841,41 @@ $b^{6k}(M(Z)+\delta^{t+1}2^{-n})\le M(K)$。
 \texttt{exists\_intermediateGroup\_one\_prime}
 全部末端数值消去；不需要新的尾项猜测。
 
-\subsection{III：所有固定处的乘积及 Haar 常数}
-源 \texttt{exists\_intermediateGroup\_lines}
-将有限 star-stable 处集 $T$ 按每个选定
-处 $w\in\Sigma$ 及共轭 $\bar w$ 分组，
-剩余处单列一个分组。
-各分组不交，且群同构
-$G_T\simeq\prod_iG_{T_i}$。
-源的酉群同构由矩阵分量逐个拼合；
-相位函数乘积性由
-$UK_g$ 的逐分量支撑及加法字符的乘积性给出，
-不是任意 Bessel 相位的无条件乘积。
-把各分组的 $Z_i$ 拉回为 $Z$。
-Haar 测度与乘积 Haar 测度在同构下只差
-一个正常数 $a>0$。因此
+\subsection{III：固定处乘积、Haar 常数与底层预算}\label{core:bessel-bottom}
+\texttt{FixedLines.lean} 的 \texttt{exists\_intermediateGroup\_lines}
+将 star-stable 处集 $T$ 按每个 $w\in\Sigma$ 及共轭处分组，
+余处单列。逐分量拼合酉矩阵给 $G_T\simeq\prod_iG_{T_i}$，
+相位由 $UK_g$ 的逐分量支撑及加法字符而相乘。
+各组的 $Z_i$ 拉回为同一个 $Z$，包含所有固定条件元素的局部投影。
+Haar 测度与乘积测度只差正常数 $a$，故
 \[
  M_T(Z)=a\prod_iM_i(Z_i),\qquad
  \kappa_T(Z)=a^3\prod_i\kappa_i(Z_i).
 \]
-理由是内积分乘 $a$、取模平方乘 $a^2$、
-外积分再乘 $a$；对有限乘积用 Fubini。
-底层积分的有限性由上一节实际壳层界给出。
-在 $\kappa(Z)M(K)$ 与 $\kappa(K)M(Z)$
-两边各出现同一个 $a^4$，正好消去。
-对于剩余分组取 $Z_i=K_i$；
-每个固定处分组使用单处不等式并连乘，
-即得
+内积分、平方与外积分依次给三次幂；实际壳层界保证可积性。
+在 $\kappa(Z)M(K)$ 与 $\kappa(K)M(Z)$ 中 $a^4$ 消去。
+固定处分组用上节单处界，余处分组取 $Z_i=K_i$，得
 \[
- \kappa_T(Z)M_T(K)b^{6k|\Sigma|}
-                       \le \kappa_T(K)M_T(Z).
+ \kappa(Z)M(K)b^{6k|\Sigma|}\le\kappa(K)M(Z).
 \]
-若 $\Sigma=\varnothing$，两边取 $Z=K$ 等号。
-这给源固定向量质量衰减的条件式证明，
-并接入 \texttt{Moments.energy\_fixingSet\_le}。
-后者尚需顶层核的频率界
-\texttt{enorm\_floorForm\_le}、
-实际 finite sieve system 及 packet/mass
-归一化。底层固定向量衰减并不独自推出
-完整 Bessel 能量常数 $1+9b^{-4}$。
+空集取 $Z=K$，等号成立。
+
+令 $\mathfrak m_Z=M(Z)M(K_g)/\nu^2>0$（有限）。
+源 \texttt{FiniteSystem.lean} 的底层配对界给
+$|J_0|\le\kappa(Z)/(M(Z)M(K_g))$。
+用上式及 \texttt{floorZeroForm\_le\_main\_term} 在 $Z=K,t=0$ 的情形，
+$\delta\le1$，再用 \texttt{groupMeasure\_boxSet\_le}，
+\[
+ |J_0|\le b^{-6k|\Sigma|}\frac{\kappa(K)}{M(K)M(K_g)}
+ \le b^{-6k|\Sigma|}(M(K)+2^{-n})
+ \le (1+b^{-6})b^{-6k|\Sigma|}.
+\]
+末步用 $M(K)\le1+2^{-n}$、$2^{-\varrho}\le b^{-6}$。
+精简版的实际参数为 $(1+b^{-6})/(b^{6k})^{|\Sigma|}$，
+故空集预算为 $1+b^{-6}$，不是1；
+v0.285 的括号误读已撤回。
+这统一底层正规化，仍消费局部壳层估计、标准水平测度及满射前件，
+也不能单独推出完整 Bessel 第二矩。
 
 \section{第二十九层：有限频率界与顶层筛法的接口（v0.285）}
 \subsection{III：局部频率的分母与两个权函数}
@@ -10040,119 +10031,47 @@ $g_0^{[E:\mathbb Q]}$，取子集则不增。
 的前提下进行，不能对任意 ENNReal
 直接使用 \texttt{toReal} 保序。
 
-\subsection{III：顶层平均不是点值；频率的准确传递}
-核对 \texttt{FiniteSystem.lean} 的
-\texttt{exists\_finite\_sieveSystem}。
-记 $L$ 为紧开加法子群（$0<|L|<\infty$），
-$\sigma$ 为顶层叠层测度，$c(l)$ 为末 Gram
-坐标。固定 $p,q$ 的前 $\varrho$ 个坐标；
-顶层相关向量只依赖这些坐标及 $l$，
-不依赖作为末积分位置的 $u\in A^\times$。
-令 $F(l)=\langle\mathcal J_p(l),\mathcal J_q(l)\rangle$。
-实际顶层核为
-$K_L(u)=\int 1_L(c(l)-u)F(l)\,d\sigma(l)$。
-源 \texttt{floorForm\_top\_eq\_integral}
-给 $F$ 可积，并将字符加权积分识别为
-最后一层 \texttt{floorForm}；
-这是实际局部 unfolding，不是形式定义
-的同义反复。
-
-令 $u(x)=x$（$x\in A^\times$），
-非单位点取1，即源 \texttt{unitOrOne}。
-因 $A$ 为有限局部域乘积，
-非单位集合是某个坐标为零的有限并，
-在 Haar 测度下为零（空乘积情形仍为真）。
-注意这里的非单位指 $A$ 非可逆元，
-而非上一轮 $R\setminus R^\times$。
-对所有 $l$，
-$\int_A1_L(c(l)-x)\,dx=|L|$，
-故 Tonelli 给
-$\int_A |K_L(u(x))|\,dx\le |L|\int |F|\,d\sigma$。
-因此允许 Fubini，得到
+\subsection{III：顶层平均与频率传递}\label{core:top-average}
+核对 \texttt{TopFloor.lean} 的 \texttt{floorForm\_top\_eq\_integral}
+及 \texttt{FiniteSystem.lean} 的 \texttt{exists\_finite\_sieveSystem}。
+固定头参数，令 $F(l)=\langle\mathcal J_p(l),\mathcal J_q(l)\rangle$，
+$\sigma$ 为顶层叠层测度，$c(l)$ 为末 Gram 坐标。
+源 unfolding 给 $F\in L^1(\sigma)$，且字符加权积分等于最后层
+\texttt{floorForm}。对紧开加法子群 $L$（$0<|L|<\infty$），
 \[
- \frac1{|L|}\int_A\psi(\xi x)K_L(u(x))\,dx
-  = m_L(\xi)\int\psi(\xi c(l))F(l)\,d\sigma(l),
- \qquad
- m_L(\xi)=\frac1{|L|}\int_L\psi(-\xi y)\,dy .
+ K_L(x)=\int 1_L(c(l)-x)F(l)\,d\sigma(l).
 \]
-其中 $m_L(0)=1$，$|m_L(\xi)|\le1$。
-事实上若字符在 $L$ 上不平凡，
-平移任一非平凡字符值的点给 $m_L(\xi)=0$；
-否则等于1。
-因此对零频率得到严格递推等式，
-对所有允许的单位频率得到上一节上界，
-无须要求 $L$ 小到使每个频率字符平凡。
-这正是有限系统对每个紧开 $L$ 成立的原因。
-不可将 $K_L(u)/|L|$ 当作处处存在的密度
-极限；主链只使用有限 $L$。
-
-定义
+非可逆点集合（某个局部域坐标为零）为 Haar 零集，
+故源 \texttt{unitOrOne} 的替换不改变积分（空处集亦然）。
+由 Tonelli，$\int |K_L|\le |L|\int |F|$。
+Fubini 与平移 $x=c(l)-y$ 给
 \[
- J_j(p,q)=
- \begin{cases}
- \mathrm{floorForm}_j(p,q;1)/\mathfrak m_Z,&j\le\varrho,\\
- \mathrm{topKernel}_L(p,q)/(|L|\mathfrak m_Z),&j=\varrho+1.
- \end{cases}
+ |L|^{-1}\int\psi(\xi x)K_L(x)\,dx
+ =m_L(\xi)\int\psi(\xi c(l))F(l)\,d\sigma(l),
+ \quad m_L(\xi)=|L|^{-1}\int_L\psi(-\xi y)\,dy .
 \]
-对 $j<\varrho$ 的递推由实际
-\texttt{Gauge.integral\_floorForm\_succ} 提供，
-其可积性消费
-\texttt{lintegral\_formMajorant\_ne\_top}。
-最后一层递推由刚才 Fubini 传递。
-同末坐标族的半正定性来自前稿
-已展开的共同积分域上的 Gram 二次型；
-除正数 $|L|\mathfrak m_Z$ 保持半正定。
-顶层连续性仍需
-\texttt{eventually\_correlation\_eq}：
-在共同紧 gauge 支撑上，主同余子群开放
-使 Weyl 参数的局部常值一致，
-源 \texttt{continuous\_topKernel} 再用
-$L$ 的开性保证积分域指示函数局部不变。
-这不是从单独每点连续推出一致局部常值。
-非对角条件恰用上一节第二类权函数：
-对 $i<\varrho$，
-$\xi=g^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$
-时 $|J_{i+1}|\le\beta_T(\xi)
-\Lambda_{n^6,i+1}(p)\Lambda_{n^6,i+1}(q)$。
-至此已列明 \texttt{SieveSystem} 除底层
-预算外的每项直接供给及其开放前件。
+Haar 平移不变性给 $m_L=1$（字符在 $L$ 平凡）或0（否则）。
+故零频率严格递推，单位频率保留上一节的上界，
+对每个紧开 $L$ 成立；不把有限平均当成点态密度极限。
+
+统一归一化 $J_j=\mathrm{floorForm}_j/\mathfrak m_Z$（$j\le\varrho$），
+$J_{\varrho+1}=K_L/(|L|\mathfrak m_Z)$。
+较低层递推用 \texttt{Gauge.integral\_floorForm\_succ} 及
+\texttt{lintegral\_formMajorant\_ne\_top}；
+同末坐标族的半正定性用共同积分域的 Gram 二次型
+（见第\ref{core:top-positive}节）。
+连续性用 \texttt{eventually\_correlation\_eq} 在共同紧 gauge 支撑
+上的一致局部常值，以及 $L$ 的开性；不能由逐点连续推出。
+非对角条件使用第二类频率
+$\xi=g^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$，$i<\varrho$，
+给 $|J_{i+1}|\le\beta_T(\xi)\Lambda_{n^6,i+1}(p)\Lambda_{n^6,i+1}(q)$。
+底层常数由第\ref{core:bessel-bottom}节提供。
+这列明 \texttt{SieveSystem} 的全部直接供给，
+仍须独立验收 unfolding、壳层频率界与共同支撑的真实证明。
 
 \subsection{III：底层预算的空集边界审计}
-这里核对底层预算的精确常数。
-v0.284 的多处衰减结论是
-\[
- \kappa(Z)M(K)b^{6k|\Sigma|}\le\kappa(K)M(Z).
-\]
-结合 \texttt{floorZeroForm\_le\_main\_term}
-在 $Z=K,t=0$ 的情形，$\delta\le1$，
-以及 \texttt{groupMeasure\_boxSet\_le}
-给 $M(K)\le1+2^{-n}$，可得
-\[
- \frac{\kappa(K)}{M(K)M(K_g)}
- \le M(K)+2^{-n}\le1+2^{-\varrho}
- \le1+b^{-6}.
-\]
-源底层 \texttt{floorForm} 与上配对的
-不等式给
-$|J_0|\le\kappa(Z)/(M(Z)M(K_g))$。
-因此上述条件链直接给
-\[
- |J_0|\le (1+b^{-6})b^{-6k|\Sigma|}.
-\]
-v0.285 曾将源码括号误读为整个比值取幂。
-v0.286 回读精简版 \texttt{FiniteSystem.lean}
-的真实参数：外层括号包含除法，
-分母 $b^{6k}$ 后的集合基数幂
-整体取幂；分子 $1+b^{-6}$ 不取幂。
-因此实际 Lean 参数恰为
-$(1+b^{-6})/b^{6k|\Sigma|}$。
-当 $\Sigma=\varnothing$ 时就是 $1+b^{-6}$，
-与上述条件推导完全一致。
-撤回 v0.285 所记的空集常数疑点：
-它是本稿对源语法的误读，并非源证明缺口。
-旧展开版的相应声明也是同一种括号。
-局部积分前件仍开放，但不再需要补充
-所谓空集上界1。
+底层常数与空集边界已统一于第\ref{core:bessel-bottom}节，
+此处只调用该结论；原 v0.285 的语法误读不是源缺口。
 
 \subsection{III：紧开阶梯函数及二次曲面包界的剩余接口}
 继续核对 \texttt{exists\_step\_function}。
@@ -10403,67 +10322,10 @@ $Q=\sum_{pq}R_{pq}\mathrm{topKernel}_L(q_p,q_q)$
 仍是板块 III 的核心缺口。
 
 \subsection{III：尾项条件的精确量词及最终余量}
-前稿相干主项正规化已经给
-$w=(1+b^{-4})yD$，$D=\mathrm{mainEnergy}$，
-$y=b^{-6ks}$，$s=|\Sigma|\le f$。
-这里补齐 \texttt{CrudeEnergy.energy\_le\_of\_linkEnergy\_le}
-的实际尾项量词。
-设 $\tau=\mathrm{tailScale}$、$D_1=\mathrm{besselEnergy}$，
-$X=q_0^s$，$C=yD$。源 admissibility 给
-$\tau^{44}D_1\le D$，
-$\tau^4=b^{kf}$、$\tau\ge2$。
-于是
-\[
- \tau^{20}D_1\le\tau^{-24}D
- =b^{-6kf}D\le yD=C,
- \qquad D_1\le C.
-\]
-此界同时供给存在 normal form 0 时的
-尾项条件及无条件的 $D_1\le C$。
-
-源取相干 link 的保留集合
-$R_{\rm link}=\{\Lambda:\Sigma\ne\mathrm{univ}\}$。
-这里条件与 $\Lambda$ 无关：
-若 $\Sigma$ 非全集，$R_{\rm link}$ 是全集；
-若 $\Sigma$ 为全集，$R_{\rm link}$ 为空。
-因此条件
-$(\exists\Lambda\notin R_{\rm link})
- \Rightarrow \tau^{12}D/X^k\le C$
-只在 $\Sigma$ 为全集时需证明，绝不可
-对一般小 $s$ 强行声称此估计成立。
-此时 $s=f$，$q_0\ge b^{10}$，
-\[
- \tau^{12}/X^k\le b^{3kf-10kf}
- =b^{-7kf}\le b^{-6kf}=y .
-\]
-而每个 $s_0\in\mathrm{fixingSet}(\Sigma)$
-满足源 \texttt{FixesNormAtLeast} 条件：
-取 $A$ 为指定处及方向的像，因第一坐标
-$w$ 不同故单射，其范数乘积为 $q_0^s$。
-这证明粗能量引理的数值前件；
-当 $\Sigma$ 为全集时保留集合为空，
-相干项估计甚至无需 sieve。
-
-令 $x=b^{-4}$，有 $0<x\le10^{-12}$。
-源的粗能量界给
-\[
- E_\Sigma\le (1+x)^2 w+x^3 C
-       =((1+x)^3+x^3)yD .
-\]
-所需末端常数满足
-\[
- (1-x)(1+9x)-((1+x)^3+x^3)
-                 =5x-12x^2-2x^3\ge0
-\]
-（因 $0\le x\le1/4$ 时
-$12x+2x^2\le3+1/8<5$）。
-所以
-$E_\Sigma\le(1-b^{-4})(1+9b^{-4})yD$。
-前稿已有主项尺度相消；本节补齐粗能量
-丢弃 link 的全集边界及末端差的精确多项式。
-这不是无条件证明整个能量定理；
-它消费实际粗能量定理、局部 sieve、
-相干包和 Siegel 质量的开放前件。
+统一见第\ref{core:crude-tail}节：正常形尾项、
+遗漏 link 的全集量词和精确差多项式均在同一预算内。
+相干主项、实际局部 sieve、Siegel 质量及粗能量引理仍是前件，
+此处不再重复数值证明。
 
 \section{第三十一层：Siegel 单向量公式与有限处质量（v0.287）}
 \subsection{III：经典 Siegel--Weil 定理的实际消费}
