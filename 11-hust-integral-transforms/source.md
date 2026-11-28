@@ -291,7 +291,7 @@ $$
 例如
 
 $$
-\begin{array}{r l} (2 - 3 \mathrm{i}) (4 + 5 \mathrm{i}) & = [ 2 \cdot 4 - (- 3) \cdot 5 ] \\ & + \mathrm{i} [ 2 \cdot 5 + (- 3) \cdot 4 ] \\ & = 2 3 - 2 \mathrm{i}. \end{array}
+\begin{aligned}(2-3\mathrm{i})(4+5\mathrm{i})&=[2\cdot4-(-3)\cdot5]+\mathrm{i}[2\cdot5+(-3)\cdot4]\\&=23-2\mathrm{i}.\end{aligned}
 $$
 
 由乘法定义可验证
