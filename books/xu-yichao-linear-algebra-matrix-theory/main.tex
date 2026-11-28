@@ -1,5 +1,5 @@
 \documentclass[UTF8,11pt,a4paper,openany,fontset=fandol]{ctexbook}
-\usepackage{amsmath,amssymb,mathtools,geometry,xcolor,hyperref}
+\usepackage{amsmath,amssymb,mathtools,geometry,xcolor,multicol,hyperref}
 \geometry{margin=27mm}
 \hypersetup{hidelinks,unicode=true}
 \setlength{\parindent}{2em}
@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--9287行；1001--1034，第1--787行；累计21638源行，本轮新增469源行（§14.1，3题）。下一断点1001--1034第788行（§14.2）。校订 Kronecker 标准块、行列指标、无穷初等因子与习题；原图及实际编译仍待验。
+源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--9287行；1001--1034，第1--1695行；累计22546源行，本轮新增908源行（§14.2、习题及名词索引）。正文与索引文本范围已覆盖；经典分类的独立文献核对、原图、索引页码及全书编译仍待验。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -5627,7 +5627,6 @@ $A_0^k=\begin{psmallmatrix}B^k&\sum_{j=0}^{k-1}B^jCD^{k-1-j}\\0&D^k\end{psmallma
 (3) 若 $A$ 的正元个数不超过 $n+3$，证明 $A=\lambda P_1+(1-\lambda)P_2$，$0\le\lambda\le1$，$P_1,P_2$ 为置换矩阵。
 证明：将正元位置视为行与列的二部图。任意 $k$ 行的总权重为 $k$，其邻接列每列总权重至多 $1$，故邻接列至少有 $k$ 个。由 Hall 婚配定理存在正元支撑内的置换矩阵。用列置换将其化为 $I$。此时至多有三个正的非对角元，且每个顶点的非对角流出权重等于流入权重（均为 $1-a_{ii}$）。有限非负平衡流可分解为有向循环流：沿正边行走直至遇到重复顶点，减去该环上的最小权重，重复至无正边。每个非平凡简单环至少含两条边，而至多三条非对角边不可能包含两个不同简单环（两条二环已需四条不同边；三环若与二环共存至少四条边）。所以无非对角元时为 $I$；否则所有非对角正元构成唯一二环或三环，权重相同为 $c\in(0,1)$。相应对角元为 $1-c$，其他对角元为 $1$。故矩阵为 $(1-c)I+cP$，其中 $P$ 为该循环的置换矩阵。还原列置换即得。
 
-% SOURCE_PROGRESS: 1001-1034.md through line 787; next source line 788 (section 14.2).
 
 \chapter{矩阵偶的标准形理论*}
 \section{矩阵偶在相抵下的标准形*}
@@ -5746,5 +5745,651 @@ $M_{\varepsilon-1}(L_\varepsilon)$ 是方阵且可逆，因为其核为零。相
 若 $y,z$ 无关，则可取列基使非零行化为 $(\lambda,-1,0,\ldots,0)$，故标准块为 $L_1$，另有 $m-1$ 个零行与 $n-2$ 个零列。
 若 $y,z$ 相关但不全为零，写 $y=aw,z=bw$，$w\ne0$，则非零行列块为 $a+\lambda b$。当 $b\ne0$，归一化为 $\lambda+a/b$；当 $b=0$，归一化为 $1$（一个一阶无穷块）。另有 $m-1$ 个零行与 $n-1$ 个零列。以上各情形均保持矩阵尺寸。
 \entry{14.1.3} 设 $A=I_n$，$B$ 为反序置换矩阵，即 $Be_j=e_{n+1-j}$。因 $B^2=I_n$，其特征根只能为 $\pm1$，且可对角化。每对反序位置产生一个对称向量（特征根 $1$）及一个反对称向量（特征根 $-1$）；奇数阶另有中央向量，属于 $1$。因此标准形含 $\lceil n/2\rceil$ 个 $\lambda+1$ 块及 $\lfloor n/2\rfloor$ 个 $\lambda-1$ 块，无奇异块与无穷块。
+
+
+\section{复对称及反对称方阵偶在相合下的标准形*}
+\entry{定义14.2.1} 对域 $\mathbb F$ 上的方阵偶，若存在可逆 $P$ 使
+\[
+ C=PAP^{\mathrm T},\qquad D=PBP^{\mathrm T},
+\tag{14.2.1}
+\]
+则称两偶相合。在复数域上，若用 $P^*$ 代替 $P^{\mathrm T}$，则称复相合（共轭转置相合）：
+\[
+ C=PAP^*,\qquad D=PBP^*.
+\tag{14.2.2}
+\]
+当变换矩阵为实矩阵时两种公式一致；不能仅因 $A,B,C,D$ 为实矩阵就忽略变换矩阵的取值范围。以下对复对称或复反对称束采用普通转置相合；对 Hermite 束采用共轭转置相合。
+\entry{定理14.2.2} 两个复对称矩阵偶（或两个复反对称矩阵偶）相合当且仅当其矩阵束严格相抵。
+证明：记 $H=A+\lambda B$，$G=C+\lambda D$，并设 $H^{\mathrm T}=\sigma H$、$G^{\mathrm T}=\sigma G$（$\sigma=\pm1$）。相合显然蕴涵严格相抵。反之若 $G=PHQ$，转置得 $PHQ=Q^{\mathrm T}HP^{\mathrm T}$，令 $T=P^{-1}Q^{\mathrm T}$，则 $TH=HT^{\mathrm T}$。$T$ 可逆且在复数域上有多项式平方根 $W=p(T)$：在每个非零特征根 $\alpha$ 的 Jordan 块上，用 $\sqrt{\alpha}(1+(x-\alpha)/\alpha)^{1/2}$ 的有限 Taylor 截断，再由多项式中国剩余定理合并这些同余式，得到 $p(T)^2=T$。故 $W$ 可逆且 $WH=HW^{\mathrm T}$。由 $Q=T^{\mathrm T}P^{\mathrm T}$ 得
+\[
+ G=PHT^{\mathrm T}P^{\mathrm T}
+   =PWHW^{\mathrm T}P^{\mathrm T}.
+\]
+取 $PW$ 即为所需相合矩阵。这里不要求平方根为实矩阵，也不将转置改为共轭转置。
+\entry{引理14.2.3} 若 $H^{\mathrm T}=\pm H$，由转置互换左右最小指标以及定理14.1.11的唯一性知，两组最小指标完全相同（包括零指标）。因此其严格相抵标准形可写为
+\[
+ \operatorname{diag}\bigl(0_{\varepsilon_0},
+ L_{\varepsilon_1},L_{\varepsilon_1}^{\mathrm T},\ldots,
+ L_{\varepsilon_p},L_{\varepsilon_p}^{\mathrm T},H_0\bigr),
+\tag{14.2.3}
+\]
+其中 $\varepsilon_i>0$，$H_0$ 为正规方阵束。原稿(14.2.4--5)中的左、右奇异块转置符号混写，现按此统一。
+\entry{定理14.2.4} 对称复矩阵束的相合标准形由零块、对称奇异块及对称正规块的直和组成。记反序置换矩阵 $S_k=(\delta_{i+j,k+1})$，则 $S_k^2=I_k$ 且 $N_kS_k=S_kN_k^{\mathrm T}$。标准块为
+\[
+ \begin{gathered}
+ 0_{\varepsilon_0},\quad
+ \begin{pmatrix}0&L_\eta\\L_\eta^{\mathrm T}&0\end{pmatrix},
+ \\ (I_\delta+\lambda N_\delta)S_\delta,\quad
+ ((\lambda+\mu)I_\tau+N_\tau)S_\tau .
+ \end{gathered}
+\tag{14.2.7}
+\]
+前一非零奇异块尺寸为 $2\eta+1$。证明：各块对称；对奇异块交换行块即可得到 $L_\eta$ 与 $L_\eta^{\mathrm T}$ 的直和，对正规块右乘相应 $S_k$ 即还原其严格相抵块。由引理14.2.3及定理14.1.9知它们组成与原束严格相抵的对称矩阵束，定理14.2.2再给出相合。块的多重集合由严格相抵不变量唯一确定。
+\entry{引理14.2.5} 若 Jordan 矩阵 $J$ 存在可逆反对称矩阵 $K$ 使 $JK=KJ^{\mathrm T}$，则 $J$ 的每一种初等因子均出现偶数次。
+证明：令 $b(u,v)=u^{\mathrm T}K^{-1}v$，则 $b$ 是非退化交错双线性型，且 $J$ 关于 $b$ 自伴。各广义特征空间两两正交：对应的投影是 $J$ 的多项式，故也自伴，而不同投影的积为零。因此各分量限制均非退化。固定特征值 $\mu$，在相应分量令 $N=J-\mu I$，并置 $V_k=\ker N^k$（$V_0=0$）。在 $V_k$ 上定义 $b_k(u,v)=b(u,N^{k-1}v)$，其为交错型。由于 $N$ 自伴及 $b$ 非退化，$(\ker N^k)^\perp=\operatorname{im}N^k$；故 $b_k$ 的根基恰为
+\[
+ V_{k-1}+NV_{k+1}.
+\]
+事实上 $u$ 属于根基当且仅当 $N^{k-1}u=N^k w$ 对某 $w$ 成立，此时 $N^{k+1}w=0$ 且 $u-Nw\in V_{k-1}$；反向同理。于是商空间 $V_k/(V_{k-1}+NV_{k+1})$ 有非退化交错型，维数必为偶数。逐个 Jordan 块检查，此商维数就是大小恰为 $k$ 的块数（大小小于 $k$ 被 $V_{k-1}$ 消去，大小大于 $k$ 被 $NV_{k+1}$ 消去），所以每种块成对出现。这也避免原稿分块归纳中剩余块下标与转置的错误。
+\entry{定理14.2.6} 复反对称矩阵束的相合标准形由下列块的直和组成：
+\[
+ 0_{\varepsilon_0},\qquad
+ \begin{pmatrix}0&L_\eta\\-L_\eta^{\mathrm T}&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&F\\-F^{\mathrm T}&0\end{pmatrix},
+\]
+其中正规块中的 $F$ 可为 $(I_\delta+\lambda N_\delta)S_\delta$ 或 $((\lambda+\mu)I_\tau+N_\tau)S_\tau$。这两种 $F$ 本身对称，故下方块也可写为 $-F$。原稿定理式奇异块左下角漏负号，现已修正。
+证明：除左右指标匹配外，需要证明有限与无穷初等因子均成对。以下论证也覆盖奇异束，避免先假设正规余块反对称。对任意 $a\in\mathbb C$，在离散赋值环 $\mathbb C[\lambda]_{(\lambda-a)}$ 中考虑反对称束。若非零，选赋值最小的非零元素 $h$，通过同时行列置换移到 $(1,2)$ 位置。由于 $h$ 整除所有元素，可用可逆的初等相合消去首两行列与其余指标的交叉项，分离
+\[
+ \begin{pmatrix}0&h\\-h&0\end{pmatrix}.
+\]
+具体地，首块记 $U$、右上块记 $V$，则 $U^{-1}V$ 的元素仍在局部环中；右乘块矩阵 $\begin{psmallmatrix}I&-U^{-1}V\\0&I\end{psmallmatrix}$ 并左乘其转置，即消去交叉项。剩余块仍反对称；其元素仍为 $h$ 的倍数。归纳得到若干交错二阶块与零块，每个二阶块的两个 Smith 不变因子相同（相差单位）。于是根 $a$ 处的初等因子指数成对。对反转束 $B+\lambda A$ 在 $\lambda=0$ 作相同论证，得无穷初等因子成对。结合引理14.2.3、定理14.1.11，所列反对称块具有原束全部严格相抵不变量，再用定理14.2.2得到相合。对于正规反对称束，也可如原书取可逆 $H(\lambda_0)$ 并用引理14.2.5证明成对性。
+\entry{定理14.2.7} 实对称或 Hermite 束的左右最小指标相同；正规部分的有限初等因子含实根因子 $(\lambda+a)^k$ 及共轭配对的非实根因子 $(\lambda+\mu)^k,(\lambda+\bar\mu)^k$，无穷因子由反转束在零处的 $\lambda^\delta$ 给出。实束的各子式系数实；Hermite 束满足 $\overline{H(\bar\lambda)}^{\mathrm T}=H(\lambda)$，即对形式变量只共轭系数后再转置等于原束。因此其行列式因子在共轭下不变（取首一代表），左右指标也由转置共轭保持。有限零根与无穷初等因子不能混为一类。
+\entry{定理14.2.8（实对称矩阵偶）} 原书在此仅陈述经典分类结果，不给证明。实相合标准形由以下五类块直和组成：零块、对称奇异块、带符号的无穷正规块、带符号的实有限正规块、非实共轭配对块。前两类如定理14.2.4；后两种带符号的实块为
+\[
+ \epsilon(I_\delta+\lambda N_\delta)S_\delta,\qquad
+ \epsilon((\lambda+a)I_k+N_k)S_k,\quad \epsilon=\pm1.
+\]
+对非实共轭对，可用实代表
+\[
+ \begin{pmatrix}X&-Y\\-Y&-X\end{pmatrix},\quad
+ X=((\lambda+a)I_k+N_k)S_k,\quad Y=bS_k,\quad b>0.
+\]
+复化后与 $(X+\mathrm iY)\oplus(X-\mathrm iY)$ 严格相抵，故对应 $\mu=a+\mathrm ib$ 及其共轭。该写法以实部、虚部表示共轭对，避免原稿极坐标式把整个 $\lambda I$ 项与复根模混乘造成歧义。非实配对块整体负号不产生独立标签：常数正交变换 $\begin{psmallmatrix}0&I\\-I&0\end{psmallmatrix}$ 将该块相合为其负。标签仅需附于实有限与无穷初等因子。以上为经典实对称束相合分类的陈述，完整分类证明不在原书范围，未将其冒称为本节已证明的结果。
+\entry{定理14.2.9（Hermite 矩阵偶）} 原书同样仅陈述经典分类结果。共轭转置相合标准形仍含上述零块、实对称奇异块和带符号的实有限、无穷正规块；非实共轭对用
+\[
+ \begin{pmatrix}0&F\\\overline F&0\end{pmatrix},
+ \qquad F=((\lambda+\mu)I_k+N_k)S_k,\quad
+ \operatorname{Im}\mu>0
+\]
+表示，此处横线仅共轭系数，$F^{\mathrm T}=F$。交换块行可见相抵不变量为共轭配对的有限初等因子。任何正的公共因子可用常数相合缩放消去，负号可由 $\operatorname{diag}(I,-I)$ 消去，故非实块不带独立符号标签。左右最小指标及有限、无穷初等因子（实根及无穷因子附符号）是分类不变量。此定理与定理14.2.8的经典全分类结论尚需独立文献核对，不能直接由定理14.2.2推广：例如 $I$ 与 $-I$ 严格相抵却不实相合，也不复共轭转置相合。
+
+\subsection*{习题14.2}
+\entry{原题辨析与校订} 原题将普通转置分解 $(\tfrac12(A+A^{\mathrm T}),\tfrac12(A-A^{\mathrm T}))$ 与复相合混用。若复相合按定义14.2.1的式(14.2.2)指共轭转置相合，命题为假：一阶 $A=(1),B=(-1)$ 的上述两偶严格相抵，但不可能存在 $p$ 使 $-1=|p|^2$。正确的普通转置版本如下：两个复方阵普通转置相合，当且仅当它们的对称部分与反对称部分组成的矩阵偶相抵。
+证明：设 $S_A=(A+A^{\mathrm T})/2$、$K_A=(A-A^{\mathrm T})/2$，$B$ 同理。必要性由转置相合分别保持两部分得到。充分性：若 $S_B=PS_AQ$、$K_B=PK_AQ$，分别转置，利用一正一负的符号，可得同一个 $T=P^{-1}Q^{\mathrm T}$ 满足 $TS_A=S_AT^{\mathrm T}$、$TK_A=K_AT^{\mathrm T}$。取可逆多项式平方根 $W$（定理14.2.2），则同时有
+\[
+ S_B=PWS_AW^{\mathrm T}P^{\mathrm T},\qquad
+ K_B=PWK_AW^{\mathrm T}P^{\mathrm T}.
+\]
+相加即得 $B=(PW)A(PW)^{\mathrm T}$。对于共轭转置相合，应使用 Hermite 与反 Hermite 部分，且必须保留额外的相合符号不变量，不能仅以严格相抵作为充分条件。
+\chapter*{名词索引（原书页码）}
+\addcontentsline{toc}{chapter}{名词索引（原书页码）}
+以下索引保留 MD 中的原书印刷页码，并非本校订稿页码。已修正明确的姓名及“酉”字识别错误；原扫描版的词条串接、个别术语与页码仍须纸本核对。
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\begin{multicols}{2}
+\noindent $\lambda$ 矩阵, 208 $k$ 阶上边缘, 304 $k$ 阶上同调群, 304 $k$ 阶上循环, 304 $s$ 阶共变, 285 $t$ 阶反变张量, 285 $n$ 阶方阵, 53 $n$ 维 Euclid 点空间, 437 $n$ 维点, 158 $n$ 维点空间, 437 $n$ 维复点空间, 436 $n$ 维实点空间, 436 $n$ 元多项式, 36 $p$ 重和式, 3 $(s,t)$ 型张量, 285 $(s,t)$ 型张量场, 302\par
+\noindent 1- 形式, 300\par
+\noindent Binet-Cauchy 公式, 102\par
+\noindent Burnside 定理, 82\par
+\noindent Cauchy 不等式, 315, 398, 399\par
+\noindent Cayley 变换, 343, 415\par
+\noindent Courant-Fisher 最大最小定理, 346\par
+\noindent Courant-Fisher 最小最大定理, 345\par
+\noindent Cramer 法则, 83\par
+\noindent Eisenstein 不可约判别法, 22\par
+\noindent Euclid 空间, 437\par
+\noindent Euler 角, 344\par
+\noindent Fitting 引理, 240\par
+\noindent Frobenius 不等式, 118\par
+\noindent Gauss 消去法, 135\par
+\noindent Gauss 引理, 20\par
+\noindent Gram 方阵, 332\par
+\noindent Grassmann 代数, 294\par
+\noindent Hadamard 不等式, 387\par
+\noindent Hamilton-Cayley 定理, 146\par
+\noindent Hermite 变换, 414\par
+\noindent Hermite 部分, 310, 410\par
+\noindent Hermite 方阵, 92, 409\par
+\noindent Hermite 方阵偶, 410, 419\par
+\noindent Hermite 函数, 311\par
+\noindent Hermite 双线性函数, 310\par
+\noindent Hermite 型, 312\par
+\noindent Hurwicz 矩阵方程, 389\par
+\noindent Jacobi 恒等式, 298\par
+\noindent Jacobian, 305\par
+\noindent Jordan 标准形, 225\par
+\noindent Jordan 分解, 247\par
+\noindent Jordan 块, 225\par
+\noindent Kronecker 乘积, 454\par
+\noindent Kronecker 符号, 59, 316\par
+\noindent Lagrange 插值公式, 25\par
+\noindent Lagrange 子空间, 394\par
+\noindent Laplace 定理, 65, 66\par
+\noindent Laplace 展开, 66\par
+\noindent Lie 代数, 298\par
+\noindent Lévy--Desplanques 定理, 81\par
+\noindent Minkowski 定理, 81\par
+\noindent n 阶酉群, 401\par
+\noindent n 维线性空间, 165\par
+\noindent Newton 对称幂和, 40\par
+\noindent Newton 公式, 30\par
+\noindent Rayleigh-Ritz 定理, 347\par
+\noindent Riesz 表示定理, 339, 412\par
+\noindent Schmidt 正交化, 321, 403\par
+\noindent Schur 公式, 111\par
+\noindent Schur 引理, 199\par
+\noindent Schur 不等式, 336\par
+\noindent Schur 不等式, 411\par
+\noindent Sturm 定理, 34\par
+\noindent Sturm 序列, 33\par
+\noindent Vandermonde 行列式, 70\par
+\noindent Vieta 定理, 39\par
+\noindent Weyl 定理, 348\par
+\noindent Witt 引理, 366, 416\par
+\par\medskip\noindent\textbf{B}\par
+\noindent 伴随方阵, 101, 109\par
+\noindent 半单的, 198, 247\par
+\noindent 半负定的, 310, 312, 372, 422\par
+\noindent 半正定的, 310, 312, 372, 422\par
+\noindent 倍式, 8\par
+\noindent 本原单位根, 45\par
+\noindent 本原多项式, 20\par
+\noindent 本原方阵, 475\par
+\noindent 闭集, 352\par
+\noindent 变号, 33\par
+\noindent 变号函数, 33\par
+\noindent 变号总数, 33\par
+\noindent 变换, 187\par
+\noindent 变换群, 196\par
+\noindent 变向量, 134\par
+\noindent 标签, 501\par
+\noindent 标准内积, 316\par
+\noindent 标准排列, 47\par
+\noindent 标准形, 132\par
+\noindent 标准正交基, 316, 400\par
+\noindent 不变量, 132\par
+\noindent 不变因式, 214\par
+\noindent 不变因式组, 214, 223\par
+\noindent 不变子空间, 202\par
+\noindent 不定型, 357\par
+\noindent 不定元, 4, 36\par
+\noindent 不互素的, 12\par
+\noindent 不可分拆的, 456\par
+\noindent 不可分解的, 356\par
+\noindent 不可交换的, 90\par
+\noindent 不可约的, 199\par
+\noindent 不可约多项式, 13, 19\par
+\par\medskip\noindent\textbf{C}\par
+\noindent 差, 6, 87\par
+\noindent 常数项, 5, 134\par
+\noindent 常向量, 134\par
+\noindent 长度, 314, 398, 438\par
+\noindent 超平面, 353\par
+\noindent 乘法, 6\par
+\noindent 乘法封闭性, 196\par
+\noindent 乘法交换律, 6\par
+\noindent 乘法结合律, 6, 89, 188, 287\par
+\noindent 乘法消去律, 6, 91\par
+\noindent 乘积, 6, 88, 95, 188, 197\par
+\noindent 初等变换, 120, 210\par
+\noindent 第二类初等 $\lambda$ 方阵, 210\par
+\noindent 初等对称多项式, 39\par
+\noindent 第二类初等变换, 120, 210\par
+\noindent 初等方阵, 119\par
+\noindent 初等方阵函数, 257\par
+\noindent 初等因式, 218, 223\par
+\noindent 初等因式组, 218, 223\par
+\noindent 第三类初等方阵, 119\par
+\noindent 除不尽, 8\par
+\noindent 第一类初等 $\lambda$ 方阵, 210\par
+\noindent 除得尽, 8\par
+\noindent 第一类初等变换, 119, 210\par
+\noindent 除法公式, 7\par
+\noindent 第一类初等方阵, 119\par
+\noindent 传递性, 129\par
+\noindent 纯函数, 261\par
+\noindent 纯量, 159\par
+\noindent 纯量方阵, 101\par
+\noindent 纯量积, 87, 95, 159, 197, 200, 280, 285\par
+\noindent 次数, 36, 487\par
+\par\medskip\noindent\textbf{D}\par
+\noindent 对称多项式, 39\par
+\noindent 对称多项式基本定理, 40\par
+\noindent 对称共变张量, 290\par
+\noindent 对称双线性函数, 308\par
+\noindent 打洞技巧, 111\par
+\noindent 代表元素, 130\par
+\noindent 代表元素集, 131\par
+\noindent 代数基本定理, 25\par
+\noindent 代数式, 4\par
+\noindent 代数余子式, 63\par
+\noindent 代数子式, 62\par
+\noindent 单调性定理, 347\par
+\noindent 单位方阵, 90\par
+\noindent 单位向量, 314, 398\par
+\noindent 单项式, 36\par
+\noindent 单重根, 25\par
+\noindent 单重因式, 16\par
+\noindent 导数, 15\par
+\noindent 等价, 129\par
+\noindent 等价的, 135\par
+\noindent 等价关系, 129\par
+\noindent 等价类, 130\par
+\noindent 等幂和, 40\par
+\noindent 笛卡尔坐标, 158\par
+\noindent 第 $i$ 个对角元素, 53\par
+\noindent 第 $j$ 个分量, 165\par
+\noindent 第 $j$ 个坐标, 165\par
+\noindent 对合方阵, 343\par
+\noindent 对换排列, 47\par
+\noindent 对角线占优方阵, 81\par
+\noindent 多重线性函数, 285\par
+\par\medskip\noindent\textbf{E}\par
+\noindent 二次型, 309\par
+\noindent 二维实 Euclid 点空间, 437\par
+\noindent 二维实点空间, 437\par
+\noindent 二维线性空间, 165\par
+\noindent 二重乘积, 4\par
+\noindent 二重和号, 1\par
+\par\medskip\noindent\textbf{F}\par
+\noindent 发散, 253\par
+\noindent 反 Hermite 变换, 414\par
+\noindent 反 Hermite 部分, 310, 410\par
+\noindent 反 Hermite 方阵, 92, 409\par
+\noindent 反 Hermite 函数, 312\par
+\noindent 反对称部分, 309\par
+\noindent 反对称的, 341\par
+\noindent 反对称方阵, 92, 398\par
+\noindent 反对称共变张量, 290\par
+\noindent 反对称共变张量场, 302\par
+\noindent 反对称双线性函数, 308\par
+\noindent 反交换性, 298\par
+\noindent 反身性, 129\par
+\noindent 方幂, 92\par
+\noindent 方阵表示, 167, 195, 306, 309\par
+\noindent 复多项式, 5\par
+\noindent 复根, 24\par
+\noindent 复 Euclid 空间, 398, 437\par
+\noindent 复化, 169\par
+\noindent 方阵多项式, 93, 251\par
+\noindent 复欧氏空间, 398\par
+\noindent 复正交方阵, 431\par
+\noindent 复数域, 4\par
+\noindent 复正交复相合的, 132\par
+\noindent 复向量空间, 400\par
+\noindent 复正交群, 431\par
+\noindent 复相合的, 132, 311, 416, 496\par
+\noindent 复正交相合的, 431\par
+\noindent 复相似的, 132, 266\par
+\noindent 负定的, 310, 312, 372, 422\par
+\noindent 复正交相似的, 132, 431\par
+\noindent 负矩阵, 86\par
+\noindent 负多项式, 6\par
+\noindent 负向量, 159\par
+\noindent 方阵函数, 254\par
+\par\medskip\noindent\textbf{G}\par
+\noindent 根, 24, 93\par
+\noindent 方阵幂级数, 254, 255\par
+\noindent 根向量, 236\par
+\noindent 仿射型, 357\par
+\noindent 根子空间, 236, 239\par
+\noindent 公倍式, 17, 18\par
+\noindent 非本原方阵, 475\par
+\noindent 公根, 153\par
+\noindent 公因式, 9, 10\par
+\noindent 共轭, 98\par
+\noindent 共轭变换, 283, 340, 413\par
+\noindent 非负方阵, 456\par
+\noindent 共轭复根, 27\par
+\noindent 共轭矩阵, 52\par
+\noindent 非零多项式, 4\par
+\noindent 共轭空间, 281\par
+\noindent 非零解, 142\par
+\noindent 共轭映射, 446\par
+\noindent 非齐次线性方程组, 134\par
+\noindent 固定向量, 158, 436, 437\par
+\noindent 非齐次线性方程组解的结构定理, 142\par
+\noindent 惯性定理, 367, 417\par
+\noindent 非退化的, 113, 313, 391, 417\par
+\noindent 广义 Cartan 矩阵, 356\par
+\noindent 非异的, 109, 113\par
+\noindent 广义Lagrange插值公式,245\par
+\noindent 分离性定理, 349\par
+\noindent 广义初等方阵, 456\par
+\noindent 分量, 159\par
+\noindent 广义逆矩阵, 450\par
+\noindent 符号差, 364, 366, 368, 416, 417\par
+\noindent 规范变换, 414\par
+\noindent 复Euclid几何学, 403\par
+\noindent 规范的, 341\par
+\noindent 规范方阵, 409\par
+\par\medskip\noindent\textbf{H}\par
+\noindent 核, 313, 391\par
+\noindent 核空间, 190\par
+\noindent 和, 5, 85, 159, 178, 179, 197, 280\par
+\noindent 合数, 19\par
+\noindent 恒等变换, 188, 196\par
+\noindent 互素的, 12\par
+\noindent 互相平行, 438\par
+\noindent 互相正交, 316, 400, 438\par
+\noindent 互相正交的, 392\par
+\noindent 华罗庚, 370\par
+\noindent 华罗庚不等式, 426\par
+\noindent 换位运算, 298\par
+\par\medskip\noindent\textbf{J}\par
+\noindent 基, 164, 165\par
+\noindent 基变换公式, 167\par
+\noindent 基础解系, 142, 185\par
+\noindent 基向量, 165\par
+\noindent 迹, 93\par
+\noindent 极大迷向子空间, 394\par
+\noindent 极大线性无关向量组, 175\par
+\noindent 极分解式, 383, 386, 423\par
+\noindent 极小多项式, 148, 205\par
+\noindent 夹角, 315, 316, 399, 400\par
+\noindent 加乘分配律, 6, 90, 287, 294\par
+\noindent 加法, 5, 95, 159, 200, 285\par
+\noindent 加法交换律, 5, 86, 159\par
+\noindent 加法结合律, 5, 86, 159\par
+\noindent 加法消去律, 160\par
+\noindent 加法运算, 85\par
+\noindent 减法, 5, 6, 87, 159\par
+\noindent 交, 178\par
+\noindent 角度, 316, 400\par
+\noindent 结合代数, 287\par
+\noindent 结合律, 196, 294\par
+\noindent 结式, 154\par
+\noindent 解, 82, 135, 352, 487\par
+\noindent 解空间, 185\par
+\noindent 解析函数, 297\par
+\noindent 解析函数类, 298\par
+\noindent 经典伴随方阵, 101\par
+\noindent 矩阵, 52\par
+\noindent 矩阵表示, 192\par
+\noindent 矩阵分块, 94\par
+\noindent 矩阵偶, 486\par
+\noindent 矩阵序列, 252\par
+\noindent 距离, 438\par
+\par\medskip\noindent\textbf{K}\par
+\noindent 可分拆的, 456\par
+\noindent 可逆 $\lambda$ 方阵, 209\par
+\noindent 可逆变换, 189\par
+\noindent 可逆的, 109\par
+\noindent 可逆映射, 189\par
+\noindent 可约多项式, 13, 19\par
+\noindent 空间第二分解定理, 238\par
+\noindent 空间第一分解定理, 237\par
+\par\medskip\noindent\textbf{L}\par
+\noindent 列, 2, 52\par
+\noindent 列向量, 181\par
+\noindent 零变换, 191\par
+\noindent 零点, 24\par
+\noindent 零多项式, 4, 36\par
+\noindent 零阶上同调群, 304\par
+\noindent 零解, 142\par
+\noindent 零矩阵, 86\par
+\noindent 零空间, 176\par
+\noindent 零维线性空间, 164\par
+\noindent 零维子空间, 176\par
+\noindent 零向量, 159\par
+\noindent 零映射, 191\par
+\noindent 轮回方阵, 105, 233\par
+\par\medskip\noindent\textbf{M}\par
+\noindent 满秩的, 113\par
+\noindent 迷向子空间, 313, 394\par
+\noindent 幂等方阵, 101, 125, 343幂零次数, 238\par
+\noindent 幂零方阵, 101, 117\par
+\noindent 幂零线性变换, 238\par
+\noindent 幂有界方阵, 232\par
+\noindent 模, 300\par
+\noindent 模最小解, 440\par
+\noindent 内点集, 351\par
+\noindent 内积, 314, 398, 437\par
+\noindent 内积空间, 398\par
+\noindent 逆变换, 189, 196\par
+\noindent 逆方阵, 109\par
+\noindent 逆映射, 189\par
+\par\medskip\noindent\textbf{O}\par
+\noindent 偶 (奇) 排列, 48\par
+\par\medskip\noindent\textbf{P}\par
+\noindent 排列, 46\par
+\noindent 判别式, 156\par
+\noindent 配方法, 358\par
+\noindent 平行, 159\par
+\par\medskip\noindent\textbf{Q}\par
+\noindent 其他类型的广义逆矩阵, 452\par
+\noindent 奇异的, 113\par
+\noindent 齐次多项式, 37\par
+\noindent 齐次线性方程组, 84, 134\par
+\noindent 齐次线性方程组解的结构定理, 142, 185\par
+\noindent 强广义逆矩阵, 442, 445\par
+\noindent 强广义逆映射, 449\par
+\noindent 求和符号, 1\par
+\noindent 求积符号, 1\par
+\noindent 全系不变量, 132\par
+\par\medskip\noindent\textbf{S}\par
+\noindent 三对角方阵, 71\par
+\noindent 三角不等式, 438\par
+\noindent 商空间, 200\par
+\noindent 商式, 7\par
+\noindent 上三角方阵, 91\par
+\noindent 摄动法, 112\par
+\noindent 实Euclid几何学,321\par
+\noindent 实Euclid空间,314,317,437\par
+\noindent 实Jordan标准形,242\par
+\noindent 实对称方阵,333\par
+\noindent 实多项式,5\par
+\noindent 实多元多项式环,298\par
+\noindent 实反对称方阵,333\par
+\noindent 实方阵偶,335\par
+\noindent 实根,24\par
+\noindent 实规范方阵,333\par
+\noindent 实内积空间,314\par
+\noindent 实欧氏空间,314\par
+\noindent 实数域,4\par
+\noindent 实特征根,144\par
+\noindent 实相抵的,133\par
+\noindent 实相合的,133\par
+\noindent 实相似的,241\par
+\noindent 实形式,170\par
+\noindent 实正交方阵,319\par
+\noindent 实正交群,319\par
+\noindent 实正交相抵的,133\par
+\noindent 实正交相似的,133,332\par
+\noindent 实正交酉相抵的,427\par
+\noindent 收敛,253\par
+\noindent 收敛半径,255\par
+\noindent 收敛幂级数,298\par
+\noindent 首项系数,5\par
+\noindent 双随机方阵,485\par
+\noindent 双线性函数,306\par
+\noindent 双线性性,298\par
+\noindent 顺序主子式,374\par
+\noindent 素数,19\par
+\noindent 随机方阵,480\par
+\par\medskip\noindent\textbf{T}\par
+\noindent 特解, 142\par
+\noindent 特征多项式, 144, 205\par
+\noindent 特征根, 144, 205, 206\par
+\noindent 特征向量, 145, 206\par
+\noindent 特征子空间, 206\par
+\noindent 替换定理, 174\par
+\noindent 通解, 135\par
+\noindent 同类项, 36\par
+\noindent 同类型的项, 36\par
+\noindent 同态基本定理, 201\par
+\noindent 同余的, 200\par
+\noindent 凸集, 352\par
+\noindent 退化的, 113\par
+\par\medskip\noindent\textbf{W}\par
+\noindent 外乘运算, 293\par
+\noindent 外代数, 294\par
+\noindent 外微分, 302\par
+\noindent 完全原象, 190\par
+\noindent 唯一析因定理, 14, 21\par
+\noindent 维数, 165\par
+\noindent 维数公式, 178, 193, 201\par
+\noindent 未知数, 4, 134\par
+\noindent 无限维线性空间, 165\par
+\par\medskip\noindent\textbf{X}\par
+\noindent 系数, 36, 134\par
+\noindent 系数矩阵, 134\par
+\noindent 下三角方阵, 92\par
+\noindent 限制, 202\par
+\noindent 线性表出, 174\par
+\noindent 线性不等式, 351\par
+\noindent 线性方程组, 82, 134\par
+\noindent 线性方程组的相容性定理, 139, 184\par
+\noindent 线性函数, 279\par
+\noindent 线性空间, 159\par
+\noindent 线性生成, 177\par
+\noindent 线性算子, 189\par
+\noindent 线性同构, 172\par
+\noindent 线性同构映射, 172\par
+\noindent 线性同态, 189\par
+\noindent 线性无关的, 161\par
+\noindent 线性相关的, 161\par
+\noindent 线性序列, 233\par
+\noindent 线性序列方程, 233\par
+\noindent 线性映射, 189\par
+\noindent 线性组合, 163\par
+\noindent 相伴, 9\par
+\noindent 相等, 5, 159, 437\par
+\noindent 相等的, 188, 200, 436\par
+\noindent 相等的矩阵, 85\par
+\noindent 相抵的, 123, 133, 213, 486\par
+\noindent 相合的, 132, 307, 496\par
+\noindent 相似的, 132, 133, 195, 221\par
+\noindent 向量, 159\par
+\noindent 向量场, 298\par
+\noindent 向量空间, 159\par
+\noindent 象, 187\par
+\noindent 象集, 187\par
+\noindent 象空间, 190\par
+\noindent 象元素, 190\par
+\noindent 辛变换, 392\par
+\noindent 辛方阵, 406\par
+\noindent 辛空间, 392\par
+\noindent 辛群, 392, 406\par
+\noindent 辛正交基, 392\par
+\noindent 辛子空间, 394\par
+\noindent 行, 2, 52\par
+\noindent 行 (列) 的初等变换, 210\par
+\noindent 行列式, 53, 68, 292\par
+\noindent 行列式不等式, 380, 423\par
+\noindent 行列式因式, 214\par
+\noindent 行列式因式组, 214, 223\par
+\noindent 行向量, 181\par
+\noindent 循环基, 207\par
+\noindent 循环向量, 207\par
+\noindent 循环子空间, 207\par
+\par\medskip\noindent\textbf{Y}\par
+\noindent 严格单调性定理, 348\par
+\noindent 严格相抵的, 486\par
+\noindent 一维线性空间, 164\par
+\noindent 一元多项式, 4\par
+\noindent 因式, 8\par
+\noindent 因子, 88\par
+\noindent 映射, 187\par
+\noindent 酉变换, 401, 414\par
+\noindent 酉变换群, 403\par
+\noindent 酉对称的, 425\par
+\noindent 酉方阵, 401\par
+\noindent 酉相抵的, 133, 423, 426\par
+\noindent 酉相合, 427\par
+\noindent 酉相合的, 132\par
+\noindent 酉相似的, 132, 409\par
+\noindent 有理函数, 389\par
+\noindent 有理数根, 24\par
+\noindent 有理数域, 4\par
+\noindent 有理系数多项式, 5\par
+\noindent 有限维线性空间, 165\par
+\noindent 有限型, 357\par
+\noindent 有向线段, 158\par
+\noindent 余式, 7\par
+\noindent 余子式, 63\par
+\noindent 域, 4\par
+\noindent 域 $\mathbb{F}$ 上多项式环, 4\par
+\noindent 原点, 437\par
+\noindent 原象, 187\par
+\noindent 原象集, 187\par
+\noindent 圆盘定理, 150\par
+\par\medskip\noindent\textbf{Z}\par
+\noindent 增广矩阵, 134\par
+\noindent 辗转相除法, 9\par
+\noindent 张量场代数, 301\par
+\noindent 张量代数, 288\par
+\noindent 张量积, 287, 301\par
+\noindent 真子空间, 176\par
+\noindent 整数根, 24\par
+\noindent 整数环, 4\par
+\noindent 整数环 Z 上多项式环, 4\par
+\noindent 整数矩阵, 221\par
+\noindent 整系数多项式, 5\par
+\noindent 正定的, 310, 312, 372, 422\par
+\noindent 正合序列, 304\par
+\noindent 正交 Hermite 方阵, 425\par
+\noindent 正交变换, 317\par
+\noindent 正交变换群, 321\par
+\noindent 正交补, 313, 330, 392, 404\par
+\noindent 正交的, 313, 341\par
+\noindent 正交方阵, 398\par
+\noindent 正交投影, 331, 405, 447\par
+\noindent 正交相抵的, 383, 389\par
+\noindent 直接和, 179\par
+\noindent 置换, 46\par
+\noindent 置换变换, 210\par
+\noindent 置换方阵, 119, 210, 337, 411\par
+\noindent 秩, 113, 194, 366, 368, 417\par
+\noindent 重根, 25\par
+\noindent 重因式, 16\par
+\noindent 主值, 316\par
+\noindent 主子式, 117\par
+\noindent 转置, 98\par
+\noindent 转置矩阵, 52\par
+\noindent 锥, 352\par
+\noindent 准对角矩阵, 99\par
+\noindent 准上三角矩阵, 99\par
+\noindent 准下三角矩阵, 99\par
+\noindent 子代数, 288\par
+\noindent 子矩阵, 53, 95\par
+\noindent 子空间, 176\par
+\noindent 子式, 62\par
+\noindent 自变量, 4\par
+\noindent 自然标准形, 207\par
+\noindent 自然同态, 201\par
+\noindent 自然映射, 201\par
+\noindent 自由向量, 159, 436, 437\par
+\noindent 字典排列法, 36\par
+\noindent 足码, 1\par
+\noindent 组合系数, 163\par
+\noindent 最低公倍式, 17, 18\par
+\noindent 最高公因式, 9, 10\par
+\noindent 最小二乘解, 440\par
+\noindent 最小列指标, 487\par
+\noindent 最小行指标, 487\par
+\noindent 最小子空间, 183\par
+\noindent 坐标, 159, 165, 286, 437\par
+\noindent 坐标变换公式, 168\par
+\noindent 坐标表达式, 194\par
+\noindent 坐标系, 160\par
+\noindent 坐标表示式, 195\par
+\noindent 坐标轴, 437\par
+\end{multicols}
+\endgroup
+% SOURCE_PROGRESS: 1001-1034.md lines 788--1695 reviewed; chapter 14 and source-page index included; index scan and classification references pending.
 
 \end{document}
