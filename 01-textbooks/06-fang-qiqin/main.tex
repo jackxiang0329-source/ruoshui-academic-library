@@ -467,4 +467,188 @@ $f(z)=z^{-1}\exp[-\alpha L((1-z)/z)]$，其中 $(1-z)/z=1/z-1$ 将补域映入�
 \end{enumerate}
 
 
+\chapter{Cauchy 定理与 Cauchy 公式}
+% source.md 2835--4187；第四章五节及20道编号习题。
+\section{积分}
+设 $\gamma:[a,b]\to\C$ 为连续可求长曲线，$f$ 在其迹上连续。以分割 $a=t_0<\cdots<t_m=b$ 及 $\xi_j\in[t_{j-1},t_j]$ 定义
+\[
+ \int_\gamma f(z)\,\mathrm dz
+ =\lim_{\|\mathcal P\|\to0}\sum_{j=1}^m
+ f(\gamma(\xi_j))[\gamma(t_j)-\gamma(t_{j-1})].
+\]
+存在性：比较两分割与其共同加细，利用 $f\circ\gamma$ 的一致连续性，若网格小到使同一小区间上的函数值差不超过 $\varepsilon$，则和的差模不超过 $2\varepsilon L(\gamma)$。因此和有唯一极限。由定义得线性、路径拼接可加、反向变号及估计
+\[
+ \left|\int_\gamma f\,\mathrm dz\right|\le L(\gamma)\max_\gamma|f|.
+\]
+在分段 $C^1$ 情形，积分等于 $\int_a^b f(\gamma(t))\gamma'(t)\,\mathrm dt$（由微积分基本定理和一致连续性比较 Riemann 和）。弧长积分 $\int_\gamma f|\mathrm dz|$ 则使用弧长测度；反向不变，不可与复线积分混同。
+设 $\gamma$ 起终点为 $p,q$，则 $\int_\gamma\mathrm dz=q-p$、$\int_\gamma z\,\mathrm dz=(q^2-p^2)/2$；后式用平方差分解和误差估计，误差模至多 $\max|\Delta z_j|L/2\to0$。在正向圆 $z=a+Re^{\ii t}$ 上，$\int\mathrm dz/(z-a)=2\pi\ii$，其他整数幂 $(z-a)^k$ 的积分为0（$k\ne-1$），由参数直接计算。
+例：第一象限环形扇域 $1<|z|<2,0<\arg z<\pi/2$ 的正向边界上 $\mathrm dz/\bar z$：外圆弧给 $\int_0^{\pi/2}\ii e^{2\ii t}\mathrm dt=-1$，内圆弧给1，两径向段分别为 $\ln2$（正实轴向外）、$\ln2$（正虚轴向内，因为 $\mathrm dz/\bar z=-\mathrm dr/r$），故总积分 $2\ln2$。
+
+\section{Cauchy 定理}
+\begin{theorem}[Goursat 三角形定理]
+若闭三角形 $T$ 包含于开域 $D$，$f$ 在 $D$ 全纯，则 $\int_{\partial T} f(z)\,\mathrm dz=0$。
+\end{theorem}
+\begin{proof}
+设初始积分模为 $I_0$。连接三边中点四等分，内边相消，选取积分模至少 $I_0/4$ 的子三角形；迭代得嵌套闭三角形 $T_n$，积分模至少 $I_0/4^n$，周长 $L/2^n$、直径 $d/2^n$。Cantor 定理给唯一交点 $z_*$。由该点复可导，
+\[
+ f(z)=f(z_*)+f'(z_*)(z-z_*)+(z-z_*)\epsilon(z),
+ \quad\epsilon(z)\to0.
+\]
+常数项与线性项在闭曲线积分为0，故 $I_0/4^n\le Ld\,\sup_{T_n}|\epsilon|/4^n$。令 $n\to\infty$ 得 $I_0=0$。只使用复可导性，未假定 $f'$ 连续。
+\end{proof}
+单连通区域内任一简单闭折线连同有界内部均位于域内，将多边形三角剖分，内边反向相消，积分为0。一般闭折线可细分交点，分解为有限个简单闭折线及往返边；结论同样成立。对域内可求长闭路径，选足够细的内接折线（不必简单），每段落在域内：曲线迹紧且距补集正，曲线一致连续。折线长度不超过原曲线长，且每小段在原起点邻域，比较两积分与同一和，误差至多 $2\varepsilon L$。故取极限得到单连通域中任一可求长闭路积分为0。
+对于有界区域边界上的积分，若边界由有限条互不交的可求长 Jordan 曲线组成，$f$ 在域内全纯、闭域连续，则 Cauchy 边界定理仍成立。单位圆情形直接令内圆半径趋1，由一致连续性得结论。一般可求长 Jordan 边界的推广使用内侧可求长曲线逼近定理及积分连续性；原教材仅给逼近思想，本稿不以任意内接折线必在域内替代该定理。在分段光滑边界且 $f$ 全纯于闭域邻域的情形，也可直接通过剖分或 Green 公式证明。以下使用一般边界定理时明确援引这一经典推广，不把其技术引理视为已证。
+若外边界 $\gamma_0$ 逆时针、各内边界 $\gamma_j$ 顺时针，则
+\[
+ \int_{\partial D}f\,\mathrm dz=0,\qquad
+ \int_{\gamma_0^+}f\,\mathrm dz=\sum_{j=1}^n\int_{\gamma_j^+}f\,\mathrm dz.
+\]
+可用连接各内边界的割线分解区域，割线两侧反向积分相消。圆环中同向内外圆的积分相等。对正向 Jordan 曲线 $\gamma$ 且 $a\notin\gamma$，若 $a$ 在外部，$\int_\gamma\mathrm dz/(z-a)=0$；若在内部，挖去以 $a$ 为心小圆，积分等于 $2\pi\ii$。点在曲线上时普通积分不适用。对于分段光滑闭路，用
+\[
+ \operatorname{Ind}(\gamma,a)=\frac1{2\pi\ii}\int_\gamma\frac{\mathrm dz}{z-a}
+\]
+定义绕数；沿路径连续提升辐角，回到起点时增量为 $2\pi k$，故为整数，在 $\C\setminus\gamma$ 每个连通分支上恒定（连续整数值）。
+无界域边界各曲线按域在左侧定向。若 $f(z)=O(|z|^{-2})$，外接大圆积分模为 $O(R^{-1})$，故原边界和仍为0。无穷远局部坐标 $\zeta=1/z$ 下，函数在无穷远解析指 $f(1/\zeta)$ 可解析延拓至0；微分在无穷远全纯指 $-f(1/\zeta)/\zeta^2$ 可解析延拓至0，二者不等价。后者要求至少二阶消失（恒零也允许），其可去性证明见下章或本章的连续可去引理。
+例 $a\ne b$ 且不在曲线上，部分分式给
+\[
+ \frac1{2\pi\ii}\int_\gamma\frac{\mathrm dz}{(z-a)(z-b)}
+ =\frac{\operatorname{Ind}(\gamma,a)-\operatorname{Ind}(\gamma,b)}{a-b}.
+\]
+
+\section{Cauchy 公式}
+对可求长曲线 $\gamma$ 及连续密度 $\varphi$，Cauchy 型积分
+\[
+ F(z)=\frac1{2\pi\ii}\int_\gamma\frac{\varphi(\zeta)}{\zeta-z}\,\mathrm d\zeta
+\]
+在迹的补集解析。任取 $z_0$ 与曲线距离 $d>0$，在 $|h|<d/2$ 内核的差商一致趋 $(\zeta-z_0)^{-2}$，误差模 $O(|h|/d^3)$；乘有界密度并用长度估计可交换极限与积分。重复微分（每阶导数核在紧子域有统一下界），得到
+\[
+ F^{(n)}(z)=\frac{n!}{2\pi\ii}\int_\gamma
+ \frac{\varphi(\zeta)}{(\zeta-z)^{n+1}}\,\mathrm d\zeta .
+\]
+无穷远时 $F(z)=O(1/|z|)$。该证明无需繁复的差商归纳分拆。
+\begin{theorem}[Cauchy 积分公式]
+$f$ 在有界 Jordan 区域 $D$（或有限条可求长 Jordan 边界围成的区域）内全纯且闭域连续，$z\in D$，则
+\[
+ f(z)=\frac1{2\pi\ii}\int_{\partial D}\frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta,\qquad
+ f^{(n)}(z)=\frac{n!}{2\pi\ii}\int_{\partial D}
+ \frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\mathrm d\zeta.
+\]
+边界按域在左侧定向。
+\end{theorem}
+\begin{proof}
+挖去 $z$ 附近半径 $r$ 的闭圆盘，边界定理将第一积分化为小圆上同向积分。写 $f(\zeta)=f(z)+[f(\zeta)-f(z)]$；第一项给 $2\pi\ii f(z)$，误差模至多 $2\pi\max_{|\zeta-z|=r}|f(\zeta)-f(z)|\to0$。高阶公式由 Cauchy 型积分微分得到。
+\end{proof}
+任一域内点有闭圆盘包含在域中，因此全纯函数具有各阶全纯导数。这补足第三章所引用的正则性结论。若 $f$ 在 $|z-a|<R$ 全纯且 $|f|\le M$，先在半径 $r<R$ 的圆用高阶公式，得 $|f^{(n)}(a)|\le n!M/r^n$；令 $r\uparrow R$ 得 Cauchy 估计
+\[
+ |f^{(n)}(a)|\le n!M/R^n .
+\]
+Liouville 定理：有界整函数对任意中心 $a$、任意 $R$ 应用 $n=1$，令 $R\to\infty$ 得 $f'(a)=0$，故常数。对整函数的 Cauchy 估计也能控制多项式增长（习题7）。
+若无界区域含无穷远，且 $f$ 在有限部分全纯、在无穷远有有限极限 $L$，在各边界连续，则
+\[
+ f(z)=L+\frac1{2\pi\ii}\int_{\partial D}\frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta.
+\]
+在外接半径 $R$ 圆与原边界组成的有界域应用公式；外圆贡献中常数 $L$ 的积分为 $L$，余项估计为 $\sup_{|\zeta|=R}|f(\zeta)-L|R/(R-|z|)\to0$。对 $n\ge1$ 外圆导数积分模为 $O(R^{-n})$，故高阶公式只剩原边界。外域边界是顺时针，若改成逆时针必须换号。
+
+\section{变上限积分确定的函数}
+在区域 $D$ 上，连续 $f$ 有全纯原函数当且仅当每条可求长闭路积分为0。必要性沿分段光滑曲线由微积分基本定理，对可求长曲线由内接折线逼近；充分性取基点 $z_*$，定义 $F(z)=\int_{z_*}^z f\,\mathrm d\zeta$（选域内折线）；闭路积分为0保证路径无关。在小圆盘内用短线段，
+\[
+ \frac{F(z+h)-F(z)}h=\int_0^1 f(z+th)\,\mathrm dt\to f(z),
+\]
+故 $F'=f$。全纯 $f$ 在单连通域自动满足条件；任两原函数差常数。
+对有限条 Jordan 边界围成的有界多连通域，围绕各内洞选域内的正向简单闭路 $\eta_j$，周期 $K_j=\int_{\eta_j} f\,\mathrm dz$。在这些环路生成一维同调的条件下，每一闭路积分为各周期的整数线性组合（用割线和 Cauchy 定理消去同调零的部分），故原函数存在等价于 $K_j=0$ 对所有 $j$ 成立。一般区域仍以全部闭路积分为0作为无条件判据，不仅凭补集数就假设任意边界正则。周期非零时，沿路径定义的局部原函数继续一周会增加相应周期；例 $1/z$ 的周期为 $2\pi\ii$。
+若全纯 $f$ 在单连通域无零点，选 $L_*$ 满足 $e^{L_*}=f(z_*)$，定义
+\[
+ L(z)=L_*+\int_{z_*}^z\frac{f'(\zeta)}{f(\zeta)}\,\mathrm d\zeta .
+\]
+由 $(fe^{-L})'=0$ 和基点值1，得 $e^L=f$。任两解析对数差 $2\pi\ii k$；给定基点值即唯一。一般区域的充要条件为所有闭路 $\int f'/f=0$；平方根只需这些积分属于 $4\pi\ii\mathbb Z$，可用路径积分指数的一半构造。这补足第三章的分支判据而非仅作形式断言。
+\begin{theorem}[Morera]
+若 $f$ 在区域 $D$ 连续，对每个闭三角形包含于 $D$ 都有边界积分0，则 $f$ 全纯。
+\end{theorem}
+\begin{proof}
+任一点取包含于域内的开圆盘，固定盘内基点，以直线段积分定义 $F$。三角形积分为0保证两线段路径与直接路径等值，短线段差商给 $F'=f$。由 Cauchy 公式 $F'$ 全纯，故 $f$ 全纯。
+\end{proof}
+连续可去引理：若 $f$ 在去心圆盘全纯且在中心有有限极限，补定义后连续。对含中心的三角形，挖去半径 $r$ 的小盘，或沿过中心的线段分割，新增圆弧积分模至多 $2\pi r\sup|f|$，趋0；三角形边上缺失小段也趋0。故 Morera 定理给中心全纯。对仅有界但未知极限的情形，令 $G(z)=(z-a)^2f(z)$，补 $G(a)=0$，由差商直接得 $G'(a)=0$，故 $G$ 全纯；Cauchy 公式局部展开几何级数得二阶以上因子，可除去 $(z-a)^2$ 得全纯延拓。这一证明也适用于倒数坐标下的无穷远可去性。
+
+\section{最大模原理与 Schwarz 引理}
+圆内 Cauchy 公式在中心给均值公式 $f(a)=(2\pi)^{-1}\int_0^{2\pi}f(a+re^{\ii t})\,\mathrm dt$。若 $|f|$ 在 $a$ 有局部最大值 $M$，$M=0$ 则邻域恒0；若 $M>0$，乘单位因子令 $f(a)=M$。均值公式与 $\operatorname{Re}f\le|f|\le M$ 迫使圆周处处 $f=M$（连续非负差的积分0），对所有小半径成立。故在邻域恒定；全域恒定可由解析唯一性，或全局最大值情形下最大点集相对开闭得到。局部版本使用恒等定理，其证明由 Cauchy 公式几何级数局部展开与首个非零系数得到（第五章详述），不依赖最大模原理。
+有界域闭域连续时最大模在边界达到。一般真区域 $D$ 的球面边界非空，若对每个 $\zeta\in\partial_{\widehat{\C}}D$ 有 $\limsup_{z\to\zeta,z\in D}|f(z)|\le M<\infty$，则 $|f|\le M$。证明：若有内点模大于 $M$，取 $M<c<|f(z_0)|$，超水平集 $\{|f|\ge c\}$ 在球面闭包不触及边界，故为域内紧集；在其上取最大，即全域内最大，迫使常数，与非空边界条件矛盾。非恒定时严格小于 $M$。无界域不能漏掉无穷远边界；若 $\infty$ 是区域内点，则按倒数坐标的解析性使用同一原理。
+\begin{theorem}[Schwarz 引理]
+若 $f$ 在单位盘全纯，$f(0)=0,|f|\le1$，则 $|f(z)|\le|z|$ 且 $|f'(0)|\le1$。若在非零内点第一式取等号，或第二式取等号，则 $f(z)=e^{\ii\alpha}z$。
+\end{theorem}
+\begin{proof}
+$g(z)=f(z)/z$ 在0补 $f'(0)$，由连续可去引理全纯。对 $|z|<r<1$，最大模原理得 $|g(z)|\le1/r$，令 $r\uparrow1$ 得 $|g|\le1$。若上述等号成立，则 $|g|$ 在内点取1，故为单位模常数。$z=0$ 的第一式恒等，不构成刚性条件。
+\end{proof}
+进一步，若 $f$ 将单位盘映入自身且非常数，利用 $\phi_a(z)=(z-a)/(1-\bar a z)$，对 $\phi_{f(a)}\circ f\circ\phi_a^{-1}$ 应用引理得 Schwarz--Pick 不等式及导数估计
+\[
+ \left|\phi_{f(a)}(f(z))\right|\le|\phi_a(z)|,\qquad
+ \frac{|f'(a)|}{1-|f(a)|^2}\le\frac1{1-|a|^2}.
+\]
+若取等号于 $z\ne a$ 或导数式取等号，复合为旋转，从而 $f$ 为盘自同构。常值单位模函数另行处理，不将零分母代入公式。
+
+\section{习题与解答}
+以下闭圆均默认逆时针定向。若题面把极点放在积分路径上，普通积分不存在，不能直接套用 Cauchy 公式。
+\begin{enumerate}
+\item (1) $\frac{e^z}{1+z^2}=\frac1{2\ii}\left(\frac{e^z}{z-\ii}-\frac{e^z}{z+\ii}\right)$，两极点均在 $|z|<2$，故积分 $2\pi\ii\sin1$。(2) $|z+\ii|=1$ 仅包围 $-\ii$，积分为 $-2\pi\ii e^{-\ii}/(2\ii)=-\pi e^{-\ii}$。
+\item (1) 字面 $|z|=1$ 经过三阶极点1，普通积分不存在。参数 $z=e^{\ii t}$，在 $t=0$ 邻域被积表达式首项为非零常数乘 $t^{-3}\mathrm dt$，单侧积分发散。原答案 $-3\pi\ii/8$ 对应 $1<R<3$（或围住1不围住3的正向围道）：由高阶公式得 $2\pi\ii[(z-3)^{-3}]''_{z=1}/2!=-3\pi\ii/8$。保留字面题面及条件性纠错，不擅定原图/原页的半径。(2) 若 $a\ne b$，两点都在外，积分0；两点都在内，可变形到大圆且积分模 $O(R_1^{-n})\to0$，也为0。仅 $b$ 在内，积分 $2\pi\ii/(b-a)^n$；仅 $a$ 在内，积分
+\[
+ \frac{2\pi\ii}{(n-1)!}
+ \left[\frac{\mathrm d^{n-1}}{\mathrm dz^{n-1}}\frac1{z-b}\right]_{z=a}
+ =-\frac{2\pi\ii}{(b-a)^n}.
+\]
+若 $a=b$，被积式为 $(z-a)^{-n-1}$，$n\ge1$，无论内外积分均0。
+\item (1) $|z|=2$ 上 $\bar z=4/z$，故积分 $8\pi\ii$。(2) $z=2e^{\ii t}$，$|\mathrm dz|=2\,\mathrm dt=\mathrm dz/(\ii z)$，积分为 $\frac1\ii\int\mathrm dz/[z(z-1)]=0$（两极点均在内，部分分式抵消）。(3) $|z|=1$ 上 $\bar z^k=z^{-k}$，分解
+\[
+ z^{-k}P_n(z)=\sum_{j=0}^{k-1}a_jz^{j-k}+\sum_{j=k}^{n}a_jz^{j-k}.
+\]
+前一部分除以 $z-z_0$ 后在外域解析且 $O(z^{-2})$，外域 Cauchy 定理给积分0；后一部分用圆内公式得 $2\pi\ii\sum_{j=k}^n a_j z_0^{j-k}$，$z_0=0$ 也成立（常数项按多项式取值）。
+\item 由二项式展开，$(z+z^{-1})^{2n}/z$ 中 $z^{-1}$ 系数为 $\binom{2n}{n}$，故积分 $2\pi\ii\binom{2n}{n}$。另一方面令 $z=e^{\ii\theta}$，积分为 $\ii 2^{2n}\int_0^{2\pi}\cos^{2n}\theta\,\mathrm d\theta$。两式比较即
+\[
+ \int_0^{2\pi}\cos^{2n}\theta\,\mathrm d\theta
+ =2\pi\frac{\binom{2n}{n}}{4^n}
+ =2\pi\frac{(2n-1)!!}{(2n)!!}.
+\]
+\item $(z+a)/[z(z-a)]=2/(z-a)-1/z$，含 $a=0$ 情形，故归一化积分为1。令 $z=Re^{\ii\theta}$，$\mathrm dz/z=\ii\,\mathrm d\theta$，且
+$\operatorname{Re}[(z+a)/(z-a)]=(R^2-|a|^2)/|z-a|^2$，取实部即核的平均为1。
+\item 若整函数 $\operatorname{Re}f>0$，则 $g=e^{-f}$ 为有界整函数（$|g|<1$），由 Liouville 定理为非零常数。$g'=-f'e^{-f}=0$，得 $f'\equiv0$，故常数。
+\item 对任意整数 $m>k$ 和固定 $z_0$，在以 $z_0$ 为心半径 $R$ 圆上，充分大的 $R$ 有 $|f|\le C(R+|z_0|)^k$。Cauchy 估计得 $|f^{(m)}(z_0)|\le m!C(R+|z_0|)^k/R^m\to0$，故 $f^{(m)}\equiv0$。取 $m=\lfloor k\rfloor+1$，反复积分或减去相应 Taylor 多项式得 $f$ 为次数不超过 $\lfloor k\rfloor$ 的多项式。无需把非整数 $k$ 当作导数阶数。
+\item 非常数多项式 $P$ 假设无根，则 $1/P$ 整，且 $|P(z)|\to\infty$，故 $1/P$ 在大圆外有界，在紧圆内也有界。Liouville 定理迫使 $1/P$ 常数，与非常数矛盾。反复除去线性因子得代数基本定理的重数版本；非零常数多项式没有根，原题须加非常数。
+\item $M>0$：若 $M=0$，最大模原理给 $f\equiv0$，与域内无零点矛盾。因闭域连续且边界模 $M$，$1/f$ 也在闭域连续，在域内全纯。分别应用最大模原理得 $|f|\le M$、$1/|f|\le1/M$，故 $|f|\equiv M$，由刚性得 $f=Me^{\ii\alpha}$。
+\item 令 $g(\zeta)=f(1/\zeta)$，在0补 $f(\infty)$，由连续可去引理在单位盘全纯且非常数。(1) 对半径 $1/R$ 圆用中心均值公式，换 $\theta\mapsto-\theta$ 得
+$f(\infty)=(2\pi)^{-1}\int_0^{2\pi}f(Re^{\ii\theta})\,\mathrm d\theta$。(2) 最大模原理在包含无穷远的外域成立，包括 $\infty$ 也不能取局部最大模。若外域上确有有限全局上确界 $M$，则 $|f(\infty)|<M$；若无界，上确界为无穷大，不应先假定有限。
+\item 连续性使 $|P_n|\le M$ 延至单位圆；$Q(\zeta)=\zeta^nP_n(1/\zeta)$ 是次数至多 $n$ 的多项式，在单位圆模不超过 $M$，由最大模原理 $|Q|\le M$ 于闭盘。代 $\zeta=1/z$ 得 $|P_n(z)|\le M|z|^n$（$|z|\ge1$）；结合单位盘界，得 $|z|\le R$ 时 $|P_n|\le MR^n$。
+\item $P_n$ 首一，$Q(\zeta)=\zeta^nP_n(1/\zeta)$ 在0取值1，故 $\max_{|\zeta|=1}|Q|\ge1$，而该最大值等于 $\max_{|z|=1}|P_n|$。若最大值恰1，$Q$ 在0取最大模，必 $Q\equiv1$，即 $P_n(z)=z^n$；原答案的分母 $z$ 应为 $z^n$。
+\item $M_1,M_2\ge0$，取 $F(z)=f(z)f(-z)$。对于每个单位圆点，两因子落在相对半圆，故 $|F|\le M_1M_2$。由最大模原理，$|f(0)|^2=|F(0)|\le M_1M_2$，开非负平方根即得结论（零上界也适用）。
+\item $M=0$ 时 $f\equiv0$；$M>0,R>0$ 时 $F(\zeta)=f(R\zeta)/M$ 满足 Schwarz 引理，故 $|f(z)|\le M|z|/R$、$|f'(0)|\le M/R$。非零内点或导数式取等号当且仅当 $f(z)=(M/R)e^{\ii\alpha}z$，题面漏因子 $z$，且原点的第一式恒取等号。
+\item 若 $|f(0)|=1$，最大模原理给常数，导数0；否则置 $F=\phi_{f(0)}\circ f$，由 Schwarz 引理
+$|f'(0)|/(1-|f(0)|^2)\le1$，得更强界 $|f'(0)|\le1-|f(0)|^2\le1$。若导数模恰1，则 $f(0)=0$ 且 $f=e^{\ii\alpha}z$。
+\item 设 $z_1,\ldots,z_n$ 两两不同，或重复次数不超过对应零点重数。于是 $G=f/\prod(z-z_j)$ 在盘内全纯（可用连续可去及逐次除因子）。在 $\lambda R<r<R$ 的圆周上，
+$|G|\le M/(r-\lambda R)^n$，由最大模原理对固定内点选 $r>|z|$，令 $r\uparrow R$ 得
+\[
+ |f(z)|\le\frac{M}{R^n(1-\lambda)^n}\prod_{j=1}^n|z-z_j|.
+\]
+若不限制重复点的重数，原命题不成立：取 $f(z)=z$、$R=M=1$、$n=2$、$z_1=z_2=0$，将得到错误的 $|z|\le|z|^2$。
+\item $g=(f-\alpha)/(f+\alpha)$ 全纯，分母实部至少 $\alpha>0$，且 $|g|\le1$、$g(0)=0$，故 $|g(z)|\le|z|$。由 $g'(0)=f'(0)/(2\alpha)$ 得导数界。$\alpha=1$ 时 $f=(1+g)/(1-g)$，用三角不等式及反三角不等式得到
+\[
+ \frac{1-|z|}{1+|z|}\le|f(z)|\le\frac{1+|z|}{1-|z|}.
+\]
+\item $g=f/(f-2A)$ 分母非零，且 $|f-2A|^2-|f|^2=4A(A-\operatorname{Re}f)\ge0$，故 $|g|\le1$，$g(0)=0$。由 Schwarz 引理 $|f|\le |z||f-2A|\le |z|(|f|+2A)$，移项即 $|f|\le2A|z|/(1-|z|)$。
+\item 由最大模原理应用于 $e^f$（或实部最大值原理），$\operatorname{Re} f\le A$。令 $F=f-f(0)$，$B=A-\operatorname{Re} f(0)\ge0$。若 $B=0$，$\operatorname{Re} F\le0$ 且中心为0，最大模原理应用于 $e^F$ 得 $F$ 常数0；否则由第18题
+$|F(z)|\le 2B|z|/(1-|z|)$。两种情况均有
+\[
+ |f(z)|\le |f(0)|+\frac{2|z|}{1-|z|}(A-\operatorname{Re}f(0))
+ \le \frac{2|z|A+(1+|z|)|f(0)|}{1-|z|}.
+\]
+不要求 $A$ 本身为正。
+\item $n=0$ 导数0。设 $n\ge1$，由第11题，$|\zeta|=R>1$ 上 $|P_n(\zeta)|\le MR^n$。对 $|z|\le1$ 应用 Cauchy 导数公式及第5题核归一化，
+\[
+ \begin{aligned}
+ |P_n'(z)|&\le\frac{MR^{n+1}}{2\pi}\int_0^{2\pi}
+                 \frac{\mathrm d\theta}{|Re^{\ii\theta}-z|^2}\\
+ &=\frac{MR^{n+1}}{R^2-|z|^2}
+ \le\frac{MR^{n+1}}{R^2-1}.
+ \end{aligned}
+\]
+取 $R=\sqrt{1+1/n}$，得到 $|P_n'|\le nM(1+1/n)^{(n+1)/2}\le enM$，因为 $(n+1)/2\le n$ 且 $(1+1/n)^n\le e$。这是题目所需界，不声称已证明更强的 Bernstein 最优常数。
+\end{enumerate}
+
 \end{document}
