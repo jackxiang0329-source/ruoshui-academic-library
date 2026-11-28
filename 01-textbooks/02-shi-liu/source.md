@@ -7277,7 +7277,7 @@ $$
 解 显然, $z = -\mathrm{i}$ 是 $f$ 的一个2阶极点, 利用命题5.4.2, 得
 
 $$
-\begin{array}{r l}\operatorname{Res} (f, - \mathrm{i})&= \lim _ {z \rightarrow - \mathrm{i}} \frac {\mathrm{d}}{\mathrm{d} z} \left(\frac {\mathrm{e} ^ {\mathrm{i} z}}{z (z - \mathrm{i}) ^ {2}}\right)\\&= \frac {\mathrm{e}}{4}.\end{array}
+\begin{array}{r l}\operatorname{Res} (f, - \mathrm{i})&= \lim _ {z \rightarrow - \mathrm{i}} \frac {\mathrm{d}}{\mathrm{d} z} \left(\frac {\mathrm{e} ^ {\mathrm{i} z}}{z (z - \mathrm{i}) ^ {2}}\right)\\&= -\frac {\mathrm{e}}{4}.\end{array}
 $$
 
 如果 $a$ 是 $f$ 的本性奇点, 就没有像上面那种简单的计算残数的公式了, 这时只能通过 $f$ 的 Laurent 展开来得到 $f$ 在 $a$ 点的残数.
@@ -7304,7 +7304,7 @@ $$
 
 残数理论的基本定理是下面的
 
-定理 5.4.9 设 D 是复平面上的一个有界区域, 它的边界 $\gamma$ 由一条或若干条简单闭曲线组成. 如果 f 在 D 中除去孤立奇点 $z_{1}, \cdots, z_{n}$ 外是全纯的, 在闭域 $\overline{D}$ 上除去 $z_{1}, \cdots, z_{n}$ 外是连续的, 那么
+定理 5.4.9 设 D 是复平面上的一个有界区域, 它的边界 $\gamma$ 由有限条互不相交的可求长 Jordan 曲线（方向取域在左侧）组成. 如果 f 在 D 中除去孤立奇点 $z_{1}, \cdots, z_{n}$ 外是全纯的, 在闭域 $\overline{D}$ 上除去 $z_{1}, \cdots, z_{n}$ 外是连续的, 那么
 
 $$
 \int_ {\gamma} f (z) \mathrm{d} z = 2 \pi \mathrm{i} \sum_ {k = 1} ^ {n} \operatorname{Res} (f, z _ {k}).\tag{5}
@@ -7451,7 +7451,7 @@ $$
 (iii) f 在 D 中的全部彼此不同的零点为 $z_{1}, z_{2}, \cdots, z_{n}$ ，其相应的阶数分别为 $p_{1}, p_{2}, \cdots, p_{n}$ ，
 
 $$
-\frac {1}{2 \pi \mathrm{i}} \int_ {\partial D} g (z) \frac {f ^ {\prime} (z)}{f (z)} \mathrm{d} z = \sum_ {j = 1} ^ {n} p _ {j} g (z _ {j}) - \sum_ {j = 1} ^ {n} q _ {j} g (w _ {j}).
+\frac {1}{2 \pi \mathrm{i}} \int_ {\partial D} g (z) \frac {f ^ {\prime} (z)}{f (z)} \mathrm{d} z = \sum_ {j = 1} ^ {n} p _ {j} g (z _ {j}) - \sum_ {j = 1} ^ {m} q _ {j} g (w _ {j}).
 $$
 
 并说明这是 Cauchy 积分公式和辐角原理的推广.
@@ -7489,7 +7489,7 @@ $$
 10. 求积分：
 
 $$
-\int_ {| z _ {1} = 2} \frac {1}{z ^ {3} (z ^ {1 0} - 2)} \mathrm{d} z;
+\int_ {| z | = 2} \frac {1}{z ^ {3} (z ^ {1 0} - 2)} \mathrm{d} z;
 $$
 
 $$
@@ -7507,14 +7507,14 @@ $$
 11. 计算积分：
 
 $$
-\begin{array}{l}\text {(i)} \int_ {| z | = R} \sqrt {(z - a) (z - b)} \mathrm{d} z \left(a \neq b, R > \max (| a |, | b |\right),\\\lim _ {z \rightarrow \infty} \frac {\sqrt {(z - a) (z - b)}}{z} = 1 \Bigg);\end{array}
+\begin{gathered}\text{(i)}\quad\int_{|z|=R}\sqrt{(z-a)(z-b)}\,dz,\quad a\ne b,\ R>\max(|a|,|b|),\\ \lim_{z\to\infty}\sqrt{(z-a)(z-b)}/z=1.\end{gathered}
 $$
 
 $$
-\int_ {| z | = R} z ^ {n} \log \frac {z - a}{z - b} \mathrm{d} z (a \neq b, R > \max (| a |, | b |)). \tag {ii}
+\int_ {| z | = R} z ^ {n} \log \frac {z - a}{z - b} \mathrm{d} z (n\in\mathbb Z_{\ge0},\ a\neq b, R > \max (| a |, | b |)). \tag {ii}
 $$
 
-12. 设 D 是由有限条可求长简单闭曲线围成的域, $f(z)$ 在 D 上亚纯, 在 D 中的全部彼此不同的极点为 $w_{1}, w_{2}, \cdots, w_{m}$ , 其相应的 Laurent 展开式的主要部分为 $f_{1}(z), f_{2}(z), \cdots, f_{m}(z)$ , 并且在 $\overline{D} \setminus \{w_{1}, w_{2}, \cdots, w_{m}\}$ 上连续. 证明: 对于任意 $z \in D$ , 有
+12. 设 D 是由有限条可求长简单闭曲线围成的域, $f(z)$ 在 D 上亚纯, 在 D 中的全部彼此不同的极点为 $w_{1}, w_{2}, \cdots, w_{m}$ , 其相应的 Laurent 展开式的主要部分为 $f_{1}(z), f_{2}(z), \cdots, f_{m}(z)$ , 并且在 $\overline{D} \setminus \{w_{1}, w_{2}, \cdots, w_{m}\}$ 上连续. 证明: 对于任意 $z\in D\setminus\{w_1,\ldots,w_m\}$（右端作可去补值后适用于所有 $z\in D$） , 有
 
 $$
 \frac {1}{2 \pi \mathrm{i}} \int_ {\partial D} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta = f (z) - \sum_ {j = 1} ^ {m} f _ {j} (z).
@@ -7530,10 +7530,10 @@ $$
 
 先证明下面的
 
-定理 5.5.1 设 f 在上半平面 $\{z: \operatorname{Im} z > 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是全纯的，在 $\{z: \operatorname{Im} z \geqslant 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是连续的。如果 $\lim_{z \to \infty} zf(z) = 0$ ，那么
+定理 5.5.1 设 f 在上半平面 $\{z: \operatorname{Im} z > 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是全纯的，在 $\{z: \operatorname{Im} z \geqslant 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是连续的。如果 $\lim_{z \to \infty} zf(z) = 0$ ，则下式在对称 Cauchy 主值意义成立；若另有两侧反常积分收敛，则为普通反常积分
 
 $$
-\int_ {- \infty} ^ {\infty} f (x) \mathrm{d} x = 2 \pi \mathrm{i} \sum_ {k = 1} ^ {n} \operatorname{Res} (f, a _ {k}).\tag{1}
+\operatorname{PV}\int_{-\infty}^{\infty} f (x) \mathrm{d} x = 2 \pi \mathrm{i} \sum_ {k = 1} ^ {n} \operatorname{Res} (f, a _ {k}).\tag{1}
 $$
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/1fe2df7e-ce5d-4e2c-b0ed-926a3b82594f/ca9c52311a2df79a8d7580a39a375a42e4d91dab514e720d729400fa5293c460.jpg)
@@ -7641,10 +7641,10 @@ $$
 
 现在可以证明下面的
 
-定理 5.5.6 设 f 在上半平面 $\{z: \operatorname{Im} z > 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是全纯的，在 $\{z: \operatorname{Im} z \geqslant 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是连续的。如果 $\lim_{z \to \infty} f(z) = 0$ ，那么对任意 $\alpha > 0$ ，有
+定理 5.5.6 设 f 在上半平面 $\{z: \operatorname{Im} z > 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是全纯的，在 $\{z: \operatorname{Im} z \geqslant 0\}$ 中除去 $a_{1}, \cdots, a_{n}$ 外是连续的。如果 $\lim_{z \to \infty} f(z) = 0$ ，则下式至少在对称截断意义成立；普通反常积分可由分别闭合左右四分之一围道及指数衰减证明对任意 $\alpha > 0$ ，有
 
 $$
-\int_ {- \infty} ^ {\infty} \mathrm{e} ^ {\mathrm{i} a x} f (x) \mathrm{d} x = 2 \pi \mathrm{i} \sum_ {k = 1} ^ {n} \operatorname{Res} (\mathrm{e} ^ {\mathrm{i} a z} f (z), a _ {k}).\tag{3}
+\int_ {- \infty} ^ {\infty} \mathrm{e} ^ {\mathrm{i}\alpha x} f (x) \mathrm{d} x = 2 \pi \mathrm{i} \sum_ {k = 1} ^ {n} \operatorname{Res} (\mathrm{e} ^ {\mathrm{i}\alpha z} f (z), a _ {k}).\tag{3}
 $$
 
 证 取充分大的 R，使得 $a_{1}, \cdots, a_{n}$ 都包含在半圆盘 $\{z: |z| < R, \operatorname{Im} z > 0\}$ 中. 对函数
@@ -7769,13 +7769,13 @@ $$
 在(6)式中令 $\rho \to 0, R \to \infty$ ，于是得
 
 $$
-\int_ {- \infty} ^ {0} \frac {\mathrm{e} ^ {\mathrm{i} x}}{x} \mathrm{d} x + \int_ {0} ^ {\infty} \frac {\mathrm{e} ^ {\mathrm{i} x}}{x} \mathrm{d} x = \mathrm{i} \pi ,
+\lim_{\rho\downarrow0,\ R\to\infty}\left(\int_{-R}^{-\rho}\frac{e^{ix}}x\,dx+\int_\rho^R\frac{e^{ix}}x\,dx\right)=i\pi.
 $$
 
 即
 
 $$
-\int_ {- \infty} ^ {\infty} \frac {\mathrm{e} ^ {\mathrm{i} x}}{x} \mathrm{d} x = \mathrm{i} \pi .
+\operatorname{PV}\int_{-\infty}^{\infty} \frac {\mathrm{e} ^ {\mathrm{i} x}}{x} \mathrm{d} x = \mathrm{i} \pi .
 $$
 
 两边取虚部,得
@@ -8130,7 +8130,7 @@ $$
 
 这里，-1<r,s<1，且 $r+s=-1,0$ 或1.对于这种积分，有下面的计算公式：
 
-定理 5.5.14 设 f 在 C 中除去 $a_{1}, \cdots, a_{n}$ 外是全纯的， $a_{1}, \cdots, a_{n}$ 都不在区间 $[a, b]$ 上；设 -1 < r, s < 1, $s \neq 0$ ，且 $r + s$ 是整数。如果
+定理 5.5.14 设 f 在 C 中除去 $a_{1}, \cdots, a_{n}$ 外是全纯的， $a_{1}, \cdots, a_{n}$ 都不在区间 $[a, b]$ 上；设 $r,s>-1$，$s\notin\mathbb Z$ ，且 $r + s$ 是整数。如果
 
 $$
 \lim _ {z \rightarrow \infty} z ^ {r + s + 1} f (z) = A \neq \infty ,
@@ -8466,13 +8466,13 @@ $$
 图5.9
 
 
-(10) $\int_0^\infty \left(\frac{\sin x}{x}\right)^3\mathrm{d}x;$ （ $3 / 8\pi$ 
+(10) $\int_0^\infty \left(\frac{\sin x}{x}\right)^3\mathrm{d}x;$ （$3\pi/8$） 
 
 (提示：考虑 $\frac{e^{3iz}-3e^{iz}+2}{z^{3}}$ 沿图5.9所示的曲线上的积分.)
 
 (11) $\int_{0}^{\infty} \frac{x^{p}}{1 + x^{2}} \mathrm{d}x (-1 < p < 1)$ ; $\left(\frac{\pi}{2\cos \frac{p\pi}{2}}\right)$ 
 
-(12) $\int_{0}^{\infty} \frac{x^{p}}{x^{2} + 2x\cos\lambda + 1} \mathrm{d}x (-1 < p < 1, -\pi < \lambda < \pi)$ ; $\left(\frac{\pi}{\sin p\pi} \frac{\sin p\lambda}{\sin\lambda}\right)$ 
+(12) $\int_{0}^{\infty} \frac{x^{p}}{x^{2} + 2x\cos\lambda + 1} \mathrm{d}x (-1 < p < 1, -\pi < \lambda < \pi)$ ; $\left(\frac{\pi}{\sin p\pi} \frac{\sin p\lambda}{\sin\lambda}\right)$  （$p=0$ 或 $\lambda=0$ 时右端取连续极限。）
 
 $$
 \int_ {0} ^ {\infty} \frac {1}{1 + x ^ {p}} \mathrm{d} x (p > 1); \quad \left(\frac {\pi}{p \sin \frac {\pi}{p}}\right) \tag {13}
@@ -8483,7 +8483,7 @@ $$
 (15) $\int_0^1\frac{x^{1 - p}(1 - x)^p}{1 + x^2}\mathrm{d}x(-1 <   p <   2);$ 
 
 $$
-\left(\frac {\pi}{\sin p \pi} \left(2 ^ {\frac {p}{2}} \cos \frac {p \pi}{4} - 1\right)\right)
+\left(\frac {\pi}{\sin p \pi} \left(2 ^ {\frac {p}{2}} \cos \frac {p \pi}{4} - 1\right)\right)\quad (p=0,1\text{ 时取连续极限})
 $$
 
 (提示：考虑 $\frac{z^{1-p}(1-z)^{p}}{1+z^{2}}$ 沿图5.10所示的曲线上的积分.)
@@ -8524,7 +8524,7 @@ $$
 图5.11
 
 
-(22) $\int_0^1\frac{1}{x + 1}\log \left(\frac{1 - x}{x}\right)\mathrm{d}x;$ （ $\frac{1}{2}\log^2 2$ 
+(22) $\int_0^1\frac{1}{x + 1}\log \left(\frac{1 - x}{x}\right)\mathrm{d}x;$ （$\frac12\log^2 2$） 
 
 (23) $\int_{0}^{\infty}\log \left(\frac{\mathrm{e}^{x} + 1}{\mathrm{e}^{x} - 1}\right)\mathrm{d}x;$ （ $\frac{\pi^2}{4}$ ） 
 
@@ -8571,7 +8571,7 @@ $$
 
 (29) $\int_{0}^{\frac{\pi}{2}}\log \sin \theta \mathrm{d}\theta ;$ 
 
-(提示：先求出广义积分 $\int_{0}^{\frac{\pi}{2}}\log|e^{i\theta}-1|d\theta.$ )
+(提示：先求出广义积分 $\int_{0}^{\frac{\pi}{2}}\log|e^{i\theta}-1|d\theta.$ ) （也可用 $\sin(2t)=2\sin t\cos t$ 和换元直接求值；所给提示并非必要。）
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/1fe2df7e-ce5d-4e2c-b0ed-926a3b82594f/a7f0bfd7101b8c06951523a5d16a92d1616dbb99b90fa87f5df3d1425a0d8bd7.jpg)
 
@@ -8601,7 +8601,7 @@ $$
 \int_ {0} ^ {\infty} \frac {f (x)}{(\log x) ^ {2} + \pi^ {2}} \mathrm{d} x = \sum_ {k = 1} ^ {n} \operatorname{Res} \left(\frac {f (z)}{\log z - \pi \mathrm{i}}, a _ {k}\right),
 $$
 
-其中， $a_{1}=-1,a_{2},a_{3},\cdots,a_{n}$ 是 $f(z)$ 在C中的全部彼此不同的极点， $\mathrm{Log}z=\log|z|+\mathrm{iArg}z,0<\mathrm{Arg}z<2\pi,z\in C\setminus[0,\infty)$ .
+其中求和点集为 $\{-1\}\cup\{f\text{ 的全部有限极点}\}$（去重；若 $-1$ 原本也是极点，只计一次），$\mathrm{Log}z=\log|z|+i\operatorname{Arg}z,\ 0<\operatorname{Arg}z<2\pi$。公式分母中的 $\log z$ 均指此分支。
 
 ## 5.6 一般域上的 Mittag-Leffler 定理、Weierstrass 因子分解定理和插值定理
 
