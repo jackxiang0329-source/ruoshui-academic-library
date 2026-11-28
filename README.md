@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-十九本教材的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+二十三本教材与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -24,5 +24,9 @@
 | 张元林《工程数学·积分变换（第五版）》 | [`18-zhang-yuanlin/`](18-zhang-yuanlin/) |
 | 熊辉《工科积分变换及其应用》 | [`19-xiong-hui/`](19-xiong-hui/) |
 | 陈文鑫、鲍程红、郑子含《线性代数与积分变换》 | [`20-chen-bao-zheng/`](20-chen-bao-zheng/) |
+| 复变函数与积分变换习题教辅（暂名，书名页缺失） | [`21-complex-exercise-guide/`](21-complex-exercise-guide/) |
+| 盖云英等《复变函数与积分变换学习指导》 | [`22-gai-yunying/`](22-gai-yunying/) |
+| 金忆丹《复变函数与拉普拉斯变换习题指导》 | [`23-jin-yidan/`](23-jin-yidan/) |
+| 张祖锦《简明复分析习题解答》 | [`24-zhang-zujin/`](24-zhang-zujin/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
