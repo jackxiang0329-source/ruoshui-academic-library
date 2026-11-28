@@ -6138,6 +6138,365 @@ $\gamma_s$ 的各段及分点仍分别落在这些圆盘与公共开集中。
 逐行传递即得到固定端点同伦的终元相等。
 若所有半径为无穷，直接使用共同的整函数即可。
 
+
+% source.md 8320--8855：附录 I、II；原稿后附参考文献与索引。
+\appendix
+\chapter{可求长曲线上的积分}
+\section{长度与全变差}
+设 $\gamma:[a,b]\to\mathbb C$ 连续，记 $z(t)=\gamma(t)$。
+对分割 $P:a=t_0<\cdots<t_N=b$，定义
+\[
+ |P|=\max_j(t_j-t_{j-1}),\quad
+ S(P)=\sum_{j=1}^N|z(t_j)-z(t_{j-1})|,\quad
+ L=\sup_P S(P).
+\]
+若 $L<\infty$，称曲线可求长。加细分割不会减小 $S(P)$，
+这是三角不等式的直接结果。记 $V(t)$ 为限制在 $[a,t]$
+上的全变差，则 $V(b)=L$，且
+$V(v)-V(u)=\operatorname{Var}_{[u,v]}z$。
+后一式通过在分割中插入 $u$、分别逼近两段上确界证明。
+$V$ 连续：例如在 $t$ 左边，任给 $\varepsilon>0$，
+取 $[a,t]$ 的一个折线和大于 $V(t)-\varepsilon$。
+将最后端点 $t$ 替换成 $s\uparrow t$，由 $z$ 连续知
+$\liminf_{s\uparrow t}V(s)\ge V(t)-\varepsilon$。
+右连续性对反向曲线应用同一论证，再利用变差可加性得到。
+故 $V$ 一致连续，可令分割足够细使每段弧长任意小。
+
+长度对保持次序的连续单调满射重参数化不变：
+原分割的像仍为分割（去掉重复点），反之每个原参数值可顺次取原像。
+反向参数化也保持长度；但重复走同一条曲线会增加长度，
+因此不能说长度仅由曲线的点集决定。
+
+\begin{theorem}[弧长公式]
+若 $z$ 在 $[a,b]$ 分段 $C^1$，则
+\[
+ L=\int_a^b|z'(t)|\,dt
+   =\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt .
+\]
+\end{theorem}
+\begin{proof}
+先证明 $C^1$ 情形。对任一分割，
+$|\Delta z_j|\le\int_{t_{j-1}}^{t_j}|z'|$，
+故 $L$ 不超过右端。
+反向利用 $z'$ 的一致连续性，设 $\omega(\delta)$ 为其连续模。
+取任意 $\tau_j\in[t_{j-1},t_j]$，则
+\[
+ \left|\Delta z_j-z'(\tau_j)\Delta t_j\right|
+       \le\omega(|P|)\Delta t_j .
+\]
+因此
+$\sum_j |z'(\tau_j)|\Delta t_j
+\le S(P)+(b-a)\omega(|P|)$。
+令网格趋零，由 Riemann 积分的定义得到反向不等式。
+分段情形按有限段的长度可加性处理。
+原稿仅称可微曲线，但证明使用导数一致连续；
+此处明确分段 $C^1$ 条件。
+更一般的绝对连续参数曲线也有同一弧长公式，
+但单纯处处可微并不能直接使用上述 Riemann 积分论证。
+\end{proof}
+
+\section{Riemann--Stieltjes 曲线积分}
+对曲线像上连续的 $f$，令 $g(t)=f(z(t))$，取带标记分割
+\[
+ S_f(P,\tau)=\sum_j g(\tau_j)\bigl(z(t_j)-z(t_{j-1})\bigr).
+\]
+若 $|P|\to0$ 时对所有取样点有同一极限，定义
+$\int_\gamma f(z)\,dz=\int_a^b g\,dz$。
+设 $\omega_g(\delta)$ 为 $g$ 的连续模。
+对任一加细 $P'$，以子区间各自的标记点求和，
+由增量的望远镜相消，
+$|S_f(P,\tau)-S_f(P',\tau')|\le L\omega_g(|P|)$。
+两个分割取公共加细，从而
+\[
+ |S_f(P,\tau)-S_f(Q,\sigma)|
+ \le L\{\omega_g(|P|)+\omega_g(|Q|)\}.
+\]
+故所有带标记的和满足 Cauchy 准则，积分存在，
+并且与取样方式无关。常函数的积分为
+$c(z(b)-z(a))$。
+将积分变量 $z$ 换为 $\bar z$ 同理可定义，
+因为二者全变差相同。连续一形式
+$\eta=\phi\,dz+\psi\,d\bar z$ 的积分按两项线性定义。
+
+\paragraph{弧长测度与原定义的修正。}
+对连续非负函数 $g$，应定义
+\[
+ \int_\gamma g\,|dz|:=\int_a^b g(z(t))\,dV(t).
+\]
+$V$ 单调连续，故此 Stieltjes 积分存在。
+也等于网格趋零时
+$\sum_jg(z(\tau_j))|\Delta z_j|$ 的极限。
+证明：对任给 $\epsilon>0$ 选分割 $P_0$，
+使 $S(P_0)>L-\epsilon$。任一细分割 $P$ 加入
+$P_0$ 的有限个节点，折线长度增加量至多
+$2(\#P_0)\omega_z(|P|)$。
+因此 $0\le L-S(P)\le\epsilon+2(\#P_0)\omega_z(|P|)$，
+从而 $S(P)\to L$。而
+\[
+ \left|\sum_j g(z(\tau_j))\Delta V_j
+        -\sum_j g(z(\tau_j))|\Delta z_j|\right|
+ \le \max_\gamma g\,(L-S(P))\to0 .
+\]
+原识别稿把任意分割与任意取样点的加权弦长和直接取上确界，
+该定义一般不正确。例如 $\gamma(t)=t$（$0\le t\le1$），
+$g(t)=t$，真实弧长积分为 $1/2$，
+而单段分割取右端标记得到和为 $1$，
+故其上确界不是弧长积分。
+
+\paragraph{参数公式。}
+若 $z$ 分段 $C^1$，则由
+$\Delta z_j=\int_{t_{j-1}}^{t_j}z'(s)\,ds$，
+可估计
+\[
+ \left|S_f(P,\tau)-\int_a^b f(z(t))z'(t)\,dt\right|
+ \le L\omega_g(|P|)\to0 .
+\]
+故 $\int_\gamma f\,dz=\int_a^b f(z(t))z'(t)\,dt$。
+相应 $\int_\gamma |f|\,|dz|
+=\int_a^b|f(z(t))||z'(t)|\,dt$。
+分段情形可先在分割中加入有限个分段点。
+如果曲线仅可求长，参数积分不能未经条件检查就换成
+含 $z'$ 的普通积分，例如 Cantor 函数的连续单调参数化
+并非绝对连续。
+
+\section{积分性质、折线逼近与 Leibniz 公式}
+由带标记和直接得到线性、反向变号及拼接可加性。
+弧长积分反向不变；复积分则随方向改变符号。
+对连续 $f$，取极限得到
+\[
+ \left|\int_\gamma f\,dz\right|
+ \le\int_\gamma |f|\,|dz|\le L\max_\gamma |f|.
+\]
+单调连续满射重参数化下同一结论成立：
+把新参数分割及标记映回旧参数，重复区间的增量为零，
+且映射的一致连续性保证旧网格趋零。
+
+\begin{theorem}[折线逼近]
+设 $\gamma$ 是区域 $\Omega$ 中可求长曲线，$f$ 在 $\Omega$ 连续。
+存在端点相同的内接折线 $\gamma_n\subset\Omega$，
+使 $\int_{\gamma_n}f\,dz\to\int_\gamma f\,dz$。
+\end{theorem}
+\begin{proof}
+曲线像为紧集，可取 $\delta>0$ 使其闭 $\delta$ 邻域紧含
+于 $\Omega$。在该邻域 $f$ 一致连续。
+利用 $V$ 的连续性，将曲线分成弧长小于 $\delta/2$ 的有限段，
+再以弦代替每段，弦及曲线均位于相应端点的 $\delta/2$ 邻域。
+若每段长度还小于 $\epsilon$，
+由减去该段终点的常值 $f(z_j)$ 得
+\[
+ \left|\int_\gamma f\,dz-\int_{\gamma_n}f\,dz\right|
+ \le 2L\omega_f(\epsilon)\to0 .
+\]
+这里 $\omega_f$ 为所选紧邻域上的连续模。
+弦长不超过对应弧长，故折线总长不超过 $L$。
+\end{proof}
+
+\begin{theorem}[全微分积分公式]
+若 $H\in C^1(\Omega)$ 且
+$dH=\phi\,dz+\psi\,d\bar z$，则任一上述曲线上
+\[
+ \int_\gamma(\phi\,dz+\psi\,d\bar z)
+      =H(z(b))-H(z(a)).
+\]
+\end{theorem}
+\begin{proof}
+对充分细分割，弦均在 $\Omega$ 的固定紧邻域内，
+由实微分中值积分公式，
+$H(z_j)-H(z_{j-1})=\phi(z_j)\Delta z_j+
+\psi(z_j)\overline{\Delta z_j}+r_j$，
+且 $|r_j|\le\omega_{DH}(|\Delta z_j|)|\Delta z_j|$，
+其中连续模统一于所有小弦。
+所以 $\sum_j|r_j|\le L\omega_{DH}(\omega_z(|P|))\to0$。
+求和后端点值相消，再取极限得到结论。
+连续一形式为全微分时，其原函数确为 $C^1$，
+从而上述余项一致性有保证。
+\end{proof}
+
+\paragraph{极限、级数与二重积分。}
+由积分估计直接有
+\[
+ \left|\int_\gamma(f_n-f)\,dz\right|\le L\|f_n-f\|_\infty.
+\]
+因此一致收敛可交换积分与极限，逐项积分由部分和情形得到。
+若 $F(w,z)$ 在两条可求长曲线的像的乘积上连续，
+则两重参数带标记和
+\[
+ \sum_{i,j}F(w(\sigma_i),z(\tau_j))\Delta w_i\,\Delta z_j
+\]
+在两个网格分别趋零时一致趋于同一极限。
+理由是加细其中一个分割产生的误差不超过
+$L_\lambda L_\gamma$ 乘相应参数的连续模，
+故可交换两次取极限。这证明
+\[
+ \int_\lambda\int_\gamma F(w,z)\,dz\,dw
+ =\int_\gamma\int_\lambda F(w,z)\,dw\,dz .
+\]
+应保留紧乘积上的连续性或足够的可积控制条件，
+不能对任意条件收敛积分直接交换次序。
+
+\chapter{利用留数计算定积分}
+\section{三角有理积分与实轴反常积分}
+若 $Q$ 为有理函数且周期被积式连续，
+以 $z=e^{\ii\theta}$ 作代换，得到
+\[
+ \int_0^{2\pi}Q(\sin\theta,\cos\theta)\,d\theta
+ =\oint_{|z|=1}\!
+ Q\left(\frac{z-z^{-1}}{2\ii},
+        \frac{z+z^{-1}}2\right)\frac{dz}{\ii z}.
+\]
+先约去可去因子，再检查单位圆无极点，
+然后求内部全部留数。若有圆周极点，须单独讨论主值；
+不能直接使用普通留数定理。
+
+设 $f$ 在闭上半平面的邻域除有限个内部孤立奇点外全纯，
+实轴连续。取正向上半圆围道，
+\[
+ \int_{-R}^R f(x)\,dx+\int_{\Gamma_R}f(z)\,dz
+ =2\pi\ii\sum_{\operatorname{Im}a>0}\operatorname{Res}(f,a).
+\]
+若大弧积分趋零，得到的是对称截断的极限。
+若另已证明两端普通反常积分各自收敛，才可将其写为
+普通全轴积分。两者不可混淆。
+例如 $f(x)=x/(1+x^2)$ 的对称主值为零而普通积分不存在；
+这说明仅凭对称截断存在不能推出普通收敛。
+充分的绝对收敛条件为 $f(z)=O(|z|^{-1-\delta})$
+（$\delta>0$）在闭上半平面无穷远一致成立，
+此时弧积分为 $O(R^{-\delta})$。
+
+\section{实轴简单极点及 Cauchy 主值}
+在有限实点 $b$ 的主值定义为
+\[
+ \operatorname{PV}\int_{b-t}^{b+t}f(x)\,dx
+ =\lim_{\epsilon\downarrow0}
+ \left(\int_{b-t}^{b-\epsilon}f(x)\,dx
+       +\int_{b+\epsilon}^{b+t}f(x)\,dx\right).
+\]
+若 $f(x)=A/(x-b)+h(x)$，$h$ 连续，
+奇异项对称抵消，因此该局部主值存在。
+有限多个实极点分别取对称删除，随后讨论两端或对称无穷远极限。
+在每个实极点上方挖小半圆，沿实轴左到右时小弧顺时针，
+参数角由 $\pi$ 变到零，故
+$\int_{\gamma_\epsilon}f(z)\,dz\to-\pi\ii A$。
+其中常数项及解析余项贡献为 $O(\epsilon)$。
+若上半平面内部仅有限个孤立奇点，大弧积分趋零，
+则
+\[
+ \operatorname{PV}\int_{\mathbb R}f(x)\,dx
+ =2\pi\ii\sum_{\operatorname{Im}a>0}\operatorname{Res}(f,a)
+ +\pi\ii\sum_{b\in\mathbb R}\operatorname{Res}(f,b).
+\]
+若改从极点下方绕行，小弧积分变为 $+\pi\ii A$，
+同时该实极点被围入内部并贡献 $2\pi\ii A$，
+两种算法的最终主值一致。
+原稿小弧参数导数漏掉半径 $\epsilon$，且主值定义的
+被积函数位置错乱；此处恢复正确参数积分。
+高阶极点一般须采用有限部积分等其他概念，
+不能无条件套用半留数公式。
+
+\section{多值函数与钥匙孔围道}
+设 $Q$ 为在 $[0,\infty)$ 无极点的有理函数，
+且分母次数至少比分子高一阶。对 $0<\alpha<1$，
+取割线 $\mathbb C\setminus[0,\infty)$ 上
+$L(z)=\log|z|+\ii\arg z,\ 0<\arg z<2\pi$。
+在正向钥匙孔围道上，上岸从 $\epsilon$ 到 $R$，
+下岸反向。函数 $Q(z)e^{-\alpha L(z)}$ 在两岸相差
+$e^{-2\pi\ii\alpha}$，所以
+\[
+ (1-e^{-2\pi\ii\alpha})\int_0^\infty Q(x)x^{-\alpha}\,dx
+ =2\pi\ii\sum_a\operatorname{Res}
+                 (Q(z)e^{-\alpha L(z)},a).
+\]
+求和遍历所有有限极点，均不在割线上。
+小弧积分为 $O(\epsilon^{1-\alpha})$，
+大弧为 $O(R^{-\alpha})$，分别趋零。
+原稿的大弧参数中指数及半径识别有误；
+正确微分为 $dz=\ii Re^{\ii\theta}d\theta$。
+可先取辐角 $\delta$、$2\pi-\delta$ 的径向边，
+对固定 $R,\epsilon$ 令 $\delta\downarrow0$，
+再取大小圆极限，以保证围道始终处于分支定义域内。
+
+\paragraph{对数权积分。}
+若 $Q(z)=O(z^{-2})$ 且在 $[0,\infty)$ 无极点，
+考虑 $Q(z)L(z)^2$。大弧积分为
+$O((\log R+2\pi)^2/R)$，小弧为
+$O(\epsilon(|\log\epsilon|+2\pi)^2)$。
+记 $J=\int_0^\infty Q(x)\,dx$，
+$I=\int_0^\infty Q(x)\log x\,dx$，两者绝对收敛。
+由上下岸差
+$L_+^2-L_-^2=4\pi^2-4\pi\ii\log x$，
+得到
+\[
+ 2\pi\ii S=4\pi^2J-4\pi\ii I,\qquad
+ S=\sum_a\operatorname{Res}(QL^2,a).
+\]
+即 $I=\pi J/\ii-S/2$。
+若 $Q$ 在正实轴上实值，则 $J,I$ 均为实数，
+所以 $I=-\operatorname{Re}S/2$。
+原书的取实部公式必须补充这一实值条件；
+对于复系数有理函数不能直接舍掉虚部。
+此外由 $QL$ 的两岸差 $-2\pi\ii$ 可得
+$J=-\sum_a\operatorname{Res}(QL,a)$，因此一般复值情形
+也可用这两个留数和计算 $I$。
+
+\paragraph{例 II.1。}
+对 $a>b>0$，在 $-a,-b$ 的留数分别为
+\[
+ \frac{(\log a+\ii\pi)^2}{b-a},\qquad
+ \frac{(\log b+\ii\pi)^2}{a-b}.
+\]
+故
+\[
+ \boxed{\int_0^\infty\frac{\log x}{(x+a)(x+b)}\,dx
+       =\frac{\log^2a-\log^2b}{2(a-b)}}.
+\]
+当 $a\to b$ 时，由局部一致可积上界及 L'Hospital 法则，
+连续推广为
+$\int_0^\infty\log x/(x+b)^2\,dx=(\log b)/b$。
+也可令 $x=bt$，再以 $t\mapsto1/t$ 验证
+$\int_0^\infty\log t/(1+t)^2\,dt=0$。
+这提供独立的尺度和符号检验。
+
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+以下保留原识别稿的文献书目信息；版次及出版年份尚未逐条核对原书。
+\begin{enumerate}
+\item 范莉莉、何成奇：《复变函数论》，上海科学技术出版社，1987。
+\item 任福尧：《应用复分析》，复旦大学出版社，1993。
+\item 龚晟：《简明复分析》，北京大学出版社，1996。
+\item L. V. Ahlfors, \emph{Complex Analysis}, McGraw-Hill, 1979.
+\item A. F. Beardon, \emph{Complex Analysis}, Wiley-Interscience, 1979.
+\item J. B. Conway, \emph{Functions of One Complex Variable}, Springer-Verlag, 1973.
+\item M. A. Evgrafov, \emph{Analytic Functions}, Dover Publications, 1978.
+\item K. Kodaira, \emph{Introduction to Complex Analysis}, Cambridge University Press, 1984.
+\item G. A. Jones and D. Singerman, \emph{Complex Functions: An Algebraic and Geometric Viewpoint}, Cambridge University Press, 1987.
+\item S. Lang, \emph{Complex Analysis}, Addison-Wesley, 1977.
+\item J. Noguchi, \emph{Introduction to Complex Analysis}, AMS, 1998.
+\end{enumerate}
+\chapter*{主题索引（按本稿章次）}
+\addcontentsline{toc}{chapter}{主题索引（按本稿章次）}
+原书页码随正文重构已失效，暂按主题关联当前章节，
+不把原识别稿页码冒充本稿实际页码。
+\begin{description}
+\item[第1章] 复数、共轭、辐角、球极投影、紧集、连续性、
+等度连续、Arzelà--Ascoli 定理、Jordan 曲线、连通性。
+\item[第2章] Wirtinger 导数、Cauchy--Riemann 方程、反函数定理、
+共形映射、Möbius 变换、交比、幂级数、收敛半径、初等函数。
+\item[第3章] 复积分、一形式、Leibniz 公式、Green 公式、
+Cauchy--Pompeiu 公式、绕数、同伦、单值分支。
+\item[第4章] Cauchy 定理与公式、Morera 定理、Liouville 定理、
+辐角原理、Rouché 定理、Laurent 级数、孤立奇点、留数、
+Mittag-Leffler 定理、无穷乘积。
+\item[第5章] 调和函数、Poisson 核、Dirichlet 问题、
+Harnack 不等式、次调和函数、Perron 方法、Green 函数。
+\item[第6章] Schwarz 引理、Montel 凝聚原理、Hurwitz 定理、
+Riemann 映射、映射半径、边界对应、反射原理、
+Schwarz--Christoffel 公式、Hilbert 空间、Bergman 核与度量。
+\item[第7章] 函数芽、解析延拓、区域链、完全解析函数、
+Riemann 面、支点、自然边界、单值性定理、终元。
+\item[附录] 可求长曲线、Riemann--Stieltjes 积分、全变差、
+主值积分、钥匙孔围道、含对数积分。
+\end{description}
+
 \chapter*{已定位的后续勘误}
 % source.md 2078
 中心为 $c$ 的幂级数 $f(z)=\sum_{n=0}^\infty a_n(z-c)^n$，
