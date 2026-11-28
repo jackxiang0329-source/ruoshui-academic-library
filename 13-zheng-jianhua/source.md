@@ -141,7 +141,7 @@ http://www.tup.tsinghua.edu.cn
 
 (1) $\varnothing, X \in \mathbb{F}$ ; 
 
-(2) 对 $\forall A, B \in F$ ，则 $A \cap B \in F$ ；
+(2) 对任意 $A,B\in\mathbb F$，有 $A\cap B\in\mathbb F$；
 
 （3）对任意多个 $\mathbb{F}$ 中的元素之并，仍属于 $\mathbb{F}$ ，即设 $J$ 为指标集，对 $\forall j \in J, G_j \in \mathbb{F}$ ，有 $\bigcup \{G_j; j \in J\} \in \mathbb{F}$ ；
 
@@ -163,7 +163,7 @@ $$
 Y \cap \mathbb {F} := \{A \cap Y; A \in \mathbb {F} \};
 $$
 
-(3) 设 F 为 X 的所有子集构成的族, 则 F 为 X 的另一个平凡拓扑. 对这个拓扑, X 的任一子集都是开集;
+(3) 设 $\mathbb F$ 为 $X$ 的所有子集构成的族，则 $\mathbb F$ 为 $X$ 的离散拓扑。对这个拓扑，$X$ 的任一子集都是开集；
 
 (4) 实轴由开区间所生成的开集系统下成为拓扑空间. 我们将从度量空间中进一步了解这一点.
 
@@ -209,7 +209,7 @@ $$
 \overline {{A}} \subset \overline {{A \cup B}}, \overline {{B}} \subset \overline {{A \cup B}},
 $$
 
-故 $\overline{A} \cup \overline{B} \subset A \cup B$ ，定理得证.
+故 $\overline{A}\cup\overline{B}\subseteq\overline{A\cup B}$，定理得证。
 
 拓扑空间 $(X, \mathbb{F})$ 中的点 $x$ 与 $(X, \mathbb{F})$ 的子集之间的关系共有三种，由如下定义来描述.
 
