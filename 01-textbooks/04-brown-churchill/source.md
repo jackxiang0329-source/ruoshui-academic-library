@@ -4252,9 +4252,9 @@ $$
 
 (b)如果 $e^z$ 是纯虚数， $z$ 有什么限制？
 
-11. 描述当(a)， $x \to -\infty$ ; (b) $y \to \infty$ 时 $e^{z} = e^{x}e^{iy}$ 的变化情况.
+11. 描述 (a) $x\to-\infty$ 时 $e^z\to0$（不论 $y$ 如何变化）；(b) 固定 $x$、$y\to+\infty$ 时沿半径 $e^x$ 的圆周逆时针周期转动，无极限。
 
-12. 用 $x$ 和 $y$ 把 $\operatorname{Re}(e^{\frac{1}{x}})$ 表示出来。为什么这个函数在不包含原点的任何定义域内都是调和的？
+12. 原识别 $\operatorname{Re}(e^{1/x})$ 一般不调和，且在整条虚轴无定义；题意支持 $\operatorname{Re}(e^{1/z})$（原页待核），其表达式为 $e^{x/(x^2+y^2)}\cos[y/(x^2+y^2)]$，在 $z\ne0$ 调和。
 
 13. 令函数 $f(z) = u(x, y) + iv(x, y)$ 在某个定义域 $D$ 内解析，说明为什么函数 $U(x, y) = e^{u(x, y)}\cos v(x, y)$ ， $V(x, y) = e^{u(x, y)}\sin v(x, y)$ 在 $D$ 上是调和的？为什么 $V(x, y)$ 是 $U(x, y)$ 的共轭调和函数？
 
@@ -4297,13 +4297,13 @@ $$
 因此，如果我们写成
 
 $$
-\log z = \ln r + i (\Theta + 2 n \pi) \quad (n = 0, \pm 1, \pm 2, \dots),\tag{2}
+\log z=\{\ln r+i(\Theta+2n\pi):n\in\mathbb Z\},\quad z\ne0,\ \Theta=\operatorname{Arg}z.\tag{2}
 $$
 
 就得到关系式
 
 $$
-e ^ {\log z} = z \quad (z \neq 0),\tag{3}
+e^L=z\quad(z\ne0,\ L\in\log z).\tag{3}
 $$
 
 这就使得我们把表达式(2)作为非零复变量 $z = re^{i\theta}$ 的(多值的)对数函数的定义.
@@ -4337,10 +4337,10 @@ $$
 91 
 
 $$
-\log (e ^ {z}) = z + 2 n \pi i \quad (n = 0, \pm 1, \pm 2, \dots).\tag{4}
+\log(e^z)=\{z+2n\pi i:n\in\mathbb Z\}.\tag{4}
 $$
 
-方程式(2)中当 $n = 0$ 时，我们得到 $\log z$ 的主值用 $\operatorname{Log} z$ 来表示。因此
+取 $n=0$ 定义逐点主值 $\operatorname{Log}z$（$-\pi<\operatorname{Arg}z\le\pi$）。在负实轴上有值但不连续；解析主支须排除非正实轴。
 
 $$
 \mathrm{Log} z = \ln r + i \Theta .\tag{5}
@@ -4387,7 +4387,7 @@ $$
 如果我们令 $\alpha$ 表示任意实数，并且限制表达式(1)中 $\theta$ 的值，使得 $\alpha < \theta < \alpha + 2\pi$ ，那么，具有分量
 
 $$
-\log z = \ln r + i \theta \quad (r > 0, \alpha <   \theta <   \alpha + 2 \pi)\tag{2}
+L_\alpha(z)=\ln r+i\theta\quad(r>0,\ \alpha<\theta<\alpha+2\pi),\tag{2}
 $$
 
 的函数
@@ -4420,7 +4420,7 @@ $$
 即
 
 $$
-\frac {\mathrm{d}}{\mathrm{d} z} \log z = \frac {1}{z} \quad (| z | > 0, \alpha <   \arg z <   \alpha + 2 \pi).\tag{4}
+L_\alpha'(z)=1/z\quad(z\in D_\alpha=\{re^{i\theta}:r>0,\ \alpha<\theta<\alpha+2\pi\}).\tag{4}
 $$
 
 特别地，
@@ -4437,7 +4437,7 @@ $$
 
 叫做主值支.
 
-为了定义多值函数 $f$ 的一个分支 $F$ ，我们引进支割线。支割线是直线或曲线的一部分。 $F$ 的支割线上的点是 $F$ 的奇点（第23节）， $f$ 的所有支割线的公共点称为支点。原点和射线 $\theta = \alpha$ [93]是对数函数的分支(2)的支割线．原点和射线 $\Theta = \pi$ 是主值支(6)的支割线．原点很明显是多值对数函数的一个支点.
+割线是为选取单值解析支而排除的曲线。对数在0有分支点：绕0一周的连续辐角改变 $2\pi$。射线割线上其他非零点仍有局部解析对数，不是多值对数自身的分支点；也不是所选支的孤立奇点。
 
 ## 练习
 
@@ -4453,7 +4453,7 @@ $$
 
 3. 证明
 
-(a) $\operatorname{Log}(1 + i)^2 = 2\operatorname{Log}(1 + i)$ ; (b) $\operatorname{Log}(-1 + i)^2 \neq 2\operatorname{Log}(-1 + i)$ . 
+(a) $\operatorname{Log}((1+i)^2)=2\operatorname{Log}(1+i)$；(b) $\operatorname{Log}((-1+i)^2)\ne2\operatorname{Log}(-1+i)$。注意括号表示先平方再取主对数。
 
 4. 证明
 
@@ -4485,7 +4485,7 @@ $$
 \frac {\operatorname{Log} (z + 4)}{z ^ {2} + i}
 $$
 
-94 在除了点 $\pm (1 - i) / \sqrt{2}$ 及实轴上除了 $x \leqslant -4$ 的部分外处处解析.
+除非正实轴平移所得射线 $y=0,x\le-4$ 及点 $\pm(1-i)/\sqrt2$ 外处处解析；后两点为简单极点。
 
 10. 用两种方法证明函数 $\ln (x^2 + y^2)$ 在不包含原点的任意区域内调和.
 
@@ -4504,7 +4504,7 @@ $$
 如果 $z_{1}$ 和 $z_{2}$ 是两个任意的非零复数，很容易就能证出来
 
 $$
-\log (z _ {1} z _ {2}) = \log z _ {1} + \log z _ {2}.\tag{1}
+\log(z_1z_2)=\log z_1+\log z_2\quad(z_1z_2\ne0;\ \text{值集的和}).\tag{1}
 $$
 
 上式包含一个多值函数，可以和第7节中的式子
@@ -4544,7 +4544,7 @@ $$
 证明表达式
 
 $$
-\log \left(\frac {z _ {1}}{z _ {2}}\right) = \log z _ {1} - \log z _ {2},\tag{4}
+\log(z_1/z_2)=\log z_1-\log z_2\quad(z_1z_2\ne0;\ \text{值集的差}).\tag{4}
 $$
 
 这里用跟式(1)同样的方法解释，留作练习.
@@ -4552,7 +4552,7 @@ $$
 我们在这儿介绍 $\log z$ 的其他两个性质，它在第32节将特别有用。如果 $z$ 是一非零复数，则对 $\log z$ 的任意值，有
 
 $$
-z ^ {n} = e ^ {n \log z} \quad (n = 0, \pm 1, \pm 2, \dots).\tag{5}
+z^n=\exp(nL)\quad(z\ne0,\ L\in\log z,\ n\in\mathbb Z).\tag{5}
 $$
 
 当 $n = 1$ 时，上式就化为第29节中的关系式(3). 当把 $z$ 写成 $z = re^{i\theta}$ 时，方程(5)两边变为
@@ -4560,7 +4560,7 @@ $$
 $r^n e^{in\theta}$ ，因此很容易就能得到证明．当 $z \neq 0$ 时，
 
 $$
-z ^ {1 / n} = \exp \left(\frac {1}{n} \log z\right) (n = 1, 2, \dots)\tag{6}
+z^{1/n}=\{\exp(L/n):L\in\log z\}\quad(z\ne0,\ n=1,2,\ldots).\tag{6}
 $$
 
 也成立．即，上式右边有 $n$ 个不同的值，它们是 $z$ 的 $n$ 次方根．为了证明这个结论，我们把 $z$ 写成 $z = r\exp (i\Theta)$ ，这里 $\Theta$ 是 $\arg z$ 的主值，那么，根据第29节 $\log z$ 的定义(2)，
@@ -4624,10 +4624,10 @@ $$
 当 $z \neq 0$ ，指数 $c$ 为任意复数时，函数 $z^c$ 通过如下方程定义
 
 $$
-z ^ {c} = e ^ {\mathrm{clog} z},\tag{1}
+z^c=\{\exp(cL):L\in\log z\}\quad(z\ne0,\ c\in\mathbb C).\tag{1}
 $$
 
-这里 $\log z$ 表示多值对数函数。方程(1)给出的 $z^c$ 的定义有意义，当 $c = n$ ， $(n = 0, \pm 1, \pm 2, \dots)$ 与 $c = 1 / n (n = 0, \pm 1, \pm 2, \dots)$ 时，与原来的定义是一致的（参看第31节）。实际上， $c$ 的这些特殊值的指数函数也就暗示了定义(1)。
+这里 $\log z$ 为全部对数值。对整数 $c=n$（含0），得到普通整数幂；对 $c=1/n$，$n$ 必须为非零整数，得到相应根集（负 $n$ 取倒数）。
 
 例1 我们通过下面的例子说明，一般地， $z$ 的幂是多值的。由于
 
@@ -4676,7 +4676,7 @@ $$
 或者
 
 $$
-\frac {\mathrm{d}}{\mathrm{d} z} z ^ {c} = c z ^ {c - 1} \quad (| z | > 0, \alpha <   \arg z <   \alpha + 2 \pi).\tag{4}
+\frac{\mathrm d}{\mathrm dz}e^{cL_\alpha(z)}=c e^{(c-1)L_\alpha(z)}\quad(z\in D_\alpha).\tag{4}
 $$
 
 当定义(1)中的 $\log z$ 被 $\operatorname{Log} z$ 代替后，我们得到 $z^c$ 的主值：
@@ -4685,7 +4685,7 @@ $$
 \mathrm{P.V.} z ^ {c} = e ^ {c \operatorname{Log} z}.\tag{5}
 $$
 
-98 方程(5)可以用来定义函数 $z^c$ 在域 $|z| > 0, -\pi < \mathrm{Arg}z < \pi$ 上的主值支.
+主值支定义在 $r>0,-\pi<\Theta<\pi$；逐点主值还可在负实轴计算，但一般不连续。整数指数可单值延拓。
 
 例2 $(-i)^{i}$ 的主值是
 
@@ -4719,7 +4719,7 @@ $$
 c ^ {z} = e ^ {z \log c}.\tag{8}
 $$
 
-注意虽然根据定义(8)， $e^{z}$ 一般情况下是多值的。但我们一般是让对数取主值来解释 $e^{z}$ 的，loge 的主值是唯一确定的。
+一般幂定义下，以 $e$ 为底可得到多值集；通常指数函数 $e^z$ 专指固定 $\log e=1$ 得到的整函数。
 
 当 $\log c$ 的值确定后， $c^z$ 是 $z$ 的整函数。实际上，
 
@@ -4730,7 +4730,7 @@ $$
 这就证明了
 
 $$
-\frac {\mathrm{d}}{\mathrm{d} z} c ^ {z} = c ^ {z} \log c.\tag{9}
+\frac{\mathrm d}{\mathrm dz}e^{z\ell}=\ell e^{z\ell}\quad(c\ne0,\ \ell\in\log c\text{ 固定}).\tag{9}
 $$
 
 练习
@@ -4757,7 +4757,7 @@ $$
 
 (a)首先找出 $-1 + \sqrt{3} i$ 的平方根，然后再利用 $(-1 + \sqrt{3} i)^{3 / 2} = [(-1 + \sqrt{3} i)^{1 / 2}]^3$ 
 
-(b)先算出 $-1 + \sqrt{3} i$ ，然后再利用 $(-1 + \sqrt{3} i)^{3 / 2} = [(-1 + \sqrt{3} i)^3 ]^{1 / 2}$ 
+(b) 先算出 $(-1+\sqrt3 i)^3=8$，再取全部平方根；这里的等式是全值集等式，不保证复合主值相同。
 
 5. 证明第8节所定义的任意一个非零复数 $z_0$ 的主 $n$ 次方根与第32节中 $z_0^{1 / n}$ 的主值相同.
 
@@ -4773,7 +4773,7 @@ $$
 
 (c) $z^{c}z^{d}=z^{c+d};$ (d) $z^{c}/z^{d}=z^{c-d}.$ 
 
-9. 假设 $f'(z)$ 存在，推导 $c^{f(z)}$ 的导数公式.
+9. 假设 $f'(z)$ 存在，固定 $c\ne0$ 与 $\ell\in\log c$，证明 $(e^{\ell f(z)})'=\ell f'(z)e^{\ell f(z)}$。
 
 ## 33 三角函数
 
@@ -4798,7 +4798,7 @@ $$
 因此很自然地，定义一个复变量 $z$ 的正弦函数和余弦函数如下：
 
 $$
-\sin z = \frac {e ^ {i x} - e ^ {- i x}}{2 i}, \quad \cos z = \frac {e ^ {i x} + e ^ {- i x}}{2}.\tag{1}
+\sin z=\frac{e^{iz}-e^{-iz}}{2i},\qquad \cos z=\frac{e^{iz}+e^{-iz}}2.\tag{1}
 $$
 
 由于这些函数是整函数 $e^{iz}$ 和 $e^{-iz}$ 的线性组合，因此它们都是整函数。我们已经知道指数函数 $e^{iz}$ 和 $e^{-iz}$ 的导数，再结合方程(1)，我们得到
@@ -5051,7 +5051,7 @@ $$
 
 (b)利用上面得到的等式，证明如果 $\cos z_{1} = \cos z_{2}$ ，则 $z_{1} + z_{2}$ 和 $z_{1} - z_{2}$ 至少有一个是 $2\pi$ 的整数倍.
 
-13. 利用第20节中的柯西-黎曼方程证明 $\sin z$ 和 $\cos z$ 在 $z$ 平面上处处不解析.
+13. 字面要求证明 $\sin z,\cos z$ 处处不解析，与定义矛盾（两者均为整函数）。若应为 $\overline{\sin z},\overline{\cos z}$，则由 CR 可证二者无解析点；待核原版共轭符号。
 
 14. 利用第27节的原理证明，对所有的 $z$ 
 
@@ -5071,7 +5071,7 @@ $$
 
 18. 找出方程 $\cos z = 2$ 的所有根.
 
-答案： $2n\pi + i\cosh^{-1}2$ 或 $2n\pi \pm i\ln(2 + \sqrt{3})$ $(n = 0, \pm 1, \pm 2, \cdots)$ .
+答案：$2n\pi\pm i\ln(2+\sqrt3)$（$n\in\mathbb Z$）；若使用实反双曲余弦的非负主值，须明确正负两支。
 
 ## 34 双曲函数
 
@@ -5118,7 +5118,7 @@ $$
 $$
 
 $$
-\cosh (z _ {1} + z _ {2}) = \cosh z _ {1} \cosh z _ {2} + \sinh z _ {1} \sinh z _ {2},\tag{105}
+\cosh(z_1+z_2)=\cosh z_1\cosh z_2+\sinh z_1\sinh z_2.\tag{8}
 $$
 
 (8) 
@@ -5225,7 +5225,7 @@ $$
 
 (a) $\overline{\sinh z} = \sinh \bar{z}$ ; (b) $\overline{\cosh z} = \cosh \bar{z}$ . 
 
-12. 利用上题得到的结果证明在 $\cosh \neq 0$ 的任意点，有 $\overline{\tanh z} = \tanh \bar{z}$ .
+12. 利用上题结果证明在 $\cosh z\ne0$ 的点有 $\overline{\tanh z}=\tanh\bar z$。
 
 13. 利用第26节的引理并且假设所给等式中的 $z$ 被 $x$ 代替后仍然成立，证明
 
@@ -5273,7 +5273,7 @@ $$
 e ^ {i w} = i z + (1 - z ^ {2}) ^ {1 / 2},\tag{1}
 $$
 
-这里 $(1 - z^2)^{1 / 2}$ 是 $z$ 的双值函数．方程(1)的两边取对数再结合 $w = \sin^{-1}z$ ，我们得到表达式
+根号取全部平方根（当 $z=\pm1$ 时合并为单一值0）；二次方程根的乘积为 $-1$，故对数参数始终非零。对每个根取全部对数，得到反正弦的全部值。
 
 $$
 \sin^ {- 1} z = - i \log [ i z + (1 - z ^ {2}) ^ {1 / 2} ].\tag{2}
@@ -5322,12 +5322,12 @@ $$
 $$
 
 $$
-\tan^ {- 1} z = \frac {i}{2} \log \frac {i + z}{i - z}.\tag{4}
+\tan^{-1}z=\frac{i}{2}\log\frac{i+z}{i-z}\quad(z\ne\pm i).\tag{4}
 $$
 
-函数 $\cos^{-1}z$ 和 $\tan^{-1}z$ 也都是多值的。当平方根和对数函数取特殊的分支的时候，因为这三个反函数都是解析函数的复合代数运算，所以它们也是单值解析的。
+反三角函数为多值逆关系；反正切在 $\pm i$ 无有限值。局部选择相容根号及对数的解析支可得单值函数，反正弦与反余弦须避开临界值 $\pm1$。
 
-由上也很容易得到这三个函数的导数。前两个函数的导数取决于所选的平方根的值：
+前两个导数公式中根号必须与所选反函数支相容：反正弦的根为 $\cos w$，反余弦的根为 $\sin w$，而非独立选取主根。
 
 $$
 \frac {\mathrm{d}}{\mathrm{d} z} \sin^ {- 1} z = \frac {1}{(1 - z ^ {2}) ^ {1 / 2}},\tag{5}
@@ -5343,7 +5343,7 @@ $$
 \frac {\mathrm{d}}{\mathrm{d} z} \tan^ {- 1} z = \frac {1}{1 + z ^ {2}},\tag{7}
 $$
 
-不依赖于这个函数取单值的方式.
+反正切的各局部解析支导数相同（支值相差整数倍 $\pi$）；公式不适用于 $z=\pm i$。
 
 双曲函数的反函数也可以用同样的方式来得到。结果是
 
@@ -5358,10 +5358,10 @@ $$
 109 
 
 $$
-\tanh ^ {- 1} z = \frac {1}{2} \log \frac {1 + z}{1 - z}.\tag{10}
+\tanh^{-1}z=\frac12\log\frac{1+z}{1-z}\quad(z\ne\pm1).\tag{10}
 $$
 
-最后，我们注意的是一般对反函数的另一个通用的表达式是 $\arcsin z$ ，等等.
+反函数符号 $\sin^{-1}z$ 等表示全部反函数值，不是倒数。局部解析支应避开临界值或遗漏值，根号与对数选择需相容。
 
 练习
 
