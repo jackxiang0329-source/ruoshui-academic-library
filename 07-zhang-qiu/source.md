@@ -131,7 +131,7 @@ $$
 例如设 $z = 1 + \mathrm{i}, w = -3 + 4\mathrm{i}$ . 那么
 
 $$
-z + w = - 2 + 5 \mathrm{i}, \quad z - w = 4 - 3 \mathrm{i}, \quad z w = - 7 + \mathrm{i}, \quad \frac {z}{w} = \frac {1}{2 5} - \frac {7}{2 5} \mathrm{i}.
+z + w = - 2 + 5 \mathrm{i}, \quad z - w = 4 - 3 \mathrm{i}, \quad z w = - 7 + \mathrm{i}, \quad \frac {z}{w} = \frac {1}{25} - \frac {7}{25} \mathrm{i}.
 $$
 
 给出复数 $z = x + \mathrm{i}y$ ，记 $\operatorname{Re} z = x, \operatorname{Im} z = y$ ，分别称为 $z$ 的实部和虚部. 记 $|z| = \sqrt{x^2 + y^2}$ ，称为 $z$ 的模.
@@ -2075,7 +2075,7 @@ $$
 \frac {1}{\limsup _ {n \to + \infty} | a _ {n} | ^ {\frac {1}{n}}} = \frac {1}{\limsup _ {n \to + \infty} | n a _ {n} | ^ {\frac {1}{n - 1}}},
 $$
 
-所以幂级数 $\sum na_{n}(z - c)^{n - 1}$ 在 $U(c,R)$ 内也收敛．按(2.16)可对 $f(z)$ 表示的幂级数逐项求导．直接验证Cauchy-Riemann条件(2.6)，得知幂级数 $f(z)$ 在它的收敛圆上是一个全纯函数．并且求导后的幂级数 $f^{\prime}(z) = \sum na_{n}z^{n - 1}$ 还是有收敛半径 $R$ ，继续进行同样的讨论，推出对于每个正整数 $m,f(z)$ 的 $m$ 阶导数 $f^{(m)}(z)(f^{(m)} = [f^{(m - 1)}]^{\prime})$ 存在，在 $U(c,R)$ 中全纯，且成立
+所以幂级数 $\sum na_{n}(z - c)^{n - 1}$ 在 $U(c,R)$ 内也收敛．按(2.16)可对 $f(z)$ 表示的幂级数逐项求导．直接验证Cauchy-Riemann条件(2.6)，得知幂级数 $f(z)$ 在它的收敛圆上是一个全纯函数．并且求导后的幂级数 $f^{\prime}(z) = \sum na_{n}(z-c)^{n - 1}$ 还是有收敛半径 $R$ ，继续进行同样的讨论，推出对于每个正整数 $m,f(z)$ 的 $m$ 阶导数 $f^{(m)}(z)(f^{(m)} = [f^{(m - 1)}]^{\prime})$ 存在，在 $U(c,R)$ 中全纯，且成立
 
 $$
 f ^ {(m)} (z) = \sum_ {n = m} ^ {+ \infty} n (n - 1) \dots (n - m + 1) a _ {n} (z - c) ^ {n - m}.
