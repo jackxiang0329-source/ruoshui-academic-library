@@ -2571,7 +2571,7 @@ $$
 T ^ {\prime} (z) = \frac {a d - b c}{(c z + d) ^ {2}} \neq 0,
 $$
 
-所以分式线性变换在 $z \neq -\frac{d}{c}$ 处是保角变换. 若 $c = 0$ , 则必 $d \neq 0$ , 这时 $T(z) = Az + B\left(A = \frac{a}{d}, B = \frac{b}{d}\right)$ , 称为整线性变换, 它是一个整函数.
+所以分式线性变换在有限非极点处是保角变换. 若 $c = 0$ , 则必 $d \neq 0$ , 这时 $T(z) = Az + B\left(A = \frac{a}{d}, B = \frac{b}{d}\right)$ , 称为整线性变换, 它是一个整函数.
 
 从方程 $w = T(z)$ 中把 $z$ 解出来，得
 
@@ -2579,7 +2579,7 @@ $$
 z = T ^ {- 1} (w) = \frac {- d w + b}{c w - a},
 $$
 
-称它为 $w = T(z)$ 的逆变换，它仍然是一个分式线性变换. 由此可知， $w = T(z)$ 在 $\pmb{C}$ 上是单叶的.当 $c\neq 0$ 时，我们规定 $T\left(-\frac{d}{c}\right) =$ $\infty ,T(\infty) = \frac{a}{c};$ 当 $c = 0$ 时，规定 $T(\infty) = \infty .$ 于是，分式线性变换 $w = T(z)$ 把 $C_{\infty}$ 单叶地映为 $C_{\infty}$ 
+称它为 $w = T(z)$ 的逆变换，它仍然是一个分式线性变换. 由此可知， $w = T(z)$ 在有限非极点集合上是单叶的.当 $c\neq 0$ 时，我们规定 $T\left(-\frac{d}{c}\right) =$ $\infty ,T(\infty) = \frac{a}{c};$ 当 $c = 0$ 时，规定 $T(\infty) = \infty .$ 于是，分式线性变换 $w = T(z)$ 把 $C_{\infty}$ 单叶地映为 $C_{\infty}$ 
 
 设 S 和 T 是两个分式线性变换, 那么它们的复合 $S \circ T$ 也是分式线性变换, 且对每一个 T, 有逆变换 $T^{-1}$ , 即 $T(T^{-1}(z)) = z$ . 所以, 分式线性变换的全体在复合运算下构成一个群.
 
@@ -2693,7 +2693,7 @@ $$
 
 现在可以证明
 
-定理2.5.4 有一个而且只有一个分式线性变换把 $C_{\infty}$ 上三个不同的点 $z_{2}, z_{3}, z_{4}$ 映为事先给定的 $C_{\infty}$ 上的三个点 $w_{2}, w_{3}, w_{4}$ .
+定理2.5.4 有一个而且只有一个分式线性变换把 $C_{\infty}$ 上三个不同的点 $z_{2}, z_{3}, z_{4}$ 映为事先给定的 $C_{\infty}$ 上的三个互异点 $w_{2}, w_{3}, w_{4}$ .
 
 证 令 $L(z) = (z, z_2, z_3, z_4)$ ，已知
 
@@ -2779,7 +2779,7 @@ $$
 
 现在利用交比这个不变量来讨论第一小段末尾提出的问题. 为此, 先证明
 
-命题2.5.7 四点 $z_{1}, z_{2}, z_{3}, z_{4}$ 共圆的充要条件是
+命题2.5.7 四个互异点 $z_{1}, z_{2}, z_{3}, z_{4}$ 共广义圆（含直线）的充要条件是
 
 $$
 \operatorname{Im} (z _ {1}, z _ {2}, z _ {3}, z _ {4}) = 0.\tag{5}
@@ -2809,7 +2809,7 @@ $$
 
 定义2.5.8 设 $C_{\infty}$ 上的圆周 $\gamma$ 把平面分成 $g_{1}$ 和 $g_{2}$ 两个域， $z_{1}, z_{2}, z_{3}$ 是 $\gamma$ 上有序的三个点。如果当我们从 $z_{1}$ 走到 $z_{2}$ 再走到 $z_{3}$ 时， $g_{1}$ 和 $g_{2}$ 分别在我们的左边和右边，就分别称 $g_{1}$ 和 $g_{2}$ 为 $\gamma$ 关于走向 $z_{1}, z_{2}, z_{3}$ 的左边和右边。
 
-例如, 实轴关于走向 $0,1,\infty$ 的左边是上半平面; 虚轴关于走向 $i,0,-i$ 的右边是左半平面 $\{z:Rez<0\}$ ; 单位圆周 $\{z:|z|<1\}$ 关于走向 $1,i,-1$ 的左边是圆的内部, 右边是圆的外部; 单位圆关于走向 $-i,-1,i$ 的左边是圆的外部, 右边是圆的内部, 等等.
+例如, 实轴关于走向 $0,1,\infty$ 的左边是上半平面; 虚轴关于走向 $i,0,-i$ 的右边是左半平面 $\{z:Rez<0\}$ ; 单位圆周 $\{z:|z|=1\}$ 关于走向 $1,i,-1$ 的左边是圆的内部, 右边是圆的外部; 单位圆关于走向 $-i,-1,i$ 的左边是圆的外部, 右边是圆的内部, 等等.
 
 下面用交比来刻画圆周关于走向 $z_{1}, z_{2}, z_{3}$ 的左边和右边.
 
@@ -3152,9 +3152,9 @@ $$
 
 2. 求出把上半平面映为单位圆盘的分式线性变换, 使得 -1, 0, 1 分别映为 1, i, -1.
 
-3. 证明: 分式线性变换 $w = \frac{az + b}{cz + d}$ 把上半平面映为上半平面的充要条件是 $a, b, c, d$ 都是实数, 而且 $ad - bc > 0$ .
+3. 证明：分式线性变换将上半平面双射到自身，当且仅当其系数可以乘同一个非零复数归一化为实数，并满足 $ad-bc>0$（归一化后）。
 
-4. 试求把单位圆盘的外部 $\{z: |z| > 1\}$ 映为右半平面 $\{w: \operatorname{Re} w > 0\}$ 的分式线性变换，使得
+4. 试求把单位圆盘的外部 $\{z: |z| > 1\}\cup\{\infty\}$（球面外域） 映为右半平面 $\{w: \operatorname{Re} w > 0\}$ 的分式线性变换，使得
 
 (i) 1, -i, -1 分别变为 i, 0, -i;
 
@@ -3162,11 +3162,11 @@ $$
 
 5. 试求把上半平面映为自己的分式线性变换, 使得实轴上的点 $x_{1}, x_{2}, x_{3} (x_{1} < x_{2} < x_{3})$ 分别映为 $0, 1, \infty$ .
 
-6. 证明: $z_{1}, z_{2}$ 关于圆周 $\left|\frac{z - z_{1}}{z - z_{2}}\right| = \lambda (\lambda > 0)$ 对称.
+6. 设 $z_1\ne z_2$，证明两点关于广义圆 $\left|(z-z_1)/(z-z_2)\right|=\lambda$（$\lambda>0$）对称；$\lambda=1$ 时为垂直平分线。
 
 (提示：利用习题1.2中第15题的结果.)
 
-7. 设 $z_{1}, z_{2}$ 是关于圆周 $\gamma = \{z: |z - a| = R\}$ 的一对对称点，证明： $\gamma$ 可以写成
+7. 设 $z_{1}, z_{2}$ 是关于圆周 $\gamma = \{z: |z - a| = R\}$ 的一对互异的有限对称点，证明： $\gamma$ 可以写成
 
 $$
 \left| \frac {z - z _ {1}}{z - z _ {2}} \right| = \lambda
@@ -3205,7 +3205,7 @@ $$
 那么
 
 $$
-T ^ {- 1} (z) = \frac {\alpha z + \beta}{\gamma_ {z} + \delta}.
+T^{-1}(z)=\frac{\alpha z+\beta}{\gamma z+\delta}.
 $$
 
 11. 设 $T_{1}(z) = \frac{a_{1}z + b_{1}}{c_{1}z + d_{1}}, T_{2}(z) = \frac{a_{2}z + b_{2}}{c_{2}z + d_{2}}$ 是两个分式线性变换，如果记
@@ -3220,7 +3220,7 @@ $$
 (T _ {1} \circ T _ {2}) (z) = \frac {a z + b}{c z + d}.
 $$
 
-12. 设 $\Gamma$ 是过-1和1的圆周, $z$ 和 $w$ 都不在圆周上. 如果 $zw = 1$ , 那么 $z$ 和 $w$ 必分别位于 $\Gamma$ 的内部或外部.
+12. 设 $\Gamma$ 是过-1和1的圆周, $z$ 和 $w$ 都不在圆周上. 如果 $zw = 1$ , 那么 $z$ 和 $w$ 必位于 $\Gamma$ 的相反两侧（一个在内部、另一个在外部）.
 
 13. 求一分式线性变换, 把 $B(0,1)$ 映为 $B(0,1)$ , 且把 $\frac{1}{2}, 2$ , $\frac{5}{4} + \frac{3}{4}\mathrm{i}$ 分别映为 $\frac{1}{2}, 2, \infty$ .
 
@@ -3247,9 +3247,9 @@ $$
 图2.15
 
 
-19. 求一单叶全纯映射, 把除去线段 $[1,2]$ 的单位圆盘的外部映为上半平面.
+19. 求一单叶全纯映射, 把除去线段 $[1,2]$ 的单位圆盘的外部映为上半平面. （外域包含球面无穷远点；若仅为有限平面外域，则不能双射到上半平面。）
 
-20. 求一单叶全纯映射, 把 $B\left(-\frac{1}{2}, \frac{1}{2}\right)$ 和 $B\left(\frac{1}{2}, \frac{1}{2}\right)$ 的外部除去线段 $[-2i, 0]$ 所成的域 (见图 2.16) 映为上半平面.
+20. 求一单叶全纯映射, 把 $B\left(-\frac{1}{2}, \frac{1}{2}\right)$ 和 $B\left(\frac{1}{2}, \frac{1}{2}\right)$ 的外部除去线段 $[-2i, 0]$ 所成的域 (见图 2.16) 映为上半平面. （取两闭圆盘的球面外部，包含无穷远点；有限平面解释须另行处理穿孔。）
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/e40e93d2-3743-49df-af85-5b4ad46c8489/a83c92160b374de461a0986fb5703ccc18e681044156039d0e672e622919f93c.jpg)
 
@@ -3377,7 +3377,7 @@ $$
 \begin{array}{r l}\int_ {\gamma} z \mathrm{d} z&= \frac {1}{2} \lim _ {\lambda \rightarrow 0} \sum_ {k = 1} ^ {n} (z _ {k} ^ {2} - z _ {k - 1} ^ {2})\\&= \frac {1}{2} (z _ {n} ^ {2} - z _ {0} ^ {2})\\&= \frac {1}{2} (\beta^ {2} - \alpha^ {2}).\end{array}
 $$
 
-例3.1.4 计算积分 $\int_{\gamma} \frac{\mathrm{d}z}{(z - a)^n}$ , 这里, $n$ 是任意整数, $\gamma$ 是以 $a$ 为中心、以 $r$ 为半径的圆周.
+例3.1.4 计算积分 $\int_{\gamma} \frac{\mathrm{d}z}{(z - a)^n}$ , 这里, $n$ 是任意整数, $\gamma$ 是以 $a$ 为中心、以 $r$ 为半径的圆周. 积分沿正向进行，$r>0$。
 
 解 $\gamma$ 的参数方程为 $z = a + r\mathrm{e}^{\mathrm{i}t}, 0 \leqslant t \leqslant 2\pi.$ 由公式(3)，得
 
@@ -3453,7 +3453,7 @@ $$
 \int_ {\gamma} \left\{\frac {\partial f (z)}{\partial z} \mathrm{d} z + \frac {\partial f (z)}{\partial \bar {z}} \mathrm{d} \bar {z} \right\} = f (b) - f (a).
 $$
 
-7. 设 $\gamma$ 是可求长曲线, $\varphi$ 在 $\gamma$ 上全纯, $\Gamma = \varphi(\gamma)$ . 证明:
+7. 设 $\gamma$ 是可求长曲线, $\varphi$ 在 $\gamma$ 的像的某开邻域内全纯, $\Gamma = \varphi(\gamma)$ . 证明:
 
 (i) $\Gamma$ 也是可求长曲线；
 
@@ -3475,7 +3475,7 @@ $$
 \frac {1}{2 \mathrm{i}} \int_ {\gamma} \bar {z} \mathrm{d} z.
 $$
 
-10. 设单叶全纯映射 $f$ 将可求长简单闭曲线 $\gamma$ 映为正向简单闭曲线 $\Gamma$ , 证明: $\Gamma$ 内部的面积为
+10. 设在曲线的开邻域上单叶的全纯映射 $f$ 将可求长简单闭曲线 $\gamma$ 映为正向简单闭曲线 $\Gamma$ , 证明: $\Gamma$ 内部的面积为
 
 $$
 \frac {1}{2 \mathrm{i}} \int_ {\gamma} \overline {{{f (z)}}} f ^ {\prime} (z) \mathrm{d} z.
@@ -3487,7 +3487,7 @@ $$
 
 (ii) $\lim_{r\to 0}\frac{1}{2\pi\mathrm{i}}\int_{|z - z_0| = r}\frac{f(z)}{z - z_0}\mathrm{d}z = f(z_0).$ 
 
-12. 设 $D = \{z \in C : \theta_0 < \arg (z - a) < \theta_0 + \alpha\} (0 < \alpha \leqslant 2\pi)$ , $f$ 在 $\overline{D} \setminus \{a\}$ 上连续. 证明:
+12. 设 $D = \{z \in C : \theta_0 < \arg (z - a) < \theta_0 + \alpha\} (0 < \alpha \leqslant 2\pi)$ , $f$ 在 $\overline{D} \setminus \{a\}$ 上连续. 证明: 圆弧均按辐角递增方向积分。
 
 (i) 如果 $\lim_{\substack{z \to a \\ z \in \overline{D} \setminus \{a\}}} (z - a)f(z) = A$ ，那么
 
@@ -3501,7 +3501,7 @@ $$
 \lim _ {R \to \infty} \int_ {\substack {| z - a | = R \\ z \in \overline{D}}} f (z) \mathrm{d} z = \mathrm{i} \alpha B.
 $$
 
-13. 设 $D$ 是域, $f \in C^{1}(D)$ . 证明: $f$ 在 $D$ 上全纯的充分必要条件是对任意 $a \in D$ , 均有
+13. 设 $D$ 是域, $f \in C^{1}(D)$ . 证明: $f$ 在 $D$ 上全纯的充分必要条件是对任意 $a \in D$ , 均有 圆周取逆时针方向。
 
 $$
 \lim _ {r \rightarrow 0} \frac {1}{\pi r ^ {2}} \int_ {| z - a | = r} f (z) \mathrm{d} z = 0.
@@ -3569,7 +3569,7 @@ $$
 
 证 证明分为下面三步：
 
-(1) 先假定 $\gamma$ 是一个三角形的边界.
+(1) 先假定 $\gamma$ 是一个三角形的边界. 此处要求闭三角形整体包含在 $D$ 内。
 
 如果 $\left|\int_{\gamma} f(z) \mathrm{d}z\right| = M$ ，我们证明 $M = 0$ 。连接三角形三边的中点，把三角形分成四个全等的小三角形（图3.2），这四个小三角形
 
@@ -3606,7 +3606,7 @@ $$
 
 (iv) $\left|\int_{\gamma_{n}}f(z)\mathrm{d}z\right| \geqslant \frac{M}{4^{n}}, n = 1, 2, \cdots.$ 
 
-由(i)和(ii)，根据第1章1.5节中的Cantor定理（定理1.5.3），存在唯一的 $z_{0}\in\Delta_{n}(n=1,2,\cdots)$ .因为D是单连通的，所以 $z_{0}\in D$ .由于f在 $z_{0}$ 处全纯，故对任意 $\varepsilon>0$ ，存在 $\delta>0$ ，当 $0<|z-z_{0}|<\delta$ 时，成立
+由(i)和(ii)，根据第1章1.5节中的Cantor定理（定理1.5.3），存在唯一的 $z_{0}\in\Delta_{n}(n=1,2,\cdots)$ .因为闭三角形整体包含在D内，所以 $z_{0}\in D$ .由于f在 $z_{0}$ 处全纯，故对任意 $\varepsilon>0$ ，存在 $\delta>0$ ，当 $0<|z-z_{0}|<\delta$ 时，成立
 
 $$
 \left| \frac {f (z) - f (z _ {0})}{z - z _ {0}} - f ^ {\prime} (z _ {0}) \right| <   \varepsilon ,
@@ -3646,7 +3646,7 @@ $$
 
 (2) 假定 $\gamma$ 是一个多边形的边界.
 
-从图 3.3 可以看出, 我们可以把多边形分解成若干个三角形.
+对于简单闭多边形且其内部在 $D$ 内，可作有限三角剖分。一般自交折线应使用同伦不变性（局部原函数与有限网格拼接），不可直接当作简单多边形。
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/e40e93d2-3743-49df-af85-5b4ad46c8489/96c90c559f33c46133957299a2ddbe9b1a3155a247b718eb2cd53a8645d2c43e.jpg)
 
@@ -3669,7 +3669,7 @@ $$
 \left| \int_ {\gamma} f (z) \mathrm{d} z - \int_ {P} f (z) \mathrm{d} z \right| <   \varepsilon ,\tag{3}
 $$
 
-这里, $\varepsilon$ 是任意事先给定的正数.由(2)
+这里 $\varepsilon$ 任意。对一般闭折线，利用三角形积分为零导出的局部原函数及单连通域上的同伦不变性，积分为零；简单多边形情形亦可用(2)。
 
 和(3)式即知
 
@@ -3784,7 +3784,7 @@ $$
 
 这个推论在很多情况下都很有用.
 
-例3.2.7 设 $\gamma$ 是一可求长简单闭曲线， $a \notin \gamma$ ，试计算积分
+例3.2.7 设 $\gamma$ 是一正向可求长简单闭曲线， $a \notin \gamma$ ，试计算积分
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/e40e93d2-3743-49df-af85-5b4ad46c8489/022afcfb2bb493d00201e1e49b932922cb5062972cac2f9fb1b4f94592770787.jpg)
 
@@ -3809,7 +3809,7 @@ $$
 
 最后的等式利用了例3.1.4的结果. $\square$ 
 
-例3.2.8 设 $\gamma$ 是一可求长简单闭曲线， $a, b \notin \gamma$ ，试计算积分
+例3.2.8 设 $\gamma$ 是一正向可求长简单闭曲线， $a, b \notin \gamma$ ，试计算积分 若 $a=b$，由原函数 $-1/(z-a)$ 直接得积分为零；以下设 $a\ne b$。
 
 $$
 I = \int_ {\gamma} \frac {\mathrm{d} z}{(z - a) (z - b)}.
@@ -4002,7 +4002,7 @@ $$
 
 2. 设 $D$ 是域, $f$ 是 $D$ 上的连续函数. 如果 $f$ 在 $D$ 上有原函数, 则对 $D$ 中任意可求长简单闭曲线 $\gamma$ , 均有 $\int_{\gamma} f(z) \mathrm{d}z = 0$ .
 
-3. 设 $f \in C^n(C) \cap H(C)$ , 并且 $f^{(n)}(z) \equiv 0$ . 证明: $f$ 必为次数不大于 $n$ 的多项式.
+3. 设 $f \in C^n(C) \cap H(C)$ , 并且 $f^{(n)}(z) \equiv 0$ . 证明: $f$ 必为次数不大于 $n-1$（$n\ge1$） 的多项式.
 
 4. 设 $\gamma$ 是从 0 到 1 且不经过 $\pm i$ 的可求长曲线. 证明:
 
@@ -4016,7 +4016,7 @@ $$
 
 Cauchy 积分公式是 Cauchy 积分定理最重要的推论之一, 它是全纯函数的一种积分表示, 通过这种表示, 我们可以证明全纯函数有任意阶导数, 而且可以展开成幂级数. 从它还可以推出全纯函数的其他一系列重要性质.
 
-定理3.4.1 设 $D$ 是由可求长简单闭曲线 $\gamma$ 围成的域, 如果 $f \in H(D) \cap C(\overline{D})$ , 那么对任意 $z \in D$ , 均有
+定理3.4.1 设 $D$ 是由正向可求长简单闭曲线 $\gamma$ 围成的域, 如果 $f \in H(D) \cap C(\overline{D})$ , 那么对任意 $z \in D$ , 均有
 
 $$
 f (z) = \frac {1}{2 \pi \mathrm{i}} \int_ {\gamma} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta .\tag{1}
@@ -4029,7 +4029,7 @@ $$
 图3.9
 
 
-证 任取 $z \in D$ , 因为 $f$ 在 $z$ 点连续, 故对任意 $\varepsilon > 0$ , 存在 $\delta > 0$ , 使得当 $|\zeta - z| < \delta$ 时, 有 $|f(\zeta) - f(z)| < \varepsilon$ . 今取 $\rho < \delta$ , 使得 $B(z, \rho) \subset D$ . 记 $\gamma_{\rho} = \{\zeta : |\zeta - z| = \rho\}$ , 由 $\gamma$ 和 $\gamma_{\rho}$ 围成的二连通域记为 $D'$ (图3.9), 则 $\frac{f(\zeta)}{\zeta - z}$ 在 $D'$ 中全纯, 在 $\overline{D'}$ 上连续. 于是, 由推论3.2.6得
+证 任取 $z \in D$ , 因为 $f$ 在 $z$ 点连续, 故对任意 $\varepsilon > 0$ , 存在 $\delta > 0$ , 使得当 $|\zeta - z| < \delta$ 时, 有 $|f(\zeta) - f(z)| < \varepsilon$ . 今取 $\rho < \delta$ , 使得 $\overline{B(z,\rho)}\subset D$ . 记 $\gamma_{\rho} = \{\zeta : |\zeta - z| = \rho\}$ , 由 $\gamma$ 和 $\gamma_{\rho}$ 围成的二连通域记为 $D'$ (图3.9), 则 $\frac{f(\zeta)}{\zeta - z}$ 在 $D'$ 中全纯, 在 $\overline{D'}$ 上连续. 于是, 由推论3.2.6得
 
 $$
 \frac {1}{2 \pi \mathrm{i}} \int_ {\gamma} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta = \frac {1}{2 \pi \mathrm{i}} \int_ {\gamma_ {\rho}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta .\tag{2}
@@ -4384,7 +4384,7 @@ $$
 - 2 \leqslant \operatorname{Re} f ^ {\prime} (0) \leqslant 2.
 $$
 
-7. 设 $f$ 在角状域 $G = \left\{z \in \mathbb{C}: 0 < \arg z < \frac{\pi}{4}\right\}$ 中全纯，在 $\overline{G}$ 上连续。如果 $f$ 在正实轴的区间 $[a, b]$ 上等于零，证明： $f$ 在 $G$ 中恒等于零。
+7. 设 $f$ 在角状域 $G = \left\{z \in \mathbb{C}: 0 < \arg z < \frac{\pi}{4}\right\}$ 中全纯，在 $\overline{G}$ 上连续。如果 $f$ 在正实轴的区间 $[a,b]$（$0<a<b$） 上等于零，证明： $f$ 在 $G$ 中恒等于零。
 
 8. (Schwarz 积分公式) 设 $f \in H(B(0, R)) \cap C(\overline{B(0, R)})$ , $f = u + \mathrm{i}v$ . 证明: $f$ 可用实部表示为
 
@@ -4439,12 +4439,12 @@ $$
 定理 3.5.3(代数学基本定理) 任意复系数多项式
 
 $$
-P (z) = a _ {0} z ^ {n} + a _ {1} z ^ {n - 1} + \dots + a _ {n}, a _ {0} \neq 0
+P (z) = a _ {0} z ^ {n} + a _ {1} z ^ {n - 1} + \dots + a _ {n}, a _ {0} \neq 0,\quad n\ge1
 $$
 
 在 C 中必有零点.
 
-证 如果 $P(z)$ 在 $\pmb{C}$ 中没有零点, 那么 $f(z) = \frac{1}{P(z)}$ 是一个整函数. 由于 $\lim_{z \to \infty} P(z) = \infty$ , 故当 $|z| > R$ 时, $|f(z)| \leqslant 1$ ; 而当 $|z| \leqslant R$ 时, $f$ 是有界的, 因而 $f$ 是一有界整函数. 由 Liouville 定理, $f$ 应是一常数. 这个矛盾证明了 $P$ 在 $\pmb{C}$ 中必有零点. $\square$ 
+证 如果 $P(z)$ 在 $\pmb{C}$ 中没有零点, 那么 $f(z) = \frac{1}{P(z)}$ 是一个整函数. 由于 $|P(z)|\to\infty$（当 $|z|\to\infty$） , 故当 $|z| > R$ 时, $|f(z)| \leqslant 1$ ; 而当 $|z| \leqslant R$ 时, $f$ 是有界的, 因而 $f$ 是一有界整函数. 由 Liouville 定理, $f$ 应是一常数. 这个矛盾证明了 $P$ 在 $\pmb{C}$ 中必有零点. $\square$ 
 
 考虑到实系数多项式在实数域中未必有零点,这个定理给出了复数域的又一重要性质.
 
