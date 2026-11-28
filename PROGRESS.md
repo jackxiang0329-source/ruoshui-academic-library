@@ -845,8 +845,8 @@ Brown、Churchill《复变函数及应用》中文译本第一至十二章，累
 ## 第71轮实际审校记录（张锦豪、邱维元第6.4节；钟玉泉第七章前两节）
 
 - 以原始 source.md 对照推进中文教材正文：张锦豪、邱维元《复变函数论》第6.4节（源稿7194—7805行），重构平方可积全纯函数空间、点值估计、Hilbert完备性、极值函数、完备正规正交系、Bergman核再生性质、双全纯不变性、Bergman度量及Schwarz--Pick不等式，并完成该节3道习题。钟玉泉《复变函数论》第七章§1及§2（源稿11410—12405行），重构保域定理、局部单叶性、导数几何意义、保角映射、Möbius变换分解、不动点、球面共形性、交比、三点确定、广义圆周、对称点及半平面/圆盘基本映射，补齐例7.1—7.10的关键计算。
-- 逐题数学复审发现并修正：Bergman核Cauchy--Schwarz估计应为 $|K(z,\\overline w)|^2\\le K(z,\\overline z)K(w,\\overline w)$；Bergman度量定义 $ds^2=2\\partial\\bar\\partial\\log K\\,|dz|^2$ 对应圆盘距离 $b_D(0,p)=\\log\\frac{1+|p|}{1-|p|}$，原识别稿中的 $\\sqrt2/2$ 系数与度量不一致；上半单位圆盘显式共形映射采用 $T(z)=(1+z)/(1-z)$、$T^2$ 及 Cayley 变换；Möbius对称点公式保留必要共轭，三点确定定理要求源点和像点各自互异。另修正Bergman核级数局部一致收敛证明，避免以循环不等式代替部分和估计；把新增公式中的原始 \\over 分式写法统一改为 \\frac。
+- 逐题数学复审发现并修正：Bergman核Cauchy--Schwarz估计应为 $|K(z,\overline w)|^2\le K(z,\overline z)K(w,\overline w)$；Bergman度量定义 $ds^2=2\partial\bar\partial\log K\,|dz|^2$ 对应圆盘距离 $b_D(0,p)=\log\frac{1+|p|}{1-|p|}$，原识别稿中的 $\sqrt2/2$ 系数与度量不一致；上半单位圆盘显式共形映射采用 $T(z)=(1+z)/(1-z)$、$T^2$ 及 Cayley 变换；Möbius对称点公式保留必要共轭，三点确定定理要求源点和像点各自互异。另修正Bergman核级数局部一致收敛证明，避免以循环不等式代替部分和估计；把新增公式中的原始 \over 分式写法统一改为 \frac。
 - 两份原有主稿净增714行：01-textbooks/07-zhang-qiu/main.tex 增425行，01-textbooks/08-zhong-yuquan/main.tex 增289行。仅原地修改上述两份 main.tex；未修改 source.md，未新增文件或目录，未重复归档。英文图书及讲义未处理，继续排在最后。
-- 静态质检：两份主稿花括号、环境嵌套及显示数学分隔符配对通过；新增手写公式标签无重复；新增正文无残留原始 \\over 命令。代表性中文 XeLaTeX/latexmk 测试片段退出码0，生成2页PDF；日志未见 Missing character、Overfull、Underfull、LaTeX Error 或 Warning。此测试仅覆盖代表性片段，不等于两本全书完整编译通过。
+- 静态质检：两份主稿花括号、环境嵌套及显示数学分隔符配对通过；新增手写公式标签无重复；新增正文无残留原始 \over 命令。代表性中文 XeLaTeX/latexmk 测试片段退出码0，生成2页PDF；日志未见 Missing character、Overfull、Underfull、LaTeX Error 或 Warning。此测试仅覆盖代表性片段，不等于两本全书完整编译通过。
 - GitHub主分支最终提交 861b1ffeb4c7d9fd12961e1fd566a63da00db5fd。对应 Actions 运行 46147864429 失败，但任务无任何执行步骤且日志接口返回404；目前没有证据把它归因于正文LaTeX错误，须待可读取的runner日志后再定位。全书编译验收仍未通过，不作通过声明。
 - 下一断点：张锦豪、邱维元教材继续核验第6.4节细节、后续章节及全书交叉引用；钟玉泉教材继续第七章§3初等函数映射，再逐节推进Riemann映射存在定理与边界对应。继续中文资料优先，英文材料最后。
