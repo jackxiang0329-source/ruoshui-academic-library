@@ -8787,7 +8787,7 @@ $$
 f (z) = f (0) + \sum_ {n = 1} ^ {\infty} c _ {n} \left(\frac {1}{z - a _ {n}} + \frac {1}{a _ {n}}\right),\tag{1}
 $$
 
-其中，(1)式右端在 $C \setminus \{a_n: n \in N\}$ 上内闭一致收敛.
+其中，(1)式右端在 $C \setminus \{a_n: n \in N\}$ 上内闭一致收敛. 求和按正则围道内部的有限极点集合逐次截断；若无绝对收敛的另证，不能任意重排或拆开各批。
 
 证 对每个 $\gamma_{n}$ , 令 $D_{n}$ 是由 $\gamma_{n}$ 所围成的单连通域. 设 $z \in (B(0, R) \setminus \{0\}) \setminus \{a_{n}: n \in N\}$ , 取 $m$ , 使得 $B(0, R) \subset D_{m}$ . 考虑积分
 
@@ -8835,7 +8835,7 @@ $$
 f (0) + \sum_ {n = 1} ^ {\infty} c _ {n} \left(\frac {1}{z - a _ {n}} + \frac {1}{a _ {n}}\right)
 $$
 
-在 $C\backslash\{a_{n}:n\in N\}$ 上内闭一致收敛于 $f(z)$ . ☐
+在 $C\backslash\{a_{n}:n\in N\}$ 上内闭一致收敛于 $f(z)$ . ☐ 此处证明的是按围道分批的部分和收敛。
 
 定理5.7.3 设 $\{\gamma_{n}\}$ 是正则曲线列， $f$ 是整函数。若
 
@@ -8851,7 +8851,7 @@ $$
 f (z) = f (0) \mathrm{e} ^ {\frac {f ^ {\prime} (0)}{f (0)} z} \prod_ {n = 1} ^ {\infty} \left(1 - \frac {z}{a _ {n}}\right) ^ {k _ {n}} \mathrm{e} ^ {\frac {k _ {n}}{a _ {n}} z},\tag{2}
 $$
 
-其中，(2)式右端在 $C \setminus \{a_n : n \in N\}$ 上内闭一致收敛.
+其中(2)式乘积按同一围道分批截断，在整个 $\mathbb C$ 上内闭一致收敛（包括零点；由小圆最大模估计补齐）。
 
 证 对 C 上的亚纯函数 $\frac{f'(z)}{f(z)}$ 应用定理 5.7.2，并注意到
 
@@ -8871,7 +8871,7 @@ $$
 \begin{array}{r l} \log \frac {f (z)}{f (0)} & = \int_ {0} ^ {z} \frac {f ^ {\prime} (\zeta)}{f (\zeta)} \mathrm{d} \zeta \\ & = \frac {f ^ {\prime} (0)}{f (0)} z + \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {z} \left(\frac {k _ {n}}{\zeta - a _ {n}} + \frac {k _ {n}}{a _ {n}}\right) \mathrm{d} \zeta , \end{array}\tag{3}
 $$
 
-其中, 积分是沿 $C \setminus \{a_n : n \in N\}$ 中连接 $O$ 和 $z$ 的任意可求长曲线进行的, 并且(3)式右端在 $C \setminus \{a_n : n \in N\}$ 上内闭一致收敛. 因此
+其中, 积分是沿 $C \setminus \{a_n : n \in N\}$ 中连接 $O$ 和 $z$ 的任意可求长曲线进行的, 每条固定路径上的积分可逐项取极限；局部选取一致的路径及对数分支后，(3)式右端在 $C \setminus \{a_n : n \in N\}$ 上内闭一致收敛. 因此
 
 $$
 \begin{array}{r l} f (z) & = f (0) \mathrm{e} ^ {\frac {f ^ {\prime} (0)}{f (0)} z} \prod_ {n = 1} ^ {\infty} \mathrm{e} ^ {\int_ {0} ^ {z} \left(\frac {k _ {n}}{\zeta - a _ {n}} + \frac {k _ {n}}{a _ {n}}\right) \mathrm{d} \zeta} \\ & = f (0) \mathrm{e} ^ {\frac {f ^ {\prime} (0)}{f (0)} z} \prod_ {n = 1} ^ {\infty} \left(1 - \frac {z}{a _ {n}}\right) ^ {k _ {n}} \mathrm{e} ^ {\frac {k _ {n}}{a _ {n}} z}. \end{array}\tag{□}
@@ -8891,7 +8891,7 @@ $$
 
 必在 $B(0, R)$ 上内闭一致收敛于一个全纯映射 $f: B(0, R) \to B(0, 1)$ , 使得 $f$ 恰以 $\{a_n\}$ 为其零点集, 且 $f$ 在每个 $a_n$ 处的零点阶数恰为 $k_n$ .
 
-证 由所给条件知 $\{a_{n}\}$ 在 $B(0,R)$ 中无极限点，因而 $B(0,R)$ $\{a_{n}:n\in N\}$ 是域，并且
+证 由所给条件知 $\{a_{n}\}$ 在 $B(0,R)$ 中无极限点，因而 $B(0,R)\setminus\{a_n:n\in\mathbb N\}$ 是域，并且
 
 $$
 \sum_ {n = 1} ^ {\infty} \frac {k _ {n} (R ^ {2} - | a _ {n} | ^ {2})}{(R ^ {2} - \bar {a} _ {n} z) (z - a _ {n})}
@@ -8900,13 +8900,13 @@ $$
 在 $B(0,R)\backslash \{a_n:n\in N\}$ 上内闭一致收敛于 $g\in H(B(0,R)\backslash \{a_n:n\in N\})$ 。显然， $g$ 是 $B(0,R)$ 上的亚纯函数，恰以 $\{a_n\}$ 为其极点集，且在每个 $a_n$ 处的残数为 $k_n$ 。令
 
 $$
-\begin{array}{r l} F (z) & = \int_ {0} ^ {z} g (\zeta) \mathrm{d} \zeta \\ & = \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {z} \frac {k _ {n} (R ^ {2} - | a _ {n} | ^ {2})}{(R ^ {2} - \bar {a} _ {n} \zeta) (\zeta - a _ {n})} \mathrm{d} \zeta \\ & = \sum_ {n = 1} ^ {\infty} k _ {n} \int_ {0} ^ {x} \left(\frac {1}{\zeta - a _ {n}} + \frac {\bar {a} _ {n}}{R ^ {2} - \bar {a} _ {n} \zeta}\right) \mathrm{d} \zeta , \end{array}\tag{5}
+\begin{array}{r l} F (z) & = \int_ {0} ^ {z} g (\zeta) \mathrm{d} \zeta \\ & = \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {z} \frac {k _ {n} (R ^ {2} - | a _ {n} | ^ {2})}{(R ^ {2} - \bar {a} _ {n} \zeta) (\zeta - a _ {n})} \mathrm{d} \zeta \\ & = \sum_ {n = 1} ^ {\infty} k _ {n} \int_ {0} ^ {z} \left(\frac {1}{\zeta - a _ {n}} + \frac {\bar {a} _ {n}}{R ^ {2} - \bar {a} _ {n} \zeta}\right) \mathrm{d} \zeta , \end{array}\tag{5}
 $$
 
 其中，积分是沿 $B(0,R)\backslash \{a_n:n\in N\}$ 中连接 $O$ 和 $z$ 的可求长曲线进行的，并且(5)式右端在 $B(0,R)\backslash \{a_n:n\in N\}$ 上内闭一致收敛.显然， $F(z)$ 是 $B(0,R)\backslash \{a_n:n\in N\}$ 上的多值全纯函数，但在同一点处的任意两个函数值之差为 $2\pi \mathrm{i}$ 的整数倍，故
 
 $$
-\begin{array}{r l} h (z) & = \mathrm{e} ^ {F (z)} \\ & = \prod_ {n = 1} ^ {\infty} \mathrm{e} ^ {k _ {n} \int_ {0} ^ {z} \left(\frac {1}{\zeta - a _ {n}} + \frac {a _ {n}}{R ^ {2} - a _ {n} \zeta}\right) \mathrm{d} \zeta} \\ & = \prod_ {n = 1} ^ {\infty} \left(\frac {R (a _ {n} - z)}{R ^ {2} - \bar {a} _ {n} z}\right) ^ {k _ {n}} \left(\frac {R}{a _ {n}}\right) ^ {k _ {n}} \end{array}
+\begin{array}{r l} h (z) & = \mathrm{e} ^ {F (z)} \\ & = \prod_ {n = 1} ^ {\infty} \mathrm{e} ^ {k _ {n} \int_ {0} ^ {z} \left(\frac {1}{\zeta - a _ {n}} + \frac {\bar a_n}{R^2-\bar a_n\zeta}\right) \mathrm{d} \zeta} \\ & = \prod_ {n = 1} ^ {\infty} \left(\frac {R (a _ {n} - z)}{R ^ {2} - \bar {a} _ {n} z}\right) ^ {k _ {n}} \left(\frac {R}{a _ {n}}\right) ^ {k _ {n}} \end{array}
 $$
 
 是 $B(0,R)$ 上的全纯函数， $h$ 恰以 $\{a_n\}$ 为其零点集，且在每个 $a_n$ 处的零点阶数恰为 $k_n$ 。再注意到 $\prod_{n=1}^{\infty} \left( \frac{|a_n|}{R} \right)^{k_n}$ 是一个正数，便知（4）式在 $B(0,R)$ 上内闭一致收敛于 $h(z) \prod_{n=1}^{\infty} \left( \frac{|a_n|}{R} \right)^{k_n}$ 。最后，由于对任意 $z \in B(0,R)$ ， $\left| \frac{R(a_n - z)}{R^2 - \bar{a}_n z} \right| < 1$ ，故若令
@@ -8944,7 +8944,7 @@ $$
 或者
 
 $$
-\operatorname{ctg} z = \frac {1}{z} + \sum_ {n = 1} ^ {(x)} \frac {2 z}{z ^ {2} - n ^ {2} \pi^ {2}}. \quad \square
+\operatorname{ctg} z = \frac {1}{z} + \sum_ {n = 1} ^ {\infty} \frac {2 z}{z ^ {2} - n ^ {2} \pi^ {2}}. \quad \square
 $$
 
 例 5.7.6 求 $\sin z$ 的因子分解.
@@ -8997,7 +8997,7 @@ $$
 
 5. 设 $\{a_{n}\}$ 是 $C \setminus \{0\}$ 中互不相同的点列, $\{k_{n}\}$ 是自然数列. 证 244
 
-明：若存在自然数 $m$ ，使得 $\sum_{n = 1}^{\infty}\frac{k_n}{|a_n|^m + 1}$ 收敛，则
+明：若存在自然数 $m$ ，使得 $\sum_{n = 1}^{\infty}\frac{k_n}{|a_n|^{m+1}}$ 收敛，则
 
 $$
 \left\{\prod_ {j = 1} ^ {n} \left[ \left(1 - \frac {z}{a _ {j}}\right) \mathrm{e} ^ {\frac {z}{a _ {j}} + \frac {1}{2} \left(\frac {z}{a _ {j}}\right) ^ {2} + \dots + \frac {1}{m} \left(\frac {z}{a _ {j}}\right) ^ {m}} \right] ^ {k _ {j}} \right\}
@@ -9005,12 +9005,12 @@ $$
 
 在 C 上内闭一致收敛于一个整函数 f，使得 f 恰以 $\{a_{n}\}$ 为其零点集，且 f 在每个 $a_{n}$ 处的零点阶数恰为 $k_{n}$ .
 
-(提示: $\sum_{n=1}^{(\infty)} k_n \left( \frac{1}{z - a_n} + \frac{1}{a_n} + \frac{z}{a_n^2} + \cdots + \frac{z^{m-1}}{a_n^m} \right)$ 在 $C \setminus \{a_n\}$ , $n \in N\}$ 上内闭一致收敛.)
+(提示: $\sum_{n=1}^{(\infty)} k_n \left( \frac{1}{z - a_n} + \frac{1}{a_n} + \frac{z}{a_n^2} + \cdots + \frac{z^{m-1}}{a_n^m} \right)$ 在 $\mathbb C\setminus\{a_n:n\in\mathbb N\}$ 上内闭一致收敛.)
 
 6. 设 $\{a_{n}\}$ 是 $C \setminus \{0\}$ 中互不相同的点列, $\{k_{n}\}$ 是自然数列. 证明: 若存在自然数列 $\{p_{n}\}$ , 使得全纯函数项级数
 
 $$
-\sum_ {m = 1} ^ {\infty} k _ {n} \left(\frac {z}{a _ {n}}\right) ^ {p _ {n} + 1}
+\sum_ {n = 1} ^ {\infty} k _ {n} \left(\frac {z}{a _ {n}}\right) ^ {p _ {n} + 1}
 $$
 
 在 C 上绝对收敛, 则
@@ -9143,7 +9143,7 @@ $$
 证 我们证明 $F \in H(D)$ . 显然, $F$ 在 $D \cap \{z \in C: \operatorname{Im} z > 0\}$ 中是全纯的. 今任取 $z \in D \cap \{z \in C: \operatorname{Im} z < 0\}$ , 那么 $\zeta = \overline{z} \in D \cap \{z \in C: \operatorname{Im} z > 0\}$ , 于是
 
 $$
-\begin{array}{r l} \frac {\partial}{\partial z} F (z) & = \frac {\partial}{\partial z} \overline {{f (\bar {z})}} = \overline {{\frac {\partial}{\partial z} f (\bar {z})}} \\ & = \overline {{\frac {\partial}{\partial \bar {\zeta}} f (\zeta)}} = 0. \end{array}
+\partial_{\bar z}F(z)=\overline{\partial_{\bar\zeta} f(\zeta)}=0,\qquad \zeta=\bar z.
 $$
 
 这就证明了 $F$ 在 $D \cap \{z \in C: \operatorname{Im} z < 0\}$ 上全纯. 今任取 $x_0 \in D \cap R$ , 由 (iii), $f(x_0)$ 取实数值, 因而当 $z$ 在 $D$ 的下半平面部分趋于 $x_0$ 时, 有
@@ -9173,10 +9173,10 @@ Schwarz 对称原理可以推广到更一般的情形. 为了叙述方便, 对 $
 证 由第2章2.5节知道， $z$ 与 $z_0 + \frac{r^2}{\overline{z} - \overline{z}_0}$ 关于圆周 $\gamma$ 对称， $w$ 与 $w_0 + \frac{\rho^2}{\overline{w} - \overline{w}_0}$ 关于圆周 $\Gamma$ 对称。令
 
 $$
-F (z) = \left\{ \begin{array}{l l} f (z), & z \in D \cap (C _ {\infty} ^ {+} (\gamma) \cup \gamma); \\ w _ {0} + \frac {\rho^ {2}}{f \left(z _ {0} + \frac {r ^ {2}}{\overline {{z}} - \overline {{a}}}\right) - \overline {{w _ {0}}}}, & z \in D \cap C _ {\infty} ^ {-} (\gamma), \end{array} \right.
+F(z)=\begin{cases}f(z),&z\in D\cap(C_\infty^+(\gamma)\cup\gamma),\\w_0+\dfrac{\rho^2}{\overline{f(z_0+r^2/(\bar z-\bar z_0))}-\bar w_0},&z\in D\cap C_\infty^-(\gamma).\end{cases}
 $$
 
-由定义， $F$ 在 $D\cap C_{\infty}^{+}(\gamma)$ 中全纯；用定理6.1.2证明中的方法即知 $F$ 也在 $D\cap C_{\infty}^{-}(\gamma)$ 中全纯，这里用到了条件(iv).现在证明 $F$ 在 $D$ 上连续.为此任取 $\zeta \in D\cap \gamma$ ，当 $z\in D\cap C_{\infty}^{-}(\gamma)$ ，且 $z\to \zeta$ 时，总有 $z_0+\frac{r^2}{\overline{z} - \overline{a}}\in D\cap C_{\infty}^{+}(\gamma)$ ，且 $z_0 + \frac{r^2}{\overline{z} - \overline{a}}\rightarrow \zeta .$ 因而 $f\left(z_0 + \frac{r^2}{\overline{z} - \overline{a}}\right)\rightarrow f(\zeta)\in$ $\Gamma$ ，于是也有 $w_{0} + \frac{\rho^{2}}{f\left(z_{0} + \frac{r^{2}}{\overline{z} - \overline{a}}\right) - \overline{w_{0}}}\rightarrow f(\zeta)$ ，即 $F(z)\rightarrow f(\zeta)$ .这就
+反射公式为两个反全纯反射的复合，故在另一侧（以球面局部坐标理解）全纯；由原侧连续及 $f(\zeta)$ 落在目标圆周上，另一侧的极限等于 $f(\zeta)$，因此沿圆周连续。
 
 证明了 $F \in C(D)$ . 于是由 Painlevé 原理即知 $F \in H(D)$ . $\square$ 
 
@@ -9196,7 +9196,7 @@ $$
 
 (iv) 对于任意 $z \in D \cap C_{\infty}^{+}(\gamma), f(z) \neq w_{0}$ ,
 
-那么 $f$ 能双全纯地开拓到 $D$ 上, 成为 $D$ 上的单叶全纯函数 $F, F$ 将 $D$ 中关于 $\gamma$ 对称的两点映为 $F(D)$ 中关于 $\Gamma$ 对称的两点.
+那么 $f$ 能双全纯地开拓到 $D$ 上, 成为 $D$ 上的单叶全纯函数 $F, F$ 将 $D$ 中关于 $\gamma$ 对称的两点映为 $F(D)$ 中关于 $\Gamma$ 对称的两点. （还须假设原侧像位于目标圆周的同一开侧；否则反射后可能重叠，单叶性不能直接推出。）
 
 下面看两个用 Schwarz 对称原理来构造双全纯映射的例子.
 
@@ -9333,7 +9333,7 @@ $$
 
 4. 设 $\gamma$ 是圆周 $\partial B(a, R)$ 上的一段开圆弧. 证明: 若 $f$ 在 $B(a, R)$ 上全纯, 在 $B(a, R) \cup \gamma$ 上连续, 并且在 $\gamma$ 上恒为零, 则 $f$ 在 $B(a, R)$ 上也恒为零.
 
-5. 将如图 6.4 所示的单连通域 D 双全纯地映为上半平面.
+5. 将如图 6.4 所示的单连通域 D 双全纯地映为上半平面. （原图参数待核；无文字几何条件，不能唯一确定显式公式。）
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/1fe2df7e-ce5d-4e2c-b0ed-926a3b82594f/fa535405e12e159277041902594d9f082d348786a5fb76c5d4ebde2a823bd73f.jpg)
 
@@ -9443,7 +9443,7 @@ $$
 
 上面的例子说明 $f$ 在其收敛圆周上只有一个奇点. 那么是否有这样的幂级数, 其收敛圆周上一个奇点也没有呢? 这是不可能的.
 
-## 定理 6.2.3 幂级数的收敛圆周上必有其奇点.
+## 定理 6.2.3 有限正收敛半径的幂级数在收敛圆周上必有其奇点.
 
 证 设幂级数
 
@@ -9526,10 +9526,10 @@ $$
 的收敛半径为
 
 $$
-\begin{array}{l}\rho^ {\prime} = \left(\lim _ {n \rightarrow \infty} \sqrt [ n ]{\frac {\left| f ^ {(n)} \left(\frac {1}{2} \mathrm{e} ^ {\mathrm{i} \theta} R\right)\right|}{n !}}\right) ^ {- 1}\\\geqslant \left(\lim _ {n \rightarrow \infty} \sqrt [ n ]{\frac {\left| f ^ {(n)} \left(\frac {R}{2}\right)\right|}{n !}}\right) ^ {- 1}\\> \frac {R}{2},\end{array}
+\begin{array}{l}\rho^ {\prime} = \left(\limsup_{n\to\infty} \sqrt [ n ]{\frac {\left| f ^ {(n)} \left(\frac {1}{2} \mathrm{e} ^ {\mathrm{i} \theta} R\right)\right|}{n !}}\right) ^ {- 1}\\\geqslant \left(\limsup_{n\to\infty} \sqrt [ n ]{\frac {\left| f ^ {(n)} \left(\frac {R}{2}\right)\right|}{n !}}\right) ^ {- 1}\\> \frac {R}{2},\end{array}
 $$
 
-这说明 $\mathrm{e}^{\mathrm{i}\theta}\hat{R}$ 是 $f$ 的正则点. 由于 $\mathrm{e}^{\mathrm{i}\theta}R$ 是 $\partial B(0,R)$ 上的任意点, 所以收敛圆周 $\partial B(0,R)$ 上没有 $f$ 的奇点, 这与定理6.2.3的结论相矛盾. $\square$ 
+这说明 $\mathrm{e}^{\mathrm{i}\theta}R$ 是 $f$ 的正则点. 由于 $\mathrm{e}^{\mathrm{i}\theta}R$ 是 $\partial B(0,R)$ 上的任意点, 所以收敛圆周 $\partial B(0,R)$ 上没有 $f$ 的奇点, 这与定理6.2.3的结论相矛盾. $\square$ 
 
 定理 6.2.3 断言幂级数在其收敛圆周上必有奇点, 是否也必有正则点呢? 下面的例子给出了否定的答案.
 
@@ -9567,11 +9567,11 @@ $$
 
 (i) $\rho \geqslant \frac{1}{2}$ , 并且-1是 $f(z)$ 的奇点当且仅当 $\rho = \frac{1}{2}$ ;
 
-(ii) 若 $\frac{1}{2} < \rho < 1$ ，则 $f(z)$ 能全纯开拓到 $B\left(-\frac{\rho^2}{1 - \rho^2}, \frac{\rho^2}{1 - \rho^2}\right)$ 
+(ii) 若 $\frac{1}{2} < \rho < 1$ ，则 $f(z)$ 能全纯开拓到 $B\left(-\frac{\rho^2}{1 - \rho^2}, \frac{\rho}{1-\rho^2}\right)$ 
 
 (iii) 若 $\rho = 1$ ，则 $f(z)$ 能全纯开拓到 $\left\{z \in C: \operatorname{Re} z < \frac{1}{2}\right\}$ ;
 
-(iv) 若 $\rho > 1$ ，则 $f(z)$ 能全纯开拓到 $C \backslash B\left(\frac{\rho^2}{\rho^2 - 1}, \frac{\rho}{\rho^2 - 1}\right)$ ；
+(iv) 若 $\rho > 1$ ，则 $f(z)$ 能全纯开拓到 $C\setminus\overline B\left(\frac{\rho^2}{\rho^2 - 1}, \frac{\rho}{\rho^2 - 1}\right)$ ；
 
 (v) 若 $\rho = \infty$ ，则 $f(z)$ 能全纯开拓到 $C \setminus \{1\}$ .
 
@@ -9601,7 +9601,7 @@ $$
 
 (ii) 对任意 $t_0 \in [\alpha, \beta]$ , 存在 $\delta > 0$ , 当 $t \in (t_0 - \delta, t_0 + \delta) \cap [\alpha, \beta]$ 时, 总有 $B_t \cap B_{t_0} \neq \emptyset$ , 并且 $P_t$ 和 $P_{t_0}$ 在 $B_t \cap B_{t_0}$ 上恒等;
 
-(iii) $P_{a} = P$ 
+(iii) $P_{\alpha}=P$ 
 
 则称 P 能沿曲线 $\gamma$ 全纯开拓，并称 $P_{\beta}$ 是 P 沿曲线 $\gamma$ 的全纯开拓.
 
@@ -9673,7 +9673,7 @@ $$
 
 定理 6.3.7 (Picard 小定理) 设 f 是整函数, 若存在 $a, b \in C$ , $a \neq b$ , 使得 $f(C) \subset C \setminus \{a, b\}$ , 则 f 是常值函数.
 
-证 不妨设 $a = 0, b = 1$ ，否则考虑 $\frac{f(z) - a}{b - a}$ . 由 Riemann 映射定理(定理 7.2.1)、边界对应定理(定理 7.3.1)和习题 6.1 的第 11 题知，存在 $B(0,1)$ 上的全纯函数 $\varphi$ ，使得 $\varphi(B(0,1)) = C \setminus \{0,1\}$ . 再由单值性定理(定理 6.3.6)知，多值全纯函数 $\varphi^{-1} \circ f$ 可在 $C$ 上选出一个单值全纯分支 $\psi$ . 由 Liouville 定理， $\psi$ 是常值函数，故 $f$ 也是常值函数。 $\square$ 
+证 不妨设 $a = 0, b = 1$ ，否则考虑 $\frac{f(z) - a}{b - a}$ . 由 Riemann 映射定理(定理 7.2.1)、边界对应定理(定理 7.3.1)和习题 6.1 的第 11 题知，存在 $B(0,1)$ 上的全纯函数 $\varphi$ ，使得 $\varphi(B(0,1)) = C \setminus \{0,1\}$ . 再由单值性定理(定理 6.3.6)知，由理想三角形反射构造所得的覆盖映射（须证明覆盖性质，而非仅证明满射）的局部逆沿任意路径可开拓，故多值全纯函数 $\varphi^{-1} \circ f$ 可在 $C$ 上选出一个单值全纯分支 $\psi$ . 由 Liouville 定理， $\psi$ 是常值函数，故 $f$ 也是常值函数。 $\square$ 
 
 ## 习题6.3
 
