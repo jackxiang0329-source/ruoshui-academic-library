@@ -7,6 +7,7 @@
 \allowdisplaybreaks[2]
 \newtheorem{theorem}{定理}[chapter]
 \newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{例}
 \newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
@@ -1444,6 +1445,571 @@ $r=0$ 时两边均为 $|a_0|^2$。
  =\frac1{2\pi\ii}\int_{\partial K}f'/f\,\mathrm dz=m>0,
 \]
 矛盾。故 $f$ 恒零或无零点。
+\end{enumerate}
+
+
+\chapter{保形映射}
+% 依据 source.md 第5520--6774行及习题答案第10563--10690行重构。
+% 原题中发现的缺条件、OCR错字和错误答案均在相应习题处明示，不以猜测替代原文。
+
+\section{单叶解析函数的映射性质}
+\subsection{单叶性、开映射与反函数}
+称区域 $D$ 上的解析函数 $f$ 为\textbf{单叶函数}，若 $z_1,z_2\in D$ 且 $f(z_1)=f(z_2)$ 必推出 $z_1=z_2$。单叶函数是解析单射。
+
+\paragraph{原引理1.1（局部值的重数）}
+设 $f$ 在 $z_0$ 的邻域解析，$w_0=f(z_0)$，且
+\[
+ f'(z_0)=\cdots=f^{(p-1)}(z_0)=0,\qquad f^{(p)}(z_0)\ne0.
+\]
+则 $f-w_0$ 在 $z_0$ 有 $p$ 阶零点。存在充分小的 $\rho>0$ 及 $\mu>0$，使得对任意 $0<|w-w_0|<\mu$，方程 $f(z)=w$ 在 $0<|z-z_0|<\rho$ 内恰有 $p$ 个零点，且均为一阶零点。
+
+\textbf{证明}\quad 取闭圆盘 $\overline{B(z_0,\rho)}\subset D$，使 $f-w_0$ 在盘内仅有零点 $z_0$，且 $f'$ 在去心盘内无零点。令
+\[
+ \mu=\min_{|z-z_0|=\rho}|f(z)-w_0|>0.
+\]
+当 $|w-w_0|<\mu$ 时，圆周上
+$|(w_0-w)|<|f-w_0|$。由鲁歇定理，$f-w$ 与 $f-w_0$ 在圆盘内零点总数（计重数）相同，均为 $p$。若 $w\ne w_0$，则 $z_0$ 不是 $f-w$ 的零点；其余零点处 $f'\ne0$，故全为一阶零点。
+
+\paragraph{原定理1.1} 区域内单叶解析函数的导数处处非零。
+
+\textbf{证明}\quad 若 $f'(z_0)=0$，则上引理中的 $p\ge2$。对任意充分接近但不等于 $f(z_0)$ 的 $w$，存在至少两个不同原像，与单叶性矛盾。
+
+\paragraph{原定理1.2} 若 $f$ 在 $z_0$ 解析且 $f'(z_0)\ne0$，则 $f$ 在 $z_0$ 的某邻域内单叶。
+
+\textbf{证明}\quad 由反函数定理，存在 $z_0$ 的邻域 $U$，使 $f:U\to f(U)$ 双射且反函数解析。也可由上引理取 $p=1$ 得出。
+
+\paragraph{原定理1.3（开映射定理）}
+若 $f$ 在区域 $D$ 内解析且不恒为常数，则 $f(D)$ 是区域。
+
+\textbf{证明}\quad 对每个 $z_0\in D$，解析函数 $f-f(z_0)$ 在 $z_0$ 有有限阶零点。由引理1.1，$f(z_0)$ 的某邻域包含于 $f(D)$，故 $f(D)$ 开。又因区域 $D$ 路径连通，连续映射 $f$ 的像路径连通，故 $f(D)$ 连通。于是 $f(D)$ 为区域。
+
+\paragraph{原定理1.4（反函数导数）}
+若 $f$ 在区域 $D$ 内单叶解析，令 $D_1=f(D)$，则反函数 $\varphi:D_1\to D$ 单叶解析，且
+\[
+ \varphi'(w_0)=\frac{1}{f'(z_0)},\qquad z_0=\varphi(w_0).
+\]
+\textbf{证明}\quad 单叶性及定理1.1给出 $f'(z_0)\ne0$。由反函数定理，局部反函数解析；各局部反函数由单射性相容，拼成全局解析反函数。对 $w\ne w_0$，
+\[
+ \frac{\varphi(w)-\varphi(w_0)}{w-w_0}
+ =\left(\frac{f(z)-f(z_0)}{z-z_0}\right)^{-1},
+ \quad z=\varphi(w).
+\]
+令 $w\to w_0$ 即得。
+
+\subsection{导数的几何意义与保角性}
+设 $z=z(t)$ 是正则光滑曲线，$z(t_0)=z_0$，则其切线方向角为 $\arg z'(t_0)$。在单叶解析映射 $w=f(z)$ 下，
+\[
+ \frac{\mathrm dw}{\mathrm dt}=f'(z(t))z'(t),
+ \qquad
+ \arg\frac{\mathrm dw}{\mathrm dt}
+ =\arg f'(z_0)+\arg z'(t_0).
+\]
+因此任意两条正则曲线在 $z_0$ 的有向夹角在像点处保持不变；局部伸缩率为
+\[
+ \lim_{z\to z_0}\frac{|f(z)-f(z_0)|}{|z-z_0|}=|f'(z_0)|.
+\]
+这就是保角性与伸缩率。此处角度按连续选取的辐角理解，曲线参数须满足 $z'(t_0)\ne0$。
+
+\section{分式线性函数及其映射性质}
+\subsection{矩阵表示与扩充复平面}
+分式线性函数（莫比乌斯变换）为
+\[
+ w=\frac{\alpha z+\beta}{\gamma z+\delta},
+ \qquad \alpha\delta-\beta\gamma\ne0.
+\]
+矩阵 $A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}$ 乘以任意非零常数不改变所表示的映射。其反函数对应 $A^{-1}$：
+\[
+ z=\frac{-\delta w+\beta}{\gamma w-\alpha}.
+\]
+复合映射对应矩阵相乘。将定义域和值域扩充为
+$\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$ 后，该映射成为球面上的双射；当 $\gamma\ne0$ 时，$-\delta/\gamma\mapsto\infty$，$\infty\mapsto\alpha/\gamma$。
+
+在无穷远点使用局部坐标 $\zeta=1/z$，在像点无穷远处使用坐标 $\tau=1/w$，即可定义并检验该映射在无穷远点处的保形性。每个莫比乌斯变换均可分解为平移、旋转、正比例伸缩和反演 $w=1/z$ 的复合。
+
+\subsection{保圆性、交比与圆对称}
+扩充复平面上的圆包括直线。圆或直线可统一写成
+\[
+ a z\bar z+\bar\beta z+\beta\bar z+d=0,
+ \qquad a,d\in\mathbb R,\quad \beta\in\mathbb C.
+\]
+在反演 $w=1/z$ 下，方程变为
+\[
+ d w\bar w+\beta w+\bar\beta\bar w+a=0,
+\]
+仍表示圆或直线。平移、旋转、伸缩也保圆，故莫比乌斯变换保圆。
+
+任意三个互异的球面点及另三个互异的球面点之间，存在唯一莫比乌斯变换实现指定对应。对有限点，条件等价于交比相等：
+\[
+ \frac{w-w_1}{w-w_2}\frac{w_3-w_2}{w_3-w_1}
+ =
+ \frac{z-z_1}{z-z_2}\frac{z_3-z_2}{z_3-z_1}.
+\]
+含无穷远点时按极限定义交比。于是莫比乌斯变换保持交比，并可把任意一个球面圆映成另一个球面圆。
+
+对圆 $C:|z-z_0|=R$，有限点 $z_1,z_2$ 关于 $C$ 对称，当且仅当它们位于过 $z_0$ 的同一射线上且
+\[
+ |z_1-z_0|\,|z_2-z_0|=R^2.
+\]
+圆上点为自身的对称点，圆心与无穷远点互为对称点。莫比乌斯变换把关于一个圆对称的点映成关于其像圆对称的点。其依据是：两点关于圆对称，当且仅当通过这两点的每个圆均与该圆正交。
+
+\subsection{半平面与圆盘的标准映射}
+若 $z_0$ 位于上半平面，则
+\[
+ w=e^{i\theta}\frac{z-z_0}{z-\bar z_0},\qquad \theta\in\mathbb R,
+\]
+把上半平面双射成单位圆盘，并把 $z_0$ 映成0。单位圆盘的全体保形自同构为
+\[
+ w=e^{i\theta}\frac{z-a}{1-\bar a z},\qquad |a|<1.
+\]
+后一个公式也将在习题中由施瓦茨引理推出。
+
+\section{最大模原理、施瓦茨引理与黎曼映射定理}
+\subsection{最大模原理}
+若解析函数 $f$ 的模在区域内部某点达到局部最大值，则 $f$ 恒为常数。否则由开映射定理，$f(D)$ 是开集；像点 $f(z_0)$ 的任意小邻域中均有模更大的点，矛盾。
+
+若 $D$ 有界，$f$ 在 $\overline D$ 连续且在 $D$ 解析，则 $|f|$ 在紧集 $\overline D$ 上取得最大值。若 $f$ 非常数，最大值只能在边界取得，内部不可能达到。
+
+\subsection{施瓦茨引理}
+若 $f$ 在单位圆盘解析，$f(0)=0$ 且 $|f(z)|<1$，则
+\[
+ |f(z)|\le |z|,\qquad |f'(0)|\le1.
+\]
+若某个 $0<|z_0|<1$ 满足 $|f(z_0)|=|z_0|$，或 $|f'(0)|=1$，则
+\[
+ f(z)=\lambda z,\qquad |\lambda|=1.
+\]
+\textbf{证明}\quad 写 $f(z)=zg(z)$，其中 $g$ 在单位圆盘解析。对 $0<r<1$，圆周 $|z|=r$ 上 $|g(z)|<1/r$。最大模原理给出圆盘内同一上界；令 $r\to1^-$，得 $|g(z)|\le1$。于是 $|f(z)|\le|z|$，并令 $z\to0$ 得 $|f'(0)|\le1$。若等号在内部某点或在 $g(0)$ 处达到，则最大模原理迫使 $g$ 为模1常数，结论成立。
+
+\paragraph{施瓦茨--皮克不等式}
+若 $f:\mathbb D\to\mathbb D$ 解析，则对任意 $z,a\in\mathbb D$，
+\[
+ \left|\frac{f(z)-f(a)}{1-\overline{f(a)}f(z)}\right|
+ \le
+ \left|\frac{z-a}{1-\bar a z}\right|.
+\]
+证明方法是先用圆盘自同构将 $a$ 与 $f(a)$ 分别移至0，再应用施瓦茨引理。
+
+\subsection{黎曼映射定理及边界对应}
+\paragraph{原定理7.1（黎曼映射定理）}
+每个非空、单连通且不等于整个复平面的区域 $D$，对任意给定 $z_0\in D$，存在唯一的单叶解析函数 $f:D\to\mathbb D$，满足
+\[
+ f(z_0)=0,\qquad f'(z_0)>0.
+\]
+本章原资料只证明唯一性；存在性证明指向附录五，故此处不将未提供的存在性证明伪装为已完成。
+
+\textbf{唯一性证明}\quad 若 $f_1,f_2$ 均满足条件，令
+$F=f_1\circ f_2^{-1}$。则 $F:\mathbb D\to\mathbb D$ 且 $F(0)=0$。施瓦茨引理给 $|f_1(z)|\le|f_2(z)|$；交换二者得模相等。商 $f_1/f_2$ 在共同简单零点处可去，且模恒为1，故为常数 $\lambda$，$|\lambda|=1$。导数正实条件迫使 $\lambda=1$。
+
+若 $D$ 的边界为若尔当曲线，黎曼映射可连续延拓为闭区域到闭圆盘的双射（原定理7.2，证明见原书附录五）。反向的边界对应原理如下：若 $f$ 在闭区域邻域解析，并把边界简单分段光滑曲线双射到单位圆周，则辐角原理说明边界正向与单位圆正向一致，且区域内每个单位圆盘点恰有一个原像、单位圆外无原像。因此 $f(D)=\mathbb D$，并且 $f$ 在 $D$ 内单叶。
+
+\subsection{五个典型映射}
+\paragraph{例1：上半单位圆盘到上半平面}
+\[
+ w=\left(\frac{z+1}{z-1}\right)^2.
+\]
+先用 $(z+1)/(z-1)$ 将上半单位圆盘映成第三象限，再平方将第三象限映成上半平面。
+
+\paragraph{例2：水平带形到单位圆盘}
+\[
+ w=\frac{e^z-i}{e^z+i}.
+\]
+指数函数把 $0<\operatorname{Im}z<\pi$ 映成上半平面，后接半平面到圆盘的莫比乌斯变换。
+
+\paragraph{例3：单位圆外部到割平面}
+\[
+ w=\frac12\left(z+\frac1z\right).
+\]
+这是 Joukowski 映射，把扩充平面上 $|z|>1$ 双射成去掉线段 $[-1,1]$ 的区域；其边界单位圆映成该线段。
+
+\paragraph{例4：半带域到上半平面}
+\[
+ w=\sin z,\qquad -\frac\pi2<\operatorname{Re}z<\frac\pi2,\quad
+ \operatorname{Im}z>0.
+\]
+因 $\operatorname{Im}\sin(x+iy)=\cos x\,\sinh y>0$，且该区域内正弦函数单射，故映成上半平面。
+
+\paragraph{例5：上半平面去掉有限虚轴割线}
+若 $h>0$，在 $\operatorname{Im}z>0$ 去掉 $[0,ih]$ 后，
+\[
+ w=\sqrt{z^2+h^2}
+\]
+把区域映成上半平面。平方先把割线两侧合并为射线 $(-\infty,-h^2]$，平移后取辐角在 $(0,2\pi)$ 的平方根分支。
+
+\section*{习题六：逐题复审与解答}
+\addcontentsline{toc}{section}{习题六：逐题复审与解答}
+
+\begin{enumerate}
+\item \textbf{曲线长度与面积公式。}
+设 $z=z(t)=x(t)+iy(t)$，$a\le t\le b$，则
+\[
+ \left|\frac{\mathrm dw}{\mathrm dt}\right|
+ =|f'(z(t))|\,|z'(t)|.
+\]
+积分即得
+\[
+ L(l^*)=\int_l|f'(z)|\,|\,\mathrm dz|.
+\]
+写 $f=u+iv$。柯西--黎曼方程给
+\[
+ \left|\frac{\partial(u,v)}{\partial(x,y)}\right|
+ =|u_xv_y-u_yv_x|=u_x^2+u_y^2=|f'(z)|^2.
+\]
+单叶性保证一一换元，故
+\[
+ \operatorname{Area}(D^*)=\iint_D|f'(z)|^2\,\mathrm dx\,\mathrm dy.
+\]
+若曲线本身有自交，长度按参数遍历次数计算。
+
+\item \textbf{面积估计（原题缺少必要条件）。}
+原题只假设 $f$ 在可求面积区域 $D$ 内解析且 $|f|\le1$，结论并不成立。反例：取 $D=\mathbb D$、$f(z)=z^2$，则
+\[
+ \iint_{\mathbb D}|f'(z)|^2\,\mathrm dA
+ =\int_0^{2\pi}\int_0^1 4r^2r\,\mathrm dr\,\mathrm d\theta
+ =2\pi>\pi.
+\]
+若补充 $f$ 单叶，则由第1题面积公式，$f(D)\subset\overline{\mathbb D}$，所以
+\[
+ \iint_D|f'(z)|^2\,\mathrm dA
+ =\operatorname{Area}(f(D))\le\pi.
+\]
+因此此题应核对原书是否漏排“单叶”二字；不能按现存题面直接判为真。
+
+\item \textbf{证明三个函数单叶。}
+\begin{enumerate}
+\item 设 $F(z)=z+\frac1n z^n$，其中 $n\ge1$。若 $z_1\ne z_2$ 且 $|z_j|<1$，则
+\[
+ \frac{F(z_1)-F(z_2)}{z_1-z_2}
+ =1+\frac1n\sum_{k=0}^{n-1}z_1^{n-1-k}z_2^k.
+\]
+右端第二项模严格小于1，故商不为0。
+\item 对 $F(z)=z/(1-z)^3$，
+\[
+ F(z_1)-F(z_2)=
+ \frac{(z_1-z_2)\{1-z_1z_2(3-z_1-z_2)\}}
+ {(1-z_1)^3(1-z_2)^3}.
+\]
+当 $|z_1|,|z_2|<1/2$ 时，
+$|z_1z_2(3-z_1-z_2)|<\frac14(3+1)=1$，故 $z_1\ne z_2$ 时函数值不同。
+\item $F(z)=z+z^2$ 满足
+\[
+ F(z_1)-F(z_2)=(z_1-z_2)(1+z_1+z_2).
+\]
+因 $|z_1+z_2|<1$，第二因子不为0。
+\end{enumerate}
+
+\item \textbf{导数不为零的范围。}
+由
+\[
+ f'(z)=z+\sum_{n=3}^\infty a_nz^{n-1}
+\]
+及柯西估计（先在半径 $r<R$ 的圆周估计，再令 $r\to R^-$），
+$|a_n|\le M/R^{n-1}$。故
+\[
+ |f'(z_0)|\ge |z_0|-M\sum_{n=3}^\infty
+ \left(\frac{|z_0|}{R}\right)^{n-1}
+ =|z_0|-\frac{M|z_0|^2}{R(R-|z_0|)}.
+\]
+若 $0<|z_0|<R^2/(M+R)$，右端严格为正。由局部反函数定理，$f$ 在 $z_0$ 的某邻域内单叶。
+
+\item \textbf{矩阵表示下的反函数。}
+设
+$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，
+$A^{-1}=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}$。
+由 $AA^{-1}=I$，对应的莫比乌斯变换互为反函数，故
+\[
+ z=\frac{\alpha w+\beta}{\gamma w+\delta}.
+\]
+矩阵仅确定到非零倍数，故表示唯一性按比例理解。
+
+\item \textbf{复合函数的矩阵。}
+若 $w=M_1(w_1)$、$w_1=M_2(z)$，则复合变换矩阵为 $M_1M_2$。直接代入分式，分子、分母系数正是矩阵乘积的两行。
+
+\item \textbf{求指定的莫比乌斯变换。}
+\begin{enumerate}
+\item
+\[
+ w=\frac{-2iz-2i}{4z-1-5i}.
+\]
+代入 $z=-1,i,1+i$，分别得 $0,2i,1-i$。
+\item
+\[
+ w=\frac{iz+2+i}{z+1}.
+\]
+代入 $z=-1,\infty,i$，分别得 $\infty,i,1$。
+\end{enumerate}
+
+\item \textbf{最小模原理。}
+若无零点的非恒定解析函数 $f$ 在内点达到模的最小值，则 $1/f$ 解析且在该点达到模的最大值。最大模原理迫使 $1/f$、从而 $f$ 为常数，矛盾。
+
+\item \textbf{圆盘内存在零点。}
+反设 $f$ 在闭圆盘 $|z|\le a$ 内无零点，则 $1/f$ 在该圆盘邻域解析。边界上 $|1/f|<1/m$，由最大模原理
+\[
+ \frac1{|f(0)|}\le\max_{|z|=a}\frac1{|f(z)|}<\frac1m,
+\]
+推出 $|f(0)|>m$，与题设矛盾。
+
+\item \textbf{施瓦茨--皮克不等式。}
+令
+\[
+ \phi_a(z)=\frac{z-a}{1-\bar a z},\qquad
+ \phi_b(w)=\frac{w-b}{1-\bar b w},\quad b=f(a).
+\]
+函数 $F=\phi_b\circ f\circ\phi_a^{-1}$ 把单位圆盘映入自身且 $F(0)=0$。施瓦茨引理给 $|F(\zeta)|\le|\zeta|$，换回变量即得题设不等式。
+
+\item \textbf{单位圆盘的保形自同构。}
+设 $f$ 为单位圆盘自同构且 $f(a)=0$。由第10题，
+$|f(z)|\le|\phi_a(z)|$。对 $f^{-1}$ 在0处应用同一不等式，得反向不等式，故
+$|f(z)|=|\phi_a(z)|$。商 $f/\phi_a$ 在 $a$ 处可去且模恒为1，故
+\[
+ f(z)=e^{i\theta}\frac{z-a}{1-\bar a z}.
+\]
+
+\item \textbf{两个区域到上半平面的映射。}
+\begin{enumerate}
+\item 当 $\pi<\operatorname{Im}z<2\pi$ 时，$e^z$ 的像在下半平面，故
+\[
+ w=-e^z
+\]
+将该带形双射到上半平面。
+\item 去掉正虚轴 $\{iy:y\ge0\}$ 后，取辐角
+$-\frac{3\pi}{2}<\arg z<\frac\pi2$ 的平方根分支
+\[
+ \sqrt z=\exp\!\left(\frac12(\ln|z|+i\arg z)\right).
+\]
+其辐角范围为 $(-3\pi/4,\pi/4)$，因此
+\[
+ w=e^{3\pi i/4}\sqrt z
+\]
+将该割平面双射到上半平面。原答案中的 $e^{-\pi i/4}$ 只会得到下半平面，符号应改。
+\end{enumerate}
+
+\item \textbf{直线在平方映射下的像。}
+令 $w=z^2=u+iv$，则 $u=x^2-y^2,\ v=2xy$。
+\begin{enumerate}
+\item $x=C_1\ne0$ 的像为
+$u=C_1^2-v^2/(4C_1^2)$；$C_1=0$ 时为负实半轴。
+\item $y=C_2\ne0$ 的像为
+$u=v^2/(4C_2^2)-C_2^2$；$C_2=0$ 时为正实半轴。
+\item $u=C_3$ 的原像满足 $x^2-y^2=C_3$，是双曲线；$C_3=0$ 时退化为两条直线 $y=\pm x$。
+\item $v=C_4$ 的原像满足 $2xy=C_4$，是等轴双曲线；$C_4=0$ 时退化为两坐标轴。
+\end{enumerate}
+
+\item \textbf{三个区域的保形映射。}
+\begin{enumerate}
+\item 椭圆半轴为 $5/4,3/4$，焦点为 $\pm1$。Joukowski 映射
+$z=(\omega+\omega^{-1})/2$ 把 $|\omega|=2$ 映成该椭圆，外部映成椭圆外部。因此
+\[
+ w=\frac{z+\sqrt{z^2-1}}2
+\]
+为所求映射，平方根分支取 $\sqrt{z^2-1}\sim z$（$z\to\infty$），使 $w\sim z$。
+\item 两支之间的区域为 $D=\{x+iy:x^2-y^2<1\}$。取
+\[
+ q=\frac{z+\sqrt{z^2-2}}{\sqrt2},\qquad \sqrt{-2}=i\sqrt2.
+\]
+则 $q$ 把 $D$ 双射到扇形 $\pi/4<\arg q<3\pi/4$：其边界两条射线对应双曲线两支，且 $z=(q+q^{-1})/\sqrt2$。故
+\[
+ w=(e^{-i\pi/4}q)^2
+ =-\frac i2\left(z+\sqrt{z^2-2}\right)^2
+\]
+把该扇形映成上半平面。平方根分支由 $q(0)=i$ 确定。
+\item 抛物线边界可参数化为 $w=(t+i)^2$，$t\in\mathbb R$。在左侧区域取辐角 $0<\arg w<2\pi$ 的平方根分支，则 $\sqrt w$ 的像为 $\operatorname{Im}\sqrt w>1$。故
+\[
+ \zeta=\sqrt w-i
+\]
+把抛物线左侧映成上半平面。
+\end{enumerate}
+
+\item \textbf{单位圆盘到上半平面的指定对应。}
+\begin{enumerate}
+\item
+\[
+ w=i\frac{1-z}{1+z}
+\]
+把 $-1,1,i$ 分别映成 $\infty,0,1$。
+\item
+\[
+ w=\frac{z-1}{(2i-1)z+(2i+1)}
+\]
+把 $-1,1,i$ 分别映成 $-1,0,1$。
+\end{enumerate}
+两式的极点、边界像和一个内部点的像可核对其值域为上半平面。
+
+\item \textbf{上半平面的指定对应。}
+\begin{enumerate}
+\item
+\[
+ w=\frac{z+1}{1-z}
+\]
+把 $-1,0,1$ 映成 $0,1,\infty$。
+\item
+\[
+ w=\frac1{1-z}
+\]
+把 $\infty,0,1$ 映成 $0,1,\infty$。
+\end{enumerate}
+两变换的实系数矩阵行列式均为正，故上半平面映到自身。
+
+\item \textbf{单位圆盘的自同构。}
+\[
+ w=\frac{2z+1}{z+2}
+ =\frac{z+\frac12}{1+\frac12z}.
+\]
+这是 $a=-1/2$、相位因子为1的圆盘自同构，且 $f(0)=1/2$、$f'(0)=3/4>0$。
+
+\item \textbf{阿波罗尼斯圆的对称点。}
+当 $k>0$ 且 $k\ne1$ 时，
+$|z-z_1|=k|z-z_2|$ 的圆心与半径分别为
+\[
+ c=\frac{z_1-k^2z_2}{1-k^2},\qquad
+ R=\frac{k|z_1-z_2|}{|1-k^2|}.
+\]
+两点 $z_1,z_2$ 与圆心共线，且
+\[
+ |z_1-c|\,|z_2-c|=R^2,
+\]
+故它们关于该圆对称。若 $k=1$，轨迹是垂直平分线，应按广义圆理解，$z_1,z_2$ 关于该直线镜像。
+
+\item \textbf{单位圆盘去掉半开线段的映射。}
+令
+\[
+ T(z)=z+\frac1z,\qquad
+ s=\frac{4T(z)-1}{9},\qquad
+ w=s-\sqrt{s^2-1},
+\]
+其中平方根分支满足 $\sqrt{s^2-1}\sim s$（$s\to\infty$）。Joukowski 映射 $T$ 将 $0<|z|<1$ 双射到 $\widehat{\mathbb C}\setminus[-2,2]$；被去掉的线段 $[1/2,1)$ 映成 $(2,5/2]$，故整个区域的像为 $\widehat{\mathbb C}\setminus[-2,5/2]$。仿射变换 $s=(4T-1)/9$ 将该割线化为 $[-1,1]$，而 $s-\sqrt{s^2-1}$ 将割线补域双射到单位圆盘。$z=0$ 处按极限补定义 $w=0$。原答案所列代数式在边界点 $z=-1$ 不能落在单位圆周上，未通过边界核验，故以此推导式替换。
+
+\item \textbf{四个区域的保形映射。}
+\begin{enumerate}
+\item 两圆盘公共部分由
+\[
+ \zeta=\frac{2z-1+i\sqrt3}{2z-1-i\sqrt3}
+\]
+映成扇形 $2\pi/3<\arg\zeta<4\pi/3$。取该扇形上的幂分支 $\eta=\zeta^{3/2}$，其像为下半平面；于是
+\[
+ w=\frac{\zeta^{3/2}+i}{\zeta^{3/2}-i}
+\]
+映成单位圆盘。
+\item 取扇形分支 $\zeta=z^{\pi/a}$，使 $0<\arg\zeta<\pi$。先令 $\eta=(\zeta+1)/(\zeta-1)$，将上半单位圆盘映成第三象限；$\eta^2$ 落在上半平面。故
+\[
+ w=\frac{(\zeta+1)^2-i(\zeta-1)^2}
+ {(\zeta+1)^2+i(\zeta-1)^2}
+\]
+为所求映射。
+\item 夹在两圆之间的非空区域为
+$|z|<2,\ |z-1|>1$。令 $\zeta=z/(z-2)$，该区域映成条带 $0<\operatorname{Re}\zeta<1/2$；再令 $\eta=e^{2\pi i\zeta}$ 映成上半平面，最后
+\[
+ w=\frac{e^{2\pi i\zeta}-i}{e^{2\pi i\zeta}+i}
+\]
+映成单位圆盘。
+\item
+\[
+ w=\frac1\pi\Log\!\left(-i\frac{z+1}{z-1}\right),
+ \qquad 0<\arg\!\left(-i\frac{z+1}{z-1}\right)<\pi,
+\]
+把单位圆盘映成条带 $0<\operatorname{Im}w<1$。边界点 $-1,1,i$ 分别对应 $\infty,\infty,i$（以边界极限理解）。
+\end{enumerate}
+
+\item \textbf{整函数的级与 Taylor 系数。}
+设 $f(z)=\sum_{n=0}^\infty a_nz^n$ 为正有限级 $\rho$ 的整函数，$M(r)=\max_{|z|=r}|f(z)|$，并记 $\ln^+x=\max\{\ln x,0\}$。
+\begin{enumerate}
+\item 由最大模原理，$M(r)$ 随 $r$ 单调不减。
+\item 对 $\Phi(r)=e^{r^p}/r^t$，求导 $\ln\Phi=r^p-t\ln r$，极小点为 $r=(t/p)^{1/p}$，最小值为
+\[
+ \exp\!\left(\frac tp(1+\ln p-\ln t)\right).
+\]
+若 $p>\rho$，充分大 $r$ 时 $M(r)\le e^{r^p$。柯西估计给
+$|a_n|\le M(r)r^{-n}$。取 $r=(n/p)^{1/p}$，则
+\[
+ \limsup_{n\to\infty}\frac{\ln|a_n|}{n\ln n}\le-\frac1p.
+\]
+令 $p\downarrow\rho$ 得上界 $-1/\rho$。
+\item 对 $\Psi(t)=r^t t^{-t/p}$，有
+\[
+ \frac{\mathrm d}{\mathrm dt}\ln\Psi(t)=\ln r-\frac{\ln t+1}{p},
+\]
+故最大点 $t=r^p/e$，最大值 $\exp(r^p/e)$。若
+$L=\limsup_{n\to\infty}\ln|a_n|/(n\ln n)<-1/\rho_1$，选 $0<p<\rho_1$ 使 $L<-1/p$。充分大 $n$ 时 $|a_n|\le n^{-n/p}$，故
+\[
+ M(r)\le\sum_{n=0}^\infty|a_n|r^n
+ \le 2m(2r),\qquad m(r)=\sup_n|a_n|r^n,
+\]
+而上式最大值估计给 $m(r)\le C e^{r^p/e}$（有限个初始项并入常数）。因此 $f$ 的级不超过 $p<\rho_1$。
+\item （2）给出 $\limsup\le-1/\rho$；若严格小于，则（3）推出级小于 $\rho$，矛盾。因此
+\[
+ \rho\quad\Longleftrightarrow\quad
+ \limsup_{n\to\infty}\frac{\ln|a_n|}{n\ln n}=-\frac1\rho.
+\]
+\end{enumerate}
+原题及答案中个别位置将 $\limsup$ 排成 $\lim$；一般只能保证上述上极限公式。
+
+\item \textbf{单位圆盘内解析函数的级与系数。}
+设幂级数收敛半径为1，且
+\[
+ \rho=\lim_{r\to1^-}
+ \frac{\ln^+\ln^+M(r)}{\ln\frac1{1-r}},
+ \qquad 0<\rho<\infty.
+\]
+\begin{enumerate}
+\item 令 $r=e^{-\sigma}$。因 $1-e^{-\sigma}\sim\sigma$，故
+\[
+ \ln\frac1{1-e^{-\sigma}}=\ln\frac1\sigma+o(1),
+\]
+从而得到相应的 $\limsup_{\sigma\to0^+}$ 表达式。
+\item 对 $\Phi(\sigma)=\exp(\sigma^{-p}+t\sigma)$，极小点满足
+$\sigma=(p/t)^{1/(p+1)}$，最小值为
+\[
+ \exp\!\left((p+1)(t/p)^{p/(p+1)}\right).
+\]
+若 $p>\rho$，小 $\sigma$ 时 $M(e^{-\sigma})\le e^{\sigma^{-p}}$。柯西估计
+$|a_n|\le M(e^{-\sigma})e^{n\sigma}$，取
+$\sigma=(p/n)^{1/(p+1)}$，得
+\[
+ \limsup_{n\to\infty}
+ \frac{\ln^+\ln^+|a_n|}{\ln n}
+ \le\frac{p}{p+1}.
+\]
+令 $p\downarrow\rho$ 得上界 $\rho/(\rho+1)$。
+\item 令 $q=\limsup\ln^+\ln^+|a_n|/\ln n$。若
+$q<\rho_1/(\rho_1+1)$，取 $0<p<\rho_1/(\rho_1+1)$ 且 $q<p$。充分大 $n$ 时 $|a_n|\le e^{n^p}$。对 $0<\eta<1$，
+\[
+ M(e^{-\sigma})
+ \le m(e^{-(1-\eta)\sigma})
+ \sum_{n=0}^\infty e^{-n\eta\sigma},
+ \qquad m(r)=\sup_n|a_n|r^n.
+\]
+由 $\exp(t^p)e^{-\tau t}$ 的最大值
+$\exp((1-p)(p/\tau)^{p/(1-p)})$，可得
+$\ln M(e^{-\sigma})=O(\sigma^{-p/(1-p)})+O(\ln(1/\sigma))$。于是函数的级不超过 $p/(1-p)<\rho_1$。
+\item 结合（2）、（3）得
+\[
+ \rho\quad\Longleftrightarrow\quad
+ \limsup_{n\to\infty}
+ \frac{\ln^+\ln^+|a_n|}{\ln n}
+ =\frac{\rho}{\rho+1}.
+\]
+原题第（3）、（4）小题分母中的 $n\ln n$ 应为 $\ln n$；否则与（2）及标准系数判据不一致。第（2）小题的指数应为 $e^{t\sigma}$，不是 $e^{i\sigma}$。
+\end{enumerate}
+
+\item \textbf{递增单连通区域列与归一化映射。}
+设 $0\in D_1\subset D_2\subset\cdots$ 均为单连通区域，$f_n:D_n\to\mathbb D$ 为满足 $f_n(0)=0,f_n'(0)>0$ 的归一化映射，$g_n=f_n^{-1}$。
+\begin{enumerate}
+\item $D=\bigcup_nD_n$ 是区域。任一闭曲线像为紧集，故包含于某个 $D_N$；该曲线在单连通区域 $D_N$ 内可缩，故 $D$ 单连通。
+\item 设 $R_n$ 为 $D_n$ 内以0为心的最大圆盘半径。对 $|z|<R_n$ 应用施瓦茨引理于 $f_n(R_n\zeta)$，得
+\[
+ |f_n(z)|\le |z|/R_n.
+\]
+令 $z=g_n(w)$，得 $|g_n(w)|\ge R_n|w|$。在0处取导数并利用 $g_n'(0)>0$，得 $g_n'(0)\ge R_n$。
+\item 若 $D=\mathbb C$，任意闭圆盘最终包含于某个 $D_N$，故 $R_n\to\infty$，进而 $g_n'(0)\to\infty$。反之，若 $D\ne\mathbb C$，取归一化黎曼映射 $\phi:D\to\mathbb D$。函数 $\phi\circ g_n$ 是圆盘自映射且在0取0，施瓦茨引理给
+\[
+ \phi'(0)g_n'(0)\le1.
+\]
+故 $\{g_n'(0)\}$ 有界。于是 $D=\mathbb C$ 当且仅当 $\{g_n'(0)\}$ 无界。
+\item 若 $D=\mathbb C$，则 $R_n\to\infty$。对任意紧集 $K\subset\{0<|w|<1\}$，取 $\varepsilon=\min_{w\in K}|w|>0$。由（2），
+\[
+ \min_{w\in K}|g_n(w)|\ge R_n\varepsilon\longrightarrow\infty.
+\]
+因此 $g_n$ 在该穿孔圆盘的每个紧集上一致趋于无穷远。
+\end{enumerate}
 \end{enumerate}
 
 \chapter*{附录三：同伦与同调（勘误）}
