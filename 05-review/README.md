@@ -1,6 +1,6 @@
 # 复变函数与积分变换复习讲义
 
-七份 PDF 的主题去重合编第九轮终审稿（五批收尾已提交，编译尚未验收）
+七份 PDF 的主题去重合编第十轮终审稿（五批收尾后补审，编译尚未验收）
 
 - A：《复变函数总复习纲要》，38 页；张祖锦，2013 年。
 - B：《复变函数与积分变换复习提纲》，13 页。
@@ -167,3 +167,9 @@ A原PDF第1页封面标题为《钟玉泉编复变函数总复习纲要》，作
 首次触发的构建：[Actions run 46091560076](https://github.com/jackxiang0329-source/ruoshui-complex-analysis/actions/runs/46091560076)，结果 failure。运行约2秒即结束，任务steps为空，日志下载返回BlobNotFound，构建产物数为0。不能据此判断失败究竟由GitHub额度、执行器、账户限制或其他原因造成，也不能声称XeLaTeX已真正执行。本地复测仍无法解析github.com、raw.githubusercontent.com及api.github.com，且kpsewhich elegantbook.cls未找到本地类文件；本地XeLaTeX和latexmk已存在。未生成或提交PDF，未完成中文字体、公式溢出、分页或视觉检查。后续可由可用的GitHub runner或本地完整TeX环境重新运行该构建。
 
 正文现为1783行、91个例题环境、10章及1附录。第五批提交完成，正文目录仍仅3个文件，另增1个仓库级编译流程。五批是执行分组而非质量验收率；原D、E、F、G剩余表格和图形的逐项核验、全部原图重绘、全稿独立复审及实际编译验收仍未完全闭合，不将本稿标记为正式定稿。
+
+## 第十轮：实际字体测试与公式复核
+
+- 重新读取C第14–18、23–24、27、39–41页及E第1–2、22–24页的原始页面图像，补齐C题3.1原函数积分、4.3逐项积分误差证明及4.17解析延拓的准确条件；修正解析函数列与项级数术语，明确双边Laplace绝对收敛域的区间性质、全平面情形及端点限制，紧支撑为整函数的充分而非必要条件。增加E线性时不变定义、冲激高阶尺度、离散斜坡的差分边界说明。不新增例题环境，避免重复。
+- 本地实际执行 XeLaTeX 最小测试（ctexbook + 官方模板所用 fontspec 字体配置、数学包与 tcolorbox），原配置失败：texgyreheros-regular.otf 缺失。改用 lmsans10 的 regular、bold、oblique、boldoblique OTF 文件后 latexmk 退出码0，生成1页测试PDF；检查日志无 Missing character、Undefined control sequence、Overfull，pdftotext 可提取中文，页面渲染人工检查无明显缺字或裁切。此为字体与公式的独立最小测试，**不是整个 ElegantBook 讲义编译**。据实将字体回退补丁写入 elegantbook.cls，保留原授权声明并标记为本仓库修改版，优先使用原 Heros 字体。
+- 最新源码 1810 行、91 个例题环境、10章与1附录，源文件环境嵌套及括号静态核查通过。模板补丁和正文均已远端回读。新增GitHub Actions运行记录：46092336006 (.github/workflows/latex.yml, completed/failure, 已记录步骤 0)；46092335964 (.github/workflows/review-build.yml, completed/failure, 已记录步骤 0)；46092305199 (.github/workflows/latex.yml, completed/failure, 已记录步骤 0)；46092305190 (.github/workflows/review-build.yml, completed/failure, 已记录步骤 0)。尚未取得全书有效构建日志及PDF，不能将字体测试结果当作全书编译成功。原图及变换表剩余条目仍需逐项核验。
