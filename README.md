@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-十五本教材的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+十九本教材的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -20,5 +20,9 @@
 | 沙巴特《复分析导论（第一卷，第四版）》 | [`14-shabat-introduction/`](14-shabat-introduction/) |
 | 龚昇《简明复分析》 | [`15-gong-sheng/`](15-gong-sheng/) |
 | Walter Rudin《实分析与复分析（原书第三版）》 | [`16-rudin-real-complex/`](16-rudin-real-complex/) |
+| 电子工程中的积分变换与复变函数（暂名，原书封面缺失） | [`17-electronic-engineering-transforms/`](17-electronic-engineering-transforms/) |
+| 张元林《工程数学·积分变换（第五版）》 | [`18-zhang-yuanlin/`](18-zhang-yuanlin/) |
+| 熊辉《工科积分变换及其应用》 | [`19-xiong-hui/`](19-xiong-hui/) |
+| 陈文鑫、鲍程红、郑子含《线性代数与积分变换》 | [`20-chen-bao-zheng/`](20-chen-bao-zheng/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
