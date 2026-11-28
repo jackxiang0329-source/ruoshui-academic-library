@@ -1566,64 +1566,164 @@ A_\rho=\begin{pmatrix}d_1&\rho\sqrt{d_1d_2}\\
 % SOURCE-CHAPTER 13
 \guidechapter{13}{奇异值分解、广义逆与低秩逼近}{奇异值分解、正交投影、矩阵范数}
 \guideitem{Penrose 条件与最小范数}{证明}{2}{
-在 SVD 基中把非零奇异值取倒数并转置尺寸。四条件先确定两侧乘积为像与行空间投影，再固定唯一非零块。最小二乘解的零空间分量必须为零才范数最小。
+设 $A=U\Sigma V^{\mathsf T}$ 为完整奇异值分解，秩为 $r$，正奇异值块为 $D=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$。定义 $A^\dagger=V\Sigma^\dagger U^{\mathsf T}$，其中 $\Sigma^\dagger$ 的非零块为 $D^{-1}$，其余为零。直接相乘得四条件
+\[
+AA^\dagger A=A,\quad A^\dagger AA^\dagger=A^\dagger,\quad
+(AA^\dagger)^{\mathsf T}=AA^\dagger,\quad
+(A^\dagger A)^{\mathsf T}=A^\dagger A.
+\]
+证明唯一性：若 $G$ 满足四条件，写 $V^{\mathsf T}GU$ 的分块为 $\begin{psmallmatrix}B&C\\E&F\end{psmallmatrix}$，第一式给 $DBD=D$，故 $B=D^{-1}$；两自伴条件分别强制 $C=0,E=0$；第二式遂强制 $F=0$。所以 $G=A^\dagger$。设 $b$ 在左奇异基中的坐标为 $(b_1,b_0)$，$x$ 在右奇异基中为 $(x_1,x_0)$，则残差平方为 $\|Dx_1-b_1\|^2+\|b_0\|^2$。最小二乘解恰为 $x_1=D^{-1}b_1$、$x_0$ 任意；范数最小唯一要求 $x_0=0$，所得即 $A^\dagger b$。
 }
 \guideitem{Frobenius 最优低秩逼近}{证明}{3}{
-固定近似矩阵的行空间 $W$，最优为 $AP_W$，误差平方为 $\|A\|_F^2-\operatorname{tr}(P_W A^{\mathsf T}A)$。由 Ky Fan 原理取前 $n$ 个右奇异方向，重根时在临界空间任取合适维数。
+令目标秩为 $k=n$，奇异值降序排列。对任意秩至多 $k$ 的近似 $X$，设其行空间为 $W$、正交投影为 $P$，则 $X=XP$。由右侧两个正交投影分解，
+\[
+\|A-X\|_F^2=\|A(I-P)\|_F^2+\|AP-X\|_F^2.
+\]
+故固定 $W$ 时最佳选择为 $X=AP$，第一项等于 $\|A\|_F^2-\operatorname{tr}(PA^{\mathsf T}A)$。Ky Fan 极值原理给最大迹为 $\sum_{i=1}^k\sigma_i^2$；由于题设至少有 $k+1$ 个正奇异值，最佳 $W$ 必为 $k$ 维。因此最小误差平方为 $\sum_{i>k}\sigma_i^2$，截断 SVD 达到。令 $\alpha=\sigma_k^2$，$E_>$ 与 $E_=$ 分别为 $A^{\mathsf T}A$ 中特征值严格大于及等于 $\alpha$ 的谱空间。全部最优近似恰为 $AP_W$，其中 $W=E_>\oplus L$、$L\subset E_=$、$\dim L=k-\dim E_>$。这是 Ky Fan 取等条件及第二个平方项为零的共同要求；$\sigma_k=\sigma_{k+1}$ 时临界空间内有真正的选择自由度。
 }
 \guideitem{谱范数的最佳低秩近似}{构造}{3}{
-任何秩至多 $n$ 的矩阵的核都与前 $n+1$ 个右奇异方向相交，给下界 $\sigma_{n+1}$。截断 SVD 取等；满秩时将保留的最大奇异值再小幅增大不超过该误差界，仍取等。
+设 $A=U\Sigma V^{\mathsf T}$，目标秩为 $k=n$，矩阵阶数为 $N=k+2$。任意秩至多 $k$ 的 $X$ 满足 $\dim\ker X\ge N-k$。令 $L=\operatorname{span}(v_1,\ldots,v_{k+1})$，维数公式给 $L\cap\ker X$ 中存在单位向量 $z$，于是
+\[
+\|A-X\|_2\ge\|(A-X)z\|=\|Az\|\ge\sigma_{k+1}.
+\]
+截断矩阵 $X_0=\sum_{i=1}^k\sigma_i u_iv_i^{\mathsf T}$ 的误差奇异值为舍弃的那些奇异值，故恰达到下界。若 $A$ 满秩，则 $\sigma_{k+1}>0$，取任意 $0<\varepsilon\le\sigma_{k+1}$，令 $X_1=X_0+\varepsilon u_1v_1^{\mathsf T}$。其秩仍为 $k$，在同一奇异基中残差对角项仅新增 $-\varepsilon$，因此 $\|A-X_1\|_2=\max(\varepsilon,\sigma_{k+1})=\sigma_{k+1}$。两矩阵不同，说明谱范数最佳逼近通常不唯一，即使临界奇异值不重合亦然。
 }
 \guideitem{最接近的列正交矩阵}{证明}{3}{
-化为最大化 $\operatorname{tr}(Q^{\mathsf T}A)$，SVD 对每个正奇异方向的配对系数至多为 $1$。若列数为 $n$，最小 Frobenius 距离为 $\sqrt{\sum_{j=1}^n(\sigma_j(A)-1)^2}$，零奇异值也计入。全秩时唯一为极分解等距因子，降秩时在零右奇异空间任取到剩余左正交补的等距延拓。
+设 $A$ 为 $m\times n$ 矩阵、$m\ge n$，取完整 SVD，其正奇异值为 $\sigma_1,\ldots,\sigma_r$。对 $Q^{\mathsf T}Q=I_n$，
+\[
+\|A-Q\|_F^2=\|A\|_F^2+n-2\operatorname{tr}(Q^{\mathsf T}A).
+\]
+迹为 $\sum_{i=1}^r\sigma_i\langle Qv_i,u_i\rangle\le\sum_{i=1}^r\sigma_i$，因为两向量均单位。取等当且仅当每个正奇异方向满足 $Qv_i=u_i$。若满列秩，所有右奇异向量组成基，故唯一最优矩阵为 $\sum_{i=1}^n u_iv_i^{\mathsf T}=A(A^{\mathsf T}A)^{-1/2}$。最小距离为
+\[
+\left(\sum_{i=1}^n(\sigma_i-1)^2\right)^{1/2},
+\]
+其中缺失的奇异值按零计。若降秩，先固定正奇异方向的映射，再在 $\ker A$ 上任选到 $\operatorname{im}(A)^\perp$ 的线性等距嵌入；因 $m-r\ge n-r$，总能选取。这给出全部最优延拓，零奇异方向不能简单地用零映射替代。
 }
 \guideitem{满秩分解的广义逆反序}{证明}{2}{
-$X^\dagger X=I$ 和 $YY^\dagger=I$，代入四条 Penrose 条件。失效例取 $X=\begin{psmallmatrix}1&1\\0&0\end{psmallmatrix}$、$Y=\operatorname{diag}(1,0)$，乘积的广义逆和反序结果不同。
+设 $X$ 满列秩、$Y$ 满行秩，内维数为 $r$。于是 $X^\dagger X=I_r$、$YY^\dagger=I_r$，且 $XX^\dagger,Y^\dagger Y$ 均为正交投影。令 $G=Y^\dagger X^\dagger$，则
+\[
+AG=XX^\dagger,\qquad GA=Y^\dagger Y.
+\]
+这两个乘积自伴；再由 $XX^\dagger X=X$、$Y^\dagger YY^\dagger=Y^\dagger$ 得 $AGA=A$、$GAG=G$。四个 Penrose 条件全部满足，故 $A^\dagger=G$。若满秩条件失效，取 $X=\begin{psmallmatrix}1&1\\0&0\end{psmallmatrix}$、$Y=\operatorname{diag}(1,0)$，则 $XY=\operatorname{diag}(1,0)$，其广义逆仍为自身；而 $X^\dagger=\tfrac12\begin{psmallmatrix}1&0\\1&0\end{psmallmatrix}$、$Y^\dagger=Y$，故 $Y^\dagger X^\dagger=\tfrac12\operatorname{diag}(1,0)$，与 $(XY)^\dagger$ 不同。
 }
 \guideitem{指定零向量的最小扰动}{构造}{2}{
-由 $Eu=-Au$ 得 $\|E\|_2\ge\|Au\|$，$E=-Au u^{\mathsf T}$ 取等。再选最小奇异值和相应的右奇异向量，得全局最小。
+固定单位向量 $u$，约束 $(A+E)u=0$ 等价于 $Eu=-Au$，因此任何可行扰动均满足 $\|E\|_2\ge\|Au\|$。取 $E_0=-(Au)u^{\mathsf T}$，则 $E_0u=-Au$，且秩一矩阵的谱范数为两因子范数的乘积，所以 $\|E_0\|_2=\|Au\|$。因 $A$ 可逆，$Au\ne0$，该扰动确为秩一。再对单位 $u$ 最小化，由 SVD 得 $\min_{\|u\|=1}\|Au\|=\sigma_{\min}(A)>0$。取最小奇异值对应单位右奇异向量 $v$，令 $w=Av/\sigma_{\min}$，则全局最优扰动为
+\[
+E_*=-\sigma_{\min}(A)wv^{\mathsf T}.
+\]
+任何使 $A+E$ 奇异的扰动都存在单位核向量，因而也满足这一全局下界。若最小奇异值有重数，可在其整个右奇异子空间内任选单位向量。
 }
 \guideitem{正则化解的零参数展开}{计算}{3}{
-每个正奇异方向的系数为 $\sigma_j\langle u_j,b\rangle/(\sigma_j^2+\alpha)$，其余系数为零。极限是 $A^\dagger b$，改变量的一阶系数为 $-\langle u_j,b\rangle/\sigma_j^3$。
+设 $A$ 的正奇异值为 $\sigma_i$、左右奇异向量为 $u_i,v_i$（$1\le i\le r$）。目标函数严格凸，因为正规矩阵 $A^{\mathsf T}A+\alpha I$ 正定，故唯一解为
+\[
+x_\alpha=(A^{\mathsf T}A+\alpha I)^{-1}A^{\mathsf T}b
+=\sum_{i=1}^r\frac{\sigma_i\langle u_i,b\rangle}{\sigma_i^2+\alpha}v_i.
+\]
+在 $\ker A$ 中的坐标为零。逐项取极限得 $x_\alpha\to A^\dagger b$，且对固定 $A,b$ 展开分母，
+\[
+x_\alpha-A^\dagger b
+=-\alpha\sum_{i=1}^r\frac{\langle u_i,b\rangle}{\sigma_i^3}v_i+O(\alpha^2).
+\]
+因此误差范数的一阶系数为 $\bigl(\sum_{i=1}^r|\langle u_i,b\rangle|^2/\sigma_i^6\bigr)^{1/2}$。若所有这些内积为零（包括 $A=0$），则 $x_\alpha=A^\dagger b=0$ 恒成立。这里常数可依赖固定矩阵的最小正奇异值，不声称在秩变化时仍有一致误差界。
 }
 \guideitem{对称扩张与广义逆}{计算}{2}{
-每个正特征对写成 $(u_j,v_j)/\sqrt2$，负特征向量改变一侧符号。重根时在正特征子空间任取正交基，取出的左右分量各自正交。$M^\dagger$ 的右上块为 $(A^\dagger)^{\mathsf T}$，左下块为 $A^\dagger$。
+设 $A$ 为 $m\times n$，$M$ 为相应实对称扩张。对每个正特征值 $\sigma>0$ 及单位特征向量 $(a,b)$，有 $Ab=\sigma a$、$A^{\mathsf T}a=\sigma b$。两式分别内积得 $\|a\|^2=\|b\|^2=1/2$，所以令 $u=\sqrt2a,v=\sqrt2b$ 就得到单位奇异向量对。对于同一正特征值的正交特征向量，两侧内积由交织方程相等，故各自均为零；不同特征值时，两侧分别是 $AA^{\mathsf T},A^{\mathsf T}A$ 的不同特征空间，也正交。负特征值对应 $(u,-v)/\sqrt2$；零特征空间为 $\ker A^{\mathsf T}\oplus\ker A$。故取每个正特征空间的任意正交基即可恢复全部正奇异向量对，重根时左右基必须同步旋转。对正负特征值分别取倒数，零值保持零，得到
+\[
+M^\dagger=\begin{pmatrix}0&(A^\dagger)^{\mathsf T}\\A^\dagger&0\end{pmatrix}.
+\]
 }
 \guideitem{正交 Procrustes 问题}{计算}{3}{
-对 $V^{\mathsf T}U=L\Sigma R^{\mathsf T}$ 作 SVD。最小值平方为 $2n-2\sum\sigma_j$，全部最优者为 $L\operatorname{diag}(I_r,Q_0)R^{\mathsf T}$，$Q_0$ 在零空间上任意正交。
+令 $C=V^{\mathsf T}U=L\Sigma R^{\mathsf T}$，其秩为 $r$，列数为 $n$。对任意正交 $Q$，有
+\[
+\|U-VQ\|_F^2=2n-2\operatorname{tr}(Q^{\mathsf T}C).
+\]
+置 $W=L^{\mathsf T}QR$，它仍为正交矩阵，迹为 $\sum_{i=1}^r\sigma_i(C)w_{ii}\le\sum_{i=1}^r\sigma_i(C)$。取等强制正奇异方向上的 $w_{ii}=1$。因为 $W$ 正交，若某对角元为一，则对应行列其余元素全零，故所有取等者恰为 $W=I_r\oplus W_0$，其中 $W_0$ 是任意 $(n-r)$ 阶正交矩阵。于是
+\[
+Q=L(I_r\oplus W_0)R^{\mathsf T},\qquad
+\min\|U-VQ\|_F=\sqrt{2n-2\sum_i\sigma_i(C)}.
+\]
+满秩时唯一为 $LR^{\mathsf T}$；若 $C=0$，每个正交 $Q$ 都最优。
 }
 \guideitem{奇异值的扰动与交错}{证明}{3}{
-用奇异值极小极大式和三角不等式给 Lipschitz 界，沿第一奇异对增加正量取等。秩一扰动时将试验空间与扰动核相交，维数只降一级；交换两矩阵得另一方向。
+对 $N$ 阶矩阵，奇异值极小极大公式为
+\[
+\sigma_j(A)=\min_{\dim L=N-j+1}\max_{\|x\|=1,x\in L}\|Ax\|.
+\]
+由 $\|(A+B)x\|\le\|Ax\|+\|B\|_2$ 得 $\sigma_j(A+B)\le\sigma_j(A)+\|B\|_2$，再交换两矩阵并将扰动改为 $-B$，即得绝对值界。取第一奇异向量对 $u_1,v_1$，令 $B=t u_1v_1^{\mathsf T}$（$t>0$），则第一奇异值增加 $t=\|B\|_2$，所以界可达。若 $\operatorname{rank}B=1$，取实现 $\sigma_j(A)$ 的试验空间 $L$，与 $\ker B$ 的交维数至少为 $N-j$，在其中选一个该维数子空间 $L'$。其上 $(A+B)x=Ax$，故极小极大式给 $\sigma_{j+1}(A+B)\le\sigma_j(A)$（$1\le j<N$）。同样对 $A+B$ 施加 $-B$，得 $\sigma_{j+1}(A)\le\sigma_j(A+B)$。零奇异值也包含在排序中，不要求扰动后满秩。
 }
 \guideitem{从正规方程恢复广义逆}{证明}{1}{
-在奇异向量坐标，各非零项为 $\sigma_j^{-2}\sigma_j$，等于 $\sigma_j^{-1}$，零项始终为零。正规方程上的同解自由度只位于原零空间。
+取完整 SVD $A=U\Sigma V^{\mathsf T}$，则 $A^{\mathsf T}A=V\Sigma^{\mathsf T}\Sigma V^{\mathsf T}$。在每个正奇异值方向，$(A^{\mathsf T}A)^\dagger A^{\mathsf T}$ 的系数为 $\sigma_i^{-2}\sigma_i=\sigma_i^{-1}$；在零奇异方向系数为零。因此
+\[
+(A^{\mathsf T}A)^\dagger A^{\mathsf T}=V\Sigma^\dagger U^{\mathsf T}=A^\dagger.
+\]
+空间解释：正规方程 $A^{\mathsf T}Ax=A^{\mathsf T}b$ 总相容，因为 $\ker(A^{\mathsf T}A)=\ker A$，故 $\operatorname{im}(A^{\mathsf T}A)=\operatorname{im}A^{\mathsf T}$。其在 $(\ker A)^\perp$ 上的限制正定且可逆，唯一确定该分量；零空间分量任意。广义逆正是选择零空间分量为零，得到最小范数最小二乘解，即使正规矩阵奇异亦无需普通逆。
 }
 \guideitem{核范数的对偶与唯一性}{证明}{3}{
-在 $A$ 的 SVD 基中，$\|B\|_2\le1$ 保证每个配对不超过 $1$。取等固定全部正奇异向量对，在两零方向间允许任意收缩；唯一恰需 $\operatorname{rank}A=\min(m,n)$。
+设 $A$ 为 $m\times n$、秩为 $r$，写 $A=\sum_{i=1}^r\sigma_i u_iv_i^{\mathsf T}$。若 $\|B\|_2\le1$，则
+\[
+\operatorname{tr}(B^{\mathsf T}A)=\sum_{i=1}^r\sigma_i u_i^{\mathsf T}Bv_i\le\sum_{i=1}^r\sigma_i=\|A\|_*.
+\]
+取 $B_0=\sum_{i=1}^r u_iv_i^{\mathsf T}$ 可达上界（$r=0$ 时取零）。若取等，每个正奇异方向都要求 $u_i^{\mathsf T}Bv_i=1$；Cauchy--Schwarz 及收缩性强制 $Bv_i=u_i$，同理 $B^{\mathsf T}u_i=v_i$。因此在完整左右奇异基中，全部取等者为 $B=U\begin{psmallmatrix}I_r&0\\0&C\end{psmallmatrix}V^{\mathsf T}$，其中 $C$ 为 $(m-r)\times(n-r)$ 的任意收缩矩阵。唯一性恰需该自由块至少一边维数为零，即 $r=\min(m,n)$；若两边维数均正，则零块与任意小非零秩一块给出不同最优者。
 }
 \guideitem{正交向量经矩阵后的夹角}{证明}{3}{
-把 $A^{\mathsf T}A$ 压缩在 $\operatorname{span}(x,y)$，若极值特征值为 $m^2,M^2$，二维旋转下归一化交叉项至多 $(M^2-m^2)/(M^2+m^2)$，取和差极值奇异向量实现。
+令 $G=A^{\mathsf T}A$，其最小、最大特征值为 $a>0,b\ge a$。在正交单位向量 $x,y$ 张成的平面上压缩 $G$，得到 $\begin{psmallmatrix}p&q\\q&r\end{psmallmatrix}$，其中 $p=\|Ax\|^2,r=\|Ay\|^2,q=\langle Ax,Ay\rangle$。该压缩的特征值 $\mu\le\nu$ 满足 $a\le\mu\le\nu\le b$，且 $pr-q^2=\mu\nu$、$p+r=\mu+\nu$。故
+\[
+\frac{q^2}{pr}=1-\frac{\mu\nu}{pr}
+\le1-\frac{4\mu\nu}{(\mu+\nu)^2}
+=\left(\frac{\nu-\mu}{\nu+\mu}\right)^2
+\le\left(\frac{b-a}{b+a}\right)^2.
+\]
+所以最佳常数为 $(\sigma_{\max}^2-\sigma_{\min}^2)/(\sigma_{\max}^2+\sigma_{\min}^2)$。若 $a<b$，取极值单位特征向量 $e,f$ 并令 $x=(e+f)/\sqrt2,y=(e-f)/\sqrt2$，压缩对角元相同且特征值恰为两端，全部取等。若 $a=b$，则 $G=aI$，所有正交对的交叉项为零。
 }
 \guideitem{最优秩一外积}{计算}{2}{
-固定单位左、右方向后最优系数为双线性配对。最大配对是 $\sigma_1$；最优外积为 $\sigma_1uv^{\mathsf T}$，其中 $v$ 是最大右奇异子空间内单位向量，$u=Av/\sigma_1$。
+任意非零秩一矩阵可写成 $suv^{\mathsf T}$，其中 $s>0$、$u,v$ 为单位向量。展开得
+\[
+\|A-suv^{\mathsf T}\|_F^2
+=\|A\|_F^2+s^2-2s\,u^{\mathsf T}Av
+\ge\|A\|_F^2+s^2-2s\sigma_1
+\ge\|A\|_F^2-\sigma_1^2.
+\]
+因 $A\ne0$，$\sigma_1>0$，取任意最大右奇异子空间中的单位向量 $v$，令 $u=Av/\sigma_1$、$s=\sigma_1$，即可达到两次等号。反之取等必须 $s=\sigma_1$ 且 $u^{\mathsf T}Av=\sigma_1$，由 Cauchy--Schwarz 及谱范数上界，强制 $\|Av\|=\sigma_1$、$u=Av/\sigma_1$，即 $v$ 属于最大右奇异子空间。因此全部最佳外积恰为 $Avv^{\mathsf T}$，最小距离为 $\sqrt{\|A\|_F^2-\sigma_1^2}$。最大奇异值简单时外积唯一（$v$ 的正负给同一外积）。
 }
 \guideitem{行列空间双正交时的奇异值}{证明}{2}{
-分别沿两行空间作为定义域正交分解、两列空间作为值域正交分解，矩阵是直和。因此非零奇异值合并，按各块取广义逆得到和式。
+设 $A,B$ 同尺寸，记行空间为 $R_A,R_B$、列空间为 $C_A,C_B$。由假设 $R_A\perp R_B$、$C_A\perp C_B$，定义域可正交分解为 $R_A\oplus R_B\oplus(R_A+R_B)^\perp$，值域同样按 $C_A,C_B$ 分解。由于 $\ker A=R_A^\perp$、$\ker B=R_B^\perp$，在这些正交基下 $A+B$ 的矩阵为两个各自满秩的有效块及零块的直和。分别对有效块作 SVD 即得到 $A+B$ 的 SVD，正奇异值多重集合恰为两者的并（重数相加）。将各正奇异值取倒数并交换左右基，便得到 $(A+B)^\dagger=A^\dagger+B^\dagger$。此论证允许某个矩阵为零或两者的非零奇异值重合。
 }
 \guideitem{奇异值的一阶变化}{计算}{3}{
-使用自伴块扩张的单特征值公式，得 $\sigma'_j=u_j^{\mathsf T}Ev_j$。最大正奇异值有重数时，右导数为相应左右子空间配对矩阵对称部分的最大特征值。
+对方向 $E$，考察自伴扩张
+\[
+M(t)=\begin{pmatrix}0&X+tE\\(X+tE)^{\mathsf T}&0\end{pmatrix}.
+\]
+其正特征值即正奇异值。若 $\sigma_j$ 单重且正，则对应单位特征向量为 $(u_j,v_j)/\sqrt2$，由单特征值微分公式，
+\[
+D\sigma_j(X)[E]=u_j^{\mathsf T}Ev_j.
+\]
+若最大奇异值 $\sigma>0$ 的重数为 $r$，取同步的左右奇异基矩阵 $U_1,V_1$，扩张的最大谱空间正交基为 $[U_1;V_1]/\sqrt2$。将方向矩阵压缩到该空间，得到对称矩阵 $\tfrac12(U_1^{\mathsf T}EV_1+V_1^{\mathsf T}E^{\mathsf T}U_1)$。由最大特征值右方向导数公式，$D_+\sigma_{\max}(X)[E]$ 等于该矩阵的最大特征值；左方向导数为其最小特征值。若 $X=0$，另有右导数 $\|E\|_2$，不能用正奇异值的配对公式。
 }
 \guideitem{斜投影的全部奇异值}{计算}{3}{
-在像与核的主角块上，非零奇异值为 $1/\sin\theta_i$。像维数多于主角数时多出的像方向垂直于核，每个额外方向补一个奇异值 $1$。
+设投影 $P$ 的像为 $U$、核为 $W$，二者互补。令 $F=P_{W^\perp}|_U:U\to W^\perp$，因 $\ker F=U\cap W=0$ 且两空间等维，故 $F$ 可逆。任意 $x=u+w$ 满足 $P_{W^\perp}x=Fu$，所以 $P=F^{-1}P_{W^\perp}$。从而 $P$ 的非零奇异值恰为 $F$ 的奇异值的倒数。令 $C=P_W|_U$，则 $F^*F=I_U-C^*C$。若像、核维数为 $p,q$，其 $\ell=\min(p,q)$ 个主角为 $\theta_i$，则 $C$ 的奇异值为 $\cos\theta_i$，当 $p>q$ 时在 $C^*C$ 的谱中另补 $p-q$ 个零值。由互补性知 $\theta_i>0$，故非零奇异值为 $1/\sin\theta_i$（$1\le i\le\ell$），并在 $p>q$ 时另有 $p-q$ 个一。其余 $q$ 个奇异值为零。主角等于 $\pi/2$ 的对应奇异值亦为一。
 }
 \guideitem{Frobenius 条件数的最小值}{计算}{1}{
-由 SVD 取倒数，$\|A\|_F\|A^{-1}\|_F\ge n$ 来自 Cauchy–Schwarz，等号恰需全部奇异值相等，即非零标量乘正交或酉矩阵。
+设 $A=U\operatorname{diag}(\sigma_1,\ldots,\sigma_n)V^{\mathsf T}$ 可逆，$\sigma_1\ge\cdots\ge\sigma_n>0$。则 $A^{-1}=V\operatorname{diag}(\sigma_1^{-1},\ldots,\sigma_n^{-1})U^{\mathsf T}$，因此按降序排列的逆矩阵奇异值为 $\sigma_n^{-1},\ldots,\sigma_1^{-1}$。Frobenius 条件数满足
+\[
+\kappa_F(A)=\|A\|_F\|A^{-1}\|_F
+=\sqrt{\sum_i\sigma_i^2}\sqrt{\sum_i\sigma_i^{-2}}\ge n,
+\]
+由 Cauchy--Schwarz 得出。取等当且仅当两向量 $(\sigma_i)_i$ 与 $(1/\sigma_i)_i$ 成比例，即所有 $\sigma_i$ 相同。此时 $A=cQ$，$c>0$、$Q$ 正交（复矩阵时为酉矩阵）。反之该类矩阵均给条件数 $n$，故最小值为 $n$；这里使用未除以阶数的 Frobenius 条件数定义。
 }
 \guideitem{双列正交约束的极值}{计算}{2}{
-将 $U,V$ 叠成 $[U;V]/\sqrt2$，对称扩张上的迹恰等于目标。Ky Fan 上界是前 $r$ 个正奇异值之和，选取对应左右奇异向量达到。
+设 $A$ 为 $m\times n$，$\operatorname{rank}A\ge r$。令 $M=\begin{psmallmatrix}0&A\\A^{\mathsf T}&0\end{psmallmatrix}$，对列正交的 $U,V$ 构造 $Z=[U;V]/\sqrt2$，则 $Z^{\mathsf T}Z=I_r$，且 $\operatorname{tr}(Z^{\mathsf T}MZ)=\operatorname{tr}(U^{\mathsf T}AV)$。由对称矩阵 Ky Fan 原理，该迹不超过 $M$ 的前 $r$ 个最大特征值之和。因为 $A$ 至少有 $r$ 个正奇异值，而 $M$ 的正特征值就是这些奇异值，所以
+\[
+\operatorname{tr}(U^{\mathsf T}AV)\le\sum_{i=1}^r\sigma_i(A).
+\]
+取 $U=[u_1,\ldots,u_r]$、$V=[v_1,\ldots,v_r]$ 为同步的前 $r$ 个左、右奇异向量，就有 $U^{\mathsf T}AV=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$，达到上界。因此最大值正是所列奇异值之和；临界奇异值有重数时仍可在该奇异子空间同步选基。
 }
 \guideitem{核范数惩罚的软阈值}{证明}{3}{
-用 von Neumann 迹不等式把最优奇异方向与 $A$ 对齐，标量优化平方误差的一半加 $\tau s$。若损失写作 $\tfrac12\|X-A\|_F^2$，解为 $(\sigma-\tau)_+$，阈值 $\tau=\sigma_1$。
+设 $A=U\Sigma V^{\mathsf T}$，令 $p=\min(m,n)$，奇异值为 $\sigma_i$。任意 $X$ 的降序奇异值记为 $s_i\ge0$，由 von Neumann 迹不等式，
+\[
+\tfrac12\|X-A\|_F^2+\tau\|X\|_*
+\ge\sum_{i=1}^p\left(\tfrac12(s_i-\sigma_i)^2+\tau s_i\right).
+\]
+每个标量函数严格凸，在 $s_i\ge0$ 上唯一最小点为 $s_i=(\sigma_i-\tau)_+$，这些值仍降序排列。取 $X_*=U\Sigma_\tau V^{\mathsf T}$，其中 $\Sigma_\tau$ 的对角元为上述值，其他为零，则与 $A$ 的奇异方向对齐，迹不等式取等，故达到全局最小值。目标函数的平方范数项严格凸、核范数项凸，故全局最优矩阵唯一，即使 SVD 在重根空间不唯一也不影响结果。最优解为零当且仅当 $\tau\ge\sigma_1(A)=\|A\|_2$，临界值等于最大奇异值。
 }
 % SOURCE-CHAPTER 14
 \guidechapter{14}{正规矩阵、酉矩阵与矩阵函数}{复内积、正规谱定理、Jordan 块、矩阵级数}
