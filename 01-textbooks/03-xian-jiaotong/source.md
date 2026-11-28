@@ -5492,7 +5492,7 @@ $$
 
 6. 求下列幂级数的收敛半径：
 1) $\sum_{n=1}^{\infty}\frac{z^{n}}{n^{p}}(p \text{ 为正整数})$ ; 2) $\sum_{n=1}^{\infty}\frac{(n!)^{2}}{n^{n}}z^{n}$ ;
-3) $\sum_{n=0}^{\infty}(1+i)^{n}z^{n};$ 4) $\sum_{n=1}^{\infty}e^{i\frac{\pi}{n}}z^{n};$ 5) $\sum_{n=1}^{\infty}\mathrm{ch}\left(\frac{i}{n}\right)(z-1)^{n};$ 6) $\sum_{n=1}^{\infty}\left(\frac{z}{\ln(in)}\right)^{n}（按复对数的任意值选择，待核原页）。$
+3) $\sum_{n=0}^{\infty}(1+i)^{n}z^{n};$ 4) $\sum_{n=1}^{\infty}e^{i\frac{\pi}{n}}z^{n};$ 5) $\sum_{n=1}^{\infty}\mathrm{ch}\left(\frac{i}{n}\right)(z-1)^{n};$ 6) $\sum_{n=1}^{\infty}\left(\frac{z}{\ln(in)}\right)^{n}$（按复对数的任意值选择，待核原页）。
 
 7. 若 $\sum c_nz^n$ 的收敛半径为 $R$，证明 $\sum(\operatorname{Re}c_n)z^n$ 的收敛半径不小于 $R$。提示：$|(\operatorname{Re}c_n)z^n|\le |c_n||z|^n$。
 
