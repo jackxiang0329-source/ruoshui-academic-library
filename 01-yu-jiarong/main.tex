@@ -1282,6 +1282,170 @@ $r=0$ 时两边均为 $|a_0|^2$。
 （2）选充分小 $r>0$ 使 $\sum_{n\ge2}n|a_n|r^{n-1}<|a_1|$（由导数级数绝对收敛），对 $f(rw)/(a_1r)$ 应用（1）。（3）平移 $z_0$ 到0，首阶系数为 $g'(z_0)\ne0$，应用（2）。
 \end{enumerate}
 
+
+\chapter{留数}
+% 原文 source.md 4475--5519；原答案10451--10562；证明与解答独立重构。
+\section{一般理论}
+\subsection{留数定理}
+若 $f$ 在 $0<|z-a|<R$ 解析，定义
+\[
+ \operatorname{Res}(f,a)=\frac1{2\pi\ii}\int_{|z-a|=r}f(z)\,\mathrm dz,\quad0<r<R.
+\]
+圆周取逆时针方向。由洛朗展开，留数即 $(z-a)^{-1}$ 的系数，与 $r$ 无关。可去奇点留数为零，反之未必。
+\paragraph{原定理1.1（留数定理）}
+设有界区域 $D$ 的边界由有限条分段光滑简单闭曲线组成，取关于 $D$ 的正向。若 $f$ 在边界邻域解析，在 $D$ 内除有限个孤立奇点 $a_j$ 外解析，则
+\[
+ \int_{\partial D} f(z)\,\mathrm dz=2\pi\ii\sum_j\operatorname{Res}(f,a_j).
+\]
+\textbf{证明}\quad 挖去各奇点周围两两不交且闭包位于 $D$ 内的小圆盘。柯西定理给原边界积分等于各小圆逆时针积分之和，代入定义即可。
+\subsection{留数的计算}
+单极点的留数为 $\lim_{z\to a}(z-a)f(z)$；若 $f=P/Q$，$P,Q$ 在 $a$ 解析，$P(a)\ne0,Q(a)=0,Q'(a)\ne0$，则留数为 $P(a)/Q'(a)$。若为 $m$ 阶极点，令 $\phi=(z-a)^mf(z)$ 解析延拓至 $a$，由泰勒展开得
+\[
+ \operatorname{Res}(f,a)=\frac{\phi^{(m-1)}(a)}{(m-1)!}.
+\]
+本质奇点用洛朗展式直接提取负一次幂。
+\paragraph{原例1--3}
+（1）$e^{\ii z}/(1+z^2)$ 在 $\pm\ii$ 的留数分别为 $-\ii/(2e),\ii e/2$。（2）$\sec z/z^3$ 在0的留数为 $\sec z$ 的二次项系数 $1/2$。（3）$e^{\ii z}/[z(z^2+1)^2]$ 在 $\ii$ 为二阶极点，令 $t=z-\ii$，消极点后
+\[
+ \frac{e^{\ii(\ii+t)}}{(\ii+t)(2\ii+t)^2}
+ =\frac{\ii}{4e}(1+3\ii t+O(t^2)),
+\]
+故留数 $-3/(4e)$。
+\section{留数计算的应用}
+\subsection{积分的计算（I）}
+\paragraph{原例1} $a>1$。令 $z=e^{\ii t}$，由 $\sin t=(z-z^{-1})/(2\ii)$、$\mathrm dt=\mathrm dz/(\ii z)$，
+\[
+ \int_0^{2\pi}\frac{\mathrm dt}{a+\sin t}
+ =\int_{|z|=1}\frac{2\,\mathrm dz}{z^2+2\ii az-1}
+ =\frac{2\pi}{\sqrt{a^2-1}}.
+\]
+仅 $-\ii a+\ii\sqrt{a^2-1}$ 位于单位圆内，留数 $1/(\ii\sqrt{a^2-1})$。一般有理三角函数积分亦可用此换元，原分母在积分区间须非零。
+\paragraph{原例2} 对 $(1+z^2)^{-2}$ 取上半圆，$\ii$ 的留数为 $(1/(z+\ii)^2)'|_{z=\ii}=1/(4\ii)$。大圆弧积分模不超过 $\pi R/(R^2-1)^2$，趋零。全实轴积分为 $\pi/2$，由偶性得 $\int_0^\infty(1+x^2)^{-2}\,\mathrm dx=\pi/4$。一般实轴无极点且分母次数至少比分子高2的有理函数，外弧为 $O(R^{-1})$ 或更小。
+\paragraph{原引理3.1（若尔当引理）} 若 $a>0$，$f$ 在上半平面某闭扇形外部连续，$M(R)=\max_{\Gamma_R}|f|\to0$，则
+\[
+ \left|\int_{\Gamma_R} f(z)e^{\ii az}\,\mathrm dz\right|
+ \le2RM(R)\int_0^{\pi/2}e^{-2aRt/\pi}\,\mathrm dt
+ \le\pi M(R)/a\to0.
+\]
+这里用了 $\sin t\ge2t/\pi$（$0\le t\le\pi/2$）及对称性。
+\begin{center}
+\begin{tikzpicture}[scale=.8,>=stealth]
+\draw[->] (-3.1,0)--(3.2,0) node[right]{$x$};
+\draw[->] (0,-.4)--(0,3) node[above]{$y$};
+\draw[thick,blue,->] (2.6,0) arc(0:180:2.6);
+\draw[thick,blue,->] (-2.6,0)--(-.65,0);
+\draw[thick,blue,->] (-.65,0) arc(180:0:.65);
+\draw[thick,blue,->] (.65,0)--(2.6,0);
+\node at (1.95,1.75) {$\Gamma_R$};
+\node at (.95,.65) {$\Gamma_\varepsilon$};
+\end{tikzpicture}
+\end{center}
+\paragraph{原例3} 对 $e^{\ii z}/(1+z^2)$ 用上半圆，$\ii$ 留数 $e^{-1}/(2\ii)$，圆弧趋零。取实部并用偶性，$\int_0^\infty\cos x/(1+x^2)\,\mathrm dx=\pi/(2e)$。
+\paragraph{原例4} 对 $e^{\ii z}/z$ 在上半圆内挖去0的小半圆。小弧顺时针，$e^{\ii z}/z=1/z+O(1)$，积分趋 $-\pi\ii$；大弧趋零，实轴主值为 $\pi\ii$。取虚部、用偶性，且 $\sin x/x$ 在0可去、无穷远由狄利克雷判别法收敛，得 $\int_0^\infty\sin x/x\,\mathrm dx=\pi/2$。主值存在不等于通常反常积分收敛。
+\subsection{积分的计算（II）}
+\paragraph{原例1} $0<\alpha<1$，令 $I=\int_0^\infty x^{-\alpha}/(1+x)\,\mathrm dx$。正实轴割线，辐角取 $(0,2\pi)$。钥匙孔围道上沿为原值，下沿乘 $e^{-2\pi\ii\alpha}$ 且反向；以趋近割线的射线取极限。小、大圆弧分别由 $2\pi\varepsilon^{1-\alpha}/(1-\varepsilon)$、$2\pi R^{1-\alpha}/(R-1)$ 控制，均趋零。$-1$ 的留数为 $e^{-\pi\ii\alpha}$，故
+\[
+ (1-e^{-2\pi\ii\alpha})I=2\pi\ii e^{-\pi\ii\alpha},\qquad I=\frac\pi{\sin\pi\alpha}.
+\]
+另一解：令 $x=e^u,b=1-\alpha$，对 $e^{bw}/(1+e^w)$ 使用高度 $2\pi$ 的矩形，$\pi\ii$ 留数 $-e^{b\pi\ii}$。左右竖边分别由 $2\pi e^{bU}/(e^U-1)$、$2\pi e^{-bV}/(1-e^{-V})$ 控制，趋零；上下边给 $(1-e^{2\pi\ii b})I=-2\pi\ii e^{b\pi\ii}$。
+\paragraph{原例2} 求 $I=\int_0^\infty\ln x/(1+x)^3\,\mathrm dx$。同一割线域取 $L=\ln|z|+\ii\arg z$，对 $L^2/(1+z)^3$ 积分。小、大弧分别为 $O(\varepsilon(1+|\ln\varepsilon|)^2)$、$O(R^{-2}(1+\ln R)^2)$。两沿差为 $-4\pi\ii I+4\pi^2\int_0^\infty(1+x)^{-3}\,\mathrm dx$。在 $t=z+1$ 处 $L=\ii\pi-t-t^2/2+O(t^3)$，留数 $1-\ii\pi$，故 $-4\pi\ii I+2\pi^2=2\pi\ii(1-\ii\pi)$，即 $I=-1/2$。
+\paragraph{原例3} 求
+\[
+ I=\int_0^1\frac{[x(1-x)^3]^{1/4}}{(1+x)^3}\,\mathrm dx.
+\]
+取第二章所选 $[0,1]$ 割线分支，上沿为正值，下沿为其 $\ii$ 倍；两端小弧分别为 $O(\varepsilon^{5/4}),O(\varepsilon^{7/4})$，大弧为 $O(R^{-1})$。令 $t=z+1$，根式展开为
+\begin{align*}
+ &2^{1/4}(1+\ii)(1-t/4-3t^2/32+O(t^3))\\
+ &\quad\cdot(1-3t/8-3t^2/128+O(t^3))\\
+ &=2^{1/4}(1+\ii)(1-5t/8-3t^2/128+O(t^3)).
+\end{align*}
+留数为 $-3\,2^{1/4}(1+\ii)/128$，由 $(1-\ii)I=2\pi\ii\operatorname{Res}(f,-1)$ 得 $I=3\pi\,2^{1/4}/64$。
+\subsection{亚纯函数的零点与极点；鲁歇定理}
+\paragraph{原引理5.1} 有界区域内亚纯、在边界邻域解析且边界非零的函数，零点和极点有限。否则闭包紧性产生聚点；边界非零解析性及内部零极点局部分解均排除聚点。
+\paragraph{原定理5.1（辐角原理）}
+\[
+ \frac1{2\pi\ii}\int_{\partial D}\frac{f'}f\,\mathrm dz
+ =N-P=\frac1{2\pi}\Delta_{\partial D}\arg f.
+\]
+边界分段光滑，取正向，$N,P$ 均计重数。零点或极点 $a$ 附近写 $f=(z-a)^m\phi(z)$，$m$ 为带符号阶数，$\phi(a)\ne0$，则 $f'/f=m/(z-a)+\phi'/\phi$，留数为 $m$。留数定理得首式。沿各边界连续选取局部对数，分段积分为对数增量；实部增量为0，虚部为辐角增量，得末式。
+\paragraph{原定理5.2（鲁歇定理）} 若 $f,g$ 在闭域邻域解析且边界上 $|g|<|f|$，则 $f$ 与 $f+g$ 在 $D$ 内零点数相等（计重数）。边界上 $(f+g)/f=1+g/f$ 位于 $|w-1|<1$，有单值连续辐角，沿各闭边界增量均为0，再用辐角原理。
+\paragraph{原例1--2} 单位圆上 $|-5z^5+1|\ge4>3\ge|z^8-2z|$，故 $z^8-5z^5-2z+1$ 圆内5根。若 $a>e$、$n$ 正整数，$|az^n|=a>e\ge|e^z|$，故 $e^z=az^n$ 圆内 $n$ 根。
+\section*{习题五（全15题）}
+\addcontentsline{toc}{section}{习题五（全15题）}
+\subsection*{\S 1\quad 一般理论}
+\begin{enumerate}
+\item 求留数。\textbf{解}\quad（1）$z^2/(z^2+1)^2$ 在 $\pm\ii$ 二阶极点，消极点求一阶导数得 $\mp\ii/4$。（2）$1/(1-e^z)$ 在 $2n\pi\ii$ 单极点，分母导数 $-1$，留数 $-1$。（3）$\sqrt z/(1-z)$ 在1取局部根值 $s=\pm1$（如负实轴割线），留数 $-s$。（4）$\sin(1/(z-1))$ 在1为本质奇点，洛朗负一次项系数1。
+\item $\operatorname{Ln}z/(z^2-1)$ 各分支在 $\pm1$ 的奇点与留数。\textbf{解}\quad 取 $-\pi/2<\arg z<3\pi/2$，$L_k=\ln|z|+\ii(\arg z+2k\pi)$。1处 $k=0$ 可去（延拓值 $1/2$），否则单极点，留数 $k\pi\ii$；$-1$ 总为单极点，留数 $-(k+1/2)\pi\ii$。
+\item 计算逆时针圆周积分。\textbf{解}\quad（1）$z/[(z-1)(z-2)^2]$ 在 $|z-2|<1/2$ 仅极点2，留数 $(z/(z-1))'|_2=-1$，积分 $-2\pi\ii$。（2）$e^z/[z^2(z^2-9)]$ 在单位圆内仅极点0，留数 $(e^z/(z^2-9))'|_0=-1/9$，积分 $-2\pi\ii/9$。（3）$\tan\pi z$ 在 $|z|<n$ 有 $2n$ 个单极点 $k+1/2$，每个留数 $-1/\pi$，积分 $-4n\ii$。
+\item 无穷远点留数。\textbf{证明}\quad 顺时针大圆积分为逆时针积分的负值，洛朗系数公式给 $\operatorname{Res}(f,\infty)=-a_{-1}$。由 $z=1/w$ 换元亦得 $\operatorname{Res}(f,\infty)=\operatorname{Res}(-w^{-2}f(1/w),0)$。
+\item 求 $1/z,e^{1/z},1/[(z^5-1)(z-3)]$ 在无穷远点的留数。\textbf{解}\quad 外域 $z^{-1}$ 系数分别为1、1、0，故留数 $-1,-1,0$。
+\item 推广留数定理到含无穷远点的区域。\textbf{证明}\quad 取充分大圆截断，包含所有有限奇点和有限边界。新增逆时针外圆积分为 $-2\pi\ii\operatorname{Res}(f,\infty)$，移项即得
+\[
+ \int_{\partial D} f\,\mathrm dz=2\pi\ii\left(\sum_{a\in D\cap\C}\operatorname{Res}(f,a)+\operatorname{Res}(f,\infty)\right).
+\]
+有限边界取关于 $D$ 的正向，和式仅取孤立奇点。
+\item 全局留数和为零；计算 $(2\pi\ii)^{-1}\int_{|z|=2}\mathrm dz/[(z^5-1)(z-3)]$。\textbf{解}\quad 对包含全部有限奇点的大圆用留数定理，与无穷远留数定义相加得总和0。圆外有限极点3留数 $1/242$，无穷远留数0，故所求 $-1/242$。
+\end{enumerate}
+\subsection*{\S 2\quad 留数计算的应用}
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item 计算十六个积分。\textbf{解}\quad
+\begin{enumerate}
+\item $\int_0^\infty x^2/(1+x^2)^2\,\mathrm dx$：$\ii$ 留数 $(z^2/(z+\ii)^2)'|_{\ii}=-\ii/4$，外弧趋零，偶性给 $\pi/4$。
+\item $\int_0^{2\pi}(1-2a\cos t+a^2)^{-1}\,\mathrm dt$，$0<a<1$。令 $z=e^{\ii t}$ 得 $\mathrm dz/[\ii(1-az)(z-a)]$，仅 $a$ 在圆内，结果 $2\pi/(1-a^2)$。
+\item $\int_0^{\pi/2}(a+\sin^2x)^{-1}\,\mathrm dx$，$a>0$。令 $t=2x$，得 $\int_0^\pi(1+2a-\cos t)^{-1}\,\mathrm dt$，由对称性和正文例1得 $\pi/[2\sqrt{a(a+1)}]$。
+\item $\int_0^\infty x\sin x/(x^2+1)\,\mathrm dx$。对 $ze^{\ii z}/(z^2+1)$ 用上半圆，$\ii$ 留数 $e^{-1}/2$，若尔当引理给实轴主值 $\pi\ii/e$；虚部偶且单侧收敛，故为 $\pi/(2e)$。
+\item $\int_0^\infty\sin x/[x(x^2+1)]\,\mathrm dx$。部分分式 $1/[x(x^2+1)]=1/x-x/(x^2+1)$，得 $\pi(1-e^{-1})/2$。
+\item $\int_0^\infty\ln x/(x^2+1)^2\,\mathrm dx$。取上半平面对数 $L$，对 $L/(1+z^2)^2$ 用挖去0的小半圆围道。小、大弧分别为 $O(\varepsilon|\ln\varepsilon|),O(R^{-3}\ln R)$。留数 $(L/(z+\ii)^2)'|_{\ii}=\pi/8+\ii/4$；实轴两段和为 $2I+\ii\pi^2/4$，与 $2\pi\ii$ 乘留数相等，得 $I=-\pi/4$。
+\item $\int_0^\infty x^{1-a}/(1+x^2)\,\mathrm dx$，$0<a<2$。令 $t=x^2$，得 $\frac12\int_0^\infty t^{-a/2}/(1+t)\,\mathrm dt=\pi/[2\sin(a\pi/2)]$。
+\item $\int_0^\infty(e^{ax}-e^{-ax})/(e^{\pi x}-e^{-\pi x})\,\mathrm dx$，$|a|<\pi$。令 $F=e^{az}/(2\sinh\pi z)$，用高度1的矩形，在0和 $\ii$ 向内挖小半圆。左右边指数衰减，底、顶边主值分别为 $J,e^{\ii a}J$，因 $F(z+\ii)=-e^{\ii a}F(z)$ 且顶边反向。两顺时针小半圆极限为 $-\ii/2,\ii e^{\ii a}/2$。内部无极点，故 $(1+e^{\ii a})J=\ii(1-e^{\ii a})/2$，得 $J=\frac12\tan(a/2)$。配对正负半轴，$J$ 即所求。
+\item $\int_0^\infty x/(e^{\pi x}-e^{-\pi x})\,\mathrm dx$。前题在 $a=0$ 求导；被积函数导数在0有界，无穷远对 $|a|\le a_0<\pi$ 由 $Cxe^{-(\pi-a_0)x}$ 控制。得 $2I=1/4$，故 $I=1/8$。
+\item $\int_0^\infty\sin^2x/x^2\,\mathrm dx$。令 $t=2x$ 得 $\int_0^\infty(1-\cos t)/t^2\,\mathrm dt$，分部积分边界项消失，余为 $\int_0^\infty\sin t/t\,\mathrm dt=\pi/2$。
+\item $\int_0^\infty(\cos x-e^{-x})/x\,\mathrm dx$。对 $e^{\ii z}/z$ 用第一象限挖去0的扇形，外弧趋零，内弧顺时针趋 $-\pi\ii/2$，虚轴反向积分为 $-\int_\varepsilon^R e^{-t}/t\,\mathrm dt$，故差积分趋于 $\pi\ii/2$。取实部得0；原点可积，无穷远由狄利克雷判别法收敛。
+\item $\int_0^\infty(1+x^n)^{-1}\,\mathrm dx$，$n\ge2$。在角度 $2\pi/n$ 的扇形内唯一极点 $a=e^{\pi\ii/n}$，留数 $-a/n$，外弧 $O(R^{1-n})$。故 $(1-e^{2\pi\ii/n})I=-2\pi\ii a/n$，得 $\pi/[n\sin(\pi/n)]$。
+\item $\int_0^\infty\ln x/(x^2-1)\,\mathrm dx$。1可去，0及无穷远可积。取上半平面对数 $L$，积分 $L^2/(z^2-1)$；外弧及0处小弧趋零，$-1$ 留数 $\pi^2/2$，向上挖小半圆贡献 $-\ii\pi^3/2$。配对实轴两侧，$\int_0^\infty 2\ln^2x/(x^2-1)\,\mathrm dx=0$（$x\mapsto1/x$），$\operatorname{PV}\int_0^\infty1/(x^2-1)\,\mathrm dx=0$，虚项为 $2\pi\ii I$。故 $I=\pi^2/4$。
+\item $\int_{-1}^1[(1-x)(1+x)^2]^{-1/3}\,\mathrm dx$。令 $t=(1+x)/(1-x)$，化为 $\int_0^\infty t^{-2/3}/(1+t)\,\mathrm dt=2\pi/\sqrt3$。
+\item $\int_{-1}^1\mathrm dx/[(x-2)\sqrt{1-x^2}]$。令 $x=\cos t$ 得 $-\int_0^\pi(2-\cos t)^{-1}\,\mathrm dt=-\pi/\sqrt3$。
+\item $\int_{|z|=2}(1+z+z^2)^{-1/2}\,\mathrm dz$。外域两分支为 $\pm z^{-1}(1+z^{-1}+z^{-2})^{-1/2}$，括号幂在 $1/z=0$ 取1（$1+w+w^2$ 在 $|w|<1$ 非零）。负一次系数为 $\pm1$，积分 $\pm2\pi\ii$。
+\end{enumerate}
+\item 高斯积分的两个应用。\textbf{解}\quad（1）对 $e^{-z^2}$ 用角度 $\pi/4$ 的扇形，外弧模不超过 $R\int_0^{\pi/4}e^{-R^2\cos2t}\,\mathrm dt=O(R^{-1})$（$\cos2t\ge2(\pi/2-2t)/\pi$）。故
+\[
+ \int_0^\infty e^{-x^2}\,\mathrm dx=e^{\ii\pi/4}\int_0^\infty e^{-\ii r^2}\,\mathrm dr.
+\]
+两 Fresnel 积分均为 $\sqrt{2\pi}/4$。
+（2）用高度 $h$ 的矩形，竖边模由 $he^{-R^2+h^2}$ 控制，故 $\int_\R e^{-x^2}\,\mathrm dx=\int_\R e^{-(x+\ii h)^2}\,\mathrm dx$。展开取实部并用偶性，得 $\int_0^\infty e^{-x^2}\cos2hx\,\mathrm dx=(\sqrt\pi/2)e^{-h^2}$。
+\item 加权辐角原理。\textbf{证明}\quad 若 $\varphi$ 在闭域邻域解析，$f$ 的零点 $\alpha_p$、极点 $\beta_q$ 阶数分别为 $k_p,l_q$，则 $\varphi f'/f$ 在这些点留数分别为 $k_p\varphi(\alpha_p),-l_q\varphi(\beta_q)$，故
+\[
+ \frac1{2\pi\ii}\int_{\partial D}\varphi f'/f\,\mathrm dz
+ =\sum_p k_p\varphi(\alpha_p)-\sum_q l_q\varphi(\beta_q).
+\]
+\item 用鲁歇定理求单位圆内根数。\textbf{解}\quad（1）$z^8-4z^5+z^2-1$：$|-4z^5|=4>3\ge|z^8+z^2-1|$，5根。（2）$z^4-5z+1$：$|-5z|=5>2\ge|z^4+1|$，1根。（3）$z=\varphi(z)$：边界 $|z|>|\varphi|$，故恰1根。
+\item 用鲁歇定理证明代数基本定理。\textbf{证明}\quad $P(z)=a_nz^n+\cdots+a_0$，$a_n\ne0,n\ge1$。取 $R$ 充分大使 $|a_n|R^n>\sum_{j<n}|a_j|R^j$，故圆内有 $n$ 根（计重数）。
+\item （1）$\int_0^\infty x^3/(x^6+1)\,\mathrm dx$。\textbf{解}\quad 角度 $2\pi/3$ 的扇形内极点为 $e^{\pi\ii/6},\ii$，留数分别为 $e^{-\pi\ii/3}/6,-1/6$。外弧趋零，径向边差因子 $1-e^{8\pi\ii/3}$，故
+\[
+ I=\frac{2\pi\ii(e^{-\pi\ii/3}-1)}{6(1-e^{8\pi\ii/3})}
+ =\frac{\pi}{3\sqrt3}.
+\]
+（2）设 $\deg P<\deg Q$，$Q$ 在非负实轴无零点，$n\ge2$。\textbf{证明}\quad $F(z)=P(z^n)/Q(z^n)$ 在0解析，两射线无极点，$F(ze^{2\pi\ii/n})=F(z)$；外弧 $O(R^{1-n})$。故
+\[
+ \int_0^\infty F(x)\,\mathrm dx=
+ \frac{2\pi\ii}{1-e^{2\pi\ii/n}}
+ \sum_{\substack{0<\arg a<2\pi/n\\Q(a^n)=0}}\operatorname{Res}(F,a).
+\]
+公共根导致的可去点留数为0。
+\item[$14^*.$] 设 $f_n$ 在区域 $D$ 解析且内紧一致收敛于非恒零函数 $f$，证明零点集结论。\textbf{证明}\quad $f$ 解析。若 $a\in Z(f)$，取任意充分小闭圆盘，盘内仅 $a$ 一零点，阶数 $m$，圆周 $f$ 非零。充分大 $n$ 时圆周 $|f_n-f|<|f|$，鲁歇定理给盘内 $m$ 个零点。故若所有 $f_n$ 无零点，则 $f$ 无零点；一般地 $a\in\overline{\bigcup_{n\ge p}Z_n}^{\,D}$ 对每个 $p$ 成立。反向若 $b$ 属于各尾并集的相对闭包，可取 $n_j\ge j,b_j\in Z_{n_j}$，使 $b_j\to b\in D$。由紧邻域内一致收敛和连续性得 $f(b)=0$，故
+\[
+ Z(f)=\bigcap_{p\ge1}\overline{\bigcup_{n\ge p}Z_n}^{\,D}.
+\]
+闭包在 $D$ 中取。
+\item[$15^*.$] 胡尔维茨定理。\textbf{证明}\quad 无零点解析函数列内紧一致收敛于 $f$。反设 $f$ 非恒零且有 $m$ 阶零点 $a$。取闭圆盘 $K\subset D$ 使 $a$ 为其中唯一零点，圆周非零。导数内紧一致收敛，圆周分母模有统一正下界，故 $f_n'/f_n\to f'/f$ 一致。于是
+\[
+ 0=\lim_n\frac1{2\pi\ii}\int_{\partial K}f_n'/f_n\,\mathrm dz
+ =\frac1{2\pi\ii}\int_{\partial K}f'/f\,\mathrm dz=m>0,
+\]
+矛盾。故 $f$ 恒零或无零点。
+\end{enumerate}
+
 \chapter*{附录三：同伦与同调（勘误）}
 设 $D\subset\C$ 为区域，$\delta:[0,1]^2\to D$ 为闭曲线同伦。对 $\alpha\notin D$，紧性给出 $d=\min|\alpha-\delta(t,u)|>0$。选 $0<\varepsilon<d/2$，再由一致连续性选 $n$ 使参数距离不超过 $1/n$ 时像点距离小于 $\varepsilon$。对 $(m-1)/n\le t\le m/n$，令 $\lambda=nt-m+1$，定义
 \[
