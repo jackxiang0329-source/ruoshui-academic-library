@@ -1678,37 +1678,41 @@ f(x+1)-f(x)=(n+1)!\,x^n.
 
 
 \qitem{299} 计算：(1) $n$ 阶行列式 $\det(1+|i-j|)$；(2) $n+1$ 阶三对角行列式，主对角元为 $1,1-a_1,\ldots,1-a_n$，上副对角元为 $a_1,\ldots,a_n$，下副对角元全为 $-1$。
-\sol (1) 当 $n\ge2$ 时，逆序作相邻列差，再将首行加到其他行，所得第2至末行在第2至末列的非零部分严格上三角，最后一行首元为 $n+1$。沿末行展开得 $(-1)^{n-1}2^{n-2}(n+1)$；$n=1$ 时为1。(2) 从第二行起依次加上一行，可化为主对角元均为1的上三角阵，故值为1。
+\sol (1) 当 $n\ge2$ 时，从末行起作 $R_i\gets R_i-R_{i-1}$，再从末列起作 $C_j\gets C_j-C_{j-1}$。首行首列成为全1；其余位置的混合差分为 $2|i-j|-|i-j-1|-|i-j+1|$，仅在 $i=j$ 时为 $-2$。于是矩阵化为
+\[
+\begin{pmatrix}1&\boldsymbol1^{\mathsf T}\\\boldsymbol1&-2I_{n-1}\end{pmatrix}.
+\]
+从首行加上其余各行的 $1/2$ 倍，消去首行非对角元，得行列式 $(-2)^{n-1}(1+(n-1)/2)=(-1)^{n-1}2^{n-2}(n+1)$；$n=1$ 时为1。(2) 从第二行起依次加上已经变换好的上一行。归纳知第 $i-1$ 行仅有主对角元1和上副对角元 $a_{i-1}$（若存在）；第 $i$ 行的下副对角元 $-1$ 与前行主元抵消，主对角元变为 $1-a_{i-1}+a_{i-1}=1$，上副对角元保持不变。因此结果为主对角元全1的上三角阵，值为1。
 \qitem{300} $n$ 阶矩阵首行为 $(1,2,\ldots,n)$，其余各行为全1，但第 $i$ 行（$2\le i\le n$）的第 $n+2-i$ 列为 $1-n$。求行列式。
-\sol 将所有其他列加到首列，首列变为 $(n(n+1)/2,0,\ldots,0)^{\mathsf T}$。沿首列展开，剩余矩阵逆序行后为 $J_{n-1}-nI$，其特征值为 $-1$ 与 $-n$（重数 $n-2$）。故 $n\ge2$ 时
+\sol 将所有其他列加到首列，首列变为 $(n(n+1)/2,0,\ldots,0)^{\mathsf T}$。沿首列展开，剩余矩阵逆序行后为 $J_{n-1}-nI$，其特征值为 $-1$ 与 $-n$（重数 $n-2$）：全1向量为前者的特征向量，分量和为零的子空间对应后者，两空间直和为全空间。逆序 $n-1$ 行的符号为 $(-1)^{(n-1)(n-2)/2}$，故原行列式为 $\frac{n(n+1)}2(-1)^{(n-1)(n-2)/2}(-1)(-n)^{n-2}$。故 $n\ge2$ 时
 \[
 D=(-1)^{n(n-1)/2}\frac{n^{n-1}(n+1)}2 .
 \]
 $n=1$ 时 $D=1$，同一公式仍成立。
 \qitem{301} 证明 $\det(\binom{m+i-1}{j-1})_{1\le i,j\le n}=1$（$m$ 为非负整数）。
-\sol 第 $j$ 列是次数 $j-1$、首项系数 $1/(j-1)!$ 的多项式在 $m,m+1,\ldots,m+n-1$ 处的取值。由三角换基及 Vandermonde 公式，
+\sol 第 $j$ 列是次数 $j-1$、首项系数 $1/(j-1)!$ 的多项式在 $m,m+1,\ldots,m+n-1$ 处的取值。具体地令 $t_i=m+i-1$，$P_k(t)=t(t-1)\cdots(t-k+1)/k!$（$P_0=1$）。以幂基表示 $P_0,\ldots,P_{n-1}$ 的系数矩阵为上三角，主对角元 $1/k!$。将取值矩阵写成 Vandermonde 矩阵乘该系数矩阵，由乘法公式及 $\prod_{i<j}(j-i)=\prod_{j=1}^n(j-1)!$，
 \[
 D=\frac{\prod_{i<j}(j-i)}{\prod_{j=1}^n(j-1)!}=1.
 \]
 \note MD 等号误识为减号。
 \qitem{302} $n\ge2$，矩阵首行为 $(\lambda,a,\ldots,a)$，首列为 $(\lambda,b,\ldots,b)^{\mathsf T}$，其余子阵主对角元为 $\alpha$、非对角元为 $\beta$。求行列式。
-\sol 在末 $n-1$ 个坐标内分解为分量和为零的空间与全1向量方向。前者特征值为 $\alpha-\beta$，其维数为 $n-2$；其余二维表示矩阵为
+\sol 在末 $n-1$ 个坐标内分解为分量和为零的空间与全1向量方向。精确地取不变空间 $W=\{(0,z_2,\ldots,z_n)^{\mathsf T}:\sum_{i=2}^nz_i=0\}$，其维数为 $n-2$，且矩阵在 $W$ 上等于 $(\alpha-\beta)I$。取互补空间 $U=L(e_1,u)$，$u=(0,1,\ldots,1)^{\mathsf T}$；数域特征零保证 $W\cap U=0$。直接计算 $Ae_1=\lambda e_1+bu$、$Au=(n-1)ae_1+[\alpha+(n-2)\beta]u$，故 $U$ 不变且其二维表示矩阵为
 \[
 \begin{pmatrix}\lambda&(n-1)a\\b&\alpha+(n-2)\beta\end{pmatrix}.
 \]
 故 $D=(\alpha-\beta)^{n-2}\{\lambda[\alpha+(n-2)\beta]-(n-1)ab\}$。
 \qitem{303} 求 $\det(\boldsymbol1(x_1,\ldots,x_n)-mI)$。
-\sol 由行列式的列多线性，选取两个及以上秩一部分的列时行列式为零。仅剩 $(-m)^n$ 与各单列替换项 $(-m)^{n-1}x_i$。因此 $D=(-m)^{n-1}(\sum_i x_i-m)$，不要求 $m\ne0$。
+\sol 由行列式的列多线性，选取两个及以上秩一部分的列时行列式为零。仅剩 $(-m)^n$ 与各单列替换项 $(-m)^{n-1}x_i$：固定第 $i$ 列为 $x_i\boldsymbol1$，其余列均为 $-me_j$，展开这一列时仅第 $i$ 行的余子式可能非零，且符号为正。因此 $D=(-m)^{n-1}(\sum_i x_i-m)$，不要求 $m\ne0$。
 \qitem{304} 求循环左移矩阵 $A=(1+((i+j-2)\bmod n))_{i,j=1}^n$ 的行列式。
-\sol 将第2至第 $n$ 行逆序，得到通常的循环矩阵，其特征值为 $f(t)=\sum_{j=0}^{n-1}(j+1)t^j$，其中 $t^n=1$。$f(1)=n(n+1)/2$；对 $t\ne1$，$(1-t)f(t)=-n$。又 $\prod_{t\ne1}(1-t)=n$，所以乘积再乘行逆序的符号得
+\sol 将第2至第 $n$ 行逆序，得到通常的循环矩阵，其特征值为 $f(t)=\sum_{j=0}^{n-1}(j+1)t^j$，其中 $t^n=1$。$f(1)=n(n+1)/2$；对 $t\ne1$ 且 $t^n=1$，逐项相减得 $(1-t)f(t)=1+t+\cdots+t^{n-1}-nt^n=-n$。而 $(z^n-1)/(z-1)=\prod_{t^n=1,t\ne1}(z-t)$ 在 $z=1$ 处取值为 $n$，所以 $\prod_{t\ne1}f(t)=(-n)^{n-1}/n$。又 $\prod_{t\ne1}(1-t)=n$，所以乘积再乘行逆序的符号得
 \[
 D=(-1)^{n(n-1)/2}\frac{n^{n-1}(n+1)}2.
 \]
 $n=1$ 时直接为1。
 \qitem{305} 求 $n$ 阶循环双对角矩阵行列式：主对角元为 $x$，上副对角元及左下角为 $y$，其余为0（$n\ge2$）。
-\sol 非零展开项只有主对角项与循环排列项，故 $D=x^n+(-1)^{n-1}y^n$。
+\sol 允许非零的排列项中，每行只能选择主对角元或向下一列的循环副对角元。若某行选择副对角元，则下一行的主对角列已被占用，迫使下一行也选择副对角元；沿循环归纳，所有行均选副对角元。故候选项只有主对角项与 $n$ 循环项，后者符号为 $(-1)^{n-1}$，得到 $D=x^n+(-1)^{n-1}y^n$，也覆盖 $x=0$ 或 $y=0$。
 \qitem{306} 计算箭头矩阵 $A=\begin{pmatrix}a_0&\boldsymbol1^{\mathsf T}\\ \boldsymbol1&\operatorname{diag}(a_1,\ldots,a_n)\end{pmatrix}$ 的行列式。
-\sol 若各 $a_i\ne0$，消去首行非对角元即得 $\prod_{i=1}^na_i(a_0-\sum_{i=1}^n1/a_i)$。适用于所有参数的多项式形式为
+\sol 若各 $a_i\ne0$，作 $R_1\gets R_1-\sum_{i=1}^n a_i^{-1}R_{i+1}$，首行成为 $(a_0-\sum_i a_i^{-1},0,\ldots,0)$，沿首行展开即得 $\prod_{i=1}^na_i(a_0-\sum_{i=1}^n1/a_i)$。适用于所有参数的多项式形式为
 \[
 a_0\prod_{i=1}^na_i-\sum_{i=1}^n\prod_{j\ne i}a_j.
 \]
@@ -1721,10 +1725,10 @@ a_0x^{n-1}+a_1x^{n-2}+\cdots+a_{n-1}.
 \]
 \note MD 将两道矩阵上下拼接为同一个 array，按行数拆开。
 \qitem{308} 求 $2n$ 阶矩阵主对角元为 $a$、副对角元为 $b$，其他位置为0的行列式。
-\sol 同时排列行、列，将指标 $i,2n+1-i$ 配对相邻，矩阵化为 $n$ 个 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 的直和，故 $D=(a^2-b^2)^n$。
+\sol 取新指标顺序 $1,2n,2,2n-1,\ldots,n,n+1$，同时按此顺序排列行、列。每个指标仅与自身及其副对角配对指标相连，因此矩阵化为 $n$ 个 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 的直和，故 $D=(a^2-b^2)^n$。
 \note MD 第二行多出一个 $b$；按其余各行及解答的副对角结构恢复，印本待核。
 \qitem{309} 求 $D=\det(\operatorname{diag}(x_1,\ldots,x_n)+aJ_n)$。
-\sol 由列多线性，若选取秩一矩阵 $aJ_n$ 的两列或更多列，所得行列式为零。因此
+\sol 由列多线性，若选取秩一矩阵 $aJ_n$ 的两列或更多列，所得行列式为零。若不选该部分，贡献 $\prod_i x_i$；若只选第 $i$ 列，其他列为 $x_je_j$，沿第 $i$ 列展开只有第 $i$ 个元素贡献，得 $a\prod_{j\ne i}x_j$。因此
 \[
 D=\prod_i x_i+a\sum_i\prod_{j\ne i}x_j.
 \]
@@ -1735,7 +1739,7 @@ D=\prod_i x_i+a\sum_i\prod_{j\ne i}x_j.
 \[
 \det(M-aJ)=\prod_i(x_i-a).
 \]
-一般地，$\det(M-tJ)$ 对 $t$ 至多一次，在 $t=a,b$ 时分别为下、上三角阵，其值为 $\prod_i(x_i-a),\prod_i(x_i-b)$。线性插值取 $t=0$，当 $a\ne b$，
+一般地，$\det(M-tJ)$ 对 $t$ 至多一次，在 $t=a,b$ 时分别为下、上三角阵，其值为 $\prod_i(x_i-a),\prod_i(x_i-b)$。设 $F(t)=\det(M-tJ)$，按列多线性且 $J$ 的列相同，$F$ 次数至多1。若 $a\ne b$，由两点插值 $F(t)=\frac{t-b}{a-b}F(a)+\frac{a-t}{a-b}F(b)$。取 $t=0$，
 \[
 D_n=\frac{a\prod_i(x_i-b)-b\prod_i(x_i-a)}{a-b}.
 \]
@@ -1749,9 +1753,9 @@ D=(-1)^{n(n-1)/2+n-1}ab\sum_{k=0}^{n-2}a^{n-2-k}b^k.
 \qitem{313} 证明 $n\ge2$ 阶行列式：首列全1，其余位置在主对角线及以上取 $j-i+1$，在主对角线以下取 $x$，其值为 $(-1)^{n+1}x^{n-2}$。
 \sol 从上向下依次作 $R_i\gets R_i-R_{i+1}$（$i<n$），首列仅末元1非零。沿首列展开，符号为 $(-1)^{n+1}$，余下的 $n-1$ 阶子阵主对角线及以上全为1，下副对角元为 $1-x$，其余为0。从右至左依次作相邻列差，所得矩阵为下三角阵，对角元为 $1,x,\ldots,x$。故原行列式为 $(-1)^{n+1}x^{n-2}$。
 \qitem{314} 主对角线及上方元素为 $j-i+1$、下方全为 $x$。证明 $D_n=(-1)^n[(x-1)^n-x^n]$。
-\sol 从上向下依次作 $R_i\gets R_i-R_{i+1}$（$i<n$），前 $n-1$ 行变为上三角形式：主对角元 $1-x$，其上全1；末行仍为 $(x,\ldots,x,1)$。将末列按末元 $1=(1-x)+x$ 拆成两项，第一项为 $(1-x)^n$；第二项以末列减到其他列后为 $x(-x)^{n-1}$。相加即得。
+\sol 从上向下依次作 $R_i\gets R_i-R_{i+1}$（$i<n$），前 $n-1$ 行变为上三角形式：主对角元 $1-x$，其上全1；末行仍为 $(x,\ldots,x,1)$。再从末列起作 $C_j\gets C_j-C_{j-1}$（$j=n,\ldots,2$），前 $n-1$ 行仅主对角元 $1-x$ 和上副对角元 $x$ 可能非零；末行首元为 $x$、末元为 $1-x$，其余为零。于是化为第305题的循环双对角矩阵（$n\ge2$），得 $(1-x)^n+(-1)^{n-1}x^n=(-1)^n[(x-1)^n-x^n]$。$n=1$ 时两边均为1。
 \qitem{315} 求三对角行列式，主对角元 $1-a_i$，上副对角元 $a_{i+1}$，下副对角元 $-1$。
-\sol 令 $D_0=1,D_1=1-a_1$，沿末行展开得 $D_k=(1-a_k)D_{k-1}+a_kD_{k-2}$。所以 $D_k-D_{k-1}=-a_k(D_{k-1}-D_{k-2})$，累加得
+\sol 令 $D_0=1,D_1=1-a_1$，沿末行展开得 $D_k=(1-a_k)D_{k-1}+a_kD_{k-2}$。令 $\Delta_k=D_k-D_{k-1}$，则 $\Delta_1=-a_1$，且 $\Delta_k=-a_k\Delta_{k-1}$，逐次代入得 $\Delta_k=(-1)^ka_1\cdots a_k$。由 $D_n=D_0+\sum_{k=1}^n\Delta_k$ 得
 \[
 D_n=1-a_1+a_1a_2-\cdots+(-1)^n a_1\cdots a_n .
 \]
@@ -1762,17 +1766,22 @@ D=\prod_i d_i+\sum_i a_ib_i\prod_{j\ne i}d_j.
 \]
 这一形式允许 $d_i=0$。
 \qitem{317} 求主对角元为 $x$、上方为 $b$、下方为 $c$ 的 $n$ 阶行列式。
-\sol 由第311题，当 $b\ne c$ 时为 $[b(x-c)^n-c(x-b)^n]/(b-c)$；当 $b=c$ 时为 $(x-b)^{n-1}[x+(n-1)b]$。两式在参数合并时连续一致。
+\sol 由第311题，当 $b\ne c$ 时为 $[b(x-c)^n-c(x-b)^n]/(b-c)$；当 $b=c$ 时为 $(x-b)^{n-1}[x+(n-1)b]$。也可无分母地验证合并情形：将分子写为 $(b-c)(x-c)^n+c[(x-c)^n-(x-b)^n]$，利用幂差公式相除得到 $(x-c)^n+c\sum_{j=0}^{n-1}(x-c)^{n-1-j}(x-b)^j$。令 $b=c$ 即为 $(x-b)^n+nb(x-b)^{n-1}$，与第二式相同，无需假设 $x-b\ne0$。
 \qitem{318} 求 $\det(a_i+b_j)_{1\le i,j\le n}$，$n>1$。
 \sol 各列均属于向量 $a=(a_i)$ 与 $\boldsymbol1$ 张成的空间，故 $n\ge3$ 时为0；$n=2$ 时直接展开为 $(a_1-a_2)(b_2-b_1)$。
 \qitem{319} 若 $a_i+b_j\ne0$ 对所有 $i,j$ 成立，计算 Cauchy 行列式 $\det((a_i+b_j)^{-1})$。
-\sol 将行列式乘 $\prod_{i,j}(a_i+b_j)$ 得多项式 $P$，它对 $a$ 与 $b$ 各自交错，次数为 $n(n-1)$，故为两 Vandermonde 乘积的常数倍。比较 $a_n=-b_n$ 时留下的第 $(n,n)$ 项与 $n-1$ 阶对应多项式，常数逐阶等于1。故
+\sol 将行列式乘 $\prod_{i,j}(a_i+b_j)$ 得多项式 $P$，它对 $a$ 与 $b$ 各自交错，次数为 $n(n-1)$，故为两 Vandermonde 乘积的常数倍。严密地说，各差因子在多项式环中为互不相伴的不可约元，故其乘积整除 $P$；总次数上界为 $n(n-1)$，所以商为常数 $c_n$。在已清除分母的多项式恒等式中令 $a_n=-b_n$（不是在原分式中代入），展开项中只有 $\pi(n)=n$ 者不含因子 $a_n+b_n$。因此
+\[
+ P_n|_{a_n=-b_n}
+ =P_{n-1}\prod_{i<n}(a_i+b_n)\prod_{j<n}(b_j-b_n).
+\]
+两 Vandermonde 乘积在同一代换下也增加完全相同的因子，因为 $(a_n-a_i)(b_n-b_i)$ 代入后等于 $(a_i+b_n)(b_i-b_n)$。在多项式环中消去非零因子得 $c_n=c_{n-1}$，又 $c_1=1$，故常数逐阶等于1。故
 \[
 D=\frac{\prod_{i<j}(a_j-a_i)(b_j-b_i)}{\prod_{i,j}(a_i+b_j)}.
 \]
 \note 原MD非零条件错写为 $a_j+b_j\ne0$，必须对所有指标对成立。
 \qitem{320} 求三对角行列式，主对角元为 $a$、上副对角元 $b$、下副对角元 $c$。
-\sol $D_0=1,D_1=a,D_n=aD_{n-1}-bcD_{n-2}$。令 $\alpha,\beta$ 为 $z^2-az+bc=0$ 的两根，则
+\sol $D_0=1,D_1=a,D_n=aD_{n-1}-bcD_{n-2}$。令 $\alpha,\beta$ 为 $z^2-az+bc=0$ 的两根，满足 $\alpha+\beta=a,\alpha\beta=bc$。令 $H_n=\sum_{k=0}^n\alpha^{n-k}\beta^k$，直接分组得 $H_n=(\alpha+\beta)H_{n-1}-\alpha\beta H_{n-2}$，且 $H_0=1,H_1=a$。由递推唯一性 $D_n=H_n$，再用幂差公式（重根时每项相同）得
 \[
 D_n=\sum_{k=0}^n\alpha^{n-k}\beta^k
 =\begin{cases}
@@ -1793,33 +1802,46 @@ D_n=\sum_{k=0}^n\alpha^{n-k}\beta^k
 \qitem{325} 若前题矩阵首个主对角元改为 $\cos\alpha$，证明行列式 $B_n=\cos(n\alpha)$。
 \sol 沿末行展开有 $B_n=2\cos\alpha\,B_{n-1}-B_{n-2}$，$B_0=1,B_1=\cos\alpha$。余弦加法公式说明 $\cos(n\alpha)$ 满足同一递推和初值。
 \qitem{326} 求对称三对角行列式，主对角元为 $a_{i-1}+a_i$，上下副对角元为 $a_i$（$1\le i<n$）。
-\sol 沿末行递推 $D_n=(a_{n-1}+a_n)D_{n-1}-a_{n-1}^2D_{n-2}$，$D_0=1,D_1=a_0+a_1$。代入归纳式并合并，得
+\sol 沿末行递推 $D_n=(a_{n-1}+a_n)D_{n-1}-a_{n-1}^2D_{n-2}$，$D_0=1,D_1=a_0+a_1$。设 $P_k=\prod_{j=0}^ka_j$、$S_k=\sum_{i=0}^k\prod_{0\le j\le k,j\ne i}a_j$，则 $S_k=a_kS_{k-1}+P_{k-1}$。由 $S_{n-1}=a_{n-1}S_{n-2}+P_{n-2}$ 可得
+\[
+(a_{n-1}+a_n)S_{n-1}-a_{n-1}^2S_{n-2}
+=a_nS_{n-1}+a_{n-1}P_{n-2}=S_n .
+\]
+又 $S_0=1,S_1=a_0+a_1$，故由递推唯一性得到
 \[
 D_n=\sum_{k=0}^n\prod_{\substack{0\le j\le n\\j\ne k}}a_j.
 \]
 若各 $a_j\ne0$，也可写为 $\prod_{j=0}^n a_j\sum_{j=0}^n1/a_j$。
 \note MD 第3个对角元误为 $a_2-a_3$，末行下标亦有错；上述题意按相邻和及原解递推恢复，印本待核。
 \qitem{327} 求带状 $n$ 阶行列式，主对角元6，上第一、第二副对角元分别为11、6，下第一副对角元为1，其余为0。
-\sol 沿首行展开各余子式可得 $D_n=6D_{n-1}-11D_{n-2}+6D_{n-3}$，初值 $D_0=1,D_1=6,D_2=25$。特征多项式为 $(z-1)(z-2)(z-3)$，解递推得
+\sol 沿首行展开各余子式可得 $D_n=6D_{n-1}-11D_{n-2}+6D_{n-3}$，初值 $D_0=1,D_1=6,D_2=25$。特征多项式为 $(z-1)(z-2)(z-3)$。令 $D_n=u+v2^n+w3^n$，初值给 $u+v+w=1,u+2v+3w=6,u+4v+9w=25$；消元得到 $u=1/2,v=-4,w=9/2$，故
 \[
 D_n=\frac{3^{n+2}+1}{2}-2^{n+2}.
 \]
 \note 原MD末项指数 $n-2$ 错误，代入初值即可发现。
 \qitem{328} 设 $a_i\ne0$，求矩阵主对角线为0、其余元素为 $a_i+a_j$ 的行列式。
-\sol 写成 $D_0+UV^{\mathsf T}$，其中 $D_0=-2\operatorname{diag}(a_i)$，$U=(a,\boldsymbol1),V=(\boldsymbol1,a)$。利用分块消元得到 $\det(I+UV^{\mathsf T})=\det(I+V^{\mathsf T}U)$（适当调整尺寸），故
+\sol 写成 $D_0+UV^{\mathsf T}$，其中 $D_0=-2\operatorname{diag}(a_i)$，$U=(a,\boldsymbol1),V=(\boldsymbol1,a)$。对任意 $n\times2$ 的 $X,Y$，块矩阵 $\begin{pmatrix}I_n&X\\-Y^{\mathsf T}&I_2\end{pmatrix}$ 分别按两个单位对角块作消元，得到 $\det(I_n+XY^{\mathsf T})=\det(I_2+Y^{\mathsf T}X)$。本题先提出 $D_0$，取 $X=D_0^{-1}U,Y=V$，有
+\[
+ I_2+V^{\mathsf T}D_0^{-1}U
+ =\begin{pmatrix}
+ 1-n/2&-\frac12\sum_i a_i^{-1}\\
+ -\frac12\sum_i a_i&1-n/2
+ \end{pmatrix}.
+\]
+取该二阶行列式再乘 $\det D_0=(-2)^n\prod_i a_i$，故
 \[
 D=(-2)^{n-2}\prod_i a_i\left[(n-2)^2-
 \left(\sum_i a_i\right)\left(\sum_i a_i^{-1}\right)\right].
 \]
 该式在 $n=1$ 时也给出0。
 \qitem{329} 计算 Vandermonde 行列式 $V(x)=\det(x_j^{i-1})_{1\le i,j\le n}$。
-\sol 两个变量相等时两列相同，因此每个 $x_j-x_i$（$i<j$）整除 $V$。次数恰为 $n(n-1)/2$，故商为常数。单项式 $x_2x_3^2\cdots x_n^{n-1}$ 的系数为1，得 $V=\prod_{i<j}(x_j-x_i)$。
+\sol 把 $V$ 视为多元多项式。两个变量相等时两列相同，故将 $V$ 视为关于 $x_j$ 的多项式并除以首一一次式 $x_j-x_i$，余式为在 $x_j=x_i$ 时的取值零。因此每个 $x_j-x_i$（$i<j$）整除 $V$。这些因子两两不相伴且不可约，故它们的乘积也整除 $V$。次数恰为 $n(n-1)/2$，故商为常数。单项式 $x_2x_3^2\cdots x_n^{n-1}$ 的系数为1，得 $V=\prod_{i<j}(x_j-x_i)$。
 \qitem{330} 求 Vandermonde 矩阵的最后一行指数由 $n-1$ 改为 $n$ 后的行列式。
 \sol 令 $p(t)=\prod_i(t-x_i)=t^n-e_1t^{n-1}+\cdots$。对每个节点 $p(x_j)=0$，因此末行等于 $e_1$ 倍原末行与前面各行的线性组合；行列式为 $e_1 V=(\sum_i x_i)V$。
 \qitem{331} 求指数行依次为 $0,2,3,\ldots,n$ 的 Vandermonde 型行列式（$n\ge2$）。
 \sol 对 $\prod_i(t-x_i)=0$ 的各节点取值，用指数为 $n$ 的末行替换标准 Vandermonde 的指数1行，再移至末行。末行在指数1行上的系数为 $(-1)^ne_{n-1}$，移动符号为 $(-1)^{n-2}$，故结果为 $e_{n-1}V$。各 $x_i\ne0$ 时 $e_{n-1}=\prod_i x_i\sum_i x_i^{-1}$。
 \qitem{332} 求 $\det(a^i+x_j^i)_{1\le i,j\le n}$。
-\sol 先设 $x_i$ 互异且非零。令 $L_j(t)$ 为这些节点的 Lagrange 基函数。向量 $(a,a^2,\ldots,a^n)^{\mathsf T}$ 等于 $\sum_j (a/x_j)L_j(a)(x_j,\ldots,x_j^n)^{\mathsf T}$。列多线性给出
+\sol 先设 $x_i$ 互异且非零。令 $L_j(t)=\prod_{k\ne j}(t-x_k)/(x_j-x_k)$ 为这些节点的 Lagrange 基函数。对 $1\le i\le n$，因为 $t^{i-1}$ 次数小于 $n$，有 $a^{i-1}=\sum_jx_j^{i-1}L_j(a)$，两边乘 $a$ 即验证下述向量展开。向量 $(a,a^2,\ldots,a^n)^{\mathsf T}$ 等于 $\sum_j (a/x_j)L_j(a)(x_j,\ldots,x_j^n)^{\mathsf T}$。列多线性给出
 \[
 D=V\prod_i x_i\left(1+\sum_j\frac a{x_j}L_j(a)\right).
 \]
@@ -1829,7 +1851,7 @@ D=V\left(2\prod_i x_i-\prod_i(x_i-a)\right).
 \]
 由多项式恒等性推广至所有参数。
 \qitem{333} 求对称矩阵 $M_{ij}=a_{\min(i,j)}b_{\max(i,j)}$ 的行列式。
-\sol 暂设各 $b_i\ne0$，从第 $i$ 行与第 $i$ 列各提出 $b_i$，余矩阵为 $(c_{\min(i,j)})$，其中 $c_i=a_i/b_i$。逆序作相邻行差，再逆序作相邻列差，得对角元 $c_1,c_2-c_1,\ldots,c_n-c_{n-1}$。恢复因子得
+\sol 暂设各 $b_i\ne0$，从第 $i$ 行与第 $i$ 列各提出 $b_i$，余矩阵为 $(c_{\min(i,j)})$，其中 $c_i=a_i/b_i$。从末行起作 $R_i\gets R_i-R_{i-1}$，第 $i$ 行（$i\ge2$）在 $j<i$ 时为零，在 $j\ge i$ 时恒为 $c_i-c_{i-1}$；首行恒为 $c_1$。得到上三角阵，已可读取对角元；若再从末列起作相邻列差，则完全化为对角阵，对角元为 $c_1,c_2-c_1,\ldots,c_n-c_{n-1}$。恢复因子得
 \[
 D=a_1b_n\prod_{i=1}^{n-1}(a_{i+1}b_i-a_ib_{i+1}).
 \]
@@ -1843,7 +1865,7 @@ D=a_1b_n\prod_{i=1}^{n-1}(a_{i+1}b_i-a_ib_{i+1}).
 \[
 \begin{pmatrix}0&\boldsymbol1^{\mathsf T}\\\boldsymbol1&-2I_{n-1}\end{pmatrix}.
 \]
-按第306题得 $(-1)^{n-1}(n-1)2^{n-2}$。
+其中右下块的 $(i,j)$ 元来自 $2|i-j|-|i-j-1|-|i-j+1|=-2\delta_{ij}$；首行首列的非首项均为相邻整数之差1。按第306题，行列式为 $(-2)^{n-1}(0+(n-1)/2)=(-1)^{n-1}(n-1)2^{n-2}$。
 \qitem{337} 矩阵首行为 $(a_1+x_1,x_2,\ldots,x_n)$，其余行主对角元 $a_i$、下副对角元 $-a_{i-1}$，其他元素为0。求行列式。
 \sol 沿首行展开；第 $j$ 项的余子式由两个三角块组成，其符号与代数余子式符号相消，故
 \[
@@ -1872,9 +1894,9 @@ D=\prod_i a_i+\sum_i x_i\prod_{j\ne i}a_j .
 \]
 第一式由转置得出，第二式利用偶数阶整体变号不变；而第341题表明左侧对 $t$ 至多一次，故其一次项为零，即等于 $\det A$。
 \qitem{346} 设矩阵 $A$ 的最后一列全1，将第 $i$ 行替换为 $(x_1,\ldots,x_{n-1},1)$ 后的行列式为 $D_i$。证明 $\det A=\sum_i D_i$。
-\sol 沿替换行展开 $D_i=\sum_{j<n}x_j C_{ij}+C_{in}$。对 $j<n$，$\sum_i C_{ij}=0$（用末列替换第 $j$ 列，出现相同列）；对末列，$\sum_i C_{in}=\det A$。相加即得。
+\sol 沿替换行展开，删除被替换行所得子式不受替换影响，故仍用原阵的代数余子式，得到 $D_i=\sum_{j<n}x_j C_{ij}+C_{in}$。对 $j<n$，$\sum_i C_{ij}=0$（用末列替换第 $j$ 列，出现相同列）；对末列，$\sum_i C_{in}=\det A$。相加即得。
 \qitem{347} 若方阵 $A$ 的每行、每列元素和均为0，证明各代数余子式相等。
-\sol 若 $\operatorname{rank}A\le n-2$，所有余子式均为0。若秩为 $n-1$，则左右零空间分别为 $\boldsymbol1$ 与 $\boldsymbol1^{\mathsf T}$ 的张成空间。由 $A\operatorname{adj}A=\operatorname{adj}A\,A=0$，伴随矩阵的每列和每行分别为这些向量的倍数，因此 $\operatorname{adj}A=cJ$。$n=1$ 时唯一余子式为1，亦成立。
+\sol 若 $\operatorname{rank}A\le n-2$，所有余子式均为0。若秩为 $n-1$，则左右零空间分别为 $\boldsymbol1$ 与 $\boldsymbol1^{\mathsf T}$ 的张成空间。由 $A\operatorname{adj}A=\operatorname{adj}A\,A=0$，伴随矩阵的每列均为 $\boldsymbol1$ 的倍数，可写成 $\boldsymbol1 v^{\mathsf T}$；每行也属于左零空间，故 $v^{\mathsf T}=c\boldsymbol1^{\mathsf T}$，得到 $\operatorname{adj}A=cJ$。秩为 $n-1$ 时至少有一个非零 $(n-1)$ 阶子式，因此此时 $c\ne0$；秩更低时 $c=0$。$n=1$ 时唯一余子式为1，亦成立。
 \qitem{348} 计算下列三个行列式：
 \[
 \begin{aligned}
@@ -1911,7 +1933,7 @@ x_1^2&x_2^2&0&0&0&x_3^2
 \]
 \sol 记 $C(a,b,c)=\begin{pmatrix}a&b&c\\c&a&b\\b&c&a\end{pmatrix}$。矩阵乘法给 $C(a,b,c)C(x,y,z)=C(X,Y,Z)$，且 $\det C(a,b,c)=a^3+b^3+c^3-3abc$，取行列式即得。
 \qitem{351} 设 $\varepsilon$ 为非平凡五次单位根，$D=\det((\varepsilon^i)^{j-1})_{1\le i,j\le4}$，求 $D^2$。
-\sol 令 $p(t)=1+t+t^2+t^3+t^4$，根为 $\varepsilon^i$（$1\le i\le4$）。由第329题，$D^2=\prod_i p'(\varepsilon^i)$（因 $\binom42$ 为偶数）。对 $(t-1)p(t)=t^5-1$ 求导并代入根，得 $p'(r)=5r^4/(r-1)$。又 $\prod_i r_i=1,\prod_i(r_i-1)=p(1)=5$，故 $D^2=125$。
+\sol 令 $p(t)=1+t+t^2+t^3+t^4$，根为 $\varepsilon^i$（$1\le i\le4$）。由第329题及 $p'(r_i)=\prod_{j\ne i}(r_i-r_j)$，每一无序根对对导数乘积贡献 $-(r_i-r_j)^2$，故 $\prod_i p'(r_i)=(-1)^{\binom42}D^2=D^2$。对 $(t-1)p(t)=t^5-1$ 求导并代入根，得 $p'(r)=5r^4/(r-1)$。又 $\prod_i r_i=1,\prod_i(r_i-1)=p(1)=5$，故 $D^2=125$。
 \qitem{352} 计算
 \[
 D=\begin{vmatrix}a&b&c&d\\-b&a&-d&c\\-c&d&a&-b\\-d&-c&b&a\end{vmatrix}.
@@ -1931,12 +1953,12 @@ H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}.
 \qitem{355} 证明除了通常的行乘列规则外，行乘行、列乘行、列乘列形成的矩阵行列式也均等于 $\det A\det B$。
 \sol 三种规则分别对应 $AB^{\mathsf T},A^{\mathsf T}B^{\mathsf T},A^{\mathsf T}B$。由转置不改变行列式以及乘法公式，三者行列式均为 $\det A\det B$。
 \qitem{356} 实 $n$ 阶非零矩阵 $A$ 的每个元素等于其自身代数余子式。讨论原书所称 $\det A=1$。
-\sol 设 $D=\det A$。条件即 $\operatorname{adj}A=A^{\mathsf T}$，故 $AA^{\mathsf T}=DI$。由于 $A\ne0$，有 $D>0$；取行列式得 $D^2=D^n$。当 $n\ge3$ 时必有 $D=1$。当 $n=2$ 时原结论不成立，例如 $A=2I_2$ 满足条件但 $D=4$。一般二阶解为 $\begin{pmatrix}a&b\\-b&a\end{pmatrix}$，其中 $(a,b)\ne(0,0)$，其行列式为 $a^2+b^2$。
+\sol 设 $D=\det A$。条件即 $\operatorname{adj}A=A^{\mathsf T}$，故 $AA^{\mathsf T}=DI$。由于 $A\ne0$，有 $D>0$；取行列式得 $D^2=D^n$。当 $n\ge3$ 时，$D^{n-2}=1$ 且 $D>0$，必有 $D=1$，并进一步得到 $AA^{\mathsf T}=I$，即 $A$ 为行列式1的正交矩阵。反向任意这样的矩阵均满足 $\operatorname{adj}A=(\det A)A^{-1}=A^{\mathsf T}$，故给出全部解。$n=1$ 时由零阶余子式约定直接得到 $A=(1)$。当 $n=2$ 时原结论不成立，例如 $A=2I_2$ 满足条件但 $D=4$。一般二阶解为 $\begin{pmatrix}a&b\\-b&a\end{pmatrix}$，其中 $(a,b)\ne(0,0)$，其行列式为 $a^2+b^2$。
 \note MD 原题写 $n\ge2$，缺少 $n>2$ 或额外的归一化条件。
 \qitem{357} 设 $s_k=\sum_{i=1}^n x_i^k$（$s_0=n$），证明 $\det(s_{i+j-2})_{1\le i,j\le n}=\prod_{i<j}(x_i-x_j)^2$。
 \sol 令 $V=(x_j^{i-1})$，则矩阵为 $VV^{\mathsf T}$，取行列式并应用第329题即得。
 \qitem{358} 设 $s_k$ 同第357题。求 $n+1$ 阶矩阵的行列式，前 $n$ 列元素为 $s_{i+j-2}$（$1\le i\le n+1,1\le j\le n$），末列为 $(1,x,\ldots,x^n)^{\mathsf T}$。
-\sol 矩阵是节点 $x_1,\ldots,x_n,x$ 的 $n+1$ 阶 Vandermonde 矩阵右乘 $\operatorname{diag}(V^{\mathsf T},1)$，其中 $V$ 为前 $n$ 个节点的 Vandermonde 矩阵。故
+\sol 令 $W$ 为节点 $x_1,\ldots,x_n,x$ 的 $n+1$ 阶 Vandermonde 矩阵，$V$ 为前 $n$ 个节点的 $n$ 阶 Vandermonde 矩阵，指数均按行递增。对 $1\le j\le n$，$(W\operatorname{diag}(V^{\mathsf T},1))_{ij}=\sum_{k=1}^n x_k^{i-1}x_k^{j-1}=s_{i+j-2}$；末列是 $W$ 的末列，不变。因此题给矩阵确为 $W\operatorname{diag}(V^{\mathsf T},1)$。故
 \[
 D=\prod_{i<j}(x_j-x_i)^2\prod_{i=1}^n(x-x_i).
 \]
@@ -1946,9 +1968,9 @@ D=\prod_{i<j}(x_j-x_i)^2\prod_{i=1}^n(x-x_i).
 \[
 D=\prod_{i<j}(a_j-a_i)(b_j-b_i).
 \]
-若某 $a_ib_j=1$，将原分式按等比和延拓为 $n$，公式仍成立。
+若某 $a_ib_j=1$，原分式本身无定义；将该元素按等比和多项式延拓为 $n$，所得新矩阵仍有同一乘积分解，公式成立。
 \qitem{360} 计算 $n+1$ 阶行列式 $\det((a_i+b_j)^n)_{0\le i,j\le n}$。
-\sol 由二项式定理，将矩阵写成 $V(a)^{\mathsf T}KR V(b)$，其中 $V(a)_{ki}=a_i^k$，$K=\operatorname{diag}(\binom nk)_{k=0}^n$，$R$ 为逆序置换阵。取行列式得
+\sol 由二项式定理，将矩阵写成 $V(a)^{\mathsf T}KR V(b)$，其中 $V(a)_{ki}=a_i^k$，$V(b)_{kj}=b_j^k$，$K=\operatorname{diag}(\binom nk)_{k=0}^n$，$R$ 为逆序置换阵。其 $(i,j)$ 元为 $\sum_{k=0}^n a_i^k\binom nk b_j^{n-k}=(a_i+b_j)^n$，且 $\det R=(-1)^{\binom{n+1}2}$。取行列式得
 \[
 D=(-1)^{n(n+1)/2}\left(\prod_{k=0}^n\binom nk\right)
 \prod_{i<j}(a_j-a_i)(b_j-b_i).
@@ -2065,7 +2087,12 @@ Cramer 法则得 $D=-27/5$、$D_1=-81/5,D_2=-27,D_3=-81$，所以 $(x,y,z)=(3,5,
 h(t)&13.60&13.57&13.55&13.52\end{array}
 \]
 求 $t=15,40$ 时的密度，保留两位小数。
-\sol 四节点互异，插值方程有唯一解。按有理数精确消元或 Lagrange 插值得
+\sol 四节点互异，插值方程有唯一解。令 $u=t/10$，四个数据的逐次前向差为 $-3/100,-2/100,-3/100$；二阶差为 $1/100,-1/100$，三阶差为 $-2/100$。故 Newton 前向插值为
+\[
+ h(t)=\frac{68}5-\frac3{100}u+\frac1{100}\frac{u(u-1)}2
+ -\frac2{100}\frac{u(u-1)(u-2)}6 .
+\]
+代入 $u=t/10$ 展开得
 \[
 h(t)=\frac{68}{5}-\frac{t}{240}+\frac{3t^2}{20000}-\frac{t^3}{300000}.
 \]
@@ -2080,7 +2107,12 @@ h(t)=\frac{68}{5}-\frac{t}{240}+\frac{3t^2}{20000}-\frac{t^3}{300000}.
 \begin{pmatrix}v_X\\v_Y\\v_Z\\v_U\end{pmatrix}
 =100\begin{pmatrix}1\\1\\1\\1\end{pmatrix}.
 \]
-精确消元得 $(v_X,v_Y,v_Z,v_U)=(210100,188400,183300,223400)/12907$，单位为伏特，代回成立。
+系数矩阵 $L$ 为实对称正定：对任意实向量 $v$，
+\[
+ v^{\mathsf T}Lv=2(v_X-v_Y)^2+3(v_Y-v_Z)^2+4(v_Z-v_U)^2
+ +(v_U-v_X)^2+6v_X^2+7v_Y^2+8v_Z^2+5v_U^2.
+\]
+非零 $v$ 时严格为正，故方程有唯一解。精确消元得 $(v_X,v_Y,v_Z,v_U)=(210100,188400,183300,223400)/12907$，单位为伏特；将四个整数分子乘回系数矩阵，得到四个分量均为 $1290700$，除以12907即为100，严格验证解。
 \note 原图仅有外部图片地址，未核验；根据原解电流式恢复电导，不将其视为已核实的原图。
 \qitem{374} 设 $p>0$ 为有理数，$t=\sqrt[n]p$，$a_0,\ldots,a_{n-1}\in\Q$，$S=\sum_{j=0}^{n-1}a_jt^j$。令 $M=(m_{ij})_{0\le i,j<n}$，当 $j\ge i$ 时 $m_{ij}=a_{j-i}$，否则 $m_{ij}=pa_{n+j-i}$。令 $T$ 为 $M$ 首列换成 $(1,t,\ldots,t^{n-1})^{\mathsf T}$ 后的行列式，证明 $ST\in\Q$。
 \sol 记 $v=(1,t,\ldots,t^{n-1})^{\mathsf T}$，由 $t^n=p$ 得 $Mv=Sv$。将 $M$ 首列换为 $Sv$，即原首列加上其余列的线性组合，故行列式不变；另一方面该值为 $ST$。于是 $ST=\det M\in\Q$，甚至无需 $t$ 无理的假设。
