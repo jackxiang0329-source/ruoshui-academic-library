@@ -9488,7 +9488,7 @@ $$
 
 所以 $|\varphi_0(z)| < 1$ ，从而 $\varphi_0(z) \in \Sigma$ .
 
-2）设 $b = \sup \{\varphi'(z_0):\varphi(z)\in \Sigma\}$ 证明 $b < +\infty$ ，并且 $\exists f(z)\in \Sigma$ ，使得 $f^{\prime}(z_0) = b.$  先取 ${r>0}$ 使闭圆盘 $\overline B(z_0,r)\subset D$，由柯西估计 $b\le1/r$。
+2）设 $b = \sup \{\varphi'(z_0):\varphi(z)\in \Sigma\}$ 证明 $b < +\infty$ ，并且 $\exists f(z)\in \Sigma$ ，使得 $f^{\prime}(z_0) = b.$  先取 $r>0$ 使闭圆盘 $\overline B(z_0,r)\subset D$，由柯西估计 $b\le1/r$。
 
 由假设， $\exists \{\varphi_n(z)\} \subset \Sigma$ ，使得 $\varphi'_n(z_0) \to b (n \to +\infty)$ . 由定理1.1， $\{\varphi_n(z)\}$ 是一正规族；于是可从其中找出一个子序列，使其在 $D$ 内内闭一致收敛于一解析函数 $f(z)$ . 为简单计, 把该子序列就记作 $\{\varphi_n(z)\}$ , 取极限, 我们得到 $\forall z \in D$ , $|f(z)| \leqslant 1$ , $f(z_0) = 0$ , $f'(z_0) = b > 0$ , 由此可见, $b < +\infty$ , 并且 $f(z) \neq$ 常数. 因此 $f(D)$ 是包含在 $|w| < 1$ 内的一个区域, 从而 $\forall z \in D$ , $|f(z)| < 1$ .
 
@@ -9852,7 +9852,7 @@ $$
 L (\varphi , \theta) = \left\{z = \rho \Phi (\varphi) \mathrm{e} ^ {\mathrm{i} \theta}: 0 \leqslant \rho <   + \infty \right\}.
 $$
 
-由柯西-阿达马定理，在射线 $L(\varphi, \theta)$ 上，按照 $\rho < \rho(\varphi)$ 或 $\rho > \rho(\varphi)$ ，级数（6'）绝对收敛或不绝对收敛（不能排除按总次数分组后的抵消），这里
+由柯西—阿达马定理，在射线 $L(\varphi,\theta)$ 上，按照 $\rho<\rho(\varphi)$ 或 $\rho>\rho(\varphi)$，非负级数(6")分别收敛或发散，即原多指标级数分别绝对收敛或不绝对收敛；按总次数分组后的复系数可能抵消。这里
 
 $$
 \varlimsup_ {q \rightarrow + \infty} \sqrt [ q ]{B _ {q} (\varphi)} = 1 / \rho (\varphi).\tag{9}
@@ -9870,9 +9870,9 @@ $$
 E = \{z = \rho \Phi (\varphi) \mathrm{e} ^ {\mathrm{i} \theta} \in \mathbf {C}^n: 0 \leqslant \rho <   \rho (\varphi), \varphi \in \left[ 0, \frac {\pi}{2} \right] ^ {n - 1}, \theta \in [0,2\pi]^n \}\tag{11}
 $$
 
-中绝对收敛,这里 $\rho(\varphi)$ 由(9)或(10)确定.显然,级数(6)或(6')在其中绝对收敛的最大连通开集是 E 中内点所形成的最大连通集 D.于是得到柯西-阿达马定理在 $C^{n}$ 中的推广如下:
+中原多指标级数(6)绝对收敛，这里 $\rho(\varphi)$ 由(9)或(10)确定。绝对收敛点集的内部正是 $E$ 的内部：若一个非零点在绝对收敛集内部，可沿径向略放大仍绝对收敛，故其径向坐标严格小于半径；原点若为内点亦然。
 
-定理 2.1 级数(6)或 $(6')$ 的收敛域 D 是 E 中内点所形成的最大连通集，这里 E 是由(11)及(9)或(10)确定的。级数(6)或 $(6')$ 在 D 中收敛、绝对收敛，并且在 D 中任一紧集上一致收敛，如果 $z'=(z_{1}',\cdots,z_{n}')\in\mathbf{C}^{n}-\overline{D}$ ，并且 $z_{1}'\cdots z_{n}'\neq0$ ，那么级数(6)或 $(6')$ 在 $z=z'$ 发散。
+定理 2.1 以绝对收敛点集的内部作为收敛域 $D$，则 $D=\operatorname{int}E$，其中 $E$ 由(11)及(9)或(10)确定。级数(6)在 $D$ 内任一紧集上一致绝对收敛；若 $z'\notin\overline D$ 且各坐标非零，则其矩形部分和不可能一致有界。此结论不适用于任意按总次数分组的条件求和。
 
 由于级数(6)可写成(6')形式,关于一元解析函数在圆盘中或一元整函数在全平面中值分布的一些结果可以转移到多复变函数.
 
@@ -10048,7 +10048,7 @@ $$
 \varlimsup_ {r \rightarrow + \infty} \frac {\log n _ {1} (r , 0)}{\log r} \leqslant \varlimsup_ {r \rightarrow + \infty} \frac {\log \log M _ {1} (2 r)}{\log r} = d.
 $$
 
-上列三式结合,就可得到与(21)中相同的结果(18).
+上列各式结合，即得零值计数的上指数不超过 $d$；等号仍须与(20)及例外值判别结合。
 
 又 $\forall \alpha \in \mathbf{C}$ , 令 $\varphi_{2}(w) = \varphi(w) - \alpha$ . 令
 
@@ -10070,7 +10070,7 @@ $$
 
 现在由定理 4.1 导出 $C^{n}$ 中整函数的相应定理.
 
-在 $(6^{\prime})$ 中取定 $\varphi^{*}\in \left[0,\frac{\pi}{2}\right]^{n - 1}$ 及 $\theta^{*}\in [0,2\pi ]^{\prime \prime}$ ，在 $(6^{\prime})$ 中确定的整函数
+在 $(6^{\prime})$ 中取定 $\varphi^{*}\in \left[0,\frac{\pi}{2}\right]^{n - 1}$ 及 $\theta^{*}\in [0,2\pi]^n$ ，在 $(6^{\prime})$ 中确定的整函数
 
 $$
 f (z) = f (\rho \Phi (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} \theta^ {*}}) = \sum_ {q = 0} ^ {+ \infty} A _ {q} (\varphi^ {*}, \theta^ {*}) w ^ {q},\tag{22}
@@ -10082,7 +10082,7 @@ $$
 \varlimsup_ {q \to + \infty} \frac {\log | A _ {q} (\varphi^ {*} , \theta^ {*}) |}{q \log q} = - \frac {1}{\tau (\varphi^ {*})}, \text {并且} \tau (\varphi^ {*}) \in (0, + \infty).\tag{23}
 $$
 
-在(21)中,把实变数 $\rho$ 换成复变数 $w=\rho e^{i\eta}\in C$ , 就得到
+在(22)中,把实变数 $\rho$ 换成复变数 $w=\rho e^{i\eta}\in C$ , 就得到
 
 $$
 g (w) = f (w \Phi (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} \theta^ {*}}) = \sum_ {q = 0} ^ {+ \infty} A_q (\varphi^ {*}, \theta^ {*}) w ^ {q}.
