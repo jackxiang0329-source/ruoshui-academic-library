@@ -2496,62 +2496,162 @@ x^n-1=(x^m-1)^{p^a}.
 % SOURCE-CHAPTER 20
 \guidechapter{20}{矩阵方程、系统与综合专题}{Schur 与 Jordan 分解、矩阵谱、Krylov 空间}
 \guideitem{Sylvester 方程的谱判据}{证明}{3}{
-分别 Schur 化后，向量化得到三角化的 Kronecker 差，特征值为 $\lambda(A)-\mu(B)$。谱交非空时只在同特征值块间有齐次解，每对块贡献长度较小者。
+设 $A,B$ 的阶数分别为 $m,n$。取 Schur 分解 $A=UTU^*$、$B=VSV^*$，令 $Y=U^*XV,D=U^*CV$，方程化为 $TY-YS=D$。按列向量化，系数矩阵为 $I_n\otimes T-S^{\mathsf T}\otimes I_m$。按列块观察，它是块下三角矩阵，对角块为 $T-s_{jj}I$，故行列式为 $\prod_{i,j}(t_{ii}-s_{jj})$。所以对每个 $C$ 唯一可解恰当且仅当 $\sigma(A)\cap\sigma(B)=\varnothing$。若有公共谱，改用 Jordan 基按块分解齐次方程。不同特征值的块仍由同一判据只有零解；同特征值的长度 $a,b$ 两块之间，交织映射等价于从 $\mathbb C[z]/(z^b)$ 到 $\mathbb C[z]/(z^a)$ 的模同态，由生成元的像决定，该像必须被 $z^b$ 湮灭，空间维数为 $\min(a,b)$。故齐次解空间维数为
+\[
+\sum_{\lambda\in\sigma(A)\cap\sigma(B)}
+\sum_{i,j}\min(a_{\lambda,i},b_{\lambda,j}),
+\]
+其中内层遍历两矩阵在 $\lambda$ 处的全部 Jordan 块。
 }
 \guideitem{连续 Lyapunov 方程}{证明}{3}{
-取 $X=\int_0^\infty e^{tA^{\mathsf T}}Qe^{tA}\,dt$。指数衰减保证收敛与正定，对被积矩阵求导得方程。齐次解经同一共轭保持又趋零。反向用复特征向量得 $2\operatorname{Re}\lambda\,v^*Xv=-v^*Qv$。
+若 $A$ 的全部特征值实部负，由 Jordan 指数公式知存在 $C,\gamma>0$ 使 $\|e^{tA}\|_2\le Ce^{-\gamma t}$（取 $\gamma$ 小于最慢衰减速率以吸收多项式因子）。故积分
+\[
+X=\int_0^\infty e^{tA^{\mathsf T}}Qe^{tA}\,dt
+\]
+绝对收敛且为实对称矩阵。对非零 $v$，被积二次型在 $t=0$ 为 $v^{\mathsf T}Qv>0$ 且连续，故 $v^{\mathsf T}Xv>0$。由指数微分及无穷远极限为零，$A^{\mathsf T}X+XA=\int_0^\infty\frac{d}{dt}(e^{tA^{\mathsf T}}Qe^{tA})dt=-Q$。若 $Y$ 为齐次解，则 $e^{tA^{\mathsf T}}Ye^{tA}$ 导数为零、恒等于 $Y$，但随 $t\to\infty$ 趋于零，故 $Y=0$，唯一性甚至在全矩阵空间成立。反向若存在 $X,Q>0$ 满足方程，对任一复特征向量 $Av=\lambda v$，左右乘 $v^*,v$ 得 $2\operatorname{Re}\lambda\,v^*Xv=-v^*Qv<0$，所以 $\operatorname{Re}\lambda<0$。
 }
 \guideitem{离散 Lyapunov 方程与压缩度量}{证明}{2}{
-取 $X=\sum_{k\ge0}(A^{\mathsf T})^kA^k$，齐次差迭代后趋零。因 $A^{\mathsf T}XA=X-I$，在 $X$ 范数下收缩因子至多 $\sqrt{1-1/\lambda_{\max}(X)}$。
+因 $\rho(A)<1$，存在 $C>0$、$\rho(A)<r<1$ 使 $\|A^k\|_2\le Cr^k$，故级数
+\[
+X=\sum_{k=0}^\infty (A^{\mathsf T})^kA^k
+\]
+绝对收敛，首项为 $I$、其余均半正定，所以 $X\succeq I$。移位相减得 $X-A^{\mathsf T}XA=I$。若 $Y$ 为齐次差，则 $Y=(A^{\mathsf T})^kYA^k$ 对所有 $k$ 成立，令 $k\to\infty$ 得 $Y=0$。定义 $\|x\|_X=(x^{\mathsf T}Xx)^{1/2}$，则
+\[
+\|Ax\|_X^2=\|x\|_X^2-\|x\|_2^2
+\le(1-1/\lambda_{\max}(X))\|x\|_X^2.
+\]
+故 $A$ 在该欧氏型度量下严格压缩，因子为 $\sqrt{1-1/\lambda_{\max}(X)}<1$，并且取 $X$ 的最大特征值方向达到此诱导范数。若 $X=I$，方程强制 $A=0$，因子为零。
 }
 \guideitem{单输入系统的 PBH 判据}{证明}{3}{
-从零出发的可达空间由 $b,Ab,\ldots$ 张成。若其为真空间，复化后的对偶湮灭子 $A^*$ 不变并含左特征向量。反过来左特征向量湮灭 $b$ 就湮灭所有列。单输入全可控时最少为状态维数步。
+从零初态出发，$k$ 步末状态为 $\sum_{j=0}^{k-1}A^{k-1-j}bu_j$，故可达空间为 $\mathcal K_k=\operatorname{span}(b,Ab,\ldots,A^{k-1}b)$。由 Cayley--Hamilton 定理，所有可达方向已在 $\mathcal K_N$ 内，其中 $N$ 为状态维数。若存在非零复左特征向量 $v^*A=\lambda v^*$ 且 $v^*b=0$，则 $v^*A^jb=0$ 对所有 $j$ 成立，因此不完全可控。反之若 $\mathcal K_N$ 为真空间，其复化的正交补非零且被 $A^*$ 保持，因为 $\mathcal K_N$ 是 $A$ 不变空间。该限制必有复特征向量 $v$，从而 $v^*A=\lambda v^*$ 且 $v^*b=0$。故 PBH 判据成立。最少步数为使可控矩阵 $[b,Ab,\ldots,A^{k-1}b]$ 满行秩的最小 $k$；单输入每步最多新增一维，完全可控时恰需 $N$ 步。非零初态只增加固定项 $A^kx_0$，不改变全可达判据。
 }
 \guideitem{观测矩阵和不可观空间}{计算}{2}{
-堆叠行 $c,cA,\ldots,cA^{N-1}$，初态可唯一重建恰需满列秩。最大不可观空间为其核，Cayley–Hamilton 保证更高次不增加条件且核 $A$ 不变。
+设阶数为 $N$，将观测数据叠成列向量 $y=(y_0,\ldots,y_{N-1})^{\mathsf T}$，则 $y=\mathcal O x_0$，其中
+\[
+\mathcal O=\begin{pmatrix}c\\cA\\\vdots\\cA^{N-1}\end{pmatrix}.
+\]
+任意初态可唯一重建的充要条件是 $\ker\mathcal O=0$，即 $\operatorname{rank}\mathcal O=N$。本题方阵情形直接用 $x_0=\mathcal O^{-1}y$；若不满秩，所有与给定数据相容的初态为某特解加 $\ker\mathcal O$。由 Cayley--Hamilton 定理，$cA^k$（$k\ge N$）均是前 $N$ 行的线性组合，故全部未来观测为零的初态空间正是 $\mathcal N=\ker\mathcal O$，其维数为 $N-\operatorname{rank}\mathcal O$。若 $x\in\mathcal N$，则 $cA^j(Ax)=0$ 对全部 $j\ge0$ 成立，故 $\mathcal N$ 是 $A$ 不变空间；任何包含于 $\ker c$ 的 $A$ 不变空间都包含于 $\mathcal N$。因此它也是最大不可观子空间。
 }
 \guideitem{循环输入的极点指派}{构造}{3}{
-特征多项式差为 $-f\operatorname{adj}(zI-A)b$。若恒为零，比较无穷远预解展开得 $fA^jb=0$ 对所有 $j$，循环性迫使 $f=0$。两个空间维数相同，给线性同构。
+设 $N$ 为阶数，$p_A(z)=\det(zI-A)$。行列式秩一更新恒等式给
+\[
+\det(zI-A-bf)=p_A(z)-f\operatorname{adj}(zI-A)b.
+\]
+该式作为多项式恒等式对所有 $z$ 成立，不要求 $zI-A$ 可逆。定义线性映射 $\Phi:f\mapsto f\operatorname{adj}(zI-A)b$，其值属于次数至多 $N-1$ 的多项式空间。若 $\Phi(f)=0$，则对充分大的 $|z|$ 有 $f(zI-A)^{-1}b=0$。展开预解式为 $\sum_{j\ge0}z^{-j-1}A^j$，比较 Laurent 系数得 $fA^jb=0$ 对所有 $j$ 成立。循环性保证 $b,Ab,\ldots,A^{N-1}b$ 为基，故 $f=0$。定义域与值域维数均为 $N$，所以 $\Phi$ 是同构。任意首一同阶目标多项式 $p$ 与 $p_A$ 的差次数至多 $N-1$，唯一取 $f=\Phi^{-1}(p_A-p)$ 即实现目标谱。若 $A,b,p$ 均为实数据，可在实系数空间使用相同同构，所得 $f$ 亦实。
 }
 \guideitem{单特征值条件数}{计算}{3}{
-简单性阻止右特征向量进入 $A-\lambda I$ 的像，所以 $v^*u\ne0$。投影为 $uv^*/(v^*u)$，绝对条件数是 $\|u\|\|v\|/|v^*u|$。约定 $u$ 为右、$v$ 为左特征向量（$Au=\lambda u,\ v^*A=\lambda v^*$）。取 $\begin{psmallmatrix}0&1\\\varepsilon&0\end{psmallmatrix}\oplus 2I_{N-2}$，对 $\lambda=\sqrt\varepsilon$，$0<\varepsilon<1$，右、左向量分别可取 $(1,\sqrt\varepsilon,0,\ldots,0)^{\mathsf T}$ 与 $(\sqrt\varepsilon,1,0,\ldots,0)^{\mathsf T}$；条件数为 $(1+\varepsilon)/(2\sqrt\varepsilon)\to\infty$。
+约定 $Au=\lambda u$、$v^*A=\lambda v^*$，且 $u,v\ne0$。由于 $\lambda$ 单重，$\ker(A-\lambda I)$ 为一维，$\operatorname{im}(A-\lambda I)=\ker v^*$。若 $v^*u=0$，则 $u=(A-\lambda I)w$，形成长度至少二的 Jordan 链，与单重矛盾。故谱投影为
+\[
+P_\lambda=\frac{uv^*}{v^*u},
+\]
+它幂等、与 $A$ 交换，像为 $\mathbb Cu$，核为其余广义谱空间。对任意复方向 $E$，单特征值局部可微，微分特征方程并左乘 $v^*$ 得 $\lambda'(0)=v^*Eu/(v^*u)$。在 $\|E\|_2\le1$ 上最大绝对值为 $\|v\|\|u\|/|v^*u|$，由 Cauchy--Schwarz 给上界，并取 $E=(v/\|v\|)(u/\|u\|)^*$ 达到。因此绝对条件数为 $1/\cos\theta$，其中 $\cos\theta=|v^*u|/(\|v\|\|u\|)$。取 $A_\varepsilon=\begin{psmallmatrix}0&1\\\varepsilon&0\end{psmallmatrix}\oplus2I_{N-2}$，$0<\varepsilon<1$。对 $\lambda=\sqrt\varepsilon$，右、左向量分别为 $(1,\sqrt\varepsilon,0,\ldots)^{\mathsf T}$、$(\sqrt\varepsilon,1,0,\ldots)^{\mathsf T}$，故条件数为 $(1+\varepsilon)/(2\sqrt\varepsilon)\to\infty$，而极限矩阵含非平凡零特征值 Jordan 块。
 }
 \guideitem{幂迹、特征多项式与相似}{证明}{2}{
-用 Newton 恒等式从前 $N$ 个幂迹恢复所有特征多项式系数。反向由谱求幂迹。再用各特征值处逐级核的差恢复 Jordan 块数，得到相似。
+设阶数为 $N$，特征值按代数重数记为 $\lambda_i$。由复 Schur 三角形可知 $s_k=\operatorname{tr}(A^k)=\sum_i\lambda_i^k$，不要求可对角化。记特征多项式为 $z^N+c_1z^{N-1}+\cdots+c_N$，令 $c_0=1$。Newton 恒等式给
+\[
+kc_k=-\sum_{j=1}^k c_{k-j}s_j,\qquad 1\le k\le N.
+\]
+在复数域可逐次除以 $k$，所以前 $N$ 个幂迹唯一确定所有特征多项式系数；反向相同特征多项式给相同谱多重集，从而所有幂迹相同。但仅有特征多项式不能决定相似。对每个谱点 $\lambda$，令 $d_j=\dim\ker(A-\lambda I)^j$、$d_0=0$。Jordan 块长度至少 $j$ 的个数为 $d_j-d_{j-1}$，恰长 $j$ 的个数为 $2d_j-d_{j-1}-d_{j+1}$。取至稳定即可恢复全部块长。故相同特征多项式且各谱点逐级核维数相同恰等价于 Jordan 标准形相同，亦即两矩阵相似。
 }
 \guideitem{加权谱空间的迹最值}{计算}{3}{
-以 $Z=A^{1/2}X$ 化为正交列条件，目标为压缩 $A^{-1/2}BA^{-1/2}$ 的迹。Ky Fan 原理给最大、最小的 $r$ 项谱和，重根时在临界特征空间任取合适维数。
+在内积 $\langle x,y\rangle_A=x^*Ay$ 下，$T=A^{-1}B$ 满足 $AT=B=T^*A$，因此自伴。令 $C=A^{-1/2}BA^{-1/2}$，它为 Hermite 矩阵，且 $A^{1/2}TA^{-1/2}=C$，故 $T$ 有实谱及一组 $A$ 正交归一特征基。约束 $X^*AX=I_r$ 等价于 $Z^*Z=I_r$，其中 $Z=A^{1/2}X$，目标为 $\operatorname{tr}(Z^*CZ)$。若 $C$ 的特征值降序为 $\lambda_1\ge\cdots\ge\lambda_n$，则 Ky Fan 原理给
+\[
+\max=\sum_{i=1}^r\lambda_i,\qquad
+\min=\sum_{i=n-r+1}^n\lambda_i.
+\]
+对最大值，全部最优列空间满足 $E_{>\lambda_r}\subseteq\operatorname{im}Z\subseteq E_{\ge\lambda_r}$，维数为 $r$；最小值类似以临界值 $\lambda_{n-r+1}$ 取低端谱空间。各最优空间内任取正交归一基，再乘 $A^{-1/2}$ 即给全部最优 $X$。这精确处理临界重根及 $r=n$ 时全体可行基均取等的情形。
 }
 \guideitem{双投影的主角块}{计算}{3}{
-从 $PQP$ 的中间特征值 $\cos^2\theta$ 构造二维不变块，两像在该块的单位向量夹角为 $\theta$。$P-Q$ 的两个奇异值均为 $\sin\theta$，换位子的均为 $\cos\theta\sin\theta$。一维共同特征方向另读 $0$ 或 $1$。第 990 题每块 $\cos\theta\sin\theta\le1/2$，有 $\pi/4$ 的主角才取等。
+将 Frobenius 内积下的矩阵空间视作普通有限维实内积空间，令 $U=\operatorname{im}P,V=\operatorname{im}Q$。在 $U$ 上对自伴压缩 $PQP$ 取正交特征基。对中间特征值 $\mu\in(0,1)$ 的单位特征向量 $u$，置 $c=\sqrt\mu,s=\sqrt{1-\mu}$，$w=(Qu-\mu u)/(cs)$。由 $\|Qu\|^2=\mu$ 及 $PQu=\mu u$ 得 $w\in U^\perp$、$\|w\|=1$，且 $Qu=c^2u+csw$、$Qw=csu+s^2w$。不同正交特征向量构造出的二维平面互相正交（由 $\langle Qu_i,Qu_j\rangle=\langle u_i,Qu_j\rangle$）。在每个平面中，
+\[
+P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+Q=\begin{pmatrix}c^2&cs\\cs&s^2\end{pmatrix}.
+\]
+这对应主角 $\theta$，$c=\cos\theta,s=\sin\theta$。压缩的零、一特征方向分别属于 $U\cap V^\perp,U\cap V$，剩余正交补在 $U^\perp$ 上由 $Q$ 的零、一特征方向分解，给四类一维块。二维块上 $(P-Q)^2=s^2I$、$(PQ-QP)^*(PQ-QP)=c^2s^2I$，故两者分别有两个奇异值 $s$ 与 $cs$；一维块上前者奇异值为 $|p-q|$，后者为零。第990题的最优统一界为 $\|PQ-QP\|_2\le1/2$，恰当且仅当存在主角 $\pi/4$ 时取等，可在任意二维正交平面用两个夹角 $\pi/4$ 的直线投影实现。
 }
 \guideitem{离散协方差方程与可观性}{证明}{3}{
-解为 $\sum_{k\ge0}A^kQ(A^{\mathsf T})^k$，唯一性由稳定性迭代。若 $Q\succeq0$，核为所有 $\ker[Q^{1/2}(A^{\mathsf T})^k]$ 的交，只需 $k<N$。严格正定即该交为零。
+若 $\rho(A)<1$，由 Jordan 幂估计可取 $r<1,C>0$ 使 $\|A^k\|\le Cr^k$，故
+\[
+X=\sum_{k=0}^\infty A^kQ(A^{\mathsf T})^k
+\]
+绝对收敛。移位相减验证 $X-AXA^{\mathsf T}=Q$。若两解之差为 $Y$，则 $Y=A^kY(A^{\mathsf T})^k\to0$，故解唯一。若 $Q\succeq0$，每项半正定，且对任意 $x$，
+\[
+x^{\mathsf T}Xx=\sum_{k\ge0}\|Q^{1/2}(A^{\mathsf T})^kx\|_2^2.
+\]
+因此 $\ker X=\bigcap_{k\ge0}\ker(Q^{1/2}(A^{\mathsf T})^k)$。由 Cayley--Hamilton 只需交至 $k=N-1$。严格正定恰当且仅当该交为零，亦等价于矩阵 $[Q^{1/2},AQ^{1/2},\ldots,A^{N-1}Q^{1/2}]$ 满行秩。特别 $Q>0$ 时必严格正定，$Q$ 奇异时仍可能严格正定，取决于这些可达方向。
 }
 \guideitem{连续线性系统的稳定初态}{证明}{2}{
-实部负的谱分量上指数乘多项式仍衰减，实部正的任一非零分量发散。无实部零的特征值时，有界与趋零的初值同为负实部谱分量的实形式。
+解为 $x(t)=e^{tA}x_0$。在复 Jordan 分解中，将初态分成广义谱空间 $E_-$（特征值实部负）与 $E_+$（实部正）的分量。长度 $s$ 的块 $J=\lambda I+N$ 的指数为 $e^{t\lambda}\sum_{j=0}^{s-1}t^jN^j/j!$。若 $\operatorname{Re}\lambda<0$，任意初始块分量都因指数衰减而趋于零；若 $\operatorname{Re}\lambda>0$，对非零初始块分量取最高非零的多项式系数，指数增长乘该非零多项式的范数趋于无穷，故该块无界。固定相似变换与有限维范数等价保证不同块不能通过相消使全向量有界。因此在题设无零实部谱的条件下，有界初态与趋零初态完全相同，恰为 $E_-$ 的实形式 $E_-\cap\mathbb R^N$。因为实矩阵的共轭谱块成对，该稳定空间确为实不变子空间；若全谱实部负，则所有初态稳定，若全谱实部正，则只有零初态。
 }
 \guideitem{矩阵算子的 Kronecker 谱判定}{证明}{2}{
-先左乘 $C^{-1}$，再向量化得到 $I\otimes(C^{-1}A)+A\otimes I$。各自上三角化知可逆恰需 $\lambda(C^{-1}A)+\mu(A)\ne0$ 对每个谱对成立。
+原线性映射为 $\mathcal L(X)=AX+CXA^{\mathsf T}$，因 $C$ 可逆，左乘 $C^{-1}$ 不改变可逆性问题，得到 $\widetilde{\mathcal L}(X)=DX+XA^{\mathsf T}$，其中 $D=C^{-1}A$。按列向量化，
+\[
+\operatorname{vec}(\widetilde{\mathcal L}(X))
+=(I\otimes D+A\otimes I)\operatorname{vec}(X).
+\]
+分别对 $A,D$ 作复 Schur 三角化，再以两基变换的张量积作相似变换，系数矩阵化为上三角，其对角元为全部 $\lambda_i(D)+\mu_j(A)$。故可逆的充要条件为
+\[
+\sigma(C^{-1}A)\cap(-\sigma(A))=\varnothing.
+\]
+不需要 $A,C$ 交换，也不要求可对角化。若存在一对谱点之和为零，系数矩阵奇异，存在非零齐次解，因而原映射不可能对每个右端唯一可解。
 }
 \guideitem{可换幂零和的最优指数}{证明}{2}{
-指数 $a,b$ 时二项式展开在 $a+b-1$ 次全为零。取 $J_a\otimes I$ 与 $I\otimes J_b$，在 $a+b-2$ 次留下非零的二项式系数乘 $J_a^{a-1}\otimes J_b^{b-1}$，给最优性。
+设 $N,M$ 可交换，幂零指数分别为 $a,b$，即 $N^a=M^b=0$ 且更低一幂非零（零算子指数按一计）。交换性允许二项式展开
+\[
+(N+M)^{a+b-1}=\sum_{j=0}^{a+b-1}\binom{a+b-1}{j}N^jM^{a+b-1-j}.
+\]
+每项或有 $j\ge a$、或有 $a+b-1-j\ge b$，故全部为零，和的幂零指数至多 $a+b-1$。为证明统一上界最优，在 $\mathbb R^a\otimes\mathbb R^b$ 取 $N=J_a(0)\otimes I_b$、$M=I_a\otimes J_b(0)$。它们交换且指数正好为 $a,b$，在 $a+b-2$ 次幂中唯一可能非零项为 $\binom{a+b-2}{a-1}J_a(0)^{a-1}\otimes J_b(0)^{b-1}$。实数域该系数非零，两因子均非零，所以该项非零，恰达到上界。若另外固定更小环境维数，还需考虑幂零指数不超过维数；这里最优性针对只依赖 $a,b$ 的统一界。
 }
 \guideitem{多输入系统的可达分解}{构造}{2}{
-Krylov 向量张成空间是包含 $\operatorname{im}B$ 的最小不变空间。先取它的基，再任意扩充，得到 $A$ 的左下块与 $B$ 的下块均为零。
+对状态系统 $x_{k+1}=Ax_k+Bu_k$，从零初态出发的 $k$ 步可达空间为 $\operatorname{im}[B,AB,\ldots,A^{k-1}B]$。令
+\[
+\mathcal R=\sum_{j=0}^{N-1}\operatorname{im}(A^jB).
+\]
+Cayley--Hamilton 定理保证更高次不再增加空间，并给 $A\mathcal R\subseteq\mathcal R$。显然它包含 $\operatorname{im}B$；任何包含 $\operatorname{im}B$ 的 $A$ 不变空间都必须包含全部 $A^jB$ 的列，故包含 $\mathcal R$。这证明最小性。取 $\mathcal R$ 的基并扩充为全空间的基，记基矩阵为 $S$，在此坐标下有
+\[
+S^{-1}AS=\begin{pmatrix}A_{11}&A_{12}\\0&A_{22}\end{pmatrix},\qquad
+S^{-1}B=\begin{pmatrix}B_1\\0\end{pmatrix}.
+\]
+左下块为零由不变性给出，下输入块为零由像包含关系给出。上部是可达子系统，其可控矩阵张成整个上部；下部从零初态永远为零，构成不可达商坐标。该分解不要求任意选择的补空间本身也被 $A$ 保持。
 }
 \guideitem{两个投影的单向零积}{反例}{1}{
-$PQ=0$ 当且仅当 $\operatorname{im}Q\subseteq\ker P$。二维取 $P=\operatorname{diag}(1,0)$、$Q=\begin{psmallmatrix}0&0\\1&1\end{psmallmatrix}$，则 $QP\ne0$，一维标量必交换。
+对于同阶幂等矩阵（不要求自伴），$PQ=0$ 当且仅当对所有 $x$ 有 $P(Qx)=0$，即 $\operatorname{im}Q\subseteq\ker P$。同理 $QP=0$ 等价于 $\operatorname{im}P\subseteq\ker Q$，两个条件一般独立。二维例子取
+\[
+P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+Q=\begin{pmatrix}0&0\\1&1\end{pmatrix}.
+\]
+直接相乘可得 $P^2=P,Q^2=Q$，且 $PQ=0$，但 $QP=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}\ne0$。一维矩阵为标量，乘法交换，因此不可能出现单向零积。故最小维数为二。若进一步要求二者为正交投影，则 $QP=(PQ)^*$，此时 $PQ=0$ 必推出 $QP=0$，所以反例确实利用了斜投影。
 }
 \guideitem{预解范数与到奇异集合的距离}{证明}{2}{
-对 $B=zI-A$，距离为最小奇异值 $\sigma_{\min}(B)=1/\|B^{-1}\|_2$。下界由 $Ex=-Bx$ 对单位零向量给出，沿最小奇异对取秩一扰动达到。
+记 $B=zI-A$，由于 $z\notin\sigma(A)$，$B$ 可逆。若 $B+E$ 奇异，存在单位向量 $v$ 满足 $(B+E)v=0$，所以 $\|E\|_2\ge\|Ev\|_2=\|Bv\|_2\ge\sigma_{\min}(B)$。取对应最小奇异值的单位左右奇异向量 $u,v$，即 $Bv=\sigma_{\min}(B)u$，令
+\[
+E_*=-\sigma_{\min}(B)uv^*.
+\]
+则 $(B+E_*)v=0$ 且 $\|E_*\|_2=\sigma_{\min}(B)$，恰达下界。由可逆矩阵奇异值倒数关系，$\sigma_{\min}(B)=1/\|B^{-1}\|_2$。因此到奇异集合的谱范数距离为 $1/\|(zI-A)^{-1}\|_2$。若从扰动 $A$ 而非 $B$ 表述，取 $\Delta A=-E_*$ 即使 $z$ 成为 $A+\Delta A$ 的特征值，距离相同。
 }
 \guideitem{正定矩阵的全部合同因子}{计算}{1}{
-令 $Q=C^{1/2}XD^{-1/2}$，约束化为 $Q^{\mathsf T}Q=I$，故 $X=C^{-1/2}QD^{1/2}$。正行列式部分对应 $\mathrm{SO}(n)$。
+由于 $C,D>0$，定义 $Q=C^{1/2}XD^{-1/2}$。原方程等价于
+\[
+Q^{\mathsf T}Q=D^{-1/2}X^{\mathsf T}CX D^{-1/2}=I.
+\]
+故 $Q$ 为任意 $n$ 阶实正交矩阵，全部解恰为 $X=C^{-1/2}QD^{1/2}$。反向代入即可验证，且每个解自动可逆。因为正定平方根行列式严格正，有 $\det X=\sqrt{\det D/\det C}\det Q$。故要求 $\det X>0$ 恰等价于 $\det Q=1$，解集与特殊正交群 $\mathrm{SO}(n)$ 通过上述双射自然对应；不附加符号限制时与 $\mathrm O(n)$ 对应。该对应为光滑双射及光滑逆，但一般解集本身在普通矩阵乘法下并非群，因此不应称为普通乘法群同构。
 }
 \guideitem{定秩极限与广义逆连续性}{证明}{3}{
-所有 $r+1$ 阶子式在极限中仍为零。若秩降，$\sigma_r(A_j)\to0$ 使广义逆范数发散；若秩保持，非零奇异值统一远离零，由 SVD 的紧性取子列得到广义逆连续。
+设矩阵尺寸固定，$\operatorname{rank}A_j=r$。所有 $r+1$ 阶子式在每个 $A_j$ 上均为零，由多项式连续性，极限 $A$ 亦满足，故 $\operatorname{rank}A\le r$。若 $r=0$，所有矩阵及广义逆均为零。若 $r>0$ 且极限秩小于 $r$，奇异值 Lipschitz 连续性给 $\sigma_r(A_j)\to\sigma_r(A)=0$，故 $\|A_j^\dagger\|_2=1/\sigma_r(A_j)\to\infty$，不可能收敛到有限的 $A^\dagger$。反之若 $\operatorname{rank}A=r$，则最小正奇异值 $\sigma_r(A)>0$，故序列中的正奇异值最终一致远离零。对任意子列取完整 SVD，再由左右正交（复情形酉）群的紧致性选收敛子列；奇异值也收敛，其极限构成 $A$ 的一组 SVD。逐项取倒数并将零值保留为零，所得广义逆子列趋于 $A^\dagger$。每个子列都有这样的进一步子列，且极限唯一，故全序列收敛。充要条件恰为极限保持秩 $r$，不需要奇异值单重。
 }
 \guideitem{矩阵多项式的块伴随}{构造}{3}{
-先左乘 $A_d^{-1}$ 首一化。选块伴随的超对角为 $I$，最后一行为 $-A_d^{-1}A_0,\ldots,-A_d^{-1}A_{d-1}$。特征方程迫使块坐标为 $(x,tx,\ldots,t^{d-1}x)$，最后一行是 $P(t)x=0$，块消元给行列式等式。
+设每个系数为 $m$ 阶，令 $B_j=A_d^{-1}A_j$，则首一矩阵多项式为 $Q(t)=A_d^{-1}P(t)=t^dI+\sum_{j=0}^{d-1}t^jB_j$。构造 $dm$ 阶块伴随矩阵
+\[
+\mathcal C=\begin{pmatrix}
+0&I& &0\\
+ &\ddots&\ddots&\\
+0&&0&I\\
+-B_0&-B_1&\cdots&-B_{d-1}
+\end{pmatrix}.
+\]
+$d=1$ 时按单块 $-B_0$ 理解。若 $\mathcal C y=ty$，前 $d-1$ 行强制 $y=(x,tx,\ldots,t^{d-1}x)^{\mathsf T}$，且非零 $y$ 必有 $x\ne0$；末行恰为 $Q(t)x=0$，等价于 $P(t)x=0$。反向任一非零零向量 $x$ 给出该形式的特征向量。为证明行列式恒等式（不仅是谱点相同），对 $tI-\mathcal C$ 作块列换元 $y_0=x,\ y_j=t^jx+\sum_{\ell=1}^jt^{j-\ell}z_\ell$，变换矩阵块下三角且对角为 $I$，行列式一。前 $d-1$ 个块行变成 $-z_1,\ldots,-z_{d-1}$，最后块行关于 $x$ 的系数正是 $Q(t)$。将首块列移至末尾的符号为 $(-1)^{m^2(d-1)}$，前块对角的负号贡献 $(-1)^{m(d-1)}$，两者相消，故
+\[
+\det(tI_{dm}-\mathcal C)=\det Q(t)=\frac{\det P(t)}{\det A_d}.
+\]
+该多项式首一、次数 $dm$，因此等式同时保留根的代数重数。
 }
