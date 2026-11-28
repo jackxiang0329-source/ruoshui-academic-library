@@ -11744,7 +11744,7 @@ $$
 
 当 n=1 时, 它也是单位圆盘.
 
-$U^{n}$ 和 $B_{n}$ 都是单位圆盘在 $\pmb{C}^{n}$ 中的推广, 但它们不是全纯等价的, 即不存在双全纯映射把 $B_{n}$ 映为 $U^{n}$ , 这是著名的 Poincaré 定理. 它说明单复变中的 Riemann 映射定理在多复变中是不成立的.
+$U^{n}$ 和 $B_{n}$ 都是单位圆盘在 $\pmb{C}^{n}$ 中的推广, 但当 $n>1$ 时它们不是全纯等价的, 即不存在双全纯映射把 $B_{n}$ 映为 $U^{n}$ , 这是著名的 Poincaré 定理. 它说明单复变中的 Riemann 映射定理在多复变中是不成立的.
 
 为了引进全纯函数的概念,我们要讨论多重幂级数的性质.先从多重级数讲起.
 
@@ -11774,7 +11774,7 @@ $$
 \sum_ {\alpha_ {1}, \dots , \alpha_ {n} = 0} ^ {\infty} C _ {\alpha_ {1} \dots \alpha_ {n}} \mathcal {Z} _ {1} ^ {\alpha_ {1}} \dots \mathcal {Z} _ {n} ^ {\alpha_ {n}}\tag{1}
 $$
 
-在点 $b=(b_{1},\cdots,b_{n})$ 处收敛，这里， $b_{j}\neq0,j=1,\cdots,n.$ 那么它在闭多圆柱
+在点 $b=(b_{1},\cdots,b_{n})$ 处绝对收敛（或所有矩形部分和一致有界），这里， $b_{j}\neq0,j=1,\cdots,n.$ 那么它在闭多圆柱
 
 $$
 \overline {{{P (0 , r)}}} = \{(z _ {1}, \dots , z _ {n}): | z _ {j} | \leqslant r _ {j}, j = 1, \dots , n \}
@@ -11782,7 +11782,7 @@ $$
 
 中绝对且一致收敛,这里, $r_{j}<|b_{j}|$ , $j=1,\cdots,n$ .
 
-证 因为幂级数 $\sum_{\alpha_{1},\cdots,\alpha_{n}=0}^{\infty}c_{\alpha_{1}\cdots\alpha_{n}}b_{1}^{\alpha_{1}}\cdots b_{n}^{\alpha_{n}}$ 收敛，所以存在常数 M，使得对任意 $\alpha_{1},\cdots,\alpha_{n}\geqslant0$ ，有
+证 因为幂级数 $\sum_{\alpha_{1},\cdots,\alpha_{n}=0}^{\infty}c_{\alpha_{1}\cdots\alpha_{n}}b_{1}^{\alpha_{1}}\cdots b_{n}^{\alpha_{n}}$ 绝对收敛（若仅有矩形部分和一致有界，取各指标的有限差分亦可），所以存在常数 M，使得对任意 $\alpha_{1},\cdots,\alpha_{n}\geqslant0$ ，有
 
 $$
 \left| c _ {a _ {1} \dots a _ {n}} \right| \leqslant \frac {M}{\left| b _ {1} \right| ^ {a _ {1}} \cdots \left| b _ {n} \right| ^ {a _ {n}}}.
@@ -11814,17 +11814,17 @@ $$
 
 现在可以给出多复变数全纯函数的概念了.
 
-定义 9.1.2 设 $\Omega$ 是 $C^{n}$ 中的域, $f: \Omega \to C$ 是定义在 $\Omega$ 上的一个复值函数. 如果对每一点 $a \in \Omega$ , 存在多圆柱 $P(a, \rho) \subset \Omega$ 和幂级数 $\sum_{a} c_{a}(z - a)^{a}$ , 使得
+定义 9.1.2 设 $\Omega$ 是 $C^{n}$ 中的域, $f: \Omega \to C$ 是定义在 $\Omega$ 上的一个复值函数. 如果对每一点 $a \in \Omega$ , 存在多圆柱 $P(a, \rho) \subset \Omega$ 和幂级数 $\sum_{\alpha} c_{\alpha}(z-a)^{\alpha}$ , 使得
 
 $$
 f (z) = \sum_ {\alpha} c _ {\alpha} (z - a) ^ {\alpha}\tag{2}
 $$
 
-在 $P(a, \rho)$ 中成立，则称 $f$ 为 $\Omega$ 中的全纯函数.
+在 $P(a, \rho)$ 中成立且级数在紧子多圆柱内绝对一致收敛，则称 $f$ 为 $\Omega$ 中的全纯函数.
 
 与单复变中一样,我们用 $H(\Omega)$ 记 $\Omega$ 上全纯函数的全体.
 
-设 $f$ 在点 $\alpha \in \Omega$ 附近全纯, 那么 $f$ 在 $a$ 点附近可以用幂级数 (2) 表示. 如果把幂级数 (2) 写成
+设 $f$ 在点 $a \in \Omega$ 附近全纯, 那么 $f$ 在 $a$ 点附近可以用幂级数 (2) 表示. 如果把幂级数 (2) 写成
 
 $$
 f (z) = \sum_ {\alpha_ {1} = 0} ^ {\infty} \left\{\sum_ {\alpha_ {2} = 0} ^ {\infty} \dots \sum_ {\alpha_ {n} = 0} ^ {\infty} c _ {\alpha_ {1} \dots \alpha_ {n}} (z _ {2} - a _ {2}) ^ {\alpha_ {2}} \dots (z _ {n} - a _ {n}) ^ {\alpha_ {n}} \right\} (z _ {1} - a _ {1}) ^ {\alpha_ {1}},
@@ -11838,39 +11838,39 @@ $$
 
 这 $n$ 个方程称为 $f$ 的Cauchy-Riemann方程组.
 
-一个自然的问题是, 如果(3)式在 a 点附近成立, 能否断言 f 在 a 点附近全纯呢? 答案是肯定的, 但证明起来很困难, 这里略去它的证明.
+一个自然的问题是, 如果(3)式在 a 点附近成立, 能否断言 f 在 a 点附近全纯呢? 若 $f$ 分别全纯，则由 Hartogs 定理答案肯定；若 $f$ 为 $C^1$，可直接逐变量用一元 Cauchy 公式并展开积分核。
 
-定理 9.1.3(Hartogs) 设 $\Omega$ 是 $C^{n}$ 中的域, $f: \Omega \to C$ 是定义在 $\Omega$ 上的函数. 对于 $a \in C^{n}$ , 定义 C 中的域 $\Omega_{j,a}$ 及 $\Omega_{j,a}$ 上的函数 $f_{j,a}$ 如下:
+定理 9.1.3(Hartogs) 设 $\Omega$ 是 $C^{n}$ 中的域, $f: \Omega \to C$ 是定义在 $\Omega$ 上的函数. 对于 $a \in C^{n}$ , 定义 C 中的开集（可不连通或为空） $\Omega_{j,a}$ 及 $\Omega_{j,a}$ 上的函数 $f_{j,a}$ 如下:
 
 $$
 \begin{array}{l} \Omega_ {j, a} = \{z \in C: (a _ {1}, \dots , a _ {j - 1}, z, a _ {j + 1}, \dots , a _ {n}) \in \Omega \}, \\ f _ {j, a} (z) = f (a _ {1}, \dots , a _ {j - 1}, z, a _ {j + 1}, \dots , a _ {n}). \end{array}
 $$
 
-如果对任意的 $a \in C^{n}$ 及 $j = 1, \cdots, n, f_{j,a} \in H(\Omega_{j,a})$ ，那么 $f \in H(\Omega)$ .
+如果对任意的 $a \in C^{n}$ 及 $j = 1, \cdots, n, f_{j,a} \in H(\Omega_{j,a})$ ，（在各非空连通分支上理解），那么 $f \in H(\Omega)$ .
 
 设 $f \in H(\Omega)$ , 根据上面的讨论, 当 $z_1, \cdots, z_{j-1}, z_{j+1}, \cdots, z_n$ 固定时, $f$ 是 $z_j$ 的全纯函数, 因而对它的幂级数表达式可以逐项求导数, 从幂级数(2)可得
 
 $$
-\left. \frac {\partial^ {a _ {1} + \cdots + a _ {n}} f (z)}{\partial z _ {1} ^ {a _ {1}} \cdots \partial z _ {n} ^ {a _ {n}}} \right| _ {z = a} = a! c _ {\alpha}.
+\left.\frac{\partial^{|\alpha|} f(z)}{\partial z_1^{\alpha_1}\cdots\partial z_n^{\alpha_n}}\right|_{z=a}=\alpha!c_\alpha.
 $$
 
 如果记
 
 $$
-\left(\mathrm{D} ^ {a} f\right) (a) = \frac {\mathcal {J} _ {1} ^ {a + \cdots + a _ {n}} f (z)}{\partial z _ {1} ^ {a _ {1}} \cdots \partial z _ {n} ^ {a _ {n}}} \Bigg | _ {z = a},
+(D^\alpha f)(a)=\left.\frac{\partial^{|\alpha|}f(z)}{\partial z_1^{\alpha_1}\cdots\partial z_n^{\alpha_n}}\right|_{z=a},
 $$
 
 那么 $f$ 在 $a$ 点的幂级数展开式(2)可写为
 
 $$
-f (z) = \sum_ {a} \frac {\left(\mathrm{D} ^ {a} f\right) (a)}{a !} (z - a) ^ {a}.
+f(z)=\sum_\alpha \frac{(D^\alpha f)(a)}{\alpha!}(z-a)^\alpha.
 $$
 
 类似于第4章定理4.3.7的唯一性定理在多复变中是不成立的. 例如, 函数 $f(z_1, z_2) = z_1 z_2$ 在双圆柱 $U^2 = \{z = (z_1, z_2): |z_1| < 1, |z_2| < 1\}$ 中全纯, 点列 $\left\{\left(0, \frac{1}{k}\right), k = 2, 3, \cdots\right\}$ 以 (0,0) 为极限点, 且 $f\left(0, \frac{1}{k}\right) = 0$ , 但 $f$ 在双圆柱中并不恒等于零. 在多复变中, 有下列形式的唯一性定理:
 
 定理9.1.4 设 $\Omega$ 是 $C^n$ 中的域, $f \in H(\Omega)$ . 如果 $f$ 在非空开集 $E \subset \Omega$ 上恒等于零, 那么 $f$ 在 $\Omega$ 上恒等于零.
 
-证令 $K = \{z \in \Omega: (\mathrm{D}^{\alpha}f)(z) = 0 \text{ 对所有 } \alpha = (\alpha_{1}, \cdots, \alpha_{n}) \text{ 成立}\}$ , $K_{\alpha} = \{z \in \Omega: (\mathrm{D}^{\alpha}f)(z) = 0 \text{ 对某个 } \alpha = (\alpha_{1}, \cdots, \alpha_{n}) \text{ 成立}\}$ . 由假定, $E \subset K$ , 所以 $K$ 不是空集. 显然
+证令 $K=\{z\in\Omega:D^\alpha f(z)=0\text{ 对所有 }\alpha\}$，$K_\alpha=\{z\in\Omega:D^\alpha f(z)=0\}$。由假定 $E\subset K$，所以 $K$ 非空。显然
 
 $$
 K = \bigcap_ {\alpha} K _ {\alpha}.
@@ -11996,7 +11996,7 @@ $$
 
 这里， $C$ 是与 $K, G$ 及 $\alpha$ 有关的常数.
 
-证 因为 $\rho = d(K, \partial G) > 0$ ，所以以 $K$ 中任何点 $a$ 为中心、 $\rho$ 为半径的多圆柱
+证 因为 $\rho=d(K,\partial G)/(2\sqrt n)>0$ ，所以以 $K$ 中任何点 $a$ 为中心、 $\rho$ 为半径的多圆柱
 
 $$
 P = \{(z _ {1}, \dots , z _ {n}): | z _ {j} - a _ {j} | <   \rho , j = 1, \dots , n \}
@@ -12056,7 +12056,7 @@ $$
 
 这就证明了 $f \in H(\Omega)$ .
 
-对于任意紧集 $K \subset D$ ，取其邻域 $G$ ，使得 $K \subset G \subset \subset \Omega$ 。因为 $\overline{G}$ 是紧的，故对任意 $\varepsilon > 0$ ，存在 $k_0$ ，当 $k > k_0$ 时，有
+对于任意紧集 $K \subset \Omega$ ，取其邻域 $G$ ，使得 $K \subset G \subset \subset \Omega$ 。因为 $\overline{G}$ 是紧的，故对任意 $\varepsilon > 0$ ，存在 $k_0$ ，当 $k > k_0$ 时，有
 
 $$
 \sup \left\{\left| f _ {k} (z) - f (z) \right|: z \in \overline {{G}} \right\} <   \varepsilon .
@@ -12079,7 +12079,7 @@ $$
 2. 设 $\Omega$ 是 $C^n$ 中的域, $\overline{P(a,r)} \subset \Omega$ . 如果 $f \in H(\Omega)$ , 那么对任意多重指标 $\alpha = (\alpha_1, \cdots, \alpha_n)$ , 有
 
 $$
-\left| \left(\mathrm{D} ^ {\alpha} f\right) (a) \right| \leqslant \frac {\alpha ! (\alpha_ {1} + 2) \cdots (\alpha_ {n} + 2)}{(2 n) ^ {n} r ^ {\alpha + 2}} \| f \| _ {L ^ {1} (P (a, r))},
+\left| \left(\mathrm{D} ^ {\alpha} f\right) (a) \right| \leqslant \frac {\alpha ! (\alpha_ {1} + 2) \cdots (\alpha_ {n} + 2)}{(2\pi) ^ {n} r ^ {\alpha + 2}} \| f \| _ {L ^ {1} (P (a, r))},
 $$
 
 这里
@@ -12196,13 +12196,13 @@ $$
 f (z) = \sum_ {\alpha \in \mathbb {Z} ^ {n}} a _ {\alpha} z ^ {\alpha}.\tag{4}
 $$
 
-我们要证明, 如果 $\alpha=(\alpha_{1},\cdots,\alpha_{n})$ 的某个分量出现负整数, 那么相应的系数 $a_{\alpha}=0$ , 这样展开式(4)就变成幂级数了. 事实上, 设 $\alpha_{k}$ 是一个负整数, 而相应的 $a_{\alpha}\neq0$ , 这时取第 k 个坐标为零的点
+我们要证明, 如果 $\alpha=(\alpha_{1},\cdots,\alpha_{n})$ 的某个分量出现负整数, 那么相应的系数 $a_{\alpha}=0$ , 这样展开式(4)就变成幂级数了. 事实上, 设 $\alpha_{k}$ 是一个负整数, ，这时取第 k 个坐标为零的点
 
 $$
 \widetilde {z} = \left(z _ {1}, \dots , z _ {k - 1}, 0, z _ {k + 1}, \dots , z _ {n}\right),
 $$
 
-于是 $a_{\alpha} \tilde{z}^{\alpha} = \infty$ ，因而(4)式在 $\tilde{z}$ 处不成立，这是一个矛盾。所以，(4)式的右端就是幂级数(3)。 $\square$ 
+在该点附近取第 $k$ 个坐标为圆盘、其他坐标为圆环的乘积子域（必要时先将其他零坐标略作非零扰动）。Laurent 系数公式中先对第 $k$ 个变量积分；因 $\alpha_k<0$，被积函数关于该变量在圆盘内全纯，故 $a_\alpha=0$。由此(4)只含非负幂，成为(3)。 $\square$
 
 由于单位球 $B_{n}$ 和单位多圆柱 $U^{n}$ 都满足定理9.3.3的条件，所以从定理9.3.3立刻可得
 
@@ -12247,8 +12247,8 @@ $$
 f (z) = \sum_ {a \geqslant 0} a _ {a} z ^ {a}, z \in \Omega .
 $$
 
-任取 $w \in \Omega'$ ，按定义，存在 $z \in \Omega$ 及 $0 \leqslant \rho_j \leqslant 1, j = 1, \cdots, n$ ，使得 $w_j = \rho_j z_j, j = 1, \cdots, n$ ，因而 $|w_j| \leqslant |z_j|$ 。由于 $\sum_{\alpha \geqslant 0} a_\alpha z^\alpha$ 收敛，由命题
-9.1.1, $\sum_{\alpha\geqslant0}a_{\alpha}w^{\alpha}$ 收敛，且在 $\Omega'$ 中内闭一致收敛。现在定义
+任取 $w\in\Omega'$，有见证点 $z\in\Omega$ 满足 $|w_j|\le |z_j|$。由 $\Omega$ 的开性与旋转不变性，可将见证点各坐标模略增，得到 $b\in\Omega$ 满足 $|b_j|>|w_j|$。原级数在 $b$ 绝对收敛，由命题
+9.1.1, $\sum_{\alpha\geqslant0}a_{\alpha}w^{\alpha}$ 在 $w$ 的某邻域绝对一致收敛，故在 $\Omega'$ 中内闭一致收敛。现在定义
 
 $$
 F (w) = \sum_ {\alpha} a _ {\alpha} w ^ {\alpha}, w \in \Omega^ {\prime},
@@ -12258,7 +12258,7 @@ $$
 
 从这个定理马上可以举出发生Hartogs现象的具体的域.
 
-例 9.3.7 设 0 < r < R，若
+例 9.3.7 设 $n>1$ 且 0 < r < R，若
 
 $$
 \Omega = \{z = (z _ {1}, \dots , z _ {n}): r ^ {2} <   | z _ {1} | ^ {2} + \dots + | z _ {n} | ^ {2} <   R ^ {2} \},
@@ -12270,7 +12270,7 @@ $$
 B (0, R) = \{z = (z _ {1}, \dots , z _ {n}): | z _ {1} | ^ {2} + \dots + | z _ {n} | ^ {2} <   R ^ {2} \}.
 $$
 
-由例 9.3.7 还可得到一个与单复变有本质不同的事实: 在单复变中, 全纯函数的零点一定是孤立的, 可在多复变中恰好相反.
+由例 9.3.7 还可得到一个与单复变有本质不同的事实: 在单复变中, 非恒零全纯函数的零点一定是孤立的, 可在多复变中恰好相反.
 
 定理9.3.8 设 $\Omega$ 是 $C^n (n > 1)$ 中的域, $f \in H(\Omega)$ , 那么 $f$ 在 $\Omega$ 上的零点一定不是孤立的.
 
@@ -12330,7 +12330,7 @@ $$
 
 (iii) 举例说明, 上述结论在 $n = 1$ 时不成立.
 
-2. 设 $f \in A(B_n), n > 1$ . 如果 $|f|$ 在球面 $\partial B_n$ 上恒等于常数 $c$ , 那么 $f$ 在 $B_n$ 中也恒等于常数 $c$ . 举例说明 $n = 1$ 时结论不成立.
+2. 设 $f \in A(B_n), n > 1$ . 如果 $|f|$ 在球面 $\partial B_n$ 上恒等于常数 $c$ , 那么 $f$ 在 $B_n$ 中为模等于 $c$ 的复常数 . 举例说明 $n = 1$ 时结论不成立.
 
 3. 设 $0 < \alpha, \beta < 1$ , 记
 
@@ -12419,27 +12419,27 @@ $$
 于是
 
 $$
-\frac {\partial h _ {j}}{\partial \overline {{z}} _ {l}} = \sum_ {s = 1} ^ {n} \left(\frac {\partial g _ {j}}{\partial w _ {s}} \frac {\partial w _ {s}}{\partial \overline {{z}} _ {l}} + \frac {\partial g _ {j}}{\partial \overline {{w}}} \frac {\partial \overline {{w}} _ {s}}{\partial \overline {{z}} _ {l}}\right),\tag{3}
+\frac{\partial h_j}{\partial\bar z_l}=\sum_{s=1}^n\left(\frac{\partial g_j}{\partial w_s}\frac{\partial w_s}{\partial\bar z_l}+\frac{\partial g_j}{\partial\bar w_s}\frac{\partial\bar w_s}{\partial\bar z_l}\right),\tag{3}
 $$
 
 $$
-\frac {\partial h _ {j}}{\partial z _ {l}} = \sum_ {s = 1} ^ {n} \left(\frac {\partial g _ {j}}{\partial w _ {s}} \frac {\partial w _ {s}}{\partial z _ {l}} + \frac {\partial g _ {j}}{\overline {{\partial w _ {s}}}} \frac {\overline {{\partial w _ {s}}}}{\partial z _ {l}}\right).\tag{4}
+\frac{\partial h_j}{\partial z_l}=\sum_{s=1}^n\left(\frac{\partial g_j}{\partial w_s}\frac{\partial w_s}{\partial z_l}+\frac{\partial g_j}{\partial\bar w_s}\frac{\partial\bar w_s}{\partial z_l}\right).\tag{4}
 $$
 
 由 Cauchy-Riemann 方程组, 有
 
 $$
-\frac {\partial w _ {s}}{\partial z _ {i}} = 0, s = 1, \dots , n,
+\frac{\partial w_s}{\partial\bar z_l}=0,\quad s,l=1,\dots,n,
 $$
 
 $$
-\frac {\partial g _ {j}}{\partial w _ {s}} = 0, s = 1, \dots , n.
+\frac{\partial g_j}{\partial\bar w_s}=0,\quad j,s=1,\dots,n.
 $$
 
 (3)式和(4)式分别变成
 
 $$
-\frac {\partial h _ {j}}{\partial z _ {l}} = 0, j, l = 1, \dots , n,\tag{5}
+\frac{\partial h_j}{\partial\bar z_l}=0,\quad j,l=1,\dots,n,\tag{5}
 $$
 
 $$
@@ -12454,7 +12454,7 @@ $$
 
 ## 习题 9.4
 
-1. 设 $f$ 是 $\pmb{C}$ 上的一个整函数，满足 $f(0) = f'(0) = 1$ . 令 $F(z_{1}, z_{2}) = (z_{1}, z_{2} + f(z_{1}))$ ， $I_{2}$ 为2阶单位方阵. 证明：
+1. 设 $f$ 是 $\pmb{C}$ 上的一个整函数，满足 $f(0) = f'(0) = 0$ . 令 $F(z_{1}, z_{2}) = (z_{1}, z_{2} + f(z_{1}))$ ， $I_{2}$ 为2阶单位方阵. 证明：（审校注：原条件误为均等于1，此时结论不成立。）
 
 $$
 F (0) = 0, F ^ {\prime} (0) = I _ {2}.
@@ -12679,7 +12679,7 @@ $$
 (ii) 如果 $f(a)=0, a \neq 0$ ，那么一定存在实数 $\theta_{1}, \cdots, \theta_{n}$ 和置换 $\tau: (1, \cdots, n) \to (1, \cdots, n)$ ，使得
 
 $$
-f (z) = \left(\mathrm{e} ^ {\mathrm{i} \theta_ {1}} \frac {z _ {\tau (1)} - a _ {1}}{1 - \bar {a} _ {1} z _ {\tau (1)}}, \dots , \mathrm{e} ^ {\mathrm{i} \theta_ {n}} \frac {z _ {\tau (n)} - a _ {n}}{1 - \bar {a} _ {n} z _ {\tau (n)}}\right).
+f(z)=\left(e^{\mathrm i\theta_1}\frac{z_{\tau(1)}-a_{\tau(1)}}{1-\overline{a_{\tau(1)}}z_{\tau(1)}},\dots,e^{\mathrm i\theta_n}\frac{z_{\tau(n)}-a_{\tau(n)}}{1-\overline{a_{\tau(n)}}z_{\tau(n)}}\right).
 $$
 
 ## 9.6 球的全纯自同构和 Poincaré 定理
@@ -12694,7 +12694,7 @@ $$
 \varphi (z) = z U, z \in B _ {n}.
 $$
 
-证 由定理9.5.4知道, $\varphi$ 是一个线性变换. 设 $\varphi(z) = zT$ , 这里， $T$ 是一个 $n$ 阶可逆方阵。对于任意 $z \in B_n$ ，如果 $|z| < |zT|$ ，那么 $\frac{z}{|zT|} \in B_n$ ，因而 $\left(\frac{z}{|zT|}\right) T \in B_n$ ，但 $\left|\left(\frac{z}{|zT|}\right) T\right| = 1$ ，这不可能。同理可证， $|z| > |zT|$ 也不可能。因而对所有 $z \in B_n$ ，都有 $|z| = |zT|$ ，这说明 $T$ 是西方阵。 $\square$ 
+证 由定理9.5.4知道, $\varphi$ 是一个线性变换. 设 $\varphi(z) = zT$ , 这里， $T$ 是一个 $n$ 阶可逆方阵。对于任意 $z \in B_n$ ，如果 $|z| < |zT|$ ，那么 $\frac{z}{|zT|} \in B_n$ ，因而 $\left(\frac{z}{|zT|}\right) T \in B_n$ ，但 $\left|\left(\frac{z}{|zT|}\right) T\right| = 1$ ，这不可能。同理可证， $|z| > |zT|$ 也不可能。因而对所有 $z \in B_n$ ，都有 $|z| = |zT|$ ，这说明 $T$ 是酉方阵。 $\square$ 
 
 在下面的讨论中， $z=(z_{1},\cdots,z_{n})$ ， $a=(a_{1},\cdots,a_{n})$ 都表示行向量， $z^{\prime},a^{\prime}$ 表示它们的转置，是一个列向量，因而 $az^{\prime}$ 表示一个数，而 $a^{\prime}z$ 表示一个方阵：
 
@@ -12824,7 +12824,7 @@ $$
 
 上面证明了 $\varphi_{a}$ 是 $B_{n}$ 的一个全纯自同构，但是否 $B_{n}$ 的每个自同构都能写成这种样子呢？下面的定理断言， $B_{n}$ 的任何自同构必是 $\varphi_{a}$ 和一个酉变换的复合。
 
-定理9.6.3 设 $\psi \in \operatorname{Aut}(B_n)$ , 如果 $\psi^{-1}(0) = a$ , 则必存在唯一的西方阵 $U$ , 使得对每个 $z \in B_n$ , 有
+定理9.6.3 设 $\psi \in \operatorname{Aut}(B_n)$ , 如果 $\psi^{-1}(0) = a$ , 则必存在唯一的酉方阵 $U$ , 使得对每个 $z \in B_n$ , 有
 
 $$
 \psi (z) = \varphi_ {a} (z) U.
@@ -12834,15 +12834,15 @@ $$
 
 现在很容易证明下面的
 
-定理 9.6.4 单位球 $B_{n}$ 是 $C^{m}$ 中的可递域.
+定理 9.6.4 单位球 $B_{n}$ 是 $C^{n}$ 中的可递域.
 
 证 任取 $a, b \in B_n$ ，则有 $\varphi_a \in \mathrm{Aut}(B_n)$ ，使得 $\varphi_a(a) = 0$ ，同时有 $\varphi_b \in \mathrm{Aut}(B_n)$ ，使得 $\varphi_b(0) = b$ 。令 $\psi = \varphi_b \circ \varphi_a$ ，则当然 $\psi \in \mathrm{Aut}(B_n)$ ，而且 $\psi(a) = b$ 。所以 $B_n$ 是可递域。 $\square$ 
 
 定义 9.6.5 设 $\Omega_{1}$ 和 $\Omega_{2}$ 是 $C^{n}$ 中的两个域, 如果存在双全纯映射把 $\Omega_{1}$ 映为 $\Omega_{2}$ , 就称 $\Omega_{1}$ 和 $\Omega_{2}$ 是全纯等价的.
 
-在单复变中，Riemann定理断言，除了整个复平面 $\pmb{C}$ 以外， $\pmb{C}$ 上任意两个单连通域都是全纯等价的。在多复变中，Riemann定理不再成立，即使是两个最简单的域 $U^n$ 和 $B_{n}$ 也不是全纯等价的。这一事实于本世纪初首先由 Poincaré 指出.
+在单复变中，Riemann定理断言，除了整个复平面 $\pmb{C}$ 以外， $\pmb{C}$ 上任意两个单连通域都是全纯等价的。在多复变中，Riemann定理不再成立，当 $n>1$ 时，即使是两个最简单的域 $U^n$ 和 $B_{n}$ 也不是全纯等价的。这一事实于本世纪初首先由 Poincaré 指出.
 
-定理 9.6.6(Poincaré) 多圆柱 $U^{n}$ 和球 $B_{n}$ 不全纯等价.
+定理 9.6.6(Poincaré) 当 $n>1$ 时，多圆柱 $U^{n}$ 和球 $B_{n}$ 不全纯等价.
 
 证 如果 $U^n$ 和 $B_n$ 全纯等价, 那么存在双全纯映射 $F$ , 使得 $F(B_n) = U^n$ . 由于 $B_n$ 是圆型的, 而且是有界可递的, $U^n$ 也是圆型的, 由定理9.5.6, 一定存在线性映射把 $B_n$ 映为 $U^n$ . 但线性映射把球映为椭球, 不可能是多圆柱. 这个矛盾证明了 $U^n$ 和 $B_n$ 不是全纯等价的. $\square$ 
 
@@ -12876,7 +12876,7 @@ $$
 (\nabla f) (z) = \left(\frac {\partial f (z)}{\partial z _ {1}}, \dots , \frac {\partial f (z)}{\partial z _ {n}}\right);
 $$
 
-这里， $(\mathbb{R}f)(z) = \sum_{j = 1}^{n}z_{j}\frac{\partial f(z)}{\partial z_{j}}$ 是 $f$ 的径向导数.
+这里， $(\mathbb{R}f)(z) = \sum_{j = 1}^{n}z_{j}\frac{\partial f(z)}{\partial z_{j}}$ 是 $f$ 的径向导数。（原稿疑缺第(ii)问题面，待原页核验。）
 
 5. 设 $\psi \in \operatorname{Aut}(B_n)$ , 如果 $\psi(a) = 0$ , 那么对任意 $z, w \in \overline{B_n}$ , 有等式
 
@@ -12884,7 +12884,7 @@ $$
 1 - \psi (z) \overline {{{\psi (w)}}} ^ {\prime} = \frac {(1 - | a | ^ {2}) (1 - z \overline {{{w}}} ^ {\prime})}{(1 - \bar {a} z ^ {\prime}) (1 - a \overline {{{w}}} ^ {\prime})}.
 $$
 
-6. 设 $\psi \in \operatorname{Aut}(B_n)$ . 如果 $\psi$ 在 $\partial B_n$ 上有三个不同的不动点, 证 352
+6. 设 $\psi \in \operatorname{Aut}(B_n)$ . 如果 $\psi$ 在 $\partial B_n$ 上有三个不同的不动点, 证
 
 明 $\psi$ 在 $B_{n}$ 中至少有一个不动点.
 
