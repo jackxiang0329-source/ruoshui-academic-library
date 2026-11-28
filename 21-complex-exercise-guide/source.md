@@ -99,7 +99,7 @@ $$
 \operatorname{Arg}(a+ib)=\begin{cases}\arctan(b/a),&a>0,\\ \pi/2,&a=0,\ b>0,\\ -\pi/2,&a=0,\ b<0,\\ \arctan(b/a)+\pi,&a<0,\ b\ge0,\\ \arctan(b/a)-\pi,&a<0,\ b<0.\end{cases}
 $$
 
-其中
+其中主辐角取值于 $(-\pi,\pi]$，零复数的辐角未定义。
 
 解法1 由上面公式
 
@@ -264,15 +264,15 @@ $$
 例1.7 设 $z_{1}$ 与 $z_{2}$ 为任意复数， $a_{1}$ 与 $a_{2}$ 为实数且 $a_{1}^{2} + a_{2}^{2} \neq 0$ ，试证明不等式
 
 $$
-\begin{array}{r l} & {| z _ {1} | ^ {2} + | z _ {2} | ^ {2} - | z _ {1} ^ {2} + z _ {2} ^ {2} | \leqslant 2 \frac {| a _ {1} z _ {1} + a _ {2} z _ {2} | ^ {2}}{a _ {1} ^ {2} + a _ {2} ^ {2}} \leqslant} \\ & {\quad \quad \quad \quad \quad \quad \quad \quad \quad | z _ {1} | ^ {2} + | z _ {2} | ^ {2} + | z _ {1} ^ {2} + z _ {2} ^ {2} |} \end{array}
+|z_1|^2+|z_2|^2-|z_1^2+z_2^2|\le\frac{2|a_1z_1+a_2z_2|^2}{a_1^2+a_2^2}\le |z_1|^2+|z_2|^2+|z_1^2+z_2^2|.
 $$
 
 【分析】在证明有关复数模(或绝对值)的等式或不等式时，常用公式 $|z|^2 = zz^*$ ， $|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\mathrm{Re}(z_1z_2^*)$ 以及三角不等式 $||z_1| - |z_2|| \leqslant |z_1 \pm z_2| \leqslant |z_1| + |z_2|$ 。由于所证的不等式两边均与 $a_1, a_2$ 无关，并且 $2\frac{|a_1z_1 + a_2z_2|^2}{a_1^2 + a_2^2} = 2\left|\frac{a_1}{\sqrt{a_1^2 + a_2^2}} z_1 + \frac{a_2}{\sqrt{a_1^2 + a_2^2}} z_2\right|^2$ ，我们可以引进辅助角 $\alpha$ 使 $\tan \alpha = \frac{a_1}{a_2}$ （或 $\frac{a_2}{a_1}$ ）来考虑此式的最大值与最小值。
 
-证 令 $\tan \alpha = \frac{a_1}{a_2}$ , 则
+证 选取 $\alpha$ 使 $\sin\alpha=a_1/\sqrt{a_1^2+a_2^2}$、$\cos\alpha=a_2/\sqrt{a_1^2+a_2^2}$，包括 $a_2=0$ 的情形。
 
 $$
-\begin{array}{r l} \frac {2 | a _ {1} z _ {1} + a _ {2} z _ {2} | ^ {2}}{a _ {1} ^ {2} + a _ {2} ^ {2}} & = 2 | z _ {1} \sin \alpha + z _ {2} \cos \alpha | ^ {2} = \\ & 2 \{| z _ {1} | ^ {2} \sin^ {2} \alpha + | z _ {2} | ^ {2} \cos^ {2} \alpha + \\ & 2 \mathrm{Re} (z _ {1} z _ {2} ^ {*}) \sin \alpha \cos \alpha \} = \\ & | z _ {1} | ^ {2} + | z _ {2} | ^ {2} + (| z _ {2} | ^ {2} - | z _ {1} | ^ {2}) \cos 2 \alpha + \\ & 2 \mathrm{Re} (z _ {1} z _ {2} ^ {*}) \sin 2 \alpha = \\ & | z _ {1} | ^ {2} + | z _ {2} | ^ {2} + A \cos 2 \alpha + B \sin 2 \alpha \end{array} \tag {1}
+\frac{2|a_1z_1+a_2z_2|^2}{a_1^2+a_2^2}=|z_1|^2+|z_2|^2+A\cos2\alpha+B\sin2\alpha.\tag{1}
 $$
 
 其中 $A = |z_2|^2 - |z_1|^2, B = 2\mathrm{Re}(z_1z_2^*)$ 均为实数.
@@ -283,12 +283,12 @@ $$
 - \sqrt {A ^ {2} + B ^ {2}} \leqslant A \cos 2 \alpha + B \sin 2 \alpha \leqslant \sqrt {A ^ {2} + B ^ {2}}\tag{2}
 $$
 
-事实上，利用等式 $A\cos 2\alpha + B\sin 2\alpha = \sqrt{A^2 + B^2}\sin (2\alpha + \gamma)$ ，其中 $\tan \gamma = \frac{A}{B}$ ，易知(2)式成立。
+式(2)直接由 Cauchy–Schwarz 不等式得到，不需要除以 $B$。
 
 又因为
 
 $$
-\begin{array}{r l} \sqrt {A ^ {2} + B ^ {2}} & = \sqrt {| z _ {1} | ^ {4} + | z _ {2} | ^ {4} - 2 | z _ {1} ^ {2} z _ {2} ^ {2} | + 4 \{\mathrm{Re} (z _ {1} z _ {2} ^ {*}) \} ^ {2}} = \\ & \sqrt {| z _ {1} | ^ {4} + | z _ {2} | ^ {4} - 2 \mathrm{Re} (z _ {1} ^ {2} z _ {2} ^ {* 2})} = \\ & \sqrt {| z _ {1} ^ {2} + z _ {2} ^ {2} | ^ {2}} = | z _ {1.} ^ {2} + z _ {2} ^ {2} | \end{array}
+A^2+B^2=(|z_2|^2-|z_1|^2)^2+4(\operatorname{Re}(z_1\bar z_2))^2=|z_1^2+z_2^2|^2.
 $$
 
 所以由式(1)式(2)即得要证明的不等式.
@@ -296,7 +296,7 @@ $$
 例1.8 若 $a, b$ 为两个复数，且 $|a| < 1, |b| < 1$ ，证明
 
 $$
-\frac {| a | - | b |}{1 - | a | | b |} \leqslant \left| \frac {a + b}{1 + a ^ {*} b} \right| \leqslant \frac {| a | + | b |}{1 + | a | | b |}
+\frac{\big||a|-|b|\big|}{1-|a||b|}\le\left|\frac{a+b}{1+\bar a b}\right|\le\frac{|a|+|b|}{1+|a||b|}.
 $$
 
 【分析】上面涉及到复数绝对值的不等式,我们可以应用例1.7中提到的常用公式考虑其平方构成的不等式.
@@ -324,7 +324,7 @@ $$
 或
 
 $$
-\left(\frac {| a | - | b) |}{1 - | a | | b |}\right) ^ {2} \leqslant \left| \frac {a + b}{1 + a ^ {*} b} \right| ^ {2} \leqslant \left(\frac {| a | + | b |}{1 + | a | | b |}\right) ^ {2}
+\left(\frac{|a|-|b|}{1-|a||b|}\right)^2\le\left|\frac{a+b}{1+\bar a b}\right|^2\le\left(\frac{|a|+|b|}{1+|a||b|}\right)^2.
 $$
 
 由此即得要证明的不等式，
