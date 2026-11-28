@@ -2004,64 +2004,156 @@ v\otimes w+w\otimes v=
 % SOURCE-CHAPTER 16
 \guidechapter{16}{矩阵范数、条件数与数值方法}{诱导范数、奇异值、实对称正定矩阵}
 \guideitem{线性方程对右端的最坏敏感度}{计算}{2}{
-对固定 $b$，最坏比为 $\|A^{-1}\|_2\|b\|_2/\|A^{-1}b\|_2$，由最敏感右端扰动方向实现。再令原解沿最大右奇异方向、扰动右端沿最小左奇异方向，即达 $\kappa_2(A)$。
+设 $x=A^{-1}b$、$\Delta x=A^{-1}\Delta b$。对非零扰动 $\Delta b$，相对误差放大比为
+\[
+\frac{\|\Delta x\|_2/\|x\|_2}{\|\Delta b\|_2/\|b\|_2}
+=\frac{\|A^{-1}\Delta b\|_2}{\|\Delta b\|_2}\frac{\|b\|_2}{\|A^{-1}b\|_2}
+\le\kappa_2(A).
+\]
+对固定 $b$，第一因子的最大值为 $\|A^{-1}\|_2$，故精确最坏放大因子为 $\|A^{-1}\|_2\|b\|_2/\|A^{-1}b\|_2$；所有达到它的非零扰动方向均属于 $A$ 的最小奇异值对应的左奇异子空间。再对 $b$ 取最大值，第二因子的最大值为 $\|A\|_2$。取最大奇异值对应单位左奇异向量 $u_1$ 作为 $b$，取最小奇异值对应单位左奇异向量 $u_N$ 作为 $\Delta b$（可任意非零缩放），即达到全局因子 $\sigma_1/\sigma_N$。重奇异值时用相应整个子空间描述。
 }
 \guideitem{相似缩放与幂的一致界}{构造}{2}{
-取向量范数 $\|D^{-1}x\|_2$，则 $A^k$ 的诱导范数至多 $1$；欧氏上界为 $\kappa_2(D)=n$。取 $P=e_ne_1^{\mathsf T}$，一步达到上界而从二次幂起为零。
+令 $\|x\|_D=\|D^{-1}x\|_2$，其中 $D=\operatorname{diag}(1,2,\ldots,n)$。这是由可逆线性变换拉回的向量范数，且 $\|A^k x\|_D=\|P^kD^{-1}x\|_2\le\|x\|_D$，故对所有整数 $k\ge0$ 有 $\|A^k\|_D\le1$。回到普通欧氏范数，
+\[
+\|A^k\|_2=\|DP^kD^{-1}\|_2\le\|D\|_2\|D^{-1}\|_2=n.
+\]
+取 $P=e_ne_1^{\mathsf T}$，其谱范数为一，$A=ne_ne_1^{\mathsf T}$，故一步即达理论上界 $n$。由于 $n\ge2$，有 $e_1^{\mathsf T}e_n=0$，从而 $P^2=A^2=0$，此后所有正整数幂（$k\ge2$）均为零。这表明单步欧氏范数放大与长期幂行为不能混为一谈；加权范数从始至终保持不扩张。
 }
 \guideitem{行对角占优的逆范数}{证明}{2}{
-取 $x$ 的最大模分量，得 $\|Ax\|_\infty\ge\min_i(|a_{ii}|-\sum_{j\ne i}|a_{ij}|)\|x\|_\infty$。取 $A=dI-cS$、$d>c>0$，$S$ 为循环移位，非零模式为强连通有向图，常数向量使界取等。
+记 $\delta_i=|a_{ii}|-\sum_{j\ne i}|a_{ij}|>0$，$\delta=\min_i\delta_i$。对任意非零 $x$，选 $|x_i|=\|x\|_\infty$ 的指标 $i$，则由反三角不等式，
+\[
+\|Ax\|_\infty\ge |(Ax)_i|\ge
+|a_{ii}||x_i|-\sum_{j\ne i}|a_{ij}||x_j|
+\ge\delta\|x\|_\infty.
+\]
+因此 $Ax=0$ 只可能 $x=0$，方阵 $A$ 可逆。令 $x=A^{-1}y$ 得 $\|A^{-1}\|_\infty\le1/\delta$。构造取等族：令 $S$ 为全阶数的循环置换矩阵，$A=dI-cS$，其中 $d>c>0$。每行严格占优余量为 $d-c$；又 $A\mathbf1=(d-c)\mathbf1$，故 $\|A^{-1}\|_\infty\ge1/(d-c)$，恰达上界。这里不可约指非对角非零模式的有向图强连通，等价于不能经同一行列置换变成非平凡块上三角形式；循环置换的有向环强连通，故该族满足不可约要求。
 }
 \guideitem{幂法的角误差和 Rayleigh 商}{证明}{3}{
-特征基中用第一个分量归一化，其他系数按 $(\lambda_j/\lambda_1)^k$ 衰减，故角误差按谱比，Rayleigh 商误差按其平方。若第二方向初值非零，可达最坏渐近阶；主值负时可交替取符号。
+取正交特征基 $u_j$，写 $x_0=\sum_jc_ju_j$，$c_1\ne0$。归一化迭代的方向等于 $A^kx_0$ 的方向。令 $\theta_k$ 为与直线 $\mathbb Ru_1$ 的锐角，$q=|\lambda_2/\lambda_1|<1$，则
+\[
+\tan\theta_k=\left(\sum_{j\ge2}|c_j/c_1|^2
+|\lambda_j/\lambda_1|^{2k}\right)^{1/2}\le Cq^k,
+\quad C=\frac{(\sum_{j\ge2}|c_j|^2)^{1/2}}{|c_1|}.
+\]
+设归一化向量为 $z_k$、Rayleigh 商为 $R_k=z_k^{\mathsf T}Az_k$，直接代入得到
+\[
+R_k-\lambda_1=
+\frac{\sum_{j\ge2}(\lambda_j-\lambda_1)|c_j/c_1|^2
+|\lambda_j/\lambda_1|^{2k}}{1+\tan^2\theta_k}.
+\]
+故 $|R_k-\lambda_1|\le\max_{j\ge2}|\lambda_j-\lambda_1|C^2q^{2k}$。当 $q>0$ 时，取 $x_0=u_1+u_2$ 即分别实现 $q^k,q^{2k}$ 的渐近阶，故不能普遍改进；若 $q=0$，一步即到主特征直线。若 $\lambda_1<0$，归一化向量的主分量符号随 $k$ 交替，向量本身可有两个反向极限，但直线与 Rayleigh 商仍收敛。
 }
 \guideitem{最优固定步长的迭代}{计算}{2}{
-误差乘 $I-\tau A$，条件为 $0<\tau<2/\lambda_{\max}$。等化两个端点的模，得 $\tau_*=2/(\lambda_{\min}+\lambda_{\max})$，收缩因子 $(\kappa_2(A)-1)/(\kappa_2(A)+1)$。
+设 $A$ 的最小、最大特征值为 $m,M$，且 $0<m\le M$。真解 $x_*=A^{-1}b$，误差满足 $e_{k+1}=(I-\tau A)e_k$。正交谱分解表明对全部初值收敛到真解的充要条件是每个 $|1-\tau\lambda_i|<1$，即 $0<\tau<2/M$；若条件失败，取相应特征方向作为初始误差便不收敛到零。最坏单步因子为
+\[
+q(\tau)=\max(|1-\tau m|,|1-\tau M|),
+\]
+因为绝对值凸函数在区间最大值位于端点。最优步长为 $\tau_*=2/(m+M)$：两端偏差在此大小相同、符号相反；若 $\tau\le\tau_*$，则 $q(\tau)\ge1-\tau m\ge1-\tau_*m$，若 $\tau\ge\tau_*$，则 $q(\tau)\ge\tau M-1\ge\tau_*M-1$。因此最小因子为 $(M-m)/(M+m)=(\kappa_2(A)-1)/(\kappa_2(A)+1)$，且 $\|e_k\|_2\le q(\tau)^k\|e_0\|_2$。若 $m=M$，取 $\tau=1/m$ 一步精确求解。
 }
 \guideitem{Krylov 空间上的精确解}{构造}{3}{
-只在 $b$ 有非零投影的 $s$ 个谱点插值函数 $1/x$，次数至多 $s-1$。若更低次，则 $xp(x)-1$ 有 $s$ 个不同零点却次数小于 $s$，矛盾。所需最小阶数为 $s$。第 786 题令 $m_b(0)\ne0$，对 $x$ 模 $m_b$ 求逆得次数小于 $\deg m_b$ 的代表。更低阶会产生次数小于 $\deg m_b$ 的非零消去多项式。
+设 $\mathcal K_m(A,b)=\operatorname{span}(b,Ab,\ldots,A^{m-1}b)$。对正定 $A$ 作谱分解，设 $b$ 在恰好 $s$ 个互异特征值 $\mu_1,\ldots,\mu_s$ 的谱空间中有非零投影。构造 Lagrange 插值多项式
+\[
+p(z)=\sum_{i=1}^s\frac1{\mu_i}
+\prod_{j\ne i}\frac{z-\mu_j}{\mu_i-\mu_j}.
+\]
+则 $\deg p\le s-1$、$p(\mu_i)=1/\mu_i$，故 $p(A)b=A^{-1}b\in\mathcal K_s$，而 $s$ 不超过题设的互异特征值数。若更小阶 $m<s$ 能达到精确解，存在 $\deg h\le m-1$ 使 $h(A)b=A^{-1}b$，则非零多项式 $zh(z)-1$ 在全部 $s$ 个活跃谱点为零，次数却至多 $m<s$，矛盾。故最小阶数恰为 $s$。第786题一般可逆矩阵情形：令 $m_b$ 为首一局部最小多项式，即 $m_b(A)b=0$ 的最低次首一多项式。因 $A$ 可逆且 $b\ne0$，有 $m_b(0)\ne0$，否则可除去因子 $z$ 得更低次关系。Bézout 恒等式给 $zp(z)\equiv1\bmod m_b$，可取 $\deg p<\deg m_b$，于是 $p(A)b=A^{-1}b$。更低阶会产生次数小于 $\deg m_b$ 的非零消去多项式 $zh(z)-1$，不可能，故所需最小阶数为 $\deg m_b$。
 }
 \guideitem{正规方程和 QR 的条件数}{证明}{2}{
-$\kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2$，$\kappa_2(R)=\kappa_2(A)$。取各列分别沿标准基、最后一列长度 $\varepsilon$，两者量级分别为 $\varepsilon^{-2},\varepsilon^{-1}$。
+对满列秩 $m\times n$ 矩阵，定义 $\kappa_2(A)=\sigma_1(A)/\sigma_n(A)$。若薄 QR 分解为 $A=QR$，$Q^{\mathsf T}Q=I_n$，则 $A^{\mathsf T}A=R^{\mathsf T}R$，故 $A,R$ 的奇异值完全相同；而正规矩阵 $A^{\mathsf T}A$ 的特征值为奇异值平方。因此
+\[
+\kappa_2(R)=\kappa_2(A),\qquad
+\kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2.
+\]
+令 $A_\varepsilon=[e_1,\ldots,e_{n-1},\varepsilon e_n]$（$0<\varepsilon<1$，各列嵌入题设 $n+2$ 维值域），则其薄 QR 可取 $R=\operatorname{diag}(1,\ldots,1,\varepsilon)$，故条件数分别为 $\varepsilon^{-1}$ 与 $\varepsilon^{-2}$。当 $\varepsilon\downarrow0$，矩阵趋于秩亏，正规方程的条件数恶化平方倍，说明基于 QR 的求解可避免由形成正规方程而造成的这一条件数平方效应。实际浮点误差还取决于具体算法和数据。
 }
 \guideitem{稳定选取 Householder 法向}{构造}{2}{
-设 $v=x+\operatorname{sign}(x_1)\|x\|e_1$，$x_1=0$ 时取正号。反射将 $x$ 送到 $-\operatorname{sign}(x_1)\|x\|e_1$，且首分量的构造是同号相加。零向量时取 $I$。
+令 $x$ 为第一列。若 $x=0$，取 $H=I$ 即可。否则取 $s=1$（$x_1\ge0$）或 $s=-1$（$x_1<0$），定义 $v=x+s\|x\|_2e_1$，以及
+\[
+H=I-2\frac{vv^{\mathsf T}}{v^{\mathsf T}v}.
+\]
+此时 $v\ne0$，$v^{\mathsf T}x=\|x\|_2^2+s\|x\|_2x_1$、$v^{\mathsf T}v=2(\|x\|_2^2+s\|x\|_2x_1)$，故 $Hx=x-v=-s\|x\|_2e_1$。$H$ 对称且 $H^2=I$，所以是正交反射。该符号选择使 $|v_1|=|x_1|+\|x\|_2$，避免两个近等同号大数相减导致的灾难性消去。若尾部本来全零，也可直接取恒等以保留原符号；若按上述统一公式则改变首分量符号，仍满足消元目的。实现时应使用稳定的范数计算及必要缩放，避免平方和上溢或下溢。
 }
 \guideitem{范数意义下的后向扰动}{计算}{3}{
-若 $\hat x\ne0$，设 $u=\hat x/\|\hat x\|$、$z=r/\|\hat x\|$。最小值均为 $\|z\|$，Frobenius 下唯一为 $zu^{\mathsf T}$，谱范数下可再加 $F$，条件 $Fu=0$ 且 $FF^{\mathsf T}\preceq\|z\|^2I-zz^{\mathsf T}$。$\hat x=0$ 时需 $b=0$ 才可行；若可行，最小值为零且两种范数下都只有 $E=0$ 取等。
+约束等价于 $E\hat x=r=b-A\hat x$。若 $\hat x=0$，则仅当 $b=0$ 可行，此时最小范数为零且唯一最优矩阵为零；否则无可行扰动。若 $\hat x\ne0$，置 $u=\hat x/\|\hat x\|_2$、$z=r/\|\hat x\|_2$。所有可行矩阵写为 $E=zu^{\mathsf T}+F$、$Fu=0$。因 $\|Eu\|_2=\|z\|_2$，两范数均不小于 $\|z\|_2$，秩至多一的 $zu^{\mathsf T}$ 同时达到下界。又 Frobenius 正交性给
+\[
+\|E\|_F^2=\|z\|_2^2+\|F\|_F^2,
+\quad EE^{\mathsf T}=zz^{\mathsf T}+FF^{\mathsf T}.
+\]
+故 Frobenius 最优者唯一为 $zu^{\mathsf T}$；谱范数全部最优者恰为 $zu^{\mathsf T}+F$，其中 $Fu=0$ 且 $FF^{\mathsf T}\preceq\|z\|_2^2I-zz^{\mathsf T}$。该条件来自 $\|E\|_2^2=\lambda_{\max}(EE^{\mathsf T})$，且已知下界保证取等。两种最小值均为 $\|r\|_2/\|\hat x\|_2$，不额外要求扰动后矩阵可逆。
 }
 \guideitem{逼近谱半径的等价范数}{构造}{3}{
-对 $r>\rho(A)$ 用 $\sup_{k\ge0}\|A^kx\|_2/r^k$，由 Jordan 幂估计知有限。$\rho>0$ 时恰在模为 $\rho$ 的谱分量均半单时可取 $r=\rho$；$\rho=0$ 时需 $A=0$。
+对 $\rho(A)<r<1$ 定义
+\[
+\|x\|_r=\sup_{k\ge0}r^{-k}\|A^kx\|_2.
+\]
+取 $\rho(A)<s<r$，由 Jordan 幂公式（或谱半径公式）存在常数 $C$ 使 $\|A^k\|_2\le Cs^k$，故上确界有限，且 $k=0$ 项给 $\|x\|_r\ge\|x\|_2$。齐次性、三角不等式逐项成立，因而这是与欧氏范数等价的范数。移位指标得 $\|Ax\|_r\le r\|x\|_r$，故诱导范数不超过 $r$。若 $\rho>0$，能够取 $r=\rho$ 的充要条件是所有模为 $\rho$ 的特征值均半单：必要性来自范数等价及 $\|A^k\|\le\rho^k$，非平凡边界 Jordan 块产生不可界的多项式因子；充分性是边界块为一阶、内部块的多项式增长被严格较小的指数衰减吸收，故 $\sup_k\rho^{-k}\|A^k\|_2<\infty$，同一定义有效。实矩阵可借复 Jordan 形作估计，再将范数定义在实空间上。若 $\rho=0$，要求诱导范数不超过零等价于 $A=0$；非零幂零矩阵只能取任意正 $r$ 逼近零。
 }
 \guideitem{仿射定点迭代与缺陷矩阵}{反例}{2}{
-两个轨道之差为 $B^k(x_0-y_0)$，Jordan 幂趋零恰需 $\rho(B)<1$。取 $J_2(\lambda)$（$0<|\lambda|<1$），离对角项为 $k\lambda^{k-1}$，不能界为常数倍 $|\lambda|^k$。
+若所有初值均收敛到同一向量，则任意两个轨道之差 $B^k(x_0-y_0)$ 趋零，从而 $B^k\to0$（逐个基向量检验）。这迫使每个特征值模小于一，因为沿特征方向有 $\lambda^k$；实矩阵可复化。反之若 $\rho(B)<1$，Jordan 幂公式给 $B^k\to0$，且 $I-B$ 可逆，唯一不动点为 $x_*=(I-B)^{-1}c$。误差满足 $x_k-x_*=B^k(x_0-x_*)$，所以全部初值收敛到同一解。反例取 $B=J_2(\lambda)$，$0<|\lambda|<1$，$c=0$，$x_0=e_2$，则
+\[
+B^ke_2=k\lambda^{k-1}e_1+\lambda^ke_2.
+\]
+其范数与 $\rho(B)^k=|\lambda|^k$ 的比至少为 $k/|\lambda|$，无界。因此即使收敛，也不能普遍声称误差为 $O(\rho(B)^k)$；对任意 $\rho(B)<r<1$ 则可以给出 $O(r^k)$ 的界。
 }
 \guideitem{最速下降精确线搜索}{计算}{3}{
-取 $\tau=r^{\mathsf T}r/(r^{\mathsf T}Ar)$。能量误差平方的相对降幅为 $(r^{\mathsf T}r)^2/[(r^{\mathsf T}Ar)(r^{\mathsf T}A^{-1}r)]$，用 Kantorovich 界得 $A$ 范数收缩因子至多 $(\kappa-1)/(\kappa+1)$。
+设 $x_*=A^{-1}b$、误差 $e=x_*-x$，则残差 $r=Ae$。二次能量 $\phi(x)=\tfrac12x^{\mathsf T}Ax-b^{\mathsf T}x$ 沿 $x+\tau r$ 的导数为 $-r^{\mathsf T}r+\tau r^{\mathsf T}Ar$，故 $r\ne0$ 时唯一最优步长为 $\tau_*=(r^{\mathsf T}r)/(r^{\mathsf T}Ar)$。设 $\|e\|_A^2=e^{\mathsf T}Ae$，展开新误差 $e_+=e-\tau_*r$ 得
+\[
+\frac{\|e_+\|_A^2}{\|e\|_A^2}
+=1-\frac{(r^{\mathsf T}r)^2}{(r^{\mathsf T}Ar)(r^{\mathsf T}A^{-1}r)}.
+\]
+记 $m,M$ 为 $A$ 的极值特征值。由 $(M-\lambda)(\lambda-m)\ge0$ 得 $\lambda+mM/\lambda\le M+m$，按单位残差的谱权重平均，再用算术几何平均不等式，得上述分母与 $(r^{\mathsf T}r)^2$ 的比不超过 $(M+m)^2/(4Mm)$。所以 $\|e_+\|_A\le (M-m)/(M+m)\|e\|_A$。若 $r=0$，已经达到真解；若 $M=m$，非零残差一步消除。
 }
 \guideitem{正对角缩放的局限}{反例}{1}{
-正对角矩阵可缩放为 $I$。任一所有元素严格为正的可逆方阵，经正缩放仍各列全正，列间内积严格正，不可能有二范数条件数 $1$。
+正对角矩阵 $A_\varepsilon=\operatorname{diag}(1,\varepsilon)$（$0<\varepsilon<1$）的条件数为 $1/\varepsilon$。左乘正对角矩阵 $D=\operatorname{diag}(1,\varepsilon^{-1})$ 即化为 $I$，条件数降至一，改善可任意大。反之取稠密可逆实矩阵 $B=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$。对任意正对角行、列缩放 $D_1,D_2$，$C=D_1BD_2$ 仍所有元素严格正，两列的欧氏内积严格正。若 $\kappa_2(C)=1$，则所有奇异值相等且非零，因而 $C^{\mathsf T}C=c^2I$（$c>0$），这要求两列正交，矛盾。事实上任意至少二阶、所有元素严格正的可逆方阵都给出同样反例。这里说明的是不一定能精确缩放到条件数一，并非声称缩放不能改善其条件数。
 }
 \guideitem{逆矩阵微分和余项}{证明}{2}{
-用 $(A+E)^{-1}=(I+A^{-1}E)^{-1}A^{-1}$ 展开。若 $\|A^{-1}\|\|E\|<1$，二阶余项的范数上界为 $\|A^{-1}\|^3\|E\|^2/(1-\|A^{-1}\|\|E\|)$。
+在任一固定次乘矩阵范数下，设 $A$ 可逆、$\|A^{-1}\|\|E\|<1$。令 $H=A^{-1}E$，则 $A+E=A(I+H)$ 可逆，且 Neumann 级数给
+\[
+(A+E)^{-1}=(I-H+H^2-H^3+\cdots)A^{-1}.
+\]
+因此 $(A+E)^{-1}=A^{-1}-A^{-1}EA^{-1}+R(E)$，其中余项满足
+\[
+\|R(E)\|\le
+\frac{\|A^{-1}\|^3\|E\|^2}{1-\|A^{-1}\|\|E\|}.
+\]
+特别地，当 $\|E\|\le1/(2\|A^{-1}\|)$ 时，余项不超过 $2\|A^{-1}\|^3\|E\|^2$，故 $\|R(E)\|/\|E\|\to0$。线性映射 $E\mapsto-A^{-1}EA^{-1}$ 连续，恰为求逆映射在 $A$ 处的 Fréchet 导数。对任意其他固定有限维矩阵范数，也可由范数等价得可微性，但上式明确常数针对所用次乘范数。
 }
 \guideitem{三角前代和指数增长}{构造}{1}{
-依次取 $x_i=(b_i-\sum_{j<i}t_{ij}x_j)/t_{ii}$。令所有对角元为 $1$、所有严格下三角元素为 $-1$，用 $b=e_1$ 前代得到 $1,1,2,4,\ldots$。
+设 $T=(t_{ij})$ 为下三角矩阵且 $t_{ii}\ne0$，则方程 $Tx=b$ 的第 $i$ 行只含 $x_1,\ldots,x_i$，依次得到
+\[
+x_i=\frac{b_i-\sum_{j=1}^{i-1}t_{ij}x_j}{t_{ii}},
+\qquad 1\le i\le n.
+\]
+取单位下三角矩阵 $T_n$，其严格下三角全部为 $-1$。令 $b=e_1$，则 $x_1=1$、$x_i=\sum_{j<i}x_j$（$i\ge2$），故 $x_2=1$，且 $x_{i+1}=2x_i$（$i\ge2$）。于是 $x_i=2^{i-2}$（$i\ge2$），即 $(T_n^{-1})_{n1}=2^{n-2}$（$n\ge2$）。虽然原矩阵所有对角元为一、所有元素绝对值不超过一，但逆矩阵元素可随阶数指数增长。该例说明三角矩阵的非零主元只保证可解性，不保证良好条件数。
 }
 \guideitem{Krylov 维数的停滞}{证明}{2}{
-一旦后一个幂向量落入原空间，该空间就 $A$ 不变，从此不再增长。最先的首一依赖关系给 $b$ 的局部最小多项式，故其次数就是最终维数。
+令 $\mathcal K_0=0$、$\mathcal K_m=\operatorname{span}(b,Ab,\ldots,A^{m-1}b)$。若某 $m\ge1$ 有 $\mathcal K_{m+1}=\mathcal K_m$，则 $A^mb\in\mathcal K_m$，且 $A\mathcal K_m\subseteq\mathcal K_m$，故以后所有幂向量都在该空间内，维数不再增长。若 $b\ne0$，设 $d$ 为首次出现依赖的指数，即 $b,Ab,\ldots,A^{d-1}b$ 独立而 $A^db$ 是它们的线性组合。唯一关系写为 $m_b(A)b=0$，其中 $m_b(z)=z^d+\sum_{j=0}^{d-1}c_jz^j$。独立性保证没有次数更低的非零消去多项式，故 $m_b$ 即首一局部最小多项式。由多项式除法，任意消去 $b$ 的多项式均为其倍数。因此 $\dim\mathcal K_m=\min(m,d)$，首次停滞发生于 $\mathcal K_{d+1}=\mathcal K_d$。若 $b=0$，所有空间为零，约定 $m_b=1,d=0$，公式仍成立。
 }
 \guideitem{共轭方向的逐项消除}{证明}{2}{
-沿 $d_i$ 精确搜索减去误差在该方向的 $A$ 正交投影，其他共轭分量不变。若方向不全，最后误差是初始误差在已用方向张成空间的 $A$ 正交补上的投影。
+设 $A>0$，定义 $A$ 内积 $\langle u,v\rangle_A=u^{\mathsf T}Av$。取非零两两 $A$ 共轭方向 $d_1,\ldots,d_s$，即 $d_i^{\mathsf T}Ad_j=0$（$i\ne j$）。令 $e=x_*-x$。沿 $x+\tau d_i$ 精确最小化二次能量，得到 $\tau_i=d_i^{\mathsf T}Ae/(d_i^{\mathsf T}Ad_i)$。故新误差为 $e-\tau_i d_i$，其在 $d_i$ 方向的 $A$ 正交分量被消除；由于共轭性，其他方向的 $A$ 内积不变。归纳得
+\[
+e_s=e_0-\sum_{i=1}^s
+\frac{d_i^{\mathsf T}Ae_0}{d_i^{\mathsf T}Ad_i}d_i.
+\]
+这正是初始误差到 $\operatorname{span}(d_i)^{\perp_A}$ 的 $A$ 正交投影。若方向组成全空间的基，则 $e_s=0$，精确求解；否则剩余误差恰为上述补空间分量，并有 $\|e_s\|_A^2=\|e_0\|_A^2-\sum_i|d_i^{\mathsf T}Ae_0|^2/(d_i^{\mathsf T}Ad_i)$。即使方向不足，只要初始误差已在其张成空间内仍可精确求解。
 }
 \guideitem{QR 迭代的三对角性}{证明}{2}{
-$RQ=Q^{\mathsf T}AQ$。对上 Hessenberg 的 $A$，相邻 Givens 消去给上三角 $R$，反向乘接得到仍为上 Hessenberg 的 $RQ$，再由对称性得三对角。
+由 $A=QR$ 且 $Q^{\mathsf T}Q=I$，直接得到 $RQ=Q^{\mathsf T}AQ$，所以一次 QR 迭代保持正交相似及全部谱。若 $A$ 为实对称三对角矩阵，首先它是上 Hessenberg 矩阵。对其从第一列到倒数第二列依次用相邻行的 Givens 旋转消去次对角元，可得上三角 $R$；这些旋转的逆按相反的矩阵乘积次序组成 $Q$，由其相邻平面结构知 $Q$ 本身是上 Hessenberg 矩阵：第 $j$ 列在第 $j+1$ 行以下为零。于是对 $i>j+1$，$(RQ)_{ij}=\sum_{\ell\ge i}r_{i\ell}q_{\ell j}=0$，故 $RQ$ 仍为上 Hessenberg。若需将 $R$ 对角改为正，只须插入对角符号矩阵，不改变该零结构。又 $RQ=Q^{\mathsf T}AQ$ 保持对称，遂其超对角第二条及以上也为零，故仍为实对称三对角矩阵。原矩阵若可约，可出现更小的分块结构；这里只证明带宽不增加。
 }
 \guideitem{列相干性与最小奇异值}{证明}{2}{
-任意 $k$ 列的 Gram 矩阵对角为 $1$，其余绝对值至多 $\mu$。Gershgorin 或逐项估计得最小奇异值至少 $\sqrt{\max(0,1-(k-1)\mu)}$；严格正即足以独立。
+取任意 $k$ 列组成 $A_S$，其 Gram 矩阵 $G=A_S^{\mathsf T}A_S$ 的对角元为一，非对角元绝对值至多 $\mu$。对任意 $z\in\mathbb R^k$，
+\[
+z^{\mathsf T}Gz\ge\sum_i z_i^2-2\mu\sum_{i<j}|z_i z_j|
+\ge(1-(k-1)\mu)\|z\|_2^2,
+\]
+最后一步使用 $2|z_i z_j|\le z_i^2+z_j^2$，每个平方出现 $k-1$ 次。又 $G\succeq0$，故 $\lambda_{\min}(G)\ge\max(0,1-(k-1)\mu)$。因此最小列方向伸缩率 $\min_{\|z\|=1}\|A_Sz\|_2$ 至少为 $\sqrt{\max(0,1-(k-1)\mu)}$（若列数大于行数，需计入零奇异方向）。当 $k\ge2$ 且 $\mu<1/(k-1)$ 时下界严格正，所以任意 $k$ 列独立；$k=1$ 时由单位列条件自动独立。若下界为零，不能据此断言列一定相关。
 }
 \guideitem{不同诱导范数的条件数}{构造}{2}{
-在 $n$ 为二的幂时，用归一化的 Sylvester Hadamard 矩阵。它正交，$\kappa_2=1$，每行绝对值之和为 $\sqrt n$，转置亦然，所以 $\kappa_\infty=n$。
+在 $N=2^j$ 阶构造 Sylvester Hadamard 矩阵：$H_1=[1]$，递推 $H_{2N}=\begin{psmallmatrix}H_N&H_N\\H_N&-H_N\end{psmallmatrix}$。归纳计算 $H_NH_N^{\mathsf T}=NI_N$，且每个元素为 $\pm1$。令 $Q_N=N^{-1/2}H_N$，则 $Q_N$ 正交，全部奇异值为一，因此 $\kappa_2(Q_N)=1$。每行绝对值之和为 $\sqrt N$，故诱导无穷范数 $\|Q_N\|_\infty=\sqrt N$。逆矩阵为 $Q_N^{\mathsf T}$，其每行绝对值之和也为 $\sqrt N$，所以
+\[
+\kappa_\infty(Q_N)=\|Q_N\|_\infty\|Q_N^{-1}\|_\infty=N.
+\]
+因此沿二的幂次阶数，二范数条件数恒为一而无穷范数条件数线性发散。由 $\|Q\|_\infty\le\sqrt N\|Q\|_2$ 对任意 $N$ 阶正交矩阵及其逆均成立，得到 $\kappa_\infty(Q)\le N$，故该族还达到正交矩阵无穷范数条件数的普遍上界。
 }
 % SOURCE-CHAPTER 17
 \guidechapter{17}{图的矩阵、Laplace 算子与随机矩阵}{图的邻接和关联矩阵、谱定理、条件概率}
