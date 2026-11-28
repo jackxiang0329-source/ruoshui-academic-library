@@ -10875,9 +10875,9 @@ $$
 T \cdot S = \left[ \begin{array}{l l} a & b \\ c & d \end{array} \right] \left[ \begin{array}{l l} \alpha & \beta \\ \gamma & \delta \end{array} \right].
 $$
 
-恒等变换对应于单位矩阵 $I$ 。
+恒等变换对应于两个规范矩阵 $I,-I$。
 
-这样一来，所有形如(6)的分式线性变换构成一个群，它与(7)所表示的二阶矩阵群同构，后者群用记号 $\mathrm{SL}(2,\mathbb{C})$ 表示，由于同构，我们也说分式线性变换属于群 $\mathrm{SL}(2,\mathbb{C})$ 
+分式线性变换群与射影特殊线性群 $\mathrm{PSL}(2,\mathbb C)=\mathrm{SL}(2,\mathbb C)/\{I,-I\}$ 同构；并非与 $\mathrm{SL}(2,\mathbb C)$ 本身同构。
 
 矩阵 T 的迹定义为主对角线元素之和:
 
@@ -10905,7 +10905,7 @@ $$
 
 (3) 若 $(\operatorname{Trace} T)^2 > 4$ ，则称 $T(z)$ 为双曲型；
 
-(4) 若 $(\text{Trace } T)^{2} \in [0, +\infty)$ ，则称 $T(z)$ 为斜驶型.
+(4) 若 $(\text{Trace } T)^{2} \notin [0, +\infty)$ ，则称 $T(z)$ 为斜驶型.
 
 例1 设 $w = T(z) = z + 1$ ，它的规范式对应的矩阵为
 
@@ -10939,7 +10939,7 @@ $$
 T = \left[ \begin{array}{c c} \sqrt {\lambda} e ^ {i \theta / 2} & 0 \\ 0 & 1 / \sqrt {\lambda} e ^ {- i \theta / 2} \end{array} \right].
 $$
 
-又由于 $(\mathrm{Trace}T)^2 = \left(\sqrt{\lambda}\mathrm{e}^{\mathrm{i}\theta /2} + -\frac{1}{\sqrt{\lambda}}\mathrm{e}^{-\mathrm{i}\theta /2}\right)^2 = \left(\lambda +\frac{1}{\lambda}\right)$ cos $\theta$ $+2 + \mathrm{i}\left(\lambda -\frac{1}{\lambda}\right)\sin \theta \bar{\in} [0, + \infty)$ ，所以 $T(x)$ 为斜驶型.
+又由于 $(\mathrm{Trace}T)^2 = \left(\sqrt{\lambda}\mathrm{e}^{\mathrm{i}\theta /2} + \frac{1}{\sqrt{\lambda}}\mathrm{e}^{-\mathrm{i}\theta /2}\right)^2 = \left(\lambda +\frac{1}{\lambda}\right)$ cos $\theta$ $+2 + \mathrm{i}\left(\lambda -\frac{1}{\lambda}\right)\sin \theta \notin [0, + \infty)$ ，所以 $T(x)$ 为斜驶型.
 
 定理1 设 $T(z) = \frac{az + b}{cz + d}, ad - bc = 1$ 为非恒等变换，则 $T(z)$ 是抛物型当且仅当 $T(z)$ 只有一个不动点。
 
@@ -11166,7 +11166,7 @@ $$
 或
 
 $$
-\left[ \begin{array}{l l l} \sqrt {k} & a & b / \sqrt {k} \\ \sqrt {k} & c & d / \sqrt {k} \end{array} \right] = \pm \left[ \begin{array}{l l l} \sqrt {k} & a & \sqrt {k} & b \\ c / \sqrt {k} & d / \sqrt {k} \end{array} \right].\tag{10}
+\begin{pmatrix}a\sqrt k&b/\sqrt k\\c\sqrt k&d/\sqrt k\end{pmatrix}=\pm\begin{pmatrix}a\sqrt k&b\sqrt k\\c/\sqrt k&d/\sqrt k\end{pmatrix}.\tag{10}
 $$
 
 若 $c \neq 0$ ，要使上式成立，右端必须取“一”号，并由此推出 $a = 0$ ， $d = 0$ ， $k = -1$ 。因此 $S(z) = -z$ ， $T(z) = \frac{\lambda}{z}$ ( $\lambda = b/c$ ，因 $bc = -1$ ，所以 $\lambda \neq 0$ )，这表明 $S(z)$ ， $T(z)$ 是对合变换， $S(z)$ 的不动点为 $0, \infty$ ， $T(z)$ 的不动点为 $\sqrt{\lambda}$ ， $-\sqrt{\lambda}$ ，故 $T(S)$ 把 $S(T)$ 的一个不动点映为另一个不动点。
@@ -11179,7 +11179,7 @@ $$
 \dot {\Gamma} _ {x _ {0}} = \{T \in G: T (z _ {0}) = z _ {0} \}
 $$
 
-为 $z_{1}$ 点的 $G$ 的稳定化子群.
+为 $z_{0}$ 点的 $G$ 的稳定化子群.
 
 定理6 若 $\Gamma_{x_0}$ 是有限群，则 $\Gamma_{x_0}$ 是由椭圆元素生成的有限循环群，且存在 $z_0$ 点的任意小邻域 $U$ ，使
 
@@ -11187,7 +11187,7 @@ $$
 T (U) = U, \quad \forall T \in F _ {x _ {0}}.
 $$
 
-证明 （1）证 $\Gamma_{z_{0}}$ 不含抛物元素。假设 $\Gamma_{z_{0}}$ 包含一抛物元素 $T(z)$ ，它仅有不动点 $z_{0}$ ，令 $M(z)=\frac{1}{z-z_{0}}$ ，则 $M\Gamma_{z_{0}}M^{-1}$ 也是有限群，记作 $\tilde{\Gamma}_{\infty}$ ，它含有抛物元素 $\tilde{T}(z)=z$ ， $b(b\neq0)$ ，它的 n 次复合 $\tilde{T}^{n}(z)=z+nb\in\tilde{\Gamma}_{\infty}$ ，这与 $\tilde{\Gamma}_{m}$ 是有限群相矛盾。所以 $\Gamma_{z_{0}}$ 不包含抛物元。
+证明 （1）证 $\Gamma_{z_{0}}$ 不含抛物元素。假设 $\Gamma_{z_{0}}$ 包含一抛物元素 $T(z)$ ，它仅有不动点 $z_{0}$ ，令 $M(z)=\frac{1}{z-z_{0}}$ ，则 $M\Gamma_{z_{0}}M^{-1}$ 也是有限群，记作 $\tilde{\Gamma}_{\infty}$ ，它含有抛物元素 $\tilde{T}(z)=z+b$，$b\neq0$ ，它的 n 次复合 $\tilde{T}^{n}(z)=z+nb\in\tilde{\Gamma}_{\infty}$ ，这与 $\tilde{\Gamma}_{m}$ 是有限群相矛盾。所以 $\Gamma_{z_{0}}$ 不包含抛物元。
 
 (2) 证 $\Gamma_{z_0}$ 中元素除恒等变换外有相同的不动点。假设 $\Gamma_{z_0}$ 有元素 $T(z)$ 与 $S(z)$ ，其不动点分别为 $z_0, z_1$ 和 $z_0, z_2$ ，且$z_{1} \neq z_{2}$ ，由定理5可知 $T \circ S \circ T^{-1} \circ S^{-1}(z)$ 非恒等变换，下面来说明它是一抛物元。事实上，考虑有限群 $\tilde{T}_{\infty}, T(\tilde{z}), S(z)$ 共轭于 $\tilde{T}_{\infty}$ 中元素 $\tilde{T}(z), \tilde{S}(z)$ ，它们对应的规范式矩阵设为：
 
@@ -11212,7 +11212,7 @@ $$
 考虑有限群
 
 $$
-\tilde {F} = M \Gamma_ {x _ {0}} M ^ {- 1} = \{M \circ T \circ M ^ {- 1} (\pi): T \in T _ {x _ {0}} \},\tag{\( \therefore m = \frac{3}{11} \}
+\widetilde G=M\Gamma_{z_0}M^{-1}=\{M\circ T\circ M^{-1}:T\in\Gamma_{z_0}\}.
 $$
 
 则 $\tilde{I}$ 中元素为 $\tilde{T}(z) = \lambda e^{i\theta}z(\lambda >0)$ ，因 $\forall \tilde{T} \in \tilde{I}, \exists n \in \mathbb{N}$ ，使 $\tilde{T}^n (z) = z$ （记号 $\tilde{T}^n (z)$ 表示函数的 $n$ 次复合），
@@ -11235,7 +11235,7 @@ $$
 0, \frac {2 \pi}{N _ {1}}, \frac {4 \pi}{N _ {1}}, \dots , \frac {2 l \pi}{N _ {1}}, \frac {2 (l + 1) \pi}{N _ {1}}, \dots , \frac {2 (N _ {1} - 1) \pi}{N _ {1}}, 2 \pi
 $$
 
-之外，一定存在 $\theta_{1}$ ，使
+之外，一定存在 $\theta_k$ ，使
 
 $$
 \frac {2 l \pi}{N _ {i}} <   \theta_ {k} <   \frac {2 (l + 1) \pi}{N _ {i}} \quad (\text { 某一 } l),
@@ -11253,7 +11253,7 @@ $$
 \tilde {T} _ {k} \circ (\tilde {T} ^ {\prime}) ^ {- 1} (z) = e ^ {i (\theta_ {k} - 2 I x)} z \in \tilde {I}.
 $$
 
-这与 $\tilde{I}$ 元素中 $\theta_{1}$ 是最小的取法矛盾。于是 $N_{1} = N$ ，且 $\tilde{I}$ 是由椭圆元素 $\widetilde{T}_{1}(z) = e^{\frac{i\pi}{N}}z$ 生成的循环群。因此 $\Gamma_{x_0}$ 是由椭圆元素 $T_{1}(z) = M^{-1} \circ \hat{T}_{1} \circ M(z)$ 生成的有限循环群，又对邻域 $V = V(0; \delta)$ ，有
+这与 $\tilde{I}$ 元素中 $\theta_{1}$ 是最小的取法矛盾。于是 $N_{1} = N$ ，且 $\tilde{I}$ 是由椭圆元素 $\widetilde{T}_{1}(z) = e^{\frac{2i\pi}{N}}z$ 生成的循环群。因此 $\Gamma_{x_0}$ 是由椭圆元素 $T_{1}(z) = M^{-1} \circ \hat{T}_{1} \circ M(z)$ 生成的有限循环群，又对邻域 $V = V(0; \delta)$ ，有
 
 $$
 \tilde {T} (V) = V, \quad \forall \tilde {T} \in \tilde {I}.
@@ -11292,7 +11292,7 @@ $$
 令
 
 $$
-t _ {1} = \text { Trace } f = \alpha + \delta ; \quad t _ {2} = \text { Trace } (g f) = \lambda \alpha + \delta / \lambda_ {0}
+t _ {1} = \text { Trace } f = \alpha + \delta ; \quad t _ {2} = \text { Trace } (g f) = \lambda \alpha + \delta / \lambda
 $$
 
 ，294 
@@ -11374,7 +11374,7 @@ $$
 比较系数得出
 
 $$
-\left| a \right| ^ {2} + \left| c \right| ^ {2} = 1, \quad \left| b \right| ^ {2} + \left| d \right| ^ {2} = 1, \quad c \bar {d} + a \bar {r} = 0,
+\left| a \right| ^ {2} + \left| c \right| ^ {2} = 1, \quad \left| b \right| ^ {2} + \left| d \right| ^ {2} = 1, \quad c \bar {d} + a \bar {b} = 0,
 $$
 
 结合规范化条件 $-cb + ad = 1$ ，解出 $c = -\bar{b}, a = \bar{d}$ ，故(12)式成立。证毕。
@@ -11385,7 +11385,7 @@ $$
 (\text { Trace } T) ^ {2} = (a + \bar {a}) ^ {2} = 4 (\text { Re } a) ^ {2}.
 $$
 
-由 $|\operatorname{Re} a| \leqslant |a| \leqslant 1$ ，若 $|\operatorname{Re} a| = 1$ ，则 $a = \pm 1, c = 0$ ，由此推出 $T(z)$ 为恒等变换，与假设相矛盾。所以 $\left|\operatorname{Re}a\right| < 1$ ，即 $T(z)$ 为椭圆型。若 $z_0$ 为其不动点，则 $-\frac{1}{z_0}$ 也是 $T(z)$ 的不动点。它们是球面 $S$ 上某一直径的两个端点的球极射影。
+由 $|\operatorname{Re} a| \leqslant |a| \leqslant 1$ ，若 $|\operatorname{Re} a| = 1$ ，则 $a = \pm 1, c = 0$ ，由此推出 $T(z)$ 为恒等变换，与假设相矛盾。所以 $\left|\operatorname{Re}a\right| < 1$ ，即 $T(z)$ 为椭圆型。若 $z_0$ 为其不动点，则 $-\frac{1}{\bar z_0}$ 也是 $T(z)$ 的不动点。它们是球面 $S$ 上某一直径的两个端点的球极射影。
 
 定理 9 给定分式线性变换(12):
 
@@ -11396,7 +11396,7 @@ $$
 则可导出 $S$ 到 $S$ 上的欧氏变换 $Z' = HZ, H$ 是正交矩阵， $\det H = 1$ 。用分量表示为：
 
 $$
-\left( \begin{array}{l} x _ {1} ^ {\prime} \\ x _ {2} ^ {\prime} \\ x _ {3} ^ {\prime} \end{array} \right) = \left[ \begin{array}{l l l} h _ {1 1} & h _ {1 2} & h _ {1 3} \\ h _ {2 1} & h _ {2 2} & h _ {2 3} \\ h _ {3 1} & h _ {3 2} & h _ {3 4} \end{array} \right] \left( \begin{array}{l} x _ {1} \\ x _ {2} \\ x _ {3} \end{array} \right).\tag{13}
+\left( \begin{array}{l} x _ {1} ^ {\prime} \\ x _ {2} ^ {\prime} \\ x _ {3} ^ {\prime} \end{array} \right) = \left[ \begin{array}{l l l} h _ {1 1} & h _ {1 2} & h _ {1 3} \\ h _ {2 1} & h _ {2 2} & h _ {2 3} \\ h _ {3 1} & h _ {3 2} & h _ {3 3} \end{array} \right] \left( \begin{array}{l} x _ {1} \\ x _ {2} \\ x _ {3} \end{array} \right).\tag{13}
 $$
 
 反之，给定：到 $S$ 上的欧氏变换 $Z' = HZ(H$ 为正交矩阵， $\det H = 1)$ ，则可导出 $\overline{\mathbb{C}}$ 到 $\overline{\mathbb{C}}$ 上的分式线性变换(12).
@@ -11404,7 +11404,7 @@ $$
 证明 由球极射影关系式, 得
 
 $$
-\begin{array}{r l} x _ {1} ^ {\prime} & = \frac {z ^ {\prime} + \bar {z} ^ {\prime}}{| z ^ {\prime} | ^ {2} + 1} \\ & = \frac {(a z - \bar {c}) (\bar {c} \bar {z} + a) + (\bar {a} \bar {z} - c) (c z + \bar {a})}{(c z + \bar {a}) (\bar {c} \bar {z} + a) + (a z - \bar {c}) (\bar {a} \bar {z} - c)} \\ & = \frac {(a \bar {c} + \bar {a} c) | z | ^ {2} + (a ^ {2} - c ^ {2}) z + (\bar {a} ^ {2} - \bar {c} ^ {2}) \bar {z} - (a \bar {c} + \bar {a} c)}{| c | ^ {2} | z | ^ {2} + | a | ^ {2} + | a | ^ {2} | z | ^ {2} + | c | ^ {2}} \\ & = \operatorname{Re} (a ^ {2} - c ^ {2}) x _ {1} - \operatorname{Im} (a ^ {2} - c ^ {2}) x _ {2} + 2 \operatorname{Re} a \bar {c} x _ {3}, \\ x _ {1} ^ {\prime} & = \operatorname{Im} (a ^ {2} + c ^ {2}) x _ {1} + \operatorname{Re} (a ^ {2} + c ^ {2}) x _ {2} + 2 \operatorname{Im} a \bar {c} x _ {3}, \\ x _ {3} ^ {\prime} & = - 2 \operatorname{Re} a c x _ {1} + 2 \operatorname{Im} a c x _ {2} + (| a | ^ {2} - | c | ^ {2}) x _ {3}. \end{array}
+\begin{array}{r l} x _ {1} ^ {\prime} & = \frac {z ^ {\prime} + \bar {z} ^ {\prime}}{| z ^ {\prime} | ^ {2} + 1} \\ & = \frac {(a z - \bar {c}) (\bar {c} \bar {z} + a) + (\bar {a} \bar {z} - c) (c z + \bar {a})}{(c z + \bar {a}) (\bar {c} \bar {z} + a) + (a z - \bar {c}) (\bar {a} \bar {z} - c)} \\ & = \frac {(a \bar {c} + \bar {a} c) | z | ^ {2} + (a ^ {2} - c ^ {2}) z + (\bar {a} ^ {2} - \bar {c} ^ {2}) \bar {z} - (a \bar {c} + \bar {a} c)}{| c | ^ {2} | z | ^ {2} + | a | ^ {2} + | a | ^ {2} | z | ^ {2} + | c | ^ {2}} \\ & = \operatorname{Re} (a ^ {2} - c ^ {2}) x _ {1} - \operatorname{Im} (a ^ {2} - c ^ {2}) x _ {2} + 2 \operatorname{Re} a \bar {c} x _ {3}, \\ x _ {2} ^ {\prime} & = \operatorname{Im} (a ^ {2} + c ^ {2}) x _ {1} + \operatorname{Re} (a ^ {2} + c ^ {2}) x _ {2} + 2 \operatorname{Im} a \bar {c} x _ {3}, \\ x _ {3} ^ {\prime} & = - 2 \operatorname{Re} a c x _ {1} + 2 \operatorname{Im} a c x _ {2} + (| a | ^ {2} - | c | ^ {2}) x _ {3}. \end{array}
 $$
 
 令
@@ -12287,7 +12287,7 @@ Poisson 积分 202
 
 Riemann 定理 258
 
-Kiemann Zeta 函数 118
+Riemann Zeta 函数 118
 
 Riemann 猜测 118
 
@@ -12316,7 +12316,7 @@ Weierstrass M-判别法 111
 ## 四画
 
 开集 17
-区域 26分式线性变换 49
+区域 26；分式线性变换 49
 
 分支点 61
 
@@ -12442,7 +12442,7 @@ Weierstrass M-判别法 111
 ## 十二画
 
 幅角 3
-道路连通集 26最大模原理 101
+道路连通集 26；最大模原理 101
 幅角原理 155
 幂函数 63
 椭圆积分 276
@@ -12462,7 +12462,7 @@ Weierstrass M-判别法 111
 
 解析元素 222
 解析元素链 223
-解析干拓 223
+解析开拓 223
 简单边界点 262
 群 SL(2,C) 285
 
