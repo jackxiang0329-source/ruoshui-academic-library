@@ -391,7 +391,7 @@ $$
 推论
 
 $$
-\left| \left| x _ {1} \right| - \left| z _ {2} \right| \right| \leqslant \left| z _ {1} - z _ {2} \right|,\tag{2}
+\left| \left| z _ {1} \right| - \left| z _ {2} \right| \right| \leqslant \left| z _ {1} - z _ {2} \right|,\tag{2}
 $$
 
 $$
@@ -433,7 +433,7 @@ $$
 对指标 k 求和, 得
 
 $$
-0 \leqslant \sum_ {k = 1} ^ {n} | a _ {k} | ^ {2} - 2 \operatorname{Re} \left(\bar {z} \sum_ {k = 1} ^ {n} a _ {k} b _ {k}\right) + | t | ^ {2} \sum_ {k = 1} ^ {n} | b _ {k} | ^ {2}.\tag{5}
+0 \leqslant \sum_ {k = 1} ^ {n} | a _ {k} | ^ {2} - 2 \operatorname{Re} \left(\bar {t} \sum_ {k = 1} ^ {n} a _ {k} b _ {k}\right) + | t | ^ {2} \sum_ {k = 1} ^ {n} | b _ {k} | ^ {2}.\tag{5}
 $$
 
 取
@@ -486,7 +486,7 @@ $$
 直线 $L$ 方程(6)可改写成
 
 $$
-\bar {B} z + B \bar {x} + C = 0.\tag{7}
+\bar {B} z + B \bar {z} + C = 0.\tag{7}
 $$
 
 反之，给定方程(7)，其中 $B$ 为复数， $C$ 为实数，则(7)式等价于(6)式，所以(7)式表示一直线方程。
@@ -544,7 +544,7 @@ $$
 
 在复分析中，我们把直线也称为过无穷点的圆周。综合上面讨论可得
 
-定理3 给定方程 $Az\bar{z} + \bar{B}z + B\bar{s} + C = 0$ ，其中 $A, C$ 为实数， $B$ 为复数，且 $|B|^2 - AC > 0$ ，则方程是一圆周方程。反之，每一圆周方程总可表示成系数满足(9)的方程(8)。
+定理3 给定方程 $Az\bar{z} + \bar{B}z + B\bar{z} + C = 0$ ，其中 $A, C$ 为实数且 $A\ne0$， $B$ 为复数，且 $|B|^2 - AC > 0$ ，则方程是一圆周方程。反之，每一圆周方程总可表示成系数满足(9)的方程(8)。
 
 ## § 6 关于圆周的对称点
 
@@ -562,7 +562,7 @@ $$
 
 
 $$
-\operatorname{Re} \mathrm{i} B (\overline {{z _ {1} - z _ {1}}}) = 0. \tag {10}
+\operatorname{Re} \mathrm{i} B (\overline {{z _ {1} - z _ {2}}}) = 0. \tag {10}
 $$
 
 $L$ 是连接 $z_{1}, z_{2}$ 线段的平分线，即点 $\frac{z_{1} + z_{2}}{2}$ 满足 $L$ 的方程：
@@ -645,7 +645,7 @@ $$
 若 $x_{1}, x_{2}$ 关于 $\kappa$ 对称，则由(14)可得
 
 $$
-z _ {2} + \frac {B}{A} = \frac {\frac {| B | ^ {2} - A C}{A ^ {3}}}{\bar {z} _ {1} + \frac {\overline {{B}}}{A}},\tag{15}
+z _ {2} + \frac {B}{A} = \frac {\frac {| B | ^ {2} - A C}{A ^ {2}}}{\bar {z} _ {1} + \frac {\overline {{B}}}{A}},\tag{15}
 $$
 
 化简得
@@ -670,7 +670,7 @@ $$
 x _ {1} ^ {2} + x _ {2} ^ {2} + x _ {3} ^ {2} = 1.
 $$
 
-点 $(0,0,1)$ 称为北极，记作 $N$ 。平面 $Ox_{1}x_{2}$ 与复平面 $\mathbf{C}$ 重合，所以复数 $x = x + iy$ 也可看成三维实空间的点 $z = (x, y, 0)$ （图1-8）。
+点 $(0,0,1)$ 称为北极，记作 $N$ 。平面 $Ox_{1}x_{2}$ 与复平面 $\mathbf{C}$ 重合，所以复数 $z = x + iy$ 也可看成三维实空间的点 $z = (x, y, 0)$ （图1-8）。
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/aaeb229f-f3fd-4737-8243-ed5a53975413/fea3841192cd9bd79adcd6654f2174e96992b9606a5fe1e331cdca63d98d6f68.jpg)
 
@@ -684,7 +684,7 @@ $$
 设 $z = x + iy$ ，对应的 $Z = (x_{1}, x_{2}, x_{3})$ ，我们来求坐标之间的对应公式。过 $z, N$ 的直线上的点为
 
 $$
-i N + (1 - i) z, \quad - \infty <   i <   + \infty .
+t N + (1 - t) z, \quad - \infty < t < + \infty .
 $$
 
 写成分量形式为：
@@ -815,9 +815,9 @@ $$
 \mathrm{i} ^ {n}, \frac {1 - \mathrm{i}}{1 + \mathrm{i}}, (1 + \mathrm{i} \sqrt {3}) ^ {3}, (1 + \mathrm{i}) ^ {n} + (1 - \mathrm{i}) ^ {n}, n \in \mathbb {N}.
 $$
 
-3. 设 $x = \cos \theta + i \sin \theta \neq 1$ ，求 $\frac{1 + z}{1 - z}$ .
+3. 设 $z = \cos \theta + i \sin \theta \neq 1$ ，求 $\frac{1 + z}{1 - z}$ .
 
-4. 证明：(1) $|z_1 - z_2|^2 = |z_1|^2 - 2\mathrm{Re}x_1\bar{z}_2 + |z_2|^2;$ 
+4. 证明：(1) $|z_1 - z_2|^2 = |z_1|^2 - 2\mathrm{Re}z_1\bar{z}_2 + |z_2|^2;$ 
 
 (2) $|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)$ ，并说明其几何意义。
 
@@ -829,9 +829,9 @@ $$
 
 (2) 当 $|z_1| < 1, |z_2| < 1$ 时， $\left|\frac{z_1 - z_2}{1 - \bar{z}_1 z_2}\right| < 1$ ;
 
-(3) 当 $|z_1| = 1$ 或 $|z_2| = 1$ 之一成立时， $\left|\frac{z_1 - z_2}{1 - \bar{z}_1 z_2}\right| = 1.$ 
+(3) 当 $|z_1| = 1$ 或 $|z_2| = 1$ 之一成立且 $1-\bar z_1 z_2\ne0$ 时， $\left|\frac{z_1 - z_2}{1 - \bar{z}_1 z_2}\right| = 1.$ 
 
-6. 证明：当 $|z_1| < 1$ ， $|z_2| < 1$ 时， $\frac{|z_1| - |z_2|}{1 - z_1z_2} \leqslant \left|\frac{z_1 - z_2}{1 - z_1z_2}\right| \leqslant \frac{|z_1| + |z_2|}{1 + |z_1z_2|}$ .
+6. 证明：当 $|z_1|<1, |z_2|<1$ 时，$\frac{\bigl||z_1|-|z_2|\bigr|}{1-|z_1z_2|}\leqslant\left|\frac{z_1-z_2}{1-\bar z_1z_2}\right|\leqslant\frac{|z_1|+|z_2|}{1+|z_1z_2|}$。
 
 7. 求下列关系式确定的 $z$ 的集合 $E$ , 并作图 $(z_1 \neq z_2)$ . (1) $\left|\frac{z - z_1}{z - z_2}\right| < 1$ , (2) $\operatorname{Re} \frac{z - z_1}{z - z_2} = 0$ , (3) $0 < \operatorname{Re}(\mathrm{i}z) < 1$ , (4) $\operatorname{Im} \frac{z - z_1}{z - z_2} = 0$ ,
 
@@ -853,9 +853,9 @@ $$
 
 12 求出关于圆周 $|z| = 1$ 和 $|z - 1| = \frac{5}{2}$ 的公共对称点。
 
-13. 证明: $z, \frac{1}{\bar{z}}$ 的球面 $S$ 上像是关于 $Ox_{1}x_{2}$ 平面的对称点。
+13. 证明: $z, \frac{1}{\bar{z}}$（约定 $0$ 与 $\infty$ 互换） 的球面 $S$ 上像是关于 $Ox_{1}x_{2}$ 平面的对称点。
 
-14. 证明： $z, z'$ 对应于球面 S 上一直径的两端点的充要条件为： $z\bar{z}' = -1$ 。
+14. 证明： 有限复数 $z, z'$ 对应于球面 S 上一直径的两端点的充要条件为： $z\bar{z}' = -1$ 。
 
 15. 证明： $|z - z_{0}| = R$ 是 $S$ 上大圆周的球极射影，当且仅当 $R^{2} = 1 + |z_{0}|^{2}$ .
 
