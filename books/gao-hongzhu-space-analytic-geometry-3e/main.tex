@@ -1,6 +1,7 @@
 % !TeX program = xelatex
 \documentclass[lang=cn,scheme=chinese,device=normal]{elegantbook}
-\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsmath,amssymb,mathtools,pgfplots}
+\pgfplotsset{compat=1.18}
 \newcommand{\vct}[1]{\boldsymbol{#1}}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \title{空间解析几何（第三版）学习整理}
@@ -1172,7 +1173,33 @@ $x+y+z=a,x^2+y^2=r^2$，$a,r>0$。第一卦限内可取 $(r\cos t,r\sin t,a-r(\c
 \paragraph{1．三个曲面的作图准备}
 $x^2+y^2/4+z^2/4=1$ 为椭球面，沿 $x$ 轴半轴长1，另外两轴半轴长2；固定 $x=h$ 时，$|h|<1$ 的截圆半径为 $2\sqrt{1-h^2}$，$|h|=1$ 为一个点，$|h|>1$ 为空集。
 $x^2+y^2/4-z^2/4=1$ 为单叶双曲面，水平截椭圆的半轴为 $\sqrt{1+h^2/4},2\sqrt{1+h^2/4}$。
-$x^2-y^2/4=z$ 为马鞍面，水平零截面为 $y=\pm2x$，两个竖直坐标面的截抛物线开口相反。三幅图仍待绘制，未计完整题。
+$x^2-y^2/4=z$ 为马鞍面，水平零截面为 $y=\pm2x$，两个竖直坐标面的截抛物线开口相反。按方程的精确参数式自绘如下。无界曲面仅截取有限参数区间展示；三幅图为独立重绘而非原书原图，已通过独立 XeLaTeX 编译及视觉检查，原件比对与整书排版仍待验收。
+\begin{center}
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,view={125}{25},axis lines=box,ticks=none,label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},colormap/viridis,axis equal image]
+\addplot3[surf,shader=faceted,opacity=.78,domain=0:180,y domain=0:360,samples=15,samples y=25] ({cos(x)},{2*sin(x)*cos(y)},{2*sin(x)*sin(y)});
+\end{axis}
+\end{tikzpicture}
+\par\small (a) 椭球面
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,view={125}{25},axis lines=box,ticks=none,label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},colormap/viridis,axis equal image]
+\addplot3[surf,shader=faceted,opacity=.78,domain=-1.1:1.1,y domain=0:360,samples=15,samples y=25] ({(exp(x)+exp(-x))/2*cos(y)},{(exp(x)+exp(-x))*sin(y)},{exp(x)-exp(-x)});
+\end{axis}
+\end{tikzpicture}
+\par\small (b) 单叶双曲面
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,view={125}{25},axis lines=box,ticks=none,label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},colormap/viridis,axis equal image]
+\addplot3[surf,shader=faceted,opacity=.78,domain=-1.4:1.4,y domain=-2.8:2.8,samples=19,samples y=19] {x^2-y^2/4};
+\end{axis}
+\end{tikzpicture}
+\par\small (c) 双曲抛物面
+\end{minipage}
+\end{center}
 \paragraph{2．交线的参数数据}
 (1) 两柱面 $x^2+y^2=9,y^2+z^2=9$ 在第一卦限内的交线为 $(\sqrt{9-t^2},t,\sqrt{9-t^2})$，$0<t<3$ 对应开第一卦限，闭包取 $0\le t\le3$。
 (2) $x^2+4y=0,x^2+z^2=4z$ 给 $x=2\cos t,z=2+2\sin t,y=-\cos^2t$，$0\le t<2\pi$。
