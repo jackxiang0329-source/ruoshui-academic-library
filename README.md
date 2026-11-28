@@ -13,7 +13,7 @@
 | [任明明、张世金《解析几何全程导学及习题全解（第四版）》](books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex) | 1 | MD 正文 20,821 行覆盖；256 道习题、33 道例题 |
 | [徐阳、杨兴云《空间解析几何及其应用》](books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex) | 2 | MD 范围覆盖；原图及终审待完成 |
 | [李养成《空间解析几何（新版）》](books/li-yangcheng-space-analytic-geometry-2007/main.tex) | 1 | 2007 年版；MD 范围覆盖，92 处图待嵌入 |
-| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；第三章至3·180；全书阶段性审读414/1077；3·163题干待原件核对 |
+| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；第三章184/184；第四章至4·30；全书阶段性审读449/1077；原件及终审待核 |
 | [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个顶层题号；MD 区段剩余 0 行 |
 
 ## 编译
@@ -146,3 +146,5 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 
 2026-11-28 第四十一轮：邵森等教材第三章3·156—3·180区段已完成阶段性审读（现存24题；3·163题干缺失），34项精确检查通过；全书累计414/1077道阶段性审读。3·170、3·172、3·174等答案已纠错，详情见进度台账。
+
+2026-11-28 第四十二轮：新增35道阶段性审读，纠正上一轮3·163误标缺题及3·181—3·184附录漏项，第三章编号完整；第四章4·1—4·30已复核。99项精确断言最终通过，邵森等教材累计449/1077，余628题，下一断点4·31。原件、图形及正式编译未验收。详见[质检台账](docs/progress.md)。
