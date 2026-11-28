@@ -287,7 +287,7 @@ Julia 方向和 Borel 方向的存在性。此外，还介绍了涉及导数的 
 
 定理 1 若解析函数序列 $f_{n}(z)$ ( $n=1,2,3,\cdots$ ) 在区域 D 内闭一致有界，并且在 D 内稠密点集 A 上是收敛的，则 $f_{n}(z)$ 在 D 内闭一致收敛。
 
-证明 设 $E$ 是 $D$ 内的任意有界闭集， $\rho$ 是 $E$ 到 $D$ 的边界的距离， $\rho$ 是一个正数。设 $E_1 = \{z: d(z, E) \leqslant \rho / 2\}$ 。显然 $E_1$ 也是一个有界闭集， $E \subset E_1 \subset D$ 。由假定， $f_n(z)$ 在 $E_1$ 上是一致有界的，即存在 $M$ ，使得 $|f_n(z)| \leqslant M$ 对于一切 $n$ 和 $E_1$ 上的任意点 $z$ 成立。对于任意 $z_1, z_2 \in E_1$ ，满足条件 $|z_1 - z_2| < \rho / 4$ ，我们来估计
+证明 设 $E\Subset D$ 为任意非空紧集，取 $\rho>0$ 使 $E_1=\{z:d(z,E)\leqslant 3\rho/4\}\Subset D$，并设 $E_0=\{z:d(z,E)\leqslant\rho/4\}$。存在 $M>0$ 使所有 $n$ 及 $z\in E_1$ 均满足 $|f_n(z)|\leqslant M$。对任意 $z_1,z_2\in E_0$ 且 $|z_1-z_2|<\rho/4$，估计
 
 $$
 \left| f _ {n} \left(z _ {1}\right) - f _ {n} \left(z _ {2}\right) \right|.
@@ -302,10 +302,10 @@ $$
 因为在 $\gamma$ 上， $|\zeta - z_2| \geqslant |\zeta - z_1| - |z_1 - z_2| \geqslant \frac{\rho}{2} - \frac{\rho}{4} = \frac{\rho}{4}$ ，所以
 
 $$
-\begin{array}{r l} \left| f _ {n} (z _ {1}) - f _ {n} (z _ {2}) \right| & \leqslant \frac {1}{2 \pi} \cdot M \left| z _ {1} - z _ {2} \right| \cdot \\ & \quad \rho \quad 1 \quad \rho \\ & = \frac {4 M}{\rho} \left| z _ {1} - z _ {2} \right|. \end{array}
+\left|f_n(z_1)-f_n(z_2)\right|\leqslant\frac1{2\pi}M|z_1-z_2|\frac{\pi\rho}{(\rho/2)(\rho/4)}=\frac{4M}{\rho}|z_1-z_2|.
 $$
 
-于是，对于任意给定 $\varepsilon > 0$ ，若取 $\delta = \min \left( \frac{\rho}{4}, \frac{\rho\varepsilon}{4M} \right)$ ，那么当 $z_{1}$ ， $z_{2} \in E$ ，且 $|z_{1} - z_{2}| < \delta$ 时，有
+于是，对任意 $\varepsilon>0$，若取 $\delta=\min\{\rho/4,\rho\varepsilon/(4M)\}$，那么当 $z_1,z_2\in E_0$ 且 $|z_1-z_2|<\delta$ 时，有
 
 $$
 \left| f _ {n} \left(z _ {1}\right) - f _ {n} \left(z _ {2}\right) \right| <   \varepsilon , \quad n = 1, 2, 3, \dots .\tag{1.1}
@@ -6384,7 +6384,7 @@ $$
 
 由二常数定理立即得著名的 Hadamard 三圆定理。
 
-定理22 设 $f(z)$ 在圆环 $D: r_1 < |z| < r_2$ 内解析，在 $\bar{D}$ 上连续，若令
+定理22 设 $f(z)$ 在圆环 $D:r_1<|z|<r_2$ 内解析，在 $\bar D$ 上连续，且不恒为零，若令
 
 $$
 M (r) = \max _ {|z| = r} | f (z) | \quad (r _ {1} <   r <   r _ {2}),
