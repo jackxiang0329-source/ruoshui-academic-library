@@ -525,13 +525,13 @@ $$
 则方程(8)表示直线或圆周方程。事实上 $A = 0$ 时，(8)式即为直线方程(7)式。若 $A \neq 0$ ，(8)式除以 $A$ 得
 
 $$
-z \bar {x} + \frac {\bar {B}}{A} x + \frac {B}{A} \bar {z} + \frac {C}{A} = 0,
+z \bar {z} + \frac {\bar {B}}{A} z + \frac {B}{A} \bar {z} + \frac {C}{A} = 0,
 $$
 
 类似于解二次方程，把上式改写成
 
 $$
-\left(z + \frac {B}{A}\right) \left(\bar {z} + \frac {\tilde {B}}{A}\right) = \frac {| B | ^ {2} - A C}{A ^ {2}},
+\left(z + \frac {B}{A}\right) \left(\bar {z} + \frac {\bar {B}}{A}\right) = \frac {| B | ^ {2} - A C}{A ^ {2}},
 $$
 
 得到
