@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-三十一本教材与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+三十四本教材与论文集与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -36,5 +36,8 @@
 | 复变函数论例题与习题（暂名，作者待核） | [`30-complex-theory-examples/`](30-complex-theory-examples/) |
 | 刘培杰数学工作室《超越普里瓦洛夫·基础知识卷》 | [`31-beyond-privalov-basics/`](31-beyond-privalov-basics/) |
 | 普里瓦洛夫《复变函数引论》 | [`32-privalov-introduction/`](32-privalov-introduction/) |
+| Daniel Alpay, *A Complex Analysis Problem Book* (2nd ed.) | [`33-alpay-problem-book/`](33-alpay-problem-book/) |
+| Reinhold Remmert, *Classical Topics in Complex Function Theory* | [`34-remmert-classical-topics/`](34-remmert-classical-topics/) |
+| Joseph Hersch、Alfred Huber 编，*Complex Analysis: Articles dedicated to Albert Pfluger on the occasion of his 80th birthday* | [`35-pfluger-festschrift/`](35-pfluger-festschrift/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
