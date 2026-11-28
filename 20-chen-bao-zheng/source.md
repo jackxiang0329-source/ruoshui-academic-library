@@ -7226,7 +7226,7 @@ $$
 
 (1) $f(t) = \mathrm{e}^{-\beta |t|} (\beta > 0)$ 证明： $\int_{0}^{+\infty} \frac{\cos \omega t}{\beta^2 + \omega^2} \, \mathrm{d}\omega = \frac{\pi}{2\beta} \mathrm{e}^{-\beta |t|}$ 
 
-(2) $f(t)=\mathrm{e}^{-\beta|t}\cos t$ ，证明： $\int_{0}^{\infty}\frac{\omega^{2}+2}{\omega^{4}+4}\cos\omega t\mathrm{d}\omega=\frac{\pi}{2}\mathrm{e}^{-|t}\cos t$ 
+(2) $f(t)=\mathrm{e}^{-|t|}\cos t$，证明：$\int_0^\infty\frac{\omega^2+2}{\omega^4+4}\cos(\omega t)\,\mathrm d\omega=\frac{\pi}{2}\mathrm e^{-|t|}\cos t$。
 
 (3) $f(t) = \left\{ \begin{array}{ll}\sin t, & |t|\leqslant \pi \\ 0, & |t| > \pi \end{array} \right.$ ，证明：
 
