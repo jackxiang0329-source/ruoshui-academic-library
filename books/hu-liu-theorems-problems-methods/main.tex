@@ -986,37 +986,47 @@ A^{-1}=(\det A)^{-1}A^*\quad(\det A\ne0).
 
 \subsection{一般运算（A）}
 \qa{181}{设 $A=\begin{pmatrix}1&-1&1\\1&1&0\\2&1&1\end{pmatrix}$，求 $(A+2I)^{-1}(A^2-4I)$。}
-$\det(A+2I)=25$，分解平方差，结果为 $A-2I=\begin{pmatrix}-1&-1&1\\1&-1&0\\2&1&-1\end{pmatrix}$。
+$\det(A+2I)=25\ne0$，故左逆存在。由于 $A$ 与 $I$ 可换，$A^2-4I=(A+2I)(A-2I)$，左乘 $(A+2I)^{-1}$ 即消去第一因子，结果为 $A-2I=\begin{pmatrix}-1&-1&1\\1&-1&0\\2&1&-1\end{pmatrix}$。
 \qa{182}{设 $A=\begin{pmatrix}2&-1&1\\0&3&2\\1&2&0\end{pmatrix}$，求 $A^{-1}(A-I)A$。}
 $\det A=-13$，且 $A-I$ 与 $A$ 可换，故结果为 $\begin{pmatrix}1&-1&1\\0&2&2\\1&2&-1\end{pmatrix}$。
 \qa{183}{求 $A=\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 的 $k$ 次幂（$k\ge1$）。}
-记 $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，则 $S^2=I$，$P_\pm=(I\pm S)/2$ 为互补幂等矩阵，故
-$A^k=(a+b)^kP_++(a-b)^kP_-$。
+记 $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，则 $S^2=I$，$P_\pm=(I\pm S)/2$ 为互补幂等矩阵，故 $P_+P_-=P_-P_+=0$ 且 $P_++P_-=I$，而 $A=(a+b)P_++(a-b)P_-$。展开乘积时混合项均为零，得到
+\[
+A^k=\frac12\begin{pmatrix}
+(a+b)^k+(a-b)^k&(a+b)^k-(a-b)^k\\
+(a+b)^k-(a-b)^k&(a+b)^k+(a-b)^k
+\end{pmatrix}.
+\]
+此式即 $(a+b)^kP_++(a-b)^kP_-$，也覆盖 $a=\pm b$；$k=0$ 单独取 $I$。
 \qa{184}{求 $A=2I_3+E_{13}$ 的 $k$ 次幂。}
 $E_{13}^2=0$，故 $A^k=2^kI_3+k2^{k-1}E_{13}$。
 \qa{185}{设行向量 $\alpha=(1,3,9),\beta=(1,1/3,1/9)$，$A=\alpha^{\mathrm T}\beta$，求 $A^k$。}
-$\beta\alpha^{\mathrm T}=3$，故
+$\beta\alpha^{\mathrm T}=1+1+1=3$，因此 $A^2=\alpha^{\mathrm T}(\beta\alpha^{\mathrm T})\beta=3A$，归纳得到 $A^k=3^{k-1}A$（$k\ge1$）。代入外积各元素，故
 $A^k=3^{k-3}\begin{pmatrix}9&3&1\\27&9&3\\81&27&9\end{pmatrix}$。
 \qa{186}{求 $A=(a_ib_j)_{n\times n}$ 的 $k$ 次幂。}
 写 $A=uv^{\mathrm T}$，则 $A^k=(v^{\mathrm T}u)^{k-1}A$，$k=1$ 单独理解为 $A$，包括 $v^{\mathrm T}u=0$ 的情形。
 \qa{187}{实上三角矩阵 $A=\begin{pmatrix}a&b\\0&c\end{pmatrix}$ 满足 $A^{100}=I$，求 $A$。}
-$a,c=\pm1$；若 $a=c$，上方元素为 $100a^{99}b$，故 $b=0$。若 $a=-c$，则 $A^2=I$，$b$ 任意。因此为 $\pm I$ 或 $\begin{pmatrix}\pm1&b\\0&\mp1\end{pmatrix}$。
+$a,c=\pm1$；一般地，归纳相乘可得 $(A^k)_{12}=b\sum_{j=0}^{k-1}a^{k-1-j}c^j$。若 $a=c$，上方元素为 $100a^{99}b$，故 $b=0$。若 $a=-c$，则 $A^2=I$，$b$ 任意。因此为 $\pm I$ 或 $\begin{pmatrix}\pm1&b\\0&\mp1\end{pmatrix}$。
 \qa{188}{求与 $J=E_{12}+E_{23}\in\K^{3\times3}$ 可换的所有矩阵。}
 逐元比较 $JB=BJ$，得到下三角非对角元为零、主对角元相同、上邻对角元相同；即 $B=aI+bJ+cJ^2$。
 \qa{189}{求与 $J=J(0,n)$（上邻对角元为1，其余为0）可换的所有矩阵。}
-比较得 $b_{i+1,j}=b_{i,j-1}$（边界补零），即上三角 Toeplitz 矩阵；全部解为 $\sum_{k=0}^{n-1}c_kJ^k$。
+由 $(JB)_{ij}=b_{i+1,j}$、$(BJ)_{ij}=b_{i,j-1}$（边界补零），得 $b_{i+1,1}=0$、$b_{n,j-1}=0$，以及内部递推 $b_{i+1,j}=b_{i,j-1}$。第一列除首元外全零，递推使所有严格下三角元为零，同一条上对角线上的元素相等。令 $c_k=b_{1,k+1}$，则全部解为 $\sum_{k=0}^{n-1}c_kJ^k$。反向每个这样的多项式都与 $J$ 可换，且各 $J^k$ 由不同上对角线区分，表示唯一。
 \qa{190}{对角矩阵 $A=\operatorname{diag}(a_1,\ldots,a_n)$ 的对角元互异，证明与之可换的 $B$ 必为对角矩阵。}
 $(AB-BA)_{ij}=(a_i-a_j)b_{ij}$，故 $i\ne j$ 时 $b_{ij}=0$。
 \qa{191}{证明纯量矩阵的三个等价判据：与所有矩阵可换；与所有可逆矩阵可换；与 $\operatorname{diag}(1,\ldots,n)$ 和 $J(0,n)$ 可换。}
-纯量矩阵满足三者。第一条件蕴含第二；第二蕴含第三，因为对角矩阵及 $I+J$ 可逆。第三由题189、190推出 $A$ 同时为对角和主对角元相同的矩阵。
+纯量矩阵满足三者。第一条件蕴含第二；第二蕴含第三，因为 $\operatorname{diag}(1,\ldots,n)$ 在数域上可逆，而 $I+J$ 的逆为 $\sum_{k=0}^{n-1}(-J)^k$。若 $A$ 与 $I+J$ 可换，两边减去 $A$ 即得 $AJ=JA$。第三由题189、190推出 $A$ 同时为对角和主对角元相同的矩阵。
 \qa{192}{设 $A=\operatorname{diag}(a_1I_{n_1},\ldots,a_kI_{n_k})$，$a_i$ 互异。求与 $A$ 可换的矩阵。}
 按相同块尺寸分解 $B$，有 $(a_i-a_j)B_{ij}=0$，故 $B=\operatorname{diag}(B_1,\ldots,B_k)$，各对角块任意。
 \qa{193}{实矩阵 $A$ 满足 $A^{\mathrm T}A=0$，证明 $A=0$。}
-第 $j$ 个对角元为 $\sum_i a_{ij}^2=0$，每个元素均为零。复数域对应结论须使用 $\overline A^{\mathrm T}A=0$。
+第 $j$ 个对角元为 $\sum_i a_{ij}^2=0$，每个元素均为零。复数域对应结论须使用 $\overline A^{\mathrm T}A=0$。若仅用普通转置，反例为 $A=(1,i)^{\mathrm T}\ne0$，但 $A^{\mathrm T}A=1+i^2=0$。共轭转置情形的各对角元为 $\sum_i|a_{ij}|^2$，因而仍可推出矩阵为零。
 \qa{194}{设集合 $M$ 中任意 $A,B$ 满足 $AB=(BA)^3\in M$，证明 $AB=BA$。}
-记 $U=BA\in M$，则 $U^2\in M$。对 $U^2,U$ 使用条件，得 $U^3=(U^3)^3=(AB)^3=BA$。
+先交换原条件中的 $A,B$，得到 $BA=(AB)^3\in M$。记 $U=BA$，原条件给出 $AB=U^3$；对 $U,U$ 使用封闭条件得 $U^2\in M$。再对 $U^2,U$ 使用条件，因同一矩阵的幂可换，得到
+\[
+U^3=(U^3)^3=U^9.
+\]
+而 $U=(AB)^3=(U^3)^3=U^9$，比较即得 $AB=U^3=U=BA$。整个论证不需要矩阵可逆，也不使用消去律。
 \qa{195}{若 $B=I+AB,\ C=A+CA$，证明 $B-C=I$。}
-$(I-A)B=I$，故 $B=(I-A)^{-1}$；$C(I-A)=A$，故 $C=AB=B-I$。
+$(I-A)B=I$，故 $B=(I-A)^{-1}$；$C(I-A)=A$，故 $C=AB=B-I$。这里由方阵右逆存在推出 $I-A$ 可逆，因此无需预设 $B,C$ 可逆；事实上对每个使 $I-A$ 可逆的 $A$，两方程都唯一确定 $B=(I-A)^{-1}$、$C=A(I-A)^{-1}$。
 \qa{196}{若 $A\in\K^{m\times n},B\in\K^{n\times m}$，证明 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$。}
 两侧均等于 $\sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ji}$。迹定义为对角元之和，满足线性性。
 \qa{197}{行向量 $\alpha=(a_i),\beta=(b_i)$，求 $\operatorname{tr}(\alpha^{\mathrm T}\beta)$。}
@@ -1026,32 +1036,55 @@ $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$。
 \qa{199}{证明 $n$ 阶矩阵不满足 $AB-BA=I$。}
 取迹左侧为零，右侧为 $n\ne0$（数域特征零，$n\ge1$）。
 \qa{200}{证明任意 $n$ 阶矩阵均可写成 $I+aE_{ij}$ 的有限乘积，允许 $i=j$。}
-行列初等变换将其化为 $\operatorname{diag}(I_r,0)=\prod_{i>r}(I-E_{ii})$。倍乘、倍加初等矩阵为所需形式；交换两行也可分解为三次倍加和一次乘 $-1$ 的变换。所有可逆初等因子的逆仍可如此表示，因此结论成立。
+行列初等变换将其化为 $\operatorname{diag}(I_r,0)=\prod_{i>r}(I-E_{ii})$。倍乘、倍加初等矩阵为所需形式；交换两行也可分解为三次倍加和一次乘 $-1$ 的变换：对于第 $i,j$ 行组成的局部二维坐标，
+\[
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\begin{pmatrix}1&0\\-1&1\end{pmatrix}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+嵌入原矩阵即为所需形式。所有可逆初等因子的逆仍可如此表示，因此结论成立。
 
 \subsection{逆矩阵（B）}
 \qa{201}{求 $A=\begin{pmatrix}3&-4&5\\2&-3&1\\3&-5&-1\end{pmatrix}$ 的逆。}
-消元或双侧乘积验证得 $A^{-1}=\begin{pmatrix}-8&29&-11\\-5&18&-7\\1&-3&1\end{pmatrix}$。
+先求 $A$ 的行列式，沿首行展开得 $\det A=3(8)+4(-5)+5(-1)=-1$。逐项计算代数余子式并转置，得
+\[
+\operatorname{adj} A=
+\begin{pmatrix}8&-29&11\\5&-18&7\\-1&3&-1\end{pmatrix}.
+\]
+由 $A^{-1}=(\det A)^{-1}\operatorname{adj} A$，
+\[
+A^{-1}=\begin{pmatrix}-8&29&-11\\-5&18&-7\\1&-3&1\end{pmatrix}.
+\]
+已用整数矩阵乘法验证 $AA^{-1}=A^{-1}A=I_3$。
 \qa{202}{求 $A=\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}$ 的逆。}
 逐元乘积得 $A^2=9I$，故 $A^{-1}=A/9$。
 \qa{203}{求上三角各元为1、下三角为0的矩阵的逆。}
 令 $J=J(0,n)$，$A=I+J+\cdots+J^{n-1}$，由 $J^n=0$ 得 $A^{-1}=I-J$。
 \qa{204}{求主对角为0、其余为1的 $n$ 阶矩阵的逆。}
-$A=J_n-I$，$J_n^2=nJ_n$。$n>1$ 时 $A^{-1}=-I+J_n/(n-1)$；$n=1$ 不可逆。
+$A=J_n-I$，$J_n^2=nJ_n$。$n>1$ 时令 $B=-I+tJ_n$，利用 $J_n^2=nJ_n$ 得 $AB=I+[(n-1)t-1]J_n$，取 $t=1/(n-1)$ 即得 $A^{-1}=-I+J_n/(n-1)$。$n=1$ 时原矩阵为 $[0]$，不可逆。
 \qa{205}{求上三角矩阵 $a_{ij}=a^{j-i}$（$j\ge i$）的逆。}
 $A=\sum_{k=0}^{n-1}a^kJ^k$，所以 $A^{-1}=I-aJ$。
 \qa{206}{求上三角矩阵 $a_{ij}=j-i+1$（$j\ge i$）的逆。}
 $A=(I-J)^{-2}$，由有限几何和平方并截断 $J^n=0$ 得 $A^{-1}=I-2J+J^2$。
 \qa{207}{求 $A=aI+J_n$ 的逆。}
-$n\ge2$ 时可逆当且仅当 $a(a+n)\ne0$；乘积验证得
+全1向量 $e$ 满足 $(aI+J_n)e=(a+n)e$；在子空间 $\{v:e^{\mathrm T}v=0\}$ 上，矩阵作用为 $aI$。数域特征零，$e^{\mathrm T}e=n\ne0$，故这两个空间直和为全空间。$n\ge2$ 时两者均非零，因此可逆当且仅当 $a(a+n)\ne0$；乘积验证得
 $A^{-1}=a^{-1}I-J_n/[a(a+n)]$。$n=1$ 时只需 $a+1\ne0$，逆为 $[1/(a+1)]$。
 \qa{208}{设 $A,B$ 可逆，求 $\begin{pmatrix}A&C\\0&B\end{pmatrix}^{-1}$。}
 直接相乘，答案为 $\begin{pmatrix}A^{-1}&-A^{-1}CB^{-1}\\0&B^{-1}\end{pmatrix}$。
 \qa{209}{设 $A,B$ 可逆，求 $\begin{pmatrix}A&0\\C&B\end{pmatrix}^{-1}$。}
 答案为 $\begin{pmatrix}A^{-1}&0\\-B^{-1}CA^{-1}&B^{-1}\end{pmatrix}$，相乘为单位矩阵。
 \qa{210}{设 $A,B$ 为可逆方阵，求 $\begin{pmatrix}0&A\\B&C\end{pmatrix}^{-1}$。}
-按相容尺寸交换块列，再用208、209，得 $\begin{pmatrix}-B^{-1}CA^{-1}&B^{-1}\\A^{-1}&0\end{pmatrix}$。
+设 $A$ 为 $p$ 阶、$B$ 为 $q$ 阶，左上零块为 $p\times q$，$C$ 为 $q\times p$；无需 $p=q$。解分块线性方程 $Av=f,\ Bu+Cv=g$，得到 $v=A^{-1}f,\ u=B^{-1}g-B^{-1}CA^{-1}f$，故 $\begin{pmatrix}-B^{-1}CA^{-1}&B^{-1}\\A^{-1}&0\end{pmatrix}$。
 \qa{211}{设 $A$ 与 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 可逆，求 $M^{-1}$。}
-令 $S=D-CA^{-1}B$。分块消元说明 $S$ 可逆，且
+令 $S=D-CA^{-1}B$。由分解
+\[
+M=\begin{pmatrix}I&0\\CA^{-1}&I\end{pmatrix}
+\begin{pmatrix}A&0\\0&S\end{pmatrix}
+\begin{pmatrix}I&A^{-1}B\\0&I\end{pmatrix}
+\]
+知两端因子均可逆，故在 $A$ 可逆的前提下，$M$ 可逆当且仅当 $S$ 可逆。将三个因子逆序取逆并相乘，得
 \[
 M^{-1}=\begin{pmatrix}
  A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\
@@ -1071,10 +1104,23 @@ M^{-1}=\tfrac12\begin{pmatrix}U+V&U-V\\U-V&U+V\end{pmatrix}.
 -s^{-1}\alpha^{\mathrm T}A^{-1}&s^{-1}\end{pmatrix}.
 \]
 \qa{214}{设 $A$ 可逆且 $s=1+\alpha^{\mathrm T}A^{-1}\beta\ne0$，求 $(A+\beta\alpha^{\mathrm T})^{-1}$。}
-Sherman--Morrison 公式（直接乘积可验）给出
-$A^{-1}-s^{-1}A^{-1}\beta\alpha^{\mathrm T}A^{-1}$。
+设 $u=A^{-1}\beta$、$v^{\mathrm T}=\alpha^{\mathrm T}$，则 $A+\beta\alpha^{\mathrm T}=A(I+uv^{\mathrm T})$。记 $K=uv^{\mathrm T}$，有 $K^2=(s-1)K$，故
+\[
+(I+K)(I-K/s)=I+K-K/s-(s-1)K/s=I.
+\]
+逆序乘积也等于 $I$，所以所求为
+\[
+A^{-1}-s^{-1}A^{-1}\beta\alpha^{\mathrm T}A^{-1}.
+\]
+若 $s=0$，必有 $u\ne0$，而 $(I+uv^{\mathrm T})u=su=0$，故原矩阵奇异。于是 $s\ne0$ 亦为必要条件。
 \qa{215}{将 $\begin{pmatrix}A&I\\-I&0\end{pmatrix}$（$A$ 可逆）仅通过前 $n$ 行的初等行变换及前 $n$ 行倍加到后 $n$ 行的操作化为 $\begin{pmatrix}*&*\\0&X\end{pmatrix}$，证明 $X=A^{-1}$。}
-总行变换矩阵为 $\begin{pmatrix}P&0\\Q&I\end{pmatrix}$，左下块为 $QA-I=0$，右下块为 $Q$，故 $X=Q=A^{-1}$。
+允许的每一步行变换都由形如 $\begin{psmallmatrix}P&0\\Q&I\end{psmallmatrix}$ 的矩阵左乘，其中 $P$ 可逆。此类矩阵的乘积仍具同样结构，故总变换矩阵亦如此。直接计算
+\[
+\begin{pmatrix}P&0\\Q&I\end{pmatrix}
+\begin{pmatrix}A&I\\-I&0\end{pmatrix}
+=\begin{pmatrix}PA&P\\QA-I&Q\end{pmatrix}.
+\]
+左下块为零迫使 $QA=I$，右下块为 $Q$，故 $X=Q=A^{-1}$。结果独立于具体消元路径。
 \qa{216}{若 $A^2+A-4I=0$，求 $(A-I)^{-1}$。}
 $(A-I)(A+2I)=2I$，故 $(A-I)^{-1}=A/2+I$。
 \qa{217}{若 $2A^2+3A-3I=0$，求 $(A+2I)^{-1}$。}
@@ -1086,11 +1132,19 @@ $(I-A)^3=I$，故逆为 $(I-A)^2$。
 \qa{220}{若 $A^2+A+2I=0$，求 $A^{-1}$。}
 $A[-(A+I)/2]=I$，故逆为 $-(A+I)/2$。
 \qa{221}{若 $A^k=0$，求 $(I+A)^{-1}$。}
-有限几何和给出 $\sum_{j=0}^{k-1}(-A)^j$。
+由 $k\ge1$ 及有限几何和恒等式，
+\[
+(I+A)\sum_{j=0}^{k-1}(-A)^j=I-(-A)^k=I.
+\]
+因该和是 $A$ 的多项式，与 $I+A$ 可换，所以也是右侧相乘为 $I$ 的逆矩阵。$k=1$ 时 $A=0$，公式退化为 $I$。
 \qa{222}{若 $(A+I)^k=0$，求 $A^{-1}$。}
 展开得 $A\sum_{j=1}^k\binom{k}{j}A^{j-1}=-I$，故逆为 $-\sum_{j=1}^k\binom{k}{j}A^{j-1}$。
 \qa{223}{证明可逆矩阵的逆可表示为该矩阵的多项式。}
-Cayley--Hamilton 定理给出 $A^n+c_{n-1}A^{n-1}+\cdots+c_0I=0$，且 $c_0=(-1)^n\det A\ne0$。移项后提出 $A$ 即得。
+Cayley--Hamilton 定理给出 $A^n+c_{n-1}A^{n-1}+\cdots+c_0I=0$，且 $c_0=(-1)^n\det A\ne0$。移项后提出 $A$，得到显式公式
+\[
+A^{-1}=-c_0^{-1}\left(A^{n-1}+\sum_{j=1}^{n-1}c_jA^{j-1}\right).
+\]
+更一般地，若 $m_A(t)$ 是最小多项式且 $A$ 可逆，则 $m_A(0)\ne0$（否则可约去可逆因子 $A$ 得到更低次湮灭多项式）。对 $m_A$ 重复上述推导即可把逆的表示次数进一步降到 $\deg m_A-1$。
 \qa{224}{若 $B=(I+A)^{-1}(I-A)$，求 $(I+B)^{-1}$。}
 $I+B=2(I+A)^{-1}$，故逆为 $(I+A)/2$。
 \qa{225}{若 $D=(I+A)^{-1}A$ 是对角矩阵，证明 $I-D$ 可逆且 $A$ 为对角矩阵。}
@@ -1098,13 +1152,27 @@ $I-D=(I+A)^{-1}$，所以 $A=D(I-D)^{-1}$ 是对角矩阵。
 \qa{226}{设 $f(A)=(I+A)^{-1}(I-A)$，求 $(I+A)(I+f(A))$ 与 $f(f(A))$。}
 设 $B=f(A)$，由224有 $I+B=2(I+A)^{-1}$，且 $I-B=2(I+A)^{-1}A$，故两结果分别为 $2I,A$。
 \qa{227}{若 $A^3=2I$，求 $(A^2-2A+2I)^{-1}$。}
-将 $(x^2-2x+2)(x^2+3x+4)$ 除以 $x^3-2$，余数为10。因此逆为 $(A^2+3A+4I)/10$。
+直接展开得
+\[
+(x^2-2x+2)(x^2+3x+4)=x^4+x^3-2x+8=(x+1)(x^3-2)+10.
+\]
+代入 $A$ 并利用 $A^3=2I$，两多项式矩阵乘积等于 $10I$。因此逆为 $(A^2+3A+4I)/10$。
 \qa{228}{若 $A\in\K^{m\times n},B\in\K^{n\times m}$，$C$ 与 $I_m+ACB$ 可逆，求 $(C^{-1}+BA)^{-1}$。}
-令 $R=I_m+ACB$，将 $C-CBR^{-1}AC$ 右乘 $C^{-1}+BA$，得 $I_n+CBA-CBR^{-1}RA=I_n$，故所求即 $C-CBR^{-1}AC$。
+令 $R=I_m+ACB$，记 $T=C-CBR^{-1}AC$，其中 $C$ 为 $n$ 阶。按原乘法次序计算
+\[
+\begin{aligned}
+T(C^{-1}+BA)
+&=I_n+CBA-CBR^{-1}A\\
+&\quad-CBR^{-1}ACBA\\
+&=I_n+CBA-CBR^{-1}(I_m+ACB)A\\
+&=I_n.
+\end{aligned}
+\]
+方阵一侧逆即双侧逆，故所求即 $T$。反向若 $C^{-1}+BA$ 可逆，令 $U=(C^{-1}+BA)^{-1}$，直接相乘可验 $(I_m+ACB)(I_m-AUB)=I_m$，故两种可逆条件实际上等价（始终假定 $C$ 可逆）。
 \qa{229}{证明 $(A^{-1}+B^{-1})^{-1}=A(A+B)^{-1}B$，并在 $A,B,AB-I$ 可逆时求 $(A-B^{-1})^{-1}$ 及 $[(A-B^{-1})^{-1}-A^{-1}]^{-1}$。}
-第一式要求 $A,B,A+B$ 可逆；利用 $A^{-1}+B^{-1}=B^{-1}(A+B)A^{-1}$ 即得。令 $D=A-B^{-1}=(AB-I)B^{-1}$，则 $D^{-1}=B(AB-I)^{-1}$。又 $D^{-1}-A^{-1}=D^{-1}B^{-1}A^{-1}$，故第二个逆为 $ABD=ABA-A$。
+第一式要求 $A,B,A+B$ 可逆；利用 $A^{-1}+B^{-1}=B^{-1}(A+B)A^{-1}$ 即得。令 $D=A-B^{-1}=(AB-I)B^{-1}$，则 $D^{-1}=B(AB-I)^{-1}$。又由一般恒等式 $D^{-1}-A^{-1}=D^{-1}(A-D)A^{-1}$，并利用 $A-D=B^{-1}$，得 $D^{-1}-A^{-1}=D^{-1}B^{-1}A^{-1}$。右端为三个可逆矩阵的乘积，故其逆按逆序为 $ABD=ABA-A$；不能任意改变因子次序。
 \qa{230}{设 $I_m-AB$ 可逆，证明 $I_n-BA$ 可逆并求其逆。}
-题228取 $C=I_n$ 并将 $A$ 换为 $-A$，得 $(I_n-BA)^{-1}=I_n+B(I_m-AB)^{-1}A$。
+题228取 $C=I_n$ 并将 $A$ 换为 $-A$，得 $(I_n-BA)^{-1}=I_n+B(I_m-AB)^{-1}A$。交换 $A,B$ 可得反向命题，故两方阵同时可逆或同时奇异。这里不要求 $m=n$，也不要求 $A,B$ 本身为方阵或可逆。
 \qa{231}{设 $A$ 可逆且 $s=1+\alpha^{\mathrm T}A\beta\ne0$，求 $(A^{-1}+\beta\alpha^{\mathrm T})^{-1}$。}
 题214用 $A^{-1}$ 代替 $A$，得 $A-s^{-1}A\beta\alpha^{\mathrm T}A$。
 \qa{232}{设 $A,D,M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 均可逆，证明 $A^{-1}-A^{-1}B(CA^{-1}B-D)^{-1}CA^{-1}=(A-BD^{-1}C)^{-1}$。}
@@ -1119,9 +1187,25 @@ $A^{-1}=d^{-1}I-aJ_n/[d(d+na)]$。
 \[
 A^{-1}=D^{-1}-s^{-1}D^{-1}uu^{\mathrm T}D^{-1}.
 \]
-若至少两个 $x_i=0$，秩至多 $n-1$。若仅 $x_k=0$，可逆当且仅当 $a_k\ne0$：求解 $Az=b$ 时令 $t=b_k/a_k$，对 $i\ne k$ 有 $z_i=(b_i-a_it)/x_i$，最后 $z_k=(t-\sum_{i\ne k}a_iz_i)/a_k$。如题面末元确为 $a_n^2+x_na_n$，将此解中的 $x_n$ 换为 $x_na_n$ 即可，两个读法均有处理。
+若至少两个 $x_i=0$，秩至多 $n-1$。若仅 $x_k=0$，可逆当且仅当 $a_k\ne0$：若 $a_k=0$，第 $k$ 行全零；若 $a_k\ne0$，求解 $Az=b$ 时令 $t=u^{\mathrm T}z=b_k/a_k$，对 $i\ne k$ 有 $z_i=(b_i-a_it)/x_i$，最后 $z_k=(t-\sum_{i\ne k}a_iz_i)/a_k$，对任意 $b$ 均有唯一解。将这些线性表达式按 $b$ 的各系数整理，得到逆矩阵的完整逐元形式：
+\[
+\begin{aligned}
+(A^{-1})_{ij}&=\delta_{ij}/x_i &&(i,j\ne k),\\
+(A^{-1})_{ik}&=(A^{-1})_{ki}=-a_i/(a_kx_i) &&(i\ne k),\\
+(A^{-1})_{kk}&=\frac{1+\sum_{i\ne k}a_i^2/x_i}{a_k^2}.
+\end{aligned}
+\]
+由此也覆盖 $n=1,x_1=0,a_1\ne0$ 的情形。如题面末元确为 $a_n^2+x_na_n$，将此解中的 $x_n$ 换为 $x_na_n$ 即可，两个读法均有处理。
 \qa{236}{求对角元 $1+x_i$、其余元1的矩阵的逆。}
-题235取 $u=e$。若 $x_i\ne0$ 且 $s=1+\sum_i1/x_i\ne0$，则逆的第 $(i,j)$ 元为 $\delta_{ij}/x_i-1/(sx_ix_j)$。恰一个 $x_k=0$ 时仍可逆，按235的逐元公式求；至少两个为零时不可逆。
+题235取 $u=e$。若 $x_i\ne0$ 且 $s=1+\sum_i1/x_i\ne0$，则逆的第 $(i,j)$ 元为 $\delta_{ij}/x_i-1/(sx_ix_j)$。恰一个 $x_k=0$ 时仍可逆，其逆的非第 $k$ 行列部分为对角阵，具体为
+\[
+\begin{aligned}
+(A^{-1})_{ij}&=\delta_{ij}/x_i &&(i,j\ne k),\\
+(A^{-1})_{ik}&=(A^{-1})_{ki}=-1/x_i &&(i\ne k),\\
+(A^{-1})_{kk}&=1+\sum_{i\ne k}1/x_i.
+\end{aligned}
+\]
+至少两个 $x_i=0$ 时，相应两行均为全1行，故不可逆。
 \qa{237}{证明可逆 $A$ 满足 $(A^{-1})^*=(A^*)^{-1}$。}
 两侧均为 $(\det A)^{-1}A$。
 \qa{238}{证明 $(AB)^*=B^*A^*$。}
@@ -1132,7 +1216,7 @@ A^{-1}=D^{-1}-s^{-1}D^{-1}uu^{\mathrm T}D^{-1}.
 $n=1$ 时只有 $A=[1]$；$n=2$ 任意；$n>2$ 由239得 $A=0$ 或 $(\det A)^{n-2}=1$。
 \subsection{矩阵方程（C）}
 \qa{241}{设 $C=A^*=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$，$A^{-1}XA+XA+2I=0$，求 $X$。}
-$\det A=\pm1$。方程为 $(A^{-1}+I)XA=-2I$，要求 $A^{-1}+I$ 可逆，排除 $A^{-1}=-C$。故
+因为 $\det C=1=(\det A)^2$，所以 $d=\det A=\pm1$，且 $A^{-1}=C/d$。方程为 $(A^{-1}+I)XA=-2I$，右端可逆，迫使 $A^{-1}+I$ 可逆。若 $d=-1$，则 $A^{-1}+I=I-C$ 为严格下三角矩阵，行列式为0，矛盾；故只能取 $d=1$。此时 $C+I$ 为对角元全2的下三角矩阵，可逆，解唯一。故
 $X=-2(C+I)^{-1}C=-\tfrac14\begin{pmatrix}4&0&0\\2&4&0\\1&2&4\end{pmatrix}$。
 \qa{242}{设 $C=A^*=\begin{pmatrix}1&0&0&0\\0&1&0&0\\1&0&1&0\\0&-3&0&8\end{pmatrix}$，$AXA^{-1}=XA^{-1}+3I$，求 $X$。}
 令 $d=\det A$，则 $d^3=8$，$A=dC^{-1}$。故 $(A-I)X=3A$，且
@@ -1140,7 +1224,16 @@ $X=3d(dI-C)^{-1}$。实数域仅 $d=2$，得
 \[
 X=\begin{pmatrix}6&0&0&0\\0&6&0&0\\6&0&6&0\\0&3&0&-1\end{pmatrix}.
 \]
-复数域须另保留 $d=2e^{2\pi i/3},2e^{4\pi i/3}$ 两支；原提示只给实数分支。
+复数域须另保留 $d=2e^{2\pi i/3},2e^{4\pi i/3}$ 两支；原提示只给实数分支。对全部三个 $d$，有 $d\ne1,8$，故下三角阵 $dI-C$ 可逆。更明确地，
+\[
+X=3d\begin{pmatrix}
+(d-1)^{-1}&0&0&0\\
+0&(d-1)^{-1}&0&0\\
+(d-1)^{-2}&0&(d-1)^{-1}&0\\
+0&-3/[(d-1)(d-8)]&0&(d-8)^{-1}
+\end{pmatrix}.
+\]
+反向取 $A=dC^{-1}$，则 $\det A=d^4/8=d$ 且 $\operatorname{adj} A=C$，代回方程成立，故三支均是实数域或复数域相应条件下的有效解（复数域三支，实数域一支）。
 \qa{243}{设 $A=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix}$，$A^*X=A^{-1}+2X$，求 $X$。}
 左乘 $A$，得 $(4I-2A)X=I$。求逆得到
 $X=\tfrac14\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}$。
@@ -1150,22 +1243,26 @@ $\det A=2$ 且 $((A/2)^*)^{-1}=4A$。左乘 $A^{-1}$、右乘 $A$，得到 $X(2I
 X=\operatorname{diag}\left(\begin{pmatrix}2&-4\\-2&-2\end{pmatrix},
 \begin{pmatrix}2&2\\-1&2\end{pmatrix}\right).
 \]
-原提示第一块的两个非对角元符号错误；以修正结果精确代回原矩阵方程，两侧相等。
+计算过程中，$2I-A$ 的两个对角块为 $\begin{psmallmatrix}1&-2\\-1&-1\end{psmallmatrix}$、$\begin{psmallmatrix}2&-2\\1&2\end{psmallmatrix}$，行列式分别为 $-3,6$，均可逆，故 $X=6(2I-A)^{-1}$ 是唯一解。原提示第一块的两个非对角元符号错误；以修正结果精确代回原矩阵方程，两侧相等。
 \qa{245}{设 $A=\operatorname{diag}(1/3,1/4,1/7)$，$A^{-1}BA=6A+BA$，求 $B$。}
 右乘 $A^{-1}$ 得 $(A^{-1}-I)B=6I$，故 $B=\operatorname{diag}(3,2,1)$。
 \qa{246}{设 $A=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$，$B=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$，$AXA+BXB=AXB+BXA+I$，求 $X$。}
 化为 $(A-B)X(A-B)=I$，求得
 $X=(A-B)^{-2}=\begin{pmatrix}1&2&5\\0&1&2\\0&0&1\end{pmatrix}$。
 \qa{247}{设 $A=\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix}$，$A^2B=A^2+4B-2A$，求 $B$。}
-$(A-2I)(A+2I)B=A(A-2I)$，两因子均可逆，故
-$B=(A+2I)^{-1}A=\tfrac1{27}\begin{pmatrix}9&12&10\\0&9&12\\0&0&9\end{pmatrix}$。
+$(A-2I)(A+2I)B=A(A-2I)$，两因子均可逆（对角元分别全为 $-1,3$），且 $A$ 与 $A-2I$ 可换，故 $B=(A+2I)^{-1}A$。令 $N=A-I$，则 $N^3=0$，于是
+\[
+(3I+N)^{-1}(I+N)=\tfrac13 I+\tfrac29N-\tfrac2{27}N^2.
+\]
+代入 $N$ 的上三角元即得
+$B=\tfrac1{27}\begin{pmatrix}9&12&10\\0&9&12\\0&0&9\end{pmatrix}$。
 \qa{248}{用题215的变换将 $\begin{pmatrix}A&B\\-I&0\end{pmatrix}$ 化为 $\begin{pmatrix}*&*\\0&X\end{pmatrix}$，证明 $AX=B$。}
 同215得 $QA=I$，$X=QB=A^{-1}B$。
 \qa{249}{设 $A=\begin{pmatrix}2&-3&1\\4&-5&2\\5&-7&3\end{pmatrix}$，$B=\begin{pmatrix}9&7&6\\1&1&2\\1&1&1\end{pmatrix}$，$C=\begin{pmatrix}2&0&-2\\18&12&9\\23&15&11\end{pmatrix}$。求 $AXB=C$ 的解。}
-源文写 $AB=C$ 且漏未知量；直接复算 $AB\ne C$，而原提示明确采用 $A^{-1}CB^{-1}$，故据此重建方程。$\det A=1,\det B=-2$，唯一解
+源文写 $AB=C$ 且漏未知量；直接复算 $AB\ne C$，而原提示明确采用 $A^{-1}CB^{-1}$，故据此重建方程。$\det A=1,\det B=-2$，两系数矩阵均可逆，故左乘 $A^{-1}$、右乘 $B^{-1}$ 后得到唯一解
 $X=\begin{pmatrix}1&1&1\\1&2&3\\2&3&1\end{pmatrix}$，代回成立。
 \qa{250}{设 $A+aB=C=\begin{pmatrix}3&3\\2&4\end{pmatrix}$，$A+B=I,AB=0$，求 $A,B,a,C^k$。}
-$C\ne I$，故 $a\ne1$。消元得 $(C-aI)(C-I)=0$。代入 $C$ 得 $a=6$，继而
+$C\ne I$，故 $a\ne1$。由 $B=I-A$ 与 $AB=0$ 得 $A^2=A$，进而 $B^2=B,BA=0$。又 $C-I=(a-1)B$、$C-aI=(1-a)A$，故 $(C-aI)(C-I)=0$。直接计算 $C^2-7C+6I=0$，将它与 $C^2-(a+1)C+aI=0$ 相减得 $(6-a)(C-I)=0$，而 $C\ne I$，故 $a=6$。由 $B=(C-I)/5,A=I-B$ 得
 \[
 A=\tfrac15\begin{pmatrix}3&-3\\-2&2\end{pmatrix},\quad
 B=\tfrac15\begin{pmatrix}2&3\\2&3\end{pmatrix}.
@@ -1177,7 +1274,12 @@ $A,B$ 为互补幂等矩阵，故 $C^k=A+6^kB$。
 $A=\begin{pmatrix}1&0\\2&3\end{pmatrix},B=\begin{pmatrix}2&-1\\1&1\end{pmatrix},
 C=\begin{pmatrix}3&1\\0&2\end{pmatrix},D=\begin{pmatrix}1&1\\3&1\end{pmatrix}$，
 $G=\begin{pmatrix}4&2&2\\14&4&25\end{pmatrix},H=\begin{pmatrix}14&2&20\\15&5&19\end{pmatrix}$。}
-按251消元得唯一解
+按251组成四阶系数矩阵 $M=\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}$。因 $\det A=3$，可作块消元，计算
+\[
+A^{-1}B=\begin{pmatrix}2&-1\\-1&1\end{pmatrix},\quad
+D-CA^{-1}B=\begin{pmatrix}-4&3\\5&-1\end{pmatrix}.
+\]
+后者行列式为 $-11$，故 $\det M=-33\ne0$。由 $Y=(D-CA^{-1}B)^{-1}(H-CA^{-1}G)$、$X=A^{-1}(G-BY)$ 得唯一解
 $X=\begin{pmatrix}2&0&3\\1&1&4\end{pmatrix}$，
 $Y=\begin{pmatrix}3&1&2\\4&0&5\end{pmatrix}$。代入两式均成立。
 \qa{253}{若 $BA=0,\operatorname{tr}C=1$，问 $AXB=C$ 是否可解。}
@@ -1187,24 +1289,28 @@ $Y=\begin{pmatrix}3&1&2\\4&0&5\end{pmatrix}$。代入两式均成立。
 \qa{255}{求二阶矩阵方程 $X^2=0$ 的全部解。}
 幂零矩阵迹与行列式均为零，反之 Cayley--Hamilton 定理保证平方为零；故 $X=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，$a^2+bc=0$。
 \qa{256}{求二阶矩阵方程 $X^3=0$ 的全部解。}
-极小多项式整除 $t^3$ 且次数至多2，故 $X^2=0$，答案同255。
+极小多项式整除 $t^3$ 且次数至多2，故 $X^2=0$，答案同255。亦可不依赖极小多项式：若 $X^2\ne0$，取 $v$ 使 $X^2v\ne0$。若 $av+bXv+cX^2v=0$，依次左乘 $X^2,X$ 并利用 $X^3=0$ 得 $a=b=0$，再得 $c=0$。于是二维空间中出现三个线性无关向量，矛盾。因此 $X^2=0$；反向显然。
 \qa{257}{求二阶矩阵方程 $X^2=I$ 的全部解。}
 极小多项式整除 $(t-1)(t+1)$；若仅一个特征值则为 $\pm I$，否则迹为0、行列式为 $-1$。故另有 $X=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，$a^2+bc=1$。
 \qa{258}{求二阶实矩阵方程 $X^3=I$ 的全部解。}
-实极小多项式整除 $(t-1)(t^2+t+1)$，次数至多2，因此 $X=I$ 或 $\operatorname{tr}X=-1,\det X=1$。后者由 Cayley--Hamilton 定理验证。
+实极小多项式整除 $(t-1)(t^2+t+1)$，次数至多2，因此 $X=I$ 或 $\operatorname{tr}X=-1,\det X=1$。后者由 Cayley--Hamilton 定理验证：$X^2+X+I=0$，乘以 $X-I$ 得 $X^3-I=0$。显式写为 $X=\begin{psmallmatrix}a&b\\c&-1-a\end{psmallmatrix}$，其中 $bc=-a^2-a-1$。由于右端对实数 $a$ 恒为负，$b,c$ 均非零且异号；此处没有实对角矩阵解。
 \qa{259}{求二阶实矩阵方程 $X^4=I$ 的全部解。}
 极小多项式整除 $(t-1)(t+1)(t^2+1)$，次数至多2。故 $X=\pm I$，或 $X$ 迹为零且 $X^2=\pm I$，即
 \[
 X=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\qquad a^2+bc=\pm1.
 \]
-源文将 $+bc$ 写成 $-bc$，已修正。
+反向，对所列迹零矩阵直接相乘得 $X^2=(a^2+bc)I$，故两个参数分支均满足 $X^4=I$；另有 $\pm I$。源文将 $+bc$ 写成 $-bc$，已修正。
 \qa{260}{若 $f(X)=0$ 且 $P$ 可逆，证明 $f(P^{-1}XP)=0$。}
 由 $(P^{-1}XP)^k=P^{-1}X^kP$（包括 $k=0$）逐项相加即得。
 
 \subsection{与矩阵有关的行列式（D）}
 行列式乘法性 $\det(AB)=\det A\det B$；$\det(tA)=t^n\det A$；可逆时 $\det A^{-1}=(\det A)^{-1}$。对于 $n>1$，$\det A^*=(\det A)^{n-1}$，一般情形由多项式恒等性成立。
 \qa{261}{设 $A=\begin{pmatrix}3&0\\1&2\end{pmatrix},B=\begin{pmatrix}-1&2\\0&0\end{pmatrix}$，求 $M=(B^{\mathrm T}-A^{-1}B^{\mathrm T}-2A^{-1}+2I)^{-1}A^{-1}$ 的行列式。}
-$M^{-1}=(A-I)(B^{\mathrm T}+2I)$，两因子行列式均为2，故 $\det M=1/4$。
+记括号内矩阵为 $F$，先左乘 $A$：
+\[
+AF=AB^{\mathrm T}-B^{\mathrm T}-2I+2A=(A-I)(B^{\mathrm T}+2I).
+\]
+两因子行列式均为2，而 $A$ 可逆，因此 $F$ 可逆，$M^{-1}=AF$，故 $\det M=1/4$。先验证可逆性再取逆，避免把原式的存在性当作已知结论。
 \qa{262}{若 $\det A=2$，求 $\det((A/2)^{-1}-3A^*)$。}
 矩阵等于 $(2-6)A^{-1}=-4A^{-1}$，故行列式为 $(-1)^n2^{2n-1}$。
 \qa{263}{若 $A$ 为三阶且 $\det A=1/4$，求 $\det((3A)^{-1}-2A^*)$。}
@@ -1213,7 +1319,16 @@ $M^{-1}=(A-I)(B^{\mathrm T}+2I)$，两因子行列式均为2，故 $\det M=1/4$�
 括号为 $(12+9(-2))A^{-1}=-6A^{-1}$，行列式为108。
 \qa{265}{设 $A,B,C$ 可逆，$\det A=2,\det B=4$，求
 $M=A^{-1}B^{\mathrm T}(CB^{-1}+2I)^{\mathrm T}-((C^{-1})^{\mathrm T}A)^{-1}$ 的行列式。}
-由乘积转置及逆公式，$M=2A^{-1}B^{\mathrm T}$，故 $\det M=2^{n+1}$。
+由乘积转置及逆公式，
+\[
+\begin{aligned}
+B^{\mathrm T}(CB^{-1}+2I)^{\mathrm T}
+&=B^{\mathrm T}[(B^{-1})^{\mathrm T}C^{\mathrm T}+2I]\\
+&=C^{\mathrm T}+2B^{\mathrm T},\\
+((C^{-1})^{\mathrm T}A)^{-1}&=A^{-1}C^{\mathrm T}.
+\end{aligned}
+\]
+故 $M=2A^{-1}B^{\mathrm T}$，取行列式得 $2^n(\det A)^{-1}\det B=2^{n+1}$。
 \qa{266}{证明 $\det f(P^{-1}AP)=\det f(A)$，$P$ 可逆。}
 题260的多项式相似公式与行列式乘法性即得。
 \qa{267}{证明整数方阵的逆为整数矩阵当且仅当 $\det A=\pm1$。}
@@ -1228,7 +1343,7 @@ $M=A^{-1}B^{\mathrm T}(CB^{-1}+2I)^{\mathrm T}-((C^{-1})^{\mathrm T}A)^{-1}$ 的
 按前一对角块的全部列作 Laplace 展开，唯一可能非零的项是相应主子式，故 $\det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\det A\det C$。
 \qa{272}{若 $A\in\K^{m\times n},B\in\K^{n\times m},\lambda\ne0$，证明 $\det(\lambda I_m-AB)=\lambda^{m-n}\det(\lambda I_n-BA)$。}
 对 $\begin{pmatrix}I_n&B\\A&\lambda I_m\end{pmatrix}$ 分别以 $I_n,\lambda I_m$ 为主块消元，得两表达式
-$\det(\lambda I_m-AB)=\lambda^m\det(I_n-\lambda^{-1}BA)$。若 $m\ge n$，无分母恒等式可延拓至 $\lambda=0$；$m<n$ 时交换两矩阵得相应多项式形式。
+$\det(\lambda I_m-AB)=\lambda^m\det(I_n-\lambda^{-1}BA)$。若 $m\ge n$，无分母恒等式 $\det(\lambda I_m-AB)=\lambda^{m-n}\det(\lambda I_n-BA)$ 可延拓至 $\lambda=0$；$m<n$ 时应写为 $\lambda^{n-m}\det(\lambda I_m-AB)=\det(\lambda I_n-BA)$。因此 $AB$ 与 $BA$ 的所有非零特征值及其代数重数相同，零特征值的代数重数相差 $m-n$（按 $AB$ 减 $BA$ 计）。
 \qa{273}{证明 $\det(I_m-AB)=\det\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}$。}
 从第一块行减去第二块行左乘 $A$，得到分块下三角式，应用271（转置形式）。
 \qa{274}{设 $A=\alpha\beta^{\mathrm T}$，求 $\det(\lambda I_n-A)$。}
@@ -1240,11 +1355,17 @@ $\det(\lambda I_m-AB)=\lambda^m\det(I_n-\lambda^{-1}BA)$。若 $m\ge n$，无分
 \qa{277}{证明 $\det\begin{pmatrix}A&-A\\B&B\end{pmatrix}=2^n\det A\det B$。}
 第二块列加第一块列，得到 $\begin{pmatrix}A&0\\B&2B\end{pmatrix}$，由271得证。
 \qa{278}{若 $AC=CA$，证明 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$。}
-先设 $A$ 可逆，以 $A$ 为主块消元得 $\det A\det(D-CA^{-1}B)=\det(AD-CB)$。奇异时换为 $A+tI$，保持与 $C$ 可换，多项式恒等性推广。
+先设 $A$ 可逆，以 $A$ 为主块消元得
+\[
+\det M=\det A\det(D-CA^{-1}B)
+=\det(AD-ACA^{-1}B).
+\]
+由 $AC=CA$ 得 $ACA^{-1}=C$，于是 $\det M=\det(AD-CB)$。这里各块均为同阶方阵；交换条件只用于最后一步，不能无条件使用标量形式的分块行列式公式。奇异时换为 $A+tI$，保持与 $C$ 可换，多项式恒等性推广。
 \qa{279}{求 $\det\begin{pmatrix}A&\beta\\\alpha^{\mathrm T}&a\end{pmatrix}$。}
 可逆时用 Schur 补得到 $a\det A-\alpha^{\mathrm T}A^*\beta$。两侧关于 $A$ 元素为多项式，故奇异时也成立；取 $a=0$ 即题177。
 \qa{280}{证明 $\det(A+\alpha\beta^{\mathrm T})=\det A+\beta^{\mathrm T}A^*\alpha$。}
 对 $\begin{pmatrix}A&-\alpha\\\beta^{\mathrm T}&1\end{pmatrix}$ 一方面以右下角1为主元消元，另一方面用279，得两表达式相等。无需 $A$ 可逆。
+% 本轮复审第181--280题：100道现有题解，补全39处推导、可逆条件与边界；SymPy 精确核验14组关键矩阵或多项式计算（含第201、241--244、246--247、249--250、252题），原始扫描页及实际编译待验收。
 \subsection{特殊矩阵（E）}
 对称：$A^{\mathrm T}=A$；反对称：$A^{\mathrm T}=-A$；实正交：$A^{\mathrm T}A=I$；幂等：$A^2=A$；幂零：存在正整数 $k$ 使 $A^k=0$；对合：$A^2=I$。同阶对称矩阵的线性组合仍对称，乘积对称当且仅当二者可换；可逆对称矩阵的逆仍对称。
 \qa{281}{证明任意矩阵 $M$ 可唯一写成对称矩阵 $A$ 与反对称矩阵 $B$ 的和。}
