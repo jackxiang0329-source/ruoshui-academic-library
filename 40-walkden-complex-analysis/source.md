@@ -2560,7 +2560,7 @@ Often, if we are given a function f and want to calculate the Taylor series of f
 
 Example. We can find the Taylor series for $f ( z ) = \sin ^ { 2 } z$ as follows. 
 
-Recall that cos $\begin{array} { r } { z = \sum _ { n = 0 } ^ { \infty } ( - 1 ) ^ { n } z ^ { 2 n } / ((2n)!) } \end{array}$ and that this converges for all $z \in \mathbb { C }$ . Also recall that $s i n ^ { 2 } z = 1 - \cos { 2 z }$ . Hence 
+Recall that $\cos z=\sum_{n=0}^{\infty}(-1)^nz^{2n}/(2n)!$ for all $z\in\mathbb C$, and that $\sin^2z=(1-\cos(2z))/2$. Hence
 
 $$
 \sin^2 z=\frac{1-\cos(2z)}2=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}2^{2n-1}}{(2n)!}z^{2n}.
