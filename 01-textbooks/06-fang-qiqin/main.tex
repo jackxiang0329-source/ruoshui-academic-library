@@ -651,4 +651,199 @@ $|F(z)|\le 2B|z|/(1-|z|)$。两种情况均有
 取 $R=\sqrt{1+1/n}$，得到 $|P_n'|\le nM(1+1/n)^{(n+1)/2}\le enM$，因为 $(n+1)/2\le n$ 且 $(1+1/n)^n\le e$。这是题目所需界，不声称已证明更强的 Bernstein 最优常数。
 \end{enumerate}
 
+\chapter{解析函数的级数展开}
+% source.md 4188--5588；第五章四节及22道编号习题。
+\section{函数项级数}
+复数项级数收敛等价于部分和满足 Cauchy 条件；绝对收敛蕴含收敛，因为有限尾和的模不超过对应绝对值尾和。函数项级数在 $E$ 上一致收敛等价于
+\[
+ \forall\varepsilon>0\ \exists N\ \forall z\in E\ \forall m>n\ge N:
+ \left|\sum_{j=n+1}^m f_j(z)\right|<\varepsilon .
+\]
+逐点收敛允许 $N$ 依赖 $z$，故较弱。若 $|f_n|\le M_n$ 且 $\sum M_n<\infty$，上式由数项级数 Cauchy 条件成立，即 Weierstrass 判别法。连续函数列的一致极限连续；在可求长曲线上可逐项积分，因为积分误差至多曲线长度乘一致误差。
+\begin{theorem}[Weierstrass 局部一致收敛定理]
+若 $f_n$ 在域 $D$ 全纯且 $\sum f_n$ 在每个紧子集上一致收敛到 $f$，则 $f$ 全纯，且任意固定 $k\ge1$ 的导数级数 $\sum f_n^{(k)}$ 局部一致收敛到 $f^{(k)}$。
+\end{theorem}
+\begin{proof}
+在任一闭三角形上及其边界一致收敛，极限连续且边界积分为各项积分之和0，由 Morera 定理得全纯。设 $K\subset D$ 紧，取 $\rho>0$ 使 $K$ 的闭 $\rho$ 邻域 $K_\rho$ 紧含于 $D$（若 $D=\C$ 可任取有限 $\rho$）。令 $S_N=\sum_{n\le N}f_n$，由 Cauchy 估计，
+\[
+ \sup_K |S_N^{(k)}-f^{(k)}|
+ \le k!\rho^{-k}\sup_{K_\rho}|S_N-f|\longrightarrow0 .
+\]
+\end{proof}
+若 $D$ 有界且各项在闭域连续，边界上一致收敛则闭域上一致收敛：对有限尾和应用最大模原理，把边界 Cauchy 估计传到内部。不能把绝对收敛与一致收敛视为同一性质。
+
+Dirichlet 级数写作 $\sum_{n\ge1}a_n n^{-z}$，$n^{-z}=e^{-z\ln n}$。若在 $z_0$ 收敛，设 $w=z-z_0$、$\sigma_k=\sum_{j=N+1}^k a_j j^{-z_0}$，则当 $N$ 充分大，所有 $|\sigma_k|\le\varepsilon$。分部求和：
+\[
+ \sum_{k=N+1}^m a_k k^{-z}
+ =\sigma_m m^{-w}+\sum_{k=N+1}^{m-1}\sigma_k(k^{-w}-(k+1)^{-w}).
+\]
+设 $s=\operatorname{Re}w>0$，用实积分表示差，
+$|k^{-w}-(k+1)^{-w}|\le |w|\int_k^{k+1}t^{-s-1}\,\mathrm dt$，故尾和模不超过
+\[
+ \varepsilon\bigl(m^{-s}+(|w|/s)(N+1)^{-s}\bigr).
+\]
+在 $\operatorname{Re}z>\operatorname{Re}z_0$ 收敛；在以 $z_0$ 为顶点、半张角 $\theta_0<\pi/2$ 的闭右向扇域内，$|w|/s\le1/\cos\theta_0$，包括顶点由原收敛性控制，故一致收敛。收敛横坐标 $\sigma_c$ 定义为收敛点实部的下确界（全无或全实轴无下界时分别取 $\pm\infty$）；在其右侧收敛、左侧发散，临界线上逐点判定。右侧任一紧集包含于从某收敛点出发的上述扇域内，故和函数全纯。例 $\sum n^{-z}$ 在 $\operatorname{Re}z>1$ 绝对且局部一致收敛，在1发散，收敛横坐标1。其亚纯延拓及 Riemann 猜想不在本章证明范围。
+
+\section{幂级数与 Taylor 展式}
+设 $\sum c_n(z-a)^n$ 在某非中心点收敛，则 $|c_n||z_0-a|^n$ 有界，故任意更小闭圆上的项由等比级数控制。令
+\[
+ R=\frac1{\limsup_{n\to\infty}|c_n|^{1/n}}
+\]
+（按 $1/0=\infty,1/\infty=0$ 解释），根值判别给 $|z-a|<R$ 绝对且局部一致收敛、$|z-a|>R$ 发散；边界逐点判断。若相邻非零系数比值极限存在，可用 $R=\lim|c_n/c_{n+1}|$，但不能在系数有无穷多个零点时机械使用。由 Weierstrass 定理可在收敛圆内逐项求导，导数级数收敛半径相同（$n^{1/n}\to1$）；逐项积分也同样。
+Abel 第二定理：若在 $z_0\ne a$ 收敛，则沿 $z=a+t(z_0-a)$，$0\le t\le1$，原级数一致收敛，并有 $f(z)\to\sum c_n(z_0-a)^n$ 当 $t\uparrow1$。令 $b_n=c_n(z_0-a)^n$，尾和部分和 $B_j$ 一致小，分部求和得到
+$\sum_{j=N}^m b_jt^j=B_mt^m+\sum_{j=N}^{m-1}B_j(t^j-t^{j+1})$，模不超过 $\varepsilon t^N$。故在整个闭径向线段上一致收敛；不意味着全闭圆一致收敛。
+\begin{theorem}[Taylor 展开]
+若 $f$ 在 $|z-a|<R$ 全纯，则
+\[
+ f(z)=\sum_{n\ge0}c_n(z-a)^n,\quad
+ c_n=\frac{f^{(n)}(a)}{n!}
+ =\frac1{2\pi\ii}\int_{|\zeta-a|=\rho}
+        \frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm d\zeta
+ \quad(0<\rho<R).
+\]
+\end{theorem}
+\begin{proof}
+固定 $|z-a|<\rho<R$，在积分圆上
+$(\zeta-z)^{-1}=\sum_{n\ge0}(z-a)^n/(\zeta-a)^{n+1}$ 一致绝对收敛；代 Cauchy 公式并逐项积分即得。系数由导数唯一决定，任意紧子圆盘上选更大 $\rho$ 得一致收敛。$R$ 是已知解析圆的半径，不一定是实际最大收敛半径。
+\end{proof}
+常用展开：
+\[
+ \begin{aligned}
+ e^z&=\sum_{n\ge0}\frac{z^n}{n!},\\
+ \log(1+z)&=\sum_{n\ge1}\frac{(-1)^{n-1}z^n}{n},\quad |z|<1,\\
+ (1+z)^\alpha&=\sum_{n\ge0}\binom{\alpha}{n}z^n,\quad |z|<1.
+ \end{aligned}
+\]
+后两式取在0处分别为0、1的解析支；广义二项系数定义为 $\alpha(\alpha-1)\cdots(\alpha-n+1)/n!$，$n=0$ 为1；非负整数指数时级数终止。$\sum_{n\ge1}z^n/n=-\log(1-z)$ 在圆内成立，由几何级数逐项积分；边界 $z\ne1,|z|=1$ 由 Dirichlet 判别和 Abel 定理确定极限，而 $z=1$ 发散。
+若 $f(a)=0$ 且非局部恒零，存在最小 $m\ge1$ 使 $c_m\ne0$，则 $f=(z-a)^m g(z)$、$g(a)\ne0$，故该零点孤立且重数为 $m$。若零点在域内有聚点，则该点所有系数均为0，局部恒零；局部恒零点集既开又闭（连续各阶导数保证闭），连通性推出全域恒零。这是恒等定理，补足第四章最大模原理的依赖。非恒零函数在任意域内紧集只有有限个零点。
+
+\section{Laurent 级数与 Laurent 展式}
+双边级数 $\sum_{n\in\mathbb Z}c_n(z-a)^n$ 按正幂和负幂两部分分别收敛解释。负幂部分以 $1/(z-a)$ 为变量成为幂级数，故共同收敛域为环 $r<|z-a|<R$，在任意紧子环上绝对且一致收敛；边界不自动包含。
+\begin{theorem}[Laurent 展开]
+若 $f$ 在 $r<|z-a|<R$ 全纯（$0\le r<R\le\infty$），则唯一展开为
+\[
+ f(z)=\sum_{n=-\infty}^\infty c_n(z-a)^n,\quad
+ c_n=\frac1{2\pi\ii}\int_{|\zeta-a|=\rho}
+ \frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm d\zeta,\quad r<\rho<R.
+\]
+\end{theorem}
+\begin{proof}
+取 $r<\rho_1<|z-a|<\rho_2<R$，环域 Cauchy 公式为外圆正向积分减内圆正向积分。外圆用 $(z-a)/(\zeta-a)$ 的几何展开给非负幂，内圆用 $(\zeta-a)/(z-a)$ 展开，负号抵消内圆前负号，给负幂。两展开在相应紧子环上一致绝对收敛。系数积分与圆半径无关，由环域 Cauchy 定理；反向逐项积分抽出唯一系数。
+\end{proof}
+有限孤立奇点 $a$ 处在 $0<|z-a|<R$ 展开。无负幂项为可去奇点；有限且非空负幂部分（最低指数 $-m$）为 $m$ 阶极点；无穷多非零负幂系数为本性奇点。可去等价于邻域有界或有有限极限：有界时 $|c_{-k}|\le M\rho^k$，令 $\rho\downarrow0$ 得0；极点等价于 $(z-a)^m f$ 可延拓且在 $a$ 非零，亦等价于 $f(z)\to\infty$（此时 $1/f$ 有可去零点，由其零点重数得到极点阶数）。
+\begin{theorem}[Casorati--Weierstrass]
+若 $a$ 是本性奇点，则每个充分小去心邻域的函数值在 $\C$ 中稠密。
+\end{theorem}
+\begin{proof}
+否则存在 $A\in\C,\varepsilon>0$ 使 $|f(z)-A|\ge\varepsilon$ 于某去心邻域。$g=1/(f-A)$ 有界且可延拓；若 $g(a)\ne0$，则 $f=A+1/g$ 可去；若 $g(a)=0$，因 $g$ 非恒零而有有限重数零点，$f$ 为极点。均矛盾。
+\end{proof}
+无穷远奇点用 $\zeta=1/z$ 分类：外域 Laurent 展开中的正幂为无穷远的奇异部分，有限正幂最高次即极点阶数，无正幂为可去。若孤立奇点附近 $\operatorname{Re} f$ 有界，则 $e^f$ 与 $e^{-f}$ 都有界，延拓后互为倒数，故 $e^f$ 的延拓无零点；局部解析对数与 $f$ 在去心邻域只差 $2\pi\ii k$，所以 $f$ 可去。此论证同样适用于无穷远。
+
+\section{整函数与亚纯函数}
+整函数在有限平面处处全纯；在扩充平面全纯的函数由紧性及最大模原理（或 Liouville 定理）为常数。非常数整函数在无穷远若为极点，则由 Laurent 展开或增长估计为多项式；非多项式整函数的无穷远为本性奇点。
+亚纯函数在域内除孤立极点外全纯，允许在极点取 $\infty$。有限平面上的亚纯函数未必有理（如 $\tan z$）；扩充平面上的亚纯函数必为有理函数：极点不能积聚于球面任何点，故仅有限个。减去各有限极点的有限主要部分及无穷远主要部分的多项式，所得函数在球面全纯而为常数。故原函数是有理函数。反向显然。若球面上的亚纯函数单射，则有理函数次数必须为1：对非临界值，方程 $P(z)-wQ(z)=0$ 在球面按重数有 $\max(\deg P,\deg Q)$ 个根，单射要求该次数为1（排除常数）。
+若函数在球面去掉一点上全纯且单射，则缺点不能为本性奇点。否则 Casorati--Weierstrass 给缺点任意邻域内有像点落入某个远离缺点的正则点附近的开像（开映射性可由局部 Taylor 因子及局部根变换证明）；导致重复原像。故缺点可去或极点，延拓为球面亚纯函数；若延拓使缺点值与另一点相同，则在另一点开像中有缺点附近的像值，仍违反单射。故延拓单射，为分式线性变换。
+
+\section{习题与解答}
+\begin{enumerate}
+\item 若 $c_n\ne0$ 且 $|\arg c_n|\le\alpha<\pi/2$，则 $\operatorname{Re}c_n=|c_n|\cos\arg c_n\ge|c_n|\cos\alpha$；零项同样成立。$\sum c_n$ 收敛蕴含 $\sum\operatorname{Re}c_n$ 收敛，且各项非负，比较判别给 $\sum|c_n|<\infty$。
+\item (1) 若 $z=x+\ii y$，则 $|\cos nz|^2=\cos^2(nx)+\sinh^2(ny)$。当 $y\ne0$，通项模至少 $|\sinh(ny)|/n^2\to\infty$，发散；$y=0$ 时由 $1/n^2$ 控制，在整个实轴绝对一致收敛。(2) $|z|<1$ 时 $|z^n/(1-z^n)|\le |z|^n/(1-|z|)$，故绝对收敛且局部一致；$|z|>1$ 时通项趋 $-1$；$|z|=1$ 时若某分母零则未定义，否则 $|z^n/(1-z^n)|\ge1/2$，通项不趋0。收敛域恰为开单位圆。
+\item $K$ 为避开正整数的紧集，$|z|\le A$。对 $n>2A$，
+\[
+ \left|\frac1{z-n}+\frac1n\right|
+ =\frac{|z|}{n|z-n|}\le\frac{2A}{n^2}.
+\]
+故不论 $(-1)^n$ 因子的符号，尾项绝对一致收敛；有限项连续有定义，故全级数一致收敛。
+\item 写
+$(-1)^{n-1}/(z+n)=(-1)^{n-1}/n-(-1)^{n-1}z/[n(z+n)]$。第一项为与 $z$ 无关的交错调和级数，第二项在避开负整数的紧集上尾项由 $2A/n^2$ 控制（$A=\max_K|z|$，$n>2A$），故一致收敛。一般不是绝对收敛，因为 $|z+n|\le n+|z|$。
+\item 取 $K_\rho$ 如正文。对任意 $z\in K$、$m>N$，逐项 Cauchy 导数估计后求和，
+\[
+ \sum_{j=N+1}^m|f_j'(z)|
+ \le\frac1{2\pi\rho}\int_0^{2\pi}
+       \sum_{j=N+1}^m|f_j(z+\rho e^{\ii t})|\,\mathrm dt
+ \le\varepsilon/\rho .
+\]
+末式由绝对值级数在 $K_\rho$ 的一致 Cauchy 条件。故导数绝对值级数局部一致收敛；$D=\C$ 时仍可选固定有限 $\rho$。
+\item (1) 在 $r<R$ 圆上幂级数一致绝对收敛，先对有限部分和平方并积分，利用
+$(2\pi)^{-1}\int_0^{2\pi}e^{\ii(n-m)\theta}\mathrm d\theta=\delta_{nm}$，得 $\sum_{n=0}^N|c_n|^2r^{2n}$。令 $N\to\infty$，模平方一致收敛，得 Parseval 恒等式。(2) 若 $R<\infty$ 且 $|f|\le M$，任意有限 $N$ 有 $\sum_{n=0}^N|c_n|^2r^{2n}\le M^2$；令 $r\uparrow R$，再令 $N\to\infty$，得到 $\sum_{n\ge0}|c_n|^2R^{2n}\le M^2$。若 $R=\infty$，Liouville 给 $c_{n\ge1}=0$，不使用无意义的 $0\cdot\infty$。
+\item 第6题取 $R=1$ 得 $\sum|c_n|^2\le M^2$，其通项趋0，故 $c_n\to0$。结论不要求幂级数在单位圆周收敛。
+\item 由在 $z=R$ 收敛，存在有限 $M$ 使 $|c_n R^n|\le M$。于是
+\[
+ \sum_{n\ge0}\left|\frac{c_n}{n!}z^n\right|
+ \le M\sum_{n\ge0}\frac{(|z|/R)^n}{n!}=Me^{|z|/R}.
+\]
+在每个紧集上一致收敛，故 $\varphi$ 整。原题指数识别为 $|z|^R$ 与推导不符；正确界为 $|z|/R$，如 $0<R<1$、$c_n=R^{-n}/n^2$（$n\ge1$）的指数增长不能一般被 $e^{|z|^R}$ 控制。
+\item (1) Taylor 展开与三角不等式给 $|e^z-1|\le e^{|z|}-1$，而 $e^t-1=\int_0^t e^s\,\mathrm ds\le te^t$。(2) 对 $0<|z|<1$，
+\[
+ 3-e<\left|\frac{e^z-1}{z}\right|<e-1
+\]
+由 $1+\sum_{n\ge2}z^{n-1}/n!$ 的三角及反三角估计得到；$e<11/4$（例如级数尾项几何控制），故 $1/4<|(e^z-1)/z|<7/4$。
+\item (1) 原式漏共轭，应为 $\int_{|z|=r}\overline{f(z)}z^{-n-1}\,\mathrm dz=0$（$n\ge1$）；否则取 $f(z)=z^n$ 即反例。在圆周 $\bar z=r^2/z$，$\overline{f(z)}=\sum_{k\ge0}\bar c_k r^{2k}z^{-k}$，一致收敛，乘 $z^{-n-1}$ 无 $z^{-1}$ 项，故积分0。(2) $u=(f+\bar f)/2$，由前式和系数公式得 $c_n=(\pi\ii)^{-1}\int_{|z|=r}u(z)z^{-n-1}\mathrm dz$（$n\ge1$）；$n=0$ 只确定 $2\operatorname{Re}c_0$。(3) 若 $u\ge0,f(0)=1$，中心均值给 $\int_0^{2\pi}u(re^{\ii t})\mathrm dt=2\pi$，故 $|c_n|\le2/r^n$，令 $r\uparrow1$ 得 $|c_n|\le2$（$n\ge1$）。(4) 在 $|z|<r$ 将 $(\zeta-z)^{-1}$ 展为 $\sum_{j\ge0}z^j\zeta^{-j-1}$，与共轭展开乘积仅 $j=k=0$ 产生 $\zeta^{-1}$，故积分归一化为 $\overline{f(0)}$。(5) 由 Cauchy 公式和(4)，
+\[
+ \frac1{2\pi\ii}\int\frac{2u(\zeta)}{\zeta-z}\,\mathrm d\zeta
+ =f(z)+\overline{f(0)},\quad
+ \frac1{2\pi\ii}\int\frac{u(\zeta)}{\zeta}\,\mathrm d\zeta=\operatorname{Re}f(0).
+\]
+两积分组合，利用 $(\zeta+z)/[\zeta(\zeta-z)]=2/(\zeta-z)-1/\zeta$，得
+\[
+ f(z)=\frac1{2\pi}\int_0^{2\pi}
+ \frac{re^{\ii t}+z}{re^{\ii t}-z}u(re^{\ii t})\,\mathrm dt
+ +\ii\operatorname{Im}f(0).
+\]
+这就是圆盘 Schwarz 积分公式，给出了从实部恢复解析函数的常数自由度。
+\item 递推 $c_0=c_1=1,c_n=c_{n-1}+c_{n-2}$。先由归纳 $0<c_n\le2^n$ 知在 $|z|<1/2$ 收敛；在此圆内乘级数得 $(1-z-z^2)f(z)=1$。右侧有理函数在中心最近的极点 $\alpha=(\sqrt5-1)/2$，另一极点 $\beta=-(\sqrt5+1)/2$ 更远；由 Taylor 定理在 $|z|<\alpha$ 收敛，而若半径更大将使 $\alpha$ 可去，矛盾。故半径 $\alpha$。
+\item 给定 $\varepsilon>0$，由 $f$ 在闭盘一致连续，选 $r<1$ 充分接近1，使 $\sup_{|z|\le1}|f(rz)-f(z)|<\varepsilon/2$。函数 $f(rz)$ 在 $|z|<1/r$ 全纯，其 Taylor 多项式对闭单位盘一致逼近，选部分和 $P$ 误差小于 $\varepsilon/2$。三角不等式得 $\sup|P-f|<\varepsilon$。
+\item (1) $3z/[(2-z)(2z-1)]=2/(2-z)+1/(2z-1)$，故在 $1/2<|z|<2$，
+$\sum_{n=0}^{\infty}z^n/2^n+\sum_{n=1}^{\infty}z^{-n}/2^n$。
+(2) 令 $t=z-\ii$，$1/[z^2(z-\ii)]=-t^{-1}(1-\ii t)^{-2}
+=-\sum_{n\ge0}(n+1)\ii^nt^{n-1}$，$0<|t|<1$。
+(3) 部分分式为 $1+3/(z+2)-8/(z+3)$。当 $2<|z|<3$，
+\[
+ 1+3\sum_{n\ge0}(-2)^nz^{-n-1}
+ -\frac83\sum_{n\ge0}(-z/3)^n.
+\]
+当 $|z|>3$，改为
+$1+\sum_{n\ge0}[3(-2)^n-8(-3)^n]z^{-n-1}$。
+(4) $\sin\alpha z=\alpha z-\alpha^3 z^3/6+O(z^5)$，同理展开分母并相除，
+\[
+ \frac{\sin\alpha z}{z^3\sin\beta z}
+ =\frac{\alpha}{\beta z^3}
+  +\frac{\alpha(\beta^2-\alpha^2)}{6\beta z}+O(z).
+\]
+被除比为偶解析函数，故无 $z^{-2}$ 项；最近非零分母零点在 $\pm\pi/\beta$，题设环内成立。
+\item (1) 在 $|z|<1$ 选中心实值 $-\ln2$ 的分支，
+\[
+ \log\frac{z-1}{z-2}=-\ln2-\sum_{n\ge1}\frac{1-2^{-n}}n z^n .
+\]
+在 $|z|>2$ 选无穷远趋0的分支，则
+$\sum_{n\ge1}(2^n-1)/(nz^n)$；原答案漏 $n$。其他对数支加 $2\pi\ii k$。
+(2) 在 $|z|<1$，$1/(1-z)=1+z+z^2+z^3+\cdots$，代指数得
+$e(1+z+\frac32z^2+\frac{13}6z^3+O(z^4))$。
+在 $|z|>1$，令 $t=1/z$，$1/(1-z)=-t-t^2-t^3+O(t^4)$，故
+$1-t-\frac12t^2-\frac16t^3+O(t^4)$，原答案正号错误。
+(3) 令 $t=z-1$，部分分式
+\[
+ \frac1{1+z^2}=\sum_{n\ge0}
+ \frac{(-1)^n\sin((n+1)\pi/4)}{(\sqrt2)^{n+1}}t^n,\quad |t|<\sqrt2 .
+\]
+由 $1/(1\mp\ii+t)$ 分别展开、相减除以 $2\ii$ 得到，系数 $n=0$ 为 $1/2$、$n=3$ 为0。
+\item 须假设 $f$ 非恒零且有趋向 $a$ 的互异零点列。若 $a$ 可去，延拓后由恒等定理全域恒零；若极点，$|f|\to\infty$，充分近无零点。均矛盾，故为本性奇点。若 $f\equiv0$，原字面结论为假。
+\item 边界应为 $f(a+Re^{\ii t})=0$。Laurent 系数
+$c_n=(2\pi\ii)^{-1}\int_{|\zeta-a|=\rho} f(\zeta)(\zeta-a)^{-n-1}\mathrm d\zeta$ 与 $\rho$ 无关。令 $\rho\uparrow R$，由闭环一致连续和固定整数 $n$ 的核一致收敛，积分趋外边界积分0；故所有 $c_n=0$，$f\equiv0$。无需假设内边界为零。
+\item 令 $g=(z-a)f$，其极限0，故 $g$ 可去且延拓值0。Taylor 展开给 $g=(z-a)h(z)$，其中 $h$ 在中心解析；去心域 $h=f$，故 $f$ 可去。
+\item 在外域展开 $f=\varphi+\psi$，$\varphi$ 为非负幂部分（因外半径无穷而为整函数），$\psi$ 为负幂部分（趋0）。外域上 $\operatorname{Re}\varphi=\operatorname{Re}f-\operatorname{Re}\psi$ 在充分大圆外有界，紧圆内亦有界。因此整函数 $e^\varphi$ 有界，由 Liouville 为非零常数，得 $\varphi'=0$，故 $\varphi$ 常数。于是 $f$ 在无穷远有有限极限并可去。该证明按题目要求使用主要部分，未假设 $f$ 自身有界。
+\item 有限个孤立点附近 $f$ 有界，由可去定理逐个延拓，得到有界整函数（补点值也满足同一界），由 Liouville 为常数。
+\item 对任 $0<r<1$，$g(w)=f(w)/w$ 在0补 $f'(0)$ 后全纯，在 $|w|\le r$ 有界 $M_r$。故 $|z|\le r$ 时 $|f(z^n)|\le M_r r^n$，由判别法在每个紧子圆盘上一致绝对收敛，和函数全纯。原提示直接用 $|f(z^n)|\le|z^n|$ 缺少 $|f|\le1$ 假设。
+\item 几何级数 $\sum_{n\ge0}[z(1+z)]^n$ 恰在 $|z(1+z)|<1$ 收敛（边界通项模1，外部不趋零），和为 $1/(1-z-z^2)$。若 $|z|<\alpha$，则 $|z(1+z)|\le|z|(1+|z|)<\alpha(1+\alpha)=1$，故含第11题收敛圆，且严格更大（例如 $z=-1$）。
+\item 设 $\alpha,\beta$ 如第11题，则 $1-z-z^2=-(z-\alpha)(z-\beta)$。Cauchy 系数公式
+$c_n=(2\pi\ii)^{-1}\int_{|z|=\rho}[z^{n+1}(1-z-z^2)]^{-1}\mathrm dz$，$0<\rho<\alpha$。用圆外 Cauchy 定理变形至包围三点的大圆；大圆积分模 $O(R^{-n-2})\to0$，故原小圆贡献等于另两极点小圆贡献的负和。由简单极点的 Cauchy 公式，
+\[
+ c_n=\frac{\alpha^{-n-1}-\beta^{-n-1}}{\alpha-\beta}
+ =\frac1{\sqrt5}\left[
+ \left(\frac{1+\sqrt5}2\right)^{n+1}
+ -\left(\frac{1-\sqrt5}2\right)^{n+1}\right].
+\]
+代 $n=0,1$ 均为1，且两底数满足 $t^2=t+1$，复核递推无误。
+\end{enumerate}
+
 \end{document}
