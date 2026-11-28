@@ -1397,64 +1397,171 @@ A=\operatorname{diag}(1,-1,0),\qquad B=\operatorname{diag}(0,0,1).
 % SOURCE-CHAPTER 12
 \guidechapter{12}{正定矩阵、Schur 补与矩阵不等式}{对称正定矩阵、谱定理、合同与 Schur 补}
 \guideitem{Hadamard 等号与相关矩阵}{证明}{3}{
-把 $A$ 写成 Gram 矩阵并用 Gram–Schmidt 逐次估计体积；取等恰需 Gram 向量两两正交。对角为 $1$ 时 $\operatorname{tr}A^2-n$ 等于非对角元素平方和；相关矩阵集合的闭包紧，行列式趋 $1$ 迫使该量趋零。
+令 $A=V^{\mathsf T}V$，其中 $V=A^{1/2}$ 的列向量为 $v_i$。对这些独立向量作 Gram--Schmidt 正交化，得到非零正交向量 $w_i$，有 $\det A=\prod_i\|w_i\|^2$，且 $\|w_i\|\le\|v_i\|$。故 $\det A\le\prod_i a_{ii}$。取等恰需每一步投影分量为零，即各 $v_i$ 两两正交，等价于 $A$ 为对角阵。若对角全为一，则
+\[
+\operatorname{tr}(A^2)-n=\|A-I\|_F^2=\sum_{i\ne j}a_{ij}^2.
+\]
+设固定阶数的此类矩阵序列满足行列式趋于一。由于半正定性给 $|a_{ij}|\le1$，其闭包是紧的半正定单位对角矩阵集合。每个收敛子列的极限仍有行列式一，因而正定；由 Hadamard 等号条件，极限只能为 $I$。紧致性遂保证整个序列趋于 $I$，上述偏离量趋于零。
 }
 \guideitem{反序的矩阵求逆}{证明}{2}{
-合同化为 $I\preceq A^{-1/2}BA^{-1/2}$ 后比较特征值的倒数，再返向推导。由 $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$ 得其核为 $B\ker(B-A)$。
+设 $C=A^{-1/2}BA^{-1/2}>0$。$A\preceq B$ 等价于 $C\succeq I$，由谱定理等价于 $C^{-1}\preceq I$；再作合同便得 $B^{-1}\preceq A^{-1}$，逆向推导相同。记 $D=B-A\succeq0$，则
+\[
+A^{-1}-B^{-1}=A^{-1}DB^{-1},\qquad
+\ker(A^{-1}-B^{-1})=B\ker D=A\ker D.
+\]
+最后一个等号因为 $Dz=0$ 时 $Az=Bz$。例如对满行秩约束 $Fx=b$，正定能量 $x^{\mathsf T}Ax$ 的最小值为 $b^{\mathsf T}(FA^{-1}F^{\mathsf T})^{-1}b$（由正规方程或配方得出）。当 $A\preceq B$ 时，先对 $A,B$ 使用反序求逆，再作 $F$ 合同压缩并再次求逆，得到 $(FA^{-1}F^{\mathsf T})^{-1}\preceq(FB^{-1}F^{\mathsf T})^{-1}$，从而约束最小能量随权矩阵单调增加。
 }
 \guideitem{对数行列式的严格凹性}{证明}{2}{
-令 $X=A+t(B-A)$、$E=B-A$。二阶导数为 $-\|X^{-1/2}EX^{-1/2}\|_F^2$，$A\ne B$ 时每处严格小于零。
+设 $E=B-A$、$X(t)=A+tE$。对 $0\le t\le1$，正定锥的凸性保证 $X(t)>0$。由 Jacobi 行列式微分公式及 $(X^{-1})'=-X^{-1}EX^{-1}$，
+\[
+(\log\det X)'=\operatorname{tr}(X^{-1}E),\qquad
+(\log\det X)''=-\|X^{-1/2}EX^{-1/2}\|_F^2.
+\]
+第二式使用迹的循环性以及 $X^{-1/2}EX^{-1/2}$ 的对称性。故二阶导数非正，得到
+\[
+\log\det((1-t)A+tB)\ge(1-t)\log\det A+t\log\det B.
+\]
+若 $A\ne B$，则 $E\ne0$，可逆合同保证 Frobenius 范数严格正，故在整段上严格凹，内部点不等式严格；若 $A=B$，函数恒定，处处取等。两端点总取等。
 }
 \guideitem{正定块矩阵的谱范数判据}{计算}{3}{
-合同化对角块为单位阵，非对角块为 $Z=A^{-1/2}XB^{-1/2}$。条件为 $\|Z\|_2\le1$，核由形为 $(-Zv,v)$ 的向量给出，其中 $Z^{\mathsf T}Zv=v$；再回拉原坐标。
+令 $Z=A^{-1/2}XB^{-1/2}$。以 $\operatorname{diag}(A^{-1/2},B^{-1/2})$ 作合同，将原矩阵化为 $M_0=\begin{psmallmatrix}I&Z\\Z^{\mathsf T}&I\end{psmallmatrix}$。其 Schur 补为 $I-Z^{\mathsf T}Z$，故半正定的充要条件为 $\|Z\|_2\le1$，正定的充要条件为 $\|Z\|_2<1$。求核时，第一块方程给 $w=-Zv$，第二块方程给 $(I-Z^{\mathsf T}Z)v=0$。因此原矩阵零空间恰为
+\[
+\left\{\begin{pmatrix}-A^{-1/2}Zv\\B^{-1/2}v\end{pmatrix}:\
+v\in\ker(I-Z^{\mathsf T}Z)\right\}.
+\]
+即边界奇异值一所对应的右奇异子空间；$Zv$ 为对应左奇异向量。核维数等于奇异值一的重数，若严格小于一则核为零。
 }
 \guideitem{正定秩一更新的边界}{计算}{3}{
-令 $\gamma=u^{\mathsf T}A^{-1}u$。$u\ne0$ 时要求 $1+t\gamma>0$，行列式乘该因子。逆的极项为 $-t A^{-1}uu^{\mathsf T}A^{-1}/(1+t\gamma)$；$u=0$ 时一切不变。
+若 $u=0$，更新恒为 $A$，全部实数 $t$ 均正定。否则置 $v=A^{-1/2}u$、$\gamma=\|v\|^2=u^{\mathsf T}A^{-1}u>0$。合同化后为 $I+tvv^{\mathsf T}$，其在 $v$ 方向的特征值为 $1+t\gamma$、正交补上均为一，故正定区间为 $t>t_0=-1/\gamma$。由矩阵行列式引理及直接乘法验证，
+\[
+\det(A+tuu^{\mathsf T})=\det A(1+t\gamma),\quad
+(A+tuu^{\mathsf T})^{-1}=A^{-1}-\frac{t}{1+t\gamma}ww^{\mathsf T},
+\]
+其中 $w=A^{-1}u$。将 $t=t_0+s$ 代入逆式，得到精确分解
+\[
+(A+tuu^{\mathsf T})^{-1}
+=\frac{ww^{\mathsf T}}{\gamma^2(t-t_0)}
++A^{-1}-\frac{ww^{\mathsf T}}{\gamma}.
+\]
+因此从正定区间趋向有限端点时，首项为秩一正半定发散项，剩余项有界；端点矩阵的核为 $\mathbb Rw$。
 }
 \guideitem{逆的矩阵凸性与取等}{证明}{3}{
-令 $C=A^{-1/2}BA^{-1/2}$。两边之差合同于 $f(C)$，$f(\lambda)=(\lambda-1)^2/(2\lambda(1+\lambda))$。差矩阵的核为 $A\ker(B-A)$。
+令 $C=A^{-1/2}BA^{-1/2}>0$，并记差矩阵为 $D=\tfrac12(A^{-1}+B^{-1})-((A+B)/2)^{-1}$。直接代入得
+\[
+D=A^{-1/2}f(C)A^{-1/2},\qquad
+f(s)=\frac{(s-1)^2}{2s(1+s)}.
+\]
+因为 $s>0$ 时 $f(s)\ge0$，谱定理给 $D\succeq0$。又 $f(s)=0$ 当且仅当 $s=1$，所以 $\ker f(C)=\ker(C-I)$。从合同变换得到 $\ker D=A^{1/2}\ker(C-I)=A\ker(B-A)$：确实 $(C-I)z=0$ 等价于 $(B-A)A^{-1/2}z=0$。对固定向量 $x$，两边二次型取等恰需 $Dx=0$，即 $(B-A)A^{-1}x=0$，亦等价于 $A^{-1}x=B^{-1}x$。整个矩阵不等式取等当且仅当 $A=B$。
 }
 \guideitem{Kantorovich 不等式}{证明}{3}{
-记最小、最大特征值为 $m,M$。用 $s+mM/s\le m+M$ 对单位向量的谱权求平均，再用定和乘积上界，最优常数 $(M+m)^2/(4Mm)$。$m<M$ 时权重仅在两端且各为一半；$m=M$ 时 $A=mI$，每个非零向量均取等。
+记 $m=\lambda_{\min}(A)>0$、$M=\lambda_{\max}(A)$。将 $b$ 归一化为单位向量，在正交特征基下令权重 $p_i=|b_i|^2$，则 $\sum_i p_i=1$。设 $a=\sum_i p_i\lambda_i$、$c=\sum_i p_i/\lambda_i$。由 $(M-s)(s-m)\ge0$ 得 $s+mM/s\le M+m$，故 $a+mMc\le M+m$。再由算术几何平均不等式，
+\[
+ac\le\frac{(a+mMc)^2}{4mM}\le\frac{(M+m)^2}{4mM}.
+\]
+若 $m<M$，两次取等要求谱权重只落在 $m,M$ 两端，且 $a=mMc$。记最小谱空间的权重为 $p$，代入得 $(M-m)(1-2p)=0$，即 $p=1/2$。所以全部取等向量恰为 $b=b_m+b_M$，其中 $b_m\in E_m,b_M\in E_M$ 且 $\|b_m\|=\|b_M\|>0$；恢复任意非零整体尺度不影响比值。该类向量存在，故常数最优。若 $m=M$，则 $A=mI$，比值恒为一，每个非零向量均取等。
 }
 \guideitem{Schur 逐项乘积}{证明}{3}{
-若 $A,B$ 的 Gram 向量为 $a_i,b_i$，则逐项积是 $a_i\otimes b_i$ 的 Gram 矩阵。$A$ 正定时 $a_i$ 独立，用其对偶泛函分离各项，再用 $b_i\ne0$ 得正定。
+取 Gram 表示 $a_{ij}=\langle u_i,u_j\rangle$、$b_{ij}=\langle v_i,v_j\rangle$（由半正定平方根存在）。在张量积欧氏空间中令 $w_i=u_i\otimes v_i$，则 $\langle w_i,w_j\rangle=a_{ij}b_{ij}$。故 $A\circ B$ 是 Gram 矩阵，必半正定，且
+\[
+\operatorname{rank}(A\circ B)=\dim\operatorname{span}\{u_i\otimes v_i:1\le i\le n\}.
+\]
+若 $A$ 正定，$u_i$ 独立；若 $B$ 各对角元正，则 $\|v_i\|^2=b_{ii}>0$。假设 $\sum_i c_i u_i\otimes v_i=0$，取 $u_i$ 张成空间上的对偶泛函 $\phi_j$，满足 $\phi_j(u_i)=\delta_{ij}$，施加 $\phi_j\otimes I$ 得 $c_jv_j=0$，于是 $c_j=0$。所以所有 $w_i$ 独立，Gram 矩阵正定。条件中允许 $B$ 奇异；若某个 $b_{ii}=0$，则对应 $w_i=0$，正定性不可能成立。
 }
 \guideitem{负秩二更新的惯性}{计算}{2}{
-合同后为 $I-VV^{\mathsf T}$，$V=A^{-1/2}U$。设全阶数为 $N$，$V^{\mathsf T}V$ 的两特征值为 $\mu_1,\mu_2>0$。惯性为 $(N-2+\#\{i:\mu_i<1\},\#\{i:\mu_i>1\},\#\{i:\mu_i=1\})$；任选两正交列并改变长度，实现负惯性 $0,1,2$。
+令 $V=A^{-1/2}U$，则 $A-UU^{\mathsf T}$ 合同于 $I-VV^{\mathsf T}$。由于 $U$ 两列独立，$V$ 满列秩。设 $2$ 阶正定矩阵 $G=V^{\mathsf T}V=U^{\mathsf T}A^{-1}U$ 的特征值为 $\mu_1,\mu_2>0$。$VV^{\mathsf T}$ 的非零特征值恰为这两个值，且在 $\ker V^{\mathsf T}$ 上为零，故
+\[
+\operatorname{In}(A-UU^{\mathsf T})
+=(n-2+\#\{\mu_i<1\},\#\{\mu_i>1\},\#\{\mu_i=1\}).
+\]
+也可由奇异值分解直接验证。为实现负惯性 $0,1,2$，取两个正交单位向量 $e_1,e_2$，令 $U=A^{1/2}[s_1e_1,s_2e_2]$，其中 $s_i>0$。此时 $G=\operatorname{diag}(s_1^2,s_2^2)$，分别取零个、一个、两个 $s_i>1$，其余取 $s_i<1$ 即可。若取 $s_i=1$ 则相应产生零方向。
 }
 \guideitem{Cholesky 分解及零主元}{构造}{2}{
-递归取正平方根与 Schur 补。半正定情形若首主元为零，其同行同列的剩余元素均为零，令该列因子为零然后递归。正定时每步主元正，故唯一。第 590 题的规范要求使零主元对应的因子列唯一为零；非零主元时取正根，继续归纳即可。
+对正定矩阵按首坐标分块 $A=\begin{psmallmatrix}a&b^{\mathsf T}\\b&C\end{psmallmatrix}$。因 $a>0$，令 $\ell=\sqrt a$、$v=b/\ell$，Schur 补 $C-vv^{\mathsf T}$ 正定。若递归得其分解 $L_0L_0^{\mathsf T}$，则
+\[
+L=\begin{pmatrix}\ell&0\\v&L_0\end{pmatrix}
+\]
+满足 $A=LL^{\mathsf T}$。一阶情形显然，归纳证明存在；比较首元与首列，正对角要求强制 $\ell=\sqrt a,v=b/\ell$，再由归纳得唯一。若 $A\succeq0$，当 $a>0$ 时 Schur 补半正定，仍可递归；当 $a=0$ 时，所有 $2$ 阶主子式非负强制 $b=0$，于是把因子的首列置零并分解 $C$，绝不能除以零主元。第590题若要求对角非负且每个零对角元对应因子列全零，则 $a=0$ 时首列唯一为零，$a>0$ 时仍由正根唯一确定首列。递归即证明此规范下的半正定分解存在且唯一；不加零列规范时一般不唯一。
 }
 \guideitem{Loewner 次序下的行列式}{证明}{2}{
-合同后 $A^{-1/2}BA^{-1/2}\succeq I$，全部特征值至少为 $1$，等号只在 $A=B$。若 $A$ 奇异则 $\det A=0$，等号恰需 $B$ 也奇异；若仍要求 $B\succ0$ 则严格。
+设 $C=A^{-1/2}BA^{-1/2}\succeq I$，所有特征值 $\lambda_i(C)\ge1$，故
+\[
+\det B/\det A=\det C=\prod_i\lambda_i(C)\ge1.
+\]
+取等当且仅当全部 $\lambda_i(C)=1$，由对称谱定理得 $C=I$，即 $B=A$。若改为奇异 $A\succeq0$ 并仍假设 $A\preceq B$，则 $B\succeq0$，且 $\det A=0\le\det B$。此时等号只要求 $B$ 也奇异，不再强制 $A=B$，例如 $\operatorname{diag}(0,1)\preceq\operatorname{diag}(0,2)$。若 $B$ 正定，仍严格不等。并且半正定次序给 $\ker B\subseteq\ker A$：若 $Bx=0$，则 $0\le x^{\mathsf T}Ax\le0$，故 $Ax=0$。
 }
 \guideitem{半正定乘积的迹}{证明}{1}{
-$\operatorname{tr}(AB)=\|A^{1/2}B^{1/2}\|_F^2$，为零即两像正交，等价于 $AB=0$。正定反例取对角 $A=\operatorname{diag}(1,2)$ 和 $B=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$。
+由正半定平方根及迹循环性，
+\[
+\operatorname{tr}(AB)=\operatorname{tr}(B^{1/2}AB^{1/2})
+=\|A^{1/2}B^{1/2}\|_F^2\ge0.
+\]
+若取等，则 $A^{1/2}B^{1/2}=0$，左右分别乘 $A^{1/2},B^{1/2}$ 得 $AB=0$；反之 $AB=0$ 显然使迹为零。因此等价于 $\operatorname{im}B\subseteq\ker A$，即两矩阵的像空间互相正交。正定矩阵乘积不必对称，例如 $A=\operatorname{diag}(1,2)$、$B=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$，二者均正定，而 $AB=\begin{psmallmatrix}2&1\\2&4\end{psmallmatrix}$ 不对称。它仍与正定对称矩阵 $A^{1/2}BA^{1/2}$ 相似，故这与其具有正实特征值并不矛盾。
 }
 \guideitem{压缩与逆矩阵的比较}{证明}{3}{
-扩充 $U$ 为正交基，在分块矩阵中逆的左上块为 $(A_{11}-A_{12}A_{22}^{-1}A_{21})^{-1}$。比较得不等式，等号当且仅当 $A_{12}=0$，即列空间 $A$ 不变。
+若 $U$ 满列秩，则任意非零 $y$ 有 $Uy\ne0$，故 $y^{\mathsf T}U^{\mathsf T}AUy>0$。若进一步 $U^{\mathsf T}U=I$，用 $W$ 将 $U$ 扩充为正交阵 $Q=[U,W]$，写
+\[
+Q^{\mathsf T}AQ=\begin{pmatrix}C&E\\E^{\mathsf T}&D\end{pmatrix}.
+\]
+在 $W$ 非空时，$D>0$，分块逆公式给 $U^{\mathsf T}A^{-1}U=(C-ED^{-1}E^{\mathsf T})^{-1}$。Schur 补正定且不大于 $C=U^{\mathsf T}AU$，由反序求逆得所需不等式。矩阵取等当且仅当 $ED^{-1}E^{\mathsf T}=0$，即 $E=0$，等价于 $\operatorname{im}U$ 被 $A$ 保持。若 $U$ 为方形正交阵，补空间为空，直接恒等式取等，亦符合不变性判据。
 }
 \guideitem{线性约束的正定能量}{计算}{2}{
-解为 $A^{-1}U(U^{\mathsf T}A^{-1}U)^{-1}y$，值为 $y^{\mathsf T}(U^{\mathsf T}A^{-1}U)^{-1}y$。它是关于 $A$ 的线性函数族在固定约束上的下确界，因此凹。
+设 $G=U^{\mathsf T}A^{-1}U>0$。令
+\[
+x_*=A^{-1}UG^{-1}y.
+\]
+则 $U^{\mathsf T}x_*=y$，故可行。任意其他可行点为 $x_*+h$，其中 $U^{\mathsf T}h=0$，从而 $h^{\mathsf T}Ax_*=h^{\mathsf T}UG^{-1}y=0$。展开能量得 $(x_*+h)^{\mathsf T}A(x_*+h)=x_*^{\mathsf T}Ax_*+h^{\mathsf T}Ah$，故唯一最小点为 $x_*$，最小值为 $y^{\mathsf T}G^{-1}y$。固定 $U,y$，记此值为 $m(A)$。对 $0\le t\le1$，每个可行 $x$ 都满足
+\[
+x^{\mathsf T}((1-t)A+tB)x\ge(1-t)m(A)+tm(B).
+\]
+在同一非空约束集取下确界即得 $m((1-t)A+tB)\ge(1-t)m(A)+tm(B)$，所以它关于正定权矩阵为凹函数。
 }
 \guideitem{矩阵几何平均及正定唯一性}{证明}{3}{
-设 $Y=A^{-1/2}XA^{-1/2}$，则 $Y^2=A^{-1/2}BA^{-1/2}$，取唯一正定平方根。原方程等价于 $XB^{-1}X=A$，说明对称性；交换时为 $(AB)^{1/2}$。
+令 $Y=A^{-1/2}XA^{-1/2}$，则 $X>0$ 等价于 $Y>0$，原方程化为 $Y^2=A^{-1/2}BA^{-1/2}$。正定矩阵具有唯一正定平方根，因此唯一解为
+\[
+X=A^{1/2}(A^{-1/2}BA^{-1/2})^{1/2}A^{1/2}.
+\]
+唯一性可由谱定理说明：任意正定平方根与其平方交换，在每个平方的特征空间上只能取对应的正平方根标量。又原方程给 $B^{-1}=X^{-1}AX^{-1}$，于是 $XB^{-1}X=A$；由交换 $A,B$ 后的正定解唯一性，所得解相同。若 $A,B$ 可交换，两实对称矩阵可在同一正交基下对角化，此时逐项计算得 $X=(AB)^{1/2}=A^{1/2}B^{1/2}$。不交换时不能直接使用后两个乘积公式。
 }
 \guideitem{互补半正定矩阵的同时合同}{构造}{1}{
-先将 $A+B$ 合同为 $I$，再正交对角化变换后的 $A$，另一对角阵为其逐项补到 $1$。核交为零由和正定。
+若 $x\in\ker A\cap\ker B$，则 $(A+B)x=0$；由于和正定，必有 $x=0$。令 $D=A+B>0$、$C=D^{-1/2}AD^{-1/2}$，则 $0\preceq C\preceq I$，且 $D^{-1/2}BD^{-1/2}=I-C$。取正交矩阵 $Q$ 使 $Q^{\mathsf T}CQ=\operatorname{diag}(\lambda_i)$，其中 $0\le\lambda_i\le1$。置 $S=D^{-1/2}Q$，得到
+\[
+S^{\mathsf T}AS=\operatorname{diag}(\lambda_i),\qquad
+S^{\mathsf T}BS=\operatorname{diag}(1-\lambda_i).
+\]
+这就是所求同时合同，两个对角元逐位相加恒为一。$\lambda_i=0$ 的个数为 $A$ 的零惯性指数，$\lambda_i=1$ 的个数为 $B$ 的零惯性指数；两者不会在同一坐标同时为零。
 }
 \guideitem{分块正定行列式的严格界}{证明}{2}{
-将行列式比值写为 $\prod_j(1-\sigma_j^2)$，其中 $\sigma_j$ 是 $A_{11}^{-1/2}CA_{22}^{-1/2}$ 的奇异值。若 $C\ne0$，比值至多 $1-\sigma_1^2<1$。
+由于 $A>0$，两个主块均正定，且 Schur 补 $S=A_{22}-C^{\mathsf T}A_{11}^{-1}C>0$。令 $Z=A_{11}^{-1/2}CA_{22}^{-1/2}$，则 $S=A_{22}^{1/2}(I-Z^{\mathsf T}Z)A_{22}^{1/2}$，故 $Z$ 的奇异值均小于一。块行列式公式给
+\[
+\frac{\det A}{\det A_{11}\det A_{22}}
+=\det(I-Z^{\mathsf T}Z)=\prod_j(1-\sigma_j^2)\le1.
+\]
+此处可将奇异值列表补零至右侧块的阶数。等号恰当且仅当所有 $\sigma_j=0$，即 $C=0$。若 $C\ne0$，令 $\sigma_{\max}=\|Z\|_2>0$，由于其余因子都不大于一且严格正，得到更强的比例界 $\det A/(\det A_{11}\det A_{22})\le1-\sigma_{\max}^2<1$。若 $Z$ 秩一，该比例上界即取等。
 }
 \guideitem{对角占优矩阵的核}{证明}{3}{
-能量是各行占优余量乘 $x_i^2$，加上各边的 $|a_{ij}|(x_i+\operatorname{sgn}(a_{ij})x_j)^2$。核恰满足严格占优顶点为零、每条边的对角符号约束。
+令 $d_i=a_{ii}-\sum_{j\ne i}|a_{ij}|\ge0$。由于 $A$ 对称，直接展开得
+\[
+x^{\mathsf T}Ax=\sum_i d_ix_i^2+
+\sum_{i<j,\ a_{ij}\ne0}|a_{ij}|(x_i+\operatorname{sgn}(a_{ij})x_j)^2.
+\]
+因此 $A\succeq0$。又半正定矩阵满足 $Ax=0$ 当且仅当能量为零，故核由 $x_i=0$（当 $d_i>0$）及每条非零边的关系 $x_j=-\operatorname{sgn}(a_{ij})x_i$ 精确刻画。进一步在非零边构成的图中，若某连通分量有严格占优顶点，则零值沿边传播至整个分量。若无严格占优顶点，任选根顶点值 $c$，沿路径乘以各边符号 $-\operatorname{sgn}(a_{ij})$ 即确定其余值；若任一闭路的这些符号乘积为 $-1$，则强制 $c=0$，否则路径赋值一致，恰有一个自由参数。故核维数等于无严格占优顶点且每条闭路符号乘积均为 $+1$ 的连通分量数（孤立顶点也按此规则）。
 }
 \guideitem{逆迹的单调与凸性}{证明}{2}{
-令 $X=A+tB$。一阶为 $-\operatorname{tr}(X^{-1}BX^{-1})<0$，二阶为 $2\operatorname{tr}(X^{-1}BX^{-1}BX^{-1})>0$，用正定平方根将其写成正量。
+令 $X=A+tB>0$（$t\ge0$），$f(t)=\operatorname{tr}X^{-1}$。求导得到
+\[
+f'(t)=-\operatorname{tr}(X^{-1}BX^{-1}),\qquad
+f''(t)=2\operatorname{tr}(X^{-1}BX^{-1}BX^{-1}).
+\]
+设 $C=X^{-1/2}BX^{-1/2}>0$，则两式分别为 $-\operatorname{tr}(X^{-1/2}CX^{-1/2})$ 与 $2\operatorname{tr}(X^{-1/2}C^2X^{-1/2})$。在 $C$ 的正交特征基 $v_i$ 中，设特征值为 $\gamma_i>0$，迹分别为 $-\sum_i\gamma_i v_i^{\mathsf T}X^{-1}v_i$ 与 $2\sum_i\gamma_i^2v_i^{\mathsf T}X^{-1}v_i$，其中各权重严格正。因此一阶导严格负，二阶导严格正，证明严格递减与严格凸；此论证不要求 $A,B$ 可交换。
 }
 \guideitem{固定对角的行列式最值}{计算}{2}{
-Hadamard 给最大值 $\prod d_i$，仅对角阵实现。$n=1$ 最小值也是 $d_1$；$n\ge2$ 固定其余元素，令首二坐标相关系数趋 $1$，行列式趋零且始终为正。
+由 Hadamard 不等式，$\det A\le\prod_{i=1}^n d_i$，等号当且仅当 $A$ 为对角阵，因此唯一最大者为 $\operatorname{diag}(d_i)$。若 $n=1$，可行矩阵只有 $[d_1]$，最大值与下确界均为 $d_1$，且达到。若 $n\ge2$，令
+\[
+A_\rho=\begin{pmatrix}d_1&\rho\sqrt{d_1d_2}\\
+\rho\sqrt{d_1d_2}&d_2\end{pmatrix}
+\oplus\operatorname{diag}(d_3,\ldots,d_n),\qquad |\rho|<1.
+\]
+首块由正主元及正行列式知正定，其余块也正定，故矩阵可行且 $\det A_\rho=(1-\rho^2)\prod_i d_i$。令 $\rho\uparrow1$，行列式趋于零。正定矩阵行列式严格正，因此下确界为零但没有最小者。若扩展至半正定闭包，零下界可达到，全部最小者恰为具有指定对角的奇异半正定矩阵。
 }
 % SOURCE-CHAPTER 13
 \guidechapter{13}{奇异值分解、广义逆与低秩逼近}{奇异值分解、正交投影、矩阵范数}
