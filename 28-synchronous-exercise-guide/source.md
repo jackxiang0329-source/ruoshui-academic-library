@@ -1185,7 +1185,7 @@ $$
 4. 若 $|\beta| < 1$ ，求证：
 
 $$
-\left| \frac {\alpha - \beta}{1 - \overline {{\alpha}} \beta} \right| \quad \left\{ \begin{array}{l l} = 1, & \text {当} | \alpha | = 1, \\ <   1, & \text {当} | \alpha | <   1, \\ > 1, & \text {当} | \alpha | > 1. \end{array} \right.
+\left|\frac{\alpha-\beta}{1-\bar\alpha\beta}\right|\quad\begin{cases}=1,&|\alpha|=1,\\<1,&|\alpha|<1,\\>1,&|\alpha|>1,\ 1-\bar\alpha\beta\ne0.\end{cases}
 $$
 
 5. 满足下列关系的点 $z$ 的轨迹是什么? 如果是区域, 是单连通还是多连通?
@@ -1209,7 +1209,7 @@ $$
 ## 参考答案
 
 1. 解：(1) $z = \cos\left(\frac{-\pi}{3}\right) + i \sin\left(\frac{-\pi}{3}\right) = e^{i\left(-\frac{\pi}{3}\right)}$ ,
-Arg $z = -\frac{\pi}{3} + 2k\pi, k = 0, \pm 1, \pm 2, \cdots$ (2) $z = (\sqrt{2} - i)^{3}$ , $|z|=|\sqrt{2}-i|^{3}=3\sqrt{3}$ , $\arg(\sqrt{2}-i)^{3}=\arctan\frac{5}{\sqrt{2}}-\pi,$ 
+$\arg z=-\pi/3+2k\pi$。第(2)问题面写 $\sqrt z=(\sqrt2-i)^3$，按任一平方根解释得 $z=(\sqrt2-i)^6=-23+10\sqrt2 i$，模27；若按原解题面 $z=(\sqrt2-i)^3=-\sqrt2-5i$，模 $3\sqrt3$。题面歧义待核原页。
 
 $$
 \begin{array}{r l} & {\therefore \mathrm{Arg} (\sqrt {2} - \mathrm{i}) ^ {3} = \arctan \frac {5}{\sqrt {2}} - \pi + 2 k \pi , k = 0, \pm 1, \pm 2, \dots ,} \\ & {z = (\sqrt {2} - \mathrm{i}) ^ {3} = 3 \sqrt {3} \mathrm{e} ^ {\mathrm{i} \left(\arctan \frac {5}{\sqrt {2}} - \pi\right)}} \\ & {= 3 \sqrt {3} \Big [ \cos \Big (\arctan \frac {5}{\sqrt {2}} - \pi \Big) + \mathrm{i} \sin \Big (\arctan \frac {5}{\sqrt {2}} - \pi \Big) \Big ].} \\ & {(3) z = 1 + \sin \alpha + \mathrm{i} \cos \alpha} \\ & {\qquad = 1 + \cos \Big (\frac {\pi}{2} - \alpha \Big) + \mathrm{i} \sin \Big (\frac {\pi}{2} - \alpha \Big)} \\ & {\qquad = 2 \cos^ {2} \Big (\frac {\pi}{4} - \frac {\alpha}{2} \Big) + \mathrm{i} 2 \cos \Big (\frac {\pi}{4} - \frac {\alpha}{2} \Big) \sin \Big (\frac {\pi}{4} - \frac {\alpha}{2} \Big)} \\ & {\qquad = 2 \cos \Big (\frac {\pi}{4} - \frac {\alpha}{2} \Big) \Big [ \cos \Big (\frac {\pi}{4} - \frac {\alpha}{2} \Big) + \mathrm{i} \sin \Big (\frac {\pi}{4} - \frac {\alpha}{2} \Big) \Big ],} \end{array}
@@ -1245,7 +1245,7 @@ $$
 
 (2) 当 $|\alpha| < 1$ , $|\beta| < 1$ 时, 有 $\left|\frac{\alpha - \beta}{1 - \overline{\alpha}\beta}\right| < 1$ , 此时证明思路同课本第 18 页例 1.11 相同.
 
-(3) 当 $\left|\alpha\right|>1,\left|\beta\right|<1$ 时, 思路也同(2)类似.
+(3) 当 $|\alpha|>1$ 时，还须 $1-\bar\alpha\beta\ne0$。由 $|1-\bar\alpha\beta|^2-|\alpha-\beta|^2=(1-|\alpha|^2)(1-|\beta|^2)<0$ 得商模大于1。
 
 5. 解: (1) 满足条件的点 z 的轨迹是过点 $(0,3)$ 且平行于实轴的一条直线 (如图 1-21); 不是区域.
 
@@ -1290,7 +1290,7 @@ $$
 (证法二)
 
 $$
-\begin{array}{l}\lim _ {z \rightarrow z _ {0}} f (z) = \lim _ {\substack {x \rightarrow x _ {0}\\y \rightarrow y _ {0}}} \sqrt {[ u (x , y) ] ^ {2} + [ v (x , y) ] ^ {2}}\\= \sqrt {[ u (x _ {0} , y _ {0}) ] ^ {2} + [ v (x _ {0} , y _ {0}) ] ^ {2}} = | f (z _ {0}) |.\end{array}
+\lim_{z\to z_0}|f(z)|=\lim_{(x,y)\to(x_0,y_0)}\sqrt{u(x,y)^2+v(x,y)^2}=\sqrt{u(x_0,y_0)^2+v(x_0,y_0)^2}=|f(z_0)|.
 $$
 
 ## 第2章 解析函数
