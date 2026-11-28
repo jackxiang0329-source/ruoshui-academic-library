@@ -12671,7 +12671,7 @@ $$
 图101
 
 
-假设 $w$ 和 $w_0$ 都是围道 $\Gamma$ 上的点，其中 $w_0$ 是不动点， $\phi_0$ 是 $w_0$ 的幅角，然后使 $w$ 的幅角主值以角 $\phi_0$ 为起点连续变化。由于点 $w$ 是从点 $w_0$ 开始，并且通过映射 $w = f(z)$ 按照指定的方向环绕围道 $\Gamma$ 一周，当点 $w$ 回到起点 $w_0$ 时，这时 $w$ 的幅角是 $w_0$ 幅角中的某一个值，我们用 $\phi_1$ 表示。因此，当点 $w$ 在围道 $\Gamma$ 上沿着一定的方向环绕 $\Gamma$ 一周时，它的幅角的变化是 $\phi_1 - \phi_0$ 。显然，该值的变化大小是由我们选择的 $w_0$ 决定的，由于 $w = f(z)$ ，因此当 $z$ 从 $z_0$ 开始，沿着 $C$ 的正方向绕一周时， $\phi_1 - \phi_0$ 的值事实就是 $f(z)$ 的幅角的改变值。我们记
+假设 $w$ 和 $w_0$ 都是围道 $\Gamma$ 上的点，其中 $w_0$ 是不动点， $\phi_0$ 是 $w_0$ 的幅角，然后使 $w$ 的连续幅角以角 $\phi_0$ 为起点连续变化。由于点 $w$ 是从点 $w_0$ 开始，并且通过映射 $w = f(z)$ 按照指定的方向环绕围道 $\Gamma$ 一周，当点 $w$ 回到起点 $w_0$ 时，这时 $w$ 的幅角是 $w_0$ 幅角中的某一个值，我们用 $\phi_1$ 表示。因此，当点 $w$ 在围道 $\Gamma$ 上沿着一定的方向环绕 $\Gamma$ 一周时，它的幅角的变化是 $\phi_1 - \phi_0$ 。显然，该辐角改变量与闭围道起点 $w_0$ 的选择无关，由于 $w = f(z)$ ，因此当 $z$ 从 $z_0$ 开始，沿着 $C$ 的正方向绕一周时， $\phi_1 - \phi_0$ 的值事实就是 $f(z)$ 的幅角的改变值。我们记
 
 $$
 \Delta_ {C} \arg f (z) = \phi_ {1} - \phi_ {0}.
@@ -12744,7 +12744,7 @@ $$
 其中 $g(z)$ 在 $z_0$ 解析且不为零，因此
 
 $$
-f ^ {\prime} (z _ {0}) = m _ {0} (z - z _ {0}) ^ {m _ {0} - 1} g (z) + (z - z _ {0}) ^ {m _ {0}} g ^ {\prime} (z),
+f ^ {\prime} (z) = m _ {0} (z - z _ {0}) ^ {m _ {0} - 1} g (z) + (z - z _ {0}) ^ {m _ {0}} g ^ {\prime} (z),
 $$
 
 或者
@@ -12767,7 +12767,7 @@ $$
 
 利用(5)式和(9)式就可得到表达式(1).
 
-例 函数 $1 / z^2$ 仅有的奇点是在原点的级为2的极点，且在有限平面上没有零点，特别地，这个函数在单位圆 $z = e^{i\theta}(0 \leqslant \theta \leqslant 2\pi)$ 上解析，没有零点，若我们让 $C$ 沿顺时针方向，由上述定理，有
+例 函数 $1 / z^2$ 仅有的奇点是在原点的级为2的极点，且在有限平面上没有零点，特别地，这个函数在单位圆 $z = e^{i\theta}(0 \leqslant \theta \leqslant 2\pi)$ 上解析，没有零点，若我们让 $C$ 沿逆时针方向，由上述定理，有
 
 283 
 
@@ -12785,7 +12785,7 @@ $$
 
 (i) 函数 $f(z)$ 和 $g(z)$ 在简单闭围道 $C$ 上和它的内部均是解析的；
 
-(ii) 在围道 $C$ 上每点均有 $|f(z)| > |g(z)|$ 成立，则按重数计算，函数 $f(z)$ 和 $f(z) + g(z)$ 在围道 $C$ 内有相同的零点.
+(ii) 在围道 $C$ 上每点均有 $|f(z)| > |g(z)|$ 成立，则按重数计算，函数 $f(z)$ 和 $f(z) + g(z)$ 在围道 $C$ 内有相同数目的零点（计重数），不要求位置相同。
 
 定理中围道 $C$ 的方向显然是不重要的。因此，不妨设为正方向，注意到， $f(z)$ 和 $f(z) + g(z)$ 在 $C$ 上都没有零点，因此当 $z$ 在围道 $C$ 上时，有
 
@@ -12896,7 +12896,7 @@ $$
 
 答案：3.
 
-9. 证明：若 $c$ 是一个复数，使得 $|c| > e$ ，则等式 $cz^n = e^z$ 在圆 $|z| = 1$ 内按重数计算有 $\boxed{286}$ $n$ 个根.
+9. 证明：若 $c$ 是一个复数，使得 $|c| > e$ ，则等式 $cz^n = e^z$ 在圆 $|z| = 1$ 内按重数计算有 $n$ 个根.
 
 10. 记 $f(z)=z^{n}$ 和 $g(z)=a_{0}+a_{1}z+\cdots+a_{n-1}z^{n-1}$ ，利用儒歇定理证明任意多项式
 
@@ -12975,13 +12975,13 @@ $$
 f (t) = \frac {1}{2 \pi i} \lim _ {R \rightarrow \infty} \int_ {L _ {R}} e ^ {s t} F (s) d s \quad (t > 0),\tag{1}
 $$
 
-因此这个极限存在，(1)式常被表示为
+若这个极限存在，(1)式常写为下列主值积分；反演还需相应收敛及正则性条件。
 
 $$
 f (t) = \frac {1}{2 \pi i} \mathrm{P.V.} \int_ {\gamma - i \infty} ^ {\gamma + i \infty} e ^ {s t} F (s) \mathrm{d} s \quad (t > 0)\tag{2}
 $$
 
-[对照71节的(3)式]，该积分表达式称被为布罗米奇(Bromiwich)积分.
+[对照71节的(3)式]，该积分表达式称为布罗米奇(Bromwich)积分.
 
 可以证明，当所讨论的函数的条件更广泛时， $f(t)$ 是 $F(s)$ 的逆拉普拉斯变换，若 $F(s)$ 是 $f(t)$ 的拉普拉斯变换，定义为
 
@@ -13088,7 +13088,7 @@ $$
 当极点 $s_0$ 形如 $s_0 = \alpha + i\beta (\beta \neq 0)$ ，且在 $F(s)$ 的解析点有 $\overline{F(s)} = F(\bar{s})$ （参见27节）， $\overline{s_0} = \alpha - i\beta$ 也是 $m$ 级极点，而且，当 $t$ 是实数时，有
 
 $$
-\begin{array}{r l} & \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] \\ & \quad = 2 e ^ {\alpha t} \operatorname{Re} \left\{e ^ {i \beta t} \left[ b _ {1} + \frac {b _ {2}}{1 !} t + \dots + \frac {b _ {m}}{(m - 1) !} t ^ {m - 1} \right] \right\}. \end{array}\tag{2}
+\begin{array}{r l} & \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \underset {s = \overline{s_0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] \\ & \quad = 2 e ^ {\alpha t} \operatorname{Re} \left\{e ^ {i \beta t} \left[ b _ {1} + \frac {b _ {2}}{1 !} t + \dots + \frac {b _ {m}}{(m - 1) !} t ^ {m - 1} \right] \right\}. \end{array}\tag{2}
 $$
 
 注意到若 $s_0$ 是一个简单极点 $(m = 1)$ ，表达式(1)和(2)分别为
@@ -13100,7 +13100,7 @@ $$
 和
 
 $$
-\underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] + \underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] = 2 e ^ {\alpha t} \operatorname{Re} \left[ e ^ {i \beta t} \underset {s = s _ {0}} {\operatorname{Res}} F (s) \right],\tag{4}
+\underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] + \underset {s = \overline{s_0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] = 2 e ^ {\alpha t} \operatorname{Re} \left[ e ^ {i \beta t} \underset {s = s _ {0}} {\operatorname{Res}} F (s) \right],\tag{4}
 $$
 
 例1 我们来求与
@@ -13128,7 +13128,7 @@ $$
 $\phi(s)$ 在点 $s_0 = ai$ 是解析和非零的，因此 $s_0$ 是 $F(s)m = 2$ 级极点，此外，在 $F(s)$ 的解析点上 $\overline{F(s)} = F(\bar{s})$ ，因此， $\overline{s_0}$ 也是 $F(s)$ 的阶为2的极点，由(2)式可以得到
 
 $$
-\underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] + \underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] = 2 \operatorname{Re} \left[ e ^ {i a t} \left(b _ {1} + b _ {2} t\right) \right],\tag{6}
+\underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] + \underset {s = \overline{s_0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] = 2 \operatorname{Re} \left[ e ^ {i a t} \left(b _ {1} + b _ {2} t\right) \right],\tag{6}
 $$
 
 其中 $b_{1}$ 和 $b_{2}$ 是函数 $F(s)$ 在 $ai$ 点的主要部分
@@ -13204,7 +13204,7 @@ $$
 则有
 
 $$
-f (t) = \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \sum_ {n = 1} ^ {\infty} \left\{\underset {s = s _ {n}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \underset {s = s _ {n}} {\operatorname{Res}} [ e ^ {s t} F (s) ] \right\}.\tag{8}
+f (t) = \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \sum_ {n = 1} ^ {\infty} \left\{\underset {s = s _ {n}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \underset {s = \overline{s_n}} {\operatorname{Res}} [ e ^ {s t} F (s) ] \right\}.\tag{8}
 $$
 
 麦克劳林级数的商为洛朗级数表示
@@ -13216,7 +13216,7 @@ $$
 这告诉我们， $s_{0}=0$ 是 $F(s)$ 的简单极点，留数为1，因此根据(3)式有
 
 $$
-\underset {s = s _ {0} ^ {2}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] = \underset {s = s _ {0}} {\operatorname{Res}} F (s) = 1,\tag{9}
+\underset {s = s _ {0}} {\operatorname{Res}} \left[ e ^ {s t} F (s) \right] = \underset {s = s _ {0}} {\operatorname{Res}} F (s) = 1,\tag{9}
 $$
 
 通过应用 69 节中的定理 2 的方法来找到简单极点和确定这些点的留数，可以很容易地找到 293 $F(s)$ 在点 $s_{n}(n=1,2,\cdots)$ 的留数，具体地说，首先有
@@ -13270,7 +13270,7 @@ $$
 294 
 
 $$
-f (s) \doteq \frac {\sinh (x s ^ {1 / 2})}{s \sinh (s ^ {1 / 2})} \quad (0 <   x <   1),\tag{12}
+F (s) \doteq \frac {\sinh (x s ^ {1 / 2})}{s \sinh (s ^ {1 / 2})} \quad (0 <   x <   1),\tag{12}
 $$
 
 其中 $s^{1/2}$ 表示这个双值函数的任意分支，然而，我们假设在分子和分母里用同一个分支，当 $s$ 不是 $F(s)$ 的奇点时，有
@@ -13279,7 +13279,7 @@ $$
 F (s) = \frac {x s ^ {1 / 2} + \left(x s ^ {1 / 2}\right) ^ {3} / 3 ! + \cdots}{s \left[ s ^ {1 / 2} + \left(s ^ {1 / 2}\right) ^ {3} / 3 ! + \dots \right]} = \frac {x + x ^ {3} s / 6 + \cdots}{s + s ^ {2} / 6 + \cdots}\tag{13}
 $$
 
-s=0 显然是它的一个奇点，另外我们知道 $s^{1/2}$ 的支割线并不位于负实轴，因此 $\sinh(1/2)$ 沿此轴有定义，若其他的奇点为 $s^{1/2}=\pm n\pi i(n=1,2,\cdots)$ ，点
+同一平方根的奇函数之比与平方根符号无关；除以 $\sqrt s$ 后可写成两个整函数的商。原点为极点，其余候选奇点由 $\sqrt s=\pm n\pi i$ 给出；若分子同时为零，则为可去点。候选点为
 
 $$
 s _ {0} = 0 \quad \text {和} \quad s _ {n} = - n ^ {2} \pi^ {2} \quad (n = 1, 2, \dots)
@@ -13306,10 +13306,10 @@ $$
 如例2所做，应用69的定理2，注意到
 
 $$
-p (s _ {n}) = \sinh (x s _ {n} ^ {1 / 2}) \neq 0, q (s _ {n}) = 0, q ^ {\prime} (s _ {n}) = \frac {1}{2} s _ {n} ^ {1 / 2} \cosh (s _ {n} ^ {1 / 2}) \neq 0,
+p (s _ {n}) = \sinh (x s _ {n} ^ {1 / 2}), q (s _ {n}) = 0, q ^ {\prime} (s _ {n}) = \frac {1}{2} s _ {n} ^ {1 / 2} \cosh (s _ {n} ^ {1 / 2}) \neq 0,
 $$
 
-这告诉我们 $s_n$ 是 $F(s)$ 的简单极点，留数为
+当 $p(s_n)\ne0$ 时 $s_n$ 为简单极点，否则可去；统一的留数（可去时为0）为
 
 $$
 \underset {s = s _ {n}} {\operatorname{ResF}} (s) = \frac {p (s _ {n})}{q ^ {\prime} (s _ {n})} = \frac {2}{\pi} \cdot \frac {(- 1) ^ {n}}{n} \sin n \pi x.
@@ -13420,7 +13420,7 @@ $$
 (a) 利用 52 节练习 6 的帮助，指出当 $0 < |\bar{s} - \overline{s_0}| < R_2$ 时，如何得到
 
 $$
-F (\bar {s}) = \sum_ {n = 0} ^ {\infty} \overline {{{a _ {n}}}} (\bar {s} - \overline {{{s _ {0}}}}) ^ {n} + \frac {\overline {{{b _ {1}}}}}{\overline {{{s}}} - \overline {{{s _ {0}}}}} + \frac {\overline {{{b _ {2}}}}}{(\overline {{{s}}} - \overline {{{s _ {0}}}}) ^ {2}} + \dots + \frac {\overline {{{\theta_ {m}}}}}{(\overline {{{s}}} - \overline {{{s _ {0}}}}) ^ {m}} \quad (\overline {{{b _ {m}}}} \neq 0).
+F (\bar {s}) = \sum_ {n = 0} ^ {\infty} \overline {{{a _ {n}}}} (\bar {s} - \overline {{{s _ {0}}}}) ^ {n} + \frac {\overline {{{b _ {1}}}}}{\overline {{{s}}} - \overline {{{s _ {0}}}}} + \frac {\overline {{{b _ {2}}}}}{(\overline {{{s}}} - \overline {{{s _ {0}}}}) ^ {2}} + \dots + \frac {\overline {{{b _ {m}}}}}{(\overline {{{s}}} - \overline {{{s _ {0}}}}) ^ {m}} \quad (\overline {{{b _ {m}}}} \neq 0).
 $$
 
 然后，为了得到 $F(s)$ 在去心圆 $0 < |s - \overline{s_0}| < R_2$ 的洛朗级数展开，用 $s$ 代替 $\bar{s}$ ，并推断 $\overline{s_0}$ 是 $F(s)$ 的 $m$ 级极点.
@@ -13428,7 +13428,7 @@ $$
 (b) 利用练习 12 和上面 (a) 的结果来证明
 
 $$
-\begin{array}{r l} & \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \underset {s = \overline {{s _ {0}}}} {\operatorname{Res}} [ e ^ {s t} F (s) ] \\ & = 2 e ^ {a t} \operatorname{Re} \left\{e ^ {i \beta t} \left[ b _ {1} + \frac {b _ {2}}{1 !} t + \dots + \frac {b _ {m}}{(m - 1) !} t ^ {m - 1} \right] \right\} \end{array}
+\begin{array}{r l} & \underset {s = s _ {0}} {\operatorname{Res}} [ e ^ {s t} F (s) ] + \underset {s = \overline {{s _ {0}}}} {\operatorname{Res}} [ e ^ {s t} F (s) ] \\ & = 2 e ^ {\alpha t} \operatorname{Re} \left\{e ^ {i \beta t} \left[ b _ {1} + \frac {b _ {2}}{1 !} t + \dots + \frac {b _ {m}}{(m - 1) !} t ^ {m - 1} \right] \right\} \end{array}
 $$
 
 当 t 为实数时成立，如 82 节开头所述.
@@ -13436,10 +13436,10 @@ $$
 14. $F(s)$ 是练习13中的函数，在这里记非零系数 $b_{m}$ 为指数形式，形如 $b_{m} = r_{m}\exp (i\theta_{m})$ 然后，利用练习13中(b)部分的结果证明：当 $t$ 是实数时， $e^{st}F(s)$ 在 $s_0 = \alpha + i\beta (\beta \neq 0)$ 和 $\overline{s_0}$ 的留数之和包含项
 
 $$
-\frac {2 r _ {m}}{(m - 1) !} t ^ {m - 1} e ^ {a t} \cos (\beta t + \theta_ {m}).
+\frac {2 r _ {m}}{(m - 1) !} t ^ {m - 1} e ^ {\alpha t} \cos (\beta t + \theta_ {m}).
 $$
 
-注意到若 $\alpha > 0$ ，当 $t$ 趋近 $\infty$ 时，乘积 $t^{m-1} e^{\alpha t}$ 趋近 $\infty$ ，因此，当通过求 $e^{st} F(s)$ 的留数之和来寻找 $f(t)$ 的逆拉普拉斯映射时，若 $\alpha > 0$ ，上面所说的项并不一定是 $f(t)$ 的组成部分，它被称为共振项，若 $m \geqslant 2$ 且 $\alpha = 0$ ，这个项也是共振项。
+当 $\alpha>0$ 时，该项振幅随 $t$ 指数增长；当 $\alpha=0,m\ge2$ 时，振幅多项式增长；当 $\alpha<0$ 时振幅衰减。物理共振的判定还须结合具体系统及激励条件；若反演成立，该非零主要部分确实贡献此项。
 
 ## 第8章 初等函数的映射
 
