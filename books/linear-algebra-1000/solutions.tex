@@ -1873,64 +1873,133 @@ g(z)=\sum_{k=0}^{s-1}\frac{z^k}{(k+1)!},
 % SOURCE-CHAPTER 15
 \guidechapter{15}{张量积、外代数与复合矩阵}{张量积、外幂、基变换、奇异值}
 \guideitem{张量积的秩与核}{证明}{2}{
-将两个定义域各分成核与补，只有补与补的张量块映射单射。核为 $(\ker A)\otimes W+V\otimes(\ker B)$，交为两核的张量积。
+设 $V,W$ 分别为 $n,3$ 维空间，$K=\ker A,L=\ker B$，取补空间 $V=K\oplus V_0,W=L\oplus W_0$。张量积相应分成四项直和，其中前三项 $K\otimes L,K\otimes W_0,V_0\otimes L$ 被 $A\otimes B$ 湮灭，而 $V_0\otimes W_0$ 上的映射单射：两限制分别是到各自像的同构，其张量积的逆由两逆映射的张量积给出。因此
+\[
+\ker(A\otimes B)=(K\otimes W)+(V\otimes L),
+\quad (K\otimes W)\cap(V\otimes L)=K\otimes L.
+\]
+若 $a=\operatorname{rank}A,b=\operatorname{rank}B$，交空间维数为 $(n-a)(3-b)$。同时像恰为 $\operatorname{im}A\otimes\operatorname{im}B$，秩为 $ab$，核维数为 $3n-ab$。四项直和论证也涵盖零映射及满秩情形。
 }
 \guideitem{外幂矩阵元及其行列式}{证明}{3}{
-矩阵元是相关阶数的子式，来自外积的展开。复三角形中每个原对角元恰出现在 $\binom{N-1}{k-1}$ 个对角乘积里，所以相应行列式公式包含所有奇异情形。
+记矩阵阶数为 $N=n+2$、外幂次数为 $k=n$。对递增指标集 $J=(j_1,\ldots,j_k)$，自然基元为 $e_J=e_{j_1}\wedge\cdots\wedge e_{j_k}$。展开 $Ae_{j_1}\wedge\cdots\wedge Ae_{j_k}$，同一递增指标集 $I$ 的系数由所有排列的带符号乘积组成，恰为 $\det A_{I,J}$，故外幂矩阵元是相应子式。在复数域将 $A$ 相似化为上三角阵 $T$，外幂保持乘法及逆，故外幂矩阵相似于 $\bigwedge^kT$。后者按字典序的外幂基为上三角阵，对角元为 $\prod_{j\in J}t_{jj}$。每个 $t_{ii}$ 恰出现 $\binom{N-1}{k-1}$ 次，因此
+\[
+\det(\bigwedge^k A)=(\det A)^{\binom{N-1}{k-1}}.
+\]
+整个计算不除以任何对角元，故奇异矩阵同样成立；实矩阵可复化而不改变行列式。
 }
 \guideitem{张量和的 Jordan 型与特征}{计算}{3}{
-记原链长为 $n$。核维数为 $2$，可用直和块 $\begin{psmallmatrix}N&I\\0&N\end{psmallmatrix}$ 求得。其 $j$ 次幂右上块为 $jN^{j-1}$。特征零或特征二且 $n$ 为奇数时块长为 $n+1,n-1$；特征二且 $n$ 偶数时为 $n,n$。第 733 题中奇特征下唯一变化发生于 $p\mid n$，此时最高的非零超对角项消失，两块均长 $n$。
+记 $N=J_n(0)$，交换张量因子的次序后，张量和矩阵相似于 $C=\begin{psmallmatrix}N&I\\0&N\end{psmallmatrix}$。求核：$Ny=0,Nx=-y$，而 $\ker N\subseteq\operatorname{im}N$（$n\ge2$），故 $y$ 有一维选择，给定 $y$ 后 $x$ 的自由度为一，$\dim\ker C=2$。由两对角块与右上块交换，归纳或二项式展开给
+\[
+C^j=\begin{pmatrix}N^j&jN^{j-1}\\0&N^j\end{pmatrix}\quad(j\ge1).
+\]
+所以 $C^{n+1}=0$、$C^n$ 的唯一可能非零块为 $nN^{n-1}$。若底域中 $n\ne0$，幂零指数为 $n+1$；又恰有两个 Jordan 块，总阶数 $2n$，故块长为 $(n+1,n-1)$。若底域中 $n=0$，则 $C^n=0$，而 $C^{n-1}$ 的对角块 $N^{n-1}\ne0$，故指数为 $n$，两个块均长 $n$。复数域总为前一种；特征二时 $n$ 奇数为前一种、偶数为后一种。第733题 $n=5$，奇素数特征下仅 $p=5$ 改为 $(5,5)$，其余仍为 $(6,4)$。
 }
 \guideitem{Gram 行列式与最大体积}{证明}{3}{
-用外幂基展开与 Cauchy–Binet，平方范数等于 Gram 行列式。SVD 的外幂给最大因子 $\sigma_1\cdots\sigma_k$。若 $\sigma_k>0$，取等空间含全部更大奇异方向，且包含于不小于阈值的联合谱空间；否则所有空间取等。
+将 $v_1,\ldots,v_k$ 的坐标排成矩阵 $V$。在标准正交外幂基中，外积的坐标为各 $k$ 阶子式，故由 Cauchy--Binet 公式，
+\[
+\|v_1\wedge\cdots\wedge v_k\|^2
+=\sum_{|I|=k}(\det V_I)^2=\det(V^{\mathsf T}V).
+\]
+对一个 $k$ 维子空间取正交归一基 $v_i$，体积伸缩率即 $\|\bigwedge^kT(v_1\wedge\cdots\wedge v_k)\|$。设 $T$ 的奇异值降序为 $\sigma_i$，其外幂 SVD 的奇异值为各 $k$ 项乘积，最大值 $\sigma_1\cdots\sigma_k$，由前 $k$ 个右奇异向量张成空间达到。若 $\sigma_k=0$，所有 $k$ 维体积都被压为零，故每个子空间取等。若 $\sigma_k>0$，令 $G=T^{\mathsf T}T$、$E_>,E_{\ge}$ 分别为严格大于及不小于 $\sigma_k^2$ 的谱空间。压缩 $G$ 到该子空间的各降序特征值不超过 $G$ 的对应前 $k$ 项，乘积取等强制逐项取等；于是迹亦达 Ky Fan 上界，其取等条件恰为 $E_>\subseteq W\subseteq E_{\ge}$。反之满足此包含关系的 $k$ 维空间显然达到最大体积。
 }
 \guideitem{最高余一外幂与伴随}{证明}{3}{
-用 $v\mapsto\det(u_1,\ldots,u_{N-1},v)$ 识别外幂与对偶；与 $e_i^*$ 对应的外幂基为 $(-1)^{N-i}e_1\wedge\cdots\wedge\widehat e_i\wedge\cdots\wedge e_N$，帽号表示省略。对可逆矩阵得到 $\det(A)A^{-\mathsf T}$，再延拓到奇异。由复合律与转置推出 $\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$。
+设 $N=n+1$，固定定向体积型 $\Omega(e_1,\ldots,e_N)=1$。定义同构 $\Phi:\bigwedge^{N-1}V\to V^*$，$\Phi(\xi)(v)=\Omega(\xi\wedge v)$。对应于对偶基 $e_i^*$ 的外幂基为
+\[
+\xi_i=(-1)^{N-i}e_1\wedge\cdots\wedge\widehat e_i\wedge\cdots\wedge e_N,
+\]
+其中帽号表示省去该向量。若 $A$ 可逆，则 $\Phi((\bigwedge^{N-1}A)\xi)(v)=\det A\,\Phi(\xi)(A^{-1}v)$。故在上述基中矩阵为 $\det A\,A^{-\mathsf T}=\operatorname{adj}(A)^{\mathsf T}$。两侧矩阵元均是 $A$ 的多项式，且可逆实矩阵稠密，因而奇异时亦成立。外幂的乘法律给 $\operatorname{adj}(AB)^{\mathsf T}=\operatorname{adj}(A)^{\mathsf T}\operatorname{adj}(B)^{\mathsf T}$，转置便得 $\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$，不需可逆假设。
 }
 \guideitem{向量化与矩阵乘法的奇异值}{计算}{2}{
-在矩阵单位基 $E_{ij}$ 上检验列向量化公式。对 $A$ 和 $B^{\mathsf T}$ 各作 SVD，得乘积 $\sigma_i(A)\sigma_j(B)$，再按矩形算子的尺寸计入零值。
+设 $X$ 为 $m\times n$，$A$ 为 $a\times m$、$B$ 为 $n\times b$。按列向量化，即 $\operatorname{vec}(uv^{\mathsf T})=v\otimes u$。对矩阵单位 $E_{ij}=e_ie_j^{\mathsf T}$，有 $AE_{ij}B=(Ae_i)(B^{\mathsf T}e_j)^{\mathsf T}$，故其向量化为 $(B^{\mathsf T}e_j)\otimes(Ae_i)=(B^{\mathsf T}\otimes A)(e_j\otimes e_i)$。由线性性得到
+\[
+\operatorname{vec}(AXB)=(B^{\mathsf T}\otimes A)\operatorname{vec}(X).
+\]
+向量化是 Frobenius 内积到欧氏内积的等距映射。对两因子分别作 SVD，张量积的左右正交因子仍正交，矩形对角因子经行列重排后的非零对角元为所有正奇异值乘积 $\sigma_i(A)\sigma_j(B)$，按重数计。非零值共 $\operatorname{rank}A\operatorname{rank}B$ 个，再补零至 $\min(mn,ab)$ 个奇异值。方阵左右乘的情形可直接列出全部两两乘积，包括零值。
 }
 \guideitem{两个简单二重外积的和}{证明}{3}{
-若平面相交于直线，可提取公共因子。交为零时 $\alpha\wedge\beta\ne0$，和的平方外幂为 $2\alpha\wedge\beta$，不能简单。完全相消只能发生在同一平面。
+设 $\alpha=a\wedge b,\beta=c\wedge d$ 非零，分别对应平面 $U,W$。若 $U\cap W$ 含非零向量 $v$，可改选平面基并吸收非零比例，使 $\alpha=v\wedge a'$, $\beta=v\wedge b'$，于是 $\alpha+\beta=v\wedge(a'+b')$，是可分解元或零。若 $U\cap W=0$，四个基向量独立，故 $\alpha\wedge\beta\ne0$，而
+\[
+(\alpha+\beta)\wedge(\alpha+\beta)=2\alpha\wedge\beta\ne0.
+\]
+单个可分解二重外积的平方为零，因此此情形不可能可分解或为零。综上，和为可分解元或零恰等价于 $\dim(U\cap W)\ge1$。若交维数恰为一，则和必非零；若 $U=W$，两者同属一维空间 $\bigwedge^2U$，和为零当且仅当 $\beta=-\alpha$，否则仍对应同一平面。
 }
 \guideitem{交替型的外幂判秩}{计算}{3}{
-标准形是 $r$ 个独立的二元外积之和，$k$ 次外幂含 $k!$ 乘所有不重复项，对非负整数 $k$ 恰在 $k\le r$ 非零（约定 $\omega^{\wedge0}=1$，包括零型）。平方非零要求秩至少 $4$；要两种这样的秩需维数至少 $6$，取秩 $4,6$。
+令 $\omega$ 对应交替双线性型。若非零，选 $u,v$ 使 $\omega(u,v)\ne0$，缩放令配对为一；二者张成非退化二维平面，其型正交补给出直和。递归即可选基使
+\[
+\omega=e^1\wedge e^2+\cdots+e^{2r-1}\wedge e^{2r},
+\quad \operatorname{rank}\omega=2r.
+\]
+剩余基向量张成根基。记各二元外积为 $\eta_i$，它们平方为零且彼此交换（次数均为二），故 $\omega^{\wedge k}=k!\sum_{i_1<\cdots<i_k}\eta_{i_1}\wedge\cdots\wedge\eta_{i_k}$。当 $0\le k\le r$，和中为不同非零基元且实数域 $k!\ne0$，故非零；当 $k>r$，每项必重复，故为零。于是最大次数为 $r$（零型时按零次外幂为一）。平方非零恰需秩至少四；两种不同此类秩存在恰需环境维数至少六。故第708、718题不可能；第728、738题可取前两项之和与前三项之和，分别具有秩四、六。
 }
 \guideitem{外幂上的加法生成元}{证明}{2}{
-对 $\bigwedge^2e^{tA}$ 求导得给定生成元与同一初值。三角化 $A$，在自然外幂基上的对角元为所有 $\lambda_i+\lambda_j$（$i<j$），相同值的重数相加。
+设 $F(t)=\bigwedge^2e^{tA}$。在可分解基元 $u\wedge v$ 上按乘积法则求导，
+\[
+F'(t)(u\wedge v)
+=Ae^{tA}u\wedge e^{tA}v+e^{tA}u\wedge Ae^{tA}v
+=A^{[2]}F(t)(u\wedge v).
+\]
+这些基元张成外幂空间，且 $F(0)=I$，故由常系数线性微分方程的唯一性，$F(t)=e^{tA^{[2]}}$。为求谱，在复数域将 $A$ 三角化，基变换的外幂给相应生成元的相似变换。在三角形基的自然外幂基 $e_i\wedge e_j$（$i<j$）中，生成元仍为三角阵，对角元为 $\lambda_i+\lambda_j$，其中 $\lambda_i$ 按原矩阵代数重数列出。因此全部特征值的多重集合为所有 $i<j$ 的两两和，相同和的出现次数相加即其代数重数。该论证不需要 $A$ 可对角化，也不声称几何重数由这些和单独决定。
 }
 \guideitem{对称二元张量的最少项}{构造}{2}{
-矩阵对应的秩恰为 $2$，两纯张量项已最优。另用 $\tfrac12((v+w)^{\otimes2}-(v-w)^{\otimes2})$ 给两对称纯项，秩下界仍适用。
+在实欧氏空间中将 $u\otimes z$ 识别为矩阵 $uz^{\mathsf T}$。题设矩阵 $M=vw^{\mathsf T}+wv^{\mathsf T}$ 的像包含于 $\operatorname{span}(v,w)$；因 $v,w$ 独立，映射 $x\mapsto(w^{\mathsf T}x,v^{\mathsf T}x)$ 满射到二维空间，所以像恰为整个该平面，秩为二。每个纯张量的矩阵秩至多一，因此至少需要两项，原式已经达到下界。若要求每项为 $c\,u\otimes u$，仍至少两项，而极化恒等式给
+\[
+v\otimes w+w\otimes v=
+\tfrac12(v+w)\otimes(v+w)-\tfrac12(v-w)\otimes(v-w).
+\]
+由于 $v,w$ 独立，两个新向量均非零，所以恰用两项，仍是最优。允许系数为负是重要条件；若只允许非负系数，右侧会是半正定矩阵，而本矩阵在该平面上有一正一负方向，不能这样表示。
 }
 \guideitem{双线性泛函的张量化}{证明}{1}{
-把 $b$ 的每个基值放入线性泛函在基 $u_i\otimes w_j$ 的坐标。反向用 $u\otimes w$ 求值，得到唯一双线性映射。
+取 $U,W$ 的基 $u_i,w_j$。任意双线性型 $b:U\times W\to F$ 唯一确定张量积上的线性泛函 $\ell_b$，令 $\ell_b(u_i\otimes w_j)=b(u_i,w_j)$ 并线性延拓。若 $u=\sum_i a_iu_i,w=\sum_j c_jw_j$，则 $\ell_b(u\otimes w)=\sum_{i,j}a_ic_jb(u_i,w_j)=b(u,w)$，故定义不依赖基的选择。反之给定线性泛函 $\ell$，令 $b_\ell(u,w)=\ell(u\otimes w)$，由张量积的双线性关系知 $b_\ell$ 双线性。这两个对应线性且互逆：在所有纯张量上取值相同即在张量积基上相同。故双线性型空间与 $(U\otimes W)^*$ 自然同构，维数均为 $(\dim U)(\dim W)$，包括零维情况。
 }
 \guideitem{两个投影的张量分块}{计算}{1}{
-独立沿像、核做直和，张量积得到四块。像是两像的张量积；另三块各含至少一个核，直和为两个算子 $P\otimes Q$ 的核与 $I-P\otimes Q$ 的像。
+记 $U_1=\operatorname{im}P,U_0=\ker P,W_1=\operatorname{im}Q,W_0=\ker Q$。幂等性给两个定义域的代数直和分解；于是张量积为四个 $U_i\otimes W_j$ 的直和。在 $U_1\otimes W_1$ 上 $P\otimes Q$ 为恒等，在其余三个分量上为零。因此
+\[
+\operatorname{im}(P\otimes Q)=U_1\otimes W_1,\quad
+\ker(P\otimes Q)=(U_0\otimes W_1)\oplus(U_1\otimes W_0)\oplus(U_0\otimes W_0).
+\]
+又 $(P\otimes Q)^2=P\otimes Q$，故 $I-P\otimes Q$ 是互补投影，其像恰为上式三项直和，其核为 $U_1\otimes W_1$。无需假定原投影正交；若原投影正交，则这些直和也正交。
 }
 \guideitem{二重外积的可分解判据}{证明}{3}{
-视双向量为对偶上的交替型并用标准形。若贡献至少两个二维块，平方外幂有非零项，反之秩二的一项可分解。相同证明不依赖维数恰为四。
+非零可分解二重外积 $\eta=u\wedge v$ 必有 $\eta\wedge\eta=0$，因为重复向量使外积为零。反向把双向量 $\eta\in\bigwedge^2V$ 视为 $V^*$ 上的交替型（利用自然配对），由交替型的基变换标准形，在 $V$ 的某个基 $e_i$ 下有 $\eta=\sum_{i=1}^r e_{2i-1}\wedge e_{2i}$，其中 $r\ge1$。平方外幂为
+\[
+\eta\wedge\eta=2\sum_{i<j}e_{2i-1}\wedge e_{2i}\wedge e_{2j-1}\wedge e_{2j}.
+\]
+这些项是不同的四重外幂基元，实数域系数二不为零，故平方为零恰当且仅当 $r=1$。此时 $\eta=e_1\wedge e_2$，确为可分解元。在四维空间 $r$ 只能为一或二；同一标准形证明适用于任意有限维实空间。若允许零元，亦可将其视为含零向量的可分解外积。
 }
 \guideitem{外幂算子的像与核的基}{计算}{1}{
-取定义域核的适配基。任何含核向量的 $k$ 重基元进核，其余映到像的一组外幂基；秩为 $\binom rk$，$k>r$ 时为零。
+设 $A:V\to W$ 的秩为 $r$、$\dim V=N$。取 $V$ 的基 $v_1,\ldots,v_N$，使 $v_{r+1},\ldots,v_N$ 为核的基，且 $Av_1,\ldots,Av_r$ 为像的基。对每个递增 $k$ 元指标集 $I$，外幂基元 $v_I$ 的像为 $\bigwedge_{i\in I}Av_i$。若 $I$ 含大于 $r$ 的指标，则该像为零；若全不超过 $r$，这些像恰组成 $\bigwedge^k(\operatorname{im}A)$ 的基，故线性无关。因此
+\[
+\operatorname{im}(\bigwedge^kA)=\bigwedge^k(\operatorname{im}A),\quad
+\operatorname{rank}(\bigwedge^kA)=\binom rk.
+\]
+核的一组基正是所有含至少一个核基向量的递增外幂基元，维数为 $\binom Nk-\binom rk$。按惯例 $k>r$ 时后二项式系数为零；$k=0$ 时外幂映射为底域上的恒等，核为零。
 }
 \guideitem{反对称秩二矩阵与面积}{计算}{2}{
-在由 $u,v$ 张成的平面中取 $u$ 为第一正交基向量。唯一二维斜块的参数为 $\sqrt{1-\langle u,v\rangle^2}$，两非零奇异值相同；相关时矩阵为零。
+将张量识别为矩阵 $K=uv^{\mathsf T}-vu^{\mathsf T}$。令 $c=\langle u,v\rangle$，若 $|c|=1$，则两单位向量相关、$K=0$，没有非零奇异值。否则令 $s=\sqrt{1-c^2}>0$、$e=(v-cu)/s$，则 $u,e$ 正交归一且 $v=cu+se$。代入得 $K=s(ue^{\mathsf T}-eu^{\mathsf T})$，在该平面的基 $(u,e)$ 中为 $\begin{psmallmatrix}0&s\\-s&0\end{psmallmatrix}$，其正交补上为零。故 $K^{\mathsf T}K$ 在平面上为 $s^2I$，全部非零奇异值恰为 $s,s$，秩为二。另一方面 $\|u\wedge v\|=\sqrt{\det\begin{psmallmatrix}1&c\\c&1\end{psmallmatrix}}=s$，即两单位向量所张平行四边形面积。因此每个非零奇异值都等于该面积。
 }
 \guideitem{Kronecker 行列式的乘积公式}{证明}{1}{
-各自上三角化后，所有成对对角乘积出现一次。若阶数为 $m,n$，结果为 $(\det A)^n(\det B)^m$，直接适用于零对角元。
+设 $A$ 为 $m$ 阶、$B$ 为 $n$ 阶。取复 Schur 分解 $A=UTU^*$、$B=VSV^*$，其中 $T,S$ 上三角。由张量积乘法律，$A\otimes B$ 与 $T\otimes S$ 酉相似。按字典序排列张量基，$T\otimes S$ 为上三角，其对角元恰为所有 $t_{ii}s_{jj}$。因此
+\[
+\det(A\otimes B)=\prod_{i=1}^m\prod_{j=1}^n(t_{ii}s_{jj})
+=(\det A)^n(\det B)^m.
+\]
+此证明实际上无须可逆性：Schur 分解适用于奇异矩阵，且若任一对角元为零，乘积双方都为零。也可直接用张量积秩公式说明任一因子奇异时张量积奇异。故乘积公式对全部同类方阵成立。
 }
 \guideitem{正定张量积的平方根}{计算}{2}{
-正定根为 $A^{1/2}\otimes B^{1/2}$，条件数为两个条件数的积。两个负定因子也产生正定张量积，例如 $-I,-I$。
+取正交谱分解 $A=U\operatorname{diag}(a_i)U^{\mathsf T}$、$B=V\operatorname{diag}(b_j)V^{\mathsf T}$，其中 $a_i,b_j>0$。则 $A\otimes B$ 在正交基 $U\otimes V$ 下对角元为 $a_ib_j>0$，故其唯一正定平方根为 $A^{1/2}\otimes B^{1/2}$。最大、最小特征值分别为 $\max_i a_i\max_j b_j$、$\min_i a_i\min_j b_j$，因此
+\[
+\kappa_2(A\otimes B)=\kappa_2(A)\kappa_2(B).
+\]
+反向仅知两个实对称因子的张量积正定，不一定每个因子都正定，例如 $A=-I_m,B=-I_n$ 时张量积为 $I_{mn}$。实际上所有 $a_ib_j>0$ 强制两因子均非奇异，各自所有特征值同号且两因子符号相同，故只能是同时正定或同时负定（两阶数均为正）。
 }
 \guideitem{交换张量因子与特征二}{证明}{2}{
-特征非二用 $(I\pm S)/2$。在特征二下，基元 $e_i\otimes e_i$ 给一阶块，每对不同指标的两个基元相互交换，给一个以 $1$ 为特征值的二阶 Jordan 块。
+令 $S:V\otimes V\to V\otimes V$ 为交换算子，$S(u\otimes v)=v\otimes u$，满足 $S^2=I$。若底域特征不为二，则 $P_\pm=(I\pm S)/2$ 为互补幂等元，故空间直和分解为 $\ker(S-I)\oplus\ker(S+I)$。取 $n$ 维基 $e_i$，前一空间基为 $e_i\otimes e_i$ 及 $e_i\otimes e_j+e_j\otimes e_i$（$i<j$），后一空间基为对应差，维数分别为 $n(n+1)/2,n(n-1)/2$。若特征为二，则正负特征值合并，不能除以二；每个 $e_i\otimes e_i$ 给一个 $[1]$ 块，每对 $i<j$ 的两个张量组成交换矩阵 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$，其 $S-I$ 非零且平方为零，故相似于 $J_2(1)$。因此 Jordan 型为 $n$ 个一阶块及 $\binom n2$ 个二阶块，全部特征值为一。
 }
 \guideitem{纯张量秩的闭性}{证明}{1}{
-在两组基下把双因子张量等同于矩阵，最少纯项数即矩阵秩。秩至多 $r$ 由全部 $r+1$ 阶子式为零刻画，是闭集。
+在两空间的基下将张量 $\eta=\sum_{ij}a_{ij}u_i\otimes w_j$ 识别为系数矩阵 $A=(a_{ij})$。纯张量的系数矩阵为外积 $xy^{\mathsf T}$，秩至多一；反之任意非零秩一矩阵可由一个非零列与其余列的比例表示成此形式，零矩阵对应零张量。因此秩至多一恰等价于所有二阶子式为零（不足两行或两列时条件自动成立）。一般地，若 $\eta$ 能写成至多 $r$ 个纯张量之和，则由秩次可加性有 $\operatorname{rank}A\le r$；反向对秩 $s\le r$ 的矩阵作满秩分解 $A=XY$，按中间坐标展开为 $s$ 个外积。因此张量秩不超过 $r$ 的集合恰由全部 $r+1$ 阶子式同时为零描述。这些子式是坐标的连续多项式，故在实数域为闭集。这里仅讨论两个因子，不将结论推广到高阶张量。
 }
 \guideitem{二阶复合矩阵的核}{证明}{3}{
-令 $C=AB^{-1}$，则 $\bigwedge^2C=I$，故保持所有二维平面。$n\ge3$ 时交出每条直线，迫使 $C=cI$ 且 $c^2=1$。$n=2$ 的条件只给 $\det C=1$。
+所有二阶子式相同意味着 $\bigwedge^2A=\bigwedge^2B$。令 $C=AB^{-1}$，由外幂乘法律得 $\bigwedge^2C=I$。对任意独立 $u,v$，有 $Cu\wedge Cv=u\wedge v\ne0$，故 $C$ 保持它们张成的二维平面（非零可分解外积唯一确定该平面）。当 $n\ge3$，任意直线 $\mathbb Ru$ 都可表示为两个不同二维平面的交，故 $C$ 保持每条直线。于是对一组基有 $Ce_i=c_ie_i$，再利用直线 $\mathbb R(e_i+e_j)$ 的不变性得 $c_i=c_j$，因此 $C=cI$。由 $\bigwedge^2C=c^2I=I$ 得 $c=\pm1$，故 $A=\pm B$；反向显然。若 $n=2$，外幂空间仅一维，条件只要求 $\det A=\det B$，例如 $A=\operatorname{diag}(2,1/2)$、$B=I_2$ 同行列式却不相差整体符号。
 }
 % SOURCE-CHAPTER 16
 \guidechapter{16}{矩阵范数、条件数与数值方法}{诱导范数、奇异值、实对称正定矩阵}
