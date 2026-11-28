@@ -14385,7 +14385,7 @@ $$
 
 是顶点为 $A_{1} = -\frac{\pi}{2}, A_{2} = \frac{\pi}{2}, A_{3} = \infty$ 的广义三角形，其各顶角处$\alpha_{1} = \frac{1}{2}, \alpha_{2} = \frac{1}{2}, \alpha_{3} = 0$ ，合于 $\alpha_{1} + \alpha_{2} + \alpha_{3} = 1$ （如图8.22(a)）。为了明显起见，我们把数据列成表，在其中指出点 $a_{j} (j = 1,2,3)$ ，它们共三个，因而我们可以任意给定。
 
-<table><tr><td><eq>A_j</eq></td><td><eq>a_j</eq></td><td><eq>a_j</eq></td></tr><tr><td><eq>-\frac{\pi}{2}</eq></td><td><eq>\frac{1}{2}</eq></td><td>-1</td></tr><tr><td><eq>\frac{\pi}{2}</eq></td><td><eq>\frac{1}{2}</eq></td><td>1</td></tr><tr><td>∞</td><td>0</td><td>∞</td></tr></table>
+<table><tr><td><eq>A_j</eq></td><td><eq>\alpha_j</eq></td><td><eq>a_j</eq></td></tr><tr><td><eq>-\frac{\pi}{2}</eq></td><td><eq>\frac{1}{2}</eq></td><td>-1</td></tr><tr><td><eq>\frac{\pi}{2}</eq></td><td><eq>\frac{1}{2}</eq></td><td>1</td></tr><tr><td>∞</td><td>0</td><td>∞</td></tr></table>
 
 克里斯托费尔－施瓦茨积分取形式
 
@@ -14421,7 +14421,7 @@ $$
 
 利用对称原理可以决定点 $a_4 = \xi$ . 将由 $z$ 平面的第二象限到 $w$ 平面的第二象限, 且具有点的对应关系 $\infty \leftrightarrow \infty, h_i \leftrightarrow 0$ , 的共形映射解析延拓越过 $y$ 轴的结果, 就得到所求的共形映射. 所以 $a_4$ 应当关于虚轴与点 $a_2$ 对称, 即 $a_4 = \xi = 1$ .
 
-<table><tr><td><eq>A_j</eq></td><td><eq>a_j</eq></td><td><eq>a_j</eq></td></tr><tr><td>∞</td><td>-1</td><td>∞</td></tr><tr><td>0</td><td><eq>\frac{1}{2}</eq></td><td>-1</td></tr><tr><td>hi</td><td>2</td><td>0</td></tr><tr><td>0</td><td><eq>\frac{1}{2}</eq></td><td>ξ</td></tr></table>
+<table><tr><td><eq>A_j</eq></td><td><eq>\alpha_j</eq></td><td><eq>a_j</eq></td></tr><tr><td>∞</td><td>-1</td><td>∞</td></tr><tr><td>0</td><td><eq>\frac{1}{2}</eq></td><td>-1</td></tr><tr><td>hi</td><td>2</td><td>0</td></tr><tr><td>0</td><td><eq>\frac{1}{2}</eq></td><td>ξ</td></tr></table>
 
 克里斯托费尔－施瓦茨积分取形式
 
