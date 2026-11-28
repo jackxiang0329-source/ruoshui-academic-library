@@ -400,7 +400,7 @@ $$
 即
 
 $$
-\mid z - 1 \mid > 4
+|z-1|<4
 $$
 
 故原级数收敛域为 $\frac{1}{4} < |z - 1| < 4$ .
@@ -438,12 +438,12 @@ $$
 解题过程 $f(z) = \frac{1}{z^2 - 2z + 2}$ $= \frac{1}{2\mathrm{i}}\left[\frac{1}{z - (1 + i)} -\frac{1}{z - (1 - i)}\right]$ 
 
 $$
-\begin{array}{l} = \frac {1}{2 i} \left[ \frac {1}{1 - i} \cdot \frac {1}{1 - \frac {z}{1 - i}} - \frac {1}{1 + i} \cdot \frac {1}{1 - \frac {z}{1 + i}} \right] \\ = \frac {1}{2 i} \left[ \frac {1}{1 - i} \sum_ {n = 0} ^ {\infty} \left(\frac {z}{1 - i}\right) ^ {n} - \frac {1}{1 + i} \sum_ {n = 0} ^ {\infty} \left(\frac {z}{1 + i}\right) ^ {n} \right] \\ = \frac {1}{2 i} \sum_ {n = 0} ^ {\infty} \left[ \frac {1}{(1 - i) ^ {n + 1}} - \frac {1}{(1 + i) ^ {n + 1}} \right] z ^ {n} \\ = \sum_ {n = 0} ^ {\infty} \frac {\sin \frac {(n + 1) \pi}{4}}{2 \frac {n + 1}{2}} z ^ {n} \end{array}
+\begin{aligned}f(z)&=\frac1{2i}\sum_{n=0}^{\infty}\left[(1-i)^{-n-1}-(1+i)^{-n-1}\right]z^n\\&=\sum_{n=0}^{\infty}\frac{\sin((n+1)\pi/4)}{2^{(n+1)/2}}z^n,\quad |z|<\sqrt2.\end{aligned}
 $$
 
-故 $C_{k}=\frac{\sin\frac{(k+1)\pi}{4}}{2\frac{k+1}{2}},k=0,1,2\cdots$ 
+故 $C_k=\frac{\sin((k+1)\pi/4)}{2^{(k+1)/2}}$，$k=0,1,2,\ldots$。
 
-又 $\lim_{k\to \infty}\sqrt[k]{|C_k|} = \frac{1}{\sqrt{2}}$ 故收敛半径为 $R = \sqrt{2}$ 
+由 $\limsup_{k\to\infty}|C_k|^{1/k}=1/\sqrt2$ 得 $R=\sqrt2$；普通极限不存在，因为 $C_{4j-1}=0$。
 
 【题4】（1）求函数 $\frac{z^3 + 2z - 1}{z^2 - 4}$ 分别在区域 $0 < |z + 2| < 4$ 及 $|z - 2| > 4$ 的洛朗级数展开式；
 
@@ -502,7 +502,7 @@ $$
 
 因为 $f^{(k)}(z_{0})=0(k=1,2,\cdots)$ 
 
-所以 $f(z)=f(z_{0})$ ，命题得证.
+所以 $f(z)=f(z_0)$ 在该圆盘内成立，再由恒等定理及区域 $D$ 的连通性，知 $f$ 在整个 $D$ 上为常数。
 
 ## 课后习题全解
 
