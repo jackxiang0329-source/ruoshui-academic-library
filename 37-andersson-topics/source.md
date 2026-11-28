@@ -185,7 +185,7 @@ $$
 The arc length of the curve r is 
 
 $$
-| \Gamma | = \int_ {\Gamma} d \sigma = \int_ {a} ^ {b} | \gamma^ {\prime} (t) | ^ {2} d t = \int_ {a} ^ {b} \sqrt {(\gamma_ {1} ^ {\prime} (t)) ^ {2} + (\gamma_ {2} ^ {\prime} (t)) ^ {2}} d t
+|\Gamma|=\int_\Gamma d\sigma=\int_a^b|\gamma'(t)|\,dt=\int_a^b\sqrt{(\gamma_1'(t))^2+(\gamma_2'(t))^2}\,dt.
 $$
 
 and 
