@@ -225,9 +225,184 @@ def yang_1_3():
     ck(8, s.N(speed_mps, 12) > 343.7 and s.N(speed_mps, 12) < 343.9)
 
 
+def yang_1_4():
+    """杨文茂、李全英，习题1.4第1—14题：直角坐标变换。"""
+    def ck(q, condition):
+        check(f"YANG:1.4-{q}", condition)
+
+    # 1. 六个二次曲面的平移配方
+    x, y, z, xp, yp, zp = s.symbols("x y z xp yp zp", real=True)
+    originals = [
+        x**2+y**2+2*z**2+2*x+4*y-4*z+6,
+        x**2+y**2-z**2+2*z-2,
+        x**2-2*y**2-z**2+8*y-12,
+        x**2+2*y**2-4*z+2,
+        x**2-3*y**2+2*z-1,
+        x**2-2*z**2+3*y-s.Rational(9,8),
+    ]
+    shifts = [
+        (-1,-2,1), (0,0,1), (0,2,0),
+        (0,0,s.Rational(1,2)), (0,0,s.Rational(1,2)),
+        (0,s.Rational(3,8),0),
+    ]
+    targets = [
+        xp**2+yp**2+2*zp**2-1,
+        xp**2+yp**2-zp**2-1,
+        xp**2-2*yp**2-zp**2-4,
+        xp**2+2*yp**2-4*zp,
+        xp**2-3*yp**2+2*zp,
+        xp**2-2*zp**2+3*yp,
+    ]
+    for f, (h,k,l), target in zip(originals, shifts, targets):
+        ck(1, s.expand(f.subs({x:xp+h,y:yp+k,z:zp+l})-target) == 0)
+
+    # 2. 三组新基均正交单位，并核验定向
+    A1 = s.Matrix([[1,0,0],[0,1/s.sqrt(2),1/s.sqrt(2)],
+                   [0,1/s.sqrt(2),-1/s.sqrt(2)]])
+    A2 = s.Matrix([[11,2,-10],[2,14,5],[10,-5,10]])/15
+    A3 = s.Matrix([[1,2,-2],[2,1,2],[2,-2,-1]])/3
+    for A in (A1,A2,A3):
+        ck(2, s.simplify(A.T*A-s.eye(3)) == s.zeros(3))
+    for A, det in ((A1,-1),(A2,1),(A3,1)):
+        ck(2, s.simplify(A.det()) == det)
+
+    # 3. 旧到新坐标矩阵为新基矩阵的转置
+    B1 = A1.T
+    B2 = s.Matrix([[11,2,10],[2,14,-5],[-10,5,10]])/15
+    B3 = s.Matrix([[1,2,2],[2,1,-2],[-2,2,-1]])/3
+    for A, B in zip((A1,A2,A3),(B1,B2,B3)):
+        ck(3, s.simplify(A.T-B) == s.zeros(3))
+
+    # 4. 绕旧 y 轴旋转坐标架
+    phi, psi = s.symbols("phi psi", real=True)
+    basis4 = s.Matrix([[s.cos(phi),0,s.sin(phi)],
+                       [0,1,0],
+                       [-s.sin(phi),0,s.cos(phi)]])
+    displayed4 = s.Matrix([[s.cos(phi),0,-s.sin(phi)],
+                           [0,1,0],
+                           [s.sin(phi),0,s.cos(phi)]])
+    ck(4, s.simplify(basis4.T*basis4-s.eye(3)) == s.zeros(3))
+    ck(4, s.simplify(basis4.T-displayed4) == s.zeros(3))
+
+    # 5. 先绕 z 轴，再绕新 y' 轴
+    Z = lambda a: s.Matrix([[s.cos(a),s.sin(a),0],
+                            [-s.sin(a),s.cos(a),0],[0,0,1]])
+    Y = lambda a: s.Matrix([[s.cos(a),0,-s.sin(a)],
+                            [0,1,0],[s.sin(a),0,s.cos(a)]])
+    displayed5 = s.Matrix([
+        [s.cos(phi)*s.cos(psi),s.sin(phi)*s.cos(psi),-s.sin(psi)],
+        [-s.sin(phi),s.cos(phi),0],
+        [s.cos(phi)*s.sin(psi),s.sin(phi)*s.sin(psi),s.cos(psi)],
+    ])
+    ck(5, s.simplify(displayed5-Y(psi)*Z(phi)) == s.zeros(3))
+    ck(5, s.simplify(displayed5.T*displayed5-s.eye(3)) == s.zeros(3))
+
+    # 6. 由方向角与同旋条件构造右手正交基
+    e1=s.Matrix([s.Rational(1,2),s.Rational(1,2),1/s.sqrt(2)])
+    e2=s.Matrix([-1/s.sqrt(2),1/s.sqrt(2),0])
+    e3=s.Matrix([-s.Rational(1,2),-s.Rational(1,2),1/s.sqrt(2)])
+    A6=s.Matrix.hstack(e1,e2,e3)
+    ck(6, s.simplify(A6.T*A6-s.eye(3)) == s.zeros(3))
+    ck(6, s.simplify(A6.det()) == 1)
+
+    # 7. 题干只给角度锐钝条件时，保留同旋与异旋两种解
+    eps=s.symbols("eps")
+    A7=s.Matrix([[1,-2,2],[-2,-2,-1],[2*eps,-eps,-2*eps]])/3
+    orth7=(A7.T*A7-s.eye(3)).applyfunc(lambda v:s.factor(v.subs(eps**2,1)))
+    ck(7, orth7 == s.zeros(3))
+    ck(7, s.simplify(A7.det()-eps) == 0)
+
+    # 8. 单位点对应重合时的镜面反射变换
+    J=s.ones(3)
+    A8=s.eye(3)-s.Rational(2,3)*J
+    p8=s.Matrix([s.Rational(2,3)]*3)
+    ck(8, A8.T*A8 == s.eye(3))
+    ck(8, A8.det() == -1)
+    ck(8, A8**2 == s.eye(3))
+    ck(8, A8*p8 == -p8)
+
+    # 9. 三个互相垂直平面确定的新右手坐标架
+    p9=s.Matrix([5,-11,5])/9
+    e1=s.Matrix([2,1,2])/3
+    e2=s.Matrix([2,-2,-1])/3
+    e3=s.Matrix([1,2,-2])/3
+    A9=s.Matrix.hstack(e1,e2,e3)
+    ck(9, s.simplify(A9.T*A9-s.eye(3)) == s.zeros(3))
+    ck(9, s.simplify(A9.det()) == 1)
+    planes=[x+2*y-2*z+3,2*x+y+2*z-1,2*x-2*y-z-3]
+    ck(9, all(s.simplify(f.subs({x:p9[0],y:p9[1],z:p9[2]})) == 0
+              for f in planes))
+    coords=A9.T*(s.Matrix([x,y,z])-p9)
+    target9=s.Matrix([(2*x+y+2*z-1)/3,
+                      (2*x-2*y-z-3)/3,
+                      (x+2*y-2*z+3)/3])
+    ck(9, s.simplify(coords-target9) == s.zeros(3,1))
+
+    # 10. 正交矩阵行列式平方为 1 的行列式恒等式
+    a=s.Matrix(3,3,s.symbols("a0:9"))
+    ck(10, s.expand((a.T*a).det()-a.det()**2) == 0)
+
+    # 11. 列正交单位的方阵同时具有行正交单位性质
+    A11=s.Matrix([[1,2,2],[2,1,-2],[2,-2,1]])/3
+    ck(11, s.simplify(A11.T*A11-s.eye(3)) == s.zeros(3))
+    ck(11, s.simplify(A11*A11.T-s.eye(3)) == s.zeros(3))
+
+    # 12. 欧拉角逆变换矩阵恒等式
+    theta=s.symbols("theta", real=True)
+    X=lambda a:s.Matrix([[1,0,0],[0,s.cos(a),s.sin(a)],
+                         [0,-s.sin(a),s.cos(a)]])
+    E=Z(phi)*X(theta)*Z(psi)
+    inverse=Z(s.pi-psi)*X(theta)*Z(s.pi-phi)
+    ck(12, s.trigsimp(E.T-inverse) == s.zeros(3))
+
+    # 13. 四组欧拉角生成的矩阵与书中显式结果逐项核对
+    angles=[
+        (s.pi/2,0,s.pi/4),
+        (s.pi,s.pi/2,s.pi),
+        (-2*s.pi/3,2*s.pi/3,s.pi/4),
+        (-s.pi/6,s.pi/6,s.pi/6),
+    ]
+    expected=[
+        s.Matrix([[-1/s.sqrt(2),1/s.sqrt(2),0],
+                  [-1/s.sqrt(2),-1/s.sqrt(2),0],[0,0,1]]),
+        s.Matrix([[1,0,0],[0,0,-1],[0,1,0]]),
+        s.Matrix([
+            [-2*s.sqrt(2)/8-s.sqrt(6)/8,-2*s.sqrt(2)/8+s.sqrt(6)/8,-s.Rational(3,4)],
+            [-s.sqrt(2)/8+2*s.sqrt(6)/8,s.sqrt(2)/8+2*s.sqrt(6)/8,-s.sqrt(3)/4],
+            [s.sqrt(6)/4,-s.sqrt(6)/4,-s.Rational(1,2)]]),
+        s.Matrix([
+            [s.Rational(3,4)+s.sqrt(3)/8,s.sqrt(3)/4-s.Rational(3,8),-s.Rational(1,4)],
+            [s.sqrt(3)/4-s.Rational(3,8),s.Rational(1,4)+3*s.sqrt(3)/8,s.sqrt(3)/4],
+            [s.Rational(1,4),-s.sqrt(3)/4,s.sqrt(3)/2]]),
+    ]
+    for angles_i, expected_i in zip(angles,expected):
+        M=s.simplify(Z(angles_i[0])*X(angles_i[1])*Z(angles_i[2]))
+        ck(13, s.simplify(M-expected_i) == s.zeros(3))
+        ck(13, s.simplify(M.T*M-s.eye(3)) == s.zeros(3))
+        ck(13, s.simplify(M.det()) == 1)
+
+    # 14. 两组给定矩阵恢复欧拉角并回代
+    given=[
+        s.Matrix([
+            [(2*s.sqrt(6)-s.sqrt(2))/8,(2*s.sqrt(6)+s.sqrt(2))/8,2*s.sqrt(3)/8],
+            [-(2*s.sqrt(2)+s.sqrt(6))/8,(-2*s.sqrt(2)+s.sqrt(6))/8,s.Rational(6,8)],
+            [s.sqrt(6)/4,-s.sqrt(6)/4,s.Rational(1,2)]]),
+        s.Matrix([
+            [(6-s.sqrt(3))/8,(2*s.sqrt(3)+3)/8,s.Rational(1,4)],
+            [-(2*s.sqrt(3)+3)/8,(-2+3*s.sqrt(3))/8,2*s.sqrt(3)/8],
+            [s.Rational(1,4),-s.sqrt(3)/4,s.sqrt(3)/2]]),
+    ]
+    recovered=[(s.pi/6,s.pi/3,s.pi/4),(s.pi/6,s.pi/6,s.pi/6)]
+    for M, angles_i in zip(given,recovered):
+        target=s.simplify(Z(angles_i[0])*X(angles_i[1])*Z(angles_i[2]))
+        ck(14, s.simplify(M-target) == s.zeros(3))
+        ck(14, s.simplify(M.T*M-s.eye(3)) == s.zeros(3))
+
+
 if __name__=="__main__":
     yang_1_2()
     yang_1_3()
+    yang_1_4()
     gao_15_1()
     for k,v in checks.items():
         print(f"{k}: {v}项通过")
