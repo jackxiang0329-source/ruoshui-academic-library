@@ -1,0 +1,115 @@
+\documentclass[UTF8,11pt,openany,fontset=fandol]{ctexbook}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=black]{hyperref}
+\allowdisplaybreaks[2]
+\newcommand{\ii}{\mathrm i}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{Fourier 级数与 Fourier 变换讲义（暂名）\\\large 中文审校重构稿（未完）}
+\author{题名页及作者待核}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Fourier 级数}
+% 分卷3第643—766行目录；以下为第1章相关概念的独立重构
+采用周期1的约定，$e_n(t)=e^{2\pi\ii nt}$。
+内积 $\langle f,g\rangle=\int_0^1f(t)\overline{g(t)}\dd t$。
+直接积分得 $\langle e_n,e_m\rangle=\delta_{nm}$。
+对 $f\in L^2(0,1)$，令 $c_n=\langle f,e_n\rangle$，
+$P_Nf=\sum_{|n|\le N}c_ne_n$。
+任意 $p\in\operatorname{span}\{e_n:|n|\le N\}$，
+因为 $f-P_Nf$ 与该子空间正交，有
+\[
+\|f-p\|_2^2=\|f-P_Nf\|_2^2+\|P_Nf-p\|_2^2.
+\]
+故 $P_Nf$ 是唯一最佳平方逼近；取 $p=0$ 得 Bessel 不等式。
+这里尚未由稠密性推出完备性，不将 Bessel 不等式直接写成 Parseval 等式。
+\setcounter{chapter}{3}
+\chapter{温和分布}
+% 分卷4第1—158行
+\section{Gaussian 近似恒等及热方程}
+设 $t>0$，$g_t(x)=(2\pi t)^{-1/2}e^{-x^2/(2t)}$。
+换元 $x=\sqrt t\,s$ 及 Gaussian 积分给出 $\int_\R g_t=1$。
+对任意 $\delta>0$，
+$\int_{|x|>\delta}g_t(x)\dd x
+=\int_{|s|>\delta/\sqrt t}(2\pi)^{-1/2}e^{-s^2/2}\dd s\to0$。
+若 $\varphi$ 有界且在 $a$ 连续，分割积分
+$\int g_t(x)[\varphi(a-x)-\varphi(a)]\dd x$ 为 $|x|\le\delta$ 与其余部分，
+前者由连续性任意压小，后者由尾部质量趋零得到
+$(g_t*\varphi)(a)\to\varphi(a)$。
+若 $\varphi$ 有界且一致连续，此收敛对 $a$ 一致。
+对 Schwartz 测试函数，这证明 $g_t\to\delta_0$ 在分布意义下成立。
+不能把 $\delta_0$ 当作具有普通点值 $\delta_0(0)=\infty$ 的函数。
+\paragraph{热方程}
+直接微分得到
+$\partial_tg_t=(-1/(2t)+x^2/(2t^2))g_t
+=\tfrac12\partial_x^2g_t$。
+对有界连续初值 $f$，令 $u(x,t)=(g_t*f)(x)$。
+在任意 $t$ 的紧正区间内，导数核有可积的 Gaussian 型支配，
+所以可在积分号下微分，$u_t=\tfrac12u_{xx}$。
+近似恒等给出 $u(x,t)\to f(x)$，从而恢复初值。
+\section{Schwartz 空间与线性泛函}
+Schwartz 空间 $\mathcal S(\R^d)$ 由光滑函数组成，
+要求所有非负整数多指标 $\alpha,\beta$ 的半范数
+$p_{\alpha,\beta}(\varphi)=\sup_x|x^\alpha\partial^\beta\varphi(x)|$ 有限。
+温和分布为其连续复线性泛函，记 $\mathcal S'$。
+$\delta_0$ 由 $\langle\delta_0,\varphi\rangle=\varphi(0)$ 定义，
+线性且 $|\varphi(0)|\le p_{0,0}(\varphi)$，故连续。
+若 $f$ 局部可积且 $|f(x)|\le C(1+|x|)^m$ 几乎处处，
+则 $\langle T_f,\varphi\rangle=\int f\varphi$ 绝对收敛，
+并由足够高阶的 Schwartz 半范数控制，所以定义温和分布。
+\setcounter{chapter}{7}
+\chapter{多维 Fourier 变换}
+\setcounter{section}{1}
+\section{变换规则、卷积与多维 $\delta$}
+% 分卷5第1—170行
+沿原书约定
+$\widehat f(\xi)=\int_{\R^d}f(x)e^{-2\pi\ii x\cdot\xi}\dd x$。
+\paragraph{仿射变换}
+若 $A$ 为可逆实矩阵且 $b\in\R^d$，
+令 $y=Ax+b$，则 $x=A^{-1}(y-b)$，
+Jacobian 的绝对值为 $|\det A|^{-1}$，所以
+\[
+\mathcal F[f(Ax+b)](\xi)
+=|\det A|^{-1}e^{2\pi\ii b\cdot A^{-\mathsf T}\xi}
+\widehat f(A^{-\mathsf T}\xi).
+\]
+在 $f\in L^1$ 时换元合法。$A$ 奇异时不可直接使用此式。
+\paragraph{卷积定理}
+若 $f,g\in L^1(\R^d)$，则
+$\int\int|f(x-y)g(y)|\dd y\dd x=\|f\|_1\|g\|_1$，
+由 Fubini 定理换序并令 $u=x-y$，得到
+$\widehat{f*g}=\widehat f\,\widehat g$。
+反向乘积公式 $\widehat{fg}=\widehat f*\widehat g$
+例如对 $f,g\in\mathcal S$ 成立：用 Fourier 反演表达 $g$，
+再用 Fubini 直接验证。不能对任意函数无条件写出两式。
+\paragraph{平移点质量}
+定义 $\langle\delta_b,\varphi\rangle=\varphi(b)$。
+对光滑乘子 $f$，在分布意义下 $f\delta_b=f(b)\delta_b$。
+卷积由点质量的平移作用给出 $f*\delta_b=f(\,\cdot-b)$。
+对独立坐标的点质量张量积，
+$\langle\delta_0^{\otimes d},\varphi\rangle=\varphi(0,\ldots,0)$，
+故它等于多维点质量；这不是同一变量中任意分布的乘法。
+\paragraph{点质量的 Fourier 变换}
+按双线性测试配对定义 $\langle\widehat T,\varphi\rangle
+=\langle T,\widehat\varphi\rangle$。
+因而 $\langle\widehat{\delta_b},\varphi\rangle
+=\widehat\varphi(b)=\int e^{-2\pi\ii b\cdot\xi}\varphi(\xi)\dd\xi$。
+故 $\widehat{\delta_b}(\xi)=e^{-2\pi\ii b\cdot\xi}$，
+特别 $\widehat\delta_0=1,\widehat1=\delta_0$（后者由反演公式）。
+令 $b\ne0$，指数与平移点质量的对偶关系给出
+\[
+\mathcal F[\cos(2\pi b\cdot x)]
+=\tfrac12(\delta_b+\delta_{-b}).
+\]
+所有等式均按温和分布理解。
+
+\end{document}
