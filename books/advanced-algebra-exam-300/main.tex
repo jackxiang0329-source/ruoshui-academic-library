@@ -1,6 +1,6 @@
 % !TeX program = xelatex
 % 2026-11-26 首批；单册单主文件。扫描页码按PDF物理页计。
-% 编译：latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/advanced-algebra-exam-300.tex
+% 编译：在仓库根目录运行 make book BOOK=advanced-algebra-exam-300
 \documentclass[lang=cn,12pt]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools}
 \title{高等代数考研：高频真题分类精解300例}
@@ -17,7 +17,12 @@
 \section{行列式的计算方法（PDF第9--17页）}
 \subsection*{例1.1.1：边框常数块}
 设首行 $(\lambda,a,\ldots,a)$，首列 $(\lambda,b,\ldots,b)^{\mathsf T}$，其余块为
-$(\alpha-\beta)I_{n-1}+\beta ee^{\mathsf T}$。由下方块的 Schur 补（或多项式恒等式延拓），
+$(\alpha-\beta)I_{n-1}+\beta ee^{\mathsf T}$。令 $C=(\alpha-\beta)I_{n-1}+\beta ee^{\mathsf T}$，$s=\alpha+(n-2)\beta$。在 $e$ 方向上 $Ce=se$，在坐标和为零的子空间上 $C$ 的作用为 $\alpha-\beta$ 倍恒等。因此当两者非零时，
+\[
+ \det C=(\alpha-\beta)^{n-2}s,\quad
+ e^{\mathsf T}C^{-1}e=(n-1)/s.
+\]
+将其代入 Schur 补 $\det C(\lambda-ab e^{\mathsf T}C^{-1}e)$，得到
 \[
 D_n=(\alpha-\beta)^{n-2}
 [\lambda(\alpha+(n-2)\beta)-(n-1)ab],\quad n\ge2.
@@ -25,8 +30,7 @@ D_n=(\alpha-\beta)^{n-2}
 推导时可先令 $\alpha-\beta$、$\alpha+(n-2)\beta$ 非零，最终多项式表达对任意实数参数成立。
 \subsection*{例1.1.2：伴随型行列式}
 前 $n-1$ 行主对角 $x$、上对角 $-1$，最后一行为
-$(a_n,a_{n-1},\ldots,a_2,x+a_1)$。按首列展开得
-$D_n=xD_{n-1}+a_n$，故 $D_n=x^n+a_1x^{n-1}+\cdots+a_n$。
+$(a_n,a_{n-1},\ldots,a_2,x+a_1)$。按首列展开，只有第一行和最后一行两项可能非零。第一项为 $xD_{n-1}$；末项所对应余子式为上邻对角 $-1$ 组成的下三角阵，行列式为 $(-1)^{n-1}$，与代数余子式符号 $(-1)^{n+1}$ 相消。故 $D_n=xD_{n-1}+a_n$。从 $D_1=x+a_1$ 递推，得到 $D_n=x^n+a_1x^{n-1}+\cdots+a_n$。
 \subsection*{例1.1.3：不可约性}
 高清核对PDF第12页：末行从左至右为 $3,3^2,\ldots,3^{n-1},3^n+x$。由例1.1.2，
 \[
@@ -40,28 +44,34 @@ D=\prod_i d_i+y\sum_i\prod_{j\ne i}d_j.
 \]
 按列展开，选取两列以上全一向量的项为零。若 $d_i\ne0$，可化为 $\prod_i d_i(1+y\sum_i d_i^{-1})$。
 \subsection*{例1.1.5：缺幂次的 Vandermonde}
-列节点 $a_1,\ldots,a_n$，行幂次为 $0,2,3,\ldots,n$。由 $\prod_i(t-a_i)$ 的一次项系数，或带附加节点 $t$ 的 Vandermonde 展开，
+列节点 $a_1,\ldots,a_n$，行幂次为 $0,2,3,\ldots,n$。在原节点后添加节点 $t$，构造行幂次 $0,1,\ldots,n$ 的 $(n+1)$ 阶 Vandermonde 行列式。其值为
+\[
+ \prod_{i<j}(a_j-a_i)\prod_i(t-a_i).
+\]
+按末列展开，$t$ 对应第2行、末列为第 $n+1$ 列，故一次项系数为 $(-1)^{n+3}D$；右侧一次项系数为 $(-1)^{n-1}e_{n-1}\prod_{i<j}(a_j-a_i)$。两符号相同，比较系数即得
 \[
 D=e_{n-1}(a_1,\ldots,a_n)\prod_{i<j}(a_j-a_i),
 \qquad e_{n-1}=\sum_i\prod_{j\ne i}a_j.
 \]
 多项式论证允许节点相等。
 \subsection*{例1.1.6：反对称常数结构}
-主对角 $x$、上方 $a$、下方 $-a$。记该行列式为 $D_n$。相邻行差得到
-$D_n=(x-a)D_{n-1}+a(x+a)^{n-1}$（也可由末行消元得到）。
-代入初值 $D_1=x$，归纳验证
+主对角 $x$、上方 $a$、下方 $-a$。记该行列式为 $D_n$。自下而上将第 $i$ 行减去第 $i-1$ 行（$i=n,\ldots,2$），则新第 $i$ 行只在第 $i-1,i$ 列分别有 $-(x+a),x-a$。按首行展开可得
+\[
+ D_n=x(x-a)^{n-1}
+ +a\sum_{j=2}^n(x+a)^{j-1}(x-a)^{n-j}.
+\]
+将 $2a=(x+a)-(x-a)$ 代入求和式并作望远镜消去，得到
 $D_n=((x+a)^n+(x-a)^n)/2$。
 \subsection*{例1.1.7：三对角行列式}
 主对角 $\alpha+\beta$、上对角 $\alpha\beta$、下对角1。
-递推为 $D_n=(\alpha+\beta)D_{n-1}-\alpha\beta D_{n-2}$，
-故 $D_n=\sum_{j=0}^n\alpha^{n-j}\beta^j$。当 $\alpha=\beta$，即 $(n+1)\alpha^n$。
+按首行展开得到 $D_n=(\alpha+\beta)D_{n-1}-\alpha\beta D_{n-2}$，其中第二项来自上对角元 $\alpha\beta$ 及其余子式的首列唯一非零元1。取 $D_0=1,D_1=\alpha+\beta$。直接将 $\sum_{j=0}^n\alpha^{n-j}\beta^j$ 代入递推式验证：乘以 $\alpha+\beta$ 产生的内部重叠项恰被 $\alpha\beta D_{n-2}$ 消去。由递推唯一性得 $D_n=\sum_{j=0}^n\alpha^{n-j}\beta^j$。当 $\alpha=\beta$，即 $(n+1)\alpha^n$。
 \subsection*{例1.1.8：重根特例}
 上一例取 $\alpha=\beta=a$ 即得 $D_n=(n+1)a^n$。
 \subsection*{例1.1.9：常系数特例}
 上一例取 $\alpha=\beta=1$，得 $D_n=n+1$。
 \subsection*{例1.1.10：连续整数 Vandermonde}
 节点 $1,2,\ldots,20$，故 $V=\prod_{k=1}^{19}k!$。
-末尾零数为 $\sum_{k=1}^{19}\lfloor k/5\rfloor=5+10+15=30$，因为2的因子数量大于5。
+因为 $k\le19<25$，$v_5(k!)=\lfloor k/5\rfloor$，故 $v_5(V)=0\cdot4+1\cdot5+2\cdot5+3\cdot5=30$。另一方面，仅因子2的一次贡献已有 $\sum_{k=1}^{19}\lfloor k/2\rfloor=90$，故 $v_2(V)\ge90>30$。末尾零数为 $\min(v_2(V),v_5(V))=30$。
 \subsection*{例1.1.11：带一个变量的 Vandermonde}
 首行节点 $x$，其余节点 $a_i$，设 $n-1$ 个 $a_i$ 互异。按行的 Vandermonde 公式，
 \[
@@ -70,9 +80,15 @@ P(x)=\prod_{i=1}^{n-1}(a_i-x)
 \]
 故根为 $a_1,\ldots,a_{n-1}$，最高次系数为 $(-1)^{n-1}\prod_{i<j}(a_j-a_i)$。
 \subsection*{例1.1.12：齐次节点}
-原题每行可提取 $a_i^n$（$a_i\ne0$），剩余行为
-$(1,t_i,\ldots,t_i^n)$，$t_i=b_i/a_i$。
-所以行列式为 $\prod_{i<j}(a_i b_j-a_j b_i)$。消去分母后亦可多项式延拓至零参数。
+矩阵共有 $n+1$ 行，每行是 $(a_i^n,a_i^{n-1}b_i,\ldots,b_i^n)$。当每个 $a_i\ne0$ 时，逐行提出 $a_i^n$，剩余行为 $(1,t_i,\ldots,t_i^n)$，其中 $t_i=b_i/a_i$。因此
+\[
+ \begin{aligned}
+ D&=\left(\prod_{i=1}^{n+1}a_i^n\right)
+ \prod_{1\le i<j\le n+1}\frac{a_i b_j-a_j b_i}{a_ia_j}\\
+ &=\prod_{i<j}(a_i b_j-a_j b_i).
+ \end{aligned}
+\]
+每个 $a_i$ 恰在分母出现 $n$ 次，故全部约去。消去分母后亦可多项式延拓至零参数。
 \subsection*{例1.1.13：平方参数递推}
 主对角 $1+x^2$、上下对角均为 $x$。
 $D_n=(1+x^2)D_{n-1}-x^2D_{n-2}$，
@@ -85,13 +101,18 @@ $D_n=(1+x^2)D_{n-1}-x^2D_{n-2}$，
 =\det A\,\det(D-CA^{-1}B).
 \]
 \subsection*{例1.2.2：交换条件}
-设四块同为 $n$ 阶且 $AC=CA$。若 $A$ 可逆，$CA^{-1}=A^{-1}C$，因此块行列式为 $\det(AD-CB)$。一般情形先用 $A+tI$（保持交换关系），对除有限个 $t$ 外的实数成立，再由多项式恒等式取 $t=0$。
+设四块同为 $n$ 阶且 $AC=CA$。若 $A$ 可逆，$AC=CA$ 蕴含 $CA^{-1}=A^{-1}C$。由 Schur 补和行列式乘法，
+\[
+ \det A\,\det(D-CA^{-1}B)
+ =\det(AD-ACA^{-1}B)=\det(AD-CB).
+\]
+此处仅交换 $A,C$，不擅自交换 $B,D$。一般情形先用 $A+tI$（保持交换关系），对除有限个 $t$ 外的实数成立，再由多项式恒等式取 $t=0$。
 \subsection*{例1.2.3--1.2.4：双侧 Schur 补}
 当 $D$ 可逆时，同理块消元得到 $\det D\det(A-BD^{-1}C)$。当 $A,D$ 均可逆时两式相等；不要求块之间交换。
 \subsection*{例1.2.5：矩阵行列式引理}
-若 $A$ 可逆，则 $\det(A+uv^{\mathsf T})=\det A(1+v^{\mathsf T}A^{-1}u)$。证明：提取 $A$ 后，按列展开 $\det(I+wv^{\mathsf T})$，只保留零列或一列更新项。
+若 $A$ 可逆，则 $\det(A+uv^{\mathsf T})=\det A(1+v^{\mathsf T}A^{-1}u)$。证明：令 $w=A^{-1}u$，提取 $A$ 后计算 $\det(I+wv^{\mathsf T})$。按列多线性展开，选择两列或更多更新列的项含成比例的列，故为零；不更新的项为1，第 $j$ 列单独更新的项为 $v_jw_j$。所以该行列式为 $1+\sum_j v_jw_j$，即所求。
 \subsection*{例1.2.6：秩一矩阵的谱}
-令 $M=uv^{\mathsf T}\ne0$，$n\ge2$，则 $M^2=(v^{\mathsf T}u)M$，其特征多项式为 $t^{n-1}(t-v^{\mathsf T}u)$。若 $v^{\mathsf T}u\ne0$，极小多项式无重根，故可对角化；否则 $M$ 是非零平方零矩阵，不能对角化。
+令 $M=uv^{\mathsf T}\ne0$，$n\ge2$，则 $M^2=(v^{\mathsf T}u)M$，其特征多项式为 $t^{n-1}(t-v^{\mathsf T}u)$。设 $c=v^{\mathsf T}u$，则 $M$ 的像为 $L(u)$、核为 $\ker v^{\mathsf T}$，维数分别为1和 $n-1$。若 $c\ne0$，两空间交为零，且 $Mu=cu$、$M$ 在核上为零，故有特征基，最小多项式为 $t(t-c)$。若 $c=0$，则 $M^2=0$ 但 $M\ne0$，最小多项式为 $t^2$，不能对角化。
 \subsection*{例1.2.7：谱平移}
 令 $u=(a_1,\ldots,a_n)^{\mathsf T}$，原矩阵为 $uu^{\mathsf T}-\mu I$。
 \[
@@ -100,7 +121,7 @@ D=(-\mu)^n+(-\mu)^{n-1}\sum_i a_i^2.
 直接用秩一展开，涵盖 $\mu=0$。
 \subsection*{例1.2.8：低秩更新}
 对可逆 $A$、$U\in F^{n\times r}$、$V\in F^{r\times n}$，对块矩阵
-$\begin{pmatrix}A&U\\-V&I_r\end{pmatrix}$ 分别使用两个 Schur 补，得到
+$\begin{pmatrix}A&U\\-V&I_r\end{pmatrix}$ 分别使用两个 Schur 补：关于右下单位块的 Schur 补为 $A-U(-V)=A+UV$；关于左上块 $A$ 的 Schur 补为 $I_r-(-V)A^{-1}U=I_r+VA^{-1}U$。两种计算的是同一个块行列式，故
 $\det(A+UV)=\det A\det(I_r+VA^{-1}U)$。
 \subsection*{例1.2.9：双秩一更新}
 原矩阵为 $-I+ee^{\mathsf T}+uu^{\mathsf T}$。取 $U=(e,u)$，$V=U^{\mathsf T}$，则
@@ -140,8 +161,14 @@ $F(u,v,w)=u^3+v^3+w^3-3uvw$。由下一例的分块行列式公式，
 D=F(x+a,y+b,z+c)F(x-a,y-b,z-c).
 \]
 \subsection*{例1.2.16：对称分块的行列式}
-两块列相加、再作块行消元（每一步仅为对应行列的加减），得到
-$\det\begin{pmatrix}A&B\\B&A\end{pmatrix}=\det(A+B)\det(A-B)$，无须 $AB=BA$。
+将第二块列加第一块列，再从第二块行减第一块行，得到
+\[
+ \begin{pmatrix}A&A+B\\B&A+B\end{pmatrix}
+ \longrightarrow
+ \begin{pmatrix}A&A+B\\B-A&0\end{pmatrix}.
+\]
+交换两块列得到块上三角矩阵 $\begin{pmatrix}A+B&A\\0&B-A\end{pmatrix}$，交换符号为 $(-1)^{n^2}=(-1)^n$，恰与 $\det(B-A)=(-1)^n\det(A-B)$ 的符号相消。故
+$\det\begin{pmatrix}A&B\\B&A\end{pmatrix}=\det(A+B)\det(A-B)$，无须 $AB=BA$，也不必除以2。
 若 $B$ 可逆，交换两个块列引入 $(-1)^n$，再用 Schur 补得
 $(-1)^n\det B\det(B-AB^{-1}A)=\det B\det(AB^{-1}A-B)$。
 \subsection*{例1.2.17：边框参数的差分}
@@ -158,13 +185,13 @@ $M=\binom{U_1}{U_2}(V_1\ V_2)$，其中四个子块均为 $n$ 阶。
 原阵四行为 $(3,2,2,4),(5,3,1,2),(1,1,1,1),(5,4,7,8)$。第四行的代数余子式之和等于将第四行替换为全一行的行列式，因重复行而为0；普通余子式之和则等于将第四行换为 $(-1,1,-1,1)$ 的行列式，计算得18。
 \subsection*{例1.3.2：加权余子式}
 矩阵为 $\begin{pmatrix}3&-5&2&1\\1&1&0&5\\-2&3&1&3\\2&-4&-1&-3\end{pmatrix}$。
-第一行代数余子式为 $(5,0,13,-1)$。故第一问 $A_{11}+A_{12}+5A_{14}=0$（亦可由第二行展开直接得出），普通余子式之和 $5-0+13-(-1)=19$。
+按第一行各列删行删列计算，四个三阶普通余子式分别为 $5,0,13,1$；乘相应符号 $+,-,+,-$，得到第一行代数余子式为 $(5,0,13,-1)$。故第一问 $A_{11}+A_{12}+5A_{14}=0$（亦可由第二行展开直接得出），普通余子式之和 $5-0+13-(-1)=19$。
 \subsection*{例1.3.3：已知五阶行列式}
 设 $S=A_{41}+A_{42}+A_{43}$、$T=A_{44}+A_{45}$。由第四行展开 $S+2T=27$；由第二行替换第四行得 $2S+T=0$，解得 $S=-9,T=18$。第一问 $S+T=9$。第一、三行分别替换第四行，所得等式相减得 $2A_{41}-A_{42}-A_{43}=0$，故 $3A_{41}=S$，即 $A_{41}=-3$。
 \subsection*{例1.3.4：全一上三角阵}
-令 $A$ 为主对角及上方全1、下方全0的方阵。$\det A=1$，$A^{-1}$ 的主对角为1，上邻对角为$-1$，余项为零。故全部代数余子式之和为 $e^{\mathsf T}A^{-1}e=1$。
+令 $A$ 为主对角及上方全1、下方全0的方阵。$\det A=1$，设 $S$ 为上邻对角全1的移位阵，则 $S^n=0$，且 $A=I+S+\cdots+S^{n-1}$。直接相乘有 $(I-S)A=A(I-S)=I$，故 $A^{-1}=I-S$，其主对角为1，上邻对角为 $-1$，余项为零。故全部代数余子式之和为 $e^{\mathsf T}A^{-1}e=1$。
 \subsection*{例1.3.5：二次伴随}
-同上一例，$A^{-1}=I-S$，其中 $S$ 为上邻对角全1的移位阵。由于 $\det A=1$，有 $A^*=A^{-1}$，$(A^*)^*=A$；余子式总和仍为1。
+同上一例，$A^{-1}=I-S$，其中 $S$ 为上邻对角全1的移位阵。由于 $\det A=1$，有 $A^*=A^{-1}$，$\det A^*=1$，故 $(A^*)^*=A$。必须区分两种求和对象：$A^*$ 的元素总和等于 $A$ 的全部代数余子式之和，为1；而 $(A^*)^*$ 的元素总和等于 $A^*$ 的全部代数余子式之和，为 $n(n+1)/2$，因为 $A$ 主对角及上方全为1。两种结果不可混用，具体所求以原印本题意为准。
 \subsection*{例1.3.6：边框的第一行代数余子式}
 把第一行替换为全一行，所得阵右下块 $D=\operatorname{diag}(2,3,\ldots,n)$，其余边框均为1。由 Schur 补，
 $\sum_jA_{1j}=n!(1-\sum_{k=2}^n1/k)$。
@@ -177,14 +204,18 @@ $\sum_jA_{1j}=n!(1-\sum_{k=2}^n1/k)$。
 \subsection*{例1.3.10：奇数首行的情形}
 原首行 $(1,3,\ldots,2n-1)$，其余行与例1.3.9一致，因此所求第一行代数余子式和也完全相同。
 \subsection*{例1.3.11：全一秩一更新}
-由列多线性，$\det(A+xee^{\mathsf T})=\det A+x\sum_{i,j}A_{ij}$，因为含两列更新项的行列式均有成比例的列。
+由列多线性，$\det(A+xee^{\mathsf T})=\det A+x\sum_{i,j}A_{ij}$，因为含两列更新项的行列式均有成比例的列。对于恰好更新第 $j$ 列的项，沿该列展开可得 $x\sum_i A_{ij}$，而未更新项为 $\det A$。对 $j$ 求和即得该式。
 \subsection*{例1.3.12：一般秩一更新}
 同理仅保留一列更新，沿这一列展开，得
 $\det(A+uv^{\mathsf T})=\det A+\sum_{i,j}u_iv_jA_{ij}$，适用于奇异矩阵。
 \subsection*{例1.3.13：反对称可逆阵的常数更新}
 若实反对称 $A$ 满足 $\det A=1$，则 $A^{-1}$ 反对称，$e^{\mathsf T}A^{-1}e=0$。由例1.3.11，全部元素加常数 $b$ 后行列式仍为1。
 \subsection*{例1.3.14：偶数阶反对称阵}
-不要求 $A$ 可逆。令 $F(t)=\det(A+tee^{\mathsf T})$，由上一节秩一更新，$F$ 至多一次。又 $n$ 为偶数，转置得到 $F(t)=\det(-A+tee^{\mathsf T})=F(-t)$，所以实数域上一次项为零，$F$ 为常数。
+不要求 $A$ 可逆。令 $F(t)=\det(A+tee^{\mathsf T})$，由上一节秩一更新，$F$ 至多一次。又 $n$ 为偶数，转置得到
+\[
+ F(t)=\det(-A+tee^{\mathsf T})=(-1)^n\det(A-tee^{\mathsf T})=F(-t).
+\]
+实数域上将 $F(t)=c_0+c_1t$ 代入，得 $2c_1=0$，故 $c_1=0$、$F(t)=F(0)=\det A$。这并未使用 $A$ 的可逆性。
 \subsection*{例1.3.15：更新后余子式总和不变}
 令 $G(t)=\det(A+tee^{\mathsf T})=\det A+tS(A)$，其中 $S(A)=\sum_{ij}A_{ij}$。再对 $A+aee^{\mathsf T}$ 更新 $t$，比较 $G(a+t)$ 的一次项得 $S(A+aee^{\mathsf T})=S(A)$。
 \subsection*{例1.3.16：行列式差求伴随元素和}
@@ -207,7 +238,7 @@ $n\ge2$，$f_1,\ldots,f_n$ 的次数均至多 $n-2$。它们属于维数 $n-1$ �
 \subsection*{例1.4.5：求值行列式的转置}
 原例将互异节点的求值向量写成列。其矩阵正是上一例的转置，故行列式仍为0；不必逐个计算各多项式的值。
 \subsection*{例1.4.6：导数 Hankel 行列式}
-首一 $n$ 次多项式 $f$，矩阵 $H_{ij}=f^{(i+j)}(a)$，$0\le i,j\le n$。当 $i+j>n$ 时元素为0，而 $i+j=n$ 时元素恒为 $n!$。反转列序化为上三角矩阵，因此
+首一 $n$ 次多项式 $f$，矩阵 $H_{ij}=f^{(i+j)}(a)$，$0\le i,j\le n$。当 $i+j>n$ 时元素为0，而 $i+j=n$ 时元素恒为 $n!$。反转列序后，第 $i,j$ 元变为 $f^{(i+n-j)}(a)$（下标从0开始）。当 $i>j$ 时导数阶数大于 $n$，元素为零；当 $i=j$ 时为 $n!$。因此新矩阵上三角且主对角元全为 $n!$。反序置换有 $n(n+1)/2$ 个逆序对，故
 \[
  \det H=(-1)^{n(n+1)/2}(n!)^{n+1}.
 \]
@@ -223,7 +254,7 @@ $n\ge2$，$f_1,\ldots,f_n$ 的次数均至多 $n-2$。它们属于维数 $n-1$ �
 \]
 条件不满足时仅零解。
 \subsection*{例2.1.2：对角加同一行的齐次方程组}
-原系数矩阵为 $bI+ea^{\mathsf T}$，$a=(a_1,\ldots,a_n)^{\mathsf T}$，题设各 $a_i\ne0$。行列式为 $b^{n-1}(b+\sum_i a_i)$。若 $b\ne0$ 且 $b+\sum_i a_i\ne0$，仅有零解；若 $b\ne0$ 且 $b+\sum_i a_i=0$，解为 $te$。当 $b=0$ 时方程为 $a^{\mathsf T}x=0$，基础解系为 $e_j-(a_j/a_1)e_1$（$2\le j\le n$）。这也说明一般阶数 $n=1$ 时应直接求解 $(b+a_1)x_1=0$。
+原系数矩阵为 $bI+ea^{\mathsf T}$，$a=(a_1,\ldots,a_n)^{\mathsf T}$，题设各 $a_i\ne0$。行列式为 $b^{n-1}(b+\sum_i a_i)$。设 $c=a^{\mathsf T}x$，原方程等价于 $bx=-ce$。当 $b\ne0$ 时，$x$ 必为全一向量的标量倍，写成 $te$ 后得到 $t(b+\sum_i a_i)=0$。因此若 $b+\sum_i a_i\ne0$，仅有零解；若 $b+\sum_i a_i=0$，解为任意 $te$。当 $b=0$ 时方程为 $a^{\mathsf T}x=0$，基础解系为 $e_j-(a_j/a_1)e_1$（$2\le j\le n$）。这也说明一般阶数 $n=1$ 时应直接求解 $(b+a_1)x_1=0$。
 \subsection*{例2.1.3：循环相邻和方程}
 由 $x_i+x_{i+1}=b_i$，令 $x_1=t$，则
 \[
@@ -250,11 +281,11 @@ $n$ 为奇数时唯一确定 $t$；$n$ 为偶数时，右侧必须为0（等价�
 系数行列式为 $a^2-b^2\ne0$。两式相减得 $(a-b)(x_i-x_{2n+1-i})=0$，相加得 $(a+b)(x_i+x_{2n+1-i})=2$，故全部 $2n$ 个未知数均唯一等于 $1/(a+b)$。同时涵盖 $a=0$ 或 $b=0$。
 \section{方程组解的性质与结构（原2.1.2，PDF第43页起）}
 \subsection*{例2.1.9：秩3的四元非齐次方程组}
-已知三个特解 $\eta_1,\eta_2,\eta_3$，其中 $\eta_1=(2,3,4,5)^{\mathsf T},\eta_2+\eta_3=(1,2,3,4)^{\mathsf T}$。则
-$2\eta_1-\eta_2-\eta_3=(3,4,5,6)^{\mathsf T}$ 是非零齐次解。秩为3，所以核维数为1，通解为 $(2,3,4,5)^{\mathsf T}+t(3,4,5,6)^{\mathsf T}$。
+已知三个特解 $\eta_1,\eta_2,\eta_3$，其中 $\eta_1=(2,3,4,5)^{\mathsf T},\eta_2+\eta_3=(1,2,3,4)^{\mathsf T}$。因 $A\eta_i=b$，有 $A(2\eta_1-\eta_2-\eta_3)=2b-b-b=0$。直接计算
+$2\eta_1-\eta_2-\eta_3=(3,4,5,6)^{\mathsf T}$，是非零齐次解。秩为3，所以核维数为1，通解为 $(2,3,4,5)^{\mathsf T}+t(3,4,5,6)^{\mathsf T}$。
 \subsection*{例2.1.10：由三个解的两两和恢复解集}
 记 $u=\eta_1+\eta_2=(1,2,3)^{\mathsf T}$、$v=\eta_2+\eta_3=(0,-1,1)^{\mathsf T}$、$w=\eta_3+\eta_1=(1,0,-1)^{\mathsf T}$。
-$\eta_1=(u-v+w)/2=(1,3/2,1/2)^{\mathsf T}$。两向量 $u-v=(1,3,2)^{\mathsf T}$、$w-v=(1,1,-2)^{\mathsf T}$ 均为齐次解，且不成比例。由系数矩阵秩为1，核维数为2，故通解为
+$\eta_1=(u-v+w)/2=(1,3/2,1/2)^{\mathsf T}$。由于 $Au=Av=Aw=2b$，两向量 $u-v=(1,3,2)^{\mathsf T}$、$w-v=(1,1,-2)^{\mathsf T}$ 均为齐次解。它们的前两个坐标组成二阶子式 $1\cdot1-1\cdot3=-2\ne0$，故线性无关。由系数矩阵秩为1，核维数为2，故通解为
 \[
 x=\begin{pmatrix}1\\3/2\\1/2\end{pmatrix}
 +s\begin{pmatrix}1\\3\\2\end{pmatrix}
@@ -278,7 +309,7 @@ $\beta_2-\beta_1,\beta_3-\beta_1$ 属于 $\ker A$。若它们有非平凡线性�
 \subsection*{例2.1.17：解的线性关系与系数和}
 对任意解 $r_i$ 有 $A\sum_i k_ir_i=b\sum_i k_i$。因 $b\ne0$，若组合为零，则 $\sum_i k_i=0$；若组合仍是原非齐次系统的解，则 $\sum_i k_i=1$。反向只有第二个命题普遍成立：系数和为1即为解；系数和为0仅保证是齐次解，不保证组合为零。
 \subsection*{例2.1.18：仿射解空间的标准构造}
-设 $\eta$ 为特解、$\xi_i$ 为核基，$d=n-r$。因 $b\ne0$，$\eta$ 不属于核，故 $\eta,\xi_1,\ldots,\xi_d$ 无关。将后 $d$ 个向量各加 $\eta$ 不改变无关性。且
+设 $\eta$ 为特解、$\xi_i$ 为核基，$d=n-r$。因 $A\eta=b\ne0$，$\eta$ 不属于核。若 $c\eta+\sum_i c_i\xi_i=0$，左乘 $A$ 得 $cb=0$，故 $c=0$；再由核基无关得所有 $c_i=0$。因此 $\eta,\xi_1,\ldots,\xi_d$ 无关。将后 $d$ 个向量各加 $\eta$ 不改变无关性。且
 \[
 \eta+\sum_i t_i\xi_i=(1-\sum_i t_i)\eta+\sum_i t_i(\eta+\xi_i),
 \]
@@ -297,7 +328,7 @@ $1\ge r+\operatorname{rank}B-n$，即 $\operatorname{rank}B\le n-r+1$。也可�
 \subsection*{例2.1.24：最大无关解数与满行秩}
 第一问的最大数量为 $n-r+1$，构造如例2.1.18。第二问若对全部非零 $\beta\in F^s$ 均可解，则特别对各自然基向量可解，故 $A$ 的列空间包含全空间，$\operatorname{rank}A=s$。反向满行秩也保证任意右端可解。
 \subsection*{例2.1.25：任意右端可解与正规方程}
-一般数域中 $Ax=\beta$ 对任意 $\beta$ 可解当且仅当 $\operatorname{rank}A=m$。实数域中 $\ker(A^{\mathsf T}A)=\ker A$，因为 $x^{\mathsf T}A^{\mathsf T}Ax=|Ax|^2$。故 $\operatorname{im}(A^{\mathsf T}A)\subseteq\operatorname{im}A^{\mathsf T}$ 且同维，两像相等，所以对任意 $\beta$，正规方程 $A^{\mathsf T}Ax=A^{\mathsf T}\beta$ 均可解。
+一般数域中 $Ax=\beta$ 对任意 $\beta$ 可解当且仅当 $\operatorname{rank}A=m$。实数域中 $\ker(A^{\mathsf T}A)=\ker A$：一方向由 $Ax=0$ 直接得到；反向若 $A^{\mathsf T}Ax=0$，则 $0=x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|_2^2$，从而 $Ax=0$。故 $\operatorname{im}(A^{\mathsf T}A)\subseteq\operatorname{im}A^{\mathsf T}$ 且同维，两像相等，所以对任意 $\beta$，正规方程 $A^{\mathsf T}Ax=A^{\mathsf T}\beta$ 均可解。
 \subsection*{例2.1.26：四元系统的参数及通解}
 三个无关特解保证核至少含两个独立差向量，故 $r(A)\le2$；前两行独立，故 $r(A)=2$。第三行本来就是第二行的2倍减第一行。第四行必须为前两行的线性组合；比较第二、三列得系数为 $-3,2$，所以 $a=3,b=-5$，右端也一致。消元得
 \[
@@ -321,9 +352,9 @@ $\det A=0$ 且某 $C_{ij}\ne0$ 保证秩恰为 $n-1$。由 $A\operatorname{adj}A
 \subsection*{例2.2.3：齐次同解的秩判据}
 由于 $\ker\binom AB=\ker A\cap\ker B$，两核相等当且仅当公共核的维数同时等于两核的维数。用秩零度定理即得 $\operatorname{rank}\binom AB=\operatorname{rank}A=\operatorname{rank}B$。
 \subsection*{例2.2.4：齐次同解的行空间判据}
-两矩阵行空间分别是 $\ker A,\ker B$ 在对偶空间中的零化子。有限维空间中零化子维数等于原空间余维，并且二次零化子恢复原空间。故同解等价于两行空间相同，即两行向量组等价。
+两矩阵行空间分别是 $\ker A,\ker B$ 在对偶空间中的零化子：每一行泛函在相应核上恒为零，故行空间包含于零化子；由秩零度定理，行空间维数为 $n-\dim\ker A$（或 $n-\dim\ker B$），恰等于零化子维数，因此包含关系为等号。有限维空间中零化子维数等于原空间余维，并且二次零化子恢复原空间。故同解等价于两行空间相同，即两行向量组等价。
 \subsection*{例2.2.5：非空同解推出导出组同解}
-取共同特解 $\eta$。若 $u\in\ker A$，则 $\eta+u$ 属于第一系统解集，故也满足第二系统。减去 $B\eta=d$ 得 $Bu=0$。反向同理，故两核相同。非空性必不可少，例如两个无解系统可有不同齐次核。
+取共同特解 $\eta$。若 $u\in\ker A$，则 $\eta+u$ 属于第一系统解集，故也满足第二系统。减去 $B\eta=d$ 得 $Bu=0$。反向同理，故两核相同。非空性必不可少。例如在两个未知量上，系统 $x_1=0,x_1=1$ 与系统 $x_2=0,x_2=1$ 的解集均为空，但对应齐次核分别为 $L(e_2),L(e_1)$，并不相同。
 \subsection*{例2.2.6：非齐次同解的完整判据}
 若两系统均不相容，则解集均为空而同解。否则若两系统同解，必存在共同特解且两核相同。反向共同特解 $\eta$ 加同一核即产生同一解集。故第二种情形的秩条件是
 \[
@@ -341,7 +372,7 @@ $\det A=0$ 且某 $C_{ij}\ne0$ 保证秩恰为 $n-1$。由 $A\operatorname{adj}A
 \subsection*{例2.2.10：参数核空间的交}
 第一系统核基可取 $(1,0,2,3)^{\mathsf T},(0,1,3,5)^{\mathsf T}$。设第二组基矩阵 $E$ 的两列是 $(2,-1,a+2,1)^{\mathsf T},(-1,2,4,a+8)^{\mathsf T}$。第一系统系数阵左乘 $E$ 得
 $\begin{pmatrix}-a-1&0\\a+1&-a-1\end{pmatrix}$。
-非零公共解存在当且仅当 $a=-1$，此时乘积为零且两组核均二维，故同解；非零公共解为第一组基的任意非零线性组合。
+第二组的两个基向量的前两坐标构成矩阵 $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$，其行列式为3，故对任意实参数均无关。于是非零公共解存在当且仅当上列二阶乘积矩阵奇异，即 $(a+1)^2=0$。当 $a=-1$ 时乘积为零，第二个核包含于第一个核，二者均为二维，故同解；非零公共解为第一组基的任意非零线性组合。
 \subsection*{例2.2.11：参数非齐次系统及约束}
 代入已知解 $(1,-1,1,-1)^{\mathsf T}$ 得 $a=b$。令 $x_3=s,x_4=t$，消元得到 $x_1=-a+2as+(a-1)t,x_2=1-3s-t$ 以及 $(2a-1)(2s+t-1)=0$。
 若 $a\ne1/2$，令 $t=2k$，则 $x=(0,-1/2,1/2,0)+k(-2,1,-1,2)$；再要求 $x_2=x_3$ 得唯一解 $(-1,0,0,1)$。
