@@ -1,6 +1,6 @@
 \documentclass[UTF8,11pt,openany,fontset=fandol]{ctexbook}
 \usepackage[a4paper,margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{amsmath,amssymb,amsthm,mathtools,tikz}
 \usepackage[colorlinks=true,linkcolor=black]{hyperref}
 \allowdisplaybreaks[2]
 \newtheorem{theorem}{定理}[chapter]
@@ -119,7 +119,7 @@ $(z-\bar z)/\ii$，从而确为实数。
 得到扩充复平面与单位球面的一一对应。
 这里的 $\infty$ 不表示正、负或某个固定方向的无穷大。
 
-\section{本节习题复审（第1--5题）}
+\section{本节习题复审（第1--10题）}
 % source.md 385--404；独立计算。
 \paragraph{第1题：实部和虚部。}
 令 $s=x^2+y^2$。在各分母非零的前提下，
@@ -226,7 +226,54 @@ $(x-1)^2+y^2\le4((x+1)^2+y^2)$，配方得到
 这是左半平面与圆心 $-1$、半径 $\sqrt2$ 的开圆外部的交。
 两边界均不包含，$\pm\ii$ 亦已排除。
 \end{enumerate}
-以上给出精确坐标与边界，原题要求的六幅图尚待绘制核验。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.85cm,>=stealth,font=\small]
+\tikzset{region/.style={fill=blue!18}, included/.style={blue!70!black,thick}, excluded/.style={blue!70!black,thick,dashed}}
+\foreach \x/\y/\lab in {0/0/{(1)},5.3/0/{(2)},10.6/0/{(3)},0/-5.4/{(4)},5.3/-5.4/{(5)},10.6/-5.4/{(6)}}{
+  \begin{scope}[shift={(\x,\y)}]
+    \draw[gray!50] (-2.5,-2.25) rectangle (2.5,2.25);
+    \node at (0,-2.6) {\lab};
+  \end{scope}}
+\begin{scope}
+\fill[region] (-2.5,-1) rectangle (2.5,0);
+\draw[excluded] (-2.5,-1)--(2.5,-1) (-2.5,0)--(2.5,0);
+\end{scope}
+\begin{scope}[shift={(5.3,0)}]
+\clip (-2.5,-2.25) rectangle (2.5,2.25);
+\fill[region] plot[domain=-2.25:2.25,samples=70,variable=\t] ({sqrt(\t*\t+2)},\t)
+ -- plot[domain=2.25:-2.25,samples=70,variable=\t] ({-sqrt(\t*\t+2)},\t) -- cycle;
+\draw[included] plot[domain=-2.25:2.25,samples=70,variable=\t] ({sqrt(\t*\t+2)},\t);
+\draw[included] plot[domain=-2.25:2.25,samples=70,variable=\t] ({-sqrt(\t*\t+2)},\t);
+\end{scope}
+\begin{scope}[shift={(10.6,0)}]
+\draw[included,->] (0,1)--(1.2,2.2);
+\draw[included,fill=white] (0,1) circle[radius=.065];
+\end{scope}
+\begin{scope}[shift={(0,-5.4)}]
+\clip (-2.5,-2.25) rectangle (2.5,2.25);
+\fill[region,even odd rule] (-1,-1) circle[radius=2] (-1,-1) circle[radius=1];
+\draw[excluded] (-1,-1) circle[radius=2] (-1,-1) circle[radius=1];
+\end{scope}
+\begin{scope}[shift={(5.3,-5.4)}]
+\clip (-2.5,-2.25) rectangle (2.5,2.25);
+\fill[region,even odd rule] (-2.5,-2.25) rectangle (2.5,2.25) (-5/3,0) circle[radius=4/3];
+\draw[included] (-5/3,0) circle[radius=4/3];
+\end{scope}
+\begin{scope}[shift={(10.6,-5.4)}]
+\clip (-2.5,-2.25) rectangle (0,2.25);
+\fill[region,even odd rule] (-2.5,-2.25) rectangle (0,2.25) (-1,0) circle[radius={sqrt(2)}];
+\draw[excluded] (-1,0) circle[radius={sqrt(2)}];
+\draw[excluded] (0,-2.25)--(0,-1) (0,1)--(0,2.25);
+\end{scope}
+\foreach \x/\y in {0/0,5.3/0,10.6/0,0/-5.4,5.3/-5.4,10.6/-5.4}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[gray,->] (-2.5,0)--(2.5,0) node[above left] {$x$};
+\draw[gray,->] (0,-2.25)--(0,2.25) node[below right] {$y$};
+\end{scope}}
+\end{tikzpicture}
+\caption{第8题六个点集示意：实线表示包含的边界，虚线表示排除的边界；蓝色区域为二维点集。箭头表示第(3)问的射线。坐标框仅表示绘图窗口。}
+\end{figure}
 
 \paragraph{第9题：球面上的广义圆。}
 平面圆周或直线可以统一为
