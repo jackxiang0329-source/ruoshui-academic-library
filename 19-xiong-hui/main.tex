@@ -1,0 +1,66 @@
+\documentclass[UTF8,11pt,openany,fontset=fandol]{ctexbook}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=black]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{定理}[chapter]
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Lop}{\mathcal{L}}
+\newcommand{\Fop}{\mathcal{F}}
+\setlength{\parindent}{2em}
+\title{工科积分变换及其应用\\\large 审校重构稿（未完）}
+\author{熊辉 编著}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{复变函数基础}
+\section{复数与共轭}
+% 分卷4第2036行起
+复数 $z=x+\ii y$ 的实部、虚部、共轭和模分别为
+$x,y,x-\ii y,\sqrt{x^2+y^2}$。
+复数域不存在与加法、乘法相容的全序：若 $\ii>0$ 则
+$\ii^2=-1>0$；若 $\ii<0$，则 $-\ii>0$，同样得到矛盾。
+对 $w\ne0$，$z/w=z\bar w/|w|^2$；三角不等式由
+$|z+w|^2=|z|^2+|w|^2+2\operatorname{Re}(z\bar w)$ 得出。
+\setcounter{chapter}{4}
+\chapter{离散 Fourier 变换与 Z 变换}
+\section{基2快速 Fourier 变换}
+% 分卷5第1--64行，沿用本书正向1/N归一化
+设 $N=2^m$，$W=e^{-2\pi\ii/N}$，本书约定
+$X(k)=N^{-1}\sum_{n=0}^{N-1}x(n)W^{kn}$。
+令 $E(k),O(k)$ 分别为偶、奇下标子序列的长度 $N/2$ 的归一化 DFT。
+拆分偶、奇项即得
+\begin{align*}
+X(k)&=\tfrac12[E(k)+W^kO(k)],\\
+X(k+N/2)&=\tfrac12[E(k)-W^kO(k)],
+\quad 0\le k<N/2.
+\end{align*}
+第二式使用 $W^{N/2}=-1$ 与两短序列的周期性。
+每级 $N/2$ 个蝶形，共 $\log_2 N$ 级，复杂度 $O(N\log_2N)$。
+矩阵表达应按实际作用顺序写为 $W_4W_3W_2W_1x$，
+其中 $W_1$ 为位逆序置换；若各蝶形矩阵不含 $1/2$，
+总结果还需乘 $1/N$。原书矩阵另待逐项核对。
+\paragraph{验算} 取 $x=(1,1,2)$，按书中归一化，
+$X(0)=4/3$，$X(1)=-1/6+\ii\sqrt3/6$，
+$X(2)=\overline{X(1)}$。和为 $1=x(0)$。
+不同软件归一化及指数符号可能不同，不能直接比较数值。
+\section{附录 Z 变换公式专项校订}
+% 分卷5第1031--1034行
+对 $x(n)=na^n u(n)$，令 $r=a/z$，在 $|z|>|a|$ 时，
+由几何级数求导得
+\[
+X(z)=\sum_{n=0}^\infty nr^n=\frac{r}{(1-r)^2}
+=\frac{az}{(z-a)^2}.
+\]
+当 $a=0$ 时序列恒零，收敛域须另行理解。
+又
+\[
+\frac{z^2}{(3-z)(z-2)}
+=\frac{2z}{z-2}-\frac{3z}{z-3}.
+\]
+若取因果收敛域 $|z|>3$，原序列为
+$(2^{n+1}-3^{n+1})u(n)$。不同收敛域对应不同双边逆变换。
+
+\end{document}
