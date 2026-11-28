@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'books/**/*.tex'
+      - 'scripts/**/*.py'
       - '.github/workflows/elegantbook-check.yml'
 
 permissions:
@@ -16,6 +17,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  runner-diagnostic:
+    name: Runner 环境诊断
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: 记录 runner 基础环境
+        run: |
+          set -euxo pipefail
+          {
+            date -u
+            uname -a
+            df -h
+            id
+            python3 --version
+          } 2>&1 | tee runner-diagnostic.log
+      - name: 上传 runner 诊断日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runner-diagnostic
+          path: runner-diagnostic.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  math-check:
+    name: 数学精确复算回归
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装符号计算依赖
+        run: python -m pip install --disable-pip-version-check sympy
+      - name: 执行数学复算脚本
+        run: |
+          set -euo pipefail
+          python scripts/verify_math.py 2>&1 | tee math-check.log
+      - name: 上传数学回归日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-check
+          path: math-check.log
+          if-no-files-found: warn
+          retention-days: 7
+
   compile:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
