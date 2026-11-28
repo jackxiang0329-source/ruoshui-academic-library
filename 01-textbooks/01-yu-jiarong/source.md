@@ -9231,7 +9231,7 @@ $$
 在 $C-\{b_{0},b_{1},\cdots,b_{n}\}$ 内解析，而 $b_{0},b_{1},\cdots,b_{n}$ 中每一点都是可去奇点，从而 $g(z)$ 确定一个整函数. 因此我们有
 
 $$
-f (z) = \sum_ {k = 0} ^ {n} P \left(\frac {1}{z - b _ {k}}\right) + g (z).\tag{3.1}
+f (z) = \sum_ {k = 0} ^ {n} P_k \left(\frac {1}{z - b _ {k}}\right) + g (z).\tag{3.1}
 $$
 
 这就是 $f(z)$ 的部分分式展式.
@@ -9240,13 +9240,13 @@ $$
 
 下列定理中作出具有无穷个已给极点并且具有相应的主要部分的亚纯函数：
 
-定理 3.2 设 $\{b_{n}\}\subset C,0=b_{0}<|b_{1}|<|b_{2}|<\cdots<|b_{n}|<\cdots$ ，并且 $\lim_{n\to+\infty}b_{n}=\infty$ 。设 $P_{n}(\zeta)$ 是不含常数项的多项式，那么存在多项式 $Q(\zeta)(n\geqslant1)$ ，使得
+定理 3.2 设 $\{b_n\}$ 是互异复数序列，$b_0=0<|b_1|\le |b_2|\le\cdots$，且 $|b_n|\to\infty$。设 $P_n(\zeta)$ 是不含常数项的非零多项式（若原点不是极点则取 $P_0=0$）。那么存在多项式 $Q_n(\zeta)$（$n\ge1$），使得
 
 $$
 h (z) = P _ {0} \left(\frac {1}{z}\right) + \sum_ {n = 1} ^ {+ \infty} \left(P _ {n} \left(\frac {1}{z - b _ {n}}\right) - Q _ {n} (z)\right)\tag{3.2}
 $$
 
-是亚纯函数, $h(z)$ 的所有极点就是 $\{b_{n}\}$ 中的所有点,并且和极点 $b_{n}$ 相应的主要部分是 $P_{n}\left(\frac{1}{z-b_{n}}\right)$ .
+是亚纯函数, $h(z)$ 的所有极点就是 $\{b_{n}\}$ 中对应非零主要部分的点,并且和极点 $b_{n}$ 相应的主要部分是 $P_{n}\left(\frac{1}{z-b_{n}}\right)$ .
 
 证 考虑 $b_{k}$ , 其中 $k \geqslant 1$ . 函数 $P_{k}(1 / (z - b_{k}))$ 在 $|z| < |b_{k}|$ 内解析, 并且围绕原点可展开成泰勒级数
 
@@ -9284,7 +9284,7 @@ $$
 \left| P _ {k} \left(\frac {1}{z - b _ {k}}\right) - Q _ {k} (z) \right| \leqslant \frac {1}{2 ^ {k}}.
 $$
 
-同样，当 $n \geqslant k, |z| \leqslant |b_n| / 4$ ，从而 $|z| \leqslant |b_k| / 4$ 时，
+同样，当 $n\ge k$ 且 $|z|\le |b_k|/4\le |b_n|/4$ 时，
 
 $$
 \left| P _ {n} \left(\frac {1}{z - b _ {n}}\right) - Q _ {n} (z) \right| \leqslant \frac {1}{2 ^ {n}}.
@@ -9296,13 +9296,13 @@ $$
 \sum_ {n = k} ^ {+ \infty} \left[ P _ {n} \left(\frac {1}{z - b _ {n}}\right) - Q _ {n} (z) \right]
 $$
 
-一致收敛. 于是在 $|z| < |b_k| / 4$ 内, $f(z)$ 除有若干已给极点, 并且具有相应的主要部分外, 到处解析.
+一致收敛. 于是在 $|z| < |b_k| / 4$ 内, $h(z)$ 除有若干已给极点, 并且具有相应的主要部分外, 到处解析.
 
-由于 $\lim_{k\to +\infty}b_k = \infty$ ， $f(z)$ 满足定理3.1的结论中的条件.证完
+由于 $|b_k|\to\infty$，$h(z)$ 满足定理3.2的结论。证完。
 
 由定理3.2可立即推出：
 
-定理3.3 设亚纯函数 $f(z)$ 的极点 $b_{n}(n\in \mathbb{N})$ 满足定理3.1中的条件，那么存在多项式 $Q_{n}(z)(n\geqslant 1)$ 及整函数 $g(z)$ ，使得
+定理3.3 设亚纯函数 $f(z)$ 的极点 $b_{n}(n\in \mathbb{N})$ 满足定理3.2中的条件（若原点不是极点，取 $P_0=0$），那么存在多项式 $Q_{n}(z)(n\geqslant 1)$ 及整函数 $g(z)$ ，使得
 
 $$
 f (z) = P _ {0} \left(\frac {1}{z}\right) + \sum_ {n = 1} ^ {+ \infty} \left[ P _ {n} \left(\frac {1}{z - b _ {n}}\right) - Q _ {n} (z) \right] + g (z),\tag{3.3}
@@ -9342,7 +9342,7 @@ $$
 \left| \sum_ {| n | > N} \frac {1}{(z - n) ^ {2}} \right| <   \frac {\varepsilon}{2}.
 $$
 
-其次， $\exists Y = Y(\varepsilon) > 1$ ，使得当 $x \in [0,1]$ ， $y > Y$ 时，
+其次， $\exists Y = Y(\varepsilon) > 1$ ，使得当 $x \in [0,1]$ ， $|y| > Y$ 时，
 
 $$
 \left| \sum_ {| n | \leqslant N} \frac {1}{(z - n) ^ {2}} \right| <   \frac {\varepsilon}{2}.
@@ -9370,7 +9370,7 @@ $$
 \pi \cot \pi z = \frac {1}{z} + \sum_ {n \neq 0} \left(\frac {1}{z - n} + \frac {1}{n}\right) + h (z),\tag{3.7}
 $$
 
-其中 $g(z)$ 是一整函数. 在 (3.7) 两边取导数, 得
+其中 $h(z)$ 是一整函数. 在 (3.7) 两边取导数, 得
 
 $$
 - \frac {\pi^ {2}}{\sin^ {2} \pi z} = - \sum_ {n = - \infty} ^ {+ \infty} \frac {1}{(z - n) ^ {2}} + h ^ {\prime} (z).
@@ -9381,7 +9381,7 @@ $$
 把(3.7)所含和式中与 n 及 -n 相应的项合并, 我们有
 
 $$
-\pi \cot \pi z = \lim _ {m \rightarrow + \infty} \sum_ {n = - m} ^ {m} \frac {1}{z - n} = \frac {1}{z} + \sum_ {n = 1} ^ {+ \infty} \frac {2 z}{z ^ {2} - n ^ {2}} + C,
+\pi\cot\pi z=\lim_{m\to\infty}\sum_{n=-m}^{m}\frac{1}{z-n}+C=\frac1z+\sum_{n=1}^\infty\frac{2z}{z^2-n^2}+C,
 $$
 
 上式两边所含 z 的函数都是奇函数, 因此必然有 C=0. 于是得
@@ -9428,7 +9428,7 @@ $$
 
 由假设， $\{f_{n}(z)\}$ 在 $z=z_{1}$ 有界，于是可选取该序列的一个子序列 $\{f_{1,n}(z)\}$ ，使得它在 $z=z_{1}$ 收敛。又由于 $\{f_{1,n}(z)\}$ 在 $z=z_{2}$ 有界，可选取该序列的一个子序列 $\{f_{2,n}(z)\}$ ，使得它在 $z=z_{1}, z_{2}$ 收敛。依此类推， $\forall k>1$ ，可选取 $\{f_{k-1,n}(z)\}$ 的一个子序列 $\{f_{k,n}(z)\}$ ，使得它在 $z=z_{1}, z_{2}, \cdots, z_{k}$ 收敛。我们可以看出，“对角线序列” $\{f_{k,k}(z)\} (k=1,2,\cdots)$ 在 E 中每一点都收敛。
 
-其次证明 $\{f_{k,k}(z)\}$ 在 D 内任何紧集 K 上一致收敛. 对于 K, $\forall \varepsilon > 0$ , 像在引理 7.1 的证明中那样确定 $\delta > 0$ . 取所有 $z_{m} \in K \cap E$ , 并且作圆盘 $|z - z_{m}| < \delta$ . 显然这些圆盘覆盖 K. 由覆盖定理, 可从其中选取有限个圆盘覆盖 K: 设 $|z - z_{m}| < \delta (m = 1, 2, \cdots, p)$ 是这些圆盘. 于是 K 中任一点 $z'$ 必然属于某一圆盘 $|z - z_{n}| < \delta$ 内, 从而由引理 7.1, $\forall k$ ,
+其次证明对角序列在任意紧集 $K\subset D$ 上一致收敛。先取包含 $K$ 的紧邻域 $K'\subset D$；用引理1.1在 $K'$ 上确定 $\delta>0$。由 $E$ 在 $D$ 中稠密，以 $K'\cap E$ 中的点为中心、半径 $\delta$ 的圆盘可覆盖 $K$（必要时缩小 $\delta$）。取有限子覆盖，记中心为 $z_1,\ldots,z_p$（此处重新编号）。于是对任意 $z'\in K$，存在中心 $z_n$ 使 $|z'-z_n|<\delta$，由引理1.1，$\forall k$，
 
 $$
 \left| f _ {k, k} \left(z ^ {\prime}\right) - f _ {k, k} \left(z _ {n}\right) \right| <   \varepsilon .
@@ -9454,7 +9454,7 @@ $$
 
 引理2.1 设单连通区域 $D(\subset \mathbb{C})$ 内的解析函数 $\psi(z)$ 在 $D$ 内没有零点. 那么存在 $D$ 内的一个解析函数 $g(z)$ , 使得 $\psi(z) = [g(z)]^2$ .
 
-证 由假设, $\frac{\psi'(z)}{\psi(z)}$ 在D内解析.因此它在D内有原函数 $h(z)$ .显然 $h(z)$ 是 $\mathrm{Ln}\psi(z)$ 在D内的一个解析函数分支,于是 $\psi(z)=\mathrm{e}^{h(z)}$ ,从而 $g(z)=\mathrm{e}^{h(z)/2}$ 满足引理中的结论.
+证 $\psi'/\psi$ 在单连通区域 $D$ 内有原函数 $H$。因 $(\psi e^{-H})'=0$，$\psi e^{-H}=c\ne0$；取常数 $L$ 使 $e^L=c$，令 $h=H+L$，则 $\psi=e^h$，故 $g=e^{h/2}$ 满足要求。
 
 定理续证 设 $\Sigma$ 是由 $D$ 内满足下列条件的单叶函数 $\varphi(z)$ 所构成的函数族: $w = \varphi(z)$ 确定从 $D$ 到 $|w| < 1$ 的一个映射, $\varphi(z_0) = 0$ , $\varphi'(z_0) > 0$ . 定理中已设 $z_0 \in D$ . 要证明定理结论中的 $f(z) \in \Sigma$ , 并且
 
@@ -9464,9 +9464,9 @@ $$
 
 证明步骤如下：
 
-1）证明 $\Sigma \neq \emptyset$ ，取 $\alpha \in D$ .由引理2.1，存在 $D$ 内的解析函数 $g(z)$ ，使得 $[g(z)]^2 = z - \alpha .$ 显然， $\forall z\in D,g(z)\neq 0.g(z)$ 是 $D$ 内的一个单叶函数.事实上， $\forall z_{1},z_{2}\in D;$ 如果 $g(z_{1}) = g(z_{2})$ ，那么 $[g(z_1)]^2 = [g(z_2)]^2$ ，从而 $z_{1} = z_{2}$ .于是 $w = g(z)$ 把区域 $D$ 内射到区域 $g(D)$ 
+1）证明 $\Sigma \neq \emptyset$ ，取 $\alpha \notin D$（这里 $D\ne\mathbb C$） .由引理2.1，存在 $D$ 内的解析函数 $g(z)$ ，使得 $[g(z)]^2 = z - \alpha .$ 显然， $\forall z\in D,g(z)\neq 0.g(z)$ 是 $D$ 内的一个单叶函数.事实上， $\forall z_{1},z_{2}\in D;$ 如果 $g(z_{1}) = g(z_{2})$ ，那么 $[g(z_1)]^2 = [g(z_2)]^2$ ，从而 $z_{1} = z_{2}$ .于是 $w = g(z)$ 把区域 $D$ 内射到区域 $g(D)$ 
 
-又由于 $\forall z\in D,g(z)\neq 0$ ，区域 $g(D)$ 必然包含一个闭圆盘 $|w - g(z_0)|\leqslant r$ ，其中 $0 < r < |g(z_0)|$ .现证明 $g(D)\cap \{w:|w + g(z_0)|\leqslant r\} = \emptyset$ .事实上，假定这交集中有一点 $w^{\prime}$ ，那么 $w^{\prime}\in g(D)$ ，从而 $w^{\prime}\neq 0, - w^{\prime}\in g(D)$ ，并且 $-w^{\prime}\neq w^{\prime}$ .设 $w^{\prime}$ 及 $-w^{\prime}$ 的原像分别是 $z^{\prime}$ 及 $z''$ .那么 $g(z^{\prime}) = -g(z^{\prime \prime})$ .于是 $[g(z')]^2 = [g(z'')]^2$ ，从而 $z^{\prime} = z^{\prime \prime}$ ，与 $g(z)$ 的单叶性相矛盾.因此当 $z\in D$ 时， $|g(z) + g(z_0)| > r$ ，特别地， $2|g(z_0)| > r.$ 
+又由于 $\forall z\in D,g(z)\neq 0$ ，区域 $g(D)$ 必然包含一个闭圆盘 $|w - g(z_0)|\leqslant r$ ，其中 $0 < r < |g(z_0)|$ .现证明 $g(D)\cap \{w:|w + g(z_0)|\leqslant r\} = \emptyset$ .事实上，假定这交集中有一点 $w^{\prime}$ ，那么 $w^{\prime}\in g(D)$ ，从而 $w^{\prime}\ne0$，且由 $|w'+g(z_0)|\le r$ 得 $-w'\in g(D)$ ，并且 $-w^{\prime}\neq w^{\prime}$ .设 $w^{\prime}$ 及 $-w^{\prime}$ 的原像分别是 $z^{\prime}$ 及 $z''$ .那么 $g(z^{\prime}) = -g(z^{\prime \prime})$ .于是 $[g(z')]^2 = [g(z'')]^2$ ，从而 $z^{\prime} = z^{\prime \prime}$ ，与 $g(z)$ 的单叶性相矛盾.因此当 $z\in D$ 时， $|g(z) + g(z_0)| > r$ ，特别地， $2|g(z_0)| > r.$ 
 
 现证明函数
 
@@ -9488,19 +9488,19 @@ $$
 
 所以 $|\varphi_0(z)| < 1$ ，从而 $\varphi_0(z) \in \Sigma$ .
 
-2）设 $b = \sup \{\varphi'(z_0):\varphi(z)\in \Sigma\}$ 证明 $b < +\infty$ ，并且 $\exists f(z)\in \Sigma$ ，使得 $f^{\prime}(z_0) = b.$ 
+2）设 $b = \sup \{\varphi'(z_0):\varphi(z)\in \Sigma\}$ 证明 $b < +\infty$ ，并且 $\exists f(z)\in \Sigma$ ，使得 $f^{\prime}(z_0) = b.$  先取 ${r>0}$ 使闭圆盘 $\overline B(z_0,r)\subset D$，由柯西估计 $b\le1/r$。
 
 由假设， $\exists \{\varphi_n(z)\} \subset \Sigma$ ，使得 $\varphi'_n(z_0) \to b (n \to +\infty)$ . 由定理1.1， $\{\varphi_n(z)\}$ 是一正规族；于是可从其中找出一个子序列，使其在 $D$ 内内闭一致收敛于一解析函数 $f(z)$ . 为简单计, 把该子序列就记作 $\{\varphi_n(z)\}$ , 取极限, 我们得到 $\forall z \in D$ , $|f(z)| \leqslant 1$ , $f(z_0) = 0$ , $f'(z_0) = b > 0$ , 由此可见, $b < +\infty$ , 并且 $f(z) \neq$ 常数. 因此 $f(D)$ 是包含在 $|w| < 1$ 内的一个区域, 从而 $\forall z \in D$ , $|f(z)| < 1$ .
 
 为了证明 $f(z) \in \Sigma$ ，只需证明 $\forall z_1 \in D, \forall z_2 \in D, z_2 \neq z_1$ ，那么必然有 $f(z_2) \neq f(z_1)$ 。作以 $z_2$ 为心、包含在 $D$ 内且不含 $z_1$ 的闭圆盘 $K$ ，使得 $f(z) - f(z_1)$ 在 $\partial K$ 上没有零点。于是 $\exists \delta > 0$ ，使得 $\forall z \in \partial K, |f(z) - f(z_1)| > \delta$ 。又由一致收敛性，当 $n$ 充分大时， $\forall z \in \partial K, |(\varphi_n(z) - \varphi_n(z_1)) - (f(z) - f(z_1))| < \delta$ 。由鲁歇定理，当 $n$ 充分大时， $\varphi_n(z) - \varphi_n(z_1)$ 及 $f(z) - f(z_1)$ 在 $K$ 的内部的零点数同为零，从而 $f(z_2) - f(z_1) \neq 0$ 。于是 $f(z) \in \Sigma$ 。
 
-3）证明 $f(D) = \{w:|w| < 1\}$ . 假定 $\exists w'$ 满足 $|w'| < 1$ ，但 $w' \in f(D)$ . 由第六章第5段(2)，
+3）证明 $f(D) = \{w:|w| < 1\}$ . 假定 $\exists w'$ 满足 $|w'| < 1$ ，但 $w' \notin f(D)$ . 由第六章第5段(2)，
 
 $$
 \psi (z) = \frac {f (z) - w ^ {\prime}}{1 - \overline {{w}} ^ {\prime} f (z)}\tag{2.1}
 $$
 
-在 D 内单叶、没有零点，并且它的模小于 1. 于是由引理 1.1， $\exists F(z)$ 在 D 内解析，使得
+在 D 内单叶、没有零点，并且它的模小于 1. 于是由引理 2.1， $\exists F(z)$ 在 D 内解析，使得
 
 $$
 \left[ F (z) \right] ^ {2} = \psi (z).\tag{2.2}
@@ -9534,11 +9534,11 @@ $$
 
 3. 边界对应定理的证明 在第六章中, 我们叙述了边界对应定理 7.2. 现在作出该定理的证明, 先证明一个引理.
 
-引理3.1 设 $z$ 平面上单连通区域 $D$ 的边界是一条闭合简单连续曲线 $C$ . 设单叶函数 $w = f(z)$ 把 $D$ 保形双射成单位圆盘 $|w| < 1$ . 那么 $f(z)$ 在 $D$ 内一致连续.
+引理3.1 设 $z$ 平面上有界单连通区域 $D$ 的边界是一条闭合简单连续曲线 $C$ . 设单叶函数 $w = f(z)$ 把 $D$ 保形双射成单位圆盘 $|w| < 1$ . 那么 $f(z)$ 在 $D$ 内一致连续.
 
 证 假定 $f(z)$ 在 $D$ 内不一致连续. 那么可陆续导出下列结果：
 
-1） $\exists \varepsilon_0 > 0$ ， $\exists \{z_n'\}$ 及 $\{z_n''\} \subset \mathbb{C}(n = 1,2,\dots)$ ，使得
+1） $\exists \varepsilon_0 > 0$ ， $\exists \{z_n'\}$ 及 $\{z_n''\} \subset D(n = 1,2,\dots)$ ，使得
 
 $$
 z _ {n} ^ {\prime} \rightarrow \zeta \in C, z _ {n} ^ {\prime \prime} \rightarrow \zeta (n \rightarrow \infty),\tag{3.1}
@@ -9550,7 +9550,7 @@ $$
 
 不妨设 $\varepsilon_{0}<1$ .
 
-事实上，由假定， $\exists \{z_n'\}$ 及 $\{z_n''\} \subset \mathbf{C}$ ，使得
+事实上，由假定， $\exists \{z_n'\}$ 及 $\{z_n''\} \subset D$ ，使得
 
 $$
 \mid z _ {n} ^ {\prime} - z _ {n} ^ {\prime \prime} \mid <   \frac {1}{n}, \mid f (z _ {n} ^ {\prime}) - f (z _ {n} ^ {\prime \prime}) \mid \geqslant \varepsilon_ {0} (n = 1, 2, \dots).\tag{3.2'}
@@ -9560,7 +9560,7 @@ $$
 
 2）作一区域 $D_{1} \subset D$ 。在 $|w| < 1$ 内取两点 $w_{1}$ 及 $w_{2}$ ，使 $|w_{1} - w_{2}| \geqslant \varepsilon_{0} / 2$ 。设 $f(z_{1}) = w_{1}, f(z_{2}) = w_{2}$ 。
 
-取正数 $R < |\zeta - z_1|$ 及 $|\zeta - \zeta_2|$ . 作以 $\zeta$ 为心、 $R$ 为半径的圆 $K_R$ (图56). 取 $\rho \in (0, R)$ , 使得
+取正数 $R < |\zeta - z_1|$ 及 $|\zeta - z_2|$ . 作以 $\zeta$ 为心、 $R$ 为半径的圆 $K_R$ (图56). 取 $\rho \in (0, R)$ , 使得
 
 $$
 \frac {1}{4} \varepsilon_ {0} ^ {2} \ln \frac {R}{\rho} > 2 \pi^ {2}.\tag{3.3}
@@ -9576,7 +9576,7 @@ $$
 图56
 
 
-作以 $\zeta$ 为心、 $\rho$ 为半径的圆 $K_{\rho}$ . 在以 $K_{\rho}$ 为边界的圆盘与 $D$ 的交集内, 取 $z_{n}^{\prime}$ 及 $z_{n}^{\prime \prime}$ . 由 (3.2), $|w_{n}^{\prime} - w_{n}^{\prime \prime}| \geqslant \varepsilon_{0} > \varepsilon_{0} / 2$ , 其中 $w_{n}^{\prime} = f(z_{n}^{\prime}), w_{n}^{\prime \prime} = f(z_{n}^{\prime \prime})$ . 不妨设 $f(K_{R} \cap D)$ 与 $f(\{z_{n}^{\prime}, z_{n}^{\prime \prime}\})$ 的距离 $\geqslant \varepsilon_{0} / 2$ .
+作以 $\zeta$ 为心、 $\rho$ 为半径的圆 $K_{\rho}$ . 在以 $K_{\rho}$ 为边界的圆盘与 $D$ 的交集内, 取 $z_{n}^{\prime}$ 及 $z_{n}^{\prime \prime}$ . 由 (3.2), $|w_{n}^{\prime} - w_{n}^{\prime \prime}| \geqslant \varepsilon_{0} > \varepsilon_{0} / 2$ , 其中 $w_{n}^{\prime} = f(z_{n}^{\prime}), w_{n}^{\prime \prime} = f(z_{n}^{\prime \prime})$ . 不妨设 $f(K_{R} \cap D)$ 与 $f(\{z_{n}^{\prime}, z_{n}^{\prime \prime}\})$ 的距离 $\geqslant \varepsilon_{0} / 2$ . 【审校注：末尾的距离下界不能由此前条件直接推出，图56构造尚待核验，不据此声称边界定理已独立证明。】
 
 在 $|w| < 1$ 内作折线 $w_{1}w_{n}^{\prime}$ 及 $w_{2}w_{n}^{\prime \prime}$ , 使得它们的距离 $\geqslant \varepsilon_0 / 2$ . 设这两条折线在 $D$ 内的原像是曲线 $\gamma_{1}$ 及 $\gamma_{2}$ . 那么 $\gamma_{1}$ 与 $\gamma_{2}$ 的距离也是一个正数.
 
@@ -9587,10 +9587,10 @@ $$
 由于折线 $w_{1}w_{n}^{\prime}$ 及 $w_{2}w_{n}^{\prime\prime}$ 的距离 $\geqslant\varepsilon_{0}/2$ ，我们有
 
 $$
-\begin{array}{r l} \varepsilon_ {0} / 2 & \leqslant \left| f (z _ {2} ^ {*}) - f (z _ {1} ^ {*}) \right| = \left| \int_ {z _ {1} ^ {*}} ^ {z _ {2} ^ {*}} f ^ {\prime} (z) \mathrm{d} z \right| \\ & = \left| \int_ {\theta_ {r, 1} ^ {*}} ^ {\theta_ {r, 2} ^ {*}} f ^ {\prime} (\zeta + r \mathrm{e} ^ {\mathrm{i} \theta}) r \mathrm{e} ^ {\mathrm{i} \theta} \mathrm{d} \theta \right| \leqslant \int_ {\theta_ {r, 1} ^ {*}} ^ {\theta_ {r, 2} ^ {*}} | f ^ {\prime} (\zeta + r \mathrm{e} ^ {\mathrm{i} \theta}) | r \mathrm{d} \theta , \end{array}
+\begin{array}{r l} \varepsilon_ {0} / 2 & \leqslant \left| f (z _ {2} ^ {*}) - f (z _ {1} ^ {*}) \right| = \left| \int_ {z _ {1} ^ {*}} ^ {z _ {2} ^ {*}} f ^ {\prime} (z) \mathrm{d} z \right| \\ & = \left| \int_ {\theta_ {r, 1} ^ {*}} ^ {\theta_ {r, 2} ^ {*}} f ^ {\prime} (\zeta + r \mathrm{e} ^ {\mathrm{i} \theta}) \mathrm{i}r \mathrm{e} ^ {\mathrm{i} \theta} \mathrm{d} \theta \right| \leqslant \int_ {\theta_ {r, 1} ^ {*}} ^ {\theta_ {r, 2} ^ {*}} | f ^ {\prime} (\zeta + r \mathrm{e} ^ {\mathrm{i} \theta}) | r \mathrm{d} \theta , \end{array}
 $$
 
-其中 $z_{k}^{*} = \zeta + h\mathrm{e}^{\mathrm{i}\theta_{r,k}^{*}} (k = 1,2)$ ，由施瓦茨不等式，
+其中 $z_{k}^{*} = \zeta + r\mathrm{e}^{\mathrm{i}\theta_{r,k}^{*}} (k = 1,2)$ ，由施瓦茨不等式，
 
 $$
 \varepsilon_ {0} ^ {2} / 4 \leqslant \int_ {\theta_ {r, 1} ^ {*}} ^ {\theta_ {r, 2} ^ {*}} \left| f ^ {\prime} (\zeta + r e ^ {i \theta}) \right| ^ {2} r ^ {2} d \theta \cdot \int_ {\theta_ {r, 1} ^ {*}} ^ {\theta_ {r, 2} ^ {*}} d \theta ,
@@ -9702,17 +9702,17 @@ $$
 
 3）函数 $w = f(z)$ 给出从 $\overline{D}$ 到 $|w|\leqslant 1$ 的单射.
 
-只须证明 $w = f(z)$ 给出从 $C$ 到 $|w| = 1$ 的单射. 首先证明当 $\zeta \in C$ 时， $|f(\zeta)| = 1$ . 设 $\{z_n\} \subset D, z_n \to \zeta (n \to \infty)$ . 假定 $w = f(\zeta)$ 满足 $|w| < 1$ . 那么 $\exists z' \in D$ ，使得 $w = f(z')$ . 取 $z'$ 的一个充分小的邻域 $V_{z'}$ ，当 $n$ 充分大时， $z_n \in V_{z'}$ . 因此当 $n$ 充分大时， $f(z_n) \in f(V_{z'})$ ，即 $w$ 的一个邻域，从而不可能有 $f(z_n) \to w (n \to +\infty)$ . 于是
+先证 $|f(\zeta)|=1$。若连续延拓的值 $w=f(\zeta)$ 满足 $|w|<1$，取 $z_n\in D$ 趋于 $\zeta$，则 $f(z_n)\to w$。由于内部反函数连续，$z_n=f^{-1}(f(z_n))\to f^{-1}(w)\in D$，与 $\zeta\in C$ 矛盾。于是
 
 $|f(\zeta)|=1.$ 
 
-其次证明当 $\zeta$ 及 $\zeta' \in C, \zeta \neq \zeta'$ 时， $f(\zeta) \neq f(\zeta')$ 。设 $\{z_n\}$ 及 $\{z'_n\} \subset D, z_n \to \zeta, z'_n \to \zeta'(n \to +\infty)$ ，我们就有 $|f(\zeta)| = |f(\zeta')| = 1$ 。取 $\zeta$ 的一个充分小的邻域 $V_{\zeta}$ ，使 $\zeta' \in V_{\zeta}$ ，并且当 $n$ 充分大时， $z_n \in V_{\zeta}, z'_n \in V_{\zeta}$ ，从而 $f(z_n) \in f(V_{\zeta}), f(z'_n) \in f(V_{\zeta})$ ，因此不可能有 $f(z'_n) \to f(\zeta) \in f(V_{\zeta})$ 。于是 $f(\zeta) \neq f(\zeta')$ 。
+【审校注】边界单射性不能由内部单射性及小邻域直接推出。此处原论证缺失实质性拓扑步骤，须另证或引用 Carathéodory 边界对应定理；不把本段视为独立证明。
 
 不难看出,上述从 D 推广到 $\bar{D}$ 的函数 $w=f(z)$ 是唯一地确定的.
 
 4）函数 $w=f(z)$ 给出从 $\bar{D}$ 到 $|w|\leqslant1$ 的连续双射.
 
-只须证明 $f(C) = \{w:|w| = 1\}$ . 考虑 $w = f(z)$ 在 $D$ 内的反函数 $z = g(w)$ 及其在 $|w| = 1$ 上的推广, 就可看出 $|w| = 1$ 上每一点都是 $C$ 上一点在映射 $w = f(z)$ 下的像. 证完.
+若已有连续延拓，则对任意 $|w|=1$，取 $r_j\uparrow1$，由有界性可从 $f^{-1}(r_jw)$ 取子列收敛到 $\zeta\in\overline D$。连续性给出 $f(\zeta)=w$，且 $\zeta\in C$。边界单射性仍依赖上一段指出的拓扑步骤。
 
 ## * 附录六 多复变函数
 
@@ -9768,39 +9768,39 @@ $$
 \sum_ {\alpha} a _ {\alpha} z ^ {\alpha} = \sum_ {\alpha_ {1} = 0} ^ {+ \infty} \dots \sum_ {\alpha_ {n} = 0} ^ {+ \infty} a _ {\alpha_ {1} \dots \alpha_ {n}} z _ {1} ^ {\alpha_ {1}} \dots z _ {n} ^ {\alpha_ {n}},\tag{6}
 $$
 
-这里 $\alpha=(\alpha_{1},\cdots,\alpha_{n})\in\mathbf{N}^{\alpha},z=(z_{1},\cdots,z_{n})$ ，并且 $a_{\alpha}\in C$ 。如果对于 $z'=(z_{1}',\cdots,z_{n}')\in\mathbf{C}^{n}$ ，
+这里 $\alpha=(\alpha_{1},\cdots,\alpha_{n})\in\mathbf{N}^{n},z=(z_{1},\cdots,z_{n})$ ，并且 $a_{\alpha}\in C$ 。如果对于 $z'=(z_{1}',\cdots,z_{n}')\in\mathbf{C}^{n}$ ，
 
 $$
 \lim _ {k _ {1} \rightarrow + \infty , \dots , k _ {n} \rightarrow + \infty} \sum_ {\alpha_ {1} = 0} ^ {k _ {1}} \dots \sum_ {\alpha_ {n} = 0} ^ {k _ {n}} a _ {\alpha_ {1} \dots \alpha_ {n}} (z _ {1} ^ {\prime}) ^ {\alpha_ {1}} \dots (z _ {n} ^ {\prime}) ^ {\alpha_ {n}} = s \in \mathbf {C},\tag{7}
 $$
 
-就说级数(6)在 $z'$ 收敛于 s. 对于级数(6)，也可引入绝对收敛及一致收敛概念 $^{①}$ . 一般多重级数收敛的定义有多样. 但无论按照怎样的定义, 当多重幂级数(6)在 $z'$ 收敛时, 总可把它的各项重排成一个收敛的简单级数, 从而
+就说级数(6)在 $z'$ 按矩形部分和收敛于 $s$。一般多重级数的收敛方式不能无条件互换；若在 $b$ 处所有矩形部分和有界（例如绝对收敛），由有限差分可知各项一致有界。以下内缩多圆盘的论证采用这个充分条件。原式(8)仅在有额外条件（如绝对收敛）时成立。
 
 $$
 \lim _ {| \alpha | = \alpha_ {1} + \dots + \alpha_ {n} \rightarrow + \infty} a _ {\alpha_ {1} \dots \alpha_ {n}} (z _ {1} ^ {\prime}) ^ {\alpha_ {1}} \dots (z _ {n} ^ {\prime}) ^ {\alpha_ {n}} = 0.\tag{8}
 $$
 
-由此可得下列引理2.1及引理2.2.根据这两个引理,可见级数(6)在 $C^{n}$ 中的收敛区域也是它的绝对收敛区域,即在这区域中每一点,级数(6)不但收敛,而且也绝对收敛.由于绝对收敛的简单级数与任意改变其各项次序而得的级数收敛于同一值,可见无论按照怎样的收敛定义,级数(6)的收敛域不变,且在其收敛域中任一点,级数收敛于同一值.
+在开收敛域内部，可在略大的各坐标模长处应用有界项估计；绝对收敛后才允许任意重排。边界点的条件收敛及不同求和方式须分别讨论，不可据(8)直接断言。
 
-引理 2.1 如果级数(6)在 $z=b=(b_{1},\cdots,b_{n})$ 收敛，并且 $b_{1}\cdots b_{n}\neq0$ ，那么 $\forall u\in\{u=(u_{1},\cdots,u_{n}):u_{k}\in(0,|b_{k}|),k=1,\cdots,n\}$ ，级数(6)在 $\overline{D}(0,u)$ 中收敛、绝对收敛并且一致收敛，这里 $D(0,u)=\{z=(z_{1},\cdots,z_{n}):|z_{k}|<u_{k},k=1,\cdots,n\}$ ， $0=(0,\cdots,0)$ .
+引理 2.1 如果级数(6)在 $z=b=(b_{1},\cdots,b_{n})$ 矩形部分和一致有界，并且 $b_{1}\cdots b_{n}\neq0$ ，那么 $\forall u\in\{u=(u_{1},\cdots,u_{n}):u_{k}\in(0,|b_{k}|),k=1,\cdots,n\}$ ，级数(6)在 $\overline{D}(0,u)$ 中收敛、绝对收敛并且一致收敛，这里 $D(0,u)=\{z=(z_{1},\cdots,z_{n}):|z_{k}|<u_{k},k=1,\cdots,n\}$ ， $0=(0,\cdots,0)$ .
 
-证 由假设及(8)， $\exists M \in (0, +\infty)$ ，使得 $\forall \alpha \in \mathbb{N}^{\alpha}, |a_{\alpha}| \leqslant \frac{M}{|b_1|^{\alpha_1} \cdots |b_n|^{\alpha_n}}$ 。于是 $\forall z \in \overline{D}(0, u)$ ，
+证 由矩形部分和的有限差分估计， $\exists M \in (0, +\infty)$ ，使得 $\forall \alpha \in \mathbb{N}^{n}, |a_{\alpha}| \leqslant \frac{M}{|b_1|^{\alpha_1} \cdots |b_n|^{\alpha_n}}$ 。于是 $\forall z \in \overline{D}(0, u)$ ，
 
 $$
 \begin{array}{r l} \sum_ {\alpha} | a _ {\alpha} z ^ {\alpha} | & \leqslant M \sum_ {\alpha_ {1} = 0} ^ {+ \infty} \dots \sum_ {\alpha_ {n} = 0} ^ {+ \infty} \left(\frac {u _ {1}}{| b _ {1} |}\right) ^ {\alpha_ {1}} \dots \left(\frac {u _ {n}}{| b _ {n} |}\right) ^ {\alpha_ {n}} \\ & \leqslant M \sum_ {\alpha_ {1} = 0} ^ {+ \infty} \left(\frac {u _ {1}}{| b _ {1} |}\right) ^ {\alpha_ {1}} \dots \sum_ {\alpha_ {n} = 0} ^ {+ \infty} \left(\frac {u _ {n}}{| b _ {n} |}\right) ^ {\alpha_ {n}} \\ & = M \left(1 - \frac {u _ {1}}{| b _ {1} |}\right) ^ {- 1} \dots \left(1 - \frac {u _ {n}}{| b _ {n} |}\right) ^ {- 1} <   + \infty . \end{array}
 $$
 
-由上引理,可见级数(2)在 $\left\{z=\left(z_{1},\cdots,z_{n}\right):\left|z_{k}\right|<\left|b_{k}\right|,k=1,\cdots,n\right\}$ 中收敛,并且绝对收敛.
+由上引理,可见级数(6)在 $\left\{z=\left(z_{1},\cdots,z_{n}\right):\left|z_{k}\right|<\left|b_{k}\right|,k=1,\cdots,n\right\}$ 中收敛,并且绝对收敛.
 
-在 $C^{n}$ 中级数(6)收敛集的内部,级数(6)收敛且绝对收敛,称为级数(2)的收敛域及绝对收敛域.
+在 $C^{n}$ 中级数(6)收敛集的内部,级数(6)收敛且绝对收敛,称为级数(6)的收敛域及绝对收敛域.
 
-引理 2.2 级数(6)在 $C^{n}$ 中的收敛域 D 也是它的绝对收敛域. 级数(6)在 D 内任何紧集中一致收敛. 对于一点 $p=(p_{1},\cdots,p_{n})\in\mathbf{C}^{n}-\overline{D}$ , 如果 $p_{1}\cdots p_{n}\neq0$ , 级数(6)在 p 发散. 如果 $D\neq\varnothing$ , 级数(6)在 D 中确定一个全纯函数 $f(z)$ .
+引理 2.2 级数(6)在 $C^{n}$ 中的收敛域 D 也是它的绝对收敛域. 级数(6)在 D 内任何紧集中一致收敛. 对于一点 $p=(p_{1},\cdots,p_{n})\in\mathbf{C}^{n}-\overline{D}$ , 如果 $p_{1}\cdots p_{n}\neq0$ , 级数(6)在 p 发散. 如果 $D\neq\varnothing$ , 级数(6)在 D 中确定一个全纯函数 $f(z)$ . 【审校注：这里以所有矩形部分和有界的点集之内部定义收敛域，或直接取绝对收敛集之内部。】
 
-证 设 D 及 $D_{1}$ 分别是级数(6)的收敛域及绝对收敛域. 显然, $D \supset D_{1}$ , 要证明 $D_{1} \supset D$ . 设 $b = (b_{1}, \cdots, b_{n}) \in D$ . 级数(6)在 z = b 收敛. 由于 D 是开集, 存在 $b' = (b_{1}', \cdots, b_{n}') \in D$ , 使得 $|b_{j}| < |b_{j}'| (j = 1, \cdots, n)$ . 级数(2)在 $z = b'$ 收敛, 而且 $|b_{1}' \cdots b_{n}'| > |b_{1} \cdots b_{n}| \geqslant 0$ , 从而 $b_{1}' \cdots b_{n}' \neq 0$ . 根据引理 2.1 后的说明, 级数(6)在 z = b 绝对收敛. 于是 $D_{1} \supset D$ , 并且 $D_{1} = D$ .
+证 设 D 及 $D_{1}$ 分别是级数(6)的收敛域及绝对收敛域. 显然, $D \supset D_{1}$ , 要证明 $D_{1} \supset D$ . 设 $b = (b_{1}, \cdots, b_{n}) \in D$ . 级数(6)在 z = b 收敛. 由于 D 是开集, 存在 $b' = (b_{1}', \cdots, b_{n}') \in D$ , 使得 $|b_{j}| < |b_{j}'| (j = 1, \cdots, n)$ . 级数(6)在 $z = b'$ 收敛, 而且 $|b_{1}' \cdots b_{n}'| > |b_{1} \cdots b_{n}| \geqslant 0$ , 从而 $b_{1}' \cdots b_{n}' \neq 0$ . 根据引理 2.1 后的说明, 级数(6)在 z = b 绝对收敛. 于是 $D_{1} \supset D$ , 并且 $D_{1} = D$ .
 
 级数(6)在 D 中任何小球内一致收敛. 于是由覆盖定理, 它在 D 内任何紧集上一致收敛.
 
-最后证明对于 $p=(p_{1},\cdots,p_{n})\in\mathbb{C}^{n}-D$ ，如果 $p_{1}\cdots p_{n}\neq0$ ，级数(6)在 z=p 发散。如果 $D=\varnothing$ 或 $D=C^{n}$ ，不需作证明。只要考虑 $D\in\{\varnothing,C^{n}\}$ 情形。这时 O 及 p 分别是 D 及 $C^{n}-\overline{D}$ 的内点。如果级数在 z=p 收敛，并且 $p_{1}\cdots p_{n}\neq0$ ，由引理 2.1 的说明，级数(6)在开集 $\{z\in\mathbb{C}^{n}:|z_{1}|<|p_{1}|,\cdots,|z_{n}|<|p_{n}|\}$ 中绝对收敛。这一开集分别与 $C^{n}-\overline{D}$ 及 D 相交。于是 D 不应是级数(6)在其中收敛的最大连通开集。由此得一矛盾。证完。
+若 $p\notin\overline D$ 且各坐标非零，假设其矩形部分和有界，则严格内缩的多圆盘由引理2.1绝对收敛，故属于 $D$。点 $(1-\epsilon)p$ 在该多圆盘内且当 $\epsilon\downarrow0$ 时趋于 $p$，与 $p\notin\overline D$ 矛盾。这里不涉及收敛域边界点的判别。
 
 现在确定级数(6)的收敛域.为此,只需确定它的绝对收敛域.先引进 $z=(z_{1},\cdots,z_{n})$ 的极坐标,即 $C^{n}$ 中的极坐标.把 $(|z_{1}|,\cdots,|z_{n}|)$ 用 $R^{n}$ 中的极坐标表示如下:
 
@@ -9831,7 +9831,7 @@ $$
 为了确定级数(6)的收敛域,在此级数中引用 $C^{n}$ 中的极坐标如下:
 
 $$
-\begin{array}{r l} \sum_ {\alpha} a _ {\alpha} z ^ {\alpha} & = \sum_ {q = 0} ^ {+ \infty} \left(\sum_ {| \alpha | = q} a _ {\alpha} \Phi^ {\alpha} (\varphi) \mathrm{e} ^ {\mathrm{i} \langle \alpha , \beta \rangle}\right) \rho^ {q} \\ & = \sum_ {q = 0} ^ {+ \infty} \left(\sum_ {| \alpha | = q} a _ {\alpha_ {1} \dots \alpha_ {n}} \Phi_ {1} ^ {\alpha_ {1}} (\varphi) \dots \Phi_ {n} ^ {\alpha_ {n}} (\varphi) \mathrm{e} ^ {\mathrm{i} \langle \alpha , \theta \rangle}\right) \rho^ {q}, \end{array}\tag{6'}
+\begin{array}{r l} \sum_ {\alpha} a _ {\alpha} z ^ {\alpha} & = \sum_ {q = 0} ^ {+ \infty} \left(\sum_ {| \alpha | = q} a _ {\alpha} \Phi^ {\alpha} (\varphi) \mathrm{e} ^ {\mathrm{i} \langle \alpha , \theta \rangle}\right) \rho^ {q} \\ & = \sum_ {q = 0} ^ {+ \infty} \left(\sum_ {| \alpha | = q} a _ {\alpha_ {1} \dots \alpha_ {n}} \Phi_ {1} ^ {\alpha_ {1}} (\varphi) \dots \Phi_ {n} ^ {\alpha_ {n}} (\varphi) \mathrm{e} ^ {\mathrm{i} \langle \alpha , \theta \rangle}\right) \rho^ {q}, \end{array}\tag{6'}
 $$
 
 这里 $\left|\alpha\right|=\alpha_{1}+\cdots+\alpha_{n},\left\langle\alpha,\theta\right\rangle=\alpha_{1}\theta_{1}+\cdots+\alpha_{n}\theta_{n}$ ，并且 $q\in N$ 。只需求级数(6')在其中绝对收敛的连通开集，即求级数
@@ -9852,7 +9852,7 @@ $$
 L (\varphi , \theta) = \left\{z = \rho \Phi (\varphi) \mathrm{e} ^ {\mathrm{i} \theta}: 0 \leqslant \rho <   + \infty \right\}.
 $$
 
-由柯西-阿达马定理，在射线 $L(\varphi, \theta)$ 上，按照 $\rho < \rho(\varphi)$ 或 $\rho > \rho(\varphi)$ ，级数（6'）绝对收敛或发散，这里
+由柯西-阿达马定理，在射线 $L(\varphi, \theta)$ 上，按照 $\rho < \rho(\varphi)$ 或 $\rho > \rho(\varphi)$ ，级数（6'）绝对收敛或不绝对收敛（不能排除按总次数分组后的抵消），这里
 
 $$
 \varlimsup_ {q \rightarrow + \infty} \sqrt [ q ]{B _ {q} (\varphi)} = 1 / \rho (\varphi).\tag{9}
@@ -9867,7 +9867,7 @@ $$
 因此级数(6)或 $(6')$ 在连通集
 
 $$
-E = \{z = \rho \Phi (\varphi) \mathrm{e} ^ {\mathrm{i} \theta} \in \mathbf {C}: 0 \leqslant \rho <   \rho (\varphi), \varphi \in \left[ 0, \frac {\pi}{2} \right] ^ {n - 1}, \theta \in [ 0, 2 \pi ] \}\tag{11}
+E = \{z = \rho \Phi (\varphi) \mathrm{e} ^ {\mathrm{i} \theta} \in \mathbf {C}^n: 0 \leqslant \rho <   \rho (\varphi), \varphi \in \left[ 0, \frac {\pi}{2} \right] ^ {n - 1}, \theta \in [0,2\pi]^n \}\tag{11}
 $$
 
 中绝对收敛,这里 $\rho(\varphi)$ 由(9)或(10)确定.显然,级数(6)或(6')在其中绝对收敛的最大连通开集是 E 中内点所形成的最大连通集 D.于是得到柯西-阿达马定理在 $C^{n}$ 中的推广如下:
@@ -9879,10 +9879,10 @@ $$
 ## 例级数
 
 $$
-\begin{array}{l} \text {(a)} \frac {1}{(1 - z _ {1}) (1 - z _ {2})} = 1 + (z _ {1} + z _ {2}) + (z _ {1} ^ {2} + z _ {1} z _ {2} + z _ {2} ^ {2}) + \dots + (z _ {1} ^ {q} + z _ {1} ^ {q - 1} z _ {2} + \dots + z _ {1} z _ {2} ^ {q - 1} + z _ {2} ^ {q}) \\ + \dots \quad (z = (z _ {1}, z _ {2}), | z _ {1} | <   1, | z _ {2} | <   1), \\ \text {(b)} \frac {1 - z _ {1}}{1 - z _ {2}} = 1 + (z _ {1} + z _ {2}) + (z _ {1} z _ {2} + z _ {2} ^ {2}) + \dots + (z _ {1} z _ {2} ^ {q - 1} + z _ {2} ^ {q}) + \dots \end{array}
+\begin{aligned}\text{(a)}\quad \frac1{(1-z_1)(1-z_2)}&=\sum_{q=0}^\infty\sum_{j=0}^q z_1^j z_2^{q-j},\quad |z_1|,|z_2|<1;\\ \text{(b)}\quad \frac{1-z_1}{1-z_2}&=1+\sum_{q=1}^\infty(z_2^q-z_1z_2^{q-1}),\quad |z_2|<1.\end{aligned}
 $$
 
-的收敛域分别是由下列两集中的内点所形成的集,这里用的是 $C^{2}$ 中的极坐标: $E=\left\{z=\left(\rho\cos\varphi\cdot\mathrm{e}^{\mathrm{i}\theta_{1}},\rho\sin\varphi\cdot\mathrm{e}^{\mathrm{i}\theta_{2}}\right)\in\mathbb{C}^{2}:0\leqslant\rho<\rho(\varphi),\varphi\in[0,2\pi],(\theta_{1},\theta_{2})\in[0,2\pi]^{2}\right\}$ 在情形(a)，
+的收敛域分别是由下列两集中的内点所形成的集,这里用的是 $C^{2}$ 中的极坐标: $E=\left\{z=\left(\rho\cos\varphi\cdot\mathrm{e}^{\mathrm{i}\theta_{1}},\rho\sin\varphi\cdot\mathrm{e}^{\mathrm{i}\theta_{2}}\right)\in\mathbb{C}^{2}:0\leqslant\rho<\rho(\varphi),\varphi\in[0,\pi/2],(\theta_{1},\theta_{2})\in[0,2\pi]^{2}\right\}$ 在情形(a)，
 
 $$
 \rho (\varphi) = \left\{ \begin{array}{l} \sec \varphi , 0 \leqslant \varphi \leqslant \frac {\pi}{4}, \\ \csc \varphi , \frac {\pi}{4} \leqslant \varphi \leqslant \frac {\pi}{2}; \end{array} \right.
@@ -9894,12 +9894,12 @@ $$
 \rho (\varphi) = \csc \varphi \left(0 \leqslant \varphi \leqslant \frac {\pi}{2}\right).
 $$
 
-在这两种情形下，全纯域分别是 $\{z = (z_{1}, z_{2}) \in \mathbf{C}^{2}: (z_{1} - 1)(z_{2} - 1) \neq 0\}$ 及 $\{z = (z_{1}, z_{2}) \in \mathbf{C}^{2}: z_{1} \in \mathbf{C}, z_{2} \neq 0\}$ .
+在这两种情形下，全纯域分别是 $\{z = (z_{1}, z_{2}) \in \mathbf{C}^{2}: (z_{1} - 1)(z_{2} - 1) \neq 0\}$ 及 $\{z = (z_{1}, z_{2}) \in \mathbf{C}^{2}: z_{1} \in \mathbf{C}, z_{2} \neq 1\}$ .
 
-3. 柯西公式与泰勒展式 设 $f(z)=f(z_{1},\cdots,z_{n})$ 在 $C^{n}$ 中凸区域（即凸连通开集）D 及其闭包 $\overline{D}$ 上解析或全纯，并且 D 的边界 $\partial D$ 是属于 $C^{2}$ 类的 2n-1 维流形。用 $\zeta=(\zeta_{1},\cdots,\zeta_{n})$ 表示 $\partial D$ 上点的坐标。 $\partial D$ 属于 $C^{2}$ 类，就是说 $\partial D$ 的表示式对 $\zeta_{1},\cdots,\zeta_{n}$ 有直到二阶的连续偏导数。令 $\zeta'=(z_{1}',\cdots,z_{n}')\in D$ 。作表示式
+3. 柯西公式与泰勒展式 【审校重构】设 $f$ 在含闭多圆盘 $\prod_{j=1}^n\{|\zeta_j-b_j|\le R_j\}$ 的开集内全纯。取 $z'$ 在开多圆盘内，令 $C_j=\{|\zeta_j-b_j|=R_j\}$，均取正向。原稿任意凸区域的超曲面截面并非可直接相乘的坐标圆周，以下改用多圆盘。
 
 $$
-\begin{array}{r l} \partial D & = \partial D (\zeta_ {1}, \dots , \zeta_ {n}), \\ (\partial D) _ {1} & = \partial D \cap \{z \in \mathbf {C} ^ {n}: z _ {1} = z _ {1} ^ {\prime} \}, \\ (\partial D) _ {2} & = \partial D \cap \{z \in \mathbf {C} ^ {n}: z _ {2} = z _ {2} ^ {\prime} \}, \\ & \dots \dots \\ (\partial D) _ {n - 1} & = \partial D \cap \{z \in \mathbf {C} ^ {n}: z _ {n - 1} = z _ {n - 1} ^ {\prime} \}, \\ (\partial D) _ {n} & = \partial D \cap \{z \in \mathbf {C} ^ {n}: z _ {n} = z _ {n} ^ {\prime} \}. \end{array}
+P(b,R)=\prod_{j=1}^n\{|\zeta_j-b_j|<R_j\},\qquad T=C_1\times\cdots\times C_n.
 $$
 
 于是我们有下列定理：
@@ -9907,13 +9907,13 @@ $$
 定理 3.1 在上述假设下，
 
 $$
-f (z _ {1} ^ {\prime}, \dots , z _ {n} ^ {\prime}) = \frac {1}{(2 \pi \mathrm{i}) ^ {n}} \int_ {(\partial D) _ {n} \times \dots \times (\partial D) _ {1}} \frac {f (\zeta_ {1} , \cdots , \zeta_ {n})}{(\zeta_ {n} - z _ {n} ^ {\prime}) \cdots (\zeta_ {1} - z _ {1} ^ {\prime})} \mathrm{d} \zeta_ {1} \dots \mathrm{d} \zeta_ {n},\tag{12}
+f (z _ {1} ^ {\prime}, \dots , z _ {n} ^ {\prime}) = \frac {1}{(2 \pi \mathrm{i}) ^ {n}} \int_ {T} \frac {f (\zeta_ {1} , \cdots , \zeta_ {n})}{(\zeta_ {n} - z _ {n} ^ {\prime}) \cdots (\zeta_ {1} - z _ {1} ^ {\prime})} \mathrm{d} \zeta_ {1} \dots \mathrm{d} \zeta_ {n},\tag{12}
 $$
 
 并且
 
 $$
-f ^ {(k _ {1}, \dots , k _ {n})} (z _ {1} ^ {\prime}, \dots , z _ {n} ^ {\prime}) = \frac {k _ {1} ! \cdots k _ {n} !}{(2 \pi \mathrm{i}) ^ {n}} \int_ {(\partial D) _ {n} \times \dots \times (\partial D) _ {1}} \frac {f (\zeta_ {1} , \cdots , \zeta_ {n})}{(\zeta_ {n} - z _ {n} ^ {\prime}) ^ {k _ {n} + 1} \cdots (\zeta_ {1} - z _ {1} ^ {\prime}) ^ {k _ {1} + 1}} \mathrm{d} \zeta_ {1} \dots \mathrm{d} \zeta_ {n}\tag{13}
+f ^ {(k _ {1}, \dots , k _ {n})} (z _ {1} ^ {\prime}, \dots , z _ {n} ^ {\prime}) = \frac {k _ {1} ! \cdots k _ {n} !}{(2 \pi \mathrm{i}) ^ {n}} \int_ {T} \frac {f (\zeta_ {1} , \cdots , \zeta_ {n})}{(\zeta_ {n} - z _ {n} ^ {\prime}) ^ {k _ {n} + 1} \cdots (\zeta_ {1} - z _ {1} ^ {\prime}) ^ {k _ {1} + 1}} \mathrm{d} \zeta_ {1} \dots \mathrm{d} \zeta_ {n}\tag{13}
 $$
 
 $$
@@ -9926,25 +9926,25 @@ $$
 f ^ {(k _ {1}, 0, \dots , 0)} (\zeta_ {1}, \dots , \zeta_ {n}) = \frac {\partial^ {k _ {1}} f (\zeta_ {1} , \cdots , \zeta_ {n})}{\partial \zeta_ {1} ^ {k _ {1}}}, f ^ {(k _ {1}, \dots , k _ {n})} (\zeta_ {1}, \dots , \zeta_ {n}) = \frac {\partial^ {k _ {1} + \cdots + k _ {n}} f (\zeta_ {1} , \cdots , \zeta_ {n})}{\partial \zeta_ {1} ^ {k _ {1}} \cdots \partial \zeta_ {n} ^ {k _ {n}}}, \text {等等}\tag{14}
 $$
 
-证 先证(13). 对于 $(z_{1}^{\prime},\cdots,z_{n}^{\prime})\in(\partial D)_{1}\times\cdots\times(\partial D)_{n}$ 
+证 先证(12)。对 $z'\in P(b,R)$，逐坐标应用一元柯西公式（其余坐标固定在闭多圆盘内），可得
 
 $$
-\begin{array}{r l} (1 3) \text {中} n \text {重积分} & = \frac {1}{(2 \pi \mathrm{i}) ^ {n - 1}} \int_ {(\partial D) _ {n} \times \dots \times (\partial D) _ {2}} \frac {1}{(\zeta_ {n} - z _ {n} ^ {\prime}) \cdots (\zeta_ {2} - z _ {2} ^ {\prime})} \left(\frac {1}{2 \pi \mathrm{i}} \times \right. \\ & \quad \left. \int_ {(\partial D) _ {1}} \frac {f (\zeta_ {1} , \cdots , \zeta_ {n})}{\zeta_ {1} - z _ {1} ^ {\prime}} \mathrm{d} \zeta_ {1}\right) \mathrm{d} \zeta_ {2} \dots \mathrm{d} \zeta_ {n} \\ & = \frac {1}{(2 \pi \mathrm{i}) ^ {n - 1}} \int_ {(\partial D) _ {n} \times \dots \times (\partial D) _ {2}} \frac {f (z _ {1} ^ {\prime} , \zeta_ {2} , \cdots , \zeta_ {n})}{(\zeta_ {n} - z _ {n} ^ {\prime}) \cdots (\zeta_ {2} - z _ {2} ^ {\prime})} \mathrm{d} \zeta_ {2} \dots \mathrm{d} \zeta_ {n} \\ & = \dots \\ & = \frac {1}{2 \pi \mathrm{i}} \int_ {(\partial D) _ {n}} \frac {f (z _ {1} ^ {\prime} , \cdots , z _ {n - 1} ^ {\prime} , \zeta_ {n})}{\zeta_ {n} - z _ {n} ^ {\prime}}   \mathrm{d} \zeta_ {n} = f (z _ {1} ^ {\prime}, \dots , z _ {n} ^ {\prime}). \end{array}
+\begin{aligned}f(z')&=\frac1{2\pi\mathrm{i}}\int_{C_1}\frac{f(\zeta_1,z'_2,\ldots,z'_n)}{\zeta_1-z'_1}\,d\zeta_1\\&=\frac1{(2\pi\mathrm{i})^n}\int_T\frac{f(\zeta)}{\prod_{j=1}^n(\zeta_j-z'_j)}\,d\zeta_1\cdots d\zeta_n.\end{aligned}
 $$
 
-与单复变函数的相应情形类似,用多重积分号下求偏导数及数学归纳法,就可从(13)式导出(12)式.
+在任一严格内缩的闭多圆盘上，所有分母均一致远离零，故可逐项在积分号下求偏导，从(12)得到(13)。
 
 由定理 3.1 可导出关于多复变解析函数的多重泰勒展式的结果.
 
-定理 3.2 在定理 3.1 的假设下, 设 $b=(b_{1},\cdots,b_{n})\in D, r=\inf\{\|\zeta-b\|:\zeta\in\partial D\}>0$ . 那么 $\forall z\in B(b,r)$ ,
+定理3.2 在定理3.1的多圆盘假设下，对任意 $z\in P(b,R)$ 有
 
 $$
 f (z) = f \left(z _ {1}, \dots , z _ {n}\right) = \sum_ {k _ {1} = 0} ^ {+ \infty} \dots \sum_ {k _ {n} = 0} ^ {+ \infty} \frac {f ^ {\left(k _ {1} , \cdots , k _ {n}\right)} \left(b _ {1} , \cdots , b _ {n}\right)}{k _ {1} ! \cdots k _ {n} !} \left(z _ {1} - b _ {1}\right) ^ {k _ {1}} \dots \left(z _ {n} - b _ {n}\right) ^ {k _ {n}},\tag{15}
 $$
 
-其中 $(k_{1},\cdots,k_{n})=\mathbf{N}^{n},f^{(k_{1},\cdots,k_{n})}(b_{1},\cdots,b_{n})$ 由定理3.1给出.
+其中 $(k_{1},\cdots,k_{n})\in\mathbf{N}^{n},f^{(k_{1},\cdots,k_{n})}(b_{1},\cdots,b_{n})$ 由定理3.1给出.
 
-当 $\zeta=(\zeta_{1},\cdots,\zeta_{n})\in\partial D,z=(z_{1},\cdots,z_{n})\in B(b,r)$ 时，
+当 $\zeta\in T$、$z$ 在严格内缩多圆盘内时，各坐标均满足 $|z_j-b_j|<|\zeta_j-b_j|=R_j$，故下列几何级数展开一致绝对收敛：
 
 $$
 \begin{array}{r l} \frac {1}{(\zeta_ {n} - z _ {n}) \cdots (\zeta_ {1} - z _ {1})} & = \frac {1}{(\zeta_ {n} - b _ {n}) - (z _ {n} - b _ {n})} \dots \frac {1}{(\zeta_ {1} - b _ {1}) - (z _ {1} - b _ {1})} \\ & = \sum_ {k _ {n} = 0} ^ {+ \infty} \dots \sum_ {k _ {1} = 0} ^ {+ \infty} \frac {(z _ {n} - b _ {n}) ^ {k _ {n}}}{(\zeta_ {n} - b _ {n}) ^ {k _ {n} + 1}} \dots \frac {(z _ {1} - b _ {1}) ^ {k _ {1}}}{(\zeta_ {1} - b _ {1}) ^ {k _ {1} + 1}}. \end{array}
@@ -9959,18 +9959,18 @@ $$
 延森定理 设 $\varphi(w)$ 是一个整函数 $(w \in \mathbb{C})$ ，并且 $\varphi(0) \neq 0$ 。那么 $\forall r > 0$ ，
 
 $$
-\mid \varphi (0) \mid \int_ {0} ^ {r} \frac {n (t , 0)}{t} \mathrm{d} t = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} \log \mid \varphi (r e ^ {i \tau}) \mid d \tau .\tag{16}
+\log|\varphi(0)|+\int_0^r\frac{n(t,0)}t\,dt=\frac1{2\pi}\int_0^{2\pi}\log|\varphi(re^{\mathrm{i}\tau})|\,d\tau.\tag{16}
 $$
 
-这里 $n(t,0) = \# \{w\in \mathbb{C}:|w|\leqslant t,\varphi (w) = 0\}$ 
+这里 $n(t,0) = \# \{w\in \mathbb{C}:|w|\leqslant t,\varphi (w) = 0\}$ （按零点重数计数；若边界有零点，按可积对数奇性或极限理解。）
 
 瓦里隆定理 设 $\varphi(w)$ 是有有限正级 $d$ 的整函数. 那么 $\forall \alpha, \beta \in \mathbf{C}, \alpha \neq \beta$ , $\exists K > 0$ 及 $r(\alpha, \beta) > 0$ , 使得 $\forall r > r(\alpha, \beta)$ ,
 
 $$
-\int_ {0} ^ {r} \frac {n (t , \alpha) + n (t , \beta)}{t} \mathrm{d} t > K \log M (r),\tag{17}
+\int_{r_0}^r\frac{n(t,\alpha)+n(t,\beta)}{t}\,dt>K\log M(r).\tag{17}
 $$
 
-这里 $n(t, \alpha) = \# \{w \in \mathbf{C} : |w| \leqslant t, \varphi(w) = \alpha\}$ , $n(t, \beta) = \# \{w \in \mathbf{C} : |w| \leqslant t, \varphi(w) = \beta\}$ ,
+这里 $n(t, \alpha) = \# \{w \in \mathbf{C} : |w| \leqslant t, \varphi(w) = \alpha\}$ , $n(t, \beta) = \# \{w \in \mathbf{C} : |w| \leqslant t, \varphi(w) = \beta\}$ , 其中 $r_0>0$ 固定，计数含重数；此 Valiron 引用的精确假设与版本仍待文献核对。
 
 $$
 M (r) = \max \left\{\mid \varphi (w) \mid : \mid w \mid \leqslant r \right\}.
@@ -10011,13 +10011,13 @@ $$
 其次，由延森定理，当 d 级整函数 $\varphi(w)$ 满足 $\varphi(0) \neq 0$ 时，对于 r > 0，
 
 $$
-\mid \varphi (0) \mid \int_ {r} ^ {2 r} \frac {n (r , 0)}{t} \mathrm{d} t \leqslant \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} \log \mid \varphi (2 r e ^ {i \tau}) \mid \mathrm{d} \tau ,
+\int_r^{2r}\frac{n(r,0)}t\,dt\le \frac1{2\pi}\int_0^{2\pi}\log|\varphi(2re^{\mathrm{i}\tau})|\,d\tau-\log|\varphi(0)|,
 $$
 
 从而
 
 $$
-\mid \varphi (0) \mid n (r, 0) \log r \leqslant \log M (2 r),
+n(r,0)\log2\le\log M(2r)-\log|\varphi(0)|,
 $$
 
 由此得
@@ -10035,17 +10035,17 @@ $$
 设 $\varphi(0) = 0$ ，而 $0$ 是 $\varphi$ 的 $k$ 阶零点，令 $\varphi(r) = r^k \varphi_1(r)$ . 那么
 
 $$
-n _ {1} (r, 0) = \# \{w \in \mathbb {C}: | w | \leqslant r, f (w) = 0 \} = n (r, 0) - k,
+n_1(r,0)=n(r,0)-k\quad\text{（按重数计）},
 $$
 
 $$
-M _ {1} (2 r) = \max _ {| w | \leqslant r} | \varphi_ {1} (2 r) | = M (2 r) / (2 r) ^ {k},
+M_1(2r)=\max_{|w|=2r}|\varphi_1(w)|=M(2r)/(2r)^k,
 $$
 
 于是
 
 $$
-\varlimsup_ {r \rightarrow + \infty} \frac {\log n _ {1} (r , 0)}{\log r} \leqslant \varliminf_ {r \rightarrow + \infty} \frac {\log \log M _ {1} (2 r)}{\log r} = d.
+\varlimsup_ {r \rightarrow + \infty} \frac {\log n _ {1} (r , 0)}{\log r} \leqslant \varlimsup_ {r \rightarrow + \infty} \frac {\log \log M _ {1} (2 r)}{\log r} = d.
 $$
 
 上列三式结合,就可得到与(21)中相同的结果(18).
@@ -10053,17 +10053,17 @@ $$
 又 $\forall \alpha \in \mathbf{C}$ , 令 $\varphi_{2}(w) = \varphi(w) - \alpha$ . 令
 
 $$
-n _ {2} (r, 0) = \# \{w \in \mathbb {C}: | w | \leqslant r, \varphi_ {2} (w) = \alpha \} = n (r, \alpha),
+n_2(r,0)=n(r,\alpha)\quad\text{（按重数计）},
 $$
 
 $$
-M _ {2} (2 r) = \max _ {| w | \leqslant 2 r} | \varphi_ {2} (w) - \alpha | = M (2 r) + O (1).
+M_2(2r)=\max_{|w|\le2r}|\varphi_2(w)|=M(2r)+O(1),
 $$
 
 于是
 
 $$
-\varlimsup_ {r \rightarrow + \infty} \frac {\log n (r , \alpha)}{\log r} \leqslant \varliminf_ {r \rightarrow + \infty} \frac {\log \log (M (2 r) + O (1))}{\log r} = d.
+\varlimsup_ {r \rightarrow + \infty} \frac {\log n (r , \alpha)}{\log r} \leqslant \varlimsup_ {r \rightarrow + \infty} \frac {\log \log (M (2 r) + O (1))}{\log r} = d.
 $$
 
 上式与(20)结合,就可得到定理4.1的结论(18).
@@ -10085,21 +10085,21 @@ $$
 在(21)中,把实变数 $\rho$ 换成复变数 $w=\rho e^{i\eta}\in C$ , 就得到
 
 $$
-g (w) = f (w \Phi (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} \theta^ {*}}) = \sum_ {q = 0} ^ {+ \infty} A (\varphi^ {*}, \theta^ {*}) w ^ {q}.
+g (w) = f (w \Phi (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} \theta^ {*}}) = \sum_ {q = 0} ^ {+ \infty} A_q (\varphi^ {*}, \theta^ {*}) w ^ {q}.
 $$
 
-由本书习题六的21题及上面的(21)式,可见 $g(w)$ 是 $\tau(\varphi^{*})$ 级的一元整函数,而且 $\tau(\varphi^{*})$ 与 $\theta^{*}$ 无关.由定理4.1, $\forall\alpha\in C$ ,至多有一例外值,
+由系数与整函数级的关系及(23)，固定方向 $(\varphi^*,\theta^*)$ 上的 $g(w)$ 是有限正级 $\tau$ 的一元整函数。此级一般依赖完整方向，不能断言与 $\theta^*$ 无关。由定理4.1（以其文献假设成立为前提），至多有一个例外值，
 
 $$
 \varlimsup_ {r \rightarrow + \infty} \frac {\log n (r , g = \alpha)}{\log r} = \tau (\varphi^ {*}),
 $$
 
-这里 $n(r, g = \alpha) = \# \{w = \rho e^{i\eta}: 0 \leqslant \rho \leqslant r, \eta \in [0, 2\pi], g(w) = u \in \mathbf{C}\}$ .
+这里 $n(r,g=\alpha)$ 表示 $g(w)-\alpha$ 在 $|w|\le r$ 内的零点数（按重数计）。
 
 由于
 
 $$
-\begin{array}{r l} A _ {q} (\varphi^ {*}, \theta^ {*}) \rho^ {q} \mathrm{e} ^ {\mathrm{i} q \eta} & = \sum_ {| \alpha | = q} (a _ {\alpha} \Phi^ {\alpha} (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} (\alpha , \theta^ {*})} \rho^ {q} \mathrm{e} ^ {\mathrm{i} (\alpha_ {1} + \dots + \alpha_ {n}) \eta}) \\ & = \sum_ {| \alpha | = q} (a _ {\alpha} \Phi (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} (\alpha , \theta^ {*} + \hat {\eta})} \rho^ {q}), \end{array}
+\begin{array}{r l} A _ {q} (\varphi^ {*}, \theta^ {*}) \rho^ {q} \mathrm{e} ^ {\mathrm{i} q \eta} & = \sum_ {| \alpha | = q} (a _ {\alpha} \Phi^ {\alpha} (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} (\alpha , \theta^ {*})} \rho^ {q} \mathrm{e} ^ {\mathrm{i} (\alpha_ {1} + \dots + \alpha_ {n}) \eta}) \\ & = \sum_ {| \alpha | = q} (a _ {\alpha} \Phi^{\alpha} (\varphi^ {*}) \mathrm{e} ^ {\mathrm{i} (\alpha , \theta^ {*} + \hat {\eta})} \rho^ {q}), \end{array}
 $$
 
 这里 $|\alpha| = |\alpha_1 + \cdots + \alpha_n|$ , $\langle \alpha, \theta^* \rangle = \alpha_1 \theta_1^* + \cdots + \alpha_n \theta_n^*$ , $\hat{\eta} = \underbrace{(\eta, \cdots, \eta)}_{n \text{个} \eta}$ , 并且 $\eta \in [0, 2\pi]$ , 因此
@@ -10110,7 +10110,7 @@ $$
 
 于是在上述假设下,我们有
 
-定理4.2 如果 $\exists \varphi^{*} \in \left[0, \frac{\pi}{2}\right]^{n-1}$ 及 $\theta^{*} \in [0, 2\pi]$ ，使得(22)中的函数 $f(z)$ 满足(23)，那么 $\forall \alpha \in \mathbf{C}$ ，至多有一例外值，我们有
+定理4.2 如果 $\exists \varphi^{*} \in \left[0, \frac{\pi}{2}\right]^{n-1}$ 及 $\theta^{*} \in [0, 2\pi]^n$ ，使得(22)中的函数 $f(z)$ 满足(23)，那么 $\forall \alpha \in \mathbf{C}$ ，至多有一例外值，我们有
 
 $$
 \begin{array}{r l} & {\underset {r \to + \infty} {\overline {{{{\lim}}}}} \frac {\log n (  r , \eta  ,   f (\rho \Phi (\varphi^ {*})   \mathrm{e} ^ {\mathrm{i} (\theta^ {*} + \hat {\eta})}) = \alpha)}{\log r} = \tau (\varphi^ {*})} \\ & {\qquad (0 \leqslant \rho \leqslant r, \hat {\eta} = \underbrace {(\eta , \cdots , \eta)} _ {n \text {个} \eta}, \eta \in [ 0, 2 \pi ]).} \end{array}\tag{24}
