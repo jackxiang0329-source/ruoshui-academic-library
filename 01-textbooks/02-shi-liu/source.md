@@ -9373,7 +9373,7 @@ $$
 图6.7
 
 
-11. 设 $D$ 是由 3 条与 $\partial B(0,1)$ 正交的圆弧所围成的单连通域, 如图 6.8 所示. 证明: 若 $\varphi$ 双全纯地将 $D$ 映为上半平面 $C^{+} = \{z \in C : \operatorname{Im} z > 0\}$ , 同胚地将 $\overline{D}$ 映为 $\overline{C^{+}}, A, B, C$ 分别映为 $0,1,\infty$ , 则 $\varphi$ 可全纯开拓到 $B(0,1)$ , 并且 $\varphi(B(0,1)) = C \setminus \{0,1\}$ .
+11. 设 $D$ 是由 3 条与 $\partial B(0,1)$ 正交的圆弧所围成的单连通域, 如图 6.8 所示. 证明: 若 $\varphi$ 双全纯地将 $D$ 映为上半平面 $C^{+} = \{z \in C : \operatorname{Im} z > 0\}$ , 同胚地将 $\overline{D}$ 映为 $\overline{C^{+}}, A, B, C$ 分别映为 $0,1,\infty$ , 则 $\varphi$ 可全纯开拓到 $B(0,1)$ , 并且 $\varphi(B(0,1)) = C \setminus \{0,1\}$ . （按理想三角形解释：三个顶点位于单位圆周上，闭包取球面拓扑；原图仍待核验。反射铺砌及覆盖性质须另证。）
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/1fe2df7e-ce5d-4e2c-b0ed-926a3b82594f/020f28aba1974102030e3f9f91ad9e8817dc104ea8ccff95d8dac07480d34cce.jpg)
 
@@ -9640,23 +9640,23 @@ $$
 定义6.3.5 设 $D$ 是域, $f$ 是 $D$ 上的多值函数, 即对任意 $z \in D$ , $f(z)$ 是一个非空复数集. 若存在以 $a \in D$ 为收敛圆心、以 $R > 0$ 为收敛半径的幂级数 $P_0$ , 使得
 
 (i) $P_{0}$ 能沿 D 中以 a 为起点的任意曲线 $\gamma$ 全纯开拓；
-
+(ii) 对任意 $z\in D$，令 $\mathcal P(z)$ 为初始解析芽沿所有从 $a$ 到 $z$ 的连续路径全纯开拓所得的终点芽集合，则
 $$
-z \in D
-$$
-
-$$
-f (z) = \{P (t)
+\mathcal P(z)=\{P_\gamma:\gamma:[0,1]\to D,\ \gamma(0)=a,\ \gamma(1)=z\}.
 $$
 
 $$
-P _ {0}
+f(z)=\{P_\gamma(z):P_\gamma\in\mathcal P(z)\}.
 $$
 
 $$
-P _ {0}
+P_\gamma=\text{初始芽 }P_0\text{ 沿 }\gamma\text{ 的终点芽}.
 $$
 
+$$
+\mathcal P(a)\ni P_0,\qquad f(a)\ni P_0(a).
+$$
+满足(i)、(ii)的值集函数称由 $P_0$ 生成的多值全纯函数；同一取值可能对应不同解析芽，分支的选择应明确初始芽。
 下面给出本节的主要定理：
 
 定理6.3.6(单值性定理) 设 $f$ 是域 $D$ 上的多值全纯函数， $z_0 \in D, w_0 \in f(z_0)$ . 若 $G \subset D$ 是单连通域， $z_0 \in G$ ，则必能在 $G$ 上选出 $f$ 的一个单值全纯分支 $g$ ，使得 $g(z_0) = w_0$ ，并且 $f$ 可由 $\sum_{n=0}^{\infty} \frac{g^{(n)}(z_0)}{n!} (z - z_0)^n$ 在 $D$ 上经过全纯开拓得到.
