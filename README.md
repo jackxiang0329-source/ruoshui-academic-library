@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-三十四本教材与论文集与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+三十七本教材与论文集与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -39,5 +39,8 @@
 | Daniel Alpay, *A Complex Analysis Problem Book* (2nd ed.) | [`33-alpay-problem-book/`](33-alpay-problem-book/) |
 | Reinhold Remmert, *Classical Topics in Complex Function Theory* | [`34-remmert-classical-topics/`](34-remmert-classical-topics/) |
 | Joseph Hersch、Alfred Huber 编，*Complex Analysis: Articles dedicated to Albert Pfluger on the occasion of his 80th birthday* | [`35-pfluger-festschrift/`](35-pfluger-festschrift/) |
+| Nakhlé H. Asmar、Loukas Grafakos, *Complex Analysis with Applications* (2018) | [`36-asmar-grafakos/`](36-asmar-grafakos/) |
+| Mats Andersson, *Topics in Complex Analysis* (1997) | [`37-andersson-topics/`](37-andersson-topics/) |
+| Phil Dyke, *An Introduction to Laplace Transforms and Fourier Series* (2nd ed., 2014) | [`38-dyke-laplace-fourier/`](38-dyke-laplace-fourier/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
