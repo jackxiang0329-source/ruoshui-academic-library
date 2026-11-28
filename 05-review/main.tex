@@ -7,14 +7,14 @@
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\Arg}{Arg}
 \title{复变函数与积分变换}
-\subtitle{三份复习资料去重合编・第二轮审校稿}
+\subtitle{七份复习资料去重合编・第三轮审校稿}
 \author{若水数学资料整理}
 \date{2026年11月28日}
 \begin{document}
 \maketitle
 \tableofcontents
 \chapter*{编校说明}
-本稿以《复变函数总复习纲要》（A，38页，张祖锦，2013年）、《复变函数与积分变换复习提纲》（B，13页）、《复变函数重要知识点总结》（C，46页）为依据，按主题重述共同定义、定理和计算方法，保留特色主题及代表性例题。页码均指PDF物理页码。A、C的中文字符映射不完整，已依据A的目录、练习原页及C的局部可读文字核验若干题目，尚未完成逐页例题、图形与证明的全量复核，本稿不是原资料的完整转录。以下补充的定理条件及推导属于编校修订。未标注精确题号的第一轮例题为主题演示，暂不计作已逐题核对的原题。所有材料仅供合法授权范围内学习。
+本稿以《复变函数总复习纲要》（A，38页，张祖锦，2013年）、《复变函数与积分变换复习提纲》（B，13页）、《复变函数重要知识点总结》（C，46页）为首批依据；另增《傅立叶变换》（D，8页）、《常用变换手册》（E，24页）、《拉普拉斯变换》（F，5页）以及S. Boyd的Stanford EE102 Lecture 3（G，33页）。按主题重述共同定义、定理和计算方法，保留特色主题及代表性例题。页码均指PDF物理页码。A、C的中文字符映射不完整，已依据A的目录、练习原页及C的局部可读文字核验若干题目，尚未完成逐页例题、图形与证明的全量复核，本稿不是原资料的完整转录。以下补充的定理条件及推导属于编校修订。未标注精确题号的第一轮例题为主题演示，暂不计作已逐题核对的原题。所有材料仅供合法授权范围内学习。
 \chapter{复数、复平面与点集}
 \textit{来源：A第6--11页，B第1--2页，C第1--4页。}
 \section{代数与几何表示}
@@ -445,82 +445,355 @@ $(z-c)\overline{(z^*-c)}=r^2$（圆心与无穷远对应）。
 阿波罗尼斯轨迹 $|z-a|=k|z-b|$，$a\ne b,k>0$；
 $k=1$ 为垂直平分线，$k\ne1$ 为圆，圆心
 $(a-k^2b)/(1-k^2)$，半径 $k|a-b|/|1-k^2|$。
-\chapter{积分变换}
-\textit{来源：B第12--13页；按原稿主题独立保留。}
-\section{傅里叶变换}
-采用角频率约定
-\[
-F(\omega)=\int_\R f(t)e^{-\ii\omega t}\dd t,\qquad
-f(t)=\frac1{2\pi}\int_\R F(\omega)e^{\ii\omega t}\dd\omega.
-\]
-例如 $f,F\in L^1(\R)$ 时反演式在连续点成立。以下性质需相应积分存在或按温和分布解释。
+\chapter{傅里叶级数与傅里叶变换}
+\textit{来源：B第12--13页；D《傅立叶变换》第1--8页；E《常用变换手册》第1--2、5--10、22--23页。以下统一使用虚数单位 $\ii$ 和角频率 $\omega$，原资料中的 $j$ 与 $\ii$ 同义。}
+\section{周期信号与傅里叶级数}
+设 $T>0$，$\omega_0=2\pi/T$。对在一周期上分段光滑的 $T$ 周期函数，傅里叶级数在每点收敛到左右极限的算术平均值；在连续点即为函数值。实值函数的三角形式为
 \begin{align*}
-\mathcal F[e^{-\beta t}H(t)]&=(\beta+\ii\omega)^{-1}\quad(\beta>0),\\
-\mathcal F[\delta]&=1,\quad \mathcal F[1]=2\pi\delta(\omega),\\
-\mathcal F[H]&=\pi\delta(\omega)+\operatorname{pv}\frac1{\ii\omega},\\
+f(t)&\sim a_0/2+\sum_{n=1}^\infty(a_n\cos n\omega_0t+b_n\sin n\omega_0t),\\
+a_n&=\frac2T\int_{t_0}^{t_0+T}f(t)\cos n\omega_0t\dd t,\\
+b_n&=\frac2T\int_{t_0}^{t_0+T}f(t)\sin n\omega_0t\dd t.
+\end{align*}
+其中 $a_n$ 取 $n\ge0$，$b_n$ 取 $n\ge1$。复指数形式及系数为
+\[
+f(t)\sim\sum_{n\in\mathbb Z}c_ne^{\ii n\omega_0t},\qquad
+c_n=\frac1T\int_{t_0}^{t_0+T}f(t)e^{-\ii n\omega_0t}\dd t.
+\]
+实值情形 $c_{-n}=\bar c_n$，$c_0=a_0/2$，$c_n=(a_n-\ii b_n)/2$（$n>0$）。
+$|c_n|$ 是单条复谱线的幅值；实正弦谐波的振幅为 $2|c_n|$，相位为 $\arg c_n$（非零谱线）。
+由正交性及 $L^2$ 完备性，
+\[
+\frac1T\int_{t_0}^{t_0+T}|f(t)|^2\dd t=\sum_{n\in\mathbb Z}|c_n|^2.
+\]
+\begin{example}
+（E第5页的周期谱方法，编校示例）幅值1、周期 $T$ 的矩形脉冲串，每周期在 $(-a,a)$ 取1，其余取0，$0<a<T/2$。直接积分得
+$c_0=2a/T$，$c_n=2\sin(n\omega_0a)/(Tn\omega_0)$（$n\ne0$）。在跳变点级数取 $1/2$。
+\end{example}
+\section{连续傅里叶变换与反演}
+采用同一规范：
+\[
+\mathcal F[f](\omega)=F(\omega)=\int_{\R}f(t)e^{-\ii\omega t}\dd t.
+\]
+$f\in L^1(\R)$ 时 $F$ 有界连续且在无穷远趋零。若 $f,F\in L^1$，则反演在连续点成立；若 $f\in L^1$ 且在所论点附近分段光滑，则对称截断的反演积分满足
+\[
+\lim_{R\to\infty}\frac1{2\pi}\int_{-R}^R F(\omega)e^{\ii\omega t}\dd\omega
+=\frac{f(t+)+f(t-)}2.
+\]
+此条件是充分条件，并非傅里叶变换存在的必要条件；不能把所有广义积分都不加区分地称为普通绝对收敛积分。$F(\omega)$ 为频谱密度，$|F|$ 为幅度谱，非零处的 $\arg F$ 为相位谱。
+\begin{example}
+（D第3、5页，同一矩形脉冲合并）令 $f(t)=\mathbf1_{\{|t|<a\}}$，$a>0$。端点值不影响变换。
+\[
+F(\omega)=\int_{-a}^a e^{-\ii\omega t}\dd t
+=\begin{cases}2\sin(a\omega)/\omega,&\omega\ne0,\\2a,&\omega=0.\end{cases}
+\]
+对称反演后在 $|t|<a$ 为1，在 $|t|=a$ 为 $1/2$，在外部为0。取 $t=0$ 得
+$\int_0^\infty\sin(ax)/x\dd x=\pi/2$；对任意实 $a$，全轴积分为 $\pi\operatorname{sgn}a$。
+\end{example}
+\begin{example}
+（D第4页）若 $F(\omega)=\mathbf1_{\{|\omega|<\alpha\}}$，$\alpha>0$，则
+\[
+f(t)=\frac1{2\pi}\int_{-\alpha}^{\alpha}e^{\ii\omega t}\dd\omega
+=\frac{\sin\alpha t}{\pi t},\qquad f(0)=\alpha/\pi.
+\]
+记 $\operatorname{Sa}x=\sin x/x$，在0处连续补值1。
+此函数一般不属于 $L^1$，变换可按 $L^2$ 或分布解释。
+\end{example}
+\section{冲激、阶跃及常用变换对}
+Dirac分布不是普通函数。其定义为 $\langle\delta,\varphi\rangle=\varphi(0)$（测试函数 $\varphi$），
+$\langle\delta^{(n)},\varphi\rangle=(-1)^n\varphi^{(n)}(0)$。
+阶跃 $H(t)$ 在 $t<0$ 为0，在 $t>0$ 为1；原点取值不影响分布，$H'=\delta$。
+D第6页原阶跃分段条件重复写为 $t<0$，据此修订。对实 $a\ne0$，
+\[
+\delta(at+b)=|a|^{-1}\delta(t+b/a),\quad
+\delta'(at+b)=\frac1{a|a|}\delta'(t+b/a).
+\]
+平滑函数与冲激相乘时，
+$f\delta(t-t_0)=f(t_0)\delta(t-t_0)$，
+$f\delta'(t-t_0)=f(t_0)\delta'(t-t_0)-f'(t_0)\delta(t-t_0)$。
+以下表中非可积信号的变换按温和分布理解；所有参数均实，$a>0$。
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}ll@{}}
+\hline
+信号 $f(t)$ & 频谱 $F(\omega)$\\\hline
+$e^{-at}H(t)$ & $\dfrac1{a+\ii\omega}$\\
+$e^{-a|t|}$ & $\dfrac{2a}{a^2+\omega^2}$\\
+$e^{-at^2}$ & $\sqrt{\pi/a}\,e^{-\omega^2/(4a)}$\\
+$\delta(t-t_0)$ & $e^{-\ii\omega t_0}$\\
+$\delta^{(n)}(t)$ & $(\ii\omega)^n$\\
+$1$ & $2\pi\delta(\omega)$\\
+$H(t)$ & $\pi\delta(\omega)+\operatorname{pv}\dfrac1{\ii\omega}$\\
+$\operatorname{sgn}t$ & $2\operatorname{pv}\dfrac1{\ii\omega}$\\
+$e^{\ii\omega_0t}$ & $2\pi\delta(\omega-\omega_0)$\\
+$\cos\omega_0t$ & $\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]$\\
+$\sin\omega_0t$ & $\dfrac{\pi}{\ii}[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)]$\\\hline
+\end{tabular}
+\end{center}
+例如 $H$ 的公式可由 $e^{-\varepsilon t}H(t)$ 的变换取 $\varepsilon\downarrow0$ 的分布极限得到：
+$\varepsilon/(\varepsilon^2+\omega^2)\to\pi\delta(\omega)$，
+$\omega/(\varepsilon^2+\omega^2)\to\operatorname{pv}(1/\omega)$。
+因此不能遗漏冲激项。
+周期信号的连续变换是离散冲激谱：
+\[
+\mathcal F[f](\omega)=2\pi\sum_{n\in\mathbb Z}c_n\delta(\omega-n\omega_0).
+\]
+这是分布等式，$c_n$ 是前节定义的级数系数，并非对含冲激的频谱在一点取普通函数值。
+\section{变换性质及能量公式}
+以下经典公式要求相应积分存在，也可在合适的分布框架下推广。
+\begin{align*}
+\mathcal F[af+bg]&=aF+bG,\\
 \mathcal F[f(t-t_0)]&=e^{-\ii\omega t_0}F(\omega),\\
 \mathcal F[e^{\ii\omega_0t}f(t)]&=F(\omega-\omega_0),\\
-\mathcal F[f(at)]&=|a|^{-1}F(\omega/a)\quad(a\in\R\setminus\{0\}),\\
-\mathcal F[f^{(n)}]&=(\ii\omega)^n F(\omega),\\
-\mathcal F[(-\ii t)^nf(t)]&=F^{(n)}(\omega).
+\mathcal F[f(at)]&=|a|^{-1}F(\omega/a)\quad(a\ne0),\\
+\mathcal F[f^{(n)}]&=(\ii\omega)^nF(\omega),\\
+\mathcal F[(-\ii t)^nf(t)]&=F^{(n)}(\omega),\\
+\mathcal F[\bar f]&=\overline{F(-\omega)},\\
+\mathcal F[F(t)](\omega)&=2\pi f(-\omega).
 \end{align*}
-$H$ 为单位阶跃，$\delta$ 为Dirac分布；微分公式在经典情形需边界项于正负无穷均消失并有相应可积性。
-余弦调制给出 $[F(\omega-\omega_0)+F(\omega+\omega_0)]/2$，
-正弦调制给出 $[F(\omega-\omega_0)-F(\omega+\omega_0)]/(2\ii)$。
-\section{拉普拉斯变换}
-单边变换 $\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)\dd t=F(s)$。
-分段连续且指数阶函数在充分靠右的半平面收敛。常用变换：
-\begin{align*}
-\mathcal L[e^{kt}]&=(s-k)^{-1},&\Re s&>\Re k,\\
-\mathcal L[t^m]&=\Gamma(m+1)/s^{m+1},&m&>-1,\ \Re s>0,\\
-\mathcal L[\sin kt]&=k/(s^2+k^2),&
-\mathcal L[\cos kt]&=s/(s^2+k^2),\\
-\mathcal L[\sinh kt]&=k/(s^2-k^2),&
-\mathcal L[\cosh kt]&=s/(s^2-k^2).
-\end{align*}
-后三角、双曲公式取实 $k$，分别要求 $\Re s>0$ 与 $\Re s>|k|$（后者为充分条件）。
-$\Gamma(1/2)=\sqrt\pi$，$\Gamma(m+1)=m!$ 对非负整数成立。
-若 $f$ 为周期 $T>0$ 的局部可积函数，则在 $\Re s>0$，
+最后一式是对偶性；实值信号满足共轭对称。微分公式在经典情形须边界项消失，频域求导可在 $t^nf(t)$ 可积时交换积分和导数。尺度因子由变量替换产生，$a<0$ 时必须取绝对值。
+对余弦调制，频谱为 $[F(\omega-\omega_0)+F(\omega+\omega_0)]/2$；
+正弦调制则为两者之差除以 $2\ii$。
+若 $f\in L^1$，$g(t)=\int_{-\infty}^t f(u)\dd u$，则分布意义下
 \[
-F(s)=\frac{\int_0^T e^{-st}f(t)\dd t}{1-e^{-sT}}.
+\mathcal F[g]=F\operatorname{pv}\frac1{\ii\omega}+\pi F(0)\delta(\omega)
 \]
-对满足收敛和光滑条件的函数，
+（例如 $f$ 为Schwartz函数时乘积有明确意义）。若 $F(0)=0$ 且商在零点可延拓，则可简化为 $F/(\ii\omega)$。D第7页的积分公式漏写一般情况下的冲激项。
+对 $f\in L^2(\R)$，Plancherel延拓满足
+\[
+\int_\R |f(t)|^2\dd t=\frac1{2\pi}\int_\R|F(\omega)|^2\dd\omega .
+\]
+复值信号必须使用模平方而不是 $f^2$。
+\section{卷积与采样}
+全轴卷积 $(f*g)(t)=\int_\R f(u)g(t-u)\dd u$。$L^1$ 中卷积几乎处处存在，且满足交换、结合、分配律；由Fubini定理
+$\mathcal F[f*g]=FG$。例如对Schwartz函数，
+$\mathcal F[fg]=(2\pi)^{-1}(F*G)$。
+此外 $\delta*f=f$，$\delta(t-t_0)*f=f(t-t_0)$，
+$\delta^{(n)}*f=f^{(n)}$（分布意义）。
+若采样周期为 $T_s$，$\omega_s=2\pi/T_s$，冲激串
+$p(t)=\sum_{n\in\mathbb Z}\delta(t-nT_s)$ 的谱为
+$(2\pi/T_s)\sum_{k\in\mathbb Z}\delta(\omega-k\omega_s)$。
+对连续的适当带限信号，
+\[
+\mathcal F[fp](\omega)=\frac1{T_s}\sum_{k\in\mathbb Z}F(\omega-k\omega_s).
+\]
+若频谱支撑于 $[-B,B]$ 且 $\omega_s>2B$，各频谱副本不重叠，理想低通可恢复原信号；低于该采样率通常出现混叠。临界采样需另检查频带端点。
+\chapter{拉普拉斯变换、反演及初值问题}
+\textit{来源：B第12--13页；E第12--16、24页；F《拉普拉斯变换》第1--5页；G：S. Boyd，EE102 Lecture 3, The Laplace transform，第1--33页。}
+\section{单边与双边定义、收敛域}
+设 $s=\sigma+\ii\omega$。对局部可积的因果普通函数，单边变换为
+\[
+F(s)=\mathcal L[f](s)=\int_0^\infty f(t)e^{-st}\dd t .
+\]
+若充分大的 $t$ 满足 $|f(t)|\le Me^{ct}$，则在 $\Re s>c$ 绝对收敛且解析；解析性可由紧子域上一致可积控制证明。含原点冲激时统一采用从 $0^-$ 积分、完整计入冲激的约定。
+双边变换则为 $\mathcal L_b[f](s)=\int_\R f(t)e^{-st}\dd t$，绝对收敛域可能是半平面、竖直带或空集。其在收敛域内的竖线满足
+\[
+\mathcal L_b[f](\sigma+\ii\omega)=\mathcal F[e^{-\sigma t}f(t)](\omega).
+\]
+单边变换对应因果延拓；仅当虚轴处积分绝对收敛时，才能直接代 $\sigma=0$ 得经典傅里叶变换（边界值可另作分布解释）。
+\begin{example}
+（G第5页，E第15、24页）$e^{at}H(t)$ 的双边变换为 $1/(s-a)$，$\Re s>\Re a$；$-e^{at}H(-t)$ 的双边变换也是 $1/(s-a)$，但 $\Re s<\Re a$。两信号不同，故双边像函数必须同时给出收敛域。解析延拓得到的代数式定义域不等于原积分收敛域。
+\end{example}
+\section{常用变换对}
+下表使用因果约定（普通函数在 $t\ge0$ 给出），$n$ 为非负整数，$b$ 为实数；表中收敛条件为充分条件。
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+\hline
+原函数 & 像函数 & 收敛条件\\\hline
+$1$ & $1/s$ & $\Re s>0$\\
+$e^{at}$ & $1/(s-a)$ & $\Re s>\Re a$\\
+$t^n e^{at}$ & $n!/(s-a)^{n+1}$ & $\Re s>\Re a$\\
+$t^m$（$m>-1$） & $\Gamma(m+1)/s^{m+1}$ & $\Re s>0$\\
+$e^{at}\cos bt$ & $(s-a)/((s-a)^2+b^2)$ & $\Re s>\Re a$\\
+$e^{at}\sin bt$ & $b/((s-a)^2+b^2)$ & $\Re s>\Re a$\\
+$\cosh bt$ & $s/(s^2-b^2)$ & $\Re s>|b|$\\
+$\sinh bt$ & $b/(s^2-b^2)$ & $\Re s>|b|$\\
+$\delta(t-\tau)$（$\tau\ge0$） & $e^{-s\tau}$ & 全平面\\
+$\delta^{(n)}(t)$ & $s^n$ & 全平面\\\hline
+\end{tabular}
+\end{center}
+$\Gamma(q)=\int_0^\infty e^{-u}u^{q-1}\dd u$（$\Re q>0$），
+$\Gamma(1)=1$，$\Gamma(q+1)=q\Gamma(q)$，$\Gamma(1/2)=\sqrt\pi$。
+非整数幂 $s^{m+1}$ 在右半平面采用实正轴上取正值的解析分支。
+由分部积分 $\mathcal L[t^n]=n\mathcal L[t^{n-1}]/s$，结合指数平移得表中公式。
+G第28页一般式的分子误印为 $(k-1)!$，应为 $k!$。
+\section{运算性质与初值约定}
+在相应收敛域的交集内，变换线性；变量替换和求导给出
 \begin{align*}
-\mathcal L[f']&=sF(s)-f(0+),\\
-\mathcal L[f'']&=s^2F(s)-sf(0+)-f'(0+),\\
-\mathcal L[(-t)^nf]&=F^{(n)}(s),\\
-\mathcal L[\int_0^t f(u)\dd u]&=F(s)/s,\\
+\mathcal L[f(at)]&=a^{-1}F(s/a)\quad(a>0),\\
 \mathcal L[e^{at}f(t)]&=F(s-a),\\
 \mathcal L[H(t-\tau)f(t-\tau)]&=e^{-s\tau}F(s)\quad(\tau>0),\\
-\mathcal L[f(at)]&=a^{-1}F(s/a)\quad(a>0).
+\mathcal L[(-t)^nf(t)]&=F^{(n)}(s),\\
+\mathcal L\left[\int_0^t f(u)\dd u\right]&=F(s)/s.
 \end{align*}
-在绝对收敛并可交换积分时，对实 $s$，
-$\mathcal L[f(t)/t](s)=\int_s^\infty F(u)\dd u$。
-\paragraph{补齐B第13页的单边变换公式}
-采用工程数学中的因果冲激约定（将原点冲激完整计入单边变换），
-$\mathcal L[\delta(t)]=1$；
-普通常函数 $\mathcal L[1]=1/s$（$\Re s>0$）。
-在通常的绝对收敛条件下，取实 $k$ 位于收敛半平面，
+经典单边导数（在 $t>0$ 求导，函数及其相关导数局部绝对连续且指数阶）满足
 \[
-\int_0^\infty e^{-kt}f(t)\dd t=F(k).
+\mathcal L[f^{(n)}]=s^nF(s)-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0+).
 \]
-若 $\int_0^\infty |f(t)|/t\dd t<\infty$，则Fubini定理给出
-$\int_0^\infty f(t)/t\dd t=\int_0^\infty F(s)\dd s$。
-此处不可省略收敛条件，也不可将冲激当作普通函数积分。
-\section{卷积}
-全轴卷积 $(f*g)(t)=\int_\R f(u)g(t-u)\dd u$；
-因果函数在非负时间上的卷积为 $\int_0^t f(u)g(t-u)\dd u$。
-在可积、允许交换积分等条件下，
-$\mathcal F[f*g]=\mathcal F[f]\mathcal F[g]$，
-$\mathcal F[fg]=(2\pi)^{-1}(F*G)$，
-$\mathcal L[f*g]=F(s)G(s)$（因果卷积）。
-Dirac分布满足 $\int_\R f(t)\delta(t-t_0)\dd t=f(t_0)$（测试函数意义）。
+若采用计入原点跳跃冲激的分布导数，且 $f$ 在原点有左极限，则一阶公式为
+$\mathcal L_{0^-}[Df]=sF(s)-f(0^-)$。因果延拓的左值为0。两种公式不可混用。
+\begin{example}
+（G第20、22页）$f(t)=H(t)$ 的经典右侧导数为0，得 $s(1/s)-1=0$；分布导数为 $\delta$，得 $s(1/s)-0=1$。两者并不矛盾。
+\end{example}
+对局部可积的周期函数 $f(t+T)=f(t)$（$T>0$），由分段积分求几何级数，在 $\Re s>0$ 有
+\[
+F(s)=\frac{\int_0^T f(t)e^{-st}\dd t}{1-e^{-sT}}.
+\]
+对普通函数，若 $\int_0^\infty |f(t)|/t\dd t<\infty$，则Fubini定理给出
+$\int_0^\infty f(t)/t\dd t=\int_0^\infty F(s)\dd s$（右侧按绝对积分理解，$F(s)$ 对实 $s>0$ 定义）。
+类似地在加权绝对收敛时，
+$\mathcal L[f(t)/t](s)=\int_s^\infty F(u)\dd u$（实 $s$）。
+若 $f,tf$ 可积，则 $F(0)=\int_0^\infty f$，右导数 $F'(0+)=-\int_0^\infty tf$。
+\begin{example}
+（G第18页）宽度 $b-a$ 的延时矩形脉冲为 $H(t-a)-H(t-b)$，$0<a<b$，故
+$F(s)=(e^{-as}-e^{-bs})/s$；$s=0$ 为可去点，补值 $b-a$。由于原信号紧支撑，变换为整函数。
+\end{example}
+\section{因果卷积及唯一性}
+因果卷积 $(f*g)(t)=\int_0^t f(u)g(t-u)\dd u$。
+若 $e^{-\sigma t}f,e^{-\sigma t}g$ 在非负半轴绝对可积，则积分交换合法，令 $v=t-u$ 得
+\[
+\mathcal L[f*g](s)=\int_0^\infty\int_0^\infty
+f(u)g(v)e^{-s(u+v)}\dd u\dd v=F(s)G(s).
+\]
+取 $f=H$ 得运行积分，$F(s)=1/s$；G第31页误写为 $e^{-sT}/s$，该式实际对应延时阶跃。
+若两个局部可积指数阶函数在共同右半平面具有相同像，则在其中任一竖线上，指数加权函数的傅里叶变换相同；由 $L^1$ 唯一性两原函数几乎处处相等。故单点赋值不能由普通积分变换辨识。
+\section{Bromwich反演与部分分式}
+在收敛半平面内取 $\sigma$，若加权因果信号满足前章反演条件，则连续点
+\[
+f(t)=\lim_{R\to\infty}\frac1{2\pi\ii}
+\int_{\sigma-\ii R}^{\sigma+\ii R}F(s)e^{st}\dd s,\quad t>0.
+\]
+分段光滑函数在跳点取左右极限平均。若 $F$ 为真有理函数，$\sigma$ 在所有极点右侧，则对 $t>0$ 可向左闭合，得到
+$f(t)=\sum_k\Res(F(s)e^{st},s_k)$。理由是充分大左半圆上 $F(s)=O(1/R)$，指数因子在弧两端之外衰减，弧积分由Jordan型估计趋零。更一般的非有理函数必须另证弧积分消失并处理割线，不能只看极点。
+对真有理函数 $P/Q$，在 $a$ 的 $m$ 重极点写 $Q=(s-a)^mQ_0$，$Q_0(a)\ne0$。其主要部分为
+\[
+\sum_{k=0}^{m-1}\frac{A_k}{(s-a)^{m-k}},
+\qquad A_k=\frac1{k!}
+\left[\frac{\dd^k}{\dd s^k}\frac{P(s)}{Q_0(s)}\right]_{s=a}.
+\]
+这是Taylor系数公式，简单极点时 $A_0=P(a)/Q'(a)$。
+非真有理函数先长除；在因果分布约定下多项式 $s^k$ 的逆为 $\delta^{(k)}$，不能当作普通时间函数。
+\begin{example}
+（F第4页部分分式法，编校示例）
+\[
+\frac1{s(s+1)^2}=\frac1s-\frac1{s+1}-\frac1{(s+1)^2}.
+\]
+故因果原函数为 $H(t)[1-e^{-t}-te^{-t}]$。逐项正变换可复核原式。
+\end{example}
+\section{初值、终值及常微分方程}
+若因果普通函数在原点有有限右极限，且局部有界、指数阶，则沿实 $s\to+\infty$，
+$\lim sF(s)=f(0+)$（代换 $u=st$ 后由控制收敛得证）。含原点冲激时不可直接使用。
+若普通函数有有限终值且有界，则 $\lim_{s\downarrow0}sF(s)=\lim_{t\to\infty}f(t)$；反向推理须另加条件。对因果真有理像函数，若约分后 $sF(s)$ 全部极点严格位于左半平面，则终值存在并由 $\lim_{s\to0}sF(s)$ 给出。振荡信号不满足条件，例如 $\cos t$ 的 $sF(s)$ 在 $\pm\ii$ 有极点，尽管实轴极限为0，时间终值不存在。
+线性常系数初值问题先利用经典导数公式转为代数方程，求出像函数，再反演并回代验证。
+\begin{example}
+（G第23--24页，F第5页流程）单位阶跃激励的RC电路，$R=C=1$，电容初始电压为0。
+方程 $y'+y=1$（$t>0$），$y(0+)=0$。
+\[
+(s+1)Y=1/s,\quad
+Y=\frac1{s(s+1)}=\frac1s-\frac1{s+1}.
+\]
+所以 $y(t)=1-e^{-t}$（$t\ge0$）。验证 $y'+y=1$，初值为0；稳态电压为1。对一般 $R,C>0$，时间常数为 $RC$。
+\end{example}
+\chapter{信号与系统中的变换应用}
+\textit{来源：E第1--10、12--21页。为信号系统扩展主题，核心复分析定理不在此重复。}
+\section{能量、功率与线性时不变系统}
+连续信号的能量为 $E_f=\int_\R|f(t)|^2\dd t$，平均功率（极限存在时）
+$P_f=\lim_{T\to\infty}(2T)^{-1}\int_{-T}^T|f(t)|^2\dd t$。
+离散信号对应求和，平均功率分母为 $2N+1$。有限能量信号平均功率为0；非零周期信号的平均功率可在任一周期计算。
+线性时不变系统（LTI）在零状态、可作卷积的条件下满足 $y=h*f$；
+$h$ 为冲激响应。因果性要求 $h$ 的支撑包含于非负半轴；普通冲激响应 $h$ 的BIBO稳定性等价于 $h\in L^1$（标准卷积系统意义下）。
+对于含直通冲激的系统，有限测度型冲激响应亦可BIBO稳定，故不能不加限定地套用普通函数绝对可积判据。
+\section{频率响应、滤波与电路}
+稳定连续LTI系统的频率响应为 $H(\ii\omega)=\mathcal F[h](\omega)$，且 $Y=HF$；周期稳态的第 $n$ 条谱线系数乘以 $H(\ii n\omega_0)$。
+因果系统的传递函数是零初始条件下的输出输入像函数比。
+采用电流流入正电压端的约定：
+\[
+U_R=RI,\quad U_L=sLI-Li_L(0^-),\quad
+I_C=sCU-Cu_C(0^-).
+\]
+上述电感、电容关系采用包含原点跳跃冲激的单边分布约定；零初值阻抗分别为 $R,sL,1/(sC)$。
+一阶RC低通 $H(s)=1/(1+sRC)$；高通 $H(s)=sRC/(1+sRC)$。
+例如低通幅值 $1/\sqrt{1+\omega^2R^2C^2}$，相位 $-\arctan(\omega RC)$，截止角频率 $1/(RC)$。
+理想低通 $H(\ii\omega)=\mathbf1_{\{|\omega|<B\}}$ 的冲激响应为 $\sin Bt/(\pi t)$，非因果且不绝对可积；不能误当作可直接实现的稳定因果系统。
+\section{极点、稳定性与状态空间}
+因果有理传递函数约分后若为真有理或正常有理，BIBO稳定等价于所有有限极点实部严格为负；正常有理的常数直通项不影响BIBO稳定。未约分的内部状态模态可能不稳定，因此输入输出稳定不等于内部稳定。零点不仅改变频率响应，也能改变时域各模态的系数，甚至使某些模态抵消。
+对二阶实系数特征多项式 $s^2+a_1s+a_0$，Hurwitz稳定的充要条件为 $a_1>0,a_0>0$；一般阶数须使用完整Routh--Hurwitz判据。
+状态方程 $x'=Ax+Bu,\ y=Cx+Du$（常矩阵）给出
+\begin{align*}
+X(s)&=(sI-A)^{-1}[x(0+)+BU(s)],\\
+H(s)&=C(sI-A)^{-1}B+D,\\
+x(t)&=e^{At}x(0+)+\int_0^t e^{A(t-u)}Bu(u)\dd u.
+\end{align*}
+其中 $\mathcal L[e^{At}]=(sI-A)^{-1}$ 在足够靠右半平面成立。
+矩阵指数满足 $e^{A(t+u)}=e^{At}e^{Au}$，$e^{0A}=I$，$(e^{At})^{-1}=e^{-At}$。
+\appendix
+\chapter{离散时间傅里叶变换与Z变换}
+\textit{来源：E第4、11、16--21、24页。离散公式单列，避免与连续积分及Dirac冲激混用。}
+\section{离散卷积、级数及DTFT}
+单位样值 $\delta[n]$ 在 $n=0$ 为1，其余为0；不同于连续Dirac分布。
+离散卷积 $(x*h)[n]=\sum_{k\in\mathbb Z}x[k]h[n-k]$；
+若 $x,h\in\ell^1$，其绝对收敛并有卷积定理。
+对 $N$ 周期序列，复指数级数系数为
+\[
+c_k=\frac1N\sum_{n=0}^{N-1}x[n]e^{-2\pi\ii kn/N},
+\qquad x[n]=\sum_{k=0}^{N-1}c_ke^{2\pi\ii kn/N}.
+\]
+对有限长数据采用DFT $X[k]=Nc_k$ 及逆DFT的 $1/N$ 规范；循环卷积的DFT为乘积。
+DTFT约定为
+\[
+X(e^{\ii\Omega})=\sum_{n\in\mathbb Z}x[n]e^{-\ii n\Omega},\qquad
+x[n]=\frac1{2\pi}\int_{-\pi}^{\pi}X(e^{\ii\Omega})e^{\ii n\Omega}\dd\Omega .
+\]
+$x\in\ell^1$ 时前式一致绝对收敛，频谱为 $2\pi$ 周期；$\ell^2$ 时可按均方意义解释。Parseval公式为
+$\sum|x[n]|^2=(2\pi)^{-1}\int_{-\pi}^{\pi}|X|^2\dd\Omega$。
+时移 $x[n-n_0]$ 乘 $e^{-\ii n_0\Omega}$，调制 $e^{\ii\Omega_0n}x[n]$ 使频谱移至 $\Omega-\Omega_0$。离散尺度变化涉及整数索引及抽取、插值，不能直接用连续尺度公式。
+\section{双边Z变换及Laurent展开}
+\[
+X(z)=\sum_{n\in\mathbb Z}x[n]z^{-n},\qquad
+x[n]=\frac1{2\pi\ii}\oint_{|z|=r}X(z)z^{n-1}\dd z .
+\]
+圆周须位于绝对收敛环域内，逆变换由Laurent系数公式得到。
+右边序列的有理Z变换收敛域在最外极点之外，左边序列在最内极点以内，双边序列可能对应环带（须另检查 $0,\infty$）。同一有理式可能对应不同序列。
+\begin{example}
+（E第24页，双边拉普拉斯对照）$a\ne0$。右边序列 $a^nH[n]$ 对应 $z/(z-a)$、$|z|>|a|$；左边序列 $-a^nH[-n-1]$ 对应同一式、$|z|<|a|$。两式分别来自几何级数，收敛域决定逆变换。
+\end{example}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}ll@{}}
+\hline
+序列 & 双边Z变换\\\hline
+$\delta[n-n_0]$ & $z^{-n_0}$\\
+$x[n-n_0]$ & $z^{-n_0}X(z)$\\
+$a^nx[n]\ (a\ne0)$ & $X(z/a)$\\
+$nx[n]$ & $-zX'(z)$\\
+$x[-n]$ & $X(1/z)$\\
+$(x*h)[n]$ & $X(z)H(z)$\\\hline
+\end{tabular}
+\end{center}
+时移可能改变原点或无穷远点的收敛性；乘 $a^n$ 使环域半径乘 $|a|$；卷积公式在共同绝对收敛域成立，约分后收敛域可能扩大。
+若单位圆在收敛域中，则DTFT为 $X(e^{\ii\Omega})$。因果有理离散LTI系统BIBO稳定要求约分后的全部极点严格位于单位圆内（传递函数须对应因果序列）。
+\section{单边Z变换与差分方程}
+定义 $X_+(z)=\sum_{n=0}^\infty x[n]z^{-n}$。
+由指标替换，
+\[
+\mathcal Z_+[x[n+1]]=z(X_+(z)-x[0]).
+\]
+右移含历史值时必须保留初始项。
+\begin{example}
+（E第4、18页的差分方程方法，编校示例）$y[n+1]-ay[n]=1$，$n\ge0$，$y[0]=0$。
+利用单边Z变换得到 $(z-a)Y_+=z/(z-1)$。
+若 $a\ne1$，解为 $(1-a^n)/(1-a)$；若 $a=1$，解为 $n$。直接代入差分方程及初值即可验证。
+\end{example}
+连续系统的向后差分近似为 $s\approx(1-z^{-1})/T$；双线性变换为
+$s=(2/T)(1-z^{-1})/(1+z^{-1})$，将左半平面映入单位圆内，但频率关系非线性。
+脉冲响应不变法若约定 $h_d[n]=h_c(nT)$，则其DTFT等于
+$T^{-1}\sum_kH_c(\ii(\Omega+2k\pi)/T)$（在采样及求和公式适用时）；若改约定 $h_d[n]=Th_c(nT)$，前因子消失。两种归一化不能混用。
 \chapter*{编校记录及后续核验}
-本稿合并同一知识点的重复表述，保留三份资料覆盖的八类主题。
+本稿合并七份资料中的重复定义与公式；第三轮将原积分变换章重组为傅里叶理论、拉普拉斯理论、信号系统应用三章及离散变换附录，统一符号、收敛域与冲激约定。
 明确修订：辐角与对数解析分支；C--R方程与实全微分的关系；
 复积分路径无关的拓扑条件；零点阶判定须含零阶；
 留数定理的有限求和；傅里叶尺度因子的绝对值；
 阶跃变换的主值分布；周期拉普拉斯公式中缺失的指数因子；
 Gamma半整数值及变换收敛域。
-第二轮已依据A第22、28、33、36页的练习原页逐题核查并补录，C第2--9页的部分例题按可读公式与题号核验，B第12--13页补齐单边冲激及积分公式。A第22页题2的积分端点矛盾、C第3页题1.6的角度范围、C第8页题2.6的路径极限数值均明确标注修订。A其余练习、C其余例题与全部原图仍未逐页验收，不能据本稿宣称97页全部录入。
+第二轮已依据A第22、28、33、36页的练习原页逐题核查并补录，C第2--9页的部分例题按可读公式与题号核验，B第12--13页补齐单边冲激及积分公式。A第22页题2的积分端点矛盾、C第3页题1.6的角度范围、C第8页题2.6的路径极限数值均明确标注修订。A其余练习、C其余例题与全部原图仍未逐页验收，不能据本稿宣称167页全部录入。第三轮勘误：D第6页阶跃条件、第7页频域积分冲激项；G第28页阶乘、第31页单位阶跃；E第19页零点与时域波形的关系；E与B的尺度公式统一采用绝对值。E的大型表格、系统判据、滤波器和原图尚待逐项复核，D、F、G的全部原图及逐条例题也未完成排版验收。新增编校示例已标明，不计作原题。
 \end{document}
