@@ -5442,7 +5442,7 @@ $$
 并由定义(2)可见
 
 $$
-\frac {\mathrm{d}}{\mathrm{d} t} e ^ {x _ {0} t} = \left(e ^ {x _ {0} t} \cos y _ {0} t\right) ^ {\prime} + i \left(e ^ {x _ {0} t} \sin y _ {0} t\right) ^ {\prime}.
+\frac {\mathrm{d}}{\mathrm{d} t} e ^ {z _ {0} t} = \left(e ^ {x _ {0} t} \cos y _ {0} t\right) ^ {\prime} + i \left(e ^ {x _ {0} t} \sin y _ {0} t\right) ^ {\prime}.
 $$
 
 根据微积分中的一些熟悉的法则和一些简单的代数运算可得
@@ -5534,7 +5534,7 @@ $$
 我们最后给出积分模的一个重要性质．即
 
 $$
-\left| \int_ {a} ^ {b} w (t) \mathrm{d} t \right| \leqslant \int_ {a} ^ {b ^ {\prime}} | w (t) | \mathrm{d} t \quad (a \leqslant b).\tag{5}
+\left| \int_ {a} ^ {b} w (t) \mathrm{d} t \right| \leqslant \int_ {a} ^ {b} | w (t) | \mathrm{d} t \quad (a \leqslant b).\tag{5}
 $$
 
 这个不等式当左边积分值为零时显然成立，特别当 $a = b$ 时。因此在验证这个式子时，我们假设它的值是非零复数。如果 $r_0$ 和 $\theta_0$ 分别是常数的模和幅角，那么
@@ -5735,7 +5735,7 @@ $$
 t = \phi (\tau) \quad (\alpha \leqslant \tau \leqslant \beta)\tag{9}
 $$
 
-是将区间 $a \leqslant \tau \leqslant \beta$ 映到 $a \leqslant t \leqslant b$ 上的实值函数（见图37）。我们假设 $\phi$ 的一阶导数连续。又设对任何 $\tau$ 均有 $\phi'(\tau) > 0$ ；这保证了 $t$ 是随 $\tau$ 递增的。表达式(2)经过映射(9)变为
+是将区间 $\alpha \leqslant \tau \leqslant \beta$ 映到 $a \leqslant t \leqslant b$ 上的实值函数（见图37）。我们假设 $\phi$ 的一阶导数连续。又设对任何 $\tau$ 均有 $\phi'(\tau) > 0$ ；这保证了 $t$ 是随 $\tau$ 递增的。表达式(2)经过映射(9)变为
 
 $$
 z = Z (\tau) \quad (\alpha \leqslant \tau \leqslant \beta)\tag{10}
@@ -5779,13 +5779,13 @@ $$
 如我们所希望的，在 $C$ 表达式做参数映射时， $L$ 的值不变。更明确地说，当用(9)式做变量替换时，(13)式将变为[见练习1(b)]
 
 $$
-L = \int_ {a} ^ {\beta} | z ^ {\prime} [ \phi (\tau) ] | \phi^ {\prime} (\tau) d \tau .
+L = \int _ {\alpha} ^ {\beta} | z ^ {\prime} [ \phi (\tau) ] | \phi^ {\prime} (\tau) d \tau .
 $$
 
 如果对 $C$ 用表达式(10)，那么由其导数（练习4）
 
 $$
-Z ^ {\prime} (t) = z ^ {\prime} [ \phi (\tau) ] \phi^ {\prime} (\tau)\tag{14}
+Z ^ {\prime} (\tau) = z ^ {\prime} [ \phi (\tau) ] \phi^ {\prime} (\tau)\tag{14}
 $$
 
 就可将(13)写成
@@ -6422,7 +6422,7 @@ $$
 
 其中 $C$ 如41节例1定义的曲线.
 
-2. $C$ 表示从点 $z = i$ 到点 $z = 1$ 的线段。注意在线段上的所有点中，只有中点到原点距离
+2. $C$ 表示从点 $z = i$ 到点 $z = 1$ 的线段。注意在线段上的所有点中，中点到原点的距离最小，等于 $1/\sqrt{2}$
 
 $$
 \left| \int_ {C} \frac {\mathrm{d} z}{z ^ {4}} \right| \leqslant 4 \sqrt {2}.
@@ -6436,7 +6436,7 @@ $$
 133 
 
 $$
-\left| \int_ {C} (e ^ {z} - \bar {z}) \mathrm{d} z \right| \leqslant 6 0.
+\left| \int_ {C} (e ^ {z} - \bar {z}) \mathrm{d} z \right| \leqslant 60.
 $$
 
 图47
@@ -6478,15 +6478,15 @@ $$
 (a) 利用 33 节中练习 10(a) 和 11(a) 中得到的不等式
 
 $$
-| \sin z | \geqslant | \sin x | \quad \text {和} \quad | \sin z | \geqslant | \sin h y |  ,
+| \sin z | \geqslant | \sin x | \quad \text {和} \quad | \sin z | \geqslant | \sinh y |  ,
 $$
 
-证明在正方形的竖边上有 $|\sin z| \leqslant 1$ ，水平边上有 $|\sin z| > \sinh(\pi/2)$ 。因此存在与 $N$ 无关的正常数 $A$ ，使得对所有 $C_N$ 上的点 $z$ ，都有 $|\sin z| \geqslant A$ 。
+证明在正方形的竖边上有 $|\sin z| \geqslant 1$ ，水平边上有 $|\sin z| > \sinh(\pi/2)$ 。因此存在与 $N$ 无关的正常数 $A$ ，使得对所有 $C_N$ 上的点 $z$ ，都有 $|\sin z| \geqslant A$ 。
 
 (b)利用(a)中得到的结果证明
 
 $$
-\left| \int_ {C _ {N}} \frac {\mathrm{d} z}{z ^ {2} \sin z} \right| \leqslant \frac {1 6}{(2 N + 1) \pi A},
+\left| \int_ {C _ {N}} \frac {\mathrm{d} z}{z ^ {2} \sin z} \right| \leqslant \frac {16}{(2 N + 1) \pi A},
 $$
 
 从而得到当 N 趋于无穷时积分值趋于零.
@@ -6739,7 +6739,7 @@ $C_1$ 是任意从 $z = -3$ 到 $z = 3$ 的除端点外位于 $x$ 轴上方的�
 虽然被积函数在 $C_1$ 上分段连续，从而积分存在，但 $z^{1/2}$ 的分支(5)在 $\theta = 0$ 上无意义，特别地，[140]在 $z = 3$ 处无意义．但另一分支
 
 $$
-f _ {1} (z) = \sqrt {r e} ^ {i \theta / 2} \quad \left(r > 0, - \frac {\pi}{2} <   \theta <   \frac {3 \pi}{2}\right),
+f _ {1} (z) = \sqrt {r} e ^ {i \theta / 2} \quad \left(r > 0, - \frac {\pi}{2} <   \theta <   \frac {3 \pi}{2}\right),
 $$
 
 在 $C_1$ 上有定义且处处连续。在 $C_1$ 上除 $z = 3$ 外的点， $f_1(z)$ 与(5)的值相同，因此可用 $f_1(z)$ 代替(5)。因为 $f_1(z)$ 的原函数是函数
@@ -6765,7 +6765,7 @@ $$
 可以用类似的方法计算出来。在这种情况下，我们可以用
 
 $$
-f _ {2} (z) = \sqrt {r e} ^ {i \theta / 2} \quad \left(r > 0, \frac {\pi}{2} <   \theta <   \frac {5 \pi}{2}\right),
+f _ {2} (z) = \sqrt {r} e ^ {i \theta / 2} \quad \left(r > 0, \frac {\pi}{2} <   \theta <   \frac {5 \pi}{2}\right),
 $$
 
 来代替被积函数，因为 $f_{2}(z)$ 的值与被积函数在 $z = -3$ 及 $C_2$ 在实轴下方的点处的值相同。因此我们可以用 $f_{2}$ 的原函数来计算积分(6)，细节留作练习。
@@ -6789,7 +6789,7 @@ $$
 3. 用42节中的定理来证明
 
 $$
-\int_ {C _ {0}} (z - z _ {0}) ^ {\pi - 1} \mathrm{d} z = 0 (n = \pm 1, \pm 2, \dots)
+\int_ {C _ {0}} (z - z _ {0}) ^ {n - 1} \mathrm{d} z = 0 (n = \pm 1, \pm 2, \dots)
 $$
 
 其中 $C_0$ 为任意不过点 $z_0$ 的闭围道. [比较40节练习10(b).]
@@ -6816,7 +6816,7 @@ $$
 z ^ {i} = \exp (i \log z) \left(| z | > 0, - \frac {\pi}{2} <   \arg z <   \frac {3 \pi}{2}\right)
 $$
 
-的原函数.
+的原函数. 原题所述“实轴下方”与此提示分支及答案不一致：上半平面路径对应所列 $e^{-\pi}$，下半平面路径则对应 $e^{\pi}$，须核对原版扫描。
 
 ## 44 柯西-古萨定理
 
@@ -7772,7 +7772,7 @@ $$
 166 
 
 $$
-\mid a _ {n} + w \mid \geqslant \parallel a _ {n} \mid - \mid w \parallel > \frac {\mid a _ {n} \mid}{2};
+\mid a _ {n} + w \mid \geqslant \mid a _ {n} \mid - \mid w \mid > \frac {\mid a _ {n} \mid}{2};
 $$
 
 这就让我们得到
@@ -7877,7 +7877,7 @@ $$
 明显由不等式(3)和(5)可知
 
 $$
-\mid f (z _ {0}) \mid = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} \mid f (z _ {0 ^ {\alpha}} + \rho e ^ {i \theta}) \mid d \theta ,
+\mid f (z _ {0}) \mid = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} \mid f (z _ {0} + \rho e ^ {i \theta}) \mid d \theta ,
 $$
 
 或
