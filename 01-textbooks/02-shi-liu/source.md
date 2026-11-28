@@ -11038,7 +11038,7 @@ $$
 
 10. (Harnack 定理) 设 $\{u_n\}$ 是域 $D$ 上单调增加的调和函数列. 证明: 若存在 $z_0 \in D$ , 使得 $\{u_n(z_0)\}$ 有界, 则 $\{u_n\}$ 在 $D$ 上内闭一致收敛.
 
-11. 设 $D$ 是由有限条光滑简单闭曲线围成的域, $\pmb{n}$ 是 $\partial D$ 的单位法向量场, 指向 $D$ 的外部, $u, v$ 在 $\overline{D}$ 上调和. 证明:
+11. 设 $D$ 是由有限条光滑简单闭曲线围成的有界域, $\pmb{n}$ 是 $\partial D$ 的单位法向量场, 指向 $D$ 的外部, $u, v$ 在 $\overline{D}$ 上调和. 证明:
 
 (i) $\int_{\partial D} \frac{\partial v(z)}{\partial n} |\mathrm{d}z| = 0;$ 
 
@@ -11048,11 +11048,11 @@ $$
 \iint_ {D} \left[ \left(\frac {\partial u (z)}{\partial x}\right) ^ {2} + \left(\frac {\partial u (z)}{\partial y}\right) ^ {2} \right] d x d y = \int_ {\partial D} u (z) \frac {\partial u (z)}{\partial n} | d z |. \tag {iii}
 $$
 
-12. 设 $u_{1}, u_{2}, \cdots, u_{n}$ 是域 $D$ 上的调和函数。证明：若 $|u_{1}(z)| + |u_{2}(z)| + \cdots + |u_{n}(z)|$ 能在 $D$ 内部取得极大值，则 $u_{1}, u_{2}, \cdots, u_{n}$ 全 （原断言错误：取 $D=B(0,1),u_1=2+\operatorname{Re}z,u_2=2-\operatorname{Re}z$，绝对值之和恒为4；正确结论仅为该和在局部恒定，不能推出各项恒定。）
+12. 判断命题：若域 $D$ 上的调和函数 $u_1,\dots,u_n$ 的绝对值之和在域内取得局部最大值，则各项都是常值。若命题不成立，给出反例，并证明该和在最大值点的某邻域内恒定。
 
-部都是常值函数（此结论不成立，见上面的反例；各项均为常值不是必要条件）。
+（勘误：原命题不成立。取 $D=B(0,1),u_1=2+\operatorname{Re}z,u_2=2-\operatorname{Re}z$，绝对值之和恒为4，但两项均非常数。）
 
-13.（调和函数的Hadamard三圆定理）设 $0 < r_{1} < r_{2} < \infty$ ， $D = \{z \in C: r_{1} < |z| < r_{2}\}$ ， $u$ 在 $D$ 上调和，在 $\overline{D}$ 上连续， $A(r) = \max_{|z| = r} u(z) (r_{1} \leqslant r \leqslant r_{2})$ 。证明： $A(r)$ 在 $[r_{1}, r_{2}]$ 上是 $\log r$ 的凸函数，即 凸性应在任意两个中间半径之间同样成立。
+13.（调和函数的Hadamard三圆定理）设 $0 < r_{1} < r_{2} < \infty$ ， $D = \{z \in C: r_{1} < |z| < r_{2}\}$ ， $u$ 在 $D$ 上调和，在 $\overline{D}$ 上连续， $A(r) = \max_{|z| = r} u(z) (r_{1} \leqslant r \leqslant r_{2})$ 。证明： $A(r)$ 在 $[r_{1}, r_{2}]$ 上是 $\log r$ 的凸函数，即下式成立，并且任意两个中间半径之间同样成立。
 
 $$
 A (r) \leqslant \frac {\log r _ {2} - \log r}{\log r _ {2} - \log r _ {1}} A (r _ {1}) + \frac {\log r - \log r _ {1}}{\log r _ {2} - \log r _ {1}} A (r _ {2}).
@@ -11226,7 +11226,7 @@ $$
 
 (ii) $\lim_{z\to z_0}\log |f_\zeta(z)| = 0,\forall z_0\in \partial D,\zeta \in D;$ 
 
-(iii) 对固定 $\zeta\in D$，$g(z,\zeta)+\log|z-\zeta|$ 在 $z=\zeta$ 可调和补值并在 $D$ 上调和。
+(iii) 对于固定的 $\zeta\in D$，$\log|f_\zeta(z)|-\log|z-\zeta|$ 在 $z=\zeta$ 可调和补值，且补值后在 $D$ 上调和。
 
 2. Green 函数应定义于 $D\times D$ 去掉对角线，取 $g(\zeta,\zeta)=+\infty$（扩展值），对固定 $\zeta\in D$，要求如下条件：
 
@@ -11234,7 +11234,7 @@ $$
 
 (ii) 对固定 $\zeta\in D$，$g(z,\zeta)\to0$ 当 $z$ 趋向任一有限边界点；若 $D$ 无界，则在域内趋于无穷远时也要求极限为0；
 
-(iii) 对于固定的 $\zeta \in \overline{D}, g(z, \zeta) + \log |z - \zeta|$ 作为 $z$ 的函数在 $D$ 上调和，在 $\overline{D}$ 上连续，
+(iii) 对固定 $\zeta\in D$，$g(z,\zeta)+\log|z-\zeta|$ 在 $z=\zeta$ 可调和补值，并在 $D$ 上调和。
 
 则称 $g$ 是域 $D$ 的Green函数. 证明: 异于 $\pmb{C}$ 的单连通域必有Green函数, 并且是唯一的.
 
