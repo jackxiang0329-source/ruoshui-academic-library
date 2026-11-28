@@ -2,6 +2,7 @@
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
+\usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=black]{hyperref}
 \allowdisplaybreaks[2]
 \newtheorem{theorem}{定理}[chapter]
@@ -11,26 +12,245 @@
 \newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{2pt}
-\title{复变函数及应用（原书第7版）\\\large 首轮审校稿（未完）}\author{原教材：Brown、Churchill}\date{}
+\title{复变函数及应用（原书第7版）\\\large 审校重构稿（未完）}\author{原教材：Brown、Churchill}\date{}
 \begin{document}
 \maketitle
 \tableofcontents
 \chapter{复数}
-\section{加法、乘积与基本代数性质（第1--2节节选）}
-以有序对 $(x,y)$ 表示复数 $z=x+\ii y$，复数的加法和乘法分别为
-\begin{align*}
-(x_1,y_1)+(x_2,y_2)&=(x_1+x_2,y_1+y_2),\\
-(x_1,y_1)(x_2,y_2)&=(x_1x_2-y_1y_2,x_1y_2+x_2y_1).
-\end{align*}
-加法和乘法满足交换律、结合律和分配律。零元是 $(0,0)$，单位元是 $(1,0)$。加法逆元为 $(-x,-y)$。若 $(x,y)\ne(0,0)$，求乘法逆元 $(u,v)$ 等价于解非齐次方程组
+\section{加法与乘积}
+以有序实数对 $(x,y)$ 表示复数。定义
 \[
-xu-yv=1,\qquad yu+xv=0.
+ (x,y)+(u,v)=(x+u,y+v),\qquad
+ (x,y)(u,v)=(xu-yv,xv+yu).
 \]
-系数行列式为 $x^2+y^2>0$，故唯一解为
+实数嵌入为 $x\mapsto(x,0)$；令 $\ii=(0,1)$，则 $\ii^2=-1$，每个复数唯一写成 $z=x+\ii y$，其中 $\operatorname{Re}z=x,\operatorname{Im}z=y$。两个复数相等当且仅当实、虚部分别相等。
+
+\section{基本代数性质}
+加法的交换律、结合律由实数对应法则逐坐标推出。对 $z=x+\ii y$、$w=u+\ii v$、$t=p+\ii q$，乘积交换律由定义直接得到；$(zw)t$ 和 $z(wt)$ 的实部均为 $xup-yvp-xvq-yuq$，虚部均为 $xuq-yvq+xvp+yup$，故乘法结合律成立。将乘积的两个坐标分别展开可得分配律。
+零元 $(0,0)$、单位元 $(1,0)$，加法逆元 $(-x,-y)$。若 $z\ne0$，求乘法逆元 $(u,v)$ 等价于解
 \[
-u=\frac{x}{x^2+y^2},\qquad v=-\frac{y}{x^2+y^2}.
+ xu-yv=1,\qquad yu+xv=0.
 \]
-因此 $z^{-1}=\bar z/|z|^2$（$z\ne0$）。
+行列式 $x^2+y^2>0$，唯一解为 $u=x/(x^2+y^2),v=-y/(x^2+y^2)$。因此复数构成域；不允许除以零。不存在与域运算相容的全序：若存在，则非零数的平方均正，而 $\ii^2=-1$ 与 $1>0$ 矛盾。
+
+\subsection*{第1--2节练习（10题）}
+\begin{enumerate}
+\item (a) $\ii(1-\sqrt2\ii)=\ii+\sqrt2$，相减为 $-2\ii$；(b) 实部 $2(-2)-(-3)= -1$，虚部 $2+6=8$，故 $(-1,8)$；(c) $(3,1)(3,-1)=(10,0)$，再乘 $(1/5,1/10)$ 得 $(2,1)$。
+\item $z=x+\ii y$ 时 $\ii z=-y+\ii x$，故实部为 $-y$、虚部为 $x$，即两式。
+\item 由分配律 $(1+z)^2=1+z+z+z^2=1+2z+z^2$。
+\item $z^2-2z+2=(z-1)^2+1$；当 $z=1\pm\ii$，平方项为 $-1$，和为0。
+\item $(x,y)(u,v)=(xu-yv,xv+yu)=(ux-vy,uy+vx)$，即交换乘积，所用等式均为实数交换律。
+\item (a) 两种括号下坐标均为 $(x_1+x_2+x_3,y_1+y_2+y_3)$；(b) 设 $z=(x,y),z_j=(x_j,y_j)$，左实部 $x(x_1+x_2)-y(y_1+y_2)$，虚部 $x(y_1+y_2)+y(x_1+x_2)$。分别分配即为 $zz_1+zz_2$ 的对应坐标。
+\item 先把三项和写成 $(z_1+z_2)+z_3$，两次应用分配律得到 $(zz_1+zz_2)+zz_3$，再用结合律去括号。
+\item $\ii y=(0,y)$，故其加法逆为 $(0,-y)$；$(-\ii)y=(0,-1)(y,0)=(0,-y)$，$\ii(-y)=(0,1)(-y,0)=(0,-y)$。
+\item (a) 对所有 $(x,y)$ 满足 $(x,y)+(u,v)=(x,y)$，取 $(x,y)=(0,0)$ 即得 $(u,v)=(0,0)$；(b) 乘法同理取 $(1,0)$，即 $(u,v)=(1,0)$。若只对固定的零复数要求乘法等式，则任意 $(u,v)$ 都满足，不足以决定单位元。
+\item $z^2+z+1=0$ 等价于 $x^2-y^2+x+1=0,(2x+1)y=0$。若 $y=0$，第一式为 $(x+1/2)^2+3/4=0$，无实解；故 $x=-1/2$，代入得 $y^2=3/4$。根为 $-1/2\pm\sqrt3\,\ii/2$。该实方程组不是线性齐次方程组。
+\end{enumerate}
+
+\section{其他性质}
+若 $z_1z_2=0$ 且 $z_1\ne0$，乘以逆元得 $z_2=0$，故无零因子。商定义为 $z_1/z_2=z_1z_2^{-1}$（$z_2\ne0$）。从逆元公式，
+\[
+ \frac{x_1+\ii y_1}{x_2+\ii y_2}
+ =\frac{x_1x_2+y_1y_2+\ii(y_1x_2-x_1y_2)}
+ {x_2^2+y_2^2}.
+\]
+同分母的和可合并，乘积可分别取商，非零公共因子可约去。非零数整数幂按通常乘法和逆元定义；对任意复数的非负整数幂采用多项式约定 $z^0=1$。二项式公式
+\[
+ (z+w)^n=\sum_{k=0}^n\binom nk z^{n-k}w^k
+\]
+由归纳及 Pascal 恒等式得到，$n=0$ 时亦成立。
+\subsection*{第3节练习（8题）}
+\begin{enumerate}
+\item (a) 第一商 $(-5+10\ii)/25=-1/5+2\ii/5$，第二商 $(-1-2\ii)/5$，和为 $-2/5$；(b) $(1-\ii)(2-\ii)=1-3\ii$，再乘 $3-\ii$ 得 $-10\ii$，故商为 $-1/2$；(c) $(1-\ii)^2=-2\ii$，再平方为 $-4$。
+\item (a) $(-1)z=(-x,-y)=-z$；(b) $z\ne0$ 时 $z^{-1}\ne0$，由 $z^{-1}z=1$ 及逆元唯一性，$(z^{-1})^{-1}=z$。
+\item 用结合律去括号，交换中间两个因子，再按结合律加括号，得 $(z_1z_3)(z_2z_4)$。
+\item 若 $z_3\ne0$ 则 $z_1z_2=0$；再若 $z_1\ne0$ 则 $z_2=0$。所以三因子至少一项为0。
+\item 分子分母同乘 $x_2-\ii y_2$（非零），分母为 $x_2^2+y_2^2$，分子展开得到本节商公式。
+\item 若 $z_3,z_4\ne0$，其积非零，$(z_3z_4)^{-1}=z_3^{-1}z_4^{-1}$（相乘为1），故 $z_1z_2/(z_3z_4)=(z_1/z_3)(z_2/z_4)$。
+\item 在上一题取两个分母为 $z_2,z$、两个分子为 $z_1,z$，$z\ne0$，则商等于 $(z_1/z_2)(z/z)=z_1/z_2$。
+\item $n=1$ 显然。若 $n=m$ 成立，乘以 $z+w$，将第二个和的指标平移一位，同类项系数为 $\binom mk+\binom m{k-1}=\binom{m+1}k$（中间项），首末项系数均为1，得到 $n=m+1$，归纳完成。
+\end{enumerate}
+
+\section{模}
+定义 $|z|=\sqrt{x^2+y^2}$，两点距离为 $|z-w|$。圆周、开盘、闭盘分别为 $|z-a|=R,<R,\le R$（$R>0$）。实虚部满足 $|\operatorname{Re}z|,|\operatorname{Im}z|\le |z|$。由 Euclidean 向量的三角不等式得
+\[
+ |z+w|\le |z|+|w|,\qquad
+ \bigl||z|-|w|\bigr|\le |z-w|.
+\]
+第一式等号当且仅当其中一个为0或两非零向量同向（不能仅要求共线）；第二式可由 $z=(z-w)+w$ 及交换二者得到。归纳可得任意有限和的模不超过各模之和。
+\subsection*{第4节练习（5题）}
+\begin{enumerate}
+\item (a) 和为 $2/3+\ii$，差为 $-2/3+3\ii$；(b) 和为 $\ii$，差为 $-2\sqrt3+\ii$；(c) 和为 $-2+5\ii$，差为 $-4-3\ii$；(d) 和为 $2x_1$，差为 $2\ii y_1$。各和、差向量从原点指向上述点。
+\item $x^2\le x^2+y^2$、$y^2\le x^2+y^2$，取非负平方根得 $|x|,|y|\le|z|$。
+\item $(|x|+|y|)^2=x^2+y^2+2|xy|\le2(x^2+y^2)$，因为 $(|x|-|y|)^2\ge0$。等号恰当 $|x|=|y|$。
+\item (a) 圆心 $(1,-1)$、半径1的圆周；(b) 圆心 $(0,-1)$、半径3的闭盘；(c) 圆心 $(0,4)$、半径4的圆外部连同边界。图中阴影表示所选二维部分，边界均包含。
+\item (a) 到两焦点 $(0,\pm4)$ 距离和为10，长半轴5，焦半距4，短半轴 $\sqrt{25-16}=3$，故 $x^2/9+y^2/25=1$。(b) 两距离相等的点位于连接 $(1,0),(0,-1)$ 的线段的垂直平分线；中点 $(1/2,-1/2)$，连线斜率1，垂线为 $y=-x$。也可平方相减直接得到 $x+y=0$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.70]
+\begin{scope}
+\draw[gray,->] (-1.5,0)--(2.8,0);\draw[gray,->] (0,-2.4)--(0,1.5);
+\draw[blue!70!black,thick] (1,-1) circle(1);
+\fill (1,-1) circle(2pt);\node[below] at (1,-2.1) {(a)};
+\end{scope}
+\begin{scope}[xshift=5.3cm,scale=.55]
+\fill[blue!12] (0,-1) circle(3);
+\draw[gray,->] (-3.6,0)--(3.6,0);\draw[gray,->] (0,-4.4)--(0,3);
+\draw[blue!70!black,thick] (0,-1) circle(3);
+\fill (0,-1) circle(3pt);\node[below] at (0,-4.5) {(b)};
+\end{scope}
+\begin{scope}[xshift=10.6cm,scale=.48]
+\begin{scope}
+\clip (-5,-1.5) rectangle (5,9.5);
+\fill[blue!12,even odd rule] (-5,-1.5) rectangle (5,9.5) (0,4) circle(4);
+\draw[blue!70!black,thick] (0,4) circle(4);
+\end{scope}
+\draw[gray,->] (-5,0)--(5,0);\draw[gray,->] (0,-1.5)--(0,9.5);
+\fill (0,4) circle(3pt);\node[below] at (0,-1.6) {(c)};
+\end{scope}
+\end{tikzpicture}
+\par\small 第4节练习4：圆周、闭圆盘与闭外域示意
+\end{center}
+
+\section{共轭复数}
+定义 $\bar z=x-\ii y$。由坐标公式，
+\[
+ \overline{\bar z}=z,\quad \overline{z+w}=\bar z+\bar w,\quad
+ \overline{zw}=\bar z\bar w,\quad
+ \overline{z/w}=\bar z/\bar w\quad(w\ne0).
+\]
+因此 $\operatorname{Re}z=(z+\bar z)/2$、$\operatorname{Im}z=(z-\bar z)/(2\ii)$，且 $z\bar z=|z|^2$。乘积取模的平方为 $(zw)\overline{zw}=|z|^2|w|^2$，开非负平方根得 $|zw|=|z||w|$，商的模由此得到。实系数多项式 $P$ 满足 $\overline{P(z)}=P(\bar z)$，故非实根成共轭对；若计重数则两根重数相同（将因式分解共轭即可）。
+\subsection*{第5节练习（16题）}
+\begin{enumerate}
+\item (a) $\overline{z+3\ii}=\bar z-3\ii$；源稿右端缺共轭，取 $z=\ii$ 即否定字面式。(b) $\overline{\ii z}=-\ii\bar z$；原右端 $-\overline{\ii z}$ 一般错误，取 $z=1$ 即反例。(c) $(2+\ii)^2=3+4\ii$，故共轭 $3-4\ii$。(d) $|2\bar z+5|=|\overline{2z+5}|=|2z+5|$，$|\sqrt2-\ii|=\sqrt3$，乘积性质给所求。
+\item (a) $\operatorname{Re}(\bar z-\ii)=x$，故为直线 $x=2$；(b) $|2z-\ii|=4$ 等价于 $|z-\ii/2|=2$，圆心 $(0,1/2)$、半径2。两图可直接用直线及圆周方程重绘。
+\item 写 $z_j=x_j+\ii y_j$。差的共轭为 $(x_1-x_2)-\ii(y_1-y_2)=\bar z_1-\bar z_2$；积的共轭为 $x_1x_2-y_1y_2-\ii(x_1y_2+y_1x_2)=\bar z_1\bar z_2$。
+\item (a) 两次使用乘积共轭公式，得到 $\overline{z_1z_2z_3}=\bar z_1\bar z_2\bar z_3$；(b) 对 $z^4=z\cdot z\cdot z\cdot z$ 重复应用，得 $\overline{z^4}=(\bar z)^4$。源稿右端重复左端，已改为非平凡恒等式。
+\item 若 $z_2\ne0$，则 $z_1=(z_1/z_2)z_2$，取模后除以 $|z_2|>0$ 即得。
+\item (a) 由共轭商式及乘积式，$\overline{z_1/(z_2z_3)}=\bar z_1/(\bar z_2\bar z_3)$；(b) 同样应用商模和积模公式，得 $|z_1|/(|z_2||z_3|)$。
+\item 由反三角不等式 $|z_3+z_4|\ge\bigl||z_3|-|z_4|\bigr|>0$，分母非零。分子用三角不等式估计，商模即不超过 $(|z_1|+|z_2|)/\bigl||z_3|-|z_4|\bigr|$。
+\item $|\operatorname{Re}(2+\bar z+z^3)|\le |2+\bar z+z^3|\le2+|z|+|z|^3\le4$。$z=1$ 等号成立，常数4最优。
+\item $z_1z_2=0$ 蕴含 $|z_1||z_2|=0$，因模为非负实数，至少一模为0，故至少一因子为0。
+\item 分母为 $(z^2-1)(z^2-3)$。在 $|z|=2$ 上，$|z^2|=4$，故 $|z^2-1|\ge3,|z^2-3|\ge1$。积模至少3，倒数模至多 $1/3$；$z=\pm2$ 达等号。
+\item (a) $z=\bar z$ 当且仅当 $y=0$；(b) $\bar z^2=z^2$ 当且仅当 $4\ii xy=0$，即 $x=0$ 或 $y=0$。0属于两轴（若纯虚数定义排除0，则应另列0）。
+\item $n=2$ 由二元共轭法则成立；若 $n=m$ 成立，和或积再加、乘 $z_{m+1}$，对最后一次二元运算取共轭，再用归纳假设，即为 $m+1$ 的式子。
+\item 由于 $a_j$ 为实数，$\overline{a_jz^j}=a_j\bar z^j$，由上一题的有限和公式得 $\overline{\sum_{j=0}^na_jz^j}=\sum_{j=0}^na_j\bar z^j$。
+\item $|z-z_0|^2=(z-z_0)(\bar z-\bar z_0)=|z|^2-2\operatorname{Re}(z\bar z_0)+|z_0|^2$；$R\ge0$ 时平方与原模等式等价。
+\item $z^2+\bar z^2=2(x^2-y^2)$，故其等于2当且仅当 $x^2-y^2=1$，为实轴方向的双曲线。
+\item 展开 $(z_1+z_2)(\bar z_1+\bar z_2)$ 得 $|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)$；交叉项不超过 $2|z_1\bar z_2|=2|z_1||z_2|$，故平方模不超过 $(|z_1|+|z_2|)^2$。两边取非负平方根得三角不等式。等号当且仅当 $z_1\bar z_2$ 为非负实数（包括0）。
+\end{enumerate}
+
+\section{指数形式}
+对非零 $z$，$r=|z|>0$，$z=r(\cos\theta+\ii\sin\theta)$。本书主辐角约定 $-\pi<\operatorname{Arg}z\le\pi$，全体辐角为 $\arg z=\operatorname{Arg}z+2\pi\mathbb Z$；零点无辐角。用 $e^{\ii\theta}$ 表示 $\cos\theta+\ii\sin\theta$，称指数形式。确定主辐角应同时使用象限及坐标轴：当 $x>0$ 时为 $\arctan(y/x)$；$x<0,y\ge0$ 时加 $\pi$，$x<0,y<0$ 时减 $\pi$；$x=0,y\ne0$ 时为 $\pm\pi/2$。圆周 $|z-a|=R$ 可参数化为 $z=a+Re^{\ii t}$，$0\le t\le2\pi$，逆时针一周。
+
+\section{指数形式的乘积与商}
+三角加法公式直接给 $e^{\ii s}e^{\ii t}=e^{\ii(s+t)}$。若 $z_j=r_je^{\ii\theta_j}\ne0$，
+\[
+ z_1z_2=r_1r_2e^{\ii(\theta_1+\theta_2)},\quad
+ z_1/z_2=(r_1/r_2)e^{\ii(\theta_1-\theta_2)}.
+\]
+全辐角集满足加法、减法等式（集合的 Minkowski 和、差），主辐角则必须将和、差归约到 $(-\pi,\pi]$；例如 $(-1)\ii=-\ii$，主辐角为 $-\pi/2$ 而非 $3\pi/2$。对 $n\in\mathbb Z$，$z\ne0$ 时
+$z^n=r^ne^{\ii n\theta}$，正整数由归纳，零次幂为1，负整数由倒数推出。取 $r=1$ 得棣莫弗公式。注意 $n\arg z$（逐个值乘 $n$）一般只是 $\arg(z^n)$ 的子集，不能把任意辐角集合机械地当作单值。
+\subsection*{第6--7节练习（11题）}
+\begin{enumerate}
+\item (a) $\ii/(-2-2\ii)=(-1-\ii)/4$，主辐角 $-3\pi/4$；(b) $\sqrt3-\ii=2e^{-\ii\pi/6}$，六次幂为 $64e^{-\ii\pi}=-64$，主辐角为 $\pi$（不是 $-\pi$）。
+\item (a) $|e^{\ii\theta}|^2=\cos^2\theta+\sin^2\theta=1$；(b) 共轭为 $\cos\theta-\ii\sin\theta=e^{-\ii\theta}$。
+\item 两因子时为三角加法公式。假设 $n=m$ 时成立，再乘 $e^{\ii\theta_{m+1}}$，由两因子公式指数相加，得 $m+1$ 情形。
+\item 单位圆上两点距离不超过直径2，等号仅在互为对径点时成立，所以 $e^{\ii\theta}=-1$，指定区间内 $\theta=\pi$。代数验证 $|e^{\ii\theta}-1|^2=2-2\cos\theta=4$。
+\item 展开 $(\cos\theta+\ii\sin\theta)^3$ 并分别比较实部和虚部，得 $\cos3\theta=\cos^3\theta-3\cos\theta\sin^2\theta$、$\sin3\theta=3\cos^2\theta\sin\theta-\sin^3\theta$。
+\item (a) 三因子的模依次为1、2、2，角为 $\pi/2,-\pi/3,\pi/6$，合成 $4e^{\ii\pi/3}=2(1+\sqrt3\ii)$；(b) 设 $\alpha=\arctan(1/2)$，$2+\ii=\sqrt5e^{\ii\alpha}$，商为 $\sqrt5 e^{\ii(\pi/2-\alpha)}=1+2\ii$；(c) $(-1+\ii)^7=(\sqrt2)^7e^{21\pi\ii/4}=-8(1+\ii)$；(d) $(1+\sqrt3\ii)^{-10}=2^{-10}e^{-10\pi\ii/3}=2^{-11}(-1+\sqrt3\ii)$。
+\item 两数在右半平面，主辐角均属 $(-\pi/2,\pi/2)$，其和属 $(-\pi,\pi)$，已经在主值区间，故 $\operatorname{Arg}(z_1z_2)=\operatorname{Arg}z_1+\operatorname{Arg}z_2$。
+\item 设 $n=-m<0$。$(z^m)^{-1}=r^{-m}e^{-\ii m\theta}=(r^{-1}e^{-\ii\theta})^m=(z^{-1})^m$，故两种负整数幂定义相同。
+\item 必要性：若 $z_1,z_2$ 同模 $r>0$，取任意辐角 $\theta_1,\theta_2$，令 $c_1=re^{\ii(\theta_1+\theta_2)/2},c_2=e^{\ii(\theta_1-\theta_2)/2}$，则 $c_1c_2=z_1,c_1\bar c_2=z_2$。充分性：两积的模均为 $|c_1||c_2|$。
+\item 令 $S=\sum_{k=0}^nz^k$，则 $(1-z)S=1-z^{n+1}$，$z\ne1$ 时得几何和式。代 $z=e^{\ii\theta}$（$0<\theta<2\pi$），利用 $1-e^{\ii t}=-2\ii e^{\ii t/2}\sin(t/2)$，
+\[
+ S=e^{\ii n\theta/2}\frac{\sin((n+1)\theta/2)}{\sin(\theta/2)}.
+\]
+取实部，再用 $2\cos A\sin B=\sin(B+A)+\sin(B-A)$，得
+\[
+ \sum_{k=0}^n\cos k\theta=\frac12+
+ \frac{\sin((2n+1)\theta/2)}{2\sin(\theta/2)}.
+\]
+\item (a) 二项式展开棣莫弗公式，取偶数指标项的实部得
+\[
+ \cos n\theta=\sum_{k=0}^{\lfloor n/2\rfloor}
+ (-1)^k\binom n{2k}\cos^{n-2k}\theta\sin^{2k}\theta .
+\]
+求和从0开始，源稿漏掉 $k=0$ 项，$n=1$ 即可检出错误。(b) 代入 $x=\cos\theta,\sin^2\theta=1-x^2$ 得 $T_n(x)=\sum_k(-1)^k\binom n{2k}x^{n-2k}(1-x^2)^k$。每项次数至多 $n$，$n\ge1$ 时最高次系数为 $\sum_k\binom n{2k}=2^{n-1}>0$，故恰为 $n$ 次；$T_0=1$。另由余弦加法得 $T_{n+1}=2xT_n-T_{n-1}$，便于实际计算。
+\end{enumerate}
+
+\section{复数的根}
+对 $z_0=r_0e^{\ii\theta_0}\ne0$ 及正整数 $n$，方程 $z^n=z_0$ 迫使 $|z|=r_0^{1/n}$ 且 $n\theta=\theta_0+2k\pi$，故根恰为
+\[
+ c_k=\sqrt[n]{r_0}\exp\!\left(\ii\frac{\theta_0+2k\pi}{n}\right),
+ \quad k=0,\ldots,n-1 .
+\]
+若 $c_j=c_k$，则 $(j-k)/n$ 为整数，所取范围内只能 $j=k$，证明互异且穷尽。取 $\theta_0=\operatorname{Arg}z_0$ 时 $c_0$ 为主值根；全体根是集合，不应将主值与任意根混用。$z_0=0$ 只有一个不同的根0，作为多项式 $z^n$ 的根其重数为 $n$。当 $n\ge3$，非零数的根等距分布于正 $n$ 边形顶点；$n=2$ 是一对对径点。
+
+\section{举例}
+单位根 $\omega_n=e^{2\pi\ii/n}$，全体为 $\omega_n^k$，$0\le k<n$；若 $c$ 为 $z_0$ 的一个 $n$ 次根，则全体为 $c\omega_n^k$。例如 $-8\ii$ 的三个立方根为 $\sqrt3-\ii,2\ii,-\sqrt3-\ii$。对 $z=a+\ii b$、$b\ne0$，设 $A=|z|$，主平方根可写为
+\[
+ \sqrt{\frac{A+a}{2}}+
+ \ii\,\operatorname{sgn}(b)\sqrt{\frac{A-a}{2}} .
+\]
+其平方实部为 $a$，虚部为 $\operatorname{sgn}(b)\sqrt{A^2-a^2}=b$，且实部为正；另一根为其负值。实轴上须单独处理：正实数主根为正实，负实数主根为正纯虚，零的根为0。
+\subsection*{第8--9节练习（9题）}
+\begin{enumerate}
+\item (a) $2\ii=2e^{\ii\pi/2}$，主根 $\sqrt2e^{\ii\pi/4}=1+\ii$，两根 $\pm(1+\ii)$；(b) $1-\sqrt3\ii=2e^{-\ii\pi/3}$，主根 $\sqrt2e^{-\ii\pi/6}=(\sqrt3-\ii)/\sqrt2$，另一根为其负值。
+\item (a) $-16=16e^{\ii\pi}$，四根模2，角 $\pi/4+k\pi/2$，即 $\pm\sqrt2(1+\ii),\pm\sqrt2(1-\ii)$，主根 $\sqrt2(1+\ii)$。(b) $-8-8\sqrt3\ii=16e^{-2\pi\ii/3}$，角 $-\pi/6+k\pi/2$，根为 $\pm(\sqrt3-\ii),\pm(1+\sqrt3\ii)$，主根 $\sqrt3-\ii$。两组均为正方形顶点。
+\item (a) $-1=e^{\ii\pi}$，三根为 $(1+\sqrt3\ii)/2,-1,(1-\sqrt3\ii)/2$，首项为主根，正三角形顶点。(b) $8=8e^0$，六根为 $\pm\sqrt2,\pm(1+\sqrt3\ii)/\sqrt2,\pm(1-\sqrt3\ii)/\sqrt2$，主根 $\sqrt2$，正六边形顶点。
+\item $z_0=-4\sqrt2+4\sqrt2\ii=8e^{3\pi\ii/4}$，主根 $2e^{\pi\ii/4}=\sqrt2(1+\ii)$。乘 $\omega_3=(-1+\sqrt3\ii)/2$ 与 $\omega_3^2=(-1-\sqrt3\ii)/2$ 分别得
+\[
+ \frac{-(1+\sqrt3)+(\sqrt3-1)\ii}{\sqrt2},
+ \qquad
+ \frac{\sqrt3-1-(1+\sqrt3)\ii}{\sqrt2}.
+\]
+三根各自立方均为 $z_0$，角相差 $2\pi/3$。
+\item (a) $A=\sqrt{a^2+1}>0,\alpha=\operatorname{Arg}(a+\ii)\in(0,\pi)$，根式公式给 $\pm\sqrt A e^{\ii\alpha/2}$。(b) $\cos\alpha=a/A$，半角位于 $(0,\pi/2)$，余弦、正弦均正，由半角公式得 $\pm[\sqrt{A+a}+\ii\sqrt{A-a}]/\sqrt2$，代回平方实部为 $a$、虚部为 $\sqrt{A^2-a^2}=1$。
+\item $z^4=-4=4e^{\ii\pi}$，四根 $1+\ii,-1+\ii,-1-\ii,1-\ii$。将共轭根配对：$(z-(1+\ii))(z-(1-\ii))=z^2-2z+2$，另一对给 $z^2+2z+2$，相乘为 $z^4+4$。
+\item 若 $c^n=1,c\ne1$，则 $\sum_{k=0}^{n-1}c^k=(1-c^n)/(1-c)=0$。若 $c=1$，和为 $n$，不可纳入结论。
+\item (a) $a\ne0$，原式乘 $4a$ 并配方得 $(2az+b)^2=b^2-4ac$，故 $z=(-b+\xi)/(2a)$，其中 $\xi$ 遍历判别式的平方根集。判别式为0时只有一个二重根。(b) $(z+1)^2=\ii$，故 $z=-1\pm(1+\ii)/\sqrt2$。
+\item 若 $n=-m<0,z\ne0$，对任意 $u^m=z$ 有 $(1/u)^m=1/z$；反之 $v^m=1/z$ 给 $(1/v)^m=z$。倒数在两个根集之间双射，故 $z^{1/n}=(z^{-1})^{1/m}=(z^{1/m})^{-1}$（集合意义）。主值不一定保持该等式，例如 $z=-1,m=2$，主根 $\ii$ 的倒数为 $-\ii$，而 $z^{-1}$ 的主根为 $\ii$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+\foreach \n/\ang/\xx in {4/45/0,4/-30/4,3/60/8,6/0/12}{
+ \begin{scope}[xshift=\xx cm]
+ \draw[gray,->] (-1.45,0)--(1.45,0);\draw[gray,->] (0,-1.45)--(0,1.45);
+ \draw[gray!65] (0,0) circle(1);
+ \pgfmathtruncatemacro{\last}{\n-1}
+ \foreach \k in {0,...,\last}{
+  \pgfmathsetmacro{\tang}{\ang+360*\k/\n}
+  \pgfmathsetmacro{\nextang}{\ang+360*(\k+1)/\n}
+  \draw[blue!65!black,thick] (\tang:1)--(\nextang:1);
+  \fill[blue!70!black] (\tang:1) circle(1.5pt);
+ }
+ \fill[red!70!black] (\ang:1) circle(2.5pt);
+ \node[below] at (0,-1.5) {$n=\n$};
+ \end{scope}
+}
+\end{tikzpicture}
+\par\small 第8--9节练习2、3的根分布（各图半径归一化，红点为主根）
+\end{center}
+
+\section{复平面中的区域}
+开邻域 $B(a,r)=\{z:|z-a|<r\}$（$r>0$），去心邻域为 $B(a,r)\setminus\{a\}$。集合 $S$ 的内点有邻域包含于 $S$，外点有邻域不交 $S$，其余点为边界点，即每个邻域既交 $S$ 又交补集。开集等价于全部点是内点，闭集等价于包含全部边界点。闭包 $\overline S=S\cup\partial S$，也是包含 $S$ 的最小闭集；其补为 $S$ 的外点集（开集）。
+聚点 $a$ 的每个去心邻域均与 $S$ 相交。闭集包含全部聚点，反之若包含全部聚点，任一 $a\notin S$ 不是聚点，故有去心邻域不交 $S$，加上中心也不交，补集开。孤立点可属于闭集而不是聚点。
+非空连通开集称为域（区域）。对平面开集，连通等价于任意两点可用域内有限折线连接：固定 $a$，可折线到达 $a$ 的点集在开集内既开又闭（内含小盘允许线段延长），故连通时全可达；反之折线连通推出连通。带边区域可含某些或全部边界，但通常不是开域。有界指存在统一 $R<\infty$ 使 $|z|<R$；在复平面闭有界等价于紧（Heine--Borel 定理），不是仅有界就紧。
+\subsection*{第10节练习（10题）}
+\begin{enumerate}
+\item (a) $|z-(2-\ii)|\le1$ 为闭盘，不开；(b) $|z+3/2|>2$ 为开圆外域，可由径向线段与圆弧（在开域内可细分为折线）连接，故为域；(c) $y>1$ 为开半平面，凸且连通，是域；(d) $y=1$ 为直线，不开；(e) 指定辐角 $0\le\theta\le\pi/4$ 且排除原点，为闭边角域去顶点，不开；(f) $|z-4|^2\ge|z|^2$ 等价于 $x\le2$，闭半平面，不开。只有 (b),(c) 是域。
+\item (a),(d),(f) 为闭集；(b),(c) 为开集；(e) 包含两边射线但不含原点，故既不开放也不封闭。两射线上点为非内点，原点为不属于集合的聚点。
+\item (a) 中 $|z|\le|2-\ii|+1=\sqrt5+1$，有界；其他五个集合各含至少一条无界射线，故仅 (a) 有界。
+\item (a) 负实半轴及原点被排除，其余点属于集合，故闭包为 $\C$；(b) $|x|<\sqrt{x^2+y^2}$ 等价于 $y\ne0$，闭包为 $\C$；(c) $z\ne0$ 时 $\operatorname{Re}(1/z)=x/(x^2+y^2)\le1/2$ 等价于 $(x-1)^2+y^2\ge1$，原点是边界极限，闭包为 $|z-1|\ge1$；(d) $\operatorname{Re}z^2=x^2-y^2>0$，闭包为 $|x|\ge|y|$，包括两条边界直线及原点。每个等号点都可由严格不等式的点逼近。
+\item $S=B(0,1)\cup B(2,1)$，两开盘不交，因为若同时属于则 $2\le|z|+|z-2|<2$ 矛盾。二者均非空、在 $S$ 中相对开，构成分离；等价地，从左盘到右盘的连续路径必经过 $x=1$，该直线与 $S$ 不交。因此不连通。
+\item 若 $S$ 开，其任一点依定义为内点；若每一点内点，$S$ 是这些内含开盘的并，因此开。亦可用边界定义：集合中无边界点当且仅当每个所属点是内点。
+\item (a) 点集 $\{1,\ii,-1,-\ii\}$ 有限，无聚点；重复出现的数列项不构成点集聚点。(b) $|\ii^n/n|=1/n\to0$，点互异，故0为聚点；任意非零点有邻域仅可能含有限多个序列点，再缩小排除其他点即非聚点。(c) 半开第一象限角域去0，所有第一象限闭包 $x\ge0,y\ge0$ 的点均可由域内互异点逼近，外部点有不交邻域，故聚点集是闭第一象限。(d) 奇偶子列分别趋 $-(1+\ii)$、$1+\ii$，且各含无穷互异点；远离两极限的小邻域仅可能含有限项，所以只有这两聚点。
+\item 若包含全部聚点，任取 $a\notin S$，因不是聚点存在去心邻域不交 $S$，中心也不属于 $S$，故有完整邻域不交 $S$，补集开，$S$ 闭。
+\item 若 $a\in D$，开性给 $B(a,r)\subset D$。任意 $\epsilon>0$ 取 $a+\frac12\min(r,\epsilon)$，它在 $D$ 且与 $a$ 不同、距离小于 $\epsilon$，故 $a$ 为聚点。
+\item 设 $S$ 有限。对任意 $a$，若 $S\setminus\{a\}$ 非空，令 $r$ 为其各点到 $a$ 的正距离最小值的一半，则去心邻域不交 $S$；若为空，任意正半径均可。故无聚点。
+\end{enumerate}
+
 \chapter*{第85节：映射 $1/z$（勘误）}
 设 $w=1/z=u+\ii v$，其中 $z=x+\ii y\ne0$。由逆映射 $z=1/w$ 得
 \[
