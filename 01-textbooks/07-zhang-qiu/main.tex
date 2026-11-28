@@ -873,7 +873,7 @@ $r>0$、$k\in\mathbb Z$，绕数就是 $k$。
 但其每个邻域均与被删除线段相交，故集合不开，不是区域。
 \item 单位圆盘删去闭线段 $[0,1/2]$ 后为开集。
 任一点 $z\ne0$ 可沿射线径向移至 $|z|=3/4$；
-若射线恰为正实轴，则原点 $z$ 的模已大于 $1/2$，
+若射线恰为正实轴，则该点 $z$ 的模已大于 $1/2$，
 因此径向路段也不触及割线。再沿该圆周连接，故道路连通，是区域。
 \item 平面删去两条闭射线 $(-\infty,-1]$ 与 $[1,\infty)$ 后为开集。
 对非实点，先在其所在半平面水平移动至虚轴，再沿虚轴到原点；
@@ -2030,6 +2030,310 @@ $|I|=\int_a^b\operatorname{Re}(e^{-\ii\theta}f(t))\,dt
 末式即 ML 估计，其中 $\ell(\gamma)=\int_a^b|z'(t)|\,dt$。
 路径的正向重参数化不改变积分，反向则改变符号，
 证明均来自实参数积分的换元公式。
+
+
+% source.md 2281--2690：复积分、Green 公式、习题及绕数。
+\subsection{复微分形式与路径积分}
+对连续复值系数 $\phi,\psi$，令 $\omega=\phi\,dz+\psi\,d\bar z$。
+在逐段光滑路径 $\gamma:[a,b]\to G$ 上定义
+\[
+ \int_\gamma\omega
+ =\int_a^b\{\phi(\gamma(t))\gamma'(t)
+       +\psi(\gamma(t))\overline{\gamma'(t)}\}\,dt.
+\]
+它对被积形式及路径拼接均可加，对反向路径改变符号。
+若 $h\in C^1(G)$ 且 $\omega=dh$，
+由实参数链式法则，被积函数即 $(h\circ\gamma)'(t)$，
+故 $\int_\gamma\omega=h(\gamma(b))-h(\gamma(a))$。
+特别地全微分沿任意闭路径的积分为零。
+这里连续可微条件保证分段使用微积分基本定理是合法的。
+反向若连续一形式在区域内任意逐段光滑闭路径积分为零，
+则固定基点 $a$，定义 $h(z)=\int_a^z\omega$，
+积分与路径无关。沿坐标方向取短线段差商，
+得到 $h_x=\phi+\psi$、$h_y=\ii(\phi-\psi)$。
+二者连续，故 $h\in C^1$ 且 $dh=\omega$。
+
+\paragraph{积分与极限、级数及重复积分。}
+若 $f_n$ 在固定逐段光滑路径 $\gamma$ 上一致收敛到 $f$，
+且各项连续，则由 ML 估计
+\[
+ \left|\int_\gamma f_n\,dz-\int_\gamma f\,dz\right|
+ \le\ell(\gamma)\sup_\gamma|f_n-f|\longrightarrow0 .
+\]
+参数趋近的极限同理；对级数使用部分和即得逐项积分公式。
+若 $F(w,z)$ 在两条逐段光滑曲线像的乘积上连续，
+把曲线参数分别记为 $s,t$，则重复积分的被积函数为
+$F(w(s),z(t))w'(s)z'(t)$。
+在有限个分段矩形上由实二重积分的 Fubini 定理，
+两次积分次序可交换。仅有逐点收敛时不能直接应用前一结论。
+
+\paragraph{例3.1.5：折线路径上的非全纯被积函数。}
+$f(z)=|z|^2-1$，路径先沿实轴由零到一，
+再沿竖直线段由一到 $1+\ii$。
+第一段 $z=t$，$0\le t\le1$；
+第二段 $z=1+\ii s$，$0\le s\le1$。
+因此
+\[
+ \int_\gamma (|z|^2-1)\,dz
+ =\int_0^1(t^2-1)\,dt+\ii\int_0^1s^2\,ds
+ =-\frac23+\frac{\ii}3 .
+\]
+该计算不使用全纯原函数；一般而言此积分依赖路径。
+
+\paragraph{例3.1.6：圆周上的整数幂积分。}
+对避开 $c$ 的路径，可沿参数选取连续辐角 $\theta(t)$，
+写成 $z=c+r(t)e^{\ii\theta(t)}$，$r(t)>0$。
+在光滑分段上
+$dz=e^{\ii\theta}(r'+\ii r\theta')\,dt$，
+$d\bar z=e^{-\ii\theta}(r'-\ii r\theta')\,dt$。
+注意沿参数的辐角未必是曲线像集上单值的函数。
+在正向圆周 $|z-c|=r$，$r>0$，对任意整数 $n$，
+\[
+ \oint_{|z-c|=r}(z-c)^n\,dz
+ =\ii r^{n+1}\int_0^{2\pi}e^{\ii(n+1)t}\,dt
+ =\begin{cases}2\pi\ii,&n=-1,\\0,&n\ne-1.\end{cases}
+\]
+顺时针方向时结果反号，半径并不要求为一。
+
+\subsection{面积分与外积}
+对可积的复值函数 $f=u+\ii v$，定义
+$\int_G f\,dA=\int_Gu\,dA+\ii\int_Gv\,dA$，
+其中 $dA=dx\,dy$。复线性与
+$|\int_G f\,dA|\le\int_G|f|\,dA$ 由实积分性质得到。
+使用 Riemann 积分时，可先假设 $G$ 为有界 Jordan 可测集
+且被积函数在闭包连续；一般开域上的积分还须检查可积性。
+
+\paragraph{例3.1.7：单位圆盘上的混合幂。}
+对非负整数 $m,n$，极坐标给出
+\[
+ \int_{|z|\le1}z^m\bar z^n\,dA
+ =\int_0^1r^{m+n+1}\,dr\int_0^{2\pi}
+             e^{\ii(m-n)\theta}\,d\theta
+ =\begin{cases}0,&m\ne n,\\
+ \pi/(m+1),&m=n.\end{cases}
+\]
+原识别稿的对角项写为 $2\pi/(2m+1)$，
+遗漏了极坐标面积 Jacobian 中的因子 $r$。
+取 $m=n=0$ 时正确答案为单位圆盘面积 $\pi$，
+也是直接的量纲核对。
+
+外积满足 $dx\wedge dx=dy\wedge dy=0$，
+$dy\wedge dx=-dx\wedge dy$。故对
+$\omega_1=A\,dx+B\,dy$、$\omega_2=C\,dx+D\,dy$，
+有 $\omega_1\wedge\omega_2=(AD-BC)\,dx\wedge dy$。
+尤其
+\[
+ dz\wedge d\bar z=-2\ii\,dx\wedge dy,\qquad
+ d\bar z\wedge dz=2\ii\,dx\wedge dy .
+\]
+在标准正向坐标下 $\int_G h\,dz\wedge d\bar z=-2\ii\int_Gh\,dA$。
+外积不是普通乘积，不能交换两个微分而不改变符号。
+
+\subsection{Green 公式及 Cauchy--Pompeiu 公式}
+\begin{theorem}[Green 公式的复形式]
+设 $G$ 为有界区域，边界由有限条互不相交的逐段光滑
+简单闭曲线构成，取区域在左侧的正向。
+若 $f,g$ 在 $\overline G$ 的开邻域上为 $C^1$ 函数，则
+\[
+ \int_{\partial G}(f\,dz+g\,d\bar z)
+ =\int_G(g_z-f_{\bar z})\,dz\wedge d\bar z
+ =2\ii\int_G(f_{\bar z}-g_z)\,dA .
+\]
+\end{theorem}
+\begin{proof}
+将 $\omega=f\,dz+g\,d\bar z$ 写为
+$(f+g)\,dx+\ii(f-g)\,dy$。
+实 Green 公式分别作用于实部与虚部，
+得到积分密度 $\ii(f_x-g_x)-(f_y+g_y)$。
+利用 Wirtinger 导数定义，这正是 $2\ii(f_{\bar z}-g_z)$。
+另一方面 $d\omega=df\wedge dz+dg\wedge d\bar z
+=(g_z-f_{\bar z})\,dz\wedge d\bar z$，
+由面积元关系得到同一公式。
+原识别稿中末行误写了 $f_z$ 及 $dz\wedge dz$，
+后者恒为零，不能与 Green 公式相容。
+\end{proof}
+特别地若 $f$ 为 $C^1$ 全纯函数，则 $f_{\bar z}=0$，
+故 $\int_{\partial G}f\,dz=0$。
+对于有内孔的区域，外边界逆时针、内边界顺时针，
+不可把每条边界都取逆时针后仍使用上述公式。
+
+\begin{theorem}[Cauchy--Pompeiu 积分公式]
+在上述区域条件下，若 $f\in C^1$ 于 $\overline G$ 的邻域，
+则每个 $a\in G$ 满足
+\[
+ f(a)=\frac1{2\pi\ii}\int_{\partial G}
+              \frac{f(\zeta)}{\zeta-a}\,d\zeta
+       -\frac1\pi\int_G\frac{f_{\bar\zeta}(\zeta)}{\zeta-a}\,dA(\zeta).
+\]
+\end{theorem}
+\begin{proof}
+取 $\varepsilon>0$ 使闭圆盘 $\overline B(a,\varepsilon)\subset G$，
+在挖去圆盘的区域上应用 Green 公式于
+$f(\zeta)/(\zeta-a)\,d\zeta$。由于 $\zeta\ne a$ 时
+$\partial_{\bar\zeta}(1/(\zeta-a))=0$，得到
+\[
+ \int_{\partial G}\frac{f(\zeta)}{\zeta-a}\,d\zeta
+ -\int_{|\zeta-a|=\varepsilon}\frac{f(\zeta)}{\zeta-a}\,d\zeta
+ =2\ii\int_{G\setminus\overline B(a,\varepsilon)}
+                  \frac{f_{\bar\zeta}(\zeta)}{\zeta-a}\,dA.
+\]
+小圆按逆时针写出，故前面是减号。
+小圆积分除以 $2\pi\ii$ 后与 $f(a)$ 的差的模
+至多为 $\sup_{|\zeta-a|=\varepsilon}|f(\zeta)-f(a)|$，趋零。
+又 $f_{\bar\zeta}$ 有界，核 $|\zeta-a|^{-1}$ 局部可积，
+因为 $\int_{B(a,\varepsilon)}|\zeta-a|^{-1}dA=2\pi\varepsilon$。
+所以挖孔的面积分确实趋于整个区域上的积分。
+整理得到公式。若 $f$ 全纯，则第二项为零，
+退化为相应的 Cauchy 积分公式。
+\end{proof}
+
+\section{复积分习题复审（第1--10题）}
+\paragraph{第1题：三条路径比较。}
+从 $-\ii$ 到 $\ii$ 的直线段写为 $z=\ii t$，$-1\le t\le1$，
+有 $\int |z|\,dz=\ii\int_{-1}^1|t|dt=\ii$。
+右半或左半单位圆周上 $|z|=1$，故积分均为
+$\int dz=\ii-(-\ii)=2\ii$。
+这表明非全纯被积函数的积分不能仅由端点决定。
+
+\paragraph{第2题：实部函数的积分。}
+正向单位圆上，$z=e^{\ii t}$，$\operatorname{Re}z=\cos t$，
+故 $\int\operatorname{Re}z\,dz
+=\ii\int_0^{2\pi}\cos t\,e^{\ii t}dt=\pi\ii$。
+线段 $z=z_1+t(z_2-z_1)$、$0\le t\le1$ 上，
+实部为 $\operatorname{Re}z_1+t\operatorname{Re}(z_2-z_1)$，
+所以积分为
+$(z_2-z_1)(\operatorname{Re}z_1+\operatorname{Re}z_2)/2$。
+
+\paragraph{第3题：半圆环边界。}
+原图3.1的具体内外半径及方向尚未核验，先给出通用解。
+设半圆环为 $r<|z|<R,\alpha<\arg z<\alpha+\pi$，
+$0<r<R$，取正向边界。
+圆弧上 $z/\bar z=e^{2\ii\theta}$，
+外弧与反向内弧积分之和为
+$(R-r)(e^{3\ii(\alpha+\pi)}-e^{3\ii\alpha})/3$。
+两条径向边分别为 $e^{3\ii\alpha}(R-r)$
+及 $e^{3\ii(\alpha+\pi)}(r-R)$。
+相加得
+\[
+ \int_{\partial G}\frac{z}{\bar z}\,dz
+ =\frac43(R-r)e^{3\ii\alpha}.
+\]
+上半圆环对应 $\alpha=0$，反向边界则结果取负。
+待原图确认后再代入其参数，不猜测具体数值。
+
+\paragraph{第4题：面积的边界积分表示。}
+设 $C$ 为正向逐段光滑简单闭曲线，内部面积 $S$。
+由 Green 公式 $\oint_Cx\,dy=S$、$\oint_C y\,dx=-S$；
+而 $\oint_Cx\,dx=\oint_Cy\,dy=0$，因为为全微分。
+因此
+\[
+ \oint_C x\,dz=\ii S,\quad
+ \oint_C y\,dz=-S,\quad
+ \oint_C\bar z\,dz=2\ii S.
+\]
+若取负向，则所有结果反号。题面若不说明方向必须补充。
+
+\paragraph{第5题：路径积分估计。}
+在 $|z|=1$ 上，
+$|\sin z|\le\sum_{n\ge0}1/(2n+1)!=\sinh1<e$，
+故 ML 估计给出 $|\oint\sin z\,dz/z^2|\le2\pi\sinh1<2\pi e$。
+半径二的第一象限圆弧长度为 $\pi$，
+且 $|1+z^2|\ge |z|^2-1=3$，所以
+$|\int_\gamma dz/(1+z^2)|\le\pi/3$。
+两估计均不依赖积分方向。
+
+\paragraph{第6题：复积分分部积分。}
+若 $F'=f,G'=g$，则 $(FG)'=fG+Fg$。
+沿路径使用原函数积分公式，
+$\int_\gamma fG\,dz=F(\gamma(b))G(\gamma(b))
+-F(\gamma(a))G(\gamma(a))-\int_\gamma Fg\,dz$。
+路径可以分段光滑，无需整体光滑或单射。
+
+\paragraph{第7题：螺线上的全微分。}
+$\omega=\bar z\,dz+z\,d\bar z=d|z|^2$。
+路径 $z(t)=te^{\ii t}$，$0\le t\le4\pi$，
+故积分为 $|z(4\pi)|^2-|z(0)|^2=16\pi^2$。
+不需要直接展开螺线的复微分。
+
+\paragraph{第8题：全纯映射的重数面积公式。}
+设 $f(z)=\sum_{n\ge1}a_nz^n$ 在闭圆盘邻域全纯，
+且 $f$ 非恒定。其实 Jacobian 为 $|f'|^2$；
+由带重数的面积换元公式，像面积（按原像个数计重）为
+$\int_{|z|<r}|f'(z)|^2\,dA$。
+导数幂级数在闭圆盘一致绝对收敛，故可逐项积分乘积。
+由圆盘混合幂的正交性，
+\[
+ \int_{|z|<r}|f'(z)|^2\,dA
+ =\sum_{n\ge1}n^2|a_n|^2\frac{\pi r^{2n}}n
+ =\pi\sum_{n\ge1}n|a_n|^2r^{2n}.
+\]
+临界点及边界的像为零面积集，不影响积分。
+若 $f$ 恒定，像面积与右端均为零，单独处理即可。
+重数面积不能无条件等同于像集合的普通面积。
+
+\paragraph{第9题：单位圆盘上的二形式积分。}
+令 $z=\rho e^{\ii\theta}$，$dz\wedge d\bar z=-2\ii\rho\,d\rho\,d\theta$。
+于是
+\[
+ \int_D\frac{1+z}{1+|z|^2}\,dz\wedge d\bar z
+ =-2\ii\int_0^1\frac{\rho}{1+\rho^2}\,d\rho
+               \int_0^{2\pi}(1+\rho e^{\ii\theta})\,d\theta
+ =-2\pi\ii\ln2.
+\]
+这里按二维单位圆盘理解题中的 $D$，不是圆周。
+
+\paragraph{第10题：椭圆区域的一阶矩。}
+若椭圆以原点为中心，则由中心对称性，
+$\int_E\bar z\,dA=0$。
+更一般若中心为 $c$、长短全轴长为 $a,b$，
+令 $z=c+\zeta$，对称性使 $\int_{E-c}\bar\zeta\,dA=0$，
+故 $\int_E\bar z\,dA=\bar c\,\pi ab/4$。
+若 $a,b$ 指半轴长，则系数改为 $\pi ab$。
+原识别题面未说明中心，故仅给轴长不能唯一确定该积分。
+
+\section{绕数与同伦}
+对不经过 $c$ 的逐段光滑路径 $\gamma$，
+取连续极坐标 $\gamma(t)-c=\rho(t)e^{\ii\theta(t)}$。
+直接积分得到
+\[
+ \int_\gamma\frac{dz}{z-c}
+ =\ln\frac{\rho(b)}{\rho(a)}+\ii(\theta(b)-\theta(a)).
+\]
+若路径闭合，第一项为零，第二项为 $2\pi\ii$ 的整数倍，
+从而 $\operatorname{Ind}(\gamma,c)=(2\pi\ii)^{-1}\int_\gamma dz/(z-c)$。
+对于连续闭曲线可直接以辐角改变量定义绕数，
+无需假设其路径积分已存在。
+固定闭曲线时，绕数关于补集中的 $c$ 局部常值：
+逐段光滑时可由积分核的局部一致连续性与整数性得出。
+在无界分支绕数为零，因为 $c$ 充分远时积分模趋零。
+逆向闭曲线绕数取负，拼接绕数相加。
+
+平面区域若对任意内部闭曲线及外部有限点的绕数均为零，
+称满足绕数形式的单连通条件。
+若球面补集连通，则补集包含无穷远点且位于每条内部闭曲线
+补集的同一个连通分支中，故绕数为零。
+这一条件与通常的闭曲线可缩定义的等价性需要相应平面拓扑结论，
+不能直接把两个定义的等价作为已证明事实。
+
+\begin{theorem}[绕数的同伦不变性]
+若连续闭曲线 $\gamma_0,\gamma_1$ 在避开 $c$ 的区域中同伦，
+则关于 $c$ 的绕数相等。
+\end{theorem}
+\begin{proof}
+同伦是连续映射 $H:[0,1]^2\to G$，
+满足 $H(t,0)=\gamma_0(t)$、$H(t,1)=\gamma_1(t)$，
+并且对所有 $s$ 有 $H(0,s)=H(1,s)$。
+最后一个条件不可遗漏，否则中间路径未必闭合。
+若两闭曲线 $\gamma,\lambda$ 满足
+$\sup_t|\gamma(t)-\lambda(t)|<\min_t|\gamma(t)-c|$，
+则 $(\lambda-c)/(\gamma-c)$ 位于右半平面，
+故绕零数为零。由乘积辐角改变量相加，
+$\operatorname{Ind}(\lambda,c)=\operatorname{Ind}(\gamma,c)$。
+现在同伦像是避开 $c$ 的紧集，与 $c$ 的距离 $\delta>0$。
+由一致连续性，将 $s$ 区间充分细分，
+使相邻两条闭曲线的逐点距离统一小于 $\delta$。
+反复应用上述近邻引理，得到首尾两曲线绕数相同。
+\end{proof}
 
 \chapter*{已定位的后续勘误}
 % source.md 2078
