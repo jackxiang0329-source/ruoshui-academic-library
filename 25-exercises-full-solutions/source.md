@@ -278,7 +278,7 @@ $$
 
 13. 如果 $z = \mathrm{e}^{\mathrm{i}t}$ , 证明:
 
-(1) $z^{2}+\frac{1}{z^{2}}=2\cos nt;$ 
+(1) $z^n+z^{-n}=2\cos nt$（原指数2与右端不一致，按一般恒等式修正）。
 
 (2) $z^n - \frac{1}{z^n} = 2\mathrm{i}\sin nt$ 
 
@@ -317,7 +317,7 @@ w _ {k} = \cos \frac {\pi + 2 k \pi}{6} + \mathrm{isin} \frac {\pi + 2 k \pi}{6}
 $$
 
 $$
-w _ {0} = \frac {\sqrt {3}}{2} + \frac {\mathrm{i}}{1} w _ {1} = \mathrm{i} w _ {2} = - \frac {\sqrt {3}}{2} + \frac {\mathrm{i}}{2} w _ {3} = - \frac {\sqrt {3}}{2} - \frac {\mathrm{i}}{2}
+w_0=\frac{\sqrt3}{2}+\frac{\mathrm i}{2},\quad w_1=\mathrm i,\quad w_2=-\frac{\sqrt3}{2}+\frac{\mathrm i}{2},\quad w_3=-\frac{\sqrt3}{2}-\frac{\mathrm i}{2}
 $$
 
 $$
@@ -325,7 +325,7 @@ w _ {4} = - \mathrm{i} w _ {5} = \frac {\sqrt {3}}{2} - \frac {1}{2} \mathrm{i}
 $$
 
 $$
-(4) (1 - \mathrm{i}) ^ {\frac {1}{3}} = \sqrt [ 6 ]{2} (\cos (- \frac {\pi}{4}) + \mathrm{i} \sin (- \frac {\pi}{4})) ^ {\frac {1}{3}}
+(1-\mathrm i)^{1/3}=2^{1/6}\mathrm e^{\mathrm i(-\pi/12+2k\pi/3)},\quad k=0,1,2
 $$
 
 $$
@@ -337,7 +337,7 @@ w _ {0} = \sqrt [ 6 ]{2} (\cos - \frac {\pi}{1 2} + \mathrm{i} \sin - \frac {\pi
 $$
 
 $$
-\begin{array}{r l} w _ {1} & = \sqrt [ 4 ]{2} (\cos \frac {7}{1 2} \pi + \mathrm{i} \sin \frac {7}{1 2} \pi) \\ w _ {2} & = \sqrt [ 6 ]{2} (\cos \frac {1 5}{1 2} \pi + \mathrm{i} \sin \frac {1 5}{1 2} \pi) \\ & = \sqrt [ 6 ]{2} (\cos \frac {5}{4} \pi + \mathrm{i} \sin \frac {5}{4} \pi) \end{array}
+w_1=2^{1/6}\mathrm e^{7\pi\mathrm i/12},\qquad w_2=2^{1/6}\mathrm e^{5\pi\mathrm i/4}
 $$
 
 15. 若 $(1 + \mathrm{i})^n = (1 - \mathrm{i})^n$ ，试求 $n$ 的值。
@@ -366,9 +366,9 @@ $$
 
 (2) 求微分方程 $y'' + 8y = 0$ 的一般解。
 
-特征方程为 $\lambda^3 + 8 = 0$ 由上式可知特征根为 $\lambda_1 = -2$ ， $\lambda_{2,3} = 1 \pm \sqrt{3}$ 。因此一般解为 $y = c_1 e^{-2t} + e^t (c_2 \cos \sqrt{3} t + c_3 \sin \sqrt{3} t)$ ，其中 $c_1, c_2, c_3$ 为任意常数。
+按现有二阶题面，特征方程为 $\lambda^2+8=0$，通解 $y=C_1\cos(2\sqrt2t)+C_2\sin(2\sqrt2t)$。若原页实为三阶 $y'''+8y=0$，才有特征根 $-2,1\pm\sqrt3\mathrm i$，通解 $C_1e^{-2t}+e^t(C_2\cos\sqrt3t+C_3\sin\sqrt3t)$；待核原页。
 
-17. 在平面上任意选一点 $z$ ，然后在复平面上画出下列各点的位置： $-z, \overline{z}, -\overline{z}, \frac{1}{\overline{z}}, -\frac{1}{\overline{z}}$ 解设 $z = 1 + i$ 则 $-z = -1 - i$ ， $\overline{z} = 1 - i, -\overline{z} = -1 + i$ $\frac{1}{\overline{z}} = \frac{1}{1 - i} = \frac{1}{2} + \frac{1}{2}i$ ， $-\frac{1}{\overline{z}} = -\frac{1}{2} - \frac{1}{2}i$ 
+17. 在平面上任意选非零点 $z$ ，然后在复平面上画出下列各点的位置： $-z, \overline{z}, -\overline{z}, \frac{1}{\overline{z}}, -\frac{1}{\overline{z}}$ 解设 $z = 1 + i$ 则 $-z = -1 - i$ ， $\overline{z} = 1 - i, -\overline{z} = -1 + i$ $\frac{1}{\overline{z}} = \frac{1}{1 - i} = \frac{1}{2} + \frac{1}{2}i$ ， $-\frac{1}{\overline{z}} = -\frac{1}{2} - \frac{1}{2}i$ 
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/6478e212-f2ae-41e7-95ed-d155528d0032/a46167d176bd7d84ffb16ca1b3020f653dcc2fe1424109476a69656ec7820207.jpg)
 
@@ -404,7 +404,7 @@ $$
 $$
 
 $$
-\begin{array}{r l} | z _ {1} - z _ {2} | ^ {2} & = (z _ {1} - z _ {2}) (\overline {{z _ {1} - z _ {2}}}) \\ & = | z _ {1} | ^ {2} + | z _ {2} | ^ {2} - (z _ {2} \overline {{z _ {2}}} + \overline {{z _ {1}}} z _ {2}) \\ & = 1 + 1 - (- 1) = 3 \end{array}
+|z_1-z_2|^2=|z_1|^2+|z_2|^2-(z_1\overline{z_2}+\overline{z_1}z_2)=3
 $$
 
 $|z_{1}-z_{3}|=\sqrt{3}$ 同理 $|z_{1}-z_{2}|=|z_{2}-z_{3}|=\sqrt{3}$ 
@@ -444,7 +444,7 @@ $$
 
 (3) $\operatorname{Re}(z + 2) = -1$ 直线 $x = -3$ 
 
-(4) $\operatorname{Re}(\overline{\mathrm{i}z}) = 3$ 直线 $y = 3$ 
+(4) $\operatorname{Re}(\overline{\mathrm iz})=3$，即 $-y=3$，直线 $y=-3$。
 
 (5) $|z + \mathrm{i}| = |z - \mathrm{i}|$ 实轴
 
@@ -452,7 +452,7 @@ $$
 
 (7) $\operatorname{Im}(z) \leqslant 2$ $y = 2$ 直线及其下方区域
 
-(8) $\left|\frac{z-3}{z-2}\right|\geqslant1$ 直线 $x=\frac{5}{2}$ 及其左方区域
+(8) $\left|\frac{z-3}{z-2}\right|\ge1$，即 $x\le5/2$ 且 $z\ne2$。
 
 (9) $0 < \arg z < \pi$ 不包括实轴的上半平面
 
@@ -473,13 +473,13 @@ $$
 
 (6) $-1 < \arg z < -1 + \pi$ 无界, 单连通。由射线 $\theta = -1$ 及 $\theta = -1 + \pi$ 构成的角形域, 不包括两射线在内。
 
-(7) $|z - 1| < 4|z + 1|$ 无界, 单连通。中心在 $z = -\frac{17}{15}$ , 半径为 $\frac{8}{15}$ 的圆周的外部区域 (不包括圆周)。
+(7) $|z-1|<4|z+1|$，无界多连通区域，为中心 $-17/15$、半径 $8/15$ 的圆的外部（有限复平面，不含圆周）。
 
 (8) $|z - 2| + |z + 2| \leqslant 6$ 有界, 单连通, 闭. $\frac{x^2}{9} + \frac{y^2}{5} = 1$ 及其围成区域。
 
 (9) $|z - 2| - |z + 2| > 1$ 无界，单连通。双曲线 $4x^{2} - \frac{4}{15} y^{2} = 1$ 的左边分支的内部(含焦点 z = -2 的那部分)区域。
 
-(10) $z\overline{z}-(2+i)z-(z-i)\overline{z}\leqslant4$ 有界,单连通,闭。 $(x-2)^{2}+(y+1)^{2}=9$ 及其内部区域。
+(10) $z\overline z-(2+i)z-(2-i)\overline z\le4$，即 $(x-2)^2+(y+1)^2\le9$，闭圆盘。
 
 23. 证明复平面上的直线方程可写成：
 
@@ -487,7 +487,7 @@ $\alpha\overline{z}+\overline{\alpha}z=c,(a\neq0$ 为复常数，c为实常数�
 
 证明 设 $a = a + bi$ $z = x + yi$ $(a + bi)(x - yi) + (a - bi)(x + yi)$ $= ax - ayi + bxi + by + ax + ayi - bxi + by$ $= 2(ax + by) = c$ 以上每步均可倒推，得证。
 
-24. 证明复平面上的圆的方程可写成： $z\overline{z} + a\overline{z} + \overline{a}x + c = 0$ ，(其中 $\alpha$ 为复常数，c 为实常数)。
+24. 证明圆的方程可写为 $z\overline z+\alpha\overline z+\overline\alpha z+c=0$，其中 $\alpha\in\mathbb C$、$c\in\mathbb R$ 且 $|\alpha|^2>c$。
 证明 设 $z = x + yi \quad \alpha = a + bi$ $\overline{zz} + a\overline{z} + \overline{az} + c = 0$ $x^{2} + y^{2} + (a + bi)(x - yi) + (a - bi)(x + yi) + c = 0$ $x^{2} + y^{2} + ax - ayi + bx_i + by + ax + ayi - bx_i + by + c = 0$ $x^{2} + y^{2} + 2(ax + by) + c = 0$ $(x + a)^{2} + (y + b)^{2} = a^{2} + b^{2} - c$ 以上每步均可倒推，得证。
 
 25. 将下列方程 (t 为实参数) 给出的曲线用一个实直角坐标方程表出:
@@ -511,7 +511,7 @@ x y = 1 \quad (x > 0, y > 0)
 $$
 
 $$
-z = a \mathrm{ch} t + \mathrm{i} b \mathrm{ch} t \tag {5}
+z=a\cosh t+\mathrm i b\sinh t\tag{5}
 $$
 
 $$
@@ -519,19 +519,19 @@ x = a c h t = \frac {a \left(\mathrm{e} ^ {t} + \mathrm{e} ^ {- t}\right)}{2}
 $$
 
 $$
-y = b c h t = \frac {b (\mathrm{e} ^ {t} - \mathrm{e} ^ {- t})}{2}
+y=b\sinh t=\frac{b(e^t-e^{-t})}{2}
 $$
 
 $$
-\frac {x ^ {2}}{a ^ {2}} - \frac {y ^ {2}}{b ^ {2}} = 1
+\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\quad x/a\ge1\quad(ab\ne0)
 $$
 
 $$
-\begin{array}{r l} z & = a \mathrm{e} ^ {i t} + b \mathrm{e} ^ {- i t} \\ & = a \cos t + \mathrm{i} a \sin t + b \cos t - b \mathrm{i} \sin t \\ & = (a + b) \cos t + (a - b) \sin t \\ & \left\{ \begin{array}{l l} x = (a + b) \cos t & x ^ {2} \\ y = (a - b) \sin t & \frac {(a + b) ^ {2}}{(a + b) ^ {2}} + \frac {y ^ {2}}{(a - b) ^ {2}} = 1 \end{array} \right. \end{array} \tag {6}
+z=(a+b)\cos t+\mathrm i(a-b)\sin t,\quad \frac{x^2}{(a+b)^2}+\frac{y^2}{(a-b)^2}=1\quad(a,b\in\mathbb R,\ a\ne\pm b)\tag{6}
 $$
 
 $$
-\begin{array}{r l} (7) z & = \mathrm{e} ^ {a t} (a = a + b \mathrm{i} \text {为复数}) \\ & = \mathrm{e} ^ {(a + b \mathrm{i}) t} = \mathrm{e} ^ {a t} \cdot \mathrm{e} ^ {b \mathrm{i}} \\ & = \mathrm{e} ^ {a t} \cdot (\cos b t + \mathrm{i} \sin b t) \\ & \left\{ \begin{array}{l l} x = \cos b t \mathrm{e} ^ {a t} & \frac {y}{x} = \mathrm{tg} b t \quad t = (\arctan \frac {y}{x}) / b \\ y = \sin b t \mathrm{e} ^ {a t} & x ^ {2} + y ^ {2} = \mathrm{e} ^ {a t} = \mathrm{e} ^ {\frac {2 x}{b} \cdot \arctan \frac {y}{x}} \end{array} \right. \end{array}
+\begin{gathered}z=e^{(a+\mathrm ib)t}=e^{at}(\cos bt+\mathrm i\sin bt),\\ \log|z|=(a/b)(\arg z+2k\pi)\quad(b\ne0,\ k\in\mathbb Z).\end{gathered}
 $$
 
 26. 函数 $w = \frac{1}{z}$ 把下列 $z$ 平面上的曲线映射成 $w$ 平面上怎样的曲线？(1) $x^2 + y^2 = 4$ ; (2) $y = x$ (3) $x = 1$ ; (4) $(x - 1)^2 + y^2 = 1$ 
@@ -554,7 +554,7 @@ $$
 a + b \mathrm{i} = \frac {x}{x ^ {2} + y ^ {2}} - \frac {y \mathrm{i}}{x ^ {2} + y ^ {2}} = \frac {1}{2 x} - \frac {1}{2 y} \mathrm{i}
 $$
 
-$\left\{ \begin{array}{l} a = \frac{1}{2x} \\ b = -\frac{1}{2y} \end{array} \right.$ $\left\{ \begin{array}{l} x = \frac{1}{2a} \\ y = -\frac{1}{2b} \end{array} \right.$ $x = y \Rightarrow \frac{1}{2a} = -\frac{1}{2b}$ $a = -b$ 为直线
+$x=y\ne0$ 时，$a=1/(2x),b=-1/(2x)$，故像为直线 $a=-b$ 去掉原点。
 
 (3) $x = 1$ 设 $z = x + yi$ 
 
@@ -562,7 +562,7 @@ $$
 \left\{ \begin{array}{l l} a = \frac {x}{x ^ {2} + y ^ {2}} & \left\{ \begin{array}{l l} a = \frac {1}{1 + y ^ {2}} \\ b = \frac {- y}{x ^ {2} + y ^ {2}} \end{array} \right. \\ b = \frac {- y}{1 + y ^ {2}} & a ^ {2} + b ^ {2} = \frac {1}{1 + y ^ {2}} = a \end{array} \right.
 $$
 
-$(a - \frac{1}{2})^2 + b^2 = \frac{1}{4}$ 以 $(\frac{1}{2}, 0)$ 为圆心，以 $\frac{1}{2}$ 为半径的圆
+$(a-1/2)^2+b^2=1/4$，圆心 $(1/2,0)$、半径 $1/2$，有限平面像不含原点。
 
 (4) $(x - 1)^2 + y^2 = 1$ 设 $z = x + yi$ 
 
