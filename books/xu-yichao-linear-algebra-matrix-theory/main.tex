@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--7125行；累计18689源行，本轮新增489源行（§11.4--11.5，22题）。下一断点801--1000第7126行（§11.6）。校正半正定平方根唯一性、行列式等号、辛基排列、矩阵组分类及酉相合证明；历史待核项目及实际编译验收仍保留。
+源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--7535行；累计19099源行，本轮新增410源行（§11.6、§12.1及3题）。下一断点801--1000第7536行（§12.2）。校正复正交极分解的奇异反例、正定 Hermite 标准形和最小二乘投影条件；历史待核及实际编译验收保留。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -5194,5 +5194,75 @@ $\|K\bar z\|^2=z^{\mathrm T}K^*K\bar z=\overline{z^*KK^*z}=0$。合并各特征�
 \]
 其中非零参数均正且按降序排列。证明：对其矩阵应用定理11.5.4或11.5.6；标准正交基变换的矩阵为酉，且转置相合恰对应双线性函数的换基。这里不对坐标取共轭。
 
-% SOURCE_PROGRESS: 801-1000.md through line 7125; next source line 7126 (section 11.6).
+
+\section{复方阵在复正交相合下的标准形*}
+\entry{定义11.6.1、引理11.6.2} 若 $OO^{\mathrm T}=O^{\mathrm T}O=I$，称 $O$ 为复正交方阵。全体此类方阵构成群 $\mathrm O(n,\mathbb C)$，对乘积、逆、转置和逐项共轭封闭，且 $\det O=\pm1$。这些性质直接由定义式和行列式乘法得到；复正交不等于酉。
+\entry{定义11.6.3、引理11.6.4} 若 $B=O^{\mathrm T}AO$，其中 $O$ 复正交，则称二者复正交相似（或复正交相合）。因为 $O^{\mathrm T}=O^{-1}$，两种关系在此一致，且为等价关系。
+\entry{定理11.6.5} 两个复对称方阵、两个复反对称方阵或两个复正交方阵，若相似，则复正交相似。
+证明：设 $B=PAP^{-1}$。在对称及反对称情形，由 $A^{\mathrm T}=\varepsilon A$、$B^{\mathrm T}=\varepsilon B$（$\varepsilon=\pm1$）得 $P^{\mathrm T}PA=AP^{\mathrm T}P$。复正交情形由 $A^{\mathrm T}=A^{-1}$、$B^{\mathrm T}=B^{-1}$ 得同一交换式。非异矩阵 $M=P^{\mathrm T}P$ 存在多项式平方根 $S=g(M)$：对每个非零特征根选取局部平方根的截断 Taylor 多项式，截断阶数取相应最大 Jordan 块大小，由中国剩余定理合并，遂有 $S^2=M$。此时 $S$ 可逆、复对称并与 $A$ 交换。令 $O=PS^{-1}$，则 $O^{\mathrm T}O=I$ 且 $B=OAO^{\mathrm T}$，所求成立。
+\entry{定理11.6.6（修正后的复正交极分解）} 每个非异复方阵 $A$ 可分解为
+\[
+ A=OS=S_1O,\qquad O^{\mathrm T}O=I,\quad S^{\mathrm T}=S,\quad S_1^{\mathrm T}=S_1 .
+\tag{11.6.2}
+\]
+证明：取 $S=g(A^{\mathrm T}A)$ 为多项式平方根，令 $O=AS^{-1}$，则 $O^{\mathrm T}O=I$；取 $S_1=OSO^{\mathrm T}$ 即得另一式。两对称因子的秩均为 $n$。
+\par 原稿声称任意奇异矩阵也能如此分解，且引用实正交相抵的秩标准形。该推理错误：复双线性标准形式允许非零零长度向量，不存在一般的正交补直和。反例为
+\[
+ A=\begin{pmatrix}1&\mathrm i\\0&0\end{pmatrix},\quad
+ A^{\mathrm T}A=\begin{pmatrix}1&\mathrm i\\\mathrm i&-1\end{pmatrix}.
+\]
+若 $A=OS$，则 $S^2=A^{\mathrm T}A\ne0$，而 $(A^{\mathrm T}A)^2=0$。于是 $S$ 为二阶幂零矩阵，必有 $S^2=0$，矛盾。
+\par 若 $\ker A$ 与 $\operatorname{im}A$ 关于标准复双线性形式均非退化，则原稿的奇异情形构造仍成立：分别选取适应核与像的复正交基，得到 $A=O_1(A_0\oplus0)O_2$，其中 $A_0$ 非异，再在 $A_0$ 上应用上述分解，拼接正交因子及对称因子即可。这是充分条件，不断言它为必要条件。
+\entry{定理11.6.7} 若 Hermite 方阵 $H>0$，则存在复正交矩阵 $O$ 使
+\[
+ OHO^*=\operatorname{diag}(\lambda_1I_{m_1},\ldots,\lambda_t I_{m_t}),
+ \qquad\lambda_1>\cdots>\lambda_t>0.
+\]
+这里 $\lambda_j^2$ 按重数 $m_j$ 构成 $H\bar H$ 的全部特征根；其正平方根为复正交复相合下的全系不变量。
+\par 证明：$H\bar H$ 是复对称方阵，并相似于正定 Hermite 方阵 $H^{1/2}\bar H H^{1/2}$，故可对角化且谱全正。由定理11.6.5，存在复正交 $O_0$ 使
+$O_0H\bar H O_0^{\mathrm T}=\Lambda=\operatorname{diag}(\lambda_j^2I_{m_j})$。
+令 $H_0=O_0HO_0^*>0$，则 $H_0\bar H_0=\Lambda$。因为 $\bar H_0=H_0^{-1}\Lambda$ 亦为 Hermite 方阵，得 $H_0\Lambda=\Lambda H_0$。于是 $H_0=\bigoplus_jH_j$，$H_j\bar H_j=\lambda_j^2I$。令 $P_j=H_j/\lambda_j$，则 $P_j>0$ 且 $P_j^{\mathrm T}=P_j^{-1}$。其唯一正定平方根 $Q_j=P_j^{1/2}$ 满足 $Q_j^{\mathrm T}=Q_j^{-1}$：两边均为 $P_j^{-1}$ 的正定平方根。故 $Q_j^{-1}H_j(Q_j^{-1})^*=\lambda_jI$。取 $O=(\bigoplus_j Q_j^{-1})O_0$ 即得。
+\par 若 $G=OHO^*$，则 $G\bar G=OH\bar H O^{\mathrm T}$，故谱不变；相同的谱又给出相同标准形。原稿采用双曲函数块时遗漏一维单位块，本证明不需要维数为偶数。
+\par 半正定矩阵不一定具有这样的标准形。例如
+$H=\begin{psmallmatrix}1&-\mathrm i\\\mathrm i&1\end{psmallmatrix}\ge0$，秩为 $1$，但 $H\bar H=0$。若能复正交复相合为非负对角阵 $D$，则 $D^2=0$，于是 $D=0$，与秩不变矛盾。
+\subsection*{习题11.6}
+\entry{11.6.1} 证明 $A$ 反 Hermite 当且仅当 $e^{tA}$ 对所有实数 $t$ 都酉；$A$ 复反对称当且仅当 $e^{tA}$ 对所有实数 $t$ 都复正交。
+证明：若 $A^*=-A$，则 $(e^{tA})^*e^{tA}=e^{-tA}e^{tA}=I$；反向在 $t=0$ 对恒等式求导得 $A^*+A=0$。将伴随改为转置即得第二个结论。
+\entry{11.6.2} 若 $O$ 为正定 Hermite 复正交方阵，证明存在实反对称矩阵 $K$ 使 $O=e^{\mathrm iK}$。
+证明：令 $L=\log O$ 为按正谱定义的唯一 Hermite 对数。由 $O^{\mathrm T}=O^{-1}$ 知 $L^{\mathrm T}=-L$。又 $L^*=L$，故 $\bar L=-L$，可写 $L=\mathrm iK$，其中 $K$ 实且 $K^{\mathrm T}=-K$。
+\entry{11.6.3} 记 $N_n$ 为上超对角元均为 $1$ 的幂零 Jordan 块，$R_n=(\delta_{i,n+1-j})$ 为反序矩阵。原稿给出的 $S_n$ 为三对角邻接矩阵加上虚部反对角邻接项；其省略号在 OCR 中不完整，现给出等价的无歧义构造：
+\[
+ S_n=N_n+N_n^{\mathrm T}
+ +\mathrm i(R_nN_n-N_nR_n).
+\]
+证明其初等因式组为 $\{t^n\}$：$R_nN_nR_n=N_n^{\mathrm T}$，且 $R_n^2=I$。取 $P=(I+\mathrm iR_n)/\sqrt2$，则 $P$ 可逆、$P^{-1}=(I-\mathrm iR_n)/\sqrt2$，展开得 $S_n=2PN_nP^{-1}$。又 $(R_nN_n)^{\mathrm T}=R_nN_n$、$(N_nR_n)^{\mathrm T}=N_nR_n$，故 $S_n$ 复对称。于是 $\lambda_0 I+S_n$ 与 $\lambda_0 I+N_n$ 相似（非零倍数的幂零 Jordan 块仍相似）。原图中的反对角项符号按上述构造固定；若整体反号，只需以 $\bar P$ 替换 $P$，结论不变。
+\par 由此每个复方阵的 Jordan 块均可替换为复对称块，故每个复方阵相似于复对称方阵。再由定理11.6.5，任一复对称方阵复正交相似于 $\bigoplus_j(\lambda_jI_{e_j}+S_{e_j})$，其中各块尺寸及特征根由 Jordan 标准形决定。
+
+\chapter{广义逆矩阵}
+\section{线性方程组的最小二乘解*}
+\entry{定义12.1.1--12.1.3} 设 $\mathbb F=\mathbb R$ 或 $\mathbb C$。以列向量表示点，固定原点 $O$，构成点空间 $(\mathbb F^n,O)$；点 $P,Q$ 的有向线段 $\overrightarrow{PQ}$ 对应自由向量 $q-p$。标准基 $e_i=(\delta_{ji})_{j=1}^n$ 给出坐标轴及标准正交基。沿用第一变量线性的内积
+\[
+ (x,y)=\sum_{j=1}^n x_j\overline{y_j},\qquad
+ \|x\|=\sqrt{(x,x)}.
+\]
+实数情形共轭可省略。
+\entry{定义12.1.4--12.1.5、引理12.1.6} 点间距离 $d(P,Q)=\|q-p\|$，两线段正交指其对应自由向量正交。距离具有非负性、对称性、正定性及三角不等式
+$d(P,R)\le d(P,Q)+d(Q,R)$，由范数公理直接得到。
+\entry{定义12.1.7、引理12.1.8} 设点子空间为 $p+L$，其中 $L$ 为线性子空间。点 $q$ 到该子空间的距离定义为 $\min_{s\in p+L}\|q-s\|$。其唯一最近点为 $s_0=p+\Pi_L(q-p)$，其中 $\Pi_L$ 是正交投影。
+证明：将 $q-p=u+v$ 按 $L\oplus L^\perp$ 分解。对任意 $s=p+w$（$w\in L$），
+$\|q-s\|^2=\|u-w\|^2+\|v\|^2$，恰在 $w=u$ 时取最小值。连接 $q$ 与 $s_0$ 的线段正交于 $L$。原稿误写 $\overline{PS}$ 垂直，正确为 $\overline{QS}$。
+\entry{定义12.1.9} 对 $A\in\mathbb F^{n\times m}$、$q\in\mathbb F^n$，若 $x_0\in\mathbb F^m$ 满足
+\[
+ \|Ax_0-q\|=\min_{x\in\mathbb F^m}\|Ax-q\|,
+\tag{12.1.10}
+\]
+则称为方程组 $Ax=q$ 的最小二乘解。
+\entry{定理12.1.10} 最小二乘解的像 $Ax_0$ 恰为 $q$ 在 $\operatorname{im}A$ 上的正交投影；最小二乘解一定存在，其像唯一，解自身在 $\ker A=0$ 时唯一，否则相差任意核向量。证明：直接对点子空间 $\operatorname{im}A$ 应用引理12.1.8，且投影属于像空间必有原像。
+\entry{定理12.1.11} $x_0$ 为最小二乘解当且仅当它满足正规方程
+\[
+ A^*Ax_0=A^*q .
+\]
+证明：正交投影条件等价于 $Ax_0-q\perp\operatorname{im}A$，又等价于 $A^*(Ax_0-q)=0$。因此正规方程总相容。若 $A$ 满列秩，唯一解为 $(A^*A)^{-1}A^*q$；若原方程相容，则最小值为零，最小二乘解就是通常的解。
+
+% SOURCE_PROGRESS: 801-1000.md through line 7535; next source line 7536 (section 12.2).
 \end{document}
