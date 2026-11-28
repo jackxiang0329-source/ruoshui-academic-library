@@ -4389,17 +4389,17 @@ $$
 
 在 $\partial D$ 上成立。由最大模原理，上述不等式在 $\overline{D}$ 上成立，再由级数的一致收敛原理知结论成立。证毕。
 
-## 1.3 级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^x}$ 的收敛性
+## 1.3 级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^z}$ 的收敛性
 
 利用上面的结果,我们研究函数项级数
 
 $$
-\sum_ {n = 1} ^ {\infty} \frac {a _ {n}}{n ^ {2}}, \quad a _ {n} \in \mathbf {C}
+\sum_{n=1}^{\infty}\frac{a_n}{n^z},\qquad a_n\in\mathbb C,\quad n^z=e^{z\ln n}.
 $$
 
 收敛与一致收敛范围。
 
-定理5 设级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^x}$ 在点 $z_0 = x_0 + \mathrm{i}y_0$ 收敛, 则
+定理5 设级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^z}$ 在点 $z_0 = x_0 + \mathrm{i}y_0$ 收敛, 则
 
 (1) 它在半平面 $\operatorname{Re} z > x_0$ 内收敛；
 
@@ -4408,7 +4408,7 @@ $$
 证明 级数的每一项为指数函数，在 $\mathbf{C}$ 上解析，下面证明级数收敛与一致收敛性，证明的关键是估计片断
 
 $$
-\left| \frac {a _ {n + 1}}{(n + 1) ^ {2}} + \frac {a _ {n + 2}}{(n + 2) ^ {2}} + \dots + \frac {a _ {n + p}}{(n + p) ^ {2}} \right|.
+\left|\sum_{k=n+1}^{n+p}\frac{a_k}{k^z}\right|.
 $$
 
 为此令
@@ -4421,10 +4421,10 @@ $$
 
 
 $$
-\sigma_ {n} = 0, \quad \sigma_ {n + p} = \sum_ {k = n + 1} ^ {n + p} \frac {\sigma_ {k}}{k ^ {s _ {n}}}.
+\sigma_n=0,\qquad \sigma_{n+p}=\sum_{k=n+1}^{n+p}\frac{a_k}{k^{z_0}}.
 $$
 
-由级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^{2}}$ 的收敛性， $\forall \varepsilon > 0$ ， $\exists N$ ，当 $n \geqslant N, \forall p \geqslant 1$ 时，有
+由级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^{z_0}}$ 在 $z_0$ 的收敛性， $\forall \varepsilon > 0$ ， $\exists N$ ，当 $n \geqslant N, \forall p \geqslant 1$ 时，有
 
 $$
 \left| \sigma_ {n + p} \right| <   \varepsilon .\tag{3}
@@ -4433,40 +4433,40 @@ $$
 又有
 
 $$
-\begin{array}{r l} \sum_ {k = n + 1} ^ {n + p} \frac {a _ {k}}{k ^ {x}} & = \sum_ {k = n + 1} ^ {n + p} \frac {a _ {k}}{k ^ {x _ {0}}} \cdot \frac {1}{k ^ {x - x _ {0}}} = \sum_ {k = n + 1} ^ {n + p} \frac {\sigma_ {k} - \sigma_ {k - 1}}{k ^ {x - x _ {0}}} \\ & = \sum_ {k = n + 1} ^ {n + p} \frac {\sigma_ {k}}{k ^ {x - x _ {0}}} - \sum_ {k = n} ^ {n + p - 1} \frac {\sigma_ {k}}{(k + 1) ^ {x - x _ {0}}} \\ & = \sum_ {k = n + 1} ^ {n + p - 1} \sigma_ {k} \left\{\frac {1}{k ^ {x - x _ {0}}} - \frac {1}{(k + 1) ^ {x - x _ {0}}} \right\} \\ & + \frac {\sigma_ {n + p}}{(n + p) ^ {x - x _ {0}}}. \end{array}\tag{4}
+\sum_{k=n+1}^{n+p}a_k k^{-z}=\sum_{k=n+1}^{n+p}(\sigma_k-\sigma_{k-1})k^{-(z-z_0)}=\sum_{k=n+1}^{n+p-1}\sigma_k[k^{-(z-z_0)}-(k+1)^{-(z-z_0)}]+\sigma_{n+p}(n+p)^{-(z-z_0)}.\tag{4}
 $$
 
 为了估计
 
 $$
-\frac {1}{k ^ {s - s _ {0}}} = \frac {1}{(k + 1) ^ {s - s _ {0}}},
+k^{-(z-z_0)}-(k+1)^{-(z-z_0)},
 $$
 
 我们固定 $z, \operatorname{Re} z = x > x_0$ ，把上式看成幂函数在两点值之差。注意到幂函数在单连通域 $\mathbb{C} \setminus (-\infty, 0]$ 上总可取出单值分支（取主值），再由幂函数的导数公式，我们有
 
 $$
-\begin{array}{r l} \left| \frac {1}{k ^ {x - x _ {0}}} - \frac {1}{(k + 1) ^ {x - x _ {0}}} \right| & = \left| (z - z _ {0}) \int_ {k} ^ {k + 1} \frac {\mathrm{d} t}{t ^ {x - x _ {0} + 1}} \right| \\ & \leqslant | z - z _ {0} | \int_ {k} ^ {k + 1} \frac {\mathrm{d} t}{t ^ {x - x _ {0} + 1}} \end{array}
+\left|k^{-(z-z_0)}-(k+1)^{-(z-z_0)}\right|=\left|(z-z_0)\int_k^{k+1}t^{-(z-z_0)-1}\,\mathrm dt\right|\le |z-z_0|\int_k^{k+1}t^{-(x-x_0)-1}\,\mathrm dt
 $$
 
 $$
-= \frac {\left| z - x _ {0} \right|}{x - x _ {0}} \left\{\frac {1}{k ^ {x - x _ {0}}} - \frac {1}{(k + 1) ^ {x - x _ {0}}} \right\}.
+=\frac{|z-z_0|}{x-x_0}\left[k^{-(x-x_0)}-(k+1)^{-(x-x_0)}\right].
 $$
 
 于是由(3)，(4)和上式得
 
 $$
-\begin{array}{r l} \left| \sum_ {k = n + 1} ^ {n + p} \frac {a _ {k}}{k ^ {2}} \right| & \leqslant \frac {\varepsilon | z - z _ {0} |}{x - x _ {0}} \frac {1}{(n + 1) ^ {n - x _ {0}}} + \frac {\varepsilon}{(n + p) ^ {n - x _ {0}}} \\ & \leqslant \varepsilon \left(\frac {| z - z _ {0} |}{x - x _ {0}} + 1\right). \end{array}
+\left|\sum_{k=n+1}^{n+p}a_k k^{-z}\right|\le\frac{\varepsilon|z-z_0|}{x-x_0}(n+1)^{-(x-x_0)}+\varepsilon(n+p)^{-(x-x_0)}\le\varepsilon\left(\frac{|z-z_0|}{x-x_0}+1\right).
 $$
 
-由此可见，当 $\operatorname{Re} z > x_0$ 时，级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^n}$ 收敛，当 $z \in A$ 时，
+由此可见，当 $\operatorname{Re} z > x_0$ 时，级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^z}$ 收敛，当 $z \in A$ 时，
 
 $$
 \frac {\left| z - z _ {0} \right|}{x - x _ {0}} \leqslant \frac {1}{\cos \theta_ {0}} <   + \infty ,
 $$
 
-故级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^n}$ 在闭角域 $A$ 上一致收敛。证毕。
+故级数 $\sum_{n=1}^{\infty} \frac{a_n}{n^z}$ 在闭角域 $A$ 上一致收敛。证毕。
 
-定理6 任一形如 $\sum_{n=1}^{\infty} \frac{a_n}{n^2}$ 的函数级数都有一收敛直线 $\operatorname{Re} z = c$ ，满足：
+定理6 任一形如 $\sum_{n=1}^{\infty} \frac{a_n}{n^z}$ 的函数级数都有一收敛直线 $\operatorname{Re} z = c$ ，满足：
 
 （1）级数在直线的右半平面内收敛，在直线的左半平面内发散；
 
@@ -4474,7 +4474,7 @@ $$
 
 (3) 级数在收敛直线的右半平面内内闭一致收敛。
 
-证明（1）若级数处处发散，则收敛直线为 $\operatorname{Re} z = +\infty$ ；若级数处处收敛，则收敛直线为 $\operatorname{Re} z = -\infty$ ；若 $\exists z_1 \in C$ 使级数收敛， $\exists z_1' \in C$ 使级数发散，如果 $\operatorname{Re} z_1 = \operatorname{Re} z_1'$ ，取 $c = \operatorname{Re} z_1$ ；如果 $\operatorname{Re} z_1 \neq \operatorname{Re} z_1'$ ，无妨设 $z_1, z_1'$ 为实数，则由定理5知 $z_1' < z_1$ ，且级数在直线 $\operatorname{Re} z = z_1$ 的右半平面内收敛，在直线 $\operatorname{Re} z = z_1'$ 的左半平面内发散，因为如果其上有一点收敛，根据定理5级数就要在 $z_1'$ 收敛，这与假设矛盾。然后将区间 $[z_1', z_1]$ 二等分，分点记为 $c_1$ ，若级数在 $c_1$ 收敛，则记 $b_1 = c_1, a_1 = z_1'$ ，否则记 $a_1 = c_1, b_1 = z_1$ 。依此下去可得一区间套 $[a_{n},b_{n}](n=1,2,\cdots)$ ，级数在 $a_{n}$ 发散，在 $b_{n}$ 收敛。由区间套定理存在实数c，满足 $\lim_{n\to\infty}a_{n}=c=\lim_{n\to\infty}b_{n}$ 。显然直线Rez=c即符合定理的要求。
+证明（1）令 $c=\inf\{\operatorname{Re}z:\sum_{n\ge1}a_n n^{-z}\text{ 收敛}\}$，允许 $\pm\infty$。若 $\operatorname{Re}z>c$，存在收敛点的实部严格小于 $\operatorname{Re}z$，由定理5得收敛；若 $\operatorname{Re}z<c$，由下确界定义发散。临界线上逐点判定，不必把复收敛点直接改为实点。
 
 (2) 即为定理 5 中的(2).
 
@@ -5402,7 +5402,7 @@ $$
 
 其中 $P_{n}(z), Q_{m}(z)$ 分别是 $n, m$ 次多项式，称 $\max(n, m)$ 为有理函数 $R(z)$ 的次数。则有理函数是 $\mathbb{C}$ 上的亚纯函数，因为在 $\mathbb{C}$ 上至多只有 $m$ 个极点。事实上它也是 $\overline{\mathbb{C}}$ 上的亚纯函数，因为当 $n \leqslant m$ 时， $R(z)$ 在 $\infty$ 点解析，当 $n > m$ 时，由 $\lim_{z \to \infty} R(z) = \infty$ ，知 $z = \infty$ 是 $R(z)$ 的 $n - m$ 级极点，这说明 $R(z)$ 在 $\overline{\mathbb{C}}$ 上除去有限个极点外解析，所以 $R(z)$ 是 $\overline{\mathbb{C}}$ 上亚纯函数。下面定理说明其逆亦真。
 
-定理19 若函数 $f(x)$ 是 $\mathbb{C}$ 上的亚纯函数, 则 $f(z)$ 为一有理函数.
+定理19 若函数 $f(z)$ 是 $\overline{\mathbb C}$ 上的亚纯函数，则 $f(z)$ 为有理函数。仅在有限复平面亚纯不足以推出有理性。
 
 证明 首先注意 $f(z)$ 在 $\overline{\mathbb{C}}$ 上只能有有限个极点。若有无穷个极点，则极点集的极限点 $z_0$ 不是 $f(z)$ 的孤立奇点，所以 $z_0$ 不是 $f(x)$ 的极点或解析点，这与亚纯函数 $f(z)$ 只有极点和解析点矛盾。
 
@@ -5486,7 +5486,7 @@ $$
 
 这说明集合 $f[V^{*}(z_{0};\delta)]$ 不是 $\mathbf{C}$ 的稠密集，应用定理17推出 $z_{0}$ 不是 $f(z)$ 的本性奇点。因此 $z_{0}$ 只能是 $f(z)$ 的极点，然后引用推论8即得。证毕。
 
-## 习理
+## 习题
 
 1. 设 $\sum_{n=0}^{\infty} c_n$ 收敛， $|\arg c_n| \leqslant \alpha < \frac{\pi}{2}$ ，求证：级数 $\sum_{n=0}^{\infty} |c_n|$ 收敛。
 
@@ -5504,11 +5504,11 @@ $$
 
 (1) $\frac{1}{2\pi}\int_{0}^{2\pi}|f(re^{i\theta})|^2\mathrm{d}\theta = \sum_{n = 0}^{\infty}|c_n|^2 r^{2n};$ 
 
-(2) 若 $f(z)$ 在圆 $|z| < R$ 内有界，设界为 $|f(z)| \leqslant M$ 则 $\sum_{n=0}^{\infty} |z_n|^2 R^{2n} \leqslant M^2$ .
+(2) 若 $R<\infty$ 且 $f(z)$ 在圆 $|z| < R$ 内有界，设界为 $|f(z)| \leqslant M$ 则 $\sum_{n=0}^{\infty} |c_n|^2 R^{2n} \leqslant M^2$ .
 
 7. 若幂级数 $\sum_{n=0}^{\infty} c_n z^n$ 在单位圆 $|z| < 1$ 内收敛到有界函数 $f(x)$ ，证明 $\lim_{n \to \infty} c_n = 0$ 。（提示：利用上一题）
 
-8. 设 $\sum_{n=0}^{\infty} c_n z^n$ 在 $|z| \leqslant R$ 上收敛 $(0 < R < +\infty)$ ，求证 $\varphi(z) = \sum_{n=0}^{\infty} \frac{c_n}{n!} z^n$ 在 $\mathbf{C}$ 上解析，且 $|\varphi(z)| \leqslant M e^{|z|^R}$ .
+8. 设 $\sum_{n=0}^{\infty} c_n z^n$ 在 $|z| \leqslant R$ 上收敛 $(0 < R < +\infty)$ ，求证 $\varphi(z) = \sum_{n=0}^{\infty} \frac{c_n}{n!} z^n$ 在 $\mathbf{C}$ 上解析，且 $|\varphi(z)| \leqslant M e^{|z|/R}$ .
 
 9. 证明 (1) 对任意的复数 $z$ 
 
@@ -5520,9 +5520,9 @@ $$
 
 10. 设 $f(z) = u(z) + \mathrm{i}\nu (z)$ 在 $|z| < 1$ 内解析， $0 < r < 1$ ，证明
 
-(1) $\int_{|z|=r} \frac{f(z)}{z^{n+1}} dz = 0 (n \geqslant 1)$ ; 
+(1) $\int_{|z|=r}\frac{\overline{f(z)}}{z^{n+1}}\,\mathrm dz=0$（$n\ge1$）；
 
-(2) 设 $f(z) = \sum_{n=0}^{\infty} c_n z^n$ , $c_n = \frac{1}{\pi i} \int_{|z|=r} \frac{w(z)}{z^{n+1}} \, \mathrm{d}z$ ;
+(2) 若 $f(z)=\sum_{n\ge0}c_nz^n$，则 $c_n=(\pi i)^{-1}\int_{|z|=r}u(z)z^{-n-1}\,\mathrm dz$（$n\ge1$）；
 
 (3) 若 $\operatorname{Re} f(x) = u(x) \geqslant 0, f(0) = 1$ ，则 $|c_n| \leqslant 2$ ;
 
@@ -5564,9 +5564,9 @@ $$
 
 (3) $\frac{1}{1 + z^2}, |z - 1| < \sqrt{2}$ . 
 
-15. 若 $f(z)$ 在 $0 < |z - a| < R$ 上解析，且圆环内有一点列 $z_{n} \to a$ ， $f(z_{n}) = 0$ 。证明： $a$ 是 $f(z)$ 的本性奇点。
+15. 若 $f(z)$ 在 $0 < |z - a| < R$ 上解析且非恒零，且圆环内有一互异点列 $z_{n} \to a$ ， $f(z_{n}) = 0$ 。证明： $a$ 是 $f(z)$ 的本性奇点。
 
-16. 设 $f(z)$ 在圆环 $0 < r < |z - a| < R < +\infty$ 内解析，在闭圆环 $r \leqslant |z - a| \leqslant R$ 上连续，且 $f(Re^{\mathrm{i}\theta}) = 0 (0 \leqslant \theta \leqslant 2\pi)$ . 证明： $f(z) \equiv 0 (r < |z - a| < R)$ .
+16. 设 $f(z)$ 在圆环 $0 < r < |z - a| < R < +\infty$ 内解析，在闭圆环 $r \leqslant |z - a| \leqslant R$ 上连续，且 $f(a+Re^{\mathrm{i}\theta}) = 0 (0 \leqslant \theta \leqslant 2\pi)$ . 证明： $f(z) \equiv 0 (r < |z - a| < R)$ .
 
 17. 若函数 $f(z)$ 在 $0 < |z - a| < R$ 内解析，且
 
@@ -11849,7 +11849,7 @@ $$
 
 (5) 利用 Cauchy 公式与 (4).
 
-11. 先求出和函数 $f(x) = \frac{1}{1 - x - z^2}$ ，可得收敛半径
+11. 先求出和函数 $f(z) = \frac{1}{1 - z - z^2}$ ，可得收敛半径
 
 $$
 R = \frac {\sqrt {5} - 1}{2}.
@@ -11861,16 +11861,16 @@ $$
 
 (2) $-\sum_{n=0}^{\infty}(n+1)\mathrm{i}^{n}(z-\mathrm{i})^{n-1};$ 
 
-(3) $-\frac{5}{3} + 8 \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{3^{n+1}} x^n + 3 \sum_{n=0}^{\infty} (-1)^n \frac{2^n}{x^{n+1}};$ 
+(3) $2<|z|<3$ 时为 $1+3\sum_{n\ge0}(-2)^nz^{-n-1}-\frac83\sum_{n\ge0}(-z/3)^n$；$|z|>3$ 时为 $1+\sum_{n\ge0}[3(-2)^n-8(-3)^n]z^{-n-1}$；
 
 (4) $\frac{\alpha}{\beta x^3} + \frac{\alpha(\beta^2 - \alpha^2)}{6\beta x} + \cdots.$ 
 
-14. (1) $-\log 2 - \sum_{n=1}^{\infty} \frac{2^n - 1}{n2^n} z^n, \sum_{n=1}^{\infty} \frac{2^n - 1}{z^n}$ ; 
+14. (1) 中心取实对数支：$-\ln2-\sum_{n\ge1}\frac{2^n-1}{n2^n}z^n$；外域取无穷远趋零支：$\sum_{n\ge1}\frac{2^n-1}{nz^n}$；
 
-(2) $e + cx + \frac{3e}{2}z^2 + \frac{13e}{6}z^3 + \cdots,$ 
+(2) $e+ez+\frac{3e}{2}z^2+\frac{13e}{6}z^3+\cdots,$
 
 $$
-1 + \frac {1}{x} + \frac {3}{2 x ^ {2}} + \frac {1 3}{6 x ^ {3}} + \dots ;
+1-\frac1z-\frac1{2z^2}-\frac1{6z^3}+O(z^{-4}).
 $$
 
 (3) 利用第三章第7题知 $\sum_{n=0}^{\infty} (-1)^{n} \frac{\sin \frac{n+1}{4} \pi}{(\sqrt{2})^{n+1}} (z-1)^{n}$ .
@@ -11885,7 +11885,7 @@ $$
 
 19. 注意 $a_{k}(1 \leqslant k \leqslant n)$ 为 $f(x)$ 的可去奇点。
 
-20. 利用 $|f(z^n)| \leq |z^n|$ .
+20. 令 $g(w)=f(w)/w$ 在0补 $f'(0)$，则对任意 $0<r<1$，$M_r=\max_{|w|\le r}|g(w)|<\infty$，从而 $|f(z^n)|\le M_r r^n$（$|z|\le r$），由局部一致收敛得和函数全纯。
 
 21. 用11题有相同和函数 $\frac{1}{1 - z - z^2}$ , 但所给级数的收敛域为 $|z(1 + z)| < 1$ .
 
