@@ -2436,4 +2436,169 @@ $H$ 为整函数 $2-e^z+e^{-z}$ 的实部，故调和；$x=0$ 时 $H=2$，对应
 同理相应法向导数满足第99节公式。这一证明包括梯度为零的情形。
 \end{enumerate}
 
+\chapter{保形映射的应用}
+\section{100 稳定温度}
+在均匀、各向同性、导热系数 $K>0$ 为常数且无内热源的二维稳态模型中，傅里叶定律给出热流密度向量
+\[
+ \mathbf q=-K\nabla T,\qquad q_N=\mathbf q\cdot N=-K\partial_N T .
+\]
+取任意内部小矩形 $R$（垂直方向单位厚度），能量守恒 $\int_{\partial R}\mathbf q\cdot N\,\mathrm ds=0$；由散度定理和连续性，$\operatorname{div}\mathbf q=0$，故 $\Delta T=0$。若 $K$ 随位置变化，则应为 $\operatorname{div}(K\nabla T)=0$，不再一般等于 $\Delta T=0$。
+在 $\nabla T\ne0$ 的点，等温线 $T=c$ 与热流正交，热量沿负梯度方向流动（而非正梯度）。若 $S$ 是 $T$ 的局部共轭调和函数，则 $\nabla S=(-T_y,T_x)$，所以 $S=c'$ 的正则曲线与热流相切。绝热边界满足 $\partial_N T=0$，热流与边界相切；在连通光滑边界弧上 $S$ 为常数（若有单值共轭）。停滞点 $\nabla T=0$ 处不能定义唯一热流方向。
+狄利克雷条件规定温度，诺伊曼条件规定法向热流。无界区域必须指定有界性或适当的无穷远增长条件；不连续边界数据的跳点只规定各开放边界弧的极限，不能同时赋两种温度。以下半平面有界狄利克雷问题的唯一性可由圆盘 Poisson 公式（将半平面映至圆盘，再对半径 $r\uparrow1$ 的圆应用 Poisson 公式及有界收敛）推出；有限个未指定的边界点，包括无穷远的像，不影响该结论。混合问题在下文通过偶反射转化为有界狄利克雷问题；要求绝热开弧上有足够正则性以实施反射。
+
+\section{101 半平面上的稳定温度}
+设 $y>0$，边界 $T(x,0)=1$ 当 $|x|<1$，$T(x,0)=0$ 当 $|x|>1$，$T$ 有界。由第88节，
+\[
+ W=\operatorname{Log}\frac{z-1}{z+1}=U+\ii V,\quad 0<V<\pi
+\]
+双射到水平带；外侧实轴对应 $V=0$，中间线段从上方趋近时对应 $V=\pi$。因此 $T=V/\pi$。令 $D=x^2+y^2-1$，则
+\[
+ \boxed{T(x,y)=\frac1\pi\operatorname{Arg}(D+2\ii y)}
+ \qquad(y>0).
+\]
+$\operatorname{Arg}$ 在 $(0,\pi)$，不可用值域 $(-\pi/2,\pi/2)$ 的单参数反正切直接代替。等价的 Poisson 积分为
+\[
+ T=\frac1\pi\int_{-1}^{1}\frac{y\,\mathrm dt}{(x-t)^2+y^2}
+ =\frac1\pi\left[\arctan\frac{1-x}{y}+\arctan\frac{1+x}{y}\right].
+\]
+两反正切均为通常实主值；该式等于辐角式，可由 $\operatorname{Arg}(z-1)-\operatorname{Arg}(z+1)$ 验证。它调和、有界 $0<T<1$，在非跳点取得所需边界极限，故唯一。并且 $|z|\to\infty$ 时 $T\to0$（由分式趋1）。在跳点 $(\pm1,0)$ 极限依接近方向而变，沿竖直方向趋 $1/2$。
+等温线 $T=c\in(0,1)$ 满足 $D=2y\cot(\pi c)$，即
+\[
+ x^2+(y-\cot\pi c)^2=\csc^2\pi c,\quad y>0 .
+\]
+为过两端点的圆弧。共轭调和为 $S=-U/\pi$（加任意常数），其等值线为两端点的距离比恒定的 Apollonius 圆或直线。若边界中段温度为 $T_0$、外侧为0，答案乘 $T_0$ 即可。
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+\draw[->] (-2.4,0)--(2.5,0) node[right]{$x$};
+\draw[->] (0,-.3)--(0,2.3) node[above]{$y$};
+\draw[red!75!black,very thick] (-1,0)--(1,0);
+\draw[blue!70!black,thick] (1,0) arc(0:180:1);
+\draw[blue!70!black] (1,0) arc(-45:225:{sqrt(2)});
+\draw[blue!70!black] (1,0) arc(45:135:{sqrt(2)});
+\draw[green!50!black,dashed] (0,0)--(0,2.2);
+\fill (-1,0) circle(1.7pt) node[below]{$-1$};
+\fill (1,0) circle(1.7pt) node[below]{$1$};
+\node[red!75!black,below] at (0,-.12){$T=1$};
+\node[blue!70!black] at (1.9,1.65){$T=c$};
+\node at (-1.85,-.2){$T=0$};\node at (1.85,-.2){$T=0$};
+\end{tikzpicture}
+\end{center}
+示意图中不同圆弧代表等温线；虚线为一条热流线。
+
+\section{102 半无限带形区域的温度}
+设 $-\pi/2<x<\pi/2,y>0$，底边温度1、左右竖边温度0，要求有界。由第89节 $w=\sin z=u+\ii v$ 双射到上半平面，底边映为 $[-1,1]$，两竖边映为其余实轴。故复合第101节解得到
+\[
+ T=\frac1\pi\operatorname{Arg}
+ \bigl(\sinh^2 y-\cos^2 x+2\ii\cos x\sinh y\bigr)
+ =\boxed{\frac2\pi\arctan\frac{\cos x}{\sinh y}}.
+\]
+这里复数等于 $(\sinh y+\ii\cos x)^2$，括号内的数位于第一象限，故其辐角倍乘后仍在 $(0,\pi)$，不存在二倍角分支错误。由调和复合定理，$T$ 调和；其值在0与1之间，且在各开放边界弧取指定极限，唯一性由正弦逆映射与第101节得出。$y\to\infty$ 时一致趋0。
+等温线 $\cos x=\tan(\pi c/2)\sinh y$；底边向域内热流密度 $-KT_y(x,0)=2K/(\pi\cos x)$；右边向外热流 $-KT_x(\pi/2,y)=2K/(\pi\sinh y)$。这些是开放边界上的极限，角点附近可发散，故不能误称整个边界上的总通量有限。另一种表示由分离变量得到
+\[
+ T=\frac4\pi\sum_{n=0}^{\infty}
+ \frac{(-1)^n}{2n+1}\cos((2n+1)x)e^{-(2n+1)y}.
+\]
+级数在 $y>0$ 的紧子域及其各阶导数一致收敛；在底边内部由常值函数的余弦展开收敛至1，两竖边为0；也可由 $\arctan$ 的解析幂级数和上式闭式核对。
+
+\section{103 象限中的混合温度问题}
+在第一象限设 $T(0,y)=0$，$T(x,0)=1$（$x>1$），$T_y(x,0)=0$（$0<x<1$），要求有界。由 $z=\sin W$ 将 $0<U<\pi/2,V>0$ 双射到第一象限，反函数在开域解析且在各开放边界弧保形。左竖边对应正虚轴，右竖边对应 $x>1$，底边对应绝热区间。新问题解为 $T=2U/\pi$，零法向条件由第99节保持。对两个解之差，在带形底边作偶反射，得全竖带上有界调和函数且两侧零边界；映至圆盘后由有界狄利克雷唯一性得零。
+设 $r_+=|z+1|,r_-=|z-1|$。由 $x=\sin U\cosh V,y=\cos U\sinh V$ 得
+$r_\pm=\cosh V\pm\sin U$（两式均非负，内部为正），故
+\[
+ \boxed{T(x,y)=\frac2\pi\arcsin\frac{r_+-r_-}{2}} .
+\]
+反正弦取实主值，内部参数在 $(0,1)$；边界 $x=0$ 时两距离相等，$x>1,y=0$ 时差为2，$0<x<1,y=0$ 时差为 $2x$，该开区间两距离对 $y$ 的导数均为0，故 $T_y=0$。等温线 $U=c\pi/2$ 是共焦双曲线的第一象限部分；共轭 $2V/\pi$ 的等值线是共焦椭圆的四分之一。
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+\fill[blue!8] (0,0) rectangle (3,2.5);
+\draw[->] (-.3,0)--(3.3,0) node[right]{$x$};
+\draw[->] (0,-.3)--(0,2.8) node[above]{$y$};
+\draw[very thick,blue!70!black] (0,0)--(0,2.5);
+\draw[very thick,red!75!black] (1,0)--(3,0);
+\draw[very thick,dashed] (0,0)--(1,0);
+\fill (1,0) circle(1.8pt) node[below]{$1$};
+\node[left] at (0,1.5){$0$};\node[below] at (2.2,0){$1$};
+\draw[->,thick] (3.6,1.3)--(4.7,1.3) node[midway,above]{$\sin^{-1}$};
+\begin{scope}[xshift=5.7cm]
+\fill[blue!8] (0,0) rectangle (1.8,2.5);
+\draw[->] (-.3,0)--(2.2,0) node[right]{$U$};
+\draw[->] (0,-.3)--(0,2.8) node[above]{$V$};
+\draw[very thick,blue!70!black] (0,0)--(0,2.5);
+\draw[very thick,red!75!black] (1.8,0)--(1.8,2.5);
+\draw[very thick,dashed] (0,0)--(1.8,0);
+\node[below] at (1.8,0){$\pi/2$};
+\node at (.9,1.6){$2U/\pi$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+蓝、红实线分别表示温度0、1，虚线为绝热边界。图为数学重绘，不是原图137的复刻。
+
+\subsection*{第100--103节练习（13题）}
+\begin{enumerate}
+\item 对第101节，$T+\ii S=-\ii W/\pi$，故
+\[
+ S=-\frac1\pi\ln\frac{|z-1|}{|z+1|}.
+\]
+固定 $S=s$ 即 $|z-1|/|z+1|=k=e^{-\pi s}>0$。$k=1$ 给 $x=0,y>0$；$k\ne1$ 展开平方得
+\[
+ (x-a)^2+y^2=\frac{4k^2}{(1-k^2)^2},
+ \quad a=\frac{1+k^2}{1-k^2}.
+\]
+因 $|a|>1$，圆心在实轴两外侧，流线为上半圆。热流方向由 $-\nabla T$ 决定；图135中具体字母标注未核，但中心范围已由公式确定。
+\item $T_A=V/\pi+A\sinh U\sin V$ 为 $W/\pi+A\cosh W$ 的虚部，故调和；$\sin V=0$ 于 $V=0,\pi$，保持原狄利克雷值。若 $A\ne0$，取 $V=\pi/2$、$U\to\pm\infty$，附加项无界。不同 $A$ 给不同解；若保留有界要求，仅 $A=0$ 符合此族，且第101节唯一性排除其他有界解。
+\item 去掉第102节的有界要求，取 $T_A=T+A\operatorname{Im}\sin z=T+A\cos x\sinh y$。附加项为整函数的虚部；底边 $y=0$ 及两侧 $x=\pm\pi/2$ 上均为0。$A\ne0$ 时沿 $x=0,y\to\infty$ 无界，故产生无穷多不满足有界要求的解，并不违反有界问题唯一性。
+\item 第一象限取 $T=(2/\pi)\operatorname{Im}\operatorname{Log}z=(2/\pi)\theta=(2/\pi)\arctan(y/x)$。内部调和且 $0<T<1$；在正实轴、正虚轴分别趋0、1。共轭 $S=-(2/\pi)\ln r$，等温线 $\theta=\pi c/2$ 为射线，热流线 $r=\text{常数}$ 为四分之一圆，热流沿 $\theta$ 减小的方向。平方映射到上半平面证明有界解唯一。
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+\draw[->] (-.2,0)--(3.15,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,3.15) node[above]{$y$};
+\foreach \a in {22.5,45,67.5}{\draw[blue!70!black] (0,0)--(\a:2.9);}
+\foreach \r in {.8,1.5,2.2,2.8}{\draw[red!75!black,dashed,->] (90:\r) arc(90:0:\r);}
+\node[below] at (2,0){$T=0$};\node[left] at (0,2){$T=1$};
+\node[blue!70!black] at (2.8,2.4){$T=c$};
+\end{tikzpicture}
+\end{center}
+\item 设 $0<\theta_0<2\pi$，取楔形域上的连续辐角 $0<\theta<\theta_0$。解为 $T=T_0\theta/\theta_0$，因为极坐标下 $\Delta T=T_{rr}+r^{-1}T_r+r^{-2}T_{\theta\theta}=0$，两径向边界分别为0及 $T_0$，外弧 $T_r=0$。一般不能把 $\theta$ 替换成实主值 $\arctan(y/x)$，跨象限会出错。对有界解，在对数坐标 $\ln r+\ii\theta$ 中沿外弧对应直线作偶反射，差函数在全水平带两边零，故唯一（顶点温度不连续时不赋单值）。
+\item 上半平面经 $z=\sin W$ 的反函数映至 $-\pi/2<U<\pi/2,V>0$。两竖边分别温度0、1，底边绝热，所以 $T=1/2+U/\pi$。利用 $r_+-r_-=2\sin U$，
+\[
+ T=\frac12+\frac1\pi\arcsin\frac{|z+1|-|z-1|}{2}.
+\]
+左、右实轴外侧差分别为 $-2,2$；中间区间差为 $2x$，且距离对 $y$ 的导数在底边为0，故验证全部开放边界条件。偶反射至全竖带证明有界解唯一。
+\item 设图141所示绝热段长度为1，正实轴 $x>1$ 温度1，正虚轴 $y>1$ 温度0（由原稿答案推知，原图仍待核验）。令 $Z=z^2=X+\ii Y$，第一象限映为上半平面，两个绝热段映到 $(-1,1)$，其余两轴映到两外侧实轴。由第6题，
+\[
+ T=\frac12+\frac1\pi\arcsin\frac{|z^2+1|-|z^2-1|}{2}.
+\]
+解析复合保证调和，开放轴段上 $2z\ne0$，故边界条件由第99节保持。若共同绝热长度为 $a>0$，将 $z^2$ 换为 $z^2/a^2$。若图中冷热边相反，则将 $T$ 换为 $1-T$。
+\item $w=\sin z$ 把 $0<x<\pi/2,y>0$ 映为第一象限，左边映正虚轴（温度1），底边与右边映正实轴（温度0）。由第4题，
+\[
+ H=\frac2\pi\operatorname{Arg}(\sin z)
+ =\frac2\pi\arctan\frac{\tanh y}{\tan x}.
+\]
+内部实虚部均正，故通常反正切无分支歧义；直接取极限得三条开放边界值，且 $0<H<1$。由第一象限有界唯一性得所求。
+\item 上半单位圆盘 $0<r<1,0<\theta<\pi$。取 $M=(1+z)/(1-z)$，则 $\operatorname{Re}M=(1-r^2)/|1-z|^2>0,\operatorname{Im}M=2y/|1-z|^2>0$，双射至第一象限。$Q=M^2-1=4z/(1-z)^2$ 映至上半平面，正直径段 $0<x<1$ 映至正实轴，负直径及半圆弧映至负实轴。因此
+\[
+ T=1-\frac{\operatorname{Arg}Q}{\pi}
+ =\frac2\pi\arctan\left(\frac{1-r}{1+r}\cot\frac{\theta}{2}\right).
+\]
+验证第二式：$\operatorname{Arg}Q=\theta-2\operatorname{Arg}(1-z)$，将 $\tan[(\pi-\operatorname{Arg}Q)/2]$ 用半角公式化简即得括号中的正数。内部调和且有界；在正直径、负直径、外弧分别趋1、0、0；跳点处不要求一致极限。
+\item 原题只有图143和提示 $w=\ii/z$，未取得原图标注，以下依提示推导条件性解答。$w=(y+\ii x)/(x^2+y^2)$ 把第一象限双射至自身。原 $y=0,x>0$ 映至正虚轴，原 $x=0,0<y<1$ 映至实轴 $u>1$，原 $x=0,y>1$ 映至绝热实段 $0<u<1$。若原图确为这三段分别温度0、1、绝热，则第103节给
+\[
+ T(z)=\frac2\pi\arcsin
+ \frac{|\ii/z+1|-|\ii/z-1|}{2}.
+\]
+它内部调和、有界，且逐段满足上述条件；若原图条件不同须据原图修订，不能宣称图143已经核验。
+\item $Z=e^z$ 将 $0<y<\pi$ 双射到上半平面。$x<0$ 的上下边映到实轴 $(-1,0)$、$(0,1)$，均绝热；$x>0$ 的底边映到 $(1,\infty)$ 温度1，顶边映到 $(-\infty,-1)$ 温度0。由第6题，
+\[
+ T=\frac12+\frac1\pi\arcsin
+ \frac{|e^z+1|-|e^z-1|}{2}.
+\]
+由第99节边界法向导数保持为零，且指数在有限点非零。$Z=0$ 对应原带负无穷；若要求有界，反射后该孤立边界点可去，得到唯一有界解。$x\to-\infty$ 时一致趋 $1/2$。
+\item 设上半椭圆半轴为 $\cosh b,\sinh b$，$b>0$。$z=\sin W$ 将 $-\pi/2<U<\pi/2,0<V<b$ 双射至上半椭圆内部；顶边温度1、底边温度0、左右边绝热。因此 $T=V/b$，共轭 $S=-U/b$。可写
+\[
+ T(z)=\frac1b\operatorname{arcosh}\frac{|z+1|+|z-1|}{2}.
+\]
+流线 $U$ 为常数：若 $U\ne0$，为 $x^2/\sin^2 U-y^2/\cos^2 U=1$ 的相应分支在上半椭圆内的部分；$U=0$ 为正虚轴。热流从外椭圆向焦点间的实轴线段（$V$ 减小）。对足够正则有界解之差沿矩形两竖边偶反射并周期延拓到全水平带，零上下边界推出唯一性。
+\item 设 $T$ 在有界连通域调和且连续到紧闭包，则由紧性存在最大、最小值。强最大值原理表明若在内部取得最大或最小值则 $T$ 为常数；证明可用局部共轭解析函数 $F$，若 $\operatorname{Re}F=T$ 有内部最大值，则 $|e^F|=e^T$ 有内部最大值，最大模原理使 $F$ 在小圆盘为常数，再由调和函数的实解析性在连通域延拓；最小值用 $-T$。故非恒定稳态温度的极值在边界。这依赖无热源及有界域等假设，不能直接推广到所有非均匀或无界模型。
+\end{enumerate}
+
 \end{document}
