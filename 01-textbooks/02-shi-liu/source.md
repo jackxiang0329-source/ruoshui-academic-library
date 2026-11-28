@@ -6438,7 +6438,7 @@ $$
 
 ## 习题4.5
 
-1. 设 $D$ 是域, $f_{n} \in H(D) \cap C(\overline{D})$ , $\forall n \in N$ . 证明: 若 $\sum_{n=1}^{\infty} f_{n}(z)$ 在 $\partial D$ 上一致收敛, 则必在 $\overline{D}$ 上一致收敛.
+1. 设 $D$ 是有界域（原无界域断言不成立）, $f_{n} \in H(D) \cap C(\overline{D})$ , $\forall n \in N$ . 证明: 若 $\sum_{n=1}^{\infty} f_{n}(z)$ 在 $\partial D$ 上一致收敛, 则必在 $\overline{D}$ 上一致收敛.
 
 2. 设 $f \in H(B(0, R)) \cap C(\overline{B(0, R)})$ , $M = \max_{|z| = R} |f(z)|$ . 证明：若 $z_0 \in B(0, R) \setminus \{0\}$ 是 $f(z)$ 的零点，则
 
@@ -6446,9 +6446,9 @@ $$
 R \left| f (0) \right| \leqslant (M + | f (0) |) \left| z _ {0} \right|.
 $$
 
-3. 设 $z_{1}, z_{2}, \cdots, z_{n} \in B(\infty, 1)$ . 证明: 存在 $z_{0} \in \partial B(0, 1)$ , 使得 $\prod_{k=1}^{n} |z_{0} - z_{k}| > 1$ .
+3. 设 $z_{1}, z_{2}, \cdots, z_{n} \in B(\infty, 1)$ . 证明: 存在 $z_{0} \in \partial B(0, 1)$ , 使得 $\prod_{k=1}^{n} |z_{0} - z_{k}| > 1$ . （$n\ge1$，各 $z_k$ 为有限点。）
 
-4. 设 $f \in H(B(0, R))$ . 证明: $M(r) = \max_{|z| = r} |f(z)|$ 是 $[0, R)$ 上的增函数.
+4. 设 $f \in H(B(0, R))$ . 证明: $M(r) = \max_{|z| = r} |f(z)|$ 是 $[0, R)$ 上的非减函数；若 $f$ 非常数则严格递增.
 
 5. 利用最大模原理证明代数学的基本定理.
 
@@ -6458,7 +6458,7 @@ $$
 
 8. 设 $f \in H(B(0,1))$ , $f(0) = 0$ . 证明: $\sum_{n=1}^{\infty} f(z^n)$ 在 $B(0,1)$ 上绝对且内闭一致收敛.
 
-9. (全纯函数的 Hadamard 三圆定理) 设 $0 < r_1 < r_2 < \infty, D = \{z \in C: r_1 < |z| < r_2\}$ , $f \in H(D) \cap C(\overline{D}), M(r) = \max_{|z| = r} |f(z)|$ ( $r_1 \leqslant r \leqslant r_2$ ). 证明: $\log M(r)$ 在 $[r_1, r_2]$ 上是 $\log r$ 的凸函数, 即
+9. (全纯函数的 Hadamard 三圆定理) 设 $0 < r_1 < r_2 < \infty, D = \{z \in C: r_1 < |z| < r_2\}$ , $f\not\equiv0,\ f \in H(D) \cap C(\overline{D}), M(r) = \max_{|z| = r} |f(z)|$ ( $r_1 \leqslant r \leqslant r_2$ ). 证明: $\log M(r)$ 在 $[r_1, r_2]$ 上是 $\log r$ 的凸函数, 即
 
 $$
 \begin{array}{r l} \log M (r) & \leqslant \frac {\log r _ {2} - \log r}{\log r _ {2} - \log r _ {1}} \log M (r _ {1}) \\ & + \frac {\log r - \log r _ {1}}{\log r _ {2} - \log r _ {1}} \log M (r _ {2}). \end{array}
@@ -6488,7 +6488,7 @@ $$
 \frac {1 - | z |}{1 + | z |} \leqslant \operatorname{Re} f (z) \leqslant | f (z) | \leqslant \frac {1 + | z |}{1 - | z |}, \forall z \in B (0, 1); \tag {i}
 $$
 
-(ii) 等号在 $z$ 异于零时成立, 当且仅当
+(ii) 最左或最右的不等式在某个非零点取等号时，$f$ 必为下列形式；反之对这种函数可选适当非零点取等号。中间不等式的等号不具有该刻画。
 
 $$
 f (z) = \frac {1 + \mathrm{e} ^ {\mathrm{i} \theta} z}{1 - \mathrm{e} ^ {\mathrm{i} \theta} z} (\theta \in R).
@@ -6498,7 +6498,7 @@ $$
 
 15. 求出所有满足条件“ $|f(z)|=1,\forall z\in\partial B(0,1)$ ”的整函数.
 
-16. 设 $P_{n}(z)$ 是 $n$ 次多项式, $P_{n}^{*}(z) = z^{n} P_{n}\left(\frac{1}{\overline{z}}\right)$ . 证明: 若 $P_{n}(z)$ 的所有零点都在 $B(\infty, 1)$ 中, 则 $P_{n}(z) + \mathrm{e}^{\mathrm{i}\theta} P_{n}^{*}(z) (\theta \dot{\in} R)$ 的零点都在 $\partial B(0, 1)$ 上.
+16. 设 $n\ge1$，$P_n$ 为 $n$ 次多项式，定义反射多项式 $P_n^*(z)=z^n\overline{P_n(1/\bar z)}$（在0处按多项式补值）。若 $P_n$ 的所有零点均在单位圆外，则证明 $P_n+e^{i\theta}P_n^*$ 的全部零点均在单位圆周上。
 
 17. 设 $f \in H(B(0,1)), f(B(0,1)) \subset B(0,1)$ . 证明: 若 $z_1, z_2, \cdots, z_n$ 是 $f$ 在 $B(0,1)$ 中的所有彼此不同的零点, 其阶数分别为 $k_1, k_2, \cdots, k_n$ , 则
 
@@ -6515,7 +6515,7 @@ $$
 18. 设 $f \in H(B(0,1)), f(B(0,1)) \subset B(0,1)$ . 证明：
 
 $$
-\frac {| | f (0) | - | z | |}{1 - | f (0) | | z |} \leqslant | f (z) | \leqslant \frac {| f (0) | + | z |}{1 + | f (0) | | z |}.
+\max\left(0,\frac{|f(0)|-|z|}{1-|f(0)||z|}\right)\le |f(z)|\le\frac{|f(0)|+|z|}{1+|f(0)||z|}.
 $$
 
 19. 设 $f \in H(B(0,1)), f(B(0,1)) \subset B(0,M)$ . 证明：
@@ -6535,7 +6535,7 @@ $$
 21. 设 $f \in H(B(0,1)), f(0) = 0, f(B(0,1)) \subset B(0,1)$ . 证明：
 
 $$
-| z | \frac {| | f ^ {\prime} (0) | - | z | |}{1 - | f ^ {\prime} (0) | | z |} \leqslant | f (z) | \leqslant | z | \frac {| f ^ {\prime} (0) | + | z |}{1 + | f ^ {\prime} (0) | | z |}.
+|z|\max\left(0,\frac{|f'(0)|-|z|}{1-|f'(0)||z|}\right)\le |f(z)|\le |z|\frac{|f'(0)|+|z|}{1+|f'(0)||z|}.
 $$
 
 22. 设 $f \in H(B(0,1)), f(B(0,1)) \subset B(0,1)$ . 证明：
@@ -6610,7 +6610,7 @@ $$
 
 设其收敛半径为 $\rho$ ，则当 $|\zeta| < \rho$ ，或者 $|z - z_0| > \frac{1}{\rho}$ 时，上述级数收敛。记 $r = \frac{1}{\rho}$ ，则当 $r < |z - z_0| < \infty$ 时，级数(1)中的负幂项级数收敛. 现在看在什么条件下级数(1)中的两个级数都能收敛.
 
-如果 $R \leqslant r$ ，则当 $|z - z_0| < R$ 时，必有 $|z - z_0| < r$ ，这时级数(1)的第一个级数是收敛的，但第二个级数却发散了。当 $|z - z_0| > r$ 时，必有 $|z - z_0| > R$ ，这时级数(1)的第二个级数收敛而第一个级数发散。所以，两者不能同时收敛。
+如果 $R \leqslant r$ ，则当 $|z - z_0| < R$ 时，必有 $|z - z_0| < r$ ，这时级数(1)的第一个级数是收敛的，但第二个级数却发散了。当 $|z - z_0| > r$ 时，必有 $|z - z_0| > R$ ，这时级数(1)的第二个级数收敛而第一个级数发散。所以，两者不能同时收敛。 （当 $r=R$ 时，公共边界仍可能同时收敛；上述结论仅排除非空开收敛圆环。）
 
 如果 $r < R$ ，则当 $r < |z - z_0| < R$ 时，级数(1)的两个级数都收敛，而且在这个圆环中内闭一致收敛，即级数(1)在上述圆环中内闭一致收敛，根据Weierstrass定理，它的和是圆环中的全纯函数。这样，我们证明了下面的
 
@@ -6700,7 +6700,7 @@ $$
 由多连通域的 Cauchy 积分定理, 得
 
 $$
-\frac {1}{2 \pi \mathrm{i}} \int_ {\gamma_ {1}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {- n + 1}} \mathrm{d} \zeta = \frac {1}{2 \pi \mathrm{i}} \int_ {\gamma_ {\rho}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {- n + i}} \mathrm{d} \zeta = a _ {- n},
+\frac {1}{2 \pi \mathrm{i}} \int_ {\gamma_ {1}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {- n + 1}} \mathrm{d} \zeta = \frac {1}{2 \pi \mathrm{i}} \int_ {\gamma_ {\rho}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {- n + 1}} \mathrm{d} \zeta = a _ {- n},
 $$
 
 $$
@@ -6763,15 +6763,15 @@ $$
 
 (vi) $\sqrt[3]{(z - 1)(z - 2)(z - 3)}, D = B(\infty, 3)$ ; 
 
-(vii) $\sqrt{\frac{z}{(z - 1)(z - 2)}}, D = B(0,2)\sqrt{B(0,1)};$ 
+(vii) $\sqrt{\frac{z}{(z - 1)(z - 2)}}, D = B(0,2)\setminus\overline{B(0,1)};$ 
 
-(viii) $\log \frac{(z - 1)(z - 2)}{(z - 3)(z - 5)}, D = B(0,3) \overline{B(0,2)}$ . 
+(viii) $\log \frac{(z - 1)(z - 2)}{(z - 3)(z - 5)}, D = B(0,3)\setminus\overline{B(0,2)}$ . 
 
 2. 将下列初等函数在指定的域 $D$ 上展开为Laurent级数：
 
 (i) $\frac{1}{z^2(z - 1)}, D = B(1,1)\backslash \{1\}$ ; 
 
-(ii) $\frac{1}{(z - 1)(z - 2)}, D = B(0,2) \overline{B(0,1)}$ ; 
+(ii) $\frac{1}{(z - 1)(z - 2)}, D = B(0,2)\setminus\overline{B(0,1)}$ ; 
 
 (iii) $\operatorname{Log}\left(\frac{z - 1}{z - 2}\right)$ , $D = B(\infty, 2)$ ; 
 
@@ -6781,7 +6781,7 @@ $$
 
 (vi) $\sin \frac{z}{1 - z}, D = B(1, \infty) \setminus \{1\}$ ; 
 
-(vii) $\sqrt{\frac{z}{(z - 1)(z - 2)}}, D = B(0,2) \overline{B(0,1)}$ ; 
+(vii) $\sqrt{\frac{z}{(z - 1)(z - 2)}}, D = B(0,2)\setminus\overline{B(0,1)}$ ; 
 
 (viii) $\mathrm{e}^{\frac{1}{1 - z}}, D = B(\infty, 1)$ . 
 
@@ -6800,7 +6800,7 @@ $$
 4. 设 $0 < r < R < \infty, D = B(0, R) \setminus \overline{B(0, r)}$ . 证明: 若 $f(z)$ $= \sum_{n=-\infty}^{\infty} a_n z^n$ 双全纯地将 $D$ 映为域 $G$ , 则 $G$ 的面积为
 
 $$
-\pi \sum_ {n = - \infty} ^ {\infty} n \left| a _ {n} \right| ^ {2} (R ^ {2 n} - r ^ {2 n}).
+\pi\sum_{\substack{n\in\mathbb Z\\n\ne0}} n|a_n|^2(R^{2n}-r^{2n}).
 $$
 
 5. 证明(面积原理): 若 $f(z) = \frac{1}{z} + \sum_{n=1}^{\infty} a_n z^n$ 是 $B(0,1) \setminus \{0\}$ 上的双全纯映射, 则
@@ -6821,7 +6821,7 @@ $$
 
 (ii) $\frac{|z|}{(1 + |z|)^2} \leqslant |f(z)| \leqslant \frac{|z|}{(1 - |z|)^2}, \forall z \in B(0,1)$ , 特别地, $f(B(0,1)) \supset \frac{1}{4} B(0,1)$ ;
 
-(iii) 上述不等式在异于零处成立, 当且仅当 $f(z) = \frac{z}{(1 - e^{i\theta}z)^2}, \theta \in \mathbb{R}$ .
+(iii) 上述任一上界或下界在某个非零点取等号, 当且仅当 $f(z) = \frac{z}{(1 - e^{i\theta}z)^2}, \theta \in \mathbb{R}$ .
 
 (说明：不等式(i)称为偏差定理；不等式(ii)称为增长定理和 $\frac{1}{4}$ 掩盖定理.)
 
@@ -7014,7 +7014,7 @@ $$
 
 3. 证明: 若 $z_0$ 是全纯函数 $f: B(z_0, r) \setminus \{z_0\} \to C \setminus \{0\}$ 的本性奇点, 则 $z_0$ 也是 $\frac{1}{f(z)}$ 的本性奇点.
 
-4. 设 $R(z)$ 是有理函数, $z_{1}, z_{2}, \cdots, z_{n}$ 是 $R(z)$ 在 $C_{\infty}$ 上的全部不同的极点. 证明: 若 $z_{0}$ 是全纯函数 $f: B(z_{0}, r) \setminus \{z_{0}\} \rightarrow C_{\infty} \setminus \{z_{1}, z_{2}, \cdots, z_{n}\}$ 的本性奇点, 则 $z_{0}$ 也是 $R(f(z))$ 的本性奇点.
+4. 设 $R(z)$ 是非常数有理函数, $z_{1}, z_{2}, \cdots, z_{n}$ 是 $R(z)$ 在 $C_{\infty}$ 上的全部不同的极点. 证明: 若 $z_{0}$ 是全纯函数 $f: B(z_{0}, r) \setminus \{z_{0}\} \rightarrow C_{\infty} \setminus \{z_{1}, z_{2}, \cdots, z_{n}\}$ 的本性奇点, 则 $z_{0}$ 也是 $R(f(z))$ 的本性奇点.
 
 5. 设 $P_{n}(z)$ 和 $Q_{m}(z)$ 分别是 $n$ 次和 $m$ 次多项式, 指出 $\infty$ 是下列有理函数的什么奇点:
 
@@ -7028,7 +7028,7 @@ $$
 
 9. 设 $f$ 是域 $D$ 上的亚纯函数. 证明: 对于任意 $A \in C$ , $\frac{f'(z)}{f(z) - A}$ 也是 $D$ 上的亚纯函数, 并且其极点都是 1 阶的 ( $f$ 为常值函数的情形除外).
 
-10. 证明: 若 $f$ 是域 $D$ 上的亚纯函数, 但不全纯, 则存在 $R > 0$ , 使得 $B(\infty, R) \subset f(D)$ .
+10. 证明: 若 $f$ 是域 $D$ 上的亚纯函数, 但不全纯, 则存在 $R > 0$ , 使得 $B(\infty, R) \subset f(D)$ . （像按黎曼球面计，极点映为无穷远点。）
 
 11. 设 $f$ 在 $\mathbb{C} \setminus \{0\}$ 上全纯，并且 0 和 $\infty$ 都是 $f$ 的本性奇点。证明：若令 $A(r) = \max_{|z| = r} \operatorname{Re} f(z), 0 < r < \infty$ ，则
 
@@ -7100,7 +7100,7 @@ $$
 
 这说明 $z = \infty$ 或是 $f$ 的可去奇点，或是 $f$ 的极点。下面我们将证明，这一事实的逆也成立。
 
-定理5.3.3 若 $z = \infty$ 是亚纯函数 $f$ 的可去奇点或极点，则 $f$ 一定是有理函数.
+定理5.3.3 若 $z = \infty$ 是整个复平面上的亚纯函数 $f$ 的可去奇点或极点，则 $f$ 一定是有理函数.
 
 证 因 $z = \infty$ 是 $f$ 的可去奇点或极点, 故必存在 $R > 0$ , 使得 $f$ 在 $R < |z| < \infty$ 中全纯. 在 $|z| \leqslant R$ 中, $f$ 最多只能有有限个极点. 因若有无穷多个极点 $z_{j}, j = 1,2,\dots$ , 则 $\{z_{j}\}$ 必有收敛的子列 $\{z_{k_j}\}$ , 设其极限为 $a$ , 则 $|a| \leqslant R$ , 显然 $a$ 不是孤立奇点, 这不可能. 今设 $z_{1}, \dots, z_{n}$ 为 $f$ 在 $|z| \leqslant R$ 中的有限个极点, 它们的阶分别为 $m_{1}$ ,$\cdots,m_{n}.f$ 在 $z_{j}(j=1,\cdots,n)$ 附近的 Laurent 展开的主要部分为
 
