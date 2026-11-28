@@ -1275,64 +1275,124 @@ Q=\begin{pmatrix}S&C\\C&-S\end{pmatrix}.
 % SOURCE-CHAPTER 11
 \guidechapter{11}{二次型、合同与惯性指数}{对称矩阵、合同变换、Schur 补}
 \guideitem{块对称矩阵的惯性}{证明}{3}{
-用块合同消元得到 $A\oplus(C-B^{\mathsf T}A^{-1}B)$。若 $A$ 奇异且 $\operatorname{im}B\subseteq\operatorname{im}A$，可用 $A^\dagger B$ 作消元乘子，因为 $AA^\dagger B=B$。
+记 $\operatorname{In}(M)$ 为按正、负、零排列的惯性三元组。若 $A$ 可逆，取可逆块三角矩阵
+\[
+S=\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}.
+\]
+直接相乘得 $S^{\mathsf T}MS=A\oplus(C-B^{\mathsf T}A^{-1}B)$，故由 Sylvester 惯性定律，
+\[
+\operatorname{In}(M)=\operatorname{In}(A)+\operatorname{In}(C-B^{\mathsf T}A^{-1}B).
+\]
+若 $A$ 奇异，只须假设 $\operatorname{im}B\subseteq\operatorname{im}A$，等价于 $AA^\dagger B=B$。此时将 $S$ 中的 $A^{-1}$ 改为对称的 Moore--Penrose 逆 $A^\dagger$，同样直接相乘得到 $A\oplus(C-B^{\mathsf T}A^\dagger B)$，故惯性公式仍成立。若缺少像空间条件，不能直接使用该公式；例如 $A=C=[0], B=[1]$ 时原矩阵惯性为 $(1,1,0)$，而广义 Schur 补公式会错误给出 $(0,0,2)$。
 }
 \guideitem{可逆交叉项的双曲化}{构造}{2}{
-换元 $z=By+\tfrac12 Ax$ 得 $q=2x^{\mathsf T}z$。取和差坐标得到惯性 $(n,n,0)$；全迷向空间在正谱部分的投影单射，最大维数为 $n$。
+令 $z=By+\tfrac12Ax$，因 $B$ 可逆，该换元可逆，逆式为 $y=B^{-1}(z-\tfrac12Ax)$。代入得 $q=2x^{\mathsf T}z$。再令 $r=(x+z)/\sqrt2$、$s=(x-z)/\sqrt2$，得到
+\[
+q=\|r\|^2-\|s\|^2.
+\]
+故惯性为 $(n,n,0)$，原矩阵与标准双曲型合同。若 $L$ 是全迷向子空间，即 $q|_L=0$，则在上述和差坐标中投影到 $r$ 空间是单射：若 $r=0$，由 $q=0$ 得 $s=0$。因此 $\dim L\le n$。原坐标中 $x=0$ 的整个 $y$ 空间即为 $n$ 维全迷向空间，故上界可达。由极化恒等式，二次型在子空间恒零也等价于对应双线性型在该子空间任意两向量间均为零。
 }
 \guideitem{迹二次型的参数惯性}{计算}{3}{
-按标量阵、无迹对称阵、反对称阵正交分解。三部分系数符号分别为 $1+nt$、正、负，对应维数 $1,n(n+1)/2-1,n(n-1)/2$。临界点根基为标量阵。
+作唯一分解 $X=\alpha I+S+K$，其中 $\alpha=\operatorname{tr}X/n$，$S$ 对称且无迹，$K$ 反对称。由于 $\operatorname{tr}(SK)=0$、$\operatorname{tr}S=\operatorname{tr}K=0$，且 $\operatorname{tr}K^2=-\|K\|_F^2$，有
+\[
+q(X)=n(1+nt)\alpha^2+\|S\|_F^2-\|K\|_F^2.
+\]
+这是显式可逆线性分解。对无迹对称部分可取对角无迹空间的任意 Frobenius 正交归一基及 $(E_{ij}+E_{ji})/\sqrt2$（$i<j$）；反对称部分取 $(E_{ij}-E_{ji})/\sqrt2$。令 $p=n(n+1)/2-1$、$r=n(n-1)/2$。当 $t>-1/n$ 时惯性为 $(p+1,r,0)$；当 $t<-1/n$ 时为 $(p,r+1,0)$；当 $t=-1/n$ 时为 $(p,r,1)$，根基恰为 $\mathbb RI$。在非临界点根基为零。这里根基指极化双线性型的核，而非全部零值向量。
 }
 \guideitem{全迷向空间与双曲基}{构造}{3}{
-为给定迷向基 $e_i$ 选配对的 $f_j$，再减去 $\tfrac12\sum_i B(f_i,f_j)e_i$ 使其自配对矩阵为零。把两组所得双曲基互相映射即可。
+记给定双线性型为 $b$，令 $L$ 为 $n$ 维全迷向空间，取基 $e_1,\ldots,e_n$。非退化性使线性泛函 $b(e_i,\cdot)$ 独立，故可选 $f_j$ 使 $b(e_i,f_j)=\delta_{ij}$。置 $G_{ij}=b(f_i,f_j)$，并令
+\[
+f_j'=f_j-\tfrac12\sum_iG_{ij}e_i.
+\]
+由 $b(e_i,e_j)=0$ 及 $G$ 对称，直接计算 $b(e_i,f_j')=\delta_{ij}$、$b(f_i',f_j')=0$。若 $\sum_i a_ie_i+\sum_j c_jf_j'=0$，与各 $e_i$ 配对得 $c_i=0$，再由基独立性得 $a_i=0$。所以这 $2n$ 个向量为基，$L'=\operatorname{span}(f_j')$ 是全迷向补空间，整组基的 Gram 矩阵为 $\begin{psmallmatrix}0&I\\I&0\end{psmallmatrix}$。对另一个给定最大迷向空间重复构造，按对应次序将第一组双曲基映到第二组，所得可逆线性变换保持 Gram 矩阵，因而为等距变换并将两迷向空间互相映射。
 }
 \guideitem{对角二次型在超平面上的惯性}{计算}{3}{
-令 $v=D^{-1}\mathbf1$，则 $v$ 为双线性型的法向量。$s=\mathbf1^{\mathsf T}v$ 非零时从惯性中删去同号的一项；$s=0$ 时限制型有根基 $\mathbb R v$，正负惯性各减一，用含 $v$ 的双曲平面证明。
+令 $D=\operatorname{diag}(a_i)$，其惯性为 $(p,r,0)$。令 $H=\{x:\mathbf1^{\mathsf T}x=0\}$、$v=D^{-1}\mathbf1$、$s=\mathbf1^{\mathsf T}v$。因为 $v^{\mathsf T}Dx=\mathbf1^{\mathsf T}x$，有 $H=v^{\perp_D}$。若 $s\ne0$，则 $q(v)=s$，空间作 $D$ 正交直和 $H\oplus\mathbb Rv$，故 $s>0$ 时限制惯性为 $(p-1,r,0)$，$s<0$ 时为 $(p,r-1,0)$。若 $s=0$，则 $v\in H$，由非退化性可选 $w$ 使 $v^{\mathsf T}Dw=1$，再用 $w-\tfrac12q(w)v$ 替换 $w$，保持配对为一并使其迷向。两者张成惯性 $(1,1,0)$ 的非退化平面 $K$，且 $H=\mathbb Rv\oplus K^{\perp_D}$。故限制惯性为 $(p-1,r-1,1)$，根基为 $\mathbb Rv=\operatorname{span}((a_i^{-1})_i)$。此时必有正负系数，故两个减一的指标均非负。
 }
 \guideitem{正定矩阵束的共同合同}{反例}{3}{
-先以 $A^{-1/2}$ 将 $A$ 化为 $I$，再正交对角化 $B$。不定反例取 $A=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$、$B=\operatorname{diag}(1,-1)$，$A^{-1}B$ 有非实特征值，不能来自两个实对角块。高阶加单位块。
+若 $A>0$，令 $C=A^{-1/2}BA^{-1/2}$，它为实对称矩阵。由谱定理取正交 $Q$ 使 $Q^{\mathsf T}CQ=\Lambda$ 为实对角阵。取 $S=A^{-1/2}Q$，则 $S^{\mathsf T}AS=I$、$S^{\mathsf T}BS=\Lambda$。若只要求 $A$ 可逆，取
+\[
+A_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+B_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+则 $A_0^{-1}B_0=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ 的特征值为 $\pm i$。若存在实可逆 $S$ 使 $S^{\mathsf T}AS=D_1$、$S^{\mathsf T}BS=D_2$ 均为对角阵，则 $S^{-1}A^{-1}BS=D_1^{-1}D_2$ 为实对角阵，矛盾。对高阶情形取 $A=A_0\oplus I_{n-2}$、$B=B_0\oplus I_{n-2}$，非实特征值仍存在，因此各题给定阶数均有反例。
 }
 \guideitem{路径二次型的惯性}{计算}{2}{
-首两个坐标构成一个双曲块，其 Schur 补仍为剩余路径。若总顶点数为 $N$，惯性为 $(\lfloor N/2\rfloor,\lfloor N/2\rfloor,N\bmod2)$。偶数时根空间为零；奇数时剩一个零特征值方向，核向量在奇位置交替取 $\pm1$、偶位置为零。
+记路径顶点数为 $N=n+1$，矩阵主对角全零、相邻上下对角为一。先取前两个坐标的块 $H=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$，其惯性为 $(1,1,0)$。它到剩余坐标的交叉块仅有第二行第一列为一；由于 $H^{-1}=H$ 且该位置对应的对角元为零，Schur 补的修正项为零，余块仍是长度 $N-2$ 的路径邻接矩阵。递归消元，最终得到 $\lfloor N/2\rfloor$ 个双曲块及（$N$ 奇数时）一个零块，故惯性为
+\[
+(\lfloor N/2\rfloor,\lfloor N/2\rfloor,N\bmod2).
+\]
+直接求核：边界方程给 $x_2=x_{N-1}=0$，内部方程给 $x_{j+1}=-x_{j-1}$，故偶阶核为零，奇阶核由 $(1,0,-1,0,1,\ldots,(-1)^{(N-1)/2})^{\mathsf T}$ 张成。取交替符号对角阵 $D=\operatorname{diag}(1,-1,\ldots)$，则 $DAD=-A$，故非零特征值正负成对，和合同消元结果一致。
 }
 \guideitem{互为转置的离对角块}{证明}{2}{
-用左右秩标准形配合分块合同，使 $B$ 化成矩形 $\operatorname{diag}(I_n,0)$。每个非零配对贡献一个二维双曲块。
+设 $B$ 为 $a\times b$ 矩阵、秩为 $n$。由初等行列变换可选可逆 $R,S$，使 $RBS$ 为矩形秩标准形 $J$，即前 $n$ 个对角元为一、其余为零。取块对角可逆矩阵 $P=\operatorname{diag}(R^{\mathsf T},S)$，则
+\[
+P^{\mathsf T}\begin{pmatrix}0&B\\B^{\mathsf T}&0\end{pmatrix}P
+=\begin{pmatrix}0&J\\J^{\mathsf T}&0\end{pmatrix}.
+\]
+重新排列坐标，把每个非零配对的两个坐标放在一起，即得到 $n$ 个 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ 和 $a+b-2n$ 个零方向。每个双曲块用和差坐标化为 $\operatorname{diag}(1,-1)$，因此总惯性为 $(n,n,a+b-2n)$。这是不依赖奇异值分解的显式合同证明。也可从平方的对角块 $BB^{\mathsf T},B^{\mathsf T}B$ 及交替符号相似推出秩为 $2n$、非零谱正负配对，得到同一结论。
 }
 \guideitem{半正定秩一补偿}{计算}{3}{
-在 $u^\perp\oplus\mathbb Ru$ 的正交归一基（末向量为 $u/\|u\|$）中写块为 $\begin{psmallmatrix}C&b\\b^{\mathsf T}&a\end{psmallmatrix}$。必须 $b\in\operatorname{im}C$，此时 Schur 补给 $a+t\|u\|^2\ge b^{\mathsf T}C^\dagger b$。
+在 $u^\perp\oplus\mathbb R u$ 的正交归一基下，取最后一基向量为 $u/\|u\|$，写 $A=\begin{psmallmatrix}C&b\\b^{\mathsf T}&a\end{psmallmatrix}$。题设正好给 $C\succeq0$，更新仅将右下元改为 $a+t\|u\|^2$。若更新半正定，则对 $z\in\ker C$，二次型在 $(sz,1)$ 上为 $2s z^{\mathsf T}b+a+t\|u\|^2$，它对所有实数 $s$ 非负，故 $z^{\mathsf T}b=0$。所以 $b\in(\ker C)^\perp=\operatorname{im}C$ 是必要条件。若满足，配方得
+\[
+q_t(x,y)=(x+C^\dagger by)^{\mathsf T}C(x+C^\dagger by)
++(a+t\|u\|^2-b^{\mathsf T}C^\dagger b)y^2.
+\]
+因此充要条件为 $b\in\operatorname{im}C$ 且 $t\ge(b^{\mathsf T}C^\dagger b-a)/\|u\|^2$。若像空间条件失败，无任何实参数可行；若成立，允许区间包含有限左端点。
 }
 \guideitem{非退化限制与正交补}{证明}{2}{
-给每个 $v$ 解唯一 $w\in W$ 使 $v-w$ 与 $W$ 正交。惯性逐项相减。若 $W$ 退化，则 $W\cap W^\perp$ 含非零根基向量，如双曲平面中的迷向直线。
+定义 $W^{\perp_A}=\{v:w^{\mathsf T}Av=0,\ \forall w\in W\}$。取 $W$ 的基矩阵 $U$，限制非退化等价于 $G=U^{\mathsf T}AU$ 可逆。对任意 $v$，令 $w=UG^{-1}U^{\mathsf T}Av$，则 $w\in W$ 且 $v-w\in W^{\perp_A}$。若 $w\in W\cap W^{\perp_A}$，写 $w=Uc$，得 $Gc=0$，故 $w=0$。从而 $V=W\oplus W^{\perp_A}$，且在拼接基下 $A$ 为两个限制矩阵的直和；因 $A$ 非退化，补空间限制也非退化。若全空间惯性为 $(p,q,0)$、$W$ 的为 $(a,b,0)$，补空间惯性为 $(p-a,q-b,0)$。反例取 $A=\operatorname{diag}(1,-1)$、$W=\mathbb R(1,1)^{\mathsf T}$，则 $W=W^{\perp_A}$，限制为零且不能直和。要满足给定正惯性数，可增添 $p-1$ 个正方向，原迷向直线仍属于交空间。
 }
 \guideitem{取正行列式的合同}{证明}{2}{
-同惯性由 Sylvester 定律给出合同。若乘子行列式负，在标准对角基中加一个保型的单坐标反射。$|\det S|=\sqrt{\det B/\det A}$。
+若 $S^{\mathsf T}AS=B$ 且 $S$ 可逆，Sylvester 惯性定律给两矩阵惯性相同。反之若同惯性，存在可逆 $P,Q$ 使 $P^{\mathsf T}AP=Q^{\mathsf T}BQ=J=\operatorname{diag}(I_p,-I_q)$，则 $S=PQ^{-1}$ 满足所求合同。若 $\det S<0$，在标准基中取 $R=\operatorname{diag}(-1,1,\ldots,1)$，它保持 $J$ 且行列式为 $-1$，改取 $PRQ^{-1}$ 即得到正行列式合同矩阵（正阶情形）。对原等式取行列式得 $(\det S)^2\det A=\det B$，故
+\[
+|\det S|=\sqrt{\det B/\det A}.
+\]
+同惯性且非退化保证行列式比为严格正数。若要求 $\det S>0$，其值即为该正平方根。
 }
 \guideitem{全迷向空间的最大维数}{证明}{3}{
-先商去根基，正负分量间的投影给出维数至多 $\min(p,n)$，成对取和实现。全空间可再加整个根基，达到上界时必须包含它。
+设根基 $Z$ 维数为 $z$，按惯性标准形写 $V=V_+\oplus V_-\oplus Z$，其中正负部分分别维数 $p,n$。对全迷向子空间 $L$，商映射 $V\to V/Z$ 的像仍全迷向；在非退化商空间中，其到正、负部分的投影均为单射（若某一分量为零，另一分量因定号也必须为零）。故 $\dim(L/(L\cap Z))\le\min(p,n)$，从而 $\dim L\le z+\min(p,n)$。在标准形中取正单位向量 $e_i$、负单位向量 $f_i$，则 $\{e_i+f_i:1\le i\le\min(p,n)\}$ 张成全迷向空间，与整个 $Z$ 直和即达到上界。若 $\dim L$ 已达到上界，上述两个维数不等式均必须取等，特别有 $\dim(L\cap Z)=z$，故 $Z\subseteq L$。这一结论也覆盖半正定型和零型。
 }
 \guideitem{用有限点恢复对称矩阵}{构造}{2}{
-二次多项式在开集为零则恒为零。检查 $e_i$ 与 $e_i+e_j$ 得全部对角与交叉系数，所需点数 $n(n+1)/2$ 由对称矩阵空间维数给出下界。
+令 $D=A-B$，它为实对称矩阵。多项式 $x^{\mathsf T}Dx$ 若在非空开集恒零，则其各二阶偏导数在该开集为零，而 Hessian 恒为 $2D$，故 $D=0$。有限检验可取 $e_i$（$1\le i\le n$）及 $e_i+e_j$（$i<j$）：前者给 $D_{ii}=0$，后者给 $D_{ii}+D_{jj}+2D_{ij}=0$，遂全部元素为零。共需 $n(n+1)/2$ 点。最少性：对任意少于该数目的固定检验点，每点只给对称矩阵 $D$ 的一个齐次线性约束；因对称矩阵空间维数为 $n(n+1)/2$，必存在非零 $D$ 满足全部约束。即使固定正定 $A$，取 $B=A-\varepsilon D$（非零且充分小的 $\varepsilon$），仍可令 $B$ 正定并在所有检验点与 $A$ 一致。因此更少的点不可能保证唯一恢复。
 }
 \guideitem{两个线性泛函的乘积}{计算}{1}{
-独立时取两泛函为前两个坐标，$ab$ 给一正一负。若 $u\ne0$ 且 $v=cu$，得到 $c(u^{\mathsf T}x)^2$，按 $c$ 的符号确定单一非零惯性；任一向量为零时二次型全零。
+记环境维数为 $N$。当 $u,v$ 独立时，映射 $x\mapsto(u^{\mathsf T}x,v^{\mathsf T}x)$ 满秩二，可将两线性泛函扩充为一组可逆坐标 $(a,b,z)$。于是 $q=ab=((a+b)/2)^2-((a-b)/2)^2$，惯性为 $(1,1,N-2)$，根基为 $\ker u^{\mathsf T}\cap\ker v^{\mathsf T}$。当 $u\ne0$ 且 $v=cu$ 时，$q=c(u^{\mathsf T}x)^2$；若 $c>0$，惯性为 $(1,0,N-1)$；若 $c<0$，为 $(0,1,N-1)$；若 $c=0$，为 $(0,0,N)$。若 $u=0$，亦为零型。故从独立趋于非零相关时恰有一个原非零惯性方向变为零；趋于至少一向量为零时整个型消失。
 }
 \guideitem{无符号 Laplace 矩阵与二部图}{证明}{2}{
-能量为零当且仅当每条边上端点互为相反数。连通性传播同模取值，存在非零解恰需无奇环，即二部。
+无符号 Laplace 矩阵为 $Q=D+A_G$（$D$ 为度数矩阵，$A_G$ 为邻接矩阵，图无自环），其能量为 $x^{\mathsf T}Qx=\sum_{\{i,j\}\in E}(x_i+x_j)^2\ge0$。因此 $Qx=0$ 当且仅当每条边满足 $x_j=-x_i$。若连通图存在非零核向量，任选非零顶点值 $c$，沿路径传播得所有顶点值均为 $c$ 或 $-c$，且每条边连接异号顶点，故按这两类划分即得二部图。反之若图为二部图，令两部分分别取 $1,-1$，便得到非零核向量。连通性还保证所有核向量由任一顶点值唯一决定，所以二部图时核维数恰为一，非二部图时核为零。单顶点无边情形同样成立。
 }
 \guideitem{限制超平面消去单一负方向}{计算}{3}{
-将 $A$ 分成非退化部分与根基。若 $u$ 有根基分量，可用根基修正任意负方向使其进入超平面，故不行。否则在非退化部分以 $A^\dagger u$ 为型法向，限制半正定恰需 $u^{\mathsf T}A^\dagger u\le0$。
+设 $Z=\ker A$、$V_0=Z^\perp$，则 $A|_{V_0}$ 非退化且负惯性为一。若 $u$ 在 $Z$ 上投影 $u_Z\ne0$，取负方向 $x_-$，用 $z=- (u^{\mathsf T}x_-)\,u_Z/\|u_Z\|^2$ 修正，则 $x_-+z\in u^\perp$ 而其二次型仍为负，故不可能半正定。于是必须 $u\in V_0$。此时 $u^\perp=Z\oplus(V_0\cap u^\perp)$，令 $v=A^\dagger u\in V_0$、$s=u^{\mathsf T}A^\dagger u$，后者超平面是 $v$ 的型正交补。若 $s<0$，删去唯一负方向，限制为正定；若 $s>0$，只删去一正方向，仍有负方向；若 $s=0$，将 $v$ 补成一个双曲平面，其正交补无负方向，限制由该补空间与根基 $\mathbb Rv$ 组成，故半正定。因此全部所求非零 $u$ 恰满足
+\[
+u\in\operatorname{im}A,\qquad u^{\mathsf T}A^\dagger u\le0.
+\]
+零值情形包括新出现的迷向根基，原根基始终保留。
 }
 \guideitem{正定度量的等距矩阵}{证明}{1}{
-$D^{1/2}RD^{-1/2}$ 正交。反过来正交相似即可回拉度量。取 $R=2I$ 即不可能，因为所有特征值模必须为 $1$。
+令 $Q=D^{1/2}RD^{-1/2}$。由 $R^{\mathsf T}DR=D$ 得 $Q^{\mathsf T}Q=I$，故 $Q$ 正交，$R$ 与其相似。反之若 $R=S^{-1}QS$、$Q$ 正交，则 $D=S^{\mathsf T}S>0$ 满足 $R^{\mathsf T}DR=D$，所以在某个正定度量下等距的充要条件是与实正交矩阵相似。特别地，其全部复特征值必须模为一，且在复数域可对角化。取任意正阶的 $R=2I$，虽可逆，但对任意正定 $D$ 都有 $R^{\mathsf T}DR=4D\ne D$，因此是反例。甚至模为一也单独不充分，例如二阶非平凡幺幂 Jordan 块不可与正交矩阵相似。
 }
 \guideitem{矩阵变量的逐列二次型}{计算}{2}{
-迹等于各列在 $(A+A^{\mathsf T})/2$ 下的二次型之和。惯性为该型惯性乘以列数；限制后改用在零坐标和超平面上的压缩型。
+设 $A$ 为 $N$ 阶实矩阵，变量 $X$ 有 $m$ 列（方阵情形 $m=N$）。记 $H=(A+A^{\mathsf T})/2$，将 $X$ 写成列向量 $x_1,\ldots,x_m$。则
+\[
+q(X)=\sum_{j=1}^m x_j^{\mathsf T}Ax_j
+=\sum_{j=1}^m x_j^{\mathsf T}Hx_j.
+\]
+因为反对称部分对二次型无贡献，这就是 $m$ 个 $H$ 型的直和。若 $\operatorname{In}(H)=(p,r,z)$，则全矩阵空间上的惯性为 $(mp,mr,mz)$。若每列元素和均为零，令 $U$ 为 $\mathbf1^\perp$ 的正交归一基矩阵，所有列唯一写为 $x_j=Uy_j$。此时限制型为 $m$ 个 $U^{\mathsf T}HU$ 的直和，若其惯性为 $(p_0,r_0,z_0)$，新惯性恰为 $(mp_0,mr_0,mz_0)$。注意限制型的根基不一定仅是原矩阵根基与超平面的交。
 }
 \guideitem{迷向向量生成双曲面}{构造}{1}{
-取正、负方向 $a,b$，正交并归一到 $q(a)=1,q(b)=-1$。$a\pm b$ 都迷向且交叉配对为 $2$，其张成平面非退化。
+取 $A$ 的单位正、负特征向量 $e,f$，对应特征值分别为 $\alpha>0,\beta<0$，令 $a=e/\sqrt\alpha$、$b=f/\sqrt{-\beta}$。则 $a^{\mathsf T}Aa=1$、$b^{\mathsf T}Ab=-1$、$a^{\mathsf T}Ab=0$。令 $x=a+b$、$y=a-b$，二者非零且独立，计算得
+\[
+x^{\mathsf T}Ax=y^{\mathsf T}Ay=0,\qquad x^{\mathsf T}Ay=2.
+\]
+故所求二维子空间 $K=\operatorname{span}(x,y)$ 上的 Gram 矩阵为 $\begin{psmallmatrix}0&2\\2&0\end{psmallmatrix}$，行列式为 $-4$，非退化且惯性为 $(1,1,0)$。将 $x,y$ 中任一向量适当缩放，可使交叉配对规范为一，从而得到标准双曲基。
 }
 \guideitem{含正定组合的矩阵束}{反例}{3}{
-将正定组合 $D$ 化为 $I$，再对角化与之独立的另一组合。逆命题反例可取 $A=\operatorname{diag}(1,-1,0)$、$B=\operatorname{diag}(0,0,1)$，前两位置不能同时为正。
+设 $D=\alpha A+\beta B>0$，其中 $(\alpha,\beta)\ne(0,0)$。取 $E=-\beta A+\alpha B$，两组合的系数矩阵行列式为 $\alpha^2+\beta^2>0$。由正定矩阵束的共同合同结论，存在可逆 $S$ 使 $S^{\mathsf T}DS=I$、$S^{\mathsf T}ES=\Lambda$ 均为对角矩阵。由于 $A,B$ 是 $D,E$ 的实线性组合，故 $S^{\mathsf T}AS,S^{\mathsf T}BS$ 亦均对角。逆命题不成立：取
+\[
+A=\operatorname{diag}(1,-1,0),\qquad B=\operatorname{diag}(0,0,1).
+\]
+二者非零且线性独立，本身已同时对角化，但任意组合为 $\operatorname{diag}(\alpha,-\alpha,\beta)$，首两对角元不可能同时严格正，故无正定线性组合。这说明正定组合存在是充分条件而非必要条件。
 }
 % SOURCE-CHAPTER 12
 \guidechapter{12}{正定矩阵、Schur 补与矩阵不等式}{对称正定矩阵、谱定理、合同与 Schur 补}
