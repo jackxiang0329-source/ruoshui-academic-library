@@ -14,7 +14,7 @@
 | [徐阳、杨兴云《空间解析几何及其应用》](books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex) | 2 | MD 范围覆盖；原图及终审待完成 |
 | [李养成《空间解析几何（新版）》](books/li-yangcheng-space-analytic-geometry-2007/main.tex) | 1 | 2007 年版；MD 范围覆盖，92 处图待嵌入 |
 | [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；1077/1077 顶层编号阶段性审读；题干与答案编号无缺号、重复；原件及终审待核 |
-| [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个现存顶层题号；第一章107/107，第二章170/170，第三章83/83，第四章前三节54/54；全书阶段性审读414/704；下一断点第四章平面与直线的综合问题；原件待核 |
+| [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个现存顶层题号；第一章107/107，第二章170/170，第三章83/83，第四章88/88；全书阶段性审读448/704；下一断点第五章球面；原件待核 |
 
 ## 编译
 
@@ -202,3 +202,5 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 第六十八轮：第三章第三、四节40题阶段性审读，40个答案原位重整，93项实际SymPy精确断言通过；前三章360/704，余344题，下一断点第四章第一节第1题。全仓按既有口径4208/4552条（含33道例题）；原件、图形及正式编译仍待终验。详见[质检台账](docs/progress.md)。
 
 第六十九轮：第四章前三节54题阶段性审读，54个答案原位重整；169次实际SymPy精确断言通过（含交叉复核，另1次旧答案断言失败后针对性纠正）；全书414/704，余290题，下一断点第四章第四节第1题。全仓按既有口径4262/4552条（含33道例题）；原件、图形及正式编译仍待终验。详见[质检台账](docs/progress.md)。
+
+第七十轮：第四章第四节综合34题阶段性审读，34个答案原位重整，51项实际SymPy精确断言通过；前四章448/704，余256题，下一断点第五章球面第1题。全仓按既有口径4296/4552条（含33道例题）；原件、图形及正式编译仍待终验。详见[质检台账](docs/progress.md)。
