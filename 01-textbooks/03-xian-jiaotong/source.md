@@ -4357,13 +4357,13 @@ $$
 
 立即可得 $\lim_{n \to \infty} a_n = 0$ ，从而推出复数项级数 $\sum_{n=1}^{\infty} a_n$ 收敛的必要条件是 $\lim_{n \to \infty} a_n = 0$ 。
 
-定理三 如果 $\sum_{n=1}^{\infty} |a_n|$ 收敛，那末 $\sum_{n=1}^{\infty} a_n$ 也收敛，且不等式 $\left| \sum_{n=1}^{\infty} a_n \right| \leqslant \sum_{n=1}^{\infty} |a_n|$ 成立。
+定理三 如果 $\sum_{n=1}^\infty|\alpha_n|$ 收敛，则 $\sum_{n=1}^\infty\alpha_n$ 收敛，且 $|\sum_{n=1}^\infty\alpha_n|\le\sum_{n=1}^\infty|\alpha_n|$。
 
 [证] 由于 $\sum_{n=1}^{\infty} |a_n| = \sum_{n=1}^{\infty} \sqrt{a_n^2 + b_n^2}$ ，
 
 而 $|a_n| \leqslant \sqrt{a_n^2 + b_n^2}, |b_n| \leqslant \sqrt{a_n^2 + b_n^2}$ ，
 
-根据实数项级数的比较准则，可知级数 $\sum_{n=1}^{\infty} |a_n|$ 及 $\sum_{n=1}^{\infty} |b_n|$ 都收敛，因而 $\sum_{n=1}^{\infty} a_n$ 和 $\sum_{n=1}^{\infty} b_n$ 也都收敛。由定理二，可知 $\sum_{n=1}^{\infty} a_n$ 是收敛的。由对于级数 $\sum_{n=1}^{\infty} a_n$ 与 $\sum_{n=1}^{\infty} |a_n|$ 的部分和成立的不等式 $\left| \sum_{k=1}^{n} a_k \right| \leqslant \sum_{k=1}^{n} |a_k|$ ，
+由 $|a_n|,|b_n|\le|\alpha_n|$ 知两实部、虚部级数绝对收敛，故 $\sum\alpha_n$ 收敛。对有限部分和应用三角不等式 $|\sum_{k=1}^n\alpha_k|\le\sum_{k=1}^n|\alpha_k|$，
 
 可以得出： $\lim_{n \to \infty} \left| \sum_{k=1}^{n} a_k \right| \leqslant \lim_{n \to \infty} \sum_{k=1}^{n} |a_k|$ 或 $\left| \sum_{k=1}^{\infty} a_k \right| \leqslant \sum_{k=1}^{\infty} |a_k|$ 。
 
@@ -4534,7 +4534,7 @@ $$
 
 3. 收敛半径的求法 关于幂级数(4.2.3)的收敛半径的求法,我们有
 
-定理二（比值法） 如果 $\lim_{n\to \infty}\left|\frac{c_{n + 1}}{c_n}\right| = \lambda \neq 0$ ，那末收敛半径 $R = \frac{1}{\lambda}.$ 
+定理二（比值法） 若 $c_n$ 最终非零且 $\lim_{n\to\infty}|c_{n+1}/c_n|=\lambda$（含0、无穷），则 $R=1/\lambda$，约定 $1/0=\infty,\ 1/\infty=0$。
 
 [证] 由于
 
@@ -4556,14 +4556,14 @@ $$
 
 我们必须注意, 定理中的极限是假定存在的而且不为零. 如果 $\lambda = 0$ , 那末对任何 $z$ , 级数 $\sum_{n=0}^{\infty} |c_n| |z|^n$ 收敛, 从而级数 $\sum_{n=0}^{\infty} c_n z^n$ 在复平面内处处收敛, 即 $R = \infty$ . 如果 $\lambda = +\infty$ , 那末对于复平面内除 $z = 0$ 以外的一切 $z$ , 级数 $\sum_{n=0}^{\infty} |c_n| |z|^n$ 都不收敛. 因此 $\sum_{n=0}^{\infty} c_n z^n$ 也不能收敛, 即 $R = 0$ . 否则, 根据阿贝尔定理将有 $z \neq 0$ 使得级数 $\sum_{n=0}^{\infty} |c_n| |z|^n$ 收敛.
 
-定理三(根值法) 如果 $\lim_{n\to \infty}\sqrt[n]{|c_n|} = \mu \neq 0$ ，那末收敛半径 $R = \frac{1}{\mu}$ 
+定理三（Cauchy–Hadamard公式） $R=1/\limsup_{n\to\infty}|c_n|^{1/n}$，约定 $1/0=\infty,\ 1/\infty=0$。
 
 证明从略.
 
 例2 求下列幂级数的收敛半径：
 
 1) $\sum_{n=1}^{\infty} \frac{z^n}{n^3}$ (并讨论在收敛圆周上的情形);
-2) $\sum_{n=1}^{\infty} \frac{(z-1)^n}{n_n}$ (并讨论 $z=0,2$ 时的情形);
+2) $\sum_{n=1}^{\infty}(z-1)^n/n$（并讨论 $z=0,2$ 时的情形；依据原解修正分母识别错误）；
 3) $\sum_{n=0}^{\infty} (\cos i n) z^n$ .
 
 [解] 1）因为 $\lim_{n\to \infty}\left|\frac{c_{n + 1}}{c_n}\right| = \lim_{n\to \infty}\left(\frac{n}{n + 1}\right)^3 = 1,$ 
@@ -4588,7 +4588,7 @@ $$
 那末在以原点为中心, $r_{1},r_{2}$ 中较小的一个为半径的圆内,这两个幂级数可以象多项式那样进行相加、相减、相乘,所得到的幂级数的和函数分别就是 $f(z)$ 与 $g(z)$ 的和、差与积.在各种情形,所得到的幂级数的收敛半径大于或等于 $r_{1}$ 与 $r_{2}$ 中较小的一个.也就是
 
 $$
-f (z) \pm g (z) = \sum_ {n = 0} ^ {\infty} a _ {n} z ^ {n} \pm \sum_ {n = 0} ^ {\infty} b _ {n} z ^ {n} = \sum_ {n = 0} ^ {\infty} \left(a _ {n} \pm b _ {n}\right) \frac {F}{\Lambda}, | z | <   R,
+f(z)\pm g(z)=\sum_{n=0}^\infty(a_n\pm b_n)z^n,\qquad |z|<R,
 $$
 
 $$
@@ -4661,7 +4661,7 @@ $$
 3) $f(z)$ 在收敛圆内可以逐项积分，即
 
 $$
-\int_ {C} f (z) d z = \sum_ {n = 0} ^ {\infty} c _ {n} \int_ {C} (z - a) ^ {n} d z, \quad C \in | z - a | <   R.
+\int_C f(z)\,dz=\sum_{n=0}^\infty c_n\int_C(z-a)^n\,dz,\quad C\subset\{|z-a|<R\}\text{ 为分段光滑曲线}.
 $$
 
 或
@@ -4739,7 +4739,7 @@ $$
 
 从以上的讨论,我们得到下面的定理(泰勒展开定理)
 
-定理 设 $f(z)$ 在区域 $D$ 内解析, $z_0$ 为 $D$ 内的一点, $d$ 为 $z_0$ 到 $D$ 的边界上各点的最短距离, 那末当 $|z - z_0| < d$ 时,
+定理 设 $f$ 在域 $D$ 内解析，$z_0\in D$，$d=\operatorname{dist}(z_0,\mathbb C\setminus D)$（$D=\mathbb C$ 时 $d=\infty$），则当 $|z-z_0|<d$ 时，
 
 $$
 f (z) = \sum_ {n = 0} ^ {\infty} c _ {n} (z - z _ {0}) ^ {n}
@@ -4929,7 +4929,7 @@ $$
 \begin{array}{r l} (1 + z) ^ {\alpha} & = 1 + \alpha z + \frac {\alpha (\alpha - 1)}{2 !} z ^ {2} + \frac {\alpha (\alpha - 1) (\alpha - 2)}{3 !} z ^ {3} + \dots \\ & \quad + \frac {\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n !} z ^ {n} + \dots , | z | <   1. \end{array}\tag{4.3.10}
 $$
 
-[解法2] 直接从 $f(z) = e^{\mathrm{oln}(1 + z)}$ 算出泰勒展开式的系数．为了方便，设
+[解法2] 直接从 $f(z)=e^{\alpha\ln(1+z)}$ 算出泰勒展开式系数。
 
 $$
 \varphi (z) = \ln (1 + z), \quad 1 + z = e ^ {\varphi (z)},
@@ -5065,7 +5065,7 @@ $$
 c _ {n} = \frac {1}{2 \pi i} \oint_ {C} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} d \zeta . (n = 0, \pm 1, \pm 2, \dots)
 $$
 
-这里 C 为在圆环域内绕 $z_{0}$ 的任何一条正向简单闭曲线.
+这里 $C$ 为圆环域内绕 $z_0$ 一周的正向分段光滑简单闭曲线。
 
 [证] 设 $z$ 为圆环域内的任一点，在圆环域内作以 $z_0$ 为中心的正向圆周 $K_{1}$ 与 $K_{2}, K_{2}$ 的半径 $R$ 大于 $K_{1}$ 的半径 $r$ ，且使 $z$ 在 $K_{1}$ 与 $K_{2}$ 之间（图4.5）。于是由柯西积分公式（参看第三章习题第18题）得
 
@@ -5079,7 +5079,7 @@ $$
 \frac {1}{2 \pi i} \oint_ {K _ {2}} \frac {f (\zeta)}{\zeta - z} d \zeta = \sum_ {n = 0} ^ {\infty} \left[ \frac {1}{2 \pi i} \oint_ {K _ {2}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} d \zeta \right] (z - z _ {0}) ^ {n}.
 $$
 
-应当指出，在这里不能对 $\frac{1}{2\pi i}\oint_{K_2}\frac{f(\zeta)}{(\zeta - z_0)^{n + 1}} d\zeta$ 应用高阶导数公式，它并不等于 $\frac{f^{(n)}(z_0)}{n!}$ ，因为这时函数 $f(z)$ 在 $K_{2}$ 内不是处处解析的.再来考虑第二个积分 $-\frac{1}{2\pi i}\oint_{K_1}\frac{f(\zeta)}{\zeta - z} d\zeta .$ 由于积分变量 $\zeta$ 取在
+这里不能一般地将积分系数等同于 $f^{(n)}(z_0)/n!$，除非已知 $f$ 在相应闭内部邻域全纯。再考虑第二个积分 $-\frac{1}{2\pi i}\oint_{K_1}\frac{f(\zeta)}{\zeta-z}\,d\zeta$。积分变量 $\zeta$ 取在
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/54c34828-a867-41c4-a381-3bdf9987c907/22a2a8fb8cd9629c17228e446d9d9063a3b611ddf52e43f6b1f8f372f9be47c8.jpg)
 
@@ -5121,7 +5121,7 @@ $$
 因为 $\lim_{N\to \infty}q^{N} = 0$ ，所以 $\lim_{N\to \infty}R_N(z) = 0$ ，从而有
 
 $$
-- \frac {1}{2 \pi i} \oint_ {K _ {1}} \frac {f (\zeta)}{\zeta - z} d \zeta = \sum_ {n = 1} ^ {\infty} \left[ \frac {1}{2 \pi i} \oint_ {K _ {1}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {- n + 1}} d \zeta \right] (z - z _ {0}) ^ {- n}.
+-\frac1{2\pi i}\oint_{K_1}\frac{f(\zeta)}{\zeta-z}\,d\zeta=\sum_{n=1}^\infty\left[\frac1{2\pi i}\oint_{K_1}f(\zeta)(\zeta-z_0)^{n-1}\,d\zeta\right](z-z_0)^{-n}.
 $$
 
 综上所述,我们有
@@ -5137,7 +5137,7 @@ c _ {n} = \frac {1}{2 \pi i} \oint_ {K _ {2}} \frac {f (\zeta)}{(\zeta - z _ {0}
 $$
 
 $$
-c _ {- n} = \frac {1}{2 \pi i} \oint_ {K _ {1}} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {- n + 1}} d \zeta , (n = 1, 2, \dots)\tag{4.4.7}
+c_{-n}=\frac1{2\pi i}\oint_{K_1}\frac{f(\zeta)}{(\zeta-z_0)^{1-n}}\,d\zeta,\quad n=1,2,\ldots.\tag{4.4.7}
 $$
 
 级数(4.4.5)的系数由不同的式子(4.4.6)与(4.4.7)表出．如果在圆环域内取绕 $z_{0}$ 的任何一条正向简单的闭曲线C(图4.6)，那末根据闭路变形原理，这两个式子可用一个式子来表示：
@@ -5148,7 +5148,7 @@ $$
 
 [证毕]
 
-公式(4.4.5)称为函数 $f(z)$ 在以 $z_0$ 为中心的圆环域: $R_1 < |z - z_0| < R_2$ 内的洛朗(Laurent)展开式, 它右端的级数称为 $f(z)$ 在此圆环域内的洛朗级数. 级数中正整次幂部分和负整次幂部分分别称为洛朗级数的解析部分和主要部分. 在许多应用中, 往往需要把在某点 $z_0$ 不解析但在 $z_0$ 的去心邻域内解析的函数 $f(z)$ 展开成级数, 那末就利用洛朗级数来展开.
+公式(4.4.5)为洛朗展开式，其中非负整数幂（含常数项）为解析部分，负整数幂为主要部分。
 
 另外，一个在某一圆环域内解析的函数展开为含有正、负幂项的级数是唯一的，这个级数就是 $f(z)$ 的洛朗级数。
 
@@ -5161,7 +5161,7 @@ $$
 图4.6
 
 
-展成了由正、负幂项组成的级数： $f(z) = \sum_{n = -\infty}^{\infty}a_n(z - z_0)^n$ ，并设 $C$ 为圆环域内任何一条正向简单闭曲线， $\zeta$ 为 $C$ 上任一点，那末
+设另一个洛朗级数在该圆环内正负两部分分别收敛，故在中间圆周上一致绝对收敛。取绕中心一周的正向圆 $C$，有
 
 $$
 f (\zeta) = \sum_ {n = - \infty} ^ {\infty} a _ {n} (\zeta - z _ {0}) ^ {n}.
@@ -5185,7 +5185,7 @@ $$
 
 其中 $C$ 为圆环域内的任意一条简单闭曲线.
 
-当 $n + 3 \leqslant 0$ ，即 $n \leqslant -3$ 时，由于 $e^z z^{-n-3}$ 在圆环域内解析，故由柯西-古萨基本定理知， $c_n = 0$ ，即 $c_{-3} = 0, c_{-4} = 0, \cdots$ . 当 $n \geqslant -2$ 时，由高阶导数公式知
+当 $n\le-3$ 时，$e^\zeta\zeta^{-n-3}$ 在闭曲线内部也是整函数，故由柯西定理 $c_n=0$。当 $n\ge-2$ 时用高阶导数公式：
 
 $$
 c _ {n} = \frac {1}{2 \pi i} \oint_ {C} \frac {e ^ {\zeta}}{\zeta^ {n + 3}} d \zeta = \frac {1}{(n + 2) !} (e ^ {\zeta}) ^ {(n + 2)} | _ {\zeta = 0} = \frac {1}{(n + 2) !},
@@ -5335,7 +5335,7 @@ $$
 c _ {- 1} = \frac {1}{2 \pi i} \oint_ {c} f (z) d z \quad \text {或} \quad \oint_ {c} f (z) d z = 2 \pi i c _ {- 1}, (4. 4. 1 2)
 $$
 
-其中 $C$ 为圆环域 $R_{1} < |z - z_{0}| < R_{2}$ 内的任何一条简单闭曲线，$f(z)$ 在此圆环域内解析．从(4.4.12)式看，计算积分可转化为求被积函数的洛朗展开式中 $z$ 的负一次幂项的系数 $c_{-1}$ 
+其中 $C$ 为圆环域内绕中心一周的正向分段光滑简单闭曲线；一般闭路的积分为 $2\pi i\,\operatorname{Ind}(C,z_0)c_{-1}$。
 
 例3 求下列各积分的值：
 1) $\oint_{|z|=3}\frac{1}{z(z+1)(z+4)}dz;$ 2) $\oint_{|z|=2}\frac{ze^{\frac{1}{z}}}{1-z}dz.$ 
@@ -5364,7 +5364,7 @@ $$
 
 1. 数列 $\alpha_{n}=a_{n}+ib_{n}(n=1,2,\cdots)$ 和级数 $\sum_{n=1}^{\infty}\alpha_{n}$ 的收敛定义与实数域内数列和级数的收敛定义完全类似.
 
-数列 $\alpha_{n}=a_{n}+b_{n}$ 收敛的充要条件是实数列 $a_{n}$ 和 $b_{n}$ 同时收敛。
+数列 $\alpha_n=a_n+ib_n$ 收敛的充要条件是实数列 $a_n,b_n$ 同时收敛。
 级数 $\sum_{n=1}^{\infty}\alpha_{n}$ 收敛的充要条件是 $\sum_{n=1}^{\infty}a_{n}$ 和 $\sum_{n=1}^{\infty}b_{n}$ 同时收敛。 $\lim_{n\to\infty}\alpha_{n}=0$ 是级数 $\sum_{n=1}^{\infty}\alpha_{n}$ 收敛的必要条件。
 如果级数 $\sum_{n=1}^{\infty}\left|\alpha_{n}\right|=\sum_{n=1}^{\infty}\sqrt{a_{n}^{2}+b_{n}^{2}}$ 收敛，那末 $\sum_{n=1}^{\infty}\alpha_{n}$ 必收敛，称为绝对收敛。 $\sum_{n=1}^{\infty}\alpha_{n}$ 绝对收敛的充要条件是 $\sum_{n=1}^{\infty}a_{n}$ 和 $\sum_{n=1}^{\infty}b_{n}$ 同时绝对收敛。
 
@@ -5386,7 +5386,7 @@ $$
 
 2）根值法 如果 $\lim_{n\to \infty}\sqrt[n]{|c_n|} = \mu \neq 0$ ，那末收敛半径 $R = \frac{1}{\mu}$ 如果 $\lambda = 0$ 或 $\mu = 0$ ，那末 $R = \infty$ ；如果 $\lambda = \infty$ 或 $\mu = \infty$ ，那末 $R = 0$ 
 
-## 3. 幕级数的性质
+## 3. 幂级数的性质
 
 1) 设幂级数 $\sum_{n=0}^{\infty} a_n z^n$ 与 $\sum_{n=0}^{\infty} b_n z^n$ 的收敛半径分别为 $R_1$ 与 $R_2$ , 并设 $R = \min(R_1, R_2)$ , 那末当 $|z| < R$ 时, 有
 
@@ -5472,16 +5472,16 @@ $$
 
 1. 下列数列 $\{\alpha_{n}\}$ 是否收敛？如果收敛，求出它们的极限：
 
-1) $\alpha_{n} = \frac{1 + ni}{1 - mi}$ ; 2) $\alpha_{n} = \left(1 + \frac{i}{2}\right)^{-n}$ ; 3) $\alpha_{n} = (-1)^{n} + \frac{i}{n + 1}$ ; 4) $\alpha_{n} = e^{-n\pi i / 2}$ ; 5) $\alpha_{n} = \frac{1}{n} e^{-n\pi i / 2}$ . 
+1) $\alpha_n=(1+ni)/(1-mi)$（分母指标疑为 $n$，原答案支持此读法；若 $m$ 固定则发散，待核原页）；2) $\alpha_n=(1+i/2)^{-n}$；3) $\alpha_n=(-1)^n+i/(n+1)$；4) $\alpha_n=e^{-n\pi i/2}$；5) $\alpha_n=n^{-1}e^{-n\pi i/2}$。
 
 2. 证明：
 
 $$
-\lim _ {n \rightarrow \infty} a ^ {n} = \left\{\begin{array}{l l}0,&| \alpha | <   1,\\\infty ,&| \alpha | > 1,\\1,&\alpha = 1,\\\text {不存在,} | \alpha | = 1, \alpha \neq 1.\end{array}\right.
+\lim_{n\to\infty}\alpha^n=\begin{cases}0,&|\alpha|<1,\\\infty\text{（扩充平面）},&|\alpha|>1,\\1,&\alpha=1,\\\text{不存在},&|\alpha|=1,\ \alpha\ne1.\end{cases}
 $$
 
 3. 判别下列级数的绝对收敛性与收敛性：
-1) $\sum_{n=1}^{\infty}\frac{i^{n}}{n};$ 2) $\sqrt{\sum_{n=2}^{\infty}\frac{i^{n}}{\ln n}};$ 3) $\sum_{n=0}^{\infty}\frac{(6+5i)^{n}}{8^{n}};$ 4) $\sqrt{\sum_{n=0}^{\infty}\frac{\cos in}{2^{n}}}$ 
+1) $\sum_{n=1}^\infty i^n/n$；2) $\sum_{n=2}^\infty i^n/\ln n$；3) $\sum_{n=0}^\infty(6+5i)^n/8^n$；4) $\sum_{n=0}^\infty\cos(in)/2^n$。（第2、4小问根号据审敛题意及答案判为OCR残余，待核。）
 
 4. 下列说法是否正确？为什么？
 1）每一个幂级数在它的收敛圆周上处处收敛；
@@ -5492,11 +5492,11 @@ $$
 
 6. 求下列幂级数的收敛半径：
 1) $\sum_{n=1}^{\infty}\frac{z^{n}}{n^{p}}(p \text{ 为正整数})$ ; 2) $\sum_{n=1}^{\infty}\frac{(n!)^{2}}{n^{n}}z^{n}$ ;
-3) $\sum_{n=0}^{\infty}(1+i)^{n}z^{n};$ 4) $\sum_{n=1}^{\infty}e^{i\frac{\pi}{n}}z^{n};$ 5) $\sum_{n=1}^{\infty}\mathrm{ch}\left(\frac{i}{n}\right)(z-1)^{n};$ 6) $\sum_{n=1}^{\infty}\left(\frac{z}{\ln in}\right)^{n}.$ 
+3) $\sum_{n=0}^{\infty}(1+i)^{n}z^{n};$ 4) $\sum_{n=1}^{\infty}e^{i\frac{\pi}{n}}z^{n};$ 5) $\sum_{n=1}^{\infty}\mathrm{ch}\left(\frac{i}{n}\right)(z-1)^{n};$ 6) $\sum_{n=1}^{\infty}\left(\frac{z}{\ln(in)}\right)^{n}（按复对数的任意值选择，待核原页）。$
 
-7. 如果 $\sum_{n=0}^{\infty} c_n z^n$ 的收敛半径为 $R$ , 证明 $\sum_{n=0}^{\infty} (\operatorname{Rec}_n) z^n$ 的收敛半径 $\geqslant R$ . [提示: $\left| (\operatorname{Rec}_n) z^n \right| < |c_n| |z|^n$ ]
+7. 若 $\sum c_nz^n$ 的收敛半径为 $R$，证明 $\sum(\operatorname{Re}c_n)z^n$ 的收敛半径不小于 $R$。提示：$|(\operatorname{Re}c_n)z^n|\le |c_n||z|^n$。
 
-8. 证明: 如果 $\lim_{n\to \infty}\frac{c_{n+1}}{c_n}$ 存在 $(\neq \infty)$ , 下列三个幂级数有相同的收敛半径
+8. 证明下列三个幂级数有相同收敛半径（原题假设系数比值极限存在，实际上此假设可去）：
 
 $$
 \sum c _ {n} z ^ {n}; \quad \sum \frac {c _ {n}}{n + 1} z ^ {n + 1}; \quad \sum n c _ {n} z ^ {n - 1}.
@@ -5561,7 +5561,7 @@ $$
 \sum_ {n = 0} ^ {\infty} k ^ {n} \sin (n + 1) \theta = \frac {\sin \theta}{1 - 2 k \cos \theta + k ^ {2}};   \sum_ {n = 0} ^ {\infty} k ^ {n} \cos (n + 1) \theta = \frac {\cos \theta - k}{1 - 2 k \cos \theta + k ^ {2}}.
 $$
 
-[提示: 对 $|z| > k$ 展开 $(z - k)^{-1}$ 成洛朗级数, 并在展开式的结果中置 $z = e^{i\theta}$ , 再令两边的实部与实部相等, 虚部与虚部相等.]
+提示：对 $|z|>|k|$ 展开 $(z-k)^{-1}$，或直接展开 $e^{i\theta}/(1-ke^{i\theta})$ 后取实、虚部。
 
 19. 如果 $C$ 为正向圆周 $|z| = 3$ ，求积分 $\int_{C} f(z) dz$ 的值。设 $f(z)$ 为：
 
@@ -5569,7 +5569,7 @@ $$
 \frac {1}{z (z + 2)}; \textcircled {2} \frac {z + 2}{(z + 1) z}; 3) \frac {1}{z (z + 1) ^ {2}}; \textcircled {4} \frac {z}{(z + 1) (z + 2)}.
 $$
 
-20. 试求积分 $\oint_{C} \left( \sum_{n=-2}^{n} z^n \right) dz$ 的值, 其中 $C$ 为单位圆 $|z| = 1$ 内的任何一条不经过原点的简单闭曲线.
+20. 试求 $\oint_C(\sum_{n=-2}^{N}z^n)\,dz$，其中 $C$ 为单位圆内不经过原点的分段光滑简单闭曲线。（上限原识别为 $n$，按整数 $N\ge-1$ 或无穷上限分别解释，待核原页。）
 
 ## 第五章 留 数
 
@@ -9350,7 +9350,7 @@ $$
 
 ## 第四章
 
-1. 1）收敛，极限为-1；
+1. 1）若分母指标为 $n$，收敛且极限为 $-1$；若 $m$ 固定，则模趋无穷、发散。
 2）收敛，极限为0；
 3）发散；
 4）发散；
@@ -9384,7 +9384,7 @@ $$
 
 7) $1 - z - \frac{1}{2!} z^2 -\frac{1}{3!} z^3 +\dots ,R = 1;$ 
 
-8) $\sin1+\cos1\cdot z+\left(\cos1-\frac{1}{2}\sin1\right)z^{2}+\left(\frac{5}{6}\cos1-\sin1\right)z^{3}+\cdots,$ R=1; 
+8) $\sin1+(\cos1)z+(\cos1-\tfrac12\sin1)z^2+(\tfrac56\cos1-\sin1)z^3+\cdots$，$R=1$。
 
 12. 1) $\sum_{n=1}^{\infty} (-1)^{n-1} \frac{(z-1)^n}{2^n}, R=2$ ; 
 
@@ -9413,7 +9413,7 @@ $$
 $$
 
 $$
-1 - \frac {1}{z} - \frac {1}{2 ! z ^ {2}} - \frac {1}{3 ! z ^ {3}} + \frac {1}{4 ! z ^ {4}} + \dots ;
+1-\frac1z-\frac1{2z^2}-\frac1{6z^3}+\frac1{24z^4}+\cdots,\quad |z|>1;
 $$
 
 $$
@@ -9425,11 +9425,11 @@ $$
 $$
 
 $$
-6) - \sum_ {n = 0} ^ {\infty} (- 1) ^ {n}, \frac {1}{(2 n + 1) !} \cdot \frac {1}{(z - 1) ^ {2 n + 1}};
+6)\quad-\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!(z-1)^{2n+1}},\quad0<|z-1|<\infty;
 $$
 
 $$
-1 - \frac {3}{2} \sum_ {n = 0} ^ {\infty} \frac {1}{4 ^ {n}} z ^ {n} - 2 \sum_ {n = - 1} ^ {- \infty} \frac {1}{3 ^ {n + 1}} z ^ {n}, 3 <   | z | <   4; \tag {7}
+1-\frac32\sum_{n=0}^\infty\frac{z^n}{4^n}-2\sum_{n=0}^\infty3^nz^{-n-1},\quad3<|z|<4;
 $$
 
 $$
@@ -9438,7 +9438,7 @@ $$
 
 19. 1) 0; 2) $2\pi i$ ; 3) 0; 4) $2\pi i$ . 
 
-20. $2\pi i$ 
+20. 当 $N\ge-1$（或无穷上限）时积分为 $2\pi i\operatorname{Ind}(C,0)$：正向包围0为 $2\pi i$，反向包围为 $-2\pi i$，不包围为0。若 $N<-1$ 则积分为0。
 
 ## 第五章
 
