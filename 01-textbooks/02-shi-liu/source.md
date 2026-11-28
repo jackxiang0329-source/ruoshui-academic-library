@@ -4553,7 +4553,7 @@ $$
 定义 $\mathrm{d}^2\omega = \mathrm{d}(\mathrm{d}\omega)$ . 当 $\omega$ 是一 $C^2$ 函数时, 由(1)式和(2)式, 得
 
 $$
-\begin{array}{r l} d ^ {2} \omega & = d (d \omega) \\ & = d \left(\frac {\partial \omega}{\partial z} d z + \frac {\partial \omega}{\partial \bar {z}} d \bar {z}\right) \\ & = \left(\frac {\partial^ {2} \omega}{\partial \bar {z} \partial z} - \frac {\partial^ {2} \omega}{\partial z \partial \bar {z}}\right) d z \wedge d \bar {z} \\ & = 0. \end{array}\tag{4}
+d^2 h=d(dh)=(h_{z\bar z}-h_{\bar z z})\,d\bar z\wedge dz=0\qquad(h\in C^2).\tag{4}
 $$
 
 当 $\omega$ 是一个一次微分形式时，由(2)式知 $d\omega$ 是一个二次微分形式，由(3)式即知 $d^2\omega = 0$ 。当 $\omega$ 是一个二次微分形式时，由(3)式知$d^{2}\omega=0$ . 总之, 不论 $\omega$ 是零次、一次或二次微分形式, 都有 $d^{2}\omega=0$ , 所以 $d^{2}=0$ .
@@ -4667,7 +4667,7 @@ $$
 \lim _ {\eta \rightarrow 0} \int_ {\partial B _ {\eta}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta = 2 \pi \mathrm{i} f (z).\tag{14}
 $$
 
-另一方面，由于 $\frac{\partial f}{\partial \xi}$ 在 $\overline{B}_{\eta}$ 上连续，故有常数 $M$ ，使得 $\left|\frac{\partial f}{\partial\xi}\right| \leqslant M$ 在 $\overline{B}_{\eta}$ 上成立.于是
+另一方面，由于 $\frac{\partial f}{\partial\bar\zeta}$ 在 $\overline{B}_{\eta}$ 上连续，故有常数 $M$ ，使得 $\left|\frac{\partial f}{\partial\bar\zeta}\right| \leqslant M$ 在 $\overline{B}_{\eta}$ 上成立.于是
 
 $$
 \begin{array}{r l}\left| \int_ {B _ {\eta}} \frac {\partial f}{\partial \bar {\zeta}} \frac {1}{\zeta - z} \mathrm{d} \bar {\zeta} \wedge \mathrm{d} \zeta \right|&\leqslant 2 \int_ {B _ {\eta}} \left| \frac {\partial f}{\partial \bar {\zeta}} \right| \frac {1}{| \zeta - z |} \mathrm{d} A\\&\leqslant 4 M \pi \eta\\&\rightarrow 0 (\eta \rightarrow 0).\end{array}
@@ -4681,7 +4681,7 @@ $$
 
 在等式(13)两端令 $\eta \to 0$ ，并利用(14)式和(15)式，即得所要证明的公式(11). □
 
-如果 $f \in H(D)$ , 那么由 Cauchy-Riemann 方程, $\frac{\partial f}{\partial \zeta} = 0$ , 这时公式(11)右端的第二项就消失了, 公式(11)就是 Cauchy 积分公式. 所以, 公式(11)是 Cauchy 积分公式在 $C^1$ 函数类中的推广, 有时也称为非齐次 Cauchy 积分公式.
+如果 $f \in H(D)$ , 那么由 Cauchy-Riemann 方程, $\frac{\partial f}{\partial \bar\zeta} = 0$ , 这时公式(11)右端的第二项就消失了, 公式(11)就是 Cauchy 积分公式. 所以, 公式(11)是 Cauchy 积分公式在 $C^1$ 函数类中的推广, 有时也称为非齐次 Cauchy 积分公式.
 
 公式(11)首先是由 Pompeiu 在 1912 年证明的(所以有时也称之为 Pompeiu 公式),但长期以来似乎被人们遗忘了.直到 1950 年,Grothendieck 和 Dolbeault 用它来解 $\bar{\partial}$ 方程时,人们才发现它的意义所在.这就是我们在下一节中要讨论的内容.
 
@@ -4712,7 +4712,7 @@ $$
 $$
 
 $$
-\begin{array}{r l} & {\iint_ {D} (u (z) \Delta v (z) - v (z) \Delta u (z)) \mathrm{d} x \mathrm{d} y} \\ & {\qquad = \iint_ {\partial D} \left(u (z) \frac {\partial v (z)}{\partial n} - v (z) \frac {\partial u (z)}{\partial n}\right) | \mathrm{d} z |.} \end{array} \tag {ii}
+\begin{array}{r l} & {\iint_ {D} (u (z) \Delta v (z) - v (z) \Delta u (z)) \mathrm{d} x \mathrm{d} y} \\ & {\qquad = \int_ {\partial D} \left(u (z) \frac {\partial v (z)}{\partial n} - v (z) \frac {\partial u (z)}{\partial n}\right) | \mathrm{d} z |.} \end{array} \tag {ii}
 $$
 
 4. 设 $D$ 是由有限条可求长简单闭曲线围成的域, $f$ 在 $\overline{D}$ 上全纯, $z \in D$ . 证明:
@@ -4726,7 +4726,7 @@ $$
 所谓一维 $\bar{\partial}$ 问题, 是指在域 $D$ 上给定一个函数 $f$ , 要求函数 $u$ , 使得在 $D$ 上有
 
 $$
-\frac {\partial u (z)}{\partial z} = f (z), z \in D.
+\frac {\partial u (z)}{\partial\bar z} = f (z), z \in D.
 $$
 
 u 就称为 $\bar{\partial}$ 问题的解. 3.6 节介绍的非齐次 Cauchy 积分公式可以用来构造 $\bar{\partial}$ 问题的解. 为此需要一个引理, 这个引理在讨论其他问题时也很有用.
@@ -4767,21 +4767,21 @@ $$
 
 现在可以证明
 
-定理3.7.3 设 $D$ 是 $\pmb{C}$ 中的域, $f \in C^{1}(D)$ . 令
+定理3.7.3 设 $D$ 为平面域，$f\in C^1(D)\cap L^1(D,dA)$（特别地，紧支集数据满足此条件）。令
 
 $$
 u (z) = \frac {1}{2 \pi \mathrm{i}} \int_ {D} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta \wedge \mathrm{d} \overline {{{\zeta}}}, z \in D,\tag{1}
 $$
 
-则 $u \in C^{1}(D)$ , 且对任意 $z \in D$ , 有 $\frac{\partial u(z)}{\partial z} = f(z)$ .
+则 $u \in C^{1}(D)$ , 且对任意 $z \in D$ , 有 $\frac{\partial u(z)}{\partial\bar z} = f(z)$ .
 
 证 把 $f$ 的定义扩充到整个复平面, 对于 $z \notin D$ , 定义 $f(z) = 0$ . 这时, (1) 式可写为
 
 $$
-\begin{array}{r l} u (z) & = \frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta \wedge \mathrm{d} \bar {\zeta} \\ & = \frac {1}{2 \pi \mathrm{i}} \int_ {c} f (\zeta + \eta) \frac {1}{\eta} \mathrm{d} \eta \wedge \mathrm{d} \bar {\eta}. \end{array}
+u(z)=\frac1{2\pi\mathrm i}\int_{\mathbb C}\frac{f(\zeta)}{\zeta-z}d\zeta\wedge d\bar\zeta=\frac1{2\pi\mathrm i}\int_{\mathbb C}\frac{f(z+\eta)}{\eta}d\eta\wedge d\bar\eta.
 $$
 
-由 $f \in C^{1}(D)$ , 可得 $u \in C^{1}(D)$ .
+零延拓未必全局 $C^1$；下面用局部截断分成紧支集光滑部分及远离奇点的积分，后者由 $L^1$ 支配可逐次求导，前者将导数移到紧支集数据上，从而得 $u\in C^1(D)$。
 
 现固定 $a \in D$ ，我们证明
 
@@ -4801,7 +4801,7 @@ $$
 u _ {2} (z) = \frac {1}{2 \pi \mathrm{i}} \int_ {C \backslash B (a, \varepsilon)} \frac {(1 - \varphi (\zeta)) f (\zeta)}{\zeta - z} \mathrm{d} \zeta \wedge \mathrm{d} \bar {\zeta}.
 $$
 
-因而，当 $z \in B(a, \varepsilon)$ 时， $u_2$ 是全纯函数，所以 $\frac{\partial u_2}{\partial z} = 0$ 。于是，在小圆盘 $B(a, \varepsilon)$ 上就有
+因而，当 $z \in B(a, \varepsilon)$ 时， $u_2$ 是全纯函数，所以 $\frac{\partial u_2}{\partial\bar z} = 0$ 。于是，在小圆盘 $B(a, \varepsilon)$ 上就有
 
 $$
 \begin{array}{r l} \frac {\partial u}{\partial \bar {z}} & = \frac {\partial u _ {1}}{\partial \bar {z}} \\ & = \frac {\partial}{\partial \bar {z}} \left\{\frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {\varphi (z + \eta) f (z + \eta)}{\eta} \mathrm{d} \eta \wedge \mathrm{d} \bar {\eta} \right\} \\ & = \frac {1}{2 \pi \mathrm{i}} \int_ {c} \left\{\frac {\partial (\varphi f)}{\partial \zeta} \frac {\partial \zeta}{\partial \bar {z}} + \frac {\partial (\varphi f)}{\partial \bar {\zeta}} \frac {\partial \bar {\zeta}}{\partial \bar {z}} \right\} \frac {1}{\eta} \mathrm{d} \eta \wedge \mathrm{d} \bar {\eta} \end{array}
@@ -4835,9 +4835,9 @@ $$
 \frac {\partial u (a)}{\partial \overline {{{z}}}} = f (a).
 $$
 
-由于 $a$ 是 $D$ 中的任意点，所以 $\frac{\partial u(z)}{\partial z} = f(z)$ 在 $D$ 上成立. □
+由于 $a$ 是 $D$ 中的任意点，所以 $\frac{\partial u(z)}{\partial\bar z} = f(z)$ 在 $D$ 上成立. □
 
-在上面的证明中,容易看出,如果 $f \in C^{\infty}(D)$ ,那么 $\bar{\partial}$ 问题的解 $u \in C^{\infty}(D)$ .
+在上述可积条件下，若 $f\in C^\infty(D)$，则 $u\in C^\infty(D)$。一般光滑数据的全局解还需局部解拼接（例如 Runge 逼近）；不能无条件使用(1)式。
 
 在多复变数函数论中, $\bar{\partial}$ 问题解的存在性以及解的可微性质是一个十分重要的研究课题, 它有许多重要的应用. 这里讨论的一维 $\bar{\partial}$ 问题的解在证明一般域上的 Mittag-Leffler 定理 (定理 5.6.2)、Weierstrass 因子分解定理 (定理 5.6.3) 和插值定理 (定理 5.6.4) 时将要用到.
 
@@ -4859,7 +4859,7 @@ $C^\infty (D)$ ，满足：
 
 3. 设 $D$ 是域, $a \in D$ , $B(a, R) \subset D$ , $f$ 在 $B(a, R) \setminus \{a\}$ 上全纯. 证明: 存在 $D \setminus \{a\}$ 上的全纯函数 $F$ , 使得 $\lim_{z \to a} [F(z) - f(z)] = 0$ , 因此 $F - f \in H(B(a, R))$ .
 
-4. 举例说明, 存在 $f \in C^{\infty}(C)$ , $\operatorname{supp} f$ 是紧集, 但非齐次 $\bar{\partial}$ 方程 $\frac{\partial u}{\partial z} = f$ 的任意解 $u$ 没有紧支集.
+4. 举例说明, 存在 $f \in C^{\infty}(C)$ , $\operatorname{supp} f$ 是紧集, 但非齐次 $\bar{\partial}$ 方程 $\frac{\partial u}{\partial\bar z} = f$ 的任意解 $u$ 没有紧支集.
 
 ## 第4章 全纯函数的Taylor展开及其应用
 
@@ -5142,7 +5142,7 @@ $\sum_{n=1}^{\infty} z_n, \sum_{n=1}^{\infty} \mathrm{Re}z_n$ 和 $\sum_{n=1}^{\
 
 10. 判别下列级数的敛散性：
 
-(i) $\sum_{n=1}^{\infty} \frac{e^{i\pi z}}{n}, \operatorname{Im} z > 0;$ (ii) $\sum_{n=1}^{\infty} \frac{\alpha (\alpha + 1) \cdots (\alpha + n - 1)\beta (\beta + 1) \cdots (\beta + n - 1)}{n! \gamma (\gamma + 1) \cdots (\gamma + n - 1)},$ 
+(i) $\sum_{n=1}^{\infty} \frac{e^{i\pi z}}{n}, \operatorname{Im} z > 0;$ (ii) $\sum_{n=1}^{\infty} \frac{\alpha (\alpha + 1) \cdots (\alpha + n - 1)\beta (\beta + 1) \cdots (\beta + n - 1)}{n! \gamma (\gamma + 1) \cdots (\gamma + n - 1)},$  （(i) 按现有题面分子与 $n$ 无关，故发散；若原版另含 $n$，须核原件，不擅自改题。）
 
 $$
 \operatorname{Re} (\alpha + \beta - \gamma) <   0, \gamma \neq 0, - 1, - 2, \dots .
@@ -5435,9 +5435,9 @@ $$
 
 (i) $\sum_{n=0}^{\infty}(a_n \pm b_n) z^n$ 的收敛半径 $R \geqslant \min(R_1, R_2)$ ;
 
-(ii) $\sum_{n=0}^{\infty} a_n b_n z^n$ 的收敛半径 $R \geqslant R_1 R_2$ ;
+(ii) $\sum_{n=0}^{\infty} a_n b_n z^n$ 的收敛半径 $R \geqslant R_1 R_2$ ; （先设两半径均为有限正数，扩展情形用根值判据；$0\cdot\infty$ 不作定义。）
 
-(iii) $\sum_{n=0}^{\infty}\left(\sum_{k=0}^{\infty}a_kb_{n-k}\right)z^n$ 的收敛半径 $R \geqslant \min(R_1, R_2)$ .
+(iii) $\sum_{n=0}^{\infty}\left(\sum_{k=0}^{n}a_kb_{n-k}\right)z^n$ 的收敛半径 $R \geqslant \min(R_1, R_2)$ .
 
 2. 求下列幂级数的收敛半径：
 
@@ -5461,7 +5461,7 @@ $$
 
 (i) $\sum_{n=0}^{\infty} a_n z^n$ 的收敛半径 $R \geqslant 1$ ;
 
-(ii) $\sum_{n=0}^{\infty} a_n z^n$ 在 $\partial B(0, R) \setminus \{R\}$ 上处处收敛.
+(ii) 若 $R=1$，则在 $|z|=1,\ z\ne1$ 处收敛。若 $1<R<\infty$，仅当 $a_n R^n$ 单调趋于零等额外条件成立时才能直接用 Dirichlet 判别；原无条件断言错误，例如 $a_n=2^{-n}$。
 
 5. 证明(Abel 第二定理的又一说法): 若幂级数 $f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n$ 在多角形域 $G$ 的每个顶点处都收敛, 则它必在 $\overline{G}$ 上一致收敛. 特别地, $f$ 在 $\overline{G}$ 上连续.
 
@@ -5476,7 +5476,7 @@ $$
 (ii) 存在正数 $M$ ，使得
 
 $$
-\left| \varphi^ {(n)} (z) \right| \leqslant \frac {M \mathrm{e} ^ {\frac {| z |}{R}}}{R ^ {n}}, z \in C, n \in N.
+\left|\varphi^{(n)}(z)\right|\le M_r r^{-n}e^{|z|/r},\quad z\in\mathbb C,\ n\ge0,\ 0<r<R.
 $$
 
 9. 举例说明 Abel 第二定理的逆不成立.
@@ -5688,7 +5688,7 @@ $$
 
 ## 习题 4.3
 
-1. 设 $D$ 是域, $a \in D$ , 函数 $f$ 在 $D \setminus \{a\}$ 上全纯. 证明: 若 $\lim_{z \to a} (z - a)f(z) = 0$ , 则 $f$ 在 $D$ 上全纯.
+1. 设 $D$ 是域, $a \in D$ , 函数 $f$ 在 $D \setminus \{a\}$ 上全纯. 证明: 若 $\lim_{z \to a} (z - a)f(z) = 0$ , 则 $f$ 可在 $a$ 处补定义而延拓为 $D$ 上全纯函数.
 
 2. 将 $\mathrm{e}^{\frac{z}{1 - z}}$ 在 $z = 0$ 处展开为幂级数.
 
@@ -5715,7 +5715,7 @@ $$
 (i) $f\left(\frac{1}{n}\right) = \frac{n}{n + 1}, n = 2,3,4,\dots;$ 
 
 $$
-\text { (ii) } f \left(\frac {1}{2 n}\right) = 0, f \left(\frac {1}{2 n - 1}\right) = 1, n = 1, 2, 3, \dots ;
+\text { (ii) } f \left(\frac {1}{2 n}\right) = 0, f \left(\frac {1}{2 n - 1}\right) = 1, n = 2, 3, 4, \dots ;
 $$
 
 $$
@@ -5746,22 +5746,22 @@ $$
 \text {(iii)} \left| a _ {1} ^ {2} - a _ {2} \right| \leqslant 2, \left| 2 a _ {1} a _ {2} - a _ {1} ^ {3} - a _ {3} \right| \leqslant 2.
 $$
 
-8. 证明: 所有实变量的三角恒等式在复变量时也成立.
+8. 证明：由全纯或亚纯三角函数构成、在实区间上成立的恒等式，在双方均有定义的共同连通复域内仍成立；含绝对值、取整等非全纯运算的公式不在此列。
 
-9. 证明: 所有实变量的初等函数的幂级数展开式在复变量时也成立.
+9. 证明：实解析初等函数的 Taylor 展开，在其对应全纯分支的收敛圆内仍成立；收敛域与分支须分别说明。
 
 10. 证明：若函数 $\frac{1}{\cos z}$ 在 $z = 0$ 处的 Taylor 级数为
 
 $\sum_{n=0}^{\infty} (-1)^{n} \frac{E_{2n}}{(2n)!} z^{2n}$ , 则 Euler 数 $E_{2n}$ 满足关系式
 
 $$
-\begin{array}{l} E _ {0} = 1, \\ \sum_ {k = 0} ^ {n} \binom {2 n} {2 k} E _ {2 k} = 0. \end{array}
+\begin{array}{l} E _ {0} = 1, \\ \sum_ {k = 0} ^ {n} \binom {2 n} {2 k} E _ {2 k} = 0,\quad n\ge1. \end{array}
 $$
 
 11. 证明: 若 $\frac{z}{\mathrm{e}^z - 1}$ 在 $z = 0$ 处的 Taylor 级数为 $\sum_{n=0}^{\infty} \frac{B_n}{n!} z^n$ ，则 Bernoulli 数 $B_n$ 满足关系式
 
 $$
-\begin{array}{l} {B _ {0} = 1,} \\ {\sum_ {k = 0} ^ {n} \binom {n + 1} {k} B _ {k} = 0.} \end{array}
+\begin{array}{l} {B _ {0} = 1,} \\ {\sum_ {k = 0} ^ {n} \binom {n + 1} {k} B _ {k} = 0,\quad n\ge1.} \end{array}
 $$
 
 特别地， $B_{1} = -\frac{1}{2}, B_{2n + 1} = 0, \forall n \in N.$ 
@@ -5776,7 +5776,7 @@ $$
 
 14. 设 $D$ 是域, $a \in D, f \in H(D)$ , 并且 $\sum_{n=0}^{\infty} f^{(n)}(a)$ 收敛. 证明:
 
-(i) $f$ 是整函数；
+(i) $f$ 可唯一全纯延拓为整函数；
 
 (ii) $\sum_{n=0}^{\infty} f^{(n)}(z)$ 在 $C$ 上内闭一致收敛.
 
