@@ -5539,7 +5539,7 @@ $$
 
 引理 1.1 设函数 $f(z)$ 在 $z=z_{0}$ 解析，并且 $w_{0}=f(z_{0})$ . 设 $f'(z_{0})=f''(z_{0})=\cdots$ $= f^{(p - 1)}(z_0) = 0, f^{(p)}(z_0) \neq 0 (p = 1,2,3,\dots)$ , 那么 $f(z) - w_0$ 在 $z_0$ 有 $p$ 阶零点, 并且对于充分小的正数 $\rho$ , 存在着一个正数 $\mu$ , 使得当 $0 < |w - w_0| < \mu$ 时, $f(z) - w$ 在 $0 < |z - z_0| < \rho$ 内有 $p$ 个一阶零点.
 
-证 $f(z) - w_{0}$ 在 $z_{0}$ 有 $p$ 阶零点是显然的.为了完成引理的证明，要应用鲁歇定理.由于 $f(z)$ 不恒等于常数， $f^{\prime}(z)$ 不恒等于零，可以作出以 $z_{0}$ 为心的一个开圆盘 $D:|z - z_0| < p$ ，其边界为 $C$ ，使得 $f(z)$ 在 $\overline{D} = D\cup C$ 上解析，并且使得 $f(z) - w_0$ 及 $f^{\prime}(z)$ 除去 $z = z_0$ 外，在 $\overline{D}$ 上无其他零点，那么
+证 $f(z) - w_{0}$ 在 $z_{0}$ 有 $p$ 阶零点是显然的.为了完成引理的证明，要应用鲁歇定理.由于 $f(z)$ 不恒等于常数， $f^{\prime}(z)$ 不恒等于零，可以作出以 $z_{0}$ 为心的一个开圆盘 $D:|z - z_0| < \rho$ ，其边界为 $C$ ，使得 $f(z)$ 在 $\overline{D} = D\cup C$ 上解析，并且使得 $f(z) - w_0$ 及 $f^{\prime}(z)$ 除去 $z = z_0$ 外，在 $\overline{D}$ 上无其他零点，那么
 
 $$
 \min _ {z \in C} | f (z) - w _ {0} | = \mu > 0.
@@ -6001,7 +6001,7 @@ $$
 
 现在证明(5.2)确是所求的函数. 首先, 如上面所述, 由(5.2), 当 $|z| = 1$ 时, $|w| = 1$ . 因此(5.2)把 $|z| < 1$ 映射成 $|w| < 1$ 或 $|w| > 1$ . 其次, 当 $z = z_0$ 时, $|w| = 0 < 1$ , 证完.
 
-根据分式线性函数的性质, 圆盘 $|w|<1$ 内的直径是由通过 $z_{0}$ 及 $\frac{1}{z_{0}}$ 的圆在 $|z|<1$ 内的弧映射成的; 以 w=0 为心的圆是以 $z_{0}$ 及 $\frac{1}{z_{0}}$ 为对称点的圆映射成的; 而 w=0 是由 $z=z_{0}$ 映射成的. 如图 33.
+根据分式线性函数的性质, 圆盘 $|w|<1$ 内的直径是由通过 $z_{0}$ 及 $\frac{1}{\overline{z}_{0}}$ 的圆在 $|z|<1$ 内的弧映射成的; 以 w=0 为心的圆是以 $z_{0}$ 及 $\frac{1}{\overline{z}_{0}}$ 为对称点的圆映射成的; 而 w=0 是由 $z=z_{0}$ 映射成的. 如图 33.
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d64eca4c-ed51-44ce-8d10-6c65bfa87f70/8e76e988d6cec5f266f61e89b7eb28a5c58a51c74027744ad93fcd466b0b326f.jpg)
 
@@ -6677,7 +6677,7 @@ $$
 如果 $\rho \in (0, +\infty)$ , 那么
 
 $$
-\lim _ {n \rightarrow + \infty} \frac {\ln | a _ {n} |}{n \ln n} \leqslant - \frac {1}{\rho}.
+\varlimsup_{n\to\infty} \frac {\ln | a _ {n} |}{n \ln n} \leqslant - \frac {1}{\rho}.
 $$
 
 (3) 设 p 及 r 都是正有限数, 证明
@@ -6686,7 +6686,7 @@ $$
 \psi (t) = r ^ {t} t ^ {- t / p}
 $$
 
-在 $t = r^p / \mathrm{e}$ 时达到最大值 $\exp (r^p / ep)$ . 由此导出: 如果 $\rho_1 \in (0, +\infty)$ , 并且
+在 $t = r^p / \mathrm{e}$ 时达到最大值 $\exp(r^p/e)$ . 由此导出: 如果 $\rho_1 \in (0, +\infty)$ , 并且
 
 $$
 \overline {{\lim _ {n \rightarrow + \infty}}} \quad \frac {\ln | a _ {n} |}{n \ln n} <   - \frac {1}{\rho_ {1}},
@@ -6729,13 +6729,13 @@ $$
 (2) 设 t 及 p 是有限正数, 证明
 
 $$
-\varphi (\sigma) = \exp (\sigma^ {- p}) \mathrm{e} ^ {i \sigma} (\sigma > 0)
+\varphi (\sigma) = \exp (\sigma^ {- p}) \mathrm{e}^{t\sigma} (\sigma > 0)
 $$
 
 在 $\sigma = (p / t)^{1 / (p + 1)}$ 时达到最小值 $\exp ((p + 1)(t / p)^{p / (p + 1)})$ .由此导出：如果 $\rho \in (0, + \infty)$ ，那么
 
 $$
-\lim _ {n \rightarrow + \infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{\ln n} \leqslant \frac {\rho}{\rho + 1}.
+\varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{\ln n} \leqslant \frac {\rho}{\rho + 1}.
 $$
 
 (3) 设 $\sigma$ 及 p 是有限正数, 而且 0 < p < 1, 证明
@@ -6747,7 +6747,7 @@ $$
 在 $t = (p / \sigma)^{1 / (1 - p)}$ 时达到最大值 $\exp ((1 - p)(p / \sigma)^{p / (1 - p)})$ 。由此导出：如果 $\rho_{1} \in (0, +\infty)$ ，并且
 
 $$
-\lim _ {n \rightarrow + \infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{n \ln n} <   \frac {\rho_ {1}}{\rho_ {1} + 1},
+\varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{n \ln n} <   \frac {\rho_ {1}}{\rho_ {1} + 1},
 $$
 
 那么 $f(z)$ 在 $|z| < 1$ 内的级小于 $\rho_{1}$ .
@@ -6755,7 +6755,7 @@ $$
 (4) 由(2)及(3)导出: 如果 $\rho \in (0, +\infty)$ ，那么解析函数 $f(z)$ 在 $|z| < 1$ 内的级是 $\rho$ 
 
 $$
-\Longleftrightarrow \lim _ {n \rightarrow + \infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{n \ln n} = \frac {\rho}{\rho + 1}.
+\Longleftrightarrow \varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{n \ln n} = \frac {\rho}{\rho + 1}.
 $$
 
 23. 设 $\{D_{n}\}$ 是 z 平面上不同的单连通区域序列，而且 $0 \in D_{1} \subset D_{2} \subset \cdots \subset D_{n} \subset \cdots$ . 证明：
@@ -10576,7 +10576,7 @@ $$
 
 通过计算并应用柯西-黎曼方程,就得到求证的结果.
 
-2. 通过映射 $w = f(z)$ , D 的像在 w 平面中的闭单位圆盘上.
+2. 原解答只说明 $f(D)\subset\overline{\mathbb D}$，不足以推出面积积分不超过 $\pi$。按现存题面结论不成立：$D=\mathbb D,f(z)=z^2$ 时积分为 $2\pi$。若原题补有“$f$ 单叶”条件，则由第1题面积公式及 $f(D)\subset\overline{\mathbb D}$ 得结论；原题需核对是否漏排该条件。
 
 3. 根据单叶函数的定义证明.
 
@@ -10602,7 +10602,7 @@ $$
 
 11. 设所求保形双射是 $w = f(z)$ . 应用上题结果中 $f(\alpha) = 0$ 这一特殊情形, 令 $g(\zeta) = f\left(\frac{\zeta + \alpha}{1 + \overline{\alpha}\zeta}\right)$ , 并且对 $g^{-1}(\zeta)$ 应用施瓦茨引理. 将所得结果与上述结果相结合, 得 $|f(z)| = \left|\frac{z - \alpha}{1 - \overline{\alpha}z}\right|$ . 再用一次施瓦茨引理就可完成证明.
 
-12. (1) $w = -\mathrm{e}^z$ ; (2) $w = \mathrm{e}^{-\mathrm{i}\pi /4}(\sqrt{z})_0$ ，其中 $(\sqrt{z})_0 = \sqrt{z} (\sqrt{1} = 1)$ .
+12. (1) $w=-\mathrm e^z$；(2) 取 $-3\pi/2<\arg z<\pi/2$ 的平方根分支 $(\sqrt z)_0$（$(\sqrt1)_0=1$），正确映射为 $w=\mathrm e^{3\pi i/4}(\sqrt z)_0$。原答案的旋转因子 $e^{-i\pi/4}$ 得到下半平面，符号错误。
 
 13. 由于 $u = x^{2} - y^{2}, v = 2xy$ ，可见 $x = C_{1}$ 及 $y = C_{2}$ 分别映射成一抛物线或一半射线， $u = C_{3}$ 及 $v = C_{4}$ 分别映射成一双曲线或一对相交的直线。
 
@@ -10612,13 +10612,13 @@ $$
 z = (\omega + 1 / \omega) / 2 \quad (\omega = \xi + \mathrm{i} \eta , z = x + \mathrm{i} y)
 $$
 
-把扩充 $\omega$ 平面上单位圆的外区域保形双射成扩充 $z$ 平面上去掉割线 $-1 \leqslant x \leqslant 1, y = 0$ 而得的区域. 其反函数 $\omega = z + \sqrt{z^2 - 1}$ 的任一分支也实现同一双射, 把已给椭圆双射成 $|\omega| = 2$ . 因此 $w = (z + \sqrt{z^2 - 1}) / 2$ 的任一分支是所求双射.
+（1）Joukowski 反函数取在无穷远处满足 $\sqrt{z^2-1}\sim z$ 的分支。椭圆半轴为 $5/4,3/4$，对应 $|\omega|=2$，故 $w=(z+\sqrt{z^2-1})/2$ 将椭圆外部映成单位圆外部。
 
-（2）考察例3中推导，可见(1)中单叶函数 $z = (\omega + 1 / \omega) / 2$ 及其反函数 $\omega = z + \sqrt{z^2 - 1}$ 的任一分支把扩充 $\omega$ 平面上单位圆的外区域保形双射成扩充 $z$ 平面上去掉割线 $x \geqslant 1, y = 0$ 及 $x \leqslant 1, y = 0$ 而得的区域.
+（2）两支之间为 $D=\{x+iy:x^2-y^2<1\}$。取 $q=(z+\sqrt{z^2-2})/\sqrt2$，平方根分支由 $\sqrt{-2}=i\sqrt2$ 确定。逆式 $z=(q+q^{-1})/\sqrt2$ 表明两条双曲线边界对应 $\arg q=\pi/4,3\pi/4$，故 $q(D)$ 为该扇形，所求映射为 $w=(e^{-i\pi/4}q)^2=-\frac i2(z+\sqrt{z^2-2})^2$。原答案漏掉焦距缩放，不能通过边界代入检验。
 
 $\omega = 1 / \omega_{1}$ 型的变换把 $\omega$ 平面上单位圆的外区域中实轴下方部分保形双射成 $\omega_{1}$ 平面上单位圆盘中实轴上方的部分. 而作这一变换时, 单叶函数 $z = (\omega + 1 / \omega) / 2$ 的形状保持不变. 由此可见, 这一单叶函数及其反函数的任一分支把 $\omega$ 平面中上半平面保形双射成上述 $z$ 平面上去掉割线的区域. 于是通过这一双射, 射线 $\omega = \rho e^{i\pi / 4}$ 及 $\omega = \rho e^{i3\pi / 4}$ 分别双射成已给双曲线的右分支及左分支, 而且两射线之间的区域双射成双曲线两支间的区域. 于是所求映射是 $w = (e^{-i\pi / 4}\omega)^{2} = -(z + \sqrt{z^{2} - 1})^{2}$ .
 
-(3) $z = (\sqrt{w})_0 - \mathrm{i}$ , 其中 $(\sqrt{w})_0 = \sqrt{w} (\sqrt{1} = 1)$ .  
+（3）$\zeta=(\sqrt w)_0-i$，其中平方根取 $0<\arg w<2\pi$ 的分支；边界抛物线参数化为 $w=(t+i)^2$，其左侧对应 $\operatorname{Im}\sqrt w>1$。
 15. (1) $w = \mathrm{i}\frac{1 - z}{1 + z}$ ; (2) $w = \frac{z - 1}{(2\mathrm{i} - 1)z + (2\mathrm{i} + 1)}$ .  
 16. (1) $w = \frac{z + 1}{-z + 1}$ ; (2) $w = \frac{1}{1 - z}$ .
 
@@ -10626,21 +10626,21 @@ $\omega = 1 / \omega_{1}$ 型的变换把 $\omega$ 平面上单位圆的外区�
 
 18. 参看本章第 4 段的例.
 
-19. $w = \frac{z + 1 + 2z_1 - \mathrm{i}(z - 2 + z_1)}{z + 1 + 2z_1 + \mathrm{i}(z - 2 + z_1)}$ ，其中 $z_{1} = \sqrt{(2z - 1)(2 - z)}$ 
+19. 令 $T(z)=z+1/z$，$s=(4T(z)-1)/9$，$w=s-\sqrt{s^2-1}$，其中 $\sqrt{s^2-1}\sim s$（$s\to\infty$）。$T$ 将 $0<|z|<1$ 双射到 $\widehat{\mathbb C}\setminus[-2,2]$，并将割线 $[1/2,1)$ 映成 $(2,5/2]$；仿射变换 $s$ 将总割线 $[-2,5/2]$ 化为 $[-1,1]$，再由反 Joukowski 映射得到单位圆盘。$z=0$ 处按极限补定义 $w=0$。原答案代入边界点 $z=-1$ 不在单位圆周，故不成立。
 
 20.（1）首先作分式线性变换把已给两圆的交点分别映射成0及 $\infty$ ，于是两圆盘公共部分映射成一角形域，逐步求出
 
-$w = \frac{z_{1}^{3/2} + i}{z_{1}^{3/2} - i}$ , 其中 $z_{1} = \frac{2z - 1 + i\sqrt{3}}{2z - 1 - i\sqrt{3}}$ .
+$w=\frac{z_1^{3/2}+i}{z_1^{3/2}-i}$，其中 $z_1=\frac{2z-1+i\sqrt3}{2z-1-i\sqrt3}$，幂分支取 $2\pi/3<\arg z_1<4\pi/3$，使 $z_1^{3/2}$ 落在下半平面。
 
 (2) 先把扇形映射成半圆, 最后得所求映射
 
 $$
-w = \frac {\left(z ^ {\pi / a} + 1\right) ^ {2} - \mathrm{i} \left(z ^ {\pi / a} - 1\right) ^ {2}}{\left(z ^ {\pi / a} + 1\right) ^ {2} + \mathrm{i} \left(z ^ {\pi / a} - 1\right) ^ {2}}.
+w=\frac{(\zeta+1)^2-i(\zeta-1)^2}{(\zeta+1)^2+i(\zeta-1)^2},\qquad \zeta=z^{\pi/a},\quad 0<\arg z<a.
 $$
 
-（3）先作分式线性变换把0及2映射成0及 $\infty$ ，最后得所求映射 $w = (\mathrm{e}^{2\pi iz_1} - \mathrm{i}) / (\mathrm{e}^{2\pi iz_1} + \mathrm{i})$ ，其中 $z_{1} = z / (z - 2)$ 
+（3）区域为 $|z|<2,\ |z-1|>1$。令 $z_1=z/(z-2)$，则 $0<\operatorname{Re}z_1<1/2$；故 $w=(e^{2\pi iz_1}-i)/(e^{2\pi iz_1}+i)$。
 
-(4) $w = \ln (-\mathrm{i}(z + 1) / (z - 1)) / \pi$ （ $\ln 1 = 0$ ）. 
+（4）$w=\frac1\pi\Log\!\left(-i\frac{z+1}{z-1}\right)$，取 $0<\arg(-i(z+1)/(z-1))<\pi$ 的对数分支。
 
 *21.（1）应用最大模原理.
 
@@ -10676,9 +10676,9 @@ $$
 
 *23. (1) 不难证明.
 
-(2) 对 $f_{n}(z)$ 在 $\left|z\right| < R_{n}$ 中应用施瓦茨引理, 得到: $f_{n}(0) \leqslant 1 / R_{n}$ , 并且当 $\left|z\right| < R_{n}$ 时, $\left|f_{n}(z)\right| \leqslant \left|z\right| / R_{n}$ . 由于当 $z \in D_{n}$ 时, $\left|f_{n}(z)\right| < 1$ , $\forall z \in D_{n}$ , $\left|f_{n}(z)\right| \leqslant \left|z\right| / R_{n}$ . 把 $z = g_{n}(w)$ 代入上式就得到结论中第一个不等式, 由 $\frac{\mathrm{d}}{\mathrm{d}w} f(g(w)) = f'(g(w)) \cdot g'(w)$ 可得到第二个不等式.
+(2) 对 $f_{n}(z)$ 在 $\left|z\right| < R_{n}$ 中应用施瓦茨引理, 得到: $f_{n}^{\prime}(0) \leqslant 1 / R_{n}$ , 并且当 $\left|z\right| < R_{n}$ 时, $\left|f_{n}(z)\right| \leqslant \left|z\right| / R_{n}$ . 由于当 $z \in D_{n}$ 时, $\left|f_{n}(z)\right| < 1$ , $\forall z \in D_{n}$ , $\left|f_{n}(z)\right| \leqslant \left|z\right| / R_{n}$ . 把 $z = g_{n}(w)$ 代入上式就得到结论中第一个不等式, 由 $\frac{\mathrm{d}}{\mathrm{d}w} f(g(w)) = f'(g(w)) \cdot g'(w)$ 可得到第二个不等式.
 
-（3）要证条件的必要性，由(2)，只须证明 $R = \sup \{R_n\} = +\infty$ 。如果 $D = \mathbf{C}$ ，假定 $R < +\infty$ 。那么 $\varnothing \neq \{z: |z| \leqslant 2R\} - D_n = F_n$ （紧集） $\downarrow$ ，从而 $\int_{n=1}^{\infty} F_n \neq \varnothing$ ，即有一点不属于所有 $D_n$ ，与 $D = \mathbf{C}$ 相矛盾，因此 $R = +\infty$ 。
+（3）要证条件的必要性，由(2)，只须证明 $R = \sup \{R_n\} = +\infty$ 。如果 $D = \mathbf{C}$ ，假定 $R < +\infty$ 。那么 $\varnothing \neq \{z: |z| \leqslant 2R\} - D_n = F_n$ （紧集） $\downarrow$ ，从而 $\bigcap_{n=1}^{\infty} F_n \neq \varnothing$ ，即有一点不属于所有 $D_n$ ，与 $D = \mathbf{C}$ 相矛盾，因此 $R = +\infty$ 。
 
 反之，如果 $D \neq \mathbf{C}$ ，那么有唯一的保形映射 $w = \varphi(z)$ ，满足 $\varphi(0) = 0, \varphi'(0) > 0$ ，并且把 $D$ 双射成 $w$ 平面上单位圆盘 $|w| < 1$ 。对 $\varphi(g_n(w))$ 应用施瓦茨引理，就得到 $g'_n(0) \leqslant \frac{1}{\varphi'(0)}$ ，即 $\{g_n'(0)\}$ 有界。
 
