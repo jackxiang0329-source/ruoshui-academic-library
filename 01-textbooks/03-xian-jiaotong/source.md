@@ -1617,7 +1617,7 @@ $$
 
 6) $\{f[g(z)]\}' = f'(w)g'(z)$ , 其中 $w = g(z)$ .
 
-7) $f'(z) = \frac{1}{\varphi(w)}$ ，其中 $w = f(z)$ 与 $z = \varphi(w)$ 是两个互为反函数的单值函数，且 $\varphi(w) \neq 0$ .
+7) 若 $w=f(z)$ 在局部有连续单值逆 $z=\varphi(w)$，且 $f'(z)\ne0$，则 $\varphi'(w)=1/f'(z)$。反向亦成立（相应导数非零）。
 
 iv) 微分的概念 和导数的情形一样, 复变函数的微分概念, 在形式上与一元实变函数的微分概念完全一样.
 
@@ -1630,7 +1630,7 @@ $$
 其中 $\lim_{\Delta z\to 0}\rho (\Delta z) = 0.$ 因此， $|\rho (\Delta z)\Delta z|$ 是 $|\Delta z|$ 的高阶无穷小量，而 $f^{\prime}(z_0)\Delta z$ 是函数 $w = f(z)$ 的改变量 $\Delta w$ 的线性部分.我们称$f^{\prime}(z_{0})\Delta z$ 为函数 $w = f(z)$ 在点 $z_0$ 的微分，记作
 
 $$
-d z w = f ^ {\prime} \left(z _ {0}\right) \Delta z.\tag{2.1.3}
+dw=f'(z_0)\Delta z.\tag{2.1.3}
 $$
 
 如果函数在 $z_0$ 的微分存在，则称函数 $f(z)$ 在 $z_0$ 可微.
@@ -1647,7 +1647,7 @@ $$
 f ^ {\prime} \left(z _ {0}\right) = \frac {d w}{d z} \Bigg | _ {z = z _ {0}}.
 $$
 
-由此可见：函数 $x = f(z)$ 在 $z_0$ 可导与在 $z_0$ 可微是等价的.
+由此可见：函数 $w=f(z)$ 在 $z_0$ 复可导与复可微等价。
 
 如果 $f(z)$ 在区域 $D$ 内处处可微，则称 $f(z)$ 在 $D$ 内可微.
 
@@ -1701,7 +1701,7 @@ $$
 
 2) 设函数 $h = g(z)$ 在 $z$ 平面上的区域 $D$ 内解析, 函数 $\pmb{w} = f(h)$ 在 $h$ 平面上的区域 $G$ 内解析. 如果对 $D$ 内的每一个点 $\pmb{z}$ , 函数 $\pmb{g}(z)$ 的对应值 $h$ 都属于 $G$ , 那末复合函数 $\pmb{w} = f[g(z)]$ 在 $D$ 内解析.
 
-从这个定理可以推知,所有多项式在复平面内是处处解析的,任何一个有理分式函数 $\frac{P(z)}{Q(z)}$ 在不含分母为零的点的区域内是解析函数,使分母为零的点是它的奇点.
+所有多项式在复平面解析。有理式 $P(z)/Q(z)$ 在 $Q(z)\ne0$ 处解析；分母零点若经约分可解析延拓则为可去奇点，否则为极点。
 
 ## § 2 函数解析的充要条件
 
@@ -1816,7 +1816,7 @@ $$
 
 [解] 因为 u = x, v = -y,
 
-里昂.
+由实部和虚部计算偏导：
 
 $$
 \frac {\partial u}{\partial x} = 1, \quad \frac {\partial u}{\partial y} = 0,
@@ -1999,7 +1999,7 @@ $$
 因此
 
 $$
-\frac {u = \ln r , v = \theta .}{w = \ln | z | + i \operatorname{Arg} z .}
+u=\ln r,\quad v=\theta,\qquad w=\ln|z|+i\operatorname{Arg}z.
 $$
 
 由于 $\operatorname{Arg} z$ 为多值函数, 所以对数函数 $w = f(z)$ 为多值函数, 并且每两个值相差 $2\pi i$ 的整数倍, 记作
@@ -2017,10 +2017,10 @@ $$
 而其余各个值可由
 
 $$
-\mathrm{Ln} z = \ln z + 2 k \pi i \quad (k = \pm 1, \pm 2, \dots)\tag{2.3.8}
+\mathrm{Ln}z=\ln z+2k\pi i\quad(k\in\mathbb Z).\tag{2.3.8}
 $$
 
-表达. 对于每一个固定的 $k$ , (2.3.8) 式为一单值函数, 称为 $\operatorname{Ln} z$ 的一个分支.
+固定 $k$ 得单值选择，在去掉非正实轴的割平面上为解析分支。
 
 特别, 当 z = x > 0 时, $\ln z$ 的主值 $\ln z = \ln x$ , 就是实变数对数
 
@@ -2028,23 +2028,23 @@ $$
 
 例1 求 $\operatorname{Ln}2, \operatorname{Ln}(-1)$ 以及与它们相应的主值.
 
-[解] 因为 $\mathrm{Ln}2 = \ln 2 + 2k\pi i$ ，所以它的主值就是 $\ln 2$ 。而 $\mathrm{Ln}(-1) = \ln 1 + i\mathrm{Arg}(-1) = (2k + 1)\pi i$ （ $k$ 为整数），所以它的主值是 $\ln (-1) = \pi i$ 。 $\forall i > 0$ 
+[解] $\mathrm{Ln}2=\ln2+2k\pi i$，主值 $\ln2$；$\mathrm{Ln}(-1)=(2k+1)\pi i$，主值 $\pi i$（$k\in\mathbb Z$）。
 
 在实变函数中, 负数无对数. 此例说明这个事实在复数范围内不再成立, 而且正实数的对数也是无穷多值的. 因此, 复变数对数函数是实变数对数函数的拓广:
 
 利用辐角的相应的性质,不难证明,复变数对数函数保持了实变数对数函数的基本性质:
 
 $$
-\frac {\mathrm{Ln} \left(z _ {1} z _ {2}\right) = \mathrm{Ln} z _ {1} + \mathrm{Ln} z _ {2}}{\mathrm{Ln} \frac {z _ {1}}{z _ {2}} = \mathrm{Ln} z _ {1} - \mathrm{Ln} z _ {2}}.
+\begin{aligned}\mathrm{Ln}(z_1z_2)&=\mathrm{Ln}z_1+\mathrm{Ln}z_2,\\\mathrm{Ln}(z_1/z_2)&=\mathrm{Ln}z_1-\mathrm{Ln}z_2.\end{aligned}
 $$
 
 但应注意,与第一章中关于乘积和商的辐角等式(1.3.2)与(1.3.5)一样,这些等式也应理解为两端可能取的函数值的全体是相同的.还应当注意的是,等式:
 
 $$
-\left\{ \begin{array}{l} \frac {\mathrm{Ln} z ^ {n} = n \mathrm{Ln} z ,}{\mathrm{Ln} \sqrt [ n ]{z} = \frac {1}{n} \mathrm{Ln} z} \end{array} \right.
+\mathrm{Ln}(z^n)\supsetneq n\mathrm{Ln}z,\qquad \mathrm{Ln}(\sqrt[n]{z})=\tfrac1n\mathrm{Ln}z\quad(z\ne0,\ n>1),
 $$
 
-不再成立,其中 n 为大于 1 的正整数(见本章习题第 17 题).
+第二式须将全部根与全部对数值合并；固定一个根后取全部对数只得到右端的真子集（见第17题）。
 
 我们再来讨论对数函数的解析性. 就主值 $\ln z$ 而言, 其中 $\ln |z|$ 除原点外在其他点都是连续的, 而 $\arg z$ 在原点与负实轴上都不连续. 因为若设 $z = x + iy$ , 则当 $x < 0$ 时,
 
@@ -2052,7 +2052,7 @@ $$
 \lim _ {y \to 0 ^ {-}} \arg z = - \pi , \quad \lim _ {y \to 0 ^ {+}} \arg z = \pi .
 $$
 
-所以，除去原点与负实轴，在复平面内其他点 $\ln z$ 处处连续. 综上所述， $z = e^w$ 在区域 $-\pi < v = \arg z < \pi$ 内的反函数 $w = \ln z$ 是单值的. 由反函数的求导法则（见本章 §1）可知：
+指数函数在 $w=u+iv$ 的条带 $-\pi<v<\pi$ 上一一映为去掉非正实轴的割平面；其连续单值逆为主对数。由逆函数求导法则可知：
 
 $$
 \frac {d \ln z}{d z} = \frac {1}{\frac {d e ^ {w}}{d w}} = \frac {1}{z}.
@@ -2103,14 +2103,14 @@ $$
 ii) 当 $b$ 为分数 $\frac{1}{n}$ 时, 有
 
 $$
-\begin{array}{r l} a ^ {\frac {1}{n}} = & e ^ {\frac {1}{n} \ln a} = e ^ {\frac {1}{n} \ln | a |} \left(\cos \frac {\arg a + 2 k \pi}{n} + i \sin \frac {\arg a + 2 k \pi}{n}\right) \\ & = | a | ^ {\frac {1}{n}} \left(\cos \frac {\arg a + 2 k \pi}{n} + i \sin \frac {\arg a + 2 k \pi}{n}\right) \\ & = \sqrt [ n ]{a}, \end{array}\tag{2.3.11}
+a^{1/n}=\exp(\tfrac1n\mathrm{Ln}a)=|a|^{1/n}\left(\cos\frac{\arg a+2k\pi}{n}+i\sin\frac{\arg a+2k\pi}{n}\right)=\sqrt[n]{a}.\tag{2.3.11}
 $$
 
 其中 $k=0,1,2,\cdots,(n-1)$ .
 
 所以，如果 $a = z$ 为一复变数，就得到一般的幂函数 $w = z^b$ ；当 $b = n$ 与 $\frac{1}{n}$ 时，就分别得到通常的幂函数 $w = z^n$ 及 $z = w^n$ 的反函数 $w = z^{\frac{1}{n}} = \sqrt[n]{z}$ .
 
-$z^n$ 在复平面内是单值解析函数, 本章 §1 中已给出了它的求导公式.
+非负整数幂 $z^n$ 为整函数；负整数幂在 $z\ne0$ 处解析。
 
 幂函数 $z^{\frac{1}{n}} = \sqrt[n]{z}$ 是一个多值函数，具有 $n$ 个分支。由于对数函数 $\operatorname{Ln} z$ 的各个分支在除去原点和负实轴的复平面内是解析的，因而不难看出它的各个分支在除去原点和负实轴的复平面内也是解析的，并且
 
@@ -2118,7 +2118,7 @@ $$
 \underbrace {(z ^ {\frac {1}{n}}) ^ {\prime} = (\sqrt [ n ]{z}) ^ {\prime} = (e ^ {\frac {1}{n} \mathrm{Ln} z}) ^ {\prime} = \frac {1}{n} z ^ {\frac {1}{n} - 1}}.
 $$
 
-幂函数 $w = z^b$ (除去 $b = n$ 与 $\frac{1}{n}$ 两种情况外)也是一个多值函数。当 $b$ 为无理数或复数时，是无穷多值的。同样的道理，它的各个分支在除去原点和负实轴的复平面内也是解析的，并且有 $(z^b)' = bz^{b-1}$ 。
+若 $b=p/q$ 为既约有理数（$q>0$），$z^b$ 有 $q$ 个值；若 $b$ 为无理实数或非实复数，则有无穷多个值。固定割平面上的对数解析分支 $L$ 后，$(e^{bL})'=be^{(b-1)L}$。
 
 4. 三角函数和双曲函数 根据(2.3.5)，我们有
 
@@ -2263,7 +2263,7 @@ $$
 其中 $\sqrt{z^2 - 1}$ 应理解为双值函数. 因此, 两端取对数, 得
 
 $$
-\operatorname{Arccos} z = - i \ln (z + \sqrt {z ^ {2} - 1}).
+\operatorname{Arccos}z=-i\operatorname{Ln}(z+\sqrt{z^2-1}).
 $$
 
 显然, $\operatorname{Arccosz}$ 是一个多值函数,它的多值性正是 $\cos w$ 的偶性和周期性的反映.
@@ -2271,16 +2271,16 @@ $$
 用同样的方法可以定义反正弦函数和反正切函数,并且重复上述步骤,可以得到它们的表达式:
 
 $$
-\left\{ \begin{array}{l} \operatorname{Arcsin} z = - i \ln (i z + \sqrt {1 - z ^ {2}}), \\ \operatorname{Arctg} z = - \frac {i}{2} \ln \frac {1 + i z}{1 - i z}. \end{array} \right.
+\begin{aligned}\operatorname{Arcsin}z&=-i\operatorname{Ln}(iz+\sqrt{1-z^2}),\\\operatorname{Arctg}z&=-\frac i2\operatorname{Ln}\frac{1+iz}{1-iz}\quad(z\ne\pm i).\end{aligned}
 $$
 
 反双曲函数定义为双曲函数的反函数. 用与推导反三角函数表达式完全类似的步骤, 可以得到各反双曲函数的表达式:
 
 反双曲正弦 $\operatorname{Arsh} z = \operatorname{Ln}(z + \sqrt{z^{2} + 1})$ ,
 反双曲余弦 $\operatorname{Arch} z = \operatorname{Ln}(z + \sqrt{z^{2} - 1})$ ,
-反双曲正切 $Arthz=\frac{1}{2}Ln\frac{1+z}{1-z}$ ,
+反双曲正切 $\operatorname{Arth}z=\frac12\operatorname{Ln}\frac{1+z}{1-z}$（$z\ne\pm1$），
 
-它们都是多值函数.
+上述公式取全部平方根及全部对数值；若求单值解析分支，须指定相容的分支和定义域。
 
 ## * § 4 平面场的复势
 
@@ -2551,7 +2551,7 @@ $$
 所以流速可表示为
 
 $$
-v = \frac {\Gamma i}{2 \pi} \cdot \frac {1}{z}, (- i \Gamma \text {称为涡点的强度}).\tag{2.4.10}
+v=\frac{\Gamma i}{2\pi}\cdot\frac1{\bar z},\quad\Gamma\text{ 为按逆时针计的有符号环量}.\tag{2.4.10}
 $$
 
 根据例 2 中同样的道理, 得知场 v 的复势为
@@ -2657,13 +2657,13 @@ $$
 先求平面上任一点 z 的电场强度 $E = E_{x} i + E_{y} j$ . 根据库仑定律, 微元段 dh 在点 z 处产生的场强大小为
 
 $$
-\left| d \boldsymbol {E} \right| = \frac {e d h}{r ^ {2} + h ^ {2}},
+|d\boldsymbol E|=\frac{k_e|e|\,dh}{r^2+h^2}\quad(dh>0),
 $$
 
 其中 $r = |z| = \sqrt{x^2 + y^2}$ . 因所求的电场强度 $\pmb{E}$ 在 $z$ 平面内, 所以它的大小等于所有场强微元 $d\pmb{E}$ 在 $z$ 平面上投影之和, 即
 
 $$
-| \boldsymbol {E} | = \int_ {- \infty} ^ {\infty} \frac {e \cos t}{r ^ {2} + h ^ {2}} d h,
+E_r=\int_{-\infty}^{\infty}\frac{k_e e\cos t}{r^2+h^2}\,dh,
 $$
 
 其中 t 为 dE 与 z 平面的交角.
@@ -2677,19 +2677,19 @@ $$
 所以
 
 $$
-| \boldsymbol {E} | = \int_ {- \frac {\pi}{2}} ^ {\frac {\pi}{2}} \frac {e \cos t}{r} d t = \frac {2 e}{r}.
+E_r=\int_{-\pi/2}^{\pi/2}\frac{k_e e\cos t}{r}\,dt=\frac{2k_e e}{r}.
 $$
 
 考虑到向量 E 的方向, 我们得到
 
 $$
-\boldsymbol {E} = \frac {2 e}{r} \boldsymbol {r} ^ {0},
+\boldsymbol E=\frac{2k_e e}{r}\boldsymbol r^0,
 $$
 
-或用复数表示为 $E = \frac{2e}{z}$ ，从而由(2.4.15)就有
+用复数表示为 $E=2k_e e/\bar z$；以下沿原书单位约定令 $k_e=1$。由(2.4.15)有
 
 $$
-f ^ {\prime} (z) = \overline {{{i E}}} = - \frac {2 e i}{z}.
+f'(z)=\overline{iE}=-\frac{2ei}{z}.
 $$
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/54c34828-a867-41c4-a381-3bdf9987c907/d2724c577ee690e52ae0241a9007ba5eaddb5359f0a6b4549fd1b0c9af8db186.jpg)
@@ -2756,7 +2756,7 @@ $$
 \frac {\partial u}{\partial x} = \frac {\partial v}{\partial y}, \frac {\partial v}{\partial x} = - \frac {\partial u}{\partial y} \quad (\text {   简称   C - R   方程  }).
 $$
 
-这是可导与解析的充要条件, 只要其中有一个条件不满足, 则 $f(z)$ 既不可导也不解析, 因此, 它是判断函数是否可导或解析的常用而简洁的方法. 在应用中常常利用定理的两个推论:
+这是单点可导（两条件在该点成立）与域内解析（两条件在域内处处成立）的充要条件；域内某点失败只说明该点不可导、全域不解析，不意味着其他点均不可导。
 
 1° 若 u 与 v 的一阶偏导数在点 $z_{0}$ (区域 D) 存在、连续并且满足 C/R 方程，则 $f(z)$ 在点 $z_{0}$ 可导（区域 D 内解析），并且有求导公式：
 
@@ -2784,7 +2784,7 @@ $$
 
 并且“负数无对数”的论断也不再有效。
 
-(3) 复数的乘幂定义为 $a^b = e^{b\mathrm{L}n a}(a \neq 0)$ . 当 $a$ 为一复变数 $z \neq 0$ 时, 它就是 $z$ 的一般幂函数 $z^b = e^{b\mathrm{L}n z}$ . 除整幂函数 $z^n$ 是单值的外, 其余都是多值函数. 在沿原点和负实轴割开的复平面内它是解析函数, 并且 $(z^b)' = b z^{b-1}$ . 整幂函数 $z^n$ 与根式函数 $z^{\frac{1}{n}} = \sqrt[n]{z}$ 都是它的特例.
+(3) 复幂定义为 $a^b=\exp(b\mathrm{Ln}a)$（$a\ne0$）。整数幂单值，非整数幂多值。选定对数解析分支 $L$ 后，$z^b=e^{bL(z)}$ 解析且导数为 $be^{(b-1)L(z)}$。非负整数幂可延至全平面，负整数幂排除0。
 
 (4) 三角正弦函数与三角余弦函数
 
@@ -2849,31 +2849,31 @@ $$
 
 6）设 $f(z) = u + iv$ 在区域 $D$ 内是解析的. 如果 $\pmb{u}$ 是实常数，那末 $f(z)$ 在整个 $D$ 内是常数；如果 $\pmb{v}$ 是实常数，那末 $f(z)$ 在 $D$ 内也是常数.
 
-如果 $f(z) = u + iv$ 是 $z$ 的解析函数，证明：
+7. 如果 $f(z)=u+iv$ 是解析函数，且 $f(z)\ne0$，证明下式（零点处另行判断）：
 
 $$
 \left(\frac {\partial}{\partial x} | f (z) |\right) ^ {2} + \left(\frac {\partial}{\partial y} | f (z) |\right) ^ {2} = | f ^ {\prime} (z) | ^ {2}.
 $$
 
 $$
-m y ^ {3} + n x ^ {2} y + i \left(x ^ {3} + l x y ^ {2}\right)
+8.\quad f(z)=my^3+nx^2y+i(x^3+lxy^2)
 $$
 
 $$
-l, m, n
+\text{求实常数 }l,m,n\text{ 使 }f\text{ 全纯（据残存式及答案推定题意）}.
 $$
 
 9. 证明柯西-黎曼方程的极坐标形式是：
 
 $$
-\mathrm{求松}
+r>0
 $$
 
 $$
 \frac {\partial u}{\partial r} = \frac {1}{r} \frac {\partial v}{\partial \theta}, \quad \frac {\partial v}{\partial r} = - \frac {1}{r} \frac {\partial u}{\partial \theta}.
 $$
 
-10. 证明: 如果函数 $f(z) = u + iv$ 在区域 $D$ 内解析, 并满足下列条件之
+10. 证明：如果 $f(z)=u+iv$ 在区域 $D$ 内解析，并满足下列条件之一，则 $f$ 为常数（按现存四小问推定结语；缺图待核）：
 
 1) $f(z)$ 恒取实值；
 
@@ -2885,7 +2885,7 @@ $$
 
 
 11. 下列关系是否正确？
-1) $\overline{e^{z}}=e^{z}$ ; 2) $\overline{\cos z}=\cos z$ ; 3) $\overline{\sin z}=\sin z$ .
+1) $\overline{e^z}=e^z$；2) $\overline{\cos z}=\cos z$；3) $\overline{\sin z}=\sin z$。（现存题面右端疑漏共轭，待核原页。）
 
 12. 找出下列方程的全部解：
 1) $\sin z=0;$ 2) $\cos z=0;$ 3) $1 + e^{z} = 0;$ 4) $\sin z + \cos z = 0.$ 
@@ -2905,9 +2905,9 @@ $$
 
 1）当 $y \to \infty$ 时， $|\sin (x + iy)|$ 和 $|\cos (x + iy)|$ 趋于无穷大；
 
-2）当 $t$ 为复数时， $|\sin t| \leqslant 1$ 和 $|\cos t| \leqslant 1$ 不成立.
+2）说明对任意复数 $t$ 的全局不等式 $|\sin t|\le1$、$|\cos t|\le1$ 不成立。
 
-16. 求 $\ln(-i)$ , $\ln(-3+4i)$ 和它们的主值.
+15. 求 $\mathrm{Ln}(-i)$、$\mathrm{Ln}(-3+4i)$ 和它们的主值。
 16. 证明对数的下列性质：
 
 1) $\mathrm{Ln}(z_1z_2) = \mathrm{Ln}z_1 + \mathrm{Ln}z_2;$ 
@@ -2919,7 +2919,7 @@ $$
 
 18. 求 $e^{1 - i\frac{\pi}{2}}, \exp [(1 + i\pi) / 4], 3^i$ 和 $(1 + i)^i$ 的值.
 
-19. 证明 $(z^{a})^{\prime} = az^{a - 1}$ , 其中 $a$ 为实数.
+19. 在选定解析对数分支且 $z\ne0$ 的域内证明 $(z^a)'=az^{a-1}$（$a$ 为实数，幂使用同一分支）。
 
 20. 证明：
 
@@ -9284,10 +9284,10 @@ f ^ {\prime} (z) = \frac {a d - b c}{(c z + d) ^ {2}}.
 $$
 
 $$
-n = l = - 3, m = 1.
+8.\quad n=l=-3,\quad m=1.
 $$
 
-11. 全部正确.
+11. 按现存题面三式均非恒等式；正确恒等式的右端应为 $e^{\bar z},\cos\bar z,\sin\bar z$。原答案称全部正确，疑题面漏共轭，待核原页。
 12. 1) $k\pi$ ; 2) $k\pi + \frac{\pi}{2}$ ; 3) $(2k + 1)\pi i$ ; 4) $k\pi - \frac{\pi}{4}$ .
 
 15. 1) $(2k - \frac{1}{2})\pi i$ ，主值为 $-\frac{\pi}{2} i;$ 2) $\ln 5 - i\operatorname{arctg}\frac{4}{3} + (2k + 1)\pi i$ ，主值为 $\ln 5 + (\pi - \operatorname{arctg}\frac{4}{3})i.$ 
