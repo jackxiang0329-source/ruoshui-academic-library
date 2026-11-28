@@ -10890,7 +10890,7 @@ $$
 
 因为 u 是调和函数, 所以 -u 也是调和函数, 根据刚才的证明, -u 不能在 D 的内点取到最大值, 因而 u 不能在 D 的内点取到最小值. □
 
-定义 8.1.3 设 u 是域 D 上的实值连续函数, 如果对任意 $B(a, r) \subset D$ , 均有
+定义 8.1.3 设 u 是域 D 上的实值连续函数, 如果对任意 $\overline{B(a,r)}\subset D$ , 均有
 
 $$
 u (a) = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} u (a + r e ^ {i \theta}) d \theta
@@ -10902,7 +10902,7 @@ $$
 
 由于在定理8.1.2的证明中只用到了 $\pmb{u}$ 的连续性和平均值性质，因而有如下的
 
-命题 8.1.4 如果 u 在 D 上具有平均值性质, 那么极值原理对 u 成立, 即 u 不能在 D 的内点取到它的最大值或最小值.
+命题 8.1.4 如果非常数函数 u 在 D 上具有平均值性质, 那么极值原理对 u 成立, 即 u 不能在 D 的内点取到它的最大值或最小值.
 
 设 u 是 $B(0,R)$ 中的调和函数，且在 $\overline{B(0,R)}$ 上连续，由平均值公式，得
 
@@ -10974,7 +10974,7 @@ $$
 u (a) = \int_ {0} ^ {2 \pi} P (a, R e ^ {i \varphi}) u (R e ^ {i \varphi}) d \varphi .\tag{12}
 $$
 
-由(7)式知道, $B(0,R)$ 的 Poisson 核恰好是圆周的弧长元素在自同构变换下的 Jacobian. 这一简单事实启发人们把 Poisson 积分的理论推广到多个复变数的函数论中去.
+由(7)式知道, $B(0,R)$ 的 Poisson 核恰好是圆周的归一化角度测度（若以弧长为变量须再除以 R）在自同构变换下的 Jacobian. 这一简单事实启发人们把 Poisson 积分的理论推广到多个复变数的函数论中去.
 
 Poisson 核具有一些重要性质, 它们使得 Poisson 积分成为解决 Dirichlet 问题的有效工具.
 
@@ -11048,11 +11048,11 @@ $$
 \iint_ {D} \left[ \left(\frac {\partial u (z)}{\partial x}\right) ^ {2} + \left(\frac {\partial u (z)}{\partial y}\right) ^ {2} \right] d x d y = \int_ {\partial D} u (z) \frac {\partial u (z)}{\partial n} | d z |. \tag {iii}
 $$
 
-12. 设 $u_{1}, u_{2}, \cdots, u_{n}$ 是域 $D$ 上的调和函数。证明：若 $|u_{1}(z)| + |u_{2}(z)| + \cdots + |u_{n}(z)|$ 能在 $D$ 内部取得极大值，则 $u_{1}, u_{2}, \cdots, u_{n}$ 全
+12. 设 $u_{1}, u_{2}, \cdots, u_{n}$ 是域 $D$ 上的调和函数。证明：若 $|u_{1}(z)| + |u_{2}(z)| + \cdots + |u_{n}(z)|$ 能在 $D$ 内部取得极大值，则 $u_{1}, u_{2}, \cdots, u_{n}$ 全 （原断言错误：取 $D=B(0,1),u_1=2+\operatorname{Re}z,u_2=2-\operatorname{Re}z$，绝对值之和恒为4；正确结论仅为该和在局部恒定，不能推出各项恒定。）
 
-部都是常值函数.
+部都是常值函数（此结论不成立，见上面的反例；各项均为常值不是必要条件）。
 
-13.（调和函数的Hadamard三圆定理）设 $0 < r_{1} < r_{2} < \infty$ ， $D = \{z \in C: r_{1} < |z| < r_{2}\}$ ， $u$ 在 $D$ 上调和，在 $\overline{D}$ 上连续， $A(r) = \max_{|z| = r} u(z) (r_{1} \leqslant r \leqslant r_{2})$ 。证明： $A(r)$ 在 $[r_{1}, r_{2}]$ 上是 $\log r$ 的凸函数，即
+13.（调和函数的Hadamard三圆定理）设 $0 < r_{1} < r_{2} < \infty$ ， $D = \{z \in C: r_{1} < |z| < r_{2}\}$ ， $u$ 在 $D$ 上调和，在 $\overline{D}$ 上连续， $A(r) = \max_{|z| = r} u(z) (r_{1} \leqslant r \leqslant r_{2})$ 。证明： $A(r)$ 在 $[r_{1}, r_{2}]$ 上是 $\log r$ 的凸函数，即 凸性应在任意两个中间半径之间同样成立。
 
 $$
 A (r) \leqslant \frac {\log r _ {2} - \log r}{\log r _ {2} - \log r _ {1}} A (r _ {1}) + \frac {\log r - \log r _ {1}}{\log r _ {2} - \log r _ {1}} A (r _ {2}).
@@ -11204,7 +11204,7 @@ $$
 
 现在可以证明
 
-定理 8.2.3 设 u 是圆周 $|z|=R$ 上的逐段连续函数, 那么 u 的 Poisson 积分 $P[u](z)$ 是 Dirichlet 问题的唯一解.
+定理 8.2.3 设 u 是圆周 $|z|=R$ 上的逐段连续函数, 那么 u 的 Poisson 积分 $P[u](z)$ 是 Dirichlet 问题的唯一有界调和解（只要求在边值连续点处取给定极限）.
 
 证 $P[u](z)$ 是Dirichlet问题的解已由定理8.2.1证明.如果另外还有一个解 $h$ ，那么 $P[u](z) - h(z)$ 是 $B(0,R)$ 中的有界调和函数，且在 $\pmb{u}$ 的连续点处取零值.由命题8.2.2，在 $B(0,R)$ 中有 $P[u](z)\equiv h(z)$ .这就证明了解的唯一性．□
 
@@ -11226,13 +11226,13 @@ $$
 
 (ii) $\lim_{z\to z_0}\log |f_\zeta(z)| = 0,\forall z_0\in \partial D,\zeta \in D;$ 
 
-(iii) 对于固定的 $\zeta \in D$ , $\log |f_{\zeta}(z)| - \log |z - \zeta|$ 作为 $z$ 的函数在 $D$ 上调和.
+(iii) 对固定 $\zeta\in D$，$g(z,\zeta)+\log|z-\zeta|$ 在 $z=\zeta$ 可调和补值并在 $D$ 上调和。
 
-2. 设 $D$ 是域, 若 $g: \overline{D} \times \overline{D} \to R$ 满足
+2. Green 函数应定义于 $D\times D$ 去掉对角线，取 $g(\zeta,\zeta)=+\infty$（扩展值），对固定 $\zeta\in D$，要求如下条件：
 
-(i) $g(z,\zeta) = g(\zeta ,z),\forall (z,\zeta)\in \overline{D}\times \overline{D};$ 
+(i) $g(z,\zeta)=g(\zeta,z)$（$z,\zeta\in D,\ z\ne\zeta$）；
 
-(ii) $g$ 在 $(\overline{D} \times \partial D) \cup (\partial D \times \overline{D})$ 上恒为零；
+(ii) 对固定 $\zeta\in D$，$g(z,\zeta)\to0$ 当 $z$ 趋向任一有限边界点；若 $D$ 无界，则在域内趋于无穷远时也要求极限为0；
 
 (iii) 对于固定的 $\zeta \in \overline{D}, g(z, \zeta) + \log |z - \zeta|$ 作为 $z$ 的函数在 $D$ 上调和，在 $\overline{D}$ 上连续，
 
@@ -11246,9 +11246,9 @@ $$
 
 由此也可得到 $B(0, R)$ 的 Poisson 积分公式和 Dirichlet 问题的解.
 
-4. 证明: $B(0,1)\backslash\{0\}$ 的 Dirichlet 问题不可解.
+4. 证明: $B(0,1)\backslash\{0\}$ 的 Dirichlet 问题不可解. （指并非任意连续边值都可解；如外圆边值0、孤立边界点0处边值1。）
 
-5. (Weierstrass 一致逼近定理) 设 $f$ 是 $\partial B(0, R)$ 上的复连续函数. 证明: 对于任意 $n \in N$ , 必存在 $z$ 的 $n$ 次多项式 $P_{n}(z)$ 和 $\overline{z}$ 的 $n$ 次多项式 $Q_{n}(\overline{z})$ , 使得 $\{P_{n}(z) + Q_{n}(\overline{z})\}$ 在 $\partial B(0, R)$ 上一致收敛于 $f(z)$ .
+5. (Weierstrass 一致逼近定理) 设 $f$ 是 $\partial B(0, R)$ 上的复连续函数. 证明: 对于任意 $n \in N$ , 必存在 $z$ 的次数不超过 $n$ 的多项式 $P_{n}(z)$ 和 $\overline{z}$ 的次数不超过 $n$ 的多项式 $Q_{n}(\overline{z})$ , 使得 $\{P_{n}(z) + Q_{n}(\overline{z})\}$ 在 $\partial B(0, R)$ 上一致收敛于 $f(z)$ .
 
 6. 设 $\gamma_{1}$ 和 $\gamma_{2}$ 为 $\partial B(0, R)$ 上两段互余的开圆弧，试求 $B(0, R)$ 中的调和函数 $u$ ，使得当 $\zeta \in \gamma_{1}$ 时， $u(\zeta) = 0$ ；当 $\zeta \in \gamma_{2}$ 时， $u(\zeta) = 1$ .
 
@@ -11313,12 +11313,12 @@ $$
 故(4)式也可改写为
 
 $$
-u (z _ {0}) = \operatorname{Re} \frac {1}{\pi \mathrm{i}} \int_ {- \infty} ^ {\infty} \frac {u (t)}{t - z _ {0}} \mathrm{d} t, \operatorname{Im} z _ {0} > 0.\tag{5}
+u(z_0)=\operatorname{Re}\frac1{\pi i}\int_{-\infty}^{\infty}u(t)\left(\frac1{t-z_0}-\frac{t}{1+t^2}\right)\,dt,\quad\operatorname{Im}z_0>0.
 $$
 
 把上面的结果写成定理的形式,有
 
-定理 8.3.1 设 u 是定义在实轴上的逐段连续函数, 如果 $\lim_{t\to\infty}u(t)$ 和 $\lim_{t\to-\infty}u(t)$ 都存在且有限, 那么以 $u(t)$ 为边值的上半平面的 Dirichlet 问题的解可以写成(4)式或(5)式.
+定理 8.3.1 设 u 是定义在实轴上的逐段连续函数, 如果 $\lim_{t\to\infty}u(t)$ 和 $\lim_{t\to-\infty}u(t)$ 都存在且有限, 那么以 $u(t)$ 为边值的上半平面的 Dirichlet 问题的唯一有界调和解可写成(4)式或修正后的绝对收敛式(5)；原未减项的复积分一般不收敛.
 
 作为公式(5)的一个应用,下面我们给出 Schwarz-Christoffel 公式(定理 7.4.3)的一个简单的证明.
 
@@ -11363,7 +11363,7 @@ $$
 根据上半平面Dirichlet问题解的公式(5)，有
 
 $$
-\begin{array}{r l} v (z) & = \operatorname{Re} \frac {1}{\pi \mathrm{i}} \int_ {- \infty} ^ {\infty} \frac {v (t)}{t - z} \mathrm{d} t \\ & = \sum_ {k = 0} ^ {n} \operatorname{Re} \frac {1}{\pi \mathrm{i}} \int_ {a _ {k}} ^ {a _ {k + 1}} \frac {\theta_ {k}}{t - z} \mathrm{d} t \\ & = \sum_ {k = 0} ^ {n} \operatorname{Re} \frac {\theta_ {k}}{\pi \mathrm{i}} \log \frac {z - a _ {k + 1}}{z - a _ {k}} \\ & = \frac {1}{\pi} \sum_ {k = 0} ^ {n} \theta_ {k} \arg \frac {z - a _ {k + 1}}{z - a _ {k}}. \end{array}
+v(z)=\frac1\pi\sum_{k=0}^n\theta_k\int_{a_k}^{a_{k+1}}\frac{\operatorname{Im}z}{|t-z|^2}\,dt=\frac1\pi\sum_{k=0}^n\theta_k\bigl(\arg(z-a_{k+1})-\arg(z-a_k)\bigr).
 $$
 
 容易知道, 当 z 在上半平面时, 有
@@ -11510,7 +11510,7 @@ $$
 
 作为这个定理的一个应用,我们有
 
-定理8.4.3 设 $u$ 是单位圆盘 $U$ 中的次调和函数，令
+定理8.4.3 设 $u$ 是单位圆盘 $U$ 中的连续次调和函数（一般上半连续情形可用连续边值从上逼近），令
 
 $$
 m (r) = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} u (r e ^ {i \theta}) d \theta , 0 \leqslant r <   1,
@@ -11526,7 +11526,7 @@ $$
 
 下面给出两个具体的次调和函数. 为此, 先证明
 
-命题 8.4.4 设 u 是域 D 上的次调和函数, $\varphi$ 是 $(-∞,∞)$ 上递增的凸函数, 那么 $\varphi ∘ u$ 也是 D 上的次调和函数.
+命题 8.4.4 设 u 是域 D 上的次调和函数, $\varphi$ 是 $(-∞,∞)$ 上递增的凸函数, 那么 $\varphi ∘ u$ 也是 D 上的次调和函数. 若 $u$ 可取 $-\infty$，约定 $\varphi(-\infty)$ 为单调左极限；恒为 $-\infty$ 的结果按扩展约定处理。
 
 证 因为 $u$ 是次调和函数, 故对任意 $\overline{B(a,r)} \subset D$ , 有
 
@@ -11542,7 +11542,7 @@ $$
 
 因而 $\varphi \circ u$ 也是次调和函数.
 
-命题 8.4.5 设 f 是域 D 上的全纯函数, $f \neq 0$ , 那么 $\log |f|$ 和 $|f|^p$ ( $0 < p < \infty$ ) 都是 D 上的次调和函数.
+命题 8.4.5 设 f 是域 D 上的全纯函数, $f\not\equiv0$ , 那么 $\log |f|$ 和 $|f|^p$ ( $0 < p < \infty$ ) 都是 D 上的次调和函数.
 
 证 容易知道, $\log|f|$ 是上半连续的.任取圆盘 $\overline{B(a,r)}\subset D$ ,
 我们要证明
@@ -11614,7 +11614,7 @@ $$
 1. 证明: 若 $u$ 在域 $D$ 上次调和, 则对于任意 $z_0 \in D$ , 成立
 
 $$
-\lim _ {z \rightarrow z _ {0}} u (z) = u (z _ {0}).
+\limsup_{z\to z_0,\ z\ne z_0}u(z)=u(z_0).
 $$
 
 2. 证明: 域 $D$ 上非常数的次调和函数不能在 $D$ 内部取得最大值. 举例说明, 域 $D$ 上非常数的次调和函数能在 $D$ 内部取得极大值.
@@ -11633,7 +11633,7 @@ $$
 
 6. 证明: 域 $D$ 上有限个次调和函数的和仍然是 $D$ 上的次调和函数.
 
-7. 证明: 若 $\{u_n\}$ 是域 $D$ 上单调减少的次调和函数列, 并且 $\lim_{n \to \infty} u_n = u \neq -\infty$ , 则 $u$ 也是 $D$ 上的次调和函数.
+7. 证明: 若 $\{u_n\}$ 是域 $D$ 上单调减少的次调和函数列, 并且 $\lim_{n \to \infty} u_n = u\not\equiv-\infty$ , 则 $u$ 也是 $D$ 上的次调和函数.
 
 8. 设 $\{u_n\}$ 是域 $D$ 上的次调和函数列. 证明: 若 $\sup_{n \geqslant 1} u_n = u \neq \infty$ , 并且 $u$ 是 $D$ 上的上半连续函数, 则 $u$ 也是 $D$ 上的次调和函数.
 
@@ -11645,7 +11645,7 @@ $$
 A (r) \leqslant \frac {\log r _ {2} - \log r}{\log r _ {2} - \log r _ {1}} A (r _ {1}) + \frac {\log r - \log r _ {1}}{\log r _ {2} - \log r _ {1}} A (r _ {2}).
 $$
 
-11. 设 $D, G$ 是域, $\pmb{u}$ 是 $G$ 上的次调和函数. 证明: 若 $\varphi: D \to G$ 
+11. 设 $D, G$ 是域, $\pmb{u}$ 是 $G$ 上的次调和函数. 证明: 若 $\varphi: D \to G$  若映射为常值且该点 $u=-\infty$，复合恒为 $-\infty$；须允许此退化情形或另加排除条件。
 
 全纯，则 $u \circ \varphi$ 是 $D$ 上的次调和函数.
 
@@ -11655,11 +11655,11 @@ $$
 
 (提示: 举例说明答案是否定的.)
 
-14. 设 v 是有界域 D 上的次调和函数, u 是 D 上的调和函数.
+14. 设 v 是有界域 D 上的次调和函数, u 是 D 上的调和函数. 以下边界极限条件宜统一写为上极限。
 证明: 若存在 $z_{1}, z_{2}, \cdots, z_{n} \in \partial D$ , 使得
 
 $$
-\begin{array}{l}\lim _ {z \rightarrow z _ {0}} [ v (z) - u (z) ] \leqslant 0, \forall z _ {0} \in \partial D \backslash \{z _ {1}, z _ {2}, \dots , z _ {n} \};\\\overline {{\lim _ {z \rightarrow z _ {k}} [ v (z) - u (z) ]}} <   \infty , k = 1, 2, \dots , n,\end{array}
+\begin{array}{l}\limsup_{D\ni z\to z_0}(v(z)-u(z))\le0,\quad z_0\in\partial D\setminus\{z_1,\dots,z_n\};\\\limsup_{D\ni z\to z_k}(v(z)-u(z))<+\infty,\quad k=1,\dots,n.\end{array}
 $$
 
 则
