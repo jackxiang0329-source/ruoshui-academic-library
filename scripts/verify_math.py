@@ -115,8 +115,119 @@ def gao_15_1():
     check(key,s.simplify(x*x-y*y/4-z)==0)
 
 
+def yang_1_3():
+    """杨文茂、李全英，习题1.3第1—8题：柱面与球面坐标。"""
+    def ck(q, condition):
+        check(f"YANG:1.3-{q}", condition)
+
+    pts = [
+        ((4*s.cos(s.pi/4), 4*s.sin(s.pi/4), 3), (2*s.sqrt(2), 2*s.sqrt(2), 3)),
+        ((4*s.cos(s.pi/4), 4*s.sin(s.pi/4), -3), (2*s.sqrt(2), 2*s.sqrt(2), -3)),
+        ((3*s.cos(3*s.pi/2), 3*s.sin(3*s.pi/2), 5), (0, -3, 5)),
+        ((5*s.cos(2*s.pi/3), 5*s.sin(2*s.pi/3), -2), (-s.Rational(5,2), 5*s.sqrt(3)/2, -2)),
+        ((6*s.cos(s.pi), 6*s.sin(s.pi), 2), (-6, 0, 2)),
+    ]
+    for actual, expected in pts:
+        ck(1, tuple(s.simplify(v) for v in actual) == expected)
+
+    r = s.symbols("r", nonnegative=True, real=True)
+    t, z = s.symbols("t z", real=True)
+    ck(2, s.trigsimp((2*s.cos(t))**2 + (2*s.sin(t))**2 - 4) == 0)
+    ck(2, s.simplify(r*s.sin(s.pi/4) - r*s.cos(s.pi/4)) == 0
+       and s.simplify(r/s.sqrt(2) >= 0) == True)
+    ck(2, s.simplify(s.Integer(-1) + 1) == 0)
+    ck(2, s.simplify(5*s.cos(s.pi/2)) == 0
+       and s.simplify(5*s.sin(s.pi/2) - 5) == 0)
+    ck(2, s.trigsimp((4*s.cos(t))**2 + (4*s.sin(t))**2 - 16) == 0)
+    ck(2, s.simplify(0*t) == 0)
+    ck(2, s.simplify(r*s.sin(0)) == 0
+       and s.simplify(r*s.cos(0) - r) == 0
+       and s.simplify(r >= 0) == True)
+
+    pts = [
+        ((3*s.sin(s.pi/3)*s.cos(s.pi/4),
+          3*s.sin(s.pi/3)*s.sin(s.pi/4),
+          3*s.cos(s.pi/3)),
+         (3*s.sqrt(6)/4, 3*s.sqrt(6)/4, s.Rational(3,2))),
+        ((4*s.sin(s.pi/2)*s.cos(s.pi),
+          4*s.sin(s.pi/2)*s.sin(s.pi),
+          4*s.cos(s.pi/2)), (-4, 0, 0)),
+        ((5*s.sin(2*s.pi/3)*s.cos(3*s.pi/2),
+          5*s.sin(2*s.pi/3)*s.sin(3*s.pi/2),
+          5*s.cos(2*s.pi/3)),
+         (0, -5*s.sqrt(3)/2, s.Rational(-5,2))),
+    ]
+    for actual, expected in pts:
+        ck(3, tuple(s.simplify(v) for v in actual) == expected)
+
+    ck(4, s.trigsimp((3*s.sin(t)*s.cos(z))**2
+       + (3*s.sin(t)*s.sin(z))**2 + (3*s.cos(t))**2 - 9) == 0)
+    ck(4, s.simplify((r*s.sin(s.pi/3))**2
+       - 3*(r*s.cos(s.pi/3))**2) == 0)
+    ck(4, s.simplify(r*s.cos(s.pi/3) - r/2) == 0)
+    ck(4, s.simplify(r*s.cos(s.pi/2)) == 0)
+    ck(4, s.simplify(r*s.sin(t)*s.cos(3*s.pi/2)) == 0
+       and s.simplify(r*s.sin(t)*s.sin(3*s.pi/2) + r*s.sin(t)) == 0)
+    ck(4, s.simplify(4*s.cos(3*s.pi/4) + 2*s.sqrt(2)) == 0
+       and s.simplify((4*s.sin(3*s.pi/4))**2 - 8) == 0)
+    ck(4, s.simplify(5*s.sin(t)*s.sin(s.pi)) == 0
+       and s.trigsimp((5*s.sin(t)*s.cos(s.pi))**2
+                      + (5*s.cos(t))**2 - 25) == 0)
+    ray = (s.sin(s.pi/4)*s.cos(s.pi/3),
+           s.sin(s.pi/4)*s.sin(s.pi/3), s.cos(s.pi/4))
+    ck(4, tuple(s.simplify(v/(s.sqrt(2)/4)) for v in ray)
+       == (1, s.sqrt(3), 2))
+
+    x0, y0, z0 = -s.sqrt(3)/4, s.Rational(-3,4), s.Rational(1,2)
+    rc = s.simplify(s.sqrt(x0**2 + y0**2))
+    rho = s.simplify(s.sqrt(x0**2 + y0**2 + z0**2))
+    theta, phi = 4*s.pi/3, s.pi/3
+    ck(5, rc == s.sqrt(3)/2)
+    ck(5, rho == 1)
+    ck(5, s.simplify(x0 - rc*s.cos(theta)) == 0
+       and s.simplify(y0 - rc*s.sin(theta)) == 0)
+    ck(5, s.simplify(x0 - rho*s.sin(phi)*s.cos(theta)) == 0
+       and s.simplify(y0 - rho*s.sin(phi)*s.sin(theta)) == 0
+       and s.simplify(z0 - rho*s.cos(phi)) == 0)
+
+    r1, r2, th1, th2, z1, z2 = s.symbols(
+        "r1 r2 th1 th2 z1 z2", real=True)
+    p1 = s.Matrix([r1*s.cos(th1), r1*s.sin(th1), z1])
+    p2 = s.Matrix([r2*s.cos(th2), r2*s.sin(th2), z2])
+    d2 = s.expand(sum(v**2 for v in (p2-p1)))
+    target = r1**2 + r2**2 - 2*r1*r2*s.cos(th2-th1) + (z2-z1)**2
+    ck(6, s.trigsimp(d2-target) == 0)
+
+    rho1, rho2, ph1, ph2, az1, az2 = s.symbols(
+        "rho1 rho2 ph1 ph2 az1 az2", real=True)
+    u1 = s.Matrix([s.sin(ph1)*s.cos(az1),
+                   s.sin(ph1)*s.sin(az1), s.cos(ph1)])
+    u2 = s.Matrix([s.sin(ph2)*s.cos(az2),
+                   s.sin(ph2)*s.sin(az2), s.cos(ph2)])
+    d2 = s.expand(sum(v**2 for v in (rho2*u2-rho1*u1)))
+    target = rho1**2 + rho2**2 - 2*rho1*rho2*(
+        s.sin(ph1)*s.sin(ph2)*s.cos(az2-az1)
+        + s.cos(ph1)*s.cos(ph2))
+    ck(7, s.trigsimp(d2-target) == 0)
+    ck(7, s.trigsimp(u1.dot(u1)-1) == 0
+       and s.trigsimp(u2.dot(u2)-1) == 0)
+
+    th1 = s.Rational(201,5)*s.pi/180
+    th2 = s.Rational(51,5)*s.pi/180
+    ph1, ph2 = s.pi/4, s.pi/6
+    cos_angle = s.trigsimp(
+        s.sin(ph1)*s.sin(ph2)*s.cos(th2-th1)
+        + s.cos(ph1)*s.cos(ph2))
+    displacement2 = s.simplify(3**2 + 4**2 - 2*3*4*cos_angle)
+    speed_mps = s.simplify(200*s.sqrt(displacement2))
+    ck(8, cos_angle == 3*s.sqrt(6)/8)
+    ck(8, displacement2 == 25 - 9*s.sqrt(6))
+    ck(8, s.N(speed_mps, 12) > 343.7 and s.N(speed_mps, 12) < 343.9)
+
+
 if __name__=="__main__":
     yang_1_2()
+    yang_1_3()
     gao_15_1()
     for k,v in checks.items():
         print(f"{k}: {v}项通过")
