@@ -8629,9 +8629,9 @@ $$
 \psi_ {n} (z) = \sum_ {j = 1} ^ {k _ {n}} \frac {c _ {n , j}}{(z - a _ {n}) ^ {j}} (n = 1, 2, \dots)\tag{1}
 $$
 
-是给定的一列有理函数, 则必存在 $D$ 上的亚纯函数 $f$ , 使得 $f$ 恰以 $\{a_{n}\}$ 为其极点集, 并且在每个 $a_{n}$ 处的 Laurent 展开式的主要部分恰为 $\psi_{n}(z)$ .
+是给定的一列非零主部（最高非零系数对应实际极点阶数）, 则必存在 $D$ 上的亚纯函数 $f$ , 使得 $f$ 恰以 $\{a_{n}\}$ 为其极点集, 并且在每个 $a_{n}$ 处的 Laurent 展开式的主要部分恰为 $\psi_{n}(z)$ .
 
-证 对每个 $a_{n}$ , 存在圆盘 $B(a_{n}, 3\varepsilon_{n}) \subset D$ , 使得 $\{B(a_{n}, 3\varepsilon_{n})\}$ 互不相交. 由引理 3.7.2, 存在 $\varphi_{n} \in C^{\infty}(C)$ , 使得 $\varphi_{n}(z)$ 在 $B(a_{n}, \varepsilon_{n})$ 上恒等于 1, 并且 $\operatorname{supp}\varphi_{n} \subset B(a_{n}, 2\varepsilon_{n})$ . 令
+证 对每个 $a_{n}$ , 存在圆盘 $B(a_{n}, 3\varepsilon_{n}) \subset D$ , 使得 $\{B(a_{n}, 3\varepsilon_{n})\}$ 互不相交，并取 $\varepsilon_n\le1/n$ 以保证圆盘族在 $D$ 中局部有限. 由引理 3.7.2, 存在 $\varphi_{n} \in C^{\infty}(C)$ , 使得 $\varphi_{n}(z)$ 在 $B(a_{n}, \varepsilon_{n})$ 上恒等于 1, 并且 $\operatorname{supp}\varphi_{n} \subset B(a_{n}, 2\varepsilon_{n})$ . 令
 
 $$
 u (z) = \sum_ {n = 1} ^ {\infty} \varphi_ {n} (z) \psi_ {n} (z),\tag{2}
@@ -8640,16 +8640,16 @@ $$
 则 $u \in C^{\infty}(D \setminus \{a_n: n \in N\})$ ，并且当 $z \in B(a_n, \varepsilon_n) \setminus \{a_n\}$ 时，有 $u(z) = \varphi_n(z)\psi_n(z) = \psi_n(z)$ . 再令
 
 $$
-h (z) = \left\{ \begin{array}{l l} \frac {\partial u (z)}{\partial z}, & z \in D \backslash \{a _ {n}: n \in N \}; \\ 0, & z \in \{a _ {n}: n \in N \}, \end{array} \right.\tag{3}
+h (z) = \left\{ \begin{array}{l l} \frac {\partial u (z)}{\partial\bar z}, & z \in D \backslash \{a _ {n}: n \in N \}; \\ 0, & z \in \{a _ {n}: n \in N \}, \end{array} \right.\tag{3}
 $$
 
-注意到当 $z \in B(a_n, \varepsilon_n) \setminus \{a_n\}$ 时， $h(z) = \frac{\partial u(z)}{\partial z} = \frac{\partial \psi_n(z)}{\partial z} = 0$ ，由(3)式便知 $h \in C^\infty(D)$ . 根据定理3.7.3，下面的 $\bar{\partial}$ 问题
+注意到当 $z \in B(a_n, \varepsilon_n) \setminus \{a_n\}$ 时， $h(z) = \frac{\partial u(z)}{\partial\bar z} = \frac{\partial \psi_n(z)}{\partial\bar z} = 0$ ，由(3)式便知 $h \in C^\infty(D)$ . 根据第3.7节补证的任意光滑数据全局可解性，下面的 $\bar{\partial}$ 问题
 
 $$
 \frac {\partial v}{\partial \bar {z}} = h
 $$
 
-有解 $v \in C^{\infty}(D)$ . 令 $f = u - v$ , 则 $f$ 在 $D \setminus \{a_n : n \in N\}$ 上全纯, 这是因为 $\frac{\partial f}{\partial z} = \frac{\partial u}{\partial z} - \frac{\partial v}{\partial z} = h - h = 0$ 的缘故. 由(2)式及 $v \in C^{\infty}(D)$ , 即知 $f$ 在每个 $a_n$ 处的 Laurent 展开式的主要部分为 $\psi_n(z)$ . $\square$ 
+有解 $v \in C^{\infty}(D)$ . 令 $f = u - v$ , 则 $f$ 在 $D \setminus \{a_n : n \in N\}$ 上全纯, 这是因为 $\frac{\partial f}{\partial\bar z} = \frac{\partial u}{\partial\bar z} - \frac{\partial v}{\partial\bar z} = h - h = 0$ 的缘故. 由(2)式及 $v \in C^{\infty}(D)$ , 即知 $f$ 在每个 $a_n$ 处的 Laurent 展开式的主要部分为 $\psi_n(z)$ . $\square$ 
 
 从定理5.6.2可以推出下面的
 
@@ -8676,7 +8676,7 @@ $$
 这里， $h_n(z)$ 在 $a_{n}$ 附近全纯，于是
 
 $$
-f (z) = (z - a _ {n}) ^ {k} e ^ {h _ {n} (z)}.
+f (z) = (z - a _ {n}) ^ {k_n} e ^ {h _ {n} (z)}.
 $$
 
 所以 $f$ 是 $D$ 上的全纯函数，恰以 $\{a_{n}: n \in N\}$ 为其零点集，并且在每个 $a_{n}$ 处的零点阶数为 $k_{n}$ .
@@ -8691,7 +8691,7 @@ $$
 
 是给定的一列多项式, 则必存在 $D$ 上的全纯函数 $f$ , 使得 $f$ 在每个 $a_{n}$ 处的 Taylor 级数的前 $k_{n} + 1$ 项部分和恰为 $P_{n}(z)$ .
 
-证 由定理5.6.3, 可取 $g \in H(D)$ , 使得 $g$ 恰以 $\{a_n\}$ 为其零点集, $g$ 在每个 $a_n$ 处的零点阶数恰为 $k_n + 1$ . 对每个 $a_n$ , 存在圆盘 $B(a_n, 3\varepsilon_n) \subset D$ , 使得 $\{B(a_n, 3\varepsilon_n)\}$ 互不相交. 由引理3.7.2, 存在 $\varphi_n \in C^\infty(C)$ , 使得 $\varphi_n(z)$ 在 $B(a_n, \varepsilon_n)$ 上恒等于1, 并且 $\operatorname{supp} \varphi_n \subset B(a_n, 2\varepsilon_n)$ . 令
+证 由定理5.6.3, 可取 $g \in H(D)$ , 使得 $g$ 恰以 $\{a_n\}$ 为其零点集, $g$ 在每个 $a_n$ 处的零点阶数恰为 $k_n + 1$ . 对每个 $a_n$ , 存在圆盘 $B(a_n, 3\varepsilon_n) \subset D$ , 使得 $\{B(a_n, 3\varepsilon_n)\}$ 互不相交，并取 $\varepsilon_n\le1/n$ 以保证圆盘族在 $D$ 中局部有限. 由引理3.7.2, 存在 $\varphi_n \in C^\infty(C)$ , 使得 $\varphi_n(z)$ 在 $B(a_n, \varepsilon_n)$ 上恒等于1, 并且 $\operatorname{supp} \varphi_n \subset B(a_n, 2\varepsilon_n)$ . 令
 
 $$
 u (z) = \left\{ \begin{array}{l l} \varphi_ {n} (z) \frac {P _ {n} (z)}{g (z)}, & z \in B (a _ {n}, 3 \varepsilon_ {n}) \backslash \{a _ {n} \}, n \in N; \\ 0, & z \in D \backslash \bigcup_ {n = 1} ^ {\infty} (B (a _ {n}, 3 \varepsilon_ {n}) \backslash \{a _ {n} \}), \end{array} \right.\tag{7}
@@ -8700,10 +8700,10 @@ $$
 则 $u \in C^{\infty}(D \setminus \{a_n: n \in N\})$ ，并且当 $z \in B(a_n, \varepsilon_n) \setminus \{a_n\}$ 时，有 $u(z) = \varphi_n(z)\frac{P_n(z)}{g(z)} = \frac{P_n(z)}{g(z)}$ 。再令
 
 $$
-h (z) = \left\{ \begin{array}{l l} \frac {\partial u (z)}{\partial z}, & z \in D \backslash \{a _ {n}: n \in N \}; \\ 0, & z \in \{a _ {n}: n \in N \}, \end{array} \right.\tag{8}
+h (z) = \left\{ \begin{array}{l l} \frac {\partial u (z)}{\partial\bar z}, & z \in D \backslash \{a _ {n}: n \in N \}; \\ 0, & z \in \{a _ {n}: n \in N \}, \end{array} \right.\tag{8}
 $$
 
-注意到当 $z \in B(a_n, \varepsilon_n) \setminus \{a_n\}$ 时， $h(z) = \frac{\partial u(z)}{\partial z} = \frac{\partial}{\partial z} \left( \frac{P_n(z)}{g(z)} \right) = 0$ ，由 (8) 式便知 $h \in C^\infty(D)$ . 根据定理 3.7.3，下面的 $\bar{\partial}$ 问题
+注意到当 $z \in B(a_n, \varepsilon_n) \setminus \{a_n\}$ 时， $h(z) = \frac{\partial u(z)}{\partial\bar z} = \frac{\partial}{\partial\bar z} \left( \frac{P_n(z)}{g(z)} \right) = 0$ ，由 (8) 式便知 $h \in C^\infty(D)$ . 根据第3.7节补证的任意光滑数据全局可解性，下面的 $\bar{\partial}$ 问题
 
 $$
 \frac {\partial v}{\partial \overline {{{z}}}} = h
@@ -8715,17 +8715,17 @@ $$
 f (z) = g (z) u (z) - g (z) v (z),
 $$
 
-则 $f$ 在 $D \setminus \{a_n: n \in N\}$ 上全纯，这是因为 $\frac{\partial f}{\partial z} = g\left(\frac{\partial u}{\partial z} - \frac{\partial v}{\partial z}\right) = g(h - h) = 0$ 的缘故。由(7)式和 $v \in C^\infty(D)$ 可知 $f \in H(D)$ ，并且在每个 $a_n$ 附近有
+则 $f$ 在 $D \setminus \{a_n: n \in N\}$ 上全纯，这是因为 $\frac{\partial f}{\partial\bar z} = g\left(\frac{\partial u}{\partial\bar z} - \frac{\partial v}{\partial\bar z}\right) = g(h - h) = 0$ 的缘故。由(7)式和 $v \in C^\infty(D)$ 可知 $f \in H(D)$ ，并且在每个 $a_n$ 附近有
 
 $$
 f (z) = P _ {n} (z) - g (z) v (z).
 $$
 
-若注意到 $a_{n}$ 是 $g(z)v(z)$ 的至少 $k_{n} + 1$ 阶零点，则知 $f$ 在 $a_{n}$ 处的Taylor级数的前 $k_{n} + 1$ 项部分和便是 $P_{n}(z)$ .
+在 $a_n$ 附近，$v_{\bar z}=0$，因而 $v$ 全纯；$g(z)v(z)=O((z-a_n)^{k_n+1})$，所以 $f$ 的前 $k_n+1$ 项恰为 $P_n$。
 
 ## 习题 5.6
 
-1. 设 $f$ 和 $g$ 都是域 $D$ 上的亚纯函数, 它们的零点集和极点集相同, 并且相应的零点阶数和极点阶数也相同. 证明: 必存在 $h \in H(D)$ , 使得 $\frac{f(z)}{g(z)} = \mathrm{e}^{h(z)}, \forall z \in D$ .
+1. 设 $f,g$ 是域 $D$ 上不恒为零的亚纯函数，零点、极点及其重数一致。证明 $f/g$ 可延拓为无零全纯函数；若 $D$ 单连通（或该商的对数导数沿所有闭路积分为零），则存在 $h\in H(D)$ 使 $f/g=e^h$。一般域不保证全纯对数。
 
 2. 设 $\{a_{n}\}$ 是域 $D$ 中互不相同并且在 $D$ 内部无极限点的点列, Laurent 级数
 
