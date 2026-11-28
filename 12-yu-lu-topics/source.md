@@ -261,7 +261,7 @@ $$
 \int_ {\gamma} f (z) d z = \int_ {a} ^ {b} f (\gamma (t)) \gamma^ {\prime} (t) d t,\tag{1.1}
 $$
 
-其中 $f(\gamma (t))\gamma '(t)$ 在 $[a,b]$ 上分段连续①：设 $\psi (t)$ 是这一函数在 $[a,b]$ 上的原函数，那么就有
+其中 $f(\gamma(t))\gamma'(t)$ 在 $[a,b]$ 上分段连续。令 $\psi(t)=\int_a^t f(\gamma(s))\gamma'(s)\,ds$，则有
 
 $$
 \int_ {\gamma} f (z) d z = \psi (b) - \psi (a).\tag{1.2}
@@ -289,7 +289,7 @@ $2^{\circ}$ 任何两个这样的原函数的差是一个常数；
 
 $3^{\circ}$ 对于分段 $C^1$ 类曲线 $\gamma$ , 公式 (1.1) 必然成立.
 
-证 设 $C^{0}$ 类曲线 $\gamma:[a,b]\to\Omega$ 与 $\Omega$ 的余集的距离是 $\varepsilon>0$ 。由于 $\gamma(t)$ 在 $[a,b]$ 上一致连续， $\exists^{②}\eta>0$ ，使得 $\forall t$ 及 $t'\in[a,b]$ ，而且 $|t-t'|<\eta$ ，我们有 $|\gamma(t)-\gamma(t')|<\varepsilon$ 。作 $[a,b]$ 的一个分划 $a=a_{0}<a_{1}<\cdots<a_{n}=b$ ，使 $a_{k+1}-a_{k}<\eta(k=0,1,2,\cdots,n-1)$ 。令
+证 设 $\gamma:[a,b]\to\Omega$ 为连续曲线。取 $\varepsilon>0$ 使所有以曲线像中点为中心、半径为 $\varepsilon$ 的圆盘都包含于 $\Omega$；由一致连续性，存在 $\eta>0$，使 $|t-t'|<\eta$ 时 $|\gamma(t)-\gamma(t')|<\varepsilon$。作分划 $a=a_0<a_1<\cdots<a_n=b$，使 $a_{k+1}-a_k<\eta$。令
 
 $$
 D _ {k} = \{z | | z - \gamma (a _ {k}) | <   \varepsilon \},
