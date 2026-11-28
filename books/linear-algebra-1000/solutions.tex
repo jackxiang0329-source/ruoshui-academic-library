@@ -343,64 +343,148 @@ A+B=[X\ U]\begin{pmatrix}Y\\V\end{pmatrix}
 % SOURCE-CHAPTER 04
 \guidechapter{4}{行列式、伴随矩阵与参数问题}{行列式、特征多项式、秩一矩阵}
 \guideitem{秩一扰动的单根交错}{证明}{3}{
-记尺寸为 $n$。根满足 $\sum_{j=1}^n(x-j)^{-1}=1/t$，左侧在每个极点之间严格递减，端点极限为 $\pm\infty$。每个 $(j,j+1)$（$1\le j<n$）恰有一根；$t>0$ 时另一个根在 $(n,\infty)$，左外侧无根；$t<0$ 时在 $(-\infty,1)$，右外侧无根。整数极点由多项式形式可排除。
+令 $q(x)=\prod_{j=1}^n(x-j)$。秩一行列式公式给出
+\[
+p_t(x)=q(x)-t\sum_{j=1}^n\prod_{k\ne j}(x-k).
+\]
+若 $t\ne0$，则 $p_t(j)=-t\prod_{k\ne j}(j-k)\ne0$。其余根满足 $g(x)=1/t$，其中 $g(x)=\sum_j(x-j)^{-1}$。由于 $g'(x)=-\sum_j(x-j)^{-2}<0$，每个 $(j,j+1)$ 上 $g$ 从正无穷降至负无穷，恰有一根。右外侧 $(n,\infty)$ 的值域为 $(0,\infty)$，左外侧 $(-\infty,1)$ 的值域为 $(-\infty,0)$。故 $t>0$ 时另有一根在右外侧，$t<0$ 时在左外侧，另一侧无根。共得到 $n$ 个互异实根，亦可由根处 $p_t'(x)=-tq(x)g'(x)\ne0$ 验证单根。
 }
 \guideitem{秩一伴随矩阵的反求}{构造}{3}{
-非零奇异伴随对应 $\operatorname{rank}A=n-1$，两像分别等于对方的核。给定 $uv^{\mathsf T}$，令 $A$ 的核为 $\mathbb Ru$、像为 $\ker v^{\mathsf T}$，再适当缩放像中某一个基向量以矫正非零比例。
+若 $A$ 可逆，$\operatorname{adj}A=(\det A)A^{-1}$ 可逆；若秩至多 $n-2$，所有 $(n-1)$ 阶子式为零。故题设迫使 $\operatorname{rank}A=n-1$。由伴随恒等式及维数，有
+\[
+\operatorname{rank}(\operatorname{adj}A)=1,\quad
+\operatorname{im}(\operatorname{adj}A)=\ker A,\quad
+\ker(\operatorname{adj}A)=\operatorname{im}A.
+\]
+给定 $B=uv^{\mathsf T}$ 秩一，选择定义域基使末向量为 $u$，值域基的前 $n-1$ 个向量为 $\ker v^{\mathsf T}$ 的基，令 $A_0$ 在两套基下为 $\operatorname{diag}(I_{n-1},0)$。于是 $\operatorname{adj}A_0=cB$，$c\ne0$（同像同核的秩一映射只差非零标量）。将标准形的第一个对角元从 $1$ 改为 $1/c$，再按固定基变换还原得 $A$。标准形的唯一非零伴随元乘以 $1/c$，而左右基变换对伴随矩阵的变换因子固定，故 $\operatorname{adj}A=B$。这对任意符号的 $c$ 都成立。
 }
 \guideitem{Cauchy 行列式与 Gram 矩阵}{证明}{3}{
-将 $\det((s_i+t_j)^{-1})$ 乘以所有分母，按两组变量的交错性提取两项 Vandermonde 因子；比较极点留数归纳确定系数。因此 $\det C=\dfrac{\prod_{0\le i<j<n}(j-i)^2}{\prod_{0\le i,j<n}(i+j+1)}$。Gram 向量为 $1,x,\ldots,x^{n-1}$，内积为在 $[0,1]$ 上积分；多项式线性无关，故 Gram 矩阵正定。
+证明 Cauchy 公式：将 $\det((s_i+t_j)^{-1})$ 乘以全部 $s_i+t_j$ 得多项式 $F_n$，它分别对两组变量交错，故被两组 Vandermonde 乘积整除。总次数不超过 $n(n-1)$，故商为常数 $c_n$。令 $s_n=-t_n$，排列展开中只有第 $n$ 行配第 $n$ 列的项存活，得到
+\[
+F_n|_{s_n=-t_n}=F_{n-1}\prod_{i<n}(s_i+t_n)
+\prod_{j<n}(t_j-t_n).
+\]
+两组 Vandermonde 乘积在该代入下产生相同额外因子，所以 $c_n=c_{n-1}=1$。取 $s_i=i$、$t_j=j+1$（下标从零开始），得到
+\[
+\det C=\frac{\prod_{k=1}^{n-1}(k!)^2}
+{\prod_{i,j=0}^{n-1}(i+j+1)}.
+\]
+又 $C_{ij}=\int_0^1x^ix^j\,dx$，非零实向量对应非零多项式，其平方积分严格正，故 $C$ 正定。依各题阶数代入乘积式即得精确值。
 }
 \guideitem{三对角行列式与零点}{计算}{2}{
-初值 $D_0=1,D_1=t$，递推 $D_n=tD_{n-1}-D_{n-2}$。取 $t=2\cos\theta$ 得 $D_n=\sin((n+1)\theta)/\sin\theta$。全部零点为 $t_k=2\cos(k\pi/(n+1))$（$1\le k\le n$），互异。非零的 $(n-1)$ 阶子式可取前 $n-1$ 行与后 $n-1$ 列的子矩阵（下三角、对角元均为 $1$），故各零点处矩阵秩为 $n-1$，余子式矩阵秩一。
+记 $D_n(t)=\det T(t)$，约定 $D_0=1,D_1=t$。沿末行展开，非对角项再沿末列展开，得 $D_n=tD_{n-1}-D_{n-2}$。令 $t=2\cos\theta$（$0<\theta<\pi$），由初值及正弦加法公式归纳得
+\[
+D_n(2\cos\theta)=\frac{\sin((n+1)\theta)}{\sin\theta}.
+\]
+所以 $t_k=2\cos(k\pi/(n+1))$（$1\le k\le n$）为 $n$ 个不同实根，已穷尽全部根。取前 $n-1$ 行、后 $n-1$ 列的子矩阵，其为对角元全为 $1$ 的下三角矩阵，行列式恒为 $1$。因此每个零点处 $T$ 的秩为 $n-1$，其伴随矩阵及余子式矩阵均为秩一。
 }
 \guideitem{对角矩阵的秩一谱指派}{构造}{3}{
-比较特征多项式在 $d_i$ 的值，得 $v_i=-p(d_i)/(u_i\prod_{j\ne i}(d_i-d_j))$。反馈项总落在 $u$ 的直线上，所以 $u$ 的 Krylov 空间与原对角矩阵的相同。
+令 $q(x)=\prod_j(x-d_j)$。行列式公式给出特征多项式
+\[
+q(x)-\sum_{i=1}^nu_iv_i\prod_{j\ne i}(x-d_j).
+\]
+在 $d_i$ 处与目标多项式比较，必有
+\[
+v_i=-\frac{p(d_i)}{u_i\prod_{j\ne i}(d_i-d_j)}.
+\]
+各分母非零。按此选择后两首一多项式之差次数至多 $n-1$，且有 $n$ 个不同零点，故恒为零。令 $M=D+uv^{\mathsf T}$，归纳可得 $M^ku=D^ku+\sum_{j<k}a_jD^ju$，因为反馈项总在 $\mathbb Ru$ 内。故两组 Krylov 向量由单位三角变换联系，而 $(u,Du,\ldots,D^{n-1}u)$ 的列矩阵为 $\operatorname{diag}(u_i)$ 乘 Vandermonde 矩阵，可逆。因此 $u$ 是循环向量，目标多项式有重根时也成立。
 }
 \guideitem{合流 Vandermonde 行列式}{计算}{3}{
-令末两节点为 $a,a+h$，用末行减前一行再除以 $h$，令 $h\to0$。结果为前 $n-2$ 节点的 Vandermonde 乘 $\prod_{i=1}^{n-2}(a-x_i)^2$。
+先令最后两个节点为 $a,a+h$，将最后一行减去倒数第二行再除以 $h$。令 $h\to0$，最后一行成为 $(0,1,2a,\ldots,(n-1)a^{n-2})$。普通 Vandermonde 公式中两末节点间的因子恰为 $h$，约去后取极限得到
+\[
+\prod_{1\le i<j\le n-2}(x_j-x_i)
+\prod_{i=1}^{n-2}(a-x_i)^2 .
+\]
+因此次数至多 $n-1$ 的多项式对给定的前 $n-2$ 个节点取值、$p(a)$ 和 $p'(a)$ 有唯一插值解，当且仅当前 $n-2$ 个节点互异且均不等于 $a$。此条件下齐次插值多项式被次数为 $n$ 的 $(x-a)^2\prod_i(x-x_i)$ 整除，故只能为零。
 }
 \guideitem{伴随矩阵的秩一行列式引理}{证明}{2}{
-按列多重线性展开，含两列更新的项为零。$A$ 可逆用逆矩阵判据；秩为 $n-1$ 时系数非零恰需 $u\notin\operatorname{im}A$ 且 $v$ 不湮灭 $\ker A$，秩更低时恒为零。
+按列多重线性展开，至少两列来自更新项时因它们都是 $u$ 的倍数而为零。只更新第 $j$ 列的项，按该列展开得 $\sum_i tv_j u_i C_{ij}$，其中 $C_{ij}$ 为代数余子式。因此
+\[
+\det(A+tuv^{\mathsf T})=\det A+t\,v^{\mathsf T}\operatorname{adj}(A)u.
+\]
+若 $A$ 可逆，系数非零恰需 $v^{\mathsf T}A^{-1}u\ne0$。若秩为 $n-1$，伴随矩阵的核为 $\operatorname{im}A$、像为 $\ker A$，故系数非零当且仅当 $u\notin\operatorname{im}A$ 且 $v^{\mathsf T}$ 不湮灭 $\ker A$。若秩至多 $n-2$，伴随矩阵为零，系数恒为零。
 }
 \guideitem{矩形乘积的行列式}{证明}{1}{
-对块矩阵 $\begin{psmallmatrix}I&tX\\-Y&I\end{psmallmatrix}$ 分别以两对角块为主元。再令 $t=-1/z$ 并乘以相应幂次，得到两特征多项式只差零根。
+设 $X,Y$ 分别为 $m\times n,n\times m$ 矩阵，考察
+\[
+K=\begin{pmatrix}I_m&tX\\-Y&I_n\end{pmatrix}.
+\]
+以左上单位块为主元消去左下块，得到右下块 $I_n+tYX$；以右下单位块为主元消去右上块，得到左上块 $I_m+tXY$。两种消元因子的行列式均为一，故两行列式相等。令 $t=-1/z$ 并清除分母，得到多项式恒等式
+\[
+z^n\det(zI_m-XY)=z^m\det(zI_n-YX).
+\]
+所以任一非零根在两特征多项式中的零点阶完全一致，非零特征值的代数重数相同；尺寸差只体现在零特征值上。
 }
 \guideitem{循环矩阵的行列式符号}{计算}{2}{
-对每个 $n$ 次单位根 $\zeta$ 乘入 $a+b\zeta+c\zeta^2$。非实单位根以共轭对贡献非负模平方；行列式为零当且仅当至少一个单位根满足 $a+b\zeta+c\zeta^2=0$。非零时其符号在奇数阶为 $\operatorname{sgn}(a+b+c)$，偶数阶为 $\operatorname{sgn}((a+b+c)(a-b+c))$；相应因子为负即行列式为负。
+置 $f(z)=a+bz+cz^2$。循环移位复化后可对角化，特征值为全部 $n$ 次单位根，故 $\det f(S)=\prod_{\zeta^n=1}f(\zeta)$。行列式为零恰当且仅当某个因子为零。实系数下非实共轭根对贡献 $|f(\zeta)|^2$，非零时严格正。实单位根 $1$ 总出现，$-1$ 仅在偶数阶出现。因此奇数阶非零行列式的符号由 $a+b+c$ 决定，偶数阶由 $(a+b+c)(a-b+c)$ 决定。对应乘积为负且所有非实因子非零，即为负值的充要条件。例如奇数阶取 $a=-1,b=c=0$；偶数阶取 $b=1,a=c=0$，均得负值。
 }
 \guideitem{行列式的最小消失阶}{证明}{3}{
-适当左右消元把 $A$ 化为 $\operatorname{diag}(I_r,0)$。约定恒零多项式的消失阶为 $+\infty$。从后 $n-r$ 列提取 $t$，剩余行列式在 $t=0$ 的值为 $B$ 的右下块的行列式，正好是商映射的非奇异条件。第 190 题在秩标准形下可分别取 $B=I$ 与右下块有某一全零行的非零对角矩阵，再逆变换。
+取可逆 $L,R$ 使 $LAR=\operatorname{diag}(I_r,0)$，写 $LBR=\begin{pmatrix}C&D\\E&F\end{pmatrix}$。从后 $n-r$ 列提取 $t$，有
+\[
+\det(L(A+tB)R)=t^{n-r}
+\det\begin{pmatrix}I_r+tC&D\\tE&F\end{pmatrix}.
+\]
+故消失阶至少为 $n-r$（恒零多项式约定为无穷阶），取等恰当且仅当 $\det F\ne0$。$F$ 即先将 $B$ 限制到 $\ker A$，再投影到 $\mathbb R^n/\operatorname{im}A$ 的矩阵，因此取等条件是该诱导映射为同构。第190题在标准形下取 $LBR=I_n$ 即达到下界；取 $LBR=\operatorname{diag}(1,0,\ldots,0)$ 则最后一行恒为零（$r<n$ 且 $n=6$），行列式恒零。两种 $B$ 均非零，逆变换即可。
 }
 \guideitem{缺一幂次的交错行列式}{证明}{2}{
-在节点处用 $\prod_i(x-x_i)=0$ 将 $x^n$ 还原至低次项。缺少的 $x^{n-1}$ 项系数为 $e_1$，其余项在按列代换后均与前面列重合。
+令 $g(z)=\prod_i(z-x_i)=z^n-e_1z^{n-1}+\sum_{j=0}^{n-2}c_jz^j$。由 $g(x_i)=0$ 得 $x_i^n=e_1x_i^{n-1}-\sum_{j=0}^{n-2}c_jx_i^j$。代入题设行列式的最后一列，后面各低次幂列均与已有列重复，因此只有 $e_1x_i^{n-1}$ 的贡献保留：
+\[
+\det(x_i^{a_j})=e_1\prod_{i<j}(x_j-x_i).
+\]
+节点互异使 Vandermonde 非零，故所求商恰为 $e_1=\sum_i x_i$，即使 $e_1=0$ 也成立。
 }
 \guideitem{更新的行列式比值}{计算}{1}{
-由矩形乘积恒等式得到 $\det(I+U^{\mathsf T}A^{-1}U)$。若 $A$ 正定，内侧增量半正定，行列式为 $1$ 当且仅当该增量为零，即 $U=0$。
+设 $U$ 为 $n\times k$ 矩阵，提取 $A$ 再应用矩形乘积恒等式，得
+\[
+\frac{\det(A+UU^{\mathsf T})}{\det A}
+=\det(I_k+U^{\mathsf T}A^{-1}U).
+\]
+若 $A$ 正定，$U^{\mathsf T}A^{-1}U$ 对称半正定，设特征值为 $\lambda_i\ge0$，右端为 $\prod_i(1+\lambda_i)\ge1$。取等当且仅当所有 $\lambda_i=0$，即增量矩阵为零。由 $x^{\mathsf T}U^{\mathsf T}A^{-1}Ux=\|A^{-1/2}Ux\|^2$，此条件等价于 $U=0$。
 }
 \guideitem{主子式与无交换 LU}{证明}{2}{
-逐次消元主元是相邻首要主子式之比（令 $\det M_0=1$）。单位下三角与上三角的交只含 $I$，给出唯一性；可逆分解的每个首阶子块行列式为非零主元积。
+记 $\Delta_j=\det M_j$、$\Delta_0=1$。当 $\Delta_1\ne0$ 时用单位下三角消元消去第一列主元下方元素，得到右下 Schur 补，其前 $k$ 阶主子式为 $\Delta_{k+1}/\Delta_1$，均非零。逐阶归纳可得 $A=LU$，$L$ 单位下三角，$U$ 上三角且对角元均非零。前 $j$ 阶首要主块给 $\Delta_j=\prod_{i=1}^ju_{ii}$，故 $u_{jj}=\Delta_j/\Delta_{j-1}$。反向若此分解的 $U$ 可逆，则主元均非零，所有 $\Delta_j\ne0$。若 $L_1U_1=L_2U_2$，则 $L_2^{-1}L_1=U_2U_1^{-1}$ 同时为单位下三角与上三角，只能为单位阵，故唯一。
 }
 \guideitem{Cauchy–Binet 与子式平方和}{证明}{2}{
-比较 $\bigwedge^n(AB)$ 与 $(\bigwedge^n A)(\bigwedge^n B)$ 的矩阵元。取 $B=A^{\mathsf T}$，全部 $n$ 阶子式的平方和为 $\det(AA^{\mathsf T})$。
+设 $A$ 为 $n\times m$、$B$ 为 $m\times n$，$m\ge n$。取外幂空间的标准基 $e_{i_1}\wedge\cdots\wedge e_{i_n}$（指标递增）。由外积的多重线性和交错性，$\bigwedge^n A$ 与 $\bigwedge^n B$ 的矩阵元是相应的 $n$ 阶子式。外幂保持复合，比较 $\bigwedge^n(AB)=(\bigwedge^n A)(\bigwedge^n B)$ 的唯一矩阵元即得
+\[
+\det(AB)=\sum_{|I|=n}\det A_{:,I}\det B_{I,:}.
+\]
+实矩阵取 $B=A^{\mathsf T}$，得到 $\det(AA^{\mathsf T})=\sum_{|I|=n}(\det A_{:,I})^2$。满行秩保证至少一项严格正。复矩阵若需要模平方和，则应取 $B=A^*$。
 }
 \guideitem{行列式导数与二重零点}{构造}{1}{
-逐列求导给余子式公式。取 $A(t)=\operatorname{diag}(1,\ldots,1,(t-t_0)^2)$，在 $t_0$ 秩为 $n-1$ 而恰有二重零点。
+行列式是各列的多重线性函数。求导时每项恰有一列被其导数替换，再按该列展开，得到 $\sum_{i,j}C_{ij}(t)a'_{ij}(t)$。由伴随矩阵的转置余子式定义，这就是 $\operatorname{tr}(\operatorname{adj}(A(t))A'(t))$；推导未除以行列式，所以奇异时仍成立。取 $A(t)=\operatorname{diag}(1,\ldots,1,(t-t_0)^2)$，则在 $t_0$ 处秩为 $n-1$，但行列式为 $(t-t_0)^2$，恰有二重零点。
 }
 \guideitem{交换性对块行列式的作用}{反例}{3}{
-复相似把块矩阵分为 $A+iB$ 与 $A-iB$，交换时其积为 $A^2+B^2$。取 $A=\operatorname{diag}(1,0)$、$B=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$，左行列式为 $1$，右为 $2$。
+复化后，两互补子空间 $\{(x,ix)\}$、$\{(x,-ix)\}$ 在原块矩阵下不变，限制算子分别对应 $A+iB,A-iB$，故
+\[
+\det\begin{pmatrix}A&B\\-B&A\end{pmatrix}
+=\det(A+iB)\det(A-iB).
+\]
+若 $AB=BA$，则两因子之积为 $A^2+B^2$，取行列式即得等式，未使用 $A$ 可逆。反例取 $A=\operatorname{diag}(1,0)$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，二者不交换。此时 $\det(A+iB)=\det(A-iB)=1$，左边为 $1$；$A^2+B^2=\operatorname{diag}(2,1)$，右边为 $2$。
 }
 \guideitem{反对称矩阵的偶多项式}{证明}{2}{
-用实正交标准形，每个二维块贡献 $t^2+a_j^2$，零块的数目为偶数。各系数同时是同阶主子式之和，奇数阶反对称主子式为零。
+由实反对称矩阵的正交标准形，每个非零二维块 $\begin{pmatrix}0&-a_j\\a_j&0\end{pmatrix}$ 贡献特征值 $\pm ia_j$，偶数阶保证零特征值重数也为偶数。因此
+\[
+\det(A+tI)=t^{2k}\prod_j(t^2+a_j^2),
+\]
+为偶多项式，且系数非负。另一方面按列多重线性展开，选取来自 $A$ 的列指标集 $I$，其余单位列迫使相同行指标消去，得到 $t^{n-|I|}\det A_{I,I}$。故 $t^{n-r}$ 的系数为所有 $r$ 阶主子式之和。主子矩阵仍为反对称矩阵，奇数阶行列式为零，偶数阶由谱配对知非负。
 }
 \guideitem{逆矩阵的互补主子式}{证明}{3}{
-将指定子块放在左上，右下块可逆时用 Schur 补，得到比值。其余情形用小对角扰动并利用 $\det A\ne0$ 的开性取极限。
+同时置换行列，使 $I$ 为前 $k$ 个指标，写 $A=\begin{pmatrix}B&C\\D&E\end{pmatrix}$。若 $I^c$ 为空，按空行列式等于一，结论即 $\det A^{-1}=1/\det A$。若 $E$ 可逆，则 $S=B-CE^{-1}D$ 可逆且 $(A^{-1})_{I,I}=S^{-1}$，而 $\det A=\det E\det S$，所以
+\[
+\det((A^{-1})_{I,I})=\frac{\det E}{\det A}.
+\]
+若 $E$ 奇异，将它换成 $E+\varepsilon I$。可选趋零的 $\varepsilon$ 使该块可逆，因为其行列式为非零首一多项式；同时 $\det A\ne0$ 保证扰动后的整体在充分小的 $\varepsilon$ 下仍可逆。对这些矩阵应用前式，再利用逆矩阵与行列式的连续性取极限，即得一般情形。
 }
 \guideitem{最小值矩阵与差分}{计算}{2}{
-写 $M=L\operatorname{diag}(\delta_i)L^{\mathsf T}$，$L_{ij}=\mathbf1_{j\le i}$、$\delta_i=x_i-x_{i-1}$、$x_0=0$。行列式是 $\prod\delta_i$；$L^{-1}$ 做一阶差分，标准整数节点的逆为三对角阵。
+设 $0=x_0<x_1<\cdots<x_n$，记 $\delta_j=x_j-x_{j-1}$，$L$ 为下三角全 $1$ 矩阵（上三角为零）。由 $\min(x_i,x_j)=\sum_{k\le\min(i,j)}\delta_k$ 得 $M=L\operatorname{diag}(\delta_j)L^{\mathsf T}$，所以 $\det M=\prod_j\delta_j$。整数节点 $x_j=j$ 时行列式为 $1$。$L^{-1}$ 是主对角为 $1$、次下对角为 $-1$ 的差分矩阵，其余元素为零。故整数节点下 $M^{-1}=L^{-\mathsf T}L^{-1}$，主对角前 $n-1$ 个为 $2$、最后一个为 $1$，相邻上下对角元为 $-1$，其余为零。一般节点下逆为 $L^{-\mathsf T}\operatorname{diag}(\delta_j^{-1})L^{-1}$。
 }
 \guideitem{无实奇点的对称矩阵束}{反例}{2}{
-合同化去 $A$ 后，用 $I+tA^{-1/2}BA^{-1/2}$ 的实谱；任一非零特征值都会产生实根。去掉对称性取 $A=I_2$、$B=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$。
+令 $C=A^{-1/2}BA^{-1/2}$，则 $C$ 为实对称矩阵，且
+\[
+\det(A+tB)=\det A\det(I+tC)=\det A\prod_j(1+t\lambda_j),
+\]
+其中 $\lambda_j$ 均为实特征值。若某个 $\lambda_j\ne0$，取 $t=-1/\lambda_j$ 即产生实零点，与题设矛盾。故全部特征值为零，实对称矩阵可对角化，因而 $C=0$、$B=0$。取消 $B$ 的对称性后，取 $A=I_2$、$B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，则 $\det B=1$，且 $\det(A+tB)=1+t^2>0$ 对所有实 $t$ 成立。
 }
 % SOURCE-CHAPTER 05
 \guidechapter{5}{线性方程组、消元与插值}{线性方程组、矩阵秩、插值多项式}
