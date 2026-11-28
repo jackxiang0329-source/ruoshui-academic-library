@@ -8172,7 +8172,7 @@ $$
 
 1. 集的初步概念 不论在数学或是在日常生活中,我们经常遇到集这个概念.此外,在数学叙述中采用一些逻辑记号比较方便.本书中要用到关于集的一些概念和逻辑记号,这里对它们作一些简单介绍.
 
-所谓集或集合就是指一些特定事物的全体,其中各个事物称为集的元素.我们常用大写字母 A, B, C, … 表示集,用小写字母 a, b, c, … 表示集中的元素.如果 a 是集 A 的元素,我们说 a 属于 A,记作 $a \in A$ ; 反之,我们说 a 不属于 A,记作 $a \in A$ .
+所谓集或集合就是指一些特定事物的全体,其中各个事物称为集的元素.我们常用大写字母 A, B, C, … 表示集,用小写字母 a, b, c, … 表示集中的元素.如果 a 是集 A 的元素,我们说 a 属于 A,记作 $a \in A$ ; 反之,我们说 a 不属于 A,记作 $a \notin A$ .
 
 可以列举集中的元素表示集,例如含元素 a, b, c 的集可表示为 $\{a, b, c\}$ . 也可以用集中元素的特征性质来表示集,例如 $\{0, 1, 2, 3\}$ 可以表示为 $\{n: n \text{ 是整数}, 0 \leqslant n \leqslant 3\}$ . 数学中常见的一些集及其记号如下:
 
@@ -8226,7 +8226,7 @@ $$
 f (A) = \{f (x): x \in A \}.
 $$
 
-显然， $f(A) \subset Y$ . Y 称为 f 的值域. Y 的子集 B 关于 f 的原像或关于逆映射 $f^{-1}$ 的像定义为
+显然，$f(A)\subset Y$。$Y$ 称为陪域，$f(X)$ 称为值域。对任意映射，$Y$ 的子集 $B$ 的原像定义如下（不要求逆映射存在）：
 
 $$
 f ^ {- 1} (B) = \{x: x \in X, f (x) \in B \}.
@@ -8316,7 +8316,7 @@ $$
 
 (1) $(A \cup B) \cup C = A \cup (B \cup C)$ ; 
 
-(2) $(A\cap B)\cap C = (A\cap B)\cap C;$ 
+(2) $(A\cap B)\cap C = A\cap(B\cap C);$ 
 
 (3) $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$ ; 
 
@@ -8396,7 +8396,7 @@ $$
 z = z (t) = x (t) + \mathrm{i} y (t).\tag{1}
 $$
 
-这里 $x(t)$ 及 $y(t)$ 是 $[a, b]$ 上的连续函数，那么(1)或在 $\mathbf{C}$ 中的像 $J$ 称为一条连续曲线； $z(a)$ 及 $z(b)$ 分别称为该曲线的起点和终点，合称端点。如果对上述连续曲线 $J, \forall t_1, t_2 \in [a, b], t_1 \neq t_2$ ，就有 $z(t_1) \neq z(t_2)$ ，那么 $J$ 称为一条简单连续曲线。如果对于 $J$ ，还有 $z'(t)$ 在 $[a, b]$ 上存在且连续，并且 $\forall t \in [a, b], z'(t) \neq 0$ ，这里 $z'(a)$ 及 $z'(b)$ 分别表示 $z'(a + 0)$ 及 $z'(b - 0)$ ，那么 $J$ 就称为一条简单光滑曲线。
+这里 $x(t)$ 及 $y(t)$ 是 $[a, b]$ 上的连续函数，那么(1)或在 $\mathbf{C}$ 中的像 $J$ 称为一条连续曲线； $z(a)$ 及 $z(b)$ 分别称为该曲线的起点和终点，合称端点。如果对上述连续曲线 $J, \forall t_1, t_2 \in [a, b], t_1 \neq t_2$ ，除端点对 $\{t_1,t_2\}=\{a,b\}$ 且 $z(a)=z(b)$ 的情形外，就有 $z(t_1) \neq z(t_2)$ ，那么 $J$ 称为一条简单连续曲线。如果对于 $J$ ，还有 $z'(t)$ 在 $[a, b]$ 上存在且连续，并且 $\forall t \in [a, b], z'(t) \neq 0$ ，这里 $z'(a)$ 及 $z'(b)$ 分别表示 $z'(a + 0)$ 及 $z'(b - 0)$ ，那么 $J$ 就称为一条简单光滑曲线。
 
 设对于上述简单连续曲线 J, [a, b] 可分成 n-1 个区间 $\left[a_{k}, a_{k+1}\right]$ (k=1, 2, $\cdots$ , n-1)，这里
 
@@ -8438,7 +8438,7 @@ $$
 
 其中在计算 $H_{z} \cap J$ 中点的个数时，如果某一 $\alpha_{k} \in H_{z} \cap J$ ，那么当 $H_{z}$ 在 $\alpha_{k}$ 处贯穿 $J$ ，即 $J$ 中以 $\alpha_{k}$ 为端点的两个邻边在 $H_{z}$ 的不同侧时，把 $\alpha_{k}$ 算作 $H_{z} \cap J$ 中一点：而当 $\alpha_{k}$ 为端点的 $J$ 的两个邻边在 $H_{z}$ 的同一侧时，把 $\alpha_{k}$ 算作两点.
 
-在 $\mathbf{C} - J$ 中任取一线段. 当 $z$ 沿着这条线段变动时, $H_{z} \cap J$ 中点的个数只有当 $H_{z}$ 通过 $J$ 的顶点时才可能改变. 但按上述计数法则. 这时 $H_{z} \cap J$ 中点的个数虽然可以变化, 但奇偶性不会改变 (0 算作偶数), 从而这线段或者包含在 $A$ 内, 或者包含在 $B$ 内. 由此可见, 如果 $L$ 是 $\mathbf{C} - J$ 中任一折线, 那么或者 $L \supset A$ , 或者 $L \subset B$ . 因此 $A$ 中的点与 $B$ 中的点不能用 $\mathbf{C} - J$ 中的折线连接起来.
+在 $\mathbf{C} - J$ 中任取一线段. 当 $z$ 沿着这条线段变动时, $H_{z} \cap J$ 中点的个数只有当 $H_{z}$ 通过 $J$ 的顶点时才可能改变. 但按上述计数法则. 这时 $H_{z} \cap J$ 中点的个数虽然可以变化, 但奇偶性不会改变 (0 算作偶数), 从而这线段或者包含在 $A$ 内, 或者包含在 $B$ 内. 由此可见, 如果 $L$ 是 $\mathbf{C} - J$ 中任一折线, 那么或者 $L \subset A$ , 或者 $L \subset B$ . 因此 $A$ 中的点与 $B$ 中的点不能用 $\mathbf{C} - J$ 中的折线连接起来.
 
 不难看出, $C-J=A\cup B,A\cap B=\varnothing,A$ 及B都是开集.现在证明A与B都是区域,即 $\forall z,z^{\prime}\in A(或B)$ ,可用A(或B)中的折线把z及 $z^{\prime}$ 连接起来.作线段 $\overline{zz^{\prime}}$ .如果 $\overline{zz^{\prime}}\cap J=\varnothing$ ,那么 $\overline{zz^{\prime}}$ 就合乎要求.否则从z出发,沿 $\overline{zz^{\prime}}$ 前进到 $\overline{zz^{\prime}}$ 与J的第一个交点附近,不达到J,再沿着与J的边平行的一些折线前进,一直到 $\overline{zz^{\prime}}$ 与J的最后一个交点附近,然后转到线段 $\overline{zz^{\prime}}$ 上前进到 $z^{\prime}$ .这样就得到A(或B)中连接z及 $z^{\prime}$ 的一条折线.最后容易看出 $\partial A=\partial B=J$ .J是简单闭多边形情形.证完.
 
@@ -8463,7 +8463,7 @@ $$
 \begin{array}{l l} z _ {1} (t) = \left\{ \begin{array}{l l} z (t), & t \leqslant a _ {k}, \\ z (a _ {k}) + z ^ {\prime} (a _ {k} - 0) (t - a _ {k}), & t \geqslant a _ {k}; \end{array} \right. \\ z _ {2} (t) = \left\{ \begin{array}{l l} z (a _ {k}) + z ^ {\prime} (a _ {k} + 0) (t - a _ {k}), & t \leqslant a _ {k}, \\ z (t), & t \geqslant a _ {k}. \end{array} \right. \end{array}
 $$
 
-于是 $z_{1}(a_{k}) = z_{2}(a_{k}) = z(a_{k}), z_{1}^{\prime}(a_{k}) = z^{\prime}(a_{k} - 0), z_{2}^{\prime}(t) = z^{\prime}(a_{k} + 0)$ . 与1)中同样，由隐函数存在定理，可找到一个中心在 $z(a_{k})$ 、四边分别与坐标轴平行的小开矩形 $R_{a}$ ，使其与曲线 $z = z_{1}(t)$ 及 $z = z_{2}(t)$ 各相交于一段光滑弧，并且 $R_{a}$ 与 $J$ 只在这两曲线上相交. 这两曲线分别从 $R_{a}$ 中分出两个互不相交的连通区域. 由 $J$ 的走向不难证明，曲线 $J$ 把 $R_{a}$ 分成两个互不相交的区域 $V_{a}^{(1)}$ 及 $V_{a}^{(2)}$ ，分别在 $z(t)$ 在 $J$ 上前进方向的左侧和右侧，如图52：
+于是 $z_{1}(a_{k}) = z_{2}(a_{k}) = z(a_{k}), z_{1}^{\prime}(a_{k}) = z^{\prime}(a_{k} - 0), z_{2}^{\prime}(a_k) = z^{\prime}(a_{k} + 0)$ . 与1)中同样，由隐函数存在定理，可找到一个中心在 $z(a_{k})$ 、四边分别与坐标轴平行的小开矩形 $R_{a}$ ，使其与曲线 $z = z_{1}(t)$ 及 $z = z_{2}(t)$ 各相交于一段光滑弧，并且 $R_{a}$ 与 $J$ 只在这两曲线上相交. 这两曲线分别从 $R_{a}$ 中分出两个互不相交的连通区域. 由 $J$ 的走向不难证明，曲线 $J$ 把 $R_{a}$ 分成两个互不相交的区域 $V_{a}^{(1)}$ 及 $V_{a}^{(2)}$ ，分别在 $z(t)$ 在 $J$ 上前进方向的左侧和右侧，如图52：
 
 于是
 
@@ -8490,7 +8490,7 @@ $$
 
 于是
 
-如图53所示．设 $R = P_{1}\cup P_{2}$ ，这里 $P_{1}$ 与 $P_{2}$ 都是多边形的边界，边界上每条线段都与一个坐标轴平行，而且 $P_{1}$ 与 $P_{2}$ 都分别从C中分出一个内区域及一个外区域（开始在 $J$ 上构造的小矩形充分小时，其内区域 $P_{1}\neq \emptyset$ )．令
+如图53所示（须另证可选取具有所述性质的环状邻域；任意有限矩形覆盖不足以推出该结论）．设 $\partial R = P_{1}\cup P_{2}$ ，这里 $P_{1}$ 与 $P_{2}$ 都是多边形的边界，边界上每条线段都与一个坐标轴平行，而且 $P_{1}$ 与 $P_{2}$ 都分别从C中分出一个内区域及一个外区域（开始在 $J$ 上构造的小矩形充分小时，其内区域 $P_{1}\neq \emptyset$ )．令
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d64eca4c-ed51-44ce-8d10-6c65bfa87f70/1dadd679f4d28d9064aa3ed72a7a7f70998f7f010bf299a22d5906ab2e72b83b.jpg)
 
@@ -8558,7 +8558,7 @@ $$
 当 z 与 $z+\Delta z$ 属于 C-C 中同一区域时, 我们有
 
 $$
-I _ {c} (z + \Delta z) - I _ {c} (z) = \frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {\Delta z}{(\zeta - z) (\zeta - z - \Delta z)} \mathrm{d} z.
+I _ {c} (z + \Delta z) - I _ {c} (z) = \frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {\Delta z}{(\zeta - z) (\zeta - z - \Delta z)} \mathrm{d} \zeta.
 $$
 
 于是当 $\Delta z\to0$ 时， $I_{C}(z+\Delta z)-I_{C}(z)\to0$ ，即 $I_{C}(z)$ 在 C-C 中任一点连续，从而在其中每个区域内取整常数值.
@@ -8605,7 +8605,7 @@ $$
 \int_ {\Delta} f (z) \mathrm{d} z = 0.\tag{2.4}
 $$
 
-证 如图 54, $\alpha$ 或者在 $\Delta$ 上, 或者在三角形内部, 作以 $\alpha$ 为心、以 r 为半径的小圆, 它与闭三角形的交集设为 $B_{r}$ .
+证 如图 54, $\alpha$ 或者在 $\Delta$ 上, 或者在三角形内部, 作以 $\alpha$ 为心、以 r 为半径的小圆周，将其位于闭三角形内的有向圆弧记作 $B_r$（方向依各式边界定向确定） .
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d64eca4c-ed51-44ce-8d10-6c65bfa87f70/5a08f89cd71bf51572e70573d7d563920db25a4d5b23671532e0c8949d4b62db.jpg)
 
@@ -8635,13 +8635,13 @@ $$
 用 M 表示 $\left|f(z)\right|$ 在闭三角形上的上界, 我们有
 
 $$
-\left| \int_ {B _ {r}} f (z) \mathrm{d} z \right| \leqslant M \cdot \pi r \rightarrow 0 (r \rightarrow 0).
+\left| \int_ {B _ {r}} f (z) \mathrm{d} z \right| \leqslant M \cdot 2\pi r \rightarrow 0 (r \rightarrow 0).
 $$
 
 因此
 
 $$
-\int_ {\Delta} f (z) \mathrm{d} z = - \lim _ {r > 0} \int_ {B _ {r}} f (z) \mathrm{d} z = 0.
+\int_ {\Delta} f (z) \mathrm{d} z = - \lim _ {r \to 0^+} \int_ {B _ {r}} f (z) \mathrm{d} z = 0.
 $$
 
 在上图第二种情形,可类似地作出证明.
@@ -8665,7 +8665,7 @@ $$
 证 在点 $(z_0, \zeta_0) \in D \times D(z_0 \neq \zeta_0)$ , $g(z, \zeta)$ 显然连续. 考虑 $(z_0, z_0) \in D \times D$ . 在 $D$ 内作圆心为 $z_0$ 、半径为 $r$ 的圆盘，并且在此圆盘内任取不同的两点 $z$ 及 $\zeta$ ，那么
 
 $$
-g (z, \zeta) - g (z _ {0}, z _ {0}) = \frac {1}{\zeta - z} \int_ {\overline {{z}} \zeta} [ f ^ {\prime} (w) - f ^ {\prime} (z _ {0}) ] d w,
+g (z, \zeta) - g (z _ {0}, z _ {0}) = \frac {1}{\zeta - z} \int_ {\overline{z\zeta}} [ f ^ {\prime} (w) - f ^ {\prime} (z _ {0}) ] d w,
 $$
 
 其中 $z\zeta$ 表示从z到 $\zeta$ 的线段.因此
@@ -8685,7 +8685,7 @@ $$
 定理 2.1 的证 先证明(2.3). 令
 
 $$
-h (z) = \left\{ \begin{array}{l l} \frac {1}{2 \pi \mathrm{i}} \int_ {c _ {0}} g (z, \zeta) \mathrm{d} \zeta & (z \in D), \\ \frac {1}{2 \pi \mathrm{i}} \int_ {c _ {0}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta & (z \equiv D), \end{array} \right.\tag{2.6}
+h (z) = \left\{ \begin{array}{l l} \frac {1}{2 \pi \mathrm{i}} \int_ {c _ {0}} g (z, \zeta) \mathrm{d} \zeta & (z \in D), \\ \frac {1}{2 \pi \mathrm{i}} \int_ {c _ {0}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta & (z \notin D), \end{array} \right.\tag{2.6}
 $$
 
 (2.6') 
@@ -8721,7 +8721,7 @@ $$
 3） $h(z)$ 在 $\partial D$ 上解析 $\forall z_{1} \in \partial D$ ，可以作以 $z_{1}$ 为心的一个圆盘 $K_{1}$ ，使得 $K_{1} \cap C_{0} = \emptyset$ 。于是由定理1.1，在 $K_{1}$ 内， $I_{C_0}(z)$ 是常数。已知闭链 $C_0$ 在 $D$ 内同调于零，因此当 $z \in K_{1} \cap (\mathbf{C} - D) (\neq \emptyset)$ 时， $I_{C_0}(z) = 0$ 。于是 $\forall z \in K_{1}, I_{C_0}(z) = 0$ 。从而 $\forall z \in K_{1}$ ，
 
 $$
-h (z) = \int_ {c _ {0}} \frac {f (\zeta) - f (z)}{\zeta - z} \mathrm{d} \zeta = \frac {1}{2 \pi \mathrm{i}} \int_ {c _ {0}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta .
+h(z)=\frac{1}{2\pi\mathrm{i}}\int_{C_0}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta\quad(z\in K_1).
 $$
 
 因此 $h(z)$ 在 $z_{1}$ 解析. 由 $z_{1}$ 的任意性, 它在 $\partial D$ 上解析.
@@ -8800,7 +8800,7 @@ $$
 
 那么 $I_{c_{0}}(\alpha)=I_{c_{1}}(\alpha)$ .
 
-证 由(3.3)， $\alpha\in C_{0},\alpha\in C_{1}$ . 令
+证 由(3.3)，$\alpha\notin C_{0},\alpha\notin C_{1}$。令
 
 $$
 g (t) = \frac {g _ {1} (t) - \alpha}{g _ {0} (t) - \alpha},
@@ -9062,7 +9062,7 @@ $$
 
 那么无穷乘积(1.8)在 D 内收敛于一解析函数 $f(z)$ ，而且 $f(z)$ 的每个零点是有限个 $1 + u_{k}(z)$ 的零点.
 
-证 任取有界闭集 $F \subset D$ . 由1)及2), $F$ 内只有有限个点是 $1 + u_{k}(z)$ ( $k \in \mathbf{N} - \{0\}$ ) 的零点, 而且每个这样的点只可能是有限个 $1 + u_{k}(z)$ 的零点. 因此 $\exists n =$ $n(F)$ , 使得 $\forall k > n, 1 + u_k(z) \neq 0 (z \in D)$ . 由3)及引理1.1, $\prod_{k=n+1}^{+x} (1 + u_k(z))$ 在 $F$ 的内部①内闭一致收敛, 从而(1.8)在 $F$ 的内部收敛于一解析函数. 由于 $D$ 是所有有界闭集 $F \subset D$ 的内部的并集, 并且由于解析函数在 $D$ 内的唯一性, 就可得到定理的结论.
+证 任取有界闭集 $F \subset D$ . 由1)及2), $F$ 内只有有限个点是 $1 + u_{k}(z)$ ( $k \in \mathbf{N} - \{0\}$ ) 的零点, 而且每个这样的点只可能是有限个 $1 + u_{k}(z)$ 的零点. 因此 $\exists n =$ $n(F)$ , 使得 $\forall k > n, 1 + u_k(z) \neq 0 (z \in F)$ . 由3)及引理1.1, $\prod_{k=n+1}^{+\infty} (1 + u_k(z))$ 在 $F$ 的内部①内闭一致收敛, 从而(1.8)在 $F$ 的内部收敛于一解析函数. 由于 $D$ 是所有有界闭集 $F \subset D$ 的内部的并集, 并且由于解析函数在 $D$ 内的唯一性, 就可得到定理的结论.
 
 2. 整函数的无穷乘积展式 先证明一个引理, 令
 
@@ -9194,7 +9194,7 @@ $$
 
 例 求 $\sin \pi z$ 的无穷乘积展式.
 
-解 $\sin \pi z$ 的零点是 $z = \pm n (n \in \mathbb{N})$ ，而且所有这些点都是一阶零点。取定理2.1及定理2.2中的 $p_n = 1, a_{2n-1} = -n, a_{2n} = n (n \geqslant 1)$ 。那么 $\forall r > 0$ ，(2.2)成立，从而
+解 $\sin \pi z$ 的零点是 $z=0,\ \pm n\ (n\ge 1)$ ，而且所有这些点都是一阶零点。取定理2.1及定理2.2中的 $p_n = 1, a_{2n-1} = -n, a_{2n} = n (n \geqslant 1)$ 。那么 $\forall r > 0$ ，(2.2)成立，从而
 
 $$
 \begin{array}{r l} \sin \pi z & = z \mathrm{e} ^ {g (z)} \left[ (1 + z) \mathrm{e} ^ {- z} (1 - z) \mathrm{e} ^ {z} \left(1 + \frac {z}{2}\right) \mathrm{e} ^ {- \frac {z}{2}} \left(1 - \frac {z}{2}\right) \mathrm{e} ^ {\frac {z}{2}} \dots \right. \\ & \left. \left(1 + \frac {z}{n}\right) \mathrm{e} ^ {- \frac {z}{n}} \left(1 - \frac {z}{n}\right) \mathrm{e} ^ {\frac {z}{n}} \dots \right], \end{array}\tag{2.6}
@@ -10926,7 +10926,7 @@ $$
 
 反之，设 $x = (x_{1}, x_{2}) \in (A \times C) \cap (B \times C)$ . 那么 $x \in A \times C$ 及 $B \times C$ ，从而 $x_{1} \in A$ 及 $B, x_{2} \in C$ ，于是 $x \in (A \cap B) \times C$ .
 
-(6) 设 $x \in \complement(A \cup B)$ , 那么 $x \in A \cup B$ , 亦即 $x \in A, x \in B$ . 因此 $x \in \complement A$ 及 $\complement B$ , 从而 $x \in \complement A \cap \complement B$ . 反之, 设 $x \in \complement A \cap \complement B$ , 那么 $x \in \complement A$ 及 $\complement B$ , 亦即 $x \in A, x \in B$ . 因此 $x \in (A \cup B)$ , 从而 $x \in \complement (A \cup B)$ .
+(6) 在共同全集内，$x\in\complement(A\cup B)\iff x\notin A\cup B\iff x\notin A,\ x\notin B\iff x\in\complement A\cap\complement B$，故等式成立。
 
 ## 2.（1）设f是满射， $\forall Z\subset Y.$
 
@@ -10936,7 +10936,7 @@ $$
 
 设 $f$ 不是满射. 那么 $Y - f(X) \supset Z \neq \emptyset$ . 于是 $f(f^{-1}(Z)) = \emptyset \neq Z$ .
 
-（2）设 $f$ 是单射. $\forall Z\subset X$ ，设 $f(Z) = W.$ 那么 $f^{-1}:W\to Z$ 也是单射，从而 $f^{-1}(f(Z)) = f^{-1}(W) = Z.$ 
+（2）若 $f$ 为单射，则 $x\in f^{-1}(f(Z))$ 当且仅当存在 $z\in Z$ 使 $f(x)=f(z)$；单射性给出 $x=z$，故 $f^{-1}(f(Z))=Z$。
 
 设 $f$ 不是单射，那么 $\exists x_{1}$ 及 $x_{2} \in X, x_{1} \neq x_{2}$ ，但 $f(x_{1}) = f(x_{2})$ 。令 $Z = \{x_{1}\}$ 。那么 $f^{-1}(\{f(x_{1})\}) \supset \{x_{1}, x_{2}\}$ ，即 $f^{-1}(f(Z)) \neq Z$ 。
 
