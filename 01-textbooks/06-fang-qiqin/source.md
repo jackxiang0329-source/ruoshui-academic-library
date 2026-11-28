@@ -2962,7 +2962,7 @@ $$
 \begin{array}{r l} & {\int_ {\gamma} \mathrm{d} z = \int_ {\alpha} ^ {\beta} \gamma^ {\prime} (t) \mathrm{d} t = \gamma (t) \Big | _ {\alpha} ^ {\beta} = \gamma (\beta) - \gamma (\alpha).} \\ & {\int_ {\gamma} z \mathrm{d} z = \int_ {\alpha} ^ {\beta} \gamma (t) \gamma^ {\prime} (t) \mathrm{d} t = \frac {1}{2} \gamma^ {2} (t) \Big | _ {\alpha} ^ {\beta} = \frac {1}{2} [ \gamma^ {2} (\beta) - \gamma^ {2} (\alpha) ].} \end{array}
 $$
 
-例2 计算积分 $\int_{\gamma} \frac{\mathrm{d}z}{z - a}$ ，其中 $\gamma(t) = a + R e^{1t}, 0 \leqslant t \leqslant 2\pi, a \in \mathbb{C}$ .
+例2 计算积分 $\int_{\gamma} \frac{\mathrm{d}z}{z - a}$ ，其中 $\gamma(t) = a + R e^{it}, 0 \leqslant t \leqslant 2\pi, a \in \mathbb{C}$ .
 
 解 因为 $f(x) = \frac{1}{z - a}, f[\gamma(t)] = \frac{1}{Re^{it}}, \gamma'(t) = R\mathrm{i}e^{it}$ , 所以
 
@@ -2984,7 +2984,7 @@ $$
 解 由计算公式(2)与例1得
 
 $$
-\begin{array}{r l} I & = \int_ {1} ^ {2} \frac {\mathrm{d} x}{x} + \int_ {2} ^ {1} \frac {\mathrm{i} \mathrm{d} y}{- \mathrm{i} y} + \int_ {r _ {1}} \frac {z \mathrm{d} z}{| z | ^ {2}} \\ & + \int_ {r _ {1}} \frac {z \mathrm{d} z}{| z | ^ {2}} \end{array}
+I=\int_1^2\frac{\mathrm dx}{x}+\int_2^1\frac{i\,\mathrm dy}{-iy}+\int_{\gamma_1}z\,\mathrm dz+\frac14\int_{\gamma_2}z\,\mathrm dz,
 $$
 
 $$
@@ -3181,7 +3181,7 @@ $$
 
 当 $D$ 是单位圆时， $\gamma (t) = \mathrm{e}^{\mathrm{i}t}$ （ $0\leqslant t\leqslant 2\pi$ ），令 $\gamma_{1}(t) = r\mathrm{e}^{\mathrm{i}t}$ 
 
-$(0 < r < 1, 0 \leqslant r \leqslant 2\pi)$ . 由定理1得
+$(0 < r < 1, 0 \leqslant t \leqslant 2\pi)$ . 由定理1得
 
 $$
 \int_ {r _ {1}} f (z) \mathrm{d} z = 0,
@@ -3240,7 +3240,7 @@ $$
 
 讨论多连通区域之前，我们要约定一记号。所谓 Jordan 曲线族 $\gamma = \gamma_{0} + \gamma_{1}^{-} + \cdots + \gamma_{n}^{-}$ ，指该曲线族由 $n + 1$ 条 Jordan 曲线组成， $\gamma_{0}$ 取正定向， $\gamma_{1}, \cdots, \gamma_{n}$ 取负定向； $\gamma_{1}, \cdots, \gamma_{n}$ 都在 $\gamma_{0}$ 的内部，并且其中任意一条均在其他各条的外部。所谓 Jordan 曲线族 $\gamma = \gamma_{0} + \gamma_{1}^{-} + \cdots + \gamma_{n}^{-}$ 围成区域 D，就是指由 $\gamma_{0}, \gamma_{1}, \cdots, \gamma_{n}$ 范围成的一个 $n + 1$ 连通区域 D。称 Jordan 曲线族 $\gamma$ 可求长，即指组成 $\gamma$ 的每一条曲线可求长。
 
-定理3 设可求长 Jordan 曲线族 $\gamma = \gamma_0 + \gamma_1^- + \dots + \gamma_n^*$ 围成区域 $D$ , 函数 $f(z)$ 在 $D$ 内解析, 在 $\overline{D}$ 上连续, 则
+定理3 设可求长 Jordan 曲线族 $\gamma = \gamma_0 + \gamma_1^- + \dots + \gamma_n^-$ 围成区域 $D$ , 函数 $f(z)$ 在 $D$ 内解析, 在 $\overline{D}$ 上连续, 则
 
 $$
 \int_ {r} f (z) \mathrm{d} z = 0.
@@ -3286,7 +3286,7 @@ $$
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/aaeb229f-f3fd-4737-8243-ed5a53975413/8269a82a636bc9bb1e48c78d9c9d5587ad238670dcee36914b479f7ef60ab91b.jpg)
 
 
-例4 $\gamma$ 为可求长Jordan曲线， $a\in \gamma$ ，求积分
+例4 $\gamma$ 为可求长Jordan曲线， $a\notin \gamma$ ，求积分
 
 $$
 \frac {1}{2 \pi \mathrm{i}} \int_ {r} \frac {\mathrm{d} x}{x - a}.
@@ -3443,7 +3443,7 @@ $$
 要证 $k = n$ 时公式成立。 $\forall z_0\in D$ ，考虑
 
 $$
-\begin{array}{r l} & F ^ {(n - 1)} (z) - F ^ {(n - 2)} (z _ {0}) \\ & = \frac {(n - 1) !}{2 \pi i} \left[ \int_ {\tau} \frac {\varphi (\zeta)}{(\zeta - z) ^ {n}} d \zeta - \int_ {\tau} \frac {\varphi (\zeta)}{(\zeta - z _ {0}) ^ {n}} d \zeta \right] \\ & = \frac {(n - 1) !}{2 \pi i} \left[ \int_ {\tau} \frac {\varphi (\zeta) d \zeta}{(\zeta - z) ^ {n - 1} (\zeta - z _ {0})} - \int_ {\tau} \frac {\varphi (\zeta) d \zeta}{(\zeta - z _ {0}) ^ {n}} + (z - z _ {0}) \int_ {\tau} \frac {\varphi (\zeta) d \zeta}{(\zeta - z) ^ {n} (\zeta - z _ {0})} \right]. \end{array}
+\begin{array}{r l} & F ^ {(n - 1)} (z) - F^{(n-1)}(z_0) \\ & = \frac {(n - 1) !}{2 \pi i} \left[ \int_ {\tau} \frac {\varphi (\zeta)}{(\zeta - z) ^ {n}} d \zeta - \int_ {\tau} \frac {\varphi (\zeta)}{(\zeta - z _ {0}) ^ {n}} d \zeta \right] \\ & = \frac {(n - 1) !}{2 \pi i} \left[ \int_ {\tau} \frac {\varphi (\zeta) d \zeta}{(\zeta - z) ^ {n - 1} (\zeta - z _ {0})} - \int_ {\tau} \frac {\varphi (\zeta) d \zeta}{(\zeta - z _ {0}) ^ {n}} + (z - z _ {0}) \int_ {\tau} \frac {\varphi (\zeta) d \zeta}{(\zeta - z) ^ {n} (\zeta - z _ {0})} \right]. \end{array}
 $$
 
 所以
@@ -3455,7 +3455,7 @@ $$
 令 $\varphi_{1}(\zeta) = \frac{\varphi(\zeta)}{\zeta - z_{0}}$ ，上式右端前两项应用归纳法假设，当 $x \to z_{0}$ 时，两项之差趋于
 
 $$
-\begin{array}{r l} (n - 1) \cdot \frac {(n - 1) !}{2 \pi \mathrm{i}} & \int_ {\gamma} \frac {\varphi_ {1} (\zeta)}{(\zeta - z _ {0}) ^ {n}} \mathrm{d} \zeta \\ & = (n - 1) \frac {(n - 1) !}{2 \pi \mathrm{i}} \int_ {\gamma} \frac {\varphi (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} \mathrm{d} \zeta . \end{array}\tag{9}
+\begin{array}{r l} (n - 1) \cdot \frac {(n - 2) !}{2 \pi \mathrm{i}} & \int_ {\gamma} \frac {\varphi_ {1} (\zeta)}{(\zeta - z _ {0}) ^ {n}} \mathrm{d} \zeta \\ & = (n - 1) \frac {(n - 2) !}{2 \pi \mathrm{i}} \int_ {\gamma} \frac {\varphi (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} \mathrm{d} \zeta . \end{array}\tag{9}
 $$
 
 考察(8)式右端第三个积分,注意
@@ -3584,7 +3584,7 @@ $$
 令 $r \to R$ ，得到
 
 $$
-\left| f ^ {(s)} (a) \right| \leqslant \frac {n ! M}{R ^ {s}}.
+|f^{(n)}(a)|\le\frac{n!M}{R^n}.
 $$
 
 证毕。
@@ -3626,7 +3626,7 @@ $$
 和
 
 $$
-\begin{array}{r l} f ^ {(n)} (z _ {1}) & = \frac {n !}{2 \pi i} \int_ {| z | = R} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} d \zeta \\ & + \frac {n !}{2 \pi i} \int_ {r} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} d \zeta . \end{array}\tag{13}
+\begin{array}{r l} f^{(n)}(z_0) & = \frac {n !}{2 \pi i} \int_ {| z | = R} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} d \zeta \\ & + \frac {n !}{2 \pi i} \int_ {r} \frac {f (\zeta)}{(\zeta - z _ {0}) ^ {n + 1}} d \zeta . \end{array}\tag{13}
 $$
 
 (12)中右端第一个积分可改写成
@@ -3740,7 +3740,7 @@ $$
 
 若 $\Gamma_{i}$ 与 $\Gamma_{j}^{\prime}$ 相交，作一与两者不交的可求长简单闭曲线过渡即可。
 
-定理10 设 $D$ 为 $n + 1$ 连通区域, 函数 $f(x)$ 在 $D$ 内解析, $K_{i}$ 为全纯微分 $f(z)\mathrm{d}z$ 的周期 $(j=1,2,\cdots,n)$ ，则 $f(x)$ 有单值原函数的充分必要条件为 $K_{j}=0(j=1,2,\cdots,n)$ 。
+定理10 对有限条 Jordan 边界围成的 $n+1$ 连通域，取绕各内洞的正向闭路作为同调生成元，$K_j$ 为全纯微分 $f(z)\mathrm dz$ 的相应周期，则存在单值原函数当且仅当所有 $K_j=0$。一般域的判据为所有闭路积分为零。
 
 证明 设 $f(z)$ 有原函数 $F(z)$ ，若 $\gamma$ 为 $D$ 内可求长曲线 $\gamma(t)$ ( $\alpha \leqslant t \leqslant \beta$ )，则
 
@@ -3953,7 +3953,7 @@ $$
 推论4 设 $D$ 为区域, $f(x)$ 在 $D$ 内解析, $\forall \zeta \in \partial D$ ( $\zeta$ 可以是 $\infty$ 点)
 
 $$
-\varlimsup_ {z \rightarrow c} | f (z) | \leqslant M,
+\limsup_{z\to\zeta,\ z\in D}|f(z)|\le M,
 $$
 
 则在 $D$ 内
@@ -4069,7 +4069,7 @@ Schwarz 引理表明：若 $f(x)$ 是单位圆到单位圆的解析映照， $x 
 
 2. 计算积分
 
-(1) $\int_{|z|=1} \frac{\mathrm{d}z}{(z-1)^3 (z-3)^3}$ ; 
+(1) $\int_{|z|=1} \frac{\mathrm{d}z}{(z-1)^3 (z-3)^3}$ ; （按字面圆周经过三阶极点1，普通积分不存在；若原题圆半径为 $1<R<3$，则答案为 $-3\pi i/8$。原页待核。）
 
 (2) $\int_{|z| = R} \frac{\mathrm{d}z}{(z - a)^n (z - b)}, a, b$ 不在圆周 $|z| = R$ 上， $n \in \mathbb{N}$ .
 
@@ -4077,12 +4077,12 @@ Schwarz 引理表明：若 $f(x)$ 是单位圆到单位圆的解析映照， $x 
 
 (1) $\int_{|z|=2} \bar{z} dz$ ; (2) $\int_{|z|=2} \frac{|dz|}{z-1}$ ; 
 
-(3) $\int_{|z|=1} \frac{\bar{z}^k P_n(z)}{z - z_0} dz, |z_0| < 1, 0 \leqslant k \leqslant n, P_n(x) = a_0 + a_1 z + \cdots + a_n z^a.$ 
+(3) $\int_{|z|=1} \frac{\bar{z}^k P_n(z)}{z - z_0} dz, |z_0| < 1, 0 \leqslant k \leqslant n, P_n(z) = a_0 + a_1 z + \cdots + a_n z^n.$ 
 
 4. 通过计算积分 $\int_{|z|=1}\left(z + \frac{1}{z}\right)^{2n} \frac{\mathrm{d}z}{z}$ ，求证
 
 $$
-\int_ {0} ^ {2 \pi} \cos^ {2 \pi} \theta d \theta = 2 \pi \cdot \frac {(2 n - 1) ! !}{(2 n) ! !} (n = 1, 2, \dots).
+\int_0^{2\pi}\cos^{2n}\theta\,\mathrm d\theta=2\pi\frac{(2n-1)!!}{(2n)!!}\quad(n\ge1).
 $$
 
 5. 计算积分
@@ -4101,7 +4101,7 @@ $$
 
 7. 设 $f(z)$ 在 $\mathbf{C}$ 上解析, 且当 $z \to \infty$ 时, $|f(z)| = O(|z|^k)$ ( $k > 0$ ). 证明: $f(z)$ 是一次数 $\leqslant k$ 的多项式.
 
-8. 试用 Liouville 定理证明每一多项式 $P(z)$ 至少有一零点。
+8. 试用 Liouville 定理证明每一非常数多项式 $P(z)$ 至少有一零点。
 
 9. 设函数 $f(z)$ 在有界区域 $D$ 内解析，在 $\overline{D}$ 上连续，并且 $f(z) \neq 0$ 。证明：如果在 $D$ 的边界上 $|f(z)| = M$ ，则 $f(z) = Me^{ia}$ ， $\alpha$ 是实常数。
 
@@ -4130,7 +4130,7 @@ $$
 证明：
 
 $$
-f (0) \mid \leqslant \sqrt {M _ {1} M _ {2}}.
+|f(0)|\le\sqrt{M_1M_2}.
 $$
 
 14. 设函数 $f(x)$ 在圆 $|z| < R$ 内解析，且 $|f(z)| \leqslant M$ ， $f(0) = 0$ ，证明：
@@ -4139,7 +4139,7 @@ $$
 \left| f (z) \right| \leqslant \frac {M}{R} | z |, \quad \left| f ^ {\prime} (0) \right| \leqslant \frac {M}{R}.
 $$
 
-其中等号仅当 $f(z) = \frac{M}{R}\mathrm{e}^{\mathrm{i}\alpha}$ ( $\alpha$ 为实数)时才成立.
+当 $M>0$ 时，非零内点的第一式或导数式取等号当且仅当 $f(z)=(M/R)e^{i\alpha}z$（$\alpha\in\mathbb R$）；原点的第一式恒取等号。
 
 15. 设 $f(x)$ 在 $|x| < 1$ 内解析，且 $|f(x)| \leqslant 1$ ，证明：
 
@@ -4147,7 +4147,7 @@ $$
 \left| f ^ {\prime} (0) \right| \leqslant 1.
 $$
 
-16. 设函数 $f(z)$ 在 $|z| < R$ 内解析， $|f(z)| \leqslant M$ ，且 $f(z_i) = 0 (1 \leqslant j \leqslant n)$ ，其中 $|z_i| \leqslant \lambda R (0 \leqslant \lambda < 1)$ 。证明：
+16. 设 $f$ 在 $|z|<R$ 内解析且 $|f|\le M$，$f(z_j)=0$（$1\le j\le n$），$|z_j|\le\lambda R$，$0\le\lambda<1$。要求各点两两不同，或重复计数不超过相应零点重数。证明：
 
 $$
 \left| f (z) \right| \leqslant \frac {M}{R ^ {n} (1 - \lambda) ^ {n}} \left| (z - z _ {1}) \dots (z - z _ {n}) \right|: \quad (| z | <   R).
@@ -4177,10 +4177,10 @@ $$
 \left| f (z) \right| \leqslant \frac {2 | z |}{1 - | z |} A + \frac {1 + | z |}{1 - | z |} | f (0) |.
 $$
 
-20. 设 $P_{*}(x)$ 为 $*$ 次多项式， $|z| \leqslant 1$ 时， $|P_{*}(x)| \leqslant M$ 。证明： $|z| \leqslant 1$ 时
+20. 设 $P_n(z)$ 为 $n$ 次多项式，$|z|\le1$ 时 $|P_n(z)|\le M$。证明在 $|z|\le1$ 上
 
 $$
-\left| P ^ {\prime} (z) \right| \leqslant e n M _ {0}
+|P_n'(z)|\le enM.
 $$
 
 (提示：利用第5题与第11题)
@@ -11741,9 +11741,9 @@ $\mathbf{C} \setminus \{ [a_1, a_2] \cup [a_3, a_4] \}$ 而 $[a_1, a_2] \cap [a_
 
 ## 第四章
 
-1. (1) $2\pi \sin 1i$ ; (2) $-\pi e^{-i}$ . 
+1. (1) $2\pi i\sin1$；(2) $-\pi e^{-i}$。
 
-2. (1) $-\frac{3\pi i}{8}$ ; (2) $a, b$ 在 $|z| = R$ 内部或外部时, $I = 0$ ; $a$ 在内部, $b$ 在外部时, $I = -\frac{2\pi i}{(b - a)^n}$ ; $a$ 在外部, $b$ 在内部时, $I = \frac{2\pi i}{(b - a)^n}$ .
+2. (1) 字面 $|z|=1$ 时积分不存在；若 $1<R<3$ 则为 $-3\pi i/8$，原页待核。(2) $a,b$ 均内或均外时 $I=0$；仅 $a$ 内时 $I=-2\pi i/(b-a)^n$，仅 $b$ 内时 $I=2\pi i/(b-a)^n$；$a=b$ 时 $I=0$（$n\ge1$）。
 
 3. (1) $8\pi i$ ; (2) 0; (3) 应用圆外 Cauchy 定理和圆内 Cauchy 公式,
 
@@ -11775,7 +11775,7 @@ $$
 
 11. 对函数 $P_{n}(z) / z^{n}$ 在 $|z| \geqslant 1$ 上应用最大模原理，然后再对 $P_{n}(z)$ 在 $|z| \leqslant R$ 上应用最大模原理。
 
-12. 对 $P_{n}(z) / z$ 在 $|z| \geqslant 1$ 上应用最大模原理.
+12. 对 $P_n(z)/z^n$ 在 $|z| \geqslant 1$ 上应用最大模原理.
 
 13. 考虑函数 $F(z) = f(z)f(-z)$ .
 
@@ -11802,7 +11802,7 @@ $$
 最后令 $\varepsilon \rightarrow 0$ 。
 
 $$
-\begin{array}{r l} 2 0. \quad | P _ {n} (z) | & = \left| \frac {1}{2 \pi i} \int_ {| \zeta | = R} \frac {P _ {n} (\zeta)}{(\zeta - z) ^ {2}} d \zeta \right| \\ & \leqslant \frac {M R ^ {n}}{2 \pi} \int_ {0} ^ {2 \pi} \frac {R}{| \zeta - z | ^ {2}} d \theta \\ & \leqslant M R ^ {n} \frac {R}{R ^ {2} - | z | ^ {2}} \leqslant \frac {M R ^ {n + 1}}{R ^ {2} - 1}, \end{array}
+\begin{array}{r l} 2 0. \quad | P_n'(z) | & = \left| \frac {1}{2 \pi i} \int_ {| \zeta | = R} \frac {P _ {n} (\zeta)}{(\zeta - z) ^ {2}} d \zeta \right| \\ & \leqslant \frac {M R ^ {n}}{2 \pi} \int_ {0} ^ {2 \pi} \frac {R}{| \zeta - z | ^ {2}} d \theta \\ & \leqslant M R ^ {n} \frac {R}{R ^ {2} - | z | ^ {2}} \leqslant \frac {M R ^ {n + 1}}{R ^ {2} - 1}, \end{array}
 $$
 
 取 $R = \sqrt{1 + \frac{1}{n}}$ ，得
