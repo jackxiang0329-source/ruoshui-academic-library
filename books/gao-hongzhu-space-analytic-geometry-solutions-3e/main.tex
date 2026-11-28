@@ -1,6 +1,7 @@
 % !TeX program = xelatex
 \documentclass[lang=cn,scheme=chinese,device=normal]{elegantbook}
-\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsmath,amssymb,mathtools,pgfplots}
+\pgfplotsset{compat=1.18}
 \newcommand{\vct}[1]{\boldsymbol{#1}}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \title{空间解析几何习题精解（第三版）学习整理}
@@ -1162,7 +1163,33 @@ $x^2-y^2-z^2=0$。非零生成方向必有 $x\ne0$，可归一化为 $(1,\cos\th
 腰椭圆点 $P_i=(a\cos\theta_i,b\sin\theta_i,0)$，两族方向 $d_+=(-a\sin\theta,b\cos\theta,c)$、$d_-=(a\sin\theta,-b\cos\theta,c)$。代入原式恒成立。相交时由 $z$ 坐标得两参数相同，令 $\delta=(\theta_2-\theta_1)/2,m=(\theta_1+\theta_2)/2$。两水平坐标条件等价于 $t\cos\delta=\sin\delta$（通过和差化积）。若 $\cos\delta=0$，两线严格平行，无交点；否则 $t=\tan\delta$，交点为 $(a\cos m,b\sin m,c\sin\delta)/\cos\delta$。补充题单列，不计编号题。
 \chapter{习题十五}
 \paragraph{第1题：三曲面作图数据}
-椭球 $x^2+y^2/4+z^2/4=1$ 可取 $(\cos u,2\sin u\cos v,2\sin u\sin v)$，$0\le u\le\pi,0\le v<2\pi$；单叶双曲面 $x^2+y^2/4-z^2/4=1$ 取 $(\cosh u\cos v,2\cosh u\sin v,2\sinh u)$；马鞍面 $z=x^2-y^2/4$ 取 $(u,v,u^2-v^2/4)$。实际简图待补，暂不计完整题。
+椭球 $x^2+y^2/4+z^2/4=1$ 可取 $(\cos u,2\sin u\cos v,2\sin u\sin v)$，$0\le u\le\pi,0\le v<2\pi$；单叶双曲面 $x^2+y^2/4-z^2/4=1$ 取 $(\cosh u\cos v,2\cosh u\sin v,2\sinh u)$；马鞍面 $z=x^2-y^2/4$ 取 $(u,v,u^2-v^2/4)$。按方程的精确参数式自绘如下。无界曲面仅截取有限参数区间展示；三幅图为独立重绘而非原书原图，已通过独立 XeLaTeX 编译及视觉检查，原件比对与整书排版仍待验收。
+\begin{center}
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,view={125}{25},axis lines=box,ticks=none,label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},colormap/viridis,axis equal image]
+\addplot3[surf,shader=faceted,opacity=.78,domain=0:180,y domain=0:360,samples=15,samples y=25] ({cos(x)},{2*sin(x)*cos(y)},{2*sin(x)*sin(y)});
+\end{axis}
+\end{tikzpicture}
+\par\small (a) 椭球面
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,view={125}{25},axis lines=box,ticks=none,label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},colormap/viridis,axis equal image]
+\addplot3[surf,shader=faceted,opacity=.78,domain=-1.1:1.1,y domain=0:360,samples=15,samples y=25] ({(exp(x)+exp(-x))/2*cos(y)},{(exp(x)+exp(-x))*sin(y)},{exp(x)-exp(-x)});
+\end{axis}
+\end{tikzpicture}
+\par\small (b) 单叶双曲面
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,view={125}{25},axis lines=box,ticks=none,label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},colormap/viridis,axis equal image]
+\addplot3[surf,shader=faceted,opacity=.78,domain=-1.4:1.4,y domain=-2.8:2.8,samples=19,samples y=19] {x^2-y^2/4};
+\end{axis}
+\end{tikzpicture}
+\par\small (c) 双曲抛物面
+\end{minipage}
+\end{center}
 \paragraph{第2题：四组曲面交线}
 (1) $(\sqrt{9-t^2},t,\sqrt{9-t^2})$，开第一卦限取 $0<t<3$，闭包取 $0\le t\le3$。
 (2) $(2\cos t,-\cos^2t,2+2\sin t)$，$0\le t<2\pi$。
