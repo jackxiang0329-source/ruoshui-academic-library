@@ -6807,7 +6807,7 @@ $$
 定理 1.1 设 D 是在实轴某一边的区域, 其边界是一分段光滑简单闭曲线, 其中有一段是实轴上的一个区间 I (不计其两端点). 设函数 $f(z)$ 在 D 内及 I 上所有点组成的集上连续 $^{①}$ ，在 D 内解析，而且在 I 上取实数值。考虑与区域 D 关于实轴为对称的区域 $D^{*}$ ，并且把函数 $f(z)$ 的定义扩充到 $D^{*}$ ：
 
 $$
-f (z) = f (\bar {z}) \quad (z \in D ^ {*}),
+f(z)=\overline{f(\bar z)}\quad(z\in D^*),
 $$
 
 那么 $f(z)$ 在 $D^{*}$ 内及 $I$ 上都是解析的.
@@ -6824,7 +6824,7 @@ $$
 \lim _ {z \rightarrow z _ {0}} \frac {f (z) - f (z _ {0})}{z - z _ {0}} = \lim _ {z \rightarrow z _ {0}} \overline {{\left[ \frac {f (\bar {z}) - f (\bar {z} _ {0})}{\bar {z} - \bar {z} _ {0}} \right]}} = \overline {{{f ^ {\prime} (\bar {z} _ {0})}}},
 $$
 
-亦即存在着 $f'(z_0) = f'(\bar{z}_0)$ . 由于 $z_0$ 是 $D^*$ 内任一点, 这样就证明了 $f(z)$ 在 $D^*$ 内解析.
+亦即存在着 $f'(z_0)=\overline{f'(\bar z_0)}$ . 由于 $z_0$ 是 $D^*$ 内任一点, 这样就证明了 $f(z)$ 在 $D^*$ 内解析.
 
 其次证明， $f(z)$ 在 $D^{*}$ 内及 $I$ 上所有点组成的集上连续.设 $z\in D^{*},a\in I$ ，我们有 $\overline{z}\in D.$ 用 $x,y$ 及 $u(x,y),v(x,y)$ 分别表示 $z$ 及 $f(z)$ 的实部和虚部.由于 $f(z)$ 在 $I$ 上取实数值，
 
@@ -6976,9 +6976,9 @@ $$
 
 例 4 存在单叶函数把环形 $R_{z} = \{ z \in C : r < |z| < 1 \}$ 映射成 $R_{w} = \{ w \in C : \rho < |w| < 1 \}$ 的必要与充分条件是 $r = \rho$ .
 
-考虑映射 w=z，可见上述条件是必要的，为了证明它的充分性，要应用推广到圆弧的对称原理.
+考虑映射 w=z，可见上述条件是充分的。为了证明其必要性，要应用推广到圆弧的对称原理.
 
-设单叶函数 $w = f(z)$ 把 $R_{z}$ 映射成 $R_{w}$ . 由推广了的对称原理, $f(z)$ 可解析开拓成 $R_{z}^{(1)*} = \{z: r^{2} < |z| \leqslant r\}$ 中的单叶函数. 相应地, 反函数 $z = f^{-1}(w)$ 从 $R_{w}$ 解析开拓成 $R_{w}^{(1)*} = \{w: \rho^{2} < |w| \leqslant \rho\}$ 中的单叶函数. 再应用推广了的对称原理, $f(z)$ 可从 $R_{z}^{(1)*}$ 解析开拓到 $R_{z}^{(2)*} = \{z: r^{3} < |z| \leqslant r^{2}\}$ 中的单叶函数; $f^{-1}(w)$ 从 $R_{w}^{(1)*}$ 解析开拓成 $R_{w}^{(2)*} = \{w: \rho^{3} < |w| \leqslant \rho^{2}\}$ 中的单叶函数. 依此类推, $f(z)$ 可解析开拓到 $R_{z}^{(n)*} = \{z: r^{n+1} < |z| \leqslant r^{n}\}$ ; $f^{-1}(w)$ 可解析开拓到 $R_{w}^{(n)*} = \{w: \rho^{n+1} < |w| \leqslant \rho^{n}\}$ . 由于 $\lim_{n \to +\infty} r^{n} = \lim_{n \to \infty} \rho^{n} = 0$ , $f(z)$ 及 $f^{-1}(w)$ 可分别解析开拓成 $z$ 平面及 $w$ 平面上去心的单位圆盘内的单叶函数. 由于 $\lim_{z \to 0} f(z) = \lim_{w \to 0} f^{-1}(w) = 0$ , 令 $f(0) = f^{-1}(0) = 0$ , 于是 $w = f(z)$ 是把 $z$ 平面上单位圆盘映射成 $w$ 平面上单位圆盘的单叶函数. 由施瓦茨引理, 可见 $f(z) = \lambda z$ , 其中 $|\lambda| = 1$ . 又因 $f(\{z: |z| = r\}) = \{w: |w| = \rho\}, r = \rho$ . 证完.
+设单叶函数 $w = f(z)$ 把 $R_{z}$ 映射成 $R_{w}$ . 由推广了的对称原理, $f(z)$ 可解析开拓成 $R_{z}^{(1)*} = \{z: r^{2} < |z| \leqslant r\}$ 中的单叶函数. 相应地, 反函数 $z = f^{-1}(w)$ 从 $R_{w}$ 解析开拓成 $R_{w}^{(1)*} = \{w: \rho^{2} < |w| \leqslant \rho\}$ 中的单叶函数. 再应用推广了的对称原理, $f(z)$ 可从 $R_{z}^{(1)*}$ 解析开拓到 $R_{z}^{(2)*} = \{z: r^{3} < |z| \leqslant r^{2}\}$ 中的单叶函数; $f^{-1}(w)$ 从 $R_{w}^{(1)*}$ 解析开拓成 $R_{w}^{(2)*} = \{w: \rho^{3} < |w| \leqslant \rho^{2}\}$ 中的单叶函数. 依此类推, $f(z)$ 可解析开拓到 $R_{z}^{(n)*} = \{z: r^{n+1} < |z| \leqslant r^{n}\}$ ; $f^{-1}(w)$ 可解析开拓到 $R_{w}^{(n)*} = \{w: \rho^{n+1} < |w| \leqslant \rho^{n}\}$ . 由于 $\lim_{n \to +\infty} r^{n} = \lim_{n \to \infty} \rho^{n} = 0$ , $f(z)$ 及 $f^{-1}(w)$ 可分别解析开拓成 $z$ 平面及 $w$ 平面上去心的单位圆盘内的单叶函数. 由于 $\lim_{z \to 0} f(z) = \lim_{w \to 0} f^{-1}(w) = 0$ , 令 $f(0) = f^{-1}(0) = 0$ , 于是 $w = f(z)$ 是把 $z$ 平面上单位圆盘映射成 $w$ 平面上单位圆盘的单叶函数. 由施瓦茨引理, 可见 $f(z) = \lambda z$ , 其中 $|\lambda| = 1$ . 又因 $f(\{z: |z| = r\}) = \{w: |w| = \rho\}, r = \rho$ . 证完. 【审校补充】先由边界分支对应确定内外圆的对应关系；若交换内外圆，先复合保形自同构 $w\mapsto\rho/w$，再应用上述反射论证。亦可用 $\ln|f|$ 的边值唯一性及绕数证明。
 
 2. 用幂级数的解析开拓·奇点 在上一段中,我们研究了一类特殊解析函数的解析开拓.由第四章定理4.2,函数在一点解析的必要与充分条件是:它在这点的某一邻域内有幂级数展式.因此,为了研究任何解析函数在一点附近的解析开拓,很自然地要研究它的幂级数展式是否可以解析开拓.
 
@@ -7506,7 +7506,7 @@ $$
 首先考虑 z 平面的第一象限到已给矩形内区域右边一半 $OA_{1}A_{2}B$ 的保形映射, 而使 $O, A_{1}, B$ 分别与 0, 1, $\infty$ 相对应. 设点 $A_{2}$ 由 $\frac{1}{k}$ 映射而得, 这里 0 < k < 1. 把这一映射按对称原理通过上半 y 轴开拓, 就得到所求映射; 由此可见, $A_{3}$ 与 $-\frac{1}{k}$ 相对应. 因而所求映射可写成
 
 $$
-\begin{array}{r l} w & = C ^ {\prime} \int_ {0} ^ {z} \frac {\mathrm{d} t}{\sqrt {(t ^ {2} - 1) (t ^ {2} - \frac {1}{k})}} + C _ {1} \\ & = C \int_ {0} ^ {z} \frac {\mathrm{d} t}{\sqrt {(1 - t ^ {2}) (1 - k ^ {2} t ^ {2})}} + C _ {1}. \end{array}
+\begin{array}{r l} w & = C ^ {\prime} \int_ {0} ^ {z} \frac {\mathrm{d} t}{\sqrt {(t ^ {2} - 1) (t ^ {2} - \frac {1}{k^2})}} + C _ {1} \\ & = C \int_ {0} ^ {z} \frac {\mathrm{d} t}{\sqrt {(1 - t ^ {2}) (1 - k ^ {2} t ^ {2})}} + C _ {1}. \end{array}
 $$
 
 由 z=0, w=0，可得 $C_{1}=0$ 。为了确定 C 及 k，要用到 z=1, w=K：
@@ -8084,7 +8084,7 @@ $$
 
 § 1 
 
-1. 设函数 $f(z)$ 在区域 $D$ 内解析, 而且不等于零. 直接计算证明: 在 $D$ 内, $\Delta \ln |f(z)| = 0, \Delta |f(z)| > 0$ .
+1. 设函数 $f(z)$ 在区域 $D$ 内解析, 而且不等于零. 直接计算证明: 在 $D$ 内, $\Delta \ln |f(z)| = 0, \Delta |f(z)|=\frac{|f'(z)|^2}{|f(z)|}\ge0$ .（原严格不等式在 $f'(z)=0$ 时不成立。）
 
 2. 求一解析函数, 使其实部为 $e^{x}(x\cos y-y\sin y)$ .
 
@@ -8124,7 +8124,7 @@ $$
 
 *8. 设 $u(z)$ 是在区域 $D$ 内的正调和函数，并且设 $|z - z_0| \leqslant \rho$ 是 $D$ 内任一闭圆盘.
 
-(1) 证明当 $\left|z-z_{0}\right|\leqslant\rho$ 时，
+(1) 证明当 $\left|z-z_{0}\right|<\rho$ 时，
 
 $$
 \frac {\rho - | z - z _ {0} |}{\rho + | z - z _ {0} |} u (z _ {0}) \leqslant u (z) \leqslant \frac {\rho + | z - z _ {0} |}{\rho - | z - z _ {0} |} u (z _ {0}).
@@ -10688,17 +10688,17 @@ $$
 
 1. 由于整线性函数及分式线性函数能把关于一直线或圆为对称的点，映射成关于另一直线或圆为对称的点。应用这种函数就可推广对称原理并作出证明。
 
-2. 设 $z_0$ 是 $f(z)$ 在 $\operatorname{Im} z > 0$ 上的唯一零点. 根据推广的对称原理, $f(z)$ 可以越过 $\operatorname{Im} z = 0$ 解析开拓, 并仍记作 $f(z)$ . 如果 $\operatorname{Im} z > 0$ , 那么 $f(\bar{z}) = 1 / f(z)$ . 于是得到的函数 $f(z)$ , 除在 $\bar{z}_0$ 有一个极点外, 到处解析. 又因
+2. 设 $z_0$ 是 $f(z)$ 在 $\operatorname{Im} z > 0$ 上的唯一零点. 根据推广的对称原理, $f(z)$ 可以越过 $\operatorname{Im} z = 0$ 解析开拓, 并仍记作 $f(z)$ . 如果 $\operatorname{Im} z > 0$ , 那么 $f(\bar z)=1/\overline{f(z)}$ . 于是得到的函数 $f(z)$ , 除在 $\bar{z}_0$ 有一个极点外, 到处解析. 又因
 
 $$
 \begin{array}{r l}(\bar {z} - \bar {z} _ {0}) f (\bar {z})&= (\bar {z} - \bar {z} _ {0}) / \overline {{f (z)}} = \overline {{\{(z - z _ {0}) / [ f (z) - f (z _ {0}) ] \}}}\\&\rightarrow 1 / \overline {{f ^ {\prime} (z _ {0})}} \neq 0,\end{array}
 $$
 
-其中 $\operatorname{Im} z > 0$ ，所以 $\bar{z}_1$ 是 $f(z)$ 的唯一一阶极点。于是由习题四的14题就得到要证的结果。
+其中 $\operatorname{Im} z > 0$ ，所以 $\bar{z}_0$ 是 $f(z)$ 的唯一一阶极点。于是由习题四的14题就得到要证的结果。
 
-3. 设 $a_{n} = \alpha_{n} + \mathrm{i}\beta_{n}, z = x + \mathrm{i}y(\alpha_{n}, \beta_{n}, x$ 及 $y \in \mathbf{R}, n \in \mathbf{N})$ . 由假设, $\forall x \in \mathbf{R}$ , $\sum_{n=0}^{+\infty} \beta_{n}x^{n} = 0$ , 从而 $\beta_{n} = 0, a_{n} \in \mathbf{R}(n \in \mathbf{N})$ . 我们有 $f(z) = \sum_{n=0}^{+\infty} (a_{4n}z^{4n} + a_{4n+1}z^{4n+1} + a_{4n+2}z^{4n+2} + a_{4n+3}z^{4n+3})$ , 由假设, $\forall y \in \mathbf{R}$ , $\sum_{n=0}^{+\infty} (a_{4n}y^{4n} - a_{4n+2}z^{4n+2}) = 0$ , 从而 $a_{4n} = a_{4n+2} = 0 (n \in \mathbf{N})$ , 于是 $f(-z) = -f(z)$ .
+3. 设 $a_{n} = \alpha_{n} + \mathrm{i}\beta_{n}, z = x + \mathrm{i}y(\alpha_{n}, \beta_{n}, x$ 及 $y \in \mathbf{R}, n \in \mathbf{N})$ . 由假设, $\forall x \in \mathbf{R}$ , $\sum_{n=0}^{+\infty} \beta_{n}x^{n} = 0$ , 从而 $\beta_{n} = 0, a_{n} \in \mathbf{R}(n \in \mathbf{N})$ . 我们有 $f(z) = \sum_{n=0}^{+\infty} (a_{4n}z^{4n} + a_{4n+1}z^{4n+1} + a_{4n+2}z^{4n+2} + a_{4n+3}z^{4n+3})$ , 由假设, $\forall y \in \mathbf{R}$ , $\sum_{n=0}^{+\infty} (a_{4n}y^{4n} - a_{4n+2}y^{4n+2}) = 0$ , 从而 $a_{4n} = a_{4n+2} = 0 (n \in \mathbf{N})$ , 于是 $f(-z) = -f(z)$ .
 
-4.（a）把已给区域记作 $G$ 沿 $(-1,1)$ 作割线，考虑上半带形 $D = \{z:0 < \operatorname{Im} z < \frac{\pi}{2}\}$ . 作 $z_{1} = \mathrm{e}^{z_{2}}$ ，把 $D$ 映射成 $\{z_{1}:0 < \arg z_{1} < \pi\}$ ，-1 及 1 分别映射成 $\mathrm{e}^{-2}$ 及 $\mathrm{e}^{2}$ ，再作映射 $z_{2} = \frac{z_{1} - \operatorname{ch} 2}{\operatorname{sh} 2}$ ，于是 $D$ 映射成 $\{z_{2}:0 < \arg z_{2} < \pi\}$ ，-1 及 1 仍分别映射成 -1 及 1. 根据对称原理，这样就把已给区域 $G$ 映射成 $z_{2}$ 平面上去掉区间 $(- \infty, 1]$ 及 $[1, +\infty)$ 而得的区域. 再应用第六章第 8 段例 3 中的函数，就可得所求结果.
+4.（a）把已给区域记作 $G$ 沿 $(-1,1)$ 作割线，考虑上半带形 $D = \{z:0 < \operatorname{Im} z < \frac{\pi}{2}\}$ . 作 $z_{1} = \mathrm{e}^{2z}$ ，把 $D$ 映射成 $\{z_{1}:0 < \arg z_{1} < \pi\}$ ，-1 及 1 分别映射成 $\mathrm{e}^{-2}$ 及 $\mathrm{e}^{2}$ ，再作映射 $z_{2} = \frac{z_{1} - \operatorname{ch} 2}{\operatorname{sh} 2}$ ，于是 $D$ 映射成 $\{z_{2}:0 < \arg z_{2} < \pi\}$ ，-1 及 1 仍分别映射成 -1 及 1. 根据对称原理，这样就把已给区域 $G$ 映射成 $z_{2}$ 平面上去掉区间 $(- \infty, -1]$ 及 $[1, +\infty)$ 而得的区域. 再应用第六章第 8 段例 3 中的函数，就可得所求结果.
 
 （b）作变换 $z_{1} = \frac{1}{z}$ ，已给区域映射成 $z_{1}$ 平面上去掉[-1,1]及-i与i的连线而得的区域.在 $z_{1}$ 平面上去掉区间 $(- \infty , - 1)$ 及 $(1, + \infty)$ ，所得上半平面中的区域与第六章第8段例5中的是同一类型.应用那里的结果及对称原理，就可得到所求解答.
 
@@ -10720,7 +10720,7 @@ $$
 f _ {2} (z) = \ln 2 + \ln \left(1 + \frac {z - 1}{2}\right) = \ln (1 + z) (\mid z - 1 \mid <   2).
 $$
 
-8. 已给级数在 $\left|\frac{1+z}{1-z}\right|<1$ 时收敛；由几何意义，即在左半平面 Re z>0 内收敛。在收敛域内，级数的和是 $\frac{z-1}{2z}$ .
+8. 已给级数在 $\left|\frac{1+z}{1-z}\right|<1$ 时收敛；由几何意义，即在左半平面 Re z<0 内收敛。在收敛域内，级数的和是 $\frac{z-1}{2z}$ .
 
 9. (1) $f'(0)$ 不存在, 因而 $f(x)$ 不能解析开拓到复平面.
 
@@ -10737,7 +10737,7 @@ $$
 从而
 
 $$
-\lim _ {r \to 1 - 0} \left| f (z) \right| \geqslant N - 2 q.
+\liminf _ {r \to 1 - 0} \left| f (z) \right| \geqslant N - 2 q.
 $$
 
 由 $N$ 的任意性，
@@ -10750,13 +10750,13 @@ $$
 
 由 $\left\{\exp(2\pi ip/q):p\right.$ 及 q 是互质的正整数 $\left|\begin{matrix}z\end{matrix}\right|=1$ 上稠密就可完成证明.
 
-11. 已给函数不是多值解析函数, 而是表示两个不同的单值解析函数 $e^{z/2}$ 和 $e^{-z/2}$ .
+11. 已给函数不是多值解析函数, 而是表示两个不同的单值解析函数 $e^{z/2}$ 和 $-e^{z/2}$ .
 
 12. 仿照本章第3段例2中的作法.
 
-13. 函数 $\zeta = \frac{z - i}{z + i}$ 把 $|z| \leqslant 1$ 映射成闭上半平面 $\operatorname{Im} \zeta \geqslant 0$ ，把 $z_{k}$ 映射成 $\zeta$ 平面实轴上的点 $a_{k} (k = 1, 2, \cdots, n)$ . 应用多角形映射公式把该半平面映射成 w 平面上的多角形 P. 注意到 $\sum_{k=1}^{n} \beta_{k} = (n - 2)\pi$ ，就可得到要证的结果.
+13. 取单位圆周上不等于任一预顶点的 $p$，令 $\zeta=i(p+z)/(p-z)$，将单位圆盘映为上半平面，使各 $z_k$ 对应有限实点 $a_k$。代入多角形映射导数公式，利用 $\sum_{k=1}^n(\beta_k/\pi-1)=-2$，分母因子相消，积分即得所求公式。
 
-14. 设正方形的顶点是 $w$ 平面上 $a (>0), a\mathrm{i}, -a, -a\mathrm{i}$ 四点. 作单叶函数 $w = f(z)$ , 把圆盘 $|z| < 1$ 在第一象限中的部分映射成以 $0, a$ 及 $a\mathrm{i}$ 为顶点的三角形域. 由对称原理, $w = f(z)$ 把 $|z| < 1$ 映射成已给正方形域, 并且把 $1, \mathrm{i}, -1, -\mathrm{i}$ 分别映射成正方形的顶点. 由习题12, 所求函数是 $w = \mathrm{i}C\int_{0}^{z} \frac{\mathrm{d}z}{\sqrt{1 - z^4}} + C_1$ . 应用 $\Gamma$ 函数, 可进一步得到 $w = \frac{4a\sqrt{2\pi}}{\Gamma^2\left(\frac{1}{4}\right)}\int_{0}^{z} \frac{\mathrm{d}z}{\sqrt{1 - z^4}}$ .
+14. 设正方形的顶点是 $w$ 平面上 $a (>0), a\mathrm{i}, -a, -a\mathrm{i}$ 四点. 作单叶函数 $w = f(z)$ , 把圆盘 $|z| < 1$ 在第一象限中的部分映射成以 $0, a$ 及 $a\mathrm{i}$ 为顶点的三角形域. 由对称原理, $w = f(z)$ 把 $|z| < 1$ 映射成已给正方形域, 并且把 $1, \mathrm{i}, -1, -\mathrm{i}$ 分别映射成正方形的顶点. 由习题13, 所求函数是 $w = \mathrm{i}C\int_{0}^{z} \frac{\mathrm{d}z}{\sqrt{1 - z^4}} + C_1$ . 应用 $\Gamma$ 函数, 可进一步得到 $w = \frac{4a\sqrt{2\pi}}{\Gamma^2\left(\frac{1}{4}\right)}\int_{0}^{z} \frac{\mathrm{d}z}{\sqrt{1 - z^4}}$ .
 
 15. 由简单的映射, 可见把习题 12 中单位圆盘外部映射成多角形 P 外部的映射公式是
 
@@ -10787,10 +10787,10 @@ $$
 3. 设 $u = ax^3 + bx^2y + cxy^2 + dy^3$ . 由 $\frac{\partial^2u}{\partial x^2} + \frac{\partial^2u}{\partial y^2} = 0$ 求得的最一般的调和函数是
 
 $$
-a \left(x ^ {3} - 3 x ^ {2} y\right) + d \left(y ^ {3} - 3 x ^ {2} y\right),
+a(x^3-3xy^2)+d(y^3-3x^2y),
 $$
 
-其中 a 及 d 是任意复常数.
+其中 a 及 d 是任意实常数.
 
 4. 设 $f(z) = u(x, y) + \mathrm{i}v(x, y)$ （ $0 < |z| < \rho$ ）。那么 $f'(z) = \frac{\partial u}{\partial x} - \mathrm{i}\frac{\partial u}{\partial y}$ 是 $0 < |z| < \rho$ 内的单值解析函数，其洛朗级数是
 
@@ -10811,15 +10811,15 @@ u (r \cos \theta , r \sin \theta) = \operatorname{Re} c + \operatorname{Re} a _ 
 $$
 
 $$
-+ \sum_ {n = - \infty} ^ {+ \infty} \left[ \frac {\operatorname{Re} a _ {n}}{n + 1} \cos (n + 1) \theta + \frac {\operatorname{Im} a _ {n}}{n + 1} \sin (n + 1) \theta \right] r ^ {n + 1} (n \neq - 1).
++ \sum_ {n = - \infty} ^ {+ \infty} \left[ \frac {\operatorname{Re} a _ {n}}{n + 1} \cos (n + 1) \theta - \frac {\operatorname{Im} a _ {n}}{n + 1} \sin (n + 1) \theta \right] r ^ {n + 1} (n \neq - 1).
 $$
 
-由 $u(x,y)$ 的有界性及单值性, 可见 $a_{-1}=0$ . 上式两端分别乘 $\cos m\theta$ 或 $\sin m\theta$ , 并且逐项积分, 可导出 $a_{-(m-1)}=0(m=3,4,\cdots)$ . 因此 $f(z)$ 在 $|z|<\rho$ 内解析. 令 $u(0,0)=\operatorname{Re}f(0)$ , $u(x,y)$ 是在 $|z|<\rho$ 内的调和函数.
+由 $u(x,y)$ 的有界性及单值性, 可见 $a_{-1}=0$ . 上式两端分别乘 $\cos m\theta$ 或 $\sin m\theta$ , 并且逐项积分, 可导出 $a_{-m-1}=0(m=1,2,\cdots)$ . 因此 $f(z)$ 在 $|z|<\rho$ 内解析. 令 $u(0,0)=\operatorname{Re}f(0)$ , $u(x,y)$ 是在 $|z|<\rho$ 内的调和函数.
 
 5. 在圆 $|z| = r < 1$ 上，
 
 $$
-u \left(r e ^ {i \theta}\right) = R e \left[ \ln \left(1 - r e ^ {i \theta}\right) \right] = \frac {1}{2} (1 - 2 r \cos \theta + r ^ {2}).
+u(re^{i\theta})=\operatorname{Re}\ln(1-re^{i\theta})=\frac12\ln(1-2r\cos\theta+r^2).
 $$
 
 于是应用调和函数中值公式, 当 $0 \leqslant r < 1$ 时得到求证的结果.
@@ -10844,7 +10844,7 @@ $$
 
 在 $|z| \leqslant \rho$ 上解析，并且没有零点. 对 $F(z)$ 应用(1)中结果及定理2.2，即得求证的公式.
 
-8. (1) 当 $|z - z_0| \leqslant \rho$ 时，
+8. (1) 当 $|z - z_0| < \rho$ 时，
 
 $$
 u (z) = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} \frac {\rho^ {2} - | z - z _ {0} | ^ {2}}{\rho^ {2} - 2 \rho | z - z _ {0} | \cos (\varphi - \theta) + | z - z _ {0} | ^ {2}} \cdot u (z _ {0} + \rho e ^ {i \theta}) d \theta ,
@@ -10861,7 +10861,7 @@ $$
 (2) 可由(1)中结果导出关于 $u(z) - u(z_0)$ 的不等式, 在这不等式中, 令 $z = z_0 + t\mathrm{e}^{\mathrm{i}\theta}$ , 可导出
 
 $$
-\left| \frac {u (z _ {0} + t e ^ {i \theta}) - u (z _ {0})}{t} \right| \leqslant 2 u (t _ {0}) \sup \left\{\frac {1}{\rho - t}, \frac {1}{\rho + t} \right\}.
+\left| \frac {u (z _ {0} + t e ^ {i \theta}) - u (z _ {0})}{t} \right| \leqslant 2 u (z _ {0}) \sup \left\{\frac {1}{\rho - t}, \frac {1}{\rho + t} \right\}.
 $$
 
 在上式中, 固定 $\theta$ , 令 $t \downarrow 0$ , 就得到
@@ -10870,7 +10870,7 @@ $$
 \left| \frac {\partial u}{\partial x} \cos \theta + \frac {\partial u}{\partial y} \sin \theta \right| \leqslant \frac {2 u (z _ {0})}{\rho}.
 $$
 
-令 $\theta = \arctan\left(\frac{\partial u}{\partial y}\Bigg/\frac{\partial u}{\partial x}\right)$ , 我们有
+对所有单位方向 $(\cos\theta,\sin\theta)$ 取上确界（梯度为零时结论显然），我们有
 
 $$
 \left| \sqrt {\left(\frac {\partial u}{\partial x}\right) ^ {2} + \left(\frac {\partial u}{\partial y}\right) ^ {2}} \right| _ {z = z _ {0}} \leqslant \frac {2 u (z _ {0})}{\rho}.
@@ -10887,13 +10887,13 @@ $$
 由泊松公式, 当 $r \in [0,1)$ 时,
 
 $$
-\begin{array}{r l} u (r e ^ {i \theta}) & = \frac {1}{2 \pi} \int_ {\alpha} ^ {\beta} \frac {1 - r ^ {2}}{1 - 2 r \cos (\varphi - \theta) + r ^ {2}} d \varphi \\ & = \frac {1}{\pi} \left[ \arctan \frac {1 - r}{1 + r} \cot \frac {\alpha - \theta}{2} - \arctan \frac {1 - r}{1 + r} \cot \frac {\beta - \theta}{2} \right]. \end{array}
+u(re^{i\theta})=\frac1{2\pi}\int_\alpha^\beta\frac{1-r^2}{1-2r\cos(\varphi-\theta)+r^2}\,d\varphi=\frac{\Phi_z(\beta)-\Phi_z(\alpha)}{2\pi},\qquad \Phi_z(t)=\arg\frac{e^{it}-z}{1-\bar z e^{it}},
 $$
 
-10. 由泊松公式, 当 $\operatorname{Im} z = y > 0$ 时,
+10. 由泊松公式, 当 $\operatorname{Im} z = y > 0$ 时, （上题的 $\Phi_z$ 沿所取弧连续提升，不取可能跳跃的主辐角。）
 
 $$
-\begin{array}{r l} u (z) & = u (x, y) = \frac {1}{\pi} \left[ \int_ {- 1} ^ {0} \frac {v - y \mathrm{d} t}{(t - x) ^ {2} + y ^ {2}} + \int_ {0} ^ {1} \frac {\left[ (v _ {2} - v _ {1}) t + v _ {1} \right] y \mathrm{d} t}{(t - x) ^ {2} + y ^ {2}} \right] \\ & = \frac {1}{\pi} \left[ v \arctan \frac {y}{y ^ {2} + (1 + x) x} + \frac {y}{2} (v _ {2} - v _ {1}) \ln \frac {(1 - x) ^ {2} + y ^ {2}}{x ^ {2} + y ^ {2}} \right. \\ & \quad \left. + [ x (v _ {2} - v _ {1}) + v _ {1} ] \arctan \frac {y}{y ^ {2} - (1 - x) x} \right]. \end{array}
+\begin{aligned} \pi u(x,y)&=\int_{-1}^0\frac{vy}{(t-x)^2+y^2}\,dt+\int_0^1\frac{[(v_2-v_1)t+v_1]y}{(t-x)^2+y^2}\,dt\\ &=v[A(0)-A(-1)]+[v_1+x(v_2-v_1)][A(1)-A(0)]+\frac{y(v_2-v_1)}2\ln\frac{(1-x)^2+y^2}{x^2+y^2},\quad A(t)=\arctan\frac{t-x}{y}. \end{aligned}
 $$
 
 11. 参看本章(3.5)式.
@@ -10911,7 +10911,7 @@ $$
 两式相加得
 
 $$
-\begin{array}{r l} f (z) & = \frac {1}{2 \pi} \int_ {| \zeta | = 1} f (\zeta) \cdot \frac {1 - z ^ {2}}{1 - z \bar {\zeta} - \bar {z} \zeta + z ^ {2}} \cdot \frac {\mathrm{d} \zeta}{\mathrm{i} \zeta} \\ & = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} f (\mathrm{e} ^ {- i t}) \cdot \frac {1}{2} \left(\frac {\mathrm{e} ^ {- i t} + z}{\mathrm{e} ^ {- i t} - z} + \frac {\mathrm{e} ^ {- i t} + \bar {z}}{\mathrm{e} ^ {- i t} - \bar {z}}\right) \mathrm{d} t, \end{array}
+f(z)=\frac1{2\pi}\int_0^{2\pi} f(e^{it})\frac{1-|z|^2}{|e^{it}-z|^2}\,dt=\frac1{2\pi}\int_0^{2\pi}f(e^{it})\operatorname{Re}\frac{e^{it}+z}{e^{it}-z}\,dt.
 $$
 
 由此即得所求关系式.
