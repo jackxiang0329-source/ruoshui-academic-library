@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-二十三本教材与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+二十七本教材与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -28,5 +28,9 @@
 | 盖云英等《复变函数与积分变换学习指导》 | [`22-gai-yunying/`](22-gai-yunying/) |
 | 金忆丹《复变函数与拉普拉斯变换习题指导》 | [`23-jin-yidan/`](23-jin-yidan/) |
 | 张祖锦《简明复分析习题解答》 | [`24-zhang-zujin/`](24-zhang-zujin/) |
+| 复变函数习题全解（暂名） | [`25-exercises-full-solutions/`](25-exercises-full-solutions/) |
+| 级数、留数与共形映射教辅（暂名） | [`26-series-residue-guide/`](26-series-residue-guide/) |
+| 复数及平面点集习题解答（暂名） | [`27-complex-plane-exercises/`](27-complex-plane-exercises/) |
+| 复变函数同步辅导与习题全解（暂名） | [`28-synchronous-exercise-guide/`](28-synchronous-exercise-guide/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
