@@ -5642,7 +5642,7 @@ $$
 \operatorname{Res} (f; \infty) = - \frac {1}{2 \pi \mathrm{i}} \int_ {| z | = p} f (z) \mathrm{d} z = - c _ {- 1},\tag{4}
 $$
 
-留数 $\operatorname{Res}(f; a)$ 是函数 Laurent 展式的主要部分的第一项系数 $c_{-1}$ , 而留数 $\operatorname{Res}(f; \infty)$ 是函数 Laurent 展式的解析部分的第一项系数, 但要改变符号。要理解这一差别, 最好把留数看成是微分 $f(z) \mathrm{d}x$ (称全纯微分) 在奇点的留数, 对以 $\infty$ 为奇点的全纯微分作 $z = \frac{1}{\zeta}$ 变换, 则把
+有限点留数为 Laurent 展式中 $(z-a)^{-1}$ 的系数；无穷远留数为外域展开中 $z^{-1}$ 系数的相反数。这是微分 $f(z)\mathrm dz$ 在局部坐标 $\zeta=1/z$ 下的留数，变换如下：
 
 $$
 \begin{array}{r l} f (z) \cdot 1 z & = \left(\dots + \frac {c _ {- 3}}{z ^ {3}} + \frac {c _ {- 2}}{z ^ {2}} + \frac {c _ {- 1}}{z} + c _ {0} \right. \\ & \left. + c _ {1} z + c _ {2} z ^ {2} + \dots\right) d z \end{array}
@@ -5656,7 +5656,7 @@ $$
 
 求 $f(z)$ c.z 在 $z = \infty$ 点留数变为求一 $f\left(\frac{1}{\zeta}\right)\frac{\mathrm{d}\zeta}{\zeta^2}$ 在 $\zeta = 0$ 点留数，显然留数应为一 $c_{-1}$ ，所以把留数理解成全纯微分的留数，则两者的定义是一致的。
 
-若 $1 \times \infty$ 是 $f(x)$ 的可去奇点，则 $\operatorname{Res}(f; a) = 0$ ，但在 $a =$ $\infty$ 时， $\operatorname{Res}(f;\infty)$ 不一定为零。比如 $f(x) = 1 + \frac{1}{x}$ ，它在 $z = \infty$ 点解析，而 $\operatorname{Res}(f;\infty) = -1$ 。若 $z = \infty$ 至少是 $f(x) - f(\infty)$ 的二级零点，则 $\operatorname{Res}(f,\infty) = 0$ 。
+若有限点 $a$ 为 $f$ 的可去奇点，则 $\operatorname{Res}(f;a)=0$；但无穷远可去时留数未必为零。例如 $f(z)=1+1/z$ 在无穷远解析，而 $\operatorname{Res}(f;\infty)=-1$。若 $f(z)-f(\infty)$ 在无穷远至少二阶消失，则该留数为零。
 
 若 $a \neq \infty$ 是 $f(z)$ 的 $m(m \geqslant 1)$ 级极点，这时 $f(z)$ 在 $a$ 点邻域可表示成
 
@@ -5713,7 +5713,7 @@ $$
 如果定理1中的D表示γ的外部， $f(z)$ 在区域 $D\backslash\{z_{1},z_{2},\cdots,z_{n}\}$ 内解析，在 $\overline{D}\backslash\{z_{1},z_{2},\cdots,z_{n}\}$ 上连续，且 $z_{k}(k=1,2,\cdots,n)$ 不为∞，则公式(8)应改为：
 
 $$
-\int_ {r} j (z) \mathrm{d} z = 2 \pi \mathrm{i} \left[ \sum_ {k = 1} ^ {n} \operatorname{Res} (f; z _ {k}) + \operatorname{Res} (f; \infty) \right],
+\int_ {r} f (z) \mathrm{d} z = 2 \pi \mathrm{i} \left[ \sum_ {k = 1} ^ {n} \operatorname{Res} (f; z _ {k}) + \operatorname{Res} (f; \infty) \right],
 $$
 
 其中 $\gamma$ 取顺时针方向。
@@ -5721,7 +5721,7 @@ $$
 定理2 若函数 $f(z)$ 在 $\mathbb{C}$ 上除去点 $z_{1}, z_{2}, \cdots, z_{n}$ 外是解析的（ $\infty$ 也是 $f(z)$ 的孤立奇点），则 $f(z)$ 的所有孤立奇点的留数之和为零，即
 
 $$
-\sum_ {k = 1} ^ {n} \operatorname{Res} (f; x _ {k}) + \operatorname{Res} (f; \infty) = 0.\tag{9}
+\sum_ {k = 1} ^ {n} \operatorname{Res} (f; z _ {k}) + \operatorname{Res} (f; \infty) = 0.\tag{9}
 $$
 
 证明 以原点为心,以充分大 R 为半径作圆周 $\gamma$ , 使 $\gamma$ 的内部包含点 $z_{1}, z_{2}, \cdots, z_{n}$ . 由定理 1 得
@@ -5792,7 +5792,7 @@ $$
 \begin{array}{r l} \frac {z ^ {2}}{(z - \alpha) (z - \beta)} & = \frac {1}{\left(1 - \frac {\alpha}{z}\right) \left(1 - \frac {\beta}{z}\right)} \\ & = \left(1 + \frac {\alpha}{z} + \dots\right) \left(1 + \frac {\beta}{z} + \dots\right) \\ & = 1 + \frac {\alpha + \beta}{z} + \dots , \end{array}
 $$
 
-可得 $\operatorname{Res}(\beta; \infty) = -(\alpha + \beta)$ ，再由定理2得
+可得 $\operatorname{Res}(f; \infty) = -(\alpha + \beta)$ ，再由定理2得
 
 $$
 \operatorname{Res} (f; 0) = (\alpha + \beta).
@@ -6341,7 +6341,7 @@ $$
 下面讨论序列的情形。
 
 
-定理13（Hurwitz）若函数序列 $\{f_{n}(x)\}$ 在区域 $D$ 内解析，并且在 $D$ 内内闭一致收敛到一个不恒为零的函数 $\gamma(z)$ ， $\gamma$ 是 $D$ 内可求长简单闭曲线，其内部属于 $D$ ，且不经过 $f(z)$ 的零点，则存在正整数 $N$ ，使得当 $n \geqslant N$ 时，在 $\gamma$ 内部 $f_{n}(z)$ 和 $f(z)$ 的零点个数是相同的。
+定理13（Hurwitz）若函数序列 $\{f_n(z)\}$ 在区域 $D$ 内解析，并且在 $D$ 内内闭一致收敛到一个不恒为零的函数 $f(z)$ ， $\gamma$ 是 $D$ 内可求长简单闭曲线，其内部属于 $D$ ，且不经过 $f(z)$ 的零点，则存在正整数 $N$ ，使得当 $n \geqslant N$ 时，在 $\gamma$ 内部 $f_{n}(z)$ 和 $f(z)$ 的按重数计的零点个数是相同的。
 
 证明 首先由 Weierstrass 定理得， $f(x)$ 在 D 内解析。因 $f(x)$ 在 $\gamma$ 上不为零，所以
 
@@ -6377,7 +6377,7 @@ $$
 
 应用留数定理,可以将复平面上亚纯函数展成部分分式。我们通过例子来说明如何展开。
 
-例6 证明： $\cot \pi z = \frac{1}{\pi}\left[\frac{1}{z} +\sum_{n = 1}^{\infty}\frac{2z}{z^{2} - n^{2}}\right],z\in \mathbf{C}\backslash \mathbf{Z}_{*}$ 
+例6 证明： $\cot \pi z = \frac{1}{\pi}\left[\frac{1}{z} +\sum_{n = 1}^{\infty}\frac{2z}{z^{2} - n^{2}}\right],z\in \mathbf{C}\backslash \mathbb Z$ 
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/aaeb229f-f3fd-4737-8243-ed5a53975413/276f086b327af1e04d134dac3b2c26da465190ffaa32f3edf1bdff4e1d890b1f.jpg)
 
@@ -7061,7 +7061,7 @@ $$
 I = \int_ {0} ^ {+ \infty} \frac {\log x}{(1 + x ^ {2}) ^ {2}} d x.
 $$
 
-解 取 $f(z) = \frac{\log z}{(1 + z^2)^2}$ , $\log z$ 在 $C \setminus [0, +\infty)$ 上取主值.
+解 取 $f(z)=\log z/(1+z^2)^2$，在上半平面取 $0<\arg z<\pi$ 的对数支，负实轴取上侧边界值 $\ln|x|+i\pi$。
 
 取回路如图 6-11 所示。由留数定理
 
@@ -7121,13 +7121,13 @@ $$
 
 (2) $\log \frac{x - a}{x - b} (a \neq b), x = \infty;$ 
 
-(3) $e^{\frac{1}{z}} = \frac{1}{1 - z}, \quad z = 0, 1, \infty.$ 
+(3) 原识别为 $e^{1/z}=1/(1-z)$；据指定奇点及原答案，按 $f(z)=e^{1/z}/(1-z)$ 作条件性解答，原页待核。求 $z=0,1,\infty$ 的留数。
 
 2. 求下列积分：
 
 (1) $\int_{|z|=1} \frac{dz}{z^3(z^2 - 2)}$ ; 
 
-(2) $\int_{z = R}\sqrt{(z - a)(z - b)}\mathrm{d}z(a\neq b)R > \max (|a|,|b|),$ 
+(2) $\int_{|z|=R}\sqrt{(z-a)(z-b)}\,\mathrm dz$（$a\ne b,\ R>\max(|a|,|b|)$，逆时针），
 
 平方根的分支取在 $\infty$ 邻域展开式为 $z + c_0 + \cdots$ 的那个分支。
 
@@ -7141,7 +7141,7 @@ $$
 
 5. 设 $\varphi(z)$ 在 $z = a$ 点解析， $\varphi'(a) \neq 0$ ，证明：
 
-$\frac{A}{\varphi'(a)} = \frac{1}{2\pi\mathrm{i}}\int_{z - a = p}\frac{A}{\varphi(z) - \varphi(a)}\mathrm{d}z$ （ $\rho$ 充分小， $A$ 为常数）.
+$\frac A{\varphi'(a)}=\frac1{2\pi i}\int_{|z-a|=\rho}\frac A{\varphi(z)-\varphi(a)}\,\mathrm dz$（$\rho$ 充分小，$A$ 为常数）。
 
 6. 设 $\varphi(z)$ 在 $z = a$ 点解析，且 $\varphi'(a) \neq 0, \zeta_0 = \varphi(a)$ 是函数 $f(\zeta)$ 的简单极点，其留数为 $A$ ，求
 
@@ -7153,7 +7153,7 @@ $$
 
 (1) $\operatorname{Res}(f; a) = -\operatorname{Res}(f; -a)$ ; 
 
-(2) $\int_{z = R} f(z) \mathrm{d}z = 0, f(z)$ 在 $|z| = R$ 上无极点。
+(2) $\int_{|z|=R} f(z) \mathrm{d}z = 0, f(z)$ 在 $|z| = R$ 上无极点。
 
 8. 求方程 $z^5 + 13z^2 + 15 = 0$ 在圆环 $1 < |z| < 2$ 和 $2 < |z| < \frac{5}{2}$ 内根的个数。
 
@@ -7165,13 +7165,13 @@ $$
 
 10. 证明方程 $(z + 1)\mathrm{e}^{-z} = z + 2$ 在右半平面没有根。
 
-11. 证明方程 $z^3 + 3z^3 + 7z + 5 = 0$ 在第一象限恰有两个根。
+11. 证明方程 $z^3 + 3z^3 + 7z + 5 = 0$ 在第一象限恰有两个根。（识别题面为 $4z^3+7z+5=0$，实际第一象限仅一根；原指数待原页核对，不擅自更换。）
 
 12. 证明 $z^4 + \mathrm{i}z^3 + 1$ 的四个零点都在圆 $|z| < \frac{3}{2}$ 内，而第一象限内恰有一个零点。
 
 13. 若多项式 $P(z) = z^n + a_1z^{n-1} + \cdots + a_n$ 的系数满足 $|a_k| \leqslant M (1 \leqslant k \leqslant n)$ ，证明：多项式 $P(z)$ 的零点皆位于圆 $|z| < 1 + M$ 内。
 
-14. 若多项式 $P(z) = z^{n} + a_{1}z^{m - 1} + \dots + a_{n}$ 在 $|z| \leqslant 1$ 上满足 $|P(z)| \leqslant M$ ，则多项式的零点皆位于圆 $z| < 1 + M$ 内。
+14. 若多项式 $P(z) = z^{n} + a_{1}z^{n-1} + \dots + a_{n}$ 在 $|z| \leqslant 1$ 上满足 $|P(z)| \leqslant M$ ，则多项式的零点皆位于圆 $|z| < 1 + M$ 内。
 
 15. 设 $a$ 是 $f(z)$ 的孤立奇点，证明：
 
@@ -11913,7 +11913,7 @@ $$
 
 $\operatorname{Res}(f; \infty) = 1, \operatorname{Res}(f; 0) = e - 1.$ 
 
-2. (1) $-\frac{\pi i}{2}$ ; (2) $\frac{\pi i}{4}(a - b)^2$ . 
+2. (1) $-\pi i/2$；(2) 逆时针积分为 $-\pi i(a-b)^2/4$（外域根支展开的 $z^{-1}$ 系数为 $-(a-b)^2/8$）。
 
 3. 利用 $z_{k}^{4} = -a^{4}$ .
 
@@ -11933,7 +11933,7 @@ $$
 
 5. 即求留数。
 
-6. 利用 $f(\zeta) - \frac{A}{\zeta - \zeta_0} = f[\varphi(z)] - \frac{A}{\varphi(z) - \varphi(a)}$ 在 $a$ 点解析。
+6. 写 $f(\zeta)=A/(\zeta-\zeta_0)+h(\zeta)$，$h$ 解析；复合后 $\operatorname{Res}(f\circ\varphi;a)=A/\varphi'(a)$。
 
 7.（1）利用留数定义和积分变换；
 
@@ -11943,9 +11943,9 @@ $$
 
 9. (1) 一个根；(2) 四个根；(3) 一个根；(4) 一个根。
 
-10. 利用 $w = \frac{z + 2}{z + 1}$ 把右半平面映为过 $z = 1,2$ ，且与实轴正交的圆内部。
+10. 若 $\operatorname{Re}z\ge0$，则 $|z+2|^2-|z+1|^2=2\operatorname{Re}z+3>0$ 且 $|e^{-z}|\le1$，故无根。
 
-11. 取如图 6-2 中的回路 $\gamma, \Delta_{\gamma} \arg P(z) = 4\pi + o(1)$ .
+11. 字面 $4z^3+7z+5$ 有一负实根，另两根共轭且实部为正，故第一象限一根；原答案的两根结论须核原指数。
 
 12. 取如图 6-2 中的回路 $\gamma, \Delta_{\gamma} \arg P(z) = 2\pi + o(1)$ .
 
@@ -11953,10 +11953,10 @@ $$
 
 14. 先证 $|a_k| \leqslant M (1 \leqslant k \leqslant n)$ ，然后应用上一题。
 
-15. (1) $a$ 是 $f(z)$ 的可去奇点时, 要说明 $F(a) \neq 0$ . 即证积分
+15. (1) 若 $F=e^f$ 在 $a$ 可去或为极点，其零极点阶数由下式为0，故延拓非零；局部解析对数与 $f$ 差常数，推出 $f$ 可去。
 
 $$
-\frac {1}{2 \pi \mathrm{i}} \int_ {z - s = \rho} \frac {F ^ {\prime} (z)}{F (z)} \mathrm{d} z = 0,
+\frac1{2\pi i}\int_{|z-a|=\rho}\frac{F'(z)}{F(z)}\,\mathrm dz=\frac1{2\pi i}\int_{|z-a|=\rho}f'(z)\,\mathrm dz=0,
 $$
 
 (2) 本性奇点。
@@ -11983,7 +11983,7 @@ $$
 
 (2) $\frac{\pi}{n\sin\frac{\pi}{n}}.$ 
 
-24. (1) $\frac{2\pi}{\sqrt{a^2 - 1}}$ ; (2) $\frac{1}{1 - a^3}$ . 
+24. (1) 实参数 $|a|>1$ 时为 $2\pi\operatorname{sgn}(a)/\sqrt{a^2-1}$；复参数统一为 $2\pi/[a\sqrt{1-a^{-2}}]$（根取趋1支）。(2) $1/(1-a^2)$。
 
 25. (1) $\frac{\pi}{2} e^{-a^2}$ ; (2) 0. 
 
@@ -11991,7 +11991,7 @@ $$
 
 27. $\frac{\sqrt{\pi}}{4}\sqrt{1 + \sqrt{2}}$ 
 
-28. (1) $\left|\int_{r_r}\frac{\log(1 - z)}{z} dz\right| \leqslant \frac{\log\frac{1}{r}}{1 - r}\pi r \to 0 (r \to 0)$ . 
+28. (1) $\left|\int_{\gamma_r}\log(1-z)\,\mathrm dz/z\right|\le 2\pi r(|\ln r|+\pi/2)/(1-r)\to0$，其中对数取单位盘内在0值为0的解析支。
 
 (3) 利用 $\left|1-e^{i\theta}\right|=2\sin\frac{\theta}{2}$ .
 
