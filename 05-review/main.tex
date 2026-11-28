@@ -1,0 +1,337 @@
+\documentclass[lang=cn,scheme=chinese,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Arg}{Arg}
+\title{复变函数与积分变换}
+\subtitle{三份复习资料去重合编・第一版审校稿}
+\author{若水数学资料整理}
+\date{2026年11月28日}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter*{编校说明}
+本稿以《复变函数总复习纲要》（A，38页，张祖锦，2013年）、《复变函数与积分变换复习提纲》（B，13页）、《复变函数重要知识点总结》（C，46页）为依据，按主题重述共同定义、定理和计算方法，保留特色主题及代表性例题。页码均指PDF物理页码。A、C的中文字符映射不完整，尚未完成逐页例题、图形与证明的全量复核，本稿不是原资料的完整转录。以下补充的定理条件及推导属于编校修订。所有材料仅供合法授权范围内学习。
+\chapter{复数、复平面与点集}
+\textit{来源：A第6--11页，B第1--2页，C第1--4页。}
+\section{代数与几何表示}
+设 $z=x+\ii y$，其中 $x,y\in\R$，$\ii^2=-1$。实部、虚部、共轭及模分别为
+\[
+\Re z=x,\quad\Im z=y,\quad\bar z=x-\ii y,\quad
+|z|=\sqrt{x^2+y^2}.
+\]
+复数相等当且仅当实部、虚部各自相等；不存在与域运算相容的全序。若 $z_1=a+\ii b,z_2=c+\ii d$，则
+\begin{align*}
+z_1\pm z_2&=(a\pm c)+\ii(b\pm d),\\
+z_1z_2&=(ac-bd)+\ii(ad+bc),\\
+\frac{z_1}{z_2}&=\frac{ac+bd+\ii(bc-ad)}{c^2+d^2}
+\quad(z_2\ne0).
+\end{align*}
+利用 $z\bar z=|z|^2$ 得 $|z_1z_2|=|z_1||z_2|$，
+$||z_1|-|z_2||\le |z_1+z_2|\le |z_1|+|z_2|$。
+此外 $x=(z+\bar z)/2,\ y=(z-\bar z)/(2\ii)$。
+非零复数可写为 $z=r e^{\ii\theta}$，其中 $r=|z|$，
+$e^{\ii\theta}=\cos\theta+\ii\sin\theta$。辐角为 $\theta+2k\pi$，
+$k\in\mathbb Z$；主辐角取 $-\pi<\theta\le\pi$。
+主辐角在右半平面为 $\arctan(y/x)$，在左半平面按象限加减 $\pi$，虚轴上取 $\pm\pi/2$。
+乘除对应模的乘除及辐角的加减（模 $2\pi$ 意义下）。
+棣莫弗公式与开方公式为
+\[
+z^m=r^m e^{\ii m\theta},\qquad
+w_k=r^{1/n}e^{\ii(\theta+2k\pi)/n},
+\quad k=0,\ldots,n-1.
+\]
+第一式对非零 $z$ 及整数 $m$ 成立；第二式给出 $w^n=z$ 的全部根（$n\ge1$，$z\ne0$）。
+\begin{example}
+求 $\ii$ 的四次方根。由 $\ii=e^{\ii\pi/2}$，四根为
+$e^{\ii(\pi/8+k\pi/2)}$，$k=0,1,2,3$。
+若 $z^2+z+1=0$，则 $z^3=1,z\ne1$，故
+$z^{11}+z^7+z^3=z^2+z+1=0$。
+\end{example}
+\section{点集及扩充复平面}
+圆盘 $D(a,r)=\{z:|z-a|<r\}$；去心圆盘 $0<|z-a|<r$。
+内点存在完全包含于集合的圆盘；边界点的任意圆盘同时与集合及补集相交；聚点的任意去心圆盘与集合相交；孤立点在某去心圆盘内无集合的其他点。
+开集的点均为内点，闭集包含所有聚点，闭包为集合与边界之并。
+复平面上的紧集等价于有界闭集。区域是非空连通开集；单连通区域内任意简单闭曲线的内部均属于区域。分段光滑曲线可用 $z=z(t)$ 参数化。
+扩充复平面为 $\widehat{\C}=\C\cup\{\infty\}$，球面投影对应
+\[
+(X,Y,Z)=\frac{(2x,2y,|z|^2-1)}{1+|z|^2}.
+\]
+无穷远点对应北极；$z\to\infty$ 意为 $|z|\to\infty$。
+\chapter{解析函数与初等多值函数}
+\textit{来源：A第12--17页，B第2--3、5--6页，C第5--12页。}
+\section{极限、连续、复可导}
+$f(z)=u(x,y)+\ii v(x,y)$ 的极限存在当且仅当两实分量分别有极限；连续亦然。
+\[
+f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h.
+\]
+点可导不等于在该点解析；解析要求在该点某开邻域内处处可导。
+复可导的充要条件是 $u,v$ 在相应实点全微分存在且满足柯西--黎曼方程
+\[
+u_x=v_y,\qquad u_y=-v_x,\qquad
+f'=u_x+\ii v_x=u_x-\ii u_y.
+\]
+若一阶偏导连续，则实全微分条件自动满足。极坐标下（$r>0$）
+\[
+u_r=r^{-1}v_\theta,\qquad v_r=-r^{-1}u_\theta.
+\]
+\begin{example}
+$f(z)=|z|^2$ 仅在原点可导：差商在原点为 $\bar h\to0$；
+其余点的 C--R 方程不成立，故处处不解析。
+\end{example}
+\section{指数、三角与双曲函数}
+\begin{align*}
+e^z&=e^x(\cos y+\ii\sin y),&
+\sin z&=\frac{e^{\ii z}-e^{-\ii z}}{2\ii},\\
+\cos z&=\frac{e^{\ii z}+e^{-\ii z}}2,&
+\sinh z&=\frac{e^z-e^{-z}}2,\quad
+\cosh z=\frac{e^z+e^{-z}}2.
+\end{align*}
+五个函数均整，导数依次为 $e^z,\cos z,-\sin z,\cosh z,\sinh z$。
+指数函数无零点，周期为 $2\pi\ii$；正弦、余弦周期为 $2\pi$，
+但在复平面上不再满足模不超过1。
+$|\sin(x+\ii y)|^2=\sin^2x+\sinh^2y$。
+\section{对数与幂}
+多值对数 $\log z=\ln|z|+\ii(\theta+2k\pi)$，$z\ne0$。
+主值 $\operatorname{Log}z$ 作为解析分支定义在割平面
+$\C\setminus(-\infty,0]$，其导数为 $1/z$。
+负实数可有对数值，但不属于该解析分支定义域。
+固定对数分支后，$z^\alpha=e^{\alpha\operatorname{Log}z}$，
+$(z^\alpha)'=\alpha z^{\alpha-1}$；跨割线不得直接沿用实数幂的运算法则。
+\section{调和函数及共轭调和函数}
+解析函数的实部与虚部均满足 $\Delta u=u_{xx}+u_{yy}=0$。
+在单连通区域上，调和函数 $u$ 存在共轭调和函数 $v$，相差实常数：
+\[
+v(x,y)=v(x_0,y_0)+\int_{(x_0,y_0)}^{(x,y)}(-u_y\dd x+u_x\dd y).
+\]
+也可先积分 $v_y=u_x$ 再由 $v_x=-u_y$ 定出待定函数；
+或将 $u_x-\ii u_y$ 写为 $z$ 的解析函数再积分，最后匹配实部。
+\begin{example}
+若 $u=x^2-y^2$，则 $v_y=2x,v_x=2y$，故 $v=2xy+C$，
+$f(z)=z^2+\ii C$，其中 $C\in\R$。
+\end{example}
+\chapter{复积分及柯西理论}
+\textit{来源：A第18--23页，B第3--6页，C第13--18页。}
+\section{定义与计算}
+对分段光滑曲线 $\gamma:z=z(t),a\le t\le b$，
+\begin{align*}
+\int_\gamma f(z)\dd z&=\int_a^b f(z(t))z'(t)\dd t\\
+&=\int_\gamma(u\dd x-v\dd y)+\ii\int_\gamma(v\dd x+u\dd y).
+\end{align*}
+积分具有线性、路径拼接可加性和反向变号性质。若曲线长度为 $L$，且曲线上 $|f|\le M$，则积分模不超过 $ML$。
+\section{柯西积分定理与原函数}
+若 $f$ 在单连通区域 $D$ 内解析，则任意分段光滑闭路积分为零；若 $f$ 在一般区域解析且有原函数 $F$，则
+$\int_\gamma f(z)\dd z=F(z_2)-F(z_1)$。
+复合闭路定理：若 $f$ 在外圈与若干互不相交且互不包含的内圈之间的闭区域及其邻域解析，则外圈积分等于各内圈积分之和（各圈均逆时针）。闭路在解析域内同伦变形，积分不变。
+\begin{example}
+$\oint_{|z|=1}\dd z/z=2\pi\ii$，因此仅在多连通区域内解析不能推出闭路积分为零。
+\end{example}
+\section{柯西公式及推论}
+若正向简单闭曲线 $\gamma$ 及其内部均在 $f$ 的解析域内，且 $a$ 在内部，则
+\[
+f^{(n)}(a)=\frac{n!}{2\pi\ii}\oint_\gamma
+\frac{f(z)}{(z-a)^{n+1}}\dd z,\quad n=0,1,\ldots .
+\]
+圆周 $|z-a|=r$ 上若 $|f|\le M$，则
+$|f^{(n)}(a)|\le n!M/r^n$。有界整函数必为常数（Liouville定理）。
+非恒定解析函数的模不可能在区域内部取得局部最大值。
+\begin{example}
+$\oint_{|z|=2}\frac{e^z}{(z-1)^3}\dd z
+=\frac{2\pi\ii}{2!}(e^z)''|_{z=1}=\pi\ii e$。
+\end{example}
+\chapter{复级数与解析展开}
+\textit{来源：A第24--29页，B第6--9页，C第19--27页。}
+\section{数项级数与一致收敛}
+复数列收敛等价于实、虚部各自收敛。绝对收敛蕴含收敛。
+若 $|f_n(z)|\le M_n$ 且 $\sum M_n<\infty$，则函数项级数在该集合上一致绝对收敛。
+连续函数的一致极限连续；在有限长度曲线上一致收敛时可逐项积分。
+解析函数列在区域内局部一致收敛时，极限解析且各阶导数局部一致收敛。
+\section{幂级数与Taylor展开}
+$\sum_{n=0}^\infty a_n(z-a)^n$ 的收敛半径满足
+\[
+R^{-1}=\limsup_{n\to\infty}|a_n|^{1/n}.
+\]
+在 $|z-a|<R$ 内绝对收敛且在任意较小闭圆盘上一致收敛；边界逐点判定。
+若 $f$ 在圆盘 $D(a,R)$ 解析，则
+\[
+f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(z-a)^n.
+\]
+常用展开：
+\begin{align*}
+e^z&=\sum_{n=0}^\infty z^n/n!,\\
+\sin z&=\sum_{n=0}^\infty(-1)^n z^{2n+1}/(2n+1)!,\\
+\cos z&=\sum_{n=0}^\infty(-1)^n z^{2n}/(2n)!,\\
+(1-z)^{-1}&=\sum_{n=0}^\infty z^n,\quad |z|<1,\\
+\operatorname{Log}(1+z)&=\sum_{n=1}^\infty(-1)^{n-1}z^n/n,\quad |z|<1.
+\end{align*}
+非恒零解析函数的零点孤立；区域内两解析函数若在有域内聚点的集合相等，则恒等。
+\section{Laurent展开}
+在环域 $r<|z-a|<R$ 内解析的函数唯一展开为
+\[
+f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n,\quad
+c_n=\frac1{2\pi\ii}\oint_{|\zeta-a|=\rho}
+\frac{f(\zeta)}{(\zeta-a)^{n+1}}\dd\zeta,\quad r<\rho<R.
+\]
+展开在每个紧子环域一致绝对收敛。负幂部分称主要部分。
+\begin{example}
+同一函数 $1/[z(z-1)]$ 在不同环域有不同展开：
+\[
+\begin{cases}
+-\sum_{n=0}^{\infty}z^{n-1},&0<|z|<1,\\
+\sum_{n=0}^{\infty}z^{-n-2},&|z|>1.
+\end{cases}
+\]
+\end{example}
+\chapter{孤立奇点、零点与亚纯函数}
+\textit{来源：A第30--33页，B第9--10页，C第21--27页。}
+\section{孤立奇点的分类}
+若 $f$ 在 $0<|z-a|<r$ 解析，则可按Laurent主要部分分类：
+无负幂为可去奇点；恰有有限个非零负幂且最低次为 $-m$ 时为 $m$ 阶极点；
+无限多个非零负幂为本性奇点。
+可去等价于邻域内有界；极点等价于 $|f(z)|\to\infty$。
+无穷远点通过 $\zeta=1/z$ 转化为原点分类，须先检查孤立性。
+例如 $1/(e^z-1)$ 的极点 $2k\pi\ii$ 趋于无穷远，故无穷远点不是孤立奇点。
+亚纯函数在其区域内除孤立极点外解析。
+\section{零点与极点的阶}
+若 $f(z)=(z-a)^m g(z)$，$g$ 在 $a$ 解析且 $g(a)\ne0$，则 $a$ 为 $m$ 阶零点（$m>0$），亦即 $f^{(j)}(a)=0$ 对 $0\le j<m$ 成立且 $f^{(m)}(a)\ne0$。
+倒数对应同阶极点。乘积阶相加，商阶相减；和的阶至少为两者的最小阶，当两阶不同时取等号。若同阶相消，应继续检查高阶项；恒零函数没有有限零点阶。
+\chapter{留数理论及其应用}
+\textit{来源：A第34--38页，B第10--11页，C第28--38页。}
+\section{留数计算}
+$\Res(f,a)=c_{-1}$。若 $a$ 为至多 $m$ 阶极点，则
+\[
+\Res(f,a)=\frac1{(m-1)!}
+\left[\frac{\dd^{m-1}}{\dd z^{m-1}}((z-a)^mf(z))\right]_{z=a},
+\]
+括号内按解析延拓取值。若 $f=P/Q$ 且 $P,Q$ 解析、
+$Q(a)=0,Q'(a)\ne0$，则 $\Res(f,a)=P(a)/Q'(a)$。
+无穷远留数为 $-\Res(\zeta^{-2}f(1/\zeta),0)$；在黎曼球面仅有有限个孤立奇点时全部留数之和为零。
+\section{留数定理}
+若 $f$ 在正向简单闭曲线及其内部除有限个孤立奇点 $a_j$ 外解析，且曲线上无奇点，则
+\[
+\oint_\gamma f(z)\dd z=2\pi\ii\sum_{a_j\in\operatorname{int}\gamma}\Res(f,a_j).
+\]
+更一般的闭路应乘相应绕数。可去奇点留数为零，但留数为零不蕴含可去。
+\section{实积分}
+三角有理积分取 $z=e^{\ii\theta}$，
+$\cos\theta=(z+z^{-1})/2,\ \sin\theta=(z-z^{-1})/(2\ii)$，
+$\dd\theta=\dd z/(\ii z)$，再求单位圆内留数。
+\begin{example}
+对实数 $|a|<1$，$\int_0^{2\pi}\dd\theta/(1+a\cos\theta)=2\pi/\sqrt{1-a^2}$。
+若 $a\ne0$，变换后为 $\frac2{\ii}\oint_{|z|=1}\dd z/(az^2+2z+a)$。
+唯一内部极点为 $(-1+\sqrt{1-a^2})/a$，对应留数代入即得结果；$a=0$ 直接积分。
+\end{example}
+有理函数 $P/Q$ 无实极点且 $\deg Q-\deg P\ge2$ 时，沿上半圆闭合，大圆弧积分趋零；实轴积分等于上半平面留数之和乘 $2\pi\ii$。
+\begin{example}
+$\int_{-\infty}^{\infty}(1+x^2)^{-2}\dd x=\pi/2$。
+上半平面二阶极点为 $\ii$，留数
+$[-2(z+\ii)^{-3}]_{z=\ii}=1/(4\ii)$。
+\end{example}
+含振荡因子 $e^{\ii tx}$ 的积分按 $t$ 的符号选择半平面，并证明圆弧趋零。
+例如 $t>0$ 时 $\int_{\R}e^{\ii tx}/(1+x^2)\dd x=\pi e^{-t}$；
+由对称性推广到 $t\in\R$ 为 $\pi e^{-|t|}$。
+多值函数实积分须先选择割线和分支，分别估计大、小圆弧；实轴极点须区分通常反常积分与柯西主值。
+\section{辐角原理与Rouché定理}
+若 $f$ 在闭曲线及内部亚纯，边界无零点、极点，则
+\[
+\frac1{2\pi\ii}\oint_\gamma\frac{f'(z)}{f(z)}\dd z=N-P,
+\]
+$N,P$ 分别为内部零点与极点总重数。
+若 $f,g$ 在简单闭曲线及内部解析，且边界 $|g|<|f|$，则 $f$ 和 $f+g$ 内部零点总重数相同。
+例如 $z^5+2z+1$ 在 $|z|<1$ 内：$|z^5+1|\le2$ 不保证严格不等式，不能直接以 $2z$ 作Rouché比较；改在 $|z|=2$ 上用 $z^5$ 主导，则 $32>5$，故圆内有五个零点（按重数）。
+\chapter{共形映射}
+\textit{来源：C第39--46页，为区别于其他两份提纲的独立主题。}
+\section{局部保角与分式线性变换}
+解析函数在 $f'(a)\ne0$ 处保有向角，局部伸缩比为 $|f'(a)|$。
+单叶解析函数导数处处非零；反之仅推出局部单叶，不保证全局单叶。
+\[
+w=\frac{az+b}{cz+d},\qquad ad-bc\ne0.
+\]
+该变换在扩充复平面双射，保广义圆；由三个互异点的像唯一确定。
+若 $a,b,c,d$ 均实，则
+$\Im w=(ad-bc)\Im z/|cz+d|^2$，因而正行列式时保持上半平面。
+\section{标准映射及对称}
+上半平面到单位圆盘的映射 $w=(z-\ii)/(z+\ii)$；
+圆盘自同构为 $e^{\ii\theta}(z-a)/(1-\bar a z)$，其中 $|a|<1$。
+扇形 $0<\arg z<\alpha$ 到上半平面用 $z^{\pi/\alpha}$（指定分支）；
+水平带 $0<\Im z<h$ 到上半平面用 $e^{\pi z/h}$。
+\begin{example}
+求圆盘自同构满足 $f(0)=1/2,f'(0)>0$。取
+$f(z)=(z+1/2)/(1+z/2)$，则 $f'(0)=3/4$。
+\end{example}
+圆 $|z-c|=r$ 关于圆的对称点满足
+$(z-c)\overline{(z^*-c)}=r^2$（圆心与无穷远对应）。
+阿波罗尼斯轨迹 $|z-a|=k|z-b|$，$a\ne b,k>0$；
+$k=1$ 为垂直平分线，$k\ne1$ 为圆，圆心
+$(a-k^2b)/(1-k^2)$，半径 $k|a-b|/|1-k^2|$。
+\chapter{积分变换}
+\textit{来源：B第12--13页；按原稿主题独立保留。}
+\section{傅里叶变换}
+采用角频率约定
+\[
+F(\omega)=\int_\R f(t)e^{-\ii\omega t}\dd t,\qquad
+f(t)=\frac1{2\pi}\int_\R F(\omega)e^{\ii\omega t}\dd\omega.
+\]
+例如 $f,F\in L^1(\R)$ 时反演式在连续点成立。以下性质需相应积分存在或按温和分布解释。
+\begin{align*}
+\mathcal F[e^{-\beta t}H(t)]&=(\beta+\ii\omega)^{-1}\quad(\beta>0),\\
+\mathcal F[\delta]&=1,\quad \mathcal F[1]=2\pi\delta(\omega),\\
+\mathcal F[H]&=\pi\delta(\omega)+\operatorname{pv}\frac1{\ii\omega},\\
+\mathcal F[f(t-t_0)]&=e^{-\ii\omega t_0}F(\omega),\\
+\mathcal F[e^{\ii\omega_0t}f(t)]&=F(\omega-\omega_0),\\
+\mathcal F[f(at)]&=|a|^{-1}F(\omega/a)\quad(a\in\R\setminus\{0\}),\\
+\mathcal F[f^{(n)}]&=(\ii\omega)^n F(\omega),\\
+\mathcal F[(-\ii t)^nf(t)]&=F^{(n)}(\omega).
+\end{align*}
+$H$ 为单位阶跃，$\delta$ 为Dirac分布；微分公式在经典情形需边界项于正负无穷均消失并有相应可积性。
+余弦调制给出 $[F(\omega-\omega_0)+F(\omega+\omega_0)]/2$，
+正弦调制给出 $[F(\omega-\omega_0)-F(\omega+\omega_0)]/(2\ii)$。
+\section{拉普拉斯变换}
+单边变换 $\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)\dd t=F(s)$。
+分段连续且指数阶函数在充分靠右的半平面收敛。常用变换：
+\begin{align*}
+\mathcal L[e^{kt}]&=(s-k)^{-1},&\Re s&>\Re k,\\
+\mathcal L[t^m]&=\Gamma(m+1)/s^{m+1},&m&>-1,\ \Re s>0,\\
+\mathcal L[\sin kt]&=k/(s^2+k^2),&
+\mathcal L[\cos kt]&=s/(s^2+k^2),\\
+\mathcal L[\sinh kt]&=k/(s^2-k^2),&
+\mathcal L[\cosh kt]&=s/(s^2-k^2).
+\end{align*}
+后三角、双曲公式取实 $k$，分别要求 $\Re s>0$ 与 $\Re s>|k|$（后者为充分条件）。
+$\Gamma(1/2)=\sqrt\pi$，$\Gamma(m+1)=m!$ 对非负整数成立。
+若 $f$ 为周期 $T>0$ 的局部可积函数，则在 $\Re s>0$，
+\[
+F(s)=\frac{\int_0^T e^{-st}f(t)\dd t}{1-e^{-sT}}.
+\]
+对满足收敛和光滑条件的函数，
+\begin{align*}
+\mathcal L[f']&=sF(s)-f(0+),\\
+\mathcal L[f'']&=s^2F(s)-sf(0+)-f'(0+),\\
+\mathcal L[(-t)^nf]&=F^{(n)}(s),\\
+\mathcal L[\int_0^t f(u)\dd u]&=F(s)/s,\\
+\mathcal L[e^{at}f(t)]&=F(s-a),\\
+\mathcal L[H(t-\tau)f(t-\tau)]&=e^{-s\tau}F(s)\quad(\tau>0),\\
+\mathcal L[f(at)]&=a^{-1}F(s/a)\quad(a>0).
+\end{align*}
+在绝对收敛并可交换积分时，对实 $s$，
+$\mathcal L[f(t)/t](s)=\int_s^\infty F(u)\dd u$。
+\section{卷积}
+全轴卷积 $(f*g)(t)=\int_\R f(u)g(t-u)\dd u$；
+因果函数在非负时间上的卷积为 $\int_0^t f(u)g(t-u)\dd u$。
+在可积、允许交换积分等条件下，
+$\mathcal F[f*g]=\mathcal F[f]\mathcal F[g]$，
+$\mathcal F[fg]=(2\pi)^{-1}(F*G)$，
+$\mathcal L[f*g]=F(s)G(s)$（因果卷积）。
+Dirac分布满足 $\int_\R f(t)\delta(t-t_0)\dd t=f(t_0)$（测试函数意义）。
+\chapter*{编校记录及后续核验}
+本稿合并同一知识点的重复表述，保留三份资料覆盖的八类主题。
+明确修订：辐角与对数解析分支；C--R方程与实全微分的关系；
+复积分路径无关的拓扑条件；零点阶判定须含零阶；
+留数定理的有限求和；傅里叶尺度因子的绝对值；
+阶跃变换的主值分布；周期拉普拉斯公式中缺失的指数因子；
+Gamma半整数值及变换收敛域。
+A、C原件尚有大量例题、图形及详细推导未逐页校验，不能据本稿宣称97页全部录入。
+\end{document}
