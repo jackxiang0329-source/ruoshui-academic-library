@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-二十七本教材与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+三十一本教材与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -32,5 +32,9 @@
 | 级数、留数与共形映射教辅（暂名） | [`26-series-residue-guide/`](26-series-residue-guide/) |
 | 复数及平面点集习题解答（暂名） | [`27-complex-plane-exercises/`](27-complex-plane-exercises/) |
 | 复变函数同步辅导与习题全解（暂名） | [`28-synchronous-exercise-guide/`](28-synchronous-exercise-guide/) |
+| 孙清华、孙昊《复变函数的内容、方法与技巧》（暂定书名） | [`29-sun-complex-methods/`](29-sun-complex-methods/) |
+| 复变函数论例题与习题（暂名，作者待核） | [`30-complex-theory-examples/`](30-complex-theory-examples/) |
+| 刘培杰数学工作室《超越普里瓦洛夫·基础知识卷》 | [`31-beyond-privalov-basics/`](31-beyond-privalov-basics/) |
+| 普里瓦洛夫《复变函数引论》 | [`32-privalov-introduction/`](32-privalov-introduction/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
