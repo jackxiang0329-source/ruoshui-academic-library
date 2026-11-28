@@ -572,6 +572,144 @@ $|f(z)-f(z_0)|<\varepsilon$。孤立点自动连续。
 用三角不等式可得 $|f(z)-f(a)|<\varepsilon$。
 局部一致收敛不必是全域一致收敛，例如 $f_n(z)=z^n$ 在单位圆内。
 
+
+\subsection{等度连续与 Arzelà--Ascoli 定理}
+% source.md 756--845，补足紧集穷竭和量词。
+称函数族 $\mathcal F$ 在 $E$ 上一致等度连续，若对每个 $\varepsilon>0$
+存在同一个 $\delta>0$，使对所有 $f\in\mathcal F$ 以及 $z,w\in E$，
+$|z-w|<\delta$ 蕴含 $|f(z)-f(w)|<\varepsilon$。
+此处 $\delta$ 既不依赖于函数也不依赖于点。
+在紧集上，通常所说的逐点等度连续也可借助有限覆盖推出一致等度连续。
+若存在 $M$ 使 $|f(z)|\le M$ 对所有 $f,z$ 成立，则称一致有界。
+
+例如，$0<r<1$ 时，任意 $|z|,|w|\le r$ 满足
+\[
+ |z^n-w^n|\le n r^{n-1}|z-w|
+ \le\frac{|z-w|}{1-r},\qquad n\ge1.
+\]
+最后一步来自 $nr^{n-1}\le1+r+\cdots+r^{n-1}\le(1-r)^{-1}$。
+所以幂函数族在每个较小闭圆盘上一致等度连续。
+
+\begin{theorem}[紧集上的 Arzelà--Ascoli]
+设 $K\subset\mathbb C$ 紧，函数列 $f_n:K\to\mathbb C$ 一致有界且
+一致等度连续，则存在子列在 $K$ 上一致收敛于连续函数。
+\end{theorem}
+\begin{proof}
+空集情形显然。对非空 $K$，由紧性对每个正整数 $m$
+可取有限个半径 $1/m$ 的圆盘覆盖 $K$，圆心取自 $K$。
+所有圆心的并为至多可数的稠密集，记为 $\{p_j\}$；
+有限时可重复列举。由于 $f_n(p_1)$ 有界，取收敛子列；
+再从该子列中选在 $p_2$ 收敛的子列，依次进行。
+取第 $j$ 个嵌套子列的第 $j$ 项为 $g_j$，得到在所有 $p_k$ 上收敛的对角子列。
+
+给定 $\varepsilon>0$，由等度连续性选 $\delta>0$，
+使距离小于 $\delta$ 的点在任意 $g_j$ 下的像距离小于 $\varepsilon/3$。
+以稠密点为圆心的这些圆盘覆盖 $K$，取有限子覆盖，
+其圆心记为 $p_{k_1},\dots,p_{k_s}$。
+由于各圆心处 $g_j$ 收敛，可取统一的 $N$，
+使 $j,l\ge N$ 时每个圆心处的差小于 $\varepsilon/3$。
+任取 $z\in K$ 并选距离小于 $\delta$ 的一个圆心 $p$，则
+\[
+ |g_j(z)-g_l(z)|\le |g_j(z)-g_j(p)|
+ +|g_j(p)-g_l(p)|+|g_l(p)-g_l(z)|<\varepsilon .
+\]
+故子列一致 Cauchy。由 $\mathbb C$ 的完备性得到逐点极限，
+再令 $l\to\infty$ 即得一致收敛；极限连续由一致收敛定理保证。
+\end{proof}
+
+\begin{theorem}[开集上的紧收敛子列]
+若 $V$ 为开集，$f_n$ 在 $V$ 的每个紧子集上一致有界且
+一致等度连续，则存在子列在 $V$ 的每个紧子集上一致收敛。
+\end{theorem}
+\begin{proof}
+对非空真开集 $V$，令
+\[
+ K_m=\{z:|z|\le m,\ \operatorname{dist}(z,\mathbb C\setminus V)\ge1/m\}.
+\]
+距离函数是 $1$-Lipschitz 连续的，因为三角不等式给出
+$|\operatorname{dist}(z,A)-\operatorname{dist}(w,A)|\le|z-w|$。
+于是每个 $K_m$ 闭且有界，并且
+$K_m\subset\operatorname{Int}K_{m+1}\subset V$，$\bigcup_m K_m=V$。
+每个紧集 $K\subset V$ 均落在某个 $K_m$ 内：
+利用内部的开覆盖取有限子覆盖即可。
+当 $V=\mathbb C$ 时改用闭圆盘 $K_m=\{|z|\le m\}$，
+当 $V=\varnothing$ 时结论自动成立。
+依次对 $K_1,K_2,\dots$ 使用前一定理提取嵌套子列，
+再取对角子列。对每个固定 $K_m$，该对角子列除去有限项后
+是第 $m$ 次子列的子列，故一致收敛。各紧集上的极限在交集处一致，
+从而定义了整个 $V$ 上的连续极限函数。
+\end{proof}
+原识别稿将边界为空的开集只判为 $\mathbb C$，遗漏空集；
+使用上述穷竭同时覆盖两种情形。
+
+\section{连续函数习题复审（第1--8题）}
+\paragraph{第1题：原点处的连续延拓。}
+依次检查四个函数在 $z\ne0$ 时的表达式。
+\begin{enumerate}
+\item $\operatorname{Re}z/z$：沿非零实轴恒为 $1$，
+沿虚轴恒为 $0$，无极限，不能连续补值。
+\item $\operatorname{Re}(z^2)/|z|$：其模不超过 $|z|$，
+故极限为 $0$，补值 $0$ 即连续。
+\item $z/|z|$：沿正实轴为 $1$，沿负实轴为 $-1$，无法连续延拓。
+\item $z\operatorname{Re}z/|z|$：其模为 $|\operatorname{Re}z|\le|z|$，
+故补值 $0$ 即可。
+\end{enumerate}
+第二项若识别为 $(\operatorname{Re}z)^2/|z|$，结论也为 $0$；
+两种分子并不相等，但同一模估计均适用。
+
+\paragraph{第2题：连续性的保持。}
+若 $f$ 连续，则由
+$|\operatorname{Re}(f(z)-f(w))|\le|f(z)-f(w)|$、
+虚部的同类估计及 $|\overline{f(z)}-\overline{f(w)}|=|f(z)-f(w)|$，
+分别得到实部、虚部和共轭连续。
+反三角不等式给出
+$\bigl||f(z)|-|f(w)|\bigr|\le|f(z)-f(w)|$，故模也连续。
+
+\paragraph{第3题：紧集的连续像。}
+对 $f(K)$ 任取开覆盖 $\{U_\lambda\}$，由连续性，
+$\{f^{-1}(U_\lambda)\}$ 为 $K$ 的相对开覆盖。
+由紧性取有限子覆盖，将其映回即得到 $f(K)$ 的有限子覆盖。
+该论证不要求 $f$ 单射。
+
+\paragraph{第4题：一致连续函数的边界延拓。}
+设 $f:D\to\mathbb C$ 一致连续，$z_n\in D$ 且 $z_n\to a\in\overline D$。
+由于 $z_n$ 是 Cauchy 列，一致连续性使 $f(z_n)$ 也是 Cauchy 列，
+故在 $\mathbb C$ 中收敛。若 $w_n\to a$，则 $|z_n-w_n|\to0$，
+从而 $|f(z_n)-f(w_n)|\to0$，极限与选择无关。
+定义 $F(a)=\lim_n f(z_n)$，在 $D$ 内与 $f$ 一致。
+给定 $\varepsilon>0$，取原函数对应 $\varepsilon/2$ 的 $\delta>0$。
+若 $a,b\in\overline D$ 且 $|a-b|<\delta/2$，
+选 $z_n\to a,w_n\to b$ 于 $D$，最终 $|z_n-w_n|<\delta$。
+取极限得 $|F(a)-F(b)|\le\varepsilon/2<\varepsilon$。
+因此延拓甚至一致连续，并且由 $D$ 在闭包中稠密而唯一。
+
+\paragraph{第5题：扩充平面上的有界性。}
+若 $f:\widehat{\mathbb C}\to\mathbb C$ 连续，则定义域紧，
+故其像紧且有界。若允许值域也是扩充平面，结论需改为球面距离有界，
+普通模有界不成立，例如恒等映射。
+
+\paragraph{第6题：一致连续是否有界。}
+一般不成立，例如 $f(z)=z$ 在 $\mathbb C$ 上是 $1$-Lipschitz，
+但无界。若 $D$ 有界，则一致连续可按第4题延拓到紧集
+$\overline D$，故此时必有界。
+
+\paragraph{第7题：幂函数族的等度连续范围。}
+小圆盘情形已由前述统一估计证明。对整个单位圆，
+取实点 $z_n=1-1/n$、$w_n=1-2/n$（$n\ge3$），
+有 $|z_n-w_n|=1/n\to0$，但
+\[
+ |z_n^n-w_n^n|\to e^{-1}-e^{-2}>0.
+\]
+故不存在对全族及全圆盘有效的统一 $\delta$。
+这并不否定在每个内点处的逐点等度连续性。
+
+\paragraph{第8题：紧集与边界的正距离。}
+设 $K\ne\varnothing$ 紧、$K\subset V$，且 $\partial V\ne\varnothing$。
+函数 $z\mapsto\operatorname{dist}(z,\partial V)$ 连续并在 $K$ 上处处正，
+所以在 $K$ 上取得正最小值，即 $d(K,\partial V)>0$。
+若边界为空，采用 $\inf\varnothing=+\infty$ 的约定；
+若 $K$ 为空也作同样解释。
+
 \chapter*{已定位的后续勘误}
 % source.md 2078
 中心为 $c$ 的幂级数 $f(z)=\sum_{n=0}^\infty a_n(z-c)^n$，
