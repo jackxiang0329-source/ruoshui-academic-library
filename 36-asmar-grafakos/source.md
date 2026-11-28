@@ -193,7 +193,7 @@ $$
 x ^ {2} + 1 = 0
 $$
 
-has no real roots, since no real number x satisfies $x^2=-1$; equivalently, $-1$ has no real square root.
+has no real roots, because there is no real number x such that $x ^ { 2 } = - 1$ ; or equivalently, we cannot take the real square root of $-1$. The Italian mathematician Girolamo Cardano (1501–1576), better known as Cardan, stumbled upon the square roots of negative numbers and used them in his work. While Cardan was reluctant to accept these “imaginary” numbers, he did realize their role in solving algebraic equations. 
 
 Two centuries later, the Swiss mathematician Leonhard Euler (1707–1783) introduced the symbol i by setting 
 
@@ -551,7 +551,7 @@ $$
 x _ {1} = \frac {- 1 + i \sqrt {3}}{2}, \quad x _ {2} = \frac {- 1 - i \sqrt {3}}{2}.
 $$
 
-Nonzero complex numbers have two distinct square roots; zero has only one distinct square root. See Exercises 47–49 and Section 1.3.
+We have discussed only square roots of negative numbers for the purpose of solving quadratic equations with real coefficients. You may wonder about the square roots of arbitrary complex numbers. Indeed, all nonzero complex numbers have two distinct square roots, whereas zero has one distinct square root; see Exercises 47–49 and Section 1.3. 
 
 ## Exercises 1.1
 
@@ -587,7 +587,7 @@ In Exercises 1–20, write the complex expressions in the form $a + b i ,$ , whe
 
 (b) Give an example to show that, in general, $\mathbf { R e } \left( z _ { 1 } z _ { 2 } \right) \neq \mathbf { R e } \left( z _ { 1 } \right) \mathbf { R e } \left( z _ { 2 } \right)$ 
 
-(c) Show that $\operatorname{Re}(z_1z_2)=\operatorname{Re}(z_1)\operatorname{Re}(z_2)$ if and only if at least one of $z_1,z_2$ is real.
+(c) Show that $\mathbf { R e } \left( z _ { 1 } z _ { 2 } \right) = \mathbf { R e } \left( z _ { 1 } \right) \mathbf { R e } \left( z _ { 2 } \right)$ if and only if either $z_1$ or $z_2$ is a real number. 
 
 23. (a) Show that $i ^ { - n } = i ^ { n }$ for n even, and $i ^ { - n } = - i ^ { n }$ for n odd. 
 
@@ -699,7 +699,7 @@ $$
 u = \sqrt [ 3 ]{- \frac {q}{2} + \sqrt {\left(\frac {q}{2}\right) ^ {2} + \left(\frac {p}{3}\right) ^ {3}}} \quad \text { and } \quad v = \sqrt [ 3 ]{- \frac {q}{2} - \sqrt {\left(\frac {q}{2}\right) ^ {2} + \left(\frac {p}{3}\right) ^ {3}}}.
 $$
 
-(f) Derive a solution of (1.1.8), choosing the cube roots in (e) compatibly so that $uv=-p/3$. If one radicand is nonzero, choose its cube root $u$ and set $v=-p/(3u)$; if both are zero, $p=q=0$.
+(f) Derive a solution of (1.1.8),  Choose the two cube roots compatibly so that $uv=-p/3$; if one radicand is nonzero choose its cube root and determine the other from this product. If both vanish, $p=q=0$.
 
 $$
 x = \sqrt [ 3 ]{- \frac {q}{2} + \sqrt {\left(\frac {q}{2}\right) ^ {2} + \left(\frac {p}{3}\right) ^ {3}}} + \sqrt [ 3 ]{- \frac {q}{2} - \sqrt {\left(\frac {q}{2}\right) ^ {2} + \left(\frac {p}{3}\right) ^ {3}}} - \frac {a}{3}.
@@ -9272,7 +9272,7 @@ which completes the proof of the assertion in (i) and thus of the theorem.
 
 ## Simply Connected Regions
 
-The upper and lower unit semicircles joining $1$ to $-1$ are homotopic relative to the disk of radius 2, but not relative to that disk punctured at 0.
+It is important to be precise about the region Ω when talking about deformation of paths. For instance, consider the situations depicted in Figures 3.57 and 3.58. In Figure 3.57 the upper and lower semicircles joining the points 1 to -1 are homotopic in the disk of radius 2. However, in Figure 3.58, the upper and lower semicircles joining the points 1 to -1 are not homotopic in the punctured disk of radius 2. You can imagine a stick protruding at the origin, which will prevent us from continuously deforming the upper part of the unit circle onto the lower one. 
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/8d469ad7-2d8b-4297-9f26-9f428f0f6ce4/68498148f18c3a13ed2aef705e1724a56e42c89a9cb389ec124abdeb00583750.jpg)
 
@@ -9290,7 +9290,7 @@ Fig. 3.58 Continuous deformation is not possible.
 
 The situation encountered in the preceding examples leads to the following important definition. 
 
-Definition 3.6.6. A region $\Omega$ is simply connected if, for every $\alpha,\beta\in\Omega$, any two paths in $\Omega$ joining $\alpha$ to $\beta$ are homotopic relative to $\Omega$ with endpoints fixed.
+Definition 3.6.6. A region $\Omega$ is called simply connected if, for every $\alpha,\beta\in\Omega$, all paths joining $\alpha$ to $\beta$ in $\Omega$ are homotopic relative to $\Omega$ with endpoints fixed. If a region is not simply connected, then it is called multiply connected.
 
 Geometrically, a region is simply connected if and only if it has no holes in it. The regions in Figures 3.59 are simply connected but the ones in 3.60 are not simply connected. 
 
@@ -18003,7 +18003,7 @@ $$
 u (r e ^ {i \theta}) = \frac {R ^ {2} - r ^ {2}}{2 \pi} \int_ {0} ^ {2 \pi} \frac {f (\phi)}{R ^ {2} - 2 r R \cos (\theta - \phi) + r ^ {2}} d \phi \quad (0 \leq r <   R)\tag{6.4.3}
 $$
 
-Here (6.4.2) is interpreted as $\lim_{r\uparrow R}u(re^{i\theta})=f(\theta)$ at every point of continuity of $f$.
+with the understanding that (6.4.2) is interpreted as $\lim_{r\uparrow R}u(re^{i\theta})=f(\theta)$ at all points $\theta$ of continuity of $f$. In order to rewrite (6.4.3) in a form that is more suitable for numerical computations, we begin by deriving a series form of the Poisson kernel 
 
 $$
 P (r, \theta) = \frac {R ^ {2} - r ^ {2}}{R ^ {2} - 2 r R \cos \theta + r ^ {2}}, \quad (0 \leq r <   R).\tag{6.4.4}
@@ -18015,7 +18015,7 @@ $$
 P (r, \theta) = \operatorname{Re} \left(\frac {R + r e ^ {i \theta}}{R - r e ^ {i \theta}}\right) = 1 + 2 \sum_ {n = 1} ^ {\infty} \left(\frac {r}{R}\right) ^ {n} \cos (n \theta).\tag{6.4.5}
 $$
 
-Proof. Let $z=re^{i\theta}$, with $|z|=r<R$. Expand the geometric series:
+Proof. To prove the second equality in (6.4.5), let $z=re^{i\theta}$ . Using a geometric series expansion, we have for $| z | = r < R$ 
 
 $$
 \begin{array}{l} \frac {R + z}{R - z} = (R + z) \frac {1}{R \left(1 - \frac {z}{R}\right)} = \frac {R + z}{R} \frac {1}{1 - \frac {z}{R}} \\ \qquad = \left(1 + \frac {z}{R}\right) \sum_ {n = 0} ^ {\infty} \left(\frac {z}{R}\right) ^ {n} = \sum_ {n = 0} ^ {\infty} \left(\frac {z}{R}\right) ^ {n} + \sum_ {n = 0} ^ {\infty} \left(\frac {z}{R}\right) ^ {n + 1} \\ \qquad = 1 + 2 \sum_ {n = 1} ^ {\infty} \left(\frac {z}{R}\right) ^ {n} = 1 + 2 \sum_ {n = 1} ^ {\infty} \left(\frac {r}{R}\right) ^ {n} (\cos (n \theta) + i \sin (n \theta)), \end{array}
