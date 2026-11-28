@@ -908,7 +908,7 @@ $$
 then 
 
 $$
-\frac {| f ^ {(k)} (z) |}{k !} \leq \frac {M (r)}{r ^ {k}}, \quad k = 0, 1, 2, \ldots .
+\frac {| f ^ {(k)} (z_0) |}{k !} \leq \frac {M (r)}{r ^ {k}}, \quad k = 0, 1, 2, \ldots .
 $$
 
 This inequality follows from the generalized Cauchy integral formula. 
