@@ -230,64 +230,115 @@ v_1\wedge\cdots\wedge v_n\rangle
 % SOURCE-CHAPTER 03
 \guidechapter{3}{矩阵秩、分解与矩阵方程}{矩阵秩、行列空间、线性方程组}
 \guideitem{从非零子式出发的秩分解}{构造}{2}{
-用子式选出的列组成 $X$，令 $Y=X_I^{-1}A_{I,:}$，其中 $I$ 是选出的行。比较两个 $X$ 的列空间得 $X'=XS$，消去满列秩因子得 $Y'=S^{-1}Y$。
+设秩为 $r$，行列指标分别为 $I,J$。令 $X=A_{:,J}$，$Y=(A_{I,J})^{-1}A_{I,:}$。非零子式保证 $X$ 的列构成像空间的基；任意列 $a=Xc$ 的系数由 $a_I=X_Ic$ 唯一确定，故 $A=XY$。又 $Y_{:,J}=I_r$，所以两因子满秩。另一秩分解 $X'Y'$ 中 $X'$ 的列也是像空间的基，故存在唯一可逆 $S$ 使 $X'=XS$。由 $XY=XSY'$ 及 $X$ 单射得 $Y'=S^{-1}Y$；反之任意此类 $S$ 均给出秩分解。
 }
 \guideitem{双向乘积的秩对}{构造}{3}{
-$\operatorname{rank}AB=n-\dim(\operatorname{im}B\cap\ker A)$，反向同理。两组像和核可以独立指定，再各自构造从商空间到指定像的同构。因此 $0,\ldots,n$ 的每个有序对皆可实现。
+设 $p,q\in\{0,\ldots,n\}$。取 $\mathbb R^{2n}$ 的基 $e_1,\ldots,e_n,f_1,\ldots,f_n$，指定 $\ker A=\operatorname{span}(e_i)$、$\ker B=\operatorname{span}(f_i)$，并指定
+\[
+\begin{aligned}
+\operatorname{im}B&=\operatorname{span}(e_1,\ldots,e_{n-p},f_1,\ldots,f_p),\\
+\operatorname{im}A&=\operatorname{span}(f_1,\ldots,f_{n-q},e_1,\ldots,e_q).
+\end{aligned}
+\]
+令 $A$ 把 $f_i$ 依次送到其指定像的基，令 $B$ 把 $e_i$ 依次送到其指定像的基，其余基向量映为零。两矩阵秩均为 $n$；由复合映射秩公式得 $\operatorname{rank}AB=p$、$\operatorname{rank}BA=q$。另一方面乘积秩必在 $0$ 至 $n$ 之间，故全部 $(n+1)^2$ 个有序对均可实现。
 }
 \guideitem{内逆与反身广义逆}{计算}{2}{
-令 $A=L\operatorname{diag}(I_n,0)R$，写 $X=R^{-1}\begin{psmallmatrix}I&U\\V&W\end{psmallmatrix}L^{-1}$。任意 $U,V,W$ 都满足内逆条件，秩为 $n+\operatorname{rank}(W-VU)$，故恰可取 $n,n+1,\ldots,2n$，例如令 $U=V=0$ 并选择相应秩的 $W$；反身条件恰为 $W=VU$。
+取可逆 $L,R$ 使 $A=LJR$，$J=\operatorname{diag}(I_n,0_n)$。令 $Z=RXL$，则 $AXA=A$ 等价于 $JZJ=J$，故全部解为
+\[
+X=R^{-1}\begin{pmatrix}I&U\\V&W\end{pmatrix}L^{-1},
+\]
+其中三个 $n$ 阶块 $U,V,W$ 任意。块行列消元给 $\operatorname{rank}X=n+\operatorname{rank}(W-VU)$。令 $U=V=0$、$W=\operatorname{diag}(I_k,0_{n-k})$，得到全部允许秩 $n+k$（$0\le k\le n$）。额外条件等价于 $ZJZ=Z$，比较右下块得 $W=VU$；其余三块自动相等，此时秩恰为 $n$。
 }
 \guideitem{秩可加的和差分解}{证明}{3}{
-令 $B_\pm=(A\pm X)/2$。题设等价于 $A=B_++B_-$ 且两列空间和两行空间均直和。令 $P$ 沿 $\operatorname{im}B_-$ 投影到 $\operatorname{im}B_+$，得到 $X=(2P-I)A$。
+令 $B=(A+X)/2$、$C=(A-X)/2$。由于 $A=B+C$，有 $\operatorname{im}A\subseteq\operatorname{im}B+\operatorname{im}C$。题设秩等式迫使 $\operatorname{im}A=\operatorname{im}B\oplus\operatorname{im}C$。令 $P$ 为此空间上沿 $\operatorname{im}C$ 投向 $\operatorname{im}B$ 的投影，则 $B=PA$、$C=(I-P)A$，故 $X=(2P-I)A$。反之任取 $\operatorname{im}A$ 上的幂等算子 $P$，由 $A$ 到其像满射，$A+X=2PA$ 与 $A-X=2(I-P)A$ 的秩分别为 $\dim\operatorname{im}P$、$\dim\ker P$，和为 $\operatorname{rank}A$。因此给出了双向参数化，且 $P$ 由 $PA=(A+X)/2$ 唯一确定。
 }
 \guideitem{秩一更新的完整分类}{计算}{3}{
-分别观察 $u\in\operatorname{im}A$ 与 $v^{\mathsf T}\in\operatorname{row}A$。$t\ne0$ 时，两者都不在则秩升一，恰一在则不变。都在时任选 $Ax=u$，仅在 $1+t v^{\mathsf T}x=0$ 时降一，$v^{\mathsf T}x$ 与特解无关。
+记 $r=\operatorname{rank}A$。取可逆 $L,R$ 使 $LAR=\operatorname{diag}(I_r,0)$，并按 $r$ 分块写 $Lu=(a,b)^{\mathsf T}$、$v^{\mathsf T}R=(c^{\mathsf T},d^{\mathsf T})$。$b=0$ 等价于 $u\in\operatorname{im}A$，$d=0$ 等价于 $v^{\mathsf T}$ 属于 $A$ 的行空间。$t=0$ 时秩为 $r$；设 $t\ne0$，核方程为
+\[
+x+ta(c^{\mathsf T}x+d^{\mathsf T}y)=0,\quad
+tb(c^{\mathsf T}x+d^{\mathsf T}y)=0.
+\]
+若 $b\ne0$，则 $x=0$、$d^{\mathsf T}y=0$，故 $d\ne0$ 时秩为 $r+1$，否则为 $r$。若 $b=0,d\ne0$，转置后应用前一情形，秩仍为 $r$。若 $b=d=0$，只须计算 $I_r+tac^{\mathsf T}$，其秩在 $1+tc^{\mathsf T}a=0$ 时为 $r-1$，否则为 $r$（核方程迫使核包含于 $\mathbb Ra$）。此时任选 $Az=u$，有 $v^{\mathsf T}z=c^{\mathsf T}a$；因 $v^{\mathsf T}$ 湮灭 $\ker A$，该值与特解无关。
 }
 \guideitem{复合映射的适配基}{构造}{2}{
-先适配 $\ker A$ 与 $\operatorname{im}B$ 的交及各自的补。将 $\operatorname{im}B$ 的所选基提升回定义域，再用 $\ker B$ 的基补足；将不在 $\ker A$ 的基映到值域后补足。
+令 $H=\operatorname{im}B$、$K=\ker A$、$S=H\cap K$。对 $A|_H$ 用秩零化度定理即得 $\operatorname{rank}AB=\dim H-\dim S$。取 $S$ 的基，分别补成 $H,K$ 的基，再把合并后的基扩成 $V$ 的基。对 $H$ 的基向量选取 $B$ 下的原像，加入 $\ker B$ 的基，得到 $U$ 的基。$V$ 的所选基中不属于 $K$ 的向量，其 $A$ 像线性无关，扩充这些像为 $W$ 的基。这样在三套相容基下，两矩阵每个非零列恰有一个 $1$，其余为零。
 }
 \guideitem{可交换幂等与偶数秩}{计算}{2}{
-按 $(P,Q)$ 共同特征值 $(0,0),(0,1),(1,0),(1,1)$ 分解。秩差为中间两块的维数之和，且这两块等维，所以允许值为 $0,2,\ldots,2n$。
+幂等算子的最小多项式整除 $z(z-1)$，故可对角化。由交换性，$Q$ 保持 $P$ 的两个特征空间，在其中分别对角化 $Q$ 得共同特征空间 $E_{ij}$（$i,j=0,1$）。记维数为 $d_{ij}$。等秩条件给 $d_{10}+d_{11}=d_{01}+d_{11}=n$，故 $d_{10}=d_{01}=k$，总维数给 $d_{00}=d_{11}=n-k$。$P-Q$ 在中间两块分别作用为 $I,-I$，其余为零，故秩为 $2k$。反向按四块尺寸构造对角幂等矩阵，任意 $0\le k\le n$ 均可实现，故秩为 $0,2,\ldots,2n$。
 }
 \guideitem{方程 $AXB=C$ 的可解性}{计算}{3}{
-条件为 $\operatorname{im}C\subseteq\operatorname{im}A$、$\ker B\subseteq\ker C$。独立适配 $A,B$ 的基后固定 $X$ 的一个 $n$ 阶子块，其余自由，仿射维数 $3n^2$，最小秩为 $\operatorname{rank}C$。
+必要条件为 $\operatorname{im}C\subseteq\operatorname{im}A$、$\ker B\subseteq\ker C$。反之定义 $D:\operatorname{im}B\to\operatorname{im}A$ 为 $D(Bv)=Cv$，条件保证良定义。取 $A$ 的线性截面 $s:\operatorname{im}A\to V$，令 $X=sD$ 于 $\operatorname{im}B$ 上，在补空间上取零，即得解。此解秩为 $\operatorname{rank}D=\operatorname{rank}C$，而任意解秩不小于此值，故达到最小秩。齐次方程的解在 $\operatorname{im}B$ 上可任取到 $\ker A$ 的线性映射，在其补空间上任取到 $V$ 的映射；维数为 $n^2+2n^2=3n^2$。非齐次解集为该线性空间的平移。
 }
 \guideitem{可逆乘子使矩阵幂等}{构造}{3}{
-为 $\operatorname{im}A$ 上的恒等作用选取 $A$ 的截面，扩充为可逆 $R$，使 $AR$ 投影到该像。若 $R$ 与 $A$ 交换，则 $\operatorname{rank}(AR)^2=\operatorname{rank}A^2$；反过来秩相等给出 $\operatorname{im}A\oplus\ker A$，在像上取逆、核上取恒等。
+取 $V=\operatorname{im}A\oplus L=H\oplus\ker A$。令 $R$ 在 $\operatorname{im}A$ 上为 $(A|_H)^{-1}$，在 $L$ 上为任意到 $\ker A$ 的同构，则 $R$ 可逆且 $AR$ 为沿 $L$ 投向 $\operatorname{im}A$ 的投影。若 $RA=AR$，则 $(AR)^2=A^2R^2$，由幂等性及可逆性得 $\operatorname{rank}A^2=\operatorname{rank}A$。反之该等式意味着 $A$ 限制到 $\operatorname{im}A$ 为单射，故 $\operatorname{im}A\cap\ker A=0$，从而 $V=\operatorname{im}A\oplus\ker A$。在像上取 $R=(A|_{\operatorname{im}A})^{-1}$，核上取恒等，即得交换的可逆乘子。
 }
 \guideitem{Schur 补与整块秩分解}{构造}{3}{
-块消元给 $M=L\operatorname{diag}(A,S)R$，其中 $L,R$ 分别为单位下、上块三角矩阵，非对角块 $CA^{-1},A^{-1}B$。代入 $S=XY$ 即得满秩因子，秩为 $n+r$；核、像分别经 $R^{-1},L$ 传递。
+设 $S=XY$，$X,Y$ 分别为 $n\times r$ 满列秩及 $r\times n$ 满行秩。直接相乘得
+\[
+M=\begin{pmatrix}A&0\\C&X\end{pmatrix}
+\begin{pmatrix}I&A^{-1}B\\0&Y\end{pmatrix}.
+\]
+左因子因 $A$ 可逆与 $X$ 满列秩而单射；右因子因 $Y$ 满行秩而满射，所以这是秩分解，秩为 $n+r$。由 $Au+Bv=0$ 得 $u=-A^{-1}Bv$，代入第二块得 $Sv=0$。对任意输出 $(z,w)$，第一块要求 $u=A^{-1}(z-Bv)$，第二块成为 $w=CA^{-1}z+Sv$。故
+\[
+\begin{aligned}
+\ker M&=\{(-A^{-1}Bv,v):v\in\ker S\},\\
+\operatorname{im}M&=\{(z,CA^{-1}z+w):z\in\mathbb R^n,\ w\in\operatorname{im}S\}.
+\end{aligned}
+\]
+$r=0$ 时取空因子，结论仍成立。
 }
 \guideitem{秩差界的取等族}{构造}{1}{
-由 $A=(A-B)+B$ 及对调得界。取对角线上前 $r$ 或前 $s$ 个位置为 $1$ 的矩阵，共用坐标支撑即取等。
+由 $A=(A-B)+B$ 及秩次可加性，得 $\operatorname{rank}A-\operatorname{rank}B\le\operatorname{rank}(A-B)$；对调即得绝对值下界。对于任意允许的 $r,s$，取矩形对角矩阵，分别在前 $r$、前 $s$ 个对角位置置 $1$，其他为零。两者的支撑嵌套，差矩阵恰有 $|r-s|$ 个非零对角元，故达到下界。
 }
 \guideitem{低秩更新的零空间同构}{证明}{1}{
-令 $V^{\mathsf T}x=y$，由零空间方程得 $x=-A^{-1}Uy$。这两个公式互逆，可直接验证分别进入两个零空间。
+令 $K=\ker(A+UV^{\mathsf T})$、$H=\ker(I_k+V^{\mathsf T}A^{-1}U)$。定义 $\phi(x)=V^{\mathsf T}x$；若 $x\in K$，则 $x=-A^{-1}U\phi(x)$，所以 $\phi(x)\in H$。反向定义 $\psi(y)=-A^{-1}Uy$；若 $y\in H$，有 $V^{\mathsf T}\psi(y)=y$，从而 $(A+UV^{\mathsf T})\psi(y)=0$。两式同时给 $\psi\phi=I_K$、$\phi\psi=I_H$，故二者互逆，不需要 $U,V$ 满列秩。
 }
 \guideitem{同秩矩阵的左右等价}{证明}{2}{
-每个矩阵可经行列变换化成 $\operatorname{diag}(I_r,0)$ 的矩形版本。满秩实方阵时正行列式左右乘子存在当且仅当 $\det A,\det B$ 同号，可只作一侧乘法。
+同秩矩阵经可逆左右乘法均可化成同一个矩形标准形 $J=\operatorname{diag}(I_r,0)$：选取核的基及其补基，再以补基的像扩充值域基。若 $P_AAQ_A=J=P_BBQ_B$，则 $B=P_B^{-1}P_AA Q_AQ_B^{-1}$。满秩实方阵时若左右乘子均有正行列式，则 $\det A,\det B$ 必同号；反之同号时取左乘子 $BA^{-1}$、右乘子 $I$ 即满足要求。
 }
 \guideitem{块对称矩阵在特征二的退化}{反例}{3}{
-特征非二用 $(x,y)\mapsto(x+y,x-y)$ 分块。特征二取 $A=B=[1]$，原块矩阵秩为 $1$，右端为 $0$。一般 $A=B$ 时仍有秩等于 $\operatorname{rank}A$。
+特征非二时令 $T=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，则 $T^{-1}=T/2$，直接相乘可得
+\[
+T^{-1}\begin{pmatrix}A&B\\B&A\end{pmatrix}T
+=\operatorname{diag}(A+B,A-B).
+\]
+故得到所证秩公式。特征二时取 $A=B=[1]$，左侧秩为 $1$，右侧为零。若 $A=B$，无论特征为何，原块矩阵将 $(x,y)$ 送到 $(A(x+y),A(x+y))$，其像与 $\operatorname{im}A$ 同构，故秩为 $\operatorname{rank}A$。
 }
 \guideitem{转置 Gram 矩阵的最大秩亏}{反例}{3}{
-共轭转置用 $\|Ax\|^2$。普通转置令 $W=\operatorname{im}A$，秩亏为 $\dim(W\cap W^\perp)\le\lfloor n/2\rfloor$，用 $e_{2j-1}+i e_{2j}$ 作为独立非零列取等。
+由 $x^*A^*Ax=\|Ax\|^2$ 知 $\ker(A^*A)=\ker A$，故两者秩相同。普通转置对应非退化双线性型 $u^{\mathsf T}v$。令 $W=\operatorname{im}A$、$r=\dim W$，则 $\ker A^{\mathsf T}=W^\perp$，从而
+\[
+r-\operatorname{rank}(A^{\mathsf T}A)=\dim(W\cap W^\perp)
+\le\min(r,n-r)\le\lfloor n/2\rfloor .
+\]
+取 $k=\lfloor n/2\rfloor$，令 $A$ 前 $k$ 列为 $e_{2j-1}+i e_{2j}$（$1\le j\le k$），其余为零。这些列线性无关，且在普通双线性配对下两两正交（包括自身），故 $\operatorname{rank}A=k$、$A^{\mathsf T}A=0$，达到上界。
 }
 \guideitem{秩可加与双重直和}{证明}{2}{
-列、行空间分别给两条秩上界，取等迫使各自直和。反之将两个秩分解拼成满列秩块和满行秩块。
+列空间包含关系 $\operatorname{im}(A+B)\subseteq\operatorname{im}A+\operatorname{im}B$ 结合秩等式迫使两列空间交为零；对转置同理得两行空间交为零。反之取秩分解 $A=XY$、$B=UV$，列空间直和保证 $[X\ U]$ 满列秩，行空间直和保证 $\begin{pmatrix}Y\\V\end{pmatrix}$ 满行秩。因此
+\[
+A+B=[X\ U]\begin{pmatrix}Y\\V\end{pmatrix}
+\]
+的秩等于中间维数，即两秩之和。
 }
 \guideitem{列向量增广的秩增量}{计算}{1}{
-将 $A$ 限制到 $\operatorname{im}V$。对列增广，秩的增加量等于新增列在原列空间的商中的张成维数。
+令 $W=\operatorname{im}V$，对 $A|_W$ 使用秩零化度公式得 $\operatorname{rank}(AV)=\dim W-\dim(W\cap\ker A)$。对于原矩阵 $M$ 和新增列矩阵 $N$，令 $K=\operatorname{im}M$、$H=\operatorname{im}N$，取商映射 $\pi$ 的核为 $K$。则
+\[
+\operatorname{rank}[M\ N]-\operatorname{rank}M
+=\operatorname{rank}(\pi N)=\dim H-\dim(H\cap K).
+\]
+第一等号来自 $(K+H)/K$，第二等号是刚证明的复合秩公式。故增量等于新增列在原列空间之商中的张成维数，介于零与新增列数之间。
 }
 \guideitem{平方固定空间的像限制}{证明}{2}{
-$A^2B=B$ 给像在 $\ker(A^2-I)$，由 $x^2-1$ 两根不同分解成 $\pm1$ 空间。$BA^2=B$ 给 $\operatorname{im}(A^2-I)\subseteq\ker B$。
+由 $(A^2-I)B=0$，任取 $v\in\operatorname{im}B$，有 $A^2v=v$。置 $v_\pm=(v\pm Av)/2$，则 $Av_\pm=\pm v_\pm$ 且 $v=v_++v_-$，两个特征空间交为零，故像包含于题设直和。另一条件 $B(A^2-I)=0$ 等价于 $\operatorname{im}(A^2-I)\subseteq\ker B$。两限制合起来亦充分：所有这样的 $B$ 恰由从 $V/\operatorname{im}(A^2-I)$ 到 $\ker(A^2-I)$ 的线性映射与商映射、包含映射复合得到。
 }
 \guideitem{秩一矩阵子空间}{证明}{3}{
-若两秩一矩阵的列方向和行方向同时独立，则它们之和秩为二。固定一非零元，按共列方向或共行方向分成两个线性子空间，空间不能是两个真子空间的并。
+固定 $0\ne A=uv^{\mathsf T}\in L$。若另一非零元 $B=xy^{\mathsf T}$ 的列方向与 $u$ 独立，且行方向与 $v^{\mathsf T}$ 独立，则 $A+B=[u\ x]\begin{pmatrix}v^{\mathsf T}\\y^{\mathsf T}\end{pmatrix}$ 秩为二，矛盾。因此每个元素或列空间包含于 $\mathbb Fu$，或行空间包含于 $\mathbb Fv^{\mathsf T}$。这两个条件分别定义 $L$ 的线性子空间 $L_c,L_r$，且 $L=L_c\cup L_r$。若两者均真，取 $C\in L_c\setminus L_r$、$D\in L_r\setminus L_c$，则 $C+D$ 不属于任何一个，矛盾。因此至少一个等于 $L$，非零元素秩一，结论成立。
 }
 \guideitem{最大阶子式与 Plücker 坐标}{证明}{3}{
-写 $A=XY$ 的秩分解，则 $\det A_{I,J}=\det X_{I,:}\det Y_{:,J}$。若取其他行列空间基，得到两个相应非零常数，乘积可用任一个非零子式的比值确定。
+取列空间基组成 $m\times r$ 矩阵 $X$，取行空间基组成 $r\times n$ 矩阵 $Y$。由 $X$ 满列秩且列空间与 $A$ 相同，可写 $A=XZ$，且 $\operatorname{row}Z=\operatorname{row}A$，故 $Z=HY$，其中 $H$ 可逆。对任意大小为 $r$ 的行、列指标集 $I,J$，
+\[
+\det A_{I,J}=\det H\,\det X_{I,:}\det Y_{:,J}.
+\]
+后两因子分别是列空间与行空间的 Plücker 坐标（按递增指标定向），故整个最大阶子式数组是两坐标向量的外积乘 $\det H$。选任一个非零子式，除以其对应的两个非零坐标之积，即确定整体比例。
 }
 % SOURCE-CHAPTER 04
 \guidechapter{4}{行列式、伴随矩阵与参数问题}{行列式、特征多项式、秩一矩阵}
