@@ -870,7 +870,7 @@ $$
 我们称以 $a \in \mathbb{C}$ 为心，以 $\varepsilon$ 为半径的圆是 $a$ 点的一个 $\varepsilon$ 邻域，简称 $a$ 点的邻域，记作 $V(a; \varepsilon)$ :
 
 $$
-V (a; \varepsilon) = \{x: | z - a | <   \varepsilon \}.
+V(a;\varepsilon)=\{z:|z-a|<\varepsilon\},\qquad \varepsilon>0.
 $$
 
 $V(a;\varepsilon)$ 中除去 $\pmb{a}$ 点，称为 $\pmb{a}$ 的一个空心邻域，记作：
@@ -909,7 +909,7 @@ $$
 
 (3) 任意个闭集的交集为闭集；
 
-(4) 集合 E 的闭包 $\vec{E}$ 为闭集, 即 $(\overline{E}) = \overline{E}$ .
+(4) 集合 $E$ 的闭包 $\overline E$ 为闭集，即 $\overline{\overline E}=\overline E$。
 
 C 中所有不属于 E 的点组成的集，称为 E 的余集，记作 $E^{e}$ ， $E^{e} = C \backslash E$ 。可以证明 E 是闭集的充分必要条件是 $E^{e}$ 为开集。
 
@@ -932,7 +932,7 @@ $$
 讨论 $\overline{\mathbb{C}}$ 空间拓扑时，我们也可以直接从邻域出发，不必依赖球距离。若 $a \in \mathbb{C}$ ，邻域定义同上；若 $a = \infty$ ，定义
 
 $$
-V (\infty ; R) = \{z: | z | > R \}
+V(\infty;R)=\{\infty\}\cup\{z\in\mathbb C:|z|>R\},\quad R>0.
 $$
 
 为 $\infty$ 点的 $R$ 邻域，或 $\infty$ 点邻域。称
@@ -973,12 +973,12 @@ $$
 \operatorname{diam} E = \sup \left\{\left| z _ {1} - z _ {2} \right|: z _ {1}, z _ {2} \in E \right\}.
 $$
 
-Cantor 定理 若 $F_{n} \subset \mathrm{C}(n = 1, 2, \cdots)$ 为闭集，且 $F_{1} \supset F_{2} \supset F_{3} \supset \cdots, \operatorname{diam} F_{n} \to 0 (n \to +\infty)$ ，则 $\bigcap_{n=1}^{\infty} F_{n}$ 由一点组成。
+Cantor 定理 若 $F_{n} \subset \mathrm{C}(n = 1, 2, \cdots)$ 为非空闭集，且 $F_{1} \supset F_{2} \supset F_{3} \supset \cdots, \operatorname{diam} F_{n} \to 0 (n \to +\infty)$ ，则 $\bigcap_{n=1}^{\infty} F_{n}$ 由一点组成。
 
 证明 对于每个 $n$ ，在 $F_{n}$ 中任取一点 $z_{n}$ ，由于 $F_{1} \supset F_{2} \supset \cdots \supset F_{n} \supset \cdots$ ，于是当 $n, m \geqslant N$ 时， $z_{n}, z_{m} \in F_{N}$ ，因 $\lim_{n \to \infty} \text{diam} F_{n} = 0$ ，所以 $\forall \varepsilon > 0, \exists$ 正整数 $N$ ，当 $n, m \geqslant N$ 时，有
 
 $$
-\left| x _ {n} - z _ {m} \right| \leqslant \text { diam } F _ {N} <   \varepsilon ,
+|z_n-z_m|\le\operatorname{diam}F_N<\varepsilon,
 $$
 
 即序列 $\{z_{n}\}$ 为 Cauchy 序列。根据定理1，存在 $z_{0} \in \mathbb{C}$ ，使得 $\lim_{n \to +\infty} z_{n} = z_{0}$ 。固定 $k$ ，当 $n \geqslant k$ 时， $F_{n} \subset F_{k}$ ，也就有 $\{z_{n}\}_{k}^{\infty} \subset F_{k}$ 。由于 $F_{k}$ 是闭集，所以 $z_{0} \in F_{k}$ 。既然上式对一切 $k$ 成立，故 $z_{0} \in F = \bigcap_{n=1}^{+\infty} F_{n}$ 。
@@ -1022,14 +1022,14 @@ $$
 (2) 在 $\mathcal{G}$ 中不存在 $F_{n}$ 的有穷子覆盖；
 
 $$
-\text { (3) } \mathrm{diam} F _ {n} \leqslant \frac {M}{2 ^ {n}} \sqrt {2} \rightarrow 0 (n \rightarrow + \infty).
+\text{(3)}\quad\operatorname{diam}F_n\le\frac{2M\sqrt2}{2^n}\to0.
 $$
 
 根据 Cantor 定理，存在复数 $z_0 \in \bigcap_{n=1}^{\infty} F_n$ 。由于 $F_n \subset E$ ，也就有 $z_0 \in E$ ，所以 $z_0$ 必属于 $\mathcal{G}$ 中某一开集 $G_0$ ，我们总可求得邻域 $V(z_0; \varepsilon) \subset G_0$ 。由于 $\operatorname{diam} F_n \to 0$ ，所以当 $n$ 充分大时， $F_n \subset V(z_0; \varepsilon) \subset G_0$ ，即用 $\mathcal{G}$ 中一个开集便可覆盖 $F_n$ ，这与 $\mathcal{G}$ 中不存在 $F_n$ 的有穷子覆盖相矛盾。证毕。
 
 推论 若 $E \subset \overline{\mathbb{C}}$ 为闭集, 则 $E$ 是 $\overline{\mathbb{C}}$ 中紧集.
 
-证明 $E$ 有界时，由上一定理便知，所以只要证 $E$ 无界情形。由于 $E$ 是闭集，所以 $\infty \in E$ ，总可求得 $\mathcal{G}$ 中开集 $G_0$ ，使 $\infty \in G_0$ 而集合 $E \backslash G_{\bullet}$ 为有界闭集，由上一定理，从 $\mathcal{G}$ 中必能选出有穷个
+证明 $E$ 有界时，由上一定理便知，所以只要证 $E$ 无界情形。由于 $E$ 是闭集，所以 $\infty \in E$ ，总可求得 $\mathcal{G}$ 中开集 $G_0$ ，使 $\infty \in G_0$ 而集合 $E \backslash G_0$ 为有界闭集，由上一定理，从 $\mathcal{G}$ 中必能选出有穷个
 
 $G_{1}, \cdots, G_{n}$ 覆盖 $E \backslash G_{0}$ ，故 $E \subset \bigcup_{j=0}^{n} G_{j}$ ，证毕。
 
@@ -1116,7 +1116,7 @@ $$
 证明 设复数 $\int_{a}^{\theta} f(t) \, \mathrm{d}t$ 的幅角主值为 $\theta$ ，则
 
 $$
-\int_ {a} ^ {\theta} f (t) \mathrm{d} t = \left| \int_ {a} ^ {\theta} f (t) \mathrm{d} t \right| e ^ {i \theta},
+\int_\alpha^\beta f(t)\,\mathrm dt=\left|\int_\alpha^\beta f(t)\,\mathrm dt\right|e^{i\theta}\quad(\text{积分非零时}),
 $$
 
 或
@@ -1128,7 +1128,7 @@ $$
 对上式取实部得
 
 $$
-\begin{array}{r l} \left| \int_ {a} ^ {\beta} f (t) \mathrm{d} t \right| & = \operatorname{Re} \int_ {a} ^ {\beta} e ^ {- i \theta} f (t) \mathrm{d} t - \int_ {a} ^ {\beta} \operatorname{Re} (e ^ {- i \theta} f (t)) \mathrm{d} t \\ & \leqslant \int_ {a} ^ {\beta} | e ^ {- i \theta} f (t) | \mathrm{d} t - \int_ {a} ^ {\beta} | f (t) | \mathrm{d} t. \end{array}
+\left|\int_\alpha^\beta f(t)\,\mathrm dt\right|=\operatorname{Re}\int_\alpha^\beta e^{-i\theta}f(t)\,\mathrm dt=\int_\alpha^\beta\operatorname{Re}(e^{-i\theta}f(t))\,\mathrm dt\le\int_\alpha^\beta|f(t)|\,\mathrm dt.
 $$
 
 注意上式只用到两个实函数积分不等式。证毕。
@@ -1142,7 +1142,7 @@ $$
 证明 由引理得
 
 $$
-\begin{array}{l} L = \sup _ {\{\Delta \}} \sum_ {j = 1} ^ {n} | \gamma (t _ {j}) - \gamma (t _ {j - 1}) | = \sup _ {\{\Delta \}} \sum_ {j = 1} ^ {n} \left| \int_ {t _ {j - 1}} ^ {t _ {j}} \gamma^ {\prime} (t) d t \right| \\ \leqslant \sup _ {\{\Delta \}} \sum_ {j = 1} ^ {n} \int_ {t _ {j - 1}} ^ {t _ {j}} | \gamma^ {\prime} (t) | d t = \int_ {\pi} ^ {\beta} | \gamma^ {\prime} (t) | d t, \end{array}
+\begin{array}{l} L = \sup _ {\{\Delta \}} \sum_ {j = 1} ^ {n} | \gamma (t _ {j}) - \gamma (t _ {j - 1}) | = \sup _ {\{\Delta \}} \sum_ {j = 1} ^ {n} \left| \int_ {t _ {j - 1}} ^ {t _ {j}} \gamma^ {\prime} (t) d t \right| \\ \leqslant \sup _ {\{\Delta \}} \sum_ {j = 1} ^ {n} \int_ {t _ {j - 1}} ^ {t _ {j}} | \gamma^ {\prime} (t) | d t = \int_{\alpha} ^ {\beta} | \gamma^ {\prime} (t) | d t, \end{array}
 $$
 
 这说明折线 $P$ 的长度有界，且 $L \leqslant \int_{\alpha}^{\beta} |\gamma'(t)| \, \mathrm{d}t.$ 
@@ -1186,7 +1186,7 @@ $$
 例如集合(图 2-1)
 
 $$
-E = \{\mathrm{i} y: | y | \leqslant 1 \} \mid j \left\{x + \mathrm{i} \sin \frac {1}{x}: 0 <   x \leqslant 1 \right\},
+E = \{\mathrm{i} y: | y | \leqslant 1 \} \cup \left\{x + \mathrm{i} \sin \frac {1}{x}: 0 <   x \leqslant 1 \right\},
 $$
 
 显然不能用两个不交开集将其分开，所以 $E$ 是连通集。但 $E$ 不是
@@ -1216,13 +1216,13 @@ $$
 
 $G_{1} = \{z\in D:$ 可用 $D$ 中曲线连接 $z$ 与 $z_{0}\}$ 
 
-$G_{1} = \{z\in D:$ 不能用 $D$ 中曲线连接 $\pmb {z}$ 与 $z_0\}$ 
+$G_{2} = \{z\in D:$ 不能用 $D$ 中曲线连接 $\pmb {z}$ 与 $z_0\}$ 
 
 我们证 $G_{1}, G_{2}$ 为开集，设 $z_{1} \in G_{1} \subset D$ ，由于 $D$ 为开集， $\exists V(z_{1}; \varepsilon) \subset D$ ，显然邻域 $V(z_{1}; \varepsilon)$ 中的点 $z$ 可用 $D$ 中的曲线连接 $x$ 与 $z_{0}$ ，所以 $V(z_{1}; \varepsilon) \subset G_{1}$ ，即 $G_{1}$ 为开集。设 $z_{2} \in G_{2} \subset D$ ， $\exists V(z_{2}; \varepsilon) \subset D$ ，则邻域 $V(z_{2}; \varepsilon)$ 中的点 $x$ 不能用 $D$ 中的曲线连接 $z$ 与 $z_{0}$ ，否则的话有 $D$ 中曲线连接 $z_{2}$ 与 $z_{0}$ ，这与 $G_{2}$ 定义矛盾，所以 $V(z_{2}; \varepsilon) \subset G_{2}$ ，即 $G_{2}$ 亦为开集。由 $G_{1} \cap G_{2} = \emptyset$ ， $D = G_{1} \cup G_{2}$ 和 $D$ 的连通性， $G_{1}$ 与 $G_{2}$ 中必有一为空集，再由 $z_{0} \in G_{1}$ ，推出 $G_{2} = \emptyset$ ，故 $D = G_{1}$ 为道路连通集。
 
 反之，若 $D$ 是道路连通，要证 $D$ 连通。假设 $D$ 不连通， $\exists$ 不交非空开集 $G_{1}$ 和 $G_{2}, D = G_{1} \cup G_{2}$ 。设 $z_{1} \in G_{1}, z_{2} \in G_{2}$ ，由条件存在曲线 $\gamma: [\alpha, \beta] \to D$ ，使得 $\gamma(\alpha) = z_{1}, \gamma(\beta) = z_{2}$ ，对 $[\alpha, \beta]$ 二等分，分点记为 $c_{1}$ ，若 $\gamma(c_{1}) \in G_{1}$ ，则记 $\alpha_{1} = c_{1}, \beta_{1} = \beta$ ；
 
-否则记 $c_{1} = \alpha, \beta_{1} = c_{1}$ 。再对 $[\alpha_{1}, \beta_{1}]$ 二等分，分点记作 $c_{2}$ ，若 $\gamma(c_{2}) \in G_{1}$ ，记 $\alpha_{2} = c_{2}, \beta_{2} = \beta_{1}$ ；否则记 $\alpha_{2} = \alpha_{1}, \beta_{2} = c_{2}$ 。依此下去可得一区间套 $[\alpha_{n}, \beta_{n}], \gamma(\alpha_{n}) \in G_{1}, \gamma(\beta_{n}) \in G_{2}$ 。由区间套定理， $\exists c \in [\alpha, \beta]$ ，且 $\lim_{n \to +\infty} \alpha_{n} = c = \lim_{n \to +\infty} \beta_{n}$ 。若 $\gamma(c) \in G_{1}$ ，则 $n$ 充分大时， $\gamma(\beta_{n}) \in G_{1}$ 与区间套作法矛盾， $\gamma(c) \in G_{2}$ 同样可得矛盾，这矛盾说明 $D$ 不连通不成立，即 $D$ 为连通集。证毕。
+否则记 $\alpha_{1}=\alpha,\beta_{1}=c_1$ 。再对 $[\alpha_{1}, \beta_{1}]$ 二等分，分点记作 $c_{2}$ ，若 $\gamma(c_{2}) \in G_{1}$ ，记 $\alpha_{2} = c_{2}, \beta_{2} = \beta_{1}$ ；否则记 $\alpha_{2} = \alpha_{1}, \beta_{2} = c_{2}$ 。依此下去可得一区间套 $[\alpha_{n}, \beta_{n}], \gamma(\alpha_{n}) \in G_{1}, \gamma(\beta_{n}) \in G_{2}$ 。由区间套定理， $\exists c \in [\alpha, \beta]$ ，且 $\lim_{n \to +\infty} \alpha_{n} = c = \lim_{n \to +\infty} \beta_{n}$ 。若 $\gamma(c) \in G_{1}$ ，则 $n$ 充分大时， $\gamma(\beta_{n}) \in G_{1}$ 与区间套作法矛盾， $\gamma(c) \in G_{2}$ 同样可得矛盾，这矛盾说明 $D$ 不连通不成立，即 $D$ 为连通集。证毕。
 
 定义3 $D$ 为区域，若 $\overline{\mathbb{C}}\backslash D$ 是连通集，则称 $D$ 为单连通区域.
 
@@ -1247,7 +1247,7 @@ Jordan 定理 设 $\gamma \subset \mathbb{C}$ 为 Jordan 曲线, 则它把 $\bar
 
 可以证明 E 能唯一地分解成不交的分支之和.
 
-定义5 设 $D$ 为区域，若 $\mathbb{C} \backslash D$ 由 $n$ 个连通分支组成，则称 $D$ 为 $n$ 连通区域.
+定义5 设 $D$ 为区域，若 $\overline{\mathbb C}\setminus D$ 由 $n$ 个连通分支组成，则称 $D$ 为 $n$ 连通区域。
 
 直观地说，n 连通区域 $D \subset C$ ，可以通过单连通区域挖去 n - 1个“洞”得到。若对应到黎曼球面 $S$ 上， $n$ 连通域即 $S$ 去掉 $n$ 个“洞”得到。
 
@@ -1262,7 +1262,7 @@ $E$ 称为函数 $f$ 的定义域， $f(E) = \{f(z): z \in E\} \subset F, F$ 称
 设 $f(z)$ 定义在 $E$ 上， $z_0$ 是 $E$ 的极限点，当 $z$ 在 $E$ 内趋于 $z_0$ 时，我们称 $f(z)$ 有极限 $l$ ，记作
 
 $$
-\lim _ {x \rightarrow x _ {1}} f (x) = l,
+\lim_{z\to z_0,\ z\in E}f(z)=l,
 $$
 
 如果 $\forall \varepsilon > 0, \exists \delta > 0$ ，使得当 $z \in V^{*}(z_{0}; \delta) \cap E$ 时， $f(z) \in V(l; \varepsilon)$ .
@@ -1372,7 +1372,7 @@ $$
 若函数 $f(z)$ 在 $z_0$ 点可导，则取
 
 $$
-\rho (\Delta z) = \Delta j - f ^ {\prime} (z _ {0}) \Delta x,
+\rho(\Delta z)=\Delta f-f'(z_0)\Delta z,
 $$
 
 显然有
@@ -1568,7 +1568,7 @@ $$
 由此可知多项式
 
 $$
-P (x) = a _ {0} x ^ {*} + a _ {1} x ^ {n - 1} + \dots + a _ {n - 1} x + a _ {n}
+P(z)=a_0z^n+a_1z^{n-1}+\cdots+a_{n-1}z+a_n,
 $$
 
 在 $\mathbf{C}$ 上解析，且
@@ -1643,7 +1643,7 @@ $$
 \begin{array}{r l} \frac {g (w) - g (w _ {0})}{w - w _ {0}} & = \frac {g (w) - g (w _ {0})}{f [ g (w) ] - f [ g (w _ {0}) ]} \\ & = \frac {1}{\frac {f [ g (w) ] - f [ g (w _ {0}) ]}{g (w) - g (w _ {0})}}. \end{array}
 $$
 
-当 $w \to w_0$ 时，有 $g(w) \to g(w_0)$ ，因此上式右端趋于 $\frac{1}{f[g(w_0)]}$ ，所以上式左端极限存在，且
+当 $w \to w_0$ 时，有 $g(w) \to g(w_0)$ ，因此上式右端趋于 $\frac{1}{f'[g(w_0)]}$ ，所以上式左端极限存在，且
 
 $$
 g ^ {\prime} (w _ {0}) = \frac {1}{f ^ {\prime} [ g (w _ {0}) ]}.
@@ -1651,7 +1651,7 @@ $$
 
 证毕.
 
-以后我们要证明单叶解析函数的导数不为零，所以定理4中条件 $f'(z) = 0$ 是多余的。
+以后我们要证明单叶解析函数的导数不为零，所以定理4中条件 $f'(z)\ne0$ 是多余的。
 
 我们来讨论多项式零点与其导数零点间的关系。先承认 $n$ 次多项式必有 $n$ 个零点（几重零点算几个）。设 $n$ 次多项式 $P(z)$ 的零点为 $a_{k}(k - 1,2,\dots ,n)$ ，包含这 $n$ 个点的最小凸集记作 $D$ ，则 $P'(z)$ 的零点一定属于 $D$ 。为了简单起见，我们以三次多项式为例加以证明。
 
@@ -1669,7 +1669,7 @@ $$
 由求导公式得
 
 $$
-\frac {P ^ {\prime} (z)}{P (z)} = \sum_ {k = 1} ^ {1} \frac {1}{z - a _ {k}}.
+\frac{P'(z)}{P(z)}=\sum_{k=1}^{3}\frac1{z-a_k}\quad(P(z)\ne0).
 $$
 
 设 $B$ 为复数，它对应的向量垂直于 $L_{1}$ ，且指向 $H_{1}$ 半平面。 $\forall z \in H_{3}$ ，有
@@ -1742,7 +1742,7 @@ $$
 于是有
 
 $$
-\operatorname{Arg} \sigma_ {2} ^ {\prime} (0) - \operatorname{Arg} \sigma_ {1} ^ {\prime} (0) = \operatorname{Arg} \gamma_ {7} ^ {\prime} (0) - \operatorname{Arg} \gamma_ {1} ^ {\prime} (0).
+\operatorname{Arg} \sigma_ {2} ^ {\prime} (0) - \operatorname{Arg} \sigma_ {1} ^ {\prime} (0) = \operatorname{Arg} \gamma_ {2} ^ {\prime} (0) - \operatorname{Arg} \gamma_ {1} ^ {\prime} (0)\pmod{2\pi}.
 $$
 
 如果我们定义两曲线在交点的夹角，即为该点两切线的夹角。上式表示曲线 $\gamma_{1}, \gamma_{2}$ 在 $z_{0}$ 点的夹角的大小和旋转方向，与像曲线 $\sigma_{1}, \sigma_{2}$ 在 $f(z_{0})$ 点的夹角大小和旋转方向都保持不变。这时，我们称映射 $f(z)$ 在 $z_{0}$ 点是保角的，或称 $f(z)$ 在 $z_{0}$ 点是第一类保角的。如果只保持两曲线的夹角的大小不变，而旋转方向相反，则称映射 $f(z)$ 在 $z_{0}$ 点是第二类保角的。例如 $f(z) = \bar{z}$ 在 $\mathbf{C}$ 上每点是第二类保角的。由上面讨论可得下面定理。
@@ -1808,15 +1808,15 @@ $$
 则得
 
 $$
-\Delta f = \frac {\partial f}{\partial z} \Delta z + \frac {\partial f}{\partial \bar {z}} \bar {\Delta} \bar {z} + o (| \Delta z |).\tag{9}
+\Delta f=\frac{\partial f}{\partial z}\Delta z+\frac{\partial f}{\partial\bar z}\overline{\Delta z}+o(|\Delta z|).\tag{9}
 $$
 
 定理6 设 $f(x) = u(x) + \mathrm{i}v(z)$ 在区域 $D$ 内定义，则 $f(x)$ 在 $D$ 内解析的充要条件为： $u(z), v(z)$ 在 $D$ 内可微，且 $\frac{\partial f}{\partial \bar{z}} = 0$ .
 
-证明 由 $f(z)$ 实可微与 $\frac{\partial f}{\partial z} \equiv 0$ ，从而(9)式变为：
+证明 由 $f(z)$ 实可微与 $\frac{\partial f}{\partial\bar z} \equiv 0$ ，从而(9)式变为：
 
 $$
-\Delta f = \frac {\partial f}{\partial z} \Delta x + o (| \Delta x |).
+\Delta f=\frac{\partial f}{\partial z}\Delta z+o(|\Delta z|).
 $$
 
 根据可微定义知 $f(x)$ 在 $D$ 内可微，且 $f'(x) = \frac{\partial f}{\partial x}$ .
@@ -1844,7 +1844,7 @@ $$
 采用形式符号我们有
 
 $$
-\Delta = \frac {\partial^ {2}}{\partial x ^ {2}} + \frac {\partial^ {2}}{\partial y ^ {2}} - 4 \frac {\partial^ {2}}{\partial x \partial \bar {z}}.
+\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}=4\frac{\partial^2}{\partial z\partial\bar z}.
 $$
 
 例4 求证 $u(z) = \log |z|$ 在 $\mathbb{C} \setminus \{0\}$ 上调和.
@@ -2175,7 +2175,7 @@ $$
 
 应用时通常取 $\theta = 0$ 那个变换，这时反函数 $w = \frac{1 + z}{1 - z}$ 把单位圆 $|z| < 1$ 诀为右半平面 $\operatorname{Re} w > 0$ .
 
-例6 求把上半平面 $\ln z > 0$ 映为单位圆 $|w| < 1$ 的分式线性变换.
+例6 求把上半平面 $\operatorname{Im}z>0$ 映为单位圆 $|w| < 1$ 的分式线性变换.
 
 解 可以利用上例的结果, 将(14)中 z 用 -iz 代入即得。也可以用上例的方法, 得到所求的分式线性变换为
 
@@ -2250,7 +2250,7 @@ $$
 若上式中有一点 $z_{k} = \infty$ ，则上式理解成 $z_{k}\rightarrow \infty$ 的极限。例如交比
 
 $$
-(\infty , z _ {1}, z _ {3}, z _ {4}) = \frac {z _ {1} - z _ {4}}{z _ {2} - z _ {3}}.
+(\infty,z_2,z_3,z_4)=\frac{z_2-z_4}{z_2-z_3}.
 $$
 
 形式上把含有 $z_{1}$ 的分子、分母换成1即得.
@@ -2271,7 +2271,7 @@ $$
 
 性质2 四点共圆周的充要条件是其交比为实数.
 
-事实上，记由三点 $z_{1}, z_{3}, z_{4}$ 所确定的圆周为 $K$ ，则存在分式线性变换 $f$ ，把 $K$ 映为实轴。由定理8知， $z_{1} \in K$ 的充要条件为 $f(z_{1})$ 是实数，而 $f(z_{1})$ 是实数的充要条件为交比 $(f(z_{1}), f(z_{2}), f(z_{1}), f(z_{4}))$ 是实数。再由性质 $1, z_{1} \in K$ 的充要条件为交比 $(z_{1}, z_{2}, z_{3}, z_{4})$ 是实数。
+把由 $z_1,z_3,z_4$ 确定的广义圆经分式线性变换送至实轴，进一步令这三点对应 $0,1,\infty$。第四点 $z_2$ 在此圆上的充要条件是像为实数，也即四点交比为实数。
 
 ## §8 三角函数
 
@@ -2449,7 +2449,7 @@ $$
 
 对数函数的多值性，是由于 $z$ 的幅角多值性。它的实部为单值函数，虚部为多值函数。
 
-定义4 设 $D$ 为 $\mathbf{C}$ 中区域, $0 \in D$ . 若存在 $D$ 内连续函数 $f(z)$ , 在 $D$ 内满足
+定义4 设 $D$ 为 $\mathbf{C}$ 中区域, $0\notin D$ . 若存在 $D$ 内连续函数 $f(z)$ , 在 $D$ 内满足
 
 $$
 z = \mathrm{e} ^ {f (\pi)},
@@ -2457,7 +2457,7 @@ $$
 
 则称 $f(x)$ 是 $\operatorname{Log} z$ 在 $D$ 内的单值分支.
 
-定理11 若 $D$ 为单连通区域， $0 \in D \subset \mathbb{C}$ ，则 $\operatorname{Log} z$ 在 $D$ 内存在单值解析分支。
+定理11 若 $D$ 为单连通区域， $0\notin D \subset \mathbb{C}$ ，则 $\operatorname{Log} z$ 在 $D$ 内存在单值解析分支。
 
 证明 由例4知实部 $\log |z|$ 为 $D$ 内调和函数，再由推论3， $\log |z|$ 在 $D$ 内有共轭调和函数 $\nu(z), \log z| + i\nu(z)$ 为 $D$ 内解析函数，取实数 $\alpha$ ，使在 $z_0 \in D$ 点有 $\nu(z_0) + \alpha = \arg z_0$ 。则令
 
@@ -2540,7 +2540,7 @@ $$
 
 其中 $\alpha$ 为复数。它是 $\mathbb{C} \setminus \{0\}$ 上的多值函数，由定义可得如下性质：
 
-(1) 若 $D$ 为单连通， $0 \in D$ ，则幂函数在 $D$ 内可取出单值解析分支。当 $D = \mathbb{C} \setminus [0, +\infty)$ 或 $D = \mathbb{C} \setminus (-\infty, 0]$ 时，可以定义幂函数取主值的单值解析分支。但现在函数在 $D$ 内可以不单叶。例如 $D$ 为右半平面： $\operatorname{Re} z > 0$ ，则幂函数 $w = z^i = e^{i\log x}$ 在 $D$ 内不单叶。因 $\zeta = \log z$ 主值把 $\operatorname{Re} z > 0$ 单叶地映为带域 $-\pi/2 < \operatorname{Im} \zeta < \pi/2$ ，而函数 $w = e^{i\zeta}$ 在此带域内不单叶，所以复合函数 $w = z^i$ 在 $D$ 内不单叶。
+(1) 若 $D$ 为单连通， $0\notin D$ ，则幂函数在 $D$ 内可取出单值解析分支。当 $D = \mathbb{C} \setminus [0, +\infty)$ 或 $D = \mathbb{C} \setminus (-\infty, 0]$ 时，可分别选取辐角区间 $(0,2\pi)$ 或 $(-\pi,\pi)$ 的单值解析分支。但现在函数在 $D$ 内可以不单叶。例如 $D$ 为右半平面： $\operatorname{Re} z > 0$ ，则幂函数 $w = z^i = e^{i\log z}$ 在 $D$ 内不单叶。因 $\zeta = \log z$ 主值把 $\operatorname{Re} z > 0$ 单叶地映为带域 $-\pi/2 < \operatorname{Im} \zeta < \pi/2$ ，而函数 $w = e^{i\zeta}$ 在此带域内不单叶，所以复合函数 $w = z^i$ 在 $D$ 内不单叶。
 
 (2) $(z^{\alpha})' = \alpha z^{\alpha - 1}, z \in D$ 。这里等式两边的 $z^{\alpha}$ 理解成 $D$ 上取定的同一单值分支。
 
@@ -2712,9 +2712,9 @@ $$
 
 5. 若函数 $f(z) = u(z) + \mathrm{i}v(z)$ 在区域 $D$ 内解析，且 $u(z) = v^2(z)$ ，则 $f(z)$ 在 $D$ 内为常数。
 
-6. 若 $f(z)$ 在上半平面内解析，证明：函数 $\overline{f(z)}$ 在下半平面内解析。
+6. 若 $f(z)$ 在上半平面内解析，证明 $g(z)=\overline{f(\bar z)}$ 在下半平面内解析。
 
-7. 设 $f(x)=\frac{1}{1+z^{2}}$ ，证明 $f(4x+3)(1)=0(n=0,1,2,\cdots)$ 。
+7. 设 $f(z)=1/(1+z^2)$，证明 $f^{(4n+3)}(1)=0$（$n=0,1,2,\ldots$）。
 
 8. 若 $f(x) = u(x) + \mathrm{i}v(z)$ 是解析函数，且 $f'(z) \neq 0$ ，则曲线 $u(x, y) = C_1$ 与 $v(x, y) = C_2$ 正交， $C_1, C_2 \in \mathbb{R}$ .
 
@@ -2755,7 +2755,7 @@ $$
 且
 
 $$
-f ^ {\prime} (z) = \frac {r}{z} \left(u _ {i} ^ {\prime} + i v _ {r} ^ {\prime}\right).
+f'(z)=\frac rz(u_r+\mathrm i v_r),\quad r>0.
 $$
 
 13. 设 $f(z) = R(r, \theta) \mathrm{e}^{\mathrm{i}\Phi(r, \theta)}$ , $z = r \mathrm{e}^{\mathrm{i}\theta}$ ，则 C-R 方程为
@@ -2768,7 +2768,7 @@ $$
 
 14. 证明：函数 $e^{\alpha z} (\alpha = a + ib \neq 0)$ 在带域 $-\frac{\pi}{2} < \operatorname{Im} z < \frac{\pi}{2}$ 上单叶的充要条件为： $a^2 + b^2 \leqslant 2 |a|$ .
 
-15. 证明：幂函数 $z^a$ ( $\sigma = a + ib$ ) 在右半平面 $\operatorname{Re} z > 0$ 内单叶的充要条件为： $a^2 + b^2 \leqslant 2|a|$ .
+15. 设 $\sigma=a+ib\ne0$，在右半平面取辐角 $(-\pi/2,\pi/2)$ 的对数支，证明幂函数 $z^\sigma$ 单叶的充要条件为 $a^2+b^2\le2|a|$。
 
 16. 设 $\gamma$ 是过 $-1, 1$ 的任意圆周， $z_1, z_2$ 两点不在 $\gamma$ 上，且 $z_1 \cdot z_2 = 1$ 。证明： $z_1, z_2$ 两点中一个在 $\gamma$ 内部，而另一个在 $\gamma$ 的外部。
 
