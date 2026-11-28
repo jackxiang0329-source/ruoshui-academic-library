@@ -4271,6 +4271,406 @@ Taylor 系数 $a_n=0$ 对 $n\ge2$，故 $F=a_0+a_1z$。
 得到 $u$ 满足均值性质，故调和。
 不要求导数级数事先收敛。
 
+
+% source.md 第5.2节（约5740--6350）：次调和函数、Perron 方法、Green 函数及十三题。
+\section{次调和函数与一般边值问题}
+\subsection{次均值性质及比较原理}
+本节采用连续实值次调和函数的定义：对每个闭圆盘
+$\overline{B(a,r)}\subset G$，有
+\[
+ u(a)\le \frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,dt.
+\]
+全纯函数的模由 Cauchy 平均公式及三角不等式满足此条件。
+非负线性组合、与调和函数的和差仍次调和。
+有限个连续次调和函数的最大值仍次调和：
+在圆心选择达到最大值的一个函数，再利用该函数的次均值不等式，
+其圆周值不超过各函数的最大值。两函数的最小值一般不保持次调和性。
+$u$ 与 $-u$ 同时次调和当且仅当 $u$ 调和。
+\begin{theorem}[次调和最大值原理]
+若 $G$ 连通且 $u$ 在内部达到全域最大值，则 $u$ 恒常。
+若 $G$ 有界且对每个 $\xi\in\partial G$ 有
+$\limsup_{z\to\xi}u(z)\le M$，则 $u\le M$，并且
+或者 $u<M$ 在内部处处成立，或者 $u\equiv M$。
+\end{theorem}
+\begin{proof}
+设内部最大值为 $B$。对以最大点为心的充分小圆周，
+次均值给出 $B\le\operatorname{avg}u\le B$。
+由连续性，圆周每一点必须取值 $B$，否则平均值严格小于 $B$。
+改变半径知最大值点集相对开，又由连续性相对闭，
+故连通性给出恒常。
+对第二条，若上确界大于 $M$，取趋向上确界的点列，
+允许上确界为无穷。因区域有界，存在收敛子列；
+边界条件排除边界聚点，内部连续性排除无穷上确界，
+并使有限上确界在内部取得。由第一条得常值大于 $M$，矛盾。
+若内部有一点取值 $M$，再应用第一条即可。
+\end{proof}
+次调和函数也可能有非严格的局部最大值（例如
+$\max(0,|z|^2-1)$ 在单位圆内恒零），
+故不能将全域最大值原理擅自加强为任意局部最大值原理。
+
+\paragraph{调和比较判据及局部性。}
+连续函数 $u$ 次调和，当且仅当对每个闭圆盘包含于定义域、
+以及圆盘内调和且连续到圆周的 $H$，
+圆周上 $u\le H$ 蕴含圆盘内 $u\le H$。
+正向对 $u-H$ 用最大值原理；
+反向取 $H$ 为 $u$ 的圆周值的 Poisson 积分，
+在圆心用 $H$ 的均值公式即可得到次均值不等式。
+若每一点只对充分小的同心圆周满足次均值条件，
+也能推出全部圆周的条件：在任意测试圆盘上对 $u-H$
+使用上述最大值证明，此证明仅需最大点附近的小圆周。
+由比较判据还原全部次均值不等式。
+因此次调和性是局部性质。
+
+\paragraph{例5.2.2：调和提升。}
+取闭圆盘 $\overline B\subset G$，令 $H=P_{u|_{\partial B}}$，
+由比较原理 $H\ge u$ 于 $B$。
+把 $u$ 在 $B$ 内换为 $H$，在外部保持原值，记为 $\widetilde u$。
+圆周上两者连续拼接；非拼接点有局部次均值性质。
+在拼接点 $a$，$\widetilde u(a)=u(a)$ 且 $\widetilde u\ge u$，
+所以以 $a$ 为心的任何充分小圆周上，
+$\widetilde u(a)\le\operatorname{avg}u\le\operatorname{avg}\widetilde u$。
+由局部性，$\widetilde u$ 在全域次调和。
+例如 $\max(1,|z|)$ 即 $|z|$ 在单位圆中的调和提升。
+
+\begin{theorem}[$C^2$ 次调和判据]
+实函数 $u\in C^2(G)$ 次调和当且仅当 $\Delta u\ge0$。
+\end{theorem}
+\begin{proof}
+以 $a$ 为心，记 $m(r)=(2\pi)^{-1}\int_0^{2\pi}u(a+re^{\ii t})dt$。
+对 $r$ 求导并用散度定理得
+\[
+ m'(r)=\frac1{2\pi r}\int_{|z-a|<r}\Delta u(z)\,dA(z).
+\]
+若 $\Delta u\ge0$，则 $m(r)\ge m(0)=u(a)$。
+反向由二阶 Taylor 展开取圆周平均，
+$m(r)=u(a)+r^2\Delta u(a)/4+o(r^2)$。
+若 $\Delta u(a)<0$，充分小的 $r$ 将违反次均值条件。
+故 $\Delta u\ge0$。
+\end{proof}
+例如 $\Delta|f|^2=4|f'|^2$；
+当 $s>0$，$\Delta\ln(s+|z|^2)=4s/(s+|z|^2)^2>0$。
+原稿从小半径 Taylor 估计直接断言任意半径的次均值性质，
+中间需要局部性或上述积分恒等式来补足。
+
+\subsection{Perron 族与调和上包络}
+设 $G$ 有界，边界数据 $h$ 为有界实函数，$m\le h\le M$。
+定义 $\mathcal P(h,G)$ 为所有连续次调和函数 $v$，
+使每个边界点 $\xi$ 均满足 $\limsup_{z\to\xi}v(z)\le h(\xi)$。
+常数 $m$ 属于此族，且最大值原理保证每个 $v\le M$。
+因此
+\[
+ U(z)=\sup_{v\in\mathcal P(h,G)}v(z)
+\]
+为有限实值函数，且 $m\le U\le M$。
+原稿称把任意有界全纯函数的模乘适当正数便小于 $m$，
+当 $m<0$ 时不成立；可改用 $m-\sup|f|+|f(z)|$ 构造族中成员。
+Perron 族对有限取最大及闭圆盘内调和提升封闭：
+前者由次均值及边界上极限不等式，
+后者因为只在紧含于 $G$ 的圆盘内修改，不改变边界行为。
+
+\begin{theorem}[Perron 上包络定理]
+上述 $U$ 在 $G$ 内调和，但不自动保证在每个边界点达到 $h$。
+\end{theorem}
+\begin{proof}
+固定闭圆盘 $\overline{B(a,r)}\subset G$。
+取 $v_n\in\mathcal P$ 使 $v_n(a)\to U(a)$，
+令 $\phi_n=\max(m,v_1,\dots,v_n)$。
+将其在圆盘内调和提升为 $H_n$（圆盘外仍取 $\phi_n$）。
+由 Poisson 核为正，$H_n$ 在整个区域单调递增，
+且 $m\le H_n\le U\le M$，$H_n(a)\to U(a)$。
+对 $n>k$，差 $H_n-H_k$ 在圆盘内非负且调和。
+Harnack 不等式给出对每个 $s<r$，
+\[
+ \sup_{|z-a|\le s}(H_n-H_k)(z)
+ \le\frac{r+s}{r-s}\,[H_n(a)-H_k(a)] .
+\]
+故 $H_n$ 局部一致收敛于调和函数 $H$，
+满足 $H\le U$ 且 $H(a)=U(a)$。
+任取 $p\in B(a,r)$，另取 $w_n\in\mathcal P$ 使 $w_n(p)\to U(p)$。
+令 $\psi_n=\max(H_n,m,w_1,\ldots,w_n)$，
+再在同一圆盘调和提升为 $J_n$。
+同法得调和极限 $J$，满足 $H\le J\le U$，$J(p)=U(p)$。
+由于 $J(a)=H(a)=U(a)$，非负调和函数 $J-H$ 在内部取得零最小值，
+故恒零。因此 $H(p)=U(p)$。
+$p$ 任意，说明 $U=H$ 在圆盘内调和。
+任取这样的圆盘便得全域结论。
+\end{proof}
+若存在连续到闭包的 Dirichlet 解 $u$，则 $u\in\mathcal P$，
+且每个 $v-u$ 的边界上极限不超过零，比较原理给 $v\le u$。
+所以 $U=u$。然而穿孔圆盘上若外圆边值零、孤立边界点零处边值一，
+则任何满足这些完整边界极限的调和解在零点有界并可去，
+补值一后违反单位圆最大值原理。因此 Perron 包络的内部调和性
+与边界可解性是两个独立问题。
+
+\subsection{障碍函数与边界正则性}
+设 $\xi\in\partial G$，存在连续非负超调和函数 $b$，
+在 $G$ 中正，$b(z)\to0$ 当 $z\to\xi$，
+且对任意 $\delta>0$，在 $G\setminus B(\xi,\delta)$ 上有正下界。
+这里超调和指 $-b$ 次调和。这种 $b$ 称为障碍函数。
+若 $h$ 在 $\xi$ 连续，则对任意 $\varepsilon>0$，
+选 $\delta$ 使附近边界值与 $h(\xi)$ 相差小于 $\varepsilon$。
+再取足够大的 $C>0$，使
+$L=h(\xi)-\varepsilon-Cb$ 在远处的边界上极限不超过 $m$，
+$V=h(\xi)+\varepsilon+Cb$ 在远处的边界下极限不小于 $M$。
+近处因为 $b\ge0$，同样有 $L\le h\le V$ 的边界意义不等式。
+于是 $L\in\mathcal P$，且对每个 $v\in\mathcal P$，
+$v-V$ 次调和并满足非正边界上极限，故 $v\le V$。
+得到
+\[
+ h(\xi)-\varepsilon-Cb(z)\le U(z)
+ \le h(\xi)+\varepsilon+Cb(z).
+\]
+先令 $z\to\xi$ 再令 $\varepsilon\downarrow0$，
+得 $U(z)\to h(\xi)$。因此若每个边界点有障碍函数，
+任意连续边界数据的 Dirichlet 问题有唯一解。
+
+\paragraph{外圆障碍的显式构造。}
+若存在闭圆盘 $\overline B(c,R)$ 与 $\overline G$ 仅在 $\xi$ 接触，
+则 $b(z)=\ln(|z-c|/R)$ 在 $G$ 调和、正且在 $\xi$ 趋零。
+因 $\overline G$ 紧，在远离 $\xi$ 的闭子集上有正下界，
+故满足障碍条件。
+局部外圆条件也可先在小邻域中构造，再取足够小的常数 $d>0$，
+将障碍截为 $\min(b,d)$，在邻域外延为 $d$。
+超调和函数的有限最小仍超调和，故此拼接有效。
+
+\paragraph{外部简单弧条件的说明。}
+教材给出每个边界点都有一条外部简单弧时的可解性结论。
+其原稿试图用对数分支及长为 $2\pi$ 的辐角区间构造障碍，
+但任意弯曲简单弧可能与小圆有多次甚至无穷次交点，
+原文未证明其所有角区间能同时纳入同一长度 $2\pi$ 的区间。
+不能将该段论证当作一般外部弧情形的完整证明。
+外部弧的正则性可由平面势理论的容量判据证明；
+本节已独立证明外圆障碍这一充分条件。
+原稿进一步声称边界无孤立点便保证 Dirichlet 可解，
+一般情形不成立：平面中存在无孤立点的零对数容量紧集，
+其点可为 Dirichlet 不正则点。边界正则性不能仅靠孤立点判断。
+这里不把未展开的容量理论作为已证结论，
+而以明确可验证的障碍条件作为后续使用依据。
+
+\subsection{Green 恒等式与 Green 函数}
+设 $G$ 有分段光滑边界，取区域在左侧的正向，
+$\phi,\psi$ 在闭包邻域为 $C^2$ 实函数。
+由 $d^*\phi=-\phi_y dx+\phi_xdy$，
+有 $d(d^*\phi)=\Delta\phi\,dx\wedge dy$，
+且 $d\phi\wedge d^*\psi=d\psi\wedge d^*\phi$。
+故
+\[
+ d(\phi\,d^*\psi-\psi\,d^*\phi)
+ =(\phi\Delta\psi-\psi\Delta\phi)\,dx\wedge dy.
+\]
+积分并用 Stokes 公式得到 Green 第二恒等式：
+\[
+ \int_{\partial G}(\phi\,d^*\psi-\psi\,d^*\phi)
+ =\int_G(\phi\Delta\psi-\psi\Delta\phi)\,dA.
+\]
+原识别稿的微分恒等式右侧漏掉面积二形式。
+沿正向边界，$d^*\psi=\partial_n\psi\,ds$，
+其中 $n$ 为外法向，因此左侧亦为
+$\int_{\partial G}(\phi\partial_n\psi-\psi\partial_n\phi)\,ds$。
+两函数调和时此式为零；取一函数为一，则另一函数的总法向通量为零。
+若只假定内部二阶可微且边界一阶偏导连续，
+还须保证面积积分存在，或使用内域逼近的极限形式。
+
+对于有界域 $G$，固定 $z\in G$，本书采用正 Green 函数约定：
+$g_z(w)$ 在 $G\setminus\{z\}$ 调和，
+$g_z(w)+\ln|w-z|$ 在中心调和延拓，且每个边界点完整极限为零。
+若连续 Dirichlet 问题可解，设 $H_z$ 为边值 $\ln|\xi-z|$ 的解，
+则
+\[
+ g_z(w)=H_z(w)-\ln|w-z|.
+\]
+它满足上述条件。两个 Green 函数之差在中心可去，
+且边界极限均为零，故由有界域最大最小值原理恒零。
+原稿引用只针对圆盘的有限例外点引理来证明一般域唯一性，
+应改为这里的一般域边界比较原理。
+由于 $g_z(w)\to+\infty$ 当 $w\to z$，
+对挖去小圆的区域用最小值原理并令半径趋零，
+得 $g_z\ge0$，再由强最小值原理得 $g_z>0$。
+
+\paragraph{小圆积分恒等式。}
+设 $h$ 在包含 $\overline B(z,\varepsilon)$ 的邻域调和。
+记 $H_z=g_z+\ln|w-z|$。
+在正向小圆上，Green 恒等式给
+$\oint(H_zd^*h-hd^*H_z)=0$。
+$\ln|w-z|=\ln\varepsilon$ 在圆周恒定，而 $\oint d^*h=0$；
+并且 $d^*\ln|w-z|=dt$（$w=z+\varepsilon e^{\ii t}$）。
+所以
+\[
+ \oint_{|w-z|=\varepsilon}(g_zd^*h-hd^*g_z)
+ =\int_0^{2\pi}h(z+\varepsilon e^{\ii t})dt=2\pi h(z).
+\]
+对于边界充分光滑且所需一阶偏导连续到边界的情形，
+在挖去小圆的域中应用 Green 恒等式。
+内边界原为顺时针，移项改为逆时针，
+又外边界 $g_z=0$，得
+\[
+ h(z)=-\frac1{2\pi}\int_{\partial G}h(w)\partial_n g_z(w)\,ds .
+\]
+这是一般区域上的 Poisson 型表示。
+对只有分段光滑边界的情形，需另外验证角点处的法向导数
+可积及边界极限过程；不能无条件省略该正则性要求。
+
+\paragraph{单位圆及对称性。}
+在单位圆盘中
+$g_z(w)=-\ln|(w-z)/(1-\bar z w)|$，
+由分式线性变换在圆周的模为一直接验证全部定义条件。
+小圆恒等式在挖去 $z,w$ 两个小圆的区域中应用于 $g_z,g_w$，
+外边界两函数均零，故
+$2\pi g_w(z)-2\pi g_z(w)=0$，即 $g_z(w)=g_w(z)$。
+这里先在光滑边界及足够正则性的条件下证明；
+更一般的边界需使用适当耗尽及 Green 函数收敛定理。
+因此 $g$ 在非对角线上关于每个变量分别调和。
+
+\paragraph{双全纯不变性。}
+若 $f:G\to G'$ 双全纯且两有界域均有上述 Green 函数，
+则
+$g_z(w)=g'_{f(z)}(f(w))$。
+右侧在 $w\ne z$ 调和；当 $w$ 逼近边界，
+$f(w)$ 必离开 $G'$ 的每个紧子集，否则由逆映射连续性产生内部聚点。
+故右侧趋零（有界域的紧边界及逐点完整极限保证统一趋零）。
+又 $f(w)-f(z)=(w-z)\lambda(w)$，
+$\lambda(z)=f'(z)\ne0$，所以两种对数奇性只相差局部调和函数
+$\ln|\lambda(w)|$。由 Green 函数唯一性即得结论。
+
+\section{次调和函数习题复审（第1--13题）}
+\paragraph{第1题。}
+题设函数为 $\max(|z|,|z|^2)$。
+$|z|$ 与 $|z|^2$ 均次调和（全纯函数模及其平方），
+故有限最大值仍次调和，包括单位圆拼接处及原点。
+
+\paragraph{第2题。}
+题设函数 $\min(|z|^2,1)$ 在 $|z|<1$ 及 $|z|>1$ 分别次调和。
+在任何 $|a|=1$ 处，充分小的以 $a$ 为心圆周有一段落在单位圆内，
+该弧上函数严格小于一，其余不超过一。
+圆周平均严格小于 $u(a)=1$，故恰在单位圆周上的点不次调和。
+
+\paragraph{第3题：幂运算的缺失条件。}
+若 $u\ge0$ 且 $p\ge1$，函数 $t^p$ 在 $[0,\infty)$ 凸且单调增加。
+次均值不等式与 Jensen 不等式给
+$u(a)^p\le(\operatorname{avg}u)^p\le\operatorname{avg}(u^p)$。
+因此 $u^p$ 次调和。
+原题缺少 $u\ge0$：非整数幂对负数可能没有实值定义；
+即使 $p=2$，取 $u=|z|^2-1$，它次调和，
+但 $\Delta(u^2)=16|z|^2-8$ 在零点为负，
+所以原命题按一般实值次调和函数理解是错误的。
+
+\paragraph{第4题。}
+令 $q=|f|^2$，$\beta=\alpha/2>0$，
+$u_\varepsilon=(q+\varepsilon)^\beta$。
+由 $\Delta q=4|f'|^2$ 及 $|\nabla q|^2=4q|f'|^2$，
+\[
+ \Delta u_\varepsilon=
+ 4\beta(q+\varepsilon)^{\beta-2}(\varepsilon+\beta q)|f'|^2\ge0 .
+\]
+故每个 $u_\varepsilon$ 次调和。
+在紧集上 $q$ 有界，连续幂函数在有界闭区间上一致连续，
+故 $u_\varepsilon\to |f|^\alpha$ 局部一致。
+次均值等式取极限即得结论，不在 $f=0$ 处除以模。
+
+\paragraph{第5题。}
+若 $f:G'\to G$ 双全纯，$u$ 次调和，
+对 $G'$ 中闭圆盘及其中的调和比较函数 $H$，
+$H\circ f^{-1}$ 在像域中调和。
+在像域边界有 $u\le H\circ f^{-1}$ 时，
+对次调和函数之差用有界域比较原理得内部不等式。
+（像闭圆盘紧含于 $G$，边界连续由 $f$ 的同胚性保证。）
+拉回即得 $u\circ f$ 次调和，再对逆映射使用同理得等价。
+
+\paragraph{第6题。}
+令 $s=|z|^2$，$F(s)=(p+s)^{-p}$，
+则 $\Delta F(s)=4(F'(s)+sF''(s))$。
+计算得
+\[
+ \Delta(p+|z|^2)^{-p}
+ =4p^2(|z|^2-1)(p+|z|^2)^{-p-2}.
+\]
+当 $p\ge1$ 且 $|z|>1$ 为正，故次调和。
+在单位圆内部为负，不能推广到全平面。
+
+\paragraph{第7题。}
+设 $u=\sup_\alpha u_\alpha$ 为有限连续函数。
+对任意测试圆周，各 $u_\alpha(a)\le\operatorname{avg}u_\alpha
+\le\operatorname{avg}u$。
+左侧取上确界即得次均值条件。
+若上包络不连续，则不属于本节的连续次调和定义，
+一般理论需另行考虑上半连续正则化。
+
+\paragraph{第8题。}
+$|z|$ 次调和，$e^t$ 凸且单调增加。
+由 Jensen 不等式 $e^{|a|}\le e^{\operatorname{avg}|z|}
+\le\operatorname{avg}e^{|z|}$，故全平面次调和。
+此方法也处理了原点处不可直接使用二阶偏导的问题。
+
+\paragraph{第9题。}
+单调下降的连续 $u_n$ 在每个紧集上趋于连续 $u$，
+由 Dini 定理为一致收敛。
+对任意闭测试圆盘的中心与圆周积分取极限即得次均值不等式。
+事实上只要局部一致收敛且极限有限，便不要求单调。
+
+\paragraph{第10题。}
+对任意有限实值、凸且单调不减的 $\lambda$，
+$\lambda(u(a))\le\lambda(\operatorname{avg}u)
+\le\operatorname{avg}\lambda(u)$。
+凸函数在实轴上连续，故复合连续，次调和成立。
+这比题设 $u\in C^2$ 更强，不需假定 $\lambda$ 可微。
+
+\paragraph{第11题。}
+原识别稿只保留边界积分，漏失等式右端。
+完整公式为
+\[
+ \int_{\partial G}(u\partial_n v-v\partial_n u)\,ds
+ =\int_G(u\Delta v-v\Delta u)\,dA .
+\]
+在光滑边界及 $C^2(\overline G)$ 条件下，由前述 Green 恒等式直接得到。
+若仅具题设的内部二阶可微与边界一阶连续，
+可先在内域使用公式并取极限，面积积分须按存在的极限理解；
+不能默认任意二阶导数绝对可积。
+
+\paragraph{第12题：混合导数的全纯性。}
+在光滑有界域且 Dirichlet 问题可解的情形，
+$H_z(w)$ 是边值 $\ln|\xi-z|$ 的调和延拓。
+固定 $z$ 的紧邻域，边值及其任意阶 $z$ 实偏导对 $\xi$ 一致有界，
+并且差商一致收敛；Dirichlet 解算子由最大值原理
+在上确界范数下为压缩，故可在 $z$ 变量逐次求导。
+在 $w$ 的紧子域，再用局部 Poisson 公式估计各阶 $w$ 导数，
+可知 $H_z(w)$ 联合光滑且关于两变量分别调和：
+$w$ 调和由定义，$z$ 调和由边值 $\ln|\xi-z|$ 调和及交换导数得到。
+在 $w\ne z$，$\partial_z\partial_{\bar w}\ln|w-z|=0$，
+故
+\[
+ K(z,w)=\partial_z\partial_{\bar w}g_z(w)
+       =\partial_z\partial_{\bar w}H_z(w)
+\]
+可光滑延拓到对角线。
+由分别调和，$\partial_{\bar z}K=0$、$\partial_w K=0$，
+即关于 $z$ 全纯、关于 $w$ 反全纯。
+注意这是非对角线经典导数的延拓，不是对奇异对数
+直接作分布混合导数而忽略对角线质量。
+一般域版本若无上述解算子正则性，需另证联合光滑性。
+
+\paragraph{第13题：Green 核的再生公式。}
+在足够光滑的有界域，假设 Green 函数的正则部分及相关
+一阶参数导数连续到边界（标准光滑 Dirichlet 理论保证），
+令 $K$ 为第12题的光滑延拓。固定 $z$，挖去半径 $\varepsilon$ 小圆。
+对全纯且连续到边界的 $f$，先在内部光滑逼近区域应用
+$\oint F(w)dw=2\ii\int\partial_{\bar w}F\,dA$，
+其中 $F=f(w)\partial_z g_z(w)$。
+因 $\partial_z g_z=0$ 在外边界，外边界项为零；
+而中心附近
+$\partial_z g_z(w)=1/(2(w-z))+\partial_z H_z(w)$。
+正向小圆积分为 $\pi\ii f(z)+O(\varepsilon)$
+（正则项有界），但挖孔边界取负向。
+所以
+\[
+ 2\ii\int_{G\setminus\overline B(z,\varepsilon)}
+ f(w)K(z,w)dA(w)=-\pi\ii f(z)+O(\varepsilon).
+\]
+在对角线 $K$ 有界，小圆面积趋零，令 $\varepsilon\downarrow0$ 得
+$f(z)=-2\pi^{-1}\int_G f(w)K(z,w)dA(w)$。
+用单位圆检验：$K(z,w)=-1/(2(1-z\bar w)^2)$，
+故再生核为 $1/(\pi(1-z\bar w)^2)$，与标准 Bergman 核一致。
+此证明明确依赖边界正则性；不以未经验证的边界导数交换代替论证。
+
 \chapter*{已定位的后续勘误}
 % source.md 2078
 中心为 $c$ 的幂级数 $f(z)=\sum_{n=0}^\infty a_n(z-c)^n$，
