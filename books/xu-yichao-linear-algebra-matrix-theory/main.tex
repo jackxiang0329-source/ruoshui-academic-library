@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--7535行；累计19099源行，本轮新增410源行（§11.6、§12.1及3题）。下一断点801--1000第7536行（§12.2）。校正复正交极分解的奇异反例、正定 Hermite 标准形和最小二乘投影条件；历史待核及实际编译验收保留。
+源文件 401--600，第6574--9839行；601--800，第1--8298行；801--1000，第1--7995行；累计19559源行，本轮新增870源行（§11.6、§12.1--12.2，9题）。下一断点801--1000第7996行（§12.3）。校正复正交极分解、Hermite 标准形、最小二乘投影及广义逆唯一性；历史待核及实际编译验收保留。
 \chapter{多项式理论}
 \section{一元多项式的代数运算}
 
@@ -5264,5 +5264,101 @@ $\|q-s\|^2=\|u-w\|^2+\|v\|^2$，恰在 $w=u$ 时取最小值。连接 $q$ 与 $s
 \]
 证明：正交投影条件等价于 $Ax_0-q\perp\operatorname{im}A$，又等价于 $A^*(Ax_0-q)=0$。因此正规方程总相容。若 $A$ 满列秩，唯一解为 $(A^*A)^{-1}A^*q$；若原方程相容，则最小值为零，最小二乘解就是通常的解。
 
-% SOURCE_PROGRESS: 801-1000.md through line 7535; next source line 7536 (section 12.2).
+
+\section{强广义逆矩阵}
+\entry{定义12.2.1} 给定 $A\in\mathbb C^{n\times m}$，取奇异值分解
+\[
+ A=U\Sigma V,\qquad
+ \Sigma=\begin{pmatrix}\Lambda&0\\0&0\end{pmatrix},\quad
+ \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_r),\quad
+ \lambda_1\ge\cdots\ge\lambda_r>0,
+\tag{12.2.1}
+\]
+其中 $U,V$ 分别为 $n,m$ 阶酉方阵，$r=\operatorname{rank}A$。定义强广义逆（Moore--Penrose 广义逆）为
+\[
+ A^+=V^*\Sigma^+U^*,\qquad
+ \Sigma^+=\begin{pmatrix}\Lambda^{-1}&0\\0&0\end{pmatrix}\in\mathbb C^{m\times n}.
+\tag{12.2.2}
+\]
+零矩阵的强广义逆为相反尺寸的零矩阵。
+\entry{定理12.2.2} 强广义逆 $A^+$ 只由 $A$ 决定，与奇异值分解的选择无关。
+证明：由奇异值分解可直接看出，$A$ 限制到 $(\ker A)^\perp$ 是到 $\operatorname{im}A$ 的线性同构，而 $A^+$ 在 $\operatorname{im}A$ 上为该同构的逆，在 $(\operatorname{im}A)^\perp$ 上为零。这个刻画完全由 $A$ 决定，故唯一。
+\entry{定理12.2.3} 方程组 $Ax=q$ 的最小二乘解通式为
+\[
+ x=A^+q+(I_m-A^+A)\xi,\qquad \xi\in\mathbb C^m,
+\tag{12.2.7}
+\]
+其中唯一模最小解为 $x_0=A^+q$。
+证明：由定理12.1.11，最小二乘解满足 $A^*Ax=A^*q$。令 $y=Vx$，$b=U^*q$，按前 $r$ 个坐标分块，正规方程等价于 $\Lambda^2y_1=\Lambda b_1$，故 $y_1=\Lambda^{-1}b_1$，而 $y_2$ 任意。代回原坐标即得通式，因为 $I_m-A^+A=V^*(0_r\oplus I_{m-r})V$。两部分分别属于 $(\ker A)^\perp$ 与 $\ker A$，故
+\[
+ \|x\|^2=\|A^+q\|^2+\|(I_m-A^+A)\xi\|^2.
+\]
+最小范数唯一在核分量为零时达到。这里参数 $\xi$ 未必唯一，但对应的最小范数解唯一。
+\entry{定理12.2.4} $Ax=q$ 相容的充要条件是 $AA^+q=q$。因为 $AA^+$ 为 $\operatorname{im}A$ 上的正交投影，等式等价于 $q\in\operatorname{im}A$。相容时最小二乘残差为零，最小二乘解就是通常的解。
+\entry{定理12.2.5} 下列四个 Penrose 方程的唯一公共解为 $X=A^+$：
+\[
+\begin{aligned}
+ AXA&=A, &(a)\\
+ XAX&=X, &(b)\\
+ (AX)^*&=AX, &(c)\\
+ (XA)^*&=XA. &(d)
+\end{aligned}
+\]
+证明：由奇异值分解直接验证 $A^+$ 满足四式。反之置 $Y=VXU$，则四式等价于关于 $\Sigma,Y$ 的对应方程。按前 $r$ 行列分块记 $Y=\begin{psmallmatrix}C&D\\F&G\end{psmallmatrix}$。式(a)给出 $C=\Lambda^{-1}$；式(c)要求 $\Sigma Y$ 自伴，故 $\Lambda D=0$，从而 $D=0$；式(d)同理给出 $F=0$；式(b)最后给出 $G=0$。因此 $Y=\Sigma^+$、$X=A^+$。$r=0$ 时由式(b)直接得 $X=0$。
+\entry{引理12.2.6} 设 $L,R$ 为有限维复 Euclid 空间，$A:L\to R$ 线性。存在唯一线性伴随映射 $A^*:R\to L$ 使
+\[
+ (Au,v)_R=(u,A^*v)_L.
+\tag{12.2.10}
+\]
+对固定 $v$，左侧关于 $u$ 线性，应用 Riesz 表示定理得到唯一 $A^*v$，再由第二变量共轭线性和唯一性得其线性性。在标准正交基下，其矩阵为原矩阵的共轭转置。由伴随定义可得
+\[
+ \ker A^*=(\operatorname{im}A)^\perp,\quad
+ \operatorname{im}A^*=(\ker A)^\perp,\quad
+ \operatorname{rank}A=\operatorname{rank}A^* .
+\]
+\entry{引理12.2.7} 线性变换 $P:L\to L$ 为正交投影，当且仅当它在 $\operatorname{im}P$ 上为恒等、在 $(\operatorname{im}P)^\perp$ 上为零；也当且仅当
+\[
+ P^2=P,\qquad P^*=P.
+\tag{12.2.11}
+\]
+证明：正交投影显然满足两式。反之幂等性给出 $L=\operatorname{im}P\oplus\ker P$，自伴性给出 $\operatorname{im}P\perp\ker P$，故为正交投影。
+\entry{引理12.2.8} 若 $A=U\Sigma V$ 为式(12.2.1)的矩阵表示，则 $A^*=V^*\Sigma^*U^*$，而到 $\operatorname{im}A$、$\operatorname{im}A^*$ 的正交投影矩阵分别为
+\[
+ P_A=U(I_r\oplus0_{n-r})U^*,\qquad
+ P_{A^*}=V^*(I_r\oplus0_{m-r})V.
+\tag{12.2.13}
+\]
+证明：$\Sigma$ 的像为前 $r$ 个坐标所张成的子空间，$\Sigma^*$ 同理；酉基变换保持正交投影。特别地 $AA^+=P_A$、$A^+A=P_{A^*}$。
+\entry{定义12.2.9、引理12.2.10} 线性映射 $B:R\to L$ 称为 $A:L\to R$ 的强广义逆映射，若
+\[
+ \operatorname{rank}B=\operatorname{rank}A,\qquad
+ AB=P_A,\qquad BA=P_{A^*}.
+\]
+在任意标准正交基下，该条件等价于 $B$ 的矩阵为 $A^+$。
+证明：由引理12.2.8，换到奇异值分解的基下，$Y=VBU$ 满足 $\Sigma Y=I_r\oplus0_{n-r}$、$Y\Sigma=I_r\oplus0_{m-r}$。前两式强制 $Y=\Lambda^{-1}\oplus G$（矩形分块）；秩条件强制 $G=0$。故 $B$ 的矩阵恰为 $V^*\Sigma^+U^*$，反向直接验证。上述理论限制到实数域，将酉改为实正交、伴随改为转置，仍全部成立。
+\subsection*{习题12.2}
+\entry{12.2.1} 证明 $(A^+)^+=A$、$(A^*)^+=(A^+)^*$、$A^*(A^*AA^*)^+A^*=A^+$，且可逆方阵满足 $A^+=A^{-1}$。
+证明：取 $A=U\Sigma V$。第一、二式由非零奇异值取倒数及交换左右酉因子直接得到；原稿第二式的写法 $(\overline A^{+})^{\mathrm T}$ 即 $(A^+)^*$。第三式中 $A^*AA^*=V^*(\Sigma^*\Sigma\Sigma^*)U^*$，中间矩阵的非零对角元为 $\lambda_j^3$，故
+\[
+ A^*(A^*AA^*)^+A^*
+ =V^*\Sigma^*(\Sigma^*\Sigma\Sigma^*)^+\Sigma^*U^*
+ =V^*\Sigma^+U^*.
+\]
+最后一项由满秩方阵的奇异值分解直接得到。
+\entry{12.2.2} 若 $P,Q$ 分别为 $n,m$ 阶酉矩阵，证明 $(PAQ)^+=Q^{-1}A^+P^{-1}$。将 $A=U\Sigma V$ 代入，$PU,VQ$ 均酉，直接应用定义。
+\entry{12.2.3} 若 $A\in\mathbb C^{n\times m}$、$B\in\mathbb C^{m\times q}$ 且 $AB=0$，证明 $A(B^*)^+=0$、$(A^*)^+B=0$。
+证明：奇异值分解给出 $\operatorname{im}(B^*)^+=\operatorname{im}B$，故第一式由 $\operatorname{im}B\subseteq\ker A$ 得到；又 $\ker(A^*)^+=\ker A$，故第二式同样成立。
+\entry{12.2.4} 举例说明一般没有 $(AB)^+=B^+A^+$。
+解：取 $A=(1,0)$、$B=(1,1)^{\mathrm T}$，则 $AB=(1)$，$(AB)^+=(1)$，但 $B^+A^+=\tfrac12(1,1)(1,0)^{\mathrm T}=(1/2)$。
+\entry{12.2.5} 求 $n\times1$ 列矩阵与 $1\times m$ 行矩阵的强广义逆。
+解：非零列向量 $a$ 的广义逆为 $a^+ = a^*/(a^*a)$；非零行向量 $b$ 的广义逆为 $b^+=b^*/(bb^*)$。直接代入四个 Penrose 方程可验证。零向量的广义逆为相反尺寸的零向量。
+\entry{12.2.6} 若 $\operatorname{rank}A=r$，证明存在满列秩 $B\in\mathbb C^{n\times r}$、满行秩 $C\in\mathbb C^{r\times m}$ 使 $A=BC$，且
+\[
+ A^+=C^*(CC^*)^{-1}(B^*B)^{-1}B^*=C^+B^+.
+\]
+证明：取 $A$ 的 $r$ 个线性无关列构成 $B$，以其为基表示各列，系数组成 $C$，因 $\operatorname{rank}A=r$ 知 $C$ 满行秩。令
+$X=C^*(CC^*)^{-1}(B^*B)^{-1}B^*$，则
+$AX=B(B^*B)^{-1}B^*$、$XA=C^*(CC^*)^{-1}C$ 分别为对应像空间的正交投影，且 $AXA=A$、$XAX=X$，故 $X=A^+$。这也证明任意满秩分解均满足该公式。$r=0$ 时两边为零，按零维矩阵约定理解。
+
+% SOURCE_PROGRESS: 801-1000.md through line 7995; next source line 7996 (section 12.3).
 \end{document}
