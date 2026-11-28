@@ -2168,7 +2168,7 @@ $$
 加，而且
 
 $$
-\max \left\{\mid z _ {k + 1} - z _ {k} \mid = \sqrt {\left(x _ {k + 1} - x _ {k}\right) ^ {2} + \left(y _ {k + 1} - y _ {k}\right) ^ {2}}: k = 0, 1, 2, \dots , n - 1 \right\}\rightarrow 0
+\max_{0\le k<n}(t_{k+1}-t_k)\to0\quad\text{（按分段光滑参数 }z=z(t)\text{ 划分）}
 $$
 
 时，(1.2)中的四个和式分别有极限：
@@ -2180,7 +2180,7 @@ $$
 这时我们说和式(1.1)有极限
 
 $$
-\int_ {C} u (x, y) \mathrm{d} x - v (x, y) \mathrm{d} y + \mathrm{i} \int_ {C} v (x, y) \mathrm{d} x + u (x, y) \mathrm{d} y,
+\int_C(u\,\mathrm dx-v\,\mathrm dy)+\mathrm i\int_C(v\,\mathrm dx+u\,\mathrm dy),
 $$
 
 这一极限称为 $f(z)$ 沿曲线C的积分,记作
@@ -2192,7 +2192,7 @@ $$
 于是我们有
 
 $$
-\int_ {C} f (z) \mathrm{d} z = \int_ {C} u (x, y) \mathrm{d} x - v (x, y) \mathrm{d} y + \mathrm{i} \int_ {C} v (x, y) \mathrm{d} x + u (x, y) \mathrm{d} y.\tag{1.3}
+\int_C f(z)\,\mathrm dz=\int_C(u\,\mathrm dx-v\,\mathrm dy)+\mathrm i\int_C(v\,\mathrm dx+u\,\mathrm dy).\tag{1.3}
 $$
 
 如果 $C$ 是简单光滑曲线: $x = \varphi(t)$ , $y = \psi(t) (t_0 \leqslant t \leqslant T)$ , 并且 $t_0$ 与 $T$ 相应于 $z_0$ 与 $Z$ , 那么(1.3)右边的积分可以写成黎曼积分的形式, 例如其中第一个可以写成
@@ -2238,7 +2238,7 @@ $$
 （5）如果在 $C$ 上， $|f(z)| \leqslant M$ ，而 $L$ 是曲线 $C$ 的长，其中 $M$ 及 $L$ 都是有限的正数，那么
 
 $$
-\left| \int_ {C} f (z) \mathrm{d} z \right| \leqslant M L ^ {\textcircled {1}}.
+\left| \int_ {C} f (z) \mathrm{d} z \right| \leqslant ML.
 $$
 
 这个不等式我们要经常用到. 它是由下面的不等式取极限得到的:
@@ -2283,7 +2283,7 @@ $$
 
 2. 几个引理 根据连续函数 $f(z)$ 的积分的定义, 一般说来, 这种积分的数值不仅依赖于函数, 而且依赖于所取的曲线 $C$ . 设 $f(z)$ 在区域 $D$ 内连续, 那么, 当我们在区域 $D$ 内取两条不同的简单曲线 $C$ 及 $C_1$ 连接两点 $z_0$ 及 $z$ 时, 积分 $\int_{C} f(z) \mathrm{d}z$ 及 $\int_{C_1} f(z) \mathrm{d}z$ 的数值一般不同. 可是在上段例 1 中的积分, 无论取在连接 $z_0$ 及 $z$ 的哪一条简单曲线上, 所得数值总是相同的. 因此很自然地提出下列问题: 函数 $f(z)$ 应当满足怎样的条件, 才能使它的积分也具有这一性质? 与实变函数的线积分的情形一样, 和这个问题相联系的是: 找出 $f(z)$ 沿任一条简单闭合曲线的积分为零的条件.
 
-设 $f(z)$ 在区域D内解析；按照上章第2段中的定义，即 $f(z)$ 在D内每一点z有导数 $f'(z)$ .柯西证明了：如果还设 $f'(z)$ 在D内连续，那么对于D内任何简单闭合曲线C，
+设 $f(z)$ 在区域D内解析；按照上章第2段中的定义，即 $f(z)$ 在D内每一点z有导数 $f'(z)$ .柯西证明了：如果还设 $f'(z)$ 在D内连续，那么对于D内任何简单闭合曲线C（且其所围闭区域包含在D内），
 
 $$
 \int_ {C} f (z) \mathrm{d} z = 0\tag{2.1}
@@ -2401,7 +2401,7 @@ $$
 
 引理 2.1 证完.
 
-设 P 是 D 中任一条闭合折线, 其各段可能彼此相交, 由(2)中多角形的周界的情况, 这时仍然有(2.6).
+对 D 内任意闭合折线，先在交点及重叠线段端点处分割为有限有向边，再分解为简单多边形闭路及往返边。各简单闭路的内部由单连通性包含于 D；各往返边积分抵消，故仍有(2.6)。
 
 由引理2.1,用折线逼近曲线的方法,可以证明柯西定理,即当 $C$ 是分段光滑简单闭合曲线,或即本书所简称简单闭合曲线时,(2.1)仍然成立.本书中不用这种证法;先应用引理2.1,把关于实变函数的积分的牛顿-莱布尼茨公式推广到一种区域上的复变解析函数.然后在下一段中,应用这些结果证明柯西定理,并证明牛顿-莱布尼茨公式可应用于更广泛区域中的复变解析函数.
 
@@ -2519,13 +2519,13 @@ $$
 
 证 先证(1). 在 C 上任取一点 $\zeta^{*}$ ，可以作出圆盘 $K_{0}=\{z:|z-\zeta^{*}|<\delta_{0}\}\subset D(\delta_{0}>0)$ . 因圆盘是凸区域. 由引理 2.2, $f(z)$ 在 $K_{0}$ 内有原函数 $F_{0}(z)$ .
 
-由于 C 是一个紧集, 可以找到有限个圆盘覆盖 C; 把它们按反时针方向依次排列为 $K_{1}, K_{2}, \cdots, K_{n-1}$ , 并且用 $F_{1}(z), F_{2}(z), \cdots, F_{n-1}(z)$ 表示 $f(z)$ 在这些圆盘中的原函数. 取 $\zeta_{1} \in C \cap K_{1}, \zeta_{2} \in C \cap K_{1} \cap K_{2}, \zeta_{3} \in C \cap K_{2} \cap K_{3}, \cdots, \zeta_{n-1} \in C \cap K_{n-2} \cap K_{n-1}, \zeta_{n} \in C \cap K_{n-1} \cap K_{1}$ , 这里 $\zeta_{1}, \cdots, \zeta_{n}, \zeta_{1}$ 是在 C 上依序按反时针方向取的. 于是由引理 2.3, 我们有
+设 $C$ 的分段光滑参数为 $\gamma:[a,b]\to D$，$\gamma(a)=\gamma(b)$。用包含在 $D$ 内的开圆盘覆盖紧集 $C$；由参数区间的 Lebesgue 数引理，存在划分 $a=t_0<\cdots<t_n=b$，使每一段 $\gamma([t_{k-1},t_k])$ 全部包含在一个圆盘 $K_k\subset D$ 中。置 $\zeta_k=\gamma(t_{k-1})$（$1\le k\le n$），$\zeta_{n+1}=\zeta_1$，并记 $F_k$ 为 $K_k$ 内的原函数。
 
 $$
-\begin{array}{r l} \int_ {C} f (z) \mathrm{d} z & = \sum_ {k = 1} ^ {n} \int_ {\widehat {\zeta_ {k} \zeta_ {k + 1}}} f (\zeta) \mathrm{d} \zeta \\ & = \sum_ {k = 1} ^ {n} \left[ F _ {k} (\zeta_ {k + 1}) - F _ {k} (\zeta_ {k}) \right] \quad (F _ {n} = F _ {1}, \zeta_ {n + 1} = \zeta_ {1}), \end{array}
+\begin{array}{r l} \int_ {C} f (z) \mathrm{d} z & = \sum_ {k = 1} ^ {n} \int_ {\widehat {\zeta_ {k} \zeta_ {k + 1}}} f (\zeta) \mathrm{d} \zeta \\ & = \sum_ {k = 1} ^ {n} \left[ F _ {k} (\zeta_ {k + 1}) - F _ {k} (\zeta_ {k}) \right] \quad (\zeta_{n+1}=\zeta_1), \end{array}
 $$
 
-这里 $\int_{\widehat{\zeta_k\zeta_{k + 1}}}$ 表示沿 $C$ 从 $\zeta_{k}$ 到 $\zeta_{k + 1}$ 的弧上的积分，用 $\int_{\overline{\zeta_k\zeta_{k + 1}}}$ 表示沿 $C$ 从 $\zeta_{k}$ 到 $\zeta_{k + 1}$ 的线段上的积分，又由引理2.3，有
+这里 $\int_{\widehat{\zeta_k\zeta_{k+1}}}$ 表示沿 $C$ 的相应子弧的积分，$\int_{\overline{\zeta_k\zeta_{k+1}}}$ 表示沿连接两点的直线段的积分。由于子弧与弦都在凸圆盘 $K_k$ 内，由引理2.3，有
 
 $$
 \int_ {C} f (z) \mathrm{d} z = \sum_ {k = 1} ^ {n} \int_ {\underline {{\zeta_ {k} \zeta_ {k + 1}}}} f (\zeta) \mathrm{d} \zeta .
@@ -2569,7 +2569,7 @@ $$
 F (z) - F (z _ {0}) = \int_ {\alpha} ^ {z} f (\zeta) \mathrm{d} \zeta - \int_ {\alpha} ^ {z _ {0}} f (\zeta) \mathrm{d} \zeta
 $$
 
-中两个积分看作是沿两条简单曲线取的,而其中一条曲线是另一条曲线与连接 $z_{0}$ 及z的线段的并集.于是有
+由定理3.1的路径无关性（对任意分段光滑路径成立），两个积分之差等于沿域内线段从 $z_0$ 到 $z$ 的积分。
 
 $$
 F (z) - F (z _ {0}) - (z - z _ {0}) f (z _ {0}) = \int_ {z _ {0}} ^ {z} [ f (\zeta) - f (z _ {0}) ] \mathrm{d} \zeta ,
@@ -2689,10 +2689,10 @@ $$
 有两个不同的解析分支
 
 $$
-\int_ {C _ {k}} \frac {\mathrm{d} \zeta}{\zeta} + \int_ {z _ {1}} ^ {z} \frac {\mathrm{d} \zeta}{\zeta} = \ln z _ {1} - \ln z _ {0} + \int_ {z _ {1}} ^ {z} \frac {\mathrm{d} \zeta}{\zeta} - 2 (k - 1) \pi \mathrm{i}\tag{\( (k = 1,2) \) .}
+\int_ {C _ {k}} \frac {\mathrm{d} \zeta}{\zeta} + \int_ {z _ {1}} ^ {z} \frac {\mathrm{d} \zeta}{\zeta} = \ln z _ {1} - \ln z _ {0} + \int_ {z _ {1}} ^ {z} \frac {\mathrm{d} \zeta}{\zeta} - 2 (k - 1) \pi \mathrm{i}\quad(k=1,2).
 $$
 
-相应于连接 $z_0$ 及 $z_{1}$ 的其他曲线，还可得到 $F(z)$ 在 $D$ 内的其他解析分支. $F(z)$ 就是对数函数.
+相应于连接 $z_0$ 及 $z_{1}$ 的其他曲线，还可得到 $F(z)$ 在 $D$ 内的其他解析分支. $F(z)$ 是以 $z_0$ 为基点归一化的多值对数积分，即对数值集减去一个固定的 $z_0$ 的对数值。
 
 ## § 2. 柯西公式
 
@@ -2702,7 +2702,7 @@ $$
 I = \int_ {C} \frac {f (z)}{z - z _ {0}} \mathrm{d} z.\tag{4.1}
 $$
 
-由于被积函数在 $C$ 上连续，积分 $I$ 必然存在；但因 $\frac{f(z)}{z - z_0}$ 在上述闭圆盘上不是解析的， $I$ 的值不一定为零。例如由第1段例2，在 $f(z) \equiv 1$ 时， $I = 2\pi i$ 。
+由于被积函数在 $C$ 上连续，积分 $I$ 必然存在；但因 $\frac{f(z)}{z - z_0}$ 在上述闭圆盘上未必解析的， $I$ 的值不一定为零。例如由第1段例2，在 $f(z) \equiv 1$ 时， $I = 2\pi i$ 。
 
 现考虑 $f(z)$ 为一般解析函数的情况. 作以 $z_0$ 为心, 以 $\rho (0 < \rho < \rho_0)$ 为半径的圆 $C_{\rho}$ . 由(3.5),
 
@@ -2763,10 +2763,10 @@ $$
 
 证 设 $z \in D$ . 显然, 函数 $\frac{f(\zeta)}{\zeta - z}$ 在满足 $\zeta \in \overline{D}, \zeta \neq z$ 的点 $\zeta$ 处解析.
 
-以 z 为心作一包含在 D 内的闭圆盘, 设其半径为 $\rho$ , 边界为圆 $C_{\rho}$ . 在 $\overline{D}$ 上, 挖去以 $C_{\rho}$ 为边界的圆盘, 余下的点集是一闭区域 $\overline{D}_{\rho}$ . 在 $\overline{D}_{\rho}$ 上, $\zeta$ 的函数 $f(\zeta)$ 以及 $\frac{f(\zeta)}{\zeta-z}$ 解析. 根据 (3.4),
+以 z 为心作一包含在 D 内的闭圆盘, 设其半径为 $\rho$ , 边界为圆 $C_{\rho}$ . 在 $\overline{D}$ 上, 挖去以 $C_{\rho}$ 为边界的圆盘, 余下的点集是一闭区域 $\overline{D}_{\rho}$ . 在 $\overline{D}_{\rho}$ 上, $\zeta$ 的函数 $f(\zeta)$ 以及 $\frac{f(\zeta)}{\zeta-z}$ 解析. 根据 (3.5),
 
 $$
-\int_ {c} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta = \int_ {c _ {p}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta ,\tag{4.6}
+\int_ {c} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta = \int_ {C_\rho} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta ,\tag{4.6}
 $$
 
 在这里沿 $C$ 的积分是按关于 $D$ 的正向取的，沿 $C_{\rho}$ 的积分是按反时针方向取的.结合(4.6)及(4.3)，我们立即得到(4.5).
@@ -2798,7 +2798,7 @@ $$
 设 $|f(z)|$ 在C上的一个上界是M,并且设C的长度是L.于是我们有
 
 $$
-\left| \frac {h}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z - h) (\zeta - z) ^ {2}} \right| \leqslant \frac {| h |}{2 \pi} \cdot \frac {M L}{d ^ {2}}.
+\left| \frac {h}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z - h) (\zeta - z) ^ {2}} \right| \leqslant \frac {| h |}{2 \pi} \cdot \frac {M L}{d ^ {3}}.
 $$
 
 因此当 $h \to 0$ 时，(4.8) 右边的积分 $\rightarrow 0$ .
@@ -2806,7 +2806,7 @@ $$
 现用数学归纳法完成定理4.2的证明. 假定(4.7)当 $n = k$ 时成立. 取 $z$ 及 $z + h$ 同上. 那么
 
 $$
-\begin{array}{l} \frac {f ^ {(k)} (z + h) - f ^ {(k)} (z)}{h} - \frac {(k + 1) !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 2}} \\ = \frac {1}{h} \left[ \frac {k !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z - h) ^ {k + 1}} - \frac {k !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 1}} \right] - \frac {(k + 1) !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 2}} \\ = \frac {k !}{2 \pi \mathrm{i} h} \int_ {c} f (\zeta) \frac {(k + 1) (\zeta - z) ^ {k} h + h ^ {2} O (1)}{(\zeta - z - h) ^ {k + 1} (\zeta - z) ^ {k + 1}} \mathrm{d} \zeta - \frac {(h + 1) !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 2}} \\ = \frac {(k + 1) !}{2 \pi \mathrm{i}} \int_ {c} f (\zeta) \left[ \frac {1}{(\zeta - z - h) ^ {k + 1} (\zeta - z)} - \frac {1}{(\zeta - z) ^ {k + 2}} \right] \mathrm{d} \zeta + h O (1). \end{array}\tag{4.9}
+\begin{array}{l} \frac {f ^ {(k)} (z + h) - f ^ {(k)} (z)}{h} - \frac {(k + 1) !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 2}} \\ = \frac {1}{h} \left[ \frac {k !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z - h) ^ {k + 1}} - \frac {k !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 1}} \right] - \frac {(k + 1) !}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 2}} \\ = \frac {k !}{2 \pi \mathrm{i} h} \int_ {c} f (\zeta) \frac {(k + 1) (\zeta - z) ^ {k} h + h ^ {2} O (1)}{(\zeta - z - h) ^ {k + 1} (\zeta - z) ^ {k + 1}} \mathrm{d} \zeta - \frac {(k + 1)!}{2 \pi \mathrm{i}} \int_ {c} \frac {f (\zeta) \mathrm{d} \zeta}{(\zeta - z) ^ {k + 2}} \\ = \frac {(k + 1) !}{2 \pi \mathrm{i}} \int_ {c} f (\zeta) \left[ \frac {1}{(\zeta - z - h) ^ {k + 1} (\zeta - z)} - \frac {1}{(\zeta - z) ^ {k + 2}} \right] \mathrm{d} \zeta + h O (1). \end{array}\tag{4.9}
 $$
 
 由此可以证明, 当 $h \to 0$ 时, (4.9) 右边的式子 $\to 0$ , 于是 (4.7) 当 $n = k + 1$ 时成立. 证完.
@@ -2855,7 +2855,7 @@ $$
 
 (4.12) 称为柯西不等式. 这一公式表明, 在定理 4.3 的条件下, $f(z)$ 及其各阶导数在 $z = z_0$ 之值的模, 可以用 $|f(z)|$ 在 $C_\rho$ 上的最大值来估计 $(0 < \rho \leqslant \rho_0)$ .
 
-如果 $f(z)$ 在 C 上解析, 那么它就称为一个整函数. 例如多项式, $e^{z}$ , $\sin z$ 及 $\cos z$ 都是整函数. 由定理 4.3 可以推出下列重要的刘维尔定理:
+如果 $f(z)$ 在整个复平面 $\mathbf C$ 上解析, 那么它就称为一个整函数. 例如多项式, $e^{z}$ , $\sin z$ 及 $\cos z$ 都是整函数. 由定理 4.3 可以推出下列重要的刘维尔定理:
 
 定理 4.4 有界整函数一定恒等于常数.
 
@@ -2939,7 +2939,7 @@ $$
 
 (1) $I = \int_{C}\frac{\mathrm{d}z}{\sqrt{z}};$ (2) $I = \int_{C}\ln z\mathrm{d}z,$ 
 
-在这里用 C 表示单位圆（按反时针方向从 1 到 1 取积分），而被积函数分别取为按下列各值决定的解析分支： $(1)\sqrt{1}=1$ 或 $\sqrt{1}=-1$ ; $(2)\ln1=0$ 或 $\ln1=2\pi i$ .
+C 为单位圆的参数曲线 $z=e^{\mathrm i t}$（$0\le t\le2\pi$）；被积函数沿参数路径连续延拓，初始值分别为 (1) $\sqrt1=1$ 或 $-1$；(2) $\ln1=0$ 或 $2\pi\mathrm i$，不假设存在覆盖整圆的单值解析分支。
 
 8. 如果积分路线不经过点±i,那么
 
@@ -3008,7 +3008,7 @@ $$
 
 [提示] 考虑 $\frac{f(z)}{z^{n + 1}}$ 在 $|z| = \frac{n}{n + 1}$ 上的积分.
 
-16. 如果 $f(z)$ 在 $|z - z_0| > r_0$ 内解析，并且 $\lim_{z\to 0}\frac{zf(z)}{z} = A$ ，那么对任何正数 $r > r_0$ ，
+16. 如果 $f(z)$ 在 $|z-z_0|>r_0$ 内解析，并且 $\lim_{z\to\infty}(z-z_0)f(z)=A$（有限），那么对任何正数 $r>r_0$，
 
 $$
 \frac {1}{2 \pi \mathrm{i}} \int_ {K _ {r}} f (z) \mathrm{d} z = A,
@@ -3036,7 +3036,7 @@ $$
 
 [提示] 应用柯西公式证明.
 
-18. 设 $f(z)$ 在单连通区域 D 内解析, 并且不等于零. 那么
+18. 设 $f(z)$ 在单连通区域 D 内解析, 并且在 $D$ 内处处不等于零. 那么
 
 (1) $\exists g(z)$ 在 D 内解析, 使得 $\mathrm{e}^{g(z)} = f(z)$ ;
 
@@ -3044,7 +3044,7 @@ $$
 
 [提示] 设 $g(z)$ 是 $f'(z)/f(z)$ 在 D 内的原函数, 考虑 $e^{-g(z)}f(z)$ .
 
-* 19. 设 $P(z)$ 是一个 $n (n \geqslant 1)$ 次多项式, 并且 $P(z) = 0$ 的根全部在区域 $D$ 内, 在这里 $D$ 的边界是一条简单闭合曲线 $C$ . 设 $f(z)$ 在 $\overline{D}$ 上解析.
+* 19. 设 $P(z)$ 是一个 $n (n \geqslant 1)$ 次多项式, 并且 $P(z) = 0$ 的根全部在区域 $D$ 内, 在这里 $D$ 是有界区域，其边界是一条简单闭合曲线 $C$ . 设 $f(z)$ 在 $\overline{D}$ 上解析.
 
 (1) 令
 
@@ -10250,7 +10250,7 @@ $$
 
 8. 先考虑沿三种闭曲线的积分: (1) 环绕 i, 但不环绕 -i; (2) 环绕 -i, 但不环绕 i; (3) 同时环绕 i 及 -i, 然后考虑连接 0 及 1、但不经过 ±i 的积分曲线的各种情况.
 
-9. 题中的积分曲线 C 分别是: (1) $z = iy, -1 \leqslant y \leqslant 1$ ; (2) $z = e^{i\theta}, -\frac{\pi}{2} \leqslant \theta \leqslant \frac{\pi}{2}$ ; (3) $z = x + i, -1 \leqslant x \leqslant 1$ .
+9. 题中的积分曲线 C 分别是: (1) $z = iy, -1 \leqslant y \leqslant 1$ ; (2) $z = e^{i\theta}, -\frac{\pi}{2} \leqslant \theta \leqslant \frac{\pi}{2}$ ; (3) $z = x + i, 0\le x\le1$ .
 
 10. 估计 $\int_0^{2\pi}f(re^{\mathrm{i}\theta})\mathrm{d}\theta -\int_0^{2\pi}f(0)\mathrm{d}\theta .$ 
 
@@ -10260,7 +10260,7 @@ $$
 
 13. $2\pi(-6+13i)$ . 
 
-14. 计算 $\int_{|z|=1} \frac{(z^2 + 1)^n}{z^{n+1}} \mathrm{d}z$ . 另一方面, 对积分作代换 $z = \mathrm{e}^{\mathrm{i}\theta}$ .
+14. 计算 $\int_{|z|=1} \frac{(z^2+1)^{2n}}{z^{2n+1}} \mathrm{d}z$ . 另一方面, 对积分作代换 $z = \mathrm{e}^{\mathrm{i}\theta}$ .
 
 15. 取积分路线 $C: |z| = \frac{n}{n + 1}$ . 估计
 
@@ -10272,7 +10272,7 @@ $$
 
 17. 作心在原点的圆盘包含 C，在考虑 D 中的点 z 时（并含该点），应用柯西定理及上题中的结果.
 
-18. $\ln f(z)$ 在 $D$ 内有一解析分支 $g_{1}(z)$ ，证(1)时可对 $\mathrm{e}^{-g_1(z)}f(z)$ 求导数.
+18. 因 $f$ 处处非零且解析函数有任意阶导数，$f'/f$ 在单连通域 $D$ 解析，故有原函数 $G$。对 $e^{-G}f$ 求导得其为非零常数 $c$；取 $e^b=c$，则 $g=G+b$ 满足 $e^g=f$，再取 $h=e^{g/q}$。
 
 *19. (1) 由 $[P(t) - P(z)] / (t - z)$ , 可见 $R(z)$ 是次数不超过 $n - 1$ 的多项式. 再证 $Q(z)$ 在 $D$ 内有导数.
 
