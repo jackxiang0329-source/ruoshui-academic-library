@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-八本教材的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+十二本教材的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -13,5 +13,9 @@
 | 张锦豪、邱维元《复变函数论》 | [`07-zhang-qiu/`](07-zhang-qiu/) |
 | 钟玉泉《复变函数论（第三版）》 | [`08-zhong-yuquan/`](08-zhong-yuquan/) |
 | 拉夫连季耶夫、沙巴特《复变函数论方法（第六版）》 | [`09-lavrentiev-shabat/`](09-lavrentiev-shabat/) |
+| 张南岳、陈怀惠《复变函数论选讲》 | [`10-zhang-chen/`](10-zhang-chen/) |
+| 华中科技大学数学系、李红、谢松法《复变函数与积分变换（第二版）》 | [`11-hust-integral-transforms/`](11-hust-integral-transforms/) |
+| 余家荣、路见可《复变函数专题选讲》 | [`12-yu-lu-topics/`](12-yu-lu-topics/) |
+| 郑建华《复分析》 | [`13-zheng-jianhua/`](13-zheng-jianhua/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
