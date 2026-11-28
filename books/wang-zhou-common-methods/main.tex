@@ -1613,7 +1613,7 @@ $\det(\lambda I-A(B+C_2))=\det(\lambda I-(B+C_2)A)=\det(\lambda I-BA)=\det(\lamb
 % 本轮复审4.1--4.4节：64条例题练习，修订34处；9组整数缩放精确矩阵乘积核验通过。原扫描疑点保留，实际编译待验收。
 \section{矩阵的特征值与特征向量的计算方法}
 \subsection{基本内容}
-特征多项式为 $\chi_A(t)=\det(tI-A)$，其根在适当扩域中称为特征值；对应特征空间为 $\ker(A-\lambda I)$，其非零向量才是特征向量。Cayley--Hamilton 定理给出 $\chi_A(A)=0$。最小多项式 $m_A$ 是首一、次数最低的非零零化多项式。带余除法证明它整除所有零化多项式，故 $m_A\mid\chi_A$，并且 $\chi_A\mid m_A^n$（二者有同样的不可约因子）。它也是特征矩阵的最后一个不变因子。
+特征多项式为 $\chi_A(t)=\det(tI-A)$，其根在适当扩域中称为特征值；对应特征空间为 $\ker(A-\lambda I)$，其非零向量才是特征向量。Cayley--Hamilton 定理给出 $\chi_A(A)=0$。最小多项式 $m_A$ 是首一、次数最低的非零零化多项式。带余除法证明它整除所有零化多项式，故 $m_A\mid\chi_A$，并且 $\chi_A\mid m_A^n$（二者有同样的不可约因子）。它也是特征矩阵的最后一个不变因子。关于不可约因子一致性：在分裂域中，若 $\lambda$ 为特征值，取非零特征向量 $v$，则 $m_A(A)v=m_A(\lambda)v=0$，故 $m_A(\lambda)=0$；反向由 $m_A\mid\chi_A$ 得出。因此两者根集合相同，各重数不超过 $n$，从而 $\chi_A\mid m_A^n$。
 矩阵在给定数域上可对角化，当且仅当最小多项式在该数域分解为互异一次因式；仅无重因式并不足以保证在原数域可对角化。不同特征值的特征空间之和为直和，因而当特征多项式分裂时，可对角化等价于每个特征值的几何重数等于代数重数。
 实对称矩阵可正交对角化；复 Hermite 矩阵可酉对角化，特征值均为实数，不同特征空间正交。在同一特征空间内取基并作 Gram--Schmidt 正交化：
 \[
@@ -1625,7 +1625,11 @@ u_j=v_j-\sum_{i<j}\frac{u_i^{\mathrm H}v_j}{u_i^{\mathrm H}u_i}u_i,
 \ex{4.5.1}{求三个矩阵的特征多项式、特征值及特征空间。}
 第一矩阵 $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ 的特征多项式为 $(t-3)(t+1)$，对应特征空间分别由 $(1,1)^{\mathrm T},(1,-1)^{\mathrm T}$ 张成。第二矩阵 $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 的特征多项式为 $t^2+1$，复数域上特征值为 $\pm i$，对应特征向量为 $(1,\pm i)^{\mathrm T}$，实数域上不可对角化。第三矩阵
 $A=\begin{pmatrix}2&-1&2\\5&-3&3\\-1&0&-2\end{pmatrix}$
-的特征多项式为 $(t+1)^3$，解 $(A+I)x=0$ 得特征空间 $\operatorname{span}\{(1,1,-1)^{\mathrm T}\}$。其维数仅1，故不可对角化。原 MD 说仅有一个特征向量，准确说法是仅有一个线性无关特征向量。
+的特征多项式为 $(t+1)^3$，解 $(A+I)x=0$ 得特征空间 $\operatorname{span}\{(1,1,-1)^{\mathrm T}\}$。具体地，第三行给出 $x_3=-x_1$，第一行继而给出 $x_2=x_1$，第二行亦满足。令 $N=A+I$，则
+\[
+N^2=\begin{pmatrix}2&-1&1\\2&-1&1\\-2&1&-1\end{pmatrix},\qquad N^3=0.
+\]
+故最小多项式为 $(t+1)^3$，特征空间维数仅1，只有一个三阶 Jordan 块，不可对角化。原 MD 说仅有一个特征向量，准确说法是仅有一个线性无关特征向量。
 \ex{4.5.2}{正交对角化 $A=\begin{pmatrix}0&1&1&-1\\1&0&-1&1\\1&-1&0&1\\-1&1&1&0\end{pmatrix}$。}
 令 $v=(1,-1,-1,1)^{\mathrm T}$，则 $A=I-vv^{\mathrm T}$。在 $v^\perp$ 上特征值为1，在 $v$ 上为 $-3$。取
 \[
@@ -1634,22 +1638,27 @@ T=\left(\frac{(1,1,0,0)^{\mathrm T}}{\sqrt2},
 \frac{(-1,1,1,3)^{\mathrm T}}{\sqrt{12}},
 \frac v2\right).
 \]
-这四列两两正交且单位化，故 $T^{\mathrm T}T=I$、$T^{\mathrm T}AT=\operatorname{diag}(1,1,1,-3)$。原 MD 末行第三列误写为 $8/\sqrt{12}$，正确为 $3/\sqrt{12}$；已精确回代。
+各未归一化列的平方范数分别为 $2,6,12,4$，逐对内积均为零。前三列与 $v$ 正交，故被 $A$ 固定；末列为 $v$ 的单位化，且 $Av=(1-v^{\mathrm T}v)v=-3v$。因此 $T^{\mathrm T}T=I$、$T^{\mathrm T}AT=\operatorname{diag}(1,1,1,-3)$。原 MD 末行第三列误写为 $8/\sqrt{12}$，正确为 $3/\sqrt{12}$；已精确回代。
 \ex{4.5.3}{判断三阶下 Jordan 块 $J=\lambda_0 I+E_{21}+E_{32}$ 是否可对角化。}
-唯一特征值 $\lambda_0$ 的代数重数为3、几何重数为1；最小多项式为 $(t-\lambda_0)^3$，故不可对角化。
+唯一特征值 $\lambda_0$ 的代数重数为3。$J-\lambda_0I=E_{21}+E_{32}$ 的核为 $\operatorname{span}\{e_3\}$，几何重数为1；其平方为 $E_{31}\ne0$、三次幂为零，故最小多项式为 $(t-\lambda_0)^3$，故不可对角化。
 \ex{4.5.4}{由三种给定零化多项式判断矩阵能否对角化。}
 第一种 $t^r-1$（$r\ge1$）在特征零下无重根，故在复数域可对角化；在原数域还须检查最小多项式是否分裂。第二种 $t^2+bt+c$ 的判别式不为零，在复数域可对角化；在实数域若判别式为负，则非零阶实矩阵不可能实对角化。第三种判别式为零，令重复根为 $\mu$，有 $(A-\mu I)^2=0$，可对角化当且仅当 $A=\mu I$。特别地，幂等矩阵和对合矩阵均在原数域可对角化。
 \ex{4.5.5}{构造幂等矩阵 $A$ 的对角化矩阵。}
 取 $A$ 的 $r$ 个独立列和 $I-A$ 的 $n-r$ 个独立列，分别组成 $\operatorname{im}A,\ker A$ 的基，拼成 $T$，则 $T^{-1}AT=\operatorname{diag}(I_r,0)$。一般若 $(A-\lambda_1I)(A-\lambda_2I)=0$ 且两根互异并属于原数域，令
-$P=(A-\lambda_2I)/(\lambda_1-\lambda_2)$，则 $P^2=P$，$A=\lambda_2 I+(\lambda_1-\lambda_2)P$。于是 $T^{-1}AT=\operatorname{diag}(\lambda_1I_r,\lambda_2I_{n-r})$，$r=\operatorname{rank}(A-\lambda_2I)$。取两根2、1即得到原附论。原 MD 第一块单位阵的阶数误为 $n$。
+$P=(A-\lambda_2I)/(\lambda_1-\lambda_2)$，由 $(A-\lambda_1I)(A-\lambda_2I)=0$ 得 $(A-\lambda_2I)^2=(\lambda_1-\lambda_2)(A-\lambda_2I)$，故 $P^2=P$，$A=\lambda_2 I+(\lambda_1-\lambda_2)P$。此外 $R(P)=N(A-\lambda_1 I)$、$N(P)=N(A-\lambda_2 I)$，分别是两根的特征空间（若某根不出现，相应空间为零）。于是 $T^{-1}AT=\operatorname{diag}(\lambda_1I_r,\lambda_2I_{n-r})$，$r=\operatorname{rank}(A-\lambda_2I)$。取两根2、1即得到原附论。原 MD 第一块单位阵的阶数误为 $n$。
 \ex{4.5.6}{证明全1矩阵 $A$ 与仅首列为 $(n,1,\ldots,1)^{\mathrm T}$、其余列为零的矩阵 $B$ 相似。}
-令 $H=\sum_{i=1}^{n-1}E_{i,i+1}$，$T=I-H$，则 $T^{-1}=\sum_{j=0}^{n-1}H^j$，直接得到 $T^{-1}AT=B$。亦可用 $A^2=nA,B^2=nB$ 及两者秩均为1，说明二者均相似于 $\operatorname{diag}(n,0,\ldots,0)$。$n\ge2$ 时其特征矩阵的 Smith 形为 $\operatorname{diag}(1,t,\ldots,t,t(t-n))$（中间 $n-2$ 个 $t$）；$n=1$ 时为 $(t-1)$。仅特征多项式相同一般不能推出相似，例如 $I_3$ 与 $I_3+E_{12}$ 的特征多项式均为 $(t-1)^3$，却不相似。
+令 $e=(1,\ldots,1)^{\mathrm T}$，则 $A=ee^{\mathrm T}$。取
+\[
+T=(e_1,e_2-e_1,\ldots,e_n-e_1)
+=I-\sum_{j=2}^n E_{1j}.
+\]
+记 $K=\sum_{j=2}^n E_{1j}$，则 $K^2=0$，故 $T^{-1}=I+K$。又 $e^{\mathrm T}T=(1,0,\ldots,0)$，$T^{-1}e=(n,1,\ldots,1)^{\mathrm T}$，所以 $T^{-1}AT=B$。旧稿取相邻移位矩阵 $H$ 得到的首列实际为 $(n,n-1,\ldots,1)^{\mathrm T}$，当 $n\ge3$ 时并非题设，不能使用；上述修正已逐阶精确复核。亦可用 $A^2=nA,B^2=nB$ 及两者秩均为1，说明二者均相似于 $\operatorname{diag}(n,0,\ldots,0)$。$n\ge2$ 时其特征矩阵的 Smith 形为 $\operatorname{diag}(1,t,\ldots,t,t(t-n))$（中间 $n-2$ 个 $t$）；$n=1$ 时为 $(t-1)$。仅特征多项式相同一般不能推出相似，例如 $I_3$ 与 $I_3+E_{12}$ 的特征多项式均为 $(t-1)^3$，却不相似。
 \ex{4.5.7}{已知 $A$ 有特征向量基 $\alpha_i$，对应特征值 $\lambda_i$，求 $\begin{pmatrix}0&A\\A&0\end{pmatrix}$ 的特征值及特征向量基。}
-分别有 $(\alpha_i,\alpha_i)^{\mathrm T}$ 与 $(\alpha_i,-\alpha_i)^{\mathrm T}$（记为上下拼接的块列）对应特征值 $\lambda_i,-\lambda_i$。这些 $2n$ 个块列独立。更一般，$f(A)$ 以 $\alpha_i$ 为特征向量基、特征值为 $f(\lambda_i)$；块矩阵 $\begin{pmatrix}f(A)&g(A)\\g(A)&f(A)\end{pmatrix}$ 的相应特征值为 $f(\lambda_i)\pm g(\lambda_i)$。若所得特征值有重复，应取对应基向量的全部线性组合描述特征空间，而不是只列这些基向量。
+分别有 $(\alpha_i,\alpha_i)^{\mathrm T}$ 与 $(\alpha_i,-\alpha_i)^{\mathrm T}$（记为上下拼接的块列）对应特征值 $\lambda_i,-\lambda_i$。这些 $2n$ 个块列独立：若 $\sum_i c_i\binom{\alpha_i}{\alpha_i}+\sum_i d_i\binom{\alpha_i}{-\alpha_i}=0$，将上下两块分别相加及相减，得 $2\sum_i c_i\alpha_i=2\sum_i d_i\alpha_i=0$，由原特征向量基无关性得所有系数为零。更一般，$f(A)$ 以 $\alpha_i$ 为特征向量基、特征值为 $f(\lambda_i)$；块矩阵 $\begin{pmatrix}f(A)&g(A)\\g(A)&f(A)\end{pmatrix}$ 的相应特征值为 $f(\lambda_i)\pm g(\lambda_i)$。若所得特征值有重复，应取对应基向量的全部线性组合描述特征空间，而不是只列这些基向量。
 \ex{4.5.8}{证明行随机矩阵每个特征值的模不超过1，且1必为特征值。}
-设 $Ax=\lambda x$，取 $|x_k|=\max_i|x_i|>0$，则 $|\lambda||x_k|\le\sum_j a_{kj}|x_j|\le |x_k|$，所以 $|\lambda|\le1$。又 $Ae=e$，故1为特征值。
+设 $Ax=\lambda x$，取 $|x_k|=\max_i|x_i|>0$，则 $|\lambda||x_k|\le\sum_j a_{kj}|x_j|\le |x_k|$，所以 $|\lambda|\le1$。又 $Ae=e$，故1为特征值，谱半径恰为1。进一步，每个 $A^k$ 仍为行随机矩阵，故无穷范数 $\|A^k\|_\infty=1$。若模为1的特征值存在大小至少2的 Jordan 块，其幂中相邻上对角元为 $k\lambda^{k-1}$，模随 $k$ 无界；固定相似变换不可能把无界矩阵序列化为有界序列，矛盾。故所有模为1的特征值均为半单特征值。
 \ex{4.5.9}{求原 MD 题面 $A=\begin{pmatrix}1&1&-1\\0&0&1\\0&-2&3\end{pmatrix}$ 的非负整数次幂。}
-原解列出的 $1,-1,-2$ 与题面不相容。按题面精确计算 $\chi_A=(t-1)^2(t-2)$；特征值1有基 $(1,0,0)^{\mathrm T},(0,1,1)^{\mathrm T}$，特征值2有向量 $(-1,1,2)^{\mathrm T}$。令 $P=A-I$，直接计算 $P^2=P$，故
+原解列出的 $1,-1,-2$ 与题面不相容。按题面精确计算 $\chi_A=(t-1)^2(t-2)$；特征值1有基 $(1,0,0)^{\mathrm T},(0,1,1)^{\mathrm T}$，特征值2有向量 $(-1,1,2)^{\mathrm T}$。令 $P=A-I$，直接计算 $P^2=P$。因此 $A=(I-P)+2P$，两项所对应的投影 $I-P,P$ 互相湮灭，且各自幂等。对 $k\ge1$ 展开仅剩两纯幂；对 $k=0$ 两投影之和为 $I$。故
 \[
 A^k=I+(2^k-1)(A-I)
 =\begin{pmatrix}
@@ -1660,24 +1669,24 @@ A^k=I+(2^k-1)(A-I)
 \]
 $k=0,1$ 分别回到单位阵与题面。若以原解给出的特征向量矩阵 $T_0=\begin{pmatrix}1&0&0\\1&2&1\\0&1&1\end{pmatrix}$、特征值 $1,-1,-2$ 为准，则另一个矩阵 $T_0\operatorname{diag}(1,-1,-2)T_0^{-1}=\begin{pmatrix}1&0&0\\1&0&-2\\-1&1&-3\end{pmatrix}$ 才与之相符，其幂为 $T_0\operatorname{diag}(1,(-1)^k,(-2)^k)T_0^{-1}$。原扫描待核，不能混用两种题面。
 \ex{4.5.10}{证明实可逆矩阵 $A$ 可分解为 $QR$，其中 $Q$ 正交、$R$ 上三角且顺序主子式全正。}
-对列向量 $\alpha_j$ 作 Gram--Schmidt 正交化，令 $q_j=u_j/\|u_j\|$，$Q=(q_1,\ldots,q_n)$，$R=Q^{\mathrm T}A$。由于 $\alpha_j\in\operatorname{span}(q_1,\ldots,q_j)$，$r_{ij}=0$ 当 $i>j$；$r_{jj}=\|u_j\|>0$。故各顺序主子式为正对角元的乘积。原 MD 单位化公式误带负号，且投影系数分母错位，均以上述定义修正。
+对列向量 $\alpha_j$ 作 Gram--Schmidt 正交化，令 $q_j=u_j/\|u_j\|$，$Q=(q_1,\ldots,q_n)$，$R=Q^{\mathrm T}A$。由于 $\alpha_j\in\operatorname{span}(q_1,\ldots,q_j)$，$r_{ij}=0$ 当 $i>j$；$r_{jj}=\|u_j\|>0$。故各顺序主子式为正对角元的乘积。此分解唯一：若 $A=Q_1R_1=Q_2R_2$ 且两上三角因子的顺序主子式全正，则其各对角元均正（相邻顺序主子式之比）。于是 $Q_2^{\mathrm T}Q_1=R_2R_1^{-1}$ 同时正交、上三角且对角元为正。正交上三角矩阵的逆既上三角又等于其下三角转置，故为对角阵；正对角元只能为1，故 $Q_1=Q_2,R_1=R_2$。原 MD 单位化公式误带负号，且投影系数分母错位，均以上述定义修正。
 \subsection{练习及解析}
 \pr{4.5.1}{判断并尽可能对角化两个给定矩阵。}
 第一矩阵 $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ 的两特征值 $\mu_\pm=(1\pm\sqrt5)/2$，对应向量 $(1,\mu_\pm)^{\mathrm T}$，单位化即组成正交矩阵。第二矩阵
 $\begin{pmatrix}1&3&1&2\\0&-1&1&3\\0&0&2&5\\0&0&0&2\end{pmatrix}$
-的特征多项式为 $(t-1)(t+1)(t-2)^2$，特征值2的空间仅由 $(6,1,3,0)^{\mathrm T}$ 张成，故不可对角化。
+的特征多项式为 $(t-1)(t+1)(t-2)^2$，对特征值2，第三行迫使 $x_4=0$，第二行给出 $x_3=3x_2$，第一行给出 $x_1=3x_2+x_3=6x_2$。故其空间仅由 $(6,1,3,0)^{\mathrm T}$ 张成，几何重数1小于代数重数2，不可对角化。
 \pr{4.5.2}{若 $A\alpha=\lambda\alpha$ 且 $T$ 可逆，证明 $T^{-1}\alpha$ 是 $T^{-1}AT$ 的特征向量。}
 $(T^{-1}AT)(T^{-1}\alpha)=\lambda T^{-1}\alpha$，且 $T^{-1}\alpha\ne0$。
 \pr{4.5.3}{求两个矩阵的特征多项式及最小多项式。}
 第一矩阵 $\operatorname{diag}(\begin{pmatrix}2&1\\0&2\end{pmatrix},2,5)$ 的答案为 $\chi=(t-2)^3(t-5)$、$m=(t-2)^2(t-5)$。第二矩阵的 MD 声明五列但显示七行，无法确定后半块的阶数。若按五阶块对角读法 $\operatorname{diag}(\begin{pmatrix}2&3\\0&2\end{pmatrix},\begin{pmatrix}4&2\\1&3\end{pmatrix},5)$，中间块特征值为2、5，因此 $\chi=(t-2)^3(t-5)^2$、$m=(t-2)^2(t-5)$。若另有三阶块或独立对角元3，则答案改变；本小题仅为条件性计算，须原扫描核实。
 \pr{4.5.4}{确定 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 不可对角化的充要条件。}
-记 $\Delta=(a-d)^2+4bc$。在复数域上不可对角化当且仅当 $\Delta=0$ 且 $A$ 不是数量矩阵；在实数域还包括 $\Delta<0$ 的情形。在一般数域上还须考虑 $\Delta$ 不为该域中的平方。
+记 $\Delta=(a-d)^2+4bc$。在复数域上不可对角化当且仅当 $\Delta=0$ 且 $A$ 不是数量矩阵；在实数域还包括 $\Delta<0$ 的情形。在一般数域上还须考虑 $\Delta$ 不为该域中的平方。准确地，若 $\Delta$ 为非零平方，两个不同根属于原域，必可对角化；若 $\Delta=0$，仅 $b=c=0,a=d$ 时可对角化；若 $\Delta$ 非平方，特征多项式不分裂，不能在原域对角化。
 \pr{4.5.5}{证明相似矩阵有相同的特征多项式与最小多项式。}
 若 $B=T^{-1}AT$，则 $tI-B=T^{-1}(tI-A)T$，故行列式相同；又 $f(B)=T^{-1}f(A)T$，故零化多项式集合完全相同，首一最小元相同。
 \pr{4.5.6}{若 $A^2+10A+9I=0$，证明其相似于 $\operatorname{diag}(-I_r,-9I_{n-r})$，其中 $r=\operatorname{rank}(A+9I)$。}
 取例4.5.5的投影 $P=(A+9I)/8$，幂等且秩为 $r$，结论直接成立。
 \pr{4.5.7}{若 $A^2+aA+bI=0$ 且 $a^2-4b=0$，求其相似标准形。}
-令 $\mu=-a/2$、$N=A-\mu I$，则 $N^2=0$，设 $\operatorname{rank}N=r$。全部 Jordan 块至多二阶，二阶块各贡献秩1，故恰有 $r$ 个 $J_2(\mu)$ 与 $n-2r$ 个 $J_1(\mu)$。也可取 $\operatorname{im}N$ 的基 $u_i$，选择 $v_i$ 使 $Nv_i=u_i$，再将 $u_i$ 扩充为 $\ker N$ 的基，得到所求 Jordan 链基。
+令 $\mu=-a/2$、$N=A-\mu I$，则 $N^2=0$，设 $\operatorname{rank}N=r$。全部 Jordan 块至多二阶，二阶块各贡献秩1，故恰有 $r$ 个 $J_2(\mu)$ 与 $n-2r$ 个 $J_1(\mu)$。也可取 $\operatorname{im}N$ 的基 $u_i$，选择 $v_i$ 使 $Nv_i=u_i$，再将 $u_i$ 扩充为 $\ker N$ 的基 $u_1,\ldots,u_r,w_1,\ldots,w_{n-2r}$。验证链基独立：对 $\sum_i a_iv_i+\sum_i b_iu_i+\sum_j c_jw_j=0$ 作用 $N$ 得 $\sum_i a_iu_i=0$，故 $a_i=0$；其余系数由核空间基的独立性也全为零。按 $(u_i,v_i)$ 成对排列并附上 $w_j$，即得到标准上邻对角 Jordan 块。
 \pr{4.5.8}{若 $A^2=B^2=I$ 且 $AB=BA$，证明二者可同时对角化且对角元为 $\pm1$。}
 分解 $V=\ker(A-I)\oplus\ker(A+I)$，因 $AB=BA$，两个子空间均为 $B$ 不变子空间。$B$ 的限制仍满足 $B^2=I$，在各子空间取其特征向量基并拼接即得共同特征向量基。
 
@@ -1686,13 +1695,18 @@ $(T^{-1}AT)(T^{-1}\alpha)=\lambda T^{-1}\alpha$，且 $T^{-1}\alpha\ne0$。
 五类标准形须区分变换关系：一般矩形矩阵的等价标准形 $\operatorname{diag}(I_r,0)$ 保留秩；实对称矩阵的合同标准形 $\operatorname{diag}(I_p,-I_q,0)$ 保留惯性；复方阵相似标准形为 Jordan 形，保留特征多项式、最小多项式与全部初等因子；实对称矩阵正交相似及 Hermite 矩阵酉相似可化为实对角形，保留特征值与相应内积结构；多项式矩阵等价标准形为 Smith 形，保留秩、行列式因子及不变因子。以下保持原书按标准形类别划分的编号。
 \subsection{利用等价标准形}
 \ex{4.6.1.1}{证明任意方阵可表示为可逆矩阵与幂等矩阵的乘积。}
-设 $A=PDQ$，$P,Q$ 可逆、$D=\operatorname{diag}(I_r,0)$。则 $A=(PQ)(Q^{-1}DQ)$，前者可逆、后者幂等。原 MD 写成 $PQ^{-1}$，乘积一般不等于 $A$，已修正。
+设 $A=PDQ$，$P,Q$ 可逆、$D=\operatorname{diag}(I_r,0)$。则 $A=(PQ)(Q^{-1}DQ)$，前者可逆、后者幂等。也可写为 $A=(PDP^{-1})(PQ)$，即先幂等后可逆；两个幂等因子的秩均为 $r(A)$。若要求两因子可换，则不能对任意 $A$ 保证：可换分解 $A=UE$（$U$ 可逆、$E$ 幂等）意味着 $A^2=U^2E$，因而 $r(A)=r(A^2)$。反向若秩稳定，在像核直和基中取 $A=\operatorname{diag}(D_0,0)$，其中 $D_0$ 可逆，可令 $U=\operatorname{diag}(D_0,I),E=\operatorname{diag}(I,0)$ 并变回原基。原 MD 写成 $PQ^{-1}$，乘积一般不等于 $A$，已修正。
 \ex{4.6.1.2}{若 $\operatorname{rank}A=1,\operatorname{rank}B=r>0$，证明 $B=\sum_{i=1}^r P_iAQ_i$，且 $P_i,Q_i$ 可逆。}
-设 $B=P\operatorname{diag}(I_r,0)Q=\sum_iPE_{ii}Q$。每个 $E_{ii}$ 与 $A$ 秩同为1，故等价，存在可逆 $S_i,T_i$ 使 $E_{ii}=S_iAT_i$。取 $P_i=PS_i,Q_i=T_iQ$ 即得。
+设 $B=P\operatorname{diag}(I_r,0)Q=\sum_iPE_{ii}Q$。每个 $E_{ii}$ 与 $A$ 秩同为1，故等价，存在可逆 $S_i,T_i$ 使 $E_{ii}=S_iAT_i$。取 $P_i=PS_i,Q_i=T_iQ$ 即得。所需项数 $r$ 也是最少的，因为每项秩为1，任意 $k$ 项之和的秩至多 $k$。
 \ex{4.6.1.3}{若 $A\in\K^{n\times m},B\in\K^{m\times n},n\ge m$，证明 $\chi_{AB}(t)=t^{n-m}\chi_{BA}(t)$。}
-取可逆 $P,Q$ 使 $PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$，并设 $Q^{-1}BP^{-1}$ 的左上 $r$ 阶块为 $C$。分块相乘表明 $PABP^{-1}$、$Q^{-1}BAQ$ 分别为上、下块三角形，主对角块分别为 $(C,0_{n-r})$ 和 $(C,0_{m-r})$。因此两特征多项式为 $t^{n-r}\det(tI_r-C)$、$t^{m-r}\det(tI_r-C)$，结论成立。
+取可逆 $P,Q$ 使 $PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$，并设 $Q^{-1}BP^{-1}$ 的左上 $r$ 阶块为 $C$。将 $Q^{-1}BP^{-1}$ 按前 $r$ 个坐标分块写为 $\begin{psmallmatrix}C&F\\G&H\end{psmallmatrix}$，则
+\[
+PABP^{-1}=\begin{pmatrix}C&F\\0&0\end{pmatrix},\qquad
+Q^{-1}BAQ=\begin{pmatrix}C&0\\G&0\end{pmatrix}.
+\]
+它们分别为上、下块三角形，主对角块分别为 $(C,0_{n-r})$ 和 $(C,0_{m-r})$。因此两特征多项式为 $t^{n-r}\det(tI_r-C)$、$t^{m-r}\det(tI_r-C)$，结论成立。
 \ex{4.6.1.4}{求 $AXA=A$ 的所有解，$A\in\K^{m\times n}$。}
-令 $A=PDQ$，$D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ 为 $m\times n$ 矩阵，$r=\operatorname{rank}A$。设 $Y=QXP$，则方程等价于 $DYD=D$，只要求 $Y$ 左上 $r$ 阶块为 $I_r$。故通解为
+令 $A=PDQ$，$D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ 为 $m\times n$ 矩阵，$r=\operatorname{rank}A$。设 $Y=QXP$，则方程等价于 $DYD=D$，只要求 $Y$ 左上 $r$ 阶块为 $I_r$，因为若 $Y=\begin{psmallmatrix}H&U\\V&W\end{psmallmatrix}$，则 $DYD$ 的左上块为 $H$、其他块全零。故通解为
 \[
 X=Q^{-1}\begin{pmatrix}I_r&U\\V&W\end{pmatrix}P^{-1},
 \]
@@ -1704,20 +1718,24 @@ X=Q^{-1}\begin{pmatrix}I_r&U\\V&W\end{pmatrix}P^{-1},
 \ex{4.6.3.1}{若 $A,B$ 有相同的 $n$ 个互异特征值，证明存在可逆 $P$ 和方阵 $Q$ 使 $A=PQ,B=QP$。}
 在特征多项式分裂域上二者均对角化为同一对角阵，故相似。在原数域上也可由特征多项式无重因子、最小多项式等于特征多项式及有理标准形得相似。取 $B=P^{-1}AP$、$Q=P^{-1}A$ 即得。
 \ex{4.6.3.2}{若 $A$ 有 $n$ 个互异且属于原数域的特征值、$AB=BA$，证明 $B$ 可对角化且为 $A$ 的多项式。}
-取 $T^{-1}AT=\operatorname{diag}(\lambda_i)$，可换条件迫使 $T^{-1}BT=\operatorname{diag}(b_i)$，因为 $(\lambda_i-\lambda_j)(T^{-1}BT)_{ij}=0$。以 Lagrange 插值构造次数至多 $n-1$ 的 $f$，使 $f(\lambda_i)=b_i$，得 $B=f(A)$。若特征值仅在扩域中，$B$ 在扩域可对角化，但原数域未必可对角化；$B$ 是原域系数的 $A$ 的多项式仍成立：解线性方程 $B=\sum_{k=0}^{n-1}c_kA^k$，扩域中有唯一解，故原域中也有唯一解。
+取 $T^{-1}AT=\operatorname{diag}(\lambda_i)$，可换条件迫使 $T^{-1}BT=\operatorname{diag}(b_i)$，因为 $(\lambda_i-\lambda_j)(T^{-1}BT)_{ij}=0$。以 Lagrange 插值显式构造
+\[
+f(t)=\sum_{i=1}^n b_i\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}.
+\]
+则 $f(\lambda_i)=b_i$，故 $T^{-1}f(A)T=T^{-1}BT$，得 $B=f(A)$。次数小于 $n$ 的表示唯一，因为两个这样的多项式之差若零化 $A$，则在 $n$ 个互异节点为零，只能恒零。若特征值仅在扩域中，$B$ 在扩域可对角化，但原数域未必可对角化；$B$ 是原域系数的 $A$ 的多项式仍成立：解线性方程 $B=\sum_{k=0}^{n-1}c_kA^k$，扩域中有唯一解，故原域中也有唯一解。
 \ex{4.6.3.3}{若幂零矩阵 $A$ 的秩为 $r$，证明 $A^{r+1}=0$。}
-每个零特征值 Jordan 块大小 $s_i$ 贡献秩 $s_i-1$，故 $s_i\le r+1$，结论成立。亦可取非零的最长幂零链 $v,Av,\ldots,A^{k-1}v$，其中后 $k-1$ 个向量属于像空间且独立，所以 $k-1\le r$。
+每个零特征值 Jordan 块大小 $s_i$ 贡献秩 $s_i-1$，故 $s_i\le r+1$，结论成立。亦可取非零的最长幂零链 $v,Av,\ldots,A^{k-1}v$，其中 $A^kv=0,A^{k-1}v\ne0$。若该链有非平凡零组合，取最小非零系数对应的指数 $j$，施加 $A^{k-1-j}$ 后仅余该系数乘 $A^{k-1}v$，矛盾。因此后 $k-1$ 个向量属于像空间且独立，所以 $k-1\le r$。此界可达：取 $J_{r+1}(0)\oplus0_{n-r-1}$，其秩为 $r$，幂零指数恰为 $r+1$。
 \ex{4.6.3.4}{若 $A$ 幂零，求 $\det(I+A)$；推广至与 $A$ 可换的方阵 $B$。}
-幂零矩阵全部特征值为0，所以 $\det(I+A)=1$。若 $AB=BA$ 且 $B$ 可逆，则 $B^{-1}A$ 幂零，故 $\det(B+A)=\det B$。一般以 $B+tI$ 代替 $B$，除有限个 $t$ 外可逆，按多项式恒等性推广至 $t=0$。
+幂零矩阵全部特征值为0，所以 $\det(I+A)=1$。若 $AB=BA$ 且 $B$ 可逆，则 $B^{-1}A$ 幂零，故 $\det(B+A)=\det B$。一般以 $B+tI$ 代替 $B$，仍与 $A$ 可换，除有限个 $t$ 外可逆，按多项式恒等性推广至 $t=0$。进一步，将 $B$ 换为 $sI-B$、$A$ 换为 $-A$，可得 $\det(sI-B-A)=\det(sI-B)$，即可换幂零扰动不仅保持行列式，也保持特征多项式。
 \ex{4.6.3.5}{证明任意复方阵 $A$ 可写为 $TS$，其中 $S,T$ 对称且 $S$ 可逆。}
-设 $A=P^{-1}JP$ 为 Jordan 分解。令 $R$ 为各 Jordan 块的反序单位矩阵所组成的块对角矩阵，则 $R=R^{\mathrm T}=R^{-1}$，且 $J^{\mathrm T}R=RJ$。取 $S=P^{\mathrm T}RP$，于是 $A^{\mathrm T}S=SA$。令 $T=AS^{-1}$，则 $T^{\mathrm T}=S^{-1}A^{\mathrm T}=AS^{-1}=T$，且 $A=TS$。原 MD 多处逆矩阵及转置错位，以此直接恒等式替代。
+设 $A=P^{-1}JP$ 为 Jordan 分解。令 $R$ 为各 Jordan 块的反序单位矩阵所组成的块对角矩阵，则 $R=R^{\mathrm T}=R^{-1}$，且 $J^{\mathrm T}R=RJ$：对每个块，反序矩阵将上邻对角移位变为下邻对角移位，标量对角部分不变；逐块直和即得该等式。取 $S=P^{\mathrm T}RP$，于是 $A^{\mathrm T}S=SA$。令 $T=AS^{-1}$，则 $T^{\mathrm T}=S^{-1}A^{\mathrm T}=AS^{-1}=T$，且 $A=TS$。原 MD 多处逆矩阵及转置错位，以此直接恒等式替代。若 $A$ 为实矩阵，也可取实对称因子：上述复对称可逆 $S=U+iV$ 满足 $A^{\mathrm T}S=SA$，故其实部 $U$、虚部 $V$ 分别满足该实线性等式。实系数多项式 $\det(U+tV)$ 在 $t=i$ 非零，因而不是零多项式，存在实 $t_0$ 使 $S_0=U+t_0V$ 可逆。取 $T_0=AS_0^{-1}$，同一转置计算证明 $T_0$ 实对称，且 $A=T_0S_0$。
 \ex{4.6.3.6}{证明同阶幂等矩阵相似当且仅当秩相同。}
 必要性由相似保秩；充分性由二者均相似于 $\operatorname{diag}(I_r,0)$。
 \ex{4.6.3.7}{证明幂零指数为 $n-1$ 的所有 $n$ 阶幂零矩阵相似。}
 设 $n\ge2$。幂零指数等于最大 Jordan 块阶数，因此块大小分拆只能为 $(n-1,1)$，故标准形唯一，即 $J_{n-1}(0)\oplus J_1(0)$。$n=2$ 时即零矩阵。原证一错误推出最大块大小为 $n$，证二实际证明的是幂零指数为 $n$ 的另一命题；后者标准形确为单块 $J_n(0)$，可由最长链 $v,Av,\ldots,A^{n-1}v$ 直接构造。两种指数不可混同。
 \subsection{利用正交或酉相似标准形}
 \ex{4.6.4.1}{若 $A,B$ 为实对称矩阵且 $A$ 正定，证明可同时合同对角化。}
-取可逆 $P$ 使 $P^{\mathrm T}AP=I$。对实对称矩阵 $P^{\mathrm T}BP$ 取正交对角化矩阵 $Q$，则 $T=PQ$ 满足 $T^{\mathrm T}AT=I$、$T^{\mathrm T}BT$ 为对角阵。
+取可逆 $P$ 使 $P^{\mathrm T}AP=I$。对实对称矩阵 $P^{\mathrm T}BP$ 取正交对角化矩阵 $Q$，则 $T=PQ$ 满足 $T^{\mathrm T}AT=I$、$T^{\mathrm T}BT=\operatorname{diag}(\mu_i)$。若 $t_i$ 为 $T$ 的第 $i$ 列，两式进一步给出 $Bt_i=\mu_i At_i$，以及 $t_i^{\mathrm T}At_j=\delta_{ij}$；故 $\mu_i$ 恰是广义特征方程 $\det(B-\mu A)=0$ 的根（计重数）。正定性不可随意去掉，例如 $A=\operatorname{diag}(1,-1)$、$B=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$，$A^{-1}B$ 的特征值为 $\pm i$，不可能通过实合同将二者同时对角化。
 \ex{4.6.4.2}{若实对称 $A$ 正定、$B$ 半正定，证明 $\det(A+B)\ge\det A$ 且等号当且仅当 $B=0$。}
 由前例取 $T$ 使 $T^{\mathrm T}AT=I$、$T^{\mathrm T}BT=\operatorname{diag}(\mu_i)$，$\mu_i\ge0$。故
 $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，即 $B=0$。
@@ -1729,14 +1747,14 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 \ex{4.6.5.3}{证明实方阵在复数域相似当且仅当在实数域相似。}
 扩域不改变一组原域多项式的首一最大公因式：原域裴蜀式仍成立，且原最大公因式仍整除各式。故 $tI-A,tI-B$ 在扩域有相同的行列式因子，当且仅当在原域也相同。应用 Smith 相似判据即可。证明对任意域扩张同样有效。
 \ex{4.6.5.4}{说明 Jordan 块与初等因子的对应关系。}
-对 $s$ 阶 Jordan 块 $J_s(\mu)$，$tI-J_s(\mu)$ 的每个 $k<s$ 阶都有常数单位子式（选邻对角线位置），故前 $s-1$ 个行列式因子为1，末因子为 $(t-\mu)^s$。其唯一初等因子就是 $(t-\mu)^s$。块对角直和的初等因子为各块初等因子的多重集；反向每个初等因子决定一个 Jordan 块，保留重数。原 MD 指数统一误写为总阶数 $n$，正确为各块阶数。
+对 $s$ 阶 Jordan 块 $J_s(\mu)$，在 $tI-J_s(\mu)$ 中选第 $1,\ldots,k$ 行与第 $2,\ldots,k+1$ 列（$1\le k<s$），得到以 $-1$ 为对角元、$t-\mu$ 为下邻对角元的下三角子式，行列式为 $(-1)^k$，即常数单位，故前 $s-1$ 个行列式因子为1，末因子为 $(t-\mu)^s$。其唯一初等因子就是 $(t-\mu)^s$。块对角直和的初等因子为各块初等因子的多重集：对各块先化为 Smith 形，合并非单位对角因子后，按每个不可约多项式分别排列其指数并左补零，再逐列乘积形成整除链。这只重新组合不同不可约因子的幂，不改变同一不可约因子的非零指数多重集。反向每个初等因子决定一个 Jordan 块，保留重数。原 MD 指数统一误写为总阶数 $n$，正确为各块阶数。
 \subsection{练习及解析}
 \pr{4.6.1}{设 $A$ 为秩 $r$ 的 $m\times n$ 矩阵，求 $(AX)^2=AX$、$(XA)^2=XA$ 及同时满足两式的全部解。}
 用例4.6.1.4的 $A=PDQ$，设 $Y=QXP=\begin{pmatrix}H&U\\V&W\end{pmatrix}$，$H$ 为 $r$ 阶。则 $AX$ 与 $DY=\begin{pmatrix}H&U\\0&0\end{pmatrix}$ 相似，$XA$ 与 $YD=\begin{pmatrix}H&0\\V&0\end{pmatrix}$ 相似。第一式等价于 $H^2=H,HU=U$；第二式等价于 $H^2=H,VH=V$；同时满足时三条件均须成立。具体参数化：任取 $0\le k\le r$、$S\in GL_r$，令 $H=S\operatorname{diag}(I_k,0)S^{-1}$，受限的 $U,V$ 分别取 $S\binom{U_0}{0}$、$(V_0,0)S^{-1}$，其他块任意，最后 $X=Q^{-1}YP^{-1}$。$r=0$ 时任意 $X$ 都成立。
 \pr{4.6.2}{证明 $AB,BA$ 均幂等，等价于其中任一幂等且二者秩相等。}
-若均幂等，由 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ 及幂等矩阵的迹等于秩得两秩相等。反向设 $P=AB$ 幂等、两秩均为 $r$。$B$ 在 $\operatorname{im}P$ 上单射（若 $Bx=0$，则 $Px=x=0$），故 $B(\operatorname{im}P)$ 维数为 $r$，并包含于 $\operatorname{im}(BA)$，从而二者相等。对 $x\in\operatorname{im}P$ 有 $BA(Bx)=BPx=Bx$，所以 $BA$ 在自己的像上为恒等，即幂等。交换 $A,B$ 可证另一方向。
+若均幂等，由 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ 及幂等矩阵的迹等于秩得两秩相等（这里使用数域特征零，整数秩不会因特征而混同）。也可不使用迹：$B$ 在 $R(AB)$ 上单射并将它映入 $R(BA)$，故 $r(AB)\le r(BA)$；交换两因子得到反向不等式。反向设 $P=AB$ 幂等、两秩均为 $r$。$B$ 在 $\operatorname{im}P$ 上单射（若 $Bx=0$，则 $Px=x=0$），故 $B(\operatorname{im}P)$ 维数为 $r$，并包含于 $\operatorname{im}(BA)$，从而二者相等。对 $x\in\operatorname{im}P$ 有 $BA(Bx)=BPx=Bx$，所以 $BA$ 在自己的像上为恒等，即幂等。交换 $A,B$ 可证另一方向。
 \pr{4.6.3}{任意复方阵能否写成幂零矩阵与对角矩阵之和？}
-先说明 Jordan 分解给出的通常结论：若 $A=PJP^{-1}$，$J=D+N$，其中 $D$ 对角、$N$ 幂零且 $DN=ND$，则 $A=PDP^{-1}+PNP^{-1}$ 为可对角化矩阵与幂零矩阵之和，二者可换，但 $PDP^{-1}$ 在原坐标下未必对角。若严格按原题要求原坐标中的对角矩阵，仍可在复数域证明存在，但不能直接引用此 Jordan 分解。固定 $A$ 的非对角元，以未知数 $z_i$ 替换其对角元，记所得矩阵为 $B(z)$。令特征多项式除首项外的 $n$ 个系数全部为零；第 $k$ 个方程的最高次齐次项为 $(-1)^k e_k(z_1,\ldots,z_n)$。将这些方程齐次化于 $\mathbb P^n(\C)$，由射影维数定理，$n$ 个正次数齐次方程有公共射影零点。无穷远处若有公共点，则全部初等对称式 $e_k$ 为零，意味着 $\prod_i(t-z_i)=t^n$，故所有 $z_i=0$，与射影坐标非零矛盾。因此有有限公共点，所对应 $B$ 的特征多项式为 $t^n$，由 Cayley--Hamilton 定理幂零。$C=A-B$ 为对角矩阵，即为所求。此字面命题的证明使用额外的代数几何定理，不声称原书已给出该证明；一般也不保证 $BC=CB$。
+先说明 Jordan 分解给出的通常结论：若 $A=PJP^{-1}$，$J=D+N$，其中 $D$ 对角、$N$ 幂零且 $DN=ND$，则 $A=PDP^{-1}+PNP^{-1}$ 为可对角化矩阵与幂零矩阵之和，二者可换，但 $PDP^{-1}$ 在原坐标下未必对角。若严格按原题要求原坐标中的对角矩阵，仍可在复数域证明存在，但不能直接引用此 Jordan 分解。固定 $A$ 的非对角元，以未知数 $z_i$ 替换其对角元，记所得矩阵为 $B(z)$。令特征多项式除首项外的 $n$ 个系数全部为零；第 $k$ 个方程的最高次齐次项为 $(-1)^k e_k(z_1,\ldots,z_n)$：特征系数等于带符号的全部 $k$ 阶主子式之和，而每个主子式中只有恒等排列贡献 $k$ 个对角变量的乘积；非恒等排列至少有两个非对角元，故次数更低。将这些方程齐次化于 $\mathbb P^n(\C)$，由射影维数定理，$n$ 个正次数齐次方程有公共射影零点：在代数闭域上，射影空间维数为 $n$，每个超曲面至多使相交代数集维数下降1；等价地，齐次理想由 $n$ 个元素生成，不可能具有坐标无关理想的高度 $n+1$（由 Krull 高度定理）。因此公共零点不能仅有仿射锥的原点。无穷远处若有公共点，则全部初等对称式 $e_k$ 为零，意味着 $\prod_i(t-z_i)=t^n$，故所有 $z_i=0$，与射影坐标非零矛盾。因此有有限公共点，所对应 $B$ 的特征多项式为 $t^n$，由 Cayley--Hamilton 定理幂零。$C=A-B$ 为对角矩阵，即为所求。此字面命题的证明使用额外的代数几何定理，不声称原书已给出该证明；一般也不保证 $BC=CB$。
 \pr{4.6.4}{证明有理矩阵在复数域相似则在有理数域相似。}
 直接应用例4.6.5.3的扩域不变性证明，取原域 $\Q$。
 \pr{4.6.5}{比较 $A=\operatorname{diag}(1,2,-3)$、$B=\begin{pmatrix}1&1&0\\0&1&2\\0&0&-7\end{pmatrix}$、$C=\operatorname{diag}(-1,2,3)$、$D=\begin{pmatrix}0&1&0\\1&0&0\\0&0&-3\end{pmatrix}$ 的等价、合同、相似关系。}
@@ -1759,7 +1777,7 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 记 $R(A)=\operatorname{im}A$、$N(A)=\ker A$。若 $A\in\K^{m\times n}$，则 $\dim R(A)=\operatorname{rank}A$、$\dim N(A)=n-\operatorname{rank}A$。适型乘积满足 $R(AB)\subseteq R(A)$、$N(B)\subseteq N(AB)$，相应等号分别等价于 $\operatorname{rank}(AB)=\operatorname{rank}A$、$\operatorname{rank}(AB)=\operatorname{rank}B$。列满秩矩阵具有左消去律，行满秩矩阵具有右消去律；若 $A$ 列满秩且 $B$ 行满秩，则 $AXB=0$ 蕴含 $X=0$。
 \subsection{应用举例}
 \ex{4.7.1}{证明秩为 $r$ 的 $m\times n$ 矩阵 $A$ 存在满秩分解 $A=FG$，并说明其唯一性。}
-取 $R(A)$ 的一组基组成 $m\times r$ 矩阵 $F$，将 $A$ 各列的基坐标组成 $r\times n$ 矩阵 $G$，则 $A=FG$，二者秩均为 $r$。若另一满秩分解为 $F_1G_1$，则 $R(F_1)=R(F)$，故 $F_1=FT$，其中 $T$ 可逆。由 $F(G-TG_1)=0$ 得 $G_1=T^{-1}G$。原 MD 将 $F$ 的尺寸误作 $m\times n$；零秩情形可按空矩阵乘积理解。
+取 $R(A)$ 的一组基组成 $m\times r$ 矩阵 $F$，将 $A$ 各列的基坐标组成 $r\times n$ 矩阵 $G$，则 $A=FG$。$F$ 列满秩，而 $r=r(A)\le r(G)\le r$，故 $G$ 行满秩。实际计算可从 $A$ 的行最简形选主元列对应的原矩阵列作 $F$，取行最简形的非零行作 $G$：因为主元列在这些非零行上构成单位矩阵，其他列的坐标恰由非零行给出，逆行变换保持相同列关系。若另一满秩分解为 $F_1G_1$，则 $R(F_1)=R(F)$，故 $F_1=FT$，其中 $T$ 可逆。由 $F(G-TG_1)=0$ 得 $G_1=T^{-1}G$。原 MD 将 $F$ 的尺寸误作 $m\times n$；零秩情形可按空矩阵乘积理解。
 \ex{4.7.2}{证明横拼与竖拼矩阵的秩公式。}
 由 $R(A\ B)=R(A)+R(B)$ 及子空间维数公式，
 \[
@@ -1778,7 +1796,7 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 \ex{4.7.4}{若 $\operatorname{rank}(AB)=\operatorname{rank}B$ 且 $ABC=ABD$，证明 $BC=BD$。}
 由例3直接得结论。另一证法：取 $B=FG$ 满秩分解，则 $\operatorname{rank}(AF)=\operatorname{rank}F=r$，故由 $AFG(C-D)=0$ 左消去 $AF$。乘 $F$ 即得 $B(C-D)=0$。对偶地，若 $\operatorname{rank}(AB)=\operatorname{rank}A$ 且 $KAB=LAB$，则 $KA=LA$。特别地，若 $\operatorname{rank}B=1$ 且 $ABC=0$，写 $B=uv^{\mathrm T}$，则 $(Au)(v^{\mathrm T}C)=0$，故 $AB=0$ 或 $BC=0$。
 \ex{4.7.5}{证明方阵幂的秩最终稳定，且存在 $1\le k\le n$ 使 $\operatorname{rank}A^{k+m}=\operatorname{rank}A^k$ 对全部非负整数 $m$ 成立。}
-令 $V_j=R(A^j)$，则 $V_{j+1}\subseteq V_j$，并有 $V_{j+1}=A V_j$。一旦相邻空间维数相等，空间相等，继续作用 $A$ 即得以后均相等。从 $V_0=\K^n$ 开始至多有 $n$ 次严格下降；若前 $n$ 次均严格下降，则 $V_n=0$。因此最迟于第 $n$ 次稳定。若 $A$ 可逆或为零，直接取 $k=1$。
+令 $V_j=R(A^j)$，则 $V_{j+1}\subseteq V_j$，并有 $V_{j+1}=A V_j$。一旦相邻空间维数相等，空间相等，继续作用 $A$ 即得以后均相等。核空间 $N(A^j)$ 则单调增加；秩零化度定理保证两条链在同一指数稳定。令 $k$ 为首次稳定的非负指数，则 $R(A^k)\cap N(A^k)=\{0\}$：若 $x=A^ky$ 且 $A^kx=0$，则 $A^{2k}y=0$，核已稳定，故 $A^ky=0$。由维数相加得到直和 $\K^n=R(A^k)\oplus N(A^k)$，在前者上 $A$ 可逆，在后者上 $A$ 幂零。从 $V_0=\K^n$ 开始至多有 $n$ 次严格下降；若前 $n$ 次均严格下降，则 $V_n=0$。因此最迟于第 $n$ 次稳定。若 $A$ 可逆或为零，直接取 $k=1$。
 \ex{4.7.6}{证明复方阵满足 $\operatorname{rank}A=\operatorname{rank}A^2$ 的十六个等价条件。}
 为避免重复证明，按原编号列为三组：
 \begin{enumerate}
@@ -1787,10 +1805,10 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 \item[(9)--(16)] $Ax=0$ 与 $A^2x=0$ 同解；$N(A)=N(A^2)$；对任意适型 $B,C$，$A^2B=A^2C\Rightarrow AB=AC$；$A^2B=0\Rightarrow AB=0$；$R(A)\cap N(A)=\{0\}$；$R(A)\oplus N(A)=\C^n$；$R(A)=R(A^2)$；存在 $B$ 使 $A=A^2B$。
 \end{enumerate}
 证明：(1)--(4) 由 Jordan 块的秩及最小多项式的最高指数对应关系得到；对非零特征值块，两次幂均可逆，对零特征值块，秩相等仅当块为一阶。由核空间的包含关系、秩零化度定理、逐列判断及 $A$ 在 $R(A)$ 上的单射性，(9)--(15) 均与 (1) 等价。(16) 是 (15) 的列表示形式，(8) 是其转置的对应形式。
-若 (14) 成立，$A$ 在 $R(A)$ 上是可逆算子，在 $N(A)$ 上为零。定义 $X$ 在前一空间为该限制的逆，在后一空间为零，则满足 (5)。任何满足 (5) 的 $X$ 因可换而保持两空间，在像空间由 $AXA=A$ 确定为逆，在核空间由 $XAX=X$ 确定为零，故唯一，得 (6)。由 $A=XA^2$ 反复代入得 $A=X^{k-1}A^k$，即 (7)，取 $k=2$ 得 (8)。反之 (5) 直接蕴含 $\operatorname{rank}A\le\operatorname{rank}A^2$。以上闭合全部等价条件。原 MD 第(4)、(7)、(12)项的整除号、等号与矩阵字母错误已修正；特别是第(7)项应为 $A=DA^k$ 而非不等号。
+若 (14) 成立，$A$ 在 $R(A)$ 上是可逆算子，在 $N(A)$ 上为零。定义 $X$ 在前一空间为该限制的逆，在后一空间为零，则满足 (5)。任何满足 (5) 的 $X$ 因可换而保持两空间，在像空间由 $AXA=A$ 确定为逆，在核空间由 $XAX=X$ 确定为零，故唯一，得 (6)。由 $A=XA^2$ 反复代入得 $A=X^{k-1}A^k$，即 (7)，取 $k=2$ 得 (8)。反之 (5) 中的可换性及 $AXA=A$ 给出 $A=XA^2$，于是 $\operatorname{rank}A\le\operatorname{rank}A^2$；而反向不等式总成立，因此秩相等。以上闭合全部等价条件。原 MD 第(4)、(7)、(12)项的整除号、等号与矩阵字母错误已修正；特别是第(7)项应为 $A=DA^k$ 而非不等号。
 \ex{4.7.7}{证明秩为 $r$ 的方阵 $P$ 为幂等矩阵的十四个等价条件。}
 原编号对应如下：(1) $P^2=P$；(2) $P$ 在 $R(P)$ 上为恒等；(3) $P$ 相似于 $\operatorname{diag}(I_r,0)$；(4) $I-P$ 相似于 $\operatorname{diag}(0,I_{n-r})$；(5) $\operatorname{rank}P+\operatorname{rank}(I-P)=n$；(6)、(7) 该秩和分别等于横拼、竖拼 $P,I-P$ 的秩；(8)、(9) 二者的列空间交维数为0、交为零空间；(10)、(11) 二者的行空间交维数为0、交为零空间；(12) $P=\sum_{i=1}^rP_i$，各 $P_i$ 为秩一幂等且 $P_iP_j=0$（$i\ne j$）；(13) $P=(I+H)/2,H^2=I$；(14) $P=BC,CB=I_r$，其中 $B,C$ 尺寸为 $n\times r,r\times n$。
-(1)--(4) 由幂等矩阵的像核直和及标准形得到。横拼与竖拼的秩恒为 $n$（两块之和为 $I$），所以 (5)--(11) 由例2等价；列空间交为零蕴含 $P(I-P)=0$（其列同时属于两个像空间），行空间版本取转置。由 (3) 将各 $E_{ii}$ 作相似变换即得 (12)，平方验证反向。取 $H=2P-I$ 验证 (1) 与 (13) 等价。将 (3) 的标准形作满秩分解得 (14)，而 $P^2=B(CB)C=P$ 证明反向。原 MD 写 $IF$ 等于对角块时漏写基矩阵 $F$；Hermite 幂等矩阵的附论正确形式为 $P=U\operatorname{diag}(I_r,0)U^{\mathrm H}$，$U$ 为酉矩阵。
+(1)--(4) 由幂等矩阵的像核直和及标准形得到。横拼与竖拼的秩恒为 $n$（两块之和为 $I$），所以 (5)--(11) 由例2等价；列空间交为零蕴含 $P(I-P)=0$：由于 $P$ 与 $I-P$ 可换，其乘积既可写成 $P(I-P)$ 又可写成 $(I-P)P$，所以各列同时属于两个像空间，只能为零，行空间版本取转置。由 (3) 将各 $E_{ii}$ 作相似变换即得 (12)，平方验证反向。取 $H=2P-I$ 验证 (1) 与 (13) 等价。将 (3) 的标准形作满秩分解得 (14)，而 $P^2=B(CB)C=P$ 证明反向。原 MD 写 $IF$ 等于对角块时漏写基矩阵 $F$；Hermite 幂等矩阵的附论正确形式为 $P=U\operatorname{diag}(I_r,0)U^{\mathrm H}$，$U$ 为酉矩阵。
 \subsection{练习及解析}
 \pr{4.7.1}{比较 $\operatorname{rank}(A+B)$ 与横拼、竖拼矩阵的秩。}
 由于 $R(A+B)\subseteq R(A)+R(B)$，横拼秩等号等价于 $R(A+B)=R(A)+R(B)$，也等价于 $R(A)\subseteq R(A+B)$：后者使 $B=(A+B)-A$ 的每列也在该空间内。原 MD 把横拼写为乘积 $AB$，一般尺寸不匹配。竖拼的等号条件只需将上述全部矩阵换为转置。
@@ -1799,7 +1817,7 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 \pr{4.7.3}{证明八个右消去条件等价。}
 原 (1)--(7) 依次为 $CAB=0\Rightarrow CA=0$、$CAB=DAB\Rightarrow CA=DA$、$x^{\mathrm T}AB=0\Rightarrow x^{\mathrm T}A=0$、$N(B^{\mathrm T}A^{\mathrm T})=N(A^{\mathrm T})$、$\operatorname{rank}(AB)=\operatorname{rank}A$、$\dim R(AB)=\dim R(A)$、$\dim R(B^{\mathrm T}A^{\mathrm T})=\dim R(A^{\mathrm T})$。取转置并应用例3即证。第(8)项 $N(A)+R(B)=\K^n$ 等价于 $A(R(B))=R(A)$：若对任意 $x$ 可取 $y\in R(B)$ 使 $Ax=Ay$，则 $x-y\in N(A)$；反向直接作用 $A$。于是也等价于 (5)。
 \pr{4.7.4}{证明实矩阵满足 $CAA^{\mathrm T}=BAA^{\mathrm T}$ 当且仅当 $CA=BA$。}
-反向显然。令 $X=(C-B)A$，若 $XA^{\mathrm T}=0$，则 $XX^{\mathrm T}=XA^{\mathrm T}(C-B)^{\mathrm T}=0$，实数域上由行向量平方和得 $X=0$。复数域须改用共轭转置。
+反向显然。令 $X=(C-B)A$，若 $XA^{\mathrm T}=0$，则 $XX^{\mathrm T}=XA^{\mathrm T}(C-B)^{\mathrm T}=0$，实数域上由行向量平方和得 $X=0$。复数域须改用共轭转置，否则结论可以失败：取 $A=(1,i)$、$C=(1)$、$B=(0)$，则 $AA^{\mathrm T}=1+i^2=0$，原左式相等，但 $CA=A\ne0=BA$。
 \pr{4.7.5}{核查原书十五项幂等矩阵等价命题。}
 统一记待判断方阵为 $P$、秩为 $r$。原 (1)、(2)、(4)--(6) 分别为 $P^2=P$、$P^{\mathrm H}$ 幂等、$I-P$ 幂等、$I-P$ 在自身像上为恒等、$P$ 在 $R(I-P)$ 上为零；均由转置与 $P(I-P)=0$ 等价。(3) 中 $P^*$ 必须解释为共轭转置而非古典伴随，并假设系数域对共轭封闭；若解释为伴随，取 $P=2I_1$ 即为反例。
 (7)--(10) 是 $P^{\mathrm T}$ 或 $P^{\mathrm H}$、$I-P^{\mathrm T}$、$I-P$、$P$ 分别相似于
@@ -1829,14 +1847,14 @@ $\det(A+B)/\det A=\prod_i(1+\mu_i)\ge1$。等号当且仅当所有 $\mu_i=0$，�
 Q\begin{pmatrix}I_r&L\\M&N\end{pmatrix}P,\qquad
 Q\begin{pmatrix}I_r&L\\M&ML\end{pmatrix}P.
 \]
-块尺寸为 $L:r\times(m-r)$、$M:(n-r)\times r$、$N:(n-r)\times(m-r)$。代入条件 (1) 确定左上块，再代入 (2) 得 $N=ML$。同时在增广块矩阵 $\begin{pmatrix}A&I_m\\I_n&0\end{pmatrix}$ 的前 $m$ 行、前 $n$ 列作初等变换，右上与左下块分别记录 $P,Q$。
+块尺寸为 $L:r\times(m-r)$、$M:(n-r)\times r$、$N:(n-r)\times(m-r)$。代入条件 (1) 确定左上块。具体地，令 $E=\operatorname{diag}(I_r,0)$（矩形），$Y=\begin{psmallmatrix}I_r&L\\M&N\end{psmallmatrix}$，则 $EYE=E$，且 $YEY=\begin{psmallmatrix}I_r&L\\M&ML\end{psmallmatrix}$。故条件 (2) 等价于 $N=ML$，其他自由块不受约束。同时在增广块矩阵 $\begin{pmatrix}A&I_m\\I_n&0\end{pmatrix}$ 的前 $m$ 行、前 $n$ 列作初等变换，右上与左下块分别记录 $P,Q$。
  
 第二类求法：若 $PAQ=\begin{pmatrix}I_r&0\\B&0\end{pmatrix}$，$P$ 是行置换矩阵、$Q$ 可逆，令 $H=(I_r+B^{\mathrm H}B)^{-1}$。则
 \[
 A^{(1,3)}=Q\begin{pmatrix}H&HB^{\mathrm H}\\C&D\end{pmatrix}P,\qquad
 A^{(1,2,3)}=Q\begin{pmatrix}H&HB^{\mathrm H}\\C&CB^{\mathrm H}\end{pmatrix}P.
 \]
-其中 $C,D$ 尺寸分别为 $(n-r)\times r,(n-r)\times(m-r)$。证明：令中间未知块为 $\begin{pmatrix}X_1&X_2\\C&D\end{pmatrix}$，则 (1) 给出 $X_1+X_2B=I_r$，(3) 给出 $X_1=X_1^{\mathrm H}$、$X_2=X_1B^{\mathrm H}$，从而得到 $H,HB^{\mathrm H}$。条件 (2) 再确定 $D=CB^{\mathrm H}$。
+其中 $C,D$ 尺寸分别为 $(n-r)\times r,(n-r)\times(m-r)$。证明：令中间未知块为 $\begin{pmatrix}X_1&X_2\\C&D\end{pmatrix}$，则 (1) 给出 $X_1+X_2B=I_r$，(3) 给出 $X_1=X_1^{\mathrm H}$、$X_2=X_1B^{\mathrm H}$，从而 $X_1(I_r+B^{\mathrm H}B)=I_r$。因为对任意非零 $v$ 有 $v^{\mathrm H}(I_r+B^{\mathrm H}B)v=\|v\|^2+\|Bv\|^2>0$，所以该矩阵可逆，得到 $H,HB^{\mathrm H}$。条件 (2) 等价于 $Y(EY)=Y$（此处 $E=\binom{I_r}{B}(I_r\ 0)$），利用 $H(I+B^{\mathrm H}B)=I$ 计算下块行得 $D=CB^{\mathrm H}$。反向代入可验证三条件全部成立。
  
 第三类求法：若 $QAP=\begin{pmatrix}I_r&B\\0&0\end{pmatrix}$，$P$ 为列置换矩阵、$Q$ 可逆，令 $H=(I_r+BB^{\mathrm H})^{-1}$。取前一方法的共轭转置版本，得到
 \[
@@ -1853,7 +1871,11 @@ C^+=C^{\mathrm H}(CC^{\mathrm H})^{-1},
 \[
 A^+=C^+B^+=C^{\mathrm H}(B^{\mathrm H}AC^{\mathrm H})^{-1}B^{\mathrm H}.
 \]
-因为 $B^+B=CC^+=I_r$，且 $BB^+,C^+C$ 为 Hermite 投影，直接验证 $C^+B^+$ 满足 (1)--(4)。唯一性：任何满足四条件的 $X$，$AX$ 是到 $R(A)$ 的正交投影，$XA$ 是到 $N(A)^\perp$ 的正交投影。由 $X=XAX$，它在 $R(A)^\perp$ 上为零，在 $R(A)$ 上为 $A:N(A)^\perp\to R(A)$ 的逆，故唯一。原 MD 最后一处公式遗漏中间矩阵的逆号，已修正。$A=0$ 时 $A^+=0$。
+因为 $B$ 列满秩、$C$ 行满秩，$B^{\mathrm H}B$ 与 $CC^{\mathrm H}$ 均正定。令 $X=C^+B^+$，则 $B^+B=CC^+=I_r$，因此
+\[
+AX=BB^+,\qquad XA=C^+C,\qquad AXA=A,\qquad XAX=X.
+\]
+前两式右端均为 Hermite 矩阵，故四个 Penrose 条件逐一成立。又 $B^{\mathrm H}AC^{\mathrm H}=(B^{\mathrm H}B)(CC^{\mathrm H})$，求逆时逆转乘积次序，即得第二个公式。唯一性：任何满足四条件的 $X$，由 (1)、(2) 知 $AX,XA$ 幂等，且 $R(AX)=R(A)$、$N(XA)=N(A)$（若 $XAv=0$，则 $Av=AXAv=0$）。再由 (3)、(4) 的 Hermite 性，$AX$ 是到 $R(A)$ 的正交投影，$XA$ 是到 $N(A)^\perp$ 的正交投影。由 $X=XAX$，它在 $R(A)^\perp$ 上为零，在 $R(A)$ 上为 $A:N(A)^\perp\to R(A)$ 的逆，故唯一。原 MD 最后一处公式遗漏中间矩阵的逆号，已修正。$A=0$ 时 $A^+=0$。
  
 第五类求法：群逆存在当且仅当 $\operatorname{rank}A=\operatorname{rank}A^2$，且唯一，证明见例4.7.6。若存在，取任一 $Y\in A^3\{1\}$，则 $A^\#=AYA$：在像核直和基中 $A=\operatorname{diag}(D,0)$，$D$ 可逆，而 $Y$ 的左上块必为 $D^{-3}$，故 $AYA=\operatorname{diag}(D^{-1},0)$。若 $A=A^2B=CA^2$，可取 $Y=B^2C$，在同一基中其左上块为 $D^{-3}$（$B$ 的右上块与 $C$ 的左下块均为零），同样成立。
  
@@ -1861,9 +1883,9 @@ A^+=C^+B^+=C^{\mathrm H}(B^{\mathrm H}AC^{\mathrm H})^{-1}B^{\mathrm H}.
 \subsection{应用举例}
 \ex{4.8.1}{用 $\{1\}$ 逆描述线性方程组 $Ax=b$ 的相容条件与通解。}
 任取 $G\in A\{1\}$。相容当且仅当 $AGb=b$：若 $b=Ax$ 则 $AGb=AGAx=b$，反向取 $x=Gb$。相容时
-$x=Gb+(I_n-GA)y$（$y\in\C^n$）为全部解。因为 $A(I-GA)=0$，且任一解 $x$ 可取 $y=x$ 得到。$I-GA$ 为秩 $n-r$ 的幂等矩阵，其任意 $n-r$ 个独立列构成齐次组基础解系。
+$x=Gb+(I_n-GA)y$（$y\in\C^n$）为全部解。因为 $A(I-GA)=0$，且任一解 $x$ 可取 $y=x$ 得到。$I-GA$ 为秩 $n-r$ 的幂等矩阵，其像正是 $N(A)$：一方面 $A(I-GA)=0$，另一方面 $Av=0$ 时 $(I-GA)v=v$。故其任意 $n-r$ 个独立列构成齐次组基础解系；直接以 $y$ 为参数的式子可能有重复，选该列基后才得到无冗余的 $n-r$ 个自由参数。
 \ex{4.8.2}{证明横拼矩阵的广义逆秩公式。}
-设 $A,B$ 有相同行数，$G\in A\{1\},H\in B\{1\}$。通过可逆块列倍加得到 $(A\ B)\sim_{\rm eq}(A\ (I-AG)B)$。后两块列空间交为零，因为 $I-AG$ 是在 $R(A)$ 上为零、在自身像上为恒等的投影。故
+设 $A,B$ 有相同行数，$G\in A\{1\},H\in B\{1\}$。通过右乘可逆块矩阵 $\begin{psmallmatrix}I&-GB\\0&I\end{psmallmatrix}$，得到 $(A\ B)\sim_{\rm eq}(A\ (I-AG)B)$。后两块列空间交为零，因为 $I-AG$ 是在 $R(A)$ 上为零、在自身像上为恒等的投影。故
 \[
 \operatorname{rank}(A\ B)=\operatorname{rank}A+\operatorname{rank}((I-AG)B)
 =\operatorname{rank}B+\operatorname{rank}((I-BH)A).
@@ -1876,12 +1898,12 @@ $\operatorname{rank}(A\ B)=\operatorname{rank}A+\operatorname{rank}B$、$\dim(R(
 \[
 X=GDH+Y-GAYBH
 \]
-（$Y$ 与 $X$ 同型）。直接代入验证，反向在任一解上令 $Y=X$ 即恢复该解。此条件与所选 $\{1\}$ 逆无关。
+（$Y$ 与 $X$ 同型）。直接代入验证，反向在任一解上令 $Y=X$ 即恢复该解。此条件与所选 $\{1\}$ 逆无关。若 $A$ 为 $m\times n$、$B$ 为 $p\times q$，则相容时解的仿射维数为 $np-r(A)r(B)$：分别将 $A,B$ 化为秩标准形，未知矩阵相应可逆变换后，方程只固定其左上 $r(A)\times r(B)$ 块，其他元素任意。这也说明唯一解当且仅当 $A$ 列满秩且 $B$ 行满秩（未知矩阵具有正尺寸）。
 \ex{4.8.5}{描述 $\{1,3\}$ 逆和 $\{1,4\}$ 逆的全部参数。}
 若 $H\in A\{1,3\}$，则 $AH$ 是到 $R(A)$ 的唯一正交投影，因此 $X\in A\{1,3\}$ 当且仅当 $AX=AH$。由例1逐列求得 $X=H+(I_n-HA)Y$。对偶地，若 $K\in A\{1,4\}$，则 $KA$ 是到 $N(A)^\perp$ 的正交投影，$X\in A\{1,4\}$ 当且仅当 $XA=KA$，通解为 $X=K+Y(I_m-AK)$。
 \ex{4.8.6}{若存在 $D,D_1,D_2$ 使 $D_i\in D\{1\}$、$A=DBD_1,B=D_2AD$，证明 $A,B$ 相似，反之亦然。}
 相似时取可逆 $D$，$D_1=D_2=D^{-1}$。反向令 $PDQ=E=\operatorname{diag}(I_r,0)$，$D_i=QY_iP$，其中 $Y_i=\begin{pmatrix}I_r&L_i\\M_i&N_i\end{pmatrix}$。设 $\widehat B=Q^{-1}BQ$、$\widehat A=PAP^{-1}$，则
-$\widehat A=E\widehat B Y_1$、$\widehat B=Y_2\widehat A E$。故存在块 $K,L$ 使 $\widehat A=\begin{pmatrix}K&L\\0&0\end{pmatrix}$、$\widehat B=\begin{pmatrix}K&0\\M_2K&0\end{pmatrix}$。后者通过下三角可逆块剪切相似于 $\operatorname{diag}(K,0)$。原两式推出 $A,B$ 互相秩不超过对方，故秩相同，因而 $\operatorname{rank}(K\ L)=\operatorname{rank}K$，存在 $C$ 使 $L=KC$。以上三角块剪切同样将 $\widehat A$ 相似化为 $\operatorname{diag}(K,0)$。故结论成立，零秩情形亦包含。
+$\widehat A=E\widehat B Y_1$、$\widehat B=Y_2\widehat A E$。故存在块 $K,L$ 使 $\widehat A=\begin{pmatrix}K&L\\0&0\end{pmatrix}$、$\widehat B=\begin{pmatrix}K&0\\M_2K&0\end{pmatrix}$。后者通过下三角可逆块剪切相似于 $\operatorname{diag}(K,0)$：令 $V=\begin{psmallmatrix}I&0\\M_2&I\end{psmallmatrix}$，则 $\widehat B=V\operatorname{diag}(K,0)V^{-1}$。原两式推出 $A,B$ 互相秩不超过对方，故秩相同，因而 $\operatorname{rank}(K\ L)=\operatorname{rank}K$，存在 $C$ 使 $L=KC$。令 $U=\begin{psmallmatrix}I&C\\0&I\end{psmallmatrix}$，则 $\widehat A=U^{-1}\operatorname{diag}(K,0)U$。故两者相似（无需假设 $K$ 可逆），再结合原变换即得 $A,B$ 相似。故结论成立，零秩情形亦包含。
 \ex{4.8.7}{整理 $G\in A\{1\}$ 的十八个等价条件。}
 设 $A$ 秩为 $r$，固定 $H\in A\{1\}$，记 $P=AG$。原 (1)--(5) 对应：$AGA=A$；$G=H+U-HAUAH$；$G=H+U(I-AH)+(I-HA)W$；对满秩分解 $A=BC$ 有 $CGB=I_r$；在 $A=TES$（$E$ 为矩形秩标准形）下 $G=S^{-1}\begin{pmatrix}I_r&L\\M&N\end{pmatrix}T^{-1}$。
 前两种参数式直接代入得 $AGA=A$；反向令 $U=G-H$，因 $AUA=0$ 即得第二式，再令 $W=UAH$ 得第三式。满秩分解可用左右消去律证明第四式等价；取标准形即可得第五式，原证明误将左上块 $I_r$ 写为0。
@@ -1892,7 +1914,7 @@ $\widehat A=E\widehat B Y_1$、$\widehat B=Y_2\widehat A E$。故存在块 $K,L$
 原 (15)--(18) 分别为 $AG$ 在 $R(A)$ 上为恒等；$AG$ 在 $R(AA^{\mathrm H})$ 上为恒等；$AGAA^{\mathrm H}=AA^{\mathrm H}$；对任意使 $Ax=b$ 相容的 $b$，$Gb$ 是其解。复数域有 $R(AA^{\mathrm H})=R(A)$，因为 $N(AA^{\mathrm H})=N(A^{\mathrm H})$，两像空间包含且维数相同。因此各条件均等价于 $AGA=A$。原 (18) 未限定相容性；若对所有 $b$ 无条件要求成立，则还必须 $A$ 行满秩。
 \ex{4.8.8}{整理 $G\in A\{1,3\}$ 的十一个等价条件。}
 原 (1)、(2) 是 $\{1,3\}$ 逆定义与本节第二类参数式；(3)--(5) 是 $P=AG$ 为秩 $r$ 的 Hermite 幂等矩阵、酉相似于 $\operatorname{diag}(I_r,0)$、$P=TT^{\mathrm H}$ 且 $T$ 具有 $r$ 个标准正交列；(6) 是 $P$ 在 $R(A)$ 上为恒等且 $P^{\mathrm H}$ 在 $R(I_m-P)$ 上为零；(7)、(8) 是 $AG=AH$ 及 $G=H+(I_n-HA)Z$，其中固定 $H\in A\{1,3\}$；(9) 为 $A^{\mathrm H}AG=A^{\mathrm H}$；(10)、(11) 分别要求对任意 $b\in\C^m$，$Gb+(I_n-GA)\xi$（任意 $\xi\in\C^n$）及 $Gb$ 是正规方程 $A^{\mathrm H}Ax=A^{\mathrm H}b$ 的解。
-(1)--(8) 均刻画 $AG$ 为到 $R(A)$ 的正交投影（由例5及谱定理）；特别是 (6) 给出 $P^2=P,P^{\mathrm H}(I-P)=0$，从而 $P=P^{\mathrm H}$。(9) 等价于 $A^{\mathrm H}(I-P)=0$，即 $b-Pb$ 总与 $R(A)$ 正交，而 $Pb\in R(A)$，故亦刻画该投影。由 (9) 可得 $A^{\mathrm H}A(I_n-GA)=0$，故 (10)、(11) 与其等价。原 MD 的 $I_n-AG$ 应为 $I_m-AG$，右端向量 $b$ 为 $m$ 维；$T$ 是相应酉基的前 $r$ 列，若酉相似写成 $U^{\mathrm H}DU$，则取 $U^{\mathrm H}$ 的前 $r$ 列。
+(1)--(8) 均刻画 $AG$ 为到 $R(A)$ 的正交投影（由例5及谱定理）；特别是 (6) 给出 $P^2=P,P^{\mathrm H}(I-P)=0$，从而 $P=P^{\mathrm H}$。(9) 等价于 $A^{\mathrm H}(I-P)=0$，即 $b-Pb$ 总与 $R(A)$ 正交，而 $Pb\in R(A)$，故亦刻画该投影。由 (9) 可得 $A^{\mathrm H}A(I_n-GA)=0$，故 (10)、(11) 与其等价。正规方程总相容，因为 $A^+b$ 即一个解。又正规方程的解恰为最小二乘解：$A^{\mathrm H}(Ax-b)=0$ 说明残差与 $R(A)$ 正交，对任意增量 $z$ 有 $\|A(x+z)-b\|^2=\|Ax-b\|^2+\|Az\|^2$。反向若 $x$ 为最小二乘解，则 $Ax$ 必为 $b$ 在 $R(A)$ 上的正交投影，故满足正规方程。取 $x=A^+b$ 还使其与 $N(A)$ 正交，因此是唯一最小范数的最小二乘解。原 MD 的 $I_n-AG$ 应为 $I_m-AG$，右端向量 $b$ 为 $m$ 维；$T$ 是相应酉基的前 $r$ 列，若酉相似写成 $U^{\mathrm H}DU$，则取 $U^{\mathrm H}$ 的前 $r$ 列。
 \subsection{练习及解析}
 \pr{4.8.1}{证明 $AG,GA$ 均为秩 $r$ 的幂等矩阵，并核对补投影的秩。}
 由 $AGA=A$，二者平方不变，且各自的秩不超过 $r$，而 $r=\operatorname{rank}(AGA)$ 不超过二者的秩，故恰为 $r$。由幂等标准形得 $\operatorname{rank}(I_m-AG)=m-r$、$\operatorname{rank}(I_n-GA)=n-r$。原 MD 将两个补矩阵及秩值连在一起，字面乘积一般尺寸不相容；以上分别为可证结论，并非声称已经恢复扫描原句。
@@ -1908,13 +1930,14 @@ $\widehat A=E\widehat B Y_1$、$\widehat B=Y_2\widehat A E$。故存在块 $K,L$
 \item $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$。$\{1\}$ 逆为 $\begin{pmatrix}a&b\\1&d\end{pmatrix}$；$\{1,2\}$ 逆要求 $b=ad$；$\{1,3\}$ 逆要求 $d=0$；$A^+=\begin{pmatrix}0&0\\1&0\end{pmatrix}$。
 \item $A=\begin{pmatrix}2&0\\2&0\end{pmatrix}$。$\{1\}$ 逆为 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$，$a+b=1/2$；$\{1,2\}$ 逆的第二行是第一行的任意倍；$\{1,3\}$ 逆要求 $a=b=1/4$；$A^+=\begin{pmatrix}1/4&1/4\\0&0\end{pmatrix}$。
 \end{enumerate}
-各参数限制由代入 Penrose 方程得到，四个唯一 Moore--Penrose 逆已逐一用精确矩阵运算核验全部四条件。
+以第三小题为例，$AG=\begin{psmallmatrix}1&d\\0&0\end{psmallmatrix}$、$GA=\begin{psmallmatrix}0&a\\0&1\end{psmallmatrix}$，所以条件 (3)、(4) 分别要求 $d=0,a=0$；又 $GAG=\begin{psmallmatrix}a&ad\\1&d\end{psmallmatrix}$，条件 (2) 要求 $b=ad$。第四小题中 $AG=2\begin{psmallmatrix}a&b\\a&b\end{psmallmatrix}$，Hermite 性结合 $a+b=1/2$ 给出 $a=b=1/4$；$GA=2\begin{psmallmatrix}a+b&0\\c+d&0\end{psmallmatrix}$，条件 (4) 给出 $c+d=0$，再由条件 (2) 使第二行与第一行成比例，只能 $c=d=0$。各参数限制因此均可直接核查；四个 Moore--Penrose 逆已逐一用精确矩阵运算核验全部四条件。
 \pr{4.8.5}{求全部 $\{1,4\}$ 逆。}
 固定 $K\in A\{1,4\}$，由例5，$XA=KA$ 当且仅当 $X\in A\{1,4\}$，通解 $X=K+Y(I_m-AK)$，$Y\in\C^{n\times m}$。
 \pr{4.8.6}{若 $A$ 幂等，证明 $A$ 在 $R(A)$ 上为恒等。}
 取任意 $\alpha=Ax$，则 $A\alpha=A^2x=Ax=\alpha$。
 
 
+% 本轮复审4.5--4.8节：69条例题练习，修订44处。修复4.5.6旧换基矩阵错误；SymPy精确核验修正换基1至12阶、5组谱及正交计算、4组Penrose逆和1组剪切相似；另复核上一轮两个Smith形的全部二阶子式及行列式。原扫描疑点保留，实际编译待验收。
 \chapter{二次型中的常用方法}
 \section{化二次型为平方和的常用方法}
 \subsection{配方法与初等变换法}
