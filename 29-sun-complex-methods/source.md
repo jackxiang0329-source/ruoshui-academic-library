@@ -441,9 +441,9 @@ $|z|=\left|\frac{3+i}{3-i}\right|\left|\frac{2-i}{2+i}\right|=1\cdot1=1$ （共�
 
 (4) 设 $z = x + \mathrm{i}y$ ( $x, y \in \mathbb{R}$ , 且 $x, y$ 不同时为零), 则 $z + \frac{10}{z} = x + \mathrm{i}y + \frac{10}{x + \mathrm{i}y} = \left(x + \frac{10x}{x^2 + y^2}\right) + \mathrm{i}\left(y - \frac{10y}{x^2 + y^2}\right)$ . 由条件知 $y = 0$ 或 $x^2 + y^2 = 10$ .
 
-当 $y = 0$ 时，满足 $1 < x + \frac{10x}{x^2 + y^2} = x + \frac{10}{x} \leqslant 6$ 的 $x$ 不存在.
+当 $y=0$ 时，正实数 $x+10/x\ge2\sqrt{10}>6$，负实数 $x+10/x<0$，故无解。
 
-当 $x^{2} + y^{2} = 10$ 时，由 $1 < x + \frac{10x}{x^2 + y^2} = 2x \leqslant 6$ 知， $\frac{1}{2} < x \leqslant 3$ ，故 $x$ 可取 $1, 2, 3, y$ 可取 $\pm 3, \pm 1$ . 于是，满足条件的复数为
+当 $x^2+y^2=10$ 时，$1\le2x\le6$，整数 $x$ 仅可为1或3，分别有 $y=\pm3$ 或 $\pm1$，故解为
 
 $$
 1 + 3 \mathrm{i}, 1 - 3 \mathrm{i}, 3 + \mathrm{i}, 3 - \mathrm{i}.
@@ -454,7 +454,7 @@ $$
 解 设原式 $= u + \mathrm{i}v$ ，则 $1 + 2x\sqrt{x^2 - 1}\mathrm{i} = u^2 - v^2 + 2\mathrm{i}uv$ ，由
 
 $$
-u ^ {2} + v ^ {2} = 1, 2 u v = 2 x \sqrt {x ^ {2} - 1},
+u^2-v^2=1,\quad 2uv=2x\sqrt{x^2-1},
 $$
 
 解得 $u = \pm x, v = \pm \sqrt{x^2 - 1}$ , 所以
@@ -477,10 +477,10 @@ $$
 
 解 (1) 因为 $|1 - \sqrt{3}i| = 2, \arg(1 - \sqrt{3}i) = -\frac{\pi}{3}$ , 所以 $1 - \sqrt{3}i = 2\left(\cos\frac{\pi}{3} - i\sin\frac{\pi}{3}\right) = 2e^{-i\pi/3}$ .
 
-(2) 因为 $|1 + \mathrm{i}\tan \theta| = \sqrt{1 + \tan^2\theta} = -\sec \theta, \arg z = \frac{3}{2}\pi - \theta$ ，所以，当 $\pi < \theta < 2\pi$ 时，有
+(2) $\theta=3\pi/2$ 时无定义；其他情形 $1+i\tan\theta=e^{i\theta}/\cos\theta$，模为 $|\sec\theta|$。
 
 $$
-\begin{array}{r l} 1 + \mathrm{i} \tan \theta & = - \frac {1}{\sin \theta} \left[ \cos \left(\frac {3}{2} \pi - \theta\right) + \mathrm{i} \sin \left(\frac {3}{2} \pi - \theta\right) \right] \\ & = - \frac {1}{\sin \theta} \mathrm{e} ^ {\mathrm{i} \left(\frac {3}{2} \pi - \theta\right)}. \end{array}
+1+i\tan\theta=\begin{cases}|\sec\theta|e^{i(\theta-\pi)},&\pi<\theta<3\pi/2,\\|\sec\theta|e^{i(\theta-2\pi)},&3\pi/2<\theta<2\pi.\end{cases}
 $$
 
 (3) 因为 $| - \sqrt{12} - 2\mathrm{i}| = \sqrt{12 + 4} = 4, \arg z = -\frac{5}{6}\pi$ ，所以
@@ -495,7 +495,7 @@ $$
 \begin{array}{r l} \frac {(\cos 5 \varphi + \mathrm{i} \sin 5 \varphi) ^ {2}}{(\cos 3 \varphi - \mathrm{i} \sin 3 \varphi) ^ {3}} & = \frac {\left(\mathrm{e} ^ {\mathrm{i} 5 \varphi}\right) ^ {2}}{\left(\mathrm{e} ^ {- \mathrm{i} 3 \varphi}\right) ^ {3}} = \mathrm{e} ^ {\mathrm{i} 1 9 \varphi} \\ & = \cos 1 9 \varphi + \mathrm{i} \sin 1 9 \varphi . \end{array}
 $$
 
-(5) 因为 $|1 - \cos \varphi + \mathrm{i}\sin \varphi| = \sqrt{2(1 - \cos \varphi)} = 2\sin \frac{\varphi}{2}$ , 所以 $\arg (1 - \cos \varphi + \mathrm{i}\sin \varphi) = \arctan \frac{\sin \varphi}{1 - \cos \varphi}$ $= \arctan \left(1 + \frac{\cos \varphi}{\sin \varphi}\right) = \frac{\pi}{2} - \frac{\varphi}{2}$ .
+(5) 模为 $2\sin(\varphi/2)$；当 $0<\varphi\le\pi$ 时，主辐角为 $\pi/2-\varphi/2$，$\varphi=0$ 时为零、辐角未定义。
 故 $1 - \cos \varphi + \mathrm{i}\sin \varphi = 2\sin \frac{\varphi}{2}\left[\cos \left(\frac{\pi}{2} - \frac{\varphi}{2}\right) + \mathrm{i}\sin \left(\frac{\pi}{2} - \frac{\varphi}{2}\right)\right]$ 
 
 $$
@@ -689,7 +689,7 @@ $$
 解 因为 $z^3 - 8 = (z - 2)(z^2 + 2z + 4) = 0$ ，所以 $z = 2$ 或 $z^2 + 2z + 4 = 0$ ，于是
 
 $$
-z ^ {3} + z ^ {2} + 2 z + 2 = 8 + (z ^ {2} + 2 z + 4) - 2 = 8 - 2 = 6.
+z^3+z^2+2z+2=\begin{cases}18,&z=2,\\6,&z^2+2z+4=0.\end{cases}
 $$
 
 例15 解方程 $z^2 - 4\mathrm{i}z - (4 - 9\mathrm{i}) = 0.$ 
