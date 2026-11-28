@@ -197,7 +197,7 @@ $\Gamma$ 为圆环内绕 $\alpha$ 的任何一条正向简单闭曲线，并且�
 
 【例 1】 考察下列级数是否收敛？是否绝对收敛？
 
-(1) $\sum_{n=1}^{\infty}\left(1 - \frac{1}{n^2}\right)\mathrm{e}^{i\frac{\pi}{n}};$ (2) $\sum_{n=1}^{\infty}\frac{1+(-i)^{2n+1}}{n};$ (3) $\sum_{n=1}^{\infty}\frac{n^2}{5^2}(1+2i)^n;$ (4) $\sum_{n=1}^{\infty}\frac{(1+i)^n}{2^{\frac{n}{2}}\cos in}.$ 
+(1) $\sum_{n\ge1}(1-1/n^2)e^{i\pi/n}$；(2) $\sum_{n\ge1}[1+(-i)^{2n+1}]/n$；(3) 原题 OCR 分母为 $5^2$，解答为 $5^n$，两种读法结论不同，见审校稿；(4) $\sum_{n\ge1}(1+i)^n/[2^{n/2}\cos(in)]$。
 
 ## 解题分析 此题考察级数收敛、发散、绝对收敛的判别方法.
 
@@ -296,7 +296,7 @@ $$
 解题过程 (1) 当 $0 < |z| < 1$ 时
 
 $$
-\begin{array}{r l} \frac {z + 1}{z ^ {2} (z - 1)} & = \frac {z - 1 + 2}{z ^ {2} (z - 1)} = \frac {1}{z ^ {2}} (1 + \frac {2}{z - 1}) \\ & = \frac {1}{z ^ {2}} (1 - \frac {2}{1 - z}) = \frac {1}{z ^ {2}} (1 - 2 \sum_ {n = 0} ^ {\infty} z ^ {n}) \\ & = \frac {1}{z ^ {2}} - 2 \sum_ {n = 0} ^ {\infty} z ^ {n - 1} \end{array}
+\frac{z+1}{z^2(z-1)}=\frac1{z^2}-2\sum_{n=0}^{\infty}z^{n-2},\quad 0<|z|<1.
 $$
 
 当 $1 < |z| < +\infty$ 时， $|\frac{1}{z}| < 1$ 
@@ -306,7 +306,7 @@ $$
 $$
 
 $$
-(2) \frac {z ^ {2} - 2 z + 5}{(z - 2) (z ^ {2} + 1)} = \frac {1}{z - 2} - \frac {2}{z ^ {2} + 1}
+\frac{z^2-2z+5}{(z-2)(z^2+1)}=\frac1{z-2}-\frac2{z^2+1}.
 $$
 
 当 $1 < |z| < 2$ 时
@@ -316,11 +316,11 @@ $$
 $$
 
 $$
-\therefore \frac {1}{z - 2} = - \frac {\frac {1}{2}}{1 - \frac {z}{2}} = - \sum_ {n = 1} ^ {\infty} \frac {z ^ {n}}{2 ^ {n + 1}}
+\frac1{z-2}=-\sum_{n=0}^{\infty}\frac{z^n}{2^{n+1}},\quad |z|<2.
 $$
 
 $$
-\begin{array}{r l} \frac {2}{z ^ {2} + 1} & = \frac {2}{z ^ {2}} \cdot \frac {1}{1 + \frac {1}{z ^ {2}}} = \frac {2}{z ^ {2}} \sum_ {n = 0} ^ {\infty} (- 1) ^ {n} \frac {1}{z ^ {2 n}} \\ & = 2 \sum_ {n = 0} ^ {\infty} (- 1) ^ {n} \frac {1}{z ^ {2 n + 2}} \\ \therefore \frac {z ^ {2} - 2 z + 5}{(z - 2) (z ^ {2} + 1)} & = 2 \sum_ {n = 0} ^ {\infty} (- 1) ^ {n + 1} \frac {1}{z ^ {2 n + 2}} - \sum_ {n = 1} ^ {\infty} \frac {z ^ {n}}{2 ^ {n + 1}} \end{array}
+\frac{z^2-2z+5}{(z-2)(z^2+1)}=-\sum_{n=0}^{\infty}\frac{z^n}{2^{n+1}}+2\sum_{n=0}^{\infty}(-1)^{n+1}z^{-2n-2},\quad 1<|z|<2.
 $$
 
 【例 5】 求下列幂级数的收敛半径.
@@ -332,7 +332,7 @@ $$
 解题分析 本题有 $a_{n} = 0$ 的情形, 不能套用公式
 
 $$
-R = \lim _ {n \to \infty} \left| \frac {a _ {n}}{a _ {n + 1}} \right| \quad \text {或} \quad \frac {1}{R} = \lim _ {n \to \infty} \sqrt [ n ]{| a _ {n} |}.
+R=\lim_{n\to\infty}|a_n/a_{n+1}|\text{（极限存在且最终分母非零时）},\qquad R^{-1}=\limsup_{n\to\infty}|a_n|^{1/n}.
 $$
 
 但仍可用比值收敛法或根值收敛法求收敛半径.
