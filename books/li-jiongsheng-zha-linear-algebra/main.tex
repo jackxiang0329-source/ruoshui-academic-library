@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--4239行；累计26708源行，本轮新增1690源行（附录第二、三讲 A2.1--A3.3）。下一断点401--600第4240行（附录第四讲）。校订对偶空间、双线性形式、伴随与共轭算子、标准正交基及特征限制；原图与历史待核项目、实际编译仍待验。
+源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--4827行；累计27296源行，本轮新增588源行（附录 A4.1--A4.2）。下一断点401--600第4828行（有限生成模分解）。校订 Noether 模、Hilbert 基定理、无挠性及自由子模证明；原图与历史待核项目、实际编译仍待验。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -5010,6 +5010,64 @@ $\dim\operatorname{im}\tau^\times=\dim V-\dim\ker\tau$。
 (4) $T-\lambda I$ 仍正规，故 $(T-\lambda I)^k=0$ 蕴涵 $T=\lambda I$。
 (5) 若 $Tv=\lambda v$，则 $T^*v=\bar\lambda v$。将(2)应用于正规算子 $T-\lambda I$ 即得。
 
-% SOURCE_PROGRESS: 401-600.md through line 4239; next source line 4240 (appendix lecture 4).
+% SOURCE_PROGRESS: 401-600.md through line 4827; next source line 4828 (A4.3).
 % IMAGE_REVIEW: 401-600.md chapter 9 closing image and appendix lecture 1 closing image not yet inspected.
+
+\chapter{主理想整环上的模及其分解}
+\section{环上的模的基本概念}
+以下环均为有单位元的非零交换环。设 $V$ 是域 $\mathbb F$ 上的向量空间，$T\in\mathcal L(V)$。定义 $p(x)v=p(T)v$，则多项式代入算子的加法、乘法性质使 $V$ 成为 $\mathbb F[x]$-模。这是本讲及下一讲的出发点。
+
+\entry{定义A4.1.1} $R$-模 $M$ 是带有 $R\times M\to M$ 的标量乘法的 Abel 群，且对 $r,s\in R$、$u,v\in M$ 满足
+\[
+ r(u+v)=ru+rv,\quad (r+s)u=ru+su,\quad
+ (rs)u=r(su),\quad 1u=u.
+\]
+域上的模就是向量空间；$\mathbb Z$-模就是 Abel 群，整数倍由重复加法定义。矩阵集合 $\mathcal M_{m,n}(R)$ 在逐项运算下是模，$R$ 本身以环乘法成为模。特别地，$\mathbb F[x]$ 是主理想整环。原稿定义中的标量域应为 $R$ 而非 $\mathbb F$。
+
+\entry{子模、直和及生成} 非空子集 $S\subseteq M$ 为子模当且仅当 $ru+sv\in S$ 对所有 $r,s\in R$ 及 $u,v\in S$ 成立。由此直接验证交 $S\cap T$ 与和 $S+T$ 为子模；$R$ 的子模正是其理想。
+若 $M=\sum_{i=1}^n S_i$，且每个 $v$ 的分解 $v=\sum_i v_i$（$v_i\in S_i$）按固定指标唯一，则写作 $M=\bigoplus_i S_i$；不允许任意交换分量所属的子模。等价条件为 $S_i\cap\sum_{j\ne i}S_j=0$ 对每个 $i$ 成立：两种分解相减即证充分性，必要性由零元分解的唯一性得到。若 $M=S\oplus T$，则 $T$ 为 $S$ 的补。
+子集 $E$ 的所有有限线性组合组成 $\operatorname{span}_R E$，亦即包含 $E$ 的最小子模；空和为零。若 $M=\operatorname{span}_R E$，称 $E$ 为生成集；有限生成集对应有限生成模。$Rv$ 称由 $v$ 生成的循环子模。
+
+\entry{线性无关与基} 若取 $E$ 中任意有限个互不相同的元素 $v_i$，关系 $\sum_i r_i v_i=0$ 均蕴涵所有 $r_i=0$，则称 $E$ 线性无关。生成且线性无关的集合称基；等价于每个元素有唯一的有限支撑系数族。零模以空集为基。
+\entry{定义A4.1.2} 映射 $f:M\to N$ 为 $R$-同态，若 $f(ru+sv)=rf(u)+sf(v)$。同态集合记 $\operatorname{Hom}_R(M,N)$；自身同态称自同态，单射、满射及双射同态分别称单同态、满同态及同构。核 $\ker f=\{v:f(v)=0\}$ 和像 $\operatorname{im}f=f(M)$ 分别是 $M,N$ 的子模。
+\entry{定义A4.1.3} 具有基的模称自由模，其基的基数称秩。以下证明秩不依赖基的选取。
+\entry{商模与商环} 若 $S\le M$ 为子模，陪集集合 $M/S$ 上定义
+\[
+ (u+S)+(v+S)=u+v+S,\qquad r(u+S)=ru+S.
+\]
+改变代表元只使结果相差 $S$ 中元素，故定义良好；零元为 $S$。若 $I$ 为环 $R$ 的理想，商环 $R/I$ 另有乘法 $(a+I)(b+I)=ab+I$；改变两代表元所得差为 $a(b-b')+(a-a')b'\in I$。
+
+\entry{引理A4.1.1} 对真理想 $Q$，$R/Q$ 为域当且仅当 $Q$ 是极大理想。
+证明：若商为域，任一严格包含 $Q$ 的理想 $J$ 含 $r\notin Q$，存在 $s$ 使 $sr-1\in Q$，故 $1\in J$，即 $J=R$。反之若 $Q$ 极大，则 $r\notin Q$ 蕴涵 $Q+(r)=R$，于是 $1=sr+q$，故 $r+Q$ 可逆。
+\entry{引理A4.1.2} 非零含幺交换环有极大理想。证明：真理想集合非空且任意非空全序子族的并仍为理想，并不含 $1$，故为真理想。空链也有上界 $(0)$。由 Zorn 引理得极大理想。这里必须排除零环，且 Zorn 引理使用任意链而非仅可数链。
+\entry{定理A4.1.1} 自由 $R$-模的任意两个基具有相同基数。
+证明：取极大理想 $Q$，令 $QM$ 为所有有限和 $\sum_i q_i v_i$（$q_i\in Q$）组成的子模。商 $M/QM$ 是 $R/Q$ 上向量空间，标量乘法为 $(r+Q)(u+QM)=ru+QM$；良定义性来自
+\[
+ ru-r'u'=(r-r')u'+r(u-u')\in QM.
+\]
+若 $\mathcal B$ 为 $M$ 的基，则 $QM$ 恰由相对于 $\mathcal B$ 所有系数属于 $Q$ 的元素组成。一方面展开有限和得到必要性，另一方面直接写成这样的和得到充分性。因此各 $b+QM$ 互不相同且非零，形成商空间的基，生成性由 $\mathcal B$ 的生成性得到，线性无关性由系数属于 $Q$ 得到。于是 $|\mathcal B|=\dim_{R/Q}M/QM$。
+\entry{定理A4.1.2} 两个自由 $R$-模同构当且仅当秩相同。证明：同构保持基；反之基之间的双射通过有限线性组合唯一扩张为同构。秩为 $n$ 的自由模同构于 $R^n$。
+
+\entry{定义A4.1.4、定理A4.1.3} 模满足子模升链条件（ACC），指每个子模升链 $S_1\subseteq S_2\subseteq\cdots$ 最终稳定。此条件等价于每个子模有限生成，满足者称 Noether 模。
+证明：若每个子模有限生成，则升链的并是子模；其有限个生成元同在某个 $S_k$ 中，故从 $k$ 起稳定。反之，若某子模不能有限生成，从零子模开始反复取尚未生成的元素，就得到永不稳定的严格升链，矛盾。
+\entry{定义A4.1.5、定理A4.1.4} 环的理想升链条件等价于每个理想有限生成；满足者称 Noether 环。直接将上一定理应用于 $R$-模 $R$ 即得。域及主理想整环均为 Noether 环。
+\entry{定理A4.1.5} Noether 环上的有限生成模是 Noether 模。
+证明：先对 $n$ 归纳证明 $R^n$ 的每个子模 $S$ 有限生成。$n=0$ 显然。取末坐标投影 $\pi:S\to R$，其核同构于 $R^{n-1}$ 的子模，归纳得有限生成元 $u_1,\ldots,u_k$。像为理想，取有限生成元 $b_1,\ldots,b_t$，在 $S$ 中分别选原像 $v_1,\ldots,v_t$。任意 $w\in S$ 的末坐标可写成 $\sum_j c_jb_j$，则 $w-\sum_j c_jv_j\in\ker\pi$，故两组元素共同生成 $S$。注意一般 Noether 环的理想不一定是主理想，核的生成元数也未必不超过 $n-1$；原稿在此误用了主理想整环的性质。
+若 $M$ 由 $n$ 个元素生成，存在满同态 $f:R^n\to M$。任意子模 $N\le M$ 的原像有限生成，其生成元的像生成 $N$。证毕。
+\entry{定理A4.1.6（Hilbert 基定理）} 若 $R$ 为 Noether 环，则 $R[x]$ 亦为 Noether 环。
+证明：对理想 $I\subseteq R[x]$，令 $L_j$ 为次数不超过 $j$ 的 $I$ 中多项式的 $x^j$ 系数全体。系数映射的加法和数乘性质表明 $L_j$ 为理想；乘以 $x$ 得 $L_j\subseteq L_{j+1}$。取 $d$ 使 $L_d=L_{d+1}=\cdots$。对 $0\le j\le d$，取 $L_j$ 的有限生成元 $a_{ji}$（零理想取空集），选次数不超过 $j$ 的 $f_{ji}\in I$ 使其 $x^j$ 系数为 $a_{ji}$。记这些多项式的有限集合为 $E$。若 $f\in I$ 非零，$\deg f=n$，令 $j=\min(n,d)$；其首项系数属 $L_j$，写成 $\sum_i c_i a_{ji}$。则
+\[
+ h=f-\sum_i c_i x^{n-j}f_{ji}\in I,\qquad \deg h<n.
+\]
+从零多项式开始归纳，得 $h$ 及 $f$ 属于 $E$ 生成的理想。故 $I=(E)$，证毕。证明不要求 $R$ 为整环。
+
+\section{主理想整环上的模}
+一般模与向量空间的八项差异可由下列例子看清：（1）$\mathbb Z/2\mathbb Z$ 无非零线性无关元；（2）$2\mathbb Z$ 在 $\mathbb Z$ 中无直和补；（3）环 $\mathbb F[x_1,x_2,\ldots]$ 自身是循环模，但理想 $(x_1,x_2,\ldots)$ 非有限生成，因为有限个多项式只涉及有限多个变量；（4）$\{2,3\}\subset\mathbb Z$ 线性相关，但无一可由另一个整倍数表示；（5）同一集合是 $\mathbb Z$ 的极小生成集而非基，$\{2\}$ 是极大线性无关集却不生成 $\mathbb Z$；（6）$R=\mathbb Z/4\mathbb Z$ 的自由模 $R$ 的子模 $2R$ 与商模 $R/2R$ 均非自由（均有两个元素）；（7）在 $\mathbb Z/2\mathbb Z$ 中非零整数 $2$ 与非零元素 $\bar1$ 的积为零；（8）自由模 $\mathbb Z$ 中 $\{2\}$ 不可扩充成基，生成集 $\{2,3\}$ 不含基。主理想整环上的模有较好的结构。
+\entry{定理A4.2.1} 主理想整环 $R$ 上自由模的子模自由且秩不超过原模秩。原书仅证明有限秩情形，以下也限于有限秩；无限秩结论需另用超限归纳。
+证明：设 $S\le R^n$，对 $n$ 归纳，$n=0$ 显然。令 $\pi:S\to R$ 为末坐标投影。核 $K$ 同构于 $R^{n-1}$ 的子模，按归纳假设自由且秩 $k\le n-1$。像为主理想 $(a)$。若 $a=0$，则 $S=K$；否则选 $v\in S$ 使 $\pi(v)=a$。任意 $w\in S$ 满足 $\pi(w)=ra$，故 $w-rv\in K$；而 $rv\in K$ 蕴涵 $ra=0$，因 $R$ 是整环且 $a\ne0$，得 $r=0$。因此 $S=K\oplus Rv$，且 $Rv\cong R$，秩 $k+1\le n$。
+\entry{定义A4.2.1} 设 $R$ 为整环。若 $v\in M$ 被某个非零 $r\in R$ 零化，则称 $v$ 为挠元。全体挠元记为 $\operatorname{Tor}M$。若 $\operatorname{Tor}M=0$，称无挠模；若 $\operatorname{Tor}M=M$，称挠模。原稿“无挠元”应理解为无非零挠元。
+证明 $\operatorname{Tor}M$ 为子模：若 $au=bv=0$ 且 $a,b\ne0$，则 $ab(ru+sv)=0$，且 $ab\ne0$。商 $M/\operatorname{Tor}M$ 无挠：若 $r(w+\operatorname{Tor}M)=0$ 且 $r\ne0$，则存在 $s\ne0$ 使 $srw=0$，故 $w\in\operatorname{Tor}M$。整环上自由模无挠，因为基展开系数唯一。无挠模未必自由，例如作为 $\mathbb Z$-模的 $\mathbb Q$：任意两非零有理数整线性相关，而任一元素不能生成 $\mathbb Q$。
+\entry{定理A4.2.2} 主理想整环上的有限生成无挠模自由。
+证明：零模显然。取非零有限生成元中的极大线性无关子集 $u_1,\ldots,u_k$，其余生成元记 $v_i$。对每个 $v_i$ 存在关系 $a_iv_i+\sum_j r_{ij}u_j=0$，且 $a_i\ne0$（否则与 $u_j$ 无关矛盾）。令 $a=\prod_i a_i$，空积为 $1$；由整环性质 $a\ne0$，且 $av_i\in U=\sum_j Ru_j$，所以 $aM\subseteq U$。$U$ 是有限秩自由模，由定理A4.2.1知 $aM$ 自由。乘以 $a$ 的映射 $M\to aM$ 由无挠性为单射，按定义为满射，故 $M\cong aM$ 自由。证毕。
+
 \end{document}
