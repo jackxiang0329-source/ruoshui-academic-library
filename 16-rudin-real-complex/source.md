@@ -292,7 +292,7 @@ $$
 \mathrm{e} ^ {\mathrm{i} y} = (u + \mathrm{i} v) ^ {4} = u ^ {4} - 6 u ^ {2} v ^ {2} + v ^ {4} + 4 \mathrm{i} u v \left(u ^ {2} - v ^ {2}\right)\tag{12}
 $$
 
-仅当 $u^2 = v^2$ 时，(12)的右边才是实数；由于 $u^2+v^2=1$，此时必有 $u^2 = v^2 = \frac{1}{2}$ 时才成立，因此(12)表明
+仅当 $u^2 = v^2$ 时，(12)的右边才是实数；由于 $u^2+v^2=1$，此时必有 $u^2 = v^2 = \frac{1}{2}$，因此(12)表明
 
 $$
 \mathrm{e} ^ {\mathrm{i} y} = - 1 \neq 1.
@@ -10626,7 +10626,7 @@ $$
 \frac {1}{\pi} \varphi_ {A} (s) = 1 - \frac {1}{2 \pi} \int_ {0} ^ {\pi} \exp (\mathrm{i} s A \mathrm{e} ^ {\mathrm{i} \theta}) \mathrm{d} \theta .\tag{4}
 $$
 
-(4) 
+
 
 注意到
 
