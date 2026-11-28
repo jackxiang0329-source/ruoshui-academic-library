@@ -359,7 +359,7 @@ $$
 \frac {2 \left| z _ {1} - z _ {2} \right|}{\sqrt {\left(1 + \left| z _ {1} \right| ^ {2}\right) \left(1 + \left| z _ {2} \right| ^ {2}\right)}}
 $$
 
-证：如(图1.3)，设复球面上的两点 $P_{1}, P_{2}$ 的坐标分别为 $(\xi_{1}, \eta_{1}, \xi_{1}), (\xi_{2}, \eta_{2}, \zeta_{2})$ ，球极为 $N(0, 0, 1)$ 。
+证：设两点坐标为 $(\xi_1,\eta_1,\zeta_1),(\xi_2,\eta_2,\zeta_2)$，北极 $N=(0,0,1)$。
 
 又设复平面上与 $P_{1}P_{2}$ 对应的点分别为 $z_{1}(x_{1},y_{1},0)$ ， $z_{2}(x_{2},y_{2},0)$ 。
 
@@ -379,12 +379,12 @@ $$
 又由于 $N, P_{1}, z_{1}$ 在一条直线上
 
 $$
-\therefore \frac {\xi_ {1} - 0}{x _ {1} - 0} = \frac {\eta_ {1} - 0}{y _ {1} - 0} = \frac {\xi_ {1} - 1}{0 - 1},
+(\xi_1,\eta_1,\zeta_1)=(s x_1,s y_1,1-s),\quad s=\frac{2}{1+|z_1|^2}
 $$
 
-故 $x_{1} = \frac{\xi}{1 - \xi_{1}},\quad y_{1} = \frac{\eta_{1}}{1 - \xi_{1}}.$ 
+故 $x_1=\xi_1/(1-\zeta_1),\ y_1=\eta_1/(1-\zeta_1)$。
 
-又因 $|z_{1}|^{2} = x_{1}^{2} + y_{1}^{2} = \frac{\xi_{1}^{2} + \eta_{1}^{2}}{(1 - \xi_{1})^{2}} = \frac{1 - \xi_{1}^{2}}{(1 - \xi_{1})^{2}}$ $= \frac{1 + \xi_{1}}{1 - \xi_{1}},$ 
+又 $|z_1|^2=(\xi_1^2+\eta_1^2)/(1-\zeta_1)^2=(1+\zeta_1)/(1-\zeta_1)$。
 
 $$
 \therefore \quad \zeta_ {1} = \frac {\left| z _ {1} \right| ^ {2} - 1}{1 + \left| z _ {1} \right| ^ {2}}.
@@ -399,13 +399,13 @@ $$
 $$
 
 $$
-\zeta_ {2} = \left| \frac {z _ {2}}{z _ {2}} \right| ^ {2} - 1 + 1.
+\zeta_2=\frac{|z_2|^2-1}{1+|z_2|^2}.
 $$
 
 由两点间的距离公式得；
 
 $$
-\begin{array}{r l} \left| P _ {1} P _ {2} \right| & = \sqrt {\left(\xi_ {2} - \xi_ {1}\right) ^ {2} + \left(\eta_ {2} - \eta_ {1}\right) ^ {2} + \left(\zeta_ {2} - \zeta_ {1}\right) ^ {2}} \\ & = \sqrt {2 \left(- \xi_ {1} \xi_ {2} - \eta_ {1} \eta_ {2} - \zeta_ {1} \zeta_ {2}\right)} \\ & = \sqrt {\frac {4 \left[ \left| z _ {1} \right| ^ {2} + \left| z _ {2} \right| ^ {2} - 2 \operatorname{Re} (z _ {1} z _ {2}) \right]}{\left(1 + \left| z _ {1} \right| ^ {2}\right) \left(1 + \left| z _ {2} \right| ^ {2}\right)}} \\ & = \sqrt {\frac {2 ^ {2} \left| z _ {1} - z _ {2} \right| ^ {2}}{\left(1 + \left| z _ {1} \right| ^ {2}\right) \left(1 + \left| z _ {2} \right| ^ {2}\right)}} \\ & = \frac {2 \left| z _ {1} - z _ {2} \right|}{\sqrt {(1 + \left| z _ {1} \right|) ^ {2} (1 + \left| z _ {2} \right| ^ {2})}}. \end{array}
+\begin{aligned}|P_1-P_2|^2&=2-2(\xi_1\xi_2+\eta_1\eta_2+\zeta_1\zeta_2)\\&=\frac{4(|z_1|^2+|z_2|^2-2\operatorname{Re}(z_1\bar z_2))}{(1+|z_1|^2)(1+|z_2|^2)}\\&=\frac{4|z_1-z_2|^2}{(1+|z_1|^2)(1+|z_2|^2)}.\end{aligned}
 $$
 
 14. 满足下列条件的点 $z$ 所组成的点集是什么？如果是区域，是单连通区域还是多连通区域？
@@ -500,13 +500,13 @@ $$
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/8607bbb3-0b47-4ce1-ab51-da6f2b04f527/6ea39aea02a08b5a6d05e75fc46221b7d585d7ff67345026acfac01553307f85.jpg)
 
 
-解：上式可化为 $|z - 1| \leqslant \frac{1}{2} |z + 1|$ ，由此可得： $(x + \frac{5}{3})^2 + y^2 \geqslant (\frac{4}{3})^2$ 。
+按原解所指分式 $|(z+1)/(z-1)|\le2$，平方配方得 $(x-5/3)^2+y^2\ge(4/3)^2$；原题分式排版待核。
 
 
 图 (1.10)
 
 
-因此满足条件的一切点 $z$ 所组成的点集是以 $-\frac{5}{3}$ 为圆心， $\frac{4}{3}$ 为半径的圆盘外所有点的集合(图1.11)。它是闭区域。
+故为圆心 $5/3$、半径 $4/3$ 的闭圆外部；不是开区域。原图待核。
 
 $$
 0 <   a r g (z - 1) <   \frac {\pi}{4},
