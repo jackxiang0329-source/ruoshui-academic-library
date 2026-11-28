@@ -5682,7 +5682,7 @@ $g(\xi)=e^{\ii\theta}\xi$，即
 $f(z)=e^{\ii\theta}(z-a)/(1-\bar a z)$。
 
 
-% source.md 13227--14670：第八章四节、例8.1--8.16及两组习题。
+% source.md 13227--14661：第八章四节、例8.1--8.16及两组习题。
 \chapter{解析延拓}
 \section{解析元素与幂级数延拓}
 设 $D\subset G$ 为区域，$f$ 在 $D$ 全纯。
@@ -6264,5 +6264,321 @@ $A/(1+a)=-\ii h/\pi$、$-\ii A\sqrt a/(1+a)=-H/\pi$；
 但仅由局部保角和边界位移尚不能断定图示区域及整体单叶性；
 待取得原图后，应核对各边界射线、素端次序和像域，
 并用边界绕数或直接反函数完成满射单射证明。
+
+
+% source.md 14662--末尾：第九章调和函数、例9.1--9.2及两组九题。
+\chapter{调和函数}
+\section{平均值定理与极值原理}
+称实值 $C^2$ 函数 $u$ 在区域 $D$ 调和，若
+$\Delta u=u_{xx}+u_{yy}=0$。
+在每个圆盘内可取全纯函数 $f=u+\ii v$；
+这是因为 $-u_y\,dx+u_x\,dy$ 为闭一形式，
+在单连通圆盘内具有原函数 $v$。
+在多连通区域内，全局共轭调和函数未必存在。
+
+\begin{theorem}[圆周平均值]
+若 $u$ 在 $|z-a|<R$ 调和，且连续到闭圆，
+则
+\[
+ u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+Re^{\ii\theta})\,d\theta .
+\]
+\end{theorem}
+\begin{proof}
+先在半径 $r<R$ 的圆周上对局部全纯函数 $u+\ii v$
+使用 Cauchy 平均值公式，取实部即可。
+令 $r\uparrow R$，由 $u$ 在闭圆上一致连续取极限。
+不需要假设共轭函数 $v$ 也连续到圆周。
+再乘以 $r$ 并积分，得到面积平均值
+$u(a)=(\pi R^2)^{-1}\int_{|z-a|<R}u(z)\,dA$。
+\end{proof}
+
+\begin{theorem}[强极值原理]
+若调和函数在连通区域内部达到最大值或最小值，
+则为常数。若区域有界，函数连续到闭域，
+则最大值与最小值可在边界取得。
+\end{theorem}
+\begin{proof}
+若 $u(a)=M=\max_Du$，则小圆周上 $M-u\ge0$，
+且由平均值公式其积分为零。连续性迫使 $u=M$
+在所有充分小同心圆周上成立，故在 $a$ 的邻域恒等于 $M$。
+集合 $\{z\in D:u(z)=M\}$ 于是既开又闭，且非空，
+由连通性等于 $D$。对 $-u$ 同理。
+有界区域的闭包紧，连续函数达到极值；
+若非常数，则极值点不能在内部。
+此证明不需要人为对多连通域加割线，
+也避免只证明某个割开子域上的常值而遗漏全域结论。
+\end{proof}
+
+\section{Poisson 积分与 Dirichlet 问题}
+\subsection{圆盘的 Poisson 核}
+令 $\zeta=Re^{\ii\theta}$，$z=re^{\ii\varphi}$，
+$0\le r<R$。Poisson 核为
+\[
+ P_R(z,\zeta)=\operatorname{Re}\frac{\zeta+z}{\zeta-z}
+ =\frac{R^2-r^2}{R^2-2Rr\cos(\theta-\varphi)+r^2}.
+\]
+它为正，且平均值为一。事实上
+$(\zeta+z)/(\zeta-z)=1+2\sum_{n\ge1}(z/\zeta)^n$，
+在每个固定小圆上一致绝对收敛，
+逐项积分只保留常数项。
+若 $f$ 在圆盘全纯且连续到边界，Cauchy 公式及
+对圆外对称点 $R^2/\bar z$ 的 Cauchy 型积分为零给出
+\[
+ f(z)=\frac1{2\pi}\int_0^{2\pi}
+                  f(Re^{\ii\theta})P_R(z,Re^{\ii\theta})\,d\theta .
+\]
+在 $z=0$ 处直接使用平均值式。
+若仅 $u=\operatorname{Re}f$ 连续到闭圆，
+应先在半径 $s<R$ 的圆使用上述等式，再令 $s\uparrow R$。
+于是
+\[
+ \boxed{u(re^{\ii\varphi})=\frac1{2\pi}\int_0^{2\pi}
+       u(Re^{\ii\theta})P_R(z,Re^{\ii\theta})\,d\theta}.
+\]
+取 $r=0$ 即退化为平均值公式。
+
+\subsection{连续边界数据的存在唯一性}
+给定单位圆周上的实连续函数 $g$，
+定义
+\[
+ U(z)=\frac1{2\pi}\int_0^{2\pi}
+                g(e^{\ii\theta})P_1(z,e^{\ii\theta})\,d\theta .
+\]
+Schwarz 积分
+\[
+ F(z)=\frac1{2\pi}\int_0^{2\pi}
+       g(e^{\ii\theta})
+       \frac{e^{\ii\theta}+z}{e^{\ii\theta}-z}\,d\theta
+\]
+在圆盘内全纯，因为积分核及其任意阶导数
+在每个紧子圆盘上有统一上界，可以在积分号下求导。
+$U=\operatorname{Re}F$，故调和。
+且 $\min g\le U\le\max g$，来自核的正性和单位质量。
+
+为证明完整的边界极限，固定 $\zeta_0$ 在圆周。
+任给 $\epsilon>0$，由连续性取 $\delta>0$，
+使 $|\zeta-\zeta_0|<2\delta$ 时
+$|g(\zeta)-g(\zeta_0)|<\epsilon$。
+当 $|z-\zeta_0|<\delta$ 时，远弧上 $|\zeta-z|\ge\delta$，
+故
+\[
+ |U(z)-g(\zeta_0)|
+ \le \epsilon+
+     2\|g\|_\infty\frac{1-|z|^2}{\delta^2}\to\epsilon
+\]
+（右侧的第二项趋零）。令 $\epsilon\downarrow0$，
+得到从圆内任意方向趋近的边界值。
+用弦距而非未经取模的辐角差，避免在 $0$ 与 $2\pi$
+交界处出现错误估计。
+由极值原理，任意两个连续到闭圆的解之差为零，
+因此圆盘 Dirichlet 问题有唯一解。
+一般有界区域的连续闭域解也至多一个，
+但存在性需要边界正则性等条件。
+
+\subsection{上半平面的 Poisson 积分}
+设 $g:\mathbb R\to\mathbb R$ 有界连续。
+令 $z=x+\ii y$、$y>0$，定义
+\[
+ \boxed{U(x,y)=\frac1\pi\int_{\mathbb R}
+       \frac{y\,g(t)}{(t-x)^2+y^2}\,dt}.
+\]
+核非负且 $\int_{\mathbb R} y/((t-x)^2+y^2)\,dt=\pi$。
+它是 $1/(t-z)$ 的虚部。
+在上半平面的每个紧集上，核及前两阶偏导
+可用 $C/(1+t^2)$ 一致控制：对有界 $t$ 由 $y$ 的正下界，
+对大 $|t|$ 由 $|t-x|\asymp|t|$ 直接估计。
+故可在积分号下求二阶导数，$\Delta U=0$。
+对固定 $x_0$，取邻域 $|t-x_0|<2\delta$
+使 $|g(t)-g(x_0)|<\epsilon$。
+若 $|x-x_0|<\delta$，远部质量至多
+\[
+ \frac1\pi\int_{|t-x|\ge\delta}
+                 \frac{y}{(t-x)^2}\,dt=\frac{2y}{\pi\delta}.
+\]
+由此 $U(x,y)\to g(x_0)$，而不局限于垂直趋近。
+若 $g$ 分段连续且有界，则同一结论在其连续点成立。
+
+公式也可由圆盘共形映射推导。
+固定 $z$，令 $B(\zeta)=(\zeta-z)/(\zeta-\bar z)$；
+当 $\zeta=t\in\mathbb R$ 时 $B(t)=e^{\ii\tau(t)}$。
+对数微分得
+\[
+ d\tau=\frac{2y}{(t-x)^2+y^2}\,dt .
+\]
+实轴从负无穷到正无穷走过圆周一周（不含对应无穷远的单点），
+代入圆盘中心平均值即得上式。
+但原书直接在整圆周应用平均值，需要处理无穷远对应点：
+对有界调和函数，先在半径 $r<1$ 圆上平均，
+再用支配收敛让 $r\uparrow1$，忽略这个单点即可。
+
+\paragraph{唯一性的必要条件。}
+若 $U_1,U_2$ 都有界调和，并在实轴每点（或除有限个点外）
+具有相同有限边界极限，则差 $W=U_1-U_2$ 经 Cayley
+变换成为有界圆盘调和函数，在圆周除有限个点外趋零。
+对任意内点先用圆盘自同构移至中心，
+在同心圆上使用平均值，再以支配收敛令半径趋一，
+得该内点的值为零。故有界解唯一。
+若不限制无穷远增长，则 $W(x,y)=y$ 就是零边界的非零解，
+所以不能把有界区域的唯一性结论直接用于整个上半平面。
+
+\paragraph{例9.1。}
+边界数据在 $(\alpha,\beta)$（$\alpha<\beta$）为一，
+其余为零。则
+\[
+ U(x,y)=\frac1\pi\left(
+ \arctan\frac{\beta-x}{y}-\arctan\frac{\alpha-x}{y}\right).
+\]
+两个反正切均取 $(-\pi/2,\pi/2)$ 的实主值；
+由于 $\beta>\alpha$，差值在 $(0,\pi)$。
+沿 $y\downarrow0$ 的垂直极限，
+区间内部为一，外部为零，两端点为 $1/2$。
+但在端点沿斜线趋近可能获得其他极限；
+原边界数据本身不连续，因此不声称闭域处处连续。
+
+\paragraph{例9.2：无限长圆柱的电位。}
+在单位圆盘内求调和函数，上半圆周取零，
+下半圆周取 $V_0$。两端点 $\pm1$ 为跳跃点，
+不存在同时满足两侧极限的连续闭圆解。
+在有界解类别中取
+$w=\ii(1-z)/(1+z)$，它映单位圆盘到上半平面。
+实部和虚部分别为
+\[
+ \operatorname{Re}w=\frac{2y}{|1+z|^2},\qquad
+ \operatorname{Im}w=\frac{1-|z|^2}{|1+z|^2}.
+\]
+因此上半圆周映至正实轴，下半圆周映至负实轴。
+用 $0<\arg w<\pi$ 的辐角，电位为
+\[
+ V(x,y)=\frac{V_0}{\pi}\arg w
+ =\frac{V_0}{\pi}
+       \left(\frac\pi2-\arctan\frac{2y}{1-x^2-y^2}\right).
+\]
+后一式只用实主反正切，避免原稿按 $y$ 分段时
+跨过象限的分支错误。圆心电位为 $V_0/2$，
+沿两半圆周趋近分别为零及 $V_0$。
+该函数调和，因为它是解析对数虚部的常数倍，
+并由有界调和函数的唯一性得到唯一有界解。
+物理上这是一种忽略有限柱端影响的二维理想化模型。
+
+\section{第九章习题（一）复审（第1--6题）}
+\paragraph{第1题。}
+在 $|z-a|<R$ 取 $f=u+\ii v=\sum_{n\ge0}c_n(z-a)^n$。
+令 $a_0=2\operatorname{Re}c_0$、
+$a_n=\operatorname{Re}c_n$、$b_n=-\operatorname{Im}c_n$（$n\ge1$）。
+取实部得到
+\[
+ u(a+re^{\ii\theta})=\frac{a_0}2+
+ \sum_{n\ge1}r^n(a_n\cos n\theta+b_n\sin n\theta).
+\]
+对每个 $r<R$ 级数一致绝对收敛。
+固定 $0<r<R$，利用三角函数正交性，
+\[
+ a_0=\frac1\pi\int_0^{2\pi}u\,d\theta,\quad
+ a_n=\frac1{\pi r^n}\int_0^{2\pi}u\cos n\theta\,d\theta,\quad
+ b_n=\frac1{\pi r^n}\int_0^{2\pi}u\sin n\theta\,d\theta .
+\]
+故系数唯一。共轭调和函数的加常数自由度
+只改变 $c_0$ 的虚部，不影响任何上述系数。
+
+\paragraph{第2题。}
+全平面调和 $u$ 有全局共轭 $v$。
+若 $u$ 有上界，则 $e^{u+\ii v}$ 是有界整函数，
+Liouville 定理使其为非零常数。
+求导得 $e^{u+\ii v}(u+\ii v)'=0$，
+因此 $u+\ii v$ 为常数，$u$ 为常数。
+下有界时对 $-u$ 同理。题设双侧有界自然足够。
+
+\paragraph{第3题。}
+非常数整函数 $f$ 的实部不可能有上界或下界，
+否则由上题论证使 $f$ 恒常。
+故对于任意 $a\in\mathbb R$，存在 $z_1,z_2$
+使 $\operatorname{Re}f(z_1)<a<\operatorname{Re}f(z_2)$。
+沿连接两点的线段用连续函数介值定理，
+存在 $z_0$ 使 $\operatorname{Re}f(z_0)=a$。
+这不需要声称整函数必须取遍整个复平面。
+
+\paragraph{第4题。}
+$g=u_x-\ii u_y$ 在整个 $D$ 上全纯：
+Cauchy--Riemann 方程由混合偏导相等及 $\Delta u=0$ 得到。
+若 $u$ 在非空开圆内恒为 $a$，则 $g$ 在其上为零，
+由恒等定理 $g\equiv0$ 于连通域 $D$。
+因此梯度为零，$u\equiv a$。
+
+\paragraph{第5题。}
+若 $u$ 恒常，任意邻域均有无穷多个所需点。
+否则由强极值原理，$z_0$ 任意充分小圆盘内
+都有 $u>a$ 和 $u<a$ 的点。
+更直接地，在每个充分小半径 $r$ 的圆周上，
+$u-a$ 的平均值为零。若全为零则整圆都是所求点；
+否则必同时有正值和负值，由圆周连续性至少有一个零点。
+选择一列互异正半径趋零，得到无穷多个互异点趋向 $z_0$。
+
+\paragraph{第6题。}
+设所选正向圆弧由角度 $\alpha$ 到 $\beta$ 表示，
+$0<\beta-\alpha<2\pi$（允许 $\beta>2\pi$）。
+唯一有界解为
+\[
+ U(r,\varphi)=\frac1{2\pi}\int_\alpha^\beta
+    \frac{1-r^2}{1-2r\cos(\theta-\varphi)+r^2}\,d\theta .
+\]
+令 $q=(1+r)/(1-r)>0$，定义连续提升 $A_r(t)$，
+使 $A_r(0)=0$，且 $\tan A_r(t)=q\tan(t/2)$，
+在极点处连续跨过 $\pi/2$ 的整数倍，
+并满足 $A_r(t+2\pi)=A_r(t)+\pi$。
+直接微分或用半角代换得
+$A_r'(t)=P_1(r,e^{\ii t})/2$，故
+\[
+ U(r,\varphi)=\frac{A_r(\beta-\varphi)-A_r(\alpha-\varphi)}{\pi}.
+\]
+原书两个主反正切直接相减会在跨过奇点时遗漏整数倍 $\pi$；
+必须使用同一连续提升。
+$r=0$ 时得到圆弧所占比例 $(\beta-\alpha)/(2\pi)$。
+若不要求有界，题目给出的边界条件不足以唯一确定解：
+可加任一常数倍的
+$P_1(z,e^{\ii\alpha})$，它在除端点外的圆周趋零，
+在圆内调和但无界。
+
+\section{第九章习题（二）复审（第1--3题）}
+\paragraph{第1题。}
+$|r|<1$ 时，$L(z)=\log(1-z)$ 在单位圆盘全纯，
+取 $L(0)=0$，故其实部的圆周平均值为零。
+\[
+ \log(1-2r\cos\theta+r^2)
+   =2\operatorname{Re}L(re^{\ii\theta}).
+\]
+负 $r$ 可解释为同一圆周参数整体平移 $\pi$。
+全周期积分为零，且被积式关于 $\theta\mapsto2\pi-\theta$
+对称，所以半周期积分亦为零。$r=0$ 显然成立。
+
+\paragraph{第2题。}
+若 $D$ 有界，差 $w=u_1-u_2$ 在 $D$ 调和，
+连续到闭包且边界为零，由最大、最小值原理知 $w=0$。
+若 $D$ 无界，原题缺少额外增长条件。
+例如上半平面内 $u_1=y,u_2=0$，
+两者在实轴相同却在内部不同。
+可补充 $D$ 有界，或要求差函数在无穷远趋零，
+后者可在大圆截断域上应用极值原理再取极限。
+
+\paragraph{第3题：有界调和函数的可去奇点。}
+设 $u$ 在 $0<|z|<\rho$ 调和且有界。
+任取 $R<\rho$，令 $v$ 为圆盘 $|z|<R$
+上以 $u(Re^{\ii\theta})$ 为边值的 Poisson 解。
+则 $w=u-v$ 在 $0<|z|<R$ 调和、有界，
+且外圆周为零。取 $M\ge\sup|w|$。
+对 $0<\epsilon<|z|<R$，函数
+\[
+ b_\epsilon(z)=M\frac{\log(R/|z|)}{\log(R/\epsilon)}
+\]
+在圆环调和，外圆为零、内圆为 $M$。
+对 $w-b_\epsilon$ 与 $-w-b_\epsilon$ 使用极值原理，
+得 $|w(z)|\le b_\epsilon(z)$。
+固定 $z\ne0$，令 $\epsilon\downarrow0$，右端趋零。
+故 $u=v$ 在去心圆内，补 $u(0)=v(0)$ 后调和。
+具体补值为
+\[
+ u(0)=\frac1{2\pi}\int_0^{2\pi}u(Re^{\ii\theta})\,d\theta .
+\]
+由延拓唯一性可知该值与 $R$ 无关。
+若去掉有界条件，$\log|z|$ 为反例。
 
 \end{document}
