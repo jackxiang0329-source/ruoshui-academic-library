@@ -289,7 +289,7 @@ $2^{\circ}$ 任何两个这样的原函数的差是一个常数；
 
 $3^{\circ}$ 对于分段 $C^1$ 类曲线 $\gamma$ , 公式 (1.1) 必然成立.
 
-证 设 $\gamma:[a,b]\to\Omega$ 为连续曲线。取 $\varepsilon>0$ 使所有以曲线像中点为中心、半径为 $\varepsilon$ 的圆盘都包含于 $\Omega$；由一致连续性，存在 $\eta>0$，使 $|t-t'|<\eta$ 时 $|\gamma(t)-\gamma(t')|<\varepsilon$。作分划 $a=a_0<a_1<\cdots<a_n=b$，使 $a_{k+1}-a_k<\eta$。令
+证 设 $\gamma:[a,b]\to\Omega$ 为连续曲线。取 $\varepsilon>0$ 使所有以曲线像中任一点为中心、半径为 $\varepsilon$ 的圆盘都包含于 $\Omega$；由一致连续性，存在 $\eta>0$，使 $|t-t'|<\eta$ 时 $|\gamma(t)-\gamma(t')|<\varepsilon$。作分划 $a=a_0<a_1<\cdots<a_n=b$，使 $a_{k+1}-a_k<\eta$。令
 
 $$
 D _ {k} = \{z | | z - \gamma (a _ {k}) | <   \varepsilon \},
