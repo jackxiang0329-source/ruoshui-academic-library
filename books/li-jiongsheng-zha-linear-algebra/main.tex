@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--2549行；累计25018源行，本轮新增903源行（§9.4、附录第一讲，5题）。下一断点401--600第2550行（附录第二讲）。保留龚昇原著归属，纠正复相合、Hermite 型参数、整环与理想公理；原图与历史待核项目、实际编译仍待验。
+源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--3598行；累计26067源行，本轮新增1049源行（附录第二讲 A2.1--A2.4）。下一断点401--600第3599行（附录第三讲）。校订无限维基、对偶空间、双线性形式的定义域和特征限制，补齐同构定理证明；原图与历史待核项目、实际编译仍待验。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -4844,6 +4844,87 @@ $Q(x)=\sum_{j=1}^r\lambda_j|x_j|^2$，其中 $\lambda_j$ 为其 Hermite 矩阵�
 后三者中相似与相合要求同阶方阵。三者均为等价关系。线性映射在定义域和值域分别变基时矩阵等价；线性算子同一空间变基时矩阵相似；双线性形式变基时矩阵相合。三种关系不可混用。
 \par 交换两行（列）、某行（列）乘非零常数、某行（列）的倍数加到另一行（列），分别对应左乘（右乘）可逆初等矩阵。通过选取非零主元、缩放并消去其余同行同列元素，归纳得到等价标准形 $\operatorname{diag}(I_k,0)$（矩形时按原尺寸补零）。秩在等价下不变，故 $k$ 唯一。
 
-% SOURCE_PROGRESS: 401-600.md through line 2549; next source line 2550 (appendix lecture 2).
+
+\chapter{向量空间}
+\section{基与矩阵表示}
+\entry{子空间与直和} 非空子集 $S\subseteq V$ 为子空间，当且仅当对线性组合封闭。向量空间 $V_1,\ldots,V_k$ 的外直和为笛卡儿积，运算逐坐标定义。若 $V_i$ 均为同一空间的子空间，且每个向量可唯一表示为 $\sum_i v_i$（$v_i\in V_i$），则称 $V=\bigoplus_iV_i$ 为内直和。若 $V=S\oplus T$，则 $T$ 为 $S$ 的补，记作 $S^c$；补不必唯一。
+\entry{线性无关、生成及基} 集合 $M$ 线性无关指任意有限个互异元素的线性组合等于零时所有系数为零。$\operatorname{span}M$ 为全部有限线性组合构成的子空间。既线性无关又生成 $V$ 的集合称基；其基数为维数。约定空集是零空间的基。
+\entry{命题A2.1.1} 任意向量空间存在基，且任意线性无关组均可扩充为基。证明：有限维时依次加入不在当前生成空间中的向量，直到生成全空间；一般情形对包含给定独立组的所有独立组按包含排序，每条链的并仍独立，由 Zorn 引理得极大独立组，若不生成全空间即可再加入一个向量，矛盾。对子空间先取基再扩充，新增基向量张成一个补。
+\entry{命题A2.1.2} 向量空间的任意两组基等势。有限情形的交换论证如下：若 $v_1,\ldots,v_r$ 独立而 $w_1,\ldots,w_s$ 生成全空间，则逐个将 $v_i$ 换入生成组。第 $i$ 步表达 $v_i$ 时至少有一个尚未替换的 $w_j$ 的系数非零，否则 $v_i$ 依赖前面的 $v_1,\ldots,v_{i-1}$；解出该 $w_j$ 后完成替换。故 $r\le s$，对两组基双向应用得到相等。无限情形，设基为 $B,C$，每个 $c\in C$ 的展开只涉及有限个 $B$ 中元素；这些有限支撑的并必须覆盖 $B$，否则 $C$ 不能生成 $V$。若 $C$ 无限，则 $|B|\le |C|$；交换两组基得到反向不等式。由 Cantor--Bernstein 定理得等势。原稿有限交换法不足以直接覆盖无限维，现补齐该论证。
+\entry{商空间} 对子空间 $S\subseteq V$，定义 $x\equiv y\pmod S$ 当且仅当 $x-y\in S$。等价类 $x+S$ 构成商空间 $V/S$，运算为
+\[
+ (x+S)+(y+S)=(x+y)+S,\qquad a(x+S)=ax+S.
+\]
+换代表元只改变 $S$ 中的向量，故运算良定义。自然映射 $x\mapsto x+S$ 满射，核为 $S$。
+\entry{命题A2.1.3} 对有限维向量空间的子集 $M$，以下等价：是基；每个向量具有唯一有限线性组合表达（忽略零系数与排列）；是极小生成组；是极大独立组。证明：基的两个性质分别给出存在与唯一性。生成组若相关，可删除某个由其余向量表示的元素，故极小生成组必独立。独立组若不生成，可加入生成空间以外的向量，故极大独立组必生成。反向均直接成立。
+\entry{命题A2.1.4} 有限维子空间 $S,T$ 满足
+\[
+ \dim S+\dim T=\dim(S+T)+\dim(S\cap T).
+\tag{A2.1.1}
+\]
+证明：取交空间的一组基 $u$，分别扩充为 $S$ 的基 $(u,v)$ 与 $T$ 的基 $(u,w)$。合并的 $(u,v,w)$ 生成 $S+T$；若有线性关系，将 $w$ 部分移到另一侧，则该部分属于交空间，故 $w$ 系数全零，再由 $(u,v)$ 独立得到其余系数全零。计数即得。
+\entry{定理A2.1.1} 固定 $n$ 维空间的有序基 $\mathcal B=(b_1,\ldots,b_n)$，唯一展开 $x=\sum_i x_ib_i$ 给出坐标同构 $x\mapsto [x]_{\mathcal B}=(x_1,\ldots,x_n)^{\mathrm T}$ 到 $\mathbb F^n$。因此有限维向量空间同构当且仅当维数相同。若另一组基 $\mathcal C$ 满足 $(c_1,\ldots,c_n)=(b_1,\ldots,b_n)P$，则 $[x]_{\mathcal B}=P[x]_{\mathcal C}$；$P$ 的列为 $[c_j]_{\mathcal B}$，可逆。
+
+\section{对偶空间}
+\entry{定义A2.2.1} 线性泛函是线性映射 $f:V\to\mathbb F$，原稿误写值域为 $V$。全体线性泛函在逐点加法、数乘下构成对偶空间 $V^*=\mathcal L(V,\mathbb F)$。例如坐标泛函、矩阵的迹及固定区间上的积分泛函。
+\par 若 $V$ 的基为 $\mathcal B=(v_1,\ldots,v_n)$，定义 $v_i^*(v_j)=\delta_{ij}$。任一 $f\in V^*$ 唯一写成 $f=\sum_i f(v_i)v_i^*$，故 $\mathcal B^*=(v_1^*,\ldots,v_n^*)$ 为对偶基，$\dim V^*=\dim V$。自然评价映射 $J:V\to V^{**}$、$J(v)(f)=f(v)$ 为线性映射；对偶基表明它将 $v_i$ 映到二重对偶基的第 $i$ 个元素，故有限维时是自然同构。它不同于依赖选基的 $V\cong V^*$。
+\entry{定义A2.2.2、命题A2.2.1} 对子集 $M\subseteq V$，零化子为
+$M^\circ=\{f\in V^*: f(x)=0,\ \forall x\in M\}$。
+由线性泛函的逐点运算知其为子空间，且 $M^\circ=(\operatorname{span}M)^\circ$。
+\entry{命题A2.2.2} 若 $M$ 为 $n$ 维空间的子空间，则 $\dim M^\circ=n-\dim M$。取 $M$ 的基扩充为 $V$ 的基；其对偶基中对应补空间的泛函恰为 $M^\circ$ 的基。
+\entry{命题A2.2.3--A2.2.4} 若 $M\subseteq N$，则 $N^\circ\subseteq M^\circ$，由定义直接得到。有限维时用自然评价同构认同 $V^{**}$ 与 $V$，则 $(M^\circ)^\circ=\operatorname{span}M$：包含关系来自定义，等维关系由命题A2.2.2应用两次得到。
+\entry{命题A2.2.5} 有限维子空间 $S,T$ 满足
+\[
+ (S+T)^\circ=S^\circ\cap T^\circ,\qquad
+ (S\cap T)^\circ=S^\circ+T^\circ .
+\]
+第一式由线性泛函在和上为零等价于在两空间上分别为零；第二式由第一式、双重零化子及对偶空间中的同一公式得到。
+\entry{命题A2.2.6} 若 $V=S\oplus T$，则 $S^*\cong T^\circ$、$T^*\cong S^\circ$，且 $V^*=S^\circ\oplus T^\circ$。证明：限制映射 $T^\circ\to S^*$ 是双射，其逆将 $g$ 延拓为 $f(s+t)=g(s)$；另一式同理。任意 $f\in V^*$ 可唯一拆为只作用于 $S$ 分量和只作用于 $T$ 分量的两个泛函，故得直和。
+
+\section{双线性形式}
+本节向量空间均为有限维。若讨论一般域上的对称与斜对称形式分类，须明确域特征的限制。
+\entry{定义A2.3.1} 双线性形式 $b:V\times V\to\mathbb F$ 关于两个变量分别线性，原稿定义域、值域误写为 $V\to V$。若 $b(x,y)=b(y,x)$，称对称；若 $b(x,y)=-b(y,x)$，称斜对称；若 $b(x,x)=0$，称交替。对称形式的二次型为 $Q(x)=b(x,x)$。
+\entry{命题A2.3.1} 域特征不为 $2$ 时，斜对称与交替等价。斜对称给出 $2b(x,x)=0$；反向展开 $b(x+y,x+y)=0$ 即得斜对称。特征为 $2$ 时交替仍蕴涵斜对称，但反向不成立，例如一维形式 $b(x,y)=xy$。
+\par 配备双线性形式的空间称度量向量空间；若 $b(x,y)=0$ 对所有 $y$ 成立仅当 $x=0$，称非奇异。有限维时这等价于右根基为零。非奇异对称形式给出正交几何；非奇异交替形式给出辛几何。特征不为 $2$ 时可用斜对称替代交替。
+\entry{定理A2.3.1（秩与零度）} 对线性映射 $\tau:V\to W$，定义 $\operatorname{null}\tau=\dim\ker\tau$、$\operatorname{rank}\tau=\dim\operatorname{im}\tau$，则
+$\dim V=\operatorname{null}\tau+\operatorname{rank}\tau$。
+证明：将核的一组基扩充为 $V$ 的基，新增向量的像生成 $\operatorname{im}\tau$，且若其线性组合的像为零，则原组合属于核，故这些像独立。
+\entry{推论A2.3.1--A2.3.3} 等维有限维空间间的线性映射单射当且仅当满射；第一同构定理为
+$V/\ker\tau\cong\operatorname{im}\tau$，由 $x+\ker\tau\mapsto\tau(x)$ 直接验证良定义、线性及双射；若 $V=S\oplus S^c$，则 $V/S\cong S^c$，限制自然商映射至 $S^c$ 即得。
+\entry{推论A2.3.4--A2.3.5} 第二、第三同构定理分别为
+\[
+ (S+T)/T\cong S/(S\cap T),\qquad
+ (V/S)/(T/S)\cong V/T\quad(S\subseteq T).
+\]
+证明：前者对 $S\to(S+T)/T$、$s\mapsto s+T$ 应用第一同构定理；后者对 $V/S\to V/T$、$x+S\mapsto x+T$ 应用之。两个映射均满射，核分别为 $S\cap T$ 和 $T/S$。
+\entry{定理A2.3.2（Riesz 表示）} 若 $b$ 非奇异，则任意 $f\in V^*$ 存在唯一 $x\in V$ 满足 $f(v)=b(v,x)$。证明：映射 $x\mapsto b(\cdot,x)$ 为线性单射，而 $V$ 与 $V^*$ 等维，故为同构；交换两个变量亦有相应表示。
+\par 在基 $\mathcal B$ 下，令 $M_{\mathcal B}=(b(b_i,b_j))$，则
+$b(x,y)=[x]_{\mathcal B}^{\mathrm T}M_{\mathcal B}[y]_{\mathcal B}$。
+若 $[x]_{\mathcal B}=P[x]_{\mathcal C}$，则 $M_{\mathcal C}=P^{\mathrm T}M_{\mathcal B}P$。形式非奇异等价于矩阵可逆。
+\entry{引理A2.3.1、定理A2.3.3} 定义右正交补 $S^\perp=\{x:b(s,x)=0,\ \forall s\in S\}$。若 $V$ 非奇异，则 $\dim S+\dim S^\perp=\dim V$。
+证明：$V\to S^*$、$x\mapsto b(\cdot,x)|_S$ 满射，因为 $S$ 上任意泛函可沿补空间延拓为 $V$ 上泛函，再用定理A2.3.2表示。其核为 $S^\perp$，故秩零度定理给出维数式。由此 $V=S\oplus S^\perp$ 当且仅当 $b$ 在 $S$ 上的限制非奇异。对于对称或交替形式，左右正交性一致，此为正交直和，且 $S^\perp$ 的限制也非奇异（同时正交于两个直和因子即正交于全空间）。
+\entry{定理A2.3.4} 非奇异交替空间可正交分解为二维辛平面，故维数为偶数。证明：非零空间中取 $u\ne0$，由非奇异性取 $v$ 使 $b(u,v)=1$；该平面矩阵为 $J_2=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$，非奇异。取其正交补并归纳即可。标准矩阵为 $J_2\oplus\cdots\oplus J_2$；等价地按所有第一基向量、所有第二基向量排列，得到 $\begin{psmallmatrix}0&I\\-I&0\end{psmallmatrix}$。
+\entry{定理A2.3.5} 若 $\operatorname{char}\mathbb F\ne2$，非奇异对称度量空间有正交基，矩阵为 $\operatorname{diag}(a_1,\ldots,a_n)$，各 $a_j\ne0$。证明：若 $b(x,x)$ 恒零，则由极化及特征限制知 $b=0$，与非奇异性矛盾（非零空间）。故可取 $u$ 使 $b(u,u)\ne0$，一维空间非奇异；由定理A2.3.3分出正交补，归纳即得。若域还代数封闭，则每个 $a_j$ 有非零平方根，缩放基向量使矩阵为 $I_n$。原稿遗漏特征不为 $2$ 的限制；在特征 $2$ 时，非奇异交替对称矩阵 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ 不可能相合于非奇异对角阵。
+\entry{定理A2.3.6（Sylvester 惯性定理）} 非奇异实对称度量空间具有标准形 $\operatorname{diag}(I_k,-I_{n-k})$，其中 $k$ 唯一。证明：先用定理A2.3.5对角化，再以 $|a_j|^{-1/2}$ 缩放。$k$ 等于正定子空间的最大维数：正坐标空间达到该值，而任意更高维子空间与负坐标空间有非零交，故不能正定。
+\par 综上，在适应基下交替形式为 $\sum_j(x_{2j-1}y_{2j}-x_{2j}y_{2j-1})$；一般非奇异对称形式（特征不为 $2$）为 $\sum_j a_jx_jy_j$；代数封闭域上可令 $a_j=1$；实数域上可令前 $k$ 个系数为 $1$、其余为 $-1$，且 $k$ 为不变量。
+
+\section{内积空间}
+\entry{定义A2.4.1} 实或复向量空间上的内积 $\langle x,y\rangle$ 满足正定性、共轭对称性及第一变量线性：
+\[
+\begin{aligned}
+ &\langle x,x\rangle\ge0,\quad \langle x,x\rangle=0\iff x=0,\\
+ &\langle x,y\rangle=\overline{\langle y,x\rangle},\\
+ &\langle ax+by,z\rangle=a\langle x,z\rangle+b\langle y,z\rangle.
+\end{aligned}
+\]
+第二变量共轭线性由后两项推出。实数情形是正定对称双线性形式；复数情形为正定 Hermite 共轭双线性形式，不是复双线性形式。称 $\|x\|=\sqrt{\langle x,x\rangle}$ 为范数，$d(x,y)=\|x-y\|$ 为距离。
+\par Cauchy--Schwarz 不等式为 $|\langle x,y\rangle|\le\|x\|\|y\|$，等号当且仅当线性相关；$y\ne0$ 时展开 $\|x-\langle x,y\rangle y/\|y\|^2\|^2\ge0$ 得到。由展开 $\|x+y\|^2$ 和该不等式得三角不等式；直接展开得平行四边形法则
+\[
+ \|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.
+\]
+距离的三角不等式随之成立。一般范数只要求非负且零当且仅当向量零、绝对齐次性 $\|ax\|=|a|\|x\|$ 与三角不等式；原稿齐次性中误将向量写成域中的元素。
+\par 有限维内积空间由 Gram--Schmidt 正交化得到标准正交基：对独立组 $v_j$，依次从 $v_j$ 中减去前面单位正交向量的投影，再归一化。任意线性泛函 $f$ 在标准正交基 $e_j$ 下唯一表示为 $f(v)=\langle v,x\rangle$，其中 $x=\sum_j\overline{f(e_j)}e_j$。这给出有限维 Riesz 表示，复情形 $f\mapsto x$ 为共轭线性而非线性。
+
+% SOURCE_PROGRESS: 401-600.md through line 3598; next source line 3599 (appendix lecture 3).
 % IMAGE_REVIEW: 401-600.md chapter 9 closing image and appendix lecture 1 closing image not yet inspected.
 \end{document}
