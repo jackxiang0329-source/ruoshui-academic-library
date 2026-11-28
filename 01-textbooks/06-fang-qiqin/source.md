@@ -12512,7 +12512,7 @@ Weierstrass M-判别法 111
 
 
 
-[6] Rudin, N., Real and Complex Functions, McGraw-Hill, New York, 1966. 
+[6] Rudin, W., Real and Complex Analysis, McGraw-Hill, New York, 1966.（Stewart Library 馆藏目录：https://libcat.weber.edu/bib/934725）
 
 
 
