@@ -287,13 +287,13 @@ $$
 \int_ {\partial \Sigma} \omega = \int_ {\Sigma} \mathrm{d} \omega\tag{1.9}
 $$
 
-(1) $\Sigma = (a, b)$ , $\omega = f$ , 有
+(1) 取 $\Sigma=[a,b]$ 按递增方向定向，$\omega=f$。
 
 $$
 f (b) - f (a) = \int_ {a} ^ {b} \mathrm{d} f;
 $$
 
-(2) $\Sigma = D, f = P\mathrm{d}x + Q\mathrm{d}y,$ 有
+(2) 取 $\Sigma=D$，$\omega=P\,dx+Q\,dy$，边界 $L$ 取诱导正向。
 
 $$
 \oint_ {L} P \mathrm{d} x + Q \mathrm{d} y = \iint_ {D} \left(Q _ {x} - P _ {y}\right) \mathrm{d} x \mathrm{d} y;
@@ -302,7 +302,7 @@ $$
 (3) $\omega = P\mathrm{d}x + Q\mathrm{d}y + R\mathrm{d}z,$ 有
 
 $$
-\begin{array}{l} \oint_ {L} P \mathrm{d} x + Q \mathrm{d} y + R \mathrm{d} z \\ = \iint_ {\Sigma} - P _ {y} \mathrm{d} x \mathrm{d} y + P _ {z} \mathrm{d} z \mathrm{d} x + Q _ {x} \mathrm{d} x \mathrm{d} y - Q _ {z} \mathrm{d} y \mathrm{d} z - R _ {x} \mathrm{d} z \mathrm{d} x + R _ {y} \mathrm{d} y \mathrm{d} z; \end{array}
+\oint_L(P\,dx+Q\,dy+R\,dz)=\iint_\Sigma[(R_y-Q_z)\,dy\wedge dz+(P_z-R_x)\,dz\wedge dx+(Q_x-P_y)\,dx\wedge dy].
 $$
 
 (4) $\Sigma = V, \omega = P \, \mathrm{d}y \, \mathrm{d}z + Q \, \mathrm{d}z \, \mathrm{d}x + R \, \mathrm{d}x \, \mathrm{d}y,$ 有
@@ -334,7 +334,7 @@ $$
 $$
 
 $$
-\vert 1 - i \vert = \sqrt {2}, \quad \arg (1 - i) = \frac {7 \pi}{4};
+|1-i|=\sqrt2,\qquad \arg(1-i)=-\pi/4\pmod{2\pi}\quad( [0,2\pi)\text{ 主值为 }7\pi/4).
 $$
 
 $$
@@ -342,15 +342,15 @@ $$
 $$
 
 $$
-\left. 5 + 1 2 i \right| = 1 3, \quad \arg (- 5 + 1 2 i)
+|-5+12i|=13,
 $$
 
 $$
-\arctan \frac {1 2}{5} + \pi .\tag{2}
+\arg(-5+12i)=\pi-\arctan(12/5)\pmod{2\pi}.\tag{2}
 $$
 
 $$
-\begin{array}{r l} (1 + 3 i) ^ {3} & = 1 + 3 \cdot (3 i) + 3 \cdot (3 i) ^ {2} + (3 i) ^ {3} \\ & = 1 + 9 i - 2 7 i - 2 7 i \\ & - 2 6 - 1 8 i; \end{array}
+(1+3i)^3=1+9i-27-27i=-26-18i.
 $$
 
 $$
