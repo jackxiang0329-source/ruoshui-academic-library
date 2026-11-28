@@ -2611,6 +2611,335 @@ $w=\sqrt{e^{2\pi\ii z}+e^{-2\pi h}}$。
 于是得到双全纯逆，普通平面下两域均不含无穷远。
 \end{enumerate}
 
+
+\chapter{全纯函数与亚纯函数}
+% source.md 3121--3740：Cauchy 积分理论及零极点。
+\section{Cauchy 积分理论}
+\subsection{不依赖导数连续性的积分定理}
+前章 Green 公式和 Cauchy--Pompeiu 公式要求 $C^1$ 正则性。
+按本书定义，全纯仅要求区域内每点复可导。
+为避免在证明高阶导数之前预设 $f'$ 连续，先补 Goursat 定理。
+\begin{theorem}[Goursat 三角形定理]
+若闭三角形 $T$ 包含于开域 $G$，$f$ 在 $G$ 全纯，
+则 $\int_{\partial T}f(z)\,dz=0$。
+\end{theorem}
+\begin{proof}
+记 $I(T)$ 为正向边界积分，周长为 $L$，直径为 $d$。
+连接三边中点，四个小三角形的公共边积分两两抵消。
+故至少一个子三角形 $T_1$ 满足 $|I(T_1)|\ge|I(T)|/4$。
+反复选取，得到套叠闭三角形 $T_n$，
+其直径为 $d/2^n$、周长为 $L/2^n$，
+且 $|I(T_n)|\ge4^{-n}|I(T)|$。
+闭集套交集为一点 $a\in T$。由在 $a$ 处的复可导性，
+$f(z)=f(a)+f'(a)(z-a)+R(z)$，当 $z$ 充分接近 $a$ 时
+$|R(z)|\le\varepsilon|z-a|$。
+常数项及一次项均有显式原函数，闭路积分为零。
+充分大的 $n$ 有
+\[
+ |I(T)|\le4^n|I(T_n)|
+ \le4^n\varepsilon(d/2^n)(L/2^n)=\varepsilon dL .
+\]
+由于 $\varepsilon>0$ 任意，故积分为零。
+全程没有使用 $f'$ 连续。
+\end{proof}
+在任一圆盘 $B\subset G$ 中取基点 $a$，
+定义 $P(z)=\int_{[a,z]} f(\zeta)\,d\zeta$。
+三角形定理给出
+$P(z+h)-P(z)=\int_{[z,z+h]} f(\zeta)\,d\zeta$。
+连续性使该差商趋于 $f(z)$，所以 $P'=f$。
+因此 $f$ 在圆盘内有原函数，其闭路积分为零。
+这一构造也适用于连续且所有三角形边界积分为零的函数。
+
+\paragraph{辅助结论：单点处连续。}
+若 $g$ 在圆盘内连续，且除一点 $a$ 外全纯，
+则每个闭三角形边界积分为零。
+若三角形含 $a$，连接 $a$ 与顶点分割，使 $a$ 成为
+各相关非退化子三角形的顶点。
+截去顶点附近的相似小三角形，余下四边形分成两个闭三角形。
+由 Goursat 定理，原积分等于截去的小三角形积分，
+其模受 $g$ 的局部上界与小周长乘积控制，趋于零。
+因而 $g$ 在圆盘内有原函数；这里尚未用 Morera 定理。
+
+\subsection{Cauchy 圆周公式与高阶导数}
+\begin{theorem}
+若 $f$ 在闭圆盘 $\overline B(c,r)$ 的邻域全纯，
+则 $|z-c|<r$ 时
+\[
+ f(z)=\frac1{2\pi\ii}\oint_{|\zeta-c|=r}
+                     \frac{f(\zeta)}{\zeta-z}\,d\zeta .
+\]
+\end{theorem}
+\begin{proof}
+固定 $z$，令 $g(\zeta)=(f(\zeta)-f(z))/(\zeta-z)$，
+在 $\zeta=z$ 处补定义为 $f'(z)$。
+导数定义保证 $g$ 连续，其余点全纯。
+上述辅助结论使 $g$ 在稍大的同心圆盘内有原函数，
+故其圆周积分为零。又正向圆周关于内部点 $z$ 的绕数为一，
+$\oint d\zeta/(\zeta-z)=2\pi\ii$，整理即得公式。
+\end{proof}
+若 $f$ 仅在开圆盘全纯、闭圆盘连续，
+先使用半径 $t$（$|z-c|<t<r$）的公式。
+在固定参数 $\theta\in[0,2\pi]$ 上，被积函数
+$f(c+te^{\ii\theta})te^{\ii\theta}/(c+te^{\ii\theta}-z)$
+随 $t\uparrow r$ 一致收敛，因为分母统一远离零，
+且 $f$ 在闭圆盘一致连续。故公式亦成立于半径 $r$。
+
+\paragraph{引理4.1.1：参数积分的全纯性。}
+设 $n\ge1$，$\gamma$ 为固定逐段光滑路径，$f$ 沿路径连续。
+令 $g(z)=\int_\gamma f(\zeta)(\zeta-z)^{-n}\,d\zeta$。
+固定不在路径像上的 $z$，令 $\rho=\operatorname{dist}(z,\gamma)>0$。
+若 $|h|<\rho/2$，则
+\[
+ \frac{(\zeta-z-h)^{-n}-(\zeta-z)^{-n}}h
+ =\sum_{k=1}^n\frac1{(\zeta-z-h)^k(\zeta-z)^{n-k+1}} .
+\]
+因分母模分别至少为 $\rho/2,\rho$，右端一致趋于
+$n(\zeta-z)^{-n-1}$。由 ML 估计可交换积分与差商极限，
+故 $g'(z)=n\int_\gamma f(\zeta)(\zeta-z)^{-n-1}\,d\zeta$。
+原识别稿中冗长估计的幂次数错误由上述统一估计代替。
+反复应用此引理得到
+\[
+ f^{(n)}(z)=\frac{n!}{2\pi\ii}\oint_{|\zeta-c|=r}
+                 \frac{f(\zeta)}{(\zeta-z)^{n+1}}\,d\zeta .
+\]
+从而全纯函数有任意阶全纯导数，特别是 $f'$ 连续。
+至此才可对全纯函数无附加假设地使用前章 Green 公式。
+对有界逐段光滑边界区域 $G$，若 $f$ 在闭包邻域全纯，
+Cauchy--Pompeiu 公式的面积项为零，得到一般边界积分公式。
+这补上了原稿的正则性论证缺口。
+
+\subsection{Taylor 展开与 Cauchy 估计}
+在 $|z-c|\le s<r$，积分核
+$1/(\zeta-z)=\sum_{n\ge0}(z-c)^n/(\zeta-c)^{n+1}$
+在 $|\zeta-c|=r$ 一致绝对收敛。
+逐项积分得到
+\[
+ f(z)=\sum_{n\ge0}a_n(z-c)^n,\qquad
+ a_n=\frac1{2\pi\ii}\oint_{|\zeta-c|=r}
+          \frac{f(\zeta)}{(\zeta-c)^{n+1}}\,d\zeta
+     =\frac{f^{(n)}(c)}{n!}.
+\]
+设 $M_r=\max_{|\zeta-c|=r}|f(\zeta)|$，由 ML 估计得
+$|a_n|\le M_r/r^n$ 及 $|f^{(n)}(c)|\le n!M_r/r^n$。
+若 $M_r=0$，积分公式给出圆盘内 $f=0$；
+否则 $M_r^{1/n}\to1$，故收敛半径至少为 $r$。
+让 $r$ 逼近中心到定义域补集的距离可得到相应下界；
+该距离未必等于实际半径，因为函数可穿过人为设置的边界延拓。
+
+\paragraph{例4.1.2：复对数的 Taylor 展开。}
+选分支 $L(1)=2k\pi\ii$，由各阶导数得
+\[
+ L(1+z)=2k\pi\ii+\sum_{n\ge1}\frac{(-1)^{n-1}}n z^n,\quad |z|<1 .
+\]
+根值上极限给出半径一。$z=-1$ 时为负调和级数而发散，
+其余单位圆周上的点由 Dirichlet 判别法收敛，
+但均不绝对收敛。分支选择只改变常数项。
+
+\begin{theorem}[Liouville 定理]
+有界整函数必为常数。
+\end{theorem}
+\begin{proof}
+若 $|f|\le M$，任取中心 $c$ 及半径 $r>0$，
+Cauchy 估计给出 $|f'(c)|\le M/r$。
+令 $r\to\infty$ 得 $f'(c)=0$。中心任意且复平面连通，
+故 $f$ 为常数。
+\end{proof}
+
+\subsection{Morera 定理与局部一致极限}
+\begin{theorem}[Morera 定理]
+若 $f$ 在开域 $G$ 连续，且每个包含于 $G$ 的闭三角形
+的边界积分为零，则 $f$ 全纯。
+\end{theorem}
+\begin{proof}
+在任意小圆盘内用三角形路径构造
+$P(z)=\int_{[a,z]} f(\zeta)\,d\zeta$。
+由题设三角形条件（不是待证明的 Cauchy 定理），
+短线段差商满足
+\[
+ \left|\frac{P(z+h)-P(z)}h-f(z)\right|
+ \le\sup_{0\le t\le1}|f(z+th)-f(z)|\to0 .
+\]
+故 $P'=f$，而全纯函数 $P$ 的导函数已证明全纯，
+所以 $f$ 在小圆盘全纯，进而在整个 $G$ 全纯。
+\end{proof}
+若去心圆盘内全纯的 $f$ 在中心有有限极限，
+补值后连续，由前述截角论证及 Morera 定理，
+中心为可去奇点。
+若 $f_j$ 全纯且在每个紧子集一致趋于 $f$，
+则 $f$ 连续，三角形边界积分可与极限交换，
+故由 Morera 定理 $f$ 全纯。
+进一步对 $K\Subset G$ 选统一半径 $r>0$，
+所有以 $z\in K$ 为心的闭圆盘包含于某紧集 $K'\Subset G$。
+Cauchy 导数估计给出
+\[
+ \sup_K|f_j^{(m)}-f^{(m)}|
+ \le m!r^{-m}\sup_{K'}|f_j-f|\to0 .
+\]
+所以各阶导数也局部一致收敛。逐点收敛不能直接代替该条件。
+
+\subsection{闭链的一般 Cauchy 公式}
+闭链 $L=\sum_{j=1}^m k_j\gamma_j$ 是有限条逐段光滑闭路径的整数形式和。
+积分和绕数均按整数系数线性定义。
+记 $|L|$ 为路径像之并，则 $\operatorname{Ind}(L,z)$
+在 $\mathbb C\setminus|L|$ 的各连通分支常值，无界分支为零。
+
+\begin{theorem}
+设 $L$ 位于 $G$，且对所有 $c\notin G$ 有
+$\operatorname{Ind}(L,c)=0$。若 $f$ 全纯于 $G$，
+则对 $z\in G\setminus|L|$ 有
+\[
+ \frac1{2\pi\ii}\int_L\frac{f(w)}{w-z}\,dw
+ =\operatorname{Ind}(L,z)f(z).
+\]
+若 $z\notin G$，左侧为零，但不写未定义的 $f(z)$。
+\end{theorem}
+\begin{proof}
+令 $g(w,z)=(f(w)-f(z))/(w-z)$，对角线上补为 $f'(z)$。
+在局部凸圆盘中 $g(w,z)=\int_0^1 f'(z+t(w-z))dt$，
+故联合连续；固定 $w$ 时关于 $z$ 全纯，
+因为对角线处连续可去。
+定义 $H(z)=(2\pi\ii)^{-1}\int_Lg(w,z)\,dw$ 于 $G$。
+它连续，对任意内部闭三角形交换两次积分，
+内层积分为零，由 Morera 定理知 $H$ 全纯。
+令 $J(z)=(2\pi\ii)^{-1}\int_L f(w)/(w-z)\,dw$，
+在 $\mathbb C\setminus|L|$ 全纯。
+在 $G\setminus|L|$ 有 $H=J-f\operatorname{Ind}(L,\cdot)$。
+每个 $G$ 的边界点有避开紧集 $|L|$ 的小圆盘，
+其绕数恒零，因此 $H=J$ 在边界内侧成立。
+用 $J$ 在 $G$ 外延拓 $H$ 得整函数。
+由于无界分支绕数为零，充分远处 $H=J=O(1/|z|)$。
+Liouville 定理给出 $H\equiv0$，所求结论成立。
+若 $G=\mathbb C$，无需边界延拓。
+\end{proof}
+取 $q\in G\setminus|L|$，对 $(w-q)f(w)$ 应用该公式，
+得 $\int_Lf(w)\,dw=0$。
+因此零伦闭曲线或单连通域内任意闭曲线的积分均为零。
+不需要假设一般逐段光滑自交路径能分解成有限条简单闭曲线。
+
+\section{Cauchy 积分理论习题复审（第1--9题）}
+\paragraph{第1题：四个正向圆周积分。}
+\begin{enumerate}
+\item $|z|=1$，$F=(3z-1)/(z(z-2))$。
+仅零在内，Cauchy 公式给出积分 $\pi\ii$。
+\item $|z-\ii|=3$，$F=\sin z/(z^2+9)$。
+$3\ii$ 到圆心距离二，$-3\ii$ 距离四，故仅前者在内。
+积分为 $2\pi\ii\sin(3\ii)/(6\ii)=\pi\ii\sinh3/3$。
+\item $|z-3|=2$，$F=e^z/((z-2)(z-3))$。
+两极点均在内，部分分式为 $1/(z-3)-1/(z-2)$，
+故积分 $2\pi\ii(e^3-e^2)$。
+\item $|z|=2$，$F=z^3/((z-3)(z^2-1))$。
+设 $g=z^3/(z-3)$，仅 $\pm1$ 在内，
+$1/(z^2-1)=(1/(z-1)-1/(z+1))/2$。
+故积分 $\pi\ii(g(1)-g(-1))=-3\pi\ii/4$。
+\end{enumerate}
+\paragraph{第2题：圆盘因子估计。}
+当 $|z|<1$，固定 $z$，对 $\zeta$ 的全纯函数
+$f(\zeta)(1-\bar z\zeta)$ 应用 Cauchy 公式得
+\[
+ (1-|z|^2)f(z)=\frac1{2\pi\ii}\oint_{|\zeta|=1}
+                  \frac{f(\zeta)(1-\bar z\zeta)}{\zeta-z}\,d\zeta .
+\]
+圆周上 $|1-\bar z\zeta|=|\zeta-z|$，
+故 $(1-|z|^2)|f(z)|\le(2\pi)^{-1}\int_0^{2\pi}|f(e^{\ii t})|dt$。
+第一式在边界须先说明核的可去解释；第二式可连续推广至边界。
+
+\paragraph{第3题：有正模下界的整函数。}
+若 $|f|\ge1$，则 $1/f$ 整且有界，由 Liouville 定理，
+$1/f$ 为非零常数，所以 $f$ 常值。
+
+\paragraph{第4题：次线性增长。}
+若 $f(z)/z\to0$，给定 $\varepsilon>0$，
+充分大 $r$ 时 $M_r\le\varepsilon r$。
+Cauchy 估计给出 $|a_1|\le\varepsilon$、
+$|a_m|\le\varepsilon r^{1-m}$（$m\ge2$）。
+先令 $r\to\infty$ 再令 $\varepsilon\to0$，
+得全部非常数系数为零。
+
+\paragraph{第5题：多项式增长。}
+若充分大 $|z|$ 时 $|f(z)|\le A|z|^n$，
+则 $m>n$ 时 $|a_m|\le Ar^{n-m}\to0$，
+故整函数为次数不超过 $n$ 的多项式（$n$ 为非负整数）。
+
+\paragraph{第6题：外部区域积分。}
+设 $C$ 逆时针，$f$ 在 $C$ 及外部有限点全纯，且 $zf(z)\to A$。
+取包围 $C$ 的大圆，由两边界间 Cauchy 定理，
+$\oint_C f\,dz=\oint_{|z|=R}f\,dz$。
+后者除以 $2\pi\ii$ 等于
+$(2\pi)^{-1}\int_0^{2\pi}Re^{\ii t}f(Re^{\ii t})dt$，
+由无穷远一致极限趋于 $A$，故所求为 $A$。
+
+\paragraph{第7题：外域 Cauchy 公式。}
+设 $f(\infty)=A$ 有限。取包围 $C$ 和 $z$ 的大圆，
+对两边界间区域应用 Cauchy 公式或定理，
+由上题知大圆上 $f(\zeta)/(\zeta-z)$ 的归一化积分趋于 $A$。
+因此
+\[
+ \frac1{2\pi\ii}\oint_C\frac{f(\zeta)}{\zeta-z}\,d\zeta
+ =\begin{cases}A,&z\text{ 在内部},\\
+ A-f(z),&z\text{ 在外部}.\end{cases}
+\]
+若零在 $C$ 内，利用
+$z/(\zeta z-\zeta^2)=1/\zeta-1/(\zeta-z)$，
+两次公式相减即得第二积分在内域为零、外域为 $f(z)$。
+外域负号来自内边界的反向定向。
+
+\paragraph{第8题：共轭边界数据。}
+单位圆上 $\bar\zeta=1/\zeta$。
+归一化积分 $\oint d\zeta/(\zeta(\zeta-z))/(2\pi\ii)$
+当 $|z|<1$ 为零（$z=0$ 时为二次幂积分），
+当 $|z|>1$ 为 $-1/z$。
+对一般 $f$，令 $F(\zeta)=\overline{f(1/\bar\zeta)}$ 于外域，
+由 Taylor 展开知其全纯，且 $F(\infty)=\overline{f(0)}$。
+圆周上 $F=\bar f$，故由第7题
+\[
+ \frac1{2\pi\ii}\oint_{|\zeta|=1}
+ \frac{\overline{f(\zeta)}}{\zeta-z}\,d\zeta
+ =\begin{cases}\overline{f(0)},&|z|<1,\\
+ \overline{f(0)}-\overline{f(1/\bar z)},&|z|>1.\end{cases}
+\]
+不可把 $\bar f$ 直接视作圆盘内全纯函数。
+
+\paragraph{第9题：无零全纯函数的解析对数。}
+若 $G$ 单连通且 $f$ 无零，则 $f'/f$ 全纯且闭路积分为零。
+选 $e^{L_0}=f(z_0)$，定义
+$L(z)=L_0+\int_{z_0}^z f'(\zeta)/f(\zeta)\,d\zeta$。
+路径无关且 $L'=f'/f$，故 $(e^{-L}f)'=0$，
+由初值知 $e^L=f$。并不要求像域 $f(G)$ 单连通。
+
+\section{零点与极点}
+若非常数多项式 $P$ 无零点，则 $1/P$ 整，
+且在无穷远趋零，由紧集上的有界性及 Liouville 定理
+得到矛盾。反复因式分解得到次数 $n$ 的多项式
+恰有 $n$ 个根（按重数计），不一定有 $n$ 个互异根。
+若全纯 $f$ 在 $a$ 为零且不局部恒零，
+由 Taylor 展开首个非零系数得
+$f(z)=(z-a)^m u(z)$，$u(a)\ne0$，故零点孤立。
+其导函数在 $m>1$ 时有 $m-1$ 阶零点，
+而 $m=1$ 时导数非零。
+
+\begin{theorem}[唯一性定理]
+若连通开域 $G$ 上全纯函数的零点集有属于 $G$ 的聚点，
+则函数恒零。
+\end{theorem}
+\begin{proof}
+聚点处 Taylor 系数全部为零，否则该零点孤立。
+令 $A$ 为 $G$ 中所有局部恒零点的集合，非空且开。
+若 $a_j\in A$ 趋于 $a\in G$，所有阶导数在 $a_j$ 为零，
+由连续性在 $a$ 也为零，故 Taylor 展开使 $a\in A$。
+因此 $A$ 相对闭，连通性给出 $A=G$。
+\end{proof}
+原识别稿的点列必须包含趋于内部点的互异点，
+常数点列不足以推出恒零；边界聚点亦不够。
+若 $f$ 在去心圆盘有界，$g=(z-a)f(z)$ 补零后连续，
+由连续可去奇点结论全纯。Taylor 展开可写 $g=(z-a)u$，
+其中 $u$ 全纯，包括 $g$ 恒零的情形，故 $f=u$ 可延拓。
+若 $|f(z)|\to\infty$，则 $1/f$ 延拓后有 $m$ 阶零点，
+从而 $f=(z-a)^{-m}v$，$v(a)\ne0$ 且全纯。
+反向也成立。无穷远用局部坐标 $1/z$ 处理；
+若有限奇点无界累积，则无穷远不是孤立奇点。
+例如 $1/(e^z-1)$ 在 $2k\pi\ii$ 均有简单极点，
+因此无穷远为非孤立奇点。
+
 \chapter*{已定位的后续勘误}
 % source.md 2078
 中心为 $c$ 的幂级数 $f(z)=\sum_{n=0}^\infty a_n(z-c)^n$，
