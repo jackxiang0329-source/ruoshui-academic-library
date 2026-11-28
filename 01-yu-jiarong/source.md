@@ -3118,7 +3118,7 @@ $$
 
 这就是说, 序列 $\{z_{n}\}$ 收敛 (于 $z_{0}$ ) 的必要与充分条件是: 序列 $\{a_{n}\}$ 收敛 (于 a) 以及序列 $\{b_{n}\}$ 收敛 (于 b).
 
-复数序列也可解释为复平面上的点列. 于是点列 $\{z_{n}\}$ 收敛于 $z_{0}$ 或者说有极限点 $z_{0}$ 的定义可以叙述为: 任给 $z_{0}$ 的一个邻域, 相应地可找到一个正整数 $N$ , 使得当 $n > N$ 时, $z_{n}$ 在这个邻域内.
+复数序列也可解释为复平面上的点列. 于是点列 $\{z_{n}\}$ 收敛于 $z_{0}$ 或者说收敛极限为 $z_{0}$ 的定义可以叙述为: 任给 $z_{0}$ 的一个邻域, 相应地可找到一个正整数 $N$ , 使得当 $n > N$ 时, $z_{n}$ 在这个邻域内.
 
 关于两个实数序列相应项之和、差、积、商所成序列的极限的结果,不难推广
 
@@ -3278,7 +3278,7 @@ $$
 \begin{array}{r l} <   & 2 M \varepsilon + \left| \sum_ {n = 1} ^ {[ m / 2 ]} z _ {n} ^ {\prime} \right| \left| \sum_ {n = 1} ^ {[ m / 2 ]} z _ {n} ^ {\prime \prime} - \sigma^ {\prime \prime} \right| \\ & + | \sigma^ {\prime \prime} | \left| \sum_ {n = 1} ^ {[ m / 2 ]} z _ {n} ^ {\prime} - \sigma^ {\prime} \right| \\ & <   2 M \varepsilon + M \varepsilon + M \varepsilon = 4 M \varepsilon . \end{array}
 $$
 
-因此 $\lim_{m\to \infty}S_m = \sigma ' \sigma ''$ ，证完.
+因此 $\lim_{m\to \infty}S_m = \sigma ' \sigma ''$ 。此外 $\sum_{n=1}^N|\sum_{j=1}^n z'_jz''_{n+1-j}|\le(\sum_{j\ge1}|z'_j|)(\sum_{j\ge1}|z''_j|)$，故柯西乘积亦绝对收敛。
 
 2. 复变函数项级数和复变函数序列 设 $\{f_{n}(z)\}(n=1,2,\cdots)$ 在复平面点集 E 上有定义, 那么
 
@@ -3382,13 +3382,13 @@ $$
 
 (2.4) 中的级数及 (2.5) 中的序列都在 $D$ 中内闭一致收敛于 $f^{(k)}(z)$ 或 $\varphi^{(k)}(z)$ .
 
-证 先证明 $f(z)$ 在 $D$ 内任一点 $z_0$ 解析，取 $z_0$ 的一个邻域 $U$ ，使其包含在 $D$ 内.在 $U$ 内任作一条简单闭合曲线 $C.$ 由定理2.2以及柯西定理，
+证 先证明 $f(z)$ 在 $D$ 内任一点 $z_0$ 解析，取以 $z_0$ 为心且闭包包含于 $D$ 的开圆盘 $U$.在 $U$ 内任作一条简单闭合曲线 $C.$ 由定理2.2以及柯西定理，
 
 $$
 \int_ {C} f (z) \mathrm{d} z = \sum_ {n = 1} ^ {+ \infty} \int_ {C} f _ {n} (z) \mathrm{d} z = 0.
 $$
 
-因为根据莫雷拉定理, 可见 $f(z)$ 在 U 内解析. 再由于 $z_{0}$ 是 D 内任一点, 因此 $f(z)$ 在 D 内解析.
+由定理2.1知和函数连续，再根据莫雷拉定理, 可见 $f(z)$ 在 U 内解析. 再由于 $z_{0}$ 是 D 内任一点, 因此 $f(z)$ 在 D 内解析.
 
 其次,设 U 的边界即圆 K 也在区域 D 内.于是
 
@@ -3408,7 +3408,7 @@ $$
 f ^ {(k)} (z _ {0}) = \sum_ {n = 1} ^ {+ \infty} f _ {n} ^ {(k)} (z _ {0}) (k = 1, 2, 3, \dots).
 $$
 
-为了证明(2.4)中的级数在 $D$ 中内闭一致收敛于 $f(z)$ ，由覆盖定理，只须证明在 $D$ 中以任一点为心且含在 $D$ 内的一个圆盘内，这级数一致收敛。设 $z_0 \in D$ 。作闭圆盘 $\overline{B} = \{z: |z - z_0| \leqslant 2r\} \subset D (r > 0)$ 。令 $B' = \{z: |z - z_0| < r\}$ 。于是 $\forall z \in B'$ ，对任意正整数 $n$ 及 $k$ ，有
+为了证明(2.4)中的级数在 $D$ 中内闭一致收敛于 $f^{(k)}(z)$ ，由覆盖定理，只须证明在 $D$ 中以任一点为心且含在 $D$ 内的一个圆盘内，这级数一致收敛。设 $z_0 \in D$ 。作闭圆盘 $\overline{B} = \{z: |z - z_0| \leqslant 2r\} \subset D (r > 0)$ 。令 $B' = \{z: |z - z_0| < r\}$ 。于是 $\forall z \in B'$ ，对任意正整数 $n$ 及 $k$ ，有
 
 $$
 f _ {n + 1} ^ {(k)} (z) + f _ {n + 2} ^ {(k)} (z) + \dots + f _ {n + p} ^ {(k)} (z) = \frac {k !}{2 \pi \mathrm{i}} \int_ {\partial \overline {{B}}} \frac {f _ {n + 1} (\zeta) + f _ {n + 2} (\zeta) + \cdots + f _ {n + p} (\zeta)}{(\zeta - z) ^ {k + 1}} \mathrm{d} \zeta .
@@ -3417,7 +3417,7 @@ $$
 由于 $\sum f_{n}(z)$ 在 B 上一致收敛， $\forall \varepsilon > 0, \exists N > 0, \forall n > N$ 及 $p = 1, 2, \cdots$ ，上列积分中被积函数的分子的模小于 $\varepsilon$ 。由此得 $\forall z \in B'$ ， $\forall n > N, p = 1, 2, \cdots$ 时，
 
 $$
-\left| f _ {n + 1} ^ {(k)} (z) + f _ {n + 2} ^ {(k)} (z) + \dots + f _ {n + p} ^ {(k)} (z) \right| <   \frac {k !}{2 \pi r ^ {k + 1}} \varepsilon .
+\left| f _ {n + 1} ^ {(k)} (z) + f _ {n + 2} ^ {(k)} (z) + \dots + f _ {n + p} ^ {(k)} (z) \right| <   \frac {2k!}{r^k}\varepsilon .
 $$
 
 由此完成定理中关于级数部分的证明. 关于序列部分的证明可完全类似地作出. 我们注意到定理 2.3 中的假设比数学分析中的相应定理简单一些.
@@ -3452,7 +3452,7 @@ $$
 \begin{array}{r l} & {\mid \alpha_ {n} (z - z _ {0}) ^ {n} \mid = \mid \alpha_ {n} (z _ {1} - z _ {0}) ^ {n} \mid \left| \frac {z - z _ {0}}{z _ {1} - z _ {0}} \right| ^ {n}} \\ & {\qquad \leqslant M \left| \frac {z - z _ {0}}{z _ {1} - z _ {0}} \right| ^ {n} = M k ^ {n},} \end{array}
 $$
 
-其中已令 $k = \left|\frac{z - z_0}{z_1 - z_0}\right| < 1.$ 由于级数 $\sum_{k=0}^{+\infty} M k^n$ 收敛，级数（3.1）在满足 $|z - z_0| < |z_1 - z_0|$ 的任何点 $z$ 不仅收敛，而且绝对收敛.
+其中已令 $k = \left|\frac{z - z_0}{z_1 - z_0}\right| < 1.$ 由于级数 $\sum_{n=0}^{+\infty} M k^n$ 收敛，级数（3.1）在满足 $|z - z_0| < |z_1 - z_0|$ 的任何点 $z$ 不仅收敛，而且绝对收敛.
 
 与幂级数(3.1)相对应,作实系数幂级数
 
@@ -3504,7 +3504,7 @@ $$
 
 那么当 $0 < l < +\infty$ 时，级数（3.1）的收敛半径 $R = \frac{1}{l}$ ；当 $l = 0$ 时， $R = +\infty$ ；当 $l = +\infty$ 时， $R = 0$ 。
 
-数学分析中已证(3.3)及(3.4)当其中极限存在或为 $+\infty$ 时,适用于级数(3.2),从而适用于相应的(3.1).
+数学分析中已证(3.3)（系数最终非零）及(3.4)当其中极限存在或为 $+\infty$ 时,适用于级数(3.2),从而适用于相应的(3.1).
 
 公式(3.5)适用于任何幂级数(3.1)，因为无论 $\{x_{n}\}$ 是什么复数序列，根据下列定义，(3.5)中的上极限必然存在.
 
@@ -3517,7 +3517,7 @@ $$
 如果任给 $M > 0$ ，有无穷个 $a_{n} > M$ ，那么说 $\{a_{n}\}$ 的上极限是 $+\infty$ ，记作
 
 $$
-\lim _ {n \rightarrow + \infty} a _ {n} = + \infty .
+\limsup_{n\to\infty}a_n=+\infty.
 $$
 
 如果任给 $M > 0$ ，至多有有限个 $a_{n} > -M$ ，那么说 $\{a_{n}\}$ 的上极限（亦即极限）是 $-\infty$ ，记作
@@ -3576,7 +3576,7 @@ $$
 
 因 $\sum |\alpha_{n}|r^{n}$ 收敛，所以(3.1)在 $E$ 上一致收敛.级数(3.1)在收敛圆盘内的内闭一致收敛性得证.本定理其余部分可由魏尔斯特拉斯定理2.3导出.
 
-幂级数在收敛圆(即收敛圆盘的边界)上可能收敛,也可能发散,而且在其上一点收敛或发散,与和函数是否可以扩充成为在该点解析的函数无关.现举例如下:
+幂级数在收敛圆(即收敛圆盘的边界)上可能收敛,也可能发散,而且在其上一点收敛或发散,不能单凭这一点判定和函数是否可在该点解析延拓.现举例如下:
 
 例1 级数
 
@@ -3733,7 +3733,7 @@ $$
 
 我们也可直接算出幂级数(4.10)的收敛半径是1.
 
-(4.10)也适用于 $\alpha$ 是整数的情形.这里 $(1 + z)^{\alpha}$ 是解析函数：当 $\alpha$ 是正整数时，(4.10)中的级数化为多项式；当 $\alpha$ 是负整数时，(4.10)中级数的收敛半径也是1.
+(4.10)也适用于 $\alpha$ 是整数的情形.这里 $(1 + z)^{\alpha}$ 是解析函数：当 $\alpha$ 是非负整数时，(4.10)中的级数化为多项式；当 $\alpha$ 是负整数时，(4.10)中级数的收敛半径也是1.
 
 (4.10) 是二项式定理的推广.
 
@@ -3750,7 +3750,7 @@ $$
 可是在 $|z| < \frac{\pi}{2}$ 内，
 
 $$
-\sec z = \frac {1}{\cos z} = \frac {1}{1 - \frac {z ^ {2}}{2 !} + \frac {z ^ {4}}{4 !} + \cdots}.
+\sec z = \frac {1}{\cos z} = \frac {1}{1 - \frac {z ^ {2}}{2 !} + \frac {z ^ {4}}{4 !} - \cdots}.
 $$
 
 因此在 $|z| < \frac{\pi}{2}$ 内，
@@ -3775,7 +3775,7 @@ $$
 
 （1）如果当 $n=1,2,3,\cdots$ 时， $\alpha_{n}=0$ ，那么 $f(z)$ 在 U 内恒等于零.
 
-（2）如果 $\alpha_{1},\alpha_{2},\alpha_{3},\cdots$ 不全为零，并且对于正整数 $m,\alpha_{m}\neq0$ ，而对于 n<m， $\alpha_{n}=0$ ，那么我们说 $z_{0}$ 是 $f(z)$ 在 m 阶零点。按照 m=1，或 m>1，我们也说 $z_{0}$ 是 $f(z)$ 的单零点或 m 重或 m 阶零点。
+（2）如果 $\alpha_{1},\alpha_{2},\alpha_{3},\cdots$ 不全为零，并且对于正整数 $m,\alpha_{m}\neq0$ ，而对于 n<m， $\alpha_{n}=0$ ，那么我们说 $z_{0}$ 是 $f(z)$ 的 m 阶零点。按照 m=1，或 m>1，我们也说 $z_{0}$ 是 $f(z)$ 的单零点或 m 重或 m 阶零点。
 
 如果 $z_{0}$ 是解析函数 $f(z)$ 的一个 m 阶零点, 那么显然在 $z_{0}$ 的一个邻域 U 内,
 
@@ -3809,7 +3809,7 @@ $$
 
 解析函数的唯一性定理可叙述如下：
 
-定理 6.2 设函数 $f(z)$ 及 $g(z)$ 在区域 D 内解析. 设 $z_{k}$ 是 D 内彼此不同的点 $(k=1,2,3,\cdots)$ ，并且点列 $\{z_{k}\}$ 在 D 内有极限点. 如果 $f(z_{k}) = g(z_{k})$ $(k=1,2,\cdots)$ ，那么在 D 内， $f(z) = g(z)$ .
+定理 6.2 设函数 $f(z)$ 及 $g(z)$ 在区域 D 内解析. 设 $z_{k}$ 是 D 内彼此不同的点 $(k=1,2,3,\cdots)$ ，并且点列 $\{z_{k}\}$ 在 D 内有聚点. 如果 $f(z_{k}) = g(z_{k})$ $(k=1,2,\cdots)$ ，那么在 D 内， $f(z) = g(z)$ .
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d64eca4c-ed51-44ce-8d10-6c65bfa87f70/718e2a1112fbcfd4d395bd199841598b92d0c986e6da59402a41d9da15d250e5.jpg)
 
@@ -3834,9 +3834,9 @@ $$
 
 其中 $n=1,2,3,\cdots$ 
 
-考虑(1). 由于 $\left\{\frac{1}{2n-1}\right\}$ 及 $\left\{\frac{1}{2n}\right\}(n=1,2,3,\cdots)$ 都以0为聚点，由定理6.2， $f(z)=z$ 是在原点解析并满足 $f\left(\frac{1}{2n}\right)=\frac{1}{2n}$ 的唯一函数；但这函数不满足条件 $f\left(\frac{1}{2n-1}\right)=0(n=1,2,3,\cdots)$ . 因此在原点解析并满足(1)中条件的函数不存在.
+考虑(1). 由于 $\left\{\frac{1}{2n-1}\right\}$ 及 $\left\{\frac{1}{2n}\right\}(n=1,2,3,\cdots)$ 都以0为聚点，由定理6.2， $f(z)=z$ 是在原点解析并满足 $f\left(\frac{1}{2n}\right)=\frac{1}{2n}$ 的唯一解析函数芽；但这函数不满足条件 $f\left(\frac{1}{2n-1}\right)=0(n=1,2,3,\cdots)$ . 因此在原点解析并满足(1)中条件的函数不存在.
 
-其次考虑(2). 我们有 $f\left(\frac{1}{n}\right) = \frac{1}{1 + 1 / n}$ . 由定理6.2, $f(z) = \frac{1}{1 + z}$ 是在原点解析并满足条件(2)的唯一函数.
+其次考虑(2). 我们有 $f\left(\frac{1}{n}\right) = \frac{1}{1 + 1 / n}$ . 由定理6.2, $f(z) = \frac{1}{1 + z}$ 是在原点解析并满足条件(2)的唯一解析函数芽.
 
 ## § 3. 洛朗展式
 
@@ -3857,7 +3857,7 @@ $$
 这里 $z_{0}, \beta_{n} (n=0, \pm1, \pm2, \cdots)$ 都是复常数. 当级数
 
 $$
-\sum_ {n = 0} ^ {+ \infty} \beta_ {n} (z - z _ {0}) ^ {n} \text {及} \sum_ {n = - 1} ^ {- \infty} \beta_ {n} (z - z _ {0}) ^ {n}\tag{7.3}
+\sum_ {n = 0} ^ {+ \infty} \beta_ {n} (z - z _ {0}) ^ {n} \text {及} \sum_{j=1}^{\infty}\beta_{-j}(z-z_0)^{-j}\tag{7.3}
 $$
 
 都收敛时,我们说级数(7.2)收敛,并且它的和函数等于(7.3)中两级数的和函数相加.设(7.3)中第一个级数在 $|z-z_{0}|<R_{2}$ 内绝对收敛并且内闭一致收敛,第二个级数在 $|z-z_{0}|>R_{1}$ 内绝对收敛并且内闭一致收敛.于是两级数的和函数分别在 $|z-z_{0}|<R_{2}$ 及 $|z-z_{0}|>R_{1}$ 内解析.又设 $R_{1}<R_{2}$ ,那么(7.3)中两级数都在圆环 $D:R_{1}<|z-z_{0}|<R_{2}$ 内绝对收敛并且内闭一致收敛,于是我们说级数(7.2)在这圆环内绝对收敛并且内闭一致收敛;显然它的和函数是一解析函数.级数(7.2)称为洛朗级数.幂级数(3.1)及级数(7.1)都可看作它的特例.
@@ -3919,7 +3919,7 @@ $$
 
 根据定理 7.1, 级数 (7.4) 在圆环 D 内收敛.
 
-在级数(7.4)中 $\sum_{n=0}^{+\infty} \alpha_n (z - z_0)^n$ 称为这级数的解析部分, 而 $\sum_{n=-1}^{-\infty} \alpha_n (z - z_0)^n$ 称为它的主要部分.
+在级数(7.4)中 $\sum_{n=0}^{+\infty} \alpha_n (z - z_0)^n$ 称为这级数的解析部分, 而 $\sum_{j=1}^{\infty}\alpha_{-j}(z-z_0)^{-j}$ 称为它的主要部分.
 
 在定理 7.1 中, 级数 (7.4) 称为 $f(z)$ 在圆环 D 内的洛朗展式. 反之, 可以证明:
 
@@ -4016,7 +4016,7 @@ $C_{\rho}$ 是圆 $\left|z-z_{0}\right|=\rho(0<\rho<R)$ .
 
 现在我们来研究这些孤立奇点的特征. 先证明：
 
-定理 8.1 设函数 $f(z)$ 在 $0<|z-z_{0}|<R(0<R\leqslant+\infty)$ 内解析, $z_{0}$ 是 $f(z)$ 的奇点, 那么它是可去奇点的必要与充分条件是: 存在着极限 $\lim_{z\to\infty}f(z)=\alpha_{0}$ , 其中 $\alpha_{0}$ 是一复数.
+定理 8.1 设函数 $f(z)$ 在 $0<|z-z_{0}|<R(0<R\leqslant+\infty)$ 内解析, $z_{0}$ 是 $f(z)$ 的奇点, 那么它是可去奇点的必要与充分条件是: 存在着极限 $\lim_{z\to z_0}f(z)=\alpha_{0}$ , 其中 $\alpha_{0}$ 是一复数.
 
 证 先证条件的必要性. 由假设, 在 $0 < |z - z_0| < R$ 内, $f(z)$ 有洛朗级数展式:
 
@@ -4051,7 +4051,7 @@ f (z) = \frac {\alpha_ {- m}}{(z - z _ {0}) ^ {m}} + \frac {\alpha_ {- m + 1}}{(
 $$
 
 $$
-+ \alpha_ {0} + \alpha_ {1} (z - \alpha) + \dots + \alpha_ {n} (z - z _ {0}) ^ {n} + \dots ,
++ \alpha_ {0} + \alpha_1(z-z_0) + \dots + \alpha_ {n} (z - z _ {0}) ^ {n} + \dots ,
 $$
 
 这里 $\alpha_{-m} \neq 0$ . 于是在 $0 < |z - z_0| < R$ 内，
@@ -4090,7 +4090,7 @@ $$
 
 本质奇点的必要与充分条件是:不存在有限或无穷的极限 $\lim_{z\to z_{0}}f(z)$ .
 
-例10是函数 $\mathrm{e}^{\frac{1}{z}}$ 的本质奇点.不难看出， $\lim_{z\to 0}\mathrm{e}^{\frac{1}{z}}$ 不存在
+例1　0 是函数 $\mathrm{e}^{\frac{1}{z}}$ 的本质奇点.不难看出， $\lim_{z\to 0}\mathrm{e}^{\frac{1}{z}}$ 不存在
 
 事实上，当 $z$ 沿正实轴趋近于零时， $\mathrm{e}^{\frac{1}{z}}$ 趋近于 $\infty$ ；当 $z$ 沿负实轴趋近于零时， $\mathrm{e}^{\frac{1}{z}}$ 趋近于零；当 $z$ 沿虚轴趋近于零时， $\mathrm{e}^{\frac{1}{z}}$ 没有极限.
 
@@ -4110,7 +4110,7 @@ $$
 g (z) = \left(z - z _ {0}\right) ^ {n} \psi (z),
 $$
 
-这里的 n 是一个非负整数, 函数 $\psi(z)$ 在 $|z-z_{0}|<\rho$ 内解析, 并且 $\lim_{z\to z_{0}}\psi(z)\neq0$ . 由此可见, $\frac{1}{g(z)}$ 在 $z=z_{0}$ 有可去奇点或极点.
+这里的 n 是一个非负整数, 函数 $\psi(z)$ 在 $|z-z_0|<\rho_0$ 内解析, 并且 $\lim_{z\to z_{0}}\psi(z)\neq0$ . 由此可见, $\frac{1}{g(z)}$ 在 $z=z_{0}$ 有可去奇点或极点.
 
 由于在 $0 < |z - z_0| < \rho_0$ 内，
 
@@ -4152,11 +4152,11 @@ $$
 
 与级数(9.2)的情形相对应， $\sum_{n=0}^{-\infty}\alpha_{n}z^{n}$ 及 $\sum_{n=1}^{+\infty}\alpha_{n}z^{n}$ 分别称为级数(9.1)的解析部分及主要部分.
 
-按照第二章,习题二第13题中引进的定义,在上列情形(1),我们说 $f(z)$ 在无穷远点解析.
+按照第二章,习题二第14题中引进的定义,在上列情形(1),我们说 $f(z)$ 在无穷远点解析.
 
 定理 8.1—8.3 以及系 8.1 都可立即转移到无穷远点的情形. 例如我们有:
 
-定理9.1 设函数 $f(z)$ 在区域 $R < |z| < +\infty (R \leqslant 0)$ 内解析, 那么 $z = \infty$ 是 $f(z)$ 的可去奇点、极点或本质奇点的必要与充分条件是: 存在着有限、无穷极限 $\lim_{z \to \infty} f(z)$ 或不存在有限、无穷的极限 $\lim_{z \to \infty} f(z)$ .
+定理9.1 设函数 $f(z)$ 在区域 $R < |z| < +\infty (R\ge0)$ 内解析, 那么 $z = \infty$ 是 $f(z)$ 的可去奇点、极点或本质奇点的必要与充分条件是: 存在着有限、无穷极限 $\lim_{z \to \infty} f(z)$ 或不存在有限、无穷的极限 $\lim_{z \to \infty} f(z)$ .
 
 系9.1 设函数 $f(z)$ 在区域 $R < |z| < +\infty (R \geqslant 0)$ 内解析, 那么 $z = \infty$ 是 $f(z)$ 的可去奇点的必要与充分条件是: 存在着某一数 $\rho_0 \geqslant R$ , 使得 $f(z)$ 在 $\rho_0 < |z| < +\infty$ 内有界.
 
@@ -4224,7 +4224,7 @@ $$
 
 定理10.2 如果无穷远点是亚纯函数 $f(z)$ 的可去奇点或极点, 那么 $f(z)$ 是一个有理函数.
 
-证 如果无穷远点是 $f(z)$ 的可去奇点或极点, 那么可找到一个有限的 R, 使得 $f(z)$ 在 $R < |z| < +\infty$ 内解析. 在 $|z| \leqslant R$ 上, $f(z)$ 只可能有有限个极点, 因为否则极点的极限点既不是极点, 而且函数也不在这点解析, 这是不可能的. 因此 $f(z)$ 只可能有有限个极点, 设为 $z_{1}, z_{2}, \cdots, z_{p}$ ; 此外, 无穷远点是可去奇点或极点. 在每一个有限极点附近把 $f(z)$ 展开成洛朗级数, 并且设在点 $z_{A}$ 的主要部分是:
+证 如果无穷远点是 $f(z)$ 的可去奇点或极点, 那么可找到一个有限的 R, 使得 $f(z)$ 在 $R < |z| < +\infty$ 内解析. 在 $|z| \leqslant R$ 上, $f(z)$ 只可能有有限个极点, 因为否则极点的极限点既不是极点, 而且函数也不在这点解析, 这是不可能的. 因此 $f(z)$ 只可能有有限个极点, 设为 $z_{1}, z_{2}, \cdots, z_{p}$ ; 此外, 无穷远点是可去奇点或极点. 在每一个有限极点附近把 $f(z)$ 展开成洛朗级数, 并且设在点 $z_\lambda$ 的主要部分是:
 
 $$
 h _ {\lambda} (z) = \frac {c _ {- 1} ^ {(\lambda)}}{z - z _ {\lambda}} + \frac {c _ {- 2} ^ {(\lambda)}}{(z - z _ {\lambda}) ^ {2}} + \dots + \frac {c _ {- \alpha_ {\lambda}} ^ {(\lambda)}}{(z - z _ {\lambda}) ^ {\alpha_ {\lambda}}}
@@ -4268,7 +4268,7 @@ $$
 
 2. 证明: 任何有界的复数序列一定有一个收敛的子序列.
 
-3. 证明: 在两相乘级数中, 一个收敛, 一个绝对收敛时, 第1段中关于柯西乘积的结果仍成立.
+3. 证明: 在两相乘级数中, 一个收敛, 一个绝对收敛时, 柯西乘积仍收敛且和等于两级数和的乘积（不保证绝对收敛）.
 
 4. 证明定理2.1及2.2.
 
@@ -4358,9 +4358,9 @@ $$
 
 (4) $e^{\frac{z}{z+2}}$ 在 $2<|z|<+\infty$ 内；
 
-(5) $\frac{1}{z^a(1 + z)}$ 在 $0 < |z + 1| < 1$ 内，其中 $0 < a < 1, z^a (1^a = 1)$ 
+(5) $\frac1{z^a(1+z)}$ 在 $0<|z+1|<1$ 内，$0<a<1$；选定从正实轴上 $1^a=1$ 经上半平面延拓至 $-1$ 的局部分支（或明确指定其他延拓路径）。
 
-(6) $\frac{\mathrm{Ln}z}{z^2 - 1}$ 在 $0 < |z - 1| < 1$ 及 $0 < |z + 1| < 1$ 内， $\ln z (\ln 1 = 0)$ .
+(6) $\frac{\operatorname{Ln}z}{z^2-1}$ 在 $0<|z-1|<1$ 及 $0<|z+1|<1$ 内，前者取 $\ln1=0$，后者例如取经上半平面延拓所得 $\ln(-1)=i\pi$ 的分支。
 
 13. 问下列各函数有哪些孤立奇点？各属于哪一种类型？
 
@@ -4426,7 +4426,7 @@ $$
 \begin{array}{r l} f (z) & = \alpha_ {0} + \alpha_ {1} z + \alpha_ {2} z (z - 1) + \alpha_ {3} z ^ {2} (z - 1) + \dots \\ & + \alpha_ {2 k} z ^ {k} (z - 1) ^ {k} + \alpha_ {2 k + 1} z ^ {k + 1} (z - 1) ^ {k} + \dots , \end{array}\tag{*}
 $$
 
-其中 $\alpha_{0},\alpha_{2},\alpha_{3},\cdots$ 是复常数.
+其中 $\alpha_0,\alpha_1,\alpha_2,\alpha_3,\cdots$ 是复常数.
 
 (1) 用 $r(\rho)$ 表示圆 $|z|=\rho$ ，其中 $\rho>1$ .
 
@@ -10300,23 +10300,23 @@ $$
 \left| \frac {z _ {1} + z _ {2} + \cdots + z _ {n}}{n} - \zeta \right| \leqslant \frac {\sum_ {k = 1} ^ {N} \left| z _ {k} - \zeta \right|}{n} + \frac {\sum_ {k = N + 1} ^ {n} \left| z _ {k} - \zeta \right|}{n}.
 $$
 
-2. 由有界实数序列的相应结果导出: 已给有界复数列 $\left|z_{n}\right|=\left|a_{n}+ib_{n}\right|$ . 有界实数列 $\left|a_{n}\right|$ 有收敛子序列 $\left|a_{n_{k}}\right|$ , 而有界实数列 $\left|b_{n_{k}}\right|$ 有收敛子序列 $\left|b_{n_{k}^{\prime}}\right|$ .
+2. 令 $z_n=a_n+ib_n$。先选实部 $a_{n_j}$ 收敛的子列，再在同一子列的虚部中选收敛子列；对应实部仍收敛，故复数子列收敛。
 
 3. 仔细考察本章有关结果的“证”，就可证明这一结果。
 
 4. 与数学分析中相应定理的证法一样.
 
-5. (1) $+\infty$ ; (2) 1; (3) 1; (4) $\frac{1}{4}$ ; (5) e; (6) 1. 
+5. (1) $+\infty$ ; (2) 1; (3) 1; (4) $\frac{1}{4}$ ; (5) e; (6) 若 a 或 b 为非正整数，R=∞；否则 R=1。 
 
 6. (1) 由(7.5) $(z_{0}=0)$ 立即得到.
 
 (2) $n \geqslant 1$ , $M(r)$ 有界时, $M(r)/r^{n} \to 0 (r \to \infty)$ .
 
-(3) $\left|f\left(re^{i\theta}\right)\right|^2 = f\left(re^{i\theta}\right) \cdot \overline{f\left(re^{i\theta}\right)}$ $= \sum_{n=0}^{\infty} \alpha_n r^n e^{ni\theta} \cdot \sum_{n=0}^{\infty} \bar{\alpha}_n r^n e^{-ni\theta}$ $= \sum_{n=0}^{\infty} \left|\alpha_n\right|^2 r^{2n} + \sum_{m,n=0}^{\infty} \alpha_m \bar{\alpha}_n r^{m+n} e^{i(m-n)\theta}.$ 
+(3) $\left|f\left(re^{i\theta}\right)\right|^2 = f\left(re^{i\theta}\right) \cdot \overline{f\left(re^{i\theta}\right)}$ $= \sum_{n=0}^{\infty} \alpha_n r^n e^{ni\theta} \cdot \sum_{n=0}^{\infty} \bar{\alpha}_n r^n e^{-ni\theta}$ $= \sum_{n=0}^{\infty} \left|\alpha_n\right|^2 r^{2n} + \sum_{\substack{m,n\ge0\\m\ne n}} \alpha_m \bar{\alpha}_n r^{m+n} e^{i(m-n)\theta}.$ 
 
 7. 展开被积函数并逐项积分.
 
-8. 由 $\mathbf{e}^{\ddagger}$ 的泰勒展式证明.
+8. 由 $e^z$ 的泰勒展式证明.
 
 9. (1) $\sum_{n=1}^{\infty} (-1)^{n+1} \frac{2^{2n-1}}{(2n)!} z^{2n} (|z| < +\infty)$ ; 
 
@@ -10336,29 +10336,29 @@ $$
 
 10. 证明仿照第6题.
 
-12.（1）原式 $= \frac{1}{z}\varphi (z)$ $= \sum_{n = -1}^{\infty}\left(\sum_{k = 0}^{n + 1}\frac{(-1)^{k}\sin\left[\frac{\pi}{2}(k + 1)\right]}{(n + 1 - k)!}\right)z^{n};$ 
+12. (1) $\sum_{m,j\ge0}(-1)^j z^{m+2j-1}/m!$，按相同幂次合并。
 
-(2) $-\frac{81}{242}\left[\sum_{n=0}^{\infty}\left(\sum_{k=0}^{4}\frac{1}{3^{k}}\frac{1}{z^{5(n+1)-k}}\right)+\sum_{n=0}^{\infty}\frac{z^{n}}{3^{n+5}}\right]$ ; 
+(2) $-\sum_{j,k\ge0}z^{k-5j-5}/3^{k+1}$，在 $1<|z|<3$ 绝对收敛，按相同幂次合并。
 
 (3) $\sum_{n=0}^{\infty} \frac{\sin(1 + n\pi/2)}{n!} \cdot \frac{1}{(z - 1)^n}$ ; 
 
-(4) $1 + \sum_{n=0}^{\infty} (-1)^{n} 2^{n} \left( \sum_{k=1}^{\infty} \frac{1}{k!} \binom{k+n-1}{n} \right) \frac{1}{z^{n}}$ , 其中
+(4) $e[1+\sum_{n\ge1}(-2)^nz^{-n}\sum_{k=1}^n\binom{n-1}{k-1}/k!]$，其中
 
 $$
-\binom {k + n - 1} {n} = \frac {(k + n - 1) (k + n - 2) \cdots (k + 1) k}{n !};
+\binom{n-1}{k-1}=\frac{(n-1)!}{(k-1)!(n-k)!}.
 $$
 
-(5) $\mathrm{e}^{-\mathrm{i}a\pi}\left[\frac{1}{z + 1} +\sum_{n = 1}^{\infty}(-1)^{n}\binom {a}{n}(z + 1)^{n - 1}\right];$ 
+(5) 令 $t=z+1$，取 $L(-1)=i\pi$，得 $e^{-ia\pi}\sum_{n\ge0}(-1)^n\binom{-a}{n}t^{n-1}$；其他分支乘 $e^{-2ka\pi i}$。
 
 $$
-\begin{array}{r l} & \frac {1}{2} \sum_ {n = 0} ^ {\infty} \frac {(- 1) ^ {n}}{2 ^ {n}} \Big (\sum_ {k = 0} ^ {n} \frac {2 ^ {k}}{k + 1} \Big) (z - 1) ^ {n}; \\ & - \frac {1}{2} \Big [ \pi \mathrm{i} \sum_ {n = 0} ^ {\infty} \frac {1}{2 ^ {n}} (z + 1) ^ {n - 1} - \sum_ {n = 0} ^ {\infty} \frac {1}{2 ^ {n}} \Big (\sum_ {k = 0} ^ {n} \frac {2 ^ {k}}{k + 1} \Big) (z + 1) ^ {n}. \end{array} \tag {6}
+\begin{aligned}(6)\quad &\sum_{m,j\ge0}\frac{(-1)^{m+j}}{(m+1)2^{j+1}}(z-1)^{m+j},\\ &-\sum_{j\ge0}\frac{i\pi}{2^{j+1}}(z+1)^{j-1}+\sum_{m\ge1,j\ge0}\frac{(z+1)^{m+j-1}}{m2^{j+1}}.\end{aligned}
 $$
 
 13.（1）一阶极点：0；二阶极点：±2i；可去奇点：∞.
 
 (2) 一阶极点: $n\pi(n \in \mathbf{Z})$ ; 极点的极限点: $\infty$ .
 
-（3）当 $\alpha=k\pi\pm\frac{\pi}{2}$ 时，二阶极点： $2k\pi+\alpha,(2k+1)\pi-\alpha$ ；当 $\alpha\neq k\pi\pm\frac{\pi}{2}$ 时，一阶极点： $2k\pi+\alpha,(2k+1)\pi-\alpha$ .
+(3) 若 $\cos\alpha=0$，两族 $\alpha+2k\pi,\pi-\alpha+2k\pi$ 重合，各为二阶极点；否则两族均为一阶极点。$\infty$ 非孤立。
 
 (4) 本质奇点: 1; 一阶极点: $2n\pi i (n \in \mathbf{Z})$ ; 极点的极限点: $\infty$ .
 
@@ -10366,11 +10366,11 @@ $$
 
 (6) 可去奇点: 1; 一阶极点: $1 + \frac{2k+1}{2}\pi (k \in \mathbf{Z})$ ; 非孤立奇点: $\infty$ .
 
-14. 设 $f(z)$ 只有一个一阶极点 $z_0$ ，并且在这点的主要部分是 $\frac{a}{z - z_0}$ . 那么 $f(z) - \frac{a}{z - z_0}$ 在扩充复平面上只有一个可去奇点 $z_0$ ，从而有界.
+14. 若唯一一阶极点在无穷远点，则 $f(z)=az+b$，$a\ne0$。若在有限点 $z_0$，减去主要部分 $c/(z-z_0)$ 后为有界整函数，故为常数。
 
 15. 根据定义证.
 
-16. (1) $f(z) + g(z): m \neq n$ 时, $z_0$ 是它的 $\min \{m, n\}$ 阶零点; $m = n$ 时, $z_0$ 是不低于 $n$ 阶的零点.
+16. (1) $f(z) + g(z): m \neq n$ 时, $z_0$ 是它的 $\min \{m, n\}$ 阶零点; $m = n$ 时, $z_0$ 是不低于 $n$ 阶的零点或局部恒等于零.
 
 $f(z)g(z):z_{0}$ 是它的 $m+n$ 阶零点.
 
@@ -10415,7 +10415,7 @@ $$
 b) $\forall r\in (0, + \infty)$ ，选取 $\rho >r + 1$ .于是对于 $z\in D_r$ ，当 $k\to +\infty$ 时，
 
 $$
-\left| R _ {k} (z) \right| \leqslant \frac {r ^ {k + 1} (r + 1) ^ {k + 1}}{2 \pi} \frac {M (\rho)}{(\rho - r) \rho^ {k + 1} (\rho - 1) ^ {k + 1}}
+|R_k(z)|\le\frac{\rho M(\rho)}{\rho-r}\left(\frac{r(r+1)}{\rho(\rho-1)}\right)^{k+1}.
 $$
 
 一致趋近于0,其中 $M(\rho)=\max\left|\begin{matrix}f(z)\end{matrix}\right|:\left|\begin{matrix}z\end{matrix}\right|=\rho$ .
@@ -10428,14 +10428,14 @@ $$
 
 又仿照(2)，b)，证明：对于 $z\in D_r$ ，当 $k\to +\infty$ 时， $\alpha_{2k}z^{k}(z - 1)^{k}$ 或 $\alpha_{2k + 1}z^{k + 1}(z - 1)^{k}$ 一致趋近于0.
 
-*22. (1) 当 $|z| \leqslant 1$ 时, $\sum_{n=0}^{\infty} |\alpha_n| |z^n| \leqslant |\alpha_0| + 1 + \sum_{n=2}^{\infty} |\alpha_n| \leqslant \alpha_0 + 2$ . 因此已给级数的收敛半径 $\geqslant 1$ . 其次, 当 $|z|$ 及 $|z'| < 1, z \neq z'$ 时,
+*22. (1) 当 $|z| \leqslant 1$ 时, $\sum_{n=0}^{\infty} |\alpha_n| |z^n| \leqslant |\alpha_0| + 1 + \sum_{n=2}^{\infty} |\alpha_n| \leqslant |\alpha_0| + 2$ . 因此已给级数的收敛半径 $\geqslant 1$ . 其次, 当 $|z|$ 及 $|z'| < 1, z \neq z'$ 时,
 
 $$
 \left| f (z) - f \left(z ^ {\prime}\right) \right| \geqslant \left| z - z ^ {\prime} \right| \left[ 1 - \sum_ {n = 2} ^ {\infty} \left| \alpha_ {n} \right| \left| z ^ {n - 1} + z ^ {n - 2} z ^ {\prime} + \dots + \left(z ^ {\prime}\right) ^ {n - 1} \right| \right]
 $$
 
 $$
-> \left| z - z ^ {\prime} \right| \left(1 - \sum_ {n = 2} ^ {\infty} n \mid \alpha_ {n} \right| \geqslant 0.
+\ge |z-z'|\left(1-r\sum_{n\ge2}n|\alpha_n|\right)\ge(1-r)|z-z'|>0,\quad r=\max(|z|,|z'|)<1.
 $$
 
 （2）设已给级数的收敛半径是 $\rho > 0$ 。在 $|z| < \rho$ 内， $\sum_{n=0}^{\infty} \alpha_n z^n$ 及 $\sum_{n=0}^{\infty} n \alpha_n z^{n-1}$ 绝对收敛。因此当 $r$ 充分小时， $\sum_{n=2}^{\infty} n | \alpha_n | r^{n-1} < |\alpha_1|$ 。然后对级数 $\sum_{n=0}^{\infty} \beta_n w^n = \sum_{n=0}^{\infty} \frac{\alpha_n r^n}{\alpha_1 r} w^n$ 应用（1）中的结果。
@@ -10443,7 +10443,7 @@ $$
 (3) 在 $z_{0}$ 的一个邻域内，
 
 $$
-g (z) = \sum_ {n = 0} ^ {\infty} \frac {g ^ {(n)} (z _ {0})}{n !} (z - z _ {0}).
+g (z) = \sum_ {n = 0} ^ {\infty} \frac {g ^ {(n)} (z _ {0})}{n !} (z-z_0)^n.
 $$
 
 应用以上结果完成证明.
