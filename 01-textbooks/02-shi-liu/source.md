@@ -10031,10 +10031,10 @@ $$
 2. 设 $D$ 是异于 $\pmb{C}$ 的单连通域, $a \in D$ . 证明: 若 $f$ 将 $D$ 双全纯地映为 $B(0,1)$ , 并且 $f(a) = 0, f'(a) > 0$ , 则
 
 $$
-\min _ {z \in \partial D} | z - a | \leqslant \frac {1}{f ^ {\prime} (a)} \leqslant \max _ {z \in \partial D} | z - a |.
+d(a,\partial D)=\inf_{z\in\partial D}|z-a|\le\frac1{f'(a)}\le\sup_{z\in D}|z-a|=\sup_{z\in\partial D}|z-a|,
 $$
 
-称 $\frac{1}{f'(a)}$ 为D在a处的映射半径.
+称 $\frac{1}{f'(a)}$ 为D在a处的映射半径. 上界允许为无穷；对无界真单连通域，边界必无界。
 
 3. 设 $D$ 是异于 $\pmb{C}$ 的单连通域, $a \in D$ , $f$ 将 $D$ 双全纯地映为 $B(0,1)$ , 并且 $f(a) = 0$ , $f'(a) > 0$ . 证明: 若 $g$ 将 $D$ 双全纯地映为 $B(0,1)$ , $p = g^{-1}(0)$ , 则
 
@@ -10052,7 +10052,7 @@ $$
 
 (ii) 对于 $a \in C$ , 存在 $B(0,1)$ 上的全纯函数 $f$ , 使得 $f(B(0,1)) = C \setminus \{a\}$ .
 
-并将这里的结论与习题6.4的第3题和第4题作比较.
+并将这里的结论与习题6.3的第3—5题作比较.
 
 7. 设 $D$ 是异于 $\pmb{C}$ 的单连通域, $a \in D$ , $R$ 为 $D$ 在 $a$ 处的映射半径. 证明: 若 $F \in H(D), F(a) = 0, F'(a) = 1$ , 则
 
@@ -10233,7 +10233,7 @@ $$
 
 3. 设 $D$ 是由简单闭曲线所围成的单连通域, $z_{1}, z_{2}, z_{3} \in \partial D$ 是彼此不同的三点, 按 $\partial D$ 的正向排列. 证明: 若 $w_{1}, w_{2}, w_{3} \in \partial B(0,1)$ 是彼此不同的三点, 按 $\partial B(0,1)$ 的正向排列, 则存在唯一的 $\varphi$ , 将 $D$ 双全纯地映为 $B(0,1)$ , 将 $\overline{D}$ 同胚地映为 $\overline{B(0,1)}$ , 并且 $f(z_{k}) = w_{k}, k = 1, 2, 3$ .
 
-4. (边界对应原理) 设 $D$ 是由简单闭曲线 $\gamma$ 所围成的单连通域 ( $\gamma$ 不必可求长), $f \in H(D) \cap C(\overline{D})$ . 证明: 若 $f$ 将 $\gamma$ ——地映为简单闭曲线 $\Gamma$ , 则 $f$ 将 $D$ 双全纯地映为由 $\Gamma$ 所围成的单连通域 $G$ . 将这里的结论与习题 4.4 中的第 17 题作比较.
+4. (边界对应原理) 设 $D$ 是由简单闭曲线 $\gamma$ 所围成的单连通域 ( $\gamma$ 不必可求长), $f \in H(D) \cap C(\overline{D})$ . 证明: 若 $f$ 将 $\gamma$ 一一地映为简单闭曲线 $\Gamma$ , 则 $f$ 将 $D$ 双全纯地映为由 $\Gamma$ 所围成的单连通域 $G$ . 将这里的结论与习题 4.4 中的第 17 题作比较.
 
 5. 设 $f \in H(B(0,1))$ , $f(0) = 0$ , $f'(0) = a > 0$ . 证明: 若 $f(B(0,1)) \subset B(0,1)$ , 则 $f$ 在 $B\left(0, \frac{a}{1 + \sqrt{1 - a^2}}\right)$ 上双全纯.
 
@@ -10243,7 +10243,7 @@ Riemann 映射定理断言, 任意两个异于 $C$ 的单连通域都可通过�
 
 设 G 是 w 平面上以 $w_{1}, \cdots, w_{n}$ 为顶点的多角形域， $w = f(z)$ 是把 z 平面的上半平面 D 一一地映为 G 的双全纯映射。为了求得 f 的具体表达式，我们必须了解 f 的一些简单性质。
 
-引理 7.4.1 存在把上半平面 D 一一地映为多角形域 G 的双全纯映射 $w = f(z)$ ，它在 $\overline{D}$ 上连续，且把实轴一一地映为 $\partial G$ .
+引理 7.4.1 存在把上半平面 D 一一地映为多角形域 G 的双全纯映射 $w = f(z)$ ，它在 $\overline{D}$ 上连续，且把扩充实轴（含无穷远点）一一地映为 $\partial G$ .
 
 证 任取 $a \in D$ ，则分式线性变换
 
@@ -10251,7 +10251,7 @@ $$
 \zeta = \frac {z - a}{z - \bar {a}}
 $$
 
-把 $D$ 一一地映为 $|\zeta| < 1$ , 它在 $\overline{D}$ 上连续, 且把实轴一一地映为 $|\zeta| = 1$ . 根据 Riemann 映射定理和边界对应原理, 存在双全纯函数 $w = g(\zeta)$ , 它把 $|\zeta| < 1$ 一一地映为 $G$ , 且 $g$ 在 $|\zeta| \leqslant 1$ 上连续, 并把 $|\zeta| = 1$ 一一地映为 $\partial G$ . 于是, 函数
+把 $D$ 一一地映为 $|\zeta| < 1$ , 它在 $\overline{D}$ 上连续, 且把扩充实轴一一地映为 $|\zeta| = 1$ . 根据 Riemann 映射定理和边界对应原理, 存在双全纯函数 $w = g(\zeta)$ , 它把 $|\zeta| < 1$ 一一地映为 $G$ , 且 $g$ 在 $|\zeta| \leqslant 1$ 上连续, 并把 $|\zeta| = 1$ 一一地映为 $\partial G$ . 于是, 函数
 
 $$
 w = g \left(\frac {z - a}{z - \bar {a}}\right) = f (z)
@@ -10259,7 +10259,7 @@ $$
 
 即符合引理的要求. □
 
-设 f 是引理 7.4.1 中的函数, 那么在 z 平面的实轴上必有 n 个点 $a_{1}, \cdots, a_{n}$ , 使得
+设 f 是引理 7.4.1 中的函数, 那么在 z 平面的扩充实轴上必有 n 个点 $a_{1}, \cdots, a_{n}$ , 使得 可先用上半平面自同构使所有顶点原像有限。
 
 $$
 f (a _ {1}) = w _ {1}, f (a _ {2}) = w _ {2}, \dots , f (a _ {n}) = w _ {n}.
@@ -10273,10 +10273,10 @@ $$
 f (z) = w _ {0} + (z - z _ {0}) ^ {\alpha} \{c _ {0} + c _ {1} (z - z _ {0}) + \dots \}, c _ {0} \neq 0.\tag{1}
 $$
 
-证 令 $\eta = (w - w_0)^{\frac{1}{\alpha}}$ ，它可以在 $\Omega$ 中分出单值的全纯分支，它把 $w_0$ 映为原点，且把 $\Omega$ 的两条边界线所张的角扩大成 $\pi$ 。因此
+证 令 $\eta = (w - w_0)^{\frac{1}{\alpha}}$ ，它可以在角点附近的局部扇形中分出单值的全纯分支，它把 $w_0$ 映为原点，且把 $\Omega$ 的两条边界线所张的角扩大成 $\pi$ 。因此
 
 $$
-\eta = \eta (z) = (f (z) - w _ {0}) ^ {\frac {1}{a}}\tag{2}
+\eta = \eta (z) = (f (z) - w _ {0}) ^ {\frac {1}{\alpha}}\tag{2}
 $$
 
 把 $z_0$ 的邻域在上半平面中的那部分变到 $\eta$ 平面上 $\eta = 0$ 的一个邻域的某个半平面，对应于 $z$ 平面中实轴上的线段的是一段直线段。由引理7.4.1知，它连续到实轴上，故由Schwarz对称原理， $\eta = \eta(z)$ 可以全纯开拓到 $z_0$ 的整个邻域中，因而在 $z_0$ 的邻域中有展开式
@@ -10474,9 +10474,9 @@ $$
 
 在 Schwarz-Christoffel 公式中, 用以表达 $f$ 的是 $z$ 平面实轴上的点 $a_1, \cdots, a_n$ . 但在具体问题中, 通常给出的是多角形的顶点 $w_k (k=1, \cdots, n)$ , 而 $a_k$ 却是未知的, 如何确定 $a_k$ 是解决问题的关键. 在实际解题时, 我们往往在实轴上任取三点 $a_1 < a_2 < a_3$ , 使其与多角形的三个顶点 $w_1, w_2, w_3$ 相对应, 而其他的 $a_4, \cdots, a_n$ 及 $C$ , $C_1$ 则由具体问题中的条件来确定. 之所以能这样做, 其依据是下面的定理:
 
-定理 7.4:4 对于实轴上任意三点 $a_{1}<a_{2}<a_{3}$ ，一定存在唯一的 f，它在上半平面 D 中单叶且全纯，在 $\overline{D}$ 上连续，把 D 一一地映为多角形域 G，且把 $a_{1}, a_{2}, a_{3}$ 分别映为 G 的三个顶点 $w_{1}, w_{2}, w_{3}$ .
+定理 7.4.4 对于实轴上任意三点 $a_{1}<a_{2}<a_{3}$ ，一定存在唯一的 f，它在上半平面 D 中单叶且全纯，在 $\overline{D}$ 上连续，把 D 一一地映为多角形域 G，且把 $a_{1}, a_{2}, a_{3}$ 分别映为 G 的按正向循环次序排列的三个不同顶点 $w_{1}, w_{2}, w_{3}$ .
 
-证 根据引理 7.4.1, 存在 $w = \varphi(\zeta)$ , 它在 $\zeta$ 平面的上半平面 $\operatorname{Im}\zeta > 0$ 中单叶且全纯, 在 $\operatorname{Im}\zeta \geqslant 0$ 上连续, 且把 $\operatorname{Im}\zeta > 0$ 一一地映为 $G$ , 把 $\operatorname{Im}\zeta = 0$ 一一地映为 $\partial G$ . 设 $\varphi^{-1}(w_j) = \zeta_j, j = 1, 2, 3$ , 且满足 $\zeta_1 < \zeta_2 < \zeta_3$ . 作分式线性变换 $\zeta = T(z)$ , 把 $a_1, a_2, a_3$ 分别变成 $\zeta_1, \zeta_2$ 和 $\zeta_3$ , 于是复合函数
+证 根据引理 7.4.1, 存在 $w = \varphi(\zeta)$ , 它在 $\zeta$ 平面的上半平面 $\operatorname{Im}\zeta > 0$ 中单叶且全纯, 在 $\operatorname{Im}\zeta \geqslant 0$ 上连续, 且把 $\operatorname{Im}\zeta > 0$ 一一地映为 $G$ , 把扩充实轴 一一地映为 $\partial G$ . 设 $\varphi^{-1}(w_j) = \zeta_j, j = 1, 2, 3$ , 且三点按扩充实轴的正向循环排列（可预先作上半平面自同构将三点化为有限升序） . 作分式线性变换 $\zeta = T(z)$ , 把 $a_1, a_2, a_3$ 分别变成 $\zeta_1, \zeta_2$ 和 $\zeta_3$ , 于是复合函数
 
 $$
 w = \varphi (T (z)) = f (z)
@@ -10484,7 +10484,7 @@ $$
 
 便满足定理的要求.
 
-如果还有 $w = g(z)$ 也满足定理的要求, 那么函数 $h(z) = g^{-1}(f(z))$ 便把上半平面映为上半平面, 且把实轴映为实轴. 如果记 $g(\infty) = w'$ , 则 $w'$ 是多角形边界上某一点, 而 $f^{-1}(w') = t, t$ 是实轴上某一点, 那么 $h(t) = \infty$ . 现在 $h$ 在 $(- \infty, t)$ 和 $(t, \infty)$ 上取实数值, 根据对称原理, 它可以全纯开拓到下半平面, 因而 $h \in \operatorname{Aut}(C_{\infty})$ . 由定理5.3.5, $h$ 是一个分式线性变换. 但 $h(z_j) = z_j$ , $j = 1, 2, 3$ , 即 $h$ 有三个不动点, 因而 $h(z) = z$ , 即 $f(z) = g(z)$ . 这就证明了满足定理要求的函数是唯一的. $\square$ 
+若 $g$ 也满足条件，则 $h=g^{-1}\circ f$ 是上半平面自同构，故为实系数正行列式的分式线性变换；它固定 $a_1,a_2,a_3$ 三个不同点，因此恒等，$f=g$。
 
 如果 $a_{1}, \cdots, a_{n}$ 中有一个是 $\infty$ ，比如 $a_{n} = \infty$ ，这时 Schwarz-Christoffel 公式是一个什么样子呢？我们有下面的
 
@@ -10567,10 +10567,10 @@ $$
 设 $w_{k} = \infty$ 。如图7.7所示，在 $w_{k - 1}w_{k}$ 和 $w_{k}w_{k + 1}$ 上分别取 $w_{k}^{\prime}$ 和 $w_{k}^{\prime \prime}$ ，连接 $w_{k}^{\prime}$ 和 $w_{k}^{\prime \prime}$ 后得一 $n + 1$ 角形 $G^{\prime}$ 。于是，把上半平面映为 $G^{\prime}$ 的公式为
 
 $$
-\begin{array}{l} w = C \int_ {z _ {0}} ^ {z} (z - a _ {1}) ^ {\alpha_ {1} - 1} \dots (z - a _ {k} ^ {\prime}) ^ {\alpha_ {k} ^ {\prime} - 1} (z - a _ {k} ^ {\prime \prime}) ^ {\alpha_ {k} ^ {\prime \prime} - 1} \dots (z - a _ {n}) ^ {\alpha_ {n} - 1} d z \\ + C _ {1}, \end{array}
+\begin{array}{l} w = C \int_ {z _ {0}} ^ {z} (\zeta - a _ {1}) ^ {\alpha_ {1} - 1} \dots (\zeta - a _ {k} ^ {\prime}) ^ {\alpha_ {k} ^ {\prime} - 1} (\zeta - a _ {k} ^ {\prime \prime}) ^ {\alpha_ {k} ^ {\prime \prime} - 1} \dots (\zeta - a _ {n}) ^ {\alpha_ {n} - 1} d\zeta \\ + C _ {1}, \end{array}
 $$
 
-这里， $a_{k}^{\prime}$ 和 $a_{k}''$ 是 $\omega_{k}^{\prime}$ 和 $\omega_{k}''$ 在实轴上的原像。现在让线段 $\omega_{k}^{\prime}\omega_{k}''$ 平行移动到无穷远去， $G'$ 就趋于 $G$ ，而 $a_{k}^{\prime}$ 和 $a_{k}''$ 就趋于 $\infty$ 点在实轴上的原像 $a_{k}$ ，上面公式中的被积函数
+这里， $a_{k}^{\prime}$ 和 $a_{k}''$ 是 $\omega_{k}^{\prime}$ 和 $\omega_{k}''$ 在实轴上的原像。现在让线段 $\omega_{k}^{\prime}\omega_{k}''$ 平行移动到无穷远去， $G'$ 就趋于 $G$ ，而 $a_{k}^{\prime}$ 和 $a_{k}''$ 就趋于 $\infty$ 点在实轴上的原像 $a_{k}$ ，上面公式中的被积函数 （此极限论证需另证归一化映射的核收敛与原像收敛，不能仅由截角几何直接推出；主稿对具体无界域改用直接映射。）
 
 $$
 (z - a _ {k} ^ {\prime}) ^ {\alpha_ {k} ^ {\prime} - 1} (z - a _ {k} ^ {\prime \prime}) ^ {\alpha_ {k} ^ {\prime \prime} - 1} \rightarrow (z - a _ {k}) ^ {\alpha_ {k} ^ {\prime} + \alpha_ {k} ^ {\prime \prime} - 2}.
@@ -10585,12 +10585,12 @@ $$
 这样，上面的公式仍可写成
 
 $$
-w = C \int_ {z _ {0}} ^ {z} (z - a _ {1}) ^ {a _ {1} - 1} \dots (z - a _ {k}) ^ {a _ {k} - 1} \dots (z - a _ {n}) ^ {a _ {n} - 1} \mathrm{d} z + C _ {1}.
+w=C\int_{z_0}^z\prod_{j=1}^n(\zeta-a_j)^{\alpha_j-1}\,d\zeta+C_1.
 $$
 
 这里的 $\alpha_{k}\pi$ 是顶点在无穷远处的两条边在有限点处的交角乘以-1. 综上所述，我们得到了
 
-定理 7.4.6 设 G 是有一个或几个顶点在无穷远处的多角形，如果把在 $\infty$ 处那个顶点的顶角规定为过 $\infty$ 点的两条边在有限点处的夹角乘以 -1，那么 Schwarz-Christoffel 公式仍然成立.
+定理 7.4.6 设 G 是有一个或几个顶点在无穷远处的多角形，如果把在 $\infty$ 处那个顶点的顶角规定为过 $\infty$ 点的两条边在有限点处的夹角乘以 -1，那么 Schwarz-Christoffel 公式仍然成立. 这里无穷远角须按各个边界端的局部扇形或平行带端分别解释；若多端对应同一个球面点，须区分边界素端。原截角证明尚需核收敛定理。
 
 下面通过例子来说明 Schwarz-Christoffel 公式的用法.
 
@@ -10714,7 +10714,7 @@ $$
 相应的三个角分别为 $\alpha_{1} = 0, \alpha_{2} = -\beta$ 和 $\alpha_{3} = \beta + 1$ . 让 $a_{1} = 0, a_{2} = \infty$ , $a_{3} = -1$ , 由定理7.4.6, 所求的变换为
 
 $$
-w = f (z) = C \int_ {- 1} ^ {z} z ^ {- 1} (z + 1) ^ {\beta} \mathrm{d} z + C _ {1}.\tag{10}
+w=f(z)=C\int_{-1}^z\frac{(1+\zeta)^\beta}{\zeta}\,d\zeta+C_1.
 $$
 
 因为 $f(-1) = hi$ ，所以 $C_1 = hi$ 
@@ -10771,7 +10771,7 @@ $$
 w = f \left(\mathrm{e} ^ {z}\right) = \frac {h}{\pi} \left(\mathrm{e} ^ {z} + z + 1\right),
 $$
 
-它把 $-\pi < \operatorname{Im} z < \pi$ 一一地映为全平面除去两条半直线(图7.11): $\{z: z = x \pm h\mathrm{i}, -\infty < x < 0\}$ .
+它把 $-\pi < \operatorname{Im} z < \pi$ 一一地映为全平面除去两条半直线(图7.11): $\{z: z = x \pm h\mathrm{i}, -\infty < x \le 0\}$ .
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/1fe2df7e-ce5d-4e2c-b0ed-926a3b82594f/7e680463d78e83bcb9a89df3086684fcfad3f985beaf52d6632b16693c14503a.jpg)
 
@@ -10803,7 +10803,7 @@ $$
 1. 设 $L_{k} = \{z = r\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}}: 1 \leqslant r < \infty\}, G = C \setminus (\bigcup_{k=1}^{n} L_{k})$ 。求出将上半平面映为 $G$ 的双全纯映射 $\varphi$ ，使得 $\varphi(i) = 0$ 。
 
 $$
-\left\{\varphi (z) = \frac {z ^ {2} + 1}{\left(\sum_ {k = 0} ^ {[ \frac {n}{2} ]} (- 1) ^ {k} \binom {n} {2 k} z ^ {n - 2 k}\right) ^ {\frac {2}{n}}} \right\}
+\varphi(z)=\frac{z^2+1}{\left(\sum_{k=0}^{\lfloor n/2\rfloor}(-1)^k\binom n{2k}z^{n-2k}\right)^{2/n}}\quad(n\ge1),\ \text{分支按 }\varphi(i)=0\text{ 及指定旋转归一化选取}.
 $$
 
 2. 证明: 将 $B(0,1)$ 映为 $n$ 角形内部的双全纯映射 $\varphi$ 具有形状
@@ -10814,7 +10814,7 @@ $$
 
 其中， $a_{1},a_{2},\cdots,a_{n}\in\partial B(0,1)$ 是与该n角形顶点相对应的点； $\alpha_{1}\pi$ ， $\alpha_{2}\pi,\cdots,\alpha_{n}\pi$ 是该n角形的内角； $z_{0}\in B(0,1)$ .
 
-3. 设 $G$ 是正 $n$ 角形, $O$ 是它的中心, 1 是它的一个顶点. 求出将 $B(0,1)$ 映为 $G$ 的双全纯映射 $\varphi$ , 使得 $\varphi(0)=0, \varphi'(0)>0$ .
+3. 设 $G$ 是正 $n$ 角形, $O$ 是它的中心, 1 是它的一个顶点. 求出将 $B(0,1)$ 映为 $G$ 的双全纯映射 $\varphi$ , 使得 $\varphi(0)=0, \varphi'(0)>0$ . （$n\ge3$。）
 
 $$
 \left(\varphi (z) = \frac {n}{B \left(\frac {1}{n} , 1 - \frac {2}{n}\right)} \int_ {0} ^ {z} (1 - \zeta^ {n}) ^ {- \frac {2}{n}} d \zeta\right)
@@ -10823,10 +10823,10 @@ $$
 4. 证明: 将上半平面映为 $C_{\infty}$ 中的 $n$ 角形外部的单叶亚纯函数 $\varphi$ 具有形状
 
 $$
-\varphi (z) = C _ {0} \int_ {z _ {0}} ^ {z} \prod_ {k = 1} ^ {n} (\zeta - a _ {k}) ^ {a _ {k} - 1} \frac {1}{(\zeta - a _ {0}) (\zeta - \overline {{{a _ {0}}}})} \mathrm{d} \zeta + C _ {1},
+\varphi(z)=C_0\int_{z_0}^z\frac{\prod_{k=1}^n(\zeta-a_k)^{\alpha_k-1}}{(\zeta-a_0)^2(\zeta-\bar a_0)^2}\,d\zeta+C_1,\qquad z_0\ne a_0.
 $$
 
-其中， $a_{1},a_{2},\cdots,a_{n}\in R$ 是与该n角形顶点相对应的点； $\alpha_{1}\pi,\alpha_{2}\pi,\cdots,\alpha_{n}\pi$ 是该n角形的外角； $a_{0}=\varphi^{-1}(\infty),\mathrm{Im}z_{0}>0.$ 
+其中， $a_{1},a_{2},\cdots,a_{n}\in R$ 是与该n角形顶点相对应的点； $\alpha_{1}\pi,\alpha_{2}\pi,\cdots,\alpha_{n}\pi$ 是该n角形的外部域在顶点处的内角（即 $2\pi$ 减去多边形内部角）； $a_{0}=\varphi^{-1}(\infty),\mathrm{Im}z_{0}>0.$  所以 $\sum\alpha_k=n+2$；积分在避开 $a_0$ 的路径上取，真实映射导数在 $a_0$ 的留数为零，故原函数单值。
 
 5. 设 $G = C_{\infty} \setminus ([0,1] \cup [0, e^{i\frac{2\pi}{3}}] \cup [0, e^{-i\frac{2\pi}{3}}])$ ， $\operatorname{Im} z_0 > 0$ 。求出将上半平面映为 $G$ 的单叶亚纯映射 $\varphi$ ，使得 $\varphi(z_0) = \infty$ 。
 
@@ -10837,10 +10837,10 @@ $$
 6. 设 $L_{1}, L_{2}, \cdots, L_{n}$ 是以 O 为端点的 n 条线段，它们彼此仅在 O 处相交， $Ima_{0}>0$ 。证明：将上半平面映为 $G=C_{\infty}\backslash\left(\bigcup_{k=1}^{n}L_{k}\right)$ ，并且将 $a_{0}$ 映为 $\infty$ 的单叶亚纯函数 $\varphi$ 具有形状
 
 $$
-\varphi (z) = C \frac {\prod_ {k = 1} ^ {n} (z - a _ {k}) ^ {a _ {k}}}{(z - a _ {0}) (z - \overline {{a _ {0}}})},
+\varphi(z)=C\frac{\prod_{k=1}^n(z-a_k)^{\alpha_k}}{(z-a_0)(z-\bar a_0)},
 $$
 
-其中， $a_{1},a_{2},\cdots,a_{n}\in R;\alpha_{1},\alpha_{2},\cdots,\alpha_{n}>0$ ，并且 $\sum_{k=1}^{n}\alpha_{k}=2.$ 
+其中， $a_{1},a_{2},\cdots,a_{n}\in R;\alpha_{1},\alpha_{2},\cdots,\alpha_{n}>0$ ，并且 $\sum_{k=1}^{n}\alpha_{k}=2.$  此式假设扩充实轴上的无穷远点不对应星形割线中心；否则省去相应无穷远原像的因子，并按其局部指数处理。
 
 ## 第8章 调和函数与次调和函数
 
