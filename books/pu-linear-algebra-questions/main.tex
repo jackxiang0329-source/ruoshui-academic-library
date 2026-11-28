@@ -1,6 +1,6 @@
 % !TeX program = xelatex
 % 2026-11-26 首批；单册单主文件。扫描页码按PDF物理页计。
-% 编译：latexmk -xelatex -halt-on-error -file-line-error -outdir=build books/pu-linear-algebra-questions.tex
+% 编译：在仓库根目录执行 make book BOOK=pu-linear-algebra-questions（使用共享模板，输出 build/pu-linear-algebra-questions/main.pdf）。
 \documentclass[lang=cn,12pt]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools}
 \title{线性代数疑难问题选讲}
@@ -56,7 +56,12 @@ $(A-\beta I)(B-\alpha I)=\alpha\beta I$。方阵右逆也是左逆，反序相�
 \subsection*{例1.2.2：多项式递推}
 对原例矩阵
 $A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}$，
-直接相乘可得 $A^3=A^2+A-I$，进而 $A^{k}=A^{k-2}+A^2-I$（$k\ge3$）。迭代偶数指数得
+直接相乘得到
+\[
+ A^2=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\end{pmatrix},
+ \qquad A^3=A^2+A-I.
+\]
+由 $A(A^2-I)=A^2-I$ 归纳得 $A^j(A^2-I)=A^2-I$（$j\ge0$），进而 $A^{k}=A^{k-2}+A^2-I$（$k\ge3$）。迭代偶数指数得
 \[
 A^{100}=A^2+49(A^2-I)
 =\begin{pmatrix}1&0&0\\50&1&0\\50&0&1\end{pmatrix}.
@@ -67,12 +72,14 @@ $N^3=0$，故
 \[
 A^k=\sum_{j=0}^{\min(2,k)}\binom{k}{j}a^{k-j}N^j.
 \]
-此形式允许 $b=0$，且避免 $k=0,1$ 时出现负指数。
+此形式允许 $a=0$、$b=0$，且避免 $k=0,1$ 时出现负指数；零次幂按单位阵约定。因 $N^2=b^2E_{13}$，当 $k\ge2$ 时还可写出每个非对角元：第一超对角元为 $ka^{k-1}b$，第 $(1,3)$ 元为 $ka^{k-1}c+\binom{k}{2}a^{k-2}b^2$。当 $a=0$，$A^k=0$ 对 $k\ge3$ 成立。
 \subsection*{例1.2.4：秩一幂}
 令 $u=(1,2,\ldots,n)^{\mathsf T}$，$A=uu^{\mathsf T}$。则 $A^2=(u^{\mathsf T}u)A$，所以
 \[
-A^k=\left(\frac{n(n+1)(2n+1)}6\right)^{k-1}A,\qquad k\ge1.
+ A^k=(u^{\mathsf T}u)^{k-1}A
+ =\left(\frac{n(n+1)(2n+1)}6\right)^{k-1}A,\qquad k\ge1.
 \]
+此处平方和公式按特征零数域理解。若为实矩阵，$A$ 在 $L(u)$ 上的特征值为 $u^{\mathsf T}u>0$，在其正交补上为0，故 $A/(u^{\mathsf T}u)$ 是秩一正交投影。
 \subsection*{例1.2.5：满秩分解计算矩阵幂}
 原例的矩阵可写成 $A=BD$，其中
 \[
@@ -83,7 +90,7 @@ A^k=\left(\frac{n(n+1)(2n+1)}6\right)^{k-1}A,\qquad k\ge1.
 \[
  DB=\begin{pmatrix}-1&0\\1&-2\end{pmatrix}.
 \]
-前次复算遗漏第二行的末项 $-1$，本次恢复正确结果，并与例4.5.1相互校验。设 $p=k-1\ge0$，下三角矩阵 $M=DB$ 的左下元在 $M^p$ 中为
+第二行末元为 $-3-(-1)=-2$。由于 $A^k=B(DB)^{k-1}D$（逐次结合乘法即可归纳），只需计算二阶矩阵幂；参见例4.5.1。设 $p=k-1\ge0$，下三角矩阵 $M=DB$ 的左下元在 $M^p$ 中为
 $\sum_{j=0}^{p-1}(-1)^{p-1-j}(-2)^j=(-1)^p-(-2)^p$（$p=0$ 时为空和）。因此
 \[
  A^k=B\begin{pmatrix}
@@ -99,7 +106,7 @@ $k=1$ 还原 $BD$，$k=2$ 还原 $B(DB)D$，可作直接验算。
 \subsection*{例1.2.6：高次矩阵多项式}
 令 $A=\begin{pmatrix}-1&1&0\\-4&3&0\\1&0&2\end{pmatrix}$，
 $g(t)=t^7-t^5-19t^4+28t^3+6t-4$。
-特征多项式 $p(t)=(t-1)^2(t-2)$，带余除法得到余式 $-3t^2+22t-8$。由 Cayley--Hamilton 定理，
+由左上二阶块的迹2及行列式1，特征多项式为 $p(t)=(t-1)^2(t-2)$。带余除法得到余式 $r(t)=-3t^2+22t-8$；也可核验 $g(1)=r(1)=11$、$g'(1)=r'(1)=16$、$g(2)=r(2)=24$，故 $p\mid g-r$ 且 $\deg r<3$，余式唯一。由 Cayley--Hamilton 定理，
 \[
 g(A)=-3A^2+22A-8I
 =\begin{pmatrix}-21&16&0\\-64&43&0\\19&-3&24\end{pmatrix}.
@@ -144,7 +151,7 @@ $(kA)^*=k^{n-1}A^*$、$(A^{\mathsf T})^*=(A^*)^{\mathsf T}$（此处星号指古
 $\operatorname{rank}A=\operatorname{rank}B=\operatorname{rank}(A,B)$。
 因为两个列空间都包含于拼接矩阵列空间，有限维下包含且同维即相等。
 \subsection*{例1.5.2：三阶非零幂等矩阵分类}
-若 $A^2=A$，则空间分解为 $\operatorname{im}A\oplus\ker A$，且 $I-A$ 是互补投影。秩3给出 $A=I$；秩2时 $A=I+uv^{\mathsf T}$ 且 $v^{\mathsf T}u=-1$；秩1时 $A=uv^{\mathsf T}$ 且 $v^{\mathsf T}u=1$。这些形式分别直接平方验证，且列举穷尽。
+若 $A^2=A$，则空间分解为 $\operatorname{im}A\oplus\ker A$，且 $I-A$ 是互补投影。秩3给出 $A=I$；秩2时 $A=I+uv^{\mathsf T}$ 且 $v^{\mathsf T}u=-1$；秩1时 $A=uv^{\mathsf T}$ 且 $v^{\mathsf T}u=1$。秩一矩阵必为非零外积 $uv^{\mathsf T}$，其平方为 $(v^{\mathsf T}u)uv^{\mathsf T}$，故幂等恰要求 $v^{\mathsf T}u=1$。秩2时对秩一幂等阵 $I-A$ 作同样处理，再吸收负号，即得 $v^{\mathsf T}u=-1$；反向两式均可平方验证，且所给秩分别为1和2。
 \subsection*{例1.5.3：三平面的位置关系}
 设三个平面的法向量均非零，方程组 $Ax=b$，记 $r=\operatorname{rank}A$、$s=\operatorname{rank}(A,b)$。$r=s=3$ 时交于一点；$r=s=2$ 时交于直线（可能有两面重合）；$r=s=1$ 时三面重合。$r=2,s=3$ 时无公共交点：若三对法向量均不成比例，则三面两两相交于三条平行直线；若有一对法向量成比例，则该对平面必平行而不重合，另一平面分别与它们相交。$r=1,s=2$ 时三个法向量均成比例，三面平行，可能有两面重合。原图1.5.1的八种情形即由这些秩关系和法向量是否平行区分，本稿尚未重绘原图。
 \subsection*{定理1.5.1：秩的等价描述}
@@ -166,7 +173,7 @@ $\operatorname{rank}A=\operatorname{rank}B=\operatorname{rank}(A,B)$。
 \subsection*{例1.7.1：秩一分解与满秩分解}
 若 $A=P\begin{pmatrix}I_r&0\\0&0\end{pmatrix}Q$，令 $p_i$ 为 $P$ 第 $i$ 列、$q_i$ 为 $Q$ 第 $i$ 行，则 $A=\sum_{i=1}^r p_iq_i$。每个外积秩为1，且任意秩一矩阵和的项数至少为 $\operatorname{rank}A$。将这些列、行分别拼接，即得 $A=BC$，其中 $B,C$ 的秩均为 $r$。零矩阵允许空和。
 \subsection*{例1.7.2：线性方程组可解性}
-取可逆 $P,Q$ 使 $PAQ=J_r$，置 $x=Qy$ 并将 $Pb$ 按前 $r$ 坐标分成 $(c,d)^{\mathsf T}$。原方程等价于 $J_ry=(c,d)^{\mathsf T}$，故可解当且仅当 $d=0$，也恰好等价于 $\operatorname{rank}(A,b)=\operatorname{rank}A$。若可解，前 $r$ 个新坐标固定为 $c$，余下自由。
+取可逆 $P,Q$ 使 $PAQ=J_r$，置 $x=Qy$ 并将 $Pb$ 按前 $r$ 坐标分成 $(c,d)^{\mathsf T}$。原方程等价于 $J_ry=(c,d)^{\mathsf T}$，故可解当且仅当 $d=0$，也恰好等价于 $\operatorname{rank}(A,b)=\operatorname{rank}A$。若可解，前 $r$ 个新坐标固定为 $c$，余下自由。设 $A$ 有 $n$ 列，则全体解为 $x=Q\binom c0+\sum_{j=r+1}^n t_j Qe_j$，后面的 $n-r$ 个方向线性无关，且张成 $\ker A$；这也给出全部解的仿射维数。
 \section{矩阵分块（原问题1.8，PDF第36--38页）}
 \subsection*{1.8(1)：相容分块与乘法}
 左矩阵的列分块尺寸必须与右矩阵的行分块尺寸一致。原书五阶示例可写作
@@ -201,7 +208,14 @@ M^{-1}=\begin{pmatrix}-C^{-1}BA^{-1}&C^{-1}\\A^{-1}&0\end{pmatrix}.
 \subsection*{例1.9.2：用分块初等变换证明行列式乘法}
 从 $\begin{pmatrix}A&0\\-I&B\end{pmatrix}$ 出发，将第二块行经 $A$ 左乘加到第一块行，得到 $\begin{pmatrix}0&AB\\-I&B\end{pmatrix}$。该操作可分解为普通行倍加，保持行列式。前者行列式为 $\det A\det B$；后者交换两个 $n$ 列块后成为块下三角，行列式为 $(-1)^{n^2+n}\det(AB)=\det(AB)$。证明不要求 $A,B$ 可逆。
 \subsection*{例1.9.3：Schur 补与秩的降阶}
-若 $A$ 是 $r$ 阶可逆矩阵，两侧乘适当可逆块三角阵可把 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 化为 $\operatorname{diag}(A,D-CA^{-1}B)$，故
+若 $A$ 是 $r$ 阶可逆矩阵，直接计算
+\[
+ \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}
+ \begin{pmatrix}A&B\\C&D\end{pmatrix}
+ \begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
+ =\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix}.
+\]
+左右因子都是可逆块三角阵，故
 \[
 \operatorname{rank}M=r+\operatorname{rank}(D-CA^{-1}B).
 \]
@@ -241,7 +255,7 @@ U=\begin{pmatrix}3&-7&-2&2\\0&-2&-1&2\\0&0&-1&1\\0&0&0&-1\end{pmatrix}.
  L=\begin{pmatrix}L_0&0\\uU_0^{-1}&1\end{pmatrix},\quad
  U=\begin{pmatrix}U_0&L_0^{-1}t\\0&a-uA_0^{-1}t\end{pmatrix}.
 \]
-直接相乘得到 $A$，且各块均由归纳假设和等式唯一确定。$n=1$ 时取 $L=(1),U=A$。注意无须 $\Delta_n\ne0$，末主元允许为零；对于可逆矩阵，该条件亦为必要条件，因为 $\Delta_k=\prod_{j=1}^ku_{jj}$。
+直接相乘得到 $A$，且各块均由归纳假设和等式唯一确定。$n=1$ 时取 $L=(1),U=A$。注意无须 $\Delta_n\ne0$，末主元允许为零；对于可逆矩阵，该条件亦为必要条件，因为 $\Delta_k=\prod_{j=1}^ku_{jj}$。在上述非零主子式条件下，约定 $\Delta_0=1$，主元依次为 $u_{kk}=\Delta_k/\Delta_{k-1}$，包括允许为零的最后主元。
 \subsection*{1.10：带置换的分解与应用（PDF第45页）}
 任一可逆方阵经带行置换的高斯消元可得 $PA=LU$。若在第 $k$ 步交换两行，须同步交换先前已保存的消元乘数在 $L$ 的前 $k-1$ 列中的对应位置。置换矩阵满足 $P^{-1}=P^{\mathsf T}$，故 $A=P^{\mathsf T}LU$。固定可行的 $P$ 后，单位下三角规范下 $L,U$ 唯一：两种分解给出一个既为单位下三角又为上三角的矩阵，因而为 $I$。
 求 $Ax=b$ 时先解 $Ly=Pb$，再解 $Ux=y$；对多个右端可复用分解。另有 $\det A=\det P\prod_i u_{ii}$。稀疏矩阵消元可能产生填充非零元，并非任意稀疏矩阵的因子必然稀疏。
@@ -271,7 +285,7 @@ $\det A=\sum_{j=1}^n(-1)^{1+j}a_{1j}\det A(1|j)$，其中 $A(1|j)$ 删除第一�
 \[
 \frac{d}{dx}\det A(x)=\sum_{j=1}^n\det(a_1,\ldots,a_{j-1},a_j',a_{j+1},\ldots,a_n).
 \]
-一种直接证明是对 $\det A(x+h)-\det A(x)$ 作逐列替换的望远镜求和，除以 $h$ 后令 $h\to0$。同理由转置可得逐行求导公式。也可对 Leibniz 展开逐项使用乘积求导法则；或沿第一行展开并对余子式作阶数归纳。这三条途径分别对应前节三种定义。
+具体地，将第1至第 $j$ 列替换为 $x+h$ 处的列所得行列式记为 $D_j(h)$，其余列仍取 $x$ 处的值。则差 $\det A(x+h)-\det A(x)=\sum_{j=1}^n(D_j(h)-D_{j-1}(h))$。由多线性，每一差的第 $j$ 列为 $a_j(x+h)-a_j(x)$，其余列不变；除以 $h$ 后令 $h\to0$，即得所列公式。同理由转置可得逐行求导公式。也可对 Leibniz 展开逐项使用乘积求导法则；或沿第一行展开并对余子式作阶数归纳。这三条途径分别对应前节三种定义。
 \subsection*{例2.2.2的补充：Jacobi 公式及奇异点}
 将逐列求导的第 $j$ 项沿第 $j$ 列展开，得到
 \[
@@ -371,7 +385,7 @@ D_n=(a+b)D_{n-1}-abD_{n-2}.
  F'(x)=c\,x\prod_{i=1}^n(x-i),\qquad
  c=(n-1)!\prod_{1\le j<i\le n}(i-j).
 \]
-所以 $F(n)=c\int_0^n x(x-1)\cdots(x-n)\,dx$。以 $x=t+n/2$ 换元，积分区间关于零对称，被积函数为 $t\prod_{k=1}^{n/2}(t^2-k^2)$，是奇函数，故原行列式等于零。
+系数 $c$ 来自前 $n$ 行分别提出 $1,\ldots,n$、末行提出 $x$，以及原来的 $1/n$ 因子；剩余为节点 $1,\ldots,n,x$ 的普通 Vandermonde 行列式。因此 $F(n)=c\int_0^n x(x-1)\cdots(x-n)\,dx$。以 $x=t+n/2$ 换元，积分区间关于零对称，被积函数为 $t\prod_{k=1}^{n/2}(t^2-k^2)$，是奇函数，故原行列式等于零。
 \section{Laplace 展开定理（原问题2.6，PDF第67页起）}
 \subsection*{2.6：子式与代数余子式的符号引理}
 固定 $k$ 个行指标 $I=(i_1<\cdots<i_k)$ 与 $k$ 个列指标 $J=(j_1<\cdots<j_k)$，记补集为 $I^c,J^c$。将选定行列各自稳定移至前方，所需交换次数分别为 $\sum_r(i_r-r)$、$\sum_r(j_r-r)$，故总符号为 $(-1)^{\sum I+\sum J}$。对于移至左上角的子式，其每个排列项与右下互补子式的一项相乘，正是整体行列式展开中将 $I$ 映至 $J$ 的排列项；块内排列符号相乘，恢复原行列顺序再乘上述符号。此即原书引理的独立证明。原书余下证明跨页，留待回核。
@@ -413,7 +427,11 @@ M=\begin{pmatrix}
 2&1&0&1&-1\\3&2&1&0&2\\1&1&2&-1&5\\0&-1&6&1&4\\4&5&8&7&-1
 \end{pmatrix}.
 \]
-交换第1、4列及第2、3列，符号总因子为1，左上二阶块变为单位阵。取 Schur 补得
+交换第1、4列及第2、3列，符号总因子为1，左上二阶块变为单位阵。按新列序 $(4,3,2,1,5)$ 分块，右上块为
+$\begin{pmatrix}1&2&-1\\2&3&2\end{pmatrix}$，
+左下块为 $\begin{pmatrix}-1&2\\1&6\\7&8\end{pmatrix}$，
+右下块为 $\begin{pmatrix}1&1&5\\-1&0&4\\5&4&-1\end{pmatrix}$。
+于是直接计算 Schur 补 $D-CB$ 得
 \[
 D=\det\begin{pmatrix}-2&-3&0\\-14&-20&-7\\-18&-34&-10\end{pmatrix}=118.
 \]
@@ -424,7 +442,11 @@ D=\det\begin{pmatrix}-2&-3&0\\-14&-20&-7\\-18&-34&-10\end{pmatrix}=118.
 \[
 D_n=\det(I+ev^{\mathsf T})=1+v^{\mathsf T}e=1+\frac{n(n+1)}2.
 \]
-也可由多线性展开：含两列更新的项均有成比例的列，故仅保留原单位阵及单列更新项，所得和相同。
+也可由多线性展开：含两列更新的项均有成比例的列，故仅保留原单位阵及单列更新项，第 $j$ 个更新项的值为 $j$。进一步，$1+v^{\mathsf T}e\ne0$ 时可直接验证逆式
+\[
+ (I+ev^{\mathsf T})^{-1}=I-\frac{ev^{\mathsf T}}{1+v^{\mathsf T}e}.
+\]
+若分母为零（例如在某些正特征域），则 $e$ 是非零核向量，不能使用该逆式。
 \chapter{向量空间与线性方程组}
 \section{认识 $n$ 维向量空间（原问题3.1，PDF第73--75页）}
 \subsection*{3.1(1)：从三维几何推广}
