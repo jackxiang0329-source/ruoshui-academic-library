@@ -1,0 +1,58 @@
+name: 在线解压并导入 LaTeX 工程
+on:
+  push:
+    branches: [main]
+    paths: ['ruoshui-electrical-electronics-repo.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: import-electrical-electronics
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 校验并解压源码
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil, tempfile, stat
+          archive = pathlib.Path('ruoshui-electrical-electronics-repo.zip')
+          root = 'ruoshui-electrical-electronics'
+          with tempfile.TemporaryDirectory() as tmp:
+              with zipfile.ZipFile(archive) as z:
+                  assert z.testzip() is None, 'ZIP 校验失败'
+                  files = [i for i in z.infolist() if not i.is_dir()]
+                  assert len(files) == 805, '文件数不符'
+                  assert len({i.filename for i in files}) == 805, '重复路径'
+                  for i in files:
+                      p = pathlib.PurePosixPath(i.filename)
+                      assert p.parts[0] == root and '..' not in p.parts and not p.is_absolute()
+                      assert not stat.S_ISLNK(i.external_attr >> 16)
+                  assert sum(i.filename.endswith('.tex') for i in files) == 6
+                  assert sum('/images/' in i.filename for i in files) == 794
+                  z.extractall(tmp)
+              src = pathlib.Path(tmp) / root
+              assert (src / '04-exercises-review/01-state-grid-2024/main.tex').is_file()
+              for name in ['README.md', 'PROGRESS.md', '.gitignore']:
+                  shutil.copy2(src / name, name)
+              shutil.copytree(src / '04-exercises-review', '04-exercises-review', dirs_exist_ok=True)
+              # 编译工作流由 GitHub 接口预先安装，避免自动令牌修改工作流权限限制。
+              expected = src / '.github/workflows/latex.yml'
+              actual = pathlib.Path('.github/workflows/latex.yml')
+              assert actual.exists() and expected.read_bytes() == actual.read_bytes(), '编译工作流尚未安装或内容不一致'
+          p = pathlib.Path('PROGRESS.md')
+          p.write_text(p.read_text().replace('GitHub 仓库和 Actions 执行尚未确认。', 'GitHub 源码导入已执行；远端编译状态待核验。'))
+          archive.unlink()
+          PY
+      - name: 提交完整工程
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "导入国家电网招聘考试题库完整 LaTeX 工程"
+          git push origin main
