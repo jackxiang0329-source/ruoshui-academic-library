@@ -399,10 +399,158 @@ def yang_1_4():
         ck(14, s.simplify(M.T*M-s.eye(3)) == s.zeros(3))
 
 
+def yang_1_5():
+    """杨文茂、李全英，习题1.5第1—15题：仿射坐标变换。"""
+    def ck(q, condition):
+        check(f"YANG:1.5-{q}", condition)
+
+    # 1. 平行六面体对顶点为新原点，新基反向
+    A1=-s.eye(3)
+    b1=s.ones(3,1)
+    ck(1, A1*A1 == s.eye(3))
+    ck(1, A1*b1+b1 == s.zeros(3,1))
+
+    # 2. 仿射基变换只作用于向量，不含原点平移
+    A2=s.Matrix([[1,1,0],[1,1,1],[-1,0,1]])
+    B2=s.Matrix([[-1,1,-1],[2,-1,1],[-1,1,0]])
+    ck(2, A2.det() == -1)
+    ck(2, A2*B2 == s.eye(3) and B2*A2 == s.eye(3))
+    ck(2, A2*s.Matrix([1,-1,2]) == s.Matrix([0,2,1]))
+    ck(2, B2*s.Matrix([1,2,0]) == s.Matrix([1,0,1]))
+
+    # 3. 一般仿射变换、点坐标与平面方程
+    A3=s.Matrix([[-3,1,1],[-1,1,0],[1,0,-1]])
+    b3=s.Matrix([1,-1,2])
+    B3=s.Matrix([[-1,1,-1],[-1,2,-1],[-1,1,-2]])
+    ck(3, A3.det() == 1)
+    ck(3, A3*B3 == s.eye(3) and B3*A3 == s.eye(3))
+    ck(3, B3*(s.Matrix([-3,1,0])-b3) == s.Matrix([8,10,10]))
+    x,y,z,xp,yp,zp=s.symbols("x y z xp yp zp", real=True)
+    plane=s.expand((2*x-3*y+z-1).subs({
+        x:-3*xp+yp+zp+1, y:-xp+yp-1, z:xp-zp+2}))
+    ck(3, s.factor(plane-(-2*xp-yp+zp+6)) == 0)
+
+    # 4. 三平面定义仿射坐标的一般可逆性
+    N=s.Matrix(3,3,s.symbols("n0:9"))
+    l1,l2,l3=s.symbols("l1 l2 l3")
+    L=s.diag(l1,l2,l3)
+    ck(4, s.expand((L*N).det()-l1*l2*l3*N.det()) == 0)
+
+    # 5. 三个坐标平面与指定点确定仿射比例
+    N5=s.Matrix([[1,1,1],[-1,1,-1],[0,1,1]])
+    C5=s.diag(s.Rational(1,3),s.Rational(1,2),s.Rational(1,2))*N5
+    b5=s.Matrix([0,s.Rational(-1,2),1])
+    ck(5, C5.det() != 0)
+    ck(5, C5*s.Matrix([1,1,1])+b5 == s.Matrix([1,-1,2]))
+    B5=s.Matrix([[3,0,-2],[s.Rational(3,2),1,0],
+                 [-s.Rational(3,2),-1,2]])
+    ck(5, C5.inv() == B5)
+    ck(5, -B5*b5 == s.Matrix([2,s.Rational(1,2),s.Rational(-5,2)]))
+
+    # 6. 中心为新原点、基长减半
+    A6=s.eye(3)/2
+    p6=s.Matrix([s.Rational(1,2)]*3)
+    ck(6, A6*s.ones(3,1)+p6 == s.ones(3,1))
+    ck(6, 2*(s.zeros(3,1)-p6) == -s.ones(3,1))
+
+    # 7. 给定新基和新原点的矩阵逆
+    A7=s.Matrix([[2,0,1],[4,4,1],[1,4,0]])
+    B7=s.Matrix([[-1,1,-1],[s.Rational(1,4),-s.Rational(1,4),s.Rational(1,2)],[3,-2,2]])
+    p7=s.Matrix([2,1,3])
+    ck(7, A7*B7 == s.eye(3) and B7*A7 == s.eye(3))
+    ck(7, B7*(-p7) == s.Matrix([4,s.Rational(-7,4),-10]))
+
+    # 8. 由新到旧坐标公式求逆与旧原点坐标
+    A8=s.Matrix([[-2,-1,-1],[0,-1,-1],[1,3,1]])
+    B8=s.Matrix([[-2,2,0],[1,1,2],[-1,-5,-2]])/4
+    b8=s.Matrix([-1,0,1])
+    ck(8, A8*B8 == s.eye(3) and B8*A8 == s.eye(3))
+    ck(8, B8*(-b8) == s.Matrix([s.Rational(-1,2),s.Rational(-1,4),s.Rational(1,4)]))
+
+    # 9. 四面体三条中线构成新基
+    J=s.ones(3)
+    A9=(J-s.eye(3))/2
+    B9=J-2*s.eye(3)
+    ck(9, A9*B9 == s.eye(3))
+    for v,expected in zip(
+        [s.eye(3)[:,i] for i in range(3)],
+        [s.Matrix([-1,1,1]),s.Matrix([1,-1,1]),s.Matrix([1,1,-1])]
+    ):
+        ck(9, B9*v == expected)
+
+    # 10. 平行六面体面内对角线基与六个面心
+    A10=J-s.eye(3)
+    B10=J/2-s.eye(3)
+    ck(10, A10*B10 == s.eye(3))
+    faces=[
+        (s.Matrix([0,s.Rational(1,2),s.Rational(1,2)]),s.Matrix([s.Rational(1,2),0,0])),
+        (s.Matrix([s.Rational(1,2),0,s.Rational(1,2)]),s.Matrix([0,s.Rational(1,2),0])),
+        (s.Matrix([s.Rational(1,2),s.Rational(1,2),0]),s.Matrix([0,0,s.Rational(1,2)])),
+        (s.Matrix([1,s.Rational(1,2),s.Rational(1,2)]),s.Matrix([0,s.Rational(1,2),s.Rational(1,2)])),
+        (s.Matrix([s.Rational(1,2),1,s.Rational(1,2)]),s.Matrix([s.Rational(1,2),0,s.Rational(1,2)])),
+        (s.Matrix([s.Rational(1,2),s.Rational(1,2),1]),s.Matrix([s.Rational(1,2),s.Rational(1,2),0])),
+    ]
+    for v,expected in faces:
+        ck(10, B10*v == expected)
+
+    # 11. 以三个对面面心向量为新基，逐一核对八个顶点
+    A11=(J+s.eye(3))/2
+    B11=2*s.eye(3)-J/2
+    ck(11, A11*B11 == s.eye(3))
+    vertices=[
+        (s.Matrix([0,0,0]),s.Matrix([0,0,0])),
+        (s.Matrix([1,0,0]),s.Matrix([s.Rational(3,2),s.Rational(-1,2),s.Rational(-1,2)])),
+        (s.Matrix([0,1,0]),s.Matrix([s.Rational(-1,2),s.Rational(3,2),s.Rational(-1,2)])),
+        (s.Matrix([0,0,1]),s.Matrix([s.Rational(-1,2),s.Rational(-1,2),s.Rational(3,2)])),
+        (s.Matrix([1,1,1]),s.Matrix([s.Rational(1,2)]*3)),
+        (s.Matrix([0,1,1]),s.Matrix([-1,1,1])),
+        (s.Matrix([1,0,1]),s.Matrix([1,-1,1])),
+        (s.Matrix([1,1,0]),s.Matrix([1,1,-1])),
+    ]
+    for v,expected in vertices:
+        ck(11, B11*v == expected)
+
+    # 12. 对偶基与Gram矩阵
+    G=s.Matrix([[1,s.Rational(1,3),s.Rational(1,4)],
+                [s.Rational(1,3),1,s.Rational(1,5)],
+                [s.Rational(1,4),s.Rational(1,5),1]])
+    ck(12, s.simplify(G*G.inv()-s.eye(3)) == s.zeros(3))
+
+    # 13. 共原点斜角右手坐标架
+    e1=s.Matrix([1/s.sqrt(2),0,1/s.sqrt(2)])
+    e2=s.Matrix([0,1/s.sqrt(2),1/s.sqrt(2)])
+    e3=s.Matrix([-1,0,0])
+    A13=s.Matrix.hstack(e1,e2,e3)
+    B13=s.Matrix([[0,-s.sqrt(2),s.sqrt(2)],[0,s.sqrt(2),0],[-1,-1,1]])
+    ck(13, A13.det() > 0)
+    ck(13, s.simplify(A13*B13-s.eye(3)) == s.zeros(3))
+    ck(13, s.simplify(B13*A13-s.eye(3)) == s.zeros(3))
+
+    # 14. 以Oz为共同轴的斜角坐标架
+    e1=s.Matrix([1/s.sqrt(2),0,1/s.sqrt(2)])
+    e2=s.Matrix([0,1/s.sqrt(2),1/s.sqrt(2)])
+    e3=s.Matrix([0,0,1])
+    A14=s.Matrix.hstack(e1,e2,e3)
+    B14=s.Matrix([[s.sqrt(2),0,0],[0,s.sqrt(2),0],[-1,-1,1]])
+    ck(14, s.simplify(A14*B14-s.eye(3)) == s.zeros(3))
+    ck(14, s.simplify(B14*A14-s.eye(3)) == s.zeros(3))
+
+    # 15. 一般斜角坐标系的Gram矩阵关系
+    G=s.Matrix([[1,s.Rational(1,3),s.Rational(1,4)],
+                [s.Rational(1,3),1,s.Rational(1,5)],
+                [s.Rational(1,4),s.Rational(1,5),1]])
+    C=s.Matrix([[1,s.Rational(1,5),s.Rational(1,6)],
+                [s.Rational(1,4),1,s.Rational(1,7)],
+                [s.Rational(1,8),s.Rational(1,9),1]])
+    B=s.simplify(G.inv()*C)
+    ck(15, s.simplify(B.T*G*B-C.T*G.inv()*C) == s.zeros(3))
+
+
 if __name__=="__main__":
     yang_1_2()
     yang_1_3()
     yang_1_4()
+    yang_1_5()
     gao_15_1()
     for k,v in checks.items():
         print(f"{k}: {v}项通过")
