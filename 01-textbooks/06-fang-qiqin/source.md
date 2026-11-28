@@ -8687,7 +8687,7 @@ $$
 例 证明：幂级数
 
 $$
-f (z) = z ^ {1 1} + z ^ {2 1} + \dots + z ^ {n 1} + \dots
+f(z)=\sum_{n=1}^{\infty}z^{n!}.
 $$
 
 的收敛圆周上的每个点都是 $f(x)$ 的奇异点。
@@ -8698,7 +8698,7 @@ $$
 c _ {n} = \left\{ \begin{array}{l l} 1, & n = k!, \\ 0, & n \neq k!, \end{array} \right.
 $$
 
-得 $\lim_{n\to \infty}\frac{1}{c_n} = 1$ ，所以收敛半径 $R = 1$ 。要证 $|z| = 1$ 上的每个点皆为 $f(z)$ 的奇异点，只要证 $|z| = 1$ 上有一稠密集 $E$ 的点为 $f(z)$ 的奇异点。因为 $f(z)$ 的奇异点集为 $|z| = 1$ 上的闭集，所以该奇异点集应包含 $\bar{E} = \{z: |z| = 1\}$ ，即 $|z| = 1$ 上的每个点皆为 $f(z)$ 的奇异点。
+得 $\limsup_{n\to\infty}|c_n|^{1/n}=1$ ，所以收敛半径 $R = 1$ 。要证 $|z| = 1$ 上的每个点皆为 $f(z)$ 的奇异点，只要证 $|z| = 1$ 上有一稠密集 $E$ 的点为 $f(z)$ 的奇异点。因为 $f(z)$ 的奇异点集为 $|z| = 1$ 上的闭集，所以该奇异点集应包含 $\bar{E} = \{z: |z| = 1\}$ ，即 $|z| = 1$ 上的每个点皆为 $f(z)$ 的奇异点。
 
 考虑集合
 
@@ -8711,7 +8711,7 @@ $$
 记
 
 $$
-\varphi (r) = \sum_ {n = g} ^ {\infty} r ^ {n t},
+\varphi(r)=\sum_{n=q}^{\infty}r^{n!},
 $$
 
 它是[0,1)区间上的递增函数，我们来证
@@ -8720,7 +8720,7 @@ $$
 \lim _ {r \rightarrow 1 ^ {-}} \varphi (r) = + \infty .\tag{5}
 $$
 
-如果不然，设 $\lim_{r\to -\infty}\varphi (r) = M <   + \infty$ ，则 $N > q$ 时，
+如果不然，设 $\lim_{r\to1^-}\varphi (r) = M <   + \infty$ ，则 $N > q$ 时，
 
 $$
 \sum_ {n = q} ^ {N} r ^ {n!} \leqslant \sum_ {n = q} ^ {\infty} r ^ {n!} = \varphi (r),
@@ -8750,7 +8750,7 @@ $$
 \lim _ {r \rightarrow 1 ^ {-}} | f (r \zeta_ {1}) | = + \infty ,
 $$
 
-这表明 $\zeta_{1}$ 是 $f(z)$ 的奇异点。由 $\zeta_{1}$ 任意性， $E$ 为 $f(z)$ 的奇异点集。证毕。
+因此每个单位根均是奇异点；单位根集在圆周稠密，奇异点集相对闭，故整个单位圆为自然边界。证毕。
 
 定义3 若区域 $D$ 内存在一个解析函数 $f(z)$ ，它不可能开拓成更大区域内的解析函数，则称 $D$ 为全纯域， $\partial D$ 称为该函数的自然边界。
 
@@ -9165,7 +9165,7 @@ $$
 
 证明 $f(z)$ 可解析开拓到 $\mathbb{C}$ .
 
-3. 设函数 $f(z)$ 除 $\varepsilon_0 \in D$ 外在 $D$ 内解析, $\pmb{z}_0$ 为 $f(z)$ 的一级极点, 留数为 $\alpha$ , 则函数
+3. 设函数 $f(z)$ 除 $z_0 \in D$ 外在 $D$ 内解析, $\pmb{z}_0$ 为 $f(z)$ 的一级极点, 留数为 $\alpha$ , 则函数
 
 $$
 f (z) - \frac {\alpha}{z - z _ {0}}
@@ -9185,7 +9185,7 @@ $$
 
 （提示：设 $\zeta$ 为 $|z| = R$ 上任意一点，则当 $z$ 沿半径 $[0, \zeta]$ 趋于 $\zeta$ 时，证明 $\lim_{z \to \zeta} (z - \zeta)f(z) = 0.$ ）
 
-6. 若 $\sum_{n=0}^{\infty} c_n z^n = f(z)$ 的收敛半径 $R = 1, c_n \geqslant 0 (n = 1, 2, \cdots)$ . 证明:
+6. 若 $\sum_{n=0}^{\infty} c_n z^n = f(z)$ 的收敛半径 $R = 1, c_n \geqslant 0 (n = 1, 2, \cdots)$ . 证明:（(1)、(2)含 $k=0$ 时须另假设 $c_0\ge0$；否则只对 $k\ge1$ 成立，(3)不受常数项影响。）
 
 (1) $\alpha_{k} = \frac{f^{(k)}\left(\frac{1}{2}\right)}{k!} \geqslant 0 (k = 0,1,2,\cdots)$ ; 
 
@@ -12115,11 +12115,11 @@ $$
 
 方法二 反证. 假设 $f(z)$ 的幂级数展式收敛半径为 $R < +\infty$ . 由条件 $f(2z)$ 与 $2f(z)f'(z)$ 应有相同的收敛半径. 但 $f(2z)$ 展式的收敛半径为 $\frac{R}{2}$ , $2f(z)f'(z)$ 展式的收敛半径 $\geqslant R$ , 故矛盾.
 
-3. $z_{0}$ 为 $f(z) - \frac{a}{z - z_0}$ 的可去奇点.
+3. $z_{0}$ 为 $f(z) - \frac{\alpha}{z - z_0}$ 的可去奇点.
 
 4.（1）设 $\sum_{n=0}^{\infty} c_n z^n$ 的收敛半径为 $R = |z_0|$ ，利用 $f(x) - \frac{\alpha}{z - z_0}$ 的幂级数在 $|z| = R < R_1$ 上处处收敛， $\frac{\alpha}{z - z_0}$ 的幂级数在 $|z| = R$ 上处处发散。
 
-(2) 利用 $\sum_{n=0}^{\infty}\left(c_{n}+\frac{c^{n}}{z_{0}^{n+1}}\right)z^{n}$ 在 $z_{0}$ 点收敛。
+(2) 写 $c_n=-\alpha z_0^{-n-1}+b_n$，其中 $b_n$ 为在 $|z|<R_1$ 全纯的余项系数；对 $|z_0|<\rho<R_1$ 用 Cauchy 估计得 $b_n=O(\rho^{-n})$，故 $c_n/c_{n+1}\to z_0$。
 
 5. 反证，假设在 $|z| = R$ 上一点 $x_0$ 收敛， $\zeta = Re^{i\theta}$ ，利用不等式
 
@@ -12139,12 +12139,12 @@ $$
 \alpha_ {k} = \sum_ {n = k} ^ {\infty} \frac {n !}{(n - k) !} c _ {n} \left(\frac {1}{2}\right) ^ {n - k} / k! \geqslant 0.
 $$
 
-(3) 反证. 如果 1 是正则点, 则 $\frac{1}{\lim_{k \to \infty} \sqrt[k]{\alpha_k}} > \frac{1}{2}$ . 由此推出 $|z| = 1$ 上每一点为正则点.
+(3) 反证，若1正则，则以 $1/2$ 为心的 Taylor 半径大于 $1/2$；减去常数项后系数非负，取 $t>1/2$ 小于该半径，以非负项换序得 $\sum_{k\ge0}\alpha_k t^k=\sum_{n\ge0}c_n(1/2+t)^n<\infty$，与原半径1矛盾。
 
 7. 在 $D$ 内作两条可求长 Jordan 曲线 $C_1, C_2$ ，使 $C_2$ 位于 $C_1$ 的内部。当 $z$ 位于 $C_2$ 与 $C_1$ 之间区域时，
 
 $$
-\begin{array}{r l} \zeta (x) & = \frac {1}{2 \pi \mathrm{i}} \int_ {c _ {1}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta + \frac {1}{2 \pi \mathrm{i}} \int_ {\mathbf {e} _ {1} ^ {\infty}} \frac {f (\zeta)}{\zeta - z} \mathrm{d} \zeta \\ & = f _ {1} (x) + f _ {2} (x). \end{array}
+f(z)=\frac1{2\pi i}\int_{C_1^+}\frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta-\frac1{2\pi i}\int_{C_2^+}\frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta=f_1(z)+f_2(z).
 $$
 
 $f_{1}(x)$ 在 $C_1$ 内部解析， $f_{2}(z)$ 在 $C_2$ 外部解析。由 $f_{1}(z) = f(z) - f_{2}(z)$ ，可将 $f_{1}(z)$ 解析开拓到 $\gamma_{1}$ 的内部。同理，由 $f_{2}(z) = f(z) - f_{1}(z)$ ，可将 $f_{2}(z)$ 解析开拓到 $\gamma_{2}$ 的外部。
@@ -12152,7 +12152,7 @@ $f_{1}(x)$ 在 $C_1$ 内部解析， $f_{2}(z)$ 在 $C_2$ 外部解析。由 $f_
 8. 由条件可得 $f(x) = \overline{f(\overline{x})}$ , $f(x) = -\overline{f(-\overline{z})}$ .
 
 $$
-f (x) = \frac {f (x) + \overline {{f (\bar {x})}}}{2} + \frac {f (x) - \overline {{f (\bar {x})}}}{2}. \tag {9.}
+f_1(z)=\frac{f(z)+\overline{f(\bar z)}}2,\qquad f_2(z)=\frac{f(z)-\overline{f(\bar z)}}{2i},\qquad f=f_1+if_2.\tag{9}
 $$
 
 10. 方法一 $f(x)$ 可开拓成 $\overline{\mathbb{C}}$ 上的半纯函数。
