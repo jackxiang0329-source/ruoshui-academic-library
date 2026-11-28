@@ -18221,7 +18221,7 @@ $$
 用等式（2）的最后一个式子代替 $z_{1}$ ，则参数表示中的因子可以记为
 
 $$
-\frac {s}{s - z} - \frac {1}{1 - (s / \bar {z})} = \frac {s}{s - z} + \frac {\bar z}{\bar s-\bar z} = \frac {r _ {0} ^ {2} - r ^ {2}}{| s - z | ^ {2}}.\tag{3}
+\frac{s}{s-z}-\frac1{1-\bar s/\bar z}=\frac{s}{s-z}+\frac{\bar z}{\bar s-\bar z}=\frac{r_0^2-r^2}{|s-z|^2}.\tag{3}
 $$
 
 则柯西积分公式（1）变形为
@@ -19192,7 +19192,7 @@ Publications, Inc., Mineola, NY, 1952.
 
 
 
-Krantz, S. G.: “Complex Analysis: The Geometric Viewpoint,” Garus Mathematical Monograph Series, The Mathematical Association of America, Washington, DC, 1990. 
+Krantz, S. G.: “Complex Analysis: The Geometric Viewpoint,” Carus Mathematical Monograph Series, The Mathematical Association of America, Washington, DC, 1990. 
 
 
 
@@ -19258,7 +19258,7 @@ Nehari, Z.: "Conformal Mapping," Dover Publications, Inc., Mineola, NY, 1975.
 
 
 
-Newman, M. H. A.: “Elements of the Toplogy of Plane Sets of Points” 2d ed., Dover Publications, Inc., Mineola, NY, 1999. 
+Newman, M. H. A.: “Elements of the Topology of Plane Sets of Points” 2d ed., Dover Publications, Inc., Mineola, NY, 1999. 
 
 
 
@@ -19318,7 +19318,7 @@ Volkovyskii, L. I., G. L. Lunts, and I. G. Aramanovich: “A Collection of Probl
 
 
 
-Whittaker, E. T., and G. N. Waston: “A Course of Modern Analysis,” 4th ed., Cambridge University Press, New York, 1996. 
+Whittaker, E. T., and G. N. Watson: “A Course of Modern Analysis,” 4th ed., Cambridge University Press, New York, 1996. 
 
 
 
@@ -19565,9 +19565,9 @@ $B^{\prime}C^{\prime}D^{\prime}$ 在椭圆 $\frac{u^2}{\cosh^2b} +\frac{v^2}{\si
 
 444 
 
-图14 $w = \frac{z - a}{az - 1};a = \frac{1 + x_1x_2 + \sqrt{(1 - x_1^2)(1 - x_2^2)}}{x_1 + x_2},$ 
+图14 $w=(z-a)/(az-1)$；当 $-1<x_2<x_1<1$ 且 $x_1+x_2\ne0$，$a=(1+x_1x_2+\sqrt{(1-x_1^2)(1-x_2^2)})/(x_1+x_2)$；若和为零则取极限映射 $w=1/z$。
 
-$R_0 = \frac{1 - x_1x_2 + \sqrt{(1 - x_1^2)(1 - x_2^2)}}{x_1 - x_2}$ （ $a > 1$ 和 $R_0 > 1$ 当 $-1 <   x_{2} <   x_{1} <   1)$ 
+$R_0=(1-x_1x_2+\sqrt{(1-x_1^2)(1-x_2^2)})/(x_1-x_2)>1$；有限参数 $a$ 满足 $|a|>1$，符号与 $x_1+x_2$ 相同，并非总有 $a>1$。
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/f9c9fa2d2af087a9abef3c7bd8a9c86209f89465b4233f95f03615dd32bbf5d8.jpg)
 
@@ -19617,7 +19617,7 @@ $$
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/088488a01bc9bed72c4a00ad9f90f65e558b2d24cd33d08af7d5d5b2cb9ea4a5.jpg)
 
 
-ABC 在圆 $x^{2} + (y + \coth)^{2} = \csc^{2} h \quad (0 < h < \pi)$ 
+ABC 在圆 $x^2+(y+\cot h)^2=\csc^2 h$（$0<h<\pi$）上；上半平面支的对数映射将其上侧弧送至 $\operatorname{Im}w=\pi-h$，实弦 $[-1,1]$ 对应 $\operatorname{Im}w=\pi$。原图字母、阴影待核。
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/9e7311dce5e6d4bcaa65068358cf68dfc025e69fc575f49d312abd0c87a8f3d9.jpg)
 
@@ -19635,7 +19635,7 @@ ABC 在圆 $x^{2} + (y + \coth)^{2} = \csc^{2} h \quad (0 < h < \pi)$
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/8422920e71a4e55b89a668a1129a09103f13f814705026454297e04e0f1354f7.jpg)
 
 
-图22 $w = h\ln \frac{h}{1 - h} +\ln 2(1 - h) + i\pi -h\mathrm{Log}(z + 1) - (1 - h)\mathrm{Log}(z - 1);$ $x_{1} = 2h - 1$ 
+图22 $w=h\ln(2h)+(1-h)\ln[2(1-h)]+i\pi-h\mathrm{Log}(z+1)-(1-h)\mathrm{Log}(z-1)$；$0<h<1,\ x_1=2h-1$，对数取上侧分支，$w(x_1)=ih\pi$。
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/cb07cdda973b5a46b30cc953ceb9b84856534512da3e3b9eb4eae326e9b90c80.jpg)
 
@@ -19704,7 +19704,7 @@ ABC 在圆 $x^{2} + (y + \coth)^{2} = \csc^{2} h \quad (0 < h < \pi)$
 
 
 
-图29 $w = \frac{h}{\pi} [(z^2 - 1)^{1/2} + \cosh^{-1} z]^{\ominus}$
+图29 $w=(h/\pi)[S(z)+\mathrm{Log}(z+S(z))]$，$S(z)=(z+1)^{1/2}(z-1)^{1/2}$ 取上侧分支，$h>0$。
 
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/2c0b3b4b2b3e8b805ff119649082121c7457bcb350c023c3142e763709e1b7e3.jpg)
