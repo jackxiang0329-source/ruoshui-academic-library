@@ -2554,7 +2554,7 @@ $$
 \sum_ {n = 0} ^ {\infty} a _ {n} (z - z _ {0}) ^ {n} = 0\tag{5.2.2}
 $$
 
-for all $z \in \mathbb { C }$ with $| z - z _ { 0 } | < R$ then $a _ { n } = 0$ . Diferentiate both sides of (5.2.2) k times to see that, for each $k \in \mathbb { N } , \sum _ { n = k } ^ { \infty } n ( n - 1 ) \cdots ( n - ( k - 1 ) ) ( z - z _ { 0 } ) ^ { n - k } = 0$ . Putting $z = z _ { 0 }$ Pinto this expression for each k then gives that $a _ { k } = 0$ ✷ 
+for all $z \in \mathbb { C }$ with $| z - z _ { 0 } | < R$ then $a _ { n } = 0$ . Diferentiate both sides of (5.2.2) k times to see that, for each $k \in \mathbb { N } , \sum _ { n = k } ^ { \infty } n ( n - 1 ) \cdots ( n - ( k - 1 ) ) a_n ( z - z _ { 0 } ) ^ { n - k } = 0$ . Putting $z = z _ { 0 }$ Pinto this expression for each k then gives that $a _ { k } = 0$ ✷ 
 
 Often, if we are given a function f and want to calculate the Taylor series of f on some disc, then we may be able to use Proposition5.2.2 to obtain the Taylor series of $f$ without using the formula for the coeficients $a _ { n }$ given in Theorem 5.2.1. 
 
