@@ -7132,7 +7132,7 @@ $$
 
 定理 5.3.5 $\mathrm{Aut}(C_{\infty})$ 由所有的分式线性变换组成.
 
-证 因为是在 $C_{\infty}$ 上讨论, $\operatorname{Aut}(C_{\infty})$ 中的元素不再是全纯函数, 而是亚纯函数. 由第2章2.5节的讨论知道, 任何分式线性变换都是 $\operatorname{Aut}(C_{\infty})$ 中的元素. 现设 $f \in \operatorname{Aut}(C_{\infty})$ , 则 $f$ 必为亚纯函数, 而且 $\infty$ 必是 $f$ 的可去奇点或极点. 由定理5.3.3, $f$ 必为有理函数, 再由它的单叶性, 它只能是分式线性变换. $\square$ 
+证 因为是在 $C_{\infty}$ 上讨论, $\operatorname{Aut}(C_{\infty})$ 中的元素是球面值全纯映射，其有限坐标表达为亚纯函数. 由第2章2.5节的讨论知道, 任何分式线性变换都是 $\operatorname{Aut}(C_{\infty})$ 中的元素. 现设 $f \in \operatorname{Aut}(C_{\infty})$ , 则 $f$ 必为亚纯函数, 而且 $\infty$ 必是 $f$ 的可去奇点或极点. 由定理5.3.3, $f$ 必为有理函数, 再由它的单叶性, 它只能是分式线性变换. $\square$ 
 
 ## 习题5.3
 
