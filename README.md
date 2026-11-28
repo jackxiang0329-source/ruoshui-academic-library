@@ -13,8 +13,8 @@
 | [任明明、张世金《解析几何全程导学及习题全解（第四版）》](books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex) | 1 | MD 正文 20,821 行覆盖；256 道习题、33 道例题 |
 | [徐阳、杨兴云《空间解析几何及其应用》](books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex) | 2 | MD 范围覆盖；原图及终审待完成 |
 | [李养成《空间解析几何（新版）》](books/li-yangcheng-space-analytic-geometry-2007/main.tex) | 1 | 2007 年版；MD 范围覆盖，92 处图待嵌入 |
-| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；第一至第五章阶段性覆盖；第六章至6·175；全书阶段性审读989/1077；原件及终审待核 |
-| [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个顶层题号；MD 区段剩余 0 行 |
+| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；1077/1077 顶层编号阶段性审读；题干与答案编号无缺号、重复；原件及终审待核 |
+| [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个顶层题号；MD 区段剩余 0 行；下一阶段逐题专项质检 |
 
 ## 编译
 
@@ -182,3 +182,5 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 2026-11-28 第五十八轮：第六章6·176—6·205共30个顶层编号阶段性审读，44项SymPy精确断言通过（首轮候选特征向量纠正后重新验证）。第六章205/205编号阶段性覆盖，累计1019/1077，余58题，下一断点7·1。原件、插图、正式整书编译及历史疑点尚待终验。详见[质检台账](docs/progress.md)。
 
 2026-11-28 第五十九轮：第七章7·1—7·24共24个顶层编号阶段性审读，31项SymPy精确断言通过；第七章24/24，累计1043/1077，余34题，下一断点8·1。原件、历史疑点、插图及正式编译仍待验收。详见[质检台账](docs/progress.md)。
+
+2026-11-28 第六十轮：第八章8·1—8·34共34题阶段性审读，实际36项SymPy精确断言通过；邵森等全书1077/1077顶层编号阶段性覆盖，远端题干及答案编号各1077、无缺号重复。全仓累计按既有口径3848道。下一阶段优先杨文茂、李全英习题集704题；原件、历史缺文、图形及正式编译仍待终验。详见[质检台账](docs/progress.md)。
