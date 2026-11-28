@@ -9248,7 +9248,7 @@ $$
 把 $D_{1}$ 映为 $D_{2} = C \setminus [0, +\infty)$ ; 最后作变换
 
 $$
-w = \sqrt {z _ {1}},
+w = \sqrt {z _ {2}},
 $$
 
 将 $D_{2}$ 映为上半平面 $H$ ，这里根式是取 $\sqrt{-1} = i$ 的那个分支。所以函数
@@ -9304,19 +9304,19 @@ $$
 把 $D$ 映为 $D_{1} = \mathbb{C}\backslash [-1,5 / 4]$ ；再作变换
 
 $$
-x _ {1} = \frac {8}{9} \left(z _ {1} - \frac {1}{8}\right),
+z _ {2} = \frac {8}{9} \left(z _ {1} - \frac {1}{8}\right),
 $$
 
-把 $D_{1}$ 映为 $D_{2} = \mathbb{C}[-1,1]$ ; 然后作儒可夫斯基变换的逆变换
+把 $D_{1}$ 映为球面割域 $D_{2} = \widehat{\mathbb{C}}\setminus[-1,1]$；然后作儒可夫斯基变换的逆变换
 
 $$
-z _ {1} = z _ {2} + \sqrt {z _ {2} ^ {\prime} - 1},
+z _ {3} = z _ {2} + \sqrt {z _ {2} ^ {2} - 1},
 $$
 
 把 $D_{2}$ 映为 $\vert z_3\vert < 1$ ，其中根式取 $z_{2} > 1$ 时为负的那个分支；最后作变换
 
 $$
-w _ {1} = \mathrm{i} \frac {1 + z _ {1}}{1 - z _ {2}},
+w _ {1} = \mathrm{i} \frac {1 + z _ {3}}{1 - z _ {3}},
 $$
 
 把 $|z_3| < 1$ 映为上半平面 $H$ 。所以复合函数
@@ -9347,16 +9347,16 @@ $$
 z _ {2} = \pi i z _ {1},
 $$
 
-它把垂直带域 $D_{1}$ 变为水平带域 $D_{2}: 0 < \mathrm{Im} z_{1} < \pi$ ；最后作变换
+它把垂直带域 $D_{1}$ 变为水平带域 $D_{2}: 0 < \mathrm{Im} z_{2} < \pi$ ；最后作变换
 
 $$
-w = e ^ {x _ {1}},
+w = e ^ {z _ {2}},
 $$
 
-把带域 $D_{1}$ 变为上半平面 $H$ ，所以函数
+把带域 $D_{2}$ 变为上半平面 $H$ ，所以函数
 
 $$
-w = e ^ {\frac {\pi}{2}}
+w = e ^ {\frac {\pi i}{z}}
 $$
 
 把 $D \to H$ (图9-3).
@@ -9381,13 +9381,13 @@ $$
 它把 $z = -1 \mapsto z_1 = -\frac{1}{2} + \frac{\sqrt{3}}{2} i, z = 0 \mapsto z_1 = -1, z = 1 \mapsto z_1 = -\frac{1}{2} - \frac{\sqrt{3}}{2} i.$ 所以它将圆周 $|z - 1| = 2$ 变为直线 $L_1$ ，将圆周 $|z + 1| = 2$ 变为直线 $L_2$ ，将域 $D$ 变为角域 $D_4: \frac{2\pi}{3} < \arg z_1 < \frac{4\pi}{3}$ （图9-4）。再作旋转变换
 
 $$
-z _ {1} = e ^ {- \frac {2 \pi i}{3}} z _ {1},
+z _ {2} = e ^ {- \frac {2 \pi i}{3}} z _ {1},
 $$
 
 它把 $D_{1}$ 变为角域 $D_{2}: 0 < \arg z_{2} < \frac{2\pi}{3}$ . 最后作变换
 
 $$
-\omega = x _ {2} ^ {3 / 2},
+\omega = z _ {2} ^ {3 / 2},
 $$
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-28/2521029a-fceb-4f5b-a359-f2ed39541d99/5f8b71bf4fe392d3df835769d146a8027d1cf4bd771518d4389d7c0356c637d4.jpg)
@@ -9400,7 +9400,7 @@ $$
 它把角域 $D_{2}$ 变为 $H$ ，所以复合函数
 
 $$
-w = - \left(\frac {z - \sqrt {3} i}{z + \sqrt {3} i}\right) ^ {1 / 2}
+w = - \left(\frac {z - \sqrt {3} i}{z + \sqrt {3} i}\right) ^ {3 / 2} \quad (2\pi/3<\arg z_1<4\pi/3)
 $$
 
 把 $D \to H$ (图9-4).
@@ -9536,7 +9536,7 @@ $$
 化简得
 
 $$
-2 R ^ {2} - 5 R - 2 = 0,
+2 R ^ {2} - 5 R + 2 = 0,
 $$
 
 解出 $R = 2, 1/2, R = 2$ 即为所求的解。映射函数为：
@@ -9638,7 +9638,7 @@ $$
 
 则称 $\{f_n(z)\}$ 在 $D$ 内内闭一致有界。
 
-若 $D$ 为圆域 $|z - a| < R$ ，则函数列在 $D$ 内内闭一致有界，等价于任给 $r(0 < r < R)$ ，函数列在圆 $|z - a| \leqslant r$ 上一致有界。若函数列在区域 $D$ 内一致有界，必在 $D$ 内内闭一致有界。反之不然，如函数列 $f_n(z) = nz^*$ 在 $|z| < 1$ 内内闭一致有界，但在 $|z| < 1$ 内不一致有界。
+若 $D$ 为圆域 $|z - a| < R$ ，则函数列在 $D$ 内内闭一致有界，等价于任给 $r(0 < r < R)$ ，函数列在圆 $|z - a| \leqslant r$ 上一致有界。若函数列在区域 $D$ 内一致有界，必在 $D$ 内内闭一致有界。反之不然，如函数列 $f_n(z) = \sum_{k=0}^n z^k$ 在 $|z| < 1$ 内内闭一致有界，但在 $|z| < 1$ 内不一致有界。
 
 定义2 设 $\{f_n(z)\}$ 是在区域 $D$ 内定义的函数列，若任给紧集 $K \subset D, \forall \varepsilon > 0, \exists \delta = \delta(\varepsilon, K) > 0$ ，使得当 $|z_1 - z_2| < \delta, z_1, z_2 \in K$ 时，对任意自然 $n$ ，有
 
@@ -9680,7 +9680,7 @@ $$
 
 在 C 上作边平行于坐标轴的正方形网格，其间距为 $\min\{\rho/4, \delta/2\}$ ，由于 K 为有界闭集，所以与 K 相交的闭网格至多为有穷多个，记作 $d_{1}, d_{2}, \cdots, d_{p}$ （图 9-8），
 
-$K \subset \bigcup_{j=1}^{j} d_{j}$ 闭正方形 $d_{j}$ 的直径满足：
+$K \subset \bigcup_{j=1}^{p} d_{j}$ 闭正方形 $d_{j}$ 的直径满足：
 
 $$
 \operatorname{diam} d _ {j} <   \min \{\rho / 2, \delta \}
@@ -9908,7 +9908,7 @@ $$
 其次说明存在 $f \in \mathcal{M}$ 能取到上确界 $\lambda$ 。由上确界定义， $\exists g_{n} \in \mathcal{M}$ ，使得
 
 $$
-\lim _ {n \rightarrow \infty} g _ {n} ^ {\prime} (z _ {0}) = \lambda_ {n}
+\lim _ {n \rightarrow \infty} g _ {n} ^ {\prime} (z _ {0}) = \lambda
 $$
 
 序列 $\{g_{n}(z)\}$ 在 $\mathcal{Q}$ 内一致有界，根据Montel定理，存在子序列 $\{g_{n_k}(z)\}$ ，它在 $\mathcal{Q}$ 内内闭一致收敛于 $f(z)$ 。由Weierstrass定理知函数 $f(z)$ 在 $\mathcal{Q}$ 内解析，且 $\{g_{n_k}'(z)\}$ 在 $\mathcal{Q}$ 内内闭一致收敛于 $f'(z)$ ，特别有
@@ -10347,7 +10347,7 @@ $$
 
 这表明 n 个函数 $F_{k}^{\prime\prime}(z)/F_{k}^{\prime}(z)$ ( $k=1,2,\cdots,n$ ) 在 $D^{\prime}$ 内相等，在 D 内都等于 $f^{\prime\prime}(z)/f^{\prime}(z)$ ，在 $D \cup S_{k} \cup D^{\prime}$ 内解析。所以 $f^{\prime\prime}(z)/f^{\prime}(z)$ 可通过 $S_{k}(k=1,2,\cdots,n)$ 解析开拓到下半平面。开拓后的函数仍记为 $f^{\prime\prime}(z)/f^{\prime}(z)$ ，它在 $C\setminus\{a_{1}, a_{2}, \cdots, a_{n}\}$ 上解析。证毕。
 
-引理4 令 $g(z) = f'(z) / f'(z)$ ，则 $a_k$ 是 $g(z)$ 的一级极点， $\operatorname{Res}(g; a_k) = \lambda_k - 1 (k = 1, 2, \dots, n)$ ，且 $\lim g(z) = 0$ 。
+引理4 令 $g(z) = f''(z) / f'(z)$，则当 $\lambda_k\ne1$ 时 $a_k$ 是 $g(z)$ 的一级极点，$\operatorname{Res}(g;a_k)=\lambda_k-1$；当 $\lambda_k=1$ 时为可去点，且 $\lim_{z\to\infty}g(z)=0$。
 
 证明 设 $\Delta_k$ 是 $\Omega$ 内以 $w_k$ 为顶点的扇形: $\Delta_k = \Omega \cap V(w_k; \delta)$ 。在 $D$ 内与 $\Delta_k$ 对应的是域 $d_k, d_k$ 的边界有一段是实轴上含有 $a_k$ 的线段 $S_k^*$ ， $w = f(z)$ 将 $d_k$ 保角地映为 $\Delta_k$ ，将 $S_k^*$ 双方单值
 
@@ -12179,9 +12179,9 @@ $$
 
 (4) $\sqrt{\frac{1}{z^4} + \frac{1}{4}};$ 
 
-(5) $\sqrt{e^{2x} + 1}$ ; 
+(5) $\sqrt{e^{2z} + 1}$ ; 
 
-(6) $\frac{\sqrt{2(1 + e^{2x})}}{1 + e^x}$ . 
+(6) $\frac{\sqrt{2(1 + e^{2z})}}{1 + e^z}$ . 
 
 2. (1) $\frac{e^{x x} - 1}{e^{x x} + 1}$ ; 
 
@@ -12189,9 +12189,9 @@ $$
 
 3. (1) $\frac{\sqrt{x^2 - 1} + \sqrt{2ix}}{x - i}$ ; (2) $\frac{e^{\frac{x}{x}} + 1}{e^{\frac{x}{x}} - L}$ ; 
 
-(2) $\frac{1}{\sqrt{a^2 + b^2}} (\sqrt{z^2 + a^2} + \sqrt{z^2 - b^2})$ 
+(3) $\frac{1}{\sqrt{a^2 + b^2}} (\sqrt{z^2 + a^2} + \sqrt{z^2 - b^2})$ 
 
-4. $w = \frac{3z}{x + 24}, R = \frac{3}{2}$ . 
+4. $w = \frac{3z}{z + 24}, R = \frac{3}{2}$ . 
 
 5. $u = (2 + \sqrt{3})\frac{z - \sqrt{3}}{z + \sqrt{3}}, R = 2 + \sqrt{3}$ . 
 
@@ -12207,10 +12207,10 @@ $$
 
 8. 在 $|z - z_0| < \delta$ 上对映射函数 $f: Q \to D, f(z_0) = 0$ 应用 Schwarz 引理; 对 $f$ 的反函数 $g: D \to Q$ 看成 $g: D \to |z - z_0| < d$ 应用 Schwarz 引理.
 
-9. 变换 $\zeta = \mathrm{i}\frac{1 + z}{1 - z}$ 把 $D \to \operatorname{Im} \zeta > 0, a_k \mapsto b_k, F(\zeta) = f\left(\frac{\zeta - \mathrm{i}}{\zeta + \mathrm{i}}\right)$ . 对 $F(\zeta)$ 有表示式:
+9. 变换 $\zeta = \mathrm{i}\frac{1 + z}{1 - z}$ 把 $D \to \operatorname{Im} \zeta > 0, a_k \mapsto b_k, F(\zeta) = f\left(\frac{\zeta - \mathrm{i}}{\zeta + \mathrm{i}}\right)$ . 对 $F(\zeta)$ 有表示式:（可先旋转圆盘，令1不是预顶点。）
 
 $$
-F (\zeta) = C _ {1} ^ {\prime} \int_ {\zeta_ {0}} ^ {\zeta} \prod_ {k = 1} ^ {n} (r - b _ {k}) ^ {k} t ^ {- 1} d r + C _ {2} ^ {\prime}.
+F(\zeta)=C_1'\int_{\zeta_0}^{\zeta}\prod_{k=1}^n(r-b_k)^{\lambda_k-1}\,\mathrm dr+C_2'.
 $$
 
 先通过 $\zeta = \mathrm{i}\frac{1 + z}{1 - z}$ 把上式变成 $f(z)$ 的积分公式，再作积分变换即得所证公式。
@@ -12218,10 +12218,10 @@ $$
 10. 利用对称原理知 $a_{k} = \mathrm{e}^{\frac{2\pi\mathrm{i}}{n} k}(k = 0,1,\dots ,n - 1),\lambda_{k} = 1 - \frac{2}{n}(k = 0,1,\dots ,n - 1)$ ，代入上一题公式得
 
 $$
-f (z) = \frac {n a}{\mathrm{B} \left(\frac {1}{n} , 1 - \frac {2}{n}\right)} \int_ {0} ^ {\pi} \frac {\mathrm{d} \zeta}{(1 - \zeta^ {n}) ^ {2 \pi}}.
+f(z)=\frac{na}{\mathrm B(1/n,1-2/n)}\int_0^z\frac{\mathrm d\zeta}{(1-\zeta^n)^{2/n}}.
 $$
 
-11. $f(x) = \frac{2a}{\mathrm{B}\left(\frac{\alpha}{2}, 1 - \alpha\right)} \int_{0}^{x} \frac{\zeta^{\alpha - 1}}{(1 - \zeta^2)^{\alpha}} \, \mathrm{d}\zeta.$ 
+11. $f(z) = \frac{2a}{\mathrm{B}\left(\frac{\alpha}{2}, 1 - \alpha\right)} \int_{0}^{z} \frac{\zeta^{\alpha - 1}}{(1 - \zeta^2)^{\alpha}} \, \mathrm{d}\zeta.$ 
 
 ## 名词索引
 
