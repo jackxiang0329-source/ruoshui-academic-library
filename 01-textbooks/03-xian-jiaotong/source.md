@@ -279,7 +279,7 @@ $$
 我们把实部相同而虚部绝对值相等符号相反的两个复数称为共轭复数，与 $z$ 共轭的复数记作 $\bar{z}$ . 如果 $z = x + iy$ ，那末 $\bar{z} = x - iy$ . 共轭复数有如下性质：
 
 $$
-\begin{array}{l} \text {i)} \overline {{z _ {1} \pm z _ {2}}} = \bar {z} _ {1} \pm \bar {z} _ {2}, \quad \overline {{z _ {1} z _ {2}}} = \bar {z} _ {1} \bar {z} _ {2}, \overline {{\left(\frac {z _ {1}}{z _ {2}}\right)}} = \frac {\bar {z} _ {1}}{\bar {z} _ {2}}; \\ \text {ii)} \bar {\bar {z}} = z; \\ \text {iii)} z \bar {\bar {z}} = [ \mathrm{Re} (z) ] ^ {2} + [ \mathrm{Im} (z) ] ^ {2}; \\ \text {iv)} z + \bar {z} = 2 \mathrm{Re} (z), \quad z - \bar {z} = 2 i \mathrm{Im} (z). \end{array}
+\begin{array}{l} \text {i)} \overline {{z _ {1} \pm z _ {2}}} = \bar {z} _ {1} \pm \bar {z} _ {2}, \quad \overline {{z _ {1} z _ {2}}} = \bar {z} _ {1} \bar {z} _ {2}, \overline {{\left(\frac {z _ {1}}{z _ {2}}\right)}} = \frac {\bar {z} _ {1}}{\bar {z} _ {2}}\ (z_2\ne0); \\ \text {ii)} \bar {\bar {z}} = z; \\ \text {iii)} z \bar {z} = [ \mathrm{Re} (z) ] ^ {2} + [ \mathrm{Im} (z) ] ^ {2}; \\ \text {iv)} z + \bar {z} = 2 \mathrm{Re} (z), \quad z - \bar {z} = 2 i \mathrm{Im} (z). \end{array}
 $$
 
 这些性质作为练习，由读者自己去证明.
@@ -354,7 +354,7 @@ $$
 这时，有
 
 $$
-\operatorname{tg} (\operatorname{Arg} z) = \frac {y}{x}.\tag{1.2.2}
+\operatorname{tg} (\operatorname{Arg} z) = \frac {y}{x}\quad(x\ne0).\tag{1.2.2}
 $$
 
 我们知道,任何一个复数 $z \neq 0$ 有无穷多个辐角.如果 $\theta_{1}$ 是其中的一个,那末
@@ -363,14 +363,14 @@ $$
 \mathrm{Arg} z = \theta_ {1} + 2 k \pi (k \text {为任意整数})\tag{1.2.3}
 $$
 
-就给出了 $z$ 的全部辐角. 在 $z(\neq 0)$ 的辐角中, 我们把满足 $-\pi \leqslant \theta_0 \leqslant \pi$ 的 $\theta_0$ 称为 $\operatorname{Arg} z$ 的主值; 记作 $\theta_0 = \arg z$ .
+就给出了 $z$ 的全部辐角. 在 $z(\neq 0)$ 的辐角中, 我们把满足 $-\pi < \theta_0 \leqslant \pi$ 的 $\theta_0$ 称为 $\operatorname{Arg} z$ 的主值; 记作 $\theta_0 = \arg z$ .
 
 当 $z = 0$ 时， $|z| = 0$ ，而辐角不确定。
 
 辐角的主值 $\arg z (z \neq 0)$ 可以由反正切 $\operatorname{Arctg} \frac{y}{x}$ 的主值 $\operatorname{arctg} \frac{y}{x}$ 按下列关系来确定：
 
 $$
-\begin{array}{r l} & {\arg z = \left\{ \begin{array}{l l} {\operatorname{arctg} \frac {y}{x},} & {\text {当} x > 0, y \geqslant 0;} \\ {\pm \frac {\pi}{2},} & {\text {当} x = 0, y \geqslant 0;} \end{array} \right.} \\ & {\underline {{z \neq 0}} \quad \left\{ \begin{array}{l l} {\operatorname{arctg} \frac {y}{x} \pm \pi ,} & {\text {当} x <   0, y \geqslant 0;} \\ {\pi ,} & {\text {当} x <   0, y = 0.} \end{array} \right.} \\ & {\text {其中} - \frac {\pi}{2} <   \operatorname{arctg} \frac {y}{x} <   \frac {\pi}{2}.} \end{array}\tag{1.2.4}
+\arg z=\begin{cases}\arctan(y/x),&x>0,\\ \arctan(y/x)+\pi,&x<0,\ y\ge0,\\ \arctan(y/x)-\pi,&x<0,\ y<0,\\ \pi/2,&x=0,\ y>0,\\ -\pi/2,&x=0,\ y<0.\end{cases}\quad(z\ne0).\tag{1.2.4}
 $$
 
 根据复数的运算法则可知，两个复数 $z_{1}$ 和 $z_{2}$ 的加、减法运算和相应向量的加、减法运算一致(图1.2).
@@ -502,7 +502,7 @@ $$
 
 下面的例子表明,很多平面图形能用复数形式的方程(或不等式)来表示;也可以由给定的复数形式的方程(或不等式)来确定它所表示的平面图形.
 
-例3 将通过两点 $z_{1} = x_{1} + iy_{1}$ 与 $z_{2} = x_{2} + iy_{2}$ 的直线用复数形式的方程来表示.
+例3 将通过两个互异点 $z_{1} = x_{1} + iy_{1}$ 与 $z_{2} = x_{2} + iy_{2}$ 的直线用复数形式的方程来表示.
 
 [解] 我们知道,通过点 $(x_{1},y_{1})$ 与 $(x_{2},y_{2})$ 的直线可以用参数方程表示为
 
@@ -616,7 +616,7 @@ $$
 
 乘法: $\alpha\cdot\infty=\infty\cdot\alpha=\infty\quad(\alpha\neq0)$ 
 
-除法: $\frac{\alpha}{\infty}=0,\frac{\infty}{\alpha}=\infty\quad(\alpha\neq\infty),\frac{\alpha}{0}=\infty\quad(\alpha\neq0,$ 但可为 $\infty$ $)$ .
+除法：有限 $a$ 有 $a/\infty=0$；有限非零 $a$ 有 $\infty/a=a/0=\infty$；另规定 $\infty/0=\infty$。
 至于其他运算： $\infty\pm\infty,0\cdot\infty,\frac{\infty}{\infty}$ ，我们不规定其意义。像在实变数中一样， $\frac{0}{0}$ 仍然不确定。
 
 这里我们引进的扩充复平面与无穷远点，在很多讨论中，能够带来方便与和谐。但在本书以后各处，如无特殊声明，所谓“平面”一般仍指有限平面，所谓“点”仍指有限平面上的点。
@@ -647,7 +647,7 @@ $$
 
 从而有下面的定理.
 
-定理一 两个复数乘积的模等于它们的模的乘积；两个复数乘积的辐角等于它们的辐角的和.
+定理一 两个非零复数乘积的模等于它们的模的乘积；两个复数乘积的辐角等于它们的辐角的和.
 
 因此，当利用向量来表示复数时，可以说表示乘积 $z_{1}z_{2}$ 的向量是从表示 $z_{1}$ 的向量旋转一个角度 $\operatorname{Arg} z_{2}$ ，并伸长（缩短）到 $|z_{2}|$ 倍得到的，如图1.7所示。特别，当 $|z_{2}| = 1$ 时，乘法变成了只是旋转。例如 $iz$ 相当于将 $z$ 逆时针旋转 $90^{\circ}$ ， $-z$ 相当于将 $z$ 逆时
 
@@ -718,7 +718,7 @@ $$
 
 由此得
 
-定理二 两个复数的商的模等于它们的模的商；两个复数的商的辐角等于被除数与除数的辐角之差.
+定理二 两个非零复数的商的模等于它们的模的商；两个复数的商的辐角等于被除数与除数的辐角之差.
 
 如果用指数形式表示复数：
 
@@ -886,7 +886,7 @@ $$
 
 设 $G$ 为一平面点集, $z_0$ 为 $G$ 中任意一点. 如果存在 $z_0$ 的一个邻域, 该邻域内的所有点都属于 $G$ , 那末称 $z_0$ 为 $G$ 的内点. 如果 $G$ 内的每个点都是它的内点, 那末称 $G$ 为开集.
 
-平面点集 D 称为一个区域, 如果它满足下列两个条件:
+非空平面点集 D 称为一个区域, 如果它满足下列两个条件:
 
 1) $D$ 是一个开集；
 
@@ -1079,7 +1079,7 @@ $$
 
 再来研究函数 $w = z^2$ 所构成的映射. 不难算得, 通过函数 $w = z^2$ , 点 $z_1 = i, z_2 = 1 + 2i$ 和 $z_3 = -1$ 分别映射到点 $w_1 = -1, w_2 = -3 + 4i$ 和 $w_3 = 1$ (图1.16).
 
-根据 §3 关于乘法的模与辐角的定理可知, 通过映射 $w = z^2, z$ 的辐角增大一倍. 因此, $z$ 平面上与正实轴交角为 $\alpha$ 的角形域映射成 $w$ 平面上与正实轴交角为 $2\alpha$ 的角形域, 如图1.16中阴影部分所示.
+根据 §3 关于乘法的模与辐角的定理可知, 通过映射 $w = z^2, z$ 的辐角增大一倍. 因此, $z$ 平面上与正实轴交角为 $\alpha$ 的角形域映射成 $w$ 平面上与正实轴交角为 $2\alpha$ 的角形域（$0<\alpha<\pi$，按连续辐角理解）, 如图1.16中阴影部分所示.
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/54c34828-a867-41c4-a381-3bdf9987c907/751726508c4d4caea0295f72bb679e3c4f921629b9e03c46915fe81cd56b41c0.jpg)
 
@@ -1158,7 +1158,7 @@ $$
 v ^ {2} = 4 \lambda^ {2} (\lambda^ {2} - u),
 $$
 
-它的图形是以原点为焦点、向左张开的抛物线(图1.18中的虚线).
+当 $\lambda\ne0$ 时，它的图形是以原点为焦点、向左张开的抛物线(图1.18中的虚线). 当 $\lambda=0$ 时像仅为非正实轴。
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/54c34828-a867-41c4-a381-3bdf9987c907/aee46b500cce2d7fcf2f0f715aa3be01493440d3c9e49c1f438d30413fd2920b.jpg)
 
@@ -1171,9 +1171,9 @@ $$
 
 图1.18
 
-它的图形是以原点为焦点、向
+当 $\mu\ne0$ 时，它的图形是以原点为焦点、向
 
-右张开的抛物线(图1.18中的实线).
+右张开的抛物线(图1.18中的实线). 当 $\mu=0$ 时像仅为非负实轴。
 
 跟实变函数一样, 复变函数也有反函数的概念. 假定函数 $w = f(z)$ 的定义集合为 $z$ 平面上的集合 $G$ , 函数值集合为 $w$ 平面上的集合 $G^{*}$ , 那末 $G^{*}$ 中的每一个点 $w$ 必将对应着 $G$ 中的一个 (或几个) 点. 按照函数的定义, 在 $G^{*}$ 上就确定了一个单值 (或多值) 函数$z=\varphi(w)$ ，它称为函数 $w=f(z)$ 的反函数，也称为映射 $w=f(z)$ 的逆映射.
 
@@ -1290,10 +1290,10 @@ $$
 由此得 $u(x,y) = \frac{x}{\sqrt{x^2 + y^2}}, v(x,y) = 0.$ 让 $z$ 沿直线 $y = kx$ 趋于零，我们有
 
 $$
-\lim _ {x \to 0 \atop (y = k x)} u (x, y) = \lim _ {x \to 0 \atop (y = k x)} \frac {x}{\sqrt {x ^ {2} + y ^ {2}}} = \lim _ {x \to 0} \frac {x}{\sqrt {(1 + k ^ {2}) x ^ {2}}} = \pm \frac {1}{\sqrt {1 + k ^ {2}}}.
+u(x,kx)=\frac{x}{\sqrt{(1+k^2)x^2}}=\frac{\operatorname{sgn}x}{\sqrt{1+k^2}}\quad(x\ne0).
 $$
 
-显然，它随 $k$ 的不同而不同，所以 $\lim_{x\to 0}\frac{u(x,y)}{y - 0}$ 不存在. 虽然 $\lim_{x\to 0}\frac{v(x, y)}{y - 0} = 0$ ，但根据定理一， $\lim_{z\to 0}f(z)$ 不存在.
+沿 $y=kx$ 的两条相反射线，$u$ 的极限为正负 $1/\sqrt{1+k^2}$，不相同；虽 $v\equiv0$，但由定理一，$\lim_{z\to0}f(z)$ 不存在。
 
 此题也可以用另一种方法证明. 令 $z = r(\cos \theta + i\sin \theta)$ , 则
 
@@ -1315,7 +1315,7 @@ $$
 
 由定理二和定理三, 还可以推得下面的定理四.
 
-定理四 1) 在 $z_0$ 连续的两个函数 $f(z)$ 与 $g(x)$ 的和、差、积、商（分母在 $z_0$ 不为零）在 $z_0$ 处仍连续；
+定理四 1) 在 $z_0$ 连续的两个函数 $f(z)$ 与 $g(z)$ 的和、差、积、商（分母在 $z_0$ 不为零）在 $z_0$ 处仍连续；
 
 2) 如果函数 $h = g(z)$ 在 $z_0$ 连续，函数 $w = f(h)$ 在 $h_0 = g(z_0)$ 连续，那末复合函数 $w = f[g(z)]$ 在 $z_0$ 处连续.
 
@@ -1389,12 +1389,12 @@ $$
 3. 证明虚单位 $i$ 有这样的性质： $-i = i^{-1} = \bar{i}$ .
 
 4. 证明
-1) $|z|^2 = z\bar{z}$ ; 2) $\overline{z_1 \pm z_2} = \bar{z}_1 + \bar{z}_2$ ;
-3) $\overline{z_1 z_2} = \bar{z}_1 \bar{z}_2$ ; 4) $\left(\frac{\overline{z_1}}{z_2}\right) = \frac{\bar{z}_1}{\bar{z}_2}, z_2 \neq 0$ ;
+1) $|z|^2 = z\bar{z}$ ; 2) $\overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2$ ;
+3) $\overline{z_1 z_2} = \bar{z}_1 \bar{z}_2$ ; 4) $\overline{\left(\frac{z_1}{z_2}\right)} = \frac{\bar{z}_1}{\bar{z}_2}, z_2 \neq 0$ ;
 5) $\bar{\bar{z}} = z$ ;
 6) $\operatorname{Re}(z) = \frac{1}{2} (\bar{z} + z), \operatorname{Im}(z) = \frac{1}{2i} (z - \bar{z})$ .
 
-5. 对任何 $z, z^2 = |z|^2$ 是否成立? 如果是, 就给出证明. 如果不是, 对哪些 $z$ 值才成立? 当 $|z| \leqslant 1$ 时, 求 $|z^n + a|$ 的最大值, 其中 $n$ 为正整数, $a$ 为复数.
+5. 对任何 $z, z^2 = |z|^2$ 是否成立? 如果是, 就给出证明. 如果不是, 对哪些 $z$ 值才成立?  6. 当 $|z| \leqslant 1$ 时, 求 $|z^n + a|$ 的最大值, 其中 $n$ 为正整数, $a$ 为复数.
 
 7. 判定下列命题的真假：
 若 c 为实常数，则 $c = \bar{c}$ ;
@@ -1404,7 +1404,7 @@ i < 2i;
 仅存在一个数 z，使得 $\frac{1}{z} = -z$ ; $x^{2}x = x^{2}z$ $|z_{1} + z_{2}| = |z_{1}| + |z_{2}|;$ $\frac{1}{i}\bar{z}=\overline{i z}.$ 
 
 8. 将下列复数化为三角表示式和指数表示式：
-1) $i: = e^{\frac{\pi}{2}} + i \sin \frac{\pi}{2}$ 2) -1; $= c \pi + i \sin \pi$ $= e^{\frac{\pi}{2} i}$ $= e^{\pi i}$ 
+1) $i$；2) $-1$。
 
 3) $1 + i\sqrt{3}$ ; 4) $1 - \cos \varphi + i \sin \varphi (0 \leqslant \varphi \leqslant \pi)$ ; 5) $\frac{2i}{-1 + i}$ ; 6) $\frac{(\cos 5\varphi + i \sin 5\varphi)^2}{(\cos 3\varphi - i \sin 3\varphi)^3}$ . 
 
@@ -1435,11 +1435,11 @@ $$
 1) $(\sqrt{3}-i)^{5}$ ; 2) $(1+i)^{6}$ ;
 3) $\sqrt[6]{-1}$ ; 4) $(1-i)^{1/3}$ .
 
-15. 若 $(1 + i)^n = (1 - i)^n$ ，试求 $n$ 的值.
+15. 若 $(1 + i)^n = (1 - i)^n$ ，试求整数 $n$ 的值.
 16. 1) 求方程 $z^3 + 8 = 0$ 的所有根；
-2) 求微分方程 $y'' + 8y = 0$ 的一般解.
+2) 求微分方程 $y'' + 8y = 0$ 的一般解。（审校注：现存题面为二阶，原答案为三阶方程的通解，须核原页。）
 
-17. 在平面上任意选一点 $z$ ，然后在复平面上画出下列各点的位置： $-z, \bar{z}, -\bar{z}, \frac{1}{z}, \frac{1}{\bar{z}}, -\frac{1}{\bar{z}}$ .
+17. 在平面上任意选一点 $z\ne0$ ，然后在复平面上画出下列各点的位置： $-z, \bar{z}, -\bar{z}, \frac{1}{z}, \frac{1}{\bar{z}}, -\frac{1}{\bar{z}}$ .
 
 18. 已知两点 $z_{1}$ 与 $z_{2}$ (或已知三点 $z_{1}, z_{2}, z_{3}$ ), 问下列各点 $z$ 位于何处? 1) $z = \frac{1}{2} (z_{1} + z_{2})$ ;
 
@@ -1474,7 +1474,7 @@ $$
 
 23. 证明复平面上的直线方程可写成： $\alpha\bar{z}+\bar{\alpha}z=c,\quad(\alpha\neq0$ 为复常数，c 为实常数).
 
-24. 证明复平面上的圆周方程可写成： $z \bar{z} + a \bar{z} + \bar{\alpha} z + c = 0$ ，(其中 $\alpha$ 为复常数，c 为实常数).
+24. 证明复平面上的圆周方程可写成： $z \bar{z} + \alpha \bar{z} + \bar{\alpha} z + c = 0$ ，(其中 $\alpha$ 为复常数，c 为实常数).
 
 25. 将下列方程(t 为实参数)给出的曲线用一个实直角坐标方程表出:
 1) $z=t(1+i)$ ; 2) $z=acost+ib\sin t$ , (a, b 为实常数);
@@ -1492,7 +1492,7 @@ $$
 
 28. 证明 § 6 定理二与定理三.
 
-设函数 $f(z)$ 在 $z_0$ 连续且 $f(z_0) \neq 0$ ，那末可找到 $z_0$ 的小邻域，在这邻域内 $f(z) \neq 0$ .
+29. 设函数 $f(z)$ 在 $z_0$ 连续且 $f(z_0) \neq 0$ ，那末可找到 $z_0$ 的小邻域，在这邻域内 $f(z) \neq 0$ .
 
 30. 设 $\lim_{z \to z_0} f(z) = A$ ，证明 $f(z)$ 在 $z_0$ 的某一去心邻域内是有界的，即存在一个实常数 $M > 0$ ，使在 $z_0$ 的某一去心邻域内有 $|f(z)| \leqslant M$ .
 
@@ -1506,7 +1506,7 @@ $$
 
 32. 试证 $\arg z$ 在原点与负实轴上不连续.
 
-29. 记解： $f(z)$ 在 $z_{0}$ 连续 $\Rightarrow$ 令 $\frac{1}{2} = \frac{|f(z_{0})|}{2}$ $\exists \delta, \forall |z_{0}| < \delta_{0} + |f(z)| - |(\frac{z_{0}}{2})| < \frac{1-(z_{0})}{2}$ $|z_{1} - |z_{0}| \leq |z_{1} - z_{2}|$ $\Rightarrow |f(-z)| - |f(z_{0})| < \frac{|f(z_{0})|}{2}$ $\Rightarrow -\frac{|f(z_{0})|}{2} < |f(-z_{1})| + |f(\frac{z_{0}}{2})| < \frac{1 + (\frac{z_{0}}{2})|}{2}$ $\Rightarrow 0 \neq \frac{|f(z_{0})|}{2} < |f(-z)| < \frac{\frac{3}{2}}{2} |f(z_{0})|$ $\Rightarrow |f(-z)| > 0 \Rightarrow -f(z) \neq 0$ 
+审校：第29题原附解存在严重OCR错乱。由连续性取 $|f(z)-f(z_0)|<|f(z_0)|/2$，则 $|f(z)|>|f(z_0)|/2>0$。
 
 ## 第二章 解析函数
 
@@ -9155,7 +9155,7 @@ $w = \ln \frac{e^z + 1}{e^z - 1}$
 
 ## 第一章
 
-1. $\operatorname{Re}(z)=\frac{3}{13};\operatorname{Im}(z)=\sqrt{\frac{2}{13}};\bar{z}=\frac{3}{13}+\frac{2}{13}i;|z|=\frac{1}{\sqrt{13}};$ $\arg z = -\operatorname{arctg}\left(\frac{2}{3}\right).$ 
+1. $\operatorname{Re}(z)=\frac{3}{13};\operatorname{Im}(z)=-\frac{2}{13};\bar{z}=\frac{3}{13}+\frac{2}{13}i;|z|=\frac{1}{\sqrt{13}};$ $\arg z = -\operatorname{arctg}\left(\frac{2}{3}\right).$ 
 
 $$
 \begin{array}{r l} & 2) \mathrm{Re} (z) = \frac {3}{2}; \mathrm{Im} (z) = - \frac {5}{2}; \bar {z} = \frac {3}{2} + \frac {5}{2} i; | z | = \frac {\sqrt {3 4}}{2}; \\ & \quad \arg z = - \operatorname{arctg} (\frac {5}{3}). \end{array}
@@ -9188,7 +9188,7 @@ $$
 
 5) $\frac{2i}{-1+i} = \sqrt{2} (\cos \frac{\pi}{4} - i \sin \frac{\pi}{4}) = \sqrt{2} e^{-\frac{\pi}{4} i}$ ;
 
-6) $\frac{(\cos 5\varphi + i \sin 5\varphi)^2}{(\cos 3\varphi - i \sin 3\varphi)^3} = \cos 19\varphi + i \sin 19\varphi = e^{19\varphi}$ . 
+6) $\frac{(\cos 5\varphi + i \sin 5\varphi)^2}{(\cos 3\varphi - i \sin 3\varphi)^3} = \cos 19\varphi + i \sin 19\varphi = e^{19i\varphi}$ . 
 
 9. 1) $z = z_{1} + A, 2)$ $z = z_{1}(\cos \alpha + i\sin \alpha) = z_{1}e^{i\alpha}$ , 其中 $z = x + iy; z_{1} = x_{1} + iy_{1}, A = a + ib$ .
 
@@ -9198,12 +9198,12 @@ $$
 
 15. $n=4k\ (k=0,\pm1,\pm2,\cdots).$ 
 
-16. 1) $1 + \sqrt{3} i, -2, 1 - \sqrt{3} i;$ 2) $c_{1}e^{-2x} + e^{x}(c_{2}\cos \sqrt{3} x + c_{3}\sin \sqrt{3} x).$ 
+16. 1) $1+\sqrt3 i,-2,1-\sqrt3 i$；2) 按现存二阶题面，$y=C_1\cos(2\sqrt2 x)+C_2\sin(2\sqrt2 x)$；原书后答案 $C_1e^{-2x}+e^x(C_2\cos\sqrt3x+C_3\sin\sqrt3x)$ 对应三阶 $y'''+8y=0$，待原页核验。
 
 17. $z$ 与 $-z$ 关于原点对称； $z$ 与 $\bar{z}$ 关于实轴对称； $z$ 与 $-\bar{z}$ 关于虚轴对称； $z$ 与 $\frac{1}{z}$ 的位置关系参看第6章 §2 图6.8.
 
 18. 1）位于 $z_{1}$ 与 $z_{2}$ 连线的中点；  
-2）位于 $z_{1}$ 与 $z_{2}$ 连线上，其中 $\lambda = \frac{|z - z_2|}{|z_1 - z_2|}$ ；  
+2）位于 $z_{1}$ 与 $z_{2}$ 连线上，其中 $\lambda=(z-z_2)/(z_1-z_2)\in\mathbb R\quad(z_1\ne z_2)$ ；  
 3）位于三角形 $z_{1}z_{2}z_{3}$ 的重心。
 
 21. 1）以5为中心，半径为6的圆周；
@@ -9220,11 +9220,11 @@ $$
 
 7）直线 $y = 2$ 及其下边的平面；
 
-8）直线 $x = \frac{5}{2}$ 及其左边的平面；
+8）直线 $x = \frac{5}{2}$ 及其左边的平面（删去 $z=2$）；
 
 9）不包含实轴的上半平面；
 
-10）以 $i$ 为起点的射线 $y = x + 1 (x > 0)$ .
+10）以 $i$ 为起点的射线 $y = x + 1 (x > 0，起点不含)$ .
 
 22.1）不包含实轴的上半平面，是无界的单连通域；
 
@@ -9252,15 +9252,15 @@ $$
 
 4）等轴双曲线： $xy = 1$ （第一象限中的一支）；
 
-5）双曲线： $\frac{x^2}{a^2} -\frac{y^2}{b^2} = 1$ 
+5）双曲线： $\frac{x^2}{a^2} -\frac{y^2}{b^2} = 1$，且 $x/a\ge1$（$ab\ne0$） 
 
 6）椭圆： $\frac{x^2}{(a + b)^2} +\frac{y^2}{(a - b)^2} = 1$ 
 
-7) $x^{2} + y^{2} = e^{\frac{2a}{b}\operatorname{arctg}\frac{y}{x}}.$ 
+7) 当 $b\ne0$，$r=\exp(a\theta/b)$，其中 $\theta=bt$ 为连续辐角（不能只用主值反正切）；$b=0,a\ne0$ 时为正实轴，$a=b=0$ 时为点1。
 
-26. 1）圆周： $u^{2}+v^{2}=\frac{1}{4}$ ; 2）直线：v=-u;
+26. 1）圆周： $u^{2}+v^{2}=\frac{1}{4}$ ; 2）直线：$v=-u$，删去原点;
 
-3）圆周： $(u - \frac{1}{2})^2 +v^2 = \frac{1}{4}$ ；4）直线 $u = \frac{1}{2}$ 
+3）圆周： $(u - \frac{1}{2})^2 +v^2 = \frac{1}{4}$ ，删去原点；4）直线 $u = \frac{1}{2}$ 
 
 27. 1) $w_{1} = -i; w_{2} = -2 + 2i; w_{3} = 8i.$ 2) $0 < \arg w < \pi$ . 
 
