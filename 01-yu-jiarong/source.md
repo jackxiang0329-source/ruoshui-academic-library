@@ -860,7 +860,7 @@ $$
 
 （2）设 $z_{1}$ 及 $z_{2}$ 是两复数.如果 $z_{1} + z_{2}$ 和 $z_{1}z_{2}$ 都是实数，那么 $z_{1}$ 和 $z_{2}$ 或者都是实数，或者是一对共轭复数.
 
-4. 求复数 $\frac{z - 1}{z + 1}$ 的实部及虚部.
+4. 求复数 $\frac{z - 1}{z + 1}$ 的实部及虚部（$z\ne-1$）。
 
 5. 设 $z_{1}$ 及 $z_{2}$ 是两复数. 求证：
 
@@ -878,13 +878,13 @@ $$
 \frac {| x | + | y |}{\sqrt {2}} \leqslant | z | \leqslant | x | + | y |.
 $$
 
-7. 试证：分别以 $z_{1}, z_{2}, z_{3}$ 及 $w_{1}, w_{2}, w_{3}$ 为顶点的两个三角形相似的必要与充分条件是
+7. 试证：分别以 $z_{1}, z_{2}, z_{3}$ 及 $w_{1}, w_{2}, w_{3}$ 为顶点的两个非退化三角形按给定顶点顺序直接相似（保持定向）的必要与充分条件是
 
 $$
 \left| \begin{array}{c c c} 1 & 1 & 1 \\ z _ {1} & z _ {2} & z _ {3} \\ w _ {1} & w _ {2} & w _ {3} \end{array} \right| = 0.
 $$
 
-[提示]所给条件即 $\frac{z_{2}-z_{1}}{z_{3}-z_{1}}=\frac{w_{2}-w_{1}}{w_{3}-w_{1}}.$ 
+若允许反向相似，还须计入把第三行 $w_j$ 换为 $\overline{w_j}$ 后行列式为零的情形。[提示]所给条件即 $\frac{z_{2}-z_{1}}{z_{3}-z_{1}}=\frac{w_{2}-w_{1}}{w_{3}-w_{1}}.$ 
 
 8. 如果 $|z_1| = |z_2| = |z_3| = 1$ ，且 $z_1 + z_2 + z_3 = 0$ ，证明 $z_1, z_2, z_3$ 是内接于单位圆的一个正三角形的顶点.
 
@@ -902,7 +902,7 @@ $$
 
 11. 求 $\frac{1}{2} (\sqrt{2} + \mathrm{i}\sqrt{2})$ 的三次方根.
 
-* 12. 应用方程 $(z + 1)^n = 1$ 的 $n$ 个不为零的根的乘积, 证明:
+* 12. 应用方程 $(z + 1)^n = 1$ 的 $n-1$ 个非零根（整数 $n\ge2$）的乘积, 证明:
 
 $$
 \sin \frac {\pi}{n} \sin \frac {2 \pi}{n} \dots \sin \frac {(n - 1) \pi}{n} = \frac {n}{2 ^ {n - 1}}.
@@ -960,7 +960,7 @@ $$
 
 (3) $\{z\in\mathbf{C}:\operatorname{Im}z>0\}\setminus\bigcup_{k=-\infty}^{+\infty}\{z\in\mathbf{C}:z=k+\mathrm{i}y,y\in[0,1]\}$ ; 
 
-(4) C, $C_{x}$ 及空集 $\varnothing$ .
+(4) $\mathbf C$，$\mathbf C_\infty$（分别在其所属的平面或扩充平面中讨论） 及空集 $\varnothing$ .
 
 17. 满足下列条件的点 $z$ 所组成的点集是什么图形？如果是区域，是单连通区域还是多连通区域？
 
@@ -1039,7 +1039,7 @@ $$
 
 点、半径为1的圆称为单位圆.于是 $z_{1}=\frac{1}{\bar{z}}$ 称为关于单位圆的对称映射,z与 $z_{1}$ 称为关于单位圆互相对称的点(图5).
 
-$w = \frac{1}{z}$ 把原点以外的任一点映射成另一点. 把 $z$ 及 $w$ 表示在不同的扩充复平面上, 并设 $z = 0, \infty$ 分别对应于 $w = \infty, 0$ , 可以看到这一函数是从扩充 $z$ 平面到扩充 $w$ 平面的一个双射.
+$w = \frac{1}{z}$ 把原点以外的任一点映射成一个非零点. 把 $z$ 及 $w$ 表示在不同的扩充复平面上, 并设 $z = 0, \infty$ 分别对应于 $w = \infty, 0$ , 可以看到这一函数是从扩充 $z$ 平面到扩充 $w$ 平面的一个双射.
 
 如果对于上述函数 $w = f(z)$ ，集 $E$ 及集 $A$ 分别在 $z$ 平面及 $w$ 平面的实轴上，那么 $w = f(z)$ 就是一个实变(实值)函数.因此，实变函数可以看作复变函数的一个特例.在一般情况下，考虑
 
@@ -1089,7 +1089,7 @@ $$
 \lim _ {z \to z _ {0}, z \in E} f (z) = f (z _ {0}),\tag{1.2}
 $$
 
-那么我们说， $f(z)$ 在 $z_{0}$ （对于集 E）连续。设 $f(z)$ 在 E 上每一聚点连续，那么 $f(z)$ 称为在集 E 上连续。
+那么我们说， $f(z)$ 在 $z_{0}$ （对于集 E）连续。设 $f(z)$ 在属于 $E$ 的每一聚点连续（孤立点处自动连续），那么 $f(z)$ 称为在集 E 上连续。
 
 显然，函数 $f(z)$ 在点 $z_0 = x_0 + \mathrm{i}y_0$ 连续的条件(1.2)与下列两条件等价：
 
@@ -10128,7 +10128,7 @@ $$
 
 4. 实部为 $\frac{x^2 + y^2 - 1}{(x + 1)^2 + y^2}$ , 虚部为 $\frac{2y}{(x + 1)^2 + y^2}$ .
 
-7. 应用两三角形相似的必要及充分条件: 相应边成比例, 相应角相等.
+7. 直接相似等价于存在 $\lambda\ne0,\mu\in\mathbf C$ 使 $w_j=\lambda z_j+\mu$；反向相似等价于 $w_j=\lambda\bar z_j+\mu$。
 
 8. 显然 $z_{1}, z_{2}$ 及 $z_{3}$ 在单位圆上，要证 $|z_{1} - z_{2}| = \sqrt{3}$ ，等等.
 
@@ -10145,24 +10145,24 @@ $$
 10. $z=1+i,-1+2i.$ 
 
 $$
-\cos \frac {\pi}{1 2} + \mathrm{i} \sin \frac {\pi}{1 2}, - \frac {\sqrt {2}}{2} + \mathrm{i} \frac {\sqrt {2}}{2}, \cos \frac {1 7}{1 2} \pi + \mathrm{i} \sin \frac {1 7}{1 2} \pi .
+11.\quad \cos\frac{\pi}{12}+\mathrm i\sin\frac{\pi}{12},\quad -\frac{\sqrt2}{2}+\mathrm i\frac{\sqrt2}{2},\quad \cos\frac{17\pi}{12}+\mathrm i\sin\frac{17\pi}{12}.
 $$
 
-* 12. 所给方程的解是 $z = \mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} - 1 (k = 0,1,\dots ,n - 1)$ . 于是 $\prod_{k=1}^{n-1} (\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} - 1) = (2\mathrm{i})^{n-1}\mathrm{e}^{-\mathrm{i}\sum_{k=1}^{n-1}\frac{k}{n}\pi} \prod_{k=1}^{n-1}\sin \frac{k}{n}\pi = (-1)^{n-1}2^{n-1}\prod_{k=1}^{n-1}\sin \frac{k}{n}\pi$ . 另一方面，由所给方程， $\prod_{k=1}^{n-1} (\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} - 1) = (-1)^{n-1}\mathrm{C}_{n-1}^n = (-1)^{n-1}n$ .
+* 12. 所给方程的解是 $z = \mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} - 1 (k = 0,1,\dots ,n - 1)$ . 于是 $\prod_{k=1}^{n-1} (\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} - 1) = (2\mathrm{i})^{n-1}\mathrm{e}^{\mathrm{i}\sum_{k=1}^{n-1}\frac{k}{n}\pi} \prod_{k=1}^{n-1}\sin \frac{k}{n}\pi = (-1)^{n-1}2^{n-1}\prod_{k=1}^{n-1}\sin \frac{k}{n}\pi$ . 另一方面，由所给方程， $\prod_{k=1}^{n-1} (\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} - 1) = (-1)^{n-1}\mathrm{C}_{n-1}^n = (-1)^{n-1}n$ .
 
 $$
-\begin{array}{l} ^ {*} 1 3. \quad \left| \sum_ {j = 1} ^ {n} z _ {j} w _ {j} \right| ^ {2} = \left(\sum_ {j = 1} ^ {n} z _ {j} w _ {j}\right) \left(\sum_ {j = 1} ^ {n} \bar {z _ {j}} \bar {w _ {j}}\right) = \sum_ {j = 1} ^ {n} \left| z _ {j} \right| ^ {2} \left| w _ {j} \right| ^ {2} + \sum_ {1 \leqslant j <   k \leqslant n} (z _ {j} w _ {j} \bar {z _ {k}} \bar {w _ {k}} + z _ {k} w _ {k} \bar {z _ {j}} \bar {w _ {j}}) \\ = \sum_ {j = 1} ^ {n} \left| z _ {j} \right| ^ {2} \left| w _ {j} \right| ^ {2} + \sum_ {1 \leqslant j <   k \leqslant n} (\left| z _ {j} \right| ^ {2} \left| w _ {k} \right| ^ {2} + \left| z _ {k} \right| ^ {2} \left| w _ {j} \right| ^ {2}) + \sum_ {1 \leqslant j <   k \leqslant n} (z _ {j} w _ {j} \bar {z _ {k}} \bar {w _ {k}} + z _ {k} w _ {k} \bar {z _ {j}} \bar {w _ {j}}) \end{array}
+\sum_{j<k}|z_j\bar w_k-z_k\bar w_j|^2=\sum_{j<k}\bigl(|z_j|^2|w_k|^2+|z_k|^2|w_j|^2-2\operatorname{Re}(z_jw_j\overline{z_kw_k})\bigr).
 $$
 
 $$
-- z _ {j} w _ {k} \bar {z} _ {j} \bar {w} _ {k} - z _ {k} w _ {j} \bar {z} _ {k} \bar {w} _ {j}) = \left(\sum_ {j = 1} ^ {n} | z _ {j} | ^ {2}\right) \left(\sum_ {j = 1} ^ {n} | w _ {j} | ^ {2}\right) - \sum_ {1 \leqslant j <   k \leqslant n} | z _ {j} \bar {w} _ {k} - z _ {k} \bar {w} _ {j} | ^ {2}.
+\left(\sum_j|z_j|^2\right)\left(\sum_j|w_j|^2\right)-\sum_{j<k}|z_j\bar w_k-z_k\bar w_j|^2=\left|\sum_j z_jw_j\right|^2.
 $$
 
 由此易导出柯西不等式.
 
 15. 应用立体解析几何中两点距离的公式.
 
-17.（1）直线；（2）半平面；（3）闭圆盘；（4）椭圆；（5）半射线；（6）圆盘的一部分；（7）去心的圆盘；（8）圆盘外无界闭区域；（9）梯形区域；（10）圆盘外部分点所构成区域.
+17.（1）直线；（2）半平面；（3）闭圆盘；（4）椭圆；（5）半射线；（6）圆盘的一部分；（7）去心的圆盘；（8）圆盘外无界闭区域；（9）梯形区域；（10）$x<0,\ (x+1)^2+y^2>2$，为单连通区域。
 
 ## 习题二
 
