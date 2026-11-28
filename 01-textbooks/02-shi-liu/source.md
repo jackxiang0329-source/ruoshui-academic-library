@@ -1201,7 +1201,7 @@ $$
 
 紧集上的连续函数有许多重要的性质：
 
-定理1.7.1 设 $E$ 是 $C$ 中的紧集, $f: E \to C$ 在 $E$ 上连续, 那么
+定理1.7.1 设 $E$ 是 $C$ 中的非空紧集, $f: E \to C$ 在 $E$ 上连续, 那么
 
 (i) $f$ 在 $\pmb{E}$ 上有界；
 
@@ -1217,7 +1217,7 @@ $$
 
 我们只给出(ii)的证明，(i)和(iii)的证明留给读者作为练习.
 
-证 记 $M = \sup \{|f(z)|:z\in E\}$ ，于是对每一自然数 $n$ ，必有 $z_{n}\in E$ ，使得
+证 先由紧集的连续像紧（或有限邻域覆盖）得 $|f|$ 有界。记 $M = \sup \{|f(z)|:z\in E\}$ ，于是对每一自然数 $n$ ，必有 $z_{n}\in E$ ，使得
 
 $$
 M - \frac {1}{n} \leqslant | f (z _ {n}) | \leqslant M.\tag{1}
@@ -1306,7 +1306,7 @@ $$
 证 对于任意 $z \in C$ ，有
 
 $$
-\frac {f (z + \Delta z) - f (z)}{\Delta z} = \frac {z + \overline {{\Delta z}} - \bar {z}}{\Delta z} = \frac {\Delta z}{\Delta z}.
+\frac{f(z+\Delta z)-f(z)}{\Delta z}=\frac{\overline{z+\Delta z}-\bar z}{\Delta z}=\frac{\overline{\Delta z}}{\Delta z}.
 $$
 
 如果让 $\Delta z$ 取实数，则 $\frac{\overline{\Delta z}}{\Delta z} = 1$ ；如果让 $\Delta z$ 取纯虚数，则 $\frac{\overline{\Delta z}}{\Delta z} = -1$ 。因此，当 $\Delta z \to 0$ 时上述极限不存在，因而在 $C$ 中处处不可导。 $\square$ 
@@ -1380,7 +1380,7 @@ $$
 这里， $|\Delta z| = \sqrt{(\Delta x)^2 + (\Delta y)^2}$ .于是
 
 $$
-\begin{array}{r l} & f (z _ {0} + \Delta z) - f (z _ {0}) \\ & = u (x _ {0} + \Delta x, y _ {0} + \Delta y) - u (x _ {0}, y _ {0}) \\ & \quad + \mathrm{i} (v (x _ {0} + \Delta x, y _ {0} + \Delta y) - v (x _ {0}, y _ {0})) \\ & = \frac {\partial u}{\partial x} (x _ {0}, y _ {0}) \Delta x + \frac {\partial v}{\partial y} (x _ {0}, y _ {0}) \Delta y + o (| \Delta z |) \\ & \quad + \mathrm{i} \left(\frac {\partial v}{\partial x} (x _ {0}, y _ {0}) \Delta x + \frac {\partial v}{\partial y} (x _ {0}, y _ {0}) \Delta y + o (| \Delta z |)\right) \\ & = \left(\frac {\partial u}{\partial x} (x _ {0}, y _ {0}) + \mathrm{i} \frac {\partial v}{\partial x} (x _ {0}, y _ {0})\right) \Delta x \\ & \quad + \left(\frac {\partial u}{\partial y} (x _ {0}, y _ {0}) + \mathrm{i} \frac {\partial v}{\partial y} (x _ {0}, y _ {0})\right) \Delta y + o (| \Delta z |) \\ & = \frac {\partial f}{\partial x} (x _ {0}, y _ {0}) \Delta x + \frac {\partial f}{\partial y} (x _ {0}, y _ {0}) \Delta y + o (| \Delta z |). \end{array}
+\begin{aligned}f(z_0+\Delta z)-f(z_0)&=(u_x+\mathrm{i}v_x)\Delta x+(u_y+\mathrm{i}v_y)\Delta y+o(|\Delta z|),\end{aligned}
 $$
 
 把 $\Delta x = \frac{1}{2} (\Delta z + \overline{\Delta z}),\Delta y = \frac{1}{2\mathrm{i}} (\Delta z - \overline{\Delta z})$ 代入上式，得
@@ -1403,9 +1403,9 @@ $$
 
 容易看出，(4)式和(1)，(2)两式等价.因而有下面的
 
-命题2.2.2 设 $f: D \to C$ 是定义在域 $D$ 上的函数, $z_0 \in D$ , 那么 $f$ 在 $z_0$ 处实可微的充分必要条件是(4)式成立, 其中, $\frac{\partial}{\partial z}$ 和 $\frac{\partial}{\partial z}$ 是由(3)式定义的算子.
+命题2.2.2 设 $f: D \to C$ 是定义在域 $D$ 上的函数, $z_0 \in D$ , 那么 $f$ 在 $z_0$ 处实可微的充分必要条件是(4)式成立, 其中, $\frac{\partial}{\partial z}$ 和 $\frac{\partial}{\partial\bar z}$ 是由(3)式定义的算子.
 
-为什么要像(3)式那样来定义算子 $\frac{\partial}{\partial z}$ 和 $\frac{\partial}{\partial z}$ 呢?这是因为如果把复变函数 $f(z)$ 写成
+为什么要像(3)式那样来定义算子 $\frac{\partial}{\partial z}$ 和 $\frac{\partial}{\partial\bar z}$ 呢?这是因为如果把复变函数 $f(z)$ 写成
 
 $$
 f (x, y) = f \left(\frac {z + \bar {z}}{2}, - \mathrm{i} \frac {z - \bar {z}}{2}\right),
@@ -1425,7 +1425,7 @@ $$
 
 现在很容易得到 f 在 $z_{0}$ 处可微的条件了.
 
-定理2.2.3 设 $f$ 是定义在域 $D$ 上的函数, $z_0 \in D$ , 那么 $f$ 在 $z_0$ 处可微的充要条件是 $f$ 在 $z_0$ 处实可微且 $\frac{\partial f}{\partial z}(z_0) = 0$ . 在可微的情况下, $f'(z_0) = \frac{\partial f}{\partial z}(z_0)$ .
+定理2.2.3 设 $f$ 是定义在域 $D$ 上的函数, $z_0 \in D$ , 那么 $f$ 在 $z_0$ 处可微的充要条件是 $f$ 在 $z_0$ 处实可微且 $\frac{\partial f}{\partial\bar z}(z_0) = 0$ . 在可微的情况下, $f'(z_0) = \frac{\partial f}{\partial z}(z_0)$ .
 
 证 如果 $f$ 在 $z_0$ 处可微，由2.1节的(2)式得
 
@@ -1433,9 +1433,9 @@ $$
 f (z _ {0} + \Delta z) - f (z _ {0}) = f ^ {\prime} (z _ {0}) \Delta z + o (| \Delta z |).
 $$
 
-与(4)式比较就知道， $f$ 在 $z_0$ 处是实可微的，而且 $\frac{\partial f}{\partial z} (z_0) = 0,$ $f^{\prime}(z_0) = \frac{\partial f}{\partial z} (z_0).$ 
+与(4)式比较就知道， $f$ 在 $z_0$ 处是实可微的，而且 $\frac{\partial f}{\partial\bar z}(z_0) = 0,$ $f^{\prime}(z_0) = \frac{\partial f}{\partial z} (z_0).$ 
 
-反之，若 $f$ 在 $z_0$ 处实可微，且 $\frac{\partial f}{\partial z} (z_0) = 0$ ，则由(4)式得
+反之，若 $f$ 在 $z_0$ 处实可微，且 $\frac{\partial f}{\partial\bar z}(z_0) = 0$ ，则由(4)式得
 
 $$
 f (z _ {0} + \Delta z) - f (z _ {0}) = \frac {\partial f}{\partial z} (z _ {0}) \Delta z + o (\left| \Delta z \right|).
@@ -1443,13 +1443,13 @@ $$
 
 由此即知 $f$ 在 $z_0$ 处可微，而且 $f'(z_0) = \frac{\partial f}{\partial z} (z_0)$ .
 
-$\frac{\partial f}{\partial z} = 0$ 称为Cauchy-Riemann方程，从这个方程可以得到 $f$ 的实部和虚部应满足的条件.设 $f = u + \mathrm{i}v$ ，则由(3)式得
+$\frac{\partial f}{\partial\bar z} = 0$ 称为Cauchy-Riemann方程，从这个方程可以得到 $f$ 的实部和虚部应满足的条件.设 $f = u + \mathrm{i}v$ ，则由(3)式得
 
 $$
-\begin{array}{r l} \frac {\partial f}{\partial z} & = \frac {\partial u}{\partial z} + i \frac {\partial v}{\partial z} \\ & = \frac {1}{2} \left(\frac {\partial u}{\partial x} + i \frac {\partial u}{\partial y}\right) + \frac {i}{2} \left(\frac {\partial v}{\partial x} + i \frac {\partial v}{\partial y}\right) \\ & = \frac {1}{2} \left(\frac {\partial u}{\partial x} - \frac {\partial v}{\partial y}\right) + \frac {i}{2} \left(\frac {\partial u}{\partial y} + \frac {\partial v}{\partial x}\right). \end{array}
+f_{\bar z}=\tfrac12(f_x+\mathrm{i}f_y)=\tfrac12(u_x-v_y)+\tfrac{\mathrm{i}}2(v_x+u_y).
 $$
 
-因此，Cauchy-Riemann方程 $\frac{\partial f}{\partial z} = 0$ 就等价于
+因此，Cauchy-Riemann方程 $\frac{\partial f}{\partial\bar z} = 0$ 就等价于
 
 $$
 \left\{ \begin{array}{l} \frac {\partial u}{\partial x} = \frac {\partial v}{\partial y}, \\ \frac {\partial u}{\partial y} = - \frac {\partial v}{\partial x}. \end{array} \right.\tag{5}
@@ -1495,7 +1495,7 @@ $$
 
 例 2.2.5 研究函数 $f(z)=z^{n}, n$ 是自然数.
 
-解 显然, $\frac{\partial f}{\partial z} = 0$ , 且 $f$ 在整个平面上是实可微的. 因而, $f$ 是 $C$ 上的全纯函数, 而且
+解 显然, $\frac{\partial f}{\partial\bar z} = 0$ , 且 $f$ 在整个平面上是实可微的. 因而, $f$ 是 $C$ 上的全纯函数, 而且
 
 $$
 f ^ {\prime} (z) = \frac {\partial f}{\partial z} = n z ^ {n - 1}. \quad \square
@@ -1503,7 +1503,7 @@ $$
 
 例 2.2.6 研究函数 $f(z)=\mathrm{e}^{-|z|^{2}}$ .
 
-解 把 $f$ 写为 $f(z) = \mathrm{e}^{-z\bar{z}}$ ，于是 $\frac{\partial f}{\partial z} = -\mathrm{e}^{-z\bar{z}}z$ ，它只有在 $z = 0$ 处才等于零。因此， $\mathrm{e}^{-|z|^2}$ 只有在 $z = 0$ 处可微，它在任何点处都不是全纯的。但它对 $x, y$ 有任意阶连续偏导数，所以它是 $C^\infty(C)$ 中的函数。 $\square$ 
+解 把 $f$ 写为 $f(z) = \mathrm{e}^{-z\bar{z}}$ ，于是 $\frac{\partial f}{\partial\bar z} = -\mathrm{e}^{-z\bar{z}}z$ ，它只有在 $z = 0$ 处才等于零。因此， $\mathrm{e}^{-|z|^2}$ 只有在 $z = 0$ 处可微，它在任何点处都不是全纯的。但它对 $x, y$ 有任意阶连续偏导数，所以它是 $C^\infty(C)$ 中的函数。 $\square$ 
 
 定义2.2.7 设 $u$ 是域 $D$ 上的实值函数, 如果 $u \in C^2(D)$ , 且对任意 $z \in D$ , 有
 
@@ -1518,27 +1518,27 @@ $$
 证 由(3)式,有
 
 $$
-\frac {\partial u}{\partial \overline {{{z}}}} = \frac {1}{2} \left(\frac {\partial u}{\partial x} - \mathrm{i} \frac {\partial u}{\partial y}\right),
+\frac{\partial u}{\partial\bar z}=\frac12\left(u_x+\mathrm{i}u_y\right),
 $$
 
 所以
 
 $$
-\begin{array}{r l} \frac {\partial^ {2} u}{\partial z \partial \bar {z}} & = \frac {\partial u}{\partial z} \frac {\partial u}{\partial \bar {z}} \\ & = \frac {1}{4} \left[ \frac {\partial}{\partial x} \left(\frac {\partial u}{\partial x} - i \frac {\partial u}{\partial y}\right) + i \frac {\partial}{\partial y} \left(\frac {\partial u}{\partial x} - i \frac {\partial u}{\partial y}\right) \right] \\ & = \frac {1}{4} \left(\frac {\partial^ {2} u}{\partial x ^ {2}} + \frac {\partial^ {2} u}{\partial y ^ {2}}\right) \\ & = \frac {1}{4} \Delta u. \end{array}
+\partial_z\partial_{\bar z}u=\tfrac14(\partial_x-\mathrm{i}\partial_y)(\partial_x+\mathrm{i}\partial_y)u=\tfrac14(u_{xx}+u_{yy})=\tfrac14\Delta u.
 $$
 
 由此便可得
 
 定理2.2.9 设 $f = u + \mathrm{i}v \in H(D)$ , 那么 $u$ 和 $v$ 都是 $D$ 上的调和函数.
 
-证 因为 $f \in H(D)$ , 由 Cauchy-Riemann 方程, 有
+证 因为 $f \in H(D)$ , 由 Cauchy-Riemann 方程, 有 此处使用后文全纯函数无限次可微定理（定理3.4.4）。
 
 $$
 \frac {\partial f}{\partial \overline {{{z}}}} = 0,
 $$
 
 $$
-\frac {\partial \vec {f}}{\partial z} = 0.
+\frac{\partial\bar f}{\partial z}=0.
 $$
 
 所以
@@ -1604,7 +1604,7 @@ $$
 $$
 
 $$
-\left\lfloor \frac {\partial v}{\partial y} = \frac {\partial u}{\partial x}. \right.
+\frac{\partial v}{\partial y}=\frac{\partial u}{\partial x}.
 $$
 
 所以， $v$ 就是要求的 $u$ 的共轭调和函数。
@@ -1679,15 +1679,15 @@ $$
 
 给出上面等式的几何意义.
 
-10. 设 $D$ 是域, $n$ 是自然数. 证明: $f \in C^n(D)$ 当且仅当 $\frac{\partial^n f}{\partial z^k \partial z^{n-k}}$ 在 $D$ 上连续, $0 \leqslant k \leqslant n$ .
+10. 设 $n\ge1$，$f\in C^{n-1}(D)$。证明 $f\in C^n(D)$ 当且仅当所有 $n$ 阶混合 Wirtinger 偏导数存在且连续（对每个 $n-1$ 阶导数，两种一阶 Wirtinger 偏导均存在；按实偏导定义）。
 
 11. 设 $D$ 是域, $f: D \to C \setminus (-\infty, 0]$ 是非常数的全纯函数, 则 $\log |f(z)|$ 和 $\arg f(z)$ 是 $D$ 上的调和函数, 而 $|f(z)|$ 不是 $D$ 上的调和函数.
 
-12. 设 $D, G$ 是域, $\varphi: D \to G$ 是全纯函数. 证明: 若 $u$ 是 $G$ 上的调和函数. 则 $u \circ f$ 是 $D$ 上的调和函数.
+12. 设 $D, G$ 是域, $\varphi: D \to G$ 是全纯函数. 证明: 若 $u$ 是 $G$ 上的调和函数. 则 $u \circ \varphi$ 是 $D$ 上的调和函数.
 
-13. 设 $u$ 是域 $D$ 上的调和函数, $\varphi$ 是 $u(D)$ 上的实函数. 证明: $\varphi \circ u$ 是 $D$ 上的调和函数当且仅当 $\varphi$ 是线性函数.
+13. 设 $u$ 是域 $D$ 上的非常数调和函数，$\varphi:u(D)\to\mathbb R$。证明 $\varphi\circ u$ 调和当且仅当 $\varphi$ 为仿射函数 $\varphi(t)=at+b$。常数 $u$ 时复合自动为常数。
 
-14. 设 $D, G$ 是域, $u \in C^2(G)$ , $\varphi \in H(D)$ , 并且 $\varphi(D) \subset G$ . 证明: $\Delta(u \circ \varphi) = \Delta u |\varphi|^2$ .
+14. 设 $D,G$ 是域，$u\in C^2(G)$，$\varphi\in H(D)$ 且 $\varphi(D)\subset G$。证明 $\Delta(u\circ\varphi)(z)=(\Delta u)(\varphi(z))|\varphi'(z)|^2$。
 
 15. 举例说明: 存在 $B(0,1) \setminus \{0\}$ 上的调和函数, 它不是 $B(0,1) \setminus \{0\}$ 上全纯函数的实部.
 
@@ -1736,7 +1736,7 @@ $$
 或者写为
 
 $$
-\operatorname{Arg} \sigma^ {\prime} (a) - \operatorname{Arg} \gamma^ {\prime} (a) = \operatorname{Arg} f ^ {\prime} \left(z _ {0}\right).\tag{1}
+\arg\sigma'(a)-\arg\gamma'(a)\equiv\arg f'(z_0)\pmod{2\pi}.\tag{1}
 $$
 
 这说明像曲线 $\sigma$ 在 $w_0$ 处的切线与正实轴的夹角与原曲线 $\gamma$ 在 $z_0$ 处的切线与正实轴的夹角之差总是 $\operatorname{Arg} f'(z_0)$ ，而与曲线 $\gamma$ 无关。 $\operatorname{Arg} f'(z_0)$ 就称为映射 $w = f(z)$ 在点 $z_0$ 处的转动角。这一事实导致下面的重要结果：
@@ -1768,13 +1768,13 @@ $$
 由(1)式可得
 
 $$
-\begin{array}{r l} \operatorname{Arg} \sigma_ {1} ^ {\prime} (a) - \operatorname{Arg} \gamma_ {1} ^ {\prime} (a) & = \operatorname{Arg} f ^ {\prime} (z _ {0}) \\ & = \operatorname{Arg} \sigma_ {2} ^ {\prime} (a) - \operatorname{Arg} \gamma_ {2} ^ {\prime} (a), \end{array}
+\arg\sigma_1'(a)-\arg\gamma_1'(a)\equiv\arg f'(z_0)\equiv\arg\sigma_2'(a)-\arg\gamma_2'(a)\pmod{2\pi},
 $$
 
 即
 
 $$
-\operatorname{Arg} \sigma_ {2} ^ {\prime} (a) - \operatorname{Arg} \sigma_ {1} ^ {\prime} (a) = \operatorname{Arg} \gamma_ {2} ^ {\prime} (a) - \operatorname{Arg} \gamma_ {1} ^ {\prime} (a).\tag{2}
+\arg\sigma_2'(a)-\arg\sigma_1'(a)\equiv\arg\gamma_2'(a)-\arg\gamma_1'(a)\pmod{2\pi}.\tag{2}
 $$
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/e40e93d2-3743-49df-af85-5b4ad46c8489/f96ceacc9dc89978a27f68109ac63b5391e1a7b22b24efc09853c869562d91ff.jpg)
@@ -2020,10 +2020,10 @@ $$
 
 而且对每一个 $k$ ，有 $\varphi_k'(z) = \frac{1}{z}$ . 其中的每一个 $\varphi_k$ 都称为 $\operatorname{Log} z$ 在 $D$ 上的单值全纯分支.
 
-证 对给定的 $z$ ，选定它的辐角 $\theta = \theta_0 + 2k_0\pi$ ，这里， $\theta_0$ 是 $z$ 的辐角的主值，即 $\theta_0 = \arg z, k_0$ 是任意一个给定的整数。在 $D$ 上定义
+证 由习题1.7第2题的连续辐角提升（或由单连通域上 $1/z$ 的全纯原函数），取 $D$ 上连续辐角 $\theta$。在每一点附近，它与某局部光滑辐角之差为常数 $2k\pi$，故局部光滑；定义
 
 $$
-\varphi_ {k _ {0}} (z) = \log | z | + \mathrm{i} (\theta_ {0} + 2 k _ {0} \pi) = \log r + \mathrm{i} \theta ,
+\varphi_k(z)=\log|z|+\mathrm{i}(\theta(z)+2k\pi),\qquad k\in\mathbb Z,
 $$
 
 这时， $u = \log r, v = \theta.$ 容易验证这时有
@@ -2036,16 +2036,16 @@ $$
 \frac {\partial u}{\partial \theta} = - r \frac {\partial v}{\partial r},
 $$
 
-因此由习题2.2的第4题知道， $\varphi_{k_0}$ 是 $D$ 上的全纯函数，而且
+因此由习题2.2的第4题知道， $\varphi_k$ 是 $D$ 上的全纯函数，而且
 
 $$
-\varphi_ {k _ {0}} ^ {\prime} (z) = \frac {r}{z} \left(\frac {\partial u}{\partial r} + i \frac {\partial v}{\partial r}\right) = \frac {1}{z}.
+\varphi_ {k} ^ {\prime} (z) = \frac {r}{z} \left(\frac {\partial u}{\partial r} + i \frac {\partial v}{\partial r}\right) = \frac {1}{z}.
 $$
 
 此外
 
 $$
-\begin{array}{r l} \mathrm{e} ^ {\varphi_ {k} (z)} & = \mathrm{e} ^ {\log | z | + \mathrm{i} (\theta_ {0} + 2 k _ {0} \pi)} \\ & = | z | \mathrm{e} ^ {\mathrm{i} \theta_ {0}} = z, \end{array}
+e^{\varphi_k(z)}=|z|e^{\mathrm{i}(\theta(z)+2k\pi)}=z,
 $$
 
 对每一点 $z \in D$ 成立. $\square$ 
@@ -2178,7 +2178,7 @@ $$
 
 有了上面这些知识,我们就可以作一些简单的保角变换了.
 
-例 2.4.5 求一保角变换, 把除去线段 $\{z=a+iy:0<y<h\}$ 的上半平面变为上半平面.
+例 2.4.5 求一保角变换, 把除去线段 $\{z=a+iy:0<y\le h\}$ 的上半平面变为上半平面.
 
 解 初看起来, 解这样的题目很困难, 因为并没有一个现成的变换可以达到上述目的. 我们的想法是把整个变换过程分解成若干个简单的步骤, 而每一个步骤都可用我们已知的变换来实现, 把这些变换复合起来, 就是我们要找的变换. 图 2.5 就是整个变换的
 
@@ -2195,7 +2195,7 @@ $$
 \begin{array}{r l} w & = \sqrt {z _ {3}} \\ & = \sqrt {z _ {2} + h ^ {2}} \\ & = \sqrt {z _ {1} ^ {2} + h ^ {2}} \\ & = \sqrt {(z - a) ^ {2} + h ^ {2}}. \end{array}
 $$
 
-例 2.4.6 求一保角变换, 把除去割线 $\{z=x+i: -\infty < x < -1\}$ 后的带状域 $\{z: 0 < Imz < 2\}$ 变为上半平面.
+例 2.4.6 求一保角变换, 把除去割线 $\{z=x+i: -\infty < x \le -1\}$ 后的带状域 $\{z: 0 < Imz < 2\}$ 变为上半平面.
 
 解 图 2.6 是变换的分解过程. 由此可见, 要找的变换就是
 
@@ -2347,7 +2347,7 @@ $$
 
 因而，只有当 $\beta_{1}+\cdots+\beta_{m}$ 不是 n 的倍数时， $z=\infty$ 是支点。用同样的方法讨论，可以知道，如果简单闭曲线的内部包含 $a_{j_{1}},\cdots,a_{j_{r}}$ ，与它们相应的和 $\beta_{j_{1}}+\cdots+\beta_{j_{r}}$ 是 n 的倍数，那么当 z 沿该曲线转一圈后 w 的值不变。根据这些考察，我们得到下面的
 
-定理 2.4.7 如果域 D 只包含这样的简单闭曲线, 它的内部或者不含有任何支点, 或者包含一组支点 $a_{j_{1}}, \cdots, a_{j_{r}}$ , 但与它们相应的和 $\beta_{j_{1}} + \cdots + \beta_{j_{r}}$ 是 n 的倍数, 那么 $w = \sqrt[n]{(z - a_{1})^{\beta_{1}} \cdots (z - a_{m})^{\beta_{m}}}$ 在 D 中能分出单值的全纯分支.
+定理2.4.7 设域 $D$ 避开所有因子零、极点 $a_j$，且对任意闭合分段光滑曲线 $\gamma\subset D$，$\sum_j\beta_j\operatorname{Ind}(\gamma,a_j)\in n\mathbb Z$。则 $\sqrt[n]{\prod_j(z-a_j)^{\beta_j}}$ 在 $D$ 上存在单值全纯分支；此条件亦必要。
 
 例2.4.8 在怎样的域中， $w = \sqrt{z^2 - 1}$ 能分出单值的全纯分支？
 
@@ -2372,7 +2372,7 @@ $$
 图2.8
 
 
-例2.4.9 设 $f(z) = \sqrt{z^{-1}(1 - z)^3} (z + 1)^{-1}$ , 试确定 $f$ 在 $[0,1]$ 的上岸取正值的单值全纯分支 $f_0$ , 并计算 $f_0(-i)$ .
+例2.4.9 设 $f(z) = \sqrt{z^{-1}(1 - z)^3} (z + 1)^{-1}$ , 试确定 $f$ 在 $[0,1]$ 的上岸取正值的单值全纯分支 $f_0$ , 并计算 $f_0(-i)$ . （在 $\mathbb C\setminus([0,1]\cup\{-1\})$ 上全纯，$-1$ 为极点。）
 
 解 多值性主要发生在带根号的函数上, 与 $(z + 1)^{-1}$ 无关. 令 $\varphi(z) = \sqrt{z^{-1}(1 - z)^3}$ , 这时 $z = 0$ 和 $z = 1$ 都是 $\varphi$ 的支点, 但 $z = \infty$ 不是. 由定理2.4.7, $\varphi$ 能在除去线段[0,1]的全平面上分出单值全纯的分支. 为了确定出在[0,1]上岸取正值的分支, 记 $z = r_1\mathrm{e}^{\mathrm{i}\theta_1}$ , $1 - z = r_2\mathrm{e}^{\mathrm{i}\theta_2}$ (图2.9), 则
 
@@ -2433,7 +2433,7 @@ $$
 
 ## 习题 2.4
 
-1. 验证 $\overline{\mathrm{e}^z} = \mathrm{e}^z$ .
+1. 验证 $\overline{e^z}=e^{\bar z}$。
 
 2. 求 $|\mathrm{e}^{z^2}|$ 和 $\operatorname{arge}^{z^2}$ .
 
@@ -2451,7 +2451,7 @@ $$
 
 (ii) $\overline{\log z} = \log \bar{z}, \forall z \in C \setminus (-\infty, 0]$ . 
 
-6. 求 $\operatorname{Re}(\log z^2)$ 和 $\operatorname{Im}(\log z^2), z \in C \setminus \{0\}$ .
+6. 求主值 $\log(z^2)$ 的实部与虚部，$z\ne0$（在主对数解析意义下另排除 $z^2\in(-\infty,0]$）。
 
 7. 设 $f$ 在 $\mathbb{C} \setminus (-\infty, 0]$ 中全纯， $f(1) = 0$ 。证明：
 
@@ -2461,9 +2461,9 @@ $$
 
 8. 证明: $f(z) = z^2 + 2z + 3$ 在 $B(0,1)$ 中单叶.
 
-9. 若 $\frac{p}{q} (q > 0)$ 是有理数，证明： $z^{\frac{p}{q}} = (\sqrt[q]{z})^{p}$ .
+9. 若 $\frac{p}{q} (q > 0)$ 是有理数，证明： $z^{\frac{p}{q}} = (\sqrt[q]{z})^{p}$ . （$z\ne0$，按多值集合及逐支取幂理解。）
 
-10. 验证 $z^{\mu} = z^{\mu}$ .
+10. 验证 $\overline{z^\mu}=(\bar z)^{\bar\mu}$（按多值集合，$z\ne0$）。
 
 11. 指出 $z^{2\mu}, (z^{\mu})^{2}$ 和 $(z^{2})^{\mu}$ 是否相等，并说明理由.
 
@@ -2481,7 +2481,7 @@ $$
 f (z) \equiv | z | ^ {\mu} \mathrm{e} ^ {i \mu \arg z}.
 $$
 
-13. 验证 $\sin z = \sin z, \cos z = \cos z$ .
+13. 验证 $\overline{\sin z}=\sin\bar z$，$\overline{\cos z}=\cos\bar z$。
 
 14. 证明：
 
@@ -2501,7 +2501,7 @@ $$
 
 16. 求上题中的四个域在映射 $\varphi(z) = \frac{1}{2}\left(z + \frac{1}{z}\right)$ 下的像.
 
-17. 证明下面三个域都是 $\cos z$ 和 $\sin z$ 的单叶性域：
+17. 研究下面三个域中 $\cos z$ 和 $\sin z$ 的单叶性。第(i)项原断言对任意 $\theta_0$ 不成立；分别求其必要充分条件。第(ii)(iii)项证明单叶性。
 
 (i) 条形域 $\{z \in C: \theta_0 < \mathrm{Re}z < \theta_0 + \pi\}$ ;
 
@@ -2535,7 +2535,7 @@ $$
 
 (v) $\left(\frac{z^2 - 1}{z^2 + 5}\right)^{\frac{1}{7}}$ . 
 
-22. 设 $f(z) = \frac{z^{p-1}}{(1-z)^p}, 0 < p < 1$ . 证明: $f$ 能在域 $D = C$ $[0,1]$ 上选出单值的全纯分支.
+22. 设 $f(z)=z^{p-1}/(1-z)^p$，$0<p<1$。证明其在 $D=\mathbb C\setminus[0,1]$ 上存在单值全纯分支（两幂的分支须相容）。
 
 23. 证明: $f(z) = \mathrm{Log}\left(\frac{z^2 - 1}{z}\right)$ 能在域
 
