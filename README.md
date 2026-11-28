@@ -1,6 +1,6 @@
 # 复变函数教材整理
 
-三十七本教材与论文集与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
+四十二本教材、讲义与论文集与习题教辅的 Markdown 原始资料及中文 LaTeX 审校稿。仅供合法授权范围内的个人学习使用。
 
 | 教材 | 目录 |
 |---|---|
@@ -42,5 +42,10 @@
 | Nakhlé H. Asmar、Loukas Grafakos, *Complex Analysis with Applications* (2018) | [`36-asmar-grafakos/`](36-asmar-grafakos/) |
 | Mats Andersson, *Topics in Complex Analysis* (1997) | [`37-andersson-topics/`](37-andersson-topics/) |
 | Phil Dyke, *An Introduction to Laplace Transforms and Fourier Series* (2nd ed., 2014) | [`38-dyke-laplace-fourier/`](38-dyke-laplace-fourier/) |
+| C. McMullen, *Advanced Complex Analysis* (Harvard Math 213a, 2017) | [`39-mcmullen-advanced/`](39-mcmullen-advanced/) |
+| Charles Walkden, *Complex Analysis* (Manchester MATH20142, 2020) | [`40-walkden-complex-analysis/`](40-walkden-complex-analysis/) |
+| Jason Murphy, *Math 185* (UC Berkeley, Spring 2015) | [`41-murphy-math185/`](41-murphy-math185/) |
+| 复积分与 Cauchy 积分公式（暂名，作者待核） | [`42-complex-integration-notes/`](42-complex-integration-notes/) |
+| Fourier 级数与 Fourier 变换讲义（暂名，作者待核） | [`43-fourier-transform-notes/`](43-fourier-transform-notes/) |
 
 每本书仅一个目录，最多六个 TeX 文件。原始资料归档不等于逐项数学审校。详见 `PROGRESS.md`（随实际录入提交更新）。
