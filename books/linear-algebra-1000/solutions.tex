@@ -976,64 +976,143 @@ d_1=D_1,\qquad d_2=D_2/D_1,\qquad d_3=x^3/D_2.
 % SOURCE-CHAPTER 09
 \guidechapter{9}{内积空间、正交投影与最小二乘}{实内积、正交投影、奇异值与 Gram 矩阵}
 \guideitem{多项式内积下的投影}{计算}{2}{
-令 $g(t)=\sum_{k=0}^n c_k t^k$ 表示取值 $p(0)$ 的 Riesz 向量，$c=H^{-1}e_0$，$H_{ij}=1/(i+j+1)$。所求投影为 $1-g/g(0)$，误差平方为 $1/g(0)$。
+设 $H=(1/(i+j+1))_{0\le i,j\le n}$，它是基 $1,t,\ldots,t^n$ 的正定 Gram 矩阵。令 $c=H^{-1}e_0$、$g(t)=\sum_{j=0}^nc_jt^j$，则对任意 $p$ 有 $\langle p,g\rangle=p(0)$。故题设子空间 $W=\ker(p\mapsto p(0))=g^\perp$，$g(0)=\|g\|^2>0$，所求为
+\[
+P_W1=1-\frac{g}{g(0)},\qquad \|1-P_W1\|^2=\frac1{g(0)}.
+\]
+为给出显式值，取移位 Legendre 多项式 $L_k(t)=P_k(2t-1)$，其中 $P_k$ 为通常 Legendre 多项式；其正交关系为 $\int_0^1L_jL_k=\delta_{jk}/(2k+1)$，且 $L_k(0)=(-1)^k$。因而 $g=\sum_{k=0}^n(2k+1)(-1)^kL_k$（在此正交基上逐项验证取值泛函）。所以 $g(0)=\sum_{k=0}^n(2k+1)=(n+1)^2$，最小平方误差为 $1/(n+1)^2$，最小误差为 $1/(n+1)$。这也说明 $(H^{-1})_{00}=(n+1)^2$；各题直接代入 $n=2,3,4,5$。
 }
 \guideitem{距离的 Gram 行列式比}{证明}{2}{
-把 $x$ 添到 Gram 矩阵，用可逆 Gram 块作 Schur 补得平方距离。加入新向量 $w$ 后，严格减小恰需 $x-P_Wx$ 与 $w-P_Ww$ 的内积非零。
+令 $G=(\langle v_i,v_j\rangle)$、$b=(\langle v_i,x\rangle)_i$（复内积取第二变量线性）。因 $v_i$ 独立，$G$ 正定。正交条件给投影坐标 $c=G^{-1}b$，故
+\[
+d(x,W)^2=\|x\|^2-b^*G^{-1}b
+=\frac{\det\begin{pmatrix}G&b\\b^*&\|x\|^2\end{pmatrix}}{\det G}.
+\]
+末式由 Schur 补得到，$x\in W$ 时分子为零亦成立。若添入 $w\notin W$，令 $z=w-P_Ww\ne0$，则新空间为 $W\oplus^\perp Fz$。原残差 $r=x-P_Wx$ 的平方长度减少 $|\langle z,r\rangle|^2/\|z\|^2$。因此严格减小当且仅当 $\langle z,r\rangle\ne0$，等价于 $\langle w,r\rangle\ne0$。
 }
 \guideitem{投影乘积的收敛速率}{计算}{3}{
-在全空间上，$1$ 特征空间为两像的交，$0$ 特征空间为 $\ker P\oplus(\operatorname{im}P\cap\ker Q)$；限制到 $\operatorname{im}P$ 时删去前一零分量。因为 $(PQP x,x)=\|QPx\|^2$，该算子半正定。二维主角块上压缩特征值为 $\mu=\cos^2\theta$，误差为最大 $\mu^{m-1/2}$，无中间特征值则误差为零。第 433 题中，压缩幂的误差为最大 $\mu^m$，没有中间特征值时为零。
+设 $U=\operatorname{im}P$、$V=\operatorname{im}Q$、$R=P_{U\cap V}$、$S=PQP$。$S$ 自伴且 $\langle Sx,x\rangle=\|QPx\|^2\le\|x\|^2$，故谱在 $[0,1]$。$Sx=0$ 当且仅当 $QPx=0$，故零特征空间为 $\ker P\oplus(U\cap\ker Q)$；$Sx=x$ 时由 $\|QPx\|\le\|Px\|\le\|x\|$ 的两次取等知 $x\in U\cap V$，反之成立。在 $U$ 上的压缩只须去掉 $\ker P$ 这一部分。因为 $(PQ)^m=S^{m-1}PQ$，且 $RPQ=PQR=R$，直接相乘得
+\[
+((PQ)^m-R)((PQ)^m-R)^*=S^{2m-1}-R.
+\]
+故若 $\mu_*$ 为 $S$ 在 $(0,1)$ 内的最大特征值，则 $\|(PQ)^m-R\|_2=\mu_*^{m-1/2}$；若无此类特征值，右侧算子为零，误差恒零。第433题同理，由 $S$ 的谱分解得 $\|S^m-R\|_2=\mu_*^m$，无中间特征值时为零。
 }
 \guideitem{加权最小二乘的自伴性}{证明}{2}{
-投影为 $P=A(A^{\mathsf T}WA)^{-1}A^{\mathsf T}W$，$P^{\mathsf T}W=WP$。它也欧氏自伴当且仅当 $W$ 保持 $\operatorname{im}A$，等价于两种正交补相同。
+对任意数据 $b$，最小化 $(Ax-b)^{\mathsf T}W(Ax-b)$，一阶条件为 $A^{\mathsf T}WAx=A^{\mathsf T}Wb$。因 $A$ 满列秩且 $W$ 正定，$G=A^{\mathsf T}WA$ 正定，故唯一解为 $G^{-1}A^{\mathsf T}Wb$。拟合值为 $Pb$，其中 $P=AG^{-1}A^{\mathsf T}W$；直接验证 $P^2=P$、$\operatorname{im}P=\operatorname{im}A$、$P^{\mathsf T}W=WP$。因此 $P$ 在 $W$ 内积下自伴。记 $U=\operatorname{im}A$，其核为 $(WU)^\perp$（普通欧氏正交补）。$P$ 是欧氏正交投影当且仅当 $\ker P=U^\perp$，亦即 $WU=U$。由于 $W$ 可逆，此条件也等价于 $WU\subseteq U$，或 $W$ 与 $P_U$ 交换。
 }
 \guideitem{最小范数投影}{证明}{2}{
-在 $U\oplus U^\perp$ 中写 $P(x,y)=(x+By,0)$，从 $PP^{\mathsf T}$ 得 $\|P\|_2=\sqrt{1+\|B\|_2^2}$，唯有 $B=0$ 取等。
+按欧氏正交分解 $U\oplus U^\perp$，任一以 $U$ 为像的投影在 $U$ 上恒等，所以形如 $P=\begin{psmallmatrix}I&B\\0&0\end{psmallmatrix}$，其中 $B:U^\perp\to U$ 任意，反向每个此类矩阵均幂等且像为 $U$。计算 $PP^{\mathsf T}=\operatorname{diag}(I+BB^{\mathsf T},0)$，由最大特征值知
+\[
+\|P\|_2=\sqrt{1+\|B\|_2^2}\ge1.
+\]
+取等当且仅当 $B=0$，恰为欧氏正交投影 $P_U$。所以最小值为一，取等者唯一。
 }
 \guideitem{留一预测误差}{计算}{3}{
-删一行等于从 $G=A^{\mathsf T}A$ 减 $a_i a_i^{\mathsf T}$，可逆恰需 $1-h_i>0$，其中 $h_i=a_i^{\mathsf T}G^{-1}a_i=P_{ii}$。秩一求逆给留一误差 $r_i/(1-h_i)$。
+将 $A$ 的第 $i$ 行记为 $a_i^{\mathsf T}$，令 $G=A^{\mathsf T}A>0$、$h_i=a_i^{\mathsf T}G^{-1}a_i=P_{ii}$。删行后的 Gram 矩阵为 $G-a_ia_i^{\mathsf T}$，合同于 $I-vv^{\mathsf T}$，$v=G^{-1/2}a_i$。该矩阵特征值在 $v$ 方向为 $1-h_i$、其余为一，且本来半正定，故删行后满列秩恰需 $h_i<1$。设全数据最小二乘解为 $\hat x$，原残差 $r_i=b_i-a_i^{\mathsf T}\hat x$。删行解 $\hat x_{-i}$ 的正规方程减去原方程得
+\[
+(G-a_ia_i^{\mathsf T})(\hat x_{-i}-\hat x)=-a_i r_i.
+\]
+而 $(G-a_ia_i^{\mathsf T})G^{-1}a_i=(1-h_i)a_i$，故 $\hat x_{-i}=\hat x-G^{-1}a_i r_i/(1-h_i)$，留一预测误差（观测减预测）为 $b_i-a_i^{\mathsf T}\hat x_{-i}=r_i/(1-h_i)$。
 }
 \guideitem{矩阵空间的三类投影}{计算}{2}{
-取对称部、去对角和减去均值迹乘 $I$ 分别是三投影。取对称部和迹缩放与去对角均可交换，三者的积为去对角的对称部分。
+记 $\operatorname{Diag}(X)$ 为只保留对角元的矩阵。三个正交投影分别为
+\[
+S(X)=\tfrac12(X+X^{\mathsf T}),\quad
+D(X)=X-\operatorname{Diag}(X),\quad
+T(X)=X-\tfrac{\operatorname{tr}X}{n}I.
+\]
+第一式来自对称与反对称矩阵的 Frobenius 正交分解，第二式来自对角与零对角空间的正交分解，第三式来自无迹空间为 $\mathbb RI$ 的正交补。转置保持对角元与迹，故 $S$ 与另两者交换。又 $DT(X)=D(X)=TD(X)$，因为 $D(I)=0$、$\operatorname{tr}D(X)=0$。因此三者两两交换，乘积为到公共交的正交投影，即
+\[
+STD(X)=\tfrac12(X+X^{\mathsf T})-\operatorname{Diag}(X).
+\]
+公共交正是零对角的对称矩阵空间（无迹条件自动满足）。
 }
 \guideitem{秩一权重增大的极限}{计算}{3}{
-将 $b=w_0+r$ 作欧氏分解，设 $u_W=P_Wu$。最近点为 $w_0+t(u^{\mathsf T}r)u_W/(1+t\|u_W\|^2)$。$u_W=0$ 时不随 $t$ 变，否则极限令新残差与 $u$ 正交。
+作欧氏分解 $b=w_0+r$，$w_0=P_Wb$、$r\in W^\perp$。任意候选最近点为 $w_0+h$，$h\in W$。记 $v=P_Wu$、$\alpha=u^{\mathsf T}r$，加权平方距离等于 $\|r\|^2+\|h\|^2+t(\alpha-v^{\mathsf T}h)^2$。其严格凸正规方程为 $(I_W+tvv^{\mathsf T})h=t\alpha v$，解得
+\[
+w(t)=w_0+\frac{t\alpha}{1+t\|v\|^2}v.
+\]
+若 $v=0$，则 $w(t)=w_0$ 恒定；若 $v\ne0$，极限为 $w_0+\alpha v/\|v\|^2$。此极限满足 $u^{\mathsf T}(b-w)=0$，且在满足这一附加约束的 $W$ 中使欧氏距离最小：由 $v^{\mathsf T}h=\alpha$ 和 Cauchy--Schwarz 知最短增量正是 $\alpha v/\|v\|^2$。若 $\alpha=0$，两种情形均给原欧氏投影。
 }
 \guideitem{斜投影与最小夹角}{证明}{3}{
-因 $P(u+w)=u$，固定单位 $u$ 时分母的最小值等于到 $W$ 的距离。再对 $u$ 取最小值，得范数为最小主角正弦的倒数。
+定义最小夹角 $\theta\in(0,\pi/2]$ 由 $\cos\theta=\max_{\|u\|=\|w\|=1,\ u\in U,w\in W}|\langle u,w\rangle|$ 给出。紧致性保证最大值达到，且 $U\cap W=0$ 保证 $\cos\theta<1$。因 $P(u+w)=u$，
+\[
+\|P\|_2=\sup_{u\in U\setminus0}\frac{\|u\|}{\inf_{w\in W}\|u+w\|}
+=\frac1{\min_{\|u\|=1,u\in U}\|u-P_Wu\|}.
+\]
+对单位 $u$，勾股公式给 $\|u-P_Wu\|^2=1-\|P_Wu\|^2$，而 $\max_{\|u\|=1,u\in U}\|P_Wu\|=\cos\theta$。故 $\|P\|_2=1/\sin\theta$。最小值一恰在 $\theta=\pi/2$ 时达到，此时 $U\perp W$，投影为正交投影；非正交补空间时严格大于一。
 }
 \guideitem{对称节点上的二次拟合}{计算}{2}{
-记 $S_j=\sum_i t_i^j,B_j=\sum_i y_i t_i^j$。奇系数 $B_1/S_2$。令 $\Delta=S_0S_4-S_2^2>0$（节点的平方并非全相同），常数系数为 $(S_4B_0-S_2B_2)/\Delta$，二次系数为 $(S_0B_2-S_2B_0)/\Delta$。奇数据只影响一次系数，偶数据只影响常数与二次系数。
+设节点为 $k=-h,\ldots,h$，数据为 $y_k$，拟合式为 $a+bk+ck^2$。记 $S_j=\sum_k k^j$、$B_j=\sum_k k^jy_k$，则奇次 $S_1=S_3=0$，正规方程为 $S_0a+S_2c=B_0$、$S_2b=B_1$、$S_2a+S_4c=B_2$。其中
+\[
+S_0=2h+1,\quad S_2=\frac{h(h+1)(2h+1)}3,\quad
+S_4=\frac{S_2(3h^2+3h-1)}5.
+\]
+令 $\Delta=S_0S_4-S_2^2>0$，严格正性由 $1,k^2$ 独立的 Gram 矩阵保证。故
+\[
+a=\frac{S_4B_0-S_2B_2}{\Delta},\quad
+b=\frac{B_1}{S_2},\quad
+c=\frac{S_0B_2-S_2B_0}{\Delta}.
+\]
+将数据分解为 $y_k^\pm=(y_k\pm y_{-k})/2$，则 $B_0,B_2$ 只取决于偶部，$B_1$ 只取决于奇部，故奇部只贡献一次项，偶部只贡献常数和二次项。各题取 $h=2,3,4,5$。
 }
 \guideitem{可交换投影的乘积}{证明}{1}{
-由 $(P_UP_V)^*=P_VP_U$ 得互换判据。可交换时乘积为到 $U\cap V$ 的正交投影，核为 $U^\perp+V^\perp$。
+因 $P_U,P_V$ 均自伴，$(P_UP_V)^*=P_VP_U$，故乘积自伴恰当且仅当两者交换。交换时 $R=P_UP_V$ 满足 $R^2=R$ 且自伴，故为正交投影。其像包含于 $U$，同时由交换性包含于 $V$；反向任意 $x\in U\cap V$ 满足 $Rx=x$，故 $\operatorname{im}R=U\cap V$。于是 $\ker R=(U\cap V)^\perp=U^\perp+V^\perp$，后一等式来自对和空间取正交补及有限维双重正交补恒等式。即使 $U\cap V=0$，结论仍成立。
 }
 \guideitem{仿射约束的最近点}{计算}{2}{
-答案为 $z+A^\dagger(b-Az)$。增量是约束方程的最小范数解，位于行空间。等价约束给同一仿射空间和同一最小化问题。
+令 $d=b-Az$。因原约束相容，$d\in\operatorname{im}A$。置 $x=z+h$，问题化为在 $Ah=d$ 下最小化 $\|h\|$。由 Moore--Penrose 逆性质，$h_*=A^\dagger d$ 满足 $Ah_*=d$ 且 $h_*\in(\ker A)^\perp=\operatorname{im}A^*$；也可直接由奇异值分解验证。所有可行增量为 $h_*+k$（$k\in\ker A$），故 $\|h_*+k\|^2=\|h_*\|^2+\|k\|^2$，唯一最小点为
+\[
+x_*=z+A^\dagger(b-Az).
+\]
+误差 $x_*-z$ 位于 $A$ 的行空间。对约束行进行等价变换只要保持原仿射解集不变，最小化的集合与目标均未改变，由唯一性知所得点不变，即使相应广义逆矩阵本身改变。
 }
 \guideitem{将单位向量相互映射的反射}{构造}{1}{
-若 $u\ne v$，取法向 $u-v$，且反射公式迫使法向与它共线。若 $u=v$，不需反射；固定它的反射法向可以是任意非零的 $u^\perp$ 向量。
+在实欧氏空间中，非零法向 $w$ 的 Householder 反射为 $H_w=I-2ww^{\mathsf T}/\|w\|^2$。若 $u\ne v$，取 $w=u-v$，由 $\|u\|=\|v\|=1$ 得 $2w^{\mathsf T}u=\|w\|^2$，故 $H_wu=u-w=v$。反之若某反射满足 $H_wu=v$，则 $u-v=2w(w^{\mathsf T}u)/\|w\|^2\ne0$，强制 $w$ 与 $u-v$ 共线，所有非零倍数给同一反射，因此该反射唯一。若 $u=v$，不施加反射即可；单次反射能固定 $u$ 的充要条件为 $w^{\mathsf T}u=0$，故所有这样的反射由 $u^\perp$ 中非零法向的直线参数化。一维实空间中该正交补为零，因此固定 $u$ 无非平凡单反射。
 }
 \guideitem{加权二次约束的极小值}{计算}{2}{
-写约束 $Cx=b$，$C$ 满行秩时 $x=W^{-1}C^{\mathsf T}(CW^{-1}C^{\mathsf T})^{-1}b$，极小值 $b^{\mathsf T}(CW^{-1}C^{\mathsf T})^{-1}b$。单约束取 $b=1$。
+把非零泛函写为 $\phi(x)=a^{\mathsf T}x$。令 $z=W^{1/2}x$、$v=W^{-1/2}a$，约束成为 $v^{\mathsf T}z=1$。Cauchy--Schwarz 给 $\|z\|^2\ge1/\|v\|^2$，且等号强制 $z=v/\|v\|^2$。故最小值为 $(a^{\mathsf T}W^{-1}a)^{-1}$，唯一取等向量为 $W^{-1}a/(a^{\mathsf T}W^{-1}a)$。推广到独立约束 $Cx=b$（$C$ 满行秩），令 $G=CW^{-1}C^{\mathsf T}>0$，取
+\[
+x_*=W^{-1}C^{\mathsf T}G^{-1}b.
+\]
+它可行，且任意其他可行点 $x_*+h$ 满足 $Ch=0$，从而 $h^{\mathsf T}Wx_*=0$。目标增量为 $h^{\mathsf T}Wh$，非零 $h$ 时严格正，因此唯一最小值为 $x_*^{\mathsf T}Wx_*=b^{\mathsf T}G^{-1}b$。
 }
 \guideitem{到对称矩阵集合的距离}{证明}{3}{
-设 $K=(A-A^{\mathsf T})/2$。两范数下距离均为 $\|K\|$，Frobenius 下对称部分唯一。二范数下，若 $K^*K=\|K\|_2^2 I$，结合 $K\pm D$ 的平方上界迫使对称增量 $D=0$；否则在较小奇异值的不变子空间内可加小对称增量。
+写 $A=S+K$，其中 $S=(A+A^{\mathsf T})/2$、$K=(A-A^{\mathsf T})/2$。任意对称近似为 $S+D$，$D=D^{\mathsf T}$。Frobenius 正交性给 $\|K-D\|_F^2=\|K\|_F^2+\|D\|_F^2$，故距离为 $\|K\|_F$ 且 $S$ 唯一。对算子二范数，由 $K=((K-D)-(K-D)^{\mathsf T})/2$ 得 $\|K\|_2\le\|K-D\|_2$，$D=0$ 达到下界。令 $s=\|K\|_2$。若 $K^{\mathsf T}K=s^2I$，取等时 $K\pm D$ 的范数均不超过 $s$（由转置及变号），将两 Gram 矩阵相加得 $K^{\mathsf T}K+D^2\preceq s^2I$，从而 $D^2=0$、$D=0$。反之若 $K^{\mathsf T}K$ 有较小特征值，则其低于 $s^2$ 的谱空间 $L$ 非零且被 $K$ 保持（因 $K^{\mathsf T}K=-K^2$）。取 $D=\varepsilon P_L$，$0<|\varepsilon|$ 充分小，则 $L$ 上 $\|K-D\|_2\le s$，$L^\perp$ 上不变，故另有最优近似。因此二范数下唯一的充要条件是 $K^{\mathsf T}K=s^2I$，包含 $K=0$。
 }
 \guideitem{正交多项式的实零点}{证明}{2}{
-设落在 $(-1,1)$ 的变号实根不足 $n$ 个，取它们的线性因子的积 $q$，则低次 $q$ 与该多项式的积同号且非零，与正交性矛盾。
+设首一正交多项式 $p_n$ 次数为 $n$，与所有次数小于 $n$ 的多项式正交。若在 $(-1,1)$ 内的变号零点仅有 $r<n$ 个，记为 $a_1,\ldots,a_r$，令 $q(t)=\prod_{j=1}^r(t-a_j)$（$r=0$ 时为一）。每个变号零点均为奇重根，乘以相应一次因子后变为偶重；其余区间内实根本来不变号。因此 $p_nq$ 在区间内不改变符号，且作为非零多项式只在有限点为零，故 $\int_{-1}^1p_nq\ne0$。但 $\deg q=r<n$，与正交性矛盾。故至少有 $n$ 个区间内互异变号根；因总次数仅为 $n$，它们恰为全部根且均为单根，端点与区间外不可能再有根。
 }
 \guideitem{最接近包含映射的等距变换}{构造}{3}{
-设 $B=P_F|_G=QH$。两自然映射的 Frobenius 距离平方为常数减 $2\operatorname{tr}(U^*B)$，由 SVD 最大化迹，当 $H$ 可逆时唯一极值为 $Q$。
+令 $B=P_F|_G:G\to F$，由假设可逆，极分解 $B=QH$，其中 $H=(B^*B)^{1/2}>0$、$Q=BH^{-1}$ 为等距同构。设 $U:G\to F$ 为任意线性等距映射，$I_G$ 表示自然嵌入到 $F+G$，两映射的 Hilbert--Schmidt（Frobenius）距离满足
+\[
+\|U-I_G\|_F^2=2d-2\operatorname{Re}\operatorname{tr}(U^*B),
+\]
+其中 $d=\dim G$；交叉项可用 $P_F$ 代替嵌入，因为 $U$ 的像在 $F$。令 $V=Q^*U$，它为 $G$ 上的酉（实情形为正交）算子。取 $H$ 的正交特征基，特征值 $\sigma_i>0$，则 $\operatorname{Re}\operatorname{tr}(U^*B)=\sum_i\sigma_i\operatorname{Re}\langle v_i,Vv_i\rangle\le\sum_i\sigma_i$。取等强制每个 $Vv_i=v_i$，故 $U=Q$。因此极分解等距因子是唯一最近等距映射，最小平方距离为 $2d-2\sum_i\sigma_i$。
 }
 \guideitem{新增观测行的最小二乘更新}{计算}{2}{
-设 $G=A^{\mathsf T}A$、原解 $x$。新解为 $x+G^{-1}u(y-u^{\mathsf T}x)/(1+u^{\mathsf T}G^{-1}u)$。当 $u=0$ 或原解恰好满足新观测值时相同。
+令原观测向量为 $b$，$G=A^{\mathsf T}A>0$、$x=G^{-1}A^{\mathsf T}b$。添加观测 $u^{\mathsf T}x\approx y$ 后，正规方程变为 $(G+uu^{\mathsf T})x_{\rm new}=Gx+uy$。减去旧解代入新左侧，得
+\[
+(G+uu^{\mathsf T})(x_{\rm new}-x)=u(y-u^{\mathsf T}x).
+\]
+由 $(G+uu^{\mathsf T})G^{-1}u=(1+u^{\mathsf T}G^{-1}u)u$，所以
+\[
+x_{\rm new}=x+\frac{G^{-1}u}{1+u^{\mathsf T}G^{-1}u}(y-u^{\mathsf T}x).
+\]
+分母严格正。故新旧解相同当且仅当 $u=0$ 或 $y=u^{\mathsf T}x$；非零新增行且原残差非零时，更新必非零。
 }
 \guideitem{同时约束矩阵与转置的范数}{计算}{2}{
-相容需 $\|b\|=\|c\|$，由两约束的内积得出。此时 $X_0=cb^{\mathsf T}/\|b\|^2$ 可行，任意可行增量 $D$ 满足 $Db=0$，故与 $X_0$ 正交。
+若 $Xb=c$ 且 $X^{\mathsf T}c=b$，则 $\|c\|^2=c^{\mathsf T}Xb=(X^{\mathsf T}c)^{\mathsf T}b=\|b\|^2$，故等范数必要。若等范数，令 $X_0=cb^{\mathsf T}/\|b\|^2$，直接验证两约束均成立，故亦充分。所有可行矩阵为 $X_0+D$，其中 $Db=0$、$D^{\mathsf T}c=0$。Frobenius 内积 $\langle X_0,D\rangle_F=c^{\mathsf T}Db/\|b\|^2=0$，故 $\|X_0+D\|_F^2=\|X_0\|_F^2+\|D\|_F^2$。因此唯一最小矩阵为 $X_0$，最小范数 $\|X_0\|_F=\|c\|/\|b\|=1$。若两向量范数不等，则约束无解，不存在最小矩阵。
 }
 \guideitem{嵌套投影的误差勾股公式}{证明}{1}{
-写 $x-P_Ux=(x-P_Vx)+(P_Vx-P_Ux)$，第一项垂直 $V$。严格改善恰需 $P_Vx-P_Ux\ne0$，即在 $V\cap U^\perp$ 上投影非零。
+由 $U\subseteq V$，有 $P_UP_V=P_U$（因为 $x-P_Vx\perp V$），且 $P_VP_U=P_U$。故 $P_V-P_U$ 是到 $V\cap U^\perp$ 的正交投影。分解
+\[
+x-P_Ux=(x-P_Vx)+(P_Vx-P_Ux)
+\]
+中第一项属于 $V^\perp$、第二项属于 $V$，所以
+\[
+\|x-P_Ux\|^2=\|x-P_Vx\|^2+\|(P_V-P_U)x\|^2.
+\]
+由此扩大空间总不增加误差，且严格改善当且仅当 $(P_V-P_U)x\ne0$，亦即 $x$ 在新增正交方向 $V\cap U^\perp$ 上有非零分量。等号恰在 $P_Ux=P_Vx$ 时成立。
 }
 % SOURCE-CHAPTER 10
 \guidechapter{10}{对称矩阵、极小极大原理与谱扰动}{实对称谱定理、Rayleigh 商、正交投影}
