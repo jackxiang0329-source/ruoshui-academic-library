@@ -1475,7 +1475,7 @@ $$
 
 而 $\operatorname{Arg} z$ 在 $D$ 内的无穷个单值连续分支是 $f(z) + 2k\pi (k \in \mathbf{Z})$ .
 
-6. 对数函数 已给复数 $z \neq 0$ ，满足 $z = \mathrm{e}^{w}$ 的复数 $w$ 称为 $z$ 的对数，记作 $\operatorname{Ln} z$ 或 $\operatorname{Log} z$ ，令 $u$ 及 $v$ 为 $w$ 的实部及虚部，那么 $z = \mathrm{e}^{u + \mathrm{i} v} = \mathrm{e}^{u} \mathrm{e}^{\mathrm{i} x}$ ，从而
+6. 对数函数 已给复数 $z \neq 0$ ，满足 $z = \mathrm{e}^{w}$ 的复数 $w$ 称为 $z$ 的对数，记作 $\operatorname{Ln} z$ 或 $\operatorname{Log} z$ ，令 $u$ 及 $v$ 为 $w$ 的实部及虚部，那么 $z = \mathrm{e}^{u + \mathrm{i} v} = \mathrm{e}^{u} \mathrm{e}^{\mathrm{i}v}$ ，从而
 
 $$
 w = \mathrm{Ln} z = \ln | z | + \mathrm{iArg} z.\tag{6.1}
@@ -1519,7 +1519,7 @@ $$
 w = \ln z (\ln z _ {1} = \ln | z _ {1} | + i \theta_ {1} + 2 k \pi i) (k \in \mathbf {Z}).
 $$
 
-这样，在区域 $D_{1}$ 内，(6.2)可记作
+若 $1\in D_1$，则可用在1处的取值标记各分支（选择在1处取0的分支为基准）：
 
 $$
 w = \ln z (\ln 1 = 2 k \pi \mathrm{i}) (k \in \mathbf {Z}).
@@ -1591,11 +1591,11 @@ $$
 
 的个数. 由于 $\mathrm{e}^z$ 当且只当 $z = 2k\pi \mathrm{i}(k\in \mathbf{Z})$ 时取值1，不难看出：
 
-（1）如果 $\alpha$ 是有理数，其既约分数表示式是 $\frac{m}{n}$ ，其中 $n \geqslant 1$ ，那么 $z^{\alpha}$ 是 n 值 ____
+（1）如果 $\alpha$ 是有理数，其既约分数表示式是 $\frac{m}{n}$ ，其中 $n \geqslant 1$ ，那么 $z^{\alpha}$ 是 n 值
 
 的. 特别地, 当 $\alpha$ 是整数时, $z^{\alpha}$ 是单值的.
 
-(2) 如果 $\alpha$ 是无理数或虚数, 那么 $z^{\alpha}$ 是无穷多值的.
+(2) 如果 $\alpha$ 是无理实数或非实复数, 那么 $z^{\alpha}$ 是无穷多值的.
 
 设在区域 G 内, 我们可以把 $\ln z$ 分成无穷个解析分支. 对于 $\ln z$ 的一个解析分支, 相应地, $z^{\alpha}$ 有一个单值连续分支. 根据复合函数求导数的法则, $w = z^{\alpha}$ 的这个单值连续分支在 G 内解析, 并且
 
@@ -1605,12 +1605,12 @@ $$
 
 其中 $z^{\alpha}$ 应当理解为对它求导数的那个分支, $\ln z$ 应当理解为对数函数的相应分支.
 
-对应于 $\mathrm{Ln}z$ 在 $G$ 内任一个解析分支：当 $\alpha$ 是整数时， $z^{\alpha}$ 在 $G$ 内是同一解析函数；当 $\alpha = \frac{m}{n}$ （既约分数， $n > 1$ ）时， $z^{\alpha}$ 在 $G$ 内有 $n$ 个解析分支；当 $\alpha$ 是无理数或虚数时， $z^{\alpha}$ 在 $G$ 内有无穷个解析分支。在后两种情形下， $z^{\alpha}$ 是多值解析函数。
+对应于 $\mathrm{Ln}z$ 在 $G$ 内任一个解析分支：当 $\alpha$ 是整数时， $z^{\alpha}$ 在 $G$ 内是同一解析函数；当 $\alpha = \frac{m}{n}$ （既约分数， $n > 1$ ）时， $z^{\alpha}$ 在 $G$ 内有 $n$ 个解析分支；当 $\alpha$ 是无理实数或非实复数时， $z^{\alpha}$ 在 $G$ 内有无穷个解析分支。在后两种情形下， $z^{\alpha}$ 是多值解析函数。
 
 例如, 当 n 是大于 1 的整数时, $w = z^{\frac{1}{n}} = \sqrt[n]{z}$ 称为根式函数, 它是 $z = w^{n}$ 的反函数. 当 $z \neq 0$ 时, 有
 
 $$
-\begin{array}{r l} w & = \sqrt [ n ]{z} = \mathrm{e} ^ {\frac {1}{n} \ln z} \cdot \mathrm{e} ^ {\frac {1}{n} 2 k \pi \mathrm{i}} = \mathrm{e} ^ {\frac {1}{n} (\ln | z | + \mathrm{i} \arg z)} \cdot \mathrm{e} ^ {\frac {1}{n} 2 k \pi \mathrm{i}} \\ & = \sqrt [ n ]{| z |} \mathrm{e} ^ {\frac {1}{n} (\arg z + 2 k \pi)} \\ & (- \pi <   \arg z \leqslant \pi ; k \in \mathbf {Z}). \end{array}
+\begin{array}{r l} w & = \sqrt [ n ]{z} = \mathrm{e} ^ {\frac {1}{n} \ln z} \cdot \mathrm{e} ^ {\frac {1}{n} 2 k \pi \mathrm{i}} = \mathrm{e} ^ {\frac {1}{n} (\ln | z | + \mathrm{i} \arg z)} \cdot \mathrm{e} ^ {\frac {1}{n} 2 k \pi \mathrm{i}} \\ & = \sqrt [ n ]{| z |} \mathrm{e} ^ {\frac {\mathrm{i}}{n} (\arg z + 2 k \pi)} \\ & (- \pi <   \arg z \leqslant \pi ; k \in \mathbf {Z}). \end{array}
 $$
 
 此函数是 n 值的. 在复平面上以负实轴(包括 0)为割线而得的区域 D 内, 它有 n 个不同的解析分支:
@@ -1647,13 +1647,13 @@ $$
 
 当 $\alpha$ 不是整数时，在复平面上，任取连接 $w = z^{\alpha}$ 的两支点 $O$ 及 $\infty$ 的一条无界简单连续曲线 $K_{1}$ 作为割线，得一区域 $D_{1}$ . 在 $D_{1}$ 内，可以把 $w = z^{\alpha}$ 分成解析分支. 特别地，可取从原点出发的任何射线作为割线.
 
-现研究 $w = z^{\alpha}$ 的映射性质，其中 $\alpha$ 是一正实数.设 $\omega$ 是一实数，并且 $0 < \omega$ ， $\alpha \omega < 2\pi .$ 在 $z$ 平面上取正实轴（包括原点）作为割线，得一区域 $D^{*}$ .考虑 $D^{*}$ 内的角形 $A:0 < \arg z < \omega$ ，并且取 $z^{\alpha}$ 在 $D^{*}$ 内的一个解析分支
+现研究 $w = z^{\alpha}$ 的映射性质，其中 $\alpha$ 是一正实数.设 $\omega$ 是一实数，并且 $0 < \omega\le 2\pi$，$\alpha\omega<2\pi .$ 在 $z$ 平面上取正实轴（包括原点）作为割线，得一区域 $D^{*}$ .考虑 $D^{*}$ 内的角形 $A:0 < \arg z < \omega$ ，并且取 $z^{\alpha}$ 在 $D^{*}$ 内的一个解析分支
 
 $$
-w = z ^ {\alpha} \quad (1 ^ {\alpha} = 1).
+w = z ^ {\alpha} \quad (\text{正实轴上沿 }1^\alpha=1).
 $$
 
-当 $z$ 描出 $A$ 内一条射线 $l: \arg z = \theta_0$ 时（不包括 $z = 0$ ）， $w$ 在 $w$ 平面内描出一条射线 $l_1: \arg w = \alpha \theta_0$ . 让 $\theta_0$ 从 0 增加到 $\omega$ （不包括 0 及 $\omega$ ），那么射线 $l$ 扫过角形 $A$ ，而相应的射线 $l_1$ 扫过角形 $A_1: 0 < \arg w < \alpha \omega$ . 因此 $w = z^\alpha (1^\alpha = 1)$ 把夹角为 $\omega$ 的角形 $A$ 双射成夹角为 $\alpha \omega$ 的角形 $A_1$ （图 7）. 显然，这一函数把 $A$ 中以原点为心的圆弧映射成 $A_1$ 中以原点为心的圆弧.
+当 $z$ 描出 $A$ 内一条射线 $l: \arg z = \theta_0$ 时（不包括 $z = 0$ ）， $w$ 在 $w$ 平面内描出一条射线 $l_1: \arg w = \alpha \theta_0$ . 让 $\theta_0$ 从 0 增加到 $\omega$ （不包括 0 及 $\omega$ ），那么射线 $l$ 扫过角形 $A$ ，而相应的射线 $l_1$ 扫过角形 $A_1: 0 < \arg w < \alpha \omega$ . 因此 $w = z^\alpha (\text{正实轴上沿 }1^\alpha=1)$ 把夹角为 $\omega$ 的角形 $A$ 双射成夹角为 $\alpha \omega$ 的角形 $A_1$ （图 7）. 显然，这一函数把 $A$ 中以原点为心的圆弧映射成 $A_1$ 中以原点为心的圆弧.
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/d64eca4c-ed51-44ce-8d10-6c65bfa87f70/84a4f144cf039a2e16a8aadf6314c7dc04adc99973ff71f133ac147df947f716.jpg)
 
@@ -1665,7 +1665,7 @@ $$
 用类似的方法可以看出, 当 $n(n>1)$ 是正整数时, $w=\sqrt[n]{z}$ 的 n 个分支
 
 $$
-\begin{array}{r l} w & = \sqrt [ n ]{z} \quad (\sqrt [ n ]{1} = \mathrm{e} ^ {\mathrm{i} \frac {2 k \pi}{n}}) \\ (k & = 0, 1, 2, \dots , n - 1), \end{array}
+\begin{array}{r l} w & = \sqrt [ n ]{z} \quad (\text{正实轴上沿 }\sqrt[n]{1}=e^{2k\pi\mathrm{i}/n}) \\ (k & = 0, 1, 2, \dots , n - 1), \end{array}
 $$
 
 分别把区域 $D^{*}$ 双射成 w 平面上的 n 个角形
@@ -1735,7 +1735,7 @@ $$
 \arg z = \pi , \arg (z - 1) = \pi , \arg (z - 2) = \pi .
 $$
 
-于是在 D 或 $D_{1}$ 内, w 可分成两个解析分支:
+于是，在 D 内可取各因子的连续辐角，得到下式两个分支；在 D_1 内各因子的辐角未必分别全局单值，应按乘积整体延拓。
 
 $$
 \begin{array}{r l} w = & \mid z (z - 1) (z - 2) \mid^ {\frac {1}{2}} \mathrm{e} ^ {\frac {\mathrm{i}}{2} [ \arg z + \arg (z - 1) + \arg (z - 2) + 2 k \pi ]} \\ = & \mid z (z - 1) (z - 2) \mid^ {\frac {1}{2}} \mathrm{e} ^ {\frac {\mathrm{i}}{2} [ \arg z + \arg (z - 1) + \arg (z - 2) ] + \mathrm{i} k \pi} \\ & (k = 0, 1). \end{array}
@@ -1745,7 +1745,7 @@ $$
 
 $$
 w = \left| z (z - 1) (z - 2) \right| ^ {\frac {1}{2}} \mathrm{e} ^ {\frac {\mathrm{i}}{2} [ \arg z + \arg (z - 1) + \arg (z - 2) ]}.
-$$
+在 $D_1=\mathbf C\setminus([0,1]\cup[2,\infty))$ 内，同一分支可明确写为 $w=z\sqrt[\mathrm{pr}]{1-1/z}\sqrt[+]{z-2}$，其中第一根为正实轴取正值的主平方根，第二根的辐角取 $0<\arg(z-2)<2\pi$ 后除以2。
 
 由图9,在D或 $D_{1}$ 内z=i处,
 
@@ -1786,7 +1786,7 @@ $$
 
 在 $(0,1)$ 上沿，可取 $\arg z=0,\arg(1-z)=0.$ 于是所求的一支为
 
-$$
+在 $D=\mathbf C\setminus[0,1]$ 内，可将指定分支写成 $w=(1-z)\exp(\frac14 L(z/(1-z)))$，其中 $L$ 是割去非负实轴且辐角取 $(0,2\pi)$ 的对数分支。下式辐角应沿路径连续选取，不要求各因子分别全局单值。
 w = \left| z (1 - z) ^ {3} \right| ^ {\frac {1}{4}} \mathrm{e} ^ {\frac {\mathrm{i}}{4} [ \arg z + 3 \arg (1 - z) ]}.
 $$
 
@@ -2014,7 +2014,7 @@ $$
 
 (2) $|f(z)|$ 在D内为常数.
 
-6. 证明: 若函数 $f(z)$ 在上半平面解析, 那么函数 $f(\bar{z})$ 在下半平面解析.
+6. 证明: 若函数 $f(z)$ 在上半平面解析, 那么函数 $\overline{f(\bar z)}$ 在下半平面解析.
 
 7. 试利用柯西-黎曼条件,证明下列函数在复平面上解析:
 
@@ -2028,7 +2028,7 @@ $$
 \bar {z} ^ {2}, \mathrm{e} ^ {\bar {z}}, \sin \bar {z}, \cos \bar {z}.
 $$
 
-8. 证明在极坐标下函数 $f(z) = u(x, y) + \mathrm{i}v(x, y)$ 的柯西-黎曼条件是：
+8. 证明在极坐标下函数 $f(z) = u(x, y) + \mathrm{i}v(x, y)$ 的在 $r>0$ 时的柯西-黎曼条件是：
 
 $$
 \frac {\partial u}{\partial r} = \frac {1}{r} \frac {\partial v}{\partial \theta}, \frac {\partial u}{\partial \theta} = - r \frac {\partial v}{\partial r}.
@@ -2054,7 +2054,7 @@ $$
 \left| \begin{array}{c c} \frac {\partial u}{\partial x} & \frac {\partial u}{\partial y} \\ \frac {\partial v}{\partial x} & \frac {\partial v}{\partial y} \end{array} \right| = | f ^ {\prime} (z) | ^ {2}.
 $$
 
-10. 设两个实变数的函数 $u(x, y)$ 有偏导数. 这一函数可以写成 $z = x + iy$ 及 $\bar{z}$ 的函数
+10. 设两个实变数的函数 $u(x, y)$ 有一阶偏导数（下文为 Wirtinger 算子的形式定义）. 这一函数可以写成 $z = x + iy$ 及 $\bar{z}$ 的函数
 
 $$
 u = u \left(\frac {z + \bar {z}}{2}, \frac {z - \bar {z}}{2 \mathrm{i}}\right).
@@ -2087,7 +2087,7 @@ $$
 所定义的函数分别称为双曲正弦函数及双曲余弦函数①. 证明
 
 $$
-\sinh z = - \text {   isin   } i z, \cosh z = \cos i z.
+\sinh z = -\mathrm{i}\sin(\mathrm{i}z), \cosh z = \cos i z.
 $$
 
 由此从关于三角函数的有关公式导出：
@@ -2102,7 +2102,7 @@ $$
 \mathrm{e} ^ {z}, \mathrm{Ln} \left(\frac {z + 1}{z - 1}\right), \frac {a _ {0} + a _ {1} z + \cdots + a _ {m} z ^ {m}}{b _ {0} + b _ {1} z + \cdots + b _ {n} z ^ {n}}, \frac {\sqrt {z}}{1 + \sqrt {z}}.
 $$
 
-15. 在复平面上取上半虚轴作割线. 试在所得区域内分别取定函数 $\sqrt{z}$ 与 $\operatorname{Ln} z$ 在正实轴取正实值的一个解析分支, 并求它们在上半虚轴左沿的点及右沿的点 $z = i$ 处的值.
+15. 在复平面上取上半虚轴作割线. 试在所得区域内分别取定函数 $\sqrt{z}$ 与 $\operatorname{Ln} z$ 在正实轴分别取正值与实值的一个解析分支, 并求它们在上半虚轴左沿的点及右沿的点 $z = i$ 处的值.
 
 16. 在复平面上取正实轴作割线. 试在所得的区域内: (1) 取定函数 $z^{\alpha}(-1 < \alpha < 0)$ 在正实轴上沿取正实值的一个解析分支, 并求这一分支在
 
@@ -10166,9 +10166,9 @@ $$
 
 ## 习题二
 
-1. $\forall z_0 \in \partial D$ . 只须证明 $F(z)$ 在 $z_0$ 连续. 由假设, $\forall \{\zeta_n\} \subset D$ , 使得 $\zeta_n \to z_0$ , 那么 $F(\zeta_n) = f(\zeta_n) \to F(z_0)$ . 因此 $F(z)$ 在 $z_0$ 连续.
+1. 设 $z_j\in\overline D$ 且 $z_j\to z_0$。由边界极限的定义及 $D$ 在 $\overline D$ 中稠密，可取 $\zeta_j\in D$ 使 $|\zeta_j-z_j|<1/j$ 且 $|f(\zeta_j)-F(z_j)|<1/j$；若 $z_j\in D$ 则取 $\zeta_j=z_j$。由 $\zeta_j\to z_0$ 和假设得 $F(z_j)\to F(z_0)$，故延拓连续。
 
-2. (1) 由假设, $\forall \varepsilon > 0$ , $\exists \delta > 0$ , 使得 $\forall |z', z''| \subset D$ , 并且满足 $|z' - z''| < \delta$ , 那么 $|f(z') - f(z'')| < \varepsilon$ .
+2. (1) 由假设, $\forall \varepsilon > 0$ , $\exists \delta > 0$ , 使得 $\forall z',z''\in D$ , 并且满足 $|z' - z''| < \delta$ , 那么 $|f(z') - f(z'')| < \varepsilon$ .
 
 $\forall \{z_k\} \subset D$ 且满足 $z_{k}\rightarrow z_{0}\in \partial D$ ，于是 $\forall \varepsilon >0$ ，当 $k$ 及 $k^{\prime}$ 充分大时， $\left|z_k - z_{k'}\right| <   \delta$ ，从而 $\left|f(z_k) - f(z_{k'})\right| <   \varepsilon .$ 因此 $\exists \lim_{k\to +\infty}f(z_k)$ .另外， $\forall \{z_l\} \subset D,z_l\to z_0$ ，同样 $\exists \lim_{l\to +\infty}f(z_l).$ 
 
@@ -10197,38 +10197,38 @@ $$
 $$
 
 $$
-\mathrm{isin} (2 \sqrt {2} k \pi); (- 2) ^ {\sqrt {2}} = \mathrm{e} ^ {\sqrt {2} \ln 2} \left\{\cos \sqrt {2} (2 k + 1) \pi + \mathrm{isin} \sqrt {2} (2 k + 1) \pi \right\} (k \in \mathbf {Z}).
+\mathrm{i}\sin (2 \sqrt {2} k \pi); (- 2) ^ {\sqrt {2}} = \mathrm{e} ^ {\sqrt {2} \ln 2} \left\{\cos \sqrt {2} (2 k + 1) \pi + \mathrm{i}\sin \sqrt {2} (2 k + 1) \pi \right\} (k \in \mathbf {Z}).
 $$
 
 12. $\arcsin z = -\mathrm{i}\ln (\mathrm{i}z + \sqrt{1 - z^2})$ , $\arccos z = -\mathrm{i}\ln (z + \sqrt{z^2 - 1})$ 
 
 14. $e^{z}$ 在 $z=\infty$ 不解析； $\mathrm{Ln}\left(\frac{z+1}{z-1}\right)$ 的每一个单值解析分支在 $z=\infty$ 解析； $\frac{a_{0}+a_{1}z+\cdots+a_{m}z^{m}}{b_{0}+b_{1}z+\cdots+b_{n}z^{n}}$ 
 
-$(a_{m}, b_{n} \neq 0)$ 当 $m \leqslant n$ 时在 $z = \infty$ 解析，当 $m > n$ 时不解析； $\frac{\sqrt{z}}{1 + \sqrt{z}}$ 以 $z = \infty$ 为二阶支点.
+$(a_{m}, b_{n} \neq 0)$ 当 $m \leqslant n$ 时在 $z = \infty$ 解析，当 $m > n$ 时不解析； $\frac{\sqrt{z}}{1 + \sqrt{z}}$ 以 $z = \infty$ 为一阶代数支点（绕两周首次复原，按本书术语）.
 
 15. 所求 $\sqrt{z}$ 的解析分支是 $\sqrt{|z|} \exp(i(\arg z)/2)(-3\pi/2 < \arg z < \pi/2)$ . 在上半虚轴右沿点 $x = i$ 处, 它的值是 $\sqrt{2}(1+i)/2$ ; 在左沿点 $x = i$ 处, 值是 $-\sqrt{2}(1+i)/2$ .
 
 所求 $\ln z$ 的解析分支是 $\ln |z| + \mathrm{i}\arg z(-3\pi /2 <   \arg z <   \pi /2)$ .在上半虚轴右沿点 $x = \mathrm{i}$ 处，它的值是 $\pi \mathrm{i} / 2$ ；在左沿点 $x = \mathrm{i}$ 处，值是-3πi/2.
 
-16. (1) $z^{\alpha}(-1 < \alpha < 0)$ 的所求解析分支是 $\left|z\right|^{\alpha}\exp (\mathrm{i}\alpha \arg z)(0\leqslant \arg z < 2\pi)$ . 它在 $z = -1$ 处的值是 $\cos \alpha \pi +\mathrm{i}\sin \alpha \pi$ ，在正实轴下沿 $z = x$ 处的值是 $x^{\alpha}(\cos 2\alpha \pi +\mathrm{i}\sin 2\alpha \pi)$ 
+16. (1) $z^{\alpha}(-1 < \alpha < 0)$ 的所求解析分支是 $\left|z\right|^{\alpha}\exp (\mathrm{i}\alpha \arg z)(0<\arg z<2\pi)$ . 它在 $z = -1$ 处的值是 $\cos \alpha \pi +\mathrm{i}\sin \alpha \pi$ ，在正实轴下沿 $z = x$ 处的值是 $x^{\alpha}(\cos 2\alpha \pi +\mathrm{i}\sin 2\alpha \pi)$ 
 
-（2） $\ln z$ 的所求解析分支是 $\ln |z| + \mathrm{i}\arg z (0 \leqslant \arg z < 2\pi)$ . 它在 $z = -1$ 处的值是 $\pi i$ , 在正实轴下沿 $z = x$ 处的值是 $\ln x + 2\pi i$ .
+（2） $\ln z$ 的所求解析分支是 $\ln |z| + \mathrm{i}\arg z (0<\arg z<2\pi)$ . 它在 $z = -1$ 处的值是 $\pi i$ , 在正实轴下沿 $z = x$ 处的值是 $\ln x + 2\pi i$ .
 
-17. 已给函数的支点是 $\pm 1, \pm 1 / k$ . 所求的解析分支是 $\left|(1 - z^2)(1 - k^2z^2)\right|^{\frac{1}{2}} \exp \left\{\frac{\mathrm{i}}{2} \times [\arg (1 - z^2) + \arg (1 - k^2z^2)]\right\}$ .
+17. 支点为 $\pm1,\pm1/k$，无穷远点不是支点。所求分支为 $k(1-z^2)\sqrt[\mathrm{pr}]{(z+1/k)/(z+1)}\sqrt[\mathrm{pr}]{(z-1/k)/(z-1)}$，两根均为割去非正实轴的主平方根。
 
-18. 已给函数的支点是 $0, \pm 1, 2, \infty$ . 例如作沿实轴的割线 $-1 \leqslant x \leqslant 2$ 及沿虚轴的割线 $y > 0$ . 在割线以外的区域内, 函数所求的解析分支是
-
-$$
-\begin{array}{l} \left| (z + 1) (z - 1) (z - 2) z ^ {- 1} \right| ^ {\frac {1}{3}} \\ \times \exp \left\{\frac {\mathrm{i}}{3} [ \arg (z + 1) + \arg (z - 1) + \arg (z - 2) - \arg z ] \right\}. \end{array}
-$$
-
-它在上半虚轴右沿点 $z = \mathrm{i}$ 处的值是
+18. 支点为 $0,\pm1,2,\infty$。取线段 $[-1,0]$ 与从 $1,2$ 分别向下的两条垂直射线作为第一组割线；第二组改为向上的射线。两域都含 $3,i$。设 $L_0$ 为主对数，$L_{\downarrow}$ 的辐角范围为 $(-\pi/2,3\pi/2)$，$L_{\uparrow}$ 为 $(-3\pi/2,\pi/2)$。
 
 $$
-\sqrt [ 6 ]{2 0} \exp \left[ i \left(\pi + \arctan \frac {1}{2}\right) / 3 \right],
+w_{\sigma}(z)=\exp\left(\frac{L_0((z+1)/z)+L_\sigma(z-1)+L_\sigma(z-2)}{3}\right),\qquad \sigma\in\{\downarrow,\uparrow\}.
 $$
 
-在左沿同一点处的值是 $-\sqrt[6]{20}\exp\left[\mathrm{i}\left(\arctan\frac{1}{2}\right)/3\right]$ .
+两支在 $3$ 均取正值。记 $\theta=3\pi/2-\arctan(1/2)$，则在 $z=i$ 处分别为
+
+$$
+w_{\downarrow}(i)=20^{1/6}e^{i\theta/3},\qquad w_{\uparrow}(i)=20^{1/6}e^{i(\theta-4\pi)/3}.
+$$
+
+代入原式核对：两值的三次方均为 $-2-4i$；两者相差因子 $e^{-4\pi i/3}$。
 
 19. 注意 $\mathrm{Ln}z^2\neq 2\mathrm{Ln}z.$ 
 
