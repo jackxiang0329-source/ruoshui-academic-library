@@ -7356,7 +7356,7 @@ $$
 \mathrm{d} v = \frac {\partial v}{\partial x} \mathrm{d} x + \frac {\partial v}{\partial y} \mathrm{d} y = - \frac {\partial u}{\partial y} \mathrm{d} x + \frac {\partial u}{\partial x} \mathrm{d} y = ^ {*} \mathrm{d} u.
 $$
 
-定义3 设 $f(z)$ 在区域 $D$ 内解析，则称 $f(z) \perp z$ 为 $D$ 内的全纯微分。
+定义3 设 $f(z)$ 在区域 $D$ 内解析，则称 $f(z) \mathrm dz$ 为 $D$ 内的全纯微分。
 
 引理3 设 $u(z)$ 是区域 $D$ 内的调和函数，令
 
@@ -7843,7 +7843,7 @@ $$
 根据数学分析中黎曼可积性, 它确定 $z \mid < 1$ 内函数 $u(z)$ 。因积分
 
 $$
-\begin{array}{r l} \frac {1}{2 \pi i} \int_ {\zeta = 1} & \frac {\zeta + z}{\zeta - z} u (\zeta) d \theta = \frac {1}{2 \pi i} \int_ {\zeta = 1} \frac {\zeta + z}{\zeta - z} u (\zeta) \frac {d \zeta}{\zeta} \\ & = \frac {1}{2 \pi i} \int_ {| \zeta = 1} \frac {u (\zeta)}{\zeta - z} d \zeta + \frac {z}{2 \pi i} \int_ {\zeta = 1} \frac {u (\zeta) / \zeta}{\zeta - z} d \zeta \end{array}
+\frac1{2\pi}\int_0^{2\pi}\frac{e^{i\theta}+z}{e^{i\theta}-z}u(e^{i\theta})\,\mathrm d\theta=\frac1{2\pi i}\int_{|\zeta|=1}\frac{\zeta+z}{\zeta-z}u(\zeta)\frac{\mathrm d\zeta}{\zeta}.
 $$
 
 为 Cauchy 型积分，由第四章引理 2（引理 2 中假定边界函数连续，事实上逐段连续时引理 2 仍成立），上述两个积分表示 $|z| < 1$ 内的解析函数，所以函数
@@ -7870,7 +7870,7 @@ $$
 估计积分 I:
 
 $$
-\begin{array}{r l} | I | & \leqslant \frac {1}{2 \pi} \int_ {c _ {3}} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} \varepsilon d \theta \\ & \leqslant \frac {\varepsilon}{2 \pi} \int_ {| \zeta = 1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} d \theta = \varepsilon ; \end{array}
+\begin{array}{r l} | I | & \leqslant \frac {1}{2 \pi} \int_ {c _ {3}} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} \varepsilon d \theta \\ & \leqslant \frac {\varepsilon}{2 \pi} \int_ {|\zeta|=1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} d \theta = \varepsilon ; \end{array}
 $$
 
 估计积分 H: 我们限制 z，使 $\left|z-\zeta_{0}\right|<\delta/2$ ，则当 $\zeta\in C\setminus C_{s}$ 时， $\left|\zeta-z\right|\geqslant\delta/2$ ，所以
@@ -8151,11 +8151,11 @@ $$
 
 (1) $v(z)$ 是 D 内的次调和函数；
 
-(2) $\forall \zeta \in \Gamma, \lim_{D \ni z \to \zeta} v(z) \leqslant f(\zeta)$ . 
+(2) $\forall \zeta \in \Gamma, \limsup_{D \ni z \to \zeta} v(z) \leqslant f(\zeta)$ . 
 
 (2)中不等式是说： $\forall \varepsilon >0$ ， $\exists V(\zeta ,\delta)$ ，当 $z\in V(\zeta ;\delta)\cap D$ 时，有 $v(x) <   f(\zeta) + \varepsilon .$ 
 
-容易看出函数集合 $\mathcal{B}(t)$ 具有下列性质：
+容易看出函数集合 $\mathcal{B}(f)$ 具有下列性质：
 
 性质1 $\mathcal{B}(f)$ 非空，事实上 $v(z) = -M\in \mathcal{B}(f);$ 
 
@@ -8205,7 +8205,7 @@ $$
 U (z _ {1}) = u (z _ {1}).\tag{26}
 $$
 
-为了证明（26），我们故技重演。由 $u(z_{1})$ 的定义， $\exists w_{n} \in \mathcal{B}(t)$ ，使得
+为了证明（26），我们故技重演。由 $u(z_{1})$ 的定义， $\exists w_{n} \in \mathcal{B}(f)$ ，使得
 
 $$
 \lim _ {n \rightarrow \infty} w _ {n} (z _ {1}) = u (z _ {1}).\tag{27}
@@ -8214,7 +8214,7 @@ $$
 令 $W_{1}=\max(w_{1},\widetilde{V}_{1}),W_{2}=\max(w_{1},w_{2},\widetilde{V}_{2}),\cdots,W_{n}=\max(w_{1},w_{2},\cdots,w_{n},\widetilde{V}_{n}),\cdots,$ 则 $W_{n}\in\mathcal{B}(f)(n=1,2,\cdots)$ ，且序列 $\{W_{n}(z)\}$ 在 D 内递增。再令
 
 $$
-\widetilde {W} _ {n} (z) = \left\{ \begin{array}{l l} P _ {W _ {n}} (z), & z \in \bar {V} (z _ {1}; r), \\ W _ {n} (z), & z \in D \backslash V (z _ {0}; r). \end{array} \right.
+\widetilde {W} _ {n} (z) = \left\{ \begin{array}{l l} P _ {W _ {n}} (z), & z \in \bar {V} (z _ {0}; r), \\ W _ {n} (z), & z \in D \backslash V (z _ {0}; r). \end{array} \right.
 $$
 
 则 $\widetilde{W}_{n} \in \mathcal{B}(f)$ ，序列 $\{\widetilde{W}_{n}(z)\}$ 仍在 $D$ 内递增，且 $\{\widetilde{W}_{n}(z)\}$ 在 $V(z_{0}; r)$ 内调和。由 Harnack 原理，序列 $\{\widetilde{W}_{n}(z)\}$ 在 $V(z_{0}; r)$ 内闭一致收敛于调和函数 $U_{1}(z)$ ，因在 $D$ 内有
@@ -8226,13 +8226,13 @@ $$
 由(27)式与上式可得
 
 $$
-\left\{\begin{array}{l}U _ {1} (z _ {1}) = \lim _ {s \rightarrow \infty} \widetilde {W} _ {n} (z _ {1}) = u (z _ {1}),\\U (z) \leqslant U _ {1} (z) \leqslant u (z), \quad z \in V (z _ {0}; r).\end{array}\right.\tag{28}
+\left\{\begin{array}{l}U _ {1} (z _ {1}) = \lim _ {n \rightarrow \infty} \widetilde {W} _ {n} (z _ {1}) = u (z _ {1}),\\U (z) \leqslant U _ {1} (z) \leqslant u (z), \quad z \in V (z _ {0}; r).\end{array}\right.\tag{28}
 $$
 
 再由(25)与(28)得
 
 $$
-U (z _ {0}) = U _ {1} (z _ {n}) = u (z _ {n}).\tag{29}
+U(z_0)=U_1(z_0)=u(z_0).\tag{29}
 $$
 
 从(28)与(29)我们得出 $V(z_0; r)$ 内调和函数 $U(z) - U_1(z) \leqslant 0$ ，但在 $z_0$ 点取到它的最大值，所以调和函数 $U(z) - U_1(z)$ 在 $V(z_0; r)$ 内恒为零，即
@@ -8413,7 +8413,7 @@ $$
 \bar {\Omega} \backslash \{0 \} \subset \{w: \operatorname{Re} w > 0 \}.
 $$
 
-所以映射 $w = \sqrt{\frac{z - \zeta_0}{z - \zeta_1}}$ 在 $D$ 内解析，在 $\overline{D}$ 上连续，把 $\overline{D}$ 变为 $\bar{D}$ ，把 $\zeta_0$ 变为 $w = 0$ （图7-4）。显然取
+所以映射 $w = \sqrt{\frac{z - \zeta_0}{z - \zeta_1}}$ 在 $D$ 内解析，在 $\overline{D}$ 上连续，把 $\overline{D}$ 变为 $\overline\Omega$ ，把 $\zeta_0$ 变为 $w = 0$ （图7-4）。显然取
 
 $$
 \omega (z) = \operatorname{Re} \sqrt {\frac {z - \zeta_ {0}}{z - \zeta_ {1}}},
@@ -8479,7 +8479,7 @@ $$
 9. 设函数 $f(z) = u(z) + \mathrm{i}v(z)$ 在 $|z| < R$ 内解析，证明：
 
 $$
-f ^ {\prime} (z) = \frac {1}{\pi !} \int_ {| \zeta | = \rho} \frac {u (\zeta)}{(\zeta - z) ^ {2}} d \zeta , \quad | z | <   \rho <   R.
+f ^ {\prime} (z) = \frac {1}{\pi i} \int_ {| \zeta | = \rho} \frac {u (\zeta)}{(\zeta - z) ^ {2}} d \zeta , \quad | z | <   \rho <   R.
 $$
 
 10. 设 $f(x)$ 为整函数, 满足
@@ -8493,7 +8493,7 @@ $$
 11. 设函数 $u(z)$ 在 $|z| < 1$ 内调和，在 $|z| \leqslant 1$ 上除 $z = 1$ 点外连续、有界。证明当 $|z| < 1$ 时，Poisson 公式成立：
 
 $$
-u (z) = \frac {1}{2 \pi} \int_ {\zeta = 1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} u (\zeta) d \theta , \quad \zeta = e ^ {i \theta}.
+u(z)=\frac1{2\pi}\int_0^{2\pi}\frac{1-|z|^2}{|e^{i\theta}-z|^2}u(e^{i\theta})\,\mathrm d\theta.
 $$
 
 12. 令 $w = \frac{z - i}{z + i}$ 把上半平面 $\operatorname{Im} z > 0$ 映为单位圆 $|w| < 1$ ，把上半平面内点 $z = x + iy$ 映为单位圆内一点 $w$ ，把边界点 $z = t$ 映为单位圆周上点 $\zeta$ 。证明：
@@ -8514,7 +8514,7 @@ $$
 
 (提示：证每点次平均值不等式成立).
 
-16. 设函数 $u(z)$ 在区域 $D$ 内调和， $p \geqslant 1$ ，证明 $|u(z)|'$ 为 $D$ 内次调和函数。
+16. 设函数 $u(z)$ 在区域 $D$ 内调和， $p \geqslant 1$ ，证明 $|u(z)|^p$ 为 $D$ 内次调和函数。
 
 (提示：若 $u(z_{0}) \neq 0$ ，则在 $z_{0}$ 某邻域上 $|u| = u$ 或 $-u$ )
 
@@ -12016,7 +12016,7 @@ $$
 方法二 固定 $\theta \in (0, \pi) \cup (\pi, 2\pi)$ ，由
 
 $$
-u (r e ^ {i \theta}) = - \frac {4 \sin \theta (1 - r ^ {2})}{| 1 + z | ^ {4}} (z = r e ^ {i \theta}),
+u (r e ^ {i \theta}) = - \frac {4r \sin \theta (1 - r ^ {2})}{| 1 + z | ^ {4}} (z = r e ^ {i \theta}),
 $$
 
 即可得出 $r \to 1$ 时极限为零。
@@ -12042,7 +12042,7 @@ $$
 11. 要证公式
 
 $$
-u (r z) = \frac {1}{2 \pi} \int_ {| \zeta | = 1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} u (r \zeta) d r
+u (r z) = \frac {1}{2 \pi} \int_ {| \zeta | = 1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} u (r \zeta) \mathrm d\theta
 $$
 
 可以两边对 $r \to 1$ 求极限。即要证 $\forall \varepsilon > 0, \exists r_0$ ，当 $r_0 < r < 1$ 时，有
@@ -12051,7 +12051,7 @@ $$
 \begin{array}{r l} \left| \frac {1}{2 \pi} \int_ {| \zeta | = 1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} u (r \zeta) \mathrm{d} \theta \right. \\ & \left. - \frac {1}{2 \pi} \int_ {| \zeta | = 1} \frac {1 - | z | ^ {2}}{| \zeta - z | ^ {2}} u (\zeta) \mathrm{d} \theta \right| <   \varepsilon . \end{array}
 $$
 
-12. 将 $w = \frac{z - \mathrm{i}}{z + \mathrm{i}}, \zeta = \frac{\varepsilon - \mathrm{i}}{\varepsilon + \mathrm{i}}$ 代入，得
+12. 将 $w = \frac{z - \mathrm{i}}{z + \mathrm{i}}, \zeta = \frac{t - \mathrm{i}}{t + \mathrm{i}}$ 代入，得
 
 $$
 \frac {1 - | w | ^ {2}}{| \zeta - w | ^ {2}} = \frac {y (1 + t ^ {2})}{(x - t) ^ {2} + y ^ {2}}, \quad \frac {\mathrm{d} \zeta}{\mathrm{i} \zeta} = \frac {2}{1 + t ^ {2}} \mathrm{d} t.
