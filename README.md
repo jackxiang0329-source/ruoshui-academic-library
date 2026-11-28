@@ -13,7 +13,7 @@
 | [任明明、张世金《解析几何全程导学及习题全解（第四版）》](books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex) | 1 | MD 正文 20,821 行覆盖；256 道习题、33 道例题 |
 | [徐阳、杨兴云《空间解析几何及其应用》](books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex) | 2 | MD 范围覆盖；原图及终审待完成 |
 | [李养成《空间解析几何（新版）》](books/li-yangcheng-space-analytic-geometry-2007/main.tex) | 1 | 2007 年版；MD 范围覆盖，92 处图待嵌入 |
-| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；第一至第五章阶段性覆盖；第六章至6·150；全书阶段性审读964/1077；原件及终审待核 |
+| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；第一至第五章阶段性覆盖；第六章至6·175；全书阶段性审读989/1077；原件及终审待核 |
 | [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个顶层题号；MD 区段剩余 0 行 |
 
 ## 编译
@@ -176,3 +176,5 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 2026-11-28 第五十五轮：第六章6·101—6·125共25个顶层题号阶段性审读，82项SymPy精确断言通过（含历史交叉复查）；累计939/1077，余138题。下一断点6·126；原件、图形及正式编译尚未验收。详见[质检台账](docs/progress.md)。
 
 2026-11-28 第五十六轮：第六章6·126—6·150共25个顶层编号阶段性审读，183项SymPy精确断言通过（含历史交叉复查136项）；累计964/1077，余113题。下一断点6·151；6·127缺第三线、6·129高度参数及原件、图形、正式编译尚未验收。详见[质检台账](docs/progress.md)。
+
+2026-11-28 第五十七轮：第六章6·151—6·175共25个顶层编号阶段性审读，36项SymPy精确检查通过（含9项实例或反例检查）；累计989/1077，余88题。下一断点6·176；6·170题干疑点、原件、图形及正式编译尚未验收。详见[质检台账](docs/progress.md)。
