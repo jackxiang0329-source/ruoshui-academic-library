@@ -13,7 +13,7 @@
 | [任明明、张世金《解析几何全程导学及习题全解（第四版）》](books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex) | 1 | MD 正文 20,821 行覆盖；256 道习题、33 道例题 |
 | [徐阳、杨兴云《空间解析几何及其应用》](books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex) | 2 | MD 范围覆盖；原图及终审待完成 |
 | [李养成《空间解析几何（新版）》](books/li-yangcheng-space-analytic-geometry-2007/main.tex) | 1 | 2007 年版；MD 范围覆盖，92 处图待嵌入 |
-| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；原图及终审待完成 |
+| [邵森、李秉、萧永震《空间解析几何解题指导》](books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex) | 6 | 八章及附录已整理；第三章至3·180；全书阶段性审读414/1077；3·163题干待原件核对 |
 | [杨文茂、李全英《空间解析几何习题集》](books/yang-wenmao-space-analytic-geometry-exercises/main.tex) | 1 | 34 节、704 个顶层题号；MD 区段剩余 0 行 |
 
 ## 编译
@@ -143,3 +143,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 2026-11-28 第四十轮：邵森等解题指导3·131—3·155
 
 基准 `252876fffdceca2dda368c5f4cd144b26bf190b1`。回读README、台账、main.tex与appendix.tex，新增25个顶层题号阶段性对照审读、原位重整25个答案条目，另校订3·143题干第二行乘法符号并保留原件待核注释。实际运行52条SymPy精确检查，52条通过（球面截圆、相切、内切半径、四面体体积、方向、公垂线垂足与距离、夹角、行列式），另独立输出3·152判别式。修正3·131法向、3·141(1)垂足和最短距离、3·145内切球球心、3·147夹角、3·149第二解，补全缺失证明及退化条件。3·140(2)缺一条直线，不验收该小问；3·141(1)末尾撇号、3·143原件待核。第三章前155个答案编号各一次，附录begin/end各291，嵌套错误0。累计本书390/1077，余687道（第三章155/184，余29道），全仓按既有口径3161道阶段性覆盖，不等同终审。未执行正式编译、原件及图形终验。无新增文件，下一轮从3·156接续。
+
+
+2026-11-28 第四十一轮：邵森等教材第三章3·156—3·180区段已完成阶段性审读（现存24题；3·163题干缺失），34项精确检查通过；全书累计414/1077道阶段性审读。3·170、3·172、3·174等答案已纠错，详情见进度台账。
