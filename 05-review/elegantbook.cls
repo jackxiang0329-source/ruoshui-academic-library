@@ -1,5 +1,7 @@
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
+% Locally modified from upstream v4.7: optional sans-serif font fallback only.
+% Local maintenance by the repository's editorial project; not an upstream release.
 % Copyright 2013-2022 ElegantLaTeX (elegantlatex2e@gmail.com)
 % Copyright 2026-     ElegantLaTeX (maintained by ranwang.osbert@outlook.com)
 % This work may be distributed and/or modified under the conditions of the LaTeX Project Public License,
@@ -180,13 +182,26 @@
     Extension = .otf ,
     Scale = 1.0]
     
-  \setsansfont{texgyreheros}[
-    UprightFont = *-regular ,
-    BoldFont = *-bold ,
-    ItalicFont = *-italic ,
-    BoldItalicFont = *-bolditalic ,
-    Extension = .otf ,
-    Scale = 0.9]
+  % 本仓库编译兼容性补丁：优先使用官方 Heros 字体；缺少 OTF 时使用 TeX 自带 LM Sans。
+  % 2026-11-28，经 XeLaTeX 最小测试验证。保留上游字体和排版设计，不改变其余模板逻辑。
+  \IfFontExistsTF{texgyreheros-regular.otf}{%
+    \setsansfont{texgyreheros}[
+      UprightFont = *-regular ,
+      BoldFont = *-bold ,
+      ItalicFont = *-italic ,
+      BoldItalicFont = *-bolditalic ,
+      Extension = .otf ,
+      Scale = 0.9]%
+  }{%
+    \ClassWarningNoLine{elegantbook}{Heros OTF not found; using Latin Modern Sans}%
+    \setsansfont{lmsans10}[
+      UprightFont = *-regular ,
+      BoldFont = *-bold ,
+      ItalicFont = *-oblique ,
+      BoldItalicFont = *-boldoblique ,
+      Extension = .otf ,
+      Scale = 0.9]%
+  }
 \fi
 
 \ifdefstring{\ELEGANT@lang}{cn}{
