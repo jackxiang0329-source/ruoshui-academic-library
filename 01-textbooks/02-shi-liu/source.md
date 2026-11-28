@@ -3519,7 +3519,7 @@ $$
 \int_ {\gamma} f (z) \mathrm{d} z = 0.
 $$
 
-证 由 $\gamma$ 围成的域记为 $G$ , 因为 $f'$ 连续, 即 $\frac{\partial u}{\partial x}, \frac{\partial v}{\partial x}, \frac{\partial u}{\partial y}, \frac{\partial v}{\partial y}$ 连续, 故可用 Green 公式. 又因 $f$ 在 $D$ 中全纯, 故 Cauchy-Riemann 方程成立. 于是
+证 若 $\gamma$ 是正向简单闭曲线，先由 $\gamma$ 围成的域记为 $G$ , 因为 $f'$ 连续, 即 $\frac{\partial u}{\partial x}, \frac{\partial v}{\partial x}, \frac{\partial u}{\partial y}, \frac{\partial v}{\partial y}$ 连续, 故可用 Green 公式. 又因 $f$ 在 $D$ 中全纯, 故 Cauchy-Riemann 方程成立. 于是 一般闭曲线使用局部三角形原函数及同伦网格拼接（见后文重构证明）。
 
 $$
 \begin{array}{l} \int_ {\gamma} u \mathrm{d} x - v \mathrm{d} y = \iint_ {G} \left(- \frac {\partial v}{\partial x} - \frac {\partial u}{\partial y}\right) \mathrm{d} x \mathrm{d} y = 0, \\ \int_ {\gamma} v \mathrm{d} x + u \mathrm{d} y = \iint_ {G} \left(\frac {\partial u}{\partial x} - \frac {\partial v}{\partial y}\right) \mathrm{d} x \mathrm{d} y = 0. \end{array}
@@ -3543,7 +3543,7 @@ $$
 \text { (ii) } \left| \int_ {\gamma} f (z) \mathrm{d} z - \int_ {P} f (z) \mathrm{d} z \right| <   \varepsilon .
 $$
 
-证 因为 $\partial D$ 是一个闭集, $\gamma$ 是一个紧集, 且两者不相交, 根据定理 1.5.6, $d(\gamma, \partial D) = \rho > 0$ . 作域 $G$ , 使得 $\gamma \subset \overline{G} \subset D$ . 因为 $f$ 在 $\overline{G}$ 上连续, 故必一致连续. 于是, 对任意 $\varepsilon > 0$ , 存在 $\delta > 0$ , 当 $z', z'' \in \overline{G}, |z' - z''| < \delta$ 时, $|f(z') - f(z'')| < \frac{\varepsilon}{2L}$ , 这里, $L$ 是 $\gamma$ 的长度. 现取 $\eta = \min(\rho, \delta)$ . 在 $\gamma$ 上取分点 $z_0, z_1, \dots, z_n$ , 使得每一个弧段$\widehat{z_{k-1}z_k}$ 的长度都小于 $\eta$ ，这里， $z_0, z_n$ 分别记为 $\gamma$ 的起点和终点。连接 $z_{k-1}$ 和 $z_k (k=1,\cdots,n)$ ，就得到一条折线 P，它与 $\gamma$ 有相同的起点和终点，且其他顶点都在 $\gamma$ 上。由于 $|z_{k-1}-z_k|<\eta\leqslant\rho$ ，所以线段 $\overline{z_{k-1}z_k}$ 都在 D 内，即折线 P 都在 D 内。
+证 因为 $\partial D$ 是一个闭集, $\gamma$ 是一个紧集, 且两者不相交, 根据定理 1.5.6, $d(\gamma, \partial D) = \rho > 0$ . 若曲线长度为0结论显然；否则选择紧含于 $D$ 的有界开邻域 $G$，使曲线像 $\gamma^*\subset G$，并将 $\rho$ 缩小至不超过 $d(\gamma^*,\partial G)$ . 因为 $f$ 在紧集 $\overline{G}$ 上连续, 故必一致连续. 于是, 对任意 $\varepsilon > 0$ , 存在 $\delta > 0$ , 当 $z', z'' \in \overline{G}, |z' - z''| < \delta$ 时, $|f(z') - f(z'')| < \frac{\varepsilon}{2L}$ , 这里, $L$ 是 $\gamma$ 的长度. 现取 $\eta = \min(\rho, \delta)$ . 在 $\gamma$ 上取分点 $z_0, z_1, \dots, z_n$ , 使得每一个弧段$\widehat{z_{k-1}z_k}$ 的长度都小于 $\eta$ ，这里， $z_0, z_n$ 分别记为 $\gamma$ 的起点和终点。连接 $z_{k-1}$ 和 $z_k (k=1,\cdots,n)$ ，就得到一条折线 P，它与 $\gamma$ 有相同的起点和终点，且其他顶点都在 $\gamma$ 上。由于 $|z_{k-1}-z_k|<\eta\leqslant\rho$ ，所以线段 $\overline{z_{k-1}z_k}$ 都在 D 内，即折线 P 都在 D 内。
 
 现在估计下面的积分差，记 $\gamma_{k} = z_{k - 1}z_{k},P_{k} = \overline{z_{k - 1}z_{k}}$ ，则有
 
