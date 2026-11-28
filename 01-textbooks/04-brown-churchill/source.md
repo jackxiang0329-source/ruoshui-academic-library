@@ -19676,7 +19676,7 @@ ABC 在圆 $x^2+(y+\cot h)^2=\csc^2 h$（$0<h<\pi$）上；上半平面支的对
 
 
 
-图27 $w = 2(z + 1)^{1 / 2} + \mathrm{Log}\frac{(z + 1)^{1 / 2} - 1}{(z + 1)^{1 / 2} + 1}$
+图27 $w=2s+\mathrm{Log}[(s-1)/(s+1)]$，$s=(z+1)^{1/2}$ 取第一象限支；上半平面映 $v>0$ 且满足 $u>0$ 或 $v<\pi$ 的区域，边界角点为 $i\pi$；详细证明见合稿附录B。
 
 
 
@@ -19684,7 +19684,7 @@ ABC 在圆 $x^2+(y+\cot h)^2=\csc^2 h$（$0<h<\pi$）上；上半平面支的对
 
 
 
-图30 $w = \cosh^{-1}\left(\frac{2z - h - 1}{h - 1}\right) - \frac{1}{\sqrt{h}}\cosh^{-1}\left[\frac{(h + 1)z - 2h}{(h - 1)z}\right]$
+图30 $w=\operatorname{arcosh}[(2z-h-1)/(h-1)]-h^{-1/2}\operatorname{arcosh}[((h+1)z-2h)/((h-1)z)]$，$h>0,h\ne1$；两项取对应上/下半平面逆双曲余弦支（$h>1$ 取上侧、$h<1$ 取下侧），左、右端通道宽分别为 $\pi/\sqrt h,\pi$；原图参数及标记待核。
 
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/9937624541aefd36589d66808664d488b2af47e85ebed7af084c0819d4a934e7.jpg)
@@ -19694,7 +19694,7 @@ ABC 在圆 $x^2+(y+\cot h)^2=\csc^2 h$（$0<h<\pi$）上；上半平面支的对
 
 
 
-图28 $w = \frac{i}{h}\mathrm{Log}\frac{1 + iht}{1 - iht} +\mathrm{Log}\frac{1 + t}{1 - t};t = \left(\frac{z - 1}{z + h^2}\right)^{1 / 2}$
+图28 $w=(i/h)\mathrm{Log}[(1+iht)/(1-iht)]+\mathrm{Log}[(1+t)/(1-t)]$，$h>0,t=[(z-1)/(z+h^2)]^{1/2}$ 取第一象限支；两对数取主值，$w'=t/z$，像域为 $(-\pi/h<u<0,v<\pi)$ 与 $(u>-\pi/h,0<v<\pi)$ 的并，详见合稿附录B。
 
 
 ![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-27/7ab3b714-7496-4f23-93bf-b7b340d017e3/992b4bfd0afeb8f6a067f9b2d41baaf1ac8e9b0652ac3a721430923b3ced6773.jpg)
