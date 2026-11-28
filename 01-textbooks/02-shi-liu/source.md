@@ -416,7 +416,7 @@ $$
 
 因而 $\operatorname{Re}(z_1\bar{z}_2) = 0$ 。所以 $z_1$ 垂直 $z_2$ ，即 $MN \perp BC$ 。 $\square$ 
 
-例 1.2.2 证明: 平面上四点 $z_{1}, z_{2}, z_{3}, z_{4}$ 共圆的充要条件为
+例1.2.2 设 $z_1,z_2,z_3,z_4$ 互异，且其中三点不共线。证明四点共圆的充要条件为
 
 $$
 \operatorname{Im} \left(\frac {z _ {1} - z _ {3}}{z _ {1} - z _ {4}} / \frac {z _ {2} - z _ {3}}{z _ {2} - z _ {4}}\right) = 0.\tag{1}
@@ -431,7 +431,7 @@ $$
 图1.4
 
 $$
-\begin{array}{r l} & {\arg \left(\frac {z _ {1} - z _ {3}}{z _ {1} - z _ {4}} \Big / \frac {z _ {2} - z _ {3}}{z _ {2} - z _ {4}}\right) = \arg \left(\frac {z _ {1} - z _ {3}}{z _ {1} - z _ {4}}\right) - \arg \left(\frac {z _ {2} - z _ {3}}{z _ {2} - z _ {4}}\right)} \\ & {\qquad = 0 \text {或} \pm \pi .} \end{array}
+\arg\left(\frac{z_1-z_3}{z_1-z_4}\Big/\frac{z_2-z_3}{z_2-z_4}\right)\equiv\arg\frac{z_1-z_3}{z_1-z_4}-\arg\frac{z_2-z_3}{z_2-z_4}\equiv0\pmod{\pi}.
 $$
 
 这说明复数 $\frac{z_1 - z_3}{z_1 - z_4} / \frac{z_2 - z_3}{z_2 - z_4}$ 在实轴上，因而等式(1)成立. □
@@ -462,7 +462,7 @@ $$
 \rho^ {n} (\cos n \varphi + \mathrm{i} \sin n \varphi) = r (\cos \theta + \mathrm{i} \sin \theta).
 $$
 
-由此即得 $\rho=\sqrt[n]{r}, n\varphi=\theta+2k\pi, k=0,1,\cdots,n-1.$ 这就是说，共有 n 个复数满足 $z^{n}=w$ ，它们是
+由此即得 $\rho=\sqrt[n]{r}, n\varphi=\theta+2k\pi, k=0,1,\cdots,n-1.$ 这就是说，当 $w\ne0$ 时，共有 n 个不同复数满足 $z^{n}=w$ ，它们是
 
 $$
 \begin{array}{r l} z = \sqrt [ n ]{| w |} & \left(\cos \frac {\theta + 2 k \pi}{n} + \mathrm{i} \sin \frac {\theta + 2 k \pi}{n}\right), \\ k = 0, 1, \dots , n - 1. \end{array}
@@ -474,7 +474,7 @@ $$
 称为 $n$ 个单位根. 如果用 $\sqrt[n]{w}$ 记 $w$ 的任一 $n$ 次根, 那么 $w$ 的 $n$ 个 $n$ 次根又可表示为
 
 $$
-\sqrt [ n ]{w}, \sqrt [ n ]{w} w, \dots , \sqrt [ n ]{w} w ^ {n - 1}.
+\sqrt[n]{w},\quad \sqrt[n]{w}\,\omega,\quad \ldots,\quad \sqrt[n]{w}\,\omega^{n-1}.
 $$
 
 ## 习题1.2
@@ -483,7 +483,7 @@ $$
 
 2. 问 $n$ 取何值时有 $(1 + \mathrm{i})^n = (1 - \mathrm{i})^n$ ?
 
-3. 证明：
+3. 证明： （当 $\theta\in2\pi\mathbb Z$ 时，右端按极限理解。）
 
 $$
 \sum_ {k = 0} ^ {n} \cos k \theta = \frac {\sin \frac {\theta}{2} + \sin \left(n + \frac {1}{2}\right) \theta}{2 \sin \frac {\theta}{2}},
@@ -576,7 +576,7 @@ $$
 z _ {1} + z _ {2} + z _ {3} = 0.
 $$
 
-13. 设 $z_{1}, z_{2}, z_{3}, z_{4}$ 是单位圆周上的四个点，证明：这四个点是一矩形顶点的充要条件为
+13. 设 $z_{1}, z_{2}, z_{3}, z_{4}$ 是单位圆周上的四个互异的点，证明：这四个点是一矩形顶点的充要条件为
 
 $$
 z _ {1} + z _ {2} + z _ {3} + z _ {4} = 0.
@@ -608,7 +608,7 @@ $$
 
 并问 $\lambda=1$ 时它的轨迹是什么？
 
-16. 如果 $z_{1}, \cdots, z_{n}$ 都位于过原点的直线的一侧，证明 $\frac{1}{z_{1}}, \cdots, \frac{1}{z_{n}}$ 也必位于该直线的某一侧，而且满足
+16. 若各 $z_j$ 位于过原点直线的同一开半平面，证明其倒数位于某条过原点直线的同一开半平面（原直线关于实轴的镜像，不必是原直线），且满足
 
 $$
 \begin{array}{l} z _ {1} + \dots + z _ {n} \neq 0, \\ \frac {1}{z _ {1}} + \dots + \frac {1}{z _ {n}} \neq 0. \end{array}
@@ -713,9 +713,9 @@ $$
 
 1. 证明: 在复数的球面表示下, $z$ 和 $\frac{1}{\overline{z}}$ 的球面像关于复平面对称.
 
-2. 证明: 在复数的球面表示下, $z$ 和 $\pmb{w}$ 的球面像是直径对点当且仅当 $z\overline{\pmb{w}} = -1$ .
+2. 证明: 在复数的球面表示下, $z$ 和 $\pmb{w}$ 的球面像是直径对点当且仅当 $z\overline{\pmb{w}} = -1$ . （此代数判据针对有限点；$0$ 与 $\infty$ 亦为对径点。）
 
-3. 证明: 在复数的球面表示下, $C_{\infty}$ 中的点 $z$ 和 $w$ 的球面像间的距离为 $\frac{2|z - w|}{\sqrt{(|z|^2 + 1)(|w|^2 + 1)}}$ .
+3. 证明: 在复数的球面表示下, $C_{\infty}$ 中的点 $z$ 和 $w$ 的球面像间的距离为 $\frac{2|z - w|}{\sqrt{(|z|^2 + 1)(|w|^2 + 1)}}$ . （该式针对有限点；另一点为 $\infty$ 时距离为 $2/\sqrt{1+|z|^2}$，两点均为 $\infty$ 时为0。）
 
 4. 证明: 在复数的球面表示下, 若 $\left( \begin{array}{cc} a & b \\ c & d \end{array} \right)$ 是二阶酉方阵, 则 $C_{\infty}$ 的变换 $w = \frac{az + b}{cz + d}$ 诱导了球面绕球心的一个旋转.
 
@@ -735,7 +735,7 @@ $$
 B (a, r) = \{z \in C: | z - a | <   r \}
 $$
 
-为以 $a$ 为中心、以 $r$ 为半径的圆盘. 特别当 $a = 0, r = 1$ 时, $B(0,1) = \{z: |z| < 1\}$ 称为单位圆盘. $B(a, r)$ 也称为 $a$ 点的一个 $r$ 邻域, 或简称为 $a$ 点的邻域. 无穷远点 $z = \infty$ 的邻域是指集合 $\{z \in C: |z| > R\}$ , 记为 $B(\infty, R)$ .
+为以 $a$ 为中心、以 $r$ 为半径的圆盘. 特别当 $a = 0, r = 1$ 时, $B(0,1) = \{z: |z| < 1\}$ 称为单位圆盘. $B(a, r)$ 也称为 $a$ 点的一个 $r$ 邻域, 或简称为 $a$ 点的邻域. 无穷远点 $z = \infty$ 的邻域是指集合 $\{\infty\}\cup\{z\in C:|z|>R\}$ , 记为 $B(\infty, R)$ .
 
 这样，从几何上来说， $\lim_{n \to \infty} z_n = z_0$ 可以说成对任给的 $\varepsilon > 0$ ，当 $n$ 充分大时， $z_n \in B(z_0, \varepsilon)$ ； $\lim_{n \to \infty} z_n = \infty$ 可以说成对任给的 $M > 0$ ，当 $n$ 充分大时， $z_n \in B(\infty, M)$ .
 
@@ -774,7 +774,7 @@ $$
 4. 证明：若 $\lim_{n\to \infty}z_n = z_0$ ， $\lim_{n\to \infty}w_n = w_0$ ，则
 
 $$
-\lim _ {n \rightarrow \infty} \frac {1}{n} \sum_ {k = 1} ^ {n} z _ {k} w _ {n - k} = z _ {0} w _ {0}.
+\lim _ {n \rightarrow \infty} \frac {1}{n} \sum_ {k = 1} ^ {n} z _ {k} w _ {n + 1 - k} = z _ {0} w _ {0}.
 $$
 
 5. 设无穷三角阵
@@ -899,7 +899,7 @@ $$
 Q = \{(x, y): | x | \leqslant M, | y | \leqslant M \}.
 $$
 
-把这个正方形分成相等的四个小正方形, 则其中必有一个小正方形 $Q_{1}$ , 使得 $Q_{1} \cap E$ 是有界闭集且不具有有限覆盖性质. 再把 $Q_{1}$ 分成四个相等的小正方形, 其中必有一个小正方形 $Q_{2}$ 具有上述同样的性质. 这个过程可以无限地进行下去, 得到一列闭正方形 $\{Q_{n}\}$ . 如果记 $F_{n} = Q_{n} \cap E$ , 那么 $F_{n}$ 满足下列条件: (i) $F_{n}$ 是有界闭集; (ii) $F_{n} \supset F_{n+1}, n=1,2,\cdots$ ; (iii) 不能从 $\mathcal{F}$ 中取出有限个开集来覆盖 $F_{n}$ ; (iv) 当 $n \to \infty$ 时, $\operatorname{diam} F_{n} \leqslant \frac{M}{2^{n}} \sqrt{2} \to 0$ . 由 (i), (ii), (iv) 知道 $\{F_{n}\}$ 满足 Cantor 定理的条件, 因而存在复数 $z_{0}$ , 使得 $\bigcap_{n=1}^{\infty} F_{n} = \{z_{0}\}$ . 由于 $z_{0} \in F_{n} \subset E$ , 故在 $\mathcal{F}$ 中必有一个开集 $G_{0}$ , 使得 $z_{0} \in G_{0}$ . 由于 $z_{0}$ 是 $G_{0}$ 的内点, 故有 $z_{0}$ 的邻域 $B(z_{0}, \varepsilon) \subset G_{0}$ . 由于 $\operatorname{diam} F_{n} \to 0$ , 故当 $n$ 充分大时 $F_{n} \subset B(z_{0}, \varepsilon) \subset G_{0}$ , 这就是说 $G_{0}$ 覆盖了 $F_{n}$ , 这与
+把这个正方形分成相等的四个小正方形, 则其中必有一个小正方形 $Q_{1}$ , 使得 $Q_{1} \cap E$ 是有界闭集且不具有有限覆盖性质. 再把 $Q_{1}$ 分成四个相等的小正方形, 其中必有一个小正方形 $Q_{2}$ 具有上述同样的性质. 这个过程可以无限地进行下去, 得到一列闭正方形 $\{Q_{n}\}$ . 如果记 $F_{n} = Q_{n} \cap E$ , 那么 $F_{n}$ 满足下列条件: (i) $F_{n}$ 是有界闭集; (ii) $F_{n} \supset F_{n+1}, n=1,2,\cdots$ ; (iii) 不能从 $\mathcal{F}$ 中取出有限个开集来覆盖 $F_{n}$ ; (iv) 当 $n \to \infty$ 时, $\operatorname{diam} F_{n} \leqslant \frac{2M}{2^{n}} \sqrt{2} \to 0$ . 由 (i), (ii), (iv) 知道 $\{F_{n}\}$ 满足 Cantor 定理的条件, 因而存在复数 $z_{0}$ , 使得 $\bigcap_{n=1}^{\infty} F_{n} = \{z_{0}\}$ . 由于 $z_{0} \in F_{n} \subset E$ , 故在 $\mathcal{F}$ 中必有一个开集 $G_{0}$ , 使得 $z_{0} \in G_{0}$ . 由于 $z_{0}$ 是 $G_{0}$ 的内点, 故有 $z_{0}$ 的邻域 $B(z_{0}, \varepsilon) \subset G_{0}$ . 由于 $\operatorname{diam} F_{n} \to 0$ , 故当 $n$ 充分大时 $F_{n} \subset B(z_{0}, \varepsilon) \subset G_{0}$ , 这就是说 $G_{0}$ 覆盖了 $F_{n}$ , 这与
 
 (iii)矛盾. 因而 $E$ 是紧集.
 
@@ -959,7 +959,7 @@ $$
 
 下面是另一个运用 Heine-Borel 定理的例子, 读者不妨用证明 Cantor 定理的方法给出另一个证明.
 
-定理 1.5.7(Bolzano-Weierstrass) 任一无穷点集至少有一个极限点.
+定理1.5.7 (Bolzano--Weierstrass) 扩充复平面上的任一无穷点集至少有一个极限点；有限平面中的无穷有界点集至少有一个有限极限点。
 
 证 设 $E$ 是一个无穷点集, 如果 $E$ 是无界集, 那么无穷远点便是它的极限点. 今设 $E$ 是有界集, 如果它没有极限点, 那么它是一个闭集. 任取 $z \in E$ , 由于它不是 $E$ 的极限点, 故必存在 $\epsilon > 0$ , 使得 $B(z, \varepsilon)$ 中除 $z$ 外不再有 $E$ 中的点. 由这种 $B(z, \varepsilon)$ 构成的开集族便是 $E$ 的一个开覆盖，由Heine-Borel定理，能从中选出有限个来覆盖 $E$ .因为每个开集只包含 $E$ 的一个点，这说明 $E$ 是一个有限集，与 $E$ 是无穷点集的假定矛盾，因而 $E$ 必有极限点. □
 
@@ -983,9 +983,9 @@ $$
 
 3. 指出下列点集的内部、边界、闭包和导集：
 
-(i) $N = \{k: k$ 为自然数；
+(i) $N=\{k:k\text{ 为自然数}\}$；
 
-(ii) $E = \left\{\frac{1}{k}:k$ 为自然数；
+(ii) $E=\{1/k:k\in\mathbb N,\ k\ge1\}$；
 
 (iii) $D = B(1,1)\bigcup B(-1,1)$ ; 
 
@@ -1001,7 +1001,7 @@ $$
 
 (iii) $D = \{z \in C: \operatorname{Im} z > 0\} \setminus (\bigcup_{k=-\infty}^{\infty} F_k)$ , 其中, $F_k = \{z \in C: z = k + \mathrm{i}y, 0 \leqslant y \leqslant 1\}$ ;
 
-(iv) $G = B(0,1)\backslash \left\{\frac{1}{k + 1}:k$ 为自然数；
+(iv) $G=B(0,1)\setminus\{1/(k+1):k\in\mathbb N,\ k\ge1\}$；
 
 (v) $C \backslash B(\infty, R)$ . 
 
@@ -1021,7 +1021,7 @@ $$
 d (\bigcup_ {k = 1} ^ {n} B (z _ {k}, \delta), \partial D) \geqslant d (F, \partial D) - \delta .
 $$
 
-9. 证明: 若 $E$ 是闭集, $F$ 是紧集, 则存在 $z_0 \in E, w_0 \in F$ , 使得 $d(E, F) = |z_0 - w_0|$ . 将 $F$ 换成闭集后是否还存在这样的 $z_0$ 和 $w_0$ ?
+9. 证明: 若 $E$ 是非空闭集, $F$ 是非空紧集, 则存在 $z_0 \in E, w_0 \in F$ , 使得 $d(E, F) = |z_0 - w_0|$ . 将 $F$ 换成闭集后是否还存在这样的 $z_0$ 和 $w_0$ ?
 
 10. 证明: 若 $E \subset C$ 既是开集, 又是闭集, 则 $E$ 是空集或 $E = C$ .
 
@@ -1041,7 +1041,7 @@ $$
 \gamma^ {*} = \{\gamma (t): a \leqslant t \leqslant b \},
 $$
 
-那么 $\gamma^{*}$ 是 $C$ 上的紧集. 曲线 $\gamma$ 的方向就是参数 $t$ 增加的方向, 在这个意义下, $\gamma(a)$ 和 $\gamma(b)$ 分别称为 $\gamma$ 的起点和终点. 如果 $\gamma(a)=\gamma(b)$ , 即起点和终点重合, 就称 $\gamma$ 为闭曲线. 如果曲线 $\gamma$ 仅当 $t_{1}=t_{2}$ 时才有 $\gamma(t_{1})=\gamma(t_{2})$ , 就称 $\gamma$ 为简单曲线或 Jordan 曲线. 如果只有当 $t_{1}=a, t_{2}=b$ 时才有 $\gamma(t_{1})=\gamma(t_{2})$ , 就称 $\gamma$ 为简单闭曲线或 Jordan 闭曲线, 或简称围道.
+那么 $\gamma^{*}$ 是 $C$ 上的紧集. 曲线 $\gamma$ 的方向就是参数 $t$ 增加的方向, 在这个意义下, $\gamma(a)$ 和 $\gamma(b)$ 分别称为 $\gamma$ 的起点和终点. 如果 $\gamma(a)=\gamma(b)$ , 即起点和终点重合, 就称 $\gamma$ 为闭曲线. 如果曲线 $\gamma$ 仅当 $t_{1}=t_{2}$ 时才有 $\gamma(t_{1})=\gamma(t_{2})$ , 就称 $\gamma$ 为简单曲线或 Jordan 曲线. 如果 $t_1\ne t_2$ 时只有在 $\{t_1,t_2\}=\{a,b\}$ 才有 $\gamma(t_{1})=\gamma(t_{2})$ , 就称 $\gamma$ 为简单闭曲线或 Jordan 闭曲线, 或简称围道.
 
 设 $z=\gamma(t)$ ( $a\leqslant t\leqslant b$ ) 是一条曲线. 对区间 $[a,b]$ 作分割 $a=t_{0}<t_{1}<\cdots<t_{n}=b$ ，得到以 $z_{k}=\gamma(t_{k})$ ( $k=0,1,\cdots,n$ ) 为顶点的折线 P，那么 P 的长度为
 
@@ -1096,14 +1096,14 @@ $$
 其中， $t\in [0,1]$ .今设
 
 $$
-T _ {1} = \{t \in (0, 1): z _ {1} + t (z _ {2}: z _ {1}) \in E _ {1} \},
+T _ {1} = \{t \in [0, 1]: z _ {1} + t (z _ {2}- z _ {1}) \in E _ {1} \},
 $$
 
 $$
-T _ {2} = \{t \in (0, 1): z _ {1} + t (z _ {2} - z _ {1}) \in E _ {2} \}.
+T _ {2} = \{t \in [0, 1]: z _ {1} + t (z _ {2} - z _ {1}) \in E _ {2} \}.
 $$
 
-则 $T_{1}, T_{2}$ 是非空的不相交的开集，而且 $T_{1} \cup T_{2} = (0, 1)$ ，这与区间的连通性相矛盾。
+则 $T_1,T_2$ 是 $[0,1]$ 中非空的不相交的相对开集，且其并为 $[0,1]$，与区间连通性矛盾。
 
 定义 1.6.4 非空的连通开集称为域.
 
@@ -1119,7 +1119,7 @@ $$
 
 定义1.6.6 域 $D$ 称为是单连通的, 如果 $D$ 内任意简单闭曲线的内部仍在 $D$ 内. 不是单连通的域称为是多连通的.
 
-定义1.6.7 如果域 $D$ 是由 $\pmb{n}$ 条简单闭曲线围成的，就称 $D$ 是 $\pmb{n}$ 连通的，简单闭曲线中也可以有退化成一条简单曲线或一点的.
+定义1.6.7 对平面域 $D$，若扩充复平面中的补集恰有 $n$ 个连通分支，称为 $n$ 连通域。这包括边界分支退化成线段或点的情形。
 
 例如, 单位圆盘是单连通的, 圆环 $\{z: 1 < |z| < 2\}$ 是二连通的, 除去圆心的单位圆盘也是二连通的, 除去圆心和线段 $\left[\frac{1}{2}, \frac{2}{3}\right]$ 的单位圆盘则是一个三连通域.
 
