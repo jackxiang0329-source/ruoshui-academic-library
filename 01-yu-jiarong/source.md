@@ -6747,7 +6747,7 @@ $$
 在 $t = (p / \sigma)^{1 / (1 - p)}$ 时达到最大值 $\exp ((1 - p)(p / \sigma)^{p / (1 - p)})$ 。由此导出：如果 $\rho_{1} \in (0, +\infty)$ ，并且
 
 $$
-\varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{n \ln n} <   \frac {\rho_ {1}}{\rho_ {1} + 1},
+\varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{\ln n} <   \frac {\rho_ {1}}{\rho_ {1} + 1},
 $$
 
 那么 $f(z)$ 在 $|z| < 1$ 内的级小于 $\rho_{1}$ .
@@ -6755,7 +6755,7 @@ $$
 (4) 由(2)及(3)导出: 如果 $\rho \in (0, +\infty)$ ，那么解析函数 $f(z)$ 在 $|z| < 1$ 内的级是 $\rho$ 
 
 $$
-\Longleftrightarrow \varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{n \ln n} = \frac {\rho}{\rho + 1}.
+\Longleftrightarrow \varlimsup_{n\to\infty} \frac {\ln^ {+} \ln^ {+} | a _ {n} |}{\ln n} = \frac {\rho}{\rho + 1}.
 $$
 
 23. 设 $\{D_{n}\}$ 是 z 平面上不同的单连通区域序列，而且 $0 \in D_{1} \subset D_{2} \subset \cdots \subset D_{n} \subset \cdots$ . 证明：
@@ -10616,7 +10616,7 @@ $$
 
 （2）两支之间为 $D=\{x+iy:x^2-y^2<1\}$。取 $q=(z+\sqrt{z^2-2})/\sqrt2$，平方根分支由 $\sqrt{-2}=i\sqrt2$ 确定。逆式 $z=(q+q^{-1})/\sqrt2$ 表明两条双曲线边界对应 $\arg q=\pi/4,3\pi/4$，故 $q(D)$ 为该扇形，所求映射为 $w=(e^{-i\pi/4}q)^2=-\frac i2(z+\sqrt{z^2-2})^2$。原答案漏掉焦距缩放，不能通过边界代入检验。
 
-$\omega = 1 / \omega_{1}$ 型的变换把 $\omega$ 平面上单位圆的外区域中实轴下方部分保形双射成 $\omega_{1}$ 平面上单位圆盘中实轴上方的部分. 而作这一变换时, 单叶函数 $z = (\omega + 1 / \omega) / 2$ 的形状保持不变. 由此可见, 这一单叶函数及其反函数的任一分支把 $\omega$ 平面中上半平面保形双射成上述 $z$ 平面上去掉割线的区域. 于是通过这一双射, 射线 $\omega = \rho e^{i\pi / 4}$ 及 $\omega = \rho e^{i3\pi / 4}$ 分别双射成已给双曲线的右分支及左分支, 而且两射线之间的区域双射成双曲线两支间的区域. 于是所求映射是 $w = (e^{-i\pi / 4}\omega)^{2} = -(z + \sqrt{z^{2} - 1})^{2}$ .
+以上变换的缩放应与双曲线 $x^2-y^2=1$ 的焦距 $\sqrt2$ 相匹配；用 $z=(q+q^{-1})/\sqrt2$ 可直接验证边界射线 $\arg q=\pi/4,3\pi/4$。故以上述 $q$ 与平方映射组成的函数为准，原答案 $-(z+\sqrt{z^2-1})^2$ 不满足边界条件。
 
 （3）$\zeta=(\sqrt w)_0-i$，其中平方根取 $0<\arg w<2\pi$ 的分支；边界抛物线参数化为 $w=(t+i)^2$，其左侧对应 $\operatorname{Im}\sqrt w>1$。
 15. (1) $w = \mathrm{i}\frac{1 - z}{1 + z}$ ; (2) $w = \frac{z - 1}{(2\mathrm{i} - 1)z + (2\mathrm{i} + 1)}$ .  
