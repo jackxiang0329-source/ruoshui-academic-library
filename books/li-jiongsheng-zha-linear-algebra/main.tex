@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \chapter*{校订说明}
-源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--342行；累计22811源行，本轮新增1145源行（§8.3--8.4、§9.1，7例及26题）。下一断点401--600第343行（§9.2）。校正复双线性变量约定、矩阵维数、奇异值重数及非退化条件。历史待核及实际编译验收仍保留。
+源文件 1--200，第207--10835行；201--400，第1--11840行；401--600，第1--1419行；累计23888源行，本轮新增1077源行（§9.2，4例及14题）。下一断点401--600第1420行（§9.3）。校订惯性定理、配方、主轴变换、Schur 补及伪正交群；习题9.2第7(4)闭式秩及历史待核项目保留，实际编译待验。
 \chapter{多项式}
 \section{整数环与数域}
 
@@ -4535,5 +4535,127 @@ $f(A,A)=(\operatorname{Tr}H)^2-n\operatorname{Tr}(H^2)\le0$，由实特征值的
 \entry{10} 证明非零双线性函数可分解为两个非零线性函数的乘积，当且仅当其秩为 $1$。
 证明：乘积矩阵为两个非零坐标列的外积，秩为 $1$。反之秩为 $1$ 的矩阵必可写为 $uv^{\mathrm T}$，故 $f(x,y)=(xu)(yv)$（行坐标）。原题需排除零函数，否则秩零也能分解为乘积。
 
-% SOURCE_PROGRESS: 401-600.md through line 342; next source line 343 (section 9.2).
+
+\section{对称双线性函数与二次型}
+\entry{定理9.2.1} 固定基后，对称双线性函数与对称方阵一一对应，且为线性同构：由 $f(x,y)=xSy^{\mathrm T}$，交换两变量即知对称性等价于 $S^{\mathrm T}=S$。
+\entry{定理9.2.2--9.2.3} 数域 $\mathbb F$ 上秩为 $r$ 的对称双线性函数存在一组正交基，使其矩阵为
+\[
+ \operatorname{diag}(a_1,\ldots,a_r,0_{n-r}),\quad a_j\ne0.
+\tag{9.2.1}
+\]
+等价地，对称方阵 $S$ 可经可逆矩阵 $P$ 相合为上述形状。证明：若 $f\ne0$，则存在 $v$ 使 $f(v,v)\ne0$（否则由极化知 $f=0$）。对任意 $x$，
+$x=f(x,v)v/f(v,v)+w$，其中 $f(w,v)=0$，故 $V=\mathbb Fv\oplus v^\perp$。在第二个空间上归纳，得到正交基；矩阵秩等于非零对角元个数，其余基向量张成根基。
+\entry{定理9.2.4} 实对称双线性函数在适当基下的矩阵为
+\[
+ \operatorname{diag}(I_p,-I_q,0_{n-p-q}).
+\tag{9.2.2}
+\]
+由定理9.2.2，将非零对角元以 $1/\sqrt{|a_j|}$ 缩放并排序即可。
+\entry{定义9.2.1、定理9.2.5（惯性定理）} 若实对称双线性函数对每个非零 $x$ 满足 $f(x,x)>0$（或 $<0$），称正定（或负定）。将标准形对应的子空间记为 $V^+,V^-,V^\perp$，则
+$V=V^+\oplus V^-\oplus V^\perp$，三个子空间关于 $f$ 两两正交，且前两者分别正定、负定。正定子空间的最大维数为 $p$：前 $p$ 个坐标张成的空间达到该维数，而任何维数大于 $p$ 的子空间均与后 $n-p$ 个坐标张成的空间有非零交，故不正定。负定情形同理。因此 $p,q$ 与分解方式无关，称正、负惯性指数；$\delta(f)=p-q$ 称符号差，$r=p+q$ 为秩。
+\entry{定理9.2.6} 实对称方阵在相合下的标准形为式(9.2.2)，全系不变量为正、负惯性指数，或等价地为秩和符号差。由定理9.2.4--9.2.5直接得到。
+\entry{定义9.2.2、定理9.2.7} Euclid 空间上的对称双线性函数在标准正交基下的矩阵的特征值称为该函数的特征值。此定义与标准正交基无关，因为两个矩阵正交相似。由实对称谱定理，可取标准正交基使矩阵为
+\[
+ \operatorname{diag}(\lambda_1,\ldots,\lambda_r,0_{n-r}),
+ \qquad f(x,y)=\sum_{j=1}^r\lambda_jx_jy_j,
+\]
+其中 $\lambda_j$ 为全部非零特征值。
+\entry{定理9.2.8--9.2.9} 复对称双线性函数及其矩阵在相合下的标准形为 $\operatorname{diag}(I_r,0)$，因为数域 $\mathbb C$ 上每个非零数 $a$ 有平方根，可将对角元缩放为 $1$。秩为全系不变量。
+\entry{定义9.2.3} 对称双线性函数 $f$ 所对应的二次型为 $Q(x)=f(x,x)$。由极化公式 $f(x,y)=[Q(x+y)-Q(x)-Q(y)]/2$，二次型与对称双线性函数一一对应。在坐标下，
+\[
+ Q(x)=xSx^{\mathrm T}
+ =\sum_i s_{ii}x_i^2+2\sum_{i<j}s_{ij}x_ix_j.
+\tag{9.2.6}
+\]
+其秩、正负惯性指数及符号差定义为对应双线性函数的不变量。
+\entry{定理9.2.10--9.2.13} 任意二次型在一般数域上可化为 $\sum_{j=1}^r a_jy_j^2$；实数域上可化为 $\sum_{j=1}^p y_j^2-\sum_{j=p+1}^{p+q}y_j^2$；Euclid 空间上可经正交变换化为主轴形式 $\sum_{j=1}^r\lambda_jy_j^2$；复数域上可化为 $\sum_{j=1}^r y_j^2$。分别应用以上对称双线性函数的标准形即可。
+\subsection*{二次型的化简}
+主轴法：求实对称矩阵的特征值及对应标准正交特征基，将其列向量组成正交矩阵 $O$。对行坐标 $x$，取 $y=xO$，则 $Q=y(O^{\mathrm T}SO)y^{\mathrm T}$。
+\par 配方法及相合消元：若有非零对角元，经坐标置换令 $s_{11}=a\ne0$，写
+\[
+ S=\begin{pmatrix}a&b\\b^{\mathrm T}&C\end{pmatrix}.
+\]
+令 $u=x_1+a^{-1}bx'^{\mathrm T}$（$x'$ 为其余行坐标），则
+\[
+ Q=au^2+x'(C-a^{-1}b^{\mathrm T}b)x'^{\mathrm T}.
+\]
+等价的相合矩阵为 $P=\begin{psmallmatrix}1&-a^{-1}b\\0&I\end{psmallmatrix}$，满足 $P^{\mathrm T}SP=a\oplus(C-a^{-1}b^{\mathrm T}b)$。若对角元全零而 $s_{ij}\ne0$，先取 $e_i+e_j,e_i-e_j$ 代替 $e_i,e_j$，新矩阵即有非零对角元。反复消元，最后对非零系数缩放及排序。该算法亦适用于一般特征零数域，唯缩放为 $\pm1$ 只在实数域保证成立。
+\entry{例9.2.1} 将 $Q=x_1x_2+x_2x_3$ 化为主轴形式。
+解：对称矩阵为
+\[
+ S=\tfrac12\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},
+ \quad \det(tI-S)=t(t^2-\tfrac12).
+\]
+依次取单位特征列向量 $(1,\sqrt2,1)^{\mathrm T}/2$、$(1,-\sqrt2,1)^{\mathrm T}/2$、$(1,0,-1)^{\mathrm T}/\sqrt2$，组成 $O$。直接计算 $O^{\mathrm T}SO=\operatorname{diag}(1/\sqrt2,-1/\sqrt2,0)$，故 $y=xO$ 时 $Q=(y_1^2-y_2^2)/\sqrt2$。原稿第三特征向量符号及矩阵行列方向有误，已修正。
+\entry{例9.2.2} 将
+\[
+\begin{aligned}
+Q={}&x_1^2+x_2^2+x_3^2-2x_4^2-2x_1x_2+2x_1x_3\\
+ &-2x_1x_4+2x_2x_3-4x_2x_4
+\end{aligned}
+\tag{9.2.22}
+\]
+化为标准形。配方取
+\[
+\begin{aligned}
+ y_1&=x_1-x_2+x_3-x_4,&
+ y_2&=\sqrt3x_2+x_3/\sqrt3,\\
+ y_3&=\sqrt3x_2-x_3/\sqrt3+\sqrt3x_4,&
+ y_4&=x_4.
+\end{aligned}
+\]
+此变换可逆（先由 $y_4$ 得 $x_4$，再由 $y_2,y_3$ 解 $x_2,x_3$，最后解 $x_1$），展开即得 $Q=y_1^2+y_2^2-y_3^2$。原稿中间式的交叉项 $2u_2u_4$ 应为 $2u_3u_4$。
+\entry{例9.2.3} 将 $Q=x_1x_2+x_2x_3$ 化为实相合标准形。取
+$y_1=(x_1+x_2+x_3)/2$、$y_2=(-x_1+x_2-x_3)/2$、$y_3=x_3$，变换可逆，直接得到 $Q=y_1^2-y_2^2$。
+\entry{例9.2.4} 若 $S,S-a^{\mathrm T}a$ 为可逆实对称矩阵，$a$ 为行向量，证明
+\[
+ \delta(S)=
+ \begin{cases}
+ \delta(S-a^{\mathrm T}a)+2,&aS^{-1}a^{\mathrm T}>1,\\
+ \delta(S-a^{\mathrm T}a),&aS^{-1}a^{\mathrm T}<1.
+ \end{cases}
+\]
+证明：矩阵 $\begin{psmallmatrix}1&a\\a^{\mathrm T}&S\end{psmallmatrix}$ 分别相合于
+$1\oplus(S-a^{\mathrm T}a)$ 与 $(1-aS^{-1}a^{\mathrm T})\oplus S$。由可逆条件知 $aS^{-1}a^{\mathrm T}\ne1$，比较符号差即得。原稿第二个 Schur 补中误漏逆号，已修正。
+\subsection*{习题9.2}
+\entry{1} 对 $S=\begin{psmallmatrix}-2&3&5\\3&1&-1\\5&-1&4\end{psmallmatrix}$，求有理可逆 $P$ 使 $P^{\mathrm T}SP$ 对角。
+解：前两次消元得到主元 $-2,11/2$，剩余主元 $33/2-(13/2)^2/(11/2)=97/11$。取列向量 $e_1$、$v_2=e_2+\tfrac32 e_1$、$v_3=e_3+\tfrac52e_1-\tfrac{13}{11}v_2$ 组成 $P$；直接得 $P^{\mathrm T}SP=\operatorname{diag}(-2,11/2,97/11)$。
+\entry{2} 求有理可逆 $P$ 使 $P^{\mathrm T}(5I_2)P=I_2$。取 $P=\tfrac15\begin{psmallmatrix}1&-2\\2&1\end{psmallmatrix}$。
+\entry{3} 求下列实对称方阵的相合标准形（以正、负、零惯性指数三元组表示）：
+\par (1) $\begin{psmallmatrix}2&5&8\\5&3&1\\8&1&0\end{psmallmatrix}$。首主元为 $2$，余下块为 $\begin{psmallmatrix}-19/2&-19\\-19&-32\end{psmallmatrix}$，其行列式为 $-57$，故 $(2,1,0)$。
+(2) $\begin{psmallmatrix}0&I_n\\I_n&0\end{psmallmatrix}$，由 $(u,v)\mapsto(u+v,u-v)$ 得 $(n,n,0)$。
+(3) $\begin{psmallmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{psmallmatrix}$。它是矩阵 $(\min(i,j))$，等于单位下三角全一矩阵与其转置的积，故 $(4,0,0)$。
+(4) 第(2)矩阵直和 $(1)$，故 $(n+1,n,0)$。
+(5) 反序置换矩阵 $J_n=(\delta_{i,n+1-j})$；每对交换的坐标给出一正一负，奇数阶另有一个正特征值，故 $(\lceil n/2\rceil,\lfloor n/2\rfloor,0)$。
+(6) 主对角为 $1$、相邻两副对角为 $1/2$ 的三对角矩阵，特征值为 $1+\cos(k\pi/(n+1))>0$，故 $(n,0,0)$。
+\entry{4} 化下列实二次型为标准形。
+\par (1) $2x_1^2+3x_2^2+10x_1x_2+16x_1x_3+2x_2x_3$，矩阵同第3题(1)，得 $(2,1,0)$。
+(2) $x_1^2+2x_2^2+2x_3^2+4x_4^2+x_1x_2+x_2x_4$，配为 $(x_1+x_2/2)^2+4(x_4+x_2/8)^2+(27/16)x_2^2+2x_3^2$，故 $(4,0,0)$。
+(3) $\sum_{j=1}^{n-1}x_jx_{j+1}$，谱为 $\cos(k\pi/(n+1))$，故 $(\lfloor n/2\rfloor,\lfloor n/2\rfloor,n\bmod2)$。
+(4) $\sum_{i<j}x_ix_j$，矩阵为 $(\mathbf1\mathbf1^{\mathrm T}-I)/2$，$n\ge2$ 时 $(1,n-1,0)$，$n=1$ 时为零型。
+(5) $\sum_{i<j}(-1)^{i+j}x_ix_j$，以 $x_j\mapsto(-1)^jx_j$ 化为第(4)型。
+(6) $\sum_{i<j}|i-j|x_ix_j$，矩阵为距离矩阵 $D/2$。令 $s_k=\sum_{i=1}^kx_i$、$s=s_n$，则原式为 $\sum_{k=1}^{n-1}s_k(s-s_k)$。在 $s=0$ 的超平面上严格负定，取全一向量时为正（$n\ge2$），故 $(1,n-1,0)$；$n=1$ 为零型。
+\entry{5} 证明若实二次型 $Q(x)=0$ 当且仅当 $x=0$，则正定或负定。由惯性标准形，零块或同时存在正负项均能构造非零零点，故只可能全部同号。
+\entry{6} 若 $S$ 的顺序主子式 $\Delta_j\ne0$（$j=1,\ldots,n$），证明二次型可化为 $\sum_{j=1}^n(\Delta_j/\Delta_{j-1})y_j^2$，其中 $\Delta_0=1$。逐次首主元 Schur 补，利用分块行列式公式即得各主元为相邻主子式之比。
+\entry{7} 求下列复对称方阵或二次型的相合标准形。
+\par (1) 首行 $(1,1+\mathrm i,\ldots,n+\mathrm i)$、首列为其转置、右下块 $I_n$ 的 $(n+1)$ 阶方阵。Schur 补为 $1-\sum_{k=1}^n(k+\mathrm i)^2$，虚部非零（$n\ge1$），故标准形 $I_{n+1}$。
+(2) 主对角为 $1$、上下副对角为 $\mathrm i/2$ 的三对角复对称矩阵（原稿首个上副对角漏 $\mathrm i$，按对称条件恢复）。特征值 $1+\mathrm i\cos(k\pi/(n+1))$ 非零，故 $I_n$。
+(3) $\sum_{j=1}^{n-1}x_jx_{j+1}$，秩 $2\lfloor n/2\rfloor$，故标准形 $I_{2\lfloor n/2\rfloor}\oplus0$。
+(4) $\sum_{k<\ell}(k+\mathrm i\ell)x_kx_\ell$。令 $M_{kk}=0$、$M_{k\ell}=M_{\ell k}=k+\mathrm i\ell$（$k<\ell$），其秩即二次型的秩。可由对称消元确定标准形 $\operatorname{diag}(I_{\operatorname{rank}M},0)$：非零对角元作一阶主元，若对角全零则以非零非对角元组成二阶可逆主块，取 Schur 补直至零块。任意阶数的闭式秩仍待复核，不能仅凭复对称性断言满秩。
+\entry{8} 若实双线性函数 $f$ 满足 $f(x,x)>0$ 对一切非零 $x$ 成立，证明其矩阵相合于若干 $\begin{psmallmatrix}1&a_j\\-a_j&1\end{psmallmatrix}$ 及一维 $(1)$ 的直和，$a_1\ge\cdots\ge a_s>0$。证明：对称部分正定，先相合为 $I$，再以正交变换将斜对称部分化为标准形。
+\entry{9} 求 $f(X,Y)=\operatorname{Tr}(XY^{\mathrm T})$ 在实 $n$ 阶矩阵空间上的正负惯性指数。它是 Frobenius 内积，故为 $(n^2,0)$。
+\entry{10} 若 $Q(x)=xSx^{\mathrm T}>0$ 为正定二次型（$S$ 取其对称矩阵），证明
+$\sum_{i,j\ne k}(s_{ij}-s_{ik}s_{jk}/s_{kk})x_ix_j$ 正定。它是正定矩阵对 $s_{kk}$ 的 Schur 补。
+\entry{11} 求在全部实正交变换下不变的双线性函数。若矩阵为 $M$，则 $O^{\mathrm T}MO=M$。取各坐标符号翻转得所有非对角元为零；取坐标交换得全部对角元相等。因此 $f(x,y)=cxy^{\mathrm T}$，且确实不变。
+\entry{12} 将上题改为复正交群 $\mathrm O_n(\mathbb C)$。同样的符号翻转及置换在群中，故 $M=cI$，$c\in\mathbb C$，所得双线性函数确实不变。
+\entry{13} 求保持 $\mathbb C^2$ 上 $Q=x_1^2-x_2^2$ 的变换矩阵。原稿定义域 $\mathbb C^n$ 应为 $\mathbb C^2$。令 $J=\operatorname{diag}(1,-1)$，保型条件为 $A^{\mathrm T}JA=J$，因此 $\det A=d=\pm1$，且 $A^{-1}=JA^{\mathrm T}J$。比较二阶逆矩阵得 $a_{22}=da_{11},a_{21}=da_{12}$，$a_{11}^2-a_{12}^2=1$。令 $c=a_{11}+a_{12}\ne0$，则
+\[
+ A=\tfrac12\begin{pmatrix}c+c^{-1}&c-c^{-1}\\
+ d(c-c^{-1})&d(c+c^{-1})\end{pmatrix}.
+\]
+反向代入验证。原稿分母 $cc$ 应为 $c$。
+\entry{14} 伪 Euclid 空间是配备非退化实对称双线性函数的实线性空间，其指数为正惯性指数 $p$。标准正交基满足 $(e_i,e_j)=\varepsilon_i\delta_{ij}$，前 $p$ 个 $\varepsilon_i=1$，其余为 $-1$。证明保持该内积的伪正交变换可逆、逆变换与乘积仍伪正交。
+证明：令 $J=I_p\oplus(-I_{n-p})$，矩阵条件为 $A^{\mathrm T}JA=J$，取行列式即得可逆性；将条件左右乘逆矩阵及对两个变换直接复合，分别得逆与乘积保持条件。
+
+% SOURCE_PROGRESS: 401-600.md through line 1419; next source line 1420 (section 9.3).
 \end{document}
