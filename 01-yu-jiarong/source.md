@@ -4514,7 +4514,7 @@ $$
 
 定理 1.1 设 D 是在复平面上的一个有界区域, 其边界是一条或有限条简
 
-单闭合曲线 C（图 22 中，C 是由 $C_{0}, C_{1}$ 及 $C_{2}$ 组成的）。设函数 $f(z)$ 在 D 内除去有孤立奇点 $z_{1}, z_{2}, \cdots, z_{n}$ 外，在每一点都解析，并且它在 C 上每一点也解析。那么我们有
+单分段光滑闭合曲线 C（图 22 中，C 是由 $C_{0}, C_{1}$ 及 $C_{2}$ 组成的）。设函数 $f(z)$ 在 D 内除去有孤立奇点 $z_{1}, z_{2}, \cdots, z_{n}$ 外，在每一点都解析，并且它在 C 上每一点也解析。那么我们有
 
 $$
 \int_ {C} f (z) \mathrm{d} z = 2 \pi \mathrm{i} \sum_ {k = 1} ^ {n} \operatorname{Res} (f, z _ {k}),
@@ -4544,7 +4544,7 @@ $$
 首先考虑一阶极点的情形. 设 $z_0$ 是函数 $f(z)$ 的一个一阶极点. 这就是说, 在去掉圆心 $z_0$ 的某一圆盘内 $(z \neq z_0)$ ,
 
 $$
-f (z) = \frac {1}{z - z _ {_ 0}} \varphi (z),
+f (z) = \frac {1}{z - z_0} \varphi (z),
 $$
 
 其中 $\varphi(z)$ 在这圆盘内包括在 $z=z_{0}$ 解析, 其泰勒级数展式是
@@ -4846,7 +4846,7 @@ $$
 I = \int_ {- \infty} ^ {+ \infty} f (x) \mathrm{e} ^ {\mathrm{i} x} \mathrm{d} x\tag{3.11}
 $$
 
-的积分,其中 $f(z)$ 在 $\operatorname{Im} z \geqslant 0$ 上除可能有有限个孤立奇点外,在其他每一点解析,而且当 z 在 $\operatorname{Im} z \geqslant 0$ 上时,(3.5)成立.
+的积分,其中 $f(z)$ 在 $\operatorname{Im} z \geqslant 0$ 上除上半平面内部可能有有限个孤立奇点外（此处假设实轴无奇点）,在其他每一点解析,而且当 z 在 $\operatorname{Im} z \geqslant 0$ 上时,(3.5)成立.
 
 我们注意,应用上面的方法,求出的也是(3.11)中反常积分的主值.但在一般给出的问题中,或者只需要求主值,或者不难预先看出这一反常积分收敛,因此,所求出的那个主值恰好就是所需要的值.
 
@@ -4892,7 +4892,7 @@ $$
 由于 $h(z)$ 在 $z = 0$ 解析，在 $z = 0$ 的一个邻域内， $|h(z)|$ 有上界 $M < +\infty$ 。于是当 $\varepsilon$ 充分小时，
 
 $$
-\left| \int_ {\Gamma_ {\varepsilon}} h (z) \mathrm{d} z \right| \leqslant M \cdot 2 \pi \varepsilon ,
+\left|\int_{\Gamma_\varepsilon}h(z)\,\mathrm dz\right|\le M\pi\varepsilon,
 $$
 
 从而
@@ -4901,7 +4901,7 @@ $$
 \lim _ {\varepsilon \rightarrow 0} \int_ {\Gamma_ {\varepsilon}} \frac {\mathrm{e} ^ {\mathrm{i} z}}{z} \mathrm{d} z = - \pi \mathrm{i}.
 $$
 
-在(3.13)中令 $\varepsilon\to0, r\to+\infty$ ，应用引理3.1，并结合(3.12)，就可看出积分 I 收敛，并且 $I=\frac{\pi}{2}$ .
+在(3.13)中令 $\varepsilon\to0, r\to+\infty$ ，应用引理3.1，并结合(3.12)，并由原点处可去及无穷远处狄利克雷判别法，知通常反常积分 I 收敛，并且 $I=\frac{\pi}{2}$ .
 
 例 3 后关于积分主值的说明也适用于例 4. 但这时不仅有无穷积分, 而且有涉及实轴上某些点的反常积分.
 
@@ -4933,7 +4933,7 @@ $$
 现在我们估计(4.2)中第三个积分. 我们有
 
 $$
-\left| \int_ {\Gamma_ {\varepsilon}} \frac {\mathrm{d} z}{(1 + z) (z ^ {\alpha}) _ {0}} \right| \leqslant \frac {\pi \varepsilon}{(1 - \varepsilon) \varepsilon^ {\alpha}} = \frac {\pi \varepsilon^ {1 - \alpha}}{1 - \varepsilon}.
+\left|\int_{\Gamma_\varepsilon}\frac{\mathrm dz}{(1+z)(z^\alpha)_0}\right|\le\frac{2\pi\varepsilon^{1-\alpha}}{1-\varepsilon}.
 $$
 
 因此
@@ -5052,7 +5052,7 @@ $$
 我们有
 
 $$
-\lim _ {z \to + \infty} z \cdot \frac {\left(\ln z\right) ^ {2}}{\left(1 + z\right) ^ {3}} = 0, \lim _ {z \to 0} z \cdot \frac {\left(\ln z\right) ^ {2}}{\left(1 + z\right) ^ {3}} = 0.
+\lim_{|z|\to\infty}z\frac{(\ln z)^2}{(1+z)^3}=0,\quad\lim_{z\to0}z\frac{(\ln z)^2}{(1+z)^3}=0\quad(0<\arg z<2\pi).
 $$
 
 于是与例1中一样，
@@ -5061,7 +5061,7 @@ $$
 \lim _ {r \rightarrow + \infty} \int_ {\Gamma_ {r}} \frac {(\ln z) ^ {2}}{(1 + z) ^ {3}} \mathrm{d} z = \lim _ {\varepsilon \rightarrow 0} \int_ {\Gamma_ {\varepsilon}} \frac {(\ln z) ^ {2}}{(1 + z) ^ {3}} \mathrm{d} z = 0.
 $$
 
-结合(4.3)及(4.4)，并且取 $\varepsilon \rightarrow 0, r \rightarrow +\infty$ 时的极限. 由于 $\int_0^{+\infty} \frac{\mathrm{d}x}{(1 + x)^3}$ 存在，可见(4.3)中的积分 $I$ 存在，并且我们有
+结合(4.4)及(4.5)，并且取 $\varepsilon \rightarrow 0, r \rightarrow +\infty$ 时的极限. 由于 $\int_0^{+\infty} \frac{\mathrm{d}x}{(1 + x)^3}$ 存在，可见(4.3)中的积分 $I$ 存在，并且我们有
 
 $$
 - 4 \pi \mathrm{i} I + 4 \pi^ {2} \int_ {0} ^ {+ \infty} \frac {\mathrm{d} x}{(1 + x) ^ {3}} = 2 \pi \mathrm{i} \mathrm{Res} \left(\frac {(\ln z) ^ {2}}{(1 + z) ^ {3}}, - 1\right).\tag{4.6}
@@ -5125,13 +5125,13 @@ $$
 最后, 求(4.9)右边的留数, 为此, 求所选取 $\sqrt[4]{z(1 - z)^3}$ 的分支在 $z = -1$ 的泰勒展式. 由于这一分支在 $z = -1$ 的值是 $\sqrt[4]{2}(1 + \mathrm{i})$ (第二章第7段例2), 所求展式是
 
 $$
-\begin{array}{r l} \sqrt [ 4 ]{z (1 - z) ^ {3}} & = \mathrm{e} ^ {\mathrm{i} \frac {\pi}{4}} [ 1 - (z + 1) ] ^ {\frac {1}{4}} [ 2 - (z + 1) ] ^ {\frac {3}{4}} \\ & = \sqrt [ 4 ]{2} (1 + \mathrm{i}) \left[ 1 - \frac {1}{4} (z + 1) - \frac {3}{3 2} (z + 1) ^ {2} + \dots \right] \times \\ & \left[ 1 - \frac {3}{8} (z + 1) - \frac {3}{1 2 8} (z + 1) ^ {2} + \dots \right] \\ & = \sqrt [ 4 ]{2} (1 + \mathrm{i}) \left[ 1 - \frac {5}{8} (z + 1) - \frac {3}{1 2 8} (z + 1) ^ {2} + \dots \right] ^ {(1)}, \end{array}
+\begin{aligned}\sqrt[4]{z(1-z)^3}&=e^{i\pi/4}(1-t)^{1/4}(2-t)^{3/4}\\&=2^{1/4}(1+i)(1-t/4-3t^2/32+O(t^3))\\&\quad\cdot(1-3t/8-3t^2/128+O(t^3))\\&=2^{1/4}(1+i)(1-5t/8-3t^2/128+O(t^3)),\quad t=z+1.\end{aligned}
 $$
 
 于是
 
 $$
-\mathrm{Res} \left(\frac {\sqrt [ 4 ]{z (1 - z) ^ {3}}}{(1 + z) ^ {3}}, - 1\right) = - \frac {3 \sqrt [ 4 ]{2}}{1 2 8} (1 + \mathrm{i}).
+\operatorname{Res}\left(\frac{\sqrt[4]{z(1-z)^3}}{(1+z)^3},-1\right)=-\frac{3\,2^{1/4}}{128}(1+i).
 $$
 
 代入(4.9)，最后求得 $I=\frac{3\sqrt[4]{2}}{64}\pi$ .
@@ -5146,7 +5146,7 @@ $$
 
 5. 亚纯函数的零点与极点的个数·鲁歇定理 在本节中, 我们应用留数来
 
-① 我们有 $[1 - (z + 1)]^{\frac{1}{4}}[2 - (z + 1)]^{\frac{3}{4}} = \sqrt[4]{8}\mathrm{e}^{i\frac{2k\pi + \pi}{4}}\left[1 - \frac{1}{4}(z + 1) + \dots \right]\times \left[1 - \frac{3}{8}(z + 1) + \dots \right].$ 由于所取分支在 $z = -1$ 的值是 $\sqrt[4]{2}(1 + \mathrm{i})$ ，我们可取 $k = 0$ 
+① 令 $t=z+1$，在 $t=0$ 取 $(1-t)^{1/4}$、$(2-t)^{3/4}$ 的正实值分支，再乘 $e^{i\pi/4}$，即得指定分支。
 
 解决有关零点与极点的个数的一些问题.
 
@@ -5192,7 +5192,7 @@ $$
 \frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {f ^ {\prime} (z)}{f (z)} \mathrm{d} z = N - P,\tag{5.3}
 $$
 
-在这里 N 及 P 分别表示 $f(z)$ 在 D 内零点及极点的总数, 而且每个 k 阶零点或极点分别算作 k 个零点或极点.
+这里 C 取关于 D 的正向（分段光滑），N 及 P 分别表示 $f(z)$ 在 D 内零点及极点的总数, 而且每个 k 阶零点或极点分别算作 k 个零点或极点.
 
 证 由引理 5.1, $f(z)$ 在 D 内至多只有有限个零点和极点. 设它们分别是 $\alpha_{1},\alpha_{2},\cdots,\alpha_{m}$ 和 $\beta_{1},\beta_{2},\cdots,\beta_{n}$ , 并且设它们的阶数分别是 $k_{1},k_{2},\cdots,k_{m}$ 和 $l_{1},l_{2},\cdots,l_{n}$ . 于是根据上述结果, 函数 $\frac{f'(z)}{f(z)}$ 在 D 内有一阶极点 $\alpha_{1},\alpha_{2},\cdots,\alpha_{m},\beta_{1},\beta_{2},\cdots,\beta_{n}$ . 而在这些点的留数分别是 $k_{1},k_{2},\cdots,k_{m},-l_{1},-l_{2},\cdots,-l_{n}$ . 显然, 在 D 内其他各点以及在 C 上, 函数 $\frac{f'(z)}{f(z)}$ 解析. 于是根据留数定理, 我们有
 
@@ -5202,7 +5202,7 @@ $$
 
 定理证完.
 
-(5.3)有简单的几何意义. 已设 $f(z)$ 在 $C$ 上没有极点和零点. 根据覆盖定理, 可以找到有限个不含 $f(z)$ 的圆盘覆盖 $C$ . 把这些圆盘沿着 $C$ 关于 $D$ 的正向排列成 $V_1, V_2, \cdots, V_{m'}$ (图 28). 在 $C$ 上取 $z_k \in V_{k-1} \cap V_k (k=1,2,3,\cdots,m';V_0 = V_{m'})$ . ①
+对每条边界分量 $C_j$，用不含 $f$ 的零点或极点且 $f$ 解析的开圆盘覆盖，沿参数路径作有限分段，每段子弧包含于一个圆盘内，在各圆盘上依次选取相容的局部对数分支。
 
 已知 $\frac{f'(z)}{f(z)}$ 是多值函数 $\ln f(z)$ 的导数. 在每个 $V_{k}$ 内, $\ln f(z)$ 可以分解成解析分支. 取定 $\ln f(z)$ 在 $z = z_{1}$ 的一值: $\ln |f(z_1)| + \mathrm{i} \arg f(z_1)$ , 其中 $\ln |f(z_1)|$ 表
 
@@ -5246,7 +5246,7 @@ $$
 于是
 
 $$
-\begin{array}{r l} \frac {1}{2 \pi \mathrm{i}} \int_ {C} \frac {f ^ {\prime} (z)}{f (z)} \mathrm{d} z & = \frac {1}{2 \pi \mathrm{i}} \sum_ {k = 1} ^ {m ^ {\prime}} \left[ g _ {k} (z _ {k + 1}) - g _ {k} (z _ {k}) \right] \\ & = \frac {1}{2 \pi \mathrm{i}} \sum_ {k = 1} ^ {m ^ {\prime}} \left[ \ln | f (z _ {k + 1}) | - \ln | f (z _ {k}) | \right] + \frac {1}{2 \pi} \sum_ {k = 1} ^ {m ^ {\prime}} \left[ \arg_ {k} f (z _ {k + 1}) - \arg_ {k} f (z _ {k}) \right] \\ & = \frac {1}{2 \pi} \left[ \arg_ {m ^ {\prime}} f (z _ {1}) - \arg_ {1} f (z _ {1}) \right] \\ & = \frac {1}{2 \pi} \Delta_ {C _ {j}} \arg f (z) \quad (z _ {m ^ {\prime} + 1} = z _ {1}), \end{array}
+\begin{array}{r l} \frac {1}{2 \pi \mathrm{i}} \int_{C_j} \frac {f ^ {\prime} (z)}{f (z)} \mathrm{d} z & = \frac {1}{2 \pi \mathrm{i}} \sum_ {k = 1} ^ {m ^ {\prime}} \left[ g _ {k} (z _ {k + 1}) - g _ {k} (z _ {k}) \right] \\ & = \frac {1}{2 \pi \mathrm{i}} \sum_ {k = 1} ^ {m ^ {\prime}} \left[ \ln | f (z _ {k + 1}) | - \ln | f (z _ {k}) | \right] + \frac {1}{2 \pi} \sum_ {k = 1} ^ {m ^ {\prime}} \left[ \arg_ {k} f (z _ {k + 1}) - \arg_ {k} f (z _ {k}) \right] \\ & = \frac {1}{2 \pi} \left[ \arg_ {m ^ {\prime}} f (z _ {1}) - \arg_ {1} f (z _ {1}) \right] \\ & = \frac {1}{2 \pi} \Delta_ {C _ {j}} \arg f (z) \quad (z _ {m ^ {\prime} + 1} = z _ {1}), \end{array}
 $$
 
 其中 $\Delta_{c_j}\arg f(z)$ 表示当 $z$ 沿 $C_j$ 按关于 $D$ 的正向绕行一周时， $\arg f(z)$ 连续变动的增量.这样，由定理5.1可得：
@@ -5417,11 +5417,11 @@ $$
 
 (8) $\int_{0}^{+\infty}\frac{\mathrm{e}^{ax}-\mathrm{e}^{-ax}}{\mathrm{e}^{\pi x}-\mathrm{e}^{-\pi x}}\mathrm{d}x$ ，其中 $-\pi < a < \pi$ ；
 
-[提示]从顶点为 $-X_{1}, X_{2}, X_{2} + 2\pi \mathrm{i}$ 以及 $-X_{1} + 2\pi \mathrm{i}(X_{1}, X_{2} > 0)$ 的矩形中挖去以0及i为心的小半圆盘及小圆盘. 考虑 $\frac{\mathrm{e}^{az}}{\mathrm{e}^{\pi z} - \mathrm{e}^{-\pi z}}$ 沿这区域边界的积分.
+[提示] 对 $F(z)=e^{az}/(e^{\pi z}-e^{-\pi z})$ 使用高度为 $i$ 的矩形，在底边0及顶边 $i$ 处分别向矩形内部挖去小半圆，利用 $F(z+i)=-e^{ia}F(z)$，然后取主值。
 
 (9) $\int_{0}^{+\infty}\frac{x}{\mathrm{e}^{\pi x}-\mathrm{e}^{-\pi x}}\mathrm{d}x;$ 
 
-[提示] 在上题所类似的矩形中, 只挖去以 O 为圆心的小半圆.
+[提示] 对上一题的参数 $a$ 在0处求导；用指数衰减及原点附近的有界性证明可在积分号下求导。
 
 (10) $\int_{0}^{+\infty}\frac{\sin^{2}x}{x^{2}}\mathrm{d}x;$ 
 
@@ -5433,7 +5433,7 @@ $$
 
 (12) $\int_{0}^{+\infty}\frac{dx}{1+x^{n}}$ 其中整数 $n\geqslant2$ ;
 
-[提示] 考虑第一象限内以半射线 $\arg z = 0$ 及 $\arg z = \frac{2\pi}{n}$ 为边界的扇形.
+[提示] 考虑以半射线 $\arg z = 0$ 及 $\arg z = \frac{2\pi}{n}$ 为边界的扇形.
 
 (13) $\int_0^{+\infty}\frac{\ln x}{x^2 - 1}\mathrm{d}x;$ 
 
@@ -5507,15 +5507,15 @@ $$
 
 (2) 用 $Z_{n}$ 及 Z 分别表示 $f_{n}(z)$ 及 $f(z)$ 在 D 内的零点集, 那么对于任何正整数 p,
 
-$Z\subset \overline{\bigcup_{n\geqslant p}Z_n}$ ，而且 $Z = \bigcap_{p = 1}^{+\infty}\overline{\bigcup_{n = p}Z_n}$ 
+$Z\subset\overline{\bigcup_{n\ge p}Z_n}^{\,D}$，且 $Z=\bigcap_{p=1}^{\infty}\overline{\bigcup_{n\ge p}Z_n}^{\,D}$（闭包在 $D$ 中取）。
 
-其中 $\bigcup_{n\geqslant p}Z_n$ 表示 $\bigcup_{n\geqslant p}Z_n$ 的闭包，即 $\bigcup_{n\geqslant p}Z_n$ 与其所有聚点组成的集的并集.
+这里 $\overline{\bigcup_{n\ge p}Z_n}^{\,D}$ 表示尾并集在 $D$ 中的相对闭包。
 
 *15. 应用辐角原理证明下列胡尔维茨定理：
 
 设 $\left\{f_{n}(z)\right\}$ 是在区域D内内闭一致收敛于 $f(z)$ 的解析函数列，且所有 $f_{n}(z)$ 在D内无零点.那么 $f(z)$ 在D内或者恒等于零，或者没有零点.
 
-[提示]假定 $f(z)$ 有孤立零点 $\alpha \in D$ . 作闭圆盘 $F = \{z: |z - \alpha| \leqslant n\} \subset D$ , 使 $\alpha$ 是 $f(z)$ 在 $D$ 中的唯一零点, 那么 $\frac{1}{2\pi\mathrm{i}} \int_{\partial F} \frac{f'(z)}{f(z)} \mathrm{d}z = 1$ , 由此得到矛盾.
+[提示] 若非恒零的 $f$ 在 $\alpha\in D$ 有 $m$ 阶孤立零点，取充分小闭圆盘 $F=\{|z-\alpha|\le r\}\subset D$，使 $\alpha$ 为其中唯一零点；则 $\frac1{2\pi i}\int_{\partial F}f'/f=m>0$。利用导数的内紧一致收敛得到矛盾。
 
 ## 第六章 保形映射
 
@@ -10456,7 +10456,7 @@ $$
 
 (2) $z = 2n\pi \mathrm{i}(n\in \mathbf{Z})$ 是 $f$ 的一阶极点； $\operatorname {Res}(f,2n\pi \mathrm{i}) = -1.$ 
 
-（3）以正实轴为割线，把 $f$ 相应于 $\sqrt{1} = \pm 1$ 的分支分别记作 $f_{1}$ 及 $f_{2}$ . $z = 1$ 是 $f_{1}$ 及 $f_{2}$ 的一阶极点； $\operatorname{Res}(f_1, 1) = -1, \operatorname{Res}(f_2, 1) = 1.$ 
+（3）以负实轴为割线，把 $f$ 相应于 $\sqrt{1} = \pm 1$ 的分支分别记作 $f_{1}$ 及 $f_{2}$ . $z = 1$ 是 $f_{1}$ 及 $f_{2}$ 的一阶极点； $\operatorname{Res}(f_1, 1) = -1, \operatorname{Res}(f_2, 1) = 1.$ 
 
 (4) z=1 是 f 的本质奇点; $\mathrm{Res}(f,1)=1$ .
 
@@ -10488,15 +10488,15 @@ $k \in Z$ 时, z = -1 是 $f_{k}$ 的一阶极点; $\mathrm{Res}(f_{k}, -1) = -(
 
 (2) 解法如本章第 3 段例 1, 求得积分值是 $2\pi/(1-a^{2})$ .
 
-（3）把已给积分化成 $\frac{1}{2}\int_0^\pi \frac{\mathrm{d}\theta}{(1 + 2a) - \cos\theta}$ . 如上题解法，求得积分值是 $\pi / 2\sqrt{a(a + 1)}$ 
+（3）把已给积分化成 $\int_0^\pi \frac{\mathrm{d}\theta}{(1 + 2a) - \cos\theta}$ . 如上题解法，求得积分值是 $\pi / 2\sqrt{a(a + 1)}$ 
 
 (4) 把 $ze^{\mathrm{i}z}/(z^{2}+1)$ 沿图 23 中半圆求积分并取极限, 求得本题的解是 $\pi/2e$ .
 
 （5）解法如本章第3段例4，求得积分的值是 $\pi (1 - 1 / e) / 2$ ，也可从本章第3段例4及上面题(4)中的结果直接推出本题的解.
 
-(6) 考虑多值函数 $\frac{\mathrm{Ln}z}{(z^2 + 1)^2}$ 或 $\frac{(\mathrm{Ln}z)^2}{(z^2 + 1)^2}$ , 解法如本章第4段例2, 求得已给积分的值是 $-\pi / 4$ .
+(6) 取上半平面对数分支 $0<\arg z<\pi$，沿上半圆及原点上方小半圆积分 $\ln z/(z^2+1)^2$，在 $i$ 留数为 $\pi/8+i/4$，实轴两段的和趋于 $2I+i\pi^2/4$，得 $I=-\pi/4$。
 
-(7) 解法如本章第 4 段例 1, 求得积分的值是 $\pi/2\sin(a\pi/2)$ .
+(7) 令 $t=x^2$，由第4段例1得 $\pi/[2\sin(a\pi/2)]$。
 
 (8) $[\tan (a / 2)] / 2.$ 
 
@@ -10506,7 +10506,7 @@ $k \in Z$ 时, z = -1 是 $f_{k}$ 的一阶极点; $\mathrm{Res}(f_{k}, -1) = -(
 
 (11) 考虑 $\left(\mathrm{e}^{\mathrm{i}z}-\mathrm{e}^{-z}\right)/z$ 沿扇形边界的积分,本题的答案是0.
 
-(12) $\pi/n\sin(\pi/n)$ . 
+(12) $\frac{\pi}{n\sin(\pi/n)}$ . 
 
 （13）解法如本章第4段例2，但在实轴下方应挖去以1为心的小半圆盘，本题答案是 $\pi^{2}/4$ .
 
@@ -10514,9 +10514,9 @@ $k \in Z$ 时, z = -1 是 $f_{k}$ 的一阶极点; $\mathrm{Res}(f_{k}, -1) = -(
 
 （15）解法如上题，这时有关函数不但有支点 $\pm 1$ ，而且有极点2，所求积分值是 $-\pi / \sqrt{3}$ 
 
-（16）只须求 $(1 + z + z^2)^{-1 / 2}$ 在 $\infty$ 的留数.当 $\operatorname {Re}z > 2$ 时，取函数相应于 $\arg (1 + z + z^2) = 0$ 的解析分支，所求积分值是 $2\pi \mathrm{i}$ ；当 $\operatorname {Re}z <   2$ 时，取函数相应于 $\arg (1 + z + z^2) = 2\pi$ 的解析分支，所求积分值是-2πi.作联结 $-\frac{1}{2}\pm \frac{\sqrt{3}}{2}\mathrm{i}$ 的线段，考虑围绕这线段的闭曲线的积分，也可得到本题的解.
+(16) 在 $|z|>1$ 的两个分支为 $\pm z^{-1}(1+z^{-1}+z^{-2})^{-1/2}$，括号幂在无穷远归一化为1，故逆时针积分为 $\pm2\pi i$。
 
-9. 考虑 $e^{-\frac{z^{2}}{2}}$ 的积分.
+9. (1) 对 $e^{-z^2}$ 使用角度 $\pi/4$ 的扇形；(2) 对 $e^{-z^2}$ 使用高度 $h$ 的矩形。
 
 10. 求 $\varphi(z)f'(z)/f(z)$ 在 $\alpha_{\mu}$ 及 $\beta_{\mu}$ 的留数.
 
@@ -10546,19 +10546,19 @@ $$
 
 使 $Z \subset A_{R}$ . 然后应用留数定理并取极限.
 
-14.（1）假定 $f(z)$ 在 $D$ 内有 $k(\geqslant 1)$ 阶零点.在 $D$ 内作以 $C = \{z:|z - z_0| = r\{(r\in (0,\infty))$ 为边界的圆盘，那么 $\forall n\in \{1,2,3,\dots \}$ 
+14. (1) 若 $f$ 有 $m$ 阶零点 $z_0$，取闭圆盘 $\overline{B(z_0,r)}\subset D$，使圆周上 $f$ 非零且盘内只有该零点。充分大 $n$ 时圆周上 $|f_n-f|<|f|$，鲁歇定理给 $f_n$ 也有 $m$ 个零点（计重数），矛盾。
 
 $$
-\frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {f ^ {\prime} (z)}{f (z)} \mathrm{d} z = k \neq 0, \text {而} \frac {1}{2 \pi \mathrm{i}} \int_ {c} \frac {f _ {n} ^ {\prime} (z)}{f _ {n} (z)} \mathrm{d} z = 0.
+\frac1{2\pi i}\int_C f'/f=m,\qquad \frac1{2\pi i}\int_C f_n'/f_n=m\quad(n\text{ 充分大，由鲁歇定理}).
 $$
 
-(2) 由(1)可导出: 若 $f(z_{0}) \neq 0 (z_{0} \in D)$ ，那么 $\forall p \in \{1, 2, \cdots\}$ ， $z_{0} \in Z_{n}$ 。因此
+(2) 对每个 $z_0\in Z$，任取足够小圆盘，鲁歇定理保证充分大的 $n$ 在盘内有零点，故 $z_0$ 属于每个尾并集的相对闭包。
 
 $$
-Z \subset \begin{array}{c c} \infty & \\ p = 1 & n \geqslant p \end{array} Z _ {n}.
+Z\subset\bigcap_{p\ge1}\overline{\bigcup_{n\ge p}Z_n}^{\,D}.
 $$
 
-反之，若 $z_{1}$ 属于上式右边的交集，即 $\forall p, z_{1} \in \mathbb{Z}_{n} \geqslant p$ . 如果 $z_{1}$ 是并集的聚点，那么 $\exists n_{k} \to \infty$ ，使 $f_{n_{k}}(z_{1}) = 0$ ，从而 $z_{1} \in Z$ . 如果 $z_{1} \in \text{某一 } Z_{n_{p}}(n_{p} > 0)$ ，那么 $f_{n_{p}}(z_{1}) = 0$ ，再由 $z_{1} \in \overline{\mathbb{Z}_{n}}_n$ . 如果 $z_{1} \in \text{某一 } Z_{n_{p+1}}(n_{p+1} \geqslant n_{p} + 1)$ ，那么 $f_{n_{p+1}}(z_{1}) = 0$ . 如此等等.
+反之，若 $z_1$ 属于右端，则可取 $n_j\ge j$ 和 $w_j\in Z_{n_j}$，使 $w_j\to z_1$。在 $z_1$ 的紧邻域，由一致收敛及连续性得到 $f(z_1)=\lim_j f_{n_j}(w_j)=0$。
 
 ## 习题六
 
