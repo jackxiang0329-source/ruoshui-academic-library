@@ -689,7 +689,7 @@ $$
 【例7】若 $|\beta| < 1$ ，证明：
 
 $$
-\left| \frac {\alpha - \beta}{1 - \overline {{\alpha}}   \beta} \right| \quad \left\{ \begin{array}{l l} = 1, & \text {当} | \alpha | = 1, \\ <   1, & \text {当} | \alpha | <   1, \\ > 1, & \text {当} | \alpha | > 1. \end{array} \right.
+\left|\frac{\alpha-\beta}{1-\bar\alpha\beta}\right|\begin{cases}=1,&|\alpha|=1,\\<1,&|\alpha|<1,\\>1,&|\alpha|>1,\ 1-\bar\alpha\beta\ne0.\end{cases}
 $$
 
 证：当 $|\alpha| = 1$ 时，
@@ -721,7 +721,7 @@ $$
 所以
 
 $$
-\frac {| \alpha - \beta |}{| 1 - \alpha \beta |} <   1.
+\frac{|\alpha-\beta|}{|1-\bar\alpha\beta|}<1.
 $$
 
 [方法二] 设 $x = \frac{\alpha - \beta}{1 - \overline{\alpha}\beta}, y = \frac{|\alpha| + |\beta|}{1 + |\alpha| |\beta|}$ ,
@@ -734,7 +734,7 @@ $$
 
 但由于 $|1 - \overline{\alpha}\beta| \leqslant 1 + |\overline{\alpha}||\beta| = 1 + |\alpha||\beta|$ ，所以 $1 - |x|^2 \geqslant 1 - y^2$ 。
 
-从而 $|x|^2 \leqslant |y|^2$ ，即 $|x| < y$ （ $\because$ 由假设 $y \geqslant 0$ ），
+从而 $|x|^2\le y^2$，且 $y\ge0$，故 $|x|\le y$。
 
 亦即 $\left|\frac{\alpha - \beta}{1 - \overline{\alpha}\beta}\right| \leqslant \frac{|\alpha| + |\beta|}{1 + |\alpha| |\beta|}$ .
 
