@@ -6175,7 +6175,7 @@ $$
 快速离散Fourier变换一般简称为快速Fourier变换(fast Fourier transformation)，简写为FFT，其算法目前有好几种，其一是对变换矩阵做分解。以 $N = 8$ 为例，对于式(5.15)，有
 
 $$
-X = \left(W_4W_3W_2W_1\right) \times x,
+X=\frac1N W_4W_3W_2W_1x,\qquad N=8.
 $$
 
 其中， $W_{1}, W_{2}, W_{3}, W_{4}$ 分别为
