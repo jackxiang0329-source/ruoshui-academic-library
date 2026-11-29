@@ -37,8 +37,22 @@ D_n=(\alpha-\beta)^{n-2}
 \]
 按分块上三角行列式公式直接得到上述结果。$n=2$ 时最后一块为空，结果为 $\lambda\alpha-ab$；$n=1$ 时原行列式仅为 $\lambda$。
 \subsection*{例1.1.2：伴随型行列式}
-前 $n-1$ 行主对角 $x$、上对角 $-1$，最后一行为
-$(a_n,a_{n-1},\ldots,a_2,x+a_1)$。按首列展开，只有第一行和最后一行两项可能非零。第一项为 $xD_{n-1}$；末项所对应余子式为上邻对角 $-1$ 组成的下三角阵，行列式为 $(-1)^{n-1}$，与代数余子式符号 $(-1)^{n+1}$ 相消。故 $D_n=xD_{n-1}+a_n$。从 $D_1=x+a_1$ 递推，得到 $D_n=x^n+a_1x^{n-1}+\cdots+a_n$。
+记题给行列式为
+\[
+ D_n(x)=\det\begin{pmatrix}
+ x&-1&0&\cdots&0\\
+ 0&x&-1&\ddots&\vdots\\
+ \vdots&\ddots&\ddots&\ddots&0\\
+ 0&\cdots&0&x&-1\\
+ a_n&a_{n-1}&\cdots&a_2&x+a_1
+ \end{pmatrix}.
+\]
+此示意阵按阶数截取，$n=1$ 时定义 $D_1=x+a_1$。当 $n\ge2$，按首列展开只有第一行和末行可能有非零贡献。第一项为 $xD_{n-1}$；末项余子式是主对角全为 $-1$ 的下三角阵，故贡献为 $(-1)^{n+1}a_n(-1)^{n-1}=a_n$。于是
+\[
+ D_n=xD_{n-1}+a_n
+     =x^n+a_1x^{n-1}+\cdots+a_n.
+\]
+若将行列式写为 $\det(xI-C)$，则 $C$ 的上邻对角全为1、末行为 $(-a_n,\ldots,-a_1)$，这正是一种伴随矩阵形式。因此该多项式也是 $C$ 的特征多项式。由于 $e_n,Ce_n,\ldots,C^{n-1}e_n$ 在逆序标准基下组成对角元全为1的上三角坐标阵，它们线性无关，故 $C$ 的最小多项式也等于 $D_n$。递推证明不需要 $x$ 非零。
 \subsection*{例1.1.3：不可约性}
 高清核对PDF第12页：末行从左至右为 $3,3^2,\ldots,3^{n-1},3^n+x$。由例1.1.2，
 \[
@@ -94,15 +108,36 @@ D=e_{n-1}(a_1,\ldots,a_n)\prod_{i<j}(a_j-a_i),
 \subsection*{例1.1.9：常系数特例}
 上一例取 $\alpha=\beta=1$，得 $D_n=n+1$。
 \subsection*{例1.1.10：连续整数 Vandermonde}
-节点 $1,2,\ldots,20$，故 $V=\prod_{k=1}^{19}k!$。
-因为 $k\le19<25$，$v_5(k!)=\lfloor k/5\rfloor$，故 $v_5(V)=0\cdot4+1\cdot5+2\cdot5+3\cdot5=30$。另一方面，仅因子2的一次贡献已有 $\sum_{k=1}^{19}\lfloor k/2\rfloor=90$，故 $v_2(V)\ge90>30$。末尾零数为 $\min(v_2(V),v_5(V))=30$。
-\subsection*{例1.1.11：带一个变量的 Vandermonde}
-首行节点 $x$，其余节点 $a_i$，设 $n-1$ 个 $a_i$ 互异。按行的 Vandermonde 公式，
+按节点递增、幂次递增的 Vandermonde 行列式公式，
 \[
-P(x)=\prod_{i=1}^{n-1}(a_i-x)
-\prod_{1\le i<j\le n-1}(a_j-a_i).
+ V=\prod_{1\le i<j\le20}(j-i)
+   =\prod_{j=2}^{20}(j-1)!
+   =\prod_{d=1}^{19}d^{20-d}.
 \]
-故根为 $a_1,\ldots,a_{n-1}$，最高次系数为 $(-1)^{n-1}\prod_{i<j}(a_j-a_i)$。
+记 $v_p$ 为整数的素因子 $p$ 的指数。每个差值 $d\le19$，其中只有 $5,10,15$ 被5整除且均不被25整除，故
+\[
+ v_5(V)=(20-5)+(20-10)+(20-15)=30.
+\]
+对素因子2，按2、4、8、16的倍数分别计数，
+\[
+\begin{aligned}
+ v_2(V)&=\sum_{j=1}^{4}\sum_{\substack{1\le d\le19\\2^j\mid d}}(20-d)\\
+       &=90+40+16+4=150.
+\end{aligned}
+\]
+因此末尾连续零的数量为 $\min(v_2(V),v_5(V))=30$。亦可用 Legendre 公式 $v_5(k!)=\lfloor k/5\rfloor$ 计算同一结果。行列式若因节点次序改变而变号，末尾零的数量仍由其绝对值决定。
+\subsection*{例1.1.11：带一个变量的 Vandermonde}
+设首行节点为 $x$，其余 $n-1$ 个节点 $a_i$ 互异，各行按幂次 $0,1,\ldots,n-1$ 排列。对变量 $x$ 而言，该行列式 $P(x)$ 的次数至多为 $n-1$；令 $x=a_i$ 时有重复行，故每个 $a_i$ 都是根。沿首行展开，$x^{n-1}$ 的系数恰为 $(-1)^{1+n}$ 乘以其余节点的 $(n-1)$ 阶 Vandermonde 行列式，即
+\[
+ [x^{n-1}]P(x)=(-1)^{n-1}
+ \prod_{1\le i<j\le n-1}(a_j-a_i)\ne0.
+\]
+因此次数恰为 $n-1$，得到
+\[
+ P(x)=\prod_{i=1}^{n-1}(a_i-x)
+      \prod_{1\le i<j\le n-1}(a_j-a_i).
+\]
+所有 $a_i$ 均为单根，不存在其他根。若固定节点中已有重合，则不论 $x$ 取何值，原阵都存在重复行，$P$ 恒为零，此时不能再断言次数恰为 $n-1$。$n=1$ 时为空乘积1，无根。
 \subsection*{例1.1.12：齐次节点}
 矩阵共有 $n+1$ 行，每行是 $(a_i^n,a_i^{n-1}b_i,\ldots,b_i^n)$。当每个 $a_i\ne0$ 时，逐行提出 $a_i^n$，剩余行为 $(1,t_i,\ldots,t_i^n)$，其中 $t_i=b_i/a_i$。因此
 \[
@@ -156,7 +191,17 @@ P(x)=\prod_{i=1}^{n-1}(a_i-x)
 \subsection*{例1.2.3--1.2.4：双侧 Schur 补}
 当 $D$ 可逆时，同理块消元得到 $\det D\det(A-BD^{-1}C)$。具体地，右乘 $\begin{psmallmatrix}I&0\\-D^{-1}C&I\end{psmallmatrix}$，得到 $\begin{psmallmatrix}A-BD^{-1}C&B\\0&D\end{psmallmatrix}$，右因子的行列式为1，故结论成立。当 $A,D$ 均可逆时两式相等；不要求块之间交换。若两对角块都奇异，不能直接使用含逆的公式，例如 $A=D=0,B=C=I_n$ 时原分块矩阵反而可逆，行列式为 $(-1)^n$。
 \subsection*{例1.2.5：矩阵行列式引理}
-若 $A$ 可逆，则 $\det(A+uv^{\mathsf T})=\det A(1+v^{\mathsf T}A^{-1}u)$。证明：令 $w=A^{-1}u$，提取 $A$ 后计算 $\det(I+wv^{\mathsf T})$。按列多线性展开，选择两列或更多更新列的项含成比例的列，故为零；不更新的项为1，第 $j$ 列单独更新的项为 $v_jw_j$。所以该行列式为 $1+\sum_j v_jw_j$，即所求。
+设 $A$ 为 $n$ 阶方阵，$u,v$ 为 $n$ 维列向量。若 $A$ 可逆，令 $w=A^{-1}u$，则 $A+uv^{\mathsf T}=A(I+wv^{\mathsf T})$。后一个矩阵的第 $j$ 列为 $e_j+v_jw$。按列多线性展开，更新两列或更多列时因列相关而贡献为零；不更新的贡献为1，只更新第 $j$ 列的贡献为 $v_jw_j$。故
+\[
+ \det(A+uv^{\mathsf T})
+ =\det A(1+v^{\mathsf T}A^{-1}u).
+\]
+若 $c=1+v^{\mathsf T}A^{-1}u$，则更新后矩阵可逆当且仅当 $c\ne0$。此时直接乘法验证
+\[
+ (A+uv^{\mathsf T})^{-1}
+ =A^{-1}-\frac{A^{-1}uv^{\mathsf T}A^{-1}}{c}.
+\]
+若 $c=0$，则 $w\ne0$，且 $(A+uv^{\mathsf T})w=0$；秩一扰动至多使秩下降1，故此时核恰为 $Fw$、秩为 $n-1$。若 $A$ 本身奇异，则含逆的公式不适用，但沿原列展开仍给出无逆版本 $\det(A+uv^{\mathsf T})=\det A+v^{\mathsf T}\operatorname{adj}(A)u$。
 \subsection*{例1.2.6：秩一矩阵的谱}
 令 $M=uv^{\mathsf T}\ne0$，$n\ge2$，则 $M^2=(v^{\mathsf T}u)M$，其特征多项式为 $t^{n-1}(t-v^{\mathsf T}u)$。设 $c=v^{\mathsf T}u$，则 $M$ 的像为 $L(u)$、核为 $\ker v^{\mathsf T}$，维数分别为1和 $n-1$。若 $c\ne0$，两空间交为零，且 $Mu=cu$、$M$ 在核上为零，故有特征基，最小多项式为 $t(t-c)$。若 $c=0$，则 $M^2=0$ 但 $M\ne0$，最小多项式为 $t^2$，不能对角化。
 \subsection*{例1.2.7：谱平移}
@@ -398,9 +443,16 @@ $(-1)^n\det B\det(B-AB^{-1}A)=\det B\det(AB^{-1}A-B)$。
 另一种不求逆的核验：$A+tee^{\mathsf T}=2I_4+(t-1)ee^{\mathsf T}$，其在 $e$ 方向的特征值为 $4t-2$，其余三个特征值均为2，故行列式为 $8(4t-2)=-16+32t$。一次项系数恰为所求余子式和，与前法一致。
 \section{例题（PDF第34--37页）}
 \subsection*{例1.4.1：列线性组合与行列式}
-原题 $A=(\alpha_1,\alpha_2,\alpha_3)$、$B=(\alpha_1+\alpha_2,2\alpha_1+k\alpha_2+3\alpha_3,\alpha_3)$。写 $B=AC$，其中
-$C=\begin{pmatrix}1&2&0\\1&k&0\\0&3&1\end{pmatrix}$。
-由 $\det A=1,\det B=3$ 得 $k-2=3$，即 $k=5$。
+按原题令 $A=(\alpha_1,\alpha_2,\alpha_3)$，$B=(\alpha_1+\alpha_2,2\alpha_1+k\alpha_2+3\alpha_3,\alpha_3)$。各新列相对于原列基的坐标组成矩阵
+\[
+ C=\begin{pmatrix}1&2&0\\1&k&0\\0&3&1\end{pmatrix},
+ \qquad B=AC.
+\]
+沿 $C$ 的第三列展开，$\det C=k-2$。由 $\det A=1,\det B=3$ 得 $3=\det A\det C=k-2$，故 $k=5$。此时
+\[
+ C^{-1}=\frac13\begin{pmatrix}5&-2&0\\-1&1&0\\3&-3&3\end{pmatrix}.
+\]
+由 $A=BC^{-1}$ 还可将原三列反向表示为新三列的线性组合。若只要求 $B$ 可逆，则条件是 $k\ne2$；这里使用 $\det A=1$ 保证原列向量是一组基。
 \subsection*{例1.4.2：十阶移位矩阵}
 矩阵 $A$ 的上邻对角全为1，左下角为 $10^{10}$，其余为零。在 $\lambda I-A$ 的 Leibniz 展开中，若某行选择非对角位置，则下一行的对角列已被占用，迫使后续各行都选择非对角位置；沿循环最终得到唯一的十轮换。因此只有恒等排列和十轮换可能贡献非零项。恒等项为 $\lambda^{10}$，十轮换的符号为 $(-1)^9$，其元素乘积为 $(-1)^{10}10^{10}$，故
 \[
@@ -472,14 +524,41 @@ x=\begin{pmatrix}1\\3/2\\1/2\end{pmatrix}
 +t\begin{pmatrix}1\\1\\-2\end{pmatrix}.
 \]
 \subsection*{例2.1.11：列向量关系求通解}
-原题 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，后3列无关且 $\alpha_1=2\alpha_2-\alpha_3$，右端为 $b=\sum_{i=1}^4\alpha_i$。全一向量为特解，而 $(1,-2,1,0)^{\mathsf T}$ 为非零齐次解，因秩为3，核维数为1。因此通解为
+原题 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，其中后3列线性无关且 $\alpha_1=2\alpha_2-\alpha_3$，右端为 $b=\sum_{i=1}^4\alpha_i=3\alpha_2+\alpha_4$。将第一列关系代入 $Ax=b$ 得
 \[
-x=(1,1,1,1)^{\mathsf T}+t(1,-2,1,0)^{\mathsf T},\qquad t\in\mathbb R.
+ (2x_1+x_2-3)\alpha_2+(-x_1+x_3)\alpha_3
+ +(x_4-1)\alpha_4=0.
 \]
+由后3列无关，三个系数分别为零，即 $x_2=3-2x_1,x_3=x_1,x_4=1$。令 $x_1=1+t$，得到通解
+\[
+ x=(1,1,1,1)^{\mathsf T}+t(1,-2,1,0)^{\mathsf T}.
+\]
+这里 $t\in\mathbb R$。由于 $r(A)=3$，核维数为1，所给方向确实是基础解系，且每个参数对应唯一解。代入原列关系可直接验证整个仿射直线均为解，而非仅验证一个特解。
 \subsection*{例2.1.12：两个特解与一维核}
-由 $\eta_1+\eta_2=(6,0,2)^{\mathsf T}$、$\eta_1+3\eta_2=(12,-2,6)^{\mathsf T}$ 得 $\eta_1=(3,1,0)^{\mathsf T}$、$\eta_2=(3,-1,2)^{\mathsf T}$。两解之差非零，秩2保证核维数1。基础解系可取 $(0,-1,1)^{\mathsf T}$，通解为 $(3,1,0)^{\mathsf T}+t(0,-1,1)^{\mathsf T}$。
+将题给两个向量等式相减，得到
+\[
+ 2\eta_2=(6,-2,4)^{\mathsf T},
+ \quad \eta_2=(3,-1,2)^{\mathsf T}.
+\]
+代回第一式得 $\eta_1=(3,1,0)^{\mathsf T}$。两者同为非齐次系统 $Ax=b$ 的解，所以 $\eta_2-\eta_1=(0,-2,2)^{\mathsf T}$ 为非零齐次解。题设 $r(A)=2$ 且未知量为3个，故核维数为1，可取 $v=(0,-1,1)^{\mathsf T}$ 为核基。原系统的全部解为
+\[
+ x=\eta_1+tv=(3,1-t,t)^{\mathsf T},\qquad t\in\mathbb R.
+\]
+其必要性来自任意两个特解之差属于核，充分性由 $A\eta_1=b,Av=0$ 验证。亦可将解集写成两条独立的仿射坐标约束 $x_1=3,x_2+x_3=1$；后者与参数式完全等价。
 \subsection*{例2.1.13：由解的线性组合确定仿射平面}
-记题给三向量 $u=(1,5,4,-15)^{\mathsf T},v=(1,4,3,-13)^{\mathsf T},w=(2,3,0,-3)^{\mathsf T}$。由于 $Au=Av=2\beta,Aw=\beta$，可取 $u/2$ 为特解；$u-v=(0,1,1,-2)^{\mathsf T}$、$2w-u=(3,1,-4,9)^{\mathsf T}$ 是两个独立齐次解。秩为2，故它们构成核基，通解 $x=u/2+s(u-v)+t(2w-u)$。
+记题给三向量 $u=(1,5,4,-15)^{\mathsf T},v=(1,4,3,-13)^{\mathsf T},w=(2,3,0,-3)^{\mathsf T}$，满足 $Au=Av=2\beta,Aw=\beta$。取特解 $u/2$，并构造齐次解
+\[
+ p=u-v=(0,1,1,-2)^{\mathsf T},\qquad
+ q=2w-u=(3,1,-4,9)^{\mathsf T}.
+\]
+由 $Ap=0,Aq=0$ 知两者属于核。取它们的前两个坐标组成二阶子式，行列式为 $-3\ne0$，故两向量独立。题设 $r(A)=2$，未知量为4个，所以核维数为2，$p,q$ 构成一组基。因此通解为
+\[
+ x=\begin{pmatrix}1/2\\5/2\\2\\-15/2\end{pmatrix}
+ +s\begin{pmatrix}0\\1\\1\\-2\end{pmatrix}
+ +t\begin{pmatrix}3\\1\\-4\\9\end{pmatrix},
+ \qquad s,t\in\mathbb R.
+\]
+反向代入 $A$ 可验证任意参数确为解。取 $s=0,t=1/2$ 时得到原给的 $w$，亦与 $Aw=\beta$ 一致。
 \subsection*{例2.1.14：三个特解的加权平均}
 题给 $\alpha_1+\alpha_2+\alpha_3=(3,0,0,0)^{\mathsf T}$、$2\alpha_1+3\alpha_2=(5,2,2,0)^{\mathsf T}$。分别除以3、5得特解 $(1,0,0,0)^{\mathsf T},(1,2/5,2/5,0)^{\mathsf T}$。两者差为非零核向量。秩3，通解为 $(1,t,t,0)^{\mathsf T}$。
 \subsection*{例2.1.15：行和为零且秩为 n-1}
@@ -815,11 +894,18 @@ $(x_1,x_2,x_3,x_4,x_5,x_6,x_7)
 \subsection*{例2.4.11：配对和与末尾循环项}
 原题列为 $\alpha_1+\alpha_2,\alpha_3+\alpha_4,\ldots,\alpha_{s-1}+\alpha_s,\alpha_s+\alpha_1$，配对列表隐含 $s$ 为偶数。若 $s\ge4$，取任一线性关系，比较 $\alpha_2,\alpha_3,\ldots,\alpha_{s-1}$ 的系数可依次确定各配对项系数为零，再比较 $\alpha_1$ 或 $\alpha_s$ 得末项系数为零，故独立。若 $s=2$，两项相等，故相关；原题若未排除该情形，应保留此例外。
 \subsection*{例2.4.12：循环向量基下的矩阵}
-题设 $P=(x,Ax,A^2x)$ 可逆。利用 $A^3x=3Ax-2A^2x$，得到
+题设三个向量 $x,Ax,A^2x$ 构成基，故列矩阵 $P=(x,Ax,A^2x)$ 可逆。利用 $A^3x=3Ax-2A^2x$，得到
 \[
- AP=P\begin{pmatrix}0&0&0\\1&0&3\\0&1&-2\end{pmatrix}=PB.
+ AP=(Ax,A^2x,3Ax-2A^2x)
+   =P\begin{pmatrix}0&0&0\\1&0&3\\0&1&-2\end{pmatrix}=PB.
 \]
-故 $A=PBP^{-1}$，$\det(A+I)=\det(B+I)=-4$。亦可由特征多项式 $t(t-1)(t+3)$ 得到三个特征值 $0,1,-3$，代入乘积验证。
+故 $P^{-1}AP=B$，从而
+\[
+ \det(A+I)=\det(B+I)
+ =\det\begin{pmatrix}1&0&0\\1&1&3\\0&1&-1\end{pmatrix}
+ =-1-3=-4.
+\]
+另由 $\chi_B(t)=t(t^2+2t-3)=t(t-1)(t+3)$，可知 $A$ 的三个特征值为 $0,1,-3$，所以 $(0+1)(1+1)(-3+1)=-4$，与直接行列式法一致。由于循环基的前三项无关，任何次数小于3的非零多项式都不能消去 $x$，故 $A$ 的最小多项式恰等于 $\chi_B$。在实数域上该式无重根，因而 $A$ 还可对角化。
 \subsection*{例2.4.13：高次幂向量替换}
 左乘 $A$ 得 $A^4\alpha=3A^2\alpha-2A^3\alpha=-6A\alpha+7A^2\alpha$。因此 $(\alpha,A\alpha,A^4\alpha)=(\alpha,A\alpha,A^2\alpha)\begin{pmatrix}1&0&0\\0&1&-6\\0&0&7\end{pmatrix}$，在通常实数或复数域上换列矩阵行列式7非零，故可逆。若推广到特征7的域则结论不成立：此时 $A^4\alpha=-6A\alpha=A\alpha$，所以新组三向量中有两项相同。若原三向量独立，新组恰有秩2。
 \subsection*{例2.4.14：循环相邻和的奇偶性}
