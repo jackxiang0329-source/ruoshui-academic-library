@@ -15,6 +15,10 @@
 | X–ENS 数学口试习题集（代数三卷、分析两卷） | Serge Francinou、Hervé Gianella、Serge Nicolas | [工程](francinou-gianella-nicolas-oraux-x-ens-zh/) · [五卷目录](francinou-gianella-nicolas-oraux-x-ens-zh/README.md) · [进度及质检](francinou-gianella-nicolas-oraux-x-ens-zh/progress.md) |
 | 代数与分析：大学一年级数学教程及习题详解（第2版） | Stéphane Balac、Frédéric Sturm | [工程](balac-sturm-algebre-analyse-zh/) · [主稿](balac-sturm-algebre-analyse-zh/main.tex) · [进度与质检](balac-sturm-algebre-analyse-zh/progress.md) |
 | 分析与代数：大学二年级数学教程、习题详解及 Maple 示例 | Stéphane Balac、Laurent Chupin | [工程](balac-chupin-analyse-algebre-zh/) · [主稿](balac-chupin-analyse-algebre-zh/main.tex) · [进度与质检](balac-chupin-analyse-algebre-zh/progress.md) |
+| 1850 道数学口试习题 | Luc Moisotte | [工程](moisotte-1850-exercices-zh/) · [主稿](moisotte-1850-exercices-zh/main.tex) · [进度与质检](moisotte-1850-exercices-zh/progress.md) |
+| 数学分析习题集（MPSI） | David Delaunay | [工程](delaunay-exercices-analyse-zh/) · [主稿](delaunay-exercices-analyse-zh/main.tex) · [进度与质检](delaunay-exercices-analyse-zh/progress.md) |
+| 代数与概率论（第3版） | Xavier Gourdon | [工程](gourdon-algebre-probabilites-zh/) · [主稿](gourdon-algebre-probabilites-zh/main.tex) · [进度与质检](gourdon-algebre-probabilites-zh/progress.md) |
+| 数学分析（第3版） | Xavier Gourdon | [工程](gourdon-analyse-zh/) · [主稿](gourdon-analyse-zh/main.tex) · [进度与质检](gourdon-analyse-zh/progress.md) |
 
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
