@@ -2236,4 +2236,309 @@ $G(\omega)=2(1-\cos\omega)/\omega^2$，其中 $G(0)=1$。
 原解第二个一维变换漏写分母平方，且反演末项把 $y$ 误写为 $x$；
 现已统一变量并恢复正确归一化。
 
+
+\chapter{拉普拉斯变换}
+\section{知识体系与适用条件}
+% source.md 12342--12607
+对定义在 $t\ge0$ 的局部可积函数 $f$，若存在 $M,c$ 使
+$|f(t)|\le Me^{ct}$ 对充分大的 $t$ 成立，则
+\[
+ F(s)=\mathcal L[f](s)=\int_0^\infty f(t)e^{-st}\,\mathrm dt
+\]
+在 $\operatorname{Re}s>c$ 绝对收敛且全纯。这是充分条件，不要求收敛域恰为该半平面。
+在因果分布约定中从 $0^-$ 计入原点冲激，故 $\mathcal L[\delta]=1$。
+普通函数的经典导数与因果零延拓的分布导数须区分：
+后者在原点及内部跳跃点可能产生冲激。
+在相应增长与正则条件下，
+\[
+\begin{aligned}
+ \mathcal L[f^{(n)}]&=s^nF-\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0+),\\
+ \mathcal L[t^nf]&=(-1)^n F^{(n)},\\
+ \mathcal L[e^{at}f(t)]&=F(s-a),\\
+ \mathcal L[f(at)]&=a^{-1}F(s/a)\quad(a>0),\\
+ \mathcal L[H(t-b)f(t-b)]&=e^{-bs}F(s)\quad(b\ge0),\\
+ \mathcal L\left[\int_0^t f(\tau)\,\mathrm d\tau\right]&=F(s)/s.
+\end{aligned}
+\]
+第一式对普通函数要求相应阶数的局部绝对连续性及无穷远边界项消失；
+若函数存在内部跳跃，应额外计入跳跃项或改用分布导数。
+若 $f(t)/t$ 在原点附近绝对可积，则沿实方向积分有
+\[
+ \mathcal L[f(t)/t](s)=\int_0^\infty F(s+u)\,\mathrm du.
+\]
+其证明由 Fubini 定理和 $\int_0^\infty e^{-ut}\mathrm du=1/t$ 得出。
+若 $f$ 为周期 $T>0$ 的局部可积函数，在 $\operatorname{Re}s>0$ 有
+\[
+ F(s)=\frac{\int_0^T f(t)e^{-st}\,\mathrm dt}{1-e^{-sT}},
+\]
+由各周期积分的绝对收敛几何级数得到。
+对因果卷积 $(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,\mathrm d\tau$，
+在共同的绝对收敛半平面内 $\mathcal L[f*g]=FG$。
+
+对 $\alpha>-1$，Gamma 积分给
+$\mathcal L[t^\alpha]=\Gamma(\alpha+1)s^{-\alpha-1}$，
+其中幂函数在右半平面取正实轴为正的解析支。
+Bromwich 反演在适当的反演条件下写为
+\[
+ f(t)=\frac1{2\pi\ii}\int_{\gamma-\ii\infty}^{\gamma+\ii\infty}
+ F(s)e^{st}\,\mathrm ds
+\]
+（沿竖线作对称截断），$\gamma$ 须在收敛半平面内。
+若采用留数法闭合路径，还须验证辅助路径积分消失；
+含分支点、割线、延迟指数时，不能无条件只加有限极点的留数。
+双边变换 $\int_{\R}f(t)e^{-st}\mathrm dt$ 的收敛域通常为竖直条带，
+同一个代数表达式在不同收敛域可能有不同逆变换。例如
+$1/(s-a)$ 在 $\operatorname{Re}s>a$ 对应 $e^{at}H(t)$，
+在 $\operatorname{Re}s<a$ 对应 $-e^{at}H(-t)$。
+初值定理在普通函数具有有限右初值且满足变换条件时给
+$f(0+)=\lim_{s\to+\infty}sF(s)$；
+终值定理须先确认极限存在，或对有理频谱验证 $sF(s)$ 的全部极点均严格位于左半平面。
+仅求得 $\lim_{s\to0}sF(s)$ 并不能排除持续振荡或发散解。
+
+\section{典型例题剖析：例8.1--8.6}
+% source.md 12608--12885
+\paragraph{例8.1　四个 Laplace 变换}
+(1) $\mathcal L[t^2e^{3t}]=2/(s-3)^3$，收敛域 $\operatorname{Re}s>3$。
+可由 Gamma 积分或对 $(s-3)^{-1}$ 求两次导数得到。
+(2) $\mathcal L[e^{-2t}\sin4t]=4/[(s+2)^2+16]$，
+$\operatorname{Re}s>-2$。
+(3) 分别变换指数衰减的正弦与余弦：
+\[
+ \mathcal L[e^{-2t}(3\cos6t-5\sin6t)]
+ =\frac{3(s+2)-30}{(s+2)^2+36}.
+\]
+(4) 先变换 $\cos2t$，再对像函数求两次导数，
+\[
+ \mathcal L[t^2\cos2t]
+ =\frac{\mathrm d^2}{\mathrm ds^2}\frac{s}{s^2+4}
+ =\boxed{\frac{2s(s^2-12)}{(s^2+4)^3}}.
+\]
+后式的收敛域为 $\operatorname{Re}s>0$。
+
+\paragraph{例8.2　两个实积分}
+(1) 对 $1/(s^2+1)$ 求负导数并取 $s=3$，
+\[
+ \int_0^\infty te^{-3t}\sin t\,\mathrm dt
+ =\frac{2\cdot3}{(3^2+1)^2}=\frac3{50}.
+\]
+(2) 利用
+$(e^{-3t}-e^{-6t})/t=\int_3^6 e^{-ut}\,\mathrm du$，
+被积函数非负，可由 Tonelli 定理交换次序：
+\[
+ \int_0^\infty\frac{e^{-3t}-e^{-6t}}t\,\mathrm dt
+ =\int_3^6\frac{\mathrm du}u=\log2.
+\]
+该差值消除了原点处的 $1/t$ 奇异性；两项不能分别作为普通积分计算。
+
+\paragraph{例8.3　六个逆变换}
+以下均为单边（因果）逆变换。
+(1) 由线性性，$4/(s-2)-3s/(s^2+16)+5/(s^2+4)$ 对应
+$4e^{2t}-3\cos4t+(5/2)\sin2t$。
+(2) 部分分式
+\[
+ \frac{3s+1}{(s-1)(s^2+1)}
+ =\frac2{s-1}+\frac{-2s+1}{s^2+1}
+\]
+给 $2e^t-2\cos t+\sin t$。
+(3) $\frac{3s+7}{(s-3)(s+1)}=\frac4{s-3}-\frac1{s+1}$，
+故 $4e^{3t}-e^{-t}$。
+(4) $\frac1{s(s^2+4)}=\frac14(\frac1s-\frac{s}{s^2+4})$，
+故 $(1-\cos2t)/4$。
+(5) 由
+\[
+ \frac1{s^3(s+1)}=\frac1{s^3}-\frac1{s^2}+\frac1s-\frac1{s+1},
+\]
+得 $t^2/2-t+1-e^{-t}$。
+(6) 对 $1/[(s+1)^2+1]$ 求负导数，
+得到 $\mathcal L[te^{-t}\sin t]=2(s+1)/[(s+1)^2+1]^2$，
+故题设逆变换为 $te^{-t}\sin t/2$。
+这些答案均可通过逐项正变换还原原有分式，不依赖未经验证的闭合路径。
+
+\paragraph{例8.4　用参数变换计算实积分}
+令 $g(t)=\int_0^\infty\sin(tx)/[x(1+x^2)]\,\mathrm dx$，$t\ge0$。
+对于实数 $s>0$，用 $|\sin(tx)|\le\min(tx,1)$，
+分别在 $0<x<1$ 与 $x\ge1$ 上估计，
+\[
+ \int_0^\infty e^{-st}\int_0^\infty
+ \frac{|\sin(tx)|}{x(1+x^2)}\,\mathrm dx\,\mathrm dt<\infty.
+\]
+故可交换积分次序，
+\[
+ \mathcal L[g](s)
+ =\int_0^\infty\frac{\mathrm dx}{(1+x^2)(s^2+x^2)}
+ =\frac\pi{2s(s+1)}.
+\]
+最后一步由部分分式和 $\int_0^\infty(x^2+a^2)^{-1}\mathrm dx=\pi/(2a)$；
+$s=1$ 时取连续极限。
+反演得 $g(t)=\frac\pi2(1-e^{-t})$。
+所以
+\[
+ \boxed{\int_0^\infty\frac{\sin x}{x(1+x^2)}\,\mathrm dx
+ =\frac\pi2(1-e^{-1})}.
+\]
+
+\paragraph{例8.5　Volterra 积分方程}
+题设 $y=t^2+\sin*y$。取变换得
+$Y=2/s^3+Y/(s^2+1)$，
+所以 $Y=2(s^2+1)/s^5$，
+\[
+ \boxed{y=t^2+t^4/12}.
+\]
+独立验证：令 $v=\sin*y$，则 $v''+v=y$、$v(0)=v'(0)=0$。
+原方程等价于 $v''=t^2$，故 $v=t^4/12$。
+这也证明连续解的唯一性。
+
+\paragraph{例8.6　两个微分方程初值问题}
+(1) 对 $y''-y'-6y=2$、$y(0)=1,y'(0)=0$，
+\[
+ (s^2-s-6)Y=s-1+2/s,\qquad
+ Y=-\frac1{3s}+\frac{8}{15(s-3)}+\frac{4}{5(s+2)}.
+\]
+故
+$y=-1/3+(8/15)e^{3t}+(4/5)e^{-2t}$。
+代回得常数项 $2$，其余两项为齐次解，
+且 $y(0)=1,y'(0)=0$。
+(2) 对 $y''+ty'-y=0$、$y(0)=0,y'(0)=1$，
+使用 $\mathcal L[ty']=-(sY)'$，有
+\[
+ s^2Y-1-2Y-sY'=0.
+\]
+即 $Y'+(2/s-s)Y=-1/s$。
+在正实轴乘积分因子 $s^2e^{-s^2/2}$，得到
+$(s^2e^{-s^2/2}Y)'=-se^{-s^2/2}$，
+故 $Y=(1+Ce^{s^2/2})/s^2$。
+普通指数阶函数的变换在 $s\to+\infty$ 时趋于零，
+因此 $C=0$。反演得 $\boxed{y(t)=t}$。
+直接代入及常微分方程初值唯一性定理亦可验证。
+
+\section{第八章测试题逐项详解}
+% source.md 12886--13214
+\subsection{第1题：十二个单项选择}
+\begin{enumerate}
+\item \textbf{A。} 由频移得 $5/[(s+1)^2+25]$。
+\item \textbf{C。} 将 $s$ 替换为 $s-1$，得 $1/[(s-1)\sqrt s]$，
+分支在 $\operatorname{Re}s>1$ 取正实轴为正。
+\item \textbf{B。} 由 $-F'=2s/(s^2+1)^2$ 得
+$F=1/(s^2+1)+C$，普通函数的变换沿正实轴趋零，故 $C=0$。
+即 $f=\sin t$ 几乎处处，从而 $\mathcal L[e^{-t}f(2t)]=2/[(s+1)^2+4]$。
+若允许任意分布，原条件可能遗留原点冲激项。
+\item \textbf{D}（$a\ge0$）。延迟性质给 $e^{-as}/s^2$。
+若 $a<0$，原函数在 $t\ge0$ 为 $t-a$，变换为 $s^{-2}-a/s$，
+故参数条件不可省略。
+\item \textbf{A。} 先反演 $(s-2)^{-4}$ 得 $t^3e^{2t}/6$，
+再延迟五个时间单位。
+\item \textbf{D。} 计算三个简单极点的部分分式系数：
+$-1/6,-4/3,7/2$，对应 $-e^{-t}/6-4e^{2t}/3+7e^{3t}/2$。
+\item \textbf{B。} $-5/[(s+1)^2+25]$ 对应 $-e^{-t}\sin5t$。
+\item \textbf{按题面无正确选项。} 若 $T>0$，
+$(1-e^{sT})/(s+1)$ 在正实轴指数增长，不是普通因果函数的单边变换。
+若指数实际为 $-sT$，则逆变换为
+$e^{-t}H(t)-e^{-(t-T)}H(t-T)$，对应 C。
+不得把正指数擅自当作延迟。原页待核。
+\item \textbf{D。} $s^2/(s^2+1)=1-1/(s^2+1)$，
+因果逆变换为 $\delta(t)-H(t)\sin t$。
+\item \textbf{C。} $e^{-(s-2)}/(s+2)=e^2e^{-s}/(s+2)$，
+对应 $e^2e^{-2(t-1)}H(t-1)=e^{-2(t-2)}H(t-1)$。
+\item \textbf{B。} 对非负整数 $n$，
+$F=n!/(s+a)^{n+1}$ 的绝对收敛域恰为 $\operatorname{Re}s>-a$。
+\item \textbf{A。} $F'=\mathcal L[-tf]$，且 $tf$ 在原点右极限为零，
+故 $sF'=\mathcal L[-(tf)']$，逆变换为 $-tf'-f$。
+\end{enumerate}
+
+\subsection{第2题：十一组填空}
+\begin{enumerate}
+\item 先缩放再频移，
+$Y=\frac13F((s+2)/3)=3/[(s+2)^2+3(s+2)-9]$。
+\item 周期为 $2$，一周期的积分为
+$\int_0^1te^{-st}\mathrm dt=[1-(1+s)e^{-s}]/s^2$，
+故 $F=[1-(1+s)e^{-s}]/[s^2(1-e^{-2s})]$。
+\item 题设 $f=t^2\mathbf1_{(0,1]}(t)$ 在 $1$ 不连续。
+普通几乎处处导数为 $2t\mathbf1_{(0,1)}(t)$，其变换为
+$2[1-(1+s)e^{-s}]/s^2$。
+分布导数还包含 $-\delta(t-1)$，所以分布导数的变换应再减 $e^{-s}$，
+即 $sF(s)$。不能混用两种导数。
+\item $2e^{-s}/s^3$，由延迟二次幂得到。
+\item $\frac13 F((s+1)/3)=e^{-3/(s+1)}/(s+1)$。
+\item 由 $s^2F-2s+1=\operatorname{arccot}s$，得
+$F=(\operatorname{arccot}s+2s-1)/s^2$。
+反余切分支由足够大的正实轴确定。
+\item 分母为 $(s-1)^2+4$，答案为 $e^t\sin2t/2$。
+\item $\sin(t-\pi/3)H(t-\pi/3)$。
+\item $2s/(4s^2+16)=\tfrac12s/(s^2+4)$，答案为 $\cos2t/2$。
+\item 对实数 $s>0$，将 $\mathcal L[1-\cos t]=1/[s(s^2+1)]$
+沿实方向从 $s$ 积至无穷远，
+得 $\mathcal L[(1-\cos t)/t]=\tfrac12\log(1+s^{-2})$。
+故两个逆变换分别为
+$2(1-\cos t)/t$ 和 $2\int_0^t(1-\cos\tau)/\tau\,\mathrm d\tau$。
+原点处均连续为零。
+\item $1-\cos t$，因为 $1/[s(s^2+1)]=1/s-s/(s^2+1)$。
+\end{enumerate}
+
+\subsection{第3题：两个实积分}
+(1) 对 $s/(s^2+1)$ 求负导数再取 $s=2$，
+结果 $(2^2-1)/(2^2+1)^2=3/25$。
+(2) 利用 $(e^{-t}-e^{-3t})/t=\int_1^3e^{-ut}\mathrm du$，
+由 Tonelli 定理得积分为 $\int_1^3u^{-1}\mathrm du=\log3$。
+
+\subsection{第4题：两个正变换}
+(1) 由 Gamma 积分和线性性，
+$\mathcal L[3t^{1/3}+4e^{2t}]=3\Gamma(4/3)/s^{4/3}+4/(s-2)$，
+收敛域 $\operatorname{Re}s>2$。
+(2) $2H(t-1)+3H(t-2)$ 对应 $(2e^{-s}+3e^{-2s})/s$。
+
+\subsection{第5题：两个逆变换}
+(1) 分解
+\[
+ \frac{s+1}{s(s-2)(s+3)}
+ =-\frac1{6s}+\frac3{10(s-2)}-\frac2{15(s+3)},
+\]
+答案 $-1/6+(3/10)e^{2t}-(2/15)e^{-3t}$。
+(2) $(2e^{-s}-e^{-2s})/s$ 对应 $2H(t-1)-H(t-2)$。
+
+\subsection{第6题：二阶非齐次常微分方程}
+对 $y''-3y'+2y=2e^{-t}$、$y(0)=2,y'(0)=-1$，
+\[
+ (s-1)(s-2)Y=2s-7+\frac2{s+1}.
+\]
+分式分解得 $Y=\frac4{s-1}-\frac{7}{3(s-2)}+\frac1{3(s+1)}$，
+所以
+\[
+ \boxed{y(t)=4e^t-\tfrac73e^{2t}+\tfrac13e^{-t}}.
+\]
+两项齐次解相消，非齐次项代入为 $(1+3+2)e^{-t}/3=2e^{-t}$；
+初值也分别为 $2,-1$。
+
+\subsection{第7题：频域微分与时间乘幂}
+(1) 令 $g=-tf$，则 $\mathcal L[g]=F'$ 且 $g(0+)=0$，
+故 $sF'=\mathcal L[g']=\mathcal L[-f-tf']$。
+(2) 令 $h=t^2f$，则 $\mathcal L[h]=F''$，
+在 $f,f'$ 有有限右初值时，$h(0+)=h'(0+)=0$。
+因此 $s^2F''=\mathcal L[h'']$，
+而 $h''=t^2f''+4tf'+2f$。
+两结论都须满足所需导数的增长和局部正则条件，
+若存在跳跃则使用相应分布形式。
+
+\subsection{第8题：正弦核积分方程}
+$y=a\sin t+\sin*y$，故
+$Y=a/(s^2+1)+Y/(s^2+1)$，解得 $Y=a/s^2$。
+于是 $\boxed{y=at}$。
+代回时 $\int_0^t\tau\sin(t-\tau)\mathrm d\tau=t-\sin t$，
+故等式成立。也可转化为 $y''=0$ 与初值 $y(0)=0,y'(0)=a$，证明唯一性。
+
+\subsection{第9题：退化系数方程}
+对 $ty''+(1-2t)y'-2y=0$、$y(0)=1,y'(0)=2$，
+注意原方程恰为
+\[
+ \frac{\mathrm d}{\mathrm dt}[t(y'-2y)]=0.
+\]
+在 $t>0$ 有 $t(y'-2y)=C$。
+要求 $y,y'$ 在原点连续，令 $t\downarrow0$ 得 $C=0$，
+故 $y'=2y$，初值确定
+$\boxed{y(t)=e^{2t}}$，且满足给定初始导数。
+再用变换独立复核：
+直接计算 $\mathcal L[(t(y'-2y))']=-s\,\frac{\mathrm d}{\mathrm ds}[(s-2)Y-1]$，
+因此变换方程为 $(s-2)Y'+Y=0$（$s$ 位于足够右的半平面），
+解为 $Y=C_1/(s-2)$，初值确定 $C_1=1$。
+退化点处不能直接套用首项系数处处非零的初值存在唯一性定理。
+
 \end{document}
