@@ -51,6 +51,8 @@
 
 | [三本积分学英文教材（合订02）](../translations/english-integral-textbooks-02/) | [英文原始MD](../translations/english-integral-textbooks-02/source-en/) | [分书、章节及校验索引](../translations/english-integral-textbooks-02/README.md) | 8份原文完整入库并校验；中文重构待开始 |
 
+| [五本英文解题书籍（合订01）](../translations/english-problem-solving-books-01/) | [英文原始MD](../translations/english-problem-solving-books-01/source-en/) | [分书、章节及完整性清单](../translations/english-problem-solving-books-01/README.md) | 7份原文入库并校验；第一本OCR补缺、逐题复审待开展 |
+
 ## 高校试题与题解
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
