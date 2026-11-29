@@ -46,11 +46,15 @@ f(x)=x^n+3^nx^{n-1}+3^{n-1}x^{n-2}+\cdots+3^2x+3.
 \]
 除首项外各系数均被3整除，常数3不被9整除，故由 Eisenstein 判据在 $\mathbb Q[x]$ 中不可约。
 \subsection*{例1.1.4：对角加秩一矩阵}
-原矩阵对角 $x_i$、非对角 $y$。令 $d_i=x_i-y$，则
+原矩阵对角 $x_i$、非对角 $y$。令 $d_i=x_i-y$、$e=(1,\ldots,1)^{\mathsf T}$，则原矩阵为 $\operatorname{diag}(d_i)+yee^{\mathsf T}$。按列的多线性展开，未选择更新列的项为 $\prod_i d_i$；只更新第 $i$ 列时，沿其余对角列展开得到 $y\prod_{j\ne i}d_j$；选择至少两列更新项时，两列均为 $e$ 的倍数，行列式为零。因此
 \[
-D=\prod_i d_i+y\sum_i\prod_{j\ne i}d_j.
+ D=\prod_{i=1}^n d_i+y\sum_{i=1}^n\prod_{j\ne i}d_j.
 \]
-按列展开，选取两列以上全一向量的项为零。若 $d_i\ne0$，可化为 $\prod_i d_i(1+y\sum_i d_i^{-1})$。
+该式无须任何非零假设。若所有 $d_i\ne0$，可提出 $\prod_i d_i$，得
+\[
+ D=\left(\prod_i d_i\right)\left(1+y\sum_i d_i^{-1}\right).
+\]
+若恰有一个 $d_k=0$，则 $D=y\prod_{j\ne k}d_j$；若至少两个 $d_i=0$，则 $D=0$。这三种情况穷尽所有参数，避免在退化情形除以零。
 \subsection*{例1.1.5：缺幂次的 Vandermonde}
 列节点 $a_1,\ldots,a_n$，行幂次为 $0,2,3,\ldots,n$。在原节点后添加节点 $t$，构造行幂次 $0,1,\ldots,n$ 的 $(n+1)$ 阶 Vandermonde 行列式。其值为
 \[
@@ -404,8 +408,11 @@ $\beta_2-\beta_1,\beta_3-\beta_1$ 属于 $\ker A$。若它们有非平凡线性�
 \subsection*{例2.1.22：非齐次解集的秩}
 解集 $S=\eta+\ker A$ 的线性张成空间为 $\operatorname{span}(\eta)+\ker A$：前者包含 $\eta$ 及每个差 $(\eta+\xi)-\eta$，反向也成立。因 $b\ne0$，此和为直和，故解集合的秩（张成空间维数）为 $n-r+1$，而仿射维数为 $n-r$，不可混淆。
 \subsection*{例2.1.23：矩阵乘积的秩上界}
-原 $AB$ 的每列都等于非零向量 $b$，故 $\operatorname{rank}(AB)=1$。由 Sylvester 秩不等式，
-$1\ge r+\operatorname{rank}B-n$，即 $\operatorname{rank}B\le n-r+1$。也可将 $B$ 的列视为 $Ax=b$ 的解，直接用上一例。
+设 $A\in F^{m\times n}$、$B\in F^{n\times s}$，$s\ge1$，且 $AB=be^{\mathsf T}$，其中 $b\ne0$，$e$ 是 $s$ 维全一列向量。记 $r=r(A)$。由于 $r(AB)=1$，Sylvester 秩不等式给出 $1\ge r+r(B)-n$，即
+\[
+ r(B)\le\min\{s,n-r+1\}.
+\]
+亦可逐列理解：若 $B=(b_1,\ldots,b_s)$，则 $Ab_j=b$，各列属于同一非齐次解空间。任取一个特解 $\eta$ 和 $\ker A$ 的基 $\xi_1,\ldots,\xi_{n-r}$，该解集的线性张成空间为 $F\eta\oplus\ker A$，维数 $n-r+1$，故得到相同上界。若固定相容的 $Ax=b$ 并允许选择 $B$，此上界可达到：取 $k=\min\{s,n-r+1\}$，以前 $k$ 列为 $\eta,\eta+\xi_1,\ldots,\eta+\xi_{k-1}$，其余列重复 $\eta$。这 $k$ 列无关，因为施加 $A$ 先得系数和为零，再由核基无关性得到各系数为零。
 \subsection*{例2.1.24：最大无关解数与满行秩}
 第一问的最大数量为 $n-r+1$，构造如例2.1.18。第二问若对全部非零 $\beta\in F^s$ 均可解，则特别对各自然基向量可解，故 $A$ 的列空间包含全空间，$\operatorname{rank}A=s$。反向满行秩也保证任意右端可解。
 \subsection*{例2.1.25：任意右端可解与正规方程}
@@ -1030,7 +1037,16 @@ C=\begin{pmatrix}1&-1\\0&0\end{pmatrix},\quad D=\begin{pmatrix}0&1\\0&0\end{pmat
 \]
 由 $A\ne\pm I$ 知 $P,Q$ 均非零，故两个秩分别为1和2（次序不定）。若特征为2，则 $A+I=A-I$，且 $(A-I)^2=0$，上述结论不成立。例如 $A=I_3+E_{12}$ 满足 $A^2=I_3$、$A\ne I_3$，但两秩均为1。
 \subsection*{例3.2.8：幂等矩阵的秩充要条件}
-若 $A^2=A$，则任意 $x=Ax+(I-A)x$，两项分别在 $\ker(I-A)$ 与 $\ker A$ 内，交零，故两核直和为全空间，秩和为 $n$。反向给定秩和同样推出两核直和，$A$ 在其上分别为恒等和零变换，于是 $A^2=A$。该证明在任意数域成立。
+设 $A\in M_n(F)$。注意无论 $A$ 是否幂等，总有 $\ker A\cap\ker(I-A)=\{0\}$：若 $Ax=0$ 且 $(I-A)x=0$，相加即得 $x=0$。所以
+\[
+ \dim\ker A+\dim\ker(I-A)\le n,\qquad
+ r(A)+r(I-A)\ge n.
+\]
+若 $A^2=A$，任意 $x=Ax+(I-A)x$，其中 $(I-A)Ax=0$、$A(I-A)x=0$，故两个核的直和为全空间，秩和等于 $n$。反向若秩和等于 $n$，由秩零化度公式得两个核的维数和为 $n$；再结合公共核为零，得到 $F^n=\ker A\oplus\ker(I-A)$。在前一分量上 $A$ 为零，在后一分量上为恒等，故 $A^2=A$。因此
+\[
+ A^2=A\iff r(A)+r(I-A)=n.
+\]
+此时 $A$ 的秩等于后一分量维数，且 $A$ 相似于 $\operatorname{diag}(I_r,0)$。证明适用于任意域，包括特征2。
 \subsection*{例3.2.9：幂等矩阵的四个性质}
 由 $A^2=A$，特征值满足 $\lambda^2=\lambda$，故只能为0或1。例3.2.8给秩和。沿 $\operatorname{im}A\oplus\ker A$ 选基得 $\operatorname{diag}(I_r,0)$，因此可对角化，并在特征零数域有 $\operatorname{tr}A=r(A)$（正特征时迹是秩在该域中的像）。
 \subsection*{例3.2.10：幂等矩阵的任意正次幂}
@@ -1048,7 +1064,15 @@ A=(PDP^{\mathsf T})(P^{-\mathsf T}P^{-1}),
 \]
 两因子均为可逆实对称阵。
 \subsection*{例3.2.15：互素消去多项式的秩和}
-由 Bezout 恒等式存在 $u,v$ 使 $fu+gv=1$，代入 $A$ 得 $f(A)u(A)+g(A)v(A)=I$。利用秩的次可加性及乘积秩上界，$n\le r(f(A))+r(g(A))$。另一方面 $f(A)g(A)=0$ 给反向不等式，故恰相等。原书第二种分块证明跨页，下批回核；以上独立证明完整。
+设 $f,g\in F[t]$ 互素，且 $f(A)g(A)=0$。由 Bezout 恒等式，存在 $u,v\in F[t]$ 使 $fu+gv=1$。代入 $A$，记 $P=f(A)u(A)$、$Q=g(A)v(A)$，则 $P+Q=I$。利用矩阵多项式的交换性与零乘积条件，有 $PQ=QP=0$，进而 $P^2=P$、$Q^2=Q$。此外 $Px\in\ker g(A)$，$Qx\in\ker f(A)$；而 $g(A)x=0$ 蕴含 $Px=x$，$f(A)x=0$ 蕴含 $Qx=x$。因此
+\[
+\begin{aligned}
+ F^n&=\ker f(A)\oplus\ker g(A),\\
+ \operatorname{im}f(A)&=\ker g(A),\\
+ \operatorname{im}g(A)&=\ker f(A).
+\end{aligned}
+\]
+后两式的反向包含来自 $x=Px$ 或 $x=Qx$。由秩零化度公式得 $r(f(A))+r(g(A))=n$。这一证明还给出直和分量的显式投影 $P,Q$，不需要在分裂域内讨论特征值。原整理记录所述第二种跨页证明仍需原件核对；上述独立解析不依赖该页。
 \subsection*{例3.2.16：互素矩阵多项式的零乘积充要条件}
 令 $F=f(A),G=g(A)$。互素性给 $F u(A)+G v(A)=I$，故对 $x\in\ker F$ 有 $x=Gv(A)x\in\operatorname{im}G$。因此限制映射 $F|_{\operatorname{im}G}$ 的核为 $\ker F$，秩零度给 $r(FG)=r(G)-(n-r(F))$，所以 $FG=0$ 当且仅当 $r(F)+r(G)=n$。
 \subsection*{例3.2.17：互素矩阵多项式的精确秩公式}
@@ -1114,7 +1138,12 @@ $\ker A\subseteq\ker(A^{\mathsf T}A)$。若 $A^{\mathsf T}Ax=0$，则 $0=x^{\mat
 \]
 这说明 $B$ 在 $\operatorname{im}A$ 上单射，因而在其子空间 $\operatorname{im}(AC)$ 上也单射。
 \subsection*{例3.2.32：矩阵幂秩序列稳定}
-核链 $0=\ker I\subseteq\ker A\subseteq\cdots$ 单调递增。一旦相邻两核相等，则下一步也相等：若 $A^{j+2}x=0$，由 $Ax\in\ker A^{j+1}=\ker A^j$ 得 $A^{j+1}x=0$。最多发生 $n$ 次严格增长，因此从第 $n$ 次幂起核及秩均稳定。
+设 $A$ 为 $n$ 阶矩阵，约定 $A^0=I$。核链 $\ker A^0\subseteq\ker A^1\subseteq\cdots$ 单调递增。若 $\ker A^j=\ker A^{j+1}$，则任取 $x\in\ker A^{j+2}$，有 $Ax\in\ker A^{j+1}=\ker A^j$，故 $A^{j+1}x=0$。这证明相等一旦出现便永久稳定。每次严格包含使维数至少增加1，因此最迟在 $j=n$ 时稳定，且各阶秩同步稳定。
+更进一步，设 $s$ 是首次出现 $r(A^s)=r(A^{s+1})$ 的非负整数，则 $s\le n$，并有
+\[
+ F^n=\ker A^s\oplus\operatorname{im}A^s.
+\]
+事实上，若 $x=A^sy$ 且 $A^sx=0$，则 $A^{2s}y=0$，由核稳定性得 $A^sy=0$，即 $x=0$；再用秩零化度公式，两个空间的维数和为 $n$。它们都被 $A$ 保持，$A$ 在前者上的限制幂零，在后者上的限制可逆（像稳定保证满射）。这就是有限维的 Fitting 分解；$s=0$ 时对应 $A$ 可逆。
 \subsection*{例3.2.33：稳定像与右因子构造}
 取正整数 $m=n$（正阶矩阵）。由例3.2.32，$\operatorname{im}A^{m+1}\subseteq\operatorname{im}A^m$ 且同维，故相等。逐列将 $A^m$ 的列表示为 $A^{m+1}$ 各列的线性组合，将系数列拼成 $B$，便有 $A^m=A^{m+1}B$。还可构造与 $A$ 交换的特解：由核链稳定得 $\ker A^m=\ker A^{2m}$，故 $\operatorname{im}A^m\cap\ker A^m=0$，结合维数得直和分解。$A$ 在稳定像上的限制 $A_1$ 可逆，在稳定核上的限制幂零。令 $B$ 在前一分量上等于 $A_1^{-1}$、在后一分量上等于零，则 $AB=BA$ 且满足原式。全部解为 $B+N$，其中 $A^{m+1}N=0$。
 \subsection*{例3.2.34：一次秩稳定推出所有正次幂稳定}
@@ -1189,7 +1218,11 @@ r(P_1\cdots P_kQ_1\cdots Q_k)=\dim U=r(P_1\cdots P_k).
 \subsection*{例3.3.1：满秩分解}
 若 $r(A)=r$，取 $r$ 个独立列组成 $G$，将所有列在该基下的坐标组成 $H$，则 $A=GH$，$G$ 满列秩且 $H$ 含单位列组，满行秩。反向 $G$ 有左逆，故 $r(GH)=r(H)=r$。秩零时可用空尺寸矩阵表示。满秩分解虽不唯一，但任意两组 $A=GH=\widetilde G\widetilde H$ 必满足 $\widetilde G=GS,\ \widetilde H=S^{-1}H$，其中 $S$ 为唯一可逆 $r$ 阶矩阵。因为 $\operatorname{im}G=\operatorname{im}A=\operatorname{im}\widetilde G$，两者的列都是同一空间的基，故存在唯一换基阵 $S$；代入等式并以 $G$ 的左逆消去即得第二式。
 \subsection*{例3.3.2：秩一和分解}
-由满秩分解 $A=GH$，记 $g_i$ 为 $G$ 的第 $i$ 列，$h_i^{\mathsf T}$ 为 $H$ 的第 $i$ 行，则 $A=\sum_{i=1}^r g_i h_i^{\mathsf T}$。各列、行非零，每项恰秩1；由秩次可加性，非零秩一项数至少为 $r$，故该分解项数最少。
+设 $A\in F^{m\times n}$ 的秩为 $r$。从 $A$ 的列中选取 $r$ 个线性无关向量组成 $G\in F^{m\times r}$，将每一列在此基下的坐标排列成 $H\in F^{r\times n}$，则 $A=GH$。由于 $r(A)=r$，$G$ 满列秩、$H$ 满行秩。按列与行展开乘积，得到
+\[
+ A=\sum_{i=1}^r g_i h_i^{\mathsf T}.
+\]
+每个 $g_i,h_i$ 均非零，故外积恰秩1。反之，若 $A$ 可写成 $k$ 个秩一矩阵之和，利用秩的次可加性得 $r(A)\le k$。所以最少秩一项数恰为 $r$，零矩阵对应空和。进一步，任意两个满秩分解 $A=GH=\widetilde G\widetilde H$ 的列因子均为 $\operatorname{im}A$ 的基矩阵，故存在唯一可逆 $r$ 阶矩阵 $S$ 使 $\widetilde G=GS$。由 $G$ 的单射性得到 $\widetilde H=S^{-1}H$；反过来每个这样的 $S$ 都产生一个满秩分解。
 \subsection*{例3.3.3：可逆阵乘幂等阵}
 设 $A$ 为 $n$ 阶方阵，$r(A)=r$。由秩标准形存在可逆 $P,Q$，使 $A=PDQ$，其中 $D=\operatorname{diag}(I_r,0_{n-r})$。取
 \[
@@ -1272,7 +1305,12 @@ S=Q\operatorname{diag}(\lambda_i^{1/2012})Q^{\mathsf T},
 \subsection*{例3.3.18：$A^{\mathsf T}A$ 的半正定平方根}
 对任意实 $m\times n$ 矩阵 $A$，$A^{\mathsf T}A$ 对称半正定。由例3.3.16，存在唯一 $n$ 阶实对称半正定矩阵 $B$ 使 $A^{\mathsf T}A=B^2$。由 $\|Bx\|^2=x^{\mathsf T}B^2x=\|Ax\|^2$，得到 $\ker B=\ker A$，故 $r(B)=r(A)$。在 $A$ 列满秩时 $B$ 正定，否则仅为半正定。此结论是后面极分解的基础，不应将任意矩形 $A$ 的 Gram 矩阵无条件称为正定。
 \subsection*{例3.3.19：半正定矩阵的 Gram 分解}
-实对称矩阵 $A$ 半正定当且仅当存在实矩阵 $S$ 使 $A=S^{\mathsf T}S$。必要性取谱分解并令 $S=\operatorname{diag}(\sqrt{\lambda_i})Q^{\mathsf T}$；充分性由 $x^{\mathsf T}Ax=\|Sx\|^2\ge0$。
+设 $A$ 为 $n$ 阶实对称矩阵。若 $A=S^{\mathsf T}S$，则对任意 $x$ 有 $x^{\mathsf T}Ax=\|Sx\|^2\ge0$，故 $A$ 半正定。反向若 $A$ 半正定且 $r(A)=r$，由正交谱分解可写成
+\[
+ A=Q_r\Lambda_r Q_r^{\mathsf T},
+ \qquad \Lambda_r=\operatorname{diag}(\lambda_1,\ldots,\lambda_r)>0,
+\]
+其中 $Q_r$ 的列是非零特征值对应的标准正交特征向量。取 $S=\Lambda_r^{1/2}Q_r^{\mathsf T}\in\mathbb R^{r\times n}$，即得 $S^{\mathsf T}S=A$。这给出最少行数的 Gram 因子：任意满足等式的 $S$ 都有 $\ker S=\ker A$，因此 $r(S)=r(A)=r$，其行数不可能小于 $r$。若 $S,T$ 都是 $r\times n$ 的满行秩 Gram 因子，则定义 $U(Sx)=Tx$；因两者核相等，该映射良定义，并且 $(Sx,Sy)=x^{\mathsf T}Ay=(Tx,Ty)$。于是 $U$ 是 $\mathbb R^r$ 的正交变换，$T=US$。零矩阵可用零因子表示；若允许零行矩阵，则最少行数为0。
 \subsection*{例3.3.20：指定对称矩阵是否有实平方根}
 原矩阵
 \[
@@ -2209,7 +2247,15 @@ f(x)=((u^{\mathsf T}x)^2-2(v^{\mathsf T}x)^2+4(w^{\mathsf T}x)^2)/9 .
 \subsection*{例5.2.2：非负加权和刻画正定}
 若 $B$ 正定，则对任何正定 $A$ 和非负 $\lambda,\mu$ 且 $\lambda+\mu\ne0$，至少一个权重正，故二次型值严格正。反向取 $\lambda=0,\mu=1$ 即得 $B$ 正定。
 \subsection*{例5.2.3：实对称阵的正定平移与缩放}
-令 $M=\max_i|\lambda_i(A)|$，取 $a=c=M+1,b=1/(M+1)$。则 $aI+A,I+bA,cI-A$ 的所有特征值严格正，故同时正定，当然也半正定。
+设 $A$ 为正阶实对称矩阵，最小和最大特征值分别为 $\lambda_{\min},\lambda_{\max}$。由正交谱分解可得精确参数条件：
+\[
+\begin{aligned}
+ aI+A>0&\iff a>-\lambda_{\min},\\
+ cI-A>0&\iff c>\lambda_{\max},\\
+ I+bA>0&\iff 1+b\lambda_i>0\quad(\forall i).
+\end{aligned}
+\]
+若要求 $b>0$，当 $\lambda_{\min}\ge0$ 时任意正 $b$ 都满足；当 $\lambda_{\min}<0$ 时须且只须 $0<b<-1/\lambda_{\min}$。若允许任意实数 $b$，正谱给下界 $b>-1/\lambda_{\max}$（仅当 $\lambda_{\max}>0$ 时需要），负谱给上界 $b<-1/\lambda_{\min}$（仅当 $\lambda_{\min}<0$ 时需要）。令 $M=\max_i|\lambda_i|$，统一选取 $a=c=M+1$、$b=1/(M+1)$，则所有三个矩阵的谱均严格为正。这里 $M=0$ 时也成立。若要求半正定，只须将对应严格不等式改为非严格不等式。
 \subsection*{例5.2.4：半正定非正定的平移}
 取 $a=-\lambda_{\min}(A)$，则 $A+aI$ 的全部谱非负且至少一个零根，因此半正定而非正定。
 \subsection*{例5.2.5：Gram阵及单位阵的小扰动}
@@ -2250,7 +2296,17 @@ $AB$ 正定首先要求对称，故 $AB=(AB)^{\mathsf T}=BA$。反向若交换�
 \]
 而 $DB_{11}$ 相似于对称半正定阵 $D^{1/2}B_{11}D^{1/2}$，故可对角化。$A=0$ 或 $A$ 可逆时直接成立。
 \subsection*{例5.2.16：矩形合同保持正定的秩条件}
-$A>0$ 时 $B^{\mathsf T}AB$ 对称，且 $x^{\mathsf T}B^{\mathsf T}ABx=(Bx)^{\mathsf T}A(Bx)$。其对所有非零 $x\in\mathbb R^m$ 严格正恰 $Bx\ne0$，即 $\ker B=0$ 或 $r(B)=m$。
+设 $A$ 为 $n$ 阶实对称正定矩阵，$B\in\mathbb R^{n\times m}$。由于
+\[
+ x^{\mathsf T}B^{\mathsf T}ABx
+ =\|A^{1/2}Bx\|^2,
+\]
+故 $B^{\mathsf T}AB$ 总是半正定。又 $A^{1/2}$ 可逆，故 $\ker(B^{\mathsf T}AB)=\ker B$，$r(B^{\mathsf T}AB)=r(B)$。因此 $B^{\mathsf T}AB>0$ 当且仅当 $B$ 满列秩，即 $r(B)=m$（必要地 $m\le n$）。若进一步 $A$ 的极端特征值为 $0<a_{\min}\le a_{\max}$，则对任意 $x$ 有
+\[
+ a_{\min}\|Bx\|^2\le x^{\mathsf T}B^{\mathsf T}ABx
+ \le a_{\max}\|Bx\|^2.
+\]
+从而满列秩时最小特征值至少为 $a_{\min}\lambda_{\min}(B^{\mathsf T}B)>0$。此界也给出正定性的定量证明。
 \subsection*{例5.2.17：矩形合同加正数量阵}
 对 $t>0$ 和任意非零 $x$，$x^{\mathsf T}(B^{\mathsf T}AB+tI)x=(Bx)^{\mathsf T}A(Bx)+t\|x\|^2>0$。矩阵对称，故正定；此结论实际上不必要求 $B$ 满列秩。
 \subsection*{例5.2.18：正则化Gram矩阵}
@@ -2307,7 +2363,15 @@ $A<0$ 时，$\begin{pmatrix}-A&\alpha\\\alpha^{\mathsf T}&b\end{pmatrix}$ 合同
 \subsection*{例5.2.34：正交相似}
 实对称阵 $A,B$ 谱相同（计重数）时，选正交阵 $U,V$ 使 $U^{\mathsf T}AU=V^{\mathsf T}BV=D$，则 $T=UV^{\mathsf T}$ 满足 $T^{-1}AT=B$。逆向由相似不变性成立。
 \subsection*{例5.2.35：可逆性与正定组合}
-实对称阵 $A$ 可逆时取 $B=A^{-1}$，有 $AB+B^{\mathsf T}A=2I>0$。反之若 $Ax=0$ 且 $x\ne0$，则 $x^{\mathsf T}A=0$，上述组合的二次型为零，与正定矛盾。
+设 $A$ 为实对称矩阵。若 $A$ 可逆，任给实对称正定矩阵 $D$，取 $B=\tfrac12A^{-1}D$，则
+\[
+ AB+B^{\mathsf T}A=D.
+\]
+特别取 $D=2I$，即有 $B=A^{-1}$。反向若存在 $B$ 使该组合正定，而 $A$ 奇异，则取非零 $x\in\ker A$。由于 $A$ 对称，$x^{\mathsf T}A=0$，故
+\[
+ x^{\mathsf T}(AB+B^{\mathsf T}A)x=0,
+\]
+与正定矛盾。故存在这样的 $B$ 当且仅当 $A$ 可逆。若 $A$ 可逆且固定 $D>0$，全部解还能写为 $B=A^{-1}(D/2+K)$，其中 $K^{\mathsf T}=-K$；这是因为令 $Y=AB$，原方程变为 $Y+Y^{\mathsf T}=D$，其反对称部分可以任意选择。此处并未要求 $A$ 自身正定或 $B$ 对称。
 \subsection*{例5.2.36：互补矩阵}
 设 $A,B$ 为 $n$ 阶实对称矩阵且 $A+B=I$。取正交矩阵 $Q$，使 $Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_i)$，则
 \[
@@ -2332,7 +2396,22 @@ $A,C>0$ 时令
 \subsection*{例5.2.38：负定系数的Lyapunov方程}
 设 $A<0,C>0$，方程 $AB+BA=-C$。令 $H=-A>0$，则 $HB+BH=C$，由例5.2.37的积分构造得唯一解且 $B>0$。
 \subsection*{例5.2.39：对称解的正定性}
-若 $A,D>0$，$B$ 实对称且 $AB+BA=D$，任取 $Bv=\lambda v$、$v\ne0$，有 $v^{\mathsf T}Dv=2\lambda v^{\mathsf T}Av$，故 $\lambda>0$。
+设 $A,D$ 为同阶实对称正定矩阵，$B$ 为实对称矩阵且 $AB+BA=D$。任取 $B$ 的非零实特征向量 $v$，记其特征值为 $\lambda$。由对称性及方程得
+\[
+ v^{\mathsf T}Dv
+ =v^{\mathsf T}ABv+v^{\mathsf T}BAv
+ =2\lambda v^{\mathsf T}Av.
+\]
+分子和分母均为正，所以 $\lambda>0$，从而 $B$ 正定。事实上，该方程存在唯一实矩阵解，且该解自动对称。取正交矩阵 $Q$ 使 $Q^{\mathsf T}AQ=\operatorname{diag}(a_1,\ldots,a_n)$，其中 $a_i>0$，并令 $\widetilde B=Q^{\mathsf T}BQ$、$\widetilde D=Q^{\mathsf T}DQ$。逐元素比较得
+\[
+ (a_i+a_j)\widetilde b_{ij}=\widetilde d_{ij},
+ \qquad \widetilde b_{ij}=\frac{\widetilde d_{ij}}{a_i+a_j}.
+\]
+分母均为正，故唯一确定矩阵，且 $\widetilde D$ 对称保证 $\widetilde B$ 对称。还可给出等价积分表达
+\[
+ B=\int_0^\infty e^{-tA}D e^{-tA}\,\mathrm dt.
+\]
+因 $A$ 正定，积分按元素绝对收敛；在上述谱基中积分即为 $\widetilde d_{ij}/(a_i+a_j)$。该表达也直接说明正定性：任意非零 $v$ 的被积二次型在每个有限 $t$ 下均严格为正。
 \subsection*{例5.2.40：负定系数与两倍右端}
 设 $A<0,C>0$，$AB+BA+2C=0$。取 $H=-A$，归结为 $HB+BH=2C$；例5.2.37保证唯一正定解。
 \subsection*{例5.2.41：反交换方程的零解}
@@ -2421,7 +2500,19 @@ $A>0,B$ 实对称，$A+B$ 合同于 $I+H$，其中 $H=A^{-1/2}BA^{-1/2}$。由�
 \subsection*{例5.3.21：平方正定条件下的减法判据}
 原题只要求实阵 $A$ 的平方 $A^2>0$，不假定 $A$ 对称。令 $S=(A^2)^{1/2}$，则 $A^2-B=S(I-S^{-1}BS^{-1})S$。$S^{-1}BS^{-1}$ 与 $A^{-2}B$ 相似；又 $A^{-1}(A^{-1}BA^{-1})A=A^{-2}B$。故正定恰当 $A^{-1}BA^{-1}$ 的全部特征值小于1。不能把非对称的 $A^{-1}$ 直接当作合同因子。
 \subsection*{例5.3.22：矩阵差的半正定判据}
-$A>0,B$ 实对称时，$A-B$ 合同于 $I-A^{-1/2}BA^{-1/2}$。后者所减的对称阵与 $BA^{-1}$ 相似，故半正定恰当 $BA^{-1}$ 全部特征值不超过1。
+设 $A$ 实对称正定、$B$ 实对称。令 $S=A^{1/2}$ 及 $H=S^{-1}BS^{-1}$，则 $H$ 实对称，且
+\[
+ S^{-1}(A-B)S^{-1}=I-H,\qquad
+ S^{-1}(BA^{-1})S=H.
+\]
+第一式说明 $A-B$ 与 $I-H$ 合同，第二式说明 $BA^{-1}$ 与实对称阵 $H$ 相似，因此其谱全实。若 $H$ 的特征值为 $h_1,\ldots,h_n$，则由惯性定律得
+\[
+\begin{aligned}
+ A-B\ge0&\iff h_i\le1\quad(\forall i),\\
+ A-B>0&\iff h_i<1\quad(\forall i).
+\end{aligned}
+\]
+更一般地，$A-B$ 的正、负、零惯性指数分别等于 $h_i<1$、$h_i>1$、$h_i=1$ 的个数（计重数）。注意 $BA^{-1}$ 一般并不对称，故应通过相似变换证明谱的实性，而非直接对其使用实对称谱定理。
 \subsection*{例5.3.23：广义谱界及行列式比较}
 $B>0,A-B\ge0$ 保证 $A>0$。例5.3.22表明 $BA^{-1}$ 的谱不超过1，例5.3.19表明其谱严格为正。它们正是 $\det(\lambda A-B)=0$ 的根。行列式比较由例5.3.16得到。
 \subsection*{例5.3.24：严格广义谱界推出正定}
