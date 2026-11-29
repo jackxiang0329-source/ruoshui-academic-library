@@ -2,7 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 root="$PWD"
-for book in 01-概率论基础 02-概率论与数理统计; do
+for book in 0[1-5]-*/; do
+  book="${book%/}"
   for f in main.tex part01.tex part02.tex; do
     if [[ ! -f "$book/$f" ]]; then
       echo "正文尚未完整导入：$book/$f" >&2
@@ -26,7 +27,8 @@ if not p.exists() or gitsha(p.read_bytes()) != sha:
 print('Official ElegantBook Git blob verified:',sha)
 PY
 export TEXINPUTS="$root/build/template//:${TEXINPUTS:-}:"
-for book in 01-* 02-*; do
+for book in 0[1-5]-*/; do
+  book="${book%/}"
   dest="$root/build/$book"; mkdir -p "$dest"
   (
     cd "$book"
