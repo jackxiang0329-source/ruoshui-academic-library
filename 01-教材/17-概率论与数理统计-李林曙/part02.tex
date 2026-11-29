@@ -569,392 +569,356 @@ u=\frac{43/205-13/134}
 
 \section*{4.4 一元线性回归分析}
 
-英国统计学家高尔登首先使用回归一词，他在研究父子身高之间的关系时发现：高个子父亲所生的儿子比他更高的概率要小于比他矮的概率率；同样，矮个子父亲所生的儿子比他更矮的概率小于比他高的概率。这两种身高的人，其后代身高有向平均身高回归的趋势。
-
-回归分析方法是处理变量之间相互关系的有力工具，一方面它提供了建立变量之间的数学表达式（通常称为经验公式）的一般方法，另一方面又给出了对建立的经验公式的有效的检验方法，同时还给出了如何利用经验公式进行预测和控制的方法。因而回归分析方法的应用越来越广泛，在经济领域内也得到普遍应用。
-
-一元回归分析研究两个变量之间的相关关系，多元回归分析研究多个变量间的相关关系。在本节中我们只讨论一元线性回归。
+回归分析研究响应变量随解释变量变化的条件均值及其随机波动。历史上的“回归”一词源于对身高资料的研究。本节讨论含截距的一元线性回归：模型可以描述关联、估计条件均值并预测新的观测值，但单凭回归显著性不能证明因果关系。
 
 \section*{4.4.1 散点图与回归直线}
 
-当自变量和因变量都一对一时，称作 $1 \to 1$ 回归，我们通过实例介绍相关的概念.
+设 $x_i$ 是第 $i$ 个解释变量取值，$Y_i$ 是随机响应，$y_i$ 为其观测值。解释变量可以重复，不要求一一对应。在线性模型中，
+\begin{equation*}
+E(Y_i\mid x_i)=a+bx_i.\tag{4.8}
+\end{equation*}
+其中 $a,b$ 是未知总体参数，分别称为截距与斜率。固定设计下将 $x_i$ 视为常数；模型写成
+\begin{equation*}
+Y_i=a+bx_i+\varepsilon_i,\quad i=1,\ldots,n.\tag{4.9}
+\end{equation*}
+假设 $E\varepsilon_i=0$；通常再假定误差独立、方差均为 $\sigma^2>0$。正态误差假设用于以下有限样本精确推断。随机设计时，上述假设应理解为给定全部解释变量的条件假设。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/d45276d3-f87e-4229-a184-6ae1d6c060d4/55510d8ec135f1ea60985fcdbf2e56897dcde9dd86323b86cfa8994af504a358.jpg)
 \par\textbf{[原图待恢复]}\par
 
-
-1 以家庭为单位，某种商品年需求量与该商品的价格之间的一组调查数据如表4—4：
-
-
-表4-4
-
+\noindent\textbf{例1（需求量与价格）} 某种商品年需求量与价格的调查数据如表4-4。
 
 % 原表结构：<table><tr><td>价格<eq>x_{i}</eq>(元)</td><td>5</td><td>2</td><td>2</td><td>2.3</td><td>2.5</td><td>2.6</td><td>2.8</td><td>3</td><td>3.3</td><td>3.5</td></tr><tr><td>需求量<eq>y_{i}</eq>(千克)</td><td>1</td><td>3.5</td><td>3</td><td>2.7</td><td>2.4</td><td>2.5</td><td>2</td><td>1.5</td><td>1.2</td><td>1.2</td></tr></table>
-\par\noindent 价格$x_{i}$(元) \quad\textbar\quad 5 \quad\textbar\quad 2 \quad\textbar\quad 2 \quad\textbar\quad 2.3 \quad\textbar\quad 2.5 \quad\textbar\quad 2.6 \quad\textbar\quad 2.8 \quad\textbar\quad 3 \quad\textbar\quad 3.3 \quad\textbar\quad 3.5\par
-\par\noindent 需求量$y_{i}$(千克) \quad\textbar\quad 1 \quad\textbar\quad 3.5 \quad\textbar\quad 3 \quad\textbar\quad 2.7 \quad\textbar\quad 2.4 \quad\textbar\quad 2.5 \quad\textbar\quad 2 \quad\textbar\quad 1.5 \quad\textbar\quad 1.2 \quad\textbar\quad 1.2\par
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrrrrr}
+\hline
+价格（元）&5&2&2&2.3&2.5&2.6&2.8&3&3.3&3.5\\
+需求量（kg）&1&3.5&3&2.7&2.4&2.5&2&1.5&1.2&1.2\\\hline
+\end{tabular}
+\end{center}
 
-将这 10 对数据都描绘在平面直角坐标系中，得到平面上的 10 个点，如图 4—4 所示。
-
-这样的图形称为散点图，从图中可以看出，所有的散点大体上散布在一条直线的周围，说明该商品的需求量和价格大致成线性关系，设有关系式
-
-\begin{equation*}
-\hat {y} _ {i} = a + b x _ {i}\tag{4.8}
-\end{equation*}
-
-该式称为回归方程（或回归直线），其中 $a$ 称为回归常数， $b$ 称为回归系数。 $\hat{y}_i$ 表示回归直线上的点的纵坐标（即所求 $y$ 的真值），用加“\textasciicircum{}”符号的 $y$ 以区分实测值 $y$ 。
+将十对数据画在直角坐标系内得到散点图；可初步观察趋势、非线性、异常点和高杠杆点。由表4-4可见总体上价格较高时需求量较低，但仍需检查模型拟合程度。拟合值 $\hat y_i=\hat a+\hat bx_i$ 是条件均值的估计，不是响应的真值；残差 $e_i=y_i-\hat y_i$ 与模型中不可直接观测的误差 $\varepsilon_i$ 也不相同。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/d45276d3-f87e-4229-a184-6ae1d6c060d4/c0cdd13d64b0e679407bab40d4a63ee69448060a067f14de5bace590e7198531.jpg)
 \par\textbf{[原图待恢复]}\par
 
-
-
-图4-4
-
-
-从图上可以看出，这10个点并不都严格在一条直线上，同一个 $x_{i}$ 由回归方程式就确定一个 $\hat{y}_i = a + bx_i$ ，它与观测值 $y_{i}$ 之间存在误差
-
-\begin{equation*}
-y _ {i} = \hat {y} _ {i} + \varepsilon_ {i} = a + b x _ {i} + \varepsilon_ {i}, \quad i = 1, 2, \dots , 1 0\tag{4.9}
-\end{equation*}
-
-其中 $x_{i}$ 与 $y_{i}$ 是已知的， $a, b, \varepsilon_{i}$ 是未知的， $\varepsilon_{i}$ 为误差项，我们的目的是利用这10对数据求出 $a, b$ 的值，从而得到回归方程，且误差最小。使用的方法就是最小二乘法。
+图4-4（原图待恢复）。原表4-4首对数据为 $(5,1)$，表4-5的首对数据却为 $(1,5)$；这两种记录均保留，须核对原PDF才能确定实际数据。以下分别称为方案A、方案B，不把其中任意一种擅自判定为原始记录。
 
 \section*{4.4.2 最小二乘法}
 
-设实测值为 $(x_{1}, y_{1})$ ， $(x_{2}, y_{2})$ ，…， $(x_{n}, y_{n})$ ，则（4.9）式可改写为
-
+对观测值定义候选残差
 \begin{equation*}
-\varepsilon_ {i} = y _ {i} - a - b x _ {i}, \quad i = 1, 2, \dots , n\tag{4.10}
+e_i(u,v)=y_i-u-vx_i.\tag{4.10}
 \end{equation*}
-
-为了能用微积分的方法，又不使误差之和正、负抵消，取全部误差的平方和为
-
+最小二乘法选择 $(u,v)$ 使残差平方和最小：
 \[
-Q (a, b) = \sum_ {i = 1} ^ {n} \varepsilon_ {i} ^ {2} = \sum_ {i = 1} ^ {n} (y _ {i} - a - b x _ {i}) ^ {2}
+Q(u,v)=\sum_{i=1}^n(y_i-u-vx_i)^2.
 \]
-
-这里 $a, b$ 是未知数， $Q$ 是 $a, b$ 的函数，将其记作 $Q(a, b)$ ，由二元函数的极值原理，应有
-
+令 $\bar x=n^{-1}\sum_i x_i$，$\bar y=n^{-1}\sum_i y_i$，并记
 \[
-\left\{ \begin{array}{l} \frac {\partial Q}{\partial a} = - 2 \sum_ {i = 1} ^ {n} (y _ {i} - a - b x _ {i}) = 0 \\ \frac {\partial Q}{\partial b} = - 2 \sum_ {i = 1} ^ {n} (y _ {i} - a - b x _ {i}) x _ {i} = 0 \end{array} \right.
+\begin{aligned}
+l_{xx}&=\sum_i(x_i-\bar x)^2=\sum_i x_i^2-n\bar x^2,\\
+l_{xy}&=\sum_i(x_i-\bar x)(y_i-\bar y)
+=\sum_i x_i y_i-n\bar x\bar y,\\
+l_{yy}&=\sum_i(y_i-\bar y)^2=\sum_i y_i^2-n\bar y^2.
+\end{aligned}
 \]
-
-整理得方程组
-
+将目标函数中心化，交叉项因中心化变量和为零而消失：
 \[
-\left\{ \begin{array}{l} n a + n b \bar {x} = n \bar {y} \\ n a \bar {x} + b \sum_ {i = 1} ^ {n} x _ {i} ^ {2} = \sum_ {i = 1} ^ {n} x _ {i} y _ {i} \end{array} \right.
+Q(u,v)=n(\bar y-u-v\bar x)^2
++l_{yy}-2vl_{xy}+v^2l_{xx}.
 \]
-
-通常称其为正规方程.
-
-从正规方程中解出 $a, b$ ，即为 $Q(a, b)$ 的最小值点，记作 $\hat{a}, \hat{b}$ ，有公式
-
-\[
-\hat {b} = \frac {\sum_ {i = 1} ^ {n} (x _ {i} - \bar {x}) (y _ {i} - \bar {y})}{\sum_ {i = 1} ^ {n} (x _ {i} - \bar {x}) ^ {2}}
-\]
-
-为了方便计算或记忆，我们引入记号
-
-\[
-\begin{array}{l} {l _ {x x} = \sum_ {i = 1} ^ {n} (x _ {i} - \overline {{{x}}}) ^ {2} = \sum_ {i = 1} ^ {n} x _ {i} ^ {2} - n \overline {{{x}}} ^ {2}} \\ {l _ {x y} = \sum_ {i = 1} ^ {n} (x _ {i} - \overline {{{x}}}) (y _ {i} - \overline {{{y}}}) = \sum_ {i = 1} ^ {n} x _ {i} y _ {i} - n \overline {{{x}}} \overline {{{y}}}} \\ {l _ {y y} = \sum_ {i = 1} ^ {n} (y _ {i} - \overline {{{y}}}) ^ {2} = \sum_ {i = 1} ^ {n} y _ {i} ^ {2} - n \overline {{{y}}} ^ {2}} \end{array}
-\]
-
-于是有
-
+若 $l_{xx}>0$，配方即得唯一全局最小点
 \begin{equation*}
-\left\{ \begin{array}{l} \hat {b} = \frac {l _ {x y}}{l _ {x x}} \\ \hat {a} = \bar {y} - \hat {b} \bar {x} \end{array} \right.\tag{4.11}
+\hat b=\frac{l_{xy}}{l_{xx}},\qquad
+\hat a=\bar y-\hat b\bar x.\tag{4.11}
 \end{equation*}
-
-将 $\hat{a},\hat{b}$ 代回4.8式得到回归方程（或经验公式）
-
+等价的正规方程为
+\[
+\sum_i(y_i-\hat a-\hat bx_i)=0,\qquad
+\sum_i x_i(y_i-\hat a-\hat bx_i)=0.
+\]
+若 $l_{xx}=0$，所有解释变量相同，只能确定 $\hat a+\hat b\bar x=\bar y$，斜率与截距无法分别识别。拟合直线为
 \begin{equation*}
-\hat {y} = \hat {a} + \hat {b} x\tag{4.12}
+\hat y(x)=\hat a+\hat bx.\tag{4.12}
 \end{equation*}
-
-确定 $\hat{a},\hat{b}$ 的方法称为最小二乘法.
+直线必经过 $(\bar x,\bar y)$；这是数值验算的重要条件。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/d45276d3-f87e-4229-a184-6ae1d6c060d4/5c8500019c2a8e2a2e3bae500d694e2737306a1b1411b9e72d826d37f2420eba.jpg)
 \par\textbf{[原图待恢复]}\par
 
-
-求例 1 中需求量与价格的回归方程.
-
-为了求出 $\hat{a}, \hat{b}$ ，常采用列表的方法计算，计算见表 4—5：
-
-
-表4-5
-
+\noindent\textbf{例2（计算例1的回归方程）} 为保留原书不同记录，表4-5照录计算表（方案B）。其与表4-4唯一的观测值冲突位于首行。
 
 % 原表结构：<table><tr><td>序号</td><td><eq>x_i</eq></td><td><eq>y_i</eq></td><td><eq>x_i^2</eq></td><td><eq>x_iy_i</eq></td><td><eq>y_i^2</eq></td></tr><tr><td>1</td><td>1</td><td>5</td><td>1</td><td>5</td><td>25</td></tr><tr><td>2</td><td>2</td><td>3.5</td><td>4</td><td>7</td><td>12.25</td></tr><tr><td>3</td><td>2</td><td>3</td><td>4</td><td>6</td><td>9</td></tr><tr><td>4</td><td>2.3</td><td>2.7</td><td>5.29</td><td>6.21</td><td>7.29</td></tr><tr><td>5</td><td>2.5</td><td>2.4</td><td>6.25</td><td>6</td><td>5.76</td></tr><tr><td>6</td><td>2.6</td><td>2.5</td><td>6.76</td><td>6.5</td><td>6.25</td></tr><tr><td>7</td><td>2.8</td><td>2</td><td>7.84</td><td>5.6</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1.5</td><td>9</td><td>4.5</td><td>2.25</td></tr><tr><td>9</td><td>3.3</td><td>1.2</td><td>10.89</td><td>3.96</td><td>1.44</td></tr><tr><td>10</td><td>3.5</td><td>1.2</td><td>12.25</td><td>4.2</td><td>1.44</td></tr><tr><td>Σ</td><td>25</td><td>25</td><td>67.28</td><td>54.97</td><td>74.68</td></tr></table>
-\par\noindent 序号 \quad\textbar\quad $x_i$ \quad\textbar\quad $y_i$ \quad\textbar\quad $x_i^2$ \quad\textbar\quad $x_iy_i$ \quad\textbar\quad $y_i^2$\par
-\par\noindent 1 \quad\textbar\quad 1 \quad\textbar\quad 5 \quad\textbar\quad 1 \quad\textbar\quad 5 \quad\textbar\quad 25\par
-\par\noindent 2 \quad\textbar\quad 2 \quad\textbar\quad 3.5 \quad\textbar\quad 4 \quad\textbar\quad 7 \quad\textbar\quad 12.25\par
-\par\noindent 3 \quad\textbar\quad 2 \quad\textbar\quad 3 \quad\textbar\quad 4 \quad\textbar\quad 6 \quad\textbar\quad 9\par
-\par\noindent 4 \quad\textbar\quad 2.3 \quad\textbar\quad 2.7 \quad\textbar\quad 5.29 \quad\textbar\quad 6.21 \quad\textbar\quad 7.29\par
-\par\noindent 5 \quad\textbar\quad 2.5 \quad\textbar\quad 2.4 \quad\textbar\quad 6.25 \quad\textbar\quad 6 \quad\textbar\quad 5.76\par
-\par\noindent 6 \quad\textbar\quad 2.6 \quad\textbar\quad 2.5 \quad\textbar\quad 6.76 \quad\textbar\quad 6.5 \quad\textbar\quad 6.25\par
-\par\noindent 7 \quad\textbar\quad 2.8 \quad\textbar\quad 2 \quad\textbar\quad 7.84 \quad\textbar\quad 5.6 \quad\textbar\quad 4\par
-\par\noindent 8 \quad\textbar\quad 3 \quad\textbar\quad 1.5 \quad\textbar\quad 9 \quad\textbar\quad 4.5 \quad\textbar\quad 2.25\par
-\par\noindent 9 \quad\textbar\quad 3.3 \quad\textbar\quad 1.2 \quad\textbar\quad 10.89 \quad\textbar\quad 3.96 \quad\textbar\quad 1.44\par
-\par\noindent 10 \quad\textbar\quad 3.5 \quad\textbar\quad 1.2 \quad\textbar\quad 12.25 \quad\textbar\quad 4.2 \quad\textbar\quad 1.44\par
-\par\noindent Σ \quad\textbar\quad 25 \quad\textbar\quad 25 \quad\textbar\quad 67.28 \quad\textbar\quad 54.97 \quad\textbar\quad 74.68\par
+\begin{center}
+\small
+\begin{tabular}{r|rrrrr}
+\hline
+$i$&$x_i$&$y_i$&$x_i^2$&$x_iy_i$&$y_i^2$\\\hline
+1&1&5&1&5&25\\
+2&2&3.5&4&7&12.25\\
+3&2&3&4&6&9\\
+4&2.3&2.7&5.29&6.21&7.29\\
+5&2.5&2.4&6.25&6&5.76\\
+6&2.6&2.5&6.76&6.5&6.25\\
+7&2.8&2&7.84&5.6&4\\
+8&3&1.5&9&4.5&2.25\\
+9&3.3&1.2&10.89&3.96&1.44\\
+10&3.5&1.2&12.25&4.2&1.44\\\hline
+合计&25&25&67.28&54.97&74.68\\\hline
+\end{tabular}
+\end{center}
 
-于是可以计算出 $(n = 10)$ 
-
+逐项重新计算两套数据：
 \[
-\bar {x} = 2. 5, \bar {y} = 2. 5
+\begin{array}{c|rrrrr}
+ &\bar x&\bar y&l_{xx}&l_{xy}&l_{yy}\\\hline
+A&2.9&2.1&7.18&-5.93&6.58\\
+B&2.5&2.5&4.78&-7.53&12.18
+\end{array}
 \]
-
-\[
-l _ {x x} = \sum_ {i = 1} ^ {n} x _ {i} ^ {2} - n \overline {{{x}}} ^ {2} = 6 7. 2 8 - 1 0 \times 2. 5 ^ {2} = 4. 7 8
-\]
-
-\[
-l _ {x y} = \sum_ {i = 1} ^ {n} x _ {i} y _ {i} - n \overline {{{{x}}}} \overline {{{{y}}}} = 5 4. 9 7 - 1 0 \times 2. 5 \times 2. 5 = - 7. 5 3
-\]
-
-\[
-\hat {b} = \frac {l _ {x y}}{l _ {x x}} = \frac {- 7 . 5 3}{4 . 7 8} = - 1. 6
-\]
-
-\[
-\hat {a} = \bar {y} - \hat {b} \bar {x} = 2. 5 + 1. 6 \times 2. 5 = 6. 5
-\]
-
-所求回归方程为
-
-\[
-\hat {y} = 6. 5 - 1. 6 x
-\]
-
-一般来说，一个回归方程是不是真正描述了 $x$ 和 $y$ 这两个变量之间的关系，可以根据实践来检验，也可以从问题的专业知识角度来分析。当然从数理统计的角度也有一些检验的方法。
+故方案A为 $\hat y=4.495125-0.825905x$；方案B为 $\hat y=6.438285-1.575314x$。原答案 $6.5-1.6x$ 是方案B的粗略舍入形式，不能将舍入后的斜率用于计算剩余平方和或检验统计量。下文计算始终采用未舍入中间值。
 
 \section*{4.4.3 检验与预测}
 
-用最小二乘法求出的回归直线并不需要事先假定 $y$ 和 $x$ 一定具有线性相关的关系，就最小二乘法这个方法本身而言，对任意一组数据都可以用（4.8）式给它们配一条直线来描述 $y$ 与 $x$ 间的关系。这样就会产生
+\subsection*{平方和分解与决定系数}
 
-下面两个疑问：
-
-（1）回归方程 $\hat{y}=\hat{a}+\hat{b}x$ 是否有意义？也就是说，自变量 x 的变化是否真的对因变量 y 有线性影响？
-
-（2）如果回归方程 $\hat{y}=\hat{a}+\hat{b}x$ 有意义，则可用 $\hat{y}$ 来预测 y 的值，那么 $\hat{y}$ 与真实的 y 有多大的偏差？
-
-\par\noindent 1. 平方和分解\par
-
-注意到 $\hat{y} = \hat{a} +\hat{b} x$ 只反映了 $x$ 对 $y$ 的影响，所以回归值 $\hat{y}_i = \hat{a} +\hat{b} x_i$ 就是 $y_{i}$ 中只受 $x_{i}$ 影响的那一部分，而 $y_{i} - \hat{y}_{i}$ 就是除去了 $x_{i}$ 的影响后受其他种种因素影响的部分．所以，我们将 $y_{i} - \hat{y}_{i}$ 称为残差（或剩余），于是观测值可以分为两个部分
-
+令 $e_i=y_i-\hat y_i$。正规方程给出 $\sum_i e_i=\sum_i x_i e_i=0$，从而
 \[
-y _ {i} = \hat {y} _ {i} (\text { 回归值 }) + (y _ {i} - \hat {y} _ {i}) (\text { 残差 })
+\sum_i e_i(\hat y_i-\bar y)
+=\hat b\sum_i e_i(x_i-\bar x)=0.
 \]
+将 $y_i-\bar y=e_i+(\hat y_i-\bar y)$ 平方后求和，得到
+\begin{equation*}
+l_{yy}=U+Q,\qquad
+U=\frac{l_{xy}^2}{l_{xx}},\qquad
+Q=\sum_i e_i^2.\tag{4.13}
+\end{equation*}
+其中 $U$ 为回归平方和，$Q$ 为残差平方和，二者均非负。当 $l_{yy}>0$ 时，决定系数 $R^2=U/l_{yy}\in[0,1]$；含截距的一元回归满足 $R^2=r_{xy}^2$。平方和分解是代数恒等式，并不意味着回归平方和是解释变量造成的因果效应。
 
-因为 $l_{xy} = \sum_{i=1}^{n}(y_i - \bar{y})^2$ ，反映观测值总的变动情况，称为总变差（总变动平方和，也记作 $s_0^2$ ），总变差可以作如下分解：
+\subsection*{斜率显著性检验}
 
+以下设 $n>2$、$l_{xx}>0$，误差独立同分布于 $N(0,\sigma^2)$。由
 \[
-\begin{array}{r l} & {l _ {y y} = \sum_ {i = 1} ^ {n} (y _ {i} - \bar {y}) ^ {2} = \sum_ {i = 1} ^ {n} [ (y _ {i} - \hat {y} _ {i}) + (\hat {y} _ {i} - \bar {y}) ] ^ {2}} \\ & {\quad = \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) ^ {2} + \sum_ {i = 1} ^ {n} (\hat {y} _ {i} - \bar {y}) ^ {2} + 2 \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) (\hat {y} _ {i} - \bar {y})} \end{array}
+\hat b=b+\frac{\sum_i(x_i-\bar x)\varepsilon_i}{l_{xx}}
 \]
-
-式中交叉项为
-
+得 $\hat b\sim N(b,\sigma^2/l_{xx})$。在向量空间中，常数向量与中心化解释变量张成二维拟合空间，残差是误差向量在其正交补上的投影。正态误差的正交投影相互独立，因此
 \[
-\begin{array}{r l} \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) (\hat {y} _ {i} - \bar {y}) & = \sum_ {i = 1} ^ {n} (y _ {i} - \hat {a} - \hat {b} x _ {i}) (\hat {a} + \hat {b} x _ {i} - \bar {y}) \\ & = \sum_ {i = 1} ^ {n} (y _ {i} - \bar {y} + \hat {b} \bar {x} - \hat {b} x _ {i}) (\hat {b} x _ {i} - \hat {b} \bar {x}) \\ & = \hat {b} \sum_ {i = 1} ^ {n} (y _ {i} - \bar {y}) (x _ {i} - \bar {x}) - \hat {b} ^ {2} \sum_ {i = 1} ^ {n} (x _ {i} - \bar {x}) ^ {2} \\ & = \frac {l _ {x y}}{l _ {x x}} \cdot l _ {x y} - \frac {l _ {x y} ^ {2}}{l _ {x x} ^ {2}} \cdot l _ {x x} = 0 \end{array}
+\frac{Q}{\sigma^2}\sim\chi^2(n-2),\qquad
+Q\ \text{与}\ \hat b\ \text{独立}.
 \]
-
-记
-
+令 $s^2=Q/(n-2)$，有 $Es^2=\sigma^2$。检验 $H_0:b=0$ 对 $H_1:b\ne0$（不能将随机估计量 $\hat b$ 当作原假设参数），在 $H_0$ 下
 \[
-Q = \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) ^ {2}, U = \sum_ {i = 1} ^ {n} (\hat {y} _ {i} - \bar {y}) ^ {2}
+T=\frac{\hat b}{s/\sqrt{l_{xx}}}\sim t(n-2),\qquad
+F=T^2=\frac{U}{Q/(n-2)}\sim F(1,n-2).
 \]
+若 $Q=0$，则通常的估计标准误为零，不能直接使用上述有限比值；在本节非退化正态模型下该事件概率为零。
 
-则有 $l_{yy} = Q + U$ 
-
-(4.13) 
-
-此式称为平方和分解公式，其中 $U$ 称为回归平方和（也记作 $s_{\text{间}}^2$ ）， $Q$ 称为残差平方和（或剩余平方和，也记作 $s_{\text{残}}^2$ ）。可以证明当4.9式中的误差项 $\varepsilon_i$ 独立同分布， $\varepsilon_i \sim N(0, \sigma^2)$ 时，统计量
-
-\[
-F = \frac {U}{Q / (n - 2)} \sim F (1, n - 2)
-\]
-
-也就是说， $F$ 服从第一自由度为1（分子 $U$ 的自由度）和第二自由度为 $n - 2$ （分母 $Q$ 的自由度）的 $F$ 分布。给定显著性水平 $\alpha$ 后，可以通过查 $F$ 分布临界值表，查出临界值 $F_{\alpha}(1, n - 2)$ ，满足 $P(F > F_{\alpha}(1, n - 2)) = \alpha$ 。
-
-如果我们由样本值 $(x_{1}, y_{1}), (x_{2}, y_{2}), \cdots, (x_{n}, y_{n})$ 算出的统计量 $F > F_{\alpha}(1, n - 2)$ ，则说明回归效果是显著的，即回归直线方程 $\hat{y} = \hat{a} + \hat{b} x$ 有意义；反之，若统计量 $F \leqslant F_{\alpha}(1, n - 2)$ ，则说明回归效果是不显著的，即回归直线方程 $\hat{y} = \hat{a} + \hat{b} x$ 没有意义。这种检验方法称为 $F$ 检验法。
-
-在计算 $U, Q$ 的公式中，可以将 $U, Q$ 作如下变形以简便我们的计算：
-
-\[
-\begin{array}{r l} & U = \sum_ {i = 1} ^ {n} (\hat {y} _ {i} - \bar {y}) ^ {2} = \sum_ {i = 1} ^ {n} (\hat {a} + \hat {b} x _ {i} - \bar {y}) ^ {2} \\ & \quad = \sum_ {i = 1} ^ {n} (\hat {b} x _ {i} - \hat {b} \bar {x}) ^ {2} = \hat {b} ^ {2} l _ {x x} = \hat {b} l _ {x y} \\ & Q = l _ {y y} - U \end{array}
-\]
+以 $F_p(d_1,d_2)$ 表示下侧分位数，拒绝域为 $F>F_{1-\alpha}(1,n-2)$，$p$ 值为对应上尾概率。斜率显著不保证模型正确，也不能证明线性形式是唯一合理模型；不显著则仅表示缺乏足够证据拒绝零斜率。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/d45276d3-f87e-4229-a184-6ae1d6c060d4/ea80a54962a8c5465e7804054be318d0e1ca03bfb149574829f11495e39b7a0d.jpg)
 \par\textbf{[原图待恢复]}\par
 
-
-3 根据例2的计算结果，检验价格与需求量回归线性关系的显著性. $(\alpha = 0.05)$ 
-
-解 第一步：提出假设.
-
-$H_{0}:\hat{b}=0$ ，即两个变量之间的线性关系不显著.
-
-第二步：计算统计量 $F$ 
-
-计算如下，数据如表4—5：
+\noindent\textbf{例3（检验需求量与价格的线性回归）} 在本节正态独立同方差模型成立的前提下，以 $\alpha=0.05$ 检验 $H_0:b=0$。由例2的两套数据分别计算：
 
 \[
-l _ {y y} = \sum_ {i = 1} ^ {n} y _ {i} ^ {2} - n \bar {y} ^ {2} = 7 4. 6 8 - 6 2. 5 = 1 2. 1 8
+\begin{array}{c|rrrr}
+&U&Q&F&R^2\\\hline
+A&4.897618&1.682382&23.28898&0.744319\\
+B&11.862113&0.317887&298.52399&0.973901
+\end{array}
 \]
+两者均超过临界值 $F_{0.95}(1,8)\approx5.3177$；上尾 $p$ 值分别约为 $0.001312$ 和 $1.2822\times10^{-7}$。所以两种记录下均拒绝零斜率假设，但估计斜率及拟合优度差异显著，原件核对仍很重要。原书 $F\approx730.19$ 源于提前把斜率舍入为 $-1.6$ 后再计算平方和，现已纠正。
 
+\subsection*{均值估计与新观测预测}
+
+在固定 $x_0$ 处，记 $m_0=a+bx_0$，$\hat m_0=\hat a+\hat bx_0$。由均值误差与中心化解释变量方向误差独立，得
 \[
-U = \hat {b} l _ {x y} = (- 1. 6) \times (- 7. 5 3) = 1 2. 0 4 8
+\hat m_0-m_0\sim N(0,\sigma^2 h_0),\qquad
+h_0=\frac1n+\frac{(x_0-\bar x)^2}{l_{xx}}.
 \]
-
+它与 $Q$ 独立，故条件均值的双侧 $1-\alpha$ 置信区间为
 \[
-Q = l _ {y y} - U = 1 2. 1 8 - 1 2. 0 4 8 = 0. 1 3 2
+\hat m_0\pm t_{1-\alpha/2}(n-2)s\sqrt{h_0}.
 \]
-
+若新观测 $Y_0=m_0+\varepsilon_0$ 的误差独立于原样本并服从相同正态分布，则
+$Y_0-\hat m_0\sim N(0,\sigma^2(1+h_0))$，且与 $Q$ 独立，故单个未来观测的预测区间为
 \[
-F = \frac {U}{Q / (n - 2)} = \frac {1 2 . 0 4 8}{0 . 1 3 2 / (1 0 - 2)} \approx 7 3 0. 1 9
+\hat m_0\pm t_{1-\alpha/2}(n-2)s\sqrt{1+h_0}.
 \]
-
-第三步：做出决策。根据显著性水平 $\alpha = 0.05$ ，查 $F$ 分布临界值表，
-
-自由度 $n_1 = 1$ ， $n_2 = 8$ ，查得临界值
-
-\[
-F _ {0. 0 5} (1, 8) = 5. 3 2
-\]
-
-由于 $F > F_{0.05}(1,8)$ ，所以拒绝原假设 $H_0$ ，说明我们用最小二乘法得到的价格和需求量之间的线性关系是显著的。
-
-\par\noindent 2. 预测\par
-
-当 $x, y$ 之间的回归方程 $\hat{y} = \hat{a} + \hat{b}x$ 有效时，就可以用 $\hat{y} = \hat{a} + \hat{b}x$ 来预测真值 $y$ ，那么 $\hat{y}$ 与真值 $y$ 的差 $y - \hat{y}$ 会有多大呢？实际上，我们是无法确切地知道 $y - \hat{y}$ 的值，只能够估计它的大小。
-
-通常是假定 $y-\hat{y}\sim N\left(0,\sigma^{2}\right)$ ，这样通过对 $\sigma^{2}$ 的估计，就会知道 $y-\hat{y}$ 的取值范围.
-
-可以证明
-
-\[
-E (s _ {\text {残}} ^ {2}) = E \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) ^ {2} = (n - 2) \sigma^ {2}
-\]
-
-因此可用 $\frac{1}{n - 2}\sum_{i = 1}^{n}(y_i - \hat{y}_i)^2$ 作为 $\sigma^2$ 的无偏估计，记作 $\hat{\sigma}^2$ ，即
-
-\[
-\hat {\sigma} ^ {2} = \frac {1}{n - 2} \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) ^ {2}
-\]
-
-当然可以用 $\sqrt{\hat{\sigma}^2}$ 去估计标准差，记为 $\hat{\sigma}$ ，即
-
-\[
-\hat {\sigma} = \sqrt {\frac {1}{n - 2} \sum_ {i = 1} ^ {n} (y _ {i} - \hat {y} _ {i}) ^ {2}} = \sqrt {\frac {Q}{n - 2}}
-\]
-
-利用 $3\sigma$ 准则，就有
-
-\[
-P (| y - \hat {y} | \leqslant 3 \sigma) \approx 0. 9 9
-\]
-
-\[
-P (| y - \hat {y} | \leqslant 2 \sigma) \approx 0. 9 5
-\]
-
-这样估计的 y 值落在区间 $\left[\hat{y}-3\sigma,\hat{y}+3\sigma\right]$ 或 $\left[\hat{y}-2\sigma,\hat{y}+2\sigma\right]$ 内的相应的概率分别近似为 0.99 和 0.95.
-
-我们来继续讨论例1的问题，在例2中，我们得到了价格与需求量的回归直线方程，在例3中，我们检验了所得到的回归方程是有意义的，下面我们再预测一下，由我们的回归直线方程得到的预测值 $\hat{y}$ 与真值 $y$ 的误差有多大.
+后者比前者宽，因为还包含新观测自身的随机误差。不能直接以 $\hat y\pm2s$ 作为精确95\%预测区间；置信区间针对固定条件均值，预测区间针对随机新观测，二者覆盖对象不同。远离样本解释变量范围时区间变宽，且模型外推的可信性还需单独判断。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/d45276d3-f87e-4229-a184-6ae1d6c060d4/7462ce25da0cdc79e107efa57b2334157eb45a297e58226e77c67f6aa9903c4c.jpg)
 \par\textbf{[原图待恢复]}\par
 
-
-由例2的回归方程 $\hat{y} = 6.5 - 1.6x$ 预测 $\hat{y}$ 与真值 $y$ 的误差有
-
-多大？
-
-解 由例2，例3知 $Q = l_{yy} - U = 12.18 - 12.048 = 0.132$ 于是
-
+\noindent\textbf{例4（需求量预测）} 由例3得方案A的残差标准差为 $s_A=\sqrt{1.6823816156/8}\approx0.458582$，方案B为 $s_B=\sqrt{0.3178870293/8}\approx0.199339$，不是原答案的0.13。原题未给出具体价格，故应保留关于 $x_0$ 的预测公式：
 \[
-\hat {\sigma} = \sqrt {\frac {Q}{1 0 - 2}} = \sqrt {\frac {0 . 1 3 2}{8}} = 0. 1 3
+\begin{aligned}
+\text{A:}\quad&4.495125-0.825905x_0\\
+&{}\pm t_{0.975}(8)s_A
+\sqrt{1+0.1+(x_0-2.9)^2/7.18},\\
+\text{B:}\quad&6.438285-1.575314x_0\\
+&{}\pm t_{0.975}(8)s_B
+\sqrt{1+0.1+(x_0-2.5)^2/4.78}.
+\end{aligned}
 \]
-
-由此知预测值与真值的偏差绝对值不超过 $2\hat{\sigma} = 0.26$ 的概率近似为0.95.
+例如价格取2.5元时，两方案的预测值分别约为2.43036和2.5千克，95\%单个观测预测区间分别为 $[1.3101,3.5506]$、$[2.0179,2.9821]$；对应均值置信区间分别为 $[2.0606,2.8002]$、$[2.3546,2.6454]$。此价格是为说明计算新增的示例，不是原题指定值。
 
 \section*{简单练习 4.4}
 
-1. 研究在 $20^{\circ}C$ 时电线含碳量对于电阻的效应，测得一批数据如表 4—6：
-
-
-表4-6
-
+\noindent\textbf{1.} 研究在 $20^{\circ}\mathrm C$ 时电线含碳量对电阻的影响，数据见表4-6。
 
 % 原表结构：<table><tr><td>含碳量<eq>x\%</eq></td><td>0.10</td><td>0.30</td><td>0.40</td><td>0.55</td><td>0.70</td><td>0.80</td><td>0.95</td></tr><tr><td>电阻 <eq>y</eq></td><td>15</td><td>18</td><td>19</td><td>21</td><td>22.6</td><td>23.8</td><td>26</td></tr></table>
-\par\noindent 含碳量$x\%$ \quad\textbar\quad 0.10 \quad\textbar\quad 0.30 \quad\textbar\quad 0.40 \quad\textbar\quad 0.55 \quad\textbar\quad 0.70 \quad\textbar\quad 0.80 \quad\textbar\quad 0.95\par
-\par\noindent 电阻 $y$ \quad\textbar\quad 15 \quad\textbar\quad 18 \quad\textbar\quad 19 \quad\textbar\quad 21 \quad\textbar\quad 22.6 \quad\textbar\quad 23.8 \quad\textbar\quad 26\par
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\hline
+含碳量（百分数）&0.10&0.30&0.40&0.55&0.70&0.80&0.95\\
+电阻&15&18&19&21&22.6&23.8&26\\\hline
+\end{tabular}
+\end{center}
+求回归直线并检验其显著性（$\alpha=0.05$）。
 
-求 $y$ 对 $x$ 的回归直线，并检验其回归效果的显著性 $(\alpha = 0.05)$ 。
+解：以表中百分数的数值作为 $x$（例如0.10表示0.10\%），$n=7$。计算
+\[
+\begin{aligned}
+\bar x&=3.8/7,&\bar y&=145.4/7,\\
+l_{xx}&=0.532142857,&l_{xy}&=6.678571429,\\
+l_{yy}&=84.034285714.
+\end{aligned}
+\]
+由式(4.11)，$\hat y=13.958389+12.550336x$。在零斜率原假设及本节正态独立同方差模型下，
+\[
+U=83.818313,\quad Q=0.215973,\quad
+F=\frac{U}{Q/5}\approx1940.480.
+\]
+临界值 $F_{0.95}(1,5)\approx6.6079$，$p\approx1.1380\times10^{-7}$，拒绝原假设，支持正向线性关联，$R^2\approx0.99743$。若把百分数转换为比例，斜率应乘100，截距和显著性不变。
 
-2. 考察某种化工原料在水中的溶解度与温度的关系，共作了9组试验，其数据如表4—7：
-
-
-表4-7
-
+\noindent\textbf{2.} 考察化工原料在水中的溶解度与温度关系，九组观测如表4-7。
 
 % 原表结构：<table><tr><td>温度x(°C)</td><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td></tr><tr><td>溶解度y(g)</td><td>14.0</td><td>17.5</td><td>21</td><td>26.1</td><td>29.2</td><td>33.3</td><td>40.0</td><td>48.0</td><td>54.8</td></tr></table>
-\par\noindent 温度x(°C) \quad\textbar\quad 0 \quad\textbar\quad 10 \quad\textbar\quad 20 \quad\textbar\quad 30 \quad\textbar\quad 40 \quad\textbar\quad 50 \quad\textbar\quad 60 \quad\textbar\quad 70 \quad\textbar\quad 80\par
-\par\noindent 溶解度y(g) \quad\textbar\quad 14.0 \quad\textbar\quad 17.5 \quad\textbar\quad 21 \quad\textbar\quad 26.1 \quad\textbar\quad 29.2 \quad\textbar\quad 33.3 \quad\textbar\quad 40.0 \quad\textbar\quad 48.0 \quad\textbar\quad 54.8\par
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrrrr}
+\hline
+温度（$^{\circ}\mathrm C$）&0&10&20&30&40&50&60&70&80\\
+溶解度（g）&14.0&17.5&21&26.1&29.2&33.3&40.0&48.0&54.8\\\hline
+\end{tabular}
+\end{center}
+求回归直线并检验其显著性（$\alpha=0.05$）。
 
-求 y 对 x 的回归直线，并检验其回归效果的显著性 $(\alpha=0.05)$ .
-3. 在某项试验中，测得数据如表 4—8：
+解：$\bar x=40,\bar y=283.9/9$，
+$l_{xx}=6000,l_{xy}=2999,l_{yy}=1537.562222$。所以
+\[
+\hat y=11.551111+0.499833x,\qquad
+U=1499.000167,\quad Q=38.562056.
+\]
+检验零斜率时 $F=U/(Q/7)\approx272.1069$，大于 $F_{0.95}(1,7)\approx5.5914$；$p\approx7.3428\times10^{-7}$，拒绝原假设，$R^2\approx0.97492$。但数据表现出上弯趋势，线性斜率显著不排除更合适的非线性模型；不宜据此作远距离外推。
 
-
-表4-8
-
+\noindent\textbf{3.} 某项试验的观测数据如表4-8。
 
 % 原表结构：<table><tr><td><eq>x_{i}</eq></td><td>120</td><td>125</td><td>130</td><td>135</td><td>140</td></tr><tr><td><eq>y_{i}</eq></td><td>40</td><td>47</td><td>68</td><td>60</td><td>51</td></tr></table>
-\par\noindent $x_{i}$ \quad\textbar\quad 120 \quad\textbar\quad 125 \quad\textbar\quad 130 \quad\textbar\quad 135 \quad\textbar\quad 140\par
-\par\noindent $y_{i}$ \quad\textbar\quad 40 \quad\textbar\quad 47 \quad\textbar\quad 68 \quad\textbar\quad 60 \quad\textbar\quad 51\par
+\begin{center}
+\begin{tabular}{c|rrrrr}
+\hline
+$x_i$&120&125&130&135&140\\
+$y_i$&40&47&68&60&51\\\hline
+\end{tabular}
+\end{center}
+求回归直线并检验其显著性（$\alpha=0.05$）。
 
-求 y 对 x 的回归直线，并检验其回归效果的显著性 $(\alpha=0.05)$ .
+解：$\bar x=130,\bar y=53.2,l_{xx}=250,l_{xy}=175,l_{yy}=482.8$。故
+\[
+\hat y=-37.8+0.7x,\qquad U=122.5,\quad Q=360.3.
+\]
+$F=122.5/(360.3/3)\approx1.01998$，小于 $F_{0.95}(1,3)\approx10.1280$，$p\approx0.38691$。在水平0.05不拒绝零斜率假设，不能断言总体无关联；样本很小，且中间取值处响应较高，宜考虑曲线形式及扩大样本。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/d45276d3-f87e-4229-a184-6ae1d6c060d4/7949a15d9d0df1bebfa06a4151df5c689ad9a67b33e515182f8ad960bd4e6f11.jpg)
 \par\textbf{[原图待恢复]}\par
 
+\section*{第四章综合练习}
 
-1. 某纺织厂在正常条件下，每台织布机每小时平均的断经根数为 0.973 根（可以认为断经根数服从正态分布），标准差为 0.162 根。近日，技术部门进行工艺改进，新工艺在 400 台织布机上进行试用，结果平均每台的平均断经根数为 0.952，标准差与 0.162 相近，问新工艺能否推广（显著性水平 $\alpha = 0.05$ ）？
+% 原合并稿此处重新从1编号，原标题可能在图像中；本节标题为整理时补加，待原PDF核验。
 
-2. 糖厂用自动打包机打包，每包标准重量是 100 千克。每天开工后，需要检验一次打包机工作是否正常。某日开工后测得 9 包重量（单位为千克）分别为：
+\noindent\textbf{1.} 某纺织厂在正常条件下，每台织布机每小时平均断经根数为0.973，标准差为0.162。工艺改进后在400台织布机试用，平均断经根数为0.952，标准差与0.162相近。问新工艺能否推广（$\alpha=0.05$）？
 
-99.3 98.7 100.5 101.2 98.3 99.7 99.5 102.1 100.5 已知包重服从正态分布，试验证该日打包机工作是否正常？（显著性水平 $\alpha = 0.05$ ）
+解：以降低断经率为事先确定的方向，设 $H_0:\mu\ge0.973$，$H_1:\mu<0.973$。若总体标准差仍为0.162且观测独立，在正态模型下
+\[
+u=\frac{0.952-0.973}{0.162/\sqrt{400}}
+\approx-2.5926.
+\]
+左侧 $p\approx0.004763$，拒绝原假设。若0.162仅为样本标准差，则在正态模型下改用自由度399的 $t$ 分布，结论仍相同；大样本非正态情况下需相应渐近条件。数据支持平均断经根数下降，但推广决策还需结合效应大小0.021、成本、质量及织布机之间的相关性。
 
-3. 检验某电子元件可靠性指标 15 次，计算得指标的平均值为 $\bar{x} = 0.95$ ，样本标准差为 $\hat{\sigma} = 0.03$ ，该元件的定货合同规定其可靠性指标的标准差为 0.05，假设元件的可靠性服从正态分布，问在显著性水平 $\alpha = 0.05$ 下，该电子元件的可靠性指标的方差是否符合合同标准？
+\noindent\textbf{2.} 糖厂自动打包机每包标准重量100千克，某日测得9包重量为
+99.3、98.7、100.5、101.2、98.3、99.7、99.5、102.1、100.5千克。已知包重服从正态分布，检验该日机器是否正常（$\alpha=0.05$）。
 
-4. 某工厂系季节性生产，生产时雇佣临时工工时数量与生产的批量大小有关，根据以往资料有表 4—9 的数据：
+解：按独立正态样本且方差未知，检验 $H_0:\mu=100$ 对 $H_1:\mu\ne100$。计算 $\bar x=99.977778,s^2=1.469444$，所以
+\[
+t=\frac{99.977778-100}{\sqrt{1.469444/9}}
+\approx-0.054996.
+\]
+双侧 $p\approx0.95749$，在0.05水平不拒绝原假设。只能说本批数据未显示均值偏离100千克，不能证明设备全部性能正常。
 
+\noindent\textbf{3.} 电子元件可靠性指标测量15次，样本均值0.95、样本标准差0.03；合同规定标准差为0.05。假定正态分布，检验方差是否符合合同标准（$\alpha=0.05$）。
 
-表4-9
+解：在独立正态抽样下，若合同规定方差等于 $0.05^2$，检验 $H_0:\sigma^2=0.0025$ 对双侧备择。统计量
+\[
+q=\frac{14(0.03)^2}{(0.05)^2}=5.04.
+\]
+自由度14的下侧及上侧临界值为 $\chi^2_{0.025}(14)\approx5.6287$、$\chi^2_{0.975}(14)\approx26.1189$，$q$ 小于下临界值，等尾双侧 $p\approx0.02950$，拒绝原假设，数据支持方差较小。若合同仅规定标准差不得超过0.05，则“不超过”和“等于”是不同检验目标；上述结果不表示违反上限规定。可靠性指标可能有界，正态性是题设假定。
 
+\noindent\textbf{4.} 某季节性工厂的批量数与工时数见表4-9。
 
 % 原表结构：<table><tr><td>批量数 <eq>x_{i}</eq></td><td>30</td><td>20</td><td>60</td><td>80</td><td>40</td><td>50</td><td>60</td><td>30</td><td>70</td><td>60</td></tr><tr><td>工时数 <eq>y_{i}</eq></td><td>73</td><td>50</td><td>128</td><td>170</td><td>87</td><td>108</td><td>135</td><td>69</td><td>148</td><td>132</td></tr></table>
-\par\noindent 批量数 $x_{i}$ \quad\textbar\quad 30 \quad\textbar\quad 20 \quad\textbar\quad 60 \quad\textbar\quad 80 \quad\textbar\quad 40 \quad\textbar\quad 50 \quad\textbar\quad 60 \quad\textbar\quad 30 \quad\textbar\quad 70 \quad\textbar\quad 60\par
-\par\noindent 工时数 $y_{i}$ \quad\textbar\quad 73 \quad\textbar\quad 50 \quad\textbar\quad 128 \quad\textbar\quad 170 \quad\textbar\quad 87 \quad\textbar\quad 108 \quad\textbar\quad 135 \quad\textbar\quad 69 \quad\textbar\quad 148 \quad\textbar\quad 132\par
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrrrrr}
+\hline
+批量&30&20&60&80&40&50&60&30&70&60\\
+工时&73&50&128&170&87&108&135&69&148&132\\\hline
+\end{tabular}
+\end{center}
+（1）求回归直线；（2）检验显著性（$\alpha=0.05$）；（3）以95\%置信水平预报批量65时的工时。
 
-(1) 试求批量 x 和工时 y 之间的回归直线方程；
-
-(2) 检验 (1) 所求出的回归直线方程 $(\alpha = 0.05)$ ;
-
-(3) 以 95\% 的置信水平，预报当批量为 65 时的工时数.
-
-5. 某种合成纤维的强度与其拉伸倍数有直接的关系，实际测定 24 个纤维样品的强度与相应的拉伸倍数，经计算得出
-
+解：（1）$n=10,\bar x=50,\bar y=110,l_{xx}=3400,l_{xy}=6800,l_{yy}=13660$。因此
 \[
-\bar {x} = 5. 3 1, \bar {y} = 4 7. 1, l _ {x x} = 1 5 2. 2 7, l _ {y y} = 1 1 7 9 5, l _ {x y} = 1 3 0 7. 6
+\hat b=2,\quad\hat a=10,\quad\hat y=10+2x.
 \]
+（2）$U=13600,Q=60,s^2=7.5$，零斜率检验统计量 $F=13600/7.5=1813.3333$；$p\approx1.0196\times10^{-10}$，在题设模型下拒绝原假设，$R^2\approx0.995608$。
+（3）$x_0=65$，点预测140工时；$h_0=1/10+225/3400$。新批次的95\%预测区间为
+\[
+140\pm t_{0.975}(8)\sqrt{7.5(1+h_0)}
+\approx[133.1802,146.8198].
+\]
+若目标是该批量下的平均工时，则相应95\%均值置信区间为 $[137.4256,142.5744]$。两者不可混用。
 
-(1) 试求 x 与 y 之间的回归直线方程；
+\noindent\textbf{5.} 某合成纤维强度与拉伸倍数的24个样品给出
+\[
+\bar x=5.31,\quad\bar y=47.1,\quad
+l_{xx}=152.27,\quad l_{yy}=11795,\quad l_{xy}=1307.6.
+\]
+（1）求回归直线；（2）检验显著性（$\alpha=0.05$）；（3）求 $x_0=7.5$ 的预测值与95\%预测区间。
 
-(2) 检验 (1) 所求出的回归直线方程 $(\alpha = 0.05)$ ;
+解：（1）由式(4.11)得
+\[
+\hat b=1307.6/152.27\approx8.587378,\qquad
+\hat a=47.1-5.31\hat b\approx1.501024.
+\]
+所以 $\hat y=1.501024+8.587378x$。
+（2）利用未舍入的斜率，
+\[
+U=11228.855060,\quad Q=566.144940,\quad
+F=\frac{U}{Q/22}\approx436.345526.
+\]
+$F_{0.95}(1,22)\approx4.30095$，$p\approx5.3591\times10^{-16}$，拒绝零斜率假设。
+（3）$\hat y(7.5)\approx65.906357$，$s=\sqrt{Q/22}\approx5.072855$，
+$h_0=1/24+(7.5-5.31)^2/152.27$。新观测的95\%预测区间为
+\[
+65.906357\pm t_{0.975}(22)s\sqrt{1+h_0}
+\approx[55.0078,76.8049].
+\]
+相应的均值置信区间为 $[63.0607,68.7520]$。只有汇总统计量，不能据此检查残差图、异常点或独立同方差假设，以上推断以线性正态模型为条件。
 
-(3) 试求当 $x_0 = 7.5$ 时， $y$ 的预测值及0.95的预测区间。
 
 \chapter*{常用统计数值表}
 
