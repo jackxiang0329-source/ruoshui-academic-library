@@ -7684,7 +7684,7 @@ f (x) = \frac {b}{\pi [ (x - a) ^ {2} + b ^ {2} ]}, \quad b > 0.
 
 第一章曾讲过,大量试验证实,随机事件 A 的频率 \(f_{n}(A)\) 当重复试验的次数 n 增大时总呈现出稳定性,稳定在某一个常数的附近.频率的稳定性是概率定义的客观基础.本节我们将对频率的稳定性作出理论的说明.
 
-弱大数定律(辛钦大数定律) 设 \(X_{1}, X_{2}, \cdots\) 是相互独立①, 服从同一分布的随机变量序列, 且具有数学期望 \(E(X_{k}) = \mu (k = 1, 2, \cdots)\) . 作前 n 个变量的算术平均 \(\frac{1}{n} \sum_{k=1}^{n} X_{k}\) , 则对于任意 \(\varepsilon > 0\) , 有
+弱大数定律(辛钦大数定律) 设 \(X_{1}, X_{2}, \cdots\) 是相互独立, 服从同一分布的随机变量序列, 且具有数学期望 \(E(X_{k}) = \mu (k = 1, 2, \cdots)\) . 作前 n 个变量的算术平均 \(\frac{1}{n} \sum_{k=1}^{n} X_{k}\) , 则对于任意 \(\varepsilon > 0\) , 有
 
 
 \begin{equation*}
@@ -7716,13 +7716,29 @@ D \left(\frac {1}{n} \sum_ {k = 1} ^ {n} X _ {k}\right) = \frac {1}{n ^ {2}} \su
 \end{equation*}
 
 
-在上式中令 \(n \to \infty\) ，即得
+在上式中令 \(n \to \infty\)，由夹逼定理即得
 
 
 \begin{equation*}
 \lim _ {n \rightarrow \infty} P \left\{\left| \frac {1}{n} \sum_ {k = 1} ^ {n} X _ {k} - \mu \right| <   \varepsilon \right\} = 1.
 \end{equation*}
 
+
+上面的证明附加了有限方差条件。仅假设 \(E|X_1|<\infty\) 时，可用截尾补齐一般情形：对固定 \(M>0\)，令 \(Y_k=X_k\mathbf1_{\{|X_k|\le M\}}\)，\(R_k=X_k-Y_k\)。则 \(Y_k\) 独立同分布且有界，故由已证情形，
+\[
+\frac1n\sum_{k=1}^nY_k-E(Y_1)\xrightarrow{P}0.
+\]
+又 \(E|R_1|\to0\)（\(M\to\infty\)），由马尔可夫不等式，
+\[
+P\left(\left|\frac1n\sum_{k=1}^nR_k-E(R_1)\right|
+\ge\varepsilon/2\right)\le \frac{4E|R_1|}{\varepsilon}.
+\]
+将 \(\overline X-\mu\) 分解为上述两个中心化平均之和，由并集上界得到
+\[
+\limsup_{n\to\infty}P(|\overline X-\mu|\ge\varepsilon)
+\le \frac{4E|R_1|}{\varepsilon}.
+\]
+再令 \(M\to\infty\)，右侧趋于零，得到一般形式的辛钦弱大数定律。
 
 \(\left\{\left|\frac{1}{n}\sum_{k=1}^{n}X_k - \mu\right| < \varepsilon\right\}\) 是一个随机事件. 等式(1.1)表明, 当 \(n \to \infty\) 时这个事件的概率趋于 1 . 即对于任意正数 \(\varepsilon\) , 当 \(n\) 充分大时, 不等式 \(\left|\frac{1}{n}\sum_{k=1}^{n}X_k - \mu\right| < \varepsilon\) 成立的概率很大. 通俗地说, 辛钦大数定律是说, 对于独立同分布且具有均值 \(\mu\) 的随机变量 \(X_1, X_2, \cdots, X_n\) , 当 \(n\) 很大时它们的算术平均 \(\frac{1}{n}\sum_{k=1}^{n}X_k\) 很可能接近于 \(\mu\) .
 
@@ -7770,7 +7786,7 @@ g (X _ {n}, Y _ {n}) \stackrel {P} {\longrightarrow} g (a, b). (\text { 证略. 
 
 
 \begin{equation*}
-\lim _ {n \rightarrow \infty} P \left\{\left| \frac {f _ {A}}{n} - p \right| \geqslant \varepsilon \right\} = 0.\tag{1.2)'}
+\lim _ {n \rightarrow \infty} P \left\{\left| \frac {f _ {A}}{n} - p \right| \geqslant \varepsilon \right\} = 0.\tag{1.2$'$}
 \end{equation*}
 
 
@@ -7814,7 +7830,17 @@ Y _ {n} = \frac {\sum_ {k = 1} ^ {n} X _ {k} - E \left(\sum_ {k = 1} ^ {n} X _ {
 \end{equation*}
 
 
-证明略.
+证（特征函数法） 令 \(W_k=(X_k-\mu)/\sigma\)，则 \(E(W_k)=0,E(W_k^2)=1\)。其特征函数 \(\varphi(t)=E(e^{itW_1})\) 在原点满足
+\[
+\varphi(t)=1-\frac{t^2}{2}+o(t^2).
+\]
+此展开由二阶矩有限、特征函数在原点二次可微而得。利用独立性，对标准化和 \(Y_n=n^{-1/2}\sum W_k\)，有
+\[
+\varphi_{Y_n}(t)=[\varphi(t/\sqrt n)]^n
+=\left[1-\frac{t^2}{2n}+o(n^{-1})\right]^n
+\longrightarrow e^{-t^2/2}.
+\]
+右端为标准正态分布的特征函数，由莱维连续性定理，\(Y_n\) 依分布收敛到标准正态。标准正态分布函数处处连续，因此得到式(2.1)。此证明以特征函数及莱维连续性定理为基础。
 
 这就是说,均值为 \(\mu\) , 方差为 \(\sigma^{2}>0\) 的独立同分布的随机变量 \(X_{1}, X_{2}, \cdots, X_{n}\) 之和 \(\sum_{k=1}^{n}X_{k}\) 的标准化变量, 当 n 充分大时, 有
 
@@ -7866,7 +7892,7 @@ Z _ {n} = \frac {\sum_ {k = 1} ^ {n} X _ {k} - E \left(\sum_ {k = 1} ^ {n} X _ {
 
 
 \begin{equation*}
-\begin{array}{r l} \lim _ {n \to \infty} F _ {n} (x) & = \lim _ {n \to \infty} P \left\{\frac {\sum_ {k = 1} ^ {n} X _ {k} - \sum_ {k = 1} ^ {n} \mu_ {k}}{B _ {n}} \leqslant x \right\} \\ & = \int_ {- \infty} ^ {x} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- t ^ {2 / 2}} \mathrm{d} t = \Phi (x). \end{array}\tag{2.4}
+\begin{array}{r l} \lim _ {n \to \infty} F _ {n} (x) & = \lim _ {n \to \infty} P \left\{\frac {\sum_ {k = 1} ^ {n} X _ {k} - \sum_ {k = 1} ^ {n} \mu_ {k}}{B _ {n}} \leqslant x \right\} \\ & = \int_ {- \infty} ^ {x} \frac {1}{\sqrt {2 \pi}} \mathrm{e}^{-t^2/2} \mathrm{d} t = \Phi (x). \end{array}\tag{2.4}
 \end{equation*}
 
 
@@ -7888,7 +7914,7 @@ Z _ {n} = \frac {\sum_ {k = 1} ^ {n} X _ {k} - \sum_ {k = 1} ^ {n} \mu_ {k}}{B _
 
 
 \begin{equation*}
-\lim _ {n \rightarrow \infty} P \left\{\frac {\eta_ {n} - n p}{\sqrt {n p (1 - p)}} \leqslant x \right\} = \int_ {- \infty} ^ {x} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- t ^ {2 / 2}} \mathrm{d} t = \Phi (x).\tag{2.5}
+\lim _ {n \rightarrow \infty} P \left\{\frac {\eta_ {n} - n p}{\sqrt {n p (1 - p)}} \leqslant x \right\} = \int_ {- \infty} ^ {x} \frac {1}{\sqrt {2 \pi}} \mathrm{e}^{-t^2/2} \mathrm{d} t = \Phi (x).\tag{2.5}
 \end{equation*}
 
 
@@ -7916,7 +7942,16 @@ P \{X _ {k} = i \} = p ^ {i} (1 - p) ^ {1 - i}, \quad i = 0, 1.
 \end{equation*}
 
 
-这个定理表明,正态分布是二项分布的极限分布.当 \(n\) 充分大时,我们可以利用(2.5)式来计算二项分布的概率.下面举几个关于中心极限定理应用的例子.
+这个定理表明，固定成功概率下，二项随机变量经过中心化和标准化后依分布收敛到标准正态分布；未经标准化的二项变量并不直接收敛到该分布。当 \(n\) 充分大时,我们可以利用(2.5)式来计算二项分布的概率.对于整数值随机变量 \(K\)，采用正态近似时可进行连续性修正。例如
+\[
+P(a\le K\le b)\approx
+\Phi\left(\frac{b+0.5-E(K)}{\sqrt{D(K)}}\right)
+-\Phi\left(\frac{a-0.5-E(K)}{\sqrt{D(K)}}\right),
+\quad a,b\in\mathbb Z.
+\]
+严格不等式须先换成整数边界。连续性修正通常可改善近似，但不是误差保证；如果能计算精确分布，应优先使用精确概率。中心极限定理是渐近结论，不能单独据此断言给定样本量满足严格的有限样本概率下界。
+
+下面举几个关于中心极限定理应用的例子.
 
 例 1 一加法器同时收到 20 个噪声电压 \(V_{k}(k=1,2,\cdots,20)\) ，设它们是相互独立的随机变量，且都在区间 \((0,10)\) 上服从均匀分布。记 \(V=\sum_{k=1}^{20}V_{k}\) ，求 \(P\{V>105\}\) 的近似值。
 
@@ -8018,7 +8053,7 @@ P \{2 9 5 0 0 \leqslant X \leqslant 3 0 5 0 0 \} \approx \Phi \left(\frac {5 \sq
 
 人们在长期实践中认识到频率具有稳定性,即当试验次数不断增大时,频率稳定在一个数的附近.这一事实显示了可以用一个数来表征事件发生的可能性的大小.这使人们认识到概率是客观存在的,进而由频率的性质的启发和抽象给出了概率的定义,因而频率的稳定性是概率定义的客观基础.伯努利大数定律则以严密的数学形式论证了频率的稳定性.
 
-中心极限定理表明, 在相当一般的条件下, 当独立随机变量的个数不断增加时, 其和的分布趋于正态分布. 这一事实阐明了正态分布的重要性, 也揭示了为什么在实际应用中会经常遇到正态分布, 也就是揭示了产生正态分布变量的源泉. 另一方面, 它提供了独立同分布随机变量之和 \(\sum_{k=1}^{n} X_k\) (其中 \(X_k\) 的方差存在) 的近似分布, 只要和式中加项的个数充分大, 就可以不必考虑和式中的随机变量服从什么分布, 都能用正态分布来近似, 这在应用上是有效和重要的.
+中心极限定理表明, 在相当一般的条件下, 当独立随机变量的个数不断增加时, 其和的分布趋于正态分布. 这一事实阐明了正态分布的重要性, 也揭示了为什么在实际应用中会经常遇到正态分布, 也就是揭示了产生正态分布变量的源泉. 另一方面, 它提供了独立同分布随机变量之和 \(\sum_{k=1}^{n} X_k\) (其中 \(X_k\) 的方差存在) 的近似分布, 在独立同分布且有限正方差等条件下，标准化和渐近服从正态分布。实际近似精度还依赖原分布的偏度、尾部及样本量，不能仅凭项数大就保证某个给定尾概率的精度。
 
 中心极限定理的内容包含极限,因而称它为极限定理是很自然的.又由于它在统计中的重要性,称它为中心极限定理,这是波利亚(Pólya)在1920年取的名字.
 
