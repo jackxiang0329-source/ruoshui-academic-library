@@ -18,6 +18,10 @@
 
 [Kaczor–Nowak 三卷中文题解](../translations/kaczor-nowak-analysis-problems-zh/)已合并六份法文来源并写入首批30道题详解。下一断点：第一卷 I.1.13、第二卷 I.1.11、第三卷 I.1.9。后续直接续写各卷主稿，不重复归档；[进度与质检](../translations/kaczor-nowak-analysis-problems-zh/progress.md)记录正式编译与原图待核状态。
 
+## X–ENS 数学口试习题集（2026-11-29）
+
+[代数三卷、分析两卷](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/)已合并九份来源并写入首批23道中文题解。下一断点：代数 I、II、分析 I、II 均为1.6，代数 III 为1.4。直接续写现有主稿；[质检台账](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/progress.md)记录待编译和原图核对事项。
+
 ## 当前考研真题
 
 截至 2026-11-22，**3,003 个原书来源一级题号**，其中博士家园 **1,044**（中科院 149，其他高校 895）；另有 24 道原创拓展题，不混入原书数量。博士家园 938 页合订 PDF 的 **15 个来源页段均已完成页码遍历和去重索引**，并非所有残缺题面、匿名习题和证明都已经彻底验收。[完整的 15 批索引](BOSHI_15_PASS_SOURCE_LEDGER.md)保留可追溯页码。
