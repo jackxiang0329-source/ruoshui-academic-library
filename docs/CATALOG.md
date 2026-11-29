@@ -41,7 +41,7 @@
 | [数学高级教资口试专题讲义](../translations/agregation-lecons-oral-zh/) | [主稿](../translations/agregation-lecons-oral-zh/main.tex) | [进度及质检](../translations/agregation-lecons-oral-zh/progress.md) | 来源入库、首批4题及部分理论 |
 | [数学高级教资内部竞考教程](../translations/franchini-jacquens-agregation-interne-zh/) | [主稿](../translations/franchini-jacquens-agregation-interne-zh/main.tex) | [进度及质检](../translations/franchini-jacquens-agregation-interne-zh/progress.md) | 来源入库、首批9题及部分理论 |
 
-| [Arnaudiès–Fraysse 数学教程（四卷）](../translations/arnaudies-fraysse-cours-mathematiques-zh/) | [四卷中文主稿](../translations/arnaudies-fraysse-cours-mathematiques-zh/README.md) | [进度及来源定位](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md) | 13份原始MD完整入库并校验；首批22题，正式编译待完成 |
+| [Arnaudiès–Fraysse 数学教程（四卷）](../translations/arnaudies-fraysse-cours-mathematiques-zh/) | [四卷中文主稿](../translations/arnaudies-fraysse-cours-mathematiques-zh/README.md) | [进度及来源定位](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md) | 教材13份及配套解答10份MD全部入库并校验；首批22题，正式编译待完成 |
 
 ## 高校试题与题解
 
