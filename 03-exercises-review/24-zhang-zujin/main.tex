@@ -17,21 +17,21 @@
 \newcommand{\pv}{\operatorname{pv}}
 \newtheorem{exercise}{例题}[chapter]
 \setlength{\parindent}{2em}
-\title{简明复分析习题解答\\\large 习题审校重构稿（未完）}
+\title{简明复分析习题解答\\\large 习题审校重构稿（待整书验收）}
 \author{原解答：张祖锦}
 \date{}
 \begin{document}
 \maketitle
 \chapter*{审校说明}
 本稿依据张祖锦解答的原始 Markdown 及可辨认的题面独立重构。
-第一、二章各按原编号整理第1--50题，第三章第1--19题、第四章第1--13题，原有第五章专项题保留。
+第一、二章各按原编号整理第1--50题，第三章第1--19题、第四章第1--13题、第五章第1--9题；第六章原解注明没有习题。
 解答所用龚昇《简明复分析》第二版与仓库现存教材版本尚未完全核对，
 原题仅引用定理编号而无正文时，保留条件性重构说明。
 原有解答中的打印误录、原则性错误及未核原图分别说明，
 不以独立重绘代替原图核验。
 $\ii$ 为虚数单位，$\Arg$ 取 $(-\pi,\pi]$；
 球面弦距离与球面短弧距离分别定义，不能混用。
-第五章剩余题及末章内容仍待推进，当前主稿不是整书定稿。
+现存原编号习题正文覆盖已齐，仍有原页版本及整书实际编译待验收。
 
 \tableofcontents
 
@@ -3526,34 +3526,262 @@ $f\to(2+g+g^{-1})/4$，极限全纯且值域仍在 $U_0$。
 却未说明为何不会出现无穷远极限的问题。
 
 \chapter{微分几何与 Picard 定理}
-\section{第4、5、8、9题专项复审}
-% 原有第5章第4、5、8、9题专项复审；其余题待连续重构
-\paragraph{第4题} 单位球上 $P,Q$ 的短弧距离 $d$ 满足 $\cos d=P\cdot Q$。
-用半角公式得到
+\label{ch:picard}
+\section{共形度量、曲率及比较原理（第1--5题）}
+% source.md 4369--4487
+\paragraph{第1题　极坐标 Laplace 算子}
+设 $u$ 为二阶连续可微实函数，$x=r\cos\theta,y=r\sin\theta$，
+$r>0$。由链式法则，
 \[
-d=2\arctan\sqrt{\frac{1-P\cdot Q}{1+P\cdot Q}}
-=2\arctan\frac{|z-w|}{|1+z\bar w|}.
+ \begin{aligned}
+ u_r&=u_x\cos\theta+u_y\sin\theta,\\
+ u_{rr}&=u_{xx}\cos^2\theta+2u_{xy}\sin\theta\cos\theta
+                 +u_{yy}\sin^2\theta,\\
+ u_\theta&=-yu_x+xu_y,\\
+ u_{\theta\theta}
+ &=y^2u_{xx}-2xyu_{xy}+x^2u_{yy}-xu_x-yu_y.
+ \end{aligned}
 \]
-第一式在 $Q=-P$ 处按极限取 $\pi$；第二式亦按连续性处理无穷远点。
-球极投影公式代入可得
-$1-P\cdot Q=2|z-w|^2/[(1+|z|^2)(1+|w|^2)]$，
-相应的加号表达式把分子替换为 $2|1+z\bar w|^2$。
-令 $w=z+h$，则 $d(z,z+h)/|h|\to2/(1+|z|^2)$，故
-$ds^2=4|dz|^2/(1+|z|^2)^2$。
-\paragraph{第5题} 对共形度量 $\rho|dz|$，$K=-\rho^{-2}\Delta\log\rho$。
-径向函数的 Laplace 算子为 $\partial_r^2+r^{-1}\partial_r$（$r>0$）。
-$\rho=1$ 时 $K=0$；$\rho=2/(1-r^2)$ 时
-$\Delta\log\rho=4/(1-r^2)^2$，故 $K=-1$；
-$\rho=2/(1+r^2)$ 时 $\Delta\log\rho=-4/(1+r^2)^2$，故 $K=1$。
-原点处由光滑延拓成立。
-\paragraph{第8题} 对任意 $w\in\C$，令 $q=e^z$，
-$\cosh z=w$ 等价于 $q^2-2wq+1=0$，
-$\sinh z=w$ 等价于 $q^2-2wq-1=0$。
-两方程的根均非零，且每个非零复数都存在复对数，故均有解。
-\paragraph{第9题} $e^{1/z}$ 的 Laurent 展开含无穷多个负幂，
-故原点为本性奇点。它从不取零；对每个 $w\ne0$，
-设 $w=re^{\ii\theta}$，则
-$z_k=[\log r+\ii(\theta+2k\pi)]^{-1}$ 在充分大 $|k|$ 时有定义，
-且 $z_k\to0$、$e^{1/z_k}=w$，验证 Picard 大定理所述性质。
+将 $x=r\cos\theta,y=r\sin\theta$ 代回，
+$u_{\theta\theta}/r^2$ 的一阶导数项恰与 $u_r/r$ 相消，
+混合导数项也与 $u_{rr}$ 中相消，剩下 $u_{xx}+u_{yy}$。
+故
+\[
+ \boxed{\Delta u=u_{rr}+\frac1r u_r+\frac1{r^2}u_{\theta\theta}}
+ \qquad(r>0).
+\]
+原点处极坐标本身退化，不能将 $r=0$ 直接代入含分母的表达式。
+若 $u$ 在原点邻域 $C^2$，整个右端在 $r\downarrow0$ 的极限
+等于 $u_{xx}(0)+u_{yy}(0)$，与 $\theta$ 无关。
+例如 $u=x^2+y^2=r^2$，两种坐标均得 $\Delta u=4$。
+
+\paragraph{第2题　一般形式的 Ahlfors--Schwarz 引理}
+原题只称“证明定理2”。与同仓库龚昇教材现存 OCR
+第五章第2节定理2及公式(2.3)交叉核对，内容如下：
+设 $A,B,\alpha>0$，$f:D(0,\alpha)\to U$ 全纯，
+$U$ 上给定正的 $C^2$ 共形度量 $\rho(w)|\mathrm dw|$，
+其 Gaussian 曲率 $K_\rho=-\rho^{-2}\Delta\log\rho\le-B$。
+定义
+\[
+ \lambda_\alpha^A(z)=\frac{2\alpha}
+                  {\sqrt A(\alpha^2-|z|^2)}.
+\]
+欲证
+\[
+ \boxed{\rho(f(z))|f'(z)|
+ \le\sqrt{\frac AB}\,\lambda_\alpha^A(z)
+ =\frac{2\alpha}{\sqrt B(\alpha^2-|z|^2)}.}
+\]
+将度量缩放为 $\tilde\rho=\sqrt B\,\rho$。
+因为 $\Delta\log\tilde\rho=\Delta\log\rho$，
+故 $K_{\tilde\rho}=K_\rho/B\le-1$。
+原解写成 $K_\rho/B^2$ 且曲率分子漏 $\log$，均须纠正。
+对 $g(\xi)=f(\alpha\xi)$ 应用单位盘 Ahlfors--Schwarz 引理，
+得 $\sqrt B\,\rho(f(\alpha\xi))\alpha|f'(\alpha\xi)|
+\le2/(1-|\xi|^2)$。
+令 $z=\alpha\xi$ 后即为目标公式。
+注意 $\rho$ 的自变量是 $f(\alpha\xi)$，不能误写为 $\alpha\xi$。
+
+为使证明独立可审计，再给出直接最大值比较。
+对任意 $0<r<\alpha$，令
+\[
+ \sigma(z)=\rho(f(z))|f'(z)|,\qquad
+ \ell_r(z)=\frac{2r}{\sqrt B(r^2-|z|^2)}.
+\]
+若 $f$ 恒定，$\sigma=0$，结论显然；否则 $\sigma$ 连续非负，
+且在 $f'\ne0$ 处为正的光滑度量。
+在 $|z|\le r$，$\sigma$ 有界，而 $\ell_r$ 在边界趋无穷，
+所以 $\sigma/\ell_r$ 可连续补零至边界。
+若其最大值大于1，则在某内点 $z_*$ 取得，
+且 $f'(z_*)\ne0$。在该点附近
+\[
+ \Delta\log\sigma
+ =(\Delta\log\rho)(f(z))|f'(z)|^2
+ \ge B\sigma^2,
+ \qquad \Delta\log\ell_r=B\ell_r^2.
+\]
+第一式使用全纯变换的 Laplace 链式法则及
+$\Delta\log|f'|=0$（无临界点的邻域）。
+但在内点最大值处
+$\Delta\log(\sigma/\ell_r)\le0$，
+另一方面它至少为 $B(\sigma^2-\ell_r^2)>0$，矛盾。
+因此 $\sigma\le\ell_r$。令 $r\uparrow\alpha$ 即得结论。
+此法允许 $f'$ 有零点，不需在整个盘对 $\log\sigma$ 求导。
+附带地，若整个平面映入一个具有曲率上界 $-B<0$ 的域，
+令 $\alpha\to\infty$，上界趋零，便知 $f'\equiv0$。
+这就是几何形式的 Liouville 型结论。
+
+\paragraph{第3题　欧氏运动群的不变度量}
+在复平面上保向欧氏运动的一般式为
+$T(z)=e^{\ii\theta}z+b$（$\theta\in\R,b\in\C$）。
+任意两点满足 $|T(z)-T(w)|=|z-w|$，且
+$|\mathrm dT(z)|=|\mathrm dz|$，所以欧氏线元 $\mathrm ds^2=|\mathrm dz|^2$
+在拉回意义下不变。对分段光滑曲线，长度积分也不变。
+若将反射包含在全欧氏运动群内，
+另有 $T(z)=e^{\ii\theta}\bar z+b$，
+同样保持距离、线元及曲线长度，但改变定向且非全纯。
+不能把一般 $T(z)=az+b$ 都称为等距运动：只有 $|a|=1$ 时才等距，
+其余非零 $a$ 的伸缩率为 $|a|$。
+
+\paragraph{第4题　球面短弧距离及球度量}
+设 $P,Q$ 为单位球面两点，球面短弧距离
+$d\in[0,\pi]$ 等于两单位向量的夹角。
+由 $\cos d=P\cdot Q$ 及半角公式，当 $Q\ne-P$，
+\[
+ d=2\arctan\sqrt{\frac{1-P\cdot Q}{1+P\cdot Q}}.
+\]
+若 $Q=-P$，则 $d=\pi$，右式按极限理解；
+若 $P=Q$，距离为0。这是短弧而非另一条长度 $2\pi-d$ 的长弧。
+用第一章第11题的球极投影
+\[
+ P(z)=\frac{(2\operatorname{Re}z,2\operatorname{Im}z,|z|^2-1)}
+                 {1+|z|^2},
+\]
+直接展开点积得到
+\[
+ \begin{aligned}
+ 1-P(z)\cdot P(w)
+ &=\frac{2|z-w|^2}{(1+|z|^2)(1+|w|^2)},\\
+ 1+P(z)\cdot P(w)
+ &=\frac{2|1+z\bar w|^2}{(1+|z|^2)(1+|w|^2)} .
+ \end{aligned}
+\]
+因此 $d(z,w)=2\arctan\bigl(|z-w|/|1+z\bar w|\bigr)$，
+对径时按极限取 $\pi$。
+若 $w=\infty$，由 $P(\infty)=(0,0,1)$ 得
+$d(z,\infty)=2\arctan(1/|z|)$（$z=0$ 时取 $\pi$）。
+令 $w=z+h$，利用 $\arctan t/t\to1$ 得
+$\lim_{h\to0}d(z,z+h)/|h|=2/(1+|z|^2)$，
+故球度量为
+\[
+ \boxed{\mathrm ds^2=\frac{4|\mathrm dz|^2}{(1+|z|^2)^2}.}
+\]
+还可直接将球极投影三坐标求微分，
+其 Jacobian 的两列内积为0、平方模均为 $4/(1+|z|^2)^2$，
+从而独立恢复该线元。
+在无穷远换局部坐标 $\zeta=1/z$，线元恰变为
+$4|\mathrm d\zeta|^2/(1+|\zeta|^2)^2$，所以度量在那里光滑。
+第一章第14题的弦长 $|P-Q|=2\sin(d/2)$ 与此弧长不同，
+只能在无限小的一阶尺度上一致。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+ \draw[gray] (0,0) circle (1.5);
+ \draw[->] (-1.8,0)--(1.9,0);
+ \draw[->] (0,-1.7)--(0,1.8);
+ \draw[blue,very thick] (20:1.5) arc(20:105:1.5);
+ \draw[thick] (20:1.5)--(105:1.5);
+ \draw (0,0)--(20:1.5) (0,0)--(105:1.5);
+ \draw (20:.65) arc(20:105:.65);
+ \node at (63:.87) {$d$};
+ \fill (0,0) circle (1.6pt) node[below right] {$O$};
+ \fill (20:1.5) circle (2pt) node[right] {$P$};
+ \fill (105:1.5) circle (2pt) node[above] {$Q$};
+ \node[blue] at (61:1.78) {短弧};
+\end{tikzpicture}
+
+{\small 在经过球心与两点的大圆截面上，圆心角等于单位球短弧长度。}
+\end{center}
+
+\paragraph{第5题　三种标准共形度量的曲率}
+对正的 $C^2$ 密度 $\rho$，曲率为
+$K_\rho=-\rho^{-2}\Delta\log\rho$。
+若 $\rho$ 仅依赖 $r=|z|$，第1题给
+\[
+ K_\rho(r)=-\frac1{r\rho(r)^2}
+            \frac{\mathrm d}{\mathrm dr}
+            \left(r\frac{\mathrm d}{\mathrm dr}\log\rho(r)\right)
+ \quad(r>0).
+\]
+欧氏度量 $\rho=1$ 时 $\Delta\log\rho=0$，故 $K=0$。
+Poincaré 度量 $\rho=2/(1-r^2)$（$0\le r<1$）满足
+\[
+ (\log\rho)'=\frac{2r}{1-r^2},\qquad
+ [r(\log\rho)']'=\frac{4r}{(1-r^2)^2},
+\]
+故 $\Delta\log\rho=\rho^2$，$K=-1$。
+球度量 $\rho=2/(1+r^2)$（$r\ge0$）满足
+\[
+ (\log\rho)'=-\frac{2r}{1+r^2},\qquad
+ [r(\log\rho)']'=-\frac{4r}{(1+r^2)^2},
+\]
+故 $\Delta\log\rho=-\rho^2$，$K=1$。
+原点处由光滑性及曲率连续性延拓，球面无穷远由第4题坐标变换同理。
+\begin{center}
+\begin{tabular}{c|c|c}
+\hline 度量 & 密度 $\rho$ & 曲率\\\hline
+欧氏 & $1$ & $0$\\[2pt]
+Poincaré & $2/(1-|z|^2)$ & $-1$\\[2pt]
+球面 & $2/(1+|z|^2)$ & $1$\\
+\hline
+\end{tabular}
+\end{center}
+若把密度整体乘常数 $c>0$，曲率变为 $K/c^2$。
+这再次核验第2题中 $\tilde\rho=\sqrt B\,\rho$ 的缩放应为 $K/B$。
+
+\section{Picard 定理的具体函数验证（第6--9题）}
+% source.md 4488--4528
+\paragraph{第6题　指数函数与 Picard 小定理}
+Picard 小定理断言非常数整函数至多遗漏一个有限复值。
+指数函数 $e^z$ 整且非常数，处处非零。
+对任意 $w=re^{\ii\theta}\ne0$，$r>0$，
+\[
+ z=\log r+\ii(\theta+2k\pi),\qquad k\in\mathbb Z
+\]
+均满足 $e^z=w$，且这就是全部原像（先比较模，再比较辐角）。
+因此值域恰为 $\C\setminus\{0\}$，唯一例外值为0。
+这只验证该函数的定理结论，并不是用一个例子证明一般 Picard 小定理。
+
+\paragraph{第7题　平移指数函数的例外值}
+令 $f(z)=e^z+1$。
+若 $f(z)=w$，等价于 $e^z=w-1$。
+当 $w=1$ 时无解；当 $w\ne1$ 时，由第6题总有解，
+而且有无穷多个互异原像。
+所以 $f(\C)=\C\setminus\{1\}$，唯一有限例外值为1。
+更一般地，$Ae^{az+b}+C$ 在 $Aa\ne0$ 时恰遗漏 $C$。
+
+\paragraph{第8题　双曲正弦、余弦的满射性}
+对任意 $w\in\C$，置 $q=e^z$，则
+\[
+ \begin{aligned}
+ \cosh z=w &\Longleftrightarrow q^2-2wq+1=0,\\
+ \sinh z=w &\Longleftrightarrow q^2-2wq-1=0.
+ \end{aligned}
+\]
+第一二次方程的根为 $q=w\pm\sqrt{w^2-1}$，根积1；
+第二方程根为 $q=w\pm\sqrt{w^2+1}$，根积 $-1$。
+无论判别式是否为零，至少一根存在，且所有根均非零。
+每个非零根均有复对数，因此两方程都有解。
+全部解可写成对每个不同的二次根 $q$ 取
+$z=\log|q|+\ii(\Arg q+2k\pi)$，$k\in\mathbb Z$。
+重根情形不重复计数。直接代入指数定义即可核验，
+故 $\cosh$、$\sinh$ 均以整个复平面为值域，没有有限例外值。
+
+\paragraph{第9题　指数本性奇点与 Picard 大定理}
+$f(z)=e^{1/z}$ 在 $z\ne0$ 全纯，其 Laurent 展开为
+$\sum_{n=0}^\infty z^{-n}/n!$，具有无穷多个非零负幂，
+因此 $z=0$ 是本性奇点。
+它在任意去心邻域都不取0。
+对任意固定 $w=re^{\ii\theta}\ne0$（$r>0$），令
+\[
+ z_k=\frac1{\log r+\ii(\theta+2k\pi)}.
+\]
+充分大 $|k|$ 时分母非零，且 $z_k\to0$，
+这些点两两不同，并满足 $f(z_k)=w$。
+因此任给 $\varepsilon>0$，所有充分大的 $|k|$ 均给
+$0<|z_k|<\varepsilon$ 的原像，非零值在每个去心邻域内
+都被取到无穷多次。这验证了 Picard 大定理的具体情形，
+唯一遗漏值为0。
+另外，沿正实轴 $z\downarrow0$ 时 $f(z)\to\infty$，
+沿负实轴趋零时 $f(z)\to0$，进一步说明不存在单一球面极限。
+但这些实例不能替代 Picard 大定理的一般证明。
+
+\chapter{多复变函数浅引}
+\label{ch:several}
+% source.md 末章
+现存解答原文明确注明本章没有习题。
+为保持原书章节结构，保留本章标题及这一说明，
+不擅自增加题目或把其他教材的内容冒充原解答。
+原始资料中的期刊宣传等非数学正文保留在 source.md 中，
+不纳入本习题解答主稿。
 
 \end{document}
