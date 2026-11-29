@@ -12,6 +12,7 @@
 | 数学分析习题集 | Piotr Biler、Alfred Witkowski | [工程](biler-analysis-exercises-zh/) · [主稿](biler-analysis-exercises-zh/main.tex) · [进度](biler-analysis-exercises-zh/progress.md) · [质检](biler-analysis-exercises-zh/quality-check.md) |
 | 精进数学分析能力 | Alina Sîntămărian、Ovidiu Furdui | [工程](furdui-refine-analysis-zh/) · [主稿](furdui-refine-analysis-zh/main.tex) · [进度](furdui-refine-analysis-zh/progress.md) · [质检](furdui-refine-analysis-zh/quality-check.md) |
 | 数学分析中的问题（三卷，法文版中文题解） | Wieslawa J. Kaczor、Maria T. Nowak | [工程](kaczor-nowak-analysis-problems-zh/) · [第一卷](kaczor-nowak-analysis-problems-zh/vol1/main.tex) · [第二卷](kaczor-nowak-analysis-problems-zh/vol2/main.tex) · [第三卷](kaczor-nowak-analysis-problems-zh/vol3/main.tex) · [进度与质检](kaczor-nowak-analysis-problems-zh/progress.md) |
+| X–ENS 数学口试习题集（代数三卷、分析两卷） | Serge Francinou、Hervé Gianella、Serge Nicolas | [工程](francinou-gianella-nicolas-oraux-x-ens-zh/) · [五卷目录](francinou-gianella-nicolas-oraux-x-ens-zh/README.md) · [进度及质检](francinou-gianella-nicolas-oraux-x-ens-zh/progress.md) |
 
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
