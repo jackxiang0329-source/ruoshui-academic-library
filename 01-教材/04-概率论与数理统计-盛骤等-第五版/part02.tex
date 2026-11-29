@@ -8113,7 +8113,7 @@ p _ {i j} (m) > 0, \quad i, j \in I,\tag{3.2}
 
 接下来我们讨论了多步转移概率. 这里的主要工具是科尔莫戈罗夫一切普曼方程. 作为特例, 时齐马尔可夫链的 \(n\) 步转移概率矩阵 \(\mathbf{P}(n) = \mathbf{P}^n\) , 即是其一步转移概率矩阵的 \(n\) 次方. 转移概率矩阵的重要性在于时齐马尔可夫链的有限维分布同样地完全由初始分布和转移概率矩阵所确定. 因而, 转移概率矩阵决定了马尔可夫链的统计规律.
 
-如果时齐马尔可夫链的 \(n\) 步转移概率矩阵 \(\pmb{P}(n)\) 当 \(n\) 增加时趋向一个固定的极限, 则称该链具有遍历性. 在 §3 定理中我们给出了时齐马尔可夫链具有遍历性的一个充分条件. 在此充分条件下马尔可夫链的极限分布 \(\pi\) 与平稳分布相同, 并可方便地通过矩阵方程 \(\pi = \pi P\) 与归一条件解出.
+如果时齐马尔可夫链的 \(n\) 步转移概率矩阵 \(\pmb{P}(n)\) 当 \(n\) 增加时趋向一个各行相同、行和为1的极限随机矩阵，则称该链具有遍历性（本章采用与初始状态无关的极限分布定义）。 在 §3 定理中我们给出了时齐马尔可夫链具有遍历性的一个充分条件. 在此充分条件下马尔可夫链的极限分布 \(\pi\) 与平稳分布相同, 并可方便地通过矩阵方程 \(\pi = \pi P\) 与归一条件解出.
 
 \subsection*{■ 重要术语及主题}
 
@@ -8123,7 +8123,7 @@ p _ {i j} (m) > 0, \quad i, j \in I,\tag{3.2}
 
 1. 从数 \(1,2,\dots ,N\) 中任取一数，记为 \(X_{1}\) ；再从 \(1,2,\dots ,X_{1}\) 中任取一数，记为 \(X_{2}\) ；如此继续，从 \(1,2,\dots ,X_{n - 1}\) 中任取一数，记为 \(X_{n}\) . 说明 \(\{X_{n}, n \geqslant 1\}\) 构成一时齐马尔可夫链，并写出它的状态空间和一步转移概率矩阵.
 
-2. 设 \(X_{0}=1, X_{1}, X_{2}, \cdots, X_{n}, \cdots\) 是相互独立且都以概率 \(p(0 < p < 1)\) 取值 1，以概率 q = 1 - p 取值 0 的随机变量序列。令 \(S_{n} = \sum_{k=0}^{n} X_{k}\) 。证明 \(\{S_{n}, n \geqslant 0\}\) 构成一马尔可夫链，并写出它的状态空间和一步转移概率矩阵。
+2. 设 \(X_0=1\) 为确定值，\(X_1,X_2,\ldots\) 相互独立且都以概率 \(p(0 < p < 1)\) 取值 1，以概率 q = 1 - p 取值 0 的随机变量序列。令 \(S_{n} = \sum_{k=0}^{n} X_{k}\) 。证明 \(\{S_{n}, n \geqslant 0\}\) 构成一马尔可夫链，并写出它的状态空间和一步转移概率矩阵。
 
 3.（传染模型）考虑某种传染病在 N 个人中传染，假设
 
@@ -10157,9 +10157,9 @@ R 函数库中的 predict()函数可以用来方便地对考核过的 ARIMA 模�
 
 \begin{Verbatim}[fontsize=\small,breaklines=true]
 >bond10 = read.csv(file = "shuju.csv",head = TRUE,sep = ",")
->1 = length(bond10 $Yield) % 计算序列长度
->h<-diff(bond10 $Yield) % 计算利率差分序列
->x<-h[1:(1-5)] % 保留最后五项
+> n <- length(bond10$Yield) # 计算序列长度
+> h <- diff(bond10$Yield) # 计算利率差分序列
+> x <- head(h,-5) # 保留最后五项作为检验集
 >par(mfrow = c(2,1))
 >acf(x)
 >pacf(x)
@@ -10204,7 +10204,7 @@ sigma^2 estimated as 0.04607: log likelihood = 13.64, aic = -21.27
 \end{Verbatim}
 
 
-\(x_{t} = -0.0149 + 0.2207x_{t - 1} + \sqrt{0.04607}\theta_{t},\) 
+\(x_t+0.0149=0.2207(x_{t-1}+0.0149)+\sqrt{0.04607}\theta_t,\)（R 的 \texttt{arima} 输出中 intercept 是平稳序列的均值，而非未中心化递推式的常数项。） 
 
 其中 \(\theta_{t} \sim N(0,1)\) . 接下来用 Box-Ljung 方法来考核模型. 指令是
 
@@ -10212,7 +10212,7 @@ sigma^2 estimated as 0.04607: log likelihood = 13.64, aic = -21.27
 
 
 \begin{Verbatim}[fontsize=\small,breaklines=true]
->m1.pred<-predict(arima(x,order=c(1,0,0)),n. ahead=5) 
+>m1.pred<-predict(arima(x,order=c(1,0,0)),n.ahead=5) 
 \end{Verbatim}
 
 
@@ -15504,71 +15504,299 @@ C_Z(s,t)=a^2\sigma^2\min\{s/a^2,t/a^2\}
 
 \subsection*{第十三章}
 
-1. 状态空间 \(I=\{1,2,\cdots,N\}, p_{ij}=P\{X_{n}=j \mid X_{n-1}=i\}=\begin{cases}1/i,&1\leqslant j\leqslant i,\\0,&j>i,\end{cases}\) \(i=1,2,\cdots,N.\) 
+\paragraph{1.} 给定当前值 \(i\)，下一次在 \(1,\ldots,i\) 中均匀抽取，与此前历史无关。因此为时齐马尔可夫链，状态空间为 \(\{1,\ldots,N\}\)，且
+\[
+p_{ij}=\begin{cases}1/i,&1\le j\le i,\\0,&j>i.\end{cases}
+\]
+所得下三角随机矩阵的每行之和为1；初始分布均匀，状态1为吸收态。
 
+\paragraph{2.} \(X_0=1\) 为确定值，伯努利分布条件适用于 \(X_1,X_2,\ldots\)。由 \(S_{n+1}=S_n+X_{n+1}\) 且新增量独立于历史，条件分布仅依赖当前值。状态空间为正整数集，\(p_{ii}=q,\ p_{i,i+1}=p\)，其余元素为零，初始分布集中于1。
 
-\begin{equation*}
-\boldsymbol {P} = \left[ \begin{array}{c c c c c c} 1 & & & & & \\ 1 / 2 & 1 / 2 & & & \mathbf {0} \\ \vdots & \vdots & \ddots & & \\ 1 / i & 1 / i & \dots & 1 / i & & \\ \vdots & \vdots & & \vdots & \ddots & \\ 1 / N & 1 / N & \dots & 1 / N & \dots & 1 / N \end{array} \right].
-\end{equation*}
+\paragraph{3.} 假设 \(N\ge2\)。当前患者人数为 \(i\) 时，异类接触的人对有 \(i(N-i)\) 对，总数为 \(\binom N2\)。新感染人数只能为0或1。若接触与感染机制在给定当前状态后不依赖历史，则人数构成时齐马尔可夫链。状态空间为 \(\{0,\ldots,N\}\)，令
+\[
+a_i=\alpha i(N-i)/\binom N2.
+\]
+对 \(0\le i<N\)，\(p_{i,i+1}=a_i,\ p_{ii}=1-a_i\)；\(p_{NN}=1\)，其他元素均为零。0和 \(N\) 为吸收态。
 
+\paragraph{4.} （1）由链式概率公式与马氏性，所求为 \(\frac14\cdot\frac34\cdot\frac13=\frac1{16}\)。
+（2）条件概率乘积为 \(p_{12}P(X_2=2\mid X_0=1,X_1=2)=p_{12}p_{22}\)。
+（3）按中间状态求和，\(p_{12}(2)=\frac14\cdot\frac34+\frac34\cdot\frac13=\frac7{16}\)。
+（4）初始分布右乘 \(P\) 得 \((11/48,5/12,17/48)\)，再右乘 \(P\)，第二分量为
+\[
+\tfrac{11}{48}\tfrac34+\tfrac5{12}\tfrac13+
+\tfrac{17}{48}\tfrac14=\tfrac{115}{288}\approx0.399306.
+\]
 
-2. 状态空间 \(I=\{1,2,\cdots\}\) , \(p_{ij}=\left\{\begin{aligned}&p,&j=i+1,\\ &q,&j=i,&i,j=1,2,\cdots,\\ &0,& 其他.\end{aligned}\right.\) 
+\paragraph{5.} 排队例4的状态空间为 \(\{0,1,2,3\}\)。两人增至三人要求有新到达而无服务完成，故 \(p_{23}=q(1-p)\)。题面 \(p_{34}\) 超出状态空间，须核对原件；若扩展记号，至4的概率为零。不能擅自猜测题面所指的其他下标。
 
+\paragraph{6.} 利用每行概率之和为1，
+\[
+\begin{aligned}
+p_{00}&=1-q,\\
+p_{11}=p_{22}&=1-p(1-q)-q(1-p)\\
+&=pq+(1-p)(1-q),\\
+p_{33}&=1-p(1-q).
+\end{aligned}
+\]
+满员时新到达者被拒绝，不会增加系统人数。
 
-\begin{equation*}
-\boldsymbol {P} = \left[ \begin{array}{c c c c c c} q & p & 0 & \dots & & \\ 0 & q & p & 0 & \dots & \\ 0 & 0 & q & p & 0 & \dots \\ \vdots & \vdots & \vdots & \vdots & \vdots \end{array} \right].
-\end{equation*}
+\paragraph{7.} 对 \(P=\begin{pmatrix}1-a&a\\b&1-b\end{pmatrix}\)，设 \(a+b>0\)，令
+\[
+J=\frac1{a+b}\begin{pmatrix}b&a\\b&a\end{pmatrix},\quad K=I-J.
+\]
+直接验证 \(J^2=J,\ K^2=K,\ JK=KJ=0\)，且 \(P=J+(1-a-b)K\)。于是 \(P^n=J+(1-a-b)^n K\)，即式(3.1)。若 \(a=b=0\)，直接得 \(P^n=I\)。
 
+\paragraph{8.} 按晴、雨顺序，
+\[
+P=\begin{pmatrix}1/2&1/2\\1/3&2/3\end{pmatrix}.
+\]
+在马氏性假设下，由第7题得
+\(p_{00}(n)=2/5+(3/5)(1/6)^n,\ p_{01}(n)=(3/5)[1-(1/6)^n]\)。
+两步晴天概率为 \(5/12\)，四步雨天概率为 \(259/432\approx0.599537\)。
 
-3. 状态空间 \(I=\{0,1,2,\cdots,N\}\) ,
+\paragraph{9.} （1）由第7题取 \(a=1/4,b=1/2\)，
+\[
+P^n=\begin{pmatrix}2/3&1/3\\2/3&1/3\end{pmatrix}
++(1/4)^n\begin{pmatrix}1/3&-1/3\\-2/3&2/3\end{pmatrix}.
+\]
+第二项趋于零，极限各行相同。（2）\(P\) 各元素均正，充分条件取 \(m=1\)。解 \(\pi P=\pi,\ \pi_0+\pi_1=1\)，得 \(\pi=(2/3,1/3)\)。
 
+\paragraph{10.} 直接相乘得到
+\[
+P^2=\begin{pmatrix}
+q^2+pq&pq&p^2\\
+q^2&2pq&p^2\\
+q^2&pq&p^2+pq
+\end{pmatrix}.
+\]
+因 \(p,q>0\)，各元素严格为正，故链遍历。平稳方程给出 \(p\pi_1=q\pi_2,\ p\pi_2=q\pi_3\)。令 \(r=p/q\)，归一化得到
+\[
+\pi=(1,r,r^2)/(1+r+r^2).
+\]
+当 \(p=q=1/2\) 时亦适用，三状态均为 \(1/3\)，避免原式出现 \(0/0\)。
 
-\begin{equation*}
-\boldsymbol {P} = \left[ \begin{array}{c c c c c c c} 1 & 0 & 0 & 0 & \dots & 0 & 0 \\ 0 & 1 - \alpha_ {1} & \alpha_ {1} & 0 & \dots & 0 & 0 \\ 0 & 0 & 1 - \alpha_ {2} & \alpha_ {2} & \dots & 0 & 0 \\ \vdots & \vdots & \vdots & \vdots & & \vdots & \vdots \\ 0 & 0 & 0 & 0 & \dots & 1 - \alpha_ {N - 1} & \alpha_ {N - 1} \\ 0 & 0 & 0 & 0 & \dots & 0 & 1 \end{array} \right],
-\end{equation*}
-
-
-其中 \(\alpha_{i}=\frac{2i(N-i)}{N(N-1)}\alpha,i=1,2,\cdots,N-1.\) 
-
-4. (1) 1/16. (2) 略. (3) 7/16. (4) 0.3993. 5—7. 略.
-
-8. \(P=\begin{bmatrix}1/2 & 1/2 \\ 1/3 & 2/3\end{bmatrix}\) ，5月1日为晴天的条件下，5月3日为晴天的概率为 \(p_{00}(2)=0.4167\) ; 5月5日为雨天的概率为 \(p_{01}(4)=0.5995\) .
-
-9. \(m=1,\pi=(2/3,1/3)\) . 
-
-10. \(m = 2, \pi_j = \frac{1 - p / q}{1 - (p / q)^3}\left(\frac{p}{q}\right)^{j - 1}, j = 1,2,3.\) 11. 略.
+\paragraph{11.} \(P^2=P\)，故 \(P^n=P\)（\(n\ge1\)）。矩阵极限虽存在，各行却不相同；从1出发到3的概率始终为零，从3出发则为1，故不符合本章遍历性定义。平稳分布不唯一，为 \((a/2,a/2,1-a)\)，\(0\le a\le1\)。
 
 \subsection*{第十四章}
 
-1. 是.
-2. 略.
-3. 是.
+以下采用实值二阶过程及傅里叶变换约定
+\[
+S_X(\omega)=\int_{\mathbb R}R_X(u)e^{-i\omega u}\,du,\qquad
+R_X(u)=\frac1{2\pi}\int_{\mathbb R}S_X(\omega)e^{i\omega u}\,d\omega.
+\]
+含冲激项时按广义函数或谱测度理解。
 
-4. 是. \(\mu_{Y}(t)=\lambda L,\quad R_{Y}(s,t)=\left\{\begin{aligned}\lambda^{2}L^{2}+\lambda(L-|\tau|),&|\tau|\leqslant L,\\ \lambda^{2}L^{2},&|\tau|>L,\end{aligned}\right.\) \(\tau=t-s,\quad s,t\geqslant0.\) 
+\paragraph{1.} 时间平移相当于均匀相位模 \(2\pi\) 平移，有限维分布不变，故严平稳。由相位独立及 \(E(A^2)=2\sigma^2\)，
+\[
+E[X(t)]=0,\qquad R_X(\tau)=\sigma^2\cos(\omega\tau).
+\]
+二阶矩有限，故亦宽平稳。
 
-5. 具有. 6. 不是. 7. 略. 8. (1) \(A / 8, A^2 / 12\) . (2) \(A / 8, A^2 / 12\) .
+\paragraph{2.} 两过程独立指任意有限维随机向量独立。设均值为 \(\mu_X,\mu_Y\)。（1）乘积均值为 \(\mu_X\mu_Y\)，自相关为 \(R_X(\tau)R_Y(\tau)\)，二阶矩有限。（2）和的均值为 \(\mu_X+\mu_Y\)，自相关为 \(R_X(\tau)+R_Y(\tau)+2\mu_X\mu_Y\)。两者均宽平稳；若原过程严平稳，则联合有限维分布的平移不变性也推出严平稳。
 
-9—10. 略. 11. (1) 略. (2) \(R_{XY}(\tau) = aR_X(\tau - \tau_1)\) .
+\paragraph{3.} 差分均值为零，展开乘积得
+\[
+R_Y(\tau)=2R_X(\tau)-R_X(\tau+a)-R_X(\tau-a).
+\]
+只依赖时差，故宽平稳；原过程若严平稳，差分也严平稳。
 
-12. (1) 5. (2) \(S_{X}(\omega) = 4\left[\frac{1}{(\omega - \pi)^{2} + 1} + \frac{1}{(\omega + \pi)^{2} + 1}\right] + \pi [\delta (\omega - 3\pi) + \delta (\omega + 3\pi)]\) . 
+\paragraph{4.} \(Y(t)\) 计数长度 \(L\) 的时间区间内事件，均值为 \(\lambda L\)。两个区间的公共长度为 \((L-|t-s|)_+\)，将增量分解为公共部分与互不相交的独立部分，可知协方差等于公共部分的方差。因此
+\[
+R_Y(t-s)=\lambda^2L^2+\lambda(L-|t-s|)_+,
+\qquad v_+=\max(v,0).
+\]
+故宽平稳；由泊松过程的平稳独立增量亦可证严平稳。
 
-13. \(\frac{1}{2} (\sqrt{2} - 1)\) . 14. \(S_{X}(\omega) = \frac{4}{T\omega^{2}}\sin^{2}\frac{\omega T}{2}\) . 15. \(R_{X}(\tau) = \frac{4}{\pi}\left(1 + \frac{\sin^{2}5\tau}{\tau^{2}}\right)\) . 16—17. 略.
+\paragraph{5.} 均值为零，自相关即协方差。其绝对积分为
+\(\int_{\mathbb R}e^{-a|u|}(1+a|u|)\,du=4/a<\infty\)。
+由第7题判据，时间均值均方收敛于零，故均值历经。
+
+\paragraph{6.} 若 \(\omega\ne0\)，样本长时间均值为零，但时间均方值为 \(A^2/2\)，集合均方值为 \(\sigma^2\)。非退化瑞利振幅使两者不几乎必然相等，故虽均值历经，相关函数却不历经。若 \(\omega=0\)，样本为随机常数，连均值历经性也不成立。
+
+\paragraph{7.} （1）令 \(M_T=T^{-1}\int_0^T X(t)\,dt\)。均方积分存在时，
+\[
+\begin{aligned}
+E|M_T-\mu_X|^2
+&=\frac1T\int_{-T}^T(1-|u|/T)C_X(u)\,du\\
+&\le\frac1T\int_{\mathbb R}|C_X(u)|\,du\longrightarrow0.
+\end{aligned}
+\]
+故均值历经。（2）对平方可积的周期函数 \(s\)，将长时间积分分成整周期和余段，余段除以总时间趋于零。时间均值及时延乘积平均分别为
+\[
+\frac1T\int_0^T s(u)\,du,\qquad
+\frac1T\int_0^T s(u)s(u+\tau)\,du.
+\]
+均匀相位给出的集合平均恰为同样的积分，因此均值及相关函数均历经。
+
+\paragraph{8.} 题图未恢复，不能仅凭周期和幅度确定波形。对周期函数 \(s\)，随机相位均匀时
+\[
+\mu_X=T^{-1}\int_0^T s(u)\,du,\quad
+\Psi_X^2=T^{-1}\int_0^T s^2(u)\,du.
+\]
+二者也等于相应时间平均。原答案 \(A/8,A^2/12\) 暂保留为候选值，待原图恢复后验证。
+
+\paragraph{9.} 差分平方的期望为 \(2[R_X(0)-R_X(\tau)]\)。对非负随机变量 \((X(t+\tau)-X(t))^2\) 用马尔可夫不等式即得
+\[
+P(|X(t+\tau)-X(t)|\ge a)\le
+2[R_X(0)-R_X(\tau)]/a^2.
+\]
+
+\paragraph{10.} \(R_X(T_0)=R_X(0)\)，故
+\[
+E|X(t+T_0)-X(t)|^2=2[R_X(0)-R_X(T_0)]=0.
+\]
+对于每个固定时刻，两者均方相等且几乎必然相等。若要求所有实数时刻同时成立的样本轨道周期性，需额外条件，例如几乎必然连续性，再由可数稠密集延拓；不能直接交换不可数个零概率例外。
+
+\paragraph{11.} 采用 \(R_{XY}(\tau)=E[X(t)Y(t+\tau)]\)。（1）线性展开给出
+\[
+R_{XY}(\tau)=aR_X(\tau-\tau_1)+R_{XN}(\tau).
+\]
+\(Y\) 的均值恒定，且
+\[
+\begin{aligned}
+R_Y(\tau)&=a^2R_X(\tau)+R_N(\tau)\\
+&\quad+aR_{XN}(\tau+\tau_1)+aR_{NX}(\tau-\tau_1).
+\end{aligned}
+\]
+各项仅依赖时差，故平稳相关。（2）独立且噪声均值为零，\(R_{XN}=0\)，于是 \(R_{XY}(\tau)=aR_X(\tau-\tau_1)\)。
+
+\paragraph{12.} （1）均方值为 \(R_X(0)=5\)。（2）利用 \(e^{-|t|}\) 的傅里叶变换 \(2/(1+\omega^2)\) 及余弦移频公式，
+\[
+\begin{aligned}
+S_X(\omega)&=\frac4{1+(\omega-\pi)^2}+
+\frac4{1+(\omega+\pi)^2}\\
+&\quad+\pi[\delta(\omega-3\pi)+\delta(\omega+3\pi)].
+\end{aligned}
+\]
+谱积分除以 \(2\pi\) 为 \(4+1=5\)。
+
+\paragraph{13.} 部分分式为
+\[
+\frac{\omega^2}{(\omega^2+1)(\omega^2+2)}
+=-\frac1{\omega^2+1}+\frac2{\omega^2+2}.
+\]
+利用 \(\int_{\mathbb R}(\omega^2+b^2)^{-1}d\omega=\pi/b\)，得 \(R_X(0)=(\sqrt2-1)/2\)。
+
+\paragraph{14.} 由偶性及分部积分，
+\[
+S_X(\omega)=2\int_0^T(1-u/T)\cos(\omega u)\,du
+=\frac4{T\omega^2}\sin^2(\omega T/2).
+\]
+在 \(\omega=0\) 取连续延拓值 \(T\)。
+
+\paragraph{15.} 冲激部分逆变换为 \(4/\pi\)，连续部分由偶性及分部积分得到
+\[
+R_X(\tau)=\frac4\pi+\frac{20}{\pi}\int_0^{10}(1-\omega/10)
+\cos(\omega\tau)\,d\omega
+=\frac4\pi\left(1+\frac{\sin^2(5\tau)}{\tau^2}\right).
+\]
+零时延取极限 \(104/\pi\)，与谱面积除以 \(2\pi\) 一致。
+
+\paragraph{16.} 独立性及均匀相位给出零均值。积化和差后对相位平均，得 \(R_Y(\tau)=\frac12 R_X(\tau)\cos(\omega_0\tau)\)，故宽平稳。写余弦为复指数并用移频公式，
+\[
+S_Y(\omega)=\tfrac14[S_X(\omega-\omega_0)+S_X(\omega+\omega_0)].
+\]
+有离散谱时同样按谱测度平移解释。
+
+\paragraph{17.} \(Y\) 的均值为 \(2\mu_X\)，自相关为
+\(2R_X(\tau)+R_X(\tau-T)+R_X(\tau+T)\)，故宽平稳。傅里叶变换给出
+\[
+S_Y(\omega)=|1+e^{-i\omega T}|^2 S_X(\omega)
+=2(1+\cos\omega T)S_X(\omega).
+\]
 
 \subsection*{第十五章}
 
-1. (1) \((1 - 0.5B)X_{t} = \varepsilon_{t}\) . (2) \(X_{t} = (1 - 0.7B - 0.24B^{2})\varepsilon_{t}\) . 
+\paragraph{1.} 令 \(BX_t=X_{t-1}\)，依次得到
+\[
+\begin{aligned}
+(1-0.5B)X_t&=\varepsilon_t,\\
+X_t&=(1-0.7B-0.24B^2)\varepsilon_t,\\
+(1-0.5B)X_t&=(1-0.7B-0.24B^2)\varepsilon_t,\\
+(1-1.5B+0.5B^2)X_t&=\varepsilon_t,\\
+(1-B)X_t&=(1-0.5B)\varepsilon_t.
+\end{aligned}
+\]
 
-(3) \((1 - 0.5B)X_{t} = (1 - 0.7B - 0.24B^{2})\varepsilon_{t}\) . (4) \((1 - 1.5B + 0.5B^{2})X_{t} = \varepsilon_{t}\) . 
+\paragraph{2.} 按形式阶数依次为 AR(1)、MA(2)、ARMA(1,2)、AR(2)、ARMA(1,1)。但第4个 AR 多项式为 \((1-B)(1-0.5B)\)，第5个含 \(1-B\)，均存在未抵消的单位根，不是通常的平稳因果 ARMA 模型；一阶差分后分别为 AR(1)、MA(1)，即 ARIMA(1,1,0)、ARIMA(0,1,1)。
 
-(5) \((1 - B)X_{t} = (1 - 0.5B)\varepsilon_{t}\) . 
+\paragraph{3.} 平稳性与协方差对称性推出 \(\gamma_{-k}=\gamma_k\)。柯西--施瓦茨不等式给出
+\[
+|\gamma_k|\le\sqrt{\operatorname{Var}(X_t)\operatorname{Var}(X_{t+k})}=\gamma_0.
+\]
+当 \(\gamma_0>0\)，除以它得到 \(\rho_{-k}=\rho_k,\ |\rho_k|\le1\)；零方差时相关系数无定义。
 
-2. (1) ARMA(1,0). (2) ARMA(0,2). (3) ARMA(1,2). 
+\paragraph{4.} 设白噪声方差为 \(\sigma_\varepsilon^2>0\)，MA 系数为 \((1,-0.5,-0.24)\)。不同时刻噪声不相关，故
+\[
+\begin{aligned}
+\gamma_0&=(1+0.25+0.0576)\sigma_\varepsilon^2,\\
+\gamma_1&=(-0.5+0.12)\sigma_\varepsilon^2,\\
+\gamma_2&=-0.24\sigma_\varepsilon^2,\quad
+\gamma_k=0\ (|k|>2).
+\end{aligned}
+\]
+因此 \(\rho_0=1,\ \rho_{\pm1}=-0.38/1.3076,\ \rho_{\pm2}=-0.24/1.3076\)，其余为零。原答案遗漏了非零的二阶自相关。
 
-(4) ARMA(2,0). (5) ARMA(1,1). 
+\paragraph{5.} 可用以下 R 代码模拟并对照理论 ACF（未执行）：
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+set.seed(2026)
+x <- arima.sim(list(ar=0.5), n=200)
+y <- arima.sim(list(ma=c(-0.7,-0.24)), n=200)
+par(mfrow=c(2,2))
+acf(x); pacf(x)
+acf(y); pacf(y)
+ARMAacf(ar=0.5,lag.max=10)
+ARMAacf(ma=c(-0.7,-0.24),lag.max=10)
+\end{Verbatim}
+AR(1) 理论 ACF 为 \(0.5^{|k|}\)，PACF 在1阶后截尾。MA(2) 理论 ACF 在2阶后截尾，\(\rho_1=-0.532/1.5476,\ \rho_2=-0.24/1.5476\)。经验图不会严格等于理论图。
 
-3. 略. 4. \(\rho_0 = 1, \quad \rho_1 = \frac{-0.38}{1 + 0.5^2 + 0.24^2}, \quad \rho_k = 0, k > 2.\) 
+\paragraph{6.} 预先固定识别规则：在 eacf 符号矩阵中找至少含三行的全零上三角区域，候选阶数按 \(p+q\) 再按 \(p,q\) 递增，首个符合者为估计阶数；无候选则计为识别失败。该规则只是可重复的操作定义，不等同于所有人工识别规则。示例：
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+library(TSA)
+identify <- function(z) {
+  a <- as.matrix(eacf(z,ar.max=6,ma.max=6)$symbol)
+  g <- expand.grid(p=0:4,q=0:4)
+  g <- g[order(g$p+g$q,g$p,g$q),]
+  for(i in seq_len(nrow(g))) {
+    p <- g$p[i]; q <- g$q[i]
+    d <- min(nrow(a)-1-p,ncol(a)-1-q)
+    if(d < 2) next
+    ok <- all(vapply(0:d,function(j)
+      all(a[p+j+1,(q+j+1):ncol(a)]=="o"),logical(1)))
+    if(ok) return(c(p,q))
+  }
+  c(NA_integer_,NA_integer_)
+}
+set.seed(2026)
+B <- 1000
+hit <- replicate(B,{
+  z <- arima.sim(list(order=c(2,0,1),
+       ar=c(0.3,-0.7),ma=0.5),n=120)
+  isTRUE(all(identify(z)==c(2,1)))
+})
+rate <- mean(hit)
+c(rate=rate,MCSE=sqrt(rate*(1-rate)/B))
+\end{Verbatim}
+命中比例的蒙特卡罗标准误为 \(\sqrt{\hat p(1-\hat p)/B}\) 的估计，可用二项置信区间比较不同实验结果。未实际运行 R 与 TSA，不报告虚构频率。
 
-5—7. 略.
+\paragraph{7.} 原数据未取得。可在同一训练集上比较 MA(1) 与 MA(6) 的残差诊断、可逆性、AIC 及末5项的样本外误差。示例代码：
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+y <- read.csv("shuju.csv")$Yield
+stopifnot(length(y)==120,all(is.finite(y)))
+h <- diff(y)
+x <- head(h,-5); test <- tail(h,5)
+for(q in c(1,6)) {
+  fit <- arima(x,order=c(0,0,q),method="ML")
+  fc <- predict(fit,n.ahead=5)
+  err <- test-as.numeric(fc$pred)
+  print(c(q=q,AIC=AIC(fit),RMSE=sqrt(mean(err^2)),
+          MAE=mean(abs(err))))
+  print(Box.test(residuals(fit),lag=12,
+                 type="Ljung-Box",fitdf=q))
+  print(Mod(polyroot(c(1,coef(fit)[paste0("ma",1:q)]))))
+}
+\end{Verbatim}
+较大的检验 \(p\) 值只表示未发现显著的残差自相关，不证明模型正确；较高阶模型须权衡参数数量和样本外误差。无原数据和输出时不宣称哪一个模型更优。
 
 \subsection*{选做习题}
 
