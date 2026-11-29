@@ -3324,4 +3324,305 @@ $w=-[(e^{\pi z/a}+1)/(e^{\pi z/a}-1)]^2$，
 它与上述 Joukowski 像之间相差上半平面自同构。
 两种均满足双向保角要求。
 
+\chapter{拉普拉斯变换}
+% source.md 9470--10677
+\section{定义、收敛域及基本变换}
+本章统一采用单边拉普拉斯变换，时域为 $t\ge0$：
+\[
+ F(s)=\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)\,\mathrm dt .
+\]
+对普通函数，孤立点的赋值不影响积分；涉及原点的冲激时，
+另采用因果分布约定 $\mathcal L[\delta(t)]=1$。
+设 $f$ 在每个有限区间局部可积，且对充分大的 $t$ 有
+$|f(t)|\le Me^{\alpha t}$。则在 $\operatorname{Re}s>\alpha$ 绝对收敛。
+更一般地，绝对收敛横坐标定义为
+\[
+ \sigma_a=\inf\left\{\sigma\in\R:
+ \int_0^\infty e^{-\sigma t}|f(t)|\,\mathrm dt<\infty\right\}.
+\]
+若集合非空，任意 $\operatorname{Re}s>\sigma_a$ 均绝对收敛；
+边界是否收敛必须单独讨论。$\sigma_a=-\infty$ 对应全平面绝对收敛。
+若取紧集 $K$ 位于该开半平面，选 $\sigma_0$ 严格小于
+$\min_{s\in K}\operatorname{Re}s$ 且仍大于 $\sigma_a$，
+则 $t^n e^{-(\operatorname{Re}s-\sigma_0)t}$ 一致有界。
+用可积函数 $e^{-\sigma_0t}|f(t)|$ 控制差商及各阶导数，
+可证 $F$ 在绝对收敛半平面解析，且允许积分号下微分。
+代数表达式的解析延拓不等于原积分仍在该点收敛。
+例如 $1/(s-1)$ 虽在左半平面许多点有定义，
+却不是 $e^t$ 的单边积分在那些点的值。
+
+\paragraph{例1　复指数的拉普拉斯变换}
+对复常数 $k$，在 $\operatorname{Re}s>\operatorname{Re}k$，
+\[
+ \int_0^R e^{-(s-k)t}\,\mathrm dt
+ =\frac{1-e^{-(s-k)R}}{s-k}\longrightarrow\frac1{s-k}.
+\]
+分母模应为 $|s-k|$，不能替换为 $\operatorname{Re}(s-k)$ 后仍写等号。
+若 $\operatorname{Re}(s-k)<0$，截断积分无有限极限；
+若实部为零而 $s-k\ne0$，指数持续振荡也无极限；
+$s=k$ 时截断积分为 $R$，发散。
+
+\paragraph{例2　单位阶跃函数}
+记 $H(t)=1$（$t>0$）、$H(t)=0$（$t<0$）。
+原书记作 $u(t)$，以下统一以 $H$ 表示，避免与积分哑变量混用。
+普通积分不依赖 $H(0)$ 的选值，
+\[
+ \mathcal L[H](s)=\int_0^\infty e^{-st}\,\mathrm dt=\frac1s,
+ \qquad \operatorname{Re}s>0 .
+\]
+对于因果延迟 $a>0$，$\mathcal L[H(t-a)]=e^{-as}/s$。
+矩形脉冲是有有限宽度的普通函数，不等于 Dirac 冲激。
+
+\subsection{Gamma 积分及常用变换}
+对实数 $\beta>-1$，正实 $s$ 的代换 $u=st$ 给
+\[
+ \int_0^\infty t^\beta e^{-st}\,\mathrm dt
+ =\frac{\Gamma(\beta+1)}{s^{\beta+1}}.
+\]
+两侧在 $\operatorname{Re}s>0$ 解析，右端幂取右半平面解析对数支，
+由恒等定理推广到整个半平面。不可把复数 $s$ 当实变量
+直接改变实轴积分上下限而不论证。
+特别地 $\Gamma(n+1)=n!$，$\Gamma(3/2)=\sqrt\pi/2$。
+对实数 $\omega\ne0$，由 Euler 指数表示，
+\[
+ \mathcal L[\cos\omega t]=\frac{s}{s^2+\omega^2},\qquad
+ \mathcal L[\sin\omega t]=\frac{\omega}{s^2+\omega^2},
+ \quad\operatorname{Re}s>0 .
+\]
+双曲函数由实指数的和差得到：
+$\mathcal L[\cosh at]=s/(s^2-a^2)$，
+$\mathcal L[\sinh at]=a/(s^2-a^2)$，
+对于实 $a\ne0$ 的绝对收敛域为 $\operatorname{Re}s>|a|$。
+$a=0$ 时分别退化为常函数 $1$ 和零函数，收敛域应重新判断。
+
+\section{变换的性质及证明}
+\subsection{线性、频移、时移与相似性质}
+若各积分在共同半平面绝对收敛，则
+$\mathcal L[Af+Bg]=AF+BG$。
+相消后实际收敛域可能更大，不能一律认为等于两个收敛域的交。
+对复数 $k$，由积分核直接得
+$\mathcal L[e^{kt}f(t)](s)=F(s-k)$，绝对收敛条件平移为
+$\operatorname{Re}s>\sigma_a+\operatorname{Re}k$。
+当 $a>0$，令 $\tau=t-a$，
+\[
+ \mathcal L[H(t-a)f(t-a)](s)=e^{-as}F(s).
+\]
+只乘 $H(t-a)$ 而未将 $f(t)$ 的自变量延迟时，
+结果一般不是 $e^{-as}F(s)$。
+对于时间提前 $f(t+a)$（$a>0$），正确公式为
+\[
+ \mathcal L[f(t+a)](s)=e^{as}
+ \left[F(s)-\int_0^a e^{-su}f(u)\,\mathrm du\right].
+\]
+对于 $b>0$，令 $\tau=bt$，
+$\mathcal L[f(bt)](s)=b^{-1}F(s/b)$。
+$b<0$ 时需要知道原函数在负半轴的定义，不能直接使用单边相似公式。
+
+\subsection{周期函数}
+设 $T>0$，$f(t+T)=f(t)$，且一周期可积。
+在 $\operatorname{Re}s>0$ 分周期积分，利用绝对收敛交换求和：
+\[
+ F(s)=\sum_{n=0}^\infty e^{-nsT}\int_0^T e^{-su}f(u)\,\mathrm du
+ =\frac{\int_0^T e^{-su}f(u)\,\mathrm du}{1-e^{-sT}} .
+\]
+非零周期函数的绝对收敛横坐标为零。
+其均值 $\bar f=T^{-1}\int_0^T f$ 满足
+$\lim_{s\downarrow0}sF(s)=\bar f$；
+这不意味着 $f(t)$ 在 $t\to\infty$ 有终值。
+周期函数除非几乎处处为常值且存在相应点态极限，否则不能用均值代替终值。
+
+\subsection{时域微分与积分}
+若 $f$ 在有限区间绝对连续，且 $f,f'$ 满足适当指数阶条件，
+在共同收敛半平面内分部积分，边界项
+$e^{-st}f(t)\to0$，故
+\[
+ \mathcal L[f'](s)=sF(s)-f(0+).
+\]
+反复使用得到
+\[
+ \mathcal L[f^{(n)}](s)
+ =s^nF(s)-\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0+).
+\]
+这里是普通导数，要求相应低阶导数局部绝对连续。
+若函数在内部跳跃，分段普通导数还须扣除跳跃贡献；
+因果分布导数则自动包含原点及内部跳跃的冲激，
+例如 $D(Hf)=Hf'+f(0+)\delta$，于是 $\mathcal L[D(Hf)]=sF$。
+两种约定不能混用。
+
+令 $g(t)=\int_0^t f(\tau)\,\mathrm d\tau$，则 $g(0)=0$、$g'=f$，
+故 $\mathcal L[g]=F(s)/s$，至少在
+$\operatorname{Re}s>\max(0,\sigma_a)$ 成立。
+若 $g$ 的增长更慢，实际收敛域可扩大。
+
+\subsection{象函数的微分与积分}
+由定义在绝对收敛域内部求导，
+\[
+ \mathcal L[t^nf(t)](s)=(-1)^nF^{(n)}(s),\qquad n=0,1,\ldots .
+\]
+若 $f(t)/t$ 在零点附近可积，且存在合适的指数加权绝对可积性，
+对实 $\sigma$ 在相应收敛域内可用 Fubini：
+\[
+ \begin{aligned}
+ \int_\sigma^\infty F(v)\,\mathrm dv
+ &=\int_0^\infty f(t)\int_\sigma^\infty e^{-vt}\,\mathrm dv\,\mathrm dt\\
+ &=\int_0^\infty e^{-\sigma t}\frac{f(t)}t\,\mathrm dt.
+ \end{aligned}
+\]
+其复变量形式可沿从 $s$ 向右的水平射线积分，分支取在正实轴延拓、
+并在实部趋向正无穷时归零的解析支。
+若在 $\sigma=0$ 只有条件收敛，须另证 Abel 极限，
+不能仅以 Fubini 直接令 $\sigma=0$。
+
+\subsection{卷积定理}
+对局部可积因果函数定义
+$(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,\mathrm d\tau$。
+若两个指数加权绝对值积分均有限，
+则三角域积分的绝对值由
+\[
+ \int_0^\infty\int_0^\infty
+ e^{-\sigma(u+v)}|f(u)||g(v)|\,\mathrm du\,\mathrm dv
+\]
+控制，故 Fubini 换序合法，并得到
+$\mathcal L[f*g]=FG$。
+卷积交换性由 $\tau\mapsto t-\tau$ 得到；
+结合性来自三重积分换序。
+普通乘积 $f(t)g(t)$ 的变换一般不等于 $F(s)G(s)$。
+
+\paragraph{例3　多项式乘指数}
+令 $n$ 为非负整数、$a$ 为复常数，则
+\[
+ \mathcal L[t^ne^{at}](s)
+ =(-1)^n\frac{\mathrm d^n}{\mathrm ds^n}\frac1{s-a}
+ =\frac{n!}{(s-a)^{n+1}},\quad
+ \operatorname{Re}s>\operatorname{Re}a .
+\]
+也可直接用 Gamma 积分验证，$n=0$ 恢复例1。
+
+\paragraph{例4　重复极点的部分分式逆变换}
+设 $F=(s^3-4s+1)/[s(s-1)^3]$。
+在 $s=1$ 附近令 $g=(s-1)^3F=s^2-4+1/s$，
+则 $g(1)=-2,g'(1)=1,g''(1)/2=2$。
+在 $s=0$ 的留数为 $-1$。
+因此
+\[
+ F=\frac2{s-1}+\frac1{(s-1)^2}
+ -\frac2{(s-1)^3}-\frac1s,
+ \quad
+ f(t)=e^t(2+t-t^2)-1 .
+\]
+将各项正变换后通分即恢复原式，实际收敛域为 $\operatorname{Re}s>1$。
+重复极点的主部不只有留数这一项。
+
+\section{反演公式与初值问题}
+在适当条件下，取 $\gamma$ 大于绝对收敛横坐标，
+指数加权因果函数 $h(t)=e^{-\gamma t}H(t)f(t)$ 的 Fourier 变换为
+$F(\gamma+\ii\omega)$。由 Fourier 反演可得 Bromwich 公式：
+\[
+ \frac{f(t+)+f(t-)}2
+ =\lim_{R\to\infty}\frac1{2\pi\ii}
+ \int_{\gamma-\ii R}^{\gamma+\ii R} e^{st}F(s)\,\mathrm ds
+ \qquad(t>0).
+\]
+例如 $h$ 可积且在该点附近有界变差时，上式成立；
+连续点得到 $f(t)$。若 $F$ 为严格真有理函数，
+$t>0$ 时可用左半圆闭合，利用
+$|e^{st}|=e^{\gamma t}e^{-Rt\sin\theta}$ 及 $F=O(R^{-1})$
+证明弧积分趋零。于是
+$f(t)=\sum_k\Res(e^{st}F(s),s_k)$。
+若含分支点、延迟指数或非真有理项，不能机械只加有限极点留数；
+须分别处理割线、延迟对应的闭合方向或分布项。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+ \draw[->] (-4.5,0)--(2.5,0) node[right] {$\operatorname{Re}s$};
+ \draw[->] (0,-3.6)--(0,3.7) node[above] {$\operatorname{Im}s$};
+ \draw[thick,blue,->] (1.2,-3)--(1.2,0);
+ \draw[thick,blue,->] (1.2,0)--(1.2,3);
+ \draw[thick,blue,->] (1.2,3) arc(90:180:3);
+ \draw[thick,blue,->] (-1.8,0) arc(180:270:3);
+ \fill (-.8,1.05) circle (2pt) node[left] {$p_1$};
+ \fill (-.8,-1.05) circle (2pt) node[left] {$p_2$};
+ \fill (0,0) circle (1.6pt);
+ \node[below right] at (1.2,0) {$\gamma$};
+ \node[right] at (1.2,3) {$\gamma+\ii R$};
+ \node[right] at (1.2,-3) {$\gamma-\ii R$};
+\end{tikzpicture}
+
+{\small Bromwich 竖线向上，$t>0$ 时向左闭合；示意极点位于线左侧。}
+\end{center}
+
+\paragraph{例5　两极点的反演}
+$F=1/[s^2(s+1)]$。
+在 $0$ 的二级极点处，
+$\Res(e^{st}F,0)=[e^{st}/(s+1)]'_{s=0}=t-1$；
+在 $-1$ 的留数为 $e^{-t}$。
+因此 $f=t-1+e^{-t}$，而不是 $t-1+e^t$。
+也可由 $F=1/s^2-1/s+1/(s+1)$ 验证；
+$t=0$ 时 $f(0)=f'(0)=0$，与高频行为 $F=O(s^{-3})$ 一致。
+
+\paragraph{例6　齐次二阶初值问题}
+$y''+y=0,\ y(0)=2,\ y'(0)=3$。
+变换后 $(s^2+1)Y=2s+3$，
+所以 $y=2\cos t+3\sin t$。
+代回得 $y''=-y$，初值分别为 $2,3$。
+常系数初值问题的唯一性亦保证该结果是唯一解。
+
+\paragraph{例7　延迟阶跃激励}
+$y''+y=H(t-\pi),\ y(0)=y'(0)=0$。
+$Y=e^{-\pi s}/[s(s^2+1)]$，
+故
+\[
+ y(t)=H(t-\pi)[1-\cos(t-\pi)]
+ =\begin{cases}
+ 0,&0\le t\le\pi,\\
+ 1+\cos t,&t>\pi .
+ \end{cases}
+\]
+原资料末式误为 $1-\cos t$，会在 $t=\pi$ 产生跃变。
+正确解在开关点的 $y,y'$ 均连续且为零，
+二阶导数有阶跃，分段满足方程并在分布意义满足全轴因果方程。
+\begin{center}
+\begin{tikzpicture}[xscale=.7,yscale=1.1]
+ \draw[->] (0,0)--(10,0) node[right] {$t$};
+ \draw[->] (0,-.3)--(0,2.45) node[above] {$y$};
+ \draw[thick,blue] (0,0)--(3.14159,0);
+ \draw[thick,blue,domain=3.14159:9.42478,samples=90,variable=\t]
+ plot ({\t},{1+cos(\t r)});
+ \draw[dashed] (6.28318,0)--(6.28318,2)--(0,2);
+ \node[left] at (0,2) {$2$};
+ \node[below] at (3.14159,0) {$\pi$};
+ \node[below] at (6.28318,0) {$2\pi$};
+ \node[below] at (9.42478,0) {$3\pi$};
+\end{tikzpicture}
+
+{\small 延迟后的响应从零连续启动，峰值出现在 $2\pi$。}
+\end{center}
+
+\paragraph{例8　非常系数方程的非唯一性}
+$ty''-ty'-y=0,\ y(0)=0$。
+在假定 $y,y',y''$ 可作相应变换的条件下，
+\[
+ -s^2Y'-2sY+sY'+Y-Y=0
+ \quad\Longrightarrow\quad [(s-1)^2Y]'=0.
+\]
+故 $Y=C/(s-1)^2$，得到 $y=Cte^t$。
+直接求导可知 $ty''-ty'-y=0$，且 $y(0)=0$。
+任意 $C$ 均成立；若另给 $y'(0)=c$，才有 $C=c$。
+$t=0$ 处最高阶系数退化，不得套普通二阶初值唯一性定理。
+另由 $(ty'-ty)'=y'$ 等价整理，原方程可写成
+$(ty'-ty-y)'=0$；对 $C^1$ 延拓且 $y(0)=0$，常数为零，
+于是 $y'=(1+1/t)y$（$t>0$），也得到同一解族。
+
+\paragraph{例9　两个一阶方程的联立}
+$y'=y-x,\ x'=5y-3x,\ y(0)=1,x(0)=2$。
+变换方程为
+$(s-1)Y+X=1$、$-5Y+(s+3)X=2$。
+行列式 $(s-1)(s+3)+5=(s+1)^2+1$，
+\[
+ Y=\frac{s+1}{(s+1)^2+1},\qquad
+ X=\frac{2(s+1)+1}{(s+1)^2+1}.
+\]
+所以 $y=e^{-t}\cos t$、$x=e^{-t}(2\cos t+\sin t)$。
+将两导数直接代回，分别得到 $y-x,5y-3x$；
+初值也吻合。两函数均以 $e^{-t}$ 衰减。
+
 \end{document}
