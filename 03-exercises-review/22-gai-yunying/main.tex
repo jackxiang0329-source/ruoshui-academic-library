@@ -1373,4 +1373,376 @@ $\pi/6,\pi/2,\pi/3$。取预顶点 $0,1,\infty$。
 由 Schwarz--Christoffel 定理保证目标三角形内部双射，
 而非仅由导数非零就宣称全局单射。
 
+
+\chapter{傅里叶变换}
+\section{知识体系：级数、变换、反演与广义函数}
+本章采用角频率归一化。对周期 $T>0$ 的函数，令 $\omega_0=2\pi/T$，
+其复数 Fourier 系数为
+\[
+ c_n=\frac1T\int_{-T/2}^{T/2}f(t)e^{-\ii n\omega_0t}\,\mathrm dt,\qquad
+ f(t)\sim\sum_{n\in\mathbb Z}c_ne^{\ii n\omega_0t}.
+\]
+在分段光滑等 Dirichlet 条件下，级数收敛至左右极限的平均值，
+而不是任意指定的跳跃点函数值；在 $L^2$ 中按均方意义恢复函数。
+对于非周期可积函数，本章采用
+\[
+ F(\omega)=\mathcal F[f](\omega)=\int_{\R}f(t)e^{-\ii\omega t}\,\mathrm dt,\qquad
+ \mathcal F^{-1}[F](t)=\frac1{2\pi}\int_{\R}F(\omega)e^{\ii\omega t}\,\mathrm d\omega.
+\]
+若 $f,F\in L^1(\R)$，反演几乎处处成立，在 $f$ 的连续点恢复其值。
+分段光滑函数的对称截断反演在跳跃点取左右平均。
+对 Schwartz 函数（更一般情形须验证相应积分、微分条件）有
+\[
+\begin{aligned}
+ \mathcal F[f(at-b)]&=|a|^{-1}e^{-\ii\omega b/a}F(\omega/a),\quad a\ne0,\\
+ \mathcal F[e^{\ii bt}f(t)]&=F(\omega-b),\\
+ \mathcal F[f^{(n)}]&=(\ii\omega)^nF,\qquad
+ \mathcal F[t^nf]=\ii^n F^{(n)},\\
+ \mathcal F[f*g]&=FG,\qquad
+ \mathcal F[fg]=(2\pi)^{-1}(F*G).
+\end{aligned}
+\]
+卷积定义为 $(f*g)(t)=\int_{\R}f(\tau)g(t-\tau)\,\mathrm d\tau$。
+在 $L^2$ 中，Plancherel 定理给 $\|f\|_2^2=\|F\|_2^2/(2\pi)$。
+对于复值函数必须用 $|f|^2$，不能无条件改为 $f^2$。
+
+常数、周期函数、阶跃及斜坡一般没有通常的绝对收敛 Fourier 积分，
+须在温和分布空间 $\mathcal S'(\R)$ 中解释。
+令 $H(t)=1$（$t>0$）、$H(t)=0$（$t<0$），
+$\delta$ 为 Dirac 分布。由指数分布变换对与 Abel 正则化，
+\[
+ \mathcal F[\delta(t-a)]=e^{-\ii a\omega},\quad
+ \mathcal F[e^{\ii at}]=2\pi\delta(\omega-a),\quad
+ \mathcal F[H]=\pi\delta+\pv\frac1{\ii\omega}.
+\]
+主值分布 $\pv(1/t)$ 作用于测试函数时须以原点对称截断定义。
+其导数为 $-\operatorname{Pf}(1/t^2)$，其中 Pf 表示 Hadamard 有限部分：
+\[
+ \left\langle\operatorname{Pf}\frac1{t^2},\varphi\right\rangle
+ =\lim_{\varepsilon\downarrow0}
+ \left(\int_{|t|>\varepsilon}\frac{\varphi(t)}{t^2}\,\mathrm dt
+ -\frac{2\varphi(0)}{\varepsilon}\right).
+\]
+这不是通常的 Cauchy 主值积分。若光滑函数 $g$ 的全部相关零点 $t_j$ 都为单根，
+则 $\delta(g(t))=\sum_j\delta(t-t_j)/|g'(t_j)|$；
+多重零点不能直接套用该公式。
+
+\section{典型例题剖析：例7.1--7.9}
+% source.md 10475--10760
+\paragraph{例7.1　周期方波的复 Fourier 级数}
+设 $f(t)=-1$ 于 $-T/2<t<0$，$f(t)=1$ 于 $0<t<T/2$，并作周期延拓。
+先单独计算 $c_0=T^{-1}\int_{-T/2}^{T/2}f(t)\,\mathrm dt=0$。
+对 $n\ne0$，逐段积分，
+\[
+\begin{aligned}
+ c_n&=\frac1T\left(-\int_{-T/2}^0e^{-\ii n\omega_0t}\,\mathrm dt+
+ \int_0^{T/2}e^{-\ii n\omega_0t}\,\mathrm dt\right)\\
+ &=\frac{2-e^{\ii n\pi}-e^{-\ii n\pi}}{\ii n\omega_0T}
+ =\frac{1-(-1)^n}{\ii n\pi}.
+\end{aligned}
+\]
+偶数项为零，奇数项为 $2/(\ii n\pi)$。合并正负频率，
+\[
+ \boxed{f(t)=\frac4\pi\sum_{k=0}^\infty
+ \frac{\sin((2k+1)\omega_0 t)}{2k+1}}
+\]
+在连续点成立；在 $t=kT/2$，级数取值为零。
+原复数级数写法不能把 $n=0$ 代入分母。
+
+\paragraph{例7.2　截断余弦及反演积分}
+设 $f(t)=\cos t$ 于 $|t|<\pi/2$，其余为零。
+利用偶性和积化和差，
+\[
+ F(\omega)=2\int_0^{\pi/2}\cos t\cos(\omega t)\,\mathrm dt
+ =\frac{2\cos(\pi\omega/2)}{1-\omega^2}.
+\]
+$\omega=\pm1$ 是可去点，取极限 $F(\pm1)=\pi/2$。
+频谱为 $O(\omega^{-2})$，因此反演绝对收敛。
+由反演公式，
+\[
+ \boxed{\int_0^\infty
+ \frac{\cos(\pi\omega/2)\cos(\omega t)}{1-\omega^2}\,\mathrm d\omega
+ =\begin{cases}\pi\cos t/2,&|t|<\pi/2,\\0,&|t|\ge\pi/2.\end{cases}}
+\]
+在 $t=\pm\pi/2$ 原函数可连续延拓为零，故边界也取零。
+
+\paragraph{例7.3　正弦三次幂的分布频谱}
+由 $\sin^3t=(3\sin t-\sin3t)/4$，
+以及 $\mathcal F[\sin at]=\pi[\delta(\omega-a)-\delta(\omega+a)]/\ii$，
+得到
+\[
+ \boxed{\mathcal F[\sin^3t]=\frac{\pi}{4\ii}
+ [3\delta(\omega-1)-3\delta(\omega+1)
+ -\delta(\omega-3)+\delta(\omega+3)]}.
+\]
+频谱为纯虚奇分布，与原函数为实奇函数的共轭对称性一致。
+此式只在广义函数意义成立，不把振荡积分当作普通收敛积分。
+
+\paragraph{例7.4　有理衰减函数的调制}
+设 $g(t)=1/(1+t^2)$。对 $\omega\ge0$，利用偶性将正变换改写为
+$\int_{\R}e^{\ii\omega t}/(1+t^2)\,\mathrm dt$。
+沿上半平面闭合，唯一极点 $\ii$ 的留数为 $e^{-\omega}/(2\ii)$，
+大弧为 $O(R^{-1})$；对负频率用偶性。
+所以 $G(\omega)=\pi e^{-|\omega|}$，而不是原解无条件写的 $\pi e^\omega$。
+又 $\cos^2t-\sin^2t=\cos2t$，由调制性质，
+\[
+ \boxed{F(\omega)=\frac\pi2
+ \left(e^{-|\omega-2|}+e^{-|\omega+2|}\right)}.
+\]
+结果为实偶函数，且当 $|\omega|\to\infty$ 时趋于零，满足 Riemann--Lebesgue 引理。
+
+\paragraph{例7.5　复合冲激积分}
+在 $[-2\pi,2\pi]$ 内 $\cos t$ 的零点为
+$-\tfrac{3\pi}2,-\tfrac\pi2,\tfrac\pi2,\tfrac{3\pi}2$，
+且各点 $|-\sin t_j|=1$。因而
+\[
+ \int_{-2\pi}^{2\pi}(1+t)\delta(\cos t)\,\mathrm dt
+ =\sum_{j=1}^4(1+t_j)=4.
+\]
+端点不是零点，不涉及半权约定。
+
+\paragraph{例7.6　缩放、反射及平移的组合}
+设 $f\in L^1(\R)$，$a\in\R\setminus\{0\}$。
+令 $\tau=at-t_0$，并在 $a<0$ 时反转积分限，
+得
+\[
+ \mathcal F[f(at-t_0)](\omega)
+ =\frac{e^{-\ii\omega t_0/a}}{|a|}F(\omega/a).
+\]
+再令 $\tau=t_0-at$，则 $t=(t_0-\tau)/a$，
+故
+\[
+ \mathcal F[f(t_0-at)](\omega)
+ =\frac{e^{-\ii\omega t_0/a}}{|a|}F(-\omega/a).
+\]
+两式均含 $|a|$，且延迟 $t_0$ 在本章负指数正变换约定下
+对应 $e^{-\ii\omega t_0}$，原注释中的正指数符号应纠正。
+
+\paragraph{例7.7　单位斜坡的广义变换}
+$r(t)=tH(t)$，因 $\mathcal F[tf]=\ii\,\partial_\omega F$，
+\[
+ \boxed{\mathcal F[r]=-\operatorname{Pf}\frac1{\omega^2}
+ +\ii\pi\delta'(\omega)}.
+\]
+这里利用 $(\pv(1/\omega))'=-\operatorname{Pf}(1/\omega^2)$，
+不能把第一项当作普通函数 $-1/\omega^2$ 或普通主值。
+也可先计算 $r_\varepsilon=tH(t)e^{-\varepsilon t}$ 的变换
+$(\varepsilon+\ii\omega)^{-2}$，再在 $\mathcal S'$ 中令 $\varepsilon\downarrow0$，
+结果一致。
+
+\paragraph{例7.8　Cauchy 核卷积方程}
+题设 $0<a<b$，记 $K_c(t)=1/(t^2+c^2)$，原方程为 $y*K_a=K_b$。
+由例7.4同样的留数计算（或缩放），
+$\widehat K_c(\omega)=(\pi/c)e^{-c|\omega|}$。
+故
+\[
+ Y(\omega)=\frac{\widehat K_b}{\widehat K_a}
+ =\frac ab e^{-(b-a)|\omega|}.
+\]
+因为 $b-a>0$，分正负频率积分反演，
+\[
+ y(t)=\frac{a}{2\pi b}\left(\frac1{b-a-\ii t}
+ +\frac1{b-a+\ii t}\right)
+ =\boxed{\frac{a(b-a)}{\pi b[t^2+(b-a)^2]}}.
+\]
+该解属于 $L^1$，由卷积定理反代成立；$\widehat K_a$ 处处不为零，
+故在 $L^1$ 解类内唯一。若 $b=a$，逆变换成为 $\delta$ 而非普通可积函数，
+不能直接用分母为零的退化公式。
+
+\paragraph{例7.9　无界棒热传导方程}
+设 $a>0$，$u_t=a^2u_{xx}$，$u(x,0)=f(x)$。
+例如 $f\in C_0(\R)\cap L^1(\R)$，对空间变量作 Fourier 变换，
+记 $U(\omega,t)=\widehat{u(\cdot,t)}(\omega)$，则
+\[
+ U_t=-a^2\omega^2U,\quad U(\omega,0)=F(\omega),\quad
+ U(\omega,t)=F(\omega)e^{-a^2\omega^2t}.
+\]
+由高斯变换对
+\[
+ K_t(x)=\frac1{2a\sqrt{\pi t}}e^{-x^2/(4a^2t)},\qquad
+ \widehat K_t(\omega)=e^{-a^2\omega^2t},
+\]
+可反演得到
+\[
+ \boxed{u(x,t)=\frac1{2a\sqrt{\pi t}}\int_{\R}
+ f(\xi)e^{-(x-\xi)^2/(4a^2t)}\,\mathrm d\xi}.
+\]
+对固定 $t>0$，热核及所需导数可积，故直接在卷积内求导验证方程。
+又 $\int_{\R}K_t=1$，且对每个 $\varepsilon>0$，
+$\int_{|x|>\varepsilon}K_t(x)\,\mathrm dx\to0$ 当 $t\downarrow0$，
+所以 $K_t$ 为近似恒等核，$K_t*f\to f$ 一致收敛。
+在适当有界或可变换的解类中唯一，不作无增长条件的全体经典解唯一性断言。
+
+\section{第七章测试题逐项详解}
+% source.md 10761--10845
+\subsection{第1题：十二个单项选择}
+\begin{enumerate}
+\item \textbf{B。} 分半轴积分得 $2\beta/(\beta^2+\omega^2)$。
+\item \textbf{C。} $\mathcal F^{-1}[2\pi\delta(\omega-\omega_0)]=e^{\ii\omega_0t}$。
+\item \textbf{A。} Euler 公式给
+$[F(\omega-\omega_0)-F(\omega+\omega_0)]/(2\ii)
+=\ii[F(\omega+\omega_0)-F(\omega-\omega_0)]/2$。
+\item \textbf{C。} 频域微分公式给 $\ii F'(\omega)-F(\omega)$。
+\item \textbf{B。} 由例7.6得到 $e^{-\ii\omega}F(-\omega)$。
+\item \textbf{D。} $t$ 的乘法对应 $\ii\partial_\omega$，
+故结果为 $2\pi\ii\delta'(\omega-\omega_0)$。
+\item \textbf{D。} $\delta(1-t)=\delta(t-1)$，抽样得到 $2(1+4)=10$。
+\item \textbf{无正确选项。} 两个零点 $\pm2$ 处的 $|g'|=4$，
+故 $\delta(t^2-4)=[\delta(t-2)+\delta(t+2)]/4$，积分为 $1/2$，
+不在原 A--D 选项内。
+\item \textbf{A。} 先缩放再频域求导，得
+$\ii\,\mathrm d[F(\omega/2)/2]/\mathrm d\omega=\ii F'(\omega/2)/4$。
+\item \textbf{A。} 两个冲激均不在 $[-1,1]$，故积分为零。
+\item 按实值、足够正则的 $f$ 及正确理解选项 B 为 $\mathcal F[f^2]$ 时，
+\textbf{C} 错误，因为 $\mathcal F[e^{\pm\ii\omega_0t}f(t)]
+=F(\omega\mp\omega_0)$。若 $f$ 是一般复值函数，
+选项 D 左端应为 $\int|f|^2$，否则也错误。
+选项 B 的括号应包住 $f^2$，不能写成 $(\mathcal F[f])^2$。
+\item \textbf{B。} 直接利用频移
+$\mathcal F[e^{2\ii t}\delta']=\ii(\omega-2)$；
+也可由 $g\delta'=g(0)\delta'-g'(0)\delta$ 验证。
+\end{enumerate}
+
+\subsection{第2题：八组填空}
+\begin{enumerate}
+\item $\delta(t-3)+\delta(t+3)$，因为两个平移冲激的频谱和为 $2\cos3\omega$。
+\item 在所需变换存在时，
+$G_1=\ii\omega F^2$，$G_2=e^{\ii\omega t_0}F^2$；
+第二式为时间提前，符号为正。
+\item $a^{-1}f(t_0/a)$，由冲激的尺度与抽样公式（$a>0$）。
+\item 给定频谱是 $e^{-t^2}\cos\omega_0t$ 的变换。
+若 $f$ 是普通可积函数，唯一性给
+$(f-e^{-t^2})\cos\omega_0t=0$ 几乎处处；余弦零点至多可数，
+故 $f=e^{-t^2}$ 几乎处处。因而
+\[
+ F(\omega)=\sqrt\pi e^{-\omega^2/4},\quad
+ G(\omega)=\frac{\sqrt\pi}{2\ii}
+ (e^{-(\omega-\omega_0)^2/4}-e^{-(\omega+\omega_0)^2/4}).
+\]
+若允许任意温和分布，余弦零点上的冲激可能改变 $f$ 而保持乘积不变，
+此时仅给该频谱不足以唯一确定 $G$。
+\item $e^{-3}$，冲激支撑点 $-3$ 在积分区间内部。
+\item $2H(t-\pi/6)$ 与 $2$。第一式在跳跃点的具体赋值取决于
+端点冲激约定；采用对称约定时 $H(0)=1/2$，但分布本身不依赖该单点值。
+\item 在分布意义下分别为 $2\pi\delta(\omega)$ 与 $2\pi\delta(t)$。
+普通积分均不能无条件视为收敛。
+\item 将 $1/(\pi t)$ 理解为主值 Hilbert 核，其频谱为
+$-\ii\operatorname{sgn}\omega$。由于 $\omega_0>0$，
+可在两个冲激支撑点局部定义乘积，
+\[
+ F=(1+\operatorname{sgn}\omega)\pi
+ [\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]
+ =2\pi\delta(\omega-\omega_0).
+\]
+原函数即正频率复指数 $e^{\ii\omega_0t}$（Hilbert 变换意义）。
+\end{enumerate}
+
+\subsection{第3题：高斯变换及积分}
+令 $G(\omega)=\mathcal F[e^{-t^2}]$。
+对 $\omega$ 求导并对 $t$ 分部积分，
+$G'(\omega)=-(\omega/2)G(\omega)$，又 $G(0)=\sqrt\pi$，
+故 $G=\sqrt\pi e^{-\omega^2/4}$。于是
+\[
+ \mathcal F[te^{-t^2}]=\ii G'(\omega)
+ =-\frac{\ii\sqrt\pi}2\omega e^{-\omega^2/4}.
+\]
+反演时奇频谱与余弦的乘积为奇函数，只有正弦项贡献。
+整理得到
+\[
+ \boxed{\int_0^\infty\omega e^{-\omega^2/4}\sin(\omega t)\,\mathrm d\omega
+ =2\sqrt\pi\,te^{-t^2}}.
+\]
+
+\subsection{第4题：Hilbert 核及其导数}
+(1) 在主值意义下，
+\[
+ \mathcal F\left[\pv\frac1{\pi t}\right]
+ =-\frac{2\ii}{\pi}\int_0^\infty\frac{\sin(\omega t)}t\,\mathrm dt
+ =-\ii\operatorname{sgn}\omega.
+\]
+例如对后一个积分乘 $e^{-\varepsilon t}$，
+求得 $\arctan(\omega/\varepsilon)$，再令 $\varepsilon\downarrow0$，
+可严谨得到上述分布结论。
+(2) 因 $\partial_t\pv(1/\pi t)=-\operatorname{Pf}(1/\pi t^2)$，
+对频谱乘 $\ii\omega$ 得
+\[
+ \boxed{\mathcal F[-\operatorname{Pf}(1/\pi t^2)]=|\omega|}.
+\]
+普通函数 $1/t^2$ 在零点不可积，不能直接用通常积分或 Cauchy 主值解释。
+
+\subsection{第5题：四个综合变换}
+例如假定 $f\in\mathcal S$，令 $F=\widehat f$。
+(1) 原函数是 $H*(tf)$，在频域为
+\[
+ \left(\pi\delta+\pv\frac1{\ii\omega}\right)\ii F'
+ =\ii\pi F'(0)\delta+F'(\omega)\pv\frac1\omega .
+\]
+若 $F'(0)=0$，冲激项消失且 $F'/\omega$ 在零点可连续延拓。
+一般不能直接忽略冲激项。
+(2) $\ii F'+2F$。
+(3) $-\ii\operatorname{sgn}\omega\,F(\omega)$，主值卷积按 Hilbert 变换解释。
+(4) 先用例7.6得 $\mathcal F[f(3t-2)](\omega)
+=\frac13e^{-2\ii\omega/3}F(\omega/3)$，
+再乘 $e^{-\ii t}$ 相当于把 $\omega$ 替换为 $\omega+1$，所以
+\[
+ \boxed{\frac13 e^{-2\ii(\omega+1)/3}F((\omega+1)/3)}.
+\]
+
+\subsection{第6题：用乘积定理求实积分}
+设 $p(x)=1/(x^2+1)$、$q(x)=1/(x^2+4)$。
+其变换分别为 $\pi e^{-|\omega|}$ 与 $(\pi/2)e^{-2|\omega|}$。
+由乘积定理在频率零处取值，
+\[
+ \int_{\R}p(x)q(x)\,\mathrm dx
+ =\frac1{2\pi}\int_{\R}\pi e^{-|\xi|}
+ \frac\pi2 e^{-2|\xi|}\,\mathrm d\xi
+ =\boxed{\pi/6}.
+\]
+两函数及频谱均绝对可积，故换序合法。
+亦可用部分分式 $(p-q)/3$ 独立验证。
+
+\subsection{第7题：截断斜坡与矩形脉冲卷积}
+$f_1(\tau)=\tau/2$ 于 $0<\tau<2$，$f_2(t-\tau)=1$ 当且仅当
+$t-1<\tau<t+1$。所以积分区间是两开区间的交集，令
+$L=\max(0,t-1)$、$U=\min(2,t+1)$，若 $L<U$ 则
+$(f_1*f_2)(t)=\int_L^U\tau/2\,\mathrm d\tau=(U^2-L^2)/4$，否则为零。
+化为分段式，
+\[
+ \boxed{(f_1*f_2)(t)=
+ \begin{cases}
+ 0,&t\le-1,\\
+ (t+1)^2/4,&-1<t\le1,\\
+ 1-(t-1)^2/4,&1<t<3,\\
+ 0,&t\ge3.
+ \end{cases}}
+\]
+两段在 $t=1$ 均取值 $1$，在支撑端点取零，故整个卷积连续。
+总积分为 $2$，与 $\int f_1\int f_2=1\cdot2$ 相符。
+
+\subsection{第8题：第二类全轴卷积方程}
+题设 $y=f-y*g$，变换后为 $(1+G)Y=F$。
+若 $g\in L^1$、$f\in L^2$，且存在 $c>0$ 使
+$|1+G(\omega)|\ge c$，则 $F/(1+G)\in L^2$，
+唯一 $L^2$ 解为
+\[
+ \boxed{y=\mathcal F^{-1}\left[\frac{F}{1+G}\right]}.
+\]
+反代可验。若 $1+G$ 有零点，则须检查频域方程相容性，
+及商是否属于所选解空间；在零集具有正测度时还可能存在非零齐次解。
+没有这些条件，不能仅凭形式相除声称存在唯一解。
+
+\subsection{第9题：无界弦波动方程}
+设 $a>0$，对 $u_{tt}=a^2u_{xx}$、$u(x,0)=f(x)$、$u_t(x,0)=0$，
+在允许空间变换及微分换序的函数类内有
+\[
+ U_{tt}+a^2\omega^2U=0,\qquad U(\omega,0)=F,\quad U_t(\omega,0)=0.
+\]
+得 $U(\omega,t)=F(\omega)\cos(a\omega t)$（$\omega=0$ 同样成立）。
+由调制的逆变换，
+\[
+ \boxed{u(x,t)=\tfrac12[f(x-at)+f(x+at)]}.
+\]
+若 $f\in C^2(\R)$，直接求导验证方程及两项初值，
+即 d'Alembert 公式。更低正则性初值可在相应弱解类中解释。
+
 \end{document}
