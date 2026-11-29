@@ -2,6 +2,10 @@
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\ctexset{paragraph={runin=false,beforeskip=1ex plus .3ex,afterskip=.45ex,format=\normalfont\normalsize\bfseries}}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
 \usepackage[colorlinks=true,linkcolor=black]{hyperref}
 \allowdisplaybreaks[2]
 \newcommand{\ii}{\mathrm i}
@@ -18,8 +22,394 @@
 \tableofcontents
 
 \chapter{复数与复变函数}
-\section{教材习题（一）第19题}
-% 分卷2末尾及分卷3第1—41行
+\label{ch:complex}
+\section{知识结构及概念审校}
+% source.md 1--53
+本章从复数的代数与几何表示出发，建立点集、复映射、极限及连续性。
+以下约定 $\Arg z\in(-\pi,\pi]$ 为非零复数的主辐角，
+$\arg z$ 表示所有相差 $2k\pi$ 的辐角。
+原书部分大小写记号相反，本稿统一使用上述约定。
+\subsection{复数运算及几何表示}
+设 $z=x+\ii y$，则 $\bar z=x-\ii y$，
+$|z|=\sqrt{x^2+y^2}$，$|z|^2=z\bar z$（不是 $\bar z^2$）。
+\[
+ \operatorname{Re}z=\frac{z+\bar z}{2},\quad
+ \operatorname{Im}z=\frac{z-\bar z}{2\ii},\quad
+ \frac1z=\frac{\bar z}{|z|^2}\quad(z\ne0).
+\]
+共轭保持加、减、乘及有定义的除法。对有理表达式，
+若系数不是实数，取共轭时也必须共轭其系数。
+非零复数写成 $z=re^{\ii\theta}$，$r>0$，
+乘法使模相乘、辐角相加（模 $2\pi$ 意义）。
+若采用主辐角，乘积的主辐角须重新归入 $(-\pi,\pi]$，
+不能直接断言 $\Arg(z^n)=n\Arg z$。
+正整数 $n$ 次方根为
+\[
+ w_k=r^{1/n}\exp\left(\ii\frac{\theta+2k\pi}{n}\right),
+ \quad k=0,\dots,n-1 .
+\]
+这 $n$ 个根互异且均匀分布于半径 $r^{1/n}$ 的圆周上。
+零的 $n$ 次方根只有零，零无辐角。
+\subsection{点集、区域及扩充平面}
+$z_0$ 是 $E$ 的聚点当且仅当任意去心邻域与 $E$ 相交，
+等价于存在 $E$ 中两两不同的点组成数列趋向 $z_0$。
+原书表格中“异于 $z_0$ 而不属于 $E$”应为“属于 $E$”；
+若不要求数列点与 $z_0$ 不同，孤立点的常值数列将构成反例。
+内点有完全包含于 $E$ 的邻域；边界点的任意邻域同时遇到
+$E$ 与其补集。开集的每个点都是内点，闭集包含全部聚点。
+区域是非空连通开集，在平面中等价于非空开且折线连通。
+单连通区域的每条闭路可在域内连续缩为一点；
+平面区域等价判据为每条 Jordan 闭曲线的有界内部仍在域内。
+注意外圆域在有限复平面与在扩充平面包含无穷远时的拓扑不同。
+在单位球面以北极为投影中心，
+$z=x+\ii y$ 对应点
+$(2x,2y,|z|^2-1)/(1+|z|^2)$；
+无穷远对应北极，$z_n\to\infty$ 等价于 $|z_n|\to\infty$。
+\subsection{复映射、极限与连续}
+映入只要求 $f(E)\subset F$，映满要求 $f(E)=F$；
+双射才有单值逆映射。复极限等价于实虚部同时收敛，
+路径极限不同足以否定极限存在，但沿若干直线极限相同不足以证明存在。
+连续性以 $\varepsilon$--$\delta$ 定义；在孤立点自动连续。
+非空紧集上的连续复函数有界，其模取得最大最小值且函数一致连续。
+开单位盘并非紧集，故连续性不推出其上的一致连续性。
+
+\section{经典例题解析（例1--6）}
+% source.md 54--278
+\paragraph{例1　指数形式、整数幂与三次方根}
+(1) $-1+3\ii$ 在第二象限，模为 $\sqrt{10}$，
+主辐角为 $\pi-\arctan3$，指数形式为
+$\sqrt{10}e^{\ii(\pi-\arctan3)}$。
+(2) $(1-\sqrt3\ii)/2=e^{-\ii\pi/3}$，三次幂为 $-1$。
+原解中间指数漏负号，虽最终值不变，仍须修正。
+(3) $z^3=-1$，故全部根为
+$e^{\ii(\pi+2k\pi)/3}$（$k=0,1,2$），即
+$-1,(1\pm\sqrt3\ii)/2$。因式分解
+$z^3+1=(z+1)(z^2-z+1)$ 可独立验证。
+
+\paragraph{例2　单位模复数倒数和}
+若 $|z_k|=1$，则 $1/z_k=\bar z_k$，
+故 $\sum 1/z_k=\overline{\sum z_k}$，
+取模得到所求等式。更强结论是两和互为共轭。
+若所有模为同一 $r>0$，则两和的模之比为 $r^{-2}$
+（和为零时直接使用乘法等式）。
+
+\paragraph{例3　三角不等式的等号条件}
+当 $z_2\ne0$，
+$|z_1+z_2|=|z_1|+|z_2|$ 等价于
+$\operatorname{Re}(z_1\bar z_2)=|z_1\bar z_2|$，
+即 $z_1/z_2$ 是非负实数。对 $n$ 项，
+\[
+ \left(\sum |z_k|\right)^2-\left|\sum z_k\right|^2
+ =2\sum_{j<k}(|z_jz_k|-\operatorname{Re}(z_j\bar z_k)).
+\]
+右边每一项非负，因此等号当且仅当每两个非零项同向，
+零项不受限制；全为零也取等。
+反之若存在共同单位向量 $\omega$，使 $z_k=t_k\omega$、
+$t_k\ge0$，显然取等。不能把一般复数直接比较大小；
+题面 $\ge0$ 专指非负实数。
+
+\paragraph{例4　三个点集及开性}
+(1) $|z|<1,\ \operatorname{Re}z\le1/2$：开圆盘与闭半平面的交，
+在 $z=1/2$ 不是内点，故不是区域。
+(2) $\arg(z-\ii)=\pi/4$：$z=\ii+t(1+\ii)$、$t>0$，
+是一条不含端点的射线，不开。
+(3) $|(z-1)/(z+1)|\le2$，先排除 $z=-1$，
+平方化为
+$(x+5/3)^2+y^2\ge(4/3)^2$。
+被排除点本就在圆内，故像集为包含边界的圆外部，
+不是开区域。改成严格不等式则为多连通区域。
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \begin{scope}
+  \begin{scope}
+  \clip (-1.3,-1.2) rectangle (.5,1.2);
+  \fill[blue!15] (0,0) circle (1);
+  \end{scope}
+  \draw[dashed] (0,0) circle (1);
+  \draw[thick] (.5,-.866)--(.5,.866);
+  \draw[->] (-1.3,0)--(1.3,0) node[right] {$x$};
+  \node[below] at (0,-1.3) {例4(1)};
+ \end{scope}
+ \begin{scope}[shift={(4,0)}]
+  \draw[->] (-1.1,0)--(1.9,0);
+  \draw[->] (0,-.5)--(0,2.1);
+  \draw[blue,thick,->] (0,.5)--(1.5,2);
+  \draw[fill=white] (0,.5) circle (2pt) node[left] {$\ii$};
+  \node[below] at (.4,-1.3) {例4(2)};
+ \end{scope}
+ \begin{scope}[shift={(8,0)}]
+  \fill[blue!15,even odd rule] (-1.7,-1.3) rectangle (1.7,1.3) (0,0) circle (.85);
+  \draw[thick] (0,0) circle (.85);
+  \fill (0,0) circle (1.5pt) node[above] {$-5/3$};
+  \node[below] at (0,-1.3) {例4(3)};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 三个非开点集的独立示意；圆外阴影仅表示绘图窗口。}
+\end{center}
+
+\paragraph{例5　旋转与非全纯映射的像}
+(1) $w=\ii z$，代入 $z=-\ii w$，
+$|z-1|=1$ 等价于 $|w-\ii|=1$。
+旋转是双射，因此所得整个圆周都是像。
+(2) $w=x^2+\ii y^2=u+\ii v$。
+直线 $x=a$ 的像为 $u=a^2,v\ge0$；
+直线 $y=a$ 的像为 $v=a^2,u\ge0$。
+反向由 $y=\pm\sqrt v$ 或 $x=\pm\sqrt u$ 得原像，
+端点也属于像。此映射通常非单射，不能只写消元方程而漏掉不等式。
+
+\paragraph{例6　多路径极限的反例}
+(1) 题面两条定义条件均识别成 $z=0$，
+按原解恢复为 $f(0)=0,f(z)=\operatorname{Re}z/|z|$（$z\ne0$）。
+沿正实轴趋0，函数值恒1；沿虚轴趋0，恒0。
+故极限不存在，不连续。
+(2) $z/|z|$ 沿正、负实轴分别恒1、$-1$，
+故在0无极限。沿任意固定辐角 $\theta$ 的射线其值为
+$e^{\ii\theta}$，全部聚值恰为单位圆。
+
+\section{教材习题（一）第1--20题}
+% source.md 279--936
+\paragraph{第1题　模与辐角}
+$z=(1-\sqrt3\ii)/2$ 的模为1，在第四象限，
+故 $\Arg z=-\pi/3$，全部辐角为 $-\pi/3+2k\pi$。
+用 $\cos(-\pi/3)=1/2$、$\sin(-\pi/3)=-\sqrt3/2$ 核验。
+原资料把所有辐角标为 $\operatorname{Arg}$，本稿统一记号。
+
+\paragraph{第2题　乘积和商的指数表示}
+$z_1=(1+\ii)/\sqrt2=e^{\ii\pi/4}$，
+$z_2=\sqrt3-\ii=2e^{-\ii\pi/6}$。
+因此
+$z_1z_2=2e^{\ii\pi/12}$，
+$z_1/z_2=\frac12e^{5\ii\pi/12}$。
+商的辐角是相减而非相加；
+再将指数式化为代数式，可核验乘积
+$[(\sqrt3+1)+\ii(\sqrt3-1)]/\sqrt2$。
+
+\paragraph{第3题　四次二项方程}
+$z^4+a^4=0$，$a>0$。由模得 $|z|=a$，
+辐角满足 $4\theta=\pi+2k\pi$，故四根为
+$a e^{\ii(\pi/4+k\pi/2)}$，$k=0,1,2,3$。
+亦即 $a(\pm1\pm\ii)/\sqrt2$（两符号独立）。
+各根四次幂为 $-a^4$ 且互异，已穷尽四个根。
+几何上为内接半径 $a$ 圆周的正方形，边长 $\sqrt2a$。
+
+\paragraph{第4题　平行四边形恒等式}
+展开
+\[
+ |z_1\pm z_2|^2=|z_1|^2+|z_2|^2
+                 \pm2\operatorname{Re}(z_1\bar z_2).
+\]
+相加得到 $|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)$。
+另证：实部与虚部分别使用 $(a+b)^2+(a-b)^2=2a^2+2b^2$。
+几何意义为两对角线平方和等于四条边平方和，
+退化平行四边形也适用。原解提示中的 $|z|^2=\bar z$
+应为 $z\bar z$。
+
+\paragraph{第5题　单位圆内接正三角形}
+若 $z_1+z_2+z_3=0$ 且三点模均1，
+由第4题得
+$|z_1-z_2|^2=2(1+1)-|-z_3|^2=3$。
+循环置换得三边均为 $\sqrt3$，所以三点互异且非退化。
+另证：$\sum_{j<k}z_jz_k=z_1z_2z_3\sum_j\bar z_j=0$，
+故以三点为根的三次方程为 $w^3=z_1z_2z_3$，
+三根辐角依次相差 $2\pi/3$。
+
+\paragraph{第6题　八种点集及区域判定}
+\begin{enumerate}
+\item $|z-z_1|=|z-z_2|$，$z_1\ne z_2$。
+平方消去 $|z|^2$ 得
+$2\operatorname{Re}[z(\bar z_2-\bar z_1)]=|z_2|^2-|z_1|^2$，
+为线段垂直平分线，非开集。
+\item $|z|\le|z-4|$ 等价于 $x\le2$，闭半平面，非区域。
+\item $|(z-1)/(z+1)|<1$ 等价于 $x>0$，
+是凸开半平面，单连通；分母不为零自动满足。
+\item $0<\arg(z-1)<\pi/4$ 且 $2\le x\le3$，
+即 $2\le x\le3,0<y<x-1$。
+左右竖边部分包含、斜边及底边不包含，
+所以不是开集。原解说“不包括上、下边界”与底边术语混乱，
+本处明确各边的实际不等式。
+\item $|z|>2$ 且 $|z-3|>1$，两相切闭圆盘的共同外部。
+两圆盘在2处相切，外部开且道路连通；
+取足够大的圆周在域内，其内部包含被删圆盘，
+故在有限平面非单连通。
+\item $y>1$ 且 $x^2+y^2<4$，开圆冠区域，
+是两个凸开集的非空交，故单连通。
+\item $|z|<2$ 且 $0<\arg z<\pi/4$，
+即 $0<y<x,\ x^2+y^2<4$，开扇形，凸且单连通。
+\item $|z-\ii/2|>1/2$ 且 $|z-3\ii/2|>1/2$，
+两个在 $\ii$ 相切的闭圆盘的共同外部，
+与第(5)问一样开、连通、非单连通。
+\end{enumerate}
+第(5)、(8)问连通性可由沿圆盘外侧稍向外绕行得到；
+例如以两圆共同切点为原点，两闭圆在同一轴两侧，
+任一外部点可沿垂直该轴且远离轴的方向到达大圆，
+再沿大圆连接任意两点。若点恰在该轴上，
+可先任选一侧沿垂线离开。整个路径保持严格圆外不等式。
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \begin{scope}
+  \fill[blue!12,even odd rule] (-1.5,-1.3) rectangle (3.6,1.3) (0,0) circle (1.2) (1.8,0) circle (.6);
+  \draw[dashed] (0,0) circle (1.2) (1.8,0) circle (.6);
+  \fill (1.2,0) circle (1.6pt);
+  \node at (.8,-1.65) {两相切圆外域};
+ \end{scope}
+ \begin{scope}[shift={(6,0)}]
+  \fill[blue!13] (0,0)--(1.5,0) arc(0:45:1.5)--cycle;
+  \draw[dashed] (0,0)--(1.5,0) arc(0:45:1.5)--cycle;
+  \node at (.6,-1.65) {开扇形};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{第7题　直线的复方程}
+设 $a=A+\ii B\ne0,c\in\R$。
+$a\bar z+\bar az=2(Ax+By)$，
+故 $a\bar z+\bar az=c$ 是法向量 $(A,B)$ 的直线。
+反向任意直线 $Ax+By+C=0$，取 $a=A+\ii B,c=-2C$ 即得。
+$a=0$ 时方程为全平面或空集，不是直线。
+也可写成 $\operatorname{Re}(\bar az)=c/2$。
+
+\paragraph{第8题　圆周的复方程}
+设 $A,C\in\R,A\ne0,\beta\in\C$。
+方程 $A z\bar z+\beta\bar z+\bar\beta z+C=0$
+通过配方化为
+\[
+ \left|z+\frac{\beta}{A}\right|^2
+ =\frac{|\beta|^2-AC}{A^2}.
+\]
+故当 $|\beta|^2>AC$ 时为圆心 $-\beta/A$、
+半径 $\sqrt{|\beta|^2-AC}/|A|$ 的非退化圆。
+等号为单点，反向不等号为空集。
+任意圆周 $|z-z_0|=r$、$r>0$ 展开取
+$A=1,\beta=-z_0,C=|z_0|^2-r^2$，反向成立。
+
+\paragraph{第9题　三点共线的判据}
+设实数 $a,b$ 不同时为零。
+$\frac1{-a+\ii b}=-(a+\ii b)/(a^2+b^2)$，
+所以它是 $a+\ii b$ 的负实数倍，且两个非零点在原点两侧，
+故三点共线。
+一般地，三个相异点 $z_1,z_2,z_3$ 共线当且仅当
+$(z_3-z_1)/(z_2-z_1)\in\R$，
+或 $\operatorname{Im}[(z_3-z_1)\overline{z_2-z_1}]=0$。
+原解提示中“$\operatorname{Im}z=$ 实数”不是实数判据；
+应为 $\operatorname{Im}z=0$。
+
+\paragraph{第10题　四条参数曲线}
+$t\in\R$，含 $1/t$ 时排除0。
+(1) $z=(1+\ii)t$：$y=x$ 的整条直线。
+(2) $z=a\cos t+\ii b\sin t$：若 $ab\ne0$，
+$x^2/a^2+y^2/b^2=1$ 的整个椭圆。
+若 $a=0$ 或 $b=0$，退化为对应坐标轴线段；两者均零为原点。
+(3) $z=t+\ii/t$：$xy=1$ 的两支双曲线，
+逆参数 $t=x\ne0$。
+(4) $z=t^2+\ii/t^2$：$xy=1$ 且 $x>0,y>0$，
+仅第一象限一支；逆参数 $t=\pm\sqrt x$。
+两问虽消元等式相同，像集不同，必须保留参数限制。
+
+\paragraph{第11题　倒数映射的四类曲线}
+$w=1/z=u+\ii v$，在 $z\ne0$ 有
+$u=x/(x^2+y^2),v=-y/(x^2+y^2)$，
+逆式 $x=u/(u^2+v^2),y=-v/(u^2+v^2)$。
+\begin{enumerate}
+\item $x^2+y^2=4$ 映为 $u^2+v^2=1/4$，完整圆周。
+\item $y=x$ 去掉0映为 $v=-u$ 去掉0；原点没有有限原像。
+\item $x=1$ 映为 $(u-1/2)^2+v^2=1/4$ 去掉0。
+因为 $u=u^2+v^2$，反代给 $x=1$。
+\item $(x-1)^2+y^2=1$ 去掉0映为 $u=1/2$ 的整条直线，
+由 $x^2+y^2=2x$ 得 $u=1/2$。
+\end{enumerate}
+若扩充到球面，$0$ 与 $\infty$ 互换，
+以上去掉的点可在广义圆意义下恢复。
+普通有限平面内不能遗漏这些端点限制。
+
+\paragraph{第12题　多项式及有理函数的连续性}
+固定 $z_0$，取 $M=|z_0|+1$。
+当 $|z-z_0|<1$，由幂差分解，
+$|z^k-z_0^k|\le kM^{k-1}|z-z_0|$（$k\ge1$）。
+若 $p(z)=\sum_{k=0}^n c_kz^k$，
+则
+$|p(z)-p(z_0)|\le |z-z_0|\sum_{k=1}^n k|c_k|M^{k-1}$，
+从而直接得到连续性的 $\varepsilon$--$\delta$ 证明。
+设 $q$ 为非零多项式、$q(z_0)\ne0$，
+由连续性在充分小邻域有 $|q(z)|\ge|q(z_0)|/2$。
+利用
+\[
+ \frac{p(z)}{q(z)}-\frac{p(z_0)}{q(z_0)}
+ =\frac{(p(z)-p(z_0))q(z_0)
+             -p(z_0)(q(z)-q(z_0))}{q(z)q(z_0)}
+\]
+即知有理函数在分母非零点连续。
+若分母零点同时为分子零点，约分后可能可去；
+原分式在该点尚未定义，不能直接称连续。
+
+\paragraph{第13题　主辐角的连续域}
+在 $z=0$ 主辐角未定义；在负实轴非零点，
+从上、下侧趋近的主辐角极限分别为 $\pi,-\pi$，
+故不连续。对任意 $z_0$ 不在非正实轴上，
+取小圆盘避开该轴，并令 $h=(z-z_0)/z_0$。
+当 $|h|<1/2$，$\operatorname{Re}(1+h)>1/2$，
+$|\Arg(1+h)|\le\arctan(2|h|)\to0$。
+再缩邻域避免 $\Arg z_0+\Arg(1+h)$ 越过 $\pm\pi$，
+便有 $\Arg z-\Arg z_0=\Arg(1+h)\to0$。
+所以主辐角在割线平面连续，但在全去心平面不存在全局连续单值辐角。
+
+\paragraph{第14题　原点的方向依赖}
+$f(0)=0$，$f(z)=xy/(x^2+y^2)$（$z\ne0$）。
+沿实轴恒0，沿 $y=x$ 恒 $1/2$，故在0不连续。
+极坐标式为 $\frac12\sin2\theta$，
+说明虽然有界，但没有方向无关的极限。
+
+\paragraph{第15题　共轭映射的连续性}
+$|\bar z-\bar z_0|=|z-z_0|$，
+所以取 $\delta=\varepsilon$ 即证连续；
+实际上共轭在全平面是等距映射，故全局一致连续。
+它处处连续却处处不可复微，后续解析函数章将用差商说明。
+
+\paragraph{第16题　开圆盘上的非一致连续}
+$f(z)=1/(1-z)$ 在 $|z|<1$ 连续，因为分母不为零。
+取 $z_n=1-1/n,w_n=1-1/(n+1)$（$n\ge2$），
+有 $|z_n-w_n|=1/[n(n+1)]\to0$，
+而 $|f(z_n)-f(w_n)|=1$，故不一致连续。
+对任意 $0<r<1$，在闭子盘上
+$|f(z)-f(w)|\le |z-w|/(1-r)^2$，
+所以在每个闭子盘一致连续。关键是常数随 $r\uparrow1$ 发散。
+
+\paragraph{第17题　复数列收敛的坐标与极坐标判据}
+令 $z_n=x_n+\ii y_n,z_0=x_0+\ii y_0$。
+由 $|x_n-x_0|,|y_n-y_0|\le|z_n-z_0|$ 得必要性；
+反向由 $|z_n-z_0|\le|x_n-x_0|+|y_n-y_0|$，
+对两分量分别取误差 $\varepsilon/2$ 得充分性。
+若 $z_0\ne0$，则 $z_n\to z_0$ 等价于模收敛
+及可以选取辐角 $\theta_n\to\theta_0$。
+必要性：$z_n/z_0\to1$，在1附近取连续辐角，
+令 $\theta_n=\theta_0+\Arg(z_n/z_0)$（充分大的 $n$）。
+充分性由指数函数连续性。
+不能要求固定主辐角总收敛，例如
+$z_n=-1+\ii(-1)^n/n\to-1$，主辐角在 $\pm\pi$ 附近交替。
+在 $z_0=0$ 时只需模趋零，辐角可任意振荡。
+
+\paragraph{第18题　复数列的 Cauchy 收敛准则}
+有限收敛必为 Cauchy 数列：
+若 $n,m>N$，各项离极限小于 $\varepsilon/2$，
+则 $|z_n-z_m|<\varepsilon$。
+反向，若对每个 $\varepsilon>0$ 有同一个 $N$，
+使 $n>N$ 及所有正整数 $p$ 都满足
+$|z_{n+p}-z_n|<\varepsilon$，
+则实、虚部分量均为实 Cauchy 数列。
+由实数完备性各自收敛，再用第17题即得复数列收敛。
+这里 $N$ 必须与 $p$ 无关；仅有相邻项差趋零并不充分，
+例如实数列 $z_n=\log n$ 发散。
+
+\paragraph{第19题　有界复数列的收敛子列}
+设 $|z_n|\le M$，则 $x_n,y_n$ 均有界。
+先选子列下标 $n_k$ 使 $x_{n_k}\to a$，
+再从 $y_{n_k}$ 中选子列 $k_j$ 使 $y_{n_{k_j}}\to b$。
+第一次的实部收敛性在再抽取后仍成立，
+由第17题得 $z_{n_{k_j}}\to a+\ii b$。
+若独立选取两个分量的子列，可能无法得到共同下标。
+这就是有限维空间 $\C$ 的 Bolzano--Weierstrass 性质。
+
+\paragraph{第20题　Cesàro 平均及无穷远反例}
 若 $z_n\to z_0\in\C$，证明算术平均趋于 $z_0$。
 给定 $\varepsilon>0$，取 $N$ 使 $n>N$ 时 $|z_n-z_0|<\varepsilon/2$。
 记 $B=\sum_{k=1}^N|z_k-z_0|$，当 $n>\max(N,2B/\varepsilon)$ 时，
@@ -30,8 +420,10 @@
 若 $z_0=\infty$，结论未必成立。例如
 $z_{2k-1}=2k-1,\ z_{2k}=-(2k-1)$，则 $|z_n|\to\infty$，
 但算术平均在奇数下标为一，偶数下标为零。
-\section{教材习题（二）第1—11题}
-% 分卷3第45—256行
+原先主稿误标第19题，现已按源文恢复为第20题。
+反命题也不成立：$z_n=(-1)^n$ 的平均趋零，数列本身不收敛。
+\section{教材习题（二）第1--12题}
+% source.md 937--1170
 \paragraph{第1题} 将分子、分母写成指数，商为
 $e^{10\ii\varphi}/e^{-9\ii\varphi}=e^{19\ii\varphi}$，
 三角式为 $\cos19\varphi+\ii\sin19\varphi$。
@@ -83,7 +475,7 @@ $z_1\bar z_2+\bar z_1z_2=2(x_1x_2+y_1y_2)$。
 等价于 $|1-z|^2<|1+z|^2$，即 $4\operatorname{Re}z>0$。
 几何意义是到1比到 $-1$ 更近的开右半平面。
 \section{同步自测题第1—7题}
-% 分卷3第279—402行
+% source.md 1171--1295
 \paragraph{第1题} 三角式统一由 $re^{\ii\theta}=r(\cos\theta+\ii\sin\theta)$ 得出，
 全部辐角为 $\theta+2k\pi$。
 \begin{enumerate}
