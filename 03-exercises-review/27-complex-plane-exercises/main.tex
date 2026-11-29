@@ -14,7 +14,7 @@
 \newcommand{\Arg}{\operatorname{Arg}}
 \newcommand{\Res}{\operatorname{Res}}
 \setlength{\parindent}{2em}
-\title{复数及平面点集习题解答（暂名）\\\large 习题审校重构稿（未完）}
+\title{复数及平面点集习题解答（暂名）\\\large 九章习题审校重构稿（待原页及编译终验）}
 \author{原书书目信息待核}
 \date{}
 \begin{document}
@@ -3225,5 +3225,403 @@ $|t-z|\ge|z|-1$ 且 $y\le|z|$，故 $U=O(|z|^{-1})$。
 把无穷远对应的一个边界点作为零测集排除，再用第7题的论证。
 若不限制有界性，$U+cy$ 有相同有限实轴边界值。
 这明确区分了边界数据与唯一性所需的增长条件。
+
+\chapter{解析函数对平面场的应用}
+\label{ch:field}
+\section{复势、速度与环量（第1--2题）}
+% source.md 5228--5414
+本章采用如下统一约定。对流体复势 $F=\phi+\ii\psi$，
+物理速度向量为 $(P,Q)=\nabla\phi$，
+其复表示为 $P+\ii Q=\overline{F'(z)}$；
+解析复速度为 $P-\ii Q=F'(z)$。
+流线是 $\psi$ 的等值线，等势线是 $\phi$ 的等值线，
+二者在速度非零处正交。
+对本书静电场约定复势 $\Phi=U+\ii V$，
+$V$ 为电势，$U$ 为电力线函数；物理电场
+$\mathbf E=-\nabla V$，复表示 $E_x+\ii E_y=-\ii\overline{\Phi'}$。
+不同教材可能把电势放在实部，转换时必须同步调整符号。
+
+\paragraph{第1题　四种平面稳定势流}
+(1) $F(z)=z^2$。有
+\[
+ \phi=x^2-y^2,\quad\psi=2xy,\qquad
+ P+\ii Q=2\bar z=2x-2\ii y.
+\]
+流线为 $xy=c$，等势线为 $x^2-y^2=d$，
+速度大小 $2\sqrt{x^2+y^2}$。
+原点为唯一驻点；沿实轴远离原点，沿虚轴趋向原点。
+直接求解粒子轨迹 $\dot x=2x,\dot y=-2y$，
+得 $x=x_0e^{2t},y=y_0e^{-2t}$，故 $xy$ 恒定。
+这说明实轴上并非所有流体相遇，原解的文字方向须修正。
+在原点以外，$\nabla\phi=(2x,-2y)$ 与
+$\nabla\psi=(2y,2x)$ 点积为0。
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \draw[->] (-2.3,0)--(2.4,0) node[right] {$x$};
+ \draw[->] (0,-2.2)--(0,2.3) node[above] {$y$};
+ \foreach \a in {.3,.8,1.5}{
+  \draw[blue,domain={\a/2}:2,samples=40,->] plot (\x,{\a/\x});
+  \draw[blue,domain={\a/2}:2,samples=40,->] plot (\x,{-\a/\x});
+  \draw[blue,domain={\a/2}:2,samples=40,->] plot (-\x,{\a/\x});
+  \draw[blue,domain={\a/2}:2,samples=40,->] plot (-\x,{-\a/\x});
+ }
+ \foreach \sg in {-1,1}{
+  \draw[red,dashed,domain=-1.6:1.6,samples=50] plot ({\sg*sqrt(.7+\x*\x)},\x);
+  \draw[red,dashed,domain=-1.6:1.6,samples=50] plot (\x,{\sg*sqrt(.7+\x*\x)});
+  \draw[blue,->,thick] ({\sg*.5},0)--({\sg*1.3},0);
+  \draw[blue,->,thick] (0,{\sg*1.4})--(0,{\sg*.5});
+ }
+ \fill (0,0) circle (2pt) node[above right] {$O$};
+\end{tikzpicture}
+
+{\small 蓝色为流线与流向，红色虚线为等势线；原点为驻点。}
+\end{center}
+
+(2) $F(z)=\sqrt z$。必须先指定不含分支点0的单值域，
+例如 $\C\setminus(-\infty,0]$ 上取 $-\pi<\theta<\pi$。
+则
+\[
+ \phi=\sqrt r\cos(\theta/2),\quad
+ \psi=\sqrt r\sin(\theta/2),\quad
+ P+\ii Q=\frac1{2\overline{\sqrt z}},\quad
+ |\mathbf v|=\frac1{2\sqrt r}.
+\]
+令 $F(z)=s+\ii t$，逆式 $z=(s+\ii t)^2$。
+流线 $\psi=t$ 对 $t\ne0$ 为
+$r=t^2/\sin^2(\theta/2)$，同时要求
+$\sqrt r\sin(\theta/2)$ 与 $t$ 的符号相容；
+等势线 $\phi=s$ 对 $s>0$ 为 $r=s^2/\cos^2(\theta/2)$。
+当 $t=0$ 时是正实轴，不可用除以零的公式；
+$s=0$ 只在割线边界取得，不属于主支的开域。
+用 $x=s^2-t^2,y=2st$ 消参，
+流线为 $y^2=4t^2(x+t^2)$ 的适当半支，
+等势线为 $y^2=4s^2(s^2-x)$。
+在别的根号支上两势函数及速度均变号。
+$z=0$ 为分支点和速度奇点，不能当作普通驻点。
+
+(3) $F(z)=z+1/z$，$z\ne0$。
+记 $r^2=x^2+y^2$，则
+\[
+ \phi=x+\frac{x}{r^2},\quad
+ \psi=y-\frac{y}{r^2},\quad
+ P+\ii Q=1-\frac1{\bar z^2}
+ =1-\frac{x^2-y^2+2\ii xy}{r^4}.
+\]
+等势线与流线分别令上两实函数为常数。
+$\psi=0$ 包括单位圆及去掉原点的实轴，
+并非只有圆周。圆周上法向速度为零，
+故在外域 $r>1$ 可解释为均匀来流绕单位圆柱的势流。
+用极坐标，
+$\phi=(r+r^{-1})\cos\theta$、$\psi=(r-r^{-1})\sin\theta$，
+\[
+ v_r=(1-r^{-2})\cos\theta,\quad
+ v_\theta=-(1+r^{-2})\sin\theta.
+\]
+在 $r=1$ 得 $v_r=0$、$v_\theta=-2\sin\theta$。
+驻点为 $z=\pm1$，在外域边界；远处速度趋向1。
+原解的速度式漏掉分母共轭，且遗漏零流线的实轴部分。
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \fill[gray!18] (0,0) circle (1);
+ \draw[thick] (0,0) circle (1);
+ \foreach \c in {.32,.7,1.15}{
+  \foreach \sg in {-1,1}{
+   \draw[blue,thick,->,domain=8:172,samples=85,variable=\t]
+    plot ({-(\c/sin(\t)+sqrt((\c/sin(\t))^2+4))/2*cos(\t)},
+          {\sg*(\c/sin(\t)+sqrt((\c/sin(\t))^2+4))/2*sin(\t)});
+  }
+ }
+ \fill[red] (-1,0) circle (2pt) node[below left] {$-1$};
+ \fill[red] (1,0) circle (2pt) node[below right] {$1$};
+\end{tikzpicture}
+
+{\small 单位圆柱外域的流线（按极坐标方程绘制），红点为驻点。}
+\end{center}
+
+(4) $F(z)=-1/z^2$，$z\ne0$。直接展开
+\[
+ \phi=-\frac{x^2-y^2}{r^4},\qquad
+ \psi=\frac{2xy}{r^4},\qquad
+ P+\ii Q=\frac{2}{\bar z^3}.
+\]
+原解导数和实虚部的符号均对应 $+1/z^2$，
+与题面负号相反。这里保留题面并纠正。
+流线方程 $2xy/r^4=c$，等势线方程
+$-(x^2-y^2)/r^4=d$。在极坐标写为
+$\psi=r^{-2}\sin2\theta,\ \phi=-r^{-2}\cos2\theta$。
+若常数非零，分别得 $r^2=\sin2\theta/c$、
+$r^2=-\cos2\theta/d$，只取右端严格正的角度。
+若常数为零，流线是两坐标轴去掉0，等势线是两对角线去掉0。
+速度大小 $2/r^3$，无有限非奇异驻点，
+在0为三级速度极点，远处趋零。
+
+\paragraph{第2题　圆周上的环量与通量}
+设题目给出的 $f=P-\ii Q$ 是解析复速度，
+$C$ 为逆时针有向闭曲线。
+乘开 $f\,\mathrm dz$ 得
+\[
+ \oint_C f(z)\,\mathrm dz
+ =\oint_C(P\,\mathrm dx+Q\,\mathrm dy)
+   +\ii\oint_C(P\,\mathrm dy-Q\,\mathrm dx).
+\]
+实部为环量，虚部为向外通量（正向曲线的外法向）。
+若将物理复速度 $P+\ii Q$ 记为 $f$，
+必须先共轭，不能照搬留数计算。
+
+(1) $f(z)=\tan\pi z$，$C:|z|=n$，$n$ 为正整数。
+由第\ref{ch:residue}章第3题第(3)问，内有 $2n$ 个简单极点，
+留数均为 $-1/\pi$，故 $\oint_C f\,\mathrm dz=-4n\ii$。
+于是环量为0，通量为 $-4n$。
+原解把 $n$ 误写成 $\pi$，虽然实部仍为零，复积分值须纠正。
+
+(2) $f(z)=(z^2-1)/(z^2-R^2)^2$，$R>0$，
+$C:|z|=R+1$。若 $R\ne1$，$\pm R$ 均为二级极点，
+\[
+ \begin{aligned}
+ \Res(f,R)&=\left[\frac{2(Rz+1)}{(z+R)^3}\right]_{z=R}
+       =\frac{R^2+1}{4R^3},\\
+ \Res(f,-R)&=-\frac{R^2+1}{4R^3}.
+ \end{aligned}
+\]
+若 $R=1$，原函数约成 $1/(z^2-1)$，
+两个极点降为一级，留数为 $\pm1/2$，仍符合上式。
+因此总积分为0，环量及通量均为0。
+另证：$f$ 为偶函数，正向圆上把路径参数平移 $\pi$，
+$z\mapsto-z$、$\mathrm dz\mapsto-\mathrm dz$，
+积分等于自身负数，故为零。
+也可由无穷远 $f=O(z^{-2})$ 及总留数公式得到。
+这三种核验一致，且覆盖原解遗漏的 $R=1$。
+
+\section{静电场与 Dirichlet 边界问题（第3--6题）}
+\paragraph{第3题　双曲函数对数产生的静电场}
+给定局部电势
+$V=\arctan(\tan\pi y/\tanh\pi x)$。
+因 $\sinh\pi z=\sinh\pi x\cos\pi y+
+\ii\cosh\pi x\sin\pi y$，它的虚实部之比正是
+$\tan\pi y/\tanh\pi x$（在分母非零处）。
+故电势应理解为 $\sinh\pi z$ 的连续辐角，
+而非在跨越象限时始终取反正切主值。
+在不含零点 $z=n\ii$ 的单连通域内选对数支，
+\[
+ \Phi(z)=\log(\sinh\pi z)+C,\qquad
+ U=\log|\sinh\pi z|+\operatorname{Re}C .
+\]
+常数虚部按电势基准确定；不同对数支相差 $2k\pi\ii$。
+若原题强制反正切主值，则只能在其连续且与辐角相差
+固定整数倍 $\pi$ 的子域上使用该表达式。
+
+记 $S=\sinh^2\pi x+\sin^2\pi y$，
+由 $|\sinh\pi z|^2=S$ 得
+\[
+ U_x=\frac{\pi\sinh\pi x\cosh\pi x}{S},\qquad
+ U_y=\frac{\pi\sin\pi y\cos\pi y}{S}.
+\]
+Cauchy--Riemann 给 $V_x=-U_y,V_y=U_x$，
+故 $\mathbf E=(U_y,-U_x)$，电力线满足
+$U=\text{常数}$，即
+$\sinh^2\pi x+\sin^2\pi y=c>0$。
+等势线则为连续辐角常数。
+复势导数 $\Phi'=\pi\coth\pi z$，
+所以场强为 $\pi|\coth\pi z|$，
+也等于 $\pi\sqrt{(\sinh^2\pi x+\cos^2\pi y)/S}$。
+原解 $U_x$ 一处错误负号与全微分不符，现以实部直接微分修正。
+在 $\sinh\pi z=0$ 处存在对数奇性；绕简单零点一周，
+$V$ 增加 $2\pi$，因此该电势不能在整个去零点平面上
+未经割线而视作单值函数。
+
+\paragraph{第4题　相切圆等势线的场强比}
+等势线族为 $x^2+y^2=2ax$，$a$ 为实参数。
+在 $z\ne0$ 可取调和电势
+\[
+ V(x,y)=\operatorname{Re}\frac1z=\frac{x}{x^2+y^2},
+ \qquad \Phi(z)=\frac{\ii}{z},
+\]
+其非零等值线正是所给圆族（$V=1/(2a)$）。
+原解取 $A=(x^2+y^2)/(2x)$，虽标记同一圆族，
+但 $A$ 一般不调和，因为 $\Delta A=(x^2+y^2)/x^3\ne0$。
+作为无源静电势应优先使用调和代表 $V$。
+由 $|\Phi'|=1/|z|^2$，
+在同一圆的两点 $(2a,0),(a,a)$（须 $a\ne0$），
+场强分别为 $1/(4a^2),1/(2a^2)$，因此
+\[
+ \boxed{E(2a,0):E(a,a)=1:2.}
+\]
+若只给等势线族而不指定电势尺度，可作可微重参数
+$\widetilde V=h(V)$；在同一条等势线上
+$\nabla\widetilde V=h'(V)\nabla V$。
+当 $h'(V)\ne0$ 时，两点场强比保持不变，
+这解释了原解虽取非调和代表却得到同一比例。
+若再要求在连通无源域调和，则
+$\Delta h(V)=h''(V)|\nabla V|^2$，因梯度非零，
+$h$ 在相应值域必须为仿射函数。
+$a=0$ 时两个点均为奇点0，不存在此场强比。
+
+\paragraph{第5题　实轴与竖直射线之间的电场}
+设 $a>0$，实轴电势为0，射线 $z=\ii y,\ y\ge a$ 的电势为 $V_0$。
+原图9.3未取得；按原解所述带形映照，选定物理域为
+上半平面删去该射线的区域
+$D=\mathbb H\setminus\{\ii y:y\ge a\}$。
+以下给该域的明确有界 Dirichlet 解。
+若 $V_0=0$ 则零势解；其余情形由线性性处理。
+
+先证明 $\xi=u+\ii v\mapsto z=a\sinh\xi$ 将
+$0<v<\pi/2$ 双全纯映为 $D$：
+\[
+ x=a\sinh u\cos v,\qquad y=a\cosh u\sin v.
+\]
+因此 $y>0$，若 $x=0$ 则 $u=0$、$0<y<a$，故避开射线。
+对给定 $z\in D$，设 $q=e^\xi$，其值域为第一象限。
+方程 $z/a=(q-q^{-1})/2$ 的两根积为 $-1$。
+在 $\operatorname{Im}z>0$，两根均在上半平面，
+因为 $\operatorname{Im}(q-q^{-1})=\operatorname{Im}q(1+|q|^{-2})$。
+若有纯虚根 $q=\ii t,t>0$，则
+$z=\ii a(t+t^{-1})/2$ 在删去射线上；反之亦然。
+其余情况两根实部符号相反（$q_2=-1/q_1$），
+所以恰有一根在第一象限。取该根的对数即唯一逆。
+导数 $a\cosh\xi$ 在开带非零。
+因此所求复势为
+\[
+ \boxed{\Phi(z)=\frac{2V_0}{\pi}
+        \operatorname{arsinh}(z/a)
+ =\frac{2V_0}{\pi}\log\frac{z+\sqrt{z^2+a^2}}a.}
+\]
+根号及对数由上述逆映射选定，根号在趋近0时趋于 $a$；
+它们不能在割线两岸任意重置主值。
+实轴对应 $v=0$，射线的两岸对应 $v=\pi/2$，
+故 $V=\operatorname{Im}\Phi$ 满足指定边界值。
+在端点 $\ii a$，逆映射趋于 $\ii\pi/2$，电势趋于 $V_0$。
+场强及向量为
+\[
+ |\mathbf E|=\frac{2|V_0|}{\pi|z^2+a^2|^{1/2}},\qquad
+ E_x+\ii E_y=-\frac{2\ii V_0}{\pi\overline{\sqrt{z^2+a^2}}}.
+\]
+射线端点的场强具有 $|z-\ii a|^{-1/2}$ 级奇性。
+本解有界；经带形映射及第\ref{ch:harmonic}章
+有界 Dirichlet 解唯一性，有限边界值确定该有界解。
+若不限制增长，可能有无穷远附加解，不能无条件宣称唯一。
+原 OCR 末式根号范围与分子分母位置不清，故以独立逆映射恢复，
+并注明未核图的域假设。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \begin{scope}
+  \fill[blue!10] (-2,0) rectangle (2,2.55);
+  \draw[thick] (-2,0)--(2,0) node[right] {$V=0$};
+  \draw[->] (0,0)--(0,2.8) node[above] {$y$};
+  \draw[red,very thick,->] (0,.9)--(0,2.6);
+  \fill[red] (0,.9) circle (2pt) node[right] {$\ii a$};
+  \node[red,right] at (.05,2) {$V_0$};
+  \node at (-1.2,1.2) {$D$};
+ \end{scope}
+ \draw[->] (2.6,1.15)--(4,1.15) node[midway,above] {$\xi$};
+ \begin{scope}[shift={(6.5,.35)}]
+  \fill[blue!10] (-1.9,0) rectangle (1.9,1.65);
+  \draw[thick,->] (-2,0)--(2.15,0) node[right] {$u$};
+  \draw[red,very thick] (-2,1.65)--(2,1.65);
+  \draw[->] (0,-.25)--(0,2.1) node[above] {$v$};
+  \node[right] at (0,1.65) {$\pi/2$};
+  \node[below] at (-.8,0) {$0$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 射线裂口域到水平带的对应；带高按示意比例绘制。}
+\end{center}
+
+\paragraph{第6题　偏心圆柱间的电势与电场}
+两圆 $C_1:|z|=1$ 与 $C_2:|z-1|=5/2$ 严格内含，
+因为圆心距加内半径 $2<5/2$。
+设夹域 $D=\{|z|>1,\ |z-1|<5/2\}$。
+取两个实反演对称点 $p,q$，满足
+$pq=1,\ (p-1)(q-1)=25/4$。
+消去得 $p+q=-17/4$，解为 $p=-1/4,q=-4$。
+它们分别在内圆内部、外圆外部，均不在夹域。
+令
+\[
+ T(z)=\frac{z+1/4}{z+4}.
+\]
+由第\ref{ch:conformal}章第14题的 Apollonius 圆公式，
+两圆在 $T$ 下变为同心圆。
+代入内圆点 $z=1$ 得半径 $1/4$，
+代入外圆点 $z=7/2$ 得半径 $1/2$；
+原解半径 $r_1$ 的 OCR 不正确。
+直接验证：
+\[
+ |z+1/4|^2-\tfrac1{16}|z+4|^2
+ =\tfrac{15}{16}(|z|^2-1),
+\]
+\[
+ |z+1/4|^2-\tfrac14|z+4|^2
+ =\tfrac34(|z-1|^2-25/4).
+\]
+因此 $D$ 恰映为 $1/4<|T|<1/2$；
+逆式 $z=(4T-1/4)/(1-T)$ 在该环域全纯。
+
+只给电势差1未说明哪侧为高电势，以下约定内圆为0、外圆为1。
+环域中径向调和电势为
+\[
+ \boxed{V(z)=\frac{\log(4|T(z)|)}{\log2}.}
+\]
+它在两边界取0、1，由最大值原理在有界夹域唯一。
+若内圆高于外圆，则换为 $1-V$；若有共同电势基准，
+再加常数即可。局部复势及导数为
+\[
+ \Phi(z)=\frac{\ii}{\log2}\log(4T(z)),\qquad
+ \Phi'(z)=\frac{\ii}{\log2}
+   \left(\frac1{z+1/4}-\frac1{z+4}\right).
+\]
+虽然 $\log T$ 绕内圆一周增加 $2\pi\ii$，
+使 $\Phi$ 的实部改变 $-2\pi/\log2$，
+但虚部电势及电场均单值。
+故不能把多值复势与多值电势混为一谈。
+场强为
+\[
+ \boxed{|\mathbf E(z)|=
+ \frac{15}{4\log2\,|z+1/4|\,|z+4|}.}
+\]
+电力线由 $\arg T(z)=\text{常数}$ 给出，
+它们是经过两反演点的广义圆弧；
+等势线由 $|T(z)|=\text{常数}$ 给出，
+在夹域内与电力线正交。
+复电场表达式为 $-\ii\overline{\Phi'(z)}$。
+这给出可直接使用的电场公式，而不只停留在变换步骤。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+ \begin{scope}
+  \fill[blue!13,even odd rule] (1,0) circle (2.5) (0,0) circle (1);
+  \draw[blue,thick] (1,0) circle (2.5);
+  \draw[blue,thick] (0,0) circle (1);
+  \draw[->] (-4.35,0)--(3.8,0) node[right] {$x$};
+  \draw[->] (0,-2.7)--(0,2.8) node[above] {$y$};
+  \fill[red] (-.25,0) circle (2pt) node[below] {$-1/4$};
+  \fill[red] (-4,0) circle (2pt) node[below] {$-4$};
+  \node at (2.1,1.1) {$D$};
+  \node at (0,.55) {$0$};
+  \node at (2.2,2) {$1$};
+ \end{scope}
+ \draw[->] (4.1,.65)--(5.3,.65) node[midway,above] {$T$};
+ \begin{scope}[shift={(7.15,0)}]
+  \fill[blue!13,even odd rule] (0,0) circle (1.5) (0,0) circle (.75);
+  \draw[blue,thick] (0,0) circle (1.5) (0,0) circle (.75);
+  \draw[dashed] (0,0) circle (1.06);
+  \foreach \ang in {0,45,90,135,180,225,270,315}{
+   \draw[red,->] (\ang:1.5)--(\ang:.75);
+  }
+  \node[below] at (.75,0) {$1/4$};
+  \node[right] at (1.5,0) {$1/2$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 偏心圆柱夹域变为同心环域；红色箭头指电势降低的方向。}
+\end{center}
+
+\section*{全书阅读与核验说明}
+现存原资料九章的编号条目均已有对应正文，
+其中第四章第20题与第六章第17题、以及第六章第16题第(3)问
+与第七章第15题为原文交叉引用，不计为独立新题。
+第七章第11题等依赖原图的题目仍有条件性解释，
+部分 OCR 损坏题面保留字面及原解两种版本。
+原始图像链接及书目信息仍在源资料中，
+独立绘制的数学图仅为审校示意，不宣称是原图。
+本稿的原编号覆盖不等于原件逐字复刻，也不等于整书编译验收；
+未核原图、版本及题面仍需以原页为准。
 
 \end{document}
