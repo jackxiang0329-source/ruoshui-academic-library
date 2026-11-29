@@ -48,7 +48,7 @@
 
 ## Arnaudiès–Fraysse 数学教程四卷（2026-11-29）
 
-[四卷中文主稿](../translations/arnaudies-fraysse-cours-mathematiques-zh/)首批22道编号题（8、5、3、6）已提交。13份上传MD已读取并定位四卷分界，原始MD归卷尚未完成。下一断点：第一卷I.2、第二卷I.3、第三卷第一章补齐及II.1习题1和5、第四卷I.2。详见[进度与勘误](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md)。后续集中续写各卷main.tex，不新增零散章节文件；正式编译与原图核验待完成。
+[四卷中文主稿](../translations/arnaudies-fraysse-cours-mathematiques-zh/)首批22道编号题（8、5、3、6）已提交。13份原始MD全文已上传并通过逐份Git blob SHA校验（89,908行，7,093,108字节），见[原始法文材料](../translations/arnaudies-fraysse-cours-mathematiques-zh/source-fr/)；四卷分界见进度台账。下一断点：第一卷I.2、第二卷I.3、第三卷第一章补齐及II.1习题1和5、第四卷I.2。详见[进度与勘误](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md)。后续集中续写各卷main.tex，不新增零散章节文件；正式编译与原图核验待完成。
 
 ## 当前考研真题
 
