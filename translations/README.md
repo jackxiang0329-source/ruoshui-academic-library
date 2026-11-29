@@ -22,6 +22,8 @@
 | 数学高级教资口试专题讲义 | 待核 | [工程](agregation-lecons-oral-zh/) · [主稿](agregation-lecons-oral-zh/main.tex) · [进度与质检](agregation-lecons-oral-zh/progress.md) |
 | 数学高级教资内部竞考教程 | Jean Franchini、Jean-Claude Jacquens | [工程](franchini-jacquens-agregation-interne-zh/) · [主稿](franchini-jacquens-agregation-interne-zh/main.tex) · [进度与质检](franchini-jacquens-agregation-interne-zh/progress.md) |
 
+| 数学教程（四卷：代数、分析、分析补编、双线性代数与几何） | Jean-Marie Arnaudiès、Henri Fraysse | [四卷中文主稿](arnaudies-fraysse-cours-mathematiques-zh/) · [进度与质检](arnaudies-fraysse-cours-mathematiques-zh/progress.md) |
+
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
 带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions)。
