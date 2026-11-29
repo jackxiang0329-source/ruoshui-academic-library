@@ -5814,14 +5814,20 @@ M=I_n-2\alpha\alpha^{\mathsf T},\qquad
 \alpha^{\mathsf T}\alpha=1.
 \]
 在任一标准正交基中，镜像变换的坐标表达即上式；反之若表示矩阵满足上式，取 $\alpha$ 对应的单位向量即得到例9.40中的变换。换正交基时 $\alpha$ 同样按正交矩阵变换，因此该形式与标准正交基的选择无关。
+\par 由 $M^{\mathsf T}=M$ 及 $(\alpha\alpha^{\mathsf T})^2=\alpha\alpha^{\mathsf T}$，直接得到 $M^{\mathsf T}M=I$。此外 $M\alpha=-\alpha$，而 $\alpha^{\mathsf T}x=0$ 时 $Mx=x$，所以行列式为 $-1$，且 $\operatorname{rank}(I-M)=1$。
+
 \ex{9.42} 等长不同向量间的镜像变换。
 \par 设 $u\ne v,\ \|u\|=\|v\|$，取 $e=(u-v)/\|u-v\|$。由
 \[
 2(u,u-v)=\|u-v\|^2
 \]
 可得 $S_eu=u-2(e,u)e=v$。若二者相同则无需镜像，使用恒等映射即可；该分支也用于后续 QR 分解。
+\par 等长条件给出 $\|u-v\|^2=2(\|u\|^2-(u,v))$，因此投影系数 $2(e,u)=\|u-v\|$。若某镜像 $S_w$ 将不同的 $u,v$ 互换，则 $u-v=2(w,u)w$，故其法向量必与 $u-v$ 平行，镜像本身唯一。
+
 \ex{9.43} 欧氏空间中的 Cartan--Dieudonn\'e 定理。
 \par 对维数归纳。零维及恒等映射用空积表示。一维非恒等正交变换为镜像。若 $T\ne I$，选单位向量 $e$ 使 $Te\ne e$，由例9.42取镜像 $S$ 满足 $STe=e$。正交变换 $ST$ 保持 $e^\perp$，其限制按归纳假设为至多 $n-1$ 个镜像之积。将这些镜像扩张至全空间并固定 $e$，仍为镜像。因 $S^{-1}=S$，故 $T=S(ST)$ 为至多 $n$ 个镜像之积。原书在印刷第522页结束证明。注意此证明依赖正定实内积，不能原样用于一般不定型。
+\par 更精确地，令 $r=\operatorname{rank}(I-T)$。对两个变换有 $I-UV=(I-U)+U(I-V)$，故任何 $k$ 个镜像的积满足 $r\le k$。构造时可在固定空间 $W$ 的正交补内应用归纳，因为 $T$ 在 $W$ 上恒等且保持 $W^\perp$，其限制空间维数为 $r$；将镜像延拓到全空间即至多用 $r$ 个。因此最少镜像数恰为 $r$。
+
 \paragraph{例9.13第二证法回查：镜像法 QR 分解}
 设 $A=(a_1,\ldots,a_n)$，取 $b=\|a_1\|e_1$。若 $a_1=b$（含零列），令 $M=I$；否则由例9.42取 $M$ 将 $a_1$ 映到 $b$。于是
 \[
@@ -5835,6 +5841,8 @@ R=\begin{pmatrix}\|a_1\|&r\\0&R_1\end{pmatrix}.
 由于 $M^{-1}=M$，得 $A=QR$；零列不妨碍存在性。若 $A$ 非异，则 $R$ 对角严格为正，唯一性仍由例9.13第一证法给出。
 \ex{9.44} 无特征值 $1$ 的正交矩阵左乘镜像。
 \par 设 $1$ 不是正交矩阵 $Q$ 的特征值，$\|\alpha\|=1$，$P=I-2\alpha\alpha^{\mathsf T}$。令 $x=(Q-I)^{-1}\alpha\ne0$，则 $Qx-x=\alpha$ 且 $\|Qx\|=\|x\|$。由例9.42得 $P(Qx)=x$，即 $1$ 是 $PQ$ 的特征值。
+\par 由于 $Qx-x=\alpha$，等长关系给出 $2\alpha^{\mathsf T}Qx=\|\alpha\|^2=1$。代入 $PQx=Qx-2\alpha(\alpha^{\mathsf T}Qx)$ 得 $PQx=x$。原假设保证 $Q-I$ 可逆，且单位向量 $\alpha$ 非零，故构造出的固定向量确实非零。
+
 \paragraph{例9.44的推广}
 若 $P$ 为任意行列式为 $-1$ 的实正交矩阵，仍有结论。实正交阵的非实特征值成共轭对且乘积为1，实特征值只可能为 $\pm1$。无特征值 $1$ 时必有 $\det Q=(-1)^n$。故 $\det(PQ)=(-1)^{n+1}$，而 $PQ$ 正交；若无特征值 $1$ 将导致矛盾。
 \ex{9.45} 正交矩阵的互补子式关系。
@@ -5848,12 +5856,16 @@ R=\begin{pmatrix}\|a_1\|&r\\0&R_1\end{pmatrix}.
  =\begin{pmatrix}I&A_{12}\\0&A_{22}\end{pmatrix}.
 \]
 取行列式得 $\det A\det A_{11}=\det A_{22}$，无需假设子块非异。一般情形用行列置换把所选指标稳定移至前 $k$ 位，置换总符号为 $(-1)^{\sum I+\sum J-k(k+1)}=(-1)^{\sum I+\sum J}$，补集内部次序不变。代回即得所求。空子式采用行列式为1的约定。
+\par 一般指标的置换可分别记为 $P,R$，使 $PAR$ 的左上块为 $A[I,J]$，右下块为 $A[I^c,J^c]$，且两个块内部指标均保持递增。由 $\det(PAR)\det A[I,J]=\det A[I^c,J^c]$ 及两个置换的符号即可得到公式。注意此处的子式不是任意重排行列后未计符号的子式。
+
 \ex{9.46} 正交矩阵的任意方形子阵的谱半径不超过1。
 \par 经独立的行、列置换将子阵 $B$ 移至左上角，变换后的全矩阵仍正交，写其首块列为 $(B^{\mathsf T},C^{\mathsf T})^{\mathsf T}$，则 $B^{\mathsf T}B+C^{\mathsf T}C=I$。若 $Bz=\lambda z$（$z\ne0$，允许复向量），有
 \[
 |\lambda|^2\|z\|^2+\|Cz\|^2=\|z\|^2.
 \]
 故 $|\lambda|\le1$；等号恰当此特征向量满足 $Cz=0$。更强地，$B$ 的最大奇异值也不超过1。
+\par 实际上对每个向量 $z$ 均有 $\|Bz\|^2=\|z\|^2-\|Cz\|^2\le\|z\|^2$，故算子二范数不超过1。此论证不要求子阵是主子阵：独立行列置换仍保持全矩阵正交性。若子阵为矩形，同样得到奇异值上界，但不再讨论其特征值。
+
 \ex{9.47} 正交阵与对角阵乘积的特征值模界。
 \par 设 $P$ 正交，$D=\operatorname{diag}(d_1,\ldots,d_n)$ 为实对角阵，$m=\min_i|d_i|,M=\max_i|d_i|$。若 $PDz=\lambda z$，则
 \[
@@ -5861,6 +5873,8 @@ m^2\|z\|^2\le\|Dz\|^2=\|PDz\|^2
 =|\lambda|^2\|z\|^2\le M^2\|z\|^2.
 \]
 因此 $m\le|\lambda|\le M$，即使 $D$ 奇异亦成立。不声称各特征值均为实数。两端等号分别要求 $z$ 的非零坐标集中于 $|d_i|=m$ 或 $|d_i|=M$ 的指标。
+\par 在复特征向量上仍可使用实正交矩阵的保范数性质，因为 $P^{\mathrm H}=P^{\mathsf T}$。两端等号的坐标条件直接来自 $\|Dz\|^2=\sum_i|d_i|^2|z_i|^2$；这是对已给特征向量的判据，而非保证每个极端模值一定是特征值。
+
 \paragraph{复空间推广的限定}
 例9.39及 Gram 判据用共轭转置推广，例9.46、9.47的范数证明同样适用酉阵。实镜像分解的证明不可直接移植为仅用 $I-2uu^*$ 的酉阵分解：例如一维酉矩阵 $(\mathrm i)$ 的行列式不是 $\pm1$，而这种镜像的积行列式必为 $\pm1$。一般酉变换需允许相位因子，避免把原书末尾的推广提示理解成无条件的逐字推广。
 \section{用正交变换法化简二次型}
@@ -5880,6 +5894,8 @@ f(Py)=\sum_i\lambda_i y_i^2.
 P=\begin{pmatrix}1/\sqrt2&1/\sqrt3&1/\sqrt6\\0&-1/\sqrt3&2/\sqrt6\\-1/\sqrt2&1/\sqrt3&1/\sqrt6\end{pmatrix}.
 \]
 直接检验 $P^{\mathsf T}P=I$、$P^{\mathsf T}AP=\operatorname{diag}(0,1,4)$，故所求参数充分且必要。
+\par 代入 $a=3,b=1$ 后，三个所列特征向量的内积两两为零，平方范数分别为2、3、6；直接相乘得到对应特征值0、1、4。因此三个单位列构成正交基，且 $x=Py$ 时型为 $y_2^2+4y_3^2$。仅由迹及行列式求参数后仍必须进行这一充分性检验。
+
 \ex{9.49} 含重根的实二次型正交化。
 \par 系数阵 $A=\begin{pmatrix}2&a&b\\a&5&-4\\b&-4&5\end{pmatrix}$ 的指定谱为 $1,1,c$，由迹得 $c=10$。对称性保证 $A-I$ 秩为1；其首列首元为1，所以必为 $(1,a,b)^{\mathsf T}(1,a,b)$。比较右下块得 $a^2=b^2=4,ab=-4$。于是 $(a,b)=(2t,-2t)$，其中 $t=\pm1$。独立选取正交基
 \[
@@ -5888,14 +5904,20 @@ P=\left(\frac{(0,1,1)^{\mathsf T}}{\sqrt2},
 \frac{(t,2,-2)^{\mathsf T}}3\right).
 \]
 前两列正交于第三列，而 $A=I+ww^{\mathsf T}$，$w=(1,2t,-2t)^{\mathsf T}$，因此 $P^{\mathsf T}AP=\operatorname{diag}(1,1,10)$。两种参数均满足原题。
+\par 因为 $A-I$ 为对称秩一阵且首元为1，其第 $j$ 列必等于首列的第 $j$ 个分量乘首列。于是 $A-I=ww^{\mathsf T}$，其中 $\|w\|^2=9$。在 $w^\perp$ 上 $A=I$，在 $L(w)$ 上 $A=10I$；这给出重特征值空间及两组参数的统一证明。
+
 \ex{9.50} 由零特征空间与非零特征值恢复矩阵。
 \par 四阶对称阵的零特征空间由 $(-1,1,0,0)^{\mathsf T},(-1,0,1,0)^{\mathsf T},(-1,0,0,1)^{\mathsf T}$ 张成，剩余特征值为4。正交补为全1列 $e$ 张成的直线，其单位向量为 $e/2$。由谱分解 $A=4(e/2)(e/2)^{\mathsf T}=ee^{\mathsf T}$。若需完整正交阵，可取前三列依次为 $(-1,1,0,0)^{\mathsf T}/\sqrt2$、$(-1,-1,2,0)^{\mathsf T}/\sqrt6$、$(-1,-1,-1,3)^{\mathsf T}/\sqrt{12}$，末列为 $e/2$。
+\par 零特征空间的三个生成向量均与 $e$ 正交且线性无关，因而恰为 $e^\perp$。对任意 $x$，谱分解给出 $Ax=4(e^{\mathsf T}x/4)e$，即 $A=ee^{\mathsf T}$。前三个所列正交向量的平方范数为2、6、12，归一化后与末列共同构成标准正交基。
+
 \ex{9.51} 含伴随阵条件的四元二次型正交化。
 \par 令 $z=(x_2,x_3,x_4)^{\mathsf T}$，原型为分块行列式 $\det\begin{pmatrix}x_1^2&z^{\mathsf T}\\-z&A\end{pmatrix}$，其中 $A$ 为实对称三阶阵，$\det A=-12,\operatorname{tr}A=1$，且 $\operatorname{adj}(A)(1,0,-2)^{\mathsf T}=4(1,0,-2)^{\mathsf T}$。注意本题原书 $A^*$ 指伴随矩阵而非伴随算子。由 $A\operatorname{adj}(A)=-12I$，上述向量属于特征值 $-3$；另两特征值和与积皆为4，故均为2。取
 \[
 Q=\begin{pmatrix}1/\sqrt5&0&2/\sqrt5\\0&1&0\\-2/\sqrt5&0&1/\sqrt5\end{pmatrix},\quad P=\operatorname{diag}(1,Q).
 \]
 Schur 补给出 $f=-12(x_1^2+z^{\mathsf T}A^{-1}z)$；因 $Q^{\mathsf T}A^{-1}Q=\operatorname{diag}(-1/3,1/2,1/2)$，变换 $x=Py$ 后得到 $-12y_1^2+4y_2^2-6y_3^2-6y_4^2$。
+\par 由 $\operatorname{adj}(A)v=4v$ 左乘 $A$ 得 $4Av=-12v$，故 $Av=-3v$。其余两根满足和为4、积为4，因此均为2；实对称性保证整个 $v^\perp$ 为特征空间。加边块的 Schur 补中左下块为 $-z$，所以标量补为 $x_1^2+z^{\mathsf T}A^{-1}z$，不能误写为减号。
+
 \paragraph{第八章五例补充谱方法（原书印刷第530--531页）}
 例8.8：单位向量 $\alpha$ 的镜像阵 $I-2\alpha\alpha^{\mathsf T}$ 在 $\alpha$ 方向特征值为 $-1$、正交补为1，惯性为 $(n-1,1)$。
 \par 例8.9：记 $e=(1,\ldots,1)^{\mathsf T}$、$U=(a,e)$，则 $A=UU^{\mathsf T}-I_n$。由矩形乘积的特征多项式恒等式（含秩不足情形），
@@ -5916,8 +5938,12 @@ C=\begin{pmatrix}\sum_i a_i^2-1&\sum_i a_i\\\sum_i a_i&n-1\end{pmatrix}.
 \lambda_1\|x\|^2\le x^*Ax=\sum_i\lambda_i|y_i|^2\le\lambda_n\|x\|^2.
 \]
 左、右等号分别等价于 $x\in\ker(A-\lambda_1 I)$、$x\in\ker(A-\lambda_n I)$；零向量也包含在等号集合。对非零向量除以 $\|x\|^2$ 即得精确的 Rayleigh 商上下界。
+\par 对非零 $x$，Rayleigh 商是特征值的凸组合，权重为 $|y_i|^2/\|x\|^2$，均非负且总和为1。取等号时所有非极端特征值对应的坐标必须为零；若最小或最大特征值有重数，相应等号集合是整个特征空间，而非某一条特征向量直线。
+
 \ex{9.53} 两个实对称阵之和的谱界。
 \par 设 $A,B$ 的极端特征值分别为 $\lambda_1,\lambda_n$ 和 $\mu_1,\mu_n$。将例9.52的两组界相加，并对 $A+B$ 的任一单位特征向量代入，得其所有特征值均在 $[\lambda_1+\mu_1,\lambda_n+\mu_n]$。Hermite 阵同理。若端点取到，则相应单位特征向量同时属于两阵对应的极端特征空间；反向亦成立。
+\par 若 $x$ 是 $A+B$ 的单位特征向量且其特征值等于下界，则两个非负差 $x^{\mathrm H}Ax-\lambda_1$ 和 $x^{\mathrm H}Bx-\mu_1$ 的和为0，故均为0。由 Rayleigh 商等号条件得共同极端特征向量；上界同理。反向若共同极端特征向量存在，其和的特征值即为相应端点。
+
 \ex{9.54} 任意实矩阵特征值实部及虚部的估计。
 \par 若 $Ax=(a+\mathrm ib)x$，$x\ne0$，则
 \[
@@ -5925,14 +5951,20 @@ x^*(A+A^{\mathsf T})x=2a\|x\|^2,\qquad
 x^*[-\mathrm i(A-A^{\mathsf T})]x=2b\|x\|^2.
 \]
 两个括号中的矩阵均为 Hermite 阵。由例9.52，$2a$ 及 $2b$ 分别落在对应矩阵的最小、最大特征值之间。复矩阵情形将 $A^{\mathsf T}$ 换成 $A^*$ 即可。
+\par 令 $H=(A+A^{\mathrm H})/2$、$K=(A-A^{\mathrm H})/(2\mathrm i)$，则两者均为 Hermite 阵，且 $A=H+\mathrm iK$。对单位特征向量 $x$，$\operatorname{Re}\lambda=x^{\mathrm H}Hx$、$\operatorname{Im}\lambda=x^{\mathrm H}Kx$。因此两部分各受相应 Hermite 谱界控制，不要求 $A$ 正规。
+
 \ex{9.55} 特征值模的奇异值界。
 \par 若 $\mu_1,\mu_n$ 为 $A^{\mathsf T}A$ 的最小及最大特征值，则对 $Ax=\lambda x$，$x\ne0$，有 $x^*A^{\mathsf T}Ax=|\lambda|^2\|x\|^2$。由例9.52得 $\sqrt{\mu_1}\le|\lambda|\le\sqrt{\mu_n}$，奇异情形下左界可为零。
+\par 若 $\sigma_{\min},\sigma_{\max}$ 为最小、最大奇异值，则结论可写为 $\sigma_{\min}\le|\lambda|\le\sigma_{\max}$。上界对任意矩阵成立；若 $A$ 非异，$\sigma_{\min}=1/\|A^{-1}\|_2>0$。取等号时相应特征向量同时属于 $A^{\mathrm H}A$ 的极端特征空间。
+
 \ex{9.56} 多矩阵乘积的特征值模估计。
 \par 记 $m_i,M_i$ 分别为 $A_i^{\mathsf T}A_i$ 的最小、最大特征值。对任意复向量 $x$ 有 $\sqrt{m_i}\|x\|\le\|A_ix\|\le\sqrt{M_i}\|x\|$。按从右向左的作用次序逐次应用（无需除以中间向量范数），对乘积 $A_1\cdots A_k$ 的任一特征值 $\lambda$ 得
 \[
 \sqrt{\prod_{i=1}^k m_i}\le|\lambda|\le\sqrt{\prod_{i=1}^k M_i}.
 \]
 此法同时覆盖零中间向量与奇异矩阵；复矩阵改用共轭转置。
+\par 若 $z_0=x$，依次令 $z_j=A_{k-j+1}z_{j-1}$，则每步均满足相应最小及最大奇异值界。把各步不等式连乘式迭代，最终 $z_k=\lambda x$，再除以非零的 $\|x\|$ 即得结果。即使某个中间向量为零也无须额外作除法。
+
 \ex{9.57} 半正定分块矩阵的非对角块谱半径估计。
 \par 若 $M=\begin{pmatrix}A&B\\B^{\mathsf T}&C\end{pmatrix}\succeq0$，三块同阶，则 $\rho(B)^2\le\rho(A)\rho(C)$。原书先在正定情形用 Schur 补 $C-B^{\mathsf T}A^{-1}B\succ0$，对 $Bx=\lambda x$ 应用例9.52，得 $|\lambda|^2<\rho(A)\rho(C)$；一般半正定情形对 $M+tI$ 使用该严格界并令 $t\downarrow0$。
 \par 独立加强：令 $M^{1/2}$ 的首、末 $n$ 列分块为 $X,Y$，则 $A=X^{\mathsf T}X,B=X^{\mathsf T}Y,C=Y^{\mathsf T}Y$。由算子范数次乘性
@@ -5940,7 +5972,7 @@ x^*[-\mathrm i(A-A^{\mathsf T})]x=2b\|x\|^2.
 \rho(B)\le\|B\|_2\le\|X\|_2\|Y\|_2=\sqrt{\rho(A)\rho(C)}.
 \]
 此证明直接处理奇异主块，亦推广到 Hermite 半正定块矩阵；若两对角块之一为零，则相应因子为零，从而 $B=0$。
-
+\par 对于正定情形，记 $a=\rho(A)>0,c=\rho(C)>0$。有 $A^{-1}\succeq a^{-1}I$，而 $C-B^{\mathsf T}A^{-1}B\succ0$，因此对非零 $x$ 有 $\|Bx\|^2/a<x^{\mathrm H}Cx\le c\|x\|^2$，得到严格界。半正定情形直接使用 Gram 分块法即可，不必求奇异主块的逆。
 
 % 第七十一轮：指导书PDF第545--553页（印刷第535--543页）。
 \ex{9.58} 非负实对称矩阵的谱半径及非负特征向量。
@@ -5950,6 +5982,8 @@ x^*[-\mathrm i(A-A^{\mathsf T})]x=2b\|x\|^2.
 \le\lambda_{\max}(A)\|y\|^2.
 \]
 因 $\|y\|=\|x\|$，由谱半径定义知 $\lambda_{\max}(A)=\rho(A)$，且两侧取等。例9.52的等号条件给出 $Ay=\rho(A)y$；$y$ 非零且各分量非负。不需要不可约条件，也不声称每一分量严格为正。
+\par 若 $A=0$，任一非零非负向量均为谱半径0对应的特征向量；一般情形由绝对值替换得到的 $y$ 非负且非零。由于 $\lambda_{\max}\le\rho(A)$，夹逼中的全部不等式必须取等号，故 $y$ 确为最大特征值的特征向量。若还需严格正性，必须增加不可约等假设。
+
 \subsection{正定阵和半正定阵性质的研究}
 下文 $A\succeq B$ 表示实对称阵之差半正定，$A\succ B$ 表示差正定。
 \ex{9.59} 正定阵满足 $A+A^{-1}\succeq2I$。
@@ -5958,6 +5992,8 @@ x^*[-\mathrm i(A-A^{\mathsf T})]x=2b\|x\|^2.
 A+A^{-1}-2I=(A-I)A^{-1}(A-I)\succeq0.
 \]
 矩阵等号当且仅当 $A=I$；二次型等号方向为 $\ker(A-I)$。
+\par 对任意 $x$，差的型值等于 $\|A^{-1/2}(A-I)x\|^2$。因此向量等号恰当 $(A-I)x=0$；若要求差矩阵正定，则恰当1不是 $A$ 的特征值。矩阵等号 $A+A^{-1}=2I$ 则要求所有特征值均为1。
+
 \paragraph{例8.27第三证法回查}
 若 $A\succ0$，对正交对角化后的坐标 $a_i,b_i$，逐项有 $\lambda_i a_i^2+\lambda_i^{-1}b_i^2-2a_ib_i=(\sqrt{\lambda_i}a_i-b_i/\sqrt{\lambda_i})^2$。求和得 $\alpha^{\mathsf T}A\alpha+\beta^{\mathsf T}A^{-1}\beta\ge2\alpha^{\mathsf T}\beta$，等号恰当 $A\alpha=\beta$。
 \ex{9.60} 半正定阵可由其整数次幂作多项式表示。
@@ -5966,18 +6002,28 @@ A+A^{-1}-2I=(A-I)A^{-1}(A-I)\succeq0.
 f(t)=\sum_{i=1}^s\mu_i\prod_{j\ne i}\frac{t-\mu_j^k}{\mu_i^k-\mu_j^k}.
 \]
 则 $f(\mu_i^k)=\mu_i$。对 $B$ 作正交对角化并逐个代入，得到 $B=f(B^k)$。零特征值允许作为插值节点；$s=1$ 时空积为1。
+\par 插值所得 $f$ 可选次数小于 $s$，其中 $s$ 为不同特征值数。由 $B$ 与 $B^k$ 具有同一组正交特征基，逐个谱值代入即得 $f(B^k)=B$。非负谱是幂函数单射性的关键，若允许正负根且 $k$ 为偶数，两个不同节点可能碰撞。
+
 \ex{9.61} 半正定实对称阵的半正定 $k$ 次方根存在且唯一。
 \par 写 $A=Q\operatorname{diag}(\lambda_i)Q^{\mathsf T}$，取 $B=Q\operatorname{diag}(\lambda_i^{1/k})Q^{\mathsf T}$，则 $B\succeq0$ 且 $B^k=A$。若 $C\succeq0$ 也满足 $C^k=A$，其特征值集合必是 $A$ 的特征值集合逐个取非负 $k$ 次根。对 $A$ 的相异特征值 $\nu_i$ 插值 $g(\nu_i)=\nu_i^{1/k}$，在 $B,C$ 的各自正交谱基下都有 $B=g(A)=C$。故唯一性不依赖谱基的选择。
+\par 设 $C^k=A$ 且 $C\succeq0$，则 $C$ 与 $A$ 交换。对 $C$ 的正交特征基，各特征值 $c_i\ge0$ 满足 $c_i^k=\lambda_i$，只能取唯一非负根。插值将其写为 $g(A)$，因此即使 $A$ 有重根或零根，所得矩阵也与选择哪组正交谱基无关。
+
 \ex{9.62} 与半正定阵交换的矩阵亦与其平方根交换。
 \par 由例9.61的插值构造 $A^{1/2}=g(A)$。若 $AB=BA$，则 $B$ 与 $A$ 的每一非负整数次幂以及任意多项式交换，故 $A^{1/2}B=BA^{1/2}$。事实上对所有整数 $k\ge2$ 的非负 $k$ 次根同样成立。
+\par 交换性由 $AB=BA$ 归纳给出 $A^jB=BA^j$，再线性组合得到对任意多项式成立。由于半正定根是 $A$ 的多项式，结论无需假设 $B$ 对称、非异或半正定，也可推广至 Hermite 半正定矩阵的非负整数次根。
+
 \ex{9.63} 以各阶主子式之和判定正定性与半正定性。
 \par 令 $c_r=\sum_{|I|=r}\det A[I,I]$，则特征多项式为 $t^n-c_1t^{n-1}+\cdots+(-1)^nc_n$。若 $A\succeq0$，每个主子阵半正定，故 $c_r\ge0$；正定时全部严格为正。反之，若各 $c_r\ge0$，则
 \[
 \det(tI+A)=t^n+c_1t^{n-1}+\cdots+c_n>0\qquad(t>0).
 \]
 因此 $A$ 无负实特征值；实对称性保证所有特征值为实，故半正定。若各 $c_r>0$，还有 $c_n>0$ 排除零特征值，故正定。不能把这一判据推广到一般非对称阵。
+\par 设 $c_0=1$，各 $c_r$ 同时是实谱的第 $r$ 个基本对称多项式。若所有 $c_r\ge0$，则 $t>0$ 时首项 $t^n$ 严格正，故 $\det(tI+A)$ 不可能为零；若存在负特征值 $\lambda$，取 $t=-\lambda>0$ 即矛盾。正定版本还需 $c_n=\det A>0$ 以排除零根。
+
 \ex{9.64} 两个实对称阵之积的实谱、非负谱及正谱判据。
 \par 若 $A\succeq0$，令 $R=A^{1/2}$。由 $\det(tI-XY)=\det(tI-YX)$，$AB$ 与 $RBR$ 特征多项式相同，后者实对称，故实谱。若 $B\succeq0$ 而 $A$ 未必半正定，交换乘积次序得同样结论。两阵均半正定时 $RBR\succeq0$，故谱非负。若 $A\succ0$，$R$ 非异，$AB=R(RBR)R^{-1}$；其谱全正当且仅当 $RBR\succ0$，又等价于 $B\succ0$。第一项不蕴含乘积必可对角化（见例9.73后的反例）。
+\par 矩阵乘积恒等式应用时可取 $X=R,Y=RB$，于是 $XY=AB,YX=RBR$。若 $R$ 奇异，这只说明特征多项式相同，不保证两者相似；当 $R$ 可逆时才可写成相似变换。正谱判据依赖 $B$ 对称，因为需要 $RBR$ 为实对称矩阵。
+
 \ex{9.65} 两半正定矩阵乘积的谱区间。
 \par 设 $A,B\succeq0$ 的极端特征值分别为 $\lambda_1,\lambda_n$ 与 $\mu_1,\mu_n$。对任意 $x$，例9.52给出
 \[
@@ -5985,6 +6031,8 @@ f(t)=\sum_{i=1}^s\mu_i\prod_{j\ne i}\frac{t-\mu_j^k}{\mu_i^k-\mu_j^k}.
 \le\lambda_n\mu_n\|x\|^2.
 \]
 取中间对称阵的特征向量并应用例9.64的特征多项式关系，即得 $AB$ 的谱位于 $[\lambda_1\mu_1,\lambda_n\mu_n]$，包括奇异情形。
+\par 对任意 $x$，先将 $B$ 的谱界作用于 $A^{1/2}x$，得 $\mu_1 x^{\mathsf T}Ax\le x^{\mathsf T}A^{1/2}BA^{1/2}x\le\mu_n x^{\mathsf T}Ax$，再使用 $A$ 的谱界。由于 $\mu_1,\mu_n\ge0$，不等号方向不变。由乘积特征多项式恒等式转移到 $AB$，无需 $A$ 非异。
+
 \paragraph{例8.29第二证法回查}
 实对称阵 $A$ 若有负特征值 $\lambda_1$，在其谱基下取 $B=\operatorname{diag}(N,1,\ldots,1)$，其中 $N>0$ 足够大，使 $\operatorname{tr}(AB)=N\lambda_1+\sum_{i>1}\lambda_i<0$。结合例9.64的谱符号可得原题两个判据：非异 $A$ 正定当且仅当对所有正定 $B$ 有 $\operatorname{tr}(AB)>0$；$A$ 半正定当且仅当对所有半正定 $B$ 有 $\operatorname{tr}(AB)\ge0$。非异性不能从第一条直接删去，例如非零奇异半正定阵仍满足严格迹不等式。
 \paragraph{例8.30及例8.69第二证法回查}
@@ -5995,18 +6043,30 @@ f(t)=\sum_{i=1}^s\mu_i\prod_{j\ne i}\frac{t-\mu_j^k}{\mu_i^k-\mu_j^k}.
 等号时全部特征值同为 $c\ge0$。若 $c=0$，由迹零得 $AB=0$；若 $c>0$，两阵均非异且 $B^{1/2}AB^{1/2}=cI$，故 $AB=cI$。反向代入成立。
 \ex{9.66} 已知乘积对称时的正定性判据。
 \par 设 $A\succ0$，$B$ 实矩阵，$AB$ 对称。对实对称矩阵 $AB$ 和正定矩阵 $A^{-1}$ 使用例9.64(3)，知 $AB\succ0$ 当且仅当 $A^{-1}(AB)=B$ 的特征值全为正实数。此处无需另假设 $B$ 对称。
+\par 也可令 $H=A^{-1/2}(AB)A^{-1/2}=A^{1/2}BA^{-1/2}$。由 $AB$ 对称，$H$ 对称，且与 $B$ 相似；由于 $AB$ 与 $H$ 合同，其正定性等价于 $H$ 全部特征值为正，即 $B$ 全部特征值为正。
+
 \ex{9.67} 两正定实对称阵之积正定对称的充要条件。
 \par 例9.64已保证 $AB$ 的谱全正；所以还需且只需 $AB$ 对称，即 $AB=(AB)^{\mathsf T}=BA$。
+\par 充分性也可直接由同时正交对角化：交换的两个实对称阵保持彼此的各特征空间，可在每个空间上对另一矩阵正交对角化。因此在共同基下 $AB$ 的对角元为两个正数之积。若两矩阵只半正定，则同一证明给出非负对角元。
+
 \ex{9.68} 交换正定阵的差及平方差的正定性。
 \par 由 $AB=BA$ 得 $A^2-B^2=(A+B)(A-B)$；因 $A+B\succ0$ 且乘积对称，由例9.66或9.64(3)知两差同时正定。独立推广：交换实对称阵可同时正交对角化，若 $A,B\succeq0$，逐个比较非负特征值及其平方，也得到两差同时半正定。
+\par 在共同正交特征基中，$A-B$ 的第 $i$ 个对角元为 $a_i-b_i$，而平方差为 $(a_i+b_i)(a_i-b_i)$。正定情形 $a_i+b_i>0$，所以符号完全一致；半正定情形若 $a_i+b_i=0$ 则两者均为零，故非严格判据也等价。没有交换条件时平方不一般保持矩阵序。
+
 \subsection{利用正交相似标准型化简矩阵问题}
 \ex{9.69} 正定 Sylvester 方程 $AX+XA=C$。
 \par 设 $A\succ0$、$C\succ0$。选正交阵 $P$ 使 $P^{\mathsf T}AP=\operatorname{diag}(\lambda_i)$，记 $D=P^{\mathsf T}CP$。变换后的唯一解 $Y=(d_{ij}/(\lambda_i+\lambda_j))$，故 $X=PYP^{\mathsf T}$ 对称。对其单位特征向量 $u$，$Xu=\theta u$，有 $u^{\mathsf T}Cu=2\theta u^{\mathsf T}Au$，所以 $\theta>0$。若 $C\succeq0$，则同理 $\theta\ge0$。原书推广到实正定（不必对称）$A$ 的方程 $A^{\mathsf T}X+XA=C$；此处正定指 $x^{\mathsf T}Ax>0$ 对非零实向量成立。独立补证：$A$ 的对称部分正定，故 $e^{-tA}$ 指数衰减，积分 $X=\int_0^\infty e^{-tA^{\mathsf T}}Ce^{-tA}\,dt$ 收敛并满足方程；齐次解 $Z$ 使 $e^{-tA^{\mathsf T}}Ze^{-tA}$ 恒为 $Z$，取极限为零，故唯一。积分给出半正定性，$C\succ0$ 时在 $t=0$ 附近被积二次型严格正，故正定。
 \par 原书逆向反例：$A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$、$B=\operatorname{diag}(1,\varepsilon)$。当 $\varepsilon=0$，$AB+BA$ 的行列式为 $-1$；当 $\varepsilon=1/10$，其行列式 $8\varepsilon-(1+\varepsilon)^2=-41/100$，即使 $A,B$ 正定，和式仍不定。
+\par 在对称情形每个分母 $\lambda_i+\lambda_j$ 严格正，故所有矩阵元素的方程均唯一可解。推广情形令 $H=(A+A^{\mathsf T})/2$、$\delta=\lambda_{\min}(H)>0$，对 $z(t)=e^{-tA}x$ 有 $(\|z(t)\|^2)'=-2z(t)^{\mathsf T}Hz(t)\le-2\delta\|z(t)\|^2$，故 $\|e^{-tA}\|_2\le e^{-\delta t}$，从而积分证明的收敛性有明确估计。
+
 \ex{9.70} 半正定阵与对称阵反交换时的同时对角化。
 \par 取 $Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0,\ldots,0)$，$\lambda_i>0$，令 $D=Q^{\mathsf T}BQ$。由 $AB+BA=0$ 得 $(\lambda_i+\lambda_j)d_{ij}=0$，零特征值也按 $\lambda_i=0$ 记。凡 $i,j$ 至少一个不超过 $r$ 即 $d_{ij}=0$。于是 $D=\operatorname{diag}(0_r,D_0)$，再用正交阵 $R$ 对角化实对称块 $D_0$，取 $P=Q\operatorname{diag}(I_r,R)$ 即得原题的两对角阵，且 $AB=BA=0$。允许 $r=0,n$。
+\par 即使不假设 $B$ 对称，逐元方程仍推出 $B$ 在正特征空间上为零且像包含于 $\ker A$，故 $AB=BA=0$。只有在 $B$ 亦对称时，才能继续对核空间内的剩余块作正交对角化；若 $B$ 任意，不能保证同时正交对角化。
+
 \ex{9.71} 半正定阵与反对称阵之和的行列式及秩。
 \par 设 $A\succeq0$、$S^{\mathsf T}=-S$，且 $AS+SA=0$。沿用例9.70的逐元证明，在正交基下 $A=\operatorname{diag}(\Lambda,0)$，$S=\operatorname{diag}(0,S_0)$，$\Lambda$ 为 $r$ 阶正对角阵，$S_0$ 为反对称阵。实反对称阵的非零复谱成对 $\pm\mathrm i t$，故其行列式非负，非异时严格为正。因此 $\det(A+S)=\det\Lambda\det S_0\ge0$，严格正当且仅当 $\operatorname{rank}A+\operatorname{rank}S=n$。空块行列式为1。
+\par 由反交换方程，在 $A$ 的正交谱基下有 $(\lambda_i+\lambda_j)s_{ij}=0$，因此 $S$ 只可能在 $A$ 的零特征空间上非零。于是 $AS=SA=0$，且 $\operatorname{rank}(A+S)=\operatorname{rank}A+\operatorname{rank}S$。若和非异，其零块中的反对称部分必须为偶数阶非异矩阵。
+
 \paragraph{第二章解答题11第二证法回查}
 对实对称 $A,B$，令 $A$ 在共同坐标变换下为 $\operatorname{diag}(\lambda_i)$、$B=(b_{ij})$，则
 \[
@@ -6018,6 +6078,8 @@ f(t)=\sum_{i=1}^s\mu_i\prod_{j\ne i}\frac{t-\mu_j^k}{\mu_i^k-\mu_j^k}.
 \subsection{可对角化判定准则7：相似于实对称矩阵}
 \ex{9.72} 正定度量下的自伴随矩阵可对角化。
 \par 若 $A^{\mathsf T}B=BA$、$B\succ0$，则 $B^{1/2}AB^{-1/2}=B^{-1/2}A^{\mathsf T}B^{1/2}$ 为实对称矩阵，故 $A$ 在实域上可对角化。等价地，以 $x^{\mathsf T}By$ 为内积，$A$ 为自伴随算子。半正定条件不足：$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$、$B=\operatorname{diag}(0,1)$ 满足 $A^{\mathsf T}B=BA=0$，但非零幂零阵 $A$ 不可对角化。
+\par 反向若 $A=PDP^{-1}$ 且 $D$ 为实对角阵，取 $B=P^{-\mathsf T}P^{-1}>0$，则 $A^{\mathsf T}B=P^{-\mathsf T}DP^{-1}=BA$。因此存在正定度量使 $A$ 自伴随，恰当 $A$ 在实域可对角化。该反向构造也明确给出所需度量。
+
 \ex{9.73} 两半正定实对称阵的乘积可对角化。
 \par 取非异 $C$ 使 $C^{\mathsf T}AC=\operatorname{diag}(I_r,0)$，同时令 $D=C^{-1}BC^{-\mathsf T}\succeq0$。则 $AB$ 相似于
 $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由半正定性及 $(u,0)^{\mathsf T}D(u,0)=0$ 知 $D(u,0)=0$，故 $D_{21}u=0$。因此 $\operatorname{im}D_{12}\subseteq(\ker D_{11})^\perp=\operatorname{im}D_{11}$，存在 $M$ 使 $D_{12}=D_{11}M$。用
@@ -6028,9 +6090,11 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
 =\operatorname{diag}(D_{11},0)
 \]
 化为实对称半正定阵，故可在实域对角化且谱非负。若仅 $A\succeq0$、$B$ 对称，则不一定可对角化：取 $A=\operatorname{diag}(1,0)$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，乘积是非零二阶幂零阵。
+\par 相似的坐标变换可明确写出：$A=C^{-\mathsf T}\operatorname{diag}(I_r,0)C^{-1}$，故 $C^{\mathsf T}ABC^{-\mathsf T}=\operatorname{diag}(I_r,0)D$。由 $\operatorname{Im}D_{12}\subseteq\operatorname{Im}D_{11}$ 解出 $M$ 后，正文两个单位块三角因子互为逆，因而确为相似消元，不是合同。
+
 \ex{9.74} 实三对角矩阵的实谱及可对角化判据。
 \par 设上、下副对角元素分别为 $b_i,c_i$。若所有 $b_ic_i>0$，取 $d_1=1$、$d_{i+1}/d_i=\sqrt{b_i/c_i}$，$D=\operatorname{diag}(d_i)$，则 $DAD^{-1}$ 的相邻两个副对角元素分别为 $b_id_i/d_{i+1}$、$c_id_{i+1}/d_i$，二者相等，故实对称并可实对角化。若仅 $b_ic_i\ge0$，在任一 $b_ic_i=0$ 处矩阵呈分块上或下三角，特征多项式为两个较小三对角块特征多项式之积；递归分块直到各非零连接均满足严格正条件，便得全部特征值为实数。边界有零连接时不能保证可对角化，如二阶 Jordan 块。
-
+\par 在严格正条件下，所得对称三对角阵的相邻副对角元为 $\operatorname{sgn}(b_i)\sqrt{b_ic_i}\ne0$。对任一特征值，特征向量的首坐标决定后续所有坐标（由逐行递推），且首坐标为零会迫使全向量为零。因此每个特征空间至多一维，结合对称性还可推出所有特征值互异。
 
 % 第七十二轮：PDF第554--560页（印刷第544--550页）。
 \paragraph{例6.65第二证法回查}
@@ -6042,6 +6106,8 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  C^{\mathsf T}AC=I,\qquad C^{\mathsf T}BC=\Lambda.
 \]
 又 $A^{-1}B=C\Lambda C^{-1}$，故 $\Lambda$ 的对角元恰为 $A^{-1}B$ 的特征值（按重数计）。等价地，$\det(C)^2\det(tA-B)=\det(tI-\Lambda)$。
+\par 由 $C^{\mathsf T}AC=I$ 可得 $A^{-1}=CC^{\mathsf T}$，因此 $A^{-1}BC=C(C^{\mathsf T}BC)=C\Lambda$。故 $C$ 的列是广义特征向量，并关于 $A$ 内积标准正交。这证明广义特征值与合同对角元的关系，而不需要 $A,B$ 交换。
+
 \ex{9.76} 正定阵与半正定阵之和的行列式下界。
 \par 设 $A\succ0,B\succeq0$。应用例9.75，得到 $\lambda_i\ge0$，于是
 \[
@@ -6050,24 +6116,34 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  =1+\frac{\det B}{\det A}.
 \]
 当 $n=1$ 恒等；当 $n\ge2$，展开乘积所得的中间项含所有一次项，故等号恰当全部 $\lambda_i=0$，即 $B=0$。两阵均半正定时可对 $A+tI$ 使用不等式并令 $t\downarrow0$。独立补充等号分类：若一阵正定，按上述判据；若两阵均奇异，则右端为零，等号恰当 $A+B$ 奇异，即 $\ker A\cap\ker B\ne\{0\}$（$n=1$ 恒等）。
+\par 当 $n\ge2$，展开 $\prod_i(1+\lambda_i)$ 后，除常数项和最高次乘积外至少包含全部一次项 $\sum_i\lambda_i$；所有项非负，故等号迫使每个 $\lambda_i=0$。若两阵皆奇异，$\det A+\det B=0$，等号恰当和奇异，由半正定核交公式得到完整分类。
+
 \ex{9.77} 两正定阵行列式的几何平均下界。
 \par 对例9.75中每个 $\lambda_i>0$ 使用 $1+\lambda_i\ge2\sqrt{\lambda_i}$ 并相乘：
 \[
  \det(A+B)\ge 2^n\sqrt{\det A\det B}.
 \]
 等号要求所有 $\lambda_i=1$，即 $A=B$，反向显然。原书注指出半正定版本可用摄动法证明。独立补充：半正定情形若至少一阵奇异，右端为零，等号恰当公共核非零；两阵均正定时仍为 $A=B$。
+\par 将每个因子的不等式写为 $1+\lambda_i-2\sqrt{\lambda_i}=(\sqrt{\lambda_i}-1)^2\ge0$。在正定情形所有因子严格正，乘积等号必逐项取等，即 $\Lambda=I$，由同一个合同逆变换得 $B=A$。奇异情形的等号另由公共核判定。
+
 \paragraph{例9.66及9.67第二证法回查}
 对 $A\succ0$ 与对称矩阵 $AB$ 应用例9.75，合同对角元是 $A^{-1}(AB)=B$ 的特征值，因此 $AB$ 正定当且仅当这些值全正。若 $A,B$ 都是正定对称阵，$AB=BA$ 保证 $AB$ 对称；对 $A^{-1}$ 与 $B$ 应用例9.75，其对角元为 $AB$ 的特征值且全正，故 $AB$ 正定。必要性由转置立即得到。
 \ex{9.78} 正定矩阵求逆反转 Loewner 序。
 \par 设 $A\succeq B\succ0$。例9.75给出 $C^{\mathsf T}AC=I$ 及 $C^{\mathsf T}BC=\Lambda$，其中 $0<\lambda_i\le1$。取逆得 $C^{-1}(B^{-1}-A^{-1})C^{-\mathsf T}=\Lambda^{-1}-I\succeq0$，故 $B^{-1}\succeq A^{-1}$。反向应用同一命题于逆矩阵，得到等价性；严格不等式也由逐个 $\lambda_i<1$ 得到。
+\par 若 $A\succeq B\succ0$，则在同一合同坐标下 $I-\Lambda\succeq0$，所以 $\Lambda^{-1}-I\succeq0$。严格情形等价于所有 $\lambda_i<1$，并且差矩阵的秩等于 $I-\Lambda$ 的秩，故 $\operatorname{rank}(B^{-1}-A^{-1})=\operatorname{rank}(A-B)$。
+
 \ex{9.79} 正定矩阵平方根的单调性。
 \par 对 $A^{1/2},B^{1/2}$ 使用例9.75，适当将合同矩阵记为 $C^{-1}$，使 $A^{1/2}=C^{\mathsf T}C$、$B^{1/2}=C^{\mathsf T}\Lambda C$，其中 $\Lambda$ 为正对角阵。令 $D=CC^{\mathsf T}\succ0$，则
 \[
  A-B=C^{\mathsf T}(D-\Lambda D\Lambda)C\succeq0.
 \]
 因此 $d_{ii}(1-\lambda_i^2)\ge0$。由 $d_{ii}>0$ 得 $\lambda_i\le1$，所以 $A^{1/2}-B^{1/2}=C^{\mathsf T}(I-\Lambda)C\succeq0$。独立补充：若 $A-B\succ0$ 则逐个严格，若 $A,B$ 仅半正定，可对二者同时加 $tI$，由各自谱分解知平方根随 $t\downarrow0$ 收敛，得到非严格版本。此结论未假定 $AB=BA$。
+\par 此证明的关键不是假设平方根已经有序，而是先对两个正定平方根同时合同对角化；由已知 $A-B\succeq0$ 得 $D-\Lambda D\Lambda\succeq0$，于是其每个对角元非负。因为 $d_{ii}>0$ 且 $\lambda_i>0$，可逐一推出 $\lambda_i\le1$，再经合同还原，避免循环使用待证单调性。
+
 \ex{9.80} 广义特征值的区间与行列式单调性。
 \par 设 $0\preceq B\preceq A$ 且 $A\succ0$。由例9.75，$\det(tA-B)=0$ 的根为 $\lambda_i$，而 $\Lambda\succeq0$、$I-\Lambda\succeq0$，故所有 $\lambda_i\in[0,1]$。从 $\det B/\det A=\prod_i\lambda_i\le1$ 得 $\det A\ge\det B$，等号当且仅当 $A=B$。若 $A$ 亦奇异，则不再断言矩阵铅笔有同样的根数，但行列式单调性仍可由摄动法推出。
+\par 若 $A$ 非异，则 $\det(tA-B)=\det A\det(tI-A^{-1}B)$，故恰有 $n$ 个根（按代数重数）。同时 $\det B/\det A=\prod_i\lambda_i$，在 $0\le\lambda_i\le1$ 下，等号要求所有 $\lambda_i=1$，即 $B=A$。若 $A$ 奇异且 $0\preceq B\preceq A$，则 $B$ 也奇异，行列式同为0，并不强迫 $B=A$。
+
 \paragraph{例8.56第二证法回查}
 设 $M=\begin{pmatrix}A&B\\B^{\mathsf T}&D\end{pmatrix}\succ0$。Schur 补 $S=D-B^{\mathsf T}A^{-1}B$ 正定，且 $\det M=\det A\det S$。由于 $S\preceq D$，例9.80给出 $\det S\le\det D$，等号当且仅当 $B^{\mathsf T}A^{-1}B=0$，即 $A^{-1/2}B=0$，亦即 $B=0$。此论证也覆盖一阶对角块，避免直接将例9.76的一阶等号条件误作高阶条件。
 \ex{9.81} 行满秩矩阵诱导的投影及行列式比较。
@@ -6077,6 +6153,8 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  AA^{\mathsf T}-M=A(I-P)A^{\mathsf T}\succeq0.
 \]
 由于 $AA^{\mathsf T}\succ0$，例9.80给出 $\det M\le\det(AA^{\mathsf T})$。原书由拼接矩阵的 Gram 阵及 Schur 补得到同一结论。独立补充等号条件：$A(I-P)=0$，即 $A$ 的行空间包含于 $B$ 的行空间。半正定的前两条只需 $B$ 行满秩。
+\par 直接计算 $P^2=P$，且 $\operatorname{Im}P=\operatorname{Im}B^{\mathsf T}$，所以 $P$ 为到 $B$ 行空间的正交投影。差 $AA^{\mathsf T}-M=A(I-P)[A(I-P)]^{\mathsf T}$ 为 Gram 阵；在 $AA^{\mathsf T}>0$ 下，行列式等号等价于差为零，也就是每一行都落在该行空间中。
+
 \paragraph{一个半正定阵和任意对称阵不一定能同时合同对角化}
 原书反例为 $A=\operatorname{diag}(1,0)$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。若存在同时合同对角化的非异 $C$，由 $C^{\mathsf T}AC$ 的秩为1，交换列后可设第二列 $v=(0,t)^{\mathsf T}$ 且 $t\ne0$；第一列 $u=(a,b)^{\mathsf T}$ 必有 $a\ne0$。然而 $u^{\mathsf T}Bv=at\ne0$，矛盾。
 \ex{9.82} 两半正定阵的同时合同对角化。
@@ -6090,9 +6168,13 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  C^{\mathsf T}BC=\operatorname{diag}(\mu_1,\ldots,\mu_n),\quad\mu_i\ge0.
 \]
 零尺寸块按空块处理，覆盖 $r=0,n$。
+\par 另一构造可先在 $\ker(A+B)^\perp$ 上把 $A+B$ 合同化为单位阵，因为它在该空间上正定。此时两个矩阵之和为 $I$，故它们交换，可用同一正交阵对角化；在公共核上二者均为零，拼接后再缩放 $A$ 的正对角元即可得到正文形式。
+
 \ex{9.83} 两半正定阵之和的正定性及秩。
 \par (1) 由例9.82取 $C$ 的各列为基向量 $\alpha_i$，它们关于两型均两两正交。$A+B$ 正定恰当每个对应位置至少一个型值为正，等价于存在指标集 $I$，使 $i\in I$ 时 $\alpha_i^{\mathsf T}A\alpha_i>0$，$j\notin I$ 时 $\alpha_j^{\mathsf T}B\alpha_j>0$。反向在该基下两个矩阵均为半正定对角阵，逐项即可判断。
 \par (2) 由同时合同对角型直接数非零行可得 $\operatorname{rank}(A\;B)=\operatorname{rank}(A+B)$。独立简证：$\ker(A+B)=\ker A\cap\ker B$（各二次型非负，和为零迫使两项为零）；因 $A,B$ 对称，此交空间亦为横向拼接矩阵的左核，由秩零度定理得结论。
+\par 对于共同合同基 $C$，记两个非负对角元分别为 $a_i,b_i$，则和的秩恰为满足 $a_i+b_i>0$ 的指标数。也可由 $\dim(\ker A\cap\ker B)=n-\operatorname{rank}(A\ B)$ 直接得出，不必依赖同时合同对角化。正定的充要条件是没有公共非零核向量。
+
 \paragraph{例9.67半正定版本回查}
 当 $A,B\succeq0$ 时，例9.64保证 $AB$ 的谱非负，因此 $AB$ 为半正定实对称阵当且仅当 $AB=BA$。
 \ex{9.84} 三个半正定阵的乘积若对称则半正定。
@@ -6102,6 +6184,8 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  =\begin{pmatrix}B_{11}\Lambda_1&B_{12}\Lambda_2\\0&0\end{pmatrix}.
 \]
 对称性迫使右上块为零且 $B_{11}\Lambda_1$ 对称。由例9.67半正定版本，此块半正定。全矩阵遂半正定，反向合同即得 $ABC\succeq0$。
+\par 所用三因子变换必须采取中间因子的逆合同，因 $P^{\mathsf T}AP(P^{-1}BP^{-\mathsf T})P^{\mathsf T}CP=P^{\mathsf T}ABCP$。对称性使非对角块 $B_{12}\Lambda_2$ 消失，并使 $B_{11}\Lambda_1=\Lambda_1B_{11}$；二者均半正定且交换，所以乘积块半正定。
+
 \section{Schur 定理}
 \ex{9.85} 复矩阵的酉相似上三角化。
 \par 由例6.39，存在非异 $P$ 使 $P^{-1}AP=M$ 为上三角阵。用例9.13的 QR 分解写 $P=UR$，其中 $U$ 酉、$R$ 非异上三角。则
@@ -6109,7 +6193,7 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  U^*AU=RMR^{-1}
 \]
 仍为上三角阵，因为非异上三角阵的逆及上三角阵之积仍上三角。故任意复方阵可酉相似于上三角阵；对实矩阵不能直接声称存在实正交上三角化，例如二维非平凡旋转阵有非实谱。实正规矩阵的实标准型另见后文。
-
+\par 由 $P=UR$ 得 $P^{-1}=R^{-1}U^{\mathrm H}$，故 $M=R^{-1}U^{\mathrm H}AUR$，整理即为 $U^{\mathrm H}AU=RMR^{-1}$。上三角阵 $R$ 可逆，所以 $R^{-1}$ 仍上三角。其对角元给出 $A$ 的全部特征值（按重数），无需预先假设可对角化。
 
 % 第七十三轮：核对PDF第561--568页（印刷第551--558页）。
 \ex{9.86} 实矩阵的非实特征向量的实部和虚部。
@@ -6118,6 +6202,8 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  Au=au-bv,\qquad Av=bu+av.
 \]
 若 $u,v$ 相关，则存在非零实向量 $w$ 和非零复数 $c$ 使 $u+\mathrm iv=cw$，从而 $Aw=(a+\mathrm ib)w$，取虚部矛盾。若 $A$ 正规，由例9.28得 $A^{\mathsf T}(u+\mathrm iv)=(a-\mathrm ib)(u+\mathrm iv)$，故 $A^{\mathsf T}u=au+bv$、$A^{\mathsf T}v=-bu+av$。将这些式子代入 $(Au,u)=(u,A^{\mathsf T}u)$ 和 $(Au,v)=(u,A^{\mathsf T}v)$，分别得到 $2b(u,v)=0$ 和 $b(\|u\|^2-\|v\|^2)=0$。因此 $u,v$ 正交且等长，归一化后组成不变平面的标准正交基。
+\par 由 $Au=au-bv$ 与 $Av=bu+av$，实平面 $L(u,v)$ 在 $A$ 下不变。在基 $(u,v)$ 中，其表示阵为 $\begin{psmallmatrix}a&b\\-b&a\end{psmallmatrix}$。正规情形进一步保证两基向量等长正交，故归一化不改变该二阶块的数值。
+
 \ex{9.87} 实 Schur 分解：实矩阵的正交分块上三角化。
 \par 对维数归纳。零维采用空矩阵，一维直接成立。若 $A$ 有实特征值 $c$，从 $A^{\mathsf T}$ 的对应特征空间选单位向量 $e$。由伴随关系，$e^\perp$ 是 $A$ 的不变子空间。先在 $e^\perp$ 上用归纳假设构造标准正交基，再接上 $e$，表示矩阵成为
 \[
@@ -6128,20 +6214,28 @@ $\begin{pmatrix}D_{11}&D_{12}\\0&0\end{pmatrix}$。若 $u\in\ker D_{11}$，由�
  \begin{pmatrix}C_0&*\\0&D\end{pmatrix}.
 \]
 末块 $D^{\mathsf T}$ 是 $A^{\mathsf T}|_U$ 的表示阵，与 $\begin{pmatrix}a&b\\-b&a\end{pmatrix}$ 相似，故 $D$ 的谱也是 $a\pm\mathrm ib$。归纳得到全部二阶非实谱块在前、一阶实谱块在后的分块上三角矩阵。注意任意实矩阵的二阶块未必已是旋转缩放型，该进一步结论需要正规性（例9.90）。
+\par 在有实特征值时，末端一维块由 $A^{\mathsf T}$ 的特征向量确定；取其正交补作为前段不变空间，才产生分块上三角而非下三角。若无实根，取伴随的非实特征向量生成二维空间，归纳维数下降2。由于分块特征多项式相乘，移去非实根对后余块仍无实根，故可按正文所述次序排列。
+
 \ex{9.88} 实谱矩阵可实正交上三角化。
 \par 若实方阵的特征值全部为实数，则例9.87中不存在非实谱二阶块，故正交相似所得矩阵为通常的上三角矩阵。另一证法先在实域相似上三角化 $P^{-1}AP=M$，再作实 QR 分解 $P=QR$，于是 $Q^{\mathsf T}AQ=RMR^{-1}$ 为上三角阵。
+\par 反向若存在实正交阵 $Q$ 使 $Q^{\mathsf T}AQ$ 为实上三角阵，则特征值就是实对角元，故谱必全实。于是实正交三角化与特征多项式在实域分裂等价；这并不意味着上三角阵一定为对角阵。
+
 \ex{9.89} 分块上三角正规阵必为相应的分块对角正规阵。
 \par 设 $N=\begin{pmatrix}A&C\\0&B\end{pmatrix}$ 为实正规阵。由 $NN^{\mathsf T}=N^{\mathsf T}N$ 比较左上块得到 $AA^{\mathsf T}+CC^{\mathsf T}=A^{\mathsf T}A$。取迹，
 \[
  \operatorname{tr}(CC^{\mathsf T})=\sum_{i,j}c_{ij}^2=0.
 \]
 故 $C=0$，再比较对角块得到 $A,B$ 均正规。独立推广：复矩阵以共轭转置代替转置，迹为 $\sum |c_{ij}|^2$，结论仍成立。
+\par 复数版本的左上块等式为 $AA^{\mathrm H}+CC^{\mathrm H}=A^{\mathrm H}A$。两边取迹后得 $\|C\|_F^2=0$，因此 $C=0$。再比较剩余对角块即可判断各块正规。反向若两个块正规，其分块对角直和也正规。
+
 \ex{9.90} 实正规阵的实正交相似标准型。
 \par 先由实 Schur 定理分块上三角化，再反复使用例9.89去掉所有块外元素。每个二阶非实谱块 $A_i$ 正规，取其 $a_i+\mathrm ib_i$ 的复特征向量 $u_i+\mathrm iv_i$。例9.86保证实部与虚部等长正交，故以归一化的 $u_i,v_i$ 为列的正交阵将此块化为
 \[
  \begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}.
 \]
 将各块的正交变换拼接，便得由上述二阶块及一阶实特征值组成的分块对角标准型。每个二阶块本身正规，故该标准型也给出充分性；改变块内第二个基向量符号可将 $b_i$ 换成 $-b_i$。
+\par 反向每个二阶块 $D=\begin{psmallmatrix}a&b\\-b&a\end{psmallmatrix}$ 满足 $DD^{\mathsf T}=D^{\mathsf T}D=(a^2+b^2)I_2$，故任意此类块的直和正规，且正交相似保持正规性。对于非实根块 $b\ne0$；若 $b=0$，它可拆成两个一阶实块。
+
 \section{复正规算子与复正规矩阵}
 \ex{9.91} 正规算子的范数判据。
 \par 有限维酉空间上线性算子 $T$ 正规当且仅当 $\|Tx\|=\|T^*x\|$ 对所有 $x$ 成立。必要性由两平方范数分别等于 $(T^*Tx,x)$ 和 $(TT^*x,x)$。充分性可对两边范数平方使用复极化公式，得到 $(Tx,Ty)=(T^*x,T^*y)$，因内积非退化推出 $T^*T=TT^*$. 第二证法：令 $D=T^*T-TT^*$，它自伴随且 $(Dx,x)=0$。将 $x$ 取为 $D$ 的单位特征向量可知各特征值均零，故 $D=0$。
