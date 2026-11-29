@@ -14,6 +14,10 @@
 
 更多按项目整理的导航在 [CATALOG](CATALOG.md)，编译命令在 [build](build.md)。
 
+## 新增法文数学分析三卷（2026-11-29）
+
+[Kaczor–Nowak 三卷中文题解](../translations/kaczor-nowak-analysis-problems-zh/)已合并六份法文来源并写入首批30道题详解。下一断点：第一卷 I.1.13、第二卷 I.1.11、第三卷 I.1.9。后续直接续写各卷主稿，不重复归档；[进度与质检](../translations/kaczor-nowak-analysis-problems-zh/progress.md)记录正式编译与原图待核状态。
+
 ## 当前考研真题
 
 截至 2026-11-22，**3,003 个原书来源一级题号**，其中博士家园 **1,044**（中科院 149，其他高校 895）；另有 24 道原创拓展题，不混入原书数量。博士家园 938 页合订 PDF 的 **15 个来源页段均已完成页码遍历和去重索引**，并非所有残缺题面、匿名习题和证明都已经彻底验收。[完整的 15 批索引](BOSHI_15_PASS_SOURCE_LEDGER.md)保留可追溯页码。
