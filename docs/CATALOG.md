@@ -47,6 +47,8 @@
 
 | [Gradshteyn–Ryzhik 积分学大典（第八版）及勘误](../translations/gradshteyn-ryzhik-integral-tables-zh/) | [英文原始MD](../translations/gradshteyn-ryzhik-integral-tables-zh/source-en/) | [勘误定位及校验清单](../translations/gradshteyn-ryzhik-integral-tables-zh/README.md) | 6份原文已完整入库并校验；公式复审与中文重构待开始 |
 
+| [三本积分学英文教材（合订01）](../translations/english-integral-textbooks-01/) | [英文原始MD](../translations/english-integral-textbooks-01/source-en/) | [分书、章节及校验索引](../translations/english-integral-textbooks-01/README.md) | 8份原文已完整入库并校验；中文重构待开始 |
+
 ## 高校试题与题解
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
