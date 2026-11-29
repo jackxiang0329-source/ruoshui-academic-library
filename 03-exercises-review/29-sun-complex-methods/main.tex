@@ -3963,7 +3963,7 @@ $a_0=1$，
 $a_n=1/n!-\sum_{j=1}^n(-1)^ja_{n-j}/(2j)!$。
 因此
 \[
- f=1+\frac32z^2+\frac{29}{24}z^4+\frac{181}{240}z^6+\cdots.
+ f=1+\frac32z^2+\frac{29}{24}z^4+\frac{511}{720}z^6+\cdots.
 \]
 原解在二次系数比较中将 $-a_0/2$ 写成正号；
 最近极点 $\pm\pi/2$ 不被指数消去，半径 $\pi/2$，
@@ -4101,5 +4101,408 @@ $\min(|a+\sqrt{a^2-1}|,|a-\sqrt{a^2-1}|)$。
 化为多项式，与 $\arccos$ 的值支无关。
 若用标准第一类 $C_n$，则 $T_n=2^{1-n}C_n$，
 例如 $T_1=z,T_2=z^2-1/2,T_3=z^3-3z/4$。
+
+
+\section{洛朗级数}
+% source.md 第四节--第五章前
+\subsection{定理与收敛圆环}
+若 $f$ 在 $r<|z-a|<R$ 全纯，其中 $0\le r<R\le\infty$，
+则唯一地展开为
+\[
+ f(z)=\sum_{n=0}^\infty c_n(z-a)^n+
+              \sum_{m=1}^\infty c_{-m}(z-a)^{-m},
+ \quad
+ c_n=\frac1{2\pi\ii}\oint_{|\zeta-a|=\rho}
+           \frac{f(\zeta)}{(\zeta-a)^{n+1}}\mathrm d\zeta ,
+ \quad r<\rho<R.
+\]
+圆周逆时针，亦可用环域内绕中心一次的正向闭路。
+证明：对 $r<\rho_1<|z-a|<\rho_2<R$，
+应用环域 Cauchy 公式，外圆核按 $(z-a)/(\zeta-a)$ 展开，
+内圆核按 $(\zeta-a)/(z-a)$ 展开并注意内边界负号。
+两几何级数在相应圆周一致收敛；逐项积分即得。
+系数与所选 $\rho$ 无关，由环域定理或同伦不变性可知。
+在任何严格内闭环上两部分分别绝对一致收敛，
+可逐项微分、沿其中的逐段光滑路径积分。
+任意非紧闭子集并不自动一致收敛。
+
+若 $r=0$，中心仍可能是极点或本性奇点，
+原文声称此时全部负幂自动消失不正确。
+只有 $f$ 可全纯补至中心时负幂才全为零，
+此时是 Taylor 级数。中心本身全纯也不意味着外层环域无负幂。
+若同心圆环之间有奇点，系数可不同而不违背唯一性。
+例如 $1/(z-1)$ 在内盘为 $-\sum_{n\ge0}z^n$，
+在外域为 $\sum_{n\ge0}z^{-n-1}$。
+$\tan(1/z)$ 的极点 $1/[(k+1/2)\pi]$ 聚于0，
+所以不存在整个去心邻域的 Laurent 展开。
+对原疑难解析的 $(2z+1)/(z^2+z-2)$，
+由分解 $1/(z-1)+1/(z+2)$，得到三个区域的级数：
+\[
+ \begin{array}{ll}
+ |z|<1:&\displaystyle\sum_{n\ge0}
+           [(-1)^n/2^{n+1}-1]z^n,\\
+ 1<|z|<2:&\displaystyle\sum_{n\ge0}
+           [(-1)^nz^n/2^{n+1}+z^{-n-1}],\\
+ |z|>2:&\displaystyle\sum_{n\ge0}[1+(-2)^n]z^{-n-1}.
+ \end{array}
+\]
+原解中环第二项误用正幂，外环系数亦有错误。
+
+\subsection{系数公式与间接展开}
+\paragraph{例1　Bessel 函数的生成式}
+设 $a\in\mathbb C$，$F(z)=\exp[a(z-z^{-1})/2]$。
+它在 $0<|z|<\infty$ 全纯。单位圆参数化给
+\[
+ c_n=\frac1{2\pi}\int_0^{2\pi}e^{\ii(a\sin\theta-n\theta)}
+            \mathrm d\theta
+     =\frac1\pi\int_0^\pi\cos(a\sin\theta-n\theta)\mathrm d\theta .
+\]
+第二等号将两半圆按 $\theta\mapsto2\pi-\theta$ 配对，
+对复 $a$ 也成立，不需要将复余弦当作实部。
+亦可直接乘 $\exp(az/2)$ 与 $\exp(-a/(2z))$，
+当 $n\ge0$，
+\[
+ c_n=J_n(a)=\sum_{k=0}^\infty
+           \frac{(-1)^k(a/2)^{n+2k}}{k!(n+k)!},
+ \qquad c_{-n}=(-1)^nJ_n(a).
+\]
+双级数在严格内闭环绝对一致收敛，可重排。
+故 $F=\sum_{n\in\mathbb Z}J_n(a)z^n$。
+$a=0$ 时 $F=1$，无本性奇点；其余 $a$ 时中心为本性奇点。
+
+\paragraph{例2　正弦复合的 Laurent 系数}
+$F(z)=\sin(z+1/z)$ 在去心平面全纯。
+\[
+ c_n=\frac1{2\pi}\int_0^{2\pi}
+                \sin(2\cos\theta)\cos(n\theta)\,\mathrm d\theta.
+\]
+正弦 Fourier 项因 $\theta\mapsto2\pi-\theta$ 抵消，
+$c_{-n}=c_n$。又 $F(-z)=-F(z)$，故偶数次系数为零。
+借例1将 $z$ 换为 $\ii z$、参数取2，得到
+$e^{\ii(z+1/z)}=\sum J_n(2)\ii^nz^n$。
+与 $e^{-\ii(z+1/z)}$ 相减除以 $2\ii$，
+得 $c_n=J_n(2)\sin(n\pi/2)$（全部整数 $n$）。
+因此整个去心平面上
+\[
+ F(z)=\sum_{k\ge0}(-1)^kJ_{2k+1}(2)
+                     (z^{2k+1}+z^{-2k-1}) .
+\]
+原解积分首行漏归一化因子，此处明确系数公式。
+
+\paragraph{例3　二阶极点的直接系数}
+$e^z/z^2$ 在 $0<|z|<\infty$ 全纯，
+由 Cauchy 高阶公式，
+$c_n=(n+2)!^{-1}$（$n\ge-2$），$c_n=0$（$n<-2$）。
+亦可直接除指数级数以 $z^2$：
+\[
+ \frac{e^z}{z^2}=\frac1{z^2}+\frac1z+\frac12+
+                         \frac z6+\frac{z^2}{24}+\cdots .
+\]
+中心为二阶极点，主部恰含两项。
+
+\paragraph{例4　外域有界函数的负幂展开}
+若 $f$ 在 $|z|>R$ 全纯，并在 $|z|>R'\ge R$ 有界，
+令 $g(t)=f(1/t)$。它在 $0<|t|<1/R$ 全纯且0附近有界
+（$R=0$ 时外半径理解为无穷）。
+由可去奇点定理，或对负指标系数用
+$|c_{-m}|\le M\rho^m\to0$，知 $g$ 可补成全纯函数。
+其 Taylor 展开给
+$f(z)=\sum_{n\ge0}c_nz^{-n}$，$|z|>R$。
+原题结果中把外域写成 $|z|<R$，应改为大于号；
+$c_0=\lim_{z\to\infty}f(z)$。
+
+\paragraph{例5　以 $\ii$ 为中心的两种展开}
+令 $w=z-\ii$，$f=1/[w(w+\ii)^2]$。
+用 $(1+t)^{-2}=\sum_{n\ge0}(-1)^n(n+1)t^n$：
+\[
+ \begin{aligned}
+ 0<|w|<1:\quad f&=-\sum_{n\ge0}(n+1)\ii^n w^{n-1},\\
+ |w|>1:\quad f&=\sum_{n\ge0}(n+1)(-\ii)^n w^{-n-3}.
+ \end{aligned}
+\]
+内环首项 $-1/w$，外环首项 $1/w^3$。
+原解混用 $(1/z)'$ 与 $1/z^2$ 的符号，
+外环又误将 $(-\ii)^n$ 写成 $\ii^{2n}$。
+两式分别从 $w+\ii=\ii(1+w/\ii)$ 及 $w(1+\ii/w)$ 得出，
+可直接乘回分母核对。
+
+\paragraph{例6　同一极点、两个中心、四个环域}
+统一设 $w=z-a$，$b=5-a$。
+\[
+ \frac1{z-5}=
+ \begin{cases}
+ -\displaystyle\sum_{n\ge0}w^n/b^{n+1},&|w|<|b|,\\
+ \displaystyle\sum_{n\ge0}b^n/w^{n+1},&|w|>|b|.
+ \end{cases}
+\]
+取 $a=3,b=2$ 即前两问；取 $a=1,b=4$ 即后两问。
+中心不是奇点，内盘含中心也成立。
+第四问外域必须是 $|z-1|>4$，原解末行误写为大于1。
+判断应以几何比的模小于1为准，而非机械提取某一因子。
+
+\paragraph{例7　五次单位根与外极点}
+在 $1<|z|<3$，利用
+\[
+ f=\frac1{242}\left[\frac1{z-3}
+       -\frac{z^4+3z^3+9z^2+27z+81}{z^5-1}\right],
+\]
+其中 $242=3^5-1$，可由通分检验。
+故
+\[
+ f=-\frac1{242}\sum_{n\ge0}
+ \left[\sum_{j=0}^4\frac{3^j}{z^{5n+j+1}}+
+                         \frac{z^n}{3^{n+1}}\right].
+\]
+原文中间负幂系数漏3，末项 $z^n$ 又误为 $z^4$。
+另可直接乘
+$\sum_{n\ge0}z^{-5n-5}$ 与 $-\sum_{m\ge0}z^m/3^{m+1}$，
+内闭环上绝对收敛；上述部分分式给更清楚的系数分离。
+
+\paragraph{例8　共轭极点及实极点的符号}
+正确分解为
+\[
+ \frac1{(z^2+1)(z-2)}
+ =\frac1{5(z-2)}-\frac{z+2}{5(z^2+1)} .
+\]
+原解第一行三项符号整体相反。
+定义
+$H(z)=-\frac15\sum_{n\ge0}(-1)^n
+          (z^{-2n-1}+2z^{-2n-2})$（$|z|>1$）。
+于是
+\[
+ f=\begin{cases}
+ H(z)-\displaystyle\frac15\sum_{n\ge0}\frac{z^n}{2^{n+1}},
+                                  &1<|z|<2,\\
+ H(z)+\displaystyle\frac15\sum_{n\ge0}2^nz^{-n-1},&|z|>2.
+ \end{cases}
+\]
+外域中 $z^{-1}$、$z^{-2}$ 项均抵消，首项 $z^{-3}$，
+与原有理式在无穷远的阶数一致。
+
+\paragraph{例9　两个任意复极点}
+设 $|a|<|b|$，从
+$f=(1/(z-a)-1/(z-b))/(a-b)$ 出发。
+\[
+ \begin{aligned}
+ |a|<|z|<|b|:\quad f
+ &=\frac1{a-b}\sum_{n\ge0}
+       \left(a^nz^{-n-1}+\frac{z^n}{b^{n+1}}\right),\\
+ |z|>|b|:\quad f
+ &=\frac1{a-b}\sum_{n\ge0}(a^n-b^n)z^{-n-1}.
+ \end{aligned}
+\]
+外域第一项抵消、第二项为 $z^{-2}$。
+原解外域中间行误将两分式相减写成相加。
+若 $a=0$，第一环成为去心盘，$a^0=1$ 保留 $z^{-1}$ 项。
+
+\paragraph{例10　相对中心不同的三个环域}
+令 $w=z-\ii$，则 $1/(1+z^2)=1/[w(w+2\ii)]$。
+\[
+ \begin{array}{ll}
+ 0<|w|<2:&\displaystyle\sum_{n\ge0}
+             \frac{(-1)^nw^{n-1}}{(2\ii)^{n+1}},\\
+ |w|>2:&\displaystyle\sum_{n\ge0}(-2\ii)^nw^{-n-2},\\
+ |z|>1:&\displaystyle\sum_{n\ge0}(-1)^nz^{-2n-2}.
+ \end{array}
+\]
+各式均由提取较大模因子后展开几何级数得到，
+前两式以 $\ii$ 为中心，第三式以0为中心，不能混用系数。
+
+\paragraph{例11　分式在两个中心的展开}
+$f=1/(z-2)-2/(z^2+1)$。
+在 $1<|z|<2$，
+\[
+ f=-\sum_{n\ge0}z^n/2^{n+1}
+       +2\sum_{n\ge0}(-1)^{n+1}z^{-2n-2}.
+\]
+令 $w=z-2$，$-2/(z^2+1)=\ii[(z-\ii)^{-1}-(z+\ii)^{-1}]$，
+所以在 $0<|w|<\sqrt5$，
+\[
+ f=\frac1w+\ii\sum_{n\ge0}(-1)^n
+       \left[\frac1{(2-\ii)^{n+1}}-\frac1{(2+\ii)^{n+1}}\right]w^n .
+\]
+两极点距新中心均 $\sqrt5$；常数项 $-2/5$，
+与 $-2/(2^2+1)$ 相符。原解中间误写 $z+2$ 为中心变量。
+
+\paragraph{例12　无穷远的指数复合}
+令 $t=1/z$，$g(t)=e^{1/(1+2t)}$。
+由第三节例12代换 $z\mapsto-2t$，
+\[
+ f(z)=e\left(1-\frac2z+\frac6{z^2}
+                         -\frac{52}{3z^3}+\frac{146}{3z^4}+\cdots\right),
+ \quad |z|>2 .
+\]
+全部系数由该例递推乘 $(-2)^n$ 得到。
+原解二阶导数第一项的分母应为 $(1+2t)^3$；
+该域内 $g$ 在0解析，$t=-1/2$ 为本性奇点，半径 $1/2$。
+
+\paragraph{例13　另一指数函数的外域展开}
+设 $t=1/z$，$g(t)=\exp[-t/(1-t)]$。
+由 $(1-t)^2g'=-g$，
+若 $g=\sum a_nt^n$，则 $a_0=1,a_1=-1$，
+$(n+1)a_{n+1}=(2n-1)a_n-(n-1)a_{n-1}$。
+于是
+\[
+ e^{1/(1-z)}=1-\frac1z-\frac1{2z^2}-\frac1{6z^3}
+                    +\frac1{24z^4}+\frac{19}{120z^5}+\cdots,
+ \qquad |z|>1.
+\]
+这里 $z=1$ 的奇性限制外圆环，而非无穷远奇性；
+$g$ 在0取值1，所以无正幂项。
+
+\paragraph{例14　平移后的正弦本性奇点}
+令 $w=z-1$，$\sin(z/(z-1))=\sin(1+1/w)$。
+由整函数 Taylor 展开直接得到
+\[
+ f=\sum_{n\ge0}\frac{\sin(1+n\pi/2)}{n!}w^{-n}
+ =\sin1+\frac{\cos1}{w}-\frac{\sin1}{2w^2}
+                   -\frac{\cos1}{6w^3}+\cdots .
+\]
+对 $0<|w|<\infty$ 成立。
+原解三次负幂前误取正号，通项可避免错误。
+无限多个非零负幂说明 $z=1$ 是本性奇点。
+
+\paragraph{例15　对数乘积与可去中心}
+令 $w=z-1$，取 $\log(1-w)$ 在0值为0的支。
+因 $\log(1-w)/w=-\sum_{m\ge0}w^m/(m+1)$，
+与 $(1+w)^{-2}$ 相乘得
+\[
+ \frac{\log(2-z)}{z^2(z-1)}
+ =-\sum_{n\ge0}\left[\sum_{k=0}^n
+       \frac{(-1)^k(k+1)}{n-k+1}\right]w^n,\quad |w|<1 .
+\]
+最初几项为 $-1+3w/2-7w^2/3+\cdots$。
+内和必须是有限和，原解上限误写无穷。
+中心可去且补值 $-1$；边界 $w=1$ 是对数奇点。
+若改取对数支加 $2k\pi\ii$，则需额外展开
+$2k\pi\ii/[w(1+w)^2]$，$k\ne0$ 时中心成为简单极点。
+
+\paragraph{例16　余切的 Laurent 展开}
+$\cot z=\cos z/\sin z$ 在 $0<|z|<\pi$ 全纯，
+中心为简单极点，奇性使偶次系数全零。
+比较 $\sin z\cdot\cot z=\cos z$，
+先得 $b_{-1}=1$，再逐次求得
+$b_1=-1/3,b_3=-1/45,b_5=-2/945$，从而
+\[
+ \cot z=z^{-1}-z/3-z^3/45-2z^5/945+\cdots .
+\]
+利用第三节例21的 Bernoulli 生成式还可得完整通项：
+$\cot z=\ii+2\ii/(e^{2\ii z}-1)$，
+故
+$\cot z=z^{-1}+\sum_{n\ge1}(-1)^n 2^{2n}B_{2n}
+z^{2n-1}/(2n)!$。最近其余极点为 $\pm\pi$。
+
+\paragraph{例17　指数商的错误环域}
+$f=e^z/(e^z-1)$ 在 $z=2k\pi\ii$ 有简单极点（全部整数 $k$），
+故不能在题设整个 $0<|z|<\infty$ 上作一个 Laurent 展开。
+利用 $f=1+z^{-1}z/(e^z-1)$，在 $0<|z|<2\pi$，
+\[
+ f=\frac1z+\frac12+\frac z{12}-\frac{z^3}{720}
+                  +\frac{z^5}{30240}+\cdots .
+\]
+原文线性项 OCR 漏分数线，且错误扩大收敛域。
+其他圆环 $2m\pi<|z|<2(m+1)\pi$ 上有各自的展开，
+不可沿用上述系数。中心主部为 $1/z$。
+
+\paragraph{例18　用外域系数求四个积分}
+圆 $|z|=3$ 逆时针。因各有理式的所有极点都在圆内，
+外域展开中仅 $z^{-1}$ 项对积分有贡献。
+(1) $1/[z(z+2)]=z^{-2}-2z^{-3}+4z^{-4}+\cdots$，
+积分0。
+(2) $(z+2)/[z(z+1)]=z^{-1}+z^{-2}-z^{-3}+\cdots$，
+积分 $2\pi\ii$。
+(3) $1/[z(z+1)^2]=z^{-3}-2z^{-4}+3z^{-5}+\cdots$，
+积分0。
+(4) 字面 $1/[(z+1)(z+2)]$ 以 $z^{-2}$ 起始，积分0；
+原解添入分子 $z$，若按此候选题面，外域展开
+$z^{-1}-3z^{-2}+7z^{-3}+\cdots$，积分 $2\pi\ii$。
+也可通过 $zf(z)$ 在无穷远的极限直接得到 $c_{-1}$，
+不必展开全部系数。
+
+\paragraph{例19　任意闭路的积分与绕数}
+在 $0<|z|<1$，$\sum_{n=-2}^\infty z^n=z^{-2}+z^{-1}+1/(1-z)$。
+对严格位于单位盘内且不经过0的逐段光滑闭路 $C$，
+第一、三项有原函数，故
+\[
+ \oint_C\left(\sum_{n=-2}^\infty z^n\right)\mathrm dz
+ =2\pi\ii\operatorname{Ind}(C,0).
+\]
+若 $C$ 为正向简单闭曲线且包围0，值为 $2\pi\ii$；
+不包围0则为0，反向包围则为 $-2\pi\ii$。
+原解错误改用单位圆，那里原级数通项不趋0，
+也遗漏了包围条件。
+
+\subsection{Laurent 级数的证明与 Fourier 联系}
+\paragraph{例20　无穷远处对数的单值障碍}
+若 $\log[1/(z-1)]$ 在整个 $|z|>R$（$R>1$）
+有单值全纯支 $L$，则 $e^L=1/(z-1)$，
+求导给 $L'=-1/(z-1)$。
+然而对任意 $\rho>R$ 的逆时针圆，
+$\oint L'\mathrm dz=0$（$L$ 是原函数），
+而 $\oint-\mathrm dz/(z-1)=-2\pi\ii$，矛盾。
+因此不存在全外域单值支，不能在无穷远完整去心邻域
+展开为整数幂 Laurent 级数。选割线后可以写含 $\log z$ 的表达式，
+但不是完整圆环上的 Laurent 级数。
+此证明独立于特定主辐角割线。
+
+\paragraph{例21　两个实三角和}
+设实数 $|k|<1$，$\theta\in\R$。
+在单位圆上绝对一致收敛的几何级数给
+\[
+ \sum_{n\ge0} k^n e^{\ii(n+1)\theta}
+ =\frac{e^{\ii\theta}}{1-ke^{\ii\theta}}
+ =\frac{\cos\theta-k+\ii\sin\theta}
+        {1-2k\cos\theta+k^2}.
+\]
+比较实虚部即得
+\[
+ \sum_{n\ge0}k^n\cos((n+1)\theta)
+   =\frac{\cos\theta-k}{1-2k\cos\theta+k^2},
+ \quad
+ \sum_{n\ge0}k^n\sin((n+1)\theta)
+   =\frac{\sin\theta}{1-2k\cos\theta+k^2}.
+\]
+分母为 $|1-ke^{\ii\theta}|^2>0$。
+原文外域条件应为 $|z|>|k|$，不能省略 $k$ 的模。
+
+\paragraph{例22　双曲余弦的对称系数}
+$F(z)=\cosh(z+1/z)$ 在去心平面全纯，
+满足 $F(1/z)=F(z)$、$F(-z)=F(z)$。
+由 Laurent 唯一性，$c_{-n}=c_n$ 且奇指标系数为0。
+单位圆系数公式给
+$c_n=\pi^{-1}\int_0^\pi\cos(n\theta)\cosh(2\cos\theta)\mathrm d\theta$，
+故
+$F=c_0+\sum_{n\ge1}c_n(z^n+z^{-n})$。
+另由 $e^{z+1/z}$ 的乘积展开，
+对偶数 $n\ge0$，
+$c_n=\sum_{k\ge0}1/[k!(n+k)!]$；
+奇数 $n$ 为0，负指标由对称性确定。
+这补齐原解未明确证明的系数对称及奇偶性质。
+
+\paragraph{例23　单位圆上的 Fourier 级数}
+设 $f$ 在某个含单位圆的开环 $r<|z|<R$ 全纯，
+$r<1<R$。Laurent 级数在单位圆绝对一致收敛，
+取 $z=e^{\ii\theta}$ 得
+\[
+ f(e^{\ii\theta})=\sum_{n\in\mathbb Z}c_ne^{\ii n\theta},
+ \qquad
+ c_n=\frac1{2\pi}\int_{-\pi}^\pi
+          f(e^{\ii\theta})e^{-\ii n\theta}\mathrm d\theta .
+\]
+这正是复 Fourier 级数。令 $a_0=2c_0$，
+$a_n=c_n+c_{-n}$，$b_n=\ii(c_n-c_{-n})$，则
+$f(e^{\ii\theta})=a_0/2+\sum_{n\ge1}
+(a_n\cos n\theta+b_n\sin n\theta)$，
+且
+\[
+ a_n=\frac1\pi\int_{-\pi}^\pi f(e^{\ii\theta})\cos n\theta\,\mathrm d\theta,\quad
+ b_n=\frac1\pi\int_{-\pi}^\pi f(e^{\ii\theta})\sin n\theta\,\mathrm d\theta .
+\]
+原解 $b_n$ 的指数差写成两个相同指数，须分别为负、正指数。
+$f$ 可为复值，故 $a_n,b_n$ 不必为实数；
+仅当边界函数取实值时有 $c_{-n}=\bar c_n$。
+进一步取 $r<\rho_1<1<\rho_2<R$，Cauchy 估计给
+$|c_n|\le M_2\rho_2^{-n}$、$|c_{-n}|\le M_1\rho_1^n$（$n>0$），
+所以 Fourier 系数双侧指数衰减，级数绝对一致收敛。
 
 \end{document}
