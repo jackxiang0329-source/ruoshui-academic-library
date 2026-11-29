@@ -1886,29 +1886,563 @@ $T=(z-a)/(z-b)$ 将两边界变为过0的直线；
 左图为相交单位圆的等比例示意；右侧着色仅示角域局部。
 
 \chapter{复变函数的积分}
-\section{柯西公式（先行重构片段）}
-% 分卷4第1—105行
-若 $\Gamma$ 为正向分段光滑简单闭曲线，$f$ 在闭域邻域解析，
-则 $z$ 在内部时
+\section{复变函数的积分}
+% source.md 5059--5492，例1--6
+设 $\Gamma:z=z(t)$（$a\le t\le b$）为有向分段光滑曲线，
+$f$ 在曲线上连续。积分为有限分割和
+$\sum_{k=1}^n f(\xi_k)(z_k-z_{k-1})$ 在子弧最大长度趋0时的极限，
+而非原文误写的无限求和。若曲线自交，应沿参数顺序取采样点。
+由一致连续性及弧长有限性可证极限存在，且
 \[
- f(z)=\frac1{2\pi\ii}\oint_\Gamma\frac{f(\xi)}{\xi-z}\,d\xi.
+ \int_\Gamma f(z)\,\mathrm dz
+ =\int_a^b f(z(t))z'(t)\,\mathrm dt
+ =\int_\Gamma(u\,\mathrm dx-v\,\mathrm dy)
+   +\ii\int_\Gamma(v\,\mathrm dx+u\,\mathrm dy).
 \]
-若 $z$ 在外部，积分为零；在曲线上须另行讨论。
-对于多连通域，边界取使区域始终位于左侧的方向。
-更一般地，若 $\varphi$ 在有限分段光滑曲线 $\Gamma$ 上连续，定义
+积分具有线性性、路径拼接可加性及反向变号性。
+由实积分的三角不等式得
+$|\int_\Gamma f\,\mathrm dz|\le\int_\Gamma|f|\,\mathrm ds\le ML$，
+其中 $M=\max_\Gamma|f|$、$L$ 为曲线长度。
+若 $w=\phi(z)$ 在曲线邻域全纯，链式法则给
+$\int_{\phi\circ\Gamma} g(w)\,\mathrm dw
+=\int_\Gamma g(\phi(z))\phi'(z)\,\mathrm dz$，
+像曲线按复合参数取方向及重数。
+实标量积分中值定理不能直接推广为复值等式，
+例如 $\int_0^{2\pi}e^{\ii t}\,\mathrm dt=0$，但被积函数不为0。
+
+Darboux 型估计：若 $p$ 非负可积、$\int_a^bp>0$，
+$F$ 连续，则存在 $\xi\in[a,b]$ 使
 \[
-F(z)=\frac1{2\pi\ii}\int_\Gamma\frac{\varphi(\xi)}{\xi-z}\,d\xi,
-\quad z\notin\Gamma.
+ \int_a^b p(t)F(t)\,\mathrm dt
+ =\lambda F(\xi)\int_a^bp(t)\,\mathrm dt,\qquad |\lambda|\le1 .
 \]
-在曲线补集的每个连通分支，$F$ 解析，且
+因为加权平均的 $|F|$ 介于其最小、最大值之间，
+由连续性选 $\xi$，再由三角不等式取 $\lambda$。
+若平均模为0，原积分为0，取 $\lambda=0$ 即可，
+无需除以0。若 $p$ 几乎处处正，可取内点 $\xi$：
+非常值模函数的加权平均严格介于极值之间，常值则任选内点。
+沿线段应用同一估计并吸收方向相位，
+若 $F'=g$，则 $F(b)-F(a)=\lambda g(\xi)|b-a|$；
+原文左端误把 $F(a)$ 写成 $F'(a)$。
+
+\paragraph{例1　实部函数沿三种路径的积分}
+(1) $z=(2+\ii)t,0\le t\le1$，$\operatorname{Re}z=2t$，
+故积分 $(2+\ii)\int_0^1 2t\,\mathrm dt=2+\ii$。
+(2) 线段 $z=z_1+(z_2-z_1)t$，得到
 \[
-F^{(n)}(z)=\frac{n!}{2\pi\ii}\int_\Gamma
-\frac{\varphi(\xi)}{(\xi-z)^{n+1}}\,d\xi.
+ \int_{[z_1,z_2]}\operatorname{Re}z\,\mathrm dz
+ =\tfrac12(z_2-z_1)\operatorname{Re}(z_1+z_2).
 \]
-理由是在任意紧子集上，$|\xi-z|$ 有统一正下界，
-差商及各阶导数核可在积分号内取极限。
-Morera 定理只需连续函数在域内每个闭三角形边界积分为零；
-局部圆盘内构造原函数即可，不要求整个区域单连通。
+原式多出虚数单位，实部线性项也一度误写加号。
+(3) 正向圆 $z=re^{\ii t}$，$0\le t\le2\pi$，
+积分为 $\ii r^2\int_0^{2\pi}\cos t\,e^{\ii t}\mathrm dt
+=\pi\ii r^2$。反向取负号。
+亦可用 $\operatorname{Re}z=(z+\bar z)/2$、
+圆上 $\bar z=r^2/z$ 验算。
+
+\paragraph{例2　半圆环边界上的非全纯积分}
+按原解实际使用的函数，分子分母应为 $z/\bar z$
+（字面 $z/z$ 的闭路积分为0）。
+取上半圆环 $1<|z|<2,\operatorname{Im}z>0$ 的正向边界。
+外圆弧 $2\to-2$ 上 $z/\bar z=z^2/4$，
+积分 $[z^3/12]_{2}^{-2}=-4/3$；
+内圆弧 $-1\to1$ 上 $z/\bar z=z^2$，
+积分 $[z^3/3]_{-1}^1=2/3$。
+两实轴线段 $-2\to-1$、$1\to2$ 上被积函数为1，
+各贡献1。总和为 $4/3$，原解末尾加法正确，
+但须补回分母共轭。反向边界为 $-4/3$。
+\begin{center}
+\begin{tikzpicture}[scale=.95,>=stealth]
+\fill[blue,opacity=.13] (2,0) arc[start angle=0,end angle=180,radius=2]
+ --(-1,0) arc[start angle=180,end angle=0,radius=1]--cycle;
+\draw[->] (-2.4,0)--(2.45,0) node[right]{$x$};
+\draw[->] (0,-.35)--(0,2.4) node[above]{$y$};
+\draw[blue,thick,->] (2,0) arc[start angle=0,end angle=90,radius=2];
+\draw[blue,thick] (0,2) arc[start angle=90,end angle=180,radius=2];
+\draw[blue,thick,->] (-1,0) arc[start angle=180,end angle=90,radius=1];
+\draw[blue,thick] (0,1) arc[start angle=90,end angle=0,radius=1];
+\draw[blue,thick,->] (-2,0)--(-1,0);
+\draw[blue,thick,->] (1,0)--(2,0);
+\foreach \x in {-2,-1,1,2}{\node[below] at (\x,0){$\x$};}
+\end{tikzpicture}
+\end{center}
+图按原解给定的半径和方向独立绘制。
+
+\paragraph{例3　单位圆上的距离弧长积分}
+$|e^{\ii t}-1|=2|\sin(t/2)|$，$\mathrm ds=\mathrm dt$，
+故 $\int_{|z|=1}|z-1|\mathrm ds
+=4\int_0^\pi\sin u\,\mathrm du=8$。
+弧长积分不随定向改变。
+
+\paragraph{例4　分母模的反三角估计}
+$R>0,|a|\ne R$。圆上
+$|z-a||z+a|=|z^2-a^2|\ge|R^2-|a|^2|>0$，
+故
+$\int_{|z|=R}\mathrm ds/(|z-a||z+a|)
+\le2\pi R/|R^2-|a|^2|$。
+若 $a=0$ 等号成立；若 $a\ne0$，除离散方向外不等式严格，
+故积分严格小于右端。
+
+\paragraph{例5　Jordan 引理及平移边界}
+设 $m>0$，$f$ 在 $|z|\ge R_0,\operatorname{Im}z\ge a$ 内连续，
+且在该集合内一致地随 $|z|\to\infty$ 趋0。
+令 $\Gamma_R=\{|z|=R,\operatorname{Im}z\ge a\}$，
+$M_R=\sup_{\Gamma_R}|f|\to0$。
+在上半圆部分，由 $\sin t\ge2t/\pi$（$0\le t\le\pi/2$）得
+\[
+ R M_R\int_0^\pi e^{-mR\sin t}\,\mathrm dt
+ \le\frac{\pi M_R}{m}(1-e^{-mR})\to0 .
+\]
+若 $a\ge0$，只取上半圆的子弧，上式仍为上界，
+此处不需在域外评价 $f$。
+若 $a<0$，多出的两小弧长度各为
+$R\arcsin(|a|/R)\to|a|$，且 $|e^{\ii mz}|\le e^{-ma}$，
+其积分模也趋0。于是 $\int_{\Gamma_R}e^{\ii mz}f(z)\mathrm dz\to0$。
+原文一处把上半圆积分极限误写成1，应为0。
+指数因子的频率必须同一正数 $m$；对负频率应改用下半平面。
+
+\paragraph{例6　圆周积分的连续极限}
+若 $f$ 在闭单位盘连续，$0<\rho<1$ 时
+$I(\rho)=\int_{|z|=\rho}f(z)\mathrm dz=0$，
+则由统一参数
+\[
+ |I(1)-I(\rho)/\rho|
+ \le 2\pi\sup_t|f(e^{\ii t})-f(\rho e^{\ii t})|\to0 .
+\]
+故 $I(1)=0$，无需解析性。
+同理若 $f$ 在 $a$ 邻域连续，
+$\int_{|z-a|=r}f(z)\mathrm dz/(z-a)
+=\ii\int_0^{2\pi}f(a+re^{\ii t})\mathrm dt\to2\pi\ii f(a)$。
+这只给小圆极限；尚不能推出任意固定半径的柯西公式。
+
+\section{柯西定理}
+% source.md 5493--5717，例7--10
+Cauchy--Goursat 定理：单连通域内全纯函数沿任意分段光滑闭路
+积分为0，不要求预先假设导数连续。
+更一般地，若有限个内边界围成的孔洞互不相交，
+$f$ 在区域闭包的邻域全纯，则外边界逆时针、
+内边界顺时针的总积分为0；若只在域内全纯、闭包连续，
+可在适当的分段光滑 Jordan 边界条件下以内逼近取极限。
+不能仅说几条闭曲线在某域中，就断定它们之间整个区域无奇点。
+若连续函数在连通开域内所有闭路积分为0，
+固定起点的路径积分定义原函数 $F$，
+因为局部短直线给
+$(F(z+h)-F(z))/h=\int_0^1 f(z+th)\mathrm dt\to f(z)$。
+反向由链式法则 $\int_\Gamma F'(z)\mathrm dz=F(b)-F(a)$。
+因此单连通域内全纯函数有全域原函数，
+一般域则以全部闭路周期消失为充要条件。
+整数 $n\ne-1$ 时 $(z-a)^n$ 有原函数
+$(z-a)^{n+1}/(n+1)$，负幂须排除 $a$；
+非整数幂还需相容解析支。
+
+\paragraph{例7　部分分式及复闭路}
+$\frac1{z(3z+1)}=\frac1z-\frac1{z+1/3}$。
+正向 $|z|=1/6$ 仅包围0，积分 $2\pi\ii$；
+正向 $|z|=1$ 包围两极点，挖去两个小圆后，
+各积分分别 $2\pi\ii,-2\pi\ii$，故总积分0。
+圆半径恰为 $1/3$ 时有边界极点，普通积分不定义。
+
+\paragraph{例8　整数幂闭路积分与绕数}
+任意避开 $a$ 的分段光滑闭路 $\Gamma$，有
+\[
+ \int_\Gamma(z-a)^n\,\mathrm dz=
+ \begin{cases}
+ 0,&n\ne-1,\\
+ 2\pi\ii\operatorname{Ind}(\Gamma,a),&n=-1.
+ \end{cases}
+\]
+第一式用原函数，第二式用沿路径连续选取对数，
+其增量为 $2\pi\ii$ 乘绕数。
+简单闭路逆时针时，内部点绕数1、外部点0；
+顺时针时内部点绕数 $-1$，故原题缺正向条件。
+若路径经过 $a$ 且 $n<0$，普通积分无定义。
+
+\paragraph{例9　星形区域的边界积分}
+按原文的严格径向星形条件，设中心0、边界分段光滑且有界，
+每条射线的边界半径为 $r(t)>0$，
+$\rho\Gamma\subset G$（$0<\rho<1$）。
+$f$ 在 $G$ 内全纯、闭包连续，星形域单连通，
+故 $\int_{\rho\Gamma} f\,\mathrm dz=0$。
+变量代换及除以 $\rho$ 给 $\int_\Gamma f(\rho z)\mathrm dz=0$。
+因闭包紧，$f(\rho z)\to f(z)$ 在 $\Gamma$ 一致，
+所以 $\int_\Gamma f(z)\mathrm dz=0$。
+一般星形开集的边界不必光滑，径向边界也未必满足上述严格条件，
+须保留原题关于可积边界及径向缩入的假设。
+
+\paragraph{例10　反正切积分的路径依赖}
+取任意从0到1且避开 $\pm\ii$ 的路径 $\gamma$，
+以实线段反向拼成闭路 $\Gamma=\gamma-[0,1]$。
+部分分式
+$1/(1+z^2)=(1/(2\ii))[(z-\ii)^{-1}-(z+\ii)^{-1}]$，
+由例8得
+\[
+ \int_\gamma\frac{\mathrm dz}{1+z^2}
+ =\frac\pi4+\pi\bigl(\operatorname{Ind}(\Gamma,\ii)
+                     -\operatorname{Ind}(\Gamma,-\ii)\bigr).
+\]
+两个绕数的差为任意整数（可在路径前拼入适当方向的小闭路），
+故全部积分值为 $\pi/4+k\pi$。不能只对非闭路径直接定义绕数。
+
+\section{柯西公式}
+% source.md 5718--6148，例11--17；合并既有柯西型积分片段
+若 $\Gamma$ 为有界 Jordan 域正向分段光滑边界，
+$f$ 在闭域邻域全纯，则
+\[
+ f(z)=\frac1{2\pi\ii}\int_\Gamma\frac{f(\xi)}{\xi-z}\,\mathrm d\xi
+ \quad(z\text{ 在内部}).
+\]
+证明：挖去以 $z$ 为中心的小圆，用复闭路定理将外边界积分
+化到小圆，再由例6取极限。外部点时积分为0，
+边界点须另讨论；多连通域须采用外正内负的总边界。
+若全纯函数仅在闭域上连续，在适当 Jordan 边界下可用边界
+内逼近的柯西公式，不能要求穿过边界奇点直接代入。
+
+更一般地，$\Gamma$ 为有限分段光滑曲线，
+$\varphi$ 在其上连续，定义
+\[
+ F(z)=\frac1{2\pi\ii}\int_\Gamma
+       \frac{\varphi(\xi)}{\xi-z}\,\mathrm d\xi,\qquad z\notin\Gamma .
+\]
+在曲线补集每个连通分支上全纯，并且
+\[
+ F^{(n)}(z)=\frac{n!}{2\pi\ii}\int_\Gamma
+         \frac{\varphi(\xi)}{(\xi-z)^{n+1}}\,\mathrm d\xi .
+\]
+证明：对任一紧子集，$|\xi-z|$ 有统一正下界；
+差商与逐阶微分核一致收敛，故可在积分号内取极限。
+柯西公式为特例，故全纯函数任意阶导数均全纯。
+Morera 定理：若 $f$ 在开域连续，且对每个闭三角形
+及其内部均包含于域的情形有 $\int_{\partial T} f\,\mathrm dz=0$，
+则 $f$ 全纯。证明只需在小圆盘中用三角形积分为0
+构造局部原函数，再用全纯函数的高阶可导性。
+不需要全域单连通，也不要求任意绕孔闭路积分均为0；
+例如去心平面的 $1/z$ 全纯但绕0积分非零。
+
+\paragraph{例11　两个极点及指数冲突}
+源题分母一处为 $z(1-z)^8$，原解主线却按 $z(1-z)^3$。
+统一设 $m\ge1$ 为整数。对正向简单闭路，
+归一化积分 $I=(2\pi\ii)^{-1}\int_\Gamma e^z/[z(1-z)^m]\,\mathrm dz$
+的0点贡献为1（若包围0）。
+1点贡献由柯西导数公式为
+\[
+ C_m=\frac{(-1)^m}{(m-1)!}
+ \left.\frac{\mathrm d^{m-1}}{\mathrm dz^{m-1}}\frac{e^z}{z}\right|_{z=1}
+ =-e\sum_{j=0}^{m-1}\frac{(-1)^j}{j!}.
+\]
+后一式来自 $e^{1+t}/(1+t)$ 的 $t^{m-1}$ 系数。
+所以两点均在外、仅0在内、仅1在内、两点均在内时，
+分别为 $0,1,C_m,1+C_m$。
+$m=3$ 时 $C_3=-e/2$；$m=8$ 时 $C_8=-103e/280$。
+两种指数给出不同结果，待原页确定；一般闭路按绕数加权。
+
+\paragraph{例12　圆周距离平方倒数}
+在 $|z|=2$ 上，$\bar z=4/z$，
+正向时 $\mathrm ds=2\,\mathrm dz/(\ii z)$，故
+\[
+ I=\int_{|z|=2}\frac{\mathrm ds}{|z-1|^2}
+ =2\ii\int_{|z|=2}\frac{\mathrm dz}{(z-1)(z-4)}
+ =\frac{4\pi}3 .
+\]
+最后仅1在圆内，部分分式系数 $-1/3$。
+原积分为弧长积分，反向仍同值；转为复积分时要相应调整符号。
+亦可由实积分 $\int_0^{2\pi}2/(5-4\cos t)\mathrm dt$ 验证。
+
+\paragraph{例13　共轭柯西积分的两种题意}
+原题共轭横线覆盖整个分式，但原解后半部分实际使用
+仅共轭分子的核。设 $f$ 在闭单位盘邻域全纯、$|z|\ne1$。
+先按原解定义
+$J(z)=(2\pi\ii)^{-1}\int_{|\xi|=1}
+\overline{f(\xi)}/(\xi-z)\,\mathrm d\xi$。
+圆上 $\bar\xi=1/\xi,\mathrm d\bar\xi=-\xi^{-2}\mathrm d\xi$，
+故
+\[
+ \overline{J(z)}
+ =\frac1{2\pi\ii}\int_{|\xi|=1}
+        \frac{f(\xi)}{\xi(1-\bar z\xi)}\,\mathrm d\xi.
+\]
+当 $|z|<1$，只有0在内，结果 $J(z)=\overline{f(0)}$；
+当 $|z|>1$，分解核为 $1/\xi-1/(\xi-1/\bar z)$，
+故 $J(z)=\overline{f(0)-f(1/\bar z)}$。
+原式内参数应为 $1/\bar z$ 而非 $1/z$。
+若严格按字面定义
+$I(z)=(2\pi\ii)^{-1}\int_{|\xi|=1}
+\overline{f(\xi)/(\xi-z)}\,\mathrm d\xi$，
+则共轭后为 $f(\xi)/[\xi^2(\xi-z)]$ 的归一化积分，从而
+\[
+ \overline{I(z)}=
+ \begin{cases}
+ [f(z)-f(0)-zf'(0)]/z^2,&0<|z|<1,\\
+ f''(0)/2,&z=0,\\
+ -f(0)/z^2-f'(0)/z,&|z|>1.
+ \end{cases}
+\]
+这是由0的二阶极点与 $z$ 处简单极点的局部系数直接得到。
+例如 $f=1,z=0$，字面积分为0而原解公式为1，
+足以区分二者。$|z|=1$ 一般有边界奇点，
+不能无条件纳入第一种结论；原页待核。
+
+\paragraph{例14　以实部控制中心导数}
+令 $g(t)=f(z_0+re^{\ii t})$，$u(t)=\operatorname{Re}g(t)$。
+柯西导数公式给
+$f'(z_0)=(2\pi r)^{-1}\int_0^{2\pi}g(t)e^{-\ii t}\mathrm dt$。
+柯西定理给 $\int_0^{2\pi}g(t)e^{\ii t}\mathrm dt=0$，
+共轭后与前式相加：
+\[
+ f'(z_0)=\frac1{\pi r}\int_0^{2\pi}u(t)e^{-\ii t}\,\mathrm dt.
+\]
+因 $|u|\le M$，得到题给 $|f'(z_0)|\le2M/r$。
+原式遗漏圆心平移及指数变量。
+进一步令 $\theta=\arg f'(z_0)$，取旋转后的实部，
+可得 $|f'(z_0)|\le(M/\pi r)\int_0^{2\pi}
+|\cos(t+\theta)|\mathrm dt=4M/(\pi r)$，这是更强的估计。
+
+\paragraph{例15　余弦整数次幂积分}
+在单位圆 $z=e^{\ii t}$ 上，
+$\int (z+1/z)^n\,\mathrm dz/z=2^n\ii\int_0^{2\pi}\cos^nt\,\mathrm dt$。
+二项式展开为 $\sum_{j=0}^n\binom nj z^{n-2j-1}$，
+只有 $n=2j$ 的项贡献 $2\pi\ii$。
+故对 $m\ge1$，
+\[
+ \int_0^{2\pi}\cos^{2m}t\,\mathrm dt
+ =2\pi\,4^{-m}\binom{2m}{m}
+ =2\pi\frac{(2m-1)!!}{(2m)!!},\qquad
+ \int_0^{2\pi}\cos^{2m-1}t\,\mathrm dt=0 .
+\]
+$m=0$ 的偶次公式按 $(-1)!!=0!!=1$ 仍成立。
+原二项式第二阶系数误用了 $2m+1$。
+
+\paragraph{例16　无界域的柯西公式}
+设 $G$ 是有界 Jordan 域，$\Gamma$ 为其正向分段光滑边界，
+$f$ 在外域全纯并连续到 $\Gamma$，
+且 $f(\xi)\to A$（$|\xi|\to\infty$）。
+作以 $z$ 为中心的充分大圆 $C_R$ 包围 $\bar G$。
+由估计
+\[
+ \left|\frac1{2\pi\ii}\int_{C_R}
+          \frac{f(\xi)-A}{\xi-z}\,\mathrm d\xi\right|
+ \le\sup_{C_R}|f-A|\to0
+\]
+可知大圆柯西积分趋 $A$，原文极限式漏分母。
+外域环形截断边界为 $C_R-\Gamma$。
+若 $z$ 在外域，用柯西公式；若在 $G$ 内，用柯西定理，
+故
+\[
+ \frac1{2\pi\ii}\int_\Gamma\frac{f(\xi)}{\xi-z}\,\mathrm d\xi
+ =\begin{cases}A,&z\in G,\\ A-f(z),&z\notin\bar G.\end{cases}
+\]
+$f$ 在 $\Gamma$ 的连续边界值是积分有意义的必要补充条件。
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+\fill[blue,opacity=.10] (0,0) circle(2.35);
+\fill[white] (-.55,0) ellipse(.95 and .7);
+\draw[blue,thick,->] (2.35,0) arc[start angle=0,end angle=100,radius=2.35];
+\draw[blue,thick] (100:2.35) arc[start angle=100,end angle=360,radius=2.35];
+\draw[red,thick,->] (.4,0) arc[start angle=0,end angle=-150,x radius=.95,y radius=.7];
+\draw[red,thick] (-.55,0) ellipse(.95 and .7);
+\fill (0,0) circle(1.6pt) node[below right]{$z$};
+\node at (-.85,.2) {$G$};
+\node[above] at (1,2.1) {$C_R$};
+\node[below] at (-.55,-.72) {$-\Gamma$};
+\end{tikzpicture}
+\end{center}
+图中 $z$ 示意位于大圆中心；使用外域公式时 $z$ 必在孔外，
+孔内情形仅使用柯西定理。
+
+\paragraph{例17　连续函数跨线段的解析性}
+设 $f$ 在开域连续，除某条线段外全纯。
+取线段所在直线附近的闭小圆盘完全包含于域，
+该直线切成两半圆盘。在两个半圆盘内全纯、
+各自闭包连续；对任一不在直径上的盘内点 $z$，
+一个半盘的柯西积分为 $f(z)$，另一半盘为0。
+相加时直径的反向积分抵消，得
+$f(z)=(2\pi\ii)^{-1}\int_{\partial D}f(\xi)/(\xi-z)\,\mathrm d\xi$。
+两边在整个盘连续，故等式延伸至直径；
+右边为柯西型积分，在盘内全纯。
+另一证：将任意闭小三角形沿该直线分成有限多边形，
+每块内全纯、闭包连续，其边界积分为0；
+内部切割边方向相反而抵消，Morera 定理即给全纯性。
+原文由局部圆周积分为0跳到任意全域闭路为0，
+对非单连通域不成立，以上局部证明避免该漏洞。
+
+\section{习题四详解}
+% source.md 6149--6254，习题1--17
+\paragraph{习题1}
+(1) 每段用恒等式
+$z_{k-1}\Delta z_k=\frac12(z_k^2-z_{k-1}^2)-\frac12(\Delta z_k)^2$。
+平方余项总模不超过 $\max_k|\Delta z_k|$ 乘曲线长度，
+趋0；任取采样点造成的误差亦趋0。
+求和望远镜得 $\int_\Gamma z\,\mathrm dz=(z_2^2-z_1^2)/2$。
+(2) 正向单位圆 $z=a+e^{\ii t}$，
+参数公式给 $\int\mathrm dz/(z-a)=\ii\int_0^{2\pi}\mathrm dt=2\pi\ii$。
+若严格从分割定义出发，取左端点 $t_k$，
+每项为 $e^{\ii\Delta t_k}-1=\ii\Delta t_k+O((\Delta t_k)^2)$，
+余项和趋0，得到同一值。
+
+\paragraph{习题2}
+$\int_\Gamma\mathrm dz=z-z_0$ 为有向端点位移，
+$\int_\Gamma|\mathrm dz|=L$ 为弧长，
+$|\int_\Gamma\mathrm dz|=|z-z_0|$ 为弦长，故后者不超过弧长。
+若端点不同，等号当且仅当路径沿端点连线同向行进
+（允许停留）；端点相同则仅长度0时取等。
+
+\paragraph{习题3}
+计算 $\int_\Gamma y\,\mathrm dz$。
+(1) $z=(2+\ii)t$，积分为 $(2+\ii)/2$。
+(2) $z=e^{\ii t}$、$0\le t\le\pi$，则
+$\int_0^\pi(-\sin^2t+\ii\sin t\cos t)\mathrm dt=-\pi/2$。
+(3) $z=a+Re^{\ii t}$，$y=\operatorname{Im}a+R\sin t$，
+常数项积分为0，余项给 $-\pi R^2$。
+也可由 Green 定理 $\oint y\,\mathrm dx=-\operatorname{area}$、
+$\oint y\,\mathrm dy=0$ 核验正向圆。
+
+\paragraph{习题4}
+按正向上半单位盘边界，圆弧 $1\to-1$ 上
+$|z|\bar z\,\mathrm dz=\ii\,\mathrm dt$，积分 $\pi\ii$；
+直径 $-1\to1$ 上为 $|x|x\,\mathrm dx$，奇函数积分0。
+故总积分 $\pi\ii$，反向为 $-\pi\ii$。原题未明方向。
+
+\paragraph{习题5}
+按给定起点及连续开拓的对数值，令
+$z=s e^{\ii t},L(t)=L_0+\ii t$，$0\le t\le2\pi$。
+设 $m=n+1$，则
+\[
+ \int z^nL(z)\,\mathrm dz
+ =\begin{cases}
+ 2\pi\ii s^m/m,&m\ne0,\\
+ 2\pi\ii L_0-2\pi^2,&m=0 .
+ \end{cases}
+\]
+第一式由分部积分及 $e^{2\pi\ii m}=1$ 得，
+第二式直接积分。
+(1) $s=1,L_0=0$，分别为 $2\pi\ii/(n+1)$、$-2\pi^2$；
+(2) $s=-1,L_0=\pi\ii$，分别为
+$2\pi\ii(-1)^{n+1}/(n+1)$、$-4\pi^2$。
+不能把整圆上的连续开拓对数当成全域单值解析支。
+
+\paragraph{习题6}
+(1) 若 $f(x+\ii y)\to A$ 对 $0\le y\le h$ 一致，
+则 $\int_{\beta_x}f(z)\mathrm dz=\ii\int_0^h f(x+\ii y)\mathrm dy
+\to\ii Ah$。仅说逐点极限与 $y$ 无关并不够。
+反例 $f(x+\ii y)=x^2y e^{-xy}$（$x\ge1,0\le y\le h,h>0$），
+每个固定 $y$ 极限0，但
+$\int_0^h f(x+\ii y)\mathrm dy=1-(1+xh)e^{-xh}\to1$，
+故竖线积分趋 $\ii$。
+若有与 $x$ 无关的可积控制函数，亦可用支配收敛定理。
+(2) 若扇形域内 $zf(z)\to A$ 为真正的全域无穷远极限，
+则 $\int_{\Gamma_R} f(z)\mathrm dz
+=\ii\int_0^a Re^{\ii t}f(Re^{\ii t})\mathrm dt\to\ii Aa$，
+误差模至多 $a\sup_{\Gamma_R}|zf(z)-A|\to0$。
+只给逐射线极限同样不能直接交换积分与极限。
+
+\paragraph{习题7}
+部分分式
+$\frac{z}{(2z+1)(z-2)}
+=\frac1{10(z+1/2)}+\frac2{5(z-2)}$。
+正向单位圆仅包围 $-1/2$，由柯西定理和小圆积分，
+结果 $\pi\ii/5$。
+
+\paragraph{习题8}
+原题仅假设右端 $x\to+\infty$ 衰减，不足以保证水平移线。
+反例取 $h=\pi$、整函数 $f(z)=e^{-z}\exp(-e^{-z})$，
+右端在闭带一致趋0，实轴积分用 $t=e^{-x}$ 得
+$\int_{-\infty}^\infty f(x)\mathrm dx=\int_0^\infty e^{-t}\mathrm dt=1$，
+但 $f(x+\pi\ii)=-e^{-x}\exp(e^{-x})$，
+其左端积分发散。
+正确充分条件是在两端 $x\to\pm\infty$ 的竖线积分均趋0，
+例如对 $0\le y\le h$ 一致衰减。
+矩形 $[-A,B]\times[0,h]$ 的边界积分为0，
+将上边反向移至等式另一侧，再令 $A,B$ 各自趋无穷，
+即得上边积分存在且等于下边积分。
+也须假设函数在闭带邻域全纯或内全纯且边界连续。
+
+\paragraph{习题9}
+将习题7的被积函数写为
+$g(z)/(z+1/2)$，$g(z)=z/[2(z-2)]$ 在闭单位盘全纯。
+柯西公式给 $2\pi\ii g(-1/2)=\pi\ii/5$，
+与部分分式法一致。
+
+\paragraph{习题10}
+$\frac1{z(z^2-1)}=-1/z+\frac1{2(z-1)}+\frac1{2(z+1)}$。
+所以一般闭路积分
+$I=2\pi\ii[-N_0+(N_1+N_{-1})/2]$，
+$N_a=\operatorname{Ind}(\Gamma,a)$。
+对于正向简单闭路，未包任何点或全包时为0，
+只包0为 $-2\pi\ii$，只包 $\pm1$ 中一个为 $\pi\ii$，
+包0和另一个为 $-\pi\ii$，只包 $\pm1$ 两点为 $2\pi\ii$。
+反向时变号。
+
+\paragraph{习题11}
+(1) 极点 $1,-1\pm\sqrt2\ii$，模为1、$\sqrt3$。
+1处局部系数为 $1/6$。
+当 $R>\sqrt3$，三点全部在内，积分可变形至大圆；
+被积函数在无穷远为 $1-1/z+O(z^{-2})$，
+故积分为 $-2\pi\ii$。
+因此 $R<1$ 为0，$1<R<\sqrt3$ 为 $\pi\ii/3$，
+$R>\sqrt3$ 为 $-2\pi\ii$。
+(2) 对 $1/[z^2(z+1)(z-2)]$，
+0处二阶项系数 $-1/2$、一阶项系数 $1/4$；
+$-1$ 处一阶系数 $-1/3$，2处为 $1/12$。
+故正向圆积分依次为
+$\pi\ii/2$（$0<R<1$）、$-\pi\ii/6$（$1<R<2$）、
+0（$R>2$）。
+两问若半径等于某极点模，普通积分不定义，须另指定主值或凹弧。
+
+\paragraph{习题12}
+乘积求导 $(fg)'=f'g+fg'$，沿曲线积分得
+$\int_a^b fg'\,\mathrm dz=f(b)g(b)-f(a)g(a)-\int_a^b f'g\,\mathrm dz$。
+这只需要两函数在路径邻域全纯，单连通性并非必要；
+若另要求两积分各自与路径无关，则由单连通域的原函数定理保证。
+
+\paragraph{习题13}
+设 $a>0$，题给闭路严格包含在 $|z|<a$ 中，
+则 $\pm a\ii$ 均在圆盘边界、不在路径或其内部。
+无论分子字面为常数 $e^2$ 或候选 $e^z$，被积函数在开盘全纯，
+归一化积分为0。若允许路径经过边界极点，普通积分无定义。
+
+\paragraph{习题14}
+对 $g(z)=ze^z$，$g''(z)=(z+2)e^z$。
+正向简单闭路包含 $a$ 时，柯西高阶导数公式给
+$(2\pi\ii)^{-1}\int_\Gamma ze^z/(z-a)^3\,\mathrm dz
+=(a+2)e^a/2$。一般闭路再乘绕数。
+
+\paragraph{习题15}
+设 $\Gamma$ 正向绕0一次，起点 $z_0$，
+沿路连续选对数 $L$，则终值减初值为 $2\pi\ii$。
+按参数分部积分，
+\[
+ \int_\Gamma f'(z)L(z)\,\mathrm dz
+ =2\pi\ii f(z_0)-\int_\Gamma f(z)\frac{\mathrm dz}{z}.
+\]
+柯西公式给归一化结果 $f(z_0)-f(0)$。
+原题末项录为 $f(\vartheta)$，应为 $f(0)$。
+初始对数支加常数不改变结果，因 $\int_\Gamma f'=0$。
+反向路径两项同变号；一般绕数须乘相应整数。
+
+\paragraph{习题16}
+记 $L=\operatorname{Ln}[(z+1)/(z-1)]$ 的沿路连续开拓，
+$\mathrm dL=-2\,\mathrm dz/(z^2-1)$。
+设 $N_\pm=\operatorname{Ind}(\Gamma,\pm1)$，
+则 $\Delta L=2\pi\ii(N_--N_+)$。
+分部积分与 $z^3/(z^2-1)$ 在 $\pm1$ 的一阶系数均为 $1/2$ 给
+\[
+ \frac1{2\pi\ii}\int_\Gamma z^2L\,\mathrm dz
+ =\frac{z_0^3}{3}(N_--N_+)+\frac{N_++N_-}{3}.
+\]
+(1) 正向 $|z|=2$，$N_\pm=1$，结果 $2/3$，
+与起点及初始支无关。
+(2) 正向 $|z-1|=1$，仅 $N_+=1$，
+$z_0=1+\ii$，$z_0^3=-2+2\ii$，结果 $1-2\ii/3$。
+初始对数选哪一值不影响上述两结果，因 $\oint z^2\,\mathrm dz=0$。
+
+\paragraph{习题17}
+与例16为同一外域柯西公式。这里明确了外域全纯并在
+$\Gamma$ 连续的条件。对固定 $z\notin\Gamma$，
+大圆积分核的分母有 $|\xi-z|=R$，误差上界为
+$\sup_{|\xi-z|=R}|f(\xi)-A|$；极限为 $A$。
+外域截断边界的内圈方向为 $-\Gamma$，
+故内部点结果 $A$、外部点结果 $A-f(z)$。
+边界点的公式须单独分析，不包含在本题断言中。
+
 \setcounter{chapter}{6}
 \chapter{解析开拓（先行重构片段）}
 % 分卷5第1—104行；原章节号待原页确认
