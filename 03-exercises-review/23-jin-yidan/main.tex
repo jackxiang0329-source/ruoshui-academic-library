@@ -1001,6 +1001,565 @@ $z=\log2+\ii(\pi/3+2k\pi)$，$k\in\mathbb Z$。
 指数化得到唯一 $z=\ii$；其主辐角恰为 $\pi/2$，
 代回成立。如果左端理解为多值对数的一个指定值，原复数仍唯一。
 
+\chapter{复变函数积分}
+% source.md 2820--4167
+\section{基本概念与定理}
+\subsection{定向曲线上的积分}
+设 $C$ 为分段光滑有向曲线，$z=z(t)$（$\alpha\le t\le\beta$），
+$f=u+\ii v$ 在曲线上连续。定义
+\[
+ \int_C f(z)\,\mathrm dz
+ =\int_\alpha^\beta f(z(t))z'(t)\,\mathrm dt
+ =\int_C(u\,\mathrm dx-v\,\mathrm dy)
+   +\ii\int_C(v\,\mathrm dx+u\,\mathrm dy).
+\]
+该定义在保持方向的正则参数变换下不变。
+若反向曲线 $C^-$ 取参数 $\widetilde z(t)=z(\alpha+\beta-t)$，
+直接换元得 $\int_{C^-}f\,\mathrm dz=-\int_Cf\,\mathrm dz$。
+对可连接曲线，积分可相加；闭曲线不必是简单曲线。
+被积函数含 $\bar z,x,y$ 时，不能未经证明使用解析原函数法。
+
+设 $L(C)=\int_\alpha^\beta|z'(t)|\,\mathrm dt$，
+若 $|f(z)|\le M$ 于 $C$ 上，则
+\[
+ \left|\int_C f(z)\,\mathrm dz\right|
+ \le\int_\alpha^\beta|f(z(t))||z'(t)|\,\mathrm dt\le ML(C).
+\]
+这是 ML 估计。若有更精确的逐点上界，可保留积分而不是统一替换为 $M$。
+
+\paragraph{例1　圆弧与直线的参数}
+按原解可确定图3-2中的曲线为
+\[
+ C_1:\ z=2e^{\ii t}\ (0\le t\le\pi/2),\qquad
+ C_2:\ z=-t+\ii(2-t)\ (0\le t\le2).
+\]
+前者由 $2$ 沿第一象限圆弧到 $2\ii$，后者由 $2\ii$ 到 $-2$。
+也可将后者写成 $2\ii-2(1+\ii)t$（$0\le t\le1$）。
+两条曲线的连接点为 $2\ii$；原图未核验，仅按解答重绘。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+ \draw[->] (-2.5,0)--(2.5,0) node[right] {$x$};
+ \draw[->] (0,-.4)--(0,2.5) node[above] {$y$};
+ \draw[thick,blue,->] (2,0) arc(0:45:2);
+ \draw[thick,blue,->] ({sqrt(2)},{sqrt(2)}) arc(45:90:2);
+ \draw[thick,blue,->] (0,2)--(-1,1);
+ \draw[thick,blue,->] (-1,1)--(-2,0);
+ \fill (2,0) circle (1.5pt) node[below] {$2$};
+ \fill (0,2) circle (1.5pt) node[above left] {$2\ii$};
+ \fill (-2,0) circle (1.5pt) node[below] {$-2$};
+ \node at (1.75,1.55) {$C_1$};
+ \node at (-1.6,1.25) {$C_2$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{例2　非解析被积函数在上半圆上的积分}
+求 $\int_C|z-1|^2\,\mathrm dz$，其中 $C$ 是逆时针上半单位圆。
+取 $z=e^{\ii t}$（$0\le t\le\pi$）。
+因 $|z|=1$，$|z-1|^2=2-z-\bar z=2-z-1/z$。
+只在这条曲线上可作此替换，故
+\[
+ \int_C|z-1|^2\,\mathrm dz
+ =2[z]_1^{-1}-[z^2/2]_1^{-1}-\ii\pi
+ =-4-\ii\pi.
+\]
+原被积函数在全平面并非解析；上式利用的是圆周特有恒等式。
+
+\paragraph{例3　平移圆弧上的积分}
+求 $\int_C(z-2)^{-1}\,\mathrm dz$，
+$C$ 为以 $2$ 为中心、半径 $1$ 的逆时针上半圆。
+取 $z=2+e^{\ii t}$，则 $\mathrm dz=\ii e^{\ii t}\,\mathrm dt$，
+积分为 $\ii\int_0^\pi\mathrm dt=\pi\ii$。
+若沿同一圆弧反向，则结果变号。
+
+\paragraph{例4　线段上的积分估计}
+$C:2\to2+\ii$，令 $z=2+\ii t$（$0\le t\le1$）。
+有 $|z-\ii|\ge2$，$|z+\ii|\ge\sqrt5$，
+且 $L(C)=1$，因此
+\[
+ \left|\int_C\frac{\mathrm dz}{z^2+1}\right|
+ \le\frac1{2\sqrt5}.
+\]
+这是上界，不是积分模的精确值；两个距离的最小值不在同一点取得。
+
+\paragraph{例5　直线与抛物线上的相同积分}
+两曲线连接 $-1-\ii$ 到 $3+\ii$，
+$C_1$ 为线段，$C_2$ 位于 $x=y^2+2y$。
+取 $y=t$（$-1\le t\le1$），两曲线分别为
+$1+2t+\ii t$ 与 $t^2+2t+\ii t$。
+因 $z\,\mathrm dz=\mathrm d(z^2/2)$，
+不论参数如何，均有
+\[
+ \int_{C_1}z\,\mathrm dz=\int_{C_2}z\,\mathrm dz
+ =\frac{(3+\ii)^2-(-1-\ii)^2}{2}=4+2\ii.
+\]
+这直接验证路径无关，而不需要逐段展开三次多项式。
+
+\paragraph{例6　同端点不同路径的共轭积分}
+$C_1$ 是顺时针上半单位圆，从 $-1$ 到 $1$。
+由于 $\bar z=1/z$，积分为 $-\pi\ii$。
+$C_2$ 是折线 $-1\to-1+\ii\to1+\ii\to1$。
+三段参数依次为
+$-1+\ii t$（$0\le t\le1$）、
+$t+\ii$（$-1\le t\le1$）、
+$1+\ii(1-t)$（$0\le t\le1$）。
+于是
+\[
+ \begin{aligned}
+ \int_{C_2}\bar z\,\mathrm dz
+ &=\int_0^1(t-\ii)\,\mathrm dt+
+   \int_{-1}^1(t-\ii)\,\mathrm dt+
+   \int_0^1(t-1-\ii)\,\mathrm dt\\
+ &=(1/2-\ii)-2\ii+(-1/2-\ii)=-4\ii.
+ \end{aligned}
+\]
+两结果不同。亦可用
+$\bar z\,\mathrm dz=\tfrac12\mathrm d(x^2+y^2)+
+\ii(x\,\mathrm dy-y\,\mathrm dx)$ 核验：
+将两路径分别接回实轴，闭曲线为顺时针，
+面积分别为 $\pi/2$ 和 $2$，积分为负的两倍面积乘 $\ii$。
+
+\subsection{Cauchy 定理、形变与原函数}
+Cauchy--Goursat 定理指出，解析函数在单连通区域内任意分段光滑闭曲线上的积分为零。
+特别地，若简单闭曲线及其内部均位于解析域，则闭路积分为零。
+不必额外假设 $f'$ 连续。若先采用 Green 公式证明，
+需要实虚部具有连续一阶偏导；一般解析情形应使用 Goursat 定理。
+在多连通区域内，不能仅凭函数在曲线上解析就令积分为零。
+例如 $1/z$ 在去心平面解析，但单位圆正向积分为 $2\pi\ii$。
+
+设外边界 $C$ 与内边界 $C_1,\ldots,C_m$ 都按逆时针取向，
+$f$ 在各曲线及其之间的闭区域的邻域解析。
+沿区域的正向边界，内圈实际应取顺时针。
+因此
+\[
+ \oint_C f\,\mathrm dz=\sum_{j=1}^m\oint_{C_j}f\,\mathrm dz.
+\]
+只可跨越无奇点的区域作形变；不能让曲线穿过被积函数奇点。
+对一般闭曲线，绕数
+\[
+ \operatorname{Ind}(C,a)=\frac1{2\pi\ii}\oint_C\frac{\mathrm dz}{z-a}
+\]
+刻画其绕行次数，简单正向闭曲线内部为 $1$，外部为 $0$。
+
+若 $F'=f$，则对任意分段光滑曲线
+$\int_Cf\,\mathrm dz=F(b)-F(a)$，由链式法则成立。
+反过来，连通区域内连续函数的全部闭路积分为零，
+则固定基点 $a$，定义 $F(z)=\int_a^z f\,\mathrm d\zeta$，
+由于路径无关而良定。在充分小的圆盘内用直线段比较，
+\[
+ \frac{F(z+h)-F(z)}h-f(z)
+ =\int_0^1[f(z+th)-f(z)]\,\mathrm dt\longrightarrow0.
+\]
+故 $F'=f$。这说明原函数存在、路径无关及所有闭路积分为零等价。
+单连通性是保证解析函数具有全局原函数的充分条件，
+不是每个原函数存在问题的必要条件。
+
+\paragraph{例7　整函数的圆周积分恒等式}
+$f(re^{\ii\theta})=u(r,\theta)+\ii v(r,\theta)$ 为整函数。
+对任意 $r>0$ 而不只 $r=1$，由 Cauchy 定理
+\[
+ 0=\oint_{|z|=r}f(z)\,\mathrm dz
+ =\ii r\int_0^{2\pi}(u+\ii v)(\cos\theta+\ii\sin\theta)\,\mathrm d\theta.
+\]
+除以 $\ii r$ 并取实虚部得
+$\int_0^{2\pi}(u\cos\theta-v\sin\theta)\,\mathrm d\theta=0$，
+同时 $\int_0^{2\pi}(u\sin\theta+v\cos\theta)\,\mathrm d\theta=0$。
+原解用单位圆却保留任意 $r$；此处统一圆半径。
+
+\paragraph{例8　复积分的分部积分}
+由 $(fg)'=f'g+fg'$，
+\[
+ \int_{z_1}^{z_2}fg'\,\mathrm dz
+ =f(z_2)g(z_2)-f(z_1)g(z_1)-\int_{z_1}^{z_2}f'g\,\mathrm dz .
+\]
+题设整函数保证各积分路径无关。
+更一般地，只要求两函数沿指定曲线的邻域解析，
+两项均取同一路径，等式仍成立。
+
+\paragraph{例9　割线域上的对数积分}
+在 $D=\C\setminus(-\infty,0]$ 内，主支 $\operatorname{Log}z$ 的导数为 $1/z$。
+故任意连接 $z_1,z_2$ 且留在 $D$ 内的曲线满足
+$\int_C\mathrm dz/z=\operatorname{Log}z_2-\operatorname{Log}z_1$。
+若允许路径离开该域绕过原点，可能增加 $2k\pi\ii$，
+不能再用同一个主支端点差。
+
+\subsection{Cauchy 积分公式与高阶导数}
+设 $C$ 是正向分段光滑简单闭曲线，$f$ 在 $C$ 及其内部的邻域解析，
+$a$ 为内部点。将小圆 $|\zeta-a|=\rho$ 挖去并用形变定理，
+\[
+ \oint_C\frac{f(\zeta)}{\zeta-a}\,\mathrm d\zeta
+ =\ii\int_0^{2\pi}f(a+\rho e^{\ii t})\,\mathrm dt
+ \longrightarrow2\pi\ii f(a).
+\]
+故 $f(a)=(2\pi\ii)^{-1}\oint_C f(\zeta)/(\zeta-a)\,\mathrm d\zeta$。
+若 $a$ 在曲线外则积分为零；若在曲线上，通常积分不成立，
+必须另外定义主值或证明奇性可消。
+在内部点的小邻域内，积分分母与零有正距离，
+差商一致受控，允许在积分号下反复求导：
+\[
+ f^{(n)}(a)=\frac{n!}{2\pi\ii}
+ \oint_C\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm d\zeta .
+\]
+若取半径 $R$ 的圆且 $M_R=\max_{|\zeta-a|=R}|f(\zeta)|$，
+则由 ML 估计得 Cauchy 不等式
+$|f^{(n)}(a)|\le n!M_R/R^n$。
+必须核对圆及其内部都处在解析域内。
+
+\paragraph{例10　正弦函数的简单 Cauchy 积分}
+$\oint_{|z|=1}\sin z/(4z+\pi)\,\mathrm dz$，
+唯一分母零点 $-\pi/4$ 在内部。
+提取 $1/4$，得
+$(2\pi\ii/4)\sin(-\pi/4)=-\pi\ii/(2\sqrt2)$。
+
+\paragraph{例11　围线位置与部分分式}
+\[
+ \frac1{4z^2+4z-3}
+ =\frac18\left(\frac1{z-1/2}-\frac1{z+3/2}\right).
+\]
+三条正向圆 $|z|=1$、$|z+3/2|=1$、$|z|=3$，
+分别围住第一个极点、第二个极点和两个极点。
+故积分依次为 $\pi\ii/4,-\pi\ii/4,0$。
+第三个零值来自两个贡献相消，而不是内部无奇点。
+
+\paragraph{例12　Legendre 多项式的积分表示}
+对非负整数 $n$，Rodrigues 定义为
+$P_n(z)=(2^nn!)^{-1}\frac{\mathrm d^n}{\mathrm dz^n}(z^2-1)^n$。
+将整函数 $g(\zeta)=(\zeta^2-1)^n$ 代入高阶 Cauchy 公式，
+对任意围住 $z$ 的正向简单闭曲线，
+\[
+ P_n(z)=\frac1{2^n\,2\pi\ii}
+ \oint_C\frac{(\zeta^2-1)^n}{(\zeta-z)^{n+1}}\,\mathrm d\zeta.
+\]
+$n!$ 正好消去。若反向围线，右端必须变号。
+
+\subsection{Morera、最大模、Liouville 与代数基本定理}
+Morera 定理：若 $f$ 在开区域连续且每个位于区域内的三角形边界积分为零，
+则 $f$ 解析。证明可限制在任一点附近的小圆盘：
+固定基点，在圆盘内沿线段定义积分；
+三角形积分为零保证相邻点间的积分差等于连接线段积分。
+由前述差商证明得到局部原函数 $F$，$F'=f$。
+解析函数的导数仍解析（由高阶 Cauchy 公式），故 $f$ 解析。
+单连通性不必作为 Morera 的一般定理假设。
+
+由 Cauchy 公式，圆心值等于圆周平均值。
+若 $|f|$ 在内点 $a$ 达到局部最大值 $M>0$，
+取充分小圆盘且令 $g=e^{-\ii\Arg f(a)}f$，
+则 $\operatorname{Re}g\le M$，其圆周平均值为 $M$。
+连续性迫使圆周每点 $\operatorname{Re}g=M$，
+又 $|g|\le M$，故圆周上 $g=M$。
+Cauchy 公式进一步给整个小圆盘 $g=M$，
+再由恒等定理推广至连通区域。若 $M=0$，结论直接成立。
+所以非恒定解析函数的模不能在内部取局部最大值。
+在有界区域闭包上连续时，最大模必在边界取得。
+
+若整函数 $f$ 有界于 $M$，任取 $a$，由 Cauchy 不等式
+$|f'(a)|\le M/R$，令 $R\to\infty$ 得 $f'\equiv0$，
+故 $f$ 为常数，这就是 Liouville 定理。
+若非常数多项式 $P$ 没有零点，则 $1/P$ 为整函数，
+且在无穷远趋零，在任意紧圆盘内连续有界，
+于是全平面有界。Liouville 定理使 $1/P$ 为常数，矛盾。
+因此 $P$ 至少有一根；反复作因式分解，按重数共有 $n$ 个根。
+
+\paragraph{例13　线性函数的最大模及退化情形}
+对 $|z|\le1$，$|az+b|\le|a|+|b|$。
+若 $a,b\ne0$，取 $z_0=(b/|b|)(\bar a/|a|)$，
+则 $az_0$ 与 $b$ 同向且 $|z_0|=1$，取等。
+此点是唯一最大点。
+若 $a=0$，函数模恒定，闭圆盘每点均取最大；
+若 $b=0,a\ne0$，整个单位圆均取最大。
+不能对零复数使用辐角差。
+
+\paragraph{例14　闭矩形上的最大模}
+在 $0\le x\le\pi/2,0\le y\le2$ 上，
+$|\sin z|^2=\sin^2x+\sinh^2y\le1+\sinh^22=\cosh^22$。
+由于两项在各自区间严格递增，最大值 $\cosh2$
+仅在 $z=\pi/2+2\ii$ 取得。
+结论同时符合最大模原理，但精确位置来自实变量单调性。
+
+\paragraph{例15　严格模界下的导数上确界}
+$f$ 在 $|z|<5$ 内解析，且 $|f(z)|<10$ 于 $|z-1|=3$。
+闭圆盘 $|z-1|\le3$ 完全包含于 $|z|<5$。
+由连续性与紧性，实际最大值 $M<10$，故
+\[
+ |f^{(3)}(1)|\le\frac{3!M}{3^3}<\frac{20}9.
+\]
+取 $f_\epsilon(z)=(10-\epsilon)(z-1)^3/27$，
+$0<\epsilon<10$，在该圆周上的模为 $10-\epsilon$，
+且 $|f_\epsilon^{(3)}(1)|=6(10-\epsilon)/27$。
+令 $\epsilon\downarrow0$，得到上确界 $20/9$，但没有最大值。
+原题严格不等式与“最大值”措辞不相容；若改为 $\le10$，
+则最大值才是 $20/9$ 且可由上述三次多项式取到。
+
+\paragraph{例16　至多线性增长的整函数}
+若 $|f(z)|\le M|z|$ 于全平面，任取中心 $a$，
+圆周上 $|f(\zeta)|\le M(|a|+R)$，故
+$|f''(a)|\le2M(|a|+R)/R^2\to0$。
+所以 $f''\equiv0$，进一步 $f(z)=Az+B$。
+题设在 $z=0$ 给 $B=0$，且 $|A|\le M$。
+这不仅证明二阶导数为零，还给出全部满足条件的函数。
+
+\section{思考题及解答（第1--8题）}
+% source.md 3646--3796
+\paragraph{第1题} 一般 $\int_Cf\,\mathrm dz$ 依赖路径，
+仅给起点终点不足以确定值。
+当 $f$ 有全局原函数，或已证明连接同端点的路径积分相等，
+才可以不指定路径而写 $\int_a^bf\,\mathrm dz$。
+若明确约定直线段，该记号也可使用，但此时并不表示任意路径皆相同。
+
+\paragraph{第2题} 原曲线 $z(t)$（$\alpha\le t\le\beta$）的反向参数为
+$z(\alpha+\beta-t)$，起终点交换，导数带负号。
+换元即得反向积分变号。
+
+\paragraph{第3题} 一条闭曲线积分为零不足以推出内部解析。
+例如 $(z-a)^{-n}$（$n\ge2$）在 $a$ 有极点，
+但在去掉 $a$ 的平面有单值原函数
+$(z-a)^{1-n}/(1-n)$，故绕 $a$ 的闭曲线积分仍为零。
+
+\paragraph{第4题} 即使 $f$ 解析，也不能分别对 $\operatorname{Re}f$、
+$\operatorname{Im}f$ 应用 Cauchy 定理。
+取 $f(z)=z$、$C:|z|=1$ 正向，则
+$x=(z+\bar z)/2$、$y=(z-\bar z)/(2\ii)$，
+由 $\oint_Cz\,\mathrm dz=0,\ \oint_C\bar z\,\mathrm dz=2\pi\ii$，
+得到 $\oint_Cx\,\mathrm dz=\pi\ii$，
+$\oint_Cy\,\mathrm dz=-\pi$。
+两项都非零，但 $\oint_C(x+\ii y)\,\mathrm dz=0$。
+
+\paragraph{第5题} 三条从 $A$ 到 $B$ 的曲线 I、II、III，
+按原解的排列，$a$ 在 II、III 所围区域内，
+不在 I、II 所围区域内（原图待核）。
+对 $1/(z-a)$，I 与 II 的积分相等，
+II 与 III 的差为 $2\pi\ii\operatorname{Ind}(\mathrm{II}-\mathrm{III},a)$，
+故不相等，符号取决于合成闭路方向。
+对 $(z-a)^{-2}$，全局原函数为 $-1/(z-a)$，
+三条路径积分相等。若仅知道 $a$ 在 II、III 所围内部，
+而不掌握 I 的位置，则 I 与 II 是否相等仍需额外确认。
+
+\paragraph{第6题} 对 $a\ne0$，部分分式给
+\[
+ \oint_C\frac{\mathrm dz}{z^2-a^2}
+ =\frac{\pi\ii}{a}
+ [\operatorname{Ind}(C,a)-\operatorname{Ind}(C,-a)].
+\]
+故恰当条件是两个绕数相等。
+对简单闭曲线，这等价于两点均在内部或均在外部。
+一般闭路允许多个绕行，不能仅用几何内外分类。
+
+\paragraph{第7题} 若 $f$ 在简单闭曲线及其内部除 $a$ 外解析，
+可取充分小的圆 $C_R:|z-a|=R$ 位于内部，
+由形变公式将外圈积分化为
+$\ii R\int_0^{2\pi} f(a+Re^{\ii\theta})e^{\ii\theta}\,\mathrm d\theta$。
+原资料圆周写作 $|z|=R$ 却使用中心 $a$ 的参数，应统一为 $|z-a|=R$。
+例如 $f=1/(z-a)$ 的积分立即为 $2\pi\ii$。
+\begin{center}
+\begin{tikzpicture}
+ \draw[thick,blue,->] (2.2,0) arc(0:180:2.2 and 1.4);
+ \draw[thick,blue,->] (-2.2,0) arc(180:360:2.2 and 1.4);
+ \draw[thick,blue,->] (.8,.1) arc(0:180:.5);
+ \draw[thick,blue,->] (-.2,.1) arc(180:360:.5);
+ \fill (.3,.1) circle (1.5pt) node[below] {$a$};
+ \node at (1.65,1.2) {$C$};
+ \node at (1,.6) {$C_R$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{第8题} 若 $f$ 连续且所有闭路积分为零，可由原函数构造得到
+$F'=f$，再由 Cauchy 高阶导数公式得到 $f$ 解析。
+若仅已知所有三角形积分为零，局部圆盘上的同一构造已足够；
+这就是一般 Morera 定理的证明。第3题的反例并不满足这些假设。
+
+\section{习题及解答（第1--16题）}
+% source.md 3797--4167
+\paragraph{第1题　三组参数积分}
+(1) $C:0\to\ii\to2+\ii$，求 $\int_Cy\,\mathrm dz$。
+首段 $z=\ii t$（$0\le t\le1$），次段 $z=t+\ii$（$0\le t\le2$），
+故为 $\ii\int_0^1t\,\mathrm dt+\int_0^2\mathrm dt=2+\ii/2$。
+(2) 求 $\int_C\bar z\,\mathrm dz$：
+(a) 正向单位圆上 $\bar z=1/z$，得 $2\pi\ii$；
+(b) 线段 $0\to1+\ii$，取 $z=(1+\ii)t$，得
+$\int_0^1(1-\ii)t(1+\ii)\,\mathrm dt=1$。
+(3) $C:0\to\ii$，$x=0,y=t$，因此
+$\int_C(x^2-y^2)\,\mathrm dz=-\ii\int_0^1t^2\,\mathrm dt=-\ii/3$。
+
+\paragraph{第2题　上半单位圆积分估计}
+在 $|z|=1$ 上 $|2+z^2|\ge2-|z|^2=1$，
+半圆长为 $\pi$，故
+$\left|\int_C\mathrm dz/(2+z^2)\right|\le\pi$。
+实际可用原函数或均匀收敛的几何级数求得
+$-\sqrt2\arctan(1/\sqrt2)$，其模小于上界。
+这里积分端点为 $1\to-1$；
+函数在 $|z|<\sqrt2$ 解析，故可改沿实轴积分。
+
+\paragraph{第3题　正方形围线}
+$C$ 为顶点 $0,1,1+\ii,\ii$ 的正向正方形。
+$\cos(3+1/(z-3))$ 仅在 $z=3$ 可能有有限奇点，
+而 $3$ 位于正方形外，故被积函数在闭正方形的邻域解析，
+积分为零。
+
+\paragraph{第4题　整函数的圆周 Fourier 系数}
+对整数 $k\ge1$、$r>0$，令 $z=z_0+re^{\ii\theta}$，
+则
+\[
+ \int_0^{2\pi}f(z_0+re^{\ii\theta})e^{\ii k\theta}\,\mathrm d\theta
+ =\frac1{\ii r^k}\oint_{|z-z_0|=r} f(z)(z-z_0)^{k-1}\,\mathrm dz=0.
+\]
+右端被积函数为整函数。若 $r=0$，直接积分也为零。
+作为对照，若指数改为 $-k$，由高阶 Cauchy 公式得
+$2\pi r^k f^{(k)}(z_0)/k!$，不能混淆正负频率。
+
+\paragraph{第5题　零点不存在时的对数导数}
+若 $f$ 在单连通区域 $D$ 解析且处处非零，则 $f'/f$ 在 $D$ 解析，
+因此 $D$ 内任意闭曲线积分为零。
+也可由全局原函数构造解析对数。
+若仅在曲线上非零而内部有零点，则不能如此断定。
+
+\paragraph{第6题　两个形变等式}
+设 $I(R)=\oint_{|z|=R}\mathrm dz/[z^3(z-3)]$（正向）。
+$I(1)=I(2)$ 成立，因为闭环域 $1\le|z|\le2$ 无奇点。
+$I(1)=I(4)$ 不成立。原解仅说形变条件不满足，
+这并不能证明两值不等；应计算差：
+由挖去 $3$ 附近小圆及 Cauchy 公式，
+\[
+ I(4)-I(1)=\oint_{|z-3|=\epsilon}\frac{\mathrm dz}{z^3(z-3)}
+ =\frac{2\pi\ii}{27}\ne0.
+\]
+因此第二式确实为假。
+
+\paragraph{第7题　六个闭路积分}
+各曲线取题设方向，未明示者采用逆时针约定。
+\begin{enumerate}
+\item $\oint_C\mathrm dz/z$，$C:z=\cos t+2\ii\sin t$，
+$0\le t\le2\pi$，为正向椭圆且绕零一次，结果 $2\pi\ii$。
+\item 同一椭圆上 $\oint_C\mathrm dz/z^2=0$，
+因为 $-1/z$ 是去心平面上的单值原函数。
+\item $C:z=2+e^{\ii t}$，$\oint_Ce^z/z\,\mathrm dz=0$，
+原点在外部。
+\item $C:|z-1|=1$，$\oint_C\mathrm dz/(z^2-1)=\pi\ii$，
+因为部分分式为 $\tfrac12[(z-1)^{-1}-(z+1)^{-1}]$，
+仅 $1$ 在内部。
+\item $C:|z|=r>0$，$\oint_Cz^2\sin z\,\mathrm dz=0$，
+被积函数为整函数。
+\item $C:|z+1|=1/2$，$\oint_C(1-z)^{-3}\,\mathrm dz=0$，
+唯一极点 $1$ 在外部；也可用单值原函数。
+\end{enumerate}
+
+\paragraph{第8题　四个 Cauchy 积分}
+(1) $|z|=3$ 上 $z^2/(z-2\ii)$ 的积分为
+$2\pi\ii(2\ii)^2=-8\pi\ii$。
+(2) $|z|=1$ 上 $(z^2+e^z)/[z(z-3)]$ 的积分为
+$2\pi\ii[(z^2+e^z)/(z-3)]_{z=0}=-2\pi\ii/3$。
+(3) $|z|=2$ 上 $(z^2-1)/(z^2+1)$ 的积分：
+两极点 $\pm\ii$ 均在内部，
+其系数 $(z^2-1)/(2z)$ 在两点的值互为相反数，故为零。
+(4) $C:|z-3/2|=1$，
+求 $\oint_C\mathrm dz/[(z^2-1)(z^3-8)]$。
+内部极点为 $1,2$，其余 $-1,-1\pm\sqrt3\ii$ 在外部。
+对两个内部极点分别挖小圆，
+\[
+ \begin{aligned}
+ \oint_C\frac{\mathrm dz}{(z^2-1)(z^3-8)}
+ &=2\pi\ii\left[\frac1{2(1-8)}+\frac1{3(4+4+4)}\right]\\
+ &=2\pi\ii(-1/14+1/36)=-\frac{11\pi\ii}{126}.
+ \end{aligned}
+\]
+这里无需预先引用留数定理，只用形变与 Cauchy 公式。
+
+\paragraph{第9题　高阶积分分部公式}
+若 $f$ 整且 $a$ 不在闭曲线 $C$ 上，
+由于
+\[
+ \left(\frac{f(z)}{z-a}\right)'
+ =\frac{f'(z)}{z-a}-\frac{f(z)}{(z-a)^2},
+\]
+两项闭路积分相等，因为左侧为单值函数的导数。
+反复对 $f^{(n-j)}(z)/(z-a)^j$ 应用相同方法得
+\[
+ \oint_C\frac{f^{(n)}(z)}{z-a}\,\mathrm dz
+ =n!\oint_C\frac{f(z)}{(z-a)^{n+1}}\,\mathrm dz.
+\]
+该证明对一般分段光滑闭曲线有效，不要求简单，也不必区分内外。
+
+\paragraph{第10题　边界全零的解析函数}
+若 $f$ 在简单闭曲线及其内部解析且边界值恒零，
+由 Cauchy 公式内部任意点的值都是零。
+也可由最大模原理得 $|f|\le0$。
+如果仅知道边界上一点为零，当然不能推出结论。
+
+\paragraph{第11题　实积分与 Cauchy 公式}
+由 $\oint_{|z|=1}e^z\,\mathrm dz/z=2\pi\ii$，
+取 $z=e^{\ii\theta}$ 得
+$\int_0^{2\pi}e^{\cos\theta}e^{\ii\sin\theta}\,\mathrm d\theta=2\pi$。
+取实部，再利用 $\theta\mapsto2\pi-\theta$ 的对称性，
+\[
+ \int_0^\pi e^{\cos\theta}\cos(\sin\theta)\,\mathrm d\theta=\pi.
+\]
+虚部全周期积分为零；不能误将半周期虚部也判为零。
+
+\paragraph{第12题　七个高阶 Cauchy 积分}
+所有围线按正向。
+(1) $|z|=1$，$\sin(e^z)/z^2$：
+$\frac{\mathrm d}{\mathrm dz}\sin(e^z)|_{z=0}=\cos1$，
+故为 $2\pi\ii\cos1$。
+(2) $|z|=2$，$\sin z/(z-\pi/2)^2$：
+$\pi/2$ 在内部且 $\cos(\pi/2)=0$，故为零。
+(3) $|z|=r>1$，$\sin(\pi z)/(z-1)^4$：
+三阶导数 $-\pi^3\cos(\pi z)$ 在 $1$ 处为 $\pi^3$，
+故积分为 $\pi^4\ii/3$。
+(4) 原 OCR 题面为 $c^{tz}/z^3$，原解使用 $e^{tz}/z^3$。
+若为后者，二阶导数在零点为 $t^2$，积分为 $\pi\ii t^2$；
+若字面 $c>0$ 为任意常数，则
+$c^{tz}=\exp(tz\log c)$，积分为 $\pi\ii t^2(\log c)^2$。
+一般复底数还须指定对数值，原页待核。
+(5) $|z+2\ii|=2$，$(z^2+9)^{-2}$：
+仅 $-3\ii$ 在内部，故
+\[
+ \oint_C\frac{\mathrm dz}{(z^2+9)^2}
+ =2\pi\ii\left[-\frac2{(z-3\ii)^3}\right]_{z=-3\ii}
+ =-\frac{\pi}{54}.
+\]
+(6) $|z|=2$，$(5z^2-3z+2)/(z-1)^3$：
+二阶导数为 $10$，积分为 $10\pi\ii$。
+(7) $|z-\ii|=2$，$e^{-z}\sin z/z^2$：
+原点在内部，分子的一阶导数在零点为 $1$，故为 $2\pi\ii$。
+
+\paragraph{第13题　模有正下界的整函数}
+若整函数 $|f(z)|\ge1$，则 $1/f$ 整且模不超过 $1$。
+由 Liouville 定理，$1/f$ 为非零常数，故 $f$ 为常数。
+正下界保证不存在零点，是取倒数的关键条件。
+
+\paragraph{第14题　实部有上界的整函数}
+若 $\operatorname{Re}f(z)<M$ 于全平面，
+则 $g=e^f$ 为整函数，且 $|g|=e^{\operatorname{Re}f}<e^M$。
+Liouville 定理给 $g$ 常值，由 $g'=e^ff'=0$ 及 $e^f\ne0$
+得 $f'=0$，故 $f$ 为常数。
+不能直接从 $e^f$ 常值而忽略指数的周期性；导数论证消除该疑问。
+
+\paragraph{第15题　单位圆上的积分表示}
+若 $f$ 在闭单位圆盘的邻域解析，取 $0\le r<1$、$z_0=re^{\ii\varphi}$。
+以 $\zeta=e^{\ii\theta}$ 代入 Cauchy 公式，
+\[
+ f(re^{\ii\varphi})
+ =\frac1{2\pi}\int_0^{2\pi}
+ \frac{f(e^{\ii\theta})}{1-re^{\ii(\varphi-\theta)}}\,\mathrm d\theta.
+\]
+左侧自由角必须为 $\varphi$，$\theta$ 是积分变量，
+原 OCR 左端使用 $\theta$ 与积分变量冲突。
+分母模至少 $1-r>0$，积分良定。
+
+\paragraph{第16题　有界孤立奇点的闭路积分}
+设 $D$ 单连通，$f$ 在 $D\setminus\{a\}$ 解析，
+且在 $0<|z-a|<\rho$ 上 $|f|\le M$。
+对 $D$ 内任意围住 $a$ 的正向简单闭曲线 $C$，
+选 $0<\delta<\min(\rho,\operatorname{dist}(a,C))$，
+小圆 $C_\delta$ 完全位于内部。
+由形变及 ML 估计，
+\[
+ \left|\oint_C f(z)\,\mathrm dz\right|
+ =\left|\oint_{C_\delta} f(z)\,\mathrm dz\right|
+ \le2\pi M\delta .
+\]
+左端与 $\delta$ 无关，令 $\delta\downarrow0$ 得零。
+这也是可去奇点定理的一个前置结论，但仅有闭路积分为零
+不能反过来推出被积函数在奇点附近有界。
+
 \setcounter{chapter}{5}
 \chapter{保角映射}
 \section{习题第12—15题}
