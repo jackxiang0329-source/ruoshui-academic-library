@@ -19,6 +19,8 @@
 | 数学分析习题集（MPSI） | David Delaunay | [工程](delaunay-exercices-analyse-zh/) · [主稿](delaunay-exercices-analyse-zh/main.tex) · [进度与质检](delaunay-exercices-analyse-zh/progress.md) |
 | 代数与概率论（第3版） | Xavier Gourdon | [工程](gourdon-algebre-probabilites-zh/) · [主稿](gourdon-algebre-probabilites-zh/main.tex) · [进度与质检](gourdon-algebre-probabilites-zh/progress.md) |
 | 数学分析（第3版） | Xavier Gourdon | [工程](gourdon-analyse-zh/) · [主稿](gourdon-analyse-zh/main.tex) · [进度与质检](gourdon-analyse-zh/progress.md) |
+| 数学高级教资口试专题讲义 | 待核 | [工程](agregation-lecons-oral-zh/) · [主稿](agregation-lecons-oral-zh/main.tex) · [进度与质检](agregation-lecons-oral-zh/progress.md) |
+| 数学高级教资内部竞考教程 | Jean Franchini、Jean-Claude Jacquens | [工程](franchini-jacquens-agregation-interne-zh/) · [主稿](franchini-jacquens-agregation-interne-zh/main.tex) · [进度与质检](franchini-jacquens-agregation-interne-zh/progress.md) |
 
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
