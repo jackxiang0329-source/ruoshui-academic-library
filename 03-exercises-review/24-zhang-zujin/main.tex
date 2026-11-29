@@ -24,14 +24,14 @@
 \maketitle
 \chapter*{审校说明}
 本稿依据张祖锦解答的原始 Markdown 及可辨认的题面独立重构。
-第一章按解答原编号连续整理第1--50题，原有第五章专项题保留。
+第一、二章各按解答原编号连续整理第1--50题，原有第五章专项题保留。
 解答所用龚昇《简明复分析》第二版与仓库现存教材版本尚未完全核对，
 原题仅引用定理编号而无正文时，保留条件性重构说明。
 原有解答中的打印误录、原则性错误及未核原图分别说明，
 不以独立重绘代替原图核验。
 $\ii$ 为虚数单位，$\Arg$ 取 $(-\pi,\pi]$；
 球面弦距离与球面短弧距离分别定义，不能混用。
-全书其他章节仍待推进，当前主稿不是整书定稿。
+第三、四章及第五章剩余题、末章内容仍待推进，当前主稿不是整书定稿。
 
 \tableofcontents
 
@@ -1733,6 +1733,413 @@ $B(z)=R(z-a)/(R^2-\bar a z)$ 在圆周模为1，
 \]
 该加强式在 $f=cB$、$|c|=M$ 时达到，
 也为第45题有限 Blaschke 乘积估计作准备。
+
+\section{最大模原理、Schwarz 引理及自同构（第35--50题）}
+% source.md 2690--3055
+\paragraph{第35题　单位圆周上乘积的下界}
+设 $n\ge1$，$|z_j|>1$（$1\le j\le n$）。
+取整函数 $P(z)=\prod_{j=1}^n(z-z_j)$，则
+$|P(0)|=\prod_j|z_j|>1$。
+由最大模原理及圆周紧性，存在 $|z_*|=1$ 使
+\[
+ \prod_{j=1}^n|z_*-z_j|
+ =\max_{|z|=1}|P(z)|\ge |P(0)|>1.
+\]
+事实上 $P$ 非常数，第一处比较可加强为严格大于 $|P(0)|$。
+原解将中心值误记为一般的 $|P(z)|$，上述证明明确取 $z=0$。
+若 $n=0$，空乘积为1，严格大于1的命题不成立。
+
+\paragraph{第36题　最大模函数的单调性}
+设 $f$ 在 $D(0,R)$ 全纯，定义 $M(r)=\max_{|z|=r}|f(z)|$，
+且 $M(0)=|f(0)|$。
+对 $0\le r_1<r_2<R$，最大模原理给
+$|f(z)|\le M(r_2)$ 于 $|z|\le r_2$，故 $M(r_1)\le M(r_2)$。
+若 $f$ 非常数，取 $|z_*|=r_1$ 处的最大值点，
+它是半径 $r_2$ 的圆盘内部点，
+若 $M(r_1)=M(r_2)$ 即违反严格最大模原理。
+所以非常数时严格递增，常数时恒定。
+此外 $M(r)$ 连续：在任意紧径向区间 $[0,\rho]$（$\rho<R$），
+函数 $(r,t)\mapsto |f(re^{\ii t})|$ 一致连续，
+两最大值之差不超过 $\sup_t||f(r_1e^{\ii t})|-|f(r_2e^{\ii t})||$。
+因此无需预设最大值点随 $r$ 连续变化。
+
+\paragraph{第37题　利用最大模原理证明代数基本定理}
+设 $P(z)=a_nz^n+\cdots+a_0$，$a_n\ne0$，$n\ge1$。
+若 $P$ 无零点，则 $g=1/P$ 是整函数。
+由于 $P(z)/z^n\to a_n$，对充分大的 $|z|$ 有
+$|P(z)|\ge |a_n||z|^n/2$，故 $g(z)\to0$。
+固定任意 $z$，对 $R>|z|$ 应用最大模原理：
+\[
+ |g(z)|\le\max_{|\zeta|=R}|g(\zeta)|
+ \le\frac{2}{|a_n|R^n}
+\]
+（最后一式在 $R$ 充分大时成立）。
+令 $R\to\infty$ 得 $g(z)=0$，与 $P(z)g(z)=1$ 矛盾。
+故 $P$ 至少有一根。用多项式因式分解逐次除去线性因子，
+对次数归纳可知恰有 $n$ 个根（按代数重数计）。
+这里不以待证明的代数基本定理预设全部因式分解，
+而是先证明存在一个根，再逐次降次。
+
+\paragraph{第38题　最小模原理及零点例外}
+设 $f$ 在区域 $U$ 全纯且非常数，在 $U$ 内无零点。
+若 $|f|$ 在内点 $a$ 取得最小值（即使只要求局部最小值），
+则 $g=1/f$ 在该点取得局部最大模。
+由最大模原理及连通性，$g$ 为常数，从而 $f$ 为常数，矛盾。
+若允许 $f(a)=0$，结论不成立：零点总是模的全局最小值点，
+例如 $f(z)=z$。因此一般的最小模原理表述为：
+非常数全纯函数不能在内点取得正的局部最小模。
+
+\paragraph{第39题　Hadamard 三圆定理}
+设 $0<r_1<r_2$，$f$ 在圆环 $r_1<|z|<r_2$ 全纯，
+连续至闭环，且不恒为零。
+令 $M_j=\max_{|z|=r_j}|f(z)|$。
+首先 $M_1,M_2>0$：若整条边界圆上值为零，
+由任意内圆的 Laurent 系数积分公式并令半径趋向该边界，
+每个 Laurent 系数均为零，矛盾。
+取
+\[
+ \lambda=\frac{\log M_2-\log M_1}{\log r_2-\log r_1},
+ \qquad B=\log M_1-\lambda\log r_1.
+\]
+需要证明 $\log|f(z)|\le B+\lambda\log|z|$。
+
+为避免在零点对数发散，也避免圆环上多值幂的单值性问题，
+使用整数幂逼近法。对正整数 $q$，选整数 $p_q$ 使
+$p_q/q\to-\lambda$。函数 $F_q(z)=z^{p_q}f(z)^q$
+在闭环上连续、开环全纯（即使 $p_q<0$ 也无妨，因原点不在环内）。
+最大模原理给
+\[
+ |z|^{p_q}|f(z)|^q
+ \le\max(r_1^{p_q}M_1^q,r_2^{p_q}M_2^q).
+\]
+取 $q$ 次正根并令 $q\to\infty$，
+得到 $|z|^{-\lambda}|f(z)|\le e^B$。
+这一步在 $f(z)=0$ 时同样成立，无须取 $\log0$。
+在半径 $r\in[r_1,r_2]$ 的圆周取最大值并取对数，即
+\[
+ \begin{aligned}
+ \log M(r)\le{}&
+ \frac{\log r_2-\log r}{\log r_2-\log r_1}\log M_1\\
+ &+\frac{\log r-\log r_1}{\log r_2-\log r_1}\log M_2.
+ \end{aligned}
+\]
+由于任意子圆环也可应用此式，$\log M(r)$ 关于 $\log r$ 为凸函数。
+若 $f\equiv0$，乘积形式 $M(r)\le M_1^{1-t}M_2^t$
+在 $0<t<1$ 显然成立，但有限实值对数形式不适用。
+原证明假定 $f$ 在边界无零点并只挖去有限个零点，
+这些假设不由题面自动得到；还出现把 $\log M_j$ 写成 $M_j$ 的错误。
+整数幂法不需要这些附加假设。
+例如 $f(z)=cz^k$（$c\ne0,k\in\mathbb Z$）时全区间取等，
+可作为指数与对数系数的独立检验。
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.15cm]
+ \draw[->] (-.25,0)--(4.35,0) node[right] {$\log r$};
+ \draw[->] (0,-.25)--(0,3.25) node[above] {$\log M(r)$};
+ \draw[blue,thick] (.6,.7)--(3.7,2.75);
+ \draw[red,thick,domain=.6:3.7,samples=50,variable=\t]
+ plot (\t,{.7+2.05*((\t-.6)/3.1)^1.65});
+ \draw[dashed] (.6,0)--(.6,.7);
+ \draw[dashed] (3.7,0)--(3.7,2.75);
+ \node[below] at (.6,0) {$\log r_1$};
+ \node[below] at (3.7,0) {$\log r_2$};
+ \fill (.6,.7) circle (1.7pt);
+ \fill (3.7,2.75) circle (1.7pt);
+ \node[blue,above left] at (2.4,1.9) {割线};
+ \node[red,below right] at (2.3,1.45) {凸函数};
+\end{tikzpicture}
+
+{\small 三圆定理的对数凸性示意；曲线只展示凸性，不代表某个指定函数的实测值。}
+\end{center}
+
+\paragraph{第40题　复合级数的局部绝对一致收敛}
+设 $f$ 在单位圆盘全纯且 $f(0)=0$。
+原解直接使用 $|f(z^n)|\le|z|^n$，
+但题设没有 $f(D)\subset D$ 的条件，因此该估计一般错误，
+例如 $f(z)=2z$ 即反例。
+令 $g(w)=f(w)/w$，在 $w=0$ 补 $f'(0)$，则 $g$ 全纯。
+固定 $0<\rho<1$，令 $C_\rho=\max_{|w|\le\rho}|g(w)|<\infty$。
+对 $|z|\le\rho$，$n\ge1$，有 $|z^n|\le\rho^n\le\rho$，所以
+\[
+ |f(z^n)|=|z^ng(z^n)|\le C_\rho\rho^n.
+\]
+由几何级数与 Weierstrass M 判别，
+$\sum_{n\ge1} f(z^n)$ 在每个紧子圆盘上绝对一致收敛。
+各项全纯，故和函数全纯。一般不能声称在整个开盘上一致收敛，
+例如 $f(z)=z$ 时，$\sup_{|z|<1}|z^n|=1$。
+进一步，若 $f(w)=\sum_{k\ge1}a_kw^k$，则
+\[
+ \sum_{n\ge1} f(z^n)
+ =\sum_{k\ge1}\frac{a_kz^k}{1-z^k},\qquad |z|<1.
+\]
+换序由 $\sum_{k\ge1}|a_k|\rho^k/(1-\rho^k)
+ \le(1-\rho)^{-1}\sum_{k\ge1}|a_k|\rho^k<\infty$ 保证，
+给出该复合级数的 Lambert 型展开。
+
+\paragraph{第41题　圆盘之间的 Schwarz 引理}
+设 $R,M>0$，$f:D(0,R)\to D(0,M)$ 全纯，$f(0)=0$。
+令 $g(w)=f(Rw)/M$，则 $g$ 是单位圆盘自映射且固定零点。
+由 Schwarz 引理，
+$|g(w)|\le|w|$、$|g'(0)|\le1$。
+代回 $w=z/R$ 得
+\[
+ |f(z)|\le\frac MR|z|,\qquad |f'(0)|\le\frac MR .
+\]
+若第一式在非零内点取等或第二式取等，$g(w)=e^{\ii\theta}w$，
+故 $f(z)=(M/R)e^{\ii\theta}z$，反向亦成立。
+这与第15题一致，但本题通过归一化直接归约到单位圆盘引理，
+不假设边界连续性。
+
+\paragraph{第42题　实部约束的另一种证明}
+设 $f(0)=0$、$\operatorname{Re}f\le A$（$A>0$）。
+令 $h=1-f/A$，则 $h(0)=1$ 且 $\operatorname{Re}h\ge0$。
+由调和函数最小值原理（或开映射定理），实部实际严格正。
+用第18题于 $h$，得到
+$|(h-1)/(h+1)|\le|z|$，也即
+$|f/(2A-f)|\le|z|$。
+于是 $|f|\le|z|(2A+|f|)$，
+得到第19题的界 $2A|z|/(1-|z|)$。
+作为附带结论，$|h'(0)|\le2$ 给 $|f'(0)|\le2A$。
+两种估计都在第19题给出的极值函数族中达到。
+
+\paragraph{第43题　正实部全纯函数的双侧估计及取等}
+设 $f(0)=1$ 且 $\operatorname{Re}f\ge0$ 于单位圆盘。
+由于实部调和且中心值为1，其实部严格正。
+令 $g=(f-1)/(f+1)$，则 $g(0)=0$、$|g(z)|\le|z|$。
+记 $r=|z|$，$w=g(z)$，于是 $f=(1+w)/(1-w)$。
+直接计算
+\[
+ \operatorname{Re}f=\frac{1-|w|^2}{|1-w|^2}
+ \ge\frac{1-|w|}{1+|w|}
+ \ge\frac{1-r}{1+r},
+ \qquad
+ |f|\le\frac{1+|w|}{1-|w|}
+ \le\frac{1+r}{1-r}.
+\]
+故
+\[
+ \frac{1-r}{1+r}\le\operatorname{Re}f(z)
+ \le |f(z)|\le\frac{1+r}{1-r}.
+\]
+原解中间将模的上界误写成倒数，现已修正。
+
+取等须分别讨论，而不能把链式不等式的每个等号混为一谈。
+对固定非零点 $z_0$：
+左端下界取等当且仅当 $g(z_0)=-|z_0|$；
+右端上界取等当且仅当 $g(z_0)=|z_0|$。
+任一情况都使 $|g(z_0)|=|z_0|$，由 Schwarz 刚性得
+\[
+ f(z)=\frac{1+e^{\ii\theta}z}{1-e^{\ii\theta}z}.
+\]
+反向，对该函数族，可分别取 $z=\mp r e^{-\ii\theta}$
+达到左端或右端界，因此这些界最佳。
+但中间不等式 $\operatorname{Re}f=|f|$ 仅表示
+$f(z)$ 是正实数，在非零点取等并不推出极值函数族。
+例如 $f\equiv1$ 即处处满足中间等号但不属于该族。
+原题若声称任意一个等号均推出上述分式线性形式，须作此修正。
+三个等号在 $r>0$ 时也不可能同时成立。
+
+\paragraph{第44题　至少一个有限边界聚值}
+设 $f$ 在单位圆盘全纯。要证存在 $z_n\to z_*$，
+$|z_*|=1$，且 $f(z_n)$ 收敛于有限复数。
+若存在一列 $|z_n|\to1$ 且 $|f(z_n)|$ 有界，
+由闭圆盘紧性及复平面 Bolzano--Weierstrass 定理，
+可连续提取子列使 $z_n\to z_*$ 和 $f(z_n)\to L$。
+所以只须证明这种有界像点序列存在。
+
+反设不存在，则对每个 $M>0$，存在 $r_M<1$，
+使 $r_M<|z|<1$ 时 $|f(z)|>M$。
+否则可在 $|z|>1-1/n$ 选 $|f(z)|\le M$ 的点构成反例序列。
+取 $M=1$，可知 $f$ 在靠近边界的环带没有零点。
+若 $f$ 恒零则结论显然；否则其全部零点位于一个紧子圆盘内，
+由零点孤立性只有有限个，按重数写成
+$P(z)=\prod_j(z-a_j)^{m_j}$（无零点时取 $P=1$）。
+于是 $G=P/f$ 在圆盘内全纯且处处非零。
+多项式 $P$ 在闭圆盘有有限上界 $C$。
+对任意 $M>0$，靠近边界有 $|G|<C/M$。
+固定内点 $z$，选半径 $r$ 大于 $|z|$ 与 $r_M$，
+最大模原理给 $|G(z)|\le C/M$。
+令 $M\to\infty$ 得 $G(z)=0$，矛盾。
+从而存在所需序列及有限聚值。
+该命题仅保证至少一个边界点的一条序列，不意味着
+任意边界点都有径向极限或有限聚值。
+
+\paragraph{第45题　有限 Blaschke 乘积与零点约束}
+设 $f:D\to D$ 全纯，且选定有限个互异零点 $a_j$，
+重数至少为 $m_j$。若 $f\equiv0$，不等式显然。
+定义有限 Blaschke 乘积
+\[
+ B(z)=\prod_{j=1}^n\left(\frac{z-a_j}{1-\bar a_jz}\right)^{m_j}.
+\]
+分母在闭圆盘上非零，每个因子在圆周模为1。
+商 $h=f/B$ 在这些零点可去延拓，在整个 $D$ 全纯。
+固定 $z\in D$，取 $\rho>\max(|z|,\max_j|a_j|)$，
+$\rho<1$，则
+\[
+ |h(z)|\le\max_{|\zeta|=\rho}|h(\zeta)|
+ \le\left(\min_{|\zeta|=\rho}|B(\zeta)|\right)^{-1}.
+\]
+由于有限乘积 $B$ 连续至闭盘且圆周恒模1，
+$\min_{|\zeta|=\rho}|B(\zeta)|\to1$（$\rho\uparrow1$），
+故 $|h(z)|\le1$。这不需要 $f$ 在边界连续。
+因此
+\[
+ |f(z)|\le \prod_{j=1}^n
+       \left|\frac{z-a_j}{1-\bar a_j z}\right|^{m_j},
+ \qquad
+ |f(0)|\le \prod_{j=1}^n|a_j|^{m_j}.
+\]
+有限零点未必是 $f$ 的全部零点，证明仍成立。
+若存在非零因子点 $z_*$（即 $B(z_*)\ne0$）处取等，
+则 $|h(z_*)|=1$，最大模原理给 $h=e^{\ii\theta}$。
+故非平凡的取等函数恰为 $f=e^{\ii\theta}B$。
+在 $B=0$ 的点两边自然为零，不具有刚性。
+若零点无穷多，对任意有限子集均有此估计，
+但不能未经收敛性证明直接定义无穷 Blaschke 乘积。
+
+\paragraph{第46题　Schwarz--Pick 导数估计}
+设 $f:D\to D(0,M)$ 全纯，$M>0$，令 $F=f/M$，
+$a=F(0)$，故 $|a|<1$。
+圆盘自同构 $\phi_a(w)=(w-a)/(1-\bar a w)$ 将 $a$ 送至零，
+且 $\phi_a'(a)=1/(1-|a|^2)$。
+对 $g=\phi_a\circ F$ 使用 Schwarz 引理，
+\[
+ \frac{|f'(0)|}{M(1-|f(0)|^2/M^2)}\le1,
+ \qquad
+ \boxed{M|f'(0)|\le M^2-|f(0)|^2.}
+\]
+若取等，则 $g(z)=e^{\ii\theta}z$，于是
+$f(z)=M(a+e^{\ii\theta}z)/(1+\bar a e^{\ii\theta}z)$。
+反向这些函数均取等。
+进一步对任意 $b\in D$，在自变量端预复合
+$\phi_b^{-1}$，同理得到
+\[
+ \frac{|F'(b)|}{1-|F(b)|^2}\le\frac1{1-|b|^2},
+\]
+即一般 Schwarz--Pick 微分形式。
+等号在任意一点成立即意味着 $F$ 为圆盘自同构。
+
+\paragraph{第47题　竖直带域内实部与虚部的最佳界}
+设 $f(0)=0$、$|\operatorname{Re}f(z)|<1$。
+令 $W=e^{\pi\ii f/2}$，则
+$\operatorname{Re}W>0$（因为其辐角为
+$\pi\operatorname{Re}f/2\in(-\pi/2,\pi/2)$）。
+再令 $g=(W-1)/(W+1)$，有 $g:D\to D$ 且 $g(0)=0$。
+所以 $|g(z)|\le r=|z|$，且 $W=(1+g)/(1-g)$。
+
+写 $g=\rho e^{\ii t}$，其中 $0\le\rho\le r<1$；
+原解写成严格小于 $r$ 的形式会遗漏等号情形。
+由于
+$W=[1-\rho^2+2\ii\rho\sin t]/|1-g|^2$，
+主辐角满足
+\[
+ |\Arg W|
+ \le\arctan\frac{2\rho}{1-\rho^2}
+ =2\arctan\rho\le2\arctan r.
+\]
+令 $f=u+\ii v$，则 $\Arg W=\pi u/2$，故
+$|u|\le(4/\pi)\arctan r$。
+再由三角不等式的双侧形式，
+\[
+ \frac{1-r}{1+r}\le
+ \frac{1-\rho}{1+\rho}\le|W|\le
+ \frac{1+\rho}{1-\rho}\le\frac{1+r}{1-r}.
+\]
+因 $\log|W|=-\pi v/2$，必须同时使用上下界才得
+$|v|\le(2/\pi)\log[(1+r)/(1-r)]$。
+综上
+\[
+ \begin{aligned}
+ |\operatorname{Re}f(z)|&\le\frac4\pi\arctan|z|,\\
+ |\operatorname{Im}f(z)|&\le\frac2\pi\log\frac{1+|z|}{1-|z|}.
+ \end{aligned}
+\]
+两界均最佳。取
+\[
+ f_\theta(z)=\frac{2}{\pi\ii}\operatorname{Log}
+                 \frac{1+e^{\ii\theta}z}{1-e^{\ii\theta}z},
+\]
+其中主对数在右半平面解析。
+令 $e^{\ii\theta}z=\pm\ii r$ 可达实部界，
+令 $e^{\ii\theta}z=\pm r$ 可达虚部界。
+反之在非零点取任一外侧界等号必有 $|g(z)|=|z|$，
+Schwarz 刚性即给上述函数族；固定点处还须满足相应的方向条件。
+
+\paragraph{第48题　上半平面的全纯自同构群}
+记 $\mathbb H=\{z:\operatorname{Im}z>0\}$，
+$T(z)=(z-\ii)/(z+\ii)$，$T^{-1}(w)=\ii(1+w)/(1-w)$。
+因为 $|z+\ii|^2-|z-\ii|^2=4\operatorname{Im}z$，
+$T$ 双全纯映 $\mathbb H$ 至 $D$。
+圆盘全部自同构为
+$A_{a,\theta}(w)=e^{\ii\theta}(w-a)/(1-\bar a w)$，
+其中 $|a|<1,\theta\in\R$。
+证明：对任一圆盘自同构 $F$，取 $a=F^{-1}(0)$，
+则 $F\circ\phi_a^{-1}$ 及其逆均固定0，
+两次应用 Schwarz 引理迫使其为旋转。
+所以
+\[
+ \operatorname{Aut}(\mathbb H)
+ =\{T^{-1}\circ A_{a,\theta}\circ T:
+                 |a|<1,\ \theta\in\R\}.
+\]
+原解的参数域误为整数集合，须改为开单位圆盘。
+
+等价的实系数表示为
+\[
+ \boxed{\operatorname{Aut}(\mathbb H)
+ =\left\{z\mapsto\frac{az+b}{cz+d}:
+      a,b,c,d\in\R,\ ad-bc>0\right\}.}
+\]
+证明充分性：
+$\operatorname{Im}[(az+b)/(cz+d)]
+ =(ad-bc)\operatorname{Im}z/|cz+d|^2>0$；
+逆矩阵同样为实系数且行列式正，故双射。
+必要性：由上面的共轭表示，任意自同构均为 Möbius 映射，
+且将扩充实轴映为自身。取三组互异扩充实轴对应点，
+可由实系数分式线性映射唯一实现（用实交比，含无穷远点时取极限）。
+三点唯一性说明原映射亦可取实系数，代入虚部公式得行列式正。
+系数整体乘同一非零实数不改变映射。
+归一化行列式为1后仅剩整体正负号的自由度，
+故该群同构于 $\mathrm{PSL}(2,\R)$。
+
+\paragraph{第49题　边界 Schwarz 引理}
+题设“在 $D\cup\{1\}$ 上全纯”应理解为在 $D$ 全纯，
+并在边界点1的某个开邻域有解析延拓。
+设 $f:D\to D$，$f(0)=0$、$f(1)=1$。
+Schwarz 引理给 $|f(r)|\le r$（$0<r<1$），
+所以
+\[
+ \left|\frac{f(r)-1}{r-1}\right|
+ \ge \frac{1-|f(r)|}{1-r}\ge1.
+\]
+令 $r\uparrow1$ 得 $|f'(1)|\ge1$。
+实际上 $f'(1)$ 是实数且 $f'(1)\ge1$。
+因为邻域延拓及从盘内趋近保证 $|f(e^{\ii t})|\le1$
+于充分小的实 $t$，函数 $|f(e^{\ii t})|^2$ 在 $0$ 取局部最大，
+求导得 $2\operatorname{Re}(\ii f'(1))=-2\operatorname{Im}f'(1)=0$。
+沿径向展开
+$f(r)=1-(1-r)f'(1)+o(1-r)$，
+由 $|f(r)|\le r$ 比较一次项得 $\operatorname{Re}f'(1)\ge1$。
+例如 $f(z)=z^n$（$n\ge1$）满足 $f'(1)=n$，
+恒等映射说明常数1最佳。
+若不具备边界解析延拓，须另外给出角导数存在条件，
+不能直接用通常复导数符号。
+
+\paragraph{第50题　固定围线积分恒等式与 Liouville 定理}
+设 $f$ 是有界整函数，$a,b\in D(0,r)$，且 $|f|\le M$。
+固定原圆 $|z|=r$。对任意 $R>r$，
+被积函数 $f(z)/[(z-a)(z-b)]$ 在两个圆间闭环的邻域全纯，
+故 Cauchy 定理给两个正向圆周积分相等。
+由
+\[
+ \left|\oint_{|z|=R}\frac{f(z)\,\mathrm dz}{(z-a)(z-b)}\right|
+ \le\frac{2\pi RM}{(R-|a|)(R-|b|)}\longrightarrow0,
+\]
+得到固定半径 $r$ 的原积分为零，而不仅是大圆积分极限为零。
+若 $a\ne b$，Cauchy 公式将该积分化为
+$2\pi\ii[f(a)-f(b)]/(a-b)$，故 $f(a)=f(b)$；
+若 $a=b$，则为 $2\pi\ii f'(a)$，故 $f'(a)=0$。
+任意两点都可选足够大的原半径 $r$ 包含，
+因此 $f$ 为常数。这与第10题相互核验，但不使用待证明的 Liouville 定理。
 
 \setcounter{chapter}{4}
 \chapter{微分几何与 Picard 定理}
