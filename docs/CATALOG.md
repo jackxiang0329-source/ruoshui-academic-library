@@ -33,6 +33,7 @@
 | [Kaczor–Nowak 数学分析中的问题（三卷）](../translations/kaczor-nowak-analysis-problems-zh/) | [第一卷](../translations/kaczor-nowak-analysis-problems-zh/vol1/main.tex) · [第二卷](../translations/kaczor-nowak-analysis-problems-zh/vol2/main.tex) · [第三卷](../translations/kaczor-nowak-analysis-problems-zh/vol3/main.tex) | [录入及质检](../translations/kaczor-nowak-analysis-problems-zh/progress.md) | 来源已入库，中文首批30题 |
 | [X–ENS 数学口试习题集（五卷）](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/) | [五卷主稿目录](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/README.md) | [进度及质检](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/progress.md) | 来源入库，中文首批23题 |
 | [Balac–Sturm 代数与分析（第2版）](../translations/balac-sturm-algebre-analyse-zh/) | [主稿](../translations/balac-sturm-algebre-analyse-zh/main.tex) | [进度及质检](../translations/balac-sturm-algebre-analyse-zh/progress.md) | 来源入库，首批8题及第1章核心正文 |
+| [Balac–Chupin 分析与代数（大二）](../translations/balac-chupin-analyse-algebre-zh/) | [主稿](../translations/balac-chupin-analyse-algebre-zh/main.tex) | [进度及质检](../translations/balac-chupin-analyse-algebre-zh/progress.md) | 来源入库，第一章核心正文及16题详解 |
 
 ## 高校试题与题解
 
