@@ -24,14 +24,14 @@
 \maketitle
 \chapter*{审校说明}
 本稿依据张祖锦解答的原始 Markdown 及可辨认的题面独立重构。
-第一、二章各按原编号整理第1--50题，第三章整理第1--19题，原有第五章专项题保留。
+第一、二章各按原编号整理第1--50题，第三章第1--19题、第四章第1--13题，原有第五章专项题保留。
 解答所用龚昇《简明复分析》第二版与仓库现存教材版本尚未完全核对，
 原题仅引用定理编号而无正文时，保留条件性重构说明。
 原有解答中的打印误录、原则性错误及未核原图分别说明，
 不以独立重绘代替原图核验。
 $\ii$ 为虚数单位，$\Arg$ 取 $(-\pi,\pi]$；
 球面弦距离与球面短弧距离分别定义，不能混用。
-第四章及第五章剩余题、末章内容仍待推进，当前主稿不是整书定稿。
+第五章剩余题及末章内容仍待推进，当前主稿不是整书定稿。
 
 \tableofcontents
 
@@ -2982,7 +2982,549 @@ $f((r\omega)^{2^m})=f(r^{2^m})\to+\infty$，
 {\small 十六次单位根示意；随着 $m$ 增大，二进单位根在圆周稠密。}
 \end{center}
 
-\setcounter{chapter}{4}
+\chapter{Riemann 映射定理}
+\label{ch:riemann}
+\section{分式线性变换、曲面与函数估计（第1--8题）}
+% source.md 4024--4208
+\paragraph{第1题　半平面与圆盘的全部双全纯映射}
+原题引用教材第4.1节的例子，原解明确列出例2、例3。
+设 $\mathbb H=\{z:\operatorname{Im}z>0\}$，$\mathbb D=\{|w|<1\}$。
+例2：对任意 $a\in\mathbb H$，
+\[
+ T_a(z)=\frac{z-a}{z-\bar a}.
+\]
+由 $|z-\bar a|^2-|z-a|^2=4\operatorname{Im}z\,\operatorname{Im}a$，
+其模小于1恰对应 $\operatorname{Im}z>0$。
+逆式 $z=(a-\bar a w)/(1-w)$ 将圆盘送回上半平面，
+且 $T_a(a)=0$。任意双全纯 $F:\mathbb H\to\mathbb D$，
+取 $a=F^{-1}(0)$，则 $F\circ T_a^{-1}$ 与其逆都固定零点，
+由 Schwarz 引理必为旋转。
+故全部映射为 $F=e^{\ii\theta}T_a$。
+
+例3：由第二章第48题，全部上半平面自同构为
+$F(z)=(Az+B)/(Cz+D)$，其中实系数且 $AD-BC>0$。
+也可直接从例2恢复实系数：
+若 $a=x+\ii y$（$y>0$），
+令 $(F-\ii)/(F+\ii)=e^{\ii\theta}T_a$，解出
+\[
+ F(z)=\frac{\cos(\theta/2)z-x\cos(\theta/2)+y\sin(\theta/2)}
+ {-\sin(\theta/2)z+x\sin(\theta/2)+y\cos(\theta/2)} .
+\]
+系数行列式为 $y>0$。反过来实系数正行列式映射的虚部为
+$(AD-BC)\operatorname{Im}z/|Cz+D|^2$，逆映射亦保持上半平面。
+原解一处把 Cayley 变换的像写成上半平面，
+实为圆盘；实轴极点应为 $-D/C$（$C\ne0$），并非 $-C/D$。
+以上核验可独立阅读；第4.1节其余例子的准确版本仍待原件确认。
+
+\paragraph{第2题　交比的 Möbius 不变性}
+对四个互异扩充平面点，定义
+\[
+ [z_1,z_2;z_3,z_4]=
+ \frac{(z_1-z_3)(z_2-z_4)}
+      {(z_1-z_4)(z_2-z_3)}
+\]
+（有无穷远点时按极限定义）。
+若 $T(z)=(Az+B)/(Cz+D)$ 且 $\Delta=AD-BC\ne0$，
+则在有限非极点处
+\[
+ T(z_i)-T(z_j)=
+ \frac{\Delta(z_i-z_j)}{(Cz_i+D)(Cz_j+D)}.
+\]
+代入交比分子分母，$\Delta^2$ 及四个线性因子完全约去，
+得到 $[Tz_1,Tz_2;Tz_3,Tz_4]=[z_1,z_2;z_3,z_4]$。
+含极点或无穷远点的情形由连续极限得到。
+原解仅指向书页，本稿给出完整代数证明。
+特别地，三个互异点的对应唯一确定分式线性变换，
+因为固定三点的分式线性变换必为恒等。
+
+\paragraph{第3题　整函数的实系数判别}
+若整函数 $f(z)=\sum_{n\ge0}c_nz^n$ 在实轴取实值，
+定义 $g(z)=\overline{f(\bar z)}=\sum_{n\ge0}\bar c_nz^n$。
+$g$ 为整函数且在实轴与 $f$ 相等，由恒等定理 $g=f$。
+Taylor 系数唯一性给 $c_n=\bar c_n$，即 $c_n\in\R$。
+反向，实系数幂级数在实轴收敛时显然取实值。
+也可沿实方向逐次求导得到实数导数，但必须说明限制函数的
+实导数与相应复导数相同，而不能仅由函数值实就直接断言导数实。
+
+\paragraph{第4题　平方根的二叶 Riemann 曲面}
+考虑曲面
+$\mathcal S=\{(z,y)\in\C^2:y^2=z^2-1\}$。
+在 $z\ne\pm1$ 时，投影 $(z,y)\mapsto z$ 有两个原像；
+在 $\pm1$ 处两叶合并，是分支点。
+取 $[-1,1]$ 为割线，将两张裂口平面上岸和另一张下岸交叉粘合，
+得到该二叶曲面；割线端点用局部平方根参数填补。
+令 $w=z+y$，因 $(z+y)(z-y)=1$，故 $w\ne0$，且
+\[
+ z=\frac12(w+w^{-1}),\qquad
+ y=\frac12(w-w^{-1}).
+\]
+这给出 $\mathcal S$ 与 $\C\setminus\{0\}$ 的双全纯参数化，
+不是未经补点的整个有限 $w$ 平面。
+若紧化曲面，$w=0,\infty$ 分别补入投影至 $z=\infty$ 的两个不同点，
+紧化后才与 Riemann 球面双全纯等价。
+在 $w=\pm1$，$\mathrm dz/\mathrm dw=(1-w^{-2})/2=0$，
+为投影的两个分支点；在 $w=0,\infty$ 投影有一级极点，
+不再分支。此处与第一章第36--37题 Joukowski 映射对应。
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+ \begin{scope}
+  \draw[->] (-2.15,0)--(2.2,0) node[right] {$\operatorname{Re}z$};
+  \draw[->] (0,-1.35)--(0,1.5);
+  \draw[red,very thick] (-1,0)--(1,0);
+  \fill[red] (-1,0) circle (2pt) node[below] {$-1$};
+  \fill[red] (1,0) circle (2pt) node[below] {$1$};
+  \node at (0,-1.5) {两叶沿裂口交叉粘合};
+ \end{scope}
+ \draw[->] (2.4,.65)--(3.6,.65) node[midway,above] {$w=z+y$};
+ \begin{scope}[shift={(5.6,0)}]
+  \draw[->] (-1.75,0)--(1.85,0) node[right] {$\operatorname{Re}w$};
+  \draw[->] (0,-1.5)--(0,1.65);
+  \draw[blue,dashed] (0,0) circle (1);
+  \draw[fill=white] (0,0) circle (2pt);
+  \fill[red] (-1,0) circle (2pt) node[below] {$-1$};
+  \fill[red] (1,0) circle (2pt) node[below] {$1$};
+  \node at (0,.47) {内叶};
+  \node at (1.45,1.2) {外叶};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 裂口的两叶分别参数化为单位圆内、外；单位圆上的点负责粘合。}
+\end{center}
+
+\paragraph{第5题　Apollonius 圆与反演对称点}
+题面必须补模号：$\left|(z-z_1)/(z-z_2)\right|=k$，
+其中 $k>0,z_1\ne z_2$，否则复数比等于实常数只确定一点
+（或退化无解），不是圆周。
+平方并配方，若 $k\ne1$，得到
+\[
+ \left|z-\frac{z_1-k^2z_2}{1-k^2}\right|^2
+ =\frac{k^2|z_1-z_2|^2}{(1-k^2)^2}.
+\]
+故圆心 $a=(z_1-k^2z_2)/(1-k^2)$，
+半径 $R=k|z_1-z_2|/|1-k^2|$。
+计算 $z_1-a=k^2(z_2-a)$，可知两点在同一径向，
+且 $(z_1-a)\overline{(z_2-a)}=R^2$，即关于该圆反演对称。
+反向，给定任一圆 $|z-a|=R$，取 $0<r<R$ 与实 $\theta$，
+令 $z_1=a+re^{\ii\theta}$、$z_2=a+(R^2/r)e^{\ii\theta}$。
+取 $k=r/R$，代回中心半径公式即恢复原圆。
+原解第一点径向距离误写为 $R$ 而非 $r$。
+$k=1$ 时是两点的垂直平分线，在扩充平面加无穷远点为广义圆。
+
+\paragraph{第6题　实交比与广义圆}
+对四个互异点，取分式线性变换
+$T(z)=\dfrac{z-z_3}{z-z_4}\dfrac{z_2-z_4}{z_2-z_3}$，
+将 $z_2,z_3,z_4$ 送至 $1,0,\infty$。
+由定义 $T(z_1)=[z_1,z_2;z_3,z_4]$。
+分式线性变换保持广义圆（圆周或直线加无穷远），
+且经过 $0,1,\infty$ 的唯一广义圆是扩充实轴。
+因此交比为实数当且仅当四点同属某个广义圆。
+若四个有限点中前三点不共线，则广义圆必为普通圆周。
+原题如果严格限定普通圆，命题不成立：
+四个互异实点交比为实数，却不存在经过它们的有限圆。
+如 $0,1,2,3$ 的交比为 $4/3$。
+这个证明不依赖原图，涵盖共线和无穷远情形。
+
+\paragraph{第7题　Borel--Carathéodory 不等式}
+设 $f$ 在 $|z|<R$ 全纯，连续至闭盘，
+$M(r)=\max_{|z|=r}|f(z)|$，$A(R)=\max_{|z|=R}\operatorname{Re}f(z)$。
+记 $g=f-f(0)$、$B=A(R)-\operatorname{Re}f(0)\ge0$。
+若 $B=0$，调和函数 $\operatorname{Re}g$ 在内点达到最大值0，
+故恒为0，由全纯性及 $g(0)=0$ 得 $g\equiv0$。
+若 $B>0$，第二章第19题的缩放版给
+$|g(z)|\le2B|z|/(R-|z|)$；
+也可对 $g/(g-2B)$ 在单位圆盘归一化后直接使用 Schwarz 引理。
+因此先得到较强形式
+\[
+ \max_{|z|=r}|f(z)-f(0)|
+ \le\frac{2r}{R-r}[A(R)-\operatorname{Re}f(0)].
+\]
+再由 $-\operatorname{Re}f(0)\le|f(0)|$ 及三角不等式，
+\[
+ M(r)\le\frac{2r}{R-r}A(R)+
+             \frac{R+r}{R-r}|f(0)|,\qquad 0<r<R.
+\]
+即题设结论。原解在 $A=0$ 时构造 $w/(w-2A)$ 不合法，
+此处单列常函数情形。极值界的典型逼近族是
+$g(z)=-2Bz/(R-z)$，虽在边界有极点，可用 $R+\varepsilon$
+替代 $R$ 取得连续至闭盘的逼近函数。
+
+\paragraph{第8题　首个 Taylor 系数的 Schwarz--Pick 约束}
+设 $f(z)=\sum_{n\ge0}a_nz^n$ 于单位盘全纯，$|f|\le M$。
+若 $M=0$，全体系数为零；若 $|a_0|=M>0$，
+最大模原理给 $f\equiv a_0$，结论等号成立。
+否则 $F=f/M$ 的像在开单位盘（非常数情形由最大模原理保证），
+令 $a=a_0/M$，对 $(F-a)/(1-\bar aF)$ 使用 Schwarz 引理，
+在零点的导数模为 $|a_1|/[M(1-|a|^2)]\le1$。
+因此
+\[
+ M|a_1|\le M^2-|a_0|^2.
+\]
+当 $|a_0|<M$ 时，等号恰对应
+$f=M(a+e^{\ii\theta}z)/(1+\bar a e^{\ii\theta}z)$。
+原解仅指第二章第46题，这里补齐闭盘值域与常函数的退化情形。
+
+\section{复合保角映射及 Schwarz--Christoffel 积分（第9--10题）}
+% source.md 4209--4320
+\paragraph{第9题　六个指定区域的双全纯映射}
+以下记 $T(\zeta)=(\zeta-\ii)/(\zeta+\ii)$，
+它将上半平面双全纯映为单位圆盘。
+\begin{enumerate}
+\item 水平带 $0<\operatorname{Im}z<\pi$。
+$e^z$ 的辐角在 $(0,\pi)$，模遍历正实数，唯一逆为上半平面解析对数。
+所以 $w=T(e^z)$。
+\item 上半单位圆盘。令 $\zeta=(1+z)/(1-z)$，
+则 $\operatorname{Re}\zeta=(1-|z|^2)/|1-z|^2>0$、
+$\operatorname{Im}\zeta=2\operatorname{Im}z/|1-z|^2>0$。
+逆式 $(\zeta-1)/(\zeta+1)$ 恢复相同不等式。
+第一象限经平方双全纯映为上半平面，故
+$w=[(1+z)/(1-z)]^2$。
+\item 两个单位圆盘 $|z|<1$ 与 $|z-1|<1$ 的交集。
+其边界交点为 $a=(1+\sqrt3\ii)/2$、$b=\bar a$。
+设 $q=(b/a)(z-a)/(z-b)$。
+两边界圆经此 Möbius 映射成为过0的两条直线；
+$z=0$、$z=1$ 分别映为 $1$ 与 $e^{2\pi\ii/3}$。
+具体地，经过1的原圆 $|z|=1$ 映为辐角 $2\pi/3$ 的直线，
+经过0的原圆 $|z-1|=1$ 映为实轴。
+取交集内点 $z=1/2$，有 $q=e^{\pi\ii/3}$，
+因此两个开圆盘的像半平面相交恰为
+$0<\arg q<2\pi/3$；Möbius 逆式证明没有遗漏区域。
+在该扇形取连续辐角的 $q^{3/2}$，恰映至上半平面。
+故 $w=T(q^{3/2})$。
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \begin{scope}
+  \begin{scope}
+   \clip (0,0) circle (1);
+   \fill[blue!20] (1,0) circle (1);
+  \end{scope}
+  \draw[dashed,blue] (0,0) circle (1);
+  \draw[dashed,blue] (1,0) circle (1);
+  \draw[->] (-1.25,0)--(2.25,0) node[right] {$x$};
+  \draw[->] (0,-1.25)--(0,1.35) node[above] {$y$};
+  \fill (.5,.866) circle (1.8pt) node[above right] {$a$};
+  \fill (.5,-.866) circle (1.8pt) node[below right] {$b$};
+  \node[below] at (1,0) {$1$};
+ \end{scope}
+ \draw[->] (2.65,.45)--(3.8,.45) node[midway,above] {$q$};
+ \begin{scope}[shift={(5.2,-.1)}]
+  \fill[blue!20] (0,0)--(1.8,0) arc(0:120:1.8)--cycle;
+  \draw[->] (-1.2,0)--(2.1,0) node[right] {$u$};
+  \draw[->] (0,-.4)--(0,2.0) node[above] {$v$};
+  \draw[dashed,blue] (0,0)--(1.9,0);
+  \draw[dashed,blue] (0,0)--(120:1.9);
+  \draw (0.55,0) arc(0:120:.55);
+  \node at (.43,.8) {$2\pi/3$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 两圆交集映至开角域；右图的圆弧只表示示意截取范围。}
+\end{center}
+
+\item $0<\arg z<\alpha$、$|z|<1$，$0<\alpha<2\pi$。
+先取指定辐角支的 $\zeta=z^{\pi/\alpha}$，其像恰为上半单位圆盘。
+再由第(2)问以及 Cayley 映射，得
+\[
+ w=T\left(\left[\frac{1+z^{\pi/\alpha}}{1-z^{\pi/\alpha}}\right]^2\right).
+\]
+各步的逆分支在相应开域中唯一，不将幂函数的多值性带入结果。
+
+\item 单位圆盘到带域 $0<\operatorname{Im}w<1$，
+边界条件 $-1,1,\ii$ 分别对应无穷远、无穷远、$\ii$。
+原解 $2z/(1-z^2)$ 在 $z=0$ 取值0，落在目标带的边界，
+因此绝不是所求映射。
+正确构造为先取 $\zeta=(1+z)/(1-z)$，像为右半平面，
+再取主对数：
+\[
+ \boxed{w=\frac1\pi\operatorname{Log}\frac{1+z}{1-z}+\frac{\ii}{2}.}
+\]
+由于对数的虚部在 $(-\pi/2,\pi/2)$、实部任意，
+所得像恰为指定开水平带。
+逆式为 $z=(e^{\pi(w-\ii/2)}-1)/(e^{\pi(w-\ii/2)}+1)$。
+从圆盘内部趋近 $-1,1$ 时，实部分别趋向 $-\infty,+\infty$，
+虚部有界；在扩充平面两端均对应无穷远。
+$z=\ii$ 的边界延拓给 $\zeta=\ii$、$w=\ii$。
+题设的三个点均为边界点，所述对应应解释为边界延拓，
+不能当作开域内的三个取值条件。
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+ \fill[blue!16] (0,0) circle (1.25);
+ \draw[dashed,blue] (0,0) circle (1.25);
+ \draw[->] (-1.6,0)--(1.8,0) node[right] {$x$};
+ \draw[->] (0,-1.55)--(0,1.8) node[above] {$y$};
+ \fill (-1.25,0) circle (1.8pt) node[below] {$-1$};
+ \fill (1.25,0) circle (1.8pt) node[below] {$1$};
+ \fill (0,1.25) circle (1.8pt) node[above right] {$\ii$};
+ \draw[->] (2.15,.55)--(3.5,.55) node[midway,above] {$w$};
+ \begin{scope}[shift={(6.3,-.5)}]
+  \fill[blue!16] (-2.2,0) rectangle (2.2,1);
+  \draw[dashed,blue] (-2.2,0)--(2.2,0);
+  \draw[dashed,blue] (-2.2,1)--(2.2,1);
+  \draw[->] (-2.3,0)--(2.4,0) node[right] {$u$};
+  \draw[->] (0,-.45)--(0,1.6) node[above] {$v$};
+  \fill (0,1) circle (1.8pt) node[above right] {$\ii$};
+  \node[below] at (-1.6,0) {$-\infty$};
+  \node[below] at (1.6,0) {$+\infty$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 单位圆盘到水平带的边界对应示意。}
+\end{center}
+\item 裂口平面 $\C\setminus(-\infty,-1/4]$。
+平移 $z+1/4$ 后取主平方根 $q=\sqrt{z+1/4}$，
+它双全纯映为右半平面。
+所以
+$w=(q-1)/(q+1)$。
+逆式 $z=[(1+w)/(1-w)]^2-1/4$。
+因为 $(1+w)/(1-w)$ 的实部严格正，平方不会落到非正实轴，
+故逆映射确实返回原裂口平面。
+\end{enumerate}
+
+\paragraph{第10题　六类多边形的 Schwarz--Christoffel 映射}
+对简单多边形，若顶点内角为 $\alpha_j\pi$（$0<\alpha_j<2$），
+上半平面的实预顶点 $x_j$ 对应导数因子 $(z-x_j)^{\alpha_j-1}$。
+若一个预顶点为无穷远，则省略其有限因子，
+其角度由 $\sum\alpha_j=n-2$ 保证。
+以下均约定从上半平面选取解析分支，
+边界积分为相应的内侧极限；内角为正保证局部积分可积。
+对于圆盘形式，若预顶点为 $\xi_j$ 且 $|\xi_j|=1$，
+则导数可写为常数乘 $\prod_j(1-z/\xi_j)^{\alpha_j-1}$，
+各因子在盘内实部为正，取主对数确定幂。
+总指数为 $-2$，所以沿相邻预顶点之间的单位圆弧，
+导数与圆周切向量乘积的辐角恒定；
+其跳变量为对应外角。以下通过这些边界方向以及对称性定标。
+
+(1) 三角形，顶点 $w_1,w_2,w_3$ 按逆时针排列，
+内角为 $\alpha\pi,\beta\pi,\gamma\pi$，和为 $\pi$。
+选预顶点 $0,1,\infty$，令
+\[
+ F(z)=w_1+\frac{w_2-w_1}{B(\alpha,\beta)}
+       \int_0^z t^{\alpha-1}(1-t)^{\beta-1}\,\mathrm dt,
+\]
+其中 $B(\alpha,\beta)=\int_0^1 t^{\alpha-1}(1-t)^{\beta-1}\,\mathrm dt$。
+在上半平面取 $\arg t\in(0,\pi)$、$\arg(1-t)\in(-\pi,0)$。
+于是 $F(0)=w_1$、$F(1)=w_2$，
+第三个边界点是 $F(\infty)$，因被积函数在无穷远为
+$O(|t|^{-1-\gamma})$，极限存在。
+Schwarz--Christoffel 定理和前两个顶点、三个内角的唯一性
+使其等于 $w_3$。若顶点给的是顺时针顺序，应先调整预顶点顺序，
+不能通过复共轭输出反全纯映射。
+
+(2) 等边三角形 $0,a,ae^{\pi\ii/3}$（$a>0$）。
+在上一式取 $\alpha=\beta=\gamma=1/3$：
+\[
+ F(z)=\frac a{B(1/3,1/3)}
+       \int_0^z\frac{\mathrm dt}{t^{2/3}(1-t)^{2/3}}.
+\]
+归一化实边 $0\to1$ 的积分为 $a$，
+其余两边由角度均为 $\pi/3$ 确定，第三顶点为 $ae^{\pi\ii/3}$。
+
+(3) 直角等腰三角形 $0,a,a(1+\ii)$。
+三个角依次为 $\pi/4,\pi/2,\pi/4$，故
+\[
+ F(z)=\frac a{B(1/4,1/2)}
+       \int_0^z\frac{\mathrm dt}{t^{3/4}(1-t)^{1/2}}.
+\]
+在 $1$ 的外角为 $\pi/2$，边界方向由正实转为正虚；
+第三边相应闭合，顶点为 $a(1+\ii)$。
+这两题均省去了原解采用 $(t-1)$ 时额外的相位常数，
+因为改用 $(1-t)$ 且在 $(0,1)$ 上取正实边界值。
+
+(4) 矩形 $-k_1,k_1,k_1+\ii k_2,-k_1+\ii k_2$，
+$k_1,k_2>0$。原解只提出待定参数，以下补全可计算定标。
+令 $0<k<1$，$k'=\sqrt{1-k^2}$，定义完全椭圆积分
+\[
+ K(k)=\int_0^{\pi/2}\frac{\mathrm d\theta}{\sqrt{1-k^2\sin^2\theta}}.
+\]
+选预顶点 $0,1,k^{-2},\infty$，设
+\[
+ F(z)=-k_1+\frac{k_1}{K(k)}
+       \int_0^z\frac{\mathrm dt}{\sqrt{t(1-t)(1-k^2t)}} .
+\]
+根号理解为三个解析半幂的乘积，在 $(0,1)$ 上为正。
+第一段积分等于 $2K(k)$（$t=\sin^2\theta$），
+故第一边长度为 $2k_1$。
+在 $1<t<k^{-2}$，$1-t$ 的辐角为 $-\pi$，
+所以导数方向为正虚。
+此段的绝对积分为 $2K(k')$：
+取 $t=[1-(k')^2\sin^2\theta]^{-1}$ 即可化简。
+所以矩形高为 $2k_1K(k')/K(k)$。
+令 $k$ 为方程
+\[
+ \frac{K(\sqrt{1-k^2})}{K(k)}=\frac{k_2}{2k_1}
+\]
+的唯一解。$K(k)$ 随 $k$ 严格递增，$K(k')$ 严格递减，
+且 $K(0)=\pi/2$、$K(k)\to\infty$ 当 $k\uparrow1$，
+故比值连续严格地从 $+\infty$ 降到0，解存在且唯一。
+剩余两边由四个直角闭合，故四个顶点恰为题设。
+这一表达式已给出参数的确定规则，不需要虚构初等积分。
+
+(5) 菱形 $0,a,a(1+e^{\ii\alpha\pi}),ae^{\ii\alpha\pi}$，
+原题写 $0<\alpha<\pi/2$；既然角为 $\alpha\pi$，
+非退化菱形必须 $0<\alpha<1$，若要求第一个角为锐角则 $0<\alpha<1/2$。
+以下对所有 $0<\alpha<1$ 有效。
+使用圆盘预顶点 $1,\ii,-1,-\ii$，
+其中 $\pm1$ 对应内角 $\alpha\pi$，
+$\pm\ii$ 对应内角 $(1-\alpha)\pi$。
+定义
+\[
+ G(\zeta)=\int_0^\zeta
+        (1-t^2)^{\alpha-1}(1+t^2)^{-\alpha}\,\mathrm dt,\qquad
+ L=G(1)>0 .
+\]
+各因子取盘内主支，端点积分可积。
+$G$ 为奇函数、共轭对称，故 $G(-1)=-L$、
+$G(\ii)=\ii H$、$G(-\ii)=-\ii H$，其中 $H>0$。
+在 $0<\theta<\pi/2$，
+$\arg(1-e^{2\ii\theta})=\theta-\pi/2$、
+$\arg(1+e^{2\ii\theta})=\theta$。
+于是圆周像的切向辐角为 $\pi-\alpha\pi/2$，
+从 $L$ 沿直线到 $\ii H$，故 $H/L=\tan(\alpha\pi/2)$。
+由对称性四条边为简单菱形。
+边界连续且单调走遍各边，故对任一不在边界的目标点，
+取盘内趋近圆周的围线用辐角原理，内部点恰有一个原像、
+外部点没有原像；开映射定理排除内点映至边界。
+因此 $G$ 双全纯映至该菱形内部。
+令 $c=a(1+e^{\ii\alpha\pi})/2$、$T(z)=(z-\ii)/(z+\ii)$，
+则所求上半平面映射为
+\[
+ F(z)=c+\frac{a\cos(\alpha\pi/2)e^{\ii\alpha\pi/2}}{L}\,G(T(z)).
+\]
+四个圆盘预顶点的像依次为
+$a(1+e^{\ii\alpha\pi}),ae^{\ii\alpha\pi},0,a$。
+该构造无需原解未解出的不对称实参数，
+并且明确给出目标边长与角度。
+
+(6) 正五角星。原解只设五个等角预顶点，遗漏五个凹角；
+若所谓正五角星指通常正五芒星的简单十边形外轮廓，
+则五个尖端内角为 $\pi/5$，五个凹角为 $7\pi/5$，
+因此导数的尖端指数为 $-4/5$、凹角指数为 $2/5$，
+总指数 $5(-4/5)+5(2/5)=-2$。
+下述构造针对这一明确的简单多边形内部，
+不把自交五芒星路径本身当作简单 Jordan 边界。
+定义
+\[
+ G(\zeta)=\int_0^\zeta
+       (1-t^5)^{-4/5}(1+t^5)^{2/5}\,\mathrm dt,\qquad L=G(1)>0 .
+\]
+盘内主支给非零解析导数，尖端处指数大于 $-1$，故连续至边界。
+由五重旋转和共轭对称，
+$G(e^{2\pi\ii/5}\zeta)=e^{2\pi\ii/5}G(\zeta)$，
+$G(\bar\zeta)=\overline{G(\zeta)}$。
+归一化 $G/L$ 的五个尖端是 $e^{2j\pi\ii/5}$；
+五个凹点位于射线 $\arg\zeta=(2j+1)\pi/5$。
+在 $0<\theta<\pi/5$，沿圆周的像切线辐角为
+\[
+ \frac\pi2+\theta-\frac45\left(\frac{5\theta}{2}-\frac\pi2\right)
+                  +\frac25\frac{5\theta}{2}
+ =\frac{9\pi}{10}.
+\]
+故从尖端1出发的线段与辐角 $\pi/5$ 的射线相交；
+设交点为 $r e^{\pi\ii/5}$，比较虚部及实部即得
+$r=\sin(\pi/10)/\sin(3\pi/10)=\cos(2\pi/5)/\cos(\pi/5)$。
+这正是正五芒星内外半径比。由旋转反射，
+所得十条线段组成简单星形边界，沿正向各走一次。
+同第(5)问用辐角原理可证内点恰有一个原像，
+所以 $G/L$ 是单位盘到五角星内部的双全纯映射。
+再预复合 Cayley 映射，所求为
+\[
+ F(z)=\frac1L G\left(\frac{z-\ii}{z+\ii}\right).
+\]
+中心 $\ii$ 映为0，实轴无穷远的边界值为1。
+若原题所指的星形有不同的凹角或内外半径比，
+则须另行确定相应的预顶点和指数，本式仅对应通常正五芒星。
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+ \begin{scope}
+  \draw[blue,thick] (0,0) circle (1.45);
+  \foreach \j in {0,...,4}{
+   \fill[red] ({1.45*cos(72*\j)},{1.45*sin(72*\j)}) circle (2pt);
+   \fill[blue] ({1.45*cos(72*\j+36)},{1.45*sin(72*\j+36)}) circle (2pt);
+  }
+  \node[below] at (0,-1.6) {十个预顶点};
+ \end{scope}
+ \draw[->] (1.85,0)--(3.05,0) node[midway,above] {$G/L$};
+ \begin{scope}[shift={(5.0,0)}]
+  \filldraw[fill=blue!12,draw=blue,thick]
+  (0:1.45)--(36:.5539)--(72:1.45)--(108:.5539)--(144:1.45)
+  --(180:.5539)--(216:1.45)--(252:.5539)--(288:1.45)--(324:.5539)--cycle;
+  \foreach \j in {0,...,4}{
+   \fill[red] (72*\j:1.45) circle (2pt);
+   \fill[blue] ({72*\j+36}:.5539) circle (2pt);
+  }
+  \node[right] at (1.45,0) {$1$};
+  \node[below] at (0,-1.6) {尖端与凹角交替};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 红点表示尖端，蓝点表示凹角；以正五芒星的简单外轮廓为目标。}
+\end{center}
+
+\section{规范化唯一性与正规族（第11--13题）}
+% source.md 4321--4368
+\paragraph{第11题　Riemann 映射的反射对称性}
+设 $U\subsetneq\C$ 为非空单连通区域，关于实轴对称，
+且 $z_0\in U\cap\R$。取规范映射 $f:U\to\mathbb D$，
+满足 $f(z_0)=0,f'(z_0)>0$。
+令 $g(z)=\overline{f(\bar z)}$。
+局部幂级数或差商直接给 $g$ 全纯且
+$g'(z)=\overline{f'(\bar z)}$。
+两次共轭是双射，故 $g$ 也是到圆盘的双全纯映射，
+并满足 $g(z_0)=0,g'(z_0)=f'(z_0)>0$。
+由 Riemann 规范映射唯一性，$g=f$，即
+$f(\bar z)=\overline{f(z)}$。
+若不固定导数相位，任意旋转后的映射未必满足此对称关系；
+例如把对称映射乘 $\ii$。因此归一化条件不可省略。
+
+\paragraph{第12题　右半平面值域的正规族}
+准确的题意是考虑右半平面值域全纯函数的某个子族
+$\mathcal F$，且存在固定 $z_0\in\Omega$ 和固定 $a$（$\operatorname{Re}a>0$）
+使每个 $f\in\mathcal F$ 满足 $f(z_0)=a$。
+若称所有此类函数而不限制共同值，常数函数即可取不同值，
+故原题文字应按归一化子族理解。
+对 $f$ 构造
+\[
+ g_f(z)=\frac{f(z)-a}{f(z)+\bar a}.
+\]
+分母非零，由模平方差 $4\operatorname{Re}f\,\operatorname{Re}a>0$
+知 $|g_f|<1$，且 $g_f(z_0)=0$。
+任意函数列的 $g_f$ 由 Montel 定理有局部一致收敛子列，
+极限 $g$ 全纯、$|g|\le1$、$g(z_0)=0$。
+若某点 $|g|=1$，最大模原理迫使 $g$ 恒为模1常数，矛盾。
+所以 $|g|<1$，在每个紧集上 $1-g$ 与0有正距离。
+沿该子列
+\[
+ f=\frac{a+\bar a g_f}{1-g_f}
+ \longrightarrow \frac{a+\bar a g}{1-g}
+\]
+局部一致，极限为有限全纯函数。
+故 $\mathcal F$ 是普通意义的正规族，而不仅是允许恒等无穷远的推广正规族。
+归一化防止 $f_n\equiv n$ 一类发散序列。
+
+\paragraph{第13题　裂口平面值域的正规族}
+令 $U_0=\C\setminus[0,1]$，考虑全纯映射 $\Omega\to U_0$
+且在固定 $z_0$ 取同一个 $a\in U_0$ 的子族。
+该有限平面裂口域非单连通，不能直接用 Riemann 映射定理
+将其双全纯映至完整单位圆盘。
+用第一章第37题的 Joukowski 映射：
+$J(q)=(q+q^{-1})/2$ 将 $0<|q|<1$ 双全纯映至
+$\C\setminus[-1,1]$。令
+\[
+ Q(w)=J^{-1}(2w-1),\qquad
+ w=\frac{2+q+q^{-1}}4 .
+\]
+其中 $Q$ 取二次方程的唯一模小于1的根，
+全域解析且从不为零，毋须另选不连续的平方根主值。
+对 $f\in\mathcal F$，$g_f=Q\circ f$ 为有界全纯函数，
+$0<|g_f|<1$ 且 $g_f(z_0)=Q(a)\ne0$。
+Montel 定理给任意序列的局部一致收敛子列 $g_f\to g$。
+由 Hurwitz 定理，无零点函数列的极限或恒零或无零点；
+共同值排除恒零。最大模原理也排除 $|g|=1$ 的极限，
+因为 $|Q(a)|<1$。因此 $0<|g|<1$。
+在每个紧集上 $g$ 与0有正距离，可将逆公式取局部一致极限：
+$f\to(2+g+g^{-1})/4$，极限全纯且值域仍在 $U_0$。
+故所求族正规。这个证明明确处理了原解只提 Montel 定理
+却未说明为何不会出现无穷远极限的问题。
+
 \chapter{微分几何与 Picard 定理}
 \section{第4、5、8、9题专项复审}
 % 原有第5章第4、5、8、9题专项复审；其余题待连续重构
