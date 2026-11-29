@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 root="$PWD"
-for book in 0[1-5]-*/; do
+for book in 0[1-6]-*/; do
   book="${book%/}"
   for f in main.tex part01.tex part02.tex; do
     if [[ ! -f "$book/$f" ]]; then
@@ -27,7 +27,7 @@ if not p.exists() or gitsha(p.read_bytes()) != sha:
 print('Official ElegantBook Git blob verified:',sha)
 PY
 export TEXINPUTS="$root/build/template//:${TEXINPUTS:-}:"
-for book in 0[1-5]-*/; do
+for book in 0[1-6]-*/; do
   book="${book%/}"
   dest="$root/build/$book"; mkdir -p "$dest"
   (
