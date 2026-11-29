@@ -34,6 +34,8 @@
 
 | 五本英文解题书籍（合订01） | Andreescu–Andrica、Yaglom兄弟、Barbeau–Klamkin–Moser、Rabinowitz–Bowron | [原始英文资料及分书索引](english-problem-solving-books-01/) · 中文重构待开始 |
 
+| 五本英文解题书籍（合订02） | Honsberger、Chen、Chen–Tauraso、Klamkin、Andreescu–Dospinescu | [完整英文原文及分书索引](english-problem-solving-books-02/) · 中文重构待开始 |
+
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
 带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions)。
