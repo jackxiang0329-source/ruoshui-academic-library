@@ -275,10 +275,23 @@ x-2&x-1&x-2&x-3\\
 \]
 故 $f(x)=5x(x-1)$，全部零点为0和1。
 \subsection*{2.2：三对角递推}
-主对角为 $2a$、上对角为 $a^2$、下对角为 $1$。记 $D_0=1,D_1=2a$，按首行展开，
-$D_n=2aD_{n-1}-a^2D_{n-2}$，初值满足该式。若前两项公式成立，则 $2a\cdot n a^{n-1}-a^2(n-1)a^{n-2}=(n+1)a^n$，由归纳得 $D_n=(n+1)a^n$，不需要除以 $a$，故 $a=0$ 也适用。
+记 $D_n$ 为主对角元 $2a$、上对角元 $a^2$、下对角元 $1$ 的 $n$ 阶三对角行列式，约定 $D_0=1$、$D_1=2a$。沿首行展开时仅有两项；第二项对应的子式再沿首列展开，得到
+\[
+ D_n=2aD_{n-1}-a^2D_{n-2}\quad(n\ge2).
+\]
+直接核验 $D_2=3a^2$。若归纳假设对前两阶成立，则
+\[
+ D_n=2a\cdot n a^{n-1}
+      -a^2(n-1)a^{n-2}=(n+1)a^n.
+\]
+因此 $D_n=(n+1)a^n$。递推证明不需要除以 $a$，故 $a=0$ 也适用。特征零底域上，$n\ge1$ 时该矩阵可逆当且仅当 $a\ne0$；若 $a=0$，则矩阵仅下邻对角为1，其秩为 $n-1$，核为末坐标轴。若推广至正特征域，则还必须检查 $n+1$ 在底域中是否为零。
 \subsection*{2.3：非零对角元的列置换}
-由 Leibniz 公式，$\det A\ne0$ 保证至少存在一个排列 $\sigma$ 使 $\prod_i a_{i,\sigma(i)}\ne0$。按 $\sigma$ 重排列后，对角元素全部非零。
+设 $A=(a_{ij})\in M_n(F)$ 且 $\det A\ne0$。由 Leibniz 公式
+\[
+ \det A=\sum_{\sigma\in S_n}
+        \operatorname{sgn}(\sigma)\prod_{i=1}^n a_{i,\sigma(i)}.
+\]
+若每个排列对应的乘积均为零，则行列式必为零，矛盾。因此存在排列 $\sigma$ 使 $\prod_i a_{i,\sigma(i)}\ne0$。域中没有零因子，故每个 $a_{i,\sigma(i)}$ 都非零。令 $P$ 的第 $i$ 列为标准基向量 $e_{\sigma(i)}$，则 $AP$ 的第 $i$ 列是 $A$ 的第 $\sigma(i)$ 列，因而 $(AP)_{ii}=a_{i,\sigma(i)}\ne0$。这就是所需列置换。反向结论一般不成立：全一二阶矩阵已有非零对角元，却是奇异阵。这里也不能将非零对角元误作无需消元即可证明可逆的主元条件。
 \subsection*{2.4：三阶平方结构}
 令 $h=a+b+c$。原矩阵是对角阵加秩一阵：对角基项为 $h(a+b-c),h(b+c-a),h(c+a-b)$，附加项为 $(c^2,a^2,b^2)^{\mathsf T}e^{\mathsf T}$。令 $p=a+b-c,q=b+c-a,r=c+a-b$。按列多线性，秩一项至多选一列，故
 \[
@@ -295,32 +308,45 @@ LAL^{\mathsf T}=\begin{pmatrix}0&\mathbf1^{\mathsf T}\\
 具体地，右下块元素为 $2|i-j|-|i-j-1|-|i-j+1|=-2\delta_{ij}$，首行首列除左上角外都是1。两侧变换行列式均为1，取右下块的 Schur 补为 $0-\mathbf1^{\mathsf T}(-2I)^{-1}\mathbf1=(n-1)/2$，得
 $\det A=(-1)^{n-1}(n-1)2^{n-2}$；$n=1$ 时为0。
 \subsection*{2.6：秩一扰动}
-原结构为 $uu^{\mathsf T}-\lambda I$。利用多线性展开（秩一项最多选一列）可得
+设 $u=(u_1,\ldots,u_n)^{\mathsf T}$，原矩阵为 $uu^{\mathsf T}-\lambda I_n$。第 $j$ 列是 $-\lambda e_j+u_j u$。按列多线性展开，凡选取两列或更多秩一项的行列式均为零，因为这些列彼此成比例。全部选择第一项得到 $(-\lambda)^n$；仅第 $j$ 列选择第二项时，沿该列展开（其余列均为标准坐标方向）得到 $(-\lambda)^{n-1}u_j^2$。于是
 \[
-\det(uu^{\mathsf T}-\lambda I)
-=(-\lambda)^n+(-\lambda)^{n-1}u^{\mathsf T}u.
+ \det(uu^{\mathsf T}-\lambda I_n)
+ =(-\lambda)^{n-1}(u^{\mathsf T}u-\lambda).
 \]
-该式对所有 $\lambda$ 成立，包括零参数。
+该多项式恒等式适用于所有参数，包括 $\lambda=0$，且 $n=1$ 时零次幂按1处理。在实数域且 $u\ne0$ 时，$uu^{\mathsf T}$ 在 $L(u)$ 上作用为乘 $\|u\|^2$，在 $u^\perp$ 上为零，故也可由正交谱分解得到此式。若在复数域仍使用普通转置，则非零 $u$ 也可能满足 $u^{\mathsf T}u=0$，此时该秩一矩阵平方为零，不能沿用实正交分解。
 \subsection*{2.7：伴随矩阵}
-$n\ge2$ 时，若 $\det A=0$，则 $\det(\operatorname{adj}A)=0$。
-当 $\operatorname{rank}A\le n-2$，全部 $n-1$ 阶子式为零；
-当秩为 $n-1$，由 $A\operatorname{adj}A=0$ 知伴随矩阵秩至多1，故仍奇异。
+设 $A$ 为 $n$ 阶矩阵，$n\ge2$，并假设 $\det A=0$。若 $r(A)\le n-2$，全部 $n-1$ 阶子式均为零，故 $\operatorname{adj}A=0$。若 $r(A)=n-1$，至少一个 $n-1$ 阶子式非零，故 $\operatorname{adj}A\ne0$；又由伴随恒等式
+\[
+ A\operatorname{adj}A=(\det A)I=0
+\]
+知其列空间包含于一维空间 $\ker A$，于是 $r(\operatorname{adj}A)=1$。两种情况都使伴随矩阵奇异。若 $A$ 可逆，则 $\operatorname{adj}A=(\det A)A^{-1}$，取行列式得
+\[
+ \det(\operatorname{adj}A)=(\det A)^{n-1}.
+\]
+结合奇异情形，该式对所有 $n\ge2$ 的方阵成立。若 $n=1$，伴随阵按零阶行列式约定恒为 $(1)$，即使原矩阵为零也不奇异，因此原命题不能省略阶数限制。
 \subsection*{2.8：两个参数的三对角行列式}
 主对角 $\alpha+\beta$，上下对角 $\alpha\beta,1$。
 递推 $D_n=(\alpha+\beta)D_{n-1}-\alpha\beta D_{n-2}$，初值 $D_0=1,D_1=\alpha+\beta$。
 令 $H_n=\sum_{j=0}^n\alpha^{n-j}\beta^j$。由逐项合并可得 $(\alpha+\beta)H_{n-1}-\alpha\beta H_{n-2}=H_n$，且 $H_0=1,H_1=\alpha+\beta$。递推唯一性给 $D_n=H_n$，无须区分重根；若 $\alpha\ne\beta$，它等于 $(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$，相等时为 $(n+1)\alpha^n$。
 \subsection*{2.9：对角矩阵加全一阵}
-令 $D=\operatorname{diag}(a_1,\ldots,a_n)$、$e=(1,\ldots,1)^{\mathsf T}$。按列多线性展开，
+令 $D=\operatorname{diag}(a_1,\ldots,a_n)$、$e=(1,\ldots,1)^{\mathsf T}$。矩阵 $D+ee^{\mathsf T}$ 的第 $i$ 列为 $a_i e_i+e$，其中 $e_i$ 是第 $i$ 个标准基向量。按列多线性展开，选取两个以上全一列时行列式为零；不选全一列得到 $\prod_i a_i$；仅选第 $i$ 列时得到 $\prod_{j\ne i}a_j$。故
 \[
-\det(D+ee^{\mathsf T})=\prod_i a_i+\sum_i\prod_{j\ne i}a_j.
+ \det(D+ee^{\mathsf T})
+ =\prod_{i=1}^n a_i+\sum_{i=1}^n\prod_{j\ne i}a_j.
 \]
-这同时给出含零参数的推广。
+若所有 $a_i$ 非零，可提取 $\prod_i a_i$，得到常见形式 $\det D(1+\sum_i a_i^{-1})$。若恰有一个 $a_i=0$，其余均非零，则结果为其余参数之积，仍可逆；若至少两个参数为零，则所有乘积项都为零，矩阵必奇异。这些退化情形不能用含 $a_i^{-1}$ 的公式直接代入。
 \subsection*{2.10：等距节点的 Vandermonde 型}
-原矩阵的节点为 $a,a-1,\ldots,a-n$，行幂次由 $n$ 降到0。反转行次后用 Vandermonde 公式，
+原矩阵有 $n+1$ 个节点 $t_j=a-j$（$0\le j\le n$），行幂次按 $n,n-1,\ldots,0$ 排列。将全部行反序，所用置换的逆序数为 $n(n+1)/2$。反序后成为标准 Vandermonde 矩阵，故
 \[
-D_{n+1}=(-1)^{n(n+1)/2}\prod_{0\le i<j\le n}(i-j)
-=\prod_{k=1}^n k!.
+ \begin{aligned}
+ D_{n+1}
+ &=(-1)^{n(n+1)/2}
+   \prod_{0\le i<j\le n}(t_j-t_i)\\
+ &=\prod_{0\le i<j\le n}(j-i)
+ =\prod_{j=1}^n j!.
+ \end{aligned}
 \]
+最后一步是按较大指标 $j$ 分组，每组因子为 $j,j-1,\ldots,1$。因此结果与平移参数 $a$ 无关。更一般，若节点为 $a-jh$，同一推导得到 $h^{n(n+1)/2}\prod_{j=1}^n j!$。在特征零数域且 $h\ne0$ 时行列式非零；在正特征域中须考虑节点重合及阶乘消失，不能仅凭形式上的等距就断定可逆。
 \subsection*{2.11：边框常数行列式}
 高清回核：首行非对角元为4、首列非对角元为1，右下块非对角元均为2，主对角均为 $a$。右下块为 $(a-2)I_{n-1}+2ee^{\mathsf T}$。令 $k=n-1$，取右下块 $B=(a-2)I_k+2ee^{\mathsf T}$。全一向量的特征值为 $a+2(k-1)$，分量和为零的子空间的特征值为 $a-2$，故 $\det B=(a-2)^{k-1}(a+2(k-1))$。当 $B$ 可逆时，$B^{-1}e=e/(a+2(k-1))$，故首元的 Schur 补为 $a-4k/(a+2(k-1))$。相乘并利用关于 $a$ 的多项式恒等式延拓至奇异参数，得
 \[
@@ -345,19 +371,40 @@ f(x)=(x-2)^{n-1}(x-2-u^{\mathsf T}u).
 \subsection*{2.15：2011阶行列式的非零性}
 原题矩阵 $A$ 的第 $i,j$ 项可写作 $\min(i+j-1,2012)^i$（$1\le i,j\le2011$）。在模2012的整数环中，末列只有第一项 $2011$ 非零。沿末列展开后，剩余矩阵的行指标为 $2,\ldots,2011$，列指标为 $1,\ldots,2010$；当 $i+j-1\ge2012$ 时元素为零，当 $i+j-1=2011$ 时元素为 $2011^i\equiv(-1)^i$。反转列次序后成为三角矩阵，所有对角元均为单位 $\pm1$。故原行列式模2012为 $\pm1$，特别不为零。
 \subsection*{2.16：2012阶交替对角}
-减去全一阵后，主对角交替为 $-4,1$，各1006个。由对角加秩一公式，
-$D=(-4)^{1006}(1-1006/4+1006)=1511\cdot 4^{1006}/2$。
-\subsection*{2.17：末行差与 Vandermonde}
-记 $v(t)=(1,t,\ldots,t^n)$，原末行为 $-2(v(1)-v(0))$。故令
-$V=\prod_{1\le i<j\le n}(x_j-x_i)$，得到
+原2012阶矩阵减去全一阵后成为对角阵 $D$，其中对角元 $-4$ 与 $1$ 交替出现，各有1006个。记全一列向量为 $e$，则原矩阵为 $D+ee^{\mathsf T}$，且 $D$ 在实数域上可逆。由秩一更新公式，
 \[
-D=-2V\left[\prod_i(1-x_i)-\prod_i(-x_i)\right].
+ \begin{aligned}
+ \det(D+ee^{\mathsf T})
+ &=\det D\,(1+e^{\mathsf T}D^{-1}e)\\
+ &=(-4)^{1006}\left(1-\frac{1006}{4}+1006\right)\\
+ &=\frac{1511}{2}\,4^{1006}
+ =1511\cdot 2^{2011}.
+ \end{aligned}
 \]
+为避免大整数的直接展开，最后以整数幂形式保留结果。更一般，若 $-4$ 与 $1$ 各出现 $m$ 次，则相同计算给出 $(-4)^m(1+3m/4)$，排列顺序不影响结果，因为同时置换行列保持行列式不变。
+\subsection*{2.17：末行差与 Vandermonde}
+令 $v(t)=(1,t,\ldots,t^n)$，并记前 $n$ 行对应节点 $x_1,\ldots,x_n$ 的 Vandermonde 乘积为 $V=\prod_{i<j}(x_j-x_i)$。原末行为 $-2(v(1)-v(0))$。记 $F(t)$ 为将末行替换为 $v(t)$ 后的行列式，则由标准 Vandermonde 公式，
+\[
+ F(t)=V\prod_{i=1}^n(t-x_i).
+\]
+利用末行线性性，原行列式为
+\[
+ D=-2(F(1)-F(0))
+ =-2V\left[\prod_i(1-x_i)-\prod_i(-x_i)\right].
+\]
+该证明无需假定节点互异，若有节点重复，两行相同且 $V=0$，仍成立。在实数域且各节点互异时，原矩阵奇异当且仅当两个乘积相等；不能只检查新增节点0或1是否与旧节点重合。例如一个乘积为零而另一个非零时，差仍非零。
 \subsection*{2.18：行和列和为零的余子式}
 设 $Ae=0$、$e^{\mathsf T}A=0$。若秩小于 $n-1$，伴随阵为零；若秩为 $n-1$，则 $\operatorname{adj}A$ 各列属于 $\ker A=Fe$，各行属于左核 $Fe^{\mathsf T}$，故 $\operatorname{adj}A=cee^{\mathsf T}$，全部代数余子式相同。且秩为 $n-1$ 时至少有一个非零 $(n-1)$ 阶子式，所以共同值 $c\ne0$；秩更低时共同值为0。
 \subsection*{2.19：列常数结构}
-原矩阵非对角元 $A_{ij}=a_j$，主对角为 $x_i$。令 $d_i=x_i-a_i$，则 $A=\operatorname{diag}(d_i)+ea^{\mathsf T}$，故
-$\det A=\prod_i d_i+\sum_i a_i\prod_{j\ne i}d_j$。
+原矩阵非对角元为 $A_{ij}=a_j$，主对角元为 $x_i$。令 $d_i=x_i-a_i$、$e=(1,\ldots,1)^{\mathsf T}$、$a=(a_1,\ldots,a_n)^{\mathsf T}$，则
+\[
+ A=D+ea^{\mathsf T},\qquad D=\operatorname{diag}(d_i).
+\]
+第 $i$ 列为 $d_i e_i+a_i e$，多线性展开时最多可选一个平行于 $e$ 的列，得到
+\[
+ \det A=\prod_i d_i+\sum_i a_i\prod_{j\ne i}d_j.
+\]
+若所有 $d_i\ne0$，则可写成 $(\prod_i d_i)(1+\sum_i a_i/d_i)$。若恰有一个 $d_k=0$，则行列式为 $a_k\prod_{j\ne k}d_j$，此时可逆恰当 $a_k\ne0$。若至少两个 $d_i=0$，则每个乘积都为零，矩阵必奇异。这样既得到通常的有理式计算方法，也覆盖了其分母为零的参数。
 \subsection*{2.20：四阶矩阵的全部代数余子式和}
 高清回核：求和同时遍历 $i,j$，非仅主余子式。原矩阵 $A=2I_4-ee^{\mathsf T}$ 有 $\det A=-16$，且 $A^{-1}=\tfrac12I-\tfrac14ee^{\mathsf T}$，所以
 \[
@@ -366,21 +413,45 @@ $\det A=\prod_i d_i+\sum_i a_i\prod_{j\ne i}d_j$。
 \]
 此处 $A_{ij}$ 按原题表示代数余子式。
 \subsection*{2.21：全部代数余子式之和}
-令 $D(t)=\det(A+tee^{\mathsf T})$。从第二行至末行分别减去第一行，只有首行含 $t$。比较 $t$ 的一次系数：它等于首行为全一、余行为原行减首行的行列式；按列展开原 $D(t)$，此系数亦等于全部代数余子式之和。
+设 $A$ 为 $n$ 阶矩阵，记其代数余子式为 $C_{ij}$，令 $e$ 为全一列向量。考虑多项式 $D(t)=\det(A+tee^{\mathsf T})$。按列多线性展开时，任意两个增量列都平行，因此
+\[
+ D(t)=\det A+t\sum_{i,j}C_{ij}.
+\]
+其中一次系数来自逐列将该列替换为全一列，再沿替换列展开。另一方面，在 $A+tee^{\mathsf T}$ 中从第二行起分别减去第一行，得到首行为原首行加 $te^{\mathsf T}$、其余行为原行减原首行的矩阵。它的行列式一次系数等于
+\[
+ \begin{vmatrix}
+ 1&\cdots&1\\
+ a_{21}-a_{11}&\cdots&a_{2n}-a_{1n}\\
+ \vdots&&\vdots\\
+ a_{n1}-a_{11}&\cdots&a_{nn}-a_{1n}
+ \end{vmatrix}.
+\]
+比较两种表示的一次系数即得所求。整个论证不要求 $A$ 可逆；余子式总和亦可写为 $e^{\mathsf T}\operatorname{adj}(A)e$。
 \subsection*{2.22：同时改变所有元素}
-令 $A(x)=A+xee^{\mathsf T}$。各列的增量平行，故
-$\det A(x)=\det A+x e^{\mathsf T}\operatorname{adj}(A)e$。
-对任意 $y$ 施加同一变化，有 $\det A(x+y)=\det A(x)+y e^{\mathsf T}\operatorname{adj}(A(x))e$。
-比较 $y$ 的系数即得所有代数余子式之和不随 $x$ 变化。
+令 $A(x)=A+xee^{\mathsf T}$，其中 $e$ 为全一列向量。对于任意方阵 $M$ 及向量 $u,v$，按列展开得到秩一更新恒等式
+\[
+ \det(M+tuv^{\mathsf T})
+ =\det M+t\,v^{\mathsf T}\operatorname{adj}(M)u.
+\]
+它不需要 $M$ 可逆。取 $u=v=e$，令 $S(M)=e^{\mathsf T}\operatorname{adj}(M)e$，即全部代数余子式之和。于是 $\det A(x)=\det A+xS(A)$。对固定 $x$ 再施加增量 $y$，得到 $\det A(x+y)=\det A(x)+yS(A(x))$。同时直接代入前式给出 $\det A(x+y)=\det A+xS(A)+yS(A)$。比较关于形式变量 $y$ 的一次系数得
+\[
+ S(A(x))=S(A).
+\]
+因此同时给每个矩阵元加上同一标量不改变代数余子式总和，包括更新前后矩阵奇异的情形。注意并非每一个代数余子式都保持不变。
 \subsection*{2.23：带全一列的逐行替换}
 原题把第 $i$ 行换成 $(x_1,\ldots,x_{n-1},1)$ 得 $D_i$。从前 $n-1$ 列分别减去末列的 $x_j$ 倍，原行列式值不变，替换行变为 $(0,\ldots,0,1)$。于是 $D_i$ 是变换后矩阵第 $i$ 行末列的代数余子式。沿末列展开得 $D=\sum_iD_i$。
 \subsection*{2.24：整数数字矩阵的整除性}
-设第 $i$ 行为整数 $a_i$ 的个位、十位等数字，令 $r=\gcd(a_1,\ldots,a_n)$。将第一列替换为第一列加第二列的10倍、第三列的100倍等，行列式保持不变，新列为 $(a_i)$，其每一项为 $r$ 的倍数。提出公因子 $r$ 即得结论。
+设原题第 $i$ 行记录非负整数 $a_i$ 的十进制数字，从个位开始依次为 $d_{i0},\ldots,d_{i,n-1}$，不足位补零。则 $a_i=\sum_{j=0}^{n-1}10^j d_{ij}$。记数字矩阵的列为 $c_0,\ldots,c_{n-1}$，其行列式为 $D$。施行保持行列式不变的列变换
+\[
+ c_0\longleftarrow c_0+\sum_{j=1}^{n-1}10^j c_j.
+\]
+所得第一列恰为 $(a_1,\ldots,a_n)^{\mathsf T}$。若 $r=\gcd(a_1,\ldots,a_n)>0$，则可以从第一列提出因子 $r$，剩余矩阵仍为整数矩阵，因此 $r\mid D$。若所有 $a_i=0$，数字矩阵为零阵，行列式亦为零；这时应直接陈述结论而不进行除以 $r=0$ 的操作。同一证明适用于任意整数进位制 $b\ge2$，将 $10^j$ 换成 $b^j$ 即可。
 \subsection*{2.25：正三对角行列式}
-若主对角 $a_i>0$，上对角 $b_i>0$，下对角为 $-1$，则
-$D_0=1,D_1=a_1$，$D_k=a_kD_{k-1}+b_{k-1}D_{k-2}$。
-由归纳 $D_k>0$。
-
+设实三对角矩阵的主对角为 $a_i>0$，上对角为 $b_i>0$，下对角为 $-1$。记左上 $k$ 阶主子式的行列式为 $D_k$，约定 $D_0=1,D_1=a_1$。沿末行展开，末项贡献 $a_kD_{k-1}$；下邻对角元 $-1$ 与代数余子式的负号抵消，再沿相应子式末列展开得到 $b_{k-1}D_{k-2}$。故
+\[
+ D_k=a_kD_{k-1}+b_{k-1}D_{k-2}\quad(k\ge2).
+\]
+由两个正初值及系数正性归纳，所有 $D_k>0$。事实上只要 $a_i>0$、$b_i\ge0$，同一结论仍成立。递推还给出高斯消元的主元：令 $p_k=D_k/D_{k-1}$，则 $p_1=a_1$，$p_k=a_k+b_{k-1}/p_{k-1}>0$，因此无需行交换即可消元。但该矩阵一般不对称，不能仅凭顺序主子式为正便称它是实对称正定矩阵。
 \subsection*{2.26：阶梯常数结构}
 原矩阵首列全1；其余列主对角为1、上方第 $j$ 列第 $i$ 行为 $j-i+1$、下方为 $m$。从末行向上逐行减上一行，沿首列展开，得到 $n-1$ 阶矩阵，主对角及上方均为$-1$，下邻对角为 $m-1$，其下为0。再从末列向左逐列减前一列。新列在主对角上方原有的两个 $-1$ 相消，主对角位置为 $-1-(m-1)=-m$；第一列不改变，故成为下三角阵，对角为 $-1,-m,\ldots,-m$。因此 $D_n=(-1)^{n-1}m^{n-2}$（$n\ge2$）；$D_1=1$。
 \subsection*{2.27：三阶平方和恒等式}
@@ -412,8 +483,22 @@ D_n=(\alpha-\beta)^{n-2}
 \{\lambda[\alpha+(n-2)\beta]-(n-1)xy\},\quad n\ge2.
 \]
 \subsection*{2.31：反对称矩阵加常数}
-原题实反对称矩阵 $A$ 满足 $\det A=1$。$A^{-1}$ 亦反对称，故 $e^{\mathsf T}A^{-1}e=0$，其中 $e$ 为全一列向量。由秩一更新公式，
-$\det(A+bee^{\mathsf T})=\det A(1+b e^{\mathsf T}A^{-1}e)=1$。
+设 $A$ 为实反对称矩阵，且 $\det A=1$，令 $e$ 为全一列向量。由于 $A$ 可逆，
+\[
+ (A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}
+ =(-A)^{-1}=-A^{-1}.
+\]
+标量 $e^{\mathsf T}A^{-1}e$ 等于自身的转置，同时又等于其相反数，故为零。于是由秩一更新公式，
+\[
+ \det(A+bee^{\mathsf T})
+ =\det A(1+b e^{\mathsf T}A^{-1}e)=1.
+\]
+同理，将 $e$ 换成任意实向量 $u$，结论仍成立。进一步，直接相乘并使用 $u^{\mathsf T}A^{-1}u=0$ 可核验
+\[
+ (A+buu^{\mathsf T})^{-1}
+ =A^{-1}-bA^{-1}uu^{\mathsf T}A^{-1}.
+\]
+原条件也蕴含矩阵阶数为偶数，因为奇数阶实反对称阵行列式必为零。若不假设可逆，则上述逆公式不可使用；但偶数阶反对称阵满足 $(\operatorname{adj}A)^{\mathsf T}=\operatorname{adj}(-A)=(-1)^{n-1}\operatorname{adj}A=-\operatorname{adj}A$，由多项式秩一更新公式仍可推出 $\det(A+buu^{\mathsf T})=\det A$。
 \subsection*{2.32：符号行列式的界}
 所有元素均为 $\pm1$，Hadamard 不等式给出 $|D_n|\le n^{n/2}$。从第二行起减去首行，每个新行的元素属于 $\{0,\pm2\}$，故 $2^{n-1}\mid D_n$。当 $n=3$ 时，由 Hadamard 界 $3^{3/2}<6$ 且 $4\mid D_3$，故 $|D_3|\le4$。当 $n=4$，$16\le18$。对 $n\ge4$，
 $(n+1)^{(n+1)/2}/n^{n/2}\le\sqrt{e(n+1)}\le n+1<n^2/(n-1)$，
@@ -427,7 +512,12 @@ D_n=2^{(n-1)(n-2)/2}\prod_{i<j}(x_j-x_i).
 \subsection*{2.34：Leibniz 展开正项计数}
 矩阵主对角及下方为1，上方为$-1$。从末行向上作相邻行差，第 $i$ 行仅在第 $i$ 列为2（$i\ge2$），故 $D_n=2^{n-1}$。设正、负项数为 $P,Q$，则 $P+Q=n!$、$P-Q=2^{n-1}$，得到 $P=(n!+2^{n-1})/2$，负项数 $Q=(n!-2^{n-1})/2$。这里正负指含排列符号的完整 Leibniz 项；所有元素为 $\pm1$，所以每项恰为 $\pm1$，无零项。
 \subsection*{2.35：零子块与行列式}
-若某 $k$ 行与 $j$ 列交叉处全为零，且 $k+j>n$，任何排列给这 $k$ 行分配的互异列中至少有一列属于指定的 $j$ 列。因此 Leibniz 展开的每一项皆为零。
+设 $n$ 阶矩阵 $A$ 中某 $k$ 行与某 $j$ 列的交叉子块全部为零，且 $k+j>n$。任一 Leibniz 排列项给这 $k$ 行分配 $k$ 个互异列；指定的 $j$ 列之外只有 $n-j<k$ 列，故至少有一个被分配的元素位于零块中。每个排列项均为零，所以 $\det A=0$。进一步，适当置换行列后可令零块位于左上角，即
+\[
+ A\sim_{\rm perm}
+ \begin{pmatrix}0_{k\times j}&B\\ C&D\end{pmatrix}.
+\]
+前 $j$ 列的非零分量最多占据后 $n-k$ 个坐标方向，故这些列的张成空间维数至多 $n-k$；剩余 $n-j$ 列至多再贡献 $n-j$ 维。因此 $r(A)\le2n-k-j$，即零化度至少为 $k+j-n$。若 $k+j=n$，则结论不一定成立，例如二阶单位阵含一个零元素组成的 $1\times1$ 子块，却是可逆阵。
 \subsection*{2.36：整值多项式}
 设 $f\in\mathbb C[x]$ 次数为 $d$，且对每个整数 $k$ 有 $f(k)\in\mathbb Z$。由 Newton 前向差分公式，
 \[
@@ -466,13 +556,20 @@ D=\prod_{i<j}(x_j-x_i)^2\prod_i(x-x_i).
 \]
 该式无需节点互异。
 \subsection*{2.41：行常数结构}
-原阵为 $\operatorname{diag}(a_i)+ue^{\mathsf T}$，$u=(1,2,\ldots,n)^{\mathsf T}$。按列展开得
-$D=\prod_i a_i+\sum_i i\prod_{j\ne i}a_j$。
+设原矩阵为 $A=D+ue^{\mathsf T}$，其中 $D=\operatorname{diag}(a_i)$、$u=(1,2,\ldots,n)^{\mathsf T}$、$e$ 为全一列向量。第 $i$ 列可写为 $a_i e_i+u$。按列多线性展开，选取至少两个 $u$ 列的项均为零，只保留对角阵项及每次单独替换一列的项。后者沿替换列展开给出 $i\prod_{j\ne i}a_j$。故
+\[
+ \det A=\prod_i a_i+\sum_{i=1}^n i\prod_{j\ne i}a_j.
+\]
+若所有 $a_i\ne0$，则可提取 $\prod_i a_i$，得到 $1+\sum_i i/a_i$ 这一因子。实数域上若恰有一个 $a_k=0$ 且其余非零，则行列式为 $k\prod_{j\ne k}a_j\ne0$；若至少两个参数为零，则行列式必为零。因此不需要先假设对角参数非零才能计算原题。
 \subsection*{2.42：缺少一次幂阶的 Vandermonde}
 原行幂次为 $0,1,\ldots,n-2,n$。对节点 $x_i$，由 $\prod_j(t-x_j)$ 的系数知 $x_i^n=(\sum_j x_j)x_i^{n-1}+\sum_{k=0}^{n-2}c_kx_i^k$，其中 $c_k$ 是 $\prod_j(t-x_j)$ 的相应系数的相反数，与行或列指标 $i$ 无关。消去低次项，
 $D=(\sum_i x_i)\prod_{i<j}(x_j-x_i)$。
 \subsection*{2.43：常数行与余子式总和}
-某行全部元素为非零常数 $c$，将该行替换为全一行所得行列式为 $d/c$；若替换别的行为全一行，则因与原常数行成比例，行列式为零。逐行展开后相加，得 $\sum_{i,j}A_{ij}=d/c$。
+设原矩阵 $A$ 的第 $k$ 行全部等于非零常数 $c$，$\det A=d$。记 $C_{ij}$ 为代数余子式。将第 $i$ 行换成全一行所得行列式记为 $D_i$。沿替换行展开时，删除第 $i$ 行的子式没有改变，故 $D_i=\sum_j C_{ij}$。若 $i=k$，则只相当于将原第 $k$ 行乘以 $1/c$，所以 $D_k=d/c$；若 $i\ne k$，替换行与原第 $k$ 行成比例，故 $D_i=0$。相加得到
+\[
+ \sum_{i,j}C_{ij}=\sum_i D_i=d/c.
+\]
+这一结论不要求 $d\ne0$。若 $c=0$，则 $d=0$，但余子式总和不必为零；例如 $A=\operatorname{diag}(0,1)$ 的代数余子式总和为1，说明 $c\ne0$ 是除法所必需的条件。
 \subsection*{2.44：Cauchy 行列式}
 在 $a_i+b_j\ne0$ 的条件下，
 \[
@@ -485,9 +582,17 @@ $D=(\sum_i x_i)\prod_{i<j}(x_j-x_i)$。
 \]
 两组 Vandermonde 因子的乘积代入后也增加完全相同的因子。消去这一非零多项式，得 $c_n=c_{n-1}$；由 $c_1=1$ 归纳得 $c_n=1$。这一步在多项式环中进行，不是在原分式中除以零。
 \subsection*{2.45：几何级数矩阵}
-把元素 $(1-a_i^nb_j^n)/(1-a_ib_j)$ 写成 $\sum_{k=0}^{n-1}a_i^kb_j^k$。令 $V(a)_{ik}=a_i^{k-1},V(b)_{jk}=b_j^{k-1}$，矩阵恰为 $V(a)V(b)^{\mathsf T}$，是两个 Vandermonde 型方阵之积，故
-$D=\prod_{i<j}(a_j-a_i)(b_j-b_i)$。
-若分母为零，原分式无定义，但有限和给出自然延拓。
+在 $1-a_ib_j\ne0$ 的条件下，原矩阵的第 $(i,j)$ 个元素可写为
+\[
+ \frac{1-(a_ib_j)^n}{1-a_ib_j}
+ =\sum_{k=0}^{n-1}a_i^kb_j^k.
+\]
+令 $V_a=(a_i^{k-1})_{i,k=1}^n$、$V_b=(b_j^{k-1})_{j,k=1}^n$，则原矩阵恰为 $V_aV_b^{\mathsf T}$。因此由乘积行列式公式及 Vandermonde 公式，
+\[
+ D=\det V_a\det V_b
+ =\prod_{i<j}(a_j-a_i)\prod_{i<j}(b_j-b_i).
+\]
+若两组节点分别互异，则该矩阵可逆；若任一组出现重复，则出现重复行或列，行列式为零。若某个 $a_ib_j=1$，原分式无定义，但有限多项式和自然延拓到该点，元素值为 $n\cdot1_F$。上述分解与行列式公式对延拓后的矩阵仍成立，不能将延拓值误解为直接对原分式作除以零的运算。
 \subsection*{2.46：Pascal 矩阵的余子式}
 设 $P=(\binom ij)_{r\le i,j\le n}$，约定 $j>i$ 时为零。它是单位下三角阵，$\det P=1$。由二项式卷积，
 \[
