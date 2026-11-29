@@ -829,149 +829,73 @@ T = \frac {x _ {n + 1} - \bar {x}}{\tilde {S}} \sqrt {\frac {n}{n + 1}}
 
 \section*{二、内容简介}
 
-\section*{(一) 点估计}
+\section*{（一）点估计}
 
-设总体 X 的分布函数 $F(x;\theta)$ 的形式已知, 其中 $\theta$ 为一个未知参数, 又设 $x_{1}, x_{2}, \cdots, x_{n}$ 为总体 X 的一个样本. 我们构造一个统计量 $K = K(x_{1}, x_{2}, \cdots, x_{n})$ 作为参数 $\theta$ 的估计, 称统计量 K 为参数 $\theta$ 的一个估计量.
+设 $X_1,\ldots,X_n$ 独立同分布于参数模型 $P_\theta$，$\theta\in\Theta$。估计量 $\widehat\theta=T(X_1,\ldots,X_n)$ 是不含未知参数的统计量；代入观测值所得数值称为估计值。
 
-\noindent 1. 矩法\par
-
-所谓矩法就是利用样本各阶原点矩与相应的总体矩,来建立估计量应满足的方程,从而求出未知参数估计量的方法.
-
-假设总体 X 的分布中包含有未知参数 $\theta_{1}, \theta_{2}, \cdots, \theta_{m}$ ，则其分布函数可以写成 $F(x; \theta_{1}, \theta_{2}, \cdots, \theta_{m})$ .
-
-我们按照“当参数等于其估计量时,总体矩等于相应的样本矩”的原则建立方程,即有
-
+\textbf{矩估计。} 对 $m$ 维参数，选取存在且能识别参数的总体矩 $g_j(\theta)=E_\theta X^j$，令
 \[
-\left\{ \begin{array}{l} v _ {1} \left(\hat {\theta} _ {1}, \hat {\theta} _ {2}, \dots , \hat {\theta} _ {m}\right) = \frac {1}{n} \sum_ {i = 1} ^ {n} x _ {i} \\ v _ {2} \left(\hat {\theta} _ {1}, \hat {\theta} _ {2}, \dots , \hat {\theta} _ {m}\right) = \frac {1}{n} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} \\ \dots \dots \\ v _ {m} \left(\hat {\theta} _ {1}, \hat {\theta} _ {2}, \dots , \hat {\theta} _ {m}\right) = \frac {1}{n} \sum_ {i = 1} ^ {n} x _ {i} ^ {m} \end{array} \right.
+ g_j(\widehat\theta)=\frac1n\sum_{i=1}^nX_i^j,\qquad j=1,\ldots,m.
 \]
+也可选取其他有理论依据的矩条件。必须检查方程是否存在解、解是否唯一及是否位于参数空间；矩估计不必无偏。当总体矩有限、样本矩依概率收敛且逆映射在真实参数附近连续时，矩估计具有相合性。
 
-由上面的 m 个方程解出的 m 个未知参数 $(\hat{\theta}_{1}, \hat{\theta}_{2}, \cdots, \hat{\theta}_{m})$ 即为参数 $(\theta_{1}, \theta_{2}, \cdots, \theta_{m})$ 的矩估计量.
-
-\noindent 2. 最大似然法\par
-
-所谓最大似然法就是当我们用样本的函数值估计总体参数时,应使得当参数取这些值时,所观测到的样本出现的概率为最大.
-
-设总体 X 的分布密度为 $p(x;\theta_{1},\theta_{2},\cdots,\theta_{m})$ ，其中 $\theta_{1},\theta_{2},\cdots,\theta_{m}$ 为未知参数。又设 $x_{1}, x_{2},\cdots,x_{n}$ 为总体的一个样本，称
-
+\textbf{最大似然估计。} 对独立样本的密度或概率质量函数 $f_\theta$，定义
 \[
-L _ {n} \left(\theta_ {1}, \theta_ {2}, \dots , \theta_ {m}\right) = \prod_ {i = 1} ^ {n} p \left(x _ {i}; \theta_ {1}, \theta_ {2}, \dots , \theta_ {m}\right)
+ L(\theta;x)=\prod_{i=1}^nf_\theta(x_i),\qquad
+ \widehat\theta\in\operatorname*{arg\,max}_{\theta\in\Theta}L(\theta;x).
 \]
+连续型样本的似然是联合密度，不是观测到某个精确样本点的概率。对于正似然可等价最大化 $\ell=\log L$；可微内点极大值满足 $\nabla\ell=0$，但驻点未必为全局最大值。必须保留支持集指示函数，检查边界、不可微点、参数约束和最大值是否真正取得。例如移位指数密度在严格开支持 $x>\theta$ 下可能只有上确界；改用几乎处处等价的闭支持密度版本可使边界最大值取得，两种约定须说明。
 
-为样本的似然函数, 简记为 $L_{n}$ . 我们把使 $L_{n}$ 达到最大的 $\hat{\theta}_{1}, \hat{\theta}_{2}, \cdots, \hat{\theta}_{m}$ 分别作为 $\theta_{1}, \theta_{2}, \cdots, \theta_{m}$ 的估计量的方法称为最大似然估计法.
+\section*{（二）估计量的评价}
 
-由于 $\ln x$ 是一个递增函数, 所以 $L_{n}$ 与 $\ln L_{n}$ 同时达到最大值. 我们称
-
+无偏性指对所有 $\theta\in\Theta$，$E_\theta\widehat\theta=\theta$。在两个无偏估计量之间，可用方差比较有效性；有偏估计量则常用均方误差
 \[
-\left. \frac {\partial \ln L _ {n}}{\partial \theta_ {i}} \right| _ {\theta_ {i} = \theta_ {i}} = 0 (i = 1, 2, \dots , m)
+ \operatorname{MSE}_\theta(T)=E_\theta(T-\theta)^2
+ =D_\theta T+(E_\theta T-\theta)^2.
 \]
+相合性指 $T_n\xrightarrow{P_\theta}\theta$，与有限样本无偏性不同。若均方误差趋于零，则由马尔可夫不等式得到相合性；反之一般不成立。
 
-为似然方程.由多元微分学可知,由似然方程可以求出 $\hat{\theta}_{i}=\hat{\theta}_{i}(x_{1},x_{2},\cdots,x_{n})\quad(i=1,2,\cdots,m)$ 为 $\theta_{i}$ 的最大似然估计量.
+\section*{（三）区间估计}
 
-\section*{（二）估计量的优良性}
+置信水平 $1-\alpha$ 指随机区间 $[L(X),U(X)]$ 在重复抽样中覆盖固定参数的概率为（或至少为）$1-\alpha$，不是观测后参数位于某个固定区间的后验概率。以下使用下侧分位数 $q_p(W)$，即 $P(W\leq q_p(W))=p$（适用于下列连续分布），记 $z_p=q_p(N(0,1))$、$t_p(\nu)$、$\chi_p^2(\nu)$ 及 $F_p(r,s)$。若查上侧表，需将概率换为 $1-p$。本章 $S^2$ 一律为分母 $n-1$ 的修正样本方差。
 
-\noindent 1. 无偏性\par
-
-设 $\hat{\theta}=\hat{\theta}(x_{1},x_{2},\cdots,x_{n})$ 为未知参数 $\theta$ 的估计量. 若 $E(\hat{\theta})=\theta$ , 则称 $\hat{\theta}$ 为 $\theta$ 的无偏估计量.
-
-\noindent 2. 有效性\par
-
-设 $\hat{\theta}_{1}=\hat{\theta}_{1}(x_{1},x_{2},\cdots,x_{n})$ 和 $\hat{\theta}_{2}=\hat{\theta}_{2}(x_{1},x_{2},\cdots,x_{n})$ 是未知参数 $\theta$ 的两个无偏估计量. 若 $D(\hat{\theta}_{1})<D(\hat{\theta}_{2})$ ，则称 $\hat{\theta}_{1}$ 比 $\hat{\theta}_{2}$ 有效.
-
-3. 相合性(一致性) 设 $\hat{\theta}_{n}$ 是 $\theta$ 的一串估计量, 如果对于任意的正数 $\varepsilon$ , 都有
-
+\textbf{单正态总体。} 设独立同分布样本来自 $N(\mu,\sigma^2)$，$\sigma>0$。若方差已知，均值的等尾区间为
 \[
-\lim _ {n \rightarrow \infty} P \left\{\mid \hat {\theta} _ {n} - \theta \mid > \varepsilon \right\} = 0
+ \bar x\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}.
 \]
-
-则称 $\hat{\theta}_{n}$ 为 $\theta$ 的相合估计(或一致估计).
-
-\section*{(三) 区间估计}
-
-\noindent 1. 置信区间与置信度\par
-
-设总体 X 含有一个待估的未知参数 $\theta$ . 如果我们从样本 $x_{1}, x_{2}, \cdots, x_{n}$ 出发, 找出两个统计量 $\theta_{1} = \theta_{1}(x_{1}, x_{2}, \cdots, x_{n})$ 与 $\theta_{2} = \theta_{2}(x_{1}, x_{2}, \cdots, x_{n}) \quad (\theta_{1} < \theta_{2})$ , 使得区间 $[\theta_{1}, \theta_{2}]$ 以 $1 - \alpha (0 < \alpha < 1)$ 的概率包含这个待估参数 $\theta$ , 即
-
+若方差未知且 $n\geq2$，由 $(\bar X-\mu)/(S/\sqrt n)\sim t(n-1)$ 得
 \[
-P \left\{\theta_ {1} \leqslant \theta \leqslant \theta_ {2} \right\} = 1 - \alpha
+ \bar x\pm t_{1-\alpha/2}(n-1)\frac S{\sqrt n}.
 \]
-
-那么称区间 $[\theta_1, \theta_2]$ 为 $\theta$ 的置信区间, $1 - \alpha$ 为该区间的置信度(或置信水平).
-
-\noindent 2. 均值的区间估计\par
-
-设 $x_{1}, x_{2}, \cdots, x_{n}$ 为总体 $X \sim N(\mu, \sigma^{2})$ 的一个样本. 在置信度为 $1 - \alpha$ 下, 我们来确定 $\mu$ 的
-
-置信区间 $[\theta_1, \theta_2]$ 
-
-(1) 当方差 $\sigma^{2}$ 为已知数时. 均值 $\mu$ 的 $100(1-\alpha)\%$ 置信区间为
-
+若均值未知，由 $(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，对方差反解不等式得到
 \[
-\left[ \overline {{x}} - u _ {p} \frac {\sigma_ {0}}{\sqrt {n}}, \overline {{x}} + u _ {p} \frac {\sigma_ {0}}{\sqrt {n}} \right]
+ \left[\frac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)},
+       \frac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)}\right].
 \]
+标准差区间为上述两个端点分别开平方。若均值已知，改用 $\sum_i(X_i-\mu)^2/\sigma^2\sim\chi^2(n)$。不可混淆两种自由度。
 
-其中 $u_{p}$ 是查正态分布分位数表而得到的分位数.
-
-(2) 设方差 $\sigma^{2}$ 为未知数时. 均值 $\mu$ 的 $100(1-\alpha)\%$ 置信区间为
-
+\textbf{双正态总体。} 假设两组样本独立，容量 $n_i\geq2$，记 $d=\bar x_1-\bar x_2$。方差均已知时，均值差区间为
 \[
-\left[ \bar {x} - t _ {p} (n) \frac {S}{\sqrt {n}}, \bar {x} + t _ {p} (n) \frac {S}{\sqrt {n}} \right]
+ d\pm z_{1-\alpha/2}\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}.
 \]
-
-其中 $t_{p}(n)$ 是查 t 分布分位数表而得到的分位数.
-
-\noindent 3. 方差的区间估计\par
-
-设 $x_{1}, x_{2}, \cdots, x_{n}$ 为总体 $N(\mu, \sigma^{2})$ 的一个样本，方差 $\sigma^{2}$ 的 $100(1 - \alpha)\%$ 置信区间为
-
+方差未知但相等时，用合并方差
 \[
-\left[ \frac {(n - 1) S ^ {2}}{\chi_ {p _ {2}} ^ {2} (n)}, \frac {(n - 1) S ^ {2}}{\chi_ {p _ {1}} ^ {2} (n)} \right]
+ S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}
 \]
-
-标准差 $\sigma$ 的 $100(1 - \alpha)\%$ 置信区间为
-
+及精确区间 $d\pm t_{1-\alpha/2}(n_1+n_2-2)S_p\sqrt{1/n_1+1/n_2}$。未知且不要求相等时，可用 Welch 近似：
 \[
-\left[ \sqrt {\frac {n - 1}{\chi_ {p _ {2}} ^ {2} (n)}} S, \sqrt {\frac {n - 1}{\chi_ {p _ {1}} ^ {2} (n)}} S \right]
+ d\pm t_{1-\alpha/2}(\nu)\sqrt{A+B},\quad
+ A=S_1^2/n_1,\ B=S_2^2/n_2,\quad
+ \nu=\frac{(A+B)^2}{A^2/(n_1-1)+B^2/(n_2-1)}.
 \]
+两组容量均大时也可用标准正态近似，但不属于一般的有限样本精确区间。
 
-其中 $\chi_{p_1}^2 (n)$ 和 $\chi_{p_2}^2 (n)$ 是查 $\chi^2$ 分布分位数表而得到的两个不同的分位数.
-
-\noindent 4. 双正态总体的均值差与方差比的区间估计\par
-
-设 $\bar{x}_{1}$ 和 $S_{1}^{2}$ 是总体 $N(\mu_{1},\sigma_{1}^{2})$ 的容量为 $n_{1}$ 的样本均值和样本方差； $\bar{x}_{2}$ 和 $S_{2}^{2}$ 是总体 $N(\mu_{2},\sigma_{2}^{2})$ 的容量为 $n_{2}$ 的样本均值和样本方差，且设这两个样本相互独立.
-
-(1) 当 $\sigma_{1}^{2}, \sigma_{2}^{2}$ 都为已知时, 均值差 $\mu_{1}-\mu_{2}$ 的 $100(1-\alpha)\%$ 置信区间为
-
+方差比 $\rho=\sigma_1^2/\sigma_2^2$ 的枢轴量为 $(S_1^2/S_2^2)/\rho\sim F(n_1-1,n_2-1)$。令 $r=n_1-1,s=n_2-1$，反解得
 \[
-\left[ \overline {{x}} _ {1} - \overline {{x}} _ {2} - \sqrt {\frac {\sigma_ {1} ^ {2}}{n _ {1}} + \frac {\sigma_ {2} ^ {2}}{n _ {2}}} u _ {p}, \overline {{x}} _ {1} - \overline {{x}} _ {2} + \sqrt {\frac {\sigma_ {1} ^ {2}}{n _ {1}} + \frac {\sigma_ {2} ^ {2}}{n _ {2}}} u _ {p} \right]
+ \left[\frac{S_1^2/S_2^2}{F_{1-\alpha/2}(r,s)},
+       \frac{S_1^2/S_2^2}{F_{\alpha/2}(r,s)}\right].
 \]
-
-(2) 当 $\sigma_1^2, \sigma_2^2$ 都为未知时, 只要 $n_1, n_2$ 充分大, $\mu_1 - \mu_2$ 的 $100(1 - \alpha)\%$ 置信区间近似为
-
-\[
-\left[ \overline {{x}} _ {1} - \overline {{x}} _ {2} - \sqrt {\frac {S _ {1} ^ {2}}{n _ {1}} + \frac {S _ {2} ^ {2}}{n _ {2}}} u _ {p}, \overline {{x}} _ {1} - \overline {{x}} _ {2} + \sqrt {\frac {S _ {1} ^ {2}}{n _ {1}} + \frac {S _ {2} ^ {2}}{n _ {2}}} u _ {p} \right]
-\]
-
-(3) 当 $\sigma_1^2 = \sigma_2^2 = \sigma^2$ 但 $\sigma^2$ 为未知时, $\mu_1 - \mu_2$ 的 $100(1 - \alpha)\%$ 置信区间为
-
-\[
-\left(\bar {x} _ {1} - \bar {x} _ {2} - t _ {p} (n _ {1} + n _ {2} - 2) S _ {w} \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}, \right.
-\]
-
-\[
-\overline {{x}} _ {1} - \overline {{x}} _ {2} + t _ {p} (n _ {1} + n _ {2} - 2) S _ {w} \left. \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}\right)
-\]
-
-其中
-
-\[
-S _ {w} ^ {2} = \frac {(n _ {1} - 1) S _ {1} ^ {2} + (n _ {2} - 1) S _ {2} ^ {2}}{n _ {1} + n _ {2} - 2}
-\]
-
-(4) 当两个正态总体的参数均为未知时, 方差比 $\sigma_{1}^{2}/\sigma_{2}^{2}$ 的 $100(1-\alpha)\%$ 置信区间为
-
-\[
-\left(\frac {S _ {1} ^ {2}}{S _ {2} ^ {2}} \frac {1}{F _ {p} (n _ {1} - 1 , n _ {2} - 1)}, \frac {S _ {1} ^ {2}}{S _ {2} ^ {2}} F _ {p} (n _ {2} - 1, n _ {1} - 1)\right)
-\]
+以上区间均基于明确的抽样模型；分别构造两个 $95\%$ 区间不意味着同时覆盖概率为 $95\%$。
 
 \section*{三、习题}
 
@@ -1017,7 +941,7 @@ p (x; \theta) = \left\{ \begin{array}{c c} \mathrm{e} ^ {- (x - \theta)} & x \ge
 E \left[ \frac {\sum_ {i = 1} ^ {n _ {1}} \left(X _ {i} - \bar {X}\right) ^ {2} + \sum_ {j = 1} ^ {n _ {2}} \left(Y _ {j} - \bar {Y}\right) ^ {2}}{n _ {1} + n _ {2} - 2} \right] =
 \]
 
-(二) 选择题
+\section*{（二）选择题}
 
 1. 设 n 个随机变量 $X_{1}, X_{2}, \cdots, X_{n}$ 独立且同分布, $D(X_{1}) = \sigma^{2}, \bar{X} = \frac{1}{n} \sum_{i=1}^{n} X_{i}, S^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (X_{i} - \bar{X})^{2}$ , 则 ( )
 
@@ -1090,7 +1014,7 @@ p (x) = \left\{ \begin{array}{c c} - \theta^ {x} \ln \theta & x \geqslant 0 \\ 0
 7. 假设总体 $X$ 的分布密度为
 
 \[
-p (x) = \left\{ \begin{array}{c c} \frac {1}{\sqrt {2 \pi} x} e ^ {- \frac {\left(\ln x - u\right) ^ {2}}{2}} & x > 0 \\ 0 & x \leqslant 0 \end{array} \right.
+p (x) = \left\{ \begin{array}{c c} \frac {1}{\sqrt {2 \pi} x} e ^ {- \frac {\left(\ln x - \mu\right) ^ {2}}{2}} & x > 0 \\ 0 & x \leqslant 0 \end{array} \right.
 \]
 
 $X_{1}, X_{2}, \cdots, X_{n}$ 是从总体 $X$ 中取出的一个简单随机样本.
@@ -1127,7 +1051,7 @@ $X_{1}, X_{2}, \cdots, X_{n}$ 是从总体 $X$ 中取出的一个简单随机样
 
 \begin{center}\begin{tabular}{ccccc}\hline
 z & 1.28 & 1.645 & 1.96 & 2.33 \\
-Φ(z) & 0.900 & 0.950 & 0.975 & 0.990 \\
+$\Phi(z)$ & 0.900 & 0.950 & 0.975 & 0.990 \\
 \hline\end{tabular}\end{center}
 
 14. 设 $\hat{\theta}$ 是参数 $\theta$ 的无偏估计量, 且 $D(\hat{\theta}) > 0$ . 证明 $\hat{\theta}^{2}$ 不是 $\theta^{2}$ 的无偏估计量.
@@ -1183,7 +1107,7 @@ p (x) = \left\{ \begin{array}{c c} 2 e ^ {- 2 (x - \theta)} & x > \theta \\ 0 & 
 
 (2) 求统计量 $\hat{\theta}$ 的分布函数 $F_{\hat{\theta}}(x)$ ;
 
-(3) 如果用 $\theta$ 作为 $\theta$ 的估计量, 讨论它是否具有无偏性.
+(3) 如果用 $\hat{\theta}$ 作为 $\theta$ 的估计量, 讨论它是否具有无偏性.
 
 27. 设随机变量 $X$ 的分布函数为
 
@@ -1201,1103 +1125,215 @@ F (x; \alpha , \beta) = \left\{ \begin{array}{c c} 1 - \left(\frac {\alpha}{x}\r
 
 \section*{四、习题解答与分析}
 
-\section*{(一) 填空题}
+\section*{（一）填空题}
 
-1. 答案是：[4.804, 5.196].
+\noindent\textbf{1.} 已知方差为1，但未给正态总体假设。中心极限定理给出近似区间 $5\pm1.959964/\sqrt{100}$，即 $[4.804,5.196]$。若要求严格不依赖总体形状的至少95\%覆盖，可用切比雪夫不等式得到 $5\pm\sqrt{20/100}$。
 
-分析 这是因为 $Z = \frac{x - \mu}{1 / \sqrt{100}} \sim N(0,1), P\{-1.96 < Z < 1.96\} = 0.95$ . 故 $\mu$ 的置信度为 0.95 的置信区间为
+\noindent\textbf{2.} 正态总体且标准差0.9已知，使用正态枢轴量，$5\pm1.959964(0.9/3)$，即 $[4.412,5.588]$。
 
-\[
-\left[ \bar {x} - \frac {1}{1 0} \times 1. 9 6, \bar {x} + \frac {1}{1 0} \times 1. 9 6 \right]
-\]
+\noindent\textbf{3.} 记 $m=X_{(1)}$。似然 $5^n\exp(-5\sum_iX_i+5n\theta)\mathbf1_{\{\theta\leq m\}}$ 随可行 $\theta$ 严格增加，故 $\widehat\theta=m$。
 
-将 $\bar{x}=5$ 代入上式得置信区间为 [4.804, 5.196].
+\noindent\textbf{4.} 因 $(X_i-\mu)/\sigma\sim N(0,1)$，有 $E|X_i-\mu|=\sigma\sqrt{2/\pi}$，故 $E\widehat\sigma=c\sigma\sqrt{2/\pi}$，取 $c=\sqrt{\pi/2}$。
 
-2. 答案是: [4.412, 5.588].
+\noindent\textbf{5.} $\bar X\sim N(a,0.04/n)$，覆盖概率为 $2\Phi(\sqrt n/2)-1$，故 $n\geq4z_{0.975}^2\approx15.3658$，最小整数16。
 
-分析 这是一个已知方差, 估计均值的问题. 由于 $1 - \alpha = 0.95$ , 查 $\Phi(x) = 1 - \frac{\alpha}{2} = 0.975$ , 得到 $\lambda = 1.96$ , 因此, 置信区间为
+\noindent\textbf{6.} 令 $Y=X-\theta$，则 $Y\sim\operatorname{Exp}(1)$，$E X=\theta+1$，故矩估计 $\widehat\theta=\bar X-1$。
 
-\[
-\left[ 5 - 1. 9 6 \frac {0 . 9}{\sqrt {9}}, 5 + 1. 9 6 \frac {0 . 9}{\sqrt {9}} \right]
-\]
+\noindent\textbf{7.} 已知 $\sigma^2=1$，样本容量16，区间为 $40\pm1.959964/4$，即 $[39.51,40.49]$。
 
-即[4.412,5.588].
-
-3. 答案是： $\min_{1\leqslant i\leqslant n}X_{i}$ 
-
-分析 似然函数为
-
-\[
-\begin{array}{r l} {L (X _ {1}, X _ {2}, \dots , X _ {n}; \theta) = \left\{ \begin{array}{l l} { \prod_ {i = 1} ^ {n} 5 \mathrm{e} ^ {- 5 (X _ {i} - \theta)}} & {\quad X _ {i} \geqslant \theta \quad (i = 1, 2, \dots , n)} \\ {0} & {\quad \text {其他}} \end{array} \right.} \\ {= \left\{ \begin{array}{l l} {5 ^ {n} \mathrm{e} ^ {- 5  \sum_ {i = 1} ^ {n} (X _ {i} - \theta)}} & {\quad \min _ {1 \leqslant i \leqslant n} X _ {i} \geqslant \theta} \\ {0} & {\quad \text {其他}} \end{array} \right.} \end{array}
-\]
-
-当 $\theta > \min_{1 \leqslant i \leqslant n} X_i$ 时, 似然函数 $L = 0$ . 显然大于 $\min_{1 \leqslant i \leqslant n} X_i$ 的 $\theta$ 不会使 $L$ 达到最大值.
-
-当 $\theta \leqslant \min_{1 \leqslant i \leqslant n} X_i$ 时, $L$ 是 $\theta$ 的单调增函数. 因此当 $\theta = \min_{1 \leqslant i \leqslant n} X_i$ 时, $L$ 达到最大值, 即 $\theta$ 的极大似然估计量为 $\hat{\theta} = \min_{1 \leqslant i \leqslant n} X_i$ .
-
-注意 （1）极大似然估计首先应写出似然函数 L，然后求 L 最大值点 $\hat{\theta}$ 。在微积分中求函数极值最容易想到的是先求出函数的驻点，并对驻点进行讨论。有时考生会忽略了一阶导数不存在的点，甚至不连续点。
-
-(2) 本题应注意的是: 尽管 $\theta$ 越大, $\prod_{i=1}^{n} 5e^{-(X_i - \theta)}$ 越大, 但是选取 $\hat{\theta} = \max_{1 \leqslant i \leqslant n} X_i$ 作为 $\theta$ 的极大似然估计是错误的, 这是由于 $L$ 不为零, 要求对每个 $i = 1, 2, \cdots, n$ , $X_i \geqslant \theta$ , $\hat{\theta}$ 的选取显然不能保证对每个 $X_i$ 均满足 $\hat{\theta} \leqslant X_i$ ( $i = 1, 2, \cdots, n$ ).
-
-4. 答案是： $\sqrt{\frac{\pi}{2}}$ .
-
-分析 依题意， $c$ 应使 $E(\hat{\sigma}) = \frac{c}{n}\sum_{i = 1}^{n}E(|X_i - \mu |) = \sigma ,$ 
-
-由于 $X \sim N(\mu, \sigma^2)$ , 故 $Y = X - \mu \sim N(0, \sigma^2)$ . 于是
-
-\[
-\begin{array}{r l} E (| Y |) & = E (| X - \mu |) = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {+ \infty} | y | e ^ {- \frac {y ^ {2}}{2 \sigma^ {2}}} d y = \frac {2}{\sqrt {2 \pi} \sigma} \int_ {0} ^ {+ \infty} y e ^ {- \frac {y ^ {2}}{2 \sigma^ {2}}} d y \\ & = - \left. \sqrt {\frac {2}{\pi}} \sigma e ^ {- \frac {y ^ {2}}{2 \sigma^ {2}}} \right| _ {0} ^ {+ \infty} = \sqrt {\frac {2}{\pi}} \sigma \end{array}
-\]
-
-所以， $c$ 应使 $\frac{c}{n}\cdot n\sqrt{\frac{2}{\pi}}\sigma = \sigma ,$ 即 $c = \sqrt{\frac{\pi}{2}}.$ 
-
-注意 只要知道无偏估计的定义,解答此题则是比较容易的,问题最终归结为积分计算.
-
-5. 答案是：16.
-
-分析 这是一个已知方差,估计均值问题.由
-
-\[
-P \{| \bar {x} - a | <   0. 1 \} = P \left\{\left| \frac {\bar {x} - a}{0 . 2 / \sqrt {n}} \right| <   \frac {0 . 1}{0 . 2 / \sqrt {n}} \right\} = 0. 9 5
-\]
-
-查 $\Phi(x) = 1 - \frac{a}{2} = 0.975$ , 得到 $a = 1.96$ , 即
-
-\[
-\frac {\sqrt {n}}{2} = 1. 9 6
-\]
-
-解得 $n=4\times1.96^{2}$ . 故 n 的最小值应不小于自然数 16.
-
-6. 答案是: $\bar{x} - 1$ .
-
-分析 本题主要考查参数点估计中的“矩法”.
-
-由题设, 可知
-
-\[
-E (X) = \int_ {\theta} ^ {+ \infty} x \mathrm{e} ^ {- (x - \theta)} \mathrm{d} x = \theta + 1
-\]
-
-由方程
-
-\[
-\theta + 1 = \bar {x}
-\]
-
-得到
-
-\[
-\hat {\theta} = \bar {x} - 1
-\]
-
-7. 答案是: [39.51, 40.49].
-
-分析 本题主要考查参数估计中的“区间估计”.
-
-由题设, 可知这是一个已知方差 $\sigma^{2}=1$ , 估计均值 $\mu$ 的问题. 由公式
-
-\[
-\mu \in \left[ \bar {x} - \lambda \sqrt {\frac {\sigma_ {0} ^ {2}}{n}}, \quad \bar {x} + \lambda \sqrt {\frac {\sigma_ {0} ^ {2}}{n}} \right]
-\]
-
-其中 $\lambda = 1.96, \sigma_0^2 = 1, n = 16, \bar{x} = 40$ . 于是 $\mu$ 的置信度为 0.95 的置信区间为
-
-\[
-\left[ 4 0 - 1. 9 6 \sqrt {\frac {1}{1 6}}, \quad 4 0 + 1. 9 6 \sqrt {\frac {1}{1 6}} \right]
-\]
-
-即
-
-[39.51, 40.49] 
-
-8. 答案是: $\sigma^2$ .
-
-分析 本题主要考查“样本函数”以及“估计量的无偏性”.
-
-由题设, 可知 $X \sim N(\mu_{1}, \sigma^{2})$ , $Y \sim N(\mu_{2}, \sigma^{2})$ , 并且令
-
-\[
-S _ {1} ^ {2} = \frac {1}{n _ {1} - 1} \sum_ {i = 1} ^ {n _ {1}} (X _ {i} - \bar {X}) ^ {2}
-\]
-
-\[
-S _ {2} ^ {2} = \frac {1}{n _ {2} - 1} \sum_ {j = 1} ^ {n _ {2}} (Y _ {j} - \overline {{{Y}}}) ^ {2}
-\]
-
-我们有
-
-\[
-E (S _ {1} ^ {2}) = \sigma^ {2} \quad E (S _ {2} ^ {2}) = \sigma^ {2}
-\]
-
-因此
-
-\[
-\begin{array}{r l} E \left[ \frac {\sum_ {i = 1} ^ {n _ {1}} (X _ {i} - \overline {{{X}}}) ^ {2} + \sum_ {j = 1} ^ {n _ {2}} (Y _ {j} - \overline {{{Y}}}) ^ {2}}{n _ {1} + n _ {2} - 2} \right] & = E \left[ \frac {(n _ {1} - 1) S _ {1} ^ {2} + (n _ {2} - 1) S _ {2} ^ {2}}{n _ {1} + n _ {2} - 2} \right] \\ & = \frac {(n _ {1} - 1) E (S _ {1} ^ {2}) + (n _ {2} - 1) E (S _ {2} ^ {2})}{n _ {1} + n _ {2} - 2} = \frac {(n _ {1} - 1) \sigma^ {2} + (n _ {2} - 1) \sigma^ {2}}{n _ {1} + n _ {2} - 2} = \sigma^ {2} \end{array}
-\]
+\noindent\textbf{8.} 由 $E\sum_{i=1}^{n_1}(X_i-\bar X)^2=(n_1-1)\sigma^2$ 以及第二组同理，分子期望为 $(n_1+n_2-2)\sigma^2$。若 $n_1+n_2>2$，所求期望为 $\sigma^2$。此结论只需各组内部独立同分布及有限方差。
 
 \section*{（二）选择题}
 
-1. 答案是: (C).
+\noindent\textbf{1.} 选 C。设总体二阶矩有限，则 $\bar X\xrightarrow P E X$ 且 $n^{-1}\sum_iX_i^2\xrightarrow P E X^2$。于是 $S^2\xrightarrow P\sigma^2$，由连续映射定理 $S\xrightarrow P\sigma$。一般 $E S\ne\sigma$；最大似然依赖具体模型；样本均值与方差独立也不是一般总体的性质。
 
-分析 本题考查以下重要结论：
+\noindent\textbf{2.} 选 D。二阶原点矩估计为 $n^{-1}\sum_iX_i^2=S_2^2+\bar X^2$，这里必须采用分母 $n$ 的二阶中心矩。
 
-(1) n 个随机变量 $X_{1}, X_{2}, \cdots, X_{n}$ 独立且同分布，并 $D(X_{1}) = \sigma^{2}$ ，则 $S^{2} = \frac{1}{n - 1} \sum_{i=1}^{n} (X_{i} - \bar{X})^{2}$ 是 $\sigma^{2}$ 的无偏估计，但 S 不是 $\sigma$ 的无偏估计.
-
-(2) 若 $X_{1}, X_{2}, \cdots, X_{n}$ 是正态总体 $N(\mu, \sigma^{2})$ 的一个样本，则 $\frac{n}{n-1} S^{2}$ 是 $\sigma^{2}$ 的极大似然估
-
-计, 且 $\sqrt{\frac{n}{n-1}}S$ 是 $\sigma$ 的极大似然估计.
-
-(3) 若 $X_{1}, X_{2}, \cdots, X_{n}$ 独立同分布，且各随机变量服从正态分布，则 $\bar{X}$ 与 $S^{2}$ 相互独立.
-
-根据以上这些重要结论易知，(A)、(B)、(D)均为干扰项，(C)为正确选项.
-
-事实上, 由于 $S^2$ 是 $\sigma^2$ 的无偏估计, 则 $S^2$ 是 $\sigma^2$ 的相合估计, 且由相合估计量的性质知 $S$ 是 $\sigma$ 的相合估计量.
-
-\noindent 2. 答案是: (D).\par
-
-分析 $E(X^{2})$ 是总体 $X^{2}$ 的二阶原点矩, 其矩估计量为样本的二阶原点矩. 因此 $E(X^{2})$ 的矩估计量是 $\frac{1}{n} \sum_{i=1}^{n} X_{i}^{2}$ , 将它与四个选项比较, 显然(A)与(B)是不可能的. 将(C)、(D)中的式子化简
-
-\[
-\begin{array}{r l} \sum_ {i = 1} ^ {n} (X _ {i} - \overline {{{X}}}) ^ {2} & = \sum_ {i = 1} ^ {n} (X _ {i} ^ {2} - 2 X _ {i} \overline {{{X}}} + \overline {{{X}}} ^ {2}) = \sum_ {i = 1} ^ {n} X _ {i} ^ {2} - 2 \overline {{{X}}} \sum_ {i = 1} ^ {n} X _ {i} + n \overline {{{X}}} ^ {2} \\ & = \sum_ {i = 1} ^ {n} X _ {i} ^ {2} - n \overline {{{X}}} ^ {2} \quad \left(\sum_ {i = 1} ^ {n} X _ {i} = n \overline {{{X}}}\right) \end{array}
-\]
-
-综上分析,应选择(D).
-
-注意 (1) 本题的另一种解法是将 $E(X^{2})$ 看成是总体二阶中心矩与一阶原点矩的函数:
-
-\[
-E (X ^ {2}) = D (X) + [ E (X) ] ^ {2}
-\]
-
-而 $D(X^{2})$ 与 $E(X)$ 的矩估计量分别是 $S_{2}^{2} = \frac{1}{n}\sum_{i = 1}^{n}(X_{i} - \overline{X})^{2}$ 与 $\overline{X}$ ，因此 $E(X^2)$ 的矩估计量为 $S_{2} + \overline{X}^{2}$ 
-
-(2) 若用(1)中方法估计 $E(X^{2})$ , 容易犯的错误是选择(C), 即用样本方差 $S_{1}^{2}$ 作为总体方差的矩估计量, 这是错误的. 虽然 $S_{1}^{2}$ 是 $D(X)$ 的无偏估计, 但它不是样本的二阶中心矩, 因此 $S_{1}^{2}$ 不是总体方差的矩估计量.
-
-3. 答案是: (C).
-
-分析 依题意, $c$ 应使 $E(\hat{\theta}^2) = \sigma^2$ , 即
-
-\[
-\begin{array}{l} \sigma^ {2} = c \sum_ {i = 1} ^ {n - 1} E (X _ {i + 1} - X _ {i}) ^ {2} = c \sum_ {i = 1} ^ {n - 1} [ D (X _ {i + 1} - X _ {i}) + E ^ {2} (X _ {i + 1} - X _ {i}) ] \\ = c \sum_ {i = 1} ^ {n - 1} (D (X _ {i + 1}) + D (X _ {i})) = 2 (n - 1) c \sigma^ {2} \end{array}
-\]
-
-所以 $c = \frac{1}{2(n - 1)}$ 
-
-注意 这个题目解法简单, 一般都应解出. 计算 $E(X_{i+1} - X_i)^2$ 时, 如果将其展开为 $E(X_{i+1}^2 - 2X_iX_{i+1} + X_i^2)$ 进行计算, 结果一样, 但是不如应用 $E(X^2) = D(X) + [E(X)]^2$ 计算更简捷些. 一般计算 $E(X^2)$ 时, 常常考虑这个公式.
+\noindent\textbf{3.} 选 C。独立性及共同均值给出 $E(X_{i+1}-X_i)^2=2\sigma^2$。由期望线性性，$E[c\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2]=2c(n-1)\sigma^2$，取 $c=1/[2(n-1)]$（$n\geq2$）。相邻差值可能不独立，但不影响此期望计算。
 
 \section*{（三）解答题}
 
-1. 解 由于 $X_{1}, X_{2}, \cdots, X_{n}$ 是来自总体 $X$ 的简单随机样本, 故它们是独立同分布的, 且与总体 $X$ 的分布相同, 因此 $X_{i}$ 的概率密度为 $P(x_{i}, \lambda)$ ( $i = 1, 2, \cdots, n$ ), 则似然函数为
+\noindent\textbf{1.} 对所有 $x_i>0$，对数似然为 $n\log\lambda+n\log a+(a-1)\sum_i\log x_i-\lambda\sum_ix_i^a$。一阶导数 $n/\lambda-\sum_ix_i^a$ 为零，二阶导数 $-n/\lambda^2<0$，两端似然趋零。因此唯一最大似然估计为 $\widehat\lambda=n/\sum_iX_i^a$。亦可令 $Y_i=X_i^a\sim\operatorname{Exp}(\lambda)$ 直接推出。
 
+\noindent\textbf{2.} 由积分 $E X=(\theta+1)/(\theta+2)$，令其等于 $\bar X$，得
 \[
-L \left(x _ {1}, x _ {2}, \dots , x _ {n}; \lambda\right) = \prod_ {i = 1} ^ {n} p \left(x _ {i}, \lambda\right)
+ \widetilde\theta=\frac{2\bar X-1}{1-\bar X}.
 \]
-
-然后利用导数方法求出使 L 达到最大值的 $\lambda$ 的估计量, 它是 $x_{1}, x_{2}, \cdots, x_{n}$ 的函数. 似然函数为 .
-
-\[
-L \left(x _ {1}, x _ {2}, \dots , x _ {n}; \lambda\right) = (\lambda a) ^ {n} \mathrm{e} ^ {- \lambda \sum_ {i = 1} ^ {n} x _ {i} ^ {a}} \prod_ {i = 1} ^ {n} x _ {i} ^ {a - 1}
-\]
-
-由对数似然方程
-
-\[
-\frac {\partial \ln L}{\partial \lambda} = \frac {n}{\lambda} - \sum_ {i = 1} ^ {n} x _ {i} ^ {a} = 0
-\]
-
-得 $\lambda$ 的最大似然估计量
-
-\[
-\hat {\lambda} = \frac {n}{\sum_ {i = 1} ^ {n} X _ {i} ^ {a}}
-\]
-
-2. 解 利用矩估计法和极大似然估计法的基本原理进行计算.
-
-总体 $X$ 的数学期望为
-
-\[
-E (X) = \int_ {- \infty} ^ {+ \infty} x p (x) \mathrm{d} x = \int_ {0} ^ {1} (\theta + 1) x ^ {\theta + 1} \mathrm{d} x = \frac {\theta + 1}{\theta + 2}
-\]
-
-设 $\overline{X} = \frac{1}{n}\sum_{i=1}^{n} X_i$ 为样本均值, 令 $\frac{\theta + 1}{\theta + 2} = \overline{X}$ , 由矩估计法 $E(X) = \overline{X}$ 解得参数 $\theta$ 的矩估计量为
-
-\[
-\hat {\theta} = \frac {2 \bar {X} - 1}{1 - \bar {X}}
-\]
-
-设 $x_{1}, x_{2}, \cdots, x_{n}$ 是相应于样本 $X_{1}, X_{2}, \cdots, X_{n}$ 的样本值，则似然函数为
-
-\[
-L = \left\{ \begin{array}{l l} (\theta + 1) ^ {n} \left(\prod_ {i = 1} ^ {n} x _ {i}\right) ^ {\theta} & 0 <   x _ {i} <   1 (i = 1, 2, 3, \dots , n) \\ 0 & \text {其他} \end{array} \right.
-\]
-
-当 $0 < x_{i} < 1$ （ $i = 1, 2, 3, \cdots, n$ ）时，L > 0，且
-
-\[
-\ln L = n \ln (\theta + 1) + \theta \sum_ {i = 1} ^ {n} \ln x _ {i}
-\]
-
-令 $\frac{\mathrm{d}\ln L}{\mathrm{d}\theta} = \frac{n}{\theta + 1} + \sum_{i=1}^{n} \ln x_i = 0$ ，解得 $\theta$ 的极大似然估计值为
-
-\[
-\hat {\theta} = - 1 - \frac {n}{\sum_ {i = 1} ^ {n} \ln x _ {i}}
-\]
-
-从而得 $\theta$ 的极大似然估计量为
-
-\[
-\hat {\theta} = - 1 - \frac {n}{\sum_ {i = 1} ^ {n} \ln X _ {i}}
-\]
-
-3. 解 只需先计算出 $E(X)$ , 令 $E(X) = \bar{X}$ , 即可得到矩估计量 $\hat{\theta}$ ; 求方差 $D(X)$ , 一般利用公式 $D(X) = E(X^2) - [E(X)]^2$ .
-
-(1) 
-
-\[
-E (X) = \int_ {- \infty} ^ {\infty} x p (x) \mathrm{d} x = \int_ {0} ^ {\theta} \frac {6 x ^ {2}}{\theta^ {3}} (\theta - x) \mathrm{d} x = \frac {\theta}{2}
-\]
-
-记 $\overline{X} = \frac{1}{n}\sum_{i = 1}^{n}X_{i}$ ，令 $E(X) = \overline{X}$ ，得 $\theta$ 的矩估计量为 $\hat{\theta} = 2\overline{X}$ 
-
-(2) 由于
-
-\[
-E (X ^ {2}) = \int_ {- \infty} ^ {\infty} x ^ {2} p (x) \mathrm{d} x = \int_ {0} ^ {\theta} \frac {6 x ^ {3}}{\theta^ {3}} (\theta - x) \mathrm{d} x = \frac {6 \theta^ {2}}{2 0}
-\]
-
-\[
-D (X) = E \left(X ^ {2}\right) - [ E (X) ] ^ {2} = \frac {6 \theta^ {2}}{2 0} - \left(\frac {\theta}{2}\right) ^ {2} = \frac {\theta^ {2}}{2 0}
-\]
-
-所以 $\hat{\theta} = 2\overline{X}$ 的方差为
-
-\[
-D (\hat {\theta}) = D (2 \overline {{{X}}}) = 4 D (\overline {{{X}}}) = \frac {4}{n} D (X) = \frac {\theta^ {2}}{5 n}
-\]
-
-4. 解 由题设, 知似然函数
-
-\[
-L (\theta) = L (x _ {1}, x _ {2}, \dots , x _ {n}; \theta) = \left\{ \begin{array}{l l} 2 ^ {n} \mathrm{e} ^ {- 2 \sum_ {i = 1} ^ {n} (x _ {i} - \theta)} & x _ {i} > \theta \quad (i = 1, 2, \dots , n) \\ 0 & \text {其他} \end{array} \right.
-\]
-
-当 $x_{i} > \theta$ （ $i = 1, 2, \cdots, n$ 时）， $L(\theta) > 0$ ，取对数，得
-
-\[
-\ln L (\theta) = n \ln 2 - 2 \sum_ {i = 1} ^ {n} (x _ {i} - \theta)
-\]
-
-因为 $\frac{\mathrm{d}\ln L(\theta)}{\mathrm{d}\theta}=2n>0$ ，所以 $L(\theta)$ 单调增加，注意 $\theta$ 必须满足 $\theta<x_{i}$ （ $i=1,2,\cdots,n$ ）。因此当 $\theta$ 取 $x_{1},x_{2},\cdots,x_{n}$ 中的最小值时， $L(\theta)$ 取最大值，所以 $\theta$ 的最大似然估计值为
-
-\[
-\hat {\theta} = \min (x _ {1}, x _ {2}, \dots , x _ {n})
-\]
-
-5. 解 (1) 由题设 $Y$ 的概率密度为
-
-\[
-p (y) = \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- \frac {(y - \mu) ^ {2}}{2}} \quad (- \infty <   y <   + \infty)
-\]
-
-又 $X = \mathrm{e}^{Y}$ , 于是由函数型的数学期望公式, 有
-
-\[
-\begin{array}{r l} & {b = E (X) = E (\mathrm{e} ^ {Y}) = \frac {1}{\sqrt {2 \pi}} \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {y} \mathrm{e} ^ {- \frac {(y - \mu) ^ {2}}{2}} \mathrm{d} y} \\ & {\quad = \frac {1}{\sqrt {2 \pi}} \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {t + \mu} \mathrm{e} ^ {\frac {- t ^ {2}}{2}} \mathrm{d} t = \mathrm{e} ^ {\mu + \frac {1}{2}} \int_ {- \infty} ^ {+ \infty} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- \frac {(t - 1) ^ {2}}{2}} \mathrm{d} t = \mathrm{e} ^ {\mu + \frac {1}{2}}} \end{array}
-\]
-
-(2) 当置值度 $1 - \alpha = 0.95$ 时, $\alpha = 0.05$ , 标准正态分布的水平为 $\alpha = 0.05$ 的分位数等于 1.96. 故由 $\overline{Y} \sim N\left(\mu, \frac{1}{4}\right)$ , 可得
-
-\[
-P \left\{\overline {{{Y}}} - 1. 9 6 \times \frac {1}{\sqrt {4}} <   \mu <   \overline {{{Y}}} + 1. 9 6 \times \frac {1}{\sqrt {4}} \right\} = 0. 9 5
-\]
-
-其中
-
-\[
-\overline {{{Y}}} = \frac {1}{4} (\ln 0. 5 + \ln 0. 8 + \ln 1. 2 5 + \ln 2) = \frac {1}{4} \ln 1 = 0
-\]
-
-于是，有
-
-\[
-P \{- 0. 9 8 <   \mu <   0. 9 8 \} = 0. 9 5
-\]
-
-从而 $(-0.98,0.98)$ 就是 $\mu$ 的置信度为0.95的置信区间.
-
-(3) 由 $\mathrm{e}^x$ 的严格递增性, 可见
-
-\[
-0. 9 5 = P \left\{- 0. 4 8 <   \mu + \frac {1}{2} <   1. 4 8 \right\} = P \left\{\mathrm{e} ^ {- 0. 4 8} <   \mathrm{e} ^ {\mu + 1 / 2} <   \mathrm{e} ^ {1. 4 8} \right\}
-\]
-
-因此 b 的置信度为 0.95 的置信区间为 $(e^{-0.48}, e^{1.48})$ .
-
-6. 解 (1) 要求 $\theta$ 的矩估计量, 首先应确定被估计参数 $\theta$ 与总体 $X$ 的矩之间的关系. 记 $\mu = E(X)$ , 则
-
-\[
-\begin{array}{r l} \mu & = \int_ {- \infty} ^ {+ \infty} x p (x) \mathrm{d} x = \int_ {0} ^ {+ \infty} - x \theta^ {x} \ln \theta \mathrm{d} x = - \int_ {0} ^ {+ \infty} x \mathrm{d} \theta^ {x} \\ & = - x \theta^ {x} \Big | _ {0} ^ {+ \infty} + \int_ {0} ^ {+ \infty} \theta^ {x} \mathrm{d} x = \frac {\theta^ {x}}{\ln \theta} \Big | _ {0} ^ {+ \infty} = - \frac {1}{\ln \theta} \\ & \Rightarrow \mu = - \frac {1}{\ln \theta} \Rightarrow \ln \theta = - \frac {1}{\mu} \Rightarrow \theta = e ^ {- \frac {1}{\mu}} \end{array}
-\]
-
-$\theta$ 的矩估计量为 $\hat{\theta} = \mathrm{e}^{-\frac{1}{X}}$ ，其中 $\bar{X} = \frac{1}{n}\sum_{i = 1}^{n}X_i.$ 
-
-(2) 尽管总体 $X$ 不是正态总体, 但是由于样本容量 $n = 400$ 属大样. 因此 $U = \frac{X - \mu}{S} \sqrt{n}$ 也近似服从标准正态分布, 即总体 $X$ 的期望值 $\mu$ 的置信区间公式仍是
-
-\[
-I = \left(\bar {X} - \frac {S}{\sqrt {n}} u _ {\frac {\alpha}{2}}, \bar {X} + \frac {S}{\sqrt {n}} u _ {\frac {\alpha}{2}}\right)
-\]
-
-其中 $u_{\frac{\alpha}{2}}$ 满足 $P\{|U| < u_{\frac{\alpha}{2}}\} = 1 - \alpha$ ，由于 $1 - \alpha = 0.95$ ，因此 $u_{\frac{\alpha}{2}} = 1.96$ 。而 $S$ 是样本标准差 $\sqrt{\frac{1}{n - 1}\sum_{i=1}^{n}(X_i - \bar{X})^2}$ 。
-
-注意 $\theta = \mathrm{e}^{-\frac{1}{\mu}}$ 是 $\mu$ 的严格递增函数, $n = 400, u_{\frac{\alpha}{2}} = 1.96$ , 因此 $\theta$ 的置信区间为
-
-\[
-I = \left(\mathrm{e} ^ {- \frac {1}{\overline {{{X}}} - 0 . 0 9 8 S}}, \mathrm{e} ^ {- \frac {1}{\overline {{{X}}} + 0 . 0 9 8 S}}\right)
-\]
-
-7. 解 (1) 记样本的似然函数为 $L(\mu)$ , 则
-
-\[
-\begin{array}{r l} {L (\mu) = L (X _ {1}, X _ {2}, \dots , X _ {n}; \mu)} \\ & {= \left\{ \begin{array}{l l} { \prod_ {i = 1} ^ {n} \frac {1}{\sqrt {2 \pi} X _ {i}} \mathrm{e} ^ {- \frac {1}{2} (\ln X _ {i} - \mu) ^ {2}}} & {\quad X _ {i} > 0 \quad (i = 1, 2, \dots , n)} \\ {0} & {\quad \text {其他}} \end{array} \right.} \end{array}
-\]
-
-当 $X_{i}>0$ $(i=1,2,\cdots,n)$ 时，对 $L(\mu)$ 取对数，得
-
-\[
-\begin{array}{l} \ln L (\mu) = \ln \left(\frac {1}{\sqrt {2 \pi}}\right) ^ {n} + \ln \frac {1}{\prod_ {i = 1} ^ {n} X _ {i}} - \frac {1}{2} \sum_ {i = 1} ^ {n} (\ln X _ {i} - \mu) ^ {2} \\ \frac {\mathrm{d} \ln L (\mu)}{\mathrm{d} \mu} = \sum_ {i = 1} ^ {n} (\ln X _ {i} - \mu) \end{array}
-\]
-
-令 $(\ln L)' = 0$ ，得驻点 $\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n}\ln X_i$ ，不难验证 $\hat{\mu}$ 就是 $L(\mu)$ 的最大值点，因此 $\mu$ 的最大似然估计量为
-
-\[
-\hat {\mu} = \frac {1}{n} \sum_ {i = 1} ^ {n} \ln X _ {i}
-\]
-
-(2) 首先求 $\ln X$ 的分布.
-
-\[
-\begin{array}{r l} {P \left\{\ln X \leqslant x \right\} = P \left\{X \leqslant \mathrm{e} ^ {x} \right\}} & {=  \int_ {0} ^ {\mathrm{e} ^ {x}} \frac {1}{\sqrt {2 \pi} t} \mathrm{e} ^ {- \frac {1}{2} (\ln t - \mu) ^ {2}} \mathrm{d} t} \\ & {\xrightarrow {\text {令} s = \ln t}  \int_ {- \infty} ^ {x} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- \frac {1}{2} (s - \mu) ^ {2}} \mathrm{d} s} \\ & {\xrightarrow {\mathrm{def}}  \int_ {- \infty} ^ {x} p (s) \mathrm{d} s} \end{array}
-\]
-
-由于被积函数 $p(s)$ 恰是正态分布 $N(\mu, 1)$ 的密度，因此随机变量 $\ln X$ 服从正态分布 $N(\mu, 1)$ . 即 $E(\ln X) = \mu, E(\hat{\mu}) = E\left(\frac{1}{n} \sum_{i=1}^{n} \ln X_i\right) = \frac{1}{n} \sum_{i=1}^{n} E(\ln X_i) = \mu$ .
-
-注意 （1）验证估计量的无偏性, 就是验证作为随机变量的估计量 $\hat{\mu}$ 的期望值与被估计的 $\mu$ 相等, 这往往涉及样本函数的分布问题, 在求样本函数的分布时, 一方面要注意每个题目的具体条件, 如本题中总体 X 服从参数为 $(\mu,1)$ 的对数正态分布, 其函数 $\ln X$ 就服从正态分布 $N(\mu,1)$ ; 另一方面要充分应用简单随机样本的性质. 即构成样本 $X_{1}, X_{2}, \cdots, X_{n}$ 的 n 个随机变量相互独立且与总体 X 同分布.
-
-(2) 直接应用求连续型随机变量单调函数的密度公式, 亦可求出 $\ln X \sim N(\mu, 1)$ .
-
-8. 解 首先应明确被估参数 $\theta$ 与总体 $X$ 的矩之间的关系, 为此应先求 $X$ 的期望 $E(X)$ . 但是由计算可知 $\theta$ 与 $E(X)$ 关系较复杂, 因此需再求 $X$ 的二阶矩.
-
-\[
-\begin{array}{r l} E (X) & = \sum_ {m = 1} ^ {\infty} m P \{X = m \} = \frac {- 1}{\ln (1 - \theta)} \sum_ {m = 1} ^ {\infty} m \frac {\theta^ {m}}{m} = - \frac {1}{\ln (1 - \theta)} \cdot \frac {\theta}{1 - \theta} \\ E (X ^ {2}) & = \sum_ {m = 1} ^ {\infty} m ^ {2} P \{X = m \} = \frac {- 1}{\ln (1 - \theta)} \sum_ {m = 1} ^ {\infty} m \theta^ {m} = \frac {- \theta}{\ln (1 - \theta)} \sum_ {m = 1} ^ {\infty} (\theta^ {m}) ^ {\prime} \\ & = \frac {- \theta}{\ln (1 - \theta)} \left(\sum_ {m = 1} ^ {\infty} \theta^ {m}\right) ^ {\prime} = \frac {- \theta}{\ln (1 - \theta)} \left(\frac {\theta}{1 - \theta}\right) ^ {\prime} \\ & = \frac {- \theta}{(1 - \theta) ^ {2} \ln (1 - \theta)} \\ \frac {E (X)}{E (X ^ {2})} & = \frac {- \frac {\theta}{(1 - \theta) \ln (1 - \theta)}}{- \frac {\theta}{(1 - \theta) ^ {2} \ln (1 - \theta)}} = 1 - \theta \\ & \Rightarrow \theta = 1 - \frac {E (X)}{E (X ^ {2})} \end{array}
-\]
-
-因此 $\theta$ 的矩估计为
-
-\[
-\hat {\theta} = 1 - \frac {n \overline {{{X}}}}{\sum_ {i = 1} ^ {n} X _ {i} ^ {2}}
-\]
-
-注意 矩估计的关键是要将被估参数写成总体矩(原点矩或中心矩的函数)的函数.
-
-9. 解 (1) 已知总体 $X$ 的密度函数
-
-\[
-p (x) = \left\{ \begin{array}{l l} 1 & \theta - \frac {1}{2} \leqslant x \leqslant \theta + \frac {1}{2} \\ 0 & \text {其他} \end{array} \right.
-\]
-
-分布函数
-
-\[
-F (x) = \int_ {- \infty} ^ {x} p (t) \mathrm{d} t = \left\{ \begin{array}{l l} 0 & x <   \theta - \frac {1}{2} \\ x - \theta + \frac {1}{2} & \theta - \frac {1}{2} \leqslant x \leqslant \theta + \frac {1}{2} \\ 1 & x > \theta + \frac {1}{2} \end{array} \right.
-\]
-
-依题意, $\alpha$ 应使 $E(\hat{\theta}) = \alpha E(\hat{\theta}_{(1)}) + (1 - \alpha)E(\hat{\theta}_{(n)}) = \theta$ .
-
-而 $E(\hat{\theta}_{(n)} - \theta)^2 = E(\hat{\theta}_{(n)}^2) - 2\theta E(\hat{\theta}_{(n)}) + \theta^2$ 。因此，必须计算 $E(\hat{\theta}_{(1)})$ 、 $E(\hat{\theta}_{(n)})$ 、 $E(\hat{\theta}_{(n)}^2)$ 。为此需先求出 $\hat{\theta}_{(1)}, \hat{\theta}_{(n)}$ 的分布，由于
-
-\[
-\begin{array}{r l} P \{\hat {\theta} _ {(1)} \leqslant y \} & = P \{\min _ {1 \leqslant i \leqslant n} X _ {i} \leqslant y \} = 1 - P \{\min _ {1 \leqslant i \leqslant n} X _ {i} > y \} \\ & = 1 - \prod_ {i = 1} ^ {n} P \{X _ {i} > y \} = 1 - (1 - F (Y)) ^ {n} \\ & = \left\{ \begin{array}{l l} 0 & y <   \theta - \frac {1}{2} \\ 1 - \left(\frac {1}{2} + \theta - y\right) ^ {n} & \theta - \frac {1}{2} \leqslant y \leqslant \theta + \frac {1}{2} \\ 1 & y > \theta + \frac {1}{2} \end{array} \right. \end{array}
-\]
-
-所以, $\hat{\theta}_{(1)}$ 的密度函数
-
-\[
-p _ {1} (y) = \left\{ \begin{array}{l l} n \left(\frac {1}{2} + \theta - y\right) ^ {n - 1} & \theta - \frac {1}{2} \leqslant y \leqslant \theta + \frac {1}{2} \\ 0 & \text {其他} \end{array} \right.
-\]
-
-同理，由
-
-\[
-\begin{array}{r l} P \{\hat {\theta} _ {(n)} \leqslant y \} & = P \{\max _ {1 \leqslant i \leqslant n} X _ {i} \leqslant y \} = \prod_ {i = 1} ^ {n} P \{X _ {i} \leqslant y \} \\ & = F ^ {n} (y) = \left\{ \begin{array}{l l} 0 & y <   \theta - \frac {1}{2} \\ \left(y - \theta + \frac {1}{2}\right) ^ {n} & \theta - \frac {1}{2} \leqslant y \leqslant \theta + \frac {1}{2} \\ 1 & y > \theta + \frac {1}{2} \end{array} \right. \end{array}
-\]
-
-可得 $\hat{\theta}_{(n)}$ 的密度函数
-
-\[
-p _ {2} (y) = \left\{ \begin{array}{l l} n \left(y - \theta + \frac {1}{2}\right) ^ {n - 1} & \theta - \frac {1}{2} \leqslant y \leqslant \theta + \frac {1}{2} \\ 0 & \text {其他} \end{array} \right.
-\]
-
-故有
-
-\[
-\begin{array}{r l} {E (\hat {\theta} _ {(1)})} & {= \int_ {\theta - \frac {1}{2}} ^ {\theta + \frac {1}{2}} n y \Big (\frac {1}{2} + \theta - y \Big) ^ {n - 1} \mathrm{d} y} \\ & {\xlongequal {\text {令} u = \frac {1}{2} + \theta - y} n \int_ {0} ^ {1} \Big (\frac {1}{2} + \theta - u \Big) u ^ {n - 1} \mathrm{d} u = \frac {1}{2} + \theta - \frac {n}{n + 1}} \end{array}
-\]
-
-\[
-\begin{array}{r l} {E (\hat {\theta} _ {(n)})} & {= n \int_ {\theta - \frac {1}{2}} ^ {\theta + \frac {1}{2}} y \Big (y - \theta + \frac {1}{2} \Big) ^ {n - 1} \mathrm{d} y} \\ & {\xlongequal {\text {令} u = y - \theta + \frac {1}{2}} n \int_ {0} ^ {1} \Big (u + \theta - \frac {1}{2} \Big) u ^ {n - 1} \mathrm{d} u} \\ & {= \frac {n}{n + 1} + \theta - \frac {1}{2}} \end{array}
-\]
-
-\[
-\begin{array}{r l} {E (\hat {\theta} _ {(n)} ^ {2})} & {= n \int_ {\theta - \frac {1}{2}} ^ {\theta + \frac {1}{2}} y ^ {2} \Big (y - \theta + \frac {1}{2} \Big) ^ {n - 1} \mathrm{d} y} \\ & {\xlongequal {\text {令} u = y - \theta + \frac {1}{2}} n \int_ {0} ^ {1} \Big (u + \theta - \frac {1}{2} \Big) ^ {2} u ^ {n - 1} \mathrm{d} u} \\ & {= \frac {n}{n + 2} + \frac {2 n}{n + 1} \Big (\theta - \frac {1}{2} \Big) + \Big (\theta - \frac {1}{2} \Big) ^ {2}} \end{array}
-\]
-
-因此， $\alpha$ 应使
-
-\[
-\alpha \left(\frac {1}{2} + \theta - \frac {n}{n + 1}\right) + (1 - \alpha) \left(\frac {n}{n + 1} + \theta - \frac {1}{2}\right) = \theta
-\]
-
-即
-
-\[
-2 \alpha (1 - n) + (n - 1) = (2 \alpha - 1) (1 - n) = 0
-\]
-
-\[
-\alpha = \frac {1}{2}
-\]
-
-(2) 
-
-\[
-\begin{array}{r l}E ((\hat {\theta} _ {(n)} - \theta) ^ {2})&= E (\hat {\theta} _ {(n)} ^ {2}) - 2 \theta E (\hat {\theta} _ {(n)}) + \theta^ {2}\\&= \frac {n}{n + 2} + \frac {2 n}{n + 1} \left(\theta - \frac {1}{2}\right) + \left(\theta - \frac {1}{2}\right) ^ {2} - 2 \theta \left(\frac {n}{n + 1} + \theta - \frac {1}{2}\right) + \theta^ {2}\\&= \frac {n}{n + 2} - \frac {n}{n + 1} + \frac {1}{4} \longrightarrow \frac {1}{4} (n \rightarrow \infty)\end{array}
-\]
-
-故
-
-\[
-\lim _ {n \rightarrow \infty} E ((\hat {\theta} _ {(n)} - \theta) ^ {2}) = \frac {1}{4}
-\]
-
-注意 本题仅需求出各统计量的密度函数即可得到问题的全部解答.
-
-10. 解令
-
-$U = \frac{\overline{X} - \mu}{\sigma / \sqrt{n}}$ ，则 $U \sim N(0,1)$ 
-
-设置信度为 $1 - \alpha$ ，则置信区间为
-
-\[
-I = \left(\overline {{X}} - \frac {\sigma}{\sqrt {n}} u _ {\frac {\alpha}{2}}, \overline {{X}} + \frac {\sigma}{\sqrt {n}} u _ {\frac {\alpha}{2}}\right)
-\]
-
-其中 $u_{\frac{\alpha}{2}}$ 满足 $P\{|U| < u_{\frac{\alpha}{2}}\} = 1 - \alpha$ ，即 $1 - \alpha = 2\Phi(u_{\frac{\alpha}{2}}) - 1$ .
-
-由此可见, 只要求出 $u_{\alpha}$ 的值, 置信度 $1 - \alpha$ 就不难得到.
-
-依题意,置信区间长度为2,因此 $U_{\frac{\alpha}{2}}$ 满足方程
-
-\[
-2 \frac {\sigma}{\sqrt {n}} u _ {\frac {\alpha}{2}} = 2
-\]
-
-即
-
-亦即
-
-\[
-2 \frac {\sqrt {8}}{\sqrt {3 6}} u _ {\frac {a}{2}} = 2
-\]
-
-\[
-u _ {\frac {\alpha}{2}} = 1. 5 \sqrt {2} = 2. 1 2
-\]
-
-于是
-
-\[
-1 - \alpha = 2 \Phi (2. 1 2) - 1 = 96.6 \%
-\]
-
-因此以 $(\overline{X}-1,\overline{X}+1)$ 作为 $\mu$ 的置信区间,其置信度为96.6\%.
-
-注意 区间估计中首先应确定估计使用的统计量, 这与被估计的正态总体中 $\mu$ 与 $\sigma^2$ 是否已知有关. 在确定了估计公式后, 再据题意求解所需的量就不难了. 比如本题中, 若已知 $\overline{X}, n, \sigma, \alpha$ , 可以直接用估计公式求出置信区间; 若已知 $n, \sigma, \alpha$ , 可以求出置信区间的长度; 若已知置信区间长度, 置信度及 $\sigma$ , 则可确定最小样本容量; 若已知置信区间长度及 $\sigma, n$ , 可以求出置信度 $1 - \alpha$ 等.
-
-11. 解 (1) 似然函数
-
-\[
-\begin{array}{r l} {L = \left\{ \begin{array}{l l} { \frac {1}{\theta^ {n}}} & {\quad 0 \leqslant X _ {i} \leqslant \theta \quad (i = 1, 2, \dots , n)} \\ {0} & {\quad \text {其他}} \end{array} \right.} \\ {= \left\{ \begin{array}{l l} { \frac {1}{\theta^ {n}}} & {\quad 0 \leqslant \max _ {1 \leqslant i \leqslant n} X _ {i} \leqslant \theta} \\ {0} & {\quad \text {其他}} \end{array} \right.} \end{array}
-\]
-
-由于函数 $L$ 在 $\theta = \max_{1\leqslant i\leqslant n}X_i$ 处间断，当 $\theta < \max_{1\leqslant i\leqslant n}X_i$ 时，函数 $L = 0$ 。当 $\theta \geqslant \max_{1\leqslant i\leqslant n}X_i$ 时， $L = \frac{1}{\theta^n} > 0$ ，因此当 $\theta = \max_{1\leqslant i\leqslant n}X_i$ 时， $L$ 达到最大值，于是 $\theta$ 的最大似然估计量为
-
-\[
-\hat {\theta} = \max _ {1 \leqslant i \leqslant n} X _ {i}
-\]
-
-(2) 为求 $\hat{\theta}$ 的期望值, 先求 $\hat{\theta}$ 的分布.
-
-由于总体 X 服从 $[0, \theta]$ 上均匀分布, 因此 $X_{i} \quad (i = 1, \cdots, n)$ 也服从 $[0, \theta]$ 上均分布. 其分布函数为
-
-\[
-F _ {X} (x) = \left\{ \begin{array}{l l} 0 & x <   0 \\ \frac {x}{\theta} & 0 \leqslant x \leqslant \theta \\ 1 & x > \theta \end{array} \right.
-\]
-
-概率密度为
-
-\[
-p _ {X} (x) = \left\{ \begin{array}{l l} \frac {1}{\theta} & 0 \leqslant x \leqslant \theta \\ 0 & x <   0 \end{array} \right.
-\]
-
-记 $\hat{\theta}$ 的分布函数为 $G(x)$ , 密度函数为 $g(x)$ , 则
-
-当 $x < 0$ 时， $G(x) = 0$ ，当 $x > \theta$ 时， $G(x) = 1$ .
-
-当 $0 \leqslant x \leqslant \theta$ 时
-
-\[
-G (x) = P \{\hat {\theta} \leqslant x \} = P \left\{\max _ {1 \leqslant i \leqslant n} X _ {i} \leqslant x \right\} = P \left\{\bigcap_ {i = 1} ^ {n} \left(X _ {i} \leqslant x\right) \right\}
-\]
-
-由于 $X_{1}, X_{2}, \cdots, X_{n}$ 相互独立，于是有
-
-\[
-G (x) = \prod_ {i = 1} ^ {n} P \left\{X _ {i} \leqslant x \right\} = \left[ F _ {X} (x) \right] ^ {n} = \left(\frac {x}{\theta}\right) ^ {n}
-\]
-
-\[
-g (x) = G ^ {\prime} (x) = \left\{ \begin{array}{l l} \frac {n x ^ {n - 1}}{\theta^ {n}} & 0 \leqslant x \leqslant \theta \\ 0 & \text {其他} \end{array} \right.
-\]
-
-\[
-E (\hat {\theta}) = \int_ {- \infty} ^ {+ \infty} x g (x) \mathrm{d} x = \int_ {0} ^ {\theta} \frac {n x ^ {n}}{\theta^ {n}} \mathrm{d} x = \frac {n}{n + 1} \theta
-\]
-
-由计算看出 $\theta$ 不是参数 $\theta$ 的无偏估计量.
-
-注意 求总体参数的最大似然估计量是求似然函数 $L$ 的最值. 最值问题在微积分中早有论述, 就是考察 $L$ 的驻点及一阶导数不存在的点. 本题中 $L$ 的极值点恰在函数的间断点处达到. 这是与正态分布、指数分布、泊松分布等许多分布不同之处, 在计算 $E(\hat{\theta})$ 时, 涉及求 $\max_{1 \leqslant i \leqslant n} X_i$ 的分布, 一般说来, 凡是涉及最大、最小等事件往往将它们转化为与之等价的下列事件, 即
-
-\[
-\begin{array}{l} \{\max _ {1 \leqslant i \leqslant n} X _ {i} \leqslant x \} = \{X _ {1} \leqslant x, X _ {2} \leqslant x, \dots , X _ {n} \leqslant x \} = \bigcap_ {i = 1} ^ {n} \{X _ {i} \leqslant x \} \\ \{\min _ {1 \leqslant i \leqslant n} X _ {i} \leqslant x \} = \{\overline {{\min X _ {i} > x}} \} = \overline {{\bigcap_ {i = 1} ^ {n} \{X _ {i} > x \}}} \end{array}
-\]
-
-当 $X_{1}, X_{2}, \cdots, X_{n}$ 相互独立时，有
-
-\[
-P \{\max _ {1 \leqslant i \leqslant n} X _ {i} \leqslant x \} = \prod_ {i = 1} ^ {n} P \{X _ {i} \leqslant x \}
-\]
-
-\[
-P \left\{\min _ {1 \leqslant i \leqslant n} X _ {i} \leqslant x \right\} = 1 - \prod_ {i = 1} ^ {n} P \left\{X _ {i} > x \right\}
-\]
-
-12. 解 $p(x, \theta) = \frac{1}{\sqrt{2\pi\theta}} \mathrm{e}^{-\frac{(x - \theta)^2}{2\theta}} (\theta > 0)$ .
-
-似然函数
-
-\[
-L \left(x _ {1}, \dots , x _ {n}; \theta\right) = (2 \pi \theta) ^ {- \frac {n}{2}} \mathrm{e} ^ {- \frac {1}{2 \theta} \sum_ {i = 1} ^ {n} \left(X _ {i} - \theta\right) ^ {2}}
-\]
-
-\[
-\ln L \left(x _ {1}, \dots , x _ {n}; \theta\right) = - \frac {n}{2} \ln 2 \pi - \frac {n}{2} \ln \theta - \frac {1}{2 \theta} \sum_ {i = 1} ^ {n} \left(X _ {i} - \theta\right) ^ {2}
-\]
-
-\[
-\frac {\mathrm{d} \ln L}{\mathrm{d} \theta} = - \frac {n}{2 \theta} + \frac {1}{2 \theta^ {2}} \sum_ {i = 1} ^ {n} (X _ {i} - \theta) ^ {2} + \frac {2}{2 \theta} \sum_ {i = 1} ^ {n} (X _ {i} - \theta) = 0
-\]
-
-整理得
-
-\[
-\sum_ {i = 1} ^ {n} \left(X _ {i} - \theta\right) ^ {2} + 2 \theta \sum_ {i = 1} ^ {n} \left(X _ {i} - \theta\right) - n \theta = 0
-\]
-
-即
-
-\[
-\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - 2 n \overline {{{X}}} \theta + n \theta^ {2} + 2 n \overline {{{X}}} \theta - 2 n \theta^ {2} - n \theta = 0
-\]
-
-亦即
-
-\[
-\theta^ {2} + \theta - \frac {1}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2} = 0
-\]
-
-解得
-
-\[
-\theta = \frac {- 1 + \sqrt {1 + \frac {4}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2}}}{2} = - \frac {1}{2} + \sqrt {\frac {1}{4} + \frac {1}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2}}
-\]
-
-所以
-
-\[
-\hat {\theta} = \sqrt {\frac {1}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2} + \frac {1}{4}} - \frac {1}{2}
-\]
-
-注意 注意此题的期望与方差都用参数 $\theta$ 表示, 当解方程 $\theta^2 + \theta - \frac{1}{n} \sum_{i=1}^{n} X_i^2 = 0$ 用求根公式时, 只能取正号, 不能取负号, 否则就会出现 $\hat{\theta} < 0$ , 与 $\theta > 0$ 相矛盾.
-
-13. 解 以 $\bar{x}$ 表示该样本均值, 则 $\frac{\bar{x} - 3.4}{6} \sqrt{n} \sim N(0,1)$ . 从而有
-
-\[
-P \{1, 4 <   \bar {x} <   5. 4 \} = P \{- 2 <   \bar {x} - 3. 4 <   2 \}
-\]
-
-\[
-P \{| \bar {x} - 3. 4 | <   2 \} = P \left\{\frac {| \bar {x} - 3 . 4 |}{6} \sqrt {n} <   \frac {2 \sqrt {n}}{6} \right\} = 2 \Phi \left(\frac {\sqrt {n}}{3}\right) - 1 \geqslant 0. 9 5
-\]
-
-故 $\Phi\left(\frac{\sqrt{n}}{3}\right) \geqslant 0.975$ . 由此得 $\frac{\sqrt{n}}{3} \geqslant 1.96$ , 即
-
-\[
-n \geqslant (1. 9 6 \times 3) ^ {2} \approx 3 4. 5 7
-\]
-
-所以 $n$ 至少应取35.
-
-14. 证 由公式 $E(X^2) = D(X) + [E(X)]^2$ ，有
-
-\[
-E (\hat {\theta} ^ {2}) = D (\hat {\theta}) + [ E (\hat {\theta}) ] ^ {2} = D (\hat {\theta}) + \theta^ {2} > \theta^ {2}
-\]
-
-因此 $\hat{\theta}^2$ 不是 $\theta^2$ 的无偏估计量.
-
-15. 解 方法 1 由于
-
-\[
-\begin{array}{l} \sigma^ {2} = E \left[ c \sum_ {i = 1} ^ {n - 1} (x _ {i + 1} - x _ {i}) ^ {2} \right] = c \sum_ {i = 1} ^ {n - 1} E (x _ {i + 1} ^ {2} - 2 x _ {i + 1} x _ {i} + x _ {i} ^ {2}) \\ = c \sum_ {i = 1} ^ {n - 1} \left[ E (x _ {i + 1} ^ {2}) - 2 E ((x _ {i + 1}) (x _ {i})) + E (x _ {i} ^ {2}) \right] \\ = c \sum_ {i = 1} ^ {n - 1} 2 [ E (X ^ {2}) - [ E (X) ] ^ {2} ] = 2 c (n - 1) \sigma^ {2} \end{array}
-\]
-
-因此 $c = \frac{1}{2(n - 1)}$ 
-
-方法2 令 $Y = x_{i + 1} - x_i$ ，则 $Y\sim N(0,2\sigma^2)$ .由
-
-\[
-\begin{array}{r l} E \left(c \sum_ {i = 1} ^ {n - 1} Y ^ {2}\right) & = c \sum_ {i = 1} ^ {n - 1} E (Y ^ {2}) = c (n - 1) (D (Y) + [ E (Y) ] ^ {2}) \\ & = c (n - 1) 2 \sigma^ {2} = \sigma^ {2} \end{array}
-\]
-
-因此 $c = \frac{1}{2(n - 1)}$ 
-
-16. 证 由于 $\frac{(n - 1)S^2}{\sigma^2} \sim \chi^2 (n - 1)$ , 并且有
-
-\[
-E (S ^ {2}) = \sigma^ {2}
-\]
-
-\[
-D (S ^ {2}) = \frac {\sigma^ {4}}{(n - 1) ^ {2}} 2 (n - 1) = \frac {2 \sigma^ {4}}{n - 1}
-\]
-
-根据切比雪夫不等式有
-
-\[
-P \{| S ^ {2} - \sigma^ {2} | <   \varepsilon \} \geqslant 1 - \frac {D (S ^ {2})}{\varepsilon^ {2}} = 1 - \frac {2 \sigma^ {4}}{(n - 1) \varepsilon^ {2}}
-\]
-
-即得
-
-\[
-\lim _ {n \rightarrow \infty} P \left\{\mid S ^ {2} - \sigma^ {2} \mid <   \varepsilon \right\} = 1
-\]
-
-所以 $S^{2}$ 是 $\sigma^{2}$ 的相合估计量.
-
-17. 解 这里方差 $\sigma^2$ 未知. $1 - \alpha = 95\%$ , $\alpha = 0.05$ , $n = 16$ , 自由度 $n - 1 = 15$ , 查 $t(15,0.05)$ 得到临界值 $\lambda = 2.131$ , 从而有
-
-置信下限： $\overline{x} -\lambda \frac{S}{\sqrt{n}} = 2.705 - 2.131\times \frac{0.029}{\sqrt{16}} = 2.690$ 
-
-置信上限： $\overline{x} +\lambda \frac{S}{\sqrt{n}} = 2.705 + 2.131\times \frac{0.029}{\sqrt{16}} = 2.720$ 
-
-故铅密度的置信度为 $95\%$ 的置信区间是(2.690, 2.720).
-
-说明 铅密度等于它的测量值的平均值.
-
-18. 解 据题意 $n = 9$ , 自由度 $n - 1 = 8, 1 - \alpha = 0.90, \alpha = 0.10$ , 查 $\chi^2(8, 0.05)$ , 得到 $\lambda_2 = 15.507$ , 查 $\chi^2(8, 0.95)$ 得到 $\lambda_1 = 2.733$ . 从而 $\sigma^2$ 的
-
-置信下限： $\frac{(n - 1)S^2}{\lambda_2} = \frac{8\times 11}{15.507} = 5.675$ 
-
-置信上限： $\frac{(n - 1)S^2}{\lambda_1} = \frac{8\times 11}{2.733} = 32.199$ 
-
-故 $\sigma^2$ 的置信区间是(5.675,32.199)，而 $\sigma$ 的置信区间是(2.382,5.674).
-
-19. 解 (1) 先求 $\mu$ 的置信区间.
-
-1) 选择样本函数
-
-\[
-t = \frac {\bar {x} - \mu}{\sqrt {\frac {S ^ {2}}{n}}} \sim t (n - 1)
-\]
-
-2) 查 t 分布表, 找临界值. 由 $t(9,0.05)$ 得到 $\lambda=2.262$ ;
-
-3) 置信区间为
-
-\[
-\left[ \bar {x} - \lambda \sqrt {\frac {S ^ {2}}{n}}, \bar {x} + \lambda \sqrt {\frac {S ^ {2}}{n}} \right]
-\]
-
-将具体值代入, 得到 $\mu \in [1\ 485.7, 1\ 514.3]$ .
-
-(2) 再求 $\sigma$ 的置信区间.
-
-1) 选择样本函数 $w = \frac{(n - 1)S^2}{\sigma^2} \sim \chi^2 (n - 1)$ ;
-
-2) 查 $\chi^{2}$ 分布表, 找临界值 $\lambda_{1}, \lambda_{2}$ .
-
-由 $\chi^2 (9,0.025)$ 得到 $\lambda_{2} = 19.0$ ，又由 $\chi^2 (9,0.975)$ 得到 $\lambda_1 = 2.70$ 
-
-3) 置信区间为
-
-\[
-\left[ \sqrt {\frac {n - 1}{\lambda_ {2}}} S, \sqrt {\frac {n - 1}{\lambda_ {1}}} S \right]
-\]
-
-将具体值代入, 得到 $\sigma \in [13.8, 36.5]$ .
-
-20. 解 (1)
-
-\[
-\begin{array}{l} \mu_ {1} = E (X) = \frac {\theta_ {1} + \theta_ {2}}{2} \\ \mu_ {2} = E (X ^ {2}) = D (X) + [ E (X) ] ^ {2} = \frac {(\theta_ {2} - \theta_ {1}) ^ {2}}{1 2} + \frac {(\theta_ {1} + \theta_ {2}) ^ {2}}{4} \end{array}
-\]
-
-令 $\hat{\mu}_1 = \overline{x},\quad \hat{\mu}_2 = \frac{1}{n}\sum_{i = 1}^{n}x_i^2$ ，即
-
-\[
-\begin{array}{l} \overline {{x}} = \frac {1}{2} (\hat {\theta} _ {1} + \hat {\theta} _ {2}) \\ \frac {1}{n} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} = \frac {(\hat {\theta} _ {2} - \hat {\theta} _ {1}) ^ {2}}{1 2} + \overline {{x}} ^ {2} \\ \hat {\theta} _ {1} + \hat {\theta} _ {2} = 2 \overline {{x}} \\ \frac {(\hat {\theta} _ {2} - \hat {\theta} _ {1}) ^ {2}}{1 2} = \frac {1}{n} \sum x _ {i} ^ {2} - \overline {{x}} ^ {2} = \frac {1}{n} \sum (x _ {i} - \overline {{x}}) ^ {2} = S _ {n} ^ {2} \\ \hat {\theta} _ {2} - \hat {\theta} _ {1} = 2 \sqrt {3} S _ {n} \end{array}
-\]
-
-解得 $\theta_{1}$ 与 $\theta_{2}$ 的矩估计量为
-
-\[
-\begin{array}{r} \hat {\theta} _ {1} = \bar {x} - \sqrt {3} S _ {n} \\ \hat {\theta} _ {2} = \bar {x} + \sqrt {3} S _ {n} \end{array}
-\]
-
-(2) 由 $X$ 的密度函数
-
-\[
-p (x; \theta_ {1}, \theta_ {2}) = \left\{ \begin{array}{l l} \frac {1}{\theta_ {2} - \theta_ {1}} & \theta_ {1} \leqslant x \leqslant \theta_ {2} \\ 0 & \text {其他} \end{array} \right.
-\]
-
-知 $\theta_{1}$ 与 $\theta_{2}$ 的似然函数为
-
-\[
-L \left(\theta_ {1}, \theta_ {2}\right) = \left\{ \begin{array}{l l} {\left(\frac {1}{\theta_ {2} - \theta_ {1}}\right) ^ {n}} & {\theta_ {1} \leqslant x _ {i} \leqslant \theta_ {2} (i = 1, 2, \dots , n)} \\ {0} & {\text {其他}} \end{array} \right.
-\]
-
-似然方程为
-
-\[
-\left\{ \begin{array}{l} \frac {\partial \ln L}{\partial \theta_ {1}} = \frac {n}{\theta_ {2} - \theta_ {1}} = 0 \\ \frac {\partial \ln L}{\partial \theta_ {2}} = \frac {- n}{\theta_ {2} - \theta_ {1}} = 0 \end{array} \right.
-\]
-
-从似然方程不可能解得 $\theta_{1}$ 与 $\theta_{2}$ 的最大似然估计量. 现在我们可直接从最大似然原理出发来确定 $\theta_{1}$ 与 $\theta_{2}$ 的最大似然估计量. 我们知道, 欲使似然函数非零, 必须要求
-
-\[
-\theta_ {1} \leqslant x _ {i} \leqslant \theta_ {2} \quad (i = 1, 2, \dots , n)
-\]
-
-从而
-
-\[
-\theta_ {1} \leqslant x _ {1} ^ {*} = \min \left\{x _ {1}, x _ {2}, \dots , x _ {n} \right\}
-\]
-
-\[
-\theta_ {2} \geqslant x _ {n} ^ {*} = \max \left\{x _ {1}, x _ {2}, \dots , x _ {n} \right\}
-\]
-
-由于
-
-\[
-L \left(\theta_ {1}, \theta_ {2}\right) = \left(\frac {1}{\theta_ {2} - \theta_ {1}}\right) ^ {n} \leqslant \left(\frac {1}{x _ {n} ^ {*} - x _ {1} ^ {*}}\right) ^ {n}
-\]
-
-今取
-
-\[
-\hat {\theta} _ {1} = x _ {1} ^ {*} = \min \left\{x _ {1}, x _ {2}, \dots , x _ {n} \right\}
-\]
-
-\[
-\hat {\theta} _ {2} = x _ {n} ^ {*} = \max \left\{x _ {1}, x _ {2}, \dots , x _ {n} \right\}
-\]
-
-则有
-
-\[
-L (\theta_ {1}, \theta_ {2}) \leqslant L (\hat {\theta} _ {1}, \hat {\theta} _ {2})
-\]
-
-故得 $\theta_{1}$ 与 $\theta_{2}$ 的最大似然估计量分别为
-
-\[
-\begin{array}{l} \hat {\theta} _ {1} = \min \{x _ {1}, x _ {2}, \dots , x _ {n} \} \\ \hat {\theta} _ {2} = \max \{x _ {1}, x _ {2}, \dots , x _ {n} \} \end{array}
-\]
-
-21. 解 (1)
-
-\[
-\begin{array}{r l} E (X) & = \int_ {0} ^ {+ \infty} \frac {\beta^ {k}}{(k - 1) !} x ^ {k} \mathrm{e} ^ {- \beta x} \mathrm{d} x \quad (\text {令} \beta x = y) \\ & = \frac {1}{\beta (k - 1) !} \int_ {0} ^ {+ \infty} y ^ {k} \mathrm{e} ^ {- y} \mathrm{d} y = \frac {\Gamma (k + 1)}{\beta (k - 1) !} = \frac {k !}{\beta (k - 1) !} = \frac {k}{\beta} \end{array}
-\]
-
-令 $\frac{k}{\beta}=\bar{x}$ ，解得 $\beta$ 的矩估计量为 $\hat{\beta}=\frac{k}{\bar{x}}$ .
-
-(2) 似然函数
-
-\[
-L (\beta) = \prod_ {i = 1} ^ {n} p (x _ {i}) = \left\{ \begin{array}{l l} \left(\frac {1}{(k - 1) !}\right) ^ {n} \beta^ {n k} \left(\prod_ {i = 1} ^ {n} x _ {i}\right) ^ {k - 1} \mathrm{e} ^ {- \beta \sum_ {i = 1} ^ {n} x _ {i}} & x _ {i} > 0 \\ 0 & \text {其他} \end{array} \right.
-\]
-
-\[
-(i = 1, 2, \dots , n)
-\]
-
-当 $x_{i}>0$ $(i=1,2,\cdots,n)$ 时, L>0,
-
-\[
-\ln L (\beta) = - n \ln (k - 1)! + n k \ln \beta + (k - 1) \ln \left(\prod_ {i = 1} ^ {n} x _ {i}\right) - \beta \sum_ {i = 1} ^ {n} x _ {i}
-\]
-
-由
-
-\[
-\frac {\mathrm{d} \ln L}{\mathrm{d} \beta} = \frac {n k}{\beta} - \sum_ {i = 1} ^ {n} x _ {i} = 0
-\]
-
-解得 $\beta$ 的最大似然估计量为 $\hat{\beta} = \frac{nk}{\sum_{i=1}^{n} x_i} = \frac{k}{\bar{x}}$ .
-
-22. 解 这是个典型的统计估值问题. 钓出 $s$ 条, 其中标有记号的鱼数应是个随机变量, 记为 $X$ . 显然 $X$ 只可能取 $0, 1, \cdots, r$ 这 $r + 1$ 个值, 现 $X = t$ , 且
-
-\[
-P \{X = t \} = C _ {r} ^ {t} C _ {N - r} ^ {s - t} / C _ {N} ^ {s} = L (t, N)
-\]
-
-其中 $N$ 为未知参数. 今钓出 $s$ 条即已出现 $t$ 条, 则我们认为 $N$ 应该使得 $P\{X = t\}$ 最大, 即取 $\hat{N}$ , 使得 $L(t, \hat{N}) = \max_{N} L(t, N)$ . 为具体决定 $N$ , 我们考虑比值
-
-\[
-\begin{array}{r l} R (t, N) & = \frac {L (t , N)}{L (t , N - 1)} = \frac {C _ {r} ^ {t} C _ {N - r} ^ {s - t}}{C _ {N} ^ {s}} \bigg / \frac {C _ {r} ^ {t} C _ {N - 1 - r} ^ {s - t}}{C _ {N - 1} ^ {s}} = \frac {C _ {N - r} ^ {s - t} C _ {N - 1} ^ {s}}{C _ {N - 1 - r} ^ {s - t} C _ {N} ^ {s}} \\ & = \frac {(N - r) (N - s)}{N (N - r - s + t)} = \frac {N ^ {2} - N r - N s + r s}{N ^ {2} - N r - N s + N t} \end{array}
-\]
-
-从上式可见, 当 rs < Nt 时, $R(t, N) < 1$ , 当 rs > Nt 时, $R(t, N) > 1$ . 故当 $N < \frac{rs}{t}$ 时, $L(t, N)$ 是 N 的上升函数; 当 $N > \frac{rs}{t}$ 时, $L(t, N)$ 是 N 的下降函数. 由于 N 是正整数, 故取 $\hat{N} = \left[\frac{rs}{t}\right]$ 
-
-$\left(\frac{rs}{t}\right)$ 的整数部分作为 $N$ 的估计.
-
-从直观上看, 湖中有标记的鱼的比例和钓出的 $s$ 条鱼中有标记的鱼所占的比例似应相一致, 即 $r: N = t: s$ , 因而有 $\hat{N} \approx \frac{rs}{t}$ . 上面的估计正好与此直观的结果相符, 而这也说明了最大似然估计的合理性.
-
-23. 解 因为 $E(\hat{\theta}_1) = E(\hat{\theta}_2) = \theta$ ，所以
-
-\[
-E (k _ {1} \hat {\theta} _ {1} + k _ {2} \hat {\theta} _ {2}) = (k _ {1} + k _ {2}) \theta
-\]
-
-欲使 $E(k_{1}\hat{\theta}_{1} + k_{2}\hat{\theta}_{2}) = \theta$ ，只需 $k_{1} + k_{2} = 1.$ 又因为 $\hat{\theta}_1$ 与 $\hat{\theta}_2$ 相互独立， $D(\hat{\theta}_1) = 2D(\hat{\theta}_2)$ ，故
-
-\[
-D \left(k _ {1} \hat {\theta} _ {1} + k _ {2} \hat {\theta} _ {2}\right) = k _ {1} ^ {2} D \left(\hat {\theta} _ {1}\right) + k _ {2} ^ {2} D \left(\hat {\theta} _ {2}\right) = \left(2 k _ {1} ^ {2} + k _ {2} ^ {2}\right) D \left(\hat {\theta} _ {2}\right)
-\]
-
-欲使 $D(k_{1}\hat{\theta}_{1} + k_{2}\hat{\theta}_{2})$ 为最小，只需 $S = 2k_{1}^{2} + k_{2}^{2} = 2k_{1}^{2} + (1 - k_{1})^{2}$ 为最小.
-
-\[
-\begin{array}{l} \frac {\mathrm{d} S}{\mathrm{d} k _ {1}} = 4 k _ {1} - 2 (1 - k _ {1}) = 0 \\ 6 k _ {1} - 2 = 0 \end{array}
-\]
-
-得
-
+因 $0<\bar X<1$，该解满足 $\theta>-1$。对数似然 $\ell=n\log(\theta+1)+\theta\sum_i\log X_i$，其二阶导数为 $-n/(\theta+1)^2<0$，故
 \[
-k _ {1} = \frac {1}{3} \quad k _ {2} = \frac {2}{3}
+ \widehat\theta=-1-\frac n{\sum_i\log X_i}>-1.
 \]
+两个估计量分别来自原点矩方程和似然最大化，通常不相等。
 
-24. 证 $X$ 的密度函数与分布函数分别是
-
-\[
-\begin{array}{r l} {p (x) = \left\{ \begin{array}{l l} { \frac {1}{\theta}} & {\quad 0 <   x \leqslant \theta} \\ {0} & {\quad \text {其他}} \end{array} \right.} \\ {F (x) = \left\{ \begin{array}{l l} {0} & {\quad x <   0} \\ { \frac {x}{\theta}} & {\quad 0 \leqslant x <   \theta} \\ {1} & {\quad x \geqslant \theta} \end{array} \right.} \end{array}
-\]
-
-可知 $X_{(n)}$ 的分布函数为 $F_{n}(x) = [F(x)]^{n}$ , $X_{(1)}$ 的分布函数为 $F_{1}(x) = 1 - [1 - F(x)]^{n}$ , 从而它们的密度函数分别为
-
-\[
-p _ {n} (x) = F _ {n} ^ {\prime} (x) = n [ F (x) ] ^ {n - 1} p (x) = \left\{ \begin{array}{l l} \frac {n}{\theta^ {n}} x ^ {n - 1} & 0 <   x \leqslant \theta \\ 0 & \text {其他} \end{array} \right.
-\]
-
-\[
-p _ {1} (x) = F _ {1} ^ {\prime} (x) = n [ 1 - F (x) ] ^ {n - 1} p (x) = \left\{ \begin{array}{l l} \frac {n}{\theta} \left(1 - \frac {x}{\theta}\right) ^ {n - 1} & 0 <   x \leqslant \theta \\ 0 & \text {其他} \end{array} \right.
-\]
-
-故
-
-\[
-E (X _ {(n)}) = \int_ {0} ^ {\theta} x \cdot \frac {n x ^ {n - 1}}{\theta^ {n}} \mathrm{d} x = \frac {n \theta}{n + 1}
-\]
-
-\[
-\begin{array}{r l} E (X _ {(1)}) & = \int_ {0} ^ {\theta} x \cdot \frac {n}{\theta} \left(1 - \frac {x}{\theta}\right) ^ {n - 1} \mathrm{d} x \stackrel {y = \frac {x}{\theta}} {=} n \theta \int_ {0} ^ {1} y (1 - y) ^ {n - 1} \mathrm{d} y \\ & = n \theta \mathrm{B} (2, n) = n \theta \frac {\Gamma (2) \Gamma (n)}{\Gamma (n + 2)} = n \theta \frac {1 ! (n - 1) !}{(n + 1) !} = \frac {\theta}{n + 1} \end{array}
-\]
+\noindent\textbf{3.} 令 $Y=X/\theta$，则 $Y$ 的密度为 $6y(1-y)$，$0<y<1$，归一化积分为1。直接积分得 $E Y=1/2$、$E Y^2=3/10$，故 $E X=\theta/2$、$D X=\theta^2/20$。矩估计 $\widehat\theta=2\bar X$，其方差为 $4D X/n=\theta^2/(5n)$，且无偏。
 
+\noindent\textbf{4.} 记 $m=\min_i x_i>0$。按题面严格支持 $x>\theta$，似然为
 \[
-E \left(X _ {(n)} ^ {2}\right) = \int_ {0} ^ {\theta} x ^ {2} \frac {n x ^ {n - 1}}{\theta^ {n}} \mathrm{d} x = \int_ {0} ^ {\theta} \frac {n x ^ {n + 1}}{\theta^ {n}} \mathrm{d} x = \frac {n \theta^ {2}}{n + 2}
+ L(\theta)=2^n e^{-2\sum_i x_i+2n\theta}\mathbf1_{\{0<\theta<m\}}.
 \]
+它在 $0<\theta<m$ 严格递增，而 $\theta=m$ 时按此密度版本似然为零。因此上确界在 $\theta\uparrow m$ 时逼近，严格意义下不存在最大似然估计。若采用概率分布完全相同的闭支持密度版本 $x\geq\theta$，则最大值在 $\widehat\theta=m$ 取得；这才是教材通常给出的答案。须注明约定而非忽略指示函数。
 
+\noindent\textbf{5.} 设 $Y=\log X\sim N(\mu,1)$。利用正态矩母函数，$b=E e^Y=e^{\mu+1/2}$。四个观测值的乘积为1，故 $\bar y=0$，$\bar Y\sim N(\mu,1/4)$。均值的95\%置信区间为 $0\pm1.959964/2$，约 $[-0.980,0.980]$。因指数函数严格递增，$b$ 的95\%置信区间为
 \[
-\begin{array}{r l} E (X _ {(1)} ^ {2}) & = \int_ {0} ^ {\theta} x ^ {2} \cdot \frac {n}{\theta} \left(1 - \frac {x}{\theta}\right) ^ {n - 1} \mathrm{d} x \stackrel {y = \frac {x}{\theta}} {=} n \theta^ {2} \int_ {0} ^ {1} y ^ {2} (1 - y) ^ {n - 1} \mathrm{d} y \\ & = n \theta^ {2} \mathrm{B} (3, n) = n \theta^ {2} \frac {\Gamma (3) \Gamma (n)}{\Gamma (n + 3)} \\ & = n \theta^ {2} \frac {2 ! (n - 1) !}{(n + 2) !} = \frac {2 \theta^ {2}}{(n + 1) (n + 2)} \\ D (X _ {(n)}) & = E [ X _ {(n)} ^ {2} ] - [ E (X _ {(n)}) ] ^ {2} \\ & = \frac {n \theta^ {2}}{n + 2} - \frac {n ^ {2} \theta^ {2}}{(n + 1) ^ {2}} = \frac {n \theta^ {2}}{(n + 2) (n + 1) ^ {2}} \\ D (X _ {(1)}) & = E [ X _ {(1)} ^ {2} ] - [ E (X _ {(1)}) ] ^ {2} \\ & = \frac {2 \theta^ {2}}{(n + 1) (n + 2)} - \frac {\theta^ {2}}{(n + 1) ^ {2}} = \frac {n \theta^ {2}}{(n + 2) (n + 1) ^ {2}}. \end{array}
+ [e^{1/2-z_{0.975}/2},e^{1/2+z_{0.975}/2}]
+ \approx[0.6188,4.3929].
 \]
-
-于是
+此为对固定参数的区间变换，覆盖概率保持不变。
 
+\noindent\textbf{6.} 令 $\lambda=-\log\theta>0$，题中密度为 $\lambda e^{-\lambda x}$，故 $E X=1/\lambda$。矩估计为 $\widetilde\theta=\exp(-1/\bar X)$。由于 $2\lambda\sum_iX_i\sim\chi^2(2n)$，对 $\lambda$ 的精确等尾95\%区间为
 \[
-\begin{array}{l} E (\hat {\theta} _ {1}) = E \left[ \frac {n + 1}{n} X _ {(n)} \right] = \frac {n + 1}{n} E (X _ {(n)}) = \frac {n + 1}{n} \cdot \frac {n}{n + 1} \theta = \theta \\ E (\hat {\theta} _ {2}) = E [ (n + 1) X _ {(1)} ] = (n + 1) E (X _ {(1)}) = (n + 1) \cdot \frac {\theta}{n + 1} = \theta \end{array}
+ [\chi^2_{0.025}(800)/(800\bar x),
+   \chi^2_{0.975}(800)/(800\bar x)].
 \]
-
-即 $\hat{\theta}_1$ 与 $\hat{\theta}_2$ 均是 $\theta$ 的无偏估计. 又
-
+映射 $\theta=e^{-\lambda}$ 单调递减，须交换端点，得到
 \[
-\begin{array}{r l} D (\hat {\theta} _ {1}) & = D \left[ \frac {n + 1}{n} X _ {(n)} \right] = \frac {(n + 1) ^ {2}}{n ^ {2}} D (X _ {(n)}) \\ & = \frac {(n + 1) ^ {2}}{n ^ {2}} \cdot \frac {n \theta^ {2}}{(n + 2) (n + 1) ^ {2}} = \frac {\theta^ {2}}{n (n + 2)} \\ D (\hat {\theta} _ {2}) & = D [ (n + 1) X _ {(1)} ] = (n + 1) ^ {2} D (X _ {(1)}) \\ & = (n + 1) ^ {2} \frac {n \theta^ {2}}{(n + 2) (n + 1) ^ {2}} = \frac {n \theta^ {2}}{n + 2}. \end{array}
+ [\exp(-880.275337/(800\bar x)),
+   \exp(-723.512593/(800\bar x))].
 \]
+若采用大样本正态近似，可从 $\bar X$ 的相对误差枢轴得到 $\lambda$ 的近似区间 $[(1-z_{0.975}/20)/\bar x,(1+z_{0.975}/20)/\bar x]$。题目没有给出观测均值，故不能给出两个具体数值端点。
 
-可见 $D(\hat{\theta}_1) \leqslant D(\hat{\theta}_2)$ . 当 $n \geqslant 2$ 时, $D(\hat{\theta}_1) < D(\hat{\theta}_2)$ , 即 $\hat{\theta}_1$ 较 $\hat{\theta}_2$ 有效.
+\noindent\textbf{7.} 令 $Y_i=\log X_i$，则 $Y_i\sim N(\mu,1)$。对数似然关于 $\mu$ 的部分为 $-\tfrac12\sum_i(\log x_i-\mu)^2$，严格凹，故 $\widehat\mu=n^{-1}\sum_i\log X_i$。由期望线性性 $E\widehat\mu=\mu$，方差为 $1/n$，因此既无偏又相合。
 
-25. 解 这是一个参数点估计中的“矩法”和“最大似然法”的问题.
-
+\noindent\textbf{8.} 由级数 $\sum_{m\geq1}\theta^m/m=-\log(1-\theta)$ 验证归一化。令 $C=-1/\log(1-\theta)>0$，则 $E X=C\theta/(1-\theta)$，$E X^2=C\theta/(1-\theta)^2$。以一阶矩作通常矩估计，需要数值求解
 \[
-E (X) = 0 \times \theta^ {2} + 1 \times 2 \theta (1 - \theta) + 2 \times \theta^ {2} + 3 \times (1 - 2 \theta) = 3 - 4 \theta
+ \bar X=\frac{-\theta}{(1-\theta)\log(1-\theta)}.
 \]
-
+右端关于 $\theta$ 严格递增（对 $\log\theta$ 求导等于 $D_\theta X>0$），且从1增至无穷，故 $\bar X>1$ 时解唯一。也可按原书使用矩比条件 $E X/E X^2=1-\theta$ 得显式广义矩估计
 \[
-\bar {x} = \frac {1}{8} \times (3 + 1 + 3 + 0 + 3 + 1 + 2 + 3) = 2
+ \widetilde\theta=1-\frac{\sum_iX_i}{\sum_iX_i^2}.
 \]
+当全部观测等于1时，两个方法均仅有边界解0，不属于原开参数空间。
 
-令 $E(X)=\bar{x}$ ，即 $3-4\theta=2$ ，解得 $\theta$ 的矩估计值为
-
+\noindent\textbf{9.} 将 $X_i-\theta+1/2$ 化为 $U(0,1)$。记极小和极大值为 $m,M$，则
 \[
-\hat {\theta} = \frac {1}{4}
+ E m=\theta-\tfrac12+\frac1{n+1},\quad
+ E M=\theta+\tfrac12-\frac1{n+1}.
 \]
-
-对于给定的样本值,似然函数为
-
+因此 $E[\alpha m+(1-\alpha)M]-\theta=(1-2\alpha)(1/2-1/(n+1))$，当 $n>1$ 时须取 $\alpha=1/2$；$n=1$ 时任意 $\alpha$ 都成立。又 $M-\theta+1/2$ 的密度为 $nu^{n-1}$，所以
 \[
-\begin{array}{l} L (\theta) = 4 \theta^ {6} (1 - \theta) ^ {2} (1 - 2 \theta) ^ {4} \\ \ln L (\theta) = \ln 4 + 6 \ln \theta + 2 \ln (1 - \theta) + 4 \ln (1 - 2 \theta) \\ \frac {\mathrm{d} \ln L (\theta)}{\mathrm{d} \theta} = \frac {6}{\theta} - \frac {2}{1 - \theta} - \frac {8}{1 - 2 \theta} = \frac {6 - 2 8 \theta + 2 4 \theta^ {2}}{\theta (1 - \theta) (1 - 2 \theta)} \end{array}
+ E(M-\theta)^2=\frac n{n+2}-\frac n{n+1}+\frac14
+ \longrightarrow\frac14.
 \]
-
-令
+极大值收敛于 $\theta+1/2$ 而非 $\theta$，故该极大值本身不是 $\theta$ 的相合估计。
 
+\noindent\textbf{10.} 因 $\bar X\sim N(\mu,8/36)$，区间覆盖率为
 \[
-\frac {\mathrm{d} \ln L (\theta)}{\mathrm{d} \theta} = 0
+ P(|\bar X-\mu|<1)=2\Phi(6/\sqrt8)-1\approx0.966105.
 \]
+区间是随机的，$\mu$ 是固定参数；这是精确正态覆盖概率。
 
-解得
+\noindent\textbf{11.} 在闭支持密度约定下，$L(\theta)=\theta^{-n}\mathbf1_{\{\theta\geq M\}}$，$M=\max_iX_i>0$ 几乎处处成立，似然在可行范围递减，故 $\widehat\theta=M$。由 $P(M\leq x)=(x/\theta)^n$（$0\leq x\leq\theta$），$E M=n\theta/(n+1)$，有负偏差 $-\theta/(n+1)$；修正 $(n+1)M/n$ 无偏。
 
+\noindent\textbf{12.} 对于 $N(\theta,\theta)$，方差与均值均为正参数 $\theta$。记 $Q=\sum_i x_i^2$，忽略与参数无关的项，
 \[
-\theta_ {1, 2} = \frac {7 \pm \sqrt {1 3}}{1 2}
+ \ell(\theta)=-\frac n2\log\theta-\frac Q{2\theta}-\frac{n\theta}{2}+C,\qquad
+ \ell'(\theta)=\frac{Q-n\theta-n\theta^2}{2\theta^2}.
 \]
-
-因 $\frac{7 + \sqrt{13}}{12} >\frac{1}{2}$ 不合题意，所以 $\theta$ 的最大似然估计值为
-
+当 $Q>0$，分子随 $\theta>0$ 严格递减并唯一过零，故全局最大值为
 \[
-\hat {\theta} = \frac {7 - \sqrt {1 3}}{1 2}
+ \widehat\theta=\frac{\sqrt{1+4n^{-1}\sum_iX_i^2}-1}{2}.
 \]
+全零样本（概率为零）使似然在 $\theta\downarrow0$ 时无界，不存在正参数极大值；不能把负根或零当作允许的参数。
 
-26. 解 这是一个“分布函数”与参数估计中的“无偏性”的问题.
+\noindent\textbf{13.} 样本均值服从 $N(3.4,36/n)$，故覆盖概率为 $2\Phi(\sqrt n/3)-1$。要求 $n\geq9z_{0.975}^2\approx34.5731$，最小样本容量35。
 
-(1) 
-
+\noindent\textbf{14.} 由 $E\widehat\theta=\theta$ 及方差恒等式，
 \[
-F (x) = \int_ {- \infty} ^ {x} p (t) \mathrm{d} t = \left\{ \begin{array}{l l} 1 - \mathrm{e} ^ {- 2 (x - \theta)} & x > \theta \\ 0 & x \leqslant \theta \end{array} \right.
+ E\widehat\theta^2=\theta^2+D\widehat\theta>\theta^2.
 \]
+若二阶矩有限，偏差恰为方差；若二阶矩无穷，则平方也不是有限期望的无偏估计。
 
-(2) 
+\noindent\textbf{15.} 各相邻观测独立且具有相同均值与方差，$E(X_{i+1}-X_i)^2=2\sigma^2$。于是取 $c=1/[2(n-1)]$（$n\geq2$），即可得到无偏估计。相邻差值共享观测值，通常不独立，不能把它们的平方和当作独立卡方项。
 
+\noindent\textbf{16.} 由正态抽样理论 $(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，得 $E S^2=\sigma^2$、$D S^2=2\sigma^4/(n-1)$，故对任意 $\varepsilon>0$，
 \[
-\begin{array}{r l} F _ {\theta} (x) & = P \{\hat {\theta} \leqslant x \} = P \{\min (X _ {1}, X _ {2}, \dots , X _ {n}) \leqslant x \} \\ & = 1 - P \{\min (X _ {1}, X _ {2}, \dots , X _ {n}) > x \} \\ & = 1 - P \{X _ {1} > x, X _ {2} > x, \dots , X _ {n} > x \} \\ & = 1 - P \{X _ {1} > x \} P \{X _ {2} > x \} \dots P \{X _ {n} > x \} \\ & = 1 - [ 1 - F (x) ] ^ {n} = \left\{ \begin{array}{l l} 1 - e ^ {- 2 n (x - \theta)} & x > \theta \\ 0 & x \leqslant \theta \end{array} \right. \end{array}
+ P(|S^2-\sigma^2|\geq\varepsilon)
+ \leq\frac{2\sigma^4}{(n-1)\varepsilon^2}\to0.
 \]
-
-(3) $\hat{\theta}$ 的概率密度为
+因此 $S^2$ 相合。实际上对任意独立同分布且二阶矩有限的总体，也可由大数定律和 $S^2=n(\overline{X^2}-\bar X^2)/(n-1)$ 得到相合同一结论，无须正态性。
 
+\noindent\textbf{17.} 将 $S=0.029$ 解释为修正样本标准差，且16次测量独立同分布正态。由 $t(15)$ 枢轴量，均值95\%置信区间为
 \[
-p _ {\theta} (x) = F _ {\theta} ^ {\prime} (x) = \left\{ \begin{array}{l l} 2 n \mathrm{e} ^ {- 2 n (x - \theta)} & x > \theta \\ 0 & x \leqslant \theta \end{array} \right.
+ 2.705\pm t_{0.975}(15)\frac{0.029}{4}
+ \approx[2.68955,2.72045].
 \]
+此估计的是测量总体均值，若仪器存在系统偏差，还需另行校准。
 
-因为
-
+\noindent\textbf{18.} 设样本方差采用分母8的修正定义。由于 $8S^2/\sigma^2\sim\chi^2(8)$，90\%方差区间为
 \[
-E (\hat {\theta}) = \int_ {- \infty} ^ {\infty} x p _ {\hat {\theta}} (x) \mathrm{d} x = \int_ {\theta} ^ {\infty} 2 n x \mathrm{e} ^ {- 2 n (x - \theta)} \mathrm{d} x = \theta + \frac {1}{2 n} \neq \theta
+ [88/\chi^2_{0.95}(8),88/\chi^2_{0.05}(8)]
+ \approx[5.67474,32.20333].
 \]
-
-所以 $\hat{\theta}$ 作为 $\theta$ 的估计量不具有无偏性.
+两端开平方得到标准差区间 $[2.38217,5.67480]$，分别以 $(\mathrm{m/s})^2$ 与 $\mathrm{m/s}$ 为单位。
 
-27. 解 这是一个“矩法”及“最大似然估计法”的问题.
-
-当 $\alpha = 1$ 时， $X$ 的概率密度为
-
+\noindent\textbf{19.} 独立同分布正态样本，$n=10$，修正标准差20。均值区间为
 \[
-p (x; \beta) = \left\{ \begin{array}{c c} \frac {\beta}{x ^ {\beta + 1}} & x > 1 \\ 0 & x \leqslant 1 \end{array} \right.
+ 1500\pm t_{0.975}(9)20/\sqrt{10}
+ \approx[1485.69286,1514.30714]\ \mathrm h.
 \]
-
-(1) 由于
-
+标准差区间为
 \[
-E (X) = \int_ {- \infty} ^ {+ \infty} x p (x; \beta) \mathrm{d} x = \int_ {1} ^ {+ \infty} x \frac {\beta}{x ^ {\beta + 1}} \mathrm{d} x = \frac {\beta}{\beta - 1}
+ \left[\sqrt{3600/\chi^2_{0.975}(9)},
+       \sqrt{3600/\chi^2_{0.025}(9)}\right]
+ \approx[13.75670,36.51220]\ \mathrm h.
 \]
+两者分别具有95\%覆盖率，并不自动构成同时95\%置信区域。
 
-令 $\frac{\beta}{\beta - 1} = \overline{X}$ , 解得 $\beta = \frac{\overline{X}}{\overline{X} - 1}$ , 所以, 参数 $\beta$ 的矩估计量为
-
+\noindent\textbf{20.} 设 $\theta_1<\theta_2$，记 $v_n=n^{-1}\sum_i(X_i-\bar X)^2$。因为 $E X=(\theta_1+\theta_2)/2$、$D X=(\theta_2-\theta_1)^2/12$，矩估计为
 \[
-\hat {\beta} = \frac {\bar {X}}{\bar {X} - 1}
+ \widetilde\theta_1=\bar X-\sqrt{3v_n},\qquad
+ \widetilde\theta_2=\bar X+\sqrt{3v_n}.
 \]
+按闭支持密度版本，似然为 $(\theta_2-\theta_1)^{-n}\mathbf1_{\{\theta_1\leq m,\ \theta_2\geq M\}}$。若 $m<M$，最短覆盖区间是 $[m,M]$，因此最大似然估计为 $(m,M)$。若所有观测相同，似然可随区间长度趋零而无界；对连续总体和 $n\geq2$ 此事件概率为零。
 
-(2) 对于总体 X 的样本值 $x_{1}, x_{2}, \cdots, x_{n}$ ，似然函数为
+\noindent\textbf{21.} 该分布为形状 $k$、速率 $\beta$ 的 Gamma 分布，$E X=k/\beta$，矩估计 $\widetilde\beta=k/\bar X$。正样本的对数似然为 $nk\log\beta-\beta\sum_iX_i+C$，二阶导数 $-nk/\beta^2<0$，故最大似然估计 $\widehat\beta=nk/\sum_iX_i=k/\bar X$。两方法在本题恰好相同；不要把速率与尺度混淆。
 
+\noindent\textbf{22.} 假定标记不影响再次捕获、鱼充分混合、总体封闭且两次各自无放回等可能抽取。给定 $N\geq N_0=r+s-t$，重捕标记数的超几何似然为
 \[
-L (\beta) = \prod_ {i = 1} ^ {n} p \left(x _ {i}; \alpha\right) = \left\{ \begin{array}{c c} \frac {\beta^ {n}}{\left(x _ {1} x _ {2} \cdots x _ {n}\right) ^ {\beta + 1}} & x _ {i} > 1 (i = 1, 2, \dots , n) \\ 0 & \text {其他} \end{array} \right.
+ L(N)=\frac{\binom rt\binom{N-r}{s-t}}{\binom Ns}.
 \]
-
-当 $x_{i}>1\ (i=1,2,\cdots,n)$ 时， $L(\beta)>0$ ，取对数得
-
+当 $r,s>0,t>0$ 时，$N>N_0$ 有
 \[
-\ln L (\beta) = n \ln \beta - (\beta + 1) \sum_ {i = 1} ^ {n} \ln x _ {i}
+ \frac{L(N)}{L(N-1)}=
+ \frac{(N-r)(N-s)}{N(N-r-s+t)}.
 \]
-
-对 $\beta$ 求导数, 得
+该比值不小于1当且仅当 $N\leq rs/t$。故一个整数最大似然估计为 $\lfloor rs/t\rfloor$；若 $rs/t$ 恰为整数且 $rs/t-1\geq N_0$，则相邻两个整数同为最大值。矩方程 $E T=rs/N=t$ 给出常用实数估计 $rs/t$。当 $t=0$ 且 $r,s>0$，似然随 $N$ 增大趋于1但不取得有限最大值，不应除以零；若 $r=0$ 或 $s=0$，重捕信息不识别 $N$。
 
+\noindent\textbf{23.} 设 $v=D\widehat\theta_2$，且假设 $v>0$。对一般未知参数，要求 $k_1+k_2=1$ 才无偏。独立性给出
 \[
-\frac {\mathrm{d} \ln L (\beta)}{\mathrm{d} \beta} = \frac {n}{\beta} - \sum_ {i = 1} ^ {n} \ln x _ {i}
+ D(k_1\widehat\theta_1+k_2\widehat\theta_2)
+ =v[2k_1^2+(1-k_1)^2]
+ =v[3(k_1-1/3)^2+2/3].
 \]
+因此最优权重为 $k_1=1/3,k_2=2/3$，最小方差 $2v/3$。若 $v=0$，所有满足和为1的权重均达到零方差。
 
-令 $\frac{\mathrm{d}\ln L(\beta)}{\mathrm{d}\beta} = 0$ ，解得
-
+\noindent\textbf{24.} 令 $M=X_{(n)},m=X_{(1)}$。$M/\theta\sim\operatorname{Beta}(n,1)$，$m/\theta\sim\operatorname{Beta}(1,n)$，所以 $E M=n\theta/(n+1)$，$E m=\theta/(n+1)$，且两者方差均为 $n\theta^2/[(n+1)^2(n+2)]$。从而
 \[
-\beta = \frac {n}{\sum_ {i = 1} ^ {n} \ln x _ {i}}
+ E\widehat\theta_1=E\widehat\theta_2=\theta,\qquad
+ D\widehat\theta_1=\frac{\theta^2}{n(n+2)},\quad
+ D\widehat\theta_2=\frac{n\theta^2}{n+2}.
 \]
-
-$\beta$ 的最大似然估计量为
+$n>1$ 时前者严格更有效；$n=1$ 时两估计量相同。
 
+\noindent\textbf{25.} 四个概率非负且和为1，$E X=3-4\theta$。样本容量8，和为16，故 $\bar x=2$，矩估计 $\widetilde\theta=1/4$。四类频数分别为1、2、1、4，所以
 \[
-\hat {\beta} = \frac {n}{\sum_ {i = 1} ^ {n} \ln X _ {i}}
+ L(\theta)=4\theta^6(1-\theta)^2(1-2\theta)^4.
 \]
-
-(3) 当 $\beta = 2$ 时, $X$ 的概率密度为
-
+在 $0<\theta<1/2$ 内，
 \[
-p (x; \alpha) = \left\{ \begin{array}{c c} \frac {2 \alpha^ {2}}{x ^ {3}} & x > \alpha \\ 0 & x \leqslant \alpha \end{array} \right.
+ \ell'=\frac6\theta-\frac2{1-\theta}-\frac8{1-2\theta}
+ =\frac{6-28\theta+24\theta^2}{\theta(1-\theta)(1-2\theta)}.
 \]
+唯一可行根为 $\widehat\theta=(7-\sqrt{13})/12\approx0.282871$。又 $\ell''=-6/\theta^2-2/(1-\theta)^2-16/(1-2\theta)^2<0$ 且两端似然趋零，故为唯一全局最大值。
 
-对于总体 X 的样本值 $x_{1}, x_{2}, \cdots, x_{n}$ ，似然函数为
-
+\noindent\textbf{26.} 总体分布函数为 $F(x)=0$（$x\leq\theta$），$F(x)=1-e^{-2(x-\theta)}$（$x>\theta$）。记 $M=\min_iX_i$，独立性给出 $P(M>x)=[1-F(x)]^n$，所以
 \[
-L (\alpha) = \prod_ {i = 1} ^ {n} p (x _ {i}; \alpha) = \left\{ \begin{array}{c c} {{ \frac {2 ^ {n} \alpha^ {2 n}}{(x _ {1} x _ {2} \cdots x _ {n}) ^ {3}}}} & {{x _ {i} > \alpha \quad (i = 1, 2, \dots , n)}} \\ {{0}} & {{\text {其他}}} \end{array} \right.
+ F_M(x)=
+ \begin{cases}0,&x\leq\theta,\\1-e^{-2n(x-\theta)},&x>\theta.\end{cases}
 \]
-
-当 $x_{i} > \alpha (i = 1, 2, \cdots, n)$ 时， $\alpha$ 越大， $L(\alpha)$ 越大，因而 $\alpha$ 的最大似然估计值为 $\hat{\alpha}=\min\{x_{1},x_{2},\cdots,x_{n}\}$ 
+因此 $M-\theta\sim\operatorname{Exp}(2n)$，$E M=\theta+1/(2n)$，故有正偏差。修正量 $M-1/(2n)$ 无偏，方差 $1/(4n^2)$，因而相合，但修正量可能落到参数空间外。
 
-则 $\alpha$ 的最大似然估计量为
-
-\[
-\hat {\alpha} = \min \left\{X _ {1}, X _ {2}, \dots , X _ {n} \right\}
-\]
+\noindent\textbf{27.} Pareto 模型，$f(x)=\beta\alpha^\beta x^{-\beta-1}$（$x>\alpha$）。当 $\alpha=1,\beta>1$ 时，$E X=\beta/(\beta-1)$，所以矩估计 $\widetilde\beta=\bar X/(\bar X-1)>1$。令 $H=\sum_i\log X_i>0$，对数似然为 $n\log\beta-(\beta+1)H$。无约束驻点 $n/H$；若 $n/H>1$，它是严格凹函数的唯一最大值。若 $n/H\leq1$，原参数空间 $\beta>1$ 内只有在 $\beta\downarrow1$ 时逼近的上确界，没有最大似然估计；不能直接把1当作原模型的允许参数。若 $\beta=2$，似然正比于 $\alpha^{2n}\mathbf1_{\{0<\alpha<m\}}$，其中 $m=X_{(1)}$。按严格开支持版本只有上确界；按闭支持等价密度版本，则 $\widehat\alpha=m$。
 
 \chapter{假设检验}
 
