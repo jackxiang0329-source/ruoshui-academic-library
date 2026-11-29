@@ -6309,60 +6309,353 @@ $G(\omega)=2(1-\cos\omega)/\omega^2$，其中 $G(0)=1$。
 \chapter{拉普拉斯变换}
 \section{知识体系与适用条件}
 % source.md 12342--12607
-对定义在 $t\ge0$ 的局部可积函数 $f$，若存在 $M,c$ 使
-$|f(t)|\le Me^{ct}$ 对充分大的 $t$ 成立，则
+\subsection{单边变换、绝对收敛域与解析性}
+对定义在 $t\ge0$ 的局部可积函数 $f$，定义
 \[
- F(s)=\mathcal L[f](s)=\int_0^\infty f(t)e^{-st}\,\mathrm dt
+ F(s)=\mathcal L[f](s)=\int_0^\infty f(t)e^{-st}\,\mathrm dt,
+ \qquad s=\sigma+\ii\omega.
 \]
-在 $\operatorname{Re}s>c$ 绝对收敛且全纯。这是充分条件，不要求收敛域恰为该半平面。
-在因果分布约定中从 $0^-$ 计入原点冲激，故 $\mathcal L[\delta]=1$。
-普通函数的经典导数与因果零延拓的分布导数须区分：
-后者在原点及内部跳跃点可能产生冲激。
-在相应增长与正则条件下，
-\[
-\begin{aligned}
- \mathcal L[f^{(n)}]&=s^nF-\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0+),\\
- \mathcal L[t^nf]&=(-1)^n F^{(n)},\\
- \mathcal L[e^{at}f(t)]&=F(s-a),\\
- \mathcal L[f(at)]&=a^{-1}F(s/a)\quad(a>0),\\
- \mathcal L[H(t-b)f(t-b)]&=e^{-bs}F(s)\quad(b\ge0),\\
- \mathcal L\left[\int_0^t f(\tau)\,\mathrm d\tau\right]&=F(s)/s.
-\end{aligned}
-\]
-第一式对普通函数要求相应阶数的局部绝对连续性及无穷远边界项消失；
-若函数存在内部跳跃，应额外计入跳跃项或改用分布导数。
-若 $f(t)/t$ 在原点附近绝对可积，则沿实方向积分有
-\[
- \mathcal L[f(t)/t](s)=\int_0^\infty F(s+u)\,\mathrm du.
-\]
-其证明由 Fubini 定理和 $\int_0^\infty e^{-ut}\mathrm du=1/t$ 得出。
-若 $f$ 为周期 $T>0$ 的局部可积函数，在 $\operatorname{Re}s>0$ 有
-\[
- F(s)=\frac{\int_0^T f(t)e^{-st}\,\mathrm dt}{1-e^{-sT}},
-\]
-由各周期积分的绝对收敛几何级数得到。
-对因果卷积 $(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,\mathrm d\tau$，
-在共同的绝对收敛半平面内 $\mathcal L[f*g]=FG$。
+令 $\sigma_a=\inf\{\sigma\in\R:
+ \int_0^\infty |f(t)|e^{-\sigma t}\,\mathrm dt<\infty\}$，
+其中允许 $\sigma_a=\pm\infty$。若在某实数 $\sigma_0$ 处绝对收敛，
+则在所有 $\operatorname{Re}s\ge\sigma_0$ 处绝对收敛。
+因此绝对收敛域的内部为右半平面 $\operatorname{Re}s>\sigma_a$
+（也可能是全平面或空集），边界是否绝对收敛应单独判断。
+这里讨论的是绝对收敛横坐标，不与条件收敛横坐标混用。
 
-对 $\alpha>-1$，Gamma 积分给
-$\mathcal L[t^\alpha]=\Gamma(\alpha+1)s^{-\alpha-1}$，
-其中幂函数在右半平面取正实轴为正的解析支。
-Bromwich 反演在适当的反演条件下写为
+若存在 $M,c$ 使 $|f(t)|\le Me^{ct}$ 对充分大的 $t$ 成立，
+则 $\sigma_a\le c$；这是充分条件，而不是精确收敛横坐标的定义。
+例如 $f(t)=e^{-t^2}$ 的变换在全平面绝对收敛，
+而 $f(t)=e^{at}$（$a$ 为实数）的绝对收敛域恰为 $\operatorname{Re}s>a$。
+有理式或其他解析延拓表达式在原积分收敛域外仍可能有定义，
+但这并不意味着原积分在那里收敛。
+
+设 $K$ 是开绝对收敛域内的紧集，
+取 $\sigma_a<\sigma_0<\min_{s\in K}\operatorname{Re}s$。
+由于 $t^n e^{-(\min_K\operatorname{Re}s-\sigma_0)t}$ 有界，
+$t^n|f(t)e^{-st}|$ 可由常数倍 $|f(t)|e^{-\sigma_0t}$ 控制。
+由积分一致收敛和含参积分求导定理，$F$ 全纯且
 \[
- f(t)=\frac1{2\pi\ii}\int_{\gamma-\ii\infty}^{\gamma+\ii\infty}
- F(s)e^{st}\,\mathrm ds
+ F^{(n)}(s)=\int_0^\infty(-t)^nf(t)e^{-st}\,\mathrm dt.
 \]
-（沿竖线作对称截断），$\gamma$ 须在收敛半平面内。
-若采用留数法闭合路径，还须验证辅助路径积分消失；
-含分支点、割线、延迟指数时，不能无条件只加有限极点的留数。
-双边变换 $\int_{\R}f(t)e^{-st}\mathrm dt$ 的收敛域通常为竖直条带，
-同一个代数表达式在不同收敛域可能有不同逆变换。例如
-$1/(s-a)$ 在 $\operatorname{Re}s>a$ 对应 $e^{at}H(t)$，
-在 $\operatorname{Re}s<a$ 对应 $-e^{at}H(-t)$。
-初值定理在普通函数具有有限右初值且满足变换条件时给
-$f(0+)=\lim_{s\to+\infty}sF(s)$；
-终值定理须先确认极限存在，或对有理频谱验证 $sF(s)$ 的全部极点均严格位于左半平面。
-仅求得 $\lim_{s\to0}sF(s)$ 并不能排除持续振荡或发散解。
+对任一严格位于收敛域内部的实数 $\gamma$，
+将 $g(t)=e^{-\gamma t}f(t)H(t)$ 零延拓到全实轴，
+则 $g\in L^1(\R)$ 且
+\[
+ \boxed{F(\gamma+\ii\omega)=\mathcal F[g](\omega)}.
+\]
+因此 $F(\gamma+\ii\omega)\to0$ 当 $|\omega|\to\infty$。
+这也是单边 Laplace 变换的唯一性基础：
+若两个原函数的像在共同右半平面相等，
+则在其中一条竖线上其加权零延拓有相同 Fourier 变换，
+故二者几乎处处相等；在连续点处相等。
+
+\subsection{基本变换对及其收敛范围}
+以下均采用单边因果约定。对普通函数，$t<0$ 的零延拓
+在书写原函数时通常省略；分布变换从 $0^-$ 计入原点冲激。
+\[
+ \begin{array}{c|c|c}
+ f(t)\ (t>0)&F(s)&\text{充分的绝对收敛条件}\\ \hline
+ 1&1/s&\operatorname{Re}s>0\\
+ e^{at}&1/(s-a)&\operatorname{Re}s>\operatorname{Re}a\\
+ \cos bt&s/(s^2+b^2)&\operatorname{Re}s>0\\
+ \sin bt&b/(s^2+b^2)&\operatorname{Re}s>0\\
+ t^\alpha&\Gamma(\alpha+1)/s^{\alpha+1}&
+ \operatorname{Re}s>0,\ \alpha>-1
+ \end{array}
+\]
+此处 $b$ 为实数，$\alpha$ 为实数。若 $b=0$，正弦恒为零，
+其变换实际在全平面成立。前三类由指数积分及 Euler 公式得到。
+Gamma 型公式先在实数 $s>0$ 令 $u=st$，
+\[
+ \int_0^\infty t^\alpha e^{-st}\,\mathrm dt
+ =s^{-\alpha-1}\int_0^\infty u^\alpha e^{-u}\,\mathrm du.
+\]
+再由两端在 $\operatorname{Re}s>0$ 全纯及恒等定理推广至复数 $s$，
+其中 $s^{-\alpha-1}$ 取右半平面内在正实轴为正的分支。
+$\alpha>-1$ 是原点局部可积条件；不能无条件将 Gamma 函数的
+解析延拓解释成普通 Laplace 积分。
+
+在因果分布意义下，对 $b\ge0$，
+\[
+ \mathcal L[\delta(t-b)]=e^{-bs},\qquad
+ \mathcal L[\delta^{(n)}(t-b)]=s^ne^{-bs}.
+\]
+尤其 $\mathcal L[\delta]=1$，与普通常数函数的变换 $1/s$ 不同。
+原点冲激不应按普通函数的积分端点取半权；
+本章采用明确的从 $0^-$ 计入全部因果冲激的约定。
+
+\subsection{线性、位移、缩放及周期函数}
+线性性质在共同收敛域内成立。指数加权、正比例时间伸缩及因果延迟分别满足
+\[
+ \begin{aligned}
+ \mathcal L[e^{at}f(t)]&=F(s-a),\\
+ \mathcal L[f(at)]&=\frac1a F(s/a)\qquad(a>0),\\
+ \mathcal L[H(t-b)f(t-b)]&=e^{-bs}F(s)\qquad(b\ge0).
+ \end{aligned}
+\]
+第二式要求 $a>0$，否则正半轴被换到负半轴，不能沿用单边公式。
+第三式先将积分下限移至 $b$ 再令 $u=t-b$。
+若是时间提前 $b>0$，则
+\[
+ \mathcal L[f(t+b)]
+ =e^{bs}\left(F(s)-\int_0^b f(u)e^{-su}\,\mathrm du\right),
+\]
+多出的有限区间项不能省略。
+
+若 $f$ 为周期 $T>0$ 的局部可积函数，
+分解每个完整周期并使用绝对收敛的几何级数：
+\[
+ \begin{aligned}
+ F(s)&=\sum_{k=0}^\infty e^{-ksT}
+ \int_0^T f(u)e^{-su}\,\mathrm du\\
+ &=\frac{\displaystyle\int_0^T f(u)e^{-su}\,\mathrm du}
+ {1-e^{-sT}},\qquad \operatorname{Re}s>0 .
+ \end{aligned}
+\]
+若 $f$ 不几乎处处为零，则绝对收敛横坐标恰为零：
+当 $\sigma\le0$ 时，各周期的绝对积分不趋于零。
+而解析延拓式的分母零点可能被分子抵消，
+这不改变绝对收敛域的上述判断。
+
+\subsection{时间微分、频域微分与积分}
+设 $f$ 在每个有限闭区间绝对连续，并且 $f,f'$ 具有共同的
+绝对收敛右半平面。沿充分靠右的竖线分部积分，
+\[
+ \mathcal L[f']=\left[f(t)e^{-st}\right]_0^\infty+sF(s)
+ =sF(s)-f(0+).
+\]
+边界项消失的理由是 $e^{-st}f(t)$ 与其导数均可积，
+因此该函数在无穷远有极限且极限只能为零。
+迭代可得
+\[
+ \boxed{\mathcal L[f^{(n)}]
+ =s^nF-\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0+)}.
+\]
+该式要求相应阶数的局部绝对连续性和共同变换存在。
+若 $f$ 存在内部跳跃，逐段分部积分会引入跳跃边界项；
+不能把逐段经典导数直接代入无跳跃的公式。
+
+若 $\widetilde f=Hf$ 为因果零延拓，且 $f$ 在正半轴局部绝对连续，
+则 $D\widetilde f=Hf'+f(0+)\delta$。
+对于分段光滑且仅有局部有限个跳点的函数，
+在内部跳点 $b$ 还增加 $[f(b+)-f(b-)]\delta(t-b)$。
+因果分布的导数满足 $\mathcal L[D\widetilde f]=sF$，
+初值项已经包含在冲激中；不能重复减去初值。
+
+频域微分公式直接来自解析性证明：
+\[
+ \mathcal L[t^nf(t)]=(-1)^nF^{(n)}(s).
+\]
+特别地，处理变系数方程中的 $tf'(t)$ 时，
+应对 $sF-f(0+)$ 整体求负导数。
+
+若 $\operatorname{Re}s>0$ 且 $f$ 在该实部绝对收敛，
+对 $A(t)=\int_0^tf(\tau)\,\mathrm d\tau$ 应用 Fubini 定理，
+\[
+ \begin{aligned}
+ \mathcal L[A](s)
+ &=\int_0^\infty f(\tau)
+       \int_\tau^\infty e^{-st}\,\mathrm dt\,\mathrm d\tau\\
+ &=\frac{F(s)}s.
+ \end{aligned}
+\]
+这里 $\operatorname{Re}s>0$ 是交换次序所用的额外充分条件；
+若积分原函数衰减得更快，实际收敛域可能更大。
+
+若 $f(t)/t$ 在原点附近绝对可积，且
+$\int_0^\infty |f(t)|e^{-\operatorname{Re}s\,t}/t\,\mathrm dt<\infty$，
+则在水平射线上
+\[
+ \begin{aligned}
+ \int_0^\infty F(s+u)\,\mathrm du
+ &=\int_0^\infty f(t)e^{-st}\int_0^\infty e^{-ut}\,\mathrm du\,\mathrm dt\\
+ &=\mathcal L[f(t)/t](s).
+ \end{aligned}
+\]
+若还满足 $\int_0^\infty |f(t)|/t\,\mathrm dt<\infty$，
+可在 $s=0$ 使用同一绝对积分论证，得到
+$\int_0^\infty F(u)\,\mathrm du=\int_0^\infty f(t)/t\,\mathrm dt$。
+仅有后一个积分条件收敛时须另行证明交换或极限过程。
+
+\subsection{初值与终值定理}
+若普通函数 $f$ 具有有限右初值 $L=f(0+)$，
+且存在绝对收敛右半平面，则沿正实轴有
+\[
+ \boxed{\lim_{s\to+\infty}sF(s)=L}.
+\]
+证明：将 $sF(s)-L$ 写成
+$\int_0^\infty s e^{-st}[f(t)-L]\,\mathrm dt$。
+给定 $\varepsilon>0$，取 $\eta>0$ 使 $0<t<\eta$ 时
+$|f(t)-L|<\varepsilon$，该段积分模长至多 $\varepsilon$。
+远端取一个正实收敛点 $s_0$，利用
+$s e^{-(s-s_0)\eta}\int_\eta^\infty |f(t)-L|e^{-s_0t}\,\mathrm dt\to0$。
+故结论成立。反过来，仅有 $sF(s)$ 的有限极限不能推出右初值存在；
+例如 $f(t)=\sin(1/t)$（$t>0$）无右极限，而
+\[
+ sF(s)=\int_0^\infty e^{-u}\sin(s/u)\,\mathrm du
+ =\int_0^\infty e^{-1/v}v^{-2}\sin(sv)\,\mathrm dv\longrightarrow0
+\]
+由 Riemann--Lebesgue 引理成立。原资料将初值定理的方向写得过强。
+若有原点冲激，$F$ 可能含多项式项，普通初值公式不适用。
+
+若 $f$ 局部可积且具有有限终值 $L$，则
+\[
+ \boxed{\lim_{s\downarrow0}sF(s)=L}.
+\]
+证明：将积分在充分大的 $T$ 拆开。
+$[0,T]$ 上局部可积，故乘 $s$ 后趋零；
+$[T,\infty)$ 上 $|f-L|<\varepsilon$，由指数核质量至多一可控。
+然而该 Abel 型极限一般不可逆。例如 $f(t)=\sin t$，
+有 $sF(s)=s/(s^2+1)\to0$，但 $f(t)$ 不收敛。
+
+对严格真有理的 $F$，若约分后的 $sF(s)$ 的全部极点均满足
+$\operatorname{Re}s<0$，则部分分式表明 $F$ 的非零极点项
+对应指数衰减多项式，且 $s=0$ 至多为简单极点。
+故 $f(t)$ 的终值存在并等于 $F$ 在零点的留数
+（若零点正则则为零），即 $\lim_{s\to0}sF(s)$。
+必须先检查极点条件，而不是仅计算极限。此判据是有理变换的充分条件，
+不是对任意含分支点或非有理函数的无条件终值定理。
+
+\subsection{因果卷积与常微分方程}
+定义因果卷积
+\[
+ (f*g)(t)=\int_0^tf(\tau)g(t-\tau)\,\mathrm d\tau\qquad(t\ge0).
+\]
+在共同的绝对收敛实部 $\sigma$ 上，由 Tonelli 定理，
+\[
+ \begin{aligned}
+ &\int_0^\infty e^{-\sigma t}\int_0^t
+   |f(\tau)g(t-\tau)|\,\mathrm d\tau\,\mathrm dt\\
+ &\quad=\left(\int_0^\infty |f(\tau)|e^{-\sigma\tau}\,\mathrm d\tau\right)
+ \left(\int_0^\infty |g(u)|e^{-\sigma u}\,\mathrm du\right)<\infty .
+ \end{aligned}
+\]
+因此交换积分次序并令 $u=t-\tau$ 合法，得
+$\boxed{\mathcal L[f*g]=FG}$。
+两个因果函数的支撑使积分区间有限；即使各因子不是全轴可积，
+只要在某共同右半平面指数加权后可积，仍可应用本定理。
+
+对常系数线性方程 $\sum_{k=0}^n a_k y^{(k)}=x$，$a_n\ne0$，
+令 $P(s)=\sum_{k=0}^na_ks^k$，则
+\[
+ P(s)Y(s)=X(s)+
+ \sum_{k=1}^na_k\sum_{j=0}^{k-1}s^{k-1-j}y^{(j)}(0+).
+\]
+零初值时 $Y=X/P$；非零初值时右侧还包含初始状态贡献。
+对于含输入导数的线性定常系统，零状态的传递函数一般为
+$H(s)=Q(s)/P(s)$，冲激响应为 $h=\mathcal L^{-1}[H]$。
+在零状态及变换条件下输出为 $y=h*x$。
+若 $H$ 为非真有理，须先作多项式除法：
+多项式项对应原点冲激及其导数，不能只保留普通指数函数。
+对于严格真有理因果系统，全部约分后极点位于严格左半平面时，
+$h\in L^1(0,\infty)$，由卷积估计
+$\|y\|_\infty\le\|h\|_1\|x\|_\infty$ 可验证有界输入有界输出稳定性。
+
+\subsection{Bromwich 反演与留数法}
+取 $\gamma$ 严格位于绝对收敛半平面。
+由加权零延拓的 Fourier 反演及 $s=\gamma+\ii\omega$，
+\[
+ \boxed{f(t)=\frac1{2\pi\ii}
+ \int_{\gamma-\ii\infty}^{\gamma+\ii\infty}F(s)e^{st}\,\mathrm ds}.
+\]
+该式按竖线对称截断解释，在前章 Fourier 反演的充分条件下成立：
+在连续点恢复函数值，在有相应局部正则性的跳跃点恢复左右平均。
+对因果普通函数，$t=0$ 的平均值是 $f(0+)/2$，
+与初值定理恢复的右初值并非同一概念。
+因果分布反演则须在分布意义下理解。
+
+设 $F=P/Q$ 为约分后的严格真有理函数，极点全在竖线左侧。
+对 $t>0$，用以 $\gamma$ 为圆心的左半圆闭合，
+大弧参数为 $\gamma+Re^{\ii\theta}$，
+$\pi/2\le\theta\le3\pi/2$。在充分大的弧上 $F=O(R^{-d})$，
+其中 $d=\deg Q-\deg P\ge1$。
+由前章 Jordan 型估计，
+\[
+ \left|\int_{\text{左半圆弧}}F(s)e^{st}\,\mathrm ds\right|
+ \le C e^{\gamma t}R^{1-d}\frac{\pi}{Rt}\to0 .
+\]
+故
+\[
+ f(t)=\sum_k\Res(F(s)e^{st},s_k),\qquad t>0 .
+\]
+若 $s_k$ 是 $m_k$ 级极点，其贡献为
+\[
+ \frac1{(m_k-1)!}
+ \left.\frac{\mathrm d^{m_k-1}}{\mathrm ds^{m_k-1}}
+ [(s-s_k)^{m_k}F(s)e^{st}]\right|_{s=s_k}.
+\]
+特别地，单极点贡献 $P(s_k)e^{s_kt}/Q'(s_k)$。
+部分分式提供独立验证：$(s-s_k)^{-j}$ 的因果逆变换为
+$t^{j-1}e^{s_kt}/(j-1)!$。
+若 $F$ 含有分支点、割线、无限多个极点或指数延迟，
+则上面的有限留数求和不再自动适用。
+例如 $e^{-bs}/(s-a)$ 对应 $H(t-b)e^{a(t-b)}$：
+当 $t<b$ 时指数因子在左半平面增长，应向右闭合，
+所以不能在所有 $t>0$ 时无条件取左半平面留数。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw[->] (-3.2,0)--(2.5,0) node[right] {$\operatorname{Re}s$};
+ \draw[->] (0,-2.5)--(0,2.5) node[above] {$\operatorname{Im}s$};
+ \draw[thick,blue,->] (1.1,-2)--(1.1,2);
+ \draw[thick,blue,->] (1.1,2) arc (90:270:2);
+ \fill (-0.5,0.65) circle (1.7pt) node[left] {$s_1$};
+ \fill (-0.4,-0.8) circle (1.7pt) node[left] {$s_2$};
+ \node[below right] at (1.1,0) {$\gamma$};
+ \node[above right] at (1.1,2) {$\gamma+\ii R$};
+ \node[below right] at (1.1,-2) {$\gamma-\ii R$};
+\end{tikzpicture}
+
+{\small 有理像函数在 $t>0$ 时的 Bromwich 左半圆闭合；竖线位于所有极点右侧。}
+\end{center}
+
+\subsection{双边拉普拉斯变换与收敛条带}
+定义
+\[
+ F_b(s)=\int_{-\infty}^{\infty}f(t)e^{-st}\,\mathrm dt .
+\]
+记 $f_+(u)=f(u)$、$f_-(u)=f(-u)$（$u>0$），
+两者单边绝对收敛横坐标分别为 $\sigma_+,\sigma_-$。
+由于负半轴令 $t=-u$ 后指数变为 $e^{su}$，
+双边绝对收敛域的内部恰为
+\[
+ \boxed{\sigma_+<\operatorname{Re}s<-\sigma_-}.
+\]
+当两边界相等或反序时不存在非空开绝对收敛条带，
+但仍可能有孤立实部上的边界收敛，须另查。
+原资料未明确负半轴换元造成的符号，现统一按上式判断。
+
+在任一非空条带内部，
+$F_b(s)=\mathcal L[f_+](s)+\mathcal L[f_-](-s)$，
+由单边解析性知其全纯。取条带内任意 $\gamma$，
+$e^{-\gamma t}f(t)\in L^1(\R)$，故同样利用 Fourier 反演得到
+\[
+ f(t)=\frac1{2\pi\ii}
+ \int_{\gamma-\ii\infty}^{\gamma+\ii\infty}F_b(s)e^{st}\,\mathrm ds,
+\]
+并保留连续点和跳跃点的反演条件。
+双边变换必须同时记录表达式和收敛域：
+\[
+ \begin{array}{c|c|c}
+ \text{原函数}&\text{变换}&\text{收敛域}\\ \hline
+ e^{at}H(t)&1/(s-a)&\operatorname{Re}s>\operatorname{Re}a\\
+ -e^{at}H(-t)&1/(s-a)&\operatorname{Re}s<\operatorname{Re}a
+ \end{array}
+\]
+第二行直接积分为 $-\int_{-\infty}^0e^{(a-s)t}\,\mathrm dt=1/(s-a)$。
+因此相同的代数式并不唯一确定双边原函数。
+例如 $a<b$ 为实数，
+\[
+ \frac1{(s-a)(s-b)}
+ =\frac1{a-b}\left(\frac1{s-a}-\frac1{s-b}\right).
+\]
+若指定 $a<\operatorname{Re}s<b$，第一项必须取右边信号，
+第二项必须取左边信号，故逆变换为
+$[e^{at}H(t)+e^{bt}H(-t)]/(a-b)$。
+若指定 $\operatorname{Re}s>b$，两项均取右边信号；
+若指定 $\operatorname{Re}s<a$，两项均取左边信号。
+三种原函数不同，且各自的收敛域可直接由两半轴积分核验。
 
 \section{典型例题剖析：例8.1--8.6}
 % source.md 12608--12885
