@@ -3246,6 +3246,249 @@ $r\ge\sqrt2-1$，最大值在 $t=(1-r^2)/(2r)$ 处，为
 \end{cases}}
 \]
 
+
+\chapter{傅里叶变换}
+% 对应 source.md 第5581—6494行及书末习题七答案。
+\section{变换约定、反演及分布}
+本章统一使用角频率约定
+\[
+\widehat f(\omega)=\mathcal F[f](\omega)
+=\int_{\mathbb R}f(t)e^{-\ii\omega t}\,\mathrm dt,\qquad
+\mathcal F^{-1}[F](t)=\frac1{2\pi}\int_{\mathbb R}
+F(\omega)e^{\ii\omega t}\,\mathrm d\omega.
+\]
+对 $f\in L^1(\mathbb R)$，正变换连续有界。若另有 $\widehat f\in L^1$，反演在连续点成立，并在几乎处处意义下恢复 $f$。在分段光滑、可积等 Fourier 积分定理的条件下，跳跃点处的对称截断反演恢复左右极限的平均值，而不依赖单点赋值。
+对 Schwartz 函数可直接验证下列性质；对一般函数须分别检查可积性、边界项和换序条件，或在温和分布 $\mathcal S'(\mathbb R)$ 中解释：
+\[
+\begin{aligned}
+\mathcal F[f']&=\ii\omega\widehat f,&
+\mathcal F[tf]&=\ii\widehat f',\\
+\mathcal F[f*g]&=\widehat f\widehat g,&
+\mathcal F[fg]&=\frac1{2\pi}\widehat f*\widehat g .
+\end{aligned}
+\]
+其中卷积定义为 $(f*g)(t)=\int_{\mathbb R}f(t-\tau)g(\tau)\,\mathrm d\tau$。
+若函数不绝对可积，如常数、正弦函数、阶跃函数，不能把其 Fourier 变换写成普通收敛积分。设 $H$ 为 Heaviside 阶跃，$\delta$ 为 Dirac 分布，$\operatorname{pv}$ 为 Cauchy 主值，则
+\[
+\mathcal F[1]=2\pi\delta,\quad
+\mathcal F[\delta]=1,\quad
+\mathcal F[H]=\pi\delta+\operatorname{pv}\frac1{\ii\omega}.
+\]
+最后一式由 $\mathcal F[e^{-\varepsilon t}H(t)]=(\varepsilon+\ii\omega)^{-1}$ 令 $\varepsilon\downarrow0$ 在 $\mathcal S'$ 中得到。分布导数给出
+$\mathcal F[\delta']=\ii\omega$。这些公式均按上述归一化使用。
+
+\section{典型题分析：例7.1--7.13}
+\paragraph{例7.1　Fourier 积分及奇偶分解}
+设 $f$ 满足 Fourier 积分定理的条件。在连续点，以对称截断反演：
+\[
+f(t)=\lim_{A\to\infty}\frac1{2\pi}\int_{-A}^A
+\widehat f(\omega)e^{\ii\omega t}\,\mathrm d\omega.
+\]
+对有限 $A$，由 Fubini 定理和
+$\cos(\omega(t-\tau))=\cos\omega t\cos\omega\tau+
+\sin\omega t\sin\omega\tau$，可写为
+\[
+f(t)=\frac2\pi\int_0^\infty
+[a(\omega)\cos\omega t+b(\omega)\sin\omega t]\,\mathrm d\omega,
+\]
+其中
+\[
+a(\omega)=\frac12\int_{\mathbb R}f(\tau)\cos\omega\tau\,\mathrm d\tau,\quad
+b(\omega)=\frac12\int_{\mathbb R}f(\tau)\sin\omega\tau\,\mathrm d\tau.
+\]
+两项按相同截断取极限；若各自收敛则可分开写。若 $f$ 为奇函数，则 $a=0$、
+$b=\int_0^\infty f(\tau)\sin\omega\tau\,\mathrm d\tau$；若为偶函数，则 $b=0$、
+$a=\int_0^\infty f(\tau)\cos\omega\tau\,\mathrm d\tau$。
+在跳跃点，左侧应改为 $[f(t+)+f(t-)]/2$。
+\paragraph{例7.2　指数衰减余弦的变换}
+先由分段积分求得
+\[
+\mathcal F[e^{-|t|}](\omega)
+=\frac1{1-\ii\omega}+\frac1{1+\ii\omega}
+=\frac2{1+\omega^2}.
+\]
+由调制性质，
+\[
+\begin{aligned}
+\mathcal F[e^{-|t|}\cos t]
+&=\frac1{1+(\omega-1)^2}+\frac1{1+(\omega+1)^2}\\
+&=\frac{2(\omega^2+2)}{\omega^4+4}.
+\end{aligned}
+\]
+变换为偶函数且可积，故反演给出
+\[
+\boxed{\int_0^\infty\frac{\omega^2+2}{\omega^4+4}
+\cos\omega t\,\mathrm d\omega
+=\frac{\pi}{2}e^{-|t|}\cos t}.
+\]
+\paragraph{例7.3　矩形脉冲与跳跃点的反演}
+设 $f(t)=1$ 于 $|t|<1$，在 $|t|>1$ 时为零。端点的单点赋值不影响变换。
+直接积分得
+\[
+F(\omega)=\int_{-1}^1e^{-\ii\omega t}\,\mathrm dt
+=\frac{2\sin\omega}{\omega},\qquad F(0)=2.
+\]
+Fourier 反演按对称截断解释，于是
+\[
+\int_0^\infty\frac{\sin\omega\cos(\omega t)}{\omega}\,\mathrm d\omega
+=\begin{cases}
+\pi/2,&|t|<1,\\
+\pi/4,&|t|=1,\\
+0,&|t|>1.
+\end{cases}
+\]
+也可由积化和差及 Dirichlet 积分
+$\int_0^\infty\sin(c\omega)/\omega\,\mathrm d\omega
+=(\pi/2)\operatorname{sgn}c$ 验证。
+\paragraph{例7.4　伸缩、平移与反射}
+设 $a\in\mathbb R\setminus\{0\}$、$t_0\in\mathbb R$。
+对 $f(at-t_0)$ 作变量代换 $\tau=at-t_0$，并注意 $a<0$ 时积分方向反转：
+\[
+\mathcal F[f(at-t_0)](\omega)
+=\frac1{|a|}e^{-\ii\omega t_0/a}F(\omega/a).
+\]
+对 $f(t_0-at)$ 作 $\tau=t_0-at$，同理
+\[
+\mathcal F[f(t_0-at)](\omega)
+=\frac1{|a|}e^{-\ii\omega t_0/a}F(-\omega/a).
+\]
+两式的 Jacobian 均为 $1/|a|$，不能漏写绝对值。
+\paragraph{例7.5　正弦与余弦调制}
+由 Euler 公式和频移性质
+$\mathcal F[e^{\ii\omega_0t}f(t)](\omega)=F(\omega-\omega_0)$，
+得到
+\[
+\begin{aligned}
+\mathcal F[f(t)\cos\omega_0t]&=\tfrac12
+[F(\omega-\omega_0)+F(\omega+\omega_0)],\\
+\mathcal F[f(t)\sin\omega_0t]&=\tfrac1{2\ii}
+[F(\omega-\omega_0)-F(\omega+\omega_0)].
+\end{aligned}
+\]
+原稿第二式的分母 $2k$ 应为 $2\ii$。
+\paragraph{例7.6　乘积的变换}
+例如在 $f_1,f_2\in\mathcal S$ 的条件下，将 $f_2$ 的反演代入并交换积分：
+\[
+\begin{aligned}
+\mathcal F[f_1f_2](\omega)
+&=\frac1{2\pi}\int_{\mathbb R} F_2(\xi)
+\left(\int_{\mathbb R}f_1(t)e^{-\ii(\omega-\xi)t}\,\mathrm dt\right)
+\mathrm d\xi\\
+&=\frac1{2\pi}\int_{\mathbb R}F_1(\omega-\xi)F_2(\xi)\,\mathrm d\xi
+=\frac1{2\pi}(F_1*F_2)(\omega).
+\end{aligned}
+\]
+例如 $f_1\in L^1$、$F_2\in L^1$ 且 $f_2$ 由反演恢复时，Fubini 亦适用。
+\paragraph{例7.7　四个广义 Fourier 变换}
+(1) 因 $\operatorname{sgn}t=2H(t)-1$（单点无关），
+\[
+\mathcal F[\operatorname{sgn}t]=2\operatorname{pv}\frac1{\ii\omega}.
+\]
+(2) $\sin^3t=(3\sin t-\sin3t)/4$，因此
+\[
+\mathcal F[\sin^3t]=\frac{\pi}{4\ii}
+\{3\delta(\omega-1)-3\delta(\omega+1)
+-\delta(\omega-3)+\delta(\omega+3)\}.
+\]
+(3) 由 $\mathcal F[\delta(t-c)]=e^{-\ii\omega c}$，题设四个冲激的半和变换为
+\[
+\cos(a\omega)+\cos(a\omega/2).
+\]
+(4) 先平移阶跃，再调制。令 $\nu=\omega-\omega_0$，
+\[
+\mathcal F[e^{\ii\omega_0t}H(t-t_0)]
+=e^{-\ii\nu t_0}\left(\pi\delta(\nu)+
+\operatorname{pv}\frac1{\ii\nu}\right).
+\]
+以上第(1)、(2)、(4)问均在温和分布中成立，而非普通绝对收敛积分。
+\paragraph{例7.8　两个广义逆变换}
+(1) 对 $\beta>0$，
+\[
+\frac{\ii\omega}{\beta+\ii\omega}
+=1-\frac{\beta}{\beta+\ii\omega}.
+\]
+由 $\mathcal F[e^{-\beta t}H(t)]=1/(\beta+\ii\omega)$，
+\[
+\boxed{\mathcal F^{-1}\left[\frac{\ii\omega}{\beta+\ii\omega}\right]
+=\delta(t)-\beta e^{-\beta t}H(t)}.
+\]
+(2) 利用 $\mathcal F^{-1}[e^{\ii\omega t_0}]=\delta(t+t_0)$ 与
+$\mathcal F^{-1}[\ii\omega F]=(\mathcal F^{-1}F)'$，
+\[
+\boxed{\mathcal F^{-1}[\omega\sin(\omega t_0)]
+=\tfrac12[\delta'(t-t_0)-\delta'(t+t_0)]}.
+\]
+不能在 $t=0$ 将 Dirac 分布当作普通数值进行运算。
+\paragraph{例7.9　余弦积分方程}
+设余弦变换 $A(\omega)=(1-\omega)\mathbf1_{[0,1]}(\omega)$。
+由余弦反演，
+\[
+f(x)=\frac2\pi\int_0^1(1-\omega)\cos(\omega x)\,\mathrm d\omega
+=\frac{2(1-\cos x)}{\pi x^2}\quad(x>0).
+\]
+在 $x=0$ 取连续延拓 $f(0)=1/\pi$。
+所得函数可积，亦属于 $L^2(0,\infty)$；将偶延拓代入 Fourier 变换可恢复原三角形频谱，因此该解在 $L^2$ 意义下唯一。
+\paragraph{例7.10　正弦积分方程}
+对右侧函数 $h(t)=(\pi/2)\sin t$（$0<t\le\pi$，其余为零）作正弦反演：
+\[
+g(\omega)=\frac2\pi\int_0^\infty h(t)\sin(\omega t)\,\mathrm dt
+=\int_0^\pi\sin t\sin(\omega t)\,\mathrm dt.
+\]
+积化和差给
+\[
+\boxed{g(\omega)=\frac{\sin(\pi\omega)}{1-\omega^2}},
+\qquad g(1)=\pi/2.
+\]
+$\omega=1$ 处为可去奇点，应取极限而非除以零。
+\paragraph{例7.11　Cauchy 核卷积方程}
+令 $K_a(t)=1/(t^2+a^2)$，$0<a<b$。由留数定理或例7.2的基本变换对，
+\[
+\widehat K_a(\omega)=\frac{\pi}{a}e^{-a|\omega|}.
+\]
+原方程为 $K_a*y=K_b$，故
+\[
+\widehat y(\omega)=\frac{a}{b}e^{-(b-a)|\omega|}.
+\]
+因为 $b-a>0$，由同一变换对得到
+\[
+\boxed{y(t)=\frac{a(b-a)}{\pi b[t^2+(b-a)^2]}}.
+\]
+该解在 $L^1$ 中存在且唯一：$\widehat K_a$ 处处非零，Fourier 变换在 $L^1$ 中单射。
+\paragraph{例7.12　微分积分方程}
+题设积分变量统一为 $\tau$：
+\[
+x'(t)-4\int_{-\infty}^t x(\tau)\,\mathrm d\tau=e^{-|t|}.
+\]
+为避免直接除以 $\omega=0$ 时遗漏分布项，置
+$Y(t)=\int_{-\infty}^t x(\tau)\,\mathrm d\tau$。
+在 $Y$ 有界、$x=Y'$ 可积的解类内，
+$Y''-4Y=e^{-|t|}$。由 Fourier 变换，
+\[
+\widehat Y=-\frac{2}{(\omega^2+1)(\omega^2+4)}
+=-\frac23\left(\frac1{\omega^2+1}-\frac1{\omega^2+4}\right).
+\]
+因 $\mathcal F^{-1}[(\omega^2+c^2)^{-1}]=e^{-c|t|}/(2c)$，
+\[
+Y(t)=-\frac13e^{-|t|}+\frac16e^{-2|t|},\qquad
+\boxed{x(t)=\frac{\operatorname{sgn}t}{3}
+(e^{-|t|}-e^{-2|t|})},\quad x(0)=0.
+\]
+$Y(-\infty)=0$，且 $Y$ 在零点具有连续的一、二阶导数，故直接代回原积分方程成立。
+有界齐次解 $Ae^{2t}+Be^{-2t}$ 只能为零，故该解类中唯一。
+\paragraph{例7.13　无界弦波动方程}
+对 $u_{tt}=a^2u_{xx}$（$a>0$），$u(x,0)=f(x)$，$u_t(x,0)=0$，
+在足够正则、衰减使空间 Fourier 变换及微分交换合法的条件下，记
+$U(\omega,t)=\mathcal F_x[u]$，得到
+\[
+U_{tt}+a^2\omega^2 U=0,\quad U(\omega,0)=F(\omega),\quad U_t(\omega,0)=0.
+\]
+于是 $U(\omega,t)=F(\omega)\cos(a\omega t)$（$\omega=0$ 时亦成立）。
+由平移性质，
+\[
+\boxed{u(x,t)=\tfrac12[f(x-at)+f(x+at)]}.
+\]
+若 $f\in C^2$ 且 $f,f'$ 在无穷远趋零，直接求导可核实经典方程、初值与边界条件。低正则初值则在相应弱解空间解释。
+
 \setcounter{chapter}{7}
 \chapter{拉普拉斯变换专项}
 \section{例8.15：半直线上的波动方程}
