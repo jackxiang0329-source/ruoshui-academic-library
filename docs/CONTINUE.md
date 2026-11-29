@@ -30,6 +30,15 @@
 
 [配套大二教材](../translations/balac-chupin-analyse-algebre-zh/)六份来源按13章合并为五组，第一章核心正文及16道编号习题详解已提交。下一断点：第一章理论、原解、例证与 Maple 算例补漏；第2章函数列从1–200文件2653行继续。不重复录入已有题号。[质检台账](../translations/balac-chupin-analyse-algebre-zh/progress.md)记录原图与正式编译待核项。
 
+## 四部法文教辅（2026-11-29）
+
+- [1850 道数学口试习题（Luc Moisotte）](../translations/moisotte-1850-exercices-zh/)：首批15题。下一断点：第一章第3节关系，第1题（1–200文件359行）。[质检台账](../translations/moisotte-1850-exercices-zh/progress.md)。
+- [数学分析习题集（MPSI）（David Delaunay）](../translations/delaunay-exercices-analyse-zh/)：首批8题。下一断点：第1章理论1.1–1.3补齐，随后习题9（1–200文件7489行）。[质检台账](../translations/delaunay-exercices-analyse-zh/progress.md)。
+- [代数与概率论（第3版）（Xavier Gourdon）](../translations/gourdon-algebre-probabilites-zh/)：首批8题。下一断点：第一章理论1.1–1.2补齐，随后1.3节习题9（601–800文件735行）。[质检台账](../translations/gourdon-algebre-probabilites-zh/progress.md)。
+- [数学分析（第3版）（Xavier Gourdon）](../translations/gourdon-analyse-zh/)：首批5题。下一断点：第一章1.1–1.5理论补齐，随后第2节度量空间中的数列（1001–1200文件2052行）。[质检台账](../translations/gourdon-analyse-zh/progress.md)。
+
+四部共70,093行法文来源及36道首批中文题解，逐题续写既有主稿，不重复归档；图片及正式编译尚待验收。
+
 ## 当前考研真题
 
 截至 2026-11-22，**3,003 个原书来源一级题号**，其中博士家园 **1,044**（中科院 149，其他高校 895）；另有 24 道原创拓展题，不混入原书数量。博士家园 938 页合订 PDF 的 **15 个来源页段均已完成页码遍历和去重索引**，并非所有残缺题面、匿名习题和证明都已经彻底验收。[完整的 15 批索引](BOSHI_15_PASS_SOURCE_LEDGER.md)保留可追溯页码。
