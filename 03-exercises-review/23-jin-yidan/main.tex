@@ -1115,6 +1115,14 @@ $C:2\to2+\ii$，令 $z=2+\ii t$（$0\le t\le1$）。
  \le\frac1{2\sqrt5}.
 \]
 这是上界，不是积分模的精确值；两个距离的最小值不在同一点取得。
+若进一步直接估计乘积，则
+\[
+ |z^2+1|^2=[4+(t-1)^2][4+(t+1)^2]
+ =t^4+6t^2+25\ge25 .
+\]
+从而得到更紧的 ML 上界 $1/5$。等号只在参数 $t=0$ 可能出现，
+而对 $t>0$ 被积函数的模严格小于 $1/5$，所以实际积分模严格小于 $1/5$。
+原题所需的 $1/(2\sqrt5)$ 上界仍然成立。
 
 \paragraph{例5　直线与抛物线上的相同积分}
 两曲线连接 $-1-\ii$ 到 $3+\ii$，
@@ -3095,7 +3103,7 @@ $0<\operatorname{Im}z<\pi$ 经 $\zeta=e^z$ 双全纯映为上半平面，
 因此 $w=(e^z-\ii)/(e^z+\ii)$ 的像恰为整个开单位圆盘。
 
 \paragraph{例13　圆盘到水平带的对数复合}
-$|z|<1$ 经 $\zeta=(1+z)/(1-z)$ 双全纯映到右半平面，
+$|z|<1$ 经 $\zeta=(1+z)/(1-z)$ 双全纯映到右半平面（可与附录\ref{ch:maptable}的映射对照），
 因为 $\operatorname{Re}\zeta=(1-|z|^2)/|1-z|^2>0$。
 在右半平面取主对数，得到
 $w=\operatorname{Log}[(1+z)/(1-z)]$ 的像为
@@ -3379,8 +3387,13 @@ $|f(t)|\le Me^{\alpha t}$。则在 $\operatorname{Re}s>\alpha$ 绝对收敛。
  \sigma_a=\inf\left\{\sigma\in\R:
  \int_0^\infty e^{-\sigma t}|f(t)|\,\mathrm dt<\infty\right\}.
 \]
-若集合非空，任意 $\operatorname{Re}s>\sigma_a$ 均绝对收敛；
-边界是否收敛必须单独讨论。$\sigma_a=-\infty$ 对应全平面绝对收敛。
+若集合非空，任意 $\operatorname{Re}s>\sigma_a$ 均绝对收敛：
+因为存在 $\sigma$ 属于该集合且 $\sigma<\operatorname{Re}s$，
+从而被积函数的模由 $e^{-\sigma t}|f(t)|$ 控制。
+若 $\operatorname{Re}s<\sigma_a$，则绝对收敛不成立。
+边界是否收敛必须单独讨论。$\sigma_a=-\infty$ 对应全平面绝对收敛；
+若定义集合为空，则取 $\sigma_a=+\infty$，
+此时没有绝对收敛的有限象变量。
 若取紧集 $K$ 位于该开半平面，选 $\sigma_0$ 严格小于
 $\min_{s\in K}\operatorname{Re}s$ 且仍大于 $\sigma_a$，
 则 $t^n e^{-(\operatorname{Re}s-\sigma_0)t}$ 一致有界。
@@ -3464,7 +3477,12 @@ $b<0$ 时需要知道原函数在负半轴的定义，不能直接使用单边�
  F(s)=\sum_{n=0}^\infty e^{-nsT}\int_0^T e^{-su}f(u)\,\mathrm du
  =\frac{\int_0^T e^{-su}f(u)\,\mathrm du}{1-e^{-sT}} .
 \]
-非零周期函数的绝对收敛横坐标为零。
+若 $\int_0^T|f(u)|\,\mathrm du>0$（即非几乎处处零），
+其绝对收敛横坐标恰为零：
+对实 $\sigma$，绝对积分等于
+$\int_0^T e^{-\sigma u}|f(u)|\,\mathrm du$ 乘以
+$\sum_{n=0}^\infty e^{-\sigma nT}$，后者仅在 $\sigma>0$ 收敛。
+若 $f$ 几乎处处为零，则变换恒零且全平面绝对收敛。
 其均值 $\bar f=T^{-1}\int_0^T f$ 满足
 $\lim_{s\downarrow0}sF(s)=\bar f$；
 这不意味着 $f(t)$ 在 $t\to\infty$ 有终值。
@@ -4269,11 +4287,33 @@ $\displaystyle f(0+)=\lim_{s\to+\infty}sF(s)$\\[3pt]
 $\displaystyle f(\infty)=\lim_{s\downarrow0}sF(s)$\\
 \hline
 \end{longtable}
-初值公式对正实 $s$ 作 $u=st$ 换元：
-$sF(s)=\int_0^\infty e^{-u}f(u/s)\,\mathrm du$，
-由控制收敛得结论（局部可积但非全局有界时可先切分远端）。
+初值公式须在有限右极限及绝对收敛条件下使用。
+设 $L=f(0+)$，取 $\eta>0$，使 $|f(t)-L|\le\varepsilon$
+于 $0<t<\eta$ 成立。选实 $\sigma_0$ 使
+$M=\int_0^\infty e^{-\sigma_0 t}|f(t)-L|\,\mathrm dt<\infty$，
+可取 $\sigma_0>\max(0,\sigma_a)$。
+对正实 $s>\sigma_0$，有
+\[
+ \begin{aligned}
+ |sF(s)-L|
+ &\le s\int_0^\eta e^{-st}|f(t)-L|\,\mathrm dt\\
+ &\quad+s\int_\eta^\infty e^{-st}|f(t)-L|\,\mathrm dt\\
+ &\le \varepsilon+ s e^{-(s-\sigma_0)\eta}M .
+ \end{aligned}
+\]
+第二项随 $s\to+\infty$ 趋零，再令 $\varepsilon\downarrow0$ 即证。
+这样无需假设 $f$ 在整个半轴上有界，
+也没有对 $f(u/s)$ 直接使用未经证明的统一控制函数。
 终值公式同样是 Abel 型必要结论：若 $f(t)\to L$，
-将积分在有限时间 $A$ 切分，有限段贡献趋零，远段与 $L$ 的误差任意小。
+则对任意 $\varepsilon>0$，可选 $A$ 使 $t>A$ 时 $|f(t)-L|<\varepsilon$。
+对正实 $s$，
+\[
+ |sF(s)-L|\le s\int_0^A |f(t)-L|\,\mathrm dt
+       +\varepsilon e^{-sA}.
+\]
+有限段积分由局部可积性保证有限；令 $s\downarrow0$ 再令
+$\varepsilon\downarrow0$ 即得终值公式。
+仅有象函数的极限并不推出时域极限存在。
 对严格真有理 $F$，若约分后 $sF(s)$ 的全部极点严格在左半平面，
 部分分式反演表明除常数外所有项均衰减，故终值存在并等于上述极限。
 若存在虚轴非零极点或右半平面极点，则不可无条件使用该判据。
@@ -4517,15 +4557,33 @@ $\sqrt{(r-s)/(2r^2)}$、$\sqrt{(r+s)/(2r^2)}$；
 第86项按原 OCR 的时域函数使用频移，得到表中分母；
 若原页实际是 $e^{-at/2}I_0(at/2)$，则原象函数
 $1/[\sqrt{s}\sqrt{s+a}]$ 才成立（$a>0$），两种不混同。
-第88项一般式可由 Bessel 生成函数提取系数，或对 $J_n$ 的递推式变换：
-令 $r=\sqrt{s^2+a^2}$、$q=(r-s)/a$，对 $a\ne0$，
+第88项的一般式可由递推严格推出。设实 $a\ne0$，
+先取正实 $s>0$，令 $r=\sqrt{s^2+a^2}$、$q=(r-s)/a$，
+$F_n(s)=\mathcal L[J_n(at)]$。
+第84项给 $F_0=1/r$。由第\ref{ch:series}章的生成函数
+$\exp[\tfrac{x}{2}(z-z^{-1})]=\sum_{n\in\mathbb Z}J_n(x)z^n$
+关于 $x$ 逐项微分（任意紧子环域上一致收敛），得到
+$2J_n'(x)=J_{n-1}(x)-J_{n+1}(x)$。
+特别地 $J_0'=-J_1$。由于整数阶 Bessel 函数在实轴上由积分表示有界，
+其导数也由递推有界，故拉普拉斯微分公式适用。
+利用 $J_0(0)=1$ 和 $J_n(0)=0$（$n\ge1$），
 \[
- \mathcal L[J_n(at)]=q^n/r .
+ F_1=\frac{1-sF_0}{a}=\frac qr,\qquad
+ F_{n+1}=F_{n-1}-\frac{2s}{a}F_n\quad(n\ge1).
 \]
-例如 $n=0$ 恢复第84项；递推或角度积分确定其余各项。
+而 $q^2+(2s/a)q-1=0$，故归纳得到
+\[
+ \boxed{\mathcal L[J_n(at)]=\frac{q^n}{r},\quad n\ge0.}
+\]
+两侧在 $\operatorname{Re}s>0$ 解析，按选定平方根支由恒等定理推广。
+取 $a=1$ 得第88项；若 $a=0$，应直接使用 $J_n(0)$，
+而不是除以零参数。
 第89项使用象函数积分性质，
 由 $q'(s)=-q/r$ 得 $\int_s^\infty q(v)^n/r(v)\,\mathrm dv=q(s)^n/n$；
-第87项是其 $n=1$ 再除以 $a$。
+第87项是其 $n=1$ 再除以 $a$：
+$q/a=(r-s)/a^2=1/(r+s)$。
+这也说明 $a\to0$ 的连续极限为 $1/(2s)$，
+与 $J_1(at)/(at)\to1/2$ 一致。
 第90项应使时域幂的指标与 Bessel 阶数一致。
 由定义展开，$t^{n/2}J_n(2\sqrt t)=\sum_{k\ge0}(-1)^kt^{k+n}/[k!(k+n)!]$，
 逐项变换即得 $s^{-n-1}e^{-1/s}$；
