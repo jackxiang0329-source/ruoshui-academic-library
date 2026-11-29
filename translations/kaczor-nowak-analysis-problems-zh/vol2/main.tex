@@ -1,0 +1,128 @@
+\documentclass[lang=cn,color=blue,openany,bibtex,math=cm]{elegantbook}
+\usepackage{amsmath,amssymb}
+\title{数学分析中的问题 II}
+\subtitle{连续性与微分}
+\author{Wieslawa J. Kaczor \quad Maria T. Nowak}
+\newcommand{\KExercise}[1]{\subsection*{#1}}
+\newcommand{\KSolution}{\par\noindent\textbf{解答.}\quad}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{极限与连续性}
+\section{I.1 函数的极限}
+\KExercise{I.1.1}
+求下列极限，或说明不存在（$\lfloor t\rfloor$ 为下取整）：
+\begin{align*}
+\text{(a)}&\ \lim_{x\to0}x\cos(1/x),&
+\text{(b)}&\ \lim_{x\to0}x\lfloor1/x\rfloor,\\
+\text{(c)}&\ \lim_{x\to0}\frac{x}{a}\lfloor b/x\rfloor\ (a,b>0),&
+\text{(d)}&\ \lim_{x\to0}\frac{\lfloor x\rfloor}{x},\\
+\text{(e)}&\ \lim_{x\to+\infty}x(\sqrt{x^2+1}-\sqrt[3]{x^3+1}),\\
+\text{(f)}&\ \lim_{x\to0}\frac{\cos((\pi/2)\cos x)}{\sin(\sin x)}.
+\end{align*}
+\KSolution (a) 由 $|x\cos(1/x)|\le |x|$，极限为零。
+
+(b) 对任意非零 $x$，令 $r=1/x-\lfloor1/x\rfloor\in[0,1)$，则 $x\lfloor1/x\rfloor=1-xr\to1$，不需按 $x$ 的符号分别乘不等式。
+
+(c) 同样设 $s=b/x-\lfloor b/x\rfloor\in[0,1)$，则 $(x/a)\lfloor b/x\rfloor=b/a-xs/a\to b/a$。
+
+(d) 当 $0<x<1$ 时商为零；当 $-1<x<0$ 时商为 $-1/x$，趋于正无穷。双侧极限不存在。
+
+(e) 分别有
+\[
+x(\sqrt{x^2+1}-x)=\frac{x}{\sqrt{x^2+1}+x}\to\frac12.
+\]
+置 $y=\sqrt[3]{x^3+1}$，则 $x(y-x)=x/(y^2+xy+x^2)\to0$，故所求为 $1/2$。
+
+(f) 分子等于 $\sin((\pi/2)(1-\cos x))$，而 $1-\cos x=O(x^2)$，分母 $\sin(\sin x)\sim x$。故商为 $O(|x|)$，极限为零。
+\KExercise{I.1.2}
+设 $a>0$，$f:(-a,a)\setminus\{0\}\to\mathbb R$。
+(a) 证明 $\lim_{x\to0}f(x)=l$ 当且仅当 $\lim_{x\to0}f(\sin x)=l$。
+(b) 证明前者推出 $\lim_{x\to0}f(|x|)=l$，逆命题是否成立？
+\KSolution (a) 正向由 $\sin x\to0$ 且充分小的非零 $x$ 有 $\sin x\ne0$。逆向对充分小的非零 $t$ 令 $x=\arcsin t$，则 $x\to0$ 且 $f(t)=f(\sin x)$，故极限为 $l$。
+(b) 由 $|x|\to0$ 及 $|x|>0$ 得正向。令 $f(t)=1$（$t>0$）及 $f(t)=-1$（$t<0$），则 $f(|x|)\equiv1$，而 $f$ 在零点没有双侧极限。
+\KExercise{I.1.3}
+设 $f:(-a,a)\setminus\{0\}\to(0,+\infty)$ 且
+\[
+\lim_{x\to0}(f(x)+1/f(x))=2.
+\]
+证明 $\lim_{x\to0}f(x)=1$。
+\KSolution 充分靠近零时 $f(x)+1/f(x)<3$，故 $0<f(x)<3$。利用
+\[
+(f(x)-1)^2=f(x)(f(x)+1/f(x)-2),
+\]
+右端趋于零，故 $|f(x)-1|\to0$。
+\KExercise{I.1.4}
+设 $f$ 定义于 $a$ 的去心邻域，且
+\[
+\lim_{x\to a}\left(f(x)+\frac1{|f(x)|}\right)=0.
+\]
+求 $\lim_{x\to a}f(x)$。
+\KSolution 式中分母要求 $f$ 在所考虑的去心邻域非零。若存在任意接近 $a$ 的点使 $f(x)>0$，则这些点上 $f(x)+1/f(x)\ge2$，与极限为零矛盾。因此充分靠近 $a$ 时 $f(x)<0$。令 $u=-f(x)>0$，则 $-u+1/u\to0$。又
+\[
+|u-1|=\frac{u}{u+1}|u-1/u|\le |u-1/u|\to0.
+\]
+故所求极限为 $-1$，无需预设其存在。
+\KExercise{I.1.5}
+设 $f$ 在 $[0,1]$ 上有界，$a,b>1$，且 $f(ax)=bf(x)$（$0\le x\le1/a$）。证明 $\lim_{x\to0^+}f(x)=f(0)$。
+\KSolution 取 $x=0$ 得 $(b-1)f(0)=0$，所以 $f(0)=0$。设 $|f|\le M$。对 $0<x<1$，取非负整数 $n$ 使 $a^{-n-1}<x\le a^{-n}$。逐次使用函数方程，得到 $f(x)=b^{-n}f(a^nx)$，且 $a^nx\le1$，故 $|f(x)|\le Mb^{-n}$。当 $x\to0^+$ 时 $n\to\infty$，所以 $f(x)\to0$。
+\KExercise{I.1.6}
+计算
+\begin{align*}
+\text{(a)}&\ \lim_{x\to0}x^2\sum_{j=1}^{\lfloor1/|x|\rfloor}j,\\
+\text{(b)}&\ \lim_{x\to0^+}x\sum_{j=1}^{k}\lfloor j/x\rfloor,\qquad k\in\mathbb N^*.
+\end{align*}
+\KSolution (a) 设 $N=\lfloor1/|x|\rfloor$。由 $1-|x|<|x|N\le1$ 可知 $|x|N\to1$，于是
+\[
+x^2\frac{N(N+1)}2
+=\frac{(|x|N)^2+x^2N}{2}\to\frac12.
+\]
+(b) 由 I.1.1(c) 可知每个 $x\lfloor j/x\rfloor\to j$，而 $k$ 固定，故极限为 $k(k+1)/2$。
+\KExercise{I.1.7}
+设 $P$ 为系数严格为正的多项式，求
+\[
+\lim_{x\to+\infty}\frac{\lfloor P(x)\rfloor}{P(\lfloor x\rfloor)}.
+\]
+\KSolution 若 $P$ 的次数 $d\ge1$，首项系数 $c_d>0$，则
+$P(x)/(c_dx^d)\to1$，$P(x)\to+\infty$，且 $\lfloor x\rfloor/x\to1$。将所求商分解为
+\[
+\frac{\lfloor P(x)\rfloor}{P(x)}
+\frac{P(x)}{c_dx^d}
+\frac{c_d\lfloor x\rfloor^d}{P(\lfloor x\rfloor)}
+\left(\frac{x}{\lfloor x\rfloor}\right)^d,
+\]
+四个因子均趋于一，故极限为一。若允许常数多项式 $P\equiv c>0$，则极限为 $\lfloor c\rfloor/c$，不一定等于一。译校注：题面未排除常数情形，故明确补列这一边界。
+\KExercise{I.1.8}
+举例说明 $\lim_{x\to0}(f(x)+f(2x))=0$ 不推出 $f$ 在零点有极限。若另有 $\varphi(x)\le f(x)$ 在零点去心邻域内成立且 $\varphi(x)\to0$，证明 $f(x)\to0$。
+\KSolution 对 $x\ne0$ 令 $f(x)=\cos(\pi\log_2|x|)$，则 $f(2x)=-f(x)$，但沿 $x=2^{-2n}$ 与 $x=2^{-2n-1}$ 的值分别为 $1$ 与 $-1$。
+在附加假设下，令 $g(x)=f(x)+f(2x)$，则
+\[
+\varphi(x)\le f(x)=g(x)-f(2x)\le g(x)-\varphi(2x).
+\]
+左右两端均趋于零，由夹逼定理即得结论。
+\KExercise{I.1.9}
+(a) 构造 $f$ 使 $f(x)f(2x)\to0$，但 $f(x)$ 在零点无极限。
+(b) 若在零点去心邻域有
+\[
+f(x)\ge |x|^\alpha,\qquad
+f(x)f(2x)\le |x|,\quad \frac12<\alpha<1,
+\]
+证明 $f(x)\to0$。
+\KSolution (a) 对 $x\ne0$ 令 $f(x)$ 在 $\lfloor\log_2|x|\rfloor$ 为偶数时取一，在奇数时取零。因为 $\lfloor\log_2|2x|\rfloor=\lfloor\log_2|x|\rfloor+1$，乘积恒为零。两列 $2^{-2n},2^{-2n-1}$ 上函数值不同，故无极限。
+(b) 充分靠近零时 $f(2x)\ge 2^\alpha|x|^\alpha>0$，所以
+\[
+0\le f(x)\le2^{-\alpha}|x|^{1-\alpha}\to0.
+\]
+这里使用了 $\alpha<1$；原题更强的下限条件自然满足。
+\KExercise{I.1.10}
+设 $\alpha\in\mathbb R$，且对任意 $a>0$ 有
+\[
+\lim_{x\to+\infty}\frac{f(ax)}{x^\alpha}=g(a).
+\]
+证明存在常数 $c$ 使 $g(a)=ca^\alpha$。
+\KSolution 令 $c=g(1)$。对固定 $a>0$，代换 $t=ax$，当 $x\to+\infty$ 时 $t\to+\infty$，且 $x^\alpha=(t/a)^\alpha$。于是
+\[
+g(a)=a^\alpha\lim_{t\to+\infty}\frac{f(t)}{t^\alpha}=a^\alpha c.
+\]
+\end{document}
