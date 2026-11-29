@@ -977,320 +977,95 @@ EK=N\frac{r(r-1)}{2N(2N-1)}
 
 \subsection*{习题5.4}
 
-1. 假设随机变量 \(\xi\) 与 \(\eta\) 独立，皆服从参数为 \(p\) 的几何分布 \(G(p)\) ，求条件概率 \(P\{\xi = k \mid \xi + \eta = m\}\) 与条件期望 \(E(\xi \mid \xi + \eta = m)\) .
+\noindent\textbf{1.} 独立同服从几何分布 $G(p)$ 的 $X,Y$，求给定 $X+Y=m$ 时 $X$ 的条件分布及期望。
 
-解 注意到 \(\xi + \eta\) 服从参数为 2, p 的负二项分布, 有
+解：按本书从1开始的等待次数约定，$P(X=k)=pq^{k-1}$（$k\ge1,q=1-p$）。当 $0<p<1,m\ge2$ 时，各 $1\le k\le m-1$ 对应的联合概率均为 $p^2q^{m-2}$，故
+\[
+P(X=k\mid X+Y=m)=\frac1{m-1},\quad k=1,\ldots,m-1,
+\qquad E(X\mid X+Y=m)=m/2.
+\]
+若采用从0开始的失败次数约定，条件支持为 $0,\ldots,m$、概率 $1/(m+1)$，期望仍为 $m/2$。$p=1$ 时仅实际取值的和可条件化。
 
+\noindent\textbf{2.} 联合密度 $\lambda^2e^{-\lambda x}$ 于 $0<y<x$，求 $E(X\mid Y=y)$（$y>0,\lambda>0$）。
 
-\begin{equation*}
-\begin{array}{r l} P \{\xi = k \mid \xi + \eta = m \} & = \frac {P \{\xi = k \} P \{\eta = m - k \}}{P \{\xi + \eta = m \}} \\ & = \frac {q ^ {k - 1} p \cdot q ^ {m - k - 1} p}{C _ {m - 1} ^ {1} p ^ {2} q ^ {m - 2}} = \frac {1}{m - 1}. \end{array}
-\end{equation*}
+解：$f_Y(y)=\int_y^\infty\lambda^2e^{-\lambda x}dx=\lambda e^{-\lambda y}$，所以条件密度为 $\lambda e^{-\lambda(x-y)}$（$x>y$）。即给定 $Y=y$ 后 $X-y$ 服从率 $\lambda$ 的指数分布，故 $E(X\mid Y=y)=y+1/\lambda$。
 
+\noindent\textbf{3.} $X\sim N(0,1)$，$Y$ 等概率取 $\pm1$，令 $Z=XY$，求 $Z$ 的分布并讨论 $X,Z$ 的相关与独立。
 
-由于几何分布 \(G(p)\) 的最小值为 1，所以在 \(\xi + \eta = m\) 的条件下， \(\xi\) 只能取 \(1, 2, \cdots, m - 1\) 等值。于是
+解：原题没有明确 $X,Y$ 独立；若补充该条件，则由符号对称性 $Z\sim N(0,1)$。此时 $EX=EZ=0$ 且 $E(XZ)=E(X^2Y)=EX^2EY=0$，故不相关。然而 $|X|=|Z|$ 几乎处处，若独立则 $|X|,|Z|$ 也独立，取概率严格介于0与1的事件 $\{|X|\le1\}$ 会得到 $P(A)=P(A)^2$ 的矛盾，因此不独立。若不补充独立性，结论不成立：令 $Y$ 为 $X$ 的符号，则 $Y$ 仍等概率取 $\pm1$，但 $Z=|X|$ 并非标准正态。原件待核。
 
+\noindent\textbf{4.} 矿工每次在三个通道中独立等概率选择：第一条2小时到安全地带，第二、三条分别3、5小时返回起点，求总时间的期望。
 
-\begin{equation*}
-\begin{array}{r l} E (\xi \mid \xi + \eta = m) & = \sum_ {k = 1} ^ {m - 1} k P \{\xi = k \mid \xi + \eta = m \} \\ & = \frac {1}{m - 1} \sum_ {k = 1} ^ {m - 1} k = \frac {m}{2}. \end{array}
-\end{equation*}
+解：尝试次数 $N$ 服从成功率 $1/3$ 的几何分布，$EN=3$，总时间 $T\le5N$，因此 $ET<\infty$，可合法使用递推。设 $m=ET$，按首次选择条件化，
+\[
+m=\tfrac13\cdot2+\tfrac13(3+m)+\tfrac13(5+m),
+\quad m=10.
+\]
+即平均10小时。若选择策略随历史变化且不再均匀，须另建模型。
 
+\noindent\textbf{5.} 雌虫数 $N\sim\operatorname{Pois}(\lambda)$，每只产卵数的期望为 $\mu$，与 $N$ 独立；卵孵化概率为 $p$，求下一代幼虫总数的期望。
 
-注 在 \(\xi + \eta = m\) 下 \(\xi\) 的条件分布是 m - 1 个点 \(k = 1, 2, \cdots, m - 1\) 上的均匀分布.
+解：设 $M_i$ 是第 $i$ 只雌虫产卵数，给定 $N$ 时各 $EM_i=\mu$。总卵数 $S=\sum_{i=1}^NM_i$ 满足 $E(S\mid N)=N\mu$，故 $ES=\lambda\mu$。给定卵数 $S$，幼虫总数 $L$ 的条件期望为 $pS$，故
+\[
+EL=pES=p\lambda\mu.
+\]
+计算均值无需各雌虫的产卵数相互独立，但需保证给定 $N$ 后的均值与题设一致。
 
-2. 已知随机向量 \((\xi, \eta)\) 的联合密度为
+\noindent\textbf{6.} 若 $X$ 有偶密度且 $EX^2<\infty$，证明 $X,|X|$ 不相关而不独立。
 
+解：$EX=0$，$X|X|$ 是奇函数且绝对值为 $X^2$，可积，因此 $E(X|X|)=0$。由绝对连续性，$X$ 与 $|X|$ 都非退化，方差正且有限，故相关系数为0。但 $|X|$ 是 $X$ 的可测函数；若二者独立，则 $|X|$ 与自身独立，所有由其生成的事件概率均为0或1，迫使其几乎处处常值。绝对连续分布不可能集中在 $\{-c,c\}$，矛盾。
 
-\begin{equation*}
-p (x, y) = \left\{ \begin{array}{l l} \lambda^ {2} \mathrm{e} ^ {- \lambda x}, & 0 <   y <   x, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
+\noindent\textbf{7.} $X_1\sim U(0,1)$，给定 $X_{i-1}=x$ 时 $X_i\sim U(x,x+1)$（$i=2,\ldots,n$），求 $EX_n$。
 
+解：条件期望为 $E(X_i\mid X_{i-1})=X_{i-1}+1/2$，且 $0\le X_i\le i$ 几乎处处，保证可积。取全期望得 $EX_i=EX_{i-1}+1/2$，初值 $EX_1=1/2$，故 $EX_n=n/2$。无需额外假设所有增量相互独立。
 
-求 \(E(\xi \mid \eta = y)(y > 0)\) .
+\noindent\textbf{8.} $X,Y$ 独立同分布且取非负整数，证明给定 $X+Y=n$ 时两者的条件期望相同。
 
-解 先求 \(\eta\) 的边缘密度函数, 当 y > 0 时,
+解：仅在 $P(X+Y=n)>0$ 时条件期望由普通条件概率确定。令 $p_k=P(X=k)=P(Y=k)$，则
+\[
+E(X\mid X+Y=n)=
+\frac{\sum_{k=0}^n k p_kp_{n-k}}{\sum_{k=0}^n p_kp_{n-k}}.
+\]
+以 $k\mapsto n-k$ 换元，等于 $E(Y\mid X+Y=n)$。两期望相加等于 $n$，所以各为 $n/2$。原题的任意 $n$ 需加正概率条件。
 
+\noindent\textbf{9.} 独立同分布且可积的 $X,Y$，证明 $E(X\mid\sigma(X+Y))=E(Y\mid\sigma(X+Y))=(X+Y)/2$ 几乎处处。
 
-\begin{equation*}
-p _ {2} (y) = \int_ {y} ^ {\infty} \lambda^ {2} \mathrm{e} ^ {- \lambda x} \mathrm{d} x = \lambda \mathrm{e} ^ {- \lambda y}.
-\end{equation*}
+解：记 $S=X+Y,\mathcal G=\sigma(S)$。对任意 $A\in\mathcal G$，存在 Borel 集 $B$ 使 $A=\{S\in B\}$。由于 $(X,Y)$ 与 $(Y,X)$ 同分布，
+$E(X\mathbf1_A)=E(Y\mathbf1_A)$。由条件期望的积分刻画与几乎处处唯一性，两条件期望相等。其和为 $E(S\mid\mathcal G)=S$，故各为 $S/2$。证明实际只需交换性及可积性，不必独立。
 
+\noindent\textbf{10.} 对 $X\in L^2$，证明全方差公式。
 
-所以， \(\xi\) 的条件密度函数为：当 \(y > 0\) 时，
+解：令 $M=E(X\mid\mathcal G)$，条件 Jensen 不等式给出 $EM^2\le EX^2$，故 $M\in L^2$。展开 $(X-M)^2$ 并利用条件期望性质，
+\[
+E[(X-M)^2\mid\mathcal G]=E(X^2\mid\mathcal G)-M^2.
+\]
+取期望，再加上 $\operatorname{Var}(M)=EM^2-(EX)^2$，得
+\[
+\operatorname{Var}(X)=E[\operatorname{Var}(X\mid\mathcal G)]
++\operatorname{Var}(E(X\mid\mathcal G)).
+\]
+可积性保证各项有限。交叉项消失也可解释为 $L^2$ 正交投影。
 
+\noindent\textbf{11.} 在 $[0,1]$ 的 Lebesgue 概率空间上，$X(\omega)=\omega$。$\mathcal G$ 由 $A=[0,1/2]$ 生成，$\mathcal H$ 由四个等长区间 $[0,1/4),[1/4,1/2),[1/2,3/4),[3/4,1]$ 生成。求条件期望并验证平滑公式。
 
-\begin{equation*}
-p _ {1} (x \mid y) = \frac {\lambda^ {2} \mathrm{e} ^ {- \lambda x}}{\lambda \mathrm{e} ^ {- \lambda y}} = \lambda \mathrm{e} ^ {- \lambda x} \mathrm{e} ^ {\lambda y} \quad (x > y).
-\end{equation*}
-
-
-于是当 \(y > 0\) 时，
-
-
-\begin{equation*}
-E (\xi \mid \eta = y) = e ^ {\lambda y} \int_ {y} ^ {\infty} \lambda x e ^ {- \lambda x} d x = y + \frac {1}{\lambda}.
-\end{equation*}
-
-
-3. 设 \(Z = XY\) , 其中 \(X \sim N(0, 1^2)\) , \(P\{Y = 1\} = P\{Y = -1\} = 1/2\) . 求随机变量 \(Z\) 的分布, 并证明 \(X\) 与 \(Z\) 不相关, 但是不独立.
-
-解 设标准正态分布的分布函数为 \(\Phi(x)\) . 则
-
-
-\begin{equation*}
-\begin{array}{r l} P \{Z \leqslant z \} & = P \{Y = 1 \} P \{X \leqslant z \} + P \{Y = - 1 \} P \{- X \leqslant z \} \\ & = \frac {1}{2} P \{X \leqslant z \} + \frac {1}{2} P \{X \geqslant - z \} \\ & = \frac {1}{2} \Phi (z) + \frac {1}{2} [ 1 - \Phi (- z) ] \\ & = \frac {1}{2} \Phi (z) + \frac {1}{2} \Phi (z) = \Phi (z). \end{array}
-\end{equation*}
-
-
-所以 Z 仍服从标准正态分布 \(N(0,1)\) .
-
-又因为
-
-
-\begin{equation*}
-\operatorname{Cov} (X, Z) = E (X Z) = \frac {1}{2} E X ^ {2} + \frac {1}{2} E (- X) ^ {2} = 0,
-\end{equation*}
-
-
-所以 X 与 Z 不相关.
-
-研究 \(X\) 与 \(Z\) 的独立性. 设 \(x < z\) , 则
-
-
-\begin{equation*}
-\begin{array}{r l} P \{Z \leqslant z, X \leqslant x \} & = \frac {1}{2} P \{X \leqslant z, X \leqslant x \} + \frac {1}{2} P \{- X \leqslant z, X \leqslant x \} \\ & = \frac {1}{2} P \{X \leqslant z \wedge x \} + \frac {1}{2} P (\{X \geqslant - z \} \cap \{X \leqslant x \}) \\ & = \frac {1}{2} P \{X \leqslant x \} + \frac {1}{2} P \{- z \leqslant X \leqslant x \} \\ & = P \{X \leqslant x \} - \frac {1}{2} P \{X <   - z \} \\ & \neq P \{Z \leqslant z \} P \{X \leqslant x \}. \end{array}
-\end{equation*}
-
-
-所以 \(X\) 与 \(Z\) 不独立.
-
-4. 一个矿工困在矿井中,他面前有三个通道,沿第一个通道要走2个小时可到达安全地带,沿第二个通道走3个小时又回到原处,沿第三个通道走5个小时也回到原处.由于紧张,他总是等可能地选择一个通道,求该矿工要到达安全地带平均要多少小时.
-
-解 设该矿工到达安全地带所需的时间为 \(\xi\) ，又设 \(X\) 表示该矿工选择的地道标号，则由全期望公式得
-
-
-\begin{equation*}
-\begin{array}{r l} E \xi & = P \{X = 1 \} E \{\xi \mid X = 1 \} \\ & + P \{X = 2 \} E \{\xi \mid X = 2 \} + P \{X = 3 \} E \{\xi \mid X = 3 \} \\ & = \frac {1}{3} (E \{\xi \mid X = 1 \} + E \{\xi \mid X = 2 \} + E \{\xi \mid X = 3 \}) \\ & = \frac {1}{3} (2 + 3 + E \xi + 5 + E \xi) = \frac {1}{3} (1 0 + 2 E \xi). \end{array}
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-E \xi - \frac {2}{3} E \xi = \frac {1 0}{3}, \quad E \xi = 1 0.
-\end{equation*}
-
-
-5. 在一地区某种昆虫的雌虫数目 \(N\) 服从泊松分布 \(P(\lambda)\) , 每只雌虫产卵数 \(M\) 是一个随机变量, 与 \(N\) 独立, 且 \(EM = \mu\) , 每个卵独立孵化, 能孵成幼虫的概率为 \(p(0 < p < 1)\) , 试求该地区下一代昆虫的平均数目.
-
-解 设 \(\xi\) 是该地区下一代昆虫的数目, \(\eta\) 是一个雌虫产生的下一代昆虫数目. 若一个雌虫产生卵数 \(M = k\) , 则能孵成幼虫的数目服从二项分布 \(B(k, p)\) , 其均值为 \(kp\) , 所以 \(E(\eta \mid M = k) = kp\) . 根据全期望公式, 有
-
-
-\begin{equation*}
-E (\eta) = \sum_ {k = 0} ^ {\infty} P \{M = k \} E (\eta \mid M = k) = \sum_ {k = 0} ^ {\infty} P \{M = k \} k p = p \mu .
-\end{equation*}
-
-
-同样根据全期望公式以及泊松分布的期望数可得
-
-
-\begin{equation*}
-\begin{array}{r l} E (\xi) & = \sum_ {i = 0} ^ {\infty} P \{N = i \} E (\xi \mid N = i) \\ & = \sum_ {i = 0} ^ {\infty} P \{N = i \} E (\eta_ {1} + \dots + \eta_ {i}) \\ & = \sum_ {i = 0} ^ {\infty} P \{N = i \} i p _ {\mu} = p \lambda_ {\mu}. \end{array}
-\end{equation*}
-
-
-6. 若随机变量 \(\xi\) 的密度函数是偶函数, 且 \(E(\xi^2) < \infty\) , 试证明 \(|\xi|\) 与 \(\xi\) 不相关, 但它们不独立.
-
-证 由于 \(\xi\) 的密度函数 \(p(x)\) 是偶函数, 则 \(xp(x)\) 与 \(x \mid x \mid p(x)\) 必是奇函数. 于是
-
-
-\begin{equation*}
-E \xi = \int_ {- \infty} ^ {\infty} x p (x) \mathrm{d} x = 0.
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Cov} (\xi , | \xi |) = E \xi | \xi | = \int_ {- \infty} ^ {\infty} x | x | p (x) d x = 0.
-\end{equation*}
-
-
-所以 \(\xi\) 与 \(|\xi|\) 不相关.
-
-因为 \(\xi\) 是连续随机变量，总存在 \(x > 0\) 。使得 \(P\{\xi \leqslant x\} < 1\) 。对此 \(x\) ，任取 \(0 < y < x\) ，则
-
-
-\begin{equation*}
-\begin{array}{r l} P \{\xi \leqslant x, | \xi | \leqslant y \} & = P \{\xi \leqslant x, - y \leqslant \xi \leqslant y \} \\ & = P \{- y \leqslant \xi \leqslant y \} \\ & = P \{| \xi | \leqslant y \} > P \{\xi \leqslant x \} P \{| \xi | \leqslant y \}. \end{array}
-\end{equation*}
-
-
-所以 \(\xi\) 与 \(|\xi|\) 不独立.
-
-7. 假设随机变量 \(\xi_{1}\) 在 \([0,1]\) 上有均匀分布， \(\xi_{i}\) 在 \([\xi_{i-1},\xi_{i-1}+1]\) 上有均匀分布，其中 \(i=2,3,\cdots,n\) 。求 \(E\xi_{n}\) 。
-
-解 由题设条件可知
-
-
-\begin{equation*}
-E (\xi_ {i} \mid \xi_ {i - 1}) = \xi_ {i - 1} + \frac {1}{2} (i = 2, 3, \dots , n - 1), E (\xi_ {1}) = \frac {1}{2}.
-\end{equation*}
-
-
-于是重复应用重期望公式可得
-
-
-\begin{equation*}
-\begin{array}{r l} E \xi_ {n} & = E (E (\xi_ {n} \mid \xi_ {n - 1})) = E \left(\xi_ {n - 1} + \frac {1}{2}\right) = E (\xi_ {n - 1}) + \frac {1}{2} \\ & = E (E (\xi_ {n - 1} \mid \xi_ {n - 2})) + \frac {1}{2} = E (\xi_ {n - 2}) + \frac {2}{2} \\ & \dots \dots \\ & = E (E (\xi_ {2} \mid \xi_ {1})) + \frac {n - 2}{2} = E (\xi_ {1}) + \frac {n - 1}{2} = \frac {n}{2}. \end{array}
-\end{equation*}
-
-
-8. 设 \(\xi\) 与 \(\eta\) 是取非负整数值的随机变量, 且它们独立同分布. 试证: 对于任意非负整数 \(n\) 都有
-
-
-\begin{equation*}
-E (\xi \mid \xi + \eta = n) = E (\eta \mid \xi + \eta = n).
-\end{equation*}
-
-
-证 因为 \(\xi\) 与 \(\eta\) 独立同分布, 则对任意 \(0 \leqslant k \leqslant n\) 皆有
-
-
-\begin{equation*}
-\begin{array}{r l} P \{\xi = k \mid \xi + \eta = n \} & = \frac {P \{\xi = k , \xi + \eta = n \}}{P \{\xi + \eta = n \}} \\ & = \frac {P \{\xi = k \} P \{\eta = n - k \}}{P \{\xi + \eta = n \}} \\ & = \frac {\eta \{\xi = k \} P \{\xi = n - k \}}{P \{\xi + \eta = n \}} \\ & = P \{\eta = k \mid \xi + \eta = n \}. \end{array}
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{r l} E (\xi \mid \xi + \eta = n) & = \sum_ {k = 0} ^ {n} k P \{\xi = k \mid \xi + \eta = n \} \\ & = \sum_ {k = 0} ^ {n} k P \{\eta = k \mid \xi + \eta = n \} \\ & = E (\eta \mid \xi + \eta = n). \end{array}
-\end{equation*}
-
-
-9. 设 \(\xi\) 与 \(\eta\) 是独立同分布的随机变量, 且 \(E|\xi| < \infty\) . 又设 \(\xi + \eta\) 生成的 \(\sigma\) 域为 \(\sigma(\xi + \eta)\) , 试证:
-
-
-\begin{equation*}
-E (\xi \mid \sigma (\xi + \eta)) = E (\eta \mid \sigma (\xi + \eta)) = \frac {\xi + \eta}{2} \quad (\text { a   .   s   . }).
-\end{equation*}
-
-
-(提示:直接应用下述结论:对任何 \(A \in \sigma(\xi + \eta)\) ，都有 \(E\xi I_{A} = E\eta I_{A}\) . 这个结论是第8题的推广.)
-
-证 因为 \(\xi + \eta\) 关于域 \(\sigma(\xi + \eta)\) 可测，所以
-
-
-\begin{equation*}
-E (\xi + \eta \mid \sigma (\xi + \eta)) = \xi + \eta \quad (a. s.).
-\end{equation*}
-
-
-又因 \(E(\xi \mid \sigma (\xi +\eta))\) 与 \(E(\eta \mid \sigma (\xi +\eta))\) 皆关于 \(\sigma (\xi +\eta)\) 可测，且对任何 \(A\in \sigma (\xi +\eta)\) 都有 \(E\xi I_{A} = E\eta I_{A}\) ，那么
-
-
-\begin{equation*}
-\int_ {A} E (\xi \mid \sigma (\xi + \eta)) \mathrm{d} P = \int_ {A} \xi \mathrm{d} P = \int_ {A} \eta \mathrm{d} P = \int_ {A} E (\eta \mid \sigma (\xi + \eta)).
-\end{equation*}
-
-
-根据条件期望的定义， \(E(\xi \mid \sigma (\xi +\eta))\) 与 \(E(\eta \mid \sigma (\xi +\eta))\) 都可以作为 \(\xi\) 或 \(\eta\) 的条件期望，所以 \(E(\xi \mid \sigma (\xi +\eta)) = E(\eta \mid \sigma (\xi +\eta))(a.s.)\) .于是
-
-
-\begin{equation*}
-\begin{array}{r l} E (\xi + \eta \mid \sigma (\xi + \eta)) & = E (\xi \mid \sigma (\xi + \eta)) + E (\eta \mid \sigma (\xi + \eta)) \\ & = 2 E (\xi \mid \sigma (\xi + \eta)) \quad \text {(a.s.)}. \end{array}
-\end{equation*}
-
-
-这就证明了 \(E(\xi \mid \sigma (\xi +\eta)) = \frac{\xi + \eta}{2} = E(\eta \mid \sigma (\xi +\eta))(a.s.)\) 
-
-10. 随机变量 \(D(\xi \mid \mathcal{G}) = E[(\xi - E(\xi \mid \mathcal{G}))^2 \mid \mathcal{G}]\) 称为 \(\pmb{\xi}\) 关于 \(\sigma\) 域 \(\mathcal{G}\) 的条件方差，证明：
-
-
-\begin{equation*}
-D \xi = E D (\xi \mid \mathscr {G}) + D E (\xi \mid \mathscr {G}).
-\end{equation*}
-
-
-证 注意到 \(E[E(\xi \mid \mathcal{G}) = E\xi\) ，所以
-
-
-\begin{equation*}
-E [ E (\xi \mid \mathcal {G}) - E \xi ] ^ {2} = D E (\xi \mid \mathcal {G}).
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{r l} & D (\xi \mid \mathcal {G}) \\ & = E [ (\xi - E (\xi \mid \mathcal {G})) ^ {2} \mid \mathcal {G} ] \\ & = E \{[ (\xi - E \xi) - (E (\xi \mid \mathcal {G}) - E \xi) ] ^ {2} \mid \mathcal {G} \} \\ & = E \{(\xi - E \xi) ^ {2} \mid \mathcal {G} \} - 2 E \{(\xi - E \xi) (E (\xi \mid \mathcal {G} - E \xi) \mid \mathcal {G} \} + [ E (\xi \mid \mathcal {G}) - E \xi ] ^ {2} \\ & = E \{(\xi - E \xi) ^ {2} \mid \mathcal {G} \} - 2 (E (\xi \mid \mathcal {G}) - E \xi) E [ (\xi - E \xi) \mid \mathcal {G} ] + [ E (\xi \mid \mathcal {G}) - E \xi ] ^ {2} \\ & = E \{(\xi - E \xi) ^ {2} \mid \mathcal {G} \} - [ E (\xi \mid \mathcal {G}) - E \xi ] ^ {2}. \end{array}
-\end{equation*}
-
-
-两端分别求数学期望,有
-
-
-\begin{equation*}
-E D (\xi \mid \mathcal {G}) = D \xi - D E (\xi \mid \mathcal {G}).
-\end{equation*}
-
-
-移项即得所证.
-
-11. 设 \(\Omega = [0,1]\) , \(\mathcal{F}\) 由区间 \([0,1]\) 上的全体勒贝格可测集组成, \(P\) 是 \([0,1]\) 上的勒贝格测度. 令 \(A = [0,1/2]\) , \(\mathcal{G}\) 是由 \(A\) 生成的子 \(\sigma\) 域, \(\xi = \omega (\omega \in [0,1])\) . 写出随机变量 \(E(\xi | \mathcal{G})\) 的表达式, 并图示之.
-
-又若 \(A_{1} = [0,1 / 4),A_{2} = [1 / 4,1 / 2),A_{3} = [1 / 2,3 / 4),A_{3} = [3 / 4,1]\) 是 \(\Omega\) 的一个分割， \(\mathcal{H}\) 是由此分割生成的子 \(\sigma\) 域，写出 \(E(\xi \mid \mathcal{H})\) 的表达式，并验证平滑性公式：
-
-
-\begin{equation*}
-E (E (\xi \mid \mathcal {H}) \mid \mathcal {G}) = E (\xi \mid \mathcal {G}), \quad E (E (\xi \mid \mathcal {G}) \mid \mathcal {H}) = E (\xi \mid \mathcal {G}).
-\end{equation*}
-
-
-解 根据条件数学期望在原子上的表达式可知, 在 A 上,
-
-
-\begin{equation*}
-E (\xi \mid \mathcal {G}) = \frac {1}{P (A)} \int_ {A} \xi \mathrm{d} P = \frac {1}{\frac {1}{2}} \frac {1}{8} = \frac {1}{4}, \quad \omega \in A.
-\end{equation*}
-
-
-在 \(\overline{A}\) 上，
-
-
-\begin{equation*}
-E (\xi \mid \mathcal {G}) = \frac {1}{P (\overline {{{A}}})} \int_ {\overline {{{A}}}} \xi \mathrm{d} P = \frac {1}{\frac {1}{2}} \frac {3}{8} = \frac {3}{4}, \quad \omega \in \overline {{{A}}}.
-\end{equation*}
-
-
-于是条件期望的表达式为
-
+解：有限分割的条件期望在每个原子上等于该原子的平均值。于是可选
+\[
+E(X\mid\mathcal G)=
+\begin{cases}1/4,&0\le\omega\le1/2,\\3/4,&1/2<\omega\le1.\end{cases}
+\]
+$\mathcal H$ 的四原子上分别取 $1/8,3/8,5/8,7/8$，即四级阶梯函数。
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/47322216cfa9039114708b0de797327de4968b1d5cefa37f9ab7ff5762c1db54.jpg}{MinerU 原始图像链接}]}
 
+须注意原题两种分割对单点 $1/2$ 的归属不同，按原样 $\mathcal G$ 不严格包含于 $\mathcal H$；但在零测集意义下它们等价于嵌套分割。把前两原子的平均值再平均，得 $1/4$；把后两原子的平均值再平均，得 $3/4$。故
+\[
+E(E(X\mid\mathcal H)\mid\mathcal G)=E(X\mid\mathcal G)\quad\text{a.s.}
+\]
+而 $E(X\mid\mathcal G)$ 有 $\mathcal H$ 可测的几乎处处相等版本，故
+\[
+E(E(X\mid\mathcal G)\mid\mathcal H)=E(X\mid\mathcal G)\quad\text{a.s.}
+\]
+若将 $A$ 改为 $[0,1/2)$，两代数严格嵌套，可直接用塔式性质。原题重复标号 $A_3$ 改为 $A_4$。
 
-
-图5.3
-
-
-
-\begin{equation*}
-E (\xi \mid \mathcal {G}) = \frac {1}{4} I _ {A} + \frac {3}{4} I _ {\overline {{A}}}.
-\end{equation*}
-
-
-其图像如图 5.3 所示.
-
-同理, \(E(\xi \mid \mathcal{H})\) 的表达式为
-
-
-\begin{equation*}
-E (\xi \mid \mathcal {H}) = \frac {1}{8} I _ {A _ {1}} + \frac {3}{8} I _ {A _ {2}} + \frac {5}{8} I _ {A _ {3}} + \frac {7}{8} I _ {A _ {4}}.
-\end{equation*}
-
-
-平滑性显然.
 
 \section*{§ 5.3 综合练习题}
 
