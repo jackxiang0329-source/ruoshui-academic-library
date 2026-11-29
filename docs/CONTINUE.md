@@ -26,6 +26,10 @@
 
 [代数与分析第2版](../translations/balac-sturm-algebre-analyse-zh/)已合并六份来源，写入第1章核心正文与第2章8道编号题详解。下一断点：第1章全文补漏及第2章2.1起理论正文；之后推进第3章。不重新归档。[质检台账](../translations/balac-sturm-algebre-analyse-zh/progress.md)保留未编译和原图待核状态。
 
+## Balac–Chupin 大二分析与代数教材（2026-11-29）
+
+[配套大二教材](../translations/balac-chupin-analyse-algebre-zh/)六份来源按13章合并为五组，第一章核心正文及16道编号习题详解已提交。下一断点：第一章理论、原解、例证与 Maple 算例补漏；第2章函数列从1–200文件2653行继续。不重复录入已有题号。[质检台账](../translations/balac-chupin-analyse-algebre-zh/progress.md)记录原图与正式编译待核项。
+
 ## 当前考研真题
 
 截至 2026-11-22，**3,003 个原书来源一级题号**，其中博士家园 **1,044**（中科院 149，其他高校 895）；另有 24 道原创拓展题，不混入原书数量。博士家园 938 页合订 PDF 的 **15 个来源页段均已完成页码遍历和去重索引**，并非所有残缺题面、匿名习题和证明都已经彻底验收。[完整的 15 批索引](BOSHI_15_PASS_SOURCE_LEDGER.md)保留可追溯页码。
