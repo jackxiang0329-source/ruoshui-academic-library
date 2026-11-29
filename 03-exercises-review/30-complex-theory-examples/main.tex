@@ -1,6 +1,9 @@
 \documentclass[UTF8,11pt,openany,fontset=fandol]{ctexbook}
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\ctexset{paragraph={runin=false,beforeskip=1ex plus .3ex,afterskip=.45ex,format=\normalfont\normalsize\bfseries}}
+\setlength{\emergencystretch}{2em}
 \usepackage[colorlinks=true,linkcolor=black]{hyperref}
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
 \allowdisplaybreaks[2]
@@ -16,39 +19,554 @@
 
 \chapter{复数与复变函数}
 \section{复数及其运算}
-设 $z=re^{\ii\theta}$，当 $z\ne0$ 时 $r>0$；
-主辐角选在 $(-\pi,\pi]$，其他辐角相差 $2\pi$ 的整数倍。
+% source.md 第一章 §1，例1--14
+设 $z=x+\ii y$，$|z|=\sqrt{x^2+y^2}$，$\bar z=x-\ii y$。
+非零复数的指数表示为 $z=re^{\ii\theta}$，$r>0$，
+本文统一取主辐角 $\operatorname{Arg}z\in(-\pi,\pi]$；
+全部辐角为 $\operatorname{Arg}z+2k\pi$。
+乘除法的辐角运算是模 $2\pi$ 的关系，模的乘除公式则是严格等式。
+零的辐角无定义；负整数幂只对非零底数定义。
+由 De Moivre 公式，$z^m=a\ne0$ 的全部根为
+$|a|^{1/m}\exp[\ii(\arg a+2k\pi)/m]$，$0\le k<m$。
+若 $a=0$，只有零根（重数 $m$）。
+实部及虚部不等式、三角不等式和反三角不等式均由
+$|z|^2=z\bar z$ 与 $\operatorname{Re}z\le|z|$ 推出。
+
+\subsection{例题及证明}
+\paragraph{例1　三角式与指数式}
+前四个数的模与主辐角依次为
+$(\sqrt2,\pi/4),(4,5\pi/6),(\sqrt2,-3\pi/4),(4,-\pi/6)$。
+将每组 $(r,\theta)$ 代入 $r(\cos\theta+\ii\sin\theta)=re^{\ii\theta}$，
+即得所求。第五个数
 \[
-|z_1z_2|=|z_1||z_2|,\qquad |z_1/z_2|=|z_1|/|z_2|\quad(z_2\ne0).
+ 1-\cos t+\ii\sin t=2\sin(t/2)e^{\ii(\pi-t)/2}.
 \]
-非零复数的乘除法分别对应辐角相加、相减，取主值时须规范化。
-\section{例题第1—7题}
-% 分卷3第1060—1390行
-\paragraph{例1} 五个数的指数形式为
-\begin{gather*}
-\sqrt2 e^{\pi\ii/4},\quad 4e^{5\pi\ii/6},\quad
-\sqrt2e^{-3\pi\ii/4},\quad 4e^{-\pi\ii/6},\\
-2\sin(\theta/2)e^{\ii(\pi-\theta)/2}.
-\end{gather*}
-末式为代数恒等式。若 $\sin(\theta/2)<0$，须将负号吸收到辐角中；
-若等于零，则复数为零，无辐角。
-\paragraph{例2} $(1+\ii\sqrt3)^3=-8$；$(\frac{1-\ii}{1+\ii})^6=(-\ii)^6=-1$。
-\paragraph{例3} $(Z-2\ii)^2=-9\ii$，故 $Z=2\ii\pm3(1-\ii)/\sqrt2$。
-\paragraph{例4} 由 $\operatorname{Re}(z_1\bar z_2)\le|z_1||z_2|$，
-展开 $|z_1+z_2|^2$ 即得三角不等式。等号成立当且仅当至少一个为零，
-或两非零复数同向。
-\paragraph{例5} 展开 $|z_1\pm z_2|^2$ 后交叉项相消，
-得到平行四边形恒等式；几何意义为两对角线平方和等于四边平方和。
-\paragraph{例6} $x^2+y^2\le(|x|+|y|)^2\le2(x^2+y^2)$，
-两边开平方。左端等号对应 $xy=0$，右端等号对应 $|x|=|y|$
-（这里指平方不等式的左右端）。
-\paragraph{例7} 若 $|\beta|<1$，且 $1-\bar\alpha\beta\ne0$，
+模是 $2|\sin(t/2)|$；若正弦为负，则辐角须另加 $\pi$，
+最后化入主值区间；若正弦为零，原数为0，不存在辐角。
+原解未明确负系数不能作为模。
+
+\paragraph{例2　整数幂}
+$1+\ii\sqrt3=2e^{\pi\ii/3}$，故三次幂为 $8e^{\pi\ii}=-8$。
+又 $(1-\ii)/(1+\ii)=-\ii$，其六次幂为 $-1$；
+一般 $2n$ 次幂为 $(-1)^n$。原文将 $\pi/3$ 混录为 $4\pi/3$，
+且二项式最后一项应为 $(\ii\sqrt3)^3$。
+
+\paragraph{例3　复系数二次方程}
+$z^2-4\ii z-(4-9\ii)=0$ 配方得 $(z-2\ii)^2=-9\ii$。
+因 $-9\ii=9e^{-\pi\ii/2}$，两根为
+$z=2\ii\pm3(1-\ii)/\sqrt2$。
+代回平方关系即验证两根；求根公式的判别式为 $-36\ii$，
+不是原文混录的常数项。
+
+\paragraph{例4　三角不等式及等号}
+展开模平方得
+$|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)
+\le(|z_1|+|z_2|)^2$。
+开方即得结论。等号当且仅当至少一个数为0，或非零两数同向。
+实坐标证明等价于
+$(x_1^2+y_1^2)(x_2^2+y_2^2)-(x_1x_2+y_1y_2)^2
+=(x_1y_2-x_2y_1)^2\ge0$，
+同时注意内积必须非负才能取等。
+
+\paragraph{例5　平行四边形恒等式}
+将 $|z_1+z_2|^2$ 与 $|z_1-z_2|^2$ 相加，
+交叉项相消得
+$|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)$。
+几何上两对角线平方和等于四边平方和；退化情形亦成立。
+
+\paragraph{例6　两个等价范数}
+因 $2|xy|\le x^2+y^2$，
 \[
-|1-\bar\alpha\beta|^2-|\alpha-\beta|^2
-=(1-|\alpha|^2)(1-|\beta|^2).
+ (|x|+|y|)/\sqrt2\le |x+\ii y|\le |x|+|y|.
 \]
-依 $|\alpha|=1,<1,>1$，商模分别等于、小于、大于1。
-当 $|\alpha|>1$ 时必须排除分母为零。
+左端等号当且仅当 $|x|=|y|$，右端当且仅当 $xy=0$。
+两常数均不能改进。
+
+\paragraph{例7　单位圆内外的分式模}
+若 $|\beta|<1$，则
+\[
+ |1-\bar\alpha\beta|^2-|\alpha-\beta|^2
+ =(1-|\alpha|^2)(1-|\beta|^2).
+\]
+所以当分母非零时，商模在 $|\alpha|=1,<1,>1$
+三种情形分别为 $1,<1,>1$。
+前两种分母自动非零；第三种必须排除 $\bar\alpha\beta=1$。
+进一步，当 $|\alpha|,|\beta|<1$，
+由 $|1-\bar\alpha\beta|\le1+|\alpha||\beta|$，
+得到商模不超过
+$(|\alpha|+|\beta|)/(1+|\alpha||\beta|)<1$。
+
+\paragraph{例8　多个三角因子的乘积}
+Euler 公式给 $\prod_{k=1}^n(\cos\theta_k+\ii\sin\theta_k)
+=e^{\ii\sum_k\theta_k}$，取实虚部即角和公式。
+取全部角为 $\theta$ 得正整数幂；零次幂为1；
+负整数幂由倒数 $e^{-\ii\theta}$ 得到。
+故 De Moivre 公式对每个整数 $m$ 成立。
+
+\paragraph{例9　单位根的有限正交和}
+$\omega=e^{2\pi\ii/n}$，$n\ge1$。对整数 $h$，
+若 $n\nmid h$，公比 $\omega^h\ne1$，且 $(\omega^h)^n=1$，
+故 $\sum_{j=0}^{n-1}\omega^{jh}=0$。
+若 $n\mid h$，每项为1，和为 $n$。
+原题末项下标应为 $(n-1)h$，而非 $(n-1)k$。
+
+\paragraph{例10　三单位向量和为零}
+设 $z_1+z_2+z_3=0$ 且 $|z_j|=1$。
+由例5，$|z_1-z_2|^2=4-|z_3|^2=3$，
+循环置换得三边均 $\sqrt3$，非退化。
+另证：$\sum_{j<k}z_jz_k=z_1z_2z_3\overline{\sum_j z_j}=0$，
+故 $\prod_{j=1}^3(t-z_j)=t^3-z_1z_2z_3$，
+三根为某个单位复数的全部三次根。
+原解三次多项式的首项误为八次，且仅由余弦值不能确定有向角符号。
+
+\paragraph{例11　同向相似与等边三角形判据}
+假定两组三点均为非退化三角形。
+同向相似等价于存在 $A\ne0,B$ 使 $z'_j=Az_j+B$，
+又等价于
+\[
+ \det\begin{pmatrix}z_1&z'_1&1\\z_2&z'_2&1\\z_3&z'_3&1\end{pmatrix}=0.
+\]
+由前两点解得 $A=(z'_2-z'_1)/(z_2-z_1)$、
+$B=z'_1-Az_1$，行列式为零恰保证第三点也满足。
+令 $u=z_2-z_1,v=z_3-z_1$，则等边条件为
+$v/u=e^{\pm\pi\ii/3}$，等价于 $v^2-uv+u^2=0$。
+展开即
+$z_1^2+z_2^2+z_3^2=z_1z_2+z_2z_3+z_3z_1$。
+反向若 $u=0$ 则 $v=0$，三点全重合，须排除；
+否则二次方程给两种旋向的等边三角形。
+原证明只由相似推出恒等式，现补齐充分性与退化例外。
+
+\paragraph{例12　Apollonius 圆}
+$z_1\ne z_2$，$k>0,k\ne1$。
+将 $|z-z_1|=k|z-z_2|$ 平方配方得
+\[
+ \left|z-\frac{z_1-k^2z_2}{1-k^2}\right|^2
+ =\frac{k^2|z_1-z_2|^2}{(1-k^2)^2}.
+\]
+故圆心为左侧常数，半径为 $k|z_1-z_2|/|1-k^2|$。
+$z=z_2$ 不满足等式，故与原分式等价。
+$k=1$ 时为两定点的垂直平分线，$k=0$ 时退化为 $z_1$。
+
+\paragraph{例13　复数 Lagrange 恒等式}
+对任意复数列 $a_j,b_j$（有限 $n$），有
+\[
+ \left|\sum_{j=1}^n a_jb_j\right|^2
+ +\sum_{1\le i<j\le n}|a_i\bar b_j-a_j\bar b_i|^2
+ =\left(\sum_{j=1}^n|a_j|^2\right)
+  \left(\sum_{j=1}^n|b_j|^2\right).
+\]
+证明：右侧减去第一项，对角项相消；
+将非对角项按无序对 $\{i,j\}$ 合并，恰为
+$|a_i|^2|b_j|^2+|a_j|^2|b_i|^2
+-2\operatorname{Re}(a_i b_i\bar a_j\bar b_j)$。
+这是所列模平方。原题求和上下限及第二个下标错乱，
+不能漏掉 $i=1$ 或 $j=n$。
+归纳证明也可将新增的 $n-1$ 个二元模平方与新增交叉项逐对配合。
+
+\paragraph{例14　复 Cauchy--Schwarz 不等式}
+从例13立即得
+$|\sum a_jb_j|^2\le(\sum|a_j|^2)(\sum|b_j|^2)$。
+另一证明：令 $B=\sum|b_j|^2>0,S=\sum a_jb_j$，
+则
+$\sum|a_j-(S/B)\bar b_j|^2=\sum|a_j|^2-|S|^2/B\ge0$。
+若 $B=0$ 结论平凡；若 $B>0$，等号等价于
+存在共同复常数 $\lambda$ 使 $a_j=\lambda\bar b_j$。
+这与通常 Hermitian 内积的线性相关条件一致，
+但此题的双线性和式本身没有共轭，故等号中必须有共轭。
+
+\section{无穷远点与复数球面}
+% source.md §2，例15--19
+设单位球面坐标 $(X,Y,T)$、北极 $N=(0,0,1)$。
+通过北极的投影将扩充复平面与球面一一对应。
+$\infty$ 只有一个，不是每个方向各有一个。
+其弦距离给出扩充平面的拓扑，趋向 $\infty$ 等价于模趋于无穷。
+
+\paragraph{例15　球极投影的正逆公式}
+北极至 $(x,y,0)$ 的直线为 $(sx,sy,1-s)$。
+代入球方程，除去北极解 $s=0$，得 $s=2/(1+x^2+y^2)$，
+所以
+\[
+ (X,Y,T)=\frac{(2x,2y,|z|^2-1)}{1+|z|^2},\qquad
+ z=\frac{X+\ii Y}{1-T}.
+\]
+若以经度 $\lambda$、纬度 $\varphi$ 表示，
+$z=\tan(\pi/4+\varphi/2)e^{\ii\lambda}$；
+反向 $\varphi=2\arctan|z|-\pi/2$，
+经度在两极不定义。原文多次将高度坐标与横坐标混写。
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.25]
+\draw[gray] (0,0) circle (1);
+\draw[->] (-1.35,0)--(2.05,0) node[right] {$x$};
+\draw[->] (0,-1.15)--(0,1.35) node[above] {$T$};
+\draw[blue,thick] (0,1)--(1.8,0);
+\fill (0,1) circle (1.5pt) node[above left] {$N$};
+\fill (0,-1) circle (1.5pt) node[below left] {$S$};
+\fill ({3.6/4.24},{1-2/4.24}) circle (1.5pt) node[above right] {$P$};
+\fill (1.8,0) circle (1.5pt) node[below] {$z$};
+\end{tikzpicture}
+\end{center}
+图为经线截面示意，按投影直线独立绘制。
+
+\paragraph{例16　纬线与两极的像}
+固定 $-\pi/2<\varphi<\pi/2$，经度遍历一周，
+故像为圆心0、半径 $\tan(\pi/4+\varphi/2)$ 的圆周。
+原文一处误写 $\pi/2+\varphi/2$。
+北极对应 $\infty$，南极对应0；赤道对应单位圆。
+
+\paragraph{例17　球极投影保广义圆}
+非退化球面圆是平面 $AX+BY+CT+D=0$
+与单位球面的交，$A^2+B^2+C^2>D^2$。
+代入逆投影得到
+\[
+ (C+D)(x^2+y^2)+2Ax+2By+D-C=0 .
+\]
+若 $C+D\ne0$，配方得半径平方
+$(A^2+B^2+C^2-D^2)/(C+D)^2>0$。
+若 $C+D=0$，则 $A,B$ 不同时为0，所得为直线，
+恰对应原球面圆经过北极。纬线对应同心圆，
+经线大圆对应过原点的直线（含无穷远）。
+球面仅经过南极不必对应直线，必须经过北极。
+
+\paragraph{例18　弦距离的根号纠错}
+记 $P(z)$ 为球面投影点。由例15直接内积化简，
+\[
+ 1-P(z_1)\cdot P(z_2)
+ =\frac{2|z_1-z_2|^2}{(1+|z_1|^2)(1+|z_2|^2)}.
+\]
+因两向量均为单位向量，得
+\[
+ d(z_1,z_2)=
+ \frac{2|z_1-z_2|}{\sqrt{(1+|z_1|^2)(1+|z_2|^2)}},
+ \qquad d(z_1,\infty)=\frac{2}{\sqrt{1+|z_1|^2}}.
+\]
+原题分母漏平方根；这是单位球的欧氏弦长，
+不是球面大圆弧长，后者为 $2\arcsin(d/2)$。
+
+\paragraph{例19　对径点的共轭条件}
+有限非零两点对应对径点当且仅当 $d=2$。
+利用恒等式
+\[
+ (1+|z_1|^2)(1+|z_2|^2)-|z_1-z_2|^2
+ =|1+z_1\bar z_2|^2,
+\]
+可知充要条件为 $z_1\bar z_2=-1$，
+即 $z_2=-1/\bar z_1$。
+原题字面 $z_1z_2=-1$ 不正确，例如 $z_1=\ii,z_2=\ii$
+满足字面却是同一点。另有0与 $\infty$ 互为对径点。
+
+\section{复数序列极限}
+有限极限等价于实、虚部同时收敛；Cauchy 准则要求
+对每个 $\varepsilon>0$ 存在 $N$，任意 $m,n\ge N$ 有
+$|z_m-z_n|<\varepsilon$。原文只写固定首项的尾部形式，
+与标准形式等价（反向利用两次三角不等式及 $\varepsilon/2$）。
+无穷远极限定义为模趋于无穷，并非两个实分量的绝对值都趋于无穷。
+
+\paragraph{例20　几何数列}
+$|((1+\ii)/2)^n|=2^{-n/2}\to0$，故复数列趋0。
+辐角虽然不断旋转，但模趋零已足够。
+
+\paragraph{例21　Cesàro 平均及无穷远反例}
+若 $z_n\to z_0\in\mathbb C$，给定 $\varepsilon>0$，
+选 $N$ 使 $k>N$ 时 $|z_k-z_0|<\varepsilon/2$。
+于是
+\[
+ \left|\frac1n\sum_{k=1}^nz_k-z_0\right|
+ \le \frac{\sum_{k=1}^N|z_k-z_0|}{n}+\varepsilon/2<\varepsilon
+\]
+对充分大的 $n$ 成立。
+若 $z_0=\infty$，取 $z_{2k-1}=2k-1,z_{2k}=-(2k-1)$，
+模趋无穷，但奇数项平均为1、偶数项平均为0。
+因此有限极限结论不能机械推广。
+
+\paragraph{例22　幂数列与几何部分和}
+$|z|<1$ 时 $z^n\to0$，$|z|>1$ 时趋 $\infty$，
+$z=1$ 时恒1。若 $|z|=1,z\ne1$，
+相邻项距离恒为 $|z-1|>0$，故不收敛。
+由 $S_n=(1-z^n)/(1-z)$（$z\ne1$），
+$|z|<1$ 时 $S_n\to1/(1-z)$；
+$|z|>1$ 或 $z=1$ 时趋 $\infty$；
+其他单位圆点不收敛且部分和有界。
+无穷远情形应用反三角不等式
+$|1-z^n|\ge|z|^n-1$，而非将复数直接排序。
+
+\paragraph{例23　模与可连续选取的辐角}
+对有限非零 $z_0$，若 $z_n\to z_0$，
+则模趋 $|z_0|>0$。固定一个辐角 $\theta_0$，
+充分大 $n$ 时 $z_n/z_0$ 落在右半平面，
+取 $\theta_n=\theta_0+\operatorname{Arg}(z_n/z_0)$，
+即有 $\theta_n\to\theta_0$。
+反向若模趋正有限数、选定辐角趋有限值，
+由指数表示即得非零极限。
+若 $z_0$ 不在负实轴，主辐角本身连续；
+若 $z_0=-1$，取原文 $z_n=-1+(-1)^n/(n\ii)$，
+偶数主辐角为 $-\pi+\arctan(1/(2k))$，
+奇数为 $\pi-\arctan(1/(2k-1))$，两子列极限相反。
+原文偶奇符号与分母均误，且“负整数”应为“负实数”。
+
+\section{复变函数及其连续性}
+开集每点均为内点；区域指非空连通开集。
+在平面开集上连通等价于折线路径连通，
+对于一般点集不能这样定义连通。
+边界点的每个邻域同时与集合及其补集相交。
+简单闭曲线参数只允许两个端点重合，其他参数必须单射。
+Jordan 曲线把平面分为有界和无界两个区域。
+连续性按相对定义域取极限；孤立点处连续自动成立。
+紧集上的连续复值函数一致连续，这不要求集合连通。
+单射才保证从值域到定义域的单值逆函数。
+
+\paragraph{例24　复函数极限的分量判据}
+若 $f(z)\to A$，则
+$|\operatorname{Re}(f-A)|,|\operatorname{Im}(f-A)|\le|f-A|\to0$。
+反之两分量分别趋0，由
+$|f-A|\le|\operatorname{Re}(f-A)|+|\operatorname{Im}(f-A)|$
+即得复极限。原解虚部估计末尾误用大于号。
+
+\paragraph{例25　整数幂的连续性}
+对非负整数 $n$，$n=0$ 为常值多项式。
+$n\ge1$ 时在 $|z-z_0|<1$ 令 $M=|z_0|+1$，
+因
+$z^n-z_0^n=(z-z_0)\sum_{j=0}^{n-1}z^{n-1-j}z_0^j$，
+有 $|z^n-z_0^n|\le nM^{n-1}|z-z_0|$。
+取 $\delta=\min(1,\varepsilon/(nM^{n-1}))$ 即得。
+原解未取与1的最小值，可能超出估计适用邻域。
+负整数幂则只在去心平面连续。
+
+\paragraph{例26　两种原点补值}
+两函数均规定在0取值0，其余点按有理式。
+(1) $2xy/(x^2+y^2)$ 沿 $y=0$ 为0，沿 $y=x$ 为1，
+故原点不存在极限。
+(2) $x^3y/(x^4+y^2)$：由 $2|x^2y|\le x^4+y^2$，
+\[
+ \left|\frac{x^3y}{x^4+y^2}\right|\le |x|/2\le |z|/2.
+\]
+故在0连续；不需要原解繁琐的角度分类。
+其余点分母非零，两函数在那里均连续。
+
+\paragraph{例27　开单位盘内连续但不一致连续}
+$f(z)=1/(1-z)$ 在盘内连续，因为分母非零。
+取 $z_n=1-1/n,w_n=1-2/n$（$n\ge2$），
+$|z_n-w_n|=1/n\to0$，而
+$|f(z_n)-f(w_n)|=n/2\to\infty$，故非一致连续。
+在每个严格内闭盘 $|z|\le r<1$，则有
+$|f(z)-f(w)|\le|z-w|/(1-r)^2$，一致连续。
+
+\paragraph{例28　一致连续的唯一边界延拓}
+若 $f$ 在开单位盘一致连续，任取内点列 $z_n\to\zeta$，
+$|\zeta|=1$。由一致连续与 $z_n$ 的 Cauchy 性，
+$f(z_n)$ 为 Cauchy 列，在 $\mathbb C$ 中收敛。
+若另有 $w_n\to\zeta$，则 $|z_n-w_n|\to0$，
+所以两像列之差趋0，极限与选列无关。
+以该极限定义 $F(\zeta)$，内点仍取 $f$。
+对闭盘两点距离小于一致连续的 $\delta/2$ 时，
+分别以内点逼近，充分大时内点距离小于 $\delta$，
+取极限即得 $|F(z)-F(w)|\le\varepsilon/2$（预先以
+$\varepsilon/2$ 选 $\delta$）。故延拓在闭盘一致连续且唯一。
+反向由紧性成立，因此这是开盘连续函数可连续延拓到闭盘的充要条件。
+
+\section{习题一详解}
+% source.md 习题一，1--28
+\paragraph{习题1}
+前四个数为 $e^{\pi\ii},e^{\pi\ii/2},\sqrt2e^{3\pi\ii/4},
+2e^{\pi\ii/3}$。
+第五问见例1，在 $0<t\le\pi/2$ 时模 $2\sin(t/2)$，
+辐角 $(\pi-t)/2$；$t=0$ 为0。
+第六问 $1+\sin t+\ii\cos t=1+e^{\ii(\pi/2-t)}$，
+为 $2\cos(\pi/4-t/2)e^{\ii(\pi/4-t/2)}$，
+区间内余弦正，故此即指数式。
+
+\paragraph{习题2}
+(1) $2/(1-3\ii)=(1+3\ii)/5$。
+(2) 若分母确为 $\sqrt{3+\ii}$，取
+$3+\ii=\sqrt{10}e^{\ii\theta}$，$\theta=\arctan(1/3)$，
+则两值为 $\pm\sqrt2\,10^{-1/4}e^{\ii(\pi/4-\theta/2)}$，
+若规定主平方根只取正号。原页未核，不擅改为无根式题面。
+(3) $(1+\ii)^n/(1-\ii)^{n-2}=2e^{\ii(n-1)\pi/2}$。
+(4) $(1+\ii)^n+(1-\ii)^n=2^{1+n/2}\cos(n\pi/4)$。
+
+\paragraph{习题3}
+按全部根而非主值：(1) $e^{\ii(-\pi/4+k\pi)},k=0,1$；
+(2) $e^{\ii(\pi/4+k\pi/2)},0\le k<4$；
+(3) $2^{1/4}e^{\ii(\pi/8+k\pi)},k=0,1$；
+(4) $\sqrt2 e^{\ii(\pi/4+2k\pi/3)},0\le k<3$。
+最后一问 $|-2+2\ii|=2\sqrt2$，立方根模为 $\sqrt2$。
+
+\paragraph{习题4}
+$1/z=(x-\ii y)/(x^2+y^2)$（$z\ne0$）。
+第二式分子分母同乘 $\bar z+1$，得到
+$(z-1)/(z+1)=(|z|^2-1+2\ii y)/[(x+1)^2+y^2]$，
+须排除 $z=-1$。各式实虚部分别读出。
+
+\paragraph{习题5}
+由 $\lambda_j\ge0,\sum\lambda_j=1$，
+$|\sum\lambda_j z_j|\le\sum\lambda_j|z_j|
+\le\max_j|z_j|<1$。
+原题缺外层绝对值，复数不能这样与1比较。
+
+\paragraph{习题6}
+若模相等且可选辐角之和为0（模 $2\pi$ 亦可），
+则 $z_2=r e^{-\ii\theta}=\bar z_1$。
+两者同时为0时也共轭，但无需辐角条件。
+
+\paragraph{习题7}
+例7恒等式右侧为负，故 $|a-b|>|1-\bar a b|$。
+若分母非零即可相除；若 $b=1/\bar a$，
+字面分式无定义，原题必须补此排除条件。
+
+\paragraph{习题8}
+设 $z=re^{\ii\theta}$，则
+$|z-1|\le|r-1|+r|e^{\ii\theta}-1|
+=|r-1|+2r|\sin(\theta/2)|\le|r-1|+r|\theta|$。
+原式辐角及 $r-1$ 均缺必要绝对值；$z=0$ 直接取等。
+
+\paragraph{习题9}
+原题分母含自由下标 $k$，且等式与求和指标不一致。
+按可辨认的 $k=1,\ldots,n$ 正弦和，
+当 $\varphi\notin2\pi\mathbb Z$，
+\[
+ \sum_{k=1}^n\sin(\theta+k\varphi)=
+ \frac{\sin(n\varphi/2)\sin(\theta+(n+1)\varphi/2)}
+ {\sin(\varphi/2)}.
+\]
+由有限几何和 $\sum_{k=1}^ne^{\ii(\theta+k\varphi)}$
+取虚部得到。若原意从 $k=0$ 到 $n$，
+则右侧改为
+$\sin((n+1)\varphi/2)\sin(\theta+n\varphi/2)/\sin(\varphi/2)$，
+与源文右侧一致。原页待核，分别保留两种求和范围。
+
+\paragraph{习题10}
+设四点互异，均在单位圆且 $\sum z_j=0$。
+多项式 $\prod(t-z_j)=t^4+e_2t^2+e_4$，
+因为一次对称和为0，三次对称和
+$e_3=e_4\overline{\sum z_j}=0$。
+该多项式为偶函数，故根成两组对径点；
+四点按圆周排列的四边形两对角线均为直径，故为矩形。
+若不假设互异，可退化为两对重合对径点。
+
+\paragraph{习题11}
+令 $u=z_2-z_1,v=z_3-z_1$，题给恒等式等价于
+$u^2-uv+v^2=0$。排除三点全重合后，
+$v/u=e^{\pm\pi\ii/3}$，故为等边三角形，反向也成立。
+参见例11。
+
+\paragraph{习题12}
+假设四点互异。令 $T(z)=(z_1-z)/(z_2-z)$，
+把 $z_1,z_2$ 送到 $0,\infty$。
+交比 $T(z_3)/T(z_4)$ 为实数，等价于
+$T(z_3),T(z_4),0,\infty$ 同在一条扩充直线上。
+由分式线性变换的保广义圆性（可直接代入圆或直线的方程），
+逆像四点共圆或共线。若有重合点，原分式可能无定义。
+
+\paragraph{习题13}
+平行四边形顶点依次为 $a,a+u,a+u+v,a+v$。
+对边向量相反而模相等，邻边有向夹角相应相等，
+两个对角线中点同为 $a+(u+v)/2$。
+对角相等指内角大小，非指两条对角线等长。
+
+\paragraph{习题14}
+直径1且在0与复平面相切的球满足
+$X^2+Y^2+(T-1/2)^2=1/4$。
+直线 $(sx,sy,1-s)$ 代入得 $s=1/(1+|z|^2)$（非北极解），
+所以 $(X,Y,T)=(x,y,|z|^2)/(1+|z|^2)$，
+逆仍为 $z=(X+\ii Y)/(1-T)$。
+这里球半径为 $1/2$，与例15的单位球公式不可混用。
+
+\paragraph{习题15}
+固定辐角 $\varphi$、$r>0$，例15给经度固定的半条经线，
+不含两极；若加入0或 $\infty$ 则补相应端点。
+固定 $|z|=r>0$，像为高度 $(r^2-1)/(r^2+1)$ 的纬线，
+半径 $2r/(1+r^2)$。$r=0$ 退化为南极。
+
+\paragraph{习题16}
+由例15：(1) $z\mapsto-z$ 对应 $(X,Y,T)\mapsto(-X,-Y,T)$，
+关于竖轴旋转 $\pi$；
+(2) $z\mapsto\bar z$ 对应 $(X,-Y,T)$，
+关于 $XT$ 平面反射；
+(3) $z\mapsto1/\bar z$ 对应 $(X,Y,-T)$，
+关于赤道平面反射，交换两极。
+注意关于单位圆反演不是球面中心对称。
+
+\paragraph{习题17}
+记 $s=1+x^2+y^2$。对例15的投影 $P$ 求偏导，
+直接化简有 $P_x\cdot P_y=0$、
+$|P_x|^2=|P_y|^2=4/s^2$。
+故拉回球面度量为
+$\mathrm d\ell^2=4(\mathrm dx^2+\mathrm dy^2)/s^2$，
+两个非零切向量的内积、模平方均乘同一正因子，
+夹角余弦不变，即保无向角。
+北极用倒数坐标 $1/z$ 处理，仍是共形坐标。
+
+\paragraph{习题18}
+$(1+n\ii)/(1-n\ii)=(1/n+\ii)/(1/n-\ii)\to-1$。
+
+\paragraph{习题19}
+固定 $z$，充分大 $n$ 时 $|z/n|<1/2$，
+取1附近归一化对数，$\log(1+z/n)=z/n+O(n^{-2})$。
+故 $(1+z/n)^n=\exp(n\log(1+z/n))\to e^z
+=e^x(\cos y+\ii\sin y)$。
+也可由二项式与指数级数的系数比较证明。
+
+\paragraph{习题20}
+若模趋0，则数列趋0，无需辐角收敛；
+若模趋正有限值且主辐角收敛，则趋非零有限值。
+若数列趋非零值，模必收敛，但负实轴附近的主辐角可能跳跃，
+例23给反例。模趋无穷则数列趋 $\infty$，
+主辐角是否收敛无关。仅有模收敛至正数不足以保证数列收敛，
+如 $z_n=(-1)^n$。
+
+\paragraph{习题21}
+$z_n=n\ii^n$ 的模为 $n\to\infty$；
+偶数项虚部为0，奇数项实部为0。
+所以两个分量的绝对值均不趋无穷，反例成立。
+
+\paragraph{习题22}
+原文差值上界录为 $x$ 且绝对值缺损。
+按通常命题补为：最终 $|\theta_{n+1}-\theta_n|\le\pi$，
+且 $z_n\to z_0\ne0$。由例23选 $\psi_n\to\theta_0$，
+写 $\theta_n=\psi_n+2k_n\pi$。
+充分大 $n$ 时 $|\psi_{n+1}-\psi_n|<\pi/2$；
+若 $k_{n+1}\ne k_n$，则 $|\theta_{n+1}-\theta_n|>3\pi/2$，
+矛盾。故 $k_n$ 最终常值，$\theta_n$ 收敛。
+更一般地任一固定上界 $c<2\pi$ 均足够；
+若上界为 $2\pi$，取 $z_n=1,\theta_n=2n\pi$ 即反例。
+字面只有单侧上界时可取 $\theta_n=-2n\pi$，结论失败。
+
+\paragraph{习题23}
+设 $M$ 为行绝对和的统一上界，$z_j\to0$。
+若 $M=0$ 显然；否则给定 $\varepsilon>0$，
+选 $J$ 使 $j>J$ 时 $|z_j|<\varepsilon/(2M)$。
+当 $n>J$，尾和模不超过 $\varepsilon/2$，
+而有限首和 $\sum_{j=0}^J a_{nj}z_j\to0$
+由每列趋零得到。故整行加权和趋0。
+这里不能仅凭每列极限直接交换无限求和。
+
+\paragraph{习题24}
+写 $z_j=A+(z_j-A)$。由习题23，
+$\sum_{j=0}^n a_{nj}(z_j-A)\to0$；
+再用行和 $\sum_{j=0}^na_{nj}\to1$，
+即得加权和趋 $A$。这是三角矩阵正则求和准则的充分性。
+
+\paragraph{习题25}
+$|(az+b)-(aw+b)|=|a||z-w|$，故全平面 Lipschitz 连续，
+$a=0$ 时为常函数。
+
+\paragraph{习题26}
+反三角不等式 $||f(z)|-|f(w)||\le|f(z)-f(w)|$
+说明模函数连续；若原函数一致连续，则其模亦一致连续。
+
+\paragraph{习题27}
+$f(z)=1/(1+z^2)$ 在开单位盘连续。
+取 $z_n=\ii(1-1/n),w_n=\ii(1-2/n)$（$n\ge3$），
+距离 $1/n$，但两像分别为 $n^2/(2n-1)$、$n^2/(4n-4)$，
+差渐近 $n/4$，故非一致连续。
+
+\paragraph{习题28}
+$f(z)=e^{-1/|z|}$ 在去心开盘连续。
+因 $|z|\to0$ 时函数趋0，可在0补值0，并在单位圆取 $e^{-1}$，
+得到闭单位盘连续函数，紧性保证一致连续。
+甚至径向函数 $g(r)=e^{-1/r}$ 在 $0<r\le1$ 有
+$|g'(r)|=r^{-2}e^{-1/r}\le4/e^2$，
+由反三角不等式可直接得到同一 Lipschitz 常数。
+
 \setcounter{chapter}{3}
 \chapter{柯西定理与柯西公式}
 \section{柯西型积分及导数}
