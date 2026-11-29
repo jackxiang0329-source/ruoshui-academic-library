@@ -30,6 +30,8 @@
 
 | 三本积分学英文教材（合订01） | Borwein–Bailey–Girgensohn、Roussos、Morrey | [完整英文原文及分书索引](english-integral-textbooks-01/) · 中文重构待开始 |
 
+| 三本积分学英文教材（合订02） | Nicolas Lerner、Claude George、Paul J. Nahin | [完整英文原文及分书索引](english-integral-textbooks-02/) · 中文重构待开始 |
+
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
 带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions)。
