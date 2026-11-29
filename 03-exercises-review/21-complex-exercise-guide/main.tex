@@ -2,6 +2,7 @@
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=black]{hyperref}
 \allowdisplaybreaks[2]
 \newcommand{\ii}{\mathrm i}
@@ -86,6 +87,9 @@ A&=|z_2|^2-|z_1|^2,\quad B=2\operatorname{Re}(z_1\bar z_2).
 由 Cauchy--Schwarz，振荡项绝对值不超过 $\sqrt{A^2+B^2}$。
 展开得 $A^2+B^2=|z_1^2+z_2^2|^2$，因此原式介于
 $S-|z_1^2+z_2^2|$ 与 $S+|z_1^2+z_2^2|$ 之间。
+若 $(A,B)\ne(0,0)$，等号分别在
+$(\cos2\alpha,\sin2\alpha)=\mp(A,B)/\sqrt{A^2+B^2}$ 时达到；
+若 $A=B=0$，两界重合，对所有非零实系数向量均取等。
 \paragraph{例1.8　单位圆盘中的模估计}
 设 $r=|a|<1$、$q=|b|<1$，记 $v=2\operatorname{Re}(\bar a b)$。
 平方后的比值为 $(r^2+q^2+v)/(1+r^2q^2+v)$。
@@ -144,6 +148,8 @@ $n\ge3$ 时取模得 $r=r^{n-1}$，即 $r=0$ 或 $r=1$。
 沿实轴趋零恒为一，沿虚轴趋零恒为负一，故极限不存在。
 若用直线 $y=kx$，虚部为 $2k/(1+k^2)$，
 而非原稿的 $2k^2/(1+k^2)$。
+更一般地沿射线 $z=re^{\ii\theta}$（$r\downarrow0$），函数值恒为
+$e^{2\ii\theta}$，故其在原点的聚值集恰是整个单位圆，而不是仅有 $\pm1$。
 \paragraph{例1.14　连续函数局部非零}
 若 $f$ 在 $z_0$ 连续且 $f(z_0)\ne0$，
 取 $\varepsilon=|f(z_0)|/2$，存在 $\delta>0$ 使
@@ -278,7 +284,13 @@ $(x^2+y^2)^2-2x^2-6y^2+1<0$。
  A-\sqrt{A^2-1}<r^2<A+\sqrt{A^2-1}.
 \]
 $A=1$（实轴）时无解，其他方向上下界互为倒数。
-据此可画关于两坐标轴对称的两个开区域，边界不取。
+还可将不等式因式分解为
+\[
+ (|z-\ii|^2-2)(|z+\ii|^2-2)<0.
+\]
+故恰为两个半径 $\sqrt2$、圆心 $\pm\ii$ 的开圆盘中只落在其中一个圆盘的点，
+但两圆周均须排除（包括位于另一圆盘内部的圆弧）。
+两圆交于 $\pm1$，上述严格不等式排除这两个交点。
 \item $0<\arg[(z-1)/(z+1)]<\pi/6$ 按主辐角理解。
 令 $w=(z-1)/(z+1)$，则
 $\operatorname{Re}w=(x^2+y^2-1)/|z+1|^2$，
@@ -291,6 +303,74 @@ $\operatorname{Im}w=2y/|z+1|^2$。
 即圆心 $(-5/2,0)$、半径 $3/2$ 的圆外部。
 分母零点 $-2$ 在圆内，自动排除。
 \end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.68,>=stealth,every node/.style={font=\small}]
+\begin{scope}
+\draw[->] (-3.3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.9) node[above]{$y$};
+\draw[blue!75!black,thick] (0,0) ellipse (2.5 and 1.5);
+\fill (-2,0) circle (2pt) node[below]{$-2$};
+\fill (2,0) circle (2pt) node[below]{$2$};
+\node at (0,-3.2){(1) 椭圆};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+\begin{scope}
+\clip (-3.3,-2.6) rectangle (3.3,2.6);
+\fill[blue!15] (-3.3,-2.6)--plot[domain=-2.6:2.6,samples=80,variable=\t]
+({-1.5*sqrt(1+4*\t*\t/7)},{\t})--(-3.3,2.6)--cycle;
+\draw[blue!75!black,thick,dashed] plot[domain=-2.6:2.6,samples=80,variable=\t] ({-1.5*sqrt(1+4*\t*\t/7)},{\t});
+\end{scope}
+\draw[->] (-3.3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.9) node[above]{$y$};
+\node[below] at (-1.5,0){$-3/2$};
+\node at (0,-3.2){(2) 双曲线左侧};
+\end{scope}
+\begin{scope}[yshift=-7.2cm]
+\draw[->] (-3.3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.9) node[above]{$y$};
+\draw[blue!75!black,thick] plot[domain=-2.6:2.6,samples=80,variable=\t] ({(\t*\t-1)/2},{\t});
+\fill (-.5,0) circle(1.7pt) node[below left]{$-1/2$};
+\node at (0,-3.2){(3) 抛物线};
+\end{scope}
+\begin{scope}[xshift=8.1cm,yshift=-7.2cm]
+\begin{scope}
+\clip (0,1) circle (1.414214);
+\fill[blue!15,even odd rule] (-3,-2.6) rectangle (3,2.6) (0,-1) circle (1.414214);
+\end{scope}
+\begin{scope}
+\clip (0,-1) circle (1.414214);
+\fill[blue!15,even odd rule] (-3,-2.6) rectangle (3,2.6) (0,1) circle (1.414214);
+\end{scope}
+\draw[->] (-3.3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.9) node[above]{$y$};
+\draw[blue!75!black,thick,dashed] (0,1) circle (1.414214) (0,-1) circle (1.414214);
+\node[below left] at (-1,0){$-1$};
+\node[below right] at (1,0){$1$};
+\node at (0,-3.2){(4) 两圆盘的排他区域};
+\end{scope}
+\begin{scope}[yshift=-14.4cm]
+\begin{scope}
+\clip (-3.3,0) rectangle (3.3,2.8);
+\fill[blue!15,even odd rule] (-3.3,0) rectangle (3.3,2.8) (0,1.73205) circle(2);
+\draw[blue!75!black,thick,dashed] (0,1.73205) circle(2);
+\end{scope}
+\draw[->] (-3.3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-1.1)--(0,3.1) node[above]{$y$};
+\draw[blue!75!black,dashed] (-3.3,0)--(3.3,0);
+\node at (0,-1.7){(5) 上半平面内圆外部};
+\end{scope}
+\begin{scope}[xshift=8.1cm,yshift=-14.4cm]
+\fill[blue!15,even odd rule] (-4.4,-1.8) rectangle (1.1,2.0) (-2.5,0) circle(1.5);
+\draw[->] (-4.4,0)--(1.4,0) node[right]{$x$};
+\draw[->] (0,-1.8)--(0,2.3) node[above]{$y$};
+\draw[blue!75!black,thick,dashed] (-2.5,0) circle(1.5);
+\fill (-2.5,0) circle(1.6pt) node[below]{$-5/2$};
+\node at (-1.3,-2.4){(6) 圆外部};
+\end{scope}
+\end{tikzpicture}
+
+{\small 图：习题一第7题的六组轨迹；蓝色浅填充表示所求开区域，虚线不取，图框仅表示显示范围。}
+\end{center}
 \paragraph{第8题。}
 对 $z_2\ne z_3$，取边向量 $a=z_1-z_3$、$b=z_2-z_3$。
 面积 $S=\tfrac12|\operatorname{Im}(a\bar b)|$，
@@ -783,6 +863,9 @@ $c$ 为整数是充分条件，并非对固定 $b,c$ 的必要条件；
 =b\operatorname{Log}a-2\pi\ii N$，$N\in\mathbb Z$，
 则结合律成立当且仅当 $cN\in\mathbb Z$。
 因此必须先区分主值与多值集合，不能无条件套用实数幂法则。
+若要求多值集合等式对任意 $a\ne0$ 和任意 $b$ 都成立，则 $c$ 为整数也是必要条件：
+取 $b=0$，右集为 $\{1\}$，左集为 $\{e^{2\pi\ii cm}:m\in\mathbb Z\}$，
+故 $e^{2\pi\ii c}=1$，即 $c\in\mathbb Z$。
 \paragraph{第17题。}
 在 $\cos z\ne0$ 时，$|\tan z|=1$ 等价于
 $|\sin z|^2=|\cos z|^2$。由第13题的恒等式，
@@ -1238,7 +1321,8 @@ Cauchy--Riemann 方程给
  {|\rho^2-|a|^2|^3}.
 \]
 \paragraph{第3题　Darboux 复中值定理}
-因 $F$ 解析，
+若 $A=B$，取 $\lambda=0,\xi=A$ 即可。以下设 $A\ne B$，
+且整个线段 $[A,B]\subset D$。因 $F$ 解析，
 \[
  F(B)-F(A)=(B-A)\int_0^1F'(A+t(B-A))\,\mathrm dt.
 \]
@@ -1313,7 +1397,21 @@ $|1+\ii|=\sqrt2<\sqrt3$，
  \frac{f(\xi)}{\xi-z_j}\,\mathrm d\xi=f(z_j).
 \]
 因此 $P$ 是通过 $n$ 个节点函数值的唯一
-至多 $n-1$ 次插值多项式。
+至多 $n-1$ 次插值多项式（两多项式之差有 $n$ 个不同零点，必为零）。
+显式写为
+\[
+ P(z)=\sum_{j=1}^n f(z_j)
+ \frac{\omega_n(z)}{(z-z_j)\omega_n'(z_j)}.
+\]
+当 $z$ 位于 $C$ 内部时，从原积分定义与 Cauchy 公式相减还得到
+\[
+ f(z)-P(z)=\frac{\omega_n(z)}{2\pi\ii}
+ \int_C\frac{f(\xi)}{\omega_n(\xi)(\xi-z)}\,\mathrm d\xi .
+\]
+令 $d=\min_{\xi\in C}|\xi-z|>0$、
+$m=\min_{\xi\in C}|\omega_n(\xi)|>0$，则余项绝对值至多
+$|\omega_n(z)|\,\ell(C)\max_C|f|/(2\pi md)$。
+这同时说明节点处的余项确为零。
 
 
 \paragraph{第9题　由实部有界估计导数（原题疑似漏撇号）}
@@ -1876,18 +1974,21 @@ $\tan w=w+w^3/3+2w^5/15+\cdots$，作幂级数除法得
 \]
 该展开为整函数的 Taylor 级数，对所有 $w\in\mathbb C$ 收敛。
 \paragraph{第10题　含 $\cos(nz)$、$\sin(nz)$ 的级数和}
-由 Euler 公式，
+由 Euler 公式，对复变量必须同时计算两种符号：
 \[
-f(z)+\ii g(z)
-=1+\sum_{n=1}^{\infty}\frac{e^{\ii nz}}{n!}
-=e^{e^{\ii z}}.
+ f(z)\pm\ii g(z)
+ =1+\sum_{n=1}^{\infty}\frac{e^{\pm\ii nz}}{n!}
+ =e^{e^{\pm\ii z}}
+ =e^{\cos z}\bigl(\cos(\sin z)\pm\ii\sin(\sin z)\bigr).
 \]
-又 $e^{\ii z}=\cos z+\ii\sin z$，故
+两式相加与相减（不能直接取实部、虚部，因为 $f,g$ 一般也为复值），故
 \[
 f(z)=e^{\cos z}\cos(\sin z),\qquad
 g(z)=e^{\cos z}\sin(\sin z).
 \]
-两个级数均在全平面绝对收敛。
+两个级数均在全平面绝对收敛，且局部一致收敛：
+在 $|\operatorname{Im}z|\le M$ 上有
+$|\cos nz|,|\sin nz|\le e^{nM}$，而 $\sum_{n\ge0}e^{nM}/n!$ 收敛。
 \paragraph{第11题　三种幂级数的和函数}
 (1) 题面按 OCR 字面写作
 $\sum_{n\ge1}nz^{2n-1}/(2n-1)!$，则
@@ -1954,16 +2055,17 @@ u(r,\theta)\frac{r+\xi e^{-\ii\theta}}
 {r-\xi e^{-\ii\theta}}\,\mathrm d\theta.
 \]
 \paragraph{第16题　实部有上界时的系数估计}
-设 $f(z)=\sum a_nz^n$ 为整函数，且在每个圆盘 $|z|<R$ 内
-$\operatorname{Re}f(z)\le M$。令 $g(z)=M-f(z)$，则
+设 $f(z)=\sum a_nz^n$ 为整函数，固定任意有限半径 $R>0$，
+且在该圆盘 $|z|<R$ 内有 $\operatorname{Re}f(z)\le M$。这里 $M$ 可以依赖 $R$。令 $g(z)=M-f(z)$，则
 $\operatorname{Re}g\ge0$，且其第 $n\ge1$ 个系数为 $-a_n$，
 常数项实部为 $M-\alpha_0$。由 Carathéodory 估计，在任意 $r<R$，
 \[
 |a_n|\le\frac{2(M-\alpha_0)}{r^n}.
 \]
 令 $r\uparrow R$ 即得题设不等式
-$|a_n|\le2(M-\alpha_0)/R^n$。由于题设对任意有限 $R$ 成立，
-再令 $R\to\infty$，可知所有 $a_n=0$（$n\ge1$），故 $f$ 为常数。
+$|a_n|\le2(M-\alpha_0)/R^n$。只有当 $M$ 与 $R$ 无关、对全部圆盘为同一上界时，
+才可再令 $R\to\infty$ 推出 $f$ 为常数；若上界为 $M(R)$，则不能如此取极限。
+例如 $f(z)=z$ 可取 $M(R)=R$，并非常函数。
 \paragraph{第17题　实部增长阶控制整函数次数}
 设 $\mu>0$，且当 $|z|>r_0$ 时
 $\operatorname{Re}f(z)\le|z|^\mu$。取足够大的 $r$，使
@@ -2025,9 +2127,9 @@ $|a_n|\le M/r^n$。于是
 \frac{z^2-2z+5}{(z-2)(z^2+1)}
 =\frac1{z-2}-\frac2{z^2+1}.
 \]
-在 $1<|z|<2$，
+在 $1<|z|<2$，分别使用 $1/(z-2)$ 的内圆展开与 $1/(z^2+1)$ 的外圆展开，得到
 \[
-=2\sum_{n=1}^{\infty}(-1)^nz^{-2n}
+\frac{z^2-2z+5}{(z-2)(z^2+1)}=2\sum_{n=1}^{\infty}(-1)^nz^{-2n}
 -\sum_{n=0}^{\infty}\frac{z^n}{2^{n+1}}.
 \]
 (2) 在 $0<|z|<1$，
@@ -2059,6 +2161,12 @@ $(z^2-4z)/(z-2)^2=1-4/w^2$，故
 +\sin1\sum_{n=0}^{\infty}\frac{(-1)^n4^{2n+1}}{(2n+1)!w^{4n+2}}.
 \]
 题面 OCR 的 $x^2$ 应回看原图确认是否为 $z^2$。
+如果按 $x=\operatorname{Re}z$ 字面理解，则内层商
+$h=(x^2-4z)/(z-2)^2$ 满足
+$\partial_{\bar z}h=x/(z-2)^2$，从而
+$\partial_{\bar z}(\cos h)=-x\sin h/(z-2)^2$，
+在去心邻域不恒为零（例如取实点 $z=3$）。故字面函数不是该环域的全纯函数，
+不存在题目所要求的 Laurent 展开。
 \paragraph{第21题　主值对数在无穷远处无 Laurent 展开}
 若存在一个完整外圆域 $|z|>R$ 上的 Laurent 展开，则该级数定义单值解析函数，且其导数沿任意充分大的圆周积分为零。另一方面
 $f(z)=\log(1/(z-1))$ 的导数为 $f'(z)=-1/(z-1)$，故当 $r>\max\{R,1\}$ 时
