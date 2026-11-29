@@ -2,7 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 root="$PWD"
-for book in [0-9][0-9]-*/; do
+shopt -s nullglob
+books=(01-教材/[0-9][0-9]-*/ 02-教辅/[0-9][0-9]-*/ 03-习题集/[0-9][0-9]-*/)
+if ((${#books[@]} == 0)); then echo "未发现书稿" >&2; exit 1; fi
+if (($#)); then
+  books=("$@")
+fi
+for book in "${books[@]}"; do
   book="${book%/}"
   for f in main.tex part01.tex part02.tex; do
     if [[ ! -f "$book/$f" ]]; then
@@ -27,16 +33,29 @@ if not p.exists() or gitsha(p.read_bytes()) != sha:
 print('Official ElegantBook Git blob verified:',sha)
 PY
 export TEXINPUTS="$root/build/template//:${TEXINPUTS:-}:"
-for book in [0-9][0-9]-*/; do
+failed=()
+passed=()
+for book in "${books[@]}"; do
   book="${book%/}"
   dest="$root/build/$book"; mkdir -p "$dest"
-  (
+  if (
+    set -e
     cd "$book"
     for run in 1 2; do
-      xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory="$dest" main.tex
+      xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory="$dest" main.tex >"$dest/run${run}.txt" 2>&1 || exit 1
     done
     if grep -q 'ELEGANTBOOK NOT INSTALLED - FALLBACK VALIDATION' "$dest/main.log"; then
       echo '正式模板未加载，拒绝将备用编译标记为正式成果。' >&2; exit 1
     fi
-  )
+  ); then
+    passed+=("$book")
+  else
+    failed+=("$book")
+    echo "编译失败：$book；日志 $dest/run1.txt 或 run2.txt" >&2
+  fi
 done
+printf "成功：%s 册；失败：%s 册\n" "${#passed[@]}" "${#failed[@]}" | tee "$root/build/summary.txt"
+if ((${#failed[@]})); then
+  printf "%s\n" "${failed[@]}" | tee -a "$root/build/summary.txt" >&2
+  exit 1
+fi
