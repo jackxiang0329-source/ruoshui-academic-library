@@ -55,6 +55,8 @@
 
 | [五本英文解题书籍（合订02）](../translations/english-problem-solving-books-02/) | [英文原始MD](../translations/english-problem-solving-books-02/source-en/) | [分书、章节及校验清单](../translations/english-problem-solving-books-02/README.md) | 8份原文入库校验；数学复审及章末补解待开展 |
 
+| [解题书籍合订03（含中文译解）](../translations/english-problem-solving-books-03/) | [混合语言原始MD](../translations/english-problem-solving-books-03/source-original/) | [分书、章节及校验清单](../translations/english-problem-solving-books-03/README.md) | 6份原文校验；实际识别4个书目版本，文件名标称5本待核 |
+
 ## 高校试题与题解
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
