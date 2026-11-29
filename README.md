@@ -59,7 +59,7 @@
 | 级数、留数与共形映射教辅（暂名） | [26-series-residue-guide/](03-exercises-review/26-series-residue-guide/) |
 | 复数及平面点集习题解答（暂名） | [27-complex-plane-exercises/](03-exercises-review/27-complex-plane-exercises/) |
 | 复变函数同步辅导与习题全解（暂名） | [28-synchronous-exercise-guide/](03-exercises-review/28-synchronous-exercise-guide/) |
-| 孙清华、孙昊《复变函数的内容、方法与技巧》（暂定书名） | [29-sun-complex-methods/](03-exercises-review/29-sun-complex-methods/) |
+| 孙清华、孙昊《复变函数 内容、方法与技巧》（源文书目，版权页待核） | [29-sun-complex-methods/](03-exercises-review/29-sun-complex-methods/) |
 | 复变函数论例题与习题（暂名，作者待核） | [30-complex-theory-examples/](03-exercises-review/30-complex-theory-examples/) |
 | 刘培杰数学工作室《超越普里瓦洛夫·基础知识卷》 | [31-beyond-privalov-basics/](03-exercises-review/31-beyond-privalov-basics/) |
 
