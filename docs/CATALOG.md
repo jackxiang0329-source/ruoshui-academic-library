@@ -34,6 +34,10 @@
 | [X–ENS 数学口试习题集（五卷）](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/) | [五卷主稿目录](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/README.md) | [进度及质检](../translations/francinou-gianella-nicolas-oraux-x-ens-zh/progress.md) | 来源入库，中文首批23题 |
 | [Balac–Sturm 代数与分析（第2版）](../translations/balac-sturm-algebre-analyse-zh/) | [主稿](../translations/balac-sturm-algebre-analyse-zh/main.tex) | [进度及质检](../translations/balac-sturm-algebre-analyse-zh/progress.md) | 来源入库，首批8题及第1章核心正文 |
 | [Balac–Chupin 分析与代数（大二）](../translations/balac-chupin-analyse-algebre-zh/) | [主稿](../translations/balac-chupin-analyse-algebre-zh/main.tex) | [进度及质检](../translations/balac-chupin-analyse-algebre-zh/progress.md) | 来源入库，第一章核心正文及16题详解 |
+| [1850 道数学口试习题（Luc Moisotte）](../translations/moisotte-1850-exercices-zh/) | [主稿](../translations/moisotte-1850-exercices-zh/main.tex) | [进度及质检](../translations/moisotte-1850-exercices-zh/progress.md) | 来源入库、首批15题详解 |
+| [数学分析习题集（MPSI）（David Delaunay）](../translations/delaunay-exercices-analyse-zh/) | [主稿](../translations/delaunay-exercices-analyse-zh/main.tex) | [进度及质检](../translations/delaunay-exercices-analyse-zh/progress.md) | 来源入库、首批8题详解 |
+| [代数与概率论（第3版）（Xavier Gourdon）](../translations/gourdon-algebre-probabilites-zh/) | [主稿](../translations/gourdon-algebre-probabilites-zh/main.tex) | [进度及质检](../translations/gourdon-algebre-probabilites-zh/progress.md) | 来源入库、首批8题详解 |
+| [数学分析（第3版）（Xavier Gourdon）](../translations/gourdon-analyse-zh/) | [主稿](../translations/gourdon-analyse-zh/main.tex) | [进度及质检](../translations/gourdon-analyse-zh/progress.md) | 来源入库、首批5题详解 |
 
 ## 高校试题与题解
 
