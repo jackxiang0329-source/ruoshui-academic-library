@@ -38,6 +38,8 @@
 | [数学分析习题集（MPSI）（David Delaunay）](../translations/delaunay-exercices-analyse-zh/) | [主稿](../translations/delaunay-exercices-analyse-zh/main.tex) | [进度及质检](../translations/delaunay-exercices-analyse-zh/progress.md) | 来源入库、首批8题详解 |
 | [代数与概率论（第3版）（Xavier Gourdon）](../translations/gourdon-algebre-probabilites-zh/) | [主稿](../translations/gourdon-algebre-probabilites-zh/main.tex) | [进度及质检](../translations/gourdon-algebre-probabilites-zh/progress.md) | 来源入库、首批8题详解 |
 | [数学分析（第3版）（Xavier Gourdon）](../translations/gourdon-analyse-zh/) | [主稿](../translations/gourdon-analyse-zh/main.tex) | [进度及质检](../translations/gourdon-analyse-zh/progress.md) | 来源入库、首批5题详解 |
+| [数学高级教资口试专题讲义](../translations/agregation-lecons-oral-zh/) | [主稿](../translations/agregation-lecons-oral-zh/main.tex) | [进度及质检](../translations/agregation-lecons-oral-zh/progress.md) | 来源入库、首批4题及部分理论 |
+| [数学高级教资内部竞考教程](../translations/franchini-jacquens-agregation-interne-zh/) | [主稿](../translations/franchini-jacquens-agregation-interne-zh/main.tex) | [进度及质检](../translations/franchini-jacquens-agregation-interne-zh/progress.md) | 来源入库、首批9题及部分理论 |
 
 ## 高校试题与题解
 
