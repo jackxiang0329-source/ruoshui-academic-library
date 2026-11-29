@@ -1655,532 +1655,164 @@ M_S(t)=\sum_{n\ge0}P(N=n)M_X(t)^n.
 
 \section*{§ 7.1 学习指导}
 
-（1）本章第一节是一篇阅读材料，目的是使读者对概率论极限理论的庞大内容有大概的了解。极限理论中常见的三种类型极限分布律是退化律、正态律与泊松律，这些都是无穷可分律。它们在18世纪前后都已经出现过。20世纪30年代苏联的一批学者对独立随机变量和的极限分布进行了深入细致地研究，证明了在一定条件下，一切可能的极限分布律是无穷分布律，研究了无穷分布律的特征函数的一般形式，找出了向常见的三种极限律收敛的充要条件。而我们这里介绍的大数定律研究的是收敛到退化律的情况，中心极限定理研究的是收敛到正态律的情况，而且仅是这两个极限律中很少一些内容。只是适应于数理统计的需要和概率的近似计算。
+\subsection*{随机变量序列的收敛}
 
-(2) 第二节随机变量序列的收敛性是重要的一节, 应该重点学习. 由于随机变量是定义在概率空间 \((\Omega, \mathcal{F}, P)\) 上的函数, 所以随机变量序列的收敛性就是函数序列的收敛性. 数学分析中要求的函数序列收敛是逐点收敛, 实变函数论与测度论中将收敛概念扩充到几乎处处收敛和依测度收敛. 只要测度空间是概率空间, 这两种收敛分别称为几乎必然收敛 (a.s 收敛) 和依概率收敛. 这些收敛性都是在原测度空间 (概率空间) 中进行研究的.
+对定义在同一概率空间上的实随机变量，几乎处处收敛 $X_n\to X$ a.s. 指 $P(\{\omega:X_n(\omega)\to X(\omega)\})=1$；依概率收敛 $X_n\xrightarrow{P}X$ 指对每个 $\varepsilon>0$，$P(|X_n-X|>\varepsilon)\to0$；$L^p$ 收敛（$p\ge1$）指 $E|X_n-X|^p\to0$。依分布收敛 $X_n\xrightarrow{d}X$ 只要求分布函数在极限分布的连续点收敛，甚至不需要变量定义在同一概率空间。几乎处处收敛与 $L^p$ 收敛各自蕴含依概率收敛，后者又蕴含依分布收敛；一般不能反推。若依分布收敛到常数，则也依概率收敛到该常数。
 
-搞清楚几乎必然收敛的关键是懂得序列的收敛点集或不收敛点集是如何表述的，见课本命题7.2.4.由此很容易推出几乎必然收敛的充分必要条件，见命题7.4.1.
+依概率收敛的极限几乎处处唯一；任意依概率收敛序列均可选出几乎处处收敛的子序列：选 $n_j$ 使 $P(|X_{n_j}-X|>1/j)\le2^{-j}$，由第一 Borel--Cantelli 引理得到结论。若 $g$ 连续，则依概率或依分布收敛分别保持于 $g$ 的作用下；若 $g$ 仅在极限分布几乎处处连续，依分布版本仍成立。分母趋于非零常数时可使用比值的连续映射定理。
 
-搞清楚依概率收敛的关键是序列的偏差点集 \(\{\omega: |\xi_n(\omega) - \xi(\omega)| \geqslant \varepsilon\}\) 的概率是否趋于0. 书中例7.2.1是个很好的例子，使读者对依概率收敛有直观的认识，同时对每一个依概率收敛序列都存在几乎必然收敛的子序列这一定理给出了例证.
+\subsection*{弱、强大数定律}
 
-概率论中还要研究随机变量序列的依分布收敛. 依分布收敛是借助随机变量的分布函数序列的弱收敛来定义的. 分布函数列是 \((\mathbf{R}, \mathcal{B}(\mathbf{R}))\) 上的函数序列, 然而随机变量序列是概率空间上的函数列, 不在同一个空间上. 依分布收敛仅反映随机变量序列中各变量在数直线上取值的极限分布状态.
+设 $S_n=\sum_{k=1}^n X_k$，各变量可积。一般形式的弱大数定律是 $(S_n-ES_n)/n\xrightarrow P0$，强大数定律则是 $(S_n-ES_n)/n\to0$ a.s.。对独立或两两不相关且二阶矩有限的变量，若
+\[
+\frac1{n^2}\sum_{k=1}^n\operatorname{Var}(X_k)\to0,
+\]
+则由 Chebyshev 不等式得到弱大数定律，此为 Markov 型充分条件。独立变量若满足 Kolmogorov 条件
+$\sum_{k\ge1}\operatorname{Var}(X_k)/k^2<\infty$，则由独立中心化级数的几乎处处收敛和 Kronecker 引理得到强大数定律。两条件均非一般必要条件。独立同分布且 $E|X_1|<\infty$ 时，Kolmogorov 强大数定律直接给出 $S_n/n\to EX_1$ a.s.，不要求方差有限。
 
-除了这些收敛概念外,还有均方收敛与 p 次方收敛等概念. 本书未作介绍.
+\subsection*{中心极限定理及近似}
 
-（3）强大数定律与独立不同分布的中心极限定理两节要求很多分析知识，只作为阅读材料.
+独立同分布、均值 $\mu$ 有限、方差 $0<\sigma^2<\infty$ 时，
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow d N(0,1).
+\]
+证明可将变量标准化，使用有限二阶矩的特征函数展开 $1-t^2/2+o(t^2)$，再用 Lévy 连续性定理。
+
+对独立但不同分布的变量，令 $Y_k=X_k-EX_k$，$B_n^2=\sum_{k=1}^n EY_k^2>0$。Lindeberg 条件为对所有 $\varepsilon>0$，
+\[
+\frac1{B_n^2}\sum_{k=1}^n E[Y_k^2\mathbf1_{\{|Y_k|>\varepsilon B_n\}}]\to0.
+\]
+此条件蕴含 $B_n^{-1}\sum_kY_k\xrightarrow d N(0,1)$，并蕴含最大单项方差相对于总方差可忽略。Lyapunov 条件 $\sum_k E|Y_k|^{2+\delta}/B_n^{2+\delta}\to0$（某 $\delta>0$）是其充分条件，因为可逐项用 $\mathbf1_{\{|Y_k|>\varepsilon B_n\}}\le |Y_k|^\delta/(\varepsilon B_n)^\delta$ 估计。只有在适当的无穷小性条件下才可把 Lindeberg 条件当作必要条件。
+
+正态近似是渐近估计，不是有限样本的严格概率保证。整数变量用正态近似时，可按事件端点采用连续性校正；若题目要求最小样本量或严格保证，应核算精确二项、泊松等尾概率，或给出明确的误差上界。
 
 \section*{§ 7.2 习题解答}
 
+% 原识别稿未见习题7.1，保留原编号，不补造题目。
 \subsection*{习题7.2}
 
-1. 若 \(\xi_{n} \xrightarrow{\mathrm{P}} \xi\) ，且 \(P\{\xi_{n} \geqslant 0\} = 1\) ，试证明 \(P\{\xi \geqslant 0\} = 1\) .
+\noindent\textbf{1.} 若 $X_n\xrightarrow P X$ 且 $P(X_n\ge0)=1$，证明 $P(X\ge0)=1$。
 
-证 由于诸 \(\xi_{n}\) 以概率1非负，所以对任意 \(\varepsilon > 0\) ，任意正整数 \(n\) ，都有
+解：对任意 $\varepsilon>0$，在 $X<-\varepsilon$ 且 $X_n\ge0$ 的事件上有 $|X_n-X|>\varepsilon$。故 $P(X<-\varepsilon)\le P(|X_n-X|>\varepsilon)\to0$。再令 $\varepsilon=1/m$，用可列并 $\{X<0\}=\bigcup_m\{X<-1/m\}$，得到结论。
 
+\noindent\textbf{2.} 正值变量序列 $X_n$ 几乎处处单调下降且依概率收敛到 $X$，证明其几乎处处收敛到 $X$。
 
-\begin{equation*}
-P \{\xi <   - \varepsilon \} \leqslant P \{\xi_ {n} - \xi \geqslant \varepsilon \} \leqslant P \{| \xi_ {n} - \xi | \geqslant \varepsilon \}.
-\end{equation*}
+解：在单调性成立的概率1事件上，$X_n$ 有有限极限 $Y$（由0下界及 $X_1$ 上界），故 $X_n\to Y$ a.s.，从而依概率收敛到 $Y$。依概率极限几乎处处唯一，因为
+\[
+P(|X-Y|>\varepsilon)\le P(|X-X_n|>\varepsilon/2)+P(|X_n-Y|>\varepsilon/2)\to0.
+\]
+所以 $X=Y$ a.s.，结论成立。
 
+\noindent\textbf{3.} $X_1,X_2,\ldots$ 独立同服从 $U(0,a)$（$a>0$），令 $M_n=\max_{1\le k\le n}X_k$，证明 $M_n\xrightarrow P a$。
 
-两端取极限,可得
+解：原识别稿最大值下标从0开始，但未定义 $X_0$，此处按已定义序列从1开始。对 $0<\varepsilon<a$，
+\[
+P(|M_n-a|>\varepsilon)=P(M_n<a-\varepsilon)
+=(1-\varepsilon/a)^n\to0.
+\]
+若 $\varepsilon\ge a$，概率为0。进一步，由上式对 $n$ 可求和及 Borel--Cantelli 引理，对可列 $\varepsilon$ 取交可得 $M_n\to a$ a.s.。
 
+\noindent\textbf{4.} 独立同分布 $X_i$ 的密度为 $e^{-(x-a)}$（$x>a$），其余为零。令 $L_n=\min_{1\le i\le n}X_i$，证明两种收敛。
 
-\begin{equation*}
-P \{\xi <   - \varepsilon \} \leqslant \lim _ {n \rightarrow \infty} P \{| \xi_ {n} - \xi | \geqslant \varepsilon \} = 0.
-\end{equation*}
+解：$X_i-a\sim\operatorname{Exp}(1)$，故 $L_n-a\sim\operatorname{Exp}(n)$，对 $\varepsilon>0$ 有 $P(L_n-a>\varepsilon)=e^{-n\varepsilon}\to0$，从而依概率收敛到 $a$。又 $L_n$ 单调下降且有下界 $a$，由第2题的证明（平移后应用）得几乎处处收敛到 $a$。亦可直接对尾概率求和使用 Borel--Cantelli。
 
+\noindent\textbf{5.} 独立 Bernoulli 变量 $X_n$ 满足 $P(X_n=1)=p_n$。证明依概率收敛到0等价于 $p_n\to0$，几乎处处收敛到0等价于 $\sum_np_n<\infty$。
 
-所以 \(P\{\xi < -\varepsilon\} = 0\) 。于是根据概率的次可加性可得
+解：取任意 $0<\varepsilon<1$，$P(|X_n|>\varepsilon)=p_n$，给出第一问。由于只取0、1，$X_n\to0$ 等价于仅有限次取1，即事件 $\{X_n=1\}$ 不无穷次发生。第一 Borel--Cantelli 引理给出级数收敛时该事件概率1；第二引理在事件独立且级数发散时给出无穷次发生概率1。因此第二问等价成立，其中必要性确实使用了独立性。
 
+\noindent\textbf{6.} $X_n\xrightarrow P X,Y_n\xrightarrow P Y$ 且 $X=Y$ a.s.，证明 $X_n-Y_n\xrightarrow P0$。
 
-\begin{equation*}
-P \{\xi <   0 \} = P \left(\bigcup_ {n = 1} ^ {\infty} \left\{\xi <   - \frac {1}{n} \right\}\right) \leqslant \sum_ {n = 1} ^ {\infty} P \left\{\xi <   - \frac {1}{n} \right\} = 0,
-\end{equation*}
+解：在 $X=Y$ 的概率1事件上，
+$|X_n-Y_n|\le|X_n-X|+|Y_n-Y|$。对任意 $\varepsilon>0$，
+\[
+P(|X_n-Y_n|\ge\varepsilon)
+\le P(|X_n-X|\ge\varepsilon/2)+P(|Y_n-Y|\ge\varepsilon/2)\to0.
+\]
+依概率定义中的大于与不小于可通过缩小阈值互换。
 
+\noindent\textbf{7.} 若 $(X_n-X)^2\xrightarrow P0$，证明 $X_n^2\xrightarrow P X^2$。
 
-故 \(P\{\xi \geqslant 0\} = 1.\) 
+解：由 $P(|X_n-X|>\varepsilon)=P((X_n-X)^2>\varepsilon^2)$ 得 $X_n\xrightarrow P X$，再由连续映射定理得结论。直接证明：给定 $K>0$，在 $|X|\le K$、$|X_n-X|\le1$ 上，
+$|X_n^2-X^2|\le(2K+1)|X_n-X|$。先令 $n\to\infty$，再令 $K\to\infty$，同样得到所求。
 
-2. 设 \(\{\xi_n\}\) 是单调下降的正值随机变量序列，且 \(\xi_n \xrightarrow{\mathrm{P}} \xi\) ，试证明 \(\xi_n \xrightarrow{\mathrm{a.s}} \xi\) .
+\noindent\textbf{8.} 非负变量 $X_n\to X$ a.s.，且 $EX_n\to EX<\infty$，证明 $E|X_n-X|\to0$。
 
-证 对任意 \(\varepsilon > 0\) ，考虑这样的点 \(\omega\) ，使得数列 \(\{\xi_n(\omega), n \geqslant 1\}\) 中有无穷多个项满足 \(|\xi_n(\omega) - \xi(\omega)| \geqslant \varepsilon\) 。这样的点必定是不收敛点，这样的点组成的集合（参看公式(7.2.5))为
-
-
-\begin{equation*}
-\bigcap_ {N = 1} ^ {\infty} \bigcup_ {n = N} ^ {\infty} \left\{\mid \xi_ {n} - \xi \mid \geqslant \varepsilon \right\}.
-\end{equation*}
-
-
-由于 \(\{\xi_n\}\) 是单调下降的正值随机变量序列，集合 \(\{|\xi_n - \xi| \geqslant \varepsilon\}\) 构成递减序列，因而
-
-
-\begin{equation*}
-\bigcup_ {n = N} ^ {\infty} \left\{\mid \xi_ {n} - \xi \mid \geqslant \varepsilon \right\} = \left\{\mid \xi_ {N} - \xi \mid \geqslant \varepsilon \right\},
-\end{equation*}
-
-
-
-\begin{equation*}
-\bigcap_ {N = 1} ^ {\infty} \left\{\mid \xi_ {N} - \xi \mid \geqslant \varepsilon \right\} = \lim _ {N \rightarrow \infty} \left\{\mid \xi_ {N} - \xi \mid \geqslant \varepsilon \right\}.
-\end{equation*}
-
-
-由概率的连续性及依概率收敛可知
-
-
-\begin{equation*}
-P \left(\bigcap_ {N = 1} ^ {\infty} \bigcup_ {n = N} ^ {\infty} \{| \xi_ {n} - \xi | \geqslant \varepsilon \}\right) = \lim _ {N \rightarrow \infty} P \{| \xi_ {N} - \xi | \geqslant \varepsilon \} = 0.
-\end{equation*}
-
-
-又由 \(\varepsilon\) 的任意性可得 \(\xi_{n} \xrightarrow{a.s} \xi\) .
-
-3. 设 \(\xi_{1}, \xi_{2}, \cdots\) 相互独立，且皆服从区间 \([0, a] (a > 0)\) 上的均匀分布。令 \(Y_{n} = \max_{0 \leqslant k \leqslant n} \xi_{k}\) ，试证明 \(Y_{n} \xrightarrow{P} a\) 。
-
-证 对任意 \(0 < \varepsilon < a\) ，有 \(\{Y_n < a - \varepsilon\} = \bigcap_{k=1}^{n} \{\xi_k < a - \varepsilon\}\) ，且
-
-
-\begin{equation*}
-\begin{array}{r l}P \{| Y _ {n} - a | > \varepsilon \}&= P \{Y _ {n} <   a - \varepsilon \} = \prod_ {k = 1} ^ {n} P \{\xi_ {k} <   a - \varepsilon \}\\&= \left(\frac {a - \varepsilon}{a}\right) ^ {n} \rightarrow 0 (n \rightarrow \infty).\end{array}
-\end{equation*}
-
-
-所以 \(Y_{n}\xrightarrow{\mathrm{P}}a.\) 
-
-4. 设 \(X_{n}\) 是相互独立且同分布的随机变量序列, 其共同的分布密度函数为
-
-
-\begin{equation*}
-p (x) = \left\{ \begin{array}{l l} \mathrm{e} ^ {- (x - a)}, & x > a, \\ 0, & x \leqslant a. \end{array} \right.
-\end{equation*}
-
-
-令 \(\xi_{n}=\min(X_{1},X_{2},\cdots,X_{n})(n=1,2,\cdots)\) . 试证明 \(\xi_{n}\xrightarrow{P}a\) 且 \(\xi_{n}\xrightarrow{a.s}a\) .
-
-证 对任意 \(\varepsilon > 0\) ，有
-
-
-\begin{equation*}
-\{\xi_ {n} > a + \varepsilon \} = \bigcap_ {k = 1} ^ {n} \{X _ {k} > a + \varepsilon \}.
-\end{equation*}
-
-
-因为每个 \(X_{k}\) 的值皆大于 \(a\) ，故有
-
-
-\begin{equation*}
-\begin{array}{r l}P \{| \xi_ {n} - a | > \varepsilon \}&= P \{\xi_ {n} > a + \varepsilon \} = \prod_ {k = 1} ^ {n} P \{X _ {k} > a + \varepsilon \}\\&= \left(\int_ {a + \varepsilon} ^ {\infty} p (x) d x\right) ^ {n} \rightarrow 0 \quad (n \rightarrow \infty).\end{array}
-\end{equation*}
-
-
-所以 \(\xi_{n}\xrightarrow{\mathrm{P}}a\) ，又因 \(\{\xi_n\}\) 是个单调递减序列，故由题2知 \(\xi_{n}\xrightarrow{\mathrm{a.s}}a.\) 
-
-5. 设 \(\xi_{1}, \xi_{2}, \cdots\) 相互独立， \(P\{\xi_{k}=1\} = p_{k}, P\{\xi_{k}=0\} = 1 - p_{k}\) . 试证明：
-
-(1) \(\xi_{n} \xrightarrow{\mathrm{P}} 0\) 的充分必要条件是 \(\lim_{n \to \infty} p_{n} = 0\) ;
-
-(2) \(\xi_{n} \xrightarrow{\mathrm{a.s}} 0\) 的充分必要条件是 \(\sum_{n=1}^{\infty} p_{n} < \infty\) .
-
-证 任给 \(0 < \varepsilon < 1\) ，集合 \(\{|\xi_n - 0| \geqslant \varepsilon\} = \{\xi_n = 1\}\) ，所以
-
-
-\begin{equation*}
-P \{\mid \xi_ {n} - 0 \mid > \varepsilon \} = P \{\xi_ {n} = 1 \} = p _ {n}.
-\end{equation*}
-
-
-因此(1)得证. 又根据不收敛点集公式(7.2.5), 考虑下列集合:
-
-
-\begin{equation*}
-\bigcap_ {N = 1} ^ {\infty} \bigcup_ {n = N} ^ {\infty} \{| \xi_ {n} - 0 | \geqslant \varepsilon \} = \bigcap_ {N = 1} ^ {\infty} \bigcup_ {n = N} ^ {\infty} \{\xi_ {n} = 1 \} = \lim _ {N \rightarrow \infty} \bigcup_ {n = N} ^ {\infty} \{\xi_ {n} = 1 \}.
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-P \left(\bigcap_ {N = 1} ^ {\infty} \bigcup_ {n = N} ^ {\infty} \{| \xi_ {n} - 0 | \geqslant \varepsilon \}\right) = \lim _ {N \rightarrow \infty} P \left(\bigcup_ {n = N} ^ {\infty} \{\xi_ {n} = 1 \}\right) \leqslant \lim _ {N \rightarrow \infty} \sum_ {n = N} ^ {\infty} p _ {n}.
-\end{equation*}
-
-
-于是，若级数 \(\sum_{n=1}^{\infty} p_n\) 收敛，则 \(\lim_{N \to \infty} \sum_{n=N}^{\infty} p_n = 0\) 。所以 \(\xi_n \xrightarrow{\text{a.s}} 0\) 。反之若 \(\xi_n \xrightarrow{\text{a.s}} 0\) ，而级数 \(\sum_{n=1}^{\infty} p_n = \infty\) ，则由博雷尔-坎特里引理，必有
-
-
-\begin{equation*}
-P \left(\bigcap_ {N = 1} ^ {\infty} \bigcup_ {n = N} ^ {\infty} \{\xi_ {n} = 1 \}\right) = 1,
-\end{equation*}
-
-
-与 \(\xi_{n}\xrightarrow{\mathrm{a.s}}0\) 矛盾.
-
-6. 设 \(\xi_{n} \xrightarrow{P} \xi, \eta_{n} \xrightarrow{P} \eta\) ，且 \(P\{\xi \neq \eta\} = 0\) 。证明对于任意 \(\varepsilon > 0\) ，有
-
-
-\begin{equation*}
-P \{\mid \xi_ {n} - \eta_ {n} \mid \geqslant \varepsilon \} \rightarrow 0 (n \rightarrow \infty).
-\end{equation*}
-
-
-证 因为
-
-
-\begin{equation*}
-\mid \xi_ {n} - \eta_ {n} \mid \leqslant \mid \xi_ {n} - \xi \mid + \mid \xi - \eta \mid + \mid \eta_ {n} - \eta \mid ,
-\end{equation*}
-
-
-又因
-
-
-\begin{equation*}
-P \{\mid \xi - \eta \mid > 0 \} = P \{\xi \neq \eta \} = 0,
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\mid \xi_ {n} - \eta_ {n} \mid \leqslant \mid \xi_ {n} - \xi \mid + \mid \eta_ {n} - \eta \mid \quad (\mathrm{P-a.e.}),
-\end{equation*}
-
-
-所以，对任意 \(\varepsilon > 0\) ，有
-
-
-\begin{equation*}
-P \{| \xi_ {n} - \eta_ {n} | \geqslant \varepsilon \} \leqslant P \left\{| \xi_ {n} - \xi | \geqslant \frac {\varepsilon}{2} \right\} + P \left\{| \eta_ {n} - \eta | \geqslant \frac {\varepsilon}{2} \right\}.
-\end{equation*}
-
-
-当 \(n \to \infty\) 时，右端两项皆趋于0，得证.
-
-7. 设 \((\xi_{n} - \xi)^{2} \xrightarrow{\mathrm{P}} 0\) ，证明 \(\xi_{n}^{2} \xrightarrow{\mathrm{P}} \xi^{2}\) .
-
-证 易知
-
-
-\begin{equation*}
-\xi_ {n} ^ {2} - \xi^ {2} = (\xi_ {n} - \xi) ^ {2} + 2 \xi_ {n} \xi - 2 \xi^ {2} = (\xi_ {n} - \xi) ^ {2} + 2 \xi (\xi_ {n} - \xi).
-\end{equation*}
-
-
-根据依概率收敛的性质可知，由于 \((\xi_{n} - \xi)^{2}\stackrel {\mathrm{P}}{\rightarrow}0\) ，则 \(|\xi_n - \xi |\stackrel {\mathrm{P}}{\rightarrow}0.\) 所以 \(\xi_{n} - \xi \stackrel {\mathrm{P}}{\rightarrow}0\) 于是 \(\xi (\xi_n - \xi)\stackrel {\mathrm{P}}{\rightarrow}0.\) 等式右端两项皆依概率收敛到0，所以 \(\xi_n^2\stackrel {\mathrm{P}}{\rightarrow}\xi^2.\) 
-
-8. 设 \(\xi_{n}\) 是非负随机变量序列，且 \(\xi_{n} \xrightarrow{\mathrm{a.s}} \xi, E\xi_{n} \to E\xi.\) 证明 \(E \mid \xi_{n} - \xi \mid \to 0\) .
-
-证 对充分大的 \(n \geqslant N\) , 必有 \(E\xi_n < \infty\) . 因此
-
-
-\begin{equation*}
-\begin{array}{r l} E \mid \xi - \xi_ {n} \mid & = E [ (\xi - \xi_ {n}) I _ {\{\xi \geqslant \xi_ {n} \}} ] + E [ (\xi_ {n} - \xi) I _ {\{\xi_ {n} > \xi \}} ] \\ & = 2 E [ (\xi - \xi_ {n}) I _ {\{\xi \geqslant \xi_ {n} \}} ] + E (\xi_ {n} - \xi). \end{array}
-\end{equation*}
-
-
-由于 \((\xi - \xi_{n})I_{\{\xi \geqslant \xi_{n}\}} \leqslant \xi\) ，则由控制收敛定理知
-
-
-\begin{equation*}
-\lim _ {n \rightarrow \infty} E [ (\xi - \xi_ {n}) I _ {(\xi \geqslant \xi_ {n})} ] = E [ \lim _ {n \rightarrow \infty} (\xi - \xi_ {n}) I _ {\{\xi \geqslant \xi_ {n} \}} ] = 0.
-\end{equation*}
-
-
-再由假设 \(E\xi_{n}\to E\xi\) .所以当 \(n\to \infty\) 时，右端两项皆趋于0，因而
-
-
-\begin{equation*}
-E \mid \xi_ {n} - \xi \mid \rightarrow 0.
-\end{equation*}
-
+解：补充有限极限期望条件，否则结论不一定成立（例如 $X_n=X+n$、$EX=\infty$）。因为 $0\le\min(X_n,X)\le X$ 且几乎处处趋于 $X$，由控制收敛定理 $E\min(X_n,X)\to EX$。利用
+\[
+E|X_n-X|=EX_n+EX-2E\min(X_n,X)\to0.
+\]
+这也是非负函数情形的 Scheffé 引理。
 
 \subsection*{习题7.3}
 
-1. 设 \(\{\xi_k\}\) 是相互独立的随机变量序列, 其分布如下, 试证明 \(\{\xi_k\}\) 服从大数定律.
+\noindent\textbf{1.} 证明两组独立变量满足弱大数定律：
+（1）$P(X_k=2^k)=P(X_k=-2^k)=2^{-2k-1}$，其余质量在0；
+（2）$X_k$ 等概率取 $\pm\sqrt{\ln k}$。
 
+解：（1）$EX_k=0,EX_k^2=2^{2k}2^{-2k}=1$，故总方差除以 $n^2$ 为 $1/n\to0$，由 Chebyshev 不等式成立。事实上 $\sum_k P(X_k\ne0)=\sum_k4^{-k}<\infty$，几乎处处仅有限项非零，因此强大数定律也成立。
+（2）$k=1$ 时两个符号对应同一取值0，应合并为概率1；一般 $EX_k=0,\operatorname{Var}(X_k)=\ln k$。于是
+\[
+0\le n^{-2}\sum_{k=1}^n\ln k\le(\ln n)/n\to0.
+\]
+故弱大数定律成立；又 $\sum_k(\ln k)/k^2<\infty$，强大数定律亦成立。
 
-\begin{equation*}
-P \{\xi_ {k} = \pm 2 ^ {k} \} = \frac {1}{2 ^ {2 k + 1}}, P \{\xi_ {k} = 0 \} = 1 - \frac {1}{2 ^ {2 k}} (k = 1, 2, \dots). \tag {1}
-\end{equation*}
+\noindent\textbf{2.} 独立同分布变量的分布由权重 $2^{-k}$ 赋予取值 $2^{k-2\ln k}$（$k\ge1$），证明大数定律。
 
+解：该权重和为1；若两个标号对应相同值，应合并其质量。由非负性，
+\[
+EX_1=\sum_{k\ge1}2^{-2\ln k}
+=\sum_{k\ge1}k^{-2\ln2}<\infty,
+\]
+因为 $2\ln2>1$。而二阶矩级数 $\sum_{k\ge1}2^k k^{-4\ln2}$ 发散，故不能使用有限方差判据。由独立同分布可积变量的强大数定律，样本均值几乎处处收敛到上述有限期望，从而也依概率收敛。
 
-(2) \(P\{\xi_k = \pm \sqrt{\ln k}\} = \frac{1}{2} (k = 1,2,\dots).\) 
+\noindent\textbf{3.} 同分布变量 $X_i$ 方差有限，相距至少2的变量独立，相邻变量可相关，证明弱大数定律。
 
-证 (1) \(\xi_{k}\) 的分布列为
+解：共同方差为 $\sigma^2$。非相邻协方差为零，由 Cauchy--Schwarz 相邻协方差绝对值不超过 $\sigma^2$。因此
+\[
+\operatorname{Var}(S_n)\le n\sigma^2+2(n-1)\sigma^2\le3n\sigma^2.
+\]
+除以 $n^2$ 并用 Chebyshev 不等式即得。无需假设相邻协方差相同，也无需整列联合独立。
 
+\noindent\textbf{4.} $n$ 个不同编号球均匀一一放入同编号盒，$S_n$ 为匹配数，证明 $(S_n-ES_n)/n\xrightarrow P0$。
 
-\begin{equation*}
-\begin{array}{l} \left( \begin{array}{c c c} - 2 ^ {k} & 0 & 2 ^ {k} \\ \frac {1}{2 ^ {2 k + 1}} & 1 - \frac {1}{2 ^ {2 k}} & \frac {1}{2 ^ {2 k + 1}} \end{array} \right) \cdot \\ E \xi_ {k} = 0, \quad D \xi_ {k} = E \xi_ {k} ^ {2} = 1. \end{array}
-\end{equation*}
+解：令 $I_k$ 为第 $k$ 个编号匹配的指示变量。$EI_k=1/n$，故 $ES_n=1$。对 $n\ge2$，不同两编号同时匹配概率为 $(n-2)!/n!=1/[n(n-1)]$，所以
+\[
+ES_n^2=\sum_kEI_k+2\sum_{i<j}E(I_iI_j)=1+1=2.
+\]
+故 $\operatorname{Var}(S_n)=1$，Chebyshev 给 $P(|S_n-1|/n>\varepsilon)\le1/(n^2\varepsilon^2)\to0$。$n=1$ 时方差为零。
 
+\noindent\textbf{5.} 独立 $X_i\sim U(-1,1)$，证明 $(2/n)\sum_{k=1}^n e^{-X_k^2}$ 依概率收敛到 $\int_{-1}^1e^{-x^2}dx$。
 
-诸 \(\xi_{k}\) 的方差有界，故由切比雪夫大数律知此序列服从大数定律.
+解：令 $Y_i=2e^{-X_i^2}$，则独立同分布且有界，期望为 $\int_{-1}^1e^{-x^2}dx$。强大数定律给 $n^{-1}\sum Y_i$ 几乎处处收敛到该积分，从而所要求的依概率收敛成立。此为 Monte Carlo 积分的基本原理。
 
-(2) \(\xi_{k}\) 的分布列为
+\noindent\textbf{6.} 独立同分布 $X_k$ 的均值为 $a$、方差 $\sigma^2<\infty$，证明加权平均 $W_n=2\sum_{k=1}^n kX_k/[n(n+1)]$ 依概率收敛到 $a$。
 
+解：权重之和为1，故 $EW_n=a$。独立性给出
+\[
+\operatorname{Var}(W_n)=\frac{4\sigma^2}{n^2(n+1)^2}\sum_{k=1}^nk^2
+=\frac{2(2n+1)\sigma^2}{3n(n+1)}\to0.
+\]
+故 $W_n$ 在 $L^2$ 中收敛到 $a$，从而依概率收敛。无需将加权项误当成同分布变量。
 
-\begin{equation*}
-\left( \begin{array}{c c} - \sqrt {\ln k} & \sqrt {\ln k} \\ \frac {1}{2} & \frac {1}{2} \end{array} \right).
-\end{equation*}
+\noindent\textbf{7.} 独立同分布 $X_k$，$EX_k=\mu,\operatorname{Var}(X_k)=\sigma^2<\infty,P(X_k=0)=0$，求 $\sum X_k/\sum X_k^2$ 的依概率极限。
 
+解：$X_k$ 与 $X_k^2$ 两列各自独立同分布且可积，故样本均值分别几乎处处收敛到 $\mu$ 与 $\sigma^2+\mu^2>0$。分母几乎处处非零，由比值连续性，
+\[
+\frac{\sum_{k=1}^n X_k}{\sum_{k=1}^n X_k^2}\to
+\frac{\mu}{\sigma^2+\mu^2}\quad\text{a.s.}
+\]
+这比所要求的依概率收敛更强，不需要四阶矩。
 
+\noindent\textbf{8.} $f$ 在 $[0,1]$ 连续，证明单位立方体上 $f$ 作用于坐标平均值的积分趋于 $f(1/2)$。
 
-\begin{equation*}
-E \xi_ {k} = 0, \quad D \xi_ {k} = E \xi_ {k} ^ {2} = \ln k.
-\end{equation*}
+解：令 $X_i$ 独立均匀于 $(0,1)$。所给 $n$ 重积分正是 $E f(\bar X_n)$。强大数定律给 $\bar X_n\to1/2$ a.s.，连续性给 $f(\bar X_n)\to f(1/2)$ a.s.。紧区间上的连续函数有界，由控制收敛定理，
+\[
+\lim_{n\to\infty}\int_{[0,1]^n} f\left(n^{-1}\sum_{i=1}^n x_i\right)d x_1\cdots dx_n=f(1/2).
+\]
 
+\noindent\textbf{9.} 求单位立方体内 $\sum_{i=1}^n x_i^2$ 分别不超过 $n/4,n/2,\sqrt n$ 的区域体积极限。
 
-验证马尔可夫条件：
-
-
-\begin{equation*}
-\begin{array}{r l}\frac {1}{n ^ {2}} D \left(\sum_ {k = 1} ^ {n} \xi_ {k}\right)&= \frac {1}{n ^ {2}} \sum_ {k = 1} ^ {n} \ln k = \frac {\ln (n !)}{n ^ {2}}\\&\leqslant \frac {n \ln n}{n ^ {2}} = \frac {\ln n}{n} \rightarrow 0 \quad (n \rightarrow \infty).\end{array}
-\end{equation*}
-
-
-所以此序列服从大数定律.
-
-2. 设 \(\{\xi_n\}\) 是相互独立且同分布的随机变量序列, 其分布为
-
-
-\begin{equation*}
-P \{\xi_ {n} = 2 ^ {k - 2 \ln k} \} = \frac {1}{2 ^ {k}} (k = 1, 2, \dots).
-\end{equation*}
-
-
-试证明 \(\{\xi_{n}\}\) 服从大数定律.
-
-证 因 \(\{\xi_n\}\) 独立同分布, 根据辛钦大数定律只要证明 \(\xi_n\) 的数学期望存在即可. 注意到 \(\ln 4 > 1\) 及 \(p\) 级数的收敛性, 有
-
-
-\begin{equation*}
-E \xi_ {n} = \sum_ {k = 1} ^ {\infty} 2 ^ {k - 2 \ln k} \frac {1}{2 ^ {k}} = \sum_ {k = 1} ^ {\infty} \frac {1}{4 ^ {\ln k}} = \sum_ {k = 1} ^ {\infty} \frac {1}{k ^ {\ln 4}} <   \infty .
-\end{equation*}
-
-
-所以此序列服从大数定律.
-
-3. 设 \(\xi_1, \xi_2, \cdots\) 是具有相同分布的随机变量序列，其方差有限， \(\xi_k\) 与 \(\xi_{k+1}\) 相关， \(\xi_k\) 与 \(\xi_l (|k - l| \geqslant 2)\) 相互独立，证明序列 \(\{\xi_n\}\) 服从大数定律。
-
-证 设 \(\xi_{n}\) 的方差为 \(\sigma^2, \xi_{n}\) 与 \(\xi_{n+1}\) 的相关系数为 \(\rho_{n,n+1}\) . 考虑马尔可夫条件：
-
-
-\begin{equation*}
-\begin{array}{r l}D (\xi_ {1} + \xi_ {2} + \dots + \xi_ {n})&= \sum_ {k = 1} ^ {n} D \xi_ {k} + 2 \sum_ {k = 1} ^ {n - 1} E (\xi_ {k} - E \xi_ {k}) (\xi_ {k + 1} - E \xi_ {k + 1})\\&= n \sigma^ {2} + 2 \sum_ {k = 1} ^ {n - 1} \rho_ {k, k + 1} \sigma^ {2} \leqslant \sigma^ {2} (3 n - 2).\\&\frac {1}{n ^ {2}} D \left(\sum_ {k = 1} ^ {n} \xi_ {k}\right) \leqslant \frac {\sigma^ {2} (3 n - 2)}{n ^ {2}} \rightarrow 0.\end{array}
-\end{equation*}
-
-
-由于满足马尔可夫条件,所以此序列服从大数定律.
-
-4. 将编有号码 \(1,2,\dots,n\) 的 \(n\) 个球放入亦编有号码 \(1,2,\dots,n\) 的 \(n\) 个盒子中，每盒只能放一个球，设 \(S_{n}\) 表示所放的球的号码与盒号相同的个数，试证： \(\frac{S_{n}-E(S_{n})}{n} \xrightarrow{P} 0.\) 
-
-证设
-
-
-\begin{equation*}
-\xi_ {i} = \left\{ \begin{array}{l l} 1, & \text {第} i \text {个号码相合}, \\ 0, & \text {第} i \text {个号码不相合}. \end{array} (i = 1, 2, \dots , n). \right.
-\end{equation*}
-
-
-则 \(\xi_{i}\sim \left( \begin{array}{cc}0 & 1\\ \frac{n - 1}{n} & \frac{1}{n} \end{array} \right)\) ，且
-
-
-\begin{equation*}
-E \xi_ {i} = \frac {1}{n}, \quad D \xi_ {i} = \frac {n - 1}{n ^ {2}}.
-\end{equation*}
-
-
-又令 \(S_{n}=\xi_{1}+\xi_{2}+\cdots+\xi_{n}\) ，则由相合问题的期望与方差知 \(ES_{n}=1, DS_{n}=1\) 。直接应用马尔可夫不等式。对任意 \(\varepsilon>0\) ，有
-
-
-\begin{equation*}
-\begin{array}{r l}P \left\{\left| \frac {S _ {n} - E S _ {n}}{n} \right| \geqslant \varepsilon \right\}&\leqslant \frac {1}{\varepsilon^ {2}} E \left(\frac {S _ {n} - E S _ {n}}{n}\right) ^ {2} = \frac {1}{\varepsilon^ {2}} \frac {1}{n ^ {2}} E (S _ {n} - E S _ {n}) ^ {2}\\&= \frac {1}{\varepsilon^ {2}} \frac {1}{n ^ {2}} \rightarrow 0.\end{array}
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-\frac {S _ {n} - E (S _ {n})}{n} \xrightarrow {\mathrm{P}} 0.
-\end{equation*}
-
-
-5. 假设 \(\xi_{1}, \xi_{2}, \cdots\) 相互独立，皆服从区间 \([-1, 1]\) 上的均匀分布，试证明：
-
-
-\begin{equation*}
-\frac {2}{n} \sum_ {k = 1} ^ {n} \mathrm{e} ^ {- \xi_ {k} ^ {2}} \xrightarrow {\mathrm{P}} \int_ {- 1} ^ {1} \mathrm{e} ^ {- x ^ {2}} \mathrm{d} x.
-\end{equation*}
-
-
-证 因 \(\xi_{1},\xi_{2},\cdots\) 相互独立同分布，故 \(\left\{\mathrm{e}^{-\xi_{k}^{2}}(k=1,2,\cdots)\right\}\) 也相互独立同分布.
-
-
-\begin{equation*}
-E \mathrm{e} ^ {- \xi_ {k} ^ {2}} = \int_ {- 1} ^ {1} \mathrm{e} ^ {- x ^ {2}} \cdot \frac {1}{2} \mathrm{d} x = \frac {1}{2} \int_ {- 1} ^ {1} \mathrm{e} ^ {- x ^ {2}} \mathrm{d} x.
-\end{equation*}
-
-
-根据辛钦大数定律,有
-
-
-\begin{equation*}
-\frac {1}{n} \sum_ {k = 1} ^ {n} \mathrm{e} ^ {- \xi_ {k} ^ {2}} \xrightarrow {\mathrm{P}} \frac {1}{2} \int_ {- 1} ^ {1} \mathrm{e} ^ {- x ^ {2}} \mathrm{d} x,
-\end{equation*}
-
-
-即得所证.
-
-6. 设随机变量序列 \(\{\xi_n\}\) 独立同分布, 其共同的数学期望为 \(a\) , 且方差有限. 证明:
-
-
-\begin{equation*}
-P - \lim _ {n \rightarrow \infty} \frac {2}{n (n + 1)} \sum_ {k = 1} ^ {n} k \xi_ {k} = a.
-\end{equation*}
-
-
-证 记 \(D\xi_{k}=\sigma^{2}\) . 令 \(\eta_{k}=k\xi_{k}\) 则 \(\{\eta_{k}(k=1,2,\cdots)\}\) 也是独立的随机变量序列. \(E\eta_{k}=ka, D\eta_{k}=k^{2}\sigma^{2}\) . 又令 \(S_{n}=\eta_{1}+\eta_{2}+\cdots+\eta_{n}\) , 则
-
-
-\begin{equation*}
-E S _ {n} = (1 + 2 + \dots + n) a = \frac {n (n + 1)}{2} a,
-\end{equation*}
-
-
-
-\begin{equation*}
-D S _ {n} = (1 + 2 ^ {2} + \dots + n ^ {2}) \sigma^ {2} = \frac {n (n + 1) (2 n + 1)}{6} \sigma^ {2}.
-\end{equation*}
-
-
-于是对任意 \(\varepsilon > 0\) ，根据切比雪夫不等式，有
-
-
-\begin{equation*}
-\begin{array}{r l}P \left\{\left| \frac {2}{n (n + 1)} \sum_ {k = 1} ^ {n} k \xi_ {k} - a \right| \geqslant \epsilon \right\}&= P \left\{| S _ {n} - E S _ {n} | \geqslant \frac {n (n + 1)}{2} \epsilon \right\}\\&\leqslant \frac {D S _ {n}}{\frac {1}{4} n ^ {2} (n + 1) ^ {2} \epsilon^ {2}} = \frac {2}{3} \frac {(2 n + 1) \sigma^ {2}}{n (n + 1) \epsilon^ {2}} \rightarrow 0.\end{array}
-\end{equation*}
-
-
-即得所证.
-
-7. 假设 \(\xi_{1}, \xi_{2}, \cdots\) 独立同分布， \(E\xi_{n} = \mu, D\xi_{n} = \sigma^{2}\) ，且 \(P\{\xi_{n} = 0\} = 0\) 。试证明：
-
-
-\begin{equation*}
-\frac {\xi_ {1} + \cdots + \xi_ {n}}{\xi_ {1} ^ {2} + \cdots + \xi_ {n} ^ {2}} \xrightarrow {\mathrm{P}} \frac {\mu}{\sigma^ {2} + \mu^ {2}} (n \rightarrow \infty).
-\end{equation*}
-
-
-证 根据辛钦大数定律, 因 \(\xi_{1}, \xi_{2}, \cdots\) 独立同分布, 故
-
-
-\begin{equation*}
-\frac {\xi_ {1} + \xi_ {2} + \cdots + \xi_ {n}}{n} \xrightarrow {\mathrm{P}} \mu .
-\end{equation*}
-
-
-又因 \(\xi_1^2, \xi_2^2, \dots\) 也是独立同分布， \(E\xi_i = \sigma^2 + \mu^2\) ，有
-
-
-\begin{equation*}
-\frac {\xi_ {1} ^ {2} + \xi_ {2} ^ {2} + \cdots + \xi_ {n} ^ {2}}{n} \xrightarrow {\mathrm{P}} \sigma^ {2} + \mu^ {2}.
-\end{equation*}
-
-
-于是根据依概率收敛的性质可得
-
-
-\begin{equation*}
-\frac {\xi_ {1} + \cdots + \xi_ {n}}{\xi_ {1} ^ {2} + \cdots + \xi_ {n} ^ {2}} \xrightarrow {\mathrm{P}} \frac {\mu}{\sigma^ {2} + \mu^ {2}} (n \rightarrow \infty).
-\end{equation*}
-
-
-8. 假设 \(f(x)(x \in [0,1])\) 是连续函数，试证明
-
-
-\begin{equation*}
-\lim _ {n \rightarrow \infty} \int_ {0} ^ {1} \dots \int_ {0} ^ {1} f \left(\frac {x _ {1} + x _ {2} + \cdots + x _ {n}}{n}\right) d x _ {1} \dots d x _ {n} = f \left(\frac {1}{2}\right).
-\end{equation*}
-
-
-证 设随机变量 \(\xi_{1}, \xi_{1}, \cdots\) 独立同分布，皆服从区间 \([0,1]\) 上的均匀分布。由辛钦大数定律可知
-
-
-\begin{equation*}
-\frac {\xi_ {1} + \xi_ {2} + \cdots + \xi_ {n}}{n} \xrightarrow {\mathrm{P}} \frac {1}{2}.
-\end{equation*}
-
-
-由于函数 \(f(x)\) 连续，根据依概率收敛的性质可得
-
-
-\begin{equation*}
-f \left(\frac {\xi_ {1} + \xi_ {2} + \cdots + \xi_ {n}}{n}\right) \xrightarrow {\mathrm{P}} f \left(\frac {1}{2}\right).
-\end{equation*}
-
-
-又因 \(f(x)\) 有界，由控制收敛定理知
-
-
-\begin{equation*}
-E f \left(\frac {\xi_ {1} + \xi_ {2} + \cdots + \xi_ {n}}{n}\right)\rightarrow f \left(\frac {1}{2}\right).
-\end{equation*}
-
-
-将此式左端用诸 \(\xi_{k}\) 的联合密度函数表达出来，即是所要证的等式.
-
-9. 应用大数定律求下列极限：
-
-(1) \(\lim_{n\to \infty}\int \dots \int_{0\leqslant x_i\leqslant 1,x_1^2 +\dots +x_n^2\leqslant n / 4}\mathrm{d}x_1\mathrm{d}x_2\dots \mathrm{d}x_n;\) 
-
-(2) \(\lim_{n\to \infty}\int \dots \int_{0\leqslant x_i\leqslant 1,x_1^2 +\dots +x_n^2\leqslant n / 2}\mathrm{d}x_1\mathrm{d}x_2\dots \mathrm{d}x_n;\) 
-
-(3) \(\lim_{n\to \infty}\int \dots \int_{0\leqslant x_i\leqslant 1,x_1^2 +\dots +x_n^2\leqslant \sqrt{n}}\mathrm{d}x_1\mathrm{d}x_2\dots \mathrm{d}x_n.\) 
-
-解 设随机变量 \(\xi_{1}, \xi_{2}, \cdots\) 独立同分布，皆服从区间 \([0,1]\) 上的均匀分布，则 \(\xi_{1}^{2}, \xi_{2}^{2}, \cdots\) 也独立同分布，且 \(E\xi_{i}^{2} = \frac{1}{3}\) . 由辛钦大数定律可知
-
-
-\begin{equation*}
-\frac {\xi_ {1} ^ {2} + \xi_ {2} ^ {2} + \cdots + \xi_ {n} ^ {2}}{n} \xrightarrow {\mathrm{P}} \frac {1}{3}.
-\end{equation*}
-
-
-因此. 对任意小的 \(\varepsilon > 0\) ，随机变量 \(\frac{\xi_1^2 + \xi_2^2 + \cdots + \xi_n^2}{n}\) 的值落在区间 \(\left(\frac{1}{3} - \varepsilon, \frac{1}{3} + \varepsilon\right)\) 之外的概率的极限为 0.
-
-(根据柯尔莫戈洛夫强大数定律,此处依概率收敛可加强为 a.s 收敛.)
-
-(1) 左端的积分是用诸 \(\xi_{i}\) 的联合密度函数表达出来的一个概率表达式, 其具体意义是
-
-
-\begin{equation*}
-\int \dots \int_ {0 \leqslant x _ {i} \leqslant 1, x _ {1} ^ {2} + \dots + x _ {n} ^ {2} \leqslant n / 4} d x _ {1} d x _ {2} \dots d x _ {n} = P \left\{\frac {\xi_ {1} ^ {2} + \xi_ {2} ^ {2} + \cdots + \xi_ {n} ^ {2}}{n} \leqslant \frac {1}{4} \right\}.
-\end{equation*}
-
-
-两端取极限,根据概率的连续性可得
-
-
-\begin{equation*}
-\lim _ {n \rightarrow \infty} \int \dots \int_ {0 \leqslant x _ {i} \leqslant 1, x _ {1} ^ {2} + \dots + x _ {n} ^ {2} \leqslant n / 4} d x _ {1} d x _ {2} \dots d x _ {n} = \lim _ {n \rightarrow \infty} P \left\{\frac {\xi_ {1} ^ {2} + \xi_ {2} ^ {2} + \cdots + \xi_ {n} ^ {2}}{n} \leqslant \frac {1}{4} \right\} = 0.
-\end{equation*}
-
-
-(2) 同理可得
-
-
-\begin{equation*}
-\lim _ {n \rightarrow \infty} \int \dots \int_ {0 \leqslant x _ {i} \leqslant 1, x _ {1} ^ {2} + \dots + x _ {n} ^ {2} \leqslant n / 2} d x _ {1} d x _ {2} \dots d x _ {n} = \lim _ {n \rightarrow \infty} P \left\{\frac {\xi_ {1} ^ {2} + \xi_ {2} ^ {2} + \cdots + \xi_ {n} ^ {2}}{n} \leqslant \frac {1}{2} \right\} = 1.
-\end{equation*}
-
-
-(3) 同样
-
-
-\begin{equation*}
-\lim _ {n \rightarrow \infty} \int \dots \int_ {0 \leqslant x _ {i} \leqslant 1, x _ {1} ^ {2} + \dots + x _ {n} ^ {2} \leqslant \sqrt {n}} d x _ {1} d x _ {2} \dots d x _ {n} = \lim _ {n \rightarrow \infty} P \left\{\frac {\xi_ {1} ^ {2} + \xi_ {2} ^ {2} + \cdots + \xi_ {n} ^ {2}}{n} \leqslant \frac {1}{\sqrt {n}} \right\} = 0.
-\end{equation*}
+解：令 $U_i$ 独立均匀于 $(0,1)$，$Y_i=U_i^2$，则 $EY_i=1/3$，$\bar Y_n\xrightarrow P1/3$。各体积等于 $P(\bar Y_n\le c_n)$，对应阈值 $c_n=1/4,1/2,1/\sqrt n$。第一和第三个阈值最终严格低于 $1/3$ 且有固定正间隔，故概率趋0；第二个阈值严格高于 $1/3$，故概率趋1。三个极限依次为 $0,1,0$。
 
 
 \subsection*{习题7.4}
