@@ -43,6 +43,8 @@
 
 | [Arnaudiès–Fraysse 数学教程（四卷）](../translations/arnaudies-fraysse-cours-mathematiques-zh/) | [四卷中文主稿](../translations/arnaudies-fraysse-cours-mathematiques-zh/README.md) | [进度及来源定位](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md) | 教材13份及配套解答10份MD全部入库并校验；首批22题，正式编译待完成 |
 
+| [Edwards 积分学专论（两卷）](../translations/edwards-integral-calculus-zh/) | [英文原始MD](../translations/edwards-integral-calculus-zh/source-en/) | [卷界及校验清单](../translations/edwards-integral-calculus-zh/README.md) | 10份原文已完整入库并校验；中文重构待开始 |
+
 ## 高校试题与题解
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |
