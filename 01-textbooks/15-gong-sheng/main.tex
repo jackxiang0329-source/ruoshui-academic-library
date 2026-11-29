@@ -558,6 +558,603 @@ $\C$ 完备性取极限，再让一个指标趋无穷，得到统一估计。
 收敛半径的计算与边界点的收敛性是两个不同问题。
 
 
+
+% source.md 1341--2828：第二章六节及30道习题
+\chapter{Cauchy 积分定理与 Cauchy 积分公式}
+\section{Cauchy--Green 公式（Pompeiu 公式）}
+设 $D$ 为有界分段光滑区域，边界取正向，
+$f$ 在闭域邻域 $C^1$。由第一章外微分公式，
+$d(f\,dz)=2\ii f_{\bar z}\,dA$，所以
+\[
+ \int_{\partial D}f(\zeta)d\zeta=2\ii\iint_Df_{\bar\zeta}\,dA.
+\]
+此处 $d\bar\zeta\wedge d\zeta=2\ii\,dA$，次序不可交换。
+\begin{theorem}[Cauchy--Pompeiu 公式]
+对于 $z\in D$，
+\[
+ f(z)=\frac1{2\pi\ii}\int_{\partial D}\frac{f(\zeta)}{\zeta-z}d\zeta
+       -\frac1\pi\iint_D\frac{f_{\bar\zeta}(\zeta)}{\zeta-z}dA(\zeta).
+\]
+\end{theorem}
+\begin{proof}
+取 $\epsilon>0$ 使 $\overline{B(z,\epsilon)}\subset D$。
+在挖去小圆盘的区域上应用 Green 公式于
+$f(\zeta)/(\zeta-z)$，其 $\bar\partial$ 导数为
+$f_{\bar\zeta}/(\zeta-z)$。内边界为顺时针，
+移项得到正向小圆积分。
+参数 $\zeta=z+\epsilon e^{\ii t}$ 给出小圆积分
+$\ii\int_0^{2\pi}f(z+\epsilon e^{\ii t})dt\to2\pi\ii f(z)$。
+面积积分被积函数的奇性至多为 $C/|\zeta-z|$，
+而 $\iint_{B(z,\epsilon)}|\zeta-z|^{-1}dA=2\pi\epsilon$。
+令 $\epsilon\downarrow0$ 并整理，得结论。
+\end{proof}
+若 $f$ 全纯且满足上述边界正则性，面积项为零，
+即 Cauchy 积分公式；直接 Green 公式给边界积分为零。
+仅假设全纯而不预设导数连续时，需要下一节的 Goursat 定理。
+
+\begin{theorem}[一维 $\bar\partial$ 方程]
+若 $\psi\in C_c^1(\C)$，定义
+\[
+ T\psi(z)=\frac1\pi\iint_{\C}\frac{\psi(\zeta)}{z-\zeta}\,dA(\zeta),
+\]
+则 $T\psi\in C^1(\C)$，且 $(T\psi)_{\bar z}=\psi$。
+\end{theorem}
+\begin{proof}
+令 $\xi=\zeta-z$，则
+$T\psi(z)=-\pi^{-1}\int\psi(z+\xi)/\xi\,dA(\xi)$。
+对 $z$ 的任一紧集及其小邻域，所有非零被积项
+位于 $\xi$ 的某固定有界圆内。
+$\psi$ 及一阶导数有界，而 $|\xi|^{-1}$ 局部可积，
+故由支配收敛可在实坐标下求导且导数连续。
+因此
+\[
+ (T\psi)_{\bar z}(z)
+ =-\frac1\pi\iint_{\C}\frac{\psi_{\bar\zeta}(\zeta)}{\zeta-z}\,dA.
+\]
+取足够大圆盘同时包含 $z$ 及 $\operatorname{supp}\psi$
+于内部，在圆周 $\psi=0$，对 $\psi$ 应用刚证明的
+Cauchy--Pompeiu 公式即得右端为 $\psi(z)$。
+原稿若只固定包含支集的圆而未包含 $z$，
+则不能直接套用内部积分公式。
+同样论证对 $C_c^k$ 给出 $C^k$ 解；若支集不紧，
+还需另行控制无穷远积分收敛。
+\end{proof}
+
+\section{Cauchy--Goursat 定理}
+\begin{theorem}[三角形积分定理]
+若 $f$ 在含闭三角形 $\Delta$ 的开集上全纯，
+则 $\int_{\partial\Delta}f(z)dz=0$。
+\end{theorem}
+\begin{proof}
+把三角形用三边中点分成四个相似小三角形，
+内公共边方向相反而抵消。
+记原积分为 $I_0$，必有一小三角形积分的模至少为
+$|I_0|/4$。反复选择得到递减三角形 $\Delta_n$，
+直径及周长分别为 $d/2^n,L/2^n$，
+积分模至少为 $|I_0|/4^n$。
+闭集套给公共点 $a$。由在 $a$ 的可导性，
+$f(z)=f(a)+f'(a)(z-a)+o(|z-a|)$。
+前两项有多项式原函数，在每个闭三角形积分为零。
+给定 $\epsilon>0$，当 $n$ 足够大，
+余项积分模至多 $\epsilon dL/4^n$。
+比较两界得到 $|I_0|\le\epsilon dL$，故 $I_0=0$。
+这不使用 $f'$ 连续性。
+\end{proof}
+在任意包含于定义域的圆盘内，固定一点 $a$，
+定义 $F(z)=\int_{[a,z]}f(\zeta)d\zeta$。
+三角形定理给出 $F(z+h)-F(z)=\int_{[z,z+h]}f\,d\zeta$，
+由连续性知 $F'=f$。
+因而局部存在原函数。
+利用局部原函数可证明同伦不变性：
+固定端点的连续同伦的像为紧集，
+用有限个有原函数的小圆盘覆盖；
+将参数正方形细分，使每个小格的像落入一个圆盘。
+在格边以原函数端点差定义积分，内部边两两相消。
+若同伦首尾路径可求长，这一定义与原曲线积分一致，
+故同伦首尾积分相等。无需中间路径可微。
+单连通域内闭路可缩，积分为零。
+
+\paragraph{连续到边界的情形。}
+原书将定理表述到简单闭曲线，必须补可求长条件，
+否则普通曲线积分未必有定义。设 $D$ 为有限条
+互不相交可求长 Jordan 曲线围成的有界区域，
+$f$ 在 $D$ 全纯、在闭域连续。
+此时可利用可求长 Jordan 边界的广义 Green 公式：
+先将 $f$ 连续延拓到平面，再用光滑核卷积为 $f_\epsilon$。
+在距边界大于 $\epsilon$ 的内部，
+$\bar\partial f_\epsilon=0$（全纯函数的局部卷积仍全纯）。
+在边界的 $\epsilon$ 邻域，由卷积核导数积分为零，
+有 $|\bar\partial f_\epsilon|\le C\omega(\epsilon)/\epsilon$，
+其中 $\omega$ 为延拓在固定紧邻域的连续模。
+长度为 $L$ 的可求长边界可按弧长分成
+$O(1+L/\epsilon)$ 段，每段落入半径 $\epsilon$ 的球，
+故其 $\epsilon$ 邻域面积为 $O(\epsilon L+\epsilon^2)$。
+广义 Green 公式给
+$\int_{\partial D}f_\epsilon dz=2\ii\int_D\bar\partial f_\epsilon dA
+\to0$。由边界一致收敛及有限长度，得到
+$\int_{\partial D}f dz=0$。
+这里广义 Green 公式作为标准实分析结果使用；
+对于分段光滑边界直接用通常 Green 公式。
+对任意非可求长 Jordan 曲线，不作这一积分断言。
+对 $f(\zeta)/(\zeta-z)$ 挖去内小圆后使用同一结论，
+得到
+\[
+ \frac1{2\pi\ii}\int_{\partial D}\frac{f(\zeta)}{\zeta-z}d\zeta
+ =\begin{cases}f(z),&z\in D,\\0,&z\notin\overline D.\end{cases}
+\]
+内边界按顺时针取向。对一般闭路，需采用绕数或
+同调条件，不能无条件用简单曲线的内外部判据。
+
+\section{Taylor 级数与 Liouville 定理}
+取 $\overline{B(a,R)}$ 紧含于全纯域。
+Cauchy 公式的积分核可在 $|z-a|<R$ 展开：
+\[
+ \frac1{\zeta-z}=\sum_{n\ge0}\frac{(z-a)^n}{(\zeta-a)^{n+1}},
+ \qquad |\zeta-a|=R .
+\]
+在任意半径 $r<R$ 的闭圆，几何级数一致绝对收敛，
+故可以逐项积分。于是
+$f(z)=\sum_{n\ge0}c_n(z-a)^n$，其中
+\[
+ c_n=\frac1{2\pi\ii}\int_{|\zeta-a|=R}
+       \frac{f(\zeta)}{(\zeta-a)^{n+1}}d\zeta
+     =\frac{f^{(n)}(a)}{n!}.
+\]
+这证明全纯函数在每点有 Taylor 展开和任意阶导数，
+反向由幂级数逐项求导成立。
+对任意固定正向可求长边界及内部点，差商核的一致收敛
+亦可直接给出高阶 Cauchy 公式。
+令 $M_R=\max_{|\zeta-a|=R}|f(\zeta)|$，
+积分估计得 $|f^{(n)}(a)|/n!\le M_R/R^n$。
+若 $f_n$ 全纯且在每个紧子集一致收敛于 $f$，
+在上述小圆应用 Cauchy 公式并令 $n\to\infty$，
+得 $f$ 也由同一积分核表示，故全纯。
+在更小的闭圆上，对高阶核作统一估计，
+得到各阶导数局部一致收敛。
+因此局部一致收敛的全纯级数可以逐项求导。
+
+\paragraph{Morera 定理。}
+连续函数若在所有紧含于区域的三角形边界积分为零，
+则在每个小圆盘按前节方法构造原函数 $F$，
+有 $F'=f$。已知全纯导数仍全纯，所以 $f$ 全纯。
+原稿要求任意闭曲线积分为零，是充分但更强的条件；
+局部三角形版本不要求区域单连通。
+
+\paragraph{Liouville 定理与可去奇点。}
+若整函数有界，任取 $a$ 及半径 $R$，
+$|f'(a)|\le M/R$，令 $R\to\infty$ 得 $f'\equiv0$，
+故常数。若 $f$ 在去心圆有界全纯，
+令 $g(z)=(z-a)^2f(z)$，在 $a$ 补值零。
+差商 $(z-a)f(z)\to0$，故 $g$ 在 $a$ 复可导且
+$g(a)=g'(a)=0$。Taylor 级数可除以 $(z-a)^2$，
+得到 $f$ 的全纯延拓。可将有界条件弱化为
+$(z-a)f(z)\to0$，此时同一证明仍成立。
+延拓唯一由恒等定理（下一节证明）或连续性得到。
+
+\section{有关零点的一些结果}
+若 $f$ 全纯且不恒零，在其零点 $a$ 的 Taylor 展开中
+存在第一个非零系数 $c_m$，故
+$f(z)=(z-a)^m h(z)$，$h(a)\ne0$。
+$m$ 为零点重数，且零点局部孤立。
+若某点全部 Taylor 系数零，则邻域恒零；
+局部恒零点的集合开，且由导数连续在区域中相对闭，
+故在连通域上恒零。因此非零全纯函数的零点没有内聚点，
+并得到恒等定理。代数基本定理：非常数多项式若无零点，
+则 $1/P$ 为整函数且无穷远趋零，故有界，矛盾于 Liouville。
+提取一次因子并归纳，次数 $n$ 的多项式恰有 $n$ 个根（计重数）。
+
+\begin{theorem}[辐角原理]
+设 $f$ 在可求长正向 Jordan 曲线 $\gamma$ 及其内部的
+邻域全纯，在 $\gamma$ 上无零点。则
+\[
+ N=\frac1{2\pi\ii}\int_\gamma\frac{f'(z)}{f(z)}dz
+   =\operatorname{Ind}(f\circ\gamma,0)
+\]
+为内部零点总重数。
+\end{theorem}
+\begin{proof}
+由孤立性、紧性及边界无零知内部零点有限。
+记为 $a_j$，重数 $m_j$，除以
+$\prod_j(z-a_j)^{m_j}$ 得到闭域邻域中的无零全纯函数 $h$。
+于是 $f'/f=\sum_jm_j/(z-a_j)+h'/h$。
+各简单核积分为 $2\pi\ii$，而 $h'/h$ 全纯故积分为零。
+对数的沿路径连续提升表明积分还等于像曲线的绕数。
+原书仅证单根情形，此处分离全部重数。
+\end{proof}
+若 $f,g$ 在闭域邻域全纯且边界 $|g|<|f|$，
+则 $f+tg$ 在边界无零（$0\le t\le1$），
+像曲线绕数随 $t$ 连续且整数值，故不变。
+由辐角原理，$f+g$ 与 $f$ 内部零点总重数相等，
+即 Rouché 定理。
+若 $f_n$ 无零且局部一致收敛于全纯 $f$，
+假设 $f$ 非恒零却在 $a$ 有零点，则取一小圆
+使边界无零、内部含该点。充分大 $n$ 时
+$|f_n-f|<|f|$ 在边界成立，Rouché 迫使 $f_n$ 有零，矛盾。
+这证明 Hurwitz 定理，区域连通是必要背景。
+进一步，单叶全纯函数列的局部一致极限若非常数，
+则对任意 $a$ 在去掉 $a$ 的区域应用上述结论于
+$f_n(z)-f_n(a)$，可知极限仍单叶。
+
+若 $f(z)-w_0$ 在 $a$ 有 $m$ 阶零点，
+取小圆使其内部只有 $a$ 为零，并令
+$\delta=\min_{\partial B}|f(z)-w_0|>0$。
+对 $|w-w_0|<\delta$，Rouché 给出 $f-w$ 恰有
+$m$ 个零点（按重数）。因此非常数全纯函数为开映照。
+若另将圆取小至 $f'$ 在去心闭圆无零，则 $w\ne w_0$
+时这 $m$ 根均简单；$w=w_0$ 时不能称为 $m$ 个互异点。
+
+\section{最大模原理、Schwarz 引理与全纯自同构群}
+全纯函数的圆周平均公式是 Cauchy 公式在中心的情形。
+对调和函数，可在小圆取局部共轭调和函数后取实部，
+得同一平均性质。若实调和 $u$ 在内点达到最大值，
+则所有小同心圆周上的非负函数 $u(a)-u$ 的平均为零，
+故每点为零；连通性推出全域恒常。最小值同理。
+若全纯 $f$ 的模在内点达到正最大值 $M$，
+旋转使 $f(a)=M$，则 $\operatorname{Re}f\le M$ 且在 $a$
+取等，由调和极值原理实部恒常，再由 Cauchy--Riemann
+方程得 $f$ 恒常。$M=0$ 显然。
+在有界域连续到边界的非常数全纯函数，
+模严格小于边界最大值；若域内无零，对 $1/f$
+应用同一原理给严格最小模结论（边界可能有零时
+最小值为零，直接成立）。
+
+\begin{theorem}[Schwarz 引理]
+设 $f:\mathbb D\to\mathbb D$ 全纯且 $f(0)=0$，
+则 $|f(z)|\le|z|$，$|f'(0)|\le1$。
+若在非零内点取等或导数取等，则 $f(z)=e^{\ii\theta}z$。
+\end{theorem}
+\begin{proof}
+令 $g(z)=f(z)/z$，在零点补 $f'(0)$，由 Taylor 展开全纯。
+在 $|z|=r<1$，$|g|\le1/r$，
+最大模原理将此界推广到小圆内部。
+固定内点令 $r\uparrow1$ 得 $|g|\le1$。
+若某内点取等，由最大模原理 $g$ 为模一常数。
+\end{proof}
+若 $a\in\mathbb D$，令
+$B_a(z)=(z-a)/(1-\bar a z)$。
+恒等式
+$1-|B_a(z)|^2=(1-|a|^2)(1-|z|^2)/|1-\bar a z|^2$
+保证其映入单位圆，逆为 $(w+a)/(1+\bar a w)$。
+若圆盘自同构 $F$ 固定零，对 $F,F^{-1}$ 应用 Schwarz
+引理知其必为旋转。任意自同构取 $a=F^{-1}(0)$，
+则 $F\circ B_a^{-1}$ 固定零，故
+$\operatorname{Aut}(\mathbb D)=\{e^{\ii\theta}B_a\}$。
+这里自同构指双全纯映射，群运算是复合；
+逆与单位元仍在该集合内。
+
+\paragraph{Schwarz--Pick 引理。}
+对任意全纯 $f:\mathbb D\to\mathbb D$ 和 $a\in\mathbb D$，
+$g=B_{f(a)}\circ f\circ B_a^{-1}$ 固定零。
+应用 Schwarz 引理得到
+\[
+ \left|\frac{f(z)-f(a)}{1-\overline{f(a)}f(z)}\right|
+ \le\left|\frac{z-a}{1-\bar a z}\right|,\quad
+ \frac{|f'(a)|}{1-|f(a)|^2}\le\frac1{1-|a|^2}.
+\]
+第一式若在 $z\ne a$ 取等，或第二式取等，
+则 $g$ 为旋转，故 $f$ 为自同构；反向自同构保持等式。
+这区分平凡的 $z=a$ 等号与刚性等号。
+对上半平面可由 Cayley 变换共轭得到对应不等式。
+
+\section{全纯函数的积分表示}
+设 $u$ 在 $|z|<R$ 调和且连续至闭圆，
+记 $\zeta=Re^{\ii t}$。
+对单位圆盘，$B_a$ 将 $a$ 送到零，
+在圆周 $\eta=B_a(e^{\ii t})=e^{\ii s}$ 上，
+由对数微分
+$ds=(1-|a|^2)|e^{\ii t}-a|^{-2}dt$。
+调和性在全纯坐标变换下保持，
+所以将中心平均公式换元，再按比例缩放，得
+\[
+ u(z)=\frac1{2\pi}\int_0^{2\pi}u(\zeta)
+        \frac{R^2-|z|^2}{|\zeta-z|^2}\,dt. \tag{6.3}
+\]
+其中中心平均公式可先在内圆使用，再由边界连续性取极限。
+因为
+$\operatorname{Re}((\zeta+z)/(\zeta-z))=(R^2-|z|^2)/|\zeta-z|^2$，
+且 $dt=d\zeta/(\ii\zeta)$，故
+\[
+ u(z)=\operatorname{Re}\left[
+  \frac1{2\pi\ii}\int_{|\zeta|=R}
+     u(\zeta)\frac{\zeta+z}{\zeta-z}\frac{d\zeta}{\zeta}
+                         \right]. \tag{6.4}
+\]
+括号内为全纯函数，由 Cauchy 型核的差商估计证明。
+若 $f=u+\ii v$ 全纯，则其与括号内函数仅差纯虚常数，
+在零点比较得该常数为 $\ii v(0)$。
+取虚部即有
+\[
+ v(z)=v(0)+\frac1\pi\int_0^{2\pi}
+      u(\zeta)\frac{\operatorname{Im}(z\bar\zeta)}
+                        {|\zeta-z|^2}\,dt .
+\]
+原稿共轭 Poisson 核分母漏掉平方，积分微分也应为 $dt$，
+不是 $d\zeta$。上述系数由直接取虚部固定。
+
+\paragraph{Dirichlet 问题。}
+给连续实边界数据 $\phi$，令
+$U(z)=\int_0^{2\pi}\phi(\zeta)P(\zeta,z)dt$，
+其中 $P=(R^2-|z|^2)/(2\pi|\zeta-z|^2)$。
+核为正且总质量一（可用几何级数平均证明），
+又为全纯核的实部，所以 $U$ 调和。
+固定边界点 $\xi$，任给 $\epsilon>0$，取 $\delta>0$
+使 $|\zeta-\xi|<2\delta$ 时 $|\phi(\zeta)-\phi(\xi)|<\epsilon$。
+当 $|z-\xi|<\delta$，远弧 $|\zeta-\xi|\ge2\delta$
+满足 $|\zeta-z|\ge\delta$，于是
+\[
+ |U(z)-\phi(\xi)|
+ \le\epsilon+2\|\phi\|_\infty(R^2-|z|^2)/\delta^2 .
+\]
+任意方向从圆内趋近 $\xi$ 均得到连续边界值，
+不必排除切向趋近。这修正原稿仅给径向或非切向的证明范围。
+连续闭圆解由极值原理唯一。
+
+\paragraph{Fourier 级数的 Abel 求和。}
+单位圆 Poisson 核满足
+\[
+ 2\pi P(e^{\ii t},re^{\ii\theta})
+ =\sum_{n\in\mathbb Z}r^{|n|}e^{\ii n(\theta-t)},\quad r<1.
+\]
+这是双向几何级数，相对于 $t,\theta$ 一致绝对收敛。
+若 $a_n=(2\pi)^{-1}\int_0^{2\pi}\phi(e^{\ii t})e^{-\ii nt}dt$，
+逐项积分得到 $U(re^{\ii\theta})=\sum_n a_nr^{|n|}e^{\ii n\theta}$。
+对连续边值，上述远近弧估计可统一取 $\delta$，
+故 Abel 和在 $r\uparrow1$ 时一致趋于原边值。
+这不表示原 Fourier 级数处处收敛。
+
+\paragraph{局部平均性质的逆定理。}
+若连续实函数 $u$ 在每个点对充分小同心圆满足平均公式，
+则其调和。任取紧含于域的小闭圆，
+令 $v$ 为以 $u$ 的圆周值作边值的 Poisson 解。
+差 $w=u-v$ 连续且有局部平均性质，边界为零。
+若内部正最大值或负最小值非零，
+平均性质及连通性迫使差恒为该值，矛盾。
+所以 $u=v$ 于小圆内，因而全域调和。
+此论证只使用各点自己的小圆半径，不要求统一半径。
+
+\section{习题二逐题复审（第1--30题）}
+\paragraph{第1题。}
+以下各圆均取逆时针方向。
+(i) Cauchy 公式给 $2\pi\ii\sin(-\ii)=2\pi\sinh1$；
+(ii) $2\pi\ii e$。
+(iii) 分解 $1/(z^2-\pi^2)$，两极点在圆内，
+结果为 $2\pi\ii(\cos\pi-\cos(-\pi))/(2\pi)=0$。
+(iv) $z=3$ 在外部，使用 $1/(z-3)$ 的 $n-1$ 阶导数，
+结果为 $-2\pi\ii/2^n$。
+(v) 写为
+$\tfrac13((z^2+1)^{-1}-(z^2+4)^{-1})$，
+外部两极点无贡献，内部 $\pm\ii$ 的简单核系数相反，故零。
+(vi) 所有极点在内，将积分圆扩大至半径 $S\to\infty$，
+由 Cauchy 定理不改变积分，而模为 $O(S^{-4})$，故零。
+(vii) 若 $a=b$，积分高阶简单核为零。
+若 $a\ne b$，两者都在内或都在外则结果零
+（内情形用大圆估计 $O(S^{-n})$）。
+仅 $a$ 在内时为
+$2\pi\ii(-1)^{n-1}/(a-b)^n$；
+仅 $b$ 在内时为 $2\pi\ii/(b-a)^n$。
+(viii) 所有极点在半径三内，扩大至大圆后积分模
+为 $O(S^{-4})$，故零。
+\paragraph{第2题。}
+$n$ 为非负整数，$C$ 正向且包围零。
+在 $\zeta=0$ 使用高阶 Cauchy 公式于 $e^{z\zeta}$，
+其 $n$ 阶导数在零为 $z^n$，
+因此右侧为 $(z^n/n!)(z^n/n!)$，等于左侧。
+\paragraph{第3题。}
+第一核的极点在 $\zeta=z$，第二核
+$z/(z\zeta-1)=1/(\zeta-1/z)$（$z\ne0$）。
+当 $|z|<1$，仅第一极点在内，得 $f(z)$；
+当 $|z|>1$，仅第二极点在内，得 $g(1/z)$。
+$z=0$ 时第二核为零，结论仍成立。
+若函数仅连续到圆周，先取充分接近一的内圆，再取极限，
+核在圆周无奇点。
+\paragraph{第4题。}
+在 $|z|<3$，$f(z)=2\pi\ii(3z^2+7z+1)$。
+故 $f'(1+\ii)=2\pi\ii(13+6\ii)=-12\pi+26\pi\ii$。
+\paragraph{第5题。}
+代 $z=e^{\ii t}$，原积分为
+$\ii 2^{2n}\int_0^{2\pi}\cos^{2n}t\,dt$。
+二项展开中仅 $z^0$ 项（乘 $1/z$ 后为 $z^{-1}$）
+有非零积分，系数为 $\binom{2n}n$。
+故实积分等于 $2\pi\binom{2n}n/4^n$，
+将阶乘拆成奇偶因子即得原式。
+\paragraph{第6题。}
+对整多项式 $F(\zeta)=(\zeta^2-1)^n$，
+高阶 Cauchy 公式给
+$F^{(n)}(z)/n!=(2\pi\ii)^{-1}\int_\gamma F(\zeta)/(\zeta-z)^{n+1}d\zeta$。
+再除以 $2^n$ 即 Rodrigues 公式的积分形式，
+须取正向包围 $z$ 的曲线。
+\paragraph{第7题。}
+代 $z=0$ 得 $|f(0)|\le M$。
+在任意 $R>0$，Cauchy 估计给
+$|f^{(n)}(0)|/n!\le Me^R/R^n$。
+对 $n\ge1$，取对数后对 $R$ 求导，
+最小点 $R=n$，即 $M(e/n)^n$。
+\paragraph{第8题。}
+设 $\gamma$ 正向围住内部 $D_1$。
+取大圆 $|\zeta|=S$ 包含 $\gamma,z$，
+外环域的内边界是 $-\gamma$。
+当 $z$ 位于外域，Cauchy 公式给大圆积分减原曲线积分
+等于 $2\pi\ii f(z)$；当 $z$ 位于内域时为零。
+大圆上 $f(\zeta)=A+o(1)$ 一致，且
+$\int|\zeta-z|^{-1}|d\zeta|=O(1)$，
+故归一化大圆积分趋 $A$。于是
+\[
+ C(z)=\frac1{2\pi\ii}\int_\gamma\frac{f(\zeta)}{\zeta-z}d\zeta
+ =\begin{cases}A-f(z),&z\in D_2,\\ A,&z\in D_1.\end{cases}
+\]
+若 $0\in D_1$，核恒等式
+$z/(z\zeta-\zeta^2)=1/\zeta-1/(\zeta-z)$
+使第二积分等于 $C(0)-C(z)=A-C(z)$，
+从而为外域 $f(z)$、内域零。
+\paragraph{第9题。}
+若 $M=0$，最大模原理使 $f\equiv0$，
+与非零假设矛盾。若 $M>0$，函数在闭域无零，
+分别对 $f$ 及 $1/f$ 应用最大模原理，得 $|f|\le M$
+与 $|f|\ge M$，故模恒为 $M$。由极值原理
+$f=Me^{\ii\alpha}$。
+\paragraph{第10题。}
+设 $|f|\le M$，则当 $R>\max(|a|,|b|)$，
+积分模至多 $2\pi RM/((R-|a|)(R-|b|))\to0$。
+若 $a\ne b$，部分分式与 Cauchy 公式使积分恒等于
+$2\pi\ii(f(a)-f(b))/(a-b)$，故 $f(a)=f(b)$。
+$a=b$ 时为 $2\pi\ii f'(a)$，也给出导数零。
+\paragraph{第11题。}
+在 $|z|=r$ 上 $|f|\le(1-r)^{-1}$，
+Cauchy 估计给 $|f^{(n)}(0)|\le n!/(r^n(1-r))$。
+取 $r=n/(n+1)$，右侧为
+$(n+1)!(1+1/n)^n<e(n+1)!$，由 $\log(1+x)<x$ 得严格界。
+\paragraph{第12题。}
+原稿积分第一式用 $f$ 而条件与导数式用 $\varphi$，
+应统一为 $\varphi$。
+固定 $z_0\notin\gamma$，取 $\delta=\operatorname{dist}(z_0,\gamma)$。
+当 $|h|<\delta/2$，差商核与 $(\zeta-z_0)^{-2}$
+之差不超过 $2|h|/\delta^3$，乘曲线长度及
+$\max|\varphi|/(2\pi)$ 后趋零。
+反复对核求导（在紧集上有统一正距离）得到
+$\Phi^{(n)}(z)=n!/(2\pi\ii)\int_\gamma
+\varphi(\zeta)(\zeta-z)^{-n-1}d\zeta$。
+\paragraph{第13题。}
+最大模原理给 $|f(z)|<M$。
+若 $m=0$，因域内无零，直接 $|f(z)|>m$。
+若 $m>0$，$1/f$ 在闭域连续且内部全纯、非常数，
+严格最大模原理给 $1/|f(z)|<1/m$，即 $|f(z)|>m$。
+\paragraph{第14题。}
+令 $q(w)=w^np_n(1/w)$，在零点补最高次系数后
+为多项式。在单位圆上 $|q|\le M$（由原界连续取极限）。
+最大模原理给闭圆内 $|q|\le M$。
+取 $w=1/z$ 即得 $|p_n(z)|\le M|z|^n$。
+\paragraph{第15题。}
+若 $M>0$，令 $g(\zeta)=f(R\zeta)/M$。
+由最大模原理或常数情形知其映入开单位圆，
+且 $g(0)=0$。Schwarz 引理给两界。
+非零内点或导数取等时且仅当
+$f(z)=(M/R)e^{\ii\alpha}z$；
+$z=0$ 的函数值等号是平凡的，不能推刚性。
+$M=0$ 时仅零函数。
+\paragraph{第16题。}
+令 $g=(f-\alpha)/(f+\alpha)$。
+由 $\operatorname{Re}f>0$ 与 $\alpha>0$，
+$|f+\alpha|^2-|f-\alpha|^2=4\alpha\operatorname{Re}f>0$。
+因此 $g:\mathbb D\to\mathbb D$ 且 $g(0)=0$。
+Schwarz 引理给第一式，又 $g'(0)=f'(0)/(2\alpha)$，
+得第二式。
+\paragraph{第17题。}
+令 $g=f/(2A-f)$。由 $\operatorname{Re}f\le A$
+知分母无零且 $|2A-f|^2-|f|^2\ge0$。
+又 $g(0)=0$，最大模原理给 $|g|<1$。
+Schwarz 引理推出 $|g|\le|z|$。
+由 $f=2Ag/(1+g)$ 得
+$|f|\le2A|z|/(1-|z|)$。
+\paragraph{第18题。}
+(i) 指数与余弦的幂级数相加仅保留四的倍数次项：
+$\sum_{k\ge0}z^{4k}/(4k)!$，$R=\infty$。
+(ii) 令 $x=z^2$，利用 $(1-x)^{-3}$ 的二项系数，
+得 $\sum_{n\ge1}(3n^2-3n+1)z^{2n}$，$R=1$。
+(iii) 原式在零点未定义，但等于 $z^{20}(1-z^5)^{-4}$，
+补零后 Taylor 展开为
+$\sum_{k\ge0}\binom{k+3}{3}z^{20+5k}$，$R=1$。
+严格说是可去延拓的 Taylor 级数。
+(iv) 写成 $-z^6(1-z^2)^{-1}(1+z)^{-1}$，
+Cauchy 乘积给
+$\sum_{n\ge0}(-1)^{n+1}(\lfloor n/2\rfloor+1)z^{n+6}$，
+$R=1$。后三式最近非可去奇点在单位圆上，半径不能更大。
+\paragraph{第19题。}
+(1) 在 $|z|=r$ 上 Taylor 级数一致绝对收敛
+（闭圆全纯指在其邻域全纯）。
+展开有限部分和的模平方，利用
+$(2\pi)^{-1}\int_{-\pi}^\pi e^{\ii(n-m)t}dt=\delta_{nm}$，
+取一致极限即得 Parseval 等式。
+(2) 对每个 $0<s<1$ 应用上式，
+乘 $2s$ 后从零积分至一。由非负项单调收敛，
+得到 $\pi^{-1}\iint_{\mathbb D}|f|^2dA
+=\sum_{n\ge0}|a_n|^2/(n+1)$。
+即使只在开圆全纯，也可按扩展非负实数意义成立。
+\paragraph{第20题。}
+公式 (6.3) 由单位圆 Poisson 公式对 $z/R$、
+边界数据 $u(R\zeta)$ 作尺度代换得到。
+具体分子分母同乘 $R^2$，便是 $(R^2-|z|^2)/|\zeta-z|^2$。
+公式 (6.4) 由
+$\operatorname{Re}((\zeta+z)/(\zeta-z))
+=(|\zeta|^2-|z|^2)/|\zeta-z|^2$
+和 $d\zeta/(\ii\zeta)=dt$ 立即推出。
+\paragraph{第21题。}
+$|z|=1$ 上 $|z^4+3|\le4<6=|-6z|$，
+故内部一个根。$|z|=2$ 上
+$|-6z+3|\le15<16=|z^4|$，故内部四根。
+两圆周均无根，开环内三个根（计重数）。
+\paragraph{第22题。}
+单位圆上 $|z^7-z+2|\le4<5=|-5z^4|$，
+Rouché 定理给内部四根，边界无根。
+\paragraph{第23题。}
+采用同伦 $P_t(z)=z^4+2t(z^3-z)+10$，$0\le t\le1$。
+对实 $x\ge0$，$x\le1$ 时 $P_t(x)\ge10-2>0$，
+$x\ge1$ 时 $x^3-x\ge0$。
+对 $x=-s<0$，$s\ge2$ 时 $s^4-2ts^3\ge0$；
+$0\le s\le2$ 时
+$P_t(-s)\ge s^4-2s^3+10=(s^2-s)^2+10-s^2\ge6$。
+虚轴上 $\operatorname{Re}P_t(\ii y)=y^4+10>0$，
+故整个同伦中两坐标轴均无根。
+取 $R$ 充分大，使 $R^4>2R^3+2R+10$，
+所有根均在大圆内且大圆周无根。
+分别在四个四分之一圆围道上，绕数沿 $t$ 不变，
+所以每象限根数等于 $P_0=z^4+10$ 的根数，恰为一。
+\paragraph{第24题。}
+在 $|z|=1$，$|z^4-8z|\le9<10$，内部零根。
+在 $|z|=3$，$|-8z+10|\le34<81$，内部四根。
+故环 $1<|z|<3$ 有四根，两边界无根。
+\paragraph{第25题。}
+$n$ 为正整数，单位圆上 $|e^z|=e^{\operatorname{Re}z}\le e<a$，
+而 $|az^n|=a$。Rouché 给 $e^z-az^n$ 内部恰有
+$n$ 个根（计重数），边界无根。
+\paragraph{第26题。}
+必须在闭圆周有严格不等式 $|f(z)|<1$。
+此时 $|f(z)|<|z|$ 在边界成立，
+由连续至边界的 Rouché 版本（或取靠近一的内圆）
+知 $f(z)-z$ 内部恰有一个零点，重数一。
+若只在开圆内有 $|f|<1$，则 $f(z)=(1+z)/2$
+只有边界不动点一，原结论不成立。
+\paragraph{第27题。}
+(i) $ze^z=e^x[(x\cos y-y\sin y)+
+\ii(x\sin y+y\cos y)]$，故全部答案为 $ze^z+\ii C$，
+$C$ 为实常数。
+(ii) 对 $u=ax^3+bx^2y+cxy^2+dy^3$，
+$\Delta u=(6a+2c)x+(2b+6d)y$，故 $c=-3a,b=-3d$。
+最一般形式为
+$a(x^3-3xy^2)+d(y^3-3x^2y)=\operatorname{Re}((a+\ii d)z^3)$。
+\paragraph{第28题。}
+$\log(1-z)$ 在单位圆有零点值零的全纯分支，
+实部在半径 $|r|$ 圆的平均值为零。
+$\log(1-2r\cos t+r^2)=2\operatorname{Re}\log(1-re^{\ii t})$；
+若 $r<0$，只将参数平移 $\pi$。
+全周期积分为零，又关于 $t\mapsto2\pi-t$ 对称，
+故半周期积分为零。
+\paragraph{第29题。}
+全平面调和 $u$ 有全局共轭 $v$：
+$u_x-\ii u_y$ 全纯，在单连通平面有原函数，
+其调整实常数后实部为 $u$。
+若 $u$ 有上界，则 $e^{u+\ii v}$ 有界整且非零，
+Liouville 定理给常数，求导后得 $(u+\ii v)'=0$。
+于是 $u$ 为常数。下有界时对 $-u$ 同理。
+\paragraph{第30题。}
+取边界弧从角 $\alpha$ 到 $\beta$，
+$0<\beta-\alpha<2\pi$。唯一有界解为
+\[
+ U(re^{\ii\theta})=\frac1{2\pi}\int_\alpha^\beta
+ \frac{1-r^2}{1-2r\cos(t-\theta)+r^2}dt.
+\]
+它在两个开弧分别趋一与零，来自核的近似恒等性质。
+端点为跳跃点，不存在满足两侧连续极限的闭圆连续解。
+若需显式式，令 $A_r(s)$ 是连续提升，
+满足 $\tan A_r(s)=\frac{1+r}{1-r}\tan(s/2)$、
+$A_r(0)=0$、$A_r(s+2\pi)=A_r(s)+\pi$，
+则 $U=(A_r(\beta-\theta)-A_r(\alpha-\theta))/\pi$。
+直接微分即验证，不能将两个主反正切机械相减。
+有界性保证唯一：两解之差在除有限端点外边界趋零，
+先用圆盘自同构把任意内点移至中心，
+对半径趋一的圆周平均值用支配收敛，得到差为零。
+若不要求有界，可加端点处的 Poisson 核而保持其余边值，
+所以原题的唯一性需要补充条件。
+
 \setcounter{chapter}{4}
 \chapter{微分几何与 Picard 定理（专项审校）}
 \section{度量与曲率}
