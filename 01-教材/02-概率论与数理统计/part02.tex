@@ -7892,7 +7892,7 @@ Q (\boldsymbol {b}) = \| \boldsymbol {Y} - \boldsymbol {X b} \| ^ {2}.\tag{4.7}
 
 
 \begin{equation*}
-L = \{\boldsymbol {X} \boldsymbol {b} \mid \boldsymbol {b} = (b _ {1}, b _ {2}, \dots , b _ {p}) ^ {\mathrm{T}} \}
+L = \{\boldsymbol {X} \boldsymbol {b} \mid \boldsymbol {b} = (b_0,b_1,\dots,b_p)^{\mathrm T}\}
 \end{equation*}
 
 
@@ -7931,7 +7931,7 @@ L = \{\boldsymbol {X} \boldsymbol {b} \mid \boldsymbol {b} = (b _ {1}, b _ {2}, 
 \end{equation*}
 
 
-以下总设 \((X^{\mathrm{T}}X)\) 可逆.
+以下总设固定设计矩阵 \(X\) 满列秩 \(p+1\)，且 \(n>p+1\)、\(\sigma^2>0\)。若秩不足，拟合值仍唯一，但回归系数不唯一。
 
 得到了 \(\pmb{b}\) 的最小二乘估计 \(\hat{\pmb{b}}\) 后，可以用
 
@@ -7993,6 +7993,8 @@ Q \equiv Q (\hat {\boldsymbol {b}}) = \sum_ {j = 1} ^ {n} \hat {\varepsilon} _ {
 
 (4) \(\hat{\pmb{b}}\) 与 \(\hat{\sigma}^2\) 独立.
 
+证明：令 \(H=X(X^{\mathrm T}X)^{-1}X^{\mathrm T}\)，\(P=I-H\)。二者为互相正交的对称幂等投影，秩分别为 \(p+1\) 与 \(n-p-1\)。由 \(\hat b=b+(X^{\mathrm T}X)^{-1}X^{\mathrm T}\varepsilon\) 得联合正态分布及协方差。残差为 \(P\varepsilon\)，与 \(\hat b\) 的交叉协方差为零，故独立。正交变换将 \(P\) 化为对角线上 \(n-p-1\) 个1与其余0，从而 \(Q/\sigma^2\sim\chi^2_{n-p-1}\)；取期望即得无偏性。
+
 从定理4.1知道 \(\hat{\pmb{b}}\) 是 \(\pmb{b}\) 的无偏估计： \(\operatorname {E}(\hat{\pmb{b}}) = \pmb{b}\) ，并且
 
 
@@ -8039,39 +8041,15 @@ Q \equiv Q (\hat {\boldsymbol {b}}) = \sum_ {j = 1} ^ {n} \hat {\varepsilon} _ {
 \end{equation*}
 
 
-这就说明 \(\hat{\varepsilon} \sim N(0, \sigma^2 P)\) . 用 \(p_{jj}\) 表示 \(P\) 的第 \((j, j)\) 元, 则 (参考 §5.1, 例 5.2)
-
-
+所以 \(\hat\varepsilon\sim N(0,\sigma^2P)\)，一般为退化联合正态分布。记 \(p_{jj}=1-h_{jj}\)，其中 \(h_{jj}=D_{jj}\) 为杠杆值。若 \(p_{jj}>0\)，已知方差时
+\[
+e_j=\frac{\hat\varepsilon_j}{\sigma\sqrt{p_{jj}}}\sim N(0,1).
+\]
+未知方差时使用内部学生化残差
 \begin{equation*}
-\hat {\varepsilon} _ {j} = y _ {j} - \hat {y} _ {j} \sim N (0, \sigma^ {2} p _ {j j}),
+\hat e_j=\frac{\hat\varepsilon_j}{\hat\sigma\sqrt{p_{jj}}}.\tag{4.13}
 \end{equation*}
-
-
-
-\begin{equation*}
-e _ {j} = \frac {\hat {\varepsilon} _ {j}}{\sigma \sqrt {p _ {i j}}} \sim N (0, 1), j = 1, 2, \dots , n.
-\end{equation*}
-
-
-尽管标准化的残差 \(e_j\) 不是相互独立的，但是由于 \(\hat{\varepsilon}_j\) 是 \(\varepsilon_j\) 的估计，当 \(n\) 较大，可以近似视为相互独立的。从
-
-
-\begin{equation*}
-P (| e _ {j} | \leqslant 1.9 6) = 0.9 5, j = 1, 2, \dots , n,
-\end{equation*}
-
-
-知道,如果模型选择正确,大约有95\%的 \(e_{j}\) 落在 \([-1.96,1.96]\) 之内.注意 \(e_{j}\) 的表达式中的 \(\hat{\sigma}\) 是未知的,在实际中要用估计量 \(\hat{\sigma}\) 代替.于是改用
-
-
-\begin{equation*}
-\hat {e} _ {j} = \frac {\hat {\varepsilon} _ {j}}{\hat {\sigma} \sqrt {p _ {i j}}}, j = 1, 2, \dots , n.\tag{4.13}
-\end{equation*}
-
-
-对较大的样本量 \(n\) ，当落在 \([-1.96, 1.96]\) 内的 \(\hat{e}_j\) 的比例大约是 \(95\%\) 时，应当认为模型选择合理。当落在 \([-1.96, 1.96]\) 内的 \(\hat{e}_j\) 的比例比
-
-95\%少得较多时,应当认为模型选择不合理.这时可以先对数据进行变换,然后对变换后的数据建立线性回归模型,或改用其他模型.
+该统计量并不精确服从标准正态分布，且残差一般相关；样本量大也不能自动保证独立。若 \(p_{jj}=0\)，该点残差恒零而标准化无定义。落在 \([-1.96,1.96]\) 内的比例仅是描述性诊断，不能视为模型通过检验的充分条件。还应检查残差对拟合值图、正态QQ图、杠杆点及异常影响、可能的异方差和相关误差。
 
 \subsection*{C. 回归系数的检验}
 
@@ -8095,7 +8073,7 @@ l _ {\hat {y} \hat {y}} \equiv \sum_ {j = 1} ^ {n} \left[ \hat {y} _ {j} - \frac
 
 
 \begin{equation*}
-l _ {r r} = l _ {\hat {r} \hat {r}} + Q.
+l_{yy}=l_{\hat y\hat y}+Q.
 \end{equation*}
 
 
@@ -8107,11 +8085,11 @@ l _ {r r} = l _ {\hat {r} \hat {r}} + Q.
 \end{equation*}
 
 
-的取值较小. 当观测数据(4.3)来自 \(p\) 元线性回归模型(4.1)时, 理论上可以证明
+的取值较小. 在固定满秩设计、独立同方差正态误差及整体零假设 \(H_0:b_1=\cdots=b_p=0\) 下，回归平方和与残差平方和除以 \(\sigma^2\) 分别为独立的 \(\chi^2_p\) 和 \(\chi^2_{n-p-1}\)。这是含截距的两个正交投影所致。因此
 
 
 \begin{equation*}
-F = \frac {l _ {\hat {\gamma} \hat {\gamma}} / p}{\hat {\sigma} ^ {2}} \sim F (p, n - p - 1).\tag{4.14}
+F = \frac {l_{\hat y\hat y}/p}{\hat {\sigma} ^ {2}} \sim F (p, n - p - 1).\tag{4.14}
 \end{equation*}
 
 
@@ -8124,7 +8102,7 @@ W = \{F \geqslant F _ {\alpha} (p, n - p - 1) \}.\tag{4.15}
 
 \subsection*{D. 因素主次的判别}
 
-在 p 元线性回归模型中， \(x_{1}, x_{2}, \cdots, x_{p}\) 是影响 Y 的 p 个因素。实际问题中,我们经常关心哪个因素对 Y 的影响更重要,哪些不重要.从模型(4.1)知道, \(b_{j}=0\) 表示第 j 个因素 \(x_{j}\) 对 Y 不重要.
+在 p 元线性回归模型中， \(x_{1}, x_{2}, \cdots, x_{p}\) 是影响 Y 的 p 个因素。实际问题中,我们经常关心哪个因素对 Y 的影响更重要,哪些不重要.从模型(4.1)知道, \(b_j=0\) 表示在该模型中固定其他设计变量后，该变量的线性系数为零，并非一般意义下不重要。系数大小受量纲、共线性和模型设定影响，不能直接判断因果贡献。
 
 为了检验 \(x_{j}\) 是否重要，我们对假设
 
@@ -8168,13 +8146,13 @@ W = \left\{\mid T _ {j} \mid \geqslant t _ {\alpha / 2} (n - p - 1) \right\}.\ta
 
 如果否定了原假设(4.16)，就说明 \(x_{j}\) 是一个不能忽视的因素。
 
-E. \(b_{j}\) 的置信区间
+\subsection*{E. 回归系数的置信区间}
 
 在定理 4.1 的条件下, \((4.18)\) 成立.于是得到
 
 
 \begin{equation*}
-\frac {\hat {b} _ {j} - b _ {j}}{\hat {\sigma} \sqrt {c _ {i j}}} \sim t (n - p - 1).\tag{4.21}
+\frac {\hat {b} _ {j} - b _ {j}}{\hat {\sigma} \sqrt{c_{jj}}} \sim t (n - p - 1).\tag{4.21}
 \end{equation*}
 
 
@@ -8182,7 +8160,7 @@ E. \(b_{j}\) 的置信区间
 
 
 \begin{equation*}
-P \left(\frac {\mid \hat {b} _ {j} - b _ {j} \mid}{\hat {\sigma} \sqrt {c _ {i j}}} \leqslant t _ {\alpha / 2} (n - p - 1)\right) = 1 - \alpha ,
+P \left(\frac {\mid \hat {b} _ {j} - b _ {j} \mid}{\hat {\sigma} \sqrt{c_{jj}}} \leqslant t _ {\alpha / 2} (n - p - 1)\right) = 1 - \alpha ,
 \end{equation*}
 
 
@@ -8278,7 +8256,7 @@ d _ {0} = \boldsymbol {x} _ {0} ^ {\mathrm{T}} (\boldsymbol {X} ^ {\mathrm{T}} \
 \end{equation*}
 
 
-由此构造出 \(Y_{0}\) 的置信水平为 \(1 - \alpha\) 的置信区间
+由此构造出 \(Y_0\) 的 \(1-\alpha\) 逐点预测区间。若目标是固定的均值响应 \(x_0^{\mathrm T}b\)，相应置信区间应使用 \(\hat\sigma\sqrt{d_0}\)，而不是 \(\hat\sigma\sqrt{1+d_0}\)。
 
 
 \begin{equation*}
@@ -8377,159 +8355,47 @@ y & \(x_1\) & \(x_2\) & \(x_3\) & \(x_4\) & \(x_5\) & y & \(x_1\) & \(x_2\) & \(
 
 （9）对绝对值最小的 \(\hat{b}_{j}\) ，检验 \(H_{0}: b_{j}=0\) 成立与否，对结论作简单解释.
 
-解 首先调用下面的 Matlab 命令为 n, Y, X 赋值.
+解：按表中40行数据（左右两组逐行交替录入）组成首列为1的 \(40\times6\) 设计矩阵 \(X\)。原表星号3.63暂按3.63计算，星号含义待原件核验；不擅自删去该课程。数值计算宜采用QR分解。以下均以现有数据为准。
 
-这相当于引入矩阵
-
-
+(1)--(3) 设计矩阵满列秩，最小二乘系数为
+\[
+\begin{pmatrix}\hat b_0\\\hat b_1\\\hat b_2\\\hat b_3\\\hat b_4\\\hat b_5\end{pmatrix}
+=\begin{pmatrix}0.272498\\0.396180\\0.444700\\0.052195\\-0.036685\\0.142972\end{pmatrix}.
+\]
+残差平方和 \(Q=1.451276\)，方差无偏估计 \(S^2=Q/34=0.042685\)。拟合均值为
 \begin{equation*}
-\boldsymbol {Y} = \left( \begin{array}{c} 4.3 7 \\ 4.4 3 \\ \vdots \\ 3.6 6 \end{array} \right) \quad \boldsymbol {X} = \left( \begin{array}{c c c c c c} 1 & 4.4 0 & 3.9 8 & 4.6 0 & 2.6 7 & 4.3 7 \\ 1 & 3.6 7 & 3.7 6 & 4.4 0 & 2.0 8 & 4.1 8 \\ \vdots & \vdots & \vdots & \vdots & \vdots & \vdots \\ 1 & 3.4 0 & 3.1 1 & 3.5 0 & 3.2 1 & 2.6 3 \end{array} \right)
+\begin{aligned}
+\hat y={}&0.272498+0.396180x_1+0.444700x_2\\
+&+0.052195x_3-0.036685x_4+0.142972x_5.
+\end{aligned}\tag{4.28}
 \end{equation*}
-
-
-（1）调用 \(\mathrm{hb} = \mathrm{regress}(\mathrm{Y},\mathrm{X})\) ，计算 \(\hat{\pmb{b}}\) .这相当于利用公式(4.9)计算出 \(\pmb {b} = (b_0,b_1,\dots ,b_5)^{\mathrm{T}}\) 的最小二乘估计
-
-
-\begin{equation*}
-\begin{array}{r l} \hat {\boldsymbol {b}} & = (\boldsymbol {X} ^ {\mathrm{T}} \boldsymbol {X}) ^ {- 1} \boldsymbol {X} ^ {\mathrm{T}} \boldsymbol {Y} \\ & = (0.2 7 2 5, 0.3 9 6 2, 0.4 4 4 7, 0.0 5 2 2, - 0.0 3 6 7, 0.1 4 3 0) ^ {\mathrm{T}}. \end{array}
-\end{equation*}
-
-
-(2) 调用 \(\mathrm{Q} = \mathrm{norm}(\mathrm{Y} - \mathrm{X} * \mathrm{hb})^2, \mathrm{sig}2 = \mathrm{Q} / (\mathrm{n} - 6)\) 计算出残差平方和
-
-
-\begin{equation*}
-Q = \parallel Y - X \hat {b} \parallel^ {2} = 1.4 5 1 3.
-\end{equation*}
-
-
-和 \(\sigma^{2}\) 的估计(参考公式(4.11))
-
-
-\begin{equation*}
-\hat {\sigma} ^ {2} = \frac {Q}{n - p - 1} = \frac {1.4 5 1 3}{3 4} = 0.0 4 2 7.
-\end{equation*}
-
-
-(3) 为数据建立的线性回归模型是
-
-
-\begin{equation*}
-\begin{array}{r l} \hat {y} & = 0.2 7 2 5 + 0.3 9 6 2 x _ {1} + 0.4 4 4 7 x _ {2} + 0.0 5 2 2 x _ {3} \\ & - 0.0 3 6 7 x _ {4} + 0.1 4 3 0 x _ {5} + \tilde {\varepsilon}. \end{array}\tag{4.28}
-\end{equation*}
-
-
-其中 \(\varepsilon \sim N(0, 0.0427)\) . 模型说明对 \(Y\) 的影响程度从大到小依次是 \(x_{2}, x_{1}, x_{5}, x_{3}, x_{4}\) . 这和大多数人的看法是一致的, 也说明学生的评估是客观公正的. 对于 \(b_{4} = -0.0367\) , 还需要进一步分析, 见(9).
-
-(4) 调用
-
-
-\begin{equation*}
-\begin{array}{l} \text { diagD } = 1 - \text { diag } (X * \text { inv } (X ^ {\prime} * X) * X ^ {\prime}) ^ {\prime}, \\ \text { eta } = (Y - X * h b) ^ {\prime}. / \text { sqrt } (\text { sig2 } * \text { diagD }), \end{array}
-\end{equation*}
-
-
-相当于利用公式(4.13)计算出 \(\hat{e}_j\) 如下：
-
-
-\begin{equation*}
-\begin{array}{r l} & - 0.9 5 \quad 1.4 7 \quad 0.3 8 \quad - 0.0 1 - 1.3 7 \quad 0.3 1 \quad - 1.8 4 - 0.6 6 \quad 0.8 8 \quad 0.6 8 \\ & 0.2 0 \quad 1.1 0 \quad - 0.3 7 - 0.2 4 - 0.2 0 - 3.0 0 \quad 1.5 5 \quad - 1.0 5 - 0.1 6 \quad 0.9 3 \\ & 0.4 1 \quad - 0.1 9 \quad 0.1 1 \quad 0.3 5 \quad 0.1 4 \quad - 0.3 2 \quad 0.4 8 \quad 1.7 1 \quad 0.1 9 \quad - 0.3 1 \\ & - 0.9 3 \quad - 0.5 4 - 0.5 3 - 0.2 1 - 0.9 6 \quad 0.4 1 \quad 0.5 7 \quad - 1.6 9 \quad 2.3 6 \quad 1.5 2 \end{array}
-\end{equation*}
-
-
-其中只有 \(\hat{e}_{16} = -3.00\) 和 \(\hat{e}_{39} = 2.36\) 超出范围[-1.96,1.96], 比例是 \(4\%\) . 至此认为采用线性回归模型是合理的.
-
-（5）调用 \(x0 = [1;3.89;3.69;4.13;2.70;4.03]\) ， \(\mathrm{hy}0 = \mathrm{x}0'*\mathrm{hb}\) 为 \(\mathbf{x0}\) 赋值和计算出预测值hy0.这相当于引入
-
-
-\begin{equation*}
-\boldsymbol {x} _ {0} = (1, 3.8 9, 3.6 9, 4.1 3, 2.7 0, 4.0 3) ^ {\mathrm{T}},
-\end{equation*}
-
-
-并利用公式(4.23)计算出 \(Y_{0}\) 的预测值
-
-
-\begin{equation*}
-\begin{array}{r l} \hat {y} _ {0} & = \boldsymbol {x} _ {0} ^ {\mathrm{T}} \hat {\boldsymbol {b}} \\ & = 0.2 7 2 5 + 0.3 9 6 2 \times 3.8 9 + \dots + 0.1 4 3 0 \times 4.0 3 \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-= 4.1 4 7 3.
-\end{equation*}
-
-
-(6) \(t_{0.05}(34)=1.691\) . 调用
-
-
-\begin{equation*}
-\begin{array}{l} \mathrm {d0 = x 0^ {\prime} *inv(X^ {\prime} *X)*x0,} \\ \mathrm{sig=sqrt(sig2),} \\ \mathrm{y1=hy0-1.691*sig*sqrt(d0+1),} \\ \mathrm{y2=hy0+1.691*sig*sqrt(d0+1),} \end{array}
-\end{equation*}
-
-
-计算置信区间 \([y1, y2]\) . 这相当于用公式(4.27)计算出 \(Y_0\) 的置信水平为 \(90\%\) 的置信区间如下.
-
-
-\begin{equation*}
-\begin{array}{l} d _ {0} = \boldsymbol {x} _ {0} ^ {\mathrm{T}} (X ^ {\mathrm{T}} X) ^ {- 1} x _ {0} = 0.0 2 5 0, \\ y _ {0} ^ {-} = \hat {y} _ {0} - t _ {0.0 5} (3 4) \hat {\sigma} \sqrt {d _ {0} + 1} = 3.7 9 3 6, \\ y _ {0} ^ {+} = \hat {y} _ {0} + t _ {0.0 5} (3 4) \hat {\sigma} \sqrt {d _ {0} + 1} = 4.5 0 1 0. \end{array}
-\end{equation*}
-
-
-于是置信区间为 \([y_0^-, y_0^+] = [3.7936, 4.5010]\) .
-
-(7) 调用 \(a = (hy0 - 4) / (\text{sig} * \text{sqrt}(d0 + 1))\) , \(\operatorname{tcdf}(a, 34)\) , 计算 \(P(Y_0 \geqslant 4)\) . 这是因为利用公式(4.26)得到
-
-
-\begin{equation*}
-\begin{array}{r l} P (Y _ {0} \geqslant 4) & = P (- Y _ {0} \leqslant - 4) \\ & = P \left(\frac {\hat {y} _ {0} - Y _ {0}}{\hat {\sigma} \sqrt {1 + d _ {0}}} \leqslant \frac {\hat {y} _ {0} - 4}{\hat {\sigma} \sqrt {1 + d _ {0}}}\right) \\ & = P (T _ {3 4} \leqslant 0.7 0 4 1) \\ & \approx 0.7 5 6 9. \end{array}
-\end{equation*}
-
-
-(8) 利用 \(\mathrm{hy} = \mathrm{X} * \mathrm{hb}, \mathrm{lyy} = \operatorname{var}(\mathrm{hy}) * 39\) 计算
-
-
-\begin{equation*}
-\begin{array}{r l} \left(\hat {y} _ {1}, \hat {y} _ {2}, \dots , \hat {y} _ {n}\right) ^ {\mathrm{T}} & = X \hat {b} \\ & = (4.5 5 2 5, 4.1 4 9 5, 3.9 8 7 1, 4.2 7 2 1, \dots , \\ & \quad 3.9 6 7 4, 3.4 4 3 5) ^ {\mathrm{T}}, \end{array}
-\end{equation*}
-
-
-和回归平方和
-
-
-\begin{equation*}
-l _ {\hat {y} \hat {y}} = \sum_ {j = 1} ^ {n} \left[ \hat {y} _ {j} - \frac {1}{n} \sum_ {j = 1} ^ {n} \hat {y} _ {j} \right] ^ {2} = 7.5 1 8 9.
-\end{equation*}
-
-
-再根据(4.14)计算出检验统计量
-
-
-\begin{equation*}
-F = \frac {l _ {\hat {y} \hat {y}} / p}{\hat {\sigma} ^ {2}} = \frac {7.5 1 8 9 / 5}{0.0 4 2 7} = 3 5.2 3 0 0.
-\end{equation*}
-
-
-查 \(F(5,14)\) 分布表，得到上分位数 \(F_{0.05}(5,34) \approx 2.50\) . \(F > 2.50\) ，根据(4.15)，检验是高度显著的.所以否定 \(H_0\) ，认为 \(Y\) 直接受到 \((x_{1},x_{2},x_{3}, x_{4},x_{5})\) 的影响.
-
-(9) \(\hat{b}_4 = -0.0367\) 的绝对值最小. 检验 \(H_0: b_4 = 0\) , vs \(H_1: b_4 \neq 0\) 时, 调用 \(\mathbf{C} = \operatorname{inv}(\mathbf{X}' * \mathbf{X})\) 计算出矩阵
-
-
-\begin{equation*}
-\begin{array}{r l} \left(c _ {i j}\right) & = \left(\boldsymbol {X} ^ {\mathrm{T}} \boldsymbol {X}\right) ^ {- 1} \\ & = \left( \begin{array}{c c c c c c} 5.0 7 3 5 & - 0.5 2 5 7 & 0.0 2 1 1 & - 0.5 5 8 4 & - 0.3 9 8 2 & 0.0 7 6 7 \\ - 0.5 2 5 7 & 0.9 7 5 1 & - 0.6 1 8 4 & - 0.0 7 8 4 & - 0.1 5 4 8 & - 0.0 6 0 8 \\ 0.0 2 1 1 & - 0.6 1 8 4 & 0.5 7 9 7 & 0.1 5 5 1 & 0.1 3 4 3 & - 0.1 8 7 8 \\ - 0.5 5 8 4 & - 0.0 7 8 4 & 0.1 5 5 1 & 0.5 5 1 2 & - 0.0 1 4 7 & - 0.4 8 2 8 \\ - 0.3 9 8 2 & - 0.1 5 4 8 & 0.1 3 4 3 & - 0.0 1 4 7 & 0.1 7 6 2 & 0.0 2 1 8 \\ 0.0 7 6 7 & - 0.0 6 0 8 & - 0.1 8 7 8 & - 0.4 8 2 \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \text {   } \end{array} \right) \end{array}
-\end{equation*}
-
-
-于是得到 \(c_{44}=0.1762\) . 利用公式(4.19)计算出检验统计量
-
-
-\begin{equation*}
-T = \frac {\hat {b} _ {4}}{\hat {\sigma} \sqrt {c _ {4 4}}} = - 0.4 2 3 2.
-\end{equation*}
-
-
-查表得到 \(t_{0.05/2}(34)=2.032.\left|T_{4}\right|<2.032\) ，根据（4.20），检验的结果和 \(H_{0}\) 没有显著性差异，不能否认 \(H_{0}\) 。所以就这个学院的教学情况来讲，还不能说课程负担的轻重会影响学生对教师的总体评价。
+不能据回归系数认定评价客观公正或直接断言因果关系。
+
+(4) 计算内部学生化残差，绝对值超过1.96的观测有2个（第16个：-3.032；第39个：2.363），比例5.0\%。此比例不是正式拟合优度检验；课程人数不同且可能存在共同教师等聚类或异方差。
+
+(5)--(6) 对 \(x_0=(1,3.89,3.69,4.13,2.70,4.03)^{\mathrm T}\)，
+\[
+\hat y_0=4.147271,\qquad d_0=0.025040.
+\]
+自由度34的90\%双侧临界值为1.690924。均值响应区间为 \([4.091990,4.202551]\)，新课程预测区间为 \([3.793575,4.500967]\)。题目预测单门新课程，应采用后者。
+
+(7) 参数未知，不能把枢轴式直接当成给定本次数据后的真实条件概率。代入正态模型可报告估计概率
+\[
+\widehat P(Y_0\ge4)=1-\Phi\!\left(\frac{4-4.147271}{0.206602}\right).
+\]
+另可用预测枢轴给出预测尾面积 \(F_{t_{34}}((4.147271-4)/(S\sqrt{1+d_0}))\)，二者解释不同。
+
+(8) \(L_{yy}=8.970160\)，回归平方和为 \(L_{yy}-Q=7.518884\)，因此
+\[
+F=\frac{(L_{yy}-Q)/5}{Q/34}=35.229969.
+\]
+整体零假设下自由度为5、34；5\%临界值约2.50，故拒绝全部斜率为零。整体显著性不能证明每个因素显著或模型满足全部条件。
+
+(9) 绝对值最小斜率为 \(\hat b_4=-0.036685\)，逆矩阵对角元 \(c_{44}=0.176190\)，
+\[
+T_4=\frac{\hat b_4}{S\sqrt{c_{44}}}=-0.423021.
+\]
+未作选择调整的双侧5\%检验，临界值约2.032，不拒绝零假设。按数据先选择系数后检验，若要求控制选择后错误率，须另行调整。
 
 \subsection*{高考作文的评分质量控制}
 
@@ -8537,7 +8403,7 @@ T = \frac {\hat {b} _ {4}}{\hat {\sigma} \sqrt {c _ {4 4}}} = - 0.4 2 3 2.
 
 
 \begin{equation*}
-G (x) = F (a + b x).
+G(y)=F\!\left(\frac{y-a}{b}\right),\qquad b>0.
 \end{equation*}
 
 
@@ -8553,7 +8419,7 @@ Y = \hat {a} + \hat {b} X
 
 对阅卷员的作文打分进行监控.
 
-孙教授的具体做法如下(这里有所简化). 首先请阅卷点核心组12位成员对 \(n = 60\) 份语文试卷打分, 用每份试卷的12个分数的平均值作为这份试卷的标准分. 用这些标准分估计 \(a, b\) 的方法如下. 将60个标准知识分从小到大排列得到 \(x_{1}, x_{2}, \cdots, x_{n}\) , 将60个标准作文分从小到大排列得到 \(y_{1}, y_{2}, \cdots, y_{n}\) . 对于选定的 \(0 < p_{1} < p_{2} < \cdots < p_{k} < 1\) , 用 \([np_{i}]\) 表示 \(np_{i} + 1\) 的整数部分, 可以证明近似的有
+孙教授的具体做法如下(这里有所简化). 首先请阅卷点核心组12位成员对 \(n = 60\) 份语文试卷打分, 用每份试卷的12个分数的平均值作为这份试卷的标准分. 用这些标准分估计 \(a, b\) 的方法如下. 将60个标准知识分从小到大排列得到 \(x_{1}, x_{2}, \cdots, x_{n}\) , 将60个标准作文分从小到大排列得到 \(y_{1}, y_{2}, \cdots, y_{n}\) . 对于选定的 \(0 < p_{1} < p_{2} < \cdots < p_{k} < 1\) , 用 \([np_{i}]\) 表示 \(np_{i} + 1\) 的整数部分, 对于正斜率位置--尺度模型，理论分位数满足 \(G^{-1}(u)=a+bF^{-1}(u)\)，故样本次序统计量近似满足下式；但各分位点误差相关且方差不同，普通最小二乘仅作描述性拟合
 
 
 \begin{equation*}
