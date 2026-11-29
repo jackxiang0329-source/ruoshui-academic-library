@@ -1634,6 +1634,7 @@ $(1-e^{in\theta})(1-e^{-in\theta})=2(1-\cos(n\theta))$。
 \det A[I,J]\det B[J,I].
 \]
 交换求和次序即为 $BA$ 的同阶主子式之和。当 $r=1$ 时即迹的循环性质。当某阶大于中间维数时，对应主子式全为零。
+\par 由第一章主子式系数公式，这等价于 $\det(I_m+tAB)=\det(I_n+tBA)$ 的逐项系数相等。若 $m\ge n$，则 $\chi_{AB}(t)=t^{m-n}\chi_{BA}(t)$，故非零特征值连同代数重数完全一致。零特征值的重数则因阶数不同而可能不同。
 
 \ex{2.62} Lagrange 恒等式。
 \par\textbf{证明：} 对两行向量组成的矩阵 $U=\begin{pmatrix}a_1&\cdots&a_n\\b_1&\cdots&b_n\end{pmatrix}$，展开 $\det(UU')$，有
@@ -1643,11 +1644,19 @@ $(1-e^{in\theta})(1-e^{-in\theta})=2(1-\cos(n\theta))$。
 =\sum_{i<j}(a_ib_j-a_jb_i)^2.
 \]
 该代数恒等式也适用于复参数，但右端普通平方不必非负。
+\par 复内积版本可用 $UU^{\mathrm H}$ 的行列式直接得到
+\[
+ \left(\sum_i|a_i|^2\right)\left(\sum_i|b_i|^2\right)
+ -\left|\sum_i a_i\overline b_i\right|^2
+ =\sum_{i<j}|a_ib_j-a_jb_i|^2.
+\]
+因此在复参数下也存在非负平方和版本，但必须明确共轭的位置。
 
 \ex{2.63} 实数情形的 Cauchy--Schwarz 不等式。
 \par\textbf{证明：} 由例2.62右端为非负数，得
 $(\sum_i a_ib_i)^2\le(\sum_i a_i^2)(\sum_i b_i^2)$。
 等号当且仅当所有二阶子式为零，即两向量线性相关，包含零向量的情形。
+\par 若 $b\ne0$，令 $\lambda=(a^{\mathsf T}b)/(b^{\mathsf T}b)$，则 $\|a-\lambda b\|^2\ge0$ 直接给出同一不等式，且取等恰当 $a=\lambda b$。若 $b=0$，双方均为零。这个证明同时说明 $\lambda b$ 是 $a$ 在直线 $L(b)$ 上的正交投影。
 
 \ex{2.64} 设 $A,B$ 为同型实矩阵，证明 Gram 行列式不等式。
 \par\textbf{证明：} 若行数 $m$ 大于列数 $n$，三个行列式均为零。若 $m\le n$，按 $m$ 元指标集 $J$ 记 $a_J=\det A[:,J]$、$b_J=\det B[:,J]$，则
@@ -1659,11 +1668,21 @@ $\det(AB')=\sum_J a_Jb_J$。
 |\det(AB')|^2\le\det(AA')\det(BB').
 \]
 等号等价于两个子式坐标向量线性相关；若某一矩阵行秩不足 $m$，两边均为零。
+\par 若两矩阵都行满秩，等号还等价于它们的行空间相同。证明：选取 $A$ 的一个非零最大子式，记列指标为 $J_0$。若所有最大子式成同一非零比例，则 $B[:,J_0]$ 也可逆；分别左乘这两个主元块的逆，使对应列为单位阵。由 Cramer 法则，其余每个元素均由最大子式比值决定，故归一化后的两个矩阵完全相同。反之若行空间相同，则 $B=PA$ 且 $P$ 可逆，每个最大子式均乘同一个 $\det P$，立即取等。
 
 \section{分块初等变换与降阶公式}
 \ex{2.65} 讨论边框矩阵 $Q=\begin{pmatrix}A&\alpha\\\beta'&b\end{pmatrix}$ 的可逆性，其中 $A$ 可逆。
 \par\textbf{证明：} 将首行块左乘 $-\beta'A^{-1}$ 加至第二行块，得
 $\det Q=\det A\,(b-\beta'A^{-1}\alpha)$。由于 $\det A\ne0$，故可逆当且仅当 $b\ne\beta'A^{-1}\alpha$。
+\par 记 $s=b-\beta^{\mathsf T}A^{-1}\alpha$。若 $s=0$，则向量 $\binom{-A^{-1}\alpha}{1}$ 张成 $Q$ 的核，故秩恰比阶数小1。若 $s\ne0$，利用同一消元可得
+\[
+ Q^{-1}=\begin{pmatrix}
+ A^{-1}+s^{-1}A^{-1}\alpha\beta^{\mathsf T}A^{-1}
+ &-s^{-1}A^{-1}\alpha\\
+ -s^{-1}\beta^{\mathsf T}A^{-1}&s^{-1}
+ \end{pmatrix}.
+\]
+这也可由双侧乘积直接验证。
 
 \ex{2.66} 分块行列式降阶公式。
 \par\textbf{证明：} 对 $F=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，若 $A$ 可逆，左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$ 得上三角分块矩阵，故
@@ -1678,6 +1697,7 @@ $\det F=\det D\det(A-BD^{-1}C)$。
 =\det A\det(D+CA^{-1}B).
 \]
 各式必须保留对应被求逆块的非异条件；因子的乘法顺序不可改变。
+\par 设 $A$ 为 $p$ 阶可逆阵，$S=D-CA^{-1}B$。进一步右乘 $\begin{psmallmatrix}I&-A^{-1}B\\0&I\end{psmallmatrix}$，得到 $\operatorname{diag}(A,S)$，故 $\operatorname{rank}F=p+\operatorname{rank}S$。核向量恰为 $\binom{-A^{-1}By}{y}$，其中 $y\in\ker S$。若 $F$ 实对称且 $C=B^{\mathsf T}$，两侧操作互为转置，成为合同变换，因而惯性指数也按两对角块相加。
 
 % 原件印刷第96--101页（PDF第106--111页），例2.67--2.74。
 \ex{2.67} 对角元为 $a_i^2$、非对角元为 $a_ia_j+1$ 的行列式。
@@ -1687,9 +1707,15 @@ $\det F=\det D\det(A-BD^{-1}C)$。
 =(-1)^n\left[(1-n)(1-\sum_i a_i^2)-(\sum_i a_i)^2\right].
 \]
 这里两个可逆基块为 $-I_n,I_2$，无须假设原矩阵可逆。
+\par 令 $s_1=\sum_i a_i,s_2=\sum_i a_i^2$，则括号为 $(n-1)(s_2-1)-s_1^2$。对于 $n\ge2$，矩阵奇异当且仅当这个标量为零。若 $u$ 与 $e$ 线性无关，原阵在它们张成空间的正交补上恒为 $-I$，故其余谱性质可由二维矩阵 $U^{\mathsf T}U-I_2$ 判定。若两列相关，仍可直接用原行列式公式，不需假定秩二。
 
 \ex{2.68} 对角元为零，第 $j$ 列其他元素均为 $j$ 的行列式。
 \par\textbf{解：} 写成 $(ee'-I)D$，其中 $D=\operatorname{diag}(1,\ldots,n)$。$ee'-I$ 在 $Ke$ 上作用为 $n-1$，在 $\ker e'$ 上作用为 $-1$，故结果为 $(-1)^{n-1}(n-1)n!$。也可将 $-D$ 作为可逆基块，对秩一更新直接应用降阶公式。一阶时原矩阵为零，公式仍成立。
+\par 当 $n\ge2$，因 $D$ 可逆且 $ee^{\mathsf T}-I$ 可逆，原阵的逆为
+\[
+ D^{-1}\left(-I+\frac{ee^{\mathsf T}}{n-1}\right).
+\]
+这里 $D^{-1}$ 必须放在左侧。若把列权 $j$ 改为任意标量 $b_j$，同一分解给出行列式 $(-1)^{n-1}(n-1)\prod_j b_j$，包括零列权。
 
 \paragraph{例1.33的补充方法}
 对角元为零、非对角元为 $a_i+a_j$ 的矩阵，写作 $B=-2D+ue'+eu'$，其中 $D=\operatorname{diag}(a_i)$。当各 $a_i\ne0$ 时，利用例2.66将秩二更新降为二阶行列式：
@@ -1706,6 +1732,8 @@ $\det F=\det D\det(A-BD^{-1}C)$。
 
 \ex{2.69} 计算 $\begin{pmatrix}A&B\\B&A\end{pmatrix}$ 的行列式。
 \par\textbf{证明：} 将第二行块加到第一行块，再将第二列块减去第一列块，得到 $\begin{pmatrix}A+B&0\\B&A-B\end{pmatrix}$。两次操作不改变行列式，故原行列式为 $\det(A+B)\det(A-B)$。不要求 $A,B$ 可逆或交换。
+\par 特征不为2时，令 $H=\begin{psmallmatrix}I&I\\I&-I\end{psmallmatrix}$，则 $H^{-1}=H/2$，直接得到 $H^{-1}FH=\operatorname{diag}(A+B,A-B)$。这比行列式公式更强：原分块阵的秩、特征多项式和零空间都可由两个较小块求出，且不需要 $AB=BA$。
+
 \paragraph{例1.36的补充方法}
 令 $U=\begin{pmatrix}x&y\\y&x\end{pmatrix}$、$V=\begin{pmatrix}z&w\\w&z\end{pmatrix}$，原四阶矩阵为 $\begin{pmatrix}U&V\\V&U\end{pmatrix}$。应用例2.69得到
 $(x+y+z+w)(x-y+z-w)(x+y-z-w)(x-y-z+w)$。
@@ -1721,15 +1749,20 @@ F=\begin{pmatrix}A&B&C&D\\B&A&D&C\\C&D&A&B\\D&C&B&A\end{pmatrix}.
 \det(A-B+C-D)\det(A-B-C+D).
 \]
 第一次以 $2n$ 阶块 $\begin{pmatrix}A&B\\B&A\end{pmatrix}$ 与 $\begin{pmatrix}C&D\\D&C\end{pmatrix}$ 降为两个行列式，第二次分别降为 $n$ 阶行列式；不要求原四个矩阵两两交换。
+\par 同样可用四阶符号矩阵的分块换基实现相似对角分块。依次取块列向量 $(I,I,I,I)^{\mathsf T}$、$(I,I,-I,-I)^{\mathsf T}$、$(I,-I,I,-I)^{\mathsf T}$、$(I,-I,-I,I)^{\mathsf T}$。组成的换基矩阵平方为 $4I$，故可逆；各块列分别对应上述四个矩阵的作用。这说明原分块阵的秩也等于四个较小矩阵的秩之和。
 
 \ex{2.71} 证明 $\det\begin{pmatrix}A&-B\\B&A\end{pmatrix}=\det(A+iB)\det(A-iB)$。
 \par\textbf{证明：} 在复数域令 $P=\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$。直接计算可知原矩阵乘 $P$ 等于 $P\operatorname{diag}(A+iB,A-iB)$，且 $P$ 可逆。取行列式即得。
+\par 还可由同一相似变换直接得到特征多项式分解与秩相加公式。若 $A,B$ 为实矩阵，将 $x+iy$ 识别为实坐标列 $\binom{x}{y}$，则原分块阵正是复线性变换 $A+iB$ 的实化矩阵；因此其在实数域中的秩为 $2\operatorname{rank}_{\mathbb C}(A+iB)$。
 
 \ex{2.72} 在 $AB=BA$ 时进一步简化例2.71。
 \par\textbf{证明：} 由乘法定理，原行列式等于 $\det((A+iB)(A-iB))$。交叉项因交换而相消，故等于 $\det(A^2+B^2)$。没有交换条件时不得直接省略交叉项。
+\par 一般的乘积实际为 $A^2+B^2+i(BA-AB)$。交换条件确实不能统一删除：取 $A=E_{12},B=E_{21}$，则 $A^2+B^2=0$，但 $\det(A+iB)=-i$、$\det(A-iB)=i$，原分块行列式为1而非0。
 
 \ex{2.73} 若例2.71中的 $A,B$ 均为实方阵，证明原分块行列式非负。
 \par\textbf{证明：} $\det(A-iB)=\overline{\det(A+iB)}$，故原式为 $|\det(A+iB)|^2\ge0$。等号当且仅当 $A+iB$ 奇异。
+\par 若记 $M=A+iB$，则原实分块矩阵的零度为 $2\dim_{\mathbb C}\ker M$，故其秩总是偶数。若 $M$ 可逆并写 $M^{-1}=C+iD$，则原分块矩阵的逆为 $\begin{psmallmatrix}C&-D\\D&C\end{psmallmatrix}$，直接来自复乘法的实坐标表示。
+
 \paragraph{例2.55的补充方法}
 令 $U=\begin{pmatrix}x&-y\\y&x\end{pmatrix}$、$V=\begin{pmatrix}z&w\\w&-z\end{pmatrix}$。原四阶矩阵为 $\begin{pmatrix}U&-V\\V&U\end{pmatrix}$，而 $\det(U\pm iV)=x^2+y^2+z^2+w^2$，应用例2.71即得平方公式。此证明同样适用于复参数。
 
@@ -1740,17 +1773,22 @@ F=\begin{pmatrix}A&B&C&D\\B&A&D&C\\C&D&A&B\\D&C&B&A\end{pmatrix}.
 =\begin{pmatrix}A^{-1}&-A^{-1}BD^{-1}\\0&D^{-1}\end{pmatrix}.
 \]
 双侧乘积均为单位阵，因子次序不可颠倒。由分块三角行列式公式，两个对角块可逆也是整个矩阵可逆的必要条件。
+\par 对于三个可逆方形对角块 $A,D,F$，相同回代给出三块上三角阵的逆：若上方交叉块依次为 $B,C,E$，则逆的对应三个交叉块分别是 $-A^{-1}BD^{-1}$、$A^{-1}(BD^{-1}E-C)F^{-1}$、$-D^{-1}EF^{-1}$。由此可见多块三角阵求逆宜按列回代，而不应逐块独立取逆。
 
 % 原件印刷第101--115页（PDF第111--125页）；第二章收尾及训练题学习笔记。
 \section{摄动法及其应用}
 \ex{2.75} 任意方阵的充分小的正标量摄动可逆。
 \par\textbf{证明：} $p(t)=\det(tI+A)$ 是首一多项式，只有有限个根。取 $\alpha>0$ 小于所有正实根（若不存在正实根可取任意正数），则 $0<t<\alpha$ 时 $p(t)\ne0$。所以存在趋于0的正数序列使摄动阵均可逆。
+\par 最优正开区间的右端恰是 $-A$ 的最小正实特征值（若无此谱值则没有有限上界）。若 $A$ 可逆且选取任意次乘性矩阵范数，则 $0<t<1/\|A^{-1}\|$ 保证 $I+tA^{-1}$ 可逆，因为几何级数 $\sum_{k\ge0}(-tA^{-1})^k$ 收敛并给出逆。该界只是充分条件，不一定最优。
+
 \paragraph{方法及限制}
 先在非异情形证明等式，再对奇异阵用 $A+tI$ 摄动；若等式两侧在 $t=0$ 连续，即可取极限。对多项式恒等式更可直接利用无限多个取值判定。必须核查摄动后的矩阵仍满足原题假设。例如交换条件在标量单位阵摄动下保持，而某些反交换或平方等式未必保持；含逆矩阵的表达式在奇异点也未必连续。
 \paragraph{例2.36、2.38、2.39、2.40的补充方法}
 对伴随阵乘法、行列式、二次伴随及分块对角公式，先在可逆阵上用 $A^*=(\det A)A^{-1}$ 证明。取 $A+tI$、$B+tI$，在除有限个 $t$ 外均可逆。原结论两侧元素都是 $t$ 的多项式，故等式在 $t=0$ 也成立。不将奇异点处的逆矩阵直接代入。
 \ex{2.76} 若同阶方阵 $A,C$ 交换，求分块行列式 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}$。
 \par\textbf{证明：} $A$ 可逆时，降阶公式给出 $\det A\det(D-CA^{-1}B)=\det(AD-CB)$，其中 $ACA^{-1}=C$。一般情形用 $A+tI$，其与 $C$ 仍交换，且仅有限个 $t$ 使之奇异。两边均为多项式，故取 $t=0$ 即得。此式不要求 $B,D$ 与其他块交换。
+\par 也可解释交换条件的作用：当 $A$ 可逆时，$A(D-CA^{-1}B)=AD-CB$ 恰用到 $AC=CA$。若去掉该条件，公式一般失败。例如取 $A=\operatorname{diag}(1,2)$、$B=E_{12}$、$C=E_{21}$、$D=I_2$，实际分块行列式为0，而 $\det(AD-CB)=1$。因此交换条件不能被当作无关假设。
+
 \paragraph{例1.7的补充方法}
 对边框矩阵，若 $A$ 可逆，
 \[
