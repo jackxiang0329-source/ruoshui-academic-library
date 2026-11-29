@@ -1246,377 +1246,160 @@ E(X\mid S=z)=z/2,\qquad
 
 \section*{§ 6.1 学习指导}
 
-在概率论中, 特征函数是一种分析工具, 特别是在极限理论中, 特征函数有重要的应用. 但其理论证明需要很多分析知识, 可以不读, 只需知道结论即可. 书中列出的证明, 仅供参考之用.
+\subsection*{特征函数、唯一性与反演}
 
-本章在特征函数部分增加了两节,一是分布函数的卷积与特征函数的乘积,另一是关于多维正态分布的一些注记,这两节主要是为了澄清一些概念而设置的.而为了说明问题,还必须引进随机向量的特征函数.
+对任意实随机变量 $X$，定义 $\varphi_X(t)=E e^{\mathrm i tX}$（$t\in\mathbb R$）。由于被积函数绝对值恒为1，特征函数总存在，且 $\varphi(0)=1$、$|\varphi(t)|\le1$、$\varphi(-t)=\overline{\varphi(t)}$。由控制收敛定理，它一致连续，因为
+$|\varphi(t+h)-\varphi(t)|\le E|e^{\mathrm ihX}-1|\to0$。其正定性来自
+\[
+\sum_{j,k=1}^m c_j\overline{c_k}\varphi(t_j-t_k)
+=E\left|\sum_{j=1}^m c_j e^{\mathrm it_jX}\right|^2\ge0.
+\]
+这里系数 $c_j$ 可以是复数。Bochner 定理断言，连续于原点、归一化且正定的函数恰为概率测度的特征函数。
 
-(1) 关于分布函数的卷积与特征函数乘积的关系.
+特征函数唯一确定分布。若 $a<b$ 是分布函数 $F$ 的连续点，Lévy 反演公式为
+\[
+F(b)-F(a)=\lim_{T\to\infty}\frac1{2\pi}
+\int_{-T}^T\frac{e^{-\mathrm ita}-e^{-\mathrm itb}}{\mathrm it}
+\varphi(t)\,dt.
+\]
+$t=0$ 处按连续延拓取 $b-a$；若端点存在原子，右端等于 $P(a<X<b)+[P(X=a)+P(X=b)]/2$，不能直接写为 $F(b)-F(a)$。若 $\varphi\in L^1(\mathbb R)$，则分布有连续密度
+$f(x)=(2\pi)^{-1}\int_{\mathbb R}e^{-\mathrm itx}\varphi(t)dt$。唯一性也可通过与方差趋于零的正态密度卷积、应用 Fourier 反演并取弱极限来说明。
 
-我们知道独立随机变量和的分布函数是它们各自分布函数的卷积,其特征函数是各自特征函数的乘积. 这个问题的一个反问题是,如果随机变量之和的特征函数是它们各自特征函数的乘积,那么参与求和的随机变量是否一定是独立的?
+若 $E|X|^k<\infty$，可由控制收敛在积分号下求导，$\varphi^{(j)}(0)=\mathrm i^jEX^j$（$j\le k$）。反过来不能把任意阶导数存在直接当作相应绝对矩有限。对二阶矩，若 $(1-\operatorname{Re}\varphi(t))/t^2$ 在原点有有限极限，则 Fatou 引理给出 $EX^2/2$ 不超过该极限，再用控制收敛得到等号。特别地，有限二阶矩推出
+$\varphi(t)=1+\mathrm itEX-\frac12t^2EX^2+o(t^2)$。
 
-定理 6.4.2 证明了特征函数的乘积与分布函数的卷积是等价的. 与随机变量的独立性并没有直接关系. 例 6.2.2 就是一例, 它说明尽管两个随机变量不独立, 其和的特征函数也等于各自特征函数的乘积.
+\subsection*{卷积、联合特征函数与正态分布}
 
-这里提出了随机变量的独立性如何用特征函数表达的问题. 在第4章中, 两个随机变量的独立性是用联合分布函数等于边缘分布的乘积来定义的, 而分布函数与特征函数相互一一对应, 所以随机变量的独立性也必然能用特征函数来表述, 但需要引进二元特征函数 (见定义6.3.1). 命题6.3.3给出了独立性用特征函数的表述, 它说明两个随机变量独立的充要条件是它们的二元 (联合) 特征函数等于各自特征函数的乘积. 即对于任意的 \((t_1, t_2)\) , 皆有
+随机向量 $Z$ 的特征函数为 $\varphi_Z(u)=E e^{\mathrm i u^\mathsf T Z}$。对 $(X,Y)$，和的特征函数为 $\varphi_{X,Y}(t,t)$。独立性等价于对所有实数 $s,t$ 有
+\[
+\varphi_{X,Y}(s,t)=\varphi_X(s)\varphi_Y(t).
+\]
+必要性来自乘积测度，充分性来自多维特征函数唯一性。仅在对角线 $s=t$ 上成立不足以推出独立；它只说明和的分布等于边缘分布的卷积。可参看本章综合练习第2题的反例。
 
+多维正态分布可由特征函数
+$\exp(\mathrm i u^\mathsf T\mu-\frac12u^\mathsf T\Sigma u)$ 刻画，其中 $\Sigma$ 对称半正定，允许退化分布。线性变换 $AZ+b$ 的均值与协方差为 $A\mu+b,A\Sigma A^\mathsf T$。联合正态且协方差矩阵为对角矩阵时，特征函数分解，分量相互独立；仅各边缘为正态且不相关则不够。
 
-\begin{equation*}
-f (t _ {1}, t _ {2}) = f _ {1} (t _ {1}) f _ {2} (t _ {2}).
-\end{equation*}
+\subsection*{矩母函数、概率母函数与弱收敛}
 
+矩母函数 $M_X(t)=Ee^{tX}$ 可能为无穷；若在原点的某开邻域有限，则唯一确定分布，并可在该邻域内求导获得矩。对非负整数变量，概率母函数 $G_X(z)=Ez^X=\sum_{k\ge0}P(X=k)z^k$ 至少在 $|z|\le1$ 上绝对收敛（约定 $z^0=1$）。独立和对应函数乘积，但求矩时需检查有限性；概率母函数在1处的左导数给出下降阶乘矩，允许为正无穷。
 
-命题6.3.4给出了一般情况下两个随机变量之和的特征函数是用二元特征函数 \(f(t, t)\) 来表示的. 其中两个自变量取同一个值. 在独立情况下, 和的特征函数也等于特征函数的乘积, 这里的乘积与命题6.3.3中的乘积不一样. 而是
-
-
-\begin{equation*}
-f _ {1} (t) f _ {2} (t).
-\end{equation*}
-
-
-(2) 关于多维正态分布的一些注记.
-
-我们知道,一个随机向量若服从联合正态分布,那么它的每一个分量都服从一
-
-维正态分布,并且诸分量不相关必定相互独立.
-
-但是经常会遇到这样的问题:若一组随机变量每一个都服从一维正态分布,这组随机变量的联合分布是否一定是多维正态分布?
-
-若两个随机变量皆服从一维正态分布,且它们不相关,那么它们是否相互独立?
-
-例 6.4.1 说明,两个一维正态分布的随机变量其联合分布可以不是二维联合正态分布,两个一维正态分布的随机变量不相关,但它们未必相互独立.
-
-这里关键的问题在于诸一维正态变量的联合分布是否为多维正态分布. 定理6.4.1给出了联合分布为正态的判别准则. 其证明方法仍要用到二元特征函数.
-
-(3) 除了特征函数之外. 本章还增加了矩母函数与概率母函数, 它们也是概率论中常用的工具. 由于正态分布的矩母函数存在, 所以在正态过程与高斯随机变量族的研究中常用矩母函数作为工具. 概率母函数常可以解决初等概率中某些复杂事件的概率计算. 见习题6.5中的 \(6 \sim 10\) 题.
+Lévy 连续性定理说明：若概率测度弱收敛，则特征函数逐点收敛；反之，若一列特征函数逐点收敛到在原点连续的函数，则该极限为特征函数且对应分布弱收敛。原点连续性不可省略。例如 $N(0,n)$ 的特征函数在非零点趋零，而在原点恒为1，其逐点极限不连续，故并不对应概率分布。该定理将在第七章用于中心极限定理。
 
 \section*{§ 6.2 习题解答}
 
 \subsection*{习题6.1}
 
-1. 设随机变量 \(\xi\) 的分布列如下, 求 \(\xi\) 的特征函数.
-
-(1) \(\left( \begin{array}{cc} - 1 & 1 \\ 1 / 2 & 1 / 2 \end{array} \right)\) ; (2) \(\left( \begin{array}{ccc} - 1 & 0 & 1 \\ 1 / 4 & 1 / 2 & 1 / 4 \end{array} \right)\) . 
-
-解 (1) \(f(t) = \frac{1}{2}\mathrm{e}^{-\mathrm{i}t} + \frac{1}{2}\mathrm{e}^{\mathrm{i}t} = \cos t;\) 
-
-(2) \(f(t) = \frac{1}{2} + \frac{1}{4} e^{-it} + \frac{1}{4} e^{it} = \frac{1}{2}(1 + \cos t).\) 
-
-2. 设随机变量 \(\xi\) 服从 \(\Gamma(\lambda, r)\) 分布, 密度函数为
-
-
-\begin{equation*}
-p (x) = \left\{ \begin{array}{l l} \frac {\lambda^ {r}}{\Gamma (r)} x ^ {r - 1} \mathrm{e} ^ {- \lambda x}, & x > 0, \\ 0, & x \leqslant 0. \end{array} \right.
-\end{equation*}
-
-
-其中参数 \(\lambda, r\) 皆是正实数，求其特征函数.
-
-解
-
-
-\begin{equation*}
-\begin{array}{r l} f (t) & = \int_ {0} ^ {\infty} \mathrm{e} ^ {\mathrm{i} t x} \frac {\lambda^ {r}}{\Gamma (r)} x ^ {r - 1} \mathrm{e} ^ {- \lambda x} \mathrm{d} x \\ & = \frac {\lambda^ {r}}{\Gamma (r)} \int_ {0} ^ {\infty} x ^ {r - 1} \mathrm{e} ^ {- (\lambda - \mathrm{i} t) x} \mathrm{d} x. \end{array}
-\end{equation*}
-
-
-令 \((\lambda - \mathrm{i}t)x = y, x = \frac{y}{\lambda - \mathrm{i}t}\) , 则上式继续有
-
-
-\begin{equation*}
-\begin{array}{l} = \frac {\lambda^ {r}}{\Gamma (r)} \frac {1}{(\lambda - \mathrm{i} t) ^ {r}} \int_ {0} ^ {\infty} y ^ {r - 1} \mathrm{e} ^ {- y} \mathrm{d} y \\ = \left(\frac {\lambda}{\lambda - \mathrm{i} t}\right) ^ {r}. \end{array}
-\end{equation*}
-
-
-3. 已知随机变量 \(\xi\) 的密度函数为 \(p(x) = \frac{1}{2} \mathrm{e}^{-|x|}\) , 求 \(\xi\) 的特征函数.
-
-解
-
-
-\begin{equation*}
-\begin{array}{r l} f (t) & = \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {\mathrm{i} t x} \frac {1}{2} \mathrm{e} ^ {- | x |} \mathrm{d} x \\ & = \frac {1}{2} \left[ \int_ {0} ^ {\infty} \mathrm{e} ^ {- (1 - \mathrm{i} t) x} \mathrm{d} x + \int_ {- \infty} ^ {0} \mathrm{e} ^ {(\mathrm{i} t + 1) x} \mathrm{d} x \right] \\ & = \frac {1}{2} \left(\frac {1}{1 - \mathrm{i} t} + \frac {1}{1 + \mathrm{i} t}\right) = \frac {1}{1 + t ^ {2}}. \end{array}
-\end{equation*}
-
-
-4. 已知 \(\xi\) 的特征函数为 \(f(t) = \frac{1}{16} (1 + \mathrm{e}^{\mathrm{i}t})^4\) ，求 \(E\xi, D\xi\) .
-
-解 对特征函数求导，
-
-
-\begin{equation*}
-f ^ {\prime} (t) = \frac {4}{1 6} (1 + \mathrm{e} ^ {\mathrm{i} t}) ^ {3} \mathrm{ie} ^ {\mathrm{i} t}, \quad f ^ {\prime} (0) = \frac {4}{1 6} \times 8 \mathrm{i} = 2 \mathrm{i}.
-\end{equation*}
-
-
-所以 \(E\xi = \frac{1}{\mathrm{i}} f'(0) = 2.\) 又因
-
-
-\begin{equation*}
-f ^ {\prime \prime} (t) = \frac {1 2}{1 6} (1 + \mathrm{e} ^ {\mathrm{i} t}) ^ {2} \mathrm{i} ^ {2} \mathrm{e} ^ {2 \mathrm{i} t} + \frac {4}{1 6} (1 + \mathrm{e} ^ {\mathrm{i} t}) ^ {3} \mathrm{i} ^ {2} \mathrm{e} ^ {\mathrm{i} t}, \quad f ^ {\prime \prime} (0) = - 5.
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-E \xi^ {2} = \frac {1}{\mathrm{i} ^ {2}} f ^ {\prime \prime} (0) = 5, D \xi = E \xi^ {2} - (E \xi) ^ {2} = 1.
-\end{equation*}
-
-
-5. 若特征函数 \(f(t)\) 满足条件 \(f(t) = 1 + o(t^2)\) ，试证必有 \(f(t) \equiv 1\) ，并问它是哪个随机变量的特征函数？
-
-解 特征函数 \(f(t)\) 在零点的展开式为
-
-
-\begin{equation*}
-f (t) = 1 + f ^ {\prime} (0) t + \frac {f ^ {\prime \prime} (0)}{2 !} t ^ {2} + o (t ^ {2}).
-\end{equation*}
-
-
-由比较可知 \(f^{\prime}(0) = 0, f^{\prime \prime}(0) = 0\) . 所以 \(E\xi = 0, E\xi = 0\) . 因而 \(D\xi = 0\) . 所以 \(\xi = 0(\mathrm{P - a.s})\) . 其特征函数必为 \(f(t) \equiv 1\) .
-
-6. 求证: 随机变量 \(\xi\) 的特征函数为实函数的充分必要条件是 \(\xi\) 为对称随机变
-
-量，即 \(\xi\) 与 \(-\xi\) 有相同的概率分布，或其分布函数满足 \(F(x) = 1 - F(-x - 0)\) .
-
-证 设 \(\xi\) 的特征函数为 \(f(t)\) , 则 \(-\xi\) 的特征函数为, \(\overline{f(t)}\) , 而且特征函数与分布函数一一对应.
-
-充分性. 若 \(\xi\) 与 \(-\xi\) 有相同的概率分布, 它们必定有相同的特征函数. 所以 \(f(t) = \overline{f(t)}\) , 于是 \(f(t)\) 必为实函数.
-
-必要性. 若 \(f(t)\) 为实函数, 则 \(\overline{f(t)} = f(t)\) , 即 \(\xi\) 与 \(-\xi\) 有相同的特征函数. 因而它们有相同的分布函数, 所以 \(\xi\) 为对称随机变量.
-
-7. 已知正项级数 \(\sum_{k=0}^{\infty} a_k = 1\) ，证明下列函数是特征函数，并指出其相应的概率分布：
-
-(1) \(f(t) = \sum_{k=0}^{\infty} a_k e^{ikt}\) ; 
-
-(2) \(f(t) = \sum_{k=0}^{\infty} a_k \cos(kt)\) . 
-
-解（1）由于 \(a_{i} \geqslant 0\) ，且 \(\sum_{k=0}^{\infty} a_{k} = 1\) 。于是
-
-
-\begin{equation*}
-\left( \begin{array}{c c c c} 0 & 1 & 2 & \dots \\ a _ {0} & a _ {1} & a _ {2} & \dots \end{array} \right)
-\end{equation*}
-
-
-是一个取非负整值随机变量的分布列,此分布列的特征函数正好是
-
-
-\begin{equation*}
-f (t) = \sum_ {k = 0} ^ {\infty} a _ {k} \mathrm{e} ^ {\mathrm{i} k t}.
-\end{equation*}
-
-
-(2) 因为 \(\cos kt = \frac{1}{2}(e^{ikt} + e^{-ikt})\) ，所以分布列
-
-
-\begin{equation*}
-\left( \begin{array}{c c c c c c c} \dots & - 2 & - 1 & 0 & 1 & 2 & \dots \\ \dots & \frac {a _ {2}}{2} & \frac {a _ {1}}{2} & a _ {0} & \frac {a _ {1}}{2} & \frac {a _ {2}}{2} & \dots \end{array} \right)
-\end{equation*}
-
-
-的特征函数正好是 \(f(t) = \sum_{k=0}^{\infty} a_k \cos(kt)\) .
-
-(本题也可用波赫纳-辛钦定理来判定,主要是非负定性的验证,可参看下题.)
-
-8. 试直接判断下列函数的非负定性：
-
-(1) \(f(t) = \cos t\) ; 
-
-(2) \(f(t) = \frac{\sin t}{t}\) . 
-
-解 （1）对任意正整数 n，任意 n 个复数 \(z_{1}, z_{2}, \cdots, z_{n}\) ，任意 n 个实数 \(t_{1}, t_{2}, \cdots, t_{n}\) ，有
-
-
-\begin{equation*}
-\begin{array}{l} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \cos (t _ {r} - t _ {s}) z _ {r} \overline {{z _ {s}}} \\ = \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} (\cos t _ {r} \cos t _ {s} + \sin t _ {r} \sin t _ {s}) z _ {r} \overline {{z _ {s}}} \\ = \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} (\cos t _ {r} \cos t _ {s}) z _ {r} \overline {{z _ {s}}} + \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} (\sin t _ {r} \sin t _ {s}) z _ {r} \overline {{z _ {s}}} \\ = \sum_ {r = 1} ^ {n} (\cos t _ {r}) z _ {r} \overline {{\sum_ {s = 1} ^ {n} (\cos t _ {s}) z _ {s}}} + \sum_ {r = 1} ^ {n} (\sin t _ {r}) z _ {r} \overline {{\sum_ {s = 1} ^ {n} (\sin t _ {s}) z _ {s}}} \\ = \left| \sum_ {r = 1} ^ {n} (\cos t _ {r}) z _ {r} \right| ^ {2} + \left| \sum_ {r = 1} ^ {n} (\sin t _ {r}) z _ {r} \right| ^ {2} \geqslant 0. \end{array}
-\end{equation*}
-
-
-(2) 因为
-
-
-\begin{equation*}
-f (t) = \frac {\sin t}{t} = \frac {1}{2} \int_ {- 1} ^ {1} \cos t x d x,
-\end{equation*}
-
-
-只需验证证 \(\int_{-1}^{1}\cos tx\,dx\) 的非负定性即可. 同样, 对任意正整数 n, 任意 n 个复数 \(z_{1}\) , \(z_{2}, \cdots, z_{n}\) , 任意 n 个实数 \(t_{1}, t_{2}, \cdots, t_{n}\) , 有
-
-
-\begin{equation*}
-\begin{array}{l} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \left(\int_ {- 1} ^ {1} \cos (t _ {r} - t _ {s}) x \mathrm{d} x\right) z _ {r} \overline {{z _ {s}}} \\ = \int_ {- 1} ^ {1} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} z _ {r} \overline {{z _ {s}}} (\cos t _ {r} x \cos t _ {s} x + \sin t _ {r} x \sin t _ {s} x) \mathrm{d} x \\ = \int_ {- 1} ^ {1} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} z _ {r} \cos t _ {r} x \overline {{z _ {s} \cos t _ {s} x}} \mathrm{d} x + \int_ {- 1} ^ {1} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} z _ {r} \sin t _ {r} x \overline {{z _ {s} \sin t _ {s} x}} \mathrm{d} x \\ = \int_ {- 1} ^ {1} \left| \sum_ {r = 1} ^ {n} z _ {r} \cos t _ {r} x \right| ^ {2} \mathrm{d} x + \int_ {- 1} ^ {1} \left| \sum_ {r = 1} ^ {n} z _ {r} \sin t _ {r} x \right| ^ {2} \mathrm{d} x \geqslant 0. \end{array}
-\end{equation*}
-
-
-9. 证明每一个特征函数 \(f(t)\) 都满足不等式：
-
-
-\begin{equation*}
-1 - \operatorname{Re} f (2 t) \leqslant 4 (1 - \operatorname{Re} f (t)).
-\end{equation*}
-
-
-其中 \(\mathbf{Re}\) 是实部.
-
-证 设 \(f(t)\) 是随机变量 \(\xi\) 的特征函数, \(\xi\) 的分布函数为 \(F(x)\) . 由欧拉公式 \(\mathrm{e}^{\mathrm{i}t\xi} = \cos t\xi + \mathrm{i}\sin t\xi\) 可知
-
-
-\begin{equation*}
-\operatorname{Re} f (t) = E (\cos t \xi) = \int_ {- \infty} ^ {\infty} \cos t x \mathrm{d} F (x).
-\end{equation*}
-
-
-又因 \(\cos 2tx = 1 - 2\sin^2 tx\) ，所以
-
-
-\begin{equation*}
-\begin{array}{r l} 0 & \leqslant 1 - \cos 2 t x = 2 \sin^ {2} t x = 2 (1 - \cos^ {2} t x) \\ & = 2 (1 + \cos t x) (1 - \cos t x) \leqslant 4 (1 - \cos t x). \end{array}
-\end{equation*}
-
-
-两端积分可得
-
-
-\begin{equation*}
-0 \leqslant 1 - \int_ {\infty} ^ {\infty} \cos t x \mathrm{d} F (x) \leqslant 4 \left[ 1 - \int_ {- \infty} ^ {\infty} \cos t x \mathrm{d} F (x) \right].
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-1 - \operatorname{Re} f (2 t) \leqslant 4 [ 1 - \operatorname{Re} f (t) ].
-\end{equation*}
-
-
-10. 设 \(\varphi(t)\) 是特征函数, 证明函数
-
-
-\begin{equation*}
-f (t) = \int_ {0} ^ {1} \varphi (u t) \mathrm{d} u \quad \text {与} \quad g (t) = \int_ {0} ^ {\infty} \mathrm{e} ^ {- u} \varphi (u t) \mathrm{d} u
-\end{equation*}
-
-
-也都是特征函数.
-
-证 验证 \(f(t)\) 与 \(g(t)\) 符合波赫纳-辛钦定理的条件. 因为 \(\varphi(ut)\) 作为 \((t, u)\) 的二元函数在 \(\mathbb{R}^2\) 上连续, 且 \(|\varphi(ut)| \leqslant 1\) , 所以 \(f(t)\) 与 \(g(t)\) 皆为连续函数. 又直接计算可知
-
-
-\begin{equation*}
-\begin{array}{l} {f (0) = \int_ {0} ^ {1} \varphi (0) \mathrm{d} u = \int_ {0} ^ {1} \mathrm{d} u = 1,} \\ {g (0) = \int_ {0} ^ {\infty} \mathrm{e} ^ {- u} \varphi (0) \mathrm{d} u = \int_ {0} ^ {\infty} \mathrm{e} ^ {- u} \mathrm{d} u = 1.} \end{array}
-\end{equation*}
-
-
-只需验证 \(f(t)\) 与 \(g(t)\) 是非负定的. 对任意正整数 n, 任意 n 个复数 \(z_{1}, z_{2}, \cdots, z_{n}\) , 任意 n 个实数 \(t_{1}, t_{2}, \cdots, t_{n}\) , 有
-
-
-\begin{equation*}
-\begin{array}{l} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} f (t _ {r} - t _ {s}) z _ {r} \overline {{z _ {s}}} = \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \left[ \int_ {0} ^ {1} \varphi (u (t _ {r} - t _ {s})) \mathrm{d} u \right] z _ {r} \overline {{z _ {s}}} \\ = \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \left[ \int_ {0} ^ {1} \varphi (u t _ {r} - u t _ {s}) \mathrm{d} u \right] z _ {r} \overline {{z _ {s}}} \\ = \int_ {0} ^ {1} \left(\sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \varphi (u t _ {r} - u t _ {s}) z _ {r} \overline {{z _ {s}}}\right) \mathrm{d} u \geqslant 0. \end{array}
-\end{equation*}
-
-
-其中最后一步是因为 \(\varphi(t)\) 具有非负定性. 同样可得
-
-
-\begin{equation*}
-\begin{array}{l} \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} g (t _ {r} - t _ {s}) z _ {r} \overline {{z _ {s}}} = \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \left[ \int_ {0} ^ {\infty} e ^ {- u} \varphi (u (t _ {r} - t _ {s})) d u \right] z _ {r} \overline {{z _ {s}}} \\ = \sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \left[ \int_ {0} ^ {\infty} e ^ {- u} \varphi (u t _ {r} - u t _ {s}) d u \right] z _ {r} \overline {{z _ {s}}} \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-= \int_ {0} ^ {\infty} \mathrm{e} ^ {- u} \left(\sum_ {r = 1} ^ {n} \sum_ {s = 1} ^ {n} \varphi (u t _ {r} - u t _ {s}) z _ {r} \overline {{z _ {s}}}\right) \mathrm{d} u \geqslant 0.
-\end{equation*}
-
+\noindent\textbf{1.} 求两分布列的特征函数：（1）$-1,1$ 各取概率 $1/2$；（2）$-1,0,1$ 概率分别为 $1/4,1/2,1/4$。
+
+解：按定义对各质量点加权求和：
+\[
+\varphi_1(t)=\tfrac12(e^{-\mathrm it}+e^{\mathrm it})=\cos t,\qquad
+\varphi_2(t)=\tfrac12(1+\cos t)=\cos^2(t/2).
+\]
+两函数在原点均为1。
+
+\noindent\textbf{2.} Gamma 分布密度为 $\lambda^r x^{r-1}e^{-\lambda x}/\Gamma(r)$（$x>0,\lambda,r>0$），求特征函数。
+
+解：对复数 $z$ 满足 $\operatorname{Re}z>0$，Gamma 积分为
+$\int_0^\infty x^{r-1}e^{-zx}dx=\Gamma(r)z^{-r}$，可由正实轴换元及右半平面的解析延拓得到，复幂取右半平面连续对数。因此
+\[
+\varphi(t)=\frac{\lambda^r}{(\lambda-\mathrm it)^r}
+=(1-\mathrm it/\lambda)^{-r}.
+\]
+参数采用形状 $r$、率 $\lambda$，非尺度参数。
+
+\noindent\textbf{3.} 密度为 $e^{-|x|}/2$，求特征函数。
+
+解：在正负半轴分别积分，
+\[
+\varphi(t)=\frac12\left(\frac1{1-\mathrm it}+
+\frac1{1+\mathrm it}\right)=\frac1{1+t^2}.
+\]
+密度偶对称，结果为实偶函数。
+
+\noindent\textbf{4.} 已知 $\varphi(t)=(1+e^{\mathrm it})^4/16$，求期望与方差。
+
+解：$ (1+e^{\mathrm it})/2$ 为公平 Bernoulli 变量的特征函数。由独立和及唯一性，$X\sim B(4,1/2)$，故 $EX=2,\operatorname{Var}(X)=1$。亦可先由展开识别有限支持，再合法使用导数公式。
+
+\noindent\textbf{5.} 若特征函数满足 $\varphi(t)=1+o(t^2)$（$t\to0$），证明 $\varphi\equiv1$。
+
+解：不预设二阶矩存在。令 $t_n\ne0,t_n\to0$，由 Fatou 引理，
+\[
+\frac12EX^2
+=E\lim_{n\to\infty}\frac{1-\cos(t_nX)}{t_n^2}
+\le\liminf_{n\to\infty}\frac{1-\operatorname{Re}\varphi(t_n)}{t_n^2}=0.
+\]
+故 $X=0$ 几乎处处，特征函数恒为1。若直接从形式上的二阶 Taylor 系数推出 $EX^2=0$ 而未证明矩存在，则论证不完整。
+
+\noindent\textbf{6.} 证明特征函数为实值当且仅当分布关于0对称。
+
+解：$\varphi_{-X}(t)=\varphi_X(-t)=\overline{\varphi_X(t)}$。若 $\varphi_X$ 实值，则两特征函数相同，由唯一性得 $X$ 与 $-X$ 同分布；反向直接成立。用分布函数表达即 $F(x)=1-F((-x)-)$，原子存在时左极限不可省略。
+
+\noindent\textbf{7.} $a_k\ge0,\sum_{k\ge0}a_k=1$，判断 $\sum_{k\ge0}a_ke^{\mathrm ikt}$ 与 $\sum_{k\ge0}a_k\cos kt$ 是否为特征函数。
+
+解：第一式对应非负整数分布 $P(X=k)=a_k$。第二式对应对称分布
+$P(Y=0)=a_0$、$P(Y=k)=P(Y=-k)=a_k/2$（$k\ge1$）。两级数由 Weierstrass 判别法一致绝对收敛，质量非负且总和1，故均为特征函数。
+
+\noindent\textbf{8.} 直接判断 $\cos t$ 与 $\sin t/t$ 的正定性（后者在0处定义为1）。
+
+解：任取复数 $c_j$ 和实数 $t_j$，有
+\[
+\begin{aligned}
+\sum_{j,k}c_j\overline{c_k}\cos(t_j-t_k)
+&=\tfrac12\left|\sum_j c_je^{\mathrm it_j}\right|^2
++\tfrac12\left|\sum_j c_je^{-\mathrm it_j}\right|^2\ge0,\\
+\sum_{j,k}c_j\overline{c_k}\frac{\sin(t_j-t_k)}{t_j-t_k}
+&=\tfrac12\int_{-1}^1\left|\sum_j c_je^{\mathrm it_jx}\right|^2dx\ge0.
+\end{aligned}
+\]
+第二式使用 $\sin u/u=\frac12\int_{-1}^1e^{\mathrm iux}dx$，包含 $u=0$ 的连续延拓。两者正定，分别对应公平正负1与 $U(-1,1)$。
+
+\noindent\textbf{9.} 证明 $1-\operatorname{Re}\varphi(2t)\le4[1-\operatorname{Re}\varphi(t)]$。
+
+解：对任意实数 $u$，
+$1-\cos2u=2(1-\cos u)(1+\cos u)\le4(1-\cos u)$。令 $u=tX$，取期望即可，不需要矩存在。
+
+\noindent\textbf{10.} 若 $\varphi$ 为特征函数，证明 $\int_0^1\varphi(ut)du$ 和 $\int_0^\infty e^{-u}\varphi(ut)du$ 均为特征函数。
+
+解：设 $X$ 具有特征函数 $\varphi$，另取与 $X$ 独立的 $U\sim U(0,1)$、$V\sim\operatorname{Exp}(1)$。条件化得
+\[
+\varphi_{UX}(t)=\int_0^1\varphi(ut)du,\qquad
+\varphi_{VX}(t)=\int_0^\infty e^{-u}\varphi(ut)du.
+\]
+被积函数绝对值由相应概率密度控制，故交换积分合法。这给出两函数对应的实际概率模型。
 
 \subsection*{习题6.2}
 
-1. 设随机变量 \(\xi\) 的特征函数为 \(f(t) = \left(\frac{\sin t}{t}\right)^2\) ，问 \(\xi\) 服从什么概率分布？
+\noindent\textbf{1.} 若 $\varphi(t)=(\sin t/t)^2$，求分布。
 
-解 由例6.1.4知 \(\frac{\sin t}{t}\) 是区间 \([-1,1]\) 上均匀分布的特征函数. 设 \(X\) 与 \(Y\) 是相互独立的随机变量, 且皆服从 \([-1,1]\) 上的均匀分布, 则 \(X + Y\) 的特征函数即为 \(\left(\frac{\sin t}{t}\right)^2\) . 由于特征函数与分布函数相互一一对应, 所以 \(\xi\) 与 \(X + Y\) 同分布.
+解：$\sin t/t$ 是 $U(-1,1)$ 的特征函数，因此平方对应两个独立均匀变量之和。卷积为
+\[
+f(x)=\begin{cases}(2-|x|)/4,&|x|<2,\\0,&\text{其他}.\end{cases}
+\]
+有效积分长度为两个区间 $(-1,1)$ 与 $(x-1,x+1)$ 的交长，故所得为归一化的三角密度。
 
-[-1,1]上均匀分布的密度函数为
+\noindent\textbf{2.} 用特征函数证明负二项与 Gamma 分布的再生性。
 
+解：（1）按本书总等待次数约定，$NB(r,p)$ 是 $r$ 次成功的等待时间（$r$ 为正整数），特征函数为 $[pe^{\mathrm it}/(1-qe^{\mathrm it})]^r$，$q=1-p$。独立同成功率两变量的特征函数相乘，形状参数相加，故 $NB(r_1+r_2,p)$。若按失败次数定义，则特征函数去掉分子中的 $e^{\mathrm it}$，再生性同样成立。
+（2）Gamma 分布形状 $r>0$、率 $\lambda>0$ 的特征函数为 $(1-\mathrm it/\lambda)^{-r}$。在相同率参数下，独立和的特征函数为 $(1-\mathrm it/\lambda)^{-(r_1+r_2)}$。由唯一性即为形状 $r_1+r_2$ 的 Gamma 分布。
 
-\begin{equation*}
-p (x) = \left\{ \begin{array}{l l} \frac {1}{2} & - 1 \leqslant x \leqslant 1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
+\noindent\textbf{3.} $X_1,\ldots,X_n$ 独立同服从标准 Cauchy 分布，证明样本均值仍服从标准 Cauchy 分布。
 
+解：标准 Cauchy 特征函数为 $e^{-|t|}$。于是
+$\varphi_{\bar X}(t)=\prod_{k=1}^n e^{-|t/n|}=e^{-|t|}$，由唯一性结论成立。标准 Cauchy 无有限期望，不能误用要求可积的大数定律。
 
-设 \(\xi\) 的密度函数为 \(g(z)\) ，则由卷积公式可得
+\noindent\textbf{4.} $X_1,\ldots,X_n$ 独立同服从 $N(\mu,\sigma^2)$，证明 $\bar X\sim N(\mu,\sigma^2/n)$。
 
+解：独立性及缩放公式给出
+\[
+\varphi_{\bar X}(t)=
+\left[\exp(\mathrm i\mu t/n-\sigma^2t^2/(2n^2))\right]^n
+=\exp(\mathrm i\mu t-\sigma^2t^2/(2n)).
+\]
+由正态特征函数的形式与唯一性得结论。$\sigma^2=0$ 时均值退化在 $\mu$，公式仍成立。
 
-\begin{equation*}
-g (z) = \left\{ \begin{array}{l l} \frac {2 - | z |}{4}, & | z | \leqslant 2, \\ 0, & | z | > 2. \end{array} \right.
-\end{equation*}
+% 原识别稿由习题6.2直接进入习题6.4，未见习题6.3；不虚构缺失题目。
 
-
-2. 利用特征函数证明：
-
-(1) 若 \(\xi \sim NB(r_1, p), \eta \sim NB(r_2, p)\) , 且 \(\xi\) 与 \(\eta\) 相互独立, 则 \(\xi + \eta \sim NB(r_1 + r_2, p)\) .
-
-(2) 若 \(\xi \sim \Gamma(r_1, \lambda), \eta \sim \Gamma(r_2, \lambda)\) , 且 \(\xi\) 与 \(\eta\) 相互独立, 则 \(\xi + \eta \sim \Gamma(r_1 + r_2, \lambda)\) .
-
-证（1）根据例6.1.9可知 \(\xi\) 的特征函数为 \(\left(\frac{pe^{it}}{1 - qe^{it}}\right)^{r_1},\eta\) 的特征函数为 \(\left(\frac{pe^{it}}{1 - qe^{it}}\right)^{r_2}\) ，且它们相互独立，所以 \(\xi +\eta\) 的特征函数为
-
-
-\begin{equation*}
-\left(\frac {p \mathrm{e} ^ {\mathrm{i} t}}{1 - q \mathrm{e} ^ {\mathrm{i} t}}\right) ^ {r _ {1}} \left(\frac {p \mathrm{e} ^ {\mathrm{i} t}}{1 - q \mathrm{e} ^ {\mathrm{i} t}}\right) ^ {r _ {2}} = \left(\frac {p \mathrm{e} ^ {\mathrm{i} t}}{1 - q \mathrm{e} ^ {\mathrm{i} t}}\right) ^ {r _ {1} + r _ {2}}.
-\end{equation*}
-
-
-因而 \(\xi + \eta \sim NB(r_1 + r_2, p)\) .
-
-(2) 同样, \(\xi\) 的特征函数为 \(\left(1 - \frac{\mathrm{i}t}{\lambda}\right)^{-r_1}\) , \(\eta\) 的特征函数为 \(\left(1 - \frac{\mathrm{i}t}{\lambda}\right)^{-r_2}\) , 且它们相互独立, 所以 \(\xi + \eta\) 的特征函数为
-
-
-\begin{equation*}
-\left(1 - \frac {\mathrm{i} t}{\lambda}\right) ^ {- r _ {1}} \left(1 - \frac {\mathrm{i} t}{\lambda}\right) ^ {- r _ {2}} = \left(1 - \frac {\mathrm{i} t}{\lambda}\right) ^ {- (r _ {1} + r _ {2})}
-\end{equation*}
-
-
-因而 \(\xi + \eta \sim \Gamma(r_1 + r_2, \lambda)\) .
-
-3.（柯西分布的奇特性质）设 \(\xi_{1}, \xi_{2}, \cdots, \xi_{n}\) 相互独立，皆服从柯西分布，其密度函数为 \(p(x) = \frac{1}{\pi(1 + x^{2})}\) ，特征函数为 \(f(t) = e^{-|t|}\) ，试证明平均数 \(\bar{\xi} = \frac{1}{n} \sum_{k=1}^{n} \xi_{k}\) 也服从同样的柯西分布。
-
-证 平均数又可表示为
-
-
-\begin{equation*}
-\bar {\xi} = \frac {1}{n} \sum_ {k = 1} ^ {n} \xi_ {k} = \sum_ {k = 1} ^ {n} \frac {\xi_ {k}}{n}.
-\end{equation*}
-
-
-而 \(\frac{\xi_k}{n}\) 的特征函数为 \(e^{-|t| / n}\) , 所以平均数 \(\bar{\xi}\) 的特征函数为
-
-
-\begin{equation*}
-(\mathrm{e} ^ {- \frac {| t |}{n}}) ^ {n} = \mathrm{e} ^ {- | t |}.
-\end{equation*}
-
-
-因而平均数 \(\bar{\xi}\) 也服从同样的柯西分布.
-
-4. 设 \(\xi_{1}, \xi_{2}, \cdots, \xi_{n}\) 相互独立，皆服从正态分布 \(N(\mu, \sigma^{2})\) ，试证明平均数 \(\bar{\xi} = \frac{1}{n} \sum_{k=1}^{n} \xi_{k}\) 服从正态分布 \(N\left(\mu, \frac{\sigma^{2}}{n}\right)\) .
-
-证 每个 \(\xi_{k}\) 的特征函数为 \(f_{k}(t) = \exp \left\{\mathrm{i}\mu t - \frac{1}{2}\sigma^{2}t^{2}\right\}\) , 所以和式 \(\sum_{k=1}^{n} \xi_{k}\) 的特征函数为
-
-
-\begin{equation*}
-f (t) = f _ {1} (t) f _ {2} (t) \dots f _ {n} (t) = \exp \left\{\mathrm{i} \mu n t - \frac {n}{2} \sigma^ {2} t ^ {2} \right\}.
-\end{equation*}
-
-
-于是平均数 \(\bar{\xi}\) 的特征函数为
-
-
-\begin{equation*}
-f \left(\frac {t}{n}\right) = \exp \left\{\mathrm{i} \mu n \left(\frac {t}{n}\right) - \frac {n}{2} \sigma^ {2} \left(\frac {t}{n}\right) ^ {2} \right\} = \exp \left\{\mathrm{i} \mu t - \frac {1}{2} \frac {\sigma^ {2}}{n} t ^ {2} \right\}.
-\end{equation*}
-
-
-所以平均数 \(\bar{\xi}\) 服从正态分布 \(N\left(\mu, \frac{\sigma^2}{n}\right)\) .
 
 \subsection*{习题6.4}
 
