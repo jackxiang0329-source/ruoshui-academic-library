@@ -1359,10 +1359,10 @@ c_{ij}=\sum_{\ell=1}^k a_{i\ell}b_{\ell j}.
 \begin{pmatrix}1&0&1\\2&1&0\end{pmatrix}
 \begin{pmatrix}1&0&1&1\\1&1&2&-1\\-1&0&-1&0\end{pmatrix}.
 \]
-\textbf{解：} 逐行逐列相乘得 $\begin{pmatrix}0&0&0&1\\3&1&4&1\end{pmatrix}$。此时 $BA$ 无定义，因两个矩阵的相应尺寸不匹配。
+\textbf{解：} 逐行逐列相乘得 $\begin{pmatrix}0&0&0&1\\3&1&4&1\end{pmatrix}$。例如第一行第四列为 $1\cdot1+0\cdot(-1)+1\cdot0=1$，第二行第三列为 $2\cdot1+1\cdot2+0\cdot(-1)=4$。所得矩阵为 $2\times4$；反序乘积 $BA$ 无定义，因为 $B$ 有4列而 $A$ 只有2行。
 \paragraph{例2.2.2}
 令 $A=(1,0,4)$、$B=(1,1,0)'$。求 $AB,BA$。
-\par\textbf{解：} $AB=(1)$，而 $BA=\begin{pmatrix}1&0&4\\1&0&4\\0&0&0\end{pmatrix}$。二者尺寸不同。
+\par\textbf{解：} $AB=(1)$，而 $BA=\begin{pmatrix}1&0&4\\1&0&4\\0&0&0\end{pmatrix}$。前者为 $1\times1$ 矩阵，后者为 $3\times3$ 矩阵。后者的第 $i$ 行为 $B$ 的第 $i$ 个分量乘以 $A$，因而前两行相同且末行为零；两者不能直接比较是否相等。
 \paragraph{例2.2.3}
 令 $A=\begin{pmatrix}0&0\\0&1\end{pmatrix}$、$B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$。则 $AB=O$、$BA=B$。即使两乘积均有定义，也不一定相等。
 \paragraph{例2.2.4}
@@ -1483,7 +1483,11 @@ $BA=\begin{pmatrix}-1&1&3\\8&-3&6\\4&0&12\end{pmatrix}$。
 (3)\ \begin{pmatrix}a&1&0\\0&a&1\\0&0&a\end{pmatrix},\qquad
 (4)\ B=\begin{pmatrix}1&2&4\\2&4&8\\3&6&12\end{pmatrix}.
 \]
-\par\textbf{解：} 第一题为 $\operatorname{diag}(a^k,b^k,c^k)$。第二题由三角函数加法公式知 $R(\theta)^k=R(k\theta)$。第三题写成 $aI+N$，$N^3=0$，得 $\sum_{j=0}^{\min(k,2)}\binom kj a^{k-j}N^j$。第四题写 $B=uv'$，$u=(1,2,3)'$、$v=(1,2,4)'$，则 $v'u=17$，故 $B^k=17^{k-1}B$。
+\par\textbf{解：} 第一题为 $\operatorname{diag}(a^k,b^k,c^k)$。第二题由三角函数加法公式知 $R(\theta)^k=R(k\theta)$。第三题写成 $aI+N$，$N^3=0$，且 $N^2=E_{13}$，得 $\sum_{j=0}^{\min(k,2)}\binom kj a^{k-j}N^j$。当 $k\ge2$ 时具体为
+\[
+\begin{pmatrix}a^k&ka^{k-1}&\binom k2 a^{k-2}\\0&a^k&ka^{k-1}\\0&0&a^k\end{pmatrix}.
+\]
+当 $k=1$ 时直接取原阵；当 $a=0$ 时使用有限和，不引入负次幂。第四题写 $B=uv'$，$u=(1,2,3)'$、$v=(1,2,4)'$，则 $v'u=1+4+12=17$，故 $B^2=u(v'u)v'=17B$，归纳得 $B^k=17^{k-1}B$。这利用秩一分解而不需反复计算三阶矩阵乘积。
 \item 设 $A=(a_{ij})$ 为 $n$ 阶对称阵、$x=(x_1,\ldots,x_n)'$，求 $x'Ax$。
 \par\textbf{解：} 按乘法定义展开并合并 $a_{ij}=a_{ji}$ 的项：
 $x'Ax=\sum_i a_{ii}x_i^2+2\sum_{i<j}a_{ij}x_ix_j$。
@@ -1492,11 +1496,11 @@ $x'Ax=\sum_i a_{ii}x_i^2+2\sum_{i<j}a_{ij}x_ix_j$。
 \item 若 $A^n=O$，证明 $(I-A)(I+A+\cdots+A^{n-1})=I$。
 \par\textbf{证明：} 展开后中间各项相消，仅剩 $I-A^n=I$。各因子为 $A$ 的多项式，交换顺序也成立。
 \item 设 $A$ 为实对称阵且 $A^2=O$，证明 $A=O$。
-\par\textbf{证明：} $A^2=AA'$ 的第 $i$ 个对角元为 $\sum_j a_{ij}^2=0$，所有实平方均非负，故所有元素为零。
+\par\textbf{证明：} $A^2=AA'$ 的第 $i$ 个对角元为 $\sum_j a_{ij}^2=0$，所有实平方均非负，故所有元素为零。实数域条件不可省略，例如非零复对称阵 $\begin{psmallmatrix}1&\mathrm i\\\mathrm i&-1\end{psmallmatrix}$ 的平方为零。若改为复 Hermitian 矩阵，则对角项为模平方，结论仍成立。
 \item 证明任一方阵均可表示为一个对称阵与一个反对称阵之和。
-\par\textbf{证明：} $A=(A+A')/2+(A-A')/2$，取转置分别得到自身及其相反数；两部分由原矩阵唯一确定。
+\par\textbf{证明：} $A=(A+A')/2+(A-A')/2$，取转置分别得到自身及其相反数；若另有分解 $A=S+K$，其中 $S'=S,K'=-K$，则转置后得 $A'=S-K$。两式相加、相减分别唯一确定 $S=(A+A')/2$、$K=(A-A')/2$，故分解唯一。这里数域特征不为2。
 \item 若 $A^H=A$，称 $A$ 为 Hermitian 矩阵；若 $A^H=-A$，称为斜 Hermitian 矩阵。证明每个复方阵均可写为二者之和。
-\par\textbf{证明：} 令 $H=(A+A^H)/2$、$K=(A-A^H)/2$，则 $H^H=H,K^H=-K,A=H+K$。
+\par\textbf{证明：} 令 $H=(A+A^H)/2$、$K=(A-A^H)/2$，则 $H^H=H,K^H=-K,A=H+K$。反向若 $A=H_0+K_0$ 亦满足两类性质，取共轭转置得到 $A^H=H_0-K_0$，故两部分由上述公式唯一确定。不要将 Hermitian 分解与普通转置的对称分解混用。
 \item 证明复方阵 $A$ 满足 $\det\overline A=\overline{\det A}$。
 \par\textbf{证明：} 行列式组合定义中的系数是实数 $\pm1$；逐项取复共轭，得到 $\overline A$ 的组合展开式。
 \item (1) 若 $A,B$ 为对称阵，证明 $AB$ 为对称阵当且仅当 $AB=BA$，为反对称阵当且仅当 $AB=-BA$。
@@ -1512,7 +1516,7 @@ $x'Ax=\sum_i a_{ii}x_i^2+2\sum_{i<j}a_{ij}x_ix_j$。
 \par\textbf{解：} 将未知矩阵代入交换关系比较对应元素。前两题分别得到
 $\begin{pmatrix}a&b\\0&a\end{pmatrix}$、
 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$。
-第三题写作 $I+e_3(3,1,0)$，交换等价于 $Xe_3=se_3$ 且 $(3,1,0)X=s(3,1,0)$，故
+第三题写作 $I+e_3w'$，其中 $w'=(3,1,0)$。交换条件为 $(Xe_3)w'=e_3(w'X)$。取第1列（$w_1=3\ne0$）知 $Xe_3$ 是 $e_3$ 的倍数，记为 $se_3$；再比较全部元素得 $w'X=sw'$。反向代入即满足交换关系。因此
 \[
 X=\begin{pmatrix}a&b&0\\3s-3a&s-3b&0\\c&d&s\end{pmatrix}.
 \]
@@ -1522,7 +1526,7 @@ X=\begin{pmatrix}a&b&c\\c&a+c&b\\b&b+c&a+c\end{pmatrix}.
 \]
 反之这些多项式显然均与 $T$ 交换。各自由参数属于原数域。
 \item 证明：(1) 与所有 $n$ 阶对角阵交换的矩阵一定是对角阵；(2) 与所有 $n$ 阶矩阵交换的矩阵一定形如 $cI_n$。
-\par\textbf{证明：} (1) 取对角元互异的对角阵 $D=\operatorname{diag}(1,\ldots,n)$，$AD=DA$ 蕴含 $(j-i)a_{ij}=0$，故非对角元均为零。(2) 由(1)知 $A$ 为对角阵，再与各 $E_{ij}$ 交换，得 $a_{ii}=a_{jj}$。反向对数量阵显然。
+\par\textbf{证明：} (1) 对每个 $j$ 取对角矩阵 $D=E_{jj}$，由 $AD=DA$ 知其第 $j$ 列的非对角元素全为零；遍历 $j$ 得 $A$ 为对角阵。亦可在本书特征零数域取 $D=\operatorname{diag}(1,\ldots,n)$，逐项比较 $(j-i)a_{ij}=0$。(2) 由(1)知 $A$ 为对角阵，再与各 $E_{ij}$ 交换，得 $a_{ii}=a_{jj}$。反向对数量阵显然。
 \end{enumerate}
 
 % 原件印刷第71--76页（PDF第87--92页），§2.3学习整理。
@@ -1590,7 +1594,7 @@ x_j=\frac{\sum_{i=1}^n b_iA_{ij}}{\det A}
 \[
 A^{-1}=\frac13\begin{pmatrix}5&-2&-1\\-1&1&2\\1&-1&1\end{pmatrix}.
 \]
-第二题为 $\operatorname{diag}(a_1^{-1},\ldots,a_n^{-1})$。两个结果均可用左右乘积验证。
+第二题为 $\operatorname{diag}(a_1^{-1},\ldots,a_n^{-1})$。记第一题分子矩阵为 $C$，直接计算 $AC=CA=3I_3$，故 $C/3$ 为逆阵；第二题逐个对角元相乘得到 $I_n$。第一题的伴随公式使用的是代数余子式矩阵的转置，不可直接把余子式矩阵除以行列式。
 
 \item 用逆矩阵法求解
 \[
@@ -1604,7 +1608,7 @@ x_1-x_2+3x_3=8,\\
 \[
 M^{-1}=\begin{pmatrix}-4&2&-1\\4&-1&2\\3&-1&1\end{pmatrix}.
 \]
-因此 $x=M^{-1}(8,11,-11)'=(1,-1,2)'$。代回三个方程，左端依次为 $8,11,-11$。
+因此 $x=M^{-1}(8,11,-11)'=(1,-1,2)'$。具体计算逆矩阵的三行与右端相乘，得 $-32+22+11=1$、$32-11-22=-1$、$24-11-11=2$。代回三个方程，左端依次为 $1+1+6=8$、$2+1+8=11$、$-1-2-8=-11$。
 
 \item 证明有零行或零列的方阵奇异。
 \par\textbf{证明：} 若 $A$ 有零行，则任意 $AB$ 的对应行也为零，不可能等于单位阵。若有零列，则任意 $BA$ 的对应列为零，亦不可能等于单位阵。
@@ -1622,13 +1626,17 @@ M^{-1}=\begin{pmatrix}-4&2&-1\\4&-1&2\\3&-1&1\end{pmatrix}.
 \par\textbf{证明：} 由引理2.3.1得 $AA'=|A|I$。$A$ 有非零行，其对应对角元为该行元素的平方和，严格为正。因此 $\det A>0$，由定理2.3.1知可逆。
 
 \item 若 $A,B,A+B$ 均可逆，证明 $A^{-1}+B^{-1}$ 可逆。
-\par\textbf{证明：} $A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}$，右端为可逆阵之积，故结论成立。这里不要求 $AB=BA$。
+\par\textbf{证明：} $A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}$，右端为可逆阵之积，故结论成立。反向若 $A,B$ 可逆且 $A^{-1}+B^{-1}$ 可逆，则由 $A+B=A(A^{-1}+B^{-1})B$ 得 $A+B$ 可逆。并且
+\[
+(A^{-1}+B^{-1})^{-1}=B(A+B)^{-1}A.
+\]
+因子次序来自乘积取逆，不能随意交换。这里不要求 $AB=BA$。
 
 \item 设 $A^m=0$（$m$ 为正整数），证明 $I_n-A$ 可逆。
 \par\textbf{证明：} 取 $S=I+A+\cdots+A^{m-1}$，则 $(I-A)S=S(I-A)=I-A^m=I$，故逆阵为 $S$。
 
 \item 若 $A^2=A$，证明 $A+I_n$ 可逆。
-\par\textbf{证明：} $(I+A)(I-\frac12 A)=I+\frac12 A-\frac12 A^2=I$，且两因子交换，故 $(I+A)^{-1}=I-\frac12 A$。
+\par\textbf{证明：} $(I+A)(I-\frac12 A)=I+\frac12 A-\frac12 A^2=I$，且两因子交换，故 $(I+A)^{-1}=I-\frac12 A$。更一般地，若 $A^2=A$ 且 $t\ne-1$，则 $(I+tA)^{-1}=I-\frac{t}{1+t}A$，由乘积中 $A$ 的系数相消直接验证。
 
 \item 若 $A^2-A-3I_n=0$，证明 $A-2I_n$ 可逆。
 \par\textbf{证明：} $(A-2I)(A+I)=A^2-A-2I=I$，逆序相同，故 $(A-2I)^{-1}=A+I$。
@@ -1766,7 +1774,7 @@ $B=P_s\cdots P_1 A Q_1\cdots Q_t$，
 \qquad
 (2)\ \begin{pmatrix}1&2&3&4\\0&-1&0&-2\\1&1&3&2\\2&2&6&4\end{pmatrix}.
 \]
-\par\textbf{解：} 第一题用第2行加首行的3倍、再用第3行减第2行的2倍，得到非零阶梯点 $-1,1,-5$，将它们归一并消去对应行列其余元素，得 $(I_3\ 0)$。第二题第3行等于第1、2行之和，第4行等于第3行的2倍；消去后前两行独立，故相抵标准型为 $\operatorname{diag}(1,1,0,0)$。
+\par\textbf{解：} 第一题用第2行加首行的3倍、再用第3行减第2行的2倍，依次得到阶梯阵 $\begin{psmallmatrix}-1&0&1&2\\0&1&3&5\\0&0&-5&-6\end{psmallmatrix}$，其三个主元均非零。将它们归一并消去对应行列其余元素，得 $(I_3\ 0)$。第二题第3行等于第1、2行之和，第4行等于第3行的2倍；消去后前两行独立，故相抵标准型为 $\operatorname{diag}(1,1,0,0)$。
 
 \item 将下列矩阵化为阶梯形：
 \[
@@ -1779,7 +1787,7 @@ $B=P_s\cdots P_1 A Q_1\cdots Q_t$，
 \qquad
 (2)\ \begin{pmatrix}1&0&0&3&1\\0&1&0&-2&4\\0&0&1&1&-2\\0&0&0&0&0\end{pmatrix}.
 \]
-其中第二题可先从后3行分别减首行的 $2,3,1$ 倍，得到后3行为 $(0,2,3,-1,2)$、$(0,4,7,-1,2)$、$(0,2,5,1,-2)$；用第二行消去其余行第二列，再用第三行的主元消去其余行第三列，即得到上述结果。
+其中第二题可先从后3行分别减首行的 $2,3,1$ 倍，得到后3行为 $(0,2,3,-1,2)$、$(0,4,7,-1,2)$、$(0,2,5,1,-2)$；接着作 $R_3\leftarrow R_3-2R_2$、$R_4\leftarrow R_4-R_2$，得到末两行为 $(0,0,1,1,-2)$、$(0,0,2,2,-4)$，所以 $R_4\leftarrow R_4-2R_3$ 后为零。再用第三行消去前两行第三列，第二行除以2，最后保留第一行第二列为零，得到所列行最简形。
 
 \item 判断每组两个矩阵的相抵标准型是否相同：
 \[
@@ -1804,7 +1812,7 @@ $B=P_s\cdots P_1 A Q_1\cdots Q_t$，
 \subsection*{一、矩阵乘积的行列式}
 \paragraph{引理2.5.1}
 可逆方阵只用初等行变换即可化为单位阵，只用初等列变换也可以。
-\par\textbf{证明：} 可逆阵第一列非零，交换行选取非零主元并消去其下方元素，得到左上为非零标量、左下为零的分块上三角阵。若右下块有非零核向量，则可选取第一坐标使整个矩阵的乘积为零，与可逆矛盾。因此右下块可逆。对子块归纳，得到对角元全非零的上三角阵；由末行向上消去主元上方元素，再归一各行，即得单位阵。列变换情形对转置应用同一证明。
+\par\textbf{证明：} 可逆阵第一列非零，交换行选取非零主元并消去其下方元素，得到左上为非零标量、左下为零的分块上三角阵。若分块上三角阵为 $\begin{psmallmatrix}a&b\\0&C\end{psmallmatrix}$（$a\ne0$）且 $Cy=0$ 有非零解 $y$，取 $x=-a^{-1}by$，则 $\binom xy$ 为原变换后矩阵的非零核向量，与可逆矛盾。因此右下块可逆。对子块归纳，得到对角元全非零的上三角阵；由末行向上消去主元上方元素，再归一各行，即得单位阵。列变换情形对转置应用同一证明。
 
 \paragraph{推论2.5.1}
 任一可逆矩阵均可表示为有限个初等矩阵的乘积。
@@ -1862,7 +1870,7 @@ $\det T=(x^2+y^2+z^2+w^2)^2$。
 \begin{pmatrix}1&2&3\\2&1&2\\1&3&4\end{pmatrix}^{-1}
 =\begin{pmatrix}-2&1&1\\-6&1&4\\5&-1&-3\end{pmatrix}.
 \]
-整理者另用双侧矩阵乘积核对该结果。
+完整增广计算中，先作 $R_2\leftarrow R_2-2R_1$、$R_3\leftarrow R_3-R_1$，交换后两行后右块依次为 $(1,0,0),(-1,0,1),(-2,1,0)$。再作 $R_3\leftarrow R_3+3R_2$，其右块变成 $(-5,1,3)$；将第三行乘 $-1$ 后，依次消去第二、第一行第三列及第一行第二列，得到所列逆阵。直接验证两侧乘积均为 $I_3$。
 
 \paragraph{例2.5.4}
 求解原书矩阵方程 $AX=B$，其中
@@ -1872,7 +1880,7 @@ $B=\begin{pmatrix}1&1\\0&1\\-1&0\end{pmatrix}$。
 \[
 \left(\begin{array}{ccc|cc}1&0&1&1&1\\0&1&2&1&2\\0&0&1&-2&0\end{array}\right).
 \]
-用第三行分别消去第一、第二行的第三列，得 $X=\begin{pmatrix}3&1\\5&2\\-2&0\end{pmatrix}$。代回有 $AX=B$。
+用第三行分别消去第一、第二行的第三列，得 $X=\begin{pmatrix}3&1\\5&2\\-2&0\end{pmatrix}$。代回时，$X$ 的第一行加第三行得 $(1,1)$，负第一行加第二、第三行得 $(0,1)$，第一行的2倍减第二行加第三行得 $(-1,0)$，故 $AX=B$。左块的三个主元为1，解唯一。
 
 \subsection*{习题2.5}
 按原书编号整理解题笔记。数值题采用增广消元，并以独立的精确整数行列式、伴随矩阵计算核对。
@@ -1889,7 +1897,7 @@ $B=\begin{pmatrix}1&1\\0&1\\-1&0\end{pmatrix}$。
 第一题可先用首行消去后3行首列，再在第二列选择非零主元，继续消元至单位阵。对三组结果均应以原矩阵左右乘积为单位阵作验算。
 
 \item 加权循环移位矩阵的求逆：上邻对角元依次为 $a_1,\ldots,a_{n-1}$，左下角为 $a_n$，各参数均非零。
-\par\textbf{解：} 令 $D=\operatorname{diag}(a_1,\ldots,a_n)$，$J$ 为基础循环矩阵，则 $A=DJ$。由于 $J^{-1}=J'$，有 $A^{-1}=J'D^{-1}$，即下邻对角元为 $a_1^{-1},\ldots,a_{n-1}^{-1}$，右上角为 $a_n^{-1}$。一阶时为 $(a_1^{-1})$。
+\par\textbf{解：} 令 $D=\operatorname{diag}(a_1,\ldots,a_n)$，$J$ 为基础循环矩阵，则 $A=DJ$。由于 $J^{-1}=J'$，有 $A^{-1}=J'D^{-1}$，即下邻对角元为 $a_1^{-1},\ldots,a_{n-1}^{-1}$，右上角为 $a_n^{-1}$。逐列看，$Ae_j=a_{j-1}e_{j-1}$（$j\ge2$），$Ae_1=a_ne_n$，因此逆映射须把 $e_{j-1}$ 映为 $a_{j-1}^{-1}e_j$，把 $e_n$ 映为 $a_n^{-1}e_1$，与逆矩阵的非零位置完全相符。一阶时为 $(a_1^{-1})$。
 
 \item 原书矩阵方程 $AX=B$，系数矩阵为
 $A=\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix}$。
@@ -1952,7 +1960,7 @@ B=\begin{pmatrix}
 \begin{pmatrix}0&1\\2&0\end{pmatrix}
 =\begin{pmatrix}-1&1\\1&0\end{pmatrix}.
 \]
-其余块同样相乘，结果为
+右上块为 $\binom20+3\binom21+\begin{psmallmatrix}-1&0\\-2&1\end{psmallmatrix}\binom{-1}{1}=\binom96$。左下块为 $\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}+\binom3{-2}(-1,1)+\begin{psmallmatrix}1&0\\0&1\end{psmallmatrix}\begin{psmallmatrix}0&1\\2&0\end{psmallmatrix}=\begin{psmallmatrix}-3&4\\5&-2\end{psmallmatrix}$，右下块为 $\binom02+3\binom3{-2}+\binom{-1}{1}=\binom8{-3}$。结果为
 \[
 AB=\left(\begin{array}{cc|c}
 -1&1&9\\1&0&6\\\hline-3&4&8\\5&-2&-3
@@ -1997,7 +2005,14 @@ $AB=\operatorname{diag}(A_1B_1,\ldots,A_kB_k)$。
 \[
 \det F=\det D\,\det(A-BD^{-1}C).
 \]
-\textbf{证明：} 左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，其行列式为1，得到上三角分块矩阵，再用引理2.6.1。第二式左乘 $\begin{pmatrix}I&-BD^{-1}\\0&I\end{pmatrix}$ 即得。两种公式分别有自己的可逆条件，不能对奇异块直接写逆矩阵。若两块均可逆，两式给出的行列式相等。
+\textbf{证明：} 左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，其行列式为1，得到上三角分块矩阵，再用引理2.6.1。第二式左乘 $\begin{pmatrix}I&-BD^{-1}\\0&I\end{pmatrix}$ 即得。若 $A$ 可逆，左乘后的右下块为 $D-CA^{-1}B$，并且原矩阵可逆恰当此 Schur 补可逆。若再记 $S=D-CA^{-1}B$ 且 $S$ 可逆，由分块消元可得
+\[
+F^{-1}=\begin{pmatrix}
+A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\
+-S^{-1}CA^{-1}&S^{-1}
+\end{pmatrix}.
+\]
+可由分块乘法直接核验。两种降阶公式分别有自己的可逆条件，不能对奇异块直接写逆矩阵。若两块均可逆，两式给出的行列式相等。
 
 \paragraph{例2.6.4}
 计算对角元为 $a_i^2$、非对角元为 $a_ia_j+1$ 的矩阵 $M$ 的行列式。
@@ -2054,11 +2069,11 @@ $L^k=\begin{pmatrix}0&I_{n-k}\\0&0\end{pmatrix}$，尤其 $L^n=0$。
 \item 证明第三类分块初等变换可分解成普通第三类初等变换。
 \par\textbf{证明：} 把行块 $i$ 左乘矩阵 $C=(c_{pq})$ 加至行块 $j$。对目标块中的第 $p$ 行，依次加上源块各行的 $c_{pq}$ 倍；源块与目标块不重叠，且源行始终不变，所以结果等于所需块操作。列操作取转置即得。由此也说明该类分块变换的行列式因子为1。
 \item 若 $A,B$ 可逆，求 $\begin{pmatrix}0&A\\B&0\end{pmatrix}$ 的逆阵。
-\par\textbf{解：} 逆阵为 $\begin{pmatrix}0&B^{-1}\\A^{-1}&0\end{pmatrix}$，直接作双侧乘积即得单位阵。允许 $A,B$ 是不同阶方阵，此时两个零块必须分别采用相容的矩形尺寸。
+\par\textbf{解：} 逆阵为 $\begin{pmatrix}0&B^{-1}\\A^{-1}&0\end{pmatrix}$，直接作双侧乘积即得单位阵。允许 $A$ 为 $p$ 阶、$B$ 为 $q$ 阶，此时原矩阵按行分块 $(p,q)$、列分块 $(q,p)$，逆阵则按行 $(q,p)$、列 $(p,q)$ 分块。原矩阵乘逆阵得到 $\operatorname{diag}(AA^{-1},BB^{-1})$，反序得到 $\operatorname{diag}(B^{-1}B,A^{-1}A)$，均为相应单位阵。
 \item 证明 $\det\begin{pmatrix}A&B\\B&A\end{pmatrix}=\det(A+B)\det(A-B)$。
 \par\textbf{证明：} 以可逆矩阵 $P=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$ 作相似变换，得到 $\operatorname{diag}(A+B,A-B)$。因 $P^2=2I$，数域特征为零时 $P$ 可逆，无须假设 $A,B$ 可逆或交换。
 \item 证明 $\det\begin{pmatrix}A&-B\\B&A\end{pmatrix}=\det(A+iB)\det(A-iB)$。
-\par\textbf{证明：} 在复数域取 $P=\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$，其两组列块分别把原矩阵化为作用在两个不变子空间上的 $A+iB,A-iB$，即原矩阵与相应分块对角阵相似。对实矩阵亦可先扩域计算，结果仍为原行列式。
+\par\textbf{证明：} 在复数域取 $P=\begin{pmatrix}I&I\\-iI&iI\end{pmatrix}$，直接计算第一组列块满足 $\begin{psmallmatrix}A&-B\\B&A\end{psmallmatrix}\binom I{-\mathrm iI}=\binom I{-\mathrm iI}(A+\mathrm iB)$，第二组列块同理对应 $A-\mathrm iB$。因为 $P$ 可逆，其两组列块分别把原矩阵化为作用在两个不变子空间上的 $A+iB,A-iB$，即原矩阵与相应分块对角阵相似。对实矩阵亦可先扩域计算，结果仍为原行列式。
 \item 若 $AB=BA$，证明上一题行列式等于 $\det(A^2+B^2)$。
 \par\textbf{证明：} 由第9题及乘法定理，原式为 $\det((A+iB)(A-iB))$。交换条件使交叉项相消，结果为 $\det(A^2+B^2)$。
 \item 用分块法重新计算例1.5.10及例2.5.2的行列式。
@@ -2149,7 +2164,7 @@ Cauchy--Schwarz 不等式：
 \par\textbf{解：} 对所有 $r$ 元指标集 $I$ 应用定理2.7.2 并求和，得到 $\sum_{I,J}\det A[I,J]\det B[J,I]$。交换 $I,J$ 的求和次序，即为 $BA$ 的相应主子式之和。
 \item 对两个同型实矩阵 $A,B$，证明
 $\det(AA')\det(BB')\ge|\det(AB')|^2$。
-\par\textbf{解：} 设行数、列数为 $m,n$。若 $m>n$，三个行列式均为零；否则记 $a_J=\det A[:,J]$、$b_J=\det B[:,J]$（$|J|=m$）。由定理2.7.1，三个行列式分别为 $\sum_J a_J^2,\sum_J b_J^2,\sum_J a_Jb_J$。应用例2.7.2 即得。等号成立当且仅当两个子式坐标向量线性相关。
+\par\textbf{解：} 设行数、列数为 $m,n$。若 $m>n$，三个行列式均为零；否则记 $a_J=\det A[:,J]$、$b_J=\det B[:,J]$（$|J|=m$）。由定理2.7.1，三个行列式分别为 $\sum_J a_J^2,\sum_J b_J^2,\sum_J a_Jb_J$。应用例2.7.2 即得。等号成立当且仅当两个子式坐标向量线性相关（此处 $m\le n$）。若两矩阵均行满秩，则这还等价于它们具有相同的行空间；证明可取一个共同非零的 $m$ 阶子式作为基准，将对应列块化为单位阵，其他元素由替换列子式与该基准子式的比值恢复。若任一矩阵行秩不足，则相应子式坐标全零，自动取等。
 \item 证明复矩阵 $A$ 的矩阵 $AA^H$ 的任一主子式均非负（$H$ 表示共轭转置）。
 \par\textbf{解：} 由定理2.7.2，$\det((AA^H)[I,I])=\sum_{|J|=|I|}|\det A[I,J]|^2\ge0$。这是推论2.7.1的复数推广；不能以普通转置替代共轭转置。
 \item 证明复数形式的 Cauchy--Schwarz 不等式。
@@ -2179,46 +2194,78 @@ $m>n$ 时两端均为零。对于 $m\le n$，等号当且仅当相应复子式�
 \begin{enumerate}
 \item 标准单位向量及其与矩阵乘积的关系。
 \par\textbf{解：} 记 $e_j$ 为相应维数的第 $j$ 个标准单位列向量，则 $e_i'e_j=\delta_{ij}$。对 $m\times n$ 矩阵 $A$，$Ae_j$ 是第 $j$ 列，$e_i'A$ 是第 $i$ 行，$e_i'Ae_j=a_{ij}$。因此 $A=B$ 当且仅当逐列相等（或逐行相等），亦即对全部相应标准单位向量有 $Ae_j=Be_j$（或 $e_i'A=e_i'B$）。
+\par 这里 $Ae_j$ 与 $e_i'A$ 的尺寸分别为 $m\times1$ 和 $1\times n$；两侧相乘后才得到标量 $a_{ij}$。以标准基测试矩阵相等，是后续用线性映射证明矩阵恒等式的基础。
+
 \item 矩阵单位的基本性质。
 \par\textbf{解：} 由 $E_{ij}=e_ie_j'$ 得 $E_{ij}E_{kl}=\delta_{jk}E_{il}$，且 $A=\sum_{i,j}a_{ij}E_{ij}$。$E_{ij}A$ 仅第 $i$ 行可能非零，该行是 $A$ 的第 $j$ 行；$AE_{ij}$ 仅第 $j$ 列可能非零，该列是 $A$ 的第 $i$ 列。进一步 $E_{ij}AE_{kl}=a_{jk}E_{il}$。
+\par 矩形矩阵也可按同型矩阵单位展开。只要尺寸相容，矩阵单位乘积中的 Kronecker 符号由相邻两个指标决定，而外侧两个指标决定结果的位置。
+
 \item 反对称阵的二次型判定。
 \par\textbf{解：} 若 $A'=-A$，则 $x'Ax=(x'Ax)'=-x'Ax$，故恒为零。反之先取 $x=e_i$ 得 $a_{ii}=0$，再取 $x=e_i+e_j$ 得 $a_{ij}+a_{ji}=0$，所以 $A'=-A$。
+\par 对于复数域，若仍用普通转置，上述判据同样成立；若使用共轭转置，则 $x^HAx=0$ 对所有复向量成立会推出 $A=0$，不能混淆两种二次型。
+
 \item 严格上三角阵的幂零性。
 \par\textbf{解：} 归纳可知 $(A^k)_{ij}$ 非零仅可能在 $j-i\ge k$ 的位置：乘以一次严格上三角阵时，中间指标至少增加1。当 $k=n$ 时没有这样的位置，因此 $A^n=0$。
+\par 事实上 $(A^k)_{ij}$ 是所有严格递增路径 $i=i_0<i_1<\cdots<i_k=j$ 上元素乘积的和。若不存在这样的路径，和为零；当首条上邻对角元全非零时，$(A^{n-1})_{1n}=\prod_{i=1}^{n-1}a_{i,i+1}\ne0$，此时幂零指数恰为 $n$。
+
 \item 非负矩阵乘积中零行的性质。
 \par\textbf{解：} 若 $AB$ 第 $i$ 行全零，而 $A$ 第 $i$ 行不全零，则存在 $a_{ik}>0$。对任意 $j$，$0=(AB)_{ij}=\sum_l a_{il}b_{lj}$，各项均非负，所以 $a_{ik}b_{kj}=0$，即 $B$ 第 $k$ 行全零。
+\par 更准确地，乘积第 $i$ 行为零等价于 $A$ 第 $i$ 行所有正元素对应的 $B$ 行均为零。若 $A$ 该行本身为零，条件自动满足。非负性是排除抵消的关键。
+
 \item 二阶幂零阵的平方。
 \par\textbf{解：} 若 $A^k=0$，则 $A$ 的复特征值均为零，故特征多项式为 $t^2$，Cayley--Hamilton 定理给出 $A^2=0$。也可不借助后续特征值理论：$\det A=0$，若 $A\ne0$ 则秩为1，可写为 $uv'$，于是 $A^k=(v'u)^{k-1}A$，从而 $v'u=0$，故 $A^2=0$。
+\par 无需使用秩概念也可利用二阶行列式为零：若 $A$ 非零，则其两列成比例或其中一列为零，故可写为 $uv'$。当 $k=1$ 时已是零阵；否则由非零 $A$ 与 $A^k=0$ 知 $v'u=0$。
+
 \item 循环矩阵对乘积的封闭性。
 \par\textbf{解：} 设 $J$ 为基础循环矩阵，则首行为 $(a_1,\ldots,a_n)$ 的循环矩阵是 $\sum_{j=0}^{n-1}a_{j+1}J^j$。因为 $J^n=I$，两个这样的多项式相乘后可以按指数模 $n$ 合并，仍为循环矩阵。
+\par 若两个循环矩阵分别为 $f(J),g(J)$，则乘积是 $fg$ 对 $t^n-1$ 取余所得多项式在 $J$ 处的值。因多项式乘法交换，任意两个同阶循环矩阵也必交换。
+
 \item 常行和矩阵的正整数次幂与逆。
 \par\textbf{解：} 令 $e$ 为全1列，行和均为 $c$ 即 $Ae=ce$。归纳得 $A^ke=c^ke$。若 $A$ 可逆，则 $c\ne0$（否则 $Ae=0$），且 $A^{-1}e=c^{-1}e$。
+\par 一般行和与列和应分别使用 $Ae=ce$ 和 $e'A=ce'$ 表示。若行和为零，原矩阵必奇异；若行和非零，则只是可逆的必要条件，并非充分条件。
+
 \item 奇数阶且 $AA'=I,\det A>0$ 时 $I-A$ 奇异。
 \par\textbf{解：} $\det A=1$，而 $A(I-A')=A-I$，所以
 $\det(I-A)=(-1)^n\det A\det(I-A')=-\det(I-A)$，故为零。
+\par 计算中 $\det(I-A')=\det((I-A)')=\det(I-A)$，而奇数阶提供唯一负号。偶数阶时不能得到矛盾，例如 $A=-I_2$ 正交且行列式为1，但 $I-A=2I_2$ 可逆。
+
 \item 由 $A^2=B^2$ 与 $\det A+\det B=0$ 证明 $A+B$ 奇异（$A,B$ 可逆）。
 \par\textbf{解：} 恒等式 $A(A+B)=(A+B)B$ 给出 $(\det A-\det B)\det(A+B)=0$。由于 $\det A=-\det B\ne0$，前一因子非零，故 $\det(A+B)=0$。
+\par 若 $\det A=\det B$，该行列式恒等式不给出奇异性；例如 $A=B=I$ 时和可逆。题设 $A,B$ 可逆与行列式互为相反数共同保证 $\det A-\det B\ne0$。
+
 \item 对可逆 $A,B,AB-I$，求 $A-B^{-1}$ 与 $(A-B^{-1})^{-1}-A^{-1}$ 的逆。
 \par\textbf{解：} 记 $C=AB-I$，则 $A-B^{-1}=CB^{-1}$，其逆为 $BC^{-1}$。又 $BC^{-1}-A^{-1}=A^{-1}(AB C^{-1}-I)=A^{-1}C^{-1}$，故后一差矩阵的逆为 $CA=(AB-I)A$。
+\par 最后一步使用 $ABC^{-1}=(C+I)C^{-1}=I+C^{-1}$，并没有移动 $A$ 与 $B$ 的相对次序。两个所得逆分别是 $B(AB-I)^{-1}$ 和 $(AB-I)A$，直接相乘可复核。
+
 \item 矩形乘积的单位阵更新求逆。
 \par\textbf{解：} 若 $A$ 为 $m\times n$、$B$ 为 $n\times m$ 且 $C=I_m+AB$ 可逆，直接验证
 \[
 (I_n+BA)(I_n-BC^{-1}A)=I_n.
 \]
 因为 $(I_n+BA)B=BC$。故 $I_n+BA$ 可逆且其逆为 $I_n-B(I_m+AB)^{-1}A$。交换 $A,B$ 可得逆向结论。
+\par 尺寸上 $C$ 为 $m$ 阶，$I_n+BA$ 为 $n$ 阶。展开右逆验证：$I_n+BA-(I_n+BA)BC^{-1}A=I_n+BA-BA=I_n$。方阵的右逆即双侧逆，无需要求 $m=n$。
+
 \item 两个可逆矩阵的逆之差。
 \par\textbf{解：} 若 $A-B$ 也可逆，则 $B^{-1}-A^{-1}=B^{-1}(A-B)A^{-1}$，逆为 $A(A-B)^{-1}B$。代入 $A=(A-B)+B$，得所求恒等式
 $B^{-1}-A^{-1}=(B+B(A-B)^{-1}B)^{-1}$。
+\par 若 $A,B$ 可逆，则 $B^{-1}-A^{-1}$ 可逆恰当 $A-B$ 可逆，因为两侧可逆因子不会改变奇异性。其逆可以写为 $A(A-B)^{-1}B$，也等于 $B(A-B)^{-1}A$，后者由 $A=B+(A-B)$ 展开得到同一表达式。
+
 \item Sherman--Morrison 公式。
 \par\textbf{解：} 若 $A$ 可逆，令 $s=1+\beta'A^{-1}\alpha\ne0$。直接左乘验证
 \[
 (A+\alpha\beta')^{-1}=A^{-1}-s^{-1}A^{-1}\alpha\beta'A^{-1}.
 \]
 交叉项相消，因为 $\beta'A^{-1}\alpha=s-1$。若 $s=0$，则 $\alpha\ne0$，而 $(A+\alpha\beta')A^{-1}\alpha=0$，所以原矩阵奇异。
+\par 令 $u=A^{-1}\alpha$，则更新矩阵为 $A(I+u\beta')$。由于 $(u\beta')^2=(\beta'u)u\beta'$，直接验证 $(I+u\beta')^{-1}=I-u\beta'/(1+\beta'u)$，再按逆序乘 $A^{-1}$ 即得原公式。
+
 \item 奇异阵的非零核向量判定。
 \par\textbf{解：} 若 $A$ 可逆，$Ax=0$ 左乘逆得 $x=0$。反之若 $Ax=0$ 只有零解，则方阵的列线性无关，秩为 $n$，故可逆。也可直接由初等行变换后的主元数判定。
+\par 仅用第二章的消元法亦可闭合证明：若行阶梯形的主元数少于 $n$，至少一个自由变量可非零，从而构造非零齐次解；若有 $n$ 个主元，则经行变换得到单位阵，原阵可逆。
+
 \item 实反对称阵的 $I-A$ 可逆性。
 \par\textbf{解：} 若 $(I-A)x=0$ 对某实向量 $x$ 成立，则 $\|x\|^2=x'Ax=0$，故 $x=0$。由第15题知可逆。
+\par 实反对称阵的 $x'Ax$ 与其转置互为相反数，因此恒为零。同理 $I+A$ 也可逆。复数域若只要求普通转置反对称，结论未必成立；若是斜 Hermitian 阵，则用 $x^Hx$ 及实部可得同一结论。
+
 \item 仅用第三类初等变换化可逆阵为指定对角阵。
 \par\textbf{解：} 令 $d=\det A\ne0$。每次消元若遇零主元，可把下方一个具有非零对应元的行加到该行；可逆性保证有可选行。只用行倍加可消去下方和上方元素，最终得到非零对角元 $d_1,\ldots,d_n$，且 $\prod d_i=d$。对任意 $t\ne0$，记 $T_{ij}(c)=I+cE_{ij}$，则在二阶块上
 \[
@@ -2226,51 +2273,85 @@ $B^{-1}-A^{-1}=(B+B(A-B)^{-1}B)^{-1}$。
 T_{12}(t-1)T_{21}(1)T_{12}(t^{-1}-1)T_{21}(-t).
 \]
 依次在相邻位置应用此式，把前 $n-1$ 个对角元变为1，并把各因子累积到最后一个，得到 $\operatorname{diag}(1,\ldots,1,d)$。一阶时无需操作。
+\par 为核对四因子，先将前两因子相乘得 $\begin{psmallmatrix}t&t-1\\1&1\end{psmallmatrix}$，再右乘第三因子得 $\begin{psmallmatrix}t&0\\1&t^{-1}\end{psmallmatrix}$，最后右乘第四因子便得 $\operatorname{diag}(t,t^{-1})$。作为行操作使用时，应按乘积的从右到左次序实施。
+
 \item 任意方阵表示为 $I+cE_{ij}$ 型矩阵的乘积。
 \par\textbf{解：} 初等行列变换把原阵化为 $\operatorname{diag}(I_r,0)$。第三类矩阵本身就是 $I+cE_{ij}$；第二类为 $I+(t-1)E_{ii}$。交换矩阵在二阶坐标块中可由
 $T_{12}(1)T_{21}(-1)T_{12}(1)\operatorname{diag}(-1,1)$
 表示。秩标准型为 $\prod_{i>r}(I-E_{ii})$。还原各初等变换（逆仍为相应初等矩阵）即得任意原阵的分解。
+\par 这里允许 $i=j$，也允许使 $1+c=0$ 的因子，所以分解能覆盖奇异阵。若只允许 $i\ne j$，所有因子行列式均为1，其乘积不能表示一般方阵。
+
 \item 对角元为 $1+a_i$、非对角元为1的矩阵求逆。
 \par\textbf{解：} 在原题 $a_i\ne0$ 的条件下，置 $D=\operatorname{diag}(a_i)$，$s=1+\sum_i1/a_i$。矩阵为 $D+ee'$，由第14题，$s\ne0$ 时其逆的 $(i,j)$ 元为
 $\delta_{ij}/a_i-1/(sa_ia_j)$；$s=0$ 时，非零向量 $D^{-1}e$ 在其核中，因此无逆。原题非零参数条件本身不足以保证可逆。
+\par 当 $s\ne0$ 时，逆的矩阵形式为 $D^{-1}-D^{-1}ee'D^{-1}/s$，逐元素即题中公式。若 $s=0$，非零核向量 $D^{-1}e$ 直接验证奇异性；因此不存在遗漏的参数分支。
+
 \item 伴随矩阵的乘法法则。
 \par\textbf{解：} 可逆时 $(AB)^*=\det(AB)(AB)^{-1}=B^*A^*$。对任意 $A,B$，用 $A+tI,B+tI$ 代替，两者在除有限个 $t$ 外均可逆。伴随阵及乘积各元为 $t$ 的多项式，等式在无限多个点成立，故在 $t=0$ 也成立。
+\par 对可逆摄动，等式两边是关于实或复参数 $t$ 的矩阵值多项式。逐元素使用多项式根数定理即可延拓，故不需要奇异矩阵的逆或额外极限交换。
+
 \item 伴随矩阵的行列式。
 \par\textbf{解：} 对可逆 $A$，$\det(A^*)=(\det A)^n\det(A^{-1})=(\det A)^{n-1}$。用 $A+tI$ 及多项式恒等式推广至奇异阵；一阶伴随阵约定为 $(1)$。
+\par 若 $n\ge2$ 且 $A$ 奇异，右端为0，故伴随阵亦奇异；若 $n=1$，则伴随阵恒为1，右端的零次幂按空乘积1解释，不应将其误判为0。
+
 \item 二次取伴随阵。
 \par\textbf{解：} 当 $A$ 可逆且 $n>2$ 时，$(A^*)^*=\det(A^*)(A^*)^{-1}=(\det A)^{n-2}A$。由多项式恒等式同样推广至奇异阵；实际上 $n=2$ 时等式也成立。
+\par 二阶时可直接由 $\operatorname{adj}\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}$ 验证二次伴随恢复原阵。对于 $n\ge3$，奇异阵的二次伴随为零阵，均包含于所给多项式公式。
+
 \item 分块对角矩阵的伴随阵。
 \par\textbf{解：} 若 $A,B$ 可逆，由 $C=\operatorname{diag}(A,B)$ 的逆及行列式公式得
 $C^*=\operatorname{diag}((\det B)A^*,(\det A)B^*)$。
 将两块分别作标量摄动并取极限，即得奇异块情形。
+\par 分块对角阵的逆仅在两块均可逆时使用。推广时取 $A+tI,B+tI$，对除有限个 $t$ 外的参数成立，逐项多项式延拓至零即可，不需要给奇异块定义逆。
+
 \item 由原题所给三阶伴随阵反求原阵。
 \par\textbf{解：} 记 $M=\begin{pmatrix}1&-2&1\\0&2&-2\\-1&2&1\end{pmatrix}$。计算 $\det M=4$，故若 $A^*=M$，则 $(\det A)^2=4$，即 $\det A=\pm2$。因此
 \[
 A=\pm\begin{pmatrix}3&2&1\\1&1&1\\1&0&1\end{pmatrix}.
 \]
 正号矩阵行列式为2，与 $M$ 的乘积为 $2I$，故其伴随阵确为 $M$；三阶时负号也有相同伴随阵。由 $A=(\det A)M^{-1}$ 知没有其他解。
+\par 计算 $M^{-1}=\frac12\begin{psmallmatrix}3&2&1\\1&1&1\\1&0&1\end{psmallmatrix}$，而 $\det A=\pm2$，故原阵必是所列正负两解。对 $3$ 阶矩阵有 $\operatorname{adj}(-A)=(-1)^2\operatorname{adj}A$，所以两个符号确实都成立。
+
 \item 特殊上三角矩阵所有代数余子式之和。
 \par\textbf{解：} 原阵首行全为2，其余上三角元全为1，$\det A=2$。求 $Ax=e$：当 $n\ge2$ 时回代得 $x_n=1,x_2=\cdots=x_{n-1}=0,x_1=-1/2$。故 $e'A^*e=2e'x=1$。一阶时空余子式为1，结论一致。
+\par 因为 $A^*=(\det A)A^{-1}$，全部代数余子式之和为 $e'A^*e$（转置不改变元素总和）。回代末行得 $x_n=1$，逐行向上得 $x_j=0$（$2\le j<n$）；首行给出 $2(x_1+1)=1$。故结果为1。
+
 \item 迹的线性、转置不变性与循环性质。
 \par\textbf{解：} 令 $\operatorname{tr} A=\sum_i a_{ii}$。加法、数乘、转置关系逐项成立，而 $\operatorname{tr}(AB)=\sum_{i,j}a_{ij}b_{ji}=\operatorname{tr}(BA)$；最后一个式子对尺寸相容的矩形矩阵同样成立。
+\par 迹的循环性还可推出 $\operatorname{tr}(ABC)=\operatorname{tr}(BCA)=\operatorname{tr}(CAB)$，只要相应乘积为方阵。一般不能任意交换两个相邻因子，例如 $\operatorname{tr}(E_{12}E_{21}E_{11})=1$ 而 $\operatorname{tr}(E_{21}E_{12}E_{11})=0$。
+
 \item 不存在交换子为非零数量阵的矩阵对。
 \par\textbf{解：} 若 $AB-BA=kI$，取迹得 $0=nk$。数域特征为零且 $n\ge1$，故 $k=0$，与题设矛盾。
+\par 在正特征数域，若特征整除 $n$，取迹不再能推出 $k=0$，所以本书数域特征为零是此证明的重要条件。实数域或复数域当然满足。
+
 \item 矩阵元素平方和与迹。
 \par\textbf{解：} 实矩阵满足 $\operatorname{tr}(AA')=\sum a_{ij}^2\ge0$；复矩阵满足 $\operatorname{tr}(AA^H)=\sum|a_{ij}|^2\ge0$。等号均当且仅当全部元素为零。复矩阵不能用普通转置代替共轭转置。
+\par 矩阵 $AA^H$ 的第 $i$ 个对角元为该行元素模平方之和。再对 $i$ 求和即为 Frobenius 范数的平方，这解释了零迹为何能够推出矩阵全零。
+
 \item 实对称阵平方和为零的判定。
 \par\textbf{解：} 由 $\sum_iA_i^2=0$ 取迹，得 $\sum_i\operatorname{tr}(A_iA_i')=0$，各项均非负，故逐项为零，由第28题知所有 $A_i=0$。
+\par 实对称性保证 $\operatorname{tr}(A_i^2)=\sum_{p,q}(a^{(i)}_{pq})^2$。若去掉对称性，可取非零幂零矩阵作为反例；复数情形可把 $A_i^2$ 改为 $A_iA_i^H$，仍有相同结论。
+
 \item 反对称阵或斜 Hermitian 阵满足 $AB=B$ 时的结论。
 \par\textbf{解：} 统一用 $H$ 表示共轭转置（实数时即转置）。$A^H=-A$，故 $B^HAB=B^HB$。取共轭转置，得 $-B^HAB=B^HB$，所以 $B^HB=0$，从而 $B=0$。
+\par 对于矩形 $B$，$B^HB=0$ 的每个对角元为对应列的模平方和，所以逐列均为零。亦可直接对任一列 $b$ 使用 $Ab=b$ 与 $\operatorname{Re}(b^HAb)=0$ 得 $\|b\|^2=0$。
+
 \item 实方阵的迹平方不等式。
 \par\textbf{解：}
 \[
 \operatorname{tr}(AA')-\operatorname{tr}(A^2)=\sum_{i<j}(a_{ij}-a_{ji})^2\ge0.
 \]
 等号恰在 $a_{ij}=a_{ji}$ 对全部指标成立时，即 $A$ 对称。
+\par 逐对合并非对角位置：$a_{ij}^2+a_{ji}^2-2a_{ij}a_{ji}=(a_{ij}-a_{ji})^2$。等价地，差为 $\frac12\|A-A'\|_F^2$，因此实对称性是严格的等号条件。
+
 \item 由 $\operatorname{tr}(ABC)=\operatorname{tr}(CBA)$ 对所有 $C$ 成立推出 $AB=BA$。
 \par\textbf{解：} 迹循环性给出 $\operatorname{tr}((AB-BA)C)=0$。取 $C=E_{ji}$ 即得 $(AB-BA)_{ij}=0$，遍历指标即证。
+\par 矩阵单位的测试不可省略为只取 $C=I$，因为 $\operatorname{tr}(AB-BA)=0$ 本来就对任意同阶矩阵成立。需要对所有 $C$ 的迹配对为零，才迫使每个元素都为零。
+
 \item 迹的线性泛函公理刻画。
 \par\textbf{解：} 若 $f$ 线性且 $f(AB)=f(BA)$，则对 $i\ne j$，$f(E_{ij})=f(E_{ii}E_{ij})=f(E_{ij}E_{ii})=0$。又 $f(E_{ii})=f(E_{ij}E_{ji})=f(E_{jj})$。由 $f(I)=n$ 得共同值为1，故 $f(A)=\sum_i a_{ii}$。
+\par 若 $n=1$，归一化条件直接给出 $f([a])=a$；若 $n\ge2$，所有对角矩阵单位取值相等，并由 $f(I)=n$ 求出共同值。若仅有循环性而无归一化，则线性泛函只能确定为迹的标量倍。
+
 \item 余弦循环矩阵的行列式。
 \par\textbf{解：} 首行为 $(\cos\theta,\ldots,\cos n\theta)$。令 $f(t)=\sum_{k=0}^{n-1}\cos((k+1)\theta)t^k$，由循环矩阵特征值公式，行列式为 $\prod_{\omega^n=1}f(\omega)$。余弦递推给出
 $(1-2t\cos\theta+t^2)f(t)=\cos\theta-t-\cos((n+1)\theta)t^n+\cos(n\theta)t^{n+1}$。
@@ -2280,12 +2361,20 @@ $(1-2t\cos\theta+t^2)f(t)=\cos\theta-t-\cos((n+1)\theta)t^n+\cos(n\theta)t^{n+1}
 \left[\sin^n\frac{(n+2)\theta}{2}-\sin^n\frac{n\theta}{2}\right].
 \]
 $n=2$ 时零次幂为1；$n=1$ 时原值为 $\cos\theta$。
+\par 写 $a=\cos\theta-\cos((n+1)\theta)$、$b=\cos(n\theta)-1$。在 $t^n=1$ 时，分子化为 $a+bt$，故对全部单位根的分子积为 $a^n-(-b)^n$；分母积为 $(1-e^{\mathrm i n\theta})(1-e^{-\mathrm i n\theta})=4\sin^2(n\theta/2)$。又 $a=2\sin((n+2)\theta/2)\sin(n\theta/2)$、$-b=2\sin^2(n\theta/2)$。代入并约去非零分母即得所列公式；原式与最终式连续，因此在分母为零的角度也成立。
+
 \item 带符号循环矩阵的行列式。
 \par\textbf{解：} 令 $J_-$ 的上邻对角元为1、左下元为 $-1$，其余为0，则原阵是 $f(J_-)$，其中 $f(t)=a_1+a_2t+\cdots+a_nt^{n-1}$。$J_-^n=-I$，对 $t^n=-1$ 的每个根 $t$，列 $(1,t,\ldots,t^{n-1})'$ 为特征向量。根互异且这些列组成可逆 Vandermonde 矩阵，故行列式为 $\prod_{t^n=-1}f(t)$。一阶时直接为 $a_1$。
+\par 对根 $t^n=-1$，最后一行的作用为 $-1=t\cdot t^{n-1}$，所以整个特征向量方程成立。由于 $t^n+1$ 在复数域无重根，Vandermonde 过渡阵可逆；即使 $f$ 在某根处为零，乘积公式仍有效。
+
 \item 差值矩阵 $(a_i-b_j)$ 的行列式。
 \par\textbf{解：} 写为 $ue'-ev'$，其秩不超过2。若 $n\ge3$，行列式为零；若 $n=2$，直接展开得 $(a_1-a_2)(b_1-b_2)$；若 $n=1$，为 $a_1-b_1$。
+\par 二阶情形展开为 $(a_1-b_1)(a_2-b_2)-(a_1-b_2)(a_2-b_1)=(a_1-a_2)(b_1-b_2)$。高阶情形每列位于 $L(u,e)$，所以由列线性相关直接得到零行列式。
+
 \item 余弦差矩阵的奇异性。
 \par\textbf{解：} $\cos(\alpha_i-\beta_j)=\cos\alpha_i\cos\beta_j+\sin\alpha_i\sin\beta_j$，所以原矩阵是 $n\times2$ 与 $2\times n$ 矩阵的乘积。当 $n\ge3$ 时由 Cauchy--Binet 公式行列式为零。
+\par 取 $U$ 的两列分别为 $(\cos\alpha_i)$、$(\sin\alpha_i)$，取 $V$ 的两行分别为 $(\cos\beta_j)$、$(\sin\beta_j)$，则原阵确为 $UV$。该表示同样适用于任意行列数，并给出秩至多2。
+
 \item 对角元为零、非对角元为 $a_i+a_j$ 的行列式。
 \par\textbf{解：} 置 $D=\operatorname{diag}(a_i)$、$u=(a_i)'$。原阵为 $-2D+ue'+eu'$；原题假定各 $a_i\ne0$。利用降阶公式将秩二更新化为二阶行列式，得
 \[
@@ -2294,6 +2383,11 @@ $n=2$ 时零次幂为1；$n=1$ 时原值为 $\cos\theta$。
 \]
 补充：当 $n\ge2$ 时，若允许零参数，把括号与乘积展开为
 $(n-2)^2\prod_i a_i-\sum_{i,j}a_i\prod_{k\ne j}a_k$ 即可由多项式恒等式延拓；一阶原阵恒为零。
+\par 具体取 $U=(u,e),V'=\binom{e'}{u'}$，则原阵为 $-2D+UV'$。使用二阶降阶式
+$\det(-2D)\det(I_2+V'(-2D)^{-1}U)$，其中二阶矩阵为
+$\frac12\begin{psmallmatrix}2-n&-\sum_i a_i^{-1}\\-\sum_i a_i&2-n\end{psmallmatrix}$。
+计算行列式并乘 $(-2)^n\prod_i a_i$ 即得正文结果。
+
 \item 四阶分块矩阵的降阶分解。
 \par\textbf{解：} 将原矩阵
 $\begin{pmatrix}A&B&C&D\\B&A&D&C\\C&D&A&B\\D&C&B&A\end{pmatrix}$
@@ -2305,6 +2399,8 @@ $\begin{pmatrix}A&B&C&D\\B&A&D&C\\C&D&A&B\\D&C&B&A\end{pmatrix}$
 \end{aligned}
 \]
 无须各块交换或可逆。
+\par 第一次将前两个大块与后两个大块作和差变换，得到两个矩阵 $\begin{psmallmatrix}A+C&B+D\\B+D&A+C\end{psmallmatrix}$ 与 $\begin{psmallmatrix}A-C&B-D\\B-D&A-C\end{psmallmatrix}$；再各自进行和差变换即得四个对角块。过程只是相似变换，不涉及各块之间的乘法交换。
+
 \item 矩阵和的行列式与互补子式的展开。
 \par\textbf{解：} 逐列利用多线性展开 $\det(A+B)$，每一项选择一个列指标集 $J$，其中取 $A$ 的列，其余取 $B$ 的列。沿 $J$ 作 Laplace 展开得
 \[
@@ -2312,14 +2408,21 @@ $\begin{pmatrix}A&B&C&D\\B&A&D&C\\C&D&A&B\\D&C&B&A\end{pmatrix}$
 (-1)^{\sum I+\sum J}\det A[I,J]\det B[I^c,J^c].
 \]
 $r=0,n$ 分别对应 $\det B,\det A$，中间各项是原题所记子式与代数互补子式的乘积。空子式按1计。
+\par 对固定列集合 $J$，选取 $A$ 列的行集合 $I$ 由 Laplace 展开遍历。互补子式保留原来 $B$ 的行列顺序，符号为 $(-1)^{\sum I+\sum J}$。由于每列恰取一种矩阵，所有项恰被计数一次。
+
 \item 行列式由列多线性、交替性与单位阵归一化唯一确定。
 \par\textbf{解：} 把每一列展开为标准单位向量的线性组合，由列多线性，$f(A)$ 化为所有列指标选择的和。重复列的项为零，因为交换这两列使函数变号而矩阵不变；其余项恰对应排列，交换列的次数决定符号，且 $f(I)=1$。于是展开式与行列式的 Leibniz 公式逐项一致，故 $f(A)=\det A$。
+\par 若固定其余列，则 $f$ 的列多线性使每个标准列系数可提出；交替性消去全部重复指标项。对排列 $\sigma$，将 $(e_{\sigma(1)},\ldots,e_{\sigma(n)})$ 通过相邻交换还原为单位阵列组，值为 $\operatorname{sgn}(\sigma)$。因此所得展开不依赖预先假定行列式的乘法定理。
+
 \item 任意方阵的小正标量摄动可逆性。
 \par\textbf{解：} $p(t)=\det(tI+A)$ 是首项系数为1的 $n$ 次多项式，故非零且只有有限个根。取 $\alpha>0$ 小于所有正实根（若无正实根可取任意正数），则 $0<t<\alpha$ 时 $p(t)\ne0$，即 $tI+A$ 可逆。
+\par 可以取 $\alpha$ 为所有正实根最小值的一半（若无正实根则取1），于是区间内不会有根。原矩阵 $A$ 可能奇异，但其摄动可逆，且不要求 $\alpha$ 适用于所有矩阵。
+
 \item 若 $AC=CA$，证明 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$。
 \par\textbf{解：} 若 $A$ 可逆，分块降阶得到
 $\det A\,\det(D-CA^{-1}B)=\det(AD-ACA^{-1}B)=\det(AD-CB)$。
 若 $A$ 奇异，用 $A+tI$ 代替 $A$；它仍与 $C$ 交换，且除有限个 $t$ 外可逆。两端均为 $t$ 的多项式，故恒等式也在 $t=0$ 成立。这里只要求 $A,C$ 交换。
+\par 可逆分支中 $AC=CA$ 推出 $ACA^{-1}=C$，这是将 $A(D-CA^{-1}B)$ 写成 $AD-CB$ 的唯一交换步骤。奇异分支使用的摄动保持交换性，因为单位阵与 $C$ 交换；多项式恒等式无需假设 $B,D$ 可逆。
 \end{enumerate}
 
 % 原件印刷第116--125页（PDF第132--141页）；第三章§3.1--3.3学习整理。
