@@ -610,35 +610,133 @@ $D=(\sum_i x_i)\prod_{i<j}(x_j-x_i)$。
 \]
 由此 $M/p<|D|<2M$，即原题要求的双侧估计。
 \subsection*{2.48：三角形内角恒等式}
-由 $\gamma=\pi-\alpha-\beta$，
-$\cos\gamma=-\cos\alpha\cos\beta+\sin\alpha\sin\beta$。
-移项平方并使用 $\sin^2\theta=1-\cos^2\theta$，即得
-$\cos^2\alpha+\cos^2\beta+\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma=1$。
+设 $\alpha,\beta,\gamma$ 为非退化三角形的三个内角，故 $\alpha+\beta+\gamma=\pi$。由余弦加法公式，
+\[
+ \cos\gamma+\cos\alpha\cos\beta=\sin\alpha\sin\beta.
+\]
+两端平方并展开：
+\[
+ \cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma
+ +\cos^2\alpha\cos^2\beta
+ =(1-\cos^2\alpha)(1-\cos^2\beta).
+\]
+消去两边公共的乘积项，得到
+\[
+ \cos^2\alpha+\cos^2\beta+\cos^2\gamma
+ +2\cos\alpha\cos\beta\cos\gamma=1.
+\]
+若把左端移至右侧，可将恒等式写为三阶行列式
+\[
+ \begin{vmatrix}
+ 1&-\cos\gamma&-\cos\beta\\
+ -\cos\gamma&1&-\cos\alpha\\
+ -\cos\beta&-\cos\alpha&1
+ \end{vmatrix}=0.
+\]
+这也是平面内三个单位向量的 Gram 行列式关系：取三个按同一方向绕三角形边界的单位边向量，其两两内积为相应内角余弦的相反数。由于三个向量位于二维空间，其 Gram 矩阵秩至多2。
 \subsection*{2.49：三阶 Latin 型矩阵的最大行列式}
 设 $a,b,c$ 互异且 $a+b+c>0$，每行每列恰各含一次。首行有 $3!$ 种排列，第二行必须是首行的无固定点置换，有2种，第三行被唯一决定。共12个矩阵。将首行通过列置换排为 $(a,b,c)$，第二行只能是 $(b,c,a)$ 或 $(c,a,b)$，第三行由每列恰含三种元素确定。必要时交换后两行，即得到三阶循环矩阵
 $C=\begin{pmatrix}a&b&c\\c&a&b\\b&c&a\end{pmatrix}$，
 其行列式为 $(a+b+c)(a^2+b^2+c^2-ab-bc-ca)>0$。任意固定交换两行是保持条件且反转行列式符号的无固定点对合，故6个为正、6个为负。最大值就是 $\det C$，恰有6个矩阵取到。
 \subsection*{2.50：整数 Vandermonde 的整除性}
-各 $a_i$ 为正整数。将通常幂次基换成首项系数为1的下降阶乘基 $x^{\underline j}$，因为下降阶乘多项式为首一且次数依次为 $0,\ldots,n-1$，换基矩阵为单位上三角阵，行列式不变。第 $j+1$ 列的每项可写成 $j!\binom{a_i}{j}$，后者为整数。因此 $D_n$ 被 $\prod_{j=0}^{n-1}j!=1^{n-1}2^{n-2}\cdots(n-1)$ 整除。
+设 $a_1,\ldots,a_n$ 为正整数，$D_n=\det(a_i^{j-1})_{i,j=1}^n$。定义下降阶乘多项式 $p_0(x)=1$、$p_j(x)=x(x-1)\cdots(x-j+1)$（$j\ge1$）。因为 $p_j$ 首一且次数为 $j$，从幂次基到这些多项式的系数矩阵为单位上三角阵，故
+\[
+ D_n=\det(p_{j-1}(a_i))_{i,j=1}^n.
+\]
+又 $p_j(a_i)=j!\binom{a_i}{j}$，其中二项式系数为整数（当 $j>a_i$ 时取0）。从各列提出对应阶乘，得
+\[
+ D_n=\left(\prod_{j=0}^{n-1}j!\right)
+       \det\left(\binom{a_i}{j-1}\right)_{i,j=1}^n.
+\]
+右端最后一个行列式为整数，所以 $1^{n-1}2^{n-2}\cdots(n-1)=\prod_{j=0}^{n-1}j!$ 整除 $D_n$。该整除结论对任意整数节点亦成立，因为负整数 $-m$ 的广义二项式系数满足 $\binom{-m}{j}=(-1)^j\binom{m+j-1}{j}$。取连续整数节点 $a_i=i$，由 Vandermonde 公式可知行列式恰等于该正因子，故此公共整除因子不能再普遍增大。
 \subsection*{2.51：数字矩阵整除性}
-与2.24同型，第一列加上各位权 $10^{j-1}$ 倍的第 $j$ 列，得到整数列 $(a_i)$。公因数 $r=\gcd(a_1,\ldots,a_n)$ 可提出，所以 $r\mid\det(a_{ij})$。
+设 $a_i$ 的各位数字依个位至高位记为 $a_{i1},\ldots,a_{in}$，不足位补零，则 $a_i=\sum_{j=1}^n10^{j-1}a_{ij}$。将数字矩阵记为 $M=(a_{ij})$，列向量为 $c_j$。施行列变换
+\[
+ c_1\longleftarrow c_1+10c_2+\cdots+10^{n-1}c_n,
+\]
+其余各列保持不变。由于加上其他列的倍数不改变行列式，新第一列为整数列 $(a_i)$。若 $r=\gcd(a_1,\ldots,a_n)>0$，则新第一列可提出公因子 $r$，其余部分仍为整数矩阵，故 $r\mid\det M$。若各整数均为零，则 $M$ 为零矩阵，应直接得到 $\det M=0$，不进行除以零的操作。结论不依赖于不同整数的位数是否相同，只需列位置对应统一的位权。
 \subsection*{2.52：三角函数三对角行列式}
-主对角首项为 $k\cos\alpha$，其余 $2\cos\alpha$，两侧为1。$D_0=1,D_1=k\cos\alpha$，$D_n=2\cos\alpha D_{n-1}-D_{n-2}$。由和差化积公式 $\cos((n+1)\alpha)+\cos((n-1)\alpha)=2\cos\alpha\cos(n\alpha)$，$k=1$ 时初值与递推给 $\cos(n\alpha)$；同理正弦的递推给 $k=2$ 时 $\sin((n+1)\alpha)/\sin\alpha$。若 $\alpha=m\pi$，则第二式由递推直接得到 $(n+1)(-1)^{mn}$，与连续极限一致。
+记 $c=\cos\alpha$，$D_n$ 为首对角元 $kc$、其余对角元 $2c$、上下邻对角均为1的 $n$ 阶行列式。沿末行展开得
+\[
+ D_0=1,\quad D_1=kc,\qquad
+ D_n=2cD_{n-1}-D_{n-2}\quad(n\ge2).
+\]
+当 $k=1$，由余弦加法公式，序列 $\cos(n\alpha)$ 满足相同递推及初值，故 $D_n=\cos(n\alpha)$。当 $k=2$ 且 $\sin\alpha\ne0$，序列 $\sin((n+1)\alpha)/\sin\alpha$ 满足相同递推及初值，故即为 $D_n$。更一般，递推关于初值线性，因此任意 $k$ 都有
+\[
+ D_n=(2-k)\cos(n\alpha)
+       +(k-1)\frac{\sin((n+1)\alpha)}{\sin\alpha}.
+\]
+若 $\alpha=m\pi$，令 $s=(-1)^m$，递推的重根为 $s$；直接验证 $D_n=s^n[1+n(k-1)]$ 满足初值及递推。这包括 $k=1,2$，且与上式的连续延拓一致。不能在 $\sin\alpha=0$ 时直接使用未延拓的分式。
 \subsection*{2.53：列和减原元素}
-按原题 $b_{ij}=\sum_k a_{ki}-a_{ji}$，故 $B=A^{\mathsf T}(ee^{\mathsf T}-I)$。后因子在 $L(e)$ 上为 $(n-1)I$，在分量和为零的子空间上为 $-I$，二者直和为全空间，故特征值为 $n-1$ 与重数 $n-1$ 的 $-1$，所以 $\det B=(-1)^{n-1}(n-1)\det A$。
+按原题 $b_{ij}=\sum_{k=1}^n a_{ki}-a_{ji}$。设 $e=(1,\ldots,1)^{\mathsf T}$、$J=ee^{\mathsf T}$。由于 $(A^{\mathsf T}J)_{ij}=\sum_k a_{ki}$，有
+\[
+ B=A^{\mathsf T}(J-I).
+\]
+在实数或复数域上，$J-I$ 在 $L(e)$ 上作用为乘 $n-1$，在 $\ker e^{\mathsf T}$ 上作用为乘 $-1$，两空间维数分别为1和 $n-1$，且构成直和。因此
+\[
+ \det B=\det A\,\det(J-I)
+       =(-1)^{n-1}(n-1)\det A.
+\]
+也可不借助直和分解，直接用秩一更新公式计算 $\det(-I+ee^{\mathsf T})=(-1)^n(1-n)$；此计算对任意域都有效，其中整数按底域中的像理解。对于特征零且 $n>1$ 的情形，后因子可逆，故 $r(B)=r(A)$。当 $n=1$ 时 $B=0$，不能沿用秩相等结论；正特征整除 $n-1$ 时同样须单独处理。
 \subsection*{2.54：低次多项式求值阵}
-若 $n$ 个多项式次数至多 $n-2$，则它们属于维数 $n-1$ 的空间，存在非平凡线性关系；在各节点求值后得到列相关，故行列式为零。若允许次数 $n-1$，取 $f_j=x^{j-1}$ 及互异节点，即得非零 Vandermonde 行列式。
+设 $n\ge2$，$f_1,\ldots,f_n$ 是底域 $F$ 上次数至多 $n-2$ 的多项式。它们属于维数为 $n-1$ 的向量空间，故存在不全为零的标量 $c_j$ 使 $\sum_jc_jf_j=0$。对任意节点 $t_i$ 逐一求值，得到 $\sum_jc_jf_j(t_i)=0$，所以取值矩阵 $M=(f_j(t_i))$ 的列相关，行列式为零。实际上若所有多项式次数至多 $d$，则可写为 $M=VC$，其中
+\[
+ V=(t_i^k)_{\substack{1\le i\le n\\0\le k\le d}},
+ \qquad C=( [t^k]f_j)_{k,j},
+\]
+故 $r(M)\le d+1$；这里 $[t^k]f_j$ 表示对应幂次的系数。若允许次数至多 $n-1$，取 $f_j=t^{j-1}$ 及 $n$ 个互异节点，得到非零 Vandermonde 行列式。更精确地，在节点互异且次数至多 $n-1$ 时，$V$ 为可逆方阵，取值矩阵可逆恰当这些多项式线性无关。
 \subsection*{2.55：四阶平方和结构}
-原矩阵的四行是 $(a,b,c,d),(-b,a,-d,c),(-c,d,a,-b),(-d,-c,b,a)$。两两内积为零，平方范数均为 $S=a^2+b^2+c^2+d^2$，故 $(\det A)^2=S^4$。在实参数下非零参数空间连通，行列式不变号，取 $(1,0,0,0)$ 为正，故 $\det A=S^2$；零点也成立。
+原四阶矩阵为
+\[
+ A=\begin{pmatrix}
+ a&b&c&d\\-b&a&-d&c\\-c&d&a&-b\\-d&-c&b&a
+ \end{pmatrix},\qquad S=a^2+b^2+c^2+d^2.
+\]
+各行平方范数均为 $S$，各不同行的内积逐项相消。例如前两行内积为 $-ab+ab-cd+cd=0$，其余行对同理。因此 $AA^{\mathsf T}=SI_4$，取行列式得 $(\det A)^2=S^4$。在实参数非全零时 $S>0$，故行列式不为零；又 $\mathbb R^4\setminus\{0\}$ 连通，连续函数 $\det A$ 在其中符号恒定。代入 $(a,b,c,d)=(1,0,0,0)$ 时 $A=I_4$，确定正号，从而
+\[
+ \det A=(a^2+b^2+c^2+d^2)^2.
+\]
+全零参数亦成立。若 $S>0$，还可直接得到 $A^{-1}=A^{\mathsf T}/S$，且 $A/\sqrt S$ 为行列式1的正交矩阵。上述最终行列式等式是整数系数多项式恒等式，因此实参数证明也确定了其在任意域中的形式；但实正性及平方根构造不能照搬到一般域。
 \subsection*{2.56：正弦和矩阵}
-令 $s_i=\sin\alpha_i,c_i=\cos\alpha_i$。矩阵 $M_{ij}=\sin(\alpha_i+\alpha_j)$ 等于 $sc^{\mathsf T}+cs^{\mathsf T}$，秩至多2，所以 $n>2$ 时 $\det M=0$；当 $n=2$，写 $U=(s,c)$，则 $M=U\begin{pmatrix}0&1\\1&0\end{pmatrix}U^{\mathsf T}$，故 $\det M=-(\det U)^2=-\sin^2(\alpha_1-\alpha_2)$。一阶时则为 $\sin(2\alpha_1)$。
-
+设 $s=(\sin\alpha_1,\ldots,\sin\alpha_n)^{\mathsf T}$、$c=(\cos\alpha_1,\ldots,\cos\alpha_n)^{\mathsf T}$。由正弦加法公式，原矩阵
+\[
+ M=sc^{\mathsf T}+cs^{\mathsf T}
+   =U\begin{pmatrix}0&1\\1&0\end{pmatrix}U^{\mathsf T},
+ \qquad U=(s,c).
+\]
+因此列空间包含于 $L(s,c)$，秩至多2，$n>2$ 时行列式为零。若 $n=2$，三个因子均为方阵，故
+\[
+ \det M=-(\det U)^2=-\sin^2(\alpha_1-\alpha_2).
+\]
+若 $n=1$，结果直接为 $\sin(2\alpha_1)$。更一般地，当 $s,c$ 线性无关时，$U^{\mathsf T}$ 满射到 $\mathbb R^2$、中间矩阵可逆、$U$ 单射，故 $r(M)=2$；这等价于存在一对角度之差不为 $\pi$ 的整数倍。当所有角度模 $\pi$ 相等时，取 $\theta=\alpha_1$，各行的正弦和余弦可共同表示为符号 $\epsilon_i\in\{\pm1\}$ 乘 $\sin\theta,\cos\theta$，于是 $M=\sin(2\theta)\epsilon\epsilon^{\mathsf T}$，其秩为1或0，取决于 $\sin(2\theta)$ 是否为零。
 \subsection*{2.57：下部几何级数行列式}
-主对角为 $a$，上邻对角为 $-1$，下部元素 $a x^{i-j}$。从末行向上逐行减去上一行的 $x$ 倍，得到上三角阵，首对角元为 $a$，其余为 $a+x$，所以 $D_{n+1}=a(a+x)^n$。
+设原矩阵阶数为 $n+1$，主对角元为 $a$、上邻对角元为 $-1$，其上元素为零；在下三角区域有 $A_{ij}=ax^{i-j}$（$i\ge j$）。从末行开始依次对 $i=n+1,\ldots,2$ 作
+\[
+ R_i\longleftarrow R_i-xR_{i-1}.
+\]
+必须从下向上操作，使所减的上一行仍为原行。对 $j<i$，新元素 $ax^{i-j}-xax^{i-1-j}$ 为零；对 $j=i$，新元素为 $a-x(-1)=a+x$。首行不变，其首元素为 $a$。因此所得矩阵为上三角阵，行列式为
+\[
+ D_{n+1}=a(a+x)^n.
+\]
+全程只使用行加法，不除以 $a,x$ 或 $a+x$，所以这些参数为零时仍成立。当 $n\ge1$ 时，可逆恰当 $a\ne0$ 且 $a+x\ne0$；当 $n=0$ 时只有首元素 $a$，可逆条件为 $a\ne0$。
 \subsection*{2.58：秩二矩阵}
-原元素 $a_j+b_i c_j$，矩阵等于 $ea^{\mathsf T}+bc^{\mathsf T}$，秩至多2。原题 $n\ge3$，故行列式为零。
+令 $a=(a_j)$、$b=(b_i)$、$c=(c_j)$、$e=(1,\ldots,1)^{\mathsf T}$，均为列向量。原矩阵第 $(i,j)$ 元为 $a_j+b_ic_j$，故
+\[
+ M=ea^{\mathsf T}+bc^{\mathsf T}
+   =(e,b)\begin{pmatrix}a^{\mathsf T}\\c^{\mathsf T}\end{pmatrix}.
+\]
+因为每一列均为 $e,b$ 的线性组合，$r(M)\le2$；当原题 $n\ge3$ 时，必有 $\det M=0$。若 $e,b$ 无关且 $a,c$ 无关，前因子满列秩2，后因子满行秩2，故秩恰为2。若任一对相关，则秩至多1。二阶情形可直接取行列式得到
+\[
+ \det M=(b_2-b_1)(a_1c_2-a_2c_1),
+\]
+所以不能将 $n\ge3$ 的零行列式结论推广至二阶。
 \subsection*{2.59：逐次幂和求值}
-原题 $P_i(t)=1+t+\cdots+t^i$。从末行向上逐行减上一行，得到节点 $1,\ldots,n$ 的通常 Vandermonde 行列式，故 $D_n=\prod_{j=1}^{n-1}j!$。
+设 $P_i(t)=1+t+\cdots+t^i$（$0\le i<n$），原矩阵的第 $i+1$ 行是该多项式在节点 $1,\ldots,n$ 上的取值。由 $P_i(t)-P_{i-1}(t)=t^i$，从末行向上逐行减去上一行，即将各行依次变为幂次 $0,1,\ldots,n-1$ 的取值行。所得行列式是标准 Vandermonde 行列式，故
+\[
+ D_n=\prod_{1\le i<j\le n}(j-i)
+     =\prod_{j=1}^{n-1}j!.
+\]
+从下向上操作是为了保证上一行未被先行修改。也可由多项式基变换证明：$P_i$ 首一且次数为 $i$，与幂次基之间的变换矩阵为单位下三角阵。推广到任意节点 $t_1,\ldots,t_n$，结果为 $\prod_{i<j}(t_j-t_i)$；若节点重复，行列式自动为零，无须另外除以节点差。
 \subsection*{2.60：扭循环矩阵}
 令 $S$ 为上邻对角全1、左下角 $\mu$ 的矩阵，其余为0，则 $S^n=\mu I$，且原矩阵为 $f(S)=\sum_{j=0}^{n-1}c_j S^j$。当 $\mu\ne0$，在复数域 $S$ 的特征值是 $\rho\omega_k$，其中 $\rho^n=\mu$、$\omega_k=e^{2\pi ik/n}$，互异且齐全：对任一满足 $\lambda^n=\mu$ 的 $\lambda$，向量 $(1,\lambda,\ldots,\lambda^{n-1})^{\mathsf T}$ 是对应特征向量，最后一行等式恰为 $\mu=\lambda^n$。这些特征向量组成非奇异 Vandermonde 矩阵，所以可对角化。因此
 $\det f(S)=\prod_{k=0}^{n-1} f(\rho\omega_k)$。
@@ -646,37 +744,74 @@ $\mu=0$ 时 $S$ 严格上三角，等式两侧均为 $c_0^n$。
 \subsection*{2.61：元素绝对值为2的行列式}
 令 $B=A/2$，则 $B$ 为符号矩阵。$n=3$ 时由2.32有 $|\det B|\le4$；$n=4$ 时 Hadamard 给出16。对 $n\ge4$，$(n+1)^{(n+1)/2}/n^{n/2}\le n+1$，归纳得 $n^{n/2}\le 2n!/3$。因此 $|\det A|\le 2^{n+1}n!/3$。
 \subsection*{2.62：倒数最小下标矩阵}
-设 $A_{ij}=1/\min(i,j)$。令 $d_i=1/i$。作相邻行差 $R_i-R_{i-1}$（从末行向上），第 $i$ 行在 $j<i$ 时为零，在 $j\ge i$ 时为 $d_i-d_{i-1}$。故
+令 $d_i=1/i$，则原矩阵 $A_{ij}=d_{\min(i,j)}$。从末行开始依次对 $i=n,\ldots,2$ 作 $R_i\leftarrow R_i-R_{i-1}$。当 $j<i$ 时，两行的第 $j$ 项相同，差为零；当 $j\ge i$ 时，差为 $d_i-d_{i-1}$。因此所得矩阵为上三角阵，其行列式为
 \[
-\det A=d_1\prod_{i=2}^n(d_i-d_{i-1})
-=\frac{(-1)^{n-1}}{n!(n-1)!}.
+ \begin{aligned}
+ \det A&=d_1\prod_{i=2}^n(d_i-d_{i-1})\\
+ &=\prod_{i=2}^n\frac{-1}{i(i-1)}
+ =\frac{(-1)^{n-1}}{n!(n-1)!}.
+ \end{aligned}
 \]
+这里 $n=1$ 时空积为1。事实上对于任意实数序列 $d_i$，令 $d_0=0$、$L_{ij}=1$（$i\ge j$）或0（$i<j$），则 $A=L\operatorname{diag}(d_i-d_{i-1})L^{\mathsf T}$，因为第 $(i,j)$ 项是截至 $\min(i,j)$ 的差分和。$L$ 为单位下三角阵，故此分解不仅给出行列式，也由 Sylvester 惯性定律给出惯性指数。对本题 $d_1>0$、其余差分严格为负，因此矩阵有一个正特征值与 $n-1$ 个负特征值，且无零特征值。
 \chapter{线性方程组}
 \section{向量组与方程组（PDF第17--22页）}
 \subsection*{3.1：线性映射保持相关关系}
-若 $\sum_i c_i\alpha_i=0$ 且系数不全为零，左乘 $A$ 得 $\sum_i c_i A\alpha_i=0$。故选A。反例 $A=0$ 表明一般不保持线性无关；$A=I$ 表明无关组也不必变成相关组。
+设 $\alpha_1,\ldots,\alpha_m$ 是同一线性空间中的向量，$A$ 表示线性映射。若原组线性相关，则存在不全为零的系数 $c_i$ 使 $\sum_i c_i\alpha_i=0$。利用线性性，
+\[
+ \sum_i c_iA\alpha_i=A\left(\sum_i c_i\alpha_i\right)=0.
+\]
+同一组系数仍不全为零，故像向量组必线性相关，原选择题选A。反向不一定成立：若 $A=0$，任意非空无关组的像均为零；若 $A=I$，无关组保持无关。因此一般线性映射既不能保证保持无关性，也不能保证把无关组变成相关组。更精确地，若原组无关，令 $W=L(\alpha_1,\ldots,\alpha_m)$，则像组无关当且仅当 $\ker A\cap W=0$。因为 $A(\sum_i c_i\alpha_i)=0$ 恰表示原线性组合属于该交空间。
 \subsection*{3.2：三节点插值}
 由 $x_1+tx_2+t^2x_3=t^3$ 在互异的 $a,b,c$ 处成立，知 $t^3-x_3t^2-x_2t-x_1=(t-a)(t-b)(t-c)$。左边是首一三次式且以三个互异节点为根，因此等式成立而非仅有整除关系。比较系数得 $(x_1,x_2,x_3)=(abc,-ab-ac-bc,a+b+c)$。反向代入任一节点即验证三个方程；或由三阶 Vandermonde 行列式非零知解唯一。
 \subsection*{3.3：独立组与外部向量}
-若 $\sum_i c_i\alpha_i+d(l\beta_1+\beta_2)=0$ 且 $d\ne0$，则 $\beta_2=-d^{-1}\sum_i c_i\alpha_i-l\beta_1$ 属于原组的张成空间（这里使用题设 $\beta_1$ 属于该空间），矛盾。因此 $d=0$，再由原组无关得各 $c_i=0$。
+设 $\alpha_1,\ldots,\alpha_m$ 线性无关，记 $W=L(\alpha_1,\ldots,\alpha_m)$，并有 $\beta_1\in W$、$\beta_2\notin W$。对任意标量 $l$，由于 $l\beta_1\in W$，若 $l\beta_1+\beta_2$ 属于 $W$，相减便推出 $\beta_2\in W$，矛盾。因此新向量始终不在 $W$ 中。若
+\[
+ \sum_i c_i\alpha_i+d(l\beta_1+\beta_2)=0,
+\]
+且 $d\ne0$，则可解出 $\beta_2=-d^{-1}\sum_i c_i\alpha_i-l\beta_1\in W$，仍矛盾。故 $d=0$，再由原组无关推出全部 $c_i=0$，从而新组无关。此外
+\[
+ W+F(l\beta_1+\beta_2)=W+F\beta_2
+\]
+对任意 $l$ 成立，故改变 $l$ 不改变新组张成的空间。这一论证依赖 $\beta_1\in W$ 与 $\beta_2\notin W$，不能仅凭两个向量各自非零推出结论。
 \subsection*{3.4：用向量和替换}
 令 $\beta=\sum_i\alpha_i$，则新向量列矩阵为 $A(ee^{\mathsf T}-I_m)$。在通常实数或复数域中 $m>1$，后因子特征值为 $m-1,-1$，故可逆，两个向量组同秩，线性无关等价。更直接地，设新向量为 $\gamma_i=\beta-\alpha_i$，则 $\sum_i\gamma_i=(m-1)\beta$，从而 $\alpha_i=(m-1)^{-1}\sum_j\gamma_j-\gamma_i$。这给出显式逆表示，证明两个向量组张成同一空间。若推广至正特征域，须另要求 $m-1\ne0$。
 \subsection*{3.5：不可省略的生成向量}
 写 $\beta=\sum_{i=1}^r c_i\alpha_i$。因 $\beta$ 不在前 $r-1$ 个向量的张成空间，必有 $c_r\ne0$，于是 $\alpha_r=c_r^{-1}(\beta-\sum_{i<r}c_i\alpha_i)$。若 $\alpha_r$ 属于前组，则 $\beta$ 也属于前组，矛盾。因而原组与以 $\beta$ 替换 $\alpha_r$ 后的组互相线性表示；如果原组线性无关，则新组也线性无关，因为二者有相同秩和相同向量个数。
 \subsection*{3.6：相关组的替换}
-原组前 $m$ 个向量相关，而 $\alpha_2,\ldots,\alpha_{m+1}$ 无关。因此前 $m$ 个向量的任一非平凡关系中 $\alpha_1$ 的系数非零，故 $\alpha_1$ 可由 $\alpha_2,\ldots,\alpha_m$ 表示。反之若 $\alpha_{m+1}$ 属于前 $m$ 个向量的张成空间，则它属于 $\alpha_2,\ldots,\alpha_m$ 的张成空间，矛盾。
+设前 $m$ 个向量 $\alpha_1,\ldots,\alpha_m$ 线性相关，而 $\alpha_2,\ldots,\alpha_{m+1}$ 线性无关。取前组的一个非平凡关系 $\sum_{i=1}^m c_i\alpha_i=0$。由于 $\alpha_2,\ldots,\alpha_m$ 是无关组的子组，若 $c_1=0$，其余系数也须全为零，矛盾。因此 $c_1\ne0$，从而
+\[
+ \alpha_1=-\sum_{i=2}^m(c_i/c_1)\alpha_i.
+\]
+故 $L(\alpha_1,\ldots,\alpha_m)=L(\alpha_2,\ldots,\alpha_m)$，且前组秩恰为 $m-1$。若 $\alpha_{m+1}$ 可由前 $m$ 个向量表示，则也可由 $\alpha_2,\ldots,\alpha_m$ 表示，与后组无关矛盾。因此将 $\alpha_1$ 换成 $\alpha_{m+1}$ 后秩增加1，而不是仅保持原秩。整个向量组 $\alpha_1,\ldots,\alpha_{m+1}$ 的秩为 $m$，关系空间为一维；当 $m=1$ 时，原条件即 $\alpha_1=0$、$\alpha_2\ne0$，同样成立。
 \subsection*{3.7：相邻向量组合}
-若 $\sum_{i=1}^s c_i(\alpha_i+t_i\alpha_{i+1})=0$，比较独立向量 $\alpha_1,\ldots,\alpha_{s+1}$ 的系数依次得 $c_1=0,c_2+t_1c_1=0,\ldots,c_s+t_{s-1}c_{s-1}=0$，故全部为零。
+设 $\alpha_1,\ldots,\alpha_{s+1}$ 线性无关，令 $\gamma_i=\alpha_i+t_i\alpha_{i+1}$（$1\le i\le s$），其中 $t_i$ 为任意标量。若 $\sum_i c_i\gamma_i=0$，展开并按原组整理：
+\[
+ c_1\alpha_1+\sum_{j=2}^s(c_j+t_{j-1}c_{j-1})\alpha_j
+       +t_sc_s\alpha_{s+1}=0.
+\]
+比较无关向量的系数，依次得到 $c_1=0$、$c_2=0$，直至 $c_s=0$，故新组线性无关，无须假定各 $t_i$ 非零。另一个直接证明是以原向量为基，新组坐标矩阵的前 $s$ 行构成单位下双对角矩阵，其行列式为1，故列满秩。进一步将 $\alpha_{s+1}$ 加入新组，得到原张成空间的一组基；从最后一个向量向前用 $\alpha_i=\gamma_i-t_i\alpha_{i+1}$ 递推，即可恢复全部原向量。
 \subsection*{3.8：三直线共点}
 增广行列式为 $-6(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$。若共点则行列式为零；第二因子在实数域为三差平方和的一半，等于零仅在 $a=b=c$，这与三条不同直线的题设冲突。反向若 $a+b+c=0$，点 $(3,3/2)$ 满足三式。
 \subsection*{3.9：两个向量组同秩}
 原 $\alpha$ 组秩为2，其列空间方程为 $-x+5y+3z=0$。故 $\beta_3=(b,1,0)^{\mathsf T}$ 可表示等价于 $b=5$。$\beta$ 组行列式为 $-a+3b$，前两列或第一、三列独立，秩为2等价于 $a=3b=15$。
 \subsection*{3.10：基与非零坐标}
-设 $\alpha_{n+1}=\sum_i k_i\alpha_i$，各 $k_i\ne0$。从原基中删去 $\alpha_j$、加入 $\alpha_{n+1}$ 后，新坐标矩阵由单位阵替换一列，行列式为 $\pm k_j\ne0$。不删原基则显然无关，故任意 $n$ 个均成基。
+设 $\alpha_1,\ldots,\alpha_n$ 是 $n$ 维空间的一组基，且
+\[
+ \alpha_{n+1}=\sum_{i=1}^n k_i\alpha_i.
+\]
+若从原基删去 $\alpha_j$，再把 $\alpha_{n+1}$ 放到第 $j$ 个位置，则新向量组相对于原基的坐标矩阵是第 $j$ 列被 $(k_1,\ldots,k_n)^{\mathsf T}$ 替换的单位阵。沿该列展开，行列式为 $k_j$；若将新增向量放在末尾，行列式仅额外相差置换符号。因此该新组为基当且仅当 $k_j\ne0$。从 $n+1$ 个向量中任取 $n$ 个，若删去的是 $\alpha_{n+1}$ 则得到原基，其余情形由上式决定。故任意 $n$ 个向量都构成基的准确条件是全部 $k_i$ 非零。也可用交换关系
+\[
+ \alpha_j=k_j^{-1}\left(\alpha_{n+1}-\sum_{i\ne j}k_i\alpha_i\right)
+\]
+证明新组张成原空间；若 $k_j=0$，则 $\alpha_{n+1}$ 落在剩余 $n-1$ 个基向量的张成空间，新组必相关。
 \subsection*{3.11：基的三个判据}
-在 $K^n$ 中，$n$ 个向量无关等价于构成基，即张成全空间。若能表示所有自然基向量，则也能表示其所有线性组合，即全空间。三者等价。
+设 $v_1,\ldots,v_n\in F^n$，令 $A=(v_1,\ldots,v_n)$。以下三个条件等价：向量组线性无关；向量组张成 $F^n$；所有标准基向量 $e_i$ 均可由该组线性表示。首先，线性无关意味着 $r(A)=n$，因此列空间为全空间。反向若张成全空间，则 $r(A)=n$，其 $n$ 个列向量必无关。其次，若张成全空间，当然包含每个 $e_i$；若每个 $e_i$ 都能表示，则任意 $x=\sum_i x_i e_i$ 也能表示，故张成全空间。这些条件亦等价于 $\det A\ne0$，以及对每个右端 $b$ 方程 $Ax=b$ 恰有一个解。这里向量数恰为维数 $n$ 是连接无关性与张成性的关键；若向量数少于或多于 $n$，两性质一般不再等价。
 \subsection*{3.12：向量组等价与拼接秩}
-两组秩均为 $r$，等价当且仅当拼接组秩仍为 $r$，故选C。仅数量或各自秩相等不足以保证张成空间相同；例如 $e_1,e_2$ 分别张成不同直线。
+设两向量组的列矩阵分别为 $A,B$，且 $r(A)=r(B)=r$。两组等价的含义是各自的每个向量都能由另一组线性表示，即 $\operatorname{im}A=\operatorname{im}B$。由于
+\[
+ \operatorname{im}(A\ B)=\operatorname{im}A+\operatorname{im}B,
+\]
+若两组等价，则拼接矩阵秩必为 $r$。反向若 $r(A\ B)=r$，则两列空间都包含于拼接列空间，且三者维数相同，故三者相等，两组等价。因此原选择题选C。若不预先假设两组同秩，完整判据为 $r(A)=r(B)=r(A\ B)$；若只要求 $B$ 的各列可由 $A$ 表示，则判据为 $r(A\ B)=r(A)$。仅有两组秩相等不够，例如 $A=e_1,B=e_2$ 在二维空间均为秩1，却张成不同直线。
 \subsection*{3.13：五元非齐次系统}
 将原增广矩阵行最简化为两条独立方程 $x_1-x_3-x_4-5x_5=-4$、$x_2+2x_3+2x_4+6x_5=5$。令 $(x_3,x_4,x_5)=(u,v,w)$，通解为 $(-4+u+v+5w,5-2u-2v-6w,u,v,w)^{\mathsf T}$。等价地，特解为 $(-4,5,0,0,0)^{\mathsf T}$，三个齐次方向为 $(1,-2,1,0,0)^{\mathsf T},(1,-2,0,1,0)^{\mathsf T},(5,-6,0,0,1)^{\mathsf T}$。后三个坐标构成单位矩阵，故方向无关；系数秩为2，核维数为3，因此这些方向完整构成基础解系。
 \subsection*{3.14：三个不同解与参数}
@@ -698,7 +833,11 @@ $\mu=0$ 时 $S$ 严格上三角，等式两侧均为 $c_0^n$。
 \subsection*{3.20：三列表示的唯一性}
 列矩阵为 $\lambda I_3+ee^{\mathsf T}$，行列式 $\lambda^2(\lambda+3)$。$\lambda\ne0,-3$ 时任意右端唯一可表示。具体将右端 $\beta$ 分解为 $\beta_0+\bar\beta e$，其中 $\bar\beta=e^{\mathsf T}\beta/3$、$e^{\mathsf T}\beta_0=0$。则唯一系数列为 $\beta_0/\lambda+\bar\beta e/(\lambda+3)$，因矩阵在这两个互补空间上分别为 $\lambda I$ 与 $(\lambda+3)I$。$\lambda=0$ 时 $\beta=0$，系数和为0即可，表示不唯一。$\lambda=-3$ 时列空间为坐标和为0的平面，但 $\beta=(0,-3,9)^{\mathsf T}$ 坐标和6，故不可表示。
 \subsection*{3.21：三条直线唯一公共点}
-原题以 $\alpha_1,\alpha_2$ 为系数列，$\alpha_3$ 为常数列。共点且唯一等价于系数秩和增广秩都为2，即 $\alpha_1,\alpha_2$ 无关且三列相关，故选D。
+原题将三条直线方程组成线性系统 $A(x,y)^{\mathsf T}=\alpha_3$，其中 $A=(\alpha_1,\alpha_2)$ 是三行二列系数矩阵。三条直线有唯一公共点，等价于系统相容且解唯一。由秩判据，
+\[
+ r(A)=r(A\ \alpha_3)=2.
+\]
+其中 $r(A)=2$ 等价于 $\alpha_1,\alpha_2$ 线性无关；在该条件下，$r(A\ \alpha_3)=2$ 等价于三列线性相关，因为拼接组秩至少为2，相关时又至多为2。故原选择题选D。若仅知三列相关而不要求前两列无关，可能出现无解或无穷多解，不能保证唯一共点。计算时可先选取一个非零二阶系数子式，用对应两条方程求出候选点，再代入剩余方程验证相容性。
 \subsection*{3.22：整值多项式系数}
 若 $f$ 次数为 $d$，则 $f(x)=\sum_{j=0}^d\Delta^jf(0)\binom{x}{j}$。各差分值为整数，故普通幂次系数为有理数。反例 $x(x-1)/2$ 对所有整数取整数值但系数并非整数。
 \subsection*{3.23：几何级数型向量组}
