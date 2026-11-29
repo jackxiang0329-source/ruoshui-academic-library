@@ -454,34 +454,516 @@ $0<y<x-1,\ (x-1)^2+y^2<4$。
 \end{center}
 
 \chapter{解析函数}
-\section{思考题第1—5题}
-% 分卷4第1—146行
-\paragraph{第1题} 极限要求 $0<|z-z_0|<\delta$ 时
-$|f(z)-A|<\varepsilon$；连续另要求 $f(z_0)=A$。
-可导意味着 $f(z)-f(z_0)=f'(z_0)(z-z_0)+o(|z-z_0|)$，
-因此可导蕴含连续。解析要求某邻域内处处可导，
-而仅一点可导不够：$f(z)=|z|^2$ 在 $0$ 可导但不在任何邻域解析。
-\paragraph{第2题} $f(z)=1/z$ 在 $|z-1|<1$ 中连续，
-但取 $z=1/n$（$n\ge1$）即有 $|f(z)|=n\to\infty$。
-连续函数在紧集上有界，不等于在任意区域上有界。
-\paragraph{第3题} 若 $f=u+\ii v$ 在 $z$ 可导，沿实轴与虚轴方向取差商，
-分别得到 $u_x+\ii v_x$ 与 $v_y-\ii u_y$，故
-$u_x=v_y,\ u_y=-v_x$。复可导的线性近似还保证 $u,v$ 实可微。
-反之，若 $u,v$ 实可微且满足上述关系，令 $h=\Delta x+\ii\Delta y$，
-则 $f(z+h)-f(z)=(u_x+\ii v_x)h+o(|h|)$，因此复可导。
-仅有偏导数满足条件并不足够，实可微条件不能删去。
-\paragraph{第4题} $u=x^2-y^2$ 与 $v=y$ 都调和，
-但 Cauchy--Riemann 方程要求 $2x=1$ 且 $-2y=0$。
-所以 $u+\ii v$ 只在 $z=1/2$ 可导，在任何非空开集上都不解析。
-\paragraph{第5题} 由指数定义
-$\sin z=(e^{\ii z}-e^{-\ii z})/(2\ii)$、
-$\cos z=(e^{\ii z}+e^{-\ii z})/2$，展开乘积：
-\begin{align*}
-\sin z_1\cos z_2+\cos z_1\sin z_2&=\sin(z_1+z_2),\\
-\sin^2z+\cos^2z&=1.
-\end{align*}
-再由 $e^{\ii\pi/2}=\ii$、$e^{\ii\pi}=-1$ 得
-$\sin(\pi/2-z)=\cos z$、$\cos(z+\pi)=-\cos z$。
+% source.md 1104--2819
+\section{基本概念、定理及典型例题}
+\subsection{映射、极限与连续}
+将复变函数写成 $w=f(z)=u(x,y)+\ii v(x,y)$，
+其中 $z=x+\ii y$，$u,v$ 为实值函数。
+映射的像域必须同时证明像点满足目标条件、每个目标点存在原像；
+若还要求一一对应，则须证明单射。
+例如原书本节首例：$w=\ii z$ 将直线 $y=x+1$ 映为
+$v=-u-1$。因为 $u=-y,v=x$，代入即可，反向由 $z=-\ii w$ 恢复。
+几何上该映射为绕原点逆时针旋转 $\pi/2$。
+
+对于定义域中聚点 $z_0$，$\lim_{z\to z_0}f(z)=A$ 的含义是：
+给定 $\varepsilon>0$，存在 $\delta>0$，使定义域内
+$0<|z-z_0|<\delta$ 的点均满足 $|f(z)-A|<\varepsilon$。
+趋近方向不得预先固定。连续还要求 $z_0$ 在定义域内且 $f(z_0)=A$。
+复数列收敛当且仅当其实部与虚部各自收敛，所以复函数极限可分量判断。
+两条趋近路径的极限不同足以否定极限存在；但有限条路径的极限相同
+一般不足以证明极限存在。
+
+\subsection{复可导与 Cauchy--Riemann 条件}
+导数定义为
+\[
+ f'(z_0)=\lim_{h\to0,\ h\ne0}\frac{f(z_0+h)-f(z_0)}h.
+\]
+复可导等价于 $f(z_0+h)=f(z_0)+f'(z_0)h+o(|h|)$，
+从而蕴含连续和实二元可微。
+沿实轴、虚轴趋近分别得到
+$f'=u_x+\ii v_x=v_y-\ii u_y$，
+即 Cauchy--Riemann 条件
+\[
+ u_x=v_y,\qquad u_y=-v_x.
+\]
+反过来，若 $u,v$ 在该点实可微且满足这两个等式，
+用实二元线性近似及 $\Delta z=\Delta x+\ii\Delta y$ 得
+$\Delta f=(u_x+\ii v_x)\Delta z+o(|\Delta z|)$，
+故复可导。若四个一阶偏导在邻域内存在并在该点连续，
+足以保证实可微，但不是必要条件。
+仅有偏导数存在且满足 C--R 方程不能无条件推出复可导：
+例如定义
+\[
+ f(x+\ii y)=
+ \begin{cases}
+ xy/\sqrt{x^2+y^2},& (x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+四个偏导数在原点均为零，但沿 $h=t(1+\ii)$、$t>0$ 的差商
+为 $1/[\sqrt2(1+\ii)]$，沿实轴为零，所以在原点不可导。
+
+在点解析意味着在其某个开邻域内处处复可导。
+在区域解析意味着区域内处处复可导；在整个复平面解析称整函数。
+只在某条曲线或孤立点复可导，并不意味着在这些点解析。
+导数的和、积、商（分母非零）及复合运算遵循通常法则。
+
+\paragraph{例1（可导性部分）　仅在坐标轴上可导的三次函数}
+设 $u=x^3+3xy^2,\ v=y^3+3x^2y$，有
+\[
+ u_x=v_y=3(x^2+y^2),\qquad u_y=v_x=6xy.
+\]
+因各偏导连续，复可导当且仅当 $6xy=-6xy$，
+即 $xy=0$。在两坐标轴上导数为 $3(x^2+y^2)$，
+在其他点不可导。坐标轴集合不含任何非空开圆盘，
+故此函数处处不解析。原书映射一节也有一个例1，
+这里保留原编号并注明所属部分，避免混淆。
+
+\paragraph{例2　由 C--R 条件确定线性函数的系数}
+$f(z)=2x-y+\ii(ax+by)$（实常数 $a,b$）。
+$u_x=2=v_y=b$，$u_y=-1=-v_x=-a$，
+故 $a=1,b=2$。此时 $f(z)=(2+\ii)z$，为整函数，
+导数恒为 $2+\ii$。
+
+\paragraph{例3　模平方的可导性}
+$f(z)=|z|^2$ 在原点的差商为 $|h|^2/h=\bar h\to0$。
+在 $z_0\ne0$ 处，差商为
+$\bar z_0+z_0\bar h/h+\bar h$；
+沿实轴、虚轴分别得到 $\bar z_0+z_0$ 与 $\bar z_0-z_0$，
+二者不同。因此仅在原点可导，且处处不解析。
+
+\subsection{调和函数与共轭调和函数}
+实函数 $u\in C^2(D)$ 若满足 $\Delta u=u_{xx}+u_{yy}=0$，
+则称为调和函数。解析函数的实虚部均调和，
+因为它们满足 C--R 方程且混合偏导可交换。
+若 $u$ 在区域 $D$ 调和，微分形式
+\[
+ \alpha=-u_y\,\mathrm dx+u_x\,\mathrm dy
+\]
+是闭形式，因为 $\partial_x u_x-\partial_y(-u_y)=\Delta u=0$。
+在单连通区域可沿路径积分构造
+$v(z)=v(z_*)+\int_{z_*}^z\alpha$，路径无关，
+且 $v_x=-u_y,v_y=u_x$。此时 $u+\ii v$ 解析。
+在一般区域，局部共轭总存在，但全局共轭还要求每条闭曲线上的积分为零。
+例如 $\log|z|$ 在 $\C\setminus\{0\}$ 调和，
+沿单位圆的上述积分为 $2\pi$，不存在全局单值共轭。
+同一区域内两个共轭调和函数的差为常数，因为其梯度为零。
+
+\paragraph{例4　四次调和多项式的共轭函数}
+设 $u=xy^3-x^3y$。计算
+$u_{xx}=-6xy,\ u_{yy}=6xy$，故 $\Delta u=0$。
+由 $v_y=u_x=y^3-3x^2y$，
+\[
+ v=\frac{y^4}4-\frac32x^2y^2+C(x).
+\]
+另一条件 $v_x=-u_y=x^3-3xy^2$ 给 $C'(x)=x^3$。
+因此
+\[
+ v=\frac{x^4-6x^2y^2+y^4}4+C,\qquad
+ f(z)=\frac{\ii}4 z^4+\ii C,\quad C\in\R .
+\]
+将 $z^4$ 展开即可独立核验实虚部。
+
+\paragraph{例5　证明 $u^2-v^2$ 调和}
+若 $v$ 是 $u$ 的共轭调和函数，则 $f=u+\ii v$ 解析，
+$f^2=(u^2-v^2)+2\ii uv$ 也解析，其实部调和。
+直接计算亦有
+$\Delta(u^2-v^2)=2(|\nabla u|^2-|\nabla v|^2)=0$，
+这里使用 $\Delta u=\Delta v=0$ 与 C--R 条件。
+这不是任意两个调和函数的平方差都调和的结论。
+
+\subsection{指数、对数、幂及三角函数}
+定义 $e^z=e^x(\cos y+\ii\sin y)$。
+它为整函数且 $(e^z)'=e^z$，永不为零，
+周期为 $2\pi\ii$；所有满足 $e^{z_1}=e^{z_2}$ 的点差
+均为 $2k\pi\ii$，$k\in\mathbb Z$。
+
+\paragraph{例6　指数模的不等式}
+$|e^{-z}|=e^{-x}$，实指数严格递增，
+所以 $|e^{-z}|<1$ 当且仅当 $x>0$，即 $\operatorname{Re}z>0$。
+等号对应虚轴，反向不等式对应左半平面。
+
+\paragraph{例7　水平半直线的指数像}
+$x>0,y=\pi/3$ 经 $w=e^z$ 变为
+$w=\rho e^{\pi\ii/3}$，$\rho=e^x>1$。
+反向取 $x=\log\rho$ 即证满射，且 $x$ 单调决定 $\rho$。
+像为从单位圆上的 $e^{\pi\ii/3}$ 向外的半直线，不含端点。
+原资料指数自变量偶有 $\varepsilon$ 的 OCR 误读，按原解 $e^z$ 处理。
+
+对于 $z\ne0$，多值对数为
+\[
+ \operatorname{Ln}z=\log|z|+\ii(\theta+2k\pi),\quad k\in\mathbb Z.
+\]
+主值使用 $-\pi<\theta\le\pi$，但主值在负实轴不连续，
+不能称为整个去心平面上的解析函数。
+在割线域 $\C\setminus(-\infty,0]$ 上取
+$-\pi<\theta<\pi$ 得到解析主支 $\operatorname{Log}z$，
+由 $e^{\operatorname{Log}z}=z$ 求导得 $(\operatorname{Log}z)'=1/z$。
+在其他允许连续辐角的区域也可建立其他解析支。
+
+\paragraph{例8　旋转割线后的对数}
+$f(z)=\operatorname{Log}(\ii z)$。
+若 $\ii z$ 不在非正实轴，则 $z$ 不在非负虚轴，
+故在
+$D=\C\setminus\{\ii y:y\ge0\}$ 上解析。
+复合求导给
+$f'(z)=\ii/(\ii z)=1/z$。
+原点和整个割线已排除，不能声称在其边界处同样解析。
+
+\paragraph{例9　由对数值反求原复数}
+若 $1-\pi\ii/4$ 是 $\operatorname{Ln}z$ 的一个值，
+指数化得到唯一的 $z=e^{1-\pi\ii/4}=e(1-\ii)/\sqrt2$。
+该角位于主值区间，故也是其主值对数。
+多值性属于一个 $z$ 的对数值集合，不产生多个不同的 $z$。
+
+\paragraph{例10　实指数幂的主值与导数}
+对 $z=re^{\ii\theta}\ne0$、$\alpha\in\R$，
+规定主值为 $r^\alpha e^{\ii\alpha\theta}$（$-\pi<\theta\le\pi$）。
+在割线域内它是解析主支，
+\[
+ \frac{\mathrm d}{\mathrm dz}e^{\alpha\operatorname{Log}z}
+ =\alpha e^{\alpha\operatorname{Log}z}/z
+ =\alpha z^{\alpha-1}.
+\]
+末式中的两个幂必须取同一对数支。
+在负实轴，非整数指数的主值一般有跳跃，不能直接套导数公式。
+若 $\alpha$ 是整数，则通常幂可在相应区域扩张。
+
+\paragraph{例11　主支乘法不一定成立}
+原例取 $z_1=\ii,z_2=-1$，按主值约定
+$(z_1z_2)^{1/3}=e^{-\pi\ii/6}$，
+而 $z_1^{1/3}z_2^{1/3}=e^{\pi\ii/2}$，二者不同。
+由于 $-1$ 位于主支割线上，再给完全位于主支域内的反例：
+取 $z_1=z_2=e^{3\pi\ii/4}$，
+则乘积为 $e^{-\pi\ii/2}$，
+左端为 $e^{-\pi\ii/6}$，右端为 $e^{\pi\ii/2}$。
+差异来自辐角和跨过主值范围，而非乘法计算错误。
+
+定义
+\[
+ \begin{aligned}
+ \sin z&=(e^{\ii z}-e^{-\ii z})/(2\ii),&
+ \cos z&=(e^{\ii z}+e^{-\ii z})/2,\\
+ \sinh z&=(e^z-e^{-z})/2,&
+ \cosh z&=(e^z+e^{-z})/2.
+ \end{aligned}
+\]
+均为整函数，且
+\[
+ \sin(x+\ii y)=\sin x\cosh y+\ii\cos x\sinh y,\qquad
+ \cos(x+\ii y)=\cos x\cosh y-\ii\sin x\sinh y.
+\]
+由指数定义求导可得 $\sin'=\cos,\ \cos'=-\sin$、
+$\sinh'=\cosh,\ \cosh'=\sinh$。
+
+\paragraph{例12　求 $\cos z=\cosh2$ 的全部解}
+分离实虚部得 $\cos x\cosh y=\cosh2$、
+$\sin x\sinh y=0$。
+若 $y=0$，则 $\cos x=\cosh2>1$，矛盾。
+故 $\sin x=0$，且第一式要求 $\cos x>0$，
+即 $x=2k\pi$。再由 $\cosh y=\cosh2$ 得 $y=\pm2$。
+所以全部解为 $z=2k\pi\pm2\ii$（$k\in\mathbb Z$）。
+
+\paragraph{例13　复正弦的模估计}
+利用实虚部展开，
+\[
+ |\sin z|^2=\sin^2x+\sinh^2y
+ =\cosh^2y-\cos^2x.
+\]
+两端分别比较并取平方根，得
+$|\sinh y|\le|\sin z|\le\cosh y$。
+左端取等号当且仅当 $x=k\pi$，
+右端取等号当且仅当 $x=\pi/2+k\pi$。
+这也说明复正弦不再像实正弦那样全平面有界。
+
+\section{思考题及解答（第1--8题）}
+% source.md 1836--2046
+\paragraph{第1题　极限、连续、可导与解析}
+极限要求任意方向趋近均满足 $\varepsilon$--$\delta$ 条件；
+连续另要求极限等于点值；复可导蕴含连续。
+解析要求在开邻域内处处可导，故解析蕴含该点可导，
+而逆命题不成立。$|z|^2$ 只在零点可导是反例；
+$\bar z$ 处处连续但处处不可导是另一反例。
+
+\paragraph{第2题　区域内连续不等于有界}
+$f=1/z$ 在 $|z-1|<1$ 内连续。
+取 $z_n=1/n$（$n\ge1$），均在区域内，
+但 $|f(z_n)|=n\to\infty$。
+连续函数在紧集上有界；该开圆盘不是紧集。
+
+\paragraph{第3题　可导的等价条件}
+复可导蕴含实可微及 C--R 条件。
+沿实轴与虚轴的差商分别为
+$u_x+\ii v_x$ 与 $v_y-\ii u_y$，两者必须相等。
+反过来，若实可微且满足 C--R 条件，
+$\Delta f=(u_x+\ii v_x)\Delta z+o(|\Delta z|)$，
+故复可导。不能只写四个偏导存在。
+
+\paragraph{第4题　两个任意调和函数不必构成解析函数}
+取 $u=x^2-y^2,v=y$，二者均调和，
+但 C--R 条件仅在 $2x=1,y=0$ 时成立。
+所以 $u+\ii v$ 只在 $z=1/2$ 可导，不在任何非空开集解析。
+
+\paragraph{第5题　四个三角恒等式}
+由指数定义展开可得
+\[
+ \begin{aligned}
+ \sin(z_1+z_2)&=\sin z_1\cos z_2+\cos z_1\sin z_2,\\
+ \sin^2z+\cos^2z&=1,\\
+ \sin(\pi/2-z)&=\cos z,\qquad \cos(z+\pi)=-\cos z.
+ \end{aligned}
+\]
+第一式将两种乘积展开后交叉指数项相消；
+第二式由 $(e^{\ii z}+e^{-\ii z})^2-(e^{\ii z}-e^{-\ii z})^2=4$ 得到；
+后两式由指数平移或加法公式直接验证。
+
+\paragraph{第6题　双曲函数与三角函数的关系}
+从指数定义直接计算，
+\[
+ \cosh^2z-\sinh^2z=1,\quad
+ \cosh^2z+\sinh^2z=\cosh2z,\quad
+ \cos(\ii z)=\cosh z,\quad
+ \sin(\ii z)=\ii\sinh z.
+\]
+前两式分别利用两个平方的差及和，后两式将 $\ii z$ 代入定义。
+全部等式在复平面成立。
+
+\paragraph{第7题　复指数幂的模}
+设 $b=p+\ii q$，$z=re^{\ii\theta}\ne0$。
+在给定对数值 $\log r+\ii(\theta+2k\pi)$ 上，
+\[
+ |z^b|=r^p e^{-q(\theta+2k\pi)}.
+\]
+而若右边 $r^b$ 采用正实底数的通常单值定义，
+则 $r^b=r^p e^{\ii q\log r}$，一般为复数。
+所以题给 $|z^b|=|z|^b$ 一般不成立；
+例如 $z=\ii,b=\ii$ 取主值，左端为 $e^{-\pi/2}$ 而右端为 $1$。
+若 $b$ 为实数则成立。即使 $q\ne0$ 也可能在特殊 $z$ 取等，
+如主值下 $z=1$；不能把“一般不成立”写成“任何点都不等”。
+
+\paragraph{第8题　一个方向的偏导为零不足以常值}
+$f(z)=\ii z=-y+\ii x$，$u_x=v_y=0$，
+但 $u,v$ 都不恒为常数。
+事实上若区域内始终 $u_x=v_y=0$，
+则 $f'=\ii v_x$ 为纯虚值解析函数，故在连通区域为常数；
+于是 $f(z)=\ii c z+d$，其中 $c\in\R,d\in\C$。
+这说明非恒定情形不只存在，而且具有明确形式。
+
+\section{习题及解答（第1--20题）}
+% source.md 2047--2819
+\paragraph{第1题　旋转上半平面}
+$w=e^{\pi\ii/2}z=\ii z$，故 $\operatorname{Re}w=-y$。
+上半平面 $y>0$ 的像恰为左半平面 $\operatorname{Re}w<0$；
+逆式 $z=-\ii w$ 验证满射。
+
+\paragraph{第2题　伸缩水平带}
+$w=4z$ 给 $u=4x,v=4y$，
+故 $0<y<2$ 的像为 $0<v<8$；
+两条边界均不含，逆式 $z=w/4$ 给每个像点唯一原像。
+
+\paragraph{第3题　平移圆盘}
+$w=z+3$，则 $|w-3|=|z|$。
+故 $|z|<r$（$r>0$）的像为 $|w-3|<r$，中心由零移到 $3$。
+
+\paragraph{第4题　共同零点的商极限}
+若 $f(z_0)=g(z_0)=0$ 且 $g'(z_0)\ne0$，
+则 $g(z)/(z-z_0)\to g'(z_0)$，故在充分小的去心邻域非零。
+由极限的商法则，
+\[
+ \lim_{z\to z_0}\frac{f(z)}{g(z)}
+ =\lim_{z\to z_0}\frac{f(z)/(z-z_0)}{g(z)/(z-z_0)}
+ =\frac{f'(z_0)}{g'(z_0)}.
+\]
+只需两函数在该点可导及非零导数条件，不需无条件套用实变量洛必达法则。
+
+\paragraph{第5题　三种极限}
+(1) $\lim_{z\to0}(e^z-1)/z=1$，是指数函数在零点的导数。
+(2) Taylor 展开给
+$z-z\cos z=z^3/2+O(z^5)$，
+$z-\sin z=z^3/6+O(z^5)$，所以商趋于 $3$。
+(3) $\sin|z|/z$ 沿正实轴趋于 $1$，沿负实轴趋于 $-1$，
+故极限不存在。第二问也可反复用导数展开，但不能用于第三问的非解析模函数。
+
+\paragraph{第6题　四个函数的奇点}
+(1) $(z+1)/[z(z^2+1)]$ 的有限奇点为 $0,\pm\ii$，
+分母均为单零点且分子不为零，故均为一级极点。
+(2) $1/(z^4+a^4)$（$a>0$）的极点为
+$ae^{(2k+1)\pi\ii/4}$（$k=0,1,2,3$），均为一级极点。
+(3) $e^{1/z+z}$ 的有限奇点为 $0$，且为本质奇点，
+因为乘上非零解析因子 $e^z$ 不改变 $e^{1/z}$ 的本质奇性。
+在 $\zeta=1/z$ 坐标下表达式不变，故无穷远点也是孤立本质奇点。
+(4) $1/\sinh z$ 的有限奇点为 $k\pi\ii$（$k\in\mathbb Z$），
+因 $\cosh(k\pi\ii)=(-1)^k$ 非零，均为一级极点。
+这些极点趋于无穷远，故无穷远不是孤立奇点，
+不能将其按孤立奇点三分法分类。
+第(1)、(2)问在无穷远经 $\zeta=1/z$ 换元分别为
+$\zeta^2(1+\zeta)/(1+\zeta^2)$ 与
+$\zeta^4/(1+a^4\zeta^4)$，可去延拓后为二级、四级零点。
+
+\paragraph{第7题　C--R 方程的极坐标形式}
+对 $r>0$，令 $x=r\cos\theta,y=r\sin\theta$。
+由链式法则
+\[
+ \begin{aligned}
+ u_r&=u_x\cos\theta+u_y\sin\theta,\\
+ u_\theta&=-ru_x\sin\theta+ru_y\cos\theta,
+ \end{aligned}
+\]
+$v$ 同理。代入 $u_x=v_y,u_y=-v_x$ 得
+$u_r=v_\theta/r,\ v_r=-u_\theta/r$。
+逆向由极坐标 Jacobian 在 $r>0$ 时非零得到等价性。
+沿径向差商得
+$f'(z)=e^{-\ii\theta}(u_r+\ii v_r)$。
+原点不能使用含 $1/r$ 的极坐标公式，应回到直角坐标。
+
+\paragraph{第8题　四个函数的可导性}
+(1) $u=x^2,v=xy$：C--R 条件为 $2x=x,0=-y$，
+故只在零点可导，导数为零，处处不解析。
+(2) $u=x^2,v=y^2$：条件为 $x=y$，另一式自动满足。
+只在直线 $y=x$ 上可导，导数为 $2x$，处处不解析。
+(3) $\sin x\cosh y+\ii\cos x\sinh y=\sin z$，为整函数；
+亦可核对 $u_x=v_y=\cos x\cosh y$、
+$u_y=-v_x=\sin x\sinh y$。原解有偏导下标误录。
+(4) $z/(z-\ii)$ 在 $\C\setminus\{\ii\}$ 解析，
+导数为 $-\ii/(z-\ii)^2$，$z=\ii$ 是一级极点。
+
+\paragraph{第9题　解析函数的常值判据}
+设 $D$ 为连通区域。
+(1) 若 $f=u+\ii v$ 和 $\bar f=u-\ii v$ 均解析，
+两套 C--R 条件联立得 $\nabla u=\nabla v=0$，故常值。
+(2) 若 $|f|$ 恒为零，结论直接成立；若为正数 $c$，
+则 $u^2+v^2=c^2$，微分并用 C--R 条件得到
+$uu_x-vu_y=0,\ vu_x+uu_y=0$。
+行列式为 $u^2+v^2=c^2>0$，故梯度为零。
+若辐角恒为 $\theta$，则 $e^{-\ii\theta}f$ 为实值解析函数，
+由第(4)问知常值（零点若允许也不改变结论）。
+(3) 实部或虚部恒定时，C--R 条件迫使另一分量梯度为零。
+(4) 实值解析函数的虚部为零，由(3)得常值。
+连通性不能省略；在不连通开集上只能得到各连通分支内常值。
+
+\paragraph{第10题　调和函数的和与积}
+由 Laplace 算子的线性，若 $\Delta u=\Delta v=0$，
+则 $\Delta(u+v)=0$。
+而 $\Delta(uv)=2\nabla u\cdot\nabla v$，
+一般非零。例如 $u=v=x$ 调和，但 $uv=x^2$ 的 Laplacian 为 $2$。
+若另有共轭调和关系，则梯度正交，乘积才确实调和。
+
+\paragraph{第11题　导数相同的两个函数}
+令 $G=F-\Phi$，则 $G'=0$。
+由 C--R 条件，$G$ 的两个实分量所有一阶偏导均为零。
+利用区域的折线连通性，沿连接任意两点的折线逐段积分可知
+$G$ 为常数，故 $F=\Phi+c$（$c\in\C$）。
+
+\paragraph{第12题　调和函数的复梯度}
+$u\in C^2(D)$ 调和，令 $U=u_x,V=-u_y$。
+则 $U_x=u_{xx}=-u_{yy}=V_y$，
+$U_y=u_{xy}=u_{yx}=-V_x$。
+由于 $U,V\in C^1$，C--R 条件保证 $f=U+\ii V$ 解析。
+这里不要求 $D$ 单连通；复梯度的全局原函数是否存在是另一问题。
+
+\paragraph{第13题　复系数线性约束下的常值结论}
+题设 $au+bv=c$，$a,b,c\in\C$ 不全为零，且 $u,v$ 实值。
+若 $a=b=0$ 则等式迫使 $c=0$，与题设矛盾；
+故至少一个系数非零。
+原解直接断言 $a^2+b^2\ne0$ 不正确，
+例如 $a=1,b=\ii$ 时该和为零。
+正确证明：分别取实部和虚部，
+至少得到一条系数不全为零的实线性方程
+$Au+Bv=C$，其中 $A,B,C\in\R$。
+求偏导并使用 C--R 条件得
+\[
+ \begin{pmatrix}A&-B\\B&A\end{pmatrix}
+ \begin{pmatrix}u_x\\u_y\end{pmatrix}=0.
+\]
+其行列式 $A^2+B^2>0$，所以 $\nabla u=0$，
+再由 C--R 条件得 $\nabla v=0$。在连通区域上 $f$ 恒为常数。
+结论正确，但原证明的复系数行列式论证存在漏洞。
+
+\paragraph{第14题　由实部或虚部恢复解析函数}
+(1) $v=y/(x^2+y^2)$，且 $f(2)=0$。
+注意 $-1/z=-x/(x^2+y^2)+\ii y/(x^2+y^2)$，
+故在含 $2$ 的连通区域内 $f=-1/z+C$（$C$ 为实常数），
+代入得 $C=1/2$。
+(2) $v=4xy$，$f(0)=1$。
+因为 $2z^2$ 的虚部为 $4xy$，故 $f=2z^2+1$。
+(3) $u=e^x\sin y$，而 $-\ii e^z$ 的实部为 $e^x\sin y$，
+所以 $f=-\ii e^z+\ii C$（$C\in\R$）。
+(4) $v=\arctan(y/x)$，$x>0$。
+右半平面有解析主对数，虚部恰为题给函数，
+所以 $f=\operatorname{Log}z+C$（$C\in\R$）。
+第四问题号在 OCR 中缺失，但表达式与解答对应；
+各题的加常数自由度由固定实部或虚部的常值判据确定。
+
+\paragraph{第15题　确定二次多项式的四个实参数}
+设 $u=x^2+axy+by^2,\ v=cx^2+dxy+y^2$。
+由 $u_x=v_y$ 比较系数，$d=2,a=2$；
+由 $u_y=-v_x$ 得 $a=-2c,2b=-d$。
+故 $(a,b,c,d)=(2,-1,-1,2)$。
+代入得到 $f(z)=(1-\ii)z^2$，是整函数，验证充分性。
+
+\paragraph{第16题　连续与可导的反例}
+(1) $\bar z$ 处处连续，差商 $\bar h/h$ 沿实轴为 $1$，
+沿虚轴为 $-1$，故处处不可导。
+(2) $|z|^2$ 只在零点可导，证明见例3，且在任何点不解析。
+
+\paragraph{第17题　五个复初等函数值}
+(1) 全部值
+$\ii^{1+\ii}=\ii e^{-(\pi/2+2k\pi)}$（$k\in\mathbb Z$），
+主值对应 $k=0$。
+(2) $\cos(2-\ii)=\cos2\cosh1+\ii\sin2\sinh1$。
+(3) $-3+4\ii$ 位于第二象限，其主对数值为
+$\log5+\ii(\pi-\arctan(4/3))$，
+全部对数值再加 $2k\pi\ii$。
+(4) $1-\ii=\sqrt2 e^{-\pi\ii/4}$，
+故 $(1-\ii)^\ii=e^{\pi/4-2k\pi}e^{\ii\log\sqrt2}$，
+$k\in\mathbb Z$；主值取 $k=0$。
+(5) $|e^{r_0e^{\ii\theta_0}}|=\exp(r_0\cos\theta_0)$
+（$r_0,\theta_0$ 实数）。复幂必须先指定对数值，
+不能直接使用实数幂的运算法则。
+
+\paragraph{第18题　四个函数的实虚部与 OCR 自变量}
+原题 OCR 把多处 $z$ 写为 $x$，而后续解答明确使用复自变量。
+按解答恢复的复函数计算如下：
+\[
+ e^{3z+2}=e^{3x+2}(\cos3y+\ii\sin3y).
+\]
+对 $\sin(e^z+1)$，令 $A=e^x\cos y+1,B=e^x\sin y$，
+则 $\sin(A+\ii B)=\sin A\cosh B+\ii\cos A\sinh B$。
+第三问 $e^{\ii-2z}=e^{-2x}[\cos(1-2y)+\ii\sin(1-2y)]$。
+第四问在 $z\ne0$ 时
+\[
+ e^{1/z}=\exp\!\left(\frac{x}{x^2+y^2}\right)
+ \left[\cos\frac{y}{x^2+y^2}-\ii\sin\frac{y}{x^2+y^2}\right].
+\]
+若严格按 OCR 字面使用实变量 $x$，则第一、二、四问的虚部为零
+（第四问要求 $x\ne0$），第三问的实虚部分别为
+$e^{-2x}\cos1,e^{-2x}\sin1$。
+两种理解均列明，原页待核。
+
+\paragraph{第19题　共轭与初等函数}
+(1) 指数函数满足 $\overline{e^z}=e^{\bar z}$，
+由 $e^{x+\ii y}$ 的实虚部可直接核验。
+(2) 在主支域内
+$\overline{\operatorname{Log}z}=\operatorname{Log}\bar z$。
+若使用 $-\pi<\Arg z\le\pi$ 的主值并允许负实轴，
+则 $z=-r$（$r>0$）时两侧分别为
+$\log r-\pi\ii$、$\log r+\pi\ii$，故不相等。
+若用多值对数集合，共轭关系作为集合恒等式仍成立。
+(3) $\overline{\cos z}=\cos\bar z$，
+由余弦的实虚部展开或指数定义得证。
+第一问 OCR 的共轭位置不清晰，按原解明确验证的非平凡恒等式恢复。
+
+\paragraph{第20题　三种初等函数方程}
+(1) $e^z=1+\sqrt3\ii$，全部解为
+$z=\log2+\ii(\pi/3+2k\pi)$，$k\in\mathbb Z$。
+(2) $\sinh z=\ii$。令 $w=e^z\ne0$，
+则 $w-w^{-1}=2\ii$，即 $(w-\ii)^2=0$。
+所以 $e^z=\ii$，全部解 $z=\ii(\pi/2+2k\pi)$。
+这个二次方程的重根不会产生额外一支解。
+(3) $\operatorname{Log}z=\pi\ii/2$，
+指数化得到唯一 $z=\ii$；其主辐角恰为 $\pi/2$，
+代回成立。如果左端理解为多值对数的一个指定值，原复数仍唯一。
+
 \setcounter{chapter}{5}
 \chapter{保角映射}
 \section{习题第12—15题}
