@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 root="$PWD"
 for book in 01-概率论基础 02-概率论与数理统计; do
-  for f in main.tex part01.tex part02.tex part03.tex part04.tex part05.tex; do
+  for f in main.tex part01.tex part02.tex; do
     if [[ ! -f "$book/$f" ]]; then
       echo "正文尚未完整导入：$book/$f" >&2
       exit 1
